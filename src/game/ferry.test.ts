@@ -4,8 +4,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { plantConfig, type Pad } from './realPlay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { FERRY_GUARDIAN, FERRY_LAID, FERRY_TOY, ferryLayout } from './direct/ferryHarness.ts';
+import { FERRY_GUARDIAN, FERRY_LAID, FERRY_TOY, ferryLayout, ferryPainted } from './direct/ferryHarness.ts';
 import { guardianPlay, guardianToy, GUARD_HANDS } from './guardianPlay.ts';
+import { readFileSync } from 'node:fs';
+import { GUARDIAN_TOY, guardianLayout } from './direct/guardianHarness.ts';
 import { Ferry, FERRY, ferryFaults } from './ferry.ts';
 import { GOES, type FerryPiece } from './pieces/ferryPiece.ts';
 import type { PieceHost } from './stagePiece.types.ts';
@@ -126,4 +128,11 @@ test('THE 15 SECOND LAW in round two: from the end of one bite to the next one h
 test('HE BITES BECAUSE POKEY CAME (DIRECT-68 "did not feel it"): the moment he is near enough the breath is drawn, and who then turns and runs to the tail is thrown to the liana, every time, however near he went', () => {
   for (const set of ['normal', 'easy'] as const) for (const near of [50, 75, 100, 125]) { let came = NaN, t = 0, worst = 0; const r = play(set, (f, s) => { const to = f.mode === 'gape' ? -150 : f.mode === 'calm' ? near : f.mode === 'tip' || f.mode === 'tell' ? (f.dir > 0 ? -170 : 150) : s; return Math.abs(s - to) < 12 ? 0 : s < to ? 1 : -1; }, 60, 2, (_T, f) => { t += 1 / 30; if (f.asks && f.count.throws.length && f.close >= FERRY.great && f.t > FERRY.soonest) came = Number.isNaN(came) ? t : came; else { if (!Number.isNaN(came)) worst = Math.max(worst, t - came); came = NaN; } });
     assert.ok(r.won && !r.C.given, `${set}, ${near}`); assert.ok(r.f.count.throws.every((q) => q >= FERRY.great), `${set}, ${near}: ${r.f.count.throws}`); assert.ok(worst < 0.2, `${worst}`); }
+});
+test('THE VILLAGE DRIFTS BY in paint while he swims and never while he lies still; in gray, and for every other guardian, never (GuardianCast.drifts, StagePiece.drifts)', () => {
+  const paint = () => ferryPainted(ferryLayout()); let was = 0; const seen: Record<string, number> = {}; const r = guardianPlay(FERRY_TOY, paint, 'normal', GUARD_HANDS['knows it'], { watch: (_s, q) => { const at = q.drifts(), by = at - was, k = `${q.g.i}${q.g.part}`; was = at; assert.ok(by >= 0); seen[k] = (seen[k] ?? 0) + by; if (q.g.part === 'plays' && q.g.i < 2 && q.g.t > 0.2) assert.equal(by, 0, `he lies still in round ${q.g.i + 1}, and it moves`); } });
+  assert.ok(r.won); assert.ok(seen['0seam'] > 600 && seen['1seam'] > 600 && seen['2plays'] > 2000, JSON.stringify(seen)); assert.ok(!seen['0plays'] && !seen['1plays']);
+  const gray = guardianToy(FERRY_TOY, ferryLayout, 'normal'); for (let i = 0; i < 60; i++) gray.sim.frame({ right: true }); assert.equal(gray.q.drifts(), 0); const other = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'); for (let i = 0; i < 60; i++) other.sim.frame({}); assert.equal(other.q.drifts(), 0);
+  // (the engine's one line: with it dead the backdrop stands)
+  assert.match(readFileSync(new URL('./engine.ts', import.meta.url), 'utf8'), /renderScenery\(ctx, world\.id, this\.camera\.x - shakeX \+ this\.pieces\.reduce\(\(k, q\) => k \+ \(q\.drifts\?\.\(\) \?\? 0\), 0\),/);
 });

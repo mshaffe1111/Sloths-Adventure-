@@ -192,6 +192,8 @@ export interface GuardianCast {
   mouth(g: Guardian): { x: number; y: number; head?: { x0: number; x1: number; y: number } };
   /** what the view keeps in, each step; null: the level's own view */
   look?(g: Guardian, him: { x: number; y: number }, view: { readonly w: number; readonly h: number }): import('./stagePiece.types.ts').FocusBox | null;
+  /** (DIRECT-64, 2-10) THE COUNTRY GOES BY while he carries him: so far till now (px of the world); the painted backdrop drifts by it, slowly behind, faster near. It stands while he does. Unset: never */
+  drifts?(g: Guardian): number;
   /** what is to be heard and felt of it */
   hears?(e: GuardEvent, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
   /** he is drawn by it now, and not as ever */

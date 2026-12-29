@@ -6,6 +6,7 @@
 import AT from '../../assets/w2-ferry/crocus.json' with { type: 'json' };
 import { PartSheet, type Part } from '../partSheet.ts';
 import { FERRY } from '../ferry.ts';
+import { stamp } from '../openWaterArt.ts';
 
 type G = CanvasRenderingContext2D;
 export const CROCUS_ART = new PartSheet(new URL('../../assets/w2-ferry/crocus.webp', import.meta.url).href, AT as unknown as Record<string, Part>, 'crocus');
@@ -72,6 +73,11 @@ export function drawBough(c: G, x0: number, x1: number, y: number, at: number): 
 /** lily pads on the water, going by: that is how one sees that he swims */
 export function drawPads(c: G, x0: number, x1: number, level: (x: number) => number, ran: number, t: number, clear: readonly [number, number]): void {
   if (!CROCUS_ART.load()) return; const step = 210; for (let i = Math.floor((x0 + ran) / step) - 1; i * step - ran < x1 + 60; i++) { const h = ((i * 7919) % 97 + 97) % 97, x = i * step - ran + h; if (h % 5 === 0 || (x > clear[0] && x < clear[1])) continue; const y = level(x) + 10 + (h % 3) * 9; c.save(); c.translate(x, y); c.rotate(0.05 * Math.sin(t * 1.4 + i)); c.scale(h % 2 ? 1 : -1, 1); CROCUS_ART.put(c, h % 4 ? 'pad' : 'padB', 0, 0, 0.9 + (h % 3) * 0.14); c.restore(); }
+}
+/** a few fish under him, in no hurry; he slams down, and they are off (`fled`: how far they have swum, px; more of it when they are frightened) */
+export function drawFish(c: G, x0: number, x1: number, water: number, ran: number, fled: number, t: number): void {
+  const span = 1500, H = [[90, 150], [330, 230], [560, 120], [700, 300], [930, 190], [1120, 260], [1340, 135], [1420, 340]] as const;
+  for (const [i, [hx, hy]] of H.entries()) { const dir = i % 3 === 1 ? -1 : 1, q = hx - ran * 0.8 + dir * fled * (0.8 + 0.1 * (i % 4)), x = x0 - 60 + ((((q - x0) % span) + span) % span); if (x > x1 + 40) continue; stamp(c, 'fish', (i % 3) * 2 + (Math.floor(t * 6 + i) & 1), x, water + hy + 9 * Math.sin(t * 0.9 + i * 2), 1.7, dir); }
 }
 /** the three who come along, in the order they do: standing, walking, and how each says good day */
 const CAST = [['mail', 'mailWalk', 'mail'], ['crier', 'crier', 'crierHat'], ['raft', 'raftWalk', 'raft']] as const;

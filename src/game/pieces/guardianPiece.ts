@@ -62,6 +62,8 @@ export class GuardianPiece implements StagePiece {
   private readonly count: PageCount = { rounds: 0, round: 0, need: 0, read: 0, glows: 0, plain: true };
   windows() { const g = this.g; return this.row.windows === false || g.part === 'over' ? null : Object.assign(this.count, { rounds: g.rounds.length, round: g.i, need: g.need, read: g.have, glows: g.part === 'plays' ? g.round.glows ?? 0 : 0 }); }
   far() { return this.g.far; }
+  /** (GuardianCast.drifts) */
+  drifts(): number { return this.cast.drifts?.(this.g) ?? 0; }
   /** (a stage that ends by itself, and no boss's: a toy) */
   ends() { return this.done; }
   drawHero(c: Ctx, host: PieceHost) { return this.cast.hero?.(c, host, this.g) ?? false; }

@@ -10687,7 +10687,7 @@ export class GameEngine {
       setBackdropTravel(this.currentStage.travel);
       setHeroPoolOff(this.pieces.some((q) => q.ownAir));
       if (this.heroCarried) letBackdropDown(this.pieces.reduce((k, q) => Math.max(k, q.backdropLow?.(this.pieceHost) ?? 0), 0), world.id, this.camera.y, vh, stripVh); // (ENG-W6LEAF: open air under a flight)
-      renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh, true);
+      renderScenery(ctx, world.id, this.camera.x - shakeX + this.pieces.reduce((k, q) => k + (q.drifts?.() ?? 0), 0), this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh, true);
       letBackdropDown(0);
       setBackdropTravel(null);
       setBackdropStop(Infinity);

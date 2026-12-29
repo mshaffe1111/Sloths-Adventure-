@@ -432,6 +432,8 @@ export interface StagePiece {
   comesIn?(): number;
   /** while it carries him through open air: how far the painted backdrop is let down to the bottom of the view (0..1, scenery.ts letBackdropDown) (ENG-W6LEAF) */
   backdropLow?(host: PieceHost): number;
+  /** (DIRECT-64) the country goes by while he is carried and the view stands: so far till now (px); every layer of the painted backdrop drifts by its own share of it. Unset: 0 (guardian.ts GuardianCast.drifts) */
+  drifts?(): number;
   /**
    * draws HIM this frame in a pose of this piece's own (4-7's moss: his painted slide frames turned to the slope, pieces/mossPiece.ts), in
    * place of the standard hero: true when it drew him. Asked where the engine draws him, after a kit's own poses; the first piece that

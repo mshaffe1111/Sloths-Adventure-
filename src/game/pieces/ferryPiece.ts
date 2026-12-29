@@ -11,7 +11,7 @@ import { GUARDIANS, type Guardian, type GuardDoes, type GuardHim, type GuardianC
 import { Ferry, FERRY, type FerryEvent, type FerryRound, type FerryRow, type Guest } from '../ferry.ts';
 import { GuardianPiece } from './guardianPiece.ts';
 import { sound } from '../audio.ts';
-import { CROCUS_ART, drawBough, drawCrocus, drawCrown, drawGuest, drawPads, foam, tailLine } from './ferryPaint.ts';
+import { CROCUS_ART, drawBough, drawCrocus, drawCrown, drawFish, drawGuest, drawPads, foam, tailLine } from './ferryPaint.ts';
 
 export interface FerryLaid { row: FerryRow; /** the floor's id */ id: number }
 /** THE RIVER GOES BY between two rounds: so far (px), so fast (px/s), and so it sets off (px/s²) */
@@ -35,7 +35,8 @@ export class FerryRule implements GuardRound {
   step(_dt: number, _him: GuardHim, tell: GuardTell) { for (; this.got > 0; this.got--) tell.got(); for (const x of this.bad.splice(0)) tell.missed(x); }
   again() { this.f = new Ferry(this.row, this.n, this.easy, this.need); this.got = 0; this.bad = []; }
   given() { this.f.give(); }
-  get glows() { const f = this.f; return f.mode === 'slam' && f.flown ? 1 : 0; /* (on his way up to the liana, and no other time: a lamp half lit for nothing sent READ-2 looking for its other half) */ }
+  /** a lamp is dark or lit, never half (the lead, 12-29): half lit it sent READ-2 looking for its other half */
+  readonly glows = 0;
 }
 const of = (g: Guardian): Ferry => (g.round as FerryRule).f;
 /** the way to s, for who knows it */
@@ -50,7 +51,7 @@ export const FERRYMAN: GuardianCast = {
   // THE TEETH ARE ALWAYS IN THE PICTURE: from him to the jaws' tip; and the liana, when he may be thrown to it
   look(g, p, view): FocusBox | null {
     const f = of(g), R = f.row, F = FERRY, two = g.i === 1; if (p.x < R.x + F.bank - 330) return null;
-    if (g.i === 2 && (g.part === 'end' || g.part === 'over') && (g.part === 'over' || g.t > 0.6)) return { x0: g.part === 'over' || g.t > 6.6 ? R.x + 40 : R.x - 130, x1: R.x + F.tip + 205, y0: R.y - 190, wide: view.h > view.w ? 1.5 : 1.2, y1: R.water + 50, rate: 2.6 };
+    if (g.i === 2 && (g.part === 'end' || g.part === 'over') && (g.part === 'over' || g.t > 0.6)) return { x0: g.part === 'over' || g.t > 6.6 ? R.x - 70 : R.x - 130, x1: R.x + F.tip + 205, y0: R.y - 190, wide: view.h > view.w ? 1.5 : 1.2, y1: R.water + 50, rate: 2.6 };
     const flies = two && ((g.round as FerryRule).hangs || p.y < R.y - 150), high = two ? Math.min(R.y - R.vine.up - R.vine.long + 150, flies ? p.y - 96 : Infinity) : R.y - 190;
     return { x0: Math.min(p.x - 40, R.x + F.root - (g.i === 2 ? 10 : 20)), x1: R.x + F.tip + (g.i === 2 ? AHEAD : 0), y0: high, wide: view.h > view.w ? 1.5 : 1.2, y1: R.water + (two ? 4 : 50), rate: 2.6 };
   },
@@ -69,12 +70,15 @@ export class FerryPiece extends GuardianPiece {
   readonly helps = true as const;
   readonly said: Array<{ t: number; round: number; what: FerryEvent | 'splash'; s: number; a: number }> = [];
   private toss: { in: number; up: number; vx: number } | null = null; /** thrown, he flies where he was thrown: a thumb held towards the teeth flew him straight back into them */ private flies: { vx: number; t: number } | null = null; private push = 0; private was = NaN; /** how far the tail stands up, 0 to 1 */ private stood = 0; private inside = false; /** how far his head is turned back, 0 to 1 */ private face = 0; /** water flung up, 1 to 0 */ private drops = 0; private shown = false; private shake = 0; /** his crown hops: he saw him as near as can be (1 to 0) */ private hop = 0; /** round two, since the last lamp (s), and how often Dot has said it */ private dark = 0; private told = 0; /** since her last word (s), and the bites she knows of */ private quiet = 0; private bitten = 0;
-  private thumb = { way: 0 as -1 | 0 | 1, for: 0 }; private hung = 0; /** the river runs past him (px) */ private ran = 0; /** how far he has swum from the bank (px), and how fast he goes */ private gone = 0; private speed = 0; private seen: Ferry; private readonly bank: Platform | undefined; /** in paint the far bank is a piece of ground like the first */ private readonly shore: Platform | undefined; private readonly bankX: number; private readonly vineX: number; private readonly vineY: number; private fetched = false;
+  private thumb = { way: 0 as -1 | 0 | 1, for: 0 }; private hung = 0; /** the river runs past him (px), and how fast now (px/s) */ private ran = 0; private runs = 0; /** the fish: how frightened (1 to 0), and how far they have fled (px) */ private fright = 0; private fled = 0; /** how far he has swum from the bank (px), and how fast he goes */ private gone = 0; private speed = 0; private seen: Ferry; private readonly bank: Platform | undefined; /** in paint the far bank is a piece of ground like the first */ private readonly shore: Platform | undefined; private readonly bankX: number; private readonly vineX: number; private readonly vineY: number; private fetched = false;
   constructor(readonly laid: FerryLaid, host: PieceHost, room: (r: NonNullable<GeneratedStage['room']>) => void, private readonly liana: Vine) {
     const row = laid.row; GUARDIANS.ferryman = { ...FERRYMAN, rounds: (g, easy) => ([1, 2, 3] as const).map((n) => new FerryRule(row, n, easy, (easy ? g.easyNeed : undefined) ?? g.need)) };
     super(row.guardian, host, room); this.seen = this.f; this.bank = host.platforms.find((q) => q.id !== laid.id && Math.abs(q.x + q.width - row.x - FERRY.bank) < 1); this.shore = row.painted ? host.platforms.filter((q) => q !== this.bank && q.id !== laid.id && q.y === row.y - 6)[0] : undefined; this.bankX = this.bank?.x ?? 0; this.vineX = liana.x; this.vineY = liana.bottomY; if (row.painted) CROCUS_ART.load(); this.passes();
   }
   /** how far the liana has come down for who needs it, 0 to 1 */ private low = 0; /** its end curls up out of his hands, so far (px): nobody hops to it, only the bite throws him there */ private curls = 0;
+  /** (its own evening: none of the world's leaves hangs over it, blue-green before an orange sky) */
+  get ownAir(): boolean { return !!this.laid.row.painted; }
+  drifts(): number { return this.laid.row.painted ? this.ran : 0; }
   /** in paint, and the picture is in */
   private get painted(): boolean { return !!this.laid.row.painted && CROCUS_ART.load(); }
   private get rule() { return this.g.round as FerryRule; }
@@ -115,7 +119,8 @@ export class FerryPiece extends GuardianPiece {
     this.face += ((f.turned ? 1 : 0) - this.face) * Math.min(1, dt * 11);
     if (this.toss && (this.toss.in -= dt) <= 0) { host.toss?.(this.toss.up, this.toss.vx); p.facing = this.toss.vx < 0 ? -1 : 1; this.flies = { vx: this.toss.vx, t: 0 }; this.toss = null; }
     else if (this.flies) { if (hangs || (this.flies.t += dt) > 1.2 || (this.flies.t > 0.1 && p.grounded)) this.flies = null; else p.vx = this.flies.vx; }
-    this.push = Math.max(0, this.push - dt * 1.6); this.shake = Math.max(0, this.shake - dt * 3); this.drops = Math.max(0, this.drops - dt * 1.5); this.hop = Math.max(0, this.hop - dt * 1.3); if (f.round === 3) this.ran += dt * (f.mode === 'swims' && f.lies && f.guests.length ? 150 : 20);
+    this.push = Math.max(0, this.push - dt * 1.6); this.shake = Math.max(0, this.shake - dt * 3); this.drops = Math.max(0, this.drops - dt * 1.5); this.hop = Math.max(0, this.hop - dt * 1.3); this.runs += ((f.round === 3 && f.mode === 'swims' && f.lies && f.guests.length ? 150 : 0) - this.runs) * Math.min(1, dt * 3); if (this.runs < 1) this.runs = 0; this.ran += dt * this.runs;
+    this.fright = Math.max(f.mode === 'slam' && f.t < 0.2 ? 1 : f.mode === 'bite' || Math.abs(f.turn) > 0.75 ? 0.7 : 0, this.fright - dt * 0.7); this.fled += dt * (16 + 330 * this.fright * this.fright);
     // (past the jaws there is only water: back on the bank, or on his back)
     if (!on && !hangs && p.y > Math.max(R.water, y) + 46 && p.x > R.x + F.bank - this.gone) { sound.playSplash(); this.say('splash', host); this.rule.tells('splash'); const back = this.gone < 1 ? { x: R.x + F.bank - 60, y: R.bank } : { x: R.x - 60, y: f.surface(R.x - 60) }; host.setBack(back.x, back.y, 'loss'); }
     // (upright his teeth are out of the picture from the bank: once, the picture goes over to them and comes back; any press ends it)
@@ -162,8 +167,8 @@ export class FerryPiece extends GuardianPiece {
     const f = this.f, R = f.row, F = FERRY, t = host.t;
     if (layer === 'front') { // the water before him
       for (const [i, g] of f.guests.entries()) this.guest(c, host, g, i); // (before Pokey, never behind him)
-      const v = host.view, x0 = Math.max(v.x, R.x + F.bank - this.gone), W = f.wave, swell = (x: number) => (W === null ? 0 : 66 * Math.exp(-(((x - R.x - W) / 62) ** 2)) * Math.min(1, (F.from + 60 - Math.abs(W)) / 60)); c.save(); const paint = this.painted; c.globalAlpha = paint ? 0.8 : 0.72; c.fillStyle = paint ? '#4a8086' : '#7d8790'; c.beginPath(); c.moveTo(x0, v.y + v.h); for (let x = x0; x <= v.x + v.w + 12; x += 12) c.lineTo(x, R.water - swell(x) + 4 * Math.sin(x * 0.03 + t * 1.6) + 10 * f.turn * Math.sin(x * 0.05 - t * 5) * Math.max(0, 1 - Math.abs(x - R.x) / 600)); c.lineTo(v.x + v.w, v.y + v.h); c.closePath(); c.fill();
-      c.globalAlpha = paint ? 0.9 : 0.5; c.strokeStyle = paint ? '#d6ece8' : '#e8ecef'; c.lineWidth = 3; c.beginPath(); for (let x = x0; x <= v.x + v.w + 12; x += 12) { const y = R.water - swell(x) + 4 * Math.sin(x * 0.03 + t * 1.6); if (x === x0) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke(); this.river(c, host); if (paint && !(f.round === 3 && f.mode === 'done' && f.t > 1.4 && f.t < 2)) { const lies = Math.cos(f.angle), left = this.gone < 1 && !f.stands ? F.root + 20 : F.root - 60; foam(c, R.x + left * lies, R.x + (F.neck + (f.mode === 'done' ? 60 : 40)) * lies, (x) => R.water - swell(x) + 4 * Math.sin(x * 0.03 + t * 1.6), t, Math.min(0.8, Math.abs(f.turn) * 0.7)); } c.restore(); return;
+      const v = host.view, x0 = Math.max(v.x, R.x + F.bank - this.gone - (this.painted ? 26 : 0)), W = f.wave, swell = (x: number) => (W === null ? 0 : 66 * Math.exp(-(((x - R.x - W) / 62) ** 2)) * Math.min(1, (F.from + 60 - Math.abs(W)) / 60)); c.save(); const paint = this.painted; c.globalAlpha = paint ? 0.7 : 0.72; c.fillStyle = paint ? '#4a8086' : '#7d8790'; c.beginPath(); c.moveTo(x0, v.y + v.h); for (let x = x0; x <= v.x + v.w + 12; x += 12) c.lineTo(x, R.water - swell(x) + 4 * Math.sin(x * 0.03 + t * 1.6) + 10 * f.turn * Math.sin(x * 0.05 - t * 5) * Math.max(0, 1 - Math.abs(x - R.x) / 600)); c.lineTo(v.x + v.w, v.y + v.h); c.closePath(); c.fill();
+      if (paint) { c.globalAlpha = 1; drawFish(c, x0 + 40, v.x + v.w, R.water, this.ran, this.fled, t); } c.globalAlpha = paint ? 0.9 : 0.5; c.strokeStyle = paint ? '#d6ece8' : '#e8ecef'; c.lineWidth = 3; c.beginPath(); for (let x = x0; x <= v.x + v.w + 12; x += 12) { const y = R.water - swell(x) + 4 * Math.sin(x * 0.03 + t * 1.6); if (x === x0) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke(); this.river(c, host); if (paint && !(f.round === 3 && f.mode === 'done' && f.t > 1.4 && f.t < 2)) { const lies = Math.cos(f.angle), left = this.gone < 1 && !f.stands ? F.root + 20 : F.root - 60; foam(c, R.x + left * lies, R.x + (F.neck + (f.mode === 'done' ? 60 : 40)) * lies, (x) => R.water - swell(x) + 4 * Math.sin(x * 0.03 + t * 1.6), t, Math.min(0.8, Math.abs(f.turn) * 0.7)); } c.restore(); return;
     }
     if (Math.abs(this.liana.x - R.x) < 1100) { // the bough the liana hangs from, right across the picture
       const v = host.view, L = this.liana, y = L.topY - 6, x0 = v.x - 20, x1 = v.x + v.w + 20; if (!this.painted || !drawBough(c, x0, x1, y - 6, L.x - 150)) { c.save(); c.fillStyle = this.painted ? '#7a5a3e' : '#74706c'; c.strokeStyle = this.painted ? '#3a2a20' : '#57534f'; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, y - 22); for (let x = Math.ceil(x0 / 40) * 40; x < x1; x += 40) c.lineTo(x, y - 24 + 5 * Math.sin(x * 0.021)); c.lineTo(x1, y - 22); c.lineTo(x1, y + 8); for (let x = Math.floor(x1 / 40) * 40; x > x0; x -= 40) c.lineTo(x, y + 8 + 4 * Math.sin(x * 0.017)); c.closePath(); c.fill(); c.stroke(); c.restore(); } }
@@ -224,6 +229,6 @@ export class FerryPiece extends GuardianPiece {
     this.says(c, g, hat, i, 0); c.restore();
   }
   /** the few words of one of the three */
-  private says(c: C, g: Guest, hat: number, i: number, up: number): void { const text = g.said < 1.4 ? 'Oh.' : hat > 0 ? ['Hello.', 'Room?', 'Morning.'][i % 3] : ''; if (!text) return; c.fillStyle = '#fffbe8'; c.strokeStyle = '#26262b'; c.lineWidth = 2; c.beginPath(); const wide = text.length * 5 + 12; c.roundRect(-wide, -112 - up, wide * 2, 30, 9); c.fill(); c.stroke(); c.fillStyle = '#26262b'; c.font = "700 18px 'Outfit', sans-serif"; c.textAlign = 'center'; c.fillText(text, 0, -91 - up); }
+  private says(c: C, g: Guest, hat: number, i: number, up: number): void { const text = this.f.mode === 'done' ? '' : g.said < 1.4 ? 'Oh.' : hat > 0 ? ['Hello.', 'Room?', 'Morning.'][i % 3] : ''; if (!text) return; c.fillStyle = '#fffbe8'; c.strokeStyle = '#26262b'; c.lineWidth = 2; c.beginPath(); const wide = text.length * 5 + 12; c.roundRect(-wide, -112 - up, wide * 2, 30, 9); c.fill(); c.stroke(); c.fillStyle = '#26262b'; c.font = "700 18px 'Outfit', sans-serif"; c.textAlign = 'center'; c.fillText(text, 0, -91 - up); }
 }
 export const FERRY_PIECE: PieceKind = { id: 'ferry', start: (stage, host) => (stage.ferry ? new FerryPiece(stage.ferry, host, (r) => { stage.room = r; }, stage.vines.find((v) => v.vineType !== 'tree_climb')!) : null) };
