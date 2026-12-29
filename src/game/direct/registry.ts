@@ -4,6 +4,7 @@
  * An id that is not listed gets exactly the stage it got before (registry.test.ts). The next direct level is one more line.
  */
 import { layDirect, withPatience, withRooms, withToyW4, withW4Extras, type DirectLevel, type Setting } from './lay.ts';
+import { LEVEL_110 } from './level110.ts';
 import { LEVEL_32 } from './level32.ts';
 import { LEVEL_33 } from './level33.ts';
 import { LEVEL_34 } from './level34.ts';
@@ -46,6 +47,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { LevelConfig } from '../types.ts';
 
 export const DIRECT_LEVELS: Record<string, DirectLevel> = {
+  [LEVEL_110.id]: LEVEL_110,
   [LEVEL_32.id]: LEVEL_32,
   [LEVEL_33.id]: LEVEL_33,
   [LEVEL_34.id]: LEVEL_34,
