@@ -20,6 +20,8 @@ export function hand99(e, _way, who, seed) {
       if ((idle -= 1 / 30) < 0) { idle = 2.5 + rnd() * 4; wait = 0.2 + rnd() * 0.5; const d = rnd(); if (d < 0.25) out.tap = true; else if (d < 0.5) { stray = 0.3 + rnd() * 0.7; way = rnd() < 0.5 ? 1 : -1; } return out; }
     }
     if ((p.grounded && (ask -= 1 / 30) <= 0) || !plan) { const n = it.plan(him); if (n) plan = n; ask = 0.2; }
+    // (a coal comes at him, and no lid in his hands: he hops over it)
+    if (p.grounded && !p.climbing && !it.held.some((i) => it.things[i].kind === 'lid')) { const c = q.tools.coals.find((o) => !o.home && Math.abs(o.y - p.y) < 40 && (p.x - o.x) * Math.sign(o.vx) > 0 && (p.x - o.x) / (o.vx - p.vx) < 0.24 + lag && Math.abs(o.x - p.x) < 150); if (c) { out[c.vx > 0 ? 'left' : 'right'] = true; out.press = out.jump = true; return out; } }
     const w = plan?.[0];
     // (on a vine with nothing thought out yet: down it)
     // (this hoard is behind him: on)
@@ -40,7 +42,7 @@ export function hand99(e, _way, who, seed) {
         low = p.grounded ? low + 1 : 0; if (low > 9) { up = false; return out; }
         // (over the edge: the thumb comes off, or he bounces on up there)
         // (he himself, not where a late thumb reckons he will be: the wall still held him, the thumb came off, and he never got up. ENG-W5D's hang)
-        if (p.x > to.x0 + 12 && P.x > to.x0) { if (p.grounded) { ask = 0; up = false; } else if (p.x < to.x0 + 60) out.right = true; return out; }
+        const lip = a + 100; if (p.x > lip + 12 && P.x > lip) { if (p.grounded) { ask = 0; up = false; } else if (p.x < lip + 60) out.right = true; return out; }
         out.jump = out.right = true;
         if (p.grounded && p.y <= to.floor + 6) { ask = 0; up = false; }
         return out;
@@ -55,7 +57,7 @@ export function hand99(e, _way, who, seed) {
     if (w.do === 'take' && p.grounded && t.y - p.y > 40) { out[t.x - p.x > 40 ? 'right' : 'left'] = true; return out; }
     if (w.do === 'take') { if (!t.free) { const c = m.places[it.state(him)?.him ?? 0]; out[c.x1 - t.x > 90 && (t.x - c.x0 < 90 || p.x > t.x) ? 'right' : 'left'] = true; return out; } go(t.x, 4); return out; }
     // (beside a filled shape a tap takes that thing out: a step away first)
-    if (w.do === 'put') { const k = q.row.shapes.findIndex((h, i) => Math.abs(h.x - p.x) < 76 && Math.abs(h.floor - p.y) < 40 && (it.filled(i) >= 0 || h.kind === t.kind)); if (k >= 0) { out[m.places[it.state(him)?.him ?? 0].x0 < q.row.shapes[k].x - 130 ? 'left' : p.x < q.row.shapes[k].x ? 'left' : 'right'] = true; return out; } out.tap = true; wait = 0.3 + slow; plan = null; return out; }
+    if (w.do === 'put') { const k = q.row.shapes.findIndex((h, i) => Math.abs(h.x - p.x) < 76 && Math.abs(h.floor - p.y) < 40 && (it.filled(i) >= 0 || h.kind === t.kind)); if (k >= 0) { out[m.places[it.state(him)?.him ?? 0].x0 < q.row.shapes[k].x - 130 ? 'left' : p.x < q.row.shapes[k].x ? 'left' : 'right'] = true; return out; } /* (it flies a little way before him: not over an edge, or he fetches it for ever) */ { const c = m.places[it.state(him)?.him ?? 0], to = p.x + p.facing * 85, mid = (c.x0 + c.x1) / 2; if ((to < c.x0 + 50 || to > c.x1) && Math.abs(p.x - mid) > 14 && c.sheds === undefined) { go(mid, 10); return out; } } out.tap = true; wait = 0.3 + slow; plan = null; return out; }
     // (in it goes from anywhere near, as he comes by; out only from right before it)
     if ((w.do === 'fit' && p.grounded && Math.abs(P.x - q.row.shapes[w.shape].x) < 46) || go(q.row.shapes[w.shape].x, 26)) { out.tap = true; wait = 0.3 + slow; plan = null; }
     return out;

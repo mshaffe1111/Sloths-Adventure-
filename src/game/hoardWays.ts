@@ -29,7 +29,7 @@ function* moves(r: Laid, m: HoardMap, s: State): Generator<[Move, State]> {
   for (const way of m.ways) {
     const made = (s.made ?? 0) | (way.makes === undefined ? 0 : 1 << way.makes);
     if (way.from !== s.him || (way.rope !== undefined && !((s.made ?? 0) & (1 << way.rope))) || (way.open !== undefined && !open(way.open)) || (way.needs && !s.held.some((i) => r.things[i].kind === way.needs)) || (way.also && !s.held.some((i) => r.things[i].kind === way.also) && !(way.unless !== undefined && s.at.includes(IN + way.unless)))) continue;
-    if (way.vine && s.held.length > 1) { const [old, ...rest] = s.held, low = m.places[way.to].floor > m.places[way.from].floor ? way.to : way.from; yield [{ do: 'go', way }, set(old, falls(r, m, s, old, low), rest, way.to, made)]; } else yield [{ do: 'go', way }, { ...s, him: way.to, made, at: way.sweeps !== undefined && !s.at.includes(IN + way.sweeps) ? s.at.map((q) => (q === way.from ? way.to : q)) : s.at }];
+    if (way.vine && s.held.length > 1) { const [old, ...rest] = s.held, low = m.places[way.to].floor > m.places[way.from].floor ? way.to : way.from; yield [{ do: 'go', way }, set(old, low === way.to ? falls(r, m, s, old, low) : low /* (on his way up it falls from no height: it lies there) */, rest, way.to, made)]; } else yield [{ do: 'go', way }, { ...s, him: way.to, made, at: way.sweeps !== undefined && !s.at.includes(IN + way.sweeps) ? s.at.map((q) => (q === way.from ? way.to : q)) : s.at }];
   }
   for (let i = 0; i < r.things.length; i++) {
     if (s.at[i] === s.him && s.held.length < 2) yield [{ do: 'take', thing: i }, set(i, HAND, [...s.held, i])];
@@ -57,12 +57,12 @@ export function wayOut(r: Laid, m: HoardMap, from: State): Move[] | null {
   return null;
 }
 /** every state he can bring about, and those from which there is no way to the end */
-export function deadEnds(r: Laid, m: HoardMap, from: State): { all: number; dead: State[] } {
+export function deadEnds(r: Laid, m: HoardMap, from: State): { all: number; dead: State[]; states: State[] } {
   const seen = new Map([[keyOf(from), from]]), back = new Map<string, string[]>(), todo = [from];
   while (todo.length) { const s = todo.pop()!; for (const [, to] of movesFrom(r, m, s)) { const k = keyOf(to), b = back.get(k); if (b) b.push(keyOf(s)); else back.set(k, [keyOf(s)]); if (!seen.has(k)) { seen.set(k, to); todo.push(to); } } }
   const good = new Set([...seen].filter(([, s]) => s.him === m.end).map(([k]) => k)), list = [...good];
   while (list.length) for (const k of back.get(list.pop()!) ?? []) if (!good.has(k)) { good.add(k); list.push(k); }
-  return { all: seen.size, dead: [...seen].filter(([k]) => !good.has(k)).map(([, s]) => s) };
+  return { all: seen.size, states: [...seen.values()], dead: [...seen].filter(([k]) => !good.has(k)).map(([, s]) => s) };
 }
 /** what must go home so that there is a way again: one thing, else two, else all that is not in his hands */
 export function comesHome(r: Laid, m: HoardMap, s: State, home: readonly number[]): number[] {

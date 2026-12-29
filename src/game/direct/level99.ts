@@ -20,6 +20,8 @@ export type Way99 = 'whole' | 'one' | 'two' | 'pipe' | 'shaft' | 'boards' | 'thr
 const style = 'moss_stone' as const, F = 1000, LOFT = F - 280, TOP = LOFT - 200, LEDGE = F - 230, LOW = LEDGE - 108, SKY = TOP - 40, /* (the ground goes on down out of the picture) */ DEEP = F + 220;
 /** the second room's own numbers (world x with the room at 0): it is also a toy by itself */
 export const H99 = { floor: F, loft: LOFT, ledge: LEDGE, vine: 810, start: 640, hot: 1010, cool: 1800, shape: 1988, door: 2080, step: 2420, low: 2580, hole: 2990, last: 3080 } as const;
+/** a ledge's lip stands out over the way up to it: who stands on it is up there (one px off the ledge he was `under` it on the map, and the way changed under him with every step) */
+const LIP = 46, UNDER = LEDGE + 14;
 interface Room { floors: Floor[]; climbs?: Beat['climbs']; hoard?: HoardRow; visit?: VisitRow; /** how long it is */ long: number; petals?: ReadonlyArray<readonly [number, number]> }
 const solid = (x0: number, x1: number, y: number, thin: number): Floor => ({ x0, x1, y, style, thin });
 /** a low roof over a passage, its middle and end */
@@ -30,7 +32,7 @@ const A = { sock: 330, hot: 560, cool: 1030, stick: 1200, step: 1460, lid: 1600,
 function one(): Room {
   const S = 0, C = 1, L = 2, P = 3, O = 4, G = A;
   const places: Place[] = [
-    { name: 'the porch', x0: 0, x1: G.hot, top: SKY, floor: F }, { name: 'under the ledge', x0: G.cool, x1: G.step, top: SKY, floor: F }, { name: 'the ledge', x0: G.step, x1: G.low, top: SKY, floor: LEDGE },
+    { name: 'the porch', x0: 0, x1: G.hot, top: SKY, floor: F }, { name: 'under the ledge', x0: G.cool, x1: G.step, top: UNDER, floor: F }, { name: 'the ledge', x0: G.step - LIP, x1: G.low, top: SKY, floor: LEDGE },
     { name: 'the passage', x0: G.low, x1: G.door, top: SKY, floor: LEDGE, sheds: L }, { name: 'the hooks', x0: G.door, x1: G.long, top: SKY, floor: LEDGE },
   ];
   const ways: Way[] = [
@@ -54,8 +56,8 @@ function one(): Room {
 const L = 0, H = 1, D = 2, R = 3, T = 4, E = 5, X = 6;
 export const HOARD_MAP: HoardMap = {
   places: [
-    { name: 'the loft', x0: 400, x1: 862, top: TOP, floor: LOFT }, { name: 'the hall', x0: 400, x1: H99.hot, top: LOFT + 14, floor: F }, { name: 'before the door', x0: H99.cool, x1: H99.door, top: LOFT + 14, floor: F }, { name: 'under the ledge', x0: H99.door, x1: H99.step, top: TOP, floor: F },
-    { name: 'the ledge', x0: H99.step, x1: H99.low, top: TOP, floor: LEDGE }, { name: 'the low passage', x0: H99.low, x1: H99.last, top: TOP, floor: LEDGE, /* (a coal takes it along) */ sheds: R }, { name: 'out', x0: H99.last, x1: 3420, top: TOP, floor: LEDGE },
+    { name: 'the loft', x0: 400, x1: 862, top: TOP, floor: LOFT }, { name: 'the hall', x0: 400, x1: H99.hot, top: LOFT + 14, floor: F }, { name: 'before the door', x0: H99.cool, x1: H99.door, top: LOFT + 14, floor: F }, { name: 'under the ledge', x0: H99.door, x1: H99.step, top: UNDER, floor: F },
+    { name: 'the ledge', x0: H99.step - LIP, x1: H99.low, top: TOP, floor: LEDGE }, { name: 'the low passage', x0: H99.low, x1: H99.last, top: TOP, floor: LEDGE, /* (a coal takes it along) */ sheds: R }, { name: 'out', x0: H99.last, x1: 3420, top: TOP, floor: LEDGE },
   ],
   ways: [
     { from: L, to: H, vine: true, at: H99.vine }, { from: H, to: L, vine: true, at: H99.vine },
@@ -90,13 +92,13 @@ export function two(/** a room of the whole level: he comes in from the left */ 
   };
 }
 /** IT WORKS WITHOUT HIM: a stick in a pipe he is too big for, and at the pipe's other end a hole with its lid on */
-const P2 = { shelf: 160, pipe: 560, stick: 860, end: 1040, hole: 1120, step: 1400, shape: 1560, door: 1656, hooks: 1800, back: 1900, long: 2000, /** its top, and the slit under it: a coal and a stick get through, not he */ top: F - 88, slit: 36, /** they go out just before its mouth: further, and they threw him back from it for ever, his lid up on the pipe */ coals: 496 } as const;
+const P2 = { shelf: 160, pipe: 560, stick: 930, end: 1040, hole: 1120, step: 1400, shape: 1560, door: 1656, hooks: 1800, back: 1900, long: 2000, /** its top, and the slit under it: a coal and a stick get through, not he */ top: F - 88, slit: 36, /** they go out just before its mouth: further, and they threw him back from it for ever, his lid up on the pipe */ coals: 496 } as const;
 function pipe(): Room {
   const I = 0, M = 1, R = 2, /* 3: in the pipe */ N = 4, T = 5, U = 6, O = 7, G = P2;
   const places: Place[] = [
     { name: 'the shelf', x0: 0, x1: G.shelf, top: SKY, floor: LEDGE }, { name: 'before the pipe', x0: G.shelf, x1: G.pipe, top: SKY, floor: F }, { name: 'on the pipe', x0: G.pipe - 12, x1: G.end + 12, top: SKY, floor: G.top },
-    { name: 'in the pipe', x0: G.pipe, x1: G.end, top: F - 60, floor: F, rolls: { shape: 0, to: M } }, /* (what lies between hole and pipe goes along; what lies beyond the hole stays) */ { name: 'by the pipe', x0: G.end, x1: G.hole - 10, top: SKY, floor: F, rolls: { shape: 0, to: M } }, { name: 'at the hole', x0: G.hole - 10, x1: G.step, top: SKY, floor: F },
-    { name: 'the ledge', x0: G.step, x1: G.door, top: SKY, floor: LEDGE }, { name: 'out', x0: G.door, x1: G.long, top: SKY, floor: LEDGE },
+    { name: 'in the pipe', x0: G.pipe, x1: G.end, top: F - 60, floor: F, rolls: { shape: 0, to: M } }, /* (what lies between hole and pipe goes along; what lies beyond the hole stays) */ { name: 'by the pipe', x0: G.end, x1: G.hole - 10, top: SKY, floor: F, rolls: { shape: 0, to: M } }, { name: 'at the hole', x0: G.hole - 10, x1: G.step, top: UNDER, floor: F },
+    { name: 'the ledge', x0: G.step - LIP, x1: G.door, top: SKY, floor: LEDGE }, { name: 'out', x0: G.door, x1: G.long, top: SKY, floor: LEDGE },
   ];
   const ways: Way[] = [
     { from: I, to: M, off: true, at: G.shelf - 20 }, { from: M, to: R, at: G.pipe - 30 }, { from: R, to: M, off: true, at: G.pipe + 20 }, { from: R, to: N, off: true, at: G.end - 20 }, { from: N, to: R, at: G.end + 30 }, { from: N, to: T, at: G.hole - 30 }, { from: T, to: N, at: G.hole + 10 },
@@ -177,7 +179,7 @@ const C3 = { land: 180, sock: 420, stick: 540, lid: 660, step: 960, hot: 1210, c
 function three(): Room {
   const I = 0, B = 1, U = 2, S = 3, O = 4, G = C3;
   const places: Place[] = [
-    { name: 'the step in', x0: 0, x1: G.land, top: SKY, floor: LEDGE }, { name: 'below', x0: G.land, x1: G.step, top: SKY, floor: F }, { name: 'up here', x0: G.step, x1: G.hot, top: SKY, floor: LEDGE },
+    { name: 'the step in', x0: 0, x1: G.land, top: SKY, floor: LEDGE }, { name: 'below', x0: G.land, x1: G.step, top: UNDER, floor: F }, { name: 'up here', x0: G.step - LIP, x1: G.hot, top: SKY, floor: LEDGE },
     { name: 'before the great door', x0: G.cool, x1: G.door, top: SKY, floor: LEDGE }, { name: 'out', x0: G.door, x1: G.long, top: SKY, floor: LEDGE },
   ];
   const ways: Way[] = [

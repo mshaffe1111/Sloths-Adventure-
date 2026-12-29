@@ -83,6 +83,8 @@ export class HoardTools {
       this.next[k] = c.every;
       this.coals.push({ x: s.x, y: s.floor, vx: way * c.v, vy: 0, turn: 0, home: false, row: k });
       out.push('coal');
+      // (what lies on its hole goes along too: a lid put down there lay behind every coal, and he never got to it)
+      for (const q of T.things) if (q.is === 'lies' && Math.abs(q.y - s.floor) < 30 && Math.abs(q.x - s.x) < 34) Object.assign(q, { is: 'falls', x: s.x + way * 16, vx: way * c.v, vy: -60, free: true });
     });
     for (let n = this.coals.length - 1; n >= 0; n--) {
       const c = this.coals[n], row = R.coals![c.row], s = R.shapes[row.from], way = Math.sign(row.to - s.x) as 1 | -1;
@@ -99,6 +101,11 @@ export class HoardTools {
       if (this.has('lid')) { c.home = true; c.vx = -way * row.v * 1.5; c.vy = -160; this.count.clangs++; out.push('clang'); }
       else if (this.back <= 0) { this.back = H.backs; this.way = way; this.count.bumps++; out.push('bump'); does.vy = -170; }
     }
-    if (this.back > 0) { this.back -= dt; does.vx = this.way * H.back; does.limp = true; }
+    if (this.back > 0) {
+      this.back -= dt; does.limp = true;
+      // (never from cool ground onto the hot floor: his sock hung in its place by then, and he sat there, and trotted off to where the room begins)
+      const h = this.row.hot, to = him.x + this.way * (H.back * dt + 16), on = (x: number) => !!h && x > h.x0 && x < h.x1;
+      does.vx = h && Math.abs(him.y - h.floor) < 60 && !on(him.x) && on(to) ? 0 : this.way * H.back;
+    }
   }
 }

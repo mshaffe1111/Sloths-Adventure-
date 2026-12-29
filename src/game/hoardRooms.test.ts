@@ -1,0 +1,104 @@
+/** 9-9's TWO NEW ROOMS on the real engine (direct/level99.ts; ENG-W6MUD): the pipe he is too big for, and the two shafts. */
+import './headlessDom.ts';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { chairToy } from './direct/chairsToy.ts';
+import { HOARD_TOY, hoardLayout } from './direct/hoardHarness.ts';
+import { level99, S99, type Way99 } from './direct/level99.ts';
+import { HAND, IN, settled, wayOut } from './hoardWays.ts';
+import { hoardFaults, TwoHands, type HoardRow } from './twoHands.ts';
+import type { HoardsPiece } from './pieces/twoHandsPiece.ts';
+import type { Setting } from './direct/lay.ts';
+// @ts-ignore (a plain .mjs tool: it goes into the built page as text)
+import { hand99 } from '../../tools/testlink/w99hand.mjs';
+
+const NAMES: Way99[] = ['one', 'two', 'pipe', 'shaft', 'boards', 'three'], P = S99.pipe, B = S99.boards, F = S99.floor, L = S99.ledge;
+const open = (way: Way99, set: Setting = 'normal') => {
+  const r = chairToy(HOARD_TOY, (s) => hoardLayout(s, way), set), q = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'twoHands') as unknown as HoardsPiece, X = S99.at[way as 'one'];
+  for (let k = 0; k < 6; k++) r.frame({});
+  const room = q.rooms[NAMES.indexOf(way)], it = room.it;
+  const hold = (i: number) => { Object.assign(it.things[i], { is: 'held', shape: -1, free: false }); it.held.push(i); };
+  return { r, q, room, it, X, hold, wait: (s: number, pad: Record<string, boolean> = {}) => { for (let k = 0; k < 30 * s; k++) r.frame({ ...pad }); } };
+};
+const STICK = 0, LID = 1;
+
+test('THE PIPE: with its lid on the hole nothing moves; he gets in at neither end, run, hop or push; the lid off, and the coals bring him his stick, out before the mouth', () => {
+  for (const set of ['normal', 'easy'] as const) {
+    const { r, it, X, wait } = open('pipe', set), T = it.things;
+    wait(6); assert.equal(T[STICK].x, X + P.stick); assert.equal(T[LID].is, 'in');
+    for (const [from, dir] of [[P.pipe - 60, 1], [P.end + 40, -1]] as const) {
+      r.stand(X + from, F);
+      for (let k = 0; k < 30 * 3; k++) { r.frame(dir > 0 ? { right: true } : { left: true }); assert.ok(r.p.x < X + P.pipe || r.p.x > X + P.end || r.p.y <= P.top + 2, `${set}: in the pipe at ${(r.p.x - X).toFixed(0)}, ${r.p.y.toFixed(0)}`); }
+    }
+    r.stand(X + P.hole, F); wait(0.3); r.frame({ punch: true }); wait(0.3);
+    assert.deepEqual([...it.held], [LID]);
+    // (he goes back over it, and there it is)
+    r.stand(X + P.pipe - 120, F); wait(5);
+    assert.ok(it.held.includes(STICK) || (T[STICK].is === 'lies' && T[STICK].x > X + P.shelf && T[STICK].x < X + P.pipe), `${set}: the stick ${T[STICK].is} at ${(T[STICK].x - X).toFixed(0)}`);
+  }
+});
+test('... and with his lid left up on the pipe he still gets by its mouth: the coals go out before it', () => {
+  const { r, it, X, hold, wait } = open('pipe'), T = it.things;
+  Object.assign(T[LID], { is: 'lies', shape: -1, x: X + P.pipe + 200, y: P.top, free: true }); hold(STICK);
+  r.stand(X + P.shelf + 60, F); let t = 0;
+  for (; t < 30 * 8 && r.p.y > P.top + 2; t++) r.frame({ right: true, ...(r.p.grounded && Math.abs(r.p.vx) < 5 ? { press: true, jump: true } : { jump: true }) });
+  assert.ok(t < 30 * 8, `after 8 s he is at ${(r.p.x - X).toFixed(0)}, ${r.p.y.toFixed(0)}`);
+  wait(0.1);
+});
+test('TWO SHAFTS: let go anywhere on the boards, facing either way, each thing falls into its own place by itself; the wrong one lies there; and what lies in the first cellar the coals roll over to the other', () => {
+  for (const [i, x0, x1] of [[LID, B.a0, B.a1], [STICK, B.b0, B.b1]] as const) for (const facing of [1, -1] as const) for (let x = x0 + (facing < 0 ? 40 : 10); x < x1 - (facing > 0 ? 40 : 10); x += 18) { // (at the very edge, facing the ground beside it, he lays it down there)
+    const { r, it, X, hold, wait } = open('boards'); hold(i); if (i === LID) it.things[STICK].x = X + 60;
+    r.stand(X + x, L); r.p.facing = facing; wait(0.1); r.frame({ punch: true }); wait(1.4);
+    assert.equal(it.things[i].is, 'in', `the ${it.things[i].kind} let go at ${x}, facing ${facing}: ${it.things[i].is} at ${(it.things[i].x - X).toFixed(0)}`);
+  }
+  const { r, it, X, hold, wait } = open('boards'); hold(STICK); it.things[LID].x = X + 60;
+  r.stand(X + B.hole - 20, L); wait(0.1); r.frame({ punch: true }); wait(1.2);
+  assert.equal(it.things[STICK].is === 'in', false, 'a stick is no lid');
+  wait(6); assert.ok(it.things[STICK].is === 'lies' && it.things[STICK].x > X + B.b0, `the coals have it at ${(it.things[STICK].x - X).toFixed(0)}`);
+});
+test('NO DEAD END, on the engine: from every place of the two new rooms, whatever he holds, wherever the rest lies, somebody slow is on his way within 15 s, and out', () => {
+  for (const way of ['pipe', 'boards'] as const) for (const set of ['normal', 'easy'] as const) {
+    const row = level99(set).beats[NAMES.indexOf(way)].hoard!, m = row.map!, places = m.places.map((_, i) => i).filter((i) => i !== m.end), all: Array<{ him: number; at: number[] }> = [];
+    const where = (i: number) => [HAND, ...row.shapes.flatMap((s, k) => (s.kind === row.things[i].kind ? [IN + k] : [])), ...places];
+    for (const him of places) for (const a of where(0)) for (const b of where(1)) if (m.places[him].name !== 'in the pipe') all.push({ him, at: [a, b] });
+    // (every eleventh of them, others on Easy; the whole list was played on 12-29: tools' law, 1047 on each setting)
+    for (let n = set === 'easy' ? 5 : 0; n < all.length; n += 11) {
+      const { him, at } = all[n], { r, it, X, hold } = open(way, set), mid = (i: number, off = 0) => { const p = m.places[i]; return Math.max(p.x0 + 24, Math.min(p.x1 - 24, (p.x0 + p.x1) / 2 + off)); };
+      r.stand(mid(him), m.places[him].floor);
+      at.forEach((a, i) => { if (a === HAND) hold(i); else if (a >= IN) Object.assign(it.things[i], { is: 'in', shape: a - IN, x: row.shapes[a - IN].x, y: row.shapes[a - IN].floor, free: false }); else Object.assign(it.things[i], { is: 'lies', shape: -1, x: mid(a, 60 * i - 10), y: m.places[a].floor, free: true }); });
+      const h = hand99(r.e, null, 'late', 1); let best = Infinity, still = 0, k = 0;
+      for (; k < 30 * 90 && r.p.x < m.places[m.end].x0 + 20; k++) {
+        const p = h.pad(); r.frame({ left: p.left, right: p.right, up: p.up, down: p.down, punch: p.tap, press: p.press, jump: p.jump });
+        const s = r.p.grounded ? it.state({ x: r.p.x, y: r.p.y, facing: 1, climbing: false }) : null, left = s && wayOut(row, m, s);
+        if (left && left.length < best) { best = left.length; still = 0; } else still++;
+        assert.ok(still < 30 * 15, `${way} ${set}: from '${m.places[him].name}', ${JSON.stringify(at)}: nothing done for 15 s, '${h.last}' at ${(r.p.x - X).toFixed(0)}, ${r.p.y.toFixed(0)}`);
+      }
+      assert.ok(r.p.x >= m.places[m.end].x0, `${way} ${set}: from '${m.places[him].name}', ${JSON.stringify(at)}: not out`);
+    }
+  }
+});
+test('a thing may begin in a shape: it must lie exactly there; lost, it is there again; one just taken out does not go back in at a second tap', () => {
+  const row: HoardRow = { things: [{ kind: 'lid', x: 300, floor: 0, in: 0 }], shapes: [{ kind: 'lid', x: 300, floor: 0 }], doors: [] };
+  assert.deepEqual(hoardFaults(row), []);
+  assert.match(hoardFaults({ ...row, things: [{ ...row.things[0], x: 310 }] }).join(), /not in shape 0/);
+  const it = new TwoHands(row, () => 0), him = { x: 300, y: 0, facing: 1 as const, climbing: false };
+  assert.equal(it.tap(him)?.[0].what, 'out'); assert.deepEqual(it.tap(him), [], 'felt late, tapped twice: it stays in his hand');
+  for (let k = 0; k < 20; k++) it.step(1 / 30, him);
+  assert.equal(it.tap(him)?.[0].what, 'fits', '... and half a second later he may put it back');
+  Object.assign(it.things[0], { is: 'lost', shape: -1, t: 0.1 }); for (let k = 0; k < 9; k++) it.step(1 / 30, him);
+  assert.equal(it.filled(0), 0);
+});
+test('on paper the coals of an open hole empty the pipe, and those of a covered one do not', () => {
+  const m = level99('normal').beats[2].hoard!.map!, name = (n: number) => m.places[n]?.name, pipe = m.places.findIndex((p) => p.name === 'in the pipe');
+  assert.equal(name(settled(m, { him: 0, at: [pipe, IN], held: [] }).at[0]), 'in the pipe');
+  assert.equal(name(settled(m, { him: 0, at: [pipe, HAND], held: [1] }).at[0]), 'before the pipe');
+});
+test('A VINE GOES THROUGH LOOSE BOARDS AND THROUGH NO OTHER FLOOR, and loose boards hold him', () => {
+  let n = 0;
+  for (const b of level99('normal').beats) for (const c of (b.climbs ?? []) as Array<{ x: number; top: number; bottom: number }>) {
+    const over = b.floors!.filter((f) => f.x0 < c.x && f.x1 > c.x && f.y >= c.top - 2 && f.y < c.bottom - 2);
+    for (const f of over) { n++; assert.ok((f.thin ?? 99) <= 16 && b.hoard!.loose?.some((q) => q.floor === f.y && q.x0 <= c.x && q.x1 >= c.x), `${b.name}: the vine at ${c.x} goes through a floor that is not loose`); }
+  }
+  assert.ok(n >= 4, `${n}`);
+  const { r, X, wait } = open('boards'); r.stand(X + B.hole, L); wait(2); assert.ok(Math.abs(r.p.y - L) < 1);
+});
