@@ -1,4 +1,4 @@
-/** WHO'S HIGHER? (whosHigher.ts, direct/eagleHarness.ts; ENG-W5G): 4-10 anew, gray, on the real engine. The page's list of what could go wrong under a child's thumb (bosses-3-4.md) is this file's */
+/** WHO'S HIGHER? (whosHigher.ts, direct/eagleHarness.ts; ENG-W5G): 4-10 anew, on the real engine. The page's list of what could go wrong under a child's thumb (bosses-3-4.md) is this file's */
 import './headlessDom.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';

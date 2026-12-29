@@ -1,5 +1,5 @@
 /**
- * WHO'S HIGHER?: 4-10 anew, GRAY (whosHigher.ts, whosHigherArt.ts on guardian.ts; W8-PITCH-2's page bosses-3-4.md, idea A; the lead 12-29; ENG-W5G).
+ * WHO'S HIGHER?: 4-10 anew, painted (whosHigher.ts, whosHigherHer.ts, whosHigherArt.ts on guardian.ts; W8-PITCH-2's page bosses-3-4.md, idea A; the lead 12-29; ENG-W5G).
  * `window.__play('8-77')`, `?fixture=eagle`, or its own page (tools/testlink/build.py --toy eagle); in no world's list. THE WORDS ARE THE BUILDER'S, for the toy alone, but Dot's lines and "Excuse me", which are the page's, and "Do I look like a branch?", which is W8-PITCH-2's.
  * A toy HARNESS (generalitycheck.ts exempts *Harness.ts).
  */

@@ -20,5 +20,7 @@ I had asked for seven new pictures. None is needed: **4-6's eagle is cut into a 
 
 She stays the bird he knows from 4-6, and her poses run into one another instead of jumping. Cut from 360 px frames: at three times the density she is a little soft.
 
-## Order
-She, her five answers, nest, egg and chick: done, first stills `first-upright.jpg`, `first-sideways.jpg`. Next the wind, her shadow and the chimes; the hall last, quiet and cool behind him.
+## All of it is in (12-29)
+She, her five answers, nest, egg, chick; then her shadow (a bird's, lying on the stones, no ring), the wind, the chimes, and the hall: she is dark and he is orange, so the old sunset is cooled to a pale dusk, its brown wood and its second nest left out. Floor and walls are 4-9's stones: 4-9 climbs her spire, and this is its top. `tools/art/w4-410/hall.py`, one sheet, 1412 x 1924, 226 KB.
+
+Two marks in 4-6's own pictures cleaned on the way, in my copy only: a gray smear at the seam of the wind's tile, and the straight cut foot of its crown.

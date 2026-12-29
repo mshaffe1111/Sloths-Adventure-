@@ -512,12 +512,12 @@
    ]
   },
   "eagle": {
-   "the engine asks for it on every stage; a gray toy has none of it": [
+   "the engine asks for it on every stage; this toy brings its own hall": [
     "flora/flowers-atlas.webp",
     "flora/plants-atlas.webp",
     "proto/props-atlas.webp"
    ],
-   "the gray toy stands in World 4's place: its bough kit is drawn flat instead (pieces/grayPiece.ts)": [
+   "it stands in World 4's place: its bough kit is not laid here (whosHigherArt.ts paints the floor)": [
     "kits/w4.webp"
    ]
   }

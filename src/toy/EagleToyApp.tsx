@@ -1,4 +1,4 @@
-/** WHO'S HIGHER?: 4-10 anew, gray, all three rounds: python3 tools/testlink/build.py --toy eagle (direct/eagleHarness.ts; ENG-W5G) */
+/** WHO'S HIGHER?: 4-10 anew, all three rounds: python3 tools/testlink/build.py --toy eagle (direct/eagleHarness.ts; ENG-W5G) */
 import React from 'react';
 import { EAGLE_TOY, eagleLayout } from '../game/direct/eagleHarness.ts';
 import { GuardianPage, type GuardPlaces } from './GuardianPage.tsx';
