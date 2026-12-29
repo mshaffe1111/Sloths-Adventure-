@@ -3,6 +3,7 @@
  * pose runs into the next. That he is above her shows on HER: eyes wide, crest flat, beak up, and she blushes. Only the eyes and the blush are by code: the laughs are in her face.
  * `S.h` is the height of her back; everything below is in the world's px about the middle of it, facing right, and turned by `S.d`.
  */
+import { fillAt, keptGradient } from './artKit.ts';
 import type { Sky } from './whosHigher.ts';
 import { HER } from './whosHigherSheet.ts';
 
@@ -53,15 +54,16 @@ export function drawEgg(c: G, x: number, y: number, a: number, out = 0, t = 0) {
 }
 /** her nest, about the middle of its rim; what lies in it is drawn between the two halves */
 export function drawNest(c: G, x: number, y: number, a: number, inside: () => void) { const im = herPic(); if (!im) return; c.save(); c.translate(x, y); c.rotate(a); c.imageSmoothingQuality = 'high'; put(c, im, 'nest', 0.43); inside(); put(c, im, 'rim', 0.43); c.restore(); }
+const OWN = {}, glow = (c: G, k: number, from: number, stops: ReadonlyArray<readonly [number, string]>) => keptGradient(OWN, k, () => { const g = c.createRadialGradient(0, 0, from, 0, 0, 1); for (const [u, col] of stops) g.addColorStop(u, col); return g; });
 function face(c: G, P: Pose) {
   const x = 36, y = -4; if (P.eye > 0.02) {
     const k = P.eye, rx = 5 + 5.5 * k, ry = 5 + 7 * k; c.save(); c.globalAlpha = Math.min(1, k * 2);
     // (the frown goes: feathers over it)
-    { const g = c.createRadialGradient(x - 3, y - 3, 8, x - 3, y - 3, 19); g.addColorStop(0, '#c3c7d1'); g.addColorStop(0.55, 'rgba(195,199,209,.95)'); g.addColorStop(1, 'rgba(195,199,209,0)'); c.fillStyle = g; c.beginPath(); c.arc(x - 3, y - 3, 19, 0, 7); c.fill(); }
+    c.beginPath(); c.arc(x - 3, y - 3, 19, 0, 7); fillAt(c, glow(c, 0, 0.42, [[0, '#c3c7d1'], [0.55, 'rgba(195,199,209,.95)'], [1, 'rgba(195,199,209,0)']]), x - 3, y - 3, 19);
     c.lineWidth = 1.8; c.strokeStyle = INK; c.fillStyle = '#fffaf0'; c.beginPath(); c.ellipse(x, y - 2, rx, ry, 0, 0, 7); c.fill(); c.save(); c.clip();
     const ix = x + P.look.x * 0.9, iy = y - 2 + P.look.y; c.fillStyle = '#d98f1f'; c.beginPath(); c.arc(ix, iy, 6.4 - 1.2 * P.crest, 0, 7); c.fill(); c.fillStyle = '#f2b843'; c.beginPath(); c.arc(ix, iy + 1.4, 4.2 - 0.8 * P.crest, 0, 7); c.fill(); c.fillStyle = INK; c.beginPath(); c.arc(ix, iy, 3.2 - P.crest, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(ix + 1.8, iy - 2, 1.5, 0, 7); c.fill();
     if (P.lid > 0) { const h = ry * 2 * P.lid; c.fillStyle = '#b3b8c4'; c.fillRect(x - rx - 2, y - 2 - ry - 2, rx * 2 + 4, h + 2); c.beginPath(); c.moveTo(x - rx, y - 2 - ry + h); c.lineTo(x + rx, y - 2 - ry + h); c.stroke(); }
     c.restore(); c.lineCap = 'round'; c.lineWidth = 1.1; c.beginPath(); c.ellipse(x, y - 2, rx, ry, 0, 0, 7); c.stroke(); c.lineWidth = 2.8; c.beginPath(); c.ellipse(x, y - 2, rx, ry, 0, Math.PI * 1.02, Math.PI * 1.98); c.stroke(); c.restore();
   }
-  if (P.blush > 0) { const g = c.createRadialGradient(x - 16, y + 12, 1, x - 16, y + 12, 10); g.addColorStop(0, `rgba(226,96,104,${0.6 * P.blush})`); g.addColorStop(1, 'rgba(226,96,104,0)'); c.fillStyle = g; c.beginPath(); c.arc(x - 16, y + 12, 10, 0, 7); c.fill(); }
+  if (P.blush > 0) { c.save(); c.globalAlpha = P.blush; c.beginPath(); c.arc(x - 16, y + 12, 10, 0, 7); fillAt(c, glow(c, 1, 0.1, [[0, 'rgba(226,96,104,.6)'], [1, 'rgba(226,96,104,0)']]), x - 16, y + 12, 10); c.restore(); }
 }

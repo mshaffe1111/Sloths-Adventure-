@@ -18,7 +18,7 @@ export const EAGLE_SKY: SkyRow = { x0: X0, x1: X1, floor: F, lanes: [170, 450, 7
 const room = { x0: X0, x1: X1, roams: true as const };
 const MAMA = '...Mama?';
 export const EAGLE_ROW: GuardianRow = {
-  cast: 'eagle', name: 'Sky Sovereign', need: 2, end: { moments: [[1.6, 'crack'], [2.6, 'hatch'], [8, 'laughs']], lasts: 10 },
+  cast: 'eagle', name: 'Sky Sovereign', won: 'COME UP ANY TIME.', /* (she began with "Nothing climbs my cliffs.") */ need: 2, end: { moments: [[1.6, 'crack'], [2.6, 'hatch'], [8, 'laughs']], lasts: 10 },
   rounds: [{ start: 300, floor: F, room }, { start: 300, floor: F, room, comes: 'stays', need: 3, easyNeed: 2 }, { start: 300, floor: F, room, comes: 'stays', need: 1, easyNeed: 1 }],
   words: [
     { when: 'opens', round: 0, text: 'Nothing climbs my cliffs.' }, { when: 'cue', cue: 'wake', round: 0, who: 'Dot', text: 'Her wind! Open your leaf!' }, { when: 'cue', cue: 'sinks', round: 0, who: 'Pokey', text: 'Excuse me.', cuts: true }, { when: 'cue', cue: 'bucks', round: 0, text: 'Off. Off! OFF!', cuts: true }, { when: 'cue', cue: 'bump', text: 'That is my stomach.', cuts: true }, { when: 'free', round: 0, text: 'You are standing where I land.' }, { when: 'help', round: 0, who: 'Dot', text: 'Up on her wind, then onto her back!' },
