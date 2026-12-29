@@ -43,12 +43,13 @@ Written 11:56 AM ET, Tue 12-29. Read NOTES.md first. He lives in a toy (id 2-70)
 | first bite | he | Ptoo! Still fur. |
 | after a bite | Dot | Be on his tail when he bites! |
 | 12 s without a lamp | Dot | Lure him! Then back to his tail! |
-| help | Dot | Lure him! Then back to his tail! |
+| help | Dot | Go close! When he gapes, run back! |
 | won | he | My jaw is tired. Is that the village? |
 | three opens | Dot | They're coming along! Keep him level! |
 | each steps on | the three | Hello. / Room? / Morning. |
 | first wave | Dot | A wave! To the front, then back! |
-| help | Dot | They go one way. You go the other! |
+| the first one is on | Dot | They go one way. You go the other! |
+| help | Dot | Stand where nobody else stands! |
 | one falls in | he who fell | Oh. |
 | given on Easy | he | Oh, hold on tight, then. |
 | the end | he | Upside down! / It stays crooked. |
