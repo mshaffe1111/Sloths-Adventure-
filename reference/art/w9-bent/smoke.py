@@ -65,6 +65,11 @@ def eyes(n, shut):
     save(n, np.dstack([c, a * 255]), 90, 60, 4 / D)
 def glow(n, q, c, p):
     y, x = np.mgrid[0:q * 2, 0:q * 2].astype(np.float32); v = np.clip(1 - np.hypot(x - q + .5, y - q + .5) / q, 0, 1); t = v[..., None] ** .8; k = np.array(c[0], np.float32) * (1 - t) + np.array(c[1], np.float32) * t; save(n, np.dstack([k, v ** p * 255]), q, q)
+def lit():
+    """the light inside the last hole, in the hole's own shape (mount.py's: 3 dots a px): brightest low in its middle, amber at its broken rim"""
+    i = np.asarray(Image.open(out + '/tr-hole.png').convert('RGBA')).astype(np.float32); ox, oy = json.load(open(out + '/at.json'))['hole'][:2]; m = ((i[..., :3].mean(-1) < 30) & (i[..., 3] > 200)).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)); k, lab, st, _ = cv2.connectedComponentsWithStats(m); m = cv2.morphologyEx((lab == 1 + np.argmax(st[1:, 4])).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    d = cv2.distanceTransform(m, cv2.DIST_L2, 5); y, x = np.mgrid[0:m.shape[0], 0:m.shape[1]].astype(np.float32); r = np.hypot((x / 3 - ox) / 62, (y / 3 - oy - 22) / 88); t = ss(1.05 - r)[..., None] * (.35 + .65 * ss(d / 26))[..., None]; c = np.array((126, 58, 34.)) * (1 - t) + np.array((252, 186, 96.)) * t; t = ss((.62 - r) / .6)[..., None]; c = c * (1 - t) + np.array((255, 236, 184.)) * t
+    save('lit', np.dstack([c, cv2.GaussianBlur(m.astype(np.float32), (0, 0), .8) * 255]), ox * 3, oy * 3, 3 / D)
 if __name__ == '__main__':
     smoked('sit', 'sits'); smoked('sit-shut', 'shut'); smoked('turn', 'turn'); smoked('stand', 'idle'); smoked('offer', 'punch_2'); smoked('push', 'mega_1'); smoked('duck', 'bounce_squash'); smoked('fly', 'apex', low=.8)
     for i in range(8): smoked(f'run{i}', f'run_{i}', low=.8)
@@ -73,7 +78,7 @@ if __name__ == '__main__':
     for j in (0, 1): soft(f'mist{j}', 560, 128, [(60 + 440 * (i + .5) / 22 + r.uniform(-10, 10), 62 + r.uniform(-14, 10), r.uniform(52, 84) * (1 - .4 * abs(i / 10.5 - 1) ** 2)) for i in range(22)], (164, 138, 170), (240, 208, 206), .86, k=1)
     for j in (0, 1, 2): L = [(60 + 26 * math.cos(i * 2.4 + j) * r.uniform(.3, 1), 60 + 22 * math.sin(i * 2.4 + j) * r.uniform(.3, 1), r.uniform(22, 36)) for i in range(8)]; soft(f'soot{j}', 120, 120, L, (22, 18, 26), (92, 78, 90), 1.); soft(f'puff{j}', 120, 120, L, (164, 146, 170), (250, 236, 230), 1.)
     a = hero('apex'); sooty('black', 'apex', ((106, 39, 9.8), (127, 41, 7.8)), False); sooty('black-shut', 'apex', ((106, 39, 9.8), (127, 41, 7.8)), True); eyes('eyes', False); eyes('eyes-shut', True)
-    glow('light', 150, ((236, 150, 70), (255, 244, 206)), 1.15); glow('spark', 12, ((255, 196, 92), (255, 250, 224)), .9)
+    lit(); glow('light', 150, ((236, 150, 70), (255, 244, 206)), 1.15); glow('spark', 12, ((255, 196, 92), (255, 250, 224)), .9)
     J = json.load(open(out + '/at.json')); J = {k: v for k, v in J.items() if not k.startswith('sm-')}; J.update(A); json.dump(J, open(out + '/at.json', 'w'))
     S = Image.new('RGB', (2000, 1500), (74, 62, 92)); x = y = m = 0
     for n in A:

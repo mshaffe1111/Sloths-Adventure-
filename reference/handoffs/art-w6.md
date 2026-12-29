@@ -3,6 +3,16 @@
 **On again since Mon 12-28, 12:36 PM: 9-2, whole.**
 Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper as ONE commit on their newest hash; my branch only carries it (take the hash, never the carrier).
 
+
+## 9-6 and 9-7 in paint (Tue 12-29, 11:46 AM ET)
+**Order of the day (the lead):** 9-6, 9-7, 9-5, then 9-9 and 3-10; what is gray becomes paint, carved from our own ($0; for anything that needs Hugging Face: number and price first, buy nothing).
+- **9-6 ASH FIELDS: handed over and joined.** ENG-W9HEAT has f2818b4679 and has put the level in its place (1265008e6b). The lead: "the warmest picture of World 9". Two small wishes of the lead's (wet mud; something in the black wall when held upright) are a third, small commit.
+  Makers: `reference/art/w9-coat/` cats.py (bodies, heads; `wet()` is the light on the mud), things.py, pack.py, ashground.py; `tools/art/w9/ashfield.py` (sky). Code: coatPaint.ts, coatPaintData.ts (made), the skin `w9field` in sheetSkin.ts (`firm`: the strip's own edge; `veins`: the glowing pieces stand in this rock, in rows further down, w810FaceArt.ts).
+- **9-7 VENT RIDING: all of it in paint**, tree made from 4935292759 (ENG-STEPFOOT). Makers `reference/art/w9-bent/`: trees.py, mount.py, smoke.py (the visitor of smoke is Pokey's own poses blown out of puffs; table, chairs, mist, soot, the light in the last hole), day.py (the look over the day: he himself in six clouds, out of the levels' own pictures), pack.py. Code: bentPaint.ts, bentPaintData.ts (made), hooks in bentTreePiece.ts, smokeTable.ts, bentDayLook.ts, bentSleepers.ts.
+  Page: `TOY=bentp npx vite build -c tools/testlink/vite.testlink.config.ts`; played by `node tools/testlink/bentplay.mjs <out> --toy whole --thumb look --page bentp` (WITHOUT `--toy whole` it stands at the first tree: this page has only the whole level).
+- **Red at both until the join, on purpose:** a new sky ('w9field', 'w9dusk') shows red in dressUse.test.ts until its level has its row in FAR_BY_STAGE.
+- **Next:** 9-5 (ENG-W5H), 9-9 (ENG-W6MUD), 3-10 (ENG-W6HERD): open each on its built page, make the list, carve. For the bosses: src/assets/w6to10/props/guardiansfree.webp, nine calm paintings of the freed guardians, used nowhere (the lead).
+
 ## 9-3: painted whole, handed over
 `c4bd720503adff80ca0bb65bc3dbd177c4cebfae` on ENG-W9FIRE's 6a97c5c77 (first round 19b9da60f, joined by them in 188c1d745). ENG-W9FIRE sends the one hash to the lead. **They must put `reference/art/w9-stick/firePiece-warn.patch` into their firePiece.ts, else the old pale warning shows; not confirmed yet.**
 - In it: insect, branch, holes, warning, roof, lava's layers, morning, pot. Page w93p, stage 9-58. Pictures: `reference/art/w9-stick/in-the-level-*.webp`, `holes-sideways.webp`, `warning-sideways.webp`.

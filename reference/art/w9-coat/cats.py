@@ -55,11 +55,16 @@ def head(m, coat=False):
 # --- the bodies
 def room(w, h, at): S.W, S.H, S.AT = w, h, at; yy, xx = np.mgrid[0:h * S.K, 0:w * S.K].astype(np.float32); S.X, S.Y = (xx + .5) / S.K - at[0], (yy + .5) / S.K - at[1]
 blank = lambda: np.zeros((S.H * S.K, S.W * S.K, 4), np.float32)
+def wet(C, d, seed):
+    """wet, not chocolate (the lead, 12-29): the coat darkens to where the water has run, and the light lies in a few soft streaks along its back"""
+    k = S.K; s = cv2.GaussianBlur(np.clip(d, 0, 40).astype(np.float32), (0, 0), 4. * k); g = np.gradient(s); up, side = np.clip(g[0] * k, -1, 1), np.clip(g[1] * k, -1, 1); ins = np.clip(d * 2 + .5, 0, 1); u = np.clip(-up * 1.7 + side * -.25, 0, 1) * np.clip(1 - d / 30, 0, 1) ** .8; S.over(C, np.float32((44, 25, 20)), u * .74 * ins)
+    r = np.random.default_rng(seed + 7); w = d.shape[1]; q = np.arange(0, w + 13 * k, 13 * k); n = cv2.GaussianBlur(np.interp(np.arange(w), q, r.random(len(q))).astype(np.float32)[None, :], (0, 0), 2.4 * k); lit = np.clip((up * .92 + side * .4 - .42) * 4, 0, 1); fat = 2.5 * np.clip((n - .40) * 4, 0, 1)
+    S.over(C, np.float32((252, 230, 200)), np.clip((fat - np.abs(d - 8.4)) * 1.1, 0, 1) * lit * (fat > .2) * .78)
 def mud(C, pts, seed, drips=(), lay=None):
     """mud over him, inside a closed line; `drips`: (x, y, long, wide)"""
     P = F.loop(pts); m = S.shape(P); 
     for x, y, l, w in drips: m = np.maximum(m, S.shape(F.loop([(x - w, y - 4), (x + w, y - 4), (x + w * .55, y + l * .5), (x + w * .75, y + l * .8), (x, y + l + 1), (x - w * .75, y + l * .8), (x - w * .55, y + l * .5)])))
-    d = S.dist(m); S.over(C, S.INK, np.clip((d + 2.2) * 2 + .5, 0, 1)); S.over(C, mudcolor(d, S.X, S.Y, seed, S.K).astype(np.float32), np.clip(d * 2 + .5, 0, 1)); return d
+    d = S.dist(m); S.over(C, S.INK, np.clip((d + 2.2) * 2 + .5, 0, 1)); S.over(C, mudcolor(d, S.X, S.Y, seed, S.K).astype(np.float32), np.clip(d * 2 + .5, 0, 1)); wet(C, d, seed); return d
 def folds(C, lines, d=None):
     """where the coat is too large for her: a dark fold, and a lit edge beside it"""
     for l in lines:
@@ -90,7 +95,7 @@ def asleep():
 def ball():
     """the upper one of a pile: rolled up, round, 104 long, 96 high, flat enough on top to stand on"""
     C = blank(); mud(C, [(-40, 1), (-51, -18), (-52, -48), (-44, -76), (-28, -92), (-6, -96), (16, -96), (34, -90), (48, -72), (53, -44), (50, -16), (40, 1), (0, 2.4)], 15, ((-26, -1, 7, 3.6), (14, -1, 8, 3.8))); folds(C, [[(-34, -62), (-14, -70), (6, -60)], [(20, -92), (30, -74), (28, -54)]]); runs(C, [(-12, -95, 24, 4.6), (12, -95, 32, 5), (-36, -80, 24, 4.2)])
-    S.limb(C, [(-44, -30, 7), (-30, -14, 7.4), (0, -7, 7.6), (26, -8, 7)], (), root=.10, toes=0.); X, Y = S.X, S.Y; near = (C[..., 0] > 150) & (Y > -36); band = (np.sin((X + 60) / 5.2) > .1) & near; C[..., :3] = np.where(band[..., None], np.array((66, 42, 34.)), C[..., :3]); return np.clip(C, 0, 255)
+    S.limb(C, [(-44, -30, 7), (-30, -14, 7.4), (0, -7, 7.6), (26, -8, 7)], (), root=.10, toes=0.); X, Y = S.X, S.Y; near = (C[..., 0] > 150) & (Y > -36) & (X > -44); band = (np.sin((X + 60) / 5.2) > .1) & near; C[..., :3] = np.where(band[..., None], np.array((66, 42, 34.)), C[..., :3]); return np.clip(C, 0, 255)
 def neck():
     """the paw at his neck"""
     C = blank(); S.limb(C, [(42, -60, 11), (58, -44, 9.6), (60, -57, 8.4), (49, -68, 9)], s_, root=.2, spots=((.40, .1, 2, 1.2), (.56, -.2, 1, 1.2)), toes=math.pi + .5); return np.clip(C, 0, 255)
@@ -128,7 +133,7 @@ def only(names):
     global s_
     s_ = S.spots_()[1]; AT = json.load(open(out + '/at.json')); room(260, 290, (130, 260))
     for n in [n for n in names if n.startswith('head-')]: head('sleep' if n == 'head-hood' else n[5:], n == 'head-hood').save(f'{out}/{n}.png')
-    for n in [n for n in names if not n.startswith('head-')]: i, b = trim(S.out(np.clip(globals()[n](), 0, 255))); i.save(f'{out}/body-{n}.png'); AT[n] = [S.AT[0] * S.K - b[0], S.AT[1] * S.K - b[1], *i.size]
+    for n in [n for n in names if not n.startswith('head-')]: i, b = trim(S.out(np.clip(globals()[{'coat': 'coated', 'sit': 'sit'}.get(n, n)](), 0, 255))); i.save(f'{out}/body-{n}.png'); AT[n] = [S.AT[0] * S.K - b[0], S.AT[1] * S.K - b[1], *i.size]
     json.dump(AT, open(out + '/at.json', 'w'))
 if __name__ == '__main__' and len(sys.argv) > 3: only(sys.argv[3].split(','))   # (one body anew: python3 cats.py <repo> <out> neck,ball)
 elif __name__ == '__main__':
