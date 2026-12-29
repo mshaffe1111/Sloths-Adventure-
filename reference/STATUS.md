@@ -25,6 +25,15 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**12:24 PM, Tue 12-29, lane look. The five of 0.10.30 (Matt told: merge ready between 3 and 4 PM):**
+- **9-1 PLAYED** 5f5e9ef73b2e4ee77447b47bbcac7deb5d4114c6; READ-1 yes, blind 0 of 2. **9-3 PLAYED** e58e2858983b8071005dc1a18c767fddf707e1a0 (CHECKED: four plays 146.6 s, no heart lost; Matt's page 1798563967-21e1). Both joined on REL-52's side copy 8e9a03b8b52e5d6f67d057ec5994bc0a85e4b381, into the base when lock, draw check and World 9's 64 files are green.
+- **9-2:** b93b5bb0739ebbf3933afc76725dcd222c20d188 = two commits (c413d8ff20, b93b5bb073) on 78528b7a22. READ-2: both rooms IN. Mine (toy w92p, not w92): child upright home, pictures clean; slow sideways, never, child Easy run.
+- **9-4:** cure a161d295302f9bebd620672700c0bf650a784471 (he looks where the ball comes from, thumb on or off; free once only; also 9-3's wince). READ-1 plays the dark rooms; then I play the whole and 9-3 once more.
+- **9-8:** eb4f67f03034fb64fcf42a57652d8162512e7e0c (REPORTED: eight children upright 166 to 189 s, 2 to 5 catches; 1-4 equal in 2,816 strokes). READ-2 sideways by 12:50 PM; my plays after 9-2.
+**Side levels:** 9-5 cf6ab24b1f stranger READY: YES (SCOUT-W7); lump waits 1.5 s, petals at most 6 on a screen, words: about 1:30 PM. 9-6 cbfe91c896 (without the coat a bump costs a heart, hot stretch 370): about 1:30 PM; DIRECT-65 plays it cold. 9-7 in paint b1de78b7f3 in test; then SCOUT-W7 (whole) and ENG-W5T (first ten trees cold). 9-9 668fbe0373: ENG-W5T "the richest of World 9"; six rulings (9-1's flick on the stick, reach, two boxes, gate seen first, one sock, the friend looks out twice).
+**Guardians:** 2-10 a6cc0e070f played by me (child 117, ordinary 96, sloppy 96 s, nobody lost a heart): end must read, passengers' words, waterline, a careless one loses 1 to 2. 1-10 23c5f74b45 face YES, body a hose: belly, thickness, arcs. S-1 5a9b678408 painted whole, YES; hedge grows and never floats, red glow goes, bite pose. 4-10 b93b5bb073 MAY BE PAINTED. 3-10 a237ab2cbc painted into the level (not seen yet). 5-10 00724ca6df (cup costs a heart, faces). 9-10 2011d7e6e2 (he hits it back). Nothing to buy.
+**After the release:** dead kits: LIST.md b3d107861d read by me; pictures, vain fetches and catalogs go now on ENG-W6LEAF's branch, World 1's sheet is proved next, the roller's kits wait for a new day (30 living tests).
+
 **12:05 PM, Tue 12-29. The five of 0.10.30 (told Matt: merge ready between 3 and 4 PM):**
 - **9-1 PLAYED: 5f5e9ef73b2e4ee77447b47bbcac7deb5d4114c6** (CHECKED: late and child, both ways up, all out; child 156 and 152 s; pictures clean). Matt's page 1798563684-e31c. REL-52 joins it.
 - **9-2 REOPENED (11:55):** hopping on the spot inside floor 23 never gets out (ENG-W5G's own find). New hash about 12:45 PM, then I play it, READ-2 plays floor 23 and the jaws.
