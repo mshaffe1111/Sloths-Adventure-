@@ -136,11 +136,20 @@ test('struck, he is carried to the old roots, tumbling, and is safe there; the f
 test('through: he looks at Pokey, and for a second and a half nothing else happens', () => {
   const t = there(), H = roomIn(t); H.gives(); let s = 0; while (!H.log.some((q) => q.what === 'grows shut') && s < 5) { t.sim.frame({}); s += DT; } assert.ok(s >= 1.5 && s < 2.2, `${s}`); run(t, 1.6); assert.ok(H.it.done); assert.ok(H.it.depth.every((d) => d === 0)); assert.ok(t.sim.p.x <= R.x - HALF + 2, 'and it has put him out');
 });
-test('NO DEAD END: from wherever he is, whatever is bitten, whoever has just been struck or has lost a life is through his round in the end; and what is bitten stays', () => {
+test('NO DEAD END: from wherever he is, whatever is bitten, whoever has just been struck or has lost a life never has 15 s in which nothing he does brings him nearer (a bite that takes, the arm coming, the way standing open), and what is bitten stays', () => {
+  const NEARER = /^(bite|root|arm|the way is open|his arm|it hangs|only a stump|withers|through)/; // (not a nibble of round two's hedge: that grows again)
   for (const from of [0, 1, 2]) for (const x of [R.roots[0] + 24, R.x - 60, R.x - 23]) for (const life of [false, true]) {
     const t = there(from), H = roomIn(t), host = (t.sim.e as unknown as { pieceHost: PieceHost }).pieceHost; t.sim.p.x = from === 2 ? 540 + (x - R.roots[0]) : x; if (from < 1) { H.it.depth[2] = 5; H.it.depth[3] = 5; H.it.inARow = 3; } if (from === 1) { H.way.done = 2; H.way.bitten = 1; } if (life) { const was = JSON.stringify(H.it.depth); t.q.respawn(host); if (from < 1) assert.equal(JSON.stringify(H.it.depth), was); if (from === 1) assert.equal(H.way.done, 2); }
-    const cast = GUARDIANS.thornbark; let s = 0; for (; s < 90 && t.q.g.i === from && !['seam', 'end'].includes(t.q.g.part); s += DT) { const p = t.sim.p, d = cast.knows!(t.q.g, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: true, pushes: 0 }); t.sim.frame({ ...(d.goes ? (d.goes > 0 ? { right: true } : { left: true }) : {}), ...(d.punch && Math.round(s * 30) % 10 === 0 ? { punch: true } : {}) }); }
-    assert.ok(s < 90, `round ${from + 1} from ${x}${life ? ', a life lost' : ''}`);
+    const cast = GUARDIANS.thornbark; let s = 0, quiet = 0, worst = 0, seen = H.log.length; for (; s < 240 && t.q.g.i === from && !['seam', 'end'].includes(t.q.g.part); s += DT) { quiet += DT; for (seen = Math.min(seen, H.log.length); seen < H.log.length; seen++) if (NEARER.test(H.log[seen].what)) quiet = 0; worst = Math.max(worst, quiet); const p = t.sim.p, d = cast.knows!(t.q.g, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: true, pushes: 0 }); t.sim.frame({ ...(d.goes ? (d.goes > 0 ? { right: true } : { left: true }) : {}), ...(d.punch && Math.round(s * 30) % 10 === 0 ? { punch: true } : {}) }); }
+    if (process.env.SAY) console.log(from + 1, x, life, `through in ${s.toFixed(0)} s, longest without a step nearer ${worst.toFixed(1)} s`);
+    assert.ok(worst < 15, `round ${from + 1} from ${x}${life ? ', a life lost' : ''}: ${worst.toFixed(1)} s with nothing nearer`); assert.ok(s < 240, `round ${from + 1} from ${x}: never through`);
+  }
+});
+test('and he who has understood nothing yet, walks up to it and only bites, or bites with right held, is never 15 s without the arm or a bite that takes', () => {
+  for (const from of [0, 1, 2]) for (const right of [false, true]) {
+    const t = there(from), H = roomIn(t); let quiet = 0, worst = 0, seen = H.log.length;
+    for (let i = 0; i < 30 * 60 && t.q.g.i === from && t.q.g.part === 'plays'; i++) { const p = t.sim.p, at = from === 0 ? H.it.near(p.x, p.y, p.facing) : p.x > R.x - 50 || from === 2; t.sim.frame({ ...(right || !at ? { right: true } : {}), ...(i % 10 === 0 ? { punch: true } : {}) }); quiet += DT; for (seen = Math.min(seen, H.log.length); seen < H.log.length; seen++) if (/^(bite|root|arm|the way is open|his arm|it hangs|withers|through)/.test(H.log[seen].what)) quiet = 0; worst = Math.max(worst, quiet); }
+    if (process.env.SAY) console.log(`round ${from + 1}, right ${right}: ${worst.toFixed(1)} s`); assert.ok(worst < 15, `round ${from + 1}: ${worst.toFixed(1)} s`);
   }
 });
 test('every danger is to be seen 0.9 s before it comes, on both settings', () => { assert.ok(HEDGE.red >= 0.9 && HEDGE.redEasy >= 0.9); assert.ok(LASH.red - LASH.lands >= 0.9 && LASH.second >= 0.9); assert.ok(WAY.red >= 0.9); });

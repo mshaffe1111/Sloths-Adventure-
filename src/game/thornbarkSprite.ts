@@ -69,7 +69,7 @@ export const warmFreedThornbark = (): void => { free.active(); };
 /** HE IS HIMSELF AGAIN (the lead, 12-26 and 12-29; W8-PITCH-2), with a sprig on his head where the thorns were; a little lighter than he is painted, for the story's veil. False: his picture is not there yet */
 export function freedThornbark(ctx: CanvasRenderingContext2D): boolean {
   if (!free.still(ctx, 'sits')) return false;
-  ctx.save(); ctx.shadowBlur = 0; ctx.shadowColor = 'transparent'; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= 0.35; free.still(ctx, 'sits', ''); ctx.restore();
+  ctx.save(); ctx.shadowBlur = 0; ctx.shadowColor = 'transparent'; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= 0.5; free.still(ctx, 'sits', ''); ctx.restore();
   ctx.scale(0.25, 0.25); ctx.translate(-246, -512); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; for (const [x, y, long, turn] of [[338, 14, 44, -2.2], [342, 13, 50, -1.2], [345, 15, 34, -0.35], [150, 134, 34, -2.4], [156, 128, 36, -1.3], [104, 196, 30, -2.6], [108, 190, 30, -1.6]] as const) leaf(ctx, x, y, long, turn);
   ctx.restore(); return true;
 }
