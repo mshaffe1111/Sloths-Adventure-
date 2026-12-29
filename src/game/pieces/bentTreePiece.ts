@@ -700,16 +700,20 @@ export class BentTreePiece implements StagePiece {
     const q = tipAt(this.bend);
     // (after the goodbye: Dot, both hands on a leaf, flying backwards for all she is worth)
     if (this.blownT >= 0) { ctx.save(); ctx.globalAlpha = this.lent; const w = this.bend.side, x = r.x + q.x + w * 34, y = r.floor + q.y - 8; ctx.strokeStyle = '#6a6a74'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(r.x + q.x, r.floor + q.y); ctx.lineTo(x, y + 6); ctx.stroke(); drawDotFrame(ctx, flyFrame(t * 1.6), x, y + Math.sin(t * 30) * 1.5, 0.5, w === 1 ? -1 : 1); ctx.restore(); return; }
-    const s = -this.bend.side, x = r.x + q.x + s * 54, y = r.floor + q.y + 20;
-    ctx.save(); ctx.globalAlpha = 0.85 * this.lent; ctx.fillStyle = ctx.strokeStyle = '#ffffff'; ctx.lineCap = 'round'; ctx.lineWidth = 9;
-    ctx.beginPath(); ctx.ellipse(x, y - 34, 20, 26, s * 0.35, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x + s * 10, y - 68, 18, 0, 7); ctx.fill();
-    for (const d of [-8, 8]) { ctx.beginPath(); ctx.moveTo(x - s * 12, y - 46 + d); ctx.quadraticCurveTo(x - s * 34, y - 34 + d, x - s * 56, y - 30 + d); ctx.stroke(); }
+    const s = -this.bend.side, x = r.x + q.x + s * 60, y = r.floor + q.y + 34, tip = { x: r.x + q.x + s * 6, y: r.floor + q.y - 4 };
+    ctx.save(); ctx.globalAlpha = this.lent; ctx.lineCap = 'round';
+    // (a rim round all of it, so that white on a light sky is somebody and not a patch)
+    for (const [c, m] of [['#aeb0c0', 5], ['#ffffff', 0]] as const) {
+      ctx.fillStyle = ctx.strokeStyle = c;
+      ctx.beginPath(); ctx.ellipse(x, y - 34, 18 + m / 2, 26 + m / 2, s * 0.42, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x + s * 13, y - 68, 17 + m / 2, 0, 7); ctx.fill();
+      ctx.lineWidth = 9 + m; for (const d of [-9, 9]) { ctx.beginPath(); ctx.moveTo(x - s * 6, y - 50 + d * 0.6); ctx.quadraticCurveTo(x - s * 34, y - 66 + d, tip.x, tip.y + d * 0.7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x + s * 4 + d * 0.8, y - 14); ctx.quadraticCurveTo(x + s * 18 + d, y - 4, x + s * 10 + d, y + 10); ctx.stroke(); }
+    }
     ctx.restore();
   }
   private ghost(ctx: CanvasRenderingContext2D) {
     const s = this.smoke!, r = this.at!;
     ctx.save();
-    ctx.globalAlpha = 0.62 * (s.flies ? 1 : Math.min(1, s.t * 4)); ctx.fillStyle = ctx.strokeStyle = '#ffffff'; ctx.lineCap = 'round';
+    ctx.globalAlpha = 0.85 * (s.flies ? 1 : Math.min(1, s.t * 4)); ctx.fillStyle = ctx.strokeStyle = '#ffffff'; ctx.lineCap = 'round';
     let x = r.x, y = r.floor - BENT.tall, vy = -s.up;
     if (s.flies && s.to !== undefined) { const u = Math.min(1, s.t / s.for); x = r.x + s.x! + s.vx * s.for * u * u; y = r.floor + s.y! + (s.to + 34 - s.y!) * u * u; }
     else if (s.flies) for (let q = 0; q < s.t; q += 1 / 60) { vy += (vy < 0 ? PHYS.gravUp : PHYS.gravDown) / 60; x += s.vx / 60; y += vy / 60; }
@@ -717,9 +721,11 @@ export class BentTreePiece implements StagePiece {
       const q = tipAt(s.bend); x += q.x; y = r.floor + q.y;
       ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(r.x, r.floor); ctx.quadraticCurveTo(r.x, r.floor - BENT.tall * 0.7, x, y); ctx.stroke();
     }
-    ctx.lineWidth = 9; ctx.beginPath(); ctx.ellipse(x, y - 34, 20, 26, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x, y - 68, 18, 0, 7); ctx.fill();
     const w = s.flies ? Math.sin(s.t * 14) * 14 : 26;
-    for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + d * 14, y - 46); ctx.quadraticCurveTo(x + d * 44, y - 40 + w * d * (s.flies ? 1 : d), x + d * 62, y - 62 - w * d * (s.flies ? 1 : -d)); ctx.stroke(); }
+    for (const [c, m] of [['#aeb0c0', 5], ['#ffffff', 0]] as const) {
+      ctx.fillStyle = ctx.strokeStyle = c; ctx.lineWidth = 9 + m; ctx.beginPath(); ctx.ellipse(x, y - 34, 20 + m / 2, 26 + m / 2, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x, y - 68, 18 + m / 2, 0, 7); ctx.fill();
+      for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + d * 14, y - 46); ctx.quadraticCurveTo(x + d * 44, y - 40 + w * d * (s.flies ? 1 : d), x + d * 62, y - 62 - w * d * (s.flies ? 1 : -d)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x + d * 8, y - 14); ctx.lineTo(x + d * 11, y + 4); ctx.stroke(); }
+    }
     ctx.restore();
   }
   /** the mist far under him goes with the breath, too: a little and back, a little and back, and then all of it */

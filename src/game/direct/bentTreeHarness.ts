@@ -115,7 +115,7 @@ function upperTrees(m: { x: number; y: number }): Half {
   up.land = W;
   // WALK 3: the one of smoke goes ahead of him, up and down, and sits down at its table. There stands the still tree: none at all
   const [still, ...rest] = laid(W.x + 2200, W.floor, { breath: 'row', still: { table: 215 }, flag: true, back: 100, front: 445 } as Partial<BentTreeRow>, [
-    { dx: 165, up: 260, breath: true, back: 80 }, { dx: 330, up: 455, breath: true, back: 96 }, { dx: 165, up: 260, breath: true, back: 118, bed: true }, { dx: -310, up: 450, breath: true, back: 118 }, // it breathes again: the wind, near, and somebody's bed: softly, and then wait for the wind to the left; and the last mouth
+    { dx: 165, up: 260, breath: true, back: 80 }, { dx: 330, up: 455, breath: true, back: 96 }, { dx: 165, up: 260, breath: true, back: 118, bed: true }, { dx: 310, up: 450, breath: true, back: 118 }, // it breathes again: the wind, near, and somebody's bed: softly, and then wait for the wind; and the last mouth
   ]), e = rest[rest.length - 1];
   e.mouth = { x: e.x + LEVEL.mouth.dx, y: e.floor - LEVEL.mouth.up, light: true };
   const all = [...rows, still, ...rest];
