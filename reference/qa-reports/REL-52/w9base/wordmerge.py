@@ -24,6 +24,22 @@ def merge(o,b,t):
         if '<<<<<<<' in out: return None,r.stdout
         print('   (both added at one place: ours, then theirs, x%d)'%both)
     return ''.join(eval(l) for l in out.split('\n') if l),None
+def cut(l):
+    """a line's code and its comment"""
+    q=None; i=0
+    while i<len(l):
+        c=l[i]
+        if q:
+            if c=='\\': i+=1
+            elif c==q: q=None
+        elif c in '\'"`': q=c
+        elif l.startswith('//',i) and (i==0 or l[i-1]!=':'): return l[:i],l[i:]
+        i+=1
+    return l,''
+def hidden(r,o,t):
+    """what is code on either side and stands behind a // in the settled lines (9-3's branchHot, 12-28)"""
+    n=lambda x: re.sub(r'\s+',' ',x).strip(); code=[n(cut(l)[0]) for x in (o,t) for l in x.split('\n')]; live=' '.join(n(cut(l)[0]) for l in r.split('\n'))
+    return [q for l in r.split('\n') for q in re.split(r'(?<=;)\s',re.sub(r'^//\s*(\([^()]*\)|\[[^\]]*\])?\s*','',n(cut(l)[1]))) if len(q)>11 and q.endswith(';') and q not in live and any(q in c for c in code)]
 bad=0
 for f in sys.argv[1:]:
     s=open(f).read()
@@ -35,6 +51,8 @@ for f in sys.argv[1:]:
             bad+=1; print(f'-- {f}: LEFT, both sides changed the same words:'); 
             for h in re.findall(r'<<<<<<<.*?\n(.*?)\|\|\|\|\|\|\|.*?\n(.*?)=======\n(.*?)>>>>>>>',why,flags=re.S): print('   OURS  ',''.join(eval(l) for l in h[0].split('\n') if l)[:300].replace('\n','⏎')); print('   BASE  ',''.join(eval(l) for l in h[1].split('\n') if l)[:300].replace('\n','⏎')); print('   THEIRS',''.join(eval(l) for l in h[2].split('\n') if l)[:300].replace('\n','⏎'))
             return m[0]
+        h=hidden(r,o,t) if re.search(r'\.(ts|tsx|mjs|js)$',f) else []
+        if h: bad+=1; print(f'-- {f}: LEFT, code would stand behind a comment:'); [print('   ',q[:200]) for q in h]; return m[0]
         print(f'-- {f}: settled'); return r
     s=re.sub(r"<<<<<<< [^\n]*\n(.*?)\|\|\|\|\|\|\| [^\n]*\n(.*?)=======\n(.*?)>>>>>>> [^\n]*\n",one,s,flags=re.S); open(f,'w').write(s)
 print('left:',bad)
