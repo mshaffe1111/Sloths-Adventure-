@@ -21,7 +21,7 @@ export interface HoardRow {
   /** cracks he walks over and a thing does not */
   cracks?: ReadonlyArray<{ x0: number; x1: number; floor: number }>;
   /** a coal that rolls out of shape `from` (its thing lies on the hole: none comes) to `to`, along the floor there: `every` s, `v` px/s. It sweeps along what lies loose, and him, unless he holds the lid before him */
-  coals?: ReadonlyArray<{ from: number; to: number; every: number; v: number }>;
+  coals?: ReadonlyArray<{ from: number; to: number; every: number; v: number; /** what he lets fall at this open hole, or up to so far before it on the coals' way (px), it spits out behind it: they do not take it along */ spits?: number }>;
   /** a floor so hot that only the sock gets over it: without it he is so far in, sits down, and trots back the way he came (hoardTools.ts). No heart */
   hot?: { x0: number; x1: number; floor: number };
   /** A PIPE a coal and a thing get through and he does not: the block over the slit is a floor of the level, `top` its top; who came down along its corner with a foot over it was in it, for good (pieces/twoHandsPiece.ts rock) */
@@ -73,7 +73,7 @@ export const HANDS2 = {
    *  its shapes lie at least `off` from it (px), so it is a wall before he is there */
   door: 20, moves: 0.25, shuts: 0.14, under: 26, off: 86, /** he is so far past a door that falls shut behind him (px) */ gone: 70, /** two things on the floor lie so far from each other (px) */ apart: 34,
 } as const;
-export interface Thing { kind: ThingKind; x: number; y: number; vx: number; vy: number; is: 'lies' | 'held' | 'falls' | 'in' | 'lost' | 'gone'; /** which shape it is in */ shape: number; /** he may take it up */ free: boolean; t: number; /** it falls down a shaft into this shape */ into?: number; /** on a hook */ hung?: boolean }
+export interface Thing { kind: ThingKind; x: number; y: number; vx: number; vy: number; is: 'lies' | 'held' | 'falls' | 'in' | 'lost' | 'gone'; /** which shape it is in */ shape: number; /** he may take it up */ free: boolean; t: number; /** it falls down a shaft into this shape */ into?: number; /** it falls from his hand (no coal has it) */ mine?: boolean; /** on a hook */ hung?: boolean }
 export interface HandsHim { x: number; y: number; facing: 1 | -1; climbing: boolean }
 export type HandsEvent = { what: 'takes' | 'puts' | 'throws' | 'lands' | 'fits' | 'out' | 'lost' | 'home' | 'calls' | 'hangs' | 'goes'; thing: number } | { what: 'opens' | 'shuts'; door: number } | { what: 'rope'; rope: number };
 
@@ -126,7 +126,7 @@ export class TwoHands {
   }
   private drop(i: number, him: HandsHim, ahead: number, vx: number, vy: number) {
     this.held.splice(this.held.indexOf(i), 1);
-    Object.assign(this.things[i], { is: 'falls', x: this.wall(him.x, him.x + him.facing * ahead, him.y - 26), y: him.y - 26, vx, vy, free: false, hung: false, into: undefined });
+    Object.assign(this.things[i], { is: 'falls', x: this.wall(him.x, him.x + him.facing * ahead, him.y - 26), y: him.y - 26, vx, vy, free: false, hung: false, into: undefined, mine: true });
   }
   /** a tap. Null: none of this rule's business */
   tap(him: HandsHim, /** this he does not put down here (the sock he is in) */ keeps?: ThingKind): HandsEvent[] | null {
@@ -176,6 +176,8 @@ export class TwoHands {
         // (the hot floor is too hot for a thing as well: it hops off, to the side he goes back to. A sock out there and he without it: nobody would ever fetch it)
         const h = this.row.hot;
         if (y >= f && h && Math.abs(f - h.floor) < 4 && q.x > h.x0 - 24 && q.x < h.x1 + 24) { Object.assign(q, { y: f, vx: this.hotSide * H.hopsOff, vy: -H.trotHop, free: false }); return; }
+        const spit = y >= f && q.mine ? this.row.coals?.find((c) => { const s = this.row.shapes[c.from], way = Math.sign(c.to - s.x), on = (q.x - s.x) * way; return !!c.spits && this.filled(c.from) < 0 && Math.abs(f - s.floor) < 4 && on > -34 && on < c.spits; }) : undefined;
+        if (spit) { Object.assign(q, { y: f, vx: -Math.sign(spit.to - this.row.shapes[spit.from].x) * H.hopsOff, vy: -H.trotHop, free: false }); return; }
         // (never one on top of the other: it rolls off to the side with room)
       if (y >= f) { const on = this.things.find((o) => o !== q && o.is === 'lies' && Math.abs(o.y - f) < 3 && Math.abs(o.x - q.x) < H.apart); if (on) { const to = on.x + (q.x >= on.x ? 1 : -1) * H.apart, a = this.wall(q.x, to, f - 14); q.x = Math.abs(a - on.x) >= H.apart - 1 && this.floor(a, f - 1) === f ? a : this.wall(q.x, 2 * on.x - to, f - 14); }
         Object.assign(q, { y: f, vx: 0, vy: 0, is: 'lies' }); out.push({ what: 'lands', thing: i }); }

@@ -9,5 +9,4 @@
 - **Words** (W8-PITCH-1, reference/design/v2/w9-words.md on t-w8-pitch-1): map "Full hands", Dot, journal, card. Not in the level yet: it has no way file and is in no world's list.
 
 ## Known, and left as it is
-- Who drops the stick off the pipe's end before he has covered the hole sees the coals take it back through the pipe: about 9 s to fetch it again (the page's law says about 6). Every other miss costs 1 to 7 s.
 - A sideways slide of over 30 px is a step, not a tap; up it is a hop. Never nothing.

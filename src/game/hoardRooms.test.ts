@@ -153,3 +153,7 @@ test('a flick beside a vine takes hold of it for a moment, and costs him nothing
 test('THE STICK NEVER STAYS IN THE SLIT between the cellars: he covers the hole while it is on its way, and it rolls on out to where he can take it', () => {
   for (let at = B.a1 - 4; at <= B.b0 + 4; at += 12) { const { r, it, X, wait } = open('boards'); Object.assign(it.things[LID], { is: 'in', shape: 0, x: X + B.hole, y: F, free: false }); Object.assign(it.things[STICK], { is: 'lies', x: X + at, y: F, free: true }); r.stand(X + 60, L); wait(2); assert.ok(it.things[STICK].is === 'lies' && it.things[STICK].x >= X + B.b0 + 4, `from ${at} it lies at ${(it.things[STICK].x - X).toFixed(0)}`); r.stand(X + B.vineB, F); for (let k = 0; k < 40 && !it.held.length; k++) r.frame({ left: true }); assert.deepEqual([...it.held], [STICK], `from ${at}`); }
 });
+test('HE LETS THE STICK FALL OFF THE PIPE\'S END, the hole open: it is spat out on his side, beyond the hole, and lies there; no coal takes it back through the pipe', () => {
+  for (let x = P.end - 70; x <= P.end + 60; x += 10) { const { r, it, X, hold, wait } = open('pipe'); hold(LID); hold(STICK); r.stand(X + x, x < P.end + 12 ? P.top : F); r.p.facing = 1; r.frame({ punch: true }); wait(6);
+    const s = it.things[STICK]; assert.ok(s.is === 'held' || (s.is === 'lies' && (s.x > X + P.hole + 34 || (s.y === P.top))), `from ${x}: ${s.is} at ${(s.x - X).toFixed(0)}, ${s.y}`); }
+});

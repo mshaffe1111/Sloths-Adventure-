@@ -46,3 +46,10 @@ test('A THUMB THAT ONLY LIES THERE puts nothing down: it rests, creeps up to 14 
     assert.equal(it.held.length, 2, `${ms} ms, ${dx}, ${dy}, half ${side}`); assert.ok(Math.abs(r.p.x - S99.at.boards - 100) < 30);
   }
 });
+test('A CHILD\'S TAP lands, slides up to 28 px to a side, down or slantwise down, and lies there a fifth to a third of a second: it is the tap, and he has not run off with the thing; a push of 40 px sends him off at once', () => {
+  for (const side of [0.32, 0.75]) for (const total of [200, 280, 345]) for (const dir of [0, 1, 2, 3, 4]) for (const d of [12, 20, 28]) assert.equal(touch(side, 40, total, dir, d), 'tap', `half ${side}, ${total} ms, direction ${dir}, ${d} px`);
+  const { t, r } = rig(); r.stand(S99.at.boards + 100, S99.ledge); const it = ((r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'twoHands') as unknown as HoardsPiece).rooms[4].it; Object.assign(it.things[LID], { is: 'held', free: false }); it.held.push(LID); t.run(200);
+  const x0 = r.p.x; t.push(stroke(1, [[0, 125, 500], [60, 165, 500], [900, 165, 500]])); t.run(200); assert.ok(r.p.x > x0 + 12, `${(r.p.x - x0).toFixed(0)} px after 0.2 s`);
+  // (a small push that stays is a push too, a moment later)
+  t.run(1500); const x1 = r.p.x; t.push(stroke(1, [[0, 125, 500], [60, 147, 500], [900, 147, 500]])); t.run(600); assert.ok(r.p.x > x1 + 60, `${(r.p.x - x1).toFixed(0)} px after 0.6 s`);
+});

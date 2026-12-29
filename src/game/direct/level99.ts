@@ -114,7 +114,7 @@ function pipe(): Room {
       things: [{ kind: 'stick', x: G.stick, floor: F }, { kind: 'lid', x: G.hole, floor: F, in: 0 }],
       shapes: [{ kind: 'lid', x: G.hole, floor: F }, { kind: 'lid', x: G.shape, floor: LEDGE }],
       doors: [{ x: G.door, top: LEDGE - 150, floor: LEDGE, by: [1] }, { x: G.back, top: LEDGE - 150, floor: LEDGE, by: [], behind: true }],
-      pipes: [{ x0: G.pipe, x1: G.end, top: G.top, floor: F }], ropes: [{ x: G.step - 16, top: LEDGE, bottom: F }], coals: [{ from: 0, to: G.coals, every: 2, v: 260 }], hint: { x0: G.shelf, x1: G.step, shape: 0, after: 15, text: 'What if you lift the lid?' }, hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
+      pipes: [{ x0: G.pipe, x1: G.end, top: G.top, floor: F }], ropes: [{ x: G.step - 16, top: LEDGE, bottom: F }], coals: [{ from: 0, to: G.coals, every: 2, v: 260, spits: G.hole - G.end + 10 }], hint: { x0: G.shelf, x1: G.step, shape: 0, after: 15, text: 'What if you lift the lid?' }, hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
     },
   };
 }

@@ -84,7 +84,7 @@ export class HoardTools {
       this.coals.push({ x: s.x, y: s.floor, vx: way * c.v, vy: 0, turn: 0, home: false, row: k });
       out.push('coal');
       // (what lies on its hole goes along too: a lid put down there lay behind every coal, and he never got to it)
-      for (const q of T.things) if (q.is === 'lies' && Math.abs(q.y - s.floor) < 30 && Math.abs(q.x - s.x) < 34) Object.assign(q, { is: 'falls', x: s.x + way * 16, vx: way * c.v, vy: -60, free: true });
+      for (const q of T.things) if (q.is === 'lies' && Math.abs(q.y - s.floor) < 30 && Math.abs(q.x - s.x) < 34) Object.assign(q, { is: 'falls', x: s.x + way * 16, vx: way * c.v, vy: -60, free: true, mine: false });
     });
     for (let n = this.coals.length - 1; n >= 0; n--) {
       const c = this.coals[n], row = R.coals![c.row], s = R.shapes[row.from], way = Math.sign(row.to - s.x) as 1 | -1;
@@ -96,7 +96,7 @@ export class HoardTools {
       if ((c.home && (c.x - s.x) * way <= 0) || (c.x - row.to) * way > 0) { this.coals.splice(n, 1); out.push('fizz'); continue; }
       if (c.home) continue;
       // what lies loose goes along
-      for (const q of T.things) if (q.is === 'lies' && Math.abs(q.y - c.y) < 30 && Math.abs(q.x - (c.x + way * 16)) < 18) { Object.assign(q, { is: 'falls', vx: c.vx, vy: -60, free: true }); }
+      for (const q of T.things) if (q.is === 'lies' && Math.abs(q.y - c.y) < 30 && Math.abs(q.x - (c.x + way * 16)) < 18) { Object.assign(q, { is: 'falls', vx: c.vx, vy: -60, free: true, mine: false }); }
       if (Math.abs(c.x - him.x) > H.coal + 14 || c.y - 2 * H.coal > him.y - 2 || c.y < him.y - 60) continue;
       if (this.has('lid')) { c.home = true; c.vx = -way * row.v * 1.5; c.vy = -160; this.count.clangs++; out.push('clang'); }
       else if (this.back <= 0) { this.back = H.backs; this.way = way; this.count.bumps++; out.push('bump'); does.vy = -170; }
