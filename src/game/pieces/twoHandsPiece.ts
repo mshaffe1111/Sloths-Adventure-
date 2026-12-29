@@ -55,7 +55,7 @@ export class TwoHandsPiece implements StagePiece {
   /** since somebody has moved into the sock in the wall (s) */
   private lives = 0;
   /** how long he has been before what he is to find (s); it was said */
-  private puzzled = 0;
+  private readonly puzzled: number[] = [];
   readonly told: Array<{ t: number; what: string; n?: number }> = [];
 
   constructor(readonly row: HoardRow, private readonly ids: readonly number[], private readonly floors: readonly Platform[], private readonly ropes: readonly Vine[] = []) {
@@ -102,7 +102,7 @@ export class TwoHandsPiece implements StagePiece {
     for (let k = 0; k < this.glow.length; k++) this.glow[k] = Math.max(0, this.glow[k] - dt * 1.4);
     { const h = this.row.hot, x = host.player.x; if (h) this.it.hotSide = this.tools.side || (x < (h.x0 + h.x1) / 2 ? -1 : 1); }
     for (const e of this.it.step(dt, this.him(host))) this.tell(e);
-    this.hint(dt, host);
+    this.hints(dt, host);
     this.creak(dt, host);
     this.work(dt, host);
     const p = host.player, B = this.row.sees;
@@ -116,12 +116,16 @@ export class TwoHandsPiece implements StagePiece {
     });
   }
 
-  /** (HoardRow.hint) nobody says a word till he has been there so long; and he has found it: gone */
-  private hint(dt: number, host: PieceHost) {
-    const h = this.row.hint; if (!h || this.puzzled < 0) return;
-    if (this.it.filled(h.shape) < 0) { if (this.puzzled >= h.after) host.passTip?.(h.text); this.puzzled = -1; return; }
-    const was = this.puzzled, x = host.player.x; if (x < h.x0 || x > h.x1) return;
-    this.puzzled += dt; if (was < h.after && this.puzzled >= h.after) { this.told.push({ t: this.it.t, what: 'hint' }); host.tip?.(`hoard:${h.text}`, h.text, 6); }
+  /** (HoardRow.hints) nobody says a word till he has been there so long; and what it is about is over: gone */
+  private hints(dt: number, host: PieceHost) {
+    this.row.hints?.forEach((h, k) => {
+      const t = this.puzzled[k] ?? 0, full = this.it.held.length > 1, p = host.player; if (t < 0) return;
+      const on = h.shape !== undefined ? this.it.filled(h.shape) >= 0 : h.hands === 'free' ? !full : full;
+      // (said, and over; or he has found it by himself: never said. With both hands full it waits for the next time)
+      if (!on) { if (t >= h.after) host.passTip?.(h.text); this.puzzled[k] = t >= h.after || h.hands !== 'full' ? -1 : 0; return; }
+      if (t >= h.after || p.x < h.x0 || p.x > h.x1 || Math.abs(p.y - h.floor) > 60 || (h.by && !this.it.things.some((q) => q.is === 'lies' && Math.abs(q.x - p.x) < 70 && Math.abs(q.y - p.y) < 40))) return;
+      this.puzzled[k] = t + dt; if (t + dt >= h.after) { this.told.push({ t: this.it.t, what: 'hint', n: k }); host.tip?.(`hoard:${h.text}`, h.text, 6); }
+    });
   }
   /** they give as he steps on them, one after the other, and tip for what falls through */
   private creak(dt: number, host: PieceHost) {

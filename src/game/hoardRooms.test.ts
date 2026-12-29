@@ -118,7 +118,7 @@ test('NOBODY WHO KNOWS NOTHING GETS THROUGH, and nobody is lost for it: a thumb 
 });
 test('IN THE PIPE nobody says a word till he has been there 15 s; then Dot does, once, 8 words at most; and who has lifted the lid never hears it', () => {
   const { room, wait } = open('pipe'), said = () => room.told.filter((q) => q.what === 'hint').length;
-  assert.ok(room.row.hint!.text.split(' ').length <= 8);
+  assert.ok(NAMES.every((_, n) => (level99('normal').beats[n].hoard!.hints ?? []).every((h) => h.text.split(' ').length <= 8)), '8 words at most');
   wait(1.4, { right: true }); wait(12.5); assert.equal(said(), 0); wait(4); assert.equal(said(), 1); wait(30); assert.equal(said(), 1);
   const b = open('pipe'); b.r.stand(b.X + P.hole, F); b.r.frame({ punch: true }); b.wait(20); assert.equal(b.it.filled(0), -1); assert.equal(b.room.told.some((q) => q.what === 'hint'), false);
 });
@@ -156,4 +156,10 @@ test('THE STICK NEVER STAYS IN THE SLIT between the cellars: he covers the hole 
 test('HE LETS THE STICK FALL OFF THE PIPE\'S END, the hole open: it is spat out on his side, beyond the hole, and lies there; no coal takes it back through the pipe', () => {
   for (let x = P.end - 70; x <= P.end + 60; x += 10) { const { r, it, X, hold, wait } = open('pipe'); hold(LID); hold(STICK); r.stand(X + x, x < P.end + 12 ? P.top : F); r.p.facing = 1; r.frame({ punch: true }); wait(6);
     const s = it.things[STICK]; assert.ok(s.is === 'held' || (s.is === 'lies' && (s.x > X + P.hole + 34 || (s.y === P.top))), `from ${x}: ${s.is} at ${(s.x - X).toFixed(0)}, ${s.y}`); }
+});
+test('A TAP IS TAUGHT WHERE IT IS FIRST WORTH SOMETHING: both hands full and the lid at his feet, a second later Dot says so; and in the loft, all three before him, "Which two?", gone as soon as he holds two', () => {
+  const a = open('one'), said = (q: ReturnType<typeof open>) => q.room.told.filter((t) => t.what === 'hint').length;
+  a.hold(0); a.hold(1); a.r.stand(a.X + S99.one.lid - 30, L); a.wait(0.6); assert.equal(said(a), 0); a.wait(0.8); assert.equal(said(a), 1); a.wait(8); assert.equal(said(a), 1);
+  const b = open('one'); b.hold(0); b.r.stand(b.X + S99.one.lid - 30, L); b.wait(4); assert.equal(said(b), 0, 'he has a hand free: nothing to say');
+  const c = open('two'); c.r.stand(c.X + 430, S99.loft); c.wait(1); assert.equal(said(c), 1); c.wait(3, { right: true }); assert.ok(c.it.held.length === 2 && said(c) === 1);
 });

@@ -48,6 +48,7 @@ function one(): Room {
       shapes: [{ kind: 'lid', x: G.hole, floor: LEDGE }],
       doors: [{ x: G.door, top: LOW, floor: LEDGE, by: [0] }, { x: G.back, top: LEDGE - 150, floor: LEDGE, by: [], behind: true }],
       hot: { x0: G.hot, x1: G.cool, floor: F }, ropes: [{ x: G.step - 16, top: LEDGE, bottom: F }], coals: [{ from: 0, to: G.low - 60, every: 1.7, v: 210 }],
+      /* (the first time a tap is worth something: both full, and the lid at his feet) */ hints: [{ x0: G.step - 30, x1: G.low, floor: LEDGE, hands: 'full', by: true, after: 1, text: 'Tap to put one down. Nothing gets lost.' }],
       hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
     },
   };
@@ -86,7 +87,7 @@ export function two(/** a room of the whole level: he comes in from the left */ 
       things: [{ kind: 'sock', x: 480, floor: LOFT }, { kind: 'stick', x: 570, floor: LOFT }, { kind: 'lid', x: 706, floor: LOFT }],
       shapes: [{ kind: 'sock', x: G.shape, floor: F }, { kind: 'lid', x: G.hole, floor: LEDGE }],
       doors: [{ x: G.door, top: F - 150, floor: F, by: [0] }, { x: G.last, top: LEDGE - 108, floor: LEDGE, by: [1] }, ...(inIt ? [{ x: 3360, top: LEDGE - 150, floor: LEDGE, by: [], behind: true as const }] : [])],
-      loose: [{ x0: 760, x1: 862, floor: LOFT }], hot: { x0: G.hot, x1: G.cool, floor: F }, ropes: [{ x: G.step - 16, top: LEDGE, bottom: F }], coals: [{ from: 1, to: G.step - 34, every: 1.5, v: 230 }],
+      hints: [{ x0: 410, x1: 862, floor: LOFT, hands: 'free', after: 0.5, text: "You've only got two hands! Which two?" }], loose: [{ x0: 760, x1: 862, floor: LOFT }], hot: { x0: G.hot, x1: G.cool, floor: F }, ropes: [{ x: G.step - 16, top: LEDGE, bottom: F }], coals: [{ from: 1, to: G.step - 34, every: 1.5, v: 230 }],
       ...(inIt ? { hooks: { x: 3290, at: [3190, 3250] as const, floor: LEDGE } } : {}), map,
     },
   };
@@ -114,7 +115,7 @@ function pipe(): Room {
       things: [{ kind: 'stick', x: G.stick, floor: F }, { kind: 'lid', x: G.hole, floor: F, in: 0 }],
       shapes: [{ kind: 'lid', x: G.hole, floor: F }, { kind: 'lid', x: G.shape, floor: LEDGE }],
       doors: [{ x: G.door, top: LEDGE - 150, floor: LEDGE, by: [1] }, { x: G.back, top: LEDGE - 150, floor: LEDGE, by: [], behind: true }],
-      pipes: [{ x0: G.pipe, x1: G.end, top: G.top, floor: F }], ropes: [{ x: G.step - 16, top: LEDGE, bottom: F }], coals: [{ from: 0, to: G.coals, every: 2, v: 260, spits: G.hole - G.end + 10 }], hint: { x0: G.shelf, x1: G.step, shape: 0, after: 15, text: 'What if you lift the lid?' }, hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
+      pipes: [{ x0: G.pipe, x1: G.end, top: G.top, floor: F }], ropes: [{ x: G.step - 16, top: LEDGE, bottom: F }], coals: [{ from: 0, to: G.coals, every: 2, v: 260, spits: G.hole - G.end + 10 }], hints: [{ x0: G.shelf, x1: G.step, floor: F, shape: 0, after: 15, text: 'What if you lift the lid?' }], hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
     },
   };
 }
@@ -209,7 +210,7 @@ const moved = (r: Room, dx: number, first: boolean): Room => {
   return {
     long: r.long, petals: r.petals?.map(([x, y]) => [x + dx, y] as const), floors: r.floors.map((q) => ({ ...q, x0: q.x0 + dx, x1: q.x1 + dx })), climbs: r.climbs?.map((c) => ({ ...c, x: (c as { x: number }).x + dx })) as Beat['climbs'],
     ...(h ? { hoard: { ...h, ...(first ? {} : { from: dx }), things: h.things.map(m), shapes: h.shapes.map(m), doors: h.doors.map(m), hot: h.hot && { ...h.hot, x0: h.hot.x0 + dx, x1: h.hot.x1 + dx }, ropes: h.ropes?.map(m), pipes: h.pipes?.map((q) => ({ ...q, x0: q.x0 + dx, x1: q.x1 + dx })), loose: h.loose?.map((q) => ({ ...q, x0: q.x0 + dx, x1: q.x1 + dx })), coals: h.coals?.map((c) => ({ ...c, to: c.to + dx })),
-      hint: h.hint && { ...h.hint, x0: h.hint.x0 + dx, x1: h.hint.x1 + dx }, hooks: h.hooks && { ...h.hooks, x: h.hooks.x + dx, at: [h.hooks.at[0] + dx, h.hooks.at[1] + dx] as const }, frees: h.frees && { ...h.frees, past: h.frees.past + dx },
+      hints: h.hints?.map((q) => ({ ...q, x0: q.x0 + dx, x1: q.x1 + dx })), hooks: h.hooks && { ...h.hooks, x: h.hooks.x + dx, at: [h.hooks.at[0] + dx, h.hooks.at[1] + dx] as const }, frees: h.frees && { ...h.frees, past: h.frees.past + dx },
       map: h.map && { ...h.map, places: h.map.places.map((p) => ({ ...p, x0: p.x0 + dx, x1: p.x1 + dx })), ways: h.map.ways.map((w) => ({ ...w, at: w.at + dx })) } } } : {}),
     ...(v ? { visit: { ...v, door: m(v.door), guest: { x: v.guest.x + dx, past: v.guest.past + dx }, twig: v.twig + dx, table: v.table + dx } } : {}),
   };
