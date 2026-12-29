@@ -49,6 +49,7 @@ export class TwoHandsPiece implements StagePiece {
   /** THE LOOSE BOARDS, plank by plank: how far each is down (px), and how far tipped by what falls through (0..1) */
   private readonly planks: Array<{ x: number; w: number; y: number; dip: number; tip: number; lean: number }> = [];
   private onPlank = -1;
+  private readonly under: (x: number, y: number) => number;
   /** since each rope was let down (s) */
   private readonly fell: Array<number | undefined> = [];
   /** since somebody has moved into the sock in the wall (s) */
@@ -67,6 +68,7 @@ export class TwoHandsPiece implements StagePiece {
       if (x <= q.x && a > q.x - 14) return Math.max(x, q.x - 14);
       return x >= q.x + q.width && a < q.x + q.width + 14 ? Math.min(x, q.x + q.width + 14) : a;
     }, to));
+    this.under = under;
     this.tools = new HoardTools(row, this.it, under);
     this.up = row.doors.map(() => 0);
     for (const b of row.loose ?? []) { const n = Math.max(1, Math.round((b.x1 - b.x0) / 34)), w = (b.x1 - b.x0) / n; for (let k = 0; k < n; k++) this.planks.push({ x: b.x0 + w * (k + 0.5), w, y: b.floor, dip: 0, tip: 0, lean: [0.03, -0.045, 0.015, -0.02, 0.05][(k * 3 + this.planks.length) % 5] }); }
@@ -249,7 +251,7 @@ export class TwoHandsPiece implements StagePiece {
   /** a coal's light on the floor before it, brightest at the coal, still plain at its end */
   private ahead(ctx: CanvasRenderingContext2D, x: number, y: number, way: number, far: number) {
     const n = 5, g = pickGlow(glowCopies('#ff8a3c', 'orb', 128), 90 * glowScaleNow(ctx));
-    for (let k = 0; k < n; k++) { const at = x + way * (far - 34) * ((k + 0.7) / n), h = 30 - k * 3; ctx.globalAlpha = 0.62 - 0.07 * k; ctx.drawImage(g, at - 46, y - h * 0.62, 92, h); }
+    for (let k = 0; k < n; k++) { const at = x + way * (far - 34) * ((k + 0.7) / n), h = 30 - k * 3; if (Math.abs(this.under(at + way * 30, y - 1) - y) > 2) break; /* (no floor there, no light on it) */ ctx.globalAlpha = 0.62 - 0.07 * k; ctx.drawImage(g, at - 46, y - h * 0.62, 92, h); }
     ctx.globalAlpha = 1;
   }
   private shine(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, a: number) { ctx.globalAlpha = a; ctx.drawImage(pickGlow(glowCopies('#ff8a3c', 'orb', 128), r * 2 * glowScaleNow(ctx)), x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1; }
