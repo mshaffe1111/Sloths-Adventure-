@@ -1,0 +1,58 @@
+/** 5-10 IN GRAY (direct/teaHarness.ts; ENG-W89, 12-29): her three tables, held against the page of the day (COMMON.md, 12-29): every hand, the blind thumb, nothing done at all, no dead end, and the frame's new hook */
+import './headlessDom.ts';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { CUP, POURS, Pours, TEA, TEA_ROW, TEA_TOY, teaLayout } from './direct/teaHarness.ts';
+import { GUARDIANS, guardianFaults, type GuardDoes } from './guardian.ts';
+import { GUARD_HANDS, guardianPlay, guardianToy, type GuardHand } from './guardianPlay.ts';
+
+const BOTH = ['normal', 'easy'] as const, F = 900, broke = (r: ReturnType<typeof guardianPlay>) => (r.q.g.rounds as Pours[]).map((q) => q.broke), play = (s: 'normal' | 'easy', h: GuardHand, o = {}) => guardianPlay(TEA_TOY, teaLayout, s, h, { most: 200, ...o });
+/** a toy with his hands free: begun, his rule on */
+function free(s: 'normal' | 'easy', from = 0) {
+  const t = guardianToy(TEA_TOY, teaLayout, s), f = (p = {}, n = 1) => { for (let i = 0; i < n; i++) { t.glass(Object.keys(p).length > 0); t.sim.frame(p); } }, r = () => t.q.g.round as Pours; if (from) t.q.resume((t.sim.e as unknown as { pieceHost: Parameters<typeof t.q.resume>[0] }).pieceHost, [from]); for (let i = 0; i < 400 && t.q.g.part !== 'plays'; i++) f(); return { ...t, f, r, p: t.sim.p };
+}
+test('the row: nothing wrong with it but what a toy lacks (a third round, the card in the story)', () => assert.deepEqual(guardianFaults(TEA_ROW), ["2 rounds: a guardian's rule turns twice, so three"]));
+test('what she pours: seen a second and more before it slides; never two on their way on the two tables furthest apart, nor on one; and the quick one first, then the slow one, is time enough for both', () => {
+  assert.ok(CUP.tips >= 1 && CUP.easyTips >= CUP.tips); const RUN = 285, long = TEA.right - TEA.left, over = 0.65; // (his run, px/s; one table up or down, s)
+  for (const s of BOTH) { const tips = s === 'easy' ? CUP.easyTips : CUP.tips, teeters = s === 'easy' ? CUP.easyTeeters : CUP.teeters, falls = (v: number) => tips + (long - 14) / v + 0.2 + teeters, there = (v: number) => tips + (long - 14 - TEA.end) / v + 0.2;
+    for (const round of POURS[s]) round.forEach((q, i) => { if (q.with === undefined) return; const a = round[i - 1], at = (z: typeof q) => (z === q ? q.with! : 0), first = falls(a.v) < q.with! + falls(q.v) ? a : q, then = first === a ? q : a;
+      assert.equal(Math.abs(a.table - q.table), 1, `${s} ${i}`); assert.ok(a.with === undefined, 'two, never three');
+      const left = at(then) + falls(then.v) - (Math.max(at(first) + there(first.v), 0) + over + (long - TEA.end - 40) / RUN); assert.ok(left >= (s === 'easy' ? 0.9 : 0.45), `${s}, pour ${i}: ${left.toFixed(2)} s to spare`); }); }
+});
+for (const s of BOTH) {
+  test(`${s}: every hand gets to the end: sure and all but nothing broken; ordinary; a child; a finger later still; one that flicks again and again`, () => {
+    const extra = s === 'easy' ? 0.17 : 0.1, H = GUARD_HANDS; let lost = 0;
+    for (const seed of [1, 2, 3, 4, 5, 6]) {
+      const sure = play(s, { ...H['knows it'], seed }); assert.ok(sure.won, `sure ${seed}`); lost += broke(sure)[0] + broke(sure)[1]; assert.equal(sure.hp, 5);
+      for (const [n, h] of [['ordinary', H.ordinary], ['child', H.child], ['late phone', { ...H.ordinary, late: H.ordinary.late + extra }], ['impatient', { ...H.ordinary, twice: 0.9 }]] as const) { const r = play(s, { ...h, seed }); assert.ok(r.won && r.hp > 0, `${n} ${seed}: ${r.t.toFixed(0)} s, broken ${broke(r)}`); assert.ok(r.t < (n === 'child' ? 110 : 80), `${n} ${seed}: ${r.t.toFixed(0)} s`); }
+    } assert.ok(lost <= 1, `the sure hand broke ${lost} in six plays`);
+  });
+  test(`${s}: a thumb that knows nothing gets nowhere: right held, and a flick or a pull every 1.5 to 4 s; either way held; one that flicks on the spot. And who falls in the corner is not stuck`, () => {
+    for (const way of [{ right: true }, { left: true }, {}] as const) for (let seed = 1; seed <= 4; seed++) { let z = seed * 7919; const rnd = () => (z = (z * 48271) % 2147483647) / 2147483647, q = free(s); let next = 1.5; for (let t = 0; t < 120; t += 1 / 30) { const act = t >= next; if (act) next = t + 1.5 + 2.5 * rnd(); q.f({ ...way, ...(act ? (rnd() < 0.7 ? { jump: true, press: true } : { down: true }) : {}) }); } assert.ok(q.q.g.i === 0 || (s === 'easy' && q.q.g.count[0].given) /* (Easy gives him a round after a minute) */, `${JSON.stringify(way)} ${seed}: he is in round two`); if (Object.keys(way).length && q.q.g.i === 0) assert.ok(q.r().caught < 3 || q.q.g.have < 3, `${JSON.stringify(way)}: ${q.q.g.have}`); }
+  });
+  test(`${s}: nothing done at all: she is happy, pours no more, says so once, and it costs nothing, ever; and a touch is enough and she pours again`, () => {
+    const q = free(s); q.f({}, 30 * 40); assert.equal(q.p.hp, 5); assert.ok(q.q.g.hasSaid('Do stay, darling.')); assert.equal(q.r().cups.length, 0); const n = q.r().caught + q.r().broke; assert.ok(n <= 3, `${n} cups`);
+    q.f({ left: true }, 3); let t = 0; for (; t < 4 && !q.r().cups.length; t += 1 / 30) q.f(); assert.ok(t < 1.5, `she pours again after ${t.toFixed(1)} s`);
+  });
+  test(`${s}: who waits at the end a cup is going to is not doing nothing: he has it without a touch, and the next one comes`, () => { const q = free(s); for (let i = 0; i < 30 * 12 && !q.r().caught; i++) q.f(); assert.equal(q.r().caught, 1); for (let i = 0; i < 60 && !q.r().cups.some((c) => c.phase === 'tips'); i++) q.f(); assert.ok(q.r().cups.some((c) => c.phase === 'tips')); });
+  test(`${s}: no dead end: he who only walks and hops (never a pull down) has the next cup within 15 s, from every table, from both corners of the floor, wherever he stands`, () => {
+    for (const from of [0, 1]) for (const y of [F, ...TEA.tops]) for (const x of [TEA.x0 + 20, TEA.left + 4, 292, TEA.right - 4, TEA.x1 - 20]) {
+      if (y !== F && (x < TEA.left || x > TEA.right)) continue; const q = free(s, from); q.sim.stand(x, y); let t = 0, act = 0; const had = q.r().caught;
+      for (; t < 15 && q.r().caught === had; t += 1 / 30) {
+        // (to the cup's table: up by a hop, down by walking off the end; to its end)
+        const k = q.r().open[0], p = q.p; act -= 1 / 30; if (!k) { q.f(); continue; } const top = TEA.tops[k.p.table], end = k.way > 0 ? TEA.right - 24 : TEA.left + 24, go = (d: number) => ({ jump: act > 0.3, ...(Math.abs(d) < 10 ? {} : d > 0 ? { right: true } : { left: true }) });
+        if (p.y < top - 40) q.f(go((k.way > 0 ? 1 : -1) * 900)); else if (p.y > top + 40) { const in_ = p.x > TEA.left + 8 && p.x < TEA.right - 8; if (!in_) q.f(go(292 - p.x)); else if (p.grounded && act <= 0) { act = 0.6; q.f({ jump: true, press: true }); } else q.f({ jump: act > 0.3 }); } else q.f(go(end - p.x));
+      } assert.ok(q.r().caught > had, `round ${from + 1}, from ${x}, ${F - y}: nothing in 15 s; he is at ${Math.round(q.p.x)}, ${Math.round(F - q.p.y)}`);
+    }
+  });
+}
+test('a heart goes only where a cup breaks under his nose, and never the first; a cup that breaks across the room costs none', () => {
+  const at = (x: number) => { const q = free('normal'); q.r().still = 0; let n = 0; for (let i = 0; i < 30 * 60 && n < 3; i++) { q.f({ jump: i % 60 === 0 } as object); q.sim.stand(x, F); const b = q.r().broke; if (b > n) n = b; } return q; };
+  const far = at(292); assert.equal(far.p.hp, 5); assert.ok(far.r().broke >= 3); const q = free('normal'); let falls = 0; for (let i = 0; i < 30 * 60 && falls < 2; i++) { const c = q.r().cups.find((k) => k.phase === 'falls' || k.phase === 'teeters'); if (c) q.sim.stand(c.way > 0 ? TEA.right + 16 : TEA.left - 16, F); else q.sim.stand(292, F); q.f({ left: true }); falls = q.r().broke; } assert.equal(q.p.hp, 4, `${falls} broke beside him: the first was free`);
+});
+test('THE HOOK (guardianPiece.ts asks the cast before each step): a pull down lets him through one table and only one, a held one too; without a pull every table holds him; and from the floor there is nothing to fall through', () => {
+  assert.ok(GUARDIANS.hostess.steps); const q = free('normal'); for (const [i, y] of [...TEA.tops].reverse().entries()) { q.sim.stand(292, y); q.f({}, 20); assert.equal(q.p.y, y, 'it holds him'); q.f({ down: true }, 25); q.f({}, 12); assert.equal(q.p.y, i < 2 ? TEA.tops[1 - i] : F, `from table ${3 - i}`); }
+  q.f({ down: true }, 5); q.f({}, 20); assert.equal(q.p.y, F);
+});
+test('one flick up is one table: from every table, and from the floor, anywhere under the next one; with 10 px and more to spare', () => { assert.ok(TEA.tops[0] - TEA.tops[1] <= 88 && TEA.tops[1] - TEA.tops[2] <= 88); const q = free('normal'), up = [F, ...TEA.tops]; for (let i = 0; i < 3; i++) for (const x of [TEA.left + 8, 200, 292, 400, TEA.right - 8]) { q.sim.stand(x, up[i]); q.f({}, 6); q.f({ jump: true, press: true }); q.f({ jump: true }, 8); q.f({}, 30); assert.equal(q.p.y, up[i + 1], `from ${i} at ${x}`); } });
+test('what one does who knows it is a hand and nothing more: it asks for no jump in the air, and for no pull on the floor', () => { play('normal', GUARD_HANDS['knows it'], { watch: (sim: { p: { grounded: boolean; y: number } }, q: { g: Parameters<NonNullable<(typeof GUARDIANS)[string]['knows']>>[0] }) => { const p = sim.p as unknown as Parameters<NonNullable<(typeof GUARDIANS)[string]['knows']>>[1], d: GuardDoes = GUARDIANS.hostess.knows!(q.g, { ...p, thumb: true, pushes: 0 }); assert.ok(!(d.jump && !p.grounded)); assert.ok(!(d.pull && p.y >= F)); } }); });

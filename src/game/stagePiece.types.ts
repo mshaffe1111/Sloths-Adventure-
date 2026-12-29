@@ -207,6 +207,8 @@ export interface PieceHost {
   readonly flick?: -1 | 0 | 1;
   /** a pull or a flick straight down */
   readonly pull?: boolean;
+  /** (ENG-W89) this step a finger has tugged down, a stroke of its own (inputEngine.ts TUG; never a steering thumb that slides), or down is held (StagePiece.wantsTugs) */
+  readonly tug?: boolean;
   /** [ENG-W5F] s since a flick of his last made a jump, on the ground or in the air (pieces/secondFlick.ts) */
   readonly flicked?: number;
   /** (ENG-W5E) what his thumbs say while a piece holds him (StagePiece.holdsHim), read before they are taken from him; null: none does */
@@ -421,6 +423,8 @@ export interface StagePiece {
   places?(host: PieceHost): boolean;
   /** it wants his flicks as the fingers make them (PieceHost.flick), whichever thumb it is */
   readonly wantsFlicks?: boolean;
+  /** it has a use for a tug down (PieceHost.tug) */
+  readonly wantsTugs?: boolean;
   /** [ENG-W6LIGHTS] it is ROCK to him from below and from the side: asked each step once he has moved and before the floors are read (where a run's rock holds him too, mossBody.ts), it puts him
    *  out of itself: his x, y, vx, vy (pieces/ceilingPiece.ts) */
   rock?(host: PieceHost): void;

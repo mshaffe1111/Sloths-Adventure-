@@ -16,6 +16,7 @@ export class GuardianPiece implements StagePiece {
   readonly layers: readonly PieceLayer[] = ['back', 'world', 'front', 'glow'];
   readonly g: Guardian;
   readonly neverOnEasy?: true;
+  get wantsTugs() { return !!this.cast.tugs; }
   /** what happened, when (s): for the tests, the hand and the toy page */
   readonly log: Array<{ t: number; e: GuardEvent }> = [];
   private readonly cast: GuardianCast;
@@ -29,7 +30,7 @@ export class GuardianPiece implements StagePiece {
   private him(host: PieceHost): GuardHim { const p = host.player, G = host.glass?.(), old = this.fresh.holds(); return { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: !!G?.on, pushes: old ? 0 : G?.pushes ?? 0 }; }
   step(dt: number, host: PieceHost) {
     const g = this.g;
-    host.clear?.(); heartRow.keepAway(!g.hearts);
+    host.clear?.(); heartRow.keepAway(!g.hearts); this.cast.steps?.(dt, host, g);
     this.does(g.step(dt, this.him(host), introCardUp()), host);
     // (nobody else's aside over a meeting; what he or she says of its own is said)
     if (!g.word || (g.word.word.who ?? 'guardian') === 'guardian') host.show();
