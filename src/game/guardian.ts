@@ -81,7 +81,9 @@ export interface GuardTell {
   /** [ENG-W5F] the round itself sees that he does not know what to do: its help line, now (said once) */
   help(): void;
   /** now is the moment for the row's words of this name (`when: 'cue'`) */
-  cue(name: string): void;
+  cue(name: string, /** [ENG-W5F] this very moment: what is being said breaks off */ now?: boolean): void;
+  /** [ENG-W5F] the n-th of those words has been begun: a round that waits for an answer */
+  told?(name: string, n?: number): boolean;
 }
 /** ONE ROUND'S RULE: all a builder writes of it */
 export interface GuardRound {
@@ -143,7 +145,8 @@ export class Guardian {
     got: (n = 1) => { if (this.part !== 'plays') return; this.have = Math.min(this.need, this.have + n); this.running = 0; this.stuck = 0; this.out.push({ what: 'got' }); },
     missed: (x, soft) => this.missed(x, soft),
     help: () => this.speak('help'),
-    cue: (name) => this.speak('cue', (w) => w.cue === name),
+    cue: (name, now) => { const n = this.waiting.length; this.speak('cue', (w) => w.cue === name); if (now && this.waiting.length > n) { this.waiting = this.waiting.splice(n); this.word = null; this.gap = 0; } },
+    told: (name, n = 1) => { const w = this.row.words.filter((q) => q.when === 'cue' && q.cue === name && (q.round ?? this.i) === this.i)[n - 1]; return !w || this.heard.has(w.text); }, // [ENG-W5F]
   };
   private missed(x: number, soft = false): 'heart' | 'free' | 'nothing' {
     if (this.part !== 'plays' || this.safe > 0) return 'nothing';
@@ -223,8 +226,8 @@ export interface GuardianCast {
   hears?(e: GuardEvent, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
   /** [ENG-W5F] his fist is his: a tap is a blow, and the round sees it (GuardHim.swings). Unset: nobody is struck, and a tap is the round's `tap` */
   fists?: true;
-  /** [ENG-W5F] each step, after the rounds: the picture's own life, what is heard and felt of it */
-  steps?(dt: number, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
+  /** [ENG-W5F] each step, after the rule has run: the picture's own life, what is heard and felt of it */
+  runs?(dt: number, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
   /** he is drawn by it now, and not as ever */
   hero?(c: CanvasRenderingContext2D, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): boolean;
   /** THE HAND'S: what somebody does who knows the round, this moment (guardianPlay.ts makes a person of it) */

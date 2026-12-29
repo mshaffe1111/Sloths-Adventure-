@@ -17,7 +17,7 @@ const F = 640, HIGH = 970, X0 = 640, EDGE = X0 + 290, W = 1900;
 export const DRAKE_WALL: WallRow = { x: EDGE + 62 + WALL.w / 2, floor: F, edge: EDGE, plays: X0 + 130 };
 export const DRAKE_ROW: GuardianRow = {
   cast: 'magmaDrake', name: 'Magma Drake', won: 'WELCOME', need: 5, easyNeed: 4, /** (the wall is what counts, and nothing else does) */ windows: false, /** (he notices that the wall hides him no more, drakeWall.ts WALL.ducks0 to up) */ seam: { secs: 4.4 },
-  rounds: [{ start: X0 + 110, floor: F, room: { x0: X0 - 420, x1: W } }, { start: EDGE - 138, floor: F, room: { x0: X0 - 420, x1: W }, comes: 'stays', need: 9, easyNeed: 4, seam: 2.2 }, { start: X0 + 170, floor: F, room: { x0: X0 - 420, x1: W }, comes: 'stays', need: 3, easyNeed: 3 }],
+  rounds: [{ start: X0 + 110, floor: F, room: { x0: X0 - 420, x1: W } }, { start: EDGE - 138, floor: F, room: { x0: X0 - 420, x1: W }, comes: 'stays', need: 9, easyNeed: 5, seam: 2.2 }, { start: X0 + 170, floor: F, room: { x0: X0 - 420, x1: W }, comes: 'stays', need: 3, easyNeed: 3 }],
   words: [
     { when: 'opens', round: 0, text: 'There is nobody here.' }, { when: 'opens', round: 0, who: 'Pokey', text: 'All right. I\'ll wait.' }, { when: 'cue', cue: 'hello', round: 0, text: 'Hello?' },
     { when: 'cue', cue: 'tidy', round: 0, text: 'You came. And I did not tidy.' }, { when: 'cue', cue: 'speech', round: 0, text: 'I am to burn you. There is a speech.' }, { when: 'cue', cue: 'place', round: 0, text: 'I have lost my place.' }, { when: 'cue', cue: 'ow', round: 0, text: 'Ow.' }, { when: 'won', round: 0, text: 'Oh.' }, { when: 'won', round: 0, who: 'Pokey', text: 'It starts with "I am to burn you." You did that part.' },
@@ -38,8 +38,8 @@ export const DRAKE_CAST: GuardianCast = {
   rounds: (row, easy) => { const one = new WallRound(DRAKE_WALL, (easy ? row.easyNeed : undefined) ?? row.need, easy, easy ? WALL.easyStones : WALL.stones), n = (k: number) => (easy ? row.rounds[k].easyNeed : undefined) ?? row.rounds[k].need!; return [one, new FloorRound(one, n(1), easy, one.stands - one.need), new TurnRound(one, n(2), easy, one.stands - one.need - n(1))]; },
   mouth: (g) => { const q = wallOf(g); if (floorOf(g)) { const y = F - q.top - 104; const X = q.row.x - (turnOf(g)?.scene.come ?? 0); return { x: X - 14, y, head: { x0: X - 84, x1: X + 52, y: y + 60 } }; } const y = F - q.high - q.shows - 52; return { x: q.row.x, y, head: { x0: q.row.x - 42, x1: q.row.x + 42, y: y + 60 } }; },
   // (it holds still: Pokey, the lava, the wall, and room over it for two eyes and a word. Upright that is all there is; sideways his tail too)
-  look: (g, _p, v) => { const q = wallOf(g), up = v.h > v.w; return { x0: X0 + (up ? 24 : -40), x1: q.row.x + (up ? 34 : 260), y0: F - (up ? 440 : q.stands * WALL.h + 20), y1: F + (up ? 70 : -50), wide: 1.9, still: 'both', foot: up ? 0.62 : 0.9, rate: 3 }; },
-  steps(dt, host, g) {
+  look: (g, _p, v) => { const q = wallOf(g), up = v.h > v.w; return { x0: X0 + (up ? 24 : -40), x1: q.row.x + (up ? 34 : 260), y0: F - (up ? 440 : q.stands * WALL.h - 50), y1: F + (up ? 70 : 20), /* (sideways as low as his feet let it stand: asked higher, the view went up with each hop, W8-PITCH-1) */ wide: 1.9, still: 'both', foot: up ? 0.62 : 0.9, rate: 3 }; },
+  runs(dt, host, g) {
     const q = wallOf(g), L = lookOf(q), p = host.player, R = q.row, u = turnOf(g), f = u ? undefined : floorOf(g), c = u ? { x: u.x, y: F - u.up } : f ?? q.coal;
     if (f && g.i === 0) f.head = q.rise;
     for (const e of q.out) {

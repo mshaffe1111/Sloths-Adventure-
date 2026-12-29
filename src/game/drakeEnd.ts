@@ -24,7 +24,7 @@ export class EndScene implements GuardScene {
   on = false; over = false; part: EndPart = 'steps'; t = 0; readonly out: WallEvent[] = [];
   /** he has come so far over his wall (px), and is so high for it */ step1 = 0; foot = 0; /** wet, his spikes hang (0..1) */ wet = 0; /** he fills his chest (0..1) */ breath = 0; laughs = 0; sits = 0; /** the picture is white (0..1) */ white = 0; /** the ground stays black (0..1) */ black = 0;
   /** the pot over Pokey's head (0..1), or on the ground (0..1) */ lift = 0; down = 0; lit = false; /** the white coal */ coal: { x: number; y: number } | null = null; hits = 0; hangs = false; ring: { x: number; y: number; t: number } | null = null;
-  /** the spark's way to the pot (0..1); it lies there */ spark = 0; lies = 0; /** the pot sings: so long (s) */ sings = 0; /** the cold coal between them: from him (0) to Pokey (1) */ ball = -1; private home = false; /** the cup: out of his pocket (0..1), over to him (0..1); he has it (s); Pokey nods (s; <0: not yet) */ cup = 0; gave = 0; has = 0; nods = -1;
+  /** the spark's way to the pot (0..1); it lies there */ spark = 0; lies = 0; /** the pot sings: so long (s) */ sings = 0; /** the cold coal between them: from him (0) to Pokey (1) */ ball = -1; /** Pokey has sent it back */ home = false; /** the cup: out of his pocket (0..1), over to him (0..1); he has it (s); Pokey nods (s; <0: not yet) */ cup = 0; gave = 0; has = 0; nods = -1;
   x = 0; private hop: { x0: number; to: number; t: number; up: number } | null = null; private swings = -1; private quiet = 0; private lifted = false; private said = false; private spoke = false; private since = 0; private flew = 0;
   constructor(readonly one: WallRound) {}
   private get R() { return this.one.row; }

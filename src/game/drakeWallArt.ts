@@ -21,7 +21,7 @@ export class WallLook {
     const c = f ? { x: f.x, y: f.y, phase: f.phase === 'flies' ? 'come' : f.phase === 'home' || f.phase === 'back' ? 'home' : 'spot' } : q.coal; this.vx = (c.x - this.was.x) / dt; this.vy = (c.y - this.was.y) / dt; if (Math.abs(this.vx) > 2500) this.vx = this.vy = 0; this.was = { x: c.x, y: c.y };
     // (he looks at the coal while it flies, and else at Pokey: a little late, as somebody does who is not sure)
     const at = c.phase === 'come' || c.phase === 'home' ? c.x : him, to = Math.max(-1, Math.min(1, (at - q.row.x) / 260)); this.looks += (to - this.looks) * Math.min(1, dt * 7);
-    if (f) { const say = f.laughs > 0 ? 0.55 + 0.45 * Math.sin(f.laughs * 22) : f.phase === 'tells' ? Math.min(1, f.t * 3) : f.phase === 'flies' && f.t < 0.2 ? 1 : 0; this.gape += (say - this.gape) * Math.min(1, dt * 16); }
+    if (f) { const say = f.laughs > 0 ? 0.55 + 0.45 * Math.sin(f.laughs * 22) : f.asking ? 0.55 : f.phase === 'tells' ? Math.min(1, f.t * 3) : f.phase === 'flies' && f.t < 0.2 ? 1 : 0; this.gape += (say - this.gape) * Math.min(1, dt * 16); }
     this.blink = q.eyes >= 1 || f || this.over ? this.blink - dt : 1.6; if (this.blink < -0.14) this.blink = 2.3 + (this.k++ % 3) * 0.6;
   }
 }
@@ -118,7 +118,7 @@ function leans(c: C2, q: WallRound, f: Pose, L: WallLook, t: number) {
   c.restore(); if (air < 0.1 && !wet) smoke(c, X - 52, Y - 14, t);
   if (f.paw > 0.02) { const k = f.paw; c.save(); c.translate(R.x - 30 - 62 * k, R.floor - q.high - 8 - 40 * k); c.rotate(-0.7 * k); c.fillStyle = '#8b8b96'; c.lineWidth = 3.5; c.beginPath(); c.roundRect(0, -13, 70 * k + 14, 26, 12); c.fill(); c.stroke(); c.fillStyle = G.spike; for (const d of [-8, 1, 10]) { c.beginPath(); c.moveTo(2, d - 5); c.lineTo(-12, d); c.lineTo(2, d + 5); c.closePath(); c.fill(); c.stroke(); } c.restore(); }
 }
-const poseEnd = (e: EndScene, L: WallLook): Pose => ({ head: 1, laughs: e.laughs, rests: false, tilt: 0.34 * e.breath + (e.part === 'near' || e.part === 'sits' ? -0.05 : 0) + (e.has > 0 ? 0.16 : e.cup > 0 ? -0.08 : 0) - (e.part === 'steps' && e.t < END.looks ? 0.16 : 0), looks: L.looks, lift: e.lifts, duck: 0.35 * e.sits - 0.35 * e.breath, paw: e.ball >= 0 && e.ball < 0.3 && e.t < 1.4 ? 0.8 : 0, side: e.has > 0 ? 2 * Math.sin(e.has * 3) : 0, proud: e.has > 0.35 ? 1 : 0, breath: 0.8 * e.breath, chest: e.breath, wet: e.wet });
+const poseEnd = (e: EndScene, L: WallLook): Pose => ({ head: 1, laughs: e.laughs, rests: false, tilt: 0.34 * e.breath + (e.part === 'near' || e.part === 'sits' ? -0.05 : 0) + (e.has > 0 ? 0.16 : e.cup > 0 ? -0.08 : 0) - (e.part === 'steps' && e.t < END.looks ? 0.16 : 0), looks: L.looks, lift: e.lifts, duck: 0.35 * e.sits - 0.35 * e.breath, paw: e.part === 'ball' && !e.home && e.ball >= 0 && e.ball < 0.3 ? 0.8 : 0, side: e.has > 0 ? 2 * Math.sin(e.has * 3) : 0, proud: e.has > 0.35 ? 1 : 0, breath: 0.8 * e.breath, chest: e.breath, wet: e.wet });
 /** the end, before him: the spark, Pokey's pot, the white coal, the square ring, the cold coal that he rolls over, the pot's song; and the white */
 export function drawEnd(c: C2, e: EndScene, him: { x: number; y: number }, v: { x: number; y: number; w: number; h: number }, t: number) {
   const R = e.one.row, F = R.floor, P = R.edge - END.pot, k = Math.min(1, e.part === 'steps' ? e.t * 2 : 1); c.lineJoin = 'round'; c.strokeStyle = INK; c.globalAlpha = k;
@@ -146,7 +146,7 @@ export function drawOurs(c: C2, f: TurnRound, L: WallLook, t: number) {
 }
 /** before him: the coal of round two, and where it will come down */
 export function drawFlight(c: C2, f: FloorRound, L: WallLook, t: number) {
-  const R = f.one.row, F = R.floor, on = f.phase === 'flies' || f.phase === 'home' || f.phase === 'back'; if (f.phase === 'flies') { const u = Math.min(1, f.t / f.flies); c.fillStyle = 'rgba(16, 16, 22, .42)'; c.beginPath(); c.ellipse(f.stones[f.to].x, F + 4, 10 + 14 * u, 3 + 4 * u, 0, 0, 7); c.fill(); }
+  const R = f.one.row, F = R.floor, on = f.phase === 'flies' || f.phase === 'home' || f.phase === 'back'; if (f.asking) { const p = poseOver(f, L), hx = R.x - 14 * p.head - 58, hy = F - Math.max(f.one.top, 40) - 40 * p.head + 12; glow(c, hx, hy, 34, 0.8); c.save(); c.translate(hx, hy); lump(c); c.restore(); } if (f.phase === 'flies') { const u = Math.min(1, f.t / f.flies); c.fillStyle = 'rgba(16, 16, 22, .42)'; c.beginPath(); c.ellipse(f.stones[f.to].x, F + 4, 10 + 14 * u, 3 + 4 * u, 0, 0, 7); c.fill(); }
   if (on) { glow(c, f.x, f.y, f.close ? 104 : f.his ? 70 : 48, 1); c.save(); c.translate(f.x, f.y); const V = Math.hypot(L.vx, L.vy), a = V > 40 ? Math.atan2(-L.vy, -L.vx) : -Math.PI / 2, long = TAP.r * (1.2 + Math.min(1.5, V / 280)); if (!fire(c, 0, 0, a + 0.12 * Math.sin(t * 19), long * 1.7, TAP.r * 2.1, t)) { c.save(); c.rotate(a + 0.12 * Math.sin(t * 19)); c.fillStyle = '#ffcf8a'; c.beginPath(); c.moveTo(0, -TAP.r * 0.85); c.quadraticCurveTo(long * 0.7, -TAP.r * 0.7, TAP.r * 0.5 + long, 0); c.quadraticCurveTo(long * 0.7, TAP.r * 0.7, 0, TAP.r * 0.85); c.fill(); c.restore(); } c.rotate(t * 5); lump(c); c.restore(); }
   for (const s of f.one.loose) { c.globalAlpha = Math.min(1, (2.4 - s.t) * 2); stone(c, s.x, s.y, 3, s.a); c.globalAlpha = 1; } flying(c, L);
 }

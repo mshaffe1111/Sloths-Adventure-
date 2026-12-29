@@ -9,7 +9,7 @@ import { inReach, newCoal, stepCoal, TAP, type Coal, type CoalEvent, type TapCoa
 
 export const WALL = {
   /** the stones, and how high and wide one is (px) */
-  stones: 18, easyStones: 12, h: 18, w: 72,
+  stones: 18, easyStones: 13, h: 18, w: 72,
   /** a stone falls (px/s2), each a little later than the one under it (s): it goes up through the wall like a zip; and of its speed so much is left as it lands */
   falls: 1500, zip: 0.014, bounce: 0.2,
   /** the wall drops, he hangs there with nothing before him (s: one stone, two), and then he is down again so fast (s) */
@@ -146,7 +146,7 @@ export class WallRound implements GuardRound {
     for (const e of this.ev) {
       if (e === 'tap') { this.blow = 0; this.two = this.air && !this.wide; this.trial = this.wide = false; c.run = Math.min(c.run, 2); this.offered = false; this.out.push(this.two ? 'high' : 'tap'); if (this.nosy) { this.hangs = 1.5; this.top += 44; this.drops++; } }
       else if (e === 'home') { this.returns++; const gift = this.gift; this.gift = false; if (this.returns < 4) tell.cue(['', 'tidy', 'speech', 'place'][this.returns]); if (gift) this.laughs = 1.2;
-        if (this.dropped >= WALL.slips && !this.loose1) { if (this.nosy) { tell.cue('ow'); this.loose1 = true; this.laughs = 1.1; this.hangs = 0.7; this.out.push('nose', 'loose'); this.leaves(WALL.soon + WALL.tells + 0.1); continue; } this.loose1 = true; this.hangs = 0.42; this.top += 34; this.drops++; this.out.push('loose'); this.leaves(WALL.soon + WALL.tells); continue; } this.loose1 = false; const k = Math.min(this.two ? 2 : 1, this.need - this.dropped); this.knock(k); tell.got(k); this.leaves(WALL.answers + WALL.hangs[Math.min(k, 2) - 1] + WALL.tells); if (!this.lulled && this.dropped >= WALL.lull && this.dropped < this.need) { this.lulled = this.lull = true; } }
+        if (this.dropped >= WALL.slips && !this.loose1) { if (this.nosy) { tell.cue('ow', true); this.loose1 = true; this.laughs = 1.1; this.hangs = 0.7; this.out.push('nose', 'loose'); this.leaves(WALL.soon + WALL.tells + 0.1); continue; } this.loose1 = true; this.hangs = 0.42; this.top += 34; this.drops++; this.out.push('loose'); this.leaves(WALL.soon + WALL.tells); continue; } this.loose1 = false; const k = Math.min(this.two ? 2 : 1, this.need - this.dropped); this.knock(k); tell.got(k); this.leaves(WALL.answers + WALL.hangs[Math.min(k, 2) - 1] + WALL.tells); if (!this.lulled && this.dropped >= WALL.lull && this.dropped < this.need) { this.lulled = this.lull = true; } }
       else if (e === 'comes') { this.wide = false; this.out.push('comes'); if (this.offered) tell.cue('hello'); } else if (e === 'lands' || e === 'hop') { if (e === 'lands') this.landed = 0; this.out.push(e); }
     }
   }
