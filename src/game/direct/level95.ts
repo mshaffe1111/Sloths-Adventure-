@@ -99,7 +99,7 @@ export function tower95(s: Setting): Tower95 {
   const gaps = [130, 140, 150, 150, 160, 150, 135, 130].map(g), takes: number[] = [], lanes: PlateSpot[] = [], high = 96;
   let px = side + 250, py = r;
   gaps.forEach((gap, i) => { px += gap; if (i % 3 === 2 || i > 5) py -= 30; /* (the last ones climb: so the way back lies out of reach over the way out, but by the turn; ENG-W9FIRE's thumb got up there by accident) */ lanes.push({ x: px + 47, y: py, black: true }, ...(i < 6 ? [{ x: px + 47, y: py - high, black: true as const }] : [])); takes.push(i < 6 ? 2 * i + [0, 1, 1, 0, 1, 0][i] : 6 + i); px += FLIP.w; });
-  const t2 = { x: px + g(130), y: py - 60 };
+  const t2 = { x: px + g(100), y: py - 60 };
   rock(t2.x, t2.x + 280, t2.y, 110);
   rock(t2.x + 160, t2.x + 270, t2.y - STAIR, 24); rock(t2.x + 5, t2.x + 115, t2.y - 2 * STAIR, 24);
   flags.push({ x: t2.x + 110, floor: t2.y }); // (a life lost on the way back is not the whole road again)

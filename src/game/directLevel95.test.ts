@@ -24,8 +24,10 @@ const open = (s: 'normal' | 'easy') => { setDifficulty(s); const r = new RealPla
 for (const s of SETS) test(`${s}: the game lays the painted level, whole, nothing gray and nobody of the old one; the level check has nothing against it; a hand plays it to its end`, { timeout: 120_000 }, () => {
   assert.equal(DIRECT_LEVELS[ID], LEVEL_95_REAL); const st = generateStage(levelConfig(ID), s);
   assert.deepEqual([st.gray, st.enemies.length, st.vines.length], [undefined, 0, 0]); assert.equal(st.flips!.length, 9); assert.deepEqual(validateStage(st).errors, []);
-  assert.deepEqual([...new Set(st.collectibles.map((q) => q.type))].sort(), s === 'normal' ? ['find', 'flower', 'heart'] : ['find', 'flower']);
+  assert.deepEqual([...new Set(st.collectibles.map((q) => q.type))].sort(), ['find', 'flower', 'heart']);
   assert.deepEqual(JSON.parse(JSON.stringify(LEVEL_95_REAL.layouts[0][s])), JSON.parse(JSON.stringify(level95PaintLayout(s))));
+  // (on Easy the walls take hearts too: one at every flag, easyMode.ts handFlagHearts)
+  const H = st.collectibles.filter((q) => q.type === 'heart'); if (s === 'easy') for (const c of st.checkpoints!) assert.ok(H.some((h) => Math.abs(h.x - c.x) < 260 && Math.abs(h.y - c.y) < 260), `a heart at the flag at ${c.x}, ${c.y}`);
   const { r, f } = open(s); let won = false, seed = 5; (r.e as unknown as { callbacks: { onVictory: () => void } }).callbacks.onVictory = () => { won = true; }; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const hand = hand95(r.e as unknown as Parameters<typeof hand95>[0], f, tower95(s), 'sure', rnd); let t = 0;
   for (; t < 420 && !won; t += DT) { const m = hand.next(t); if (f.on) { r.frame({}); if (f.on && m.flick) f.wall.flick(...m.flick); } else r.frame(m.pad ?? {}); }
