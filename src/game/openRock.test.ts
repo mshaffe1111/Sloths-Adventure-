@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 const { generateAllLevels } = await import('./worldsData.ts');
 const { generateStage } = await import('./stageGenerator.ts');
 const { DIRECT_LEVELS } = await import('./direct/registry.ts');
-const { HILLS, hillsFoot, isOpenRock, landUpAt, openRock, setOpenRock } = await import('./openRock.ts');
+const { HANGS, hangSide, HILLS, hillsFoot, isOpenRock, landUpAt, openRock, setOpenRock } = await import('./openRock.ts');
 const { bankOpen, groundCeilings, pitsOf, setKitWorld } = await import('./protoArt.ts');
 type Platform = import('./types.ts').Platform;
 
@@ -49,4 +49,15 @@ test('the hills go down exactly to the lowest ground in sight, and a ground at t
 test('before a high wall the view goes up and comes back in small steps, and stands as ever everywhere else', () => {
   const rows = [{ x0: 1000, x1: 1800, up: 115 }]; assert.equal(landUpAt(rows, 1000), 0); assert.equal(landUpAt(rows, 1400), 115); assert.equal(landUpAt(rows, 1800), 0); assert.equal(landUpAt([], 1400), 0);
   for (let x = 900; x < 1900; x++) assert.ok(Math.abs(landUpAt(rows, x + 1) - landUpAt(rows, x)) < 1);
+});
+
+test('a hanging rock\'s side is whole columns: from its top to its foot without a gap, never out past its end, never under its underside, the left one the mirror image of the right', () => {
+  for (const which of [0, 1]) for (const tall of [HANGS, 700, 1230, 2000]) {
+    const L = hangSide(1000, 1, 0, tall, which), R = hangSide(1000, -1, 0, tall, which);
+    assert.ok(L.pics[0].y <= 0, `${which} ${tall}: it begins at the top`);
+    for (let i = 1; i < L.pics.length; i++) assert.ok(Math.abs(L.pics[i - 1].y + L.pics[i - 1].sh * (600 / 1024) - L.pics[i].y) < 0.01, 'one picture ends where the next begins');
+    for (const [x, y] of L.line) assert.ok(x >= 1000 && x <= 1000 + 100 && y <= tall, `${which} ${tall}: ${x}, ${y}`);
+    const side = L.line.slice(0, -3); for (let i = 1; i < side.length; i++) assert.ok(side[i][1] >= side[i - 1][1] - 0.01, 'down, and only down');
+    assert.deepEqual(R.line.map(([x, y]) => [Math.round(2000 - x), y]), L.line.map(([x, y]) => [Math.round(x), y]));
+  }
 });

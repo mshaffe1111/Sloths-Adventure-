@@ -16,7 +16,7 @@ import type { StagePiece } from './stagePiece.types.ts';
 const ID = '9-4', SETS = ['normal', 'easy'] as const;
 for (const s of SETS) test(`${s}: the level is the painted one, whole, with no gray left and nobody of the old level in it; the level check has nothing against it`, () => {
   const st = generateStage(levelConfig(ID), s); assert.equal(st.gray, undefined); assert.ok(st.lampRoad && st.tapCoals?.length); assert.equal(st.enemies.length, 0); assert.equal(st.vines.length, 0); assert.deepEqual(validateStage(st).errors, []);
-  assert.deepEqual([...new Set(st.collectibles.map((q) => q.type))].sort(), ['exit_totem', 'flower']);
+  assert.deepEqual([...new Set(st.collectibles.map((q) => q.type))].sort(), ['exit_totem', 'flower', 'heart']);
   assert.deepEqual(JSON.parse(JSON.stringify(LEVEL_94_REAL.layouts[0][s])), JSON.parse(JSON.stringify(level94PaintLayout(s))));
 });
 test('the door is open and nothing is counted; no clock; its card says what he is here for, the map its word, and the night is its sky', () => {

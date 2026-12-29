@@ -117,6 +117,13 @@ const shade = (kind: CoolKind) => bake(`shade-${kind}`, SHADE.wide, SHADE.tall, 
 
 // ── him ──
 let story: HeldSheet | null = null, asked = false;
+/** he sits and looks back over his shoulder (ART-W6): the slump's own size and foot. Asked for only where a level sends him back (HeatDoor.turns) */
+let lookback: HeldSheet | null = null, askedBack = false;
+export function askLookback(): void {
+  if (askedBack || typeof window === 'undefined') return;
+  askedBack = true;
+  holdSheet(new URL('../assets/hero/hero-lookback.webp', import.meta.url).href, (s) => { lookback = s; }, () => { askedBack = false; });
+}
 /** the sheet he sits in, asked for once the stage lays hot ground */
 export function askHeat(): void {
   if (asked || typeof window === 'undefined') return;
@@ -186,6 +193,8 @@ export function drawShimmer(ctx: G, c: HotRow, u: number): void {
   }
   ctx.globalAlpha = a;
 }
+/** from this share of his sitting on he looks back */
+export const TURNS = 0.62;
 /** how pink he is, 0..1 */
 export const pinkOf = (r: HeatRun): number => (r.since < 0.4 ? r.was * (1 - r.since / 0.4) : r.heat < 0.08 ? 0 : r.heat);
 /** his hop from foot to foot at t: how high (px), which foot (0, 1), how far he tips */
@@ -194,8 +203,8 @@ export function hotFoot(heat: number, t: number, slow: number = HEAT.slow): { up
   return { up: Math.sin(u * Math.PI) * (6 + 4 * heat), foot, tip: (foot ? 0.09 : -0.09) * Math.sin(u * Math.PI) };
 }
 /** him while he is hot: on hot ground he hops, at the top he sits and fans himself, and he is pink whatever he does. False: he is drawn as ever */
-export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t: number): boolean {
-  const pink = pinkOf(r), sits = r.sits > 0 && p.grounded;
+export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t: number, /** no leaf: he sits, then looks back over his shoulder (HeatDoor.turns) */ turns = false): boolean {
+  const pink = pinkOf(r), sits = r.sits > 0 && p.grounded, looks = turns && sits && !!lookback && r.sits < HEAT.sit * TURNS;
   if (pink <= 0) return false;
   const c = own(), g = c.getContext('2d')!, dances = onHot && !sits && p.grounded && r.heat >= (r.feel ?? HEAT).hops, stands = Math.abs(p.vx) < HEAT.runs;
   const hop = dances ? hotFoot(r.heat, t, (r.feel ?? HEAT).slow) : null;
@@ -207,7 +216,7 @@ export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t
   if (sits && story) {
     const f = STORY_FRAMES.slump, k = POKEY_K, u = Math.min(1, (HEAT.sit - r.sits) / 0.16), sq = 1 - 0.12 * Math.sin(u * Math.PI);
     g.save(); g.scale(p.facing / sq, sq * (1 + 0.02 * Math.sin(t * 11))); g.imageSmoothingQuality = 'high';
-    g.drawImage(heroCoatSheet(story), f.x, f.y, f.w, f.h, -f.ax * k, -f.ay * k, f.w * k, f.h * k); g.restore();
+    g.drawImage(heroCoatSheet(looks ? lookback! : story), looks ? 0 : f.x, looks ? 0 : f.y, f.w, f.h, -f.ax * k, -f.ay * k, f.w * k, f.h * k); g.restore();
     drew = true;
   } else if (hop && stands) {
     g.save(); g.scale(p.facing, 1); g.rotate(hop.tip); drew = heroStill(g, hop.foot ? 'walk_2' : 'run_7', false); g.restore();
@@ -221,14 +230,14 @@ export function drawHotHim(ctx: G, p: PlayerState, r: HeatRun, onHot: boolean, t
   const top = sits ? -74 : p.ducking ? -66 : -92, down = 34 + 46 * pink, k = sits ? 0.7 : 1, wash = g.createLinearGradient(0, top, 0, top + down), a = 0.46 * pink * k;
   wash.addColorStop(0, `rgba(240,62,58,${a.toFixed(3)})`); wash.addColorStop(0.5, `rgba(242,78,66,${(a * 0.62).toFixed(3)})`); wash.addColorStop(1, 'rgba(244,96,74,0)');
   g.fillStyle = wash; g.fillRect(-OWN.x, top - 20, OWN.w, down + 20);
-  const cx = p.facing * (sits ? 6 : 8), cy = top + 30, cheek = g.createRadialGradient(cx, cy, 2, cx, cy, 27), c0 = Math.min(0.5, 0.56 * pink) * k;
+  const cx = p.facing * (looks ? -14 : sits ? 6 : 8), cy = top + 30, cheek = g.createRadialGradient(cx, cy, 2, cx, cy, 27), c0 = Math.min(0.5, 0.56 * pink) * k;
   cheek.addColorStop(0, `rgba(255,84,84,${c0.toFixed(3)})`); cheek.addColorStop(0.55, `rgba(255,84,84,${(c0 * 0.5).toFixed(3)})`); cheek.addColorStop(1, 'rgba(255,84,84,0)');
   g.fillStyle = cheek; g.fillRect(cx - 27, cy - 27, 54, 54);
   g.globalCompositeOperation = 'source-over';
   const x = p.x + (p.grounded ? p.drawDx ?? 0 : 0), up = hop?.up ?? 0;
   if (p.grounded && !p.noShadow) { ctx.save(); ctx.translate(x, p.y); drawFootDisc(ctx, p, 22 * 1.05 * HERO_SPRITE_SCALE * (1 - up / 60)); ctx.restore(); }
   ctx.drawImage(c, x - OWN.x, p.y - OWN.y - up, OWN.w, OWN.h);
-  if (sits) {
+  if (sits && !turns) {
     // the leaf goes to and fro before his face, five times a second
     const f = p.facing, swing = Math.sin(t * 16) * 0.42;
     ctx.save(); ctx.translate(x + f * 30, p.y - 30); ctx.scale(f, 1); ctx.rotate(-0.5 + swing); ctx.drawImage(fan(), -6, -40, 58, 52); ctx.restore();
@@ -241,6 +250,14 @@ export function drawStoryPose(ctx: G, name: keyof typeof STORY_FRAMES): boolean 
   const f = STORY_FRAMES[name], k = POKEY_K;
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(heroCoatSheet(story), f.x, f.y, f.w, f.h, -f.ax * k, -f.ay * k, f.w * k, f.h * k);
+  return true;
+}
+/** he sits there in his own color (he has knocked his head: stickPiece.ts), `since` s, and `looks` back over his shoulder. False: the picture is not there yet */
+export function drawSits(ctx: G, p: PlayerState, since: number, looks: boolean): boolean {
+  const pic = looks ? lookback ?? story : story; if (!pic) return false;
+  const f = STORY_FRAMES.slump, k = POKEY_K, own = pic === lookback, sq = 1 - 0.14 * Math.sin(Math.min(1, since / 0.18) * Math.PI);
+  ctx.save(); ctx.translate(p.x, p.y); drawFootDisc(ctx, p, 22 * 1.05 * HERO_SPRITE_SCALE); ctx.scale(p.facing / sq, sq); ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(heroCoatSheet(pic), own ? 0 : f.x, own ? 0 : f.y, f.w, f.h, -f.ax * k, -f.ay * k, f.w * k, f.h * k); ctx.restore();
   return true;
 }
 /** the steam at his feet: BEHIND him, it never lies over his paws (the lead, 12-25) */

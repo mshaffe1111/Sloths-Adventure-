@@ -15,14 +15,12 @@ export const STICK = {
   sinks: 0.13, softRise: 84,
   /** a pull counts from this long after the flick that got him up on it: a thumb falls back by itself. (From bounce to bounce nobody flicks: there every pull counts, a late one goes deep at the next landing; ENG-BOTS2) */
   settle: 0.16,
-  /** pushing on, and still on the same spot (px) for so many landings: the next time he pushes it in by himself, and so sees how */
-  stuck: 4, spot: 16, /** ... but not, on Normal, who has pushed it in himself so often: he is told again */ learned: 3,
-  /** a pull so long before the flick that gets him up on it (s) counts as one after it: both orders are the same thing to a thumb (the lead, 12-27) */
-  early: 0.8,
+  /** (on Easy) pushing on, and still on the same spot (px) for so many landings: the next time he pushes it in by himself, and so sees how */
+  stuck: 4, spot: 16,
 } as const;
 
 /** what his hands say this step */
-export interface Hands { /** a thumb is on the glass (or jump held) */ held: boolean; /** pulled down, or flicked again, just now */ pull: boolean; /** it was only a flick of a thumb put down anew: he goes as deep, but it burns no more than any landing (who hops everywhere is not made to pay for it) */ hop?: boolean; /** ... and this was a thumb pulled down, no flick */ sank?: boolean }
+export interface Hands { /** a thumb is on the glass (or jump held) */ held: boolean; /** pulled down, or flicked again, just now */ pull: boolean; /** it was only a flick of a thumb put down anew: he goes as deep, but it burns no more than any landing (who hops everywhere is not made to pay for it) */ hop?: boolean; /** ... and this was a thumb pulled down, no flick */ sank?: boolean; /** ... slowly */ slow?: boolean }
 export interface StickRun {
   has: boolean;
   /** he is on it, in the air or for the moment it touches */
@@ -35,8 +33,6 @@ export interface StickRun {
   pull: boolean;
   /** ... by a flick (Hands.hop) */
   hop?: boolean;
-  /** he pulled down while he still stood: so long it still counts (s) */
-  early?: number;
   /** it touches the ground now, this long still (s); 0: it does not */
   touch: number;
   /** since he last left the ground on it (s) */
@@ -69,11 +65,14 @@ export function stepStick(r: StickRun, dt: number, hands: Hands, u: Under, vx: n
   const out: StickEvent[] = [];
   if (!r.has) return out;
   if (!r.on) {
-    if (hands.sank && u.grounded) r.early = STICK.early; else if (r.early) r.early = Math.max(0, r.early - dt);
-    if (!u.rises) return out;
-    r.on = r.flicked = true; r.air = 0; r.pull = !!r.early; r.hop = false; r.touch = 0;
-    out.push({ what: 'on' }); if (r.early) { r.early = 0; out.push({ what: 'pull' }); }
-    return out;
+    // (he stands, and pulls: he pushes it in where he stands, and up he goes. It was nothing at all, 9 of 9; READ-1, 12-28)
+    if (hands.sank && u.grounded) { r.on = r.pull = true; r.flicked = r.hop = false; r.air = r.touch = 0; out.push({ what: 'on' }, { what: 'pull' }); }
+    else {
+      if (!u.rises) return out;
+      r.on = r.flicked = true; r.air = 0; r.pull = r.hop = false; r.touch = 0;
+      out.push({ what: 'on' });
+      return out;
+    }
   }
   if (r.touch > 0) {
     if (hands.pull && !r.pull) { r.pull = true; out.push({ what: 'pull' }); }
@@ -86,7 +85,8 @@ export function stepStick(r: StickRun, dt: number, hands: Hands, u: Under, vx: n
     return out;
   }
   r.air += dt;
-  if (hands.pull && !r.pull && (!r.flicked || r.air >= STICK.settle)) { r.pull = true; r.hop = hands.hop; out.push({ what: 'pull' }); }
+  // (a thumb that flicked him up sinks back by itself, slowly: till he has landed once only a quick pull is one)
+  if (hands.pull && !r.pull && (!r.flicked || (r.air >= STICK.settle && !hands.slow))) { r.pull = true; r.hop = hands.hop; out.push({ what: 'pull' }); }
   if (!u.grounded) return out;
   // (in soft earth a stick pushed in stays, and so does one he gets off: it stands there by itself)
   if (u.soft && (r.pull || !hands.held)) { r.on = false; r.has = false; r.pull = false; out.push({ what: 'plants' }); return out; }
@@ -103,10 +103,10 @@ export function stepStick(r: StickRun, dt: number, hands: Hands, u: Under, vx: n
  * THE GLASS, WATCHED: how many fingers are on it, and has one just been pulled down. It takes nothing from the touch layer (touchGestures.ts reads the same fingers as ever);
  * TouchController.tsx tells it each finger. A pull is quick and mostly down, from wherever the thumb is: after a flick up it is nowhere near where it was put
  */
-export const PULL = { px: 26, ms: 170, slant: 1.2, /** a flick so long after the thumb sank (ms) still ends that pull */ after: 700 } as const;
+export const PULL = { px: 26, ms: 170, slant: 1.2, /** a slow one: so far within so long. (44 px in 0.35 s were no pull at all, 12 of 12 lost; 12-28) */ slowPx: 34, slowMs: 650, /** a glass says nothing while a thumb rests: so long without a word it rested, and what it said last holds up to shortly before the next word (`back`; ms). Taken at its age, a thumb that rested and then pulled down quickly had come from nowhere: 12 of 12 lost */ rests: 120, back: 16, /** a flick so long after the thumb sank (ms) still ends that pull */ after: 700 } as const;
 export class GlassWatch {
   private readonly f = new Map<number, Array<{ t: number; x: number; y: number }>>();
-  private pulled = false;
+  private pulled: false | 'quick' | 'slow' = false;
   /** how high this finger has been since it came down, and when it last sank from there, slowly or quick */
   private readonly high = new Map<number, number>();
   private sankAt = -1e9;
@@ -122,16 +122,17 @@ export class GlassWatch {
     const hi = Math.min(y, this.high.get(id) ?? y);
     this.high.set(id, hi);
     if (y - hi >= PULL.px) { this.sankAt = t; this.high.set(id, y - PULL.px); }
+    const z = h[h.length - 1]; if (t - z.t > PULL.rests) { h.length = 0; h.push({ t: t - PULL.back, x: z.x, y: z.y }); }
     // (from its highest place in the last moments)
-    while (h.length > 1 && (t - h[0].t > PULL.ms || h[0].y >= h[1].y)) h.shift();
+    while (h.length > 1 && t - h[0].t > PULL.slowMs) h.shift();
     h.push({ t, x, y });
-    let top = h[0];
-    for (const q of h) if (q.y < top.y) top = q;
-    if (y - top.y >= PULL.px && y - top.y >= PULL.slant * Math.abs(x - top.x) && t - top.t <= PULL.ms) { this.pulled = true; h.length = 0; h.push({ t, x, y }); }
+    const from = (ms: number, px: number) => { let top: { x: number; y: number } | null = null; for (const q of h) if (t - q.t <= ms && (!top || q.y < top.y)) top = q; return !!top && y - top.y >= px && y - top.y >= PULL.slant * Math.abs(x - top.x); };
+    const how = from(PULL.ms, PULL.px) ? 'quick' : from(PULL.slowMs, PULL.slowPx) ? 'slow' : false;
+    if (how) { if (this.pulled !== 'quick') this.pulled = how; h.length = 0; h.push({ t, x, y }); }
   }
   up(id: number) { this.f.delete(id); this.high.delete(id); }
   keepOnly(ids: readonly number[]) { for (const id of [...this.f.keys()]) if (!ids.includes(id)) this.f.delete(id); }
-  takePull(): boolean { const q = this.pulled; this.pulled = false; return q; }
+  takePull(): false | 'quick' | 'slow' { const q = this.pulled; this.pulled = false; return q; }
 }
 
 /**
@@ -139,7 +140,7 @@ export class GlassWatch {
  * takes one from (none: he has one from the start), the big ones who lie on their backs (`bellies`: the belly's middle and the ground under it; it throws him highest, stick or feet, and burns nothing),
  * the basin at the end (its middle, its water's top), and one look ahead (`look`): once, as he takes a stick on foot between x0 and x1, the picture goes to `to` and comes back
  */
-export interface StickRow { soft: readonly Strip[]; stands?: ReadonlyArray<{ x: number; y: number }>; bellies?: readonly BellyRow[]; basin?: { x: number; y: number }; look?: { x0: number; x1: number; to: readonly [number, number] }; roofs?: readonly Strip[] }
+export interface StickRow { /** the step where he learns the pull: its foot from x0 on, its edge at x1. Unset: nothing is said here */ teach?: { x0: number; x1: number }; soft: readonly Strip[]; stands?: ReadonlyArray<{ x: number; y: number }>; bellies?: readonly BellyRow[]; basin?: { x: number; y: number }; look?: { x0: number; x1: number; to: readonly [number, number] }; roofs?: ReadonlyArray<Strip & { /** a push under it only sits him down: here he learns it */ mild?: true; /** so low that he makes himself small under it and hops low by himself (LOW) */ low?: true }> }
 /** `size`: a cub, this share of a big one: a small bounce, whatever he fell */
 export interface BellyRow {
   x: number; y: number; size?: number;
@@ -148,10 +149,15 @@ export interface BellyRow {
   /** he lies in the way, on the cool earth: a tree near him, and he goes into its shade; or whoever jumps on him long enough has him roll off to here (x) */ yields?: number;
   /** a step short of a rock he throws up onto: who waits long at the rock has him come there by himself (x) */ comes?: number;
   /** each time he is landed on he rolls a bit further (ROLLS) toward the second of these, hard by a wall: there he sleeps on in its shade. Who waits long at the wall has him come by himself */ rolls?: readonly [number, number];
+  /** awake, under a low rock: she rolls on under him, there where he will come down, from the first of these to the second and back */ rides?: readonly [number, number];
+  /** takes a deep breath as he comes, and throws him up so high (px), however he comes down on him */ flings?: number;
+  /** ... and laughs so hard that he rolls over: he throws him sideways, so fast (px/s), till he comes down */ kicks?: number;
   /** he is only here if the one of this place in the list was given shade (he finds the cub again that he helped) */ helped?: number;
 }
 /** a low roof over the way: its underside at `y` from x0 to x1. On a whole stick he sits too high for it: he knocks his head and is thrown back; on a worn one he goes under */
 export const HEAD = 78;
+/** UNDER A LOW ROCK (StickRow.roofs low; the lead, 12-28) he makes himself small, hops this high (px) however whole his stick is, and off the little one there this high: he fits. Only a push brings his head to the stone */
+export const LOW = { duck: 30, hop: 84, off: 118 } as const;
 /** how full a breathing one is now, 0 to 1: he fills slowly, holds, and lets it go */
 export const FULL = { in: 0.42, holds: 0.26, out: 0.18, /** from here he throws */ throws: 0.6, /** his belly's height, empty and full, as a share */ low: 0.62, high: 1.16 } as const;
 export function airOf(b: { s: number; at: number }, t: number): number {
@@ -159,7 +165,7 @@ export function airOf(b: { s: number; at: number }, t: number): number {
   return u < FULL.in ? soft(u / FULL.in) : u < FULL.in + FULL.holds ? 1 : u < FULL.in + FULL.holds + FULL.out ? 1 - soft((u - FULL.in - FULL.holds) / FULL.out) : 0;
 }
 export interface Strip { x0: number; x1: number; y: number }
-export const BELLY = { w: 118, h: 46, /** all of him, head to hind paws, carries (px): off the belly it is only a small bounce, this high */ body: 224, small: 130, /** he goes up this far (px) at the least, this share of a longer fall, and never further than */ rise: 300, gives: 0.84, /** who breathes gives more than he got: full after full he goes higher each time */ breathes: 1.25, most: 640 } as const;
+export const BELLY = { w: 118, h: 46, /** all of him, head to hind paws, carries (px): off the belly it is only a small bounce, this high */ body: 224, small: 130, /** he goes up this far (px) at the least, this share of a longer fall, and never further than */ rise: 300, gives: 0.84, /** pushed in on her he goes so much higher (px): it was lost there */ pulled: 60, /** rolled hard against a wall (BellyRow.rolls) he lies as tight as a drum, and throws at least this high, wherever on him one comes down: at 300 a hand that steers came up a third of a second late and hit the rock 26 px under its edge, for good (the late hand stood there 48 s) */ tight: 400, /** who breathes gives more than he got: full after full he goes higher each time */ breathes: 1.25, most: 640 } as const;
 /** how high a belly throws who fell `fall` px onto it: the long fall gives the long bounce */
 export const bellyRise = (fall: number, size = 1, gives: number = BELLY.gives): number => (size < 1 ? BELLY.rise * size : Math.max(BELLY.rise, Math.min(BELLY.most, fall * gives)));
 /** so many times on the same one: he has had enough and rolls off (BellyRow.yields), or, one who breathes, he falls in step with him who jumps */
@@ -172,7 +178,7 @@ export const ENOUGH2 = 6;
 export const GASP = { in: 0.55, holds: 1.75, out: 0.4 } as const;
 export const gaspOf = (t: number): number => { const e = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u)); return t < 0 ? 0 : t < GASP.in ? e(t / GASP.in) : e(1 - (t - GASP.in - GASP.holds) / GASP.out); };
 /** two who breathe, beside each other: who has come down in the gap between them so often sees the first roll up to the second, so near that nobody falls between (px, middle to middle) */
-export const NESTLE = { misses: 2, near: 230 } as const;
+export const NESTLE = { misses: 2, near: 230, /** so far from each other they are still a pair: the second may have rolled up to the wall in the meantime (BellyRow.comes) */ pair: 420 } as const;
 /** so far with each landing (px); who has come down so often at the wall without him sees him come */
 export const ROLLS = { step: 135, comes: 6 } as const;
 /**
@@ -214,4 +220,52 @@ export function bodyOf(q: BellyRow, hot: readonly Strip[]): { x: number; width: 
 }
 /** `spares`: ledges that are not there yet, for the crowns */
 export interface StickLaid extends StickRow { spares: readonly number[]; /** the bellies' own ledges, in their order */ bellyIds: readonly number[] }
+/** the words he is told, by Dot in the game and as a line on the toy page (StickPiece.line) */
+export const SAYS = { thumb: 'Flick up and leave your thumb there.', pull: 'Pull down. Higher!', low: 'Low rock. Stay low!', wait: 'Wait. Here she comes!' } as const;
 export const STICK_SPARES = 16;
+/** a tree: how long it grows (s); how tall and wide from a stump and from a whole stick (px); he takes a stick this near (off a tree: anywhere under its crown), this soon after it stands */
+export const TREE = { /** a stick pushed in deep on its crown makes a small tree shoot up a bit (px), never over a tall one: who keeps at it gets there, who brings a fresh stick is there sooner */ shoots: 8, /** pushed in deep on its crown it springs with him, so much more (px): from a full-grown one the wall's edge was 24 px under the top of his flight, and a late hand came down beside it again and again */ springs: 36, /** ... and at its foot he is thrown so far over its crown (px) */ roots: 34, grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 60, snaps: 0.22, snapsNew: 0.12, crown: 22, /** its roots reach so far past its crown (px): in a gap a thumb held to one side bounced hard by the wall 9 px outside them, low, for good (12-28) */ beside: 46 } as const;
+
+/**
+ * WHO HAS NO STICK ANY MORE GOES BACK FOR ONE BY HIMSELF (the lead, 12-28: sitting with the leaf looked like a rest, and then he was put back). He looks round, and trots there over the floors
+ * between: up and down what a hop takes him over (`hop`), across a gap no wider than `leap`. Where something higher stands in the way he trots off and the picture closes on him (`cut` s later).
+ */
+export const HOME = { pace: 330, /** and never longer than this on his way (s) */ most: 2.1, /** (his two jumps, one on the other, take him 185) */ hop: 176, leap: 300, over: 34, cut: 0.6, least: 50, bare: 2 } as const;
+export interface HomeHop { x0: number; y0: number; x1: number; y1: number; /** a hop: so high over the higher of its two ends; 0: he runs */ up: number }
+/** his way from (x, y) to (tx, ty) over `tops` (the floors, left to right or not); null: something is in the way */
+export function wayHome(x: number, y: number, tx: number, ty: number, tops: ReadonlyArray<{ x0: number; x1: number; y: number }>): HomeHop[] | null {
+  const way = Math.sign(tx - x) || 1, out: HomeHop[] = [], under = (at: number, from: number): number => { let y1 = Infinity; for (const f of tops) if (at >= f.x0 && at <= f.x1 && f.y > from - 420 && f.y < y1) y1 = f.y; return y1; };
+  let ax = x, ay = under(x, y), from0 = x;
+  // (he sits on somebody: a hop down off her first)
+  if (ay - y > 14 && ay - y < 90) { from0 = x + 44 * way; const to = under(from0, ay); if (Math.abs(to - ay) > 2) return null; out.push({ x0: x, y0: y, x1: from0, y1: ay, up: HOME.over }); ax = from0; } else if (Math.abs(ay - y) > 14) return null;
+  const run = (to: number, y1: number) => { if ((to - ax) * way > 0) out.push({ x0: ax, y0: ay, x1: to, y1, up: 0 }); };
+  for (let at = from0; (tx - at) * way > 0; ) {
+    const next = (tx - at) * way < 6 ? tx : at + 6 * way, h = under(next, ay);
+    if (Math.abs(h - ay) < 2) { at = next; continue; }
+    // (the edge: over a gap to its other side, if there is one near; else down it, or up)
+    let to = next + 40 * way, y1 = under(to, ay);
+    if (h > ay + 2) for (let d = 12; d <= HOME.leap; d += 6) { const q = under(at + d * way, ay); if (q < ay + 40) { to = at + (d + 24) * way; y1 = q; break; } }
+    if (!(y1 < Infinity) || ay - y1 > HOME.hop) return null;
+    if ((to - tx) * way > 0) to = tx;
+    const lip = at - (y1 < ay - 2 ? 60 : 14) * way, from = (lip - ax) * way > 0 ? lip : ax;
+    run(from, ay); out.push({ x0: from, y0: ay, x1: to, y1, up: HOME.over }); ax = at = to; ay = y1;
+  }
+  run(tx, ay);
+  return Math.abs(ay - ty) < 14 ? out : null;
+}
+/** where he is on it, `gone` px along: feet, and whether they are off the ground */
+export function homeAt(path: readonly HomeHop[], gone: number): { x: number; y: number; air: boolean; done: boolean } {
+  let left = gone;
+  for (const q of path) {
+    const l = Math.abs(q.x1 - q.x0);
+    if (left > l) { left -= l; continue; }
+    const u = l ? left / l : 1, x = q.x0 + (q.x1 - q.x0) * u;
+    if (!q.up) return { x, y: q.y0, air: false, done: false };
+    // (one throw through both ends and a top over the higher one)
+    const top = Math.min(q.y0, q.y1) - q.up, a = Math.sqrt(q.y0 - top), b = Math.sqrt(q.y1 - top), v = u * (a + b) - a;
+    return { x, y: top + v * v, air: u > 0 && u < 1, done: false };
+  }
+  const e = path[path.length - 1];
+  return { x: e.x1, y: e.y1, air: false, done: true };
+}
+export const homeLong = (path: readonly HomeHop[]): number => path.reduce((n, q) => n + Math.abs(q.x1 - q.x0), 0);

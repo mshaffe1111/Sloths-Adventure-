@@ -17,7 +17,7 @@ import type { RoadStone } from '../roadStones.ts';
 export const LEVEL_94 = '9-54';
 /** the same in its paint (ART-W6): a number of its own, so the gray one stays gray */
 export const LEVEL_94_PAINT = '9-55';
-export const WORDS_94 = { name: "The Drake's Doorstep", description: 'Low one, hop! High one, duck!', /** Dot's two lines: the first if he stands there, or two came to nothing; the second if he has not hit it for a while (a tap is a punch, a flick the kick: so she says neither) */ copies: 'It does what you do! Hop. Now duck.', tap: 'Tap to hit it back!',
+export const WORDS_94 = { name: "The Drake's Doorstep", description: 'Low one, hop. High one, duck.', /** Dot's two lines: the first if he stands there, or two came to nothing; the second if he has not hit it for a while (a tap is a punch, a flick the kick: so she says neither) */ copies: 'It does what you do! Hop. Now duck.', tap: 'Tap to hit it back!',
   /** the card after the level says this instead of the doormat when a star is missing, whichever it is (stageClue.ts `less`, once 9-4 is this level): true either way, and it says what the third one is for */
   less: { title: 'Seven Lanterns', text: 'Seven lanterns by the road, a flower in each. It flies to whoever lights it.' } } as const;
 export const S94 = { floor: 1000, step: 936, stone: 60, wick: 118, spawn: 150, low: 1060, door: 10330, width: 10620 } as const;
@@ -35,7 +35,7 @@ export const stands94 = (s: Setting): LampStand[] => { const easy = s === 'easy'
   // (low from behind; high from before; low from both; and at last a low one and, as he comes down, a high one from the other side)
   stand(4180, D, { throws: [], behind: 4160, lamps: ring(4160, 4430, easy ? 4 : 6, 0), rounds: [[{ kind: 'low' }], [{ kind: 'high' }], [{ kind: 'low' }, { kind: 'low' }], ...(easy ? [] : [[{ kind: 'low' as const }, { kind: 'high' as const, after: 0.95 }]])] }, 4430),
   stand(7420, D, { throws: easy ? ['high'] : ['high', 'high', 'low'], ...(easy ? {} : { stream: 1.2 }), lamps: [{ x: 7394, up: 108, wick: 0 }, { x: 7366, up: 180, wick: 130 }, { x: 7336, up: 262, wick: 192 }] }, 7730),
-  stand(8060, F, { throws: [], shows: easy ? [['low'], ['high', 'low'], ['low', 'high']] : [['low', 'high'], ['high', 'low', 'low'], ['low', 'high', 'high']], lamps: [0, 1, 2].map((k) => ({ x: 8026 - k * 26, up: 170 + k * 25, wick: 0 })) }),
+  stand(8060, F, { throws: [], shows: easy ? [['low'], ['high', 'low'], ['low', 'high']] : [['low', 'high'], ['high', 'low', 'low'], ['low', 'high', 'high']], lamps: [0, 1, 2].map((k) => ({ x: 8026 - k * 26, up: 170 + k * 25, wick: 0 })) }, 8296),
   easy ? stand(8780, U, { throws: [], copies: true, brisk: true, edges: [0, 1, 2, 3, 4].map((k) => 9030 + 16 * k), lamps: [0, 1, 2, 3, 4].map((k) => ({ x: 8750 - k * 24, up: 150 + k * 25, wick: 0 })) }, 9094)
     : stand(8780, U, { throws: [], copies: true, brisk: true, behind: 8760, apart: 0.54, lamps: ring(8760, 9040, 5, 1) }, 9040),
   { x0: 9420, edge: 9800, floor: F, lamps: [], throws: [], every: 1, on: TAP_MOMENTS.lit },
@@ -46,9 +46,9 @@ export const RUN_94 = { x0: 5360, x1: 6480, up: 60 } as const;
 /** ... where he is as each sets off, low or high, on the road or on the step, and where its lantern stands: a little before the place where they meet. Two of them have the next one close behind */
 export const MEETS_94: Meet[] = ([[4600, 'low', 0, 4870], [5160, 'high', RUN_94.up, 5435], [5580, 'low', RUN_94.up, 5850], [5810, 'high', RUN_94.up, 6080], [6225, 'low', 0, 6560], [6680, 'high', 0, 6950], [6910, 'low', 0, 7180]] as const).map(([at, kind, up, x]) => ({ at, kind, floor: D - up, lamp: { x, up: kind === 'low' ? 46 : 108, wick: 0 } }));
 /** small lanterns by the way, where the dark is to come up behind him */
-const WAYSIDE_94 = [[3770, D], [3890, D - S94.stone], [4010, D], [8450, F], [8520, F], [8614, U]].map(([x, floor]) => ({ x, floor }));
-/** the stones: two he stands on under a wick, and four on the ways between the stands, no two of these as wide: never a long walk with nothing in it (handMadePace.test.ts; the lead, 12-27). These four are tables: low coals roll through under them */
-export const STONES_94: RoadStone[] = [...[[2000, 110, U], [2730, 110, F]].map(([x, w, floor]) => ({ x, w, floor })), ...[[3820, 140, D], [4455, 80, D], [8350, 64, F], [9070, 110, U]].map(([x, w, floor]) => ({ x, w, floor, open: true as const }))];
+const WAYSIDE_94 = [[3770, D], [3890, D - S94.stone], [4010, D], [8466, F], [8502, F], [8614, U]].map(([x, floor]) => ({ x, floor }));
+/** the stones: two he stands on under a wick, and four on the ways between the stands, no two of these as wide, and none where the light stands that shows him or answers him: never a long walk with nothing in it (handMadePace.test.ts; the lead, 12-27). These four are tables: low coals roll through under them */
+export const STONES_94: RoadStone[] = [...[[2000, 110, U], [2730, 110, F]].map(([x, w, floor]) => ({ x, w, floor })), ...[[3820, 140, D], [4455, 80, D], [8372, 64, F], [9148, 110, U]].map(([x, w, floor]) => ({ x, w, floor, open: true as const }))];
 export function level94Layout(s: Setting): DirectLayout {
   const rock = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
   const beat = (name: string, x0: number, x1: number, b: Omit<Beat, 'name' | 'x0' | 'x1'>): Beat => ({ name, x0, x1, ...b }) as Beat;
@@ -63,10 +63,11 @@ export function level94Layout(s: Setting): DirectLayout {
       beat('2 high', 920, 1660, { floors: [rock(1070, 1660, F)], flags: [flag(1130, F)] }),
       beat('3 where I stand', 1660, 2320, { floors: [rock(1660, 2320, U), ...stones(0)] }),
       beat('4 which of the two', 2320, 3180, { floors: [rock(2320, 3180, F), ...stones(1)], flags: [flag(2400, F)], petals: [{ x: 3060, floor: F, n: 1 }, { x: 3220, floor: F - 30, n: 1 }] }),
-      beat('5 what I did', 3180, 3900, { floors: [rock(3180, RUN_94.x0, D), ...stones(2)], flags: [flag(3290, D)], petals: [{ x: 3935, floor: D - S94.stone, n: 1 }] }),
-      beat('6 it is behind me', 3900, 4500, { floors: [...stones(3)], flags: [flag(3980, D)], petals: [{ x: 4495, floor: D - S94.stone, n: 1 }] }),
-      beat('7 on the run', 4500, 7260, { floors: [rock(RUN_94.x0, RUN_94.x1, D - RUN_94.up), rock(RUN_94.x1, 7900, D)], flags: [flag(4560, D), flag(6620, D)], petals: [{ x: 5385, floor: D - RUN_94.up, n: 1 }, { x: 6750, floor: D, n: 1 }] }),
-      beat('8 the stair', 7260, 7900, { floors: [rock(7480, 7580, D - 60, 14), rock(7585, 7695, D - 120, 14)], flags: [flag(7280, D)], petals: [{ x: 7840, floor: D, n: 1 }] }),
+      beat('5 what I did', 3180, 3900, { hearts: [{ x: 3775, floor: D }], floors: [rock(3180, RUN_94.x0, D), ...stones(2)], flags: [flag(3290, D)], petals: [{ x: 3935, floor: D - S94.stone, n: 1 }] }),
+      beat('6 it is behind me', 3900, 4500, { hearts: [{ x: 4390, floor: D }], floors: [...stones(3)], flags: [flag(3980, D)], petals: [{ x: 4495, floor: D - S94.stone, n: 1 }] }),
+      // (four hearts, one of them a step beside where he stands with it behind him, where up to five fell: who is right two times in three lost up to two lives here, now one at the most; the lead, 12-28)
+      beat('7 on the run', 4500, 7260, { hearts: [{ x: 4760, floor: D }], floors: [rock(RUN_94.x0, RUN_94.x1, D - RUN_94.up), rock(RUN_94.x1, 7900, D)], flags: [flag(4560, D), flag(6620, D)], petals: [{ x: 5385, floor: D - RUN_94.up, n: 1 }, { x: 6750, floor: D, n: 1 }] }),
+      beat('8 the stair', 7260, 7900, { hearts: [{ x: 7868, floor: D }], floors: [rock(7480, 7580, D - 60, 14), rock(7585, 7695, D - 120, 14)], flags: [flag(7280, D)], petals: [{ x: 7800, floor: D, n: 1 }] }),
       beat('9 it goes first', 7900, 8520, { floors: [rock(7900, 8590, F), ...stones(4)], flags: [flag(7930, F)] }),
       beat('10 five, and they are mine', 8520, 9260, { floors: [rock(8590, 9260, U), ...stones(5)], flags: [flag(8550, F)] }),
       beat('11 the slow coal', 9260, S94.width, { floors: [rock(9260, S94.width, F)], flags: [flag(9320, F)], tapCoals: [coalRow(9580, F, { mat: 10200, tells: WORDS_94.tap })], petals: [{ x: 9290, floor: F - 40, n: 1 }] }),

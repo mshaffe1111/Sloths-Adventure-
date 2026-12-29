@@ -688,7 +688,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.9.hurt2", "", "wayside", "story", "Walk it off. Not on the lava. Around the lava.", "Walk it off. Not on the lava. Around the lava.", null, null, null],
   ["say.9-2.hole", "9-2", "stage hint", "help", "Every hole lets the heat in!", "Every hole lets the heat in!", null, null, null],
   ["way.9-2", "9-2", "wayside", "story", "I'm a small bird. That was a large oven. Write that down.", "I'm a small bird. That was a large oven. Write that down.", null, null, null],
-  ["way.9-3", "9-3", "wayside", "story", "It's so hot Dot has stopped glowing and started sweating. I didn't know birds could do that.", "Dot's stopped glowing and started sweating. Didn't know birds could do that.", null, null, null],
+  ["way.9-3", "9-3", "wayside", "story", "That branch blinked. I'm a bird. I know branches.", "That branch blinked. I'm a bird. I know branches.", null, null, null],
   ["say.9-4.copies", "9-4", "stage hint", "help", "It does what you do! Hop. Now duck.", "It does what you do! Hop. Now duck.", null, null, null],
   ["say.9-4.tap", "9-4", "stage hint", "help", "Tap to hit it back!", "Tap to hit it back!", null, null, null],
   ["way.9-5", "9-5", "wayside", "story", "Leaf up, I didn't raise you to wobble. I didn't raise you.", "Leaf up, I didn't raise you to wobble. I didn't raise you.", null, null, null],

@@ -565,7 +565,9 @@ export function paintDecorAt(ctx: CanvasRenderingContext2D, world: number, look:
   const def = PLANTS[name];
   if (!def) return false;
   const size = def.decor[0] + r() * (def.decor[1] - def.decor[0]);
-  if (!stampDecor(ctx, world, look, name, def, px, py, size, r)) def.draw(ctx, px, py, size, look, r);
+  // (a steam vent and a clump of obsidian have a flat foot: at a rock's end half of it stood over the air; ART-W6, 12-28)
+  const foot = size * 0.85 + 12, x = (name === 'steamvent' || name === 'obsidian') && ground && ground.width > foot * 2 ? Math.max(ground.x + foot, Math.min(ground.x + ground.width - foot, px)) : px;
+  if (!stampDecor(ctx, world, look, name, def, x, py, size, r)) def.draw(ctx, x, py, size, look, r);
   return true;
 }
 
