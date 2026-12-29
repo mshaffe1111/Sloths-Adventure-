@@ -24,11 +24,12 @@ export function drawBack(c: Ctx, H: ThornbarkRoom, host: PieceHost) {
   const red = redOf(H), it = H.it;
   roots(c, H, host.t); him(c, H, red, host); hedge(c, H, host.t, red);
   if (H.round < 2 && H.came < 0 && (it.mood === 'red' || it.mood === 'out')) light(c, it.sweep(), red, it.mood === 'red' ? it.t / it.redFor : 1);
-  if (H.round === 2 && H.end < 0) lashLight(c, H);
+  // (his arm behind Pokey, never over him: his bites are what is to be seen)
+  if (H.round === 2 && H.end < 0) { lashLight(c, H); if (H.lash.arm > 0) shield(c, H, H.lash.arm, H.lash.at); }
 }
 export function drawFront(c: Ctx, H: ThornbarkRoom, host: PieceHost) {
   const a = H.came < 0 && H.round < 2 ? H.it.arm() : null, F = H.row.hedge.floor; if (a) arm(c, H, a);
-  thicket(c, H, host.t); if (H.round === 2 && H.end < 0) { lash(c, H, host.t); if (H.lash.arm > 0) shield(c, H, H.lash.arm, H.lash.at); }
+  thicket(c, H, host.t); if (H.round === 2 && H.end < 0) lash(c, H, host.t);
   if (H.end >= 0) paw(c, H, host.t);
   for (const b of H.bits) { c.save(); c.globalAlpha = Math.min(1, (0.8 - b.t) * 4); c.translate(b.x, Math.min(b.y, F - 3)); c.rotate(b.w); c.fillStyle = b.r > 7 ? C.leaf : C.dark; oval(c, 0, 0, b.r, b.r * 0.45); c.fill(); c.restore(); }
   // (struck: stars round his head till he is down)
@@ -156,7 +157,7 @@ function paw(c: Ctx, H: ThornbarkRoom, t: number) {
 
 /** Pokey, where he is not as ever: carried off, at a bite, thorns in his nose, at the last thorn. False: as ever */
 export function drawPokey(c: Ctx, H: ThornbarkRoom, host: PieceHost): boolean {
-  const p = host.player, f = p.facing, still = { ...p, vx: 0, vy: 0, grounded: true }, turned = (a: number, dx = 0, dy = 0, q: typeof p = still as typeof p) => { c.save(); c.translate(p.x + dx, p.y - 34 + dy); c.rotate(a); c.translate(-p.x, -p.y + 34); const did = drawHeroSprite(c, q, host.t); c.restore(); return did; };
+  const p = host.player, f = p.facing, still = { ...p, vx: 0, vy: 0, grounded: H.end > ROOM.end.pulls && H.end < ROOM.end.plop }, turned = (a: number, dx = 0, dy = 0, q: typeof p = still as typeof p) => { c.save(); c.translate(p.x + dx, p.y - 34 + dy); c.rotate(a); c.translate(-p.x, -p.y + 34); const did = drawHeroSprite(c, q, host.t); c.restore(); return did; };
   if (H.carry) return turned((H.carry.to < H.carry.x ? -1 : 1) * Math.min(1, H.carry.t / ROOM.carries) * Math.PI * 2);
   if (H.end >= 0) { const E = ROOM.end; if (H.end > E.pulls && H.end < E.plop) return turned(-0.34 + Math.sin(host.t * 40) * 0.03, -6, 2); const k = (H.end - E.plop) / 0.5; if (k > 0 && k < 1) return turned(-Math.PI * 2 * k); return false; }
   if (H.no < 0.22 && p.grounded) { const k = Math.sin((H.no / 0.22) * Math.PI); c.save(); c.translate(p.x - f * 8 * k, p.y); c.rotate(-f * 0.16 * k); c.translate(-p.x, -p.y); const did = drawHeroSprite(c, p, host.t); c.restore(); return did; }

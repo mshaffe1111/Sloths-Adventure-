@@ -34,7 +34,7 @@ export const THORNBARK_CAST: GuardianCast = {
   rounds: (_row, easy) => { const H = new ThornbarkRoom(THORNBARK_ROOM, easy); return [0, 1, 2].map((i) => new ThornbarkRound(i, H)); },
   mouth: () => ({ x: SITS - 34, y: F - 304, head: { x0: SITS - 84, x1: SITS + 68, y: F - 240 } }),
   // (upright from the roots to his back, his face whole; sideways the hedge from top to bottom)
-  look: (_g, _p, v) => (v.h > v.w ? { x0: L + 22, x1: SITS + 118, y0: F - 500, y1: F + 24, foot: 0.77, wide: 1.4, rate: 4 } : { x0: L, x1: SITS + 90, y0: F - 500, y1: F + 40, wide: 1.12, rate: 4 }),
+  look: (g, _p, v) => (v.h > v.w ? { x0: L + 22, x1: SITS + 118, y0: F - 500, y1: F + 24, foot: 0.77, wide: 1.4, rate: 4 } : { x0: L, x1: SITS + 90, y0: F - (g.i < 2 ? 500 : 340), y1: F + 40, wide: 1.12, rate: g.i < 2 ? 4 : 1.6 }),
   draw(c, layer, host, g) { const H = roomOf(g); if (layer === 'world') drawBack(c, H, host); else if (layer === 'front') drawFront(c, H, host); },
   hero: (c, host, g) => drawPokey(c, roomOf(g), host),
   hears(e, _host, g) { if (e.what === 'end') roomOf(g).begin(); },
