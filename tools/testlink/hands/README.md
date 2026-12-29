@@ -29,3 +29,5 @@ It sees a pair lying side by side as one, gets behind it and rolls it; `OLD=1` l
 `bat3.mjs <port> <name> <secs> <near px> <listen ms> <film s>` round one: thumb on till she is so near, off, listens, runs, jumps. `two.mjs <port> <name> <secs> <film s>` round two through the flowers.
 `look2.mjs` thumb on/off by a plan, with the log; `leap.mjs` a jump and when he lets go.
 `plain88.mjs <built folder>`: 8-8 in an ordinary browser, clock running, everybody put to bed: is Dot drawn at the end? (A picture not on the toy page's keep list is a clear pixel.)
+
+9-10, folder `w910`: `dr.mjs <port> <mode> [react s] [secs]` plays round one of the first toy (c73986db1): `ordinary`, `quick`, `curious` (stands still till the eyes are up), `eager` (a tap a second), `still`. It prints each stone, each word and when the eyes are up.
