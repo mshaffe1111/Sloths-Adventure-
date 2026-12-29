@@ -1,6 +1,6 @@
 /**
  * ANY GUARDIAN'S TOY, PLAYED WHOLE BY TOUCH ON THE BUILT PAGE (ENG-W6HERD, for all six bosses):
- *   node tools/testlink/guardplay.mjs <toy> <out dir> [who=quick,ordinary,child,impatient,sloppy,blind] [ways=upright,sideways] [easy] [place=0] [round=1] [stills=<seconds>] [secs=330] [size=390x844]
+ *   node tools/testlink/guardplay.mjs <toy> <out dir> [who=quick,ordinary,child,impatient,sloppy,blind] [ways=upright,sideways] [easy] [place=0] [round=1] [stills=<seconds>] [secs=330] [size=390x844] [sizes: how big he is in each part of it]
  * First: python3 tools/testlink/build.py --toy <toy>. The page must be a GuardianPage (src/toy/GuardianPage.tsx). What is right to do comes from the guardian's own cast (GuardianCast.knows); this makes one person's
  * fingers of it, late as he is, and sends real touches through the browser. Nothing in the game is set, but the setting, the place and the round one asks for.
  *   quick 0.12 s late; ordinary 0.3; child 0.5, now and then wrong, flicks twice; impatient: ordinary, and taps when for a second nothing in his hands has changed; sloppy: ordinary, his taps last 0.2 to 0.35 s and slip up to
@@ -24,14 +24,14 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch(), every = Number(arg('stills', '0')), most = Number(arg('secs', '330')), [short, long] = arg('size', '390x844').split('x').map(Number), wait = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
-let failed = 0;
+let failed = 0; const mid = (v) => [...v].sort((a, b) => a - b)[v.length >> 1];
 /** what is so on the page now, and what one who knows it would do */
 const look = () => {
   const e = window.__toy.engine(), q = e.pieces.find((k) => k.kind === 'guardian'), g = q.g, p = e.player, d = q.cast.knows(g, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: true, pushes: 0 }), k = innerWidth / e.camera.viewportWidth, R = (window.__run ??= { least: 9, t0: e.gameTime, key: '', since: e.gameTime, dull: 0 });
   // (nothing moves: his place, the count and every number the round holds are as they were)
   const flat = (o, n = 0) => (o && typeof o === 'object' && n < 3 ? Object.entries(o).filter(([a]) => !['t', 'log', 'R', 'n', 'row'].includes(a)).map(([, v]) => flat(v, n + 1)).join() : typeof o === 'number' ? Math.round(o / 6) : typeof o === 'function' ? '' : String(o)), key = `${Math.round(p.x / 6)} ${Math.round(p.y / 6)} ${g.part} ${g.i} ${g.have} ${flat(g.round)}`;
-  if (key !== R.key) { R.key = key; R.since = e.gameTime; } R.dull = Math.max(R.dull, e.gameTime - R.since); R.least = Math.min(R.least, k);
-  return { t: e.gameTime, run: e.gameTime - R.t0, part: g.part, i: g.i, hp: p.hp, goes: d.goes ?? 0, jump: !!d.jump, punch: !!d.punch, holds: !!d.holds, up: !p.grounded, still: e.gameTime - R.since, dull: R.dull, least: R.least, misses: g.count.map((c) => c.misses).join('/'), given: g.count.filter((c) => c.given).length };
+  if (key !== R.key) { R.key = key; R.since = e.gameTime; } R.dull = Math.max(R.dull, e.gameTime - R.since); R.least = Math.min(R.least, k); { const m = `${g.i + 1} ${g.rounds[0].S?.mode ?? g.part}`; const q2 = ((R.sizes ??= {})[m] ??= []); q2.push(Math.round(79 * k)); }
+  return { t: e.gameTime, run: e.gameTime - R.t0, part: g.part, i: g.i, hp: p.hp, goes: d.goes ?? 0, jump: !!d.jump, punch: !!d.punch, holds: !!d.holds, up: !p.grounded, still: e.gameTime - R.since, dull: R.dull, least: R.least, sizes: R.sizes, misses: g.count.map((c) => c.misses).join('/'), given: g.count.filter((c) => c.given).length };
 };
 const play = async (name, way) => {
   const [width, height] = way === 'upright' ? [short, long] : [long, short], ctx = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true, deviceScaleFactor: process.argv.includes('sharp') ? 2 : 1 }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), errors = [], P = PEOPLE[name];
@@ -68,7 +68,7 @@ const play = async (name, way) => {
   }
   await lets(); await steer(0); await wait(400); await page.screenshot({ path: path.join(out, `${name}-${way}${easy ? '-easy' : ''}-end.jpg`), type: 'jpeg', quality: 85 });
   const ok = (P.blind && !easy ? !home : home || (P.blind && easy)) && !errors.length; if (!ok) failed++;
-  console.log(`${ok ? 'ok ' : 'BAD'} ${name} ${way}${easy ? ' easy' : ''}: ${home ? `home in ${q.run.toFixed(0)} s` : `not home after ${q.run.toFixed(0)} s (round ${q.i + 1}, ${q.part})`}, hearts ${q.hp}, misses ${q.misses}, given ${q.given}, nothing moved for ${q.dull.toFixed(1)} s at the most, Pokey ${(79 * q.least).toFixed(0)} px at the least${errors.length ? `; ERRORS ${errors.join(' | ')}` : ''}`);
+  console.log(`${ok ? 'ok ' : 'BAD'} ${name} ${way}${easy ? ' easy' : ''}: ${home ? `home in ${q.run.toFixed(0)} s` : `not home after ${q.run.toFixed(0)} s (round ${q.i + 1}, ${q.part})`}, hearts ${q.hp}, misses ${q.misses}, given ${q.given}, nothing moved for ${q.dull.toFixed(1)} s at the most, Pokey ${(79 * q.least).toFixed(0)} px at the least, ${mid(Object.values(q.sizes).flat())} in the middle${process.argv.includes('sizes') ? ` (${Object.entries(q.sizes).map(([m, v]) => `${m} ${Math.min(...v)}-${mid(v)}`).join(', ')})` : ''}${errors.length ? `; ERRORS ${errors.join(' | ')}` : ''}`);
   await ctx.close();
 };
 await Promise.all(who.flatMap((w) => arg('ways', 'upright,sideways').split(',').map((v) => play(w, v))));

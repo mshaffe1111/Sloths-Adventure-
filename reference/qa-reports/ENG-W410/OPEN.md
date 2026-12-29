@@ -18,5 +18,5 @@ The page is W8-PITCH-2's, `reference/design/v2/bosses-3-4.md` on t-w8-pitch-2, i
 ## Open
 1. The words are the builder's, but Dot's two lines and "Excuse me", which are the page's.
 2. "...Mama?" hangs at the egg, but the base has no voice of its own for a chick.
-3. Upright Pokey is 44 px high at the least, sideways 51: she and he and the wind have to fit.
+3. Upright Pokey is 64 to 66 px high in the middle of a play and 46 at the least (the child's hand; 49 the quick one), sideways 60 and 52: the view is near while he sits on her, and opens only as far as he and she are apart (`look`). What it will need in paint: `PAINT.md`.
 4. No lock, no draw check, no ear, no child, no phone.
