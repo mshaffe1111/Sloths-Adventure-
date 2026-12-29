@@ -42,8 +42,8 @@ export const FERRYMAN: GuardianCast = {
   // THE TEETH ARE ALWAYS IN THE PICTURE: from him to the jaws' tip; and the liana, when he may be thrown to it
   look(g, p, view): FocusBox | null {
     const f = of(g), R = f.row, F = FERRY, two = g.i === 1; if (p.x < R.x + F.bank - 330) return null;
-    const flies = two && ((g.round as FerryRule).hangs || p.y < R.y - 150), high = two ? Math.min(R.y - R.vine.up - R.vine.long - 34, flies ? p.y - 110 : Infinity) : R.y - 190;
-    return { x0: Math.min(p.x - 40, R.x + F.root - 20), x1: R.x + F.tip, y0: high, wide: view.h > view.w ? 1.5 : 1.2, y1: two ? R.water + 6 : R.water + 50, rate: 2.6 };
+    const flies = two && ((g.round as FerryRule).hangs || p.y < R.y - 150), high = two ? Math.min(R.y - R.vine.up - R.vine.long - 30, flies ? p.y - 110 : Infinity) : R.y - 190;
+    return { x0: Math.min(p.x - 40, R.x + F.root - 20), x1: R.x + F.tip, y0: high, wide: view.h > view.w ? 1.5 : 1.2, y1: R.water + (two ? 30 : 50), rate: 2.6 };
   },
   hears(e, host, g) { if (e.what === 'got') sound.playRoadStep([0, 4, 7][Math.min(2, g.have - 1)] ?? 0); else if (e.what === 'won') sound.playRoadStep(12); else if (e.what === 'moment' && e.name === 'rolls') { sound.playSplash(); host.shake(0.3); } },
   knows(g, him): GuardDoes {

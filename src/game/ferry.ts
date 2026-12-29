@@ -115,7 +115,7 @@ export class Ferry {
       if (this.t > long) { this.go('slam'); this.since = 0; out.push('slam'); this.turn += 1.6 + 2.6 * this.hard; this.flown = false;
         if (on && s > F.chop) { this.count.bites++; out.push('bite'); }
         else if (on && s < F.back) { const w = Math.min(1, -s / 125), p = this.hard * w; this.flown = p >= F.great; this.up = this.flown ? F.flies[0] + ((F.flies[1] - F.flies[0]) * (p - F.great)) / (1 - F.great) : F.up + F.more * p; this.count.throws.push(+p.toFixed(2)); out.push('throws'); if (this.flown) out.push('great'); } }
-    } else if (this.mode === 'slam') { to = 9 * D * Math.max(0, 1 - this.t * 1.5); if (him.hangs) { this.n++; this.flown = false; out.push('caught'); this.go(this.n >= this.need ? 'done' : 'calm'); } else if (this.t > 1.6) this.go('calm'); }
+    } else if (this.mode === 'slam') { to = 9 * D * Math.max(0, 1 - this.t * 1.5); if (him.hangs && this.flown) { this.n++; this.flown = false; out.push('caught'); this.go(this.n >= this.need ? 'done' : 'calm'); } else if (this.t > 1.6) this.go('calm'); }
     else if (this.mode === 'swims') to = this.ferry(dt, lever, s, on, out);
     else if (this.mode === 'done') { to = this.round === 3 ? 0 : lever * 3 * D; if (this.given && this.round < 3 && on && s > F.to) { rock = -1; to = -7 * D; } }
     if (him.lands && on) this.turn += (him.lands / 1000) * lever * 0.5;

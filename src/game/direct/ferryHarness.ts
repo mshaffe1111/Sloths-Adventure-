@@ -21,7 +21,7 @@ export const FERRY_GUARDIAN: GuardianRow = {
   end: { moments: [[0.3, 'off'], [1.5, 'rolls']], lasts: 5 },
 };
 /** the liana hangs over the tail's end of the back */
-export const FERRY_LAID: FerryRow = { x: X, y: Y, bank: GROUND, water: GROUND + 60, vine: { s: -120, up: 225, long: 205 }, guardian: FERRY_GUARDIAN };
+export const FERRY_LAID: FerryRow = { x: X, y: Y, bank: GROUND, water: GROUND + 60, vine: { s: -120, up: 196, long: 200 }, guardian: FERRY_GUARDIAN };
 export function ferryLayout(_s?: Setting): DirectLayout {
   const row = FERRY_LAID, width = row.x + 900; return {
     width, height: GROUND + 500, spawn: { x: 380, floor: GROUND }, exit: { x: 200, floor: GROUND }, endsSelf: true, gray: true,
