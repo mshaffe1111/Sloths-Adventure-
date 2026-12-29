@@ -875,12 +875,12 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   whole?: WholeRoom;
   /** THE GOLEM'S HALLS (hall.ts HallPlace): floors that are pieces of him, and the three stone sentries that walk after him; its walls, floors and passages are laid by its row */
   golemHalls?: HallPlace[];
-  /** (ENG-W6HERD) A GUARDIAN MET, NOT FOUGHT (guardian.ts, pieces/guardianPiece.ts): his three rounds, words and end. One a level */
-  guardian?: import('../guardian.ts').GuardianRow;
   /** (8-2's toy, DIRECT-59) TWO WORLDS ON ONE TREE (dream.ts): the boughs he stands on awake, those he stands on asleep, and the blooms between them. One a level */
   dreams?: DreamRow;
   /** (8-10's toy, DIRECT-65) THE NIGHT-WING MONARCH (monarch.ts): the wood she comes to him in, its boughs and her perches; the floors themselves are the beat's own. Several in one level are her rounds, in their order (pieces/monarchNights.ts) */
   monarch?: import('../monarch.ts').MonarchRow;
+  /** (ENG-W6HERD) A GUARDIAN MET, NOT FOUGHT (guardian.ts, pieces/guardianPiece.ts): his three rounds, words and end. One a level */
+  guardian?: import('../guardian.ts').GuardianRow;
   /** (ENG-W6LEAF) FLOORS A MISS COSTS A HEART ON (missFall.ts): whoever comes down on one from a hold more than `from` px over it. Never on Easy. Checked: missFaults */
   missFloors?: MissFloorRow[];
   /** (ENG-W6LEAF) SMALL STONE BIRDS ASLEEP ON A PETAL (stoneBird.ts): he lands on the ledge, and a breath later it flies off with it. Lays the petal too. Checked: birdFaults */

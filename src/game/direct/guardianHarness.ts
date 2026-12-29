@@ -3,15 +3,15 @@
  *   ONE. He looks: go while his eyes are shut, stand still while they are open, and put out his lamps.
  *   TWO. He has no lamps, he only listens. Shut eyes mean nothing now: go when the wind blows, and bring him blanket, cap and pillow.
  *   THREE. All that wakes him now is you. The wind blows, his eyes are shut: do not go. Stand still yourself, so that he falls asleep.
- * TWO LAYOUTS of the same three rounds: one room and his five hearts (`8-73`); three posts along a way, he walks from one to the next, and no hearts at all (`8-74`).
- * `window.__play('8-73')`, `?fixture=guardian`, `guardianway`, or its own page (tools/testlink/build.py --toy guardian); in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts).
+ * TWO LAYOUTS of the same three rounds: one room and his five hearts (`8-77`); three posts along a way, he walks from one to the next, and no hearts at all (`8-74`).
+ * `window.__play('8-77')`, `?fixture=guardian`, `guardianway`, or its own page (tools/testlink/build.py --toy guardian); in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts).
  */
 import { sound } from '../audio.ts';
 import { GUARDIANS, type Guardian, type GuardDoes, type GuardHim, type GuardianCast, type GuardianRow, type GuardRound, type GuardTell } from '../guardian.ts';
 import type { PieceHost, PieceLayer } from '../stagePiece.types.ts';
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
-export const GUARDIAN_TOY = '8-73', GUARDIAN_WAY = '8-74';
+export const GUARDIAN_TOY = '8-77', GUARDIAN_WAY = '8-74';
 const F = 900, WIDE = 640, IN = 50;
 /** all his numbers, Normal and Easy (s, px) */
 export const WATCH = {
@@ -133,7 +133,7 @@ export const WATCHMAN: GuardianCast = {
     return [new Looks(R[0], N as Num, need), new Listens(R[1], N as Num, need), new FallsAsleep(R[2], N as Num, need)];
   },
   mouth: (g) => { const x = roomOf(g.round).cx; return { x: x + 8, y: F - HEAD - 76, head: { x0: x - 66, x1: x + 66, y: F - HEAD + 6 } }; },
-  look: (g, p, v) => { const R = roomOf(g.round); return g.part === 'walks' ? null : { x0: Math.min(R.x0 - 10, p.x - 40), x1: Math.max(R.x1 + 10, p.x + 40), y0: F - (v.w > v.h ? 480 : 420), y1: F + 60, wide: 1.9, still: 'both', foot: 0.62, rate: 3 }; },
+  look: (g, p, v) => { const R = roomOf(g.round); return g.part === 'walks' ? null : { x0: Math.min(R.x0 - 10, p.x - 40), x1: Math.max(R.x1 + 10, p.x + 40), y0: F - (v.w > v.h ? 338 : 420), y1: F + (v.w > v.h ? 24 : 60), wide: 1.9, still: 'both', foot: 0.62, rate: 3 }; },
   draw(c: C2, layer: PieceLayer, host, g) {
     const t = host.t;
     if (layer === 'world') {

@@ -9,7 +9,7 @@ const PAGE = { x: 794, y: 354, w: 84, h: 71 } as const, SHEET = [1400, 1168] as 
  * HER PAGES at the top of the picture (8-10; engine.ts onWindows, StagePiece.windows; DIRECT-62): one small window for each, round by round. A page read lies in its window; one not yet read is only its dark shape;
  * those he would be read for letting go this moment, or is being read, glow (two at once is how daring is told). The round he is in is drawn big. They take no touch.
  */
-export const PageWindows: React.FC<{ count: PageCount }> = ({ count: { rounds, round, need, read, glows, plain } }) => plain ? <PlainWindows {...{ rounds, round, need, read, glows }} /> : (
+export const PageWindows: React.FC<{ count: PageCount }> = ({ count: { rounds, round, need, read, glows, plain, needs } }) => plain ? <PlainWindows {...{ rounds, round, need, needs, read, glows }} /> : (
   <div className="page-windows" role="img" aria-label={`${round * need + read} of her ${rounds * need} pages read`}>
     {Array.from({ length: rounds }, (_, r) => (
       <span key={r} className={r === round ? 'now' : ''}>
@@ -22,11 +22,11 @@ export const PageWindows: React.FC<{ count: PageCount }> = ({ count: { rounds, r
   </div>
 );
 /** (ENG-W6HERD) the same with nothing in them, for any guardian (guardian.ts): one round light for each thing to get, lit once he has it */
-const PlainWindows: React.FC<PageCount> = ({ rounds, round, need, read, glows }) => (
-  <div className="page-windows plain" role="img" aria-label={`${round * need + read} of ${rounds * need}`}>
+const PlainWindows: React.FC<PageCount> = ({ rounds, round, need, needs = Array.from({ length: rounds }, () => need), read, glows }) => (
+  <div className="page-windows plain" role="img" aria-label={`${needs.slice(0, round).reduce((a, b) => a + b, 0) + read} of ${needs.reduce((a, b) => a + b, 0)}`}>
     {Array.from({ length: rounds }, (_, r) => (
       <span key={r} className={r === round ? 'now' : ''}>
-        {Array.from({ length: need }, (_, i) => { const has = r < round || (r === round && i < read); return <i key={i} className={has ? 'read' : r === round && i < read + glows ? 'glow' : ''} />; })}
+        {Array.from({ length: needs[r] }, (_, i) => { const has = r < round || (r === round && i < read); return <i key={i} className={has ? 'read' : r === round && i < read + glows ? 'glow' : ''} />; })}
       </span>
     ))}
   </div>

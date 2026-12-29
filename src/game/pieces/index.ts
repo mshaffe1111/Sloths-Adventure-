@@ -123,9 +123,9 @@ import { ONE_MOTH_PIECE } from './oneMothPiece.ts'; // (ENG-W5F)
 import { MOTH_MEET_PIECE } from './mothMeetPiece.ts'; // [ENG-W5F]
 import { MOTH_QUIET_PIECE } from './mothQuietPiece.ts'; // [ENG-W5F]
 import { HALL_PIECE } from './hallPiece.ts';
-import { GUARDIAN_PIECE } from './guardianPiece.ts'; // (ENG-W6HERD)
 import { DREAM_PIECE } from './dreamPiece.ts';
 import { MONARCH_PIECE } from './monarchNights.ts'; // (DIRECT-65)
+import { GUARDIAN_PIECE } from './guardianPiece.ts'; // (ENG-W6HERD)
 import { AFAR_PIECE } from './afarPiece.ts'; // (DIRECT-64)
 import { PICTURE_PIECE } from './picturePiece.ts';
 import { TROOP_PIECE } from './troopPiece.ts'; // (ENG-W5E)
