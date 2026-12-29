@@ -7,9 +7,9 @@ const TOY: Toy = {
   id: BENT_TOY,
   ways: [['level', 'Up the mountain'], ['whole', 'The whole level'], ['cough', 'The cough'], ['rough', 'Short, short, long'], ['row', 'Three old trees'], ['still', 'The still tree'], ['first', 'One tree, two ledges']],
   lay: (way, setting) => bentToyLayout(setting, way),
-  line: 'Pull back... and let go!',
+  line: (_way, _x, pieces) => (pieces.find((q) => q.kind === 'bentTree') as unknown as BentTreePiece | undefined)?.line || '',
   gone: () => false,
-  tells: (pieces) => (pieces.find((q) => q.kind === 'bentTree') as unknown as BentTreePiece | undefined)?.line ?? 'Pull back... and let go!',
   aside: true,
+  last: 1600,
 };
 export default function App() { return <ToyPage toy={TOY} />; }

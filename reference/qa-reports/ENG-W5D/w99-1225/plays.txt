@@ -1,0 +1,16 @@
+sideways normal child 2: AT THE DOOR 40.8 s, {"taken":5,"put":0,"thrown":2,"fits":2,"out":0,"lost":0}; view 1169 by 540
+  2.5 takes1, 2.8 takes0, 5.4 throws1, 5.9 lands1, 6.5 takes1, 8.6 in, 12.3 outOf, 12.7 fits0, 12.7 opens0, 22.0 takes2, 23.4 throws1, 23.9 lands1, 24.5 takes1, 32.8 bounces, 33.6 bounces, 34.5 bounces, 34.7 clang, 35.7 clang, 36.8 clang, 37.5 clang, 38.3 clang, 38.5 fits2, 38.5 opens1
+upright normal child 2: AT THE DOOR 41.5 s, {"taken":5,"put":1,"thrown":1,"fits":2,"out":0,"lost":0}; view 440 by 952
+  2.5 takes1, 2.8 takes0, 5.2 throws1, 5.7 lands1, 6.3 takes1, 8.4 in, 12.2 outOf, 12.6 fits0, 12.6 opens0, 20.9 puts1, 21.7 lands1, 21.9 takes2, 25.3 takes1, 33.5 bounces, 34.3 bounces, 34.7 clang, 35.2 bounces, 35.9 clang, 36.9 clang, 37.9 clang, 38.6 clang, 39.7 fits2, 39.7 opens1
+upright normal late 1: AT THE DOOR 34.7 s, {"taken":5,"put":0,"thrown":2,"fits":2,"out":0,"lost":0}; view 440 by 952
+  2.2 takes1, 2.5 takes0, 4.8 throws1, 5.4 lands1, 5.9 takes1, 7.1 in, 10.4 outOf, 10.8 fits0, 10.8 opens0, 18.5 takes2, 20.0 throws1, 20.5 lands1, 21.1 takes1, 28.2 bounces, 29.0 bounces, 29.9 bounces, 30.2 clang, 31.1 clang, 32.0 clang, 32.7 clang, 33.4 fits2, 33.4 opens1
+sideways normal late 1: AT THE DOOR 34.8 s, {"taken":5,"put":0,"thrown":2,"fits":2,"out":0,"lost":0}; view 1169 by 540
+  2.3 takes1, 2.7 takes0, 4.9 throws1, 5.5 lands1, 6.0 takes1, 7.2 in, 10.5 outOf, 10.9 fits0, 10.9 opens0, 18.4 takes2, 20.1 throws1, 20.6 lands1, 21.2 takes1, 28.3 bounces, 29.1 bounces, 30.0 bounces, 30.2 clang, 31.2 clang, 32.1 clang, 32.7 clang, 33.5 fits2, 33.5 opens1
+sideways easy child 3: AT THE DOOR 40.7 s, {"taken":5,"put":0,"thrown":2,"fits":2,"out":0,"lost":0}; view 1169 by 540
+  2.6 takes1, 3.0 takes0, 5.5 throws1, 6.1 lands1, 6.6 takes1, 8.5 in, 12.0 outOf, 12.5 fits0, 12.5 opens0, 21.1 takes2, 22.9 throws1, 23.4 lands1, 24.0 takes1, 32.4 bounces, 33.2 bounces, 34.1 bounces, 34.6 clang, 35.6 clang, 36.6 clang, 37.3 clang, 38.1 fits2, 38.2 opens1
+upright easy child 3: AT THE DOOR 40.6 s, {"taken":5,"put":0,"thrown":2,"fits":2,"out":0,"lost":0}; view 440 by 952
+  2.6 takes1, 3.0 takes0, 5.5 throws1, 6.1 lands1, 6.6 takes1, 8.5 in, 12.0 outOf, 12.5 fits0, 12.5 opens0, 21.1 takes2, 22.9 throws1, 23.4 lands1, 24.0 takes1, 32.4 bounces, 33.2 bounces, 34.1 bounces, 34.6 clang, 35.6 clang, 36.6 clang, 37.3 clang, 38.1 fits2, 38.1 opens1
+upright normal sure 1: AT THE DOOR 31.4 s, {"taken":5,"put":0,"thrown":2,"fits":2,"out":0,"lost":0}; view 440 by 952
+  1.8 takes1, 2.1 takes0, 3.9 throws1, 4.5 lands1, 5.0 takes1, 6.0 in, 9.3 outOf, 9.7 fits0, 9.7 opens0, 16.8 takes2, 17.8 throws1, 18.4 lands1, 18.9 takes1, 25.7 bounces, 26.5 bounces, 27.4 bounces, 28.2 clang, 29.1 clang, 29.8 clang, 30.5 fits2, 30.5 opens1
+sideways normal sure 1: AT THE DOOR 31.5 s, {"taken":5,"put":0,"thrown":2,"fits":2,"out":0,"lost":0}; view 1169 by 540
+  1.8 takes1, 2.1 takes0, 3.9 throws1, 4.4 lands1, 5.0 takes1, 6.0 in, 9.3 outOf, 9.7 fits0, 9.7 opens0, 16.8 takes2, 18.0 throws1, 18.6 lands1, 19.1 takes1, 25.9 bounces, 26.7 bounces, 27.2 clang, 27.6 bounces, 28.3 clang, 29.2 clang, 29.8 clang, 30.7 fits2, 30.7 opens1

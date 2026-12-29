@@ -218,6 +218,12 @@ const out = (core: AudioCore, rev = 0, db = 0) => {
   g.gain.value = TRIM * 10 ** (db / 20);
   return g;
 };
+/** one soft note, `semis` half tones over middle C, `db` on top (roadStep) */
+const softNote = (core: AudioCore, semis: number, db = 0) => {
+  const t = core.ctx.currentTime, d = out(core, 0.7, db), f = 261.6 * 2 ** (semis / 12);
+  tone(core, { t, f0: f, dec: 0.8, attack: 0.012, peak: 0.13, dst: d });
+  tone(core, { t, f0: f * 2, dec: 0.4, attack: 0.012, peak: 0.04, dst: d });
+};
 /** the hunters' strikes and the start of a level stay just under the music (dB; sfxRec.ts HIT_TRIM has the rule and the day) */
 export const UNDER = { ocelot: -2.4, jaguar: -5.7, boa: -4, start: -4 } as const;
 
@@ -322,10 +328,15 @@ export const SFX: Record<string, Fx> = {
   },
 
   /** a step on the road he walks asleep (sleepWalk.ts): one soft note (`arg`: its semitones over middle C) */
-  roadStep(core, _k, arg = 0) {
-    const t = core.ctx.currentTime, d = out(core, 0.7), f = 261.6 * 2 ** (arg / 12);
-    tone(core, { t, f0: f, dec: 0.8, attack: 0.012, peak: 0.13, dst: d });
-    tone(core, { t, f0: f * 2, dec: 0.4, attack: 0.012, peak: 0.04, dst: d });
+  roadStep(core, _k, arg = 0) { softNote(core, arg); },
+  /** the same note, as soft as a petal's (8-3: each baby caught, in quick turns; pieces/babiesPiece.ts) [ENG-W5E] */
+  roadStepSoft(core, _k, arg = 0) { softNote(core, arg, -6); },
+
+  /** [ENG-W6HERD] a sleepwalker's foot on him (pieces/sleepwalkPiece.ts): one small music-box note (`arg`: its semitones over the C of 523 Hz; +100: softer yet, under the tune) */
+  sleepNote(core, _k, arg = 0) {
+    const t = core.ctx.currentTime, low = arg > 50, d = out(core, 0.7), f = 523.2 * 2 ** ((low ? arg - 100 : arg) / 12), p = low ? 0.025 : 0.06;
+    tone(core, { t, f0: f, dec: 0.5, attack: 0.008, peak: p, dst: d });
+    tone(core, { t, f0: f * 2, dec: 0.22, attack: 0.008, peak: p * 0.3, dst: d });
   },
 
   /** a stone with a face hears him (pieces/facePiece.ts): one low note from inside the stone, at once, with a knock of grit on its front */
@@ -370,6 +381,32 @@ export const SFX: Record<string, Fx> = {
     const t = core.ctx.currentTime, d = out(core, 0.8), v = arg ? 0.8 : 1.6, long = arg ? 1.6 : 1;
     noise(core, { t, type: 'bandpass', f0: 620, f1: 230, q: 0.9, peak: 0.42 * v, attack: 0.35 * long, dec: 1.1 * long, dst: d, pink: true });
     noise(core, { t: t + 0.1, type: 'bandpass', f0: 1500, f1: 700, q: 1.2, peak: 0.07 * v, attack: 0.3 * long, dec: 0.8 * long, dst: d, pink: true });
+  },
+  /** [ENG-SWIM] a big soft one sighs in her sleep before she turns over (swoopTurns.ts) */
+  sheSighs(core) {
+    // (in through the nose, short, and then out, long, falling, with a very low contented hum under it)
+    const t = core.ctx.currentTime, d = out(core, 0.8);
+    noise(core, { t, type: 'bandpass', f0: 800, f1: 1300, q: 1.2, peak: 0.1, attack: 0.3, dec: 0.12, dst: d, pink: true });
+    noise(core, { t: t + 0.42, type: 'bandpass', f0: 1250, f1: 480, q: 0.9, peak: 0.24, attack: 0.12, dec: 0.85, dst: d, pink: true });
+    for (const [r, peak] of [[1, 0.03], [2, 0.022], [3, 0.012]] as const) tone(core, { t: t + 0.46, f0: 196 * r, f1: 130 * r, sweep: 0.7, attack: 0.14, dec: 0.6, peak, dst: d });
+  },
+  /** [ENG-SWIM] a big soft one flops over on a bed of leaves (swoopTurns.ts): a round soft weight, no knock in it, and the leaves under her after it */
+  sheFlops(core) {
+    const t = core.ctx.currentTime, d = out(core, 1.1);
+    tone(core, { t, f0: 110, f1: 58, sweep: 0.16, attack: 0.02, dec: 0.28, peak: 0.2, dst: d });
+    noise(core, { t, type: 'lowpass', f0: 1100, f1: 260, q: 0.7, peak: 0.34, attack: 0.012, dec: 0.2, dst: d, pink: true });
+    noise(core, { t: t + 0.05, type: 'bandpass', f0: 2300, f1: 1300, q: 0.8, peak: 0.2, attack: 0.06, dec: 0.45, dst: d, pink: true });
+  },
+  /** [ENG-SWIM] one slow beat of very large wings a way off (8-6's second shadow): a soft push of air down, and a smaller one as they come up. Nothing in it is a knock: he may just think he heard it */
+  sheBeats(core) {
+    const t = core.ctx.currentTime, d = out(core, 1.1);
+    noise(core, { t, type: 'bandpass', f0: 900, f1: 380, q: 0.8, peak: 0.5, attack: 0.07, dec: 0.26, dst: d, pink: true });
+    noise(core, { t: t + 0.34, type: 'bandpass', f0: 1300, f1: 820, q: 1, peak: 0.18, attack: 0.09, dec: 0.2, dst: d, pink: true });
+  },
+  /** [ENG-SWIM] a hollow tree full of small sleepers breathes out (swoopBreath.ts): one soft breath, two seconds, falling; many noses, so two a little apart. Softer than a sleeper's snore */
+  sleepersBreathe(core) {
+    const t = core.ctx.currentTime, d = out(core, 0.8);
+    for (const [at, f0, f1, peak] of [[0, 760, 340, 0.085], [0.12, 1180, 560, 0.04]] as const) noise(core, { t: t + at, type: 'bandpass', f0, f1, q: 1, peak, attack: 0.55, dec: 1.35, dst: d, pink: true });
   },
   /** [ENG-W6HERD] one word out of a very great stone (pieces/rollerPiece.ts, the arms): far down, it swells, opens and is shut off */
   stoneWord(core) {
@@ -431,6 +468,15 @@ export const SFX: Record<string, Fx> = {
     }
     noise(core, { t, type: 'bandpass', f0: 900, f1: 300, q: 0.9, peak: 0.34, attack: arg ? 0.2 : 0.8, dec: 3, dst: swell, pink: true });
     throat(core, swell, { t, len: secs, f0: 70, f1: 46, mouth: [[380, 4, 1], [700, 5, 0.5]], peak: 0.14, attack: 0.1, rattle: 9 });
+  },
+  /** [ENG-W9HEAT] steam (pieces/heatPiece.ts). `arg` 0: one hot foot comes down, a very small "tss"; 1: something cool has him at last, a long "pssshh" that falls and thins out. Its weight is at 3 to
+   *  6 kHz, clear of his footsteps and the music's tune */
+  hiss(core, _k, arg = 0) {
+    const t = core.ctx.currentTime, k = jit(0.08);
+    if (!arg) { noise(core, { t, type: 'bandpass', f0: 5200 * k, f1: 3900 * k, q: 1.3, peak: 0.07, attack: 0.006, dec: 0.07, dst: out(core, 0.95) }); return; }
+    const d = out(core, 0.85);
+    noise(core, { t, type: 'bandpass', f0: 5600 * k, f1: 2300 * k, q: 0.9, peak: 0.17, attack: 0.012, dec: 0.62, dst: d });
+    noise(core, { t: t + 0.03, type: 'highpass', f0: 6500, peak: 0.05, attack: 0.02, dec: 0.3, dst: d });
   },
   /** [ENG-W6MUD] a jackfruit whistling through the air (pieces/jackfruitPiece.ts). `arg` 0: off it goes, up and away, fainter; else it comes down for
    *  this many tenths of a second, lower and louder all the way to the ground */

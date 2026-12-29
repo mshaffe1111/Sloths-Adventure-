@@ -34,7 +34,8 @@ sys.exit(build.main(['build.py'] + json.loads(${JSON.stringify(JSON.stringify(ar
   const r = spawnSync('python3', ['-c', src], { encoding: 'utf8' });
   return { code: r.status ?? -1, out: `${r.stdout}${r.stderr}` };
 }
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'testlink-'));
+const made: string[] = [], tmp = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'testlink-')); made.push(d); return d; };
+process.on('exit', () => made.forEach((d) => fs.rmSync(d, { recursive: true, force: true }))); // (they stayed, 200 MB each: 143 of them filled a disk, 12-25)
 const map = (dir: string) => JSON.parse(fs.readFileSync(path.join(dir, 'filesmap.json'), 'utf8')) as Record<string, string | null>;
 /** a build of n files: the page and n-1 assets */
 const many = (n: number, tag = 'a'): Build => Object.fromEntries([['index.html', '<html><head></head></html>'], ...Array.from({ length: n - 1 }, (_, i) => [`assets/f${i}-${tag}.js`, `${tag}${i}`])]);
@@ -254,6 +255,21 @@ g = inspect.signature(build.main_guard).parameters
 print(d is build.main_guard, g['main_ref'].default, g['fetch'].default)
 `], { encoding: 'utf8' });
   assert.equal(r.stdout.trim(), 'True origin/main True', r.stderr);
+});
+
+// 12-25 (ENG-W6BASKET): 8-9's three little ones went out invisible. The toy build swaps every picture not on the toy's list for a clear pixel, and nothing said so (DIRECT-58 found it on the page); the test that opens a page in a browser is toyblank.test.ts
+test('no picture is on both lists: what a toy shows (TOY_PAINTED) is never called gray on purpose; and every name there is a picture we have', () => {
+  const cfg = fs.readFileSync(new URL('./vite.testlink.config.ts', import.meta.url), 'utf8'), list = JSON.parse(fs.readFileSync(new URL('./toyblank.json', import.meta.url), 'utf8')) as { toys: Record<string, Record<string, string[]>> }, line = cfg.split('\n').find((l) => l.startsWith('const TOY_PAINTED'))!;
+  const keeps = new Function(`${cfg.split('\n').find((l) => l.startsWith('const TOY_KEEPS'))!} return TOY_KEEPS;`)() as RegExp; assert.ok(keeps.test('/x/src/assets/pickups/petal.webp'));
+  const own = cfg.split('\n').filter((l) => /^const [A-Z0-9]+ = \/\\\/src/.test(l)).join('\n'); // (a picture list with a name of its own, that a toy's line uses: 8-4's)
+  const painted = new Function(`${own}\n${line.replace(': Record<string, RegExp>', '')} return TOY_PAINTED;`)() as Record<string, RegExp>; assert.ok(painted.w89.test('/x/src/assets/w8/cubs.webp'));
+  for (const [t, why] of Object.entries(list.toys)) for (const [reason, names] of Object.entries(why)) { assert.ok(reason.length > 20, `${t}: say why`); for (const n of names) { assert.ok(fs.existsSync(new URL(`../../src/assets/${n}`, import.meta.url)), `${t}: no picture ${n}`); assert.ok(!painted[t]?.test(`/src/assets/${n}`) && !keeps.test(`/src/assets/${n}`), `${t}: ${n} is on both lists`); } }
+});
+test("a toy's build names the pictures its own files ask for: Dot of 8-8, by way of the piece its page names as a type; not the whole game's (12-24: she was a clear pixel on the built page, and nothing said so)", async () => {
+  const { toyAsks } = await import('./vite.testlink.config.ts');
+  const root = path.join(HERE, '..', '..'), asks = toyAsks(path.join(root, 'src/toy/NightTreeToyApp.tsx'));
+  assert.equal(asks.get(path.join(root, 'src/assets/characters/dot-atlas.webp')), 'dotSprite.ts');
+  assert.ok(asks.size < 30, `${asks.size}: the whole game's pictures would say nothing`);
 });
 
 test('the levels\' lists come with this build too, by the live build\'s own plugin, and name only files that are there: a sound in a pack or a picture inlined is never asked for (12-25: smoke had 6 times 404)', () => {

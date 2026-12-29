@@ -1,0 +1,74 @@
+5-5 normal: 106 things, 0 RED, 2 float and may
+  floats, allowed: a log or ledge at x 15783, y 1310
+  floats, allowed: a log or ledge at x 15783, y 1120
+5-5 easy: 106 things, 0 RED, 2 float and may
+  floats, allowed: a log or ledge at x 15783, y 1310
+  floats, allowed: a log or ledge at x 15783, y 1120
+5-6 normal: 157 things, 0 RED, 6 float and may
+  floats, allowed: a log or ledge at x 1480, y 1010
+  floats, allowed: a log or ledge at x 1830, y 985
+  floats, allowed: a log or ledge at x 2160, y 1010
+  floats, allowed: a log or ledge at x 4222, y 800
+  floats, allowed: a log or ledge at x 4557, y 800
+  floats, allowed: a log or ledge at x 5112, y 800
+5-6 easy: 157 things, 0 RED, 6 float and may
+  floats, allowed: a log or ledge at x 1480, y 1010
+  floats, allowed: a log or ledge at x 1830, y 985
+  floats, allowed: a log or ledge at x 2160, y 1010
+  floats, allowed: a log or ledge at x 4222, y 800
+  floats, allowed: a log or ledge at x 4557, y 800
+  floats, allowed: a log or ledge at x 5112, y 800
+5-7 normal: 303 things, 0 RED, 0 float and may
+5-7 easy: 299 things, 0 RED, 0 float and may
+5-8 normal: 235 things, 0 RED, 0 float and may
+5-8 easy: 251 things, 0 RED, 0 float and may
+5-9 normal: 185 things, 0 RED, 21 float and may
+  floats, allowed: a log or ledge at x 3340, y 4706
+  floats, allowed: a log or ledge at x 2538, y 4706
+  floats, allowed: an island of earth at x 900, y 3910
+  floats, allowed: a log or ledge at x 1500, y 4140
+  floats, allowed: a log or ledge at x 2200, y 3805
+  floats, allowed: an island of earth at x 2572, y 3579
+  floats, allowed: an island of earth at x 2815, y 3659
+  floats, allowed: a log or ledge at x 4020, y 3449
+  floats, allowed: a log or ledge at x 7424, y 2525
+  floats, allowed: a log or ledge at x 7060, y 2329
+  floats, allowed: a log or ledge at x 7424, y 2209
+  floats, allowed: a log or ledge at x 8034, y 2009
+  floats, allowed: a log or ledge at x 7080, y 1988
+  floats, allowed: a log or ledge at x 7670, y 1678
+  floats, allowed: a log or ledge at x 8220, y 1648
+  floats, allowed: a log or ledge at x 8426, y 1628
+  floats, allowed: a log or ledge at x 8632, y 1608
+  floats, allowed: a log or ledge at x 8124, y 1881
+  floats, allowed: an island of earth at x 9210, y 1258
+  floats, allowed: a log or ledge at x 9846, y 1097
+  floats, allowed: a log or ledge at x 9470, y 1032
+5-9 easy: 190 things, 0 RED, 26 float and may
+  floats, allowed: a log or ledge at x 3340, y 4756
+  floats, allowed: a log or ledge at x 2538, y 4756
+  floats, allowed: an island of earth at x 900, y 3960
+  floats, allowed: a log or ledge at x 1500, y 4190
+  floats, allowed: a log or ledge at x 2200, y 3855
+  floats, allowed: an island of earth at x 2572, y 3629
+  floats, allowed: a log or ledge at x 2424, y 3743
+  floats, allowed: an island of earth at x 2910, y 3709
+  floats, allowed: a log or ledge at x 4016, y 3473
+  floats, allowed: a log or ledge at x 5290, y 2993
+  floats, allowed: a log or ledge at x 7424, y 2641
+  floats, allowed: a log or ledge at x 7060, y 2445
+  floats, allowed: a log or ledge at x 7424, y 2325
+  floats, allowed: a log or ledge at x 7256, y 2387
+  floats, allowed: a log or ledge at x 8034, y 2125
+  floats, allowed: a log or ledge at x 7848, y 2093
+  floats, allowed: a log or ledge at x 7080, y 2185
+  floats, allowed: a log or ledge at x 7670, y 1875
+  floats, allowed: a log or ledge at x 8220, y 1845
+  floats, allowed: a log or ledge at x 8426, y 1825
+  floats, allowed: a log or ledge at x 8632, y 1805
+  floats, allowed: a log or ledge at x 8124, y 2078
+  floats, allowed: an island of earth at x 9210, y 1455
+  floats, allowed: a log or ledge at x 9846, y 1345
+  floats, allowed: a log or ledge at x 9470, y 1213
+  floats, allowed: a log or ledge at x 9708, y 1310
+PASS

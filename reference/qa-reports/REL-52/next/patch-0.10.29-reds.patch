@@ -1,0 +1,146 @@
+diff --git a/.github/workflows/gates.yml b/.github/workflows/gates.yml
+index 1a253a2989..9a0bfaa2de 100644
+--- a/.github/workflows/gates.yml
++++ b/.github/workflows/gates.yml
+@@ -87,6 +87,9 @@ jobs:
+       # each world (under 3 minutes)
+       - run: node tools/perf/filelist.mjs dist --walk
+         if: ${{ !cancelled() }}
++      # a toy's page that lacks a picture ends red (tools/testlink/toyblank.mjs), on a page of its own; it needs the browser, so it runs here and not with the rolled job's tests
++      - run: npx tsx --test tools/testlink/toyblank.test.ts
++        if: ${{ !cancelled() }}
+       # no painted picture ships with green screen left in it (greencheck.mjs; real green paint is named in greenknown.json)
+       - run: node tools/perf/greencheck.mjs
+         if: ${{ !cancelled() }}
+diff --git a/src/game/direct/woodVoiceHarness.ts b/src/game/direct/woodVoiceHarness.ts
+index 5649e62256..2d2c8c3f11 100644
+--- a/src/game/direct/woodVoiceHarness.ts
++++ b/src/game/direct/woodVoiceHarness.ts
+@@ -110,5 +110,5 @@ export const WOOD_PAINT_TOY = '8-93';
+ /** (the thick roofs over the moths and the thin boughs that run on from them are one bough there: a short thick piece is painted as a post down to the road, right behind the moth) */
+ const oneBough = (floors: readonly Floor[]): Floor[] => { const up = floors.filter((f) => f.thin && f.y === F - UP).sort((a, b) => a.x0 - b.x0), out: Floor[] = []; for (const f of up) { const l = out.at(-1); if (l && f.x0 <= l.x1) l.x1 = Math.max(l.x1, f.x1); else out.push({ ...f, thin: 20 }); } return [...floors.filter((f) => !up.includes(f)), ...out]; };
+ /** petals where it is good to stand and call: up on the boughs, on the trunk, on the log, before the flowers; and so never two screens without one (petals.test.ts) */
+-const PETALS: ReadonlyArray<readonly [number, number, number]> = [[620, 0, 2], [1560, UP, 1], [2500, UP, 1], [3180, 0, 1], [4170, UP, 2], [5310, WOOD_LONG.trunk.up, 1], [5725, 330, 1], [WOOD_LONG.backs.call, STEP, 1], [6375, UP, 1], [WOOD_LONG.pair[0] + 200, UP, 1], [7740, 0, 1], [8210, 0, 1], [8790, 0, 2], [9290, STEP, 2], [9878, UP, 1], [10222, UP, 1]];
++const PETALS: ReadonlyArray<readonly [number, number, number]> = [[620, 0, 2], [1560, UP, 1], [2500, UP, 1], [3180, 0, 1], [4170, UP, 2], [5310, WOOD_LONG.trunk.up, 1], [5725, 330, 1], [WOOD_LONG.backs.call, STEP, 1], [6375, UP, 1], [WOOD_LONG.pair[0] + 200, UP, 1], [7740, 0, 1], [8210, 0, 1], [8700, 0, 2], [9290, STEP, 2], [9878, UP, 1], [10222, UP, 1]];
+ export const woodPaintLayout = (s: Setting): DirectLayout => { const L = woodLongLayout(s); return { ...L, gray: undefined, exit: { ...L.exit, x: L.exit.x + 80 } /* (clear of the stump the little ones live in) */, beats: L.beats.map((b) => ({ ...b, petals: PETALS.map(([x, up, n]) => ({ x, floor: F - up, n })), floors: oneBough(b.floors!).map((f) => (b.woodVoice?.burrows?.some((q) => q.look !== 'root' && q.x0 === f.x0 && q.x1 === f.x1) ? { ...f, kit: true as const } /* (the piece draws the block, its burrow with it) */ : f.y === F + WOOD.bloom.bed ? { ...f, x0: f.x0 - 30, x1: f.x1 + 30 } /* (a hole's bed goes on under its banks: where it ended just there its round end left a bright corner) */ : f)) })) }; };
+diff --git a/src/game/dotTips.test.ts b/src/game/dotTips.test.ts
+index cce0ff53ae..906bf5fd04 100644
+--- a/src/game/dotTips.test.ts
++++ b/src/game/dotTips.test.ts
+@@ -291,7 +291,7 @@ test("World 8 does not share darkStill: no World 8 dark zone has a sleeping ligh
+   const ids = generateAllLevels().filter((c) => c.id.startsWith('8-') && !c.secret).map((c) => c.id);
+   assert.ok(ids.length >= 8, `World 8's stages: ${ids.join(', ')}`);
+   let darks = 0;
+-  for (const id of ids) for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
++  const ask = (id: string) => { for (const seed of [1, 2]) for (const d of ['normal', 'easy'] as const) {
+     setLayoutVariant(seed);
+     let st;
+     try { st = generateStage({ ...generateAllLevels().find((c) => c.id === id && !c.secret)!, unlocked: true }, d); } finally { setLayoutVariant(null); }
+@@ -300,8 +300,12 @@ test("World 8 does not share darkStill: no World 8 dark zone has a sleeping ligh
+       assert.ok(!z.lights?.some((l) => l.sleep), `${id} seed ${seed} ${d}: a dark zone with a sleeping light`);
+       assert.equal(zoneLine(z, [], () => false)?.text, ZONE_LINE.dark, `${id} seed ${seed} ${d}`);
+     }
+-  }
+-  assert.ok(darks > 0, 'World 8 lays dark zones');
++  } };
++  for (const id of ids) ask(id);
++  // (laid by hand to the last one since 0.10.29, and no hand laid a dark zone in World 8: the levels are asked as they are, and then the generator's old 8-1, which lays them, for as long as there is a generator, or
++  //  this would go through nothing and be green: rolledSample.ts. Last, for from there on 8-1 is the old one in this file)
++  const { rolledSample } = await import('./rolledSample.ts'); darks = 0; ask(rolledSample('8-1'));
++  assert.ok(darks > 0, "World 8's old roll lays dark zones");
+ });
+ 
+ // ENG-W3LOOK-a item 1 (3-1's first look, TAIL-31-a teachcard-01-start): the zone-line proximity read x only, so a spore zone ~3,000 px
+diff --git a/src/game/fallsCount.test.ts b/src/game/fallsCount.test.ts
+index e18d6dbf51..02d5553d50 100644
+--- a/src/game/fallsCount.test.ts
++++ b/src/game/fallsCount.test.ts
+@@ -90,7 +90,7 @@ test('one run is counted once through a Game Over and a Continue, and a run held
+ });
+ 
+ const RUN: StageStats = { win: true, stars: 3, livesLost: 0, heartsLost: 0, floraTotal: 10, floraCollected: 10, timeSec: 90, timeLimit: 0, maxStompChain: 2, maxCombo: 4, stomps: 3, kills: { snake: 2 }, seen: ['snake'], id: '6-3', difficulty: 'normal', quiet: true, punches: 4 };
+-test('NOTHING ELSE MOVES: put back sixty times, every other number, every medal, the stage\'s record and its praise are what they were', () => {
++test('NOTHING ELSE MOVES: put back sixty times, every other number, every medal, the stage\'s record but for its own line of them, and its praise are what they were', () => {
+   for (const base of [RUN, { ...RUN, livesLost: 2, heartsLost: 5 }, { ...RUN, win: false }, { ...RUN, id: '10-10' }]) {
+     const low = { ...base, falls: base.livesLost + base.heartsLost }, high = { ...base, falls: 60 + base.livesLost + base.heartsLost };
+     const a = recordStage(emptyStore(), low), b = recordStage(emptyStore(), high);
+@@ -100,7 +100,9 @@ test('NOTHING ELSE MOVES: put back sixty times, every other number, every medal,
+     assert.deepEqual(evaluate({ ...ctx, store: b, stage: high }), evaluate({ ...ctx, store: a, stage: low }));
+     assert.deepEqual(award(b, { ...ctx, stage: high }, 1).fresh.map((q) => q.id), award(a, { ...ctx, stage: low }, 1).fresh.map((q) => q.id));
+     const kept = { finds: [], medals: [], now: 0 };
+-    assert.deepEqual(withRun(null, high, kept), withRun(null, low, kept)); assert.deepEqual(praiseFor(high, 3), praiseFor(low, 3));
++    // (but for one line of the record, since 0.10.29: the falls that cost neither a heart nor a life, `ff`, for "Not one fall" in the journal; a run without one has no such line, whatever its other falls cost)
++    const h = withRun(null, high, kept), l = withRun(null, low, kept); assert.equal(l.first?.ff, undefined, 'every fall cost something: no line'); assert.equal(h.first?.ff, l.first ? 60 : undefined, 'the sixty, and only they');
++    if (h.first) delete h.first.ff; assert.deepEqual(h, l); assert.deepEqual(praiseFor(high, 3), praiseFor(low, 3));
+   }
+ });
+ 
+diff --git a/src/game/labelSafe.test.ts b/src/game/labelSafe.test.ts
+index 4b143d4de9..a0dfa05216 100644
+--- a/src/game/labelSafe.test.ts
++++ b/src/game/labelSafe.test.ts
+@@ -69,6 +69,8 @@ test('the open door calls only while he is on its own floor, in every stage of e
+   for (const l of generateAllLevels()) {
+     const st = generateStage({ ...l, unlocked: true }, 'normal'), c = st.collectibles.find((q) => q.type === 'exit_totem');
+     if (!c) continue;
++    // (a level of rounds, 8-10: the last round ends it, and its shrine hangs unseen behind the last wood's far trunk, where nobody can stand to read anything: that is what is asked of it)
++    if (st.monarch) { assert.ok(c.x > Math.max(...st.monarch.map((r) => r.x1)), `${l.id}: its shrine is past the last wood`); continue; }
+     doors++;
+     const own = doorFloor(st.platforms, c.x, c.y);
+     assert.ok(own && Math.max(c.x - own.x0, own.x1 - c.x) >= 90, `${l.id}: the door's floor is found, with a walk on it to read the words by`);
+diff --git a/src/game/playRecords.ts b/src/game/playRecords.ts
+index 56b81fbcdb..84deb20fdd 100644
+--- a/src/game/playRecords.ts
++++ b/src/game/playRecords.ts
+@@ -105,7 +105,7 @@ export function withRun(prev: PlayRecord | null, s: StageStats, extra: { finds:
+     };
+     if (kt) r.first.kt = kt;
+     if (s.difficulty === 'easy') r.first.e = 1;
+-    const free = num((s.falls ?? 0) - s.heartsLost, 999); if (free) r.first.ff = free;
++    const free = num((s.falls ?? 0) - s.heartsLost - s.livesLost, 999); if (free) r.first.ff = free;
+   }
+   return r;
+ }
+diff --git a/tools/testlink/build.test.ts b/tools/testlink/build.test.ts
+index 4888b6da49..d706dabc4f 100644
+--- a/tools/testlink/build.test.ts
++++ b/tools/testlink/build.test.ts
+@@ -257,15 +257,7 @@ print(d is build.main_guard, g['main_ref'].default, g['fetch'].default)
+   assert.equal(r.stdout.trim(), 'True origin/main True', r.stderr);
+ });
+ 
+-// 12-25 (ENG-W6BASKET): 8-9's three little ones went out invisible. The toy build swaps every picture not on the toy's list for a clear pixel, and nothing said so (DIRECT-58 found it on the page)
+-test('a toy page that asks for a swapped picture fails with its name, and one that is gray on purpose does not', async () => {
+-  const { askedFor, unlisted } = (await import(new URL('./toyblank.mjs', import.meta.url).href)) as { askedFor(d: string): Promise<{ asked: Array<{ f: string; drawn: boolean }>; faults: string[]; walked: number }>; unlisted(a: Array<{ f: string }>, l: unknown, t: string): Array<{ f: string }> };
+-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'toyblank-')), px = (f: string) => `data:image/png;f=${encodeURIComponent(f)};base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==`;
+-  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><canvas id=c width=50 height=50></canvas><img src="${px('ui/leaf.webp')}"><script>const c = document.getElementById('c').getContext('2d'), a = new Image(), b = new Image(); a.src = '${px('w8/cubs.webp')}'; b.src = '${px('kits/w7.webp')}';
+-    const p = { x: 0, y: 0 }; let late = null; setInterval(() => { c.drawImage(a, 0, 0); if (p.x > 700 && !late) { late = document.createElement('img'); late.setAttribute('src', '${px('w8/door.webp')}'); } }, 30); window.__toy = { engine: () => ({ player: p, currentStage: { width: 1000, platforms: [{ x: 0, y: 9, width: 1000 }] } }) };</script>`);
+-  const got = await askedFor(dir); assert.deepEqual(got.asked, [{ f: 'kits/w7.webp', drawn: false }, { f: 'ui/leaf.webp', drawn: false }, { f: 'w8/cubs.webp', drawn: true }, { f: 'w8/door.webp', drawn: false }]); assert.deepEqual(got.faults, []); assert.ok(got.walked >= 6, 'walked through it, both ways up');
+-  assert.deepEqual(unlisted(got.asked, { every: {}, toys: { t: { 'gray there': ['kits/w7.webp', 'ui/leaf.webp', 'w8/door.webp'] }, other: { x: ['w8/cubs.webp'] } } }, 't').map((q) => q.f), ['w8/cubs.webp']);
+-});
++// 12-25 (ENG-W6BASKET): 8-9's three little ones went out invisible. The toy build swaps every picture not on the toy's list for a clear pixel, and nothing said so (DIRECT-58 found it on the page); the test that opens a page in a browser is toyblank.test.ts
+ test('no picture is on both lists: what a toy shows (TOY_PAINTED) is never called gray on purpose; and every name there is a picture we have', () => {
+   const cfg = fs.readFileSync(new URL('./vite.testlink.config.ts', import.meta.url), 'utf8'), list = JSON.parse(fs.readFileSync(new URL('./toyblank.json', import.meta.url), 'utf8')) as { toys: Record<string, Record<string, string[]>> }, line = cfg.split('\n').find((l) => l.startsWith('const TOY_PAINTED'))!;
+   const keeps = new Function(`${cfg.split('\n').find((l) => l.startsWith('const TOY_KEEPS'))!} return TOY_KEEPS;`)() as RegExp; assert.ok(keeps.test('/x/src/assets/pickups/petal.webp'));
+diff --git a/tools/testlink/toyblank.test.ts b/tools/testlink/toyblank.test.ts
+new file mode 100644
+index 0000000000..f7ea268477
+--- /dev/null
++++ b/tools/testlink/toyblank.test.ts
+@@ -0,0 +1,16 @@
++/** toyblank.mjs on a page of its own, IN A BROWSER: so it stands apart from build.test.ts and runs in gates.yml's job that has one (12-27, run 52177662744: the rolled job has none, and it ended there with "Cannot find module 'playwright'"). */
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++
++// 12-25 (ENG-W6BASKET): 8-9's three little ones went out invisible. The toy build swaps every picture not on the toy's list for a clear pixel, and nothing said so (DIRECT-58 found it on the page)
++test('a toy page that asks for a swapped picture fails with its name, and one that is gray on purpose does not', async () => {
++  const { askedFor, unlisted } = (await import(new URL('./toyblank.mjs', import.meta.url).href)) as { askedFor(d: string): Promise<{ asked: Array<{ f: string; drawn: boolean }>; faults: string[]; walked: number }>; unlisted(a: Array<{ f: string }>, l: unknown, t: string): Array<{ f: string }> };
++  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'toyblank-')), px = (f: string) => `data:image/png;f=${encodeURIComponent(f)};base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==`;
++  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><canvas id=c width=50 height=50></canvas><img src="${px('ui/leaf.webp')}"><script>const c = document.getElementById('c').getContext('2d'), a = new Image(), b = new Image(); a.src = '${px('w8/cubs.webp')}'; b.src = '${px('kits/w7.webp')}';
++    const p = { x: 0, y: 0 }; let late = null; setInterval(() => { c.drawImage(a, 0, 0); if (p.x > 700 && !late) { late = document.createElement('img'); late.setAttribute('src', '${px('w8/door.webp')}'); } }, 30); window.__toy = { engine: () => ({ player: p, currentStage: { width: 1000, platforms: [{ x: 0, y: 9, width: 1000 }] } }) };</script>`);
++  const got = await askedFor(dir); assert.deepEqual(got.asked, [{ f: 'kits/w7.webp', drawn: false }, { f: 'ui/leaf.webp', drawn: false }, { f: 'w8/cubs.webp', drawn: true }, { f: 'w8/door.webp', drawn: false }]); assert.deepEqual(got.faults, []); assert.ok(got.walked >= 6, 'walked through it, both ways up');
++  assert.deepEqual(unlisted(got.asked, { every: {}, toys: { t: { 'gray there': ['kits/w7.webp', 'ui/leaf.webp', 'w8/door.webp'] }, other: { x: ['w8/cubs.webp'] } } }, 't').map((q) => q.f), ['w8/cubs.webp']);
++});

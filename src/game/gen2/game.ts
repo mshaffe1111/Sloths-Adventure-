@@ -74,12 +74,14 @@ const w8Entry = (stage: number, o: Partial<Gen2Entry> = {}): Gen2Entry => ({
  * generator's until its own build lands; 6-8 Stilt Climb is hand-built later.
  */
 
-export const GEN2_STAGES: Readonly<Record<string, Gen2Entry>> = Object.fromEntries([
+/** every level the roller has a kit for, one laid by hand since then too: only tests ask (rolledSample.ts) */
+export const GEN2_KITS: Readonly<Record<string, Gen2Entry>> = Object.fromEntries([
   ...W6_GAME_STAGES.map((id) => [id, w6Entry(Number(id.split('-')[1]))] as const),
   ...W7_GAME_STAGES.map((id) => [id, w7Entry(Number(id.split('-')[1]))] as const),
   ...W8_GAME_STAGES.map((id) => [id, w8Entry(Number(id.split('-')[1]))] as const),
-  // (a stage laid by hand is rolled no more: it leaves this list, and every list read from it, the moment its level is in direct/registry.ts; the lead, 12-23)
-].filter(([id]) => !DIRECT_LEVELS[id]));
+]);
+// (a stage laid by hand is rolled no more: it leaves this list, and every list read from it, the moment its level is in direct/registry.ts; the lead, 12-23)
+export const GEN2_STAGES: Readonly<Record<string, Gen2Entry>> = Object.fromEntries(Object.entries(GEN2_KITS).filter(([id]) => !DIRECT_LEVELS[id]));
 
 /** is this stage built by gen2 (a secret stage of the same number never is) */
 export const isGen2Stage = (cfg: Pick<LevelConfig, 'id' | 'secret'>): boolean => !cfg.secret && !!GEN2_STAGES[cfg.id];

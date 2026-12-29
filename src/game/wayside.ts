@@ -274,17 +274,20 @@ export const WAYSIDE: Record<number, WorldWay> = {
   },
 
   // ── ACT III · THE IRON ROAD: Dot is back and hurt, then gone again ──
-  // 2 Night Blooms · 3 Long Swings · 4 Lantern Run · 5 Next Branch · 6 Glide by Moonlight · 7 The Tallest Tree · 8 Night Hunters · 9 Monarch's Wood
+  // 2 Night Blooms · 3 Long Swings · 4 Lights Out · 5 Next Branch · 6 Glide by Moonlight · 7 The Tallest Tree · 8 Light Sleepers · 9 Monarch's Wood
   8: {
     stages: {
+      // (1: none. 8-1 is hand-made, direct/level81.ts, and Pokey says his one line there, on the long bough before the first great trunk)
       2: dot('start', 'I had a joke saved for you in the mangrove. Three days of flying and it\'s gone. It had a bird in it.'),
-      4: pokey('start', 'Turns out I\'m brave exactly as far as the jar reaches.'),
-      // (Dot and Flicker: she bosses, he holds his ground; STORY-REVIEW-2026-10-27.md item 9, word for word)
-      3: talk(dot('start', 'Flicker, go see if that branch is safe.'), ['Flicker', 'You\'re faster.'], ['Dot', 'I\'m resting.'], ['Flicker', 'You\'re hovering.']),
+      // (at the shut gate the second time: at the start he has no jar yet; the lead, 12-25)
+      4: pokeyOn('home:gate', 'Turns out I\'m brave exactly as far as the jar reaches.'),
+      // (3: none. 8-3 is hand-made, direct/level83.ts, and Flicker is not on it: his answers in the joke of old were never said, SCOUT-W6; the lead, 12-26)
       5: pokey('start', 'I tell myself, "Next branch, then the one after." That\'s all a long way is.'),
-      6: petal('half', 'Flicker\'s family blinks on along the branch ahead, one by one.'),
-      7: pokey('near', 'I\'m climbing slowly so Dot can rest. Turns out I\'ve been training for this my whole life.'),
-      8: dot('near', 'Those hunters left a net behind, tied shut with a bow. A bow, Pokey. With loops.'),
+      // (the lead, 12-25: whispered on the walk in; and then she keeps her word, not one line in the air)
+      6: dot('start', 'Shh. They\'re all asleep. I won\'t say another word till the ground.'),
+      // (7: none. 8-7 is hand-made, direct/level87.ts: there he goes down as it begins, Dot is awake beside him, and she says there what helps)
+      // (8: none. 8-8 is hand-made, direct/level88.ts, and says its own lines itself, where they belong)
+      // (the story's plant, the hunters' net tied shut with a bow, is said on 8-5, where it hangs: pieces/mothQuietPiece.ts NET_SAYS; the lead, 12-26)
     },
     hurt: [
       hDot('Ow. Oh, that was you. I\'m so used to it being me.', 1, 5),
@@ -298,12 +301,12 @@ export const WAYSIDE: Record<number, WorldWay> = {
     stages: {
       2: dot('start', 'It\'s hot. I\'m a small bird in a large oven. Somebody should write that down.'),
       3: pokey('half', 'It\'s so hot Dot has stopped glowing and started sweating. I didn\'t know birds could do that.'),
-      4: dot('start', 'When he says "Visitor," don\'t answer. When he says "Intruder," really don\'t answer.'),
+      // (4: none. 9-4 is hand-made, direct/level94.ts: nobody there says "Visitor" now, and Dot speaks only to who is lost, WORDS_94)
       // (she mothers him, and catches herself: the confession at the foot of the mountain explains it)
       5: dot('start', 'Leaf up, I didn\'t raise you to wobble. I didn\'t raise you.'),
       6: dot('half', 'I\'m not touching the pouch. Look. Hands off. Wings off. I\'m a bird.'),
       7: pokey('half', 'It\'s boiling out, and I\'d still wear Meeca\'s scarf. All of it. Right now.'),
-      8: dot('half', 'More thread. Either the lieutenant is very careless, or he wants us to find him.'),
+      // (8, Pell's Thread: nobody says a word in it, direct/level98.ts)
       9: talk(
         dot('start', 'Plan for the Drake: you say something dry, I panic, he gets confused. It\'s worked eight times.'),
         ['Flicker', 'What do I do?'],

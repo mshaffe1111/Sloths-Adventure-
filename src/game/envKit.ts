@@ -12,6 +12,7 @@ import { drawGroundFlora, groundFlora, onGround } from './paintedScenery.ts';
 import { drawW8Stones } from './w810FaceArt.ts';
 import { tone, mix, rgba, lighten, darken, rng, type RNG, type Tone } from './artKit.ts';
 import { fernFrond } from './flora.ts';
+import { mayGrow } from './grows.ts';
 import { leaf } from './rainforest.ts';
 import { hangingBat } from './territoryTrees.ts';
 import { EXTRA_PLANTS, SWAYS, plantGlow, plantGradient, type PlantDef, type SwayFn } from './envPlants.ts';
@@ -548,7 +549,8 @@ export function paintDecorAt(ctx: CanvasRenderingContext2D, world: number, look:
   const kit = ENV[world];
   if (!kit || kit.decor.length === 0) return false;
   if (kit.decorChance !== undefined && r() > kit.decorChance) return false;
-  const name = pickWeighted(r, kit.decor);
+  const may = mayGrow(kit.decor); if (!may.length) return true; // (this level's list: grows.ts)
+  const name = pickWeighted(r, may);
   // Matt's painted flowers and plants (paintedScenery.ts): one of the world's signature species, standing on the ground
   if (name === 'pflower' || name === 'pplant') {
     const kind = name === 'pflower' ? 'flower' : 'plant';

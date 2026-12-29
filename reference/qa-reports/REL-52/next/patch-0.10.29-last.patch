@@ -1,0 +1,207 @@
+diff --git a/.github/workflows/gates.yml b/.github/workflows/gates.yml
+index 9a0bfaa2de..2812755e16 100644
+--- a/.github/workflows/gates.yml
++++ b/.github/workflows/gates.yml
+@@ -24,14 +24,16 @@ jobs:
+     # 30, not 25 (REL-31, 12-05): record run 47565268323 took 19.0 min (clipcheck alone 754 s), 76% of 25; deploy.yml's publish needs this job.
+     # A time cap, not what the checks prove: every step still runs, and a cut is never a pass
+     # 45, not 30 (REL-44, 12-17): run 50175520613 was cut at 30.2 min: actions/checkout (fetch-depth 0) took 13.2 min against 2.2, clipcheck 847 s against 611; its checks unchanged.
+-    timeout-minutes: 45
++    # 65, not 45 (REL-52, 12-27): run 52177662744 was cut in its last check, every check before it green: its two tries at the download took 16.5 min (480 s, cut; 512), and on so slow a machine the work is about 30
++    # (clipcheck 1001 s, 874 on one as slow without its new part, the walk 346). 12 + 15 for the downloads and 30 is 57
++    timeout-minutes: 65
+     steps:
+       # A LIMIT AND ONE MORE TRY for the download (12-26, run 52029964590: one job's checkout hung 30 minutes without a word and took 0.10.28's publish with it). Of 823 checkouts in 24 runs the slowest took 5.9 min,
+       # the middle one 1.3: over 5 the first is cut, and the second begins from nothing with 10. The second has no way round it: if it fails, the job fails as before. ciTests.test.ts holds every checkout here and in deploy.yml to it
+-      # (the whole history, 2.7 min in the middle, 4.9 at most, and 13.2 once, above: 8 and 15)
++      # (the whole history: 2.7 min in the middle, 13.2 once, above, and over 8 on 12-27, when a limit of 8 threw a good one away: 12 and 15)
+       - uses: actions/checkout@v4
+         id: got
+-        timeout-minutes: 8
++        timeout-minutes: 12
+         continue-on-error: true
+         with:
+           fetch-depth: 0 # knowncheck compares the known lists with main before this change
+diff --git a/src/game/ciTests.test.ts b/src/game/ciTests.test.ts
+index bc3caeb89b..7bc2266c71 100644
+--- a/src/game/ciTests.test.ts
++++ b/src/game/ciTests.test.ts
+@@ -88,6 +88,6 @@ test('every download of the repository in gates.yml and deploy.yml has a limit a
+   for (const f of ['gates.yml', 'deploy.yml']) { assert.ok(/actions\/checkout@/.test(read(f)), f); assert.deepEqual(checkoutFaults(read(f)), [], f); }
+   const good = read('gates.yml'), bad = (from: string | RegExp, to: string) => { const y = good.replace(from, to); assert.notEqual(y, good); return checkoutFaults(y).length; };
+   assert.equal(checkoutFaults('    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n').length, 2, 'planted: as it was that night');
+-  assert.ok(bad(/ {8}timeout-minutes: 8\n/, ''), 'planted: a first try without a limit'); assert.ok(bad(/ {8}timeout-minutes: 15\n/, ''), 'planted: a second without one');
++  assert.ok(bad(/ {8}timeout-minutes: 12\n/, ''), 'planted: a first try without a limit'); assert.ok(bad(/ {8}timeout-minutes: 15\n/, ''), 'planted: a second without one');
+   assert.ok(bad(/( {8}timeout-minutes: 15\n)/, '$1        continue-on-error: true\n'), 'planted: a second try that may fail unseen'); assert.ok(bad(/( {8}timeout-minutes: 15\n) {8}with:\n.*\n/, '$1'), 'planted: a second that fetches less');
+ });
+diff --git a/src/game/monarchPlays.ts b/src/game/monarchPlays.ts
+index 56c1e27549..ec631e5ba8 100644
+--- a/src/game/monarchPlays.ts
++++ b/src/game/monarchPlays.ts
+@@ -4,7 +4,8 @@ import type { MonarchRound } from './monarchRound.ts';
+ import { MONARCH_THREE, MONARCH_TOY, MONARCH_TWO, monarchLayout, monarchThreeLayout, monarchTwoLayout } from './direct/monarchHarness.ts';
+ import type { DreamPiece } from './pieces/dreamPiece.ts';
+ import type { MonarchPiece } from './pieces/monarchPiece.ts';
+-import type { Pad } from './realPlay.ts';
++import type { Pad, RealPlay } from './realPlay.ts';
++import type { MonarchNights } from './pieces/monarchNights.ts';
+ 
+ export interface MonarchHand {
+   /** he lets go at this feather (1 to 3); 0: never */
+@@ -18,13 +19,15 @@ export interface MonarchHand {
+   /** he goes up on to the bough before the third page */
+   climbs?: boolean;
+ }
++/** a round to play in: its toy, or the round of the whole level he is in (monarchLevel) */
++export interface MonarchOn { sim: RealPlay; q: MonarchPiece }
+ export function monarchToy(setting: 'normal' | 'easy' = 'normal') {
+   const sim = chairToy(MONARCH_TOY, monarchLayout, setting), q = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'monarch') as unknown as MonarchPiece;
+   return { sim, q, run: (secs: number, pad: Pad = {}) => { for (let i = 0; i < secs * 30 - 1e-6; i++) sim.frame(pad); } };
+ }
+ /** plays till the round is won or `most` s are gone */
+-export function monarchPlay(h: MonarchHand, setting: 'normal' | 'easy' = 'normal', most = 180, watch?: (t: number, m: MonarchPiece['m'], p: { x: number; y: number; grounded: boolean }, pad: Pad) => void) {
+-  const { sim, q } = monarchToy(setting), m = q.m, p = sim.p, R = q.row, A = R.boughs[0].y;
++export function monarchPlay(h: MonarchHand, setting: 'normal' | 'easy' = 'normal', most = 180, watch?: (t: number, m: MonarchPiece['m'], p: { x: number; y: number; grounded: boolean }, pad: Pad) => void, on: MonarchOn = monarchToy(setting)) {
++  const { sim, q } = on, m = q.m, p = sim.p, R = q.row, A = R.boughs[0].y;
+   let due = -1, want = false, off = 0, press = 0, hold = 0, touchedAsleep = 0;
+   let since = 0, seed = h.seed ?? 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, late = () => Math.max(0.08, h.late + (h.wobble ?? 0) * (rnd() + rnd() + rnd() - 1.5) * 1.6);
+   // (no two of them begin on the same spot)
+@@ -48,7 +51,7 @@ export function monarchPlay(h: MonarchHand, setting: 'normal' | 'easy' = 'normal
+         if ((knows ? Math.abs(m.perch.x - p.x) < 70 : since > h.late) && p.grounded && !press) { press = 6; hold = 8; }
+       } else if (h.climbs && m.pages >= 2 && p.y > A + 2 && !m.has) {
+         // outward from the middle, a hop at each step
+-        const left = p.x < 1480, at = left ? 1480 - p.x : p.x - 1480, rise = R.floor - p.y, inside = rise < 20 && at > 580;
++        const left = p.x < R.start, at = left ? R.start - p.x : p.x - R.start, rise = R.floor - p.y, inside = rise < 20 && at > 580;
+         pad = left !== inside ? { left: true } : { right: true };
+         if (!inside && p.grounded && at > [355, 530, 730, 920][Math.round(rise / 59)] && !press) { press = 6; hold = 5; }
+       } else if (m.mode === 'comes' && h.runs) pad = m.x > p.x ? { right: true } : { left: true };
+@@ -65,8 +68,8 @@ export function monarchPlay(h: MonarchHand, setting: 'normal' | 'easy' = 'normal
+ }
+ 
+ /** ROUND TWO: up to the flower over him, lets go at a feather, over the dream's boughs to the flower she hangs by, and lets go again */
+-export function monarchTwo(h: { at: number; late: number; seed?: number; /** he goes on so long the wrong way first (s) */ lost?: number; /** he goes for the flower behind her back, by the long road */ far?: boolean; /** he goes for the one before her nose every time, and never learns (without it: only while her ear is gentle, monarch.ts sharp) */ front?: boolean; /** he stands about so long by her before he goes to the flower (s) */ dawdles?: number; /** he hops too soon, by up to so many px, by his own dice */ slop?: number }, setting: 'normal' | 'easy' = 'normal', most = 150, watch?: (t: number, m: MonarchPiece['m'], p: { x: number; y: number; grounded: boolean }, D: DreamPiece, pad: Pad) => void, /** after she has read her last page, till the round is over */ after?: (q: MonarchPiece, p: { x: number; y: number }) => void) {
+-  const sim = chairToy(MONARCH_TWO, monarchTwoLayout, setting), P = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces, q = P.find((k) => k.kind === 'monarch') as unknown as MonarchPiece, D = P.find((k) => k.kind === 'dream') as unknown as DreamPiece, m = q.m, p = sim.p;
++export function monarchTwo(h: { at: number; late: number; seed?: number; /** he goes on so long the wrong way first (s) */ lost?: number; /** he goes for the flower behind her back, by the long road */ far?: boolean; /** he goes for the one before her nose every time, and never learns (without it: only while her ear is gentle, monarch.ts sharp) */ front?: boolean; /** he stands about so long by her before he goes to the flower (s) */ dawdles?: number; /** he hops too soon, by up to so many px, by his own dice */ slop?: number }, setting: 'normal' | 'easy' = 'normal', most = 150, watch?: (t: number, m: MonarchPiece['m'], p: { x: number; y: number; grounded: boolean }, D: DreamPiece, pad: Pad) => void, /** after she has read her last page, till the round is over */ after?: (q: MonarchPiece, p: { x: number; y: number }) => void, on?: MonarchOn) {
++  const sim = on?.sim ?? chairToy(MONARCH_TWO, monarchTwoLayout, setting), P = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces, q = on?.q ?? (P.find((k) => k.kind === 'monarch') as unknown as MonarchPiece), D = P.find((k) => k.kind === 'dream') as unknown as DreamPiece, m = q.m, p = sim.p;
+   let climb: number | null = null, due = -1, hop = 0, hold = 0, asleep = 0, gone = 0, idle = 0, seed = h.seed ?? 1, soon = 0, low = 0, was = 0; let pickAt = 0; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const B = D.row.blooms, dreams: number[] = [];
+   for (let i = 0; i < most * 30 && m.mode !== 'won'; i++) {
+     const t = i / 30, far = !!h.far || (!h.front && m.sharp); let pad: Pad = {}, thumb = true;
+@@ -155,8 +158,8 @@ export interface RoundHand {
+   stays?: number;
+   seed?: number;
+ }
+-export function monarchThree(h: RoundHand, setting: 'normal' | 'easy' = 'normal', most = 150, watch?: (t: number, R: MonarchRound, p: { x: number; y: number; grounded: boolean }, pad: Pad, to: number | null) => void) {
+-  const sim = chairToy(MONARCH_THREE, monarchThreeLayout, setting), q = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'monarch') as unknown as MonarchPiece, m = q.m as MonarchRound, p = sim.p, F = q.row.floor, A = q.row.boughs[0].y;
++export function monarchThree(h: RoundHand, setting: 'normal' | 'easy' = 'normal', most = 150, watch?: (t: number, R: MonarchRound, p: { x: number; y: number; grounded: boolean }, pad: Pad, to: number | null) => void, on?: MonarchOn) {
++  const sim = on?.sim ?? chairToy(MONARCH_THREE, monarchThreeLayout, setting), q = on?.q ?? ((sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'monarch') as unknown as MonarchPiece), m = q.m as MonarchRound, p = sim.p, F = q.row.floor, /** (where its wood begins: in the level it is the third) */ O = q.row.x0 - 60;
+   const open = () => m.stops.filter((_, i) => !m.passes(i)).length;
+   let to: number | null = null, looks = 0, hop = 0, hold = 0, due = -1, left = false, waits = 0, longest = 0;
+   for (let i = 0; i < most * 30 && m.mode !== 'won'; i++) {
+@@ -172,14 +175,14 @@ export function monarchThree(h: RoundHand, setting: 'normal' | 'easy' = 'normal'
+       else { const now = h.at === 0 || (h.at === 4 ? m.dares() : m.tohim && m.up >= h.at); if (now && due < 0) due = t + h.late; if (left || (due >= 0 && t >= due)) { left = true; thumb = false; } }
+     } else {
+       left = false; due = -1; waits = 0;
+-      const Q = m.stop(to), up = Q.row === 1, rise = F - p.y, high = rise > 100 && p.x < 1000;
++      const Q = m.stop(to), up = Q.row === 1, rise = F - p.y, px = p.x - O, qx = Q.x - O, high = rise > 100 && px < 1000;
+       // (she has been there: he looks again)
+       if (m.mode === 'hangs' && m.k === to && h.stays === undefined && open() > 1) to = null;
+-      let x = Q.x;
+-      if (up && rise < 170) { x = rise < 20 ? (p.x < 1150 ? 1330 : p.x < 1290 ? 420 : 1260) : 420; if (p.grounded && !hop && p.x < 1290 && (rise < 20 ? p.x > 1160 : rise < 90 ? p.x < 1070 : p.x < 880)) { hop = 5; hold = 6; } }
+-      else if (!up && high && Q.x < 960) x = 140;
+-      pad = Math.abs(x - p.x) < 12 ? {} : x > p.x ? { right: true } : { left: true };
+-      if (x === Q.x && Math.abs(Q.x - p.x) < 70 && p.grounded && !hop) { hop = 5; hold = 7; }
++      let x = qx;
++      if (up && rise < 170) { x = rise < 20 ? (px < 1150 ? 1330 : px < 1290 ? 420 : 1260) : 420; if (p.grounded && !hop && px < 1290 && (rise < 20 ? px > 1160 : rise < 90 ? px < 1070 : px < 880)) { hop = 5; hold = 6; } }
++      else if (!up && high && qx < 960) x = 140;
++      pad = Math.abs(x - px) < 12 ? {} : x > px ? { right: true } : { left: true };
++      if (x === qx && Math.abs(qx - px) < 70 && p.grounded && !hop) { hop = 5; hold = 7; }
+     }
+     if (hop > 0 && --hop === 4) pad = { ...pad, press: true, jump: true, up: true };
+     if (hold > 0) pad = { ...pad, jump: true };
+@@ -189,3 +192,19 @@ export function monarchThree(h: RoundHand, setting: 'normal' | 'easy' = 'normal'
+   }
+   return { won: m.mode === 'won', t: q.log.at(-1)?.t ?? 0, pages: m.pages, taken: m.count.taken, dared: m.count.dared, longest: +longest.toFixed(1), hurts: q.log.filter((e) => e.what === 'hurt').length, log: q.log };
+ }
++
++/** THE WHOLE LEVEL, her three rounds one after the other in their own place, from its start till it is won (tools/inspect/wayHands.ts asks how long it takes and whether he ever stands about): the hands above, each in the round he is
++ *  in. The quick one knows the fight; the ordinary one is 0.3 s late, gives or takes, and begins its hops up to 25 px off. */
++export function monarchLevel(setting: 'normal' | 'easy', w: 'quick' | 'typical', seed = 1) {
++  const sim = monarchToy(setting).sim, N = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'monarch') as unknown as MonarchNights, E = sim.e as unknown as { exitOn: boolean; fightWon?: boolean; input: { touchesDown: number; thumbsDown?: () => number } }, round = (): number => N.round;
++  // (played by the real touch, a thumb that only lies there is told by its count: which fingers are at rest is read off the phone's own clock, restingFinger.ts, and none is under this one)
++  if (E.input.thumbsDown) E.input.thumbsDown = () => E.input.touchesDown;
++  if (round() !== 0) throw new Error('the whole level, not a round of it');
++  const quick = w === 'quick', late = quick ? 0.15 : 0.3, over = () => E.exitOn || !!E.fightWon, on = (): MonarchOn => ({ sim, q: N.now }), won: boolean[] = [];
++  // (she carries him off, or goes: nothing is asked of him till he is in the next wood)
++  const till = (i: number) => { for (let k = 0; k < 30 * 40 && round() === i && !over(); k++) sim.frame({}); };
++  won.push(monarchPlay({ at: 2, late, shut: 2.2, climbs: true, ...(quick ? {} : { wobble: 0.05, seed }) }, setting, 200, undefined, on()).won); till(0);
++  if (round() === 1) { won.push(monarchTwo({ at: 2, late, seed, ...(quick ? {} : { slop: 25 }) }, setting, 200, undefined, undefined, on()).won); till(1); }
++  if (round() === 2) { won.push(monarchThree({ at: 2, late, on: 1 }, setting, 200, undefined, on()).won); till(2); }
++  return { won: won.length === 3 && won.every(Boolean) && over(), at: `round ${N.round + 1}, ${N.m.mode}, ${N.m.pages} pages, x ${Math.round(sim.p.x)}, y ${Math.round(sim.p.y)}, hp ${sim.p.hp}` };
++}
+diff --git a/src/game/wayMovers.test.ts b/src/game/wayMovers.test.ts
+index 3551067f32..f92245c078 100644
+--- a/src/game/wayMovers.test.ts
++++ b/src/game/wayMovers.test.ts
+@@ -83,3 +83,12 @@ test('the flight (8-6): from the last bed on he only looks, the leaf given away;
+   const at = (part: string, home = NaN) => closing([{ kind: 'swoop', part, home } as never]);
+   assert.deepEqual([at('walks'), at('takes'), at('flies'), at('flies', 90), at('lays', 90), at('foot', 90)], [false, false, false, true, true, false]);
+ });
++
++test('the Monarch (8-10): her feathers, his eyes shut and her one breath ask something of him; her page, her way to him and the way to the next wood are watched; her pauses, and sleeping on for nothing, are nothing', () => {
++  const she = (mode: string, m: { up?: number; off?: number; out?: boolean } = {}, more: object = {}) => ({ kind: 'monarch', m: { mode, up: m.up ?? 0, off: m.off ?? 0, out: !!m.out }, round: 0, rows: [1, 2, 3], now: { brings: null }, ...more });
++  const say = (q: object): Stir => stirs([q as never], { x: 0, y: 0, vx: 0, grounded: true }, 0, -1, () => undefined);
++  assert.deepEqual([say(she('comes', { up: 1 })), say(she('comes', { off: 0.3 })), say(she('settles', { off: 0.6 })), say(she('hangs', { off: 1.2 })), say(she('breath'))], ['deed', 'deed', 'deed', 'deed', 'deed']);
++  assert.deepEqual([say(she('comes')), say(she('reads')), say(she('carries')), say(she('stands')), say(she('won')), say(she('waits', {}, { now: { brings: 1 } }))], ['watch', 'watch', 'watch', 'watch', 'watch', 'watch']);
++  assert.deepEqual([say(she('waits')), say(she('leaves')), say(she('hangs')), say(she('hangs', { off: 6, out: true })), say(she('waits', { off: 9 }))], [null, null, null, null, null], 'planted: her pauses; he looks at her and does nothing; he sleeps on though her page is out; he sleeps while she waits');
++  assert.deepEqual([closing([she('won')]), closing([she('won', {}, { round: 2 })]), closing([she('reads', {}, { round: 2 })])], [false, true, false], 'only the last round won is the end');
++});
+diff --git a/tools/inspect/wayHands.ts b/tools/inspect/wayHands.ts
+index e591128477..f54e651167 100644
+--- a/tools/inspect/wayHands.ts
++++ b/tools/inspect/wayHands.ts
+@@ -32,6 +32,7 @@ import { playSleep } from '../difficulty/sleepWalkHand.ts';
+ import { playTree } from '../difficulty/nightTreeHand.ts';
+ import { playWood } from '../difficulty/woodHand.ts';
+ import { sunPlay } from './sunGames.ts';
++import { monarchLevel } from '../../src/game/monarchPlays.ts';
+ 
+ import { playGlide } from '../difficulty/glideHand.ts';
+ import { playHome } from '../difficulty/homeHand.ts';
+@@ -69,6 +70,8 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
+   '8-7': playSleep, // (ENG-W6HERD's hand)
+   '8-8': playTree, // (ENG-W6LIGHTS's hand)
+   '8-9': playWood, // (ENG-W6BASKET's hand)
++  // (her three rounds, by the hands of the Monarch's own tests: monarchPlays.ts. A bot walks, and nobody walks to her: she carries him from wood to wood)
++  '8-10': (s, w, n) => { const q = monarchLevel(s, w, n); return { out: q.won, at: q.at }; },
+ };
+ /** the hand's run: at the door or not, the hearts it cost, and the level in play */
+ export interface HandRun extends Played { hearts: number; seconds: number }
+diff --git a/tools/inspect/wayMovers.ts b/tools/inspect/wayMovers.ts
+index 77f77f62fd..9e5cbb156a 100644
+--- a/tools/inspect/wayMovers.ts
++++ b/tools/inspect/wayMovers.ts
+@@ -94,6 +94,13 @@ const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> =
+     const r = q.runs[q.at]; if (r.phase === 'home') return q.sat > 0 && r.warm < 1 ? 'deed' : null;
+     return r.phase === 'bed' && r.bedT < (q.rows[q.at].foot ? BED.dark : HOME.bed) ? 'watch' : null;
+   },
++  // the Monarch (monarch.ts, monarchRound.ts, monarchNights.ts; 8-10). She comes to him, and HOW NEAR HE LETS HER COME is all of it: from her first feather on he picks his moment, that is the deed; so is keeping his eyes shut till
++  // he has seen where she hangs, as it is under the giant's sentence, and getting to her in the one breath she gives him. On her way with no feather up yet, reading him the page he has got her, carrying him off, or him into the next
++  // wood: he watches. While she only waits, or goes, or he sleeps on though her page is out, it is nothing
++  monarch: (q: { m: { mode: string; up: number; off: number; out: boolean }; round?: number; rows?: readonly unknown[]; now?: { brings: number | null }; brings?: number | null }) => {
++    const m = q.m; if (m.mode === 'breath' || ((m.mode === 'comes' || m.mode === 'settles' || m.mode === 'hangs') && !m.out && (m.off > 0 || (m.mode === 'comes' && m.up > 0)))) return 'deed';
++    return ['comes', 'reads', 'carries', 'stands', 'won'].includes(m.mode) || typeof (q.now ?? q).brings === 'number' ? 'watch' : null;
++  },
+   // a carving, before it begins for him and after it is done
+   picture: (q: { run?: unknown }) => (q.run ? 'watch' : null),
+ };
+@@ -109,8 +116,9 @@ export function stirs(pieces: readonly { kind: string }[], p: Him, dir: number,
+   }
+   return out;
+ }
+-/** the level is over and shows him its last picture by itself: from here on it is no play (7-9: the brow lies level, and he opens his eyes; 7-10: the giant is won; 8-4: he is home at the gate, it opens, and he looks into the jar; 8-6: he is down on the last bed and gives the leaf away, till he stands at the foot of the wood and walks again) */
++/** the level is over and shows him its last picture by itself: from here on it is no play (7-9: the brow lies level, and he opens his eyes; 7-10: the giant is won; 8-4: he is home at the gate, it opens, and he looks into the jar; 8-6: he is down on the last bed and gives the leaf away, till he stands at the foot of the wood and walks again; 8-10: she has read the last page of the last round) */
+ export const closing = (pieces: readonly { kind: string }[]): boolean => pieces.some((q) => (q.kind === 'hall' && !!(q as unknown as { brow?: { run: { done: unknown } } }).brow?.run.done) || (q.kind === 'copyHand' && (q as unknown as { fight?: { part: string } }).fight?.part === 'end') || (q.kind === 'sleepwalk' && (q as unknown as { run: { done: boolean } }).run.done) || (q.kind === 'homeFlowers' && (q as unknown as { runs: ReadonlyArray<{ phase: string }> }).runs.at(-1)?.phase === 'done')
++  || (q.kind === 'monarch' && ((n: { m: { mode: string }; round?: number; rows?: readonly unknown[] }) => n.m.mode === 'won' && (n.round ?? 0) === (n.rows?.length ?? 1) - 1)(q as never))
+   || (q.kind === 'swoop' && ((s: { part: string; home: number }) => s.part === 'lays' || (s.part === 'flies' && !Number.isNaN(s.home)))(q as never)));
+ /** the kinds it knows (for its test) */
+ export const KNOWN = Object.keys(OF);
