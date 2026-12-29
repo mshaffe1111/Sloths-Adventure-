@@ -82,20 +82,23 @@ test('HE RESTS on a knot, an old one too: nothing has him, however long; it goes
   assert.ok(saw(p.all, 'zing') > 0, 'off the knot it is a breath behind him, and has him');
 });
 
-test('NO MORE THAN THREE WITHOUT HELP, at any knot (the lead, 12-28): from the third catch on it comes half as fast, what he has lit stays lit through every other catch, and both till he ties the next knot; never the cord that lets a gate fall', () => {
+test('NO MORE THAN THREE WITHOUT HELP, at any knot (the lead, 12-28): from the third catch on it takes up less than half its room, and it keeps its time and its pace; what he has lit stays lit through every other catch, and both till he ties the next knot; never the cord that lets a gate fall', () => {
   const p = play({ knots: [{ x: 100, floor: F }, { x: 900, floor: F }], lanterns: [{ x: 250, y: F - 40 }, { x: 330, y: F - 18, cord: 20 }], gates: [{ x: 60, top: F - 200, floor: F, by: [], falls: [1] }] });
   const caught = () => { const n = saw(p.all, 'zing'); p.stand(100, 0.2); const t = p.b.t; p.walk(100, 400); while (saw(p.all, 'zing') === n) p.go(him(400)); const lit = p.b.lit.map((l) => l > 0); p.b.back(); return { s: p.b.t - t, lit, after: p.b.lit.map((l) => l > 0) }; };
   const c = [caught(), caught(), caught()];
   assert.ok(c.every((q) => q.lit[0] && q.lit[1]), 'it lit both on its way to him, each time');
   assert.deepEqual(c.map((q) => q.after), [[false, false], [false, false], [true, false]], 'out after the first and the second; the third time the lamp stays, the cord does not');
-  assert.equal(p.b.slow, true);
-  const slow = [caught(), caught()];
-  for (const q of slow) assert.ok(q.s > c[0].s + 0.75, `${q.s.toFixed(1)} s, not ${c[0].s.toFixed(1)}`);
-  assert.ok(slow.every((q) => q.after[0]) && p.b.slow, 'and it stays so');
+  assert.equal(p.b.helped, true);
+  const more = [caught(), caught()];
+  for (const q of more) assert.ok(Math.abs(q.s - c[1].s) < 0.12, `as soon as ever: ${q.s.toFixed(2)} s, ${c[1].s.toFixed(2)}`);
+  assert.ok(more.every((q) => q.after[0]) && p.b.helped, 'and it stays so');
+  // (how near it may come to him; it goes on by 9 px in the step in which it is asked)
+  const near = (helped: boolean, dx: number) => { const n = play({ knots: [{ x: 100, floor: F }, { x: 1900, floor: F }], lanterns: [], gates: [] }); n.stand(100, 0.2); if (helped) { n.b.misses = 4; n.b.helped = true; } n.walk(100, 700); n.stand(700, 0.4); for (let k = 0; k < 40 && !saw(n.all, 'zing'); k++) n.go(him(n.b.it!.x + dx)); return saw(n.all, 'zing') > 0; };
+  assert.deepEqual([near(false, 23), near(true, 23), near(true, 10)], [true, false, true], 'fourteen px off it has him, but not when he is helped; right on him it does');
   p.stand(100, 30);
   assert.ok(p.b.lit[0] > 0, 'nor does it burn down');
   p.walk(100, 900); p.stand(900, 0.2);
-  assert.ok(p.b.knot === 1 && !p.b.slow && p.b.lit.every((l) => l === 0), 'the next knot, and all is as ever');
+  assert.ok(p.b.knot === 1 && !p.b.helped && p.b.lit.every((l) => l === 0), 'the next knot, and all is as ever');
 });
 
 test('IT LOOKS INTO THE LAMP: once it has had him on this storey, it stays by the lamp that opens his gate, so the way is his for longer; never on his first try, nor by a lamp that opens nothing', () => {

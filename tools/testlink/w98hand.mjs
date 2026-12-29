@@ -29,7 +29,7 @@ export function hand98(e, route, who, seed) {
     // (put back to the knot: from the first step of the way after it)
     if (q.it.count.zings > tries) { tries = q.it.count.zings; }
     if (now.burn > 0) { last = 'burn'; return out; }
-    if (last === 'burn') { last = null; came = q.it.t; high = high1 = ph = 0; n = starts; look = true; wait = 0.5 + (kid ? rnd() : 0); idle = 0.8 + rnd() * 2.5; }
+    if (last === 'burn') { last = null; came = q.it.t; high = high1 = ph = 0; /* (caught just as he came by the next knot: it is that one he is at now) */ { const k = route.findIndex((s) => s.knot === now.knot); if (k >= 0 && k + 1 > starts) starts = k + 1; } n = starts; look = true; wait = 0.5 + (kid ? rnd() : 0); idle = 0.8 + rnd() * 2.5; }
     // (he looks; what comes near him ends that)
     if (wait > 0) { wait -= 1 / 30; if (!old.it || (who !== 'never' && Math.hypot(old.it.x - now.x, old.it.y - now.y) > 190)) return out; wait = 0; }
     // (he fell short of where he was going: from the step before)
@@ -137,6 +137,8 @@ export function hand98(e, route, who, seed) {
     if (z && old.shy) { const d = z.x - now.x; if (now.g && side && Math.sign(d) === (side === 'right' ? 1 : -1) && Math.abs(d) < 74) jump = true; }
     else if (z && now.g && side) { const way = side === 'right' ? 1 : -1, T = q.it.thread; let best = 1e9; for (const m of T) { const off = Math.abs(m.x - (now.x + way * 285 * (m.t - T[0].t))); if (off < best && m.t - T[0].t < 0.8) { best = off; high0 = off < 30 && now.y - m.y > 58; } } }
     if (z && now.g && !old.shy && !high0 && Math.abs(z.y - now.y) < 60) { const d = z.x - now.x, close = (z.f > 0 ? 285 : -285) * (lag + slow), sees = d + close; if (Math.abs(sees) < 150 && (side ? Math.sign(d) === (side === 'right' ? 1 : -1) : true) && Math.sign(d) !== z.f) jump = true; }
+    // (he has flicked, and stands there still: again)
+    if (jump && hop && now.g && now.t - sent > 0.9) hop = false;
     if (jump && !hop) { out.press = true; pressT = w.twice ? 0.8 : 0.32; two = !!w.twice; sent = now.t; asks = now.g; }
     hop = jump;
     if (two && !now.g && now.vy > -220) { two = false; out.press = true; }
