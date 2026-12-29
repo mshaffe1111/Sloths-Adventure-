@@ -141,7 +141,7 @@ ART-W6's c5ca53630 is in. 9-3 and 9-4 looked at with its rock (REL-52's base, be
 
 ---
 
-## Monday 12-28, 2:10 PM: where the late hand stood, and the page with all its pictures
+## Monday 12-28, 2:07 PM: where the late hand stood, and the page with all its pictures
 **One cause in three places: 24 to 26 px of air over an edge.** Who steers instead of only holding comes to the wall a third of a second late, and hits the rock just under its edge, each time the same.
 - **The one to be fetched** (40, 48 s): what the player sees: she lies at the wall, his head is over the edge already, he aims back at the middle of her as he falls, pushes to the wall again, and hits it 26 px too low. Set up: 34 bounces in a row. Tight against the wall she throws 400 now, not 300, and all of her throws. 16 late plays there: 8 to 13 s.
 - **The wall in the field**, from a full-grown crown (44 s once, on Easy): 24 px. A crown pushed in deep springs 36 px with him. 16 late plays: 8 to 24 s.
