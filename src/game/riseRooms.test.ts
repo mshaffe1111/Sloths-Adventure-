@@ -132,3 +132,34 @@ for (const set of ['normal', 'easy'] as const) test(`${set}: A ROOF THAT OPENS O
   }
   assert.equal(n, 36);
 });
+/**
+ * THE BALCONY IS NO TRAP FOR WHO HAS ONLY SINGLE HOPS (the sloppy thumb, 12-29: its second flick came too late, one hop is 38 px short of the ledge, and it stood there 20 s and more). From inside the room: out, and up
+ * over the sill. One who goes out and back and hops as he goes, and one who knows nothing and goes to and fro.
+ */
+for (const set of ['normal', 'easy'] as const) test(`${set}: THE BALCONY, single hops only: out and back, or to and fro, everybody is over the sill within 15 s`, () => {
+  const { r, R } = open(set), row = R.laid.row, f = row.rest!, X = row.x;
+  const secs = (knows: boolean) => Array.from({ length: 60 }, (_, i) => {
+    let z = (i + 1) * 7919, dir = -1, t = 0, h = 0; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647, far = () => -120 - rnd() * 160; let to = far(), turn = 0.5 + rnd(), hop = 0.4 + rnd();
+    r.stand(X + 90, R.ys[f]); R.at = f; Object.assign((R as unknown as { hopped: object }).hopped, { short: 0, t: 0 });
+    for (; t < 60 && !(r.p.grounded && Math.abs(r.p.y - R.ys[f + 1]) < 4); t += DT) {
+      const x = r.p.x - X; if (knows) { if (dir < 0 && x < to) dir = 1; else if (dir > 0 && x > 60) { dir = -1; to = far(); } } else if (t >= turn) { dir = -dir; turn = t + 0.5 + rnd() * 1.6; }
+      const press = t >= hop && r.p.grounded; if (press) { h = 5; hop = t + (knows ? 0.65 : 0.8) + rnd() * 0.8; } r.frame({ left: dir < 0, right: dir > 0, press, jump: h-- > 0 });
+    }
+    return t;
+  }).sort((a, b) => a - b), one = secs(true), other = secs(false);
+  assert.ok(one[59] <= 15, `out and back: ${one[59].toFixed(1)} s`); assert.ok(other[59] <= 15, `to and fro: ${other.slice(-5).map((k) => k.toFixed(1)).join(' ')} s`); console.log(`${set}: out and back ${one[30].toFixed(1)} to ${one[59].toFixed(1)} s, to and fro ${other[30].toFixed(1)} to ${other[59].toFixed(1)}`);
+});
+/**
+ * WHO HOPS ON THE SPOT IS TAKEN AS SOON AS WHO STANDS (12-29: single hops only, floor 19: everything was open, but the one hole over him had grown tired of him, which ended only when he stood still or went away. He did
+ * neither: he hopped there till his time was up). Under every lone hole with solid rock over it, tired of him already: up on its floor within 5 s.
+ */
+for (const set of ['normal', 'easy'] as const) test(`${set}: HOPPING ON THE SPOT under a lone hole that is tired of him: up within 5 s`, () => {
+  const { r, R } = open(set), row = R.laid.row, bad: string[] = []; let n = 0;
+  for (const { base, roof } of rooms(R)) for (let f = base + 1; f < roof; f++) for (let c = 0; c < row.floors[0].cells.length; c++) {
+    if (row.floors[f - 1].cells[c] !== 't' || row.floors[f - 1].up !== RISE.low || row.floors[f].cells[c] !== 'p' || (f > 1 && row.floors[f - 2].cells[c] === 'o') /* (nothing to stand on there) */) continue;
+    lay(r, R, base, Array.from({ length: roof - base - 1 }, (_, i) => (base + 1 + i === f ? c : -1)), -1, f - 1, c); Object.assign(R.cat, { phase: 'none' }); Object.assign(R as unknown as object, { nth: 99, hung: 1 }); n++;
+    let t = 0, hop = 0, h = 0; for (; t < 9 && !(r.p.grounded && R.at >= f) && R.ys[f] - r.p.y < 4; t += DT) { const press = r.p.grounded && t >= hop; if (press) { h = 5; hop = t + 0.7; } r.frame({ press, jump: h-- > 0 }); }
+    if (t > 5) bad.push(`floor ${f - 1}, column ${c}: ${t.toFixed(1)} s, ${Math.round(R.ys[f - 1] - r.p.y)} px up`);
+  }
+  assert.ok(n >= 6, `${n}`); assert.deepEqual(bad, [], `${bad.length} of ${n}`);
+});

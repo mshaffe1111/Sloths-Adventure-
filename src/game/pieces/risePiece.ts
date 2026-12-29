@@ -10,7 +10,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Platform } from '../types.ts';
 import { PHYS } from '../physics.ts';
 import { CEIL, holdUnder, newPaws, pawsOn, slabsOf, type CeilingStone, type Paws } from '../ceilingStone.ts';
-import { ASK, BREATH, BRISK, breathAt, fillOf, FLARE, TRIES, breakAt, breaks, CHICK, COPY, SLIP, FIRST, HEAL, healsAt, hiddenIn, noMiddle, stepHeal, warmAgain, WALL_W, warmed, fullOf, GIFT, giftYs, heatAt, linesOf, newRise, openAt, RISE, RISE_HEAT, SEAT, riseV, lineFor, sectionOf, noThree, overIt, riseYs, stepRise, type RiseRow, type RiseRun } from '../riseHeat.ts';
+import { ASK, LEDGE, BREATH, BRISK, breathAt, fillOf, FLARE, TRIES, breakAt, breaks, CHICK, COPY, SLIP, FIRST, HEAL, healsAt, hiddenIn, noMiddle, stepHeal, warmAgain, WALL_W, warmed, fullOf, GIFT, giftYs, heatAt, linesOf, newRise, openAt, RISE, RISE_HEAT, SEAT, riseV, lineFor, sectionOf, noThree, overIt, riseYs, stepRise, type RiseRow, type RiseRun } from '../riseHeat.ts';
 import { HEAT, newHeatRun, paceOf, stepHeat, type HeatRun } from '../heatGround.ts';
 import { askHeat, drawHotHim, drawFootSteam, drawSteam, drawStoryPose, hotFoot, warmHeat } from '../heatArt.ts';
 import { heroStill } from '../heroSprite.ts';
@@ -25,7 +25,7 @@ export function layRise(row: RiseRow, put: (p: { x: number; y: number; width: nu
   return { row, ids: row.floors.map((f, i) => [...f.cells].map((_, c) => { const x = row.x + c * RISE.w, one = (a: number, width: number) => put({ x: a, y: ys[i + 1], width, height: RISE.thick }); return { mid: one(x + rim, RISE.hole), rims: [one(x, rim), one(x + RISE.w - rim, rim)] }; })), walls: (row.walls ?? []).map((w) => put({ x: row.x + w.c * RISE.w, y: ys[w.f], width: WALL_W, height: row.floors[w.f - 1].up })) };
 }
 export const RISE_MOMENTS = { hole: 'rise:hole', floats: 'rise:floats', line: 'rise:line', thrown: 'rise:thrown', short: 'rise:short', cork: 'rise:cork', pop: 'rise:pop', crack: 'rise:crack', ring: 'rise:ring', out: 'rise:out', answer: 'rise:answer', shows: 'rise:shows', kind: 'rise:kind' } as const;
-export type RiseWhat = 'hole' | 'bump' | 'floats' | 'thrown' | 'shut' | 'blows' | 'fell' | 'cork' | 'pop' | 'crack' | 'ring' | 'out' | 'sits' | 'kind' | 'answer' | 'heals' | 'seat' | 'wakes' | 'gives' | 'sign' | 'catch' | 'flare' | 'burns' | 'copy' | 'chick' | 'nest' | 'shows' | 'petal' | 'cheer';
+export type RiseWhat = 'hole' | 'bump' | 'floats' | 'thrown' | 'shut' | 'blows' | 'fell' | 'cork' | 'pop' | 'crack' | 'ring' | 'out' | 'sits' | 'kind' | 'answer' | 'heals' | 'seat' | 'wakes' | 'gives' | 'sign' | 'catch' | 'flare' | 'burns' | 'copy' | 'chick' | 'nest' | 'shows' | 'petal' | 'cheer' | 'breath';
 const GAP: CeilingStone = { kind: 'c', phase: 'open', t: 0, bump: -1, blink: 0 };
 const OPEN: CeilingStone = { kind: 'o', phase: 'open', t: 0, bump: -1, blink: 0 }, SHUT: CeilingStone = { kind: 'p', phase: 'shut', t: 0, bump: -1, blink: 0 };
 
@@ -66,7 +66,7 @@ export class RisePiece implements StagePiece {
   private dt = 1 / 30;
   private floated = false;
   /** how long one hole's heat has held him with nothing to break over it (s) */
-  private hung = 0;
+  private hung = 0; /** so often he has come down since it tired of him */ private downs = 0;
   /** how long he has stood (s) */
   private rest = 0;
   private readonly bump = new Map<string, number>();
@@ -212,7 +212,7 @@ export class RisePiece implements StagePiece {
     noThree(this.run, this.ys, p.y);
     // (it never closes on him: it waits till he is out of it)
     this.beat += dt; { const now = breathAt(this.beat, host.easy); for (const q of this.breath) { if (q.open && this.was && this.was.y <= this.ys[q.f] + 1 && p.y > this.ys[q.f] + 1 && Math.abs(p.x - this.midX(q.c)) < RISE.w / 2 + CEIL.half) q.falls = (q.falls ?? 0) + 1; /* (twice: it stays) */ const b = { open: now.open && !this.end && (q.falls ?? 0) < BREATH.stays && !(this.run.holes[q.f + 1] === q.c && this.run.holes[q.f + 2] === q.c) }; /* (never under a line of his: he would fall three floors) */ if (b.open || !q.open || Math.abs(p.x - this.midX(q.c)) > RISE.w / 2 + CEIL.half || p.y <= this.ys[q.f] + 1 || p.y - CEIL.tall > this.ys[q.f] + RISE.thick) { if (q.open !== b.open && Math.abs(this.at - q.f) < 2 && this.at < this.ys.length) sound.playHiss(b.open ? 1 : 0); q.open = b.open; } } }
-    this.nets(dt, p); this.room(); this.flares(dt, host);
+    this.ledge(dt, host); this.nets(dt, p); this.room(); this.flares(dt, host);
     this.grows(dt, host, inIt); this.copy(dt, host); this.little(dt, host);
     // (a high roof he has come out over: shut, now)
     if (p.x > this.row.x - 20 && p.x < this.row.x + this.mids[0].length * RISE.w + 20) for (let f = 1; f < this.ys.length; f++) if (p.y <= this.ys[f] && this.run.holes[f] >= 0 && !(this.end && this.end.phase === 'lifts') && overIt(this.row, this.run, f)) {
@@ -224,13 +224,15 @@ export class RisePiece implements StagePiece {
       const f = this.ys.findIndex((y) => Math.abs(p.y - y) < 4);
       if (f >= this.slid) this.slid = 0;
       if (f >= 0 && p.x > this.row.x - 30 && p.x < this.row.x + this.mids[0].length * RISE.w + 30) { if (f < this.at) this.say(host, 'fell', f, this.at - f); this.at = f; this.best = Math.max(this.best, f); }
+      // (and who hops on the spot has come down again as well as who stands: `rest` never counted up for him, the heat stayed tired of him, and he hopped there under an open shaft for good. 12-29)
+      if (this.air) this.downs = this.hung > RISE.tires ? this.downs + 1 : 0;
       this.hop();
       // (not under the mirror with no middle: there his line has to stand, cold, while he goes down for the last hole)
       if (this.run.cold >= 0 && !this.flare && !noMiddle(this.row, sectionOf(this.row, Math.min(this.at, this.row.floors.length - 1)).roof)) warmAgain(this.run, this.at);
       this.stood = p.y; this.paws = this.ys.map(newPaws); this.thrown = false; this.floated = false;
       // (tired of him: till he has stood clear of the holes, or a while)
       if (this.lets && (this.at < this.lets.f || (this.lets.t += dt) > 0.3)) this.lets = null;
-      this.rest += dt; if (this.rest > RISE.rests || !linesOf(this.run).some((q) => Math.abs(p.x - this.midX(q.c)) < RISE.half + 12)) this.hung = 0;
+      this.rest += dt; if (this.rest > RISE.rests || this.downs > RISE.downs || !linesOf(this.run).some((q) => Math.abs(p.x - this.midX(q.c)) < RISE.half + 12)) { this.hung = 0; this.downs = 0; }
     }
     this.answer(dt, host); this.asks(dt, host); this.gift(host); this.lookUp(dt, host); this.cheers += dt;
     this.kindly(host); this.warm(dt, host); if (!this.seats(dt, host)) this.cork(dt, host); this.last(dt, host); this.home(dt, host); this.answers(dt, host);
@@ -258,6 +260,22 @@ export class RisePiece implements StagePiece {
     else host.frame({ x0, x1, y0: Math.min(p.y - 110, this.ys[sec.roof] - (this.end ? 190 : 34)), y1: Math.max(p.y, this.ys[sec.base]) + 44, still: true });
     this.dt = dt; this.was = { x: p.x, y: p.y };
     this.place();
+  }
+  /** the balcony, and the way up over its sill: how many hops fell short, whether he is in one now, how long he has been about it (s), and that the breath has him (riseHeat.ts LEDGE) */
+  private hopped = { short: 0, hops: false, stands: false, t: 0, carried: false };
+  private ledge(dt: number, host: PieceHost) {
+    const r = this.row.rest, p = host.player, q = this.hopped; if (r === undefined) return;
+    const x = p.x - this.row.x, low = this.ys[r], high = this.ys[r + 1];
+    q.t = this.at === r && p.y > high + 4 ? q.t + dt : 0;
+    if (p.grounded) { if (p.y <= high + 4) q.short = 0; else if (q.hops) q.short++; q.hops = q.carried = false; q.stands = p.y - low < 4 && p.y > high + 40 && x < 0; return; }
+    // (it has him, whichever way he leans: over the sill)
+    if (q.carried) { if (x < LEDGE.in) p.x += Math.min(LEDGE.in - x, LEDGE.draws * dt); return; }
+    // (and in the room behind the door: the draft goes out, and takes him along, hop by hop)
+    if (q.t > LEDGE.long && x >= 0) p.x -= LEDGE.draws * dt;
+    if (!q.stands || p.vy >= 0) return; q.stands = false; q.hops = x > -LEDGE.from;
+    // (from beside it only who goes that way; and who has been here so long already is taken from anywhere)
+    const long = q.t > LEDGE.long; if (!long && (q.short < LEDGE.short || x < -LEDGE.from || (x < -LEDGE.out && p.vx <= 0))) return;
+    q.carried = long; host.toss?.(Math.sqrt(2 * PHYS.gravUp * LEDGE.high)); this.puffs.push({ x: p.x, y: p.y + 6, t: 0, seen: true }, { x: p.x, y: p.y + 40, t: 0.35, seen: true }); sound.playWhoosh(); this.say(host, 'breath', r, -1);
   }
   /** he slides into his own hole, beside which he has knocked */
   private slip: { f: number; c: number; x: number } | null = null;
