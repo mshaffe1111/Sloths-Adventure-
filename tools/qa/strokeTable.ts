@@ -11,10 +11,10 @@ import { pathToFileURL } from 'node:url';
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
 const Y = 2000, VX = 1500, floor = { id: 1, x: 0, y: Y, width: 4000, height: 600, type: 'solid' } as Platform, vine = { id: 1, x: VX, topY: Y - 700, bottomY: Y, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb' } as unknown as Vine, liana = { id: 2, x: 2600, topY: Y - 700, bottomY: Y - 300, swaySpeed: 1, swayPhase: 0, vineType: 'swing_liana' } as unknown as Vine, rope: Rope = { id: 3, x0: 2900, x1: 3700, y: Y - 380, g0: Y, g1: Y, required: true };
 const PHONES = [390, 844] as const;
-let s = 1; const rnd = (a: number, b: number) => { s = (s * 16807) % 2147483647; return a + (b - a) * (s / 2147483647); }, sg = () => (rnd(0, 1) < 0.5 ? -1 : 1), deg = Math.PI / 180;
+export let s = 1; export const seed = (n: number) => { s = n; }; export const rnd = (a: number, b: number) => { s = (s * 16807) % 2147483647; return a + (b - a) * (s / 2147483647); }, sg = () => (rnd(0, 1) < 0.5 ? -1 : 1), deg = Math.PI / 180;
 
 /** one finger: lies `rest` ms with a tremble, then goes `d` px at `lean` degrees off straight up in `ms`, bowed, and stays `hold` ms */
-function finger(id: number, x: number, y: number, q: { rest?: number; d: number; lean: number; ms: number; hold: number; from?: number }): TouchEv[] {
+export function finger(id: number, x: number, y: number, q: { rest?: number; d: number; lean: number; ms: number; hold: number; from?: number }): TouchEv[] {
   const out: TouchEv[] = [], rest = q.rest ?? rnd(0, 50), dx = Math.sin(q.lean * deg) * q.d, dy = -Math.cos(q.lean * deg) * q.d, bow = rnd(-6, 6), t0 = q.from ?? 0, end = rest + q.ms + q.hold;
   let last = [x, y];
   for (let t = 0; t <= end; t += rnd(8, 17)) {
@@ -26,7 +26,7 @@ function finger(id: number, x: number, y: number, q: { rest?: number; d: number;
   return out;
 }
 /** as a browser hands a finger over (READ-2, 12-28): nothing of its first 15 px, and then all of them in one jump; one that never goes so far is where it is only as it lifts */
-function held(evs: TouchEv[]): TouchEv[] {
+export function held(evs: TouchEv[]): TouchEv[] {
   const from = new Map<number, TouchEv>(), free = new Set<number>();
   return evs.filter((e) => { if (e.k === 'd') { from.set(e.id, e); return true; } if (e.k !== 'm' || free.has(e.id)) return true; const d = from.get(e.id)!; if (Math.hypot(e.x - d.x, e.y - d.y) < 15) return false; free.add(e.id); return true; });
 }
@@ -46,18 +46,18 @@ function path(id: number, x: number, y: number, legs: Array<[number, number, num
   for (const [ms, dx, dy] of legs) { const t0 = t; for (t += rnd(8, 17); t < t0 + ms; t += rnd(8, 17)) { const u = (t - t0) / ms, e = u * u * (3 - 2 * u); out.push({ t, k: 'm', id, x: px + dx * e + rnd(-1, 1), y: py + dy * e + rnd(-1, 1) }); } t = t0 + ms; px += dx; py += dy; }
   out.push({ t: t + 4, k: 'u', id, x: px, y: py }); return out;
 }
-const drifts = (w: number) => { const o = runs(w).slice(0, 5); let x = w * 0.2 + 44, y = 600; for (let t = 90; t < 2500; t += 16) { x += rnd(-1.6, 1.6); y += rnd(-1.7, 1.6); o.push({ t, k: 'm', id: 1, x, y }); } o.push({ t: 2501, k: 'u', id: 1, x, y }); return o; };
+export const drifts = (w: number) => { const o = runs(w).slice(0, 5); let x = w * 0.2 + 44, y = 600; for (let t = 90; t < 2500; t += 16) { x += rnd(-1.6, 1.6); y += rnd(-1.7, 1.6); o.push({ t, k: 'm', id: 1, x, y }); } o.push({ t: 2501, k: 'u', id: 1, x, y }); return o; };
 /** he sets out: the thumb lands, goes down a little and round to the side */
 const hooks = (w: number) => { const d = sg(); return path(1, w * 0.35, 600, [[rnd(50, 120), d * rnd(8, 22), rnd(6, 20)], [rnd(80, 200), d * rnd(35, 70), rnd(-6, 14)], [rnd(300, 900), rnd(-6, 6), rnd(-4, 12)]]); };
 /** to and fro, rolling down the glass as it turns */
-const rolls = (w: number) => { let d = sg(); const legs: Array<[number, number, number]> = [[rnd(80, 160), d * rnd(35, 60), rnd(0, 14)]]; for (let k = 0; k < 4; k++) { legs.push([rnd(150, 500), rnd(-5, 5), rnd(-3, 8)]); d = -d as 1 | -1; legs.push([rnd(100, 260), d * rnd(55, 110), rnd(-18, 30)]); } return path(1, w * 0.35, 560, legs); };
+export const rolls = (w: number) => { let d = sg(); const legs: Array<[number, number, number]> = [[rnd(80, 160), d * rnd(35, 60), rnd(0, 14)]]; for (let k = 0; k < 4; k++) { legs.push([rnd(150, 500), rnd(-5, 5), rnd(-3, 8)]); d = -d as 1 | -1; legs.push([rnd(100, 260), d * rnd(55, 110), rnd(-18, 30)]); } return path(1, w * 0.35, 560, legs); };
 /** flicks up, one after the other, and home again each time, or a little below */
-const homes = (w: number) => { const legs: Array<[number, number, number]> = []; for (let k = 0; k < 4; k++) { const up = rnd(40, 85), side = rnd(-14, 14); legs.push([rnd(70, 150), side, -up], [rnd(20, 250), 0, 0], [rnd(90, 300), -side, up + rnd(-10, 10)], [rnd(100, 500), 0, 0]); } return path(1, w * 0.35, 640, legs); };
+export const homes = (w: number) => { const legs: Array<[number, number, number]> = []; for (let k = 0; k < 4; k++) { const up = rnd(40, 85), side = rnd(-14, 14); legs.push([rnd(70, 150), side, -up], [rnd(20, 250), 0, 0], [rnd(90, 300), -side, up + rnd(-10, 10)], [rnd(100, 500), 0, 0]); } return path(1, w * 0.35, 640, legs); };
 type At = 'floor' | 'foot' | 'beside' | 'vine' | 'liana' | 'rope';
 interface Row { name: string; at: At; meant: boolean; evs(w: number): TouchEv[]; did(q: Seen): boolean; /** when his stroke itself begins (ms) */ off?: number }
 interface Seen { x: number; ran: number; left: boolean; climbed: boolean; jumped: boolean; ducked: boolean; up: number }
 const X = (w: number) => w * rnd(0.2, 0.42), R = (w: number) => w * rnd(0.6, 0.85), H = 600, quick = () => rnd(80, 160), sloppy = () => rnd(120, 350), slow = () => rnd(350, 600), REST = 600;
-const runs = (w: number): TouchEv[] => [{ t: 0, k: 'd', id: 1, x: w * 0.2, y: H }, ...[12, 24, 36, 44].map((d, i) => ({ t: 16 * (i + 1), k: 'm' as const, id: 1, x: w * 0.2 + d, y: H })), { t: 1600, k: 'u', id: 1, x: w * 0.2 + 44, y: H }];
+export const runs = (w: number): TouchEv[] => [{ t: 0, k: 'd', id: 1, x: w * 0.2, y: H }, ...[12, 24, 36, 44].map((d, i) => ({ t: 16 * (i + 1), k: 'm' as const, id: 1, x: w * 0.2 + d, y: H })), { t: 1600, k: 'u', id: 1, x: w * 0.2 + 44, y: H }];
 const ROWS: Row[] = [
   { name: 'he runs: a swipe', at: 'floor', meant: true, evs: (w) => finger(1, X(w), H, { d: rnd(40, 80), lean: 90 * sg() + rnd(-15, 15), ms: quick(), hold: 60 }), did: (q) => q.ran > 6 },
   { name: 'he jumps: a sloppy flick up', at: 'floor', meant: true, evs: (w) => finger(1, X(w), H, { d: rnd(40, 90), lean: rnd(-35, 35), ms: sloppy(), hold: rnd(0, 80) }), did: (q) => q.jumped },
