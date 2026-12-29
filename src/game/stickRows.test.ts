@@ -6,6 +6,7 @@ import { sound } from './audio.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { LEVEL_93, level93Layout, S93 as T } from './direct/level93.ts';
 import { GameEngine } from './engine.ts';
+import { HELD } from './emberBranch.ts';
 import { FIRE, type Fire } from './fireLine.ts';
 import type { StickInsectPiece } from './pieces/stickInsectPiece.ts';
 import { GlassHand } from '../../tools/difficulty/glassHand.ts';
@@ -71,7 +72,7 @@ test('THE PICTURE STANDS WHILE A ROW IS UNDER WAY, sideways: he turns in it, and
     return { y: y1 - y0, x: x1 - x0, whole };
   };
   for (const size of [[844, 390], [667, 375]] as const) for (const set of SETS) for (const [part, k] of EVERY) for (const begins of ['on top', 'under', 'turning'] as const) { const q = moves(set, part, k, size, begins), name = `${size[0]}, ${set}, ride ${part + 2}, step ${k}, ${begins}: ${q.y.toFixed(0)} up and down, ${q.x.toFixed(0)} across`; assert.ok(q.y >= 0 && q.y < 8 && q.x < 8, name); assert.ok(q.whole, `${name}: all in it`); }
-  const R = STICK.row as { stands: boolean }; R.stands = false; try { assert.ok(moves('normal', 1, EVERY.at(-1)![1], [844, 390], 'on top').y > 150, 'planted'); } finally { R.stands = true; }
+  HELD.off = true; try { assert.ok(moves('normal', 1, EVERY.at(-1)![1], [844, 390], 'on top').y > 150, 'planted'); } finally { HELD.off = false; }
 });
 test('FINGER TO SAFE INSIDE A ROW: for the second, third and fourth as for the first, a finger that lands anywhere from 0.95 s before it is at him to the very moment has turned him out of its way, and out of the way of the others; no finger, and that one has him, alone; planted: no tap is kept till the one before is by', () => {
   const holes = (set: Setting, leads: readonly number[]): string[] => { const out: string[] = []; for (const [part, k] of EVERY) for (let j = 0; j < at(set, part, k).many; j++) for (const lead of leads) { const h = touched(set, part, k, j, lead); if (h.length) out.push(`${set}, ride ${part + 2}, step ${k}, ember ${j + 1}, ${lead} s before: ${h.map((q) => q + 1)}`); } return out; };

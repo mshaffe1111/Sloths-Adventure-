@@ -1,48 +1,28 @@
-/** A GREAT STILL PICTURE KEPT IN SQUARES (heldPicture.ts): every px of the view is laid once each frame, by a square or drawn as ever; few squares are made a frame; at rest nothing is painted. */
+/** THE PICTURE STANDS WHILE HE TURNS (READ-2 and the lead, 12-29: it went after him each time he turned over or under, a quarter of the phone, and the next ember was not where the eye had left it): all of 9-3, as a child plays it, by the real recogniser and the real camera */
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { drawHeld, dropHeld, HELD, type See } from './heldPicture.ts';
-import { setLean } from './lean.ts';
+import { chairToy } from './direct/chairsToy.ts';
+import { LEVEL_93, level93Layout, S93 as T } from './direct/level93.ts';
+import { HELD } from './emberBranch.ts';
+import { GameEngine } from './engine.ts';
+import { handFor, won } from '../../tools/difficulty/fireHands.ts';
+import { GlassHand } from '../../tools/difficulty/glassHand.ts';
 
-const W = 390, H = 844;
-type Cv = { width: number; height: number; getContext: () => unknown; addEventListener: () => void };
-/** a canvas that counts, px by px, how often it was laid over */
-function screen() {
-  let m = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }, clip: [number, number, number, number] = [0, 0, W, H], path: [number, number, number, number] = [0, 0, W, H];
-  const px = new Uint8Array(W * H), kept: Array<[typeof m, typeof clip]> = [];
-  const lay = (x0: number, y0: number, x1: number, y1: number) => { for (const v of [x0, y0, x1, y1]) assert.ok(Math.abs(v - Math.round(v)) < 1e-6, `an edge between two px: ${v}`); for (let y = Math.max(clip[1], Math.round(y0)); y < Math.min(clip[3], Math.round(y1)); y++) for (let x = Math.max(clip[0], Math.round(x0)); x < Math.min(clip[2], Math.round(x1)); x++) px[y * W + x]++; };
-  const g = {
-    imageSmoothingQuality: 'low', getTransform: () => m, setTransform: (a: number, b: number, c: number, d: number, e: number, f: number) => { m = { a, b, c, d, e, f }; }, save: () => { kept.push([m, clip]); }, restore: () => { [m, clip] = kept.pop()!; },
-    beginPath() {}, rect: (x: number, y: number, w: number, h: number) => { path = [x * m.a + m.e, y * m.d + m.f, (x + w) * m.a + m.e, (y + h) * m.d + m.f]; }, clip: () => { const q = path.map(Math.round); clip = [Math.max(0, q[0]), Math.max(0, q[1]), Math.min(W, q[2]), Math.min(H, q[3])]; },
-    drawImage: (c: Cv, x: number, y: number, w = c.width, h = c.height) => lay(x * m.a + m.e, y * m.d + m.f, (x + w) * m.a + m.e, (y + h) * m.d + m.f), /** the painter's part of it: it must reach past the cut on every side that is not the view's own, or a rounding shows what is behind */
-    whole: (p: See, v: See) => { if (p !== v) assert.ok(p.x0 * m.a + m.e < clip[0] - 1 && p.x1 * m.a + m.e > clip[2] + 1 && p.y0 * m.d + m.f < clip[1] - 1 && p.y1 * m.d + m.f > clip[3] + 1, 'painted past its cut'); lay(...clip); },
-  };
-  return { g, px };
+/** each turn, over or under: where, and how far the branch he turns round has moved on the glass (CSS px, up or down) in the 0.7 s from its first frame; and was he ever cut off */
+export function turns(w: number, h: number, set: 'normal' | 'easy'): { done: boolean; all: Array<{ x: number; px: number; to: string }>; cut: string[] } {
+  const r = chairToy(LEVEL_93, level93Layout, set), e = r.e as unknown as { updateCamera(): void; applyZoom(): void; camera: { x: number; y: number; viewportHeight: number }; pieces: Array<{ kind: string; roots?: Array<{ x0: number; x1: number; y: number; thick: number }> }> }; r.safe = false; e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e); Object.assign(e, { viewCssW: w, viewCssH: h, introT: 99 }); e.applyZoom();
+  const G = new GlassHand(r.useRealInput(undefined, true), 'quick', w, h), hand = handFor('child'), all: Array<{ x: number; px: number; to: string }> = [], cut: string[] = []; let n = 0, was = false, open: { x: number; y: number; from: number; px: number; to: string; left: number } | null = null; const c = e.camera, on = (y: number) => ((y - c.y) / c.viewportHeight) * h;
+  while (!won(r.e as never) && n++ < 30 * 220) {
+    G.step(hand(r.e as never), (n * 1000) / 30, !!r.p.hanging); r.frame({}); if (r.p.hp < 3) r.p.hp = 5; const p = r.p, turning = p.clawTurn !== undefined;
+    if (turning && !was) { const y = e.pieces.flatMap((q) => q.roots ?? []).filter((q) => p.x > q.x0 - 40 && p.x < q.x1 + 40).map((q) => q.y).sort((a, b) => Math.abs(a - p.y + 40) - Math.abs(b - p.y + 40))[0]; if (open) all.push(open); open = { x: Math.round(p.x), y, from: on(y), px: 0, to: p.hanging ? 'under' : 'over', left: 21 }; } was = turning;
+    if (open) { open.px = Math.max(open.px, Math.abs(on(open.y) - open.from)); if (--open.left <= 0) { all.push(open); open = null; } }
+    if ((p.hanging || p.grounded) && n > 60) { const top = on(p.y - 84), foot = on(p.y); if (top < 0 || foot > h) cut.push(`${Math.round(p.x)}: ${Math.round(top)} to ${Math.round(foot)}`); }
+  }
+  return { done: won(r.e as never), all, cut };
 }
-
-test('at rest it is laid from its squares alone; till they are there, and while the view opens, every px is laid once all the same, and no frame makes more than its few', () => {
-  const was = document.createElement; let made = 0;
-  (document as { createElement: unknown }).createElement = (): Cv => { made++; return { width: 0, height: 0, addEventListener() {}, getContext: () => ({ setTransform() {}, imageSmoothingQuality: 'low' }) }; };
-  setLean(true); dropHeld();
-  try {
-    const of = {}, frame = (k: number, x: number, y: number) => {
-      const { g, px } = screen(), see: See = { x0: x, x1: x + W / k, y0: y, y1: y + H / k }, before = made; let painted = 0;
-      g.setTransform(k, 0, 0, k, -Math.round(x * k), -Math.round(y * k));
-      assert.ok(drawHeld(g as unknown as CanvasRenderingContext2D, of, see, (to, part) => { if (to === (g as unknown)) { painted++; g.whole(part, see); } return true; }));
-      assert.ok(px.every((n) => n === 1), `every px once at size ${k}: ${px.filter((n) => n !== 1).length} are not`);
-      assert.ok(made - before <= HELD.aFrame, `${made - before} squares in one frame`);
-      return painted;
-    };
-    for (let i = 0; i < 40; i++) frame(1.1, 5000, 7000);
-    assert.equal(frame(1.1, 5000, 7000), 0, 'at rest nothing is painted');
-    for (let i = 0; i < 60; i++) frame(1.1, 5000 + i * 7.3, 7000 + i * 11.1);
-    for (let i = 0; i <= 50; i++) frame(1.1 - i * 0.012, 5400, 7600);
-    for (let i = 0; i < 60; i++) frame(0.5, 5400, 7600);
-    assert.equal(frame(0.5, 5400, 7600), 0, 'and at rest again at the new size');
-    // (a sheet on its way: nothing is kept, and the answer is the painter's)
-    dropHeld(); const { g } = screen(); for (let i = 0; i < 8; i++) assert.equal(drawHeld(g as unknown as CanvasRenderingContext2D, {}, { x0: 0, x1: W, y0: 0, y1: H }, () => false), false);
-    // (a stage not drawn lean: painted, and no square made)
-    setLean(false); const n = made; let live = 0; for (let i = 0; i < 9; i++) drawHeld(g as unknown as CanvasRenderingContext2D, of, { x0: 0, x1: W, y0: 0, y1: H }, () => { live++; return true; }); assert.deepEqual([live, made], [9, n]);
-  } finally { setLean(false); dropHeld(); (document as { createElement: unknown }).createElement = was; }
+if (process.env.SAY) for (const off of [true, false]) for (const [w, h] of [[844, 390], [667, 375], [390, 844], [360, 640]] as const) { HELD.off = off; const q = turns(w, h, 'normal'); HELD.off = false; const s = [...q.all].sort((a, b) => b.px - a.px); console.log(off ? 'before' : 'after', w, q.done, q.all.length, 'turns, middle', s[s.length >> 1].px.toFixed(0), 'worst', s.slice(0, 7).map((k) => `${k.px.toFixed(0)}@${k.x}${k.to}`).join(' '), 'cut', q.cut.slice(0, 4).join('; ')); }
+test('AT EVERY TURN OF THE WHOLE LEVEL, both settings, on four phones, upright and sideways: the branch he turns round moves by 12 px of the glass at the most (but once, upright, where the picture opens for the two roads), and he is never cut off; planted: without the held height it goes up and down by a fifth of the phone', () => {
+  for (const [w, h] of [[844, 390], [667, 375], [390, 844], [360, 640]] as const) for (const set of ['normal', 'easy'] as const) { const q = turns(w, h, set), looks = T.looks[0], name = `${w} by ${h}, ${set}`; assert.ok(q.done && q.all.length > 50, `${name}: ${q.all.length} turns`); assert.deepEqual(q.all.filter((k) => k.px > 12 && !(h > w && k.x > looks - 90 && k.x < looks + 90)).map((k) => `${k.x} ${k.to}: ${Math.round(k.px)}`), [], name); assert.deepEqual(q.cut, [], name); }
+  HELD.off = true; try { assert.ok(turns(844, 390, 'normal').all.filter((k) => k.px > 78).length > 20, 'planted'); } finally { HELD.off = false; }
 });

@@ -264,6 +264,8 @@ export interface FocusBox {
   foot?: number;
   /** (frame, with a foot) upright the view stands still on the box while he moves up and down in it (a hall whose floors ride); 'both': sideways too */
   still?: true | 'both';
+  /** (ENG-W9FIRE) `frame` only: THE VIEW'S HEIGHT IS HELD: this line of the world (y) stands so far down it (`at`, 0..1), whatever he does over or under it; it follows only the line itself (9-3's branches: he turns over and under them, and the next ember is where the eye left it) */
+  line?: { y: number; at: number };
   /** (ENG-W6BASKET) `frame` only: the view may open this wide for it (times the usual), where the plain cap (bossCamera.ts GIANT_FRAME.max) would cut off the place he has to reach */
   wide?: number;
   /** (ENG-W6HERD) `frame` only: how fast the view opens and closes for it (1/s; unset: bossCamera.ts GIANT_FRAME's) */
