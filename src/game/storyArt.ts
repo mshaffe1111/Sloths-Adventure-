@@ -11,7 +11,7 @@ import { drawHeroSloth, drawGirlfriendDaisy } from './vectorArt.ts';
 import { MEECA, warmStoryMeeca } from './jennifurSprite.ts';
 import { releaseHd } from './storyHd.ts';
 import { actorDx, footing, followScroll, GROUNDED, groundOf, shadowFor, showActor, type StoryCharacter } from './storyActors.ts';
-import { freedThornbark, thornbarkSprite } from './thornbarkSprite.ts';
+import { freedThornbark, thornbarkSprite, warmFreedThornbark } from './thornbarkSprite.ts';
 import { drawMilo } from './miloVariants.ts';
 import type { StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
 import { drawGiant, giantK } from './storyGiant.ts';
@@ -671,6 +671,7 @@ export function warmStoryCast() {
   warmStoryMeeca();
   warmStoryDot();
   warmCels();
+  warmFreedThornbark();
 }
 
 /** a plate fills the picture (cover), the painting's own floor under the actors; until it has loaded the picture is a dark ground, never another world's scenery */
@@ -975,9 +976,9 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
       // the corrupted guardian; once freed he is the gentle Jungle Guardian again
       if (face === -1) ctx.scale(-1, 1);
       ctx.save();
-      // (without the banners he would be low beside Pokey: a great old sloth)
+      // (a great old sloth: he sits, and is taller than Pokey all the same)
       const big = a.beaten ? 0.82 : 0.62; ctx.scale(s * big, s * big);
-      // the painted sloth warlord: roaring while the thorns have him; and once he is free no club, no teeth and no red eyes (the lead, 12-26 and 12-29: `rest` snarls)
+      // the painted sloth warlord: roaring while the thorns have him; and once he is free the old sloth he is, sitting, his eyes shut (the lead, 12-26 and 12-29: `rest` snarls)
       const shown = a.beaten ? freedThornbark(ctx) : thornbarkSprite.still(ctx, a.angry ? 'roar' : 'march1');
       ctx.restore();
       if (!shown) {
