@@ -3,6 +3,7 @@
  * along one pale road: the sticks he planted, the roof with his round holes, the wood that walks, the doorstep with its lamps, the black steps, the sleepers with the ears.
  * Gray shapes on gray, so far off that nobody takes them for a floor. Drawn about (0, 0), the last tree's foot; y runs down the mountain.
  */
+import { bentPainted, paintDay } from './bentPaint.ts'; // (ART-W6)
 const FAR = '#c3c3cb', DARK = '#acacb6', PALE = '#ececf0';
 type C = CanvasRenderingContext2D;
 const oval = (c: C, x: number, y: number, a: number, b: number, r = 0) => { c.beginPath(); c.ellipse(x, y, a, b, r, 0, 7); c.fill(); };
@@ -34,6 +35,7 @@ const ALONG: readonly Place[] = [[-330, 250, 1.15, sleepers], [-640, 130, 1.1, s
 export const dayBox = (tall: boolean) => (tall ? { x0: -370, x1: 370, y0: -270, y1: 1240 } : { x0: -1900, x1: 190, y0: -290, y1: 370 });
 export function drawDay(c: C, t: number, a: number, tall: boolean): void {
   const at = tall ? DOWN : ALONG;
+  if (bentPainted()) { c.save(); paintDay(c, t, a, at.map(([x, y, s], i) => (tall ? [x * 0.86, y + 20 + i * 14, s * 1.02] as [number, number, number] : [x - 40, y + (i % 2 ? 0 : 20), s * 1.12] as [number, number, number]))); c.restore(); return; }
   c.save(); c.globalAlpha = a;
   c.strokeStyle = PALE; c.lineWidth = 22; c.lineCap = 'round'; c.beginPath(); c.moveTo(at[0][0], at[0][1] + 24);
   at.forEach(([x, y], i) => { if (!i) return; const [px, py] = at[i - 1]; if (tall) c.bezierCurveTo(px, py + 110, x, y - 80, x, y + 24); else c.bezierCurveTo(px - 150, py + 40, x + 150, y + 40, x, y + 24); }); c.stroke();

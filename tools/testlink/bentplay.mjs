@@ -23,7 +23,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-bent'), out = process.argv[2], opt = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), `dist-toy-${process.argv.includes('--page') ? process.argv[process.argv.indexOf('--page') + 1] : 'bent'}`), out = process.argv[2], opt = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const hand = opt('--hand', 'left'), toy = opt('--toy', ''), thumb = opt('--thumb', 'late'), easy = process.argv.includes('--easy'), one = process.argv.includes('--one'), lag = Number(opt('--lag', '0'));
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webm': 'audio/webm' };

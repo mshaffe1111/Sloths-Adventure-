@@ -9,6 +9,8 @@ import { PHYS } from '../physics.ts';
 import { sound } from '../audio.ts';
 import { vibrate } from '../haptics.ts';
 import { drawSleeper } from '../bentSleepers.ts';
+import { bentPainted, paintBit, paintMountain, paintShed, paintSpurs, paintSteps, paintTree, paintDuskAir, paintEyes, paintLedge, paintLight, paintLit, paintMist, paintPuff, paintSmoke, paintSmokeTree, paintSooty, paintSpark } from '../bentPaint.ts'; // (ART-W6: in paint)
+import { wearW9 } from '../w9Paint.ts';
 import { drawHeroSits, loadHeroSits } from '../heroSits.ts';
 import { drawSmokeTable, drawSmokeWalker, TEA, SEAT } from '../smokeTable.ts';
 import { WORLD_VIEW_H } from '../cameraFollow.ts';
@@ -33,7 +35,7 @@ const UPRIGHT: Bend = { k: 0, side: 1 };
 export interface Shot extends Bend { tree: number; /** where he came down, off the tree's foot */ x: number; y: number; fell: boolean; /** a tree's leaves took him: the fine shot */ caught?: true; t: number }
 export class BentTreePiece implements StagePiece {
   readonly kind = 'bentTree';
-  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  readonly layers: readonly PieceLayer[] = ['far', 'world', 'front'];
   readonly thumb = new PullThumb();
   /** every throw so far: how far bent, and where he came down */
   readonly shots: Shot[] = [];
@@ -462,10 +464,11 @@ export class BentTreePiece implements StagePiece {
     if (this.state !== 'cough') return false;
     const p = host.player, t = this.t, blink = (t * 1.7) % 1 < 0.12 ? 0.12 : 1, eyes = (big: number) => { ctx.fillStyle = '#ffffff'; for (const d of [-1, 1]) { ctx.beginPath(); ctx.ellipse(d * 9, 0, 6 * big, 7 * big * blink, 0, 0, 7); ctx.fill(); } ctx.fillStyle = '#26262b'; for (const d of [-1, 1]) { ctx.beginPath(); ctx.arc(d * 9 - 1, 0, 2.6 * blink, 0, 7); ctx.fill(); } };
     ctx.save(); ctx.translate(p.x, p.y - 44);
-    if (this.out < 0) { if (this.lump() < 0.05) eyes(1.15); ctx.restore(); return true; }
+    if (this.out < 0) { if (this.lump() < 0.05) { if (bentPainted()) paintEyes(ctx, blink < 1, 1.1); else eyes(1.15); } ctx.restore(); return true; }
     // (he comes by quite near to whoever is looking)
     const near = 1 + 1.1 * Math.sin(Math.PI * Math.min(1, this.out / COUGH.flies)); ctx.scale(near, near);
     ctx.rotate(-this.out * 6.2 * Math.max(0.25, 1 - this.out / 4));
+    if (bentPainted()) { paintSooty(ctx, blink < 1); ctx.restore(); return true; }
     ctx.fillStyle = ctx.strokeStyle = '#2c2c31'; ctx.lineCap = 'round'; ctx.lineWidth = 11;
     const w = Math.sin(this.out * 21) * 12;
     for (const [x, y, a, b] of [[-14, 0, -44, -18 + w], [14, 0, 44, -18 - w], [-9, 26, -20, 50 - w], [9, 26, 20, 50 + w]] as const) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(a, b); ctx.stroke(); }
@@ -565,6 +568,7 @@ export class BentTreePiece implements StagePiece {
   private tree(ctx: CanvasRenderingContext2D, r: BentTreeRow, b: Bend, wind = 0, t = 0) {
     const q = tipAt(b), x = r.x, y = r.floor;
     if (b.k > 1) { q.x += Math.sin(t * 70) * 2.5 * (b.k - 1) * 3; q.y += Math.cos(t * 61) * 2 * (b.k - 1) * 3; }
+    if (bentPainted()) { paintTree(ctx, r, q, b, wind, t); return; }
     ctx.lineCap = 'round';
     for (const [w, c] of [[20, '#55555e'], [13, '#7d7d88']] as const) { ctx.strokeStyle = c; ctx.lineWidth = r.old ? w + 20 : w; ctx.beginPath(); ctx.moveTo(x, y); if (r.lean) { const l = Math.sign(r.lean); ctx.bezierCurveTo(x - l * 46, y - BENT.tall * 0.3, x + l * 44, y - BENT.tall * 0.42, x + q.x * 0.5 + l * 6, y - BENT.tall * 0.62 + (q.y + BENT.tall) * 0.3); ctx.quadraticCurveTo(x + q.x * 0.75, y + q.y - 26 + 18 * Math.min(1, b.k), x + q.x, y + q.y); } else ctx.quadraticCurveTo(x, y - BENT.tall * 0.7, x + q.x, y + q.y); ctx.stroke(); }
     // (a crooked one: a knee in its trunk, there whether he pulls or not)
@@ -583,6 +587,7 @@ export class BentTreePiece implements StagePiece {
     }
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
+    if (layer === 'far') { if (bentPainted()) paintSpurs(ctx, host.view, host.platforms); return; }
     ctx.save();
     // (the look over the day: his own ledges below him are out of the way while it lasts)
     const day = this.far_ > 0.02 ? (this.over ?? this.rows.find((q) => q.day)!) : null, clear = day ? this.far_ : 0;
@@ -590,6 +595,10 @@ export class BentTreePiece implements StagePiece {
     if (layer === 'world') for (const { mouth: m } of this.rows) if (m) {
       // (the mountain's own face, and the mouth: it opens as it blows, and purses as it draws)
       const b = this.breath(host, this.rows.find((q) => q.mouth === m)!), c = m.cough, cg = !!c && this.state === 'cough' && this.at!.mouth === m;
+      if (bentPainted()) {
+        const o = cg ? (this.out >= 0 ? Math.max(0.35, 1.5 - this.out) : 0.35 + 0.65 * Math.max(0, -b)) : 0.35, k = this.lump(), shut = cg && this.out < 0;
+        paintMountain(ctx, m, host.view, { rx: (shut ? 50 : 58) + 9 * b, ry: (shut && this.t > COUGH.dark ? 22 : 80) + 12 * b, ...(c ? { small: { ...c, open: o } } : {}), ...(c && shut && k > 0.05 ? { lump: { x: m.x + 14 + (c.x - m.x - 14) * k, y: m.y + (c.y - m.y) * k, q: 1 + 0.1 * Math.sin(this.t * 40) } } : {}) }); continue;
+      }
       ctx.fillStyle = '#8a8a94'; ctx.beginPath(); ctx.moveTo(m.x + 3400, m.y - 4700); ctx.quadraticCurveTo(m.x + 60, m.y - 1700, m.x + 24, m.y - 900); ctx.quadraticCurveTo(m.x - 6, m.y - 560, m.x - 34, m.y - 330); ctx.quadraticCurveTo(m.x - 92, m.y - 60, m.x - 52, m.y + 150); ctx.quadraticCurveTo(m.x - 34, m.y + 270, m.x + 30, m.y + 380); ctx.quadraticCurveTo(m.x + 130, m.y + 900, m.x + 330, m.y + 2600); ctx.lineTo(m.x + 2400, m.y + 2600); ctx.lineTo(m.x + 3600, m.y + 2600); ctx.lineTo(m.x + 3600, m.y - 4700); ctx.fill();
       ctx.fillStyle = '#26262b'; ctx.beginPath(); ctx.ellipse(m.x + 14, m.y, (cg && this.out < 0 ? 50 : 58) + 9 * b, (cg && this.out < 0 && this.t > COUGH.dark ? 22 : 80) + 12 * b, 0, 0, 7); ctx.fill();
       if (c) {
@@ -604,10 +613,11 @@ export class BentTreePiece implements StagePiece {
       if (this.state === 'cough' && this.out >= 0) {
         // (the soot that comes with him: a cloud that rolls out and thins)
         const c = this.at!.mouth!.cough!, u = this.out; ctx.fillStyle = '#4a4a52';
-        for (let i = 0; i < 14; i++) { const h = (Math.sin(i * 91.7 + 2) * 9301.7) % 1, g = (Math.sin(i * 47.3 + 5) * 7177.3) % 1, v = 0.35 + 0.65 * Math.abs(h), go = 1 - Math.exp(-u * (1.5 + Math.abs(g))); ctx.globalAlpha = Math.max(0, 0.7 - u * (0.45 + 0.3 * Math.abs(g))); ctx.beginPath(); ctx.arc(c.x - 40 - 430 * v * go, c.y + 190 * g * go - 46 * u, 16 + (34 + 30 * Math.abs(h)) * go, 0, 7); ctx.fill(); }
+        for (let i = 0; i < 14; i++) { const h = (Math.sin(i * 91.7 + 2) * 9301.7) % 1, g = (Math.sin(i * 47.3 + 5) * 7177.3) % 1, v = 0.35 + 0.65 * Math.abs(h), go = 1 - Math.exp(-u * (1.5 + Math.abs(g))); ctx.globalAlpha = Math.max(0, 0.7 - u * (0.45 + 0.3 * Math.abs(g))); const x = c.x - 40 - 430 * v * go, y = c.y + 190 * g * go - 46 * u, r = 16 + (34 + 30 * Math.abs(h)) * go; if (bentPainted()) { ctx.globalAlpha *= 1.3; paintPuff(ctx, true, i, x, y, r * 1.2); continue; } ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
         ctx.globalAlpha = 1;
       }
     }
+    if (layer === 'world' && bentPainted() && clear < 0.98) { ctx.globalAlpha = 1 - clear; paintSteps(ctx, host.view, host.platforms); ctx.globalAlpha = 1; }
     // (nothing is drawn that the view does not touch: a level has thirty of them)
     const V = host.view, seen = (x0: number, x1: number, y0: number, y1: number) => x1 > V.x && x0 < V.x + V.w && y1 > V.y && y0 < V.y + V.h;
     if (layer === 'world') for (const r of this.rows) {
@@ -620,12 +630,12 @@ export class BentTreePiece implements StagePiece {
       // (round its foot, the head on its paws at the right; it lifts it as the tree is jerked)
       if (r.bed) { const m = Math.min(1, (this.moved.get(r) ?? 0) / 0.8), u = this.at === r ? Math.min(1, Math.max(this.woke, this.stir / SOFT.wakes)) : 0; drawSleeper(ctx, r.x - 62 - 34 * m, r.x + 34 - 34 * m, r.floor, 44, host.t + u * Math.sin(host.t * 20) * 0.4, -3.4 * u); }
       const l = this.leaf.get(r);
-      if (l) { const u = Math.min(1, l.t / 0.5), y0 = r.floor - BENT.tall * 0.5; ctx.save(); ctx.translate(l.x + Math.sin(u * 9) * 8 * (1 - u), y0 + (r.floor - 5 - y0) * u); ctx.fillStyle = '#26262b'; ctx.beginPath(); ctx.ellipse(0, 0, 17, 6, 0.1, 0, 7); ctx.fill(); ctx.restore(); }
+      if (l) { const u = Math.min(1, l.t / 0.5), y0 = r.floor - BENT.tall * 0.5; ctx.save(); ctx.translate(l.x + Math.sin(u * 9) * 8 * (1 - u), y0 + (r.floor - 5 - y0) * u); if (bentPainted()) paintShed(ctx); else { ctx.fillStyle = '#26262b'; ctx.beginPath(); ctx.ellipse(0, 0, 17, 6, 0.1, 0, 7); ctx.fill(); } ctx.restore(); }
       ctx.globalAlpha = 1;
     } else {
-      if (this.puff && this.puff.t < 0.6) { const u = this.puff.t / 0.6; ctx.globalAlpha = 1 - u; ctx.fillStyle = '#f4f4f6'; for (const d of [-1, -0.4, 0.4, 1]) { ctx.beginPath(); ctx.arc(this.puff.x + d * (14 + 46 * u), this.puff.y - 8 - 18 * u * (1 - Math.abs(d) * 0.5), 12 * (1 - u * 0.5), 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
-      if (this.burst && this.burst.t < 0.9) { const t = this.burst.t; ctx.fillStyle = '#6a6a74'; ctx.globalAlpha = Math.min(1, (0.9 - t) * 3); for (let i = 0; i < 9; i++) { const a = -0.3 - i * 0.32, v = 150 + (i % 3) * 60; ctx.save(); ctx.translate(this.burst.x + Math.cos(a) * v * t, this.burst.y + Math.sin(a) * v * t + 330 * t * t); ctx.rotate(i + t * 9); ctx.beginPath(); ctx.ellipse(0, 0, 10, 4, 0, 0, 7); ctx.fill(); ctx.restore(); } ctx.globalAlpha = 1; }
-      if (this.soot > 0 && this.state !== 'cough') { const u = 1 - this.soot, p = host.player; ctx.fillStyle = '#2c2c31'; for (let i = 0; i < 16; i++) { const a = i * 2.4, d = 12 + (i % 4) * 8 + u * (30 + (i % 5) * 16); ctx.globalAlpha = 1 - u; ctx.beginPath(); ctx.arc(p.x + Math.cos(a) * d, p.y - 44 + Math.sin(a) * d * 1.2 + 70 * u * u, 15 * (1 - u * 0.7), 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
+      if (this.puff && this.puff.t < 0.6) { const u = this.puff.t / 0.6; ctx.globalAlpha = 1 - u; ctx.fillStyle = '#f4f4f6'; for (const d of [-1, -0.4, 0.4, 1]) { const x = this.puff.x + d * (14 + 46 * u), y = this.puff.y - 8 - 18 * u * (1 - Math.abs(d) * 0.5); if (bentPainted()) { paintPuff(ctx, false, Math.round(d * 5 + 5), x, y, 10 + 8 * u); continue; } ctx.beginPath(); ctx.arc(x, y, 12 * (1 - u * 0.5), 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
+      if (this.burst && this.burst.t < 0.9) { const t = this.burst.t; ctx.fillStyle = '#6a6a74'; ctx.globalAlpha = Math.min(1, (0.9 - t) * 3); for (let i = 0; i < 9; i++) { const a = -0.3 - i * 0.32, v = 150 + (i % 3) * 60; ctx.save(); ctx.translate(this.burst.x + Math.cos(a) * v * t, this.burst.y + Math.sin(a) * v * t + 330 * t * t); ctx.rotate(i + t * 9); if (bentPainted()) paintBit(ctx, i); else { ctx.beginPath(); ctx.ellipse(0, 0, 10, 4, 0, 0, 7); ctx.fill(); } ctx.restore(); } ctx.globalAlpha = 1; }
+      if (this.soot > 0 && this.state !== 'cough') { const u = 1 - this.soot, p = host.player; ctx.fillStyle = '#2c2c31'; for (let i = 0; i < 16; i++) { const a = i * 2.4, d = 12 + (i % 4) * 8 + u * (30 + (i % 5) * 16); ctx.globalAlpha = 1 - u; const x = p.x + Math.cos(a) * d, y = p.y - 44 + Math.sin(a) * d * 1.2 + 70 * u * u; if (bentPainted()) { paintPuff(ctx, true, i, x, y, 17 * (1 - u * 0.4)); continue; } ctx.beginPath(); ctx.arc(x, y, 15 * (1 - u * 0.7), 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
       const w = this.walker, table = this.rows.find((z) => z.still);
       if (table && (this.tea >= 0 || w)) drawSmokeTable(ctx, table.x + table.still!.table, table.floor, this.tea >= 0 ? (w ? this.tea + TEA.comes : this.tea) : TEA.comes, this.blownT, !!w && w.x < w.to, this.seat);
       if (w && w.x < w.to) drawSmokeWalker(ctx, w.x, w.y, host.t, w.run, w.air >= 0, w.a);
@@ -643,14 +653,15 @@ export class BentTreePiece implements StagePiece {
   private won(ctx: CanvasRenderingContext2D, host: PieceHost, m: { x: number; y: number }) {
     const t = this.state === 'done' ? WIN.done + 1 + this.t : this.t, u = Math.max(0, Math.min(1, (t - WIN.light) / 0.7)), glow = u * (1 + 0.03 * Math.sin(host.t * 5)), x = m.x + 14;
     if (!u) return;
-    ctx.save(); ctx.beginPath(); ctx.ellipse(x, m.y, 58, 80, 0, 0, 7); ctx.clip();
-    for (const [q, c] of [[96, '#6b5a3a'], [74, '#b9965a'], [50, '#f0d79a'], [28, '#fff6d8']] as const) { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x, m.y + 14, q * glow, q * 1.12 * glow, 0, 0, 7); ctx.fill(); }
+    const paint = bentPainted(), b = this.breath(host, this.at!);
+    ctx.save(); if (paint) { ctx.globalAlpha = u; paintLit(ctx, x, m.y, 58 + 9 * b, 80 + 12 * b); ctx.globalAlpha = 0.45 * u; paintLight(ctx, x, m.y + 30, 62 * glow); ctx.globalAlpha = 1; } else { ctx.beginPath(); ctx.ellipse(x, m.y, 58, 80, 0, 0, 7); ctx.clip(); }
+    if (!paint) for (const [q, c] of [[96, '#6b5a3a'], [74, '#b9965a'], [50, '#f0d79a'], [28, '#fff6d8']] as const) { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x, m.y + 14, q * glow, q * 1.12 * glow, 0, 0, 7); ctx.fill(); }
     const up = Math.max(0, Math.min(1, (t - WIN.up) / 0.25)), hop = Math.abs(Math.sin((t - WIN.up) * 7)) * 7;
     if (up) { ctx.globalAlpha = up; ctx.translate(x, m.y + 62 - hop); heroStill(ctx, Math.floor(host.t * 3) % 2 ? 'cheer_a' : 'cheer_b', false); ctx.globalAlpha = 1; }
     ctx.restore();
     // (the light falls out over the rock, and the sparks)
-    ctx.save(); ctx.globalAlpha = 0.22 * u; ctx.fillStyle = '#ffe9b0'; ctx.beginPath(); ctx.ellipse(x - 14, m.y, 96 + 26 * glow, 122 + 26 * glow, 0, 0, 7); ctx.fill();
-    for (let i = 0; i < 26; i++) { const go = (t - WIN.up - (i % 13) * 0.11) / 2.2; if (go <= 0) continue; const w = go % 1, a = Math.PI + ((i * 0.618) % 1 - 0.5) * 1.9, d = (90 + (i % 5) * 62) * w ** 0.6; ctx.globalAlpha = (1 - w) * u; ctx.fillStyle = i % 3 ? '#ffd979' : '#fff6d8'; ctx.beginPath(); ctx.arc(x - 30 + Math.cos(a) * d, m.y + Math.sin(a) * d - 60 * w * w, 5.5 - 3 * w, 0, 7); ctx.fill(); }
+    ctx.save(); if (bentPainted()) { ctx.globalAlpha = 0.17 * u; paintLight(ctx, x - 24, m.y, 215 + 26 * glow); } else { ctx.globalAlpha = 0.22 * u; ctx.fillStyle = '#ffe9b0'; ctx.beginPath(); ctx.ellipse(x - 14, m.y, 96 + 26 * glow, 122 + 26 * glow, 0, 0, 7); ctx.fill(); }
+    for (let i = 0; i < 26; i++) { const go = (t - WIN.up - (i % 13) * 0.11) / 2.2; if (go <= 0) continue; const w = go % 1, a = Math.PI + ((i * 0.618) % 1 - 0.5) * 1.9, d = (90 + (i % 5) * 62) * w ** 0.6; ctx.globalAlpha = (1 - w) * u; if (bentPainted()) { paintSpark(ctx, x - 30 + Math.cos(a) * d, m.y + Math.sin(a) * d - 60 * w * w, 10 - 5 * w); continue; } ctx.fillStyle = i % 3 ? '#ffd979' : '#fff6d8'; ctx.beginPath(); ctx.arc(x - 30 + Math.cos(a) * d, m.y + Math.sin(a) * d - 60 * w * w, 5.5 - 3 * w, 0, 7); ctx.fill(); }
     ctx.restore();
   }
   /** the one asleep on the tree's tip; and, rolled off, asleep again beside it */
@@ -661,14 +672,15 @@ export class BentTreePiece implements StagePiece {
   }
   /** (gray only: the toy's own flat backdrop once more, over the ledges the engine drew) */
   private sky(ctx: CanvasRenderingContext2D, host: PieceHost, a: number) {
+    if (bentPainted()) { paintDuskAir(ctx, host.view, (this.over ?? this.rows.find((q) => q.day)!).floor, a, host.t); return; }
     const v = host.view, x0 = v.x - 40, y0 = v.y - 40, w = v.w + 80, h = v.h + 80;
     ctx.save(); ctx.globalAlpha = Math.min(1, a * 1.02); ctx.fillStyle = '#d9d9de'; ctx.fillRect(x0, y0, w, h); ctx.fillStyle = '#cdcdd3'; for (let x = Math.floor(x0 / 240) * 240; x < x0 + w; x += 240) ctx.fillRect(x, y0, 60, h); ctx.restore();
   }
-  private ledge(ctx: CanvasRenderingContext2D, host: PieceHost, r: BentTreeRow) { const q = host.platforms.find((z) => Math.abs(z.y - r.floor) < 2 && r.x > z.x && r.x < z.x + z.width); if (!q) return; ctx.fillStyle = '#74747c'; ctx.fillRect(q.x, q.y, q.width, q.height); ctx.fillStyle = '#8e8e97'; ctx.fillRect(q.x, q.y, q.width, 8); }
+  private ledge(ctx: CanvasRenderingContext2D, host: PieceHost, r: BentTreeRow) { const q = host.platforms.find((z) => Math.abs(z.y - r.floor) < 2 && r.x > z.x && r.x < z.x + z.width); if (!q) return; if (bentPainted()) { ctx.globalAlpha = this.far_; paintLedge(ctx, q.x, q.x + q.width, q.y); ctx.globalAlpha = 1; return; } ctx.fillStyle = '#74747c'; ctx.fillRect(q.x, q.y, q.width, q.height); ctx.fillStyle = '#8e8e97'; ctx.fillRect(q.x, q.y, q.width, 8); }
   /** the one of smoke has hold of the tip with him, from the trunk's side where the picture always is, and leans on it */
   private hands(ctx: CanvasRenderingContext2D, r: BentTreeRow) {
     const q = tipAt(this.bend), s = -this.bend.side, x = r.x + q.x + s * 54, y = r.floor + q.y + 20;
-    ctx.save(); ctx.globalAlpha = 0.85 * this.lent; ctx.fillStyle = ctx.strokeStyle = '#ffffff'; ctx.lineCap = 'round'; ctx.lineWidth = 9;
+    ctx.save(); ctx.globalAlpha = 0.85 * this.lent; if (bentPainted()) { paintSmoke(ctx, 'push', x + s * 4, y + 24, s < 0 ? 1 : -1); ctx.restore(); return; } ctx.fillStyle = ctx.strokeStyle = '#ffffff'; ctx.lineCap = 'round'; ctx.lineWidth = 9;
     ctx.beginPath(); ctx.ellipse(x, y - 34, 20, 26, s * 0.35, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x + s * 10, y - 68, 18, 0, 7); ctx.fill();
     for (const d of [-8, 8]) { ctx.beginPath(); ctx.moveTo(x - s * 12, y - 46 + d); ctx.quadraticCurveTo(x - s * 34, y - 34 + d, x - s * 56, y - 30 + d); ctx.stroke(); }
     ctx.restore();
@@ -682,8 +694,9 @@ export class BentTreePiece implements StagePiece {
     else if (s.flies) for (let q = 0; q < s.t; q += 1 / 60) { vy += (vy < 0 ? PHYS.gravUp : PHYS.gravDown) / 60; x += s.vx / 60; y += vy / 60; }
     else {
       const q = tipAt(s.bend); x += q.x; y = r.floor + q.y;
-      ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(r.x, r.floor); ctx.quadraticCurveTo(r.x, r.floor - BENT.tall * 0.7, x, y); ctx.stroke();
+      if (bentPainted()) paintSmokeTree(ctx, r, q, s.bend); else { ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(r.x, r.floor); ctx.quadraticCurveTo(r.x, r.floor - BENT.tall * 0.7, x, y); ctx.stroke(); }
     }
+    if (bentPainted()) { ctx.globalAlpha *= 1.25; paintSmoke(ctx, s.flies ? 'fly' : 'duck', x, y + 6, (s.flies ? s.vx < 0 : s.bend.side > 0) ? -1 : 1); ctx.restore(); return; }
     ctx.lineWidth = 9; ctx.beginPath(); ctx.ellipse(x, y - 34, 20, 26, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x, y - 68, 18, 0, 7); ctx.fill();
     const w = s.flies ? Math.sin(s.t * 14) * 14 : 26;
     for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + d * 14, y - 46); ctx.quadraticCurveTo(x + d * 44, y - 40 + w * d * (s.flies ? 1 : d), x + d * 62, y - 62 - w * d * (s.flies ? 1 : -d)); ctx.stroke(); }
@@ -693,7 +706,7 @@ export class BentTreePiece implements StagePiece {
   private mist(ctx: CanvasRenderingContext2D, host: PieceHost, b: number) {
     const v = host.view, r = this.at!, y0 = r.floor + 90;
     ctx.save(); ctx.fillStyle = '#f0f0f4';
-    for (let i = 0; i < 9; i++) { const w = 130 + (i % 4) * 46, span = v.w + 500, x = v.x - 250 + ((((i * 271 - this.drift * (1 + (i % 3) * 0.3)) % span) + span) % span); ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.ellipse(x, y0 + (i % 3) * 52, w * (1 + 0.35 * Math.abs(b)), 17 - 4 * Math.abs(b), 0, 0, 7); ctx.fill(); }
+    for (let i = 0; i < 9; i++) { const w = 130 + (i % 4) * 46, span = v.w + 500, x = v.x - 250 + ((((i * 271 - this.drift * (1 + (i % 3) * 0.3)) % span) + span) % span); ctx.globalAlpha = 0.5; if (bentPainted()) { ctx.globalAlpha = 0.72; paintMist(ctx, i, x, y0 + (i % 3) * 52 + (i % 2) * 13, w * (1 + 0.3 * Math.abs(b)), 1.55 + (i % 4) * 0.16 - 0.4 * Math.abs(b)); continue; } ctx.beginPath(); ctx.ellipse(x, y0 + (i % 3) * 52, w * (1 + 0.35 * Math.abs(b)), 17 - 4 * Math.abs(b), 0, 0, 7); ctx.fill(); }
     ctx.restore();
   }
   /** his fur blows with it */
@@ -706,7 +719,7 @@ export class BentTreePiece implements StagePiece {
   /** the breath is seen on the TREE it presses: short streaks in its leaves and on the side away from the next ledge, never in his way of flight */
   private gust(ctx: CanvasRenderingContext2D, host: PieceHost, b: number) {
     const r = this.at!, n = this.next(), q = tipAt(this.bend), away = n && n.x < r.x ? 1 : -1, dir = b > 0 ? -1 : 1, w = Math.abs(b);
-    ctx.save(); ctx.strokeStyle = '#8a8a95'; ctx.lineCap = 'round'; ctx.lineWidth = 4;
+    ctx.save(); ctx.strokeStyle = bentPainted() ? '#f3dfe0' : '#8a8a95'; ctx.lineCap = 'round'; ctx.lineWidth = bentPainted() ? 3 : 4;
     for (let i = 0; i < 6; i++) {
       const u = (host.t * 1.9 + i * 0.377) % 1, go = dir === away ? u : 1 - u, x = r.x + q.x + away * (34 + 76 * go), y = r.floor + q.y - 54 + i * 21 + Math.sin(i * 2.4) * 6;
       ctx.globalAlpha = 0.85 * w * Math.sin(Math.PI * u); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + dir * 22 * w, y); ctx.stroke();
@@ -714,4 +727,4 @@ export class BentTreePiece implements StagePiece {
     ctx.restore();
   }
 }
-export const BENT_TREE_PIECE: PieceKind = { id: 'bentTree', start: (stage: GeneratedStage) => { if (!stage.bentTrees?.length) return null; if (stage.bentTrees.some((r) => r.still)) loadHeroSits(); return new BentTreePiece(stage.bentTrees); } };
+export const BENT_TREE_PIECE: PieceKind = { id: 'bentTree', start: (stage: GeneratedStage) => { if (!stage.bentTrees?.length) return null; wearW9(!stage.gray); bentPainted(); if (stage.bentTrees.some((r) => r.still)) loadHeroSits(); return new BentTreePiece(stage.bentTrees); } };
