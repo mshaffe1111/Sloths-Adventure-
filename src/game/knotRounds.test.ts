@@ -81,3 +81,6 @@ test('the bubble stands with its middle where it is told to, its tail at his mou
   const at: number[] = [], c = new Proxy({ canvas: { clientWidth: 390 }, measureText: (t: string) => ({ width: t.length * 11 }) } as Record<string, unknown>, { get: (o, k) => o[k as string] ?? ((...a: number[]) => { if (k === 'moveTo' || k === 'lineTo') at.push(a[0]); }), set: () => true }) as unknown as CanvasRenderingContext2D, v = { x: 0, y: 0, w: 640, h: 1385, zoom: 0.6 } as never;
   const a = bubble(c, 'You asked.', { x: 400, y: 800 }, v, 1, 0)!, b = bubble(c, 'You asked.', { x: 400, y: 800, mid: 300 }, v, 1, 0)!; assert.ok(Math.abs((a.x0 + a.x1) / 2 - 400) < 1); assert.ok(Math.abs((b.x0 + b.x1) / 2 - 300) < 1); assert.ok(at.includes(400));
 });
+test('his sheet is whole: every piece lies on it (the collar fell off its foot once, 12-29)', async () => {
+  const { KNOT_SHEET } = await import('./knotSheet.ts'), fs = await import('node:fs'), b = fs.readFileSync(new URL('../assets/enemies/knot.webp', import.meta.url)), at = b.indexOf('VP8X'); assert.ok(at > 0); const w = 1 + b.readUIntLE(at + 12, 3), h = 1 + b.readUIntLE(at + 15, 3); for (const [n, p] of Object.entries(KNOT_SHEET)) assert.ok(p.x + p.w <= w && p.y + p.h <= h, `${n} is off the sheet of ${w}x${h}`);
+});

@@ -15,15 +15,17 @@ import type { FocusBox } from '../stagePiece.types.ts';
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const LEASH_TOY = '1-83';
-const F = 1000, WIDE = 640, X = [500, 1700, 2900] as const, W = X[2] + WIDE + 500;
+const F = 1000, WIDE = 620, X = [500, 1700, 2900] as const, W = X[2] + WIDE + 500;
 export const KNOT_ROW: KnotRow & { start: number } = { x0: X[0], x1: X[0] + 600, floor: F, start: X[0] + 200, boughs: [{ x0: X[0] + 300, x1: X[0] + 541, y: F - 120, thick: 18 }], stumps: [{ x0: X[0] + 556, x1: X[0] + 600, up: 77 }], hole: { x: X[0] + 26, y: F - 46 }, turns: { normal: 3, easy: 2 } };
 /** the low one to go round, and his own upstairs: no higher than sideways can show with Pokey 50 px (two good hops reach it; who comes so is put out again) */
 export const UP_ROW: UpRow = { x0: X[1], x1: X[1] + WIDE, floor: F, start: X[1] + 110, boughs: [{ x0: X[1] + 334, x1: X[1] + 460, y: F - 120, thick: 18 }, { x0: X[1], x1: X[1] + 136, y: F - 240, thick: 24 }], stumps: [{ x0: X[1] + 275, x1: X[1] + 325, up: 77 }], hole: { x: X[1] + 26, y: F - 178 }, turns: { normal: 1, easy: 1 } };
 export const THROUGH_ROW: ThroughRow = { x0: X[2], x1: X[2] + WIDE, floor: F, start: X[2] + 110, bough: { x0: X[2] + 225, x1: X[2] + 455, y: F - 222, thick: 24 }, hole: { x: X[2] + 26, y: F - 254 }, loop: X[2] + 350, times: { normal: 2, easy: 1 }, gate: X[2] + 520 };
 const room = (i: number) => ({ x0: X[i], x1: i ? X[i] + WIDE : KNOT_ROW.x1 });
+/** what the view keeps to: it adds 30 px on either side, and upright every one of them makes Pokey smaller */
+const seen = (i: number) => ({ x0: room(i).x0 + (i ? 30 : 18), x1: room(i).x1 - (i ? 30 : 18) });
 export const KNOT_GUARD: GuardianRow = {
   cast: 'knot', name: 'Venom Fang', need: 2, won: 'VICTORY', seam: { secs: 1.6, dark: true }, gives: { misses: 12, secs: 75 },
-  rounds: [{ start: KNOT_ROW.start, floor: F, room: room(0), need: 3, easyNeed: 2 }, { start: UP_ROW.start, floor: F, room: room(1) }, { start: THROUGH_ROW.start, floor: F, room: room(2), need: 2, easyNeed: 1 }],
+  rounds: [{ start: KNOT_ROW.start, floor: F, room: seen(0), need: 3, easyNeed: 2 }, { start: UP_ROW.start, floor: F, room: seen(1) }, { start: THROUGH_ROW.start, floor: F, room: seen(2), need: 2, easyNeed: 1 }],
   words: [
     { when: 'opens', round: 0, text: 'Little branch. I will ssqueeze you.' }, { when: 'help', round: 0, who: 'Dot', text: 'Go round the log! He\'s only so long!' }, { when: 'free', round: 0, text: 'That was a warning.' }, { when: 'won', round: 0, text: 'I sstopped because I wanted to.' },
     { when: 'opens', round: 1, text: 'I live upstairs. You can\'t.' }, { when: 'cue', cue: 'out', round: 1, text: 'Out! Thiss iss my bedroom!' }, { when: 'cue', cue: 'up', round: 1, who: 'Dot', text: 'He\'s a bridge! Walk up him!' }, { when: 'help', round: 1, who: 'Dot', text: 'Once round him, then up!' }, { when: 'cue', cue: 'there', round: 1, who: 'Dot', text: 'Down again! Run!' }, { when: 'cue', cue: 'here', round: 1, text: '…Downstairs is nice too.' }, { when: 'cue', cue: 'tickles', round: 1, text: 'Sstop! It tickles!' },
@@ -41,8 +43,8 @@ export const KNOT_CAST: GuardianCast = {
   mouth: (g) => { const r = now(g), h = r.view.pts.at(-1)!, third = r instanceof ThroughHim, end = third && r.part === 'tied', free = !third || end ? -1 : h.x < THROUGH_ROW.loop ? -1 : 1, top = r instanceof RoundHim && r.view.head === 'gk' ? Math.min(h.y - 40, KNOT_ROW.boughs[0].y - 84) : third && !end ? h.y - 62 : h.y - 44;
     // (round one won: over all his loops, for they are what one wants to see. The end: always over him, or the bubble hops from side to side as he falls)
     return { x: h.x, y: end ? h.y - 48 : top, ...(end ? {} : { head: { x0: h.x - 34, x1: h.x + 34, y: h.y } }), ...(third ? { mid: h.x + 150 * free } : {}) }; },
-  // (one room, one picture, both ways up; the view never moves in it. The frame keeps 40 px of air of its own: so much less is asked)
-  look: (g): FocusBox => ({ x0: X[g.i] + 40, x1: room(g.i).x1 - 40, y0: F - [270, 322, 290][g.i], y1: F + 10, foot: 0.7, still: 'both', wide: 2.2, rate: 3, /* (round two is as high as it is: nearer, the high bough were cut off) */ ...(g.i === 1 ? {} : { near: true as const }) }),
+  // (one room, one picture, both ways up; the view never moves in it. The frame keeps some 70 px of air of its own on either side: so much less is asked)
+  look: (g): FocusBox => ({ x0: X[g.i] + 72, x1: room(g.i).x1 - 72, y0: F - [270, 322, 290][g.i], y1: F + 10, foot: 0.7, still: 'both', wide: 2.2, rate: 3, /* (round two is as high as it is: nearer, the high bough were cut off) */ ...(g.i === 1 ? {} : { near: true as const }) }),
   draw(c, layer, host, g) {
     const r = now(g), v = r.view, i = g.i; if (layer === 'world') { for (const n of r.noise.splice(0)) { NOISE[n]?.(); if (n === 'gk' || n === 'falls') host.shake(0.3); } }
     const boughs = i === 0 ? KNOT_ROW.boughs : i === 1 ? UP_ROW.boughs : [THROUGH_ROW.bough], stumps = (i === 0 ? KNOT_ROW : i === 1 ? UP_ROW : { stumps: [] }).stumps ?? [];
