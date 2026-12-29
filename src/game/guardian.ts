@@ -33,6 +33,8 @@ export interface GuardWord {
   at?: number;
   /** unset: the guardian himself */
   who?: GuardSpeaker;
+  /** (ENG-W5G) it is for this very moment: whatever is being said, or waits to be, gives way to it */
+  cuts?: true;
 }
 export interface GuardRoundRow {
   /** he begins here, facing that way; and here he is put back */
@@ -164,7 +166,7 @@ export class Guardian {
   resume(i: number): GuardEvent[] | null { if (!(i > 0 && i < this.rounds.length)) return null; for (const w of this.row.words) if ((w.round ?? 9) < i) this.said.add(w.text); this.goes(i, 'set'); return this.take(); }
   private take() { const o = this.out; this.out = []; return o; }
   private speak(when: GuardWord['when'], pick?: (w: GuardWord) => boolean) {
-    for (const w of this.row.words) if (w.when === when && (w.round ?? this.i) === this.i && !this.said.has(w.text) && (!pick || pick(w))) { this.said.add(w.text); this.waiting.push({ word: w, t: 0 }); }
+    for (const w of this.row.words) if (w.when === when && (w.round ?? this.i) === this.i && !this.said.has(w.text) && (!pick || pick(w))) { this.said.add(w.text); if (w.cuts) { this.word = null; this.gap = 0; this.waiting = []; } this.waiting.push({ word: w, t: 0 }); }
   }
   /** `up`: the level's own card stands before the picture */
   step(dt: number, him: GuardHim, up = false): GuardEvent[] {
