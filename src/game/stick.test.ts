@@ -113,7 +113,7 @@ for (const [s, half] of [['normal', 4], ['easy', 5]] as const) test(`${s}: how f
 });
 test('a belly gives back a long fall as a long bounce, never less than its own and never more than the picture holds', () => {
   assert.equal(bellyRise(0), BELLY.rise); assert.ok(bellyRise(500) > bellyRise(400)); assert.equal(bellyRise(5000), BELLY.most);
-  const { k } = playPepper('normal', [0, 1, 2], 200), down = k.log.filter((l) => l.what === 'belly' && T.steps.some((q) => l.x > q[0] && l.x < q[1])).map((l) => l.n!);
+  const { k } = playPepper('normal', [0, 1, 2], 200), down = k.log.filter((l) => l.what === 'belly' && T.steps.some((q) => l.x > q[0] && l.x < q[1])).filter((l, i, all) => /* (twice on the same one counts once) */ !i || Math.abs(l.x - all[i - 1].x) > 200).map((l) => l.n!);
   assert.equal(down.length, T.steps.length);
   // (down to the rock, and behind it two more; then those who fling him, each as high as her row says)
   for (const i of [1, 2, 4]) assert.ok(down[i] > down[i - 1], down.join()); assert.deepEqual(down.slice(5), [T.fling, T.near, T.kick.up, T.home]);
@@ -350,12 +350,13 @@ test('blue shade under a low rock says that it does not burn there: it lies on c
   for (const set of ['normal', 'easy'] as const) { const { sim, k } = pepperToy(set); sim.frame({}); const cool = (k as unknown as { coolUnder(q: object): Array<[number, number]> });
     for (const q of k.row.roofs!.filter((r) => r.low)) { const all = cool.coolUnder(q), hot = sim.stage.hotGround!.filter((h) => h.y > q.y && h.y < q.y + 400 && h.x1 > q.x0 && h.x0 < q.x1); for (const [a, b] of all) assert.ok(a >= q.x0 && b <= q.x1 && !hot.some((h) => h.x0 < b - 1 && h.x1 > a + 1), `${set}: ${a} to ${b}`); assert.equal(all.length, hot.length ? (set === 'easy' ? 2 : 1) : 1, `${set}, ${q.x0}: ${JSON.stringify(all)}`); } }
 });
-test('THE RIDE HOME: one flings him up over the mountain and he falls past the cliff; petals fork there, near or far, never both; the far one laughs him off sideways to the last, and she throws him into the pool; from any start, on both settings, no heart lost, and nobody who lets go is stuck', () => {
+test('THE RIDE HOME: one flings him up over the mountain and he falls past the cliff; petals fork there, near or far, never both; between the two he comes down on cool stone, by a flag that always lights, and fresh canes; the far one laughs him off sideways to the last, and she throws him into the pool; from any start, on both settings, no heart lost, and nobody who lets go is stuck', () => {
   for (const set of ['normal', 'easy'] as const) for (const way of ['holds', 'near', 'lets go'] as const) for (let x0 = 20710; x0 <= 20890; x0 += 30) {
     const { sim, k } = pepperToy(set), at = `${set}, ${way}, from ${x0}`, near = T.steps[6][3]; sim.frame({}); sim.frame({}); sim.stand(x0, T.y - T.under2.floor[2]); k.run.has = true; k.run.left = set === 'normal' ? STICK.hots : STICK.easyHots; sim.frame({}); sim.frame({ press: true, jump: true, right: true });
     let flung = 0, high = Infinity, fast = 0, n = k.log.length; const t0 = sim.t;
     while (k.splash < 0 && sim.t - t0 < 25) { const f = !!flung && sim.t - flung < 2.4, x = sim.p.x; sim.frame(f && way === 'near' ? { jump: true, right: x < near - 20, left: x > near + 20 } : f && way === 'lets go' ? { jump: true } : { jump: true, right: true }); for (; n < k.log.length; n++) if (k.log[n].what === 'belly' && k.log[n].n === T.fling && !flung) flung = sim.t; if (flung) high = Math.min(high, sim.p.y); if (x > T.steps[7][3] && sim.p.x < T.steps[8][3]) fast = Math.max(fast, sim.p.vx); }
-    assert.ok(k.splash >= 0 && sim.p.hp === 5, `${at}: at ${Math.round(sim.p.x)}`); assert.ok(sim.t - t0 < (way === 'lets go' ? 16 : 11), `${at}: ${(sim.t - t0).toFixed(1)} s`);
+    assert.ok(k.splash >= 0 && sim.p.hp === 5, `${at}: at ${Math.round(sim.p.x)}`); assert.ok(sim.t - t0 < (way === 'lets go' ? 17 : 12), `${at}: ${(sim.t - t0).toFixed(1)} s`);
+    assert.ok(sim.stage.checkpoints!.find((c) => c.x === T.flagL)!.reached, `${at}: the flag he lands by`); assert.ok(!sim.stage.hotGround!.some((h) => Math.abs(h.y - (T.y - T.steps[6][2])) < 5 && h.x0 < T.flagL + 90 && h.x1 > T.standL - 40));
     assert.ok(flung > 0 && T.y - high > T.steps[5][2] + T.fling, `${at}: ${Math.round(T.y - high)} high`); if (way !== 'lets go') assert.ok(fast >= T.kick.v - 30, `${at}: ${fast}`);
     const got = (q: ReadonlyArray<readonly [number, number]>) => q.filter(([x]) => sim.stage.collectibles.some((c) => c.type === 'flower' && Math.abs(c.x - x) < 3 && c.collected)).length; if (way === 'near') assert.equal(got(T.fork.near), 2, at); if (way === 'holds') assert.equal(got(T.fork.near), 0, at); assert.ok(!(got(T.fork.near) === 2 && got(T.fork.far) === 2), at);
   }

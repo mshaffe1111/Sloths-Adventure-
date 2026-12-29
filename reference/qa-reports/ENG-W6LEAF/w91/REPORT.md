@@ -2,14 +2,14 @@
 
 **Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. In its place in `direct/world9.ts` since Monday evening, no pull request.
 
-## Tuesday 12-29, 10:38 AM: a run under the second low rock, a ride home where something happens
+## Tuesday 12-29, 11:17 AM: a run under the second low rock, a ride home where something happens
 **The second low rock** (x 19,265 to 20,694; the lead: a second small wall was the first once more). No wall. The ground there burns; three little sleepers lie on it, a low bounce apart. The last wakes as she comes into the picture, 0.9 s before she first rolls, and then rolls on under him, just ahead of him, to the rock's end (`BellyRow.rides`). Right held and no pull goes through from every start; a pull knocks him and sends him back to the canes. From his push on the crest to the rock's end it takes over six seconds, so a blind pull always falls under it. Easy: cool earth between. Blue shade lies on cool ground only: hot stone looks hot under a rock too.
 
-**The ride to the pool** (READ-1: seven bellies all alike, a reward and then padding). No longer than before, ten seconds from the rock on:
+**The ride to the pool** (READ-1: seven bellies all alike, a reward and then padding). About nine seconds from the rock on:
 1. two sleepers, as before;
 2. the next takes a deep breath as he comes, seen, and flings him 860 px up over the mountain; the volcano stays in the picture, upright too;
-3. he falls past a cliff, four times a step, onto a plate 720 px wide where two lie. In the air the petals fork: straight down to the near one, or out to the far one, where he goes who only holds on. Nobody gets both pairs;
-4. the far one laughs so hard that she rolls over and throws him sideways, long and flat, to the last;
+3. he falls past a cliff, four times a step, onto a plate 1,000 px wide. In its middle the stone is cool, with a flag and fresh canes: there he comes down who only holds on, within 120 px from every start, and there the near sleeper throws him too. The flag always lights (tested; REL-52's find: the last one stood 3,080 px from the door, the rule is 2,000, now 1,682). In the air the petals fork: straight down to the near sleeper, or out to the flag. Nobody gets both pairs;
+4. one hop on, the far one laughs so hard that she rolls over and throws him sideways, long and flat, to the last;
 5. she throws him into the pool.
 
 Under it all it is a stair. Tested from seven starts, both settings, three ways (holds on, steers to the near one, lets go in the air): always in the pool, no heart lost.
@@ -18,18 +18,19 @@ Under it all it is a stair. Tested from seven starts, both settings, three ways 
 
 | Hand | Where | Out |
 |---|---|---|
-| ordinary, real touches | page, Normal | upright 146 s, sideways 141; one knock at the first low rock, none at the second |
-| child, real touches | page, Normal | upright 161 s, sideways 150; no knock |
-| late, 0.3 s, real touches | page, Normal | upright 168 s, sideways 183; no knock |
-| blind, 4 s and 3 s, 240 s, real touches | page, Normal, both ways up | 0 of 4 |
-| ordinary, 0.7 to 2.2 s | engine, Normal | 16 of 16, 138 to 157 s |
+| ordinary, real touches | page, Normal | upright 147 s, sideways 165; one knock at the first low rock, none at the second |
+| child, real touches | page, Normal | upright 160 s, sideways 148; no knock |
+| late, 0.3 s, real touches | page, Normal | upright 178 s, sideways 182; no knock |
+| blind, 4 s and 3 s, 240 s, real touches | page, Normal, both ways up, before the flag came in (they never get that far) | 0 of 4 |
+| ordinary, 0.7 to 2.2 s | engine, Normal | 16 of 16, 139 to 158 s |
 | blind, 2, 3, 3.5, 4, 5 s | engine, Normal | 0 of 20; Easy 12 of 12 |
-| child that looks | engine | Normal 32 of 32, 143 to 203 s, set back 0 times in 23, once in 8, twice in 1; Easy 32 of 32, one set back in all |
+| child; ordinary, real touches | page, Easy, before the flag | 146 s both ways up; 131 and 132 s |
+| child that looks | engine, before the flag | Normal 32 of 32, 143 to 203 s, set back 0 times in 23, once in 8, twice in 1; Easy 32 of 32, one set back in all |
 
 The thumb law (`homethumb.mjs`), with spots under both rocks now: PASS both ways up.
 
-**Checks on this state:** tsc, generality, artcheck, greencheck, knowncheck PASS; draw check 9-91 and 9-92 PASS; paintcheck 9-1 PASS; lock against main 4b212821e: 101 of 102 stages unmoved, only 9-1 moved; 220 tests of every file that touches the stick, its reach, sounds, set downs, pace, petals, footing, backdrops, hand-made rules: green. stageQuality: see the message with the hash.
-**Not checked:** the whole list (it runs once, on the joined tree), the whole game from the title, Easy on the page, a real child, a phone, sounds by ear. zones.test is red until REL-52 settles it at the join.
+**Checks on this state:** tsc, generality, artcheck, greencheck, knowncheck PASS; draw check 9-91 and 9-92 PASS; paintcheck 9-1 PASS; lock against main 4b212821e: 101 of 102 stages unmoved, only 9-1 moved; the tests around the stick, and 61 files that walk over every level (levels, flags, petals, footing, goals, words, helps): result in the message with the hash.
+**Not checked:** the whole list (it runs once, on the joined tree), the whole game from the title, a real child, a phone, sounds by ear. zones.test is red until REL-52 settles it at the join.
 
 Pictures: 33 the run under the second low rock; 34 the ride home.
 
