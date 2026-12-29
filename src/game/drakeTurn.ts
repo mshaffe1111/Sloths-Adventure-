@@ -9,6 +9,7 @@
  * Pure rules (no canvas, no engine, no stage). The wall is round one's.
  */
 import type { GuardHim, GuardRound, GuardTell } from './guardian.ts';
+import { EndScene } from './drakeEnd.ts';
 import type { WallRound } from './drakeWall.ts';
 
 export type Deed = 'hop' | 'duck' | 'tap' | 'turn' | 'run';
@@ -30,7 +31,8 @@ export class TurnRound implements GuardRound {
   part: TurnPart = 'mine'; t = 0; idle = 0; /** what Pokey did for "mine" */ did: Deed | null = null; /** he does this now: so long (s), so big (a very small one: less) */ now: { deed: Deed; t: number; size: number; shows: boolean; wrong?: boolean } | null = null; laughs = 0; /** he got it wrong, and is proud (s) */ proud = 0; wronged = false; private from = 0;
   /** the coal: where it is, how high over the ground */ x: number; up = 0; hopping = -1; ht = 0; misses = 0; /** it goes through the wall (s; <0: no) */ through = -1; nudged = false; firm = 0; count = 0;
   private line: Array<{ deed: Deed; at: number }> = []; private hold: number = TURN.before; private swings = -1; private was = { air: false, duck: false, face: 0, run: 0, x: 0 }; private twice = false; private small = false; private leant = false; private struck: number | null = null;
-  constructor(readonly one: WallRound, readonly need: number, readonly easy: boolean, /** so many stones stand as it begins */ readonly stands: number) { this.x = one.row.edge - TURN.lies; }
+  constructor(readonly one: WallRound, readonly need: number, readonly easy: boolean, /** so many stones stand as it begins */ readonly stands: number) { this.x = one.row.edge - TURN.lies; this.scene = new EndScene(one); }
+  readonly scene: EndScene;
   get out() { return this.one.out; }
   /** the one he shows in "his" */ get shows(): Deed { return this.did === 'duck' ? 'hop' : 'duck'; }
   /** the top of the third hop is so far off (s): under 0 it is past; the hand's */ get beat(): number { if (this.part !== 'ours' || this.hopping < 0) return 9; let s = -this.ht; for (let k = this.hopping; k < 3; k++) s += k < 2 ? TURN.each[k] : TURN.each[2] / 2; return s; }
@@ -87,7 +89,7 @@ export class TurnRound implements GuardRound {
   private tock() { this.from = this.up; this.through = 0; this.hopping = -1; this.struck = null; this.out.push('tock'); }
   private lives(dt: number) { this.firm = Math.min(1, this.firm + dt / 0.9); this.laughs = Math.max(0, this.laughs - dt); this.proud = Math.max(0, this.proud - dt); }
   /** how high it is as it goes through (px) */ get flew(): number { return this.from; }
-  rests(dt: number, h: GuardHim) { this.out.length = 0; if (this.one.stones.length > this.stands) this.one.sets(this.stands); this.one.settles(dt); this.lives(dt); this.deeds(h, dt); if (this.now && (this.now.t += dt) >= TURN.lasts[this.now.deed]) this.now = null; }
+  rests(dt: number, h: GuardHim) { if (this.scene.on) { this.out.length = 0; this.out.push(...this.scene.out); this.scene.out.length = 0; if (this.scene.over) { this.one.settles(dt); this.scene.lives(dt); } return; } this.out.length = 0; if (this.one.stones.length > this.stands) this.one.sets(this.stands); this.one.settles(dt); this.lives(dt); this.deeds(h, dt); if (this.now && (this.now.t += dt) >= TURN.lasts[this.now.deed]) this.now = null; }
   /** the lava before the wall is still there: here he stops, and that is all */
-  places(p: { x: number; vx: number }): boolean { const x = this.one.row.edge - 16; if (this.firm > 0 && p.x > x) { p.x = x; p.vx = Math.min(0, p.vx); } return false; }
+  places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean { if (this.scene.on) return this.scene.places(p); const x = this.one.row.edge - 16; if (this.firm > 0 && p.x > x) { p.x = x; p.vx = Math.min(0, p.vx); } return false; }
 }

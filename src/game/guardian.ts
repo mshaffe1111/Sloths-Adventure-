@@ -104,7 +104,11 @@ export interface GuardRound {
   readonly holds?: boolean;
   /** [ENG-W5F] he has seen the turn after this round before: it lasts only so long (s), nobody waits for its words, and a tap ends it. Unset: whole */
   readonly brief?: number;
+  /** [ENG-W5F] the last round's own end, which he plays himself: the row's `end` waits for it */
+  readonly scene?: GuardScene;
 }
+/** [ENG-W5F] nothing can be lost in it. `silent`: nobody speaks, and nobody is about to. `open`: his thumb is his */
+export interface GuardScene { readonly over: boolean; readonly open: boolean; step(dt: number, him: GuardHim, cue: (name: string) => void, silent: boolean): void }
 export type GuardPart = 'waits' | 'walks' | 'opens' | 'plays' | 'seam' | 'end' | 'over';
 export type GuardEvent = { what: 'round'; i: number; how: 'set' | 'stays' | 'walks' | 'back' } | { what: 'begins' | 'got' | 'given' | 'won' | 'end' | 'wins' } | { what: 'miss'; x: number; cost: 'heart' | 'free' } | { what: 'moment'; name: string } | { what: 'word'; word: GuardWord };
 export interface GuardCount { misses: number; hearts: number; lives: number; given: boolean; t: number }
@@ -185,6 +189,7 @@ export class Guardian {
       // (what he says is read to its end before it goes dark, or on: at the most so long)
       if ((this.word || this.waiting.length) && this.t > this.seam - GUARD.dims - 0.001 && this.lingers < GUARD.lingers) { this.lingers += dt; this.t = this.seam - GUARD.dims - 0.001; }
       if (this.t >= this.seam) this.goes(this.i + 1, this.row.rounds[this.i + 1].comes ?? 'set'); }
+    else if (this.part === 'end' && this.round.scene && !this.round.scene.over) { this.t = 0; this.round.scene.step(dt, him, this.tell.cue, !this.word && !this.waiting.length); } // [ENG-W5F]
     else if (this.part === 'end') {
       const E = this.row.end; for (; this.moments < E.moments.length && this.t >= E.moments[this.moments][0]; this.moments++) this.out.push({ what: 'moment', name: E.moments[this.moments][1] });
       this.speak('end', (w) => this.t >= (w.at ?? 0)); if (this.t >= E.lasts) { this.to('over'); this.word = null; this.waiting = []; this.out.push({ what: 'wins' }); }

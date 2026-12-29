@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DRAKE_ROW, DRAKE_TOY, DRAKE_WALL, drakeLayout } from './direct/drakeHarness.ts';
 import { STILL, WALL, WallRound, type WallEvent } from './drakeWall.ts';
+import { END } from './drakeEnd.ts';
 import { FLOOR, FloorRound } from './drakeFloor.ts';
 import { TURN, TurnRound, type Deed } from './drakeTurn.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy, type GuardHand } from './guardianPlay.ts';
@@ -159,3 +160,12 @@ test('round two has no dead end: whoever is always a little late (0.60 to 0.74 s
   for (const hand of [0.6, 0.67, 0.74]) { const c = plays(hand); assert.ok(c.won, `a hand of ${hand} s: ${JSON.stringify(c)}`); assert.ok(c.landed <= 4 && c.hearts <= 1 && c.t < 55, `${hand}: ${JSON.stringify(c)}`); }
   assert.equal(plays(0.35).landed, 0);
 });
+
+// THE END: for visitors (drakeEnd.ts)
+const ends = (s: (typeof BOTH)[number], thumb: (e: TurnRound['scene'], k: number) => Pad) => { const T = three(s); for (let k = 0; k < 6; k++) { const n = T.f.count; (T.f as unknown as { stone(t: { got(n: number): void }): void }).stone({ got: () => { T.q.g.have++; } }); if (T.f.count === n || T.q.g.have >= T.q.g.need) break; } T.until(() => T.q.g.part === 'end', 2); const e = T.f.scene, parts: string[] = [], said = new Set<string>(); let t = 0, white = 0, k = 0, most = 0; for (; t < 90 && T.q.g.part !== 'over'; t += DT, k++) { T.frame(thumb(e, k)); if (parts.at(-1) !== e.part) parts.push(e.part); white = Math.max(white, e.white); most = Math.max(most, e.ball); if (T.q.g.word) said.add(T.q.g.word.word.text); } return { T, e, parts, t, white, most, said }; };
+const ALL_OF_IT = ['steps', 'white', 'hiss', 'ring', 'quiet', 'near', 'hops', 'sits', 'ball'];
+test('THE END goes its whole way for everybody and costs nobody a heart: who does nothing, who plays along, who holds right, who hammers, who hits the white coal; the picture stops only after Pokey has gone over to him', () => {
+  const thumbs: Record<string, (e: TurnRound['scene'], k: number) => Pad> = { nothing: () => ({}), along: (e, k) => (e.part === 'near' && e.open && k % 3 === 0 ? { press: true, jump: true } : e.ball >= 1 && k % 9 === 0 ? { punch: true } : {}), right: () => ({ right: true }), hammers: (_e, k) => (k % 10 === 0 ? { punch: true } : {}), hits: (e) => (e.part === 'white' && e.t > 1.5 && e.t < 1.6 ? { punch: true } : {}), 'right and taps': (_e, k) => ({ right: true, ...(k % 45 === 0 ? { punch: true } : {}) }) };
+  for (const s of BOTH) for (const [who, thumb] of Object.entries(thumbs)) { const q = ends(s, thumb); if (who === 'right') assert.ok(q.e.hangs, 'a thumb that pushes for ever lifts no pot: the coal waits over him, and then Dot helps'); assert.deepEqual(q.parts, ALL_OF_IT, `${s} ${who}`); assert.equal(q.T.q.g.part, 'over', who); assert.equal(q.T.p.hp, 5); assert.ok(Math.abs(q.T.p.x - (DRAKE_WALL.edge - END.to)) < 3, `${who}: he has gone over`); assert.equal(q.white, 1); assert.ok(q.most > 0.75, `${who}: the coal has come to him`); assert.equal(q.e.hits, who === 'hits' ? 2 : who === 'hammers' ? 2 : q.e.hits, who); for (const w of DRAKE_ROW.words) if ((w.when === 'cue' && ['ring', 'quiet', 'pot', 'forme'].includes(w.cue!)) || w.when === 'end') assert.ok(q.said.has(w.text), `${who}: "${w.text}" is heard`); assert.ok(q.t < 66, `${who}: ${q.t.toFixed(0)} s`); }
+});
+test('the last hop is his, at once when he asks for it; and the cold coal goes back when he taps it', () => { const a = ends('normal', () => ({})), b = ends('normal', (e, k) => (e.part === 'near' && e.open && k % 3 === 0 ? { press: true, jump: true } : e.ball >= 1 && k % 9 === 0 ? { punch: true } : {})); assert.ok(b.t < a.t - 2, `${a.t.toFixed(0)} ${b.t.toFixed(0)}`); assert.equal(a.e.ball, 1); assert.equal(b.e.ball, 0); });

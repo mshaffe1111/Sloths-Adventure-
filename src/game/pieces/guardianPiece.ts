@@ -57,7 +57,7 @@ export class GuardianPiece implements StagePiece {
   hurts(): PieceHurt | null { const h = this.hurt; this.hurt = null; return h; }
   /** (the engine takes no life while a piece holds him. So as a heart goes, and with none left, no round has him, whatever it says: in 8-10, 12-26, his last one was gone and he played on with none) */
   places(host: PieceHost): boolean { const p = host.player; return !this.hurt && p.hp > 0 && !!this.g.round.places?.(p); }
-  holdsHim() { return this.g.part === 'end' || !!this.g.round.holds || this.fresh.holds(); }
+  holdsHim() { return (this.g.part === 'end' && !(this.g.round.scene && !this.g.round.scene.over && this.g.round.scene.open)) /* [ENG-W5F] scene */ || !!this.g.round.holds || this.fresh.holds(); }
   /** nobody is struck here */
   takesTap() { if (this.g.part === 'plays') this.g.round.tap?.(); }
   private readonly count: PageCount = { rounds: 0, round: 0, need: 0, read: 0, glows: 0, plain: true };
