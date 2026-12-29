@@ -10,8 +10,8 @@ import type { WallRound } from './drakeWall.ts';
 
 export const FLOOR = {
   /** how wide a stone is, and from middle to middle (px) */ w: 76, apart: 100,
-  /** the light on the stone it will come down on, and his look (s); the flight; from so long before it lands a blow counts; and a blow is alive so long */
-  tells: 0.55, normal: { flies: 1.1, open: 0.72 }, easy: { flies: 1.4, open: 0.9 }, alive: 0.12, /** (and as it touches the stone it is not too late yet) */ grace: 0.1,
+  /** the light on the stone it will come down on, and his look (s); the flight; from so long before it lands a blow counts (till he has met his first one: from earlier); and a blow is alive so long */
+  tells: 0.55, normal: { flies: 1.1, open: 0.55, first: 0.72 }, easy: { flies: 1.4, open: 0.9, first: 0.9 }, alive: 0.12, /** (and as it touches the stone it is not too late yet) */ grace: 0.1, /** each one that lands on him teaches the round his hand: from then on a blow counts from so much earlier (s), up to this */ learns: 0.07, most: 0.9,
   /** how high over the straight line it flies (px) */ arch: 120, home: 0.46,
   /** a hop from stone to stone (s, px) */ hop: 0.34, up: 58,
   /** a thumb that pushes while the coal comes down on him: a blow that slid, unless it lasts so long (s): then he does want to go */ slid: 0.25, short: 0.42,
@@ -38,7 +38,7 @@ export class FloorRound implements GuardRound {
   again() { this.one.sets(this.stands); for (const q of this.stones) { q.hot = 0; q.gone = NaN; } Object.assign(this, { at: 1, phase: 'waits', t: 0, hold: 1.4, spill: 1, head: 1, laughs: 0, gentle: false, still: 0, hits: 0, hop: null, burn: null, no: 0, blow: 0, down: -1, push: 0, fired: false, pushT: 0 }); }
   given() { while (this.hits < this.need) { this.hits++; this.one.takes(1); } this.phase = 'waits'; this.hold = 9; }
   /** it comes down on the stone he is on */ get here(): boolean { return this.phase === 'flies' && this.to === this.at && !this.hop && !this.burn; }
-  /** and a blow has it now */ get his(): boolean { return this.here && this.t >= this.flies - this.N.open; }
+  /** and a blow has it now */ get his(): boolean { return this.here && this.t >= this.flies - Math.min(FLOOR.most, (this.hits ? this.N.open : this.N.first) + this.landed * FLOOR.learns); }
   /** the stone it goes to, from the first light on */ get aims(): number | null { return this.phase === 'tells' || this.phase === 'flies' ? this.to : null; }
   get holds() { return !!this.burn; }
   private there(i: number) { const q = this.stones[i]; return !!q && Number.isNaN(q.gone); }

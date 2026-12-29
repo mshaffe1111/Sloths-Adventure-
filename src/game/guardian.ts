@@ -41,6 +41,8 @@ export interface GuardRoundRow {
   comes?: 'set' | 'stays' | 'walks';
   /** so many to get in this one, and on Easy, where the rounds are not alike. Unset: the row's */
   need?: number; easyNeed?: number;
+  /** [ENG-W5F] s from this one to the next, where the seams are not alike. Unset: the row's */
+  seam?: number;
   /** the view's room (GeneratedStage.room) */
   room?: { x0: number; x1: number; roams?: true };
 }
@@ -70,7 +72,7 @@ export interface GuardianRow {
 export const guardCard = (r: Pick<GuardianRow, 'name' | 'won'>): string => `${r.won ?? 'GOOD NIGHT'} · ${r.name.toUpperCase()}`;
 
 /** what a round may know of him this step */
-export interface GuardHim { x: number; y: number; vx: number; vy: number; grounded: boolean; facing: number; /** a thumb is on the glass, and pushes that way */ thumb: boolean; pushes: -1 | 0 | 1; /** [ENG-W5F] his blows so far, for a cast with `fists` */ swings?: number; /** [ENG-W5F] and which one is going on */ blow?: string }
+export interface GuardHim { x: number; y: number; vx: number; vy: number; grounded: boolean; facing: number; /** a thumb is on the glass, and pushes that way */ thumb: boolean; pushes: -1 | 0 | 1; /** [ENG-W5F] his blows so far, for a cast with `fists` */ swings?: number; /** [ENG-W5F] and which one is going on */ blow?: string; /** [ENG-W5F] he ducks */ ducks?: boolean }
 export interface GuardTell {
   /** he has one more (or so many) */
   got(n?: number): void;
@@ -100,6 +102,8 @@ export interface GuardRound {
   places?(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean;
   /** his thumb does nothing now */
   readonly holds?: boolean;
+  /** [ENG-W5F] he has seen the turn after this round before: it lasts only so long (s), nobody waits for its words, and a tap ends it. Unset: whole */
+  readonly brief?: number;
 }
 export type GuardPart = 'waits' | 'walks' | 'opens' | 'plays' | 'seam' | 'end' | 'over';
 export type GuardEvent = { what: 'round'; i: number; how: 'set' | 'stays' | 'walks' | 'back' } | { what: 'begins' | 'got' | 'given' | 'won' | 'end' | 'wins' } | { what: 'miss'; x: number; cost: 'heart' | 'free' } | { what: 'moment'; name: string } | { what: 'word'; word: GuardWord };
@@ -116,14 +120,14 @@ export class Guardian {
   word: { word: GuardWord; left: number; t: number; secs: number } | null = null;
   private safe = 0; /** misses one after the other, nothing got between them */ private running = 0; private stuck = 0; private idle = 0; private tries = 0; private gap = 0;
   private readonly freed = new Set<number>(); private readonly said = new Set<string>(); private readonly heard = new Set<string>(); private waiting: Array<{ word: GuardWord; t: number }> = []; private moments = 0; private lingers = 0; /** he was set down in the dark: it gets light again */ private dawns = false;
-  private out: GuardEvent[] = [];
+  private out: GuardEvent[] = []; private taps: number | null = null;
   constructor(readonly row: GuardianRow, readonly easy: boolean, rounds: readonly GuardRound[]) {
     this.rounds = rounds; this.needs = row.rounds.map((q) => (easy ? q.easyNeed ?? q.need ?? row.easyNeed : undefined) ?? q.need ?? row.need); this.hearts = row.hearts !== false && (!easy || !!row.easyHearts); this.count = row.rounds.map(() => ({ misses: 0, hearts: 0, lives: 0, given: false, t: 0 }));
   }
   get need() { return this.needs[this.i]; }
   get round() { return this.rounds[this.i]; }
   get at() { return this.row.rounds[this.i]; }
-  private get seam() { return this.row.seam?.secs ?? GUARD.seam; }
+  private get seam() { return this.round.brief ?? this.at.seam ?? this.row.seam?.secs ?? GUARD.seam; }
   /** how dark the picture is (0..1): into the seam's end, and out of it again */
   get dims(): number {
     if (!this.row.seam?.dark) return 0;
@@ -177,6 +181,7 @@ export class Guardian {
       if (G && this.have < this.need && (this.tries >= G.misses || this.stuck >= G.secs)) { C.given = true; this.have = this.need; this.round.given?.(); this.out.push({ what: 'given' }); this.waiting = []; this.word = null; this.speak('given'); }
       if (this.have >= this.need) { this.out.push({ what: 'won' }); if (!C.given) this.speak('won'); const last = this.i === this.rounds.length - 1; this.to(last ? 'end' : 'seam'); if (last) this.out.push({ what: 'end' }); }
     } else if (this.part === 'seam') {
+      if (this.round.brief !== undefined) { this.waiting.length = Math.min(this.waiting.length, 1); this.lingers = GUARD.lingers; const n = him.swings ?? 0; if (this.t > 0.4 && this.taps !== null && n !== this.taps) this.t = this.seam; this.taps = n; } else this.taps = null; // [ENG-W5F]
       // (what he says is read to its end before it goes dark, or on: at the most so long)
       if ((this.word || this.waiting.length) && this.t > this.seam - GUARD.dims - 0.001 && this.lingers < GUARD.lingers) { this.lingers += dt; this.t = this.seam - GUARD.dims - 0.001; }
       if (this.t >= this.seam) this.goes(this.i + 1, this.row.rounds[this.i + 1].comes ?? 'set'); }
@@ -220,7 +225,7 @@ export interface GuardianCast {
   /** THE HAND'S: what somebody does who knows the round, this moment (guardianPlay.ts makes a person of it) */
   knows?(g: Guardian, him: GuardHim): GuardDoes;
 }
-export interface GuardDoes { goes?: -1 | 0 | 1; jump?: boolean; punch?: boolean; /** both thumbs off */ off?: boolean }
+export interface GuardDoes { goes?: -1 | 0 | 1; jump?: boolean; punch?: boolean; /** [ENG-W5F] */ ducks?: boolean; /** both thumbs off */ off?: boolean }
 export const GUARDIANS: Record<string, GuardianCast> = {};
 
 /** WHAT IS WRONG WITH A ROW, in plain words; none: []. `story`: his entry in storyBosses.ts, for the card */

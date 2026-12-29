@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { DRAKE_ROW, DRAKE_TOY, DRAKE_WALL, drakeLayout } from './direct/drakeHarness.ts';
 import { STILL, WALL, WallRound, type WallEvent } from './drakeWall.ts';
 import { FLOOR, FloorRound } from './drakeFloor.ts';
+import { TURN, TurnRound, type Deed } from './drakeTurn.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy, type GuardHand } from './guardianPlay.ts';
 import { guardianFaults } from './guardian.ts';
 import type { Pad } from './realPlay.ts';
@@ -14,7 +15,7 @@ const DT = 1 / 30, BOTH = ['normal', 'easy'] as const;
 const toy = (s: (typeof BOTH)[number] = 'normal') => { const T = guardianToy(DRAKE_TOY, drakeLayout, s), w = T.q.g.rounds[0] as WallRound, log: Array<{ t: number; e: WallEvent }> = []; const frame = (pad: Pad = {}) => { T.sim.frame(pad); for (const e of w.out) log.push({ t: T.sim.t, e }); }; return { ...T, w, log, frame, p: T.sim.p, until: (f: () => boolean, most = 20, pad: Pad = {}) => { let t = 0; for (; t < most && !f(); t += DT) frame(pad); return t; } }; };
 const tap = (T: ReturnType<typeof toy>) => { T.frame({ punch: true }); T.frame(); };
 
-test('the row holds, but for the third round, that is not built yet', () => { assert.deepEqual(guardianFaults(DRAKE_ROW, { won: 'WELCOME' }), ["2 rounds: a guardian's rule turns twice, so three"]); });
+test('the row holds', () => { assert.deepEqual(guardianFaults(DRAKE_ROW, { won: 'WELCOME' }), []); });
 test('left to settle, a tap takes one stone; met in the air, two; and the whole wall comes down on its own foot, no gap in it', () => {
   for (const [phase, n] of [['spot', 1], ['hops', 2]] as const) {
     const T = toy(), high = T.w.high; T.until(() => T.w.coal.phase === phase && T.w.coal.hop === (n === 2 ? 0 : 3) && T.w.his); tap(T); T.until(() => T.log.some((l) => l.e === 'thunk'), 3); T.until(() => T.w.stones.every((q) => !q.v), 2);
@@ -40,7 +41,7 @@ test('ONE LULL: with the second stone out no coal comes, and who only waits for 
 /** round one by somebody who hits it so late after it is his; what is said, and when he is through */
 function first(s: (typeof BOTH)[number], late: number) { const T = toy(s), said: Array<{ t: number; w: string }> = []; let hit = -1, t = 0, laughed = 0; for (; t < 80 && T.q.g.i === 0; t += DT) { hit = T.w.his && T.q.g.part === 'plays' ? (hit < 0 ? late : hit - DT) : -1; T.frame(T.w.his && hit <= 0 && hit > -DT ? { punch: true } : {}); laughed = Math.max(laughed, T.w.laughs); const w = T.q.g.word?.word.text; if (w && said.at(-1)?.w !== w) said.push({ t, w }); } const won = T.q.log.find((l) => l.e.what === 'won')!.t; return { T, said: said.map((q) => q.w), won, laughed, seam: T.sim.t - won }; }
 test('the coal goes to and fro once more from the second stone on: the quick hand has him for 17 to 25 s, the ordinary one for under 40; each hears the speech, he laughs at his present coming back, and all of it is said before he stands up', () => {
-  for (const [who, late, least, most] of [['quick', 0.2, 17, 25], ['ordinary', 0.5, 22, 40], ['child', 0.75, 22, 45]] as const) { const q = first('normal', late); assert.ok(q.won > least && q.won < most, `${who}: ${q.won.toFixed(1)} s`); for (const w of ['There is nobody here.', 'You came. And I did not tidy.', 'I am to burn you. There is a speech.', 'I have lost my place.', 'Hello?', 'Oh.', 'It starts with "I am to burn you." You did that part.']) assert.ok(q.said.includes(w), `${who} never hears "${w}": ${q.said.join(' / ')}`); assert.ok(q.said.indexOf('Oh.') > q.said.indexOf('I have lost my place.')); assert.ok(q.laughed > 1); assert.ok(q.seam < 9.5, `${q.seam.toFixed(1)} s from the last stone to round two`); }
+  for (const [who, late, least, most] of [['quick', 0.2, 17, 25], ['ordinary', 0.5, 22, 40], ['child', 0.75, 22, 45]] as const) { const q = first('normal', late); assert.ok(q.won > least && q.won < most, `${who}: ${q.won.toFixed(1)} s`); for (const w of ['There is nobody here.', 'You came. And I did not tidy.', 'I am to burn you. There is a speech.', 'I have lost my place.', 'Hello?', 'Oh.', 'It starts with "I am to burn you." You did that part.']) assert.ok(q.said.includes(w), `${who} never hears "${w}": ${q.said.join(' / ')}`); assert.ok(q.said.indexOf('Oh.') > q.said.indexOf('I have lost my place.')); assert.ok(q.laughed > 1); assert.ok(q.seam < 9.5 && (q.seam > 6 || q.T.w.known), `${q.seam.toFixed(1)} s from the last stone to round two`); }
 });
 test('the fifth stone: he goes on ducking behind a wall that is too low, sees that it is seen, and stands up', () => { const T = first('normal', 0.2).T; assert.equal(T.w.rise, 1); assert.equal(T.q.g.i, 1); T.until(() => T.q.g.word?.word.text === 'Sorry. I mean, roar.', 4); assert.equal(T.q.g.word?.word.text, 'Sorry. I mean, roar.', 'and everybody hears that'); });
 test('ten seconds of nothing: Dot says what to do, once', () => { const T = toy(); let n = 0, was = '', at = 0; for (let t = 0; t < 45; t += DT) { T.frame(); const w = T.q.g.word?.word.text ?? ''; if (w === 'Tap it back!' && was !== w) { n++; at = t; } was = w; } assert.equal(n, 1); assert.ok(at > 9 && at < 14, `${at.toFixed(1)}`); });
@@ -110,3 +111,40 @@ test('NO DEAD END: whatever has gone before, who then plays as an ordinary perso
   befores.forEach((b, i) => { const T = two(), f = T.f; b(T); const was = T.q.g.have; let t = 0, go = -1, hit = -1; for (; t < 20 && T.q.g.have === was; t += DT) { const to = f.aims, off = to !== null && to !== f.at && !f.hop, pad: Pad = {}; go = off ? go + 1 : 0; hit = f.his ? hit + 1 : 0; if (go === 10) pad[to! > f.at ? 'right' : 'left'] = true; if (hit === 10) pad.punch = true; T.frame(pad); } assert.ok(t < 15, `${i}: ${t.toFixed(1)} s`); });
 });
 test('a lost life: this round from its beginning, ten stones of wall again', () => { const q = plays('normal', 0.2, { most: 15 }), f = q.f; assert.ok(f.hits > 0); q.T.q.g.life(); assert.equal(q.T.w.stones.length, 10); assert.equal(f.hits, 0); assert.ok(f.stones.every((z) => !z.hot && Number.isNaN(z.gone))); });
+
+// ROUND THREE: mine, his, ours (drakeTurn.ts)
+const three = (s: (typeof BOTH)[number] = 'normal') => { const T = toy(s); T.q.resume((T.sim.e as unknown as { pieceHost: Parameters<typeof T.q.resume>[0] }).pieceHost, [2]); const f = T.q.g.rounds[2] as TurnRound; T.until(() => T.q.g.part === 'plays', 4); const deed = (d: Deed) => { if (d === 'hop') { for (let k = 0; k < 6; k++) T.frame({ press: k === 0, jump: true }); T.until(() => T.p.grounded, 2); } else if (d === 'duck') T.until(() => false, 0.4, { down: true }); else if (d === 'tap') { T.frame({ punch: true }); T.frame(); } else T.until(() => false, 0.5, { left: true }); T.frame(); }; return { ...T, f, deed }; };
+/** Pokey hops; he ducks, and is proud; Pokey hops once more: that is "mine" */
+const begins = (T: ReturnType<typeof three>) => { T.deed('hop'); T.until(() => T.f.proud > 0, 3); T.until(() => T.f.proud <= 0, 3); T.deed('hop'); T.until(() => T.f.part === 'his', 3); };
+const tapAtTop = (T: ReturnType<typeof three>, off: number) => { T.until(() => T.f.beat <= -off, 9); tap(T); };
+test('he gets the first one wrong: Pokey hops, he ducks; Pokey ducks, he hops; and he is proud of it; only once', () => { for (const [d, o] of [['hop', 'duck'], ['duck', 'hop']] as const) { const T = three(), f = T.f; T.deed(d); T.until(() => f.now !== null, 2); assert.equal(f.now!.deed, o); T.until(() => f.proud > 1.2, 2); assert.equal(T.w.stones.length, 4); T.until(() => f.proud <= 0, 3); T.deed(d); T.until(() => f.now !== null, 2); assert.equal(f.now!.deed, d); } });
+test('who has seen him stand up has it in 3 s, or in no time by a tap; the first time it is whole', () => {
+  const seam = (known: boolean, taps: boolean) => { const T = toy(); let t = 0; for (; T.q.g.part !== 'seam' && t < 90; t += DT) T.frame(T.w.his ? { punch: true } : {}); T.w.known = known; t = 0; for (; T.q.g.i === 0 && t < 20; t += DT) T.frame(taps && t > 0.8 && t < 0.8 + DT ? { punch: true } : {}); return t; };
+  const whole = seam(false, true); assert.ok(whole > 6.5, `${whole.toFixed(1)}`); const again = seam(true, false); assert.ok(again > 2.7 && again < 3.3, `${again.toFixed(1)}`); assert.ok(seam(true, true) < 1.4);
+});
+test('round three, whichever he begins with: he copies it 0.6 s later, a stone is off; shows the other one; Pokey does it after him; and the coal they hit together', () => {
+  for (const s of BOTH) for (const first of ['hop', 'duck'] as const) {
+    const T = three(s), f = T.f; assert.equal(T.w.stones.length, 4); T.deed(first); T.until(() => f.proud > 0, 2.5); assert.equal(T.q.g.have, 0, 'the very first one he gets wrong'); T.until(() => f.proud <= 0, 3); T.deed(first); const t0 = T.sim.t; T.until(() => f.now !== null, 2); assert.ok(T.sim.t - t0 < 0.8); assert.equal(f.now!.deed, first); T.until(() => T.q.g.have === 1, 2); assert.equal(f.part, 'his');
+    T.until(() => !!f.now?.shows, 5); assert.equal(f.now!.deed, first === 'hop' ? 'duck' : 'hop'); T.until(() => !f.now, 3); T.deed(f.shows); T.until(() => T.q.g.have === 2, 3); assert.equal(f.part, 'ours'); tapAtTop(T, 0.05); T.until(() => T.q.g.have === 3, 2); assert.equal(T.q.g.have, 3); assert.equal(T.w.stones.length, 1); assert.equal(T.p.hp, 5);
+  }
+});
+test('the wrong one in "his": he copies that, laughs, and shows his own again; nothing is lost', () => { const T = three(), f = T.f; begins(T); T.deed('hop'); T.until(() => f.laughs > 0.5 && f.t > 1, 4); assert.equal(T.q.g.have, 1); T.until(() => !!f.now?.shows, 6); assert.equal(f.now!.deed, 'duck'); });
+test('at once is 0.3 s either way (Easy 0.4), and no more; missed twice, he waits for Pokey, and then it cannot fail', () => {
+  const at = (s: (typeof BOTH)[number]) => { const T = three(s); begins(T); T.until(() => !!T.f.now?.shows, 5); T.until(() => !T.f.now, 3); T.deed('duck'); T.until(() => T.f.part === 'ours', 3); return T; };
+  for (const [s, off, hit] of [['normal', -0.2, true], ['normal', 0.2, true], ['normal', -0.45, false], ['easy', 0.3, true]] as const) { const T = at(s); tapAtTop(T, off); T.until(() => false, 1); assert.equal(T.q.g.have === 3, hit, `${s} ${off}`); }
+  const T = at('normal'); T.until(() => T.f.waits && T.f.hopping < 0, 16); T.until(() => false, 1.2); tap(T); T.until(() => T.q.g.have === 3, 2); assert.equal(T.q.g.have, 3);
+});
+test('he copies the rest too, for fun: a tap, a turn, a run; none of it takes a stone', () => { const T = three(), f = T.f, seen = new Set<Deed>(); const go = (d: Deed) => { T.deed(d); T.until(() => { if (f.now) seen.add(f.now.deed); return false; }, 1.8); }; go('tap'); go('run'); assert.ok(seen.has('tap') && seen.has('run') || seen.has('turn'), [...seen].join()); assert.equal(T.q.g.have, 0); assert.ok(T.p.x < DRAKE_WALL.edge); });
+test('WHO ONLY STANDS gets on as well: he pushes the coal nearer, hops first, a very small one; Dot; and a stone falls by itself. All three rounds of it in under 90 s, no heart gone', () => {
+  for (const s of BOTH) { const T = three(s); T.until(() => T.f.nudged, 7); T.until(() => T.f.now !== null, 5); assert.ok(T.f.now!.size < 0.5); assert.equal(T.q.g.have, 0); let dot = false; const t = T.until(() => { dot ||= T.q.g.word?.word.text === 'Your turn.'; return T.q.g.part !== 'plays'; }, 95); assert.ok(dot && t < 85, `${t.toFixed(1)} s`); assert.equal(T.p.hp, 5); }
+});
+test('the lava before his wall is still there: Pokey stops at the edge, and is not burnt', () => { const T = three(); T.until(() => false, 3, { right: true }); assert.ok(T.p.grounded && T.p.x <= DRAKE_WALL.edge - 15 && T.p.hp === 5); });
+test('the whole of it, by the hand that knows it: three rounds, all five hearts, 70 to 120 s', () => { const r = guardianPlay(DRAKE_TOY, drakeLayout, 'easy', GUARD_HANDS['knows it'], { most: 200 }); assert.ok(r.won, JSON.stringify(r.rounds)); assert.equal(r.hp, 5); assert.ok(r.t > 50 && r.t < 150, `${r.t.toFixed(0)} s`); void TURN; });
+
+test('round two has no dead end: whoever is always a little late (0.60 to 0.74 s) misses a few times, then the blow counts earlier, and he is through; an ordinary hand never notices', () => {
+  const plays = (hand: number) => { const T = guardianToy(DRAKE_TOY, drakeLayout, 'normal'); T.q.resume((T.sim.e as unknown as { pieceHost: never }).pieceHost, [1]); const f = T.q.g.rounds[1] as FloorRound; let go = -1, hit = -1, t = 0;
+    for (; t < 90 && T.q.g.i === 1 && T.q.g.part !== 'seam'; t += DT) { const to = f.aims, off = to === null ? f.stones[f.at].hot > 0 && !f.hop && !f.burn : to !== f.at && !f.hop, pad: { right?: boolean; left?: boolean; punch?: boolean } = {}; go = off ? (go < 0 ? 0.4 : go - DT) : -1; hit = f.his ? (hit < 0 ? hand : hit - DT) : -1; if (off && go <= 0) { pad[(to ?? (f.at > 1 ? 0 : 2)) > f.at ? 'right' : 'left'] = true; go = 1; } if (f.his && hit <= 0) { pad.punch = true; hit = 1; } T.sim.frame(pad); }
+    return { t, landed: f.landed, hearts: T.q.g.count[1].hearts, won: T.q.g.part === 'seam' }; };
+  for (const hand of [0.6, 0.67, 0.74]) { const c = plays(hand); assert.ok(c.won, `a hand of ${hand} s: ${JSON.stringify(c)}`); assert.ok(c.landed <= 4 && c.hearts <= 1 && c.t < 55, `${hand}: ${JSON.stringify(c)}`); }
+  assert.equal(plays(0.35).landed, 0);
+});

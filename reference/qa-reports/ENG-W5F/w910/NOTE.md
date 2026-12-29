@@ -1,6 +1,6 @@
 # 9-10, the Magma Drake: the gray toy (ENG-W5F, Tue 12-29)
 
-Rounds one and two, and doing nothing, on the guardians' frame. Page: `python3 tools/testlink/build.py --toy w910` (Menu: Round one, Round two; round three is not built). Rules `src/game/drakeWall.ts` and `drakeFloor.ts`, picture `drakeWallArt.ts`, row and cast `src/game/direct/drakeHarness.ts`, tests `src/game/drakeWall.test.ts`. The coal of round one is ENG-W9FIRE's `tapCoal.ts` (6c2bd621b5) with one new field, `ends`.
+All three rounds, and doing nothing, on the guardians' frame. Page: `python3 tools/testlink/build.py --toy w910` (Menu: Round one, two, three). Rules `src/game/drakeWall.ts` and `drakeFloor.ts`, picture `drakeWallArt.ts`, row and cast `src/game/direct/drakeHarness.ts`, tests `src/game/drakeWall.test.ts`. The coal of round one is ENG-W9FIRE's `tapCoal.ts` (6c2bd621b5) with one new field, `ends`.
 
 ## Mine, not in the design (each can go)
 **Round one**
@@ -26,11 +26,19 @@ Rounds one and two, and doing nothing, on the guardians' frame. Page: `python3 t
 - Whatever his thumb does while a coal comes down on his stone is the blow. Only a push of more than 0.25 s is a hop.
 - 9-5's `FlipStep` is not used: the stones here do less.
 
+- A blow counts from 0.55 s before it lands (the first stone 0.72); each coal that lands on him makes that 0.07 s earlier, up to 0.9: a child's hand misses about once, and nobody hangs.
+
+**Round three**
+- Pokey hops or ducks, he copies after 0.6 s. The first one he gets wrong (hop: he ducks) and is proud of it: no stone, the next is right.
+- Then he shows the other one and Pokey copies; then both hit the coal on its third hop. One stone stays.
+- He copies a run, a turn and a tap as well, for fun. Who does nothing gets there too, slowly.
+- Who has seen the talk between one and two has it in 3 s, or ends it with a tap.
+
 ## Hooks in the frame
 `guardian.ts`, `guardianPiece.ts`: `fists` (a cast keeps his punch), `steps` (sound and dust each step), `GuardHim.swings` and `.blow`.
 
 ## Pictures, by real touch (`film.mjs`)
-`round-one.webp` (both rounds' turn as well), `round-two.webp`, `round-two-missed.webp` (right held for ever).
+`round-one.webp` (both rounds' turn as well), `round-two.webp`, `round-two-missed.webp` (right held for ever), `round-three.webp`.
 
 ## Not there
-Round three, the scene before, the end. The page says WELCOME when round two is won.
+The scene before, the end. The page says WELCOME when round three is won.
