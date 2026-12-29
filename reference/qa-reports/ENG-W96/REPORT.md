@@ -13,9 +13,9 @@ Branch `t-eng-w7face`, hash: see the last section. To play: `python3 tools/testl
 | 1 | the mum calls, and stays | he runs off without having been lifted: one sigh, she looks at him, and her paws go up at that moment, not up to 2.6 s later. She calls again after 5 s at the soonest. She waits there for ever, and the picture keeps her in it up to 385 px off (upright is 440 wide) | test "he runs off from who would lift him"; pictures upright and sideways |
 | 2 | a cat takes the mud from behind too | the reach is as long as his picture: whoever touches it in mud has been noticed, left or right. Without mud he bumps no further than before | test "from either side" |
 | 3 | the hot tiles of place 11 | the edge of the pool is cool ground for 65 px more, on the side he comes back to; the first hot tile after the pool is that much later | played; the heat rule's own tests |
-| 4 | the pointing arm | @ARM@ | |
+| 4 | the pointing arm | ART-W6: it grows out of the far shoulder, from behind the cheek; the face stays clear | pictures |
 | 5 | "+100" never on his face | it starts 104 px over his feet when he picks something at his own place | test: all the petals of the level; without the change it fails at 44 px |
-| 6 | trousers in the roll and on the climb | @TROUSERS@ | |
+| 6 | trousers in the roll and on the climb | ART-W6: they stay on through the somersault both ways, up the tail, and on his back after a bump. In mud his face is clean and a thin light line runs round him | pictures |
 | | the cloud at the door | it drifts back as he nears the door, so its top is seen | pictures |
 
 ## The dead end behind the coat, and how it is tested now
