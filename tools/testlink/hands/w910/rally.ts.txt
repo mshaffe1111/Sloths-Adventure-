@@ -1,0 +1,26 @@
+import './headlessDom.ts';
+import { DRAKE_ROW, DRAKE_TOY, drakeLayout } from './direct/drakeHarness.ts';
+import { guardianToy } from './guardianPlay.ts';
+import type { FloorRound } from './drakeFloor.ts';
+import { WALL } from './drakeWall.ts';
+import type { Pad } from './realPlay.ts';
+const DT = 1 / 30;
+let sd = 1; const R = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }, N = () => { let s = 0; for (let i = 0; i < 6; i++) s += R(); return (s - 3) / 0.707; };
+// a hand: eye (s till it hops after a light), wob, hit: so long before the landing it wants to tap, hw its spread, slip: how often it looks elsewhere (and is 0.7 s late, or forgets the tap)
+const HANDS: Record<string, [number, number, number, number, number]> = { sure: [0.3, 0.05, 0.3, 0.05, 0], ordinary: [0.42, 0.1, 0.25, 0.1, 0.05], 'ordinary, early': [0.42, 0.1, 0.4, 0.1, 0.05], child: [0.65, 0.18, 0.25, 0.18, 0.15], 'small child': [0.85, 0.2, 0.3, 0.25, 0.25] };
+for (const s of ['easy'] as const) for (const v of (s === 'easy' ? ['A as it is', 'D second coal comes back', 'D+ and five stones'] : ['A as it is', 'E close only in a rally, till one landed'])) {
+  (globalThis as any).MINE = v[0]; (globalThis as any).EZ = v[0] === 'D'; (DRAKE_ROW.rounds[1] as any).easyNeed = v[1] === '+' ? 5 : 4; (WALL as any).easyStones = v[1] === '+' ? 13 : 12; if (v[0] === 'B') (DRAKE_ROW as any).firstFree = false; else delete (DRAKE_ROW as any).firstFree;
+  for (const [who, [eye, wob, hit, hw, slip]] of Object.entries(HANDS)) { let H = 0, T0 = 0, B = 0, S = 0, L = 0, W = 0, zero = 0, best = 0, one = 0; const n = 200, hs: number[] = [];
+    for (let k = 0; k < n; k++) { sd = 1000 + k * 77; const T = guardianToy(DRAKE_TOY, drakeLayout, s), g = T.q.g; (T.q as any).resume((T.sim.e as any).pieceHost, [1]); T.sim.frame({}); if (g.i !== 1) throw new Error('round'); const f = g.rounds[1] as FloorRound;
+      let key = '', due = 0, at = 0, slipT = false, tapped = false, redAt = -1, backs = 0, was = '', sank = 0, wb = false, t = 0, on = 0, late = 0;
+      for (; t < 150 && (g.i === 1 && g.part !== 'seam') && T.sim.p.hp > 0; t += DT) { const pad: Pad = {}; if (g.part === 'plays') on += DT;
+        const go = f.phase === 'tells' || f.phase === 'flies' || f.phase === 'back', kk = go ? (f.phase === 'back' ? 'r' : f.rally ? 'r' : 'c') + f.rally + f.to : 'w'; if (kk !== key) { key = kk; const sl = R() < slip; due = t + Math.max(0.2, eye + wob * N()) + (sl ? 0.7 : 0); at = Math.max(-0.05, hit + hw * N()); slipT = R() < slip; tapped = false; }
+        if (f.phase === 'back' && was !== 'back') backs++; was = f.phase; if (f.burn && !wb) sank++; wb = !!f.burn;
+        const red = f.stones[f.at].hot > 0; if (!red) { redAt = -1; } else if (redAt < 0) { redAt = t; late = Math.max(0.2, eye + wob * N()) + (R() < slip ? 0.7 : 0); }
+       
+        if (go && f.show !== 'on' && f.to !== f.at && !f.hop && !f.burn && t >= due) { pad[f.to > f.at ? 'right' : 'left'] = true; due = t + 0.2; }
+        else if (f.phase === 'flies' && f.here && f.show !== 'on' && !slipT && !tapped && f.flies - f.t <= at) { pad.punch = true; tapped = true; }
+        else if (red && f.lit === null && !f.hop && !f.burn && t - redAt >= late) { pad[f.at > 1 ? 'left' : f.at < 1 ? 'right' : (Number.isNaN(f.stones[0].gone) && !f.stones[0].hot ? 'left' : 'right')] = true; redAt = t; late = 0.4; }
+        T.sim.frame(pad); if (pad.left || pad.right || pad.punch) { T.sim.frame({}); t += DT; } }
+      const c = g.count[1].hearts; hs.push(c); H += c; T0 += on; B += backs; S += sank; L += f.landed; W += f.whiffs; best += f.best; if (!backs) zero++; if (c > 2) one++; }
+    console.log(`${s} ${v.padEnd(41)} ${who.padEnd(16)} ${(T0 / n).toFixed(0).padStart(3)} s  returns ${(B / n).toFixed(1)}  longest ${(best / n).toFixed(1)}  on him ${(L / n).toFixed(1)} beside ${(W / n).toFixed(1)} sank ${(S / n).toFixed(2)}  HEARTS ${(H / n).toFixed(2)} returns seen by ${n - zero} of ${n} (most ${Math.max(...hs)}, over two ${one})`); } }
