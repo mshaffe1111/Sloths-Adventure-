@@ -19,7 +19,7 @@ export const CAT = {
   throw: { vx: 440, vy: 540, g: 1500, from: 48, bounce: 0.34, keeps: 0.5, rolls: 700, home: 0.75 },
   /** so near his landing is on Pokey (px) */ lands: 78, /** so near he takes the light up again (px) */ takes: 26,
   /** a mushroom: half its cap, half its stem, and so near its middle he stands under it (px) */ cap: { half: 78, stem: 14, under: 55 },
-  /** from the second pounce of round one on he is too proud, for so long (s) */ proud: 2.8,
+  /** from the second pounce of round one on he is too proud, for so long (s) */ aloof: 2.8,
   /** with the light in his mouth: so many times he is off again, so fast (px/s), so far from Pokey, both in the picture (px); so near he lets Pokey come (px); and so long he waits for him (s) */ steals: { times: [3, 4, 5], runs: 400, far: 400, near: 135, waits: 7 },
   /** round three, spot by spot: so long his eyes are not really shut yet (s); and when he blinks them shut for a moment before that */ sly: [{ till: 0.15, blinks: [] }, { till: 2.4, blinks: [[0.75, 1], [1.6, 1.85]] }, { till: 4.4, blinks: [[0.2, 0.65], [1.2, 1.7], [2.2, 2.7], [3.3, 3.75]] }] as ReadonlyArray<{ till: number; blinks: ReadonlyArray<readonly [number, number]> }>,
   /** the way he leaps: so long, and so much longer for the way (s, s/px) */ leap: { least: 0.4, per: 1 / 1500 },
@@ -140,7 +140,7 @@ export class CatHall {
         if (b.mode === 'rests' && Math.abs(b.x - this.x) > C.keeps.sees) { this.x += Math.sign(b.x - this.x) * C.steals.runs * dt; break; }
         if (b.mode === 'rests' && this.t > 0.2) { if (this.round === 0 && this.pounces >= 1) this.to2('aloof'); else this.wiggles(b.x, b.on, this.pounces ? n.wiggle : n.first); } else if (b.mode === 'held' || b.mode === 'lies') this.to2('sits'); break;
       // (he will not. He does not even look. ... Oh, his tail)
-      case 'aloof': this.d = b.x < this.x ? 1 : -1; if (b.mode !== 'rests') this.to2('watches'); else if (this.t > C.proud) { face(b.x); this.wiggles(b.x, b.on, n.wiggle); } break;
+      case 'aloof': this.d = b.x < this.x ? 1 : -1; if (b.mode !== 'rests') this.to2('watches'); else if (this.t > C.aloof) { face(b.x); this.wiggles(b.x, b.on, n.wiggle); } break;
       case 'wiggles': {
         face(this.to); const has = b.mode === 'held'; if (b.mode === 'flies') { this.to2('watches'); break; }
         // (he has taken it up again under his eyes: then it is he)

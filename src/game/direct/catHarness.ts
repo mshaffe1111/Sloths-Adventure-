@@ -33,7 +33,8 @@ export const CAT_CAST: GuardianCast = {
     const H = hallOf(g), b = H.bead, up = v.h > v.w, most = up ? 590 : 1000, xs = [p.x - 30, p.x + 30], add = (x0: number, x1: number) => { const a = Math.min(xs[0], x0), z = Math.max(xs[1], x1); if (z - a <= most) { xs[0] = a; xs[1] = z; } }, head = H.x + H.d * 118;
     // (his face before the rest of him: under his paw there is nothing, and that has to be seen)
     if (H.mode === 'leaps' || H.mode === 'wiggles' || H.mode === 'aloof') add(H.to - 30, H.to + 30 + 50 * H.d); if (b.mode !== 'under' && b.h > -50) add(b.x - 24, b.x + 24); add(Math.min(H.x, head), Math.max(H.x, head)); add(Math.min(H.x - 110 * H.d, head), Math.max(H.x - 110 * H.d, head));
-    return { x0: Math.max(H.R.x0, xs[0]), x1: Math.min(H.R.x1, xs[1]), y0: F - (up ? 330 : 300), y1: F + 50, wide: 1.52, foot: 0.62, rate: 2.5 };
+    const high = Math.max(...H.R.caps.map((c, k) => (H.wants(k) && Math.abs(c.x - p.x) < 520 ? c.high + 36 : 0)), H.h + 100, 170);
+    return { x0: Math.max(H.R.x0, xs[0]), x1: Math.min(H.R.x1, xs[1]), y0: F - (up ? 330 : high), y1: F + (up ? 50 : 10), wide: 1.52, foot: 0.62, rate: 2.5, near: true };
   },
   draw(c, layer, host, g) {
     const H = hallOf(g), over = H.mode === 'leaps' || H.flat < 1.2;

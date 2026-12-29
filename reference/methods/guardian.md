@@ -11,6 +11,12 @@ The frame is `src/game/guardian.ts`; its header says what it does and why. The g
 
 **Play it by hand code.** Give the cast `knows` (what somebody does who knows the round, right now) and call `guardianPlay(id, layout, setting, GUARD_HANDS.child, { from: 1, one: true })`. It reports time, misses, hearts, lives and what was given, round by round. The three hands are assumed people, not measured ones.
 
+**On the glass:** `node tools/testlink/guardplay.mjs <toy> <out dir> who=quick,ordinary,child,impatient,sloppy,blind ways=upright,sideways [easy] stills=5` plays the built page whole by real touches. Your page is five lines on `src/toy/GuardianPage.tsx` (see `CatToyApp.tsx`).
+
+**Sideways too small?** Return `near: true` with the box from `look`: the view then comes in as far as the box allows, Pokey 60 px or taller. At 844 x 390 it holds about 1020 by 265.
+
+**Also there since 12-29:** `tap` (a sloppy touch that came to nothing counts as one), `turn`, `rests` (the picture goes on between rounds), `goesOn` (the seam waits), `need` for each round, `cue` words.
+
 **The toy page:** `python3 tools/testlink/build.py --toy guardian`.
 
 7-10 and 8-10 keep their own frames and are not on this one.

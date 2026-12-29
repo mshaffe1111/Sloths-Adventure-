@@ -26,7 +26,7 @@ export function drawBead(c: C, H: CatHall, t: number, part: 'both' | 'shine' | '
   const b = H.bead; if (b.mode === 'under' || b.h < 0) return; const y = H.R.floor - b.h, out = H.mode === 'flat' ? Math.max(0, 1 - Math.max(0, H.t - CAT.pat) * 5) : 1; if (out <= 0) return;
   if (part !== 'bead') glow(c, b.x, y, b.mode === 'last' ? 60 : 125 + 5 * Math.sin(t * 6), 0.6 * out); if (part === 'shine') return; c.fillStyle = K.glow; c.strokeStyle = K.ink; c.lineWidth = 2.5; c.beginPath(); c.arc(b.x, y, b.mode === 'last' ? 6 : 11, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#ffffff'; c.beginPath(); c.arc(b.x - 3, y - 4, 3, 0, 7); c.fill();
 }
-interface Pose { /** his shoulders and his hips over the floor (px) */ front: number; back: number; /** how long he is */ long: number; /** his hips to the side: the wiggle */ sway: number; head: number; /** his pupils, 0 slits to 1 all black */ wide: number; shut?: number; ears: number; tail: number; paw: number; lick?: number; at?: number; ask?: boolean; walk?: number; you?: boolean; /** one eye open: he is only washing, you see */ peeks?: boolean; /** he looks the other way */ proud?: boolean }
+interface Pose { /** his shoulders and his hips over the floor (px) */ front: number; back: number; /** how long he is */ long: number; /** his hips to the side: the wiggle */ sway: number; head: number; /** his pupils, 0 slits to 1 all black */ wide: number; shut?: number; ears: number; tail: number; paw: number; lick?: number; at?: number; ask?: boolean; walk?: number; you?: boolean; /** one eye open: he is only washing, you see */ peeks?: boolean; /** he looks the other way */ aloof?: boolean }
 /** what he is doing now, as a pose */
 export function poseOf(H: CatHall, t: number): Pose {
   const p: Pose = { front: 58, back: 60, long: 128, sway: 0, head: 0, wide: 0.35, ears: 0, tail: 0.25 * Math.sin(t * 1.6), paw: 0 }, T = H.t;
@@ -37,7 +37,7 @@ export function poseOf(H: CatHall, t: number): Pose {
   if (H.mode === 'runs') return { ...p, front: 56 + 8 * Math.sin(T * 16), back: 56 - 8 * Math.sin(T * 16), long: 146, walk: T * 17, head: -8, wide: 0.6, ears: 0.4, tail: 0.7 };
   if (H.mode === 'dares') return { ...p, front: 30, back: 70, long: 120, sway: 0.7 * Math.sin(T * 9), head: 4, wide: 0.9, ears: 1, tail: 1.1 * Math.sin(T * 9) };
   if (H.mode === 'walks') return { ...p, front: 52, back: 52, walk: t * 7, wide: 0.5 };
-  if (H.mode === 'aloof') return { ...p, front: 74, back: 44, long: 100, head: -10, shut: T > 0.9 ? 0.45 : 1, wide: 0.2, ears: T > 0.9 ? -0.7 : 0.2, tail: 1.2 * Math.sin(T * (7 + 7 * T)), proud: true };
+  if (H.mode === 'aloof') return { ...p, front: 74, back: 44, long: 100, head: -10, shut: T > 0.9 ? 0.45 : 1, wide: 0.2, ears: T > 0.9 ? -0.7 : 0.2, tail: 1.2 * Math.sin(T * (7 + 7 * T)), aloof: true };
   // (spot by spot: he washes; he washes, and looks; he nods)
   if (H.mode === 'washes' && H.spots === 2) return { ...p, front: 56, back: 38, long: 106, shut: H.sees ? 0.35 : 1, head: H.sees ? 0 : 18 + 2 * Math.sin(T * 2), ears: H.sees ? 1 : -0.4, wide: 0.3, tail: 0.1 * Math.sin(t) };
   if (H.mode === 'washes') return { ...p, front: 62, back: 40, long: 104, shut: 1, peeks: H.sees && H.spots > 0, paw: 0.9, lick: Math.sin(T * 9), head: 6, wide: 0.8 };
@@ -68,7 +68,7 @@ export function drawCat(c: C, H: CatHall, t: number) {
   c.fillStyle = K.far; for (const [a, b] of [[0.18, -4], [0.36, 6], [0.5, -7], [0.66, 3]] as const) { c.beginPath(); c.ellipse(hx + (sx - hx) * a, hy + (sy - hy) * a + b, 7, 5, 0.3, 0, 7); c.fill(); }
   if (!flat) { leg(hx + 2, hy + 14, 0, K.fur, true); if (P.paw < 0.3) leg(sx - 2, sy + 14, 3.1, K.fur, false); }
   // his head: big, low, and all of it on the light
-  const X = sx + 30, Y = Math.min(-24, sy - 14 + P.head) + (P.lick ? 3 * P.lick : 0), dx = (H.eyes.x - H.x) * H.d - X, dy = (F - H.eyes.h) - (F - H.h) - Y, far = Math.hypot(dx, dy) || 1, ex = P.you || P.proud ? 0 : (dx / far) * 4.5, ey = P.you || P.proud ? 0 : (dy / far) * 4;
+  const X = sx + 30, Y = Math.min(-24, sy - 14 + P.head) + (P.lick ? 3 * P.lick : 0), dx = (H.eyes.x - H.x) * H.d - X, dy = (F - H.eyes.h) - (F - H.h) - Y, far = Math.hypot(dx, dy) || 1, ex = P.you || P.aloof ? 0 : (dx / far) * 4.5, ey = P.you || P.aloof ? 0 : (dy / far) * 4;
   c.save(); c.translate(X, Y); c.rotate(P.you ? 0.1 : P.ask ? 0.22 * Math.sin(H.t * 3) : 0); c.lineWidth = 3.5; c.strokeStyle = K.ink; c.fillStyle = K.fur;
   for (const s of [-1, 1]) { const a = s * (20 + (P.ears < 0 ? 8 : 0)), up = -34 - 7 * P.ears; c.fillStyle = K.fur; c.beginPath(); c.moveTo(a - 13, -18); c.quadraticCurveTo(a - 9 + s * 4, up, a + s * 5, up - 2); c.quadraticCurveTo(a + 12, up + 6, a + 13, -14); c.closePath(); c.fill(); c.stroke(); c.fillStyle = K.in; c.beginPath(); c.ellipse(a + s * 2, -23, 4.5, 7, 0, 0, 7); c.fill(); }
   c.fillStyle = K.fur; c.beginPath(); c.ellipse(0, 0, 37, 31, 0, 0, 7); c.fill(); c.stroke();
