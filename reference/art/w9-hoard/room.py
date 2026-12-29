@@ -47,11 +47,34 @@ def pipe(n):
     if n == 'cap': s = P(40, 100, 20, 8); s.fill(s.box(-12, -3, 12, 87, 5), col(156, 92, 66), bevel=5, tex=.06); s.lay(col(255, 200, 150), np.clip(1 - np.abs(s.x + 6) / 2, 0, 1) * np.clip((s.a - .9) * 10, 0, 1) * .25); s.lay(INK, np.clip(1 - np.abs(s.y - 42) / 24, 0, 1) * 0); return s
     s = P(60, 100, 0, 8); y = s.y; c = np.broadcast_to(col(156, 92, 66), s.c.shape); v = np.clip(y / 84, 0, 1); tile = lambda q, seed: (lambda z: cv2.GaussianBlur(np.hstack([z] * 3), (0, 0), q * K)[:, z.shape[1]:2 * z.shape[1]])(np.random.default_rng(seed).normal(0, 1, s.a.shape).astype(np.float32)); m = tile(2.2, 5); m /= m.std(); c = c * (1.18 - .75 * v ** 1.6 + .05 * m)[..., None]; c = c + (np.array((255, 226, 190.)) - c) * (np.exp(-((y - 10) / 5) ** 2) * .34)[..., None]
     s.lay(c, np.where((y >= 0) & (y <= 84), 1, 0)); w = 2 * math.pi / 60; lo = 46 + 2.4 * np.sin(s.x * w * 2 + 1) + 1.4 * np.sin(s.x * w * 5); hi = 80 + 1.2 * np.sin(s.x * w * 3); gap = np.minimum(y - lo, hi - y); s.lay(INK, np.clip(gap + 2.6, 0, 1)); s.lay(col(226, 150, 108), np.clip(gap + 1., 0, 1) * np.clip((hi - 6 - y) / 4, 0, 1) * .8); inside = col(62, 38, 38) * (1.2 - .5 * np.clip((y - lo) / 34, 0, 1))[..., None]; s.lay(inside, np.clip(gap, 0, 1)); s.lay(col(116, 74, 60), np.clip(gap, 0, 1) * np.clip((y - hi + 5) / 2, 0, 1)); s.lay(INK, np.clip(1.9 - np.abs(y - .2), 0, 1)); s.lay(INK, np.clip(1.9 - np.abs(y - 84), 0, 1)); s.lay(INK, np.clip(1 - np.abs(s.x - 30) / .9, 0, 1) * (y > 2) * (y < lo - 3) * .4); return s
+def wrapx(s, q, seed): z = np.random.default_rng(seed).normal(0, 1, s.a.shape).astype(np.float32); n = cv2.GaussianBlur(np.hstack([z] * 3), (0, 0), sigmaX=q[0] * K, sigmaY=q[1] * K)[:, z.shape[1]:2 * z.shape[1]]; return n / n.std()
+def beam():
+    """60 of a floor of boards, 24 thick, seen from its edge (0, 0: the walked line); it meets itself. Under it the ends of the joists"""
+    s = P(60, 40, 0, 6); g = .8 * np.sin(s.y * 1.6 + 1.2 * np.sin(s.x * 2 * math.pi / 60 + 1)) + .5 * wrapx(s, (7, .7), 3); y = s.y; c = WOOD * .84 * (1 + .09 * g)[..., None]; c = c * (1 - .34 * np.clip((y - 3) / 14, 0, 1))[..., None]; c = c + (col(255, 222, 170) - c) * (np.exp(-((y - 1.6) / 1.3) ** 2) * .45)[..., None]; s.lay(c, (y >= 0) & (y <= 14)); s.lay(INK, np.clip(1.9 - np.abs(y), 0, 1)); s.lay(INK, np.clip(1.7 - np.abs(y - 14.4), 0, 1))
+    for x in (0, 30, 60): s.lay(INK, np.clip(1.1 - np.abs(s.x - x), 0, 1) * (y > 0) * (y < 14) * .8)
+    [s.lay(col(196, 204, 210), s.disc(x, 4.6, 1.3) * 2) for x in (5, 25, 35, 55)]
+    for x in (15, 45): s.fill(s.box(x - 6, 15, x + 6, 26, 1.4), WOOD * .6, bevel=2.4, ink=1.8, grain=g)
+    return s
+def cap_():
+    """the end of such a floor: an iron shoe round it (0, 0: the walked line's very end)"""
+    s = P(28, 40, 14, 6); d = s.fill(s.box(-7, -1.4, 5, 16.4, 2), IRON * .62, bevel=2.2, ink=1.9); [s.lay(col(200, 208, 214), s.disc(-1, y, 1.5) * 2) for y in (3.4, 11.4)]; return s
+def post():
+    """60 of an upright beam, 22 wide (0, 0: its middle's top); it meets itself"""
+    s = P(36, 60, 18, 0); u = .8 * np.sin(s.x * 1.5 + 1.2 * np.sin(s.y * 2 * math.pi / 60 + 2)) + .3 * s.noise(.6, 7, .6) * np.clip(np.minimum(s.y, 60 - s.y) / 8, 0, 1); x = s.x; c = WOOD * .78 * (1 + .10 * u)[..., None]; c = c * (1.12 - .42 * np.clip((x + 8) / 18, 0, 1))[..., None]; s.lay(INK, np.clip(12.8 - np.abs(x), 0, 1)); s.lay(c, np.clip(11 - np.abs(x), 0, 1)); s.lay(col(255, 222, 170), np.clip(1 - np.abs(x + 9) / 1.2, 0, 1) * .34); return s
+def band():
+    """an iron band round such a beam, where it stands or hangs"""
+    s = P(40, 24, 20, 12); s.fill(s.box(-13.4, -6, 13.4, 6, 2), IRON * .66, bevel=2.4, ink=1.9); [s.lay(col(200, 208, 214), s.disc(x, -.4, 1.6) * 2) for x in (-8, 8)]; return s
+def chain():
+    """32 of a chain (0, 0: its middle's top); it meets itself"""
+    s = P(20, 32, 10, 0)
+    for y in (-16, 16, 48): d = s.disc(0, y, 5.4, 9.6); r = 1.9 - np.abs(d - 1.9); s.fill(r, IRON * .62, bevel=1.4, ink=1.6)
+    for y in (0, 32): s.fill(s.box(-1.9, y - 9, 1.9, y + 9, 1.8), IRON * .7, bevel=1.4, ink=1.6)
+    return s
 def lamp():
     """an oil lamp on a hook (0, 0: the hook in the wall)"""
     s = P(48, 76, 24, 6); s.stroke([(0, 0), (0, 14)], 2.4, INK); s.fill(s.line([(-9, 26), (-8, 15), (0, 12), (8, 15), (9, 26)], 2.2), IRON * .8, bevel=1, ink=1.4); s.fill(s.poly([(-10, 27), (-5, 21), (5, 21), (10, 27)]), IRON * .84, bevel=2, ink=1.7); b = s.poly([(-8, 28), (-12, 38), (-9, 49), (9, 49), (12, 38), (8, 28)], 1); s.lay(INK, np.clip((b + 1.6) * 3, 0, 1)); s.lay(col(255, 196, 96), np.clip(b * 3, 0, 1)); s.lay(col(255, 244, 200), np.clip(1 - np.hypot(s.x / 5, (s.y - 40) / 8), 0, 1) * 1.4 * np.clip(b, 0, 1)); s.lay(col(255, 255, 255), np.clip(1 - np.abs(b - 3) / 1, 0, 1) * (s.x < -4) * .6); s.fill(s.box(-11, 48, 11, 57, 3), IRON * .74, bevel=2.4, ink=1.7); return s
 if __name__ == '__main__':
-    A.update(json.load(open(out + '/at.json'))); L = [chair(50, 40, 104, NEW, False).out('chair'), chair(96, 92, 236, OLD, True).out('big'), table().out('table'), relic().out('relic'), door().out('door'), sign().out('sign'), page().out('page'), held().out('held'), pipe('').out('pipe'), pipe('cap').out('cap'), lamp().out('lamp')]
+    A.update(json.load(open(out + '/at.json'))); L = [chair(50, 40, 104, NEW, False).out('chair'), chair(96, 92, 236, OLD, True).out('big'), table().out('table'), relic().out('relic'), door().out('door'), sign().out('sign'), page().out('page'), held().out('held'), pipe('').out('pipe'), pipe('cap').out('cap'), lamp().out('lamp'), beam().out('beam'), cap_().out('shoe'), post().out('post'), band().out('band'), chain().out('chain')]
     json.dump(A, open(out + '/at.json', 'w')); S = Image.new('RGB', (1800, 1300), (78, 66, 76)); x = y = m = 8
     for i in L:
         if x + i.width > 1790: x, y, m = 8, y + m + 14, 0
