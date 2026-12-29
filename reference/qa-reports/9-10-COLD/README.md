@@ -32,3 +32,38 @@ Small:
 Of him, at the second coal. Halfway: he throws it to me again and again, that IS an answer. But at the end I want to go over to him, and the picture stops.
 
 Not tried: Easy, rounds two and three (the buttons are in the menu; I left them alone).
+
+---
+# All three rounds in one go (3c8932069, Tue 12-29, 11:54 AM to 12:02 PM)
+
+Upright once whole, cold, then single rounds several times; sideways once, up to just before the very last hit. Normal, by touch, no page errors, no heart lost anywhere. The clock is stepped by me: nothing about how the jokes sit in time, no sound. After my cold play I read the rule of round three in the code, because I couldn't explain my own play (`drakeTurn.ts`).
+
+**Yes, I still like him, more than before. Rounds one and two carry it. In round three I stood there for more than half a minute without knowing what he wants, and nobody told me.**
+
+![Oh.; is it for me?; no, of course not; he copies me, wrong; now me; laughing](r123.jpg)
+
+## Where did I laugh?
+- "You came. And I did not tidy." and, when the wall is too low, **"Oh."** That's the last beat round one was missing. Exactly right.
+- **"What is that? On your wrist. It glows. Is it for me?" / "No." / "No. Of course not."** Laughed aloud, and then I was sorry for him at once. The best three lines of the fight.
+- "Sorry. I mean, roar." everybody hears now.
+- "Do something. I am not looking." while he is looking.
+- At the end he laughs with his whole mouth open, nose to nose with Pokey. Lovely.
+
+## Where did I wait?
+- Round one: about five and a half seconds between my first hit and the next coal. The line needs time, but the coal could come sooner.
+- Round three, the big one, see below.
+
+## Where did I not know what he wants?
+**1. Round three, from the first moment.** "Do something." I stood, 18 seconds, then Dot: "Your turn." That says no more than he did. Then I did what had worked for two rounds: tapped at the coal, four times, from three places. Nothing. I hopped once: nothing, I thought. Only my second hop counted, for a reason I didn't understand.
+   **Now I know the reason, and it's the joke itself:** the first time he copies me WRONG. I hop, he lays his head on the wall and is proud of it. I saw the head go down, in the pictures too, and took it for breathing. The joke is good, but it's played as if I already knew that he copies. He also ducks where I hopped, and nothing says that the two belong together.
+   What would help, in this order: (a) let him copy the first one RIGHT, and get the second one wrong; then I know the game when the joke comes. (b) Or let him say something to it, "Like that?" (c) Let the tap at the coal be answered: it's the move he taught me himself. Today he scratches his nose at it, about half a second later; I never connected that with my tap. (d) Dot: "Hop! He'll copy you." instead of "Your turn."
+**2. Round two, for whoever stays put.** Hits one and two come to me; after that the coal only ever flies to the stones beside me. A thumb that stands in the middle and taps gets nowhere, I let it run for a minute, twice: two hits, then nothing for 50 s. All it hears is "Hit it before it lands!", once. What's missing is "Go to it!", or that after three or four misses it comes to me again.
+**3. "Both of us. Now."** The coal hops three times, and I tapped at none, because I thought he would show me first. After two misses he holds up his paw and waits, for as long as I like. That's the kindest thing in the whole fight. Please don't touch it.
+
+## Too quickly over?
+Round one: five hits, and he talks at nearly every one. Good now. **Round two: 13 to 15 seconds for whoever hits well.** The rally with two hits in one flight is the best thing to PLAY in the fight, and I had it twice. One or two more there.
+
+## The end
+You wrote it isn't there yet. What I'd wish for, from having been fond of him: he asked me for something and I said no. Something should be for him after all.
+
+Fixed since the first play, checked: round one has a last beat; everybody gets "Sorry. I mean, roar."; sideways there's a whole dragon behind the wall. Not tried: Easy.
