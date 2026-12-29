@@ -49,6 +49,8 @@ export function hand99(e, _way, who, seed) {
     if (!w) { const h = q.row.hot; if (h && p.x > h.x0 - 30 && p.x < h.x1 + 30) out[p.x > (h.x0 + h.x1) / 2 ? 'right' : 'left'] = true; else if (plan) out.right = true; else if (p.climbing) out.down = true; return out; }
     // (he has got hold of a vine, and has no business on it: down)
     if (p.climbing && !(w.do === 'go' && w.way.vine)) { out.down = true; return out; }
+    // (the lid fell out of his hands on the way over, and the coals throw him back and back: he turns round for it, as anybody would after the second one)
+    if (w.do === 'go' && w.way.also && !(w.way.unless !== undefined && it.filled(w.way.unless) >= 0) && q.row.hot && P.x > q.row.hot.x0 && P.x < q.row.hot.x1 && !it.held.some((i) => it.things[i].kind === w.way.also)) { out[w.way.at < q.row.hot.x0 + 60 ? 'left' : 'right'] = true; ask = 0; return out; }
     const name = w.do === 'go' ? `to ${m.places[w.way.to].name}` : `${w.do} the ${it.things[w.thing].kind}`;
     if (name !== last) { last = name; done++; wait = slow; up = false; return out; }
     const go = (x, near) => { if (Math.abs(p.x - x) <= near && p.grounded && Math.abs(p.vx) < 30) return true; if (Math.abs(p.x - x) > near) out[p.x < x ? 'right' : 'left'] = true; return false; };
@@ -80,8 +82,8 @@ export function hand99(e, _way, who, seed) {
     if (w.do === 'take') { if (!t.free) { const c = m.places[it.state(him)?.him ?? 0]; out[c.x1 - t.x > 90 && (t.x - c.x0 < 90 || p.x > t.x) ? 'right' : 'left'] = true; return out; } go(t.x, 4); return out; }
     // (beside a filled shape a tap takes that thing out: a step away first)
     if (w.do === 'put') { const k = q.row.shapes.findIndex((h, i) => Math.abs(h.x - p.x) < 76 && Math.abs(h.floor - p.y) < 40 && (it.filled(i) >= 0 || h.kind === t.kind)); if (k >= 0) { out[m.places[it.state(him)?.him ?? 0].x0 < q.row.shapes[k].x - 130 ? 'left' : p.x < q.row.shapes[k].x ? 'left' : 'right'] = true; return out; } /* (it flies a little way before him: not over an edge, or he fetches it for ever) */ { const c = m.places[it.state(him)?.him ?? 0], to = p.x + p.facing * 85, mid = (c.x0 + c.x1) / 2; if ((to < c.x0 + 50 || to > c.x1 || (c.sheds !== undefined && (p.x < c.x0 + 40 || p.x > c.x1 - 40))) && Math.abs(p.x - mid) > 14) { go(mid, 10); return out; } } out.tap = true; wait = 0.3 + slow + 2 * Math.max(0, lag - 0.04); plan = null; return out; }
-    // (in it goes from anywhere near, as he comes by; out only from right before it)
-    if ((w.do === 'fit' && p.grounded && Math.abs(P.x - q.row.shapes[w.shape].x) < 46) || go(q.row.shapes[w.shape].x, 26)) { out.tap = true; wait = 0.3 + slow + 2 * Math.max(0, lag - 0.04); plan = null; }
+    // (in and out from anywhere near, as he comes by)
+    if ((p.grounded && Math.abs(P.x - q.row.shapes[w.shape].x) < (w.do === 'fit' ? 46 : 32)) || go(q.row.shapes[w.shape].x, 26)) { out.tap = true; wait = 0.3 + slow + 2 * Math.max(0, lag - 0.04); plan = null; }
     return out;
   };
   return at;
