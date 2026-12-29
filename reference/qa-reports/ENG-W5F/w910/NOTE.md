@@ -33,8 +33,11 @@ All three rounds, and doing nothing, on the guardians' frame. Page: `python3 too
 - HE LEARNS TO HIT IT BACK (W8-PITCH-1's, accepted): the second coal comes back once, off his nose, to the stone beside, lit from the blow on; later two, then three at the most (Easy: the third coal, once). The stone Pokey hit it from is red from the sparks (Normal). A rally is worth what he hit in it, also when it breaks; one from close (0.2 s) ends it, and one more. The first return comes however close it was hit.
 - For it the wall has 18 stones on Normal (18 px each, before 15 of 22): round two takes nine. Easy is 12, as before.
 - Two beside him not reached: the next comes to him, and Dot: "Hop to the light!" Not for a push held on: that is the blind thumb.
-- **On Normal a coal he hit BACK that lands on Pokey costs at once** (the lead, 12:27). The first throw of a rally leaves him his second, and Easy always does. Two hearts gone in it, and he is gentler: one return at the most, no sparks, red holds 1.5 s.
-- **Hearts by the frame's own three persons (`GUARD_HANDS`), 30 plays each, the whole fight, Normal: knows it 0.0, ordinary 0.0, child 1.7 (0 to 4), nobody out of lives. Easy 0.** My first numbers (none for a child) were made with hands of my own that never dither: too kind.
+- Red holds its second everywhere, under a returned coal too. (Tried for an hour: it cost at once. SCOUT-W7: it only hits the one who dares to go under it; of 167 hearts in 100 child plays 33 were lost that way, 89 by staying on red, 29 by hopping onto red, 16 on the sparks.) Two hearts gone in it, and he is gentler: one return at the most, no sparks, red holds 1.5 s.
+- Normal: a rally's first blow does not end it, however close, till a coal has landed on Pokey. Easy: the second coal comes back once, five stones, wall of 13.
+- After "Is it for me?" he keeps the coal in his mouth till Pokey has said "No."
+- Sideways the view stands still in Pokey's hop.
+- **Hearts by the frame's own three persons (`GUARD_HANDS`), 30 plays each, the whole fight, Normal: knows it 0.0, ordinary 0.0, child 1.4 (0 to 4), nobody out of lives. Easy 0.** My first numbers (none for a child) were made with hands of my own that never dither: too kind.
 
 **Round three**
 - Pokey hops, ducks or TAPS, he copies after 0.6 s, right. Then he shows one himself, Pokey does it after him, and he gets it wrong and is proud; the stone goes all the same. Then both hit the coal on its third hop. One stone stays.
@@ -52,7 +55,9 @@ All three rounds, and doing nothing, on the guardians' frame. Page: `python3 too
 
 ## The paint, begun ($0)
 - He is carved from his own story pictures (`src/assets/story/drake/drake-sit`, `drake-bowed`) by `tools/art/magmadrake/parts.py` into one sheet of 68 KB, `drake-parts.webp`: head, jaw, neck, body sitting, body bowed, a paw. `src/game/drakePaint.ts` hangs them on the gray sketch's poses; without the sheet the gray is drawn. His eyes are drawn by code, for they look at somebody. `paint-1.webp`, from the built page.
-- Not good yet: his spikes fade out where the neck joins the shoulder (sideways); round one's head over the wall, his paw, the drooping spikes, wall, stones, lava, coal, pot, cup and room are gray.
+- His room, wall, stones, lava, coal, pot and cup: what World 9 and the story had painted, gathered by `tools/art/magmadrake/room.py` into `drake-room.webp` (57 KB); behind it `lair-drake-calm.webp`, dimmed; ground `ground/w9.webp`. `paint-2.webp`, `paint-3.webp`.
+- The stone a coal will land on glows in its cracks and steams, brighter to the end; no signs. A second mouth with its corner up for the laugh and the cup.
+- Not good yet: his spikes do not hang when he is wet, Pokey has no nod, the far eye of his bowed head sits high.
 
 ## Hooks in the frame
 `guardian.ts`, `guardianPiece.ts`: `fists` (a cast keeps his punch), `steps` (sound and dust each step), `GuardHim.swings` and `.blow`, `brief`, `scene` (the last round's own end, the row's waits for it).

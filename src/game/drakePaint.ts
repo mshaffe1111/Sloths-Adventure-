@@ -59,6 +59,26 @@ export function lair(c: C2, v: { x: number; y: number; w: number; h: number }, f
   if (!im4 && typeof Image !== 'undefined') { const g = (im4 = new Image()); trackAtlas(g, LAIR_SHEET, () => { there4 = g.naturalWidth > 100; }, () => { im4 = null; }, () => { im4 = null; there4 = false; }); } if (!there4 || !im4) return false;
   const top = v.y - 10, H = (floor + 40 - top) / 0.66, w = (H * 1664) / 928, x = v.x + v.w * 0.5 - w * (v.h > v.w ? 0.62 : 0.5), k = Math.max(1, (v.w + 20) / w); c.drawImage(im4, x - (w * (k - 1)) / 2, top - H * (k - 1) * 0.6, w * k, H * k); c.fillStyle = 'rgba(30, 24, 42, .66)'; c.fillRect(v.x - 20, v.y - 20, v.w + 40, v.h + 40); return true;
 }
+/** one of his eyes: it looks, stares, blinks, laughs. `looks`: -1 to Pokey (in the head's own px that is ahead) */
+function eye(c: C2, ex: number, ey: number, R: number, p: { open: number; glad: boolean; wide: number; looks: number; down?: number }) {
+    const r = R * (1 + 0.16 * p.wide), up = p.open; c.strokeStyle = INK; c.lineWidth = 4.2;
+    c.fillStyle = SKIN; c.beginPath(); c.arc(ex, ey, r + 4, 0, 7); c.fill();
+    if (up < 0.25) { c.beginPath(); if (p.glad) c.arc(ex, ey + 7, r * 0.8, Math.PI * 1.12, Math.PI * 1.88); else c.arc(ex, ey - 5, r * 0.85, Math.PI * 0.14, Math.PI * 0.86); c.stroke(); return; }
+    c.fillStyle = '#f6f1e0'; c.beginPath(); c.arc(ex, ey, r, 0, 7); c.fill(); c.save(); c.clip(); c.fillStyle = 'rgba(70, 84, 96, .35)'; c.beginPath(); c.arc(ex, ey - r * 1.25, r * 1.2, 0, 7); c.fill(); const lx = ex - p.looks * r * 0.42, ly = ey + r * (p.down ?? 0.3 - 0.3 * p.wide), i = r * (0.56 - 0.12 * p.wide); c.fillStyle = '#7a5a1c'; c.beginPath(); c.arc(lx, ly, i, 0, 7); c.fill(); c.fillStyle = '#d6a63a'; c.beginPath(); c.arc(lx, ly + i * 0.15, i * 0.8, 0, 7); c.fill(); c.fillStyle = '#14100c'; c.beginPath(); c.arc(lx, ly, i * 0.55, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(lx - i * 0.35, ly - i * 0.4, i * 0.26, 0, 7); c.fill();
+    if (p.wide < 0.4) { c.fillStyle = DARK; c.beginPath(); c.rect(ex - r - 2, ey - r - 2, 2 * r + 4, r * 0.52 * (1 - p.wide * 2.4)); c.fill(); } c.restore(); c.beginPath(); c.arc(ex, ey, r, 0, 7); c.stroke();
+}
+/** what of him comes up over the wall in round one: the crown of his head from before, three spikes, two eyes. `top`: how high it is, `foot`: where the wall hides him; `spikes` alone while he hides */
+export function drakePeek(c: C2, x: number, top: number, foot: number, shows: number, p: { open: number; glad: boolean; wide: number; looks: number; down?: number }, breath: number): boolean {
+  if (!loadDrake()) return false; c.save(); c.lineJoin = c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = 3.2;
+  for (const [d, h] of [[-25, 31], [25, 31], [0, 42]] as const) { const y = top + 7 + Math.abs(d) * 0.34 + breath, g = c.createLinearGradient(x + d - 12, 0, x + d + 14, 0); g.addColorStop(0, '#efe9d4'); g.addColorStop(0.55, '#d3ccb4'); g.addColorStop(1, '#9d9780'); c.fillStyle = g; c.beginPath(); c.moveTo(x + d - 13, y + 9); c.quadraticCurveTo(x + d - 7, y - h * 0.5, x + d + 5 + d * 0.2, y - h); c.quadraticCurveTo(x + d + 6, y - h * 0.4, x + d + 13, y + 9); c.closePath(); c.fill(); c.stroke(); }
+  if (shows >= 1) {
+    const g = c.createLinearGradient(x - 38, 0, x + 38, 0); g.addColorStop(0, '#8b9b8c'); g.addColorStop(0.45, SKIN); g.addColorStop(1, DARK); c.fillStyle = g; c.beginPath(); c.moveTo(x - 37, foot); c.quadraticCurveTo(x - 41, top + 26, x - 30, top + 12); c.quadraticCurveTo(x - 17, top - 3, x, top); c.quadraticCurveTo(x + 17, top - 3, x + 30, top + 12); c.quadraticCurveTo(x + 41, top + 26, x + 37, foot); c.closePath(); c.fill(); c.stroke();
+    c.lineWidth = 2; c.globalAlpha = 0.5; c.beginPath(); c.moveTo(x - 9, top + 5); c.quadraticCurveTo(x, top + 10, x + 9, top + 5); c.stroke(); c.globalAlpha = 1; c.save(); c.scale(0.68, 0.68); for (const d of [-1, 1]) eye(c, (x + d * 16) / 0.68, (top + 25) / 0.68, 20, { ...p, looks: -p.looks }); c.restore();
+  }
+  c.restore(); return true;
+}
+/** his back behind the wall in round one: his neck goes up behind it, and he thinks that hides him. `shiver`: a stone has gone by */
+export function drakeBack(c: C2, wall: number, floor: number, t: number, shiver: number): boolean { if (!loadDrake()) return false; const q = AT.low; c.save(); c.translate(wall + 300 + (shiver > 0 ? 2.5 * Math.sin(shiver * 80) : 0), floor + 6); c.scale(-B, B * (1 + 0.012 * Math.sin(t * 2.1))); c.translate(0, -q.h); img(c, 'low'); c.restore(); return true; }
 export function drakeHead(c: C2, p: DrakePose): boolean {
   if (!loadDrake()) return false; const H = AT.head, [ju, jv] = H.jaw, g = 0.46 * p.gape; c.save(); c.translate(p.x, p.y); c.rotate(p.tilt); c.scale(-K, K); c.translate(-66, -58); c.lineJoin = c.lineCap = 'round';
   if (g > 0.02) { const m = [165, 70], k = Math.cos(g), s = Math.sin(g), ex = ju + (m[0] - ju) * k - (m[1] - jv) * s, ey = jv + (m[0] - ju) * s + (m[1] - jv) * k; c.fillStyle = '#3a2427'; c.beginPath(); c.moveTo(ju, jv); c.lineTo(62, 82); c.lineTo(m[0], m[1]); c.lineTo(ex, ey); c.closePath(); c.fill(); c.fillStyle = '#a8656c'; c.beginPath(); c.ellipse(ju + (ex - ju) * 0.55, jv + (ey - jv) * 0.55 - 3, 34, 7, Math.atan2(ey - jv, ex - ju), 0, 7); c.fill(); }
@@ -70,11 +90,7 @@ export function drakeHead(c: C2, p: DrakePose): boolean {
   if (p.air > 0.05) { const r = p.air, x = 78, y = 82, G = c.createRadialGradient(x + 8, y - 14 * r, 4, x, y, 44 * r); G.addColorStop(0, '#9aa899'); G.addColorStop(0.55, SKIN); G.addColorStop(1, DARK); c.fillStyle = G; c.strokeStyle = INK; c.lineWidth = 3.4; c.beginPath(); c.ellipse(x, y, 16 + 28 * r, 10 + 21 * r, 0, 0, 7); c.fill(); c.stroke(); }
   // (his eyes, big and round: two, the far one half behind the bridge of his nose)
   for (const [ex, ey, R] of [[110, 27, 16], [78, 33, 20.5]] as const) {
-    const r = R * (1 + 0.16 * p.wide), up = p.open; c.strokeStyle = INK; c.lineWidth = 4.2;
-    c.fillStyle = SKIN; c.beginPath(); c.arc(ex, ey, r + 4, 0, 7); c.fill();
-    if (up < 0.25) { c.beginPath(); if (p.glad) c.arc(ex, ey + 7, r * 0.8, Math.PI * 1.12, Math.PI * 1.88); else c.arc(ex, ey - 5, r * 0.85, Math.PI * 0.14, Math.PI * 0.86); c.stroke(); continue; }
-    c.fillStyle = '#f6f1e0'; c.beginPath(); c.arc(ex, ey, r, 0, 7); c.fill(); c.save(); c.clip(); c.fillStyle = 'rgba(70, 84, 96, .35)'; c.beginPath(); c.arc(ex, ey - r * 1.25, r * 1.2, 0, 7); c.fill(); const lx = ex - p.looks * r * 0.42, ly = ey + r * (0.3 - 0.3 * p.wide), i = r * (0.56 - 0.12 * p.wide); c.fillStyle = '#7a5a1c'; c.beginPath(); c.arc(lx, ly, i, 0, 7); c.fill(); c.fillStyle = '#d6a63a'; c.beginPath(); c.arc(lx, ly + i * 0.15, i * 0.8, 0, 7); c.fill(); c.fillStyle = '#14100c'; c.beginPath(); c.arc(lx, ly, i * 0.55, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(lx - i * 0.35, ly - i * 0.4, i * 0.26, 0, 7); c.fill();
-    if (p.wide < 0.4) { c.fillStyle = DARK; c.beginPath(); c.rect(ex - r - 2, ey - r - 2, 2 * r + 4, r * 0.52 * (1 - p.wide * 2.4)); c.fill(); } c.restore(); c.beginPath(); c.arc(ex, ey, r, 0, 7); c.stroke();
+    eye(c, ex, ey, R, p);
   }
   c.restore(); return true;
 }
