@@ -142,3 +142,12 @@ test('ROUND THREE COSTS A CARELESS ONE HIS HEART: who keeps him level but sleeps
 test('THE END READS: rolled over he floats with his head up, his cheek and grin over the water', () => {
   const f = new Ferry(FERRY_LAID, 3); f.give(); for (let i = 0; i < 150; i++) f.step(1 / 30, { x: FERRY_LAID.x, on: true }); assert.ok(f.angle < (-9 * Math.PI) / 180, `${f.angle}`); const grin = FERRY_LAID.y + 128 + 200 * Math.tan(f.angle); assert.ok(grin < FERRY_LAID.water, `his chin at ${Math.round(grin)}, the water at ${FERRY_LAID.water}`);
 });
+test('ROUND TWO CATCHES WHO STAYS IN THE DRAWN MOUTH, and nobody else: the breath is seen 0.9 s and more before it; the first is a splash, the next a heart on Normal, none on Easy; whoever waits short of the jaw is never bitten', () => {
+  for (const set of ['normal', 'easy'] as const) for (const at of [60, 100]) { const r = play(set, (f, s) => (f.mode === 'tip' ? (f.dir > 0 ? -1 : 1) : Math.abs(s - at) < 8 ? 0 : s < at ? 1 : -1), 45, 2), said = r.pc.said; assert.ok(r.had('bite') >= 2, `${set} at ${at}: ${r.had('bite')}`); if (set === 'easy') assert.equal(r.C.hearts, 0); else assert.ok(r.C.hearts >= 1 && r.C.hearts < r.C.misses, `${r.C.hearts} hearts of ${r.C.misses} misses at ${at}`);
+    said.forEach((l, i) => { if (l.what !== 'slam') return; const breath = said.slice(0, i).reverse().find((q) => q.what === 'gape')!; assert.ok(l.t - breath.t >= 0.9, `${l.t - breath.t} s of warning`); }); }
+  const short = play('normal', (f, s) => (f.mode === 'tip' ? (f.dir > 0 ? -1 : 1) : Math.abs(s - 10) < 8 ? 0 : s < 10 ? 1 : -1), 45, 2); assert.equal(short.had('bite'), 0); assert.equal(short.lost, 0);
+});
+test('THE WATER STAYS IN THE PICTURE sideways all through round two, wherever he hangs, and the view stands still (the lead, 12-29)', () => {
+  let hung = 0, lo = Infinity, hi = -Infinity; const r = play('normal', TWO(false), 60, 2, (T, f) => { const e = T.sim.e as unknown as { camera: { y: number; viewportHeight: number }; viewCssW: number; viewCssH: number }, g = T.q.g; assert.ok(e.viewCssW > e.viewCssH); if (g.part !== 'plays' || g.t < 2) return; if (T.sim.p.isVineSwinging) hung++; assert.ok(FERRY_LAID.water < e.camera.y + e.camera.viewportHeight * 0.86, `${f.mode}: the water at ${FERRY_LAID.water}, the foot at ${e.camera.y + e.camera.viewportHeight}`); lo = Math.min(lo, e.camera.y); hi = Math.max(hi, e.camera.y); });
+  assert.ok(r.won && hung > 20, `${hung}`); assert.ok(hi - lo < 30, `the view moved by ${hi - lo}`);
+});

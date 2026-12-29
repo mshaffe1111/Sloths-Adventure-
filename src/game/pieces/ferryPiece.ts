@@ -55,6 +55,8 @@ export const FERRYMAN: GuardianCast = {
     const high = two ? R.y - R.vine.up - R.vine.long + 150 : R.y - 190, tall = view.h > view.w; // (one frame for the whole of round two, liana and water in it, wherever he hangs)
     // (upright as near as it goes with his teeth in it; round three needs the water before him: the wave)
     if (tall && g.i < 2) return { x0: Math.min(p.x - 24, R.x + F.root + 8), x1: R.x + F.tip - 22, y0: high, wide: 1.5, y1: R.water + (two ? 4 : 50), rate: 2.6 };
+    // (sideways the view of round two stands: thrown up to the liana he hangs over the water he came from, never over a wall of river)
+    if (two && !tall) return { x0: R.x + F.root - 20, x1: R.x + F.tip, y0: high, y1: R.water, foot: 0.77, still: 'both', wide: 1.3, rate: 2.6 };
     return { x0: Math.min(p.x - 40, R.x + F.root - (g.i === 2 ? 10 : 20)), x1: R.x + F.tip + (g.i === 2 ? AHEAD : 0), y0: high, wide: view.h > view.w ? 1.5 : 1.2, y1: R.water + (two ? 4 : 50), rate: 2.6 };
   },
   hears(e, host, g) { if (e.what === 'got') sound.playRoadStep([0, 4, 7][Math.min(2, g.have - 1)] ?? 0); else if (e.what === 'won') sound.playRoadStep(12); else if (e.what === 'moment' && e.name === 'rolls') { sound.playSplash(); host.shake(0.3); } },
