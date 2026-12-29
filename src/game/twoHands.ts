@@ -24,6 +24,8 @@ export interface HoardRow {
   coals?: ReadonlyArray<{ from: number; to: number; every: number; v: number }>;
   /** a floor so hot that only the sock gets over it: without it he is so far in, sits down, and trots back the way he came (hoardTools.ts). No heart */
   hot?: { x0: number; x1: number; floor: number };
+  /** A PIPE a coal and a thing get through and he does not: the block over the slit is a floor of the level, `top` its top; who came down along its corner with a foot over it was in it, for good (pieces/twoHandsPiece.ts rock) */
+  pipes?: ReadonlyArray<{ x0: number; x1: number; top: number; floor: number; /** nothing stays in it: what the coals left there (he covered their hole meanwhile) rolls on out, this way */ clears?: 1 | -1 }>;
   /** LOOSE BOARDS over a shaft (a floor no thicker than 16 px: it holds him, and nothing he lets go): drawn with gaps and light between them; they creak and give as he steps on them */
   loose?: ReadonlyArray<{ x0: number; x1: number; floor: number }>;
   /** ropes rolled up at the top of a ledge: who stands up there lets them down, for good */
@@ -57,8 +59,8 @@ export const HANDS2 = {
   ahead: 24, vx: 70, vy: -170, g: 1500,
   /** down a shaft: over its shape by more than this (px) it is drawn there, so fast (px/s) */
   high: 90, draws: 330,
-  /** a hand opens once he has climbed this far (px) */
-  climbs: 24,
+  /** a hand opens once he has climbed this far (px), and has held on so long (s): a flick beside a vine's foot, and the thing was gone */
+  climbs: 24, holds: 0.34,
   /** what is lost is home after this long (s); with no way left to the end, what he lacks after this long */
   home: 0.9, noWay: 1.2,
   /** THE SOCK, on hot ground: he is in it. How high it hops as he goes, and the most he jumps in it (px/s); so long on cool ground, and he is out (s) */
@@ -66,7 +68,7 @@ export const HANDS2 = {
   /** THE STICK, his thumb left up after a flick: he bounces on it, each time higher (px/s) */
   bounces: [780, 900, 1010],
   /** A COAL: how big (px); it throws him back this fast, this long (px/s, s) */
-  coal: 15, back: 430, backs: 0.42,
+  coal: 15, back: 430, backs: 0.42, /** ... and its light runs along the floor before it so far (px): upright he saw the coal itself only 0.53 s before it had him */ light: 260,
   /** a door is this thick; it goes up, and comes down, in so long (px, s); it stops over him this near its middle. HE NEVER SLIPS THROUGH AS IT SHUTS, or he stands behind it with its key in his hand:
    *  its shapes lie at least `off` from it (px), so it is a wall before he is there */
   door: 20, moves: 0.25, shuts: 0.14, under: 26, off: 86, /** he is so far past a door that falls shut behind him (px) */ gone: 70, /** two things on the floor lie so far from each other (px) */ apart: 34,
@@ -83,6 +85,7 @@ export class TwoHands {
   private readonly was: boolean[];
   /** no way to the end is left: since when (s) */
   private took: number | null = null;
+  private tookT = 0;
   private noWay = 0;
   private lastState = '';
   private closed = false;
@@ -154,8 +157,8 @@ export class TwoHands {
     { const f = this.row.frees, q = f && this.things[f.thing]; if (f && q && q.is === 'in' && him.x > f.past) { Object.assign(q, { is: 'gone', shape: -1 }); out.push({ what: 'goes', thing: f.thing }); } }
     { const h = this.row.hooks; if (h && this.held.length && him.x > h.x) for (const i of [...this.held]) { const x = h.at.find((a) => !this.things.some((q) => q.hung && q.x === a)) ?? h.at[0]; this.held.splice(this.held.indexOf(i), 1); Object.assign(this.things[i], { is: 'lies', x, y: h.floor, vx: 0, vy: 0, free: false, hung: true }); out.push({ what: 'hangs', thing: i }); } }
     // both full, and he climbs: a hand opens (not as he only touches a vine: at its foot, his thumb still down, he dropped again what he had just picked up)
-    if (!him.climbing) this.took = null; else this.took ??= him.y;
-    if (him.climbing && this.held.length > 1 && Math.abs(him.y - this.took!) >= HANDS2.climbs) { const i = this.held[0]; this.drop(i, him, 0, 0, 0); this.things[i].y = him.y; this.count.thrown++; out.push({ what: 'throws', thing: i }); }
+    if (!him.climbing) this.took = null; else if (this.took === null) { this.took = him.y; this.tookT = this.t; }
+    if (him.climbing && this.held.length > 1 && Math.abs(him.y - this.took!) >= HANDS2.climbs && this.t - this.tookT >= HANDS2.holds) { const i = this.held[0]; this.drop(i, him, 0, 0, 0); this.things[i].y = him.y; this.count.thrown++; out.push({ what: 'throws', thing: i }); }
     this.things.forEach((q, i) => {
       if (q.is === 'falls') {
         q.vy += H.g * dt; q.x = this.wall(q.x, q.x + q.vx * dt, q.y - 14);
@@ -177,6 +180,7 @@ export class TwoHands {
       if (y >= f) { const on = this.things.find((o) => o !== q && o.is === 'lies' && Math.abs(o.y - f) < 3 && Math.abs(o.x - q.x) < H.apart); if (on) { const to = on.x + (q.x >= on.x ? 1 : -1) * H.apart, a = this.wall(q.x, to, f - 14); q.x = Math.abs(a - on.x) >= H.apart - 1 && this.floor(a, f - 1) === f ? a : this.wall(q.x, 2 * on.x - to, f - 14); }
         Object.assign(q, { y: f, vx: 0, vy: 0, is: 'lies' }); out.push({ what: 'lands', thing: i }); }
       } else if (q.is === 'lost' && (q.t -= dt) <= 0) { const h = this.row.things[i]; const full = h.in !== undefined && this.filled(h.in) < 0; Object.assign(q, { is: full ? 'in' : 'lies', shape: full ? h.in : -1, x: h.x, y: h.floor, free: !full, into: undefined }); out.push({ what: 'home', thing: i }); }
+      if (q.is === 'lies') { const s = this.row.pipes?.find((a) => a.clears && Math.abs(q.y - a.floor) < 4 && q.x > a.x0 - 8 && q.x < a.x1 + 8); if (s) Object.assign(q, { is: 'falls', vx: s.clears! * 210, vy: -60, free: true }); }
       const d = Math.max(Math.abs(q.x - him.x), Math.abs(q.y - him.y));
       if (!q.free && q.is !== 'in' && q.is !== 'held' && d > H.away) q.free = true;
       if (q.is === 'lies' && q.free && this.held.length < 2 && !him.climbing && Math.abs(q.x - him.x) < H.takes && Math.abs(q.y - him.y) < 30) { q.is = 'held'; q.hung = false; this.held.push(i); this.count.taken++; out.push({ what: 'takes', thing: i }); }

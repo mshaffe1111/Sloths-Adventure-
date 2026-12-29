@@ -6,7 +6,8 @@ import { chairToy } from './direct/chairsToy.ts';
 import { HOARD_TOY, hoardLayout } from './direct/hoardHarness.ts';
 import { level99, S99, type Way99 } from './direct/level99.ts';
 import { HAND, IN, settled, wayOut } from './hoardWays.ts';
-import { hoardFaults, TwoHands, type HoardRow } from './twoHands.ts';
+import { GameEngine } from './engine.ts';
+import { HANDS2, hoardFaults, TwoHands, type HoardRow } from './twoHands.ts';
 import type { HoardsPiece } from './pieces/twoHandsPiece.ts';
 import type { Setting } from './direct/lay.ts';
 // @ts-ignore (a plain .mjs tool: it goes into the built page as text)
@@ -120,4 +121,35 @@ test('IN THE PIPE nobody says a word till he has been there 15 s; then Dot does,
   assert.ok(room.row.hint!.text.split(' ').length <= 8);
   wait(1.4, { right: true }); wait(12.5); assert.equal(said(), 0); wait(4); assert.equal(said(), 1); wait(30); assert.equal(said(), 1);
   const b = open('pipe'); b.r.stand(b.X + P.hole, F); b.r.frame({ punch: true }); b.wait(20); assert.equal(b.it.filled(0), -1); assert.equal(b.room.told.some((q) => q.what === 'hint'), false);
+});
+test('SEEN FIRST: who runs straight in without the lid has had the coal, or its light on the floor, in the picture for 0.9 s before it has him, both ways up', () => {
+  for (const [w, h] of [[390, 844], [844, 390]]) for (const [way, x, held] of [['one', 1470, [0, 1]], ['two', 2440, [1]], ['three', 990, [0, 1]]] as const) for (let wait = 0; wait < 60; wait += 7) {
+    const { r, room, X, hold } = open(way), e = r.e as unknown as { updateCamera(): void; applyZoom(): void; viewCssW: number; viewCssH: number; introT: number; camera: { x: number; viewportWidth: number } };
+    e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e); e.viewCssW = w; e.viewCssH = h; e.introT = 99; e.applyZoom();
+    if (way === 'one') room.it.things[2].x = X + 1300;
+    held.forEach(hold); r.stand(X + x, L);
+    let seen = -1, k = 0, hit = false; const lit = new Map<object, number>();
+    for (; k < 30 * 12 && !hit; k++) {
+      r.frame(k > 20 + wait ? { right: true } : {}); const c = e.camera;
+      // (its light is still plain 240 px before it)
+      for (const o of room.tools.coals) if (!o.home && !lit.has(o) && Math.min(o.x, o.x + Math.sign(o.vx) * (HANDS2.light - 20)) < c.x + c.viewportWidth && o.x > c.x - 260) lit.set(o, k);
+      if (room.told.some((t) => t.what === 'bump')) { hit = true; seen = [...lit].sort((a, b) => Math.abs((a[0] as { x: number }).x - r.p.x) - Math.abs((b[0] as { x: number }).x - r.p.x))[0][1]; }
+    }
+    assert.ok(hit && (k - seen) / 30 >= 0.9, `${way} ${w} wide, after ${wait}: ${((k - seen) / 30).toFixed(2)} s`);
+  }
+});
+test('INTO NEITHER SLIT, however he comes down along its corner: 480 falls at the pipe and at the wall between the cellars, either end, thumb or none', () => {
+  for (const [way, x0, x1, top] of [['pipe', P.pipe, P.end, P.top], ['boards', B.a1, B.b0, L]] as const) { const { r, X } = open(way); for (const side of [1, -1]) for (let x = 0; x < 50; x += 5) for (const up of [0, 25, 40, 70]) for (const vx of [0, 120, 285]) {
+    r.p.x = X + (side > 0 ? x0 - x : x1 + x); r.p.y = F - up; r.p.vx = side * vx; r.p.vy = 200; r.p.grounded = !up; for (let k = 0; k < 24; k++) r.frame(k > 8 ? { [side > 0 ? 'right' : 'left']: true } : {});
+    assert.ok(r.p.y <= top + 30 || r.p.x <= X + x0 - 18 || r.p.x >= X + x1 + 18, `${way} ${side} ${x} ${up} ${vx}: at ${(r.p.x - X).toFixed(0)}, ${r.p.y.toFixed(0)}`);
+  } }
+});
+test('a flick beside a vine takes hold of it for a moment, and costs him nothing; who climbs with both hands full lets one go', () => {
+  const { r, it, X, hold } = open('boards'); hold(STICK); hold(LID); r.stand(X + B.vineB, F); for (let k = 0; k < 5; k++) r.frame({});
+  let held = false; for (let k = 0; k < 9; k++) { r.frame({ up: true }); held ||= !!r.p.climbing; } r.frame({ right: true, press: true, jump: true }); for (let k = 0; k < 20; k++) r.frame({ right: true });
+  assert.ok(held); assert.equal(it.held.length, 2);
+  r.stand(X + B.vineB, F); for (let k = 0; k < 20; k++) r.frame({ up: true }); assert.equal(it.held.length, 1);
+});
+test('THE STICK NEVER STAYS IN THE SLIT between the cellars: he covers the hole while it is on its way, and it rolls on out to where he can take it', () => {
+  for (let at = B.a1 - 4; at <= B.b0 + 4; at += 12) { const { r, it, X, wait } = open('boards'); Object.assign(it.things[LID], { is: 'in', shape: 0, x: X + B.hole, y: F, free: false }); Object.assign(it.things[STICK], { is: 'lies', x: X + at, y: F, free: true }); r.stand(X + 60, L); wait(2); assert.ok(it.things[STICK].is === 'lies' && it.things[STICK].x >= X + B.b0 + 4, `from ${at} it lies at ${(it.things[STICK].x - X).toFixed(0)}`); r.stand(X + B.vineB, F); for (let k = 0; k < 40 && !it.held.length; k++) r.frame({ left: true }); assert.deepEqual([...it.held], [STICK], `from ${at}`); }
 });

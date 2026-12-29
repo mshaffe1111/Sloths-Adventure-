@@ -92,20 +92,20 @@ export function two(/** a room of the whole level: he comes in from the left */ 
   };
 }
 /** IT WORKS WITHOUT HIM: a stick in a pipe he is too big for, and at the pipe's other end a hole with its lid on */
-const P2 = { shelf: 160, pipe: 560, stick: 930, end: 1040, hole: 1120, step: 1400, shape: 1560, door: 1656, hooks: 1800, back: 1900, long: 2000, /** its top, and the slit under it: a coal and a stick get through, not he */ top: F - 88, slit: 36, /** they go out just before its mouth: further, and they threw him back from it for ever, his lid up on the pipe */ coals: 496 } as const;
+const P2 = { shelf: 160, pipe: 560, stick: 930, end: 1040, /** right by the pipe: with a lane between them a slow thumb dropped into it in step with the coals, and was up on the pipe again each time */ hole: 1086, step: 1400, shape: 1560, door: 1656, hooks: 1800, back: 1900, long: 2000, /** its top, and the slit under it: a coal and a stick get through, not he */ top: F - 84, slit: 34, /** they go out just before its mouth: further, and they threw him back from it for ever, his lid up on the pipe */ coals: 496 } as const;
 function pipe(): Room {
-  const I = 0, M = 1, R = 2, /* 3: in the pipe */ N = 4, T = 5, U = 6, O = 7, G = P2;
+  const I = 0, M = 1, R = 2, /* 3: in the pipe */ T = 4, U = 5, O = 6, G = P2;
   const places: Place[] = [
     { name: 'the shelf', x0: 0, x1: G.shelf, top: SKY, floor: LEDGE }, { name: 'before the pipe', x0: G.shelf, x1: G.pipe, top: SKY, floor: F }, { name: 'on the pipe', x0: G.pipe - 12, x1: G.end + 12, top: SKY, floor: G.top },
-    { name: 'in the pipe', x0: G.pipe, x1: G.end, top: F - 60, floor: F, rolls: { shape: 0, to: M } }, /* (what lies between hole and pipe goes along; what lies beyond the hole stays) */ { name: 'by the pipe', x0: G.end, x1: G.hole - 10, top: SKY, floor: F, rolls: { shape: 0, to: M } }, { name: 'at the hole', x0: G.hole - 10, x1: G.step, top: UNDER, floor: F },
+    { name: 'in the pipe', x0: G.pipe, x1: G.end, top: F - 60, floor: F, rolls: { shape: 0, to: M } }, { name: 'at the hole', x0: G.end, x1: G.step, top: UNDER, floor: F },
     { name: 'the ledge', x0: G.step - LIP, x1: G.door, top: SKY, floor: LEDGE }, { name: 'out', x0: G.door, x1: G.long, top: SKY, floor: LEDGE },
   ];
   const ways: Way[] = [
-    { from: I, to: M, off: true, at: G.shelf - 20 }, { from: M, to: R, at: G.pipe - 30 }, { from: R, to: M, off: true, at: G.pipe + 20 }, { from: R, to: N, off: true, at: G.end - 20 }, { from: N, to: R, at: G.end + 30 }, { from: N, to: T, at: G.hole - 30 }, { from: T, to: N, at: G.hole + 10 },
+    { from: I, to: M, off: true, at: G.shelf - 20 }, { from: M, to: R, at: G.pipe - 30 }, { from: R, to: M, off: true, at: G.pipe + 20 }, { from: R, to: T, off: true, at: G.end - 20 }, { from: T, to: R, at: G.end + 30 },
     { from: T, to: U, needs: 'stick', makes: 0, at: G.step - 100 }, { from: T, to: U, rope: 0, vine: true, at: G.step - 16 }, { from: U, to: T, off: true, at: G.step + 20 }, { from: U, to: O, open: 0, at: G.door - 40 },
   ];
   return {
-    long: G.long, petals: [[230, F], [440, F], [660, G.top], [940, G.top], [1230, F], [1320, F - 170], [1470, LEDGE], [1740, LEDGE]],
+    long: G.long, petals: [[230, F], [440, F], [660, G.top], [940, G.top], [1210, F], [1320, F - 170], [1470, LEDGE], [1740, LEDGE]],
     floors: [
       solid(0, G.shelf, LEDGE, DEEP - LEDGE), { x0: G.shelf, x1: G.step, y: F, style }, solid(G.pipe, G.end, G.top, F - G.slit - G.top), solid(G.step - 34, G.step, LEDGE, 14), solid(G.step, G.long, LEDGE, DEEP - LEDGE),
       solid(G.door - 10, G.door + 10, SKY, LEDGE - 150 - SKY),
@@ -114,7 +114,7 @@ function pipe(): Room {
       things: [{ kind: 'stick', x: G.stick, floor: F }, { kind: 'lid', x: G.hole, floor: F, in: 0 }],
       shapes: [{ kind: 'lid', x: G.hole, floor: F }, { kind: 'lid', x: G.shape, floor: LEDGE }],
       doors: [{ x: G.door, top: LEDGE - 150, floor: LEDGE, by: [1] }, { x: G.back, top: LEDGE - 150, floor: LEDGE, by: [], behind: true }],
-      ropes: [{ x: G.step - 16, top: LEDGE, bottom: F }], coals: [{ from: 0, to: G.coals, every: 2, v: 260 }], hint: { x0: G.shelf, x1: G.step, shape: 0, after: 15, text: 'What if you lift the lid?' }, hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
+      pipes: [{ x0: G.pipe, x1: G.end, top: G.top, floor: F }], ropes: [{ x: G.step - 16, top: LEDGE, bottom: F }], coals: [{ from: 0, to: G.coals, every: 2, v: 260 }], hint: { x0: G.shelf, x1: G.step, shape: 0, after: 15, text: 'What if you lift the lid?' }, hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
     },
   };
 }
@@ -147,7 +147,7 @@ function shaft(): Room {
   };
 }
 /** TWO SHAFTS, one thing for each */
-const E5 = { stick: 190, lid: 300, a0: 420, a1: 660, hole: 540, vineA: 620, b0: 820, b1: 1080, stickIn: 940, vineB: 1040, door: 1170, s1: 1330, s2: 1410, s3: 1490, hooks: 1620, back: 1720, long: 1820, coals: 880 } as const;
+const E5 = { stick: 190, lid: 300, a0: 420, a1: 660, hole: 540, vineA: 620, b0: 800, b1: 1060, stickIn: 980, vineB: 880, door: 1150, s1: 1330, s2: 1410, s3: 1490, hooks: 1620, back: 1720, long: 1820, coals: 834 } as const;
 function boards(): Room {
   const U = 0, A = 1, M = 2, B = 3, CA = 4, CB = 5, S = 6, O = 7, G = E5, low = LEDGE + 14;
   const places: Place[] = [
@@ -168,9 +168,9 @@ function boards(): Room {
     ],
     hoard: {
       things: [{ kind: 'stick', x: G.stick, floor: LEDGE }, { kind: 'lid', x: G.lid, floor: LEDGE }],
-      shapes: [{ kind: 'lid', x: G.hole, floor: F, catches: 130 }, { kind: 'stick', x: G.stickIn, floor: F, catches: 140 }],
+      shapes: [{ kind: 'lid', x: G.hole, floor: F, catches: 130 }, { kind: 'stick', x: G.stickIn, floor: F, catches: 180 }],
       doors: [{ x: G.door, top: F - 150, floor: F, by: [0, 1] }, { x: G.back, top: LEDGE - 150, floor: LEDGE, by: [], behind: true }],
-      loose: [{ x0: G.a0, x1: G.a1, floor: LEDGE }, { x0: G.b0, x1: G.b1, floor: LEDGE }], coals: [{ from: 0, to: G.coals, every: 1.5, v: 230 }], hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
+      pipes: [{ x0: G.a1, x1: G.b0, top: LEDGE, floor: F, clears: 1 }], loose: [{ x0: G.a0, x1: G.a1, floor: LEDGE }, { x0: G.b0, x1: G.b1, floor: LEDGE }], coals: [{ from: 0, to: G.coals, every: 1.5, v: 230 }], hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
     },
   };
 }
@@ -208,7 +208,7 @@ const moved = (r: Room, dx: number, first: boolean): Room => {
   const m = <Q extends { x: number }>(q: Q): Q => ({ ...q, x: q.x + dx }), h = r.hoard, v = r.visit;
   return {
     long: r.long, petals: r.petals?.map(([x, y]) => [x + dx, y] as const), floors: r.floors.map((q) => ({ ...q, x0: q.x0 + dx, x1: q.x1 + dx })), climbs: r.climbs?.map((c) => ({ ...c, x: (c as { x: number }).x + dx })) as Beat['climbs'],
-    ...(h ? { hoard: { ...h, ...(first ? {} : { from: dx }), things: h.things.map(m), shapes: h.shapes.map(m), doors: h.doors.map(m), hot: h.hot && { ...h.hot, x0: h.hot.x0 + dx, x1: h.hot.x1 + dx }, ropes: h.ropes?.map(m), loose: h.loose?.map((q) => ({ ...q, x0: q.x0 + dx, x1: q.x1 + dx })), coals: h.coals?.map((c) => ({ ...c, to: c.to + dx })),
+    ...(h ? { hoard: { ...h, ...(first ? {} : { from: dx }), things: h.things.map(m), shapes: h.shapes.map(m), doors: h.doors.map(m), hot: h.hot && { ...h.hot, x0: h.hot.x0 + dx, x1: h.hot.x1 + dx }, ropes: h.ropes?.map(m), pipes: h.pipes?.map((q) => ({ ...q, x0: q.x0 + dx, x1: q.x1 + dx })), loose: h.loose?.map((q) => ({ ...q, x0: q.x0 + dx, x1: q.x1 + dx })), coals: h.coals?.map((c) => ({ ...c, to: c.to + dx })),
       hint: h.hint && { ...h.hint, x0: h.hint.x0 + dx, x1: h.hint.x1 + dx }, hooks: h.hooks && { ...h.hooks, x: h.hooks.x + dx, at: [h.hooks.at[0] + dx, h.hooks.at[1] + dx] as const }, frees: h.frees && { ...h.frees, past: h.frees.past + dx },
       map: h.map && { ...h.map, places: h.map.places.map((p) => ({ ...p, x0: p.x0 + dx, x1: p.x1 + dx })), ways: h.map.ways.map((w) => ({ ...w, at: w.at + dx })) } } } : {}),
     ...(v ? { visit: { ...v, door: m(v.door), guest: { x: v.guest.x + dx, past: v.guest.past + dx }, twig: v.twig + dx, table: v.table + dx } } : {}),

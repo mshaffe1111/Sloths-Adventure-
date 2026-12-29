@@ -154,6 +154,14 @@ export class TwoHandsPiece implements StagePiece {
       else if (e === 'bump') sound.playHitImpact(false);
     }
   }
+  /** out of the pipe: to the end he is nearer to (his half breadth is 19) */
+  rock(host: PieceHost) {
+    const p = host.player; if (p.climbing) return;
+    for (const q of this.row.pipes ?? []) {
+      if (p.y <= q.top + 30 || p.y > q.floor + 4 || p.x + 19 <= q.x0 || p.x - 19 >= q.x1) continue;
+      const left = p.x < (q.x0 + q.x1) / 2; p.x = left ? q.x0 - 19 : q.x1 + 19; if (left ? p.vx > 0 : p.vx < 0) p.vx = 0;
+    }
+  }
   /** (a thing in his hand, or one he could take out: a tap that slid as it landed is a tap) */
   tapSlides(host: PieceHost) { const k = this.it.near(this.him(host)); return this.it.held.length > 0 || (k >= 0 && this.it.filled(k) >= 0); }
   noLeaf() { return this.tools.noLeaf; }
@@ -232,10 +240,17 @@ export class TwoHandsPiece implements StagePiece {
       for (const q of [-7, 3]) { ctx.fillStyle = C.iron; ctx.beginPath(); ctx.arc(s.x + q, s.floor - 50 - 6 * u, 5.5 * u, 0, 7); ctx.fill(); if (!shut) { ctx.fillStyle = C.lit; ctx.beginPath(); ctx.arc(s.x + q, s.floor - 50 - 6 * u, 4 * u, 0, 7); ctx.fill(); ctx.fillStyle = C.iron; ctx.beginPath(); ctx.arc(s.x + q + 1.5, s.floor - 50 - 6 * u, 1.8 * u, 0, 7); ctx.fill(); } } } }
     // the hole a coal comes out of glows till its lid is on; the coals
     for (const c of R.coals ?? []) if (it.filled(c.from) < 0) { const s = R.shapes[c.from]; this.shine(ctx, s.x, s.floor - 26, 42, 0.5 + 0.12 * Math.sin(it.t * 5)); }
+    for (const c of this.tools.coals) if (!c.home) this.ahead(ctx, c.x, c.y, Math.sign(c.vx), HANDS2.light);
     for (const c of this.tools.coals) { this.shine(ctx, c.x, c.y - HANDS2.coal, 34, 0.7); ctx.save(); ctx.translate(c.x, c.y - HANDS2.coal); ctx.rotate(c.turn); ctx.fillStyle = '#3a2a28'; ctx.beginPath(); ctx.arc(0, 0, HANDS2.coal, 0, 7); ctx.fill(); ctx.strokeStyle = '#ff8a3c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-10, -4); ctx.lineTo(0, 3); ctx.lineTo(9, -5); ctx.moveTo(0, 3); ctx.lineTo(-2, 11); ctx.stroke(); ctx.restore(); }
     // THE HOOKS by the way out: a board on the wall, two hooks; what he hangs up swings a little
     if (R.hooks) { const [a, b] = R.hooks.at, y = R.hooks.floor - 92; ctx.fillStyle = C.iron; ctx.fillRect(a - 34, y - 9, b - a + 68, 18); ctx.fillStyle = C.stick; ctx.fillRect(a - 31, y - 6, b - a + 62, 12); for (const x of [a, b]) for (const [c, w] of [[C.iron, 8], [C.bar, 4]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y + 2); ctx.lineTo(x, y + 16); ctx.arc(x + 6, y + 16, 6, Math.PI, 0, true); ctx.stroke(); } }
     for (const q of it.things) if (q.is === 'lies' || q.is === 'falls') this.at(ctx, q.kind, q.x, q.y - (q.hung ? 40 : 0), { turn: q.is === 'falls' ? q.vy * 0.004 : q.hung ? 0.07 * Math.sin(it.t * 2.2 + q.x) : 0 });
+  }
+  /** a coal's light on the floor before it, brightest at the coal, still plain at its end */
+  private ahead(ctx: CanvasRenderingContext2D, x: number, y: number, way: number, far: number) {
+    const n = 5, g = pickGlow(glowCopies('#ff8a3c', 'orb', 128), 90 * glowScaleNow(ctx));
+    for (let k = 0; k < n; k++) { const at = x + way * (far - 34) * ((k + 0.7) / n), h = 30 - k * 3; ctx.globalAlpha = 0.62 - 0.07 * k; ctx.drawImage(g, at - 46, y - h * 0.62, 92, h); }
+    ctx.globalAlpha = 1;
   }
   private shine(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, a: number) { ctx.globalAlpha = a; ctx.drawImage(pickGlow(glowCopies('#ff8a3c', 'orb', 128), r * 2 * glowScaleNow(ctx)), x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1; }
   /** one in each hand: before him the last he took, behind him the other; on a vine the one hangs from his free hand */
@@ -264,6 +279,7 @@ export class HoardsPiece implements StagePiece {
   step(dt: number, host: PieceHost) { this.find(host); this.rooms.forEach((q, k) => { q.on = k === this.n; q.step(dt, host); }); }
   tap(host: PieceHost) { this.find(host); return this.now.tap(host); }
   tapSlides(host: PieceHost) { return this.now.tapSlides(host); }
+  rock(host: PieceHost) { for (const q of this.rooms) q.rock(host); }
   noLeaf() { return this.rooms.some((q) => q.noLeaf()); }
   carries() { return this.now.carries(); }
   stops() { return this.rooms.some((q) => q.stops()); }
