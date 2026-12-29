@@ -123,7 +123,7 @@ export class ThornbarkRoom {
   private hum(n: number) { for (let i = 0; i < n; i++) this.later.push({ in: i * 0.55, i }); }
   /** THROUGH: he looks at him, and only then does anything else happen */
   private looks(dt: number, tell: GuardTell | null) {
-    if (this.came < 0) { this.came = 0; this.note('through', 'through'); if (this.round === 0) tell?.got(); }
+    if (this.came < 0) { this.came = 0; this.note('through', 'through'); tell?.got(this.round === 0 ? 1 : this.way.done); }
     this.came += dt; if (this.came < ROOM.looks) return;
     if (this.round === 0) { this.came = -1; this.it.grow(); this.note('grows shut', 'grows'); } else if (!this.fallen) { this.fallen = 0.01; this.note('the thorns let go of him', 'grows'); }
   }

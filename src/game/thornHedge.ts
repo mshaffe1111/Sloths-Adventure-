@@ -31,7 +31,7 @@ export const HEDGE = {
   finger: 56, each: 22, all: 4,
   /** it fills his hole, but for so much over and under it (px): plainly too high to hop */
   spare: 3,
-  /** as the arm goes back the hole closes, a bite every so long (s) */ pull: 0.17,
+  /** as the arm goes back the hole closes, a bite every so long (s); and nobody bites there till it has */ pull: 0.13,
   /** struck once, twice, one after the other: the hole closes by so many bites; after that, by all he has bitten since the last arm */
   loses: [1, 2],
   /** it all closes: a layer every so long, and puts him out (s) */
@@ -83,7 +83,7 @@ export class ThornHedge {
   near(x: number, y: number, facing: number, more = 0): boolean { return facing > 0 && this.rowsAt(y).some((r) => this.depth[r] < this.row.deep && this.face(r) - x < HEDGE.reach + more && this.face(r) - x > -8); }
   /** the thorns stand up in the hole the arm comes through: no bite takes there (else he who never runs is the quickest through) */
   get shut(): boolean { return this.mood === 'red' || this.mood === 'out' || this.mood === 'grows'; }
-  barred(r: number): boolean { return this.mood === 'grows' || (this.shut && r >= this.hole[0] && r <= this.hole[1]); }
+  barred(r: number): boolean { return this.mood === 'grows' || ((this.shut || this.loses > 0) && r >= this.hole[0] && r <= this.hole[1]); }
   /** one bite: the shallower of the two rows before him, the upper one first. Null: nothing there, he is still chewing, or the thorns stand */
   bite(x: number, y: number, facing: number): Bite | null {
     if (this.rest < HEDGE.chews || !this.near(x, y, facing)) return null;
@@ -101,7 +101,7 @@ export class ThornHedge {
   /** a life lost: the holes stay */
   life() { this.mood = 'still'; this.t = 0; this.since = 0; this.loses = 0; }
   /** the arm has him */
-  hit() { this.struck = true; this.loses = HEDGE.loses[this.inARow++] ?? this.took; this.pull = 0.1; }
+  hit() { this.struck = true; this.loses += HEDGE.loses[this.inARow++] ?? this.took; this.pull = 0.1; }
   /** he is through: it all grows shut */
   grow() { this.mood = 'grows'; this.t = 0; this.over = true; }
   /** the arm goes back: who was struck loses of his hole */
