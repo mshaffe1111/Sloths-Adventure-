@@ -10,5 +10,6 @@ const TOY: Toy = {
   line: (_way, _x, pieces) => (pieces.find((q) => q.kind === 'bentTree') as unknown as BentTreePiece | undefined)?.line || '',
   gone: () => false,
   aside: true,
+  last: 1600,
 };
 export default function App() { return <ToyPage toy={TOY} />; }

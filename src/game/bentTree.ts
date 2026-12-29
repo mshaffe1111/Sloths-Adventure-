@@ -54,6 +54,7 @@ export const BENT = {
   /** the throw's slope (rad): steep, for he goes up a mountain, and a phone is held upright */ slope: 1.274,
   /** from let go to thrown (s) */ whip: 0.1,
   /** a finger down and up this soon that went nowhere is a tap (ms): nobody is thrown by it */ tap: 280,
+  /** nor by a thumb that slips as it lands: down and up this soon (ms), and no further than this (css px); nor by one that rests and creeps: under this much of a full bend */ slip: { ms: 350, px: 40 }, creep: 0.2,
 } as const;
 /** the breath (s): out, a still moment, in, a still moment; `adds`: at its height it bends every tree by this much of his thumb's full bend, all by itself */
 export const BREATH = { out: 1.6, hold: 0.35, in: 1.6, adds: 0.45 } as const;
@@ -114,6 +115,9 @@ export function pullOf(dx: number, dy: number, facing: 1 | -1, /** the full bend
 export const OLD = { gives: 0.8, adds: 0.65, held: 0.45, tired: 5 } as const;
 /** softly: bent faster than this (of a full bend, 1/s) it adds up, and at `wakes` the one asleep stirs (on Easy at half as much again); it calms down so fast; after so many it moves over */
 export const SOFT = { rate: 1.1, wakes: 0.3, calms: 0.5, moves: 3 } as const;
+/** NO DEAD ENDS: after so many tries on a tree (or after `few`, once he has been on it `long` s) the one of smoke takes hold with him: any pull back, however far and whenever, bends it as far as it asks for.
+ *  A try is a pull to the side the tree wants; thrown the other way on purpose he learns nothing and is given nothing. A tree he has been past already is never asked for twice */
+export const HELP = { after: 4, few: 2, long: 8.5, comes: 0.25 } as const;
 /** a tree's leaves take him out of the air when he comes this near their middle, which is this far over the tip (px, from his middle, `mid` over his feet) */
 export const CROWN = { r: 60, over: 14, mid: 36, /** an old tree's is wider */ old: 20 } as const;
 /** a pull and the breath together: one bend. An old tree: `took`, the breath had hold of it as it began */
@@ -172,6 +176,6 @@ export class PullThumb implements ThumbReader {
   }
   down(id: number, x: number, y: number, t: number) { if (this.id !== null) return; this.id = id; this.x0 = x; this.y0 = y; this.t0 = t; this.dx = this.dy = this.wide = 0; }
   move(id: number, x: number, y: number) { if (id !== this.id) return; this.dx = x - this.x0; this.dy = y - this.y0; this.wide = Math.max(this.wide, Math.hypot(this.dx, this.dy)); }
-  up(id: number, t: number) { if (id !== this.id) return; this.id = null; if (this.wide < 12 && t - this.t0 <= BENT.tap) this.tapped = true; else this.let = { dx: this.dx, dy: this.dy, full: this.full(this.dx, this.dy) }; this.dx = this.dy = 0; }
+  up(id: number, t: number) { if (id !== this.id) return; this.id = null; if (t - this.t0 <= BENT.slip.ms && this.wide < BENT.slip.px + 1) this.tapped = true; else this.let = { dx: this.dx, dy: this.dy, full: this.full(this.dx, this.dy) }; this.dx = this.dy = 0; }
   reset() { this.id = null; this.let = null; this.tapped = false; this.dx = this.dy = 0; }
 }

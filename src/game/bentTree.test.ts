@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BENT, BREATH, BREATH_ROUND, OLD, ROUGH, ROUGH_ROUND, ROW, ROW_ROUND, kindAt, roughAt, rowAt, bendFor, breathAt, landsAt, pullOf, PullThumb, throwOf, tipAt, withBreath, type BentTreeRow } from './bentTree.ts';
+import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { BENT_ROW as T, BENT_TOY, bentLevelTrees, bentToyLayout } from './direct/bentTreeHarness.ts';
 import type { Setting } from './direct/lay.ts';
@@ -61,7 +62,9 @@ const LAST = bentLevelTrees().findIndex((q) => q.mouth), OLDEST = bentLevelTrees
 type Toy = ReturnType<typeof toy>;
 const now = (t: Toy) => breathAt((t.sim.e as unknown as { gameTime: number }).gameTime + 1 / 30);
 /** set him on tree `i` */
-const put = (t: Toy, i: number) => { const r = bentLevelTrees()[i], p = t.e.player as unknown as { x: number; y: number; vx: number; vy: number; grounded: boolean }; if (t.P.state !== 'off') t.P.respawn((t.sim.e as unknown as { pieceHost: never }).pieceHost); Object.assign(p, { x: r.x, y: r.floor, vx: 0, vy: 0, grounded: true }); t.until(() => t.P.state === 'on' && t.P.at!.x === r.x, 60, `on tree ${i + 1}`); return r; };
+/** what the one of smoke gives after some misses is taken away: the throw is the thumb's alone */
+const alone = (t: Toy) => { const P = t.P as unknown as { ever: Map<unknown, number>; past: Set<unknown>; since: Map<unknown, number> }; P.ever.clear(); P.past.clear(); P.since.clear(); };
+const put = (t: Toy, i: number) => { alone(t); const r = bentLevelTrees()[i], p = t.e.player as unknown as { x: number; y: number; vx: number; vy: number; grounded: boolean }; if (t.P.state !== 'off') t.P.respawn((t.sim.e as unknown as { pieceHost: never }).pieceHost); Object.assign(p, { x: r.x, y: r.floor, vx: 0, vy: 0, grounded: true }); t.until(() => t.P.state === 'on' && t.P.at!.x === r.x, 60, `on tree ${i + 1}`); return r; };
 const r_old = (i: number) => i === OLDEST;
 /** pull `k` of the way back (to the left), wait for `when` of the breath, let go; what came of it */
 const shoot = (t: Toy, k: number, when: (b: number) => boolean = () => true, /** and pulls only once the breath is so */ from: (b: number) => boolean = () => true) => {
@@ -122,7 +125,7 @@ test('Dot\'s line: up till his first good throw, then only once he has missed tw
   const t = toy('level');
   t.walk(1); assert.ok(t.P.tells);
   shoot(t, 0.72); t.until(() => t.P.state === 'on', 90, 'on'); assert.ok(!t.P.tells, 'gone');
-  const again = () => { shoot(t, 0.15); t.until(() => t.P.state === 'on', 120, 'on'); };
+  const again = () => { shoot(t, 0.22); t.until(() => t.P.state === 'on', 120, 'on'); };
   again(); assert.ok(!t.P.tells, 'one miss'); again(); assert.ok(t.P.tells, 'two'); again();
   t.until(() => !t.P.tells, 60, 'the smoke comes, the line goes');
 });
@@ -187,10 +190,12 @@ test('at stake there: on Normal a miss sets him one tree back, never two, and ne
   const u = rough('easy'); roughShot(u, LONG); u.until(() => u.P.state === 'on' && u.P.at === u.P.rows[1], 120, 'up');
   roughShot(u, SHORT); u.until(() => u.P.state === 'on', 90, 'on'); assert.equal(u.P.at, u.P.rows[1], 'Easy');
 });
-test('never two back: a row of trees, missed again and again, holds him at the one before the furthest', () => {
+test('a miss where something is at stake costs one tree, once: any pull back takes him up it again, and a second miss leaves him where he is', () => {
   const t = rough(), rows = t.P.rows as BentTreeRow[]; rows[0].flag = undefined;
   roughShot(t, LONG); t.until(() => t.P.state === 'on' && t.P.at === rows[1], 120, 'up');
-  for (let i = 0; i < 3; i++) { roughShot(t, SHORT); t.until(() => t.P.state === 'on', 90, 'on'); assert.equal(t.P.at, rows[0]); }
+  roughShot(t, SHORT); t.until(() => t.P.state === 'on', 90, 'on'); assert.equal(t.P.at, rows[0], 'one back');
+  shoot(t, 0.3); t.until(() => t.P.state === 'on', 120, 'on'); assert.equal(t.P.at, rows[1], 'what was done stays done');
+  roughShot(t, SHORT); t.until(() => t.P.state === 'on', 90, 'on'); assert.equal(t.P.at, rows[1], 'and he stays');
 });
 test('the cough: the mouth has him, and he is in the leaves of the tree up there in under eight seconds, whatever his thumb does; and no heart', () => {
   const t = toy('cough'), hp = t.e.player.hp; t.walk(1);
@@ -198,10 +203,6 @@ test('the cough: the mouth has him, and he is in the leaves of the tree up there
   while (t.P.state !== 'on' && n++ < 400) { if (n % 9 === 0) { t.P.thumb.down(n, 200, 300, 0); t.P.thumb.move(n, 100, 380); t.P.thumb.up(n, 400); } t.sim.frame(); }
   assert.equal(t.P.at, t.P.rows[1]); assert.ok(n / 30 < 8, `${(n / 30).toFixed(1)} s`); assert.equal(t.e.player.hp, hp);
   assert.ok(Math.hypot(t.e.player.x - t.P.rows[1].x, t.e.player.y - t.P.rows[1].floor + BENT.tall) < 90, 'in its leaves');
-});
-test('and the third miss on a tree leaves him on it, for the one of smoke to show him', () => {
-  const t = rough(), rows = t.P.rows;
-  for (let i = 0; i < 3; i++) { roughShot(t, LONG); t.until(() => t.P.state === 'on' && t.P.at === rows[1], 120, 'up'); roughShot(t, SHORT); t.until(() => t.P.state === 'on', 90, 'on'); assert.equal(t.P.at, i < 2 ? rows[0] : rows[1], `miss ${i + 1}`); }
 });
 const time = (t: Toy) => (t.sim.e as unknown as { gameTime: number }).gameTime;
 /** on an old tree of the row: pulls as `from` says, lets go as `when` does (the moment within a round, s) */
@@ -336,7 +337,7 @@ test('Dot after two misses by the moment speaks of the breath, by the pull of th
 });
 test('let go in the still after the breath out he gets to the mouth as it draws in, and bounces off all the same: only who let go with the breath is taken; after three misses, whoever gets there in it', () => {
   const t = toy('level'); put(t, LAST); const late = () => { const u = (time(t) + 1 / 30) % BREATH_ROUND; return u > BREATH.out + 0.1 && u < BREATH.out + 0.25; };
-  for (let i = 0; i < 3; i++) { assert.ok(shoot(t, 0.9, late).fell, `try ${i + 1}`); t.until(() => t.P.state === 'on', 120, 'on'); }
+  for (let i = 0; i < 3; i++) { (t.P as unknown as { since: Map<unknown, number> }).since.clear(); assert.ok(shoot(t, 0.9, late).fell, `try ${i + 1}`); t.until(() => t.P.state === 'on', 120, 'on'); }
   let got = false; for (let i = 0; i < 4 && !got; i++) { got = !!shoot(t, 0.9 - i * 0.1, late).caught; if (!got) t.until(() => t.P.state === 'on', 120, 'on'); }
   assert.ok(got, 'and then it is kinder');
 });
@@ -345,4 +346,70 @@ test('nothing of any of these stages goes over the top of its world: the view st
     assert.ok(r.floor > 700, `${way}: a tree at ${r.floor}`);
     if (r.mouth?.cough) assert.ok(r.mouth.cough.y > 700, `${way}: the smaller hole at ${r.mouth.cough.y}`);
   }
+});
+/** THE HANDS (the lead's page of 12-29): each says what it does next: wait (s), then pull so far (css px) that way (rad off straight back), over so long, hold, and let go. `lull`: lets go only while no breath helps */
+type Hand = (r: () => number) => { wait: number; px: number; off: number; over: number; hold: number; wrong?: boolean; lull?: true };
+const HANDS: Record<string, Hand> = {
+  'never stops': (r) => ({ wait: 0.06 + r() * 0.04, px: 24 + r() * 70, off: (r() - 0.5) * 2, over: 0.05, hold: 0, wrong: r() < 0.12 }),
+  'all of it, at once, again and again': () => ({ wait: 1, px: 90, off: 0, over: 0.03, hold: 0 }),
+  'hardly pulls': (r) => ({ wait: 0.8, px: 30 + r() * 8, off: 0.3, over: 0.4, hold: 0.2 }),
+  'always at the wrong moment': () => ({ wait: 0.6, px: 90, off: 0, over: 0.2, hold: 0.1, lull: true }),
+  'sloppy: slips as it lands, then pulls askew': (r) => ({ wait: r() < 0.5 ? 0.5 : 0.9, px: r() < 0.4 ? 12 + r() * 28 : 45 + r() * 40, off: (r() - 0.5) * 1.8, over: 0.12 + r() * 0.1, hold: 0.05 }),
+  'impatient': (r) => ({ wait: 1, px: 40 + r() * 35, off: 0.4, over: 0.15, hold: 0.1 }),
+  'slow and heavy': (r) => ({ wait: 0.9, px: 60 + r() * 20, off: 0.5, over: 0.9, hold: 0.6 }),
+};
+test('NO DEAD ENDS: from every tree of the level, on both settings, any hand that pulls back at all is past it in fifteen seconds', () => {
+  const worst: string[] = [], slow: string[] = [];
+  for (const setting of ['normal', 'easy'] as const) for (const [name, hand] of Object.entries(HANDS)) {
+    let seed = 7; const roll = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+    const t = toy('whole', setting), rows = t.P.rows; let most = 0, at = 0, id = 1;
+    for (let i = 0; i < rows.length; i++) {
+      if (rows[i].pinned) continue;
+      alone(t); t.P.respawn((t.sim.e as unknown as { pieceHost: never }).pieceHost); Object.assign(t.e.player, { x: rows[i].x, y: rows[i].floor, vx: 0, vy: 0, grounded: true }); t.until(() => t.P.at === rows[i] && t.P.state === 'on', 60, `on tree ${i + 1}`);
+      const from = time(t), past = () => rows.indexOf(t.P.at!) > i || t.P.state === 'gulp' || (t.P.state === 'off' && !!rows[i].land) || t.P.ends();
+      let n = 0, stuck = 0, hop = -99, x0 = 0; const frame = () => { if (t.P.state === 'off') { const p = t.e.player; stuck = Math.abs(p.x - x0) < 1 ? stuck + 1 : 0; x0 = p.x; if (stuck > 2 && p.grounded && n - hop > 20) hop = n; t.sim.frame({ right: true, press: n === hop, jump: n - hop < 9 }); } else t.sim.frame(); assert.ok(n++ < 45 * 30, `${setting}, ${name}, tree ${i + 1}: still there after 45 s, ${t.P.state}, tries ${t.P.shots.length}`); };
+      while (!past()) {
+        if (t.P.state === 'off') { frame(); continue; } // (thrown down to where he walks: he walks)
+        const h = hand(roll); for (let k = 0; k < h.wait * 30 && !past(); k++) frame(); if (past()) break;
+        const side = (t.P.asks?.side ?? -1) * (h.wrong ? -1 : 1), a = h.off, steps = Math.max(1, Math.round(h.over * 30)), t0 = Math.round(time(t) * 1000); id++;
+        t.P.thumb.down(id, side < 0 ? 200 : 190, 520, t0); for (let k = 1; k <= steps; k++) { t.P.thumb.move(id, (side < 0 ? 200 : 190) + (side * Math.cos(a) * h.px * k) / steps, 520 + (Math.abs(Math.sin(a)) * h.px * k) / steps); frame(); }
+        for (let k = 0; k < h.hold * 30; k++) frame();
+        if (h.lull) for (let k = 0; k < 150 && (t.P as unknown as { wind: number }).wind * -side > 0; k++) frame();
+        t.P.thumb.up(id, Math.round(time(t) * 1000)); frame();
+      }
+      const s = time(t) - from; if (s > most) { most = s; at = i + 1; } if (s > 15) slow.push(`${setting}, ${name}, tree ${at}: ${s.toFixed(1)} s`);
+      for (let k = 0; k < 400 && t.P.state === 'gulp'; k++) t.sim.frame();
+    }
+    worst.push(`${setting}, ${name}: ${most.toFixed(1)} s at tree ${at}`);
+  }
+  console.log(worst.join('\n')); assert.deepEqual(slow, []);
+});
+test('a thumb that slips as it lands, rests, or creeps never throws him: every slip up to 40 px, eight ways, down for 0.2 to 0.35 s, from 90 px off either edge; a pull just longer does', () => {
+  const t = toy('level'); t.walk(1); let id = 9; const n = () => t.P.shots.length;
+  const touch = (x: number, dx: number, dy: number, ms: number) => { const t0 = Math.round(time(t) * 1000); t.P.thumb.down(++id, x, 520, t0); t.P.thumb.move(id, x + dx, 520 + dy); t.sim.frame(); t.P.thumb.up(id, t0 + ms); for (let i = 0; i < 4; i++) t.sim.frame(); };
+  for (const x of [90, 300]) for (const ms of [200, 350]) for (let d = 0; d <= 40; d += 2) for (let a = 0; a < 8; a++) { touch(x, Math.cos((a * Math.PI) / 4) * d, Math.sin((a * Math.PI) / 4) * d, ms); assert.ok(n() === 0 && t.P.state === 'on', `${d} px, way ${a}, ${ms} ms`); }
+  // (it rests, and creeps 24 px in four seconds, and is lifted)
+  t.P.thumb.down(++id, 200, 520, 0); for (let i = 0; i < 120; i++) { t.P.thumb.move(id, 200 - i * 0.2, 520); t.sim.frame(); } t.P.thumb.up(id, 4000); for (let i = 0; i < 6; i++) t.sim.frame(); assert.equal(n(), 0);
+  // (and a quick pull that is meant: 0.2 s, 52 px. From finger to flight)
+  const t0 = time(t); t.P.thumb.down(++id, 200, 520, 0); t.P.thumb.move(id, 148, 520); t.sim.frame(); const up = time(t); t.P.thumb.up(id, 200); t.until(() => t.P.state === 'flies', 20, 'off he goes'); assert.ok(time(t) - up <= 0.25, `${time(t) - up} s from the finger, ${t0}`);
+});
+test('the blind thumb on Normal never gets to the end: right held, and a pull to the right every 1.5 to 4 s; nor does one that only holds, or only rests', () => {
+  for (const way of ['pulls', 'holds', 'rests'] as const) {
+    let seed = 11; const roll = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+    const t = toy('whole'); let next = 2, id = 1, down = false, far = 0;
+    for (let n = 0; n < 300 * 30; n++) {
+      const s = time(t), on = t.P.state !== 'off';
+      if (way !== 'rests' && on) { if (!down) { t.P.thumb.down(++id, 200, 520, 0); t.P.thumb.move(id, 280, 520); down = true; } else if (way === 'pulls' && s > next) { t.P.thumb.up(id, 9000); down = false; next = s + 1.5 + roll() * 2.5; } } else if (!on) down = false;
+      const hop = !on && s > next; if (hop) next = s + 1.5 + roll() * 2.5;
+      t.sim.frame({ right: way !== 'rests', press: hop, jump: !on && next - s > 1.2 }); far = Math.max(far, t.P.rows.indexOf(t.P.at!)); assert.ok(!t.P.ends());
+    }
+    assert.ok(far < 3, `${way}: as far as tree ${far + 1}`);
+  }
+});
+test('in the leaves early: as a throw takes him up, the picture goes with him faster than a jump\'s (the frame\'s own step, engine.ts)', () => {
+  const t = toy('level'); t.walk(1); const e = t.sim.e as unknown as { camera: { y: number }; viewCssW: number; viewCssH: number; updateCamera: () => void; applyZoom(): void }, c = e.camera; e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e); e.viewCssW = 844; e.viewCssH = 390; e.applyZoom(); for (let i = 0; i < 60; i++) t.sim.frame(); let y = c.y; const most = { flies: 0, on: 0 };
+  t.P.thumb.down(1, 300, 300, 0); t.P.thumb.move(1, 300 - BENT.dead - 0.63 * (BENT.pull - BENT.dead), 300); t.sim.frame(); t.P.thumb.up(1, 900); t.until(() => t.P.state === 'flies', 10, 'thrown'); most.flies = 99; for (let i = 0; i < 9; i++) { y = c.y; t.sim.frame(); if (i > 1) most.flies = Math.min(most.flies, y - c.y); }
+  assert.ok(most.flies > 15, `as he flies: ${most.flies}`); // (engine.ts, the climb over a jump's height)
+  shoot(t, 0.3); t.until(() => t.P.state === 'lost', 90, 'short'); for (let i = 0; i < 40; i++) { const lost = t.P.state === 'lost'; y = c.y; t.sim.frame(); if (lost) most.on = Math.max(most.on, y - c.y); }
+  assert.ok(most.on > 15, `back up after a fall: ${most.on}`); // (engine.ts, a frame's own way there and back)
 });
