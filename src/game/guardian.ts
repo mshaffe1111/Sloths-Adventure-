@@ -18,7 +18,7 @@ export const GUARD = {
   /** the help line: after so many misses in this round, or so long without getting on (s) */ help: { misses: 3, secs: 18, /** and again, for a row that asks for it (GuardianRow.helpAgain): so many more misses, or so long since, and nothing got in between; so often in a round, all told */ again: { misses: 3, secs: 20, times: 3 } },
   /** on Easy the round is given him: so many misses, or so long without getting on, his hand on the glass all the while (s) */ gives: { misses: 6, secs: 60 }, /** no touch for so long, and nobody is playing (s) */ away: 8,
   /** a word stays: so long, and so long for each letter (s); and so long between two */ reads: { least: 2.2, whole: 1, letter: 0.055, gap: 0.35 }, /** a word that could not be said for so long is not said (s) */ stale: 5,
-  /** what it is worth: won, and for each heart left; without hearts as if he had them all */ worth: { won: 20000, heart: 2000, all: 5 },
+  /** the card over the last picture, so long (s) */ card: 3, /** what it is worth: won, and for each heart left; without hearts as if he had them all */ worth: { won: 20000, heart: 2000, all: 5 },
 } as const;
 
 export type GuardSpeaker = 'guardian' | 'Dot' | 'Pokey';
@@ -63,7 +63,7 @@ export interface GuardianRow {
   words: readonly GuardWord[];
   /** the end scene: when each of its moments comes, by name, and how long it is (s) */
   end: { moments: ReadonlyArray<readonly [at: number, what: string]>; lasts: number };
-  /** the card's word (storyBosses.ts `won` says it in the game). Unset: GOOD NIGHT */
+  /** his or her own line on the card at the end (GuardianPiece.endCard, GuardCard.tsx; and storyBosses.ts `won` over the talk after it). Unset: no card in the game */
   won?: string;
   /** the little windows beside his hearts: what lies in them (PageWindows.tsx). false: none */
   windows?: false;

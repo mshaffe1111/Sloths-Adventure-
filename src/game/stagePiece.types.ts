@@ -280,6 +280,9 @@ export interface PieceHurt {
 /** `need` in each of `rounds`; he is in `round` (0 first) and has `read` of its; so many more would be his this very moment: `glows` */
 export interface PageCount { rounds: number; round: number; need: number; read: number; glows: number; /** (ENG-W6HERD) plain round windows, no page in them (guardian.ts) */ plain?: true; /** (plain) so many in each round, where they are not alike */ needs?: readonly number[] }
 
+/** THE CARD AS A GUARDIAN IS DONE WITH (GuardCard.tsx; DIRECT-64): the joke, big, and his or her name under it; `head`: where the head is, which it keeps clear of (px of the world; to the engine's callback, css px) */
+export interface PieceCard { big: string; small: string; head: { x0: number; x1: number; y0: number } | null }
+
 /** one piece running on this stage */
 export interface StagePiece {
   /** (ENG-W6LEAF) the stage's dark is this piece's: its own words teach it, never the zone's fallback ("So dark. Follow the fireflies.") */
@@ -347,6 +350,8 @@ export interface StagePiece {
   words?(): string | null;
   /** small windows at the top, one for each thing he is read or given over the level's rounds (PageWindows.tsx; 8-10's nine pages), or null. Asked every step (DIRECT-62) */
   windows?(): PageCount | null;
+  /** the card over the last picture (PieceCard), or null. Asked every step (DIRECT-64) */
+  endCard?(): PieceCard | null;
   /** nobody says a word now: every card goes, up or waiting (GuideView.hushAll; ENG-SWIM: 8-6, in the air) */
   hushes?(): boolean;
   soundsLike?(): { tune: number; air?: 'wind_only' };

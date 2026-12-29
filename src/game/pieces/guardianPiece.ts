@@ -31,6 +31,7 @@ export class GuardianPiece implements StagePiece {
   private him(host: PieceHost): GuardHim { const p = host.player, G = host.glass?.(), old = this.fresh.holds(); return { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: !!G?.on, pushes: old ? 0 : G?.pushes ?? 0 }; }
   step(dt: number, host: PieceHost) {
     const g = this.g;
+    if (this.stands !== null && !this.done && (this.stands -= dt) <= 0) this.wins(host);
     this.thumbs(host); host.clear?.(); heartRow.keepAway(!g.hearts);
     this.does(g.step(dt, this.him(host), introCardUp()), host);
     const turn = g.round.turn?.(); if (turn) { host.player.facing = turn; this.faced = turn; this.turned = true; }
@@ -50,16 +51,22 @@ export class GuardianPiece implements StagePiece {
         if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();
       } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: true }; }
       else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey');
-      else if (e.what === 'wins' && !this.done) { this.done = true; host.wins?.(GUARD.worth.won + GUARD.worth.heart * (g.row.hearts === false ? GUARD.worth.all : p.hp)); }
+      else if (e.what === 'wins' && !this.done) { if (this.row.won) this.stands = GUARD.card; else this.wins(host); }
       this.cast.hears?.(e, host, g);
     }
   }
+  /** (DIRECT-64) THE CARD: who has a line of his own (`won`) has it over the last picture, so long (s), and only then is the level won; who has none is done with at once, as ever */
+  private stands: number | null = null;
+  private wins(host: PieceHost) { this.done = true; host.wins?.(GUARD.worth.won + GUARD.worth.heart * (this.row.hearts === false ? GUARD.worth.all : host.player.hp)); }
+  endCard() { if (this.stands === null || !this.row.won) return null; const m = this.mouth, h = m.head ?? { x0: m.x - 50, x1: m.x + 50 }; return { big: this.row.won, small: this.row.name, head: { x0: h.x0, x1: h.x1, y0: m.y } }; }
+  /** (nobody says a word under it) */
+  hushes() { return this.stands !== null; }
   respawn(host: PieceHost) { this.hurt = null; this.does(this.g.life(), host); }
   resume(host: PieceHost, held: readonly number[]): boolean { const e = this.g.resume(held[0]); if (!e) return false; this.does(e, host); return true; }
   hurts(): PieceHurt | null { const h = this.hurt; this.hurt = null; return h; }
   /** (the engine takes no life while a piece holds him. So as a heart goes, and with none left, no round has him, whatever it says: in 8-10, 12-26, his last one was gone and he played on with none) */
   places(host: PieceHost): boolean { const p = host.player; return !this.hurt && p.hp > 0 && !!this.g.round.places?.(p); }
-  holdsHim() { return this.g.part === 'end' || !!this.g.round.holds || this.fresh.holds(); }
+  holdsHim() { return this.g.part === 'end' || this.stands !== null || !!this.g.round.holds || this.fresh.holds(); }
   /** where his head is now (the end card keeps clear of it) */
   get mouth() { return this.cast.mouth(this.g); }
   /** nobody is struck here */
