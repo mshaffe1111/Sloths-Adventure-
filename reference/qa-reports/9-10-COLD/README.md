@@ -69,7 +69,7 @@ You wrote it isn't there yet. What I'd wish for, from having been fond of him: h
 Fixed since the first play, checked: round one has a last beat; everybody gets "Sorry. I mean, roar."; sideways there's a whole dragon behind the wall. Not tried: Easy.
 
 ---
-# The whole boss with its end (a3532bb81, Tue 12-29, 12:28 to 12:36 PM)
+# The whole boss with its end (a3532bb81, Tue 12-29, 12:28 to 12:34 PM)
 
 Upright whole in one go, sideways whole, then single rounds with clumsy thumbs. Normal, by touch, no page errors. No longer cold. Clock stepped by me: nothing about how the jokes sit in time, no sound.
 
@@ -95,7 +95,7 @@ Upright whole in one go, sideways whole, then single rounds with clumsy thumbs. 
 So it punishes the wild one and not the shy one: right. **I'd leave the hearts as they are.** If it should have an edge, then in the rally: the second or third "Again!" a little faster. (Proposed, not tried.) What happens after the last heart I haven't looked at.
 
 ## Is the end too long?
-**A little, in the first half.** By my clock 59 s from the last hit to the title, 57 of it with nothing for me to do. The second half (from "So sit down.") is slow and should be. The first half has two stretches where I didn't know what I was looking at:
+**A little, in the first half.** By my clock 59 s from the last hit to the title, and nothing in it that I have to do. The second half (from "So sit down.") is slow and should be. The first half has two stretches where I didn't know what I was looking at:
 1. The first 12 s: he breathes his last fire, it goes into the pot on Pokey's head, white flash, he's soaked. In gray I understood that only on the second look, frame by frame. Paint may cure it. If not: hold the picture for half a second before the flash, with the light over the pot.
 2. "My fire. A hundred years I kept that going." / "And the first visitor puts it out." / "That is my pot." Three lines in a row from him, nothing from Pokey. The third could go; it's only needed for "It says for visitors."
 Tapping shortens it (39 s when I tapped all through from second 13 on, instead of 46). Good; keep that.
