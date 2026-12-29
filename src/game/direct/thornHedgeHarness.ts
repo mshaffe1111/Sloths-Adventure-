@@ -17,24 +17,24 @@ const F = 1250, L = 400;
 export const HEDGE_ROW: HedgeRow = { x: L + 218, floor: F, bite: [22, 44], deep: 7, high: 11, roots: [L, L + 96] };
 /** he sits behind it, this far over; the room's right wall */
 export const SITS = L + 474, WALL = L + 640;
-export const THORNBARK_ROOM: ThornbarkRow = { hedge: HEDGE_ROW, sits: SITS, lash: { from: L + 104, to: SITS - 96, floor: F, hands: [L + 272, L + 214, L + 164, L + 246, L + 190, L + 164], pairs: 3 } };
+export const THORNBARK_ROOM: ThornbarkRow = { hedge: HEDGE_ROW, sits: SITS, lash: { from: L + 104, to: SITS - 96, floor: F, hands: [L + 262, L + 214, L + 164, L + 246, L + 190, L + 164], pairs: 3 } };
 export const THORNBARK_ROW: GuardianRow = {
   cast: 'thornbark', name: 'Thornbark', won: 'FREE AT LAST', need: 1, seam: { secs: 3.2 },
-  rounds: [{ start: L + 48, floor: F }, { start: L + 48, floor: F, comes: 'stays' }, { start: SITS - 150, floor: F, faces: -1, comes: 'stays', need: 7 }],
+  rounds: [{ start: L + 48, floor: F }, { start: L + 48, floor: F, comes: 'stays', need: 3 }, { start: SITS - 150, floor: F, faces: -1, comes: 'stays', need: 8 }],
   words: [
     { when: 'opens', round: 0, who: 'Dot', text: 'Nibble! Then back to the roots!' }, { when: 'free', round: 0, text: 'That was not me.' }, { when: 'help', round: 0, who: 'Dot', text: 'Red eyes? Back to the roots!' },
-    { when: 'opens', round: 1, text: 'It grows back. So come back.' }, { when: 'help', round: 1, who: 'Dot', text: 'Bite high! The arm takes the deepest hole.' },
+    { when: 'opens', round: 1, text: 'It grows back. Follow my arm in.' }, { when: 'help', round: 1, who: 'Dot', text: 'Right behind his arm! Run in!' },
     { when: 'opens', round: 2, text: 'They want you now. Get behind me.' }, { when: 'cue', cue: 'stuck', round: 2, who: 'Dot', text: 'It\'s stuck! Bite it!' }, { when: 'cue', cue: 'last', round: 2, who: 'Dot', text: 'That\'s all of it! Eat it up!' }, { when: 'help', round: 2, who: 'Dot', text: 'Behind his arm! Then bite the thorn!' },
-    { when: 'end', at: 0.3, text: 'One is left. In my paw.' },
+    { when: 'cue', cue: 'paw', round: 2, text: 'One is left. In my paw.' }, { when: 'cue', cue: 'pull', round: 2, who: 'Dot', text: 'Pull it out!' },
   ],
-  end: { moments: [[ROOM.end.plop, 'plop'], [ROOM.end.hums[0], 'hums']], lasts: ROOM.end.lasts },
+  end: { moments: [[ROOM.end.climbs, 'climbs in'], [ROOM.end.shut, 'closes'], [ROOM.end.hums[0], 'hums']], lasts: ROOM.end.lasts },
 };
 export const roomOf = (g: Pick<Guardian, 'rounds'>): ThornbarkRoom => (g.rounds[0] as ThornbarkRound).H;
 export const THORNBARK_CAST: GuardianCast = {
   rounds: (_row, easy) => { const H = new ThornbarkRoom(THORNBARK_ROOM, easy); return [0, 1, 2].map((i) => new ThornbarkRound(i, H)); },
   mouth: () => ({ x: SITS - 34, y: F - 304, head: { x0: SITS - 84, x1: SITS + 68, y: F - 240 } }),
   // (upright from the roots to his back, his face whole; sideways the hedge from top to bottom)
-  look: (g, _p, v) => (v.h > v.w ? { x0: L + 22, x1: SITS + 118, y0: F - 500, y1: F + 24, foot: 0.77, wide: 1.4, rate: 4 } : { x0: L, x1: SITS + 90, y0: F - (g.i < 2 ? 500 : 340), y1: F + 40, wide: 1.12, rate: g.i < 2 ? 4 : 1.6 }),
+  look: (g, _p, v) => (v.h > v.w ? { x0: L + 22, x1: SITS + 118, y0: F - 500, y1: F + 24, foot: 0.77, wide: 1.4, rate: 4 } : { x0: L, x1: SITS + 90, y0: F - (g.i < 2 ? 500 : 340), y1: F + (g.i < 2 ? 40 : 84), wide: 1.12, rate: g.i < 2 ? 4 : 1.6, ...(g.i < 2 ? {} : { foot: 0.8, still: 'both' as const }) }),
   draw(c, layer, host, g) { const H = roomOf(g); if (layer === 'world') drawBack(c, H, host); else if (layer === 'front') drawFront(c, H, host); },
   hero: (c, host, g) => drawPokey(c, roomOf(g), host),
   hears(e, _host, g) { if (e.what === 'end') roomOf(g).begin(); },
@@ -46,11 +46,14 @@ export const THORNBARK_CAST: GuardianCast = {
       case 'red': sound.playBossTell(11); sound.playThorns(); break;
       case 'out': case 'loose': sound.playWhoosh(); break;
       case 'thud': case 'arm': host.shake(0.3); sound.playGiantFist(); break;
-      case 'closes': case 'stuck': sound.playVineGrab(); break;
+      case 'closes': case 'stuck': case 'heals': sound.playVineGrab(); break;
+      case 'opens': sound.playThorns(); break;
+      case 'snaps': crunch(H.log.length); sound.playRoadStep([0, 4, 7][Math.min(2, H.way.done - 1)]); host.shake(0.25); break;
+      case 'pulls': sound.playVineGrab(); break;
       case 'struck': host.shake(0.25); sound.playBounce(); break;
       case 'lands': sound.playLand(0.5); break;
       case 'through': sound.playRoadStep(0); break;
-      case 'withers': crunch(H.log.length); sound.playRoadStep([0, 2, 4, 5, 7, 9, 12][Math.min(6, H.lash.n - 1)]); break;
+      case 'withers': crunch(H.log.length); sound.playRoadStep([0, 2, 4, 5, 7, 9, 12, 12][Math.min(7, H.lash.n - 1)]); break;
       case 'plop': sound.playBounce(); host.shake(0.15); break;
       case 'hum': sound.playRoadStep([0, 4, 7][H.sings]); break;
       default:
@@ -59,7 +62,9 @@ export const THORNBARK_CAST: GuardianCast = {
   /** WHO KNOWS IT, and keeps to the low hole */
   knows(g, h): GuardDoes {
     const H = roomOf(g), it = H.it, l = H.lash; if (g.part !== 'plays' || H.carry) return {};
-    if (g.i < 2) { if (it.shut) return h.x > HEDGE_ROW.roots[1] - 22 ? { goes: -1 } : {}; return it.near(h.x, h.y, h.facing) ? { punch: true } : { goes: 1 }; }
+    if (g.i === 1) { const w = H.way; if (w.mood === 'red' || w.mood === 'out') return h.x > HEDGE_ROW.roots[1] - 22 ? { goes: -1 } : {}; if (w.mood === 'shuts' || (w.mood === 'back' && w.struck)) return {}; return w.near(h.x, h.y, h.facing) && (!w.way || w.rootX - h.x < 66) ? { punch: true } : { goes: 1 }; }
+    if (l.mood === 'paw') return H.pawed > ROOM.paw.down && !H.pulling ? { punch: true } : {};
+    if (g.i < 1) { if (it.shut) return h.x > HEDGE_ROW.roots[1] - 22 ? { goes: -1 } : {}; return it.near(h.x, h.y, h.facing) ? { punch: true } : { goes: 1 }; }
     if (l.mood === 'last') return h.x < l.row.from + 66 && h.facing < 0 ? { punch: true } : { goes: -1 };
     if (l.mood === 'stuck' && l.two !== 'light') { if (h.x > l.at + 30) return { goes: -1 }; return h.facing < 0 || h.x < l.at - 26 ? { punch: true } : { goes: -1 }; }
     // (behind his arm, wherever it comes down; and not all the way to him: one wants to be quick at the thorn)

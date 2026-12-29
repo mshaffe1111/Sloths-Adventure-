@@ -8,13 +8,15 @@ import { GUARD_HANDS, guardianPlay, guardianToy } from './guardianPlay.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { HEDGE, ThornHedge } from './thornHedge.ts';
 import { LASH, ThornLash } from './thornLash.ts';
+import { WAY, ThornWay } from './thornWay.ts';
+import { ROOM } from './thornbarkRoom.ts';
 
 const DT = 1 / 30, HALF = 22, HIGH = 48, V = 285 * DT;
 const at = (h: ThornHedge, y = R.floor) => Math.min(h.stop(y, HALF), R.x + R.deep * R.bite[0]);
 const steps = (h: ThornHedge, s: number) => { for (let t = 0; t < s; t += DT) h.step(DT); };
 /** a hand that bites every `every` s, and goes to the roots as the eyes go red (`late` s after), or never; struck, he is carried there */
-function play(o: { every: number; late: number; easy?: boolean; round?: 1 | 2 }) {
-  const h = new ThornHedge(R, o.easy, o.round ?? 1); let x = o.round === 2 ? R.roots[1] - 34 : R.x - HALF, t = 0, next = 0, hits = 0;
+function play(o: { every: number; late: number; easy?: boolean }) {
+  const h = new ThornHedge(R, o.easy); let x = R.x - HALF, t = 0, next = 0, hits = 0;
   while (!h.through && t < 120) {
     t += DT; h.step(DT); const flees = (h.mood === 'red' && h.t > o.late) || (h.mood === 'out' && o.late < 5), to = flees ? R.roots[1] - 30 : at(h); x += Math.max(-V, Math.min(V, to - x));
     if (h.strikes(x, R.floor, HALF, HIGH)) { hits++; h.hit(); x = R.roots[1] - 34; } if (!flees && t >= next && h.bite(x, R.floor, 1)) next = t + o.every;
@@ -30,12 +32,12 @@ test('he can bite only looking at it, near it, and not faster than he chews', ()
   assert.ok(h.bite(x, R.floor, 1)); assert.equal(h.bite(x, R.floor, 1), null); h.step(HEDGE.chews + 0.01); assert.ok(h.bite(x, R.floor, 1));
 });
 test('who goes to the roots when the eyes go red is never struck, even half a second late; the deeper the hole, the longer they are red', () => {
-  for (const round of [1, 2] as const) for (const late of [0.1, 0.3, 0.5]) { const p = play({ every: 0.3, late, round }); assert.equal(p.hits, 0, `round ${round}, late ${late}`); assert.ok(p.h.through); }
+  for (const late of [0.1, 0.3, 0.5]) { const p = play({ every: 0.3, late }); assert.equal(p.hits, 0, `late ${late}`); assert.ok(p.h.through); }
   const h = new ThornHedge(R); h.depth.fill(2, 0, 2); const a = h.redFor; h.depth.fill(6, 0, 2); assert.ok(h.redFor - a >= (4 * R.bite[0]) / 285 - 0.02);
 });
 test('who taps as fast as he can does not keep the eyes from going red', () => { const h = new ThornHedge(R); let t = 0; while (h.mood === 'still' && t < 3) { h.bite(at(h), R.floor, 1); h.step(DT); t += DT; } assert.equal(h.mood, 'red'); assert.ok(h.bites <= HEDGE.wakes + 1); });
 test('who never leaves never gets through: struck again and again, the hole closes by all he had bitten', () => {
-  for (const every of [0.17, 0.26, 0.5]) for (const round of [1, 2] as const) { const p = play({ every, late: 99, round }); assert.ok(!p.h.through, `every ${every}, round ${round}: through in ${p.t.toFixed(0)} s`); assert.ok(p.hits > 10); }
+  for (const every of [0.17, 0.26, 0.5]) { const p = play({ every, late: 99 }); assert.ok(!p.h.through, `every ${every}: through in ${p.t.toFixed(0)} s`); assert.ok(p.hits > 10); }
 });
 test('struck once, one bite is lost; an arm that finds nobody, and it begins again at one', () => {
   const h = new ThornHedge(R); const four = () => { for (let i = 0; i < 4; i++) { h.bite(at(h), R.floor, 1); h.step(0.2); } while (h.mood !== 'out') h.step(DT); }, sum = () => h.depth.reduce((a, b) => a + b, 0), done = () => { while (h.mood !== 'still') h.step(DT); steps(h, 0.6); };
@@ -45,18 +47,34 @@ test('a hop does not save him: the arm is as high as his hole', () => {
   const h = new ThornHedge(R); while (h.mood === 'still') { h.bite(at(h), R.floor, 1); h.step(0.2); } while (h.mood !== 'out') h.step(DT); h.step(0.1); const s = h.sweep(); assert.ok(s.y1 - s.y0 >= 2 * R.bite[1] - 8); assert.ok(h.strikes(R.x - 30, R.floor - 70, HALF, HIGH)); assert.ok(h.strikes(R.x - 30, R.floor, HALF, HIGH));
 });
 test('the arm comes out where he has bitten: high through a high hole, and he may stand and eat under it', () => {
-  const h = new ThornHedge(R, false, 2), high = R.floor - 3 * R.bite[1]; while (h.mood === 'still') { h.bite(at(h, high), high, 1); h.step(0.2); }
+  const h = new ThornHedge(R), high = R.floor - 3 * R.bite[1]; while (h.mood === 'still') { h.bite(at(h, high), high, 1); h.step(0.2); }
   assert.equal(h.bite(at(h, high), high, 1), null, 'not in its own hole'); assert.ok(h.bite(at(h), R.floor, 1)); while (h.mood === 'red') h.step(DT); h.step(0.1);
   assert.ok(!h.strikes(R.x - 40, R.floor, HALF, HIGH)); assert.ok(h.strikes(R.x - 40, high, HALF, HIGH));
 });
 test('the red light shows to the px what the arm will sweep, and never the roots', () => {
   const h = new ThornHedge(R); for (let i = 0; i < 2000 && !h.through; i++) { h.bite(at(h), R.floor, 1); h.step(DT); if (h.mood === 'red' || h.mood === 'out') { const s = h.sweep(), a = h.arm(); assert.ok(s.x0 > R.roots[1]); if (a) assert.ok(a.x0 >= s.x0 - 1e-6 && a.y0 === s.y0 && a.y1 === s.y1); } } assert.ok(h.through);
 });
-test('round two: only the hole the arm came through closes, each time by less, and at last not at all', () => {
-  const h = new ThornHedge(R, false, 2), high = R.floor - 4 * R.bite[1]; h.bite(at(h), R.floor, 1); h.step(0.2); for (let i = 0; i < 3; i++) { h.bite(at(h, high), high, 1); h.step(0.2); }
-  const low = h.depth[0] + h.depth[1]; while (h.mood !== 'back') h.step(DT); while (h.mood === 'back') h.step(DT); assert.equal(h.depth[0] + h.depth[1], low, 'the low one stays'); assert.equal(h.depth[4] + h.depth[5], 0, 'the high one is shut'); assert.equal(h.tired, 1);
-  for (let i = 1; i < HEDGE.shuts.length; i++) assert.ok(HEDGE.shuts[i] <= HEDGE.shuts[i - 1]);
+/** ROUND TWO alone: up to where he can nibble; `late` s after the red to the roots; `behind` s after the arm goes back in after it */
+function follows(o: { late: number; behind: number; every?: number; easy?: boolean; stays?: boolean }) {
+  const w = new ThornWay(R, o.easy); let x = R.roots[1] - 34, t = 0, next = 0, hits = 0, carried = 0, seen = 0; const V2 = V;
+  for (; !w.through && t < 90; t += DT) {
+    w.step(DT); if (carried > 0) { carried -= DT; continue; } seen = w.way ? seen + DT : 0;
+    const flees = !o.stays && ((w.mood === 'red' && w.t > o.late) || w.mood === 'out' || (w.way && seen < o.behind)), to = flees ? R.roots[1] - 30 : w.stop(x, HALF); x += Math.max(-V2, Math.min(V2, to - x)); const stop = w.stop(x, HALF); if (x > stop) x = Math.max(stop, x - 420 * DT);
+    if (w.strikes(x, R.floor, HALF, HIGH)) { hits++; w.hit(); x = R.roots[1] - 34; carried = 0.42; } if (!flees && t >= next && w.bite(x, R.floor, 1)) next = t + (o.every ?? 0.33);
+  }
+  return { w, t, hits };
+}
+test('round two: the hedge closes quicker than he can bite it', () => {
+  const w = new ThornWay(R); let deepest = 0; for (let i = 0; i < 2; i++) { assert.equal(w.bite(R.x - HALF, R.floor, 1)?.what, 'nibble'); deepest = Math.max(deepest, w.depth(1)); for (let k = 0; k < 11; k++) w.step(DT); assert.equal(w.depth(1), 0, 'gone again'); } assert.equal(deepest, 1);
 });
+test('round two: behind his arm the way stands open, 0.9 s and more to see it and still be in time, on both settings; who comes half a second and more after it is through all the same', () => {
+  for (const easy of [false, true]) { const run = (R.x + R.deep * R.bite[0] - (R.roots[1] - 34)) / 285, w = new ThornWay(R, easy); assert.ok(w.openFor - run + WAY.reach / 285 >= 0.9, `${(w.openFor - run + WAY.reach / 285).toFixed(2)} s to spare`); for (const behind of [0, 0.3, 0.6, 0.9]) { const p = follows({ late: 0.4, behind, easy }); assert.ok(p.w.through, `${behind} s behind it`); assert.equal(p.hits, 0); assert.ok(p.w.arms <= 6, `${p.w.arms} arms`); } }
+});
+test('round two: who is too late is only put out, and loses nothing he had bitten; who is struck finds no way open', () => {
+  const w = new ThornWay(R); while (w.mood !== 'open') w.step(DT); assert.ok(w.bite(w.rootX - 50, R.floor, 1)); while ((w.mood as string) !== 'still') { w.step(DT); assert.ok(!w.strikes(R.x + 60, R.floor, HALF, HIGH)); } assert.equal(w.bitten, 1); assert.equal(w.done, 0);
+  while ((w.mood as string) !== 'out') w.step(DT); w.hit(); while ((w.mood as string) !== 'still') { w.step(DT); assert.ok(!w.way); }
+});
+test('round two: who never leaves the hedge is struck every time and never gets in', () => { for (const every of [0.17, 0.33]) { const p = follows({ late: 9, behind: 0, every, stays: true }); assert.ok(!p.w.through); assert.equal(p.w.done, 0); assert.ok(p.hits >= 10); } });
 test('a finger that was a flick after all never bit; one that is surely a tap has', () => {
   const h = new ThornHedge(R), was = JSON.stringify(h.depth); h.bite(at(h), R.floor, 1); h.step(0.1); assert.ok(h.unbite()); assert.equal(JSON.stringify(h.depth), was); assert.equal(h.bites, 0); assert.equal(h.since, 0); assert.ok(!h.unbite());
   h.step(1); h.bite(at(h), R.floor, 1); h.step(HEDGE.sure + 0.01); assert.ok(!h.unbite());
@@ -70,10 +88,10 @@ test('round three: the light and the thorn stop at his arm; two bites and it wit
 });
 const steps2 = (l: ThornLash, s: number) => { for (let t = 0; t < s; t += DT) l.step(DT); };
 
-test('a pair: while the first hangs the light runs again, and the second takes who stays before the arm; then four bites; and the stump at the end is six, with no light', () => {
+test('a pair: while the first hangs the light runs again, and the second takes who stays before the arm; then four bites; and the stump at the end is three, with no light; and then his paw, that waits', () => {
   const l = new ThornLash(THORNBARK_ROOM.lash), F = l.row.floor; l.n = l.row.pairs; while (l.mood !== 'stuck') l.step(DT); while (l.two === 'no') l.step(DT); assert.ok(l.secondFor >= 1.5); let hit = false; const b = l.at - 60; while (l.two === 'light') { l.step(DT); hit ||= l.strikes(b, F, HALF); assert.ok(!l.strikes(l.at + 30, F, HALF)); } assert.ok(hit); assert.equal(l.two, 'there');
   for (let i = 0; i < 4; i++) { assert.equal(l.mood, 'stuck'); assert.ok(l.bite(l.at + 30, F, -1)); steps2(l, 0.2); } steps2(l, 0.3); assert.equal(l.n, l.row.pairs + 1);
-  l.n = l.row.hands.length; l.mood = 'back'; steps2(l, 0.6); assert.equal(l.mood as string, 'last'); for (let i = 0; i < LASH.last; i++) { assert.equal(l.bite(l.row.from + 40, F, 1), null); assert.ok(l.bite(l.row.from + 40, F, -1)); steps2(l, 0.2); assert.ok(!l.strikes(l.row.from + 40, F, HALF)); } steps2(l, 0.3); assert.equal(l.mood as string, 'done');
+  l.n = l.row.hands.length; l.mood = 'back'; steps2(l, 0.6); assert.equal(l.mood as string, 'last'); for (let i = 0; i < LASH.last; i++) { assert.equal(l.bite(l.row.from + 40, F, 1), null); assert.ok(l.bite(l.row.from + 40, F, -1)); steps2(l, 0.2); assert.ok(!l.strikes(l.row.from + 40, F, HALF)); } steps2(l, 0.3); assert.equal(l.mood as string, 'paw'); steps2(l, 60); assert.equal(l.mood as string, 'paw');
 });
 
 // ON THE REAL ENGINE
@@ -97,29 +115,42 @@ test('JOINS: a bite comes as the finger comes down (engine tapBegins, guardianPi
   run(t, 1.2); F.down(); t.sim.frame({}); t.sim.frame({}); F.slides(); run(t, 0.5); assert.equal(H.it.bites, 2, 'a finger that only slid as it landed has bitten');
 });
 test('JOINS: a bite of a hedge a step away takes him in (guardianPiece runs), and one that looks away turns to it', () => {
-  const t = there(), H = roomIn(t); H.it.depth.fill(2, 0, 2); t.sim.p.x = 592; const x = t.sim.p.x; t.sim.p.facing = -1; t.sim.frame({ punch: true }); run(t, 0.7); assert.ok(t.sim.p.x > x + 8, `he has stepped in: ${x} ${t.sim.p.x}`); assert.equal(H.it.bites, 1);
+  const t = there(), H = roomIn(t); H.it.depth.fill(2, 0, 2); t.sim.p.x = 577; t.sim.p.facing = -1; const x = t.sim.p.x; t.sim.frame({ punch: true }); run(t, 0.7); assert.ok(t.sim.p.x > x + 3, `he has stepped in: ${x} ${t.sim.p.x}`); assert.equal(H.it.bites, 1);
+});
+test('THE BITE REACHES AS FAR AS THE EYE SAYS: 75 px from the thorn that hangs in his arm, from both sides of it; and from there he does not bite the air', () => {
+  for (const off of [20, 47, 68, 76]) { const t = there(2), H = roomIn(t), l = H.lash; l.mood = 'stuck'; l.t = 0; t.sim.p.x = l.at + off; t.sim.p.facing = 1; t.sim.frame({ punch: true }); run(t, 0.4); assert.equal(l.bites, 1, `${off} px from his hand`); }
+});
+/** round three up to where his paw is open */
+const pawOpen = (s: 'normal' | 'easy' = 'normal') => { const t = there(2, s), H = roomIn(t); H.lash.n = H.lash.row.hands.length + 1; H.lash.mood = 'paw'; H.fallen = H.risen = 1; t.sim.p.x = 580; for (let i = 0; i < 7; i++) { /* (what came before it is counted) */ } t.q.g.have = 7; run(t, ROOM.paw.down + 0.2); return t; };
+test('THE LAST THORN IS THE PLAYER\'S: nothing happens for a minute; a tap, a flick, a slid tap or a step back from it, near or far, each pulls it', () => {
+  const w = pawOpen(), W = roomIn(w); let saw = 0; for (let i = 0; i < 30 * 60; i++) { w.glass(false); w.sim.frame({}); if (W.looksAtThorn) saw++; } assert.ok(W.pull < 0 && !W.pulling && w.q.g.part === 'plays'); assert.ok(saw > 30 * 10, 'he looks at the thorn, again and again'); assert.ok(w.q.g.hasSaid('Pull it out!')); assert.ok(!w.q.g.hasSaid('Behind his arm! Then bite the thorn!'));
+  const does: Record<string, (t: Sim) => void> = { tap: (t) => t.sim.frame({ punch: true }), hop: (t) => { t.sim.frame({ press: true, jump: true, up: true }); run(t, 0.15, { jump: true }); }, 'a flick sideways': (t) => t.sim.frame({ kick: 1 } as never), 'a step back from it': (t) => { t.sim.p.x = R.roots[1] + 128; for (let i = 0; i < 5; i++) t.sim.frame({}); const G = t.sim.e as unknown as { input: { touchesDown: number } }; G.input.touchesDown = 1; run(t, 0.4, { left: true }); } };
+  for (const [name, d] of Object.entries(does)) { const t = pawOpen(), H = roomIn(t); d(t); run(t, 2.4); assert.ok(H.end >= 0, name); assert.equal(t.q.g.part, 'end', name); }
+});
+test('THE END ANSWERS: he climbs into the paw, it closes round him, he hums, and only then it is over', () => {
+  const t = pawOpen(), H = roomIn(t), E = ROOM.end; t.sim.frame({ punch: true }); while (H.end < 0) t.sim.frame({}); run(t, E.shut + 0.1); assert.ok(H.hand.shut >= 1); assert.ok(Math.abs(t.sim.p.x - H.hand.x) < 8 && t.sim.p.y < R.floor - 60, `he sits in it: ${t.sim.p.x.toFixed(0)}, ${t.sim.p.y.toFixed(0)}`); assert.equal(H.notes.length, 0); assert.notEqual(t.q.g.part, 'over'); run(t, E.lasts - E.shut + 0.2); assert.equal(H.notes.length, 3); assert.equal(t.q.g.part, 'over'); assert.ok(E.lasts > E.hums[2] + 1);
 });
 test('struck, he is carried to the old roots, tumbling, and is safe there; the first time it costs nothing', () => {
   const t = there(), H = roomIn(t); let c = 0; for (let i = 0; i < 30 * 8 && !H.carry; i++) t.sim.frame(i % 9 ? { right: true } : { right: true, punch: true }); assert.ok(H.carry); while (H.carry && c++ < 30) t.sim.frame({ right: true }); assert.ok(c >= 8 && c <= 16); assert.ok(t.sim.p.x < R.roots[1] - 10, `at ${t.sim.p.x}`); assert.equal(t.sim.p.hp, 5); assert.equal(t.q.g.count[0].misses, 1);
 });
 test('through: he looks at Pokey, and for a second and a half nothing else happens', () => {
-  const t = there(), H = roomIn(t); H.gives(); let s = 0; while (!H.log.some((q) => q.what === 'grows shut') && s < 5) { t.sim.frame({}); s += DT; } assert.ok(s >= 1.5 && s < 2.2, `${s}`); run(t, 1.6); assert.equal(H.it.round, 2); assert.ok(H.it.depth.every((d) => d === 0)); assert.ok(t.sim.p.x <= R.x - HALF + 2, 'and it has put him out');
+  const t = there(), H = roomIn(t); H.gives(); let s = 0; while (!H.log.some((q) => q.what === 'grows shut') && s < 5) { t.sim.frame({}); s += DT; } assert.ok(s >= 1.5 && s < 2.2, `${s}`); run(t, 1.6); assert.ok(H.it.done); assert.ok(H.it.depth.every((d) => d === 0)); assert.ok(t.sim.p.x <= R.x - HALF + 2, 'and it has put him out');
 });
 test('NO DEAD END: from wherever he is, whatever is bitten, whoever has just been struck or has lost a life is through his round in the end; and what is bitten stays', () => {
   for (const from of [0, 1, 2]) for (const x of [R.roots[0] + 24, R.x - 60, R.x - 23]) for (const life of [false, true]) {
-    const t = there(from), H = roomIn(t), host = (t.sim.e as unknown as { pieceHost: PieceHost }).pieceHost; t.sim.p.x = from === 2 ? 540 + (x - R.roots[0]) : x; if (from < 2) { H.it.depth[2] = 5; H.it.depth[3] = 5; H.it.inARow = 3; } if (life) { const was = JSON.stringify(H.it.depth); t.q.respawn(host); if (from < 2) assert.equal(JSON.stringify(H.it.depth), was); }
+    const t = there(from), H = roomIn(t), host = (t.sim.e as unknown as { pieceHost: PieceHost }).pieceHost; t.sim.p.x = from === 2 ? 540 + (x - R.roots[0]) : x; if (from < 1) { H.it.depth[2] = 5; H.it.depth[3] = 5; H.it.inARow = 3; } if (from === 1) { H.way.done = 2; H.way.bitten = 1; } if (life) { const was = JSON.stringify(H.it.depth); t.q.respawn(host); if (from < 1) assert.equal(JSON.stringify(H.it.depth), was); if (from === 1) assert.equal(H.way.done, 2); }
     const cast = GUARDIANS.thornbark; let s = 0; for (; s < 90 && t.q.g.i === from && !['seam', 'end'].includes(t.q.g.part); s += DT) { const p = t.sim.p, d = cast.knows!(t.q.g, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: true, pushes: 0 }); t.sim.frame({ ...(d.goes ? (d.goes > 0 ? { right: true } : { left: true }) : {}), ...(d.punch && Math.round(s * 30) % 10 === 0 ? { punch: true } : {}) }); }
     assert.ok(s < 90, `round ${from + 1} from ${x}${life ? ', a life lost' : ''}`);
   }
 });
-test('every danger is to be seen 0.9 s before it comes, on both settings', () => { assert.ok(HEDGE.red >= 0.9 && HEDGE.redEasy >= 0.9); assert.ok(LASH.red - LASH.lands >= 0.9 && LASH.second >= 0.9); });
+test('every danger is to be seen 0.9 s before it comes, on both settings', () => { assert.ok(HEDGE.red >= 0.9 && HEDGE.redEasy >= 0.9); assert.ok(LASH.red - LASH.lands >= 0.9 && LASH.second >= 0.9); assert.ok(WAY.red >= 0.9); });
 test('Dot says eight words at the most', () => { for (const w of THORNBARK_ROW.words) if (w.who === 'Dot') assert.ok(w.text.split(' ').length <= 8, w.text); });
 test('Easy gives it to who gets nowhere, and the end comes', () => {
   const r = guardianPlay(HEDGE_TOY, thornbarkLayout, 'easy', { late: 0.1, only: { goes: 1, punch: true } }, { most: 260 }); assert.ok(r.won); assert.ok(r.rounds[0].given); assert.ok(roomOf(r.q.g).log.some((q) => q.what === 'plop'));
 });
 /** THE BLIND THUMB (12-29's page): right held for ever, a tap or a pull every 1.5 to 4 s; and one that taps as fast as it can */
-test('a blind thumb never reaches the end on Normal: not past round three whatever it does, and by taps alone not past round one', () => {
-  for (const [every, pull, from] of [[0.17, 0, 0], [1.5, 0, 0], [2, 0, 0], [3, 0, 0], [4, 0, 0], [0.3, 1.5, 2], [0.3, 4, 2], [2, 2.5, 2]] as const) {
+test('a blind thumb never reaches the end on Normal: not past round two nor three whatever it does, and by taps alone not past round one', () => {
+  for (const [every, pull, from] of [[0.17, 0, 0], [0.17, 0, 1], [1.5, 0, 1], [3, 0, 1], [2, 1.5, 1], [2, 2.5, 1], [3, 4, 1], [1.5, 0, 0], [2, 0, 0], [3, 0, 0], [4, 0, 0], [0.3, 1.5, 2], [0.3, 4, 2], [2, 2.5, 2]] as const) {
     const t = guardianToy(HEDGE_TOY, thornbarkLayout, 'normal'), g = t.q.g; if (from) t.q.resume((t.sim.e as unknown as { pieceHost: PieceHost }).pieceHost, [from]); let hold = 0;
     for (let n = 0; n < 30 * 90; n++) { if (pull && n % Math.round(pull * 30) === 0) hold = 6; t.glass(true); t.sim.frame({ right: true, ...(n % Math.max(5, Math.round(every * 30)) === 0 ? { punch: true } : {}), ...(hold > 0 ? { jump: true, ...(hold === 6 ? { press: true, up: true } : {}) } : {}) }); hold--; }
     assert.equal(g.i, from, `every ${every} s, a pull every ${pull} s`); assert.equal(g.part, 'plays');
