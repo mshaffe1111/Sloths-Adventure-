@@ -11,6 +11,8 @@
  *   whoever stands there. How hard he bites is up to Pokey: seen close to the teeth, he puts everything into it, and that throw reaches the liana. Those are counted.
  * ROUND THREE, the ferry: three from the village step on, one after another, and he dares not tip. They wander to one end, and after a while to where Pokey stands, to see what he is looking at; and notice nothing. He swims only while he lies level and nobody is in the water: so Pokey runs to the other
  *   end. Who slides off says "Oh.", floats round to the tail and climbs on again. He is fetched: a little of the way back, never past the last third of it. Nothing else is lost.
+ *   A WAVE in each third of the way, seen two seconds ahead: a slow swell from the front lifts his head, and then, gone under him, his tail. So: to the front to press him down, and back. The three hold on to their hats
+ *   and to each other in the middle. Who is not at the front lies steep, slides down and gets wet: a miss, two of them at the most (the frame gives the first for nothing: one heart in all). Never off him.
  * WHAT A MISS COSTS, how many he needs, the words, lost lives, and who gets nowhere on Easy: all that is the guardians' frame (guardian.ts). Here is only the rule; `give` is what is to be seen when a round is given him: the water rocks him up to the high end.
  * Pure: the rule and its numbers. pieces/ferryPiece.ts carries him and draws it. Places on the back are `s`, px from its middle, plus towards the teeth; the angle is plus when the teeth's side is down.
  */
@@ -34,7 +36,9 @@ export const FERRY = {
   /** shut in his mouth for a beat (s), and then spat out to here: the middle, never the tail, for that is where he has to learn to go */ shut: 0.6, spat: -60, /** round one: who stands at the tail when it is time for the last tip may come down by himself, so long (s) */ teases: 2.6,
   /** the throw: the least and what the hardest bite puts on it (px/s); from here back the tail end throws; so hard is a great one; and he flies */ up: 400, more: 600, /** a great one, from here up: it reaches the liana wherever it swings */ flies: [1040, 1160], back: -50, great: 0.62,
   /** given him, the water rocks him up the back so fast (px/s), as far as here */ rocks: 300, to: -110,
-  /** ROUND THREE: level is under this; the far bank after so long level (s); each weighs so much of Pokey; how fast they wander, how close they stand (px); how steep their weight can make it */ level: 8 * D, swims: 20, each: 0.42, strolls: 22, close: 34, /** before they come to look, each stops and only turns his eyes, so long (s), one a little after the other */ stops: 1, after: 0.25, heels: 15 * D,
+  /** ROUND THREE: level is under this; the far bank after so long level (s); each weighs so much of Pokey; how fast they wander, how close they stand (px); how steep their weight can make it */ level: { normal: 6.5 * D, easy: 8 * D }, swims: 24, each: { normal: 0.42, easy: 0.3 }, strolls: 22, close: 34, /** before they come to look, each stops and only turns his eyes, so long (s), one a little after the other */ stops: 1, after: 0.25, heels: { normal: 12 * D, easy: 10 * D },
+  /** THE WAVE: when (how far he has swum); its crest begins so far before the middle (px); it lifts most out there, so wide; so strong in Pokey's weights; steeper than this and he is wet, so often at the most; so fast the three come to the middle (px/s) */
+  waves: [0.08, 0.38, 0.68], from: 540, /** slowly till it is so near, then faster under him */ closes: 320, slow: 80, rolls: 130, lifts: 215, broad: 85, heave: { normal: 0.85, easy: 0.6 }, wets: 9 * D, wet: 2, hurry: 100,
   /** when they step on (how far he has swum, 0 to 1); how long one floats round (s) */ boards: [0, 0.22, 0.5], /** so long Pokey stands at one end (s), so far out (px), and they all come to see what he is looking at */ curious: 5, out: 45, /** who fell in is fetched: so much of the way back */ fetch: 0.08, floats: 2.6, grips: 1.8,
 } as const;
 /** what round two does, in order: which side he tips down, or a bite; from `again` on, over and over */
@@ -43,7 +47,7 @@ const AGAIN = 3;
 export type FerryRound = 1 | 2 | 3;
 export interface FerryRow { /** the middle of the back, and how high it lies at rest; the ground his tail lies on ends at `x + FERRY.bank`, at this height; the water */ x: number; y: number; bank: number; water: number; /** the liana he is thrown to (round two): its place on the back, and its foot over it */ vine: { s: number; up: number; /** from its bough to its foot */ long: number }; /** his three rounds, words and end, for the frame */ guardian: GuardianRow }
 export type FerryMode = 'bank' | 'calm' | 'tell' | 'tip' | 'air' | 'bite' | 'dunk' | 'gape' | 'slam' | 'swims' | 'done';
-export type FerryEvent = 'on' | 'snaps' | 'tell' | 'tip' | 'clack' | 'won' | 'bite' | 'nod' | 'shove' | 'gives' | 'dunk' | 'gape' | 'slam' | 'throws' | 'great' | 'caught' | 'boards' | 'oh' | 'looks' | 'part';
+export type FerryEvent = 'on' | 'snaps' | 'tell' | 'tip' | 'clack' | 'won' | 'bite' | 'nod' | 'shove' | 'gives' | 'dunk' | 'gape' | 'slam' | 'throws' | 'great' | 'caught' | 'boards' | 'oh' | 'looks' | 'part' | 'wave' | 'wet';
 export interface Rider { x: number; /** he stands on him */ on: boolean; /** and came down this step so fast (px/s) */ lands?: number; /** he hangs on the liana */ hangs?: boolean; /** his thumb: which way it pushes, and how long it has done just that (s) */ thumb?: { way: -1 | 0 | 1; for: number } }
 export interface Guest { s: number; v: number; /** floats round to the tail, so long still (s) */ swims: number; /** seconds since he last said it */ said: number; /** just climbed on, he holds on tight, so long still (s) */ grips: number; /** he has stopped, so long still (s) */ stops: number }
 
@@ -54,7 +58,7 @@ export class Ferry {
   /** how hard this bite will be (0..1): how near he saw him */ hard = 0; /** the last throw */ up = 0; /** round three: how far he has swum (0..1), who is on, and which end they like */ far = 0; readonly guests: Guest[] = []; side: 1 | -1 = 1;
   private given = false; /** the tail's end lies on the bank (0), or in the water (1): the piece says it as the bank goes */ sinks = 0;
   private idle = 0; private wet = 0; private felt = false; private clacks = 0; private k = -1; private flown = false; private stood = 0; private end: -1 | 0 | 1 = 0; /** seconds since the jaws last shut with a clack */ since = 9; time = 0;
-  readonly count = { bites: 0, nods: 0, shoves: 0, dunks: 0, ohs: 0, first: NaN, /** the angle his running alone has made, both ways, in the first calm */ felt: [0, 0] as [number, number], /** every throw: how hard, 0..1 */ throws: [] as number[], /** round three: s he lay level, and not */ level: 0, tilted: 0 };
+  readonly count = { bites: 0, nods: 0, shoves: 0, dunks: 0, ohs: 0, waves: 0, wets: 0, first: NaN, /** the angle his running alone has made, both ways, in the first calm */ felt: [0, 0] as [number, number], /** every throw: how hard, 0..1 */ throws: [] as number[], /** round three: s he lay level, and not */ level: 0, tilted: 0 };
   constructor(readonly row: FerryRow, readonly round: FerryRound = 1, readonly easy = false, /** so many of what is counted: tips, great throws, parts of the way */ readonly need = 3) { this.mode = this.round === 3 ? 'swims' : 'bank'; }
   private get set() { return this.easy ? 'easy' as const : 'normal' as const; }
   /** where on the back x is */
@@ -125,20 +129,29 @@ export class Ferry {
     this.slip = rock ? this.slip + (at - this.slip) * Math.min(1, dt * 5) : slips ? this.slip + (F.slide * Math.sin(a) - F.drag * this.slip) * dt : this.slip * Math.max(0, 1 - 9 * dt);
     return out;
   }
+  /** the crest of the wave, px from his middle, plus in front of him; null: none comes */ wave: number | null = null; private wetted = false;
+  private get pace() { return (this.wave ?? 0) > FERRY.closes ? FERRY.slow : FERRY.rolls; }
+  /** what it does to him, in Pokey's weights at the very end: minus lifts his head; `on`: so long from now (s) */
+  heave(on = 0): number { if (this.wave === null) return 0; const F = FERRY, c = this.wave - this.pace * on, g = (x: number) => Math.exp(-((x / F.broad) ** 2)); return F.heave[this.set] * (g(c + F.lifts) - g(c - F.lifts)); }
+  /** he lies level enough to swim */
+  get lies(): boolean { return Math.abs(this.angle) < FERRY.level[this.set]; }
   /** round three, a step: who is on, where they wander, how it lies; the angle it goes to */
   private ferry(dt: number, lever: number, s: number, on: boolean, out: FerryEvent[]): number {
     const F = FERRY, G = this.guests; if (G.length < F.boards.length && this.far >= F.boards[G.length] && this.t > 1.5) { G.push({ s: F.root + 20, v: 0, swims: 0, said: 9, grips: F.grips, stops: 0 }); out.push('boards'); }
-    const level = Math.abs(this.angle) < F.level; if (on || !level) this.count[level ? 'level' : 'tilted'] += dt; if (level && on && G.length && G.every((g) => g.swims <= 0)) this.far = Math.min(1, this.far + dt / F.swims);
+    const level = this.lies; if (on || !level) this.count[level ? 'level' : 'tilted'] += dt; if (level && on && G.length && G.every((g) => g.swims <= 0)) this.far = Math.min(1, this.far + dt / F.swims);
     // (a part of the way that is done stays done)
     if (Math.floor(this.far * this.need + 1e-6) > this.n) { this.n++; out.push('part'); }
     // (they come to see what he is looking at: so he cannot stand at one end for ever, nor hold his thumb there)
-    const end = s > F.out ? 1 : s < -F.out ? -1 : 0; this.stood = end && end === this.end ? this.stood + dt : 0; this.end = end; if (this.stood > F.curious && end && this.side !== end) { this.side = end; G.forEach((g, i) => { g.stops = F.stops + i * F.after; }); out.push('looks'); }
+    const end = s > F.out ? 1 : s < -F.out ? -1 : 0; this.stood = end && end === this.end ? this.stood + dt : 0; this.end = end; if (this.stood > F.curious && end && this.side !== end && this.wave === null) { this.side = end; G.forEach((g, i) => { g.stops = F.stops + i * F.after; }); out.push('looks'); }
+    if (this.wave === null) { if (this.count.waves < F.waves.length && this.far >= F.waves[this.count.waves] && G.length) { this.wave = F.from; this.count.waves++; this.wetted = false; out.push('wave'); } }
+    else { this.wave -= this.pace * dt; if (on && !this.wetted && this.wave > 60 && this.heave() < -0.6 * F.heave[this.set] && this.angle < -F.wets && s < F.out) { this.wetted = true; if (this.count.wets < F.wet) { this.count.wets++; out.push('wet'); } } if (this.wave < -F.lifts - 2 * F.broad) this.wave = null; }
+    const huddle = this.wave !== null && this.wave > -F.lifts - 60;
     let w = lever; for (const [i, g] of G.entries()) {
       g.said += dt; if (g.swims > 0) { if ((g.swims -= dt) <= 0) { g.swims = 0; g.s = F.root + 20; g.v = 0; g.grips = F.grips; } continue; }
       // (each to his own place at the end they like, one behind the other; and downhill, whether he likes it or not)
-      const want = this.side * (F.neck - 40 - i * F.close), stroll = (g.stops -= dt) > 0 ? 0 : Math.max(-F.strolls, Math.min(F.strolls, (want - g.s) * 1.4)), a = this.angle, slide = (g.grips -= dt) <= 0 && Math.abs(a) > F.slips * 2 ? 420 * Math.sin(a) : 0; g.v += (stroll + slide - g.v) * Math.min(1, dt * 3); g.s += g.v * dt;
-      if (g.s > F.neck - 4 || g.s < F.root + 6) { g.swims = F.floats; g.said = 0; this.count.ohs++; this.far = Math.max(this.n / this.need, this.far - F.fetch); out.push('oh'); continue; } w += (F.each * g.s) / 185;
+      const want = huddle ? (i - (G.length - 1) / 2) * F.close : this.side * (F.neck - 40 - i * F.close), pace = huddle ? F.hurry : F.strolls, stroll = (g.stops -= dt) > 0 && !huddle ? 0 : Math.max(-pace, Math.min(pace, (want - g.s) * 1.4)), a = this.angle, slide = (g.grips -= dt) <= 0 && Math.abs(a) > F.slips * 2 ? 420 * Math.sin(a) : 0; g.v += (stroll + slide - g.v) * Math.min(1, dt * 3); g.s += g.v * dt;
+      if (g.s > F.neck - 4 || g.s < F.root + 6) { g.swims = F.floats; g.said = 0; this.count.ohs++; this.far = Math.max(this.n / this.need, this.far - F.fetch); out.push('oh'); continue; } w += (F.each[this.set] * g.s) / 185;
     }
-    if (this.far >= 1) this.go('done'); return w * F.heels;
+    if (this.far >= 1) this.go('done'); return (w + this.heave()) * F.heels[this.set];
   }
 }

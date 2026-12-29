@@ -16,9 +16,9 @@ export const FERRY_GUARDIAN: GuardianRow = {
     { when: 'opens', round: 0, who: 'Dot', text: "Get on his back! He can't bite there!" }, { when: 'free', round: 0, text: 'Ptoo! All fur.' }, { when: 'help', round: 0, who: 'Dot', text: 'When he tips, run up to his tail!' }, { when: 'won', round: 0, text: 'Hmpf. Then we go where it is deep.' },
     { when: 'opens', round: 1, text: 'Come closer. I can hardly see you.' }, { when: 'free', round: 1, text: 'Ptoo! Still fur.' }, { when: 'help', round: 1, who: 'Dot', text: 'Go close! Then run to his tail!' }, { when: 'won', round: 1, text: 'My jaw is tired. Is that the village?' },
     { when: 'opens', round: 2, who: 'Dot', text: "They're coming along! Keep him level!" }, { when: 'help', round: 2, who: 'Dot', text: 'They go one way. You go the other!' },
-    { when: 'given', text: 'Oh, hold on tight, then.' }, { when: 'end', at: 2, text: 'Upside down!' },
+    { when: 'given', text: 'Oh, hold on tight, then.' }, { when: 'end', at: 2, text: 'Upside down!' }, { when: 'end', at: 7, text: 'It stays crooked.' },
   ],
-  end: { moments: [[0.3, 'off'], [1.5, 'rolls']], lasts: 5 },
+  end: { moments: [[0.3, 'off'], [1.5, 'rolls'], [2.7, 'crown']], lasts: 9.6 },
 };
 /** the liana hangs over the tail's end of the back */
 export const FERRY_LAID: FerryRow = { x: X, y: Y, bank: GROUND, water: GROUND + 60, vine: { s: -120, up: 196, long: 200 }, guardian: FERRY_GUARDIAN };

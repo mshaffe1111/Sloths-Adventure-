@@ -15,12 +15,16 @@ import { sound } from '../audio.ts';
 export interface FerryLaid { row: FerryRow; /** the floor's id */ id: number }
 /** THE RIVER GOES BY between two rounds: so far (px), so fast (px/s), and so it sets off (px/s²) */
 export const GOES = { by: 1400, fast: 640, sets: 700, /** he hangs on the liana so long, and is let down: caught, and as the round is over (s) */ hangs: 1.8, over: 0.7 } as const;
+/** in round three so much of the water before his jaws is in the picture (px), upright too: the wave comes from there */
+const AHEAD = 110;
+/** THE CROWN, at the end (s): it bobs up beside him so far from his middle (px); Pokey goes for it, so fast (px/s), carries it over his head, and it sits on what is uppermost of him: his chin */
+export const CROWN = { up: 2.7, at: -110, goes: 3.4, walks: 165, to: 168, sits: 228, jumps: 0.35 } as const;
 /** A ROUND FOR THE FRAME: the back's own rule. What happened to it, the piece says (`tells`); what it costs, the frame */
 export class FerryRule implements GuardRound {
   f: Ferry; /** got, and misses at x, since the last step */ private got = 0; private bad: number[] = []; hangs = false;
   constructor(readonly row: FerryRow, readonly n: FerryRound, readonly easy: boolean, readonly need: number) { this.f = new Ferry(row, n, easy, need); }
   tells(e: FerryEvent | 'splash') {
-    if ((e === 'won' && this.n === 1 && this.f.dir > 0) || e === 'caught' || e === 'part') this.got++; const x = this.row.x + FERRY.tip; if (e === 'bite' || e === 'splash') this.bad.push(x);
+    if ((e === 'won' && this.n === 1 && this.f.dir > 0) || e === 'caught' || e === 'part') this.got++; const x = this.row.x + FERRY.tip; if (e === 'bite' || e === 'splash' || e === 'wet') this.bad.push(x);
     // (a wet seat and who fell in cost nothing: they are no miss. On Easy nothing does, and there they count, so that who gets nowhere is given it)
     else if (this.easy && (e === 'dunk' || e === 'oh')) this.bad.push(this.row.x + FERRY.rest);
   }
@@ -42,19 +46,20 @@ export const FERRYMAN: GuardianCast = {
   // THE TEETH ARE ALWAYS IN THE PICTURE: from him to the jaws' tip; and the liana, when he may be thrown to it
   look(g, p, view): FocusBox | null {
     const f = of(g), R = f.row, F = FERRY, two = g.i === 1; if (p.x < R.x + F.bank - 330) return null;
-    const flies = two && ((g.round as FerryRule).hangs || p.y < R.y - 150), high = two ? Math.min(R.y - R.vine.up - R.vine.long - 30, flies ? p.y - 110 : Infinity) : R.y - 190;
-    return { x0: Math.min(p.x - 40, R.x + F.root - 20), x1: R.x + F.tip, y0: high, wide: view.h > view.w ? 1.5 : 1.2, y1: R.water + (two ? 30 : 50), rate: 2.6 };
+    const flies = two && ((g.round as FerryRule).hangs || p.y < R.y - 150), high = two ? Math.min(R.y - R.vine.up - R.vine.long + 48, flies ? p.y - 110 : Infinity) : R.y - 190;
+    return { x0: Math.min(p.x - 40, R.x + F.root - (g.i === 2 ? 10 : 20)), x1: R.x + F.tip + (g.i === 2 ? AHEAD : 0), y0: high, wide: view.h > view.w ? 1.5 : 1.2, y1: R.water + (two ? 30 : 50), rate: 2.6 };
   },
   hears(e, host, g) { if (e.what === 'got') sound.playRoadStep([0, 4, 7][Math.min(2, g.have - 1)] ?? 0); else if (e.what === 'won') sound.playRoadStep(12); else if (e.what === 'moment' && e.name === 'rolls') { sound.playSplash(); host.shake(0.3); } },
   knows(g, him): GuardDoes {
     const r = g.round as FerryRule, f = r.f, s = f.s(him.x); if (g.part !== 'plays') return { off: true }; if (r.hangs) return {}; if (s < FERRY.rest - 20) return { goes: 1 };
-    if (r.n === 3) { const w = f.guests.reduce((q, z) => q + (z.swims > 0 ? 0 : FERRY.each * z.s), 0); return to(s, Math.max(-185, Math.min(160, -w))); }
+    if (r.n === 3) { const w = f.guests.reduce((q, z) => q + (z.swims > 0 ? 0 : FERRY.each[f.easy ? 'easy' : 'normal'] * z.s), 0); return to(s, Math.max(-185, Math.min(160, -w - 185 * f.heave(0.35)))); }
     if (f.mode === 'tip') return f.dir > 0 ? to(s, -170) : to(s, 150); if (r.n === 1) return to(s, -10);
     return f.mode === 'gape' ? to(s, f.t < (f.easy ? 0.7 : 0.45) ? 120 : -150) : f.mode === 'slam' ? {} : to(s, 60);
   },
 };
 GUARDIANS.ferryman = FERRYMAN;
 type C = CanvasRenderingContext2D;
+const crown = (c: C) => { c.fillStyle = '#d9d2b0'; c.beginPath(); c.moveTo(-20, 0); c.lineTo(-24, -24); c.lineTo(-10, -12); c.lineTo(0, -28); c.lineTo(10, -12); c.lineTo(24, -24); c.lineTo(20, 0); c.closePath(); c.fill(); c.stroke(); };
 export class FerryPiece extends GuardianPiece {
   readonly helps = true as const;
   readonly said: Array<{ t: number; round: number; what: FerryEvent | 'splash'; s: number; a: number }> = [];
@@ -98,12 +103,12 @@ export class FerryPiece extends GuardianPiece {
     this.face += ((f.turned ? 1 : 0) - this.face) * Math.min(1, dt * 11);
     if (this.toss && (this.toss.in -= dt) <= 0) { host.toss?.(this.toss.up, this.toss.vx); p.facing = this.toss.vx < 0 ? -1 : 1; this.flies = { vx: this.toss.vx, t: 0 }; this.toss = null; }
     else if (this.flies) { if (hangs || (this.flies.t += dt) > 1.2 || (this.flies.t > 0.1 && p.grounded)) this.flies = null; else p.vx = this.flies.vx; }
-    this.push = Math.max(0, this.push - dt * 1.6); this.shake = Math.max(0, this.shake - dt * 3); this.drops = Math.max(0, this.drops - dt * 1.5); if (f.round === 3) this.ran += dt * (f.mode === 'swims' && Math.abs(f.angle) < F.level && f.guests.length ? 150 : 20);
+    this.push = Math.max(0, this.push - dt * 1.6); this.shake = Math.max(0, this.shake - dt * 3); this.drops = Math.max(0, this.drops - dt * 1.5); if (f.round === 3) this.ran += dt * (f.mode === 'swims' && f.lies && f.guests.length ? 150 : 20);
     // (past the jaws there is only water: back on the bank, or on his back)
     if (!on && !hangs && p.y > Math.max(R.water, y) + 46 && p.x > R.x + F.bank - this.gone) { sound.playSplash(); this.say('splash', host); this.rule.tells('splash'); const back = this.gone < 1 ? { x: R.x + F.bank - 60, y: R.bank } : { x: R.x - 60, y: f.surface(R.x - 60) }; host.setBack(back.x, back.y, 'loss'); }
     // (upright his teeth are out of the picture from the bank: once, the picture goes over to them and comes back; any press ends it)
     const v = host.view; if (!this.shown && f.mode === 'bank' && f.round === 1 && f.time > 0.9) { this.shown = true; if (v.x + v.w < R.x + F.tip - 40) host.travel?.({ path: [[R.x + F.neck - 40, v.y + v.h / 2]], go: 0.8, hold: 1, back: 0.6, runs: true }); }
-    this.frame(dt, host);
+    this.fetches(dt, host); this.frame(dt, host);
   }
   /** a throw that lands him at `to` on the back */
   private fling(to: number, up: number, wait: number, s: number) { const air = up / 1900 + Math.sqrt((up * up) / 1900 / 2500); this.toss = { in: wait, up, vx: (to - s) / air }; }
@@ -118,11 +123,20 @@ export class FerryPiece extends GuardianPiece {
     if (e === 'gape') sound.playWhoosh(); if (e === 'slam') { sound.playLogKnock(false); this.shake = 1; this.drops = 0.4 + 0.6 * f.hard; host.shake(0.15 + 0.35 * f.hard); if (s >= FERRY.back && s <= FERRY.chop) host.toss?.(260); }
     if (e === 'throws') { sound.playBounce(); // (it swings by itself: he is thrown to where its foot will be as he gets there; nobody aims a throw he did not aim)
       const v = this.liana, air = f.up / 1900, to = v.x + Math.sin(vineAngle(v, host.vineClock + air)) * (v.bottomY - v.topY) * 0.85 - f.row.x; this.toss = { in: 0, up: f.up, vx: Math.sign(to - s || 1) * Math.max(45, Math.abs(to - s) / air) }; } if (e === 'caught') host.shake(0.1);
-    if (e === 'oh') sound.playSplash(); if (e === 'boards') sound.playStep();
+    if (e === 'oh') sound.playSplash(); if (e === 'wave') sound.playWhoosh(); if (e === 'wet') { sound.playSplash(); this.drops = 1; host.shake(0.15); } if (e === 'boards') sound.playStep();
     if (e === 'nod') { sound.playBounce(); fling(-70, 480); } if (e === 'shove') { sound.playWhoosh(); this.push = 1; fling(30, 420); } if (e === 'won') host.shake(0.2);
   }
   /** shut in his mouth he is not drawn */
   drawHero(): boolean { return this.f.holds && this.f.t > 0.1; }
+  /** the end: where the crown is. `in`: in the water; `his`: over Pokey's head; `flies`, since then (s); `on`: he has it */
+  private crown: { is: 'in' | 'his' | 'flies' | 'on'; t: number } | null = null;
+  /** THE CROWN COMES BACK, with nothing asked of him: he goes for it and brings it, wherever he stood */
+  private fetches(dt: number, host: PieceHost) {
+    const g = this.g, p = host.player, x = this.f.s(p.x); if (g.i !== 2 || (g.part !== 'end' && g.part !== 'over')) { this.crown = null; return; } if (g.t < CROWN.up) return; if (!this.crown) { this.crown = { is: 'in', t: 0 }; sound.playSplash(); } const c = this.crown; c.t += dt;
+    if ((c.is === 'in' && g.t < CROWN.goes) || !p.grounded || c.is === 'on') return;
+    if (c.is === 'flies') { if (c.t > CROWN.jumps) { c.is = 'on'; c.t = 0; sound.playRoadStep(12); } return; }
+    const to = c.is === 'in' ? CROWN.at : CROWN.to, d = to - x; if (Math.abs(d) > 7) { p.x += Math.sign(d) * Math.min(Math.abs(d), CROWN.walks * dt); p.vx = Math.sign(d) * 40; /* (his legs; the way is this piece's) */ p.facing = d < 0 ? -1 : 1; } else { p.vx = 0; p.facing = 1; if (c.is === 'in') { c.is = 'his'; c.t = 0; sound.playRoadStep(7); } else { c.is = 'flies'; c.t = 0; } }
+  }
   /** he begins the round again: on the bank, or on the back lying level */
   private lies(host: PieceHost) { this.toss = this.flies = null; this.stood = 0; this.inside = false; this.gone = GOES.by * Math.min(2, this.g.i); this.speed = 0; this.passes(); this.floor(host).y = this.f.surface(this.g.at.start); }
   respawn(host: PieceHost): void { super.respawn(host); this.seen = this.f; this.lies(host); }
@@ -132,8 +146,8 @@ export class FerryPiece extends GuardianPiece {
   private paint(c: C, layer: PieceLayer, host: PieceHost): void {
     const f = this.f, R = f.row, F = FERRY, t = host.t;
     if (layer === 'front') { // the water before him
-      const v = host.view, x0 = Math.max(v.x, R.x + F.bank - this.gone); c.save(); c.globalAlpha = 0.72; c.fillStyle = '#7d8790'; c.beginPath(); c.moveTo(x0, v.y + v.h); for (let x = x0; x <= v.x + v.w + 12; x += 12) c.lineTo(x, R.water + 4 * Math.sin(x * 0.03 + t * 1.6) + 10 * f.turn * Math.sin(x * 0.05 - t * 5) * Math.max(0, 1 - Math.abs(x - R.x) / 600)); c.lineTo(v.x + v.w, v.y + v.h); c.closePath(); c.fill();
-      c.globalAlpha = 0.5; c.strokeStyle = '#e8ecef'; c.lineWidth = 3; c.beginPath(); for (let x = x0; x <= v.x + v.w + 12; x += 12) { const y = R.water + 4 * Math.sin(x * 0.03 + t * 1.6); if (x === x0) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke(); this.river(c, host); c.restore(); return;
+      const v = host.view, x0 = Math.max(v.x, R.x + F.bank - this.gone), W = f.wave, swell = (x: number) => (W === null ? 0 : 66 * Math.exp(-(((x - R.x - W) / 62) ** 2)) * Math.min(1, (F.from + 60 - Math.abs(W)) / 60)); c.save(); c.globalAlpha = 0.72; c.fillStyle = '#7d8790'; c.beginPath(); c.moveTo(x0, v.y + v.h); for (let x = x0; x <= v.x + v.w + 12; x += 12) c.lineTo(x, R.water - swell(x) + 4 * Math.sin(x * 0.03 + t * 1.6) + 10 * f.turn * Math.sin(x * 0.05 - t * 5) * Math.max(0, 1 - Math.abs(x - R.x) / 600)); c.lineTo(v.x + v.w, v.y + v.h); c.closePath(); c.fill();
+      c.globalAlpha = 0.5; c.strokeStyle = '#e8ecef'; c.lineWidth = 3; c.beginPath(); for (let x = x0; x <= v.x + v.w + 12; x += 12) { const y = R.water - swell(x) + 4 * Math.sin(x * 0.03 + t * 1.6); if (x === x0) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke(); this.river(c, host); c.restore(); return;
     }
     if (Math.abs(this.liana.x - R.x) < 1100) { // the bough the liana hangs from, right across the picture
       const v = host.view, L = this.liana, y = L.topY - 6, x0 = v.x - 20, x1 = v.x + v.w + 20; c.save(); c.fillStyle = '#74706c'; c.strokeStyle = '#57534f'; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, y - 22); for (let x = Math.ceil(x0 / 40) * 40; x < x1; x += 40) c.lineTo(x, y - 24 + 5 * Math.sin(x * 0.021)); c.lineTo(x1, y - 22); c.lineTo(x1, y + 8); for (let x = Math.floor(x1 / 40) * 40; x > x0; x -= 40) c.lineTo(x, y + 8 + 4 * Math.sin(x * 0.017)); c.closePath(); c.fill(); c.stroke(); c.restore(); }
@@ -158,9 +172,14 @@ export class FerryPiece extends GuardianPiece {
     const back = f.mode === 'tell' || f.mode === 'tip' || f.mode === 'gape' ? -1 : f.mode === 'air' ? 0 : Math.sign(host.player.x - (R.x + F.neck)) * 0.6, big = f.mode === 'air' ? 1.35 : f.mode === 'gape' ? 1 + 0.35 * f.hard : 1; c.fillStyle = '#ffffff'; c.beginPath(); c.arc(8, -34, 15 * big, 0, 7); c.fill(); c.stroke();
     if (f.mode === 'done' && f.t > 0.5) { c.fillStyle = body; c.beginPath(); c.arc(8, -34, 15, 0, 7); c.fill(); c.beginPath(); c.arc(8, -36, 11, 0.4, 2.7); c.stroke(); } else { c.fillStyle = '#26262b'; c.beginPath(); c.arc(8 + 8 * (face > 0.5 ? (f.mode === 'air' ? 0 : 0.8) : back), -34 - (back < 0 ? 3 : 0), f.mode === 'air' ? 4.5 : 6.5, 0, 7); c.fill(); }
     // his crown, always crooked
-    c.translate(-14, -44); c.rotate(-0.28 + 0.5 * f.turn); c.fillStyle = '#d9d2b0'; c.beginPath(); c.moveTo(-20, 0); c.lineTo(-24, -24); c.lineTo(-10, -12); c.lineTo(0, -28); c.lineTo(10, -12); c.lineTo(24, -24); c.lineTo(20, 0); c.closePath(); c.fill(); c.stroke(); c.restore();
+    c.translate(-14, -44); c.rotate(-0.28 + 0.5 * f.turn); if (!this.crown) crown(c); c.restore();
     c.restore();
     for (const [i, g] of f.guests.entries()) this.guest(c, g, i);
+    if (this.crown) { // (in the water beside him, over Pokey's head, on his chin)
+      const k = this.crown, p = host.player, up = Math.min(1, k.t * 3), his: [number, number, number] = [p.x, p.y - 84, 0.06 * Math.sin(t * 7)], on: [number, number, number] = [R.x + CROWN.sits, R.y - 3, 0.3], u = k.is === 'flies' ? Math.min(1, k.t / CROWN.jumps) : 0;
+      const [x, y, turn] = k.is === 'in' ? [R.x + CROWN.at, R.water - 8 + 34 * (1 - up) + 3 * Math.sin(t * 2), 0.15 * Math.sin(t * 1.7)] : k.is === 'his' ? his : k.is === 'on' ? on : [his[0] + (on[0] - his[0]) * u, his[1] + (on[1] - his[1]) * u - 60 * Math.sin(Math.PI * u), 0.3 * u];
+      c.save(); c.translate(x, y); c.rotate(turn); c.strokeStyle = dark; c.lineWidth = 3; c.lineJoin = 'round'; crown(c); c.restore();
+    }
   }
   /** the water flung up, and in round three what passes by: reeds, and at last the far bank */
   private river(c: C, host: PieceHost): void {
