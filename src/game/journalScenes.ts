@@ -9,7 +9,7 @@
 import type { Enemy, Platform, PlayerState } from './types.ts';
 import type { BossEntity } from './types.ts';
 import type { DemoId } from './movesJournal.ts';
-import { drawBranchArt, drawBushArt, drawKitPiece, drawLogArt, drawSwingLianaArt } from './protoArt.ts';
+import { drawBranchArt, drawBushArt, drawKitPiece, drawLogArt, drawSwingLianaArt, firstKitReady, paintedKitEnabled } from './protoArt.ts';
 import { VINE_HANG } from './heroVine.ts';
 import { drawRopeAlong } from './ropeArt.ts';
 import { HANG_DROP } from './rope.ts';
@@ -59,6 +59,9 @@ export function drawScene(ctx: CanvasRenderingContext2D, id: DemoId, t: number, 
     drawRoadScene(ctx, id, t, now);
     return;
   }
+  // (the two pages with a log: after a level of a world that does without World 1's sheet it is asked for only here, and a plain brown bar lay there for a fifth of a second. The wood alone till it is in,
+  //  2 s at the most: firstKit.ts, ENG-W6LEAF)
+  if ((id === 'water' || id === 'moving') && now < 2 && paintedKitEnabled() && !firstKitReady()) return;
   switch (id) {
     case 'run': {
       ground(ctx);

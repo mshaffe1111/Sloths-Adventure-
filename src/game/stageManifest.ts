@@ -20,6 +20,7 @@
  *   bad-water     Worlds 6-10's dirty water, when the stage has water
  *   bounce        the bounce mushrooms
  *   crumble-tile  the painted crumbling tiles, when it has any
+ *   first-kit     World 1's sheet, for the few pictures only it has (firstKit.ts); Worlds 1 and 5 ask for it anyway
  *   dry-bough     the dry, cracked bough (dryBough.ts), when it has a bough that breaks in a world that borrows World 1's painted log
  *   crumble       World 7's set (stageSheets.ts), every World 7 stage but the lair
  *   w4-43         4-3's painted buds, the great bud and Meeca's leaf, when the stage holds a bud (budArt.ts)
@@ -34,6 +35,7 @@ import { stageAnims, stageExtras, type StageDraws } from './sheetWarm.ts';
 import { SHOWS_BREAK, breaks } from './dryBough.ts';
 import { KIT_FRAMES } from './kitAtlasData.ts';
 import { narrowPosts } from './narrowBank.ts';
+import { holdsFirstKit } from './firstKit.ts'; // (ENG-W6LEAF)
 import type { Platform } from './types.ts';
 import { findNooks } from './pieces/nookPiece.ts';
 
@@ -108,6 +110,7 @@ export function builtStageKeys(st: BuiltStage): string[] {
   // (a liana hangs from a painted bush off the same sheet: protoArt.ts, the control test's mix 99 at 50 s)
   if (x.props2 || x.vine) out.add('props2');
   if (x.vine) out.add('vine');
+  if (holdsFirstKit(st as unknown as Parameters<typeof holdsFirstKit>[0])) out.add('first-kit');
   if (x.rope) out.add('rope');
   // (climbable nets: the painted net set, loaded as plain pictures, netArt.ts; plainSheets.ts)
   if (st.nets?.length) out.add('nets');

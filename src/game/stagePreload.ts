@@ -33,7 +33,7 @@ import { wearSkin } from './sheetSkin.ts';
 import { creatureAnimUrl, askedAnims, idleAnimUrls, warmCreatureAnims } from './creatureAnim.ts';
 import { BACK_URL, DOT_BRIDGES_URL, DOT_PROPS_URL, dotPropsReady, warmDotSheets } from './dotFlightArt.ts';
 import { DOT_ATLAS_URL } from './dotSprite.ts';
-import { kitUrl, paintedKitEnabled, PROTO2_URL, PROTO3_URL, rockSheetReady, warmKit, warmProto2, warmProto3 } from './protoArt.ts';
+import { kitUrl, paintedKitEnabled, PROTO2_URL, PROTO3_URL, rockSheetReady, warmFirstKit, warmKit, warmProto2, warmProto3 } from './protoArt.ts';
 import { rockSheetUrls } from './rockLooks.ts';
 import { protoStageEnabled } from './protoStage.ts';
 import { RIVER_LOOK, W2_PROPS_URL, riverArtReady, safeRiverArtReady } from './riverArt.ts';
@@ -116,6 +116,9 @@ export function start(keys: readonly string[]): string[] {
       warmKit(w);
       urls.push(kitUrl(w));
       if (w === 6) { w6DeckReady(); urls.push(W6_DECK_URL); } // (its thin floors, w6Deck.ts)
+    } else if (k === 'first-kit') {
+      warmFirstKit(); // (ENG-W6LEAF)
+      urls.push(kitUrl(1));
     } else if (k === 'w2-props') {
       riverArtReady();
       urls.push(W2_PROPS_URL);
