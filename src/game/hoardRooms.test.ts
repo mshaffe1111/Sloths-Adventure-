@@ -160,6 +160,8 @@ test('HE LETS THE STICK FALL OFF THE PIPE\'S END, the hole open: it is spat out 
 test('A TAP IS TAUGHT WHERE IT IS FIRST WORTH SOMETHING: both hands full and the lid at his feet, a second later Dot says so; and in the loft, all three before him, "Which two?", gone as soon as he holds two', () => {
   const a = open('one'), said = (q: ReturnType<typeof open>) => q.room.told.filter((t) => t.what === 'hint').length;
   a.hold(0); a.hold(1); a.r.stand(a.X + S99.one.lid - 30, L); a.wait(0.6); assert.equal(said(a), 0); a.wait(0.8); assert.equal(said(a), 1); a.wait(8); assert.equal(said(a), 1);
+  const d = open('one'); d.hold(0); d.hold(1); d.r.stand(d.X + S99.one.lid - 75, L); d.wait(1.4); assert.equal(said(d), 1, 'also from two steps off');
+  const f = open('one'); f.hold(0); f.hold(1); f.r.stand(f.X + S99.one.lid - 75, L); f.wait(0.4); f.r.frame({ punch: true }); f.wait(1, { right: true }); f.wait(5); assert.equal(said(f), 0, 'who has tapped by himself never hears it');
   const b = open('one'); b.hold(0); b.r.stand(b.X + S99.one.lid - 30, L); b.wait(4); assert.equal(said(b), 0, 'he has a hand free: nothing to say');
   const c = open('two'); c.r.stand(c.X + 430, S99.loft); c.wait(1); assert.equal(said(c), 1); c.wait(3, { right: true }); assert.ok(c.it.held.length === 2 && said(c) === 1);
 });
