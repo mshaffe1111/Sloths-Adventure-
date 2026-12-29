@@ -1,0 +1,53 @@
+head steering alone, from 0.3 s on: [{}, {}, {}]
+head there
+head   press and hold 0.6 s, right                          ['mega 578 u0 d0 x2', 'mega 612 u0 d0 x2', 'mega 595 u0 d0 x0']
+head   press and hold 0.6 s, left                           ['- u0 d0 x0', '- u0 d0 x0', '- u0 d0 x0']
+head   tap 0.12 s, right                                    ['punch 170 u0 d0 x0', 'punch 170 u0 d0 x0', 'punch 153 u0 d0 x0']
+head   tap 0.12 s, left                                     ['punch 170 u0 d0 x0', 'punch 153 u0 d0 x0', 'punch 153 u0 d0 x0']
+head   tap 0.2 s, right                                     ['punch 221 u0 d0 x0', 'punch 238 u0 d0 x2', 'punch 221 u0 d0 x0']
+head   up: clean, 64 px in 0.05 s, right                    ['hop 68 u97 d0 x0', 'hop 85 u97 d0 x2', 'hop 68 u97 d0 x0']
+head   up: 40 px in 0.12 s, lifted, right                   ['hop 153 u97 d0 x2', 'hop 170 u97 d0 x2', 'hop 153 u97 d0 x2']
+head   up: 40 px in 0.12 s, lifted, left                    ['hop 170 u97 d0 x2', 'hop 153 u97 d0 x2', 'hop 153 u97 d0 x2']
+head   up: 24 px in 0.12 s, right                           ['- u0 d0 x0', '- u0 d0 x0', '- u0 d0 x0']
+head   up: 60 px in 0.5 s, right                            ['- u0 d0 x0', '- u0 d0 x2', '- u0 d0 x2']
+head   up, short: 30 px straight                            ['hop 153 u97 d0 x2', 'hop 153 u97 d0 x2', 'hop 153 u97 d0 x2']
+head   up, short: 30 px leaning 35 deg right                ['- u0 d0 x2', '- u0 d0 x-2', '- u0 d0 x0']
+head   up, short: 30 px leaning 35 deg left                 ['- u0 d0 x0', '- u0 d0 x0', '- u0 d0 x0']
+head   up: 45 px leaning 45 deg right                       ['hop 170 u97 d0 x4', 'hop 153 u97 d0 x4', 'hop 153 u97 d0 x2']
+head   sloppy landing: slips 18 px down, then lies 0.5 s    ['mega 595 u0 d0 x0', 'mega 578 u0 d0 x0', '- u0 d0 x0']
+head   sloppy landing: slips 18 px down, then up 40 px      ['punch 207 u0 d0 x0', '- u0 d0 x0', 'punch 173 u0 d0 x0']
+head   sloppy landing: slips 18 px down, lifts at 0.15 s    ['punch 170 u0 d0 x0', 'punch 187 u0 d0 x0', 'punch 170 u0 d0 x0']
+head   resting 0.6 s, then up 40 px                         ['mega 12 hop 182 u97 d0 x4', 'mega 12 hop 148 u97 d0 x2', 'mega 12 hop 165 u97 d0 x2']
+head   resting 0.6 s, then down 40 px                       ['mega 12 duck 148 u0 d0 x0', 'mega 12 u0 d0 x2', 'mega 12 duck 148 u0 d0 x0']
+head   resting, sinks 20 px in 1 s, lies on                 ['mega 578 u0 d0 x0', 'mega 578 u0 d0 x0', 'mega 595 u0 d0 x0']
+head   first steers, second up 40 px                        ['punch 40 hop 159 u97 d0 x0', 'punch 40 hop 159 u97 d0 x2', 'punch 40 hop 159 u97 d0 x0']
+head   first steers, second down 40 px                      ['punch 40 u0 d0 x0', 'punch 23 u0 d0 x2', 'punch 40 u0 d0 x0']
+head   first steers, second down 60 px, held 0.3 s          ['punch 40 u0 d0 x0', 'punch 23 u0 d0 x0', 'punch 40 u0 d0 x2']
+head   first steers, second taps                            ['punch 40 u0 d0 x2', 'punch 23 u0 d0 x0', 'punch 23 u0 d0 x2']
+head   the steering thumb itself up 40 px                   ['hop 142 u98 d0 x2', 'hop 142 u98 d0 x2', 'hop 159 u98 d0 x2']
+head   the steering thumb itself down 40 px                 ['duck 142 u0 d0 x0', 'duck 142 u0 d0 x2', 'duck 142 u0 d0 x0']
+head   down: 24 px in 0.12 s, right                         ['- u0 d0 x0', '- u0 d0 x0', '- u0 d0 x0']
+head   down: 40 px in 0.12 s, lifted, right                 ['- u0 d0 x-2', '- u0 d0 x0', '- u0 d0 x0']
+head   down: 40 px in 0.12 s, lifted, left                  ['- u0 d0 x0', '- u0 d0 x0', '- u0 d0 x0']
+head   down: 60 px in 0.12 s, lifted, right                 ['- u0 d0 x0', '- u0 d0 x0', '- u0 d0 x0']
+head   down: 60 px in 0.12 s, lifted, left                  ['duck 119 u0 d0 x0', 'duck 136 u0 d0 x-2', 'duck 136 u0 d0 x0']
+head   down: 40 px, held 0.4 s, right                       ['duck 255 u0 d0 x2', 'duck 272 u0 d0 x0', 'duck 272 u0 d0 x2']
+head   down: 60 px in 0.5 s, right                          ['duck 357 u0 d0 x2', 'duck 340 u0 d0 x0', 'duck 357 u0 d0 x2']
+head   down: 45 px leaning 35 deg right                     ['- u0 d0 x0', '- u0 d0 x-2', '- u0 d0 x0']
+club   no press                                             {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT'], 200: ['HIT', 'HIT']}
+club   resting 0.6 s, then down 40 px                       {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT'], 200: ['HIT', 'HIT']}
+club   first steers, second down 40 px                      {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT'], 200: ['HIT', 'HIT']}
+club   first steers, second down 60 px, held 0.3 s          {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT'], 200: ['HIT', 'HIT']}
+club   the steering thumb itself down 40 px                 {500: ['ok', 'ok'], 300: ['ok', 'ok'], 200: ['ok', 'ok']}
+club   down: 24 px in 0.12 s, right                         {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT'], 200: ['HIT', 'HIT']}
+club   down: 40 px in 0.12 s, lifted, right                 {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT'], 200: ['HIT', 'HIT']}
+club   down: 40 px in 0.12 s, lifted, left                  {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT'], 200: ['HIT', 'HIT']}
+club   down: 60 px in 0.12 s, lifted, right                 {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT'], 200: ['HIT', 'HIT']}
+club   down: 60 px in 0.12 s, lifted, left                  {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT'], 200: ['HIT', 'HIT']}
+club   down: 40 px, held 0.4 s, right                       {500: ['ok', 'ok'], 300: ['ok', 'ok'], 200: ['HIT', 'HIT']}
+club   down: 60 px in 0.5 s, right                          {500: ['ok', 'ok'], 300: ['HIT', 'HIT'], 200: ['HIT', 'HIT']}
+club   down: 45 px leaning 35 deg right                     {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT'], 200: ['HIT', 'HIT']}
+club   press and hold 0.6 s, right                          {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT'], 200: ['HIT', 'HIT']}
+club   sloppy landing: slips 18 px down, then lies 0.5 s    {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT'], 200: ['HIT', 'HIT']}
+club   resting, sinks 20 px in 1 s, lies on                 {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT'], 200: ['HIT', 'HIT']}
+club   tap 0.12 s, right                                    {500: ['HIT', 'HIT'], 300: ['HIT', 'HIT'], 200: ['HIT', 'HIT']}

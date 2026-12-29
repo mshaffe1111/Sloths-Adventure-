@@ -17,7 +17,11 @@ def say(name,a):
     n,ms,g,k=a
     if MEAN[name]=='none': return ' '.join(f'{x} {c}/{g}' for x,c in k.items()) or 'nothing'
     other=[x for x in k if x not in WANT[MEAN[name]]]; return (f'{ms/1000:.2f} s'+('' if n==g else f' ({n} of {g})') if n else 'LOST')+(f" [{', '.join(other)}]" if other else '')
-a,b=load(A),load(B); tot={}
+a,b=load(A),load(B); REP='--repeat' in sys.argv
+if REP:
+    for pl in PLACES:
+        if pl in a and pl in b: D=[n for n,_,_,_ in S if n in a[pl] and n in b[pl] and (lambda x,y:(x[0]>0)!=(y[0]>0) or (x[1] and y[1] and abs(x[1]-y[1])>34))(ans(n,a[pl][n]),ans(n,b[pl][n]))]; O=[n for n,_,_,_ in S if n in a[pl] and n in b[pl] and ans(n,a[pl][n])[0]!=ans(n,b[pl][n])[0]]; print(pl,'answered or lost, and when (34 ms): differs in',D or 'no row','; how many of 3: differs in',O or 'no row')
+    sys.exit()
 for pl in PLACES:
     if pl not in a or pl not in b: continue
     L=[]; lost=[0,0]

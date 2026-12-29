@@ -33,11 +33,14 @@ def read(a,o,ctrl,mark):
     last=o[-1]; dys=[(s['y']-a['y'])-(ctrl[min(i,len(ctrl)-1)]['y']-ctrl[0]['y']) for i,s in enumerate(o)]
     return {'e':E,'rose':round(-min(dys)),'sank':round(max(dys)),'dx':round((last['x']-a['x'])-(ctrl[min(len(o),len(ctrl))-1]['x']-ctrl[0]['x'])),'duck':sum(17 for s in o if s['d'])}
 for pl in places.split(','):
-    _,ctrl,ok=cell(pl,'no press',0,[],0,2100); R[pl]={}; print(pl,'there' if ok else 'NOT THERE',flush=True)
+    _,ctrl,ok=cell(pl,'no press',0,[],0,2100); R[pl]={}; ALONE=[cell(pl,'steers alone',300,RUN+[[900,'up',1]],k,900)[:2] for k in range(3)]; alone=[read(a,o,ctrl,300)['e'] for a,o in ALONE]; print(pl,'steering alone, from 0.3 s on:',[{n:round(t) for n,t in e.items()} for e in alone],flush=True); print(pl,'there' if ok else 'NOT THERE',flush=True)
     for name,m,mark,ev in S:
         got=[]
         for k in range(3):
-            a,o,th=cell(pl,name,mark,ev,k); got.append({**read(a,o,ctrl,mark),'there':th})
+            a,o,th=cell(pl,name,mark,ev,k); steers=ev[:3]==RUN; q=read(a,o,ALONE[k][1] if steers else ctrl,mark)
+            # (what steering alone does at about that time is no answer to the other thumb)
+            if steers: q['e']={n:t for n,t in q['e'].items() if not any(n in e and abs(e[n]-t)<=70 for e in alone)}
+            got.append({**q,'there':th})
         R[pl][name]=got; print(f'{pl:7s}{name:52s}',[(' '.join(f'{n} {round(t)}' for n,t in sorted(g['e'].items(),key=lambda z:z[1])) or '-')+f" u{g['rose']} d{g['sank']} x{g['dx']}"+('' if g['there'] else ' NOT THERE') for g in got],flush=True)
         json.dump(R,open(out,'w'))
 if 'head' in places:

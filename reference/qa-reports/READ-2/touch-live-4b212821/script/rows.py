@@ -31,7 +31,7 @@ PLACES={ # level, what, how he gets there, is he there?
  'rope':('3-5','rope',[{'js':Z+"p.x=7400;p.y=760"},{'w':250},FLICK,{'w':400}],lambda s:s['h']),
  'cloth':('5-6','before the cloth',[{'js':Z+"p.x=2620;p.y=1050"},{'w':400}],lambda s:s['g']),
  'head':('7-4','riding the head',[{'js':HEAD.replace('XX','6300')},{'w':300}],lambda s:s['g']),
- 'gap':('8-7','hanging in a gap',[{'js':Z+"p.x=665;p.y=715;p.vy=60;p.grounded=false"},{'w':900}],lambda s:s['g'] and s['y']>745),
+ 'gap':('8-7','hanging in a gap',[{'js':Z+"const r=e.pieces.find(z=>z.kind==='sleepwalk').run;r.hangs=null;r.skip=-1;p.x=665;p.y=715;p.vy=60;p.grounded=false"},{'w':900}],lambda s:s['g'] and s['y']>745),
  'boss':('4-10','the fight',[{'js':Z+"p.x=850;p.y=558"},{'w':350}],lambda s:s['g']),
  'root':('6-1','hanging from a root',[{'js':Z+"p.x=27310;p.y=1308;p.grounded=true"},{'w':300},PULL,{'w':200}],lambda s:s['h']),
  'water':('6-1','swimming',[{'js':Z+"p.x=8953;p.y=1640;p.vy=20;p.grounded=false"},{'w':1500}],lambda s:s['w']),

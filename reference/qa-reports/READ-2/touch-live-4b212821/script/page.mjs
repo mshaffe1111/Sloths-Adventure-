@@ -1,6 +1,6 @@
 // page.mjs <port> <u|s> <level> <vite port> : one level of the game on its dev page, real touches, a clock that runs only during a command, seeded chance.
 import http from 'node:http'; import { createRequire } from 'node:module';
-const { chromium } = createRequire(process.env.PW || '/tmp/claude-0/s/006933365555/scratchpad/wt76/package.json')('playwright');
+const { chromium } = createRequire(process.env.PW)('playwright');
 const [port, shape, level, vp] = process.argv.slice(2), [W, H] = shape === 's' ? [844, 390] : [390, 844], STEP = 17, sleep = (ms) => new Promise((o) => setTimeout(o, ms));
 const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] }), ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }), page = await ctx.newPage(), errs = [];
 page.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
