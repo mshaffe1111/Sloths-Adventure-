@@ -208,6 +208,17 @@ test('IT IS BEHIND HIM: his lamps go out one by one, up to his back; he is held 
     const glow = o.R.fires.log.filter((e) => e.what === 'glow').map((e) => e.t); past.forEach((t, i) => assert.ok(t - glow[i] > FIRE.seen, `${set}: seen ${(t - glow[i]).toFixed(2)} s`));
   }
 });
+test('HE LOOKS WHERE IT COMES FROM, though his thumb holds right for ever at the end of the light (READ-1, 12-29: one after the other burst on his back, and he looked the other way): back from the first glow of one behind him till it is by, on to one before him, and back for a while where one had him; and from there, thumb held, he can answer them all; it is only how he is drawn', () => {
+  for (const set of SETS) for (const k of [RING, FIVE]) for (const does of ['nothing', 'answers'] as const) {
+    if (ROADS[set][k].behind === undefined) continue; /* (on Easy his tune comes from before him only) */ const o = road(set), s = ROADS[set][k], host = (o.r.e as unknown as { pieceHost: never }).pieceHost, q = o.R as unknown as { dusk: number | null; struck: number; t: number }; o.r.safe = true; at(o, k, s.edge - 40); (o.R as unknown as { shownEnd: number }).shownEnd = s.edge; let n = 0, back = 0, wrong = 0, on = 0, after = 0, looks = 0, hits = 0, hop = -99; const name = `${set}, stand ${k}, ${does}`;
+    while (!o.R.runs[k].done && n++ < 30 * (does === 'answers' ? 45 : 14)) {
+      const a = does === 'answers' ? fireAsks(o.R.fires.list, { x: o.r.p.x, y: o.r.p.y, vx: 0, grounded: o.r.p.grounded, ducking: o.r.p.ducking }, 0.3) : null, w = does === 'answers' && s.copies && o.R.ready && !o.R.fires.list.length && !o.R.runs[k].queue.length ? wantOf(s, o.R.runs[k]) : null; if (o.r.p.grounded && n - hop > 26 && (a?.act === 'hop' || w === 'low')) hop = n;
+      o.r.frame({ right: true, press: hop === n, jump: n - hop < 5, down: a?.act === 'duck' || w === 'high' }); hits = o.R.fires.log.filter((e) => e.what === 'touch').length; if (q.dusk === null || n < 30 || Math.abs(o.r.p.vx) > 60) continue;
+      const near = o.R.fires.list.filter((f) => f.phase !== 'gone' && !f.past && !f.hit && (o.r.p.x - f.x) * Math.sign(f.vx) >= 0), to = o.R.turnsTo(host); if (to === -1) looks++; if (near.length && near.every((f) => f.vx > 0)) { if (to === -1) back++; else wrong++; } if (near.length && near.every((f) => f.vx < 0)) { if (to === 1) on++; else wrong++; } if (!near.length && hits && q.struck > q.t - 0.8) { if (to === -1) after++; else wrong++; }
+    }
+    assert.equal(wrong, 0, name); if (does === 'answers') { assert.ok(o.R.runs[k].done && hits === 0, `${name}: ${hits} hits, ${(n / 30).toFixed(0)} s`); assert.ok((k === RING ? back : looks) > 15 && on > 15, `${name}: ${back} back, ${looks} in all, ${on} on`); } else if (k === RING) assert.ok(back > 60 && hits >= 2, `${name}: ${back} frames, ${hits} hits, ${after}`); assert.ok(o.r.p.x > s.edge - 170, `${name}: he stands near the end of the light: ${Math.round(o.r.p.x - s.edge)}`);
+  }
+});
 test('his own tune, from both sides: it is at him in his own beat wherever he stands between the two darks', () => {
   for (const off of [30, 140, 250]) {
     const s = ROADS.normal[FIVE], o = road('normal'); o.r.safe = true; at(o, FIVE, s.x0 + 60); for (let i = 0; i < 60; i++) o.r.frame({ right: o.r.p.x < s.x0 + off - 4, left: o.r.p.x > s.x0 + off + 4 }); const x = o.r.p.x;

@@ -24,6 +24,8 @@ const DIP: ReadonlyArray<readonly [number, number, number]> = [[0.1, 0, 0], [0.2
 const EDGE = { out: DIP[DIP.length - 1][0], shudders: 0.3, look: 0.65, pictures: 10 } as const;
 /** how long a bowl flares that goes out again (s) */
 const FLARE = 0.7;
+/** dark on both sides: slower than this he is standing (px/s); so long he looks to where one from behind had him (s) */
+const ROOM = { walks: 60, after: 0.9 } as const;
 const DARK = '13, 11, 17', IRON = '#8b8a94', WICK = '#c8b28a';
 
 /** the dark over the hills: black up to so high over the road (px), then softly thinner over so many more, and at last this dark (1: black): the far mountain sinks into it, with no line anywhere (the lead, 12-26) */
@@ -98,6 +100,7 @@ export class LampRoadPiece implements StagePiece {
     if (!n || this.met.has(q)) return;
     if (what === 'end') n.r.wasted++;
     if (what === 'touch') {
+      if (q.vx > 0) this.struck = this.t;
       n.r.hits++; if (!q.spec.teach) n.r.sore++; this.bumped = this.t;
       // (it cost him a heart: he gets to his feet before the next can)
       if (!host.easy && !q.spec.teach) { this.fires.calm = ROAD.calm; this.spared = this.fires.list.filter((f) => f !== q && f.phase !== 'gone'); /* (those in the air with it are the same mistake) */ if (n.s.stream) n.r.next = Math.max(n.r.next, this.t + ROAD.again); }
@@ -308,10 +311,19 @@ export class LampRoadPiece implements StagePiece {
   /** where the light is that goes first, past the light's end (px) */
   private out = 60;
   private readonly edge = { t: -1, pushed: 0, seen: false, done: false };
+  /** when one from behind him last had him (piece time) */
+  private struck = -9;
+  /** HE LOOKS WHERE IT COMES FROM, where the dark is on both sides of him: to the one that is at him next, from its first glow on; for a while to where one from behind had him; and after whoever throws as it leaps over him. Whatever his
+   *  thumb wants, as long as he gets no further: he held right, he looked right, and one after the other burst on his back (READ-1, 12-29: 32 s, and minutes for one who hops blindly). -1: back, 1: on; 0: as ever. Only how he is DRAWN */
+  turnsTo(host: PieceHost): -1 | 0 | 1 {
+    const p = host.player, n = this.now; if (this.dusk === null || n?.s.behind === undefined || p.punching || p.kicking || Math.abs(p.vx) > ROOM.walks) return 0;
+    let soon = Infinity, side: -1 | 0 | 1 = 0; for (const q of this.fires.list) { const way = Math.sign(q.vx), off = (p.x - q.x) * way; if (q.phase === 'gone' || q.past || q.hit || off < 0) continue; const t = off / Math.abs(q.vx) + (q.phase === 'glow' ? Math.max(0, fireGlow(host.easy, q.spec) - q.t) : 0); if (t < soon) { soon = t; side = way > 0 ? -1 : 1; } }
+    if (side) return side; if (this.t - this.struck < ROOM.after) return -1;
+    return this.over.t < 1 && this.over.back && !host.steer && p.grounded && !p.ducking ? -1 : 0;
+  }
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
     const u = this.edge.t, p = host.player;
-    // (it leaps over him, and he looks after it)
-    if (this.over.t < 1 && this.over.back && this.dusk !== null && !host.steer && p.grounded && !p.ducking && !p.punching && !p.kicking) return drawHeroSprite(ctx, { ...p, vx: 0, facing: -1 }, host.t);
+    const to = this.turnsTo(host); if (to && (to < 0 || p.facing < 0)) return drawHeroSprite(ctx, { ...p, vx: 0, facing: to }, host.t);
     if (u < 0) return false;
     if (u >= EDGE.out + EDGE.shudders) return drawHeroSprite(ctx, { ...p, facing: -1 }, host.t);
     if (u >= EDGE.out) return drawHeroSprite(ctx, { ...p, vx: 0, facing: 1, x: p.x - 4 + 2.4 * Math.sin(u * 85) * (1 - (u - EDGE.out) / EDGE.shudders) }, host.t);
