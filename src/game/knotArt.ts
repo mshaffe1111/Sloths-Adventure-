@@ -35,7 +35,7 @@ export function drawHead(c: C2, v: KnotView, t: number) {
   c.restore();
 }
 /** what is written by his head, and Dot on her way round */
-export function drawMarks(c: C2, v: KnotView, t: number, /** he is speaking: his words are over his head, so it stands under it */ speaks = false) {
-  const h = v.pts.at(-1)!, says = v.head === 'gk' && v.since < 1.4 && !v.bears ? 'gk!' : v.head === 'bliss' && !speaks && v.since < 1.6 ? 'aah.' : ''; if (says) { const s = Math.min(1, v.since / 0.12); c.save(); c.font = '800 34px Outfit, sans-serif'; c.textAlign = 'center'; c.lineWidth = 7; c.lineJoin = 'round'; c.strokeStyle = '#fffbe8'; c.fillStyle = INK; c.translate(h.x, speaks ? h.y + 52 : h.y - 40); c.scale(s, s); c.strokeText(says, 0, 0); c.fillText(says, 0, 0); c.restore(); }
+export function drawMarks(c: C2, v: KnotView, t: number, /** he is speaking: one thing at a time */ speaks = false) {
+  const h = v.pts.at(-1)!, says = v.head === 'gk' && !speaks && v.since < 1.4 && !v.bears ? 'gk!' : v.head === 'bliss' && !speaks && v.since < 1.6 ? 'aah.' : ''; if (says) { const s = Math.min(1, v.since / 0.12); c.save(); c.font = '800 34px Outfit, sans-serif'; c.textAlign = 'center'; c.lineWidth = 7; c.lineJoin = 'round'; c.strokeStyle = '#fffbe8'; c.fillStyle = INK; /* (beside his head, on the side where Pokey is not) */ const away = v.at.x < h.x ? 1 : -1; c.translate(h.x + away * (says === 'gk!' ? 52 : 34), h.y - (says === 'gk!' ? 34 : 44)); c.scale(s, s); c.strokeText(says, 0, 0); c.fillText(says, 0, 0); c.restore(); }
   if (v.dot) { const [d, q] = v.dot; if (!drawDotFrame(c, flyFrame(t), d.x, d.y, 0.55, q.x < d.x ? -1 : 1)) { c.fillStyle = '#2f9e6b'; c.beginPath(); c.arc(d.x, d.y, 10, 0, 7); c.fill(); } }
 }

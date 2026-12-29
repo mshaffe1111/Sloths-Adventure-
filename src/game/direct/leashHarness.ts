@@ -1,7 +1,7 @@
 /**
  * THE KNOT: 1-10 anew, GRAY, all three rounds and the end (knot.ts, knotRounds.ts, knotArt.ts on guardian.ts; design W8-PITCH-2, reference/design/v2/bosses-1-2.md; the lead 12-29; ENG-W6LIGHTS).
- * `window.__play('1-83')`, `?fixture=leash`, or its own page (tools/testlink/build.py --toy leash); in no world's list. THE WORDS ARE THE BUILDER'S, for the toy alone, but Dot's two and the three he has in the game already (storyBosses.ts 1).
- * Its bough hangs 120 up: he walks under it with his head clear, and two hops go 47 px over it (at 150 they went 17 over it, and by touch nobody got up). The stump is wide and near: one hop from STANDING on it is enough, and one at once on landing, his speed still the other way
+ * `window.__play('1-83')`, `?fixture=leash`, or its own page (tools/testlink/build.py --toy leash); in no world's list. THE WORDS: the builder's, read by W8-PITCH-2 (the last one is theirs), kept by the lead 12-29; three he has in the game already (storyBosses.ts 1).
+ * Its bough hangs 120 up: he walks under it with his head clear, and two hops go 47 px over it (at 150 they went 17 over it, and by touch nobody got up). The stump stands at the bough's very end (9 to 15 px: he comes up through the wood, and a nudge is enough): one hop from STANDING on it is enough, and one at once on landing, his speed still the other way
  * (at 74 wide, 62 up and 141 off only a hop at its very lip was, and a hand half a second late never got home, 12-29). A toy HARNESS (generalitycheck.ts exempts *Harness.ts).
  */
 import { sound } from '../audio.ts';
@@ -15,30 +15,31 @@ import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const LEASH_TOY = '1-83';
 const F = 1000, WIDE = 640, X = [500, 1700, 2900] as const, W = X[2] + WIDE + 500;
-export const KNOT_ROW: KnotRow & { start: number } = { x0: X[0], x1: X[0] + 600, floor: F, start: X[0] + 200, boughs: [{ x0: X[0] + 262, x1: X[0] + 482, y: F - 120, thick: 18 }], stumps: [{ x0: X[0] + 558, x1: X[0] + 600, up: 77 }], hole: { x: X[0] + 26, y: F - 46 }, turns: { normal: 2, easy: 1 } };
+export const KNOT_ROW: KnotRow & { start: number } = { x0: X[0], x1: X[0] + 600, floor: F, start: X[0] + 200, boughs: [{ x0: X[0] + 300, x1: X[0] + 541, y: F - 120, thick: 18 }], stumps: [{ x0: X[0] + 556, x1: X[0] + 600, up: 77 }], hole: { x: X[0] + 26, y: F - 46 }, turns: { normal: 2, easy: 1 } };
 /** the low one to go round, the high one out of any hop (180 over the low one: two hops are 167) */
-export const UP_ROW: UpRow = { x0: X[1], x1: X[1] + WIDE, floor: F, start: X[1] + 110, boughs: [{ x0: X[1] + 340, x1: X[1] + 460, y: F - 120, thick: 18 }, { x0: X[1], x1: X[1] + 136, y: F - 300, thick: 24 }], stumps: [{ x0: X[1] + 194, x1: X[1] + 264, up: 77 }], hole: { x: X[1] + 26, y: F - 236 }, turns: { normal: 1, easy: 1 } };
-export const THROUGH_ROW: ThroughRow = { x0: X[2], x1: X[2] + WIDE, floor: F, start: X[2] + 110, bough: { x0: X[2] + 225, x1: X[2] + 455, y: F - 250, thick: 24 }, hole: { x: X[2] + 26, y: F - 300 }, loop: X[2] + 350, times: { normal: 2, easy: 1 }, gate: X[2] + 520 };
+export const UP_ROW: UpRow = { x0: X[1], x1: X[1] + WIDE, floor: F, start: X[1] + 110, boughs: [{ x0: X[1] + 334, x1: X[1] + 460, y: F - 120, thick: 18 }, { x0: X[1], x1: X[1] + 136, y: F - 300, thick: 24 }], stumps: [{ x0: X[1] + 275, x1: X[1] + 325, up: 77 }], hole: { x: X[1] + 26, y: F - 236 }, turns: { normal: 1, easy: 1 } };
+export const THROUGH_ROW: ThroughRow = { x0: X[2], x1: X[2] + WIDE, floor: F, start: X[2] + 110, bough: { x0: X[2] + 225, x1: X[2] + 455, y: F - 222, thick: 24 }, hole: { x: X[2] + 26, y: F - 254 }, loop: X[2] + 350, times: { normal: 2, easy: 1 }, gate: X[2] + 520 };
 const room = (i: number) => ({ x0: X[i], x1: i ? X[i] + WIDE : KNOT_ROW.x1 });
 export const KNOT_GUARD: GuardianRow = {
   cast: 'knot', name: 'Venom Fang', need: 2, won: 'VICTORY', seam: { secs: 1.6, dark: true }, gives: { misses: 12, secs: 75 },
   rounds: [{ start: KNOT_ROW.start, floor: F, room: room(0), need: 2, easyNeed: 1 }, { start: UP_ROW.start, floor: F, room: room(1) }, { start: THROUGH_ROW.start, floor: F, room: room(2), need: 2, easyNeed: 1 }],
   words: [
     { when: 'opens', round: 0, text: 'Little branch. I will ssqueeze you.' }, { when: 'help', round: 0, who: 'Dot', text: 'Go round! He\'s only so long!' }, { when: 'free', round: 0, text: 'That was a warning.' }, { when: 'won', round: 0, text: 'I sstopped because I wanted to.' },
-    { when: 'opens', round: 1, text: 'I live upstairs. You can\'t.' }, { when: 'cue', cue: 'up', round: 1, who: 'Dot', text: 'He\'s a bridge! Walk up him!' }, { when: 'help', round: 1, who: 'Dot', text: 'Once round him, then up!' }, { when: 'cue', cue: 'tickles', round: 1, text: 'Sstop! That tickless!' },
-    { when: 'opens', round: 2, text: 'I know this game. I stay here.' }, { when: 'cue', cue: 'still', round: 2, who: 'Dot', text: 'Stand still. He\'ll come and look.' }, { when: 'cue', cue: 'nose', round: 2, text: 'A branch. In a hat?' }, { when: 'cue', cue: 'once', round: 2, text: 'That was only a loop.' }, { when: 'help', round: 2, who: 'Dot', text: 'Now go through his loop!' },
-    { when: 'given', text: 'Oh. That was my own fault.' }, { when: 'won', round: 2, text: 'If anyone asks, I tied myself in this knot on purpose.' }, { when: 'end', at: 4.4, text: 'Don\'t look at the collar. It itches…' }, { when: 'end', at: 8.3, text: 'You asked. Nobody asks.' },
+    { when: 'opens', round: 1, text: 'I live upstairs. You can\'t.' }, { when: 'cue', cue: 'up', round: 1, who: 'Dot', text: 'He\'s a bridge! Walk up him!' }, { when: 'help', round: 1, who: 'Dot', text: 'Once round him, then up!' }, { when: 'cue', cue: 'tickles', round: 1, text: 'Sstop! It tickles!' },
+    { when: 'opens', round: 2, text: 'I know this game. I stay here.' }, { when: 'cue', cue: 'still', round: 2, who: 'Dot', text: 'Stand still. He\'ll come and look.' }, { when: 'cue', cue: 'nose', round: 2, text: 'A branch. With a nose?' }, { when: 'cue', cue: 'once', round: 2, text: 'That was only a loop.' }, { when: 'help', round: 2, who: 'Dot', text: 'Now go through his loop!' },
+    { when: 'given', text: 'Oh. That was my own fault.' }, { when: 'cue', cue: 'knot', round: 2, text: 'If anyone asks, I tied myself in this knot on purpose.' }, { when: 'end', at: 2.6, text: 'Don\'t look at the collar. It itches…' }, { when: 'end', at: 6, text: 'You asked. Nobody asks.' }, { when: 'end', at: 8.8, text: 'Little branch? Ssame time tomorrow?' },
   ],
-  end: { moments: [[0.9, 'falls'], [4.2, 'itches'], [6.6, 'scratched'], [9.2, 'lifts']], lasts: 11.8 },
+  end: { moments: [[0.6, 'falls'], [2.6, 'itches'], [4.9, 'scratched'], [7, 'lifts']], lasts: 12 },
 };
 const now = (g: { round: unknown }) => g.round as KnotRound;
 /** what is to be heard of it */
 const NOISE: Record<string, () => void> = { turn: () => sound.playPuzzle('lift'), rears: () => sound.playWhoosh(), strikes: () => sound.playKnock(), gk: () => sound.playLog(), taut: () => sound.playKnock(), step: () => sound.playRoadStep(0), shies: () => sound.playWhoosh(), nose: () => sound.playRoadStep(4), falls: () => sound.playLand(1), scratched: () => sound.playRoadStep(7), lifts: () => sound.playExitChime() };
 export const KNOT_CAST: GuardianCast = {
   rounds: (_row, easy) => { warmDot(); return [new RoundHim(KNOT_ROW, easy), new UpHim(UP_ROW, easy), new ThroughHim(THROUGH_ROW, easy)]; },
-  mouth: (g) => { const h = now(g).view.pts.at(-1)!; return { x: h.x, y: h.y - 34, head: { x0: h.x - 34, x1: h.x + 34, y: h.y } }; },
+  // (round three: the loop, and then the knot, are what one looks at: his words stand on the side where they are not)
+  mouth: (g) => { const r = now(g), h = r.view.pts.at(-1)!, third = r instanceof ThroughHim, free = !third || r.part === 'tied' ? -1 : h.x < THROUGH_ROW.loop ? -1 : 1; return { x: h.x, y: h.y - 34, head: { x0: h.x - 34, x1: h.x + 34, y: h.y }, ...(third ? { mid: h.x + 150 * free } : {}) }; },
   // (one room, one picture, both ways up; the view never moves in it. The frame keeps 40 px of air of its own: so much less is asked)
-  look: (g): FocusBox => ({ x0: X[g.i] + 40, x1: room(g.i).x1 - 40, y0: F - [270, 390, 330][g.i], y1: F + 10, foot: 0.7, still: 'both', wide: 2.2, rate: 3 }),
+  look: (g): FocusBox => ({ x0: X[g.i] + 40, x1: room(g.i).x1 - 40, y0: F - [270, 390, 290][g.i], y1: F + 10, foot: 0.7, still: 'both', wide: 2.2, rate: 3, /* (round two is as high as it is: nearer, the high bough were cut off) */ ...(g.i === 1 ? {} : { near: true as const }) }),
   draw(c, layer, host, g) {
     const r = now(g), v = r.view, i = g.i; if (layer === 'world') { for (const n of r.noise.splice(0)) { NOISE[n]?.(); if (n === 'gk' || n === 'falls') host.shake(0.3); } }
     const boughs = i === 0 ? KNOT_ROW.boughs : i === 1 ? UP_ROW.boughs : [THROUGH_ROW.bough], stumps = (i === 0 ? KNOT_ROW : i === 1 ? UP_ROW : { stumps: [] }).stumps ?? [];

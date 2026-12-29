@@ -208,7 +208,7 @@ export interface GuardianCast {
   /** all that is to be seen, in every part of it */
   draw(c: CanvasRenderingContext2D, layer: import('./stagePiece.types.ts').PieceLayer, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
   /** where his words come from, over his head (world px); and his head, from side to side and how high its middle is: where there is no room over it they stand beside it, never over his face (sideways) */
-  mouth(g: Guardian): { x: number; y: number; head?: { x0: number; x1: number; y: number } };
+  mouth(g: Guardian): { x: number; y: number; head?: { x0: number; x1: number; y: number }; /** (ENG-W6LIGHTS) the middle of the bubble, where it must not stand over its own tail: what lies beside him stays to be seen. Unset: x */ mid?: number };
   /** what the view keeps in, each step; null: the level's own view */
   look?(g: Guardian, him: { x: number; y: number }, view: { readonly w: number; readonly h: number }): import('./stagePiece.types.ts').FocusBox | null;
   /** what is to be heard and felt of it */

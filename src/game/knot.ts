@@ -117,7 +117,7 @@ export class Knot {
 /** what is wrong with a row */
 export function knotFaults(r: KnotRow, tall = 89, wide = 38): string[] {
   const out: string[] = [], w = r.x1 - r.x0; if (w > 640) out.push(`${w} wide: upright he would be under 45 px tall (640 at the most)`); if (!r.boughs.length) out.push('nothing to run round');
-  for (const s of r.stumps ?? []) { if (s.up > 78) out.push(`a stump ${s.up} up: one hop (97) must go well over it (78 at the most)`); for (const b of r.boughs) { const gap = Math.max(b.x0 - s.x1, s.x0 - b.x1), rise = r.floor - b.y - s.up; if (gap < 2 * wide) out.push('no room between the stump and the bough'); if (rise > 78) out.push(`${rise} up from the stump to the bough: more than one easy hop`); } }
-  for (const b of r.boughs) { const up = r.floor - b.y; if (up - b.thick < tall + 12) out.push(`he cannot run under a bough ${up} up`); if (up > 135) out.push(`a bough ${up} up: two hops (167) must go well over it (135 at the most)`); if (b.x0 - r.x0 < 3 * wide || r.x1 - b.x1 < 3 * wide) out.push('no room to go round it at an end'); }
+  for (const s of r.stumps ?? []) { if (s.up > 78) out.push(`a stump ${s.up} up: one hop (97) must go well over it (78 at the most)`); for (const b of r.boughs) { const gap = Math.max(b.x0 - s.x1, s.x0 - b.x1), rise = r.floor - b.y - s.up; if (gap < 0) out.push('the stump stands under the bough'); if (gap > wide / 2) out.push(`the stump ${gap} off the bough: one thumb steers late, and falls short (${wide / 2} at the most)`); if (rise > 78) out.push(`${rise} up from the stump to the bough: more than one easy hop`); } }
+  for (const b of r.boughs) { const up = r.floor - b.y; if (up - b.thick < tall + 12) out.push(`he cannot run under a bough ${up} up`); if (up > 135) out.push(`a bough ${up} up: two hops (167) must go well over it (135 at the most)`); if (b.x0 - r.x0 < 3 * wide || r.x1 - b.x1 < 1.5 * wide) out.push('no room to go round it at an end'); }
   return out;
 }

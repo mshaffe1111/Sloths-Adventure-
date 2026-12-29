@@ -3,8 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { guardianFaults, GUARDIANS, type GuardHim, type GuardTell } from './guardian.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy } from './guardianPlay.ts';
+import { bubble } from './pieces/guardianPiece.ts';
 import { COMES, ThroughHim, UpHim } from './knotRounds.ts';
-import { KNOT_GUARD, LEASH_TOY, leashLayout, THROUGH_ROW, UP_ROW } from './direct/leashHarness.ts';
+import { KNOT_GUARD, KNOT_ROW, LEASH_TOY, leashLayout, THROUGH_ROW, UP_ROW } from './direct/leashHarness.ts';
 import { BOSS_STORIES } from './storyBosses.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 
@@ -26,6 +27,8 @@ test('TWO: he bears who walks up him, a pushed thumb and nothing else: from the 
   const T = guardianToy(LEASH_TOY, leashLayout, 'normal'), h = (T.sim.e as unknown as { pieceHost: Parameters<typeof T.q.resume>[0] }).pieceHost, p = T.sim.p; T.q.resume(h, [1]); for (let i = 0; i < 40; i++) T.sim.frame({}); const U = T.q.g.round as UpHim, [l, hi] = UP_ROW.boughs, F = UP_ROW.floor, at = (x: number) => { p.x = x; p.y = F; p.vx = p.vy = 0; for (let i = 0; i < 10; i++) T.sim.frame({}); }; U.part = 'bears'; U.t = 1;
   at(l.x0 - 30); for (let i = 0; i < 60; i++) { T.glass(true); T.sim.frame({ right: true }); } assert.ok(p.x > U.foot && Math.abs(p.y - F) < 2, `under him he is stopped at ${p.x - UP_ROW.x0}`);
   for (let i = 0; i < 90 && p.x > hi.x1 - 16; i++) { const was = p.y; T.sim.frame({ left: true }); assert.ok(p.y <= was + 3, `down at ${p.x - UP_ROW.x0}`); } assert.ok(Math.abs(p.y - hi.y) < 4 && p.x <= hi.x1 - 16, `${1000 - p.y} up, at ${p.x - UP_ROW.x0}`);
+  for (let x = l.x0 + 8; x < l.x1; x += 12) { p.x = x; p.y = l.y; p.vx = p.vy = 0; p.grounded = true; for (let i = 0; i < 6; i++) T.sim.frame({}); for (let i = 0; i < 60 && p.x > hi.x1 - 16; i++) T.sim.frame({ left: true }); if (x > l.x0 + 34) assert.ok(Math.abs(p.y - hi.y) < 4, `from ${x - l.x0} on the low bough, walking left, he is ${1000 - p.y} up`); }
+  p.x = hi.x1 - 20; p.y = hi.y; p.vx = p.vy = 0; for (let i = 0; i < 6; i++) T.sim.frame({});
   for (let i = 0; i < 90 && p.x < U.foot + 10; i++) T.sim.frame({ right: true }); assert.ok(Math.abs(p.y - F) < 4, `${1000 - p.y} up, at ${p.x - UP_ROW.x0}`);
 });
 test('TWO: nobody hops up to the high bough without him', () => { for (let at = 0; at < 24; at += 4) { const q = blind(1, (f) => { const k = f % 60; return { left: f > 200 && k > at, right: f <= 200, press: k === 10 || k === 24, jump: (k >= 10 && k < 22) || (k >= 24 && k < 38) }; }, 30); assert.ok((q.T.q.g.round as UpHim).part === 'winds' || q.have > 0); if ((q.T.q.g.round as UpHim).part === 'winds') assert.ok(q.T.sim.p.y > UP_ROW.boughs[1].y + 10); } });
@@ -41,6 +44,12 @@ test('THREE: on Normal he knows a branch that stands there too long: he rears fo
   const run = (easy: boolean, goes: boolean) => { const q = new ThroughHim(THROUGH_ROW, easy), { log, tell } = tells(); let x: number = THROUGH_ROW.start, reared = 0, strikes = 0; for (let f = 0; f < 30 * 40; f++) { const r = q.part === 'rears'; if (r) reared++; if (goes && r && q.t > 0.4) x += strikes % 2 ? 4 : -4; const was = q.part; q.step(1 / 30, him(Math.max(THROUGH_ROW.x0 + 19, x)), tell); if (was !== 'strikes' && q.part === 'strikes') strikes++; } return { log, reared, strikes }; };
   const s = run(false, false); assert.ok(s.log.includes('missed') && s.strikes >= 2 && s.reared / s.strikes >= 27); assert.equal(run(false, true).log.filter((e) => e === 'missed').length <= 1, true); assert.equal(run(true, false).strikes, 0);
 });
+test('ONE THUMB: it steers, lifts, flicks up, and steers again only 0.25 to 0.4 s later: from anywhere on either stump one such hop is on the bough (12-29, on the built page: 30 px short every time)', () => {
+  const T = guardianToy(LEASH_TOY, leashLayout, 'normal'), h = (T.sim.e as unknown as { pieceHost: Parameters<typeof T.q.resume>[0] }).pieceHost, p = T.sim.p; T.sim.safe = true; const bad: string[] = [];
+  for (const [round, row, d] of [[0, KNOT_ROW, -1], [1, UP_ROW, 1]] as const) { if (round) T.q.resume(h, [round]); for (let i = 0; i < 60; i++) T.sim.frame({}); const S = row.stumps![0], B = row.boughs[0];
+    for (const late of [8, 10, 12]) for (let x = Math.max(S.x0 - 10, d > 0 ? S.x1 - 30 : 0); x <= Math.min(S.x1 + 10, row.x1 - 19); x += 6) { p.x = x; p.y = row.floor - S.up; p.vx = p.vy = 0; p.grounded = true; for (let i = 0; i < 6; i++) T.sim.frame({}); let on = false; for (let f = 0; f < 45 && !on; f++) { T.glass(true); T.sim.frame({ left: d < 0 && f >= late, right: d > 0 && f >= late, press: f === 0, jump: f < 8 }); on = p.grounded && Math.abs(p.y - B.y) < 4; } if (!on) bad.push(`${round + 1}: ${x - row.x0}/${late}`); } }
+  assert.deepEqual(bad, []);
+});
 test('NO DEAD END: from anywhere in a round, after any way of running and hopping about, who then knows what to do is through within 45 s', () => {
   let s = 77; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; const G = GUARDIANS.knot;
   for (const set of ['normal', 'easy'] as const) for (const round of [0, 1, 2]) for (let game = 0; game < 6; game++) {
@@ -51,5 +60,9 @@ test('NO DEAD END: from anywhere in a round, after any way of running and hoppin
   }
 });
 test('THE END: his moments in their order, Pokey stands before the knot, scratches, and goes out under it', () => {
-  const T = guardianToy(LEASH_TOY, leashLayout, 'easy'), h = (T.sim.e as unknown as { pieceHost: Parameters<typeof T.q.resume>[0] }).pieceHost, g = T.q.g; T.q.resume(h, [2]); for (let i = 0; i < 40; i++) T.sim.frame({}); const Q = g.round as ThroughHim; Q.given(); g.have = 1; let before = 0; for (let i = 0; i < 30 * 13 && g.part !== 'over'; i++) { T.sim.frame({}); if (Q.scene === 'scratched') before = T.sim.p.x; } assert.equal(g.part, 'over'); assert.ok(before < THROUGH_ROW.gate - 60 && before > THROUGH_ROW.gate - 110, `${before}`); assert.ok(T.sim.p.x > THROUGH_ROW.gate + 60, 'out under it');
+  const T = guardianToy(LEASH_TOY, leashLayout, 'easy'), h = (T.sim.e as unknown as { pieceHost: Parameters<typeof T.q.resume>[0] }).pieceHost, g = T.q.g; T.q.resume(h, [2]); for (let i = 0; i < 40; i++) T.sim.frame({}); const Q = g.round as ThroughHim; Q.given(); g.have = 1; let before = 0, back = 0; for (let i = 0; i < 30 * 13 && g.part !== 'over'; i++) { T.sim.frame({}); if (Q.scene === 'scratched') before = T.sim.p.x; if (Q.looksBack && T.sim.p.facing < 0 && T.sim.p.x > THROUGH_ROW.gate) back++; } assert.equal(g.part, 'over'); assert.ok(before < THROUGH_ROW.gate - 60 && before > THROUGH_ROW.gate - 110, `${before}`); assert.ok(T.sim.p.x > THROUGH_ROW.gate + 60, 'out under it'); assert.ok(back > 15, `he looks back once: ${back / 30} s`);
+});
+test('the bubble stands with its middle where it is told to, its tail at his mouth', () => {
+  const at: number[] = [], c = new Proxy({ canvas: { clientWidth: 390 }, measureText: (t: string) => ({ width: t.length * 11 }) } as Record<string, unknown>, { get: (o, k) => o[k as string] ?? ((...a: number[]) => { if (k === 'moveTo' || k === 'lineTo') at.push(a[0]); }), set: () => true }) as unknown as CanvasRenderingContext2D, v = { x: 0, y: 0, w: 640, h: 1385, zoom: 0.6 } as never;
+  const a = bubble(c, 'You asked.', { x: 400, y: 800 }, v, 1, 0)!, b = bubble(c, 'You asked.', { x: 400, y: 800, mid: 300 }, v, 1, 0)!; assert.ok(Math.abs((a.x0 + a.x1) / 2 - 400) < 1); assert.ok(Math.abs((b.x0 + b.x1) / 2 - 300) < 1); assert.ok(at.includes(400));
 });
