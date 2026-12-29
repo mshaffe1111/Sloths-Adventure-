@@ -18,6 +18,15 @@ a[..., :3] = rgb; a[..., 3][hole] = 255
 # the thorns: all that is outside the line of his back goes, and the line is drawn
 S = 4; back = [(196, 80), (186, 88), (177, 98), (169, 110), (158, 124), (146, 137), (134, 149), (122, 163), (114, 177), (106, 191), (97, 205), (90, 217), (82, 238), (74, 260), (67, 277), (61, 292)]
 m = Image.new('L', (W * S, H * S), 255); d = ImageDraw.Draw(m); d.polygon([(x * S, y * S) for x, y in back] + [(0, 292 * S), (0, 0), (196 * S, 0)], fill=0); cut = np.array(m.resize((W, H), Image.LANCZOS)) / 255.; a[..., 3] *= cut
-# the white fringe
-al = Image.fromarray((a[..., 3]).astype('uint8')); rim = np.array(al.filter(ImageFilter.MinFilter(9))) < 128; pale = (a[..., :3].min(-1) > 150) & rim & (yy < 470) & ~((xx > 372) & (xx < 396) & (yy > 24) & (yy < 44)); a[..., :3][pale] = (22, 18, 20)
+# the white fringe of the old cut-out: every pale, colourless pixel near his edge is dark, as his outline is; his face, his claws and the bone keep their own. And nothing inside him is half there
+al = Image.fromarray((a[..., 3]).astype('uint8')); near = np.array(al.filter(ImageFilter.MinFilter(17))) < 128; lo, hi = a[..., :3].min(-1), a[..., :3].max(-1)
+face = (xx > 322) & (xx < 422) & (yy > 26) & (yy < 128) & ~((xx > 398) & (yy < 60) & (lo > 170)); hand = (yy > 440) & (xx > 215); bone = (yy > 398) & ((xx < 118) | (xx > 352)); pale = (lo > 88) & (hi - lo < 46) & near & ~face & ~hand & ~bone; a[..., :3][pale] = (22, 18, 20)
+white = (lo > 178) & (hi - lo < 26) & near & ~hand & (yy > 395); a[..., :3][white] = (22, 18, 20) # (three tufts by the bone)
+# (the last specks: anything nearly white and colourless that is not his face, wherever it stands; round the gap by his hand the rim goes dark, his claws there are warm and stay)
+speck = (lo > 150) & (hi - lo < 30) & ((yy > 395) | ((xx > 388) & (yy > 108))) & (a[..., 3] > 0); a[..., :3][speck] = (22, 18, 20)
+rim = (lo > 120) & (np.array(al.filter(ImageFilter.MinFilter(5))) < 60) & (xx > 235) & (xx < 312) & (yy > 425) & (yy < 492); a[..., :3][rim] = (22, 18, 20)
+core = np.array(al.filter(ImageFilter.MinFilter(5))) > 60; a[..., 3][core] = 255; a[..., :3][(a[..., 3] < 250) & (a[..., 3] > 0) & ~hand & ~bone] = (18, 15, 17)
+# one step lighter, and warm from the side he looks to (the lead, 12-29): the ink stays ink, the fur takes the light, most of all where nothing stands between him and it
+A8 = a[..., 3] / 255.; soft = np.array(Image.fromarray((A8 * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(16))) / 255.; open_side = np.clip(np.roll(soft, 0, 1) - np.pad(soft, ((0, 0), (0, 34)))[:, 34:], 0, 1); lum = a[..., :3].mean(-1) / 255.; fur = np.clip((lum - 0.10) / 0.22, 0, 1) * (1 - 0.8 * np.clip((lum - 0.5) / 0.25, 0, 1))
+side = np.clip((xx - 60) / 360., 0, 1) * np.clip(1.15 - yy / 620., 0, 1); k = fur * (0.10 + 0.26 * side + 0.85 * open_side); a[..., :3] = a[..., :3] * (1 + 0.16 * fur[..., None]) + k[..., None] * np.array([96, 66, 30]); a[..., :3] = np.minimum(a[..., :3], 250)
 o = Image.fromarray(a.clip(0, 255).astype('uint8')); line = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0)); ImageDraw.Draw(line).line([(x * S, y * S) for x, y in back], fill=(20, 16, 18, 255), width=5 * S, joint='curve'); o.alpha_composite(line.resize((W, H), Image.LANCZOS)); o.save('src/assets/bosses/thornbark-free.webp', quality=90, method=6); print(o.size)
