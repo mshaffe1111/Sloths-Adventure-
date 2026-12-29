@@ -45,7 +45,9 @@ export function hand99(e, _way, who, seed) {
         return out;
       }
       const x = to.x0 >= m.places[w.way.from].x1 - 1 ? to.x0 + 60 : to.x1 - 60;
-      go(x, 8); ask = Math.min(ask, 0.05); return out;
+      // (something stands in his way that he can hop onto: he hops)
+      if (!go(x, 8) && p.grounded && Math.abs(p.vx) < 5) { if (++stuck > 3) { stuck = 0; out.press = out.jump = true; } } else if (p.grounded) stuck = 0; else if (P.vy < 0) out.jump = true;
+      ask = Math.min(ask, 0.05); return out;
     }
     const t = it.things[w.thing];
     // (he stands on a lip, and it lies under it: off the lip)

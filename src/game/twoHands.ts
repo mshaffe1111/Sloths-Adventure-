@@ -14,7 +14,8 @@ import { comesHome, deadEnds, GONE, HAND, IN, placeOf, settled, wayOut, type Hoa
 export type ThingKind = 'lid' | 'stick' | 'sock';
 export interface HoardRow {
   things: ReadonlyArray<{ kind: ThingKind; x: number; floor: number; /** it is in this shape as he comes (x and floor are the shape's); lost, it is there again */ in?: number }>;
-  shapes: ReadonlyArray<{ kind: ThingKind; x: number; floor: number }>;
+  /** `catches`: its thing, let go over a shaft so near it (px), falls into it by itself */
+  shapes: ReadonlyArray<{ kind: ThingKind; x: number; floor: number; catches?: number }>;
   /** a door, x its middle; `by` its shapes, by their place in the list */
   doors: ReadonlyArray<{ x: number; top: number; floor: number; by: readonly number[]; /** once open it stays so */ keeps?: true; /** it lets him by and then falls shut for good: nobody carries a thing back */ behind?: true }>;
   /** cracks he walks over and a thing does not */
@@ -50,6 +51,8 @@ export const HANDS2 = {
   deep: 230, yelps: 0.8, trots: 300, trotHop: 230, hopsOff: 340,
   /** how it leaves his hand (px, px/s) */
   ahead: 24, vx: 70, vy: -170, g: 1500,
+  /** down a shaft: over its shape by more than this (px) it is drawn there, so fast (px/s) */
+  high: 90, draws: 330,
   /** a hand opens once he has climbed this far (px) */
   climbs: 24,
   /** what is lost is home after this long (s); with no way left to the end, what he lacks after this long */
@@ -64,7 +67,7 @@ export const HANDS2 = {
    *  its shapes lie at least `off` from it (px), so it is a wall before he is there */
   door: 20, moves: 0.25, shuts: 0.14, under: 26, off: 86, /** he is so far past a door that falls shut behind him (px) */ gone: 70, /** two things on the floor lie so far from each other (px) */ apart: 34,
 } as const;
-export interface Thing { kind: ThingKind; x: number; y: number; vx: number; vy: number; is: 'lies' | 'held' | 'falls' | 'in' | 'lost' | 'gone'; /** which shape it is in */ shape: number; /** he may take it up */ free: boolean; t: number; /** on a hook */ hung?: boolean }
+export interface Thing { kind: ThingKind; x: number; y: number; vx: number; vy: number; is: 'lies' | 'held' | 'falls' | 'in' | 'lost' | 'gone'; /** which shape it is in */ shape: number; /** he may take it up */ free: boolean; t: number; /** it falls down a shaft into this shape */ into?: number; /** on a hook */ hung?: boolean }
 export interface HandsHim { x: number; y: number; facing: 1 | -1; climbing: boolean }
 export type HandsEvent = { what: 'takes' | 'puts' | 'throws' | 'lands' | 'fits' | 'out' | 'lost' | 'home' | 'calls' | 'hangs' | 'goes'; thing: number } | { what: 'opens' | 'shuts'; door: number } | { what: 'rope'; rope: number };
 
@@ -116,7 +119,7 @@ export class TwoHands {
   }
   private drop(i: number, him: HandsHim, ahead: number, vx: number, vy: number) {
     this.held.splice(this.held.indexOf(i), 1);
-    Object.assign(this.things[i], { is: 'falls', x: this.wall(him.x, him.x + him.facing * ahead, him.y - 26), y: him.y - 26, vx, vy, free: false, hung: false });
+    Object.assign(this.things[i], { is: 'falls', x: this.wall(him.x, him.x + him.facing * ahead, him.y - 26), y: him.y - 26, vx, vy, free: false, hung: false, into: undefined });
   }
   /** a tap. Null: none of this rule's business */
   tap(him: HandsHim, /** this he does not put down here (the sock he is in) */ keeps?: ThingKind): HandsEvent[] | null {
@@ -153,6 +156,13 @@ export class TwoHands {
         const y = q.y + q.vy * dt, f = q.vy > 0 ? this.floor(q.x, q.y - 1) : Infinity;
         const crack = this.row.cracks?.some((c) => q.x > c.x0 && q.x < c.x1 && Math.abs(c.floor - f) < 2 && y >= f);
         if (crack || (f === Infinity && q.vy > 900)) { Object.assign(q, { is: 'lost', t: H.home }); this.count.lost++; out.push({ what: 'lost', thing: i }); return; }
+        // DOWN THE SHAFT INTO ITS PLACE: a shape right under him takes its own thing as it falls (never one a coal rolls by: that one hardly leaves the floor)
+        q.into ??= ((k) => (k < 0 ? undefined : k))(this.row.shapes.findIndex((s, k) => !!s.catches && s.kind === q.kind && s.floor === f && q.y < f - H.high && Math.abs(s.x - q.x) < s.catches && this.filled(k) < 0));
+        if (q.into !== undefined) {
+          const s = this.row.shapes[q.into];
+          if (this.filled(q.into) >= 0) q.into = undefined;
+          else { q.vx = 0; q.x = this.wall(q.x, q.x + Math.max(-H.draws * dt, Math.min(H.draws * dt, s.x - q.x)), q.y - 14); if (y >= f) { this.count.fits++; Object.assign(q, { is: 'in', shape: q.into, x: s.x, y: s.floor, vx: 0, vy: 0, free: false, t: this.t + H.keeps, into: undefined }); out.push({ what: 'fits', thing: i }); return; } }
+        }
         q.y = y;
         // (the hot floor is too hot for a thing as well: it hops off, to the side he goes back to. A sock out there and he without it: nobody would ever fetch it)
         const h = this.row.hot;
@@ -160,7 +170,7 @@ export class TwoHands {
         // (never one on top of the other: it rolls off to the side with room)
       if (y >= f) { const on = this.things.find((o) => o !== q && o.is === 'lies' && Math.abs(o.y - f) < 3 && Math.abs(o.x - q.x) < H.apart); if (on) { const to = on.x + (q.x >= on.x ? 1 : -1) * H.apart, a = this.wall(q.x, to, f - 14); q.x = Math.abs(a - on.x) >= H.apart - 1 && this.floor(a, f - 1) === f ? a : this.wall(q.x, 2 * on.x - to, f - 14); }
         Object.assign(q, { y: f, vx: 0, vy: 0, is: 'lies' }); out.push({ what: 'lands', thing: i }); }
-      } else if (q.is === 'lost' && (q.t -= dt) <= 0) { const h = this.row.things[i]; const full = h.in !== undefined && this.filled(h.in) < 0; Object.assign(q, { is: full ? 'in' : 'lies', shape: full ? h.in : -1, x: h.x, y: h.floor, free: !full }); out.push({ what: 'home', thing: i }); }
+      } else if (q.is === 'lost' && (q.t -= dt) <= 0) { const h = this.row.things[i]; const full = h.in !== undefined && this.filled(h.in) < 0; Object.assign(q, { is: full ? 'in' : 'lies', shape: full ? h.in : -1, x: h.x, y: h.floor, free: !full, into: undefined }); out.push({ what: 'home', thing: i }); }
       const d = Math.max(Math.abs(q.x - him.x), Math.abs(q.y - him.y));
       if (!q.free && q.is !== 'in' && q.is !== 'held' && d > H.away) q.free = true;
       if (q.is === 'lies' && q.free && this.held.length < 2 && !him.climbing && Math.abs(q.x - him.x) < H.takes && Math.abs(q.y - him.y) < 30) { q.is = 'held'; q.hung = false; this.held.push(i); this.count.taken++; out.push({ what: 'takes', thing: i }); }

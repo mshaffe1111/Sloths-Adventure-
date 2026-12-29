@@ -7,7 +7,7 @@ import type { TwoHandsPiece } from '../game/pieces/twoHandsPiece.ts';
 
 let full = Infinity;
 const TOY: Toy = {
-  id: HOARD_TOY, ways: [['whole', 'The whole'], ['one', 'One thing at a time'], ['two', 'Which two?'], ['shaft', 'Down the shaft'], ['three', 'All three'], ['door', 'The door']], lay: (way, setting) => hoardLayout(setting, way as Way99),
+  id: HOARD_TOY, ways: [['whole', 'The whole'], ['one', 'One thing at a time'], ['two', 'Which two?'], ['pipe', 'In the pipe'], ['shaft', 'Down the shaft'], ['boards', 'Two shafts'], ['three', 'All three'], ['door', 'The door']], lay: (way, setting) => hoardLayout(setting, way as Way99),
   line: "I've only got two hands! Tap: put it down.",
   // (said as he comes by a third thing with both hands full, once, for five seconds: before that nobody asks)
   gone: (pieces) => {

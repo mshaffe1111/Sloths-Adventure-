@@ -14,11 +14,13 @@ export interface HoardMap { places: readonly Place[]; ways: readonly Way[]; /** 
 export const HAND = -1, IN = 100, GONE = 99;
 export interface State { him: number; at: number[]; /** what he holds, the older first */ held: number[]; /** the ropes that hang, a bit each */ made?: number }
 export type Move = { do: 'take' | 'put' | 'fit' | 'out'; thing: number; shape?: number } | { do: 'go'; way: Way };
-interface Laid { things: ReadonlyArray<{ kind: ThingKind }>; shapes: ReadonlyArray<{ kind: ThingKind; x: number; floor: number }>; doors: ReadonlyArray<{ by: readonly number[] }> }
+interface Laid { things: ReadonlyArray<{ kind: ThingKind }>; shapes: ReadonlyArray<{ kind: ThingKind; x: number; floor: number; catches?: number }>; doors: ReadonlyArray<{ by: readonly number[] }> }
 
 export const placeOf = (m: HoardMap, x: number, y: number): number => m.places.findIndex((p) => x >= p.x0 && x < p.x1 && y > p.top && y <= p.floor + 14);
 /** ... and what the coals have rolled out by now */
 export const settled = (m: HoardMap, s: State): State => { if (!m.places.some((p) => p.rolls)) return s; let at = s.at; for (let n = 0; n < m.places.length; n++) { const to = at.map((q) => { const r = q >= 0 && q < GONE ? m.places[q]?.rolls : undefined; return r && !s.at.includes(IN + r.shape) ? r.to : q; }); if (to.every((q, i) => q === at[i])) break; at = to; } return at === s.at ? s : { ...s, at }; };
+/** where thing i ends that falls down into place `to`: in its own shape, if that one catches (HoardRow.shapes) and is empty */
+const falls = (r: Laid, m: HoardMap, s: State, i: number, to: number): number => { const k = r.shapes.findIndex((q, n) => !!q.catches && q.kind === r.things[i].kind && placeOf(m, q.x, q.floor) === to && !s.at.includes(IN + n)); return k < 0 ? to : IN + k; };
 const keyOf = (s: State) => `${s.him}|${s.at.join()}|${s.held.join()}|${s.made ?? 0}`;
 
 export function* movesFrom(r: Laid, m: HoardMap, s: State): Generator<[Move, State]> { for (const [move, to] of moves(r, m, s)) yield [move, settled(m, to)]; }
@@ -27,12 +29,12 @@ function* moves(r: Laid, m: HoardMap, s: State): Generator<[Move, State]> {
   for (const way of m.ways) {
     const made = (s.made ?? 0) | (way.makes === undefined ? 0 : 1 << way.makes);
     if (way.from !== s.him || (way.rope !== undefined && !((s.made ?? 0) & (1 << way.rope))) || (way.open !== undefined && !open(way.open)) || (way.needs && !s.held.some((i) => r.things[i].kind === way.needs)) || (way.also && !s.held.some((i) => r.things[i].kind === way.also) && !(way.unless !== undefined && s.at.includes(IN + way.unless)))) continue;
-    if (way.vine && s.held.length > 1) { const [old, ...rest] = s.held, low = m.places[way.to].floor > m.places[way.from].floor ? way.to : way.from; yield [{ do: 'go', way }, set(old, low, rest, way.to, made)]; } else yield [{ do: 'go', way }, { ...s, him: way.to, made, at: way.sweeps !== undefined && !s.at.includes(IN + way.sweeps) ? s.at.map((q) => (q === way.from ? way.to : q)) : s.at }];
+    if (way.vine && s.held.length > 1) { const [old, ...rest] = s.held, low = m.places[way.to].floor > m.places[way.from].floor ? way.to : way.from; yield [{ do: 'go', way }, set(old, falls(r, m, s, old, low), rest, way.to, made)]; } else yield [{ do: 'go', way }, { ...s, him: way.to, made, at: way.sweeps !== undefined && !s.at.includes(IN + way.sweeps) ? s.at.map((q) => (q === way.from ? way.to : q)) : s.at }];
   }
   for (let i = 0; i < r.things.length; i++) {
     if (s.at[i] === s.him && s.held.length < 2) yield [{ do: 'take', thing: i }, set(i, HAND, [...s.held, i])];
     // (a tap puts down what he took last, never the other)
-    if (s.held.at(-1) === i) yield [{ do: 'put', thing: i }, set(i, m.places[s.him].sheds ?? s.him, s.held.filter((q) => q !== i))];
+    if (s.held.at(-1) === i) yield [{ do: 'put', thing: i }, set(i, m.places[s.him].sheds === undefined ? s.him : falls(r, m, s, i, m.places[s.him].sheds!), s.held.filter((q) => q !== i))];
     for (let k = 0; k < r.shapes.length; k++) {
       if (placeOf(m, r.shapes[k].x, r.shapes[k].floor) !== s.him) continue;
       if (s.at[i] === HAND && r.shapes[k].kind === r.things[i].kind && !s.at.includes(IN + k)) yield [{ do: 'fit', thing: i, shape: k }, set(i, IN + k, s.held.filter((q) => q !== i))];

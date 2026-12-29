@@ -1,9 +1,11 @@
 /**
- * 9-9, THE HOARD (World 9; w9-picks.md; ENG-W5D): "I've only got two hands!" Five rooms of somebody who keeps everything, one after the other; at the end of each a board with two hooks, and he hangs up what
+ * 9-9, THE HOARD (World 9; w9-picks.md; ENG-W5D, ENG-W6MUD): "I've only got two hands!" Seven rooms of somebody who keeps everything, one after the other; at the end of each a board with two hooks, and he hangs up what
  * he still carries: it is somebody's house.
  *   one    each thing by itself: a sock before a hot floor, a stick before a high ledge; and at the third, a lid before a passage a coal rolls through, both his hands are full
  *   two    WHICH TWO? Three things up in a loft; the vine lets him keep one hand's; the hot floor's door wants the sock, and he needs the sock to come back for what he left
+ *   pipe   it works without him: the stick lies in a pipe he is too big for. He takes the lid OFF the hole, and the coals that took everything from him roll it out to him
  *   shaft  all three are wanted below, and he has two hands: what he drops down the shaft is there before him
+ *   boards two shafts, and below each somebody's place for one thing, seen from up here: what he lets go falls where he stands, and into its place if it is the right one. The wrong one costs him a climb
  *   three  a door that wants all three, up a ledge and over a hot floor a coal rolls along: two hands, so what goes first? In the sock, with the lid before him
  *   door   a table for two, a page under a door, and a door with no lock: with empty hands he knocks (visit.ts)
  * Nobody can be locked out and nothing here takes a heart (twoHands.ts, hoardWays.ts plays every order of each room before a thumb does).
@@ -13,7 +15,7 @@ import type { HoardRow } from '../twoHands.ts';
 import type { VisitRow } from '../visit.ts';
 import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 
-export type Way99 = 'whole' | 'one' | 'two' | 'shaft' | 'three' | 'door';
+export type Way99 = 'whole' | 'one' | 'two' | 'pipe' | 'shaft' | 'boards' | 'three' | 'door';
 const style = 'moss_stone' as const, F = 1000, LOFT = F - 280, TOP = LOFT - 200, LEDGE = F - 230, LOW = LEDGE - 108, SKY = TOP - 40, /* (the ground goes on down out of the picture) */ DEEP = F + 220;
 /** the second room's own numbers (world x with the room at 0): it is also a toy by itself */
 export const H99 = { floor: F, loft: LOFT, ledge: LEDGE, vine: 810, start: 640, hot: 1010, cool: 1800, shape: 1988, door: 2080, step: 2420, low: 2580, hole: 2990, last: 3080 } as const;
@@ -86,6 +88,33 @@ export function two(/** a room of the whole level: he comes in from the left */ 
     },
   };
 }
+/** IT WORKS WITHOUT HIM: a stick in a pipe he is too big for, and at the pipe's other end a hole with its lid on */
+const P2 = { shelf: 160, pipe: 560, stick: 860, end: 1040, hole: 1120, step: 1400, shape: 1560, door: 1656, hooks: 1800, back: 1900, long: 2000, /** its top, and the slit under it: a coal and a stick get through, not he */ top: F - 88, slit: 36, /** they go out just before its mouth: further, and they threw him back from it for ever, his lid up on the pipe */ coals: 496 } as const;
+function pipe(): Room {
+  const I = 0, M = 1, R = 2, /* 3: in the pipe */ N = 4, T = 5, U = 6, O = 7, G = P2;
+  const places: Place[] = [
+    { name: 'the shelf', x0: 0, x1: G.shelf, top: SKY, floor: LEDGE }, { name: 'before the pipe', x0: G.shelf, x1: G.pipe, top: SKY, floor: F }, { name: 'on the pipe', x0: G.pipe - 12, x1: G.end + 12, top: SKY, floor: G.top },
+    { name: 'in the pipe', x0: G.pipe, x1: G.end, top: F - 60, floor: F, rolls: { shape: 0, to: M } }, /* (what lies between hole and pipe goes along; what lies beyond the hole stays) */ { name: 'by the pipe', x0: G.end, x1: G.hole - 10, top: SKY, floor: F, rolls: { shape: 0, to: M } }, { name: 'at the hole', x0: G.hole - 10, x1: G.step, top: SKY, floor: F },
+    { name: 'the ledge', x0: G.step, x1: G.door, top: SKY, floor: LEDGE }, { name: 'out', x0: G.door, x1: G.long, top: SKY, floor: LEDGE },
+  ];
+  const ways: Way[] = [
+    { from: I, to: M, off: true, at: G.shelf - 20 }, { from: M, to: R, at: G.pipe - 30 }, { from: R, to: M, off: true, at: G.pipe + 20 }, { from: R, to: N, off: true, at: G.end - 20 }, { from: N, to: R, at: G.end + 30 }, { from: N, to: T, at: G.hole - 30 }, { from: T, to: N, at: G.hole + 10 },
+    { from: T, to: U, needs: 'stick', makes: 0, at: G.step - 100 }, { from: T, to: U, rope: 0, vine: true, at: G.step - 16 }, { from: U, to: T, off: true, at: G.step + 20 }, { from: U, to: O, open: 0, at: G.door - 40 },
+  ];
+  return {
+    long: G.long, petals: [[230, F], [440, F], [660, G.top], [940, G.top], [1230, F], [1320, F - 170], [1470, LEDGE], [1740, LEDGE]],
+    floors: [
+      solid(0, G.shelf, LEDGE, DEEP - LEDGE), { x0: G.shelf, x1: G.step, y: F, style }, solid(G.pipe, G.end, G.top, F - G.slit - G.top), solid(G.step - 34, G.step, LEDGE, 14), solid(G.step, G.long, LEDGE, DEEP - LEDGE),
+      solid(G.door - 10, G.door + 10, SKY, LEDGE - 150 - SKY),
+    ],
+    hoard: {
+      things: [{ kind: 'stick', x: G.stick, floor: F }, { kind: 'lid', x: G.hole, floor: F, in: 0 }],
+      shapes: [{ kind: 'lid', x: G.hole, floor: F }, { kind: 'lid', x: G.shape, floor: LEDGE }],
+      doors: [{ x: G.door, top: LEDGE - 150, floor: LEDGE, by: [1] }, { x: G.back, top: LEDGE - 150, floor: LEDGE, by: [], behind: true }],
+      ropes: [{ x: G.step - 16, top: LEDGE, bottom: F }], coals: [{ from: 0, to: G.coals, every: 2, v: 260 }], hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
+    },
+  };
+}
 /** THE SHAFT CARRIES FOR HIM: all three are wanted below; what he puts down on the loose boards is there before him */
 const B4 = { sock: 210, stick: 330, lid: 450, boards: 700, vine: 780, wall: 860, stickIn: 1010, lidIn: 1100, door: 1200, hot: 1300, cool: 1760, up: 1900, top: 1960, hooks: 2110, back: 2200, long: 2300 } as const;
 function shaft(): Room {
@@ -111,6 +140,34 @@ function shaft(): Room {
       shapes: [{ kind: 'stick', x: G.stickIn, floor: F }, { kind: 'lid', x: G.lidIn, floor: F }],
       doors: [{ x: G.door, top: F - 150, floor: F, by: [0, 1] }, { x: G.back, top: LEDGE - 150, floor: LEDGE, by: [], behind: true }],
       hot: { x0: G.hot, x1: G.cool, floor: F }, hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
+    },
+  };
+}
+/** TWO SHAFTS, one thing for each */
+const E5 = { stick: 190, lid: 300, a0: 420, a1: 660, hole: 540, vineA: 620, b0: 820, b1: 1080, stickIn: 940, vineB: 1040, door: 1170, s1: 1330, s2: 1410, s3: 1490, hooks: 1620, back: 1720, long: 1820, coals: 880 } as const;
+function boards(): Room {
+  const U = 0, A = 1, M = 2, B = 3, CA = 4, CB = 5, S = 6, O = 7, G = E5, low = LEDGE + 14;
+  const places: Place[] = [
+    { name: 'up here', x0: 0, x1: G.a0, top: SKY, floor: LEDGE }, { name: 'the first boards', x0: G.a0, x1: G.a1, top: SKY, floor: LEDGE, sheds: CA }, { name: 'between them', x0: G.a1, x1: G.b0, top: SKY, floor: LEDGE }, { name: 'the other boards', x0: G.b0, x1: G.b1, top: SKY, floor: LEDGE, sheds: CB },
+    { name: 'the first cellar', x0: G.a0, x1: G.a1, top: low, floor: F, rolls: { shape: 0, to: CB } }, { name: 'the other cellar', x0: G.a1, x1: G.door, top: low, floor: F }, { name: 'the stairs', x0: G.door, x1: G.s3, top: low, floor: F }, { name: 'out', x0: G.b1, x1: G.long, top: SKY, floor: LEDGE },
+  ];
+  const ways: Way[] = [
+    { from: U, to: A, at: G.a0 - 20 }, { from: A, to: U, at: G.a0 + 20 }, { from: A, to: M, at: G.a1 - 20 }, { from: M, to: A, at: G.a1 + 20 }, { from: M, to: B, at: G.b0 - 20 }, { from: B, to: M, at: G.b0 + 20 },
+    { from: A, to: CA, vine: true, at: G.vineA }, { from: CA, to: A, vine: true, at: G.vineA }, { from: B, to: CB, vine: true, at: G.vineB }, { from: CB, to: B, vine: true, at: G.vineB }, { from: CB, to: S, open: 0, at: G.door - 40 }, { from: S, to: CB, open: 0, at: G.door + 40 }, { from: S, to: O, at: G.s1 - 30 },
+  ];
+  return {
+    long: G.long, climbs: [{ x: G.vineA, top: LEDGE, bottom: F }, { x: G.vineB, top: LEDGE, bottom: F }], petals: [[110, LEDGE], [370, LEDGE], [740, LEDGE], [G.vineB, F - 110], [1240, F], [G.s1 + 40, F - 77], [G.s2 + 40, F - 154], [1560, LEDGE]],
+    floors: [
+      solid(0, G.a0, LEDGE, DEEP - LEDGE), { x0: G.a0, x1: G.s3, y: F, style }, solid(G.a0, G.a1, LEDGE, 14), /* (a slit under it: a coal gets through, not he) */ solid(G.a1, G.b0, LEDGE, F - 36 - LEDGE), solid(G.b0, G.b1, LEDGE, 14),
+      // (a wall over the way on: down is the way)
+      solid(G.b1, G.b1 + 22, SKY, LEDGE + 14 - SKY), { x0: G.b1, x1: G.s1 - 60, y: LEDGE, style, thin: 24, roof: true }, solid(G.door - 10, G.door + 10, LEDGE + 24, F - 150 - LEDGE - 24),
+      solid(G.s1, G.s2, F - 77, DEEP - F + 77), solid(G.s2, G.s3, F - 154, DEEP - F + 154), solid(G.s3, G.long, LEDGE, DEEP - LEDGE),
+    ],
+    hoard: {
+      things: [{ kind: 'stick', x: G.stick, floor: LEDGE }, { kind: 'lid', x: G.lid, floor: LEDGE }],
+      shapes: [{ kind: 'lid', x: G.hole, floor: F, catches: 130 }, { kind: 'stick', x: G.stickIn, floor: F, catches: 140 }],
+      doors: [{ x: G.door, top: F - 150, floor: F, by: [0, 1] }, { x: G.back, top: LEDGE - 150, floor: LEDGE, by: [], behind: true }],
+      coals: [{ from: 0, to: G.coals, every: 1.5, v: 230 }], hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
     },
   };
 }
@@ -155,11 +212,11 @@ const moved = (r: Room, dx: number, first: boolean): Room => {
   };
 };
 /** where each room of the whole level begins */
-const AT = { one: 0, two: A.long, shaft: A.long + 3420, three: A.long + 3420 + B4.long, door: A.long + 3420 + B4.long + C3.long } as const;
-export const S99 = { at: AT, floor: F, ledge: LEDGE, loft: LOFT, one: A, two: H99, shaft: B4, three: C3, door: D4, long: AT.door + D4.long } as const;
-const START: Record<Way99, { x: number; floor: number }> = { whole: { x: 110, floor: F }, one: { x: 110, floor: F }, two: { x: AT.two + 60, floor: LOFT }, shaft: { x: AT.shaft + 60, floor: LEDGE }, three: { x: AT.three + 60, floor: LEDGE }, door: { x: AT.door + 60, floor: LEDGE } };
+const AT = ((n) => { let x = 0; return Object.fromEntries(n.map(([k, long]) => { const at = x; x += long; return [k, at]; })) as Record<Exclude<Way99, 'whole'>, number>; })([['one', A.long], ['two', 3420], ['pipe', P2.long], ['shaft', B4.long], ['boards', E5.long], ['three', C3.long], ['door', D4.long]] as const);
+export const S99 = { at: AT, floor: F, ledge: LEDGE, loft: LOFT, one: A, two: H99, pipe: P2, shaft: B4, boards: E5, three: C3, door: D4, long: AT.door + D4.long } as const;
+const START: Record<Way99, { x: number; floor: number }> = { whole: { x: 110, floor: F }, one: { x: 110, floor: F }, two: { x: AT.two + 60, floor: LOFT }, pipe: { x: AT.pipe + 60, floor: LEDGE }, shaft: { x: AT.shaft + 60, floor: LEDGE }, boards: { x: AT.boards + 60, floor: LEDGE }, three: { x: AT.three + 60, floor: LEDGE }, door: { x: AT.door + 60, floor: LEDGE } };
 export function level99(_s: Setting, way: Way99 = 'whole'): DirectLayout {
-  const rooms = ([['one thing at a time', one(), AT.one], ['which two', two(true), AT.two], ['the shaft', shaft(), AT.shaft], ['all three', three(), AT.three], ['the door', door(C3.sockIn - C3.long, C3.door + 150 - C3.long), AT.door]] as const).map(([name, r, x]) => ({ name, x, r: moved(r, x, !x) }));
+  const rooms = ([['one thing at a time', one(), AT.one], ['which two', two(true), AT.two], ['it works without him', pipe(), AT.pipe], ['the shaft', shaft(), AT.shaft], ['two shafts', boards(), AT.boards], ['all three', three(), AT.three], ['the door', door(C3.sockIn - C3.long, C3.door + 150 - C3.long), AT.door]] as const).map(([name, r, x]) => ({ name, x, r: moved(r, x, !x) }));
   return {
     width: S99.long, height: F + 220, spawn: START[way], exit: { x: AT.door + D4.exit, floor: LEDGE }, gray: true,
     beats: rooms.map(({ name, x, r }) => ({
