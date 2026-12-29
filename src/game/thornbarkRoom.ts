@@ -44,7 +44,7 @@ export class ThornbarkRoom {
   /** the end scene, s in it, or -1 */
   end = -1; /** notes hummed: since each (s) */ readonly notes: Array<{ t: number; i: number }> = [];
   private quiet = 0;
-  private asked = 0; private early = false; private tops: Array<readonly [Platform, number, number]> | null = null; private grown = false;
+  private asked = 0; private early = false; /** the finger slid as it landed: if he jumps now it was a flick, and the bite never was; else it was a tap that slipped (s left to know) */ private slid = 0; private tops: Array<readonly [Platform, number, number]> | null = null; private grown = false;
   constructor(readonly row: ThornbarkRow, readonly easy: boolean) { this.it = new ThornHedge(row.hedge, easy); this.lash = new ThornLash(row.lash, easy); this.shown = this.it.depth.map(() => 0); }
   note(what: string, cue?: Cue) { this.log.push({ t: +this.t.toFixed(2), what }); if (cue) this.cues.push(cue); }
 
@@ -63,7 +63,10 @@ export class ThornbarkRoom {
   begins() { this.asked = HEDGE.chews + 0.1; this.early = true; }
   taps() { if (!this.early) this.asked = HEDGE.chews + 0.1; this.early = false; }
   undone() {
-    if (!this.early) return; this.early = false; this.asked = 0;
+    if (!this.early) return; this.early = false; this.slid = 0.14;
+  }
+  private flicked() {
+    this.slid = 0; this.asked = 0;
     if (this.round < 2 ? this.it.unbite() : this.lash.unbite()) { this.bits = []; this.bit = 9; this.log.pop(); }
   }
   private crumbs(x: number, y: number, n: number, back = -1) { for (let i = 0; i < n; i++) { const k = this.log.length * 11 + i; this.bits.push({ x, y: y + (some(k) - 0.5) * 34, vx: back * (60 + 190 * some(k + 0.3)), vy: -190 * some(k + 0.6) - 30, t: 0, r: 4 + 5 * some(k + 0.8), w: some(k) * 6 }); } }
@@ -71,7 +74,7 @@ export class ThornbarkRoom {
     const it = this.it;
     if (this.round === 2) {
       const b = this.lash.bite(h.x, h.y, h.facing); if (!b) return;
-      this.asked = 0; this.bit = 0; this.at = b; this.crumbs(b.x, b.y, 9, -h.facing); this.note(`bite ${this.lash.bites} of the thorn`, 'bite'); return;
+      this.asked = 0; this.bit = 0; this.at = b; this.crumbs(b.x, b.y, 9, -h.facing); this.note(`bite ${this.lash.bites} of ${this.lash.needs}`, 'bite'); return;
     }
     if (it.near(h.x, h.y, h.facing, HEDGE.steps) && it.rowsAt(h.y).every((r) => it.barred(r) || it.depth[r] >= this.row.hedge.deep)) { this.asked = 0; if (this.no > 0.2) { this.no = 0; this.shook = 0.5; this.at = { x: h.x + 40, y: h.y - 40 }; this.note('thorns: no bite', 'no'); } return; }
     const b = it.bite(h.x, h.y, h.facing); if (!b) return;
@@ -87,6 +90,7 @@ export class ThornbarkRoom {
     if (this.fallen > 0) { this.fallen = Math.min(1, this.fallen + dt / ROOM.falls); this.risen = Math.min(1, this.risen + dt / ROOM.falls); }
     if (this.carry && (this.carry.t += dt) > ROOM.carries) { this.carry = null; this.cues.push('lands'); }
     if (this.end >= 0) { this.ends(dt); return; }
+    if (this.slid > 0) { this.slid -= dt; if (!h.grounded && h.vy < 0) this.flicked(); }
     if (tell && this.asked > 0 && !this.carry) this.bites(h);
     if (this.round < 2) this.hedge(dt, h, tell); else if (tell) this.thorns(dt, h, tell);
     // (he stands quite still by the old roots, and nothing is red: Thornbark hums two notes of her song and breaks off; the third time it is three)
@@ -120,7 +124,7 @@ export class ThornbarkRoom {
   private thorns(dt: number, h: GuardHim, tell: GuardTell) {
     const L = this.lash, now = L.step(dt);
     if (now === 'red') this.note('the thorns: red', 'red'); if (now === 'arm') { this.note(`his arm at ${L.at}`, 'arm'); tell.cue('arm'); } if (now === 'out') this.note('the thorn', 'out');
-    if (now === 'stuck') { this.note('it hangs in his arm', 'stuck'); tell.cue('stuck'); } if (now === 'loose') this.note(L.struck ? 'back with it' : 'it tears loose', 'loose');
+    if (now === 'stuck') { this.note('it hangs in his arm', 'stuck'); if (L.two !== 'there') tell.cue('stuck'); } if (now === 'loose') this.note(L.struck ? 'back with it' : 'it tears loose', 'loose');
     if (now === 'withers') { this.crumbs(L.row.hands[L.n - 1] - 40, L.row.floor - LASH.high, 12); this.note(`withers: ${L.n}`, 'withers'); tell.got(); }
     if (!this.carry && L.strikes(h.x, h.y, ROOM.half)) { L.hit(); this.takes(h, Math.min(this.row.lash.to - 30, L.at + 74), tell, L.row.from); }
   }

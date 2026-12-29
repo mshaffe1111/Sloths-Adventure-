@@ -4,6 +4,8 @@
  *   RED    the light runs along the whole floor; so long in, his arm comes down at `at`, and from then on it stops there. Behind the arm (on his side) nothing comes.
  *   OUT    the thorn. Who is before the arm is struck, and thrown behind it, and then the thorn has what it came for: it goes back.
  *   STUCK  it found only the arm, and hangs in it: two bites and it withers. That is one. Nobody bites: it tears loose, and it begins again.
+
+ *   A PAIR (`pairs`): while the first still hangs, the light runs again, and a second comes. One more bite, or back behind the arm? Then both hang there, and it is two bites more.
  * So who only holds a thumb to one side gets nowhere: to his side there is nothing to bite, to theirs he is struck every time.
  */
 export interface LashRow {
@@ -11,28 +13,36 @@ export interface LashRow {
   from: number; to: number; floor: number;
   /** his hand comes down here, one after the other: he reaches out further each time */
   hands: readonly number[];
+  /** from this one on they come in pairs (0 first) */
+  pairs: number;
 }
 export const LASH = {
   /** between two; the light, and of that so long till the arm is down; out, back (s) */
   calm: 1.1, red: 1.9, redEasy: 2.7, lands: 0.45, out: 0.13, back: 0.45,
   /** it hangs in the arm so long (s); so many bites and it is done; no two closer together (s) */
   stuck: 3.2, stuckEasy: 5, bites: 2, chews: 0.15,
+  /** a pair: so long after the first is stuck the light runs again, and so long till the second is there (s) */
+  again: 0.9, second: 1.6, secondEasy: 2.3,
   /** how high the light and the thorn are (px over the floor), and how thick */
   high: 40, thick: 34,
   /** he bites it from so far beyond the hand, over the arm (px) */
-  past: 46, /** a finger that has just come down may still turn into a flick (s) */ sure: 0.14,
+  past: 46, /** a finger that has just come down may still turn into a flick (s) */ sure: 0.26,
 } as const;
 export type LashMood = 'calm' | 'red' | 'out' | 'stuck' | 'back' | 'done';
 export type LashEvent = 'red' | 'arm' | 'out' | 'stuck' | 'loose' | 'withers' | 'calm';
 
 export class ThornLash {
-  mood: LashMood = 'calm'; t = 0; /** withered */ n = 0; bites = 0; rest = Infinity; struck = false;
+  mood: LashMood = 'calm'; t = 0; /** withered */ n = 0; bites = 0; rest = Infinity; struck = false; /** the second of a pair: not due, on its way (the light), there */ two: 'no' | 'light' | 'there' = 'no'; /** s since the light ran again */ t2 = 0;
   constructor(readonly row: LashRow, readonly easy = false) {}
   /** where his hand comes down this time */
   get at(): number { return this.row.hands[Math.min(this.n, this.row.hands.length - 1)]; }
   /** his arm: 0 up, 1 down */
   get arm(): number { return this.mood === 'red' ? Math.max(0, Math.min(1, (this.t - LASH.lands + 0.16) / 0.16)) : this.mood === 'out' || this.mood === 'stuck' ? 1 : this.mood === 'back' ? Math.max(0, 1 - this.t / LASH.back) : 0; }
   get redFor(): number { return this.easy ? LASH.redEasy : LASH.red; }
+  get pair(): boolean { return this.n >= this.row.pairs; }
+  /** bites that this one needs */
+  get needs(): number { return LASH.bites * (this.pair ? 2 : 1); }
+  get secondFor(): number { return this.easy ? LASH.secondEasy : LASH.second; }
   /** how far the light, or the thorn, reaches from the thorns (px, world) */
   get tip(): number {
     const { from, to } = this.row;
@@ -41,7 +51,7 @@ export class ThornLash {
     if (this.mood === 'stuck') return this.at; return this.mood === 'back' ? from + (this.at - from) * Math.max(0, 1 - this.t / LASH.back) : from;
   }
   /** it has him: his middle still before the hand, his feet not over it */
-  strikes(x: number, y: number, half: number): boolean { return this.mood === 'out' && !this.struck && x < this.at && x - half < this.tip && y > this.row.floor - LASH.high - 6; }
+  strikes(x: number, y: number, half: number): boolean { const second = this.mood === 'stuck' && this.two === 'light' && this.t2 >= this.secondFor; return (this.mood === 'out' || second) && !this.struck && x < this.at && x - half < this.tip && y > this.row.floor - LASH.high - 6; }
   hit() { this.struck = true; }
   /** could he bite it here, looking that way? */
   near(x: number, y: number, facing: number): boolean { return this.mood === 'stuck' && y > this.row.floor - 60 && x > this.row.from && (x < this.at - 20 || (facing < 0 && x < this.at + LASH.past)); }
@@ -52,14 +62,17 @@ export class ThornLash {
   unbite(): boolean { if (this.rest > LASH.sure || !this.bites || this.mood !== 'stuck') return false; this.bites--; return true; }
   /** a life lost: from its beginning */
   again() { this.n = 0; this.to('calm'); }
-  private to(m: LashMood) { this.mood = m; this.t = 0; this.bites = 0; this.struck = this.struck && m === 'back'; }
+  private to(m: LashMood) { this.mood = m; this.t = 0; this.bites = 0; this.two = 'no'; this.t2 = 0; this.struck = this.struck && m === 'back'; }
   step(dt: number): LashEvent | null {
     const was = this.t; this.t += dt; this.rest += dt; const go = (m: LashMood, e: LashEvent) => { this.to(m); return e; };
     switch (this.mood) {
       case 'calm': return this.t < LASH.calm ? null : go('red', 'red');
       case 'red': if (was < LASH.lands && this.t >= LASH.lands) return 'arm'; return this.t < this.redFor ? null : go('out', 'out');
       case 'out': return this.t < LASH.out + 0.04 ? null : this.struck ? go('back', 'loose') : go('stuck', 'stuck');
-      case 'stuck': if (this.bites >= LASH.bites && this.rest > LASH.sure) { this.n++; return go(this.n >= this.row.hands.length ? 'done' : 'back', 'withers'); } return this.t < (this.easy ? LASH.stuckEasy : LASH.stuck) ? null : go('back', 'loose');
+      case 'stuck':
+        if (this.pair && this.two === 'no' && this.t >= LASH.again) { this.two = 'light'; this.t2 = 0; return 'red'; }
+        if (this.two === 'light') { const w2 = this.t2; this.t2 += dt; if (w2 < this.secondFor && this.t2 >= this.secondFor) return 'out'; if (this.t2 > this.secondFor + LASH.out) { if (this.struck) return go('back', 'loose'); this.two = 'there'; this.t = 0; return 'stuck'; } return null; }
+        if (this.bites >= this.needs && this.rest > LASH.sure) { this.n++; return go(this.n >= this.row.hands.length ? 'done' : 'back', 'withers'); } return this.t < (this.easy ? LASH.stuckEasy : LASH.stuck) ? null : go('back', 'loose');
       case 'back': return this.t < LASH.back ? null : go('calm', 'calm');
       case 'done': return null;
     }

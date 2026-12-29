@@ -40,9 +40,8 @@ test('struck once, one bite is lost; an arm that finds nobody, and it begins aga
   const h = new ThornHedge(R); const four = () => { for (let i = 0; i < 4; i++) { h.bite(at(h), R.floor, 1); h.step(0.2); } while (h.mood !== 'out') h.step(DT); }, sum = () => h.depth.reduce((a, b) => a + b, 0), done = () => { while (h.mood !== 'still') h.step(DT); steps(h, 0.6); };
   four(); h.hit(); done(); assert.equal(sum(), 3); four(); h.hit(); done(); assert.equal(sum(), 5); four(); done(); assert.equal(sum(), 9); four(); h.hit(); done(); assert.equal(sum(), 12);
 });
-test('who hops over the arm as it comes is not struck by it, nor as he comes down on it; who walks into it is', () => {
-  const h = new ThornHedge(R); while (h.mood === 'still') { h.bite(at(h), R.floor, 1); h.step(0.2); } while (h.mood !== 'out') h.step(DT); h.step(0.1); const x = R.x - 30;
-  assert.ok(!h.strikes(x, R.floor - 90, HALF, HIGH)); assert.ok(!h.strikes(x, R.floor, HALF, HIGH), 'coming down on it'); h.over = false; assert.ok(h.strikes(x, R.floor, HALF, HIGH));
+test('a hop does not save him: the arm is as high as his hole', () => {
+  const h = new ThornHedge(R); while (h.mood === 'still') { h.bite(at(h), R.floor, 1); h.step(0.2); } while (h.mood !== 'out') h.step(DT); h.step(0.1); const s = h.sweep(); assert.ok(s.y1 - s.y0 >= 2 * R.bite[1] - 8); assert.ok(h.strikes(R.x - 30, R.floor - 70, HALF, HIGH)); assert.ok(h.strikes(R.x - 30, R.floor, HALF, HIGH));
 });
 test('the arm comes out where he has bitten: high through a high hole, and he may stand and eat under it', () => {
   const h = new ThornHedge(R, false, 2), high = R.floor - 3 * R.bite[1]; while (h.mood === 'still') { h.bite(at(h, high), high, 1); h.step(0.2); }

@@ -124,14 +124,16 @@ function thicket(c: Ctx, H: ThornbarkRoom, t: number) {
   for (let i = 0; i < 6; i++) { const h = (90 + 150 * some(i + 50)) * k * (1 - 0.13 * L.n), b = x0 - 20 + i * 22, pts: Array<[number, number]> = []; for (let j = 0; j <= 9; j++) { const u = j / 9; pts.push([b + Math.sin(u * 3 + i) * 16 + Math.sin(t * (angry ? 9 : 1.6) + i + u * 3) * (angry ? 7 : 4) * u + u * u * 26, y - h * Math.sin(u * 2.2)]); } vine(c, pts, 15, col); }
 }
 function lashLight(c: Ctx, H: ThornbarkRoom) {
-  const L = H.lash; if (L.mood !== 'red' && L.mood !== 'out') return; const y = L.row.floor - LASH.high, h = LASH.thick, k = L.t / L.redFor;
-  c.save(); c.globalAlpha = L.mood === 'red' ? Math.min(1, L.t / 0.2) * (0.72 + 0.28 * Math.sin(k * k * 44)) : 0.5; const g = c.createLinearGradient(L.row.from, 0, L.row.to, 0); g.addColorStop(0, 'rgba(255, 74, 50, 0.85)'); g.addColorStop(1, 'rgba(255, 74, 50, 0.45)'); c.fillStyle = g; c.beginPath(); c.roundRect(L.row.from - 20, y - h / 2, (L.mood === 'red' ? L.tip : L.at) - L.row.from + 20, h, 12); c.fill(); c.restore();
+  const L = H.lash, second = L.two === 'light'; if (L.mood !== 'red' && L.mood !== 'out' && !second) return; const y = L.row.floor - LASH.high - (second ? 16 : 0), h = LASH.thick + (second ? 24 : 0), k = second ? L.t2 / L.secondFor : L.t / L.redFor;
+  c.save(); c.globalAlpha = L.mood === 'red' || second ? Math.min(1, (second ? L.t2 : L.t) / 0.2) * (0.72 + 0.28 * Math.sin(k * k * 44)) : 0.5; const g = c.createLinearGradient(L.row.from, 0, L.row.to, 0); g.addColorStop(0, 'rgba(255, 74, 50, 0.85)'); g.addColorStop(1, 'rgba(255, 74, 50, 0.45)'); c.fillStyle = g; c.beginPath(); c.roundRect(L.row.from - 20, y - h / 2, (L.mood === 'red' ? L.tip : L.at) - L.row.from + 20, h, 12); c.fill(); c.restore();
   // (behind his arm it is warm: here)
   if (L.arm > 0.9) { const x = L.at + 62, g2 = c.createRadialGradient(x, y - 14, 6, x, y - 14, 96); g2.addColorStop(0, `rgba(${C.warm}, 0.9)`); g2.addColorStop(1, `rgba(${C.warm}, 0)`); c.fillStyle = g2; c.fillRect(L.at + 6, y - 110, 160, 110 + LASH.high); }
 }
 function lash(c: Ctx, H: ThornbarkRoom, t: number) {
   const L = H.lash, from = L.row.from - 24, y = L.row.floor - LASH.high, tip = L.tip; if (L.mood === 'calm' || L.mood === 'red' || L.mood === 'done' || tip < from + 12) return;
-  const pull = L.mood === 'stuck', n = Math.max(3, Math.round((tip - from) / 16)), pts: Array<[number, number]> = [], bitten = L.mood === 'stuck' ? L.bites : 0;
+  const pull = L.mood === 'stuck', n = Math.max(3, Math.round((tip - from) / 16)), pts: Array<[number, number]> = [], bitten = L.mood === 'stuck' ? Math.min(2, L.bites) : 0, k2 = L.two === 'there' ? 1 : L.two === 'light' ? Math.max(0, Math.min(1, (L.t2 - L.secondFor) / LASH.out)) : 0;
+  // (the second of a pair, over the first)
+  if (k2 > 0) { const q: Array<[number, number]> = [], m = Math.max(2, Math.round(((tip - from) * k2) / 16)), b = Math.max(0, L.bites - 2); for (let i = 0; i <= m; i++) { const u = i / m; q.push([from + (tip - from) * k2 * u, y - 30 + Math.sin(u * 6 + 2 + t * 24) * 6 * Math.sin(u * Math.PI)]); } vine(c, q, 28 * (1 - 0.22 * b), '#4f6d49'); }
   for (let i = 0; i <= n; i++) { const u = i / n; pts.push([from + (tip - from) * u, y + Math.sin(u * 7 + t * (pull ? 26 : 8)) * (pull ? 7 : 4) * Math.sin(u * Math.PI)]); } vine(c, pts, LASH.thick * (1 - 0.22 * bitten), pull ? '#5b7a52' : C.dark);
   if (pull) { c.fillStyle = C.wound; for (let i = 0; i < bitten; i++) { oval(c, H.at.x + i * 18, y - 10, 11, 9); c.fill(); } }
 }

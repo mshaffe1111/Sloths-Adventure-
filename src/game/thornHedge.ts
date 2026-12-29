@@ -30,15 +30,15 @@ export const HEDGE = {
   red: 1.5, redEasy: 2.2, /** and longer by this for each bite the hole is deep: the way home is longer */ way: 0.075, out: 0.14, stays: 0.38, back: 0.5,
   /** how far the arm comes out of a hole so many bites deep (px): through a small one only a finger; from this many on, as far as the roots */
   finger: 56, each: 22, all: 4,
-  /** how thick a finger, how thick the arm (px) */
-  thin: 22, thick: 62,
+  /** it fills his hole, but for so much over and under it (px): plainly too high to hop */
+  spare: 3,
   /** ROUND TWO: the arm pulls its hole shut by so many bites, the first time, the second, ... and after these by none; one bite every so long (s) */
-  shuts: [2, 2, 1, 1, 1], shutsEasy: [2, 1, 1], pull: 0.17,
+  shuts: [2, 2, 2, 1, 1, 1], shutsEasy: [2, 1, 1, 1], pull: 0.17,
   /** struck once, twice, ... one after the other: the hole closes by so many bites */
   loses: [1, 2, 4],
   /** it all closes: a layer every so long, and puts him out (s) */
   layer: 0.13,
-  /** a finger that has just come down may still turn into a flick: no red eyes before that is known (s) */ sure: 0.14,
+  /** a finger that has just come down may still turn into a flick: no red eyes before that is known (s) */ sure: 0.26,
 } as const;
 export type Mood = 'still' | 'red' | 'out' | 'back' | 'grows';
 export interface Bite { r: number; d: number; x: number; y: number }
@@ -63,8 +63,8 @@ export class ThornHedge {
   private pulls = 0; private pull = 0; /** and single bites, because he was struck */ private loses = 0;
   /** arms that struck him, one after the other */
   inARow = 0;
-  /** this arm has struck him; it went by under him */
-  struck = false; over = false;
+  /** this arm has struck him */
+  struck = false;
   private last: { r: number; since: number; rest: number } | null = null;
   constructor(readonly row: HedgeRow, readonly easy = false, public round: 1 | 2 = 1) {
     this.depth = Array.from({ length: row.high }, () => 0);
@@ -132,7 +132,7 @@ export class ThornHedge {
   /** what the arm will sweep, whole: from the hedge out. It is what the red light shows, to the px */
   sweep(): Arm {
     const [a, b] = this.hole, d = Math.max(...this.depth.slice(a, b + 1)), h = this.row.bite[1], y = this.row.floor - ((a + b + 1) / 2) * h, small = d < HEDGE.all;
-    const far = small ? this.row.x - HEDGE.finger - (d - 1) * HEDGE.each : this.row.roots[1] + 4, half = (small ? HEDGE.thin + 8 * (d - 1) : HEDGE.thick) / 2;
+    const far = small ? this.row.x - HEDGE.finger - (d - 1) * HEDGE.each : this.row.roots[1] + 4, half = ((b - a + 1) * h) / 2 - HEDGE.spare;
     return { x0: Math.max(this.row.roots[1] + 4, far), x1: this.row.x + d * this.row.bite[0], y0: y - half, y1: y + half };
   }
   /** where the arm is now, or nothing */
@@ -144,10 +144,7 @@ export class ThornHedge {
   /** the arm that comes for a body: only on its way out and while it is out */
   strikes(x: number, y: number, half: number, high: number): boolean {
     const a = this.mood === 'out' ? this.arm() : null;
-    if (!a || this.struck || this.over || x + half <= a.x0 || x - half >= a.x1) return false;
-    // (it is settled as it reaches him: whose feet are over the middle of it then, him it goes by under)
-    if (y < (a.y0 + a.y1) / 2) { if (y < this.row.floor - 20) this.over = true; return false; }
-    return y - high < a.y1 - 4;
+    return !!a && !this.struck && x + half > a.x0 && x - half < a.x1 && y > a.y0 + 4 && y - high < a.y1 - 4;
   }
   /** one step: what has just begun, if anything */
   step(dt: number): Mood | null {
@@ -160,7 +157,7 @@ export class ThornHedge {
         if (any) return null; this.toTwo(); return 'still';
       }
       case 'still': if (!this.bites || this.through || this.rest < HEDGE.sure || (this.since < HEDGE.wakes && !(this.since > 0 && this.rest > HEDGE.sulks))) return null; this.hole = this.deepest(); return go('red');
-      case 'red': if (this.t < this.redFor) return null; this.arms++; this.since = 0; this.struck = this.over = false; return go('out');
+      case 'red': if (this.t < this.redFor) return null; this.arms++; this.since = 0; this.struck = false; return go('out');
       case 'out': if (this.t < HEDGE.out + HEDGE.stays) return null; if (!this.struck) this.inARow = 0; if (this.round === 2 && !this.through) { this.pulls = this.shuts[this.tired] ?? 0; this.pull = HEDGE.pull; if (this.pulls) this.tired++; } return go('back');
       case 'back': return this.t < HEDGE.back ? null : go('still');
     }
