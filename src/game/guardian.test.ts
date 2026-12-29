@@ -2,6 +2,7 @@
 import './headlessDom.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
 import { test } from 'node:test';
 import { GUARDIAN_TOY, GUARDIAN_WAY, guardianLayout, guardianWayLayout, WATCHMAN_ROW, WAY_ROW } from './direct/guardianHarness.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
@@ -118,4 +119,17 @@ test('the hand flicks a second time where a small child does', () => {
 });
 test('the base knows nobody\'s name', () => {
   for (const f of ['guardian.ts', 'pieces/guardianPiece.ts', 'guardianPlay.ts']) { const s = readFileSync(new URL(f, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ''); assert.ok(!/watchman|monarch|golem|'\d-\d/i.test(s), f); }
+});
+test('a sloppy thumb: a short touch that came to nothing is a tap; one that rests, or walks him, is none; and a clean tap counts once', () => {
+  const T = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'); let taps = 0; T.q.g.round.tap = () => { taps++; }; for (let i = 0; i < 60; i++) T.sim.frame({});
+  const touch = (frames: number, pad = {}) => { const was = taps; for (let i = 0; i < frames; i++) { T.glass(true); T.sim.frame(pad); } for (let i = 0; i < 12; i++) { T.glass(false); T.sim.frame({}); } return taps - was; };
+  assert.equal(touch(6), 1); assert.equal(touch(11), 1); assert.equal(touch(30), 0, 'a thumb at rest'); assert.equal(touch(9, { right: true }), 0, 'he walked'); T.glass(true); T.sim.frame({ punch: true }); T.sim.frame({}); T.sim.frame({}); T.glass(false); for (let i = 0; i < 15; i++) T.sim.frame({}); assert.equal(taps, 3, 'a clean one, once');
+});
+test('MY HOOKS IN SHARED FILES, each alive: the level carries the row, the piece is started, the toys have their addresses, the plain windows are drawn', async () => {
+  const T = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'); assert.equal((T.sim.stage as { guardian?: GuardianRow }).guardian?.cast, 'watchman'); assert.ok(T.q);
+  const { toyNumbers } = await import('./threadFixtureStage.ts'); for (const k of [GUARDIAN_TOY, GUARDIAN_WAY, '8-76']) assert.ok(toyNumbers().includes(k), k);
+  registerHooks({ load: (url, ctx, next) => (url.endsWith('.css') ? { format: 'module', source: '', shortCircuit: true } : next(url, ctx)) });
+  const { PageWindows } = await import('../components/PageWindows.tsx'), { renderToStaticMarkup } = await import('react-dom/server'), { createElement } = await import('react'), count = { rounds: 3, round: 1, need: 3, read: 1, glows: 1 };
+  const plain = renderToStaticMarkup(createElement(PageWindows, { count: { ...count, plain: true, needs: [5, 4, 3] } })), hers = renderToStaticMarkup(createElement(PageWindows, { count })), n = (h: string, w: RegExp) => (h.match(w) ?? []).length;
+  assert.equal(n(plain, /<i /g), 12); assert.equal(n(plain, /class="read"/g), 6); assert.equal(n(plain, /class="glow"/g), 1); assert.ok(!/background-image/.test(plain)); assert.equal(n(hers, /background-image/g), 9, 'and her pages as ever');
 });
