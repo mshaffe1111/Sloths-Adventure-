@@ -67,3 +67,39 @@ Round one: five hits, and he talks at nearly every one. Good now. **Round two: 1
 You wrote it isn't there yet. What I'd wish for, from having been fond of him: he asked me for something and I said no. Something should be for him after all.
 
 Fixed since the first play, checked: round one has a last beat; everybody gets "Sorry. I mean, roar."; sideways there's a whole dragon behind the wall. Not tried: Easy.
+
+---
+# The whole boss with its end (a3532bb81, Tue 12-29, 12:28 to 12:36 PM)
+
+Upright whole in one go, sideways whole, then single rounds with clumsy thumbs. Normal, by touch, no page errors. No longer cold. Clock stepped by me: nothing about how the jokes sit in time, no sound.
+
+**YES. It's a whole boss now, and the end answers.** What's left is small.
+
+![Oh. I can do this.; he copies me, right the first time; his last fire; that was a practice one; is it for me?; yes](whole.jpg)
+
+- **Round three: understood at once.** My first move was the same as last time, a tap at the coal. Now it counts: Dot says "Hop! He'll copy you.", he strikes too, a stone falls. After that I knew the game. His "Now me." and the ducking followed by themselves, and "Both of us. Now." I hit the first time.
+- **Round two is a ball game now.** "Oh. I can do this.", he hits the coal back, I have to get to the next stone, and "Again!". For that alone I'd play it a second time. About 20 s for a good hitter. Whoever stays in the middle and just taps hears "Hop to the light!" and gets through in 38 s with one heart lost (last time: never).
+- **The end: "Is it for me?" and this time Pokey gives him the cup.** The same words as in round two, and the other answer. I had to swallow. It's exactly what was missing, and better than I had wished for.
+
+## Was I ever in danger?
+**Playing along: no.** Twice through, five hearts both times. It isn't a boss to be afraid of, and it shouldn't be one. But hearts can be lost, all in round two, on the stones:
+
+| Thumb in round two | Hearts lost |
+|---|---|
+| hits well | 0 |
+| stays in the middle, taps every 0.6 s | 1 in 38 s |
+| only stands, never taps | 0 in 45 s |
+| holds right | 3 in 26 s |
+| runs to and fro and hops | all 5 in 40 s |
+
+So it punishes the wild one and not the shy one: right. **I'd leave the hearts as they are.** If it should have an edge, then in the rally: the second or third "Again!" a little faster. (Proposed, not tried.) What happens after the last heart I haven't looked at.
+
+## Is the end too long?
+**A little, in the first half.** By my clock 59 s from the last hit to the title, 57 of it with nothing for me to do. The second half (from "So sit down.") is slow and should be. The first half has two stretches where I didn't know what I was looking at:
+1. The first 12 s: he breathes his last fire, it goes into the pot on Pokey's head, white flash, he's soaked. In gray I understood that only on the second look, frame by frame. Paint may cure it. If not: hold the picture for half a second before the flash, with the light over the pot.
+2. "My fire. A hundred years I kept that going." / "And the first visitor puts it out." / "That is my pot." Three lines in a row from him, nothing from Pokey. The third could go; it's only needed for "It says for visitors."
+Tapping shortens it (39 s when I tapped all through from second 13 on, instead of 46). Good; keep that.
+
+Small:
+- Sideways the big last words lie right across the two of them and the cup, at the very moment that matters most. Upright they're above.
+- Whoever does nothing at all in round three is carried through in 75 s, without a tap. Kind; but he then sees the end without having played for it. I'd let the last hit wait for him ("Both of us. Now.").
