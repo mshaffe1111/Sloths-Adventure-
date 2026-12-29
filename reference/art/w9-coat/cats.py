@@ -88,9 +88,12 @@ def coated():
     """he sits in the coat: mud down to his feet"""
     C = blank(); S.tail(C, (-50, -16), 1.05, -6); S.foot(C, 44, -7, 19, 8.6, True); S.foot(C, 4, -7.5, 21, 9.4)
     mud(C, [(8, -90), (-14, -84), (-40, -64), (-60, -38), (-70, -15), (-62, -6), (-44, -9), (-30, -5), (-14, -14), (6, -17), (24, -13), (40, -15), (54, -7), (66, -14), (60, -38), (46, -62), (28, -80)], 5, ((-52, -8, 9, 4), (-22, -8, 7, 3.4), (33, -14, 9, 3.6))); folds(C, [[(20, -58), (25, -40), (22, -24)], [(-30, -62), (-42, -44), (-46, -24)], [(-10, -58), (-14, -40), (-10, -26)]]); runs(C, [(-26, -58, 26, 4.4), (42, -52, 20, 3.8)]); return np.clip(C, 0, 255)
-def asleep():
+def alone():
+    """the same, and his little tail is not there: the long one hangs over the edge (row.tail; two were seen, ENG-W9HEAT, 12-29)"""
+    return asleep(False)
+def asleep(tail=True):
     """he lies in the coat, 172 long, his back flat, 98 over the floor: there Pokey stands"""
-    C = blank(); S.tail(C, (-74, -16), 1.05, 8); d = mud(C, [(-88, 0), (-94, -30), (-88, -66), (-72, -90), (-50, -97.5), (-10, -98), (30, -98), (56, -92), (76, -74), (86, -44), (88, -14), (84, 0), (50, 2), (0, 2.6), (-50, 2)], 11, ((-60, -1, 7, 4), (-22, -1, 9, 4.4), (8, -1, 6, 3.6)))
+    C = blank(); (S.tail(C, (-74, -16), 1.05, 8) if tail else None); d = mud(C, [(-88, 0), (-94, -30), (-88, -66), (-72, -90), (-50, -97.5), (-10, -98), (30, -98), (56, -92), (76, -74), (86, -44), (88, -14), (84, 0), (50, 2), (0, 2.6), (-50, 2)], 11, ((-60, -1, 7, 4), (-22, -1, 9, 4.4), (8, -1, 6, 3.6)))
     folds(C, [[(-66, -46), (-46, -54), (-28, -42), (-20, -18)], [(-56, -97), (-62, -84), (-60, -70)], [(-22, -97), (-28, -80), (-24, -66)], [(14, -97), (8, -82), (12, -70)], [(-80, -40), (-76, -22), (-80, -8)]]); runs(C, [(-42, -97, 30, 5), (-4, -97, 40, 5.6), (30, -97, 26, 4.6), (-74, -80, 26, 4.4)]); S.limb(C, [(4, -20, 13), (22, -11, 11), (40, -9.4, 10)], s_, spots=((.5, .1, 3, 1.2),), toes=0.); return np.clip(C, 0, 255)
 def ball():
     """the upper one of a pile: rolled up, round, 104 long, 96 high, flat enough on top to stand on"""
@@ -109,6 +112,13 @@ def lift():
     S.limb(C, [(34, -106, 12), (50, -136, 11), (42, -176, 10), (17, -205, 11.5)], s_, True, toes=-2.3); m, d, rgb, w = S.torso(([(4, -134), (-14, -130), (-34, -112), (-46, -80), (-50, -40), (-42, -4), (-20, 1), (0, 1.4)], [(4, -134), (22, -128), (38, -110), (46, -80), (48, -40), (40, -4), (20, 1), (0, 1.4)]), .24, (-122, 8)); S.skin(C, m, d, rgb, w, (((S.Y + 12) / 12, .22),))
     S.foot(C, -6, -7.5, 20, 9.2); return np.clip(C, 0, 255)
 def liftarm(): C = blank(); S.limb(C, [(-24, -108, 13), (-46, -138, 12), (-40, -178, 10.6), (-11, -204, 12)], s_, spots=((.34, .1, 0, 1.3), (.5, -.3, 2, 1.3), (.66, .2, 1, 1.2)), toes=-.8); return np.clip(C, 0, 255)
+def hang():
+    """the arm he lets hang over the edge: 172 long, barred and spotted to the wrist, then a broad cream paw with four round toes: nobody takes it for a tail (ENG-W9HEAT, 12-29)"""
+    C = blank(); S.limb(C, [(0, 0, 13), (50, 0, 12), (104, 0, 11.6), (138, 0, 12.4), (146, 0, 14)], s_, root=.06, spots=tuple((.12 + .104 * i, (-.42, .38, -.05)[i % 3], i + 1, 1.3) for i in range(7)), toes=math.pi); X, Y = S.X, S.Y; CREAM = np.float32((250, 236, 212))
+    disc = lambda x, y, rx, ry: (1 - np.hypot((X - x) / rx, (Y - y) / ry)) * min(rx, ry); palm = disc(149, 0, 17, 19.5); toes = [(162, -13.4, 8.6, 6.8), (167.5, -4.7, 9.2, 6.6), (167.5, 4.7, 9.2, 6.6), (162, 13.4, 8.6, 6.8)]; every = np.maximum.reduce([palm, *(disc(*t) for t in toes)])
+    S.over(C, S.INK, np.clip((every + 2.4) * 2 + .5, 0, 1) * np.maximum(np.clip((X - 143) / 3, 0, 1), np.abs(Y) > 11.8)); S.over(C, CREAM * .96, np.clip(palm * 2 + .5, 0, 1))
+    for t in toes: d = disc(*t); S.over(C, S.INK, np.clip((d + 1.5) * 2 + .5, 0, 1) * (X > 157)); S.over(C, CREAM, np.clip(d * 2 + .5, 0, 1))
+    S.over(C, CREAM * .97, np.clip((disc(150, 0, 13, 16) - 1) * .7, 0, 1)); S.over(C, np.float32((176, 128, 84)), np.clip(1 - np.abs(X - 133 - 2.4 * np.sin(Y * .9)) / 3.4, 0, 1) * (np.abs(Y) < 11.6) * .55); return np.clip(C, 0, 255)
 def reach():
     """an arm that reaches out to the right from 0, 0: 96 long, a paw at its end"""
     C = blank(); S.limb(C, [(0, 0, 12), (32, 3, 11), (66, 1, 9.6), (92, 0, 11.4)], s_, root=.10, spots=((.30, .1, 0, 1.3), (.46, -.3, 2, 1.3), (.60, .25, 1, 1.2)), toes=0.); return np.clip(C, 0, 255)
@@ -133,15 +143,17 @@ def only(names):
     global s_
     s_ = S.spots_()[1]; AT = json.load(open(out + '/at.json')); room(260, 290, (130, 260))
     for n in [n for n in names if n.startswith('head-')]: head('sleep' if n == 'head-hood' else n[5:], n == 'head-hood').save(f'{out}/{n}.png')
-    for n in [n for n in names if not n.startswith('head-')]: i, b = trim(S.out(np.clip(globals()[{'coat': 'coated', 'sit': 'sit'}.get(n, n)](), 0, 255))); i.save(f'{out}/body-{n}.png'); AT[n] = [S.AT[0] * S.K - b[0], S.AT[1] * S.K - b[1], *i.size]
+    for n in [n for n in names if not n.startswith('head-')]:
+        if n == 'hang': room(200, 60, (18, 30))
+        i, b = trim(S.out(np.clip(globals()[{'coat': 'coated', 'sit': 'sit'}.get(n, n)](), 0, 255))); i.save(f'{out}/body-{n}.png'); AT[n] = [S.AT[0] * S.K - b[0], S.AT[1] * S.K - b[1], *i.size]
     json.dump(AT, open(out + '/at.json', 'w'))
 if __name__ == '__main__' and len(sys.argv) > 3: only(sys.argv[3].split(','))   # (one body anew: python3 cats.py <repo> <out> neck,ball)
 elif __name__ == '__main__':
     os.makedirs(out, exist_ok=True); s_ = S.spots_()[1]; AT = {}
     H = {m: head(m) for m in KIND}; H['hood'] = head('sleep', True); [i.save(f'{out}/head-{m}.png') for m, i in H.items()]
     def save(n, C): i, b = trim(S.out(C)); i.save(f'{out}/body-{n}.png'); AT[n] = [S.AT[0] * S.K - b[0], S.AT[1] * S.K - b[1], *i.size]; return i
-    room(260, 290, (130, 260)); B = {n: save(n, C) for n, C in (('sit', sit('down')), ('one', sit('one')), ('bare', sit('none')), ('neck', neck()), ('ball', ball()), ('heart', sit('heart')), ('cups', sit('cups')), ('coat', coated()), ('asleep', asleep()), ('tired', tired()), ('lift', lift()), ('liftarm', liftarm()))}
-    room(150, 110, (24, 80)); B |= {n: save(n, C) for n, C in (('reach', reach()), ('point', points()), ('up', up()))}
+    room(260, 290, (130, 260)); B = {n: save(n, C) for n, C in (('sit', sit('down')), ('one', sit('one')), ('bare', sit('none')), ('neck', neck()), ('ball', ball()), ('heart', sit('heart')), ('cups', sit('cups')), ('coat', coated()), ('asleep', asleep()), ('alone', alone()), ('tired', tired()), ('lift', lift()), ('liftarm', liftarm()))}
+    room(150, 110, (24, 80)); B |= {n: save(n, C) for n, C in (('reach', reach()), ('point', points()), ('up', up()))}; room(200, 60, (18, 30)); B['hang'] = save('hang', hang())
     room(260, 150, (130, 130)); B |= {f'{n}{k}': save(f'{n}{k}', legs(k, c)) for n, c in (('walk', False), ('trot', True)) for k in range(6)}
     json.dump(AT, open(out + '/at.json', 'w'))
     G = Image.new('RGB', (116 * 3 * 4, 116 * 3 * 2), (190, 176, 172)); [G.paste(i, (k % 4 * 348, k // 4 * 348), i) for k, i in enumerate(H.values())]; G.save(out + '/_heads.png')
