@@ -41,8 +41,8 @@ def head():
     r=a[...,:3]; red=nd.binary_dilation((r[...,0]>r[...,1]+7)&(r[...,0]>r[...,2]+4)&(xx<292),iterations=3); old=poly(a.shape,[(292,40),(312,40),(322,54),(318,74),(306,72),(294,62)])>127
     a[...,:3]=cv2.inpaint(np.clip(r,0,255).astype(np.uint8),((old|red)&(a[...,3]>200)).astype(np.uint8)*255,7,cv2.INPAINT_TELEA)
     # (the far cheek, where the glow had bleached the rim and his old ear stood: one clean round from his brow to his cheek, filled with his own fur)
-    rim=[(338,34),(351,43),(359,49),(365.5,57),(369.5,66),(371,78),(370,90),(366,100),(350,106),(338,106)]; q=poly(a.shape,rim)/255.; ok=(a[...,3]>240)&~green&(a[...,:3].max(-1)>24)&(xx<366); w=ok.astype(np.float32); f=np.dstack([cv2.GaussianBlur(a[...,c]*w,(0,0),5) for c in range(3)])/np.maximum(cv2.GaussianBlur(w,(0,0),5),1e-4)[...,None]
-    lost=(q>.5)&(~ok)&(xx>352)&(yy<99); lost=cv2.GaussianBlur(lost.astype(np.float32),(0,0),.8)[...,None]; a[...,:3]=a[...,:3]*(1-lost)+f*lost; east=(xx>343)&(yy<100); a[...,3]=np.where(east,q*255,a[...,3]); return a
+    rim=[(330,28),(337,32.5),(344,38),(351,43),(359,49),(365.5,57),(369.5,66),(371,78),(370,90),(366,100),(350,106),(330,106)]; q=poly(a.shape,rim)/255.; ok=(a[...,3]>240)&~green&(a[...,:3].max(-1)>24)&(xx<366); w=ok.astype(np.float32); f=np.dstack([cv2.GaussianBlur(a[...,c]*w,(0,0),5) for c in range(3)])/np.maximum(cv2.GaussianBlur(w,(0,0),5),1e-4)[...,None]
+    lost=(q>.5)&(~ok)&((xx>352)|((xx>331)&(yy<60)))&(yy<99); lost=cv2.GaussianBlur(lost.astype(np.float32),(0,0),.8)[...,None]; a[...,:3]=a[...,:3]*(1-lost)+f*lost; east=(xx>331)&(yy<100); a[...,3]=np.where(east,q*255,a[...,3]); return a
 EYES={'near':(331,80,12.4,11.8),'far':(358,79.5,8,11)}  # middle and half axes, source px
 NECK=(281,58) # where the collar sits on a neck
 class Page:

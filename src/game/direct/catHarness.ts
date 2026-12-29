@@ -1,5 +1,5 @@
 /**
- * HE'S A CAT: 3-10 anew, GRAY, all three rounds (lightCat.ts, lightCatArt.ts on guardian.ts; W8-PITCH-2's page bosses-3-4.md, first pick; ENG-W6HERD, the lead 12-26). It ends as the third mushroom is lit.
+ * HE'S A CAT: 3-10 anew, painted, all three rounds (lightCat.ts, lightCatArt.ts on guardian.ts; W8-PITCH-2's page bosses-3-4.md, first pick; ENG-W6HERD, the lead 12-26). It ends as the third mushroom is lit.
  * `window.__play('8-76')`, `?fixture=cat`, or its own page (tools/testlink/build.py --toy cat); in no world's list. THE WORDS ARE THE BUILDER'S, for the toy alone, but Dot's line of round one, which is the page's.
  * A toy HARNESS (generalitycheck.ts exempts *Harness.ts).
  */
@@ -30,7 +30,7 @@ export const CAT_CAST: GuardianCast = {
   mouth: (g) => { const H = hallOf(g), x = H.x + H.d * 80, flat = H.mode === 'flat', y = F - H.h - (flat ? 78 : 128); return { x, y, head: { x0: x - 50, x1: x + 50, y: y + 60 } }; },
   // (Pokey, the light and him: the three are what it is about. As near as they let it)
   look(g, p, v) {
-    const H = hallOf(g), b = H.bead, up = v.h > v.w, most = up ? 590 : 1000, xs = [p.x - 30, p.x + 30], add = (x0: number, x1: number) => { const a = Math.min(xs[0], x0), z = Math.max(xs[1], x1); if (z - a <= most) { xs[0] = a; xs[1] = z; } }, head = H.x + H.d * 118;
+    const H = hallOf(g), b = H.bead, up = v.h > v.w, most = up ? 590 : 900, xs = [p.x - 30, p.x + 30], add = (x0: number, x1: number) => { const a = Math.min(xs[0], x0), z = Math.max(xs[1], x1); if (z - a <= most) { xs[0] = a; xs[1] = z; } }, head = H.x + H.d * 118;
     // (round three opens on the two of them, him and the one he guards; with Pokey, if he is near enough)
     const opens = g.i === 2 && !H.spots && !H.bats && H.bead.mode !== 'flies' && (g.part === 'opens' || (g.part === 'plays' && g.t < 1.7)), great = H.R.caps[H.last].x + 105;
     if (opens) { const x0 = Math.min(H.x - 60, ...(great - p.x + 40 <= most ? [p.x - 40] : [])); return { x0, x1: great, y0: F - (up ? 330 : 190), y1: F + (up ? 50 : 10), wide: 1.52, foot: 0.62, rate: 2.5, near: true }; }
