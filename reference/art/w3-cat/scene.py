@@ -11,7 +11,7 @@ CAP=[(747,58),(752,42),(766,31),(800,27),(900,26),(1050,24),(1180,22),(1208,27),
 def ink(im,pts,w,shut=False):
     q=8; c=np.zeros((im.shape[0]*2,im.shape[1]*2),np.uint8); cv2.polylines(c,[np.int32(np.array(pts,float)*2*q)],shut,255,max(1,round(w*2)),cv2.LINE_AA,3); m=cv2.resize(c,(im.shape[1],im.shape[0]),interpolation=cv2.INTER_AREA)[...,None]/255.; im[...,:3]=im[...,:3]*(1-m)+np.array(INK)*m; im[...,3:]=np.maximum(im[...,3:],m*255)
 def over(a,b): m=b[...,3:]/255.; a[...,:3]=np.where(a[...,3:]+b[...,3:]>0,b[...,:3]*m+a[...,:3]*(1-m),0); a[...,3:]=np.maximum(a[...,3:],b[...,3:])
-def shroom(w,h,lit):
+def shroom(w,h,lit,only=None):
     """a mushroom w units wide, h high, 2 dots a unit: World 3's painted cap with its gills, on its painted stalk with a torn ring, a swollen foot and moss; asleep the same in blue gray"""
     Z=4; W,H=round((w+16)*Z),round((h+6)*Z); im=np.zeros((H,W,4),np.float32); k=w*Z/480; cx=W/2; top=4*Z
     M=np.array([[k,0,cx-987*k],[0,k*1.42,top-23*k*1.42]],np.float32); src=np.asarray(CAPS.crop((0,0,1300,200))).astype(np.float32); cp=np.float32(cv2.warpAffine(src,M,(W,H),flags=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)); pts=curve(CAP,6); pts=np.c_[pts,np.ones(len(pts))]@M.T; cp[...,3]=poly(im.shape,pts); cp[...,:3]*=(1.12-.5*np.clip((np.arange(H)-top-48*k*1.42)/(30*k*1.42),0,1))[:,None,None]
@@ -27,18 +27,21 @@ def shroom(w,h,lit):
     for j in range(m*2+1): u=-1+j/m; teeth.append((cx+rw*u,ry+(1-u*u)*3*Z+(2.6*Z if j%2 else -.8*Z)*(1 if 0<j<2*m else 0)))
     ring=[(cx-sw*.92,rt),*teeth,(cx+sw*.92,rt),(cx,rt+1.4*Z)]; rg=np.zeros_like(im); rg[...,:3]=np.array([150,178,164])*np.clip(1.2-.5*np.abs((xx-cx+sw*.4)/rw),.5,1.3)[None,:,None]; rg[...,3]=poly(im.shape,ring); over(im,rg); ink(im,ring,1.35*Z,True)
     for u in (-.55,-.15,.3,.62): ink(im,[(cx+sw*.85*u,rt+1.5*Z),(cx+rw*.86*u,ry+1*Z)],.5*Z)
-    over(im,cp); ink(im,pts,1.7*Z,True)
+    if only=='cap': im[:]=0
+    if only!='stalk': over(im,cp); ink(im,pts,1.7*Z,True)
     im=cv2.resize(np.dstack([im[...,:3]*im[...,3:]/255,im[...,3]]),(W*2//Z,H*2//Z),interpolation=cv2.INTER_AREA); im[...,:3]/=np.maximum(im[...,3:]/255,1e-3)
     if not lit: l=im[...,:3]; g=l@np.array([.25,.45,.3]); g=np.where(g>120,120+(g-120)*.35,g); im[...,:3]=g[...,None]*np.array([.66,.72,.98])*.8+7
     return Image.fromarray(np.clip(im,0,255).astype(np.uint8))
 def glow(c,x,y,r,rgb,k):
     w,h=c.size; yy,xx=np.mgrid[0:h,0:w]; d=np.clip(1-np.hypot(xx-x,yy-y)/r,0,1)**1.7*k; a=np.asarray(c).astype(np.float32).copy(); a[...,:3]=255-(255-a[...,:3])*(1-d[...,None]*np.array(rgb,np.float32)/255); return Image.fromarray(np.clip(a,0,255).astype(np.uint8))
-def hall(w,h,ground,x0=0,dark=.55):
+def hall(w,h,ground,x0=0,dark=.55,lip=True):
     """w by h units, 2 dots a unit; the floor at `ground`. The lair's own floor line lies on ours, its own mushrooms are asleep (only what he may follow may glow), and under it World 3's rock with its moss"""
     l=load('lairs/prowler-lair.webp').convert('RGB'); F=.815; k=max(w*2/l.width,ground*2/(F*l.height)); l=l.resize((round(l.width*k),round(l.height*k)),1); y0=round(l.height*F)-ground*2; x0=min(round(x0*(l.width-w*2)),l.width-w*2)
     b=np.asarray(l.crop((x0,y0,x0+w*2,y0+h*2))).astype(np.float32); m=b.max(-1,keepdims=True); sat=(m-b.min(-1,keepdims=True))/np.maximum(m,1); q=np.clip((sat-.18)/.3,0,1)*np.clip((m-60)/60,0,1); g=b.mean(-1,keepdims=True); b=b*(1-q*.8)+(g*.62*np.array([.8,.95,1.25]))*q*.8; b=b*(1-dark)+np.array([24,30,62])*dark
-    r=np.asarray(load('ground/w3.webp').convert('RGB').crop((0,0,2048,2000))).astype(np.float32); H=(h-ground)*2; r=np.tile(r,(1,2,1))[:H,300:300+w*2]; d=np.linspace(.62,.22,H)[:,None,None]; b[ground*2:]=(r*.75+r.mean(-1,keepdims=True)*.25)*d*np.array([.72,.86,1.12]); b[ground*2:ground*2+26]*=np.linspace(.55,1,26)[:,None,None]
-    c=Image.fromarray(np.clip(b,0,255).astype(np.uint8)).convert('RGBA'); lip=load('ground/w3.webp').crop((0,2076,1530,2185)); a=np.asarray(lip).astype(np.float32).copy(); a[...,:3]*=.8; lip=Image.fromarray(a.astype(np.uint8))
+    r=np.asarray(load('ground/w3.webp').convert('RGB').crop((0,0,2048,2000))).astype(np.float32); H=(h-ground)*2; r=np.tile(r,(1,3,1))[:H,300:300+w*2]; d=np.linspace(.62,.22,H)[:,None,None]; b[ground*2:]=(r*.75+r.mean(-1,keepdims=True)*.25)*d*np.array([.72,.86,1.12]); b[ground*2:ground*2+26]*=np.linspace(.55,1,26)[:,None,None]
+    c=Image.fromarray(np.clip(b,0,255).astype(np.uint8)).convert('RGBA')
+    if not lip: return c
+    lip=load('ground/w3.webp').crop((0,2076,1530,2185)); a=np.asarray(lip).astype(np.float32).copy(); a[...,:3]*=.8; lip=Image.fromarray(a.astype(np.uint8))
     for x in range(-90,w*2,1530): c.alpha_composite(lip.crop((max(0,-x),0,1530,109)),(max(0,x),ground*2-26))
     return c
 def put(c,q,x,y): c.alpha_composite(q,(round(x*2-q.width/2),round(y*2-q.height))) 

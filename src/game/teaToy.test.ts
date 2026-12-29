@@ -131,3 +131,7 @@ test('who breaks cups gets more time for the next, till he catches them again: a
   play('normal', GUARD_HANDS['knows it'], { watch: (_: unknown, q: { g: { round: unknown } }) => { if (q.g.round instanceof Pours) assert.equal(q.g.round.ease, 0); } });
   const z = new Pours(POURS.normal[1], false, true); z.ease = 0.7; assert.ok(z.teeters > CUP.teeters + 0.4); z.again(); assert.equal(z.ease, 0.7);
 });
+test('round two on Normal: a heart on the lowest table, for who has lost one; whole he runs through it and it stays; once; on Easy, and in round one, there is none', () => {
+  const at = (s: 'normal' | 'easy', from: number, hp: number) => { const q = free(s, from); q.p.hp = hp; q.sim.stand(q.r().gift.x, TEA.tops[0]); q.f({ left: true }, 1); return q; };
+  assert.equal(at('normal', 1, 3).p.hp, 4); assert.equal(at('normal', 1, 5).r().gift.taken, false); assert.equal(at('normal', 0, 3).p.hp, 3); assert.equal(at('easy', 1, 3).p.hp, 3); const q = at('normal', 1, 2); q.sim.stand(q.r().gift.x, TEA.tops[0]); q.f({}, 5); assert.equal(q.p.hp, 3); q.r().again(); assert.ok(q.r().gift.taken);
+});

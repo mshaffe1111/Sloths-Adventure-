@@ -69,6 +69,8 @@ export class Pours implements GuardRound {
   get teeters() { return (this.easy ? CUP.easyTeeters : CUP.teeters) + CUP.longer * this.ease; }
   /** s till it falls */
   left(c: Cup): number { const far = c.way > 0 ? TEA.right : TEA.left, T = this.teeters; return c.phase === 'teeters' ? T - c.t : T + Math.abs(far - c.x) / c.p.v + (c.phase === 'tips' ? (this.easy ? CUP.easyTips : CUP.tips) - c.t : 0); }
+  /** a heart, in round two (HOSTESS.steps); once taken it does not come again, not after a lost life either */
+  readonly gift = { x: CX, y: TEA.tops[0] - 34, taken: false };
   get happy() { return this.still > CUP.happy || this.holds; }
   get first() { return this.cups.some((c) => c.p.lost && c.phase !== 'broken'); }
   get glows() { return this.cups.some((c) => c.phase === 'teeters') ? 1 : 0; }
@@ -156,6 +158,7 @@ function cup(c: C2, x: number, y: number, k = 1, tilt = 0, steam = 0, quick = fa
   c.fillStyle = G.tea; c.fillRect(-w / 2 + 3, -h + 2, w - 6, 6); if (quick) { c.fillStyle = '#d9534a'; c.fillRect(-w / 2 + 2, -h * 0.55, w - 4, 7); } c.restore();
   if (steam) { c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 2.5; for (const d of [-6, 5]) { c.beginPath(); c.moveTo(x + d, y - h - 5); c.quadraticCurveTo(x + d + 5 * Math.sin(steam * 5 + d), y - h - 12, x + d, y - h - 20); c.stroke(); } }
 }
+function heart(c: C2, x: number, y: number, k: number) { c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = '#e5484d'; c.strokeStyle = INK; c.lineWidth = 3; c.lineJoin = 'round'; c.beginPath(); c.moveTo(0, 14); c.bezierCurveTo(-24, -3, -15, -19, 0, -7); c.bezierCurveTo(15, -19, 24, -3, 0, 14); c.closePath(); c.fill(); c.stroke(); c.fillStyle = 'rgba(255,255,255,.75)'; c.beginPath(); c.ellipse(-8, -5, 3.4, 2.4, -0.6, 0, 7); c.fill(); c.restore(); }
 /** THE CHAIRS. Soft: fat, round, buttoned, and it looks at him sideways; wood: four legs and a bare board, every line of it straight */
 function softChair(c: C2, x: number, y: number, way: number, squash = 0, front = false) {
   c.save(); c.translate(x, y); c.scale(way, 1); c.lineWidth = 3; c.strokeStyle = INK; c.lineJoin = 'round'; const d = squash * 9;
@@ -254,6 +257,7 @@ export const HOSTESS: GuardianCast = {
   // (sideways as near as it goes: the box is what `near` can hold, bossCamera.ts nearHolds; under the hearts there is still room for her, the shelves and him on the top table)
   look: (_g, _p, v) => (v.w > v.h ? { x0: TEA.x0, x1: TEA.x1, y0: F - 239, y1: F + 26, near: true, still: 'both', rate: 3 } : { x0: TEA.x0, x1: TEA.x1, y0: SHELF - 34, y1: F + 40, wide: 1.9, still: 'both', foot: 0.66, rate: 3 }),
   tugs: true, unstruck: true,
+  // (round two, on Normal: a heart lies on the lowest table, on his way; it is for who has lost one)
   // (a pull down lets him through the table he stands on; the lowest too, on to the floor)
   steps(dt, host, g) {
     const p = host.player, L = lets.get(g) ?? { y: 0, left: 0, was: false, on: false, pulled: false, pushes: 0 }; lets.set(g, L); const pull = !!host.tug, G = host.glass?.(), r = g.round;
@@ -261,6 +265,7 @@ export const HOSTESS: GuardianCast = {
     // (the last round: the tables are cleared away)
     if (r instanceof Sits) { for (const f of host.platforms) if (f.width === TEA.right - TEA.left && TEA.tops.some((k) => k === f.y)) f.broken = true; return; }
     if (pull && !L.was && p.grounded && g.part !== 'end') { const on = TEA.tops.find((y) => Math.abs(p.y - y) < 6); if (on !== undefined) { L.y = on; L.left = 0.3; L.pulled = true; } }
+    if (r instanceof Pours && r.chairs && !r.easy && !r.gift.taken && p.hp < p.maxHp && Math.abs(p.x - r.gift.x) < 34 && p.y <= r.gift.y + 40 && p.y > r.gift.y - 24) { r.gift.taken = true; p.hp++; sound.playHeartPickup(); }
     L.was = pull; if (L.left > 0) L.left -= dt; for (const f of host.platforms) { const y = TEA.tops.find((k) => k === f.y); if (y !== undefined && f.width === TEA.right - TEA.left) f.broken = L.left > 0 && y === L.y; }
   },
   draw(c: C2, layer: PieceLayer, host, g) {
@@ -275,6 +280,7 @@ export const HOSTESS: GuardianCast = {
     // THE WAY DOWN, without a word: beside him she takes the cloth's corner and draws it down through the table to the next one, twice, and again
     if (r.over > CUP.shows) { const p = host.player, u = ((r.over - CUP.shows) % 1.5) / 1.5, d = u < 0.6 ? soft(u / 0.6) : u < 0.8 ? 1 : 1 - soft((u - 0.8) / 0.2), side = p.x > CX ? -1 : 1, x = p.x + side * 52, y = p.y, end = y + 8 + 58 * d; c.strokeStyle = G.her; c.lineWidth = 11; c.lineCap = 'round'; c.beginPath(); c.moveTo(x + side * 34, y - 46); c.quadraticCurveTo(x + side * 6, y - 40 + 20 * d, x, end - 6); c.stroke();
       c.fillStyle = G.cup; c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 24, y); c.lineTo(x + 24, y); c.lineTo(x + 7, end); c.quadraticCurveTo(x, end + 7, x - 7, end); c.closePath(); c.fill(); c.stroke(); }
+    if (r.chairs && !r.easy && !r.gift.taken) heart(c, r.gift.x, r.gift.y + 3 * Math.sin(t * 3), 1);
     if (S) { const hop = S.k === 'has' ? 0 : 5 * Math.abs(Math.sin(S.t * 14)); if (S.k === 'goes') c.globalAlpha = Math.max(0, 1 - S.t / CHAIR.goes); softChair(c, S.x, S.y - hop, S.way, S.k === 'has' ? 1 : 0); c.globalAlpha = 1; }
     if (at) { const top = TEA.tops[at.p.table]; if (tip >= 1) { c.strokeStyle = G.tea; c.lineWidth = 5; c.beginPath(); c.moveTo(from + at.way * 20, top - 42); c.quadraticCurveTo(at.x, top - 40, at.x, top - 10); c.stroke(); } pot(c, from, top - 58, at.way, tip); }
     for (const k of r.cups) {

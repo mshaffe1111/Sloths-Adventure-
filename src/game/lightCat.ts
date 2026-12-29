@@ -19,6 +19,7 @@ import type { GuardHim, GuardRound, GuardTell } from './guardian.ts';
 export const CAT = {
   /** the throw: across, up, and what pulls it down (px/s, px/s²); from his hands so high (px); and how it runs out */
   throw: { vx: 440, vy: 540, g: 1500, from: 48, bounce: 0.34, keeps: 0.5, rolls: 700, home: 0.75 },
+  /** while he runs with the light, the cat's patience runs out only so fast */ onHisWay: 0.35,
   /** so near his landing is on Pokey (px) */ lands: 78, /** so near he takes the light up again (px) */ takes: 26,
   /** a mushroom: half its cap, half its stem, and so near its middle he stands under it (px) */ cap: { half: 78, stem: 14, under: 55 },
   /** round one, pounce by pounce: too proud for it, for so long (s). Never the same wait twice */ aloof: [0, 2.6, 0, 1.6, 0.9] as readonly number[],
@@ -27,13 +28,14 @@ export const CAT = {
   /** the light in his mouth and nobody comes: a hop nearer, so often, so long between, so far (s, px) */ teases: { times: 2, each: 1.8, hop: 80 },
   /** with the light in his mouth: so many times he is off again, so fast (px/s), so far from Pokey, both in the picture (px); so near he lets Pokey come (px); and so long he waits for him (s) */ steals: { times: [4, 5, 6], runs: 400, far: 400, near: 135, waits: 7 },
   /** round three, spot by spot: so long his eyes are not really shut yet (s); and when he blinks them shut for a moment before that */ sly: [{ till: 0.15, blinks: [] }, { till: 2.4, blinks: [[0.75, 1], [1.6, 1.85]] }, { till: 4.4, blinks: [[0.2, 0.65], [1.2, 1.7], [2.2, 2.7], [3.3, 3.75]] }] as ReadonlyArray<{ till: number; blinks: ReadonlyArray<readonly [number, number]> }>,
+  /** so often has he batted it back for this one spot, and so much of that is left: he is tired too (who taps every second never got past the second spot, 12-29) */ tires: [1, 1, 0.6, 0.25, 0] as readonly number[],
   /** the way he leaps: so long, and so much longer for the way (s, s/px) */ leap: { least: 0.4, per: 1 / 1500 },
   /** he stays about so far from Pokey (px), and goes there so fast (px/s) */ keeps: { near: 210, far: 330, walks: 130, /** from no further off does he go for it (px) */ sees: 420, /** with the light under his nose he goes back first, crouched, till it is so far off (px), so fast (px/s) */ room: 215, backs: 230 },
   /** the light lies there untouched so long, and he sends it over (s) */ waits: 6,
   /** under a dark mushroom with the light in his hands, for so long, he is what the cat leaps at (s) */ lure: 1.2,
   /** he has not moved and not tapped for so long: nobody plays (s). Longer than the longest wait for one pounce */ idle: 8,
   /** so often under his paw in one round, and from then on it costs nothing */ knows: 2,
-  /** lying flat, his paw comes down on the last of it (s) */ pat: 2.7,
+  /** lying flat, his paw comes down on the last of it (s); and so long after that his collar comes off */ pat: 2.7, falls: 1.5,
   normal: { wiggle: 1.2, first: 1.7, under: 0.5, puzzled: 1.1, slower: 0.35, /** he looks at who holds the light, after so long; and for so long (s) */ holds: 4.5, eyes: 2, washes: 1.8, looks: 0.75, still: 0.7, aim: 70, helped: 160 },
   easy: { wiggle: 2, first: 2.2, under: 0.5, puzzled: 1.1, slower: 0.35, holds: 7, eyes: 2.4, washes: 2.8, looks: 0.5, still: 0.5, aim: 110, helped: 300 },
 } as const;
@@ -48,7 +50,7 @@ const RUN = (() => { const T = CAT.throw; let x = 18, h: number = T.from, vx: nu
 export class CatHall {
   mode: CatMode = 'sits'; t = 0; x: number; h = 0; d: 1 | -1 = -1; readonly bead: Bead; lit: boolean[]; /** the great one's spots that are awake */ spots = 0; /** how far the mushrooms are up (0..1): from round two on; and the great one, from round three on */ up = 0; grown = 0; round = 0;
   /** where he will land */ to = 0; /** and on which mushroom */ onto: number | null = null; from = { x: 0, h: 0 }; long = 1; secs = 1.2; pounces = 0;
-  /** what he looks at (px) */ eyes = { x: 0, h: 0 }; /** he has him under his paw, since (s) */ flat = 9; /** Pokey holds the light, since; is calm, since: he stands, and no thumb taps (s) */ held = 0; still = 0; tries: number[]; thrown = 0; /** the nearest dark one that way, whether the throw gets there or not */ aimed: number | null = null; /** the throw went to that one */ meant: number | null = null; private seen = false; /** he has batted it back */ bats = 0; /** the round is won, and it is not yet the next */ won = false; /** he has it in his mouth: so many times yet he runs off with it */ off = 0; /** ... and has taken it so often, this play */ took = 0;
+  /** what he looks at (px) */ eyes = { x: 0, h: 0 }; /** he has him under his paw, since (s) */ flat = 9; /** Pokey holds the light, since; is calm, since: he stands, and no thumb taps (s) */ held = 0; still = 0; tries: number[]; thrown = 0; /** the nearest dark one that way, whether the throw gets there or not */ aimed: number | null = null; /** the throw went to that one */ meant: number | null = null; private seen = false; /** he has batted it back; and so often for this spot */ bats = 0; vain = 0; /** the round is won, and it is not yet the next */ won = false; /** he has it in his mouth: so many times yet he runs off with it */ off = 0; /** ... and has taken it so often, this play */ took = 0;
   /** Pokey under his paw, this round */ under = 0;
   /** he has done nothing at all, so long (s): who only stands there gets nowhere by it */ idle = 0; /** so many spots the great one has to wake in this play */ spotsNeed = 3;
   /** he stands under a dark mushroom, so long (s) */ lured = 0;
@@ -60,7 +62,7 @@ export class CatHall {
   sets(i: number, back: boolean) {
     this.round = i; this.won = false; if (!back) this.under = 0; this.held = 0; this.still = 0; this.seen = false; this.meant = null;
     // (from round to round the hall goes on as it is: he may still be up on a mushroom)
-    if (back || i === 0) { this.took = i ? 2 * i - 1 : 0; this.off = 0; this.flat = 9; this.to2('sits'); this.h = 0; this.x = i === 2 ? this.R.guards : i === 1 ? this.R.cat : this.R.cat; this.lit = this.R.caps.map((_, k) => i > 1 && k < this.last); this.spots = 0; this.pounces = 0; this.bead.on = null; this.bead.mode = i ? 'held' : 'lies'; this.bead.x = this.R.light; this.bead.h = 10; this.d = -1; this.mine = 0; if (i) this.up = 1; this.grown = i === 2 ? 1 : 0; }
+    if (back || i === 0) { this.took = i ? 2 * i - 1 : 0; this.off = 0; this.flat = 9; this.to2('sits'); this.h = 0; this.x = i === 2 ? this.R.guards : i === 1 ? this.R.cat : this.R.cat; this.lit = this.R.caps.map((_, k) => i > 1 && k < this.last); this.spots = 0; this.pounces = 0; this.bead.on = null; this.bead.mode = i ? 'held' : 'lies'; this.bead.x = this.R.light; this.bead.h = 10; this.d = -1; this.mine = 0; this.vain = 0; if (i) this.up = 1; this.grown = i === 2 ? 1 : 0; }
   }
   /** round one, and he has seen it come down twice: he goes and sits there */
   get knows() { return this.round === 0 && !this.won && this.pounces >= CAT.waitsThere.from; }
@@ -80,9 +82,12 @@ export class CatHall {
   /** the dark one he stands under */
   private over(x: number): number | null { const i = this.R.caps.findIndex((c, k) => this.wants(k) && Math.abs(c.x - x) < CAT.cap.under); return i < 0 ? null : i; }
   /** he washes, or nods, and nothing more will open his eyes for a while: who knows him waits for that */
-  get gone() { return this.mode === 'washes' && this.t >= CAT.sly[Math.min(this.spots, CAT.sly.length - 1)].till; }
+  get gone() { return this.mode === 'washes' && this.t >= this.sly; }
+  /** so long his eyes are not shut yet, this time (s) */
+  private get sly() { return CAT.sly[Math.min(this.spots, CAT.sly.length - 1)].till * this.awake; }
+  private get awake() { return CAT.tires[Math.min(this.vain, CAT.tires.length - 1)]; }
   /** round three: does he see now what leaves? While he washes, only till his eyes are really shut */
-  get sees() { if (this.mode !== 'washes') return true; const S = CAT.sly[Math.min(this.spots, CAT.sly.length - 1)]; return this.t < S.till && !S.blinks.some(([a, b]) => this.t >= a && this.t < b); }
+  get sees() { if (this.mode !== 'washes') return true; const S = CAT.sly[Math.min(this.spots, CAT.sly.length - 1)]; const k = this.awake; return this.t < S.till * k && !S.blinks.some(([a, b]) => this.t >= a * k && this.t < b * k); }
   /** so far beside it a throw still finds it (px). In round three it is not a matter of where, but of when: from anywhere before him */
   aims(i: number) { return this.tries[i] >= 4 ? 2 * this.n.helped : this.round === 2 || this.tries[i] >= 2 ? this.n.helped : this.n.aim; }
   /** how far a throw, let go so high over the floor, comes down at a cap so high; NaN: it never gets up there */
@@ -109,7 +114,7 @@ export class CatHall {
     if (this.round === 2) this.seen = this.sees; if (this.mode !== 'leaps' && this.mode !== 'puzzled' && !(this.round === 2 && this.mode === 'washes')) this.to2('watches');
   }
   /** back with it: it comes to lie before Pokey, and so far from him that nothing comes down on him */
-  private sweeps() { const b = this.bead, T = CAT.throw, side = b.x < this.px ? -1 : 1, x = Math.max(this.R.x0 + 30, Math.min(this.R.x1 - 30, this.px + side * CAT.away)), h = Math.min(b.h, 130), secs = (170 + Math.sqrt(170 * 170 + 2 * T.g * Math.max(0, h - 10))) / T.g; this.seen = false; this.bats++; Object.assign(b, { mode: 'flies', vx: (x - b.x) / secs, vy: 170, h, on: null, stops: true, t: 1 }); this.meant = null; this.to2('bats'); this.log.push('bats'); }
+  private sweeps() { const b = this.bead, T = CAT.throw, side = b.x < this.px ? -1 : 1, x = Math.max(this.R.x0 + 30, Math.min(this.R.x1 - 30, this.px + side * CAT.away)), h = Math.min(b.h, 130), secs = (170 + Math.sqrt(170 * 170 + 2 * T.g * Math.max(0, h - 10))) / T.g; this.seen = false; this.bats++; this.vain++; Object.assign(b, { mode: 'flies', vx: (x - b.x) / secs, vy: 170, h, on: null, stops: true, t: 1 }); this.meant = null; this.to2('bats'); this.log.push('bats'); }
   private flies(dt: number) {
     const b = this.bead, T = CAT.throw, was = b.h; b.t += dt; if (this.round === 2 && this.sees && b.t < 0.6) this.seen = true; b.vy -= T.g * dt; b.h += b.vy * dt; b.x += b.vx * dt;
     if (b.x < this.R.x0 + 14 || b.x > this.R.x1 - 14) { b.x = Math.max(this.R.x0 + 14, Math.min(this.R.x1 - 14, b.x)); b.vx = 0; }
@@ -131,7 +136,7 @@ export class CatHall {
     if (b.mode !== 'flies') this.seen = false;
     // THE LIGHT
     if (b.mode === 'lies') { /* (nobody takes it up: he can't bear that, and pats it over to him) */ if (tell && (b.t += dt) > C.waits) { Object.assign(b, { mode: 'home', from: b.x, vy: 10, t: 0 }); this.to2('bats'); this.log.push('over to you'); } /* (from his first step on, the round open or not: who ran off at once ran past it, and there was no light) */ if (Math.abs(p.x - b.x) < C.takes + 8) { const d = p.vx < 0 ? -1 : 1; Object.assign(b, { mode: 'flies', vx: d * 330, vy: 150, t: 0 }); this.to2('watches'); this.log.push('bump'); tell?.cue('bump'); } }
-    else if (b.mode === 'held') { b.x = p.x + p.facing * 20; b.h = C.throw.from; this.held += dt; }
+    else if (b.mode === 'held') { b.x = p.x + p.facing * 20; b.h = C.throw.from; /* (who is on his way to where he wants to throw from does not dawdle) */ this.held += Math.abs(p.vx) > 60 && this.round < 2 ? dt * C.onHisWay : dt; }
     else if (b.mode === 'flies') this.flies(dt);
     // (where it lies it is the cat's, till it rolls home: whoever fetched it back each time had a cat who began again each time, and no round ever ended)
     else if (b.mode === 'rests') { b.t += dt; if (Math.abs(p.x - b.x) < C.takes && b.h < 20) tell?.cue('soft'); }
@@ -151,7 +156,7 @@ export class CatHall {
         if (tell && b.mode === 'held' && (this.held > n.holds || (this.lured > C.lure && this.held > C.lure))) this.wiggles(p.x, this.over(p.x), n.eyes); break;
       }
       // (it has left, and he has not seen it: who runs after it now wakes nobody)
-      case 'washes': if ((moves && b.mode === 'held') || (b.mode === 'held' && this.t > n.washes + CAT.sly[Math.min(this.spots, CAT.sly.length - 1)].till)) { this.to2('sits'); if (moves) this.t = n.looks - 0.35; } else if (this.seen) this.to2('watches'); else if (b.mode === 'rests' || (b.mode === 'flies' && b.t > 0.75)) this.to2('watches'); break;
+      case 'washes': if ((moves && b.mode === 'held') || (b.mode === 'held' && this.t > n.washes + this.sly)) { this.to2('sits'); if (moves) this.t = n.looks - 0.35; } else if (this.seen) this.to2('watches'); else if (b.mode === 'rests' || (b.mode === 'flies' && b.t > 0.75)) this.to2('watches'); break;
       case 'bats': if (this.t > 0.45) this.to2('watches'); break;
       case 'watches': face(b.x);
         // (it comes to rest where he sits: his)
@@ -213,7 +218,7 @@ export class CatHall {
       }
     }
     if (on !== null && this.wants(on)) {
-      if (this.R.caps[on].spots) { this.spots++; this.lit[on] = this.spots >= this.spotsNeed; } else this.lit[on] = true;
+      if (this.R.caps[on].spots) { this.spots++; this.vain = 0; this.lit[on] = this.spots >= this.spotsNeed; } else this.lit[on] = true;
       tell?.got(); if (this.round === 1 && this.R.caps.some((c, k) => this.wants(k)) && this.R.caps.every((c, k) => !this.wants(k) || Number.isNaN(CatHall.reach(c.high)))) tell?.cue('tall');
       tell?.cue('lit'); return; }
     // (beside the one it was thrown for: next time more of the aiming is done for him)

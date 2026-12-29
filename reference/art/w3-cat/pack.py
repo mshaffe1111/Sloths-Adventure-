@@ -1,9 +1,9 @@
 """the cat's parts, for the game: bodies without head and tail, his face, his collar, his ears, a paw; one sheet and its table.
 python3 pack.py : src/assets/w3-310/light-cat.webp and src/game/lightCatData.ts. 2 dots a unit (a unit is the world's px). ENG-W6HERD"""
-import sys; from cat import *; from PIL import ImageFilter
+import sys; from cat import *; from scene import shroom,load
 D=2; P0=(-9,-9)
-def walk(cx,cy,tail,base): return dict(k=.74,neck=(cx,cy),head=[(cx-6,cy-70),(cx-10,cy-8),(cx,cy+30),(cx+10,cy+44),(cx+44,cy+50),(cx+140,cy+66),(cx+140,cy-70)],tail=tail,base=base)
-def run(cx,cy,vx,low,tail,base): return dict(k=.86,neck=(cx,cy),head=[(cx-4,cy-60),(cx-8,cy),(cx-2,cy+24),(vx,low),(vx,190),(cx+150,190),(cx+150,cy-60)],tail=tail,base=base)
+def walk(cx,cy,tail,base): return dict(k=.74,neck=(cx,cy),head=[(cx-9,cy-70),(cx-16,cy-14),(cx-15,cy+14),(cx-6,cy+38),(cx+6,cy+56),(cx+50,cy+62),(cx+150,cy+78),(cx+150,cy-70)],tail=tail,base=base)
+def run(cx,cy,vx,low,tail,base,far=0): return dict(k=.86,neck=(cx,cy),head=[(cx-4,cy-60),(cx-8,cy),(cx-2,cy+24),(vx,low),*([(vx,190)] if not far else [(far,low),(far,190)]),(cx+150,190),(cx+150,cy-60)],tail=tail,base=base)
 T=lambda *p:[P0,*p,(-9,260)]
 B={
  'crouch':('pounce_048',dict(k=1,neck=(238,50),head=[(236,20),(262,16),(330,30),(330,120),(262,104),(238,76),(228,60)],tail=T((100,60),(108,74),(106,92),(97,104),(90,150)),base=(110,80))),
@@ -14,9 +14,9 @@ B={
  'walk2':('walk_018',walk(318,54,T((118,40),(125,60),(113,88),(95,101),(83,112),(78,200)),(122,72))),
  'walk3':('walk_024',walk(311,69,T((112,40),(118,62),(113,94),(106,112),(101,124),(96,200)),(118,78))),
  'walk4':('walk_030',walk(313,59,T((110,40),(115,62),(107,92),(96,106),(86,120),(80,200)),(114,76))),
- 'walk5':('walk_036',walk(311,44,T((100,40),(112,52),(107,72),(90,98),(70,112),(56,128),(50,200)),(112,62))),
+ 'walk5':('walk_036',walk(311,44,T((100,40),(112,52),(108,74),(98,98),(78,116),(62,124),(54,150),(50,200)),(112,62))),
  'run0':('gallop11_000',run(331,49,352,78,T((150,24),(153,38),(146,58),(112,64),(72,86),(60,112),(62,180)),(154,46))),
- 'run1':('gallop11_004',run(334,52,354,101,T((132,5),(141,18),(136,38),(110,47),(82,64),(72,95),(66,180)),(142,28))),
+ 'run1':('gallop11_004',run(334,52,350,104,T((132,5),(141,18),(136,38),(110,47),(82,64),(72,95),(66,180)),(142,28),384)),
  'run2':('gallop11_008',run(310,67,326,98,T((138,5),(147,20),(138,42),(118,50),(108,70),(100,180)),(146,30))),
  'run3':('gallop11_012',run(288,65,300,92,T((126,25),(134,40),(136,60),(128,72),(120,180)),(136,50))),
  'run4':('gallop11_016',run(286,59,300,88,T((122,50),(130,64),(131,82),(124,180)),(132,74))),
@@ -31,9 +31,9 @@ def shade(b,top=1.16,low=.74,y0=None,y1=None):
 def grey(a):
     r=a[...,:3]; warm=np.clip((r[...,0]-r[...,2]-3)/6,0,1)*(r.max(-1)<150); l=r.min(-1); a[...,:3]=r*(1-warm[...,None])+(l[...,None]*np.array([.95,1,1.2]))*warm[...,None]; return a
 def part(n,q):
-    a=np.asarray(cut(n)).astype(np.float32).copy(); a[...,3]*=1-np.maximum(poly(a.shape,q['head']),poly(a.shape,q['tail']))/255.; lb,k=nd.label(a[...,3]>60)
+    a=np.asarray(cut(n)).astype(np.float32).copy(); a[...,3]*=1-np.maximum(poly(a.shape,q['head']),poly(a.shape,q['tail']))/255.; a[...,3]*=nd.binary_dilation(nd.binary_opening(a[...,3]>110,iterations=2),iterations=3); lb,k=nd.label(a[...,3]>60)
     if k>1: s=nd.sum(np.ones_like(lb),lb,range(1,k+1)); a[...,3]=np.where((lb==0)|(lb==1+int(np.argmax(s))),a[...,3],0)
-    w=n.startswith('walk') or n.startswith('def'); return shade(edge(big(fur(grey(np.pad(a,((4,4),(4,4),(0,0)))),gain=1.62 if w else 1.68,mix=.72,even=.3 if w else .6))))
+    w=n.startswith('walk') or n.startswith('def'); return shade(edge(big(fur(grey(np.pad(a,((4,4),(4,4),(0,0)))),gain=1.62 if w else 1.68,mix=.72,even=.3 if w else .6)),trim=1.7 if n.startswith('walk') else .9))
 def shrink(b,k,z=None):
     """to the game's dots: k units a source px"""
     z=z or k*D/U; o=cv2.resize(cv2.GaussianBlur(b,(0,0),.28/z) if z<.6 else b,None,fx=z,fy=z,interpolation=cv2.INTER_AREA); return o
@@ -49,12 +49,12 @@ def face_parts():
     m=poly(a.shape,ring)/255.; col=a.copy(); col[...,3]*=m
     # his neck goes on under it
     skin=a.copy(); w_=((m<.02)&(a[...,3]>240)&(xx<318)&(xx>296)&(a[...,:3].max(-1)>40)).astype(np.float32); f=np.dstack([cv2.GaussianBlur(a[...,c]*w_,(0,0),16) for c in range(3)])/np.maximum(cv2.GaussianBlur(w_,(0,0),16),1e-5)[...,None]
-    neck=poly(a.shape,[(300,14),(284,16),(271,30),(266,52),(270,76),(284,94),(304,104),(318,100),(318,30)])/255.; g=np.maximum(m,((a[...,:3].max(-1)<34)&(xx<296)).astype(np.float32)); g=cv2.GaussianBlur(g.astype(np.float32),(0,0),1.2)[...,None]; skin[...,:3]=skin[...,:3]*(1-g)+f*g; skin[...,3]=np.where(xx<306,neck*255,skin[...,3])
+    neck=poly(a.shape,curve([(312,18),(296,20),(281,30),(273,48),(273,70),(284,90),(304,102),(318,100),(320,60)]))/255.; g=np.maximum(m,((a[...,:3].max(-1)<34)&(xx<296)).astype(np.float32)); g=np.maximum(cv2.GaussianBlur(g.astype(np.float32),(0,0),1.2),np.clip((305-xx)/5,0,1))[...,None]; skin[...,:3]=skin[...,:3]*(1-g)+f*g; skin[...,3]=np.where(xx<306,neck*255,skin[...,3]); skin[...,3]*=1-poly(a.shape,[(298,-20),(298,13),(312,17),(324,23),(331,26),(334,-20)])/255.
     pad=lambda q:np.pad(q,((PAD,0),(0,0),(0,0))); F_=big(pad(skin))
     # (rosettes, faint, on his brow, his cheek and his neck; none on his nose and round his eyes)
     k=marks(F_.shape,k=.8,turn=28,at=(150,-60)); Y,X=np.mgrid[0:F_.shape[0],0:F_.shape[1]]/U; Y=Y-PAD; keep=np.ones_like(X)
     for n,rx,ry in SOCK: x,y=EYES[n][:2]; keep*=np.clip(np.hypot((X-x)/rx,(Y-y)/ry)-.85,0,1)**.7
-    keep*=np.clip(np.hypot((X-350)/24,(Y-108)/20)-.8,0,1); keep=np.clip(keep*1.5,0,.95); c=F_[...,:3]; soft=cv2.GaussianBlur(F_,(0,0),1)[...,:3]; F_[...,:3]=np.minimum(soft*(1+(k-1)*keep)[...,None],F_[...,3:]); F_=shade(edge(F_,trim=.6,soft=2.6),1.14,.8,(30+PAD)*U,(124+PAD)*U)
+    keep*=np.clip((X-298)/12,0,1); keep*=np.clip(np.hypot((X-350)/24,(Y-108)/20)-.8,0,1); keep=np.clip(keep*1.5,0,.95); c=F_[...,:3]; soft=cv2.GaussianBlur(F_,(0,0),1)[...,:3]; F_[...,:3]=np.minimum(soft*(1+(k-1)*keep)[...,None],F_[...,3:]); F_=shade(edge(F_,trim=.6,soft=2.6),1.14,.8,(30+PAD)*U,(124+PAD)*U)
     return F_,shade(edge(big(pad(col)),trim=.3,ink=1.3,soft=1.6),1.12,.82)
 def ear_part(back):
     """an ear on its own, its root at (24, 50) source px: fur grows over the root"""
@@ -65,7 +65,7 @@ def ear_part(back):
     def tuft(x,y,w,h,lean,rgb):
         nonlocal b; q=[(x-w,y+4),(x-w*.5+lean*.4,y-h*.5),(x+lean,y-h),(x+w*.6+lean*.3,y-h*.4),(x+w,y+4)]
         for grow,col in ((.9,INK),(0,rgb)):
-            m=poly(b.shape,(np.array([(px+(grow if px>x else -grow),py-grow*1.2) for px,py in q]))*U,1.2)/255.; m=m*np.clip((57.5-Y)/3.5,0,1)*(.75 if grow else 1); m=m[...,None]; b=np.dstack([np.array(col,np.float32)*m,m*255])+b*(1-m)
+            m=poly(b.shape,(np.array([(px+(grow if px>x else -grow),py-grow*1.2) for px,py in q]))*U,1.2)/255.; m=m*np.clip((57.5-Y)/3.5,0,1)*(.42 if grow else 1); m=m[...,None]; b=np.dstack([np.array(col,np.float32)*m,m*255])+b*(1-m)
     for x,y,w,h,l,t in ((12,54,3.6,11,-3,.92),(35,54,3.6,11,3,.92),(17.5,55,3.8,13,-1.5,1.02),(30,55,3.8,12,2,1.0),(24,56,4,11,.5,1.06)): tuft(x,y,w,h,l,np.array((70,78,116))*t)
     return shade(b,1.1,.92)
 def paw_part():
@@ -78,8 +78,13 @@ def main():
     # he sits: the freed jaguar's own body
     j=np.asarray(Image.open(R+'src/assets/w6to10/props/guardiansfree.webp').convert('RGBA').crop((0,120,522,534))).astype(np.float32).copy(); off=np.array([0,120]); m=poly(j.shape,np.array(SIT)-off)/255.; hole=poly(j.shape,np.array([(310,430),(296,446),(284,458),(312,465),(330,476),(342,476),(336,462),(322,446)])-off)/255.; j[...,3]=m*(1-hole)*255
     bad=(j[...,:3].min(-1)>135)&(np.mgrid[0:j.shape[0],0:j.shape[1]][0]<340); j[...,:3]=cv2.inpaint(np.clip(j[...,:3],0,255).astype(np.uint8),nd.binary_dilation(bad,iterations=2).astype(np.uint8)*255,4,cv2.INPAINT_TELEA)
-    j=cv2.resize(np.pad(j,((8,8),(8,8),(0,0))),None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); s=.29; b=shade(edge(big(fur(j,gain=1.42,mix=.74)),trim=.3,ink=1.35*1/(s*2),soft=4)); ys=np.where(b[...,3].max(1)>120)[0]; f=lambda x,y:((x+8)/2,(y-120+8)/2); put('sit',b,s*2,(f(372,0)[0],ys[-1]/U),{'neck':f(372,166),'tail':f(118,455)})
+    j=cv2.resize(np.pad(j,((8,8),(8,8),(0,0))),None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); s=.29; b=shade(edge(big(fur(j,gain=1.34,mix=.72,to=(74,82,118))),trim=.3,ink=1.35*1/(s*2),soft=4)); ys=np.where(b[...,3].max(1)>120)[0]; f=lambda x,y:((x+8)/2,(y-120+8)/2); put('sit',b,s*2,(f(372,0)[0],ys[-1]/U),{'neck':f(372,166),'tail':f(118,455)})
     F_,C=face_parts(); at=(NECK[0],NECK[1]+PAD); put('face',F_,1,at); put('collar',C,1,at); put('ear',ear_part(0),1,(24,50)); put('earBack',ear_part(1),1,(24,50)); put('paw',paw_part(),.72,(6,38))
+    # the mushrooms: a cap (its walked-on top the point), and a stalk for the low ones and the tall one (its foot the point); lit and asleep
+    for lit in (1,0):
+        for nm,w,h,o in (('cap',200,150,'cap'),('stalkLow',156,92,'stalk'),('stalkTall',156,190,'stalk')):
+            q=np.asarray(shroom(w,h,lit,o)).astype(np.float32).copy(); q[...,:3]*=q[...,3:]/255; items.append((nm+('Lit' if lit else 'Dark'),q,1,((w+16)/2,4 if o=='cap' else h+4),{}))
+    q=np.asarray(load('ground/w3.webp').crop((0,2076,1530,2185))).astype(np.float32).copy(); q[...,:3]*=.82*q[...,3:]/255; items.append(('lip',q,1,(0,13),{}))
     # one sheet, by height
     crop=[]
     for name,o,k,at,more in items:
@@ -95,6 +100,9 @@ def main():
     sh[...,:3]/=np.maximum(sh[...,3:]/255,1e-3); im=Image.fromarray(np.clip(sh,0,255).round().astype(np.uint8)); os.makedirs(R+'src/assets/w3-310',exist_ok=True); im.save(R+'src/assets/w3-310/light-cat.webp',quality=90,method=6); im.save('/tmp/claude-0/s/977303329011/scratchpad/sheet.png') if os.path.isdir('/tmp/claude-0/s/977303329011/scratchpad') else None
     E_={k:[round(v[0]-NECK[0],1),round(v[1]-NECK[1],1),v[2],v[3]] for k,v in EYES.items()}
     open(R+'src/game/lightCatData.ts','w').write('/** Generated by reference/art/w3-cat/pack.py: the cat of 3-10 in parts, 2 dots a world px. x y w h: dots in the sheet; ox oy: its own point in it (world px): a body, the ground under his neck; face and collar, the middle of the collar; an ear, its root; the paw, the elbow. neck, tail: from that point */\n'
-      f"export const LIGHT_CAT_URL = new URL('../assets/w3-310/light-cat.webp', import.meta.url).href;\nexport interface CatPart {{ x: number; y: number; w: number; h: number; ox: number; oy: number; neck?: readonly number[]; tail?: readonly number[] }}\nexport const CAT_PARTS = {json.dumps(out,separators=(', ',': '))} as const satisfies Record<string, CatPart>;\n/** his eyes, from the middle of his collar: x, y, half as wide, half as high */\nexport const CAT_EYES = {json.dumps(E_)} as const;\n")
+      f"export const CAT_HALL_URL = new URL('../assets/w3-310/cat-hall.webp', import.meta.url).href;\nexport const LIGHT_CAT_URL = new URL('../assets/w3-310/light-cat.webp', import.meta.url).href;\nexport interface CatPart {{ x: number; y: number; w: number; h: number; ox: number; oy: number; neck?: readonly number[]; tail?: readonly number[] }}\nexport const CAT_PARTS = {json.dumps(out,separators=(', ',': '))} as const satisfies Record<string, CatPart>;\n/** his eyes, from the middle of his collar: x, y, half as wide, half as high */\nexport const CAT_EYES = {json.dumps(E_)} as const;\n")
+    # the hall: the Prowler's own lair with its mushrooms asleep, and World 3's rock under the floor. 1800 units wide, the floor 830 under its top
+    from scene import hall
+    pic=hall(1800,1180,830,0,.3,lip=False).convert('RGB').resize((2340,1534),1); q=np.asarray(pic).astype(np.float32); y=np.arange(1534)[:,None,None]; k=np.clip(y/420,0,1)**.8*np.clip((1533-y)/300,0,1); k=k*k*(3-2*k); pic=Image.fromarray(np.clip(q*k+np.array([20,24,48])*(1-k),0,255).astype(np.uint8)); pic.save(R+'src/assets/w3-310/cat-hall.webp',quality=80,method=6); print('hall',pic.size,os.path.getsize(R+'src/assets/w3-310/cat-hall.webp')//1024,'KB')
     print(W,H,os.path.getsize(R+'src/assets/w3-310/light-cat.webp')//1024,'KB')
 if __name__=='__main__': main()

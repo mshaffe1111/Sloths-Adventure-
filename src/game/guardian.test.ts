@@ -141,3 +141,18 @@ test('the end card stands in the upper third and never over whoever\'s head is u
   }
   assert.equal(endCardAt(844, 390, null).align, 'center');
 });
+test('the help line comes again while he still does not do it, for a row that asks: after three more misses or 20 s, three times at the most a round; and for no other row (the lead for S-1, 12-29)', () => {
+  const said = (q: ReturnType<typeof pure>) => q.all.filter((e) => e.what === 'word' && e.word.when === 'help').length, misses = (q: ReturnType<typeof pure>, n: number) => { for (let i = 0; i < n; i++) { q.miss(); q.run(GUARD.safe); } q.run(6); };
+  const q = pure({ helpAgain: true }); q.run(2); misses(q, 3); assert.equal(said(q), 1); misses(q, 2); assert.equal(said(q), 1); misses(q, 1); assert.equal(said(q), 2); for (let i = 0; i < 4; i++) misses(q, 3); q.run(60); assert.equal(said(q), GUARD.help.again.times);
+  // (his last heart, too: three in all)
+  q.g.life(); q.run(30); assert.equal(said(q), 3);
+  // (nothing done at all but standing there, a thumb down: by the clock. And who gets one in between has done it)
+  const c = pure({ helpAgain: true }); c.run(1 + GUARD.help.secs + 3); assert.equal(said(c), 1); c.run(GUARD.help.again.secs); assert.equal(said(c), 2); const d = pure({ helpAgain: true }); d.run(1 + GUARD.help.secs + 1); d.run(14); d.got(); d.run(14); assert.equal(said(d), 1);
+  // (a new round has its own three)
+  const o = pure(); o.run(2); for (let i = 0; i < 4; i++) misses(o, 3); o.run(60); assert.equal(said(o), 1);
+});
+test('a bubble never opens as a crumb of tiny writing, and sideways the end card is never over the hearts (the lead, 12-29)', () => {
+  const sizes: number[] = [], c = new Proxy({ canvas: { clientWidth: 844 }, globalAlpha: 1, measureText: (s: string) => ({ width: s.length * 11 }), scale: (k: number) => void sizes.push(k) } as Record<string, unknown>, { get: (o, k) => o[k as string] ?? (() => {}), set: () => true }) as unknown as CanvasRenderingContext2D;
+  for (const open of [0.05, 0.3, 0.7, 1]) bubble(c, 'Oh.', { x: 400, y: 200 }, { x: 0, y: 0, w: 844, h: 390, zoom: 1 }, open, 100); assert.equal(sizes.length, 4); assert.ok(sizes.every((k) => k >= 0.9 && k <= 1), sizes.join());
+  for (const x of [0.2, 0.35, 0.45, 0.5]) { const card = endCardAt(844, 390, { x0: x * 844 - 55, x1: x * 844 + 55, y0: 60 }); if (card.right < 120) assert.ok(card.top >= 40, `${x}: ${JSON.stringify(card)}`); }
+});

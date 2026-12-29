@@ -5,5 +5,5 @@ export function endCardAt(w: number, h: number, head: { x0: number; x1: number; 
   if (!head || head.y0 > top + tall || head.x1 < 0 || head.x0 > w) return { left: side, right: side, top, align: 'center' };
   // (he is up there: the wider side of him. Upright there is none, he fills it: over his head, or as high as it goes)
   if (h > w) return { left: side, right: side, top: Math.max(62, Math.min(top, Math.round(head.y0 - tall))), align: 'center' };
-  return head.x0 >= w - head.x1 ? { left: 84, right: Math.round(w - head.x0 + 14), top, align: 'center' } : { left: Math.round(Math.max(84, head.x1 + 14)), right: 18, top, align: 'center' };
+  return head.x0 >= w - head.x1 ? { left: 84, right: Math.round(w - head.x0 + 14), top, align: 'center' } : { left: Math.round(Math.max(84, head.x1 + 14)), right: 18, top: top + 26 /* (on that side the hearts stand over it, ENG-W89) */, align: 'center' };
 }
