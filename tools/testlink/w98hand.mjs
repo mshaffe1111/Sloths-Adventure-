@@ -6,7 +6,7 @@
  * One self-contained function: it is sent into the page as text.
  */
 export function hand98(e, route, who, seed) {
-  let n = 0, s = seed * 9301 + 7, wait = 0, idle = 1.5, last = null, tries = 0, back = 1, pressT = 0, hop = false, held = 0, lastX = 0, steps = 0, high = 0, high1 = 0, ph = 0, two = false, sent = -9, slow = 0, asks = false, flees = 0, fled = 0, stood = 0, came = -1, seek = null;
+  let n = 0, s = seed * 9301 + 7, wait = 0, idle = 1.5, last = null, tries = 0, back = 1, pressT = 0, hop = false, held = 0, lastX = 0, steps = 0, high = 0, high1 = 0, ph = 0, two = false, sent = -9, slow = 0, asks = false, flees = 0, fled = 0, stood = 0, came = -1, seek = null, least = 0;
   const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   const piece = () => e.pieces.find((q) => q.kind === 'behindHim'), lag = { late: 0.25, child: 0.3, never: 0.1, sure: 0.15, small: 0.5, flees: 0.25 }[who], kid = who === 'child' || who === 'small', queue = [];
   const see = () => { const p = e.player, q = piece(); return { t: e.gameTime, x: p.x + p.vx * slow, y: p.y, g: p.grounded, c: !!p.climbing, vy: p.vy, it: q.it.it && { ...q.it.it }, knot: q.it.knot, up: [...q.up], lit: [...q.it.lit], shy: q.it.shyT >= 0, burn: q.burn }; };
@@ -29,11 +29,11 @@ export function hand98(e, route, who, seed) {
     // (put back to the knot: from the first step of the way after it)
     if (q.it.count.zings > tries) { tries = q.it.count.zings; }
     if (now.burn > 0) { last = 'burn'; return out; }
-    if (last === 'burn') { last = null; came = q.it.t; high = high1 = ph = 0; /* (caught just as he came by the next knot: it is that one he is at now) */ { const k = route.findIndex((s) => s.knot === now.knot); if (k >= 0 && k + 1 > starts) starts = k + 1; } n = starts; look = true; wait = 0.5 + (kid ? rnd() : 0); idle = 0.8 + rnd() * 2.5; }
+    if (last === 'burn') { last = null; least = 0; came = q.it.t; high = high1 = ph = 0; /* (caught just as he came by the next knot: it is that one he is at now) */ { const k = route.findIndex((s) => s.knot === now.knot); if (k >= 0 && k + 1 > starts) starts = k + 1; } n = starts; look = true; wait = 0.5 + (kid ? rnd() : 0); idle = 0.8 + rnd() * 2.5; }
     // (he looks; what comes near him ends that)
     if (wait > 0) { wait -= 1 / 30; if (!old.it || (who !== 'never' && Math.hypot(old.it.x - now.x, old.it.y - now.y) > 190)) return out; wait = 0; }
     // (he fell short of where he was going: from the step before)
-    while (now.g && n > 0 && (n > starts || now.y > route[n - 1].y + 150) && route[n].board === undefined && (route[n].y <= route[n - 1].y || route[n - 1].climb) && now.y > Math.max(route[n].y, route[n - 1].y) + 20 && !route[n].climb) n--;
+    while (now.g && n > 0 && n > least && (n > starts || now.y > route[n - 1].y + 150) && route[n].board === undefined && (route[n].y <= route[n - 1].y || route[n - 1].climb) && now.y > Math.max(route[n].y, route[n - 1].y) + 20 && !route[n].climb) n--;
     // (he has run on without his thread, and a small light goes to its knot: back to it)
     if (q.it.afar && q.it.guide && now.g && route[n]?.knot !== now.knot) { const k = route.findIndex((a) => a.knot === now.knot); if (k >= 0 && k < n && Math.abs(now.y - route[k].y) < 60) { n = k; high = high1 = ph = 0; } }
     // (he goes round, and sees the gate open: he leaves the round there and then, if what follows him is not in between)
@@ -43,6 +43,9 @@ export function hand98(e, route, who, seed) {
     // (put back, and what he lit still burns: the gate of this storey stands open, or the steps he lit: he goes straight there, as anybody does who sees it)
     if (look && now.g) {
       look = false;
+      // (put back to a lantern that burns, storeys up: from there. And what burns already he need not light again: up past it)
+      if (q.it.rung) for (let a = starts; a < route.length && route[a].knot === undefined; a++) if (Math.abs(route[a].y - q.it.rung.floor) < 6) n = a;
+      if (route[starts].on) { const G = q.row.gates[route.slice(starts).find((s) => s.gate !== undefined).gate].by; let a = starts; while (route[a].on && G[a - starts] !== undefined && now.lit[G[a - starts]] > 0) a++; n = least = a; }
       const K = route[starts - 1];
       for (let a = starts; a < route.length && route[a].knot === undefined; a++) if ((route[a].gate !== undefined && !route[a].again && now.up[route[a].gate] >= 1 && K && route[a].y === K.y) || (route[a].lit !== undefined && now.lit[route[a].lit] > 0)) { n = a; break; }
     }
