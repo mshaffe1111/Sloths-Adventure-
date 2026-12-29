@@ -106,7 +106,7 @@ export interface Did { kind: FireKind; t: number; /** the lamp it is thrown for 
 export interface StandRun {
   /** when each lamp was lit (s in the piece's own time), or -1 */ lit: number[]; done: boolean; /** when he first stood at it */ since: number; next: number; turn: number; hits: number;
   /** so many in a row have gone by him and lit nothing */ wasted: number;
-  /** `rounds`: the last lamp here was lit by help */ byHelp: boolean; /** ... so many have had him there that cost a heart */ sore: number;
+  /** `rounds`: the last lamp here was lit by help */ byHelp: boolean; /** ... so many have had him there that cost a heart */ sore: number; /** ... the first of its kind has had him, and that was free */ taught: boolean;
   /** a coal has gone by under a wick of this stand */ under: boolean;
   /** he stopped before it, and it has begun for him there; and: he has been in it since */ called: boolean; been: boolean;
   /** `copies`: what he did here, since they last came; and what is to come, and when */ acts: Did[]; queue: Did[]; /** ... how often he has been asked, and when last */ asked: number; askedAt: number;
@@ -114,7 +114,7 @@ export interface StandRun {
 }
 /** the light goes first: this round, his next thing in it, and since when (s) it shows, waits for him, or is glad; how often it has shown it */
 export interface Play { round: number; i: number; phase: 'shows' | 'waits' | 'glad'; t: number; tries: number; thrown: boolean }
-export const newStand = (s: LampStand): StandRun => ({ lit: s.lamps.map(() => -1), done: false, since: -1, next: 0, turn: 0, hits: 0, wasted: 0, byHelp: false, sore: 0, under: false, called: false, been: false, acts: [], queue: [], asked: 0, askedAt: -9, play: { round: 0, i: 0, phase: 'shows', t: -1, tries: 0, thrown: false } });
+export const newStand = (s: LampStand): StandRun => ({ lit: s.lamps.map(() => -1), done: false, since: -1, next: 0, turn: 0, hits: 0, wasted: 0, byHelp: false, sore: 0, taught: false, under: false, called: false, been: false, acts: [], queue: [], asked: 0, askedAt: -9, play: { round: 0, i: 0, phase: 'shows', t: -1, tries: 0, thrown: false } });
 /** IS HE AT IT: from where it begins on; and once he has begun, as far back as its bumps can push him: it never leaves him standing there with nobody to answer him (READ-2, 12-27) */
 export const isAt = (s: LampStand, r: StandRun, him: { x: number; y: number }): boolean => him.x >= s.x0 || ((r.since >= 0 || r.called) && him.x > s.x0 - ROAD.reach && him.y > s.floor - 150 && him.y < s.floor + 130);
 /** how far before it who stops there has begun it (world x); and from where on it begins for everybody (the dark behind him comes a little later) */
