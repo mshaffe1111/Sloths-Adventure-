@@ -1,13 +1,14 @@
-"""9-7's pictures into one sheet: python3 pack.py <folder of trees.py, mount.py> <folder of ../w9-coat/cats.py: who sleeps here is 9-6's family> <repo or tree>   -> src/assets/w9/w9-bent.webp, src/game/bentPaintData.ts. 2.25 dots a px of the world"""
+"""9-7's pictures into one sheet: python3 pack.py <folder of trees.py, mount.py, smoke.py> <folder of ../w9-coat/cats.py: who sleeps here is 9-6's family> <repo or tree>   -> src/assets/w9/w9-bent.webp, src/game/bentPaintData.ts. 2.25 dots a px of the world"""
 import sys, json, os; from PIL import Image
 f, cats, repo = sys.argv[1:4]; D = 2.25; k = D / 3; P = []; A = json.load(open(f + '/at.json'))
 def add(n, i, ax, ay): P.append((n, i.resize((max(1, round(i.width * k)), max(1, round(i.height * k))), Image.LANCZOS), ax, ay))
 for n, (ox, oy, w, h) in A.items():
+    if n.startswith('sm-'): P.append((n, Image.open(f'{f}/{n}.png'), ox, oy)); continue  # (smoke.py: already in the sheet's own dots)
     i = Image.open(f'{f}/tr-{n}.png'); b = i.getchannel('A').point(lambda v: 255 if v > 5 else 0).getbbox(); b = (0, b[1], i.width, b[3]) if n in ('slim', 'old', 'crook') else b; add(n, i.crop(b), ox - b[0] / 3, oy - b[1] / 3)
 C = json.load(open(cats + '/at.json'))
 for n in ('asleep', 'ball'): add(n, Image.open(f'{cats}/body-{n}.png'), C[n][0] / 3, C[n][1] / 3)
 i = Image.open(f'{cats}/head-hood.png'); b = i.getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox(); add('head', i.crop(b), (174 - b[0]) / 3, (198 - b[1]) / 3)
-P.sort(key=lambda q: -q[1].height); W = 1400; x = y = h = 0; at = {}
+P.sort(key=lambda q: -q[1].height); W = 2040; x = y = h = 0; at = {}
 for n, i, ax, ay in P:
     if x + i.width + 4 > W: x, y, h = 0, y + h + 4, 0
     assert n not in at; at[n] = (x, y, i.width, i.height, ax, ay); x += i.width + 4; h = max(h, i.height)
