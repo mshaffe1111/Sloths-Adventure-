@@ -1,18 +1,35 @@
-# ENG-W5D, turnover (11:46 PM ET, Sun 12-27)
-**On t-eng-w5d**, no pull request. Code: 349bf723c90c10de9f1987433f47fc94fb769009. Stopped for the night on the lead's word. Nothing runs.
+# ENG-W5D: turnover, Monday 12/28, 8:20 PM ET
 
-## 9-8
-Played by the lead and on Matt's page. Draw check PASS. The whole list has 8 reds, all of 9-8: REPORT.md, "12-27, night", with their roots. Two of them (7, 8) wait for a word of the lead.
+Branch `t-eng-w5d`. Three things live on it, kept apart.
 
-## NEXT, in this order unless the lead says another
-1. **The vines in four live levels**, on the page by touch, from both sides, both ways up: 1-4, 1-10, 3-7, 10-2. One line a level to the lead: what he takes now, what he took before (before = c730e43e0400bff73a5c5ecae9d3c4092b49e033, in a worktree of its own). scripts-1228/vinepage.cjs.txt does it and was NEVER run yet; vines2.mts.txt works the picks out without a page.
-2. **9-8's reds**: the hand into tools/inspect/wayHands.ts (2 to 5), the goal words (6), the vines beside their ledges (1; then play it again on the page), 7 and 8 after the lead's word.
-3. **9-9** (toy w99: The whole, or a room). Five rooms and a knock. Without a page: sure 1:43 to 1:50, late 1:58 to 2:03, child 2:29 to 2:42, nobody stuck. The late hand on the page 2:10 sideways, 2:18 upright, earlier on 12-27. To do: page plays both ways up on a quiet machine (scripts-1228/p99.sh.txt), pictures, the gray to the lead, then DIRECT-59 reads it cold. Open after that: its goal words, Dot's four lines (way.9-9), LEVEL_99 in world9.ts, 9-1's stick for the stand-in, the paint.
+| What | Hash | State |
+|---|---|---|
+| 9-8, the good one | `7bd9e99880a121d846a31222672ca5f08fc519eb` | touch-free; played by the lead; on Matt's page |
+| 9-8, the price of a catch | `9514c0b7e5a6eeb3475f62cdfd40c2a4b9737bbc` | touch-free, OPEN, four of its own tests red: do not take it |
+| The touch for the whole game | `5c6a913cabdb9f4debe5c92265823a41b97c7eec` | not for 0.10.30; 9-8 in it is 7bd9e99880's |
 
-The scripts in scripts-1228/ are saved as .txt; they name my old scratch folder at the top, so set that path first.
+The branch's tip holds the touch. The open 9-8 commit is reachable from it, but its content is not in it.
 
-## Not done
-No real thumb on a real phone; the sounds not listened to; tierBots.test.ts not run after the vine change.
+## 9-8 at 7bd9e99880
+- Its own three test files green (67), types, draw check 372 and 293 of 400, quick player 124 s, gentle 121.
+- Lock against main 0.10.29: 101 of 102 stages unchanged, only 9-8 differs.
+- **The whole test list has not run through on it**: 3 of 24 parts, none red, then stopped.
+- Whole headless plays within 240 s: finger 0.10 s late, 24 of 24 on both settings; 0.17 s late, Easy 24 of 24, Normal 18 of 24.
+- Rules made today: it never rests over 3 s while way of his is left (not while it first sits before him, not in the last room); put back, nothing has him for 2.5 s; helped (third catch, Easy second) it reaches less than half as far and keeps its time; a shut gate calls its dark lantern every 5 to 6 s; an open flower shelters him 2.5 s.
+- A longer lead after a catch, and a slower light, were both tried and made it worse.
 
-## Not mine, seen on the way
-tools/perf/filelist.mjs fails: src/assets/hero/hero-story.webp is on no level's list and not in filelist.nolevel.json. It is so on main b1670be5f too.
+## The price of a catch (open)
+The lead's order: a catch costs about 6 s of work done again at the most. Forced catches in every room, mean / worst, before and now:
+turn 7.7 / 13.2 and 1.7 / 2.5; hop 11.1 / 55.5 and 2.4 / 4.5; slide 7.3 / 17.1 and 1.9 / 3.7; round 10.7 / 21.3 and 2.9 / 6.1; under 6.7 / 11.4 and 2.6 / 4.4; run 5.1 / 7.7 and 3.0 / 4.6; shaft 7.8 / 11.6 and 5.0 / 7.1.
+The shaft's gain is the playing hand's too: it now climbs past lamps that burn.
+Red: "he stands still anywhere", "no more than three without help", "it looks into the lamp" (these three look like the old rule written down; not yet checked one by one) and "he catches his breath" (knot 3, at 360): NOT understood.
+
+## The touch
+Lost of 1,000 uneven strokes, live game / now: lets go of a vine 321 / 57, from rest 563 / 36; takes it at its foot 146 / 4, slowly 286 / 0; second thumb's flick 394 / 20; pull down on the ground 378 and on a rope 381 / 5 of 4,000; second thumb's pull on a rope 820 / 0.
+Not meant: a child's short leaning climbing strokes let go 67 / 0. All other rows 0, but one creep on a rope in 4,000.
+- 715 touch tests green on the same game code; 148 of them again on the commit.
+- Open: the tables on live levels (`tools/qa/liveStrokes.ts`). Vine 1-4, ground 1-7, 4-10, 6-1, 7-4 and air 1-7 run on the new touch only, 40 strokes a row; rope 3-5 (ropes are 180 px wide, the tool asks for 240), 8-7 (he hangs in a gap of the sleepwalk piece, not on a claw root), 7-4's head, 5-6's cloth and World 6's water are not set down yet. In that first run 1-4 showed 4 of 40 let-gos by climbing strokes and 2 of 40 by creeps, and 4-10 lost 10 of 40 pulls: not explained.
+- Open: before/after on live levels, whole late and child plays, the recorded touches (not begun, nothing of them read), whole list and lock, a page play. No real thumb.
+
+## First step tomorrow
+9-8's price of a catch: the four red tests, the fourth first. Then its page plays, whole list (in parts, under two hours a run) and lock. Then the live tables. After that 9-9.
