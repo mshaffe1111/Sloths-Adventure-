@@ -55,6 +55,8 @@ export class PlateRoad {
   had = 0;
   /** how often he has missed a hop and come down on the net; how long it has been up (s; NaN: not yet); how long he has stood where he is (s) */
   missed = 0; netted = NaN; private stood = 0; private waited = 0;
+  /** he has been at the road's turn: from then on a life lost begins there (its flag), and the way out stays as it is */
+  turned = false;
   /** landings, and falls, for the tests */
   landed = 0; fell = 0;
   constructor(readonly row: RoadRow, readonly easy: boolean) { this.steps = this.fresh(); this.lizard = this.sits(); this.starts(); }
@@ -78,8 +80,14 @@ export class PlateRoad {
   /** the way the lizard hops now */
   get way(): 1 | -1 { const r = this.row.lizard!, k = r.takes[this.went], b = k === undefined ? r.home : this.row.plates[k]; return b.x < this.lizard!.x0 ? -1 : 1; }
   get hold(): number { return this.easy ? FLIP.hold.easy : FLIP.hold.normal; }
-  /** a life lost: the road as it was */
-  again(tiles: ReadonlyArray<Platform | undefined>) { this.steps = this.fresh(); this.lizard = this.sits(); this.starts(); this.netted = NaN; this.on = -1; this.last = null; for (const q of tiles) if (q) q.broken = false; }
+  /** a life lost: the road as it was; once he has been at the turn, only the way back: the plates of the way out as he left them, all there, and the lizard at home, for nobody waits for him back there (ENG-W9FIRE's thumb stood 200 s) */
+  again(tiles: ReadonlyArray<Platform | undefined>) {
+    const l = this.row.lizard, old = this.steps; this.steps = this.fresh(); this.lizard = this.sits(); this.starts();
+    if (this.turned && l) {
+      const back = new Set([...(this.row.chase?.by ?? []), ...(this.row.net?.plates ?? []), ...(this.row.net?.on ?? [])]); old.forEach((s, k) => { if (!back.has(k)) this.steps[k].red = s.red; });
+      this.went = l.takes.length + 1; this.lizard = { phase: 'home', t: 0, x: l.home.x, y: l.home.y, x0: l.home.x, y0: l.home.y };
+    }
+    this.netted = NaN; this.on = -1; this.last = null; for (const q of tiles) if (q) q.broken = false; }
   /** one step; `standing`: the platform he stands on. True as the lava has him */
   step(dt: number, p: Him, standing: number, tiles: ReadonlyArray<Platform | undefined>, floors: readonly Platform[]): boolean {
     const i = p.grounded ? tiles.findIndex((q) => q && q.id === standing) : -1;
@@ -93,6 +101,7 @@ export class PlateRoad {
     } else {
       this.off += dt;
       const f = p.grounded ? floors.find((q) => q.id === standing && q.y < this.row.lava) : undefined;
+      if (f && this.row.chase && p.x > this.row.chase.home.x - 60 && Math.abs(f.y - this.row.chase.home.y) < 200) this.turned = true;
       if (f) { this.on = -1; this.last = { x: Math.max(f.x + Math.min(PLATE.inside, f.width / 2), Math.min(f.x + f.width - Math.min(PLATE.inside, f.width / 2), p.x)), y: f.y }; }
     }
     this.steps.forEach((s, k) => {

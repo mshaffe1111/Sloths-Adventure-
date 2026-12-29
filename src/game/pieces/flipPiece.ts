@@ -257,7 +257,7 @@ export class FlipPiece implements StagePiece {
   }
   hurts(host: PieceHost): PieceHurt | null { if (!this.hurt) return null; this.hurt = false; return { amount: 1, fromX: host.player.x, hold: true }; }
   /** A RUN THE PHONE CUT OFF goes on at a flag, and every flag stands on a road: the wall that road goes to; those before it are done */
-  forFlag(): number[] { return [this.walk ? this.k + 1 : this.k]; }
+  forFlag(): number[] { const k = this.walk ? this.k + 1 : this.k; return [k, this.roads[k]?.turned ? 1 : 0]; }
   restored(host: PieceHost, held: readonly number[]) {
     const to = held[0] ?? 0; if (!(to > 0 && to < this.rows.length) || !this.roads[to]?.row.from) return;
     this.walls.length = this.up.length = 0;
@@ -265,7 +265,7 @@ export class FlipPiece implements StagePiece {
       const w = new FlipWall(i && !this.rows[i].road ? this.over1(this.walls[i - 1].row, this.rows[i], this.walls[i - 1].place(this.rows[i - 1].start ?? 0).x) : this.rows[i], this.easy);
       w.whole = true; for (const s of w.steps) s.red = false; w.it = w.mate = w.lizard = null; this.walls.push(w); this.up.push(9);
     }
-    this.k = to - 1; this.walk = true; this.lift = null; this.lava = this.roads[to]!.row.lava; this.give(host);
+    this.k = to - 1; this.walk = true; this.lift = null; this.lava = this.roads[to]!.row.lava; if (held[1]) { this.roads[to]!.turned = true; this.roads[to]!.again([]); } this.give(host);
   }
   /** where a wall stands over the last: its first step right over `x`, all of it clear of that one */
   private over1(last: FlipRow, r: FlipRow, x: number): FlipRow { const S = r.steps[r.start!]; return moved(r, x - S.x, Math.min(...last.steps.map((q) => q.y)) - RISE.clear - Math.max(...r.steps.map((q) => q.y))); }

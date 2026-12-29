@@ -46,3 +46,11 @@ test("World 9's stopwatch lies out at the end of the first road, past the way up
   }
   setDifficulty('normal');
 });
+test('both lines the road says are heard in the game, each where it belongs: Dot as he walks up to the first plate, Flicker as he rests on the last road, and neither before', () => {
+  for (const s of SETS) {
+    const { r, f } = open(s), T = tower95(s), G: string[] = [], cb = (r.e as unknown as { callbacks: { onGuide?: (t: string, secs: number, gone?: boolean) => void } }).callbacks, was = cb.onGuide; cb.onGuide = (t, secs, gone, ...more: unknown[]) => { if (!gone) G.push(t); (was as ((...a: unknown[]) => void) | undefined)?.(t, secs, gone, ...more); };
+    for (let k = 0; k < 90; k++) r.frame({}); assert.ok(!G.some((t) => t === WORDS_95.tip || t === WORDS_95.flicker), 'not while he only stands there'); for (let k = 0; k < 90 && r.p.x < 460; k++) r.frame({ right: true }); for (let k = 0; k < 30 * 8; k++) r.frame({}); assert.ok(G.includes(WORDS_95.tip), `${s}: ${G.join(' | ')}`); assert.ok(!G.includes(WORDS_95.flicker));
+    f.restored((r.e as unknown as { pieceHost: Parameters<FlipPiece['restored']>[0] }).pieceHost, [8]); const a = T.rows[8].road!.from!; Object.assign(r.p, { x: a.x + 20, y: a.floor - 1, vx: 0, vy: 0 }); for (let k = 0; k < 120 && r.p.x < T.rest.x + 60; k++) r.frame({ right: true }); for (let k = 0; k < 30 * 10; k++) r.frame({}); assert.ok(G.includes(WORDS_95.flicker), `${s}: ${G.join(' | ')}`);
+  }
+  setDifficulty('normal');
+});

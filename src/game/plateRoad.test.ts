@@ -184,9 +184,21 @@ test('A LOST LIFE, and all of them: he is at the wall he was at, never at the fi
     for (const to of T.rows.map((q, i) => (q.road?.from ? i : -1)).filter((i) => i > 0)) {
       const r = new RealPlay(LEVEL_95, 1), f = of(r), e = r.e as unknown as { pieceHost: Parameters<FlipPiece['restored']>[0] }, a = T.rows[to].road!.from!; Object.assign(r.p, { x: a.x + 95, y: a.floor - 1, vx: 0, vy: 0 });
       f.restored(e.pieceHost, [to]); for (let i = 0; i < 10; i++) r.frame({});
-      assert.deepEqual([f.k, f.walk, f.on, f.walls.length, f.walls.every((w) => w.whole && !w.reds)], [to - 1, true, false, to, true], `wall ${to + 1}`); assert.deepEqual(f.forFlag(), [to]); assert.ok(r.p.grounded);
+      assert.deepEqual([f.k, f.walk, f.on, f.walls.length, f.walls.every((w) => w.whole && !w.reds)], [to - 1, true, false, to, true], `wall ${to + 1}`); assert.deepEqual(f.forFlag(), [to, 0]); assert.ok(r.p.grounded);
       assert.ok(home(r, 420), `from the flag before wall ${to + 1}: not home, at wall ${f.k + 1}`);
     }
+    // (THE FLAG AT THE LONG ROAD'S TURN: the way out as he left it, all of it there; the lizard is at home, not back at its start where he would wait for it for ever; and he gets home from there, though he comes down on the way out)
+    { const to = T.rows.findIndex((q) => q.road?.chase), R = T.rows[to].road!, C = R.chase!.home, turn = T.flags.find((q) => Math.abs(q.x - C.x) < 260 && q.floor > C.y)!; assert.ok(turn, 'a flag at the turn');
+      for (const cut of [false, true]) {
+        const r = new RealPlay(LEVEL_95, 1), f = of(r), e = r.e as unknown as { pieceHost: Parameters<FlipPiece['restored']>[0]; checkpoint: { x: number }; respawnAtCheckpoint(a: string, b: boolean, c: boolean, d: string): void }, go = (x: number, y: number) => { Object.assign(r.p, { x, y: y - 1, vx: 0, vy: 0 }); for (let i = 0; i < 10; i++) r.frame({}); };
+        if (cut) { go(turn.x, turn.floor); f.restored(e.pieceHost, [to, 1]); r.frame({}); }
+        else {
+          go(R.from!.x, R.from!.floor); f.restored(e.pieceHost, [to]); for (const k of R.lizard!.takes) f.roads[to]!.steps[k].red = true; go(turn.x, turn.floor); assert.ok(Math.abs(e.checkpoint.x - turn.x) < 2); assert.deepEqual(f.forFlag(), [to, 1]); go(R.plates[R.net!.on[1]].x, R.plates[R.net!.on[1]].y);
+          e.respawnAtCheckpoint('hurt', true, true, 'loss'); for (let i = 0; i < 30; i++) r.frame({}); assert.ok(Math.abs(r.p.x - turn.x) < 60 && Math.abs(r.p.y - turn.floor) < 2, 'he is at the turn');
+        }
+        const road = f.roads[to]!; assert.deepEqual([road.lizard!.x, road.lizard!.y, road.it!.phase, road.hidden(R.net!.plates[0])], [R.lizard!.home.x, R.lizard!.home.y, 'away', true]); assert.ok(road.steps.every((s) => s.there)); if (!cut) assert.ok(R.lizard!.takes.every((k) => road.steps[k].red), 'the plates it took stay as they were');
+        const low = R.plates[R.lizard!.takes[6]]; go(low.x, low.y); assert.ok(home(r, 420), `${cut ? 'cut off' : 'a life lost'}: not home, at ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}`);
+      } }
     // (the flag, then three hearts at the eighth wall: he is at the eighth wall)
     const r = new RealPlay(LEVEL_95, 1), f = of(r), e = r.e as unknown as { pieceHost: Parameters<FlipPiece['restored']>[0]; checkpoint: { x: number; y: number }; lives: number; respawnAtCheckpoint(a: string, b: boolean, c: boolean, d: string): void }, to = 7, a = T.rows[to].road!.from!;
     Object.assign(r.p, { x: a.x + 95, y: a.floor - 1, vx: 0, vy: 0 }); f.restored(e.pieceHost, [to]); for (let i = 0; i < 10; i++) r.frame({}); assert.ok(Math.abs(e.checkpoint.x - (a.x + 95)) < 2 && Math.abs(e.checkpoint.y - a.floor) < 90, 'the last flag is that before the eighth wall');

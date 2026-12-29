@@ -96,7 +96,7 @@ export function tower95(s: Setting): Tower95 {
   // road 2: the lizard goes ahead. Two plates at each place, one over the other; it takes one of them. (Under the turn only the low one: the way back hangs over it, and he struck his head)
   r = y - T.head;
   head(r);
-  const gaps = [130, 140, 150, 150, 160, 150, 160, 150].map(g), takes: number[] = [], lanes: PlateSpot[] = [], high = 96;
+  const gaps = [130, 140, 150, 150, 160, 150, 135, 130].map(g), takes: number[] = [], lanes: PlateSpot[] = [], high = 96;
   let px = side + 250, py = r;
   gaps.forEach((gap, i) => { px += gap; if (i % 3 === 2 || i > 5) py -= 30; /* (the last ones climb: so the way back lies out of reach over the way out, but by the turn; ENG-W9FIRE's thumb got up there by accident) */ lanes.push({ x: px + 47, y: py, black: true }, ...(i < 6 ? [{ x: px + 47, y: py - high, black: true as const }] : [])); takes.push(i < 6 ? 2 * i + [0, 1, 1, 0, 1, 0][i] : 6 + i); px += FLIP.w; });
   const t2 = { x: px + g(130), y: py - 40 };
@@ -147,7 +147,7 @@ export function level95Layout(s: Setting): DirectLayout {
       name: 'the tower', x0: 0, x1: T.right, floors: t.floors, flips: t.rows, petals: t.petals, flags: t.flags, ...(t.hearts.length ? { hearts: t.hearts } : {}),
       // (World 9's stopwatch, out at the end of the first road; and Flicker, on the last, where nothing hunts him)
       finds: [{ id: 'w9_keepsake', ...t.find }], fireflies: {}, /* (he rides on the strap) */
-      says: [{ x: 0, text: WORDS_95.tip }, { x: t.rest.x, text: WORDS_95.flicker, story: 'Flicker', band: [t.rest.floor - 130, t.rest.floor + 30], passX: t.rest.x + 420 }],
+      says: [{ x: 300, text: WORDS_95.tip, teach: true, passX: 1190 }, { x: t.rest.x, text: WORDS_95.flicker, story: 'Flicker', band: [t.rest.floor - 60, t.rest.floor + 80] /* (it is measured 48 px under his feet) */, passX: t.rest.x + 700 }],
     }],
   };
 }
