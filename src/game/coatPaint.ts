@@ -114,5 +114,5 @@ export function paintPaw(g: G, x: number, tip: number, has: boolean): void { sta
 let cool: HTMLCanvasElement | null = null;
 export function paintCloud(g: G, x: number, y: number, w: number, t: number): void {
   if (!cool) { cool = document.createElement('canvas'); cool.width = cool.height = 64; const c = cool.getContext('2d')!; for (let j = 0; j < 64; j++) for (let i = 0; i < 64; i++) { const u = Math.min(1, Math.min(i, 63 - i) / 14), a = u * u * (3 - 2 * u) * (0.05 + 0.25 * (j / 63) ** 1.6); c.fillStyle = `rgba(52,54,84,${a.toFixed(3)})`; c.fillRect(i, j, 1, 1); } }
-  g.drawImage(cool, x - w * 0.62, y - 165, w * 1.24, 166); drawShadeW9(g, x, y, w * 1.3, 1); stampAt(g, 'cloud', x + 3 * Math.sin(t * 0.7), y - 182 + 3 * Math.sin(t * 1.1), (w / 160) * 1.05);
+  g.drawImage(cool, x - w * 0.62, y - 165, w * 1.24, 166); drawShadeW9(g, x, y, w * 1.3, 1); const k = (w / 160) * 1.05, wob = Math.sin(t * 2.3); g.save(); g.translate(x + 4 * Math.sin(t * 0.7), y - 182 + 3 * Math.sin(t * 1.1)); g.rotate(0.022 * Math.sin(t * 1.7)); stampAt(g, 'cloud', 0, 0, k * (1 + 0.022 * wob), k * (1 - 0.03 * wob)); g.restore(); /* (it wobbles: nobody has ever asked it for shade before) */
 }
