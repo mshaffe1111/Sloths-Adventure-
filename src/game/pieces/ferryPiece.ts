@@ -42,8 +42,8 @@ export const FERRYMAN: GuardianCast = {
   // THE TEETH ARE ALWAYS IN THE PICTURE: from him to the jaws' tip; and the liana, when he may be thrown to it
   look(g, p, view): FocusBox | null {
     const f = of(g), R = f.row, F = FERRY, two = g.i === 1; if (p.x < R.x + F.bank - 330) return null;
-    const flies = two && ((g.round as FerryRule).hangs || p.y < R.y - 150), high = two ? (flies ? Math.min(R.y - 190, p.y - 110) : R.y - R.vine.up - 10) : R.y - 190;
-    return { x0: Math.min(p.x - 40, R.x + F.root - 20), x1: R.x + F.tip, y0: high, wide: view.h > view.w ? 1.5 : 1.2, y1: flies ? R.y + 60 : R.water + (two ? 24 : 50), rate: 2.6 };
+    const flies = two && ((g.round as FerryRule).hangs || p.y < R.y - 150), high = two ? Math.min(R.y - R.vine.up - R.vine.long - 34, flies ? p.y - 110 : Infinity) : R.y - 190;
+    return { x0: Math.min(p.x - 40, R.x + F.root - 20), x1: R.x + F.tip, y0: high, wide: view.h > view.w ? 1.5 : 1.2, y1: two ? R.water + 6 : R.water + 50, rate: 2.6 };
   },
   hears(e, host, g) { if (e.what === 'got') sound.playRoadStep([0, 4, 7][Math.min(2, g.have - 1)] ?? 0); else if (e.what === 'won') sound.playRoadStep(12); else if (e.what === 'moment' && e.name === 'rolls') { sound.playSplash(); host.shake(0.3); } },
   knows(g, him): GuardDoes {
@@ -68,11 +68,11 @@ export class FerryPiece extends GuardianPiece {
   get f(): Ferry { return this.rule.f; }
   private floor(host: PieceHost): Platform { return host.platforms.find((q) => q.id === this.laid.id)!; }
   /** the bank and the liana, where the river has them now */
-  private passes() { if (this.bank) this.bank.x = this.bankX - this.gone; this.liana.x = this.vineX + GOES.by - this.gone; }
+  private passes() { if (this.bank) this.bank.x = this.bankX - this.gone; this.liana.x = this.vineX + GOES.by - this.gone; this.f.sinks = Math.max(0, Math.min(1, this.gone / 160)); }
   /** the frame's step, and what it brought: the next round's back lies as this one's lay */
   private frame(dt: number, host: PieceHost) {
     super.step(dt, host); const f = this.f; if (f === this.seen) return;
-    if (f.round > this.seen.round) { f.angle = this.seen.angle; f.turn = this.seen.turn; } this.seen = f; this.fetched = false;
+    if (f.round > this.seen.round) { f.angle = this.seen.angle; f.turn = this.seen.turn; } this.seen = f; this.fetched = false; this.passes();
   }
   step(dt: number, host: PieceHost): void {
     const f = this.f, g = this.g, R = f.row, F = FERRY, p = host.player, fl = this.floor(host);
@@ -86,7 +86,7 @@ export class FerryPiece extends GuardianPiece {
     // HE SWIMS: from the bank to the liana, from the liana to the village
     const goal = GOES.by * Math.min(2, g.i + (g.part === 'seam' && !hangs && (g.i > 0 || g.t > 0.6) ? 1 : 0)), left = goal - this.gone; if (left > 0) { this.speed = Math.min(GOES.fast, this.speed + GOES.sets * dt, Math.max(60, Math.sqrt(2 * GOES.sets * left))); const by = Math.min(left, this.speed * dt); this.gone += by; this.ran += by; this.passes(); } else this.speed = 0;
     // (won, and he is not on the back: the tail throws him on to it, for the bank goes)
-    if (g.part === 'seam' && !this.fetched && f.s(p.x) < F.rest && p.grounded) { this.fetched = true; this.push = 1; sound.playWhoosh(); this.fling(F.spat, 1000, 0, f.s(p.x)); }
+    if (g.part === 'seam' && !this.fetched && f.s(p.x) < F.rest - 16 && p.grounded) { this.fetched = true; this.push = 1; sound.playWhoosh(); this.fling(F.spat, 1000, 0, f.s(p.x)); }
     if (on && f.slip) p.x += f.slip * dt;
     // (his tail stands up: who is on the back stays on it. And over the neck he goes only where the teeth are)
     this.stood += ((f.stands ? 1 : 0) - this.stood) * Math.min(1, dt * 9); const edge = R.x + F.rest, neck = R.x + F.teeth; if (!f.stands) this.inside = false; else if (p.x >= edge) this.inside = true; else if (this.inside) { p.x = edge; if (p.vx < 0) p.vx = 0; }
@@ -148,8 +148,8 @@ export class FerryPiece extends GuardianPiece {
     c.fillStyle = belly; c.beginPath(); c.moveTo(F.root + 40, 76); c.quadraticCurveTo(0, 122, F.neck - 16, 84); c.quadraticCurveTo(0, 92, F.root + 40, 76); c.fill();
     c.fillStyle = dark; for (let x = F.root + 14; x < F.neck - 10; x += 34) { c.beginPath(); c.moveTo(x, 1); c.lineTo(x + 13, 13); c.lineTo(x + 26, 1); c.closePath(); c.fill(); }
     // the head: turned back over his shoulder on a bent neck, the mouth opens to who is on his back; else it lies before him
-    const face = this.face, turn = 1 - 2 * face; if (face > 0.05) { c.save(); c.lineCap = 'round'; for (const [w, col] of [[66, dark], [60, body]] as const) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(F.neck - 24, 46); c.quadraticCurveTo(F.neck + 70 * face, 62, F.neck + 88 * face, 26); c.stroke(); } c.restore(); }
-    c.translate(F.neck + 4 + 92 * face, 26 - 6 * face); c.scale(Math.abs(turn) < 0.12 ? 0.12 * (turn < 0 ? -1 : 1) : turn, 1); c.rotate(-0.16 * up * (1 - face) - (f.mode === 'air' ? 0.1 + 0.05 * Math.sin(t * 30) * this.shake : 0) + (f.mode === 'done' ? 0.1 : 0)); if (f.holds) { const q = 1 + 0.07 * Math.sin(t * 38); c.scale(q, 2 - q); } const j = f.jaws, L = F.tip - F.neck - 6;
+    const face = this.face, turn = 1 - 2 * face; const lifts = Math.max(0, Math.sin(a)) * F.neck * 0.5 * face; if (face > 0.05) { c.save(); c.lineCap = 'round'; for (const [w, col] of [[66, dark], [60, body]] as const) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(F.neck - 24, 46); c.quadraticCurveTo(F.neck + 70 * face, 62 - lifts * 0.6, F.neck + 88 * face, 26 - lifts); c.stroke(); } c.restore(); }
+    c.translate(F.neck + 4 + 92 * face, 26 - 6 * face - lifts); c.rotate(-0.6 * a * face); c.scale(Math.abs(turn) < 0.12 ? 0.12 * (turn < 0 ? -1 : 1) : turn, 1); c.rotate(-0.16 * up * (1 - face) - (f.mode === 'air' ? 0.1 + 0.05 * Math.sin(t * 30) * this.shake : 0) + (f.mode === 'done' ? 0.1 : 0)); if (f.holds) { const q = 1 + 0.07 * Math.sin(t * 38); c.scale(q, 2 - q); } const j = f.jaws, L = F.tip - F.neck - 6;
     const tooth = (x: number, y: number, d: number) => { c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(x - 7, y); c.lineTo(x, y + d); c.lineTo(x + 7, y); c.closePath(); c.fill(); c.lineWidth = 1.5; c.stroke(); c.lineWidth = 3; };
     if (j > 0.03) { c.fillStyle = '#3a2f33'; c.beginPath(); c.moveTo(0, 18); c.lineTo(L, 18); c.lineTo(L * Math.cos(j * 1.05), -L * Math.sin(j * 1.05)); c.closePath(); c.fill(); }
     c.fillStyle = body; c.beginPath(); c.moveTo(-16, 10); c.lineTo(L - 8, 14); c.quadraticCurveTo(L + 8, 26, L - 14, 38); c.quadraticCurveTo(L * 0.4, 58, -20, 52); c.closePath(); c.fill(); c.stroke(); for (let x = 22; x < L - 14; x += 19) tooth(x, 13, -15);

@@ -46,11 +46,21 @@ export const SUN = {
   find: { side: 60, over: 90 },
   /** THE THROW FORGIVES: a leap so shortly before the leaf would fold throws him too (s); it stirs so long before that (s), to be seen; and where only the throw gets him on, a leaf folds so much slower (s) */
   early: { leap: 0.28, stirs: 0.4, slower: 0.3 },
+  /** and so shortly after it has shut (s): his thumb was on its way (0.2, and the frame a flick takes to reach him) */
+  after: 0.24,
+  /** DOT'S CARD about the throw stands, or one that says "I'll wait!": the shadow stands, and the leaf he is on; so long at most once it lies there, and so long while she brings it (s). Then the leaf shakes anew */
+  card: { lies: 3, comes: 1.5 },
+  /** UP THE GOLDEN TREE (the climbs): a leaf shakes so much longer before it shuts (s). There every hop hangs on seeing it shake, and a child sees it, thinks, and jumps half a second later (READ-2 and ENG-BOTS2, 12-26) */
+  climb: 0.6,
   /** the throw's lesson helps him after he fell short so often */
   short: 2,
   /** THE THROW HE HAS NOT NOTICED: from a leaf with nothing over it in his own reach (`reach`, px) he leapt before it folded, and so often at one tree: from then on its leaves tremble so much longer (s), and where
    *  he needs the throw the shadow is at his leaf almost as he lands (so many times as fast): his next leap is the one that throws him, and he sees it */
-  often: { missed: 5, holds: 0.6, by: 7, reach: 190 },
+  often: { missed: 5, /* (up the golden tree: he fell there so often. It was five; a slow thumb lost five tries on each of two trees, 12-26) */ fell: 2, holds: 0.6, by: 7, reach: 190 },
+  /** for a leaf he stands on it comes so far past its middle (px) */
+  comes: 60,
+  /** and when he has stood there still so long (s) it comes so many times as fast: he waits to be thrown, and it lets him wait no longer than a child does */
+  stays: { after: 1.5, by: 2 },
   /** he takes a petal so near (px) */
   near: 46,
   /** a leaf is so wide unless it says otherwise, and so thick (px) */
@@ -58,9 +68,9 @@ export const SUN = {
 } as const;
 /** a tree: its bough never folds. `edge`: at its bough's height the shadow's edge comes no farther than here before he is at this tree; `v`, `lean`: how it comes on from here. `trunk`: a great trunk stands before
  *  the sun: its shadow, so wide, goes so far ahead of the hill's, and between the two there is light once more: what it shut opens again */
-export interface SunTree { /** THE FIRST THAT IS SEEN OF THE SHADOW is here: till now it was far behind; it lets go of the hill's foot as he stands here, and comes (SUN.wakes) */ wakes?: true; /** A QUIET PLACE: while this is his last tree the shadow comes to its place at the door and no farther, however long he stays */ rest?: true; /** however early he is, the shadow is at its place (`edge`) by the time he has looked: he sees the low way go */ comes?: true; /** (SUN.close) */ close?: true; /** THE THROW'S LESSON: one leaf over ground, and the next bough so high that only the leap off it as it folds gets him there; on the ground under it he is at home, and the sun comes back for him */ throws?: true; x: number; y: number; w?: number; edge: number; v?: number; lean?: number; trunk?: { ahead: number; wide: number; /** its near edge stays where it is: a crown over the way, and the high leaves lie dark from the first */ stays?: true }; /** there is ground under the way on from here, at this height: who falls loses nothing */ ground?: number; /** the vine on the way on from here (laid by the level) */ vine?: { x: number; top: number; bottom: number } }
+export interface SunTree { /** the ways on from here that are no leaves: ledges of wood, which no light opens and no dark shuts (the hollow's) [middle, top] */ ledges?: ReadonlyArray<{ x: number; y: number }>; /** THE FIRST THAT IS SEEN OF THE SHADOW is here: till now it was far behind; it lets go of the hill's foot as he stands here, and comes (SUN.wakes) */ wakes?: true; /** A QUIET PLACE: while this is his last tree the shadow comes to its place at the door and no farther, however long he stays */ rest?: true; /** however early he is, the shadow is at its place (`edge`) by the time he has looked: he sees the low way go */ comes?: true; /** (SUN.close) */ close?: true; /** THE THROW'S LESSON: one leaf over ground, and the next bough so high that only the leap off it as it folds gets him there; on the ground under it he is at home, and the sun comes back for him */ throws?: true; x: number; y: number; w?: number; edge: number; v?: number; lean?: number; trunk?: { ahead: number; wide: number; /** its near edge stays where it is: a crown over the way, and the high leaves lie dark from the first */ stays?: true }; /** there is ground under the way on from here, at this height: who falls loses nothing */ ground?: number; /** the vine on the way on from here (laid by the level) */ vine?: { x: number; top: number; bottom: number } }
 export interface LeafRow { /** its middle, its top */ x: number; y: number; w?: number; way?: 'on' | 'up'; /** the tree whose question it is */ of?: number; /** it trembles so much longer than the others before it shuts (s) */ holds?: number; petal?: true; /** the last ones: they stay open when the light is gone, and shut one after another */ kept?: true; /** on the way out: shut in the night, and open while the lights he brings are by it (SUN.lamp) */ lamp?: true }
-export interface SunRow { /** what only a leaf that folds under him can throw him up to (`tree`: whose question it hangs over): a leaf somebody tied back, and three small scratches */ find?: { x: number; y: number; tree: number }; /** in a quiet place one patch of sun lies here (`tree`: its tree). Who stands still in it has a guest: so he knows, at the end, what standing in the light is for */ nook?: { x: number; y: number; tree: number; /** the hollow trunk round it */ room: { x0: number; x1: number; y0: number; y1: number } }; /** the last patch of sun: here on the last tree's bough */ last?: { x: number; /** beyond the last leaf there is ground from here on */ land: number; /** on the way out these small lights wake as he comes by, one after another, and go along with him */ lights?: ReadonlyArray<{ x: number; y: number }>; /** the way out goes up from leaf to leaf over these boughs, the door on the last one; `low`: the long boughs under it, where a fall ends */ out?: { boughs: ReadonlyArray<{ x0: number; x1: number; y: number }>; low: ReadonlyArray<{ x0: number; x1: number; y: number }>; door: { x: number; y: number } } }; /** the height the lean is counted from */ floor: number; trees: readonly SunTree[]; leaves: readonly LeafRow[]; /** petals that hang free, to the side of a vine: only a leap off it, leaning, gets them (SUN.beside) */ air?: ReadonlyArray<{ x: number; y: number }>; /** he falls so far under the lowest thing by him, and is back at the last tree */ deep?: number }
+export interface SunRow { /** what only a leaf that folds under him can throw him up to (`tree`: whose question it hangs over): a leaf somebody tied back, and three small scratches */ find?: { x: number; y: number; tree: number }; /** in a quiet place one patch of sun lies here (`tree`: its tree). Who stands still in it has a guest: so he knows, at the end, what standing in the light is for */ nook?: { x: number; y: number; tree: number; /** the hollow trunk round it */ room: { x0: number; x1: number; y0: number; y1: number } }; /** the last patch of sun: here on the last tree's bough */ last?: { x: number; /** beyond the last leaf there is ground from here on */ land: number; /** on the way out these small lights wake as he comes by, one after another, and go along with him */ lights?: ReadonlyArray<{ x: number; y: number }>; /** the way out goes up from leaf to leaf over these boughs, the door on the last one; `low`: the long boughs under it, where a fall ends */ out?: { boughs: ReadonlyArray<{ x0: number; x1: number; y: number }>; low: ReadonlyArray<{ x0: number; x1: number; y: number }>; /** each long bough goes up in steps to the trunk at its end, under the last leaf of its flight */ steps: ReadonlyArray<{ x0: number; x1: number; y: number }>; door: { x: number; y: number } } }; /** the height the lean is counted from */ floor: number; trees: readonly SunTree[]; leaves: readonly LeafRow[]; /** petals that hang free, to the side of a vine: only a leap off it, leaning, gets them (SUN.beside) */ air?: ReadonlyArray<{ x: number; y: number }>; /** he falls so far under the lowest thing by him, and is back at the last tree */ deep?: number }
 
 export type LeafIs = 'open' | 'folds' | 'shut';
 export interface Leaf { row: LeafRow; is: LeafIs; /** so long (s) */ t: number; /** folding, it has waited so long for him (s) */ waited: number; /** shut, it has been in the light again so long (s) */ lit?: number }
@@ -74,9 +84,12 @@ export class LastSun {
   hop = 9;
   private on = 0;
   constructor(readonly n: number) {}
-  open(i: number): boolean { return i === this.at || (i === this.at - 1 && this.at > 0); }
+  /** he fell among its leaves so often */
+  private fell = 0;
+  /** (who does not wait for it found the third one shut every time: after a fall it keeps one leaf ahead of him; SCOUT-W6, 12-26) */
+  open(i: number): boolean { return i === this.at || (i === this.at - 1 && this.at > 0) || (this.fell > 0 && this.at >= 0 && i === this.at + 1); }
   /** he fell: it comes back for him */
-  again(): void { if (this.at >= 0) { this.at = 0; this.hop = 0; } this.on = 0; }
+  again(): void { if (this.at >= 0) { if (this.at < this.n) this.fell++; this.at = 0; this.hop = 0; } this.on = 0; }
   step(dt: number, inIt: boolean, /** the kept leaf he stands on, or -1; as many as there are: he is over */ on: number): 'out' | 'star' | 'holds' | 'away' | null {
     this.hop += dt;
     if (this.out < 0) { /* (he runs through it, or leaves it: it is as it was) */ this.stood = inIt ? this.stood + dt : Math.max(0, this.stood - 2 * dt); if (this.stood < SUN.end.stand) return null; this.out = 0; return 'out'; }
@@ -85,7 +98,7 @@ export class LastSun {
     if (this.at < 0) { if (this.out < SUN.end.go) return null; this.at = 0; this.hop = 0; return 'holds'; }
     this.on = on >= this.at ? this.on + dt : 0;
     // (from the last one it is off as he touches it, and if he was too quick for it, when he is over)
-    if (this.at < this.n && (this.on > SUN.end.next || (on >= this.n - 1 && on >= this.at))) { this.at = on >= this.n ? this.n : this.at + 1; this.hop = 0; this.on = 0; return this.at < this.n ? 'holds' : 'away'; }
+    if (this.at < this.n && (this.on > (this.fell ? 0 : SUN.end.next) || (on >= this.n - 1 && on >= this.at))) { this.at = on >= this.n ? this.n : Math.min(this.n, Math.max(this.at, on) + 1); this.hop = 0; this.on = 0; return this.at < this.n ? 'holds' : 'away'; }
     return null;
   }
 }
@@ -138,6 +151,8 @@ export class Sun {
   private readonly hard = new Set<LeafRow>();
   /** it is open yet, but the shadow is so near that it folds within so long (s) */
   soon(i: number, within: number): boolean { const l = this.leaves[i]; return !!l && l.is === 'open' && !l.row.kept && !l.row.lamp && !this.stands && !this.draws && this.left(i) < within; }
+  /** Dot's card stands: the shadow waits, and the leaf he is on (the piece says) */
+  waits = false;
   /** how often he missed the throw at this tree (the piece says) */
   missed = 0;
   /** the leaf of this tree he stood on last: helped, he is never overtaken: the shadow comes no farther than that leaf */
@@ -145,9 +160,11 @@ export class Sun {
   /** is there nothing over this leaf that his own leap gets to, on this tree or the next bough */
   needs(i: number): boolean { const l = this.row.leaves[i], t = this.row.trees[(l?.of ?? -1) + 1]; if (!l || l.of === undefined || !t || l.kept || l.lamp) return false; const over = [/* (the other ladder's leaves are no way on from here) */ ...this.row.leaves.filter((q) => q.of === l.of && (!q.way || !l.way || q.way === l.way)), t].map((q) => l.y - q.y).filter((d) => d > 20); return over.length > 0 && Math.min(...over) > SUN.often.reach; }
   /** he missed the throw so often here, or lost this tree of a climb so often: the shadow is patient with him now */
-  private get helped(): boolean { return this.missed >= SUN.often.missed || (this.fell >= SUN.often.missed && !!this.row.trees[this.tree].lean); }
+  private get helped(): boolean { return this.missed >= SUN.often.missed || (this.fell >= SUN.often.fell && !!this.row.trees[this.tree].lean); }
+  /** one of the golden tree's: there he has to see it shake */
+  climbs(i: number): boolean { const l = this.row.leaves[i]; return l.of !== undefined && !!this.row.trees[l.of].lean; }
   /** a leaf trembles so long (s) */
-  trembles(l: LeafRow): number { return SUN.droop + (l.holds ?? 0) + (this.hard.has(l) ? SUN.early.slower : 0) + (l.of === this.tree && this.helped ? SUN.often.holds : 0); }
+  trembles(l: LeafRow): number { return SUN.droop + (l.holds ?? 0) + (this.hard.has(l) ? SUN.early.slower : 0) + (l.of !== undefined && this.row.trees[l.of].lean ? SUN.climb : 0) + (l.of === this.tree && this.helped ? SUN.often.holds : 0); }
   /** he walked back to an earlier bough, and stands there: the shadow goes back with him, and that tree asks him again */
   returns(i: number): void { if (i >= this.tree) return; this.tree = i; this.fell = 0; this.again(); this.fell = 0; }
   /** the run goes on from a flag on this tree's bough: as after a fall there, but where the shadow wakes it is yet to wake */
@@ -178,6 +195,7 @@ export class Sun {
   step(dt: number, thumb: boolean, /** he is over this one, on his way down to it */ over = -1, /** he is on the bough of his last tree (or hops about on it), or hangs on its vine */ home: boolean | 'vine' = false): number[] {
     const at = this.row.trees[this.tree], next = this.row.trees[this.tree + 1], shut: number[] = [], was = this.foot;
     if (this.stands === Infinity) { if (thumb || !home) this.stands = this.anew ? SUN.breath : 0; } else this.stands = Math.max(0, this.stands - dt);
+    this.still = this.on >= 0 && !thumb ? this.still + dt : 0;
     // (its lean turns about the bough he left, so nothing leaps)
     const want = at.lean ?? SUN.lean, turn = Math.sign(want - this.lean) * Math.min(Math.abs(want - this.lean), 1.5 * dt);
     this.lean += turn; this.foot += turn * (this.row.floor - at.y);
@@ -186,10 +204,15 @@ export class Sun {
     const own = this.leaves.filter((l) => l.row.of === this.tree), mine = home === 'vine' ? own.filter((l) => l.row.x > at.vine!.x && l.row.x < at.vine!.x + 260) : own.filter((l) => l === own.find((q) => q.row.way === l.row.way && q.row.way)), back = this.footAt(at, this.lean);
     this.lost = home && next && mine.length && mine.every((l) => l.is === 'shut') && this.foot > back + 1 ? this.lost + dt : 0;
     if ((at.comes || at.wakes) && !this.draws && !this.anew && this.stands > 0 && this.stands < Infinity && this.foot < back) this.foot += (back - this.foot) * Math.min(1, dt / this.stands);
+    // (it came past its place here for a leaf he stood on: it goes back to it while he looks; the trunk's shadow stays where it is)
+    if (!this.draws && !this.anew && this.stands > 0 && this.stands < Infinity && this.foot > back) { const d = (back - this.foot) * Math.min(1, dt / this.stands); this.foot += d; if (this.trunk && !this.trunk.stays) this.trunk = { ...this.trunk, ahead: this.trunk.ahead - d }; }
     // (he lost the light here without a fall: that counts as one, or a slow thumb would stand on the bough for ever)
     if (this.lost > SUN.again.after && !this.draws) { this.draws = true; this.fell++; }
     if (this.draws) { const to = back - (this.trunk ? 0 : this.room()); this.foot = Math.max(to, this.foot - SUN.again.by * this.v * dt); if (this.foot <= to) { this.draws = false; this.lost = 0; this.stands = this.waitsFor(at); this.anew = true; } }
-    else if (!this.stands) { let cap = at.rest ? back : next ? this.footAt(next, this.lean) : Infinity, v = this.v; /* (the throw's lesson, he fell short a few times: it hurries to the leaf's near side and waits there till he is on it, so his next leap is the one that throws him) */ if (at.throws && this.short >= SUN.short) { const l = own[0].row, by = l.x + this.lean * (this.row.floor - l.y) - 10; v *= 2; if (this.on < 0 && this.foot <= by) cap = by; } else if (this.helped) { if (this.on >= 0) this.at_ = this.on; const l = this.row.leaves[this.at_]; if (l?.of === this.tree) cap = Math.min(cap, l.x + this.lean * (this.row.floor - l.y) + 40); if (this.on >= 0 && this.leaves[this.on].is === 'open' && this.needs(this.on)) v *= SUN.often.by; } if (this.foot < cap) this.foot = Math.min(cap, this.foot + v * (at.close && this.on >= 0 && this.left(this.on) > SUN.close.over ? SUN.close.by : 1) * dt); }
+    else if (!this.stands && !this.waits) { let cap = at.rest ? back : next ? this.footAt(next, this.lean) : Infinity, v = this.v; /* (the throw's lesson, he fell short a few times: it hurries to the leaf's near side and waits there till he is on it, so his next leap is the one that throws him) */ if (at.throws && this.short >= SUN.short) { const l = own[0].row, by = l.x + this.lean * (this.row.floor - l.y) - 10; v *= 2; if (this.on < 0 && this.foot <= by) cap = by; } else if (this.helped) { if (this.on >= 0) this.at_ = this.on; const l = this.row.leaves[this.at_]; if (l?.of === this.tree) cap = Math.min(cap, l.x + this.lean * (this.row.floor - l.y) + 40); if (this.on >= 0 && this.leaves[this.on].is === 'open' && this.needs(this.on)) v *= SUN.often.by; }
+      // (WHO STAYS ON HIS LEAF IS THROWN: the shadow comes as far as the leaf he stands on, though the next tree's place for it lies short of that: ENG-BOTS2, four leaves that never shook for him who did as he was told)
+      const l_ = this.on >= 0 && !at.rest ? this.row.leaves[this.on] : undefined; if (l_ && l_.of === this.tree) { cap = Math.max(cap, l_.x + this.lean * (this.row.floor - l_.y) + SUN.comes); if (this.still > SUN.stays.after) v *= SUN.stays.by; }
+      if (this.foot < cap) this.foot = Math.min(cap, this.foot + v * (at.close && this.on >= 0 && this.left(this.on) > SUN.close.over ? SUN.close.by : 1) * dt); }
     if (this.trunk?.stays) this.trunk = { ...this.trunk, ahead: this.trunk.ahead - (this.foot - was) };
     this.leaves.forEach((l, i) => {
       l.t += dt;
@@ -198,7 +221,7 @@ export class Sun {
       if (l.row.lamp && l.is === 'shut') { l.lit = lit ? (l.lit ?? 0) + dt : 0; if (this.carried && l.lit > this.carried.opens) { l.is = 'open'; l.t = 0; l.lit = 0; } }
       else if (l.is === 'open' && !lit) { l.is = 'folds'; l.t = 0; l.waited = 0; }
       else if (l.is === 'shut' && lit) { l.lit = (l.lit ?? 0) + dt; if (!this.trunk || l.lit > SUN.late) { l.is = 'open'; l.t = 0; l.lit = 0; } }
-      else if (l.is === 'folds') { if (lit) { l.is = 'open'; l.t = 9; } else if (i === over && l.t > this.trembles(l.row) - SUN.under && l.waited < SUN.waits) { l.waited += dt; l.t = this.trembles(l.row) - SUN.under; } else if (l.t >= this.trembles(l.row)) { l.is = 'shut'; l.t = 0; shut.push(i); } }
+      else if (l.is === 'folds') { if (lit) { l.is = 'open'; l.t = 9; } else if (this.waits && i === this.on) l.t = 0; else if (i === over && l.t > this.trembles(l.row) - SUN.under && l.waited < SUN.waits) { l.waited += dt; l.t = this.trembles(l.row) - SUN.under; } else if (l.t >= this.trembles(l.row)) { l.is = 'shut'; l.t = 0; shut.push(i); } }
     });
     return shut;
   }
@@ -206,6 +229,8 @@ export class Sun {
   get kept(): Leaf[] { return this.leaves.filter((l) => l.row.kept); }
   /** is it a floor now */
   holds(i: number): boolean { return this.leaves[i].is !== 'shut'; }
+  /** he has stood on a leaf with his thumb still so long (s) */
+  private still = 0;
   /** the leaf he stands on, or -1 (the piece says) */
   on = -1;
   /** the light leaves this one in so many seconds, if the shadow comes on as it does */

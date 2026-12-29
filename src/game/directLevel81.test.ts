@@ -6,13 +6,17 @@ import { getStageClue } from '../components/stageClue.ts';
 import { setDifficulty } from './difficulty.ts';
 import { sunPaintLayout } from './direct/sunHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
-import { LEVEL_81 } from './direct/level81.ts';
-import type { SunPiece } from './pieces/sunPiece.ts';
+import { LEVEL_81, WALK_81 } from './direct/level81.ts';
+import { LAMP_LINE, THROW_LINE, type SunPiece } from './pieces/sunPiece.ts';
+type TipsLine = NonNullable<ReturnType<typeof engineGuideLine>>;
 import { RealPlay } from './realPlay.ts';
 import type { StageStats } from './badges.ts';
 import { clearFlag, flagFor } from './flagResume.ts';
 import { asNativeApp, run, step } from './saveEngineHarness.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { helpAllows } from './dotGuideHelp.ts';
+import { withRun } from './playRecords.ts';
 import { hurtLine, stageLine, waysideApplies } from './wayside.ts';
 
 const BOTH = ['normal', 'easy'] as const;
@@ -21,7 +25,7 @@ const open = (s: (typeof BOTH)[number]) => { setDifficulty(s); const r = new Rea
 test('the game plays the painted one under its own number, on both settings: no gray, no animals, no clock, nothing counted', () => {
   assert.equal(DIRECT_LEVELS['8-1'], LEVEL_81);
   for (const s of BOTH) {
-    assert.deepEqual(LEVEL_81.layouts[0][s], { ...sunPaintLayout(s), lean: true }); const { e, P } = open(s), st = e.currentStage;
+    const L = LEVEL_81.layouts[0][s]; assert.deepEqual({ ...L, beats: L.beats.map(({ says: _says, ...b }) => b) }, { ...sunPaintLayout(s), lean: true }); const { e, P } = open(s), st = e.currentStage;
     assert.ok(P && P.ownAir, 'its piece, and in paint'); assert.equal(st.gray, undefined); assert.equal(st.enemies.length, 0); assert.deepEqual(st.collectibles.map((q) => q.type), ['exit_totem']); assert.equal(st.config.timeLimit, 0); assert.equal(st.config.objectiveType, 'sprint');
   }
   assert.equal(stageBackdropStem('8-1'), 'w8sunset', 'it begins in the last light');
@@ -37,8 +41,13 @@ test('the shrine ends it, and the third star is for standing by the leaf somebod
   const past = end(false), was = end(true); assert.equal(past.stars, 2); assert.equal(was.stars, 3);
   const said = getStageClue('8-1', 2), usual = getStageClue('8-1', 3); assert.notEqual(said.text, usual.text); assert.equal(said.text, "Somebody tied a leaf open, up high. I'd love to know who.", 'the lead\'s words, 12-25: curious, never cross'); assert.equal(getStageClue('8-2', 2), getStageClue('8-2', 3), 'a level with no such line keeps its clue');
 });
-test('its words: Pokey says one line on the way, halfway; nothing hurts him there, so nobody says he is hurt', () => {
-  assert.ok(waysideApplies({ worldIndex: 8, miniIndex: 1 })); const l = stageLine(8, 1)!; assert.equal(l.who, 'Pokey'); assert.equal(l.at, 'half'); assert.ok(hurtLine(8, 1), 'the world has such lines');
+test('its words: Pokey says one line on the way, his own, on the long bough before the first great trunk; none of the wayside\'s; nothing hurts him there, so nobody says he is hurt', () => {
+  assert.ok(waysideApplies({ worldIndex: 8, miniIndex: 1 })); assert.equal(stageLine(8, 1), undefined); assert.ok(hurtLine(8, 1), 'the world has such lines');
+  assert.equal(WALK_81, "I'm not running. This is walking, with a reason.");
+  for (const s of BOTH) {
+    const b = LEVEL_81.layouts[0][s].beats[0], T = b.sun!.trees, says = b.says!; assert.equal(says.length, 1); const q = says[0]; assert.deepEqual([q.text, q.story], [WALK_81, 'Pokey']);
+    const on = b.floors!.find((f) => q.x > f.x0 && q.x < f.x1 && T.some((t) => t.trunk && t.vine && t.y === f.y && t.x < f.x1 && t.x > f.x0))!; assert.ok(on && on.x1 - q.x > 550, 'a run and a breath of bough after it'); assert.ok(q.passX! > on.x1);
+  }
 });
 test('nothing in it can take a heart, on either setting: he falls at every tree of it, and in the way out, with nothing to keep him from harm, and is back near where he was', () => {
   for (const s of BOTH) {
@@ -76,4 +85,20 @@ test('no card may lie on a leaf he has yet to choose from, nor on its petal: the
   const out: Array<{ x0: number; y0: number; x1: number; y1: number }> = []; P.guideWants(out); const ahead = P.sun.leaves.filter((l) => l.row.of === i && l.is !== 'shut'); assert.ok(ahead.length >= 3);
   for (const l of ahead) assert.ok(out.some((b) => b.x0 < l.row.x - 40 && b.x1 > l.row.x + 40 && b.y0 <= l.row.y - (l.row.petal ? 70 : 10) && b.y1 > l.row.y), `the leaf ${Math.round(l.row.x - T[i].x)} along`);
   assert.ok(out.every((b) => b.x1 > r.p.x - 60));
+});
+test('Dot\'s help is heard on Normal too, whose own setting lets only a struggle through: at the throw\'s lesson, in the tower, and at night (SCOUT-W6, 12-26: three lines nobody on Normal ever got)', () => {
+  /** he is put on tree `i` (or on the way out), and `plays`; every line the piece sends for help meanwhile, as the card gets it */
+  const heard = (plays: (q: ReturnType<typeof open>, T: SunPiece['sun']['row']['trees']) => void): TipsLine[] => {
+    const q = open('normal'), out: TipsLine[] = [], cb = q.e.callbacks as unknown as { onGuide?: (text: string, s: number, passed?: boolean, o?: object) => void }, was = cb.onGuide;
+    cb.onGuide = (text, s, passed, o = {}) => { was?.(text, s, passed, o); const l = text && !passed && (o as { lost?: unknown }).lost ? engineGuideLine(text, '8-1', { dot: true, ms: s * 1000, ...o }) : null; if (l) out.push(l); };
+    plays(q, q.P.sun.row.trees); return out;
+  };
+  const lesson = heard(({ r, P }, T) => { const k = T.findIndex((t) => t.throws); P.sun.reach(k); r.p.x = T[k].x + 330; r.p.y = T[k].ground!; for (let t = 0; t < 300; t++) r.frame({ right: true, press: t % 36 === 20, jump: t % 36 >= 20 && t % 36 < 32 }); });
+  const tower = heard(({ r, P }, T) => { const k = T.findIndex((t, i) => !!t.lean && P.sun.row.leaves.some((l, n) => l.of === i && P.sun.needs(n))), n = P.sun.row.leaves.findIndex((l, i) => l.of === k && P.sun.needs(i)), L = P.sun.row.leaves[n]; P.sun.reach(k); for (let i = 0; i < 4; i++) { P.sun.again(); Object.assign(r.p, { x: L.x, y: L.y, vx: 0, vy: 0 }); for (let t = 0; t < 4; t++) r.frame({}); for (let t = 0; t < 110; t++) r.frame({ press: t === 0, jump: t < 8, left: t > 4 }); } });
+  const night = heard(({ r, P }, T) => { const O = P.sun.row.last!.out!, up = P.sun.row.leaves.findIndex((l) => l.lamp && l.x > O.boughs[0].x1), L = P.sun.row.leaves[up]; P.sun.reach(T.length - 1); P.sun.last!.out = 5; P.sun.last!.at = P.sun.last!.n; Object.assign(r.p, { x: O.boughs[0].x0 + 60, y: O.boughs[0].y, vx: 0, vy: 0 }); for (let i = 0; i < 3; i++) { for (let t = 0; t < 40; t++) r.frame({}); Object.assign(P.sun.leaves[up], { is: 'open', t: 0 }); Object.assign(r.p, { x: L.x, y: L.y, vx: 0, vy: 0 }); for (let t = 0; t < 4; t++) r.frame({}); for (let t = 0; t < 60; t++) r.frame({ right: t < 20 }); } });
+  for (const [where, lines, text] of [['the lesson', lesson, THROW_LINE.text], ['the tower', tower, THROW_LINE.text], ['the night', night, LAMP_LINE.text]] as const) { const l = lines.find((q) => q.text === text); assert.ok(l, `${where}: she says it`); assert.ok(helpAllows(l, 'reminders', new Set()), `${where}: and Normal lets it through`); assert.ok(!helpAllows({ ...l, help: undefined }, 'reminders', new Set()), 'planted: not known for help, it is dropped'); }
+});
+test('who falls in it has fallen, as its report says it: no heart, no life, and yet no clean run in the journal; who does not fall has one', () => {
+  const play = (falls: number) => { const { r, e, P } = open('normal'), T = P.sun.row.trees; r.safe = false; P.sun.reach(12); for (let i = 0; i < falls; i++) { r.p.x = T[12].x + 300; r.p.y = T[12].y + 150; r.p.vy = 300; r.p.grounded = false; for (let t = 0; t < 120; t++) r.frame({}); } const s = (e as unknown as { buildStats(win: boolean, stars: number): StageStats }).buildStats(true, 2); return { s, first: withRun(null, s, { finds: [], medals: [], now: 1e12 }).first! }; };
+  const fell = play(2), whole = play(0); assert.deepEqual([fell.s.livesLost, fell.s.heartsLost, fell.first.ff], [0, 0, 2]); assert.equal(whole.first.ff, undefined);
 });

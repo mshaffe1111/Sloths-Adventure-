@@ -11,9 +11,9 @@ import { coldNear, comes, HOME_SAYS, HOME_TEACHES, type HomeTeach, Lost } from '
 import { FreshThumb } from '../freshThumb.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { drawBranchArt } from '../protoArt.ts';
-import { BIG, DarkSheet, glints, hole, HOME_ART, lip, post, soft, stalk, trunk, warmGround } from '../homeFlowersArt.ts';
+import { BIG, DarkSheet, glints, hole, HOME_ART, lip, post, slim, soft, stalk, trunk, warmGround } from '../homeFlowersArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import { aheadOf, backTo, BED, bedOf, bends, besideCold, coldBy, bowOf, dirOf, flight, type Flower, headOf, HOME, leanOf, type HomeEvent, type HomeRow, type HomeRun, liftAt, lose, lasts, newHome, nextLight, roadBack, type Place, stepHome, touches } from '../homeFlowers.ts';
+import { aheadOf, backTo, BED, bedOf, bends, besideCold, coldBy, bowOf, dirOf, flight, type Flower, headOf, HOME, leanOf, type HomeEvent, type HomeRow, type HomeRun, liftAt, lose, lasts, newHome, nextLight, roadBack, type Place, stepHome, touches, waterOf } from '../homeFlowers.ts';
 
 type G = CanvasRenderingContext2D;
 const TAU = Math.PI * 2;
@@ -31,8 +31,8 @@ const chord = (...semis: number[]): void => { for (const n of semis) sound.playR
 const SEEDS = { every: 52, ahead: 3, step: 170, glows: 2 } as const;
 /** STANDING STILL so long in the quiet place he sees the wood ahead; so long the picture goes and comes back, three seconds in all and no more (READ-2, 12-25: eight, and it took him as he ran), over this much of the way home; and at the end of a whole level back along the road (s) */
 const LOOK = { after: 1.2, go: 2, hold: 0.2, back: 0.8, far: 0.4, home: 9.5, stays: 2 } as const;
-/** THE STILL WATER under the road: so far below its lowest bough (px); he goes under in so long (s), and so fast (px/s), and is put back; the crown it throws up, across (px) */
-const WATER = { under: 150, takes: 0.4, sinks: 230, crown: 104, tint: '#86a6f0' } as const;
+/** THE STILL WATER under the road (homeFlowers.ts waterOf): he goes under in so long (s), and so fast (px/s), and is put back; the crown it throws up, across (px) */
+const WATER = { takes: 0.4, sinks: 230, crown: 104, tint: '#86a6f0' } as const;
 /** the bough nobody can climb to: how far from its middle Dot sits (px, towards home), her word, and how long it stands (s) */
 const MET = { off: 82, says: 'Finally!', stands: 2.4 } as const;
 /** a line of hers stands so long (s) */
@@ -60,7 +60,7 @@ const DARK = 0.5;
 /** so long a flower he took tries to lift its head (s) */
 const TRIES = 1.3;
 /** the still water's top under a road: below every bough of it */
-export const waterOf = (r: HomeRow): number => Math.max(...r.flowers.map((q) => q.floor), r.door.floor, r.bed.floor) + WATER.under;
+export { waterOf };
 export class HomeFlowersPiece implements StagePiece {
   readonly kind = 'homeFlowers';
   readonly layers: readonly PieceLayer[] = ['far', 'back', 'world', 'front'];
@@ -159,7 +159,7 @@ export class HomeFlowersPiece implements StagePiece {
     this.waits = this.fresh.holds() ? this.waits + dt : 0;
     stepHome(r, s, this.holdsHim() ? 0 : dt, p, this.easy, (e, i) => {
       this.note(e, i, p.x);
-      if (e === 'wakes') { this.flash = 1; sound.playFlowerPickup(3); } else if (e === 'nods') { sound.playPot(s.awake); if (s.awake === 1 && s.phase === 'out' && !r.turns && !this.warned) { this.warned = true; host.say?.(HOME_SAYS.oneLeft); } } else if (e === 'last') sound.playWhoosh();
+      if (e === 'wakes') { /* (he has done it: what was said about it goes, READ-2, 12-26) */ host.passTip?.(HOME_SAYS.hop); host.passTip?.(HOME_SAYS.oneLeft); this.flash = 1; sound.playFlowerPickup(3); } else if (e === 'nods') { sound.playPot(s.awake); if (s.awake === 1 && s.phase === 'out' && !r.turns && !this.warned) { this.warned = true; host.say?.(HOME_SAYS.oneLeft); } } else if (e === 'last') sound.playWhoosh();
       else if (e === 'turns') sound.playPot(3); else if (e === 'bed') chord(0, 7, 12); else if (e === 'lit' && i >= 0 && s.phase === 'home') sound.playPot(5); else if (e === 'dark') sound.playWhoosh(); else if (e === 'home') sound.playExitChime();
       else if (e === 'lifts') { sound.playBounce(); chord(7, 12); }
       else if (e === 'flies') { sound.playPot(6); this.comes(i, r.turns ? { x: p.x, y: p.y - 24 } : { x: r.bed.x + dirOf(r) * 20, y: r.bed.floor - (r.foot ? 200 : 300) }); } else if (e === 'first') { chord(12, 16, 19); this.flash = 1; this.ring0 = { x: r.flowers[i].x, y: headOf(r.flowers[i]).floor, t: 0 }; } else if (e === 'again') sound.playBounce();
@@ -405,6 +405,8 @@ export class HomeFlowersPiece implements StagePiece {
       if (!k && sees(r.door.x, 120)) this.gate(ctx, r.door);
     });
     this.rows.forEach((_, k) => this.heads(ctx, host, k, 'behind'));
+    // (and the slim trees his landings are the boughs of: up out of the water, behind everything he stands on)
+    for (const r of this.rows) for (const q of r.posts ?? []) if (sees(q.x, 40)) slim(ctx, q.x, q.top, waterOf(r), v);
     // (the road's boughs: a plank with a second, darker one under it, as thick as his feet and hands find them)
     for (const q of host.platforms) if (q.art === 'kit' && q.height === 60 && q.x < v.x + v.w + 40 && q.x + q.width > v.x - 40 && q.y < v.y + v.h + 40 && q.y > v.y - 90) {
       const own = { ...q, art: undefined, style: 'branch' as const };

@@ -14,8 +14,7 @@
  *                  blanket, and the night sheet of her new poses and the stage's props, meecaNightArt.ts), and Pell's and the soldiers'
  *                  clip sheets, and Flicker's (meecaArt.ts)
  *   kit-pieces     the puzzle kit's pieces and Pokey's carry poses (puzzleArt.ts), for a stage with puzzle rooms (the test room, 'kit',
- *                  World 1's rooms, World 2's W2_PUZZLES, World 3's W3_PUZZLES), every World 3 and 4 stage (its dressing,
- *                  artDress.ts)
+ *                  World 1's rooms, World 2's W2_PUZZLES, a river of rafts); Worlds 3 and 4 by what the built stage holds (stageManifest.ts drawsPuzzleKit)
  *   foe:<name>     a creature's sheets: its clip sheet if it has one (creatureAnim.ts) and its painted poses (spriteSheets.ts), by the
  *                  name sheetWarm.ts animOf gives it (a snake is 'goldsnake', a royal turtle 'guard'). A hand-built stage's are listed in
  *                  STAGE_DRAWS (the same in every roll: its animals, a ring's drop-ins and the eagle over a watched stretch); a generated
@@ -62,8 +61,9 @@
  * stage on rolls 1-3 and fails when a sheet it draws is not in its list.) The engine still asks for the built stage's own creatures
  * as it starts (sheetWarm.ts warmStageSheets), for a roll that holds something these lists did not foresee.
  */
+import { hasSkin } from './sheetSkin.ts';
 import { DRESS_NEW_URLS } from './dressNewData.ts';
-import { HAND_STAGES, W3_PUZZLES } from './protoStage.ts';
+import { HAND_STAGES } from './protoStage.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { W2_PUZZLES, W2_STAGES } from './w2Stages.ts';
 import { DOT_STAGE_ID, MEECA_STAGE_ID } from './extraStages.ts';
@@ -228,9 +228,9 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   }
   if (built && w >= 2 && w <= 5) out.push(`w${w}-props`);
   // (Worlds 1, 2 and 5 on their built stages, and Worlds 8-10 on every stage: the dressing sets' sheet, artDress.ts dressSets)
-  if (((built && !direct && (w === 1 || w === 2 || w === 5)) || w >= 8) && cfg.objectiveType !== 'boss_lair') out.push('dress');
+  if (((built && !direct && (w === 1 || w === 2 || w === 5)) || (w >= 8 && !direct)) && cfg.objectiveType !== 'boss_lair') out.push('dress');
   // (Worlds 8-10: the pieces set into their banks' faces, w810FaceArt.ts)
-  if (w >= 8 && cfg.objectiveType !== 'boss_lair') out.push('faces810');
+  if (w >= 8 && cfg.objectiveType !== 'boss_lair' && !hasSkin(cfg.id)) out.push('faces810');
   // (World 8's fungus steps and knot perches: 8-2's and 8-5's steps, 8-3's perches)
   if (w === 8 && isGen2Stage(cfg) && ['8-2', '8-3', '8-5'].includes(cfg.id)) out.push('w8-fungus');
   // (World 3's built stages that draw them: its glowing caps over the shelf hops and the climb-down trunk tops of a down tower,
@@ -259,12 +259,12 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   // (a web patch is strung with Dot's silk, from her prop sheet alone)
   if (!built && (w === 3 || w === 5) && !cfg.secret && cfg.objectiveType !== 'boss_lair' && cfg.objectiveType !== 'ascent') out.push(`w${w}-props`, ...(w === 5 ? ['dot-props'] : []));
   // (World 2's puzzle rooms: the reed cages on their pulleys, the ferry's sluice, the court's bell)
-  // (World 1's rooms: 1-4's nest door; every World 3 and 4 stage: their puzzle rooms, and Matt's puzzle sheets set
-  // in as their dressing, artDress.ts)
+  // (World 1's rooms: 1-4's nest door. Worlds 3 and 4 ask once the stage is built and holds what draws from the sheet, stageManifest.ts drawsPuzzleKit:
+  // by the old rule all eighteen asked for its 547 KB, and three draw from it, DIRECT-63 12-25)
   // (and a gen2 or LISTED stage that lays a river of rafts: World 2's painted raft is the kit's, riverArt.ts drawRiverLog, R-165.288;
   // a listed stage (2-4) is rolled from its stageTable kit, which GEN2_STAGES does not hold: BUILD-24c found 2-4 asking for no raft sheet)
   const rafts = isGen2Stage(cfg) ? gen2Rafts(cfg.id) : listed && laysRafts(listedStage(cfg.id)!.kit);
-  if (built && (W2_PUZZLES.has(cfg.id) || W3_PUZZLES.has(cfg.id) || W1_ROOMS.has(cfg.id) || GEN2_ROOMS.has(cfg.id) || ((w === 3 || w === 4) && cfg.objectiveType !== 'boss_lair') || rafts)) out.push('kit-pieces');
+  if (built && (W2_PUZZLES.has(cfg.id) || W1_ROOMS.has(cfg.id) || GEN2_ROOMS.has(cfg.id) || rafts)) out.push('kit-pieces');
   // (and every other stage of Worlds 1-3 and 5, whose floors run over water: its first water has the sign, waterTeach.ts, LV-8)
   if (isGen2Stage(cfg) ? gen2Water(cfg.id) : cfg.objectiveType !== 'boss_lair' && [1, 2, 3, 5].includes(w)) out.push('water-signs');
   // (World 6 on: its creeks and its tide are the dirty, fast water; Worlds 9-10's every stage, whose pits are their own painted water;

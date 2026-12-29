@@ -43,8 +43,8 @@ export const HOME = {
   stays: 90,
   /** (each: from the tree, and from the jar in his hand as he turns round at a dead end, where the way is short) the first light comes down to him and round before his face, so long, and is at the nearest low flower so long after it set out, or before he comes this near (s; s; px); and the third head of a road, if it has more than three, throws him straight up first, so long and so high (s; px) */
   greets: [1.1, 0.4], first1: [2, 1], sooner: [260, 110], up2: 0.5, high2: 120,
-  /** THE COLD ONE IN THE DARK: so long beside it, and it is warm (s); this near (px); slower than this he sits, a thumb that only rests on the glass too (px/s); and over its arch he floats, slower still */
-  warms: 3, beside: 90, still: 25, arch: 2.2,
+  /** THE COLD ONE IN THE DARK: so long beside it, and it is warm (s); this near (px); slower than this he sits, a thumb that only rests on the glass too (px/s); and over its arch he floats, slower still (2.6, and a look of 3 s from its top: the ordinary player's 125 s, stageQuality.test.ts) */
+  warms: 3, beside: 90, still: 25, arch: 2.6,
   /** in the dark half he floats: every throw takes so many times as long */
   floats: 1.25,
   /** and every head there has so much more patience: in the dark he looks first and flicks then (s) */
@@ -71,8 +71,17 @@ export interface Place { x: number; floor: number }
 export interface Pad extends Place { under: number; of?: number; /** it throws him straight up first, and catches him: two flicks */ twice?: true; /** it keeps him so long at the least, whatever he does: the top of an arch, to look (s) */ holds?: number }
 /** `road`: the heads a low one throws him to, one after the other, and `down`, the ground at their end (the next low one's foot, or the door's bough); `up`: its own height over the floor, unset by its kind */
 export interface Flower extends Place { kind: 'low' | 'high' | 'old'; up?: number; road?: readonly Pad[]; down?: Place; /** A COLD ONE: it has no light of its own, and stands shut. On the way out a hop into it lays one of his in it, the sleepiest: his jar is one light poorer from then on, and it will carry him home */ cold?: true; /** THE COLD ONE IN THE DARK (12-25; first he gives a light, then himself): shut and gray on the way out, and nothing there can wake it. On the way home, with no light left to give, he sits still beside it till it is warm; then it opens and throws him over its whole road, slowly, and lets him down nowhere on the way */ sits?: true; /** THE FIND: he has never taken these himself, and the last head throws him higher, on to a bough no jump reaches */ find?: { left: readonly number[]; to: Place } }
+/** THE STILL WATER under the road: so far below its lowest bough (px) */
+const WATER_UNDER = 150;
+/** how wide the wood is painted, to each side of its middle (px): a trunk he climbs, and the slim trees under his landings (homeFlowersArt.ts `post`, `slim`) */
+export const WOOD = { climbed: 44, slim: 20 } as const;
+export const waterOf = (r: HomeRow): number => Math.max(...r.flowers.map((q) => q.floor), r.door.floor, r.bed.floor) + WATER_UNDER;
+/** every upright piece of wood of these roads, as it is painted: what tools/engine/heldUp.ts takes as holding a bough. The trunks he climbs are the stage's climbs */
+export const woodOf = (rows: readonly HomeRow[], climbs: ReadonlyArray<{ x: number; topY: number; bottomY?: number }>): Array<{ x0: number; x1: number; top: number; foot: number }> => [
+  ...climbs.map((v) => ({ x0: v.x - WOOD.climbed, x1: v.x + WOOD.climbed, top: v.topY, foot: v.bottomY ?? v.topY })),
+  ...rows.flatMap((r) => (r.posts ?? []).map((q) => ({ x0: q.x - WOOD.slim, x1: q.x + WOOD.slim, top: q.top, foot: waterOf(r) })))];
 /** a walk out and back along one road: the door it begins and ends at, its flowers in the order of the way out, where the lights sleep, who sleeps on the road, and how many lights are awake as he sets out */
-export interface HomeRow { id: string; door: Place; flowers: readonly Flower[]; bed: Place; /** where, on the way out, he sees the great tree far off over the wood, once */ afar?: Place; awake?: number; /** A DEAD END: a trunk, no tree to go to bed in; the flower at its end taken, he turns round, his jar still in his hand (`bed` is only where it ends) */ turns?: true; /** THE DARK HALF: it begins at `bed`, a great flower and no tree, on the way home, with these already taken; the light round him is spent, and up there only the flower under him and the next one glow */ dark?: { took: readonly number[] }; /** THE GATE'S LAMP: so far from the door no light falls asleep (px; unset: a step) */ /** THE TREE HE CLIMBS: its foot; `bed` is the bough up in its crown (unset: he puts them to bed from the ground) */ foot?: Place; lamp?: number; /** and where Flicker waits for him in it, one after the other, before it goes back to the gate */ leads?: readonly Place[]; /** THE QUIET PLACE on the way home: a great flower; from there on it is the dark half */ quiet?: Place }
+export interface HomeRow { id: string; /** THE SLIM TREES that hold his landings high over the wood: the middle of each, and the underside of its bough; its foot is in the water (waterOf) */ posts?: ReadonlyArray<{ x: number; top: number }>; door: Place; flowers: readonly Flower[]; bed: Place; /** where, on the way out, he sees the great tree far off over the wood, once */ afar?: Place; awake?: number; /** A DEAD END: a trunk, no tree to go to bed in; the flower at its end taken, he turns round, his jar still in his hand (`bed` is only where it ends) */ turns?: true; /** THE DARK HALF: it begins at `bed`, a great flower and no tree, on the way home, with these already taken; the light round him is spent, and up there only the flower under him and the next one glow */ dark?: { took: readonly number[] }; /** THE GATE'S LAMP: so far from the door no light falls asleep (px; unset: a step) */ /** THE TREE HE CLIMBS: its foot; `bed` is the bough up in its crown (unset: he puts them to bed from the ground) */ foot?: Place; lamp?: number; /** and where Flicker waits for him in it, one after the other, before it goes back to the gate */ leads?: readonly Place[]; /** THE QUIET PLACE on the way home: a great flower; from there on it is the dark half */ quiet?: Place }
 export type HomePhase = 'before' | 'out' | 'bed' | 'home' | 'done';
 export type HomeEvent = 'nods' | 'wakes' | 'last' | 'bed' | 'empty' | 'turns' | 'lit' | 'flies' | 'first' | 'lifts' | 'again' | 'lands' | 'throws' | 'misses' | 'down' | 'dark' | 'shut' | 'back' | 'home' | 'quiet' | 'deep' | 'gives' | 'warms';
 
@@ -132,9 +141,9 @@ export const jarOf = (r: HomeRow, s: Pick<HomeRun, 'given'>): number => (r.awake
 /** how long they take to bed (s): up in the crown, one by one */
 /**
  * LIGHTS OUT, at the great tree (s): his lights are up in the crown by `up`; from `stirs` on the whole tree answers them, light after light, outward from his, till `all`; then from `out` on they go out, one by
- * one, from the top down as windows do at bedtime, his own the last, dark by `dark`; and at `ends` the first comes down to him and it is homeward (the lead, 12-26: a few seconds more by a thing to look at)
+ * one, from the top down as windows do at bedtime, his own the last, dark by `dark`; and at `ends` the first comes down to him and it is homeward (the lead, 12-26: a few seconds more by a thing to look at; no longer than this: he watches, and has nothing else to do, handMadePace.test.ts)
  */
-export const BED = { up: 3.6, stirs: 2.3, all: 4.4, out: 4.9, dark: 7.7, ends: 8.4 } as const;
+export const BED = { up: 3.6, stirs: 2.3, all: 4.2, out: 4.6, dark: 7.3, ends: 7.6 } as const;
 export const bedOf = (r: HomeRow): number => (r.foot ? BED.ends : HOME.bed);
 /** his breath, whole, in the dark (s) */
 export const breathOf = (easy: boolean): number => (easy ? HOME.breathEasy : HOME.breath);

@@ -128,14 +128,14 @@ export const STAGE_LINES: Record<string, string> = {
   'S-1': "Thornbark fought exactly like me, only meaner. I'd always wondered what I look like angry. Not great.",
   // World 8 · Twilight Treetops
   '8-1': "The sun went to bed and the leaves went with it. Somebody held the last ones open for me. I didn't see who.",
-  '8-2': 'Picked night blooms by firefly light. They only open after dark. I respect a flower that keeps my hours.',
-  '8-3': "Long swings through the dark. I couldn't see the next vine until I had it. That's faith, or bad planning.",
+  '8-2': 'Fell asleep a lot today. Climbed up somebody enormous and stood on his eyelid. He woke up. It was me.',
+  '8-3': "Some monkeys threw me across the night. I've never been so fast. Nobody asked me.",
   '8-4': 'Put the fireflies to bed. The flowers carried me home, one to the next. I could get used to that.',
-  '8-5': "A flower threw me up into the next tree. I hadn't asked it to. It seemed very pleased with itself.",
+  '8-5': "Borrowed a moth. Several times. The same one. I've said sorry, and it's thinking about it.",
   '8-6': "Crossed a whole wood without touching the ground. Everyone was asleep. I landed as softly as I could. I know how I'd feel.",
   '8-7': 'Seven little ones walked over my stomach in their sleep. Eight, if you count Dot. She was counting.',
   '8-8': "Put a whole tree to bed. One of them was only pretending. I wasn't.",
-  '8-9': "The Monarch's wood is darker than the grotto. Dot didn't say a word about it. She was being brave for me.",
+  '8-9': "Dot slept on my head all morning. She had a lot to say. I've never walked so carefully.",
   '8-10': "The Monarch says the night is hers. I've been up through most of it lately. We came to an arrangement.",
   // World 9 · Volcanic Jungle
   '9-1': 'The air tastes like pepper out here. I sneezed twice and kept going. Sneezing is the fastest thing I do.',
@@ -408,7 +408,7 @@ function candidates(stage: EntryStage, rec: PlayRecord, f: FirstClear, names: En
   const fd = f.fd.map((id) => names.find(id)).filter((x): x is string => !!x);
   for (const kind of RECORD_ORDER) {
     const add = (v: Record<string, string | number> = {}) => out.push({ kind, v, salt: '' });
-    if (kind === 'clean' && f.ll === 0 && f.hl === 0) add();
+    if (kind === 'clean' && f.ll === 0 && f.hl === 0 && !f.ff) add(); // (`ff`: 8-1 takes nothing for a fall, and he had fallen: "Not one fall" was not true)
     else if (kind === 'manyFalls' && f.ll >= 3) add({ n: num(f.ll) });
     else if (kind === 'fewFalls' && f.ll >= 1 && f.ll <= 2) add({ n: times(f.ll) });
     else if (kind === 'find' && fd.length) add({ x: `“${fd[0]}”` });
@@ -537,7 +537,7 @@ export function worldReview(
     stats.flowerTotal += f.ft;
     if (f.t > 0 && (!fastest || f.t < fastest.t)) fastest = { name: l.name, t: f.t };
     if (f.ft > 0 && (!flowers || f.fl / f.ft > flowers.f / flowers.ft)) flowers = { name: l.name, f: f.fl, ft: f.ft };
-    if (f.ll === 0 && f.hl === 0) clean.push(l.name);
+    if (f.ll === 0 && f.hl === 0 && !f.ff) clean.push(l.name);
   }
   // the time, falls and petal totals stand beside "cleared/total stages": shown only when every cleared stage has its record (a save
   // from before the records began has some stages without one), or they would be the totals of a few stages read as the world's

@@ -69,19 +69,37 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['rollerPiece', 'Knock', 3, 'its laugh, three times a second; it sets off, it is in, it goes over the edge; the arm that points taps (were the boing, a landing rock)'],
   ['sentryPiece', 'FlowerPickup', 2, 'petals, and he has them'],
   ['sentryPiece', 'Knock', 1, 'a tile breaks (was a landing rock)'],
+  ['woodVoicePiece', 'FlowerPickup', 1, 'a little one is home (a gray toy, 8-9)'],
   ['tiptoePiece', 'TreeClimb', 1, 'he climbs the rungs inside, with her on his back'],
   ['tiptoePiece', 'Knock', 1, 'she sits bolt upright and looks at him'],
   ['twoBodiesPiece', 'VineGrab', 1, 'the vine is down'],
   ['twoBodiesPiece', 'Knock', 1, 'it sits (was a landing rock)'],
   ['waysPiece', 'Knock', 3, 'a stone is out, it is shut, the door (were a landing rock)'],
+  // World 8's toys
+  ['alongPiece', 'Knock', 3, 'his hands close on her feet; he pushes her off; she sits down on the ground, plump'],
+  ['mothQuietPiece', 'Knock', 2, 'his hands close on her feet; he lets go'],
+  ['mothMeetPiece', 'Bounce', 1, 'her flower throws her back up, as the buds do'],
+  ['mothMeetPiece', 'Knock', 2, 'his hands close on her feet; he pushes her off'],
+  ['mothFlyPiece', 'Knock', 4, 'the jar\'s lid springs open; his hands close on her feet; he lets go of her; the light is out and she shakes him off'],
+  ['mothLightPiece', 'Bounce', 1, 'the flower throws her back up, as the buds do'],
+  ['mothLightPiece', 'Knock', 6, 'his hands close on her feet, and again as the flower has thrown her up; he lets go of her, and pushes off her over the flower; his paws close on the jar; the jar catches on its hook'],
+  ['mothPiece', 'Bounce', 2, 'the bud throws her back up; the shut one bursts under him: soft and fleshy, as the recording is'],
+  ['mothPiece', 'Knock', 11, 'the great one sets him down; his hands close, on her feet (and once more by the last edge, if he has every petal; and she sets him down on the moon), on the moon, on an edge; her feet close on his paws; he kicks off her; he comes down on the shut bud; she bumps into the rock with him, on either side (the grips were a creaking vine: there is none)'],
   // World 8 (8-4's gray level, DIRECT-68: chosen by what this list says of each recording, NOT by ear yet)
   ['ferryPiece', 'Bounce', 2, 'the crocodile nods him off his head, and his tail end throws him up: a spring, as the branch of jackfruitPiece'],
   ['homeFlowersPiece', 'FlowerPickup', 1, 'he hops into a flower and has its light: petals, as sentryPiece'],
   ['homeFlowersPiece', 'Bounce', 4, 'a flower springs him up: bent down under him, on a head, twice on a double one, off the great flower; soft, as the branch of jackfruitPiece'],
+  // World 8 (8-3's catches and each baby caught are notes: troop.ts catchNote)
+  ['babiesPiece', 'Bounce', 1, 'a baby bounces off a sleeping mother, and likes it: soft and fleshy, as the recording is'],
+  ['babiesPiece', 'Knock', 2, 'his feet hook on to the wooden bough; the last one holds on and laughs (were a creaking vine, the mushroom\'s boing)'],
+  ['troopPiece', 'Knock', 3, 'the pale one has him, and her small laugh; she steals one out of the chain; in the tug a flick of his own, when nobody called: a small yank (were a creaking vine, and the mushroom\'s boing with it)'],
   // World 8 (8-6 in gray, ENG-SWIM: chosen by what this list and sfxRec.ts say of each recording, NOT by ear yet)
   ['swoopPiece', 'Jump', 2, 'he leaps off a crown: his own jump, as everywhere; and she who turns over throws him up'],
   ['swoopPiece', 'LeafPickup', 2, 'his feet brush into the treetops; the great leaf comes down on the smallest one: leaves, both'],
   ['swoopPiece', 'VineGrab', 1, 'he takes the great leaf by its stalk: a tug, as roofLeafPiece'],
+  // World 8
+  ['dreamPiece', 'VineGrab', 1, 'he takes hold of a flower that hangs on its stalk'],
+  ['dreamPiece', 'Knock', 2, 'his foot on the giant\'s ear; the thumb is off and his eyes begin to close (was the wind chime: a wooden clatter, and in World 4 it says a gust is coming)'],
 ];
 
 /** what stands in the code: piece -> word -> how often */

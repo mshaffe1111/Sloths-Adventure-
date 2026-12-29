@@ -10,7 +10,7 @@ import { LOST } from './lostWatch.ts';
 
 export const HOME_SAYS = {
   hop: 'Hop into a flower.', in: 'Follow Flicker, up the steps.', on: 'Take the lights home to bed.', trunk: 'Home again! The flowers will carry you.', gate: 'Not yet! On past the gate.',
-  cold: "This one's cold. Give it a light.", sit: "It's cold. Sit with it.", tree: 'Up the tree!', back: 'Stand in a flower. Then tap.', oneLeft: 'One light left! Find a flower.',
+  cold: "This one's cold. Give it a light.", sit: "It's cold. Sit with it.", tree: 'Up the tree!', back: 'Stand in a flower. Then tap.', next: 'On to the next flower!', last: 'On to the gate!', oneLeft: 'One light left! Find a flower.',
 } as const;
 export type HomeSay = keyof typeof HOME_SAYS;
 /** what is taught where he comes to it, once (the piece's `tells`): each a first time in dotTips.ts, or Normal never hears it. The others are for him who is lost */
@@ -38,14 +38,17 @@ export function comes({ rows, runs, at }: Where, h: Hero): HomeTeach | null {
 }
 /** the cold one in the dark, still shut, and he near it (its number, -1 none) */
 export const coldNear = (r: HomeRow, s: HomeRun, h: Hero): number => (s.phase !== 'home' || s.lift >= 0 ? -1 : r.flowers.findIndex((f, i) => !!f.sits && s.taken[i] && near(h, f, 260) && Math.abs(h.y - f.floor) < 200));
+/** a flower is at hand so near him, on the same bough (px) */
+const REACH = { x: 370, y: 60 } as const;
 /** the next place, for him who gets nowhere: its line, and where it is */
 export function nextPlace({ rows, runs, at }: Where, h: Hero): { say: HomeSay; to: Place } | null {
   const r = rows[at], s = runs[at], way = dirOf(r);
   if (s.phase === 'bed' || s.phase === 'done') return null;
   if (s.phase === 'home') {
     const c = coldNear(r, s, h); if (c >= 0) return { say: 'sit', to: headOf(r.flowers[c]) };
-    const to = r.flowers.filter((f, i) => f.road && !s.taken[i] && (h.x - f.x) * way > -60).sort((a, b) => Math.abs(a.x - h.x) - Math.abs(b.x - h.x))[0] ?? r.door;
-    return { say: r.turns ? (near(h, r.door, 330) ? 'gate' : 'trunk') : 'back', to };
+    const f = r.flowers.filter((q, i) => q.road && !s.taken[i] && (h.x - q.x) * way > -60).sort((a, b) => Math.abs(a.x - h.x) - Math.abs(b.x - h.x))[0], to = f ?? r.door;
+    // (FALSE WORDS ARE WORSE THAN NONE, READ-2, 12-26: "Stand in a flower" only where he has one on his own bough; else on to the next, and past the last of them to the gate)
+    return { say: r.turns ? (near(h, r.door, 330) ? 'gate' : 'trunk') : !f ? 'last' : near(h, f, REACH.x) && Math.abs(h.y - f.floor) < REACH.y ? 'back' : 'next', to };
   }
   if (r.turns) return drank(r, s) ? { say: 'on', to: r.bed } : { say: 'in', to: r.flowers[0] };
   const i = coldBy(r, s, h);

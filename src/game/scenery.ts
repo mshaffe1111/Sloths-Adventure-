@@ -24,7 +24,7 @@ import { composeClusters } from './placement.ts';
 import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
 import { drawHigh, dropHigh, highCover, highOf, highTop, highReady, type Climb } from './highBackdrop.ts';
-import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, lateStem, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
+import { backdropStage, shownStem, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, lateStem, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
 import { hourShown, SKY_HOURS, skyHour } from './skyHours.ts'; // (ENG-W6A)
 import { isLean } from './lean.ts'; // (ENG-LIGHT)
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
@@ -433,20 +433,23 @@ onPaintedReady((world) => {
 const nowMs = (): number => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
 /** a sky-coloured stand-in for a painted world whose strips are still decoding: a few pixels wide, drawn stretched across the tile */
-const skies = new WeakMap<Look, HTMLCanvasElement>();
-function waitingSky(look: Look): HTMLCanvasElement {
-  const hit = skies.get(look);
+const skies = new Map<string, HTMLCanvasElement>();
+/** its colours, top and foot: the world's own sky; but where a set shows another hour than its world's look, that set's own (read off its far strip): World 8's look runs down to rose, and its night stood in pink */
+export const standInSky = (look: Pick<Look, 'sky'>, stem: string): readonly [string, string] => SET_SKY[stem] ?? [look.sky[0], look.sky[look.sky.length - 1]];
+const SET_SKY: Readonly<Record<string, readonly [string, string]>> = { w8night: ['#0b1238', '#235f96'], w8gray: ['#424f6f', '#a3abb8'], w8stars: ['#050b21', '#174167'], w8deep: ['#0a192d', '#294361'], w8glide: ['#090d2d', '#1862a8'], w8rise: ['#132a38', '#507266'] };
+function waitingSky(look: Look, world: number): HTMLCanvasElement {
+  const [top, foot] = standInSky(look, shownStem(world)), key = top + foot, hit = skies.get(key);
   if (hit) return hit;
   const cv = document.createElement('canvas');
   cv.width = 4;
   cv.height = H;
   const c = cv.getContext('2d')!;
   const g = c.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, look.sky[0]);
-  g.addColorStop(1, look.sky[look.sky.length - 1]);
+  g.addColorStop(0, top);
+  g.addColorStop(1, foot);
   c.fillStyle = g;
   c.fillRect(0, 0, 4, H);
-  skies.set(look, cv);
+  skies.set(key, cv);
   return cv;
 }
 
@@ -1582,7 +1585,7 @@ function ensure(world: number): LayerSet {
   }
   if (hasPainted(world)) {
     const set: LayerSet = {
-      world, seed: getSceneSeed(), far: waitingSky(look), hills: null, mid: clearStrip(), near: null,
+      world, seed: getSceneSeed(), far: waitingSky(look, world), hills: null, mid: clearStrip(), near: null,
       front: buildFront(look, world, false), clouds: [], hazed: true, painted: true, waiting: true,
     };
     sets.set(key, set);
@@ -2221,9 +2224,13 @@ function fitKey(img: Layer, sky: Layer | null, pitch: number, dh: number, k: num
 
 /** a set's grade may name a later hour come over its trees: 'hour:w6honey|<the look's own grade>' (hourRow.ts); its far strip and sky are that hour's own and stand undyed */
 const LATE = 'hour:';
-const plainGrade = (g: string): string => (g.startsWith(LATE) ? g.slice(g.indexOf('|') + 1) : g);
+/** ... or a light laid INTO the paint (ENG-W5T, 8-1's evening gold): 'lit:255, 150, 24, 0.7|<the look's own grade>', by the blend that leaves its darks dark ('overlay'), which a phone can't do every frame: here it is
+ *  done once, as the strip is fitted to the screen. All the strips take it, the far one and its sky too */
+const LIT = 'lit:';
+const plainGrade = (g: string): string => (g.startsWith(LATE) || g.startsWith(LIT) ? g.slice(g.indexOf('|') + 1) : g);
+const litOf = (g: string): string | undefined => (g.startsWith(LIT) ? `rgba(${g.slice(LIT.length, g.indexOf('|'))})` : undefined);
 const dyeOf = (g: string): string | undefined => (g.startsWith(LATE) ? SKY_HOURS[g.slice(LATE.length, g.indexOf('|'))]?.dye : undefined);
-const partGrade = (part: 'far' | 'mid' | 'near', g: string): string => (part === 'far' ? plainGrade(g) : g);
+const partGrade = (part: 'far' | 'mid' | 'near', g: string): string => (part === 'far' && !g.startsWith(LIT) ? plainGrade(g) : g);
 
 /** a fit for a strip not in view yet is made FIT_SLICES columns, one a turn, so no frame of play carries a whole one: here is the one going */
 const FIT_SLICES = 6;
@@ -2283,6 +2290,16 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
     c.fillRect(0, 0, cv.width, cv.height);
     c.globalCompositeOperation = 'destination-in';
     drawAside(c, img, layerWpx(img), layerH(img), 0, oy, bw, d);
+  }
+  // (the light, and what was clear cut clear again by the strip's own shape: a copy of just these columns)
+  const lit = litOf(fitGrade);
+  if (lit) {
+    const x0 = sliced ? Math.round((bw * part!.n) / FIT_SLICES) : 0, w = (sliced ? Math.round((bw * (part!.n + 1)) / FIT_SLICES) : cv.width) - x0, own = document.createElement('canvas');
+    own.width = Math.max(1, w); own.height = cv.height; own.getContext('2d')!.drawImage(cv, x0, 0, w, cv.height, 0, 0, w, cv.height);
+    c.globalCompositeOperation = 'overlay'; c.fillStyle = lit; c.fillRect(x0, 0, w, cv.height);
+    // (only these columns: 'destination-in' clears all it does not cover)
+    c.save(); c.beginPath(); c.rect(x0, 0, w, cv.height); c.clip(); c.globalCompositeOperation = 'destination-in'; c.drawImage(own, x0, 0); c.restore();
+    own.width = own.height = 0;
   }
   c.globalCompositeOperation = 'source-atop';
   c.fillStyle = plainGrade(fitGrade);
@@ -2783,9 +2800,9 @@ export function setHourBackdrop(world: number, trees: string, at: string, xAt: n
 /** one whole painting passes over into another where he stands (hourRow.ts HourOut): `next` null, only `at` is held; `turned`, it is the second one, there for good */
 /** the sets a level passes to later without a row of its own (a piece's: StagePiece.hourBy): their files are fetched while nothing waits for them */
 export function laterSets(stems: readonly string[]): void { if (rowSets.length !== stems.length || rowSets.some((q, i) => q !== stems[i])) rowSets = [...stems]; }
-export function setWholeBackdrop(world: number, at: string, next: string | null, k: number, turned = false): void {
+export function setWholeBackdrop(world: number, at: string, next: string | null, k: number, turned = false, /** a light laid into the first one's paint, 'r, g, b, a' (LIT) */ lit?: string): void {
   const g = lookFor(world).grade, base = rgba(g[0], g[1]);
-  setLightBackdrop(world, { a: at, b: next ?? at, k: next ? k : 0, gradeA: base, gradeB: base, xA: turned ? 0 : null, xB: next ? 0 : null, rise: true, even: true });
+  setLightBackdrop(world, { a: at, b: next ?? at, k: next ? k : 0, gradeA: lit && !turned ? `${LIT}${lit}|${base}` : base, gradeB: next ? base : lit && !turned ? `${LIT}${lit}|${base}` : base, xA: turned ? 0 : null, xB: next ? 0 : null, rise: true, even: true });
 }
 /** the light's passage as it is drawn now, for the tests and the stills */
 export const lightBackdropNow = (): { a: string; b: string; k: number } | null => (light ? { a: light.pair.a, b: light.pair.b, k: light.k } : null);
@@ -2887,13 +2904,13 @@ function lateCut(ctx: CanvasRenderingContext2D, world: number, camX: number, cam
   }
 }
 /** the plain sky over a forest that came late, as much of it as is left (lateCut): the very picture it stood in, its grade in it */
-const plain = new WeakMap<Look, HTMLCanvasElement>();
+const plain = new WeakMap<HTMLCanvasElement, HTMLCanvasElement>();
 function plainSky(ctx: CanvasRenderingContext2D, look: Look, set: LayerSet, camX: number, vw: number, vh: number, ps: number, yOff: number): void {
   const a = set.late ? 1 - fadeIn(set.at) : 0;
   if (a <= 0) return;
-  let cv = plain.get(look);
+  const from = waitingSky(look, set.world);
+  let cv = plain.get(from);
   if (!cv || canvasLost(cv, 'plain sky')) {
-    const from = waitingSky(look);
     cv = document.createElement('canvas');
     cv.width = from.width;
     cv.height = from.height;
@@ -2901,7 +2918,7 @@ function plainSky(ctx: CanvasRenderingContext2D, look: Look, set: LayerSet, camX
     g.drawImage(from, 0, 0);
     g.fillStyle = rgba(look.grade[0], look.grade[1]);
     g.fillRect(0, 0, cv.width, cv.height);
-    plain.set(look, cv);
+    plain.set(from, cv);
   }
   const was = ctx.globalAlpha;
   ctx.globalAlpha = a;
@@ -2964,7 +2981,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
     };
     const strips = () => {
       // (the stand-in sky is a plain gradient: it still fills the whole view, at the view's own scale)
-      if (fa < 1) drawStrip(ctx, waitingSky(look), 'far', 0.05, camX, vw, vh, s, yo * 0.3);
+      if (fa < 1) drawStrip(ctx, waitingSky(look, world), 'far', 0.05, camX, vw, vh, s, yo * 0.3);
       ctx.globalAlpha = fa;
       drawStrip(ctx, set.far, 'far', 0.05, camX, vw, vh, farScale(set.sky, vh, ps, yo * 0.3), yo * 0.3, set.sky ?? null, farScale(set.sky, vh, ps, farMax));
       if (rv) {

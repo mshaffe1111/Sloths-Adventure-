@@ -1,17 +1,21 @@
+/**
+ * A CARVED PART IS NEVER CUT OUT OF A PICTURE THAT IS NOT IN YET ([ENG-W6A] 12-26; DIRECT-68's find at 8-4's jar). It was cut out of nothing, kept, and stayed blank for the whole stage.
+ */
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import test from 'node:test';
-import { PartSheet } from './partSheet.ts';
 
-// 8-4's jar (12-25): it stands in the picture from the first frame, was cut while the sheet was still on its way, and so stayed blank for the whole stage
-test('a part asked for before its picture is in is cut when it comes, not kept blank', () => {
-  const g = globalThis as unknown as Record<string, unknown>, was = { Image: g.Image, document: g.document };
-  let img: { onload?: () => void; loaded?: boolean } = {};
-  g.Image = class { onload?: () => void; onerror?: () => void; src = ''; loaded = false; constructor() { img = this; } };
-  g.document = { createElement: () => { const c = { width: 0, height: 0, painted: false, getContext: () => ({ drawImage: (im: { loaded: boolean }) => { c.painted = im.loaded; }, getImageData: () => ({ data: [0, 0, 0, 255] }), fillRect() {} }) }; return c; } };
-  try {
-    const s = new PartSheet('x.webp', { jar: [0, 0, 4, 4, 0, 0, 4, 4] }, 'test'), drawn: Array<{ painted: boolean }> = [], ctx = { drawImage: (c: { painted: boolean }) => { drawn.push(c); } } as unknown as CanvasRenderingContext2D;
-    s.load(); s.put(ctx, 'jar', 0, 0); assert.equal(drawn.length, 0, 'nothing is drawn while the picture is on its way');
-    img.loaded = true; img.onload!(); s.put(ctx, 'jar', 0, 0);
-    assert.equal(drawn.length, 1); assert.equal(drawn[0].painted, true, 'cut out of the picture, not out of nothing');
-  } finally { g.Image = was.Image; g.document = was.document; }
+/** a picture that comes in when it is told to, and canvases that know whether anything was drawn into them */
+const coming: Array<{ in: boolean; onload: (() => void) | null }> = [];
+class Pic { in = false; onload: (() => void) | null = null; onerror: (() => void) | null = null; src = ''; constructor() { coming.push(this); } }
+const canvas = () => { const c = { width: 0, height: 0, painted: false, getContext: () => ({ drawImage: (im: Pic) => { c.painted = im.in; } }) }; return c; };
+Object.assign(globalThis, { Image: Pic, document: { createElement: canvas } });
+const { PartSheet } = await import('./partSheet.ts');
+
+test('asked for while the picture is on its way, a part is not there; once it is in, it is whole', () => {
+  const S = new PartSheet('jar.webp', { jar: [0, 0, 10, 10, 0, 0, 10, 10] }, 'test');
+  assert.equal(S.load(), false); const im = coming.at(-1)!;
+  assert.equal(S.cut('jar'), null, 'nothing is cut before it is in');
+  im.in = true; im.onload!();
+  assert.equal(S.load(), true);
+  assert.equal((S.cut('jar') as unknown as { painted: boolean }).painted, true, 'and it is whole then');
 });

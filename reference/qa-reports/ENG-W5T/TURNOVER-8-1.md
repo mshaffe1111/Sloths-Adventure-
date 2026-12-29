@@ -1,45 +1,36 @@
-# 8-1 "As the Light Goes": where it stands (ENG-W5T, Fri 12-25, 5:35 PM ET)
+# 8-1 "As the Light Goes": turnover (ENG-W5T, Sat 12-26, 4:20 PM ET)
 
-**The level:** `9f693773bee09138e011c1c4267af12c073e464c` on `t-eng-w5t`, built on ENG-W6MUD's tree 536b1ee26 (8-6, 8-7, 8-8). ENG-W6MUD has joined `4ba3352c4`; this hash is on top of it, ready for them to join.
-**The page:** `4f18e0de01c5031ac10d04085fd8fa64632ff4c6`, on Matt's page since 4:09 PM (DIRECT-58's yes). What came later (flags, the star of the tied leaf, the braces, leaves on the rope) is not on it.
+**It is in the common tree for tonight's release.** Hash 15b0dd272ea9c272c9122dcea66a61c8508cf823 on t-eng-w5t, joined by ENG-W6MUD. That is 4b2c55292edf3f8781e216850b3898c2eb580d7d and two tests of mine set right.
 
-## Open, first things first
-1. **The full checks on 9f693773b run by themselves** (my worktree `wt2`, `full.sh`). If the machine is gone tomorrow they have to be run again from the start.
-2. **Hand ENG-W6MUD the one hash,** with the result.
-3. **Known red on this branch, none of them 8-1's fault:**
-   - `climbTime.test.ts`: "old climbs: 6", it asks for 7. It counts climbs the old builder still makes; I take it to be 8-7's, now laid by hand (not proven: I did not run it without 8-7).
-   - `levels.test.ts` "every level has a flag": stops at **8-6**, "last flag too far from goal". 8-1 is past it.
-   - `levels.test.ts` "seed table": no row for 8-1; `zones.test.ts` (two tests): 8-1's leaves are not in its list. ENG-W6MUD has both in their tree.
-   - `tools/validate/validate.test.ts`: four rows, red on main f4ea3b3b5 too; CI does not run it.
-4. Nobody has played the level with the flags, the star of the tied leaf and the two mended leaves by hand. DIRECT-58 played c815b65f4 whole (Normal upright, Easy sideways) and found nothing that stops it.
+## Since then, for 0.10.29: the golden tree (trees 17 to 20), cfd1158fa26219a0cbe61fd1d3fb66697e075d6b
+- A leaf there shakes twice as wide, rocks, and shuts 0.6 s later (0.9 on Easy). The first leaf is one plain hop up. The shadow is patient after two falls at one tree, it was five. On Easy Dot says how at the first leaf that has to throw him.
+- A thumb 0.5 s late that does as Dot says: up every one of the four trees at the third try at the latest, both settings (ENG-BOTS2's child, 40 plays each from the foot); 0.7 s late on Easy too. Before: five tries each at trees 18 and 19 on Normal.
+- By touch on Easy with that slow thumb, both ways up: third try, second, first, first. The whole level by touch on Normal: 2:15 to the card.
+- The journal: a fall that costs nothing is kept in the record (`FirstClear.ff`), and "Not one fall" and its like are said to nobody who has one.
+- Draw check of 8-1: PASS. NOT run: clipcheck, the long list.
+- **Trees 12 and 14 on Easy, cured in 4b0880368f4b49f472d0a81181f674715c113f0c:** it was the leaf, not the hand. Thrown on, he came down on a leaf that was folding already and shut 0.45 s later. Those leaves shake 0.9 and 0.6 s longer now (`Fork.slow`, Easy only). The child 0.5 s late that does as Dot says gets through the whole level in 24 of 24 plays, it was 5.
+- **Then, with the lead's yes, trees 9, 10, 11, 13 and 15 too (0.6 s, Easy only): a219bd8222cdae568637673b4d197af205cb8035, the last hash.** The slowest child loses 1.5 tries a play now (3.8 before), who does not wait 1.0, a child 0.3 s late 0.6. Easy 133 to 136 s. Draw check of 8-1 PASS. READ-2 reads it cold on Easy.
 
 ## Checked
-| What | Hash | Result |
-|---|---|---|
-| drawcheck, all stages | 1de145c1c | PASS |
-| build, chunkcheck, artcheck, knowncheck, generality | 9f693773b | PASS |
-| whole test list | 1de145c1c, stopped at 292 of 1,330 | 291 green, `climbTime` red |
-| clipcheck | 27b01a3a3 (before the level had its number) | PASS, 46 known |
-| frames beside 4-3 (one software renderer, not a phone) | c815b65f4 | middle 0.87x upright, 0.80x sideways; slow frames 0.77x and 0.71x |
-| touch program, start to end card | 9f693773b's level, upright | 2:18, 1 fall, 2 stars without the tied leaf |
-| touch program, start to end card | 1de145c1c, both ways up | 3 stars with it |
+- On 4b2c55292: build, chunkcheck, artcheck, knowncheck, and the draw check over the whole list of levels: PASS.
+- 337 test files on 4b2c55292, those that name 8-1 or the background first. Six were red: two of mine (cured in 15b0dd272), three of 8-6, one of 8-4 and 8-6. Stopped there on the lead's word: the joined tree runs the list.
+- SCOUT-W6 on 4b2c55292: yes. ENG-BOTS2 on 7b0127196: nothing against it; play has not changed since.
+- ENG-W6MUD: the draw check of 8-1 on the joined tree passes, both ways up.
 
-## What a stranger must know
-- The level is `direct/level81.ts`; its layout is `direct/sunHarness.ts` (the fork list says what each tree asks), its rule `sunLeaves.ts`, its picture and end `pieces/sunPiece.ts`.
-- **The star of the end waits for the night that is drawn** (`lightBackdropNow`), not for the clock: on a slow machine the evening's rock stood behind it.
-- **A bough counts as reached over its whole length** (`arrived`): 95 px about the tree were not enough, and the last light was missed.
-- **Two flags.** A flag keeps what the piece holds (`forFlag`, `restored`). A put-back counts as a fall unless told otherwise (`Sun.resumes`): that moved the shadow 180 px.
-- **`sunThrows`** tells the level check what only the throw off a folding leaf reaches. It may claim no more than the plays in `sunLeaves.test.ts` prove.
-- **`levels.test.ts` `sunBack`** stands in for the flag rule only because a fall in 8-1 costs neither heart nor life. If that ever changes, the flags' own 2,300 px is the rule again.
+## NOT checked by me
+- clipcheck on this version: stopped half way, it runs on the joined tree.
+- The gen2 tests, and the rest of the list. A real phone. Sound. Nobody has played it by hand on a phone.
+- Frames beside 4-3 since the light is painted the new way.
 
-## Held from before 8-1
-- The sound commit `1927843810f088d1db9f8babbdfdce8bf1410fb2`.
-- "A card stays where it was put until it could be read there once": `lines-stand-still/` (a cure that was tried, `tried-cure.patch`); then the line queue.
+## After the release, dearest first
+1. Leaf 74 (tree 19, x 13685) on Normal: who stays on it loses 11 of 27. Then 79 and 80 (tree 20): 4 and 3 of 12. It is not one number; ENG-BOTS2 tried two, I five (`w81-level/tries.md`, their `childs-thumb/8-1.md`).
+2. Sideways, as the last sun goes out, one bush right of him stays orange for half a second (SCOUT-W6, READ-4.md). The gold lies in the evening's paint until the night's is in.
+3. One gradient is still made each frame while the last sun goes out (`drawLastLight`).
+4. Dot says nothing after many falls in the tower; "Kicking the air?" comes there, a tip of the whole game's; the night bird could do with a moonlit rim (SCOUT-W6). SCOUT-W6's words for the throw: "Too high? Stay on the leaf. When it shakes, jump!" The lead's to say.
+5. From before: the sound commit 1927843810f088d1db9f8babbdfdce8bf1410fb2; "a card stays where it was put until it could be read there once" (`lines-stand-still/`).
 
-## Added at 7:15 PM, Fri 12-25
-
-- `dotLines.test.ts` was red (ENG-W6MUD's word, from ENG-W5E's full list; red on mine too): Pokey's halfway line had no row in `dotLinesData.ts`. It has one now, word for word as the lead ruled it at 3:45 PM. Green.
-- **Red, and mine:** `wayside.test.ts`, "every world has lines": it lets a line stand only on stages 2 to 9 of a world, and 8-1's stands on a first stage. The game itself bars only 1-1 (`waysideApplies`), and the line was heard in play in both shapes. The test is not touched; the lead decides.
-- Red, not mine: `wayside.test.ts`, "plants and payoffs" (8-8's bow has a new home, the lead's); `climbTime.test.ts` ("old climbs: 6").
-- The gates on 9f693773b all pass: build, chunkcheck, artcheck, knowncheck, generality, drawcheck, clipcheck. The whole list of test files still runs on that hash.
-- Measured after the row went in: tsc clean; the 98 test files that read the line table, 1,151 of 1,153 tests pass, the two reds in `wayside.test.ts` above.
+## How it works now, for whoever goes on
+- The level: `direct/level81.ts` (Pokey's line), `direct/sunHarness.ts` (every tree, the night road), `sunLeaves.ts` (the rules), `pieces/sunPiece.ts` (play and picture), `sunStamps.ts` (its glows).
+- The gold: `scenery.ts` LIT, a grade 'lit:r, g, b, a|...' that is laid into a background strip once, as it is fitted. Asked for by `hourBy().lit`.
+- Its hand: `tools/inspect/sunHand.ts`, in `wayHands.ts`. By touch on the page: `sunTouch.mjs`, STAGE=8-1, FIND=1 for the leaf.
+- Pictures: `w81-level/`.

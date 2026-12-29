@@ -18,7 +18,6 @@ import { drawHushFern, drawKeepersBell, drawSearchHint, drawSnail } from './find
 import { drawPlainFind } from './plainFindArt.ts'; // (ENG-W6LIGHTS)
 import { drawThingFern } from './w3Art.ts';
 import { leaf } from './rainforest.ts';
-import { drawGiantBat } from './bossBat.ts';
 import { FONT_UI } from './fonts.ts';
 
 export { drawTreeSnake, drawHarpyEagle, drawOcelot, drawHazardEntity };
@@ -728,14 +727,6 @@ export function drawBossEntity(
       softBlob(ctx, 30, -4 + breath + (angry ? -8 : 0), 14, 15, -0.1, ST);
       ctx.fillStyle = '#e8a31a';
       ctx.fillRect(22, -12 + breath + (angry ? -8 : 0), 16, 4);
-      break;
-    }
-    case 8: {
-      // Night-Wing Monarch: a giant fruit bat with a crown
-      ctx.save();
-      ctx.scale(1.25, 1.25);
-      drawGiantBat(ctx, time, angry);
-      ctx.restore();
       break;
     }
     case 9: {

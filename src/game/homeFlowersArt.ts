@@ -5,6 +5,7 @@
  */
 import AT from '../assets/w8/home.json' with { type: 'json' };
 import { canvasLost } from './canvasLost.ts';
+import { WOOD } from './homeFlowers.ts';
 import { glowPic } from './glow.ts';
 import { PartSheet, type Part } from './partSheet.ts';
 
@@ -89,6 +90,11 @@ export function post(g: G, x: number, top: number, foot: number, v: { y: number;
   const f = HOME_ART.parts.postFoot[7], w = HOME_ART.parts.post[7];
   for (let y = foot + 14 - f + 2; y > top; y -= w - 1) if (y > v.y - 10 && y - w < v.y + v.h + 10) HOME_ART.putDown(g, 'post', x, y, 1, Math.max(-w, top - y), 0);
   HOME_ART.put(g, 'postFoot', x, foot + 14);
+}
+/** A SLIM TREE under one of his landings, from its bough down to the water: the same wood, less than half as broad and deeper in the night than a trunk he climbs, so that nobody takes it for a way up */
+export function slim(g: G, x: number, top: number, foot: number, v: { y: number; h: number }): void {
+  const k = WOOD.slim / WOOD.climbed; g.save(); g.globalAlpha *= 0.72; g.translate(x, foot); g.scale(k, k); g.translate(-x, -foot);
+  post(g, x, foot - (foot - top) / k, foot, { y: foot - (foot - v.y) / k, h: v.h / k }); g.restore();
 }
 /** GLINTS ON STILL WATER, far below in the dark: a few lens-thin lights, each its own breath, slower than the wood */
 export function glints(g: G, v: { x: number; y: number; w: number; h: number }, t: number, a: number): void {

@@ -14,17 +14,17 @@ export const FERRY_GUARDIAN: GuardianRow = {
   rounds: [{ start: 380, floor: GROUND }, ON, ON],
   words: [
     { when: 'opens', round: 0, who: 'Dot', text: "Get on his back! He can't bite there!" }, { when: 'free', round: 0, text: 'Ptoo! All fur.' }, { when: 'help', round: 0, who: 'Dot', text: 'When he tips, run up to his tail!' }, { when: 'won', round: 0, text: 'Hmpf. Then we go where it is deep.' },
-    { when: 'opens', round: 1, text: 'Come closer. I can hardly see you.' }, { when: 'free', round: 1, text: 'Ptoo! Still fur.' }, { when: 'help', round: 1, who: 'Dot', text: 'Let him see you close. Then run to his tail!' }, { when: 'won', round: 1, text: 'My jaw is tired. Is that the village?' },
-    { when: 'opens', round: 2, who: 'Dot', text: "They're coming along! Keep him level!" }, { when: 'help', round: 2, who: 'Dot', text: 'They all go one way? You go the other!' },
+    { when: 'opens', round: 1, text: 'Come closer. I can hardly see you.' }, { when: 'free', round: 1, text: 'Ptoo! Still fur.' }, { when: 'help', round: 1, who: 'Dot', text: 'Go close! Then run to his tail!' }, { when: 'won', round: 1, text: 'My jaw is tired. Is that the village?' },
+    { when: 'opens', round: 2, who: 'Dot', text: "They're coming along! Keep him level!" }, { when: 'help', round: 2, who: 'Dot', text: 'They go one way. You go the other!' },
     { when: 'given', text: 'Oh, hold on tight, then.' }, { when: 'end', at: 2, text: 'Upside down!' },
   ],
   end: { moments: [[0.3, 'off'], [1.5, 'rolls']], lasts: 5 },
 };
 /** the liana hangs over the tail's end of the back */
-export const FERRY_LAID: FerryRow = { x: X, y: Y, bank: GROUND, water: GROUND + 60, vine: { s: -120, up: 225 }, guardian: FERRY_GUARDIAN };
+export const FERRY_LAID: FerryRow = { x: X, y: Y, bank: GROUND, water: GROUND + 60, vine: { s: -120, up: 225, long: 205 }, guardian: FERRY_GUARDIAN };
 export function ferryLayout(_s?: Setting): DirectLayout {
   const row = FERRY_LAID, width = row.x + 900; return {
     width, height: GROUND + 500, spawn: { x: 380, floor: GROUND }, exit: { x: 200, floor: GROUND }, endsSelf: true, gray: true,
-    beats: [{ name: 'his back', x0: 0, x1: width, floors: [{ x0: 0, x1: X + FERRY.bank, y: GROUND, style: 'moss_stone' }], ferry: row, lianas: [{ x: row.x + row.vine.s, top: row.y - row.vine.up - 330, bottom: row.y - row.vine.up, free: true }] }],
+    beats: [{ name: 'his back', x0: 0, x1: width, floors: [{ x0: 0, x1: X + FERRY.bank, y: GROUND, style: 'moss_stone' }], ferry: row, lianas: [{ x: row.x + row.vine.s, top: row.y - row.vine.up - row.vine.long, bottom: row.y - row.vine.up, free: true }] }],
   };
 }

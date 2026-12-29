@@ -41,7 +41,7 @@ export const FERRY = {
 export const ROUND_TWO: ReadonlyArray<1 | -1 | 'bite'> = [1, -1, 'bite', -1, 'bite', 1, 'bite'];
 const AGAIN = 3;
 export type FerryRound = 1 | 2 | 3;
-export interface FerryRow { /** the middle of the back, and how high it lies at rest; the ground his tail lies on ends at `x + FERRY.bank`, at this height; the water */ x: number; y: number; bank: number; water: number; /** the liana he is thrown to (round two): its place on the back, and its foot over it */ vine: { s: number; up: number }; /** his three rounds, words and end, for the frame */ guardian: GuardianRow }
+export interface FerryRow { /** the middle of the back, and how high it lies at rest; the ground his tail lies on ends at `x + FERRY.bank`, at this height; the water */ x: number; y: number; bank: number; water: number; /** the liana he is thrown to (round two): its place on the back, and its foot over it */ vine: { s: number; up: number; /** from its bough to its foot */ long: number }; /** his three rounds, words and end, for the frame */ guardian: GuardianRow }
 export type FerryMode = 'bank' | 'calm' | 'tell' | 'tip' | 'air' | 'bite' | 'dunk' | 'gape' | 'slam' | 'swims' | 'done';
 export type FerryEvent = 'on' | 'snaps' | 'tell' | 'tip' | 'clack' | 'won' | 'bite' | 'nod' | 'shove' | 'gives' | 'dunk' | 'gape' | 'slam' | 'throws' | 'great' | 'caught' | 'boards' | 'oh' | 'looks' | 'part';
 export interface Rider { x: number; /** he stands on him */ on: boolean; /** and came down this step so fast (px/s) */ lands?: number; /** he hangs on the liana */ hangs?: boolean; /** his thumb: which way it pushes, and how long it has done just that (s) */ thumb?: { way: -1 | 0 | 1; for: number } }
@@ -52,7 +52,7 @@ export const ferryFaults = (r: FerryRow): string[] => [...(r.water <= r.y ? ['th
 export class Ferry {
   mode: FerryMode; /** since this mode began */ t = 0; angle = 0; turn = 0; /** round one: tips he has won; round two: great throws caught */ n = 0; /** how fast his feet slip (px/s) */ slip = 0; /** the side that goes down: 1 the teeth's, -1 the tail's */ dir: 1 | -1 = 1;
   /** how hard this bite will be (0..1): how near he saw him */ hard = 0; /** the last throw */ up = 0; /** round three: how far he has swum (0..1), who is on, and which end they like */ far = 0; readonly guests: Guest[] = []; side: 1 | -1 = 1;
-  private given = false;
+  private given = false; /** the tail's end lies on the bank (0), or in the water (1): the piece says it as the bank goes */ sinks = 0;
   private idle = 0; private wet = 0; private felt = false; private clacks = 0; private k = -1; private flown = false; private stood = 0; private end: -1 | 0 | 1 = 0; /** seconds since the jaws last shut with a clack */ since = 9; time = 0;
   readonly count = { bites: 0, nods: 0, shoves: 0, dunks: 0, ohs: 0, first: NaN, /** the angle his running alone has made, both ways, in the first calm */ felt: [0, 0] as [number, number], /** every throw: how hard, 0..1 */ throws: [] as number[], /** round three: s he lay level, and not */ level: 0, tilted: 0 };
   constructor(readonly row: FerryRow, readonly round: FerryRound = 1, readonly easy = false, /** so many of what is counted: tips, great throws, parts of the way */ readonly need = 3) { this.mode = this.round === 3 ? 'swims' : 'bank'; }
@@ -61,7 +61,7 @@ export class Ferry {
   s(x: number): number { return x - this.row.x; }
   /** the height of what he stands on at x: the ground, the tail, the back (and on along the head) */
   surface(x: number): number {
-    const F = FERRY, s = this.s(x), R = this.round > 1 ? { y: this.row.y, bank: this.row.water - 38 } : this.row, back = (q: number) => R.y + q * Math.tan(this.angle); if (s <= F.bank) return R.bank; if (s >= F.root) return back(s);
+    const F = FERRY, s = this.s(x), W = this.row, R = { y: W.y, bank: W.bank + (W.water + 8 - W.bank) * this.sinks }, back = (q: number) => R.y + q * Math.tan(this.angle); if (s <= F.bank) return R.bank; if (s >= F.root) return back(s);
     const k = (s - F.bank) / (F.root - F.bank); return R.bank + (back(F.root) - R.bank) * k * k * (3 - 2 * k);
   }
   /** does the tail stand up behind him now: always on the river */

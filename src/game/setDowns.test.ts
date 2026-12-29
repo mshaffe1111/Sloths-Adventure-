@@ -33,9 +33,14 @@ const SAYS: ReadonlyArray<readonly [file: string, call: string, n: number, who: 
   ['pieces/gaitPiece.ts', "setBack(r.knock.to.x, r.knock.to.y, 'loss')", 1, 'a great foot came down on him'],
   ['pieces/hallPiece.ts', "setBack(x, y, 'way')", 1, 'HE WALKED THROUGH A DOOR, into the next hall or the last room'],
   ['pieces/hallPiece.ts', "setBack(r.x + by.x, r.y + s.g * HALL.floor, 'loss')", 1, 'he fell into the dark under the lowest floor'],
+  ['pieces/alongPiece.ts', "setBack(x, this.stood.y, 'loss')", 1, '8-5: he fell on the walk with her: back on the bank he left'],
+  ['pieces/mothLightPiece.ts', "setBack(Math.max(this.stood.x0 + 90, this.stood.x1 - MOTH_LIGHT.back), this.stood.y, 'loss')", 1, '8-5: he fell at a light: back on his bank'],
+  ['pieces/mothFlyPiece.ts', "setBack(Math.max(this.stood.x0 + 90, this.stood.x1 - FLY.back), this.stood.y, 'loss')", 1, '8-5: he let go of her too early, or never: back on his bank'],
+  ['pieces/mothPiece.ts', "setBack(this.stood.x - FREE.back, this.stood.y, 'loss')", 2, '8-5: he fell in a gap; past the last moth, at the great one'],
   ['pieces/homeFlowersPiece.ts', "setBack(b.x, b.floor, 'loss')", 1, '8-4: he fell in the water, or the dark shut on him'],
   ['pieces/homeFlowersPiece.ts', "setBack(q.x, q.floor, 'way')", 1, '8-4: the app was closed on the way home, and opens at his flower: a start, nothing was lost'],
   ['pieces/strokePiece.ts', "setBack(fell.x, fell.y, 'loss')", 1, 'he fell off the paper birds'],
+  ['pieces/troopPiece.ts', "setBack(h.at, h.y, 'loss', pays)", 1, 'the night monkeys lost him over the dark: back on his last bough'],
   ['pieces/sunPiece.ts', "setBack(from.x, from.y, 'loss')", 1, 'he fell between two trees of 8-1: back at the last one'],
 ];
 /** the call that opens at `i`, to its own closing bracket */

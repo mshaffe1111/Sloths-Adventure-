@@ -218,6 +218,12 @@ const out = (core: AudioCore, rev = 0, db = 0) => {
   g.gain.value = TRIM * 10 ** (db / 20);
   return g;
 };
+/** one soft note, `semis` half tones over middle C, `db` on top (roadStep) */
+const softNote = (core: AudioCore, semis: number, db = 0) => {
+  const t = core.ctx.currentTime, d = out(core, 0.7, db), f = 261.6 * 2 ** (semis / 12);
+  tone(core, { t, f0: f, dec: 0.8, attack: 0.012, peak: 0.13, dst: d });
+  tone(core, { t, f0: f * 2, dec: 0.4, attack: 0.012, peak: 0.04, dst: d });
+};
 /** the hunters' strikes and the start of a level stay just under the music (dB; sfxRec.ts HIT_TRIM has the rule and the day) */
 export const UNDER = { ocelot: -2.4, jaguar: -5.7, boa: -4, start: -4 } as const;
 
@@ -322,11 +328,9 @@ export const SFX: Record<string, Fx> = {
   },
 
   /** a step on the road he walks asleep (sleepWalk.ts): one soft note (`arg`: its semitones over middle C) */
-  roadStep(core, _k, arg = 0) {
-    const t = core.ctx.currentTime, d = out(core, 0.7), f = 261.6 * 2 ** (arg / 12);
-    tone(core, { t, f0: f, dec: 0.8, attack: 0.012, peak: 0.13, dst: d });
-    tone(core, { t, f0: f * 2, dec: 0.4, attack: 0.012, peak: 0.04, dst: d });
-  },
+  roadStep(core, _k, arg = 0) { softNote(core, arg); },
+  /** the same note, as soft as a petal's (8-3: each baby caught, in quick turns; pieces/babiesPiece.ts) [ENG-W5E] */
+  roadStepSoft(core, _k, arg = 0) { softNote(core, arg, -6); },
 
   /** [ENG-W6HERD] a sleepwalker's foot on him (pieces/sleepwalkPiece.ts): one small music-box note (`arg`: its semitones over the C of 523 Hz; +100: softer yet, under the tune) */
   sleepNote(core, _k, arg = 0) {

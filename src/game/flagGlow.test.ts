@@ -43,6 +43,8 @@ const [POOL, RIM] = both.pics;
 const one = noting();
 drawFlagAura(one.ctx, 6, 0, 0, 1);
 const [SOFT] = one.pics;
+/** the worlds whose flags have it: 5 by its own lace flag, 6, and 8 (the lead, 12-25: in 8-5's night the hard gold rings were the brightest thing) */
+const SOFT_FLAGS = [5, 6, 8];
 const lace = noting();
 drawSoftAura(lace.ctx, 66, 84, 0);
 assert.ok(SOFT && lace.pics.length === 1 && lace.pics[0] === SOFT, 'the two worlds share the one picture');

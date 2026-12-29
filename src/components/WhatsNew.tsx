@@ -39,8 +39,9 @@ export const WhatsNew: React.FC<{ onClose: () => void }> = ({ onClose }) => {
               </button>
               {on && (
                 <ul className="wn-items" id={id}>
+                  {/* (a level's name stays on one line: 8-1 broke after its dash, upright) */}
                   {r.items.map((t) => (
-                    <li key={t}>{t}</li>
+                    <li key={t}><span>{t.split(/(\b\d+-\d+\b)/).map((w, k) => (k % 2 ? <span key={k} style={{ whiteSpace: 'nowrap' }}>{w}</span> : w))}</span></li>
                   ))}
                 </ul>
               )}

@@ -14,9 +14,9 @@ plantConfig(threadFixtureLevel(FERRY_TOY));
 type Set2 = 'normal' | 'easy';
 type Who = (f: Ferry, s: number, was: { mode: string }, him: { hangs: boolean }) => -1 | 0 | 1;
 /** round `r` alone, by a hand 0.3 s late, till it is won or `secs` are gone. (In round one he runs on to the back first) */
-function play(set: Set2, who: Who, secs = 60, r: 1 | 2 | 3 = 1, frame?: (T: ReturnType<typeof guardianToy>, f: Ferry) => void) {
+function play(set: Set2, who: Who, secs = 60, r: 1 | 2 | 3 = 1, frame?: (T: ReturnType<typeof guardianToy>, f: Ferry) => void, hops?: () => boolean) {
   const T = guardianToy(FERRY_TOY, ferryLayout, set), pc = T.q as unknown as FerryPiece, g = T.q.g, p = T.sim.p, host = (T.sim.e as unknown as { pieceHost: PieceHost }).pieceHost; if (r > 1) T.q.resume(host, [r - 1]); const f = pc.f, past: Array<{ mode: string }> = []; let t = 0, low = p.hp, on = r > 1;
-  for (; t < secs * 30 && g.i === r - 1 && (g.part === 'plays' || g.part === 'waits' || g.part === 'opens'); t++) { past.push({ mode: f.mode }); const s = f.s(p.x); on ||= s > -30; const d = !on ? 1 : who(f, s, past[Math.max(0, past.length - 10)], { hangs: !!p.isVineSwinging }); T.glass(true); T.sim.frame((d > 0 ? { right: true } : d < 0 ? { left: true } : {}) as Pad); low = Math.min(low, p.hp); frame?.(T, f); }
+  for (; t < secs * 30 && g.i === r - 1 && (g.part === 'plays' || g.part === 'waits' || g.part === 'opens'); t++) { past.push({ mode: f.mode }); const s = f.s(p.x); on ||= s > -30; const d = !on ? 1 : who(f, s, past[Math.max(0, past.length - 10)], { hangs: !!p.isVineSwinging }); T.glass(true); T.sim.frame({ ...(d > 0 ? { right: true } : d < 0 ? { left: true } : {}), ...(hops?.() ? { press: true, jump: true, up: true } : {}) } as Pad); low = Math.min(low, p.hp); frame?.(T, f); }
   const C = g.count[r - 1]; return { f, T, pc, t: t / 30, lost: 5 - low, C, won: g.part === 'seam' || g.part === 'end' || g.i !== r - 1, had: (w: string) => pc.said.filter((l) => l.what === w).length };
 }
 /** a hand 0.3 s late: up the back when he tips, else in the middle */
@@ -79,3 +79,7 @@ test('the teeth stay over the water at his steepest, on both settings, and Easy 
 test('run up, and it gets less steep; run down, and it gets steeper: the same tip, met at three places', () => {
   const at = (s: number) => { const f = new Ferry(FERRY_LAID); f.mode = 'tip'; for (let i = 0; i < 12; i++) f.step(1 / 30, { x: FERRY_LAID.x + s, on: true }); return f.angle; }; assert.ok(at(-150) < at(0) && at(0) < at(120), `${at(-150)} ${at(0)} ${at(120)}`); assert.ok(at(0) > 0);
 });
+test('THE BLIND THUMB (right held, a hop every 1.5 to 4 s) wins no round on Normal; and one that holds right, holds left or rests gets nowhere either', () => {
+  for (const round of [1, 2, 3] as const) for (const seed of [1, 2, 3, 4]) { let q = seed * 7919, next = 1.5, t = 0; const rnd = () => (q = (q * 16807) % 2147483647) / 2147483647; const r = play('normal', () => 1, 100, round, undefined, () => { t += 1 / 30; if (t < next) return false; next = t + 1.5 + 2.5 * rnd(); return true; }); assert.ok(!r.won, `round ${round}, seed ${seed}: ${r.t} s`); }
+});
+test('SEEN FIRST: from the first sign to the earliest bite there is a second or more, on both settings', () => { for (const set of ['normal', 'easy'] as const) { const r = play(set, () => 1, 40), at = (w: string) => r.pc.said.filter((l) => l.what === w).map((l) => l.t); for (const b of at('bite')) { const tell = at('tell').filter((x) => x < b).at(-1)!; assert.ok(b - tell >= 1, `${set}: ${b - tell}`); } } });
