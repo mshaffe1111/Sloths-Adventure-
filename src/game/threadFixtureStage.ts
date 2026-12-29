@@ -97,7 +97,7 @@ import { TROOP_TOY, troopWholeLayout } from './direct/troopHarness.ts'; // (ENG-
 import { TWO_BODIES_TOY, twoBodiesLayout } from './direct/twoBodiesHarness.ts';
 import { HEAVY_TOY, heavyLayout } from './direct/level77.ts'; // DIRECT-62
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
-import { BENT_TOY, BENT_WORDS, bentToyLayout } from './direct/bentTreeHarness.ts'; // ENG-STEPFOOT
+import { BENT_PAINT_TOY, BENT_TOY, BENT_WORDS, bentPaintLayout, bentToyLayout } from './direct/bentTreeHarness.ts'; // ENG-STEPFOOT
 import { HOARD_TOY, hoardLayout } from './direct/hoardHarness.ts'; // (ENG-W5D)
 import { THREAD98_TOY, behindLayout } from './direct/behindHarness.ts'; // (ENG-W5D)
 import { GOLEM_TOY, golemToyLayout } from './direct/golemHarness.ts';
@@ -589,6 +589,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   // (ENG-W7FACE: three stones with a face, on 7-1's config)
   // (ENG-W7DIG: the carved wall he goes into and digs)
   // (7-1's own door is back over its climb, so it travels up: a toy on its ground says its own way)
+  'bent-paint': { id: BENT_PAINT_TOY, layout: (s) => bentPaintLayout(s), from: '9-1', cfg: { travel: 'right', asides: false, miniIndex: 1, objectiveType: 'sprint', ...BENT_WORDS } }, // (ART-W6: 9-7 in its paint)
   bent: { id: BENT_TOY, layout: (s) => bentToyLayout(s), from: '9-1', cfg: { travel: 'right', asides: false, miniIndex: 1, objectiveType: 'sprint', ...BENT_WORDS } }, // ENG-STEPFOOT
   dig: { id: DIG_TOY, layout: (s) => digToyLayout(s), from: '7-1', cfg: { travel: 'right', asides: false } },
   'climb-stones': { id: CLIMB_TOY, layout: (s) => climbToyLayout(s), from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
