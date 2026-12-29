@@ -31,10 +31,10 @@ test("UI-22: a stage's map line names a count only where it is the engine's goal
       }
     }
   }
-  // (exactly these, so the check cannot pass on stripped lines. World 7's went with its rolled goals, 12-24. 2-3 named "Free 5 little ones" until BUILD-23
+  // (exactly these, so the check cannot pass on stripped lines. World 7's went with its rolled goals, 12-24, and 9-8's with its rolled search, 12-26. 2-3 named "Free 5 little ones" until BUILD-23
   // took the story keeper's line 8 (reference/story/lines-2-3.md: its goal counts who gets HOME, not who is freed, so "Free {n}" reads
   // wrong; the HUD gives the count): it names none, held to the keeper's words, so it can never name a wrong one)
-  assert.deepEqual(named, ['3-6', '9-8']);
+  assert.deepEqual(named, ['3-6']);
   const free23 = levels.find((l) => l.id === '2-3')!;
   assert.equal(free23.description, MISSION_23);
   assert.doesNotMatch(free23.description, /\d/);

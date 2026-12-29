@@ -3,9 +3,10 @@
  * hot he is, slows him, sits him down, and lets him go the moment something cool has him. It never hurts him, and names no stage. `log`: what happened to him and when, for the tests.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import { inW9, wearW9 } from '../w9Paint.ts';
 import { sound } from '../audio.ts';
 import { HEAT, HEAT_MOMENTS, coolFloors, coolX, inCool, nextCool, type HeatDoor, newHeatRun, onHot, paceOf, stepHeat, type CoolRow, type HeatEvent, type HeatRun, type HotRow } from '../heatGround.ts';
-import { askHeat, drawCool, drawHot, drawHotHim, drawPatch, drawShimmer, drawSteam, hotFoot, warmHeat } from '../heatArt.ts';
+import { askHeat, drawCool, drawHot, drawHotHim, drawFootSteam, drawPatch, drawShimmer, drawSteam, hotFoot, warmHeat } from '../heatArt.ts';
 
 /** stretches said for one step: the rows are kept and used again, nothing is made in play */
 class Said {
@@ -84,12 +85,15 @@ export class HeatPiece implements StagePiece, HeatDoor {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 40, x1 = v.x + v.w + 40;
     if (layer === 'front' && this.show) drawShimmer(ctx, this.show.at, (host.t - this.show.t) / HEAT.shimmer);
-    if (layer === 'front') { drawSteam(ctx, host.player, this.run, this.hot, host.t); return; }
+    if (layer === 'front') { drawSteam(ctx, host.player, this.run, host.t); return; }
     for (const h of this.hots) if (h.x1 > x0 && h.x0 < x1 && h.y > v.y - 60 && h.y < v.y + v.h + 120) drawHot(ctx, h, host.t, x0, x1, this.cools, this.coolNows.rows);
     for (const h of this.hotNows.rows) if (h.x1 > x0 && h.x0 < x1) drawHot(ctx, h, host.t, x0, x1, this.cools, this.coolNows.rows);
     for (const c of this.coolNows.rows) if (!c.own && c.x1 > x0 && c.x0 < x1) drawPatch(ctx, c);
     for (const c of this.cools) if (c.y > v.y - 60 && c.y < v.y + v.h + 300) drawCool(ctx, c, host.t, x0, x1);
+    drawFootSteam(ctx, host.player, this.run, this.hot, host.t);
   }
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean { return !this.wet && drawHotHim(ctx, host.player, this.run, this.hot, host.t); }
 }
-export const HEAT_PIECE: PieceKind = { id: 'heat', start: (stage) => (stage.hotGround ? new HeatPiece(stage.hotGround, stage.coolPlaces ?? [], coolFloors(stage.hotGround, stage.platforms.filter((q) => q.width > 0).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })))) : null) };
+/** (its pictures are asked for as the stage begins) */
+const dresses = (paint: boolean) => { wearW9(paint); inW9('ground'); return true; };
+export const HEAT_PIECE: PieceKind = { id: 'heat', start: (stage) => (stage.hotGround && dresses(!stage.gray) ? new HeatPiece(stage.hotGround, stage.coolPlaces ?? [], coolFloors(stage.hotGround, stage.platforms.filter((q) => q.width > 0).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })))) : null) };

@@ -442,3 +442,17 @@ test('out of a duck, a thumb wobbling about the line does not flicker him up and
   assert.equal(t.count('duck:true'), 2);
   t.up(1, 150, 275);
 });
+
+test('ONE THUMB FLICKS, THE OTHER LANDS AND PUSHES BEFORE THE FIRST HAS LIFTED: the push always runs him (8-2, 12-25: he stood still for minutes; lost about once in 45 before 0.10.25, DIRECT-65)', () => {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 1500; k++) {
+    let held = 'none', air = false, now = 0; const no = () => {}, d = rnd() < 0.5 ? 1 : -1, ev: Array<[number, 'down' | 'move' | 'up', number, number, number]> = [], gap = () => 15 + rnd() * 70;
+    const g = new TouchGestures({ move: (m) => { held = m; }, duck: no, jumpPress: () => { air = true; }, jumpRelease: no, punch: no, punchCancel: no, kick: no, mega: no, feedback: no }, () => 844, { steerHand: () => 'left', assist: () => true, air: () => air, megaReady: () => true, refined: () => true, kickNear: () => false } as ConstructorParameters<typeof TouchGestures>[2]);
+    let t = 10; ev.push([t, 'down', 2, 658, 320]); t += gap(); ev.push([t, 'move', 2, 658, 296]); t += gap(); ev.push([t, 'move', 2, 658, 264], [t + 80 + rnd() * 200, 'up', 2, 658, 264]);
+    let a = t + rnd() * 260; ev.push([a, 'down', 1, 203, 320]); a += gap(); ev.push([a, 'move', 1, 203 + 25 * d, 320]); a += gap(); ev.push([a, 'move', 1, 203 + 50 * d, 320]);
+    ev.sort((p, q) => p[0] - q[0]);
+    const end = ev[ev.length - 1][0] + 900; let i = 0, tick = rnd() * 33;
+    while (now < end) { if (i < ev.length && ev[i][0] <= tick) { const [at, what, id, x, y] = ev[i++]; now = at; g[what](id, x, y, now); } else { now = tick; g.tick(now); tick += 12 + rnd() * 45; } }
+    assert.equal(held, d > 0 ? 'right' : 'left', `round ${k}: ${ev.map((q) => `${Math.round(q[0])} ${q[1]} ${q[2]}`).join(', ')}`);
+  }
+});

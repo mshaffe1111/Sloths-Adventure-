@@ -36,12 +36,21 @@ export interface SkyHour {
   /** the clear water's surface, its wide band and its narrow one, under the white line */
   top: readonly [Rgba, Rgba];
   gray: readonly [string, string, string];
+  /** what the near strip's foot sinks into, where no water lies under it (scenery.ts sinkInDark; unset: the gray water's foot, with its far lights) */
+  deep?: string;
   /** the sand, top to foot, at 0, 0.35, 0.62 (0.75 on the bed) and 1 */
   sand: readonly [string, string, string, string];
   /** what the trees of an earlier hour are dyed with as this one comes over them (hourRow.ts): their paint times this, against its low light */
   dye?: string;
 }
 export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
+  // (World 9 in the morning, deep under the leaves: 9-3, ART-W6; no water lies in it: its water's colors are World 6's noon, never shown)
+  w9leaf: {
+    sun: '#fdf2b8',
+    deep: '#12211b', earth: [66, 88, 62, 0.12], edge: [214, 226, 150, 0.36], wood: [150, 160, 104, 0.24], pool: { col: '#f2f0b8', a: 0.1 },
+    clear: ['#c8f4f0', '#86dfe0', '#3ea9bd', '#1f7a96'], top: [[172, 246, 228, 0.55], [220, 255, 242, 0.8]], gray: ['#7f8789', '#676f71', '#4b5254'],
+    sand: ['#fff3c8', '#f3dca0', '#d8ba80', '#ae9262'],
+  },
   w6noon: {
     sun: '#fffbe4',
     earth: [126, 108, 66, 0.16], edge: [255, 244, 190, 0.38], wood: [196, 184, 138, 0.18], pool: { col: '#eefbe8', a: 0.3 },
@@ -149,10 +158,16 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
   },
 };
 
+/** the soft light behind him in a sky that has no hour of its own yet: World 9's pink dawn (its dark pool, scenery.ts POOL, was a brown smudge on the rose; ART-W6, 12-25). Drawn on the levels laid
+ *  new (lean.ts) only; the shipped ones keep theirs */
+const SOFT: Readonly<Record<string, SkyHour['pool']>> = { w9dawn: { col: '#ffeee4', a: 0.4 }, w9rose: { col: '#ffeee4', a: 0.4 } };
+let soft: SkyHour['pool'] | null = null;
+export const softLight = (): SkyHour['pool'] | null => (isLean() ? soft : null);
+
 let now: { stem: string; hour: SkyHour } | null = null;
 let byPlace: ((x: number, coarse?: boolean, y?: number) => SkyHour) | null = null, shown: SkyHour | null = null;
 /** as a stage starts: the set of strips it plays in, or null */
-export function setSkyHour(stem: string | null): void { byPlace = shown = null; now = stem !== null && SKY_HOURS[stem] ? { stem, hour: SKY_HOURS[stem] } : null; }
+export function setSkyHour(stem: string | null): void { byPlace = shown = null; soft = (stem !== null && SOFT[stem]) || null; now = stem !== null && SKY_HOURS[stem] ? { stem, hour: SKY_HOURS[stem] } : null; }
 export const skyHour = (): SkyHour | null => now?.hour ?? null;
 /** its name, for what keeps a baked picture ('' : none) */
 export const skyHourKey = (): string => now?.stem ?? '';

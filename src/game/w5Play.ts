@@ -80,7 +80,7 @@ export interface W5Host {
   swing: number;
   /** a Dot line, once per stage (`key` remembers it) */
   /** (`at`: the thing it is about: a lesson is not said once that has gone by, dotGuide.ts GuideLine.place) */
-  tip(key: string, text: string, seconds: number, who?: 'Dot' | 'Pokey', at?: LessonPlace, /** a rule for every room after it: a door does not take it away */ stays?: true): void; // (`who`: a laid line, w5ChairsPlay.ts, ENG-W5C)
+  tip(key: string, text: string, seconds: number, who?: 'Dot' | 'Pokey', at?: LessonPlace, /** a rule for every room after it: a door does not take it away */ stays?: true, /** help, after it went wrong (w4Play.ts TipOpts.help) */ help?: true): void; // (`who`: a laid line, w5ChairsPlay.ts, ENG-W5C)
   /** (ENG-W5D) a story line for this very moment, by its speaker, once per stage; `again`: till Dot has shown it (w5Feast.ts FeastHost) */
   say?(key: string, text: string, who: 'Dot' | 'Pokey', seconds: number, again?: true): boolean | void;
   /** the warning on screen has had its moment (the wrap came): take it down, so the next line need not wait behind it */

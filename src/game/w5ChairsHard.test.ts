@@ -15,7 +15,7 @@ import type { RealPlay } from './realPlay.ts';
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
 const { firstTimer } = await import('../../tools/inspect/firsttimer.ts');
 const chair = (sim: RealPlay, s = 0) => w5Of(sim).chairs.view[s].st.chairs[0];
-const hearts = (sim: RealPlay) => { const e = sim.e as unknown as { health: number; lives: number }; return [e.health, e.lives]; };
+const hearts = (sim: RealPlay) => { return [sim.p.hp, (sim.e as unknown as { lives: number }).lives]; };
 type Pad = Parameters<RealPlay['frame']>[0];
 
 // ───────────────────────────── carry ─────────────────────────────

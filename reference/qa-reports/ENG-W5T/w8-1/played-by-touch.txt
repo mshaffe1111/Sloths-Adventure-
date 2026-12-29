@@ -1,0 +1,36 @@
+upright: to the door in 133.6 s of play (134 s on the clock), falls 1, petals 26, trees 21
+  trees at 3.3 7.1 10.4 14.2 17.3 20.9 25.2 30 32.9 36.8 42.1 51.3 55.2 59.8 63 67.5 71.5 76.5 83.1 90.4 98.4
+  46.5 s falls at 7950,4802, night 0
+  100.9 s out at 13106,947, night 0.46
+  101.8 s star at 13106,947, night 0.99
+  102.9 s holds at 13106,947, night 1
+  104.9 s holds at 13331,937, night 1
+  106.1 s holds at 13500,902, night 1
+  107.5 s holds at 13658,927, night 1
+  109.3 s holds at 13820,887, night 1
+  111 s away at 14003,922, night 1
+  112.5 s light at 14222,947, night 1
+  116.6 s light at 14615,752, night 1
+  124.1 s light at 15368,633, night 1
+  124.5 s light at 15478,591, night 1
+  132.1 s light at 16446,455, night 1
+  132.7 s opens at 16593,527, night 1
+done
+sideways: to the door in 133.6 s of play (134 s on the clock), falls 1, petals 26, trees 21
+  trees at 3.3 7.1 10.4 14.2 17.3 20.9 25.2 30 32.9 36.8 42.1 51.3 55.2 59.8 63 67.5 71.5 76.5 83.1 90.4 98.4
+  46.5 s falls at 7950,4802, night 0
+  100.9 s out at 13106,947, night 0.46
+  101.8 s star at 13106,947, night 0.99
+  102.9 s holds at 13106,947, night 1
+  104.9 s holds at 13331,937, night 1
+  106.1 s holds at 13500,902, night 1
+  107.5 s holds at 13658,927, night 1
+  109.3 s holds at 13820,887, night 1
+  111 s away at 14003,922, night 1
+  112.5 s light at 14222,947, night 1
+  116.6 s light at 14615,752, night 1
+  124.1 s light at 15368,633, night 1
+  124.5 s light at 15478,591, night 1
+  132.1 s light at 16446,455, night 1
+  132.7 s opens at 16593,527, night 1
+done

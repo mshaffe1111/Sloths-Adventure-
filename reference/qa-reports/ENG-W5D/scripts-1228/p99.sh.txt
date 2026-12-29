@@ -1,0 +1,3 @@
+S=/tmp/claude-0/s/193650173721/scratchpad; cd $S/f8; export NODE_PATH=$(npm root -g)
+run() { echo "== $*"; SECS=420 timeout 480 node tools/testlink/w9play.mjs w99 $S/p99-$2-$1 whole $1 $2 $3 0 | cut -c1-3400; }
+run normal child 1; run easy child 2; run normal greedy 1; run normal sure 1; echo DONE
