@@ -28,6 +28,10 @@ All three rounds, and doing nothing, on the guardians' frame. Page: `python3 too
 
 - A blow counts from 0.55 s before it lands (the first stone 0.72); each coal that lands on him makes that 0.07 s earlier, up to 0.9: a child's hand misses about once, and nobody hangs.
 
+- The lead's rulings of 11:30: the very first coal comes down beside him, wherever he hops: red, sunk, back again, nothing lost. Hit in the last 0.25 s it takes two stones, and he holds his breath for it. A gentle coal can be hit from the moment it sets out (it rushes to the fist).
+- Who hit too early and had it land gets a gentle one next; so does who only watched the first one.
+- By a hand that aims (20 plays each, tests' engine): two stones at once 2.0 times a round for a sure hand, 1.9 ordinary, 1.6 child. The round is then 20 s.
+
 **Round three**
 - Pokey hops or ducks, he copies after 0.6 s. The first one he gets wrong (hop: he ducks) and is proud of it: no stone, the next is right.
 - Then he shows the other one and Pokey copies; then both hit the coal on its third hop. One stone stays.
