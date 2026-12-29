@@ -63,7 +63,9 @@ test('the breath bends the tree the way it blows, and adds to his pull: out thro
 const nextOf = (i: number) => { const rows = bentLevelTrees(), r = rows[i], n = rows[i + 1]; return { r, n, dx: n.x - r.x, up: r.floor - n.floor }; };
 const LAST = bentLevelTrees().findIndex((q) => q.mouth), OLDEST = bentLevelTrees().findIndex((q) => q.old), LONE = OLDEST - 1;
 type Toy = ReturnType<typeof toy>;
-const now = (t: Toy) => breathAt((t.sim.e as unknown as { gameTime: number }).gameTime + 1 / 30);
+/** the mountain's own clock in the next picture: after a miss it holds its breath and begins anew (AGAIN) */
+const clockOf = (t: Toy) => { const q = t.P as unknown as { zero: number; turns: unknown; fresh: number }; return { T: (t.sim.e as unknown as { gameTime: number }).gameTime + 1 / 30 - q.zero, quiet: !!q.turns || q.fresh <= 0 }; };
+const now = (t: Toy) => { const c = clockOf(t); return c.quiet ? 0 : breathAt(c.T); };
 /** set him on tree `i` */
 /** what the one of smoke gives after some misses is taken away: the throw is the thumb's alone */
 const alone = (t: Toy) => { const P = t.P as unknown as { ever: Map<unknown, number>; past: Set<unknown>; since: Map<unknown, number> }; P.ever.clear(); P.past.clear(); P.since.clear(); };
@@ -158,7 +160,7 @@ test('the old tree: the breath alone does not move it, nor help who pulls once i
   assert.ok(s.k > 1.35 && s.y < -400, `held: bend ${s.k}, at ${s.x},${s.y}`);
 });
 const rough = (setting: Setting = 'normal') => { const t = toy('rough', setting); t.walk(1); return t; };
-const sick = (t: Toy) => { const at = (t.sim.e as unknown as { gameTime: number }).gameTime + 1 / 30; return { b: roughAt(at), short: at % ROUGH_ROUND < 2 * (ROUGH.short + ROUGH.gap) - 0.1 }; };
+const sick = (t: Toy) => { const c = clockOf(t), at = ((c.T % ROUGH_ROUND) + ROUGH_ROUND) % ROUGH_ROUND; return { b: c.quiet ? 0 : roughAt(c.T), short: !c.quiet && at < 2 * (ROUGH.short + ROUGH.gap) - 0.1 }; };
 /** on tree `i` of the spoilt sleep: pull all he can and let go as the breath is so */
 const roughShot = (t: Toy, when: (b: ReturnType<typeof sick>) => boolean, k = 1) => { const was = t.P.shots.length; t.P.thumb.down(1, 300, 300, 0); t.P.thumb.move(1, 300 - BENT.dead - k * (BENT.pull - BENT.dead), 300); t.sim.frame(); t.until(() => when(sick(t)), 300, 'the moment'); t.P.thumb.up(1, 900); t.until(() => t.P.shots.length > was, 200, 'down'); return t.P.shots[was]; };
 const SHORT = (q: ReturnType<typeof sick>) => q.short && q.b > ROUGH.low * 0.9, LONG = (q: ReturnType<typeof sick>) => q.b > 0.9;
@@ -271,9 +273,9 @@ const onFoot = (t: Toy, to: BentTreeRow, most = 25) => {
   }
   return time(t) - from;
 };
-test('the whole level, twenty-eight trees and three walks: every ledge can be had with the bend its tree asks for, at its moment, on both settings; the walks on foot; no heart is lost', () => {
+test('the whole level, twenty-nine trees and three walks: every ledge can be had with the bend its tree asks for, at its moment, on both settings; the walks on foot; no heart is lost', () => {
   for (const setting of ['normal', 'easy'] as const) {
-    const t = toy('whole', setting), hp = t.e.player.hp, rows = t.P.rows; assert.equal(rows.length, 28);
+    const t = toy('whole', setting), hp = t.e.player.hp, rows = t.P.rows; assert.equal(rows.length, 29);
     for (let i = 0; i < rows.length; i++) {
       if (t.P.state === 'off') onFoot(t, rows[i]);
       t.until(() => t.P.at === rows[i] && (t.P.state === 'on' || t.P.state === 'pinned'), 330, `on tree ${i + 1}`);
@@ -431,4 +433,19 @@ test('the level check walks the whole level by its throws, on both settings; and
     const stage = (toy('whole', setting).sim.e as unknown as { currentStage: GeneratedStage & { bentTrees: BentTreeRow[] } }).currentStage; assert.deepEqual(validateStage(stage).errors, [], setting);
 if (setting === 'normal') stage.bentTrees.forEach((q, i) => { if (q.mouth) return; const far = stage.bentTrees.map((r, k) => (k === i ? { ...r, far: 60 } : r)); assert.ok(validateStage({ ...stage, bentTrees: far } as never).errors.some((z) => /not reachable|not on a reachable/.test(z)), `tree ${i + 1} throws nobody, and nobody notices`); });
   }
+});
+test('after a miss nobody stands a whole round: wherever the breath was, the one this tree wants is there within two seconds, whatever it was doing', () => {
+  const t = toy('whole'), P = t.P as unknown as { at: BentTreeRow; rows: BentTreeRow[]; misses: number; wind: number; state: string; open(r: BentTreeRow, h: never): void; hush: boolean };
+  const host = (t.sim.e as unknown as { pieceHost: never }).pieceHost, time = () => (t.sim.e as unknown as { gameTime: number }).gameTime; let asked = 0;
+  P.rows.forEach((r, i) => {
+    if (!r.breath || r.still || r.pinned || r.mouth) return;
+    const side = (r.land?.x ?? P.rows[i + 1].x) > r.x ? 1 : -1;
+    for (let k = 0; k < 6; k++) {
+      Object.assign(t.e.player, { x: r.x, y: r.floor - 200 }); P.misses = 1; P.open(r, host); const from = time(), was = `tree ${i + 1}, try ${k + 1}`; for (let n = 0; n < 9; n++) t.sim.frame();
+      while (P.wind * side < 0.15 && time() - from < 5) t.sim.frame();
+      const s = time() - from; if (k) { assert.ok(s < 2, `${was}: ${s.toFixed(1)} s`); asked++; } // (the first time he has only just come here: no miss)
+      for (let n = 0; n < 11 + 17 * k; n++) t.sim.frame(); // (another moment of the round every time)
+    }
+  });
+  assert.ok(asked > 70, `${asked}`);
 });

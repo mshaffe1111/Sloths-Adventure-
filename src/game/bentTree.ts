@@ -97,6 +97,16 @@ export function rowAt(t: number): number {
   u -= ROW.less + ROW.hold;
   return u > 0 && u < ROW.in ? -hump(u / ROW.in) : 0;
 }
+/** AFTER A MISS NOBODY STANDS A WHOLE ROUND: the mountain holds its breath as he climbs back (`fades` s), and so long (s) after he sits there again comes the breath this tree wants */
+export const AGAIN = { comes: 1.3, /** an old one is held before it: a little more time */ old: 1.6, fades: 0.25 } as const;
+/** where in its round the breath begins that helps a throw to that side (s): out for the right, in for the left */
+export function helpsFrom(way: true | 'rough' | 'row', side: 1 | -1): number {
+  if (way === 'rough') return side > 0 ? 2 * (ROUGH.short + ROUGH.gap) : ROUGH_ROUND - ROUGH.in - ROUGH.rest;
+  if (way === 'row') return side > 0 ? 0 : ROW_ROUND - ROW.in - ROW.rest;
+  return side > 0 ? 0 : BREATH_ROUND - BREATH.in - BREATH.hold;
+}
+/** the length of a round */
+export const roundOf = (way: true | 'rough' | 'row'): number => (way === 'rough' ? ROUGH_ROUND : way === 'row' ? ROW_ROUND : BREATH_ROUND);
 /** THE PINNED TREE: how far it is bent under the sleeper; he is on it, it stirs, it rolls off (s) */
 export const PINNED = { k: 1.33, near: 136, stirs: 0.9, rolls: 2 } as const;
 /** THE COUGH (s): dark in there; the tickle, a lump that jumps up inside the rock, `hcks` times; the great breath in; and out, over the whole day */
