@@ -5,7 +5,7 @@
  * THEY DO WHAT HE DID (`copies`): nothing comes. A light rests in the dark. He hops, and it hops; he ducks, and it ducks, at once; and what he did hangs there as a small light, low or high. Then they
  * come, in his order and as far apart as he did it. It answers HIM: who does nothing is asked, again and again (it hops, it ducks), and nothing comes. Asked so often, any touch of his thumb will do.
  * IT IS BEHIND HIM (`behind`, `rounds`): the lamps he has lit go out, one after the other, up to his back, and he stands in the last of the light, dark on both sides. Now they come from either side, or from both at once;
- * one from behind him lights a lamp before him. All of them lit, and everything burns again. UNDER FIRE (`stream`): they do not wait for him, not while he climbs either.
+ * one from behind him lights a lamp before him. All of them lit, and everything burns again. UNDER FIRE (`stream`): they do not wait for him, not but for the one step a lamp asks of him (ROAD.climbs).
  * Nobody is held for ever: hit twice at a stand, or two that lit nothing: the next one leaps over him, and his lamp is lit; who has been helped so at two stands is helped after one. But where it is behind him nothing plays itself (helpLights).
  * Pure rules (no canvas, no engine, no stage): run by pieces/lampRoadPiece.ts, laid by direct/lay.ts Beat.lampRoad.
  */
@@ -72,12 +72,16 @@ export const ROAD = {
   stays: 0.4, row: 1.2,
   /** the wick burns up into the bowl (s); the light runs on over the road (s) */
   burns: 0.4, opens: 0.7,
+  /** WHO STOPS BEFORE IT, by its lamps or so far before the first of them (px), has begun it too, once he has stood so long (s): nobody waits by a cold lamp for nothing (READ-2, 12-28: 14 s at x 1259, and it began at 1260). Who runs on begins where he always did */
+  before: 110, stood: 0.4,
+  /** ONE MISTAKE COSTS ONE HEART: when one has cost him one, none touches him for so long and he blinks as long; and of a row of them the next sets off so much after it (s) */
+  calm: 1.6, again: 1.3,
   /** a stand he has begun reaches so far back from where it begins (px): as far as every bump of it can push him, one after the other. He walks away: further than that, or up off its floor */
   reach: 460,
   /** he is held this far before the dark (px), and slowed over so many */
   hold: 22,
   /** so many hits at one stand, or so many that went by and lit nothing, and the next one leaps over him: nobody is held for ever */
-  lets: 2, idle: 2, streams: 6, // (one hit more where a touch costs nothing: he learns it there himself)
+  lets: 2, idle: 2, streams: 3, /** ... under fire after one: standing there cost him two hearts a lamp (READ-2 and the lead, 12-28) */ letsUnder: 1, /** UNDER FIRE NOTHING IS THROWN WHILE A STEP IS ASKED OF HIM (the lead, 12-28: a high one had him in the air as he did the right thing): not while one is on its way that will light the last lamp he can reach from where he stands, nor after that till he stands where the next can be lit, and so long after that (s). Has he not taken the step in so long (s), one comes, alone, and shows him that it goes by under the wick; then he has as long again */ stands: 0.25, climbs: 1.8, // (one hit more where a touch costs nothing: he learns it there himself)
   /** helped so at so many stands, one after the other: from then on after one less */
   tired: 2,
   /** rounds: the next begins so long after the last thing is gone (s) */
@@ -104,14 +108,17 @@ export interface StandRun {
   /** so many in a row have gone by him and lit nothing */ wasted: number;
   /** `rounds`: the last lamp here was lit by help */ byHelp: boolean; /** ... so many have had him there that cost a heart */ sore: number;
   /** a coal has gone by under a wick of this stand */ under: boolean;
+  /** he stopped before it, and it has begun for him there; and: he has been in it since */ called: boolean; been: boolean;
   /** `copies`: what he did here, since they last came; and what is to come, and when */ acts: Did[]; queue: Did[]; /** ... how often he has been asked, and when last */ asked: number; askedAt: number;
   /** `shows`: how far they are */ play: Play;
 }
 /** the light goes first: this round, his next thing in it, and since when (s) it shows, waits for him, or is glad; how often it has shown it */
 export interface Play { round: number; i: number; phase: 'shows' | 'waits' | 'glad'; t: number; tries: number; thrown: boolean }
-export const newStand = (s: LampStand): StandRun => ({ lit: s.lamps.map(() => -1), done: false, since: -1, next: 0, turn: 0, hits: 0, wasted: 0, byHelp: false, sore: 0, under: false, acts: [], queue: [], asked: 0, askedAt: -9, play: { round: 0, i: 0, phase: 'shows', t: -1, tries: 0, thrown: false } });
+export const newStand = (s: LampStand): StandRun => ({ lit: s.lamps.map(() => -1), done: false, since: -1, next: 0, turn: 0, hits: 0, wasted: 0, byHelp: false, sore: 0, under: false, called: false, been: false, acts: [], queue: [], asked: 0, askedAt: -9, play: { round: 0, i: 0, phase: 'shows', t: -1, tries: 0, thrown: false } });
 /** IS HE AT IT: from where it begins on; and once he has begun, as far back as its bumps can push him: it never leaves him standing there with nobody to answer him (READ-2, 12-27) */
-export const isAt = (s: LampStand, r: StandRun, him: { x: number; y: number }): boolean => him.x >= s.x0 || (r.since >= 0 && him.x > s.x0 - ROAD.reach && him.y > s.floor - 150 && him.y < s.floor + 130);
+export const isAt = (s: LampStand, r: StandRun, him: { x: number; y: number }): boolean => him.x >= s.x0 || ((r.since >= 0 || r.called) && him.x > s.x0 - ROAD.reach && him.y > s.floor - 150 && him.y < s.floor + 130);
+/** how far before it who stops there has begun it (world x); and from where on it begins for everybody (the dark behind him comes a little later) */
+export const startsAt = (s: LampStand): readonly [number, number] => [Math.min(s.x0, ...s.lamps.filter((l) => !l.by).map((l) => l.x)) - ROAD.before, s.behind === undefined ? s.x0 : Math.max(s.x0 + 30, s.behind + ROAD.hold + 20)];
 /** WHERE THEY FIRST DO WHAT HE DID (`tells`): no lamp burns yet, so one thing at a time, and it is answered alone */
 export const alone = (s: LampStand, r: StandRun): boolean => !!s.tells && r.lit.every((a) => a < 0);
 /** WHERE IT IS BEHIND HIM NOTHING PLAYS ITSELF (the lead, 12-27): one leaps over him after so many hits, then they count again from none; and does the lamp it gets to stay lit? On Normal never: it flares, goes out, and he is asked again. On Easy it does, but never two in a row: the next is his own */
@@ -262,6 +269,8 @@ export function roadFaults(w: LampRoadRow, floors: ReadonlyArray<{ x0: number; x
   }
   for (const q of w.wayside ?? []) if (!floors.some((f) => f.y === q.floor && f.x0 <= q.x - 20 && f.x1 >= q.x + 20)) out.push(`the lamp road: a lantern by the way at x ${Math.round(q.x)}: no floor under it`);
   const ways = coalWays(w); out.push(...stoneFaults(w.stones ?? [], floors, ways).map((q) => `the lamp road: ${q}`));
+  // (the light that goes first stands in the open, wherever its rounds take it; and what answers him where they copy, clear of a table's near leg)
+  for (const s of w.stands) for (const q of w.stones ?? []) { const [a, b] = s.shows ? [s.edge - 40, s.edge + 34 + 40] : s.copies ? [Math.max(...(s.edges ?? [s.edge])) + 14, Math.max(...(s.edges ?? [s.edge])) + 48] : [0, 0]; if (q.floor === s.floor && q.x < b && q.x + (s.shows ? q.w : 20) > a) out.push(`the lamp road: the light at x ${Math.round((a + b) / 2)} stands behind the stone at x ${q.x}`); }
   // (nor through any other rock that stands up out of the road; under a thin ledge it may)
   for (const k of ways) for (const f of floors) if (f.y < k.floor && f.y + (f.thin ?? 999) > fireY({ kind: 'low', y: k.floor, side: 1 }) - FIRE.r && f.x0 < k.x1 && f.x1 > k.x0 && !w.stones?.some((q) => q.x === f.x0 && q.x + q.w === f.x1)) out.push(`the lamp road: a low coal goes through the rock at x ${Math.round(f.x0)}`);
   if (w.stands.length && w.end < w.stands[w.stands.length - 1].edge) out.push('the lamp road: its light ends before its last stand');

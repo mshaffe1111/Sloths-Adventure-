@@ -488,3 +488,296 @@ Bots 9 of 9 on each, one seed. Draw check, painted: 9-4 PASS, most 6.66 screens 
 **The whole test list** on a1a8516ae: part 1 of 3, 3,520 pass, no red; part 2 stopped at its time limit with 578 pass and no red so far; part 3 never ran.
 **Rough, seen and not cured:** at the edge of the light a table's near legs are half see-through, so for a frame or two a coal shows through a leg. Cure: a black shape of the leg under it.
 **Not checked:** 9-4 on Easy and 9-3 late on Normal by touch on this hash; a cold reader; a real phone; sounds by ear; the whole test list.
+
+# 9-3 answers the thumb at once (Mon 12-28, 2:35 PM ET), on 7f2af748e
+Matt on his phone: "it's not reactive enough... when I try to get under the branch when it's on top, it doesn't allow me to get down there in time. And vice versa."
+**He was right, and it was measured.** A swipe down on top did nothing at all (6 of 6), nor did a tap that slid 25 px, nor a tap just after steering. A tap of 0.12 s left him in the fire's reach until 0.34 to 0.38 s after it began: the turn only began as the thumb rose, took 0.4 s, and he counted as on the old side to its end.
+
+**Now** (branches that turn on a tap only; World 6's live claw as it was):
+- a swipe down on top is under, a swipe up from under is on top: after a dozen px, no hold, and from a steering thumb without lifting it, which goes on steering;
+- the turn takes 0.17 s, quickest at its start; from its first step no fire touches him, and a press on the glass counts already;
+- a press up to 0.1 s after the ember wins (Easy 0.15);
+- a second thumb turns him as it lands; if it goes on into a flick, the flick's way is the one that counts;
+- a press during a turn is kept, one that slides up to 30 px is a tap, one just after a steering thumb rose is a tap.
+
+Middle of six real touches on the built page, ms from the thumb's landing to "the fire cannot touch him"; range over top, under, upright and sideways. From the first frame he moves he is also safe now; before, 0.17 to 0.2 s lay between.
+
+| the thumb | before | now |
+|---|---|---|
+| tap 0.07 s | 299 to 326 | 117 to 136 |
+| tap 0.12 s | 337 to 380 | 163 to 173 |
+| tap 0.2 s | 416 to 463 | 255 to 260 |
+| tap 0.12 s that slides 25 px | nothing | 109 to 176 |
+| swipe down, on top | nothing | 49 to 50 |
+| swipe up, from under | 382 | 65 |
+| swipe by the steering thumb | nothing (top), 382 to 395 (under) | 84 to 99 |
+| second thumb while the first steers | 341 to 357 | 47 to 57 |
+| tap 30 ms after steering | nothing | 149 to 157 |
+
+The goal was 50 ms after the gesture is known. It stands 42 to 66 ms after; 24 to 49 of those are this machine handing the touch to the page. Every line, before and after: `93-touch-before.txt`, `93-touch-after.txt` (`node tools/testlink/branchtime.mjs w93p n=6`). The swing, step by step: 93-29.
+
+**Hands for good** (`tools/difficulty/glassHand.ts`, `fireHands.ts`): each goes through the game's own reading of a finger, as a quick tap (0.12 s), a slow one (0.2 s) or a swipe. New: `matt`, who starts 0.35 s after he sees the ember in the picture and never by its glow.
+
+| Built page, by touch, Normal | upright | sideways |
+|---|---|---|
+| matt, swiping | 121.7 s, no heart | 121.9 s, no heart |
+| matt, slow taps | 132.8 s, one heart (x 13,541: it came out 0.6 s before it was at him) | 128.0 s, no heart |
+| child | 125.3 s, no heart | 124.9 s, no heart |
+
+Without a page: matt, child and late, each quick, slow and swiping, Normal and Easy: all at the door, no heart. The same matt on the old engine: four hearts by x 4,398.
+**Does it still ask something?** A sure hand loses nothing. A child who misses one tap in five loses 3.3 hearts over the level, one in three 7.5; tapping blindly is hit about as often as before. The embers stay as they are.
+**Checks:** 307 tests, no red (touch, input, swing, claw, fire, levels, new branchThumb.test.ts with 8); fire bots 9 of 9, one seed; tsc 0; generalitycheck PASS.  Page w93p GREEN.
+**Not checked:** a real phone; Easy by touch on this hash; the whole test list; the draw check (nothing new is drawn).
+
+# 9-4: down is as quick as up, and the stair no longer lights itself (Mon 12-28, 3:23 PM ET), on ca736faa8
+READ-2 pressed in time and was hit; the lead: "cure it before he does".
+**The root, in touchGestures.ts:** a pull on the right half is judged only as the thumb LIFTS, and there it says "duck" and "no duck" in one breath: no step of the game ever saw him down. The left half and a steering thumb want 42 and 61 px. And who had ducked and let go was held down only if he did not steer.
+**Now** (`src/game/pullThumb.ts`; only where a lamp road is): 14 px down is a pull, from any finger, on either half, also from a thumb that has long lain still; 18 px from one that runs him. A pull is a whole answer: he goes down in that very step, stays till the coal is over him (from its first glow on, up to 2.4 s before), gets up by himself, or by a hop at once, also with the same thumb. Who runs, runs on. A thumb that lies where it pulled keeps him down as before. A coal at his head waits up to 0.1 s (Easy 0.15) for a finger that has just landed or is on its way down: the same rule as in 9-3.
+**For the whole game:** one condition, `ask` in engine.ts step (`quickDown` of a piece). Take it away and it counts wherever he stands or falls. Not on vines, ropes, branches and in water: they read down their own way, and their part is still to be done.
+
+Real touches on the built page, a high coal at his head so many ms after the thumb lands: does it save him? Normal, two tries each, both ways up. Before: `94-duck-before.txt`; after, Easy too: `94-duck-after.txt` (`node tools/testlink/ducktime.mjs w94p`).
+
+| the pull | before | now | he is down after (ms, middle, upright and sideways) |
+|---|---|---|---|
+| right, 26, 30 or 40 px, lifted at once | never | at 500, 300, 200, 150 and 100 ms | 40 px 81 and 114, 26 px 112 and 142 |
+| right, 40 px, held 0.4 s | never | all | 79 and 113 |
+| right, 60 px, lifted at once | never | all | 80 |
+| right, 60 px in 0.3 s / in 0.5 s | from 300 / from 500 ms | all | 115 and 146 / 181 |
+| left, 26 or 40 px | never | all | 40 px 105 to 114, 26 px 146 |
+| left, 60 px, lifted at once | from 200 ms | all | 81 and 90 |
+| second thumb, 26, 40 or 60 px, the first steers | never | all | 83 to 113 |
+| second thumb, 90 px, lifted at once | never (up again too soon) | all | 77 and 79 |
+| the steering thumb itself, 40 px | never | all | 101 and 94 |
+| it lay still 0.7 s, then 44 px in 0.03 s | not measured | all | right 44 and 45, left 77 and 79 |
+| it lay still 0.7 s, then 44 px in 0.35 s | not measured | at 500, 300, 200; not at 150 and 100 | 176 and 179 |
+
+"Within 0.1 s": 14 px into a quick pull it takes 40 to 60 ms more, some 30 to 50 of them this machine's. The first 15 px the browser keeps to itself. So a quick pull of 26 px shows 0.11 to 0.15 s after the thumb lands, one of 40 px 0.08 to 0.11, not always 0.1; the coal waits for it.
+**Easy, one try each:** the same but for two slow ones: 60 px in 0.5 s was hit once at 200 ms, 44 px in 0.35 s from a resting thumb at 150 and 100.
+**The hop is untouched** (ms): saves from 150 to 200 on, not at 100. It is now the less forgiving of the two.
+
+**The stair on Normal:** after two hits EVERY coal leapt over him and lit a lamp, and the count never began again; and a coal that went through him while he blinked lit one too. Now help is one that leaps, for one lamp, and then it counts from none; one that goes through him only makes the bowl flare. Who only stands there has a lamp for each two hearts, as at every other place.
+
+| Built page, by touch, only pulls of 28 to 40 px | upright | sideways |
+|---|---|---|
+| late, slow pulls, Normal | 153.7 s, no heart | 154.9 s, no heart |
+| child, pulling with the running thumb, Normal | 137.9 s, no heart | 138.8 s, no heart |
+| child, quick pulls, Easy | 141.9 s, no heart | 142.8 s, no heart; longest still thumb 4.0 s (x 4333) |
+
+**Still asks something:** a child who misses one answer in three loses 11 hearts. Before the cure, one who only pulls and lets go never got to the door.
+**Checks:** 356 tests, no red (touch, input, thumbs, swing, claw, fire, coal, sticks, sounds, help) and pullThumb.test.ts with 10; tsc 0; generalitycheck PASS; page w94p GREEN. **The page check found one:** his leaf, when he glides, was missing on w94p; it is on the list now.
+**Not checked:** a real phone; how often a real thumb pulls without meaning to (no recorded fingers here); the whole test list; the draw check (nothing new is drawn).
+
+# 9-3 after READ-1's cold read: she is fair, both roads, press and hold, ground and find; 9-4: the hop's wait (Mon 12-28, 4:36 PM ET), on 9edd1be42
+READ-1 lost all three lives upright at ca736faa8. What they fell from was what the level had taught before.
+
+| What the lead asked | Now | Where it is checked |
+|---|---|---|
+| 1. A held right thumb runs him off her head | Her head, her tail and the rock's edge stop him; he walks on only where something is under his next step. What hits him there cannot carry him off either. A flick takes him off as ever | stickInsect.test HER HEAD STOPS HIM, planted |
+| 2. Upright one cannot see what she walks to | All of her and 120 px before her head are in the picture wherever he stands, until he is off her; with it the rock when she is there | emberSeen.test WHEREVER HE STANDS, both ways up, 24 places |
+| 3. x 12,258, the rock's edge | stops him till she lies there | the same test |
+| 4. The fork | hanging at the end, one pull down or only going on puts him on the lower branch; running on top, right alone, on the higher. Over the fire no pull lets go of a branch any more | branchThumb.test THE FORK |
+| 5. x 3,501, the step before the pillar | a tap is a hop up it, a flick too | THE STEP BEFORE THE PILLAR |
+| 6. Press and hold | 0.2 s still on the glass and he turns, once, without the lift, WHEN AN EMBER COMES at him within 1.1 s; else it is a tap when it lifts (up to 1.5 s) | PRESSED AND HELD |
+| READ-2's slow tap | an ember that is at him waits for a thumb that has landed and may yet be a tap, 0.25 s; on Easy too; one that rests or steers saves nothing | THE PRESS WINS |
+| 7. A sign before she wakes | every 1.5 s an eye opens and a foot shifts | stickPose.test |
+| 7b. The end words over her legs | they stand on the far side of the door (the level is 200 px longer there) | seen on the page |
+| None is at him less than 0.9 s after it is first seen | see below | emberSeen.test, planted |
+
+**Press and hold, why only when one comes.** A thumb put down to steer that lies still first, 30 tries each, then slides at 250 px/s:
+
+| It lies still | turned him by mistake, if always | if only when one comes, nothing coming | ... one coming |
+|---|---|---|---|
+| 0 and 0.1 s | 0 of 30 | 0 of 30 | 0 of 30 |
+| 0.15 s | 11 of 30 | 0 of 30 | 11 of 30 |
+| 0.2, 0.3 and 0.45 s | 30 of 30 | 0 of 30 | 30 of 30 |
+
+With one coming he has to turn anyway.
+
+**Seen in time.** Before, the ember itself was in the picture 0.33 to 0.8 s before it was at him. Now, over the whole level, both ways up, both settings, three hands: its first glow 0.9 s or more, itself out 0.7 s or more. Upright, itself inside the picture is 0.5 s at the least: he runs at it, and the picture shows no further; its glow stands at the picture's edge till then. How: who runs at one has it come out sooner; her embers come from further off and a little slower (225 px/s, was 262). The ember that came with no glow (x 8756) comes on the second ride only. The first ride asks one thing after the other: five taps, was four.
+**The hint for few hearts was none:** the longer glow only brought the ember out nearer to who ran at it. Now it sets off that much sooner.
+
+**Ground, find, petals:** low ground under the whole first branch, up to its column, 1,356 px from where he starts. The snail lies on the lower way of the fork. Eight petals more. The check that asks where he can get to (levelCheck.ts) knows her ride as a way on: all layouts of 9-3 are whole (REL-52's point 1).
+
+**9-4.** The hop waits as the duck does: a low coal that is at him waits up to 0.1 s (Easy 0.15) for a thumb that has just landed. Real touches, 40 px up in 0.12 s: the first thumb now saves at 100 and 60 ms too (before: from 150 or 200 on), both ways up. The second thumb beside a steering one saves at 100, upright at 150 too; sideways it was hit once in two tries at 150, and at 60 both ways up.
+**Found on the way:** the running thumb that flicks him up and slides home again was read as a pull, 43 times in one run, and he landed ducked. Now that counts only when a high one is on its way to him.
+**A steering thumb that drifts 18 px down, about once in 1.5 s, a whole run:** in 0.17 s or slower it ducks him by mistake 1 time (child) and 4 (late) in 35 s of steering; in 0.1 s 22 and 24 times, but so fast it is a pull.
+**A child who misses one answer in three,** five runs each: 9-4 Normal 5 to 11 hearts, one or two lives (counted by hearts, set back where he was); 9-3 Normal 5 to 7 hearts, one life; Easy none.
+**The moves sent again:** none was lost. My player asked "has the page seen it?" too soon, counting from the stroke's first move while its last was still on its way, so it said so once for each pull. It asks now after the last move. Final build, two runs with 23 and more pulls: not one sent again, every pull answered.
+**The black bar at the start: not found.** I saw it once too, in 9-3, in the first second, three plays at once. The game's own canvas was clean in 248 first frames, the machine slowed six times, and 286 single screenshots had none. Nothing changed for it.
+
+| Built page, by touch, Normal | upright | sideways |
+|---|---|---|
+| 9-3 stubborn (right held for ever; the other thumb taps, blindly too when he gets no further for 0.8 s), quick taps | 124.6 s, 3 hearts, no life | 122.2 s, 3 hearts, no life |
+| ... slow taps | 134.9 s, 6 hearts: one life, never by walking off | 137.2 s, one life too, as far as his log goes |
+| 9-3 matt, slow taps (final build) | 132.1 s, no heart | 132.8 s, no heart |
+| 9-3 child | 130.2 s, no heart | 129.8 s, no heart |
+| 9-3 late | 128.6 s, no heart | 128.8 s, no heart |
+| 9-4 child, quick (final build) | 142.4 s, one heart (the stair) | 143.8 s, two hearts (x 4333, the stair) |
+| 9-4 late, slow pulls | 150.3 s, no heart | 150.9 s, no heart |
+| 9-4 child, Easy | 141.3 s, no heart | 141.2 s, no heart; longest still thumb 4.0 s |
+
+9-3 child and late were played one build earlier (since then: 200 px behind the door, the end words, the flame that drips sooner).
+
+**Checks:** 416 tests, no red; tsc 0; generalitycheck; both pages GREEN.
+**In their real places** (`w9-join.patch`, on this hash; it takes the place of 9-4-join.patch): safeStart, heldUp, petals, finds, handMadePace (both levels, eight seeds, both settings), wayside, mapWord, stageClue, helpVoice, directLevel94 and the level check over all layouts: no red. Four red, all REL-52's lists: the sky w9leaf (stageBackdrops), 9-3's kind (zones, two tests), and levels.test "vine-swing stages really have swing vines" counts more than five levels of that kind, and 9-3 is one no longer.
+**For the lead's eye:** wayside, Dot on the rock after his first ride: "That branch blinked. I'm a bird. I know branches." The snail's hint: "Ember Canopy. He took the low branch. Hot feet!" (it said he stays on the ground).
+**The end of 9-3 was empty** in one run of eight (5.4 s): he waited up to 2.4 s for a drop. Now it falls half a second after his pot is up.
+**Not checked:** a real phone; Easy by touch in 9-3 on this hash; the whole test list, the lock and the draw check (next).
+
+# 9-3 and 9-4, the lead's four points and READ-2's two small ones (Mon 12-28, 5:30 PM ET), on 29f0e7bcc
+
+**1. Upright, the ember itself in the picture 0.7 s and more, everywhere.** Before, 18 throwers came short upright (0.50 to 0.67 s): x 860, 2430, 2650, 3260 (two), 4130, 4410, 5340, 5510, 5850, 5950, 6100, 6102, 8998 (hers), 10912, 11380, 11936, 11960 and 12100. The view was moved, not the throwers: upright the picture now holds 400 px before him and 50 behind him on the branches (it was 30 on either side, plus what the phone's width gave), so Pokey is about 18 % smaller there, and 150 px before her head on the insect (was 120). Now the least is 0.70 s: three phone sizes, four hands, quick and slow taps, both settings. emberSeen.test.ts holds 0.68 s.
+
+**2. The stubborn slow hand upright in 9-3, Normal.** His six hearts fell at x 8596, 8932, 11381, 13120, 13128 and 13688: at most two at one place, but nothing between them to get one back. Two cures: she holds up her leaf after he has been hit twice at one step (was three), and a heart lies at x 9960, between the two rides.
+
+| Built page, by touch, Normal | upright | sideways |
+|---|---|---|
+| stubborn, slow taps | 127.3 s, four hearts (x 8596, 8932, 11381, 12896), no life; he hopped past the new heart | 124.9 s, four hearts (8596, 11381, 12896, 13120), one got back, no life |
+| matt, slow taps | 131.5 s, no heart | 131.5 s, no heart |
+| child, Easy | 139.1 s, no heart | 138.9 s, no heart; longest still thumb 3.9 s (x 8868) |
+
+**3. Hearts in 9-4.** There was none at all, from start to door. Now four: x 3775 (after the place that does what he did), 4390 (a step beside where he stands with it behind him: up to five hearts fell there), 4760 (after it) and 7868 (after the stair). The longest stretch without one is the first, 160 to 3775; then 4760 to 7868. They wait: who is whole leaves them lying.
+A child who misses one answer in three, eight runs each:
+
+| | Normal | Easy |
+|---|---|---|
+| 9-4, before | one or two lives | none |
+| 9-4, now | no life in four, one in four, never two (5 to 12 hearts) | no heart |
+| 9-3, now | no life in four, one in four (4 to 7 hearts) | no heart |
+
+**4. The black bar: caught.** The player reads every still it takes and keeps one with a black area over 100 x 100 the one before did not have. `93-black-at-start.jpg`: 9-3 upright, 0.3 s in, four pages at once: two squares of the ground (x 0 to 352, y 704 to 748 of 390 x 844) are pure black in the moment the painted sheets take the place of the plain stand-in; half a second later they are painted. The toy page starts without waiting for its pictures; the game gets a stage's pictures first (stagePreload.ts). Whether World 9's sheets are all in that list, I did not check. Nothing changed for it. In the plays after that one, none.
+
+**5. A creep is no pull.** To count, a thumb must be going down now at 80 px a second or more, over 3 px or more. A browser keeps a finger's first 15 px and hands them over at once: after a rest that jump alone says nothing. Built page, three tries each, both ways up: a thumb that rests and sinks 16 px in a second or slower, one that slips as it lands, one that runs and sinks 20 px: before, ducked 3 of 3; now 0 of 3. All the pulls of the table above still save him at 500, 200 and 100 ms, but for one: it lay still 0.7 s, then 44 px in 0.35 s, at 100 ms.
+
+**6. 24 px up, quick, is a hop,** in a lamp road only: 21 px at 160 px a second or more. Both thumbs, both ways up, at 500, 200 and 100 ms. Elsewhere 26 px as ever.
+
+| 9-4, built page, by touch, Normal | upright | sideways |
+|---|---|---|
+| child, quick | 141.9 s, one heart (the stair, x 7660) | 141.5 s, no heart |
+| late, slow (final build) | 150.9 s, no heart | 155.7 s, one heart (the stair, x 7665) |
+
+**What I saw myself:** 9-3 upright as a row of stills over the whole level with the wider view, and 9-4 upright at the four hearts and the stair. 3775 was moved a last 45 px after those stills.
+**For the lead's eye:** the stair still takes a heart from one play in two: he hops to the next step as a high one comes, 0.6 s after it is out. The heart at 7868 gives it back.
+**Checks:** 227 tests of touch, thumbs, fire, embers, stick and lamps, no red; tsc 0; generalitycheck PASS; both pages GREEN. Draw check 9-58 PASS and 9-55 PASS (9-55 before two of the hearts, now at 3775 and 4390, stood where they stand now: to be run again with the whole list).
+**In their real places** (`w9-join.patch`, renewed; its directLevel94 test now names hearts among what lies there): safeStart, heldUp, petals, finds, handMadePace, wayside, mapWord, stageClue, helpVoice, directLevel94, levels: no red but the ones that are REL-52's: zones (two), the count of vine levels; and the sky w9leaf (stageBackdrops, not run again since).
+**Not checked:** a real phone; the whole test list and the lock (next, on this hash).
+
+# 9-3 after READ-1's second read and READ-2's thumb (Mon 12-28, 7:35 PM ET), on 939e87248
+
+**a. A press that is HELD.** READ-2 had the reason right: an ember that waits for a thumb flew on through him, and was then no longer counted as coming, so the hold never became a tap. It counts now as long as it waits, and it waits a third of a second. Who pressed while one was coming has his answer however long he holds.
+**b. What turned him by mistake.** The lift of a thumb that lay longer than 0.8 s with nothing coming turns nobody (it was 1.5 s). A slow stroke has to go 23 px, a quick one (0.4 px in a ms and more) 12, or 14 from a thumb that steers. A creep is no stroke, as in 9-4.
+READ-2's table again, my hands, two tries each: `node tools/testlink/presstime.mjs w93p`. The ember is at him 300, 150, 90, 50 and 20 ms after the thumb lands.
+
+| Thumb, from on top and from under | upright | sideways | Easy (upright, one try) | he turns after (ms) |
+|---|---|---|---|---|
+| no press at all | hit | hit | hit | |
+| tap 0.12 s | saved, all five | all five | all five | 148 to 185 |
+| tap 0.2, 0.3, 0.35 s | all five | all five | all five | 215 to 255 |
+| pressed and held 1 s and 2 s | all five | all five | all five | 212 to 260 |
+| held 1 s, trembling 6 px; or slipped 14 px as it landed | all five | all five | all five | 213 to 258 |
+| swipe 40 px / 24 px | all five | all five | all five | 78 to 130 / 124 to 158 |
+| swipe 60 px in 0.5 s | all five | all five | all five | 246 to 270 (was 170 to 200) |
+| second thumb, tap 0.2 s or held 1 s, the first runs | all but 20 ms from on top | the same | all five | 41 to 117 |
+| the running thumb swipes 40 px | from on top not at 50 and 20 ms; from under all | the same | all five | about 100 |
+
+With nothing near: lies 1 s or 2 s and lifts, rests and then steers, creeps 20 px across, sinks 20 px in a second, slips 14 or 20 px as it lands, sets off 40 across and 20 down, sags 30 px as it runs, turns round sagging 40, rolls 16 or 22 px in 0.12 s: none turned him. One still does: from UNDER the branch, setting off 40 across and 35 up. That is a flick up to the glass; I left it.
+
+**1. THE LAW: nobody goes off an end by walking.** noWalkIntoFire.test.ts: every branch, insect (at each place she stops), rock and step, both ways, on top and hanging, from three places, right held and left held, both settings: over 200 walks each, none into the fire; planted. He stops at an end that leads nowhere. At the low road's end a tap is a hop up the stub, as at the step before the pillar.
+**2. Star and ember ask the same answer.** starAndEmber.test.ts, the whole level, both settings: one tap at the star, 0.3 s later, or at the ember: nothing touches him. For that:
+- The first star of a ride, and one asked again after a hit, is always on his side.
+- A tap at a star before he is on the branch counts as he comes to it.
+- Of two, a tap about the second is kept till the first is by.
+- Where he meets her, a second tap does not bring him back into what he turned away from: it is kept too, and she flinches.
+Who taps blindly pays as before: the hand that taps every 0.9 s is out of hearts before the second rock, as on 939e87248.
+A star on the OTHER side of the wood still asks nothing of him, and who taps at it turns into it. That is the level's question.
+**3. A flick at her head** (and tail, and at the rock she comes to): he hops and comes down on her again; it takes him off only if the next foothold is within 130 px. 32 flicks, single and double: none in the fire.
+**4. The fork.** The last ember on the branch before it is gone: none in the last second and a half. High: two at once (over, then under) and five petals. Low: longer, quiet, one petal, the snail (now at x 2810, near its beginning), a hop at its end. Upright the picture opens for both from 2 s before: `93-fork-upright.jpg`.
+**5. The dull ride.** Her leaf opens at her head, then twice at her tail, each time between two embers. A child loses no heart there; a thumb that never lets go of right gets the leaf brought after one miss.
+
+**Found on the way:** the last stretch, after the flame, left up to 4.9 s with nothing to do in one run of eight on Easy. She sets off now as the drop falls that he will catch. 64 runs: at the door in all; longest 4.3 s, in two of them over 4.
+**9-4, the stair (x 7660), the lead's point:** nothing is thrown while a step is asked of him: not while one is on its way that will light the last lamp he can reach from where he stands, nor till he stands where the next can be lit, nor while he hops across to it. Has he not taken the step in 1.8 s, one comes, alone, and shows that it goes by under the wick. On the right step it is under fire as before, one every 1.2 s, two in the air. Help on the stair comes after three that lit nothing, was six, for fewer come. Nine hands in the engine and six plays by touch: no heart on the stair (before: one in every second play). fireLine.test.ts UNDER FIRE, planted.
+**9-4:** its goal line has no "!" now: "Low one, hop. High one, duck."
+
+| Built page, by touch | upright | sideways |
+|---|---|---|
+| 9-3 child, quick | 132.6 s, no heart | 132.5 s, no heart |
+| 9-3 stubborn, slow taps | 129.4 s, five hearts (x 8596, 8820, 11381, 12896, 13120), one got back, no life | the same |
+| 9-3 matt, slow taps (before the fork's picture was widened) | 133.8 s, no heart | 134.6 s, no heart |
+| 9-3 late, slow, Easy (the same) | 143.7 s, no heart | 144.0 s, no heart |
+| 9-4 child, quick | 141.3 s, no heart | 141.3 s, no heart |
+| 9-4 late, slow | 153.9 s, no heart | 154.7 s, no heart |
+| 9-4 matt, quick | 145.3 s, no heart | 145.7 s, no heart |
+
+**What I saw myself:** stills of the child's upright run: the fork from two seconds before, the high road with its two embers, the leaf at her head and at her tail.
+**Tests I changed, all of them mine:** a thumb that lay a second no longer turns him (the lead's new word); the leaf at the tail is no longer new on the third ride; the flick at her head comes down on her; the glass waits 0.33 s, was 0.25; the stair's test asked for one coal every 1.2 s whatever he does, and now asks for none while a step is asked of him.
+**Checks:** 291 tests of touch, thumbs, claws, fire, embers, stick, lamps and the level check, no red; tsc 0; generalitycheck PASS; both pages GREEN. In their real places (`w9-join.patch`, renewed): pace of all hand-made levels 6-1 to 9-4 (60 tests), petals, safeStart, heldUp, finds, wayside, helpVoice, directLevel94, storyStyle, mapWord, stageClue: no red but REL-52's four (the vine count, the sky list, zones twice), which their own tree has cured.
+**Not checked:** a real phone; the whole test list, the lock and the draw checks (next, on this hash).
+
+# Where it stands tonight, not final (Mon 12-28, 8:20 PM ET), on b038e5abe: READ-1's blind thumb, READ-2's slip
+
+**In, with a test:**
+- **The blind thumb (blindThumb.test.ts):** 40 of them (right held, a tap every 1.5 to 4 s, four phases, real lives): none at the door in four minutes; on b038e5abe 24 of 44 were. On the insects a step can ask for a row, over and under by turns, 0.85 s apart (`three`, `four`; stickInsect.ts inRow): she takes it once he has let them all by; a miss, and the row begins again. Four in a row no thumb can meet that taps every 1.5 s or slower. The child hand loses no heart. On Easy a row is one shorter each time it has had him.
+- **The slip (thumbSweep.test.ts):** with an ember on its way every landing slip of 0 to 40 px, in steps of 2, eight directions, held 1 s or lifted after 0.4 s, begun 0.36, 0.22 and 0.08 s before the touch, over and under: he turns in time. Under the low leaves a flick up turns him too.
+- **9-4:** with a high coal on its way a slip or pull of 16 px and more ducks him; with none coming one under 24 px ducks nobody. Under the stair one heart, not two, before help comes.
+- **x 11,445:** the second ember from below comes 1.7 s after the first, was 1, and from 120 px further off. In the engine the hand that never lets go is no longer hit there.
+
+**In the engine, not by touch:** the hand that holds right and taps 118 -> 126 to 129 s; the child 129 -> about 138 s.
+
+**RED tonight, two, both in their planted halves:**
+1. emberBranch.test "three thumbs to the door ... the search player too": the search player that cannot flip is meant to stay before the first ember; since a flick up under low leaves turns him, it gets on by jumping.
+2. thumbSweep.test "ON A LAMP ROAD": its real half holds, but taking away the grace for a hop just begun changes nothing from 0.1 s on. So READ-2's 24 px hop, hit at 0.16 s, is NOT reproduced here, and its cure is not proven.
+
+**Open:** who misses one tap in three needs 10 to 48 s at the row of four, late in the third ride (no life lost there; two hearts a ride at the most); every help I tried for them let blind thumbs through as well. READ-1's own hand not timed. The 24 px hop at 0.08 s before the touch is still hit. The sweep has not been done on the built page. The join, pace, petals, the whole list, the lock and the draw checks have not been run on this state.
+**Tests of mine changed because the rule changed:** the stair (a lamp for each heart), the hop under the leaves, the row of a third-miss child may take 300 s (was 200), the search player's budget for one ride 60 s (was 40).
+**By touch on the built pages of this state (both GREEN), child, quick, Normal, upright / sideways:** 9-3 141.9 / 141.5 s, 9-4 139.3 / 141.8 s, no heart in any. 282 tests of these pieces: 280 pass, 2 red (above). tsc 0, generalitycheck PASS.
+
+# Tue 12-29: the rows after the lead's word of 10:05 AM, on the commit that holds this section
+
+**The rows (stickInsect.ts `inRow`, `STICK.row`; stickInsectPiece.ts `send`; stickRows.test.ts, new):**
+- A row is sent whole: all its stars stand before her head at once, 44 px behind each other, over and under by turns. In the picture, upright and sideways, 0.9 s and more before the first is at him.
+- She steps on when the rest is by. The row is not asked again. One mistake costs one heart, never two in the same row; on Easy none. The two-heart limit is off for the rows, on Normal only.
+- Easy: three at the most, 1.1 s apart. Normal: 0.85 s apart, one four, the last of all.
+- After each row a breath of 1 s: she laughs and shakes the marks off. Whoever let every one of a row by and has lost a heart has one from her. A thumb that does not look never gets one.
+- FINGER TO SAFE INSIDE A ROW, through the real recogniser: for each ember of each row, both settings, a finger that lands from 0.95 s before it is at him to the very moment turns him in time. A tap too early is kept till the one before is by. No finger: that one has him, and only that one.
+
+**The blind thumb (blindThumb.test.ts, now the lead's rule):** of the 40, two are at the door, both on their last life (a tap every 2 s). The child who misses one in three (30 of them, real lives): 28 at the door; one of 30 loses a life at the last row, so the four stays.
+
+**The 24 px hop on 9-4 (READ-2: hit 0.16 s before): NOT reproduced; another hole beside it found and cured.** By touch on the built page (`94-hop-after-1229.txt`): 24 px up in 0.12 s, 240 to 120 ms before, both halves, both ways up, three tries each: 72 of 72 over it. In the engine, 24 to 60 px, 0.36 to 0.08 s before by 7 ms, at four moments within a frame: none hit now. What was hit there, and still is if the cure is taken out: 24 and 26 px, 0.087 and 0.080 s before. A hop is ordered in one step and begun in the next, and a coal that touched him in between did not see it; now what is ordered counts (`PieceHost.ordered`). What I had put in for it on 12-28 did nothing, and is out. READ-2, please: the same thumb once more on this page.
+
+**The two red tests of last night, both green:**
+1. emberBranch.test, the search player that cannot flip: it gets past the first embers by a flick up under low leaves, which turns him since 12-28. The test follows the rule, its reason beside it: it comes no further than the first insect.
+2. thumbSweep.test, see above.
+
+**Other tests of mine changed because the rule changed:** starAndEmber (a row shows all its stars at once: the hand answers them one by one, the nearest first); stickInsect (she shakes herself after each row too); emberBranch (flag to flag may take 60 s, was 45: the longest ride is 47 s on Easy. A fall in it costs 6 s at the most: her steps stay his).
+
+**The sweep of slips by touch, 9-3's built page (`presstime.mjs set=slips`; `93-slips-1229.txt`):** 16, 20, 28 and 40 px in eight directions as the thumb lands, held 1 s, 300 and 90 ms before the ember is at him, over and under, both ways up: 256 presses, none hit. With no press he is hit every time.
+
+| Built page, by touch, Normal unless said | Time | Hearts |
+|---|---|---|
+| 9-3 child, quick, upright, machine quiet, twice | 148.1 s, 148.1 s | none lost |
+| 9-3 child, quick, upright / sideways, machine busy | 147.5 / 147.7 s | one each at x 11,245 / 11,110 (he stood on black bark by the second stump, which is what that place asks), one got back from her |
+| 9-3 matt, quick, sideways | 145.8 s | none |
+| 9-3 the thumb that never lets go of right, quick, upright | 135.4 s | two lost, both got back |
+| 9-3 late, slow, Easy, upright | 160.3 s | none |
+| 9-4 child, quick, upright | 141.6 s | none |
+| 9-4 matt, quick, sideways | 146.2 s | none |
+| 9-4 late, slow, Easy, upright | 152.0 s | none |
+
+Longest still thumb 3.8 s. **9-3 is longer than the 125 to 140 s asked for an ordinary hand: 146 to 148 s,** six seconds of it the breaths. If it is too long, the first single step of the second ride can go.
+
+**What I saw myself:** stills of the child's upright run at the first row of the second ride, at the row of four, and at the second stump. The stars stand in their order before her head, the nearest the biggest; she laughs after. A small thing: at the last row the lower stars stand before the rock.
+**In their real places (`w9-join.patch`, unchanged, goes on):** pace 6-1 to 9-4, petals, safeStart, heldUp, finds, wayside, helpVoice, directLevel94, storyStyle, mapWord, stageClue, zones: 186 pass, 2 red, both REL-52's (zones asks for 9-3's kind by name), cured in their tree.
+**Checks on this state:** both pages GREEN; tsc 0; generalitycheck PASS; the tests of touch, thumbs, claws, fire, embers, stick, lamps and the level check: no red.
+**THE BLACK BARK at the second stump (the lead: does one frame decide there?): no.** In the engine, his thumb made later by one frame after the other on top of the hand's own delay, twenty starts each: the child's hand loses nothing up to 0.30 s later, two of twenty at 0.33 s, all from 0.37 s; the late hand nothing up to 0.23 s, one of twenty at 0.27 s; on Easy neither up to 0.40 s. The rule is 0.10 s on Normal, 0.17 on Easy.
+**A quick duck has no such hole as the hop had:** 4,992 pulls, the same with and without a cure, so that half of it is taken out again (the commit after 9c4cbd204).
+**Draw checks 9-58 and 9-55 on 9c4cbd204:** PASS, both.
+**Not checked:** a real phone; the whole list (it runs once, on REL-52's joined tree: the lead, 12-29).
+**FINAL, on bae87d04674c0560cb304b94d35f60c055d60755:** the lock against main 4b212821e: 102 of 102 stages unchanged (3,264 builds); 381 tests (touch, thumbs, claws, fire, embers, stick, rows, lamps, level check, blind thumb, ciTests, the components' own): no red; `w9-join.patch` still applies.
+
+**After READ-1's reading of the rows (fc7f3f72e):** the heart was taken for his own joy: it began where he stood, small, while she still winced. Now she laughs first, it grows before her face on the side away from him, stays there half a second, and then flies over to him (`93-31-up-the-heart-is-hers.jpg`, seen upright and sideways on the built page). stickRows.test.ts asks for that wherever on her he stands. READ-1 by touch on 9c4cbd204: blind thumb 0 of 4 at the door; ordinary hand 131 and 135 s.
+Checked on it: the ember, stick, row and blind-thumb tests, no red; tsc 0; generalitycheck PASS; draw check 9-58 PASS; the thumb that never lets go of right 135.5 s, at the door both ways up. The lock was not run again: one piece's drawing and timing changed, no level's layout.
+
+**After READ-2's reading (3bdfd5a56):** sideways the picture followed each of his turns, 114 of the phone's 390 px up and down within one row. Now it stands from the first star of a row till the last is by: 1 px (`93-32-side-the-picture-stands.jpg`, one still every 0.4 s, the row of four). Tested on two phone sizes, both settings, all six rows, begun standing, hanging and in the middle of a turn, all of him and every star in it; planted. Upright it moves once, as it opens for the row, and stands then: not changed.
+READ-2 on 9c4cbd204: the 24 px hop gone (hit only 0.02 s before), the slips gone, the order of a row reads both ways up.
+Checked on it: 67 tests of embers, insects, rows and blind thumb, no red; tsc 0; generalitycheck PASS; draw check 9-58 PASS; by touch sideways: child 149.1 s, matt slow on Easy 159.7 s, no heart lost. Upright not played again.
+

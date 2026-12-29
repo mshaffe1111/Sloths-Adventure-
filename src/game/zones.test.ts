@@ -157,6 +157,8 @@ const NIGHT_ROWS: Readonly<Record<string, { kind: string; /** the row's name in 
 const FIRE_ROWS: typeof NIGHT_ROWS = {
   hotGround: { kind: 'hot ground', laid: 'hot', at: (r: ReadonlyArray<{ x0: number; x1: number; y: number }>) => r.map((q) => ({ x0: q.x0, x1: q.x1, top: q.y, bottom: q.y })) },
   rises: { kind: 'rising heat', at: (r: ReadonlyArray<{ row: RiseRow }>) => r.flatMap(({ row }) => { const ys = riseYs(row); return row.floors.flatMap((q, i) => (/[^p]/.test(q.cells) ? [{ x0: row.x, x1: row.x + q.cells.length * RISE.w, top: ys[i + 1], bottom: ys[i] }] : [])); }) }, // (9-2: every storey whose roof he can break)
+  // (9-3: the branches a tap flips him on, and he comes up on each)
+  clawRoots: { kind: 'burning branch', at: (r: ReadonlyArray<{ x0: number; x1: number; y: number; tap?: unknown }>) => r.filter((q) => q.tap).map((q) => ({ x0: q.x0, x1: q.x1, top: q.y, bottom: q.y })) },
   lampRoad: { kind: 'lamp road', at: (r: { stands: ReadonlyArray<{ x0: number; edge: number; floor: number }> }) => r.stands.map((q) => ({ x0: q.x0, x1: q.edge, top: q.floor, bottom: q.floor })) },
   behind: { kind: 'who follows him', at: (r: { row: { knots: ReadonlyArray<{ x: number; floor: number }> } }) => r.row.knots.map((q) => ({ x0: q.x - 20, x1: q.x + 20, top: q.floor, bottom: q.floor })) },
 };
@@ -495,6 +497,7 @@ test("World 9's own counts where he can come to it, and nothing else does: every
   const OWN: Readonly<Record<string, { row: string; none(w: never): object; away(w: never): object }>> = {
     '9-1': { row: 'hotGround', none: () => [], away: (w: Array<{ y: number }>) => w.map((q) => ({ ...q, y: q.y - up })) },
     '9-2': { row: 'rises', none: (w: Array<{ row: RiseRow }>) => w.map((q) => ({ ...q, row: { ...q.row, floors: q.row.floors.map((k) => ({ ...k, cells: 'ppp' })) } })), away: (w: Array<{ row: RiseRow }>) => w.map((q) => ({ ...q, row: { ...q.row, y: q.row.y - up } })) },
+    '9-3': { row: 'clawRoots', none: (w: Array<object>) => w.map((q) => ({ ...q, tap: undefined })), away: (w: Array<{ y: number }>) => w.map((q) => ({ ...q, y: q.y - up })) },
     '9-4': { row: 'lampRoad', none: (w: { stands: unknown[] }) => ({ ...w, stands: [] }), away: (w: { stands: Array<{ floor: number }> }) => ({ ...w, stands: w.stands.map((q) => ({ ...q, floor: q.floor - up })) }) },
     '9-8': { row: 'behind', none: (w: { row: { knots: unknown[] } }) => ({ ...w, row: { ...w.row, knots: [] } }), away: (w: { row: { knots: Array<{ floor: number }> } }) => ({ ...w, row: { ...w.row, knots: w.row.knots.map((q) => ({ ...q, floor: q.floor - up })) } }) },
   };

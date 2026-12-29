@@ -10,6 +10,7 @@
 import { mudDug } from './softMud.ts'; // (ENG-W6MUD)
 import { dugView, dugWalls } from './dugView.ts';
 import { faceView } from './faceView.ts';
+import { stickView } from './stickInsect.ts'; // (ENG-W9FIRE)
 import { floorOf, mothRides } from './mothReach.ts'; // (ENG-W5F)
 import { riseRides } from './riseReach.ts'; // (ENG-W5G)
 import { swoopView } from './swoopView.ts'; // (ENG-SWIM)
@@ -843,6 +844,7 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
   if (stage.rollers?.length) { const whole = sleeperWalls(stage); if (whole.length) opts = { ...opts, whole: [...(opts.whole ?? []), ...whole] }; }
   stage = swimView(neighbourView(driftView(stage))); // (ENG-SWIM: clear water is a floor to him, openWater.ts; ENG-W6HERD: and the backs that carry him, neighbours.ts; ENG-W6BASKET: and the raft that drifts)
   stage = swoopView(stage); // (ENG-SWIM: a flight, flown: swoopView.ts)
+  stage = stickView(stage); // (ENG-W9FIRE: a branch that is somebody and walks, with him on it: stickInsect.ts)
   stage = troopView(stage); // (ENG-W5E: thrown from hands to hands: troopView.ts)
   stage = chairView(stage as never) as never; // (ENG-W6LIGHTS: the chairs of a wall, out, chairWall.ts)
   stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)

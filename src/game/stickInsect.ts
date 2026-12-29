@@ -15,7 +15,9 @@
 import { PHYS } from './physics.ts';
 
 /** where he has to be as one comes */
-export type Side = 'over' | 'under' | 'hat' | 'both' | 'tail';
+export type Side = 'over' | 'under' | 'hat' | 'both' | 'tail' | 'three' | 'four';
+/** SO MANY IN A ROW FOR ONE STEP, over and under by turns, the first on the side he is on (READ-1 and the lead, 12-28: a thumb that held right and tapped every two or three seconds came to the door without looking): she takes the step when they are all by, and each row has cost him a heart at the most */
+export const inRow = (q: Side | undefined, easy = false): number => (q === 'three' || (q === 'four' && easy) ? 3 : q === 'four' ? 4 : 1);
 export interface StickRow {
   /** which of the level's marked branches it is */
   branch: number;
@@ -38,20 +40,26 @@ export const STICK = {
   stride: 112,
   /** he is on it: the first comes after this, and each next one so long after its step (s) */
   first: 0.35, rest: 0.25,
-  /** an ember comes out so far past its head (px), so fast (px/s) */
-  ahead: 112, speed: 262,
+  /** an ember comes out so far past its head (px), so fast (px/s): whoever stands at its very head sees it itself 0.7 s and more before it is at him, upright too, and its glow long before (the lead, 12-28) */
+  ahead: 156, speed: 225, /** its glow is so much shorter than any other's (s): one hardly waits for it, and still sees it in time */ sooner: 0.3,
+  /** in a row each is at him so long after the last (s): he has time to turn for each, and no thumb that taps every 1.5 s or slower, whatever it begins with, meets four of them. Their stars stand so far behind each other (px), and the picture holds so much before her head for them (px). When a row is by she laughs, so long (s): a breath */
+  row: { normal: 0.85, easy: 1.1, apart: 44, sees: 330, /** (sideways the picture stands still while one is under way) */ stands: true }, breath: 1, /** ... and a heart from her: she laughs first (s), it grows before her face, on the side away from him, and stays there (s), and then it flies over to him (s). It is seen to be hers (READ-1, 12-29: it began where he stood, and was taken for his own joy) */ gift: { after: 0.35, stays: 0.5, flies: 0.5, /** so far before her face (px) */ off: 26 },
   /** it giggles so long, then it steps so long (s); the next one sets off as it steps, and where it runs on the same side as the last, at once, with no glow: nobody waits, and he is out of its way already */
   giggles: 0.15, step: 0.5,
   /** hit once at a step: the next one glows so much longer (s); so often or oftener: so much longer (s) */
-  kind: 1, wait: 0.7, slow: 2, waits: 1.3, /** no more hearts than this on one ride */ most: 2, /** a tap that does him no good: it flinches so long (s) */ flinch: 0.3,
+  kind: 1, wait: 0.7, slow: 2, waits: 1.3, /** no more hearts than this on one ride */ most: 2, /** wet so often at one step: it holds its leaf where he is (nobody is held for ever: a thumb that never lets go of right, READ-1 12-28) */ brings: 2, /** a tap that does him no good: it flinches so long (s) */ flinch: 0.3,
   /** ALONE: he is so near its tail (px), and the spark begins to glow over a place so far from its tail (px); it jumps so high, so long (px, s); he is on it, and it holds still so long before the first one comes (s) */
-  alone: { near: 440, at: 128, jump: 26, jumps: 0.42, still: 0.9 },
+  alone: { near: 500, /** ... and all of it is in the picture, its face too, which reaches so far past its end (px); or he is this near, whatever is in it: from here it lands, and it has jumped and is down again, before he is there, if he runs; and the view is there by then */ face: 78, last: 396, /** the view opens so wide for it, upright and sideways (times the usual) */ wide: [1.9, 1.35], /** ... so fast (1/s) */ rate: 6, at: 128, jump: 26, jumps: 0.42, still: 0.9 },
   /** the marks on it: never nearer to each other on one side (px), no more than so many; each smokes so long (s); the rain over, or across: it shakes itself so long, and they are gone (s) */
   marks: { apart: 26, most: 10, smokes: 2.6 }, shakes: 0.6,
   /** he is off it so long, on the side it came from, before it goes back for him (s), a step in so long */
   fetch: 1.1, back: 0.28,
   /** a hop on it is not off it: off it is longer than this (s) */
   gone: 0.75,
+  /** not met yet: every so often (s), for so long (s), an eye opens and a foot shifts so far (px) */
+  stirs: { every: 1.5, s: 0.6, foot: 26 },
+  /** its head, its tail, and the edge of a rock it comes to: he stops so far before the end (px) while nothing lies beyond */
+  brink: 14, /** ... and a flick there is a hop on the spot, and he comes down on her again, unless the next foothold is no further than this (px): a hop's reach (READ-1, 12-28: a flick at her head threw him into the fire) */ hop: 130,
   /** from the ground to its tail, and from its head to the ground at last, no more than this (px): he runs over it, and no hop is asked */
   gap: 24,
   /** the rain: each spark glows in the leaves so long (s), they set off within so long of each other (s), fall so fast (px/s), so far from each other (px) */
@@ -63,7 +71,7 @@ export const STICK = {
   /** afraid, then brave: it keeps so far behind him (px), lies so high on the branch (px), and does as he does: he goes under one that comes on top, and it pulls itself up out of its way, so high (px), goes at most so fast (px/s); over his head it goes so high (px) and so fast (px/s) */
   behind: 82, lies: 36, pulls: 78, creeps: 460, over: 128, hurries: 430,
   /** the leaves it hangs from are so high over its back, and it is out of sight in them so much higher (px); it climbs up when he is so far past its head (px), in so long (s), and lets itself down in so long (s) */
-  leaves: 112, hides: 98, past: 90, climb: 0.8, down: 1,
+  leaves: 112, hides: 98, past: 90, climb: 0.8, down: 0.65,
 } as const;
 export interface Stick { k: number; phase: 'waits' | 'ember' | 'giggles' | 'steps' | 'back' | 'home' | 'afraid' | 'creeps' | 'over' | 'climbs' | 'up' | 'down'; t: number; hits: number; /** px it has gone from where it was laid */ dx: number; from: number; /** px it hangs over its place */ lift: number; /** he has been off it so long (s) */ off: number;
   /** on Easy nothing costs a heart; what each of its two rides has cost him */ easy: boolean; lost: [number, number];
@@ -117,9 +125,9 @@ export function stepStick(s: Stick, r: StickRow, dt: number, on: boolean, behind
       if (ember === 'touch') { if (costs(s)) s.lost[s.part]++; s.hits++; go('waits'); return null; }
       if (ember === 'past' && s.off <= STICK.gone) { s.hits = 0; go('giggles'); return 'giggles'; }
       // (he has got off: one that goes by him there tickles nobody, and nothing waits for it. A hop is not off)
-      if (s.off > STICK.gone || s.t > 6) go('waits');
+      if (s.off > STICK.gone || s.t > 9) go('waits');
       return null;
-    case 'giggles': if (s.t >= STICK.giggles) { s.from = s.dx; go('steps'); return 'step'; } return null;
+    case 'giggles': if (s.t >= (inRow(steps[s.k]) > 1 ? STICK.breath : STICK.giggles)) { s.from = s.dx; go('steps'); return 'step'; } return null;
     case 'steps': case 'back': {
       const T = s.phase === 'back' ? STICK.back : s.k < s.won ? STICK.again : STICK.step, way = s.phase === 'back' ? -1 : 1;
       s.dx = s.from + way * stride * smooth(s.t / T);
@@ -145,6 +153,20 @@ export const bestAt = (x1: number, q: Side | undefined): number => (q === 'tail'
 /** its sparks: where each falls over it from x0 to x1, and how long after the first it begins to glow (s): no two neighbours together, none far from the next */
 export const rainOver = (x0: number, x1: number): Array<{ x: number; wait: number }> => Array.from({ length: Math.ceil((x1 + 50 - x0 + 20) / STICK.every) }, (_, i) => ({ x: x0 - 20 + (i + 0.5) * STICK.every, wait: (((i * 7) % 11) / 10) * STICK.spread }));
 /** what is wrong with a row, in words */
+/**
+ * ITS WHOLE WAY AS A FLOOR, for the check that asks where he can get to (levelCheck.ts; as the backs that carry him are, neighbours.ts): he stands on its back wherever it goes, step by step, from where it was laid to where it sets him down,
+ * and again from where it lies after it has dared. Only while its legs hold it up: `rides` false (a test's planted fault), and it stays where it was laid
+ */
+export const STICK_VIEW = { rides: true };
+export function stickView<P extends { id: number; x: number; y: number; width: number }, S extends { platforms: P[]; sticks?: StickRow[]; clawRoots?: ReadonlyArray<{ x0: number; x1: number; y: number; tops?: ReadonlyArray<{ id: number }> }> }>(stage: S): S {
+  if (!stage.sticks?.length || !stage.clawRoots || !STICK_VIEW.rides) return stage;
+  const platforms = stage.platforms.map((p) => ({ ...p })), free = () => Math.max(...platforms.map((p) => p.id)) + 1;
+  for (const w of stage.sticks) {
+    const r = stage.clawRoots[w.branch], top = r && platforms.find((p) => r.tops?.some((q) => q.id === p.id)), far = (k: number) => k * (w.stride ?? STICK.stride); if (!r || !top) continue;
+    top.width = r.x1 + far(w.steps.length) - top.x; if (w.next) platforms.push({ ...top, id: free(), x: w.next.x, width: r.x1 - r.x0 + far(w.next.steps.length) });
+  }
+  return { ...stage, platforms };
+}
 export function stickFaults(rows: readonly StickRow[], roots: ReadonlyArray<{ x0: number; x1: number; y: number; tap?: true; roll?: true; catch?: true; alive?: true }>, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>): string[] {
   return rows.flatMap((w, i) => {
     const r = roots[w.branch], at = `stick insect ${i + 1}: `; if (!r) return [`${at}no marked branch number ${w.branch}`];
