@@ -77,6 +77,7 @@ import { W6_ROOM_STAGES } from './gen2/worlds/w6.ts';
 import { W6_SWIM_STAGES } from './gen2/worlds/w6Rooms.ts';
 import { W8_ROOM_STAGES } from './gen2/worlds/w8Rooms.ts';
 import { specFor } from './mixer/stages.ts';
+import { leansOnFirst } from './firstKit.ts';
 import type { LevelConfig } from './types.ts';
 import type { Difficulty } from './difficulty.ts';
 import type { WorldKit } from './gen2/types.ts';
@@ -219,7 +220,7 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   const out: string[] = [];
   // (as engine.ts decides paintKit: a hand-built stage always, any other with a kit of its own when painting is on, never a boss lair)
   if (built || (hasKit && sw.paint && cfg.objectiveType !== 'boss_lair')) {
-    out.push('kit:1');
+    if (leansOnFirst(w)) out.push('kit:1'); // (else only a level that holds one of its few pictures: stageManifest.ts 'first-kit', ENG-W6LEAF)
     if (w !== 1 && hasKit) out.push(`kit:${w}`);
     // (and the sheets its painted rocks are cut from beyond the kit: World 2's river stones, rockLooks.ts)
     if (rockSheetUrls(w).length) out.push(`rocks:${w}`);

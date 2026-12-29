@@ -36,6 +36,7 @@ import { sheetEpoch, trackAtlas } from './atlasLoader.ts';
 import { sheetAddress, skinOn } from './sheetSkin.ts';
 import { PROTO_FRAMES, type ProtoFrame } from './protoAtlasData.ts';
 import { KIT_FRAMES } from './kitAtlasData.ts';
+import { leansOnFirst, SWING_LIANA_FROM_W1 } from './firstKit.ts'; // (ENG-W6LEAF)
 import { frameFoot } from './art/inventory.ts';
 import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
@@ -650,15 +651,22 @@ export function drawChaseBroken(ctx: CanvasRenderingContext2D, right: boolean, x
   return true;
 }
 
-/** start loading the kit sheets a stage in world `w` draws (World 1's, and the world's own), before the stage starts */
+/** start loading the kit sheets a stage in world `w` draws (the world's own, and World 1's where it leans on it: firstKit.ts), before the stage starts */
 export function warmKit(w: number) {
-  load(1);
+  if (leansOnFirst(w)) load(1);
   if (w !== 1 && hasKit(w)) load(w);
 }
 export function protoArtReady() {
-  load(1);
+  const first = leansOnFirst(kitWorld);
+  if (first) load(1);
   if (kitWorld !== 1) load(kitWorld);
-  return ready.has(1) && (kitWorld === 1 || ready.has(kitWorld));
+  return (!first || ready.has(1)) && (kitWorld === 1 || ready.has(kitWorld));
+}
+/** World 1's sheet, for one of the few pictures only it has (firstKit.ts); asked for by who draws one, and by the level that holds one before it opens */
+export const warmFirstKit = (): void => load(1);
+export function firstKitReady(): boolean {
+  load(1);
+  return ready.has(1);
 }
 
 type Name = keyof typeof PROTO_FRAMES;
@@ -764,8 +772,6 @@ let lianaTops = true;
 export function setLianaTops(on: boolean) {
   lianaTops = on;
 }
-/** worlds whose own painted liana is not a single hanging vine to swing on (see drawSwingLianaArt) */
-const SWING_LIANA_FROM_W1 = new Set([2, 9]);
 /**
  * A painted liana that ends in a LOOP hangs with a LOOSE END instead (the lead, 12-23: no rope or liana in a children's game ends in a loop; ENG-W6STROKE):
  * its head (down to `head`, a share of the painting's height), one half turn of its two strands (`turn` tall) laid `n` times, the last `end` of them drawn
@@ -822,6 +828,7 @@ export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number;
   // World 2's painted rope (a coil at the top and a loop at the bottom) read as a noose, and World 9's is a swing seat on two ropes:
   // those worlds swing on World 1's jungle liana instead
   const borrow = SWING_LIANA_FROM_W1.has(kitWorld);
+  if (borrow && !firstKitReady()) return false;
   const at = borrow ? { img: imgs.get(1)!, f: PROTO_FRAMES.liana } : frameOf('liana');
   const own = !borrow && kitWorld !== 1 && !!KIT_FRAMES[kitWorld]?.liana && at.img === imgs.get(kitWorld);
   const fit = (own ? LIANA_FIT[kitWorld] : LIANA_FIT[1]) ?? LIANA_DEFAULT;
@@ -878,7 +885,7 @@ const CLIMB_LEAVES: ReadonlyArray<readonly [string, number, number, number, numb
 
 /** the hollow log, with a puff of dust while it is moving */
 export function drawLogArt(ctx: CanvasRenderingContext2D, p: Platform, moving: boolean): boolean {
-  if (!protoArtReady()) return false;
+  if (!protoArtReady() || !firstKitReady()) return false;
   // the painted log sits a little proud of its box: the moss and the twig stick up above the top
   const f = frameOf('log').f;
   const w = p.width * 1.08;
@@ -955,7 +962,7 @@ export function drawSeedArt(ctx: CanvasRenderingContext2D, c: Collectible, t: nu
   //  the warm glow under it is the golden seed's own)
   const own = stageLooks(world, mini).find;
   if (own && !pickupReady(own)) return false;
-  if (!own && !protoArtReady()) return false;
+  if (!own && (!protoArtReady() || !firstKitReady())) return false;
   const bob = Math.sin(t * 2.2 + c.bobPhase) * 4;
   if (own) {
     ctx.save();
@@ -991,7 +998,7 @@ export function drawSeedArt(ctx: CanvasRenderingContext2D, c: Collectible, t: nu
 
 /** the leaf curtain over the nook: thick, then parted as Pokey comes close (a crossfade) */
 export function drawCurtainArt(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, near: number): boolean {
-  if (!protoArtReady()) return false;
+  if (!protoArtReady() || !firstKitReady()) return false;
   ctx.save();
   ctx.globalAlpha = 1 - near;
   blit(ctx, 'curtain', x, y, w, h);
