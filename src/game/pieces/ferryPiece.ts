@@ -17,6 +17,8 @@ export interface FerryLaid { row: FerryRow; /** the floor's id */ id: number }
 export const GOES = { by: 1400, fast: 640, sets: 700, /** he hangs on the liana so long, and is let down: caught, and as the round is over (s) */ hangs: 1.8, over: 0.7 } as const;
 /** in round three so much of the water before his jaws is in the picture (px), upright too: the wave comes from there */
 const AHEAD = 110;
+/** his hands reach so far over his feet as he hops, and a little more (px) */
+const HANDS = 128;
 /** THE CROWN, at the end (s): it bobs up beside him so far from his middle (px); Pokey goes for it, so fast (px/s), carries it over his head, and it sits on what is uppermost of him: his chin */
 export const CROWN = { up: 2.7, at: -110, goes: 3.4, walks: 165, to: 168, sits: 228, jumps: 0.35 } as const;
 /** A ROUND FOR THE FRAME: the back's own rule. What happened to it, the piece says (`tells`); what it costs, the frame */
@@ -31,7 +33,7 @@ export class FerryRule implements GuardRound {
   step(_dt: number, _him: GuardHim, tell: GuardTell) { for (; this.got > 0; this.got--) tell.got(); for (const x of this.bad.splice(0)) tell.missed(x); }
   again() { this.f = new Ferry(this.row, this.n, this.easy, this.need); this.got = 0; this.bad = []; }
   given() { this.f.give(); }
-  get glows() { const f = this.f; return f.mode === 'air' || (f.mode === 'slam' && f.up > 0) ? 1 : 0; }
+  get glows() { const f = this.f; return f.mode === 'slam' && f.flown ? 1 : 0; /* (on his way up to the liana, and no other time: a lamp half lit for nothing sent READ-2 looking for its other half) */ }
 }
 const of = (g: Guardian): Ferry => (g.round as FerryRule).f;
 /** the way to s, for who knows it */
@@ -69,12 +71,12 @@ export class FerryPiece extends GuardianPiece {
     const row = laid.row; GUARDIANS.ferryman = { ...FERRYMAN, rounds: (g, easy) => ([1, 2, 3] as const).map((n) => new FerryRule(row, n, easy, (easy ? g.easyNeed : undefined) ?? g.need)) };
     super(row.guardian, host, room); this.seen = this.f; this.bank = host.platforms.find((q) => q.id !== laid.id && Math.abs(q.x + q.width - row.x - FERRY.bank) < 1); this.bankX = this.bank?.x ?? 0; this.vineX = liana.x; this.vineY = liana.bottomY; this.passes();
   }
-  /** how far the liana has come down for who needs it, 0 to 1 */ private low = 0;
+  /** how far the liana has come down for who needs it, 0 to 1 */ private low = 0; /** its end curls up out of his hands, so far (px): nobody hops to it, only the bite throws him there */ private curls = 0;
   private get rule() { return this.g.round as FerryRule; }
   get f(): Ferry { return this.rule.f; }
   private floor(host: PieceHost): Platform { return host.platforms.find((q) => q.id === this.laid.id)!; }
   /** the bank and the liana, where the river has them now */
-  private passes() { if (this.bank) this.bank.x = this.bankX - this.gone; this.liana.x = this.vineX + GOES.by - this.gone + FERRY.eases.near * this.low; this.liana.bottomY = this.vineY + FERRY.eases.down * this.low; this.f.sinks = Math.max(0, Math.min(1, this.gone / 160)); }
+  private passes() { if (this.bank) this.bank.x = this.bankX - this.gone; this.liana.x = this.vineX + GOES.by - this.gone + FERRY.eases.near * this.low; this.liana.bottomY = this.vineY + FERRY.eases.down * this.low - this.curls; this.f.sinks = Math.max(0, Math.min(1, this.gone / 160)); }
   /** the frame's step, and what it brought: the next round's back lies as this one's lay */
   private frame(dt: number, host: PieceHost) {
     super.step(dt, host); const f = this.f; if (f === this.seen) return;
@@ -93,6 +95,7 @@ export class FerryPiece extends GuardianPiece {
     const goal = GOES.by * Math.min(2, g.i + (g.part === 'seam' && !hangs && (g.i > 0 || g.t > 0.6) ? 1 : 0)), left = goal - this.gone; if (left > 0) { this.speed = Math.min(GOES.fast, this.speed + GOES.sets * dt, Math.max(60, Math.sqrt(2 * GOES.sets * left))); const by = Math.min(left, this.speed * dt); this.gone += by; this.ran += by; this.passes(); } else this.speed = 0;
     // (it comes down slowly, and never while he hangs on it)
     if (g.i === 1 && f.eased && this.low < 1 && !hangs && this.gone >= GOES.by) { this.low = Math.min(1, this.low + dt / 1.2); this.passes(); }
+    const shy = g.i === 1 && !f.thrown && !hangs && !p.grounded && Math.abs(p.x - this.liana.x) < 170 ? Math.max(0, this.vineY + FERRY.eases.down * this.low - (p.y + Math.min(0, p.vy) * 0.12 - HANDS)) : 0; if (shy !== this.curls) { this.curls = shy > this.curls ? Math.min(150, shy) : hangs || f.thrown ? 0 : Math.max(shy, this.curls - 160 * dt); this.passes(); }
     // (won, and he is not on the back: the tail throws him on to it, for the bank goes)
     if (g.part === 'seam' && !this.fetched && f.s(p.x) < F.rest - 16 && p.grounded) { this.fetched = true; this.push = 1; sound.playWhoosh(); this.fling(F.spat, 1000, 0, f.s(p.x)); }
     if (on && f.slip) p.x += f.slip * dt;

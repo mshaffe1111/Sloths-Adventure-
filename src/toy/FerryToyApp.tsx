@@ -75,5 +75,5 @@ const CSS = `
 .mt .mt-again { pointer-events: auto; width: 88px; height: 88px; border-radius: 48px; display: grid; place-items: center; background: #fffbe8; }
 .mt-line { position: absolute; z-index: 75; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); max-width: min(88vw, 420px); padding: 10px 16px; border-radius: 12px; background: #fffbe8; border: 2px solid #26262b; pointer-events: none; text-align: center; font-size: 17px; }
 .mt-end { position: absolute; z-index: 75; left: 0; right: 0; top: 14vh; text-align: center; color: #fffbe8; font-size: clamp(22px, 6vw, 38px); font-weight: 800; text-shadow: 0 2px 0 #26262b; pointer-events: none; }
-@media (orientation: landscape) { .mt-end { top: auto; bottom: 20vh; } .mt-over { justify-content: flex-end; padding-right: 24px; } }
+@media (orientation: landscape) { .mt-line { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 78px); } .mt-end { top: auto; bottom: 20vh; } .mt-over { justify-content: flex-end; padding-right: 24px; } }
 `;

@@ -49,8 +49,8 @@ test('THE BITE IS ONE: his head is turned back to him; Pokey is shut in it for a
 test('A HELD THUMB NEVER WINS A ROUND: to either end and never let go, in all three rounds. On Normal it is never over; on Easy only the frame gives it him', () => {
   for (const round of [1, 2, 3] as const) for (const set of ['normal', 'easy'] as const) for (const d of [-1, 1] as const) { const r = play(set, () => d, 70, round); if (set === 'normal') assert.ok(!r.won, `round ${round}, ${d}: ${r.t} s`); else assert.ok(!r.won || r.C.given, `round ${round}, easy, ${d}: ${r.t} s`); }
 });
-test('WHO STANDS STILL ON EASY comes through every round (round two may throw him by itself once the liana hangs low), or is given it, within a minute and a half: he is on the back, and the water rocks him up to its high end', () => {
-  for (const round of [1, 2, 3] as const) { const r = play('easy', () => 0, 90, round); assert.ok(r.C.given || (round === 2 && r.won), `round ${round}`); assert.equal(r.C.hearts, 0); if (round < 3) { for (let i = 0; i < 60; i++) r.T.sim.frame({}); assert.ok(r.f.s(r.T.sim.p.x) < FERRY.to + 20, `${r.f.s(r.T.sim.p.x)}`); } }
+test('WHO STANDS STILL ON EASY comes through every round (round two may throw him by itself once the liana hangs low), or is given it, within two minutes: he is on the back, and the water rocks him up to its high end', () => {
+  for (const round of [1, 2, 3] as const) { const r = play('easy', () => 0, 130, round); assert.ok(r.C.given || (round === 2 && r.won), `round ${round}`); assert.equal(r.C.hearts, 0); if (round < 3) { for (let i = 0; i < 60; i++) r.T.sim.frame({}); assert.ok(r.f.s(r.T.sim.p.x) < FERRY.to + 20, `${r.f.s(r.T.sim.p.x)}`); } }
 });
 test('a wet seat, and who fell in, cost no heart and are no miss on Normal', () => {
   const r = play('normal', (f) => (f.mode === 'tip' || f.mode === 'tell' ? -1 : 0), 40, 2); assert.ok(r.had('dunk') >= 1); assert.equal(r.C.misses, r.had('bite')); const q = play('normal', () => 1, 40, 3); assert.ok(q.had('oh') >= 1); assert.equal(q.C.misses, 0); assert.equal(q.lost, 0);
@@ -100,4 +100,10 @@ test('ROUND THREE IS NOT FIDGETY: a hand that only runs against the slope, a thi
 });
 test('and it is not for nothing: who parks at one end, or in the middle, does not bring them over in the time of a hand that moves (Normal)', () => {
   for (const at of [-150, 0, 150]) { const r = play('normal', (_f, s) => (Math.abs(s - at) < 14 ? 0 : s < at ? 1 : -1), 60, 3); assert.ok(!r.won, `parked at ${at}: ${r.t} s`); }
+});
+test('WHOEVER IS THROWN AND HOLDS THE LIANA HAS HIS LAMP, however hard the bite was: every nearness and every place at the tail end, before the liana comes down and after (READ-2 caught it and got nothing, 12-29)', () => {
+  let caught = 0, small = 0; for (const vain of [0, 2]) for (const near of [-30, 0, 30, 60, 90, 120]) for (const tail of [-60, -90, -120, -150, -180]) {
+    let bit = false, hung = false, had = 0; const T = play('normal', (f, s) => { const to = f.mode === 'gape' ? (f.t < 0.9 ? near : tail) : f.mode === 'calm' ? near : f.mode === 'tip' || f.mode === 'tell' ? (f.dir > 0 ? -170 : 150) : s; return Math.abs(s - to) < 10 ? 0 : s < to ? 1 : -1; }, 40, 2, (Q, f) => { if (f.vain < vain && !bit) f.vain = vain; if (bit) return; if (f.mode === 'slam') { if (Q.sim.p.isVineSwinging) { hung = true; } had = Q.q.g.have; } else if (hung || had || (f.count.throws.length && f.mode === 'calm')) { bit = true; had = Q.q.g.have; if (hung) { caught++; assert.equal(had, 1, `near ${near}, from ${tail}, after ${vain}: he holds it and has nothing`); } else small++; } });
+    assert.ok(T.f.count.throws.length > 0 || T.had('bite') > 0); }
+  assert.ok(caught >= 10 && small >= 10, `${caught} caught, ${small} not`);
 });

@@ -14,7 +14,7 @@ export const FERRY_GUARDIAN: GuardianRow = {
   rounds: [{ start: 380, floor: GROUND }, ON, ON],
   words: [
     { when: 'opens', round: 0, who: 'Dot', text: "Get on his back! He can't bite there!" }, { when: 'free', round: 0, text: 'Ptoo! All fur.' }, { when: 'help', round: 0, who: 'Dot', text: 'When he tips, run up to his tail!' }, { when: 'won', round: 0, text: 'Hmpf. Then we go where it is deep.' },
-    { when: 'opens', round: 1, text: 'Come closer. I can hardly see you.' }, { when: 'free', round: 1, text: 'Ptoo! Still fur.' }, { when: 'help', round: 1, who: 'Dot', text: 'Go close! Then run to his tail!' }, { when: 'won', round: 1, text: 'My jaw is tired. Is that the village?' },
+    { when: 'opens', round: 1, text: 'Come closer. I can hardly see you.' }, { when: 'opens', round: 1, who: 'Dot', text: 'His bite can throw you to the liana!' }, { when: 'free', round: 1, text: 'Ptoo! Still fur.' }, { when: 'help', round: 1, who: 'Dot', text: 'Go close! Then run to his tail!' }, { when: 'won', round: 1, text: 'My jaw is tired. Is that the village?' },
     { when: 'opens', round: 2, who: 'Dot', text: "They're coming along! Keep him level!" }, { when: 'help', round: 2, who: 'Dot', text: 'They go one way. You go the other!' },
     { when: 'given', text: 'Oh, hold on tight, then.' }, { when: 'end', at: 2, text: 'Upside down!' }, { when: 'end', at: 7, text: 'It stays crooked.' },
   ],
