@@ -221,6 +221,7 @@ export class BentTreePiece implements StagePiece {
     this.far_ += ((day ? (this.gaze < GAZE.s || this.state === 'cough' ? 1 : 0) : 0) - this.far_) * Math.min(1, dt * GAZE.rate);
     if (this.state === 'done') {
       // (in the dark he stays: he is gone in, he does not fall)
+      this.look(host); // (the picture stays as it is)
       if (this.at?.mouth) Object.assign(p, { x: this.at.mouth.x + 14, y: this.at.mouth.y + 34, vx: 0, vy: 0, grounded: true });
       return;
     }
@@ -646,9 +647,9 @@ export class BentTreePiece implements StagePiece {
     ctx.save(); ctx.globalAlpha = Math.min(1, a * 1.02); ctx.fillStyle = '#d9d9de'; ctx.fillRect(x0, y0, w, h); ctx.fillStyle = '#cdcdd3'; for (let x = Math.floor(x0 / 240) * 240; x < x0 + w; x += 240) ctx.fillRect(x, y0, 60, h); ctx.restore();
   }
   private ledge(ctx: CanvasRenderingContext2D, host: PieceHost, r: BentTreeRow) { const q = host.platforms.find((z) => Math.abs(z.y - r.floor) < 2 && r.x > z.x && r.x < z.x + z.width); if (!q) return; ctx.fillStyle = '#74747c'; ctx.fillRect(q.x, q.y, q.width, q.height); ctx.fillStyle = '#8e8e97'; ctx.fillRect(q.x, q.y, q.width, 8); }
-  /** the one of smoke has hold of the tip with him, from outside, and leans back */
+  /** the one of smoke has hold of the tip with him, from the trunk's side where the picture always is, and leans on it */
   private hands(ctx: CanvasRenderingContext2D, r: BentTreeRow) {
-    const q = tipAt(this.bend), s = this.bend.side, x = r.x + q.x + s * 58, y = r.floor + q.y + 26;
+    const q = tipAt(this.bend), s = -this.bend.side, x = r.x + q.x + s * 54, y = r.floor + q.y + 20;
     ctx.save(); ctx.globalAlpha = 0.62 * this.lent; ctx.fillStyle = ctx.strokeStyle = '#ffffff'; ctx.lineCap = 'round'; ctx.lineWidth = 9;
     ctx.beginPath(); ctx.ellipse(x, y - 34, 20, 26, s * 0.35, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x + s * 10, y - 68, 18, 0, 7); ctx.fill();
     for (const d of [-8, 8]) { ctx.beginPath(); ctx.moveTo(x - s * 12, y - 46 + d); ctx.quadraticCurveTo(x - s * 34, y - 34 + d, x - s * 56, y - 30 + d); ctx.stroke(); }

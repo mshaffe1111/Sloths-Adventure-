@@ -490,6 +490,17 @@
     "flora/flowers-atlas.webp",
     "flora/plants-atlas.webp"
    ]
+  },
+  "bent": {
+   "the gray toy stands in World 9's place: its sky, ground, kit and gate are drawn flat instead (pieces/grayPiece.ts, bentTreePiece.ts)": [
+    "ground/w9.webp",
+    "props/faces810.webp"
+   ],
+   "the engine asks for it on every stage; a gray toy has none of it": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "proto/props-atlas.webp"
+   ]
   }
  }
 }

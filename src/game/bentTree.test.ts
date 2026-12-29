@@ -407,9 +407,7 @@ test('the blind thumb on Normal never gets to the end: right held, and a pull to
   }
 });
 test('in the leaves early: as a throw takes him up, the picture goes with him faster than a jump\'s (the frame\'s own step, engine.ts)', () => {
-  const t = toy('level'); t.walk(1); const e = t.sim.e as unknown as { camera: { y: number }; viewCssW: number; viewCssH: number; updateCamera: () => void; applyZoom(): void }, c = e.camera; e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e); e.viewCssW = 844; e.viewCssH = 390; e.applyZoom(); for (let i = 0; i < 60; i++) t.sim.frame(); let y = c.y; const most = { flies: 0, on: 0 };
+  const t = toy('level'); t.walk(1); const e = t.sim.e as unknown as { camera: { y: number }; viewCssW: number; viewCssH: number; updateCamera: () => void; applyZoom(): void }, c = e.camera; e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e); e.viewCssW = 844; e.viewCssH = 390; e.applyZoom(); for (let i = 0; i < 60; i++) t.sim.frame(); let y = c.y; const most = { flies: 0 };
   t.P.thumb.down(1, 300, 300, 0); t.P.thumb.move(1, 300 - BENT.dead - 0.63 * (BENT.pull - BENT.dead), 300); t.sim.frame(); t.P.thumb.up(1, 900); t.until(() => t.P.state === 'flies', 10, 'thrown'); most.flies = 99; for (let i = 0; i < 9; i++) { y = c.y; t.sim.frame(); if (i > 1) most.flies = Math.min(most.flies, y - c.y); }
-  assert.ok(most.flies > 15, `as he flies: ${most.flies}`); // (engine.ts, the climb over a jump's height)
-  shoot(t, 0.3); t.until(() => t.P.state === 'lost', 90, 'short'); for (let i = 0; i < 40; i++) { const lost = t.P.state === 'lost'; y = c.y; t.sim.frame(); if (lost) most.on = Math.max(most.on, y - c.y); }
-  assert.ok(most.on > 15, `back up after a fall: ${most.on}`); // (engine.ts, a frame's own way there and back)
+  assert.ok(most.flies > 15, `as he flies: ${most.flies}`); // (engine.ts, two lines: the climb over a jump's height, and a frame's own way there and back; either one dead: 11)
 });
