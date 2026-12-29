@@ -63,7 +63,7 @@ Sum: 357,902 bytes. With them goes nothing that shows.
 |---|---|---|---|---|
 | C1 | `props/puzzle-kit.webp`, 547,256 bytes, 7.7 MB | 6-3, 6-6, 6-7, 8-2, 8-3, 8-5 | `stageSheets.ts` GEN2_ROOMS reads the OLD kits' lists of rooms (`W6_ROOM_STAGES`, `W8_ROOM_STAGES`), and these six are hand-made without a room | the list goes with A1; whoever holds a room is asked by `drawsPuzzleKit`, as Worlds 3 and 4 are. Twelve other levels need the sheet: it stays in the game |
 | C2 | `props/w6-water.webp`, 38,546 bytes, 3.1 MB | 7-1 to 7-10 | World 6's sheet of dirty water; World 7 has none. `badWaterArt.ts` `setBadWaterWorld` loads the sheet at once when it is only told which world it is (`stagePreload.ts` calls it for every level from World 6 on; followed in the browser on 7-1 and 8-2) | say the world without loading; who has water asks by the key `bad-water`. 6-8 has that key and keeps the sheet |
-| C3 | `w7/crumble.webp`, 67,876 bytes, 2.4 MB | 7-1 to 7-9 | the key `crumble` asks for World 7's whole set; no World 7 level lays a crumbling tile any more | take the tile out of that key. **The file must stay: in 1-10's fight the middle perch cracks in a late phase and is drawn from it** (`engine.ts` crackPerches). No built level shows that, only the fight does; I had it among the dead first |
+| C3 | `w7/crumble.webp`, 67,876 bytes, 2.4 MB | 7-1 to 7-9 | the key `crumble` asks for World 7's whole set; no World 7 level lays a crumbling tile any more | take the tile out of that key. **The file must stay: in 1-10's fight the middle perch cracks in a late phase and its falling pieces are drawn from it** (`engine.ts` crackPerches; see G4). No built level shows that, only the fight does; I had it among the dead first |
 
 No download is saved here, the files are ahead on the phone anyway; the saving is time to unpack and memory in these levels.
 
@@ -137,3 +137,23 @@ Read in each file by what it names and asks; nothing of this has been run yet.
 A list before and after of every test by its name (`--test-reporter=spec`): each name of E2 and E3 must be in both, each of E1 only in the first. The count is in the report.
 
 **What could go wrong:** a rule that only held by luck on the old roll. The new sample may turn such a test red for a true reason. That is a finding for the lane that owns the rule, not a reason to change the sample.
+
+## G. Items 1 and 2, done on REL-52's base cbdba4518 (12-29)
+Laid by `items-1-2.sh` beside this file (tried on a fresh checkout of that base: the very same tree). For the release after 0.10.30, not before.
+
+**G1. Measured, two builds of the same base:** the game a phone fetches ahead, 219,194 KiB before, 215,311 KiB after: **3.98 MB less** (1,507 files, now 1,491: ten art lists, six pictures).
+
+**G2. Picture memory at a level's start** (width x height x 4, from what the running game asked for in each level, both settings):
+| Levels | Less |
+|---|---|
+| 7-1 to 7-9 | 12.3 MB each |
+| 8-2, 8-3, 8-5 | 10.8 MB each |
+| 6-3, 6-6, 6-7 | 7.7 MB each |
+| 7-10, 8-1, 8-4, 8-6 to 8-10 | 3.1 MB each |
+
+**G3. The two places where a wrong cut would show**, each with a test (`oldKitsGone.test.ts`) and looked at in the built game: 1-10's middle shelf, and the journal's page of the swing opened from 7-1 (a painted liana, no lintel). 1-8 lays all its palms from the one list that stays; `art/catalogFiles.test.ts` builds every level and fails by name on one that would need another.
+
+**G4. Found on the way, older than this work, not touched:**
+- **1-10:** the mossy shelf shows no crack for the 2 s before it goes, and then breaks into World 7's gray carved ruin stones. In World 1 nothing made by hands should stand (Matt's rule), and a child gets no warning to see.
+- **The journal's page view, upright, 390 wide:** "HOW TO PLAY" and "Page 2..." are squeezed under the closing cross.
+- `handMade.test.ts` is red on the bare base too: 9-8's climbing vines top out in boughs.

@@ -1,0 +1,1351 @@
+diff --git a/reference/art/CATALOG-MASTER.csv b/reference/art/CATALOG-MASTER.csv
+index daea509e6..a7c8b28e9 100644
+--- a/reference/art/CATALOG-MASTER.csv
++++ b/reference/art/CATALOG-MASTER.csv
+@@ -1711,7 +1711,6 @@ game/props/w5-props#wrappedStool,game:B2,src/assets/props/w5-props.webp#wrappedS
+ game/props/w5-sway,game:B2,src/assets/props/w5-sway.webp,W5 swaying silk/orchid strip,488,728,,,,,grounded,5,5 its own: the silk and the Queen's brood; 8 night roost: webs read as eerie; 3 grotto corners: cobweb,1 Emerald Canopy: palette and subject clash; 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash,n,w5Look.ts:624 SWAY_URL,none,decor near,200,400,50.2,15.1,"1 blit, own image w5-sway.webp","not used (the piece it was painted for went, 12-23)",ready (not in the build: no code loads the sheet),,B2,2.24,n,drawn,
+ game/props/w6-calm-water,game:B2,src/assets/props/w6-calm-water.webp,"calm swimmable water strips, ring and bubbles",228,296,,,,,water surface,6,"6 its own: mangrove mud, stilts and water; 2 riverbank water edge, warmer tint; 8 night wetland, darker tint",1 Emerald Canopy: palette and subject clash; 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash,n,"calm water body, swim.ts (calmWaterArt.ts:17)",none: he swims in it (no walk line),soft landing,512,296,9.7,9.7,"1 blit per tile, own image (tiled)",W6 swim water (calmWaterArt.ts:17),in game,,B2,5.75,n,drawn,
+ game/props/w6-water,game:B2,src/assets/props/w6-water.webp,"deadly fast water strip (W6, used by Worlds 6-10 without their own)",1024,754,,,,,water surface,6,"6 its own: mangrove mud, stilts and water; 2 riverbank water edge, warmer tint; 8 night wetland, darker tint",1 Emerald Canopy: palette and subject clash; 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash,n,deadly water (badWaterArt.ts:12 BAD_WATER_URL),none: deadly; Pokey cannot stand or swim,danger look,512,1024,45.0,45.0,"1 blit per tile, own image (tiled)",W6-W7 deadly water (badWaterArt.ts:12),in game,,B2,4.23,,drawn,
+-game/props/w8-water,game:B2,src/assets/props/w8-water.webp,deadly water strip W8,1024,754,,,,,water surface,8,"8 its own: twilight canopy, glow and roosts; 5 garden after dark; 1 canopy plant, needs a day tint; 6 night swamp",2 Sunlit Riverbank: palette and subject clash; 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash,n,deadly water BAD water by world (badWaterArt.ts:19),none: deadly,danger look,512,1024,39.1,39.1,"1 blit per tile, own image (tiled)",W8 deadly water,in game,,B2,4.23,,drawn,
+ game/props/w9-water,game:B2,src/assets/props/w9-water.webp,deadly water strip W9 (hot),1024,754,,,,,water surface,9,"9 its own: lava, obsidian and ash; 10 scorched fortress approach; 4 dark cliff rock, cooled tint",1 Emerald Canopy: palette and subject clash; 2 Sunlit Riverbank: palette and subject clash; 3 Mossy Grotto: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 8 Twilight Treetops: palette and subject clash,n,deadly water (badWaterArt.ts:20),none: deadly,danger look,512,1024,50.4,50.4,"1 blit per tile, own image (tiled)",W9 deadly water,in game,,B2,4.23,,drawn,
+ game/w6/ledges#boardwalk-ledge,game:B2,src/assets/w6/ledges.webp#boardwalk-ledge,boardwalk-ledge,600,200,,,,,may float,6,6 its own: stilt village wood; 2 riverbank jetty and moorings; 8 treetop walkways at night,"1 a made thing, and World 1 has none (Matt's rule); 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash",y,other proto.stiltLedges (catalog-map W6 src/game/w6Stages.ts:656) look boardwalk-ledge (w6StiltArt.ts:55 SET_FRAMES/SET_FEET),"walkable top: ax 300.0, ay 21.0 (ledges.json anchor = middle of the walkable top; SET_FEET)",platform,300,600,12.0,12.0,"1 blit, part of atlas ledges.webp",6-8 Stilt Climb (proto.stiltLedges: 56+4+4+1 W6),in game,,B2,1.12,n,drawn,
+ game/w6/ledges#boardwalk-ledge-tall,game:B2,src/assets/w6/ledges.webp#boardwalk-ledge-tall,boardwalk-ledge-tall,600,350,,,,,may float,6,6 its own: stilt village wood; 2 riverbank jetty and moorings; 8 treetop walkways at night,"1 a made thing, and World 1 has none (Matt's rule); 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash",y,other proto.stiltLedges (catalog-map W6 src/game/w6Stages.ts:656) look boardwalk-ledge-tall (w6StiltArt.ts:55 SET_FRAMES/SET_FEET),"walkable top: ax 300.0, ay 21.0 (ledges.json anchor = middle of the walkable top; SET_FEET)",platform,300,600,21.0,21.0,"1 blit, part of atlas ledges.webp",6-8 Stilt Climb (proto.stiltLedges: 56+4+4+1 W6),in game,,B2,1.96,n,drawn,
+@@ -4117,22 +4116,12 @@ game/w6to10/gemini/w6-hides-arches#moss-hide,game:B2,src/assets/w6to10/gemini/w6
+ game/w6to10/gemini/w6-hides-arches#reed-hide,game:B2,src/assets/w6to10/gemini/w6-hides-arches.webp#reed-hide,reed-hide,295,228,,,,,,6,"6 its own: mangrove mud, stilts and water; 2 riverbank water edge, warmer tint; 8 night wetland, darker tint",1 Emerald Canopy: palette and subject clash; 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash,n,other proto.stilt reed-hide (catalog-map W6 src/game/w6Stages.ts:748; w6StiltArt.ts:18 STILT_FRAMES),"foot anchor ax 147.0, ay 228",decor near,150,295,13.4,13.4,"1 blit, part of atlas w6-hides-arches.webp",6-8 Stilt Climb,in game,,B2,1.30,y,drawn,
+ game/w6to10/gemini/w6-hides-arches#root-arch,game:B2,src/assets/w6to10/gemini/w6-hides-arches.webp#root-arch,root-arch,320,201,,,,,,6,"6 its own: mangrove mud, stilts and water; 2 riverbank water edge, warmer tint; 8 night wetland, darker tint",1 Emerald Canopy: palette and subject clash; 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash,n,other proto.stilt root-arch (catalog-map W6 src/game/w6Stages.ts:748; w6StiltArt.ts:18 STILT_FRAMES),"foot anchor ax 161.0, ay 201",decor near,150,300,12.8,11.3,"1 blit, part of atlas w6-hides-arches.webp",6-8 Stilt Climb,in game,,B2,1.06,y,drawn,
+ game/w6to10/gemini/w6-hides-arches#root-mound,game:B2,src/assets/w6to10/gemini/w6-hides-arches.webp#root-mound,root-mound,308,152,,,,,,6,"6 its own: mangrove mud, stilts and water; 2 riverbank water edge, warmer tint; 8 night wetland, darker tint",1 Emerald Canopy: palette and subject clash; 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash,n,other proto.stilt root-mound (catalog-map W6 src/game/w6Stages.ts:748; w6StiltArt.ts:18 STILT_FRAMES),"foot anchor ax 152.5, ay 152",decor near,150,300,9.3,8.9,"1 blit, part of atlas w6-hides-arches.webp",6-8 Stilt Climb,in game,,B2,0.83,y,drawn,
+-game/w6to10/gemini/w6a-puzzle#door-closed,game:B2,src/assets/w6to10/gemini/w6a-puzzle.webp#door-closed,door-closed,256,235,,,,,,6,6 its own: stilt village wood; 2 riverbank jetty and moorings; 8 treetop walkways at night,"1 a made thing, and World 1 has none (Matt's rule); 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash",y,puzzle room door (puzzleKit.ts room piece; W6 rooms draw it over the kit art: w6a-puzzle (w6PropsData.ts:6)),"foot anchor ax 128, ay 235",decor near,110,220,6.9,5.1,"1 blit, part of atlas w6a-puzzle.webp",W6 puzzle rooms,in game,,B2,1.13,y,drawn,
+-game/w6to10/gemini/w6a-puzzle#door-open,game:B2,src/assets/w6to10/gemini/w6a-puzzle.webp#door-open,door-open,256,235,,,,,,6,6 its own: stilt village wood; 2 riverbank jetty and moorings; 8 treetop walkways at night,"1 a made thing, and World 1 has none (Matt's rule); 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash",y,puzzle room door (puzzleKit.ts room piece; W6 rooms draw it over the kit art: w6a-puzzle (w6PropsData.ts:6)),"foot anchor ax 128, ay 235",decor near,110,220,6.9,5.1,"1 blit, part of atlas w6a-puzzle.webp",W6 puzzle rooms,in game,,B2,1.13,y,drawn,
+-game/w6to10/gemini/w6a-puzzle#lever-down,game:B2,src/assets/w6to10/gemini/w6a-puzzle.webp#lever-down,lever-down,179,225,,,,,,6,6 its own: stilt village wood; 2 riverbank jetty and moorings; 8 treetop walkways at night,"1 a made thing, and World 1 has none (Matt's rule); 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash",y,puzzle room lever (puzzleKit.ts room piece; W6 rooms draw it over the kit art: w6a-puzzle (w6PropsData.ts:6)),"foot anchor ax 89.5, ay 225",decor near,110,220,4.6,4.4,"1 blit, part of atlas w6a-puzzle.webp",W6 puzzle rooms,in game,,B2,1.23,y,drawn,
+-game/w6to10/gemini/w6a-puzzle#lever-up,game:B2,src/assets/w6to10/gemini/w6a-puzzle.webp#lever-up,lever-up,179,225,,,,,,6,6 its own: stilt village wood; 2 riverbank jetty and moorings; 8 treetop walkways at night,"1 a made thing, and World 1 has none (Matt's rule); 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash",y,puzzle room lever (puzzleKit.ts room piece; W6 rooms draw it over the kit art: w6a-puzzle (w6PropsData.ts:6)),"foot anchor ax 89.5, ay 225",decor near,110,220,4.6,4.4,"1 blit, part of atlas w6a-puzzle.webp",W6 puzzle rooms,in game,,B2,1.23,y,drawn,
+-game/w6to10/gemini/w6a-puzzle#plate-down,game:B2,src/assets/w6to10/gemini/w6a-puzzle.webp#plate-down,plate-down,281,108,7,49,228,n,may float,6,6 its own: stilt village wood; 2 riverbank jetty and moorings; 8 treetop walkways at night,"1 a made thing, and World 1 has none (Matt's rule); 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash",y,puzzle room plate (puzzleKit.ts room piece; W6 rooms draw it over the kit art: w6a-puzzle (w6PropsData.ts:6)),"walk line y=7 px from the frame top, x 49-228 (alpha scan of the painted top)",step,110,220,3.5,2.1,"1 blit, part of atlas w6a-puzzle.webp",W6 puzzle rooms,in game,,B2,0.47,n,drawn,
+-game/w6to10/gemini/w6a-puzzle#plate-up,game:B2,src/assets/w6to10/gemini/w6a-puzzle.webp#plate-up,plate-up,281,108,2,54,230,n,may float,6,6 its own: stilt village wood; 2 riverbank jetty and moorings; 8 treetop walkways at night,"1 a made thing, and World 1 has none (Matt's rule); 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash",y,puzzle room plate (puzzleKit.ts room piece; W6 rooms draw it over the kit art: w6a-puzzle (w6PropsData.ts:6)),"walk line y=2 px from the frame top, x 54-230 (alpha scan of the painted top)",step,110,220,3.5,2.1,"1 blit, part of atlas w6a-puzzle.webp",W6 puzzle rooms,in game,,B2,0.47,n,drawn,
+ game/w6to10/gemini/w6b-water-room-take2#gauge-post,game:B2,src/assets/w6to10/gemini/w6b-water-room-take2.webp#gauge-post,gauge-post,53,276,,,,,,6,6 its own: stilt village wood; 2 riverbank jetty and moorings; 8 treetop walkways at night,"1 a made thing, and World 1 has none (Matt's rule); 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash",y,W6 water room gauge-post (w6PropsData.ts:9 W6_WATER_FRAMES),"foot anchor ax 27, ay 276",decor near,140,276,1.2,1.2,"1 blit, part of atlas w6b-water-room-take2.webp",W6 water puzzle rooms,in game,,B2,1.57,y,drawn,
+ game/w6to10/gemini/w6b-water-room-take2#lily-pads,game:B2,src/assets/w6to10/gemini/w6b-water-room-take2.webp#lily-pads,lily-pads,312,134,9,95,229,n,,6,6 its own: stilt village wood; 2 riverbank jetty and moorings; 8 treetop walkways at night,1 Emerald Canopy: palette and subject clash; 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash,n,W6 water room lily-pads (w6PropsData.ts:9 W6_WATER_FRAMES); drift log / lily pad collider,"walk line y=9 px from the frame top, x 95-229 (alpha scan of the painted top)",soft landing,140,280,3.4,2.7,"1 blit, part of atlas w6b-water-room-take2.webp",W6 water puzzle rooms,in game,,B2,0.67,y,drawn,
+ game/w6to10/gemini/w6b-water-room-take2#raft,game:B2,src/assets/w6to10/gemini/w6b-water-room-take2.webp#raft,raft,286,101,11,38,251,n,may float,6,6 its own: stilt village wood; 2 riverbank jetty and moorings; 8 treetop walkways at night,"1 a made thing, and World 1 has none (Matt's rule); 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash",y,W6 water room raft (w6PropsData.ts:9 W6_WATER_FRAMES); drift log / lily pad collider,"walk line y=11 px from the frame top, x 38-251 (alpha scan of the painted top)",platform,140,280,2.3,2.2,"1 blit, part of atlas w6b-water-room-take2.webp",W6 water puzzle rooms,in game,,B2,0.55,y,drawn,
+ game/w6to10/gemini/w6b-water-room-take2#seesaw,game:B2,src/assets/w6to10/gemini/w6b-water-room-take2.webp#seesaw,seesaw,317,158,35,119,238,n,may float,6,6 its own: stilt village wood; 2 riverbank jetty and moorings; 8 treetop walkways at night,"1 a made thing, and World 1 has none (Matt's rule); 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash",y,W6 water room seesaw (w6PropsData.ts:9 W6_WATER_FRAMES),"walk line y=35 px from the frame top, x 119-238 (alpha scan of the painted top)",platform,140,280,4.0,3.1,"1 blit, part of atlas w6b-water-room-take2.webp",W6 water puzzle rooms,in game,,B2,0.78,y,drawn,
+ game/w6to10/gemini/w6b-water-room-take2#sluice-wheel,game:B2,src/assets/w6to10/gemini/w6b-water-room-take2.webp#sluice-wheel,sluice-wheel,189,256,,,,,,6,6 its own: stilt village wood; 2 riverbank jetty and moorings; 8 treetop walkways at night,"1 a made thing, and World 1 has none (Matt's rule); 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash",y,W6 water room sluice-wheel (w6PropsData.ts:9 W6_WATER_FRAMES),"foot anchor ax 103.5, ay 256",decor near,140,256,3.9,3.9,"1 blit, part of atlas w6b-water-room-take2.webp",W6 water puzzle rooms,in game,,B2,1.57,y,drawn,
+ game/w6to10/gemini/w6b-water-room-take2#stone,game:B2,src/assets/w6to10/gemini/w6b-water-room-take2.webp#stone,stone,304,160,45,108,235,n,may float,6,6 its own: stilt village wood; 2 riverbank jetty and moorings; 8 treetop walkways at night,1 Emerald Canopy: palette and subject clash; 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash,n,W6 water room stone (w6PropsData.ts:9 W6_WATER_FRAMES),"walk line y=45 px from the frame top, x 108-235 (alpha scan of the painted top)",platform,140,280,3.9,3.3,"1 blit, part of atlas w6b-water-room-take2.webp",W6 water puzzle rooms,in game,,B2,0.83,y,drawn,
+-game/w6to10/gemini/w7a-puzzle-take2#door-closed,game:B2,src/assets/w6to10/gemini/w7a-puzzle-take2.webp#door-closed,door-closed,274,277,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,puzzle room door (puzzleKit.ts room piece; W7 rooms draw it over the kit art: w7PuzzleArt.ts:11),"foot anchor ax 136.0, ay 277",decor near,120,240,7.6,5.7,"1 blit, part of atlas w7a-puzzle-take2.webp",W7 puzzle rooms (w7PuzzleArt.ts drawW7Piece),in game,,B2,1.35,y,drawn,
+-game/w6to10/gemini/w7a-puzzle-take2#door-open,game:B2,src/assets/w6to10/gemini/w7a-puzzle-take2.webp#door-open,door-open,274,277,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,puzzle room door (puzzleKit.ts room piece; W7 rooms draw it over the kit art: w7PuzzleArt.ts:11),"foot anchor ax 136.0, ay 277",decor near,120,240,7.6,5.7,"1 blit, part of atlas w7a-puzzle-take2.webp",W7 puzzle rooms (w7PuzzleArt.ts drawW7Piece),in game,,B2,1.35,y,drawn,
+-game/w6to10/gemini/w7a-puzzle-take2#lever-down,game:B2,src/assets/w6to10/gemini/w7a-puzzle-take2.webp#lever-down,lever-down,245,204,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,puzzle room lever (puzzleKit.ts room piece; W7 rooms draw it over the kit art: w7PuzzleArt.ts:11),"foot anchor ax 109.5, ay 204",decor near,120,240,5.0,4.8,"1 blit, part of atlas w7a-puzzle-take2.webp",W7 puzzle rooms (w7PuzzleArt.ts drawW7Piece),in game,,B2,1.12,y,drawn,
+-game/w6to10/gemini/w7a-puzzle-take2#lever-up,game:B2,src/assets/w6to10/gemini/w7a-puzzle-take2.webp#lever-up,lever-up,245,204,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,puzzle room lever (puzzleKit.ts room piece; W7 rooms draw it over the kit art: w7PuzzleArt.ts:11),"foot anchor ax 109.5, ay 204",decor near,120,240,5.0,4.8,"1 blit, part of atlas w7a-puzzle-take2.webp",W7 puzzle rooms (w7PuzzleArt.ts drawW7Piece),in game,,B2,1.12,y,drawn,
+ game/w6to10/gemini/w8a-puzzle#door-closed,game:B2,src/assets/w6to10/gemini/w8a-puzzle.webp#door-closed,door-closed,244,256,,,,,,8,"8 its own: twilight canopy, glow and roosts; 5 garden after dark; 6 night swamp","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash",y,puzzle room door (puzzleKit.ts room piece; W8 rooms draw it over the kit art: w8RoomArt.ts:9 (gen2/worlds/w8Rooms.ts)),"foot anchor ax 119.5, ay 256",decor near,115,230,5.0,4.1,"1 blit, part of atlas w8a-puzzle.webp",W8 puzzle rooms,in game,,B2,1.29,y,drawn,
+ game/w6to10/gemini/w8a-puzzle#door-open,game:B2,src/assets/w6to10/gemini/w8a-puzzle.webp#door-open,door-open,244,256,,,,,,8,"8 its own: twilight canopy, glow and roosts; 5 garden after dark; 6 night swamp","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash",y,puzzle room door (puzzleKit.ts room piece; W8 rooms draw it over the kit art: w8RoomArt.ts:9 (gen2/worlds/w8Rooms.ts)),"foot anchor ax 119.5, ay 256",decor near,115,230,5.0,4.1,"1 blit, part of atlas w8a-puzzle.webp",W8 puzzle rooms,in game,,B2,1.29,y,drawn,
+ game/w6to10/gemini/w8a-puzzle#lever-down,game:B2,src/assets/w6to10/gemini/w8a-puzzle.webp#lever-down,lever-down,225,226,,,,,,8,"8 its own: twilight canopy, glow and roosts; 5 garden after dark; 6 night swamp","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash",y,puzzle room lever (puzzleKit.ts room piece; W8 rooms draw it over the kit art: w8RoomArt.ts:9 (gen2/worlds/w8Rooms.ts)),"foot anchor ax 56.5, ay 226",decor near,115,226,4.1,4.1,"1 blit, part of atlas w8a-puzzle.webp",W8 puzzle rooms,in game,,B2,1.29,y,drawn,
+@@ -4248,8 +4237,6 @@ game/w6to10/props-made/w6var#buttress-b,game:B2,src/assets/w6to10/props-made/w6v
+ game/w6to10/props-made/w6var#perch-b,game:B2,src/assets/w6to10/props-made/w6var.webp#perch-b,perch-b,435,388,162,0,254,n,may float,6,"6 its own: mangrove mud, stilts and water; 2 riverbank water edge, warmer tint; 8 night wetland, darker tint",1 Emerald Canopy: palette and subject clash; 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash,n,W6 perch-b (w6var; new slot if no draw),"walk line y=162 px from the frame top, x 0-254 (alpha scan of the painted top)",platform,160,320,10.3,5.6,"1 blit, part of atlas w6var.webp",6-8 Stilt Climb (w6StiltArt.ts),in game,,B2,1.60,n,drawn,
+ game/w6to10/props-made/w6var#snapL-b,game:B2,src/assets/w6to10/props-made/w6var.webp#snapL-b,snapL-b,455,352,37,135,453,n,may float,6,"6 its own: mangrove mud, stilts and water; 2 riverbank water edge, warmer tint; 8 night wetland, darker tint",1 Emerald Canopy: palette and subject clash; 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash,n,W6 snapL-b (w6var; new slot if no draw),"walk line y=37 px from the frame top, x 135-453 (alpha scan of the painted top)",step,160,320,9.8,4.9,"1 blit, part of atlas w6var.webp",6-8 Stilt Climb (w6StiltArt.ts),"ships, frame not drawn (no draw path names it)",,B2,1.39,n,drawn,
+ game/w6to10/props-made/w6var#stump-b,game:B2,src/assets/w6to10/props-made/w6var.webp#stump-b,stump-b,431,189,38,128,318,n,may float,6,"6 its own: mangrove mud, stilts and water; 2 riverbank water edge, warmer tint; 8 night wetland, darker tint",1 Emerald Canopy: palette and subject clash; 3 Mossy Grotto: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 7 Ancient Ruins: palette and subject clash; 9 Volcanic Jungle: palette and subject clash; 10 Stormy Highlands Fortress: palette and subject clash,n,W6 ledge look stump-b (w6StiltArt.ts LEDGE_LOOKS: w6var); proto.stiltLedges,"walk line y=38 px from the frame top, x 128-318 (alpha scan of the painted top)",platform,160,320,5.0,2.8,"1 blit, part of atlas w6var.webp",6-8 Stilt Climb (w6StiltArt.ts),in game,,B2,0.79,y,drawn,
+-game/w6to10/props-made/w7-plates#plate-down,game:B2,src/assets/w6to10/props-made/w7-plates.webp#plate-down,plate-down,352,86,43,15,336,y,may float,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,puzzle room plate (puzzleKit.ts room piece; W7 rooms draw it over the kit art: w7PuzzleArt.ts:11),"walk line y=43 px from the frame top, x 15-336 (alpha scan of the painted top)",step,120,240,6.7,3.1,"1 blit, part of atlas w7-plates.webp",W7 puzzle rooms (w7PuzzleArt.ts drawW7Piece),in game,,B2,0.33,n,drawn,
+-game/w6to10/props-made/w7-plates#plate-up,game:B2,src/assets/w6to10/props-made/w7-plates.webp#plate-up,plate-up,352,86,1,30,321,y,may float,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,puzzle room plate (puzzleKit.ts room piece; W7 rooms draw it over the kit art: w7PuzzleArt.ts:11),"walk line y=1 px from the frame top, x 30-321 (alpha scan of the painted top)",step,120,240,6.7,3.1,"1 blit, part of atlas w7-plates.webp",W7 puzzle rooms (w7PuzzleArt.ts drawW7Piece),in game,,B2,0.33,n,drawn,
+ game/w6to10/props-made/w7b#bridge-span,game:B2,src/assets/w6to10/props-made/w7b.webp#bridge-span,bridge-span,480,61,3,5,474,y,may float,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,landing platforms solid (new slot: W7 bridge-span look for a log/branch/ruin collider),"walk line y=3 px from the frame top, x 5-474 (alpha scan of the painted top)",platform,220,440,2.1,1.8,"1 blit, part of atlas w7b.webp",none (not imported),"ready (in src/assets, not imported: does not ship)",,B2,0.31,y,drawn,
+ game/w6to10/props-made/w7b#capital,game:B2,src/assets/w6to10/props-made/w7b.webp#capital,capital,299,245,1,0,298,y,may float,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,landing platforms solid (new slot: W7 capital look for a log/branch/ruin collider),"walk line y=1 px from the frame top, x 0-298 (alpha scan of the painted top)",platform,220,299,5.2,5.2,"1 blit, part of atlas w7b.webp",none (not imported),"ready (in src/assets, not imported: does not ship)",,B2,2.02,n,drawn,
+ game/w6to10/props-made/w7b#cracked-ledge,game:B2,src/assets/w6to10/props-made/w7b.webp#cracked-ledge,cracked-ledge,421,81,2,2,417,y,may float,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,landing platforms solid (new slot: W7 cracked-ledge look for a log/branch/ruin collider),"walk line y=2 px from the frame top, x 2-417 (alpha scan of the painted top)",platform,220,421,2.4,2.4,"1 blit, part of atlas w7b.webp",none (not imported),"ready (in src/assets, not imported: does not ship)",,B2,0.48,y,drawn,
+@@ -4396,7 +4383,6 @@ game/w6to10/story/parents-storm,game:B2,src/assets/w6to10/story/parents-storm.we
+ game/w6to10/story/raft,game:B2,src/assets/w6to10/story/raft.webp,story picture raft,1024,572,,,,,,6,6 shown only where its story or fight is,1 not its story (shown only at its own stage); 2 not its story (shown only at its own stage); 3 not its story (shown only at its own stage); 4 not its story (shown only at its own stage); 5 not its story (shown only at its own stage); 7 not its story (shown only at its own stage); 8 not its story (shown only at its own stage); 9 not its story (shown only at its own stage); 10 not its story (shown only at its own stage),n,story picture (new slot: story screens; storyHd.ts reads story/hd only),none,ui,720,1024,136.3,136.3,"1 blit, own image raft.webp",none (not imported),"ready (in src/assets, not imported: does not ship)",,B2,,,,
+ game/w6to10/story/secret-meeca-note,game:B2,src/assets/w6to10/story/secret-meeca-note.webp,story picture secret-meeca-note,1024,572,,,,,,8,8 shown only where its story or fight is,1 not its story (shown only at its own stage); 2 not its story (shown only at its own stage); 3 not its story (shown only at its own stage); 4 not its story (shown only at its own stage); 5 not its story (shown only at its own stage); 6 not its story (shown only at its own stage); 7 not its story (shown only at its own stage); 9 not its story (shown only at its own stage); 10 not its story (shown only at its own stage),n,story picture (new slot: story screens; storyHd.ts reads story/hd only),none,ui,720,1024,41.2,41.2,"1 blit, own image secret-meeca-note.webp",none (not imported),"ready (in src/assets, not imported: does not ship)",,B2,,,,
+ game/w6to10/story/secret-pokey-note,game:B2,src/assets/w6to10/story/secret-pokey-note.webp,story picture secret-pokey-note,1024,572,,,,,,8,8 shown only where its story or fight is,1 not its story (shown only at its own stage); 2 not its story (shown only at its own stage); 3 not its story (shown only at its own stage); 4 not its story (shown only at its own stage); 5 not its story (shown only at its own stage); 6 not its story (shown only at its own stage); 7 not its story (shown only at its own stage); 9 not its story (shown only at its own stage); 10 not its story (shown only at its own stage),n,story picture (new slot: story screens; storyHd.ts reads story/hd only),none,ui,720,1024,45.3,45.3,"1 blit, own image secret-pokey-note.webp",none (not imported),"ready (in src/assets, not imported: does not ship)",,B2,,,,
+-game/w7/chairs-ring,game:B2,src/assets/w7/chairs-ring.webp,ring of ten stone chairs (7-3 set piece),1600,405,,,,,grounded,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,"W7_PROP.chairs set piece (w7ChairsArt.ts:12, drawn CHAIRS_W=1000 wide, nothing solid)",bottom sunk CHAIRS_SINK under the floor top (w7ChairsArt.ts),decor mid,1000,1600,121.4,121.4,"1 blit, own image chairs-ring.webp",7-3 Ten Chairs,in game,,B2,2.84,,drawn,
+ game/w7/crumble,game:B2,src/assets/w7/crumble.webp,"crumbling ruin slab: whole, cracked, breaking, falling",2048,296,23,41,1231,n,grounded,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,"landing platforms fragile ruin / zone crumble (crumbleArt.ts:17, drawn a tile wide)","walk line y=23 px from the frame top, x 41-1231 (alpha scan of the painted top)",platform,120,240,66.3,0.9,"1 blit, own image crumble.webp",W7 crumbling floors (catalog-map zone crumble: 28 W7),in game,,B2,0.19,y,drawn,
+ game/w7/temple-run,game:B2,src/assets/w7/temple-run.webp,"temple wall run, three variants sharing edges",2048,2048,,,,,grounded,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,faces every W7 high ledge (w7TempleArt.ts:17 HIGH_LEDGE),"hung from the run top, tiled across",decor mid,540,1080,266.0,74.0,"1 blit per tile, own image (tiled)",W7 stages with high ledges,in game,,B2,6.06,,drawn,
+ game/w7/temple-walls#wall-1,game:B2,src/assets/w7/temple-walls.webp#wall-1,wall-1,220,900,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,W7 temple wall strip (temple-walls.json; replaced by temple-run.webp in w7TempleArt.ts:17),foot = frame bottom,decor mid,540,900,19.6,19.6,"1 blit, part of atlas temple-walls.webp",none (not imported),"ready (in src/assets, not imported: does not ship)",,B2,6.06,,drawn,
+@@ -4404,20 +4390,6 @@ game/w7/temple-walls#wall-2,game:B2,src/assets/w7/temple-walls.webp#wall-2,wall-
+ game/w7/temple-walls#wall-3,game:B2,src/assets/w7/temple-walls.webp#wall-3,wall-3,220,900,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,W7 temple wall strip (temple-walls.json; replaced by temple-run.webp in w7TempleArt.ts:17),foot = frame bottom,decor mid,540,900,19.6,19.6,"1 blit, part of atlas temple-walls.webp",none (not imported),"ready (in src/assets, not imported: does not ship)",,B2,6.06,,drawn,
+ game/w7/temple-walls#wall-4,game:B2,src/assets/w7/temple-walls.webp#wall-4,wall-4,220,900,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,W7 temple wall strip (temple-walls.json; replaced by temple-run.webp in w7TempleArt.ts:17),foot = frame bottom,decor mid,540,900,19.6,19.6,"1 blit, part of atlas temple-walls.webp",none (not imported),"ready (in src/assets, not imported: does not ship)",,B2,6.06,,drawn,
+ game/w7/temple-walls#wall-5,game:B2,src/assets/w7/temple-walls.webp#wall-5,wall-5,220,900,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,W7 temple wall strip (temple-walls.json; replaced by temple-run.webp in w7TempleArt.ts:17),foot = frame bottom,decor mid,540,900,19.6,19.6,"1 blit, part of atlas temple-walls.webp",none (not imported),"ready (in src/assets, not imported: does not ship)",,B2,6.06,,drawn,
+-game/w7/vine-anchors#anchor-1,game:B2,src/assets/w7/vine-anchors.webp#anchor-1,anchor-1,300,220,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,climbable vines swing_liana: W7 lintel/liana anchor-1 (w7TempleArt.ts:17 drawW7SwingLiana),"foot anchor ax 251.3, ay 220",decor near,140,280,7.2,6.2,"1 blit, part of atlas vine-anchors.webp",W7 stages with swinging lianas (catalog-map swing_liana W7: 15),in game,,B2,1.15,y,drawn,
+-game/w7/vine-anchors#anchor-2,game:B2,src/assets/w7/vine-anchors.webp#anchor-2,anchor-2,300,220,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,climbable vines swing_liana: W7 lintel/liana anchor-2 (w7TempleArt.ts:17 drawW7SwingLiana),"foot anchor ax 105.6, ay 220",decor near,140,280,7.2,6.2,"1 blit, part of atlas vine-anchors.webp",W7 stages with swinging lianas (catalog-map swing_liana W7: 15),in game,,B2,1.15,y,drawn,
+-game/w7/vine-anchors#anchor-3,game:B2,src/assets/w7/vine-anchors.webp#anchor-3,anchor-3,300,220,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,climbable vines swing_liana: W7 lintel/liana anchor-3 (w7TempleArt.ts:17 drawW7SwingLiana),"foot anchor ax 256.5, ay 220",decor near,140,280,7.2,6.2,"1 blit, part of atlas vine-anchors.webp",W7 stages with swinging lianas (catalog-map swing_liana W7: 15),in game,,B2,1.15,y,drawn,
+-game/w7/vine-anchors#anchor-4,game:B2,src/assets/w7/vine-anchors.webp#anchor-4,anchor-4,300,220,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,climbable vines swing_liana: W7 lintel/liana anchor-4 (w7TempleArt.ts:17 drawW7SwingLiana),"foot anchor ax 90.8, ay 220",decor near,140,280,7.2,6.2,"1 blit, part of atlas vine-anchors.webp",W7 stages with swinging lianas (catalog-map swing_liana W7: 15),in game,,B2,1.15,y,drawn,
+-game/w7/vine-anchors#liana-1,game:B2,src/assets/w7/vine-anchors.webp#liana-1,liana-1,64,527,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress",1 Emerald Canopy: palette and subject clash; 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash,n,climbable vines swing_liana: W7 lintel/liana liana-1 (w7TempleArt.ts:17 drawW7SwingLiana),none,climb,300,527,3.7,3.7,"1 blit, part of atlas vine-anchors.webp",W7 stages with swinging lianas (catalog-map swing_liana W7: 15),in game,,B2,3.37,,drawn,
+-game/w7/vine-anchors#liana-2,game:B2,src/assets/w7/vine-anchors.webp#liana-2,liana-2,86,527,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress",1 Emerald Canopy: palette and subject clash; 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash,n,climbable vines swing_liana: W7 lintel/liana liana-2 (w7TempleArt.ts:17 drawW7SwingLiana),none,climb,300,527,4.9,4.9,"1 blit, part of atlas vine-anchors.webp",W7 stages with swinging lianas (catalog-map swing_liana W7: 15),in game,,B2,3.37,,drawn,
+-game/w7/vine-anchors#liana-3,game:B2,src/assets/w7/vine-anchors.webp#liana-3,liana-3,71,527,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress",1 Emerald Canopy: palette and subject clash; 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash,n,climbable vines swing_liana: W7 lintel/liana liana-3 (w7TempleArt.ts:17 drawW7SwingLiana),none,climb,300,527,4.1,4.1,"1 blit, part of atlas vine-anchors.webp",W7 stages with swinging lianas (catalog-map swing_liana W7: 15),in game,,B2,3.37,,drawn,
+-game/w7/vine-anchors#liana-4,game:B2,src/assets/w7/vine-anchors.webp#liana-4,liana-4,80,527,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress",1 Emerald Canopy: palette and subject clash; 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash,n,climbable vines swing_liana: W7 lintel/liana liana-4 (w7TempleArt.ts:17 drawW7SwingLiana),none,climb,300,527,4.6,4.6,"1 blit, part of atlas vine-anchors.webp",W7 stages with swinging lianas (catalog-map swing_liana W7: 15),in game,,B2,3.37,,drawn,
+-game/w7/vine-anchors#liana-5,game:B2,src/assets/w7/vine-anchors.webp#liana-5,liana-5,50,527,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress",1 Emerald Canopy: palette and subject clash; 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash,n,climbable vines swing_liana: W7 lintel/liana liana-5 (w7TempleArt.ts:17 drawW7SwingLiana),none,climb,300,527,2.9,2.9,"1 blit, part of atlas vine-anchors.webp",W7 stages with swinging lianas (catalog-map swing_liana W7: 15),in game,,B2,3.37,,drawn,
+-game/w7/vine-anchors#liana-6,game:B2,src/assets/w7/vine-anchors.webp#liana-6,liana-6,76,527,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress",1 Emerald Canopy: palette and subject clash; 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash,n,climbable vines swing_liana: W7 lintel/liana liana-6 (w7TempleArt.ts:17 drawW7SwingLiana),none,climb,300,527,4.3,4.3,"1 blit, part of atlas vine-anchors.webp",W7 stages with swinging lianas (catalog-map swing_liana W7: 15),in game,,B2,3.37,,drawn,
+-game/w7/vine-anchors#liana-a1,game:B2,src/assets/w7/vine-anchors.webp#liana-a1,liana-a1,68,42,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress",1 Emerald Canopy: palette and subject clash; 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash,n,climbable vines swing_liana: W7 lintel/liana liana-a1 (w7TempleArt.ts:17 drawW7SwingLiana),none,climb,300,68,0.3,0.3,"1 blit, part of atlas vine-anchors.webp",W7 stages with swinging lianas (catalog-map swing_liana W7: 15),in game,,B2,2.08,,drawn,
+-game/w7/vine-anchors#liana-a2,game:B2,src/assets/w7/vine-anchors.webp#liana-a2,liana-a2,71,37,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress",1 Emerald Canopy: palette and subject clash; 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash,n,climbable vines swing_liana: W7 lintel/liana liana-a2 (w7TempleArt.ts:17 drawW7SwingLiana),none,climb,300,71,0.3,0.3,"1 blit, part of atlas vine-anchors.webp",W7 stages with swinging lianas (catalog-map swing_liana W7: 15),in game,,B2,1.75,,drawn,
+-game/w7/vine-anchors#liana-a3,game:B2,src/assets/w7/vine-anchors.webp#liana-a3,liana-a3,71,50,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress",1 Emerald Canopy: palette and subject clash; 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash,n,climbable vines swing_liana: W7 lintel/liana liana-a3 (w7TempleArt.ts:17 drawW7SwingLiana),none,climb,300,71,0.4,0.4,"1 blit, part of atlas vine-anchors.webp",W7 stages with swinging lianas (catalog-map swing_liana W7: 15),in game,,B2,2.37,,drawn,
+-game/w7/vine-anchors#liana-a4,game:B2,src/assets/w7/vine-anchors.webp#liana-a4,liana-a4,64,43,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress",1 Emerald Canopy: palette and subject clash; 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash,n,climbable vines swing_liana: W7 lintel/liana liana-a4 (w7TempleArt.ts:17 drawW7SwingLiana),none,climb,300,64,0.3,0.3,"1 blit, part of atlas vine-anchors.webp",W7 stages with swinging lianas (catalog-map swing_liana W7: 15),in game,,B2,2.26,,drawn,
+ game/w7slide/chute-ceiling,game:B2,src/assets/w7slide/chute-ceiling.webp,7-4 slide chute-ceiling,1024,1024,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,"7-4 slide piece chute-ceiling (w7SlideArt.ts:27 U(""chute-ceiling.webp""))",none,backdrop,540,1024,47.6,47.6,"1 blit, own image chute-ceiling.webp",7-4 slide,in game,,B2,6.06,,drawn,
+ game/w7slide/chute-end-light,game:B2,src/assets/w7slide/chute-end-light.webp,7-4 slide chute-end-light,1024,1024,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,"7-4 slide piece chute-end-light (w7SlideArt.ts:27 U(""chute-end-light.webp""))",none,backdrop,540,1024,116.3,116.3,"1 blit, own image chute-end-light.webp",7-4 slide,in game,,B2,6.06,,drawn,
+ game/w7slide/chute-far-dark,game:B2,src/assets/w7slide/chute-far-dark.webp,7-4 slide chute-far-dark,1024,1024,,,,,,7,"7 its own: carved temple stone; 3 grotto ruin, cool tint; 9 buried ruins in ash, warm tint; 10 old stone under the fortress","1 a made thing, and World 1 has none (Matt's rule); 2 Sunlit Riverbank: palette and subject clash; 4 Mist Cascades: palette and subject clash; 5 Orchid Sanctuary: palette and subject clash; 6 Deep Mangrove: palette and subject clash; 8 Twilight Treetops: palette and subject clash",y,"7-4 slide piece chute-far-dark (w7SlideArt.ts:27 U(""chute-far-dark.webp""))",none,backdrop,540,1024,109.4,109.4,"1 blit, own image chute-far-dark.webp",7-4 slide,"ready (in src/assets, not imported: does not ship)",,B2,6.06,,drawn,
+diff --git a/reference/art/CATALOG-MASTER.md b/reference/art/CATALOG-MASTER.md
+index 4c096fb5b..5b42a8e26 100644
+--- a/reference/art/CATALOG-MASTER.md
++++ b/reference/art/CATALOG-MASTER.md
+@@ -119,7 +119,7 @@ Cast and UI shown here (not level art): character 1194, enemy 324, pickup 7, ui
+ | new slot: wall corner cap or foot | 0 | 8 |
+ | (294 more slots, 411 pieces: see the csv) | | |
+ 
+-**Gaps** (standable, climb and danger slots with fewer than 3 usable pieces here): climbable/ropes rope, climbable/vines swing_liana, landing/platforms bouncy, landing/platforms fragile ruin, landing/platforms solid -, landing/platforms solid branch, landing/platforms solid canopy_bridge, landing/platforms solid fungus_shelf, new slot: 1-4 falling pod, new slot: 1-4/1-5 rotting, new slot: 1-5 creek hurt floor, new slot: 1-5 set piece fallen trunk, new slot: 1-5 set piece root tunnel, new slot: pit lip pair, pickCut kind perch, pickCut kind stump, stageArtData.ts PIT_WATER strip.
++**Gaps** (standable, climb and danger slots with fewer than 3 usable pieces here): climbable/ropes rope, landing/platforms bouncy, landing/platforms fragile ruin, landing/platforms solid -, landing/platforms solid branch, landing/platforms solid canopy_bridge, landing/platforms solid fungus_shelf, new slot: 1-4 falling pod, new slot: 1-4/1-5 rotting, new slot: 1-5 creek hurt floor, new slot: 1-5 set piece fallen trunk, new slot: 1-5 set piece root tunnel, new slot: pit lip pair, pickCut kind perch, pickCut kind stump, stageArtData.ts PIT_WATER strip.
+ 
+ **Could move in from other worlds' kits** (234 level pieces in game elsewhere, tagged to fit here; first 30): w1-plank-ledge-a, w1-plank-ledge-b, w1-plank-ledge-c, w1-stump-wide, w1-new#hollowlog-plain, props-atlas#perch, props-atlas#trunk, w2#stump, w2#boulder, w2-props#limbShort, w3-props#fern, w3-props#mossCurtain, w4-props#capEat, w4-props#capFists, w4-props#capGuard, w4-props#capHang, w4-props#capHoldPetal, w4-props#capNest, w4-props#capPoint, w4-props#capRunPetal, w4-props#capScreech, w4-props#capSitBranch, w4-props#capStartled, w4-props#capWalk, w4-props#capWorried, w4-props#coverFern, w4-props#coverHollow, w4-props#coverMossRock, w4-props#coverStump, w4-props#coverWide.
+ 
+@@ -168,7 +168,7 @@ Cast and UI shown here (not level art): character 1194, enemy 479, pickup 7, ui
+ | climbable/vines tree_climb | 0 | 8 |
+ | (372 more slots, 465 pieces: see the csv) | | |
+ 
+-**Gaps** (standable, climb and danger slots with fewer than 3 usable pieces here): climbable/vines swing_liana, landing/platforms bouncy, landing/platforms fragile ruin, landing/platforms solid branch, landing/platforms solid fungus_shelf, new slot: 1-4 falling pod, new slot: 1-4/1-5 rotting, new slot: 1-5 creek hurt floor, new slot: 1-5 set piece fallen trunk, new slot: 1-5 set piece root tunnel, new slot: ground band strip, new slot: one-piece wall set piece, new slot: pit lip pair, new slot: wall corner cap or foot, other/proto.thorns, pickCut kind perch, pickCut kind stump.
++**Gaps** (standable, climb and danger slots with fewer than 3 usable pieces here): landing/platforms bouncy, landing/platforms fragile ruin, landing/platforms solid branch, landing/platforms solid fungus_shelf, new slot: 1-4 falling pod, new slot: 1-4/1-5 rotting, new slot: 1-5 creek hurt floor, new slot: 1-5 set piece fallen trunk, new slot: 1-5 set piece root tunnel, new slot: ground band strip, new slot: one-piece wall set piece, new slot: pit lip pair, new slot: wall corner cap or foot, other/proto.thorns, pickCut kind perch, pickCut kind stump.
+ 
+ **Could move in from other worlds' kits** (403 level pieces in game elsewhere, tagged to fit here; first 30): w1-boulder-grey-moss, w1-boulder-grey-moss-b, w1-hide-stump-hollow, w1-hide-stump-hollow-tall, w1-log-plank-a, w1-log-plank-b, w1-plank-ledge-a, w1-plank-ledge-b, w1-plank-ledge-c, w1-rock-block-big, w1-rock-boulder-moss, w1-rock-boulder-moss-big, w1-rock-root-block, w1-rock-roots, w1-rock-slabs-low, w1-rock-slabs-stacked, w1-rock-slabs-stacked-big, w1-stump-wide, w1-new#squirrel-sit, w1-new#squirrel-wave, w1-new#squirrel-tip, w1-new#squirrel-run, w1-new#hollowlog-moss, w1-new#hollowlog-plain, props-atlas#log, props-atlas#logPush, props-atlas#boulder, props-atlas#curtain, props-atlas#curtainOpen, props-atlas#branch.
+ 
+@@ -209,7 +209,6 @@ Cast and UI shown here (not level art): character 1194, enemy 434, pickup 7, ui
+ | other/proto.stilt moss-hide / log-hide / root-arch | 0 | 16 |
+ | proto.mixDress | 6 | 14 |
+ | landing/platforms solid | 0 | 14 |
+-| climbable/vines swing_liana | 14 | 14 |
+ | falls43 / fallZones | 12 | 12 |
+ | stage flowers | 12 | 12 |
+ | pickCut kind stone | 10 | 10 |
+@@ -266,7 +265,7 @@ Cast and UI shown here (not level art): character 1178, enemy 249, pickup 7, ui
+ | checkpoints | 2 | 8 |
+ | (210 more slots, 268 pieces: see the csv) | | |
+ 
+-**Gaps** (standable, climb and danger slots with fewer than 3 usable pieces here): climbable/ropes rope, climbable/vines swing_liana, climbable/vines tree_climb, landing/platforms bouncy, landing/platforms bouncy moss_stone, landing/platforms fragile ruin, landing/platforms solid -, landing/platforms solid branch, landing/platforms solid canopy_bridge, landing/platforms solid fungus_shelf, landing/platforms solid log, new slot: 1-4 falling pod, new slot: 1-4/1-5 rotting, new slot: 1-5 creek hurt floor, new slot: 1-5 set piece fallen trunk, new slot: 1-5 set piece root tunnel, new slot: ground band strip, new slot: pit lip pair, new slot: step set piece, other/proto.thorns, pickCut kind log, pickCut kind perch, pickCut kind stump.
++**Gaps** (standable, climb and danger slots with fewer than 3 usable pieces here): climbable/ropes rope, climbable/vines tree_climb, landing/platforms bouncy, landing/platforms bouncy moss_stone, landing/platforms fragile ruin, landing/platforms solid -, landing/platforms solid branch, landing/platforms solid canopy_bridge, landing/platforms solid fungus_shelf, landing/platforms solid log, new slot: 1-4 falling pod, new slot: 1-4/1-5 rotting, new slot: 1-5 creek hurt floor, new slot: 1-5 set piece fallen trunk, new slot: 1-5 set piece root tunnel, new slot: ground band strip, new slot: pit lip pair, new slot: step set piece, other/proto.thorns, pickCut kind log, pickCut kind perch, pickCut kind stump.
+ 
+ **Could move in from other worlds' kits** (262 level pieces in game elsewhere, tagged to fit here; first 30): w1-boulder-grey-moss, w1-boulder-grey-moss-b, w1-rock-block-big, w1-rock-boulder-moss, w1-rock-boulder-moss-big, w1-rock-root-block, w1-rock-roots, w1-rock-slabs-low, w1-rock-slabs-stacked, w1-rock-slabs-stacked-big, w1-new#hollowlog-moss, w1-new#hollowlog-plain, props2-atlas#hollowGlow, props2-atlas#hollow, props2-atlas#bushTall, props2-atlas#fernClump, props2-atlas#bushWide, w2#stump, w2#boulder, w3-props#pillar, w3-props#pillarBroken, w3-props#pillarCracked, w3-props#ringWall, w3-props#trickle, w3-props#wallTile, dressnew-w1#w1MossBoulder, w1#strip, w1#shine, w3#strip, w3#shine.
+ 
+@@ -315,7 +314,7 @@ Cast and UI shown here (not level art): character 1562, enemy 934, pickup 7, ui
+ | new slot: World 2 river props | 0 | 6 |
+ | (419 more slots, 515 pieces: see the csv) | | |
+ 
+-**Gaps** (standable, climb and danger slots with fewer than 3 usable pieces here): climbable/ropes rope, climbable/vines swing_liana, landing/platforms fragile ruin, landing/platforms solid branch, landing/platforms solid canopy_bridge, landing/platforms solid fungus_shelf, new slot: 1-4 falling pod, new slot: 1-4/1-5 rotting, new slot: 1-5 creek hurt floor, new slot: 1-5 set piece fallen trunk, new slot: 1-5 set piece root tunnel, new slot: ground band strip, new slot: one-piece wall set piece, new slot: pit lip pair, new slot: wall corner cap or foot, pickCut kind perch, pickCut kind stone, pickCut kind stump, stageArtData.ts PIT_WATER strip.
++**Gaps** (standable, climb and danger slots with fewer than 3 usable pieces here): climbable/ropes rope, landing/platforms fragile ruin, landing/platforms solid branch, landing/platforms solid canopy_bridge, landing/platforms solid fungus_shelf, new slot: 1-4 falling pod, new slot: 1-4/1-5 rotting, new slot: 1-5 creek hurt floor, new slot: 1-5 set piece fallen trunk, new slot: 1-5 set piece root tunnel, new slot: ground band strip, new slot: one-piece wall set piece, new slot: pit lip pair, new slot: wall corner cap or foot, pickCut kind perch, pickCut kind stone, pickCut kind stump, stageArtData.ts PIT_WATER strip.
+ 
+ **Could move in from other worlds' kits** (475 level pieces in game elsewhere, tagged to fit here; first 30): w1-hide-stump-hollow, w1-hide-stump-hollow-tall, w1-log-plank-a, w1-log-plank-b, w1-plank-ledge-a, w1-plank-ledge-b, w1-plank-ledge-c, w1-stump-wide, w1-new#squirrel-sit, w1-new#squirrel-wave, w1-new#squirrel-tip, w1-new#squirrel-run, w1-new#hollowlog-moss, props-atlas#log, props-atlas#logPush, props-atlas#boulder, props-atlas#curtain, props-atlas#curtainOpen, props-atlas#branch, props-atlas#branchCreak, props-atlas#snapL, props-atlas#snapR, props-atlas#liana, props-atlas#stump, props2-atlas#hollowGlow, props2-atlas#hollow, props2-atlas#bushTall, props2-atlas#fernClump, props2-atlas#bushWide, props3-atlas#chaseTip.
+ 
+@@ -364,7 +363,7 @@ Cast and UI shown here (not level art): character 1230, enemy 950, pickup 7, ui
+ | climbable/vines tree_climb | 0 | 11 |
+ | (457 more slots, 613 pieces: see the csv) | | |
+ 
+-**Gaps** (standable, climb and danger slots with fewer than 3 usable pieces here): climbable/vines swing_liana, landing/platforms bouncy, landing/platforms bouncy moss_stone, landing/platforms fragile ruin, landing/platforms solid branch, landing/platforms solid fungus_shelf, new slot: 1-4 falling pod, new slot: 1-4/1-5 rotting, new slot: 1-5 creek hurt floor, new slot: 1-5 set piece fallen trunk, new slot: 1-5 set piece root tunnel, new slot: pit lip pair, pickCut kind perch, pickCut kind stump.
++**Gaps** (standable, climb and danger slots with fewer than 3 usable pieces here): landing/platforms bouncy, landing/platforms bouncy moss_stone, landing/platforms fragile ruin, landing/platforms solid branch, landing/platforms solid fungus_shelf, new slot: 1-4 falling pod, new slot: 1-4/1-5 rotting, new slot: 1-5 creek hurt floor, new slot: 1-5 set piece fallen trunk, new slot: 1-5 set piece root tunnel, new slot: pit lip pair, pickCut kind perch, pickCut kind stump.
+ 
+ **Could move in from other worlds' kits** (593 level pieces in game elsewhere, tagged to fit here; first 30): w1-boulder-grey-moss, w1-boulder-grey-moss-b, w1-hide-stump-hollow-tall, w1-log-plank-a, w1-log-plank-b, w1-rock-block-big, w1-rock-boulder-moss, w1-rock-boulder-moss-big, w1-rock-root-block, w1-rock-roots, w1-rock-slabs-low, w1-rock-slabs-stacked, w1-rock-slabs-stacked-big, w1-new#squirrel-sit, w1-new#squirrel-wave, w1-new#squirrel-tip, w1-new#squirrel-run, w1-new#hollowlog-moss, w1-new#hollowlog-plain, props-atlas#log, props-atlas#logPush, props-atlas#boulder, props-atlas#curtain, props-atlas#curtainOpen, props-atlas#branch, props-atlas#branchCreak, props-atlas#snapL, props-atlas#snapR, props-atlas#perch, props-atlas#liana.
+ 
+@@ -402,7 +401,6 @@ Cast and UI shown here (not level art): character 1253, enemy 978, pickup 7, ui
+ | falling leaves, the glide leaf, leaf bits | 17 | 17 |
+ | drifting petals | 17 | 17 |
+ | new slot: World 2 river props | 0 | 14 |
+-| climbable/vines swing_liana | 14 | 14 |
+ | stage plants | 12 | 12 |
+ | stage flowers | 12 | 12 |
+ | src/game/livePlates.ts | 12 | 12 |
+@@ -462,7 +460,7 @@ Cast and UI shown here (not level art): character 1234, enemy 813, pickup 7, ui
+ | checkpoints | 2 | 10 |
+ | (550 more slots, 696 pieces: see the csv) | | |
+ 
+-**Gaps** (standable, climb and danger slots with fewer than 3 usable pieces here): climbable/vines swing_liana, landing/platforms fragile ruin, landing/platforms solid -, landing/platforms solid branch, landing/platforms solid canopy_bridge, landing/platforms solid fungus_shelf, new slot: 1-4 falling pod, new slot: 1-4/1-5 rotting, new slot: 1-5 creek hurt floor, new slot: 1-5 set piece fallen trunk, new slot: 1-5 set piece root tunnel, new slot: ground band strip, new slot: one-piece wall set piece, new slot: pit lip pair, new slot: wall corner cap or foot, other/proto.thorns, pickCut kind perch, pickCut kind stone, pickCut kind stump, stageArtData.ts PIT_WATER strip.
++**Gaps** (standable, climb and danger slots with fewer than 3 usable pieces here): landing/platforms fragile ruin, landing/platforms solid -, landing/platforms solid branch, landing/platforms solid canopy_bridge, landing/platforms solid fungus_shelf, new slot: 1-4 falling pod, new slot: 1-4/1-5 rotting, new slot: 1-5 creek hurt floor, new slot: 1-5 set piece fallen trunk, new slot: 1-5 set piece root tunnel, new slot: ground band strip, new slot: one-piece wall set piece, new slot: pit lip pair, new slot: wall corner cap or foot, other/proto.thorns, pickCut kind perch, pickCut kind stone, pickCut kind stump, stageArtData.ts PIT_WATER strip.
+ 
+ **Could move in from other worlds' kits** (669 level pieces in game elsewhere, tagged to fit here; first 30): w1-hide-stump-hollow, w1-hide-stump-hollow-tall, w1-log-plank-a, w1-log-plank-b, w1-plank-ledge-a, w1-plank-ledge-b, w1-plank-ledge-c, w1-stump-wide, w1-new#squirrel-sit, w1-new#squirrel-wave, w1-new#squirrel-tip, w1-new#squirrel-run, w1-new#hollowlog-moss, w1-new#hollowlog-plain, props-atlas#log, props-atlas#logPush, props-atlas#boulder, props-atlas#curtain, props-atlas#curtainOpen, props-atlas#branch, props-atlas#branchCreak, props-atlas#snapL, props-atlas#snapR, props-atlas#perch, props-atlas#liana, props-atlas#trunk, props-atlas#stump, props2-atlas#hollowGlow, props2-atlas#hollow, props2-atlas#bushTall.
+ 
+@@ -496,7 +494,6 @@ Cast and UI shown here (not level art): character 1178, enemy 979, pickup 7, ui
+ | prop dress | 0 | 25 |
+ | falling leaves, the glide leaf, leaf bits | 17 | 17 |
+ | drifting petals | 17 | 17 |
+-| climbable/vines swing_liana | 14 | 14 |
+ | stage plants | 12 | 12 |
+ | stage flowers | 12 | 12 |
+ | hazard look | 0 | 11 |
+@@ -551,7 +548,6 @@ Cast and UI shown here (not level art): character 1195, enemy 1347, pickup 7, ui
+ | falling leaves, the glide leaf, leaf bits | 17 | 17 |
+ | drifting petals | 17 | 17 |
+ | other/proto.thorns | 0 | 14 |
+-| climbable/vines swing_liana | 14 | 14 |
+ | stage plants | 12 | 12 |
+ | stage flowers | 12 | 12 |
+ | painted ground fills | 12 | 12 |
+diff --git a/src/assets/w6to10/manifest.json b/src/assets/w6to10/manifest.json
+index 96c0e92cd..c9e2931dd 100644
+--- a/src/assets/w6to10/manifest.json
++++ b/src/assets/w6to10/manifest.json
+@@ -223,12 +223,8 @@
+   "gemini/general-armour-off.webp": 62920,
+   "gemini/w10c-set-dressing.json": 726,
+   "gemini/w10c-set-dressing.webp": 64336,
+-  "gemini/w6a-puzzle.json": 861,
+-  "gemini/w6a-puzzle.webp": 56162,
+   "gemini/w6b-water-room-take2.json": 738,
+   "gemini/w6b-water-room-take2.webp": 46414,
+-  "gemini/w7a-puzzle-take2.json": 626,
+-  "gemini/w7a-puzzle-take2.webp": 58298,
+   "gemini/w8a-puzzle.json": 861,
+   "gemini/w8a-puzzle.webp": 43208,
+   "gemini/w9a-puzzle.json": 862,
+@@ -245,8 +241,6 @@
+   "props-made/w6c.webp": 97308,
+   "props-made/w6d.json": 1026,
+   "props-made/w6d.webp": 102128,
+-  "props-made/w7-plates.json": 589,
+-  "props-made/w7-plates.webp": 13890,
+   "props-made/w7b.json": 1047,
+   "props-made/w7b.webp": 82106,
+   "props-made/w7c.json": 1044,
+@@ -364,50 +358,6 @@
+     },
+     "pairs": []
+    },
+-   "w6a-puzzle": {
+-    "data": "gemini/w6a-puzzle.json",
+-    "sheet": "gemini/w6a-puzzle.webp",
+-    "frames": {
+-     "lever-up": [
+-      179,
+-      225
+-     ],
+-     "lever-down": [
+-      179,
+-      225
+-     ],
+-     "plate-up": [
+-      281,
+-      108
+-     ],
+-     "plate-down": [
+-      281,
+-      108
+-     ],
+-     "door-closed": [
+-      256,
+-      235
+-     ],
+-     "door-open": [
+-      256,
+-      235
+-     ]
+-    },
+-    "pairs": [
+-     [
+-      "lever-up",
+-      "lever-down"
+-     ],
+-     [
+-      "plate-up",
+-      "plate-down"
+-     ],
+-     [
+-      "door-closed",
+-      "door-open"
+-     ]
+-    ]
+-   },
+    "w6b-water-room-take2": {
+     "data": "gemini/w6b-water-room-take2.json",
+     "sheet": "gemini/w6b-water-room-take2.webp",
+@@ -439,38 +389,6 @@
+     },
+     "pairs": []
+    },
+-   "w7a-puzzle-take2": {
+-    "data": "gemini/w7a-puzzle-take2.json",
+-    "sheet": "gemini/w7a-puzzle-take2.webp",
+-    "frames": {
+-     "lever-up": [
+-      245,
+-      204
+-     ],
+-     "lever-down": [
+-      245,
+-      204
+-     ],
+-     "door-closed": [
+-      274,
+-      277
+-     ],
+-     "door-open": [
+-      274,
+-      277
+-     ]
+-    },
+-    "pairs": [
+-     [
+-      "lever-up",
+-      "lever-down"
+-     ],
+-     [
+-      "door-closed",
+-      "door-open"
+-     ]
+-    ]
+-   },
+    "w8a-puzzle": {
+     "data": "gemini/w8a-puzzle.json",
+     "sheet": "gemini/w8a-puzzle.webp",
+@@ -778,27 +696,6 @@
+     },
+     "pairs": []
+    },
+-   "w7-plates": {
+-    "title": "World 7 pressure plate",
+-    "data": "props-made/w7-plates.json",
+-    "sheet": "props-made/w7-plates.webp",
+-    "frames": {
+-     "plate-up": [
+-      352,
+-      86
+-     ],
+-     "plate-down": [
+-      352,
+-      86
+-     ]
+-    },
+-    "pairs": [
+-     [
+-      "plate-up",
+-      "plate-down"
+-     ]
+-    ]
+-   },
+    "w7b": {
+     "title": "World 7 platforms and blocks",
+     "data": "props-made/w7b.json",
+diff --git a/src/game/art/catalogFiles.test.ts b/src/game/art/catalogFiles.test.ts
+new file mode 100644
+index 000000000..10191b51c
+--- /dev/null
++++ b/src/game/art/catalogFiles.test.ts
+@@ -0,0 +1,42 @@
++/**
++ * WHICH ART LISTS THE GAME TAKES ALONG (the lead, 12-29; reference/qa-reports/ENG-W6LEAF/dead-kits/LIST.md A2; ENG-W6LEAF). A level opens its world's list of art (inventory/w<N>.json) only when its data lays dressing
++ * from the catalog (proto.invDress). One level does. A list that no level opens is a file every phone fetches for nothing; a level whose list is missing shows its dressing nowhere, and nothing else says so: this does
++ */
++import '../headlessDom.ts';
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import { fileURLToPath } from 'node:url';
++import { generateAllLevels } from '../worldsData.ts';
++import { generateStage, setLayoutVariant } from '../stageGenerator.ts';
++import { hasSeedList, loadSeedList } from '../gen2/seedList.ts';
++import { DRESS_LISTS, invDressResolves, readyInvDress, type InvDress } from './invDress.ts';
++
++/** the levels that lay dressing from the catalog. A new one belongs here AND its world in invDress.ts DRESS_LISTS */
++const DRESSED = ['1-8'];
++const GAME = fileURLToPath(new URL('..', import.meta.url)), SRC = path.join(GAME, '..');
++
++test('only 1-8 lays dressing from the catalog, in every level, both settings, two layouts; its world is the one list the game takes along', async () => {
++  const found = new Map<string, number>(), rows: InvDress[] = [];
++  for (const l of generateAllLevels()) {
++    if (hasSeedList(l.id)) await loadSeedList(l.id);
++    for (const s of ['normal', 'easy'] as const) for (const v of [1, 2]) {
++      setLayoutVariant(v);
++      try { const d = (generateStage({ ...l, unlocked: true }, s) as { proto?: { invDress?: InvDress[] } }).proto?.invDress; if (d?.length) { found.set(l.id, l.worldIndex); rows.push(...d); } } finally { setLayoutVariant(null); }
++    }
++  }
++  assert.deepEqual([...found.keys()], DRESSED);
++  assert.deepEqual(Object.keys(DRESS_LISTS).map(Number), [...new Set(found.values())], 'the lists the game takes along are those its levels open, no more and no fewer');
++  // and that list is really opened, and knows every piece they lay
++  const was = invDressResolves(); await readyInvDress(rows, 1);
++  assert.equal(invDressResolves() - was, new Set(rows.map((r) => r.inv)).size); assert.ok(rows.length >= 5);
++});
++test('no game file opens another list: only invDress.ts names one, and only tools and tests use catalogFiles.ts', () => {
++  const files = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(path.join(d, e.name)) : /\.tsx?$/.test(e.name) && !/\.test\.tsx?$/.test(e.name) ? [path.join(d, e.name)] : []));
++  const names: string[] = [], opens: string[] = [];
++  for (const f of files(SRC)) { const at = path.relative(GAME, f); if (at === 'art/catalogFiles.ts') continue; const t = fs.readFileSync(f, 'utf8');
++    for (const m of t.matchAll(/(?:from|import)\s*\(?\s*['"][^'"]*inventory\/(w\d+|cast)\.json['"]/g)) names.push(`${at} ${m[1]}`);
++    if (/(?:from|import)\s*\(?\s*['"][^'"]*catalogFiles(\.ts)?['"]/.test(t)) opens.push(at); }
++  assert.deepEqual(names, ['art/invDress.ts w1']); assert.deepEqual(opens, []);
++});
+diff --git a/src/game/art/catalogFiles.ts b/src/game/art/catalogFiles.ts
+new file mode 100644
+index 000000000..9b6cddef8
+--- /dev/null
++++ b/src/game/art/catalogFiles.ts
+@@ -0,0 +1,27 @@
++/**
++ * Every art list of the catalog, for TOOLS AND TESTS only (inventory/w1.json .. w10.json and cast.json, written by
++ * `python3 tools/art/catalog_master.py --emit`). No game file may import this one: the build would take ten more lists along, 3.6 MB
++ * that every phone fetches and no level opens (catalogFiles.test.ts says so by name). What the game itself reads: invDress.ts DRESS_LISTS.
++ */
++import { Inventory, type InventoryFile, type InventoryName } from './inventory.ts';
++
++const FILES: Record<InventoryName, () => Promise<{ default: unknown }>> = {
++  w1: () => import('./inventory/w1.json'), w2: () => import('./inventory/w2.json'), w3: () => import('./inventory/w3.json'),
++  w4: () => import('./inventory/w4.json'), w5: () => import('./inventory/w5.json'), w6: () => import('./inventory/w6.json'),
++  w7: () => import('./inventory/w7.json'), w8: () => import('./inventory/w8.json'), w9: () => import('./inventory/w9.json'),
++  w10: () => import('./inventory/w10.json'), cast: () => import('./inventory/cast.json'),
++};
++const loading = new Map<InventoryName, Promise<Inventory>>();
++
++/** One world's level art (1-10), or 'cast' (characters, enemies, pickups, UI, backdrops); each loaded once, on first call. */
++export function loadInventory(which: number | 'cast'): Promise<Inventory> {
++  const name: InventoryName = which === 'cast' ? 'cast' : `w${which}`;
++  const load = FILES[name];
++  if (!load) return Promise.reject(new Error(`no inventory file for ${String(which)}`));
++  let p = loading.get(name);
++  if (!p) {
++    p = load().then((m) => new Inventory((m.default ?? m) as InventoryFile));
++    loading.set(name, p);
++  }
++  return p;
++}
+diff --git a/src/game/art/invDress.test.ts b/src/game/art/invDress.test.ts
+index 8c572e05a..c1e7e7754 100644
+--- a/src/game/art/invDress.test.ts
++++ b/src/game/art/invDress.test.ts
+@@ -7,7 +7,8 @@ import fs from 'node:fs';
+ import { fileURLToPath } from 'node:url';
+ import '../headlessDom.ts';
+ import { HERO_SPRITE_SCALE, HERO_UNITS } from '../heroSprite.ts';
+-import { Inventory, loadInventory, usable, type InventoryFile } from './inventory.ts';
++import { Inventory, usable, type InventoryFile } from './inventory.ts';
++import { loadInventory } from './catalogFiles.ts';
+ import { frameRect, invDressBreaches, invDressResolves, invDressSize, readyInvDress, resetInvDress, type InvDress } from './invDress.ts';
+ import { invDressUrl } from './invDressArt.ts';
+ 
+diff --git a/src/game/art/invDress.ts b/src/game/art/invDress.ts
+index d57256e04..5ebb299e7 100644
+--- a/src/game/art/invDress.ts
++++ b/src/game/art/invDress.ts
+@@ -17,7 +17,7 @@
+  */
+ import { trackAtlas } from '../atlasLoader.ts';
+ import { drawSheet } from '../sheetBake.ts';
+-import { loadInventory, usable, type ArtRow, type Inventory } from './inventory.ts';
++import { Inventory, usable, type ArtRow, type InventoryFile } from './inventory.ts';
+ import { invDressFolders, invDressUrl } from './invDressArt.ts';
+ 
+ /** one inventory piece set in a stage as dressing (world data: proto.invDress, written by a stage's finish) */
+@@ -116,9 +116,25 @@ function resolve(id: string, inv: Inventory, world: number): void {
+   load(p);
+ }
+ 
++/**
++ * The art lists the game takes along: only those of a world whose levels lay dressing from the catalog (catalogFiles.test.ts builds every
++ * level and fails, by name, on one that lays a piece from a list that is not here). Each is its own file, opened by that level alone.
++ */
++export const DRESS_LISTS: Readonly<Record<number, () => Promise<{ default: unknown }>>> = { 1: () => import('./inventory/w1.json') };
++const opened = new Map<number, Promise<Inventory>>();
++function dressList(world: number): Promise<Inventory> {
++  let p = opened.get(world);
++  if (!p) {
++    const open = DRESS_LISTS[world];
++    if (!open) return Promise.reject(new Error(`the game takes no art list of World ${world} along (DRESS_LISTS)`));
++    opened.set(world, p = open().then((m) => new Inventory((m.default ?? m) as InventoryFile)));
++  }
++  return p;
++}
++
+ /**
+  * The stage's rows resolved against its world's inventory, each picture asked for (stageReady.ts calls it before the first frame, so
+- * the pictures load under the title card). Never throws: a world with no inventory file draws no dressing.
++ * the pictures load under the title card). Never throws: a world whose list the game does not take along draws no dressing.
+  */
+ export async function readyInvDress(rows: readonly InvDress[] | undefined, world: number): Promise<void> {
+   if (!rows?.length) return;
+@@ -129,7 +145,7 @@ export async function readyInvDress(rows: readonly InvDress[] | undefined, world
+   if (!want.length) return;
+   for (const id of want) pieces.set(id, 'asking');
+   try {
+-    const inv = await loadInventory(world);
++    const inv = await dressList(world);
+     for (const id of want) if (pieces.get(id) === 'asking') resolve(id, inv, world);
+   } catch {
+     for (const id of want) if (pieces.get(id) === 'asking') pieces.delete(id);
+diff --git a/src/game/art/inventory.test.ts b/src/game/art/inventory.test.ts
+index 5bfeab59c..29770ce40 100644
+--- a/src/game/art/inventory.test.ts
++++ b/src/game/art/inventory.test.ts
+@@ -9,7 +9,8 @@ import assert from 'node:assert/strict';
+ import { existsSync, readFileSync } from 'node:fs';
+ import { execFileSync } from 'node:child_process';
+ import { fileURLToPath } from 'node:url';
+-import { Inventory, LEVEL_LAYERS, loadInventory, type ArtRow, type InventoryFile } from './inventory.ts';
++import { Inventory, LEVEL_LAYERS, type ArtRow, type InventoryFile } from './inventory.ts';
++import { loadInventory } from './catalogFiles.ts';
+ 
+ const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
+ const NAMES = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'w9', 'w10', 'cast'];
+diff --git a/src/game/art/inventory.ts b/src/game/art/inventory.ts
+index 1ce9f7885..3b8926d09 100644
+--- a/src/game/art/inventory.ts
++++ b/src/game/art/inventory.ts
+@@ -2,8 +2,9 @@
+  * The art inventory: every art piece in the master catalog (reference/art/CATALOG-MASTER.csv), as the engine reads it.
+  *
+  * inventory/w1.json .. w10.json (the level art that fits each world; a piece is in every world it fits) and inventory/cast.json
+- * (characters, enemies, pickups, UI, backdrops) are written by `python3 tools/art/catalog_master.py --emit`, never hand-edited. Each is
+- * its own lazy chunk (a dynamic import, never in the main JS): a stage build loads only its world's, `loadInventory(world)`.
++ * (characters, enemies, pickups, UI, backdrops) are written by `python3 tools/art/catalog_master.py --emit`, never hand-edited. The game
++ * takes along only the lists a level reads while it is played (invDress.ts DRESS_LISTS); tools and tests open any of them with
++ * catalogFiles.ts `loadInventory(world)`, which no game file may import (catalogFiles.test.ts): a phone would fetch every list there is.
+  *
+  * Matt, 11-11: made things (sawn, carved, built) are never World 1 art; `byWorld(1, ...)` leaves them out unless `includeMade`.
+  */
+@@ -176,25 +177,3 @@ export function frameFoot(file: string, frame: string): FrameFoot | null {
+   const meets = (r as unknown as { meets?: string | null }).meets === 'front' ? 'front' : 'behind';
+   return { y: r.walk_y, x0: r.walk_x0, x1: r.walk_x1, maxH: r.pokey_scale !== null ? r.pokey_scale * FEET.pokey_units : null, meets };
+ }
+-
+-// one loader a file, spelled out so the bundler gives each its own chunk and nothing else is pulled in
+-const FILES: Record<InventoryName, () => Promise<{ default: unknown }>> = {
+-  w1: () => import('./inventory/w1.json'), w2: () => import('./inventory/w2.json'), w3: () => import('./inventory/w3.json'),
+-  w4: () => import('./inventory/w4.json'), w5: () => import('./inventory/w5.json'), w6: () => import('./inventory/w6.json'),
+-  w7: () => import('./inventory/w7.json'), w8: () => import('./inventory/w8.json'), w9: () => import('./inventory/w9.json'),
+-  w10: () => import('./inventory/w10.json'), cast: () => import('./inventory/cast.json'),
+-};
+-const loading = new Map<InventoryName, Promise<Inventory>>();
+-
+-/** One world's level art (1-10), or 'cast' (characters, enemies, pickups, UI, backdrops); each loaded once, on first call. */
+-export function loadInventory(which: number | 'cast'): Promise<Inventory> {
+-  const name: InventoryName = which === 'cast' ? 'cast' : `w${which}`;
+-  const load = FILES[name];
+-  if (!load) return Promise.reject(new Error(`no inventory file for ${String(which)}`));
+-  let p = loading.get(name);
+-  if (!p) {
+-    p = load().then((m) => new Inventory((m.default ?? m) as InventoryFile));
+-    loading.set(name, p);
+-  }
+-  return p;
+-}
+diff --git a/src/game/artCutin.test.ts b/src/game/artCutin.test.ts
+index 5842ca938..9672d87bc 100644
+--- a/src/game/artCutin.test.ts
++++ b/src/game/artCutin.test.ts
+@@ -21,7 +21,7 @@ import { FLICKER_DOZE_S, FLICKER_LEAD_V, flickerFrame, flickerMove, type Flicker
+ import { MEECA_SAY, FLICKER_HINTS } from './meecaLines.ts';
+ import { stageSheets } from './stageSheets.ts';
+ import { MEECA_STAGE_ID } from './extraStages.ts';
+-import { W6_PUZZLE_FRAMES, W6_PUZZLE_SIZE, W6_PUZZLE_URL, W6_WATER_FRAMES, W6_WATER_SIZE, W6_WATER_URL } from './w6PropsData.ts';
++import { W6_WATER_FRAMES, W6_WATER_SIZE, W6_WATER_URL } from './w6PropsData.ts';
+ 
+ /** width and height of a WebP file, from its header */
+ function webpSize(path: string): { w: number; h: number } {
+@@ -149,14 +149,10 @@ test('the art made ready for the worlds being built: every file the manifest nam
+   }
+ });
+ 
+-test("World 6's pieces cut from Matt's Gemini sheets: inside their sheets, and each pair of states on one canvas and anchor", () => {
+-  for (const [url, size, frames] of [[W6_PUZZLE_URL, W6_PUZZLE_SIZE, W6_PUZZLE_FRAMES], [W6_WATER_URL, W6_WATER_SIZE, W6_WATER_FRAMES]] as const) {
++test("World 6's pieces cut from Matt's Gemini sheets: inside their sheet", () => {
++  for (const [url, size, frames] of [[W6_WATER_URL, W6_WATER_SIZE, W6_WATER_FRAMES]] as const) {
+     assert.deepEqual(webpSize(fileURLToPath(url)), size);
+     for (const [n, f] of Object.entries(frames)) assert.ok(f.x >= 0 && f.y >= 0 && f.x + f.w <= size.w && f.y + f.h <= size.h, n);
+   }
+-  for (const [a, b] of [['lever-up', 'lever-down'], ['plate-up', 'plate-down'], ['door-closed', 'door-open']]) {
+-    const fa = W6_PUZZLE_FRAMES[a], fb = W6_PUZZLE_FRAMES[b];
+-    assert.deepEqual([fa.w, fa.h, fa.ax, fa.ay], [fb.w, fb.h, fb.ax, fb.ay], `${a} / ${b}`);
+-  }
+   assert.deepEqual(Object.keys(W6_WATER_FRAMES).sort(), ['gauge-post', 'lily-pads', 'raft', 'seesaw', 'sluice-wheel', 'stone']);
+ });
+diff --git a/src/game/artUse.allow.json b/src/game/artUse.allow.json
+index 557fa1dfc..e479e3adf 100644
+--- a/src/game/artUse.allow.json
++++ b/src/game/artUse.allow.json
+@@ -875,30 +875,6 @@
+   "world": "shared",
+   "why": "unused on 2026-10-31 (start of the gate)"
+  },
+- {
+-  "id": "src/assets/w7/vine-anchors.json#liana-a1",
+-  "owner": "lead (shared art)",
+-  "world": "shared",
+-  "why": "unused on 2026-10-31 (start of the gate)"
+- },
+- {
+-  "id": "src/assets/w7/vine-anchors.json#liana-a2",
+-  "owner": "lead (shared art)",
+-  "world": "shared",
+-  "why": "unused on 2026-10-31 (start of the gate)"
+- },
+- {
+-  "id": "src/assets/w7/vine-anchors.json#liana-a3",
+-  "owner": "lead (shared art)",
+-  "world": "shared",
+-  "why": "unused on 2026-10-31 (start of the gate)"
+- },
+- {
+-  "id": "src/assets/w7/vine-anchors.json#liana-a4",
+-  "owner": "lead (shared art)",
+-  "world": "shared",
+-  "why": "unused on 2026-10-31 (start of the gate)"
+- },
+  {
+   "id": "src/game/w2PropsData.ts#cageA",
+   "owner": "w1-4 builders (W2 grab bag)",
+diff --git a/src/game/badWaterArt.ts b/src/game/badWaterArt.ts
+index 8b1435683..2aec4b5b2 100644
+--- a/src/game/badWaterArt.ts
++++ b/src/game/badWaterArt.ts
+@@ -16,12 +16,11 @@ export const BAD_WATER_URL = new URL('../assets/props/w6-water.webp', import.met
+  * (tools/art/hfground/packwater810.py). Worlds 6 and 7 keep World 6's.
+  */
+ const WORLD_URLS: Record<number, string> = {
+-  8: new URL('../assets/props/w8-water.webp', import.meta.url).href,
+   9: new URL('../assets/props/w9-water.webp', import.meta.url).href,
+   10: new URL('../assets/props/w10-water.webp', import.meta.url).href,
+ };
+ /** each world's deep water under the strip (its bottom rows) */
+-const WORLD_DEEP: Record<number, string> = { 8: '#1d2235', 9: '#4b1e0a', 10: '#2d2f34' };
++const WORLD_DEEP: Record<number, string> = { 9: '#4b1e0a', 10: '#2d2f34' };
+ /** the sheet the current world's water is drawn from (setBadWaterWorld) */
+ export const currentBadWaterUrl = (): string => badWaterUrl(world);
+ /** the sheet a world's water is drawn from */
+@@ -45,11 +44,12 @@ let world = 6;
+ const sheets = new Map<string, { img: HTMLImageElement | null; ready: boolean }>();
+ let img: HTMLImageElement | null = null;
+ let ready = false;
+-/** draw this world's water from here on (each caller that knows the world sets it; the sheet starts loading) */
++/** draw this world's water from here on (each caller that knows the world sets it). Its sheet is loaded by who draws or asks for it, never by this: every level of Worlds 7 and 8 unpacked one, and none has water (12-29) */
+ export function setBadWaterWorld(w: number): void {
+   if (w === world) return;
+   world = w;
+-  load();
++  img = null;
++  ready = false;
+ }
+ function load() {
+   const url = badWaterUrl(world);
+diff --git a/src/game/diveLook.test.ts b/src/game/diveLook.test.ts
+index 49b868d39..885d0a243 100644
+--- a/src/game/diveLook.test.ts
++++ b/src/game/diveLook.test.ts
+@@ -19,7 +19,7 @@ import { DIVE_LINE_TOY, DIVE_TOYS, DIVE_WAKE_TOY } from './direct/diveHarness.ts
+ import { builtStageKeys, type BuiltStage } from './stageManifest.ts';
+ import { plainUrls } from './plainSheets.ts';
+ import { NOOK_ART, NOOK_INV, nookArtUrls } from './nookArt.ts';
+-import { loadInventory } from './art/inventory.ts';
++import { loadInventory } from './art/catalogFiles.ts';
+ import { divePic } from './diveArt.ts';
+ import type { Platform } from './types.ts';
+ 
+diff --git a/src/game/diveRow.test.ts b/src/game/diveRow.test.ts
+index dfbc4e2a5..12aca56d1 100644
+--- a/src/game/diveRow.test.ts
++++ b/src/game/diveRow.test.ts
+@@ -32,7 +32,7 @@ import {
+ import type { Pad } from './realPlay.ts';
+ import { readFileSync } from 'node:fs';
+ import { DIVE_ART, DIVE_INV, diveArtUrls, type DivePic } from './diveArt.ts';
+-import { loadInventory } from './art/inventory.ts';
++import { loadInventory } from './art/catalogFiles.ts';
+ import { builtStageKeys, type BuiltStage } from './stageManifest.ts';
+ import { plainUrls } from './plainSheets.ts';
+ 
+diff --git a/src/game/engine.ts b/src/game/engine.ts
+index 5a8f300d8..df3b61b37 100644
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -6,7 +6,6 @@ import { buzz } from './haptics.ts';
+ import { nativeApp } from './appShell.ts';
+ import { clearFlag, flagFor, saveFlag, type HeldRun } from './flagResume.ts';
+ import { SlowWatch } from './slowTip.ts';
+-import { drawW7Chairs } from './w7ChairsArt.ts';
+ import { drawW8Decor, type W8DecorSet } from './w8DecorArt.ts';
+ import { drawSentrySprite } from './sentrySprite.ts';
+ import { lastSheet } from './atlasLoader.ts';
+@@ -10942,9 +10941,6 @@ export class GameEngine {
+       drawLogComing(ctx, ex, d.baseY + LOG_DROP - 10, 1 - (d.width - travelled) / lead, this.gameTime);
+     }
+     this.drawRivers(ctx, world, true);
+-    // 7-3's ring of stone chairs, behind the courtyard's floor (w7ChairsArt.ts)
+-    const w7chairs = (this.proto?.gen2 as { w7?: { chairs?: Array<{ x: number; b: number }> } } | undefined)?.w7?.chairs;
+-    if (w7chairs) drawW7Chairs(ctx, w7chairs, this.camera.x, this.camera.x + this.camera.viewportWidth);
+     // World 8's set dressing, behind the boughs (w8DecorArt.ts: the generator's scenery and decor, the buttress corners at the banks' ends)
+     const w8set = (this.proto?.gen2 as { w8?: W8DecorSet } | undefined)?.w8;
+     if (w8set) drawW8Decor(ctx, w8set, this.platforms, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
+diff --git a/src/game/eyes.test.ts b/src/game/eyes.test.ts
+index 7839cf7a1..42ceaea4a 100644
+--- a/src/game/eyes.test.ts
++++ b/src/game/eyes.test.ts
+@@ -18,7 +18,7 @@ import { EYES, POSE_LID, eyeDrawn, eyeShow, eyeStep, lidAt, newEyeRun, poseOf, t
+ import type { EyesPiece } from './pieces/eyesPiece.ts';
+ import { PIECE_KINDS } from './pieces/index.ts';
+ import type { Zone } from './zones.ts';
+-import { loadInventory } from './art/inventory.ts';
++import { loadInventory } from './art/catalogFiles.ts';
+ import { w3Height } from './w3Art.ts';
+ import { THREAD_FIXTURE_ID, TOY_X, TOY_Y, threadFixtureLevel, threadToyLayout } from './threadFixtureStage.ts';
+ import { firstTimer, FT_ADULT } from '../../tools/inspect/firsttimer.ts';
+diff --git a/src/game/frogLine.test.ts b/src/game/frogLine.test.ts
+index 977f6d303..17b6725d6 100644
+--- a/src/game/frogLine.test.ts
++++ b/src/game/frogLine.test.ts
+@@ -28,7 +28,7 @@ import { PIECE_KINDS } from './pieces/index.ts';
+ import { FROG_FIXTURE_ID, FROG_TOY, frogToyLayout, threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
+ import { generateStage } from './stageGenerator.ts';
+ import { generateAllLevels } from './worldsData.ts';
+-import { loadInventory } from './art/inventory.ts';
++import { loadInventory } from './art/catalogFiles.ts';
+ import { firstTimer, FT_ADULT, FT_KID } from '../../tools/inspect/firsttimer.ts';
+ 
+ const DT = 1 / 30;
+diff --git a/src/game/gen2/worlds/w1Arc18.test.ts b/src/game/gen2/worlds/w1Arc18.test.ts
+index 2ce9fa135..98191a2cd 100644
+--- a/src/game/gen2/worlds/w1Arc18.test.ts
++++ b/src/game/gen2/worlds/w1Arc18.test.ts
+@@ -22,7 +22,7 @@ import { PAGES } from '../../movesJournal.ts';
+ import { addFinds } from '../../stageGenerator.ts';
+ import { w1Finish } from './w1.ts';
+ import { HEARTS_18, LINES_18, MISSION_18, PALMS_18, PALM_APART_18, ROLL_18, TRUNKS_18, STAGE_18, WAY_18, type InvDress } from './w1Arc18.ts';
+-import { loadInventory } from '../../art/inventory.ts';
++import { loadInventory } from '../../art/catalogFiles.ts';
+ import { invDressSize } from '../../art/invDress.ts';
+ import { W1_TIP } from './w1Cast.ts';
+ import { rollTeaches, type RollSpec } from '../../rolling.ts';
+diff --git a/src/game/gen2/worlds/w7.ts b/src/game/gen2/worlds/w7.ts
+index 62c0439b5..c2d7269bd 100644
+--- a/src/game/gen2/worlds/w7.ts
++++ b/src/game/gen2/worlds/w7.ts
+@@ -191,7 +191,7 @@ export interface W7Extras {
+   mood: W7Mood;
+   scenery?: Array<{ n: string; x: number; b: number; w: number; flip?: boolean }>;
+   decor?: Array<{ n: string; x: number; b: number; w: number; flip?: boolean }>;
+-  /** 7-3's ring of ten stone chairs and a plain eleventh, centred at x on the ground b (drawn by w7ChairsArt.ts) */
++  /** 7-3's ring of ten stone chairs and a plain eleventh, centred at x on the ground b (the old roller's; nothing draws it: 7-3 has its own chairs) */
+   chairs?: Array<{ x: number; b: number; w: number }>;
+ }
+ 
+diff --git a/src/game/gen2/worlds/w7Rooms.ts b/src/game/gen2/worlds/w7Rooms.ts
+index 0494d3587..8461b5d28 100644
+--- a/src/game/gen2/worlds/w7Rooms.ts
++++ b/src/game/gen2/worlds/w7Rooms.ts
+@@ -2,7 +2,7 @@
+  * gen2/worlds/w7Rooms — World 7's puzzle-room sections (DESIGN.md B9; STAGE-RULES §3), built from the puzzle kit as it is (puzzleKit.ts:
+  * no new piece). Dot is gone in World 7, so every room line is Pokey's own thought (STAGE-RULES §1).
+  *
+- *   w7r-room-seal    7-3 "Ten Chairs". A sealed stone door with a pressure plate before it (Matt's World 7 plate, w7-plates). Pokey's
++ *   w7r-room-seal    7-3 "Ten Chairs". A sealed stone door with a pressure plate before it (the kit's plate). Pokey's
+  *                    weight alone is not enough (3 against the plate's 4), and one fallen stone from the pile is not either (2): two
+  *                    stones on the plate open it. Easy (1-2 steps): one stone opens it (the plate needs 2). The door's wall is out of a
+  *                    double jump's reach.
+@@ -11,8 +11,7 @@
+  *
+  * None has an enemy socket, none is mirrored (a room reads left to right), each is once a stage and only in its own stage (W7R_STAGE),
+  * and neither can be walked past unsolved (the door's wall is the kit's: KIT's gate wall over the door, out of a double jump).
+- * What the kit has no art for yet (reported): the stone door (the kit's gate is drawn as its root door; Matt's w7a-puzzle-take2 door and
+- * lever, and w7-plates' plate, are cut and waiting to be wired into puzzleArt.ts).
++ * The door is drawn as the kit's root door: no level is laid from these rooms any more.
+  */
+ import type { Difficulty, LocalRoomSpec, SectionPiece, SectionTemplate, WorldKit } from '../types.ts';
+ 
+diff --git a/src/game/oldKitsGone.test.ts b/src/game/oldKitsGone.test.ts
+new file mode 100644
+index 000000000..a0d9087b2
+--- /dev/null
++++ b/src/game/oldKitsGone.test.ts
+@@ -0,0 +1,59 @@
++/**
++ * WHAT WENT WITH WORLDS 6 TO 8'S OLD KITS, AND WHAT MUST NOT (the lead, 12-29; reference/qa-reports/ENG-W6LEAF/dead-kits/LIST.md; ENG-W6LEAF). Every level of theirs is hand-made: none holds a puzzle room, a crumbling
++ * ruin tile, a swinging liana in World 7 or water in Worlds 7 and 8. So their sheets are out, or no longer asked for there. Two places draw something of it that no built level shows: the perch that cracks in the first
++ * guardian's fight, and the journal's page of the swing, opened after a World 7 level
++ */
++import './headlessDom.ts';
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import { fileURLToPath } from 'node:url';
++import { RealPlay } from './realPlay.ts';
++import { generateAllLevels } from './worldsData.ts';
++import { generateStage } from './stageGenerator.ts';
++import { stageSheets } from './stageSheets.ts';
++import { builtStageKeys, drawsPuzzleKit } from './stageManifest.ts';
++
++/** every picture asked for from here on; each has loaded a moment later */
++const asked = [] as string[], was = globalThis.Image;
++class Loads { onload: null | (() => void) = null; onerror: null | (() => void) = null; complete = true; width = 2048; height = 2048; naturalWidth = 2048; naturalHeight = 2048; url = ''; decode() { return Promise.resolve(); } get src() { return this.url; } set src(v: string) { this.url = v; asked.push(v); queueMicrotask(() => this.onload?.()); } }
++const loads = () => { globalThis.Image = Loads as unknown as typeof Image; asked.length = 0; };
++/** a canvas that only remembers which pictures were drawn */
++const canvas = () => { const drawn: string[] = []; const ctx = new Proxy({} as Record<string, unknown>, { get: (o, k) => (k in o ? o[k as string] : k === 'drawImage' ? (im: { src?: string }) => { drawn.push(im?.src ?? 'baked'); } : k === 'canvas' ? { width: 800, height: 600 } : k === 'getTransform' ? () => ({ a: 1, d: 1, e: 0, f: 0 }) : k === 'measureText' ? () => ({ width: 10 }) : /^create/.test(String(k)) ? () => ({ addColorStop() {} }) : () => undefined), set: (o, k, v) => { o[k as string] = v; return true; } }); return { ctx: ctx as unknown as CanvasRenderingContext2D, drawn }; };
++const settle = () => new Promise((r) => setTimeout(r, 5)), on = { hand: true, paint: true };
++
++test('Worlds 6 to 8: a level asks for the puzzle kit, the ruin tile and the dirty water only if it holds what draws from them, on both settings', () => {
++  let n = 0;
++  for (const l of generateAllLevels().filter((q) => q.worldIndex >= 6 && q.worldIndex <= 8)) for (const s of ['normal', 'easy'] as const) {
++    const st = generateStage({ ...l, unlocked: true }, s), keys = [...stageSheets(l, on), ...builtStageKeys(st)], at = `${l.id} ${s}`; n++;
++    assert.equal(keys.includes('kit-pieces'), drawsPuzzleKit(st), at);
++    assert.equal(keys.includes('crumble-tile'), st.platforms.some((p) => p.crumbleAfter !== undefined), at);
++    // (6-8's rising tide is that water, and no field of the built level says so)
++    assert.equal(keys.includes('bad-water'), l.id === '6-8' || st.waterY !== undefined || !!st.rivers?.length, at);
++    if (l.worldIndex === 7) assert.ok(!(st.vines ?? []).some((v) => v.vineType === 'swing_liana'), `${at}: a swinging liana hangs from World 7's kit now; its stone lintels are gone: look at it`);
++  }
++  assert.equal(n, 60);
++});
++test('to say which world it is loads no water; who draws it has the right sheet, back and forth between two worlds', async () => {
++  const w = await import('./badWaterArt.ts'); loads();
++  for (const k of [7, 8, 9, 10, 7]) w.setBadWaterWorld(k); assert.equal(asked.length, 0);
++  for (const [k, sheet] of [[9, 'w9-water'], [6, 'w6-water'], [9, 'w9-water']] as const) { w.setBadWaterWorld(k); w.badWaterReady(); await settle(); assert.ok(w.badWaterReady()); assert.match(w.currentBadWaterUrl(), new RegExp(sheet)); }
++  assert.equal(asked.filter((u) => u.includes('water')).length, 2, 'each once'); globalThis.Image = was;
++});
++test('1-10: the middle perch cracks in the last phase of the fight, and what falls of it is drawn from the ruin tile\'s sheet, which is in the game', async () => {
++  const sim = new RealPlay('1-10', 1), e = sim.e as unknown as { gameTime: number; player: { x: number; y: number; vx: number; vy: number; invuln: number }; platforms: Array<{ x: number; y: number; width: number; crackFrom?: number; crumbleAfter?: number; broken?: boolean; type: string }>; bossContext(): { crackPerches(p: number): void } }; sim.frame({});
++  const all = e.platforms.filter((p) => p.crackFrom !== undefined), perch = all[0]; assert.equal(all.length, 1); assert.equal(perch.crumbleAfter, undefined);
++  e.bossContext().crackPerches(2); assert.equal(perch.type, 'solid'); e.bossContext().crackPerches(3); assert.equal(perch.type, 'fragile'); assert.ok(perch.crumbleAfter! > 0);
++  const { CRUMBLE_ART_URL, crumbleArtReady } = await import('./crumbleArt.ts'), { drawCrumbleTiles } = await import('./zoneArt.ts'); assert.ok(fs.statSync(fileURLToPath(CRUMBLE_ART_URL)).size > 20000);
++  loads(); crumbleArtReady(); await settle();
++  // (he stands on it till it goes)
++  let n = 0; for (; n < 400 && !perch.broken; n++) { if (n % 100 === 0) Object.assign(e.player, { x: perch.x + perch.width / 2, y: perch.y - 6, vx: 0, vy: 0 }); e.player.invuln = 5; sim.frame({}); } assert.ok(perch.broken, `still whole after ${n} frames`);
++  const { ctx, drawn } = canvas(); drawCrumbleTiles(ctx, [perch] as never, { x: perch.x - 400, y: perch.y - 400, w: 800, h: 800 }, e.gameTime + 0.1); assert.ok(drawn.length > 0 && drawn.every((u) => u === CRUMBLE_ART_URL), drawn.join()); globalThis.Image = was;
++});
++test('the journal\'s page of the swing, opened after a level of World 7: a painted liana, of a sheet that is in the game', async () => {
++  const { setKitWorld, protoArtReady } = await import('./protoArt.ts'), { drawScene } = await import('./journalScenes.ts');
++  for (const w of [7, 6, 1]) { loads(); setKitWorld(w); protoArtReady(); await settle(); protoArtReady(); await settle(); const { ctx, drawn } = canvas(); drawScene(ctx, 'swing', 0.4, 0.4);
++    const files = [...new Set(drawn.filter((u) => u.startsWith('file:')))]; for (const u of files) assert.ok(fs.existsSync(fileURLToPath(u)), u);
++    if (w === 7) assert.ok(files.some((u) => /kits\/w7\.webp|props-atlas/.test(u)), `World ${w}: ${files.join()}`); }
++  globalThis.Image = was;
++});
+diff --git a/src/game/protoArt.ts b/src/game/protoArt.ts
+index 02c8b9702..2b0130b5a 100644
+--- a/src/game/protoArt.ts
++++ b/src/game/protoArt.ts
+@@ -25,7 +25,7 @@ import { drawCutArt } from './w1CutArt.ts';
+ import { drawCrumbleTile } from './crumbleArt.ts';
+ import { SHOWS_BREAK, breaks, drawCrumbs, dryBough } from './dryBough.ts';
+ import { shakeOffset as breakShake } from './spanArt.ts';
+-import { drawW7SwingLiana, drawW7TempleWall, groundUnder, HIGH_LEDGE, highLedge, meetsHigher, standLine } from './w7TempleArt.ts';
++import { drawW7TempleWall, groundUnder, HIGH_LEDGE, highLedge, meetsHigher, standLine } from './w7TempleArt.ts';
+ import { drawW7Face } from './w7FaceArt.ts';
+ import { drawW810Face } from './w810FaceArt.ts';
+ import { shakeOffset } from './spanArt.ts';
+@@ -819,8 +819,6 @@ const LIANA_THICK = 15;
+  */
+ export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number; topY: number; bottomY: number; id: number }, ang: number): boolean {
+   if (!protoArtReady()) return false;
+-  // (World 7: a stone lintel with its own knotted liana, not the leafy clump: w7TempleArt.ts)
+-  if (kitWorld === 7 && drawW7SwingLiana(ctx, v, ang)) return true;
+   // World 2's painted rope (a coil at the top and a loop at the bottom) read as a noose, and World 9's is a swing seat on two ropes:
+   // those worlds swing on World 1's jungle liana instead
+   const borrow = SWING_LIANA_FROM_W1.has(kitWorld);
+diff --git a/src/game/puzzlePlay.ts b/src/game/puzzlePlay.ts
+index c7821253d..472ed2cb5 100644
+--- a/src/game/puzzlePlay.ts
++++ b/src/game/puzzlePlay.ts
+@@ -5,7 +5,6 @@
+  * stuck, and the piece Dot points at. The engine only lends it what it needs through `KitHost`, as World 4 and 5 do (w4Play.ts,
+  * w5Play.ts), and reads the intents it took (engine.ts kitControls).
+  */
+-import { drawW7Piece } from './w7PuzzleArt.ts';
+ import { drawW6Wheel, wheelFor } from './w6WheelArt.ts';
+ import { drawHollowMouth } from './fernArt.ts';
+ import {
+@@ -2143,11 +2142,9 @@ export class KitPlay {
+           drawNightPiece(ctx, pl.show > 0.5 ? 'leafPlateDown' : 'leafPlate', pl.x, pl.y + ph * 0.42 + 6, { w: pw * 1.5, h: ph * 0.7 });
+           if (pl.show > 0.02) drawGlow(ctx, pl.x, pl.y - 6, 58, 'rgba(255, 222, 130, A)', 0.75 * pl.show);
+         }
+-        // (World 7: Matt's carved stone plate, w7PuzzleArt.ts; World 8: the glow-mushroom pad of Matt's W8 sheet: held down, it sinks into
++        // (World 8: the glow-mushroom pad of Matt's W8 sheet: held down, it sinks into
+         // the bark and its glow dims, so it never reads as a bounce pad)
+-        const drew = this.look.world === 7 && drawW7Piece(ctx, pl.show > 0.5 ? 'plate-down' : 'plate-up', pl.x, pl.y + 6 + pl.show * 3, pw * 1.25)
+-          ? true
+-          : this.look.world === 8 && drawW8Piece(ctx, pl.show > 0.5 ? 'plate-down' : 'plate-up', pl.x, pl.y + 6 + 7 * pl.show, 52 - 8 * pl.show)
++        const drew = this.look.world === 8 && drawW8Piece(ctx, pl.show > 0.5 ? 'plate-down' : 'plate-up', pl.x, pl.y + 6 + 7 * pl.show, 52 - 8 * pl.show)
+           ? true
+           : stoneP
+           ? drawKitArt(ctx, pl.show > 0.5 ? 'stonePlateDown' : 'stonePlate', pl.x, pl.y + ph * 0.5 + pl.show * 4, { w: pw * (pl.show > 0.5 ? 1.2 : 1), h: ph * 0.72 })
+@@ -2172,8 +2169,6 @@ export class KitPlay {
+         const wheel = l.spec.looks ? wheelFor(l.spec.looks, l.x) : undefined;
+         if (wheel && drawW6Wheel(ctx, wheel, l.x, l.y + 4, l.show > 0.5)) continue;
+         if (this.look.world === 2 && this.drawWinch(ctx, room, l)) continue;
+-        // (World 7: Matt's stone lever, w7PuzzleArt.ts)
+-        if (this.look.world === 7 && drawW7Piece(ctx, l.show > 0.5 ? 'lever-down' : 'lever-up', l.x, l.y + 4, 78)) continue;
+         // (World 8: the branch-lever stump of Matt's W8 sheet, its branch pulled down while on)
+         if (this.look.world === 8 && drawW8Piece(ctx, l.show > 0.5 ? 'lever-down' : 'lever-up', l.x, l.y + 4, 84, this.t)) continue;
+         if (!drawKitArt(ctx, l.show > 0.5 ? 'leverOn' : 'leverOff', l.x, l.y + 4)) {
+@@ -2458,10 +2453,8 @@ export class KitPlay {
+     const gw = KIT.gateW + 50;
+     // World 1: Matt's branch gate, drawn up out of the way as it opens; World 3: Grandma's fern stone door, rolled aside
+     const lw = this.look.world;
+-    // (World 7: Matt's stone door, shut and open, w7PuzzleArt.ts; World 8: the bark door of Matt's W8 sheet, in its own piece of trunk)
+-    const drew = !g.spec.look && lw === 7 && drawW7Piece(ctx, g.show > 0.5 ? 'door-open' : 'door-closed', g.x, g.y + 6, gw + 30, KIT.doorH + 16)
+-      ? true
+-      : lw === 8 && drawW8Piece(ctx, g.show > 0.5 ? 'door-open' : 'door-closed', g.x, g.y + 4, 180)
++    // (World 8: the bark door of Matt's W8 sheet, in its own piece of trunk)
++    const drew = lw === 8 && drawW8Piece(ctx, g.show > 0.5 ? 'door-open' : 'door-closed', g.x, g.y + 4, 180)
+       ? true
+       : !g.spec.look && lw === 1
+       ? g.show > 0.98 || drawKitArt(ctx, 'branchGate', g.x, g.y + 4 - g.show * (KIT.doorH + 20), { w: gw + 20, h: KIT.doorH + 14, alpha: 1 - g.show * 0.85 })
+diff --git a/src/game/spireTop.test.ts b/src/game/spireTop.test.ts
+index ff5ee8d52..5bb29d084 100644
+--- a/src/game/spireTop.test.ts
++++ b/src/game/spireTop.test.ts
+@@ -18,7 +18,7 @@ import { LOOK, stepLook, type LookRow, type LookState } from './pieces/lookDownP
+ import { spireKindFaults } from './spire/spireKinds.ts';
+ import { SPIRE_TOP_TOY, spireTopLayout, spireTopSpec, TOP_ROW } from './direct/spireTopHarness.ts';
+ import { firstTimer } from '../../tools/inspect/firsttimer.ts';
+-import { loadInventory } from './art/inventory.ts';
++import { loadInventory } from './art/catalogFiles.ts';
+ import { GameEngine } from './engine.ts';
+ import { GATE_H } from './stageArt.ts';
+ import { AHEAD, HUD_BAND } from './cameraFollow.ts';
+diff --git a/src/game/stageFiles.json b/src/game/stageFiles.json
+index 5c2e10611..389e8f254 100644
+--- a/src/game/stageFiles.json
++++ b/src/game/stageFiles.json
+@@ -584,14 +584,10 @@
+ "backdrops/w6-sky.webp",
+ "enemies/reaver-atlas.webp",
+ "ground/w7.webp",
+-"w7/crumble.webp",
+ "kits/w7.webp",
+ "w6to10/props-made/w7c.webp",
+ "w6to10/props-made/w7c-b.webp",
+-"w6to10/gemini/w7a-puzzle-take2.webp",
+-"w6to10/props-made/w7-plates.webp",
+ "w7/temple-run.webp",
+-"w7/vine-anchors.webp",
+ "props/gates/w7.webp",
+ "backdrops/w7dawn-far.webp",
+ "backdrops/w7dawn-mid.webp",
+@@ -674,7 +670,6 @@
+ "w7/hall-side-b.webp",
+ "w7/golem.webp",
+ "w7/golem-room.webp",
+-"props/w8-water.webp",
+ "ground/w8.webp",
+ "kits/w8.webp",
+ "props/faces810.webp",
+@@ -926,54 +921,54 @@
+ "5-10":[[500,159,160,161,162,163,164,165,168,169,166,167,172,171,170,173,174,175,178,176,177,179,6,7,8,9,10,11,12,13,14,15,471,501,26,28,448,449,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,502,503,504,505,506,61,98,2,62,64,123,182,184,183,185,507,186,508,67,68,17,445],[500,159,160,161,162,163,164,165,166,167,168,169,170,172,171,173,174,175,176,177,178,179,6,7,8,9,10,11,12,14,13,15,471,501,28,26,448,449,31,32,33,34,35,36,37,38,39,41,40,42,43,44,45,46,47,48,49,50,51,52,53,54,55,5,56,502,503,504,505,506,61,98,2,62,64,123,182,184,185,183,186,507,508,67,68,17,445],[441,442,443,75,76,77,78,79,80,81]],
+ "6-1":[[6,7,8,9,10,11,12,13,14,15,509,17,510,511,512,513,514,515,516,517,518,26,28,519,31,32,33,34,35,36,37,39,38,40,41,42,43,44,45,46,47,51,48,49,50,52,53,54,55,56,5,520,521,522,523,62,63,61,64,524,525,526,527,528,529,530,531,532,67,68],[6,7,8,9,10,11,12,13,14,15,509,17,510,511,515,517,512,513,514,516,518,28,31,32,26,519,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,54,53,55,56,5,520,521,522,523,62,63,61,64,524,525,526,527,529,528,530,531,532,67,68],[533,534,535,536,537,75,76,77,79,78,81,80]],
+ "6-2":[[6,7,8,9,10,11,12,13,14,15,509,17,510,511,26,28,519,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,49,50,48,51,52,53,54,55,56,5,538,539,540,541,62,63,61,64,514,516,515,517,518,513,524,525,532,67,68],[6,7,8,9,10,11,12,13,14,15,509,17,510,511,26,28,519,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,51,49,50,52,54,53,55,56,5,541,538,539,540,62,63,61,64,514,516,515,517,518,513,524,525,532,67,68],[533,535,534,536,537,75,76,77,78,79,81,80,542,543]],
+-"6-3":[[6,7,8,9,10,11,12,13,14,15,509,17,510,511,102,26,28,519,32,33,34,31,35,36,38,37,39,41,40,43,42,44,45,46,47,48,49,50,51,52,53,54,55,56,5,543,542,544,545,62,63,61,64,96,514,516,515,517,518,513,524,546,526,525,528,530,527,529,532,97,67,68],[6,7,8,9,10,11,12,13,14,15,509,17,510,511,102,26,28,519,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,47,48,46,49,50,51,52,53,56,55,54,5,542,544,545,543,62,63,61,64,96,514,516,515,517,518,513,524,525,546,526,528,530,527,529,532,97,67,68],[533,535,534,536,537,75,76,77,78,79,80,81]],
++"6-3":[[6,7,8,9,10,11,12,13,14,15,509,17,510,511,26,28,519,32,33,34,31,35,36,38,37,39,41,40,43,42,44,45,46,47,48,49,50,51,52,53,54,55,56,5,543,542,544,545,62,63,61,64,96,514,516,515,517,518,513,524,546,526,525,528,530,527,529,532,97,67,68],[6,7,8,9,10,11,12,13,14,15,509,17,510,511,26,28,519,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,47,48,46,49,50,51,52,53,56,55,54,5,542,544,545,543,62,63,61,64,96,514,516,515,517,518,513,524,525,546,526,528,530,527,529,532,97,67,68],[533,535,534,536,537,75,76,77,78,79,80,81]],
+ "6-4":[[6,7,8,9,10,11,12,13,14,15,509,510,511,26,28,17,31,32,519,33,34,35,36,37,38,39,40,42,43,41,44,45,46,47,48,49,50,51,52,53,54,55,56,5,547,548,549,550,62,63,61,64,514,516,515,517,518,513,524,525,551,528,530,527,526,529,552,531,553,532,67,68],[6,7,8,10,9,11,12,13,14,15,510,509,17,511,26,28,31,32,519,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,54,53,55,56,5,547,548,549,550,62,63,61,64,514,516,515,517,518,513,524,525,551,528,530,527,526,529,552,531,553,532,67,68],[533,535,534,536,537,75,76,77,78,79,80,81]],
+ "6-5":[[6,7,9,8,10,11,12,13,14,15,509,17,510,511,26,519,28,32,31,33,34,35,36,37,38,39,40,41,42,43,45,44,46,47,48,49,50,51,52,53,54,55,5,56,554,555,556,557,62,63,61,64,514,516,515,517,518,513,524,525,527,526,529,528,530,532,67,68],[6,7,8,9,10,11,12,13,14,15,509,17,510,511,26,28,33,519,31,32,35,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,557,554,556,555,62,63,61,64,514,516,515,517,518,513,524,525,527,526,529,528,530,532,67,68],[533,535,534,536,537,75,76,77,78,79,81,80]],
+-"6-6":[[6,7,8,9,10,11,12,13,14,15,509,17,510,511,102,26,519,28,31,32,33,34,35,36,39,37,38,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,558,559,560,561,62,63,61,64,525,514,516,515,517,518,513,524,532,454,67,68],[6,7,8,9,10,11,12,13,14,15,509,17,510,511,26,102,28,519,31,32,33,34,35,38,39,36,37,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,558,560,559,561,62,63,61,64,525,514,515,516,517,518,513,524,454,532,67,68],[533,535,534,536,537,75,76,77,78,79,80,81]],
+-"6-7":[[6,7,8,9,10,11,12,13,14,15,509,17,510,511,102,26,28,519,31,34,32,33,35,36,37,38,39,40,41,42,43,45,44,46,47,48,49,50,51,52,53,54,562,563,564,5,56,55,565,62,63,61,64,513,524,454,528,530,527,526,529,514,516,515,517,518,566,567,552,532,123,128,67,68],[6,7,8,9,10,11,12,13,14,15,509,17,510,511,102,26,28,519,31,32,33,34,35,36,37,38,39,40,41,43,42,44,45,46,47,51,49,50,48,52,53,54,55,56,5,562,563,564,565,62,63,61,64,513,524,454,528,530,527,526,529,514,516,515,517,518,566,567,552,532,123,128,67,68],[533,535,534,536,537,75,76,77,78,79,80,81]],
++"6-6":[[6,7,8,9,10,11,12,13,14,15,509,17,510,511,26,519,28,31,32,33,34,35,36,39,37,38,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,558,559,560,561,62,63,61,64,525,514,516,515,517,518,513,524,532,454,67,68],[6,7,8,9,10,11,12,13,14,15,509,17,510,511,26,28,519,31,32,33,34,35,38,39,36,37,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,558,560,559,561,62,63,61,64,525,514,515,516,517,518,513,524,454,532,67,68],[533,535,534,536,537,75,76,77,78,79,80,81]],
++"6-7":[[6,7,8,9,10,11,12,13,14,15,509,17,510,511,26,28,519,31,34,32,33,35,36,37,38,39,40,41,42,43,45,44,46,47,48,49,50,51,52,53,54,562,563,564,5,56,55,565,62,63,61,64,513,524,454,528,530,527,526,529,514,516,515,517,518,566,567,552,532,123,128,67,68],[6,7,8,9,10,11,12,13,14,15,509,17,510,511,26,28,519,31,32,33,34,35,36,37,38,39,40,41,43,42,44,45,46,47,51,49,50,48,52,53,54,55,56,5,562,563,564,565,62,63,61,64,513,524,454,528,530,527,526,529,514,516,515,517,518,566,567,552,532,123,128,67,68],[533,535,534,536,537,75,76,77,78,79,80,81]],
+ "6-8":[[6,7,8,9,10,11,12,13,14,15,509,17,510,511,568,514,515,517,516,518,26,28,519,31,32,33,36,34,35,37,38,39,40,41,42,43,44,45,46,49,50,47,48,51,53,52,54,55,56,5,569,570,571,572,62,63,61,64,446,513,573,524,454,532,123,67,68],[6,7,8,9,10,11,12,13,14,15,509,17,510,511,568,514,516,515,517,518,26,28,31,519,32,33,34,35,36,37,38,40,39,41,42,43,44,45,46,47,48,49,50,51,52,53,54,56,5,55,569,570,571,572,62,63,61,64,446,513,532,524,573,454,123,67,68],[533,535,536,537,534,75,76,77,79,78,81,80]],
+ "6-9":[[6,7,8,9,10,11,12,13,14,15,509,17,510,511,26,519,28,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,574,575,576,577,62,63,61,64,525,527,526,529,514,516,515,517,518,513,524,546,551,528,454,530,531,553,532,123,67,68],[6,7,8,9,10,11,12,13,14,15,509,17,510,511,26,28,519,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,574,576,575,577,62,63,61,64,525,527,526,529,516,514,515,517,518,513,524,546,551,528,454,530,531,553,532,123,67,68],[533,535,534,536,537,75,76,77,78,79,80,81]],
+ "6-10":[[578,159,160,161,162,163,164,165,166,167,168,169,170,172,171,173,174,175,176,177,178,179,6,7,8,9,10,11,12,13,14,15,579,26,28,31,519,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,49,50,51,48,52,53,54,55,56,5,580,524,581,582,583,454,61,98,2,62,64,532,123,182,184,185,183,186,67,68,17,510],[578,160,159,161,162,163,164,165,166,167,168,169,170,172,171,173,174,175,176,177,178,179,6,7,8,9,10,11,12,13,14,15,579,26,28,519,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,580,524,581,582,454,583,61,98,2,62,64,532,123,182,184,185,183,186,67,68,17,510],[441,442,443,75,76,77,78,79,80,81]],
+-"7-1":[[6,7,8,9,10,11,12,13,14,15,568,584,17,585,586,587,588,589,590,591,592,26,28,593,31,33,32,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,594,595,596,597,62,63,61,64,598,599,600,601,128,67,68],[6,7,8,9,10,11,12,13,14,15,568,584,17,586,585,587,588,589,590,591,26,592,28,593,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,48,47,49,50,51,52,53,54,5,594,595,56,55,596,597,62,63,61,64,598,599,601,600,128,67,68],[602,603,604,605,606,75,76,77,79,78,80,81]],
+-"7-2":[[6,7,8,9,10,11,12,13,14,15,568,584,586,17,585,587,588,589,590,591,592,26,593,31,28,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,56,55,5,607,608,609,610,62,63,61,64,367,611,598,601,612,600,67,68],[6,7,8,9,10,11,12,13,14,15,568,584,17,586,585,587,589,588,590,591,592,26,28,593,31,32,33,34,35,36,37,38,39,41,40,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,607,608,609,610,62,63,61,64,367,611,598,612,600,601,67,68],[602,603,604,605,606,75,76,77,78,79,80,81]],
+-"7-3":[[6,7,8,9,10,11,12,13,14,15,568,586,584,17,585,587,589,590,588,591,592,26,28,593,31,32,33,34,35,36,37,38,40,39,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,613,5,614,615,616,62,63,61,64,598,617,513,524,601,618,619,620,600,97,621,67,68,514,516,515,517,518,511],[6,7,8,9,10,11,12,13,14,15,568,584,17,586,585,587,588,591,590,589,592,31,593,26,28,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,48,47,49,50,51,52,53,54,55,56,613,5,614,615,616,62,63,61,64,598,617,513,524,601,618,619,620,600,97,621,67,68,514,516,515,517,518,511],[602,603,604,605,606,75,76,77,79,78,81,80]],
+-"7-4":[[6,7,8,10,9,11,12,13,14,15,568,584,17,586,585,587,588,590,589,26,591,592,28,31,593,32,33,34,36,37,35,38,40,41,39,42,44,45,43,46,47,48,49,50,52,53,54,51,55,56,5,622,623,624,625,62,63,61,64,598,626,627,628,600,629,630,631,632,633,634,67,68,75],[6,7,8,9,10,11,12,13,14,15,568,586,584,17,585,587,588,589,590,26,591,592,28,593,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,622,623,624,625,62,63,61,64,598,626,627,628,600,629,630,631,632,633,634,67,68,75],[602,603,604,605,606,76,77,78,79,80,81,635,636,637,638]],
+-"7-5":[[6,7,8,10,9,11,12,13,14,15,568,584,585,587,586,17,589,588,590,591,592,31,28,593,26,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,52,51,53,54,55,56,5,635,636,637,638,62,63,61,64,598,601,639,640,641,600,67,68],[6,7,8,9,10,11,12,13,14,15,568,584,17,586,585,587,588,589,590,591,26,592,28,593,31,32,33,34,35,36,37,39,38,40,41,42,45,43,44,46,47,49,50,48,51,52,53,54,55,56,5,635,636,637,638,62,63,61,64,598,601,639,640,641,600,67,68],[602,603,604,605,606,75,76,77,78,79,81,80]],
+-"7-6":[[6,7,8,9,10,11,12,13,14,15,568,584,17,586,585,587,588,589,590,591,592,26,28,593,31,32,33,34,35,38,37,36,39,40,41,42,43,44,45,46,47,48,49,50,51,52,54,53,55,56,5,642,643,644,645,62,63,61,64,646,598,647,601,648,618,649,600,67,68],[6,7,8,9,10,11,12,13,14,15,568,584,17,586,587,585,588,589,590,591,592,26,593,28,31,32,33,34,36,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,642,643,644,645,62,63,61,64,646,598,601,647,648,649,618,600,67,68],[602,604,603,605,606,75,76,77,78,79,80,81]],
+-"7-7":[[6,7,8,9,10,11,12,13,14,15,568,584,586,585,17,587,588,589,590,591,592,26,28,593,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,650,651,652,653,62,63,61,64,96,598,600,654,655,67,68],[6,7,8,9,10,11,12,13,14,15,568,584,17,586,585,587,588,589,591,590,26,28,592,593,31,32,33,34,35,38,39,36,37,40,41,43,42,44,45,46,47,48,49,50,51,52,53,54,55,56,5,650,652,653,651,62,63,61,64,96,598,600,654,655,67,68],[602,604,603,605,606,75,76,77,79,78,80,81]],
+-"7-8":[[6,7,8,9,10,11,12,13,14,15,568,584,17,586,585,587,588,589,590,592,591,26,593,28,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,607,608,610,609,62,63,61,64,598,640,641,656,657,658,600,128,67,68,639,601],[6,7,8,9,10,11,12,13,14,15,568,584,17,586,585,587,588,589,590,591,592,26,28,593,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,53,49,50,51,52,54,55,56,5,607,608,609,610,62,63,61,64,598,640,641,656,657,658,600,128,67,68,639,601],[602,603,604,605,606,659,660,75,76,77,78,79,80,81]],
+-"7-9":[[6,7,8,9,10,11,12,13,14,15,568,584,17,586,585,587,589,590,588,591,28,592,26,593,31,32,33,34,36,35,38,37,40,41,39,42,43,44,45,46,47,48,49,50,53,52,51,5,54,55,56,661,662,663,664,62,63,61,64,600,598,665,640,641,67,68,639,601,75],[6,7,8,9,10,11,12,13,14,15,568,17,586,584,585,587,588,589,590,592,591,26,28,593,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,51,49,50,52,53,54,55,56,5,661,664,662,663,62,63,61,64,600,598,665,640,641,67,68,639,601,75,76],[602,603,604,605,606,76,77,79,78,80,81]],
+-"7-10":[[6,7,8,9,10,11,12,13,14,15,568,584,17,586,26,28,593,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,53,52,54,55,56,5,666,667,668,669,62,61,64,670,671,672,600,598,673,640,641,674,67,68,639,601,75,76],[6,7,8,9,10,11,12,13,14,15,568,584,17,586,28,26,593,31,32,33,34,35,37,38,36,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,666,669,668,667,62,61,64,670,671,672,600,598,673,640,641,674,67,68,639,601,75],[441,443,442,77,78,79,81,80,76]],
+-"8-1":[[6,7,8,9,10,11,12,13,14,15,675,676,17,677,678,26,28,679,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,56,55,5,680,681,682,683,62,63,61,64,96,684,685,686,687,688,67,68],[6,7,8,9,10,11,12,13,14,15,675,676,17,677,678,26,28,679,31,50,32,33,34,35,36,37,38,39,40,41,42,44,45,43,46,48,47,49,51,52,53,54,55,56,5,680,681,682,683,62,63,61,64,96,684,685,686,687,688,67,68],[689,690,691,692,693,694,75,76,77,78,79,81,80,695,696,697,698]],
+-"8-2":[[6,7,8,9,10,11,12,13,14,15,675,676,17,677,678,102,26,28,679,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,699,700,697,62,63,61,64,701,702,703,67,68],[6,7,8,9,10,11,12,13,14,15,675,676,102,17,677,678,26,28,679,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,52,53,54,51,55,56,5,699,700,697,62,63,61,64,701,702,703,67,68],[689,690,691,692,693,694,75,76,77,78,79,81,80]],
+-"8-3":[[6,7,8,9,10,11,12,13,14,15,675,676,17,102,677,678,28,679,31,50,26,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,704,695,697,705,62,63,61,64,706,128,97,67,68,707,708,709,75],[6,7,8,9,10,11,12,13,14,15,675,676,17,677,678,102,26,28,679,31,50,32,33,34,35,36,37,38,39,40,43,41,42,44,45,47,46,48,49,51,52,53,54,55,56,5,704,695,697,705,62,63,61,64,706,128,97,67,68,707,708,709,75],[689,690,691,692,693,694,76,77,78,79,81,80,710]],
+-"8-4":[[6,7,8,9,10,11,12,13,14,15,676,675,17,677,678,26,28,679,33,50,32,31,35,36,34,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,711,560,559,712,62,63,61,64,713,454,67,68],[6,7,8,9,10,11,12,13,14,15,675,676,677,17,28,26,678,679,31,50,32,33,34,36,35,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,711,560,559,712,62,63,61,64,713,454,67,68],[689,690,691,692,693,694,75,76,77,79,78,81,80]],
+-"8-5":[[6,7,8,9,10,11,12,13,14,15,675,676,17,677,102,678,26,28,679,31,50,32,33,37,38,34,35,36,39,42,40,41,43,44,45,46,47,48,49,51,52,53,54,55,56,5,714,715,716,717,62,63,61,64,718,719,720,721,722,723,67,68],[6,7,8,9,10,11,12,13,14,15,675,676,17,677,102,678,26,679,31,50,28,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,714,715,5,716,717,62,63,61,64,718,719,720,721,722,723,67,68],[689,690,691,692,693,694,75,76,77,79,78,81,80]],
+-"8-6":[[6,7,8,9,10,11,12,13,14,15,676,675,677,17,678,26,28,679,31,34,50,32,33,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,56,5,55,724,725,726,62,63,61,64,721,727,728,729,730,731,732,733,734,735,736,737,738,67,68],[6,7,8,9,10,11,12,13,14,15,675,676,17,677,678,26,50,679,31,28,32,33,34,35,36,37,38,40,39,41,42,43,45,44,46,48,49,47,53,51,52,54,55,724,56,5,726,725,62,63,61,64,721,727,729,728,730,731,732,733,734,735,736,737,738,67,68],[689,690,691,692,693,694,75,76,77,79,78,80,81]],
+-"8-7":[[6,8,7,9,10,11,12,13,14,15,675,678,28,26,677,676,17,679,31,50,32,33,34,36,35,37,38,39,40,41,42,43,44,45,47,48,46,49,51,52,53,54,55,56,5,704,695,697,705,62,63,61,64,96,739,67,68],[6,7,8,9,10,11,12,13,14,15,675,676,17,677,26,678,28,679,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,695,697,704,705,62,63,61,64,96,739,67,68],[689,690,691,692,693,694,75,76,78,77,79,80,81]],
+-"8-8":[[6,7,8,9,10,11,12,13,14,15,675,676,17,677,678,26,28,679,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,49,48,51,52,53,54,55,56,740,741,5,742,743,62,63,61,64,744,704,745,67,68],[6,7,8,9,10,11,13,12,14,15,675,676,17,677,678,26,28,679,31,50,32,33,34,36,37,35,38,40,39,41,42,43,44,45,46,47,48,49,51,53,54,52,55,56,5,740,741,742,743,62,63,61,64,744,745,704,67,68],[689,690,691,692,693,694,75,76,77,78,79,80,81]],
+-"8-9":[[6,7,8,9,10,11,12,13,14,15,675,746,17,747,26,28,748,31,50,32,33,34,35,36,37,38,39,40,41,45,42,43,44,46,48,47,49,51,52,53,54,55,56,5,749,750,751,62,63,61,64,752,753,754,755,756,757,758,759,760,761,762,763,764,765,766,767,768,769,770,771,772,67,68],[6,7,8,9,10,11,12,13,14,15,675,746,17,747,26,28,748,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,749,751,750,62,63,61,64,752,753,754,755,756,757,758,759,760,761,762,763,764,765,766,767,768,769,770,771,772,67,68],[689,690,691,692,693,694,75,76,77,78,79,81,80,676,677,679]],
+-"8-10":[[159,773,160,161,162,163,164,165,167,168,166,169,172,170,171,173,174,175,176,177,178,179,6,7,8,9,10,11,12,13,14,15,675,676,17,26,677,28,679,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,774,775,725,776,777,454,778,61,2,62,64,779,702,704,695,701,703,67,68],[773,159,160,161,162,164,163,165,166,167,168,169,170,172,171,173,174,175,176,177,178,179,6,7,8,9,10,11,12,13,14,15,675,676,17,26,677,28,679,31,50,32,33,34,35,36,37,38,40,41,39,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,774,775,725,776,777,454,778,61,2,62,64,779,702,704,695,701,703,67,68],[780,781,782,75,76,77,78,80,79,81]],
+-"9-1":[[6,7,8,9,10,11,12,13,14,15,783,784,17,785,18,678,91,88,89,90,129,130,320,156,155,579,322,786,251,250,787,26,28,788,31,32,33,34,35,36,37,38,39,40,41,43,42,44,45,46,47,48,49,50,51,52,53,54,55,56,5,789,790,791,792,62,63,61,64,123,182,66,67,68],[6,7,8,9,11,10,12,13,14,15,783,784,17,785,18,678,88,89,90,91,129,130,155,320,322,156,579,786,250,251,787,26,28,788,34,31,32,33,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,790,791,789,792,62,63,61,64,123,182,66,67,68],[793,794,795,796,797,75,76,77,78,79,80,81]],
+-"9-2":[[6,7,8,9,10,11,12,13,14,15,783,784,17,785,678,26,28,31,50,788,32,33,34,35,36,37,39,40,41,38,42,43,44,45,46,47,48,49,51,52,53,54,55,56,798,799,800,5,801,62,63,61,64,802,803,804,805,67,68,806],[6,7,8,9,10,11,12,13,14,15,783,784,17,785,678,26,28,788,31,50,32,34,33,35,36,37,38,39,41,40,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,798,799,800,801,62,63,61,64,802,803,804,805,67,68,806],[793,794,795,796,797,75,76,77,78,79,80,81]],
+-"9-3":[[6,7,9,8,10,11,13,12,14,15,783,784,17,785,18,678,89,91,88,90,129,130,320,322,156,155,579,786,787,26,28,250,251,788,31,32,33,34,35,36,37,38,40,39,41,42,43,44,45,46,47,49,50,48,51,52,53,54,55,56,5,792,790,791,789,62,63,61,64,123,182,97,67,68],[6,7,8,9,10,11,12,13,14,15,783,784,17,785,18,678,88,89,91,90,130,129,320,155,156,579,322,786,251,250,787,26,28,788,31,32,34,33,36,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,55,51,52,53,54,56,790,5,789,791,792,62,63,61,64,123,182,66,97,67,68],[793,794,795,796,797,75,76,77,78,79,80,81]],
+-"9-4":[[6,7,8,9,10,11,12,13,14,15,783,784,17,678,785,26,28,788,31,32,33,50,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,56,55,807,5,808,809,810,62,63,61,64,811,812,67,68,806],[6,7,8,9,11,10,12,13,14,15,783,785,784,17,678,26,28,788,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,49,51,47,48,53,52,54,55,56,807,809,808,5,810,63,62,61,64,811,812,806,67,68],[793,794,795,796,797,75,76,77,78,79,81,80]],
+-"9-5":[[6,7,8,9,10,11,12,13,14,15,783,784,785,17,18,678,88,89,90,129,91,130,322,320,155,156,579,786,251,250,787,28,26,788,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,813,814,815,816,62,63,61,64,123,182,67,68],[6,7,8,9,10,11,12,13,14,15,783,784,17,18,785,678,91,89,88,90,129,130,322,155,320,156,579,786,251,250,787,26,28,788,31,32,34,33,35,36,37,38,40,39,41,43,42,45,44,46,47,48,49,50,51,52,53,54,55,56,5,813,814,815,816,62,63,61,64,123,182,67,68,66],[793,794,795,797,796,75,76,77,79,78,80,81]],
+-"9-6":[[6,7,8,9,10,11,12,13,14,15,783,17,784,785,18,678,91,88,89,90,129,320,130,322,155,156,579,786,251,250,787,26,28,32,788,31,33,36,34,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,817,818,819,820,62,61,64,123,182,67,68,66],[6,7,8,9,10,11,12,13,14,15,783,784,785,678,18,17,88,91,89,90,129,130,155,320,322,156,579,786,250,251,787,26,28,788,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,817,818,820,819,62,61,64,123,182,67,68],[793,794,795,796,797,75,98,76,77,78,79,81,80]],
+-"9-7":[[6,7,8,9,10,11,12,13,14,15,783,784,17,785,18,88,91,678,89,90,129,130,322,320,155,579,156,786,251,250,787,26,28,788,31,34,32,33,35,36,37,38,39,40,41,42,43,45,44,46,47,48,49,50,51,52,53,54,55,56,5,807,808,809,810,62,63,61,64,123,66,67,68],[6,7,8,9,10,11,12,13,14,15,783,784,17,785,91,18,678,88,89,90,320,155,130,156,129,322,579,786,251,250,787,26,28,788,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,52,53,51,54,56,5,55,807,808,809,810,62,63,61,64,123,66,67,68],[793,794,795,796,797,75,76,77,78,79,81,80]],
+-"9-8":[[6,7,8,9,10,11,12,13,14,15,783,784,17,785,678,26,28,788,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,56,5,55,813,814,815,816,62,63,61,64,96,821,822,823,67,68],[6,7,8,9,10,11,12,13,14,15,783,784,17,785,678,26,28,788,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,56,54,55,5,813,814,815,816,62,63,61,64,96,821,822,823,67,68],[793,794,795,796,797,75,76,77,78,79,80,81]],
+-"9-9":[[6,7,8,9,10,11,12,13,14,15,783,17,784,785,18,678,91,88,89,90,130,129,322,320,155,156,579,786,251,787,250,26,28,788,31,33,32,35,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,52,51,53,54,55,56,5,807,808,809,810,62,61,64,123,182,66,67,68],[6,7,8,9,10,11,12,13,14,15,783,17,785,784,18,678,91,88,89,90,129,130,320,155,322,156,579,786,251,250,787,26,28,788,31,32,33,34,35,37,38,39,36,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,56,5,55,807,808,809,810,62,61,64,123,182,67,68],[793,794,795,796,797,75,98,76,77,79,78,80,81]],
+-"9-10":[[159,160,163,161,162,164,165,166,167,168,169,170,172,171,173,174,175,176,177,178,179,6,7,8,9,10,11,12,13,14,15,783,26,28,788,31,32,33,34,35,36,37,38,39,41,40,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,817,818,820,819,824,454,825,61,98,2,62,64,182,184,185,183,186,67,68],[159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,6,7,8,9,10,11,12,13,14,15,783,26,788,28,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,49,50,47,48,51,53,52,54,55,5,56,817,820,818,819,824,454,825,61,98,2,62,64,182,184,185,183,186,67,68],[780,781,782,75,76,77,78,79,81,80]],
+-"10-1":[[6,7,8,9,10,11,12,13,14,15,826,827,17,828,678,18,91,90,88,89,129,130,322,156,155,579,786,320,251,787,26,28,250,829,32,33,31,34,35,36,37,38,39,41,42,40,44,45,43,46,47,48,49,50,51,52,53,54,55,56,5,830,831,832,833,62,63,61,64,123,182,67,68,66],[6,7,8,9,10,11,12,13,14,15,826,827,17,828,18,678,88,89,90,91,129,320,130,322,156,155,786,579,251,250,787,26,28,829,31,32,33,34,35,36,37,38,39,41,40,42,43,44,45,46,47,48,49,50,52,53,51,54,55,56,831,5,830,832,833,62,63,61,64,123,182,67,68,66],[834,835,836,837,838,75,76,77,78,79,80,81]],
+-"10-2":[[6,7,8,9,10,11,12,13,14,15,826,827,17,828,678,18,91,88,89,90,129,130,322,320,155,156,579,786,251,250,787,26,28,829,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,839,840,841,842,62,63,61,64,123,182,66,67,68],[6,7,8,9,10,11,12,13,14,15,826,827,17,828,18,678,88,91,89,90,130,129,322,155,320,156,579,786,251,787,250,26,28,829,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,52,53,49,50,51,54,56,5,55,840,839,841,842,62,63,61,64,123,182,66,67,68],[834,835,836,837,838,75,76,77,78,79,81,80]],
+-"10-3":[[6,7,8,9,10,11,12,13,14,15,826,827,17,828,678,18,91,88,89,90,130,129,320,322,155,156,579,786,251,250,787,26,28,829,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,831,830,832,833,62,63,61,64,123,182,97,67,68],[6,7,8,9,10,11,12,13,14,15,826,827,17,828,18,678,88,91,89,90,130,129,155,322,320,156,579,786,250,251,787,26,28,829,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,831,830,832,833,62,63,61,64,123,182,66,97,67,68],[834,835,836,837,838,75,76,77,78,79,81,80]],
+-"10-4":[[6,7,8,9,10,11,12,13,14,15,826,17,827,828,678,18,91,88,89,90,320,129,155,130,322,156,579,786,251,250,787,26,829,31,32,33,28,34,35,38,36,37,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,840,839,841,842,62,63,61,64,123,182,66,67,68],[6,7,8,9,10,11,12,13,14,15,826,827,17,828,678,18,88,89,90,91,129,130,320,322,155,156,579,786,250,251,787,26,28,32,829,31,33,34,35,36,37,38,39,40,42,41,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,840,839,841,842,62,63,61,64,123,182,66,67,68],[834,835,836,837,838,75,76,77,78,79,80,81]],
+-"10-5":[[6,7,8,9,10,11,12,13,14,15,826,827,17,828,18,678,91,88,90,89,129,130,322,320,155,579,156,786,251,250,787,26,28,829,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,843,844,845,846,62,63,61,64,123,182,66,67,68],[6,7,8,9,10,11,12,13,14,15,826,827,828,17,18,678,88,91,89,90,130,129,322,320,156,579,155,786,251,787,26,28,250,31,829,32,33,34,35,36,37,38,39,40,41,42,43,45,44,46,47,48,49,50,51,52,53,54,55,56,5,843,844,845,846,62,63,61,64,123,182,66,67,68],[834,835,836,837,838,75,76,77,78,79,80,81]],
+-"10-6":[[6,7,8,9,10,11,12,13,14,15,826,827,828,17,18,678,88,91,89,90,130,129,320,322,155,156,579,786,250,251,787,26,28,829,31,32,33,34,35,36,37,39,38,40,41,42,43,44,45,46,47,48,49,50,51,52,55,53,54,56,5,840,839,841,842,62,63,61,64,123,182,67,68],[6,7,8,9,10,11,12,13,14,15,826,827,17,828,678,18,91,89,90,88,129,130,155,320,322,579,786,156,251,250,787,26,28,829,32,31,33,34,35,36,37,38,39,40,42,41,43,44,45,46,48,47,49,50,53,52,51,54,55,56,5,840,839,841,842,62,63,61,64,123,182,66,67,68],[834,836,835,837,838,75,76,77,78,79,80,81]],
+-"10-7":[[6,7,8,9,10,11,12,13,14,15,826,827,17,828,18,678,91,88,89,90,129,130,155,322,320,579,156,786,251,250,787,26,28,829,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,5,847,56,848,849,850,62,61,64,123,182,67,68],[6,7,8,9,10,11,12,13,14,15,826,827,17,828,18,678,91,88,89,320,129,130,322,90,155,156,250,251,579,786,787,26,28,33,829,31,32,34,35,36,40,39,41,42,37,38,43,44,45,46,47,48,49,50,51,52,53,54,56,5,847,55,848,849,850,62,61,64,123,182,67,68],[834,836,835,837,838,98,75,76,77,79,78,81,80,66]],
+-"10-8":[[6,7,8,9,10,11,12,13,14,15,826,827,17,828,18,678,88,89,90,129,91,130,322,320,155,579,156,786,251,250,787,26,28,829,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,56,55,5,831,830,832,833,62,63,61,64,123,182,66,67,68],[6,7,8,9,10,11,12,13,14,15,826,827,17,828,18,678,88,91,89,90,130,129,322,320,155,156,579,786,251,250,787,28,26,829,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,52,51,53,54,55,56,5,831,830,832,833,62,63,61,64,123,182,66,67,68],[834,835,836,837,838,75,76,77,78,79,80,81]],
+-"10-9":[[6,7,8,9,10,11,12,13,14,15,826,827,17,828,18,678,88,89,90,91,129,130,320,155,156,322,579,786,251,250,787,26,28,829,32,33,31,34,35,36,39,38,37,40,41,42,43,44,45,46,47,48,49,50,51,53,52,54,55,5,848,56,847,849,850,62,61,64,123,182,67,68],[6,7,8,9,12,10,11,13,14,15,826,827,17,828,678,88,18,91,89,90,130,129,155,320,322,156,786,579,251,250,787,26,28,829,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,53,52,54,55,5,56,847,848,849,850,62,61,64,123,182,67,68],[834,835,836,837,838,98,75,76,77,78,79,80,81,66]],
+-"10-10":[[851,159,161,160,164,162,163,165,166,167,168,169,170,172,171,173,174,175,176,177,178,179,6,7,8,9,10,11,12,13,14,15,826,251,250,26,28,829,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,843,844,845,846,852,853,182,454,61,98,2,854,62,64,123,184,185,183,186,67,68],[851,159,160,161,162,163,164,165,166,167,168,169,170,172,171,173,174,175,176,177,178,179,6,7,8,9,10,11,12,13,14,15,826,250,251,26,28,829,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,843,844,845,846,852,853,182,454,61,98,2,854,62,64,123,184,185,183,186,67,68],[855,856,857,75,76,77,79,78,80,81]],
+-"4-D":[[858,859,860,861,862,863,55,56,5,378,377,379,380,62,63,61,6,7,8,9,10,11,12,13,14,15,64,17,347,26,31,32,33,34,35,36,37,38,39,40,41,43,44,42,45,46,47,48,49,50,67,68,28,349,75],[858,860,859,861,862,863,55,56,5,378,377,379,380,62,63,61,6,7,8,9,10,11,12,13,14,15,64,17,347,26,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,67,68,28,349,75],[358,359,360,361,362,76,77,78,79,81,80,864]],
+-"5-M":[[6,7,8,9,10,11,12,13,14,15,444,17,445,446,447,186,102,865,454,484,866,867,868,28,448,449,26,31,32,33,35,34,36,37,38,39,41,40,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,492,489,490,493,61,64,182,68],[6,7,8,9,10,11,12,13,14,15,444,17,445,446,102,447,186,865,454,866,484,867,28,868,448,449,26,31,32,33,34,35,36,37,38,39,40,41,42,43,45,44,46,47,48,49,50,51,52,53,54,55,56,5,492,489,490,493,61,64,182,68],[869,870,871,872,873,75,76,77,78,79,80,81]]
++"7-1":[[6,7,8,9,10,11,12,13,14,15,584,17,585,586,587,588,26,28,589,31,33,32,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,590,591,592,593,62,63,61,64,594,595,596,597,128,67,68],[6,7,8,9,10,11,12,13,14,15,584,17,585,586,587,588,26,28,589,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,48,47,49,50,51,52,53,54,5,590,591,56,55,592,593,62,63,61,64,594,595,597,596,128,67,68],[598,599,600,601,602,75,76,77,79,78,80,81]],
++"7-2":[[6,7,8,9,10,11,12,13,14,15,584,585,17,586,587,588,26,589,31,28,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,56,55,5,603,604,605,606,62,63,61,64,367,607,594,597,608,596,67,68],[6,7,8,9,10,11,12,13,14,15,584,17,585,586,587,588,26,28,589,31,32,33,34,35,36,37,38,39,41,40,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,603,604,605,606,62,63,61,64,367,607,594,608,596,597,67,68],[598,599,600,601,602,75,76,77,78,79,80,81]],
++"7-3":[[6,7,8,9,10,11,12,13,14,15,585,584,17,586,587,588,26,28,589,31,32,33,34,35,36,37,38,40,39,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,609,5,610,611,612,62,63,61,64,594,613,513,524,597,614,615,616,596,97,617,67,68,514,516,515,517,518,511],[6,7,8,9,10,11,12,13,14,15,584,17,585,586,587,588,31,589,26,28,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,48,47,49,50,51,52,53,54,55,56,609,5,610,611,612,62,63,61,64,594,613,513,524,597,614,615,616,596,97,617,67,68,514,516,515,517,518,511],[598,599,600,601,602,75,76,77,79,78,81,80]],
++"7-4":[[6,7,8,10,9,11,12,13,14,15,584,17,585,586,587,26,588,28,31,589,32,33,34,36,37,35,38,40,41,39,42,44,45,43,46,47,48,49,50,52,53,54,51,55,56,5,618,619,620,621,62,63,61,64,594,622,623,624,596,625,626,627,628,629,630,67,68,75],[6,7,8,9,10,11,12,13,14,15,585,584,17,586,587,26,588,28,589,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,618,619,620,621,62,63,61,64,594,622,623,624,596,625,626,627,628,629,630,67,68,75],[598,599,600,601,602,76,77,78,79,80,81,631,632,633,634]],
++"7-5":[[6,7,8,10,9,11,12,13,14,15,584,586,585,17,587,588,31,28,589,26,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,52,51,53,54,55,56,5,631,632,633,634,62,63,61,64,594,597,635,636,637,596,67,68],[6,7,8,9,10,11,12,13,14,15,584,17,585,586,587,588,26,28,589,31,32,33,34,35,36,37,39,38,40,41,42,45,43,44,46,47,49,50,48,51,52,53,54,55,56,5,631,632,633,634,62,63,61,64,594,597,635,636,637,596,67,68],[598,599,600,601,602,75,76,77,78,79,81,80]],
++"7-6":[[6,7,8,9,10,11,12,13,14,15,584,17,585,586,587,588,26,28,589,31,32,33,34,35,38,37,36,39,40,41,42,43,44,45,46,47,48,49,50,51,52,54,53,55,56,5,638,639,640,641,62,63,61,64,642,594,643,597,644,614,645,596,67,68],[6,7,8,9,10,11,12,13,14,15,584,17,585,586,587,588,26,589,28,31,32,33,34,36,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,638,639,640,641,62,63,61,64,642,594,597,643,644,645,614,596,67,68],[598,600,599,601,602,75,76,77,78,79,80,81]],
++"7-7":[[6,7,8,9,10,11,12,13,14,15,584,585,17,586,587,588,26,28,589,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,646,647,648,649,62,63,61,64,96,594,596,650,651,67,68],[6,7,8,9,10,11,12,13,14,15,584,17,585,586,587,588,26,28,589,31,32,33,34,35,38,39,36,37,40,41,43,42,44,45,46,47,48,49,50,51,52,53,54,55,56,5,646,648,649,647,62,63,61,64,96,594,596,650,651,67,68],[598,600,599,601,602,75,76,77,79,78,80,81]],
++"7-8":[[6,7,8,9,10,11,12,13,14,15,584,17,585,586,587,588,26,589,28,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,603,604,606,605,62,63,61,64,594,636,637,652,653,654,596,128,67,68,635,597],[6,7,8,9,10,11,12,13,14,15,584,17,585,586,587,588,26,28,589,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,53,49,50,51,52,54,55,56,5,603,604,605,606,62,63,61,64,594,636,637,652,653,654,596,128,67,68,635,597],[598,599,600,601,602,655,656,75,76,77,78,79,80,81]],
++"7-9":[[6,7,8,9,10,11,12,13,14,15,584,17,585,586,587,588,28,26,589,31,32,33,34,36,35,38,37,40,41,39,42,43,44,45,46,47,48,49,50,53,52,51,5,54,55,56,657,658,659,660,62,63,61,64,596,594,661,636,637,67,68,635,597,75],[6,7,8,9,10,11,12,13,14,15,17,585,584,586,587,588,26,28,589,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,51,49,50,52,53,54,55,56,5,657,660,658,659,62,63,61,64,596,594,661,636,637,67,68,635,597,75,76],[598,599,600,601,602,76,77,79,78,80,81]],
++"7-10":[[6,7,8,9,10,11,12,13,14,15,584,17,585,26,28,589,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,53,52,54,55,56,5,662,663,664,665,62,61,64,666,667,668,596,594,669,636,637,670,67,68,635,597,75,76],[6,7,8,9,10,11,12,13,14,15,584,17,585,28,26,589,31,32,33,34,35,37,38,36,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,662,665,664,663,62,61,64,666,667,668,596,594,669,636,637,670,67,68,635,597,75],[441,443,442,77,78,79,81,80,76]],
++"8-1":[[6,7,8,9,10,11,12,13,14,15,671,17,672,673,26,28,674,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,56,55,5,675,676,677,678,62,63,61,64,96,679,680,681,682,683,67,68],[6,7,8,9,10,11,12,13,14,15,671,17,672,673,26,28,674,31,50,32,33,34,35,36,37,38,39,40,41,42,44,45,43,46,48,47,49,51,52,53,54,55,56,5,675,676,677,678,62,63,61,64,96,679,680,681,682,683,67,68],[684,685,686,687,688,689,75,76,77,78,79,81,80,690,691,692,693]],
++"8-2":[[6,7,8,9,10,11,12,13,14,15,671,17,672,673,26,28,674,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,694,695,692,62,63,61,64,696,697,698,67,68],[6,7,8,9,10,11,12,13,14,15,671,17,672,673,26,28,674,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,52,53,54,51,55,56,5,694,695,692,62,63,61,64,696,697,698,67,68],[684,685,686,687,688,689,75,76,77,78,79,81,80]],
++"8-3":[[6,7,8,9,10,11,12,13,14,15,671,17,672,673,28,674,31,50,26,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,699,690,692,700,62,63,61,64,701,128,97,67,68,702,703,704,75],[6,7,8,9,10,11,12,13,14,15,671,17,672,673,26,28,674,31,50,32,33,34,35,36,37,38,39,40,43,41,42,44,45,47,46,48,49,51,52,53,54,55,56,5,699,690,692,700,62,63,61,64,701,128,97,67,68,702,703,704,75],[684,685,686,687,688,689,76,77,78,79,81,80,705]],
++"8-4":[[6,7,8,9,10,11,12,13,14,15,671,17,672,673,26,28,674,33,50,32,31,35,36,34,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,706,560,559,707,62,63,61,64,708,454,67,68],[6,7,8,9,10,11,12,13,14,15,671,672,17,28,26,673,674,31,50,32,33,34,36,35,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,706,560,559,707,62,63,61,64,708,454,67,68],[684,685,686,687,688,689,75,76,77,79,78,81,80]],
++"8-5":[[6,7,8,9,10,11,12,13,14,15,671,17,672,673,26,28,674,31,50,32,33,37,38,34,35,36,39,42,40,41,43,44,45,46,47,48,49,51,52,53,54,55,56,5,709,710,711,712,62,63,61,64,713,714,715,716,717,718,67,68],[6,7,8,9,10,11,12,13,14,15,671,17,672,673,26,674,31,50,28,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,709,710,5,711,712,62,63,61,64,713,714,715,716,717,718,67,68],[684,685,686,687,688,689,75,76,77,79,78,81,80]],
++"8-6":[[6,7,8,9,10,11,12,13,14,15,671,672,17,673,26,28,674,31,34,50,32,33,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,56,5,55,719,720,721,62,63,61,64,716,722,723,724,725,726,727,728,729,730,731,732,733,67,68],[6,7,8,9,10,11,12,13,14,15,671,17,672,673,26,50,674,31,28,32,33,34,35,36,37,38,40,39,41,42,43,45,44,46,48,49,47,53,51,52,54,55,719,56,5,721,720,62,63,61,64,716,722,724,723,725,726,727,728,729,730,731,732,733,67,68],[684,685,686,687,688,689,75,76,77,79,78,80,81]],
++"8-7":[[6,8,7,9,10,11,12,13,14,15,673,28,26,672,671,17,674,31,50,32,33,34,36,35,37,38,39,40,41,42,43,44,45,47,48,46,49,51,52,53,54,55,56,5,699,690,692,700,62,63,61,64,96,734,67,68],[6,7,8,9,10,11,12,13,14,15,671,17,672,26,673,28,674,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,690,692,699,700,62,63,61,64,96,734,67,68],[684,685,686,687,688,689,75,76,78,77,79,80,81]],
++"8-8":[[6,7,8,9,10,11,12,13,14,15,671,17,672,673,26,28,674,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,49,48,51,52,53,54,55,56,735,736,5,737,738,62,63,61,64,739,699,740,67,68],[6,7,8,9,10,11,13,12,14,15,671,17,672,673,26,28,674,31,50,32,33,34,36,37,35,38,40,39,41,42,43,44,45,46,47,48,49,51,53,54,52,55,56,5,735,736,737,738,62,63,61,64,739,740,699,67,68],[684,685,686,687,688,689,75,76,77,78,79,80,81]],
++"8-9":[[6,7,8,9,10,11,12,13,14,15,741,17,742,26,28,743,31,50,32,33,34,35,36,37,38,39,40,41,45,42,43,44,46,48,47,49,51,52,53,54,55,56,5,744,745,746,62,63,61,64,747,748,749,750,751,752,753,754,755,756,757,758,759,760,761,762,763,764,765,766,767,67,68],[6,7,8,9,10,11,12,13,14,15,741,17,742,26,28,743,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,744,746,745,62,63,61,64,747,748,749,750,751,752,753,754,755,756,757,758,759,760,761,762,763,764,765,766,767,67,68],[684,685,686,687,688,689,75,76,77,78,79,81,80,671,672,674]],
++"8-10":[[159,768,160,161,162,163,164,165,167,168,166,169,172,170,171,173,174,175,176,177,178,179,6,7,8,9,10,11,12,13,14,15,671,17,26,672,28,674,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,769,770,720,771,772,454,773,61,2,62,64,774,697,699,690,696,698,67,68],[768,159,160,161,162,164,163,165,166,167,168,169,170,172,171,173,174,175,176,177,178,179,6,7,8,9,10,11,12,13,14,15,671,17,26,672,28,674,31,50,32,33,34,35,36,37,38,40,41,39,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,769,770,720,771,772,454,773,61,2,62,64,774,697,699,690,696,698,67,68],[775,776,777,75,76,77,78,80,79,81]],
++"9-1":[[6,7,8,9,10,11,12,13,14,15,778,779,17,780,18,673,91,88,89,90,129,130,320,156,155,579,322,781,251,250,782,26,28,783,31,32,33,34,35,36,37,38,39,40,41,43,42,44,45,46,47,48,49,50,51,52,53,54,55,56,5,784,785,786,787,62,63,61,64,123,182,66,67,68],[6,7,8,9,11,10,12,13,14,15,778,779,17,780,18,673,88,89,90,91,129,130,155,320,322,156,579,781,250,251,782,26,28,783,34,31,32,33,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,785,786,784,787,62,63,61,64,123,182,66,67,68],[788,789,790,791,792,75,76,77,78,79,80,81]],
++"9-2":[[6,7,8,9,10,11,12,13,14,15,778,779,17,780,673,26,28,31,50,783,32,33,34,35,36,37,39,40,41,38,42,43,44,45,46,47,48,49,51,52,53,54,55,56,793,794,795,5,796,62,63,61,64,797,798,799,800,67,68,801],[6,7,8,9,10,11,12,13,14,15,778,779,17,780,673,26,28,783,31,50,32,34,33,35,36,37,38,39,41,40,42,43,44,45,46,47,48,49,51,52,53,54,55,56,5,793,794,795,796,62,63,61,64,797,798,799,800,67,68,801],[788,789,790,791,792,75,76,77,78,79,80,81]],
++"9-3":[[6,7,9,8,10,11,13,12,14,15,778,779,17,780,18,673,89,91,88,90,129,130,320,322,156,155,579,781,782,26,28,250,251,783,31,32,33,34,35,36,37,38,40,39,41,42,43,44,45,46,47,49,50,48,51,52,53,54,55,56,5,787,785,786,784,62,63,61,64,123,182,97,67,68],[6,7,8,9,10,11,12,13,14,15,778,779,17,780,18,673,88,89,91,90,130,129,320,155,156,579,322,781,251,250,782,26,28,783,31,32,34,33,36,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,55,51,52,53,54,56,785,5,784,786,787,62,63,61,64,123,182,66,97,67,68],[788,789,790,791,792,75,76,77,78,79,80,81]],
++"9-4":[[6,7,8,9,10,11,12,13,14,15,778,779,17,673,780,26,28,783,31,32,33,50,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,56,55,802,5,803,804,805,62,63,61,64,806,807,67,68,801],[6,7,8,9,11,10,12,13,14,15,778,780,779,17,673,26,28,783,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,49,51,47,48,53,52,54,55,56,802,804,803,5,805,63,62,61,64,806,807,801,67,68],[788,789,790,791,792,75,76,77,78,79,81,80]],
++"9-5":[[6,7,8,9,10,11,12,13,14,15,778,779,780,17,18,673,88,89,90,129,91,130,322,320,155,156,579,781,251,250,782,28,26,783,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,808,809,810,811,62,63,61,64,123,182,67,68],[6,7,8,9,10,11,12,13,14,15,778,779,17,18,780,673,91,89,88,90,129,130,322,155,320,156,579,781,251,250,782,26,28,783,31,32,34,33,35,36,37,38,40,39,41,43,42,45,44,46,47,48,49,50,51,52,53,54,55,56,5,808,809,810,811,62,63,61,64,123,182,67,68,66],[788,789,790,792,791,75,76,77,79,78,80,81]],
++"9-6":[[6,7,8,9,10,11,12,13,14,15,778,17,779,780,18,673,91,88,89,90,129,320,130,322,155,156,579,781,251,250,782,26,28,32,783,31,33,36,34,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,812,813,814,815,62,61,64,123,182,67,68,66],[6,7,8,9,10,11,12,13,14,15,778,779,780,673,18,17,88,91,89,90,129,130,155,320,322,156,579,781,250,251,782,26,28,783,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,812,813,815,814,62,61,64,123,182,67,68],[788,789,790,791,792,75,98,76,77,78,79,81,80]],
++"9-7":[[6,7,8,9,10,11,12,13,14,15,778,779,17,780,18,88,91,673,89,90,129,130,322,320,155,579,156,781,251,250,782,26,28,783,31,34,32,33,35,36,37,38,39,40,41,42,43,45,44,46,47,48,49,50,51,52,53,54,55,56,5,802,803,804,805,62,63,61,64,123,66,67,68],[6,7,8,9,10,11,12,13,14,15,778,779,17,780,91,18,673,88,89,90,320,155,130,156,129,322,579,781,251,250,782,26,28,783,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,52,53,51,54,56,5,55,802,803,804,805,62,63,61,64,123,66,67,68],[788,789,790,791,792,75,76,77,78,79,81,80]],
++"9-8":[[6,7,8,9,10,11,12,13,14,15,778,779,17,780,673,26,28,783,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,54,56,5,55,808,809,810,811,62,63,61,64,96,816,817,818,67,68],[6,7,8,9,10,11,12,13,14,15,778,779,17,780,673,26,28,783,31,50,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,51,52,53,56,54,55,5,808,809,810,811,62,63,61,64,96,816,817,818,67,68],[788,789,790,791,792,75,76,77,78,79,80,81]],
++"9-9":[[6,7,8,9,10,11,12,13,14,15,778,17,779,780,18,673,91,88,89,90,130,129,322,320,155,156,579,781,251,782,250,26,28,783,31,33,32,35,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,52,51,53,54,55,56,5,802,803,804,805,62,61,64,123,182,66,67,68],[6,7,8,9,10,11,12,13,14,15,778,17,780,779,18,673,91,88,89,90,129,130,320,155,322,156,579,781,251,250,782,26,28,783,31,32,33,34,35,37,38,39,36,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,56,5,55,802,803,804,805,62,61,64,123,182,67,68],[788,789,790,791,792,75,98,76,77,79,78,80,81]],
++"9-10":[[159,160,163,161,162,164,165,166,167,168,169,170,172,171,173,174,175,176,177,178,179,6,7,8,9,10,11,12,13,14,15,778,26,28,783,31,32,33,34,35,36,37,38,39,41,40,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,812,813,815,814,819,454,820,61,98,2,62,64,182,184,185,183,186,67,68],[159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,6,7,8,9,10,11,12,13,14,15,778,26,783,28,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,49,50,47,48,51,53,52,54,55,5,56,812,815,813,814,819,454,820,61,98,2,62,64,182,184,185,183,186,67,68],[775,776,777,75,76,77,78,79,81,80]],
++"10-1":[[6,7,8,9,10,11,12,13,14,15,821,822,17,823,673,18,91,90,88,89,129,130,322,156,155,579,781,320,251,782,26,28,250,824,32,33,31,34,35,36,37,38,39,41,42,40,44,45,43,46,47,48,49,50,51,52,53,54,55,56,5,825,826,827,828,62,63,61,64,123,182,67,68,66],[6,7,8,9,10,11,12,13,14,15,821,822,17,823,18,673,88,89,90,91,129,320,130,322,156,155,781,579,251,250,782,26,28,824,31,32,33,34,35,36,37,38,39,41,40,42,43,44,45,46,47,48,49,50,52,53,51,54,55,56,826,5,825,827,828,62,63,61,64,123,182,67,68,66],[829,830,831,832,833,75,76,77,78,79,80,81]],
++"10-2":[[6,7,8,9,10,11,12,13,14,15,821,822,17,823,673,18,91,88,89,90,129,130,322,320,155,156,579,781,251,250,782,26,28,824,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,834,835,836,837,62,63,61,64,123,182,66,67,68],[6,7,8,9,10,11,12,13,14,15,821,822,17,823,18,673,88,91,89,90,130,129,322,155,320,156,579,781,251,782,250,26,28,824,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,52,53,49,50,51,54,56,5,55,835,834,836,837,62,63,61,64,123,182,66,67,68],[829,830,831,832,833,75,76,77,78,79,81,80]],
++"10-3":[[6,7,8,9,10,11,12,13,14,15,821,822,17,823,673,18,91,88,89,90,130,129,320,322,155,156,579,781,251,250,782,26,28,824,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,826,825,827,828,62,63,61,64,123,182,97,67,68],[6,7,8,9,10,11,12,13,14,15,821,822,17,823,18,673,88,91,89,90,130,129,155,322,320,156,579,781,250,251,782,26,28,824,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,826,825,827,828,62,63,61,64,123,182,66,97,67,68],[829,830,831,832,833,75,76,77,78,79,81,80]],
++"10-4":[[6,7,8,9,10,11,12,13,14,15,821,17,822,823,673,18,91,88,89,90,320,129,155,130,322,156,579,781,251,250,782,26,824,31,32,33,28,34,35,38,36,37,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,835,834,836,837,62,63,61,64,123,182,66,67,68],[6,7,8,9,10,11,12,13,14,15,821,822,17,823,673,18,88,89,90,91,129,130,320,322,155,156,579,781,250,251,782,26,28,32,824,31,33,34,35,36,37,38,39,40,42,41,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,835,834,836,837,62,63,61,64,123,182,66,67,68],[829,830,831,832,833,75,76,77,78,79,80,81]],
++"10-5":[[6,7,8,9,10,11,12,13,14,15,821,822,17,823,18,673,91,88,90,89,129,130,322,320,155,579,156,781,251,250,782,26,28,824,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,838,839,840,841,62,63,61,64,123,182,66,67,68],[6,7,8,9,10,11,12,13,14,15,821,822,823,17,18,673,88,91,89,90,130,129,322,320,156,579,155,781,251,782,26,28,250,31,824,32,33,34,35,36,37,38,39,40,41,42,43,45,44,46,47,48,49,50,51,52,53,54,55,56,5,838,839,840,841,62,63,61,64,123,182,66,67,68],[829,830,831,832,833,75,76,77,78,79,80,81]],
++"10-6":[[6,7,8,9,10,11,12,13,14,15,821,822,823,17,18,673,88,91,89,90,130,129,320,322,155,156,579,781,250,251,782,26,28,824,31,32,33,34,35,36,37,39,38,40,41,42,43,44,45,46,47,48,49,50,51,52,55,53,54,56,5,835,834,836,837,62,63,61,64,123,182,67,68],[6,7,8,9,10,11,12,13,14,15,821,822,17,823,673,18,91,89,90,88,129,130,155,320,322,579,781,156,251,250,782,26,28,824,32,31,33,34,35,36,37,38,39,40,42,41,43,44,45,46,48,47,49,50,53,52,51,54,55,56,5,835,834,836,837,62,63,61,64,123,182,66,67,68],[829,831,830,832,833,75,76,77,78,79,80,81]],
++"10-7":[[6,7,8,9,10,11,12,13,14,15,821,822,17,823,18,673,91,88,89,90,129,130,155,322,320,579,156,781,251,250,782,26,28,824,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,5,842,56,843,844,845,62,61,64,123,182,67,68],[6,7,8,9,10,11,12,13,14,15,821,822,17,823,18,673,91,88,89,320,129,130,322,90,155,156,250,251,579,781,782,26,28,33,824,31,32,34,35,36,40,39,41,42,37,38,43,44,45,46,47,48,49,50,51,52,53,54,56,5,842,55,843,844,845,62,61,64,123,182,67,68],[829,831,830,832,833,98,75,76,77,79,78,81,80,66]],
++"10-8":[[6,7,8,9,10,11,12,13,14,15,821,822,17,823,18,673,88,89,90,129,91,130,322,320,155,579,156,781,251,250,782,26,28,824,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,56,55,5,826,825,827,828,62,63,61,64,123,182,66,67,68],[6,7,8,9,10,11,12,13,14,15,821,822,17,823,18,673,88,91,89,90,130,129,322,320,155,156,579,781,251,250,782,28,26,824,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,52,51,53,54,55,56,5,826,825,827,828,62,63,61,64,123,182,66,67,68],[829,830,831,832,833,75,76,77,78,79,80,81]],
++"10-9":[[6,7,8,9,10,11,12,13,14,15,821,822,17,823,18,673,88,89,90,91,129,130,320,155,156,322,579,781,251,250,782,26,28,824,32,33,31,34,35,36,39,38,37,40,41,42,43,44,45,46,47,48,49,50,51,53,52,54,55,5,843,56,842,844,845,62,61,64,123,182,67,68],[6,7,8,9,12,10,11,13,14,15,821,822,17,823,673,88,18,91,89,90,130,129,155,320,322,156,781,579,251,250,782,26,28,824,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,53,52,54,55,5,56,842,843,844,845,62,61,64,123,182,67,68],[829,830,831,832,833,98,75,76,77,78,79,80,81,66]],
++"10-10":[[846,159,161,160,164,162,163,165,166,167,168,169,170,172,171,173,174,175,176,177,178,179,6,7,8,9,10,11,12,13,14,15,821,251,250,26,28,824,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,838,839,840,841,847,848,182,454,61,98,2,849,62,64,123,184,185,183,186,67,68],[846,159,160,161,162,163,164,165,166,167,168,169,170,172,171,173,174,175,176,177,178,179,6,7,8,9,10,11,12,13,14,15,821,250,251,26,28,824,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,838,839,840,841,847,848,182,454,61,98,2,849,62,64,123,184,185,183,186,67,68],[850,851,852,75,76,77,79,78,80,81]],
++"4-D":[[853,854,855,856,857,858,55,56,5,378,377,379,380,62,63,61,6,7,8,9,10,11,12,13,14,15,64,17,347,26,31,32,33,34,35,36,37,38,39,40,41,43,44,42,45,46,47,48,49,50,67,68,28,349,75],[853,855,854,856,857,858,55,56,5,378,377,379,380,62,63,61,6,7,8,9,10,11,12,13,14,15,64,17,347,26,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,67,68,28,349,75],[358,359,360,361,362,76,77,78,79,81,80,859]],
++"5-M":[[6,7,8,9,10,11,12,13,14,15,444,17,445,446,447,186,102,860,454,484,861,862,863,28,448,449,26,31,32,33,35,34,36,37,38,39,41,40,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,5,492,489,490,493,61,64,182,68],[6,7,8,9,10,11,12,13,14,15,444,17,445,446,102,447,186,860,454,861,484,862,28,863,448,449,26,31,32,33,34,35,36,37,38,39,40,41,42,43,45,44,46,47,48,49,50,51,52,53,54,55,56,5,492,489,490,493,61,64,182,68],[864,865,866,867,868,75,76,77,78,79,80,81]]
+ }}
+diff --git a/src/game/stagePreload.ts b/src/game/stagePreload.ts
+index e5edff957..1f9d88eb4 100644
+--- a/src/game/stagePreload.ts
++++ b/src/game/stagePreload.ts
+@@ -26,9 +26,7 @@ import { w8FungusReady } from './w8FungusArt.ts';
+ import { W8_FUNGUS_URL } from './w8FungusData.ts';
+ import { loadW8Decor } from './w8DecorArt.ts';
+ import { W8B_URL, W8C_A_URL, W8C_B_URL, W8GLOW_URL, W8VAR_URL } from './w8DecorData.ts';
+-import { W7_PUZZLE_URLS, w7PuzzleReady } from './w7PuzzleArt.ts';
+ import { SENTRY_URLS, sentryReady } from './sentrySprite.ts';
+-import { W7_CHAIRS_URL, w7ChairsReady } from './w7ChairsArt.ts';
+ import { W7_TEMPLE_URLS, w7TempleReady } from './w7TempleArt.ts';
+ import { enterWorld, pendingSheets, releaseSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
+ import { wearSkin } from './sheetSkin.ts';
+@@ -195,15 +193,10 @@ export function start(keys: readonly string[]): string[] {
+     } else if (k === 'sentry') {
+       sentryReady();
+       urls.push(...SENTRY_URLS);
+-    } else if (k === 'chairs') {
+-      w7ChairsReady();
+-      urls.push(W7_CHAIRS_URL);
+     } else if (k === 'crumble') {
+-      crumbleArtReady();
+       w7FaceReady();
+-      w7PuzzleReady();
+       w7TempleReady();
+-      urls.push(CRUMBLE_ART_URL, ...W7_FACE_URLS, ...W7_PUZZLE_URLS, ...W7_TEMPLE_URLS);
++      urls.push(...W7_FACE_URLS, ...W7_TEMPLE_URLS);
+     } else if (k === 'w2-wheel') {
+       w2WheelReady();
+       urls.push(W2_WHEEL_URL);
+diff --git a/src/game/stageSheets.ts b/src/game/stageSheets.ts
+index 2e34609c0..699ba9750 100644
+--- a/src/game/stageSheets.ts
++++ b/src/game/stageSheets.ts
+@@ -29,10 +29,8 @@
+  *                  stage that lays a water wheel (and the wheel's dev fixture)
+  *   w6-wheels      World 6's painted sluice wheels (w6WheelArt.ts), for a gen2 stage whose required room has a lever with its own `looks`
+  *   sentry         World 7's Stone Sentry (sentrySprite.ts), for 7-5 Stone Sentries
+- *   chairs         7-3 Ten Chairs' ring of stone chairs (w7ChairsArt.ts)
+- *   crumble        World 7's painted crumbling tiles (crumbleArt.ts), bank-face dressing (w7FaceArt.ts), temple walls and lianas (w7TempleArt.ts) and puzzle pieces
+- *                  (w7PuzzleArt.ts), every World 7 stage but the
+- *                  guardian's lair
++ *   crumble        World 7's bank-face dressing (w7FaceArt.ts) and temple walls (w7TempleArt.ts), every World 7 stage but the guardian's lair. (Its crumbling tile's
++ *                  sheet is asked for by who lays one: stageManifest.ts 'crumble-tile')
+  *   swim           the calm water Pokey swims in and his swim sheets (calmWaterArt.ts, heroSwim.ts), for a stage with calm water
+  *   anim:<name>    a clip sheet on its own (Meeca's stage: Pell and the soldiers)
+  *   props2         World 1's second sheet (bushes, trunk hollows: protoArt.ts PROTO2_URL), for the stages that have them (STAGE_DRAWS)
+@@ -264,12 +262,12 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
+   // (and a gen2 or LISTED stage that lays a river of rafts: World 2's painted raft is the kit's, riverArt.ts drawRiverLog, R-165.288;
+   // a listed stage (2-4) is rolled from its stageTable kit, which GEN2_STAGES does not hold: BUILD-24c found 2-4 asking for no raft sheet)
+   const rafts = isGen2Stage(cfg) ? gen2Rafts(cfg.id) : listed && laysRafts(listedStage(cfg.id)!.kit);
+-  if (built && (W2_PUZZLES.has(cfg.id) || W1_ROOMS.has(cfg.id) || GEN2_ROOMS.has(cfg.id) || rafts)) out.push('kit-pieces');
++  if (built && (W2_PUZZLES.has(cfg.id) || W1_ROOMS.has(cfg.id) || (isGen2Stage(cfg) && GEN2_ROOMS.has(cfg.id)) || rafts)) out.push('kit-pieces');
+   // (and every other stage of Worlds 1-3 and 5, whose floors run over water: its first water has the sign, waterTeach.ts, LV-8)
+   if (isGen2Stage(cfg) ? gen2Water(cfg.id) : cfg.objectiveType !== 'boss_lair' && [1, 2, 3, 5].includes(w)) out.push('water-signs');
+   // (World 6 on: its creeks and its tide are the dirty, fast water; Worlds 9-10's every stage, whose pits are their own painted water;
+   // World 8 on gen2 is treetops with no water at all, soft falls)
+-  if ((isGen2Stage(cfg) && w >= 6 && (w !== 8 || gen2Water(cfg.id))) || (w >= 8 && !(w === 8 && isGen2Stage(cfg)) && cfg.objectiveType !== 'boss_lair')) out.push('bad-water');
++  if ((isGen2Stage(cfg) && w >= 6 && (w !== 8 || gen2Water(cfg.id))) || (w >= 9 && cfg.objectiveType !== 'boss_lair')) out.push('bad-water');
+   if (w === 7 && cfg.objectiveType !== 'boss_lair' && !cfg.secret) out.push('crumble');
+   // 6-8 Stilt Climb: its rising tide is the painted dirty water, and its ledges and shelves are World 6's pieces (w6StiltArt.ts)
+   if (built && cfg.id === '6-8') out.push('bad-water', 'w6-stilt');
+diff --git a/src/game/w6PropsData.ts b/src/game/w6PropsData.ts
+index 2d976b5f0..586ec73cb 100644
+--- a/src/game/w6PropsData.ts
++++ b/src/game/w6PropsData.ts
+@@ -1,11 +1,7 @@
+-/** Generated from tools/art/w6to10/geminicut.py (Matt's Gemini sheets w6a-puzzle and w6b-water-room-take2, keyed and cut 2026-10-29):
+- * World 6's puzzle pieces (the root lever up and down, the mossy plate up and down, the root door closed and open; each pair on one
+- * canvas and anchor, so they swap in place) and the water room (raft, sluice wheel, gauge post, seesaw, stone, lily pads). Frames are
++/** Generated from tools/art/w6to10/geminicut.py (Matt's Gemini sheet w6b-water-room-take2, keyed and cut 2026-10-29):
++ * World 6's water room (raft, sluice wheel, gauge post, seesaw, stone, lily pads). Frames are
+  * anchored at the middle of the foot (ax, ay), at the painted size: scale to the stage. For the World 6 hook-up (gen2-w6-hook). */
+ export interface PropFrame { x: number; y: number; w: number; h: number; ax: number; ay: number }
+-export const W6_PUZZLE_URL = new URL('../assets/w6to10/gemini/w6a-puzzle.webp', import.meta.url).href;
+-export const W6_PUZZLE_SIZE = { w: 2048, h: 235 };
+-export const W6_PUZZLE_FRAMES: Record<string, PropFrame> = {"lever-up": {"x": 0, "y": 0, "w": 179, "h": 225, "ax": 89.5, "ay": 225}, "lever-down": {"x": 183, "y": 0, "w": 179, "h": 225, "ax": 89.5, "ay": 225}, "plate-up": {"x": 366, "y": 0, "w": 281, "h": 108, "ax": 141.5, "ay": 108}, "plate-down": {"x": 651, "y": 0, "w": 281, "h": 108, "ax": 141.5, "ay": 108}, "door-closed": {"x": 936, "y": 0, "w": 256, "h": 235, "ax": 128.0, "ay": 235}, "door-open": {"x": 1196, "y": 0, "w": 256, "h": 235, "ax": 128.0, "ay": 235}};
+ export const W6_WATER_URL = new URL('../assets/w6to10/gemini/w6b-water-room-take2.webp', import.meta.url).href;
+ export const W6_WATER_SIZE = { w: 2048, h: 276 };
+ export const W6_WATER_FRAMES: Record<string, PropFrame> = {"raft": {"x": 0, "y": 0, "w": 286, "h": 101, "ax": 120.5, "ay": 101}, "sluice-wheel": {"x": 290, "y": 0, "w": 189, "h": 256, "ax": 103.5, "ay": 256}, "gauge-post": {"x": 483, "y": 0, "w": 53, "h": 276, "ax": 27.0, "ay": 276}, "seesaw": {"x": 540, "y": 0, "w": 317, "h": 158, "ax": 185.5, "ay": 158}, "stone": {"x": 861, "y": 0, "w": 304, "h": 160, "ax": 174.0, "ay": 160}, "lily-pads": {"x": 1169, "y": 0, "w": 312, "h": 134, "ax": 164.0, "ay": 134}};
+diff --git a/src/game/w7TempleArt.ts b/src/game/w7TempleArt.ts
+index 7c1961446..96b0f7ee0 100644
+--- a/src/game/w7TempleArt.ts
++++ b/src/game/w7TempleArt.ts
+@@ -1,21 +1,19 @@
+ /**
+- * w7TempleArt — World 7's old temple stone and its lianas, from the Hugging Face set (lead review 2026-10-29, src/assets/w7):
++ * w7TempleArt — World 7's old temple stone, from the Hugging Face set (lead review 2026-10-29, src/assets/w7):
+  *   temple-run.webp     the temple wall as one wide built wall (2048 x 1024, its courses level all the way across), in three variants
+  *                       sharing their edges, made on Hugging Face from the kit's own strips (the lead's round-5 review: strips butted
+  *                       side by side showed hard joins however they were cross-faded). It faces every high ledge (a run of banks
+  *                       standing HIGH_LEDGE px or more over the floor beside it), repeating left to right on the world's grid and hung
+  *                       from its run's top, so a run is one wall; it ends a little under the floor beside it, fading into the soil.
+- *   vine-anchors.webp   four stone lintels each with a knotted liana (300 x 220: ax, ay where the liana leaves the frame), each with its
+- *                       own liana as a repeating run (liana-a1..a4), and six spare brown runs (liana-1..6). A swinging liana hangs from a
+- *                       lintel on its own run, in place of the leafy clump; the spare runs are not drawn (brown vines beside a way up read as ways up too: the lead, 12-24).
+- * Pictures only: nothing here is solid. Every draw returns false (or does nothing) until both sheets have loaded.
++ * (Four stone lintels, each with a knotted swinging liana, went on 12-29: World 7's hand-made levels have climbing ones only.)
++ * Pictures only: nothing here is solid. Every draw returns false (or does nothing) until the sheet has loaded.
+  */
+ import { trackAtlas } from './atlasLoader.ts';
+ import { drawSoil, type DepthAt } from './groundPaint.ts';
+ import type { Platform } from './types.ts';
+ 
+-export const W7_TEMPLE_URLS = [new URL('../assets/w7/temple-run.webp', import.meta.url).href, new URL('../assets/w7/vine-anchors.webp', import.meta.url).href] as const;
+-type F = { x: number; y: number; w: number; h: number; ax?: number; ay?: number };
++export const W7_TEMPLE_URLS = [new URL('../assets/w7/temple-run.webp', import.meta.url).href] as const;
++type F = { x: number; y: number; w: number; h: number };
+ /**
+  * temple-run.webp (hfb-w7wallrun, tools/art/hfbatch/make_wallrun.py): the temple wall as one wide built wall, RUN_W x RUN_H, its
+  * courses level all the way across, in three variants that share their left and right edges, so any of them repeats next to any other
+@@ -24,22 +22,12 @@ type F = { x: number; y: number; w: number; h: number; ax?: number; ay?: number
+ const RUN: readonly F[] = [{x: 0, y: 0, w: 2048, h: 1024}, {x: 0, y: 1024, w: 2048, h: 1024}];
+ const RUN_W = 2048;
+ const RUN_H = 1024;
+-/** vine-anchors.json: each lintel and its own liana run */
+-const ANCHORS: ReadonlyArray<{ a: F; run: F }> = [
+-  { a: { x: 0, y: 0, w: 300, h: 220, ax: 251.3, ay: 220 }, run: { x: 304, y: 0, w: 68, h: 42, ax: 33.9 } },
+-  { a: { x: 376, y: 0, w: 300, h: 220, ax: 105.6, ay: 220 }, run: { x: 680, y: 0, w: 71, h: 37, ax: 35.5 } },
+-  { a: { x: 755, y: 0, w: 300, h: 220, ax: 256.5, ay: 220 }, run: { x: 1059, y: 0, w: 71, h: 50, ax: 35.3 } },
+-  { a: { x: 1134, y: 0, w: 300, h: 220, ax: 90.8, ay: 220 }, run: { x: 1438, y: 0, w: 64, h: 43, ax: 32.2 } },
+-];
+ /** a bank this much over the floor beside it is a high ledge, faced with temple wall */
+ export const HIGH_LEDGE = 90;
+ /** how far under a bank's top its wall starts (under the painted top band) */
+ const WALL_TOP = 30;
+-/** a swinging liana's lintel and run drawn at this scale (its rope about 17 px across, near the kit's 15) */
+-const ANCHOR_K = 0.72;
+-
+-const imgs: Array<HTMLImageElement | null> = [null, null];
+-const ready = [false, false];
++const imgs: Array<HTMLImageElement | null> = [null];
++const ready = [false];
+ function load(i: number) {
+   if (imgs[i] || typeof Image === 'undefined') return;
+   const im = new Image();
+@@ -59,11 +47,10 @@ function load(i: number) {
+     },
+   );
+ }
+-/** whether both sheets have loaded (starts the loads) */
++/** whether the sheet has loaded (starts the load) */
+ export function w7TempleReady(): boolean {
+   load(0);
+-  load(1);
+-  return ready[0] && ready[1];
++  return ready[0];
+ }
+ 
+ const hash01 = (x: number, salt: number): number => {
+@@ -265,29 +252,3 @@ export function drawW7TempleWall(
+   ctx.restore();
+   return true;
+ }
+-
+-/**
+- * A swinging liana hung from a stone lintel: the lintel fixed at its top (the liana leaves it at (x, topY)), the anchor's own liana run
+- * repeated down the vine's length, turned with the vine by `ang`. False until the sheets have loaded.
+- */
+-export function drawW7SwingLiana(ctx: CanvasRenderingContext2D, v: { x: number; topY: number; bottomY: number; id: number }, ang: number): boolean {
+-  if (!w7TempleReady()) return false;
+-  const img = imgs[1]!;
+-  const { a, run } = ANCHORS[Math.abs(v.id) % ANCHORS.length];
+-  const len = v.bottomY - v.topY;
+-  const rw = run.w * ANCHOR_K;
+-  const rh = run.h * ANCHOR_K;
+-  ctx.save();
+-  ctx.translate(v.x, v.topY);
+-  ctx.rotate(-ang);
+-  ctx.beginPath();
+-  ctx.rect(-rw, -4, rw * 2, len + 4);
+-  ctx.clip();
+-  // (each repeat overlaps the next by a pixel so no seam shows)
+-  for (let y = -4; y < len; y += rh - 1) ctx.drawImage(img, run.x, run.y, run.w, run.h, -run.ax! * ANCHOR_K, y, rw, rh);
+-  ctx.restore();
+-  // the lintel over the top, not turning: its knot hides where the run starts
+-  ctx.drawImage(img, a.x, a.y, a.w, a.h, v.x - a.ax! * ANCHOR_K, v.topY - a.ay! * ANCHOR_K + 6, a.w * ANCHOR_K, a.h * ANCHOR_K);
+-  return true;
+-}
+-
+diff --git a/tools/engine/seedlist.test.ts b/tools/engine/seedlist.test.ts
+index 2a657981a..67ed80b6d 100644
+--- a/tools/engine/seedlist.test.ts
++++ b/tools/engine/seedlist.test.ts
+@@ -196,7 +196,7 @@ test('the list judges each listed seed\'s dressing rows against its world\'s inv
+   const { listedStage, playFinish } = await import('../../src/game/gen2/listed.ts');
+   const { generateAllLevels } = await import('../../src/game/worldsData.ts');
+   const { loadSeedList, provenSeeds } = await import('../../src/game/gen2/seedList.ts');
+-  const { loadInventory } = await import('../../src/game/art/inventory.ts');
++  const { loadInventory } = await import('../../src/game/art/catalogFiles.ts');
+   const { asPlayedBreaches } = await import('./listRules.ts');
+   type St = Parameters<typeof asPlayedBreaches>[3] extends (s: infer S, d: never) => unknown ? S : never;
+   const row = listedStage('1-8')!;
+diff --git a/tools/engine/seedlist.ts b/tools/engine/seedlist.ts
+index b4d60b90e..ad1b08474 100644
+--- a/tools/engine/seedlist.ts
++++ b/tools/engine/seedlist.ts
+@@ -21,7 +21,7 @@ import { searchYield } from './yield.ts';
+ import { asPlayedBreaches, listJudge } from './listRules.ts';
+ import { hasSeedList, listVersion, loadSeedList, packPlan, provenList, provenPlan, seedListError, provenSeeds, QUIET_MAX, seedListBreaches, SEED_LIST_MIN, stageParts } from '../../src/game/gen2/seedList.ts';
+ import { PROVEN_INDEX } from '../../src/game/gen2/provenIndex.ts';
+-import { loadInventory } from '../../src/game/art/inventory.ts';
++import { loadInventory } from '../../src/game/art/catalogFiles.ts';
+ import { fillSlots, listFile, variantIndex, writeSeedList, type ProvenCandidate } from './seedlistFile.ts';
+ import { firstRunVerdicts } from '../../src/game/gen2/verdicts.ts';
+ import type { FirstRunLayout } from '../../src/game/gen2/verdicts.types.ts';
+diff --git a/tools/perf/filelist.nolevel.json b/tools/perf/filelist.nolevel.json
+index 1953541f7..bd5d5102d 100644
+--- a/tools/perf/filelist.nolevel.json
++++ b/tools/perf/filelist.nolevel.json
+@@ -200,11 +200,10 @@
+ "w6to10/gemini/queen-collar-off.webp",
+ "w6to10/gemini/story18-squirrels.webp",
+ "w6to10/gemini/story21-dot-flour.webp",
+-"w6to10/gemini/w6a-puzzle.webp",
+ "w6to10/lairs/lair-queen-rage.webp",
+ "w6to10/props-made/w8roost-b.webp",
+ "w6to10/props-made/w8roost.webp",
+-"w7/chairs-ring.webp",
++"w7/crumble.webp",
+ "w7/golem-crest.webp",
+ "w7/golem-small.webp",
+ "w7/post.webp"
+diff --git a/tools/testlink/toyblank.json b/tools/testlink/toyblank.json
+index ec93eb9a3..19cfc2768 100644
+--- a/tools/testlink/toyblank.json
++++ b/tools/testlink/toyblank.json
+@@ -22,8 +22,7 @@
+     "w6to10/props-made/w7c-b.webp",
+     "w6to10/props-made/w7c.webp",
+     "w7/climb.webp",
+-    "w7/temple-run.webp",
+-    "w7/vine-anchors.webp"
++    "w7/temple-run.webp"
+    ],
+    "the engine asks for it on every stage; a gray toy has none of it": [
+     "bosses/boss-fx.webp",
+@@ -52,8 +51,7 @@
+     "w7/asks.webp",
+     "w7/climb.webp",
+     "w7/hall75.webp",
+-    "w7/temple-run.webp",
+-    "w7/vine-anchors.webp"
++    "w7/temple-run.webp"
+    ]
+   },
+   "bodies": {
+@@ -93,8 +91,7 @@
+     "w6to10/props-made/w7c.webp",
+     "w7/climb.webp",
+     "w7/hall76.webp",
+-    "w7/temple-run.webp",
+-    "w7/vine-anchors.webp"
++    "w7/temple-run.webp"
+    ]
+   },
+   "climb": {
+@@ -125,8 +122,7 @@
+     "w6to10/props-made/w7c.webp",
+     "w7/asks.webp",
+     "w7/climb.webp",
+-    "w7/temple-run.webp",
+-    "w7/vine-anchors.webp"
++    "w7/temple-run.webp"
+    ]
+   },
+   "crowns": {
+@@ -150,8 +146,7 @@
+     "w6to10/props-made/w7c.webp",
+     "w7/asks.webp",
+     "w7/climb.webp",
+-    "w7/temple-run.webp",
+-    "w7/vine-anchors.webp"
++    "w7/temple-run.webp"
+    ]
+   },
+   "dig": {
+@@ -194,8 +189,7 @@
+     "w6to10/props-made/w7c.webp",
+     "w7/asks.webp",
+     "w7/climb.webp",
+-    "w7/temple-run.webp",
+-    "w7/vine-anchors.webp"
++    "w7/temple-run.webp"
+    ]
+   },
+   "golem": {
+@@ -287,8 +281,7 @@
+     "w6to10/props-made/w7c.webp",
+     "w7/climb.webp",
+     "w7/house.webp",
+-    "w7/temple-run.webp",
+-    "w7/vine-anchors.webp"
++    "w7/temple-run.webp"
+    ]
+   },
+   "heavy": {
+@@ -318,8 +311,7 @@
+     "w7/climb.webp",
+     "w7/heavy.webp",
+     "w7/sleepers.webp",
+-    "w7/temple-run.webp",
+-    "w7/vine-anchors.webp"
++    "w7/temple-run.webp"
+    ]
+   },
+   "palm": {
+@@ -341,8 +333,7 @@
+     "w6to10/props-made/w7c.webp",
+     "w7/asks.webp",
+     "w7/climb.webp",
+-    "w7/temple-run.webp",
+-    "w7/vine-anchors.webp"
++    "w7/temple-run.webp"
+    ]
+   },
+   "road": {
+@@ -364,8 +355,7 @@
+     "w7/asks.webp",
+     "w7/climb.webp",
+     "w7/far71.webp",
+-    "w7/temple-run.webp",
+-    "w7/vine-anchors.webp"
++    "w7/temple-run.webp"
+    ]
+   },
+   "sentry": {
+@@ -433,8 +423,7 @@
+     "w7/asks.webp",
+     "w7/climb.webp",
+     "w7/house.webp",
+-    "w7/temple-run.webp",
+-    "w7/vine-anchors.webp"
++    "w7/temple-run.webp"
+    ]
+   },
+   "ways": {
+@@ -481,8 +470,7 @@
+     "w7/asks.webp",
+     "w7/climb.webp",
+     "w7/hall75.webp",
+-    "w7/temple-run.webp",
+-    "w7/vine-anchors.webp"
++    "w7/temple-run.webp"
+    ]
+   },
+   "w89p": {
