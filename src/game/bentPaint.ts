@@ -67,17 +67,22 @@ export function paintMountain(g: G, m: { x: number; y: number }, v: { x: number;
   g.save(); g.beginPath(); g.moveTo(x1, top); for (const [x, y] of pts) g.lineTo(x, y); g.lineTo(x1, low); g.closePath(); g.save(); g.clip(); drawSoil(g, 9, left, x1, top, low, 0, 0, false); // (veins that glow, and crystals, from World 9's own rock: never on a hole)
   for (let k = Math.floor((top - m.y) / 270) - 1; k * 270 + m.y < low; k++) { const r = (n: number) => Math.abs(Math.sin(k * 37.7 + n) * 6421.3) % 1, vy = k * 270 + 60 * r(1); for (const [j, d] of [[0, 105], [1, 300], [2, 520]] as const) {
     const x = m.x + outAt(vy + 90) + d + 70 * r(2 + j), y = m.y + vy + 135 * (j % 2), on = (hx: number, hy: number, ry: number) => Math.abs(y + 95 - hy) < ry + 70 && Math.abs(x - hx) < 135; if (r(5 + j) < 0.25 || x - 100 > x1 || on(m.x + 14, m.y, 80) || (o.small && on(o.small.x, o.small.y, 50))) continue; drawVein(g, Math.floor(3 * r(8 + j)), x, y, r(11 + j) < 0.5); } }
-  if (o.lump) { const { x, y, q } = o.lump; stamp(g, 'lump', x, y, q, 1 / q); }
+  if (o.lump) { const { x, y, q } = o.lump; stamp(g, 'lump', x, y, 2 * q, 2 / q); }
   stamp(g, 'hole', m.x + 14, m.y, o.rx / 58, Math.max(0.16, o.ry / 80)); if (o.small) stamp(g, 'hole', o.small.x, o.small.y, (40 * Math.max(0.6, o.small.open)) / 58, Math.max(0.16, (50 * o.small.open) / 80));
   g.fillStyle = 'rgba(28,20,44,0.28)'; g.fillRect(left, top, x1 - left, low - top); g.restore();
   g.lineJoin = g.lineCap = 'round'; g.strokeStyle = 'rgba(214,176,170,0.34)'; g.lineWidth = 2.4; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x + 3.4, y) : g.moveTo(x + 3.4, y))); g.stroke();
   g.strokeStyle = '#1c1620'; g.lineWidth = 3.6; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); g.restore();
 }
-/** what the ledges stand on: stacks of the same columns far down in the haze, so dim that nobody takes them for ground (the lead, 12-29). Behind everything */
-export function paintSpurs(g: G, v: { x: number; y: number; w: number; h: number }, ledges: ReadonlyArray<{ x: number; y: number; width: number; height: number }>): void {
-  g.save(); g.translate(-v.x, -v.y); /* (this layer lies on the glass) */ for (const q of ledges) {
-    if (q.height > 60 || q.y > v.y + v.h || q.y + 480 < v.y || q.x > v.x + v.w + 40 || q.x + q.width < v.x - 40) continue; const n = Math.max(1, Math.round(q.width / 230)), w = (q.width - 14) / n;
-    for (let i = 0; i < n; i++) { stamp(g, (Math.round(q.x / 10) + i) % 2 ? 'spur-b' : 'spur', q.x + 7 + w * (i + 0.5), q.y + q.height - 8, (w * (n > 1 ? 1.12 : 1)) / 236, 0.8 + 0.2 * Math.min(1.3, w / 236)); }
+/** what the ledges stand on: pillars of the same basalt, solid (pillar.py), that rise out of banks of cloud so dense that no foot is seen (the lead, 12-29: a rock that stands does not float). Behind everything */
+const FOOT = 470;
+export function paintSpurs(g: G, v: { x: number; y: number; w: number; h: number }, ledges: ReadonlyArray<{ x: number; y: number; width: number; height: number }>, t: number): void {
+  g.save(); g.translate(-v.x, -v.y); /* (this layer lies on the glass) */ const end = v.y + v.h + 4;
+  for (const q of [...ledges].sort((a, b) => a.y - b.y)) {   // (the highest first: whose ledge lies lower stands nearer)
+    if (q.height > 60 || q.y > end || q.y + q.height + FOOT + 160 < v.y || q.x > v.x + v.w + 200 || q.x + q.width < v.x - 200) continue; const n = Math.max(1, Math.round(q.width / 250)), w = (q.width - 12) / n, k = Math.max(0.46, w / 206), top = q.y + q.height - 8, foot = top + Math.max(FOOT, 432 * k);
+    for (let i = 0; i < n; i++) {
+      const b = (Math.round(q.x / 10) + i) % 2 ? '-b' : '', x = q.x + 6 + w * (i + 0.5); if (top + 430 * k > v.y) stamp(g, `spur${b}` as Name, x, top, k); for (let y = top + 429 * k; y < Math.min(end, foot - 20); y += 299 * k) if (y + 300 * k > v.y) { const [sx, sy, sw, sh, ax] = BENT_PAINT[`deep${b}` as Name], cut = Math.min(1, (foot - y) / (300 * k)); g.drawImage(im!, sx, sy, sw, sh * cut, x - ax * k, y, (sw / BENT_DOTS) * k, (sh / BENT_DOTS) * k * cut); }
+      if (foot - 90 < end) stamp(g, (Math.round(q.x / 7) + i) % 2 ? 'bank1' : 'bank0', x + 7 * Math.sin(t * 0.21 + q.x), foot - 14, 2 * Math.max(0.72, k * 1.02));
+    }
   } g.restore();
 }
 /** who sleeps here: 9-6's family in his coats, from `x0` to `x1`, the back `h` over `y`, where he stands. A long one's two ends keep their shape, the middle is drawn out */
@@ -124,12 +129,16 @@ export const paintSmokeTree = (g: G, r: { x: number; floor: number }, q: { x: nu
 /** a puff: of the pale dust, or of soot; `r`: how large */
 export const paintPuff = (g: G, soot: boolean, i: number, x: number, y: number, r: number): void => stamp(g, `sm-${soot ? 'soot' : 'puff'}${i % 3}` as Name, x, y, r / 17);
 /** a bank of mist, `w` its half width */
-export const paintMist = (g: G, i: number, x: number, y: number, w: number, ky: number): void => stamp(g, i % 2 ? 'sm-mist1' : 'sm-mist0', x, y, w / 112, ky);
+export const paintMist = (g: G, i: number, x: number, y: number, w: number, ky: number): void => stamp(g, i % 2 ? 'sm-mist1' : 'sm-mist0', x, y, (2 * w) / 112, 2 * ky);
 /** him, black with soot, his middle at 0, 0; and his eyes alone, in the dark */
 export const paintSooty = (g: G, shut: boolean): void => stamp(g, shut ? 'sm-black-shut' : 'sm-black', 0, 40);
+/** ash that drifts by while he flies far, a few flakes, each on its own way: the wide sky moves (the lead, 12-29) */
+export function paintDrift(g: G, v: { x: number; y: number; w: number; h: number }, t: number, a: number): void {
+  for (let i = 0; i < 22; i++) { const s = 0.5 + (i % 5) * 0.28, W = v.w + 60, H = v.h + 60, x = v.x - 30 + ((((i * 0.6180 * W - t * (38 + 30 * s) + v.x * -0.5 * s) % W) + W) % W), y = v.y - 30 + ((((i * 0.7549 * H + t * (13 + 11 * s) - v.y * 0.4 * s) % H) + H) % H); g.globalAlpha = a * (0.35 + 0.13 * (i % 4)); g.save(); g.translate(x, y + 7 * Math.sin(t * 1.3 + i)); g.rotate(t * (0.6 + 0.2 * (i % 3)) + i); g.fillStyle = i % 3 ? '#e8c9bd' : '#8d6a80'; g.fillRect(-2.6 * s - 1, -1.2 * s - 0.5, 5.2 * s + 2, 2.4 * s + 1); g.restore(); } g.globalAlpha = 1;
+}
 export const paintEyes = (g: G, shut: boolean, k = 1): void => stamp(g, shut ? 'sm-eyes-shut' : 'sm-eyes', 0, 0, k);
 /** a light, `r` its reach; and a spark of it */
-export const paintLight = (g: G, x: number, y: number, r: number): void => stamp(g, 'sm-light', x, y, r / 66);
+export const paintLight = (g: G, x: number, y: number, r: number): void => stamp(g, 'sm-light', x, y, (2 * r) / 66);
 /** THE WHOLE DAY FROM UP HERE (day.py): he himself in the six places he came through, the last first, each small in a cloud of the haze; puffs of smoke rise from one to the next, and up to him. `at`: where each lies, and how large */
 export function paintDay(g: G, t: number, a: number, at: ReadonlyArray<readonly [number, number, number]>): void {
   let px = 0, py = -20;
