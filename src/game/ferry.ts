@@ -39,7 +39,7 @@ export const FERRY = {
   /** ROUND THREE: level is under this; the far bank after so long level (s); each weighs so much of Pokey; how fast they wander, how close they stand (px); how steep their weight can make it */ level: { normal: 6.5 * D, easy: 8 * D }, swims: 24, each: { normal: 0.42, easy: 0.3 }, strolls: 22, close: 34, /** before they come to look, each stops and only turns his eyes, so long (s), one a little after the other */ stops: 1, after: 0.25, heels: { normal: 12 * D, easy: 10 * D },
   /** THE WAVE: when (how far he has swum); its crest begins so far before the middle (px); it lifts most out there, so wide; so strong in Pokey's weights; steeper than this and he is wet, so often at the most; so fast the three come to the middle (px/s) */
   waves: [0.08, 0.38, 0.68], from: 540, /** slowly till it is so near, then faster under him */ closes: 320, slow: 80, rolls: 130, lifts: 215, broad: 85, heave: { normal: 0.85, easy: 0.6 }, wets: 9 * D, wet: 2, hurry: 100,
-  /** when they step on (how far he has swum, 0 to 1); how long one floats round (s) */ boards: [0, 0.22, 0.5], /** so long Pokey stands at one end (s), so far out (px), and they all come to see what he is looking at */ curious: 5, out: 45, /** who fell in is fetched: so much of the way back */ fetch: 0.08, /** the first of them comes when Dot has said her line; till he has lifted his hat Pokey hardly tips him (s) */ greets: 3.8, hat: 1.7, /** so far before Pokey (px) */ before: 74, /** the first wave comes so long after that, wherever he lies (s) */ first: 7, /** they keep so far from Pokey (px) */ apart: 34, /** he does something: he runs so much on the average (px/s) */ busy: 60, floats: 2.6, grips: 1.8,
+  /** when they step on (how far he has swum, 0 to 1); how long one floats round (s) */ boards: [0, 0.22, 0.5], /** so long Pokey stands at one end (s), so far out (px), and they all come to see what he is looking at */ curious: 5, out: 45, /** who fell in is fetched: so much of the way back */ fetch: 0.08, /** the first of them comes when Dot has said her line; till he has lifted his hat Pokey hardly tips him (s) */ greets: 3.8, hat: 1.7, /** so far before Pokey (px) */ before: 74, /** the first wave comes so long after that, wherever he lies (s) */ first: 7, /** they keep so far from Pokey (px) */ apart: 34, /** he does something: he runs so much on the average (px/s) */ busy: 80, /** who runs so long and is no further (s; so much of the way) is tipped so much more gently, till a part of it is done (the lead, 12-29) */ tires: { after: 10, by: 0.05, to: 0.6 }, floats: 2.6, grips: 1.8,
 } as const;
 /** what round two does, in order: which side he tips down, or a bite; from `again` on, over and over. The great bite is the first thing that happens, for that is what it is about; one tip between two (W8-PITCH-2, 12-29) */
 export const ROUND_TWO: ReadonlyArray<1 | -1 | 'bite'> = ['bite', 1, 'bite', -1];
@@ -143,7 +143,7 @@ export class Ferry {
   heave(on = 0): number { if (this.wave === null) return 0; const F = FERRY, c = this.wave - this.pace * on, g = (x: number) => Math.exp(-((x / F.broad) ** 2)); return F.heave[this.set] * (g(c + F.lifts) - g(c - F.lifts)); }
   /** where one steps on: in the picture before Pokey, never on his spot or behind him */
   private place(s: number) { const F = FERRY; return s + F.before < F.neck - 20 ? Math.max(F.root + 30, s + F.before) : s - F.before; }
-  /** how much he runs about, over the last seconds (px/s) */ private busy = 0; private lastS = 0;
+  /** how much he runs about, over the last seconds (px/s) */ private busy = 0; private lastS = 0; private no = 0; private from = 0; /** he tips him more gently now */ gentle = false;
   /** he lies level enough to swim */
   get lies(): boolean { return Math.abs(this.angle) < FERRY.level[this.set]; }
   /** round three, a step: who is on, where they wander, how it lies; the angle it goes to */
@@ -152,7 +152,8 @@ export class Ferry {
     if (on) { this.busy += (Math.abs(s - this.lastS) / dt - this.busy) * Math.min(1, dt / 2); this.lastS = s; }
     const level = this.lies; if (on || !level) this.count[level ? 'level' : 'tilted'] += dt; if (level && on && G.length && G.every((g) => g.swims <= 0 && g.comes <= 0)) this.far = Math.min(1, this.far + dt / F.swims);
     // (a part of the way that is done stays done)
-    if (Math.floor(this.far * this.need + 1e-6) > this.n) { this.n++; out.push('part'); }
+    if (Math.floor(this.far * this.need + 1e-6) > this.n) { this.n++; this.gentle = false; this.no = 0; out.push('part'); }
+    if (this.far > this.from + F.tires.by) { this.from = this.far; this.no = 0; } else if (G.length && (this.no += dt) > F.tires.after && this.busy > F.busy) this.gentle = true;
     // (they come to see what he is looking at: so he cannot stand at one end for ever, nor hold his thumb there)
     const end = s > F.out ? 1 : s < -F.out ? -1 : 0; this.stood = end && end === this.end ? this.stood + dt : 0; this.end = end; if (this.stood > F.curious && end && this.side !== end && this.wave === null) { this.side = end; G.forEach((g, i) => { g.stops = F.stops + i * F.after; }); out.push('looks'); }
     if (this.wave === null) { if (this.count.waves < F.waves.length && (this.far >= F.waves[this.count.waves] || (!this.count.waves && this.t > F.greets + F.first)) && G.length) { this.wave = F.from; this.count.waves++; this.wetted = false; out.push('wave'); } }
@@ -165,6 +166,6 @@ export class Ferry {
       let want = huddle ? (i - (G.length - 1) / 2) * F.close : this.side * (F.neck - 40 - i * F.close); /* (they pass him, and never stop on his spot) */ if (on && Math.abs(want - s) < F.apart) want = s - (want > 0 ? F.apart : -F.apart); const pace = huddle ? F.hurry : F.strolls, stroll = (g.stops -= dt) > 0 && !huddle ? 0 : Math.max(-pace, Math.min(pace, (want - g.s) * 1.4)), a = this.angle, slide = (g.grips -= dt) <= 0 && Math.abs(a) > F.slips * 2 ? 420 * Math.sin(a) : 0; g.v += (stroll + slide - g.v) * Math.min(1, dt * 3); g.s += g.v * dt;
       if (g.s > F.neck - 4 || g.s < F.root + 6) { g.swims = F.floats; g.said = 0; this.count.ohs++; this.far = Math.max(this.n / this.need, this.far - F.fetch); out.push('oh'); continue; } w += (F.each[this.set] * g.s) / 185;
     }
-    if (this.far >= 1) this.go('done'); return (w + this.heave()) * F.heels[this.set];
+    if (this.far >= 1) this.go('done'); return (w + this.heave()) * F.heels[this.set] * (this.gentle ? F.tires.to : 1);
   }
 }

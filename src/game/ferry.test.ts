@@ -98,6 +98,9 @@ test('THE CROWN comes back wherever he stood, and with a thumb pushing either wa
 test('ROUND THREE IS NOT FIDGETY: a hand that only runs against the slope, a third to half a second late, brings them over within 65 s, and at the most three fall in', () => {
   for (const set of ['normal', 'easy'] as const) for (const late of [9, 12, 15]) { const past: number[] = []; const r = play(set, (f) => { past.push(f.angle); const a = past[Math.max(0, past.length - 1 - late)]; return Math.abs(a) < 0.035 ? 0 : a > 0 ? -1 : 1; }, 65, 3); assert.ok(r.won && !r.C.given, `${set}, ${late}: ${r.t} s`); assert.ok(r.f.count.ohs <= 3, `${set}, ${late}: ${r.f.count.ohs}`); }
 });
+test('a very late, nervous hand (0.6 and 0.67 s, always against the slope) is tipped more gently when it gets nowhere, and brings them over within 90 s (Normal)', () => {
+  for (const late of [18, 20]) for (const dead of [1.5, 3]) { const past: number[] = []; const r = play('normal', (f) => { past.push((f.angle * 180) / Math.PI); const a = past[Math.max(0, past.length - 1 - late)]; return Math.abs(a) < dead ? 0 : a > 0 ? -1 : 1; }, 90, 3); assert.ok(r.won, `${late}, ${dead}: ${r.t} s`); }
+});
 test('and it is not for nothing: who parks at one end, or in the middle, does not bring them over in the time of a hand that moves (Normal)', () => {
   for (const at of [-150, 0, 150]) { const r = play('normal', (_f, s) => (Math.abs(s - at) < 14 ? 0 : s < at ? 1 : -1), 60, 3); assert.ok(!r.won, `parked at ${at}: ${r.t} s`); }
 });
