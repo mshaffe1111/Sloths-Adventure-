@@ -5,7 +5,10 @@
  *   asleep     a loaf of a cat with Pokey's coat pulled over him, his ears in the coat's ears: a sloth's, round, at the sides; he smiles
  */
 import type { PlayerState } from './types.ts';
-import { drawPaintedHim, drawStoryHim, shadowOf } from './heatArt.ts';
+import { OWN, drawPaintedHim, drawStoryHim, shadowOf } from './heatArt.ts';
+import { HURT_TIME } from './heroEvents.ts';
+import { flipPose } from './heroSprite.ts';
+import { stdFlip } from './heroStandard.ts';
 import { coatPainted, mudOver, paintCoat, paintHunter, paintMud, paintPaw, paintShorts, paintSleeper, paintTired } from './coatPaint.ts'; // (ART-W6: in paint)
 import { COAT, HELP, HUNTER, bedOf, type HunterKind, type HunterRow, type HunterRun, type PuddleRow } from './mudCoat.ts';
 
@@ -176,8 +179,14 @@ function reaches(ctx: G, x: number, y: number, l: { x: number; bottom: number },
 }
 export function drawTired(ctx: G, x: number, y: number, given: boolean, t: number): void { if (coatPainted()) { if (given) paintSleeper(ctx, x, y, 'small', t); else paintTired(ctx, x, y, t); return; } if (given) sleeper(ctx, x, y, 'small', t); else put(ctx, flat(), x, y, 1, 1 + 0.05 * Math.sin(t * 5)); }
 
+const RIM = [[-1.5, 0], [1.5, 0], [0, -1.5], [0, 1.5], [-1.1, -1.1], [1.1, -1.1], [-1.1, 1.1], [1.1, 1.1]] as const;
 /** him in his coat: thick mud on his body, thin on his head (his face stays his), and it drips */
 export function drawCoated(ctx: G, p: PlayerState, t: number): boolean {
+  // (a thin light line round him: in front of a cat in the same mud he was not to be found (DIRECT-65, 12-29))
+  if (coatPainted()) {
+    let own: HTMLCanvasElement | null = null; const x = p.x + (p.grounded ? p.drawDx ?? 0 : 0) - OWN.x, y = p.y - OWN.y;
+    if (drawPaintedHim(ctx, { ...p, noShadow: true }, t, (g) => { own = g.canvas; g.fillStyle = '#f3e2c0'; g.fillRect(-OWN.x, -OWN.y, OWN.w, OWN.h); }) && own) for (const [dx, dy] of RIM) ctx.drawImage(own, x + dx, y + dy, OWN.w, OWN.h);
+  }
   const did = drawPaintedHim(ctx, p, t, (g) => {
     const c = '122,82,51', head = p.ducking ? -44 : -62; if (coatPainted()) { mudOver(g, head); return; } const w = g.createLinearGradient(0, head - 12, 0, head + 10); w.addColorStop(0, `rgba(${c},0.3)`); w.addColorStop(1, `rgba(${c},0.8)`);
     g.fillStyle = p.isDoubleJumping ? `rgba(${c},0.62)` : w; g.fillRect(-100, -160, 200, 176);
@@ -195,9 +204,22 @@ export function drawHoldsOut(ctx: G, p: PlayerState, to: 1 | -1, u: number, t: n
   const cx = p.x + (p.drawDx ?? 0) + to * (high ? 40 - 34 * k : 40 + 12 * k), cy = p.y - 60 - (high ? 38 * k : 0), ky = 0.9 * (1 + 0.03 * Math.sin(t * 7)); if (coatPainted()) paintCoat(ctx, cx, cy, 0.9, ky); else put(ctx, coat(), cx, cy, 0.9, ky);
   return true;
 }
+/** where his seat is in each picture of the somersault, from the middle he turns about, which way it sits there, and how big (curled up he fills less of them) */
+const SEAT: Record<string, readonly [number, number, number, number]> = { rise_fast: [0, 15, 0, 1], tuck: [-5, 11, 0.1, 0.8], tumble: [-10, -10, 2.1, 0.8], flip_inv: [-5, -14, 3.0, 0.78], fall_a: [0, 15, 0, 1] };
+let hpWas = 0, hurtAt = -9;
 /** (a gray stand-in) bare, once he has had a coat: big white shorts with spots */
 export function drawShorts(ctx: G, p: PlayerState, t: number, still = false): void {
-  if (p.climbing || p.hanging || p.isVineSwinging || p.swim || p.isDoubleJumping) return;
+  if (p.hanging || p.isVineSwinging || p.swim || ((p.climbing || p.isDoubleJumping) && !coatPainted())) return;
+  // (up the tail he hangs there for all to see (DIRECT-65, 12-29): they ride on his hips and go with each pull)
+  if (p.climbing && !p.grounded) { const k = Math.sin(p.y * 0.13); ctx.save(); ctx.translate(p.x + p.facing * (1 + 1.5 * k), p.y - 31 + 1.5 * Math.abs(k)); ctx.scale(p.facing, 1); ctx.rotate(-0.06 + 0.07 * k); paintShorts(ctx, 1); ctx.restore(); return; }
+  // (a bump throws him on his back for that moment (heroStandard.ts hurt_c): so are they)
+  if (p.hp < hpWas) hurtAt = t; hpWas = p.hp;
+  if (coatPainted() && !p.grounded && t >= hurtAt && t - hurtAt < HURT_TIME) { ctx.save(); ctx.translate(p.x + p.facing * 9, p.y - 22); ctx.scale(p.facing * 0.85, 0.85); ctx.rotate(-1.3); paintShorts(ctx, 1); ctx.restore(); return; }
+  // (and through the somersault: on each of its pictures where his seat is, turned as the picture is (heroStandard.ts stdFlip))
+  if (p.isDoubleJumping && !p.grounded) {
+    const f = flipPose(p.somersaultAngle), q = stdFlip(f.angle, f.u), [hx, hy, r, k] = SEAT[q.name] ?? SEAT.fall_a;
+    ctx.save(); ctx.translate(p.x, p.y - 43); ctx.scale(p.facing, 1); ctx.rotate(q.rot); ctx.translate(hx, hy); ctx.rotate(r); ctx.scale(k, k); paintShorts(ctx, 1); ctx.restore(); return;
+  }
   const run = still ? 0 : p.grounded ? Math.min(1, Math.abs(p.vx) / 200) : 0.4, y = p.y - 27 - run * 5, flap = Math.sin(t * 20) * 2.5 * run;
   ctx.save(); ctx.translate(p.x + (p.grounded ? p.drawDx ?? 0 : 0), y); ctx.scale(p.facing, 1); ctx.rotate(run * 0.08); if (coatPainted()) { paintShorts(ctx, flap); ctx.restore(); return; }
   ctx.beginPath(); ctx.moveTo(-19, -8); ctx.lineTo(17, -8); ctx.lineTo(23 + flap, 15); ctx.lineTo(4, 15); ctx.lineTo(0, 5); ctx.lineTo(-5, 15); ctx.lineTo(-24 - flap, 14); ctx.closePath();
