@@ -1,4 +1,4 @@
-# S-1, a new guardian in gray, played by a stranger (SCOUT-W7, Tue 12-29, 10:55 to 11:25 AM)
+# S-1, a new guardian in gray, played by a stranger (SCOUT-W7, Tue 12-29, 10:54 to 11:04 AM)
 
 8e0bb6316, toy `thorns`, Normal. Upright whole (four hearts left), round two four more times, sideways whole (five hearts). By touch, clock stepped by me: **nothing here about speed or how hard it feels, no sound.** I read no notes, tests or words list. Before round three I saw in the program's values that there are three rounds and that the last word is "Free at last"; everything else came from the screen. No page errors.
 
@@ -21,7 +21,7 @@
 ## Round three: "They want you now. Get behind me."
 - **What I thought it wants:** exactly that, at once. The hedge falls, the vines let go of him, stand up on the other side and come for me; and the arm that struck me comes down in front of me.
 - **Did I understand by myself why the safe place is safe?** Yes, before a single thorn came: I see the arm, it glows underneath exactly as the roots did, and the thorn sticks in HIS arm. The words would hardly be needed.
-- **What I tried first:** I stood under the arm and tapped. Nothing, 13 times, and he lets the thorn go twice. I had to walk up to it first: at 78 px from his hand nothing, at 37 px yes. Later, with the arm far out, I stood 50 to 70 px from the hand and bit into thin air again, three thorns long. It should take the bite from as far as I can still see myself standing by the thorn (about 75 px), or Pokey should take the step himself.
+- **What I tried first:** I stood under the arm and tapped. Nothing, about a dozen times, and the thorn tears loose twice. I had to walk up to it first: at 78 px from his hand nothing, at 37 px yes. Later, with the arm far out, I stood about 45 to 70 px from the hand and bit into thin air again, three thorns long. It should take the bite from as far as I can still see myself standing by the thorn (about 75 px), or Pokey should take the step himself.
 - **What it cost:** nothing. Once I stayed out in front on purpose: he is thrown behind the arm, no heart. That's kind.
 - From the fourth thorn on two come at once: go out too early, and the second red is there. I understood that, it's the right step up.
 - **Where I smiled:** all the way.
