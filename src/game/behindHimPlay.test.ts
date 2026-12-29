@@ -583,6 +583,27 @@ test('ROUND AND ROUND: after the second catch in a row a small light goes the wa
   assert.equal(looks(4).length, 0, 'once');
 });
 
+test('WHO HOPS UNDER A DEAD LANTERN IS TOLD WHERE IT BEGINS (READ-2 and the lead, 12-29: up the vine, straight under it, and 40 s of nothing but the small light): after three hops, or ten seconds of going about; not who comes by the knot, nor who only stands there', () => {
+  const told = (pad: (k: number, x: number) => object, secs: number) => { const { r, q } = open('turn', 'normal'), K = q.row.knots.findIndex((k) => k.floor === S98.hop); r.stand(S98.x0 + 60, S98.hop); let at = -1, hops = 0; const n0 = q.told.length; for (let k = 0; k < secs * 30 && at < 0; k++) { r.frame(pad(k, r.p.x - S98.x0)); const t = q.told.slice(n0); hops = t.filter((e) => e.what === 'dull').length; if (t.some((e) => e.what === 'wonders')) at = k / 30; } assert.equal(q.it.knot, K); return { at, hops, afar: q.it.afar }; };
+  const under = (k: number, x: number) => (Math.abs(x - 84) > 10 ? { [x < 84 ? 'right' : 'left']: true } : k % 45 === 0 ? { press: true, jump: true } : k % 45 < 12 ? { jump: true } : {});
+  const a = told(under, 40); assert.ok(a.at > 0 && a.at < 8 && a.hops === 3 && a.afar, `after ${a.at} s and ${a.hops} hops`);
+  const b = told((k) => ({ [k % 40 < 20 ? 'right' : 'left']: true }), 40); assert.ok(b.at > 8 && b.at < 13, `after ${b.at} s of going about`);
+  assert.equal(told(() => ({}), 20).at, -1, 'who only stands there');
+  assert.equal(told((_k, x) => (x < 345 ? { right: true } : {}), 20).at, -1, 'who comes by the knot');
+});
+
+test('THE WHOLE PAN COUNTS (READ-2 and the lead, 12-29: he stood on its rim in plain sight, and was not thrown): wherever his feet stand on an end of a seesaw he is on it, and on the floor beside it he is not', () => {
+  for (const way of ['throw', 'all'] as const) { const { r, q } = open(way, 'normal'); q.it.boards.forEach((b, k) => { if (Math.abs(b.row.floor - q.it.home.floor) > 4) return; let on = 0;
+    for (const side of [-1, 1] as const) for (let off = -76; off <= 76; off += 4) {
+      q.it.back(); const s = b.seat(side); r.stand(s.x + off, s.y); for (let i = 0; i < 12; i++) { q.it.back(); r.frame({}); }
+      const n = q.it.boards[k], seats = ([-1, 1] as const).map((z) => n.seat(z)), z = seats.findIndex((m) => Math.abs(m.y - r.p.y) < 1.5), stands = r.p.grounded && z >= 0 && Math.abs(r.p.y - b.row.floor) > 3; if (!stands) { if (r.p.grounded) assert.equal(n.on(r.p.x, r.p.y), 0, `${way} ${k}: ${off} px from the middle, on the floor beside it`); continue; }
+      on++; assert.equal(n.on(r.p.x, r.p.y), z ? 1 : -1, `${way}, seesaw ${k}, ${side < 0 ? 'left' : 'right'} end: he stands ${(r.p.x - seats[z].x).toFixed(0)} px from its middle, and it does not count`);
+    }
+    assert.ok(on >= 40, `he stood on it ${on} times`); }); }
+  // (and out there it takes him along as it comes down on the other end: up he goes)
+  for (const off of [-50, -44, 0, 44, 50]) { const { r, q } = open('throw', 'normal'), b = q.it.boards[0]; b.tilt = 1; r.stand(b.seat(1).x + off, b.seat(1).y); q.it.back(); r.frame({}); let gap = 0; const y0 = r.p.y; for (let i = 0; i < 6; i++) { b.tilt = 1 - i * 0.25; q.it.back(); (q as unknown as { seats(h: object, c: boolean): void }).seats({ player: r.p }, true); gap = Math.max(gap, Math.abs(r.p.y - b.seat(1).y)); } assert.ok(gap < 0.5 && r.p.y < y0 - 20, `${off} px from its middle he is left behind by ${gap.toFixed(0)} px`); }
+});
+
 test('THE KNOT CALLS: he goes about on a new storey and has not come by its knot, so nothing follows him: a small light goes from him to it, again and again; who only stands there is left alone', () => {
   const { r, q } = open('under', 'normal'), K = q.row.knots.findIndex((k) => k.floor === S98.stair), lights = (pad: (k: number) => object, secs: number) => { let n = 0, was = false, end = 0; for (let k = 0; k < secs * 30; k++) { r.frame(pad(k)); const g = q.it.guide; if (g && !was) n++; if (g) end = g.x; was = !!g; } return { n, end }; };
   r.stand(S98.x0 + 425, S98.stair); // (on the ledge beside its vine)
