@@ -13,8 +13,8 @@
  *      a TAIL    a big one with `tail` sits up on the ledge; Pokey holds the coat up to him from below; he falls asleep up there, and his tail slides down: a climb
  *      a PILE    little ones with `pile`: whoever has a coat trots to the wall and lies down, the second on top of the first: robbers make the stairs
  *      a LIFT    a big one with `lifts`: his small one has a coat now, he himself has none, and smiles: he cups his paws, and lifts Pokey up
- *   LITTLE ONES GRAB  a hump in the ash, there to see: ears and a nose. He comes near: it shivers (a warning), and out he pops, for a moment. In a coat: he has it. Bare: a bump, and a heart (Easy: only
- *              the bump). Easy: with nothing in his paws he waits, up, till Pokey is gone. A hop goes over him.
+ *   LITTLE ONES GRAB  a hump in the ash, there to see: ears and a nose. He comes near: it shivers (a warning), and out he pops, for a moment. In a coat: he has it. Bare: a bump: a fright, and a hop
+ *              back to where he came from; no heart (the lead, 12-29). Easy: with nothing in his paws he waits, up, till Pokey is gone. A hop goes over him.
  *   WHO HAS IT  sighs, puts it on, lies down and sleeps for good.
  *   AND THEN   Pokey steps aside, to where he goes on (the best face of the level stays free), looks down at his shorts, and then at us. The first time he is held for it, after that only if he stands.
  *   WHO SLEEPS IS A STEP AND A PATCH OF SHADE, where he lay in the ash. So who gets the coat is a choice: jump over the greedy ones, and bring it to the one by the ledge.
