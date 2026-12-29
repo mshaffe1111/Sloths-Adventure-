@@ -5,7 +5,7 @@
  *   - HE FOLLOWS AT ONCE along that line, slower than Pokey runs, and comes to a stop short of him
  *   - WHO KEEPS MOVING LEADS HIM; WHO STANDS IS LOOKED AT: he rears only before one who has stood for a moment near by, and strikes only where Pokey stood then. His body never hurts
  *   - SO MANY TIMES ROUND, either way, and the next strike stops a hand short: gk! That is the round
- *   - NOBODY IS STUCK: no more of a turn for a while, and Dot flies round the bough and he turns his head after her; a while longer, and he goes after her once round by himself (Easy)
+ *   - NOBODY IS STUCK: no more of a turn for a while, and Dot flies round the bough and he turns his head after her; a while longer, and he goes after her once round by himself (on Normal only for one who has been trying to get round)
  * Pure; no stage, no picture. pieces/knotPiece.ts plays it, direct/lay.ts Beat.knot lays it
  */
 export interface Pt { x: number; y: number }
@@ -18,7 +18,7 @@ export const KNOT = {
   /** he rears from this near (px), so long (s), strikes so far beyond, is back after so long; then nothing for so long */ rears: 150, rear: { normal: 1.2, easy: 1.9 }, bite: 34, out: 0.13, back: 0.35, rest: { normal: 1.1, easy: 1.8 },
   /** the first one of all falls short by itself: so one sees what he does before it can cost anything */ free: 1,
   /** wound up: he strains, so long till it gives (s); his head is short of Pokey by this at the least (px) */ gk: 1.5, short: 80,
-  /** no more of a turn than this (of one) in so long (s): Dot goes round, and he looks after her; and so long: he goes after her himself */ gain: 0.2, dot: { normal: 20, easy: 20 }, leads: { normal: Infinity, easy: 40 }, lap: 3.2,
+  /** no more of a turn than this (of one) in so long (s): Dot goes round, and he looks after her; and so long: he goes after her himself (a second time after half as long) */ gain: 0.2, dot: { normal: 20, easy: 20 }, leads: { normal: 45, easy: 40 }, lap: 3.2, /** on Normal only for one who tries: he has been so much of a turn to and fro since anything came of it (who hops at the wall, or stands, has not) */ tries: 0.6,
 } as const;
 const cross = (a: Pt, b: Pt, c: Pt) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x), dist = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y);
 
@@ -49,11 +49,24 @@ export class Leash {
   /** the line as far as `n` px from its fixed end */
   upTo(n: number): Pt[] { const out: Pt[] = [this.from], l = this.line; let left = Math.max(0, n); for (let i = 1; i < l.length; i++) { const d = dist(l[i - 1], l[i]); if (d >= left) { const k = d ? left / d : 0; out.push({ x: l[i - 1].x + (l[i].x - l[i - 1].x) * k, y: l[i - 1].y + (l[i].y - l[i - 1].y) * k }); return out; } out.push(l[i]); left -= d; } return out; }
 }
+/** ROUND THE WOOD, never through it: Pokey may hop up through a bough from below, a line cannot. From `at` (where he is held to be) to `to`: in the wood it slides along the side he came from; out of it on another side, it is the shorter way round */
+/* (2 px clear of the corners the line bends at, or it cannot be told on which side of one it passed) */
+export function round(at: Pt, to: Pt, boughs: readonly Bough[], off: number): Pt[] {
+  for (const b of boughs) {
+    const o = off + 2, X0 = b.x0 - o, X1 = b.x1 + o, Y0 = b.y - o, Y1 = b.y + b.thick + o, inside = to.x > X0 && to.x < X1 && to.y > Y0 && to.y < Y1;
+    // (which side `at` is on: over, under, or beside it)
+    const over = at.y <= Y0, under = at.y >= Y1, side = over || under ? 0 : at.x <= (X0 + X1) / 2 ? -1 : 1;
+    if (inside) return [side ? { x: side < 0 ? X0 : X1, y: to.y } : { x: to.x, y: over ? Y0 : Y1 }];
+    let meets = false; const n = Math.ceil(dist(at, to) / 4); for (let i = 1; i < n && !meets; i++) { const x = at.x + ((to.x - at.x) * i) / n, y = at.y + ((to.y - at.y) * i) / n; meets = x > X0 && x < X1 && y > Y0 && y < Y1; } if (!meets) continue;
+    const by = (x: number): Pt[] => { const a = at.y <= Y0 ? [{ x, y: Y0 }] : at.y >= Y1 ? [{ x, y: Y1 }] : [], z = to.y <= Y0 ? [{ x, y: Y0 }] : to.y >= Y1 ? [{ x, y: Y1 }] : []; return [...a, ...z, to]; }, long = (w: Pt[]) => w.reduce((s, q, i) => s + dist(q, i ? w[i - 1] : at), 0), l = by(X0 - 1), z = by(X1 + 1); return long(l) < long(z) ? l : z;
+  }
+  return [to];
+}
 export interface Him extends Pt { grounded: boolean }
 export type KnotEvent = { what: 'turn' | 'back' | 'rears' | 'strikes' | 'bites' | 'misses' | 'gk' | 'tied' | 'dot' | 'leads' };
 export class Knot {
   readonly set: 'normal' | 'easy'; readonly leash: Leash; /** so much of him is out (px), of all of him */ out = 0; readonly long: number; t = 0;
-  mode: 'follows' | 'rears' | 'strikes' | 'back' | 'gk' | 'tied' = 'follows'; since = 0; private rest = 0.8; aim: Pt = { x: 0, y: 0 }; private strikes = 0; /** how often round (either way), told and best */ round = 0; private told = 0; private best = 0; private slow = 0; private on = 0; /** Dot has gone round for him, this while */ private shown = false; private readonly was: number[] = []; private ang: number;
+  mode: 'follows' | 'rears' | 'strikes' | 'back' | 'gk' | 'tied' = 'follows'; since = 0; private rest = 0.8; aim: Pt = { x: 0, y: 0 }; private strikes = 0; /** how often round (either way), told and best */ round = 0; private told = 0; private best = 0; private slow = 0; private led = 0; /** so often round he has been: that is done, and stays done, though he steps back before the last of it is pulled tight */ private done = false; private least = 0; private most = 0; private on = 0; /** Dot has gone round for him, this while */ private shown = false; private readonly was: number[] = []; private ang: number;
   /** Dot, going round the bough before him: so far round (0..1), or -1; and whether he goes after her */ dot = -1; leads = false; private from = 0;
   constructor(readonly row: KnotRow, easy: boolean, him: Pt) {
     this.set = easy ? 'easy' : 'normal'; this.leash = new Leash(row.hole, him, row.boughs, KNOT.off); this.ang = this.angle(him);
@@ -75,21 +88,22 @@ export class Knot {
   dotAt(u = this.dot): Pt { const b = this.row.boughs[0], m = this.mid(), a = this.from + u * 2 * Math.PI * Math.sign(this.round || 1); return { x: m.x + Math.cos(a) * ((b.x1 - b.x0) / 2 + 74), y: m.y + Math.sin(a) * 92 }; }
   step(dt: number, him: Him): { out: KnotEvent[]; bites: boolean } {
     const out: KnotEvent[] = []; this.t += dt; this.since += dt; if (this.mode === 'tied') return { out, bites: false };
-    // (whom he follows: Pokey; or, when nothing comes of it for a long while on Easy, Dot once round)
+    // (whom he follows: Pokey; or, when nothing comes of it for a long while, Dot once round)
     let who: Pt = him; const lap = this.dot >= 0;
-    if (lap) { this.dot += dt / KNOT.lap; if (this.leads) who = this.dotAt(Math.min(1, this.dot)); if (this.dot >= 1) { if (this.leads) { this.slow = 0; this.shown = false; } this.dot = -1; this.leads = false; } }
+    if (lap) { this.dot += dt / KNOT.lap; if (this.leads) who = this.dotAt(Math.min(1, this.dot)); if (this.dot >= 1) { if (this.leads) { this.slow = 0; this.shown = false; this.best = Math.abs(this.round); } this.dot = -1; this.leads = false; } }
     this.was.push(him.x); if (this.was.length > KNOT.stands / dt) this.was.shift(); const stands = this.t > KNOT.stands && this.was.every((x) => Math.abs(x - him.x) < KNOT.still);
-    this.leash.lead(who); const a = this.angle(who); let d = a - this.ang; d -= Math.round(d / (2 * Math.PI)) * 2 * Math.PI; this.ang = a; this.round += d / (2 * Math.PI);
+    for (const q of round(this.leash.end, who, this.row.boughs, KNOT.off)) { this.leash.lead(q); const a = this.angle(q); let d = a - this.ang; d -= Math.round(d / (2 * Math.PI)) * 2 * Math.PI; this.ang = a; this.round += d / (2 * Math.PI); }
     const n = Math.abs(this.round), full = Math.floor(n + 0.02);
     if (full > this.told) out.push({ what: 'turn' }); else if (full < this.told && n < this.told - 0.15) out.push({ what: 'back' }); if (full > this.told || n < this.told - 0.15) this.told = full;
-    if (n > this.best + KNOT.gain) { this.best = n; this.slow = 0; this.shown = false; } else { this.best = Math.min(this.best, n + 2 * KNOT.gain); this.slow += dt; }
-    if (!lap && this.mode === 'follows' && n < this.turns) { const go = this.slow > KNOT.leads[this.set]; if (go || (this.slow > KNOT.dot[this.set] && !this.shown)) { this.shown = true; this.dot = 0; this.leads = go; this.from = this.angle(him); out.push({ what: go ? 'leads' : 'dot' }); } }
+    if (n > this.best + KNOT.gain) { this.best = n; this.slow = 0; this.shown = false; } else this.slow += dt; // (against the best he ever got: who goes most of the way round and back, over and over, is stuck too)
+    if (!this.slow) this.least = this.most = this.round; this.least = Math.min(this.least, this.round); this.most = Math.max(this.most, this.round); const tries = this.set === 'easy' || this.most - this.least >= KNOT.tries;
+    if (!lap && this.mode === 'follows' && !this.done) { const go = tries && this.slow > KNOT.leads[this.set] / (this.led ? 2 : 1); if (go || (this.slow > KNOT.dot[this.set] && !this.shown)) { this.shown = true; this.dot = 0; this.leads = go; if (go) this.led++; this.from = this.angle(him); out.push({ what: go ? 'leads' : 'dot' }); } }
     // HE COMES: along the line, and no further than he is long
     // (the last turn is closed: he has him now! All there is of him shoots out, right up to Pokey, and ends a hand short)
-    const all = this.leash.length, wound = n >= this.turns && !this.leads; if (wound && !this.last) this.last = { left: Math.max(0, this.long - this.out), far: Math.max(1, all - this.out - KNOT.short), t: this.t }; if (!wound && this.mode === 'follows') this.last = null;
+    const all = this.leash.length, wound = (this.done ||= n >= this.turns) && !this.leads; if (wound && !this.last) this.last = { left: Math.max(0, this.long - this.out), far: Math.max(1, all - this.out - KNOT.short), t: this.t }; if (!wound && this.mode === 'follows') this.last = null;
     const want = Math.min(all - (wound ? KNOT.short : KNOT.near), wound ? Infinity : this.long);
     if (this.mode === 'follows') {
-      this.out = want < this.out ? Math.max(0, want) : Math.min(want, this.out + KNOT.fast[this.set] * (n >= this.turns ? KNOT.dash : 1) * dt); this.rest -= dt; const far = all - this.out, bent = this.leash.upTo(this.out).length !== this.leash.line.length;
+      this.out = want < this.out ? Math.max(0, want) : Math.min(want, this.out + KNOT.fast[this.set] * (this.done ? KNOT.dash : 1) * dt); this.rest -= dt; const far = all - this.out, bent = this.leash.upTo(this.out).length !== this.leash.line.length;
       if (wound && (far < KNOT.short + 60 || this.t - this.last!.t > 1.6)) { this.on = Math.max(0, Math.min(64, far - KNOT.short)); this.aim = { ...him }; this.go('gk'); out.push({ what: 'gk' }); }
       else if (!this.leads && !bent && stands && far < KNOT.rears && this.rest <= 0) { this.aim = { x: him.x, y: him.y }; this.go('rears'); out.push({ what: 'rears' }); }
     } else if (this.mode === 'rears') { this.out = Math.min(this.out, Math.max(0, all)); if (this.since >= KNOT.rear[this.set]) { const h = this.leash.upTo(this.out).at(-1)!, d = dist(h, this.aim), free = this.strikes++ < KNOT.free, reach = free ? Math.max(0, d - KNOT.short) : Math.min(d, KNOT.rears + KNOT.bite); this.aim = { x: h.x + ((this.aim.x - h.x) * reach) / Math.max(1, d), y: h.y + ((this.aim.y - h.y) * reach) / Math.max(1, d) }; this.go('strikes'); out.push({ what: 'strikes' }); } }
