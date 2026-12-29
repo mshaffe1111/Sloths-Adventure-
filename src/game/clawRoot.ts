@@ -13,6 +13,8 @@ export const CLAW = {
   press: 0.2,
   /** round to the underside, and back on top (s) */
   roll: 0.34,
+  /** [ENG-W9FIRE] ... on a branch a tap flips him on: quicker, and quickest as it begins (Matt, 12-28: "it's not reactive enough") */
+  flip: 0.17,
   /** round a round end (s) */
   round: 0.46,
   /** how fast he creeps under it (px/s), unless the row says */
@@ -27,8 +29,13 @@ export const CLAW = {
   over: 12,
   under: 30,
   past: ROPE_GRAB,
+  /** [ENG-W9FIRE] UP BY A TAP where he cannot stand (a stump stands there, or the bark is gone): on the nearest place he can, up to so far off (px), going over to it at least this fast (px/s). Nothing so near: he bumps his head, so long, so high (s, px). A tap is never
+   *  dead (READ-2 and the lead, 12-28: five taps under a stump, none did anything; and up through a hole he came down in the same fire) */
+  beside: 118, goes: 620, bump: 0.24, bumps: 11,
   /** after a hop off, this long before he may take hold of the same root again (s). After a drop he chose: not until he has stood, or held something else */
   again: 0.4,
+  /** [ENG-W9FIRE] he lets go of a branch onto what lies no further under his feet than this (px); walking on at its end over another branch he does so after this (s) */
+  lets: 240, ends: 0.12,
 } as const;
 
 /** what a line may teach of it (Say.does): under it, back up on top, round its end, taken from the air (`claw-below`: and he had hopped up to it, from footing lower than its underside), let go of one to the next */
@@ -46,6 +53,11 @@ export interface ClawRoot {
   roll?: true;
   /** the floors its top is laid as: where nothing stands on it (clawTops). Unset: one floor, `id`, from end to end */
   tops?: ReadonlyArray<{ id: number; x0: number; x1: number }>;
+  /** [ENG-W9FIRE] A TAP flips him, over or under, and is never a punch on it (World 9's branches); and its top is laid in pieces about so wide (px), each its own floor: one may fall off (emberBranch.ts) */
+  tap?: true;
+  slice?: number;
+  /** [ENG-W9FIRE] it is somebody (stickInsect.ts): it holds itself up, may move, and is drawn by its own piece */
+  alive?: true;
   /** he may take hold of it from the air */
   catch?: true;
   /** the ends he can go round */
@@ -57,6 +69,8 @@ export interface ClawRoot {
    *  trunk that goes up out of the picture (solid too: no way past on top). `from` and `trunk` may both be given */
   from?: 'left' | 'right' | 'both';
   trunk?: { x0: number; x1: number };
+  /** [ENG-W9FIRE] now, while he plays: it is hidden, or on its way: nothing to catch (one that is somebody, stickInsect.ts) */
+  off?: boolean;
   /** or, high in a climb, that end GROWS OUT of what stands right beside it: a stilt (StiltRoot), or the side of a big solid root or a bank. Nothing solid is
    *  added over or under it, so it cuts no storey */
   grows?: 'left' | 'right' | 'both';
@@ -131,11 +145,12 @@ export const stiltFaults = (rows: readonly StiltRoot[]): string[] => rows.flatMa
 ]);
 
 /** where he can stand on it: its top but for what stands on it. (A floor run on under a tree let Easy's kinder landing put him inside the wood, 12-23) */
-export function clawTops(r: Pick<ClawRoot, 'x0' | 'x1' | 'stumps' | 'trunk'>): Array<[number, number]> {
+export function clawTops(r: Pick<ClawRoot, 'x0' | 'x1' | 'stumps' | 'trunk' | 'slice'>): Array<[number, number]> {
   const out: Array<[number, number]> = [];
   let x = r.x0;
   for (const q of [...(r.stumps ?? []), ...(r.trunk ? [r.trunk] : [])].sort((a, b) => a.x0 - b.x0)) { if (q.x0 - x >= 24) out.push([x, q.x0]); x = Math.max(x, q.x1); }
   if (r.x1 - x >= 24) out.push([x, r.x1]);
+  if (r.slice) return out.flatMap(([a, b]) => { const n = Math.max(1, Math.round((b - a) / r.slice!)); return Array.from({ length: n }, (_, i): [number, number] => [a + ((b - a) * i) / n, a + ((b - a) * (i + 1)) / n]); });
   return out;
 }
 /** is this floor one of its tops? */
@@ -179,7 +194,7 @@ export function clawRootFaults(rows: readonly ClawRoot[], platforms: ReadonlyArr
   for (const r of rows) {
     const at = `the claw root at x ${Math.round(r.x0)}`;
     if (r.x1 - r.x0 < 60) out.push(`${at}: ${Math.round(r.x1 - r.x0)} px long, under 60`);
-    if (!r.from && !r.trunk && !r.grows) out.push(`${at}: held up by nothing: say \`from\` (it arches down at that end), \`trunk\`, or \`grows\` (out of a stilt or a big root beside it)`);
+    if (!r.from && !r.trunk && !r.grows && !r.alive) out.push(`${at}: held up by nothing: say \`from\` (it arches down at that end), \`trunk\`, or \`grows\` (out of a stilt or a big root beside it)`);
     for (const end of [-1, 1] as const) if (r.grows === 'both' || r.grows === (end < 0 ? 'left' : 'right')) {
       const side = end < 0 ? 'left' : 'right';
       if (!r.grown?.some((g) => g.end === end)) out.push(`${at}: its ${side} end (x ${Math.round(end < 0 ? r.x0 : r.x1)}) grows out of nothing: no stilt there with ${GROW.over} px of it over and under the root, and no solid side ${GROW.wall} px tall or more within ${GROW.wallGap} px`);
@@ -224,9 +239,15 @@ export interface ClawState {
   x: number;
   /** the thumb has been off "down" since he came: from now on down lets go */
   fresh: boolean;
+  /** [ENG-W9FIRE] where its left end was a step ago: one that moves takes him with it */
+  at?: number;
+  /** [ENG-W9FIRE] going up beside what stands over him: from where, to where, and for how long (s) */
+  aside?: { from: number; to: number; s: number };
+  /** [ENG-W9FIRE] how long since he bumped his head (s) */
+  bump?: number;
 }
 
-export type ClawEvent = 'top' | 'drop' | 'hop' | null;
+export type ClawEvent = 'top' | 'drop' | 'hop' | 'bump' | null;
 export interface ClawPlace { x: number; y: number; vx: number; event: ClawEvent; /** 'hop': the way he goes */ hop: -1 | 0 | 1 }
 
 const ease = (u: number): number => u * u * (3 - 2 * u);
@@ -237,9 +258,9 @@ export const roundsAt = (r: ClawRoot, end: -1 | 1): boolean => r.round === 'both
 export const clawSpan = (r: ClawRoot): readonly [number, number] => [r.x0 + (roundsAt(r, -1) ? 0 : CLAW.tip), r.x1 - (roundsAt(r, 1) ? 0 : CLAW.tip)];
 
 /** where his feet are, `u` of the way from the top (0) to the underside (1) of `r`: straight round at `x`, or round an `end` */
-export function clawPlace(r: ClawRoot, mode: ClawState['mode'], u: number, x: number, end: -1 | 1): { x: number; y: number } {
+export function clawPlace(r: ClawRoot, mode: ClawState['mode'], u: number, x: number, end: -1 | 1, to: -1 | 1 = 1): { x: number; y: number } {
   if (mode === 'under') return { x, y: underY(r) };
-  const k = ease(Math.max(0, Math.min(1, u)));
+  const v = Math.max(0, Math.min(1, u)), k = r.tap && mode === 'roll' ? (to > 0 ? 1 - (1 - v) ** 2.2 : v ** 2.2) : ease(v);
   const y = r.y + (underY(r) - r.y) * k;
   if (mode === 'roll') return { x, y };
   return { x: (end < 0 ? r.x0 : r.x1) + end * CLAW.out * Math.sin(k * Math.PI), y };
@@ -253,6 +274,9 @@ export function clawUnder(r: ClawRoot, x: number, held: number): ClawState | nul
   return { root: r.id, mode: 'roll', to: 1, u: 0, end, x, fresh: false };
 }
 
+/** [ENG-W9FIRE] a tap on a branch that takes one: straight round to the other side, now */
+export const clawTap = (r: ClawRoot, x: number): ClawState => ({ root: r.id, mode: 'roll', to: 1, u: 0, end: 1, x: Math.max(r.x0, Math.min(r.x1, x)), fresh: false });
+
 /** in the air: his feet were at `from`, are at `to`. Does he take hold? */
 export function clawCatch(r: ClawRoot, from: { x: number; y: number }, to: { x: number; y: number }, pad: Pick<ClawPad, 'dir' | 'down'>): ClawState | null {
   if (!r.catch || pad.down || to.x < r.x0 - CLAW.past || to.x > r.x1 + CLAW.past) return null;
@@ -264,12 +288,20 @@ export function clawCatch(r: ClawRoot, from: { x: number; y: number }, to: { x: 
   return { root: r.id, mode: 'under', to: 1, u: 1, end: to.x > (r.x0 + r.x1) / 2 ? 1 : -1, x: to.x, fresh: !pad.down };
 }
 
+/** the nearest place to `x` along it where he can stand on top, first to the side he wants (`dir`); null: none near enough */
+export function clawBeside(r: ClawRoot, x: number, dir: -1 | 0 | 1, room: (x: number) => boolean): number | null {
+  for (let d = 0; d <= CLAW.beside; d += 2) for (const w of dir < 0 ? [-1, 1] : [1, -1]) { const q = x + w * d; if (q >= r.x0 && q <= r.x1 && room(q)) return q; }
+  return null;
+}
 /** one frame of holding on. Changes `s`; says where his feet are, and whether he left it. `room`: can he stand on top at x (nothing stands there)? */
 export function clawStep(r: ClawRoot, s: ClawState, pad: ClawPad, dt: number, room: (x: number) => boolean = () => true): ClawPlace {
   if (!pad.down) s.fresh = true;
-  const place = (event: ClawEvent, vx = 0, hop: -1 | 0 | 1 = 0): ClawPlace => ({ ...clawPlace(r, s.mode, s.u, s.x, s.end), vx, event, hop });
+  if (s.bump !== undefined && (s.mode !== 'under' || (s.bump += dt) >= CLAW.bump)) s.bump = undefined;
+  const place = (event: ClawEvent, vx = 0, hop: -1 | 0 | 1 = 0): ClawPlace => { const q = clawPlace(r, s.mode, s.u, s.x, s.end, s.to); return { x: q.x, y: q.y - (s.bump === undefined ? 0 : CLAW.bumps * Math.sin((Math.PI * s.bump) / CLAW.bump)), vx, event, hop }; };
   if (s.mode !== 'under') {
-    s.u += (s.to * dt) / (s.mode === 'roll' ? CLAW.roll : CLAW.round);
+    s.u += (s.to * dt) / (s.aside?.s ?? (s.mode === 'roll' ? (r.tap ? CLAW.flip : CLAW.roll) : CLAW.round));
+    // (beside it first, then up: he comes round where he will stand)
+    if (s.aside) { s.x = s.aside.from + (s.aside.to - s.aside.from) * ease(Math.min(1, (1 - s.u) * 1.5)); if (s.u <= 0) { s.x = s.aside.to; s.aside = undefined; } }
     if (s.to > 0 && s.u >= 1) {
       if (s.mode === 'round') s.x = s.end < 0 ? r.x0 : r.x1;
       Object.assign(s, { mode: 'under', u: 1 });
@@ -285,7 +317,11 @@ export function clawStep(r: ClawRoot, s: ClawState, pad: ClawPad, dt: number, ro
     if (pad.lean !== 0 || !r.roll) return place('hop', 0, pad.lean);
     // (back on top at the same x: caught out past an end, onto the end. Where something stands on it he stays as he is)
     const x = Math.max(r.x0, Math.min(r.x1, s.x));
-    if (room(x)) Object.assign(s, { mode: 'roll', to: -1, u: 1, x });
+    if (r.tap) {
+      const on = clawBeside(r, x, pad.dir, room); if (on === null) { s.bump = 0; return place('bump'); }
+      Object.assign(s, { mode: 'roll', to: -1, u: 1, x, aside: Math.abs(on - x) < 3 ? undefined : { from: x, to: on, s: Math.max(CLAW.flip, Math.abs(on - x) / CLAW.goes) } }); if (!s.aside) s.x = on;
+      s.u -= dt / (s.aside ? (s as { aside: { s: number } }).aside.s : CLAW.flip); if (s.aside) s.x = (s as { aside: { from: number; to: number } }).aside.from; // (it begins with the press, not a step after it)
+    } else if (room(x)) Object.assign(s, { mode: 'roll', to: -1, u: 1, x });
     return place(null);
   }
   if (pad.down && s.fresh) return place('drop');

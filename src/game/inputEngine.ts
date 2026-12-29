@@ -1,6 +1,7 @@
 import { KEY_THUMB, type FourWay, type FourWayDir, type ThumbReader } from './thumbs.ts';
 import { vibrate } from './haptics.ts';
 import type { InputState } from './types.ts';
+import type { BranchSide, BranchWay } from './branchThumb.ts'; // [ENG-W9FIRE]
 import { isEasy } from './difficulty.ts';
 import { FORGIVE } from './physics.ts';
 import { parseTouchVector } from './rules.ts';
@@ -70,6 +71,46 @@ export class InputEngine {
   public atVine = false;
   /** the engine says he stands inside a bush (or fern) a watcher's stretch hides him in: there a slide down hides him even mid-run */
   public inCover = false;
+  /** [ENG-W9FIRE] the engine says, every step: he is on a branch a tap flips him on (clawRoot.ts `tap`), on this side or going to it; null: on none. A thumb's word turns it at once, so the next one reads it true */
+  public branchSide: BranchSide | null = null;
+  /** ... and what a thumb has asked there since the engine last looked: over it, or under it; or never mind, he stays on the side he is on */
+  private branchAsk: BranchSide | 'stay' | 'drop' | null = null;
+  /** the engine says, every step: something comes at him on the side he is on */
+  public branchHot = false;
+  /** the recogniser: a finger lies on the glass whose tap or swipe may yet come */
+  public pressing: (() => boolean) | null = null;
+  /** [ENG-W9FIRE] the engine says, every step: he is where a pull down is as quick as a flick up (pullThumb.ts) */
+  public pulls = false;
+  private pullAsk: false | 'pull' | 'home' = false;
+  /** the recogniser: a finger lies where it pulled him down to */
+  public pullHeld: (() => boolean) | null = null;
+  /** ... one is on its way down that may yet be a pull */
+  public pullBegins: (() => boolean) | null = null;
+  /** `home`: it may only be a thumb that comes back from its own flick up */
+  public triggerPull(home = false) { if (!this.pulls && !this.downs) return; this.fresh(); this.pullAsk = home ? 'home' : 'pull'; }
+  /** (ENG-W5D) ... or as quick as one anywhere else: everywhere but on what he climbs */
+  public downs = false;
+  /** a thumb has pulled: `down` is held for him till the engine says so no more, whatever the finger does (the finger's own slide down is kept apart: touchDuck) */
+  private pulledDown = false;
+  private touchDuck = false;
+  public pullDown(on: boolean) {
+    if (on) { this.pulledDown = this.state.down = true; } else if (this.pulledDown) { this.pulledDown = false; if (!this.touchDuck) this.state.down = false; }
+  }
+  public takePull(): false | 'pull' | 'home' { const q = this.pullAsk; this.pullAsk = false; return q; }
+  public triggerBranch(way: BranchWay) {
+    if (!this.branchSide) return;
+    this.fresh();
+    const other: BranchSide = this.branchSide === 'top' ? 'under' : 'top', want: BranchSide = way === 'over' ? 'top' : way === 'under' ? 'under' : other;
+    if (way === 'drop') { this.branchAsk = 'drop'; return; }
+    this.branchAsk = way === 'back' ? 'stay' : want;
+    this.branchSide = want;
+  }
+  /** the engine takes it, once */
+  public takeBranch(): BranchSide | 'stay' | 'drop' | null { const q = this.branchAsk; this.branchAsk = null; return q; }
+  /** ... has a thumb asked him to turn, and the engine has not looked yet? (what steps before he does, a fire, counts it as begun) */
+  public branchTurns(): boolean { return this.branchAsk !== null && this.branchAsk !== 'stay' && this.branchAsk !== 'drop'; }
+  /** a press is on its way: a finger that may yet be one, or one the engine has not taken */
+  public branchPress(): boolean { return this.branchAsk !== null || !!this.pressing?.(); }
   /** the engine says, every frame: a mega punch can start (it is not cooling down), so a held thumb only announces one that will happen */
   public megaReady = true;
   /** who owns the thumbs (thumbs.ts), or null: the touch layer gives every finger to it and says nothing itself */
@@ -361,7 +402,7 @@ export class InputEngine {
     this.state.left = false;
     this.state.right = false;
     this.state.up = false;
-    this.state.down = false;
+    this.state.down = this.pulledDown = this.touchDuck = this.downs = false;
     this.state.jumpPressed = false;
     this.state.jumpLean = 0;
     this.state.jumpSlant = 0;
@@ -369,6 +410,9 @@ export class InputEngine {
     this.state.punchPressed = false;
     this.state.punchCancel = false;
     this.state.punchHold = 0;
+    this.branchSide = null;
+    this.branchAsk = null;
+    this.pulls = this.pullAsk = false;
     this.state.kickPressed = false;
     this.state.kickDir = 0;
     this.state.megaPunchPressed = false;
@@ -475,7 +519,8 @@ export class InputEngine {
    */
   public triggerTouchDuck(ducking: boolean) {
     this.fresh();
-    this.state.down = ducking;
+    this.touchDuck = ducking;
+    this.state.down = ducking || this.pulledDown;
   }
 
   /**
