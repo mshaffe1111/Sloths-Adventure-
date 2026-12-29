@@ -9,7 +9,7 @@ for n in T:
     i = Image.open(f'{f}/thing-{n}.png'); ax, ay = T[n][:2]
     if n.startswith('tail'): i = i.transpose(Image.ROTATE_90); ax, ay = 0, T[n][0]   # (lying: its top at the left)
     add(n, i, ax, ay, 1.0 if n == 'tile' else k) if n != 'tile' else P.append((n, i.resize((300, 264), Image.LANCZOS), 0, 0))
-c = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cloud.webp')).convert('RGBA'); c = Image.merge('RGBA', [b.point(lambda v, k=k: round(v * k)) for b, k in zip(c.split()[:3], (1., .955, .90))] + [c.getchannel('A')]); add('cloud', c, c.width / 2, c.height * .62)   # (9-2's cloud, ../w9-rise/smoke.py)
+c = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cloud.webp')).convert('RGBA'); c = Image.merge('RGBA', [b.point(lambda v, k=k: round(v * k)) for b, k in zip(c.split()[:3], (1., 1., 1.))] + [c.getchannel('A')]); add('cloud', c, c.width / 2, c.height * .62)   # (cloud.py)
 P.sort(key=lambda q: -q[1].height); W = 2048; x = y = h = 0; at = {}
 for n, i, ax, ay in P:
     if x + i.width + 4 > W: x, y, h = 0, y + h + 4, 0

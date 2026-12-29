@@ -40,7 +40,7 @@ def step(n, w, h, seed, cut):
         s.lay(RL * 1.1, np.clip(1.2 - np.abs(X - a - 3.4), 0, 1) * (Y > low) * .5 * np.clip(1 - (Y + h) / h, 0, 1), True)
     return s.save(n)
 if __name__ == '__main__':
-    I = [hole(), lump(), spur('spur', 5, 0), spur('spur-b', 9, 230)]; step('step', 208, 84, 3, 0); step('step-high', 192, 168, 6, 150); json.dump(AT, open(out + '/at.json', 'w')); L = Image.new('RGB', (2200, 1430), (120, 96, 124)); x = 10
+    I = [hole(), lump()]; step('step', 208, 84, 3, 0); step('step-high', 192, 168, 6, 150); json.dump(AT, open(out + '/at.json', 'w')); L = Image.new('RGB', (2200, 1430), (120, 96, 124)); x = 10
     for i in I[:2]: L.paste(i, (x, 10), i); x += i.width + 20
     x = 1300
     for i in I[2:]: i = i.resize((i.width // 2, i.height // 2)); L.paste(i, (x, 10), i); x += i.width + 10

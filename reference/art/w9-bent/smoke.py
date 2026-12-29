@@ -56,7 +56,8 @@ def sooty(n, pose, eye, shut):
     for ex, ey, q in eye:
         w = (np.clip((q - np.hypot(x - ex, (y - ey) * .86)) * 2 + .5, 0, 1) if not shut else np.clip((1.3 - np.abs(np.hypot(x - ex, y - ey + 4) - q * .8)) * 2 + .5, 0, 1) * (y > ey))[..., None]; c = c * (1 - w) + np.array((252, 248, 238.)) * w
         if not shut: w = np.clip((q * .46 - np.hypot(x - ex - q * .16, y - ey)) * 2 + .5, 0, 1)[..., None]; c = c * (1 - w) + np.array((30, 22, 26.)) * w
-    save(n, np.dstack([c, al * 255]), ax * 2, ay * 2, 2)
+    P_ = 14; c = np.pad(c, ((P_, P_), (P_, P_), (0, 0)), mode='edge'); a_ = np.pad(al[..., 0], P_); d = cv2.distanceTransform((a_ > .5).astype(np.uint8), cv2.DIST_L2, 5); gy, gx = np.gradient(cv2.GaussianBlur(a_, (0, 0), 5)); n_ = np.hypot(gx, gy) + 1e-4; lit = (.34 + .66 * np.clip((gy * .8 + gx * .6) / n_, 0, 1)) * np.exp(-((d - 3.) / 3.2) ** 2); c = c * (1 - lit[..., None] * .8) + np.array((250, 176, 128.)) * lit[..., None] * .8   # (one soft edge of the evening on him: he does not melt into the blue; the lead, 12-29)
+    save(n, np.dstack([c, a_ * 255]), (ax + P_ / 2) * 2, (ay + P_ / 2) * 2, 2)
 def eyes(n, shut):
     y, x = np.mgrid[0:120, 0:180].astype(np.float32) / 4; c = np.zeros((120, 180, 3), np.float32) + np.array((252, 248, 238.)); a = np.zeros((120, 180), np.float32)
     for cx in (13, 32):
