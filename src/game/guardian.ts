@@ -63,7 +63,7 @@ export interface GuardianRow {
   words: readonly GuardWord[];
   /** the end scene: when each of its moments comes, by name, and how long it is (s) */
   end: { moments: ReadonlyArray<readonly [at: number, what: string]>; lasts: number };
-  /** his or her own line on the card at the end (GuardianPiece.endCard, GuardCard.tsx; and storyBosses.ts `won` over the talk after it). Unset: no card in the game */
+  /** his or her own line on the card at the end (GuardianPiece.endCard, GuardCard.tsx; storyBosses.ts then has `won: ''`, so that the talk after it says the name alone). Unset: no card in the game */
   won?: string;
   /** the little windows beside his hearts: what lies in them (PageWindows.tsx). false: none */
   windows?: false;
@@ -249,6 +249,8 @@ export function guardianFaults(r: GuardianRow, story?: { won?: string }): string
   let was = 0; for (const [at, what] of r.end.moments) { if (at < was) out.push(`the end's moment "${what}" comes before the one before it`); if (at >= r.end.lasts) out.push(`the end's moment "${what}" comes after the end`); was = at; }
   if (r.end.lasts > 12) out.push('an end scene of more than 12 s');
   if (r.hearts === false && r.easyHearts) out.push('no hearts, and yet they go on Easy');
-  if (story && (story.won ?? 'VICTORY') !== (r.won ?? 'GOOD NIGHT')) out.push(`the card says "${story.won ?? 'VICTORY'}" (storyBosses.ts won) and the row "${r.won ?? 'GOOD NIGHT'}"`);
+  // (who has a line of his own has it on the card at the end of the level, and the talk after it says his name alone: nobody reads it twice)
+  if (story && r.won && story.won !== '') out.push(`"${r.won}" stands on the card at the end: the talk after it says his name alone (storyBosses.ts won: ''), and not "${story.won ?? 'VICTORY'}"`);
+  if (story && !r.won && (story.won ?? 'VICTORY') !== 'GOOD NIGHT') out.push(`the talk says "${story.won ?? 'VICTORY'}" (storyBosses.ts won), and he has no line of his own: GOOD NIGHT`);
   return out;
 }
