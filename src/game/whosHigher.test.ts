@@ -7,6 +7,7 @@ import { guardianFaults } from './guardian.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy } from './guardianPlay.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { SKY, type Sky, type SkyRound } from './whosHigher.ts';
+import { slices } from './whosHigherArt.ts';
 
 const DT = 1 / 30, F = EAGLE_SKY.floor, BOTH = ['normal', 'easy'] as const;
 type Pad = Parameters<ReturnType<typeof guardianToy>['sim']['frame']>[0];
@@ -88,4 +89,9 @@ test('ROUND TWO IS NO PLACE TO REST: 4 s of standing still bring her shadow and 
 test('THE EGG never falls on a head that only stands there: 90 px beside it or more, from every place; and whatever of him it touches has it', () => {
   for (const s of BOTH) for (let x = 60; x <= 840; x += 60) { const t = toy(s, 2); t.run(1); t.p.x = x; t.run(8, {}, () => t.S.egg.mode === 'falls'); assert.ok(Math.abs(t.S.egg.to - t.p.x) >= 90, `${x}: ${t.S.egg.to}`); }
   for (const s of BOTH) for (const dx of [-55, 55]) for (const pad of [{}, { press: true, jump: true }] as Pad[]) { const t = toy(s, 2); t.run(8, {}, () => t.S.egg.mode === 'falls'); let first = true; t.run(9, () => { t.p.x = t.S.egg.to + dx; if (t.S.egg.h < 170 && first) { first = false; return pad; } return {}; }, () => t.S.egg.mode !== 'falls'); assert.equal(t.S.egg.mode, 'his', `${s} ${dx}`); }
+});
+test('THE WIND IS DRAWN TO ITS END, whatever the clock says: slices join, none is empty, and there are few of them (a seam on the edge of a slice once stopped the page for good)', () => {
+  const h = 440, near = [0, 1e-13, -1e-13, 1e-9, -1e-9, 0.005, -0.005, 0.3]; for (let i = 0; i <= 44; i++) for (const e of near) for (const [a, b] of [[700, 708], [708, 1100], [760, 1100], [200, 1100]]) {
+    const all = slices(a, b, a + i * 10 + e, h); assert.ok(all.length > 0 && all.length <= 4, `${all.length}`); let y = a; for (const [at, d, from] of all) { assert.ok(Math.abs(at - y) < 1e-9 && d >= 0.0099 && from >= 0 && from + d <= h + 0.011); y += d; } assert.ok(Math.abs(y - b) <= 0.011, `${y} ${b}`);
+  }
 });

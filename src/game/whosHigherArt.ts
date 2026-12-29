@@ -40,12 +40,17 @@ function shadow(c: G, S: Sky, F: number) {
   // (a bird from above, lying on the ground: body, two wings with fingers, a tail)
   c.beginPath(); c.moveTo(0, -11); for (const s of [1, -1]) { if (s < 0) c.lineTo(0, 12); c.moveTo(0, -11); c.quadraticCurveTo(s * k * 0.8, -15, s * k * 1.5, -5); c.lineTo(s * k * 1.24, -2); c.lineTo(s * k * 1.4, 3); c.lineTo(s * k * 1.12, 3); c.lineTo(s * k * 1.2, 9); c.quadraticCurveTo(s * k * 0.7, 7, 0, 12); c.closePath(); } c.fill(); c.restore();
 }
+/** from a to b, out of a picture h high that repeats from `zero` on: each piece's place, its height, and where in the picture it begins. (A seam that fell on the edge of a slice, but for the last digit of a number, left a step of nothing, again and
+ *  again: the page stood still for good. The draw check found it, 12-29. Nothing here is shorter than a hundredth of a px) */
+export function slices(a: number, b: number, zero: number, h: number): Array<[y: number, d: number, from: number]> {
+  const out: Array<[number, number, number]> = []; for (let y = a; y < b - 0.01; ) { let q = (((y - zero) % h) + h) % h; if (h - q < 0.01) q = 0; const d = Math.min(b - y, h - q); out.push([y, d, q]); y += d; } return out;
+}
 /** a wind: 4-6's, running up. Its top runs out into the crown, in thin slices: no edge there */
 function wind(c: G, im: HTMLImageElement, x: number, F: number, top: number, t: number, lasts: number, clock: number, half: number, cut: boolean) {
   const k = Math.min(1, t * 4) * Math.max(0, Math.min(1, (lasts + 0.4 - t) * 2)); if (k <= 0 || top < 20) return; const w = half * 2, h = 2 * w, crown = Math.min(top * 0.5, w * 0.6), off = (clock * 330) % h, W = HALL.wake, head = F - top + (cut ? 0 : crown * 0.45), soft = Math.min(top * 0.4, cut ? 26 : 88), g = c.createLinearGradient(x - half, 0, x + half, 0); c.save();
   // (the air in it is brighter than the air beside it)
   g.addColorStop(0, 'rgba(120,214,206,0)'); g.addColorStop(0.2, 'rgba(120,214,206,.36)'); g.addColorStop(0.8, 'rgba(120,214,206,.36)'); g.addColorStop(1, 'rgba(120,214,206,0)'); c.fillStyle = g;
-  const band = (a: number, b: number, alpha: number) => { c.globalAlpha = alpha * k; c.fillRect(x - half, a, w, b - a); for (let y = a; y < b - 0.01; ) { const q = (((y - F + off) % h) + h) % h, d = Math.min(b - y, h - q); c.drawImage(im, W.x, W.y + (q / h) * W.h, W.w, (d / h) * W.h, x - half, y, w, d); y += d; } };
+  const band = (a: number, b: number, alpha: number) => { c.globalAlpha = alpha * k; c.fillRect(x - half, a, w, b - a); for (const [y, d, q] of slices(a, b, F - off, h)) c.drawImage(im, W.x, W.y + (q / h) * W.h, W.w, (d / h) * W.h, x - half, y, w, d); };
   const N = 11; for (let i = 0; i < N; i++) { const u = (i + 0.5) / N; band(head + (soft * i) / N, head + (soft * (i + 1)) / N, 0.92 * u * u * (3 - 2 * u)); } band(head + soft, F, 0.92);
   c.globalAlpha = 0.92 * k; if (!cut) put(c, im, 'crown', x - half * 1.1, F - top - crown * 0.35, w * 1.1, crown * 1.2); c.restore();
 }

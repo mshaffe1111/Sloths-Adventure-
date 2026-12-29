@@ -31,7 +31,7 @@ const skyOf = (g: { rounds: readonly unknown[] }) => (g.rounds[0] as SkyRound).S
 export const EAGLE_CAST: GuardianCast = {
   rounds: (row, easy) => { const two = row.rounds[1], S = new Sky(EAGLE_SKY, easy ? SKY.easy : SKY.normal, easy, (easy ? two.easyNeed : undefined) ?? two.need ?? row.need); return [0, 1, 2].map((i) => new SkyRound(i, S)); },
   // (the chick's one word hangs at the egg: it is on his head)
-  mouth: (g) => { const S = skyOf(g); if (g.word?.word.text === MAMA) return { x: S.egg.x, y: F - S.egg.h - 72, head: { x0: S.egg.x - 28, x1: S.egg.x + 28, y: F - S.egg.h - 30 } }; const sat = S.rider || S.shy > 0, x = S.x + S.d * (sat ? 150 : S.mode === 'down' ? -60 : 60), y = F - S.h - (sat ? 20 : 34); /* (with him on her back her words stand before her, never over him) */ return { x, y, head: { x0: x - 44, x1: x + 44, y: y + 40 } }; },
+  mouth: (g) => { const S = skyOf(g); if (g.word?.word.text === MAMA) return { x: S.egg.x, y: F - S.egg.h - 72, head: { x0: S.egg.x - 28, x1: S.egg.x + 28, y: F - S.egg.h - 30 } }; const sat = S.rider || S.shy > 0, x = S.x + (sat ? S.side * 150 : S.d * (S.mode === 'down' ? -60 : 60)), y = F - S.h - (sat ? 20 : 34); /* (with him on her back her words stand before her, never over him) */ return { x, y, head: { x0: x - 44, x1: x + 44, y: y + 40 } }; },
   // (him, her, and the wind she has left: from the floor to over the highest he can come. The whole height all the time, so nothing jumps)
   look(g, p, v) {
     const S = skyOf(g), up = v.h > v.w, most = up ? 480 : 900, far = up ? 620 : 900, xs = [p.x - 40, p.x + 40], add = (a0: number, a1: number, m = most) => { const a = Math.min(xs[0], a0), z = Math.max(xs[1], a1); if (z - a <= m) { xs[0] = a; xs[1] = z; } };
