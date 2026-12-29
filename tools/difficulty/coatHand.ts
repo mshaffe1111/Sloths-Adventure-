@@ -17,6 +17,8 @@ export function play(s: 'normal' | 'easy', who: string, seed: number, o: { set?:
   const coat = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'coat') as unknown as Coat, hand = coatHand(who, seeded(seed * 7919));
   if (o.set) { sim.frame({}); o.set(sim, coat); }
   const t0 = sim.t, up: number[] = [], late = Math.round((o.lag ?? 0) / DT), queue: Move[] = [];
+  /** where each heart went, and by what */
+  const hurts: string[] = [];
   let held = 0, second = -1, high = false, lost = 0, hp = sim.p.hp, still = 0, most = 0, was = 0, quiet = 0, longest = 0, seen = coat.log.length;
   const there = () => (o.upTo !== undefined ? sim.p.grounded && T.floors.findIndex((f) => f.y === sim.p.y) >= o.upTo : sim.p.x >= T.exit.x - 40);
   while (!there() && sim.t - t0 < (o.secs ?? 300)) {
@@ -28,12 +30,12 @@ export function play(s: 'normal' | 'easy', who: string, seed: number, o: { set?:
     if (m.climb) { pad.up = true; held = 0; }
     if (held > 0) { pad.jump = true; pad.press ||= high && --second === 0; held--; }
     sim.frame(pad);
-    if (sim.p.hp < hp) lost += hp - sim.p.hp; hp = sim.p.hp;
+    if (sim.p.hp < hp) { lost += hp - sim.p.hp; const n = T.floors.findIndex((q) => sim.p.x >= q.x0 && sim.p.x <= q.x1 && Math.abs(q.y - sim.p.y) < 60); hurts.push(`${T.floors[n]?.name ?? '?'} ${Math.round(sim.p.x - (T.floors[n]?.x0 ?? 0))} ${coat.log.at(-1)?.what === 'bump' ? 'bump' : 'burnt'} at ${Math.round(sim.t - t0)} s, ${sim.p.hp} left`); } hp = sim.p.hp;
     still = Math.abs(sim.p.x - was) < 0.5 && sim.p.grounded ? still + DT : 0; most = Math.max(most, still); was = sim.p.x;
     quiet = coat.log.length === seen ? quiet + DT : 0; seen = coat.log.length; longest = Math.max(longest, quiet);
     const k = T.floors.findIndex((f) => f.y === sim.p.y && sim.p.grounded); if (k > up.length) up.push(Math.round(sim.t - t0));
   }
-  return { ok: there(), t: sim.t - t0, x: sim.p.x, lost, up, coats: coat.log.filter((e) => e.what === 'mud').length, takes: coat.log.filter((e) => e.what === 'takes' || e.what === 'given').length, robbed: coat.log.filter((e) => e.what === 'takes' && T.coat.hunters[e.who].who === 'small').length, most, longest };
+  return { ok: there(), t: sim.t - t0, x: sim.p.x, lost, hurts, up, coats: coat.log.filter((e) => e.what === 'mud').length, takes: coat.log.filter((e) => e.what === 'takes' || e.what === 'given').length, robbed: coat.log.filter((e) => e.what === 'takes' && T.coat.hunters[e.who].who === 'small').length, most, longest };
 }
 type Move = { d: number; hop?: true; high?: true; up?: true; once?: true; climb?: true; /** a tap, down for so long (s) */ tap?: number };
 /** for the length of the level (wayHands.ts): the one who has understood, and the ordinary one */

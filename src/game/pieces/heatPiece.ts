@@ -1,8 +1,8 @@
 /**
  * pieces/heatPiece — HOT GROUND WITH SHADE on the piece hook (ENG-W9HEAT; heatGround.ts has the rule, heatArt.ts the look; direct/lay.ts Beat.hot and Beat.cools lay it). One a stage: it holds how
- * hot he is, slows him, sits him down, and lets him go the moment something cool has him. It never hurts him, and names no stage. `log`: what happened to him and when, for the tests.
+ * hot he is, slows him, sits him down, and lets him go the moment something cool has him. It never hurts him, but where a stretch says so (HotRow.burns: a heart as he sits down, on Normal only), and names no stage. `log`: what happened to him and when, for the tests.
  */
-import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { inW9, wearW9 } from '../w9Paint.ts';
 import { sound } from '../audio.ts';
 import { HEAT, HEAT_MOMENTS, coolFloors, coolX, inCool, nextCool, type HeatDoor, newHeatRun, onHot, paceOf, stepHeat, type CoolRow, type HeatEvent, type HeatRun, type HotRow } from '../heatGround.ts';
@@ -25,6 +25,9 @@ export class HeatPiece implements StagePiece, HeatDoor {
   /** his feet are on hot ground, and nothing cool has him */
   hot = false;
   readonly log: Array<{ t: number; x: number; what: Exclude<HeatEvent, null> }> = [];
+  /** (only a level with a stretch that burns has these two) */
+  readonly hurts?: () => PieceHurt | null; readonly neverOnEasy?: true;
+  private burnt: PieceHurt | null = null;
   private foot = -1;
   private fans = 0;
   /** what others said since my last step, and what holds now */
@@ -36,7 +39,7 @@ export class HeatPiece implements StagePiece, HeatDoor {
   private t = 0;
   /** the cool place that shimmers, and since when (game time) */
   show: { at: HotRow; t: number } | null = null;
-  constructor(readonly hots: readonly HotRow[], readonly cools: readonly CoolRow[], /** the ground that is not hot */ readonly plain: readonly HotRow[] = []) { askHeat(); }
+  constructor(readonly hots: readonly HotRow[], readonly cools: readonly CoolRow[], /** the ground that is not hot */ readonly plain: readonly HotRow[] = []) { askHeat(); if (hots.some((h) => h.burns)) { this.hurts = () => this.burnt; this.neverOnEasy = true; } }
   /** every cool place there is now, for the shimmer (asked once in a long while) */
   private coolsNow(): HotRow[] { return [...this.plain, ...this.coolNows.rows.map((c) => ({ ...c })), ...this.cools.flatMap((c) => { const x = coolX(c, this.t); return x === x ? [{ x0: x - c.w / 2, x1: x + c.w / 2, y: c.y }] : []; })]; }
   settle() { warmHeat(new Set(this.cools.map((c) => c.kind))); }
@@ -56,7 +59,7 @@ export class HeatPiece implements StagePiece, HeatDoor {
     let q = this.hotNows; this.hotNows = this.hotSaid; this.hotSaid = q; q.clear();
     q = this.coolNows; this.coolNows = this.coolSaid; this.coolSaid = q; q.clear();
     const wet = this.wet = this.wetSaid, adds = this.adds; this.wetSaid = false; this.adds = 0;
-    this.t = host.t;
+    this.t = host.t; this.burnt = null;
     const p = host.player, stood = p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging && !p.swim;
     const shaded = wet || this.shaded(p.x, p.y), burns = stood && !wet && this.isHot(p.x, p.y);
     // (cool: shade; ground that is not hot; a hold; water. In the air: neither)
@@ -68,6 +71,7 @@ export class HeatPiece implements StagePiece, HeatDoor {
     if (ev === 'up' && r.sat === HEAT.shows) { const at = nextCool(this.coolsNow(), p.x, p.y, p.facing); if (at) this.show = { at, t: host.t }; }
     if (this.show && host.t - this.show.t > HEAT.shimmer) this.show = null;
     if (ev === 'cooled') { if (this.cools.some((c) => c.kind === 'puddle' && inCool(c, p.x, p.y, host.t))) sound.playSplash(2); sound.playHiss(1); host.moment?.(HEAT_MOMENTS.cooled); }
+    if (ev === 'sits' && !host.easy && this.hots.some((h) => h.burns && onHot(h, p.x, p.y))) this.burnt = { amount: 1, fromX: p.x, hold: true };
     if (ev === 'sits') { p.vx = 0; this.fans = 0; sound.playLand(0.5); host.moment?.(HEAT_MOMENTS.sat); }
     // (the leaf is heard three times while he fans)
     if (r.sits > 0 && p.vy < 0) p.vy = 0;
@@ -80,7 +84,7 @@ export class HeatPiece implements StagePiece, HeatDoor {
   holdsHim() { return this.run.sits > 0; }
   /** slower and slower on the ground (the engine asks); his jump is his own */
   footPace() { return paceOf(this.run); }
-  respawn() { this.run = newHeatRun(); this.hot = false; this.foot = -1; this.show = null; this.wetSaid = false; this.adds = 0; for (const q of [this.hotSaid, this.coolSaid, this.hotNows, this.coolNows]) q.clear(); }
+  respawn() { this.run = newHeatRun(); this.burnt = null; this.hot = false; this.foot = -1; this.show = null; this.wetSaid = false; this.adds = 0; for (const q of [this.hotSaid, this.coolSaid, this.hotNows, this.coolNows]) q.clear(); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 40, x1 = v.x + v.w + 40;

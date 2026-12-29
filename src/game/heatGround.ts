@@ -37,7 +37,7 @@ export const HEAT = {
 } as const;
 
 /** a strip of hot ground: from x0 to x1, on top of the floor at y */
-export interface HotRow { x0: number; x1: number; y: number }
+export interface HotRow { x0: number; x1: number; y: number; /** (9-6; the lead, 12-29) whoever stays on it till he sits down has burnt himself: a heart, on Normal. Unset: time only */ burns?: true }
 /** what is cool: a big leaf, a rock that leans over, a cloud, a wing going over, a puddle. `earth`: soft ground where he can MAKE a shade (9-1's planted stick): it is not cool and this piece draws
  *  nothing there, but it counts as a cool place in sight: ONLY where he can make the shade himself and has LEARNED it by then (the lead, 12-25; the level's own to keep). And the piece that lets a shade grow there asks for it (HeatDoor.coolNow) */
 export type CoolKind = 'leaf' | 'rock' | 'cloud' | 'wing' | 'puddle' | 'earth';
