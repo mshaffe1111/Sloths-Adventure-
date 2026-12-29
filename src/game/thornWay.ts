@@ -12,7 +12,7 @@ import type { HedgeRow, Arm } from './thornHedge.ts';
 export const WAY = {
   /** so many nibbles and the eyes go red; and by themselves after so long (s) */ wakes: 3, alone: 2.4,
   /** the eyes (s); the arm out, how long it stays, back (s) */ red: 1.9, redEasy: 2.6, out: 0.14, stays: 0.36, back: 0.45,
-  /** from the arm's going back on, the way stands open so long (s); a layer closes every so long, and a nibble after so long */ open: 3.1, openEasy: 4.1, /** and so much longer each time he came too late to get through a root, up to so often (s) */ waits: 0.45, most: 4, layer: 0.09, heals: 0.32,
+  /** from the arm's going back on, the way stands open so long (s); a layer closes every so long, and a nibble after so long */ open: 3.1, openEasy: 4.1, /** the first time of all, so much longer (s) */ first: 0.9, /** and so much longer each time he came too late to get through a root, up to so often (s) */ waits: 0.45, most: 4, layer: 0.09, heals: 0.32,
   /** roots, and bites for each */ roots: 3, bites: 2, chews: 0.15, /** a bite reaches so far from his middle (px) */ reach: 76,
   /** the root stands so far before the hedge's far end; the way is so high (rows) */ root: 26, rows: 2, spare: 3,
   /** a finger that has just come down may still turn into a flick (s) */ sure: 0.26,
@@ -28,7 +28,7 @@ export class ThornWay {
   get rootX(): number { return this.end - WAY.root; }
   get through(): boolean { return this.done >= WAY.roots; }
   get redFor(): number { return this.easy ? WAY.redEasy : WAY.red; }
-  get openFor(): number { return (this.easy ? WAY.openEasy : WAY.open) + WAY.waits * Math.min(WAY.most, this.missed); }
+  get openFor(): number { return (this.easy ? WAY.openEasy : WAY.open) + (this.done || this.missed ? 0 : WAY.first) + WAY.waits * Math.min(WAY.most, this.missed); }
   /** the way was open and he did not get through a root */ private missed = 0;
   /** there is a way in now, behind the arm or without it */
   get way(): boolean { return (this.mood === 'back' && !this.struck) || this.mood === 'open'; }

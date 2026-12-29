@@ -46,7 +46,7 @@ export function drawBack(c: Ctx, H: ThornbarkRoom, host: PieceHost) {
   if (H.round === 2 && H.end < 0) lashTells(c, H, t);
 }
 export function drawFront(c: Ctx, H: ThornbarkRoom, host: PieceHost) {
-  if (!pic) return; const F = H.row.hedge.floor; feet(c, H);
+  if (!pic) return; const F = H.row.hedge.floor; feet(c, H); if (H.round === 0 && !H.it.bites && H.came < 0) rustles(c, H, host.t);
   if (H.round === 2 && H.end < 0) lash(c, H, host.t);
   if (H.lash.mood === 'paw' || H.end >= 0) fingers(c, H, host.t);
   for (const b of H.bits) { c.save(); c.globalAlpha = Math.min(1, (0.8 - b.t) * 4); c.translate(b.x, Math.min(b.y, F - 3)); c.rotate(b.w); c.fillStyle = b.r > 7 ? C.leaf : C.dark; oval(c, 0, 0, b.r, b.r * 0.45); c.fill(); c.restore(); }
@@ -129,6 +129,11 @@ function hedge(c: Ctx, H: ThornbarkRoom, t: number, red: number, back: boolean) 
   }
   c.restore();
 }
+/** NOTHING BITTEN YET: at the corner that somebody has nibbled before him the green trembles, and a leaf or two falls, again and again: here (DIRECT-65 stood 12 s) */
+function rustles(c: Ctx, H: ThornbarkRoom, t: number) {
+  const R = H.row.hedge, y = R.floor - 1.4 * R.bite[1], u = (t % 1.9) / 1.9, shakes = u < 0.3 ? Math.sin(t * 62) * 0.16 * (1 - u / 0.3) : 0; for (const [d, a, l] of [[-16, 3.5, 26], [0, 3.1, 32], [15, 2.75, 24]] as const) spike(c, R.x + 4, y + d, a + shakes, l, 6);
+  for (let i = 0; i < 3; i++) { const k = u * 1.25 - 0.12 - i * 0.07; if (k <= 0 || k >= 1) continue; c.save(); c.globalAlpha = Math.min(1, (1 - k) * 4); c.translate(R.x - 14 - i * 9 - Math.sin(k * 9 + i) * 7, y + (R.floor - 4 - y) * k * k); c.rotate(k * 5 + i); c.fillStyle = i % 2 ? '#7d9450' : '#9aac62'; oval(c, 0, 0, 6.5, 3); c.fill(); c.restore(); }
+}
 /** before Pokey, at each foot of a hole on the ground, a few thorns he has left standing: he goes in between them */
 function feet(c: Ctx, H: ThornbarkRoom) {
   const R = H.row.hedge; if (H.fallen > 0 || H.shown[0] <= 0.3) return; const end = R.x + R.deep * R.bite[0], F = R.floor + 7, at: Array<readonly [number, number]> = [[R.x - 6, 1]]; if (R.x + H.shown[0] * R.bite[0] >= end - 1) at.push([end + 14, -1]);
@@ -148,7 +153,7 @@ function claws(c: Ctx, H: ThornbarkRoom, s: Arm, face: number, k: number, t: num
 /** the shadow of a hand and an arm on the floor, its tip at `tip`; `dir` -1: it comes from the right */
 function shadow(c: Ctx, tip: number, from: number, floor: number, e: number, near: number, clock: number, dir: 1 | -1, claws = true) {
   const to = from + (tip - from) * e, q = Math.sin(clock * 46) * 1.6 * near, y = floor + 7, b = -dir * 26; if (Math.abs(to - from) < 30) return;
-  const g = c.createLinearGradient(to, 0, from, 0), a = 0.55 + 0.2 * near; g.addColorStop(0, `rgba(12, 6, 16, ${a.toFixed(3)})`); g.addColorStop(0.6, `rgba(12, 6, 16, ${(a * 0.7).toFixed(3)})`); g.addColorStop(1, 'rgba(12, 6, 16, 0.1)'); c.save(); c.fillStyle = c.strokeStyle = g;
+  const g = c.createLinearGradient(to, 0, from, 0), a = 0.72 + 0.16 * near; g.addColorStop(0, `rgba(12, 6, 16, ${a.toFixed(3)})`); g.addColorStop(0.5, `rgba(12, 6, 16, ${(a * 0.66).toFixed(3)})`); g.addColorStop(1, 'rgba(12, 6, 16, 0.1)'); c.save(); c.fillStyle = c.strokeStyle = g;
   if (claws) {
     c.beginPath(); c.moveTo(from, y - 4); c.bezierCurveTo(to + b * 3.4, y - 7, to + b * 2.6, y - 9, to + b * 1.5 + q, y - 8); c.quadraticCurveTo(to + b * 0.95 + q, y - 7, to + b * 0.95 + q, y); c.quadraticCurveTo(to + b * 0.95 + q, y + 7, to + b * 1.5 + q, y + 8); c.bezierCurveTo(to + b * 2.6, y + 9, to + b * 3.4, y + 5, from, y + 6); c.closePath();
     for (const d of [-5.5, 0, 5.5]) { c.moveTo(to + b * 1.1 + q, y + d - 2.8); c.quadraticCurveTo(to + b * 0.4 + q, y + d - 2.4, to + q, y + d * 1.35 + 1.5); c.quadraticCurveTo(to + b * 0.4 + q, y + d + 2.4, to + b * 1.1 + q, y + d + 2.8); c.closePath(); } c.fill();
@@ -157,11 +162,13 @@ function shadow(c: Ctx, tip: number, from: number, floor: number, e: number, nea
 for (let i = 0; i < 10; i++) { const u = (clock * 1.5 + i / 10 + some(i) * 0.1) % 1, x = tip + (from - tip) * u, r = (2.2 + 2.6 * some(i + 3)) * (1 - u * 0.4), py = floor - 1 - 8 * some(i + 20) * Math.sin(u * Math.PI); c.globalAlpha = e * 0.42 * Math.sin(u * Math.PI); c.fillStyle = '#cbb48a'; c.beginPath(); for (const [ox, oy, q] of [[0, 0, 1], [-1.3, 0.5, 0.75], [1.2, 0.6, 0.65], [-2.6, 1, 0.4]] as const) { c.moveTo(x + ox * r + q * r, py + oy * r); c.arc(x + ox * r, py + oy * r, q * r, 0, 7); } c.fill(); }
   c.restore();
 }
+/** how far to the right his arm may be seen: behind his back it is behind him (drawn back it slid out there like a tail: DIRECT-65, 12-29) */
+export const armEnds = (H: Pick<ThornbarkRoom, 'row'>): number => H.row.sits + 24;
 /** his far arm, through the hole: as thick as the hole is, and thorns wound round it: it is they that throw it */
 function arm(c: Ctx, H: ThornbarkRoom, a: Arm) {
   const y = (a.y0 + a.y1) / 2, h = a.y1 - a.y0, G = FR.arm, far = H.row.sits - 44, reach = (H.round === 0 ? H.it.sweep() : H.way.sweep()).x0, kx = (far - reach) / G.ax, ky = Math.min(K * 1.05, (h * 1.25) / G.h); if (a.x1 - a.x0 < 4) return;
-  const x = a.x0 + G.ax * kx; c.save(); c.translate(x, y); put(c, 'arm', kx, ky); c.restore(); const half = G.h * ky * 0.36;
-  for (let i = 0; i < 4; i++) { const u = a.x0 + 104 * kx / K * 0.6 + i * 44; if (u > x - 20) break; vine(c, bent([u, y - half], [u + 20, y - 2], [u + 12, y + half], 4), 5); }
+  const x = a.x0 + G.ax * kx, ends = armEnds(H); if (a.x0 >= ends) return; c.save(); c.beginPath(); c.rect(a.x0 - 40, y - 200, ends - a.x0 + 40, 400); c.clip(); c.translate(x, y); put(c, 'arm', kx, ky); c.restore(); const half = G.h * ky * 0.36;
+  for (let i = 0; i < 4; i++) { const u = a.x0 + 104 * kx / K * 0.6 + i * 44; if (u > Math.min(x - 20, ends - 60)) break; vine(c, bent([u, y - half], [u + 20, y - 2], [u + 12, y + half], 4), 5); }
 }
 // ROUND THREE
 /** a thick thorn from here to there, with its spikes */
@@ -175,7 +182,7 @@ function vine(c: Ctx, pts: ReadonlyArray<readonly [number, number]>, w: number, 
 function heap(c: Ctx, H: ThornbarkRoom, t: number) {
   const [x0] = H.row.hedge.roots, y = H.row.hedge.floor, end = H.end >= 0 ? Math.min(1, H.end / 1.4) : 0, up = H.risen * (1 - 0.8 * end), L = H.lash, angry = L.mood === 'red' ? 1 : 0, eaten = H.round === 0 ? Math.min(1, H.it.bites / 14) : 1; if (eaten <= 0 && up <= 0) return;
   // (first the long ones, behind the heap)
-  if (up > 0.02) for (let i = 0; i < 6; i++) { const h = (90 + 150 * some(i + 50)) * up * (1 - 0.08 * Math.min(6, L.n)) * (L.mood === 'last' ? 0.62 - 0.14 * L.bites : L.mood === 'paw' || L.mood === 'done' ? 0.25 : 1), b = x0 - 20 + i * 22, pts: Array<[number, number]> = []; for (let j = 0; j <= 9; j++) { const u = j / 9; pts.push([b + Math.sin(u * 3 + i) * 16 + Math.sin(t * (angry ? 9 : 1.6) + i + u * 3) * (angry ? 7 : 4) * u + u * u * (L.mood === 'last' ? -30 - 18 * L.bites : 26), y - h * Math.sin(u * 2.2)]); } vine(c, pts, 13, i % 2 ? C.dark : '#465838'); }
+  if (up > 0.02) for (let i = 0; i < 6; i++) { const h = [150, 236, 96, 188, 128, 74][i] * up * (1 - 0.08 * Math.min(6, L.n)) * (L.mood === 'last' ? 0.62 - 0.14 * L.bites : L.mood === 'paw' || L.mood === 'done' ? 0.25 : 1), b = x0 - 20 + i * 22, pts: Array<[number, number]> = []; for (let j = 0; j <= 9; j++) { const u = j / 9; pts.push([b + Math.sin(u * 3 + i) * 16 + Math.sin(t * (angry ? 9 : 1.6) + i + u * 3) * (angry ? 7 : 4) * u + u * u * (L.mood === 'last' ? -30 - 18 * L.bites : 26), y - h * Math.sin(u * 2.2)]); } vine(c, pts, [13, 17, 9, 14, 12, 8][i], i % 2 ? C.dark : '#465838'); }
   const k = K * (0.24 + 0.2 * eaten + 0.32 * up) * (up > 0 ? 1 - 0.05 * Math.min(7, L.n) : 1); c.save(); c.translate(x0 + 34 + 8 * up + (angry ? Math.sin(t * 40) * 1.5 : 0), y + 5); put(c, 'heap', k, k * (0.8 + 0.2 * eaten)); c.restore();
 }
 /** the thorns will come: their shadow, over the floor as far as they reach; when his arm stands in it, only so far, and behind it it is warm */
@@ -201,8 +208,8 @@ function shield(c: Ctx, H: ThornbarkRoom, k: number, at: number, hand = false) {
 function root(c: Ctx, H: ThornbarkRoom, t: number) {
   const w = H.way, F = H.row.hedge.floor, x = w.rootX; if (!w.way && w.mood !== 'out') return; const k = w.way ? 0.75 + 0.25 * Math.sin(t * 8) : 0.4;
   c.save(); glow(c, x - 8, F - 42, 66, C.warm, 0.75 * k, F + 3);
-  c.lineCap = 'round'; for (let i = 2 - w.done; i >= 0; i--) { const q = FR.roots, kx = [0.4, 0.34, 0.36][i], ky = [0.52, 0.55, 0.5][i]; c.save(); c.translate(x - 4 + i * 9 + (H.shook > 0 && !i ? Math.sin(t * 70) * 2 * H.shook : 0), F + 4); if (i % 2) { c.translate(q.w * 0.3, 0); c.scale(-1, 1); } c.drawImage(pic!, q.x, q.y, q.w, q.h, -q.w * kx * 0.42, -q.ay * ky, q.w * kx, q.h * ky); c.restore(); }
-  if (w.bitten) for (let i = 0; i < w.bitten; i++) { c.fillStyle = C.bark2; oval(c, x + 7 + i * 3, F - 38 - i * 17, 8.5, 7, 0.3); c.fill(); c.fillStyle = '#dba66c'; oval(c, x + 6 + i * 3, F - 38.5 - i * 17, 6, 4.6, 0.3); c.fill(); }
+  c.lineCap = 'round'; for (let i = 2 - w.done; i >= 0; i--) { const q = FR.roots, kx = [0.4, 0.34, 0.36][i], ky = [0.52, 0.55, 0.5][i]; c.save(); c.translate(x - 4 + i * 9 + (H.shook > 0 && !i ? Math.sin(t * 70) * 2 * H.shook : 0), F + 4); if (!i && w.bitten) { /* (bitten: it has given way, and leans) */ c.rotate(-0.13 * Math.min(1, w.rest / 0.12)); c.scale(0.86, 0.97); } if (i % 2) { c.translate(q.w * 0.3, 0); c.scale(-1, 1); } c.drawImage(pic!, q.x, q.y, q.w, q.h, -q.w * kx * 0.42, -q.ay * ky, q.w * kx, q.h * ky); c.restore(); }
+  if (w.bitten) for (let i = 0; i < w.bitten; i++) { c.fillStyle = C.bark2; oval(c, x + 2 + i * 3, F - 42 - i * 17, 13, 11, 0.3); c.fill(); c.fillStyle = '#dba66c'; oval(c, x + i * 3, F - 42.5 - i * 17, 10, 7.8, 0.3); c.fill(); c.strokeStyle = '#8f5f35'; c.lineWidth = 1.6; for (const d of [-3, 0.5, 4]) { c.beginPath(); c.moveTo(x - 6 + i * 3, F - 43 - i * 17 + d); c.lineTo(x + 6 + i * 3, F - 41 - i * 17 + d); c.stroke(); } }
   c.restore();
 }
 /** the end: his paw, open, and the last thorn in it; and then Pokey */
