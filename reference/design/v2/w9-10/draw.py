@@ -69,16 +69,16 @@ def lava(a, b):
 def spark(x, y): P(f'<circle cx="{x}" cy="{y}" r="20" fill="#fff" opacity=".5"/><circle cx="{x}" cy="{y}" r="9" fill="#fff" stroke="#111" stroke-width="3"/><path d="M{x-3} {y-11} q3 -9 0 -15" stroke="#111" stroke-width="3" fill="none"/>')
 
 def one():
-    drake('hid'); wall(16); ground('bank'); pokey(96, 0, 'tap')
+    drake('hid'); wall(15); ground('bank'); pokey(96, 0, 'tap')
     way('M322 -372 C290 -420 190 -400 164 -60'); way('M166 -44 C220 -100 270 -70 300 -20'); coal(160, -40)
     P('<path d="M348 -396 q-14 -14 2 -26 q14 -12 2 -26" stroke="#eee" stroke-width="7" fill="none" stroke-linecap="round"/>')
 def nothing():
-    drake('eyes'); wall(16); ground('bank'); pokey(96, 0); coal(190, -17)
+    drake('eyes'); wall(15); ground('bank'); pokey(96, 0); coal(190, -17)
 def two():
-    drake('plays'); wall(11); ground('stones'); pokey(103, 0, 'tap')
+    drake('plays'); wall(10); ground('stones'); pokey(103, 0, 'tap')
     way('M258 -262 C220 -300 180 -240 162 -80'); way('M170 -62 C220 -120 270 -110 300 -60'); coal(160, -58)
 def three():
-    drake('laughs'); wall(5); ground('firm'); pokey(18, 0)
+    drake('laughs'); wall(4); ground('firm'); pokey(18, 0)
     P('<g opacity=".28">'); pokey(112, 0, 'tap'); P('</g>')
     spark(112, -40); way('M100 -6 C80 -60 50 -60 30 -8'); coal(168, -46, lab='2'); coal(262, -128, lab='1'); way('M172 -50 C190 -100 220 -130 258 -130')
 def end():
