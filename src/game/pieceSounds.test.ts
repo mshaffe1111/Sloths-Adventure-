@@ -38,9 +38,10 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['turnPiece', 'Knock', 1, 'the wheel comes round (was a rock that lands)'],
   // World 9
   ['stickPiece', 'Bounce', 3, 'the stick springs him up, so does a big soft belly, and so do the paws of who he walks into'],
-  ['stickPiece', 'Knock', 1, 'his head against a low rock: a knock'],
+  ['stickPiece', 'Jump', 1, 'he hops over a gap or up a step on his way back to the canes: his own jump, as everywhere'],
+  ['stickPiece', 'Knock', 2, 'his head against a low rock, by a bounce or by his own push: a knock, both'],
   ['stickPiece', 'LeafPickup', 1, 'the stick touches soft earth and shows a leaf: it rustles'],
-  ['stickPiece', 'VineGrab', 1, 'he snaps a new stick off the tree, or pulls one out of the stand: green wood'],
+  ['stickPiece', 'VineGrab', 2, 'he snaps a new stick off the tree, or pulls one out of the stand, as he passes or as he comes back for it: green wood'],
   ['twoHandsPiece', 'Bounce', 1, 'he bounces on his stick, higher each time (World 9, a gray toy\'s stand-in for 9-1\'s own)'],
   ['visitPiece', 'Knock', 1, 'he knocks at a door: it is a knock (World 9)'],
   ['visitPiece', 'RockFalls', 1, 'a whole speech falls down behind the door, once: a stand-in for a great heap of paper (World 9, a gray toy)', 9],
