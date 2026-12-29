@@ -246,9 +246,9 @@ test('UNDER FIRE, on Normal: on the step whose lamp is cold they come one every 
   let two = 0; for (const who of ['child', 'late', 'matt'] as const) { const q = plays(who, 'normal'); assert.ok(q.done, who); assert.deepEqual([q.touched, q.asked], [0, []], who); assert.ok(q.close > s.stream! - 0.06, `${who}: ${q.close}`); two = Math.max(two, q.most); const e = plays(who, 'easy'); assert.ok(e.done && e.most === 1, `Easy, ${who}: ${e.most}`); } assert.ok(two >= 2, 'it is under fire still');
   assert.ok((['child', 'late', 'matt'] as const).some((who) => { const q = plays(who, 'normal', false); return q.touched > 0 || q.asked.length > 0; }), 'planted');
 });
-test('THE STAIR NEVER LIGHTS ITSELF, on Normal: who stands still on its ground has a lamp for each two hearts, as at every other place, and never the three for two', () => {
+test('THE STAIR NEVER LIGHTS ITSELF, on Normal: who stands still on its ground has a lamp for each heart (two was too dear: READ-2 and the lead, 12-28), and never the three for one', () => {
   const o = road('normal'); at(o, STAIR, 7470); const p = o.r.p, lit: number[] = []; let hits = 0, hp = p.hp, n = 0, was = 0; while (lit.length < 3 && n++ < 30 * 60) { o.r.frame({}); if (p.hp < hp) hits++; hp = p.hp = 5; o.r.died = false; const k = o.R.runs[STAIR].lit.filter((t) => t >= 0).length; if (k > was) { lit.push(hits); was = k; } }
-  assert.equal(lit.length, 3, 'nobody is held for ever'); lit.forEach((h, i) => assert.ok(h >= 2 * (i + 1), `lamp ${i + 1} after ${h} hearts: ${lit}`));
+  assert.equal(lit.length, 3, 'nobody is held for ever'); lit.forEach((h, i) => assert.ok(h >= i + 1 && h <= i + 2, `lamp ${i + 1} after ${h} hearts: ${lit}`));
 });
 test('THE LIGHT GOES FIRST: he does it after it, along with it or later, and it is glad and lights his lamp; the wrong thing, and it shows him again, bigger; twice wrong, and whatever he does then is right; who does nothing is shown it for ever, and the lamp waits for him; nothing ever has him', () => {
   const s = STANDS_94[SHOWS];

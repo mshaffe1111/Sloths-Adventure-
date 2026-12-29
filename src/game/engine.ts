@@ -2841,7 +2841,7 @@ export class GameEngine {
       // [ENG-W9FIRE] (before anything flies: a pull counts from this very step on)
       { const ask = this.pieces.some((q) => q.quickDown?.()) /* (the one condition: take it away, and down is as quick everywhere he stands or falls) */, on = ask && !p.climbing && !p.isVineSwinging && !p.hanging && !p.swim && this.inputGrace <= 0, took = this.input.takePull?.(), pull = took === 'home' ? this.pieces.some((q) => q.wantsDuck?.(this.pieceHost)) : !!took; this.input.pulls = on;
         if (stepPull(this.pullDuck, dt, { pull: on && pull, hop: !on || !!this.input.state.jumpPressed, grounded: p.grounded, held: !!this.input.pullHeld?.(), comes: this.pieces.some((q) => q.ducksHim?.()) })) p.ducking = true; }
-      stepPieces(this.pieces, dt, this.pieceHost); this.input.branchHot = !!this.input.branchSide && this.pieces.some((q) => q.comesAt?.(this.pieceHost)); this.input.branchComes = this.input.branchHot || (!!this.input.branchSide && this.pieces.some((q) => q.comesAt?.(this.pieceHost, 3))); // [ENG-W9FIRE]
+      stepPieces(this.pieces, dt, this.pieceHost); this.input.branchHot = !!this.input.branchSide && this.pieces.some((q) => q.comesAt?.(this.pieceHost)); this.input.branchComes = this.input.branchHot || (!!this.input.branchSide && this.pieces.some((q) => q.comesAt?.(this.pieceHost, 3))); this.input.duckComes = this.pieces.some((q) => q.wantsDuck?.(this.pieceHost)); // [ENG-W9FIRE]
       // (ENG-SWIM: he shakes himself dry: a moment a line may wait on, Dot's, who is beside him)
       if (this.openW && this.openW.shakeT >= 0 && !this.moments.includes(WATER_SHAKE)) this.moments.push(WATER_SHAKE);
       this.humStep();
@@ -7329,8 +7329,8 @@ export class GameEngine {
       // [ENG-W9FIRE] (a step between two branches: the tap that was the answer all along is a hop up it)
       const step = p.grounded && !this.inputGrace && this.pieces.some((q) => q.tapHops?.(p)); if (step && this.branchTap()) { const way = inp.left ? -1 : 1; Object.assign(p, { grounded: false, facing: way, vx: way * 230, vy: -PHYS.jumpV * 0.9, squashX: 0.8, squashY: 1.25 }); this.standingOnId = -1; this.launched = true; this.airDrive = { drive: way, lean: true }; sound.playJump(); return false; }
       // [ENG-W9FIRE] (a branch a tap flips him on: the tap is its own there, never a punch)
-      const wants = !!on?.tap && !step && !this.inputGrace && (this.branchTap() || ask === 'under' || ((this.clawNext === 'under' || this.clawLater > 0) && ask !== 'top' && ask !== 'stay')), keeps = wants && this.pieces.some((q) => q.keepsHim?.(this.pieceHost, -1)), tapped = wants && !keeps;
-      this.clawNext = keeps ? 'under' : null; if (on?.tap && !step && !this.inputGrace) this.input.branchSide = this.clawNext ?? 'top';
+      const wants = !!on?.tap && !step && !this.inputGrace && (this.branchTap() || ask === 'under' || (inp.jumpPressed && this.input.branchHot && this.platforms.some((q) => q.roof && p.x > q.x && p.x < q.x + q.width && p.y - q.y - q.height < 130 && q.y < p.y)) /* (one is at him, and the leaves are too low to hop it: a flick up means the other side too) */ || ((this.clawNext === 'under' || this.clawLater > 0) && ask !== 'top' && ask !== 'stay')), keeps = wants && this.pieces.some((q) => q.keepsHim?.(this.pieceHost, -1)), tapped = wants && !keeps;
+      this.clawNext = keeps ? 'under' : null; if (on?.tap && !step && !this.inputGrace) this.input.branchSide = 'top'; // (a tap that is kept is not taken back by another: he means the same)
       // [ENG-W9FIRE] (the star shows, and he is not on the branch yet: his tap is kept till he is. READ-1, 12-28: star and ember ask the same answer)
       if (on || ask === 'top' || ask === 'stay') this.clawLater = 0; else { const near = !step && !this.inputGrace && this.pieces.some((q) => q.nearBranch?.(this.pieceHost)); this.clawLater = near ? Math.max(0, this.clawLater - dt) : 0; if (near) { if (ask === 'under' || this.branchTap()) this.clawLater = CLAW.later; this.input.branchSide = this.clawLater > 0 ? 'under' : 'top'; } }
       if (!on?.tap && !step) this.clawTapAt = -1;
@@ -7391,7 +7391,7 @@ export class GameEngine {
     if (!this.clawBack) inp.jumpPressed = false;
     this.clawBack = false;
     p.clawSafe = root.tap && this.claw.mode !== 'under' && !q.event ? true : undefined;
-    if (root.tap) this.input.branchSide = this.clawNext ?? (q.event === 'top' ? 'top' : q.event ? null : this.claw.mode === 'under' || this.claw.to > 0 ? 'under' : 'top');
+    if (root.tap) this.input.branchSide = (keeps ? 'under' : this.clawNext) ?? (q.event === 'top' ? 'top' : q.event ? null : this.claw.mode === 'under' || this.claw.to > 0 ? 'under' : 'top');
     if (dir !== 0) p.facing = dir as -1 | 1;
     p.walkCycle += Math.abs(q.vx) * dt * 0.08;
     Object.assign(p, { x: q.x, y: q.y, vx: q.vx, vy: 0, grounded: false });

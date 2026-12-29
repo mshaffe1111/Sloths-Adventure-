@@ -1731,7 +1731,7 @@ export class RealReach {
       if (!a || !REACH_FIRE.rides || !sticks.rows[i].steps.length || s.phase === 'climbs' || s.phase === 'up') return;
       sim.stand(r.x0 + 150, r.y);
       let wait = 0;
-      for (let f = 0; f < 30 * 40 && (s.phase as string) !== 'home'; f++, this.frames++) {
+      for (let f = 0; f < 30 * 60 && (s.phase as string) !== 'home'; f++, this.frames++) { // (a ride takes some 40 s on Easy, with its rows)
         const p = sim.p, q = sticks.fires.list.find((k) => k.phase === 'fly' && !k.past && k.x > p.x - 10 && k.x - p.x < 190), flip: boolean = !!q && (q.spec.side < 0) === !!p.hanging && wait <= 0, best = sticks.best(i), go = best === null || p.hanging ? 0 : best - p.x, up: boolean = best !== null && !!p.hanging && wait <= 0 && !(q && q.spec.side > 0);
         wait = flip || up ? 14 : wait - 1; sim.frame({ punch: flip || up, right: go > 20, left: go < -20 });
       }

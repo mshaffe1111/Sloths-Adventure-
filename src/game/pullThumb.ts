@@ -5,7 +5,7 @@
  */
 export const PULL = {
   /** so many px down is a pull; of a thumb that is running him a few more, for it rolls as it goes */
-  far: 14, steers: 18,
+  far: 14, steers: 18, /** ... while a high one is on its way to him; with none coming it has to be a longer one: a thumb slips 16 or 18 px as it lands, and rolls 22 as it runs, and means nothing by it (READ-2, 12-28) */ calm: 24, calmSteers: 26,
   /** A CREEP IS NO PULL (READ-2, 12-28: a thumb that only rests and sinks 16 px in a second ducked him, and kept him down): it has to be going down at least so fast now (px/ms), over so many px. A browser keeps a finger's first 15 px to
    *  itself and hands them over in one jump: after a rest that jump alone says nothing about speed, unless it is longer than this (px) */
   speed: 0.08, over: 3, jump: 22,
@@ -33,7 +33,7 @@ export class PullThumb {
   private readonly on = new Map<number, Thumb>();
   down(id: number, x: number, y: number, t: number) { this.on.set(id, { real: [{ y, t }], trail: [{ x, y, t }], low: null, lies: null, x, y, t, x0: x, y0: y, t0: t, lay: null, deep: { y, t }, pulled: false }); }
   /** it moved: is that a pull, now? `asks`: he is where one counts; `runs`: this thumb is running him */
-  move(id: number, x: number, y: number, t: number, asks: boolean, runs: boolean): false | 'pull' | 'home' {
+  move(id: number, x: number, y: number, t: number, asks: boolean, runs: boolean, /** a high one is on its way to him */ comes = true): false | 'pull' | 'home' {
     const f = this.on.get(id); if (!f) return false;
     if (y >= f.deep.y) f.deep = { y, t }; else if (f.deep.y - y >= PULL.up) { f.lay = f.pulled ? null : { ...f.deep, t }; f.pulled = false; f.deep = { y, t }; } /* (up again from a pull: the next one down is another) */ const lay = { x: f.x, y: f.y, t: t - 17 }, rested = t - f.t > PULL.rests; f.x = x; f.y = y; f.t = t;
     const quick = y - lay.y > PULL.jump || f.real.some((q) => y - q.y >= PULL.over && y - q.y >= (t - q.t) * PULL.speed); f.real.push({ y, t }); while (f.real.length > 1 && t - f.real[0].t > PULL.within) f.real.shift();
@@ -42,7 +42,7 @@ export class PullThumb {
     if (f.low !== null) { f.low = Math.max(f.low, y); if (f.low - y < PULL.turns) return false; f.low = null; f.trail = []; }
     f.trail.push({ x, y, t }); while (f.trail.length > 1 && t - f.trail[0].t > PULL.within) f.trail.shift();
     if (!asks || !quick) return false;
-    for (const q of f.trail) if (y - q.y >= (runs ? PULL.steers : PULL.far) && y - q.y >= Math.abs(x - q.x) * (runs ? PULL.steepSteers : PULL.steep)) { f.low = y; f.lies = runs ? null : { x, y }; const home = !!f.lay && t - f.lay.t < PULL.home && y < f.lay.y + PULL.far; f.pulled = !home; return home ? 'home' : 'pull'; }
+    for (const q of f.trail) if (y - q.y >= (comes ? (runs ? PULL.steers : PULL.far) : runs ? PULL.calmSteers : PULL.calm) && y - q.y >= Math.abs(x - q.x) * (runs ? PULL.steepSteers : PULL.steep)) { f.low = y; f.lies = runs ? null : { x, y }; const home = !!f.lay && t - f.lay.t < PULL.home && y < f.lay.y + PULL.far; f.pulled = !home; return home ? 'home' : 'pull'; }
     return false;
   }
   gone(id: number) { this.on.delete(id); }

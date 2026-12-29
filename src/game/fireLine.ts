@@ -21,6 +21,8 @@ export interface FireThrow {
   teach?: true;
   /** after many hits: it leaps over him, and lights his lamp all the same (nobody is held for ever) */
   leaps?: true;
+  /** one of a row, over and under by turns: a tap about the next is always kept till this one is by (the row itself is what a blind thumb cannot meet) */
+  row?: true;
   /** the first of a kind, or one asked again: who has turned out of its way is not brought back into it by a second tap (FIRE.keeps) */
   minds?: true;
   /** the dark glows so much longer before it comes out (s): one that sets off nearer, so that it is as long in sight */
@@ -51,7 +53,7 @@ export const FIRE = {
   /** WHO SEES IT ITSELF, AND NOT ITS GLOW, HAS A CHANCE TOO (the lead, 12-28; he reacts in 0.35 s, and his tap lies there 0.2): where he runs to meet them they glow no longer than till one would be at him in so long, at his pace now (s); it has glowed so long at the least (s). Who is nearer than that by so much already has the whole glow: it is never thrown at him early */
   clear: 0.8, gleam: 0.1, near: 0.15,
   /** THE PRESS WINS (Matt, 12-28): a finger already on the glass as one is at him, whose tap or swipe over or under the branch is not yet known, has so much longer (s); if it comes, that one goes by him */
-  late: { normal: 0.1, easy: 0.15, /** ... and as long as that finger may still be a tap (branchThumb.ts `waits`), never longer than this */ lies: 0.3 },
+  late: { normal: 0.1, easy: 0.15, /** ... and as long as that finger may still be a tap (branchThumb.ts `waits`), never longer than this */ lies: 0.3, /** he has left the ground for it so lately (s), and is not clear of it yet */ hop: 0.14 },
   /** one would be at him within this (s): a thumb pressed and held is then a tap (branchThumb.ts `holds`) */
   hot: 1.1, /** STAR AND EMBER ASK THE SAME ANSWER (READ-1 and the lead, 12-28: who tapped at the star went under, tapped again at the ember, and met it on top): he has turned out of the way of one, and it is at him within this (s): a tap that would bring him back into it is kept till it has gone by, and then he goes. So it is where he meets her, and where one has just had him (`minds`), and everywhere for a tap that is about the next one, on his own side */ keeps: 2.4, /** ... but WHO TAPS BLINDLY PAYS, as ever: nothing is kept from a thumb that has turned him three times in so long (s) */ hasty: 1.4, /** ... or that so lately (s) has turned him into the way of one, with none coming on the side he left */ wrong: 20,
   /** ... and so far before the branch it comes along (px) a tap is already about it, and he goes under as he comes to it (clawRoot.ts `later`) */ before: 420,

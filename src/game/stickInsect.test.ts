@@ -9,7 +9,7 @@ import { FIRE } from './fireLine.ts';
 import type { EmberBranchPiece } from './pieces/emberBranchPiece.ts';
 import type { StickInsectPiece } from './pieces/stickInsectPiece.ts';
 import { REACH_FIRE, RealReach } from './realReach.ts';
-import { bestAt, dry, rainOver, rains, type Side, sideOf, STICK, stickFaults, type StickRow, wrongTap } from './stickInsect.ts';
+import { bestAt, dry, rainOver, rains, type Side, sideOf, STICK, stickFaults, type StickRow, wrongTap, inRow } from './stickInsect.ts';
 import { handFor, WHO, won } from '../../tools/difficulty/fireHands.ts';
 import { fireRun } from '../../tools/inspect/fireBots.ts';
 import { FIRE_SKILL } from '../../tools/inspect/fireSkill.ts';
@@ -62,7 +62,7 @@ test('each ember is in sight a second or more before it can have him, wherever o
     const o = on(set); o.r.stand(o.K.roots[0].x0 + place, T.y); let n = 0; while (!o.K.fires.log.some((q) => q.what === 'touch') && n++ < 300) o.r.frame({}); const log = o.K.fires.log, hit = log.find((q) => q.what === 'touch')!; assert.ok(hit.t - log.find((q) => q.what === 'glow')!.t >= FIRE.seen, `${set} at ${place}: ${(hit.t - log[0].t).toFixed(2)} s`);
   }
   // (the first ride asks one thing after the other; the second has two on one side)
-  const o = on('normal'), S = o.K.rows[1].steps, k = S.findIndex((q, i) => i > 0 && q === S[i - 1] && !rains(q)); assert.ok(o.K.rows[0].steps.every((q, i, all) => !i || q !== all[i - 1]) && k > 0); o.r.stand(o.K.roots[1].x0 + 150, T.y); ride(o, 1); assert.equal(sideOf(S, k), sideOf(S, k - 1)); const n = S.filter((q) => q !== 'hat').length, g = o.K.fires.log.filter((q) => q.what === 'glow').map((q) => q.t), out = o.K.fires.log.filter((q) => q.what === 'out').length, at = S.slice(0, k).filter((q) => q !== 'hat').length; assert.equal(g.length, n); assert.equal(out, n - 1, 'the second of the two had no glow of its own'); assert.ok(g[at] - g[at - 1] < g[1] - g[0], `${g.map((q) => q.toFixed(1))}, the second of the two is ${at}`);
+  const o = on('normal'), S = o.K.rows[1].steps, k = S.findIndex((q, i) => i > 0 && q === S[i - 1] && !rains(q)); assert.ok(o.K.rows[0].steps.every((q, i, all) => !i || q !== all[i - 1]) && k > 0); o.r.stand(o.K.roots[1].x0 + 150, T.y); ride(o, 1); assert.equal(sideOf(S, k), sideOf(S, k - 1)); const n = S.filter((q) => q !== 'hat').reduce((m, q) => m + inRow(q), 0), g = o.K.fires.log.filter((q) => q.what === 'glow').map((q) => q.t), out = o.K.fires.log.filter((q) => q.what === 'out').length, at = S.slice(0, k).filter((q) => q !== 'hat').reduce((m, q) => m + inRow(q), 0); assert.equal(g.length, n); assert.equal(out, n - 1, 'the second of the two had no glow of its own'); assert.ok(g[at] - g[at - 1] < g[1] - g[0], `${g.map((q) => q.toFixed(1))}, the second of the two is ${at}`);
 });
 test('who gets off it too soon is fetched: it walks back for him, step by step; put back to his flag, it is at its own side again; played again, it begins there', () => {
   const o = on(), r = o.K.roots[0], x0 = r.x0; o.r.stand(x0 + 150, T.y); let n = 0; while (o.K.runs[0].k < 1 && n++ < 600) { const p = o.r.p, q = o.K.fires.list.find((f) => f.phase === 'fly' && !f.past && f.x - p.x < 190); o.r.frame({ punch: !!q && (q.spec.side < 0) === !!p.hanging && n % 3 === 0 }); } assert.equal(o.K.runs[0].k, 1); assert.ok(r.x0 > x0 + 100);

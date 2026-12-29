@@ -81,7 +81,7 @@ export const ROAD = {
   /** he is held this far before the dark (px), and slowed over so many */
   hold: 22,
   /** so many hits at one stand, or so many that went by and lit nothing, and the next one leaps over him: nobody is held for ever */
-  lets: 2, idle: 2, streams: 3, /** UNDER FIRE NOTHING IS THROWN WHILE A STEP IS ASKED OF HIM (the lead, 12-28: a high one had him in the air as he did the right thing): not while one is on its way that will light the last lamp he can reach from where he stands, nor after that till he stands where the next can be lit, and so long after that (s). Has he not taken the step in so long (s), one comes, alone, and shows him that it goes by under the wick; then he has as long again */ stands: 0.25, climbs: 1.8, // (one hit more where a touch costs nothing: he learns it there himself)
+  lets: 2, idle: 2, streams: 3, /** ... under fire after one: standing there cost him two hearts a lamp (READ-2 and the lead, 12-28) */ letsUnder: 1, /** UNDER FIRE NOTHING IS THROWN WHILE A STEP IS ASKED OF HIM (the lead, 12-28: a high one had him in the air as he did the right thing): not while one is on its way that will light the last lamp he can reach from where he stands, nor after that till he stands where the next can be lit, and so long after that (s). Has he not taken the step in so long (s), one comes, alone, and shows him that it goes by under the wick; then he has as long again */ stands: 0.25, climbs: 1.8, // (one hit more where a touch costs nothing: he learns it there himself)
   /** helped so at so many stands, one after the other: from then on after one less */
   tired: 2,
   /** rounds: the next begins so long after the last thing is gone (s) */

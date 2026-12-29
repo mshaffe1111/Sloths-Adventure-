@@ -8,7 +8,7 @@ import { isTop } from '../clawRoot.ts';
 import { branchLeaves, drawGlow, EMBER, Sparks } from '../emberArt.ts';
 import { FIRE, type Fire } from '../fireLine.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { atOnce, bestAt, costs, dry, leafOf, longer, newStick, rainOver, rains, sideOf, STICK, stepsOf, stepStick, type Stick, type StickHim, type StickRow, type Side, wrongTap } from '../stickInsect.ts';
+import { atOnce, bestAt, costs, dry, inRow, leafOf, longer, newStick, rainOver, rains, sideOf, STICK, stepsOf, stepStick, type Stick, type StickHim, type StickRow, type Side, wrongTap } from '../stickInsect.ts';
 import { type LegPose, POSE, stickPose, type StickFace, type StickLook } from '../stickPose.ts';
 import { inCanopy, paintBough, paintBrolly, paintStick, wearCanopy } from '../canopyPaint.ts'; // (in paint: ART-W6)
 import type { Platform } from '../types.ts';
@@ -42,7 +42,7 @@ export class StickInsectPiece implements StagePiece {
   readonly rain: Drop[][];
   private readonly brolly: number[];
   /** the ember, or the rain, of this step is still to come by */
-  private readonly due: Array<{ ember: boolean; rain: boolean; hit: boolean }>;
+  private readonly due: Array<{ ember: boolean; rain: boolean; hit: boolean; /** embers of this step still to go by him; still to set out, on which side, and in how long (s) */ left: number; next: number; side: 1 | -1; t: number }>;
   /** how high the leaves hang over the way (px), place by place */
   private readonly roofs: ReadonlyArray<{ x0: number; x1: number; y: number }>;
   private readonly fate: Array<'past' | 'touch' | null>;
@@ -75,7 +75,7 @@ export class StickInsectPiece implements StagePiece {
   private ow: PieceHurt | null = null;
   constructor(readonly rows: readonly StickRow[], readonly roots: readonly ClawRoot[], platforms: readonly Platform[], easy: boolean, all: readonly ClawRoot[] = []) {
     this.roofs = platforms.filter((q) => q.roof).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y + q.height }));
-    this.rain = rows.map(() => []); this.brolly = rows.map(() => 0); this.due = rows.map(() => ({ ember: false, rain: false, hit: false }));
+    this.rain = rows.map(() => []); this.brolly = rows.map(() => 0); this.due = rows.map(() => ({ ember: false, rain: false, hit: false, left: 0, next: 0, side: 1 as const, t: 0 }));
     this.runs = rows.map((r) => newStick(r, undefined, easy)); this.flinch = rows.map(() => 9); this.fate = rows.map(() => null); this.eyes = rows.map(() => 0); this.fear = rows.map(() => 0); this.was = rows.map(() => ({ dx: 0, lift: 0 }));
     this.home = roots.map((r) => { let h = homes.get(r); if (!h) homes.set(r, (h = { x0: r.x0, x1: r.x1, y: r.y, tops: (r.tops ?? []).map((t) => ({ x0: t.x0, x1: t.x1 })) })); return h; });
     this.plats = roots.map((r) => platforms.filter((q) => isTop(r, q.id)).map((q) => ({ q, x: this.home[roots.indexOf(r)].tops[(r.tops ?? []).findIndex((t) => t.id === q.id)]?.x0 ?? q.x })));
@@ -89,7 +89,7 @@ export class StickInsectPiece implements StagePiece {
   /** the leaves over x: so high over a branch at y (px) */
   private up(x: number, y: number): number { const b = this.hangs?.find((q) => q.y !== q.y1 && x > q.x0 && x < q.x1); if (b) return y - (b.y + ((b.y1 - b.y) * (x - b.x0)) / (b.x1 - b.x0)) - POSE.bough.in; let best: number = STICK.leaves, d = 60; for (const q of this.roofs) { const off = Math.max(q.x0 - x, x - q.x1, 0); if (off < d && y - q.y > 60 && y - q.y < 420) { d = off; best = y - q.y; } } return best; }
   private say(name: string, play: () => void) { this.heard.push(name); play(); }
-  private told(q: Fire, what: FireEvent, host: PieceHost) { const i = this.mine.get(q); if (what === 'touch') this.threw = host.t; if (i !== undefined && (what === 'past' || what === 'touch')) { this.due[i].ember = false; if (what === 'touch') this.due[i].hit = true; else this.mark(i, host.player.x - this.roots[i].x0, q.spec.side, host); this.tally(i); if (what === 'touch') this.mine.delete(q); } }
+  private told(q: Fire, what: FireEvent, host: PieceHost) { const i = this.mine.get(q); if (what === 'touch') this.threw = host.t; if (i !== undefined && (what === 'past' || what === 'touch')) { const d = this.due[i]; d.ember = --d.left > 0; if (what === 'touch') { d.hit = true; d.left = d.next = 0; for (const [f, k] of [...this.mine]) if (k === i && f !== q) { if (f.phase === 'fly') this.sparks.burst(f.x, f.y, 8, 120); f.phase = 'gone'; this.mine.delete(f); } /* (one mistake costs one heart: the rest of its row goes out, and it begins again) */ } else this.mark(i, host.player.x - this.roots[i].x0, q.spec.side, host); this.tally(i); if (what === 'touch') this.mine.delete(q); } }
   /** WHERE HE WAS NOT IT HAS IT: a small burnt mark, that smokes a while. Never one on another */
   private mark(i: number, at: number, side: 1 | -1, host: PieceHost) {
     const M = STICK.marks, L = this.roots[i].x1 - this.roots[i].x0, list = this.marks[i], free = (x: number) => x > 16 && x < L - 16 && !list.some((q) => q.side === side && Math.abs(q.at - x) < M.apart); let x = Math.max(18, Math.min(L - 18, at)); for (let k = 1; k < 24 && !free(x); k++) x = at + (k % 2 ? 1 : -1) * ((k + 1) >> 1) * M.apart;
@@ -147,7 +147,7 @@ export class StickInsectPiece implements StagePiece {
       else if (ev === 'home' || ev === 'down') { if (ev === 'home') this.shake(i, host); this.log.push({ t: host.t, what: ev, row: i, k: s.k }); this.say(ev, () => sound.playRoadStep(19)); host.moment?.(ev === 'home' ? STICK_MOMENTS.home : STICK_MOMENTS.down); }
       else if (ev === 'afraid' || ev === 'dares') { this.log.push({ t: host.t, what: ev, row: i, k: s.k }); this.say(ev, () => sound.playRoadStep(ev === 'afraid' ? 2 : 14)); host.moment?.(ev === 'afraid' ? STICK_MOMENTS.afraid : STICK_MOMENTS.dares); }
       if (ev === 'climbs') s.up = this.up((r.x0 + r.x1) / 2, this.home[i].y) + STICK.hides;
-      this.lay(i); this.rains(i, dt, on, host); this.comesUpon(i, dt, host);
+      this.lay(i); this.follows(i, dt, host); this.rains(i, dt, on, host); this.comesUpon(i, dt, host);
       this.winces[i] += dt; this.shakes[i] += dt; for (const q of this.marks[i]) q.t += dt; if (this.shakes[i] < STICK.shakes) { this.fades[i] = this.shakes[i] / STICK.shakes; if (this.shakes[i] + dt >= STICK.shakes) { this.marks[i].length = 0; this.fades[i] = 0; } }
       // (the picture goes with them, both in it and the fire under them, and never opens or closes on the way)
       // (and what is before her head is in it, wherever on her he stands, till he is off her: upright one waited 11 s for a ride that was over, READ-1 12-28)
@@ -168,14 +168,21 @@ export class StickInsectPiece implements StagePiece {
   private send(i: number, k: number, host: PieceHost) {
     const s = this.runs[i], r = this.roots[i], w = this.rows[i], steps = stepsOf(w, s), what = steps[k], on = s.phase === 'steps' ? w.stride ?? STICK.stride : 0;
     // (THE FIRST STAR OF A RIDE, AND ONE THAT IS ASKED AGAIN, IS ALWAYS ON HIS SIDE: a tap at it is right, whichever side he has turned to meanwhile; the ones after it go on from there. READ-1 and the lead, 12-28. Where it rains his place is on top)
-    if (rains(what)) this.turned[i] = false; else if (s.phase !== 'steps') this.turned[i] = (sideOf(steps, k) > 0) === !!host.player.hanging; const side = (this.turned[i] ? -sideOf(steps, k) : sideOf(steps, k)) as 1 | -1, same = this.last[i] === side; this.last[i] = side;
-    Object.assign(this.due[i], { ember: what !== 'hat', rain: rains(what), hit: false }); this.rain[i] = []; if (rains(what)) this.over[i] = what; /* (wet at this step so often, and his thumb still says on: she brings the leaf to him. Who only stands there is asked again) */ if (rains(what) && s.hits >= (what === 'tail' && !s.part ? 1 : STICK.brings) && host.steer) this.over[i] = host.player.x > (r.x0 + r.x1) / 2 ? 'hat' : 'tail';
+    if (rains(what)) this.turned[i] = false; else if (s.phase !== 'steps' || inRow(what) > 1 || inRow(steps[k - 1]) > 1) this.turned[i] = (sideOf(steps, k) > 0) === !!host.player.hanging; const side = (this.turned[i] ? -sideOf(steps, k) : sideOf(steps, k)) as 1 | -1, same = this.last[i] === side; this.last[i] = side;
+    const many = Math.max(1, inRow(what) - (host.easy ? s.hits : 0)); // (Easy: one less each time a row has had him, so nobody is held for ever. Not on Normal: whatever helped who misses one in three let a blind thumb by as well)
+    Object.assign(this.due[i], { ember: what !== 'hat', rain: rains(what), hit: false, left: what === 'hat' ? 0 : many, next: many - 1, side: -side, t: STICK.row }); this.rain[i] = []; if (rains(what)) this.over[i] = what; /* (wet at this step so often, and his thumb still says on: she brings the leaf to him. Who only stands there is asked again) */ if (rains(what) && s.hits >= (what === 'tail' && !s.part ? 1 : STICK.brings) && host.steer) this.over[i] = host.player.x > (r.x0 + r.x1) / 2 ? 'hat' : 'tail';
     if (rains(what)) { this.rain[i] = rainOver(r.x0 + on, r.x1 + on).map((q) => ({ x: q.x, y: r.y - this.up(q.x, r.y), wait: q.wait + longer(s), phase: 'glow', t: 0 })); this.log.push({ t: host.t, what: 'rain', row: i, k }); this.say('rain', () => sound.playRoadStep(6)); }
     if (what === 'hat') return;
     // (with rain: it comes under him as the first sparks are down)
-    const q = this.fires.send({ kind: 'low', side, y: side > 0 ? r.y : r.y + r.thick, from: r.x1 + on + STICK.ahead, to: r.x0 - 30, speed: STICK.speed, ...(k === 0 ? { minds: true as const } : {}), ...(costs(s) ? {} : { teach: true as const }), wait: Math.max(longer(s), rains(what) ? STICK.wait : 0) - STICK.sooner }, host);
+    const q = this.fires.send({ kind: 'low', side, y: side > 0 ? r.y : r.y + r.thick, from: r.x1 + on + STICK.ahead, to: r.x0 - 30, speed: STICK.speed, ...(k === 0 ? { minds: true as const } : {}), ...(inRow(what) > 1 ? { row: true as const } : {}), ...(costs(s) ? {} : { teach: true as const }), wait: Math.max(inRow(what) > 1 ? 0 : longer(s) /* (a row begins again at once: who misses one in three has let one by in some ten seconds) */, rains(what) ? STICK.wait : 0) - STICK.sooner }, host);
     if (s.phase === 'steps' && same && atOnce(steps, k)) { q.phase = 'fly'; q.t = 0; }
     this.mine.set(q, i);
+  }
+  /** the rest of a row sets out, one after the other, over and under by turns */
+  private follows(i: number, dt: number, host: PieceHost) {
+    const d = this.due[i], r = this.roots[i], s = this.runs[i]; if (d.next <= 0 || (d.t -= dt) > 0) return;
+    const q = this.fires.send({ kind: 'low', side: d.side, y: d.side > 0 ? r.y : r.y + r.thick, from: r.x1 + STICK.ahead, to: r.x0 - 30, speed: STICK.speed, row: true, ...(costs(s) ? {} : { teach: true as const }), wait: -STICK.sooner }, host);
+    this.mine.set(q, i); this.last[i] = d.side; d.side = -d.side as 1 | -1; d.next--; d.t = STICK.row;
   }
   /** its sparks fall: on its leaf, where it holds it; on him, where he is not under it; else on its back, and are out */
   private rains(i: number, dt: number, on: 'on' | 'under' | null, host: PieceHost) {
@@ -228,7 +235,7 @@ export class StickInsectPiece implements StagePiece {
   respawn(host: PieceHost) {
     this.fires.clear(); this.mine.clear(); const x = host.player.x;
     this.runs.forEach((s, i) => {
-      this.fate[i] = null; this.rain[i] = []; Object.assign(this.due[i], { ember: false, rain: false, hit: false });
+      this.fate[i] = null; this.rain[i] = []; Object.assign(this.due[i], { ember: false, rain: false, hit: false, left: 0, next: 0 });
       const w = this.rows[i], h = this.home[i], done = s.phase === 'home' || s.phase === 'climbs' || s.phase === 'up', put = (q: Partial<Stick>) => { Object.assign(s, { t: 0, hits: 0, off: 9, lift: 0 }, q); this.lay(i); };
       if (w.comes) { if (s.phase !== 'home' && s.phase !== 'down') put({ phase: 'up', lift: s.up }); return; }
       // (what he has had with it stays his: it takes those steps again by itself, stepStick)

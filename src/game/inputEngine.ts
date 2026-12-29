@@ -77,6 +77,8 @@ export class InputEngine {
   public branchHot = false;
   /** ... or glows, or comes, and will be at him in a while: a press now is about that one */
   public branchComes = false;
+  /** where a pull ducks him: a high one is on its way to him */
+  public duckComes = false;
   /** the recogniser: a finger lies on the glass whose tap or swipe may yet come */
   public pressing: (() => boolean) | null = null;
   /** [ENG-W9FIRE] the engine says, every step: he is where a pull down is as quick as a flick up (pullThumb.ts) */

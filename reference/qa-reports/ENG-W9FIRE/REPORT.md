@@ -712,3 +712,21 @@ A star on the OTHER side of the wood still asks nothing of him, and who taps at 
 **Tests I changed, all of them mine:** a thumb that lay a second no longer turns him (the lead's new word); the leaf at the tail is no longer new on the third ride; the flick at her head comes down on her; the glass waits 0.33 s, was 0.25; the stair's test asked for one coal every 1.2 s whatever he does, and now asks for none while a step is asked of him.
 **Checks:** 291 tests of touch, thumbs, claws, fire, embers, stick, lamps and the level check, no red; tsc 0; generalitycheck PASS; both pages GREEN. In their real places (`w9-join.patch`, renewed): pace of all hand-made levels 6-1 to 9-4 (60 tests), petals, safeStart, heldUp, finds, wayside, helpVoice, directLevel94, storyStyle, mapWord, stageClue: no red but REL-52's four (the vine count, the sky list, zones twice), which their own tree has cured.
 **Not checked:** a real phone; the whole test list, the lock and the draw checks (next, on this hash).
+
+# Where it stands tonight, not final (Mon 12-28, 8:20 PM ET), on b038e5abe: READ-1's blind thumb, READ-2's slip
+
+**In, with a test:**
+- **The blind thumb (blindThumb.test.ts):** 40 of them (right held, a tap every 1.5 to 4 s, four phases, real lives): none at the door in four minutes; on b038e5abe 24 of 44 were. On the insects a step can ask for a row, over and under by turns, 0.85 s apart (`three`, `four`; stickInsect.ts inRow): she takes it once he has let them all by; a miss, and the row begins again. Four in a row no thumb can meet that taps every 1.5 s or slower. The child hand loses no heart. On Easy a row is one shorter each time it has had him.
+- **The slip (thumbSweep.test.ts):** with an ember on its way every landing slip of 0 to 40 px, in steps of 2, eight directions, held 1 s or lifted after 0.4 s, begun 0.36, 0.22 and 0.08 s before the touch, over and under: he turns in time. Under the low leaves a flick up turns him too.
+- **9-4:** with a high coal on its way a slip or pull of 16 px and more ducks him; with none coming one under 24 px ducks nobody. Under the stair one heart, not two, before help comes.
+- **x 11,445:** the second ember from below comes 1.7 s after the first, was 1, and from 120 px further off. In the engine the hand that never lets go is no longer hit there.
+
+**In the engine, not by touch:** the hand that holds right and taps 118 -> 126 to 129 s; the child 129 -> about 138 s.
+
+**RED tonight, two, both in their planted halves:**
+1. emberBranch.test "three thumbs to the door ... the search player too": the search player that cannot flip is meant to stay before the first ember; since a flick up under low leaves turns him, it gets on by jumping.
+2. thumbSweep.test "ON A LAMP ROAD": its real half holds, but taking away the grace for a hop just begun changes nothing from 0.1 s on. So READ-2's 24 px hop, hit at 0.16 s, is NOT reproduced here, and its cure is not proven.
+
+**Open:** who misses one tap in three needs 10 to 48 s at the row of four, late in the third ride (no life lost there; two hearts a ride at the most); every help I tried for them let blind thumbs through as well. READ-1's own hand not timed. The 24 px hop at 0.08 s before the touch is still hit. The sweep has not been done on the built page. The join, pace, petals, the whole list, the lock and the draw checks have not been run on this state.
+**Tests of mine changed because the rule changed:** the stair (a lamp for each heart), the hop under the leaves, the row of a third-miss child may take 300 s (was 200), the search player's budget for one ride 60 s (was 40).
+**By touch on the built pages of this state (both GREEN), child, quick, Normal, upright / sideways:** 9-3 141.9 / 141.5 s, 9-4 139.3 / 141.8 s, no heart in any. 282 tests of these pieces: 280 pass, 2 red (above). tsc 0, generalitycheck PASS.

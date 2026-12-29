@@ -47,8 +47,8 @@ export const TWO = 152;
 export const comes93 = (s: Setting): { five: readonly Come[]; alone: readonly Come[] } => (s === 'easy'
   ? { five: [[1, 4590], [-1, 4870], [1, 5140], [1, 5380], [-1, 5630]], alone: [[1, 10208], [-1, 10442], [1, 11466], [-1, 11686]] }
   : { five: [[1, 4590], [-1, 4590 + TWO], [-1, 5040], [1, 5040 + TWO], [-1, 5480], [1, 5480 + TWO], [-1, 5480 + 2 * TWO]], alone: [[1, 10208], [-1, 10442], [1, 11490], [-1, 11686]] });
-/** at the black branch the second from below is so much later than the first (s): the two last longer than black bark holds */
-export const BLACK93 = 1;
+/** at the black branch the second from below is so much later than the first (s): the two last longer than black bark holds, and the second meets him past the trunk, not under it (READ-1, three reads running at x 11,445) */
+export const BLACK93 = 1.7;
 export function level93Layout(s: Setting): DirectLayout {
   const rock = (x0: number, x1: number, y: number = T.y): Floor => ({ x0, x1, y, style: 'moss_stone' }), leaves = (x0: number, x1: number, y: number, up: number = T.roof): Floor => ({ x0, x1, y: y - up - T.leaves, thin: T.leaves, style: 'moss_stone', roof: true });
   /** a petal on the way, at the height of the branches */
@@ -81,7 +81,7 @@ export function level93Layout(s: Setting): DirectLayout {
             // (the last one comes out of a hole in the rock where the branch ends, not far behind its edge)
             ...comes93(s).alone.map(([side, at], i) => ({ ...ember(8, side, at, at < T.stump5[0] ? 10052 : T.stump5[1] + 24), ...(i === 3 ? { from: T.hole5, ahead: T.hole5 - at } : {}), ...(s === 'easy' && !i ? { again: true as const } : {}) })),
             // (WHERE DO I WAIT: one out of the stump, and it burns out half way: near the stump the bark is black, further back it is pale. Then from below, out of one place, one and a second later another: longer than black bark holds)
-            { branch: 8, side: 1, from: T.stump5[0] - 20, to: T.stump5[0] - 266, ahead: 430, once: true }, { branch: 8, side: -1, from: T.stump5[1] + 200, to: 10700, ahead: 450, once: true }, ...(s === 'easy' ? [] : [{ branch: 8, side: -1 as const, from: T.stump5[1] + 200, to: 10700, ahead: 450, wait: BLACK93, once: true as const }]),
+            { branch: 8, side: 1, from: T.stump5[0] - 20, to: T.stump5[0] - 266, ahead: 430, once: true }, { branch: 8, side: -1, from: T.stump5[1] + 320, to: 10700, ahead: 570, once: true }, ...(s === 'easy' ? [] : [{ branch: 8, side: -1 as const, from: T.stump5[1] + 320, to: 10700, ahead: 570, wait: BLACK93, once: true as const }]),
           ],
         },
       }),
@@ -94,7 +94,7 @@ export function level93Layout(s: Setting): DirectLayout {
       beat('7 it shares its leaf', 7680, 10008, {
         petals: petals(9700, 9900), hearts: [{ x: 9960, floor: T.y }],
         floors: [rock(...T.r3), leaves(7832, 8000, T.y), leaves(8000, 9732, T.y, T.rains)], flags: [flag(9760, T.y)], clawRoots: [alive(T.sB)],
-        sticks: [{ branch: 7, leaf: true, tells: WORDS_93.description, steps: ['under', 'over', 'hat', 'under', 'tail', 'under', 'both', 'under', 'under', 'tail', 'under', 'over', 'under'] /* (the leaf at her head, then at her tail: he runs back to it between two embers. Ten taps on one spot were the dullest twenty seconds; READ-1 and the lead, 12-28) */, next: { dares: T.b5[0] + 200, lands: T.r4, x: T.sB2, steps: ['under', 'both', 'under', 'tail', 'under', 'over', 'both', 'under', 'tail', 'under'] } }],
+        sticks: [{ branch: 7, leaf: true, tells: WORDS_93.description, steps: ['under', 'over', 'hat', 'under', 'tail', 'three', 'both', 'under', 'under', 'tail', 'three', 'under', 'three'] /* (the leaf at her head, then at her tail: he runs back to it between two embers. Ten taps on one spot were the dullest twenty seconds; READ-1 and the lead, 12-28) */, next: { dares: T.b5[0] + 200, lands: T.r4, x: T.sB2, steps: ['under', 'both', 'three', 'tail', 'under', 'three', 'both', 'under', 'tail', 'four'] } }],
       }),
       beat('8 he goes first', 10008, 11978, { petals: petals(11920), floors: [leaves(10208, 11100, T.y), leaves(11100, 13984, T.y, T.rains)], clawRoots: [{ ...branch(T.b5, T.y), stumps: [{ x0: T.stump5[0], x1: T.stump5[1], up: 190 }] }] }),
       beat('9 it dares', 11978, 13934, { petals: petals(12330), floors: [rock(...T.r4)], flags: [flag(12040, T.y)] }),

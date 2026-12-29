@@ -36,9 +36,9 @@ test('a finger put down to flick throws a tap as it lands and takes it back: he 
   inp.triggerTouchPunch(100); o.r.frame({}); assert.ok(!o.r.p.hanging, 'it waits'); inp.triggerTouchPunchCancel(); let high: number = T.y; for (let i = 0; i < 20; i++) { o.r.frame({ press: i === 0, jump: i < 5 }); calm(o); high = Math.min(high, o.r.p.y); assert.ok(!o.r.p.hanging); } assert.ok(high < T.y - 40);
   for (let i = 0; i < 20; i++) o.r.frame({}); inp.triggerTouchPunch(100); let n = 0; while (!o.r.p.hanging && n++ < 20) o.r.frame({}); assert.ok(n >= 2 && n <= 5, `${n} steps`);
 });
-test('each ember has who is on its side, and not who is on the other; a hop under the roof of leaves does not clear the one on top', () => {
+test('each ember has who is on its side, and not who is on the other; under the roof of leaves, where no hop clears the one on top, a flick up as it is at him takes him to the other side too (the sweep of slips, 12-28)', () => {
   const meet = (embersFrom: number, x: number, how: 'top' | 'under' | 'hops') => { const o = on(); o.r.stand(x, T.y); for (let i = 0; i < 3; i++) o.r.frame({}); if (how === 'under') { o.r.frame({ punch: true }); for (let i = 0; i < 14; i++) o.r.frame({}); } let hop = -9; for (let i = 0; i < 150; i++) { const q = o.B.fires.list.find((f) => f.phase === 'fly' && f.x > o.r.p.x); if (how === 'hops' && hop < 0 && q && q.x - o.r.p.x < 90) hop = i; o.r.frame({ press: i === hop, jump: hop >= 0 && i - hop < 6 }); for (const b of o.B.bark.flat()) b.black = false; } void embersFrom; return o.B.fires.log.filter((q) => q.what === 'touch').length; };
-  assert.equal(meet(1480, 1020, 'top'), 1); assert.equal(meet(1480, 1020, 'under'), 0); assert.equal(meet(1480, 1020, 'hops'), 1);
+  assert.equal(meet(1480, 1020, 'top'), 1); assert.equal(meet(1480, 1020, 'under'), 0); assert.equal(meet(1480, 1020, 'hops'), 0);
   // (the second branch's second one comes from below)
   const low = (under: boolean) => { const o = on(); o.r.stand(1970, T.y); for (let i = 0; i < 3; i++) o.r.frame({}); if (under) { o.r.frame({ punch: true }); for (let i = 0; i < 12; i++) o.r.frame({}); } for (let i = 0; i < 110; i++) { for (const b of o.B.bark.flat()) b.black = false; o.r.frame({}); } return o.B.fires.log.filter((q) => q.what === 'touch' && q.y > T.y).length; };
   assert.equal(low(false), 0); assert.equal(low(true), 1);
