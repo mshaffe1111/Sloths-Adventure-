@@ -63,6 +63,16 @@ function touched(set: Setting, part: 0 | 1, k: number, j: number, lead: number, 
   }
   return hits;
 }
+test('THE PICTURE STANDS WHILE A ROW IS UNDER WAY, sideways: he turns in it, and it moves neither up nor down, whether he stands, hangs or is turning as the row begins; all of him is in it, and every star; planted: it follows each of his turns, by a quarter of the phone (READ-2, 12-29)', () => {
+  const moves = (set: Setting, part: 0 | 1, k: number, size: readonly [number, number], begins: 'on top' | 'under' | 'turning'): { y: number; x: number; whole: boolean } => {
+    const o = at(set, part, k, 0.5, [...size]), tap = looks(o), c = (o.r.e as unknown as { camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }).camera; let on = false, y0 = Infinity, y1 = -Infinity, x0 = Infinity, x1 = -Infinity, whole = true;
+    if (begins !== 'on top') { Object.assign(o.s, { t: -9 }); o.r.frame({ punch: true }); for (let i = 0; i < (begins === 'under' ? 60 : 9); i++) { o.r.frame({}); Object.assign(o.s, { t: -9 }); } Object.assign(o.s, { t: 0 }); }
+    for (let n = 0; n < 30 * 12; n++) { o.r.frame({ punch: tap(o.K.fires.list) }); const row = o.K.fires.list.filter((q) => q.spec.row), going = row.some((q) => !q.past && !q.hit && q.phase !== 'gone'); if (on && !going) break; if (!going) continue; if (on) { y0 = Math.min(y0, c.y); y1 = Math.max(y1, c.y); x0 = Math.min(x0, c.x); x1 = Math.max(x1, c.x); whole &&= o.p.y - 90 > c.y && o.p.y + (o.p.hanging ? 10 : 0) < c.y + c.viewportHeight - 20 && row.every((q) => q.x < c.x + c.viewportWidth); } on = true; }
+    return { y: y1 - y0, x: x1 - x0, whole };
+  };
+  for (const size of [[844, 390], [667, 375]] as const) for (const set of SETS) for (const [part, k] of EVERY) for (const begins of ['on top', 'under', 'turning'] as const) { const q = moves(set, part, k, size, begins), name = `${size[0]}, ${set}, ride ${part + 2}, step ${k}, ${begins}: ${q.y.toFixed(0)} up and down, ${q.x.toFixed(0)} across`; assert.ok(q.y >= 0 && q.y < 8 && q.x < 8, name); assert.ok(q.whole, `${name}: all in it`); }
+  const R = STICK.row as { stands: boolean }; R.stands = false; try { assert.ok(moves('normal', 1, EVERY.at(-1)![1], [844, 390], 'on top').y > 150, 'planted'); } finally { R.stands = true; }
+});
 test('FINGER TO SAFE INSIDE A ROW: for the second, third and fourth as for the first, a finger that lands anywhere from 0.95 s before it is at him to the very moment has turned him out of its way, and out of the way of the others; no finger, and that one has him, alone; planted: no tap is kept till the one before is by', () => {
   const holes = (set: Setting, leads: readonly number[]): string[] => { const out: string[] = []; for (const [part, k] of EVERY) for (let j = 0; j < at(set, part, k).many; j++) for (const lead of leads) { const h = touched(set, part, k, j, lead); if (h.length) out.push(`${set}, ride ${part + 2}, step ${k}, ember ${j + 1}, ${lead} s before: ${h.map((q) => q + 1)}`); } return out; };
   for (const set of SETS) assert.deepEqual(holes(set, [0.95, 0.8, 0.65, 0.5, 0.35, 0.2, 0.1, 0.05, 0]), []);

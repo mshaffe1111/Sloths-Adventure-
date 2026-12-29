@@ -155,7 +155,7 @@ export class StickInsectPiece implements StagePiece {
       this.winces[i] += dt; this.shakes[i] += dt; for (const q of this.marks[i]) q.t += dt; if (this.shakes[i] < STICK.shakes) { this.fades[i] = this.shakes[i] / STICK.shakes; if (this.shakes[i] + dt >= STICK.shakes) { this.marks[i].length = 0; this.fades[i] = 0; } }
       // (the picture goes with them, both in it and the fire under them, and never opens or closes on the way)
       // (and what is before her head is in it, wherever on her he stands, till he is off her: upright one waited 11 s for a ride that was over, READ-1 12-28)
-      if (on) { const high = stepsOf(w, s).some(rains) && this.up((r.x0 + r.x1) / 2, r.y) > 150, tall = host.view.h > host.view.w; host.frame({ x0: r.x0 - (tall ? 0 : 24), x1: r.x1 + (this.due[i].row && this.due[i].left ? STICK.row.sees : 150), y0: r.y - (high ? 270 : 100), y1: r.y + (high ? 250 : 330), wide: tall ? (this.due[i].row && this.due[i].left ? 1.95 : 1.62) : 1.25 }); }
+      if (on) { const high = stepsOf(w, s).some(rains) && this.up((r.x0 + r.x1) / 2, r.y) > 150, tall = host.view.h > host.view.w, row = this.due[i].row && this.due[i].left > 0; if (!row || tall) this.held = null; else this.held ??= { x: host.view.x - r.x0, y: host.view.y }; if (this.held && STICK.row.stands) this.stands(r, this.held, host); else host.frame({ x0: r.x0 - (tall ? 0 : 24), x1: r.x1 + (row ? STICK.row.sees : 150), y0: r.y - (high ? 270 : 100), y1: r.y + (high ? 250 : 330), wide: tall ? (row ? 1.95 : 1.62) : 1.25 }); }
       // (he gets off, and it is afraid: the picture holds its face and all of the ground he runs over)
       else if (w.next && !s.part && (s.phase === 'home' || s.phase === 'afraid') && p.x < r.x1 + 372) host.frame({ x0: r.x1 - 74, x1: r.x1 + 386, y0: r.y - 130, y1: r.y + 330, still: 'both', wide: 1.3, rate: 6 });
       // (he goes with it: standing, by his place; hanging, the engine keeps him where his claws hold it, clawMove)
@@ -167,6 +167,11 @@ export class StickInsectPiece implements StagePiece {
     });
     for (const q of [...this.mine.keys()]) if (q.phase === 'gone') this.mine.delete(q);
     if (this.gift && (this.gift.t += dt) >= STICK.gift.after + STICK.gift.stays + STICK.gift.flies) { this.gift = null; host.heart?.(p.x, p.y - 50); }
+  }
+  /** WHILE A ROW IS UNDER WAY THE PICTURE STANDS, sideways: it keeps the height it had as the row began, and its place to her; he turns in it. It followed each of his turns, up and down by a quarter of the phone, and the next ember was not where the eye had left it (READ-2, 12-29). Upright there is room for both, and it stands by itself */
+  private held: { x: number; y: number } | null = null;
+  private stands(r: ClawRoot, h: { x: number; y: number }, host: PieceHost) {
+    const v = host.view, x = Math.max(r.x1 + STICK.row.sees - v.w + 20, Math.min(r.x0 - 44, r.x0 + h.x)), y1 = r.y + 330; host.frame({ x0: x + 1, x1: x + v.w - 1, y0: r.y - 100, y1, foot: (y1 - h.y) / v.h, still: 'both', wide: 1.25 });
   }
   /** a heart from her: how long since the row was by (s), and whose it is */
   private gift: { t: number; i: number } | null = null;
@@ -242,7 +247,7 @@ export class StickInsectPiece implements StagePiece {
   guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { this.fires.guideDangers(out); }
   /** put back: one he had not got across on is back at its own side */
   respawn(host: PieceHost) {
-    this.gift = null; this.fires.clear(); this.mine.clear(); const x = host.player.x;
+    this.gift = null; this.held = null; this.fires.clear(); this.mine.clear(); const x = host.player.x;
     this.runs.forEach((s, i) => {
       this.fate[i] = null; this.rain[i] = []; Object.assign(this.due[i], { ember: false, rain: false, hit: false, left: 0, row: false, clean: false });
       const w = this.rows[i], h = this.home[i], done = s.phase === 'home' || s.phase === 'climbs' || s.phase === 'up', put = (q: Partial<Stick>) => { Object.assign(s, { t: 0, hits: 0, off: 9, lift: 0 }, q); this.lay(i); };
