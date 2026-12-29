@@ -506,9 +506,9 @@ export class BehindHimPiece implements StagePiece {
     // (it has stopped before him: low on the floor, small, and it looks up at him)
     if (it.shyT >= 0) { const low = q.y - 9 - 2 * Math.abs(Math.sin(host.t * 7)) - 12 * Math.sin(Math.PI * this.stirT * 2); this.glow(ctx, q.x, low, 24 + 3 * Math.sin(host.t * 9) + 26 * this.stirT, 0.85); if (this.painted) { this.fire(ctx, q.x, low, 0.72, host.t); return; } ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(q.x, low, BEHIND.r * 0.75, 0, 7); ctx.fill(); return; }
     // (it waits while he rests: small, and it breathes)
-    if (it.rests) this.glow(ctx, q.x, y, 24 + 5 * Math.sin(host.t * 3), 0.7); else this.glow(ctx, q.x, y, 34 + 4 * Math.sin(host.t * 31) + 60 * this.swells, 0.95);
+    if (it.rests || it.tender) this.glow(ctx, q.x, y, 24 + 5 * Math.sin(host.t * 3), 0.7); else this.glow(ctx, q.x, y, 34 + 4 * Math.sin(host.t * 31) + 60 * this.swells, 0.95);
     const big = 1 + 1.5 * this.swells;
-    if (this.painted) { this.fire(ctx, q.x, y, it.rests ? 0.85 : big, host.t); return; }
+    if (this.painted) { this.fire(ctx, q.x, y, it.rests || it.tender ? 0.85 : big, host.t); return; }
     ctx.fillStyle = C.hot;
     ctx.beginPath(); ctx.arc(q.x, y, BEHIND.r * big, 0, 7); ctx.fill();
   }

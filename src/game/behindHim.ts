@@ -57,6 +57,9 @@ export const BEHIND = {
   hop: 0.5, turns: 1.1, opens: 3,
   /** ... and it comes at this share of its pace, from any knot, till he ties the next (it was some knots', and once: the lead, 12-28, no more than about three at one place without help); the lanterns burn as much longer */
   kind: 0.5, /** and it sets out so much later (s) */ later: 0.7,
+  /** AFTER A CATCH IT DOES NOT COME OUT WHILE HE IS STILL BY THE KNOT, whichever it is (the lead, 12-28: it had him again before he was off the spot, up to eight times on end); he stands there all the same, so long, and it does (s) */ stands: 2.4,
+  /** IT DOES HIM NOTHING AS IT COMES OUT, so long (s): it may have to come though he is right there (`rest`), and he runs 28 px in a tenth of a second */ fresh: 0.6,
+  /** ... and after a catch not before he has been off the knot so long (s): from there he gets away, whatever he does first (the lead's law, 12-28) */ safe: 2.6, /** an open flower shelters him so long (s) */ flower: 2.5, /** a leap from it is as safe so long (s) */ leap: 0.7,
   /** (at any other knot:) once it has had him on this storey it stays so long by the lamp that opens his gate, twice so long from the second time on (s): the way is open, and he has time to see it */
   looks: 0.8,
   /** after so many catches from one knot a lamp that rides on its storey rides home, and stays there */
@@ -209,6 +212,14 @@ export class Behind {
   private more = 0;
   /** how long he has rested on a knot (s); it has come nearer to him meanwhile than it goes behind him */
   private restT = 0;
+  /** how long it has been out, and he off the knot (s) */
+  private outT = 0;
+  private offT = 0;
+  /** an open flower shelters him, so much longer (s) */
+  private budT = 0;
+  private budOn = 0;
+  /** it does him nothing yet: it has only just come out, or he has just been put back (it is small and pale so long) */
+  get tender(): boolean { return !!this.it && (this.outT < BEHIND.fresh || (this.misses > 0 && this.offT < BEHIND.safe)); }
   private closes = false;
   /** it looks into a lamp: so much longer (s) */
   private look = 0;
@@ -253,8 +264,10 @@ export class Behind {
   private burnsFor(k: number) { return this.row.lanterns[k].cord ? Infinity : (this.row.lanterns[k].burns ?? this.burns) / (this.slow ? BEHIND.kind : 1); }
   /** this one stays lit: a lesson's, or any he has lit once he was caught here so often (never one that lets a gate fall) */
   private spared(k: number) { return !!this.row.lanterns[k].keeps || (this.misses >= BEHIND.spares && !this.row.gates.some((g) => g.falls?.includes(k))); }
+  /** so much later than a breath it sets out (s); less than none: closer behind him (a longer start after a catch was tried: where he comes back by the knot it met him there, 12-28) */
+  private get least() { return this.slow ? BEHIND.later : -(this.home?.nearer ?? 0); }
   /** the thread is burnt back: nothing is out, nothing burns, and he is at the knot */
-  back() { this.has = false; this.stillT = 0; this.lampAt = NaN; this.afar = false; this.since = null; this.it = null; this.rests = false; this.row.lanterns.forEach((_, k) => { if (!this.spared(k) || !this.lit[k]) this.lit[k] = 0; }); this.by.fill(false); this.near.fill(false); this.flames.forEach((f, k) => { if (!this.spared(k)) f.length = 0; }); this.bit = []; this.held = false; this.ring = -1; this.shyT = -1; this.kept = 0; this.sits = false; this.grows = 0; this.leadT = 0; this.loops.forEach((q) => { q.length = 0; }); this.looped.fill(-9); this.look = 0; this.inT = 0; this.closes = false; this.more = this.slow ? BEHIND.later : -(this.home?.nearer ?? 0); this.path = new HisPath(this.keeps); }
+  back() { this.has = false; this.stillT = 0; this.lampAt = NaN; this.afar = false; this.since = null; this.it = null; this.rests = false; this.row.lanterns.forEach((_, k) => { if (!this.spared(k) || !this.lit[k]) this.lit[k] = 0; }); this.by.fill(false); this.near.fill(false); this.flames.forEach((f, k) => { if (!this.spared(k)) f.length = 0; }); this.bit = []; this.held = false; this.ring = -1; this.shyT = -1; this.kept = 0; this.sits = false; this.grows = 0; this.leadT = 0; this.loops.forEach((q) => { q.length = 0; }); this.looped.fill(-9); this.look = 0; this.inT = 0; this.closes = false; this.more = this.least; this.path = new HisPath(this.keeps); }
 
   /** he touches a lantern before he has the thread: it answers, dully, and the light goes at once from it to the knot */
   private early(him: BehindHim, out: BehindEvent[]) {
@@ -373,9 +386,15 @@ export class Behind {
     if (this.since === null) {
       if (this.afar) { if (near(K)) { this.afar = false; this.guide = null; } else { this.early(him, out); this.call(dt, him); } return out; }
       if (Math.hypot(him.x - K.x, him.y - K.floor) <= B.lets) return out;
-      this.since = this.way + dt;
+      this.since = this.way + dt; this.offT = 0;
       this.path.add({ t: this.way, x: K.x, y: K.floor, f: him.facing, air: false, climb: false });
     }
+    this.offT += dt;
+    // (on a flower that stands open, and in his leap from it; for a while only: what follows him lights it again and again, and he would be safe there for good, and nothing ever happen)
+    if (him.grounded) {
+      const on = R.lanterns.some((l, k) => l.bud && this.lit[k] > 0 && Math.abs(him.x - l.x) < l.bud / 2 + 14 && Math.abs(him.y - l.y) < 6);
+      this.budOn = on ? this.budOn + dt : 0; this.budT = on && this.budOn < B.flower ? B.leap : 0;
+    } else this.budT = Math.max(0, this.budT - dt);
     // HE RESTS ON A KNOT, any knot: nothing has him there. A breath it waits; then it goes his way to its end and lies down before him. It lay still as long as he stood there, and a gate he waits at may be
     // that near a knot: the light lay for good under the lantern it was to light (the lead, 12-28: four minutes)
     { const z = this.it; if (z && Math.hypot(z.x - this.lay.x, z.y - this.lay.y) <= 1) this.lay.t += dt; else this.lay = { x: z?.x ?? NaN, y: z?.y ?? NaN, t: 0 }; }
@@ -422,7 +441,7 @@ export class Behind {
     if (this.look > 0) { this.look -= dt; this.more += dt * (rests ? 0 : held ? B.slows : 1); }
     else if (rests) this.nears(dt, him);
     // (he goes on from there: it stays where it lies till he is as far ahead as ever)
-    else if (this.closes) { const least = this.slow ? B.later : -(K.nearer ?? 0); if (this.more < least) this.more = Math.min(least, this.more + dt); else this.closes = false; }
+    else if (this.closes) { const least = this.least; if (this.more < least) this.more = Math.min(least, this.more + dt); else this.closes = false; }
     // (a shy knot: it has come out and sits there, low, till he is over it)
     if (this.shyT >= 0) {
       this.shyT += dt; if (!rests) this.more += dt * (held ? B.slows : 1);
@@ -439,8 +458,8 @@ export class Behind {
     if (at < this.since - 1e-6) { this.boards.forEach((b) => b.step(dt, him.grounded ? b.on(him.x, him.y) : 0, 0)); return out; }
     const was = this.it; let it = this.path.at(at + 1e-6);
     // (a shy knot: he stands before it, the way it is about to go? One he has passed again already has nothing to teach him. And it lets nothing out in his face, or at his heels)
-    const first = !was && ((!!K.shy && !this.wasShy) || !!K.nearer), off = him.x - it.x, shy = first && !!K.shy && off * (this.path.at(at + 0.3).x - it.x) > 0;
-    if (first && Math.hypot(off, him.y - it.y) < (shy ? B.room : B.room / 2) && stays && this.kept < B.waits && this.stillT < B.still) { this.kept += dt; this.more += dt * (held ? B.slows : 1); this.boards.forEach((b) => b.step(dt, him.grounded ? b.on(him.x, him.y) : 0, 0)); return out; }
+    const first = !was && ((!!K.shy && !this.wasShy) || !!K.nearer || this.misses > 0), off = him.x - it.x, shy = first && !!K.shy && off * (this.path.at(at + 0.3).x - it.x) > 0;
+    if (first && Math.hypot(off, him.y - it.y) < (shy ? B.room : B.room / 2) && stays && this.kept < B.waits && this.stillT < (this.misses ? B.stands : B.still)) { this.kept += dt; this.more += dt * (held ? B.slows : 1); this.boards.forEach((b) => b.step(dt, him.grounded ? b.on(him.x, him.y) : 0, 0)); return out; }
     // (he stands close by: it sits down a little way off him, towards its knot, never on him)
     if (shy) this.shyX = Math.abs(off) < this.half + B.r + 8 ? him.x - Math.sign(off) * (this.half + B.r + 8) : it.x;
     if (shy || this.shyT >= 0) it = { ...it, x: this.shyX };
@@ -448,6 +467,7 @@ export class Behind {
     if (rests && it.air && Math.abs(it.x - him.x) < B.lies + 12 && Math.abs(it.y - him.y) <= 165) it = { ...it, y: him.y };
     this.it = it;
     this.boards.forEach((b, k) => { const e = b.step(dt, him.grounded ? b.on(him.x, him.y) : 0, its(b)); if (e) { if (e === 'throws') this.count.throws++; out.push({ what: e, board: k }); } });
+    this.outT = was ? this.outT + dt : 0;
     if (!was) out.push({ what: 'comes' });
     if (shy) { this.shyT = 0; this.shySide = Math.sign(him.x - it.x); out.push({ what: 'waits' }); }
     if (it.air && !was?.air) { this.count.hops++; out.push({ what: 'hops' }); }
@@ -472,7 +492,7 @@ export class Behind {
     const y = it.y - B.up;
     // (while it stands in the lantern it has lit it does nothing to him: that is where he comes by, round and round)
     // (nor while he is by a lantern that is still dark: it comes to light that)
-    if (this.look <= 0 && !rests && !this.byDark(him, this.stillT >= B.still ? B.beside : 0) && Math.abs(it.x - him.x) < this.half + B.r && y + B.r > him.y - B.head && y - B.r < him.y - B.foot) {
+    if (this.look <= 0 && !rests && !this.tender && this.budT <= 0 && !this.byDark(him, this.stillT >= B.still ? B.beside : 0) && Math.abs(it.x - him.x) < this.half + B.r && y + B.r > him.y - B.head && y - B.r < him.y - B.foot) {
       this.count.zings++; if (!this.has) this.misses++; this.has = true;
       // (it rode away from him so often: its next time home it stays, and a hop under it is a hop under it)
       if (this.misses === B.tires) R.lanterns.forEach((l, k) => { if (l.rides && this.homes[k] === Infinity && l.y < K.floor && l.y > K.floor - 300) this.homes[k] = Math.ceil(this.t / (2 * this.late)) * 2 * this.late; });
