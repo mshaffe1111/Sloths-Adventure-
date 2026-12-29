@@ -1,4 +1,4 @@
-# REL-52, the release lane: turnover note (12-28, 8:14 PM ET)
+# REL-52, the release lane: turnover note (12-29, 1:07 PM ET)
 
 ## Where things stand
 - **0.10.27, "Everybody to bed (8-7 and 8-8)"**, PR #104, merged 12-26 4:47 PM, main `b0cafde91458c9e906c05f05bcfc17f74ac251ad` (its tree is the tested `59f8dc8d1`). APK `sloths-adventure-0.10.27-72.apk` out 4:52 PM, checked. Website: publish run 52013451198 green, gh-pages `af55e195a` 5:55 PM holds 0.10.27 and every file its stage list names; the last step, "pages build and deployment", success 6:17 PM: LIVE. Text: `next/PR-0.10.27.md`.
@@ -7,8 +7,11 @@
 - Before it: 0.10.26 PR #103 (`b1670be5fa1bc4610ffd698127ad79426233b890`), 0.10.25 PR #102, both 12-25.
 - For later, seen on 0.10.27 and 0.10.28: 8-8 fetches four sunrise pictures it never shows (417 KB); the clip check opens no World 8 stage by itself: 12-26 I put its judge on the end cards of 8-1, 8-2, 8-3, 8-4 and 8-6 on `7f130bdda`, no breach (`tools/release/cards.sh`; the same for 8-5, 8-9, 8-10 in 0.10.29); the lives sign's leaf stands slightly off the left edge upright at 390 px where a goal bar hangs (old).
 
-## NEXT STEP (12-28, 8:14 PM ET; stopped for the night)
-0. **First thing in the morning:** `ReadNotifications`, then fetch the four lanes and see which hash the lead has called "played". That one joins first, by itself: `w9join.sh <hash>`, its settling script, `w9mute.py`, its tests, the live levels, its file list recorded, pushed, one line to the lead. The five come one after the other as they are final, not all at the end (the lead, 8:13 PM). Between them: the last 56 hooks and the 4 tests that are not right yet (`w9base/hooks/README.md`). The lead plays all five on the JOINED tree before the release, 9-3's touch first; READ-2 runs the thumb table for 9-3 there.
+## NEXT STEP (12-29, 1:07 PM ET)
+0. **0.10.30 is one step from its full run.** `w9base/README.md` has every hash. Missing: 9-8's last commit (about 1:30 PM, the lead names it) and READ-1's word on 9-4. Then, on the lead's GO only:
+   a. that commit onto the candidate (side copy), `w9mute.py`, 9-8's files compared with the lane, lock, draw check of 9-8, 1-4's strokes (the touch line hangs on `feelOf(...).again`: climbPush.test.ts), its tests and the all-level tests;
+   b. candidate into release-0.10.20, `next/ver30.py.txt` (version and What's New, the lead's yes), the quick gates (list below), push WITHOUT [skip ci]: GitHub's full run (37 to 48 minutes);
+   c. `next/PR-0.10.30-DRAFT.md` filled in, to the lead. THE LEAD opens the pull request, never I; Matt merges. Then the APK and `tools/release/pub.sh <merge commit>`.
 1. **The base of 0.10.30 is this branch** (`w9base/README.md`: what is in it, what each level owes, what is out on purpose). Next: join 9-8, 9-3 (with 9-4's newest), 9-2 and 9-1 one at a time, each only at a hash the LEAD has said is "played" (their ruling, 12-28; the lane's word alone is not enough; 9-8's 11198b24 is withdrawn, it can freeze; and 9-8 only at a hash WITHOUT the touch change: `git merge-base --is-ancestor c660bb5d2f <hash>` must say no): `w9base/w9tree.sh <ref>` in a spare worktree, then `w9lost.sh`, by hand what is left, `w9done.sh`, and `w9mute.py <tree> <every lane> <main>` (code of a lane behind a comment in the tree: it happened). Then the level's place, its tests, the live levels against main (`w9lock2.sh`), World 6's claw levels to the pixel at 9-3's and 9-4's join (`samePlay.mts`), the levels' file lists recorded anew, one toy page built, pictures in the real app. Release only on Matt's "push"; no pull request before the lead says so.
 2. After the release (the lead): which steps of the gates job need the whole history, and a short download for the rest; `candidate.yml` and `build-apk.yml` have no limit on theirs; the old generators of Worlds 6, 7 and 8 together, first thing after 0.10.30 (`oldgen/README.md`); 8-10's leftover door, its floor and the tune with it.
 
