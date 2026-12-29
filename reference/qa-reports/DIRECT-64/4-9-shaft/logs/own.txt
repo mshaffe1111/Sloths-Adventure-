@@ -1,0 +1,141 @@
+is drawn, from over the ledge it leads to down to the ledge it stands on
+ok 109 - easy: every climb on 4-9 is drawn, from over the ledge it leads to down to the ledge it stands on
+  ---
+  duration_ms: 301.307596
+  type: 'test'
+  ...
+# Subtest: easy: every wall is drawn whole, standing on the ledge he meets it on, its foot over the ledge's front
+ok 110 - easy: every wall is drawn whole, standing on the ledge he meets it on, its foot over the ledge's front
+  ---
+  duration_ms: 355.595789
+  type: 'test'
+  ...
+# Subtest: easy: at the tower's edge a wall is stone seen from the side, seated on its ledge's end
+ok 111 - easy: at the tower's edge a wall is stone seen from the side, seated on its ledge's end
+  ---
+  duration_ms: 505.399166
+  type: 'test'
+  ...
+# Subtest: easy: a ledge's end at the tower's edge is a slab standing out of it, from the rock to its front
+ok 112 - easy: a ledge's end at the tower's edge is a slab standing out of it, from the rock to its front
+  ---
+  duration_ms: 1600.225723
+  type: 'test'
+  ...
+# Subtest: easy: the painted backdrop ends in cloud, in both shapes, at every height of the spire
+ok 113 - easy: the painted backdrop ends in cloud, in both shapes, at every height of the spire
+  ---
+  duration_ms: 559.51006
+  type: 'test'
+  ...
+# Subtest: easy: the look down near the top shows every ring he climbed; in play no ring is drawn where no floor is
+ok 114 - easy: the look down near the top shows every ring he climbed; in play no ring is drawn where no floor is
+  ---
+  duration_ms: 129.105855
+  type: 'test'
+  ...
+# Subtest: easy: the ledges are drawn as they are walked: one piece where the floors meet, an end only where the floor ends or a wall stands
+ok 115 - easy: the ledges are drawn as they are walked: one piece where the floors meet, an end only where the floor ends or a wall stands
+  ---
+  duration_ms: 16.192799
+  type: 'test'
+  ...
+# Subtest: each ring has a face of its own: two big things or more, none of them twice on the tower, over its own floor and under the next, clear of the doors
+ok 116 - each ring has a face of its own: two big things or more, none of them twice on the tower, over its own floor and under the next, clear of the doors
+  ---
+  duration_ms: 13.394606
+  type: 'test'
+  ...
+# Subtest: what is built into the wall is in the tower's skin, each whole and once at its place, and the skin is laid with it there, under every ledge, wall and way up
+ok 117 - what is built into the wall is in the tower's skin, each whole and once at its place, and the skin is laid with it there, under every ledge, wall and way up
+  ---
+  duration_ms: 349.197595
+  type: 'test'
+  ...
+# Subtest: a ledge of any length: its picture runs on with no stretch past a third, its middle whole from joint to joint, its caps at its ends
+ok 118 - a ledge of any length: its picture runs on with no stretch past a third, its middle whole from joint to joint, its caps at its ends
+  ---
+  duration_ms: 0.360512
+  type: 'test'
+  ...
+# Subtest: the fern's deck: whole lengths of leaf at near its own size, for every gap 4-9 has and any other
+ok 119 - the fern's deck: whole lengths of leaf at near its own size, for every gap 4-9 has and any other
+  ---
+  duration_ms: 0.264238
+  type: 'test'
+  ...
+# Subtest: a word over him is drawn on the spire, over him, as large as on a flat stage
+ok 120 - a word over him is drawn on the spire, over him, as large as on a flat stage
+  ---
+  duration_ms: 307.772366
+  type: 'test'
+  ...
+# Subtest: a word a quarter of the way to the side stands where that place is seen; one round the back is not drawn
+ok 121 - a word a quarter of the way to the side stands where that place is seen; one round the back is not drawn
+  ---
+  duration_ms: 184.331464
+  type: 'test'
+  ...
+# Subtest: 4-9 is hand-built
+ok 122 - 4-9 is hand-built
+  ---
+  duration_ms: 1.227214
+  type: 'test'
+  ...
+# Subtest: 4-9: every roll can be finished, has one exit and one golden seed, and runs its full five minutes
+ok 123 - 4-9: every roll can be finished, has one exit and one golden seed, and runs its full five minutes
+  ---
+  duration_ms: 7014.328172
+  type: 'test'
+  ...
+# Subtest: 4-9: a flag at least every 40 seconds, so a miss never costs more
+ok 124 - 4-9: a flag at least every 40 seconds, so a miss never costs more
+  ---
+  duration_ms: 0.436925
+  type: 'test'
+  ...
+# Subtest: 4-9: the goal is guards blown off their ledges, and more of them than it asks stand on the way to the shrine
+ok 125 - 4-9: the goal is guards blown off their ledges, and more of them than it asks stand on the way to the shrine
+  ---
+  duration_ms: 0.283768
+  type: 'test'
+  ...
+# Subtest: 4-9: every idea is reminded where it first comes, the guard on the ledge taught in full
+ok 126 - 4-9: every idea is reminded where it first comes, the guard on the ledge taught in full
+  ---
+  duration_ms: 3.251363
+  type: 'test'
+  ...
+# Subtest: 4-9: a guard's ledge is the only way on, and nothing near is high enough to jump or glide over the guard
+ok 127 - 4-9: a guard's ledge is the only way on, and nothing near is high enough to jump or glide over the guard
+  ---
+  duration_ms: 13972.025725
+  type: 'test'
+  ...
+# Subtest: 4-9: each puzzle is needed: take it away and the way is shut
+ok 128 - 4-9: each puzzle is needed: take it away and the way is shut
+  ---
+  duration_ms: 32829.566518
+  type: 'test'
+  ...
+# Subtest: 4-9 runtime: a gust knocks a guard clean off its ledge, it is back up BLOW_OFF later, and only then does it block him
+ok 129 - 4-9 runtime: a gust knocks a guard clean off its ledge, it is back up BLOW_OFF later, and only then does it block him
+  ---
+  duration_ms: 19.833907
+  type: 'test'
+  ...
+# Subtest: 4-9 runtime: on its feet the guard will not let him walk by, nor jump over it
+ok 130 - 4-9 runtime: on its feet the guard will not let him walk by, nor jump over it
+  ---
+  duration_ms: 1.677047
+  type: 'test'
+  ...
+1..130
+# tests 130
+# suites 0
+# pass 130
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 716405.72784

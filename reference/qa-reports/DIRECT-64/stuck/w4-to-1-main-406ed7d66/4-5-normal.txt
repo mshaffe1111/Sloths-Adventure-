@@ -1,0 +1,17 @@
+4-5 normal: 347 places, 7084 tries, 30 s, every place tried; 4 to look at
+   TRAP? x 3820 to 5701, y 4200 to 4200 (35 places): 0 plain moves out; wild runs out: 8 of 19 by 7 ways, in a fresh game 8 of 17 by 6; in from 5755, 3120 | 3782, 3180
+   TRAP? x 9820 to 10900, y 3100 to 3100 (23 places): 0 plain moves out; wild runs out: 0 of 12 by 0 ways, in a fresh game 0 of 12 by 0; in from 9600, 2700 | 11278, 2580 | 10974, 2580
+   TRAP? x 7919 to 8721, y 4200 to 4200 (17 places): 0 plain moves out; wild runs out: 3 of 24 by 3 ways, in a fresh game 3 of 24 by 3; in from 7861, 2600
+   TRAP? x 6419 to 7180, y 4200 to 4200 (16 places): 0 plain moves out; wild runs out: 8 of 18 by 6 ways, in a fresh game 8 of 18 by 6; in from 7199, 2600 | 6361, 3120
+   PIT x 11520 to 12100, y 3100: plain moves off its floor: 0 from the left end, 0 from the right, 6 from between
+   PIT x 9820 to 10900, y 3100: plain moves off its floor: 0 from the left end, 0 from the right, 0 from between
+   PIT x 7920 to 8720, y 4200: plain moves off its floor: 0 from the left end, 0 from the right, 0 from between
+   PIT x 6420 to 7180, y 4200: plain moves off its floor: 0 from the left end, 0 from the right, 0 from between
+   PIT x 3820 to 5700, y 4200: plain moves off its floor: 0 from the left end, 0 from the right, 0 from between
+   PIT x 2420 to 3020, y 4200: plain moves off its floor: 0 from the left end, 0 from the right, 8 from between
+   SLIP into the wall 10920-11500 y2580-4400, 16x, first from 11519, 3100
+   SLIP into the wall 7200-7900 y2600-4400, 78x, first from 7919, 4200
+   SLIP into the wall 5720-6400 y3120-4400, 42x, first from 6419, 4200
+   SLIP into the wall 3040-3800 y3180-4400, 24x, first from 3832, 4200
+   SLIP into the wall 1660-2400 y3720-4400, 24x, first from 2460, 4200
+rc 0

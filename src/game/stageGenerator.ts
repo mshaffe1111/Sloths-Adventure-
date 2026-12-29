@@ -353,6 +353,8 @@ export interface GeneratedStage {
   nightTree?: import('./pieces/nightTreePiece.ts').NightTreeLaid;
   /** roads out and home by the flowers he left (homeFlowers.ts; direct/lay.ts Beat.homeFlowers; pieces/homeFlowersPiece.ts) (DIRECT-68) */
   homeFlowers?: import('./homeFlowers.ts').HomeRow[];
+  /** the back that tips (ferry.ts; direct/lay.ts Beat.ferry; pieces/ferryPiece.ts) (DIRECT-64) */
+  ferry?: import('./pieces/ferryPiece.ts').FerryLaid;
   /** the hill's shadow and the great leaves (sunLeaves.ts; direct/lay.ts Beat.sun; pieces/sunPiece.ts) (ENG-W5T) */
   sun?: import('./pieces/sunPiece.ts').SunLaid;
   /** grandmother's footsteps (tiptoe.ts; direct/lay.ts Beat.tiptoe; pieces/tiptoePiece.ts) (ENG-W6LIGHTS) */

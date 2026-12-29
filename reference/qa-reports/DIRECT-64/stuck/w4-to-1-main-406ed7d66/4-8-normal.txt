@@ -1,0 +1,10 @@
+4-8 normal: 377 places, 7342 tries, 24 s, every place tried; 1 to look at
+   TRAP? x 13470 to 14393, y 1160 to 1160 (18 places): 0 plain moves out; wild runs out: 0 of 12 by 0 ways, in a fresh game 0 of 12 by 0; in from 13220, 880 | 14530, 880 | 14998, 880 | 14759, 880 | 14461, 1160 | 13449, 880
+   NOT TRIED, a rock stands there when the pieces are back: 10739, 1440 | 11097, 1440 | 10775, 1240 | 10745, 1240 | 10735, 1240 | 11057, 1240 | 11118, 1240 | 9478, 1440 | 10709, 1240 | 9481, 1240 and 2 more
+   PIT x 13470 to 14393, y 1160: plain moves off its floor: 0 from the left end, 0 from the right, 0 from between
+   PIT x 10784 to 11500, y 1440: plain moves off its floor: 1 from the left end, 2 from the right, 55 from between
+   PIT x 10290 to 11500, y 1440: plain moves off its floor: 0 from the left end, 2 from the right, 31 from between
+   PIT x 6950 to 7870, y 1720: plain moves off its floor: 0 from the left end, 2 from the right, 27 from between
+   PIT x 3650 to 4263, y 2000: plain moves off its floor: 0 from the left end, 0 from the right, 9 from between
+   PIT x 3650 to 4263, y 2000: plain moves off its floor: 0 from the left end, 0 from the right, 9 from between
+rc 0

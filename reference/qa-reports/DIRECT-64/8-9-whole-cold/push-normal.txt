@@ -1,0 +1,12 @@
+normal moths 1420,900 2170,900 4090,900 4380,900 5355,710 floor 900 holes [[4875,5065],[5425,5725]]
+normal spots 223 shoved at 75 furthest 393 FELL 3 board 5289,710 fell to 1070 (shoved 0) | board 5325,710 fell to 1070 (shoved 0) | board 5361,710 fell to 906 (shoved 0)
+normal no room at 1420 -1
+   no room at 1420 1
+   no room at 2170 -1
+   no room at 2170 1
+   no room at 4090 -1
+   no room at 4090 1
+   no room at 4380 -1
+   no room at 4380 1
+   no room at 5355 -1
+   no room at 5355 1

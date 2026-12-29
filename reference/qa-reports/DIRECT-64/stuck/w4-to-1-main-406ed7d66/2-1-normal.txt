@@ -1,0 +1,7 @@
+2-1 normal: 816 places, 16320 tries, 92 s, every place tried; nothing he does not get out of
+   SLIP into the wall 30946-31346 y863-1041, 2x, first from 30566, 891
+   SLIP into the wall 25176-25416 y852-1041, 3x, first from 25785, 880
+   SLIP into the wall 3941-4241 y682-1041, 7x, first from 4194, 682
+   SLIP into the wall 2648-2948 y643-1041, 7x, first from 2305, 763
+   SLIP into the wall 17851-18171 y766-1086, 1x, first from 18151, 766
+rc 0

@@ -1,0 +1,6 @@
+3-1 normal: 1034 places, 20623 tries, 101 s, every place tried; nothing he does not get out of
+   NOT TRIED, a rock stands there when the pieces are back: 429, 10330 | 1013, 9089 | 825, 8956
+   SLIP into the wall 844-1045 y8096-8186, 4x, first from 1260, 8352
+   SLIP into the wall 1059-1256 y7892-7982, 4x, first from 1025, 8096
+   SLIP into the wall 219-378 y7301-7391, 1x, first from 85, 7545
+rc 0

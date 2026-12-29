@@ -1,0 +1,7 @@
+1-6 easy: 1454 places, 29023 tries, 211 s, every place tried; nothing he does not get out of
+   NOT TRIED, a rock stands there when the pieces are back: 41551, 898 | 30283, 950 | 9661, 902
+   SLIP into the wall 35967-36295 y716-1300, 20x, first from 35588, 836
+   SLIP into the wall 24607-24915 y731-1300, 21x, first from 24402, 903
+   SLIP into the wall 19372-19720 y722-1300, 24x, first from 19053, 842
+   SLIP into the wall 3129-3457 y768-1300, 12x, first from 2695, 848
+rc 0

@@ -211,7 +211,7 @@ import { LIFT_LINE, LiftAgain } from './liftAgain.ts';
 import { carryPieces, seenAfter, placePieces, piecesDrawHero, drawPieces, exitPieces, piecesGuideDangers, piecesGuideWants, piecesHoldHim, piecesHold, piecesHurt, piecesPick, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { heroLight, lightAt as veilLightAt, type VeilLight, type VeilShade } from './lightField.ts';
 import { isFalseLiana } from './vineSnake.ts';
-import type { PageCount, PieceHost, StagePiece } from './stagePiece.types.ts';
+import type { PageCount, PieceCard, PieceHost, StagePiece } from './stagePiece.types.ts';
 import { scares } from './dropTrap.ts';
 import { drawTraps, warmTrapArt } from './castArt.ts';
 import { KitPlay, type KitHost, type WantThing } from './puzzlePlay.ts';
@@ -462,6 +462,8 @@ export interface GameEngineCallbacks {
   onPieceWords?: (text: string | null) => void;
   /** the small windows a piece has at the top (StagePiece.windows), or null */
   onWindows?: (w: PageCount | null) => void;
+  /** a guardian's card (GuardCard.tsx, StagePiece.endCard), its `head` in css px, and null when it goes */
+  onCard?: (c: PieceCard | null) => void;
   onBossUpdate?: (info: { name: string; hp: number; maxHp: number; phase: number; hits?: number; color?: string; entering?: boolean } | null) => void;
   /** Meeca's stage: its title card or its ending is up (the HUD steps aside), or not; or a level's own ending (StagePiece.ending) */
   onCinematic?: (on: boolean) => void;
@@ -2270,7 +2272,7 @@ export class GameEngine {
     // the stage ended the normal way (cleared, restarted, left): nothing to come back to
     clearFlag();
     if (this.quietPlaces) sound.quietPlace(false);
-    this.stepWords(null, null);
+    this.stepWords(null, null, null);
     if (this.hears) { sound.tuneShare(1); sound.ownAir(null); this.hears = false; }
     if (this.currentStage.bells) sound.cutFarBell(); // (ENG-W6MUD)
     if (this.currentStage.faces) sound.cutBreath(); // (ENG-W6MUD)
@@ -10707,7 +10709,7 @@ export class GameEngine {
       setBackdropTravel(this.currentStage.travel);
       setHeroPoolOff(this.pieces.some((q) => q.ownAir));
       if (this.heroCarried) letBackdropDown(this.pieces.reduce((k, q) => Math.max(k, q.backdropLow?.(this.pieceHost) ?? 0), 0), world.id, this.camera.y, vh, stripVh); // (ENG-W6LEAF: open air under a flight)
-      renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh, true);
+      renderScenery(ctx, world.id, this.camera.x - shakeX + this.pieces.reduce((k, q) => k + (q.drifts?.() ?? 0), 0), this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh, true);
       letBackdropDown(0);
       setBackdropTravel(null);
       setBackdropStop(Infinity);
@@ -13388,9 +13390,14 @@ export class GameEngine {
   /** the words a piece has up now (StagePiece.words) */
   private pieceWords: string | null = null;
   private windows = '';
-  private stepWords(to = this.pieces.find((q) => q.words)?.words?.() ?? null, w = this.pieces.find((q) => q.windows)?.windows?.() ?? null) {
+  private cardUp = '';
+  private stepWords(to = this.pieces.find((q) => q.words)?.words?.() ?? null, w = this.pieces.find((q) => q.windows)?.windows?.() ?? null, c = this.pieces.find((q) => q.endCard)?.endCard?.() ?? null) {
     if (to !== this.pieceWords) this.callbacks.onPieceWords?.((this.pieceWords = to));
     const key = w ? `${w.rounds} ${w.round} ${w.need} ${w.read} ${w.glows}` : ''; if (key !== this.windows) { this.windows = key; this.callbacks.onWindows?.(w); }
+    if (!c && !this.cardUp) return;
+    // (his head in css px, to the next 24: it is set anew where the phone is turned or the view still moves, and not for a breath)
+    const k = this.viewCssW / this.camera.viewportWidth, on = (v: number) => Math.round((v * k) / 24) * 24, h = c?.head, head = h ? { x0: on(h.x0 - this.camera.x), x1: on(h.x1 - this.camera.x), y0: on(h.y0 - this.camera.y) } : null, at = c ? `${c.big} ${head ? `${head.x0} ${head.x1} ${head.y0}` : ''}` : '';
+    if (at !== this.cardUp) { this.cardUp = at; this.callbacks.onCard?.(c && { ...c, head }); }
   }
   private stepQuietPlace(dt: number) {
     const s = this.quietPlaces!, was = s.inside, r = stepQuiet(this.currentStage.quiet!, s, { x: this.player.x, moments: this.moments }, dt);

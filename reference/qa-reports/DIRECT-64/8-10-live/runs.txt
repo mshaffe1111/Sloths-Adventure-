@@ -1,0 +1,190 @@
+== u1
+0.2 waits feathers 0 hp 5 pages 0 x 1480 up 0
+3.3 comes feathers 0 hp 5 pages 0 x 1480 up 0
+4.5 comes feathers 1 hp 5 pages 0 x 1480 up 0
+5.3 comes feathers 2 hp 5 pages 0 x 1480 up 0
+6.1 comes feathers 3 hp 5 pages 0 x 1480 up 0
+6.4 THUMB UP
+7.1 settles feathers 3 hp 5 pages 0 x 1480 up 0
+7.5 hangs feathers 3 hp 5 pages 0 x 1480 up 0
+9.2 THUMB DOWN, to 250
+9.3 breath feathers 3 hp 5 pages 0 x 1480 up 0
+10.1 reads feathers 3 hp 5 pages 0 x 1690 up 23
+13.2 leaves feathers 3 hp 5 pages 1 x 1664 up 117
+14.0 waits feathers 0 hp 5 pages 1 x 1664 up 0
+14.4 comes feathers 0 hp 5 pages 1 x 1664 up 0
+15.6 comes feathers 1 hp 5 pages 1 x 1664 up 0
+16.4 comes feathers 2 hp 5 pages 1 x 1664 up 0
+17.2 comes feathers 3 hp 5 pages 1 x 1664 up 0
+17.5 THUMB UP
+18.2 settles feathers 3 hp 5 pages 1 x 1664 up 0
+18.6 hangs feathers 3 hp 5 pages 1 x 1664 up 0
+20.4 THUMB DOWN, to 166
+20.4 breath feathers 3 hp 5 pages 1 x 1667 up 0
+20.9 reads feathers 3 hp 5 pages 1 x 1782 up 23
+23.9 leaves feathers 3 hp 5 pages 2 x 1764 up 117
+24.2 HOP at 331 up 0
+24.8 waits feathers 0 hp 5 pages 2 x 1968 up 60
+24.8 HOP at 506 up 59
+25.6 HOP at 704 up 118
+26.3 HOP at 897 up 177
+26.6 comes feathers 0 hp 5 pages 2 x 2463 up 272
+28.0 comes feathers 1 hp 5 pages 2 x 2541 up 236
+28.8 comes feathers 2 hp 5 pages 2 x 2541 up 236
+29.6 comes feathers 3 hp 5 pages 2 x 2541 up 236
+30.0 THUMB UP
+30.6 settles feathers 3 hp 5 pages 2 x 2541 up 236
+31.0 hangs feathers 3 hp 5 pages 2 x 2541 up 236
+32.7 THUMB DOWN, to -218
+32.8 breath feathers 3 hp 5 pages 2 x 2541 up 236
+33.7 reads feathers 3 hp 5 pages 2 x 2338 up 265
+36.7 won feathers 3 hp 5 pages 3 x 2389 up 356
+fps 59.8, pictures 309
+== s1
+0.1 waits feathers 0 hp 5 pages 0 x 1480 up 0
+3.3 comes feathers 0 hp 5 pages 0 x 1480 up 0
+4.6 comes feathers 1 hp 5 pages 0 x 1480 up 0
+5.4 comes feathers 2 hp 5 pages 0 x 1480 up 0
+6.2 comes feathers 3 hp 5 pages 0 x 1480 up 0
+6.5 THUMB UP
+7.1 settles feathers 3 hp 5 pages 0 x 1480 up 0
+7.5 hangs feathers 3 hp 5 pages 0 x 1480 up 0
+9.3 THUMB DOWN, to 250
+9.4 breath feathers 3 hp 5 pages 0 x 1480 up 0
+10.2 reads feathers 3 hp 5 pages 0 x 1690 up 23
+13.2 leaves feathers 3 hp 5 pages 1 x 1664 up 117
+14.0 waits feathers 0 hp 5 pages 1 x 1664 up 0
+14.4 comes feathers 0 hp 5 pages 1 x 1664 up 0
+15.7 comes feathers 1 hp 5 pages 1 x 1664 up 0
+16.5 comes feathers 2 hp 5 pages 1 x 1664 up 0
+17.3 comes feathers 3 hp 5 pages 1 x 1664 up 0
+17.6 THUMB UP
+18.2 settles feathers 3 hp 5 pages 1 x 1664 up 0
+18.6 hangs feathers 3 hp 5 pages 1 x 1664 up 0
+20.4 THUMB DOWN, to 166
+20.5 breath feathers 3 hp 5 pages 1 x 1664 up 0
+20.9 reads feathers 3 hp 5 pages 1 x 1782 up 23
+24.0 leaves feathers 3 hp 5 pages 2 x 1764 up 117
+24.2 HOP at 331 up 0
+24.8 waits feathers 0 hp 5 pages 2 x 1968 up 60
+24.9 HOP at 506 up 59
+25.6 HOP at 704 up 118
+26.3 HOP at 897 up 177
+26.7 comes feathers 0 hp 5 pages 2 x 2466 up 272
+28.1 comes feathers 1 hp 5 pages 2 x 2549 up 236
+28.9 comes feathers 2 hp 5 pages 2 x 2549 up 236
+29.7 comes feathers 3 hp 5 pages 2 x 2549 up 236
+30.0 THUMB UP
+30.6 settles feathers 3 hp 5 pages 2 x 2549 up 236
+31.1 hangs feathers 3 hp 5 pages 2 x 2549 up 236
+32.8 THUMB DOWN, to -121
+32.9 breath feathers 3 hp 5 pages 2 x 2549 up 236
+33.2 reads feathers 3 hp 5 pages 2 x 2468 up 259
+36.3 won feathers 3 hp 5 pages 3 x 2494 up 356
+fps 59.7, pictures 307
+== d1
+0.3 waits feathers 0 hp 5 pages 0 x 1480 up 0
+3.2 comes feathers 0 hp 5 pages 0 x 1480 up 0
+4.5 comes feathers 1 hp 5 pages 0 x 1480 up 0
+5.3 comes feathers 2 hp 5 pages 0 x 1480 up 0
+6.1 comes feathers 3 hp 5 pages 0 x 1480 up 0
+6.8 comes feathers 3 TWO hp 5 pages 0 x 1480 up 0
+7.2 THUMB UP
+7.8 settles feathers 3 hp 5 pages 0 x 1480 up 0
+8.2 hangs feathers 3 hp 5 pages 0 x 1480 up 0
+9.9 THUMB DOWN, to 150
+10.0 breath feathers 3 hp 5 pages 0 x 1483 up 0
+10.4 reads feathers 3 hp 5 pages 0 x 1585 up 23
+13.5 reads feathers 3 hp 5 pages 1 x 1564 up 120
+16.5 leaves feathers 3 hp 5 pages 2 x 1564 up 117
+17.3 waits feathers 0 hp 5 pages 2 x 1768 up 0
+17.5 HOP at 333 up 0
+18.1 HOP at 509 up 59
+18.9 HOP at 706 up 118
+19.5 HOP at 890 up 177
+19.9 comes feathers 0 hp 5 pages 2 x 2464 up 272
+21.3 comes feathers 1 hp 5 pages 2 x 2547 up 236
+22.1 comes feathers 2 hp 5 pages 2 x 2547 up 236
+22.9 comes feathers 3 hp 5 pages 2 x 2547 up 236
+23.3 THUMB UP
+23.9 settles feathers 3 hp 5 pages 2 x 2547 up 236
+24.3 hangs feathers 3 hp 5 pages 2 x 2547 up 236
+26.1 THUMB DOWN, to 91
+26.2 breath feathers 3 hp 5 pages 2 x 2550 up 236
+26.3 reads feathers 3 hp 5 pages 2 x 2592 up 259
+29.4 won feathers 3 hp 5 pages 3 x 2572 up 356
+fps 59.4, pictures 254
+== l1
+0.1 waits feathers 0 hp 5 pages 0 x 1480 up 0
+3.4 comes feathers 0 hp 5 pages 0 x 1480 up 0
+4.7 comes feathers 1 hp 5 pages 0 x 1480 up 0
+5.5 comes feathers 2 hp 5 pages 0 x 1480 up 0
+6.3 comes feathers 3 hp 5 pages 0 x 1480 up 0
+7.0 THUMB UP
+7.6 settles feathers 3 hp 5 pages 0 x 1480 up 0
+8.0 hangs feathers 3 hp 5 pages 0 x 1480 up 0
+10.2 THUMB DOWN, to 150
+10.3 breath feathers 3 hp 5 pages 0 x 1480 up 0
+10.7 reads feathers 3 hp 5 pages 0 x 1585 up 23
+13.7 leaves feathers 3 hp 5 pages 1 x 1564 up 117
+14.6 waits feathers 0 hp 5 pages 1 x 1564 up 0
+14.9 comes feathers 0 hp 5 pages 1 x 1564 up 0
+16.2 comes feathers 1 hp 5 pages 1 x 1564 up 0
+17.0 comes feathers 2 hp 5 pages 1 x 1564 up 0
+17.8 comes feathers 3 hp 5 pages 1 x 1564 up 0
+18.5 THUMB UP
+19.1 settles feathers 3 hp 5 pages 1 x 1564 up 0
+19.6 hangs feathers 3 hp 5 pages 1 x 1564 up 0
+21.7 THUMB DOWN, to -134
+21.8 breath feathers 3 hp 5 pages 1 x 1561 up 0
+22.1 reads feathers 3 hp 5 pages 1 x 1482 up 23
+25.2 leaves feathers 3 hp 5 pages 2 x 1496 up 117
+26.0 waits feathers 0 hp 5 pages 2 x 1700 up 0
+26.4 HOP at 330 up 0
+27.0 HOP at 500 up 59
+27.8 HOP at 707 up 118
+28.5 HOP at 896 up 177
+28.8 comes feathers 0 hp 5 pages 2 x 2464 up 272
+30.3 comes feathers 1 hp 5 pages 2 x 2548 up 236
+31.1 comes feathers 2 hp 5 pages 2 x 2548 up 236
+31.9 comes feathers 3 hp 5 pages 2 x 2548 up 236
+32.6 THUMB UP
+33.2 settles feathers 3 hp 5 pages 2 x 2548 up 236
+33.7 hangs feathers 3 hp 5 pages 2 x 2548 up 236
+35.8 THUMB DOWN, to -120
+35.9 breath feathers 3 hp 5 pages 2 x 2545 up 236
+36.2 reads feathers 3 hp 5 pages 2 x 2479 up 259
+39.2 won feathers 3 hp 5 pages 3 x 2494 up 356
+fps 59.4, pictures 328
+== e1
+0.1 waits feathers 0 hp 5 pages 0 x 1480 up 0
+3.3 comes feathers 0 hp 5 pages 0 x 1480 up 0
+4.6 comes feathers 1 hp 5 pages 0 x 1480 up 0
+5.4 comes feathers 2 hp 5 pages 0 x 1480 up 0
+6.2 comes feathers 3 hp 5 pages 0 x 1480 up 0
+7.0 comes feathers 3 TWO hp 5 pages 0 x 1480 up 0
+7.4 THUMB UP
+8.0 settles feathers 3 hp 5 pages 0 x 1480 up 0
+8.4 hangs feathers 3 hp 5 pages 0 x 1480 up 0
+10.3 THUMB DOWN, to 150
+10.4 breath feathers 3 hp 5 pages 0 x 1480 up 0
+10.8 reads feathers 3 hp 5 pages 0 x 1585 up 23
+13.8 reads feathers 3 hp 5 pages 1 x 1564 up 120
+16.9 leaves feathers 3 hp 5 pages 2 x 1564 up 117
+17.7 waits feathers 0 hp 5 pages 2 x 1768 up 0
+17.9 HOP at 333 up 0
+18.5 HOP at 509 up 59
+19.2 HOP at 706 up 118
+19.9 HOP at 890 up 177
+20.3 comes feathers 0 hp 5 pages 2 x 2464 up 272
+21.7 comes feathers 1 hp 5 pages 2 x 2547 up 236
+22.5 comes feathers 2 hp 5 pages 2 x 2547 up 236
+23.3 comes feathers 3 hp 5 pages 2 x 2547 up 236
+23.7 THUMB UP
+24.3 settles feathers 3 hp 5 pages 2 x 2547 up 236
+24.8 hangs feathers 3 hp 5 pages 2 x 2547 up 236
+26.6 THUMB DOWN, to 91
+26.7 breath feathers 3 hp 5 pages 2 x 2550 up 236
+26.9 reads feathers 3 hp 5 pages 2 x 2592 up 259
+29.9 won feathers 3 hp 5 pages 3 x 2572 up 356
+fps 59.5, pictures 259

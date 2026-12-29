@@ -1,0 +1,2 @@
+3-5 easy: 510 places, 10200 tries, 48 s, every place tried; nothing he does not get out of
+rc 0

@@ -1,0 +1,22 @@
+import './headlessDom.ts';
+import { DT } from './realPlay.ts';
+import { chairToy } from './direct/chairsToy.ts';
+import { MOTH_TOY, mothLayout } from './direct/mothHarness.ts';
+// every gap of every entry: he hops to her, hangs on, and never lets go; then thumbs left/right/none; what becomes of him in 40 s
+const part=process.argv[2] as any;
+for (const thumb of ['none','right','left']) {
+  const N=chairToy(MOTH_TOY,(z)=>mothLayout(part,z),'normal').platforms.filter((q)=>q.height>120).sort((a,b)=>a.x-b.x);
+  for (let b=0;b<N.length;b++) {
+    const sim=chairToy(MOTH_TOY,(z)=>mothLayout(part,z),'normal'), p=sim.p, big=sim.platforms.filter((q)=>q.height>120).sort((a,b)=>a.x-b.x), q=big[b];
+    const o=(sim.e.pieces as any[]).find((z)=>Array.isArray(z.legs)) ?? (sim.e.pieces as any[]).find((z)=>z.kind==='moth'||z.kind==='along'||z.kind==='mothLight');
+    const her=()=>o.her?o.her():o.moths?o.moths[0]:o.m;
+    sim.stand(q.x+q.width-260,q.y); { const m1=her(); if (o.along||o.kind==="along"||o.has!==undefined) { sim.frame({}); const m2=her(); if (m2.x<q.x+q.width-60) sim.stand(Math.max(q.x+60,m2.x-70),q.y);} } for(let k=0;k<90;k++) sim.frame({});
+    const m0=her(); let on=0, longest=0, falls=0, was=false, t=0, note='', took=false, air=0;
+    for(;t<40;t+=DT){ const m=her(), c=o.carries?.()??false; if(c){ took=true; on+=DT; longest=Math.max(longest,on);} else on=0;
+      const deep=p.y>q.y+300; if(deep&&!was) falls++; was=deep;
+      let pad:any={}; if(!took){ const d=m.x-p.x; pad= p.grounded&&Math.abs(d)<230?{right:true,press:true,jump:true}:{right:p.x<q.x+q.width-12||!p.grounded}; if(!p.grounded) pad.jump=true; }
+      else pad = thumb==='none'?{}:{[thumb]:true};
+      sim.frame(pad); if(took&&!c&&p.grounded&&t>6&&on===0){ if(++air>60) break; } else air=0; }
+    const m=her(); console.log(part,'bank',b+1,'thumb',thumb.padEnd(5),took?'':'NOT TAKEN','longest hold',longest.toFixed(1),'falls',falls,'end',t.toFixed(0)+'s',p.grounded?'stands':'in the air','x',Math.round(p.x-q.x-q.width),'from edge; she:',m.mode,Math.round(m.x-p.x),Math.round(m.y-p.y));
+  }
+}

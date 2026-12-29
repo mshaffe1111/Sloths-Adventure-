@@ -1,0 +1,32 @@
+== 1
+hangs from her at 959 3203
+0 s {"x":1017,"y":3206,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+2 s {"x":1383,"y":3451,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+out of it by itself 3.3 {"x":802,"y":3300,"g":true,"mode":"back","hp":5,"lives":3,"W":null}
+== 2
+hangs from her at 987 1617
+0 s {"x":1036,"y":1662,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+2 s {"x":1399,"y":1949,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+out of it by itself 3.4 {"x":750,"y":1700,"g":true,"mode":"home","hp":4,"lives":3,"W":null}
+== 3
+hangs from her at 981 1917
+0 s {"x":1010,"y":1943,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+2 s {"x":1393,"y":2115,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+4 s {"x":1718,"y":2609,"g":false,"mode":"back","hp":5,"lives":3,"W":null}
+out of it by itself 4.2 {"x":750,"y":2000,"g":true,"mode":"home","hp":4,"lives":3,"W":null}
+== 6
+hangs from her at 981 1917
+0 s {"x":1010,"y":1943,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+2 s {"x":1393,"y":2115,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+4 s {"x":1755,"y":2609,"g":false,"mode":"back","hp":5,"lives":3,"W":null}
+out of it by itself 4.2 {"x":750,"y":2000,"g":true,"mode":"home","hp":4,"lives":3,"W":null}
+== 5
+hangs from her at 659 1700
+0 s {"x":710,"y":1686,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+2 s {"x":1084,"y":1705,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+4 s {"x":1128,"y":1668,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+6 s {"x":1150,"y":1615,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+8 s {"x":1146,"y":1558,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+10 s {"x":1116,"y":1509,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+12 s {"x":913,"y":2066,"g":false,"mode":"held","hp":5,"lives":3,"W":null}
+out of it by itself 12.3 {"x":610,"y":1700,"g":true,"mode":"home","hp":5,"lives":3,"W":null}
