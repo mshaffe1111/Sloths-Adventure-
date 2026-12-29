@@ -16,8 +16,8 @@ import type { DirectLayout, Floor, Setting } from './lay.ts';
 export const LEASH_TOY = '1-83';
 const F = 1000, WIDE = 640, X = [500, 1700, 2900] as const, W = X[2] + WIDE + 500;
 export const KNOT_ROW: KnotRow & { start: number } = { x0: X[0], x1: X[0] + 600, floor: F, start: X[0] + 200, boughs: [{ x0: X[0] + 300, x1: X[0] + 541, y: F - 120, thick: 18 }], stumps: [{ x0: X[0] + 556, x1: X[0] + 600, up: 77 }], hole: { x: X[0] + 26, y: F - 46 }, turns: { normal: 2, easy: 1 } };
-/** the low one to go round, the high one out of any hop (180 over the low one: two hops are 167) */
-export const UP_ROW: UpRow = { x0: X[1], x1: X[1] + WIDE, floor: F, start: X[1] + 110, boughs: [{ x0: X[1] + 334, x1: X[1] + 460, y: F - 120, thick: 18 }, { x0: X[1], x1: X[1] + 136, y: F - 300, thick: 24 }], stumps: [{ x0: X[1] + 275, x1: X[1] + 325, up: 77 }], hole: { x: X[1] + 26, y: F - 236 }, turns: { normal: 1, easy: 1 } };
+/** the low one to go round, and his own upstairs: no higher than sideways can show with Pokey 50 px (two good hops reach it; who comes so is put out again) */
+export const UP_ROW: UpRow = { x0: X[1], x1: X[1] + WIDE, floor: F, start: X[1] + 110, boughs: [{ x0: X[1] + 334, x1: X[1] + 460, y: F - 120, thick: 18 }, { x0: X[1], x1: X[1] + 136, y: F - 240, thick: 24 }], stumps: [{ x0: X[1] + 275, x1: X[1] + 325, up: 77 }], hole: { x: X[1] + 26, y: F - 178 }, turns: { normal: 1, easy: 1 } };
 export const THROUGH_ROW: ThroughRow = { x0: X[2], x1: X[2] + WIDE, floor: F, start: X[2] + 110, bough: { x0: X[2] + 225, x1: X[2] + 455, y: F - 222, thick: 24 }, hole: { x: X[2] + 26, y: F - 254 }, loop: X[2] + 350, times: { normal: 2, easy: 1 }, gate: X[2] + 520 };
 const room = (i: number) => ({ x0: X[i], x1: i ? X[i] + WIDE : KNOT_ROW.x1 });
 export const KNOT_GUARD: GuardianRow = {
@@ -25,7 +25,7 @@ export const KNOT_GUARD: GuardianRow = {
   rounds: [{ start: KNOT_ROW.start, floor: F, room: room(0), need: 2, easyNeed: 1 }, { start: UP_ROW.start, floor: F, room: room(1) }, { start: THROUGH_ROW.start, floor: F, room: room(2), need: 2, easyNeed: 1 }],
   words: [
     { when: 'opens', round: 0, text: 'Little branch. I will ssqueeze you.' }, { when: 'help', round: 0, who: 'Dot', text: 'Go round! He\'s only so long!' }, { when: 'free', round: 0, text: 'That was a warning.' }, { when: 'won', round: 0, text: 'I sstopped because I wanted to.' },
-    { when: 'opens', round: 1, text: 'I live upstairs. You can\'t.' }, { when: 'cue', cue: 'up', round: 1, who: 'Dot', text: 'He\'s a bridge! Walk up him!' }, { when: 'help', round: 1, who: 'Dot', text: 'Once round him, then up!' }, { when: 'cue', cue: 'tickles', round: 1, text: 'Sstop! It tickles!' },
+    { when: 'opens', round: 1, text: 'I live upstairs. You can\'t.' }, { when: 'cue', cue: 'out', round: 1, text: 'Out! Thiss iss my bedroom!' }, { when: 'cue', cue: 'up', round: 1, who: 'Dot', text: 'He\'s a bridge! Walk up him!' }, { when: 'help', round: 1, who: 'Dot', text: 'Once round him, then up!' }, { when: 'cue', cue: 'tickles', round: 1, text: 'Sstop! It tickles!' },
     { when: 'opens', round: 2, text: 'I know this game. I stay here.' }, { when: 'cue', cue: 'still', round: 2, who: 'Dot', text: 'Stand still. He\'ll come and look.' }, { when: 'cue', cue: 'nose', round: 2, text: 'A branch. With a nose?' }, { when: 'cue', cue: 'once', round: 2, text: 'That was only a loop.' }, { when: 'help', round: 2, who: 'Dot', text: 'Now go through his loop!' },
     { when: 'given', text: 'Oh. That was my own fault.' }, { when: 'cue', cue: 'knot', round: 2, text: 'If anyone asks, I tied myself in this knot on purpose.' }, { when: 'end', at: 2.6, text: 'Don\'t look at the collar. It itches…' }, { when: 'end', at: 6, text: 'You asked. Nobody asks.' }, { when: 'end', at: 8.8, text: 'Little branch? Ssame time tomorrow?' },
   ],
@@ -33,13 +33,13 @@ export const KNOT_GUARD: GuardianRow = {
 };
 const now = (g: { round: unknown }) => g.round as KnotRound;
 /** what is to be heard of it */
-const NOISE: Record<string, () => void> = { turn: () => sound.playPuzzle('lift'), rears: () => sound.playWhoosh(), strikes: () => sound.playKnock(), gk: () => sound.playLog(), taut: () => sound.playKnock(), step: () => sound.playRoadStep(0), shies: () => sound.playWhoosh(), nose: () => sound.playRoadStep(4), falls: () => sound.playLand(1), scratched: () => sound.playRoadStep(7), lifts: () => sound.playExitChime() };
+const NOISE: Record<string, () => void> = { turn: () => sound.playPuzzle('lift'), rears: () => sound.playWhoosh(), strikes: () => sound.playKnock(), gk: () => sound.playLog(), taut: () => sound.playKnock(), out: () => sound.playWhoosh(), step: () => sound.playRoadStep(0), shies: () => sound.playWhoosh(), nose: () => sound.playRoadStep(4), falls: () => sound.playLand(1), scratched: () => sound.playRoadStep(7), lifts: () => sound.playExitChime() };
 export const KNOT_CAST: GuardianCast = {
   rounds: (_row, easy) => { warmDot(); return [new RoundHim(KNOT_ROW, easy), new UpHim(UP_ROW, easy), new ThroughHim(THROUGH_ROW, easy)]; },
   // (round three: the loop, and then the knot, are what one looks at: his words stand on the side where they are not)
   mouth: (g) => { const r = now(g), h = r.view.pts.at(-1)!, third = r instanceof ThroughHim, free = !third || r.part === 'tied' ? -1 : h.x < THROUGH_ROW.loop ? -1 : 1; return { x: h.x, y: h.y - 34, head: { x0: h.x - 34, x1: h.x + 34, y: h.y }, ...(third ? { mid: h.x + 150 * free } : {}) }; },
   // (one room, one picture, both ways up; the view never moves in it. The frame keeps 40 px of air of its own: so much less is asked)
-  look: (g): FocusBox => ({ x0: X[g.i] + 40, x1: room(g.i).x1 - 40, y0: F - [270, 390, 290][g.i], y1: F + 10, foot: 0.7, still: 'both', wide: 2.2, rate: 3, /* (round two is as high as it is: nearer, the high bough were cut off) */ ...(g.i === 1 ? {} : { near: true as const }) }),
+  look: (g): FocusBox => ({ x0: X[g.i] + 40, x1: room(g.i).x1 - 40, y0: F - [270, 322, 290][g.i], y1: F + 10, foot: 0.7, still: 'both', wide: 2.2, rate: 3, /* (round two is as high as it is: nearer, the high bough were cut off) */ ...(g.i === 1 ? {} : { near: true as const }) }),
   draw(c, layer, host, g) {
     const r = now(g), v = r.view, i = g.i; if (layer === 'world') { for (const n of r.noise.splice(0)) { NOISE[n]?.(); if (n === 'gk' || n === 'falls') host.shake(0.3); } }
     const boughs = i === 0 ? KNOT_ROW.boughs : i === 1 ? UP_ROW.boughs : [THROUGH_ROW.bough], stumps = (i === 0 ? KNOT_ROW : i === 1 ? UP_ROW : { stumps: [] }).stumps ?? [];
@@ -54,7 +54,7 @@ export const KNOT_CAST: GuardianCast = {
     if (r instanceof RoundHim) { const B = KNOT_ROW.boughs[0], S = KNOT_ROW.stumps![0]; if (h.y < B.y + 6) return { goes: -1 }; if (h.y < F - S.up + 6 && h.x > B.x1 + 20) return h.grounded ? { goes: -1, jump: h.vx < 60 } : { goes: h.facing < 0 ? -1 : 1 }; if (!h.grounded) return { goes: h.x < B.x0 ? 0 : h.facing < 0 ? -1 : 1 }; return { goes: 1, jump: h.x > S.x0 - 76 }; }
     if (r instanceof UpHim) { const [L, H] = UP_ROW.boughs, S = UP_ROW.stumps![0]; if (r.part === 'over' || r.part === 'gk') return {}; 
       // (taut: on him, up; else along the ground to where his head lies, and up from there)
-      if (r.part === 'bears') { const over = h.x > S.x0 - 80 && h.x < S.x1 + 19; if (h.x < H.x1 + 20 && h.y < H.y + 6) return { goes: h.x > H.x1 - 60 ? -1 : 0 }; return (h.x < r.foot - 4 && h.y < r.bears(h.x) + 6) || h.x > r.foot + 8 || (h.x > r.foot - 24 && h.facing < 0) ? { goes: -1 } : { goes: 1, jump: over }; }
+      if (r.part === 'bears') { const over = h.x > S.x0 - 80 && h.x < S.x1 + 19; if (h.x < H.x1 + 20 && h.y < H.y + 6) return { goes: h.x > H.x1 - 60 ? -1 : 0 }; return (h.x < r.foot - 4 && h.y < r.bears(h.x) + (h.x > L.x0 - 19 && h.x < L.x1 ? 20 : 6)) || h.x > r.foot + 8 || (h.x > r.foot - 24 && h.facing < 0) ? { goes: -1 } : { goes: 1, jump: over }; }
       if (h.y < L.y + 6 && h.x > L.x0 - 30) return { goes: 1 };
       if (!h.grounded) return { goes: h.x > L.x1 ? 0 : h.facing < 0 ? -1 : 1 }; // (once off the ground he keeps his way)
       if (h.x > S.x1 + 19) return { goes: -1, jump: h.x < S.x1 + 80 }; if (h.x > S.x0 - 19 && h.y < F - S.up + 6) return { goes: 1, jump: h.vx > -60 }; return { goes: 1, jump: h.x > S.x0 - 80 }; }

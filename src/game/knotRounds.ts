@@ -14,7 +14,7 @@ import { Knot, KNOT, type Bough, type KnotRow, type Pt } from './knot.ts';
 /** his middle over his feet (px): that is what is followed */
 export const MID = 40;
 export const RISE = {
-  /** the taut body swings into its place, and bears him from then on (s) */ settles: 0.3, /** he looks up after Pokey, goes over the high bough, and has no more of himself (s) */ over: 1.1, gk: 1.4, /** so long on him, and it tickles (s) */ tickles: 0.5,
+  /** the taut body swings into its place, and bears him from then on (s) */ settles: 0.3, /** he looks up after Pokey, goes over the high bough, and has no more of himself (s) */ over: 1.1, gk: 1.4, /** so long on him, and it tickles (s) */ tickles: 0.5, /** upstairs before he is wound: so long, and he puts him out, so fast (s, px/s) */ upstairs: 0.7, out: 330,
 } as const;
 export const COMES = {
   /** in so many steps he comes to look, so long from one to the next, each so quick (s) */ steps: { normal: 4, easy: 3 }, each: { normal: 0.75, easy: 0.8 }, quick: 0.28, /** Pokey has to have stood for so long first (s) */ still: 0.35,
@@ -57,18 +57,20 @@ export class RoundHim implements KnotRound {
 
 /** TWO: once round the low bough, and up him to the high one */
 export class UpHim implements KnotRound {
-  K: Knot; noise: string[] = []; part: 'winds' | 'bears' | 'over' | 'gk' = 'winds'; t = 0; private on = false; private feet: Pt = { x: 0, y: 0 }; private trod = 0; private him: Pt; /** the way up him: the edge of the high bough, along the low one, the ground where his chin lies */ readonly way: readonly [Pt, Pt, Pt, Pt];
+  K: Knot; noise: string[] = []; part: 'winds' | 'bears' | 'over' | 'gk' = 'winds'; t = 0; private on = false; private up = 0; private feet: Pt = { x: 0, y: 0 }; private trod = 0; private him: Pt; /** the way up him: the edge of the high bough, along the low one, the ground where his chin lies */ readonly way: readonly [Pt, Pt, Pt, Pt];
   constructor(readonly row: UpRow, readonly easy: boolean) { const [l, h] = row.boughs; this.K = this.fresh(); this.him = { x: row.start, y: row.floor - MID }; this.way = [{ x: h.x1 - 6, y: h.y }, { x: l.x0 + 34, y: l.y }, { x: l.x1 - 6, y: l.y }, { x: l.x1 + 134, y: row.floor }]; }
   /** where the way up begins (x) */
   get foot() { return this.way[3].x; }
   private fresh() { return new Knot(this.row, this.easy, { x: this.row.start, y: this.row.floor - MID }); }
-  again() { this.K = this.fresh(); this.to('winds'); this.on = false; this.trod = 0; }
+  again() { this.K = this.fresh(); this.up = 0; this.to('winds'); this.on = false; this.trod = 0; }
   private to(p: UpHim['part']) { this.part = p; this.t = 0; }
   /** how high he bears whoever walks there (y) */
   bears(x: number): number { const [a, m, b, c] = this.way, [p, q] = x < m.x ? [a, m] : x < b.x ? [m, b] : [b, c], u = Math.max(0, Math.min(1, (x - p.x) / (q.x - p.x))); return p.y + (q.y - p.y) * u; }
   step(dt: number, him: GuardHim, tell: GuardTell) {
     this.t += dt; this.him = { x: him.x, y: him.y - MID }; const h = this.row.boughs[1];
     if (this.part === 'winds') {
+      // (two good hops, and one is upstairs without him: that is his bedroom)
+      const there = him.grounded && him.y < h.y + 3 && him.x < h.x1 + 12; if (there) { if (this.up === 0) tell.cue('out'); this.up += dt; if (this.up > RISE.upstairs && this.up - dt <= RISE.upstairs) this.noise.push('out'); } else if (this.up > 0 && him.y > h.y + 60) this.up = 0;
       const s = this.K.step(dt, { ...this.him, grounded: him.grounded }); for (const e of s.out) { this.noise.push(e.what); if (e.what === 'gk') tell.cue('gk'); if (e.what === 'tied') { this.to('bears'); this.noise.push('taut'); tell.got(); tell.cue('up'); } } if (s.bites) tell.missed(this.K.head.x);
     } else if (this.part === 'bears') {
       if (this.on && Math.abs(him.vx) > 30 && (this.trod += dt) > RISE.tickles && this.trod - dt <= RISE.tickles) { tell.cue('tickles'); this.noise.push('tickles'); }
@@ -80,8 +82,9 @@ export class UpHim implements KnotRound {
   given() { this.K.mode = 'tied'; this.to('gk'); }
   /** he bears him: from over him down on to him, and along; a hop lets go */
   places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean {
+    if (this.part === 'winds' && this.up > RISE.upstairs && p.y < this.row.boughs[1].y + 3) { p.vx = RISE.out; p.x += RISE.out / 30; }
     const w = this.way, x = p.x, was = this.feet, s = this.bears(x), can = this.part !== 'winds' && (this.part !== 'bears' || this.t > RISE.settles) && x > w[0].x - 26 && x < w[3].x;
-    this.on = can && p.vy >= 0 && (this.on ? p.y >= s - 16 && p.y < s + 60 : was.y <= this.bears(was.x) + 3 && p.y >= s); if (this.on) { p.y = s; p.vy = 0; p.grounded = true; } this.feet = { x, y: p.y }; return false;
+    this.on = can && p.vy >= 0 && (this.on ? p.y >= s - 16 && p.y < s + 60 : was.y <= this.bears(was.x) + (x < w[2].x && p.vx < 0 ? 20 : 3) && p.y >= s); /* (on the low bough, going left: up on to him wherever he begins to rise) */ if (this.on) { p.y = s; p.vy = 0; p.grounded = true; } this.feet = { x, y: p.y }; return false;
   }
   get view(): KnotView {
     const v = viewOf(this.K); if (this.part === 'winds') return v;
