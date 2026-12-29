@@ -168,3 +168,20 @@ for (const set of ['normal', 'easy'] as const) test(`${set}: HOPPING ON THE SPOT
   }
   assert.ok(n >= 6, `${n}`); assert.deepEqual(bad, [], `${bad.length} of ${n}`);
 });
+/**
+ * THE RING COMES INTO THE ROOM WHOSE CRUST BREATHES, TOO (READ-2, 12-29: 40 s in there, one flick lost and the crust shut again, and nothing told him where; help counts tries, and he had none). After 20 s without a new floor, for
+ * the next step from where he stands; whoever does no more than go there and hop is out. And never while he makes height: a new floor sets the 20 s back, and he has to stand.
+ */
+for (const set of ['normal', 'easy'] as const) test(`${set}: THE RING AFTER 20 s in the room whose crust breathes, never before, and who only goes there and hops gets out`, () => {
+  const { r, R } = open(set), row = R.laid.row; let n = 0;
+  for (const { base, roof } of rooms(R)) if (/^[tp]+$/.test(row.floors[roof - 1].cells) && row.floors.slice(base, roof).some((q) => q.cells.includes('b'))) for (let c = 0; c < 3; c++) {
+    if (base && row.floors[base - 1].cells[c] === 'o') continue; n++;
+    lay(r, R, base, Array.from({ length: roof - base - 1 }, () => -1), -1, base, c); Object.assign((R as unknown as { jaws: object }).jaws, { roof: -1, hi: 0, t: 0 }); let t = 0, first = 0, hi = base, since = 0, h = 0, there = -1; const signs: number[] = [];
+    for (; t < 90 && R.at < roof; t += DT) {
+      const had = !!R.ask, stood = r.p.grounded, x = r.p.x - row.x, at = R.ask && R.ask.t > 1.5 ? (R.ask.c + 0.5) * RISE.w : null, to = at ?? (r.p.grounded && Math.floor(t / 1.7) % 2 ? 60 : 360), hops = at !== null && Math.abs(to - x) < 24 && r.p.grounded && Math.round(t / DT) % 27 === 0; if (at !== null) there = to; if (hops) h = 5; const go = !r.p.grounded && there >= 0 ? (there < 210 ? 1 : -1) * (r.p.y < R.ys[Math.min(R.at + 1, roof)] + 4 ? 1 : 0) : Math.abs(to - x) < 10 ? 0 : Math.sign(to - x); r.frame({ left: go < 0, right: go > 0, press: hops, jump: h-- > 0 }); since += DT; if (R.at > hi) { hi = R.at; since = 0; }
+      if (!had && R.ask) { signs.push(+since.toFixed(1)); if (!first) first = t; assert.ok(stood, 'he stands as it comes'); }
+    }
+    assert.ok(first >= 19.9 && first <= 24, `${base}, column ${c}: the first ring after ${first.toFixed(1)} s`); assert.ok(signs[0] >= 19.9, `${signs}`); assert.ok(R.at >= roof, `${base}, column ${c}: still on ${R.at} after ${t.toFixed(0)} s, rings ${signs}`); assert.ok(t <= 80, `${t.toFixed(0)}`);
+  }
+  assert.ok(n >= 3, `${n}`);
+});

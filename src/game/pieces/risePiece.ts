@@ -10,7 +10,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Platform } from '../types.ts';
 import { PHYS } from '../physics.ts';
 import { CEIL, holdUnder, newPaws, pawsOn, slabsOf, type CeilingStone, type Paws } from '../ceilingStone.ts';
-import { ASK, LEDGE, BREATH, BRISK, breathAt, fillOf, FLARE, TRIES, breakAt, breaks, CHICK, COPY, SLIP, FIRST, HEAL, healsAt, hiddenIn, noMiddle, stepHeal, warmAgain, WALL_W, warmed, fullOf, GIFT, giftYs, heatAt, linesOf, newRise, openAt, RISE, RISE_HEAT, SEAT, riseV, lineFor, sectionOf, noThree, overIt, riseYs, stepRise, type RiseRow, type RiseRun } from '../riseHeat.ts';
+import { ASK, JAWS, LEDGE, BREATH, BRISK, breathAt, fillOf, FLARE, TRIES, breakAt, breaks, CHICK, COPY, SLIP, FIRST, HEAL, healsAt, hiddenIn, noMiddle, stepHeal, warmAgain, WALL_W, warmed, fullOf, GIFT, giftYs, heatAt, linesOf, newRise, openAt, RISE, RISE_HEAT, SEAT, riseV, lineFor, sectionOf, noThree, overIt, riseYs, stepRise, type RiseRow, type RiseRun } from '../riseHeat.ts';
 import { HEAT, newHeatRun, paceOf, stepHeat, type HeatRun } from '../heatGround.ts';
 import { askHeat, drawHotHim, drawFootSteam, drawSteam, drawStoryPose, hotFoot, warmHeat } from '../heatArt.ts';
 import { heroStill } from '../heroSprite.ts';
@@ -402,10 +402,24 @@ export class RisePiece implements StagePiece {
     if (was < FIRST.lands && q.t >= FIRST.lands) { sound.playLand(0.5); this.say(host, 'answer', 0, 0); host.moment?.(RISE_MOMENTS.answer); }
   }
   /** WHERE? his last question about the roof he is under: since then (s), its thin place, and the floor the answer lies on (-1: not begun to fall) */
-  ask: { t: number; c: number; roof: number; f: number; /** how long he has stood under it (s, ASK.opens), and how many of its line's holes were there then */ on?: number; built?: number } | null = null;
+  ask: { t: number; c: number; roof: number; f: number; /** how long he has stood under it (s, ASK.opens), and how many of its line's holes were there then */ on?: number; built?: number; /** it is about this one crust, and not about a line (JAWS) */ one?: true; /** the room of the jaws has sent it */ jaws?: true } | null = null;
   private asked = false;
+  /** the room whose crust breathes: how long since he last came on to a floor that was new to him (riseHeat.ts JAWS) */
+  private jaws = { roof: -1, hi: 0, t: 0 };
+  private lost(dt: number, host: PieceHost) {
+    const j = this.jaws, p = host.player, row = this.row, { base, roof } = sectionOf(row, Math.min(this.at, row.floors.length - 1)), top = row.floors[roof - 1].cells;
+    if (/[hqmn]/.test(top) || !row.floors.slice(base, roof).some((q) => q.cells.includes('b'))) { j.roof = -1; return; }
+    if (j.roof !== roof || this.at > j.hi) Object.assign(j, { roof, hi: this.at, t: 0 });
+    // (fallen out from under the line it was about: the step up to there first)
+    if (this.ask?.jaws && p.grounded && this.at < roof - 3) { this.ask = null; j.t = JAWS.waits; } if (this.ask || this.end) return;
+    j.t += dt; if (j.t < JAWS.waits || !p.grounded || this.rest < JAWS.stands || this.thrown || this.floated) return;
+    // (the next step from where he stands: a hole over his head where this floor's crust is thin, or the line under the high roof)
+    const c = this.goal(roof), up = this.at + 1; if (c < 0) return; j.t = JAWS.waits - JAWS.next;
+    if (up < roof - 2) { const cells = row.floors[up - 1].cells, by = this.run.holes[up] >= 0 ? [this.run.holes[up]] /* (it is open over there, and he does not see it) */ : [...cells].flatMap((k, i) => (k === 't' ? [i] : [])).sort((a, b) => Math.abs(this.midX(a) - p.x) - Math.abs(this.midX(b) - p.x)); if (by.length) { this.ask = { t: 0, c: by[0], roof: up, f: -1, one: true }; this.say(host, 'sign', up, by[0]); return; } }
+    this.ask = { t: 0, c, roof, f: -1, jaws: true }; this.say(host, 'sign', roof, c);
+  }
   private asks(dt: number, host: PieceHost) {
-    const q = this.ask;
+    this.lost(dt, host); const q = this.ask;
     if (!q) return;
     const was = q.t; q.t += dt;
     if (was < ASK.comes && q.t >= ASK.comes) {
@@ -415,15 +429,17 @@ export class RisePiece implements StagePiece {
     }
     if (was < ASK.lands && q.t >= ASK.lands) { this.answered = true; sound.playLand(0.5); this.say(host, 'shows', q.f, q.c); host.moment?.(RISE_MOMENTS.shows); }
     // (it lies there till the roof is open. It went as soon as his line stood, and he stood 5 s more under stone that looked like any other: READ-1, 12-28)
-    const p = host.player, built = [1, 2].filter((k) => this.run.holes[q.roof - k] === q.c).length, open = openAt(this.run, q.roof, q.c);
+    const p = host.player, built = q.one ? 0 : [1, 2].filter((k) => this.run.holes[q.roof - k] === q.c).length, open = openAt(this.run, q.roof, q.c);
     if (!open) q.t = Math.min(q.t, ASK.lands + ASK.fades);
+    // (he is up there by it: at once the next step, or he is down again through the stone that opens and shuts before he has seen where)
+    if (q.one && this.at >= q.roof) this.jaws.t = JAWS.waits;
     if (q.t > ASK.lands + 2 * ASK.fades || this.at >= q.roof) { this.ask = null; return; }
     if (q.t < ASK.lands || open) return;
     // (he stands where it says HERE: it works in the stone, seen, and then it gives)
     if (built > (q.built ?? 0)) q.on = Math.min(q.on ?? 0, ASK.opens - ASK.builds); q.built = built;
     const on = q.on ?? 0; q.on = Math.max(0, this.thrown ? on : Math.abs(p.x - this.midX(q.c)) < RISE.w / 2 ? on + dt : on - dt / 2);
     if (Math.floor(q.on / 0.6) > Math.floor(on / 0.6)) { this.crumbs(q.roof, q.c); sound.playHiss(0); }
-    if (q.on >= ASK.opens) { q.on = 0; this.brings(host, q.roof, q.c); }
+    if (q.on >= ASK.opens) { q.on = 0; if (q.one) { this.helping = true; this.open(host, q.roof, q.c); this.helping = false; this.run.age[q.roof] = -HEAL.helped; } else this.brings(host, q.roof, q.c); }
   }
   /** the line for this roof, made for him at column c, from the floor over his head up; one that stands there cold is warm again; and in a roof that copies him the one up there opens it, this once unasked */
   private brings(host: PieceHost, roof: number, c: number) {
