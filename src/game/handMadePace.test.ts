@@ -3,7 +3,7 @@
  * may never ask less than a rolled one"). From World 6 on, where the rolled lists asked it of every roll, on both settings, off a real run of the quickest bot
  * (tools/inspect/wayPace.ts):
  *   two minutes   he needs 120 s or more
- *                 (a level of riddles, tools/inspect/riddles.ts: a hand that knows every answer may be quicker; there the typical player's 120 s count, in every one of eight runs; the lead's ruling, 12-28, for 9-2)
+ *                 (a level of riddles, tools/inspect/riddles.ts: a hand that knows every answer may be quicker; there the typical player's 120 s count, in every one of eight runs, and the quick one needs 90; the lead's ruling, 12-28, for 9-2)
  *   no empty way  never over 4 s with nothing to do, and never over a fifth of the level (stretches over 2 s; 3 on Easy)
  * and a first meeting: an animal no earlier level has shown is spoken of before he comes to it. The row says so itself: Say.meets
  * A red here names the place. It is the level's to cure, never this file's
@@ -19,7 +19,7 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { withFixtureConfig } from './realPlay.ts';
 import { TIDE_TOYS } from './direct/tideHarness.ts';
 import { PACE, paceFaults, paceFaultsOf, paceOf, quietOf, RUNS, timeOf, Watch, watched, type Pace } from '../../tools/inspect/wayPace.ts';
-import { RIDDLES } from '../../tools/inspect/riddles.ts';
+import { RIDDLE_QUICK, RIDDLES } from '../../tools/inspect/riddles.ts';
 import { WAY_HANDS } from '../../tools/inspect/wayHands.ts';
 
 const ALL = generateAllLevels().filter((l) => !l.secret), MINE = ALL.filter((l) => l.worldIndex >= 6 && DIRECT_LEVELS[l.id]), SETTINGS = ['normal', 'easy'] as const;
@@ -27,16 +27,19 @@ const ALL = generateAllLevels().filter((l) => !l.secret), MINE = ALL.filter((l) 
 const guardian = (l: { objectiveType: string }): boolean => l.objectiveType === 'boss_lair';
 
 const typicalFaults = (runs: ReadonlyArray<{ out: boolean; time: number }>): string[] => runs.flatMap((q, k) => (!q.out ? [`run ${k + 1}: the typical player never comes to the door`] : q.time < PACE.least ? [`run ${k + 1}: ${q.time.toFixed(0)} s for the typical player: ${PACE.least} or more`] : []));
-for (const id of RIDDLES) for (const s of SETTINGS) test(`${id} ${s}, a level of riddles: two minutes or more for the typical player, seeds 1 to ${RUNS}`, () => assert.deepEqual(typicalFaults(Array.from({ length: RUNS }, (_, k) => timeOf(id, s, 'typical', k + 1))), []));
+for (const id of Object.keys(RIDDLES)) for (const s of SETTINGS) test(`${id} ${s}, a level of riddles: two minutes or more for the typical player, seeds 1 to ${RUNS}; 90 s or more for the quick one, who knows them all`, () => {
+  assert.ok(RIDDLES[id].length > 40, 'the list says why'); assert.deepEqual(typicalFaults(Array.from({ length: RUNS }, (_, k) => timeOf(id, s, 'typical', k + 1))), []);
+  for (const k of [1, 2, 3]) { const q = timeOf(id, s, 'quick', k); assert.ok(q.out && q.time >= RIDDLE_QUICK, `quick, seed ${k}: ${q.time.toFixed(0)} s`); }
+});
 test('planted: riddles: one typical run under two minutes is red, and one that never comes home; and only a level its own hand plays is on that list', () => {
   const run = (time: number, out = true) => ({ out, time }); assert.deepEqual(typicalFaults([run(121), run(180)]), []); assert.equal(typicalFaults([run(121), run(119)]).length, 1); assert.equal(typicalFaults([run(300, false)]).length, 1);
-  for (const id of RIDDLES) assert.ok(WAY_HANDS[id] && DIRECT_LEVELS[id], id);
+  for (const id of Object.keys(RIDDLES)) assert.ok(WAY_HANDS[id] && DIRECT_LEVELS[id], id);
 });
 
-for (const l of MINE) for (const s of SETTINGS) test(`${l.id} ${s}: ${guardian(l) ? 'a guardian, as long as it is' : RIDDLES.includes(l.id) ? 'a level of riddles, its two minutes asked above' : 'two minutes or more for the quick player'}, and never over 4 s with nothing to do`, () => {
+for (const l of MINE) for (const s of SETTINGS) test(`${l.id} ${s}: ${guardian(l) ? 'a guardian, as long as it is' : l.id in RIDDLES ? 'a level of riddles, its two minutes asked above' : 'two minutes or more for the quick player'}, and never over 4 s with nothing to do`, () => {
   // (from World 7 on a level a bot plays is read over several seeds: no single lucky one decides, the lead 12-24)
   if (l.worldIndex >= 7 && !WAY_HANDS[l.id] && !guardian(l)) assert.deepEqual(paceFaultsOf(Array.from({ length: RUNS }, (_, k) => paceOf(l.id, s, k + 1)), s), []);
-  else assert.deepEqual(paceFaults(paceOf(l.id, s), s, guardian(l) || RIDDLES.includes(l.id)), []);
+  else assert.deepEqual(paceFaults(paceOf(l.id, s), s, guardian(l) || l.id in RIDDLES), []);
 });
 
 test('planted: several runs: one lucky long one saves nothing, one short one alone costs nothing, and an empty stretch in any of them is named', () => {

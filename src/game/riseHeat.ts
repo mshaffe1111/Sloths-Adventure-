@@ -42,15 +42,17 @@ export const RISE = {
   /** the cork: he floats up (s), sticks (s; a knock or a tread on him, and he goes at once), and goes (px/s) */
   comes: 0.8, /** so long he waits for whoever stands in his way (s), then he shoulders him aside */ nudge: 0.35, sticks: 2.2, pops: 1150, /** whoever falls on him as he only sits there, he throws up again (px/s): one low storey and a hand */ catches: 800,
   /** the last floor: the ring on its way down (s), lying there (s), and how fast it lifts him (px/s), how high over that floor (px) */
-  ring: 2, lies: 0.7, lifts: 330, out: 230,
+  ring: 2, lies: 0.7, lifts: 360, out: 230, /** and how near its middle it takes him (px): the whole slab, and a hand more */ takes: 90,
 } as const;
 /** WHAT RIDES IN A CHIMNEY THAT GOES THROUGH ITS ROOF, once for each: so many petals, the last so far under the roof, and he has one this near (px); over the roof he cheers so long (s) */
 export const GIFT = { n: 7, roof: 70, near: 46, cheer: 0.8 } as const;
+/** where they hang (y, the lowest first), in the line of holes from floor `foot` up under the roof `roof` */
+export const giftYs = (ys: readonly number[], foot: number, roof: number): number[] => { const a = ys[foot] - RISE.low, b = ys[roof] + RISE.thick + GIFT.roof; return Array.from({ length: GIFT.n }, (_, k) => a - ((a - b) * k) / (GIFT.n - 1)); };
 /** THE FIRST ANSWER (s from his first hole; he stands and looks up): his puff is gone over the picture; theirs comes; it lies before his feet; he is free; and it melts */
 export const FIRST = { off: 102, gone: 0.75, comes: 0.95, lands: 1.6, free: 1.95, melts: 6 } as const;
 /** WHERE? ASK UP THERE (s from the hole that asks): a roof whose thin place (h) looks like all the rest. His puff goes up; the answer comes down through that very place, falls under it to the floor he is on, and
  *  leaves its mark there and on the roof till his line stands there; then it fades so long */
-export const ASK = { comes: 0.8, lands: 1.55, fades: 2 } as const;
+export const ASK = { comes: 0.8, lands: 1.55, fades: 2, /** so long he stands under the mark (s), and the stone there gives by itself, more and more cracked and warm till then; whatever he builds there himself puts it off till so long */ opens: 3.6, builds: 1.2 } as const;
 /** QUICK! where crust grows back (RiseRow.heals): so long a hole stays open, Normal and Easy (s); a new one in line with it gives both their time again. What has grown back bears him this long (s), no more, and no hop onto it at all: he
  *  always gets down again to where he can begin, and nobody is shut in */
 export const HEAL = { open: 5, openEasy: 7, bears: 0.35, /** the line that is opened for him stays so much longer (s) */ helped: 12, /** with every hole shut on the floor he is on, the weak place gives by itself after this long (s), and shivers before */ alone: 3, /** each hole that has grown shut on him in this room keeps the next ones open so much longer, up to so much (s): a slow thumb had twenty of them close */ more: 1, most: 6 } as const;
@@ -63,7 +65,7 @@ export const TRIES = { left: 0.5, hop: 0.2, free: 4, sign: 2 } as const;
 /** how much of RISE.fill the heat needs: in the first room, and in every later one, where he knows it comes (READ-2 felt the waits: two of a second in each line) */
 export const BRISK = { first: 0.7, later: 0.42 } as const;
 /** THE LAST CHIMNEY, NORMAL ONLY: a line that has blown so long, or that has knocked him on solid rock, catches fire: it glows and growls (s), and burns (s): a heart to whoever is in it. Then it is cold */
-export const FLARE = { after: 4, warns: 1.3, burns: 0.9, half: 44 } as const;
+export const FLARE = { after: 4, warns: 1.3, /** ... of which no more runs down while he still sinks back through it, and he may take so long for that (s) */ falls: 0.25, sinks: 2.6, burns: 0.9, half: 44 } as const;
 /** CRUST THAT BREATHES (b): it bears him so long, shivers for the last of it, and is gone so long (s), Normal and Easy. He may be caught in the middle, and falls one floor */
 export const BREATH = { shut: 1.9, open: 1.2, shutEasy: 3.2, openEasy: 0.9, warns: 0.9, /** so many falls through it, and it stays shut */ stays: 2 } as const;
 /** what it does now, `t` on its clock: gone, how long still so (s), and how near its end it is (0..1 while it shivers) */
@@ -79,13 +81,15 @@ export const CHICK = { waits: 0.5, /** once he has been helped there: with him, 
 /** HE COPIES ME, AND THE OCELOT SITS DOWN IN IT (RiseRow.seat). Whoever copies him makes the first hole in the roof, mirrored; the ocelot drops into it from above, glad, and sits: while he does it stays the only one, whatever is
  *  broken below. So the FIRST hole says where he sits, and it has to be the one that looks wrong. A line under him, so long (s), and up he goes, and the roof is open there for good. A line beside him knocks on rock: that
  *  startles him, he gets up, the hole shuts, and one may try again. `drops`, `leaves` px/s */
-export const SEAT = { /** the top of his head over the roof he sits in (px) */ face: 240, under: 0.7, drops: 900, leaves: 620, shuts: 0.2, /** four steps, one after the other: here his holes stay open so much longer from the start (s) */ longer: 4 } as const;
+export const SEAT = { /** the top of his head over the roof he sits in (px) */ face: 240, /** so many pictures of it, and he has been seen; and so often the view goes up to him at the most */ seen: 8, looks: 4, under: 0.7, drops: 900, leaves: 620, shuts: 0.2, /** four steps, one after the other: here his holes stay open so much longer from the start (s) */ longer: 4 } as const;
 /** m, n: see COPY, CHICK (n thin, with the nest in it); q the last floor's, and looks plain. f too thick for him; somebody who is popped at it goes through (RiseRow.friend). t thin crust, p plain rock (never breaks), k the last floor's: too thick; h thin, and looks plain (a high roof's); o none at all, from the first: an old gap, no hole of his, and no heat in it */
 export type RiseCell = 't' | 'p' | 'k' | 'h' | 'o' | 'f' | 'm' | 'n' | 'q' | 'b';
 /** a floor of solid rock from wall to wall: nothing goes through it; the way on is outside (RiseRow.rest) */
 export const solidFloor = (row: RiseRow, f: number): boolean => /^p+$/.test(row.floors[f - 1]?.cells ?? '');
 /** where a stretch ends: a high roof, or solid rock */
 const ends = (row: RiseRow, f: number): boolean => row.floors[f - 1].up >= RISE.high || solidFloor(row, f);
+/** THE DAY FALLS THROUGH CRACKED CRUST, AND STOPS ON BLACK ROCK: the lowest floor that light from the roof reaches in column c. (It lay under black rock too, and said HERE to whoever stood there and knocked in vain: READ-1, 12-28) */
+export const dayFoot = (row: RiseRow, base: number, roof: number, c: number): number => { let f = roof - 1; while (f > base && row.floors[f - 1].cells[c] !== 'p') f--; return f; };
 /** the column that is thin and does not look it, in floor f; -1: none */
 export const hiddenIn = (row: RiseRow, f: number): number => row.floors[f - 1]?.cells.search(/[hq]/) ?? -1;
 /** a shaft: its left end, the ground's y, and its floors from the lowest up: how high over the last one, and its cells ('ttt') */

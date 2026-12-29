@@ -54,7 +54,7 @@ export const RISE_WAYS: Readonly<Record<string, RiseRow['floors']>> = {
   one: [{ up: RISE.low, cells: 'ttt' }, { up: RISE.low, cells: 'ttt' }, { up: RISE.high, cells: 'ttt' }],
 };
 export function riseLayout(way = 'all', _s: Setting = 'normal'): DirectLayout {
-  const floors = RISE_WAYS[way], high = floors.reduce((a, f) => a + f.up, 0), G = high + 500, row: RiseRow = { x: X, y: G, floors, ...(RISE_CATS[way] ? { cats: RISE_CATS[way] } : {}), ...(WALLS[way] ? { walls: WALLS[way] } : {}), ...(LATER.includes(way) ? { later: true as const } : {}), ...MORE[way] }, ys = riseYs(row), top = ys[ys.length - 1], w = floors[0].cells.length * RISE.w, right = X + w, width = right + X;
+  const floors = RISE_WAYS[way], high = floors.reduce((a, f) => a + f.up, 0), G = high + 560 /* (so much sky over the last floor that the last words stand over the door, upright too: with 60 less they went beside it, over the ocelot's face) */, row: RiseRow = { x: X, y: G, floors, ...(RISE_CATS[way] ? { cats: RISE_CATS[way] } : {}), ...(WALLS[way] ? { walls: WALLS[way] } : {}), ...(LATER.includes(way) ? { later: true as const } : {}), ...MORE[way] }, ys = riseYs(row), top = ys[ys.length - 1], w = floors[0].cells.length * RISE.w, right = X + w, width = right + X;
   const rest = row.rest;
   const slab = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
   return {

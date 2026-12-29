@@ -52,7 +52,7 @@
   "src/assets/w8/flight-sleepers.webp": {"blocks": 27, "paint": "the one bright leaf that lies over the smallest sleeper at the end of 8-6 (looked at by ENG-SWIM 2026-12-25)"},
   "src/assets/backdrops/w5-near.webp": {"blocks": 0, "owed": "small green slivers between the fern's leaflets (about 230-390, 780-960): too small for the count, they read as leaf in shade; not cleared"},
   "src/assets/backdrops/w5twi2-near.webp": {"blocks": 0, "owed": "a dark green gap between a white flower and its stem (about 3419-3452, 1258-1306): tinted too dark for the count, it reads as a leaf; not cleared"},
-  "src/assets/backdrops/w9noon-far.webp": {"blocks": 228, "paint": "grass and crowns at noon, 9-2 (ART-W6 2026-12-28)"},
-  "src/assets/backdrops/w9noon-mid.webp": {"blocks": 183, "paint": "grass and crowns at noon, 9-2 (ART-W6 2026-12-28)"}
+  "src/assets/backdrops/w9noon-far.webp": {"blocks": 330, "paint": "grass and crowns at noon, 9-2 (ART-W6 2026-12-28)"},
+  "src/assets/backdrops/w9noon-mid.webp": {"blocks": 200, "paint": "grass and crowns at noon, 9-2 (ART-W6 2026-12-28)"}
  }
 }

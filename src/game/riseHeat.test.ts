@@ -412,7 +412,7 @@ test('THE LAST CHIMNEY, NORMAL: a line under solid rock growls, then burns: a he
     return { lost: hp - r.p.hp, growl, burnt: R.log.filter((q) => q.what === 'burns').length };
   };
   // (whoever is held in it)
-  const stay = (r: RealPlay, X: number) => { r.p.x = X + 210; r.p.y = Math.min(r.p.y, 900); r.p.vy = 0; return {}; }, away = (r: RealPlay, X: number) => (r.p.x > X + 290 ? {} : { right: true });
+  const stay = (r: RealPlay, X: number) => { r.p.x = X + 210; r.p.y = Math.min(r.p.y, 960); r.p.vy = 0; return {}; }, away = (r: RealPlay, X: number) => (r.p.x > X + 290 ? {} : { right: true });
   const a = go('normal', true, stay); assert.deepEqual([a.lost, a.burnt], [1, 1]); assert.ok(a.growl > 1.2, `${a.growl.toFixed(2)} s of warning`);
   assert.deepEqual([go('normal', true, away).lost, go('normal', false, stay).burnt, go('easy', true, stay).burnt, go('easy', true, stay).lost], [0, 0, 0, 0]);
   { const { r, R, mid } = play('friend'), hp = r.p.hp; r.safe = false; made(R, r, 1, 0); made(R, r, 2, 0); R.run.since = 9; r.stand(mid(0), R.ys[1] - 2); wait(r, 8); assert.equal(R.log.filter((q) => q.what === 'flare').length, 0); assert.equal(r.p.hp, hp); }
@@ -490,4 +490,20 @@ test('NOBODY IS STUCK: hands that see nothing all come out at the top, one chimn
     const b = blind(way, set, seed, cap);
     assert.ok(b.up && b.most <= 2 && (b.hurt === 0 || (set === 'normal' && (way === 'last' || way === 'level'))), `${way}, ${set}, hand ${seed}: ${JSON.stringify(b)}`);
   }
+});
+test('THE RING SAYS HERE, AND IT IS TRUE: he stands under it, the stone works more and more, and within about 4 s the line and the roof are open and lift him; the ring lies there till then; beside it nothing comes; and whoever builds there himself is not overtaken (READ-1, 12-28: 9 to 14 s, the ring gone after 4)', () => {
+  for (const set of ['normal', 'easy'] as const) for (const [way, c] of [['ask', 2], ['copy', 1], ['mirror', 0]] as const) {
+    const ring = () => { const q = play(way, set), top = q.R.ys.length - 1; q.R.ask = { t: ASK.lands, c, roof: top, f: 0 }; (q.R as unknown as { signed: boolean }).signed = true; return { ...q, top }; }, opened = (R: RisePiece, top: number) => R.run.holes[top] === c || R.at >= top;
+    { const { r, R, mid, top } = ring(); r.stand(mid(c) + 30, R.ys[0]); let t = 0, was = 0, gave = -1; for (; t < 9 && R.at < top; t += DT) { r.frame({}); const on = R.ask?.on ?? 0; if (!R.log.some((q) => q.what === 'kind')) { assert.ok(R.ask, `${way} ${set}: the ring is there at ${t.toFixed(1)} s`); assert.ok(on >= was, 'more and more'); was = on; } else if (gave < 0) gave = t; }
+      assert.ok(gave > 3 && gave <= 4, `${way} ${set}: it gives after ${gave.toFixed(1)} s`); assert.ok(t < 7.5, `${way} ${set}: he stands there and does nothing: out after ${t.toFixed(1)} s, at ${R.at}`); }
+    { const { r, R, mid, top } = ring(); r.stand(mid(c === 1 ? 0 : 1), R.ys[0]); wait(r, 12); assert.ok(!opened(R, top) && R.ask, `${way} ${set}: beside it nothing comes, and it waits`); }
+    // (his line stands there, spent, under a roof that is shut: the place he stood 5 s in)
+    if (way !== 'ask') { const { r, R, mid, top } = ring(); breakAt(R.run, top - 1, c); breakAt(R.run, top - 2, c); if (top > 3) breakAt(R.run, 1, c); R.run.cold = c; r.stand(mid(c), R.ys[0]); let t = 0; for (; t < 9 && R.at < top; t += DT) r.frame({}); assert.ok(t < 7.5, `${way} ${set}: with his own line cold: out after ${t.toFixed(1)} s, at ${R.at}`); }
+  }
+  // (he builds: his first hole there sets it back, and the line is his)
+  { const { r, R, mid } = play('ask'); R.ask = { t: ASK.lands, c: 2, roof: 3, f: 0 }; r.stand(mid(2), R.ys[0]); wait(r, 3); breakAt(R.run, 1, 2); r.frame({}); assert.ok((R.ask!.on ?? 9) <= ASK.opens - ASK.builds + 0.1); }
+});
+test('THE FIRE WARNS HIM ON HIS FEET: thrown against the solid roof of the last chimney he falls back through the line, and from the moment he stands he has a second before it burns', () => {
+  const { r, R, mid } = play('last'), top = R.ys.length - 1, hp = r.p.hp; r.safe = false; (R as unknown as { answered: boolean }).answered = true; made(R, r, top - 2, 1); made(R, r, top - 1, 1); R.ask = null; R.run.since = 9; r.stand(mid(1), R.ys[top - 3]);
+  assert.ok(until(r, 4, () => R.log.some((q) => q.what === 'flare')), 'his head has met rock'); assert.ok(!r.p.grounded); assert.ok(until(r, 4, () => r.p.grounded)); let t = 0; for (; t < 4 && !R.flare?.burns; t += DT) r.frame({}); assert.ok(t >= 1 && t < 1.4, `${t.toFixed(2)} s on his feet`); void hp;
 });

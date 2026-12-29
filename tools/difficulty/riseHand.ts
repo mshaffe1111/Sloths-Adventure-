@@ -18,7 +18,7 @@ export function play92(s: Setting, who: Who92 = 'sure', seed = 1, cap = 420, onF
   const r = chairToy(RISE_TOY, (q) => riseLayout('level', q), s), e = r.e as unknown as { statHeartsLost: number; gameTime: number };
   let z = (seed * 7919) | 0; const rnd = () => { z = (z + 0x6d2b79f5) | 0; let t = Math.imul(z ^ (z >>> 15), 1 | z); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   r.useRealInput(undefined, true); r.safe = false;
-  let dir = 0, frames = 0, longest = 0, since = 0, lx = r.p.x, ly = r.p.y, stillAt = '';
+  let fresh = '', freshAt = 0; let dir = 0, frames = 0, longest = 0, since = 0, lx = r.p.x, ly = r.p.y, stillAt = '';
   const step = (pad: Pad) => { r.frame(pad); frames++; onFrame?.(r); if (Math.abs(r.p.x - lx) > 6 || Math.abs(r.p.y - ly) > 6) { lx = r.p.x; ly = r.p.y; since = frames; } else if ((frames - since) / 30 > longest) { longest = (frames - since) / 30; const q = riseState(r.e)!; stillAt = `floor ${q.at}, x ${Math.round(q.x)}, after ${q.log.slice(-3).join(' ')}`; } };
   const held = (): Pad => ({ left: dir < 0, right: dir > 0 }), run = (ms: number) => { for (let i = 0; i < Math.max(1, Math.round(ms / 33.3)); i++) step(held()); };
   // (a touch takes the time it takes on the glass: a new way 0.03 s, a flick 0.02 and 0.12)
@@ -28,6 +28,8 @@ export function play92(s: Setting, who: Who92 = 'sure', seed = 1, cap = 420, onF
   const there = () => q.g && Math.abs(q.y - q.ys[hand.top]) < 4;
   for (; frames < cap * 30 && !there(); step(held())) {
     q = riseState(r.e)!; if (there()) break;
+    // (20 s without a new floor or hole: stuck, not slow)
+    { const now = `${q.at} ${q.log.filter((k) => k === 'hole' || k === 'copy' || k === 'kind').length}`; if (now !== fresh) { fresh = now; freshAt = frames; } else if (frames - freshAt > 20 * 30) break; }
     if (q.g && q.at > base && (q.at === hand.top || hand.ends(q.at))) { rooms.push([base, Math.round((frames - from) / 3) / 10]); from = frames; base = q.at; }
     const g = hand.look(q); for (let v = g.next(); !v.done; ) v = g.next(v.value);
   }

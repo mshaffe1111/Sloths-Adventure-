@@ -166,7 +166,12 @@ export function paintNoon(g: G, row: RiseRow, ys: readonly number[], run: RiseRu
   if (any) g.restore();
 }
 /** HIS SHADOW on a floor under the hole he sits in: his own outline, ears and tail, in a round of the light that comes by him (riseSeat.ts); `m` its middle, Y the floor */
-export function paintShade(g: G, m: number, Y: number, t: number): void { g.save(); g.globalCompositeOperation = 'lighter'; for (let k = 0; k < 2; k++) { stamp(g, 'halo', m - 95, Y - 104); stamp(g, 'pool', m - 95, Y - 11); } g.restore(); g.save(); g.translate(m, Y); g.scale(0.74, 0.7 + 0.02 * Math.sin(t * 2.1)); for (let k = 0; k < 2; k++) stamp(g, 'shade', -118, -108); g.restore(); } // (once was a breath on that light wall, and it is the one sign this room lives by, held sideways: dark, as a shadow at noon is)
+export function paintShade(g: G, m: number, Y: number, t: number): void { g.save(); g.globalCompositeOperation = 'lighter'; for (let k = 0; k < 2; k++) { stamp(g, 'halo', m - 95, Y - 104); stamp(g, 'pool', m - 95, Y - 11); } g.restore(); g.save(); g.translate(m, Y); g.scale(0.74, 0.7 + 0.02 * Math.sin(t * 2.1)); const a = g.globalAlpha; for (const k of [1, 0.35]) { g.globalAlpha = a * k; stamp(g, 'shade', -118, -108); } g.restore(); } // (once was a breath on that light wall, and it is the one sign this room lives by, held sideways: dark, as a shadow at noon is)
+/** HE STANDS THERE, AND IT WORKS IN THE STONE over him (k, 0..1): it turns to what gives, cracked and warm from inside, more and more, and light leaks down out of it on to the floor F under it; near the end it shivers */
+export function paintWorks(g: G, m: number, Y: number, F: number, k: number, t: number): void {
+  const a = g.globalAlpha, late = Math.max(0, k - 0.55) / 0.45, dx = 1.6 * late * Math.sin(t * 46); g.save(); g.globalAlpha = a * Math.min(1, k * 1.25); stamp(g, 'grown', m - 62 + dx, Y - TOP);
+  g.globalCompositeOperation = 'lighter'; g.globalAlpha = a * k * (0.42 + 0.08 * Math.sin(t * (4 + 6 * k))); const top = Y + RISE.thick - 10; stamp(g, 'noon', m - 80, top, 0.8, (F - top) / 160); stamp(g, 'pool', m - 95, F - 11); g.restore();
+}
 /** THERE: a thin place in a high roof lets the day in, narrow, cool and pale, soft at its sides, from the roof's underside down to the lowest floor, where it is gone; `m` its middle */
 export const paintDay = (g: G, m: number, Y: number, F: number): void => stamp(g, 'day', m - 55, Y, 1, (F - Y) / 160);
 /** ... and a breath of it on each floor under it, with no edge */
@@ -174,15 +179,16 @@ export const paintDayOn = (g: G, m: number, Y: number): void => stamp(g, 'daypoo
 /** the floor beside a hole that blows: it glows from x0 to x1, its top at y */
 export const paintWarm = (g: G, x0: number, x1: number, y: number): void => stamp(g, 'glow', x0 - 6, y - 7, (x1 - x0 + 12) / 90);
 /** the shaft's own wall, 44 wide from x on and down from y0 to y1: columns, whole and without a joint to climb; its outside is torn. `right`: the one at his right hand. `head`: its top is out in the open */
-export function paintSide(g: G, x: number, w: number, y0: number, y1: number, right: boolean, head: boolean, v0: number, v1: number): void {
+export function paintSide(g: G, x: number, w: number, y0: number, y1: number, right: boolean, head: boolean, v0: number, v1: number, /** the bare rock alone, laid behind it: no torn edge at a hole, no head */ bare = false): void {
   const [sx, sy, sw] = RISE_ART.side, H = 240; g.save(); if (right) { g.translate(x, 0); g.scale(-1, 1); } else g.translate(x + w, 0);
   // (from one hole that looks out to the next, each stretch going on from the hole over it)
   const holes = right ? [] : shaft.windows.filter((q) => q > y0 && q + 156 < y1).map((q) => q - 20).sort((p, q) => p - q); let from = y0, slip = 0;
   const ends = !right && shaft.open && Math.abs(y1 - shaft.open[0]) < 4 ? y1 - 10 : y1;
   for (const to of [...holes, ends]) {
     for (let a = Math.floor((Math.max(from, v0) - slip) / H) * H + slip; a < Math.min(to, v1); a += H) { const p = Math.max(a, from), q = Math.min(a + H, to); if (q > p) g.drawImage(im!, sx, sy + (p - a) * 2, sw, (q - p) * 2, -68, p, 68, q - p + 0.4); }
-    if (to < ends) { if (to < v1 && to + 200 > v0) { stamp(g, 'rim', -21, to + 15, 1, 0.504); stamp(g, 'window', -68, to); g.save(); g.globalCompositeOperation = 'lighter'; stamp(g, 'spill', 0, to - 4); g.restore(); } from = to + 156; slip = to - 60; }
+    if (to < ends) { if (!bare && to < v1 && to + 200 > v0) { stamp(g, 'rim', -21, to + 15, 1, 0.504); stamp(g, 'window', -68, to); g.save(); g.globalCompositeOperation = 'lighter'; stamp(g, 'spill', 0, to - 4); g.restore(); } from = to + 156; slip = to - 60; }
   }
+  if (bare) { g.restore(); return; }
   // (it stands open over the rest: broken off above, and the wall behind broken through all along)
   if (!right && shaft.open && Math.abs(y1 - shaft.open[0]) < 4 && y1 > v0 - 300 && y1 < v1 + 60) { const h = shaft.open[1] - y1; stamp(g, 'rim', -21, y1 - 2, 1, (h + 4) / 250); stamp(g, 'torn', -68, y1 - 10); }
   if (head && y0 > v0 - 60) stamp(g, 'cap', -68, y0 - 10); g.restore();

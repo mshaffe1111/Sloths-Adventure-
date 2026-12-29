@@ -3,8 +3,8 @@
  * is light that climbs: it fills a hole from below, then stands in it; out of a chimney it is a white rush.
  */
 import { CEIL } from './ceilingStone.ts';
-import { ASK, CHICK, FIRST, FLARE, HEAL, healsAt, RISE, fullOf, heatFoot, linesOf, openAt, warmed, type RiseRow, type RiseRun } from './riseHeat.ts';
-import { inRise, knowShaft, paintBack, paintBit, paintBreath, paintCat, paintChick, paintCloud, paintCrusts, paintDay, paintDayOn, paintFire, paintGrown, paintHeat, paintLowWall, paintNest, paintNoon, paintPlume, paintSmoke, paintWarm } from './risePaint.ts';
+import { ASK, CHICK, dayFoot, FIRST, FLARE, HEAL, healsAt, RISE, fullOf, heatFoot, linesOf, openAt, warmed, type RiseRow, type RiseRun } from './riseHeat.ts';
+import { inRise, knowShaft, paintBack, paintBit, paintBreath, paintCat, paintChick, paintCloud, paintCrusts, paintDay, paintDayOn, paintFire, paintGrown, paintHeat, paintLowWall, paintNest, paintNoon, paintPlume, paintSmoke, paintWorks, paintWarm } from './risePaint.ts';
 type G = CanvasRenderingContext2D;
 const C = { rock: '#55555f', rockTop: '#77777f', under: '#3a3a43', thin: '#a9a9b2', thinTop: '#c9c9d0', thinUnder: '#7d7d87', crack: '#6a6a74', joint: '#2c2c33', new: '#26262b', grown: '#8d7468', warm: '#ffc58f', last: '#8b8b95', back: '#43434c', back2: '#4b4b55', heat: '#fff6dc' } as const;
 const DEEP = 12;
@@ -121,12 +121,12 @@ export function drawDay(ctx: G, row: RiseRow, ys: readonly number[], run: RiseRu
   if (!f || f.up !== RISE.high || !/[pm]/.test(f.cells)) return;
   [...f.cells].forEach((k, c) => {
     if (k !== 't' && k !== 'k' && k !== 'f' && !(k === 'm' && c !== lid && openAt(run, roof, c)) && !(k === 'n' && run.free)) return;
-    const m = row.x + (c + 0.5) * RISE.w, Y = ys[roof] + RISE.thick, F = ys[base], g = ctx.createLinearGradient(0, Y, 0, F);
+    const m = row.x + (c + 0.5) * RISE.w, Y = ys[roof] + RISE.thick, low = dayFoot(row, base, roof, c), F = ys[low], g = ctx.createLinearGradient(0, Y, 0, F);
     g.addColorStop(0, 'rgba(238,240,250,.34)'); g.addColorStop(1, 'rgba(238,240,250,.15)'); ctx.fillStyle = g;
     if (inRise()) paintDay(ctx, m, Y, F); else { ctx.beginPath(); ctx.moveTo(m - 20, Y); ctx.lineTo(m + 20, Y); ctx.lineTo(m + 38, F); ctx.lineTo(m - 38, F); ctx.closePath(); ctx.fill(); }
     ctx.save(); ctx.fillStyle = '#eef0fa';
     for (let i = 0; i < 9; i++) { const u = (t * 0.05 + i / 9) % 1; ctx.globalAlpha = 0.5 * Math.min(1, u * 8, (1 - u) * 8); ctx.beginPath(); ctx.arc(m + (((i * 41) % 60) - 30) * (inRise() ? 0.62 : 1) + 5 * Math.sin(t + i), Y + (F - Y) * u, inRise() ? 1.3 : 2.2, 0, Math.PI * 2); ctx.fill(); }
-    for (let i = base; i < roof; i++) { if (i && (openAt(run, i, c) || row.floors[i - 1].cells[c] === 'o')) continue; if (inRise()) { ctx.globalAlpha = 1; paintDayOn(ctx, m, ys[i]); continue; } ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.ellipse(m, ys[i] - 3, 36, 4.5, 0, 0, Math.PI * 2); ctx.fill(); }
+    for (let i = low; i < roof; i++) { if (i && (openAt(run, i, c) || row.floors[i - 1].cells[c] === 'o')) continue; if (inRise()) { ctx.globalAlpha = 1; paintDayOn(ctx, m, ys[i]); continue; } ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.ellipse(m, ys[i] - 3, 36, 4.5, 0, 0, Math.PI * 2); ctx.fill(); }
     ctx.restore();
   });
 }
@@ -263,9 +263,19 @@ export function drawAnswer(ctx: G, q: { t: number; x: number; y: number; at: num
   const u = Math.min(1, (q.t - FIRST.comes) / (FIRST.lands - FIRST.comes)), on = Math.max(0, q.t - FIRST.lands), y = q.floor - 24 - 760 * (1 - u) ** 1.5, sq = on > 0 && on < 0.35 ? 1 - 0.35 * Math.sin((on / 0.35) * Math.PI) : 1;
   ctx.save(); ctx.globalAlpha *= q.t > FIRST.melts ? 1 - (q.t - FIRST.melts) : 1; ctx.translate(q.at + 10 * Math.sin(q.t * 6) * (1 - u), y + (1 - sq) * 14); ctx.rotate(0.35 * Math.sin(q.t * 5) * (1 - u) + (on > 0 ? 0.05 * Math.sin(t * 3) : 0)); ctx.scale(1.15 / sq, 1.15 * sq); smoke(ctx, 'sausage', 1); ctx.restore();
 }
+/** HE STANDS THERE, AND IT WORKS IN THE STONE (k, 0..1): warm light in its underside, and cracks that run out from the middle, further and further */
+const CRACKS: ReadonlyArray<ReadonlyArray<readonly [number, number]>> = [[[0, 30], [-9, 20], [-22, 23], [-34, 12], [-52, 15]], [[0, 30], [8, 18], [20, 22], [35, 10], [54, 14]], [[0, 30], [-3, 14], [6, 5], [2, 1]], [[-22, 23], [-27, 30]], [[20, 22], [27, 30]]];
+function drawWorks(ctx: G, x: number, Y: number, F: number, k: number, t: number): void {
+  if (inRise()) { paintWorks(ctx, x, Y, F, k, t); return; }
+  const beat = 0.85 + 0.15 * Math.sin(t * (5 + 9 * k)); ctx.save(); ctx.translate(x + (k > 0.6 ? 1.2 * Math.sin(t * 44) * (k - 0.6) * 2.5 : 0), Y); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.globalAlpha *= Math.min(1, 0.25 + k) * beat; ctx.fillStyle = '#ffb765'; ctx.beginPath(); ctx.ellipse(0, RISE.thick + 2, 16 + 44 * k, 3 + 4 * k, 0, 0, Math.PI * 2); ctx.fill();
+  for (const [w, c] of [[6.5, '#2a1a16'], [3, '#ffd9a0']] as const) { ctx.strokeStyle = c; ctx.lineWidth = w * (0.6 + 0.4 * k); ctx.beginPath(); for (const line of CRACKS) { let left = k * 1.15 * (line.length - 1); ctx.moveTo(line[0][0], line[0][1]); for (let i = 1; i < line.length && left > 0; i++, left--) { const u = Math.min(1, left), [a, b] = line[i - 1], [m, n] = line[i]; ctx.lineTo(a + (m - a) * u, b + (n - b) * u); } } ctx.stroke(); }
+  ctx.restore();
+}
 /** THE ANSWER THAT SHOWS WHERE: down through the thin place of the roof, to the floor right under it; there it lies flat, and its shape stays in both, pale, a while */
-export function drawAsk(ctx: G, q: { t: number }, x: number, roof: number, floor: number, t: number): void {
+export function drawAsk(ctx: G, q: { t: number; on?: number }, x: number, roof: number, floor: number, t: number, /** every floor over him that is still shut there, and the one under it */ shut: ReadonlyArray<readonly [number, number]> = []): void {
   if (q.t < ASK.comes) return;
+  const k = Math.min(1, (q.on ?? 0) / ASK.opens); if (k > 0.08) for (const [Y, F] of shut) drawWorks(ctx, x, Y, F, k, t);
   const on = q.t - ASK.lands, u = Math.min(1, (q.t - ASK.comes) / (ASK.lands - ASK.comes)), left = Math.min(1, Math.max(0, (2 * ASK.fades - on) / ASK.fades));
   ctx.save(); ctx.globalAlpha *= left * (0.82 + 0.18 * Math.sin(t * 4)); ctx.translate(x, roof + RISE.thick / 2 + 4); ctx.scale(1.05, 0.62); smoke(ctx, 'egg', 1); ctx.restore();
   ctx.save(); ctx.globalAlpha *= left;

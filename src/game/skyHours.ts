@@ -48,7 +48,7 @@ export interface SkyHour {
 export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
   // (World 9 at noon: 9-2, ART-W6; no water lies in it: its water's colors are World 6's noon, never shown)
   w9noon: {
-    sun: '#fffbe4', deep: '#12301f', sinks: { far: 0.2, mid: 0.28, near: 0.36 },
+    sun: '#fffbe4', deep: '#12301f', sinks: { far: 0.42, mid: 1, near: 1.5 },
     earth: [120, 112, 78, 0.12], edge: [255, 246, 200, 0.36], wood: [196, 184, 138, 0.18], pool: { col: '#eefbe8', a: 0.1 },
     clear: ['#c8f4f0', '#86dfe0', '#3ea9bd', '#1f7a96'], top: [[172, 246, 228, 0.55], [220, 255, 242, 0.8]], gray: ['#7f8789', '#676f71', '#4b5254'],
     sand: ['#fff3c8', '#f3dca0', '#d8ba80', '#ae9262'],

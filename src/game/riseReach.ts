@@ -3,7 +3,7 @@
  * is no way, a high roof only by a line of two holes under it, from the floor they stand over. What a row may be is riseFaults' to say; that he really gets there, hands play on the real engine (directLevel92.test.ts, riseRooms.test.ts).
  */
 import { floorOf as mothFloor } from './mothReach.ts';
-import { lineFor, RISE, riseYs } from './riseHeat.ts';
+import { giftYs, lineFor, RISE, riseYs, solidFloor, type RiseRow } from './riseHeat.ts';
 import type { RiseLaid } from './pieces/risePiece.ts';
 
 type Floor = { id: number; x: number; y: number; width: number };
@@ -20,5 +20,11 @@ export function riseRides(shafts: readonly RiseLaid[], ground: readonly Floor[])
       else if (f >= 3) for (const c of new Set([...q.cells].map((_, by) => lineFor(row, f, by)))) if (c >= 0) go(f - 3, c);
     });
   }
+  return out;
+}
+/** the petals he is sure to meet on his way up: they ride in every chimney that goes through its roof, whichever column he builds it in (risePiece.ts `gift`); under the roof the friend goes through they may be, and nobody can count on it. (The lowest line there can be: from two floors under the roof. That each is really met: directLevel92.test.ts, a play) */
+export function risePetals(row: RiseRow): Array<{ x: number; y: number; roof: number }> {
+  const ys = riseYs(row), out: Array<{ x: number; y: number; roof: number }> = [];
+  row.floors.forEach((q, i) => { const roof = i + 1, c = lineFor(row, roof, 0); if (q.up >= RISE.high && !solidFloor(row, roof) && c >= 0 && q.cells[c] !== 'f') for (const y of giftYs(ys, roof - 3, roof)) out.push({ x: row.x + (c + 0.5) * RISE.w, y, roof }); });
   return out;
 }
