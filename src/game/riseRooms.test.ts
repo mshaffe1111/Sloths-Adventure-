@@ -147,6 +147,11 @@ for (const set of ['normal', 'easy'] as const) test(`${set}: THE BALCONY, single
     }
     return t;
   }).sort((a, b) => a - b), one = secs(true), other = secs(false);
+  // (and who only hops, on the spot, leaning one way or the other now and then, wherever in the room or outside he stands: the draft takes him out of the door and over)
+  for (const x of [-300, -180, -90, -20, 20, 60, 130, 210, 300, 400]) for (const lean of [0, 1, -1]) {
+    r.stand(X + x, R.ys[f]); R.at = f; Object.assign((R as unknown as { hopped: object }).hopped, { short: 0, t: 0 }); let t = 0, h = 0, i = 0; for (; t < 40 && !(r.p.grounded && Math.abs(r.p.y - R.ys[f + 1]) < 4); t += DT, i++) { const press = r.p.grounded && i % 24 === 0; if (press) h = 5; const on = lean && i % 60 < 20; r.frame({ press, jump: h-- > 0, right: !!on && lean > 0, left: !!on && lean < 0 }); }
+    assert.ok(t <= 20, `hops from ${x}, leaning ${lean}: ${t.toFixed(1)} s, at ${Math.round(r.p.x - X)}`);
+  }
   assert.ok(one[59] <= 15, `out and back: ${one[59].toFixed(1)} s`); assert.ok(other[59] <= 15, `to and fro: ${other.slice(-5).map((k) => k.toFixed(1)).join(' ')} s`); console.log(`${set}: out and back ${one[30].toFixed(1)} to ${one[59].toFixed(1)} s, to and fro ${other[30].toFixed(1)} to ${other[59].toFixed(1)}`);
 });
 /**

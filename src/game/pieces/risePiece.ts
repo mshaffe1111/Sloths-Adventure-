@@ -266,12 +266,13 @@ export class RisePiece implements StagePiece {
   private ledge(dt: number, host: PieceHost) {
     const r = this.row.rest, p = host.player, q = this.hopped; if (r === undefined) return;
     const x = p.x - this.row.x, low = this.ys[r], high = this.ys[r + 1];
-    q.t = this.at === r && p.y > high + 4 ? q.t + dt : 0;
+    q.t = this.at === r && !(p.grounded && p.y <= high + 4) ? q.t + dt : 0;
     if (p.grounded) { if (p.y <= high + 4) q.short = 0; else if (q.hops) q.short++; q.hops = q.carried = false; q.stands = p.y - low < 4 && p.y > high + 40 && x < 0; return; }
     // (it has him, whichever way he leans: over the sill)
-    if (q.carried) { if (x < LEDGE.in) p.x += Math.min(LEDGE.in - x, LEDGE.draws * dt); return; }
-    // (and in the room behind the door: the draft goes out, and takes him along, hop by hop)
-    if (q.t > LEDGE.long && x >= 0) p.x -= LEDGE.draws * dt;
+    // (first out from under it, and in only when his feet are over it: drawn in too soon he knocked on the rock inside, fell, was taken out again, and so on for good. READ-2, 12-29)
+    if (q.carried) { const to = p.y <= high - 4 ? LEDGE.in : -LEDGE.out / 2; p.x += Math.max(-LEDGE.draws * dt, Math.min(LEDGE.draws * dt, to - x)); return; }
+    // (and in the room behind the door: the draft goes out, and takes him along, hop by hop. The rock is low in there, a hop is short: so twice as fast)
+    if (q.t > LEDGE.long && x > -LEDGE.out / 2) p.x -= LEDGE.draws * (x > 0 ? 2 : 1) * dt;
     if (!q.stands || p.vy >= 0) return; q.stands = false; q.hops = x > -LEDGE.from;
     // (from beside it only who goes that way; and who has been here so long already is taken from anywhere)
     const long = q.t > LEDGE.long; if (!long && (q.short < LEDGE.short || x < -LEDGE.from || (x < -LEDGE.out && p.vx <= 0))) return;
