@@ -18,9 +18,10 @@ Files: `src/game/ferry.ts` (rule), `src/game/pieces/ferryPiece.ts` (carries him)
 ## Measured
 By touch on the painted page, a scripted thumb: Normal upright 1:59, sideways 2:00, 0.3 s late; Easy sideways 1:33, 0.5 s late. All won.
 Headless, Normal, child's hand, round two, 16 seeds: middle 28 s, worst 48. Round three, a hand up to 0.67 s late that only runs against the slope: under 90 s.
-**What a frame costs** (my own count on the page, before the fish and the drift; the project's limits in brackets): at most 89 pictures (400), 5.7 screens of paint (7.5), 184 fills and strokes (1800). Gradients: 1.56 on the average in the first second at the bank sideways (2), else about none. Canvas reads: a few in the first second and once in round one sideways (0): NOT traced yet.
+**What a frame costs** (my own count on the painted page, two dots a px; the project's limits in brackets): at most 95 pictures (400), 5.7 screens of paint (7.5), 184 fills and strokes (1800). Gradients: 1.65 on the average in the first second at the bank (2), then none.
+Canvas reads on the game's own canvas: none (0). Seven in all on small canvases beside it, each once, as the engine makes its ground and glow pictures.
 
 ## Worst first
 1. No stranger has played this hash; the lure is new since DIRECT-68.
 2. The fish are faint: shapes of the game's own open water. World 2 has none of its own.
-3. NOT CHECKED: a real phone, sound by ear, the canvas reads above, drawcheck itself.
+3. NOT CHECKED: a real phone, sound by ear, drawcheck itself.
