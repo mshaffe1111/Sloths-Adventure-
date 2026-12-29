@@ -40,7 +40,10 @@ def hood(P):
     """the coat's hood: mud over his brow, and a sloth's round ears low at its two sides"""
     step = F.Q
     for x, y, s in ((-41, -6, 1), (40, -7, .92)): d = ell(x, y, 11.5 * s, 12.5 * s); P.lay(INK, A(d + 1.6)); P.lay(mudcolor(d, X, Y, 60 + int(x), step), A(d)); P.lay(MLITE * .96, A(ell(x + (1.4 if x < 0 else -1.4), y + 1.4, 6 * s, 7 * s), .8))
-    d = sdf([(-44, 8), (-46, -12), (-34, -34), (-12, -44), (12, -44), (33, -34), (44, -13), (42, 8), (36, 3), (31, -10), (20, -17), (10, -14.6), (4, -19.5), (-5, -15), (-14, -18.6), (-25, -12), (-33, -8), (-37, 4)]); P.lay(INK, A(d + 1.6)); P.lay(mudcolor(d, X, Y, 3, step), A(d))
+    # (her own two ears stand up under it, or she is a mushroom: the lead, 12-29; one is not quite covered)
+    d = sdf([(-44, 8), (-46, -10), (-40, -26), (-39, -44), (-37, -57), (-27, -56), (-17, -43), (0, -40), (16, -43), (26, -57), (36, -59), (39, -47), (40, -28), (44, -11), (42, 8), (36, 3), (31, -12), (22, -21), (13, -16), (5, -24), (-4, -17), (-13, -23), (-24, -13), (-33, -9), (-37, 4)])
+    P.lay(INK, A(d + 1.6)); P.lay(mudcolor(d, X, Y, 3, step), A(d)); [P.lay(MDEEP * .8, A(L_(l, 20)) * A(d)) for l in ([(-30, -38, .5), (-22, -39, 1.), (-16, -44, .4)], [(15, -44, .4), (22, -39, 1.), (31, -38, .5)], [(-3, -38, .4), (-7, -30, .9), (-6, -23, .4)])]
+    e = sdf([(30, -54), (35, -56), (36, -47), (31, -43), (27, -47)]); P.lay(INK, A(e + 1.)); P.lay((226, 140, 136), A(e))
 def head(m, coat=False):
     now[0] = m; e, n, r = F.eyes, F.nose, F.ear; F.eyes, F.nose = eyes, nose
     if coat: F.ear = lambda *a: None
@@ -57,6 +60,14 @@ def mud(C, pts, seed, drips=(), lay=None):
     P = F.loop(pts); m = S.shape(P); 
     for x, y, l, w in drips: m = np.maximum(m, S.shape(F.loop([(x - w, y - 4), (x + w, y - 4), (x + w * .55, y + l * .5), (x + w * .75, y + l * .8), (x, y + l + 1), (x - w * .75, y + l * .8), (x - w * .55, y + l * .5)])))
     d = S.dist(m); S.over(C, S.INK, np.clip((d + 2.2) * 2 + .5, 0, 1)); S.over(C, mudcolor(d, S.X, S.Y, seed, S.K).astype(np.float32), np.clip(d * 2 + .5, 0, 1)); return d
+def folds(C, lines, d=None):
+    """where the coat is too large for her: a dark fold, and a lit edge beside it"""
+    for l in lines:
+        q = S.spline(l); n = len(q); far = np.min(np.stack([np.hypot(S.X - a - 2.2, S.Y - b - .4) for a, b in q[4:-4:2]]), 0); S.over(C, np.float32(MLITE), np.clip(1.5 - far, 0, 1) * .55); S.ink(C, l, .35, 1.25)
+def runs(C, drops, seed=90):
+    """mud that ran down over the coat and dried: (x, y, long, wide)"""
+    for i, (x, y, l, w) in enumerate(drops):
+        m = S.shape(F.loop([(x - w * .6, y), (x + w * .6, y), (x + w * .5, y + l * .5), (x + w, y + l * .84), (x, y + l), (x - w, y + l * .84), (x - w * .5, y + l * .5)])); d = S.dist(m); S.over(C, np.float32(MDEEP), np.clip((d + 1.5) * 2 + .5, 0, 1) * .8 * np.clip((S.Y - y) / 5, 0, 1)); S.over(C, np.float32(MUD * 1.13), np.clip(d * 2 + .5, 0, 1) * np.clip((S.Y - y) / 6, 0, 1)); S.over(C, np.float32((222, 184, 140)), np.clip((1 - np.hypot((S.X - x + w * .3) / (w * .3), (S.Y - y - l * .8) / (w * .55))) * 2, 0, 1) * .8)
 s_ = None
 SITL = [(8, -86), (-12, -80), (-36, -62), (-57, -38), (-67, -16), (-62, -2), (-30, 1), (0, 1.4)]; SITR = [(8, -86), (28, -76), (44, -58), (57, -36), (62, -16), (55, -2), (30, 1), (0, 1.4)]
 SP = ((.40, -.2, 0, 1.4), (.50, .35, 3, 1.3), (.6, -.2, 1, 1.3), (.74, .3, 4, 1.1))
@@ -71,14 +82,14 @@ def sit(arms):
 def coated():
     """he sits in the coat: mud down to his feet"""
     C = blank(); S.tail(C, (-50, -16), 1.05, -6); S.foot(C, 44, -7, 19, 8.6, True); S.foot(C, 4, -7.5, 21, 9.4)
-    mud(C, [(8, -90), (-14, -84), (-40, -64), (-60, -38), (-70, -15), (-62, -6), (-44, -9), (-30, -5), (-14, -14), (6, -17), (24, -13), (40, -15), (54, -7), (66, -14), (60, -38), (46, -62), (28, -80)], 5, ((-52, -8, 9, 4), (-22, -8, 7, 3.4), (33, -14, 9, 3.6))); S.ink(C, [(20, -58), (25, -40), (22, -24)], .5, 1.2); return np.clip(C, 0, 255)
+    mud(C, [(8, -90), (-14, -84), (-40, -64), (-60, -38), (-70, -15), (-62, -6), (-44, -9), (-30, -5), (-14, -14), (6, -17), (24, -13), (40, -15), (54, -7), (66, -14), (60, -38), (46, -62), (28, -80)], 5, ((-52, -8, 9, 4), (-22, -8, 7, 3.4), (33, -14, 9, 3.6))); folds(C, [[(20, -58), (25, -40), (22, -24)], [(-30, -62), (-42, -44), (-46, -24)], [(-10, -58), (-14, -40), (-10, -26)]]); runs(C, [(-26, -58, 26, 4.4), (42, -52, 20, 3.8)]); return np.clip(C, 0, 255)
 def asleep():
     """he lies in the coat, 172 long, his back flat, 98 over the floor: there Pokey stands"""
     C = blank(); S.tail(C, (-74, -16), 1.05, 8); d = mud(C, [(-88, 0), (-94, -30), (-88, -66), (-72, -90), (-50, -97.5), (-10, -98), (30, -98), (56, -92), (76, -74), (86, -44), (88, -14), (84, 0), (50, 2), (0, 2.6), (-50, 2)], 11, ((-60, -1, 7, 4), (-22, -1, 9, 4.4), (8, -1, 6, 3.6)))
-    S.ink(C, [(-66, -52), (-44, -58), (-24, -44), (-18, -20)], .5, 1.4); S.limb(C, [(4, -20, 13), (22, -11, 11), (40, -9.4, 10)], s_, spots=((.5, .1, 3, 1.2),), toes=0.); return np.clip(C, 0, 255)
+    folds(C, [[(-66, -46), (-46, -54), (-28, -42), (-20, -18)], [(-56, -97), (-62, -84), (-60, -70)], [(-22, -97), (-28, -80), (-24, -66)], [(14, -97), (8, -82), (12, -70)], [(-80, -40), (-76, -22), (-80, -8)]]); runs(C, [(-42, -97, 30, 5), (-4, -97, 40, 5.6), (30, -97, 26, 4.6), (-74, -80, 26, 4.4)]); S.limb(C, [(4, -20, 13), (22, -11, 11), (40, -9.4, 10)], s_, spots=((.5, .1, 3, 1.2),), toes=0.); return np.clip(C, 0, 255)
 def ball():
     """the upper one of a pile: rolled up, round, 104 long, 96 high, flat enough on top to stand on"""
-    C = blank(); mud(C, [(-40, 1), (-51, -18), (-52, -48), (-44, -76), (-28, -92), (-6, -96), (16, -96), (34, -90), (48, -72), (53, -44), (50, -16), (40, 1), (0, 2.4)], 15, ((-26, -1, 7, 3.6), (14, -1, 8, 3.8))); S.ink(C, [(-34, -62), (-14, -70), (6, -60)], .5, 1.2)
+    C = blank(); mud(C, [(-40, 1), (-51, -18), (-52, -48), (-44, -76), (-28, -92), (-6, -96), (16, -96), (34, -90), (48, -72), (53, -44), (50, -16), (40, 1), (0, 2.4)], 15, ((-26, -1, 7, 3.6), (14, -1, 8, 3.8))); folds(C, [[(-34, -62), (-14, -70), (6, -60)], [(20, -92), (30, -74), (28, -54)]]); runs(C, [(-12, -95, 24, 4.6), (12, -95, 32, 5), (-36, -80, 24, 4.2)])
     S.limb(C, [(-44, -30, 7), (-30, -14, 7.4), (0, -7, 7.6), (26, -8, 7)], (), root=.10, toes=0.); X, Y = S.X, S.Y; near = (C[..., 0] > 150) & (Y > -36); band = (np.sin((X + 60) / 5.2) > .1) & near; C[..., :3] = np.where(band[..., None], np.array((66, 42, 34.)), C[..., :3]); return np.clip(C, 0, 255)
 def neck():
     """the paw at his neck"""
@@ -110,12 +121,14 @@ def legs(k, coat):
     m, d, rgb, w = S.torso(([(-2, -92 + bob), (-34, -88 + bob), (-62, -70 + bob), (-70, -48 + bob), (-58, -28 + bob), (-26, -20 + bob), (0, -19 + bob)], [(-2, -92 + bob), (30, -90 + bob), (56, -76 + bob), (66, -54 + bob), (56, -30 + bob), (26, -20 + bob), (0, -19 + bob)]), .70, (-86, -16)); S.skin(C, m, d, rgb, w, (((S.Y + 36 - bob) / 16, .24),))
     leg(-44, 0, False); leg(30, math.pi, False)
     if coat: mud(C, [(-2, -97 + bob), (-36, -93 + bob), (-66, -74 + bob), (-76, -48 + bob), (-66, -30 + bob), (-50, -37 + bob), (-36, -28 + bob), (-16, -38 + bob), (2, -31 + bob), (20, -42 + bob), (38, -40 + bob), (54, -58 + bob), (58, -78 + bob), (32, -95 + bob)], 21, ((-56, -34 + bob, 9, 4), (-22, -34 + bob, 8, 3.6), (6, -34 + bob, 10, 3.8)))
+    if coat: folds(C, [[(-40, -90 + bob), (-46, -72 + bob), (-42, -54 + bob)], [(-6, -94 + bob), (-12, -76 + bob), (-8, -60 + bob)]]); runs(C, [(-26, -92 + bob, 26, 4.4), (16, -92 + bob, 30, 4.8)])
     return np.clip(C, 0, 255)
 def trim(im): b = im.getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox(); return im.crop(b), b
 def only(names):
     global s_
     s_ = S.spots_()[1]; AT = json.load(open(out + '/at.json')); room(260, 290, (130, 260))
-    for n in names: i, b = trim(S.out(np.clip(globals()[n](), 0, 255))); i.save(f'{out}/body-{n}.png'); AT[n] = [S.AT[0] * S.K - b[0], S.AT[1] * S.K - b[1], *i.size]
+    for n in [n for n in names if n.startswith('head-')]: head('sleep' if n == 'head-hood' else n[5:], n == 'head-hood').save(f'{out}/{n}.png')
+    for n in [n for n in names if not n.startswith('head-')]: i, b = trim(S.out(np.clip(globals()[n](), 0, 255))); i.save(f'{out}/body-{n}.png'); AT[n] = [S.AT[0] * S.K - b[0], S.AT[1] * S.K - b[1], *i.size]
     json.dump(AT, open(out + '/at.json', 'w'))
 if __name__ == '__main__' and len(sys.argv) > 3: only(sys.argv[3].split(','))   # (one body anew: python3 cats.py <repo> <out> neck,ball)
 elif __name__ == '__main__':
