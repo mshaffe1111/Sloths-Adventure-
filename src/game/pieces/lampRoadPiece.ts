@@ -100,7 +100,7 @@ export class LampRoadPiece implements StagePiece {
     if (!n || this.met.has(q)) return;
     if (what === 'end') n.r.wasted++;
     if (what === 'touch') {
-      if (q.vx > 0) this.struck = this.t;
+      if (q.vx > 0) this.struck = this.t; if (n.s.rounds) n.r.taught = true;
       n.r.hits++; if (!q.spec.teach) n.r.sore++; this.bumped = this.t;
       // (it cost him a heart: he gets to his feet before the next can)
       if (!host.easy && !q.spec.teach) { this.fires.calm = ROAD.calm; this.spared = this.fires.list.filter((f) => f !== q && f.phase !== 'gone'); /* (those in the air with it are the same mistake) */ if (n.s.stream) n.r.next = Math.max(n.r.next, this.t + ROAD.again); }
@@ -219,7 +219,7 @@ export class LampRoadPiece implements StagePiece {
     const s = n.s, r = n.r, p = host.player, far = s.tells || s.brisk || host.view.h > host.view.w ? ROAD.near : ROAD.far, y = Number.isFinite(this.stood) && Math.abs(this.stood - s.floor) < 260 ? Math.min(this.stood, s.floor) : s.floor;
     const less = this.helped >= ROAD.tired ? 1 : 0, leaps = r.hits >= (s.stream ? ROAD.letsUnder : ROAD.lets - less) + (s.teach ? 1 : 0) || r.wasted >= (s.stream ? ROAD.streams : ROAD.idle - less); this.easing ||= leaps; if (leaps && s.rounds) r.hits = 0;
     if (leaps && s.stream) r.hits = r.wasted = 0; // (help is ONE that leaps, for one lamp: then it counts from none again. They all leapt after two hits, and the stair lit itself; READ-2, 12-28)
-    const pace = fireSpeed({ speed: ROAD.speed }, host.easy), wait = s.brisk ? 0 : (ROAD.far - far) / pace, one = !!s.brisk && !r.queue.length && !this.fires.list.length, teach = s.teach || alone(s, r) /* (the first he orders himself: a bump, like every first of its kind) */ || (s.rounds && roundsOf(s)[0].some((q) => q.k === throws[0].k));
+    const pace = fireSpeed({ speed: ROAD.speed }, host.easy), wait = s.brisk ? 0 : (ROAD.far - far) / pace, one = !!s.brisk && !r.queue.length && !this.fires.list.length, teach = s.teach || alone(s, r) /* (the first he orders himself: a bump, like every first of its kind) */ || (s.rounds && !r.taught && roundsOf(s)[0].some((q) => q.k === throws[0].k)); /* (the first from behind him is free once; from then on it costs what every one costs: it burst on him for nothing, for minutes. The lead, 12-29) */
     const all = throws.map((q) => { const back = q.k !== undefined && !!s.lamps[q.k].by, from = back ? s.behind! - far : leaps ? besideTables(this.row.stones ?? [], this.end, this.end + far) : this.end + far, cold = s.lamps.filter((l, k) => r.lit[k] < 0 && !!l.by === back).map((l) => l.x); return { q, back, from, to: back ? Math.max(p.x, ...cold) + 200 : Math.min(p.x, ...cold) - 200, off: Math.abs(from - p.x) }; }), most = Math.max(s.behind === undefined || one ? 0 : far + this.end - s.behind, ...all.map((a) => a.off));
     for (const { q, back, from, to, off } of all) {
       const longer = wait + (most - off) / pace + (q.after ?? 0) + (s.rounds && r.sore > ROAD.sore ? ROAD.slower : 0);
@@ -248,7 +248,7 @@ export class LampRoadPiece implements StagePiece {
   private steered = false;
   /** THE DARK COMES UP BEHIND HIM where a stand says so: the lamps he has lit go out as it comes by them; and it is gone again when all of its own burn. Is it there, or is none wanted: then the stand may begin */
   private darkBehind(dt: number, n: { s: LampStand; r: StandRun; i: number } | null, host: PieceHost): boolean {
-    const v = host.view, b = n?.s.behind, wants = b !== undefined && (this.dusk !== null || n!.r.called || host.player.x > startsAt(n!.s)[1]) && litAt(n!.s, n!.r) < 0, left = Math.max(host.player.x - 560, Math.min(v.x, host.player.x - 300)) - 40;
+    const v = host.view, b = n?.s.behind, wants = b !== undefined && (this.dusk !== null || n!.r.called || host.player.x >= startsAt(n!.s)[1]) /* (on the very px too: who stood there had nothing, for ever) */ && litAt(n!.s, n!.r) < 0, left = Math.max(host.player.x - 560, Math.min(v.x, host.player.x - 300)) - 40;
     this.over.t += dt; this.duskT += dt;
     if (wants && this.dusk === null) { this.dusk = left; this.duskT = 0; this.over = { back: true, t: 0 }; this.say('dusk', () => sound.playWhoosh()); this.log.push({ t: host.t, what: 'dusk', stand: n!.i }); }
     if (this.dusk === null) return b === undefined;
