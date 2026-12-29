@@ -160,7 +160,7 @@ export class CatHall {
       case 'bats': if (this.t > 0.45) this.to2('watches'); break;
       case 'watches': face(b.x);
         // (it comes to rest where he sits: his)
-        if (this.knows && this.mine < C.waitsThere.lets && b.mode === 'rests' && Math.abs(b.x - this.x) < C.waitsThere.has && !this.moved) { this.x = Math.max(R.x0 + 60, Math.min(R.x1 - 60, b.x - this.d * 34)); this.mine++; this.smug = true; b.mode = 'under'; this.to2('puzzled'); this.log.push('mine'); tell?.cue(this.mine > 1 ? 'there' : 'mine'); break; }
+        if (this.knows && this.mine < C.waitsThere.lets && b.mode === 'rests' && Math.abs(b.x - this.x) < C.waitsThere.has && !this.moved) { this.x = Math.max(R.x0 + 60 + (this.d < 0 ? 65 : 0), Math.min(R.x1 - 60 - (this.d > 0 ? 65 : 0), b.x - this.d * 34)); this.mine++; this.smug = true; b.mode = 'under'; this.to2('puzzled'); this.log.push('mine'); tell?.cue(this.mine > 1 ? 'there' : 'mine'); break; }
         // (from far off he comes nearer first: where he leaps from has to be seen, upright too)
         if (b.mode === 'rests' && Math.abs(b.x - this.x) > C.keeps.sees) { this.x += Math.sign(b.x - this.x) * C.steals.runs * dt; this.moved = true; break; }
         if (b.mode === 'rests' && this.t > 0.2) { this.moved = false; if (this.round === 0 && C.aloof[Math.min(this.pounces, C.aloof.length - 1)] > 0) this.to2('aloof'); else this.wiggles(b.x, b.on, this.pounces ? n.wiggle : n.first); } else if (b.mode === 'held' || b.mode === 'lies') this.to2('sits'); break;
@@ -175,7 +175,7 @@ export class CatHall {
         break;
       }
       case 'leaps': {
-        const u = Math.min(1, this.t / this.long), at = this.onto === null ? 0 : R.caps[this.onto].high, end = this.onto === null ? this.to - this.d * 34 : R.caps[this.onto].x; this.x = this.from.x + (Math.max(R.x0 + 60, Math.min(R.x1 - 60, end)) - this.from.x) * u; this.h = this.from.h + (at - this.from.h) * u + (110 + 0.12 * Math.abs(this.to - this.from.x)) * 4 * u * (1 - u);
+        const u = Math.min(1, this.t / this.long), at = this.onto === null ? 0 : R.caps[this.onto].high, end = this.onto === null ? this.to - this.d * 34 : R.caps[this.onto].x; this.x = this.from.x + (Math.max(R.x0 + 60 + (this.d < 0 ? 65 : 0), Math.min(R.x1 - 60 - (this.d > 0 ? 65 : 0), /* (his face never in the wall) */ end)) - this.from.x) * u; this.h = this.from.h + (at - this.from.h) * u + (110 + 0.12 * Math.abs(this.to - this.from.x)) * 4 * u * (1 - u);
         if (u >= 1) this.lands(p, tell); break;
       }
       case 'puzzled': {
