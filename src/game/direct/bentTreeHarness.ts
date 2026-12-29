@@ -95,7 +95,7 @@ function lowerTrees(x: number, floor: number): Half {
   const all = [...rows, pin, last];
   return {
     rows: all,
-    ground: [{ x0: 0, x1: rows[0].ledge!.x1, y: floor }, ...S.map((q) => ({ x0: q.x0, x1: q.x1, y: floor - q.h, thin: q.h })), { x0: x - 470, x1: x - 250, y: floor - 168, thin: 168 }, ...ledges(rows.slice(1)), ...walk(W.x - 96, P + LEDGE.front, W.floor, [[380, 210, 84], [590, 190, 168], [1000, 180, 84], [1180, 170, 168]]), ...ledges([last])],
+    ground: [{ x0: 0, x1: rows[0].ledge!.x1, y: floor }, ...S.map((q) => ({ x0: q.x0, x1: q.x1, y: floor - q.h, thin: q.h })), { x0: x - 470, x1: x - 350, y: floor - 168, thin: 168 }, ...ledges(rows.slice(1)), ...walk(W.x - 96, P + LEDGE.front, W.floor, [[380, 210, 84], [590, 190, 168], [1000, 180, 84], [1180, 170, 168]]), ...ledges([last])],
     flags: [...all.filter((q) => q.flag && !q.pinned).slice(1).map((q) => ({ x: q.x - 66, floor: q.floor })), { x: W.x + 90, floor: W.floor }],
   };
 }

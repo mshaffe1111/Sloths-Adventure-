@@ -3,6 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BENT, BREATH, BREATH_ROUND, OLD, ROUGH, ROUGH_ROUND, ROW, ROW_ROUND, kindAt, roughAt, rowAt, bendFor, breathAt, landsAt, pullOf, PullThumb, throwOf, tipAt, withBreath, type BentTreeRow } from './bentTree.ts';
 import { GameEngine } from './engine.ts';
+import { validateStage } from './levelCheck.ts';
+import type { GeneratedStage } from './stageGenerator.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { BENT_ROW as T, BENT_TOY, bentLevelTrees, bentToyLayout } from './direct/bentTreeHarness.ts';
 import type { Setting } from './direct/lay.ts';
@@ -415,4 +417,10 @@ test('in the leaves early: as a throw takes him up, the picture goes with him fa
   const t = toy('level'); t.walk(1); const e = t.sim.e as unknown as { camera: { y: number }; viewCssW: number; viewCssH: number; updateCamera: () => void; applyZoom(): void }, c = e.camera; e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e); e.viewCssW = 844; e.viewCssH = 390; e.applyZoom(); for (let i = 0; i < 60; i++) t.sim.frame(); let y = c.y; const most = { flies: 0 };
   t.P.thumb.down(1, 300, 300, 0); t.P.thumb.move(1, 300 - BENT.dead - 0.63 * (BENT.pull - BENT.dead), 300); t.sim.frame(); t.P.thumb.up(1, 900); t.until(() => t.P.state === 'flies', 10, 'thrown'); most.flies = 99; for (let i = 0; i < 9; i++) { y = c.y; t.sim.frame(); if (i > 1) most.flies = Math.min(most.flies, y - c.y); }
   assert.ok(most.flies > 15, `as he flies: ${most.flies}`); // (engine.ts, two lines: the climb over a jump's height, and a frame's own way there and back; either one dead: 11)
+});
+test('the level check walks the whole level by its throws, on both settings; and with any one tree that throws too short it says so', () => {
+  for (const setting of ['normal', 'easy'] as const) {
+    const stage = (toy('whole', setting).sim.e as unknown as { currentStage: GeneratedStage & { bentTrees: BentTreeRow[] } }).currentStage; assert.deepEqual(validateStage(stage).errors, [], setting);
+if (setting === 'normal') stage.bentTrees.forEach((q, i) => { if (q.mouth) return; const far = stage.bentTrees.map((r, k) => (k === i ? { ...r, far: 60 } : r)); assert.ok(validateStage({ ...stage, bentTrees: far } as never).errors.some((z) => /not reachable|not on a reachable/.test(z)), `tree ${i + 1} throws nobody, and nobody notices`); });
+  }
 });
