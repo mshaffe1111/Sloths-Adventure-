@@ -70,3 +70,50 @@ Upright: round two ten times with different thumbs, round three five times to th
 **5. Any more thin air?** On the way to the thorn, no: every bite took, from about 60 px. **But at the very first thorn, yes, and worse than before.** After round two I'm left standing at 755, right under where the arm comes down (662). I don't have to move a step, Dot says "It's stuck! Bite it!", and I tap: 63 taps, nine thorns, nothing. 93 px are too many. Dot's second sentence ("Behind his arm! Then bite the thorn!") doesn't help either, because I AM behind his arm. Let Pokey take the step by himself when I tap under the arm, or let the bite reach the whole way under it, or let Dot say "Go and bite it!".
 
 Fixed since the first play, checked: Dot's wrong sentence at the stump (40 s waited, not a word), three bites instead of six, the last words sideways no longer lie across anybody.
+
+---
+
+# Third play: the whole fight in paint (5ca9e6d68, Tue 12-29, afternoon)
+
+**The paint carries it, and the end is beautiful. ONE THING MUST BE FIXED FIRST: the gold light promises safety it doesn't give.** After
+that I'd show it. Pictures: `paint.jpg` (top row: struck in the light, twice; Dot's box over the hole. Bottom row: the cut bone, the
+bone left where his arm was, the last thorn).
+
+Played: Normal whole, upright and sideways, five hearts both times; Easy whole, sideways, five hearts. No page errors.
+
+## In order
+1. **The gold light lies (rounds one and two).** It shines from the roots nearly to the hedge, so I read "stand in the light". But
+   only its left part is safe: up to about 476. From about 480 to 535 I stood in the light and was struck, with the claws visibly
+   short of me (`paint.jpg`, first two pictures). Worse, in round one the first arm is shorter, so 490 to 520 is safe the first time and
+   costs the second. The dark claw shadow on the ground is closer to the truth, but it is small and dark, and I was hit clear of it
+   too. Let the light end where safety ends, and let the blow end where the claws end.
+2. **Sideways, Dot's box covers what she is talking about.** In rounds one and two it lies over Pokey's feet and the hole. In round
+   three the picture sits higher and it is free. Lift the picture the same way in one and two, or put her box at the top.
+3. **"Right behind his arm! Run in!" comes when there is no way in.** She says it at the moment he is struck, and after a hit the
+   hole does not open. Let her say it at the next red eyes, or as the hole opens.
+4. **The big bone he sits on.** In round two its front end is cut off square and sticks into the open hole, right beside the root: I took it
+   for something to bite. At the end, when he lifts Pokey, it lies exactly where his arm was, as if the arm had left its bone
+   behind. Push it back behind him, or take it out.
+5. **Upright is duller than sideways.** A brown veil lies over the picture, even over the white "Run." (measured 220/204/189
+   upright; it is white sideways). Pokey loses the most by it. I don't know where it comes from.
+
+## Your seven questions
+1. **The warning.** What I notice first is the red eye, and with it "Run." and the gold light, all at once. In time: yes, about 1.7 to 2 s on
+   Normal, 2.5 s on Easy. How far it reaches: round one no, round two no (point 1). Round three yes: the shadow runs up to his
+   claws, behind them is safe, and it was so every time (one step in front of his claws hits, one step behind doesn't).
+2. **The hole.** Plain. Open is a black arch with a lit root in it; shut is hedge down to the ground. Best thing in the new paint.
+3. **"Bite the root!"** Just right. It came about half a second after I stood there without biting, with 1.4 s left to do it. Whoever bites at once never sees it.
+4. **The first thorn.** Yes. From right where I was left (719, and from 756 too) the first tap takes. He leans or runs to it, about 40 to 100 px, and it feels like mine, because it is where I wanted to go.
+5. **The last thorn.** Fixed. Hammering every 0.18 or 0.25 s pulls nothing until Dot speaks, 12 s later. Tapping every 0.4 or 0.6 s pulls it
+   3 s after the last bite, when "One is left. In my paw." has been read. One small thing: whoever hammers fast sees twelve seconds of nothing. Six would do.
+6. **Holding right.** Yes, seen: at 15.2 s, for 2.6 s, once in 32 s, by then two hearts gone. The words are good, the moment is not (point 3).
+7. **In the paint:** the bone, the veil, Dot's box. Everything else belongs together: the hedge drying to straw and sinking, the claws in the hole, the green thorn in his paw.
+
+## What I think of it
+The moment when the thorns fall off him and he sits there free, and says "They want you now. Get behind me.", now works without
+the words. And the last picture, Pokey in his paw, both faces close together, his eyes shut, is the one I would put on the store page.
+
+## Limits
+Not cold: third time. A small program played the hands and read the game's state to know when to go; what I say about the picture comes
+from the films. Clock stepped by me: no judgment of speed or how hard it feels. No sound, no phone. The edge of the light was tried
+sideways only; I did not try Easy upright. I did not read the code.
