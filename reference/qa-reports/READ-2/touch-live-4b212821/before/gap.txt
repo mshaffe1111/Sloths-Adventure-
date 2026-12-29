@@ -1,0 +1,11 @@
+gap there
+gap    press and hold 0.6 s, right                          ['mega 595 u0 d0 x0', 'mega 595 u0 d0 x0', 'mega 561 u0 d0 x0']
+gap    press and hold 0.6 s, left                           ['- u0 d0 x0', '- u0 d0 x0', '- u0 d0 x0']
+gap    tap 0.12 s, right                                    ['kick 170 u0 d0 x0', 'kick 153 u0 d0 x0', 'kick 170 u0 d0 x0']
+gap    tap 0.12 s, left                                     ['kick 153 u0 d0 x0', 'kick 170 u0 d0 x0', 'kick 153 u0 d0 x0']
+gap    tap 0.2 s, right                                     ['kick 238 u0 d0 x0', 'kick 238 u0 d0 x0', 'kick 238 u0 d0 x0']
+gap    up: clean, 64 px in 0.05 s, right                    ['hop 68 u193 d0 x0', 'hop 68 u193 d0 x0', 'hop 68 u193 d0 x0']
+gap    up: 40 px in 0.12 s, lifted, right                   ['hop 170 u193 d0 x0', 'hop 153 u193 d0 x0', 'hop 136 u193 d0 x0']
+gap    up: 40 px in 0.12 s, lifted, left                    ['hop 170 u193 d0 x0', 'hop 170 u193 d0 x0', 'hop 153 u193 d0 x0']
+gap    up: 24 px in 0.12 s, right                           ['- u0 d0 x0', '- u0 d0 x0', '- u0 d0 x0']
+gap    up: 60 px in 0.5 s, right                            ['- u0 d0 x0', '- u0 d0 x0', '- u0 d0 x0']

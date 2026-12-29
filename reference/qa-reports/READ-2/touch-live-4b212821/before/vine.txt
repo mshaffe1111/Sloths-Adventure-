@@ -1,0 +1,10 @@
+vine there
+vine   press and hold 0.6 s, right                          ['mega 578 u0 d0 x0', 'mega 612 u0 d0 x0', 'mega 578 u0 d0 x0']
+vine   press and hold 0.6 s, left                           ['- u0 d0 x0', '- u0 d0 x0', '- u0 d0 x0']
+vine   tap 0.12 s, right                                    ['kick 170 u0 d0 x0', 'kick 187 u0 d0 x0', 'kick 170 u0 d0 x0']
+vine   tap 0.12 s, left                                     ['kick 153 u0 d0 x0', 'kick 153 u0 d0 x0', 'kick 153 u0 d0 x0']
+vine   tap 0.2 s, right                                     ['kick 221 u0 d0 x0', 'kick 221 u0 d0 x0', 'kick 221 u0 d0 x0']
+vine   up: clean, 64 px in 0.05 s, right                    ['up 34 u37 d0 x0', 'up 34 u44 d0 x0', 'up 34 u44 d0 x0']
+vine   up: 40 px in 0.12 s, lifted, right                   ['up 102 u15 d0 x0', 'up 102 u15 d0 x0', 'up 102 u15 d0 x0']
+vine   up: 40 px in 0.12 s, lifted, left                    ['up 102 u15 d0 x0', 'up 85 u15 d0 x0', 'up 102 u15 d0 x0']
+vine   up: 24 px in 0.12 s, right                           ['up 119 u7 d0 x0', 'up 136 u7 d0 x0', 'up 119 u15 d0 x0']

@@ -1,0 +1,13 @@
+boss there
+boss   press and hold 0.6 s, right                          ['- u0 d2 x0', 'mega 578 u0 d0 x0', 'mega 595 u0 d0 x0']
+boss   press and hold 0.6 s, left                           ['- u0 d0 x0', '- u0 d0 x0', '- u0 d0 x0']
+boss   tap 0.12 s, right                                    ['punch 170 u0 d0 x0', 'punch 170 u0 d0 x0', 'punch 153 u0 d0 x0']
+boss   tap 0.12 s, left                                     ['punch 153 u0 d0 x0', 'punch 153 u0 d0 x0', 'punch 170 u0 d0 x0']
+boss   tap 0.2 s, right                                     ['punch 238 u0 d0 x0', 'punch 238 u0 d0 x0', 'punch 221 u0 d0 x0']
+boss   up: clean, 64 px in 0.05 s, right                    ['hop 68 u97 d0 x0', 'hop 68 u97 d0 x0', 'hop 85 u97 d0 x0']
+boss   up: 40 px in 0.12 s, lifted, right                   ['hop 153 u97 d0 x0', 'hop 153 u97 d0 x0', 'hop 153 u97 d0 x0']
+boss   up: 40 px in 0.12 s, lifted, left                    ['hop 153 u97 d0 x0', 'hop 170 u97 d0 x0', 'hop 153 u97 d0 x0']
+boss   up: 24 px in 0.12 s, right                           ['- u0 d0 x0', '- u0 d0 x0', '- u0 d0 x0']
+boss   up: 60 px in 0.5 s, right                            ['- u0 d0 x0', '- u0 d0 x0', '- u0 d0 x0']
+boss   up, short: 30 px straight                            ['hop 153 u97 d0 x0', 'hop 170 u97 d0 x0', 'hop 170 u97 d0 x0']
+boss   up, short: 30 px leaning 35 deg right                ['- u0 d0 x0', '- u0 d0 x0', '- u0 d0 x0']
