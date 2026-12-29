@@ -60,6 +60,16 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       await page.evaluate(() => { const e = window.__toy.engine(), R = e.pieces.find((k) => k.kind === 'rise'), T = R.ys.length - 1, q = R.run; R.ys.forEach((_, i) => R.looked.add(i)); R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; q.holes.fill(-1); q.weak.fill(-1); q.shuts = []; q.cold = -1; q.since = 0; q.holes[T - 3] = 2; q.holes[T - 2] = q.holes[T - 1] = q.holes[T] = 0; R.end = { c: 0, t: 0, phase: 'lifts' }; R.ask = R.copies = null; Object.assign(e.player, { x: R.laid.row.x + 19, y: R.ys[T - 4] - 2, vx: 0, vy: 0, grounded: false }); R.at = T - 4; R.thrown = false; });
       await wait(900); await shot('fallen'); q = await S(); t0 = q.t;
     }
+    if (argv.includes('--sill')) {
+      // (THE BALCONY: out, and up over the sill, by itself, 14 times: a sloppy thumb stood there 20 s, 12-29)
+      const secs = []; for (let i = 0; i < 14; i++) {
+        await lift(); await page.evaluate(() => { const e = window.__toy.engine(), R = e.pieces.find((q) => q.kind === 'rise'); R.ys.forEach((_, f) => R.looked.add(f)); R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; Object.assign(e.player, { x: R.laid.row.x + 90, y: R.ys[23] - 2, vx: 0, vy: 0, grounded: false }); R.at = 23; R.thrown = false; });
+        await wait(300); q = await S(); const p0 = riseHand(q, { lift, slide, flick, wait, S, once: async () => {}, now: Date.now }, { hand }), from = q.t, path = [];
+        while (q.t - from < 25 && !(q.g && q.at > 23)) { q = await S(); path.push(`${Math.round(q.x)},${Math.round(q.ys[23] - q.y)}${q.g ? '' : '^'}`); const g = p0.look(q); for (let r = g.next(); !r.done; ) r = g.next(await r.value); await wait(16); }
+        secs.push(+(q.t - from).toFixed(1)); if (q.t - from > 12) console.log(`  ${name}: ${(q.t - from).toFixed(1)} s: ${path.filter((_, j) => j % 3 === 0).slice(0, 90).join(' ')}`);
+      }
+      console.log(`  ${name}: over the sill in ${secs.join(' ')} s`); return;
+    }
     if (argv.includes('--sweep')) {
       // (A SLIP AS THE THUMB LANDS, 0 to 40 px in steps of 2, 8 ways: then the flick, and he is up; or then nothing, and it is no more than a step. On the lowest floor, under whole thin crust)
       let upN = 0, all = 0, far = 0, hops = 0; const put = () => page.evaluate(() => { const e = window.__toy.engine(), R = e.pieces.find((q) => q.kind === 'rise'), q = R.run; q.holes.fill(-1); q.weak.fill(-1); q.shuts = []; q.cold = -1; R.ys.forEach((_, f) => R.looked.add(f)); R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; Object.assign(R, { short: 0, tries: 0, hops: 0, alone: 0, tread: 0, lets: null }); R.thrown = false; R.ask = R.copies = R.flare = null; Object.assign(e.player, { x: R.laid.row.x + 210, y: R.ys[0], vx: 0, vy: 0, grounded: true }); R.at = 0; });

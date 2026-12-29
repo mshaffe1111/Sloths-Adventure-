@@ -46,6 +46,14 @@ World 9's note, "Through the door", belongs to 9-2 since finds.ts was written. I
 | the lead's child, sideways, stood 40 s on floors 40 and 41 after the lid had gone | he fell back while the end lifted. The holes healed over his head as in any room, all heat but the end's was off, and the end's line began a floor over him | from the crack on nothing shuts over him any more: the last line's holes open from whatever floor he is on, stay open, and carry him by themselves as soon as he is within 90 px of their middle, as often as it takes (`homeward`). "THE LID IS GONE" (riseRooms.test.ts): 736 starts a setting, only walking and hopping, the slowest out in 15.0 s |
 | child, Normal, play 19 of 20, stood on floor 34 under the ocelot | up in a line, a bump, the line spent; only then the roof opened over it and the ocelot sat down there. A spent line blows no more, so nothing threw him out | a roof that opens over a spent line warms it (`copy`). "A ROOF THAT OPENS OVER A SPENT LINE WARMS IT": both mirrors with no middle, every column, asked and unasked |
 
+## The sloppy thumb, 12-29 (it slips up to 40 px, stays 0.2 to 0.35 s, and its second flick comes too late for a double jump)
+| What | Cause | Now |
+|---|---|---|
+| stood more than 20 s on the balcony of floor 23 | the ledge over the sill is 135 px up, one hop is 97 | a hop that fell short, and the oven's breath carries the next one; after 8 s about it, every hop, from anywhere (`ledge`, LEDGE). "THE BALCONY": 60 who go out and back, 60 who go to and fro, all over the sill within 15 s |
+| a headless hand with single hops only hopped on floor 19 under an open shaft for good | a lone hole tires of who knocks on the rock over it, and only standing still or going away ended that | three landings end it too (RISE.downs). "HOPPING ON THE SPOT": every lone hole, up within 5 s |
+
+`riseplay --sloppy` plays that thumb, `--sweep` asks 0 to 40 px of slip in 8 directions, `--sill` the balcony 14 times.
+
 Every hand, by finger or without a page, now fails after 20 s without a new floor or hole. That alarm found the second one.
 
 ## Rules other people's tests hold it to
