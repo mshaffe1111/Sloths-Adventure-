@@ -23,13 +23,13 @@ type Inside = { pieces: Array<{ kind: string }>; pieceHost: PieceHost };
 const pieceOf = (e: GameEngine | null) => (e as unknown as Inside | null)?.pieces?.find((q) => q.kind === 'guardian') as unknown as FerryPiece | undefined;
 export default function App() {
   const canvas = React.useRef<HTMLCanvasElement>(null), [input] = React.useState(() => new InputEngine()), engine = React.useRef<GameEngine | null>(null), now = React.useRef<Now>({ s: 'normal', r: 0 });
-  const [at, setAt] = React.useState(now.current), [open, setOpen] = React.useState(false), [hp, setHp] = React.useState(5), [done, setDone] = React.useState(false), [count, setCount] = React.useState<PageCount | null>(null), [away, setAway] = React.useState(false), [line, setLine] = React.useState<string | null>(null), [muted, setMuted] = React.useState(sound.isMuted);
+  const [at, setAt] = React.useState(now.current), [open, setOpen] = React.useState(false), [hp, setHp] = React.useState(5), [done, setDone] = React.useState(false), [count, setCount] = React.useState<PageCount | null>(null), [away, setAway] = React.useState(false), [line, setLine] = React.useState<string | null>(null), [says, setSays] = React.useState<string | null>(null), gone = React.useRef(0), [muted, setMuted] = React.useState(sound.isMuted);
   const start = React.useCallback((to: Partial<Now> = {}) => {
     if (!canvas.current) return;
     engine.current?.stop(); now.current = { ...now.current, r: 0, ...to }; const { s, r } = now.current; setAt(now.current); setOpen(false); setDone(false); setLine(null); setDifficulty(s); setHp(5); input.clearAll();
     // (his last heart: the engine puts him back at the round's flag by itself; out of lives, the page begins this round again)
     const none = () => {}, again = () => start({ r: pieceOf(engine.current)?.g.i ?? 0 });
-    const e = new GameEngine(canvas.current, { ...threadFixtureLevel(FERRY_TOY), unlocked: true }, input, { onProgressUpdate: (_a: number, _b: number, _c: number, h: number) => setHp(h), onDefeat: again, onGameOver: again, onGuide: none, onFatal: none, onWindows: (w: PageCount | null) => setCount(w && { ...w }), onVictory: () => setDone(true) } as unknown as ConstructorParameters<typeof GameEngine>[3]);
+    const e = new GameEngine(canvas.current, { ...threadFixtureLevel(FERRY_TOY), unlocked: true }, input, { onProgressUpdate: (_a: number, _b: number, _c: number, h: number) => setHp(h), onDefeat: again, onGameOver: again, onGuide: (text: string, secs: number) => { if (text) { setSays(text); window.clearTimeout(gone.current); gone.current = window.setTimeout(() => setSays(null), Math.max(2.4, secs || 0) * 1000); } }, onFatal: none, onWindows: (w: PageCount | null) => setCount(w && { ...w }), onVictory: () => setDone(true) } as unknown as ConstructorParameters<typeof GameEngine>[3]);
     engine.current = e; startLoaded(e, false); if (r) pieceOf(e)!.resume((e as unknown as Inside).pieceHost, [r]);
   }, [input]);
   React.useEffect(() => {
@@ -45,7 +45,7 @@ export default function App() {
       {!done && <ControlSwitch inputEngine={input} world={2} />}
       <div className="mt-top">{!away && <div className="mt-hearts" role="img" aria-label={`${hp} hearts`}>{[0, 1, 2, 3, 4].map((i) => <span key={i} className={i < hp ? 'on' : ''}>&#9829;</span>)}</div>}</div>
       {count && !done && <PageWindows count={count} />}
-      {line && !done && <div className="mt-line">{line}</div>}
+      {(line ?? says) && !done && <div className="mt-line">{line ?? says}</div>}
       <button type="button" className="mt-chip" aria-label="Start again, and the setting" aria-expanded={open} onPointerDown={() => engine.current?.pause()} onPointerCancel={() => { if (!open) engine.current?.resume(); }} onPointerUp={toggle} onClick={(ev) => { if (ev.detail === 0) toggle(); }}>Menu</button>
       {open && <div className="mt-card" role="dialog" aria-label="Switches">
         <button type="button" onClick={() => start()}>Start again</button>
