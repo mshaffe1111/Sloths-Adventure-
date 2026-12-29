@@ -204,7 +204,7 @@ export class BentTreePiece implements StagePiece {
     const T = host.t - this.zero;
     if (this.at?.breath === 'rough' && T % ROUGH_ROUND < dt) this.kindly = this.worn >= SMOKE.after;
     if (this.at?.breath && !this.hush && this.state !== 'done' && this.state !== 'cough') { const at = this.clock(this.at), now = at(T), was = at(T - dt); if (now && !was) sound.playMountainSnore(now < 0 ? 1 : at(T + ROUGH.short) <= 0 ? 2 : 0); }
-    if (this.tea >= 0) this.tea += dt;
+    if (this.tea >= 0 && !(this.walker && this.walker.x < this.walker.to)) this.tea += dt; // (nobody is given a chair by one who is still on the way)
     if (this.blownT >= 0) this.blownT += dt;
     if (this.seat >= 0) this.seat += dt;
     // (thrown off the still tree and down: it breathes again, out, and the smoke goes with it)
