@@ -48,9 +48,13 @@ for (const s of BOTH) {
     }
   });
 }
-test('a heart goes only where a cup breaks under his nose, and never the first; a cup that breaks across the room costs none', () => {
-  const at = (x: number) => { const q = free('normal'); q.r().still = 0; let n = 0; for (let i = 0; i < 30 * 60 && n < 3; i++) { q.f({ jump: i % 60 === 0 } as object); q.sim.stand(x, F); const b = q.r().broke; if (b > n) n = b; } return q; };
-  const far = at(292); assert.equal(far.p.hp, 5); assert.ok(far.r().broke >= 3); const q = free('normal'); let falls = 0; for (let i = 0; i < 30 * 60 && falls < 2; i++) { const c = q.r().cups.find((k) => k.phase === 'falls' || k.phase === 'teeters'); if (c) q.sim.stand(c.way > 0 ? TEA.right + 16 : TEA.left - 16, F); else q.sim.stand(292, F); q.f({ left: true }); falls = q.r().broke; } assert.equal(q.p.hp, 4, `${falls} broke beside him: the first was free`);
+test('A BROKEN CUP COSTS A HEART on Normal, wherever he stands (the lead, 12-29; before that only under his nose): the first of a round is free, and so is every third in a row (guardian.ts); on Easy none does; nor one that breaks while he does nothing, or sits', () => {
+  for (const s of BOTH) for (const x of [292, 60]) { const q = free(s); const hp: number[] = []; let n = 0; for (let i = 0; i < 30 * 60 && n < 3; i++) { q.f({ jump: i % 60 === 0 } as object); q.sim.stand(x, F); if (q.r().broke > n) { n = q.r().broke; q.f({}, 3); hp.push(q.p.hp); } } assert.deepEqual(hp, s === 'easy' ? [5, 5, 5] : [5, 4, 3], `${s} at ${x}`); }
+  // (three on their way to the floor, and he has let go of everything)
+  const q = free('normal'); for (let i = 0; i < 30 * 60 && q.r().broke < 1; i++) { q.f({ jump: i % 60 === 0 } as object); q.sim.stand(292, F); } for (let i = 0; i < 30 * 30; i++) q.f(); assert.equal(q.p.hp, 5); assert.ok(q.r().holds);
+});
+test('after a broken one she pours the next alone, and slower, till he has one again', () => {
+  const q = free('normal', 1); let n = 0; for (let i = 0; i < 30 * 40 && n < 4; i++) { q.f({ jump: i % 60 === 0 } as object); q.sim.stand(292, F); if (q.r().broke > n) n = q.r().broke; if (n) { assert.ok(q.r().open.length <= (n > 1 ? 1 : 2)); for (const c of q.r().cups) if (n > 1 && c.phase === 'tips') assert.ok(c.p.v <= CUP.gentle[0]); } } assert.ok(n >= 3);
 });
 test('THE HOOK (guardianPiece.ts asks the cast before each step): a pull down lets him through one table and only one, a held one too; without a pull every table holds him; and from the floor there is nothing to fall through', () => {
   assert.ok(GUARDIANS.hostess.steps); const q = free('normal'); for (const [i, y] of [...TEA.tops].reverse().entries()) { q.sim.stand(292, y); q.f({}, 20); assert.equal(q.p.y, y, 'it holds him'); q.f({ down: true }, 25); q.f({}, 12); assert.equal(q.p.y, i < 2 ? TEA.tops[1 - i] : F, `from table ${3 - i}`); }
@@ -64,7 +68,7 @@ for (const s of BOTH) {
   test(`${s}, the soft chair: nothing done at all, and it comes, seen two seconds before; it has him, and says so; no heart, ever; one touch, any touch, and he is out, and she pours again`, () => {
     for (const y of [F, ...TEA.tops]) for (const way of [{ left: true }, { right: true }, { jump: true, press: true }, { down: true }]) {
       const q = free(s); q.sim.stand(292, y); let seen = 0; for (let i = 0; i < 30 * 12 && !q.r().holds; i++) { q.f(); if (q.r().chair) seen += 1 / 30; }
-      assert.ok(q.r().holds && seen > 1.7, `on ${F - y}: seen ${seen.toFixed(1)} s`); q.f({}, 30 * 40); assert.ok(q.r().holds); assert.equal(q.p.hp, 5); assert.ok(q.q.g.hasSaid('There.')); assert.equal(q.p.x, q.r().chair!.x); q.f(way, 3); q.f({}, 30); assert.ok(!q.r().holds, JSON.stringify(way)); assert.ok(q.q.g.hasSaid('So soon?')); let t = 0; for (; t < 4 && !q.r().open.length; t += 1 / 30) q.f({ left: true }); assert.ok(t < 2, `she pours again after ${t.toFixed(1)} s`);
+      assert.ok(q.r().holds && seen > 1.7, `on ${F - y}: seen ${seen.toFixed(1)} s`); q.f({}, 30 * 15); assert.ok(q.q.g.hasSaid('Too comfy! Hop out!'), 'Dot calls him within 15 s'); q.f({}, 30 * 25); assert.ok(q.r().holds); assert.equal(q.p.hp, 5); assert.ok(q.q.g.hasSaid('There.')); assert.equal(q.p.x, q.r().chair!.x); q.f(way, 3); q.f({}, 30); assert.ok(!q.r().holds, JSON.stringify(way)); assert.ok(q.q.g.hasSaid('So soon?')); let t = 0; for (; t < 4 && !q.r().open.length; t += 1 / 30) q.f({ left: true }); assert.ok(t < 2, `she pours again after ${t.toFixed(1)} s`);
     }
   });
   test(`${s}, round two: who only waits at one end, his thumb down or not, has it coming, seen a second and more before; who goes in time is never caught; in round one, and in the middle of a table, none comes to a thumb`, () => {
@@ -117,3 +121,8 @@ test('her face is always over the top table, both ways up, and never the same sm
 test('the way down is shown to who stands over the table he is wanted on and has never pulled; never to who has, nor to who is on his way', () => {
   const q = free('normal'); q.r().k = 2; let shown = 0; for (let i = 0; i < 30 * 40 && !shown; i++) { q.sim.stand(292, TEA.tops[2]); q.f({ left: i % 40 < 3 }); if (q.r().over > CUP.shows) shown = i; } assert.ok(shown); q.f({ down: true }, 2); q.f({}, 20); assert.ok(q.p.y > TEA.tops[2]); for (let i = 0; i < 30 * 20; i++) { q.sim.stand(292, TEA.tops[2]); q.f({ left: i % 40 < 3 }); assert.equal(q.r().over, 0); }
 });
+test('THE HOOK (GuardianCast.unstruck, PieceHurt.hold "stands"): a cup that breaks across the room takes the heart, and he runs on, and jumps, as if nothing had touched him', () => {
+  const run = (hearts: boolean) => { const q = free('normal', 1); let n = 0; for (let i = 0; i < 30 * 60 && n < 1; i++) { q.f({ jump: i % 60 === 0 } as object); q.sim.stand(292, F); n = q.r().broke; } for (let i = 0; i < 30 * 60; i++) { const c = q.r().cups.find((k) => k.phase === 'falls'); q.f({ jump: i % 60 === 0 } as object); if (i > 60 && c && c.y > F - 60) break; q.sim.stand(292, F); } q.sim.stand(100, F); if (!hearts) q.p.invincibleTimer = 9; const xs: number[] = []; for (let i = 0; i < 24; i++) { q.f(i === 14 ? { right: true, jump: true, press: true } : { right: true, ...(i > 14 && i < 20 ? { jump: true } : {}) }); xs.push(Math.round(q.p.x), Math.round(q.p.y)); } return { xs, hp: q.p.hp }; };
+  const hurt = run(true), whole = run(false); assert.equal(hurt.hp, 4); assert.equal(whole.hp, 5); assert.deepEqual(hurt.xs, whole.xs);
+});
+test('when it is over the last picture stays: her true smile, his cup', () => { const r = play('normal', GUARD_HANDS['knows it']); assert.equal(r.q.g.part, 'over'); assert.equal(faceOf(r.q.g), 'true'); });

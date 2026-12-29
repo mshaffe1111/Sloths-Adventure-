@@ -7476,7 +7476,7 @@ export class GameEngine {
   private lineThings: readonly LaidThing[] = [];
   /** the find it hides in a Hush Fern (wayside.ts fernFind) */
   private lineFern: string | undefined;
-  private damagePlayer(amount: number, fromX?: number, hold = false, by: HurtThing | null = null) {
+  private damagePlayer(amount: number, fromX?: number, hold: boolean | 'stands' = false, by: HurtThing | null = null) {
     const p = this.player;
     if (this.isGameOver || p.invincibleTimer > 0 || this.stompGrace > 0) return;
     if (this.w5?.miss('hurt')) return; // ENG-W5H (in a one-screen room a hurt is a miss: back at its door, no heart)
@@ -7491,14 +7491,14 @@ export class GameEngine {
     this.letGoOfRope(0.6);
     // (on the moss: no knock-back, the slide slows, MOSS.hurtKeep; the lead's ruling, 12-15)
     if (this.mossRide) this.mossRide.v *= MOSS.hurtKeep;
-    else {
+    else if (hold !== 'stands') { // (PieceHurt.hold 'stands': nothing struck him, and his legs are his own, ENG-W89)
     p.vy = -PHYS.hurtKnockV;     // small knockup
     // away from what hit him: it used to push him away from where he FACED, so a hit from behind threw him back into the foe, which
     // hit him again as soon as the 1.2 s of safety ran out (play-testers, 2026-10-25)
     // (a hurt that holds him, PieceHurt.hold: straight up and back down where he stood)
     p.vx = hold ? 0 : knockDir(p.x, p.facing, fromX) * 180;
     }
-    this.airDrive = newAirDrive();
+    if (hold !== 'stands') this.airDrive = newAirDrive();
     this.offTopEnd();
     this.camera.trauma = Math.min(1.0, this.camera.trauma + 0.5);
     sound.playPlayerHurt();

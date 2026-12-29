@@ -213,6 +213,8 @@ export interface GuardianCast {
   look?(g: Guardian, him: { x: number; y: number }, view: { readonly w: number; readonly h: number }): import('./stagePiece.types.ts').FocusBox | null;
   /** (ENG-W89) a tug down means something here (PieceHost.tug) */
   readonly tugs?: true;
+  /** (ENG-W89) a miss is not a blow (a cup breaks across the room): the heart goes, and he runs on as he was */
+  readonly unstruck?: true;
   /** (ENG-W89) before each step, with the engine's own things in its hand: a floor that lets him through at a pull (5-10's tables). Counts nothing */
   steps?(dt: number, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
   /** what is to be heard and felt of it */

@@ -276,7 +276,7 @@ export interface PieceHurt {
   safe?: (x: number, feet: number) => boolean;
   /** the hurt HOLDS him where he stands: a straight jolt up, no knock to the side (a snap stone's bite, 2-5.md: "it still holds him and
    *  hurts"; the side knock threw him off an 80 px stone into the river, a heart and a life for one bite) */
-  hold?: boolean;
+  hold?: boolean | /** (ENG-W89) nothing struck him, it only costs: he runs and jumps on as he was */ 'stands';
 }
 
 /** `need` in each of `rounds`; he is in `round` (0 first) and has `read` of its; so many more would be his this very moment: `glows` */

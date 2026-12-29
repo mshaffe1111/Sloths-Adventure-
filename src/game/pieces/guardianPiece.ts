@@ -49,7 +49,7 @@ export class GuardianPiece implements StagePiece {
         host.flagAt?.(R.start, R.floor); if (g.i > 0 && e.how !== 'back') host.keep?.(R.start, R.floor, [g.i]);
         // (the thumb that was down as the rule turned is the old rule's: he stands till a new one comes. On the way to it he walks on: it is his own way)
         if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();
-      } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: true }; }
+      } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: this.cast.unstruck ? 'stands' : true }; }
       else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey');
       else if (e.what === 'wins' && !this.done) { this.done = true; host.wins?.(GUARD.worth.won + GUARD.worth.heart * (g.row.hearts === false ? GUARD.worth.all : p.hp)); }
       this.cast.hears?.(e, host, g);
