@@ -2,7 +2,7 @@
 Branch t-eng-w9fire. The newest commit holds both levels (`--toy w94p`, `--toy w93p`). The end of REPORT.md beside this says what was checked on it.
 
 **Open, in this order:**
-1. The lock against main (4b212821e) on the newest hash, then "final" to the lead. The whole list runs on REL-52's joined tree, not here (the lead, 12-29).
+1. FINAL is bae87d046 (lock 102 of 102, no red of mine). REL-52 takes it when the lead has played it; the whole list runs on their joined tree.
 2. READ-1 and READ-2 read it: the rows (READ-1's blind thumb, their own hand timed), the 24 px hop (READ-2: hit at 0.16 s; not reproduced here). The lead plays it.
 3. Settled by the lead: 9-3 stays 146 to 148 s long; the heart from her after a whole row stays; two of 40 blind on their last life is accepted.
 4. REL-52 has the sky list, the zones' kind, the count of vine levels and liftAgain. ENG-W5D builds on `quickDown`.

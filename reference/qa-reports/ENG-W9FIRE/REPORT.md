@@ -772,3 +772,4 @@ Longest still thumb 3.8 s. **9-3 is longer than the 125 to 140 s asked for an or
 **A quick duck has no such hole as the hop had:** 4,992 pulls, the same with and without a cure, so that half of it is taken out again (the commit after 9c4cbd204).
 **Draw checks 9-58 and 9-55 on 9c4cbd204:** PASS, both.
 **Not checked:** a real phone; the whole list (it runs once, on REL-52's joined tree: the lead, 12-29).
+**FINAL, on bae87d04674c0560cb304b94d35f60c055d60755:** the lock against main 4b212821e: 102 of 102 stages unchanged (3,264 builds); 381 tests (touch, thumbs, claws, fire, embers, stick, rows, lamps, level check, blind thumb, ciTests, the components' own): no red; `w9-join.patch` still applies.
