@@ -145,7 +145,7 @@ export function askHeat(): void {
 /** (under the title card) every picture is made now */
 export function warmHeat(kinds: Iterable<CoolKind>): void { hotTile(); waves(); puff(); drop(); fan(); glint(); for (const k of kinds) if (k !== 'earth') shade(k); own(); }
 
-const OWN = { w: 200, h: 176, x: 100, y: 160, k: 2 } as const;
+export const OWN = { w: 200, h: 176, x: 100, y: 160, k: 2 } as const;
 let ownCanvas: HTMLCanvasElement | null = null;
 const own = (): HTMLCanvasElement => { if (!ownCanvas) { ownCanvas = document.createElement('canvas'); ownCanvas.width = OWN.w * OWN.k; ownCanvas.height = OWN.h * OWN.k; } return ownCanvas; };
 

@@ -86,8 +86,11 @@ export function paintHunter(g: G, row: HunterRow, h: HunterRun, t: number, wall:
 function walk(g: G, who: Who, x: number, y: number, d: number, k: number, coat: boolean, face: Name, bob: number): void { cat(g, who, x, y, d, { body: `${coat ? 'trot' : 'walk'}${k}` as Name, face: coat ? 'head-hood' : face, at: [52, -84 + bob + 1.6 * Math.cos((k / 6) * Math.PI * 4)] }); }
 /** he has no mud: over there is some. An arm out that way, twice, and a rest; down if it lies below; `over`: Pokey stands beside him, so it goes over Pokey's head */
 function points(g: G, x: number, y: number, d: number, below: boolean, over: boolean, s: number, t: number): void {
-  const u = 1 - (1 - Math.min(1, s / 0.3)) ** 2, c = t % 1.6, jab = c < 1 ? Math.abs(Math.sin(c * Math.PI * 2)) : 0, r = below ? (over ? 0.6 : 0.5) : over ? -0.16 : 0.05;
-  cat(g, 'big', x, y, d, { body: 'bare', face: 'head-wants', at: [14, -80 + nod(t, 0)], turn: below ? 0.10 : 0, over: over ? [['point', 34 + 8 * jab, below ? -128 + 40 * (1 - u) : -96 + 50 * (1 - u), r]] : [['point', 40 + 8 * jab, -48, r]] });
+  const u = 1 - (1 - Math.min(1, s / 0.3)) ** 2, c = t % 1.6, jab = c < 1 ? Math.abs(Math.sin(c * Math.PI * 2)) : 0;
+  // (it grows out of his far shoulder: behind his cheek and up, where Pokey stands over Pokey's head (it began at nothing beside his ear, DIRECT-65))
+  const a = [x + d * 22, y - 58] as const, e = over ? ([x + d * (62 + (below ? 66 : 74) * u + 8 * jab), y - 66 - (below ? 34 : 56) * u + (below ? 6 * jab : 0)] as const) : ([x + d * (54 + 66 * u + 8 * jab), y - 58 + (below ? 46 : 4) * u] as const);
+  along(g, 'point', a, over ? [x + d * 62, y - 58 - 84 * u] : [x + d * 72, y - 70], e, 14, d * 1.02, true);
+  cat(g, 'big', x, y, d, { body: 'bare', face: 'head-wants', at: [14, -80 + nod(t, 0)], turn: below ? 0.10 : 0 });
 }
 /** who sleeps in a coat: the top of his back is where Pokey stands, so only his face and his sides breathe */
 export function paintSleeper(g: G, x: number, y: number, who: Who, t: number, left = false, W: { w: number; h: number; lift?: number } = HUNTER[who], /** his tail hangs over the edge (paintTail): no second one */ alone = false): void {
@@ -106,7 +109,8 @@ export function paintTired(g: G, x: number, y: number, t: number): void { cat(g,
 /** mud ON him, over the box his picture stands in (coatArt.ts drawCoated paints it into his own outline): thick on his body, thin on his face */
 export function mudOver(g: G, head: number): void {
   const [sx, sy, sw, sh] = COAT_PAINT.tile, bit = (y0: number, y1: number, a: number) => { g.globalAlpha = a; const v = (q: number) => ((q + 160) / 176) * sh; g.drawImage(im!, sx, sy + v(y0), sw, v(y1) - v(y0), -100, y0, 200, y1 - y0); };
-  for (let i = 0; i < 6; i++) bit(head + 8 + i * 3, head + 11 + i * 3, 0.26 + 0.11 * i); bit(-160, head + 8, 0.24); bit(head + 26, 16, 0.92); g.globalAlpha = 1;
+  for (let i = 0; i < 6; i++) bit(head + 8 + i * 3, head + 11 + i * 3, 0.2 + 0.12 * i); bit(-160, head + 8, 0.12); bit(head + 26, 16, 0.92);
+  g.globalAlpha = 1;
 }
 export function paintShorts(g: G, flap: number): void { stamp(g, flap < 0.7 ? 'shorts0' : flap < 1.9 ? 'shorts1' : 'shorts2', 0, 3); }
 export function paintPaw(g: G, x: number, tip: number, has: boolean): void { stampAt(g, 'paw', x - 6, tip, 1.05); if (has) stampAt(g, 'clump', x - 4, tip - 14, 1.1); }
