@@ -104,7 +104,7 @@ export function tower95(s: Setting): Tower95 {
   const u2 = row(t2.x + 5, t2.y - 2 * STAIR, -1, [[g(160), 30], [g(150), 0], [g(155), 30], [g(195), 10], [g(180), -30], [g(195), 10], [g(160), 30]]);
   up = u2.y - 24;
   rock(Math.max(u2.x - g(140), side + 201), side + 200, up, 90); shelf(up);
-  over(takes.map((k) => lanes[k])); over(u2.plates); lie(t2.x, t2.x + 180, t2.y, 2); turn(t2.x + 215, t2.y - STAIR, t2.x + 60, t2.y - 2 * STAIR); rock(t2.x + 280, t2.x + 280 + END.w, t2.y - END.turn, END.turn + 110);
+  for (const k of takes) over([lanes[k]], k < 12 && !(k % 2) ? 30 : 52); /* (under a high plate it hangs lower, or that covers it) */ over(u2.plates); lie(t2.x, t2.x + 180, t2.y, 2); turn(t2.x + 215, t2.y - STAIR, t2.x + 60, t2.y - 2 * STAIR); rock(t2.x + 280, t2.x + 280 + END.w, t2.y - END.turn, END.turn + 110);
   paths.push([{ x0: side - 47, x1: side + 250, y: r }, ...on(takes.map((k) => lanes[k])), { x0: t2.x, x1: t2.x + 280, y: t2.y }, { x0: t2.x + 160, x1: t2.x + 270, y: t2.y - STAIR }, { x0: t2.x + 5, x1: t2.x + 115, y: t2.y - 2 * STAIR }, ...on(u2.plates), { x0: side - 47, x1: Math.max(side + 200, u2.x - g(140)), y: up }]);
   // (it comes down on the third of them and keeps to those three: he meets it once, and soon)
   const back2 = [2, 1, 0].map((k) => lanes.length + k);
