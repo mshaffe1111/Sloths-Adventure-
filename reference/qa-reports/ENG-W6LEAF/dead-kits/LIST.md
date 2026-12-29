@@ -1,0 +1,110 @@
+# What Worlds 6 to 8 still carry and nobody uses (ENG-W6LEAF, Tue 12-29)
+
+**A list only. Nothing is taken out.** Measured on REL-52's base cbdba45184. For the release after 0.10.30, on the lead's word.
+
+## In short
+| | Download, for every phone | On top, per level |
+|---|---|---|
+| A1, A2 code (old roller's kits and their rolls, art catalogs) | 1,074 KB of script (168 KB packed) | nothing to unpack at a level's start |
+| B files that can go | 358 KB | World 7: 6.8 MB less picture memory in 9 levels; World 8: 3.1 MB less in 10 |
+| C files that stay, but are asked for in vain | 0 | 7.7 MB less in 6 levels (puzzle kit); World 7: 3.1 MB (dirty water) in 10, 2.4 MB (crumbling tile) in 9 |
+
+"For every phone" is meant literally: the service worker fetches the whole game ahead, 1,507 files, 225 MB. A file nobody uses is downloaded by everybody. Picture memory is width x height x 4, as a phone holds an unpacked picture.
+
+## How each line was proved
+1. **The build's own file list** (vite build of the base, `asset-names.json`, and the import graph out of the same build), not a search by name.
+2. **The level's own data:** all 30 levels of Worlds 6 to 8 built, Normal and Easy, and asked what they hold. No puzzle room, no crumbling tile of World 7's, no river, no dirty water, none of the old animals in any of them. Then all 102 levels, 8 layouts each, both settings, so that nothing goes that Worlds 1 to 5, 9 or 10 need.
+3. **The running game:** each of the 30 levels opened in the browser, Normal and Easy, 60 runs, walked from floor to floor, and every picture it fetched followed until it reaches the screen, copies baked from it included. (The game draws each picture once at 4 x 4 px to warm it up; that does not count.) Eight levels again with a stop at every liana.
+4. **For the code:** the base built once more with the kits cut off, in a scratch copy: it builds, and the sizes below are that difference.
+
+**What this proof does not see:** the walk is no play. Guardians (6-10, 7-10, 8-10) and the flight of 8-6 are hardly walked, so nothing here rests on the walk alone. And what only a fight or a piece makes while he plays is not in a built level either: for each file in B I read who draws it and when.
+
+## A. Code
+### A1. The old roller's kits of Worlds 6 to 8
+All 20 levels it had a kit for (6-1, 3, 4, 5, 6, 7, 9; 7-1, 3, 5, 6, 7, 9; 8-1, 2, 3, 5, 6, 8, 9) are hand-made in `src/game/direct/` now. `GEN2_STAGES` is empty: the game never rolls one. The kits ship because `gen2/game.ts` still names them.
+
+| File | Bytes in the bundle, before packing | Why dead |
+|---|---|---|
+| `gen2/seeds.ts` | 268,206 | the 16 checked rolls of each of those 20 levels, no others |
+| `gen2/worlds/w8Sections.ts` | 68,084 | 8-1 to 8-9's old sections |
+| `gen2/worlds/w6Ground.ts` | 35,402 | 6-1 to 6-9's |
+| `gen2/worlds/w7Ground.ts` | 29,145 | 7-1 to 7-9's |
+| `gen2/worlds/w6Swing.ts`, `w7Swing.ts`, `w8Swing.ts`, `w8Branch.ts` | 16,238 + 9,825 + 8,659 + 9,527 | their liana and bough sections |
+| `gen2/worlds/w6Rooms.ts`, `w7Rooms.ts`, `w8Rooms.ts` | 7,770 + 4,819 + 10,863 | their puzzle rooms |
+| `gen2/worlds/w6.ts`, `w7.ts`, `w8.ts`, `w6Game.ts`, `w7Game.ts`, `w8Game.ts` | 7,599 + 7,370 + 9,656 + 924 + 686 + 2,268 | the kits themselves |
+
+**Saves, measured:** 344,836 bytes of script, 61,992 packed (rolls 191,812; world-6-parts 68,782; oldgen 61,393; world-7-parts 22,812).
+**Must be changed with it:** `gen2/game.ts` (GEN2_KITS), `stageSheets.ts` (three lists it reads from the kits: see C1), `rolledSample.ts`, `tools/gen2/curate.ts`, `tools/gen2/toySeeds.ts`, `tools/engine/generalitycheck.ts`, `tools/art/shot-w8.mjs`.
+**Stays:** the roller itself (`gen2/pipeline.ts` and the rest): 22 levels of Worlds 1 to 3 (guardians included) are not hand-made, and other code reads it. How much of the roller they still need I have not looked at.
+
+### A2. The art catalogs of Worlds 6 to 8
+`src/game/art/inventory/w6.json`, `w7.json`, `w8.json`: 262,965 + 216,087 + 249,867 bytes in the build (106,180 packed). The game reads a catalog only for `proto.invDress`, and in all 102 levels only 1-8 has that, World 1's. They must stay in the repo, the tools read them; only their way into the build goes (the import table in `art/inventory.ts`).
+**The same holds for Worlds 2 to 5, 9 and 10**, not my order, but the same line of code: another 1.1 MB.
+
+### A3. Drawing code that waits for the old kits' data (goes after A1, small)
+`w7ChairsArt.ts` 870, `w8DecorArt.ts` 5,396, `w8DecorData.ts` 3,617, `w8FungusArt.ts` 714, `w8FungusData.ts` 315, `w8RoomArt.ts` 4,765, `w7PuzzleArt.ts` 1,305. The engine calls them only for `proto.gen2.w7` or `.w8`, or for World 7 and 8 puzzle rooms: nothing sets any of these once A1 is gone. **Not whole:** `w8DecorData.ts` holds `W8ROOST_B`, which `batArt.ts` names. This part I have read, not tried in a build.
+
+## B. Pictures that can go
+| File | Bytes | Memory | Who used it, and what is there now | Fetched by |
+|---|---|---|---|---|
+| `w7/vine-anchors.webp` | 92,420 | 4.3 MB | stone lintels for World 7's SWINGING lianas; its hand-made levels have only climbing ones. (`journalScenes.ts` calls the same function: opened after a World 7 level it may show a lintel now; without the sheet it draws the normal liana) | 7-1 to 7-9 |
+| `w6to10/gemini/w7a-puzzle-take2.webp` | 58,298 | 2.3 MB | stone door and lever of 7-3's and 7-7's old rooms | 7-1 to 7-9 |
+| `w6to10/props-made/w7-plates.webp` | 13,890 | 0.2 MB | the plate of the same rooms | 7-1 to 7-9 |
+| `props/w8-water.webp` | 40,088 | 3.1 MB | World 8's dirty water; no World 8 level has water or a river. Asked for by the same line as C2, and by `stageSheets.ts` for every World 8 level but the guardian | 8-1 to 8-10 |
+| `w7/chairs-ring.webp` | 97,044 | 2.6 MB | old 7-3 Ten Chairs' ring; its ten friends and their chairs are `w7/chairs.webp` now (`friendStone.ts`) | nobody |
+| `w6to10/gemini/w6a-puzzle.webp` | 56,162 | 1.9 MB | the lever of 6-3's, 6-6's and 6-7's old rooms; only a test reads its address | nobody |
+
+Sum: 357,902 bytes. With them goes nothing that shows.
+
+**Already on their way out** (in `tools/perf/filelist.nolevel.json`, `going`, in the release after 0.10.29): w8a-puzzle, w8b, w8c, w8c-b, w8fungus, w8glowcaps, w8var, together 437,234 bytes. They are still in this base's build. **Careful:** `batArt.ts` names `w8c.webp` too, for World 8's old hides.
+
+## C. Pictures that stay, asked for in vain
+| | File | Levels | Why they ask | The cure |
+|---|---|---|---|---|
+| C1 | `props/puzzle-kit.webp`, 547,256 bytes, 7.7 MB | 6-3, 6-6, 6-7, 8-2, 8-3, 8-5 | `stageSheets.ts` GEN2_ROOMS reads the OLD kits' lists of rooms (`W6_ROOM_STAGES`, `W8_ROOM_STAGES`), and these six are hand-made without a room | the list goes with A1; whoever holds a room is asked by `drawsPuzzleKit`, as Worlds 3 and 4 are. Twelve other levels need the sheet: it stays in the game |
+| C2 | `props/w6-water.webp`, 38,546 bytes, 3.1 MB | 7-1 to 7-10 | World 6's sheet of dirty water; World 7 has none. `badWaterArt.ts` `setBadWaterWorld` loads the sheet at once when it is only told which world it is (`stagePreload.ts` calls it for every level from World 6 on; followed in the browser on 7-1 and 8-2) | say the world without loading; who has water asks by the key `bad-water`. 6-8 has that key and keeps the sheet |
+| C3 | `w7/crumble.webp`, 67,876 bytes, 2.4 MB | 7-1 to 7-9 | the key `crumble` asks for World 7's whole set; no World 7 level lays a crumbling tile any more | take the tile out of that key. **The file must stay: in 1-10's fight the middle perch cracks in a late phase and is drawn from it** (`engine.ts` crackPerches). No built level shows that, only the fight does; I had it among the dead first |
+
+No download is saved here, the files are ahead on the phone anyway; the saving is time to unpack and memory in these levels.
+
+## D. Looked at, and NOT proposed
+- **Bats and roosts** (`fruitbat-anim`, `fruitbat-fly-anim`, `w8roost`, `w8roost-b`; 487 KB). They look like World 8's leftovers and no level fetches them at its start. But 3-9's fruit bat and its parade are drawn from them. **They live.** (The two roost boughs alone may be dead: only old 8-x used them. Open.)
+- `w7/golem-crest`, `w7/golem-small`, `w7/post`, `lair-queen-rage`, `queen-collar-off`, the two story pictures: no level fetches them, but menus, stories, fights and a piece do.
+- `w6to10/props-made/w6var.webp` (104,348 bytes, 6.7 MB): fetched by 10 levels, not seen drawn in any. But the ledge code has looks on it that 6-1 and 6-5 may ask for by data. Not proved, so not proposed.
+- `proto/props-atlas.webp` (332,854 bytes, **14.6 MB**), World 1's sheet: fetched by all 30, seen drawn in none, not even at the lianas. 66 other levels use it. If Worlds 6 to 8 really never need it, that is the largest single saving in memory of all. It is the common fallback, so it wants a proof by whole plays. **Worth an order of its own.**
+- `kits/w6`, `w7`, `w8`: drawn in some levels, not in others. They stay.
+
+## E. Tests
+### E1. Go with the kits, each asks only about the old rolls
+| File | Its tests |
+|---|---|
+| `gen2/w6Game.test.ts` | World 6 ships 16 rolls; every shipped roll: its room, lianas, 2:00; every shipped roll: nothing hurts in the first 5 s |
+| `gen2/w6Swing.test.ts` | the sections, each in its own space; each level on 20 rolls |
+| `gen2/w6SwingRoute.test.ts` | the quick route swings on every liana, every roll |
+| `gen2/w6Rooms.test.ts` | the checker solves each room; none can be walked past; each kit holds its own room; water room, dark room and seesaw room in the engine |
+| `gen2/w7Rooms.test.ts` | the checker solves each; none can be walked past; sealed door and lever door in the engine |
+| `gen2/w7Swing.test.ts` | the sections, each in its own space |
+| `gen2/w8Swing.test.ts` | the liana sections; each level on 20 raw rolls |
+| `gen2/w8Rooms.test.ts` | the checker solves each; none can be walked past; each kit its own room; hammock, pads, moon room and roost loft in the engine |
+| `gen2/w8Game.test.ts` | World 8 ships 16 rolls; every shipped roll |
+| `gen2/worlds/w6.test.ts` | the manifest; four levels on 20 rolls; Easy the same stage; teaching; creeks; the inspector on 20 rolls; the kit for the other stages |
+| `gen2/worlds/w7.test.ts` | the manifest |
+| `gen2/worlds/w8.test.ts` | the manifest; the sections; each stage's themes; Easy the same stage |
+| `gen2/worlds/w8Fair.test.ts` | 8-5: no fungus step floats |
+| `gen2/seeds.test.ts` | every shipped seed still builds (there are none left) |
+
+### E2. A living thing is asked on a dead kit: these MOVE, they do not go
+- `gen2/w6Swim.test.ts`: "swim.ts: he floats a set depth..." and "the deadly water still costs a life" ask about swimming, which 6-1 has today. Only the root well's own tests go ("the root well in the real engine", "carrying the root-stone he never swims").
+- `gen2/w8Heart.test.ts`: "a fall at a glide costs a heart": to be seen whether 8-6's flight is asked the same elsewhere.
+- `w6WheelArt.test.ts`: its sheet is alive (6-x's wheel he turns); what it asks of the old room goes.
+- `artCutin.test.ts`: one line reads w6a-puzzle's address.
+
+### E3. The real work: tests that only borrow an old roll as their sample
+They ask about living rules (camera, snake on a liana, soft falls, dark, goals, tips) and take a World 6 to 8 roll through `rolledSample.ts`, because no other level is rolled with lianas any more. Without the kits they stop with an error, by design. Each needs another sample first: `w5Lips`, `rootCreep`, `artDress`, `goalsEasy`, `vineFeel`, `forgive`, `vineSnake`, `firstTimerBot`, `directLevel32`, `settingDials`, `ropeCatch`, `dotBox`, `snakeCam`, `camRepick`; in `gen2/`: `hurtFloor`, `softFalls11`, `dark`, `game`, `gen2Pits`, `verdicts`, `stillLay`, `walkedPath`, `curate`; and, by an import of `worlds/w6.ts` or `w8.ts`, `padSection`, `rideLay`, `riverLay`, `riverSection`, `hazardAsks`, `worlds/w1Chain`, `worlds/w1Swing`.
+**That is 30 files.** My proposal: one small kit for tests only, outside the game's code, with one liana section, one dark one, one creek. Then nothing living loses its test, and the game loses the kits.
+
+## The order I propose
+1. C1 and B: small, safe, no test but the sheets' own. About 2 hours with checks.
+2. A2: one line, and the tools keep the files. About 1 hour. For all worlds at once, if you say so.
+3. A1 with E: the test kit first, then the kits. About a day.
+4. The World 1 sheet (D) as an order of its own.
