@@ -13,7 +13,7 @@
 - Black and flat holds, everywhere in World 9; what does not hold is cracked, thin, warm.
 - Another question before a longer floor. A child under about 4:00, by smaller misses, not by easier answers.
 
-**Learned on the last evening:** a hand that fails after 20 s without a new floor or hole (riseplay.mjs, riseHand.ts) found in an hour what 200 whole plays that only had to finish did not: they all got out in the end, one of them late. Give every world's hand that alarm. And lay the state by hand (`lay` in riseRooms.test.ts), then ask it from every floor and column: a room is only as safe as the state nobody happened to play.
+**Learned on the last evening:** a hand that fails after 20 s without a new floor or hole (riseplay.mjs, riseHand.ts) found a second dead stop at once. The plays before it only had to finish, and help gets nearly everybody out in the end, so nobody saw it. Give every world's hand that alarm. And lay the state by hand (`lay` in riseRooms.test.ts), then ask it from every floor and column: a room is only as safe as the state nobody happened to play.
 `riseplay` stops at 240 s of wall clock by itself: give child and slow `--cap 360`.
 
 **Not run through here:** `w3Tower.test.ts` and `w3TowerDark.test.ts` (World 3's generator, longer than my 25 minutes a file; I touched nothing of it, and the lock shows its stages unchanged). No ear, child or phone has been at 9-2.
