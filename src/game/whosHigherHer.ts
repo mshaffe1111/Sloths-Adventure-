@@ -1,0 +1,67 @@
+/**
+ * whosHigherHer — the Sky Sovereign of 4-10 anew, PAINTED (whosHigher.ts; ENG-W5G): 4-6's eagle cut into a puppet (tools/art/w4-410/puppet.py: body, wing, head, crest), so that she stays the bird he has met, and every
+ * pose runs into the next. That he is above her shows on HER: eyes wide, crest flat, beak up, and she blushes. Only the eyes and the blush are by code: the laughs are in her face.
+ * `S.h` is the height of her back; everything below is in the world's px about the middle of it, facing right, and turned by `S.d`.
+ */
+import type { Sky } from './whosHigher.ts';
+import { HER } from './whosHigherSheet.ts';
+
+type G = CanvasRenderingContext2D;
+const URL_HER = new URL('../assets/w4-410/her.webp', import.meta.url).href, K = 0.36, HEAD = 1.3 * K, INK = '#0e1018';
+let pic: HTMLImageElement | null = null;
+export function herPic(): HTMLImageElement | null { if (!pic && typeof Image !== 'undefined') { pic = new Image(); pic.src = URL_HER; } return pic?.complete && pic.naturalWidth ? pic : null; }
+/** one piece, its pivot at the origin */
+const put = (c: G, im: HTMLImageElement, n: keyof typeof HER, k: number) => { const p = HER[n]; c.drawImage(im, p.x, p.y, p.w, p.h, -p.ax * k, -p.ay * k, p.w * k, p.h * k); };
+const ease = (u: number) => { const k = Math.max(0, Math.min(1, u)); return k * k * (3 - 2 * k); };
+
+/** what she does just now: her wings (0 level, + down, - up), how stiff, her body's tilt, her head's, her face */
+export interface Pose { near: number; far: number; /** how wide they are held (1: as cut) */ wide: number; tilt: number; head: number; crest: number; /** 0 as painted, 1 wide open */ eye: number; /** half shut, 0..1 */ lid: number; blush: number; shut: boolean; /** her head turned right round, 0..1 */ round: number; /** where she looks (px) */ look: { x: number; y: number } }
+export function poseOf(S: Sky, t: number): Pose {
+  const r = S.rider, m = S.mode, up = r ? 1 : S.over, beat = (hz: number, by: number, at = 0) => at + by * Math.sin(t * hz), P: Pose = { near: beat(4.2, 0.2), far: beat(4.2, 0.2), wide: 0.8, tilt: 0, head: -0.42 * up, crest: up, eye: ease(up * 1.6 - 0.3), lid: 0, blush: ease(up * 2 - 1), shut: false, round: 0, look: { x: -3 * up, y: -4 * up } };
+  const covers = !r && (S.winds.some((w) => w.t < w.lasts && S.covers(w.x)) || (!!S.rings && [S.rings.lane, S.rings.other].some((k) => k >= 0 && S.covers(S.R.lanes[k]))));
+  const both = (v: number) => { P.near = P.far = v; };
+  if (r) {
+    if (r.how === 'sinks') both(beat(13, 0.42, 0.1)); else if (r.how === 'bucks') { P.near = beat(24, 0.6, -0.1); P.far = beat(24, 0.6, -0.1); P.tilt = beat(20, 0.07); }
+    else if (r.how === 'slides') { both(-0.35 + 0.5 * ease(1 - r.t * 2) * Math.sin(t * 15)); P.head = -0.25; }
+    // (stiff as a branch: nothing moves on her but one slow lid)
+    else if (r.how === 'asks') { both(-0.12 * ease(r.t * 4)); P.wide = 0.86; P.head = -0.2; P.crest = 0.6; P.lid = 0.45 + 0.55 * Math.max(0, Math.sin(r.t * 3.4 - 0.6)) ** 12; P.blush = 0.5; P.look = { x: -4, y: 3 }; P.shut = r.t > 1.1; }
+    else { const k = ease((r.t - 0.35) * 1.5); both(0.25 * k); P.round = k; P.shut = true; P.head = -0.3 * (1 - k) - 0.12 * k; P.crest = 1 - k; P.blush = 1 - k; P.look = { x: 5 * k, y: -2 }; P.lid = 0.25 * k; }
+  } else if (m === 'dives') { both(-1.02); P.tilt = 0.62 * ease(S.t * 6); P.head = 0.1; }
+  else if (m === 'marks' || m === 'turns') { both(beat(13, 0.2, -0.5)); P.tilt = 0.16; P.head = 0.28; }
+  else if (m === 'pulls') { both(beat(16, 0.45, -0.1)); P.tilt = -0.14; }
+  else if (m === 'down') { const k = ease(S.t * 0.7); P.near = P.far = 0.45 * k + (1 - k) * beat(14, 0.4); P.near = 0.3 * k + (1 - k) * P.near; P.wide = 0.8 - 0.22 * k; P.tilt = -0.1 * k; P.head = 0.1 - 0.14 * k; P.crest = 0.85; P.eye = 1; P.lid = 0.34; P.shut = S.t > 2.2; P.blush = 0.55; P.look = { x: 4, y: 3 }; }
+  else if (covers) { both(beat(9, 0.05, -0.02)); P.wide = 0.95; }
+  if (S.round === 2 && m !== 'down') { P.eye = 1; P.look = { x: 5, y: S.egg.mode === 'nest' || S.egg.mode === 'rolls' ? -5 : 3 }; P.crest = 0; }
+  return P;
+}
+export function drawHer(c: G, S: Sky, t: number) {
+  const im = herPic(); if (!im) return; const P = poseOf(S, t); c.save(); c.translate(S.x, S.R.floor - S.h); c.rotate(S.tilt); c.scale(S.d, 1); c.imageSmoothingQuality = 'high';
+  // (sitting: her feet are under her)
+  if (S.mode === 'down') { c.beginPath(); c.rect(-400, -400, 800, 400 + S.h + 3); c.clip(); }
+  const wing = (n: 'wing' | 'far', x: number, y: number, a: number, s: 1 | -1) => { c.save(); c.translate(x, y); c.scale(P.wide, 1); c.rotate(-s * (0.73 + a * 0.85)); put(c, im, n, K); c.restore(); };
+  c.rotate(P.tilt); wing('far', 12, 7, P.far, -1); put(c, im, 'body', K);
+  // (her head about its own middle: only so does it turn round on her neck; and then it is before her wing)
+  const near = () => wing('wing', -2, 11, P.near, 1); if (P.round > 0.4) near();
+  c.save(); c.translate(24 - 10 * P.round, 23 - 9 * P.round); c.rotate(P.head); const f = 1 - 2 * P.round, mid = 17; c.translate(mid, 0); c.scale(Math.abs(f) < 0.14 ? 0.14 : f, 1); c.translate(-mid, 0);
+  c.save(); c.translate(1, -21); c.rotate(-1.05 * P.crest); put(c, im, 'crest', HEAD * (1 - 0.12 * P.crest)); c.restore(); put(c, im, P.shut ? 'shut' : 'head', HEAD); face(c, P); c.restore();
+  if (P.round <= 0.4) near(); c.restore();
+}
+/** the egg, about its middle; `out` 0..1: the eaglet comes up in it, the top of the shell on its head */
+export function drawEgg(c: G, x: number, y: number, a: number, out = 0, t = 0) {
+  const im = herPic(); if (!im) return; c.save(); c.translate(x, y); c.rotate(a); c.imageSmoothingQuality = 'high'; if (out <= 0) { put(c, im, 'egg', 0.25); c.restore(); return; }
+  const k = ease(out), bob = Math.sin(t * 3) * 0.8 * k; c.save(); c.beginPath(); c.rect(-60, -140, 120, 150); c.clip(); c.save(); c.translate(0, 34 - 32 * k + bob); put(c, im, 'chick', 0.36); c.restore(); c.translate(-5 * k, -27 * k + bob); c.rotate(-0.2 * k); put(c, im, 'cap', 0.25 - 0.03 * k); c.restore(); put(c, im, 'shell', 0.25); c.restore();
+}
+/** her nest, about the middle of its rim; what lies in it is drawn between the two halves */
+export function drawNest(c: G, x: number, y: number, a: number, inside: () => void) { const im = herPic(); if (!im) return; c.save(); c.translate(x, y); c.rotate(a); c.imageSmoothingQuality = 'high'; put(c, im, 'nest', 0.43); inside(); put(c, im, 'rim', 0.43); c.restore(); }
+function face(c: G, P: Pose) {
+  const x = 36, y = -4; if (P.eye > 0.02) {
+    const k = P.eye, rx = 5 + 5.5 * k, ry = 5 + 7 * k; c.save(); c.globalAlpha = Math.min(1, k * 2);
+    // (the frown goes: feathers over it)
+    { const g = c.createRadialGradient(x - 3, y - 3, 8, x - 3, y - 3, 19); g.addColorStop(0, '#c3c7d1'); g.addColorStop(0.55, 'rgba(195,199,209,.95)'); g.addColorStop(1, 'rgba(195,199,209,0)'); c.fillStyle = g; c.beginPath(); c.arc(x - 3, y - 3, 19, 0, 7); c.fill(); }
+    c.lineWidth = 1.8; c.strokeStyle = INK; c.fillStyle = '#fffaf0'; c.beginPath(); c.ellipse(x, y - 2, rx, ry, 0, 0, 7); c.fill(); c.save(); c.clip();
+    const ix = x + P.look.x * 0.9, iy = y - 2 + P.look.y; c.fillStyle = '#d98f1f'; c.beginPath(); c.arc(ix, iy, 6.4 - 1.2 * P.crest, 0, 7); c.fill(); c.fillStyle = '#f2b843'; c.beginPath(); c.arc(ix, iy + 1.4, 4.2 - 0.8 * P.crest, 0, 7); c.fill(); c.fillStyle = INK; c.beginPath(); c.arc(ix, iy, 3.2 - P.crest, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(ix + 1.8, iy - 2, 1.5, 0, 7); c.fill();
+    if (P.lid > 0) { const h = ry * 2 * P.lid; c.fillStyle = '#b3b8c4'; c.fillRect(x - rx - 2, y - 2 - ry - 2, rx * 2 + 4, h + 2); c.beginPath(); c.moveTo(x - rx, y - 2 - ry + h); c.lineTo(x + rx, y - 2 - ry + h); c.stroke(); }
+    c.restore(); c.lineCap = 'round'; c.lineWidth = 1.1; c.beginPath(); c.ellipse(x, y - 2, rx, ry, 0, 0, 7); c.stroke(); c.lineWidth = 2.8; c.beginPath(); c.ellipse(x, y - 2, rx, ry, 0, Math.PI * 1.02, Math.PI * 1.98); c.stroke(); c.restore();
+  }
+  if (P.blush > 0) { const g = c.createRadialGradient(x - 16, y + 12, 1, x - 16, y + 12, 10); g.addColorStop(0, `rgba(226,96,104,${0.6 * P.blush})`); g.addColorStop(1, 'rgba(226,96,104,0)'); c.fillStyle = g; c.beginPath(); c.arc(x - 16, y + 12, 10, 0, 7); c.fill(); }
+}

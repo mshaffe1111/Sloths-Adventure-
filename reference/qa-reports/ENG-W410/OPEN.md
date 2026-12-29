@@ -15,8 +15,15 @@ The page is W8-PITCH-2's, `reference/design/v2/bosses-3-4.md` on t-w8-pitch-2, i
 - A late thumb passed her by 100 px, over a drawn wing: her whole back counts now, and after two dives in vain she drifts under him.
 - Her words stood over him: with him on her back she turns to the middle and speaks before her.
 
+## After DIRECT-53's second play (12-29)
+- He stands on her tail and goes down with it; wherever he came down on her, he ends up behind her neck, not on her face.
+- "She means you." is back, and "Do I look like a branch?" (W8-PITCH-2) stands for "Excuse me again.": she holds her wings stiff for it.
+- She stays under the nest while the egg rolls, so her words do not cover it.
+- Coming in too soon after a tip-off he slid down behind her: now she shrugs and he is off again. No count, no heart.
+- She, her nest, egg and chick are painted: `first-upright.jpg`, `first-sideways.jpg`, `PAINT.md`.
+
 ## Open
-1. The words are the builder's, but Dot's two lines and "Excuse me", which are the page's.
+1. The words are the builder's, but Dot's two lines and "Excuse me", which are the page's, and the branch.
 2. "...Mama?" hangs at the egg, but the base has no voice of its own for a chick.
 3. Upright Pokey is 64 to 66 px high in the middle of a play and 46 at the least (the child's hand; 49 the quick one), sideways 60 and 52: the view is near while he sits on her, and opens only as far as he and she are apart (`look`). What it will need in paint: `PAINT.md`.
 4. No lock, no draw check, no ear, no child, no phone.
