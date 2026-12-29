@@ -29,7 +29,7 @@ export const LASH = {
   /** how high the light and the thorn are (px over the floor), and how thick */
   high: 40, thick: 34,
   /** he bites it from so far beyond the hand, over the arm (px): as far as his head can be seen to reach it */
-  past: 78, /** a finger that has just come down may still turn into a flick (s) */ sure: 0.26,
+  past: 78, /** and so much farther off a tap under the arm still means that bite: he steps up to it by himself (px; SCOUT-W7 stood 93 px off and tapped 63 times) */ steps: 120, /** a finger that has just come down may still turn into a flick (s) */ sure: 0.26,
 } as const;
 export type LashMood = 'calm' | 'red' | 'out' | 'stuck' | 'back' | 'last' | 'paw' | 'done';
 export type LashEvent = 'red' | 'arm' | 'out' | 'stuck' | 'loose' | 'withers' | 'calm' | 'last';
@@ -58,6 +58,8 @@ export class ThornLash {
   hit() { this.struck = true; }
   /** could he bite it here, looking that way? */
   near(x: number, y: number, facing: number): boolean { if (this.bites >= this.needs) return false; if (this.mood === 'last') return facing < 0 && y > this.row.floor - 60 && x < this.row.from + 74; return this.mood === 'stuck' && y > this.row.floor - 60 && x > this.row.from && (x < this.at - 20 || (facing < 0 && x < this.at + LASH.past)); }
+  /** too far off to bite, but it is what he means: he steps to it */
+  toward(x: number, y: number): boolean { if (this.bites >= this.needs || y <= this.row.floor - 60) return false; const from = this.mood === 'last' ? this.row.from + 74 : this.mood === 'stuck' ? this.at + LASH.past : Infinity; return x >= from && x < from + LASH.steps; }
   bite(x: number, y: number, facing: number): { x: number; y: number } | null {
     if (this.rest < LASH.chews || !this.near(x, y, facing)) return null;
     this.rest = 0; this.bites++; return { x: this.mood === 'last' ? x - 30 : Math.min(this.at - 8, x + facing * 26), y: this.row.floor - LASH.high };

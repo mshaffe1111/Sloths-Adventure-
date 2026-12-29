@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HEDGE_ROW as R, HEDGE_TOY, roomOf, THORNBARK_ROOM, THORNBARK_ROW, thornbarkLayout } from './direct/thornHedgeHarness.ts';
+import { HEDGE_ROW as R, HEDGE_TOY, roomOf, THORNBARK_ROOM, THORNBARK_ROW, thornbarkLayout, SITS } from './direct/thornHedgeHarness.ts';
 import { guardianFaults, GUARDIANS } from './guardian.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy } from './guardianPlay.ts';
 import type { PieceHost } from './stagePiece.types.ts';
@@ -10,6 +10,7 @@ import { HEDGE, ThornHedge } from './thornHedge.ts';
 import { LASH, ThornLash } from './thornLash.ts';
 import { WAY, ThornWay } from './thornWay.ts';
 import { ROOM } from './thornbarkRoom.ts';
+import { SHADOW_RUNS } from './thornbarkArt.ts';
 
 const DT = 1 / 30, HALF = 22, HIGH = 48, V = 285 * DT;
 const at = (h: ThornHedge, y = R.floor) => Math.min(h.stop(y, HALF), R.x + R.deep * R.bite[0]);
@@ -125,10 +126,10 @@ const pawOpen = (s: 'normal' | 'easy' = 'normal') => { const t = there(2, s), H 
 test('THE LAST THORN IS THE PLAYER\'S: nothing happens for a minute; a tap, a flick, a slid tap or a step back from it, near or far, each pulls it', () => {
   const w = pawOpen(), W = roomIn(w); let saw = 0; for (let i = 0; i < 30 * 60; i++) { w.glass(false); w.sim.frame({}); if (W.looksAtThorn) saw++; } assert.ok(W.pull < 0 && !W.pulling && w.q.g.part === 'plays'); assert.ok(saw > 30 * 10, 'he looks at the thorn, again and again'); assert.ok(w.q.g.hasSaid('Pull it out!')); assert.ok(!w.q.g.hasSaid('Behind his arm! Then bite the thorn!'));
   const does: Record<string, (t: Sim) => void> = { tap: (t) => t.sim.frame({ punch: true }), hop: (t) => { t.sim.frame({ press: true, jump: true, up: true }); run(t, 0.15, { jump: true }); }, 'a flick sideways': (t) => t.sim.frame({ kick: 1 } as never), 'a step back from it': (t) => { t.sim.p.x = R.roots[1] + 128; for (let i = 0; i < 5; i++) t.sim.frame({}); const G = t.sim.e as unknown as { input: { touchesDown: number } }; G.input.touchesDown = 1; run(t, 0.4, { left: true }); } };
-  for (const [name, d] of Object.entries(does)) { const t = pawOpen(), H = roomIn(t); d(t); run(t, 2.4); assert.ok(H.end >= 0, name); assert.equal(t.q.g.part, 'end', name); }
+  for (const [name, d] of Object.entries(does)) { const t = pawOpen(), H = roomIn(t); run(t, ROOM.paw.speaks); d(t); run(t, 2.4); assert.ok(H.end >= 0, name); assert.equal(t.q.g.part, 'end', name); }
 });
 test('THE END ANSWERS: he climbs into the paw, it closes round him, he hums, and only then it is over', () => {
-  const t = pawOpen(), H = roomIn(t), E = ROOM.end; t.sim.frame({ punch: true }); while (H.end < 0) t.sim.frame({}); run(t, E.shut + 0.1); assert.ok(H.hand.shut >= 1); assert.ok(Math.abs(t.sim.p.x - H.hand.x) < 8 && t.sim.p.y < R.floor - 60, `he sits in it: ${t.sim.p.x.toFixed(0)}, ${t.sim.p.y.toFixed(0)}`); assert.equal(H.notes.length, 0); assert.notEqual(t.q.g.part, 'over'); run(t, E.lasts - E.shut + 0.2); assert.equal(H.notes.length, 3); assert.equal(t.q.g.part, 'over'); assert.ok(E.lasts > E.hums[2] + 1);
+  const t = pawOpen(), H = roomIn(t), E = ROOM.end; run(t, ROOM.paw.speaks); t.sim.frame({ punch: true }); for (let i = 0; i < 300 && H.end < 0; i++) t.sim.frame({}); assert.ok(H.end >= 0); run(t, E.shut + 0.1); assert.ok(H.hand.shut >= 1); assert.ok(Math.abs(t.sim.p.x - H.hand.x) < 8 && t.sim.p.y < R.floor - 60, `he sits in it: ${t.sim.p.x.toFixed(0)}, ${t.sim.p.y.toFixed(0)}`); assert.equal(H.notes.length, 0); assert.notEqual(t.q.g.part, 'over'); run(t, E.lasts - E.shut + 0.2); assert.equal(H.notes.length, 3); assert.equal(t.q.g.part, 'over'); assert.ok(E.lasts > E.hums[2] + 1);
 });
 test('struck, he is carried to the old roots, tumbling, and is safe there; the first time it costs nothing', () => {
   const t = there(), H = roomIn(t); let c = 0; for (let i = 0; i < 30 * 8 && !H.carry; i++) t.sim.frame(i % 9 ? { right: true } : { right: true, punch: true }); assert.ok(H.carry); while (H.carry && c++ < 30) t.sim.frame({ right: true }); assert.ok(c >= 8 && c <= 16); assert.ok(t.sim.p.x < R.roots[1] - 10, `at ${t.sim.p.x}`); assert.equal(t.sim.p.hp, 5); assert.equal(t.q.g.count[0].misses, 1);
@@ -152,7 +153,24 @@ test('and he who has understood nothing yet, walks up to it and only bites, or b
     if (process.env.SAY) console.log(`round ${from + 1}, right ${right}: ${worst.toFixed(1)} s`); assert.ok(worst < 15, `round ${from + 1}: ${worst.toFixed(1)} s`);
   }
 });
+const says = (t: Sim, text: string) => [...(t.q.g as unknown as { said: Set<string> }).said].includes(text);
+test('SCOUT-W7: right under his arm, a step too far off to bite, he taps where he stands, and Pokey takes the step', () => {
+  const t = there(2), H = roomIn(t); for (let i = 0; i < 30 * 12 && H.lash.mood !== 'stuck'; i++) t.sim.frame({}); assert.equal(H.lash.mood, 'stuck'); t.sim.p.x = 755; t.sim.p.facing = 1; let n = 0; for (let i = 0; i < 30 * 3 && !H.lash.n; i++) { if (i % 8 === 0) { t.sim.frame({ punch: true }); n++; } else t.sim.frame({}); } assert.equal(H.lash.n, 1); assert.ok(n <= 6, `${n} taps`);
+});
+test('SCOUT-W7: a thumb that is still at the stump does not pull the last thorn from far off before he has spoken; near the paw it does at once', () => {
+  const pulls = (x: number, tapping: number) => { const t = there(2), H = roomIn(t); H.lash.n = 6; H.lash.mood = 'paw'; t.sim.p.x = x; run(t, 0.05); for (let i = 0; i < 30 * 20; i++) { t.sim.frame(i % tapping === 0 ? { punch: true } : {}); if (H.pull >= 0 || H.pulling) return H.pawed; } return 99; };
+  const far = SITS - 196 - 150; assert.ok(pulls(far, 6) >= 2.8); assert.ok(pulls(far, 20) >= 2.8); assert.ok(pulls(far, 6) < 13); assert.ok(pulls(SITS - 196 - 50, 6) < 1.4);
+});
+test('thrown back to the roots and biting the air: an eye opens after 6 s, and after 12 s Dot says where the hedge is', () => {
+  const t = there(0), H = roomIn(t), line = 'The hedge! Walk up and nibble it!'; t.sim.p.x = R.roots[0] + 40; for (let i = 0; i < 30 * 11; i++) t.sim.frame(i % 9 === 0 ? { punch: true } : {}); assert.ok(H.stands > 6, `${H.stands}`); assert.ok(!says(t, line)); for (let i = 0; i < 60; i++) t.sim.frame({}); assert.ok(says(t, line));
+});
+test('he stands at the root in the open way and does not bite: Dot says it, once', () => {
+  const t = there(1), H = roomIn(t); for (let i = 0; i < 30 * 12 && H.way.mood !== 'back'; i++) t.sim.frame(H.way.mood === 'red' || H.way.mood === 'out' ? { left: t.sim.p.x > R.roots[0] + 60 } : {}); assert.ok(H.way.way); for (let i = 0; i < 75; i++) t.sim.frame({ right: true }); assert.ok(says(t, 'Bite the root!'));
+});
 test('every danger is to be seen 0.9 s before it comes, on both settings', () => { assert.ok(HEDGE.red >= 0.9 && HEDGE.redEasy >= 0.9); assert.ok(LASH.red - LASH.lands >= 0.9 && LASH.second >= 0.9); assert.ok(WAY.red >= 0.9); });
+test('the shadow lies there its full length 0.9 s and more before the arm or the thorn comes, and longer on Easy (the lead, 12-29)', () => {
+  for (const [n, e] of [[HEDGE.red, HEDGE.redEasy], [WAY.red, WAY.redEasy], [LASH.red, LASH.redEasy], [LASH.second, LASH.secondEasy]] as const) { assert.ok(n - SHADOW_RUNS >= 0.9, `${n}`); assert.ok(e > n); }
+});
 test('Dot says eight words at the most', () => { for (const w of THORNBARK_ROW.words) if (w.who === 'Dot') assert.ok(w.text.split(' ').length <= 8, w.text); });
 test('Easy gives it to who gets nowhere, and the end comes', () => {
   const r = guardianPlay(HEDGE_TOY, thornbarkLayout, 'easy', { late: 0.1, only: { goes: 1, punch: true } }, { most: 260 }); assert.ok(r.won); assert.ok(r.rounds[0].given); assert.ok(roomOf(r.q.g).log.some((q) => q.what === 'plop'));

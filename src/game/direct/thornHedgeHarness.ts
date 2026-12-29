@@ -1,5 +1,5 @@
 /**
- * THORNBARK, GRAY: S-1 anew, "One bite at a time", all three rounds and the end (thornbarkRoom.ts, thornbarkArt.ts on guardian.ts; W8-PITCH-2's page bosses-9-s1.md; the lead 12-26 and 12-29).
+ * THORNBARK: S-1 anew, "One bite at a time", all three rounds and the end (thornbarkRoom.ts, thornbarkArt.ts on guardian.ts; W8-PITCH-2's page bosses-9-s1.md; the lead 12-26 and 12-29).
  * `window.__play('7-49')`, `?fixture=thorns`, or its own page (tools/testlink/build.py --toy thorns); in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts).
  * From the left: the old roots, a bit of open floor, the hedge, Thornbark. "Run." is said every time, and so it is drawn, not laid (thornbarkArt.ts).
  * THE WORDS: "Nibble! Then back to the roots!", "Run." and "It is very loud in here." come from the page and the story; the others are the builder's, for the lead to say yes or no.
@@ -22,8 +22,8 @@ export const THORNBARK_ROW: GuardianRow = {
   cast: 'thornbark', name: 'Thornbark', won: 'FREE AT LAST', need: 1, seam: { secs: 3.2 },
   rounds: [{ start: L + 48, floor: F }, { start: L + 48, floor: F, comes: 'stays', need: 3 }, { start: SITS - 150, floor: F, faces: -1, comes: 'stays', need: 8 }],
   words: [
-    { when: 'opens', round: 0, who: 'Dot', text: 'Nibble! Then back to the roots!' }, { when: 'free', round: 0, text: 'That was not me.' }, { when: 'help', round: 0, who: 'Dot', text: 'Red eyes? Back to the roots!' },
-    { when: 'opens', round: 1, text: 'It grows back. Follow my arm in.' }, { when: 'help', round: 1, who: 'Dot', text: 'Right behind his arm! Run in!' },
+    { when: 'opens', round: 0, who: 'Dot', text: 'Nibble! Then back to the roots!' }, { when: 'free', round: 0, text: 'That was not me.' }, { when: 'help', round: 0, who: 'Dot', text: 'Red eyes? Back to the roots!' }, { when: 'cue', cue: 'hedge', round: 0, who: 'Dot', text: 'The hedge! Walk up and nibble it!' },
+    { when: 'opens', round: 1, text: 'It grows back. Follow my arm in.' }, { when: 'help', round: 1, who: 'Dot', text: 'Right behind his arm! Run in!' }, { when: 'cue', cue: 'root', round: 1, who: 'Dot', text: 'Bite the root!' },
     { when: 'opens', round: 2, text: 'They want you now. Get behind me.' }, { when: 'cue', cue: 'stuck', round: 2, who: 'Dot', text: 'It\'s stuck! Bite it!' }, { when: 'cue', cue: 'last', round: 2, who: 'Dot', text: 'That\'s all of it! Eat it up!' }, { when: 'help', round: 2, who: 'Dot', text: 'Behind his arm! Then bite the thorn!' },
     { when: 'cue', cue: 'paw', round: 2, text: 'One is left. In my paw.' }, { when: 'cue', cue: 'pull', round: 2, who: 'Dot', text: 'Pull it out!' },
   ],
@@ -75,7 +75,7 @@ GUARDIANS.thornbark = THORNBARK_CAST;
 export function thornbarkLayout(_s: Setting): DirectLayout {
   const R = HEDGE_ROW, [w, h] = R.bite, block = (x0: number, x1: number, y: number, thin?: number, kit?: true): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}), ...(kit ? { kit } : {}) });
   return {
-    width: WALL + 400, height: 2100, spawn: { x: L + 48, floor: F }, exit: { x: WALL + 380, floor: 200 }, gray: true,
+    width: WALL + 400, height: 2100, spawn: { x: L + 48, floor: F }, exit: { x: WALL + 380, floor: 200 },
     beats: [{
       name: 'one bite at a time', x0: 0, x1: WALL + 400, guardian: THORNBARK_ROW,
       floors: [

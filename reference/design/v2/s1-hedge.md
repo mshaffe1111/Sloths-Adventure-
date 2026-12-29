@@ -13,7 +13,16 @@
 ## Words (all YES, the lead 12-29; NEW since, the lead left the first to me: "It grows back. Follow my arm in." · "Right behind his arm! Run in!" · "Pull it out!")
 From the page and the story: "Nibble! Then back to the roots!", "Run.". MINE: "That was not me." · "Red eyes? Back to the roots!" · "They want you now. Get behind me." · "It's stuck! Bite it!" · "Behind his arm! Then bite the thorn!" · "That's all of it! Eat it up!" · "One is left. In my paw." · the card "FREE AT LAST · THORNBARK".
 
-## PAINT: all ours, nothing to buy (looked at one by one, Tue 12-29, 11:45 AM)
+## IN PAINT, and SCOUT-W7's second play worked in (Tue 12-29, 12:16 PM; `pics/s1-in-paint.jpg`, from the running page, sideways and upright)
+- **No drawn guides.** The red box is gone from all three rounds. The shadow of the arm (or of the thorns) runs out along the floor as far as it will come and lies there; dust runs with it; his eye is red, the thorns round the hole stand up. A test holds it: full length at least 0.9 s before, longer on Easy.
+- **The heap** by the roots grows with each bite, and in round three stands up against him.
+- **Under his arm** a tap takes the step to the thorn by itself (up to 120 px past where a bite reaches).
+- **The last thorn:** from farther off than 90 px a pull counts only 2.8 s after his paw is down and once the thumb has rested 0.3 s (or once Dot has spoken, 12 s). Near the paw at once.
+- **At the roots, nothing red:** after 6 s one eye opens and looks at Pokey and at the hedge; after 12 s Dot: "The hedge! Walk up and nibble it!"
+- **Round two:** his eyes go red by themselves after 2.4 s (was 4.2). Who stands at the root and does not bite: Dot, "Bite the root!" (NEW, the lead has not seen it).
+- **Pictures:** `python3 tools/art/thornbark/free.py`, then `sheet.py` (runs `parts.py`), writes `src/assets/bosses/thornhedge.webp` (2048 x 1430) and `src/game/thornhedgeFrames.ts`.
+
+## PAINT: all ours, nothing to buy (looked at one by one, Tue 12-29, 11:40 AM)
 `pics/s1-painted-from-ours.jpg` is a paste-up of our own pieces at the fight's sizes, nothing bought (`tools/art/thornbark/mock.py`): the eyes go red; behind his arm the way in; the arm that shields; the open paw. A phone shows about 2 picture px for each world px here.
 
 **Found: Thornbark himself, sitting, old, his eyes shut, his club laid down**, 516 x 520, painted, in no level: `src/assets/w6to10/props/guardiansfree.webp`, frame `free-thornbark`. (The other guardians are in it too: worth a look for every boss.) The 25 pictures called `freed` in `thornbark-anim` are no use: red eyes and the club in each.
@@ -43,5 +52,5 @@ The three pictures (face awake, long arm, open paw, about $1.00) came out of his
 **The weak places, for whoever finishes it:** his drawn eye is code, not paint (small on a phone, but the only thing he looks with); the fur is shown at about 600 px of its 520, a little soft; the bone he sits on stays in the picture in every round.
 
 **Nothing bought.** Work for ART-W6 without buying, a guess: the cutting S to M, his three parts M.
-**In the story, done, $0:** once freed he is that same sitting sloth, a sprig of leaves on his head (`thornbarkSprite.ts freedThornbark`; `pics/s1-freed.jpg`), one step lighter and warm from the left since 11:45 AM. The old fight still in the game ends on the snarling `rest`: it goes with it.
+**In the story, done, $0:** once freed he is that same sitting sloth, a sprig of leaves on his head (`thornbarkSprite.ts freedThornbark`; `pics/s1-freed.jpg`), one step lighter and warm from the left since 11:40 AM. The old fight still in the game ends on the snarling `rest`: it goes with it.
 **Sounds nobody has listened to:** the crunch (made in code) and all the borrowed ones.
