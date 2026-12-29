@@ -1,4 +1,17 @@
-# ENG-W5H: turnover (Sat 12-26, PAUSED by the lead)
+# ENG-W5H: turnover (Tue 12-29)
+
+**State:** 9-5 Lava Steps stands in its place in World 9 (direct/world9.ts), with its words, find, sky and list of pictures. 9-5 and 9-7 have changed places (one commit, 712dbd822e649eb065f66a15a82909a83aa76ca3); 9-7 is ENG-STEPFOOT's from there.
+**Read first:** `reference/qa-reports/ENG-W5H/9-5/REPORT.md` (the way up, the counts, what I don't trust).
+**Open:** the lead's own play; ENG-W9FIRE's count on the long road; the full test list on the last hash (the report or my last message says how it went); a phone.
+
+**Where:** level `src/game/direct/level95.ts`, its walls `direct/lavaHarness.ts`; walls' rule `flipStep.ts`, roads `plateRoad.ts`, piece `pieces/flipPiece.ts`, paint `crustPaint.ts` (ART-W6); the level check's view of it `flipsView.ts`.
+**Tests:** `directLevel95.test.ts` (its place, words, find, lines heard, pictures waited for), `plateRoad.test.ts` (roads, net, flags, petals, whole plays), `flipStep.test.ts` (walls).
+**Play it:** no screen `npx tsx tools/engine/play95.ts 100 all [easy]`; by touch `node tools/testlink/w95whole.mjs <out> --who child|finger|late|sure [--easy] [--only upright]`.
+
+---
+
+# Before it (Sat 12-26)
+
 
 **State:** 9-5 stands whole and plays: seven walls, four roads, both settings, gray (`9-56`) and paint (`9-57`); page `--toy w95l`. Last hash of the game's own files: 721638025d7d08d6110c8c9539cf4f8a0bb95017 (what comes after it is notes and one tool's print).
 **No new work until the lead writes "go on".** The order then (lead, 12-26, after READ-2's read, t-read-2 8c13052d16):

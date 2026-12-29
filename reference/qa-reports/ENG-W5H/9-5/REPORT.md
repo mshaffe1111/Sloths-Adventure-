@@ -1,4 +1,74 @@
-**PAUSED 12-26. What is done, half done and open: `reference/handoffs/ENG-W5H.md`. The tables below are from before READ-2's read.**
+# 9-5 LAVA STEPS, IN ITS PLACE (ENG-W5H, Tue 12-29)
+
+**State:** 9-5 is in World 9's list: nine walls, five roads, both settings, ART-W6's new noon. In the game `window.__play('9-5')`; as a page `python3 tools/testlink/build.py --toy w95l`. Branch t-eng-w5h; the change of places with 9-7 is one commit: 712dbd822e649eb065f66a15a82909a83aa76ca3.
+**Next step:** the lead plays it; ENG-W9FIRE's sloppy thumb once more on the long road; then REL-52 joins it.
+
+## The way up
+| Part | What it asks | Ordinary hand, seconds (half) |
+|---|---|---|
+| road 0 | red plates under his ordinary feet | 12 |
+| walls 1, 2 | the flick; one line through | 3, 5 |
+| wall 3, the pyramid | on the wrong side it costs twelve landings, on the right one eight | 10 |
+| road 1 | out and home over it; the stopwatch lies past the turn | 12 |
+| wall 4 | the lizard shows it: the lump's back is a step | 6 |
+| wall 5 | jump on it | 14 |
+| road 2, the long one | the lizard goes ahead; on the way back the lump comes at him; a net of stones, a flag at the turn | 23 |
+| wall 6 | stand left and it helps you, stand right and it undoes your step | 12 |
+| wall 7 | lead it to the step you cannot reach; the first loss is free | 22 |
+| a ledge | flag and heart | 2 |
+| wall 8 | two of them | 19 |
+| road 3 | rest; Flicker's line | 14 |
+| wall 9, the end | it stands under the way out; then it sleeps beside him, 2.5 s, and the tower comes out of the lava | 15 |
+
+(The seconds are from 60 plays at noon, before the last cures.)
+
+## Counted (real engine, model hands, 100 plays each, Normal; `npx tsx tools/engine/play95.ts 100 all`)
+| Hand | Home | Half in | 9 of 10 in | Hearts lost, half / 9 of 10 | 3 or fewer |
+|---|---|---|---|---|---|
+| sure | 100 | 155 s | 211 s | 0 / 1 | 100 |
+| ordinary, finger 0.10 s late | 100 | 200 s | 253 s | 1 / 3 | 100 |
+| late, sees it 0.45 s late | 100 | 169 s | 221 s | 0 / 1 | 100 |
+| child | 100 | 212 s | 281 s | 2 / 4 | 89 |
+| impatient | 100 | 181 s | 240 s | 0 / 2 | 100 |
+| rests, lets go for up to 3.5 s | 100 | 347 s | 433 s | 7 / 10 | 4 |
+| BLIND THUMB | 0 | | | | |
+
+Easy, 60 plays each: child 60 home, 224 s; finger 0.17 s late 60 home, 200 s; blind 0.
+Counted at 08961bd35; after it the last two hops of the way out became shorter (60 plays then: ordinary 190 s, sure 157).
+With all help on from the first step (40 plays each, on this morning's level): every looking hand home, but one impatient play of 40 on Easy that was still at wall 7 after four minutes. I did not follow that one up.
+
+## What a miss costs
+On a road: back on the last plate that held him, a heart on Normal, none on Easy. On the long road's way back the net catches him: one hop, no heart. A life lost: the wall he was at, or the last flag of the road; the long road has one at its turn. A run the phone cut off goes on at the last flag, the walls before it done.
+Help by misses: slower beats, longer holds, stones that stay black; from the first loss on it does not come down on him while he stands; a step that has sunk under him holds twice as long at the next try.
+
+## Found today, and cured
+- **The phone cuts the run off, and he comes back to a tower that is not built: stuck for good.** (I looked because SCOUT-W7 asked where a lost life leads.)
+- **Dot's first line and Flicker's were never heard in the real game.** One was said under the title card, one was tied to a height 48 px off. The toy page shows its own copy and hid it.
+- **The lizard's picture was fetched when he first came into view**, just as he shows the trick.
+- ENG-W9FIRE's thumb: a short cut up onto the way back, two gaps too wide, an endless wait for the lizard after the new flag.
+- A wait without an end: he hopped on the spot, the lump waited for him to stand (1 play of 60).
+
+## Learned (for the next builder)
+1. A model hand built by the level's own builder aims too well. Ask another builder for theirs.
+2. Listen for every spoken line in the real game, by its text on the screen.
+3. Whatever a flag can put him back to, test from each flag, home.
+
+## What a child won't see
+- That the lump goes faster while he only waits for it.
+- That the net's stones were not there on the way out.
+
+## What I don't trust
+- No real thumb and no phone has played it.
+- The resting hand loses 7 hearts, half of the time; its lives carry it home.
+- Whether anybody finds the stopwatch: it lies past the turn, and nothing but the hint says so.
+- Wall 8 costs a child most, about 0.7 hearts a play.
+
+## Pictures
+16, 17 the pyramid; 20, 21 the net, wall 6, the first loss free; 22, 23 the whole way in the real game, both ways up (I set him from place to place there).
+
+---
+
+# BEFORE IT: the level of Sat 12-26
 
 # 9-5 LAVA STEPS, THE WHOLE LEVEL (ENG-W5H, Sat 12-26)
 
