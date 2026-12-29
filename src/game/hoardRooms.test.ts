@@ -204,3 +204,10 @@ test('NOBODY GETS BACK OVER A DOOR THAT FELL SHUT BEHIND HIM, stick or no: he wa
     r.stand(X + 100, r.p.y); let on = 0; for (let k = 0; k < 30 * 15; k++) { const press = k % (14 + seed * 5) === 0 || rnd() < 0.06; if (press) on = 10; r.frame({ left: true, press, jump: on-- > 0 }); assert.ok(r.p.x > X - 110, `${way} ${seed}: back over it, at ${(r.p.x - X).toFixed(0)}, ${r.p.y.toFixed(0)}`); }
   }
 });
+test('HEARD, NOT ONLY LAID (ENG-W5H, 9-5): every line of the level comes out of the engine itself (onGuide), where and when it is meant', () => {
+  const says = (way: Way99, set: Setting, go: (o: ReturnType<typeof open>) => void) => { const o = open(way, set), out: string[] = []; (o.r.e as unknown as { callbacks: { onGuide?: (t: string) => void } }).callbacks.onGuide = (t) => { if (t) out.push(t); }; go(o); return out; };
+  const tap = says('one', 'normal', (o) => { o.hold(0); o.hold(1); o.r.stand(o.X + S99.one.lid - 60, L); o.wait(6); }); assert.ok(tap.includes('Tap to put one down. Nothing gets lost.'), JSON.stringify(tap));
+  const two = says('two', 'normal', (o) => { o.r.stand(o.X + 440, S99.loft); o.wait(6); }); assert.ok(two.includes("You've only got two hands! Which two?"), JSON.stringify(two));
+  const lid = says('pipe', 'normal', (o) => { o.r.stand(o.X + 300, F); o.wait(20); }); assert.ok(lid.includes('What if you lift the lid?'), JSON.stringify(lid));
+  const stick = (set: Setting) => says('one', set, (o) => { o.hold(1); o.r.stand(o.X + S99.one.step - 90, F); o.wait(13); }); assert.ok(stick('easy').includes('Flick up, with the stick!')); assert.ok(!stick('normal').includes('Flick up, with the stick!'), 'only on Easy');
+});

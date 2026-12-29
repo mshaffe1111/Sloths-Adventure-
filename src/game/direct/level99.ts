@@ -96,7 +96,7 @@ export function two(/** a room of the whole level: he comes in from the left */ 
   };
 }
 /** IT WORKS WITHOUT HIM: a stick in a pipe he is too big for, and at the pipe's other end a hole with its lid on */
-const P2 = { shelf: 160, pipe: 560, stick: 930, end: 1040, /** right by the pipe: with a lane between them a slow thumb dropped into it in step with the coals, and was up on the pipe again each time */ hole: 1086, step: 1400, shape: 1560, door: 1656, hooks: 1800, back: 1900, long: 2000, /** its top, and the slit under it: a coal and a stick get through, not he */ top: F - 84, slit: 34, /** they go out just before its mouth: further, and they threw him back from it for ever, his lid up on the pipe */ coals: 496 } as const;
+const P2 = { shelf: 160, pipe: 470, stick: 930, end: 1040, /** right by the pipe: with a lane between them a slow thumb dropped into it in step with the coals, and was up on the pipe again each time */ hole: 1086, step: 1400, shape: 1560, door: 1656, hooks: 1800, back: 1900, long: 2000, /** its top, and the slit under it: a coal and a stick get through, not he */ top: F - 84, slit: 34, /** they go out just before its mouth: further, and they threw him back from it for ever, his lid up on the pipe */ coals: 406 } as const;
 function pipe(): Room {
   const I = 0, M = 1, R = 2, /* 3: in the pipe */ T = 4, U = 5, O = 6, G = P2;
   const places: Place[] = [
@@ -109,7 +109,7 @@ function pipe(): Room {
     { from: T, to: U, needs: 'stick', makes: 0, at: G.step - 100 }, { from: T, to: U, rope: 0, vine: true, at: G.step - 16 }, { from: U, to: T, off: true, at: G.step + 20 }, { from: U, to: O, open: 0, at: G.door - 40 },
   ];
   return {
-    long: G.long, petals: [[230, F], [440, F], [660, G.top], [940, G.top], [1210, F], [1320, F - 170], [1470, LEDGE], [1740, LEDGE]],
+    long: G.long, petals: [[230, F], [380, F], [600, G.top], [900, G.top], [1210, F], [1320, F - 170], [1470, LEDGE], [1740, LEDGE]],
     floors: [
       solid(0, G.shelf, LEDGE, DEEP - LEDGE), { x0: G.shelf, x1: G.step, y: F, style }, solid(G.pipe, G.end, G.top, F - G.slit - G.top), solid(G.step - 34, G.step, LEDGE, 14), solid(G.step, G.long, LEDGE, DEEP - LEDGE),
       over(G.door), over(G.back),

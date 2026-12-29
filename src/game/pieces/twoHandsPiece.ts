@@ -146,7 +146,7 @@ export class TwoHandsPiece implements StagePiece {
       const on = h.shape !== undefined ? this.it.filled(h.shape) >= 0 : h.holds ? this.tools.has(h.holds) : h.hands === 'free' ? !full : full;
       // (said, and over; or he has found it by himself: never said. With both hands full it waits for the next time)
       if (h.by && this.it.count.put) { if (t >= h.after) host.passTip?.(h.text); this.puzzled[k] = -1; return; }
-      if (!on) { if (t >= h.after) host.passTip?.(h.text); this.puzzled[k] = t >= h.after || h.hands !== 'full' ? -1 : 0; return; }
+      if (!on) { if (t >= h.after) host.passTip?.(h.text); this.puzzled[k] = t >= h.after || (h.hands !== 'full' && !h.holds /* (he has not got it yet) */) ? -1 : 0; return; }
       if (t >= h.after || p.x < h.x0 || p.x > h.x1 || Math.abs(p.y - h.floor) > 60 || (h.by && !this.it.things.some((q) => q.is === 'lies' && q.free /* (not the one he has just put down: he knows how) */ && Math.abs(q.x - p.x) < 110 && Math.abs(q.y - p.y) < 40))) return;
       this.puzzled[k] = t + dt; if (t + dt >= h.after) { this.told.push({ t: this.it.t, what: 'hint', n: k }); host.tip?.(`hoard:${h.text}`, h.text, 6); }
     });
