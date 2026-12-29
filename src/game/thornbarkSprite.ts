@@ -57,15 +57,19 @@ export const thornbarkSprite = createPaintedBoss({
   },
 });
 
-/** HE IS HIMSELF AGAIN: his eyes shut and at peace, and his mouth no longer pulled down, over the frame `idle` as `still` has just drawn it (a mend in code, $0, till ART-W6 paints him one; W8-PITCH-2) */
-export function calmThornbark(ctx: CanvasRenderingContext2D) {
-  const f = THORNBARK_FRAMES.idle, k = 0.5; ctx.save(); ctx.shadowBlur = 0; ctx.shadowColor = 'transparent'; ctx.scale(k, k); ctx.translate(-f.ax, -f.ay); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  for (const [x, y, rx, turn] of [[262.5, 119, 10.5, 0.16], [291.5, 119.5, 7, -0.12]] as const) {
-    ctx.fillStyle = '#3a2e2c'; ctx.beginPath(); ctx.ellipse(x, y, rx, 6.6, turn, 0, 7); ctx.fill();
-    ctx.strokeStyle = '#d9c8a2'; ctx.lineWidth = 1.7; ctx.beginPath(); ctx.ellipse(x, y - 1.6, rx * 0.62, 4, turn, 0.25, Math.PI - 0.25); ctx.stroke();
-  }
-  // (the brow above no longer bends down to the nose)
-  ctx.strokeStyle = '#cbb896'; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(254, 112.5); ctx.quadraticCurveTo(263, 109.5, 272, 113.5); ctx.stroke();
-  ctx.strokeStyle = '#241a19'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(256, 131); ctx.quadraticCurveTo(259, 135.5, 266, 134.6); ctx.stroke(); ctx.beginPath(); ctx.moveTo(284, 134.4); ctx.quadraticCurveTo(289.5, 135, 292, 130.5); ctx.stroke();
-  ctx.restore();
+const LEAF = { green: '#7ea35c', dark: '#3c5434', light: '#a9c47c' };
+function leaf(ctx: CanvasRenderingContext2D, x: number, y: number, long: number, turn: number) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(turn); ctx.fillStyle = LEAF.green; ctx.strokeStyle = LEAF.dark; ctx.lineWidth = long * 0.07; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(long * 0.45, -long * 0.42, long, 0); ctx.quadraticCurveTo(long * 0.45, long * 0.3, 0, 0); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = LEAF.light; ctx.lineWidth = long * 0.05; ctx.beginPath(); ctx.moveTo(long * 0.12, 0); ctx.lineTo(long * 0.8, -1); ctx.stroke(); ctx.restore();
+}
+/** the old sloth he is: he sits, his eyes shut, his club laid down (our own paint, thorns cut off his back: tools/art/thornbark/free.py) */
+const free = createPaintedBoss({ param: 'thornbarkfree', defaultOn: true, url: new URL('../assets/bosses/thornbark-free.webp', import.meta.url).href, frames: { sits: { x: 0, y: 0, w: 516, h: 520, ax: 246, ay: 512 } }, k: 0.25, glow: 'rgba(255, 214, 140, 0.55)', pick: () => 'sits' });
+/** a story opens: his picture begins to load (49 KB) */
+export const warmFreedThornbark = (): void => { free.active(); };
+/** HE IS HIMSELF AGAIN (the lead, 12-26 and 12-29; W8-PITCH-2), with a sprig on his head where the thorns were; a little lighter than he is painted, for the story's veil. False: his picture is not there yet */
+export function freedThornbark(ctx: CanvasRenderingContext2D): boolean {
+  if (!free.still(ctx, 'sits')) return false;
+  ctx.save(); ctx.shadowBlur = 0; ctx.shadowColor = 'transparent'; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= 0.35; free.still(ctx, 'sits', ''); ctx.restore();
+  ctx.scale(0.25, 0.25); ctx.translate(-246, -512); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; for (const [x, y, long, turn] of [[338, 14, 44, -2.2], [342, 13, 50, -1.2], [345, 15, 34, -0.35], [150, 134, 34, -2.4], [156, 128, 36, -1.3], [104, 196, 30, -2.6], [108, 190, 30, -1.6]] as const) leaf(ctx, x, y, long, turn);
+  ctx.restore(); return true;
 }

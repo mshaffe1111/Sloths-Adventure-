@@ -34,8 +34,6 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['roofLeafPiece', 'VineGrab', 2, 'a tug on the vine, his and the firefly\'s'],
   ['roofLeafPiece', 'Knock', 2, 'a leaf that shakes and stays; a leaf that sticks (was a rock that lands)'],
   ['theVPiece', 'Knock', 1, 'the V burps (was the mushroom\'s boing)'],
-  ['thornHedgePiece', 'Bounce', 1, 'S-1, a gray toy: the arm that costs nothing tosses him back, soft (by its word; nobody has listened to it here yet)'],
-  ['thornHedgePiece', 'VineGrab', 1, 'S-1, a gray toy: the arm pulls its hole shut, a tug at the vines for each bite of it (nobody has listened to it here yet)'],
   ['tidePiece', 'Knock', 1, 'the mast stands up, or lies down (was a rock that lands: it is wood)'],
   ['turnPiece', 'Knock', 1, 'the wheel comes round (was a rock that lands)'],
   // World 7
