@@ -377,7 +377,7 @@ class SoundEngine {
   /** something tickles in its throat: "hck" (0), and the cough (1) (pieces/bentTreePiece.ts) [ENG-STEPFOOT] */
   playMountainCough(n: 0 | 1) { this.c.fx('mountainCough', n); }
   /** a mountain asleep: one half of its breath, out (0) or in (1), or a short one out (2) (pieces/bentTreePiece.ts) [ENG-STEPFOOT] */
-  playMountainSnore(way: 0 | 1 | 2) { this.c.fx('mountainSnore', way); }
+  playMountainSnore(way: 0 | 1 | 2 | 3 | 4) { this.c.fx('mountainSnore', way); }
   /** a jackfruit whistling: 0, up and away; else coming down for this many seconds, louder till it lands (pieces/jackfruitPiece.ts) [ENG-W6MUD] */
   playFruitWhistle(secs: number) { this.c.fx('fruitWhistle', Math.round(secs * 10)); }
   /** steam: 0 a hot foot comes down, small; 1 something cool has him, long (pieces/heatPiece.ts) [ENG-W9HEAT] */
