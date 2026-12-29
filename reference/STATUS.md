@@ -25,6 +25,12 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**11:47 AM, lane look:**
+- **9-1:** 5f5e9ef73b2e4ee77447b47bbcac7deb5d4114c6 (last flag 1,682 px from the door, the ride does not stop); I play it now, READ-1 looks at the ride.
+- **9-3/9-4:** 16838c5357ed63177624693556db493f37bb57bd replaces bae87d0467 (her heart flies from her). READ-1 yes, READ-2 yes on 9-4 and both old holes. One more for 9-3, about 12:45 PM: sideways the picture swings 100 px with each turn over/under, it is held still on the rides (ENG-W9FIRE). If it is more than a small hook, 16838c5357 ships.
+- **9-8:** the catches sit in two rooms, on the way back from the lamp; at 0.10 s late a child is home in 174 to 207 s with 3 to 7. Two rooms cured, 1:15 PM; 1-4 on `again` with the stroke table (REPORTED).
+**Guardians:** 2-10 87af7002de34d0359c2438ae8e2ce4d2f90e27ae PAINTED and in the running game, pictures seen (YES), shown to Matt; village drifts, palms, cost of a frame; I play it this afternoon. 3-10: stranger YES ("very funny"), four faults; first paint seen twice, YES, shown. S-1: stranger YES ("the best end in the game so far"), two small things, paint from our own, $0, hedge must read as thorns. 1-10 ea44db42935481ad74f47c9ed51ae419a7ad0bb9 for playing (DIRECT-65), paint begun. 4-10 being changed (eb4c57a73d). 9-10 round three in (52f0e65f8f). Nothing to buy so far.
+
 **11:36 AM, lane look. The five of 0.10.30:**
 - **9-2:** 78528b7a22028070e9d1fb3823321c7137ead814 PLAYED (CHECKED: child upright 175.5 s, slow sideways 235.3, child Easy sideways 169.8, sure upright 110.5; pictures clean), in the base cbdba451848732610a1dbdb758be028d996c2bb9. READ-2's sloppy thumb still to come. Matt's page 1798562132-5535.
 - **9-3/9-4:** bae87d04674c0560cb304b94d35f60c055d60755: 17 plays of mine, all home (CHECKED): 9-3 late, child, Matt's thumb both ways up 145.6 to 149.4 s, child Easy upright 162.5, no heart lost; the "never" hand 177 and 189 s with hits. 9-4 late, child, Matt's thumb 140.5 to 152.9 s, no heart; "never" 191 and 245 s. In the trial tree; "PLAYED" for the base waits only for READ-1 and READ-2. Matt's pages 1798562136-34f6 and 1798562139-5da7.
