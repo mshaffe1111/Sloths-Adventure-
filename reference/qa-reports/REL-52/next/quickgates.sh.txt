@@ -1,0 +1,19 @@
+#!/bin/bash
+# quickgates.sh <tree dir>: everything short of the full run, asked before the push that starts it (as gates.yml asks it; the long ones, draw, paint, slots, rolled and the shards, are GitHub's)
+cd "$1" || exit 1; bad=0
+ask() { local n="$1"; shift; local t=$SECONDS; "$@" > /tmp/qg.out 2>&1; local r=$?; echo "$([ $r = 0 ] && echo PASS || echo "RED ($r)")  $n  $((SECONDS-t)) s  $(tail -1 /tmp/qg.out | cut -c1-110)"; [ $r = 0 ] || { bad=1; grep -E "✗|^not ok|error" /tmp/qg.out | head -5 | cut -c1-220; }; }
+ask tsc npx tsc --noEmit -p .
+ask art node tools/perf/artcheck.mjs
+ask build env BASE_PATH=/Sloths-Adventure-/ npx vite build
+ask chunks node tools/perf/chunkcheck.mjs
+ask known node tools/perf/knowncheck.mjs
+ask generality npx tsx tools/engine/generalitycheck.ts
+ask coverage npx tsx tools/difficulty/coveragecheck.ts
+ask roadmap node tools/roadmapcheck.mjs
+ask time node tools/timecheck.mjs
+ask "file list, walked" node tools/perf/filelist.mjs dist --walk
+ask toyblank npx tsx --test tools/testlink/toyblank.test.ts
+ask green node tools/perf/greencheck.mjs
+ask keyboard node tools/perf/kbdcheck.mjs
+ask "version, lists, shards" npx tsx --test src/game/whatsNew.test.ts src/game/playerText.test.ts src/game/ciTests.test.ts src/game/chunkGate.test.ts tools/engine/registrycheck.test.ts
+[ $bad = 0 ] && echo "ALL GREEN" || echo "NOT GREEN"
