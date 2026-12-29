@@ -5,7 +5,7 @@
  */
 import type { ThingKind } from './twoHands.ts';
 
-export interface Place { name: string; x0: number; x1: number; top: number; floor: number; /** what he puts down here does not stay: it is rolled out to that place */ sheds?: number }
+export interface Place { name: string; x0: number; x1: number; top: number; floor: number; /** what he puts down here does not stay: it is rolled out to that place */ sheds?: number; /** coals come out of this shape as long as nothing is in it, and roll what lies loose here out to that place (a pipe he is too big for: they work without him) */ rolls?: { shape: number; to: number } }
 /** from place to place (by their place in the list); `needs`: this in a hand; `open`: this door open; `vine`; `off`: over an edge, so a thing falls there too when he puts it down at it. `at`: x where he sets out, for the hands */
 export interface Way { from: number; to: number; needs?: ThingKind; /** and this in the other hand, */ also?: ThingKind; /** or this shape filled */ unless?: number; open?: number; /** by a rope that hangs there once it was let down */ rope?: number; /** who comes this way lets that rope down, for good */ makes?: number; vine?: true; off?: true; /** a coal rolls out of this shape: while it is open, what lies loose where he comes from is rolled after him */ sweeps?: number; at: number }
 export interface HoardMap { places: readonly Place[]; ways: readonly Way[]; /** the place the level ends in */ end: number }
@@ -17,9 +17,12 @@ export type Move = { do: 'take' | 'put' | 'fit' | 'out'; thing: number; shape?: 
 interface Laid { things: ReadonlyArray<{ kind: ThingKind }>; shapes: ReadonlyArray<{ kind: ThingKind; x: number; floor: number }>; doors: ReadonlyArray<{ by: readonly number[] }> }
 
 export const placeOf = (m: HoardMap, x: number, y: number): number => m.places.findIndex((p) => x >= p.x0 && x < p.x1 && y > p.top && y <= p.floor + 14);
+/** ... and what the coals have rolled out by now */
+export const settled = (m: HoardMap, s: State): State => { if (!m.places.some((p) => p.rolls)) return s; let at = s.at; for (let n = 0; n < m.places.length; n++) { const to = at.map((q) => { const r = q >= 0 && q < GONE ? m.places[q]?.rolls : undefined; return r && !s.at.includes(IN + r.shape) ? r.to : q; }); if (to.every((q, i) => q === at[i])) break; at = to; } return at === s.at ? s : { ...s, at }; };
 const keyOf = (s: State) => `${s.him}|${s.at.join()}|${s.held.join()}|${s.made ?? 0}`;
 
-export function* movesFrom(r: Laid, m: HoardMap, s: State): Generator<[Move, State]> {
+export function* movesFrom(r: Laid, m: HoardMap, s: State): Generator<[Move, State]> { for (const [move, to] of moves(r, m, s)) yield [move, settled(m, to)]; }
+function* moves(r: Laid, m: HoardMap, s: State): Generator<[Move, State]> {
   const open = (d: number) => r.doors[d].by.every((k) => s.at.includes(IN + k)), set = (i: number, to: number, held: number[], him = s.him, made = s.made ?? 0): State => ({ him, made, at: s.at.map((q, n) => (n === i ? to : q)), held });
   for (const way of m.ways) {
     const made = (s.made ?? 0) | (way.makes === undefined ? 0 : 1 << way.makes);

@@ -9,11 +9,11 @@
  * A thing goes through no wall and no shut door, and a door that shuts leaves none under it: it is put out on his side. Or a key would lie behind its own lock.
  * What he has put down he does not take up again till he has gone off it. Pure of drawing and of sound (pieces/twoHandsPiece.ts does both); names no level.
  */
-import { comesHome, deadEnds, GONE, HAND, IN, placeOf, wayOut, type HoardMap, type Move, type State } from './hoardWays.ts';
+import { comesHome, deadEnds, GONE, HAND, IN, placeOf, settled, wayOut, type HoardMap, type Move, type State } from './hoardWays.ts';
 
 export type ThingKind = 'lid' | 'stick' | 'sock';
 export interface HoardRow {
-  things: ReadonlyArray<{ kind: ThingKind; x: number; floor: number }>;
+  things: ReadonlyArray<{ kind: ThingKind; x: number; floor: number; /** it is in this shape as he comes (x and floor are the shape's); lost, it is there again */ in?: number }>;
   shapes: ReadonlyArray<{ kind: ThingKind; x: number; floor: number }>;
   /** a door, x its middle; `by` its shapes, by their place in the list */
   doors: ReadonlyArray<{ x: number; top: number; floor: number; by: readonly number[]; /** once open it stays so */ keeps?: true; /** it lets him by and then falls shut for good: nobody carries a thing back */ behind?: true }>;
@@ -88,7 +88,7 @@ export class TwoHands {
   readonly count = { taken: 0, put: 0, thrown: 0, fits: 0, out: 0, lost: 0 };
   /** `wall`: how far a thing gets that goes from x to `to` at height y (a tall solid or a shut door stops it). `floor`: the top of the first floor under (x, y) that a thing lies on, or Infinity */
   constructor(readonly row: HoardRow, private readonly floor: (x: number, y: number) => number, private readonly wall: (x: number, to: number, y: number) => number = (_x, to) => to) {
-    this.things = row.things.map((q) => ({ kind: q.kind, x: q.x, y: q.floor, vx: 0, vy: 0, is: 'lies', shape: -1, free: true, t: 0 }));
+    this.things = row.things.map((q) => ({ kind: q.kind, x: q.x, y: q.floor, vx: 0, vy: 0, is: q.in === undefined ? 'lies' : 'in', shape: q.in ?? -1, free: q.in === undefined, t: 0 }));
     this.was = row.doors.map(() => false);
   }
   filled(shape: number) { return this.things.findIndex((q) => q.is === 'in' && q.shape === shape); }
@@ -100,7 +100,7 @@ export class TwoHands {
     const m = this.row.map;
     if (!m || him.climbing) return null;
     const at = this.things.map((q) => (q.is === 'held' ? HAND : q.is === 'in' ? IN + q.shape : q.is === 'gone' ? GONE : q.is === 'lies' ? placeOf(m, q.x, q.y) : NaN)), h = placeOf(m, him.x, him.y);
-    return h < 0 || at.some((q) => q !== q || q === undefined) ? null : { him: h, at: at.map((q, i) => (q === -1 && this.things[i].is !== 'held' ? -9 : q)), held: [...this.held], made: this.made };
+    return h < 0 || at.some((q) => q !== q || q === undefined) ? null : settled(m, { him: h, at: at.map((q, i) => (q === -1 && this.things[i].is !== 'held' ? -9 : q)), held: [...this.held], made: this.made });
   }
   /** the shortest way to the end from here, in moves (the hands that play it read it, tools/testlink/w99hand.mjs) */
   plan(him: HandsHim): Move[] | null { const s = this.state(him); return s && this.row.map ? wayOut(this.row, this.row.map, s) : null; }
@@ -111,7 +111,7 @@ export class TwoHands {
     const k = JSON.stringify(s);
     if (k !== this.lastState) { this.lastState = k; this.closed = !wayOut(this.row, m, s); if (!this.closed) this.noWay = 0; }
     if (!this.closed || (this.noWay += dt) < HANDS2.noWay) return;
-    for (const i of comesHome(this.row, m, s, this.row.things.map((q) => placeOf(m, q.x, q.floor)))) { Object.assign(this.things[i], { is: 'lost', shape: -1, t: 0.4 }); this.count.lost++; out.push({ what: 'calls', thing: i }); }
+    for (const i of comesHome(this.row, m, s, homes(this.row, m))) { Object.assign(this.things[i], { is: 'lost', shape: -1, t: 0.4 }); this.count.lost++; out.push({ what: 'calls', thing: i }); }
     this.noWay = 0;
   }
   private drop(i: number, him: HandsHim, ahead: number, vx: number, vy: number) {
@@ -160,7 +160,7 @@ export class TwoHands {
         // (never one on top of the other: it rolls off to the side with room)
       if (y >= f) { const on = this.things.find((o) => o !== q && o.is === 'lies' && Math.abs(o.y - f) < 3 && Math.abs(o.x - q.x) < H.apart); if (on) { const to = on.x + (q.x >= on.x ? 1 : -1) * H.apart, a = this.wall(q.x, to, f - 14); q.x = Math.abs(a - on.x) >= H.apart - 1 && this.floor(a, f - 1) === f ? a : this.wall(q.x, 2 * on.x - to, f - 14); }
         Object.assign(q, { y: f, vx: 0, vy: 0, is: 'lies' }); out.push({ what: 'lands', thing: i }); }
-      } else if (q.is === 'lost' && (q.t -= dt) <= 0) { const h = this.row.things[i]; Object.assign(q, { is: 'lies', x: h.x, y: h.floor, free: true }); out.push({ what: 'home', thing: i }); }
+      } else if (q.is === 'lost' && (q.t -= dt) <= 0) { const h = this.row.things[i]; const full = h.in !== undefined && this.filled(h.in) < 0; Object.assign(q, { is: full ? 'in' : 'lies', shape: full ? h.in : -1, x: h.x, y: h.floor, free: !full }); out.push({ what: 'home', thing: i }); }
       const d = Math.max(Math.abs(q.x - him.x), Math.abs(q.y - him.y));
       if (!q.free && q.is !== 'in' && q.is !== 'held' && d > H.away) q.free = true;
       if (q.is === 'lies' && q.free && this.held.length < 2 && !him.climbing && Math.abs(q.x - him.x) < H.takes && Math.abs(q.y - him.y) < 30) { q.is = 'held'; q.hung = false; this.held.push(i); this.count.taken++; out.push({ what: 'takes', thing: i }); }
@@ -172,6 +172,8 @@ export class TwoHands {
   }
 }
 
+/** where each thing is at first, on paper */
+export const homes = (r: HoardRow, m: HoardMap): number[] => r.things.map((q) => (q.in === undefined ? placeOf(m, q.x, q.floor) : IN + q.in));
 /** what is wrong with a row, in words */
 export function hoardFaults(r: HoardRow): string[] {
   const bad: string[] = [];
@@ -181,9 +183,10 @@ export function hoardFaults(r: HoardRow): string[] {
     for (const n of d.by) if (r.shapes[n] && Math.abs(r.shapes[n].x - d.x) < HANDS2.off) bad.push(`door ${k} is ${Math.abs(r.shapes[n].x - d.x)} px from shape ${n}, under ${HANDS2.off}: he slips through as it shuts`);
   });
   r.shapes.forEach((s, k) => { if (!r.things.some((q) => q.kind === s.kind)) bad.push(`shape ${k}: there is no ${s.kind}`); if (r.shapes.some((q, n) => n > k && q.floor === s.floor && Math.abs(q.x - s.x) < HANDS2.at)) bad.push(`shape ${k} lies too near another`); });
+  r.things.forEach((q, i) => { const s = q.in === undefined ? undefined : r.shapes[q.in]; if (q.in !== undefined && (!s || s.kind !== q.kind || s.x !== q.x || s.floor !== q.floor)) bad.push(`thing ${i} is not in shape ${q.in}, where it says it is`); });
   // THE ROOMS ARE PLAYED BEFORE A THUMB PLAYS THEM: there is a way to the end, and with what comes home there is one from every state he can bring about
   if (!bad.length && r.map) {
-    const m = r.map, home = r.things.map((q) => placeOf(m, q.x, q.floor)), first: State = { him: r.starts ?? 0, at: [...home], held: [] };
+    const m = r.map, home = homes(r, m), first = settled(m, { him: r.starts ?? 0, at: [...home], held: [] });
     if (home.some((q) => q < 0)) bad.push('a thing lies in no place of the map');
     else if (!wayOut(r, m, first)) bad.push('there is no way from its start to its end');
     else for (const s of deadEnds(r, m, first).dead) if (!wayOut(r, m, { ...s, at: s.at.map((q, i) => (comesHome(r, m, s, home).includes(i) ? home[i] : q)) })) { bad.push(`no way out, whatever comes home: he is in ${m.places[s.him].name}`); break; }

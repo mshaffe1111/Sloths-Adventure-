@@ -10,7 +10,7 @@ export function hand99(e, _way, who, seed) {
   const at = { get n() { return done; }, get last() { return last; } };
   at.pad = () => {
     // (he reckons with how late his thumb is felt, and sees himself where he will be; `__lag` s: a page's is about 0.04)
-    const lag = e.__lag ?? 0.04, P = e.player, p = { x: P.x + P.vx * lag, y: P.y, vx: P.vx, grounded: P.grounded, facing: P.facing, climbing: P.climbing }, q = e.pieces.find((k) => k.kind === 'twoHands'), it = q.it, m = q.row.map, out = {}, him = { x: p.x, y: p.y, facing: p.facing, climbing: !!p.climbing };
+    const lag = e.__lag ?? 0.04, P = e.player, p = { x: P.x + P.vx * lag, y: P.y, vx: P.vx, grounded: P.grounded, facing: P.facing, climbing: P.climbing && !P.grounded /* (up at its top he stands) */ }, q = e.pieces.find((k) => k.kind === 'twoHands'), it = q.it, m = q.row.map, out = {}, him = { x: p.x, y: p.y, facing: p.facing, climbing: !!p.climbing };
     if (wait > 0) { wait -= 1 / 30; return out; }
     // (the last room: to the door; what is in his hand under it; and a knock. visit.ts)
     const V = e.pieces.find((k) => k.kind === 'visit');

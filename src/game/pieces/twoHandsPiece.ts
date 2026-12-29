@@ -66,7 +66,7 @@ export class TwoHandsPiece implements StagePiece {
     this.up = row.doors.map(() => 0);
     this.glow = row.shapes.map(() => 0);
   }
-  private him(host: PieceHost) { const p = host.player; return { x: p.x, y: p.y, facing: p.facing, climbing: !!p.climbing }; }
+  private him(host: PieceHost) { const p = host.player; return { x: p.x, y: p.y, facing: p.facing, climbing: !!p.climbing && !p.grounded /* (up at a vine's top he stands: on Easy the vine still has him, and the rule was blind till he took a step) */ }; }
   private tell(e: HandsEvent) {
     this.told.push({ t: this.it.t, what: e.what, n: 'thing' in e ? e.thing : 'rope' in e ? e.rope : e.door });
     if (e.what === 'rope') { this.ropes[e.rope].off = false; this.fell[e.rope] = 0; sound.playPuzzle('drop'); return; }
