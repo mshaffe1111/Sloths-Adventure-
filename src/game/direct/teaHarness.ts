@@ -101,7 +101,7 @@ export class Pours implements GuardRound {
 }
 
 /** ROUND THREE: her chairs, so long into the round (s) and so far (px). `lands`: the wooden one stands; `hush`: he stands by it, and Dot whispers; `sits`: and then he sits; `says`: Dot says it anyway; `nearer`: she pushes it nearer; `dot`: Dot sits down first; `self`: hands off all the while, his knees give; `easySelf`: on Easy whatever his hands do */
-export const SEATS = { off: 150, seat: 30, lands: 3.4, drops: 0.7, near: 56, easyNear: 80, hush: 0.3, sits: 1.6, turns: 0.4, says: 8, nearer: 15, dot: 25, self: 40, easySelf: 50, walks: 75, tall: 0.6 } as const;
+export const SEATS = { off: 150, /** and pushed nearer */ pushed: 104, seat: 30, lands: 3.4, drops: 0.7, near: 92, easyNear: 112, hush: 0.3, sits: 1.6, turns: 0.4, says: 8, nearer: 15, dot: 25, self: 40, easySelf: 50, walks: 75, tall: 0.6 } as const;
 export class Sits implements GuardRound {
   t = 0; /** since the round had him, the opening and the end too (s) */ up = 0; side: -1 | 0 | 1 = 0; x = 0; k: 'stands' | 'walks' | 'turns' | 'sits' = 'stands'; s = 0; by = 0; dot = 0; private at = 0; private from = 0; private to = 0; private moved = false; private idle = 0;
   constructor(readonly easy: boolean) {}
@@ -119,11 +119,12 @@ export class Sits implements GuardRound {
     if (this.k === 'walks') { if (Math.abs(this.x - h.x) < 3) { this.k = 'turns'; this.s = 0; } return; }
     if (this.k === 'turns') { if (this.s >= S.turns) { this.k = 'sits'; this.s = 0; tell.got(); } return; }
     if (this.k === 'sits' || !this.landed) return;
-    this.by = stops && Math.abs(h.x - this.x) < (this.easy ? S.easyNear : S.near) ? this.by + dt : 0;
+    // (who stops by it wants it; who walks to and fro about it wants it too, and his thumb is only late. Who runs by has forgotten it a moment after)
+    this.by = h.grounded && Math.abs(h.x - this.x) < (this.easy ? S.easyNear : S.near) ? this.by + dt * (stops ? 1 : 0.6) : Math.max(0, this.by - dt * 0.4);
     if (this.by >= S.hush || T >= S.says) tell.cue('sit');
     this.at = this.moved && stops && Math.abs(h.x - this.tall) < 44 ? this.at + dt : 0; if (this.at >= S.tall) tell.cue('tall');
-    // (a little nearer: to a hand's breadth from him, and never on the other one)
-    if (T >= S.nearer && this.to === this.from && Math.abs(h.x - this.x) > 130) { const d = this.x > h.x ? 1 : -1, x = Math.max(TEA.x0 + 50, Math.min(TEA.x1 - 50, h.x + d * 96)); this.to = Math.abs(x - this.tall) < 100 ? this.tall + this.side * 100 : x; tell.cue('nearer'); }
+    // (a little nearer: as far as the table, and no further)
+    if (T >= S.nearer && this.to === this.from && Math.abs(h.x - this.x) > 130) { this.to = CX + this.side * S.pushed; tell.cue('nearer'); }
     if (this.to !== this.from) { const u = Math.min(1, (T - S.nearer) / 1.1); this.x = this.from + (this.to - this.from) * u * u * (3 - 2 * u); }
     if (T >= S.dot) { if (!this.dot) tell.cue('first'); this.dot += dt; }
     if (this.by >= S.sits) { this.k = 'turns'; this.s = 0; } else if (h.grounded && ((T >= S.self && this.idle > 3) || (this.easy && T >= S.easySelf))) { this.k = 'walks'; this.s = 0; }
@@ -207,8 +208,9 @@ const lets = new WeakMap<Guardian, { y: number; left: number; was: boolean; on: 
 export const shelf = (n: number, need: number, wide: boolean): { x: number; y: number; k: number } => { if (!wide) return { x: CX + (n - (need - 1) / 2) * 40, y: SHELF, k: 0.9 }; const l = Math.ceil(need / 2), left = n < l, m = left ? l : need - l, i = left ? n : n - l; return { x: (left ? TEA.x0 + 62 : TEA.x1 - 62) + (i - (m - 1) / 2) * 29, y: TEA.tops[2] - 78, k: 0.68 }; };
 export const HOSTESS: GuardianCast = {
   rounds: (row, easy) => { warmDot(); return row.rounds.map((_, i) => (i === 2 ? new Sits(easy) : new Pours((easy ? POURS.easy : POURS.normal)[i], easy, i > 0))); },
-  mouth: (g) => { const H = hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70 }; return { x: H.x, y: H.y - 108, head: { x0: H.x - 74, x1: H.x + 74, y: H.y } }; },
-  look: (_g, _p, v) => ({ x0: TEA.x0, x1: TEA.x1, y0: v.w > v.h ? F - 374 : SHELF - 34, y1: F + (v.w > v.h ? 30 : 40), wide: 1.9, still: 'both', ...(v.w > v.h ? {} : { foot: 0.66 }), rate: 3 }),
+  mouth: (g) => { const H = hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70 }; return { x: H.x, y: H.y - 108, /* (beside her, and high: under it lies the end she pours at) */ head: { x0: H.x - 74, x1: H.x + 74, y: H.y - (seated(g) ? 20 : 78) } }; },
+  // (sideways as near as it goes: the box is what `near` can hold, bossCamera.ts nearHolds; under the hearts there is still room for her, the shelves and him on the top table)
+  look: (_g, _p, v) => (v.w > v.h ? { x0: TEA.x0, x1: TEA.x1, y0: F - 239, y1: F + 26, near: true, still: 'both', rate: 3 } : { x0: TEA.x0, x1: TEA.x1, y0: SHELF - 34, y1: F + 40, wide: 1.9, still: 'both', foot: 0.66, rate: 3 }),
   tugs: true,
   // (a pull down lets him through the table he stands on; the lowest too, on to the floor)
   steps(dt, host, g) {
@@ -246,7 +248,7 @@ export const HOSTESS: GuardianCast = {
     if (e.what === 'got') sound.playRoadStep([0, 2, 4, 7, 9, 12][Math.min(5, g.have - 1)]); else if (e.what === 'miss') { sound.playStoneSigh(); if (e.cost === 'heart') host.shake(0.15); } else if (e.what === 'won') sound.playRoadStep(12);
   },
   knows(g: Guardian, h: GuardHim): GuardDoes {
-    if (g.part !== 'plays') return { off: true }; const z = seated(g); if (z) return !z.landed || Math.abs(z.x - h.x) < 24 ? {} : { goes: z.x > h.x ? 1 : -1 };
+    if (g.part !== 'plays') return { off: true }; const z = seated(g); if (z) return !z.landed || Math.abs(z.x - h.x) < 50 ? {} : { goes: z.x > h.x ? 1 : -1 };
     const r = g.round as Pours, k = r.open[0]; if (r.holds) return { jump: true }; if (!k) return {};
     const top = TEA.tops[k.p.table], below = h.y > top + 40, above = h.y < top - 40, in_ = h.x > TEA.left + 6 && h.x < TEA.right - 6, goes = (d: number): GuardDoes => (Math.abs(d) < 12 ? {} : { goes: d > 0 ? 1 : -1 }), end = k.way > 0 ? TEA.right - 24 : TEA.left + 24;
     if (!h.grounded) return goes(end - h.x); if (below) return in_ ? { jump: true } : goes(CX - h.x); if (above) return { pull: true }; return goes(end - h.x);
