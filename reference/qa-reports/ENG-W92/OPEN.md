@@ -49,7 +49,7 @@ World 9's note, "Through the door", belongs to 9-2 since finds.ts was written. I
 Every hand, by finger or without a page, now fails after 20 s without a new floor or hole. That alarm found the second one.
 
 ## Rules other people's tests hold it to
-`petals.test.ts`: only the chimney petals he is sure to meet count (`risePetals`), and the one before the roof on 40 is promised on Normal only. `safeStart.test.ts`: walls on both sides count as a safe start (`walled`). `easyMode.test.ts`: the piece says `neverOnEasy`, its hearts are on Normal only.
+`petals.test.ts`: only the chimney petals he is sure to meet count (`risePetals`); under the friend's roof none is promised. `safeStart.test.ts`: walls on both sides count as a safe start (`walled`). `easyMode.test.ts`: the piece says `neverOnEasy`, its hearts are on Normal only.
 
 ## Open
 1. No ear, no child and no phone has been at it.
