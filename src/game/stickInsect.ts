@@ -16,8 +16,8 @@ import { PHYS } from './physics.ts';
 
 /** where he has to be as one comes */
 export type Side = 'over' | 'under' | 'hat' | 'both' | 'tail' | 'three' | 'four';
-/** SO MANY IN A ROW FOR ONE STEP, over and under by turns, the first on the side he is on (READ-1 and the lead, 12-28: a thumb that held right and tapped every two or three seconds came to the door without looking): she takes the step once he has let them all by */
-export const inRow = (q: Side | undefined): number => (q === 'three' ? 3 : q === 'four' ? 4 : 1);
+/** SO MANY IN A ROW FOR ONE STEP, over and under by turns, the first on the side he is on (READ-1 and the lead, 12-28: a thumb that held right and tapped every two or three seconds came to the door without looking): she takes the step when they are all by, and each row has cost him a heart at the most */
+export const inRow = (q: Side | undefined, easy = false): number => (q === 'three' || (q === 'four' && easy) ? 3 : q === 'four' ? 4 : 1);
 export interface StickRow {
   /** which of the level's marked branches it is */
   branch: number;
@@ -42,8 +42,8 @@ export const STICK = {
   first: 0.35, rest: 0.25,
   /** an ember comes out so far past its head (px), so fast (px/s): whoever stands at its very head sees it itself 0.7 s and more before it is at him, upright too, and its glow long before (the lead, 12-28) */
   ahead: 156, speed: 225, /** its glow is so much shorter than any other's (s): one hardly waits for it, and still sees it in time */ sooner: 0.3,
-  /** in a row the next comes so long after the last (s): he has time to see each and turn for each, and no thumb that taps every 1.5 s or slower, whatever it begins with, meets four of them */
-  row: 0.85,
+  /** in a row each is at him so long after the last (s): he has time to turn for each, and no thumb that taps every 1.5 s or slower, whatever it begins with, meets four of them. Their stars stand so far behind each other (px), and the picture holds so much before her head for them (px). When a row is by she laughs, so long (s): a breath */
+  row: { normal: 0.85, easy: 1.1, apart: 44, sees: 330 }, breath: 1, /** ... and a heart from her is with him in so long (s) */ gift: 0.6,
   /** it giggles so long, then it steps so long (s); the next one sets off as it steps, and where it runs on the same side as the last, at once, with no glow: nobody waits, and he is out of its way already */
   giggles: 0.15, step: 0.5,
   /** hit once at a step: the next one glows so much longer (s); so often or oftener: so much longer (s) */
@@ -127,7 +127,7 @@ export function stepStick(s: Stick, r: StickRow, dt: number, on: boolean, behind
       // (he has got off: one that goes by him there tickles nobody, and nothing waits for it. A hop is not off)
       if (s.off > STICK.gone || s.t > 9) go('waits');
       return null;
-    case 'giggles': if (s.t >= STICK.giggles) { s.from = s.dx; go('steps'); return 'step'; } return null;
+    case 'giggles': if (s.t >= (inRow(steps[s.k]) > 1 ? STICK.breath : STICK.giggles)) { s.from = s.dx; go('steps'); return 'step'; } return null;
     case 'steps': case 'back': {
       const T = s.phase === 'back' ? STICK.back : s.k < s.won ? STICK.again : STICK.step, way = s.phase === 'back' ? -1 : 1;
       s.dx = s.from + way * stride * smooth(s.t / T);

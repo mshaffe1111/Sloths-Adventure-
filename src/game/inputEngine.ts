@@ -89,6 +89,8 @@ export class InputEngine {
   /** ... one is on its way down that may yet be a pull */
   public pullBegins: (() => boolean) | null = null;
   public triggerPull(home = false) { if (!this.pulls) return; this.fresh(); this.pullAsk = home ? 'home' : 'pull'; }
+  /** ... has one been asked for, and the engine has not looked yet? */
+  public pullAsked(): boolean { return this.pullAsk === 'pull'; }
   /** `home`: it may only be a thumb that comes back from its own flick up */
   public takePull(): false | 'pull' | 'home' { const q = this.pullAsk; this.pullAsk = false; return q; }
   public triggerBranch(way: BranchWay) {

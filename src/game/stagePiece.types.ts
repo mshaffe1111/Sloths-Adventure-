@@ -110,6 +110,8 @@ export interface PieceHost {
    * a host that has no guide (a test's)
    */
   say?(text: string): void;
+  /** ENG-W9FIRE: he has a heart back, from somebody, at (x, y), as from one he picks up */
+  heart?(x: number, y: number): void;
   /** he has caught a petal of the piece's own, at (x, y): it counts, sounds and shows its number as any petal does. `row` (1, 2, 3 …): it is one of many
    *  that hang in a row, and counts plain: 100, no chain feeds on it or is fed by it; its note is its place in the row. Unset on a test's host */
   petal?(x: number, y: number, row?: number): void;
@@ -131,6 +133,8 @@ export interface PieceHost {
   readonly pulled?: boolean;
   /** [ENG-W9FIRE] ... or a finger is on its way down that may yet pull him */
   readonly pulling?: boolean;
+  /** ENG-W9FIRE: a thumb has asked for a hop, or a pull for a duck, since the last step, and he has not begun it yet */
+  readonly ordered?: 'hop' | 'duck' | null;
   /** shake the view (0..1 added to the camera's trauma, which dies away by itself; the player's shake setting scales it) */
   shake(n: number): void;
   /**

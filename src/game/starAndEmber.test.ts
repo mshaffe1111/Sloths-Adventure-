@@ -14,9 +14,11 @@ function plays(set: 'normal' | 'easy', o: { after?: number; cone?: number }): { 
   const r = chairToy(LEVEL_93, level93Layout, set), e = r.e, hand = handFor('child'), P = e.pieces.filter((q: { kind: string }) => q.kind === 'emberBranch' || q.kind === 'stickInsect') as unknown as Array<EmberBranchPiece | StickInsectPiece>, seen = new Map<Fire, { at: number; out: boolean }>(); r.safe = false; let n = 0, due = 0, taps = 0;
   while (!won(e as never) && n++ < 30 * 260) {
     const t = n / 30, p = r.p, list = P.flatMap((q) => q.fires.list);
+    // (a row shows all its stars at once: he answers them as he counts them, the nearest first, one tap for each and never two in one)
+    list.sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x)); const busy = () => due > 0 || [...seen.values()].some((s) => s.at > t && s.at < Infinity);
     for (const q of list) {
-      let s = seen.get(q); if (!s && (q.spec.side < 0) === !!p.hanging && (p.x - q.x) * Math.sign(q.vx) > 0 && p.clawTurn === undefined && !(e as unknown as { clawNext: unknown }).clawNext) seen.set(q, (s = { at: o.after === undefined ? Infinity : t + o.after, out: false })); if (!s) continue;
-      if (q.phase === 'fly' && !s.out) { s.out = true; if (o.cone !== undefined) s.at = t + o.cone; } if (t >= s.at) { s.at = Infinity; if (!q.past && (q.spec.side < 0) === !!p.hanging) due++; }
+      let s = seen.get(q); if (!s && !busy() && (q.spec.side < 0) === !!p.hanging && (p.x - q.x) * Math.sign(q.vx) > 0 && p.clawTurn === undefined && !(e as unknown as { clawNext: unknown }).clawNext) seen.set(q, (s = { at: o.after === undefined ? Infinity : t + o.after, out: false })); if (!s) continue;
+      if (q.phase === 'fly' && !s.out) { s.out = true; if (o.cone !== undefined) s.at = t + o.cone; } if (t >= s.at && (q.past || (!due && (q.spec.side < 0) === !!p.hanging && p.clawTurn === undefined))) { s.at = Infinity; if (!q.past) due++; }
     }
     // (with nothing about he comes up again by himself, where he has to)
     const pad = hand(e as never) as { punch?: boolean }, quiet = !list.some((q) => q.phase !== 'gone' && !q.past), punch = due > 0 || (quiet && !!pad.punch); if (due) { due--; taps++; } r.frame({ ...pad, punch }); if (p.hp < 3) p.hp = 5;
