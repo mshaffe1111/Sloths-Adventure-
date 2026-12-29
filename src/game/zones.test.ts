@@ -4,6 +4,7 @@ import { mothRides } from './mothReach.ts';
 import { boughY } from './nightTree.ts';
 import type { NightTreeLaid } from './pieces/nightTreePiece.ts';
 import { DREAM, type DreamRow } from './dream.ts';
+import type { BehindRow } from './behindHim.ts';
 import type { HomeRow } from './homeFlowers.ts';
 import type { SunLaid } from './pieces/sunPiece.ts';
 import { SUN } from './sunLeaves.ts';
@@ -160,7 +161,8 @@ const FIRE_ROWS: typeof NIGHT_ROWS = {
   // (9-3: the branches a tap flips him on, and he comes up on each)
   clawRoots: { kind: 'burning branch', at: (r: ReadonlyArray<{ x0: number; x1: number; y: number; tap?: unknown }>) => r.filter((q) => q.tap).map((q) => ({ x0: q.x0, x1: q.x1, top: q.y, bottom: q.y })) },
   lampRoad: { kind: 'lamp road', at: (r: { stands: ReadonlyArray<{ x0: number; edge: number; floor: number }> }) => r.stands.map((q) => ({ x0: q.x0, x1: q.edge, top: q.floor, bottom: q.floor })) },
-  behind: { kind: 'who follows him', at: (r: { row: { knots: ReadonlyArray<{ x: number; floor: number }> } }) => r.row.knots.map((q) => ({ x0: q.x - 20, x1: q.x + 20, top: q.floor, bottom: q.floor })) },
+  // (9-8: at every knot the thread is tied to him, and there what follows him sets out; only where there is a lantern for it to light)
+  behind: { kind: 'who follows him', at: ({ row }: { row: BehindRow }) => (row.lanterns.length ? row.knots.map((q) => ({ x0: q.x - 30, x1: q.x + 30, top: q.floor, bottom: q.floor })) : []) },
 };
 const nightLaid = (s: object, rows = NIGHT_ROWS): Array<Place & { kind: string }> => Object.entries(rows).flatMap(([row, q]) => { const v = (s as Record<string, unknown>)[row]; return v ? q.at(v as never).map((k) => ({ ...k, kind: q.kind })) : []; });
 /** the pieces of `kind` (DIRECT_PIECE_ROWS) in the BUILT stage, by its list of the row's name */
@@ -304,6 +306,13 @@ test("World 7's stone counts where he can come to it, and nothing else does: eac
       platforms: [...s.platforms, { ...s.platforms[0], id: -7, y: s.platforms[0].y - up }], cracks: at.cracks?.map((c) => ({ ...c, tile: -7 })), chairWalls: at.chairWalls?.map((c) => ({ ...c, row: { ...c.row, floor: c.row.floor - up } })),
       heads: at.heads?.map((h) => ({ ...h, path: h.path.map((f) => ({ ...f, y: f.y - up })) })), rollers: at.rollers?.map((r) => (r.edges ? { ...r, edges: { ...r.edges, base: r.edges.base - up } } : r)), golemHalls: at.golemHalls?.map((h) => ({ ...h, y: h.y - up })),
     }), [], `${l.id} (${d}): out of his reach`);
+  }
+});
+
+test('9-8: he comes to every knot of it; and with nothing for it to light, it is no thing of its own', () => {
+  for (const d of ['normal', 'easy'] as const) {
+    const s = generateStage(levels.find((l) => l.id === '9-8')!, d), reach = validateStage(s).reachableIds, w = s.behind!, own = (more: object) => handLaid({ ...s, ...more } as typeof s, reach).filter((q) => q.kind === FIRE_ROWS.behind.kind);
+    assert.equal(own({}).length, w.row.knots.length, d); assert.deepEqual(own({ behind: { ...w, row: { ...w.row, lanterns: [] } } }), [], d);
   }
 });
 

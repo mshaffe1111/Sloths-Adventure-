@@ -293,6 +293,8 @@ export const TUNING = {
   sideMs: 80,
   /** … and, while he climbs, one that went this far across in its last moments (px in 150 ms): a thumb held up or down leans slowly, one that pushes goes */
   sideGoPx: 12,
+  /** a thumb that landed so lately (ms) and goes to the side means it (between vines side by side) */
+  freshMs: 700,
   /** a standing flick leaning this far off straight up (degrees) carries him that way at LEAN_SPEED of a run (Matt, CT-27) */
   slantDeg: 35,
   /** a straight flick up on a vine climbs on this long after its finger lifts (ms): about 55 px, a flick's worth (CT-5) */
@@ -370,6 +372,8 @@ export interface GestureEnv {
   pulls?(): boolean;
   /** he holds a wall of a hall he dug (dugHall.ts): the way on lies round its foot and along its roof as often as up it, so a plain push sideways counts (sidePush) */
   onDug?(): boolean;
+  /** he climbs one of several vines side by side: a plain push takes the next in his other hand, so there too it is told by its way (sidePush); only a quick one was, and of a child's calm pushes six in ten did nothing (ENG-W5D, 12-29) */
+  onField?(): boolean;
   /** who owns the thumbs now (thumbs.ts), or null: while somebody does, every finger is its and nothing here is said */
   thumbs?(): ThumbReader | null;
   /**
@@ -1292,7 +1296,11 @@ export class TouchGestures {
   }
   private rests(f: Finger) { f.rx = f.x; f.ry = f.y; f.sideT = NaN; }
   /** he holds a wall he dug, and ONLY there is a push told so: on a tree, a vine or a liana a resting thumb that rolls 18 px must not drop him (READ-1 on 5-2 and 1-5; the lead, 12-24), they keep trunkSide's distances */
-  private still(): boolean { return this.vine() && !!this.env?.onDug?.(); }
+  private still(): boolean {
+    if (!this.vine()) return false; if (this.env?.onDug?.()) return true;
+    // (and between vines side by side, of a thumb that has just landed: it pushes. One that lies there and rolls does not mean the next vine)
+    const m = this.env?.onField?.() ? this.mover() : undefined; return !!m && (this.heldDir !== 'none' || this.now - m.t0 < TUNING.freshMs);
+  }
 
   private setDir(d: 'left' | 'right' | 'none') {
     if (d === this.heldDir) return;

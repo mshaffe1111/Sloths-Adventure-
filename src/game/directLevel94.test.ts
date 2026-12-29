@@ -28,5 +28,5 @@ test('the third star: a flower out of each of the seven lanterns; one left dark,
   assert.equal(calculateLevelStars(900, c.timeLimit, 1, 1, 0), 3); assert.equal(calculateLevelStars(900, c.timeLimit, 1, 0, 0), 2);
 });
 test("Dot's two lines stand in her list, to the letter, and the old one does not", () => {
-  const mine = DOT_LINES.filter((q) => q[1] === ID); assert.deepEqual(mine.map((q) => q[5]), [WORDS_94.copies, WORDS_94.tap]);
+  const mine = DOT_LINES.filter((q) => q[1] === ID); assert.deepEqual(mine.map((q) => q[5]), [WORDS_94.copies, WORDS_94.behind, WORDS_94.tap]);
 });
