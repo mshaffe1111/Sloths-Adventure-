@@ -74,3 +74,9 @@ By touch, stepped clock, Normal, both ways up; picture `pics/ferry-played.jpg`. 
 
 ## S-1, rounds one and two (Sat 12-26, 3:55 PM)
 All of it in `s1-hedge.md`. It stands on the guardians' tree 31740772c as one commit, 4c794b9fb31d964e2a4f211a5473c96b9b2dbddb: check THAT out to play it. The tip of this branch only carries papers and a merge nobody has run whole: never ship or build on it. (What is said above about round one's tree 9b9836c47 is past.)
+
+## 2-10, the Ferry, whole in gray (t-direct-64 at 564869150), played Tue 12-29 before reading its notes
+By touch, stepped clock, Normal. Rounds two and three; round one not again. Not played: Easy, real time, sound, a real thumb. Pictures `pics/ferry-2-close.jpg`, `pics/ferry-3-level.jpg`.
+- **The bite: YES, cured.** He turns his head back, Pokey is gone in the jaws, "Ptoo! Still fur."
+- **Round two, does close make the bite bigger? Seen: YES** (the mouth opens twice as wide, he flies to the liana: the best moment of it). **Learned: not sure.** The first great bite comes at 12 s and the next 10 to 11 s later, with two plain tips between that earn nothing. And "Come closer" comes first while the next bite is a plain one that swallows whoever obeys.
+- **Round three: FUN once understood, but a stranger does not get in.** Who stands still sees nothing for 20 s: one villager hidden behind Pokey, no wave. Going to the other side it is charming, three hats aboard. That a wave wants him level is not to be seen before the heart is gone.
