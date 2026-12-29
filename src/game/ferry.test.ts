@@ -115,8 +115,8 @@ test('WHOEVER IS THROWN AND HOLDS THE LIANA HAS HIS LAMP, however hard the bite 
 test('ROUND TWO begins with what it is about: Dot says the goal, he asks him closer, and the first thing that happens is the great bite, a long one; no tip before it (W8-PITCH-2: "his stranger went close as told and was swallowed")', () => {
   for (const set of ['normal', 'easy'] as const) { const r = play(set, () => 0, 12, 2), first = r.pc.said.find((l) => l.what === 'gape' || l.what === 'tell')!; assert.equal(first.what, 'gape'); const slam = r.pc.said.find((l) => l.what === 'slam')!; assert.ok(first.t > 4 && first.t < 9, `${first.t}`); assert.ok(slam.t - first.t >= 2.7); }
 });
-test('ROUND THREE for who only stands there: the first wave comes all the same, soon after the first of them is aboard, costs a splash and no heart; and nobody who comes aboard stops on his spot (W8-PITCH-2)', () => {
-  for (const at of [-185, 0, 150]) { let near = 0; const r = play('normal', (_f, s) => (Math.abs(s - at) < 14 ? 0 : s < at ? 1 : -1), 16, 3, (T, f) => { const s = f.s(T.sim.p.x); near = f.guests.some((g) => g.swims <= 0 && Math.abs(g.s - s) < 16) ? near + 1 / 30 : 0; assert.ok(near < 1.6, `from ${at}: one stands on his spot`); }); const w = r.pc.said.find((l) => l.what === 'wave'); assert.ok(w && w.t < 13, `${at}: ${w?.t}`); assert.equal(r.C.misses, 0); }
+test('ROUND THREE for who only stands there: the first wave comes all the same, soon after the first of them is aboard, costs a splash and no heart (the free one); and nobody who comes aboard stops on his spot (W8-PITCH-2)', () => {
+  for (const at of [-185, 0, 150]) { let near = 0; const r = play('normal', (_f, s) => (Math.abs(s - at) < 14 ? 0 : s < at ? 1 : -1), 16, 3, (T, f) => { const s = f.s(T.sim.p.x); near = f.guests.some((g) => g.swims <= 0 && Math.abs(g.s - s) < 16) ? near + 1 / 30 : 0; assert.ok(near < 1.6, `from ${at}: one stands on his spot`); }); const w = r.pc.said.find((l) => l.what === 'wave'); assert.ok(w && w.t < 13, `${at}: ${w?.t}`); assert.equal(r.C.hearts, 0); assert.equal(r.lost, 0); }
 });
 test('NEARER IS HARDER, SEEN BEFORE IT HAPPENS: between the tips his jaw opens with every step he comes nearer, and closes as he walks away (the lead, 12-29)', () => {
   const jaws = (s: number) => { const f = new Ferry(FERRY_LAID, 2); for (let i = 0; i < 40; i++) f.step(1 / 30, { x: FERRY_LAID.x + s, on: true }); assert.ok(f.asks); return f.jaws; }, at = [-150, -40, -10, 20, 50, 80].map(jaws); for (let i = 2; i < at.length; i++) assert.ok(at[i] > at[i - 1] + 0.05, `${at}`); assert.ok(at[0] < 0.1);
@@ -135,4 +135,10 @@ test('THE VILLAGE DRIFTS BY in paint while he swims and never while he lies stil
   const gray = guardianToy(FERRY_TOY, ferryLayout, 'normal'); for (let i = 0; i < 60; i++) gray.sim.frame({ right: true }); assert.equal(gray.q.drifts(), 0); const other = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'); for (let i = 0; i < 60; i++) other.sim.frame({}); assert.equal(other.q.drifts(), 0);
   // (the engine's one line: with it dead the backdrop stands)
   assert.match(readFileSync(new URL('./engine.ts', import.meta.url), 'utf8'), /renderScenery\(ctx, world\.id, this\.camera\.x - shakeX \+ this\.pieces\.reduce\(\(k, q\) => k \+ \(q\.drifts\?\.\(\) \?\? 0\), 0\),/);
+});
+test('ROUND THREE COSTS A CARELESS ONE HIS HEART: who keeps him level but sleeps through the waves gets a splash from the first and loses exactly one heart; on Easy none', () => {
+  for (const set of ['normal', 'easy'] as const) { const r = play(set, (f, s) => { const w = f.guests.reduce((q, z) => q + (z.swims > 0 ? 0 : FERRY.each[set] * z.s), 0), to = f.wave !== null && f.wave > 0 ? -60 : Math.max(-185, Math.min(160, -w)); return Math.abs(s - to) < 14 ? 0 : s < to ? 1 : -1; }, 90, 3); assert.ok(r.won, set); assert.equal(r.lost, set === 'normal' ? 1 : 0, `${set}: ${r.C.misses} misses`); }
+});
+test('THE END READS: rolled over he floats with his head up, his cheek and grin over the water', () => {
+  const f = new Ferry(FERRY_LAID, 3); f.give(); for (let i = 0; i < 150; i++) f.step(1 / 30, { x: FERRY_LAID.x, on: true }); assert.ok(f.angle < (-9 * Math.PI) / 180, `${f.angle}`); const grin = FERRY_LAID.y + 128 + 200 * Math.tan(f.angle); assert.ok(grin < FERRY_LAID.water, `his chin at ${Math.round(grin)}, the water at ${FERRY_LAID.water}`);
 });

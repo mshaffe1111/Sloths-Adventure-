@@ -6,6 +6,7 @@
 import AT from '../../assets/w2-ferry/crocus.json' with { type: 'json' };
 import { PartSheet, type Part } from '../partSheet.ts';
 import { FERRY } from '../ferry.ts';
+import { glowPic } from '../glow.ts';
 import { stamp } from '../openWaterArt.ts';
 
 type G = CanvasRenderingContext2D;
@@ -20,7 +21,7 @@ export interface CrocusPose {
   /** his head turned back, 0 to 1; how far the jaws stand open; how much it shakes */ face: number; jaws: number; shake: number;
   /** his eye: to Pokey (world px), wide for a fright, shut */ look: number; mood: 'sees' | 'wide' | 'shut';
   /** his crown: on him; how high it hops over his brow, and how it turns there */ crowned: boolean; hop: number; spin: number;
-  /** he has rolled over, 0 to 1 */ over: number;
+  /** he has rolled over, 0 to 1 */ over: number; /** his feet, how far they are swung now (radians) */ paddles: number;
   /** the line his tail lies along, from its end to its root, world px */ tail: ReadonlyArray<readonly [number, number]>;
 }
 /** HIS EYE: on the phone it says when he bites, so it is larger than a crocodile's */
@@ -51,9 +52,9 @@ export function tailLine(x: number, y: number, angle: number, lies: (x: number) 
 }
 export function drawCrocus(c: G, p: CrocusPose): boolean {
   if (!CROCUS_ART.load()) return false; const A = CROCUS_ART, F = FERRY;
-  if (p.over >= 0.5) { c.save(); c.translate(p.x, p.y); c.scale(1, Math.max(0.05, 2 * p.over - 1)); A.put(c, 'over', 0, 0); c.restore(); return true; }
+  if (p.over >= 0.5) { c.save(); c.translate(p.x, p.y); c.rotate(p.angle); shine(c, 205, 18, 175, 105, 0.95 * (2 * p.over - 1)); c.scale(1, Math.max(0.05, 2 * p.over - 1)); A.put(c, 'over', 0, 0); c.restore(); return true; }
   c.save(); c.translate(0, 0); if (p.over > 0) { c.translate(0, p.y + 100); c.scale(1, 1 - 2 * p.over * 0.95); c.translate(0, -p.y - 100); }
-  tail(c, p.tail); c.translate(p.x, p.y); c.rotate(p.angle); A.put(c, 'body', 0, 0);
+  tail(c, p.tail); c.translate(p.x, p.y); c.rotate(p.angle); for (const [n, x, y, k] of [['pawB', -140, 70, 1], ['pawF', 46, 76, -1]] as const) { c.save(); c.translate(x, y); c.rotate(p.paddles * k); A.put(c, n, -x, -y); c.restore(); } A.put(c, 'body', 0, 0);
   const back = p.face >= 0.5, turn = Math.max(0.1, Math.abs(1 - 2 * p.face)), lifts = back ? Math.max(0, Math.sin(p.angle)) * F.neck * 0.5 : 0, crown = (at: readonly [number, number, number]) => { if (!p.crowned) return; c.save(); c.translate(at[0], at[1] - p.hop); c.rotate(at[2] + p.spin); A.put(c, 'crown', 0, 0); c.restore(); };
   if (back) {
     c.save(); c.translate(206, 44); c.scale(0.55 + 0.45 * turn, 1); c.translate(-206, -44); c.translate(0, -lifts * 0.55); A.put(c, 'neck', 0, 0); c.restore();
@@ -73,6 +74,15 @@ export function drawBough(c: G, x0: number, x1: number, y: number, at: number): 
 /** lily pads on the water, going by: that is how one sees that he swims */
 export function drawPads(c: G, x0: number, x1: number, level: (x: number) => number, ran: number, t: number, clear: readonly [number, number]): void {
   if (!CROCUS_ART.load()) return; const step = 210; for (let i = Math.floor((x0 + ran) / step) - 1; i * step - ran < x1 + 60; i++) { const h = ((i * 7919) % 97 + 97) % 97, x = i * step - ran + h; if (h % 5 === 0 || (x > clear[0] && x < clear[1])) continue; const y = level(x) + 10 + (h % 3) * 9; c.save(); c.translate(x, y); c.rotate(0.05 * Math.sin(t * 1.4 + i)); c.scale(h % 2 ? 1 : -1, 1); CROCUS_ART.put(c, h % 4 ? 'pad' : 'padB', 0, 0, 0.9 + (h % 3) * 0.14); c.restore(); }
+}
+/** a calm bright place in the evening behind his head, so that nothing grows out of his grin: one soft picture, made once */
+function shine(c: G, x: number, y: number, rx: number, ry: number, a: number): void { if (a <= 0 || typeof document === 'undefined') return; const pic = glowPic('#ffe2ae'); c.save(); c.globalAlpha = Math.min(1, a); for (const k of [1, 0.8]) c.drawImage(pic, x - rx * k, y - ry * k, rx * 2 * k, ry * 2 * k); c.restore(); }
+/** WHAT LIES ON THE BED of his river: a jetty that sank, a mailbox, the village's old bell, weeds, and the king's own throne; and an otter on its way, faster when he slams down */
+export function drawDeep(c: G, x0: number, x1: number, water: number, foot: number, ran: number, fled: number, t: number): void {
+  if (!CROCUS_ART.load() || foot < water + 120) return; const bed = water + 470, span = 1900, A = CROCUS_ART, H = [['weed', 60, 20], ['throne', 215, 0], ['weedB', 330, 14], ['jetty', 560, 24], ['weed', 700, 10], ['bell', 830, 4], ['weedB', 960, 16], ['mailbox', 1110, 0], ['weed', 1230, 18], ['banner', 1400, 0], ['weedB', 1500, 8], ['weed', 1740, 16]] as const, at = (q: number, w: number) => x0 - w + ((((q - x0 + w) % span) + span) % span);
+  c.fillStyle = '#2f6167'; c.beginPath(); c.moveTo(x0 - 60, foot + 4); for (let x = Math.floor(x0 / 30) * 30 - 60; x <= x1 + 60; x += 30) c.lineTo(x, bed - 14 - 13 * Math.sin((x + ran) * 0.009) - 6 * Math.sin((x + ran) * 0.023)); c.lineTo(x1 + 60, foot + 4); c.closePath(); if (foot > bed - 40) c.fill();
+  for (const [i, [n, hx, down]] of H.entries()) { const x = at(1010 + hx - 215 + 0 - ran, 130); if (x > x1 + 130) continue; const sway = n.startsWith('weed') ? 0.05 * Math.sin(t * 0.8 + i) : n === 'jetty' ? 0.16 : n === 'throne' ? -0.07 : 0.1 * ((i % 3) - 1); c.save(); c.translate(x, bed + down); c.rotate(sway); A.put(c, n, 0, 0); c.restore(); }
+  const o = at(700 - ran * 0.8 + fled * 1.5 + t * 34, 90); if (o < x1 + 90) { c.save(); c.translate(o, water + 300 + 26 * Math.sin(t * 0.7)); c.rotate(0.1 * Math.cos(t * 0.7)); c.scale(1, 1 + 0.03 * Math.sin(t * 7)); A.put(c, 'otter', 0, 0); c.restore(); }
 }
 /** a few fish under him, in no hurry; he slams down, and they are off (`fled`: how far they have swum, px; more of it when they are frightened) */
 export function drawFish(c: G, x0: number, x1: number, water: number, ran: number, fled: number, t: number): void {

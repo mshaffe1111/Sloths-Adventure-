@@ -15,6 +15,9 @@ import type { FerryPiece } from '../game/pieces/ferryPiece.ts';
 import type { PageCount, PieceHost } from '../game/stagePiece.types.ts';
 import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
+import { pendingSheets, whenSheetsReady } from '../game/atlasLoader.ts';
+import { setsReady } from '../game/paintedBackdrops.ts';
+import { stageBackdropStem } from '../game/stageBackdrops.ts';
 
 type Setting = 'normal' | 'easy';
 type Now = { s: Setting; r: number };
@@ -32,7 +35,9 @@ export default function App({ painted = false }: { painted?: boolean }) {
     // (his last heart: the engine puts him back at the round's flag by itself; out of lives, the page begins this round again)
     const none = () => {}, again = () => start({ r: pieceOf(engine.current)?.g.i ?? 0 });
     const e = new GameEngine(canvas.current, { ...threadFixtureLevel(FERRY_TOY), unlocked: true }, input, { onProgressUpdate: (_a: number, _b: number, _c: number, h: number) => setHp(h), onDefeat: again, onGameOver: again, onGuide: (text: string, secs: number) => { if (text) { setSays(text); gone.current = clock() + Math.max(2.4, secs || 0); } }, onFatal: none, onWindows: (w: PageCount | null) => setCount(w && { ...w }), onVictory: () => setDone(true) } as unknown as ConstructorParameters<typeof GameEngine>[3]);
-    engine.current = e; startLoaded(e, false); if (r) pieceOf(e)!.resume((e as unknown as Inside).pieceHost, [r]);
+    engine.current = e; if (r) pieceOf(e)!.resume((e as unknown as Inside).pieceHost, [r]);
+    // (nothing opens before its painting is there: as the game's title card waits, stageReady.ts: every sheet that was asked for, and the backdrop)
+    const stem = painted ? stageBackdropStem(FERRY_TOY) ?? 'w2' : null; void Promise.race([Promise.all([whenSheetsReady(pendingSheets(), 25000), stem ? setsReady([stem]) : null]), new Promise((ok) => setTimeout(ok, 25000))]).then(() => { if (engine.current === e) { e.settlePieces(); startLoaded(e, false); } });
   }, [input, painted]);
   React.useEffect(() => {
     bootDone(); start(); let raf = 0;

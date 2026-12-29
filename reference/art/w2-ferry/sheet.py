@@ -15,7 +15,12 @@ def part(n,q,x0=None):
     im=out(q,K); b=im.getbbox(); b=(max(0,b[0]-2),max(0,b[1]-2),min(im.width,b[2]+2),min(im.height,b[3]+2)); PARTS[n]=(im.crop(b),b[0]/K+X0,b[1]/K+Y0)
 # his body, from the tail's root to the fold of the neck; what is behind the root is the tail's
 root=ss((X+224)/16)[...,None]
-part('body',skin(C*root*fold(222,14)))
+LEGS={'pawB':([(-206,78),(-120,78),(-70,96),(-60,150),(-90,190),(-210,190)],(-140,70)),'pawF':([(12,84),(78,84),(84,112),(84,190),(-2,190),(6,130)],(46,76))}   # what paddles, and where it turns
+def leg(p,soft): m=np.zeros((H,W),np.uint8); cv2.fillPoly(m,[np.int32((np.array(p,float)-(X0,Y0))*Z*16)],255,cv2.LINE_AA,4); return cv2.GaussianBlur(m.astype(np.float32)/255,(0,0),soft*Z)[...,None]
+BODYL=skin(C*root*fold(222,14)); off=np.ones((H,W,1),np.float32)
+for p,_ in LEGS.values(): off*=1-leg([(x,max(y,92)) for x,y in p],2.5)
+part('body',BODYL*off)
+for n,(p,_) in LEGS.items(): part(n,BODYL*leg(p,2.))
 part('head',skin(C*(1-fold(206,22))))
 # THE TAIL, straight: its top a line, so that the game can bend it (slice by slice); its root at the right
 def tail():
@@ -40,7 +45,7 @@ if __name__=='__main__':
     # HIS CROWN: the one of the roar, upright, its middle at the foot of the band
     f=np.asarray(cut('roar_024')).copy(); r=f[...,:3].astype(int); sat=r.max(-1)-r.min(-1); yy_,xx_=np.mgrid[0:f.shape[0],0:f.shape[1]]; box=(xx_>=293)&(xx_<=346)&(yy_<=32); band=yy_<=31.5; f[...,3]=np.where(box&band&((sat>30)|(yy_<20)),f[...,3],0); lb,nn=nd.label(f[...,3]>40); big_=np.bincount(lb.ravel())[1:].argmax()+1; f[...,3]=np.where(lb==big_,f[...,3],0); q=put(big(Image.fromarray(f)),(320,27),(0,0),1.5); part('crown',q)
     # THE END: on his back, laughing: his own last frame, without the crown beside him
-    d=np.asarray(cut('defeated_024')).copy(); d[:,306:][...,3]=0; dr=d[...,:3].astype(int); mud=(dr[...,0]-dr[...,1]>14)&(dr[...,0]<134)&(dr[...,0]>50); mud=nd.binary_opening(mud,iterations=1); mud=nd.binary_dilation(mud,iterations=2)&(dr[...,0]-dr[...,1]>4); ys=np.mgrid[0:d.shape[0],0:d.shape[1]]; low=np.interp(ys[1],[0,60,75,110,140,190,215,232,300],[74,66,56,64,70,70,66,80,80]); mud&=ys[0]>low; d[...,3]=np.where(mud,0,d[...,3]); hole=nd.binary_fill_holes(d[...,3]>60)&(np.asarray(cut('defeated_024'))[...,3]>60); d[...,3]=np.where(hole,np.asarray(cut('defeated_024'))[...,3],d[...,3]); lb,nn=nd.label(d[...,3]>60); d[...,3]=np.where(lb==np.bincount(lb.ravel())[1:].argmax()+1,d[...,3],0); q=skin(put(big(Image.fromarray(d)),(150,20),(-20,6),2.02,0)); part('over',q)
+    d=np.asarray(cut('defeated_024')).copy(); d[:,306:][...,3]=0; dr=d[...,:3].astype(int); mud=(dr[...,0]-dr[...,1]>14)&(dr[...,0]<134)&(dr[...,0]>50); mud=nd.binary_opening(mud,iterations=1); mud=nd.binary_dilation(mud,iterations=2)&(dr[...,0]-dr[...,1]>4); ys=np.mgrid[0:d.shape[0],0:d.shape[1]]; low=np.interp(ys[1],[0,60,75,110,140,190,215,232,300],[74,66,56,64,70,70,66,80,80]); mud&=ys[0]>low; d[...,3]=np.where(mud,0,d[...,3]); hole=nd.binary_fill_holes(d[...,3]>60)&(np.asarray(cut('defeated_024'))[...,3]>60); d[...,3]=np.where(hole,np.asarray(cut('defeated_024'))[...,3],d[...,3]); lb,nn=nd.label(d[...,3]>60); d[...,3]=np.where(lb==np.bincount(lb.ravel())[1:].argmax()+1,d[...,3],0); q=skin(put(big(Image.fromarray(d)),(150,20),(-20,6),2.02,0)); over_=q; a_=over_[...,3:]/255; c_=np.where(a_>.004,over_[...,:3]/np.maximum(a_,1e-3),0); l_=c_.max(-1,keepdims=True); c_=np.clip(c_*np.where(l_>46,((np.maximum(l_,1)/255)**.72*255)/np.maximum(l_,1),1),0,255); over_[...,:3]=c_*a_; part('over',over_)   # (one step lighter again: his grin is the joke)
     # THE THREE WHO COME ALONG: the mailman and Gruntlewick as they are painted, and the sloth who builds the raft: the mailman's picture (as the story has it), a straw cap, his one log for the parcel
     t=open(ROOT+'src/game/storyCelData.ts').read()
     def cel(n):
@@ -60,6 +65,11 @@ if __name__=='__main__':
     # OUT OF WORLD 2'S OWN: the long log, its middle (laid side by side, every second one mirrored, it is the bough), and two lily pads that drift by
     lg=Image.open(ROOT+'src/assets/w2-1115/w2-loglong.webp').convert('RGBA').crop((130,0,1180,149)); q=small(lg,50); PARTS['bough']=(q,0,-25)
     for n,f_ in (('pad','w2-pad-small'),('padB','w2-pad-small-sunk')): q=small(Image.open(ROOT+f'src/assets/w2-1115/{f_}.webp').convert('RGBA'),30); PARTS[n]=(q,-q.width/K/2,-16)
+    # WHAT LIES ON THE BED OF THE RIVER, of World 2's own props, sunk: the river's color over it; and an otter, alive
+    pr=Image.open(ROOT+'src/assets/props/w2-props.webp').convert('RGBA'); q_=2048/869; DEEP=np.array((52,108,116),np.float32)
+    def sunk(n,box,h,k=.5):
+        im=pr.crop(tuple(int(v*q_) for v in box)); a=np.asarray(im).copy(); lb,nn=nd.label(a[...,3]>70); keep=np.bincount(lb.ravel())[1:].argmax()+1; m=nd.binary_dilation(lb==keep,iterations=2); a[...,3]=np.where(m,a[...,3],0); im=Image.fromarray(a); im=im.crop(im.getbbox()); q=np.asarray(small(im,h)).astype(np.float32); q[...,:3]=q[...,:3]*(1-k)+DEEP*k; q=Image.fromarray(q.astype(np.uint8),'RGBA'); PARTS[n]=(q,-q.width/K/2,-q.height/K)
+    sunk('throne',(183,3,280,181),190); sunk('banner',(643,0,692,163),170); sunk('jetty',(0,403,240,536),120); sunk('mailbox',(490,533,558,648),96); sunk('bell',(305,656,389,757),92); sunk('weed',(85,0,181,179),170,.6); sunk('weedB',(0,264,102,402),130,.6); sunk('otter',(569,986,694,1069),58,.28)
     # the sheet
     os.makedirs(ROOT+'src/assets/w2-ferry',exist_ok=True); order=sorted(PARTS.items(),key=lambda t:-t[1][0].height); x=y=row=0; WW=2040; pos={}
     for n,(im,ax,ay) in order:
