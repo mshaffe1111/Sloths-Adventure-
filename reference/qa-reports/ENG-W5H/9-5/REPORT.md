@@ -25,20 +25,26 @@
 ## Counted (real engine, model hands, 100 plays each, Normal; `npx tsx tools/engine/play95.ts 100 all`)
 | Hand | Home | Half in | 9 of 10 in | Hearts lost, half / 9 of 10 | 3 or fewer |
 |---|---|---|---|---|---|
-| sure | 100 | 155 s | 211 s | 0 / 1 | 100 |
-| ordinary, finger 0.10 s late | 100 | 200 s | 253 s | 1 / 3 | 100 |
-| late, sees it 0.45 s late | 100 | 169 s | 221 s | 0 / 1 | 100 |
-| child | 100 | 212 s | 281 s | 2 / 4 | 89 |
-| impatient | 100 | 181 s | 240 s | 0 / 2 | 100 |
-| rests, lets go for up to 3.5 s | 100 | 347 s | 433 s | 7 / 10 | 4 |
-| BLIND THUMB | 0 | | | | |
+| sure | 100 | 160 s | 193 s | 0 / 1 | 100 |
+| ordinary, finger 0.10 s late | 100 | 198 s | 248 s | 1 / 3 | 95 |
+| late, sees it 0.45 s late | 100 | 163 s | 205 s | 0 / 1 | 100 |
+| child | 100 | 214 s | 278 s | 2 / 4 | 85 |
+| impatient | 100 | 182 s | 223 s | 0 / 1 | 100 |
+| rests, lets go for up to 3.5 s | 100 | 340 s | 399 s | 7 / 9 | 3 |
+| BLIND THUMB (at 08961bd35) | 0 | | | | |
 
-Easy, 60 plays each: child 60 home, 224 s; finger 0.17 s late 60 home, 200 s; blind 0.
-Counted at 08961bd35; after it the last two hops of the way out became shorter (60 plays then: ordinary 190 s, sure 157).
-With all help on from the first step (40 plays each, on this morning's level): every looking hand home, but one impatient play of 40 on Easy that was still at wall 7 after four minutes. I did not follow that one up.
+Counted at 19781856f. Easy (just before the last road touches): impatient, rests, child 100 of 100 home each, half in 219, 358, 228 s; blind 0 of 60. With all help on from the first step, impatient on Easy: 200 of 200 home (it had been 92 of 100: he jumped on the lump again and again, and it never got away).
+**Not my hand:** ENG-W9FIRE's sloppy thumb on the long road, 100 plays each way up and setting, at 67085b7dd: Normal 99 and 100 home, about 4 hearts there a play; Easy 100 of 100, no heart. The lump is in the picture at least 2.1 s before it has him.
+
+By touch on the built page (`tools/testlink/w95whole.mjs`), no page error in any:
+| Hand | Way up | Home in | Hearts | Build |
+|---|---|---|---|---|
+| child | upright | 211 s | 0 | 67085b7dd |
+| ordinary | sideways | 231 s | 1 | 67085b7dd |
+| sure | upright, sideways | 191 s, 145 s | 0, 1 | f99d5f494 |
 
 ## What a miss costs
-On a road: back on the last plate that held him, a heart on Normal, none on Easy. On the long road's way back the net catches him: one hop, no heart. A life lost: the wall he was at, or the last flag of the road; the long road has one at its turn. A run the phone cut off goes on at the last flag, the walls before it done.
+On a road: back on the last plate that held him, a heart on Normal, none on Easy. (On the walls Easy loses hearts too; so there is one at every flag there, and one for each whole wall.) On the long road's way back the net catches him: one hop, no heart. A life lost: the wall he was at, or the last flag of the road; the long road has one at its turn. A run the phone cut off goes on at the last flag, the walls before it done.
 Help by misses: slower beats, longer holds, stones that stay black; from the first loss on it does not come down on him while he stands; a step that has sunk under him holds twice as long at the next try.
 
 ## Found today, and cured
@@ -61,10 +67,10 @@ Help by misses: slower beats, longer holds, stones that stay black; from the fir
 - No real thumb and no phone has played it.
 - The resting hand loses 7 hearts, half of the time; its lives carry it home.
 - Whether anybody finds the stopwatch: it lies past the turn, and nothing but the hint says so.
-- Wall 8 costs a child most, about 0.7 hearts a play.
+- Wall 8 costs a child most, about 0.8 hearts a play.
 
 ## Pictures
-16, 17 the pyramid; 20, 21 the net, wall 6, the first loss free; 22, 23 the whole way in the real game, both ways up (I set him from place to place there).
+24 a child upright, 25 an ordinary hand sideways, both played whole by touch, a still after each part. 16, 17 the pyramid; 20, 21 the net, wall 6, the first loss free; 22, 23 the whole way in the real game, both ways up (I set him from place to place there).
 
 ---
 
