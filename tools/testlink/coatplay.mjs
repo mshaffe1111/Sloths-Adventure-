@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { coatHand } from './coathand.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const here = path.dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2), dist = path.join(here, 'dist-toy-w96'), out = argv.find((a, i) => !a.startsWith('--') && a !== 'easy' && !['--who', '--from', '--lag', '--seed'].includes(argv[i - 1])) ?? path.join(here, 'coatplay-out');
+const here = path.dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2), dist = path.join(here, `dist-toy-${argv.includes('--page') ? argv[argv.indexOf('--page') + 1] : 'w96'}`), out = argv.find((a, i) => !a.startsWith('--') && a !== 'easy' && !['--who', '--from', '--lag', '--seed', '--page'].includes(argv[i - 1])) ?? path.join(here, 'coatplay-out');
 if (!fs.existsSync(path.join(dist, 'index.html'))) { console.log('no page: python3 tools/testlink/build.py --toy w96'); process.exit(1); }
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2' };

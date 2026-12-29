@@ -3,7 +3,7 @@ import { COAT_TOY, COAT_WAYS, coatToyLayout } from '../game/direct/coatHarness.t
 import type { CoatPiece } from '../game/pieces/coatPiece.ts';
 import { ToyPage, type Toy } from './ToyPage.tsx';
 
-const TOY: Toy = {
+export const TOY: Toy = {
   id: COAT_TOY, ways: COAT_WAYS, lay: (way, setting) => coatToyLayout(setting, way), line: 'Ooh, mud!',
   gone: (pieces) => !!(pieces.find((q) => q.kind === 'coat') as unknown as CoatPiece | undefined)?.log.length,
 };
