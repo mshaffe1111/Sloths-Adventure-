@@ -1,0 +1,4 @@
+upright  hop: right 40 px up in 0.12 s        500:ok   300:ok   200:ok   150:ok   100:ok   60:ok    14 px at  53  answers  144 /  149   up again  367
+upright  hop: second thumb 40 px up           500:ok   300:ok   200:ok   150:ok   100:ok   60:HIT   14 px at  53  answers  181 /  186   up again  467
+sideways hop: right 40 px up in 0.12 s        500:ok   300:ok   200:ok   150:ok   100:ok   60:ok    14 px at  54  answers  145 /  148   up again  367
+sideways hop: second thumb 40 px up           500:ok   300:ok   200:ok   150:HIT  100:ok   60:HIT   14 px at  54  answers  180 /  182   up again  467

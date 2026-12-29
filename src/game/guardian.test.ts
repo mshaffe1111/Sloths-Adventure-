@@ -12,7 +12,8 @@ import { heartRow } from './heartRow.ts';
 import { setIntroCardUp } from './introCard.ts';
 import { bubble } from './pieces/guardianPiece.ts';
 import type { PieceHost } from './stagePiece.types.ts';
-import { endCardAt } from '../toy/endCard.ts';
+import { endCardAt } from '../components/endCard.ts';
+import type { PieceCard } from './stagePiece.types.ts';
 
 const room = (s: Setting, h: GuardHand, o: Parameters<typeof guardianPlay>[4] = {}) => guardianPlay(GUARDIAN_TOY, guardianLayout, s, h, o), way = (s: Setting, h: GuardHand, o: Parameters<typeof guardianPlay>[4] = {}) => guardianPlay(GUARDIAN_WAY, guardianWayLayout, s, h, o);
 const hostOf = (sim: { e: unknown }) => (sim.e as { pieceHost: PieceHost }).pieceHost;
@@ -150,4 +151,17 @@ test('the help line comes again while he still does not do it, for a row that as
   const c = pure({ helpAgain: true }); c.run(1 + GUARD.help.secs + 3); assert.equal(said(c), 1); c.run(GUARD.help.again.secs); assert.equal(said(c), 2); const d = pure({ helpAgain: true }); d.run(1 + GUARD.help.secs + 1); d.run(14); d.got(); d.run(14); assert.equal(said(d), 1);
   // (a new round has its own three)
   const o = pure(); o.run(2); for (let i = 0; i < 4; i++) misses(o, 3); o.run(60); assert.equal(said(o), 1);
+});
+test('ONE CARD FOR ALL GUARDIANS IN THE GAME: who has a line of his own has it over the last picture for GUARD.card, clear of his head, nobody says a word, he is held; and only then is the level won. Who has none is won at once and shows nothing, nor does any other piece (the lead, 12-29)', async () => {
+  const run = (won?: string) => {
+    const T = guardianToy(GUARDIAN_TOY, (s) => { const L = guardianLayout(s), b = L.beats.find((q) => q.guardian)!; b.guardian = { ...b.guardian!, won }; return L; }, 'normal'), e = T.sim.e as unknown as { callbacks: { onCard?: (c: PieceCard | null) => void }; fightWon: boolean; viewCssW: number }, cards: Array<PieceCard | null> = []; e.callbacks.onCard = (c) => cards.push(c);
+    for (let i = 0; i < 40; i++) T.sim.frame({}); assert.equal(T.q.endCard(), null); (T.q.g as unknown as { to(p: string): void }).to('over'); (T.q as unknown as { does(q: readonly GuardEvent[], h: unknown): void }).does([{ what: 'wins' }], (T.sim.e as unknown as { pieceHost: unknown }).pieceHost);
+    const at = e.fightWon; let t = 0, held = true, quiet = true; for (; t < 200 && !e.fightWon; t++) { held &&= T.q.holdsHim(); quiet &&= T.q.hushes(); T.sim.frame({ right: true }); } return { at, t: t / 30, cards, held, quiet };
+  };
+  const his = run('LIGHTS OUT'); assert.equal(his.at, false); assert.ok(Math.abs(his.t - GUARD.card) < 0.1, `${his.t}`); assert.ok(his.held && his.quiet); assert.ok(his.cards.length >= 1 && his.cards.length < 6, `${his.cards.length} times drawn anew`); assert.equal(his.cards[0]!.big, 'LIGHTS OUT'); assert.ok(his.cards[0]!.head!.x1 > his.cards[0]!.head!.x0);
+  const none = run(); assert.equal(none.at, true); assert.deepEqual(none.cards, []);
+  // (8-10 and the others that are in the game: no piece of theirs has a card)
+  const { readdirSync, readFileSync } = await import('node:fs'), dir = new URL('./pieces/', import.meta.url); assert.deepEqual(readdirSync(dir).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts') && /^\s+endCard\(\)/m.test(readFileSync(new URL(f, dir), 'utf8'))), ['guardianPiece.ts']);
+  const { GuardCard } = await import('../components/GuardCard.tsx'), { renderToStaticMarkup } = await import('react-dom/server'), { createElement } = await import('react'), h = renderToStaticMarkup(createElement(GuardCard, { card: { big: 'UPSIDE DOWN', small: 'Crocus Rex', head: { x0: 300, x1: 420, y0: 40 } }, w: 844, h: 390 })); assert.match(h, /<b>UPSIDE DOWN<\/b><span>Crocus Rex<\/span>/); assert.match(h, /left:434px/);
+  assert.match(readFileSync(new URL('../App.tsx', import.meta.url), 'utf8'), /onCard: \(v\) => setPieceCard\(v\)[\s\S]*pieceCard && screen === 'playing' && !reading && <GuardCard card=\{pieceCard\} \/>/);
 });

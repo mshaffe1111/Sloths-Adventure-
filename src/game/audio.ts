@@ -340,6 +340,8 @@ class SoundEngine {
   playGiantFist() { this.c.fx('giantFist'); }
   /** a small stone clicks back into its place [ENG-W5T] */
   playStoneClick() { this.c.fx('stoneClick'); }
+  /** somebody huge sniffs, out of the dark (pieces/tapCoalPiece.ts) [ENG-W9FIRE] */
+  playSniff() { this.c.fx('sniff'); }
   /** what a stone that is somebody says without a word: the giant's laugh (beat by beat), his waking, a small one's grumble, its waking, its going home (audio/stoneVoice.ts) [ENG-W5T] */
   /** the giant asleep: one breath out, soft (pieces/golemPiece.ts) [ENG-W5T] */
   playGiantSleeps() { this.c.fx('giantBreath', 1); }
@@ -373,6 +375,8 @@ class SoundEngine {
   playHeadSnore(n: 0 | 1, loud: number) { const v = Math.round(loud * 9); if (v > 0) this.c.fx('headSnore', n * 10 + v); }
   /** a jackfruit whistling: 0, up and away; else coming down for this many seconds, louder till it lands (pieces/jackfruitPiece.ts) [ENG-W6MUD] */
   playFruitWhistle(secs: number) { this.c.fx('fruitWhistle', Math.round(secs * 10)); }
+  /** steam: 0 a hot foot comes down, small; 1 something cool has him, long (pieces/heatPiece.ts) [ENG-W9HEAT] */
+  playHiss(size: 0 | 1) { this.c.fx('hiss', size); }
   /** the lunch bell, far off, once, and the birds go quiet with it; and both cut now (pieces/bellPiece.ts) [ENG-W6MUD] */
   playFarBell(side: -1 | 0 | 1, birds: boolean) { this.c.farBell(side, birds); }
   cutFarBell() { this.c.cutFarBell(); }

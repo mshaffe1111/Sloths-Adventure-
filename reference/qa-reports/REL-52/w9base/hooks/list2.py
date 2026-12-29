@@ -1,0 +1,25 @@
+# the hooks in the other shared files (level check, sky, backdrop, ground, view): (name, level, file, find, put, tests)
+C='src/game/levelCheck.ts'; Y='src/game/skyHours.ts'; Z='src/game/scenery.ts'; P='src/game/protoArt.ts'; K='src/game/cameraFollow.ts'; B='src/game/paintedBackdrops.ts'; T='src/game/terrain.ts'; D='src/game/envKit.ts'; G='src/game/groundPaint.ts'
+M=[
+('level check: the seesaws and buds','9-8',C,"  stage = behindView(stage);","","directLevel98 behindView levels"),
+('level check: a branch that is somebody','9-3',C,"  stage = stickView(stage);","","stickInsect levels"),
+('level check: the stick\'s throws','9-1',C,"    if (stage.stick) for (const [a, b] of stickLinks(","    if (false as boolean) for (const [a, b] of stickLinks(","stickReach levels"),
+('level check: his head and the heat','9-2',C,"    if (stage.rises) for (const [a, b] of riseRides(","    if (false as boolean) for (const [a, b] of riseRides(","directLevel92 levels"),
+('level check: what the stick takes','9-1',C,"    if (stage.stick && stickTakes(stage, x, y, isEasy())) return true;","","stickReach flowerReach levels"),
+('view: a way out at the right','9-8',K,"  return o && him && him.x > o.from","  return (false as boolean) && o && him && him.x > o.from","behindView directLevel98 w9Hooks"),
+('sky: the soft light behind him','9-1',Z,"  if (soft) return soft;","","skyHours stageBackdrops openRock w9Hooks"),
+('sky: upright the volcano stays','9-1',Z,"  const up = part === 'far' && vh > vw ? uprightFar() : null;","  const up = null as ReturnType<typeof uprightFar>;","skyHours stageBackdrops openRock w9Hooks"),
+('sky: the country sinks, far','9-2',Z,"yo * 0.3 + sunkBy('far') * vh","yo * 0.3","skyHours riseHeat directLevel92"),
+('sky: ... middle','9-2',Z,"yo * 0.8 + sunkBy('mid') * vh","yo * 0.8","skyHours riseHeat directLevel92"),
+('sky: ... near','9-2',Z,"yo + sunkBy('near') * vh","yo","skyHours riseHeat directLevel92"),
+('sky: no far lights where no water lies','9-3',Z,"  if (!hour || hour.deep || y >=","  if (!hour || y >=","skyHours stageBackdrops"),
+('sky: a set borrows the rest','9-1',B,"  if (!own && REST_OF[stem]) return urlFor(REST_OF[stem]!, part);","","stageBackdrops dressUse"),
+('ground: nothing grows on hot ground','9-1',T,"    if (isBarren(px, p.y)) return;","    if (false as boolean) return;","w9Hooks heatGround stick"),
+('ground: open rock ends in columns','9-1',P,"  if (openRock() && !slim) {","  if (false as boolean) {","openRock"),
+('ground: a hanging rock\'s sides','9-1',P,"  if (openRock() && !slim && p.height >= HANGS && open.left && open.right) {","  if (false as boolean) {","openRock"),
+('ground: no dark pits under the sun','9-1',P,"  if (openRock()) return pits;","","openRock"),
+('ground: both its sides are torn','9-1',P,"  const wallish = !openRock() && ","  const wallish = ","openRock"),
+('ground: its flowers end in a gap','9-1',P,"openRock() && !open.bare ? { left: !!open.left, right: !!open.right } : undefined","undefined","openRock"),
+('ground: hot ground has no lip of flowers','9-1',G,"  const cut = dry.length > 0 || ","  const cut = ","openRock heatGround"),
+('a steam vent stands whole on its rock','9-1',D,"(name === 'steamvent' || name === 'obsidian') && ground","(false as boolean) && ground","openRock"),
+]
