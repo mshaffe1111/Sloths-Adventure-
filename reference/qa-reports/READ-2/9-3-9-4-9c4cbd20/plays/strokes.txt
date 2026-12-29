@@ -1,0 +1,101 @@
+N:ok(ms) = the stroke began N ms before the reckoned touch (9-3: the real touch 50 to 60 ms later; 9-4: printed as measured from the real touch); (ms) till he moves; calm = no ember; 700 = an ember about 0.76 s away; HIT@ms.
+== 9-3 upright, over to under
+top->under  no press                                     300:HIT@357(391 stays) 150:HIT@187(221 stays) 90:HIT@136(170 stays) 50:HIT@102(136 stays) 20:HIT@68(102 stays)
+top->under  tap 0.12 s, left                             300:ok(170) 150:ok(170) 90:ok(170) 50:ok(170) 20:ok(170)
+top->under  tap 0.2 s, right                             300:ok(238) 150:ok(221) 90:ok(221) 50:ok(238) 20:ok(238)
+top->under  tap 0.2 s, left                              300:ok(221) 150:ok(221) 90:ok(221) 50:ok(221) 20:ok(238)
+top->under  tap 0.3 s, right                             300:ok(221) 150:ok(238) 90:ok(255) 50:ok(238) 20:ok(238)
+top->under  tap 0.35 s, left                             300:ok(272) 150:ok(221) 90:ok(221) 50:ok(255) 20:ok(238)
+top->under  press and hold 1 s, right                    300:ok(238) 150:ok(238) 90:ok(238) 50:ok(221) 20:ok(204)
+top->under  press and hold 1 s, left                     300:ok(238) 150:ok(221) 90:ok(221) 50:ok(238) 20:ok(272)
+top->under  press and hold, trembling 6 px               300:ok(221) 150:ok(255) 90:ok(272) 50:ok(255) 20:ok(255)
+top->under  press and hold, slipped 14 px as it landed   300:ok(238) 150:ok(238) 90:ok(255) 50:ok(238) 20:ok(204)
+top->under  swipe 40 px, left, lifted                    300:ok(136) 150:ok(136) 90:ok(153) 50:ok(153) 20:ok(170)
+top->under  swipe 40 px, right, lifted                   300:ok(153) 150:ok(153) 90:ok(153) 50:ok(136) 20:ok(136)
+top->under  swipe 24 px, right                           300:ok(170) 150:ok(153) 90:ok(170) 50:ok(170) 20:ok(153)
+top->under  slow swipe 60 px in 0.5 s, right             300:ok(221) 150:ok(255) 90:ok(255) 50:ok(255) 20:ok(238)
+top->under  second thumb swipes 60, first steers         500:ok(40) 400:ok(40) 300:ok(40) 200:ok(23)
+top->under  second thumb taps 0.12, first steers         500:ok(23) 400:ok(40) 300:ok(40) 200:HIT@6(40)
+top->under  second thumb taps 0.2, first steers          500:ok(23) 400:ok(40) 300:ok(23) 200:ok(40)
+top->under  steering thumb itself swipes 40              500:ok(107.85714285714283) 400:ok(90.85714285714283) 300:ok(56.85714285714283) 200:HIT@23(39.85714285714283 stays)
+top->under  rests 1 s, still, lifts, right               300:ok(221) 150:ok(238) 90:ok(238) 50:ok(238) 20:ok(221)
+== 9-3 upright, thumbs that mean nothing
+top->under  rests 1 s, still, lifts, right               calm:ok(None stays dx0) 700:ok(238)
+top->under  rests 1 s, still, lifts, left                calm:ok(None stays dx0) 700:ok(255)
+top->under  rests 2 s, still, lifts                      calm:ok(None stays dx0) 700:ok(255)
+top->under  rests, then steers right after 0.3 s         calm:ok(None stays dx182) 700:ok(238)
+top->under  rests, sinks 20 px in 1 s, lifts at 1.5 s    calm:ok(None stays dx0) 700:ok(238)
+top->under  rests, creeps 20 px across in 1 s, lifts at 1.5 s calm:ok(None stays dx127) 700:ok(238)
+top->under  lands, slips 14 px down, lies, lifts at 1 s  calm:ok(None stays dx0) 700:ok(238)
+top->under  lands, slips 20 px down, lies, lifts at 1 s  calm:ok(None stays dx0) 700:ok(238)
+top->under  starts to run: 40 across, 20 down            calm:ok(None stays dx226) 700:ok(238)
+top->under  starts to run: 40 across, 35 down            calm:ok(None stays dx226) 700:HIT@442(476 stays)
+top->under  runs, sags 30 px in 1 s                      calm:ok(None stays dx403) 700:HIT@408(442 stays)
+top->under  runs, rolls 16 px in 0.12 s                  calm:ok(None stays dx245) 700:HIT@391(425 stays)
+top->under  runs, rolls 22 px in 0.12 s                  calm:ok(None stays dx237) 700:HIT@391(425 stays)
+top->under  turns round, sags 20                         calm:ok(None stays dx-37) 700:ok(374)
+top->under  turns round, sags 40                         calm:ok(None stays dx-37) 700:ok(391)
+top->under  runs, lifts, lands again after 0.08 s and runs calm:ok(None stays dx206) 700:HIT@476(510 stays)
+top->under  a small step: 15 px across, 0.2 s            calm:ok(238 dx0) 700:ok(238)
+top->under  a small step: 25 px across, 0.2 s            calm:ok(221 dx27) 700:ok(221)
+top->under  runs, second thumb brushes the glass 0.05 s  calm:ok(357 dx151) 700:ok(340)
+top->under  lies already 0.3 s when it is thrown, right, never lifts calm:ok(None stays dx0) 700:HIT@765(799 stays)
+top->under  lies already 1.5 s when it is thrown, right, never lifts calm:ok(None stays dx0) 700:HIT@782(799 stays)
+top->under  lies already 1.5 s, lifts at this moment, right calm:ok(None stays dx0) 700:HIT@748(799 stays)
+top->under  lies already 1.5 s, lifts and taps 0.12 s, right calm:ok(238 dx0) 700:ok(238)
+top->under  lies already 1.5 s, swipes 40 px, right      calm:ERR ERR cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch.
+ 700:ERR ERR cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch.
+
+top->under  lies already 0.3 s when it is thrown, left, never lifts calm:ok(None stays dx0) 700:HIT@765(799 stays)
+top->under  lies already 1.5 s when it is thrown, left, never lifts calm:ok(None stays dx0) 700:HIT@765(799 stays)
+top->under  lies already 1.5 s, lifts at this moment, left calm:ok(None stays dx0) 700:HIT@765(799 stays)
+top->under  lies already 1.5 s, lifts and taps 0.12 s, left calm:ok(238 dx0) 700:ok(238)
+top->under  lies already 1.5 s, swipes 40 px, left       calm:ERR ERR cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch.
+ 700:ERR ERR cdpSession.send: Protocol error (Input.dispatchTouchEvent): Must send a TouchStart first to start a new touch.
+
+top->under  lies already 1.5 s, the other thumb taps 0.12 s calm:ok(153 dx0) 700:ok(34)
+top->under  rests 0.5 s, still, lifts                    calm:ok(527 dx0) 700:ok(221)
+top->under  rests 0.7 s, still, lifts                    calm:ok(731 dx0) 700:ok(255)
+top->under  rests 0.9 s, still, lifts                    calm:ok(None stays dx0) 700:ok(238)
+== 9-3 upright, press slips, over to under
+top->under  press slips 12 px down as it lands, held 1 s 300:ok(221) 150:ok(221) 90:ok(204) 50:ok(255) 20:ok(255)
+top->under  press slips 16 px down as it lands, held 1 s 300:ok(238) 150:ok(238) 90:ok(255) 50:ok(238) 20:ok(255)
+top->under  press slips 20 px down as it lands, held 1 s 300:ok(238) 150:ok(238) 90:ok(255) 50:ok(238) 20:ok(238)
+top->under  press slips 26 px down as it lands, held 1 s 300:ok(102) 150:ok(85) 90:ok(119) 50:ok(102) 20:ok(119)
+top->under  press slips 20 px down as it lands, lifts at 0.2 s 300:ok(221) 150:ok(221) 90:ok(221) 50:ok(238) 20:ok(221)
+top->under  press slips 20 px down as it lands, lifts at 0.4 s 300:ok(238) 150:ok(255) 90:ok(238) 50:ok(255) 20:ok(238)
+== 9-3 upright, press slips, under to over
+under->top  press slips 12 px down as it lands, held 1 s 300:ok(272) 150:ok(221) 90:ok(255) 50:ok(221) 20:ok(221)
+under->top  press slips 16 px down as it lands, held 1 s 300:ok(255) 150:ok(221) 90:ok(238) 50:ok(221) 20:ok(221)
+under->top  press slips 20 px down as it lands, held 1 s 300:ok(238) 150:ok(238) 90:ok(238) 50:ok(238) 20:ok(204)
+under->top  press slips 26 px down as it lands, held 1 s 300:ok(119) 150:ok(102) 90:ok(102) 50:ok(136) 20:ok(136)
+under->top  press slips 20 px down as it lands, lifts at 0.2 s 300:ok(238) 150:ok(221) 90:ok(221) 50:ok(238) 20:ok(238)
+under->top  press slips 20 px down as it lands, lifts at 0.4 s 300:ok(238) 150:ok(255) 90:ok(238) 50:ok(272) 20:ok(204)
+== 9-3 sideways, press slips, over to under
+top->under  press slips 12 px down as it lands, held 1 s 300:ok(238) 150:ok(238) 90:ok(204) 50:ok(238) 20:ok(238)
+top->under  press slips 16 px down as it lands, held 1 s 300:ok(221) 150:ok(255) 90:ok(238) 50:ok(238) 20:ok(255)
+top->under  press slips 20 px down as it lands, held 1 s 300:ok(238) 150:ok(221) 90:ok(255) 50:ok(238) 20:ok(221)
+top->under  press slips 26 px down as it lands, held 1 s 300:ok(102) 150:ok(119) 90:ok(136) 50:ok(119) 20:ok(136)
+top->under  press slips 20 px down as it lands, lifts at 0.2 s 300:ok(238) 150:ok(238) 90:ok(221) 50:ok(221) 20:ok(238)
+top->under  press slips 20 px down as it lands, lifts at 0.4 s 300:ok(238) 150:ok(238) 90:ok(238) 50:ok(238) 20:ok(221)
+== 9-3 sideways, press slips, under to over
+under->top  press slips 12 px down as it lands, held 1 s 300:ok(238) 150:ok(238) 90:ok(255) 50:ok(221) 20:ok(221)
+under->top  press slips 16 px down as it lands, held 1 s 300:ok(238) 150:ok(238) 90:ok(238) 50:ok(221) 20:ok(238)
+under->top  press slips 20 px down as it lands, held 1 s 300:ok(238) 150:ok(204) 90:ok(238) 50:ok(238) 20:ok(238)
+under->top  press slips 26 px down as it lands, held 1 s 300:ok(102) 150:ok(102) 90:ok(136) 50:ok(102) 20:ok(119)
+under->top  press slips 20 px down as it lands, lifts at 0.2 s 300:ok(221) 150:ok(221) 90:ok(221) 50:ok(221) 20:ok(221)
+under->top  press slips 20 px down as it lands, lifts at 0.4 s 300:ok(238) 150:ok(221) 90:ok(238) 50:ok(238) 20:ok(238)
+== 9-4 upright, 24 px hop at a low coal, twice
+hop: right 24 px in 0.12 s                 385:ok(None) 218:ok(None) 151:ok(None) 151:ok(None) 118:ok(None) 118:ok(None) 118:ok(None) 118:ok(None) 118:ok(None) 85:ok(None) 85:ok(None) 85:ok(None) 51:ok(None) 51:ok(None) 18:HIT@153(None)
+hop: right 24 px in 0.12 s                 385:ok(None) 218:ok(None) 151:ok(None) 151:ok(None) 118:ok(None) 118:ok(None) 118:ok(None) 118:ok(None) 118:ok(None) 85:ok(None) 85:ok(None) 85:ok(None) 51:ok(None) 51:ok(None) 18:HIT@170(None)
+== 9-4 upright, thumbs that mean nothing (held = ducked, ms)
+F lands, slips 12 px at once, lifts after 0.5 s    {'held': 0, 'rose': 0, 'sank': 0, 'dx': 0, 'end': 'floor'}
+F lands, slips 16 px at once, lifts after 0.5 s    {'held': 0, 'rose': 0, 'sank': 0, 'dx': 0, 'end': 'floor'}
+F runs, rolls 18 px in 0.2 s                       {'up': 1179, 'held': 0, 'air': 1179, 'rose': 36, 'sank': 0, 'dx': 220, 'end': 'floor'}
+F runs, rolls 20 px in 0.2 s                       {'up': 1026, 'held': 0, 'air': 1026, 'rose': 7, 'sank': 0, 'dx': 220, 'end': 'floor'}
+F runs, rolls 25 px in 0.2 s                       {'up': 1145, 'held': 0, 'air': 1145, 'rose': 16, 'sank': 0, 'dx': 220, 'end': 'floor'}
+F runs, rolls 30 px in 0.2 s                       {'up': 805, 'held': 0, 'air': 805, 'rose': 12, 'sank': 0, 'dx': 220, 'end': 'floor'}
+F runs, rolls 25 px down and 15 across in 0.15 s   {'up': 1026, 'held': 0, 'air': 1026, 'rose': 12, 'sank': 0, 'dx': 220, 'end': 'floor'}
+F lifts from running with a flick 20 px down, 0.05 s {'held': 0, 'rose': 0, 'sank': 0, 'dx': 311, 'end': 'floor'}
+F steers left and right 3 times, 80 px, sags 12 each {'held': 0, 'rose': 0, 'sank': 0, 'dx': -13, 'end': 'floor'}
+sunk 20, the other thumb flicks up 50              {'up': 86, 'held': 0, 'air': 86, 'rose': 97, 'sank': 0, 'dx': 0, 'end': 'floor'}
