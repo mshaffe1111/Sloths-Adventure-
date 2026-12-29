@@ -9,11 +9,11 @@ import { inReach, newCoal, stepCoal, TAP, type Coal, type CoalEvent, type TapCoa
 
 export const WALL = {
   /** the stones, and how high and wide one is (px) */
-  stones: 15, easyStones: 12, h: 22, w: 72,
+  stones: 18, easyStones: 12, h: 18, w: 72,
   /** a stone falls (px/s2), each a little later than the one under it (s): it goes up through the wall like a zip; and of its speed so much is left as it lands */
   falls: 1500, zip: 0.014, bounce: 0.2,
   /** the wall drops, he hangs there with nothing before him (s: one stone, two), and then he is down again so fast (s) */
-  hangs: [0.58, 0.85] as const, ducks: 0.12, /** and he starts: up by so much (px), so that his eyes are there with one stone as well */ starts: 16,
+  hangs: [0.58, 0.85] as const, ducks: 0.12, /** and he starts: up by so much (px), so that his eyes are there with one stone as well */ starts: 20,
   /** in the air: down for no longer than this (s): a quick thumb has two stones, an ordinary one now and then */ fresh: 0.46,
   /** after the wall has dropped, so long till he answers (s); before each coal the light behind the wall shows so long (s) */
   answers: 0.7, tells: 0.4,
@@ -46,7 +46,7 @@ export const STILL = {
 } as const;
 export interface WallRow { /** the wall's middle, the floor both stand on, the floor's edge before the lava, and where he plays (world x) */ x: number; floor: number; edge: number; plays: number }
 export type WallEvent = 'glows' | 'comes' | 'lands' | 'hop' | 'tap' | 'high' | 'out' | 'thunk' | 'peep' | 'eyes' | 'gone' | 'dark' | 'offers' | 'burnt' | 'spikes' | 'no' | 'hops' | 'stands' | 'tells' | 'splash' | 'laughs' | 'spills' | 'loose' | 'gift' | 'leaps' | 'ducks' | 'copies' | 'boom' | 'pat' | 'clonk' | 'nudge' | 'tock' | 'proud' | EndEvent;
-/** (and what is heard of the end: drakeEnd.ts) */ export type EndEvent = 'white' | 'hiss' | 'breath' | 'pff' | 'sets' | 'spark' | 'foot' | 'leans' | 'rolls' | 'back' | 'sings';
+/** (and what is heard of the end: drakeEnd.ts) */ export type EndEvent = 'white' | 'hiss' | 'breath' | 'pff' | 'sets' | 'spark' | 'foot' | 'leans' | 'rolls' | 'back' | 'sings' | 'nose';
 /** a stone that is out: it flies off behind the wall */
 export interface Loose { x: number; y: number; vx: number; vy: number; a: number; va: number; t: number }
 
