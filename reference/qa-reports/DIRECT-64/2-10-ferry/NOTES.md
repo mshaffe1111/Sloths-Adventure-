@@ -1,43 +1,33 @@
-# 2-10 THE FERRY, three rounds in gray (DIRECT-64)
+# 2-10 THE FERRY in gray, whole (DIRECT-64)
 
-**Older than TURNOVER.md: read that first. The numbers, hearts and Easy rules here are from before the guardians' frame.**
+Written 10:45 AM ET, Tue 12-29. `python3 tools/testlink/build.py --toy w210`; the rounds and Easy are in the menu, top left. What the rounds are: THREE-ROUNDS.md. Pictures: 1-upright.jpg, 2-sideways.jpg.
+Files: `src/game/ferry.ts` (the rule), `src/game/pieces/ferryPiece.ts` (carries and draws him; the guardians' frame has the hearts, words, Easy and the end), `src/game/direct/ferryHarness.ts` (his row and words), `src/game/ferry.test.ts` (23).
 
-Written 3:40 PM ET, 12-26. `python3 tools/testlink/build.py --toy w210`; the three rounds are in the menu, top left. The rule: `src/game/ferry.ts`; carried and drawn by `src/game/pieces/ferryPiece.ts`; its test `src/game/ferry.test.ts` (12). It stands on 8-4's tree 6cb07219fed84f71f11bcb1151d0fd95dd357d01. Only the rules: how the rounds follow each other, the hearts on the screen and the end come from ENG-W6HERD's frame.
-
-**In one line: uphill is safe, in every round.** In round one against him, in round two for the great throw, in round three to hold him level.
-
-| Round | What he does | By a hand 0.3 s late |
+## By touch on the built page, one scripted thumb
+| | Rounds one, two, three | In all, with the end |
 |---|---|---|
-| 1, at the bank | tips him to the teeth three times, each steeper; up at the tail the teeth snap at nothing | 25 s |
-| 2, on the river | tips either way. Between the tips he bites: jaws up, a breath, his chin slams down, and the tail end throws Pokey. Seen close to the teeth he bites with all he has, and that throw reaches the liana. Two of those | 25 s; 33 s by touch |
-| 3, the ferry | three from the village step on, one after another, and walk to where Pokey stands, to see what he is looking at. He swims only while he is level and nobody is in the water. Over there all three get off: "Upside down!" | 45 s; 54 s by touch |
+| Upright, Normal, 0.3 s late | 18, 37, 38 s; one miss, no heart | 1:54 |
+| Sideways, Normal, 0.3 s late | 18, 37, 38 s; one miss, no heart | 1:52 |
+| Upright, Easy, 0.5 s late | 13, 25, 36 s; no miss | 1:36 |
+| Upright, Normal, right held | five hearts and a life in 37 s, then back on the bank; round one never won | |
 
-## The lead's rulings
-- **A held thumb never wins a round:** a test holds it to either end for 70 s, all three rounds, both settings.
-  - Round one: who pushes on against the tail while it pushes him back is tipped the other way.
-  - Round three: who stands at one end for 5 s has them all come over to him.
-- **Standing still on Easy:** after two misses the water rocks him up. He comes through round one in about a minute, round three in about a minute, round two in about 83 s. Only if no thumb pushes; else it would win for a held one. On Normal nobody helps.
-- **Pokey never under 44 px:** least 44 to 46, middle 46 to 48, in all three rounds both ways up. The one exception is his somersault in the air, when he is curled up. The back is 410 px long now.
-- **Round two throws him from the tail, and tips both ways.**
+## Headless, the frame's hands (four seeds each)
+Normal: sure 1:36; ordinary and 0.10 s later still 1:37 to 1:47; child 1:59 to 2:37, up to two hearts. Easy: child and 0.17 s later still 1:27 to 1:37. Nobody was given a round.
 
-## W8-PITCH-2's play of round one, cured
-- **The bite is one now (8-the-bite.jpg):** with the tell his head turns back over his shoulder and the mouth opens to Pokey. He slides in, it shuts, one beat, and he is spat out. In round two he turns back for the great bite too.
-- After a bite he comes down at the middle, not at the tail, which used to throw him off again.
-- Before the last tip nobody is thrown off the tail at once: the tell comes first, and he may walk down by himself for 2.6 s.
+## The lead's words of today, and the test that holds each
+- **The blind thumb never wins** (right held, a hop every 1.5 to 4 s; Normal, all three rounds). Nor does one that holds or rests; nor one parked at an end or in the middle of round three.
+- **The wave is seen 2 s ahead upright:** counted from when a third of its height stands in the picture to when it lifts him.
+- **One heart at most in all three waves**, none on Easy; he stays on him.
+- **The crown comes back** from wherever he stood, with a thumb pushing either way.
+
+## Changed on the way, by what the film or a test showed
+- Round three tilts 12 degrees and not 15: a hand that only runs against the slope needed up to 109 s. It was then won by standing in the middle, so he swims only while he lies truly level (under 6.5 degrees, Normal).
+- A liana caught without a great throw no longer counts.
+- Out on the river the tail lies in the water, the head stays over it, and sideways the bough and the liana are in the picture.
 
 ## Worst first
-1. **Round three asks for a steady hand.** Mine, which only runs against the slope, needs 45 s and two of them fall in; one that thinks ahead needs 25 s and nobody does. Whether a child finds it fun or fidgety only a child can say.
-2. **Does a child see that going close makes the bite bigger?** His eye and his jaws grow as Pokey comes near, and after two small throws the line says "Go close! He bites harder!" No stranger has played it.
-3. **Sideways, while he hangs on the liana, the teeth are out of the picture.** Nothing can happen to him there, and he comes back to them as he falls.
-4. **A dunk at the tail end costs no heart.** The paper says the water does. I left it free: from round two on there are two sides to miss on. The lead's to say.
-5. The far bank only shows for the last few seconds: until then only the reeds say how fast he swims.
-
-## His painted pictures (3-his-painted-pictures.jpg)
-At half as big again a little soft, but they hold; his shape does not: a humped back of about 290 px, a curled tail, holes under the belly. ART-W6 is asked whether the back can be made from our own paint.
-
-## Checked, not run
-- CHECKED: tsc, generality check, its own 12 tests, `setDowns`, `pieceSounds`. By touch on the page, a scripted hand, to each round's end: Normal upright, Easy sideways. The 58 neighbouring test files ran on round one only.
-- RED ON THIS TREE WITHOUT ME: `levels.test.ts` (8-6), `safeStart.test.ts` (8-1), `heldUp.test.ts` (8-4's climbs; DIRECT-68 has cured that one on f14d13ef7).
-- NOT RUN: the whole suite, drawcheck, sound, a phone, Normal sideways, Easy upright.
-
-Pictures: 1, 2 and 8 are round one, 4 and 6 round two, 5 and 7 round three.
+1. **No stranger has played it.** Do they see that going close makes the bite bigger? Is round three fun or fidgety? W8-PITCH-2 and READ-1 have not seen it.
+2. **Round two is the long one for a child's hand:** up to 87 s on Normal.
+3. **Sideways in round two the water is mostly under the picture.** He, the bough and the liana are whole.
+4. **On Easy the frame gives a held thumb the round** after 6 misses or 60 s: 2:17 to 2:51 in all.
+5. The card says "UPSIDE DOWN · CROCUS REX"; storyBosses.ts has no such word for him yet. It is the lead's to give.
