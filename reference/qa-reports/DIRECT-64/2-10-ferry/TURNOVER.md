@@ -56,7 +56,7 @@ Written 11:56 AM ET, Tue 12-29. Read NOTES.md first. He lives in a toy (id 2-70)
 
 ## The card at the end (the lead, 12-29)
 In the real game now, one for all guardians (commit 6124ff21db): a row's `won` stands big at the top for 3 s, the name small under it, clear of the head (`GuardianPiece.endCard`, engine `onCard`, `components/GuardCard.tsx`); then the level is won. A row without `won` ends as ever.
-storyBosses.ts `won` puts the same words over the talk after the fight: 2-10 would say UPSIDE DOWN twice, one right after the other. For whoever joins it to decide.
+The talk after it says CROCUS REX alone: storyBosses.ts gets `won: ''` for him as the real 2-10 is joined (the lead, 12-29; guardianFaults says so where it is forgotten).
 
 ## One more line in the engine
 `FocusBox.holds` (with still 'both'): no flight moves the view. Unset, nothing changes; only round two of 2-10, sideways, sets it.
