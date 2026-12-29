@@ -3,7 +3,7 @@
 Hash a86116afd2 on t-eng-w6herd, toy page `cat`. Upright, Normal, to the end: 3 min 32 s, one heart lost. I read nothing before and nothing since: no code, no note.
 Rounds: one 0:47, two about 1:15 of play, three about 1:00; between them he has the light.
 
-**May it go on? Yes.** It is the funniest guardian of the three I have played, and every joke is a move of his, not only a line.
+**May it go on? Yes.** He is very funny, and every joke is a move of his, not only a line.
 
 ## The four questions
 **The first ten seconds.** "The light is mine, he wants it: I must throw it for him." Dot's "He's a cat. Throw it!" does all of it. Nobody says how; I tried a tap, and that was right. His own first line, "I am the dark between the threads.", meant nothing to me (which threads?).
