@@ -22,8 +22,8 @@ export const THORNBARK_ROW: GuardianRow = {
   cast: 'thornbark', name: 'Thornbark', won: 'FREE AT LAST', need: 1, seam: { secs: 3.2 },
   rounds: [{ start: L + 48, floor: F }, { start: L + 48, floor: F, comes: 'stays', need: 3 }, { start: SITS - 150, floor: F, faces: -1, comes: 'stays', need: 8 }],
   words: [
-    { when: 'opens', round: 0, who: 'Dot', text: 'Nibble! Then back to the roots!' }, { when: 'free', round: 0, text: 'That was not me.' }, { when: 'help', round: 0, who: 'Dot', text: 'Red eyes? Back to the roots!' },
-    { when: 'opens', round: 1, text: 'It grows back. Follow my arm in.' }, { when: 'help', round: 1, who: 'Dot', text: 'Right behind his arm! Run in!' },
+    { when: 'opens', round: 0, who: 'Dot', text: 'Nibble! Then back to the roots!' }, { when: 'free', round: 0, text: 'That was not me.' }, { when: 'help', round: 0, who: 'Dot', text: 'Red eyes? Back to the roots!' }, { when: 'cue', cue: 'hedge', round: 0, who: 'Dot', text: 'The hedge! Walk up and nibble it!' },
+    { when: 'opens', round: 1, text: 'It grows back. Follow my arm in.' }, { when: 'help', round: 1, who: 'Dot', text: 'Right behind his arm! Run in!' }, { when: 'cue', cue: 'root', round: 1, who: 'Dot', text: 'Bite the root!' },
     { when: 'opens', round: 2, text: 'They want you now. Get behind me.' }, { when: 'cue', cue: 'stuck', round: 2, who: 'Dot', text: 'It\'s stuck! Bite it!' }, { when: 'cue', cue: 'last', round: 2, who: 'Dot', text: 'That\'s all of it! Eat it up!' }, { when: 'help', round: 2, who: 'Dot', text: 'Behind his arm! Then bite the thorn!' },
     { when: 'cue', cue: 'paw', round: 2, text: 'One is left. In my paw.' }, { when: 'cue', cue: 'pull', round: 2, who: 'Dot', text: 'Pull it out!' },
   ],

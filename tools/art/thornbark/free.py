@@ -25,6 +25,9 @@ white = (lo > 178) & (hi - lo < 26) & near & ~hand & (yy > 395); a[..., :3][whit
 # (the last specks: anything nearly white and colourless that is not his face, wherever it stands; round the gap by his hand the rim goes dark, his claws there are warm and stay)
 speck = (lo > 150) & (hi - lo < 30) & ((yy > 395) | ((xx > 388) & (yy > 108))) & (a[..., 3] > 0); a[..., :3][speck] = (22, 18, 20)
 rim = (lo > 120) & (np.array(al.filter(ImageFilter.MinFilter(5))) < 60) & (xx > 235) & (xx < 312) & (yy > 425) & (yy < 492); a[..., :3][rim] = (22, 18, 20)
+nose = (lo > 95) & (xx > 385) & (yy < 128) & (np.array(al.filter(ImageFilter.MinFilter(9))) < 128); a[..., :3][nose] = (18, 15, 17)
+ring = (np.array(al.filter(ImageFilter.MinFilter(5))) < 128) & (a[..., 3] > 0) & ~hand & ~bone; a[..., :3][ring] = (18, 15, 17)
+med = np.array(Image.fromarray(a[..., :3].clip(0, 255).astype('uint8')).filter(ImageFilter.MedianFilter(5))).astype(float); lone = (a[..., :3].mean(-1) > med.mean(-1) + 26) & (np.array(al.filter(ImageFilter.MinFilter(25))) < 128) & ~hand & ~bone; a[..., :3][lone] = med[lone]
 core = np.array(al.filter(ImageFilter.MinFilter(5))) > 60; a[..., 3][core] = 255; a[..., :3][(a[..., 3] < 250) & (a[..., 3] > 0) & ~hand & ~bone] = (18, 15, 17)
 # one step lighter, and warm from the side he looks to (the lead, 12-29): the ink stays ink, the fur takes the light, most of all where nothing stands between him and it
 A8 = a[..., 3] / 255.; soft = np.array(Image.fromarray((A8 * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(16))) / 255.; open_side = np.clip(np.roll(soft, 0, 1) - np.pad(soft, ((0, 0), (0, 34)))[:, 34:], 0, 1); lum = a[..., :3].mean(-1) / 255.; fur = np.clip((lum - 0.10) / 0.22, 0, 1) * (1 - 0.8 * np.clip((lum - 0.5) / 0.25, 0, 1))
