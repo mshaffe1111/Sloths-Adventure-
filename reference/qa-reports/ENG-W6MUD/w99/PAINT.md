@@ -18,7 +18,7 @@ Rules that must survive the paint: each thing is known by its SHAPE, never by it
 
 ## C. The hoard's floor plan
 9. **The coal**: 30 across, dark, glowing cracks, it turns as it rolls. **Its light runs along the floor 260 px before it.** That light must stay plain to its end: upright it is the only warning he has (1.0 s).
-10. **The hot floor**, 460 to 790 long: World 9's heat piece draws it where it is hot (pieces/heatPiece.ts); it needs its own look here, seen from both ends.
+10. **The hot floor**, 580 to 790 long: World 9's heat piece draws it where it is hot (pieces/heatPiece.ts); it needs its own look here, seen from both ends.
 11. **LOOSE BOARDS** over a shaft, 102 to 260 long, 14 thick: planks 34 wide with LIGHT BETWEEN THEM, no two quite level. They dip under him and tip for what falls through. One plank, two or three kinds.
 12. **The pipe**: 480 long, its top 84 over the floor, 34 clear under it. The stick in it must be SEEN: a pipe broken open along its side, or a row of bars. The wall between the two cellars has the same slit, 140 long, and a coal is seen going through.
 13. **The rope**: rolled up at a ledge's lip (a small roll, 18 across), and hanging, 230 long, a knot every 34.

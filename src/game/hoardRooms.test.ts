@@ -112,9 +112,9 @@ test('NOBODY WHO KNOWS NOTHING GETS THROUGH, and nobody is lost for it: a thumb 
     const n = NAMES.indexOf(way), out = [S99.at.two, S99.at.pipe, S99.at.shaft, S99.at.boards, S99.at.three, S99.at.door][n];
     const t = on(90, hand99(r.e, null, 'late', 1), () => r.p.x > out + 30); assert.ok(t < 90, `${way}: after ${who} ${seed} a slow hand is not out, at ${(r.p.x - S99.at[way as 'one']).toFixed(0)}, ${r.p.y.toFixed(0)}`);
   }
-  // (from the porch: 4 minutes of it, and he is still in the first room)
+  // (from the porch: 4 minutes of it, and he is still in the first two rooms; 8 minutes of 16 such thumbs on each setting, 12-29: none came further)
   const { r } = open('one'), h = hand99(r.e, null, 'blind', 3); for (let k = 0; k < 30 * 240; k++) { const p = h.pad(); r.frame({ left: p.left, right: p.right, up: p.up, down: p.down, punch: p.tap, press: p.press, jump: p.jump }); }
-  assert.ok(r.p.x < S99.at.two);
+  assert.ok(r.p.x < S99.at.pipe);
 });
 test('IN THE PIPE nobody says a word till he has been there 15 s; then Dot does, once, 8 words at most; and who has lifted the lid never hears it', () => {
   const { room, wait } = open('pipe'), said = () => room.told.filter((q) => q.what === 'hint').length;
@@ -123,7 +123,7 @@ test('IN THE PIPE nobody says a word till he has been there 15 s; then Dot does,
   const b = open('pipe'); b.r.stand(b.X + P.hole, F); b.r.frame({ punch: true }); b.wait(20); assert.equal(b.it.filled(0), -1); assert.equal(b.room.told.some((q) => q.what === 'hint'), false);
 });
 test('SEEN FIRST: who runs straight in without the lid has had the coal, or its light on the floor, in the picture for 0.9 s before it has him, both ways up', () => {
-  for (const [w, h] of [[390, 844], [844, 390]]) for (const [way, x, held] of [['one', 1470, [0, 1]], ['two', 2440, [1]], ['three', 990, [0, 1]]] as const) for (let wait = 0; wait < 60; wait += 7) {
+  for (const [w, h] of [[390, 844], [844, 390]]) for (const [way, x, held] of [['one', S99.one.step + 10, [0, 1]], ['two', 2440, [1]], ['three', 990, [0, 1]]] as const) for (let wait = 0; wait < 60; wait += 7) {
     const { r, room, X, hold } = open(way), e = r.e as unknown as { updateCamera(): void; applyZoom(): void; viewCssW: number; viewCssH: number; introT: number; camera: { x: number; viewportWidth: number } };
     e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e); e.viewCssW = w; e.viewCssH = h; e.introT = 99; e.applyZoom();
     if (way === 'one') room.it.things[2].x = X + 1300;
@@ -165,3 +165,36 @@ test('A TAP IS TAUGHT WHERE IT IS FIRST WORTH SOMETHING: both hands full and the
   const b = open('one'); b.hold(0); b.r.stand(b.X + S99.one.lid - 30, L); b.wait(4); assert.equal(said(b), 0, 'he has a hand free: nothing to say');
   const c = open('two'); c.r.stand(c.X + 430, S99.loft); c.wait(1); assert.equal(said(c), 1); c.wait(3, { right: true }); assert.ok(c.it.held.length === 2 && said(c) === 1);
 });
+test('BOXES: from everywhere about them, looking either way, a tap takes out only what he looks at, from 60 px and no less on both sides; and gives only to one in reach, the one he looks at first', () => {
+  let outs = 0;
+  for (const way of ['shaft', 'three', 'boards', 'two'] as const) {
+    const row = level99('normal').beats[NAMES.indexOf(way)].hoard!, all = row.shapes.map((s) => row.things.findIndex((t) => t.kind === s.kind));
+    for (let k = 1; k < row.shapes.length; k++) for (let n = 0; n < k; n++) if (row.shapes[k].floor === row.shapes[n].floor) assert.ok(Math.abs(row.shapes[k].x - row.shapes[n].x) >= 120, way);
+    for (const s of row.shapes) for (let d = -130; d <= 130; d += 5) for (const facing of [1, -1] as const) {
+      const it = new TwoHands(row, () => s.floor), him = { x: s.x + d, y: s.floor, facing, climbing: false };
+      row.shapes.forEach((q, n) => Object.assign(it.things[all[n]], { is: 'in', shape: n, x: q.x, y: q.floor, free: false, t: -1 }));
+      const e = it.tap(him)?.find((q) => q.what === 'out'), at = `${way} ${s.kind} ${d} ${facing}`, to = -d * facing;
+      if (e && 'thing' in e) { outs++; const q = row.shapes[all.indexOf(e.thing)], w = (q.x - him.x) * facing; assert.ok(w >= -34 && w <= 60, `${at}: out of one ${w.toFixed(0)} px before him`); }
+      if (to >= 0 && Math.abs(d) <= 60) assert.ok(e && 'thing' in e && all[row.shapes.indexOf(s)] === e.thing, `${at}: nothing came out of it`);
+    }
+  }
+  assert.ok(outs > 100);
+});
+test('THE STICK IS 9-1\'S: one flick puts him on it, thumb lifted at once, and leaning he is over the ledge; a thumb on the glass keeps him on it; lifted, he stands; and it takes him over no hot floor', () => {
+  for (const set of ['normal', 'easy'] as const) for (const [way, step] of [['one', S99.one.step], ['two', S99.two.step], ['pipe', P.step], ['three', S99.three.step]] as const) {
+    const { r, room, it, X, hold } = open(way, set); hold(it.things.findIndex((t) => t.kind === 'stick')); r.stand(X + step - 90, F); for (let k = 0; k < 8; k++) r.frame({});
+    // (one flick: the thumb is off the glass again after a tenth of a second; then the other leans him at the wall)
+    for (let k = 0; k < 4; k++) r.frame({ press: k === 0, jump: true }); for (let k = 0; k < 18; k++) r.frame({});
+    let up = false; for (let k = 0; k < 60 && !up; k++) { r.frame({ right: true }); up = r.p.grounded && r.p.y <= L; }
+    assert.ok(up && room.tools.count.bounces >= 1, `${way} ${set}: at ${r.p.y.toFixed(0)}, ${room.tools.count.bounces} bounces`);
+  }
+  const { r, room, X, hold, wait } = open('one'); hold(1); r.stand(X + 1200, F); wait(0.3); for (let k = 0; k < 4; k++) r.frame({ press: k === 0, jump: true }); wait(4); assert.equal(room.tools.count.bounces, 1, 'nobody touches the glass: once, and he stands'); assert.ok(r.p.grounded);
+  for (let k = 0; k < 90; k++) r.frame({ press: k === 0, jump: true }); assert.ok(room.tools.count.bounces >= 3, 'the thumb stays: on and on');
+});
+test('NO STICK AND NO DOUBLE HOP TAKES HIM OVER A WALL, a low roof or a hot floor: 5 thumbs in each room that bounce, hop again at the top and lean on, with nothing but the stick', () => {
+  for (const [way, from, floor, end] of [['one', S99.one.step + 20, L, S99.one.door], ['one', S99.one.hot - 80, F, S99.one.cool], ['two', S99.two.step + 20, L, S99.two.last], ['pipe', P.step + 20, L, P.door], ['shaft', B4X.hot - 80, F, B4X.cool], ['three', S99.three.hot - 120, L, S99.three.cool], ['two', S99.two.hot - 80, F, S99.two.cool]] as const) for (let seed = 1; seed <= 5; seed++) {
+    const { r, it, X, hold } = open(way); hold(it.things.findIndex((t) => t.kind === 'stick')); r.stand(X + from, floor); let s = seed * 7919; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    let on = 0; for (let k = 0; k < 30 * 20; k++) { const press = (k % (18 + seed * 3)) === 0 || rnd() < 0.05; if (press) on = 12; r.frame({ right: true, press, jump: on-- > 0 }); assert.ok(r.p.x < X + end, `${way} ${seed}: past it at ${(r.p.x - X).toFixed(0)}, ${r.p.y.toFixed(0)}`); }
+  }
+});
+const B4X = S99.shaft;
