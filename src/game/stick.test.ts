@@ -274,10 +274,10 @@ test('the one to be fetched rolls on a bit with each landing, and at the wall he
   assert.ok(b.k.big[i].snug);
 });
 /** where a rock hangs low: the ground under it, the canes before it, the little one there */
-const ROOMS = [{ q: T.under1, up: T.pillar.up, canes: T.pillar.stand }, { q: T.under2, up: T.under2.floor[2], canes: T.stand7 }] as const;
-const under = (s: 'normal' | 'easy', n: 0 | 1) => { const r = ROOMS[n], { sim, k } = pepperToy(s); sim.frame({}); sim.frame({}); sim.stand(r.q.to - 160, T.y - r.up); k.cool = { x: r.canes, y: T.y - (n ? T.rock[2] : r.up) }; k.run.has = true; k.run.left = k.easy ? STICK.easyHots : STICK.hots; sim.frame({}); sim.frame({ press: true, jump: true }); return { sim, k, r }; };
+const ROOMS = [{ q: T.under1, up: T.pillar.up, canes: T.pillar.stand }] as const;
+const under = (s: 'normal' | 'easy', n: 0) => { const r = ROOMS[n], { sim, k } = pepperToy(s); sim.frame({}); sim.frame({}); sim.stand(r.q.to - 160, T.y - r.up); k.cool = { x: r.canes, y: T.y - r.up }; k.run.has = true; k.run.left = k.easy ? STICK.easyHots : STICK.hots; sim.frame({}); sim.frame({ press: true, jump: true }); return { sim, k, r }; };
 test('DON\'T PULL: under a low rock he hops low by himself and fits; a pull there brings his head to the stone, he is off his stick, sits, looks back and trots to the canes, no heart lost, and the thumb that is down then counts; on Easy it costs nothing', () => {
-  for (const n of [0, 1] as const) {
+  for (const n of [0] as const) {
     // (she is by the wall already: else she comes to him, and he bounces on her)
     const a = under('normal', n), y = T.y - a.r.up, she = a.k.big[a.k.row.bellies!.findIndex((b) => b.x === a.r.q.lies)]; she.x = a.r.q.to; let high = Infinity;
     for (let j = 0; j < 90; j++) { a.sim.frame({ jump: true }); if (j > 30) high = Math.min(high, a.sim.p.y); }
@@ -294,7 +294,7 @@ test('DON\'T PULL: under a low rock he hops low by himself and fits; a pull ther
   }
 });
 test('the wall under it: no plain bounce gets over it, the little one does; each landing rolls her nearer, never past the wall; who only waits there sees her come; what she has rolled she keeps, after a knock too', () => {
-  for (const s of ['normal', 'easy'] as const) for (const n of [0, 1] as const) {
+  for (const s of ['normal', 'easy'] as const) for (const n of [0] as const) {
     const a = under(s, n), i = a.k.row.bellies!.findIndex((b) => b.x === a.r.q.lies), her = a.k.big[i], over = () => T.y - a.sim.p.y > a.r.q.wall[2] - 2 && a.sim.p.x > a.r.q.wall[0];
     let t = 0; for (; t < 30 * 20 && !over(); t++) a.sim.frame({ right: true, jump: true });
     assert.ok(t > 30 * 3.5 && t < 30 * 12, `${s} ${n}: ${(t / 30).toFixed(1)} s`); assert.ok(her.x > a.r.q.to - 3 && her.x <= a.r.q.to + 1);
@@ -307,13 +307,13 @@ test('the wall under it: no plain bounce gets over it, the little one does; each
   }
 });
 /** he comes under the rock from its left end, on his stick, the thumb to the right; `down`: when he pulls */
-const comes = (n: 0 | 1, frames: number, down: (j: number, a: ReturnType<typeof under>) => boolean, a = under('normal', n), i = a.k.row.bellies!.findIndex((b) => b.x === a.r.q.lies)) => {
+const comes = (n: 0, frames: number, down: (j: number, a: ReturnType<typeof under>) => boolean, a = under('normal', n), i = a.k.row.bellies!.findIndex((b) => b.x === a.r.q.lies)) => {
   a.sim.stand(a.r.q.rock[0] - 40, T.y - a.r.up); a.k.run.has = true; a.k.run.left = STICK.hots; a.sim.frame({}); a.sim.frame({ press: true, jump: true, right: true }); const her = a.k.big[i], knocks = a.k.bumps.length, at: Array<{ she: number; he: number }> = [];
   for (let j = 0; j < frames && a.k.bumps.length === knocks; j++) { a.sim.frame({ right: true, jump: true, down: down(j, a) }); at.push({ she: her.x, he: a.sim.p.x }); }
   return { a, her, at };
 };
 test('she is on her way before he stands there, rolling all the time, and at the wall within about two seconds of him; what she has rolled she keeps; he is told with the first knock, as she rolls; after the second she lies at the wall', () => {
-  for (const n of [0, 1] as const) {
+  for (const n of [0] as const) {
     const { a, at } = comes(n, 30 * 12, () => false), q = a.r.q, there = at.findIndex((o) => o.he > q.wall[0] - 60), she = at.findIndex((o) => o.she > q.to - 3);
     assert.ok(there > 0 && at[there].she > q.lies + 60, `${n}: she has not set out when he stands there (${at[there]?.she})`); assert.ok(she > 0 && (she - there) / 30 < 2.4, `${n}: ${((she - there) / 30).toFixed(1)} s after him`);
     // (never still for longer than a breath while he is under it)
@@ -325,11 +325,36 @@ test('she is on her way before he stands there, rolling all the time, and at the
     let j = 0; for (; j < 30 * 8 && (!j || b.a.k.holdsHim()); j++) b.a.sim.frame({}); assert.ok(b.her.x > q.to - 3, `${n}: she is at ${b.her.x} when he is back`);
   }
 });
+/** the second low rock, a run: off the crest from `x`, the thumb to the right; `down`: when he pulls */
+const runs = (set: 'normal' | 'easy', x: number, down: (t: number) => boolean = () => false, a = pepperToy(set)) => {
+  const { sim, k } = a, R = T.under2, i = k.row.bellies!.findIndex((b) => b.rides), her = k.big[i]; sim.frame({}); sim.frame({}); sim.stand(x, T.y - (set === 'normal' ? T.crest : T.rock)[2]); k.cool = { x: T.stand7, y: T.y - T.rock[2] }; k.run.has = true; k.run.left = set === 'normal' ? 6 : STICK.easyHots; sim.frame({}); sim.frame({ press: true, jump: true, right: true });
+  const t0 = sim.t, n0 = k.log.length, knocks = k.bumps.length, rolls: number[] = []; let woke = NaN, at = her.x;
+  while (sim.t - t0 < 12 && sim.p.x < R.rock[1] + 40 && k.bumps.length === knocks) { sim.frame({ right: true, jump: true, down: down(sim.t - t0) }); if (!(woke >= 0) && her.eye > 0) woke = sim.t; if (her.x !== at && !rolls.length) rolls.push(sim.t); at = her.x; }
+  return { sim, k, her, t: sim.t - t0, waking: rolls[0] - woke, landed: k.log.slice(n0).filter((l) => l.x > R.hot[0]) };
+};
+test('UNDER THE SECOND LOW ROCK, A RUN: right held and no pull, and he goes from one little one to the next, the last awake and on under him every time, there before he is; her waking is seen 0.9 s before she rolls; through on both settings from wherever he comes off the crest', () => {
+  for (const set of ['normal', 'easy'] as const) for (let x = 18725; x < 18960; x += 25) {
+    const q = runs(set, x), on = q.landed.filter((l) => l.what === 'belly' || l.what === 'paws'), at = `${set}, from ${x}`; assert.ok(q.sim.p.x > T.under2.rock[1] && !q.k.bumps.length && q.k.run.has, `${at}: at ${Math.round(q.sim.p.x)}`);
+    assert.ok(on.length >= 4 && on.filter((l) => l.x > T.under2.rides[0]).length >= 3, `${at}: ${on.map((l) => Math.round(l.x))}`); assert.ok(q.waking >= 0.9, `${at}: awake for ${q.waking.toFixed(2)} s`); assert.ok(q.her.x > T.under2.rides[1] - 60);
+    // (once with her he comes down on nothing else as long as the rock hangs over him)
+    const first = q.landed.findIndex((l) => l.x > T.under2.rides[0] && l.what === 'belly'); assert.ok(q.landed.slice(first).every((l) => l.what !== 'lands' || l.x > T.under2.rides[1] + 60), `${at}: ${q.landed.map((l) => l.what + Math.round(l.x))}`);
+  }
+});
+test('a pull anywhere under it knocks him and sends him back to the canes on the last rock; from there she comes to him again; six seconds from his push to its end, so a thumb that pulls every 2 to 5 s is never through; on Easy it costs nothing', () => {
+  const R = T.under2; for (const w of [2.2, 3.4, 4.8, 5.8]) { const a = pepperToy('normal'), q = runs('normal', 18800, (t) => t > w, a); assert.equal(q.k.bumps.length, 1, `${w} s`); assert.ok(q.sim.p.x > R.rock[0] && q.sim.p.x < R.rock[1]); for (let i = 0; i < 30 * 6 && (i < 5 || q.k.holdsHim()); i++) q.sim.frame({ right: true, jump: true }); assert.ok(Math.abs(q.sim.p.x - T.stand7) < 30 && q.sim.p.hp === 5, `${w} s: ${q.sim.p.x}`);
+    const again = runs('normal', 18800, () => false, a); assert.ok(again.sim.p.x > R.rock[1], `${w} s, again: ${again.sim.p.x}`); }
+  for (const every of [2, 3, 4, 5]) for (let from = 0; from < every; from += 0.5) assert.ok(runs('normal', T.crest[0] + 10, (t) => (t + from) % every < 0.1 && t + from >= every).k.bumps.length === 1, `every ${every} s, ${from}`);
+  assert.ok(runs('easy', 18800, (t) => t % 2 < 0.1).sim.p.x > R.rock[1]);
+});
+test('blue shade under a low rock says that it does not burn there: it lies on cool ground only, and on all of it', () => {
+  for (const set of ['normal', 'easy'] as const) { const { sim, k } = pepperToy(set); sim.frame({}); const cool = (k as unknown as { coolUnder(q: object): Array<[number, number]> });
+    for (const q of k.row.roofs!.filter((r) => r.low)) { const all = cool.coolUnder(q), hot = sim.stage.hotGround!.filter((h) => h.y > q.y && h.y < q.y + 400 && h.x1 > q.x0 && h.x0 < q.x1); for (const [a, b] of all) assert.ok(a >= q.x0 && b <= q.x1 && !hot.some((h) => h.x0 < b - 1 && h.x1 > a + 1), `${set}: ${a} to ${b}`); assert.equal(all.length, hot.length ? (set === 'easy' ? 2 : 1) : 1, `${set}, ${q.x0}: ${JSON.stringify(all)}`); } }
+});
 test('THE ORDINARY HAND (READ-1, 12-28): on to the right, a pull wherever it has stood still a while: past each low rock after two knocks at the most, and at the door', () => {
-  for (const [w, seed] of [[0.7, 1], [1, 2], [1, 3], [1.5, 4], [2.2, 5]] as const) { const q = ordinaryPepper('normal', w, seed), at = (r: readonly [number, number]) => q.knocks.filter((x) => x > r[0] - 60 && x < r[1] + 60).length; assert.ok(q.won, `pulls after ${w} s: at ${Math.round(q.x)}, knocked at ${q.knocks}`); for (const u of [T.under1, T.under2]) assert.ok(at([u.rock[0], u.wall[0]]) <= 2, `${w} s: ${q.knocks}`); }
+  for (const [w, seed] of [[0.7, 1], [1, 2], [1, 3], [1.5, 4], [2.2, 5]] as const) { const q = ordinaryPepper('normal', w, seed), at = (r: readonly [number, number]) => q.knocks.filter((x) => x > r[0] - 60 && x < r[1] + 60).length; assert.ok(q.won, `pulls after ${w} s: at ${Math.round(q.x)}, knocked at ${q.knocks}`); for (const u of [T.under1, T.under2]) assert.ok(at(u.rock) <= 2, `${w} s: ${q.knocks}`); }
 });
 test('THE BLIND THUMB (READ-1, 12-28): held to the right, a pull every 2 to 4 s, never looking: it is at no door on Normal; on Easy it is', () => {
-  for (const every of [2, 3, 3.5, 4]) for (const phase of [0, 1]) { const q = blindPepper('normal', every, phase, 200); assert.ok(!q.won && q.far < T.under2.wall[0], `every ${every} s, from ${phase}: ${Math.round(q.far)}`); }
+  for (const every of [2, 3, 3.5, 4]) for (const phase of [0, 1]) { const q = blindPepper('normal', every, phase, 200); assert.ok(!q.won && q.far < T.under2.rock[1], `every ${every} s, from ${phase}: ${Math.round(q.far)}`); }
   assert.ok(blindPepper('easy', 3, 0, 200).won);
 });
 test('the first low rock is for learning: right behind the wall that wanted a pull; one there only sits him down for a moment, with his stick', () => {

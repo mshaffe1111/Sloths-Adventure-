@@ -39,7 +39,7 @@ export function stickThrows(stage: Stage, easy: boolean): Throw[] {
     const size = q.size ?? 1, half = (BELLY.w / 2) * size, y = q.y - BELLY.h * size * (q.breath ? FULL.high : 1);
     // (one who breathes beside another: from full one to full one, each fall given back and more)
     const two = q.breath && s.bellies!.some((o) => o !== q && o.breath && o.y === q.y && Math.abs(o.x - q.x) < 420 && o.breath.at !== q.breath!.at), rise = bellyRise(two ? BELLY.most : Math.max(0, ...tops.filter((t) => t.x1 < q.x && q.x - half - t.x1 <= throwReach(t.rise, t.y - y)).map((t) => y - t.y + t.rise)), size, q.breath?.gives ?? (q.breath ? BELLY.breathes : BELLY.gives));
-    for (const x of new Set([q.x, q.comes, q.rolls?.[1], q.yields])) if (x !== undefined) { const t = { x0: x - half, x1: x + half, y, rise: lowOver(s, x, x, q.y) ? LOW.off : q.rolls && x === q.rolls[1] && size >= 1 ? Math.max(rise, BELLY.tight) : rise }; tops.push(t); out.push(lowOver(s, x, x, q.y) ? t : { ...t, rise: t.rise + BELLY.pulled }); }
+    for (const x of new Set([q.x, q.comes, q.rolls?.[1], q.yields, ...(q.rides ? Array.from({ length: Math.ceil((q.rides[1] - q.rides[0]) / 60) + 1 }, (_, i) => Math.min(q.rides![1], q.rides![0] + 60 * i)) : [])])) if (x !== undefined) { const t = { x0: x - half, x1: x + half, y, rise: lowOver(s, x, x, q.y) ? LOW.off : q.rolls && x === q.rolls[1] && size >= 1 ? Math.max(rise, BELLY.tight) : rise }; tops.push(t); out.push(lowOver(s, x, x, q.y) ? t : { ...t, rise: t.rise + BELLY.pulled }); }
   }
   for (const q of s.soft) out.push({ x0: q.x0 - 20, x1: q.x1 + 20, y: q.y - TREE.high, rise: riseOf(1, true) + TREE.springs });
   MEMO.set(s, out); return out;

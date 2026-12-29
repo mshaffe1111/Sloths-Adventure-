@@ -108,11 +108,13 @@ export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap 
       continue;
     }
     // under a low rock: no push. On the little one, till she lies at the wall, and off her over it. (Behind the first of them a big one, and a push on him over the wall)
-    const low = [{ q: T.under1, up: T.pillar.up }, { q: T.under2, up: T.under2.floor[2] }].find((o) => x > o.q.rock[0] - 60 && x < o.q.wall[0] + 4 && up > o.up - 20 && up < o.q.wall[2] + 200);
+    const low = [{ q: T.under1, up: T.pillar.up }].find((o) => x > o.q.rock[0] - 60 && x < o.q.wall[0] + 4 && up > o.up - 20 && up < o.q.wall[2] + 200);
     if (low) {
       const o = k.big[k.row.bellies!.findIndex((b) => b.x === low.q.lies)], there = o.x > low.q.to - 4, aim = o.t >= 0 ? o.to : o.x;
       frame(there && (late || (p.vy < 0 && up > low.up + 60)) ? { jump: true, right: true } : up > low.q.wall[2] - 4 ? { jump: true, right: true } : to(aim, 12)); continue;
     }
+    // (the second: right held, no push, from one little one to the next)
+    if (x > T.under2.rock[0] - 60 && x < T.under2.rock[1] + 20 && up > T.under2.floor[2] - 20 && up < T.under2.floor[2] + 240) { frame({ jump: true, right: true }); continue; }
     if (x > T.under1.hot[0] - 10 && x < T.three.rest[0] && up > T.pillar.up - 20 && up < T.three.up) { const c = k.big[k.row.bellies!.findIndex((b) => b.x === T.under1.big)].x; frame({ ...(k.log.at(-1)?.what === 'belly' && p.vy < 0 && up > T.three.up - 60 - (k.log.at(-1)!.n! > 330 ? ahead * 5 : 0) ? { jump: true, right: true } : to(c, 12)), down: falls && up < T.pillar.up + 160 + ahead && Math.abs(c - x) < 60 }); continue; }
     // on the shelf: up and down over him who breathes there till he is full
     if (x > T.four.shelf[0] && x < T.peak[0] && up > T.four.wall - 4 && up < T.peak[2]) { frame(k.log.at(-1)?.what === 'belly' ? { jump: true, right: up > T.peak[2] - 20 } : to(T.four.sleeper[0], 12)); continue; }

@@ -20,6 +20,8 @@ const SHOWS = 2.5;
 const BATH = 4.4;
 /** the little one: her first roll so soon after he is under the rock (s), a rest between two, how far each goes (px), and how long one takes: she rolls nearly all the while he waits */
 const COMES = { first: 0.3, rests: 0.55, rolls: 122, takes: 0.8 } as const;
+/** she who rolls along under him: she wakes as he is so near (px: as she comes into the picture, upright too), her waking is seen so long before she rolls (s; the lead, 12-28); then she sees him so far off (px), and is there so long before him (s) */
+const RIDES = { wakes: 340, seen: 0.9, sees: 460, first: 0.1 } as const;
 /** she rocks on her back: for so long (s), so far (radians) */
 const STIRS = { s: 1.1, by: 0.2 } as const;
 /** he sits so long after he knocked his head (s): before he goes back; and where he only learns it */
@@ -55,7 +57,7 @@ export class StickPiece implements StagePiece {
   /** which way each big one's head lies: this way and that, and never against a rock */
   private readonly heads: ReadonlyArray<1 | -1>;
   /** where each lies now; `t`: how long he has been rolling into a tree's shade (s; -1: he lies as he was laid), from where, to where; snug: he sleeps in it; `eye`: he has opened one, this long still (s) */
-  readonly big: Array<{ x: number; from: number; to: number; t: number; snug: boolean; eye: number; /** (she rolls because he comes, unhurried: COMES) */ own?: boolean; /** (she has begun to rock on her back: STIRS) */ stir?: number; /** (she who looks for shade) 0: not yet; 1: on her way there; from 2 on: there, the seconds */ seek: number }>;
+  readonly big: Array<{ x: number; from: number; to: number; t: number; snug: boolean; eye: number; /** (this roll takes so long, s: she comes unhurried, COMES, or is there before he is, RIDES) */ for?: number; /** (she has begun to rock on her back: STIRS) */ stir?: number; /** (awake since: RIDES) */ woke?: number; /** (she who looks for shade) 0: not yet; 1: on her way there; from 2 on: there, the seconds */ seek: number }>;
   /** a thumb was on the glass as this was last asked */
   private held = false;
   /** he is just up from fanning himself (s) */
@@ -218,6 +220,7 @@ export class StickPiece implements StagePiece {
         const foot = ev.deep ? undefined : this.trees.find((q) => q.plat !== null && Math.abs(q.y - p.y) < 14 && Math.abs(q.x - p.x) < q.w * 0.5 + TREE.beside);
         const crown = ev.deep && this.trees.some((q) => q.plat !== null && Math.abs(q.y - q.h - p.y) < 14 && Math.abs(q.x - p.x) < q.w / 2 + 12);
         host.toss?.(speedFor(foot ? Math.max(ev.rise, foot.h + TREE.roots) : ev.deep && !this.easy && rock ? /* (a push ends at the rock, of a stump as well) */ Math.max(ev.rise, p.y - rock.y - HEAD - pegUp(this.share) + 20) : Math.min(!ev.deep && rock?.low ? LOW.hop : Infinity, ev.rise + (crown ? TREE.springs : 0)), PHYS.gravUp, dt), r.vx);
+        if (rock?.low && !ev.deep) this.rides(host, p.y, LOW.hop);
         this.pushedUp = !!ev.deep; this.was = false; if (ev.deep && this.own) this.well = host.t;
         sound.playBounce();
         this.burst(p.x + p.facing * 13, p.y, ev.deep ? 4 : 2, false);
@@ -346,7 +349,7 @@ export class StickPiece implements StagePiece {
       this.seeks(o, i, dt, host);
       if (p.grounded && !this.run.on && !o.snug && o.t < 0 && Math.abs(p.x - o.x) < 130 * (rows[i].size ?? 1) && Math.abs(p.y - rows[i].y) < 12) o.eye = 0.5;
       if (o.t < 0 || o.snug) return;
-      const pl = host.platforms.find((z) => z.id === this.row.bellyIds[i]), over = Math.max(o.own ? COMES.takes : 0.45, Math.abs(o.to - o.from) / SHADE.pace);
+      const pl = host.platforms.find((z) => z.id === this.row.bellyIds[i]), over = o.for ?? Math.max(0.45, Math.abs(o.to - o.from) / SHADE.pace);
       o.t += dt;
       const u = Math.min(1, o.t / over), s = u * u * (3 - 2 * u);
       o.x = o.from + (o.to - o.from) * s;
@@ -424,13 +427,34 @@ export class StickPiece implements StagePiece {
   private sheComes(dt: number, host: PieceHost) {
     const p = host.player;
     this.row.bellies?.forEach((q, i) => {
-      const o = this.big[i], w = q.rolls; if (!w || (q.size ?? 1) >= 1) return;
+      const o = this.big[i], w = q.rolls;
+      if (q.rides && o.t < 0 && this.rockOver(p.x, p.y) && Math.abs(p.x - o.x) < RIDES.wakes && Math.abs(p.y - q.y) < 260) { o.woke ??= this.now; o.eye = Math.max(o.eye, 0.3); if (this.now - (o.stir ?? -9) > STIRS.s) o.stir = this.now; }
+      if (!w || (q.size ?? 1) >= 1) return;
       const under = !this.daze && !this.home && !!this.rockOver(p.x, p.y) && p.x > w[0] - 700 && p.x < w[1] + 90 && Math.abs(p.y - q.y) < 260;
       // (from the moment he is under it something moves there: she rocks on her back, an eye open, till she sets out, and after each roll)
       if (under && o.t < 0 && o.x < w[1] - 2) { o.eye = Math.max(o.eye, 0.3); if (this.now - (o.stir ?? -9) > STIRS.s) o.stir = this.now; }
       const here = !this.daze && !this.home && !!this.rockOver(p.x, p.y) && p.x > w[0] - 130 && p.x < w[1] + 90 && Math.abs(p.y - q.y) < 260;
       if (!here || o.t >= 0) { this.nap[i] = here ? 0 : COMES.rests - COMES.first; return; }
-      if (o.x < w[1] - 2 && (this.nap[i] = (this.nap[i] ?? COMES.rests - COMES.first) + dt) >= COMES.rests) { this.go(o, Math.min(w[1], o.x + COMES.rolls)); o.own = true; }
+      if (o.x < w[1] - 2 && (this.nap[i] = (this.nap[i] ?? COMES.rests - COMES.first) + dt) >= COMES.rests) { this.go(o, Math.min(w[1], o.x + COMES.rolls)); o.for = COMES.takes; }
+    });
+  }
+  /** the cool parts of the ground under a low rock, once for each */
+  private readonly coolOf = new Map<object, ReadonlyArray<readonly [number, number]>>();
+  private coolUnder(q: { x0: number; x1: number; y: number }): ReadonlyArray<readonly [number, number]> {
+    let out = this.coolOf.get(q); if (out) return out;
+    const cool: Array<readonly [number, number]> = []; let x = q.x0;
+    for (const h of this.hot.filter((o) => o.x1 > q.x0 && o.x0 < q.x1 && o.y > q.y && o.y < q.y + 400).sort((a, b) => a.x0 - b.x0)) { if (h.x0 - x > 30) cool.push([x, h.x0]); x = Math.max(x, h.x1); }
+    if (q.x1 - x > 30) cool.push([x, q.x1]);
+    this.coolOf.set(q, (out = cool)); return out;
+  }
+  /** the one who is awake (stick.ts BellyRow.rides) goes where he will come down, and is there just before him. `rise`: he was thrown this high from `y` */
+  private rides(host: PieceHost, y: number, rise: number) {
+    const p = host.player;
+    this.row.bellies?.forEach((q, i) => {
+      const w = q.rides, o = this.big[i]; if (!w || o.t >= 0 || !(this.now - (o.woke ?? Infinity) >= RIDES.seen) || Math.abs(p.x - o.x) > RIDES.sees || y > q.y + 12 || y < q.y - 90) return;
+      const s = Math.sqrt((2 * rise) / PHYS.gravUp) + Math.sqrt((2 * Math.max(0, rise + q.y - BELLY.h * (q.size ?? 1) - y)) / PHYS.gravDown), at = p.x + p.vx * s, to = Math.max(w[0], Math.min(w[1], at));
+      if (Math.abs(to - o.x) < 20 || at < w[0] - 40) return;
+      this.go(o, to); o.for = Math.max(0.3, s - RIDES.first);
     });
   }
   /** knocked under her rock: she rolls on while he sits there, and he is told so; the second time she goes to the wall at once and waits there for him. Nobody is asked for the same wait twice */
@@ -439,7 +463,7 @@ export class StickPiece implements StagePiece {
       const o = this.big[i], w = q.rolls; if (!w || (q.size ?? 1) >= 1 || x < w[0] - 260 || x > w[1] + 260 || o.x > w[1] - 2) return;
       const again = this.bumps.filter((b) => b.sends && b.x > w[0] - 260 && b.x < w[1] + 260).length > 1;
       this.waitAt = this.now; if (o.t >= 0 && !again) return;
-      o.snug = false; this.go(o, again ? w[1] : Math.min(w[1], o.x + COMES.rolls)); o.own = !again;
+      o.snug = false; this.go(o, again ? w[1] : Math.min(w[1], o.x + COMES.rolls)); o.for = again ? undefined : COMES.takes;
     });
   }
   private roof(host: PieceHost) {
@@ -479,6 +503,7 @@ export class StickPiece implements StagePiece {
     this.enough(i, full, host);
     if (own?.breath?.again && (!full || host.t - (this.gasp[i] ?? -9) < 3)) /* (and they keep to it as long as he bounces) */ this.row.bellies!.forEach((q, k) => { if (q.breath?.again && q.y === own.y && Math.abs(this.big[k].x - this.big[i].x) < NESTLE.pair) this.gasp[k] = host.t; });
     host.toss?.(speedFor(rise, PHYS.gravUp, dt));
+    if (under?.low) this.rides(host, p.y, rise);
     r.touch = 0; r.pull = false; r.air = 0;
     sound.playBounce(); host.shake(0.16 + 0.2 * Math.max(0, rise - BELLY.rise) / (BELLY.most - BELLY.rise));
     this.log.push({ t: host.t, what: full ? 'belly' : 'paws', x: p.x, y: p.y, n: Math.round(rise) });
@@ -501,7 +526,7 @@ export class StickPiece implements StagePiece {
     if (i < 0 || this.big[i].t >= 0 || this.big[i + 1].x - this.big[i].x <= NESTLE.near + 4 || ++this.fellBetween < NESTLE.misses) return;
     this.fellBetween = 0; this.go(this.big[i], this.big[i + 1].x - NESTLE.near);
   }
-  private go(o: StickPiece['big'][number], to: number) { o.seek = 1; o.own = false; o.from = o.x; o.to = to; o.t = 0; o.eye = 0.9; sound.playLog(); }
+  private go(o: StickPiece['big'][number], to: number) { o.seek = 1; o.for = undefined; o.from = o.x; o.to = to; o.t = 0; o.eye = 0.9; sound.playLog(); }
   /** he comes down on the ground there: is he waiting at the wall for somebody? */
   private waits(host: PieceHost) {
     const p = host.player, to = (q: StickLaid['bellies'] extends ReadonlyArray<infer B> | undefined ? B : never) => q.rolls?.[1] ?? q.comes, i = this.row.bellies?.findIndex((q) => { const x = to(q); return x !== undefined && (q.size ?? 1) >= 1 && Math.abs(q.y - p.y) < 60 && p.x > x - 100 && p.x < x + 140; }) ?? -1, o = this.big[i], x = i < 0 ? 0 : to(this.row.bellies![i])!;
@@ -660,7 +685,7 @@ export class StickPiece implements StagePiece {
     const v = host.view, a = v.x - 40, b = v.x + v.w + 40, p = host.player;
     if (layer === 'front') { const w = this.row.basin; if (w && w.x + 200 > a && w.x - 200 < b) drawBasinFront(ctx, w.x, w.y, this.splash < 0 ? 1 : Math.min(1, (host.t - this.splash) / 1.3), this.hiss2 < 0 ? 1 : Math.min(1, (host.t - this.hiss2) / 1.3), this.wet(host)); return; }
     for (const [n, q] of this.row.soft.entries()) if (q.x1 > a && q.x0 < b) { const [e0, e1] = (this.beds[n] ??= this.hot.some((o) => o.x0 < q.x1 && o.x1 > q.x0 && Math.abs(o.y - q.y) < 12) ? [q.x0, q.x1] : this.groundAt((q.x0 + q.x1) / 2, q.y, host)); /* (in hot ground its plates have an end of their own there) */ drawEarth(ctx, Math.max(q.x0, e0), Math.min(q.x1, e1), q.y); for (const [k, x] of [q.x0 + (q.x1 - q.x0) * 0.24, q.x0 + (q.x1 - q.x0) * 0.72].entries()) if (!this.trees.some((t) => Math.abs(t.x - x) < t.w / 2)) drawSprout(ctx, x, q.y, k); }
-    for (const q of this.row.roofs ?? []) if (q.low && q.x1 > a && q.x0 < b) drawLowShade(ctx, q.x0, q.x1, q.y);
+    for (const q of this.row.roofs ?? []) if (q.low && q.x1 > a && q.x0 < b) drawLowShade(ctx, q.x0, q.x1, q.y, this.coolUnder(q));
     for (const q of this.trees) if (q.x + q.w > a && q.x - q.w < b) { const u = Math.min(1, q.t / TREE.grows), s = 1 - (1 - u) * (1 - u) * (1 - u); const [x0, x1] = this.shadeOf(q); drawShade(ctx, x0, x1, q.y); drawTree(ctx, q.x, q.y, q.h, q.w, s); }
     const fr = this.friend, last = (this.row.bellies?.length ?? 0) - 1;
     this.row.bellies?.forEach((q, i) => { if (!(fr && i === last) && (q.helped === undefined || this.big[q.helped].snug)) { const o = this.big[i]; if (o.x + 140 > a && o.x - 140 < b) { drawBellyTurned(ctx, o.x, q.y, this.turnOf(o), host.t, this.heads[i], this.oof[i] ?? -9, q.size, o.snug || q.helped !== undefined, q.breath ? this.air[i] : undefined, o.eye > 0); } } });

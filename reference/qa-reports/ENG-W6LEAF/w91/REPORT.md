@@ -2,6 +2,12 @@
 
 **Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. In its place in `direct/world9.ts` since Monday evening, no pull request.
 
+## Monday 12-28, 8:14 PM: IN WORK, the second low rock as a run (stopped for the night; the good hash is 8735736fcc)
+**What stands:** no wall under the second low rock (x 19,265 to 20,694). The ground there burns; three little sleepers lie on it, each a low bounce from the next, and the last one wakes and rolls on under him to the rock's end (`BellyRow.rides`). Right held and no pull goes through from every start tried; Easy has a step of cool earth between. Blue shade lies on cool ground only, so hot stone looks hot under the rock too. Everything behind it moved 500 px on; the flag stands at 20,800.
+**Checked on it:** tsc; stick.test.ts and stickReach.test.ts, 68 of 68. Built page, real touches: the ordinary hand is out, upright 151 s, sideways 143, never knocked under this rock.
+**Checked on the state just before the sleepers moved a last time (8 to 22 px):** engine: ordinary hand 16 of 16, blind 2 to 6 s 0 of 28, quick hand 121 s on both settings.
+**NOT checked:** pace, sounds, set downs and hand-made tests on this state (the run was cut off, no result); child, late and blind hands on the page (cut off); children in the engine; `homethumb.mjs` under this rock with its new spots; draw check, paintcheck, lock, the whole list.
+
 ## Monday 12-28, 7:56 PM: he answers the thumb, she comes while he waits, a longer ride (READ-1's fourth reading, the lead's five points)
 | What READ-1 or the lead found | What it is now |
 |---|---|

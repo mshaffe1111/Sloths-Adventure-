@@ -148,8 +148,8 @@ const lowPool = () => pic('low-pool', 256, 48, (c) => { for (let k = 0; k < 256;
 const lowAir = () => pic('low-air', 128, 112, (c) => { // (its first 16 rows lie over the stone's broken foot: they come in softly and near black; its sides go out wide, and wider the lower: shade, no beam)
   for (let k = 0; k < 128; k++) for (let j = 0; j < 112; j++) { const v = Math.max(0, (j - 16) / 95), u = Math.min(1, Math.min(k, 127 - k) / (26 + 38 * v)), a = u * u * (3 - 2 * u) * (0.37 - 0.29 * v) * Math.min(1, j / 16); if (a > 0.005) { const b = Math.min(1, j / 24); c.fillStyle = `rgba(${Math.round(16 + 32 * b)},${Math.round(18 + 22 * b)},${Math.round(26 + 44 * b)},${a.toFixed(3)})`; c.fillRect(k, j, 1, 1); } }
 });
-export function drawLowShade(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, deep = 240): void {
-  ctx.drawImage(lowAir(), x0 + 2, y - 40, x1 - x0 - 4, deep + 40); ctx.drawImage(lowPool(), x0 - 8, y + deep - 12, x1 - x0 + 16, 40);
+export function drawLowShade(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, /** where the ground there is cool: only there it lies in blue shade. Hot stone keeps its own color, blue says that it does not burn */ cool: ReadonlyArray<readonly [number, number]> = [[x0, x1]], deep = 240): void {
+  ctx.drawImage(lowAir(), x0 + 2, y - 40, x1 - x0 - 4, deep + 40); for (const [a, b] of cool) ctx.drawImage(lowPool(), a - 8, y + deep - 12, b - a + 16, 40);
 }
 /** a crown's shade on the ground: dark, with the crown's own lobes at its edge (never blue: that was water; the lead, 12-25) */
 const shade = () => pic('shade', 240, 32, (c) => { c.fillStyle = '#1f2127'; c.fillRect(0, 0, 240, 20); c.beginPath(); for (const [x, r] of [[20, 9], [48, 13], [84, 14], [122, 13], [158, 14], [194, 13], [222, 9]]) { c.moveTo(x + r, 17); c.arc(x, 17, r, 0, 7); } c.fill(); });
