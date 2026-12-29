@@ -62,6 +62,9 @@ export const SLIP = { near: 36, goes: 520, in: 34, over: 10 } as const;
 /** THE BALCONY'S LEDGE is so far out from the row (px), and higher than one hop: after so many hops that fell short of it, the oven's breath comes up out of the door and carries the next one so high (px). A thumb that
  *  has only single hops stood there for minutes (the sloppy thumb, 12-29) */
 export const LEDGE = { out: 134, /** and from so far out a hop counts */ from: 200, short: 1, high: 175, /** and after so long about it (s) it takes every hop, and draws him so fast (px/s) in over the sill, so far (px) */ long: 8, draws: 480, in: 40 } as const;
+/** WHERE THE STONE OPENS AND SHUTS BY ITSELF (a room with crust that breathes) the ring comes after so long without a new floor (s), tries or none; and the next one, for the next step, so long after the first has done its work (s). Never
+ *  while he is making height: he has stood so long (s). READ-2 walked about there for 40 s and nothing came, 12-29 */
+export const JAWS = { waits: 20, next: 8, stands: 0.4 } as const;
 export const TRIES = { left: 0.5, hop: 0.2, free: 4, sign: 2 } as const;
 /** how much of RISE.fill the heat needs: in the first room, and in every later one, where he knows it comes (READ-2 felt the waits: two of a second in each line) */
 export const BRISK = { first: 0.7, later: 0.42 } as const;
