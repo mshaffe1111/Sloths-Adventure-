@@ -44,11 +44,11 @@
 What's good and should stay as it is: the column that carries me up after every wall, the flowers on the finished steps, the lizard's little show before wall 4, the breath before wall 9, and the look back over the whole tower, only a little later.
 
 ---
-# Second play, wall 5 to the end (cf6ab24b1, Tue 12-29, 12:15 to 12:35 PM). **IS IT READY: YES.**
+# Second play, wall 5 to the end (cf6ab24b1, Tue 12-29, 12:14 to 12:22 PM). **IS IT READY: YES.**
 
 Upright from the beginning to the top without losing a life, sideways up to wall 6 with the long road once; both by touch, Normal, no page errors. Not cold: I know every room. Clock stepped by me, so nothing about speed or sound. In walls 4, 5 and 8 a small program worked out most of the hops again; walls 6, 7 and 9 I did myself.
 
-- **The long road keeps what I've reached.** I missed the lump's step on purpose, once upright, once sideways: he falls 80 px onto the new row and is still where he was. From there one jump gets him up again. Upright he bounced on the lump about nine times with no thumb down and stayed over it. This morning: two minutes, four hearts, a life. Now: about 36 s upright for the whole road there and back, slips included, no heart.
+- **The long road keeps what I've reached.** I missed the lump's step on purpose, once upright, once sideways: he falls 80 px onto the new row and is still where he was. From there one jump gets him up again. Upright he bounced on the lump about nine times with no thumb down and stayed over it. This morning: two minutes, four hearts, a life. Now: about half a minute upright for the whole road there and back, slips included, no heart.
 - **Wall 6: yes, there's a choice.** Going right first is what I'd do naturally, and then I stand where it wants to land: it hangs in the air above me and waits. I go away, it comes down. The wrong step costs nothing, and what's black stays black. Then left, and it does the rest. It teaches exactly what wall 7 asks.
 - **Wall 7: the first loss is free**, the second costs a heart and brings the word: "It hops after you. Lead it down there." Right at the right time. (I lost one more heart there, my own fault: I waited on a glowing step.)
 - **The flag before wall 8** is there, with a heart. Didn't need it, was glad of it.
