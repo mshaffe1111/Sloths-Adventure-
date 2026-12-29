@@ -22,7 +22,7 @@ export const PULL = {
   /** come back up so far (px), or so far aside, it holds him down no more */
   turns: 10, aside: 26,
   /** a thumb that has just gone up so far (px) and comes back down, no further than it lay before, so long after at the most (ms): it may only be going home after its flick. That is a pull only where one comes at his head (engine.ts) */
-  up: 20, home: 900,
+  up: 20, home: 900, /** ... and the other way about: a thumb that has pulled and goes back up, no further than so far (px) past where its pull began, only goes home, and is no flick (DIRECT-62, 12-29: he hopped back onto the table he had just left). If it lay down there so long first (ms), a stroke up at least so fast (px/ms) is a flick all the same */ past: 14, lay: 110, flicks: 0.42,
   /** a thumb that lay still so long (ms) begins a new stroke */
   rests: 90,
   /** asked in the air, he goes down as he lands, so long after at the most (s) */
@@ -30,24 +30,28 @@ export const PULL = {
   /** he is down so long at the least (s), whatever comes or does not */
   least: 0.35,
 } as const;
-interface Thumb { /** where it was and when, as the glass said it */ real: Array<{ y: number; t: number }>; trail: Array<{ x: number; y: number; t: number }>; /** it has pulled: the lowest it came in that stroke */ low: number | null; /** ... and it lies there still: where */ lies: { x: number; y: number } | null; x: number; y: number; t: number; /** where it landed, and when */ x0: number; y0: number; t0: number; /** before its last flick up it lay here, and it began then */ lay: { y: number; t: number } | null; /** the lowest it was since it last turned */ deep: { y: number; t: number }; pulled: boolean }
+interface Thumb { /** where it was and when, as the glass said it */ real: Array<{ y: number; t: number }>; trail: Array<{ x: number; y: number; t: number }>; /** it has pulled: the lowest it came in that stroke */ low: number | null; /** ... and it lies there still: where */ lies: { x: number; y: number } | null; x: number; y: number; t: number; /** where it landed, and when */ x0: number; y0: number; t0: number; /** its last pull began so high, and was one then */ from?: { y: number; t: number; /** ... and since when it is as low as it came */ low: number; deep: number }; /** before its last flick up it lay here, and it began then */ lay: { y: number; t: number } | null; /** the lowest it was since it last turned */ deep: { y: number; t: number }; pulled: boolean }
 export class PullThumb {
   private readonly on = new Map<number, Thumb>();
-  down(id: number, x: number, y: number, t: number) { this.on.set(id, { real: [{ y, t }], trail: [{ x, y, t }], low: null, lies: null, x, y, t, x0: x, y0: y, t0: t, lay: null, deep: { y, t }, pulled: false }); }
+  down(id: number, x: number, y: number, t: number) { if (this.left?.id === id) this.left = null; this.on.set(id, { real: [{ y, t }], trail: [{ x, y, t }], low: null, lies: null, x, y, t, x0: x, y0: y, t0: t, lay: null, deep: { y, t }, pulled: false }); }
   /** it moved: is that a pull, now? `asks`: he is where one counts; `runs`: this thumb is running him */
   move(id: number, x: number, y: number, t: number, asks: boolean, runs: boolean, plain = false): false | 'pull' | 'home' {
     const f = this.on.get(id); if (!f) return false;
-    if (y >= f.deep.y) f.deep = { y, t }; else if (f.deep.y - y >= PULL.up) { f.lay = f.pulled ? null : { ...f.deep, t }; f.pulled = false; f.deep = { y, t }; } /* (up again from a pull: the next one down is another) */ const lay = { x: f.x, y: f.y, t: t - 17 }, rested = t - f.t > PULL.rests; f.x = x; f.y = y; f.t = t;
+    if (y >= f.deep.y) f.deep = { y, t }; else if (f.deep.y - y >= PULL.up) { f.lay = f.pulled ? null : { ...f.deep, t }; f.pulled = false; f.deep = { y, t }; } /* (up again from a pull: the next one down is another) */ const lay = { x: f.x, y: f.y, t: t - 17 }, rested = t - f.t > PULL.rests; f.x = x; f.y = y; f.t = t; if (f.from && y > f.from.deep + 3) { f.from.deep = y; f.from.low = t; }
     const P = plain ? PULL.plain : PULL, quick = y - lay.y > PULL.jump || f.real.some((q) => y - q.y >= PULL.over && y - q.y >= (t - q.t) * (plain ? PULL.plain.speed : PULL.speed)); f.real.push({ y, t }); while (f.real.length > 1 && t - f.real[0].t > PULL.within) f.real.shift();
     if (f.lies) { f.lies.y = Math.max(f.lies.y, y); if (f.lies.y - y >= PULL.turns || Math.abs(x - f.lies.x) > PULL.aside) f.lies = null; }
     if (rested) { f.low = null; f.trail = [lay]; }
     if (f.low !== null) { f.low = Math.max(f.low, y); if (f.low - y < PULL.turns) return false; f.low = null; f.trail = []; }
     f.trail.push({ x, y, t }); while (f.trail.length > 1 && t - f.trail[0].t > PULL.within) f.trail.shift();
     if (!asks || !quick) return false;
-    for (const q of f.trail) if (y - q.y >= (runs ? P.steers : P.far) && y - q.y >= Math.abs(x - q.x) * (runs ? PULL.steepSteers : PULL.steep)) { f.low = y; f.lies = runs ? null : { x, y }; const home = !!f.lay && t - f.lay.t < PULL.home && y < f.lay.y + P.far; f.pulled = !home; return home ? 'home' : 'pull'; }
+    for (const q of f.trail) if (y - q.y >= (runs ? P.steers : P.far) && y - q.y >= Math.abs(x - q.x) * (runs ? PULL.steepSteers : PULL.steep)) { f.low = y; f.lies = runs ? null : { x, y }; const home = !!f.lay && t - f.lay.t < PULL.home && y < f.lay.y + P.far; f.pulled = !home; if (!home) f.from = { y: f.lay && t - f.lay.t < PULL.home ? f.lay.y : Math.min(...f.trail.map((p) => p.y)), t, low: t, deep: y }; return home ? 'home' : 'pull'; }
     return false;
   }
-  gone(id: number) { this.on.delete(id); }
+  /** it has pulled a moment ago and is on its way back up (since `up`, ms; so fast, px/ms), not yet past where that began */
+  goesHome(id: number, y: number, t: number, up = NaN, speed = 0): boolean { const q = this.on.get(id)?.from ?? (this.left?.id === id ? this.left.from : undefined); return !!q && t - q.t < PULL.home && y > q.y - PULL.past && !(up - q.low >= PULL.lay && speed >= PULL.flicks); }
+  /** (the one that lifted last: it is asked about once more as it lifts) */
+  private left: { id: number; from?: Thumb['from'] } | null = null;
+  gone(id: number) { const f = this.on.get(id); if (f) this.left = { id, from: f.from }; this.on.delete(id); }
   clear() { this.on.clear(); }
   /** a finger is on its way down, or up, that may yet be a pull, or a flick */
   begins(t: number): boolean { for (const f of this.on.values()) if (f.low === null && ((t - f.t0 <= PULL.lands && Math.hypot(f.x - f.x0, f.y - f.y0) < PULL.far) || (t - f.t < PULL.rests && f.trail.some((q) => Math.abs(f.y - q.y) >= PULL.begins && Math.abs(f.y - q.y) >= Math.abs(f.x - q.x))))) return true; return false; }

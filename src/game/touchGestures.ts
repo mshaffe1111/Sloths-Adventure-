@@ -625,6 +625,8 @@ export class TouchGestures {
     if (!home) this.sink.feedback('duck', f.x, f.y); this.sink.pull?.(home);
   }
   private fireJump(f: Finger, air: boolean, lean: -1 | 0 | 1 = 0) {
+    // (it pulled him down a moment ago and only comes back up: that is no flick, till it goes past where it began. On a vine up is up)
+    if (this.plain() && !this.vine() && this.pt.goesHome(f.id, f.y, this.now, f.riseT0, this.riseFrom(f).speed)) return;
     // [ENG-W9FIRE] (under a branch any flick up is over it, however it leans: never a hop off into the fire)
     if (this.side() === 'under' || this.bt.spent(f.id)) { if (!this.bt.spent(f.id)) this.says('over'); f.jumped = f.role === 'mover' ? f.jumped : true; f.consumed = f.role !== 'mover' || f.consumed; f.ay = f.lowY = f.y; f.riseT0 = NaN; return; }
     // on a vine or a trunk, straight up always climbs, whichever thumb flicks it (Matt, 2026-10-29, polish report CT-5): a second thumb's

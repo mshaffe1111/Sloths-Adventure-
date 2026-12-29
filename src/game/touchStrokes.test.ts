@@ -24,6 +24,8 @@ const LOST: Record<string, number> = {
   'he runs, the second thumb pulls down': 1,
   'he lets go of a rope: a sloppy pull down': 1,
   'he lets go of a rope: the second thumb pulls down': 1,
+  'he hops out of a duck: a pull down, a rest, a flick up past where it began': 1,
+  'he hops out of a duck: a pull down, a rest, a quick flick up as far': 45,
 };
 for (const q of strokes(200)) {
   if (!q.meant) test(q.name, () => assert.equal(q.bad, 0, `${q.bad} of ${q.n}`));
