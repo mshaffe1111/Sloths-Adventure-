@@ -47,9 +47,9 @@ export function tower95(s: Setting): Tower95 {
   const paths: Stand95[][] = [], on = (q: readonly PlateSpot[]): Stand95[] => q.map((p) => ({ x0: p.x - FLIP.w / 2, x1: p.x + FLIP.w / 2, y: p.y }));
   const over = (q: ReadonlyArray<{ x: number; y: number }>, up = 52) => { for (const p of q) petals.push({ x: p.x, floor: p.y - up, n: 1 }); };
   /** so many petals along a floor, from end to end */
-  const lie = (x0: number, x1: number, floor: number, n: number) => { const a = Math.min(x0, x1) + 45, b = Math.max(x0, x1) - 45; for (let i = 0; i < n; i++) petals.push({ x: a + ((b - a) * i) / (n - 1), floor, n: 1 }); };
-  /** at a road's turn a petal over each of its two ledges: the way goes up here */
-  const turn = (xa: number, ya: number, xb: number, yb: number) => over([{ x: xa, y: ya }, { x: xb, y: yb }]);
+  const lie = (x0: number, x1: number, floor: number, n: number) => { const a = Math.min(x0, x1) + 45, b = Math.max(x0, x1) - 45; for (let i = 0; i < n; i++) petals.push({ x: n > 1 ? a + ((b - a) * i) / (n - 1) : (a + b) / 2, floor, n: 1 }); };
+  /** at a road's turn a petal over the upper of its two ledges: the way goes up here. (At most six on any screen, sideways too, and none behind a plate: Matt's rule; plateRoad.test.ts) */
+  const turn = (x: number, y: number) => over([{ x, y }]);
 
   // (the bed of it all, under the lava: a rock over a lower one ends in its own underside, else it is painted on down to the bottom of the world)
   rock(0, T.right, F + 330, 90);
@@ -62,7 +62,7 @@ export function tower95(s: Setting): Tower95 {
   rock(end0, X + 210, F, 260);
   paths.push([{ x0: 0, x1: 640, y: F }, ...on(a0.plates), { x0: i0, x1: i0 + 190, y: F - 40 }, ...on(b0.plates), { x0: end0, x1: X + 210, y: F }]);
   const road0: RoadRow = { lava: F + 150, x0: 0, x1: end0 + 20, plates: [{ x: 420, y: F - FLIP.thin }, ...a0.plates, ...b0.plates] };
-  over(a0.plates); over(b0.plates.slice(1, 3)); lie(i0, i0 + 190, F - 40, 2);
+  over([a0.plates[0], a0.plates[2], b0.plates[1], b0.plates[2]]); lie(i0, i0 + 190, F - 40, 1);
   const w1 = { ...wallOf(WALLS95.three, X, F), bed: F, road: road0 };
   rows.push(w1);
   const w2 = wall95('five'); rows.push(w2);
@@ -85,7 +85,7 @@ export function tower95(s: Setting): Tower95 {
   const u1 = row(t1.x + 10, t1.y - 2 * STAIR, -1, [[g(150), 30], [g(160), 24]]);
   let up = u1.y - 24;
   rock(Math.max(u1.x - g(140), side + 201), side + 200, up, 90); shelf(up);
-  over(o1.plates); over(u1.plates); lie(t1.x, t1.x + 190, t1.y, 2); turn(t1.x + 230, t1.y - STAIR, t1.x + 70, t1.y - 2 * STAIR);
+  over([o1.plates[0], o1.plates[2]]); over([u1.plates[1]]); lie(t1.x, t1.x + 190, t1.y, 1); turn(t1.x + 70, t1.y - 2 * STAIR);
   paths.push([{ x0: side - 47, x1: side + 250, y: r }, ...on(o1.plates), { x0: t1.x, x1: t1.x + 470, y: t1.y }, { x0: t1.x + 170, x1: t1.x + 290, y: t1.y - STAIR }, { x0: t1.x + 10, x1: t1.x + 130, y: t1.y - 2 * STAIR }, ...on(u1.plates), { x0: side - 47, x1: Math.max(side + 200, u1.x - g(140)), y: up }]);
   const road1: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: t1.x + 780, plates: [...o1.plates, ...u1.plates] };
   const w3 = at(wall95('hunt'), X + FLIP.dx, up - T.over - low(wall95('hunt')));
@@ -105,7 +105,7 @@ export function tower95(s: Setting): Tower95 {
   const u2 = row(t2.x + 5, t2.y - 2 * STAIR, -1, [[g(160), 30], [g(150), 0], [g(155), 30], [g(195), 10], [g(180), -30], [g(195), 10], [g(160), 30]]);
   up = u2.y - 24;
   rock(Math.max(u2.x - g(140), side + 201), side + 200, up, 90); shelf(up);
-  for (const k of takes) over([lanes[k]], 30); /* (low: over them hang the high plates, and later the net) */ over(u2.plates); lie(t2.x, t2.x + 180, t2.y, 2); turn(t2.x + 215, t2.y - STAIR, t2.x + 60, t2.y - 2 * STAIR); rock(t2.x + 280, t2.x + 280 + END.w, t2.y - END.turn, END.turn + 110);
+  for (const i of [1, 4, 7]) over([lanes[takes[i]]], 30); /* (low: over them hang the high plates, and later the net) */ over([1, 3, 5].map((i) => u2.plates[i])); lie(t2.x, t2.x + 180, t2.y, 1); turn(t2.x + 60, t2.y - 2 * STAIR); rock(t2.x + 280, t2.x + 280 + END.w, t2.y - END.turn, END.turn + 110);
   paths.push([{ x0: side - 47, x1: side + 250, y: r }, ...on(takes.map((k) => lanes[k])), { x0: t2.x, x1: t2.x + 280, y: t2.y }, { x0: t2.x + 160, x1: t2.x + 270, y: t2.y - STAIR }, { x0: t2.x + 5, x1: t2.x + 115, y: t2.y - 2 * STAIR }, ...on(u2.plates), { x0: side - 47, x1: Math.max(side + 200, u2.x - g(140)), y: up }]);
   // (it comes down on the third of them and keeps to those three: he meets it once, and soon)
   const back2 = [2, 1, 0].map((k) => lanes.length + k);
@@ -130,7 +130,7 @@ export function tower95(s: Setting): Tower95 {
   const u3 = row(t3.x + 5, t3.y - 2 * STAIR, -1, [[g(120), 24], [g(130), 20]]);
   up = u3.y - 20;
   rock(u3.x - g(120), side + 200, up, 90); shelf(up);
-  lie(side + 290, side + 760, r, 5); lie(t3.x, t3.x + 170, t3.y, 2); lie(u3.x - g(120), side + 200, up, 4); over(o3.plates); over(u3.plates); turn(t3.x + 202, t3.y - STAIR, t3.x + 57, t3.y - 2 * STAIR); rock(t3.x + 260, t3.x + 260 + END.w, t3.y - END.turn, END.turn + 110);
+  lie(side + 290, side + 760, r, 2); lie(t3.x, t3.x + 170, t3.y, 1); lie(u3.x - g(120), side + 200, up, 2); over([u3.plates[0]]); turn(t3.x + 57, t3.y - 2 * STAIR); rock(t3.x + 260, t3.x + 260 + END.w, t3.y - END.turn, END.turn + 110);
   paths.push([{ x0: side - 47, x1: side + 760, y: r }, ...on(o3.plates), { x0: t3.x, x1: t3.x + 260, y: t3.y }, { x0: t3.x + 150, x1: t3.x + 255, y: t3.y - STAIR }, { x0: t3.x + 5, x1: t3.x + 110, y: t3.y - 2 * STAIR }, ...on(u3.plates), { x0: side - 47, x1: u3.x - g(120), y: up }]);
   const road3: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: t3.x + 400, plates: [...o3.plates, ...u3.plates] };
   const w7 = at(lastWall95(), X, up - T.over);

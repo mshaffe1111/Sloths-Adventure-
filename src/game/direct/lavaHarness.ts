@@ -55,8 +55,10 @@ export function lastWall95(x = 0, y = 0): FlipRow {
 }
 /** a wall as the sketch lays it: the first with a boulder can be done without the jump, and the lizard's ledge is over it; the next asks for the jump, and Dot
  *  says it to who has lost two hearts there and not found it (the lead's words, 12-25) */
+/** Dot, to who stands where it wants to come down, and stays (SCOUT-W7's words, 12-29) */
+export const HUNG_95 = 'It wants your step!';
 export const wall95 = (k: Wall95): FlipRow => {
-  const r = wallOf(WALLS95[k], 0, 0);
+  const r0 = wallOf(WALLS95[k], 0, 0), r: FlipRow = r0.boulder === undefined ? r0 : { ...r0, hung: HUNG_95 };
   if (k === 'hunt') { const b = r.steps[r.boulder!]; return { ...r, black: [...r.black!, r.boulder!], waits: true, show: { x: b.x - 134, y: b.y - 58 } }; }
   // (its outermost steps, left and right, hold him: there he waits for it)
   if (k === 'lead') { const X = r.steps.map((q) => q.x); return { ...r, black: [...r.black!, r.boulder!], eases: [3, 5], free: 1, tell: { after: 2, say: 'It hops after you. Lead it down there.', still: true }, holds: [X.indexOf(Math.min(...X)), X.indexOf(Math.max(...X))] }; }

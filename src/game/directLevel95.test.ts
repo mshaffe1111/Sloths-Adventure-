@@ -7,6 +7,7 @@ import { goalInfo } from '../components/hud/goalInfo.ts';
 import { STAGE_CLUES } from '../components/stageClue.ts';
 import { setDifficulty } from './difficulty.ts';
 import { LEVEL_95_REAL, level95PaintLayout, tower95, WORDS_95 } from './direct/level95.ts';
+import { HUNG_95 } from './direct/lavaHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { FIND_BY_ID } from './finds.ts';
@@ -32,9 +33,9 @@ for (const s of SETS) test(`${s}: the game lays the painted level, whole, nothin
 test('its card, its goal, its map word, its sky; no clock; and 9-7 has what stood here: the two changed places', () => {
   const c = levelConfig(ID); assert.deepEqual([c.name, c.description, c.timeLimit, c.travel], [WORDS_95.name, WORDS_95.description, 0, 'up']); assert.equal(goalInfo(c).line, `This stage: ${WORDS_95.end}`); assert.deepEqual(c.map, { word: 'Red and black', icon: 'paw' }); assert.equal(stageBackdropStem(ID), 'w9noon');
   assert.equal(STAGE_CLUES[ID].title, 'Cooled Steps'); assert.equal(STAGE_CLUES['9-7'].title, 'The Mountain Breathes'); assert.equal(STAGE_PLAN[9][6].name, 'Vent Riding');
-  assert.deepEqual(DOT_LINES.filter((q) => q[1] === ID).map((q) => q[5]), [WORDS_95.tip, "It can't bite its own back!", 'It hops after you. Lead it down there.', WORDS_95.flicker]);
+  assert.deepEqual(DOT_LINES.filter((q) => q[1] === ID).map((q) => q[5]), [WORDS_95.tip, "It can't bite its own back!", 'It hops after you. Lead it down there.', HUNG_95, WORDS_95.flicker]);
   for (const w of DOT_LINES.filter((q) => q[1] === ID)) assert.ok(w[5]!.split(' ').length <= 8, w[5]!);
-  const said = new Set(LEVEL_95_REAL.layouts[0].normal.beats.flatMap((b) => [...(b.says ?? []).map((q) => q.text), ...(b.flips ?? []).flatMap((q) => (q.tell ? [q.tell.say] : []))])); assert.deepEqual([...said].sort(), DOT_LINES.filter((q) => q[1] === ID).map((q) => q[4]).sort(), 'every line of the level stands in her list, and none that it does not say');
+  const said = new Set(LEVEL_95_REAL.layouts[0].normal.beats.flatMap((b) => [...(b.says ?? []).map((q) => q.text), ...(b.flips ?? []).flatMap((q) => [...(q.tell ? [q.tell.say] : []), ...(q.hung ? [q.hung] : [])])])); assert.deepEqual([...said].sort(), DOT_LINES.filter((q) => q[1] === ID).map((q) => q[4]).sort(), 'every line of the level stands in her list, and none that it does not say');
 });
 test("World 9's stopwatch lies out at the end of the first road, past the way up: he crouches there and has it; the hint says so", () => {
   for (const s of SETS) {

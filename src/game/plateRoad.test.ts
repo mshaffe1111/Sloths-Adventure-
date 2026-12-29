@@ -167,6 +167,12 @@ test('THE NET: not there on the way out; it comes up as he first stands on the w
   A.r.again(A.tiles); A.stand(-1); A.run(0.2); assert.ok([5, 6, 7, 8].every(hid), 'a life lost: down again');
 });
 
+test("PETALS (Matt's rule; the lead, 12-29): never more than six on one screen, upright or sideways, wherever he stands; and none behind a plate, a stone of the net or a ledge", () => {
+  for (const s of SET) { const T = tower95(s), P = T.petals.map((q) => ({ x: q.x, y: q.floor - 34 })), plates = [...T.rows.flatMap((r) => r.road?.plates ?? []), ...T.floors.filter((q) => q.thin === 24).map((q) => ({ x: (q.x0 + q.x1) / 2, y: q.y, w: q.x1 - q.x0 }))] as Array<{ x: number; y: number; w?: number }>; assert.ok(P.length >= 25, `${P.length}`);
+    for (const [w, h] of [[1260, 582], [585, 1260]]) for (const q of T.paths.flat()) { const x = (q.x0 + q.x1) / 2, n = P.filter((p) => Math.abs(p.x - x) < w / 2 && p.y > q.y - h * 0.6 && p.y < q.y + h * 0.4).length; assert.ok(n <= 6, `${s}, ${w} wide, at ${x}, ${q.y}: ${n}`); }
+    for (const p of P) for (const q of plates) assert.ok(Math.abs(p.x - q.x) > (q.w ?? FLIP.w) / 2 + 12 || p.y < q.y - 14 || p.y > q.y + 40 + 12, `${s}: the petal at ${p.x}, ${p.y} lies behind the plate at ${q.x}, ${q.y}`); }
+});
+
 test('A LOST LIFE, and all of them: he is at the wall he was at, never at the first step; and a run the phone cut off goes on at the last flag, those walls done, and is played home from there', { timeout: 240_000 }, () => {
   DIRECT_LEVELS[LEVEL_95] = { id: LEVEL_95, layouts: [{ normal: level95Layout('normal'), easy: level95Layout('easy') }] };
   setDifficulty('normal'); withFixtureConfig(threadFixtureLevel(LEVEL_95), () => {

@@ -3551,7 +3551,8 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
     }
     case 'embers':
     case 'ash': {
-      const list = getMotes(world, count);
+      // (under a bare bright sky they are fewer, smaller and dimmer: there they stood out like the petals he comes for; ENG-W5H, the lead 12-29)
+      const bare = BARE_SKY.has(stageBackdropStem(backdropStage() ?? '') ?? ''), list = getMotes(world, bare ? count >> 1 : count);
       // (each ember and its heart from the copy of its glow nearest its size on the screen: PERFORMANCE-RULES.md §8.1, glow.ts)
       const emberHot = glowCopies('#ffd070', 'fly'), emberWarm = glowCopies('#ff9a3c', 'fly'), emberCore = glowCopies('#fff4c8', 'fly'), k = devScale(ctx);
       ctx.save();
@@ -3559,10 +3560,10 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
       for (const m of list) {
         const x = wrap01(m.x + Math.sin(time * 0.8 + m.p) * 0.03 + time * 0.012 - camX * 0.0002) * vw;
         const y = (1 - wrap01(m.y + time * 0.07 * m.s)) * vh;
-        const a = Math.min(1, (1 - y / vh) * 1.6) * (0.4 + 0.6 * Math.abs(Math.sin(time * 3 + m.p))) * laneClear(x, y, 0.35, 70);
+        const a = Math.min(1, (1 - y / vh) * 1.6) * (0.4 + 0.6 * Math.abs(Math.sin(time * 3 + m.p))) * laneClear(x, y, 0.35, 70) * (bare ? 0.6 : 1);
         if (a < 0.02) continue;
         // a soft glowing ember (the pre-rendered glow the fireflies use: a hot core thinning out, no hard dot)
-        const R = (1.4 + m.s * 2.2) * 4.2;
+        const R = (1.4 + m.s * 2.2) * (bare ? 2.3 : 4.2);
         ctx.globalAlpha = a;
         ctx.drawImage(pickGlow(m.c % 2 ? emberHot : emberWarm, R * 2 * k), x - R, y - R, R * 2, R * 2);
         // (and its hot heart, so it reads as a spark against the bright sky as well as the dark rock)

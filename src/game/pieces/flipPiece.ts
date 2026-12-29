@@ -14,7 +14,7 @@ import { PLATE, PlateRoad } from '../plateRoad.ts';
 import { sound } from '../audio.ts';
 import { vibrate } from '../haptics.ts';
 import { trackAtlas } from '../atlasLoader.ts';
-import { inCrust, paintBoulder, paintDrop, paintLava95, paintLedge, paintLift, paintNub, paintPost, paintStep95, paintTurn, paintTwo, wearCrust } from '../crustPaint.ts';
+import { inCrust, paintBoulder, paintDrop, paintHaze95, paintLava95, paintLedge, paintLift, paintNub, paintPost, paintStep95, paintTurn, paintTwo, wearCrust } from '../crustPaint.ts';
 import { drawHeroNo, loadHeroNo } from '../heroNo.ts';
 import { BOULDER, FLIP, FlickPair, FlickThumb, FlipStep, FlipWall, FOOT, LIZARD, OUT, type BoulderRun, type FlipPlace, type FlipRow, type FlipSay, type LizardRun } from '../flipStep.ts';
 
@@ -27,7 +27,7 @@ export const RISE = {
   wakes: 0.5, comes: 0.95, lands: 1.4, sleeps: 1.9, /* (then the two of them have 2.5 s for themselves; the lead, 12-29) */ beside: 40, back: 24,
   /** ... then the lava goes down, and the whole way he came is there, black */
   opens: 4.4, look: 7.5, /** ... the taller the way, the longer it takes: so fast it goes down at the most (px/s), and then the picture stands (s) */ down: 1150, stands: 1.6, /** ... sideways it may stand up to here (css px): between the hearts and the progress card, under neither */ brow: 14, /** sideways the view moves in for one wall, this far at most (times the usual); so much air over a wall's top step (px), upright and sideways (there the room the frame leaves over it holds his head) */
-  close: 0.62, air: 84, airWide: 81, /** ... and it stands in the middle, under the progress card (it reaches 68 css px down), not under the corners' hearts */ band: 72, /** upright: the wall's lowest step (and 44 px) so far down the picture */ foot: 0.7,
+  close: 0.62, air: 84, airWide: 81, /** ... and it stands in the middle, under the progress card (it reaches 68 css px down), not under the corners' hearts */ band: 72, /** upright: the wall's lowest step (and 44 px) so far down the picture: the lava's line stands at about four fifths of it (the lead, 12-29); and in the last picture the foot of it all */ foot: 0.76, ends: 0.78, endsWide: 0.88,
 } as const;
 const moved = (r: FlipRow, x: number, y: number): FlipRow => ({ ...r, steps: r.steps.map((q) => ({ x: q.x + x, y: q.y + y })), foot: { x: r.foot.x + x, y: r.foot.y + y }, bed: r.bed + y, ...(r.out ? { out: { x: r.out.x + x, y: r.out.y + y } } : {}), ...(r.show ? { show: { x: r.show.x + x, y: r.show.y + y } } : {}) });
 const ease = (u: number) => u * u * (3 - 2 * u);
@@ -98,10 +98,11 @@ export class FlipPiece implements StagePiece {
     if (this.lift) { this.rise(dt, host); return; }
     const w = this.wall;
     this.pair.step(dt);
-    w.step(dt);
+    w.step(w.waiting ? dt * BOULDER.brisk.by : dt);
     if (w.still !== this.stood) { this.stood = w.still; this.press = w.still ? 1 : -0.6; }
     const says = w.says.splice(0);
     for (const s of says) { this.log.push({ t: host.t, wall: this.k, what: s, at: w.at }); this.say(s, host); }
+    if (w.hung > BOULDER.word && w.row.hung) host.tip?.('flips:hung', w.row.hung, 5);
     const tell = w.row.tell;
     if (!tell || w.tries < tell.after || (w.knows && !tell.still) || w.whole) this.dot = null; else if (!this.dot) { this.dot = tell.say; host.tip?.(tell.still ? 'flips:lead' : 'flips:back', tell.say, 6); }
     const N = w.nope, n = N && w.still ? this.tries(N) : null; this.no = N && n && N.t >= FLIP.nope.tries ? { u: (N.t - FLIP.nope.tries) / FLIP.nope.shakes, f: N.f } : null;
@@ -199,11 +200,13 @@ export class FlipPiece implements StagePiece {
     if (this.over < RISE.opens) { this.frame(host, this.wall.row); return; }
     const b = this.box, side = FLIP.w / 2 + 16;
     // (all of it, whatever its height: for this once he may be small. It is the picture he takes home; the lead and SCOUT-W7, 12-26)
-    b.x0 = o.x - 76; b.x1 = o.x + 76; b.y0 = o.y - 84; b.y1 = first.foot.y + 60; b.wide = 20; b.far = true; b.close = b.foot = undefined; b.band = host.view.w > host.view.h ? RISE.brow : undefined;
+    b.x0 = o.x - 76; b.x1 = o.x + 76; b.y0 = o.y - 84; b.y1 = first.foot.y + 60; const whole = b.y1 - b.y0; b.wide = 20; b.far = true; b.close = undefined; b.foot = host.view.w > host.view.h ? RISE.endsWide : RISE.ends; b.band = host.view.w > host.view.h ? RISE.brow : undefined;
     for (const w of this.walls) for (const q of w.row.steps) { b.x0 = Math.min(b.x0, q.x - side); b.x1 = Math.max(b.x1, q.x + side); }
     // (and his roads beside it, as far out as this screen shows at that height: in the middle, as a map of the day)
-    const far = ((b.y1 - b.y0) * 1.16 * host.view.w) / host.view.h - 2 * GIANT_FRAME.padX, x0 = Math.min(b.x0, ...this.roads.flatMap((q) => (q ? q.row.plates.map((a) => a.x - side) : []))), x1 = Math.max(b.x1, ...this.roads.flatMap((q) => (q ? q.row.plates.map((a) => a.x + side) : [])));
+    const far = (whole * 1.16 * host.view.w) / host.view.h - 2 * GIANT_FRAME.padX, x0 = Math.min(b.x0, ...this.roads.flatMap((q) => (q ? q.row.plates.map((a) => a.x - side) : []))), x1 = Math.max(b.x1, ...this.roads.flatMap((q) => (q ? q.row.plates.map((a) => a.x + side) : [])));
     if (x1 - x0 <= far) { b.x0 = x0; b.x1 = x1; b.still = 'both'; } else if (x1 > b.x1) b.x1 = Math.max(b.x1, Math.min(x1, b.x0 + far));
+    // (its foot goes down with the lava: the way comes out of it wall by wall, and the picture is never more lava than way)
+    b.y1 = Math.min(b.y1, this.lava);
     host.frame(b); host.focus(b);
   }
   /** who has hunted him all the way only wanted to be where he is */
@@ -278,6 +281,7 @@ export class FlipPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view;
     if (layer === 'front') { this.drawLava(ctx, v, host.t); return; }
+    if (inCrust() && this.lava < v.y + v.h && away(v) < 1.6) paintHaze95(ctx, this.lava, v.x - 20, v.x + v.w + 20, host.t);
     this.drawRoads(ctx, v, host.t, host);
     this.walls.forEach((w, k) => {
       const lifts = this.lift && k === this.k ? this.lift : null;

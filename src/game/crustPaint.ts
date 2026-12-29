@@ -113,7 +113,9 @@ function deepLava95(g: G, y: number, x0: number, x1: number, y1: number, t: numb
   }
   g.globalAlpha = a;
 }
-/** the glowing rock below, its top at y, and the hot air over it */
+/** the hot air over it, soft, and behind everything that stands there */
+export function paintHaze95(g: G, y: number, x0: number, x1: number, t: number): void { const a = g.globalAlpha; g.globalAlpha = a * 0.4; for (let k = Math.ceil(x0 / 150); k * 150 < x1; k++) { const u = (t * 0.35 + k * 0.618) % 1; drawTrembleW9(g, k * 150 + ((k * 53) % 60), y - 6, u, t); } g.globalAlpha = a; }
+/** the glowing rock below, its top at y */
 export function paintLava95(g: G, y: number, x0: number, x1: number, y1: number, t: number): void {
   // (its strip is 124 deep under its top; its last red goes on down, darker, and then it glows from below: upright that is four tenths of the picture, and it lives)
   if (y1 > y + 120) {
@@ -121,5 +123,4 @@ export function paintLava95(g: G, y: number, x0: number, x1: number, y1: number,
     if (y1 > y + 170 && x1 - x0 < 1500) deepLava95(g, y, x0, x1, y1, t);
   }
   drawLavaW9(g, x0, x1, y, Math.max(20, y1 - y), t);
-  for (let k = Math.ceil(x0 / 150); k * 150 < x1; k++) { const u = (t * 0.35 + k * 0.618) % 1; drawTrembleW9(g, k * 150 + ((k * 53) % 60), y - 6, u, t); }
 }
