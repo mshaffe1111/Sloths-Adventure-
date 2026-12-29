@@ -11,6 +11,7 @@ Pictures: `gray-upright.webp`, `gray-sideways.webp`. All of it is drawn by code 
    - washes; washes with one eye open; nods off sitting
    - bats the light back, one paw up
    - lies flat; lies flat with one paw on the last crumb; the same, looking at us
+   **Ours and unused** (looked at, 12-29): `src/assets/w6to10/props/guardiansfree.webp` has him freed: a blue jaguar with rosettes, sitting, calm, no collar. One pose (sits), and his look for all the others. Its cut is ragged: white specks along the edge.
    The Shadow Prowler's old sheet has a pounce, crouch, walk, swat, lying flat and curled up (W8-PITCH-2 looked at it; I have not checked it pose by pose). He wears his collar there.
 2. **Mushrooms:** asleep as a bud (about 56 wide); dark; lit. Low 92 high and 156 wide, three of them and one more; tall 190 high; the great one 110 high and 200 wide, with three spots that wake one by one.
 3. **The light:** a glow-bead, 22 across, with its shine. 3-8 has a painted one (`beadArt.ts`).
