@@ -10,6 +10,21 @@ Left in all: 17 = World 9's ten (9-10 not started) and seven old guardians (1-10
 **THE TEN HIDDEN STAGES (Zipline Canopy to Pokey's Own Road) ARE OFF THE PLAN.** Matt, 12:05 PM: "we don't need to have these into the game if they're not going to add value"; the lead: none is vital, no code exists, none is spoken of in the game. "Under the Ruins" is the one worth having after launch.
 **HUGGING FACE: $31.25 (Matt, 11:59 AM; he used the rest for another project).** $10 stays, so $21.25 to use. Guess told to him: World 9 $2, seven guardians $5 to $8.
 Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's third place), ENG-W5D (9-8's vines and reds, rulings sent; then 9-9), ENG-W5G (9-2's extra room), ART-W6 (9-2's paint; the ocelot's six faces and three bodies: yes, joints to clean), REL-52 (rock edge on main, dry join of the three branches), READ-2 (9-3's three places, then whole). Not started: ENG-BOTS2 (point 6, World 2's logs).
+**TUE 12-29, 10:10 AM: STARTED.** Matt, 10:01 AM: "Let's go ahead and start up for today. We're at 85% for the week, so we need to use the 15% today." 17 lanes run. Today's page for all: `reference/handoffs/briefs-1229/COMMON.md` (GitHub 571fcf2dcc).
+| Lane | Work | Their time |
+|---|---|---|
+| ENG-W5G | 9-2 6212df71ea: lock, draw check, rest | final hash before 11:15 AM |
+| ENG-W6LEAF | 9-1: low run over sleepers, the ride made something, the word only where she is | asked |
+| ENG-W9FIRE | 9-3/9-4: rows (all stars of a row stand before her head from the start, next one brightest), 24 px hop, tests | hash 1:00 PM, lists 2:00 PM |
+| ENG-W5D | 9-8: price of a catch, child 11 upright, list; 9-9's page for ENG-W6MUD by 11:30; then the whole-game touch | 2:30 PM |
+| REL-52 | trial join of all four, 56 hooks, release papers, plan of the full run | asked |
+| READ-1 / READ-2 | 9-8 nearly cold, then blind thumb and Easy on 9-1 / the BEFORE touch table | |
+| ENG-W5H, ENG-W9HEAT, ENG-STEPFOOT | 9-5, 9-6, 9-7 on today's page | aim: afternoon |
+| ENG-W6MUD | 9-9, taken over from ENG-W5D | asked |
+| ENG-W6LIGHTS, DIRECT-64, ENG-W6HERD, W8-PITCH-2 | bosses 1-10, 2-10, 3-10 (11:30), S-1 (11:45); they pause first when the limit gets near | |
+| ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
+| W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
+
 **8:23 PM, PACKED UP FOR THE NIGHT (Mon 12-28).** All helpers stopped and pushed; no lane look is set. Matt, 8:12 PM: "Once you tell me this, we'll pack it up for tonight. And we'll have to use all my tokens tomorrow before the weekly reset" (reset Wed 12-30, 2:00 AM ET). **Matt's standing word, 8:14 PM: "Yeah, open the merge when they're ready tomorrow."** = the 0.10.30 PR may be opened as soon as all five pass (9-1, 9-2, 9-3, 9-4, 9-8), without asking again; not a draft; he merges. After it 12 levels are left (he hopes for 8: that needs 9-5, 9-6, 9-7 and 9-9 too; told him it is not promised).
 
 **TOMORROW, FIRST THING (on his "start"):** wake the lanes below, set the lane look, start 9-5, 9-6, 9-7 and the bosses beside the release so that the tokens get used.
@@ -18,7 +33,7 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | 9-2 | t-eng-w5g 6212df71ea7be530cbf6d3e43b766f120409d47d (game code = 9423ba4c92, ON MATT'S PAGE since 8:23 PM, folder w92h) | lock, draw check, the rest of the list; then it joins first. CHECKED: child 198.2 / 204.3, Easy child 180.5; slow was playing |
 | 9-1 | t-eng-w6leaf 50ca62bfdb25346870fd05e7b31689853a54307e = the low run over three sleepers, in work; good one 8735736fcce1899f14848ae9ee629ff1d2c0f69c (ON MATT'S PAGE since 8:22 PM, folder w91g, version 1798507360-fca7; CHECKED late 167/178, child 166/138 s) | blind hands and pace on 50ca62bfd, page hands, gates, whole list. READ-1: the ride to the pool is 5 s of reward and then padding (bellies all alike): make it something, not longer. After a trot past the near flag the word "Wait. Here she comes!" stands where nobody comes. Blind thumb on the page and Easy not yet read |
 | 9-3 / 9-4 | t-eng-w9fire b6f92fd4bb69658aa50672eee5448602374d38b1 (one later commit d2405d43c5, not looked at), two reds | 24 px hop at 0.16 s in 9-4; the search player's test follows the rule; row of four: a child 25 s at most, then it becomes a three once (lead's word), else two threes; sweep by touch; times; then list, lock, draw checks. READ-2 and READ-1 read the final hash |
-| 9-8 | good 7bd9e99880a121d846a31222672ca5f08fc519eb (on Matt's page); in work 9514c0b7e5a6eeb3475f62cdfd40c2a4b9737bbc (price of a catch), four reds | the four tests, child 11 upright, lock, list. Three-vine room: across first meets the light, up first is safe |
+| 9-8 | good 7bd9e99880a121d846a31222672ca5f08fc519eb (on Matt's page); in work 9514c0b7e5a6eeb3475f62cdfd40c2a4b9737bbc (price of a catch), four reds | the four tests, child 11 upright, lock, list. Three-vine room: ENG-W5D took "up first is safe" back (Tue 10:12 AM): both ways are equally safe, hanging still 1.5 s is what gets him caught |
 | 9-3's rows (lead's answers for the morning, send them to ENG-W9FIRE) | newest d2405d43c5d703c8b51a45d10c7ddfaa28fa9c3b (only the note changed) | the four conditions are NOT met yet: whole row in the picture first (not checked), the row still begins again from nothing, Easy still has a four at 0.85 s, no breath after a row, finger-to-safe inside a row not measured. YES to their proposal: she steps on when the rest is by, the two-heart limit comes off the rows on Normal only, blindThumb.test.ts decides |
 | Base | release-0.10.20 18a00de26bd02a7282937224521a99185fca1f56 | hooks 43 of 99 asked, 5 tests half done; joins one level at a time on the lead's "played"; what the base holds of 9-8 can still freeze and must be replaced; the lead plays all five on the joined tree |
 | Touch | t-eng-w5d 5c6a913cabdb9f4debe5c92265823a41b97c7eec | live levels: 4 let-gos on 1-4's vine and 10 lost pulls on 4-10 not explained; READ-2's BEFORE half needs 15 to 20 minutes more (t-read-2 580cfbf588) |
