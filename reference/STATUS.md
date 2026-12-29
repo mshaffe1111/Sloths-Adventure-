@@ -25,6 +25,15 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**12:05 PM, Tue 12-29. The five of 0.10.30 (told Matt: merge ready between 3 and 4 PM):**
+- **9-1 PLAYED: 5f5e9ef73b2e4ee77447b47bbcac7deb5d4114c6** (CHECKED: late and child, both ways up, all out; child 156 and 152 s; pictures clean). Matt's page 1798563684-e31c. REL-52 joins it.
+- **9-2 REOPENED (11:55):** hopping on the spot inside floor 23 never gets out (ENG-W5G's own find). New hash about 12:45 PM, then I play it, READ-2 plays floor 23 and the jaws.
+- **9-3: e58e2858983b8071005dc1a18c767fddf707e1a0** (heart flies from her, sideways the picture stands during a row): READ-2 YES (1 px of travel, strokes as before), draw check and 67 tests REPORTED; my play runs.
+- **9-4's "played" TAKEN BACK (12:05):** READ-1 found a dead end, x 4,408 and x 9,018, rooms dark on both sides, holding right: 32 s, blind over 3 min. ENG-W9FIRE cures it, cause and time by 12:30 PM. Law test: something new within 15 s from 20 starts in every dark room.
+- **9-8:** two rooms, hash about 1:15 PM.
+**Side levels:** 9-6 396d0f23f9283e087d1472f84d31ec452c74e7a4 whole and painted; stranger DIRECT-65 plays; ruled: without the coat a bump costs a heart on Normal; the flat cloud over the door is no paint of ours. 9-7 painted e489c8db5f190db22335f00f0ad9a974a43ceef0 (YES; pillars must be solid). 9-9 61fb929a82baffb62d4eb9484f7d36ada822a4ad, ENG-W5T plays.
+**Guardians:** 2-10 a6cc0e070f51683ff16c332c9f4f4b3109b6f465 for my play (toy w210p). 1-10 stranger YES, two points (hoop too early must answer; round two's end wants a line). 5-10 stranger YES (404e758b74), soft chair 50 s, a broken cup costs a heart on Normal, faces first. 9-10 rounds one and two YES, three not yet (3c8932069f): first copy right, second wrong; he learns to hit the coal back (W8-PITCH-1); the end: something is for him after all.
+
 **11:47 AM, lane look:**
 - **9-1:** 5f5e9ef73b2e4ee77447b47bbcac7deb5d4114c6 (last flag 1,682 px from the door, the ride does not stop); I play it now, READ-1 looks at the ride.
 - **9-3/9-4:** 16838c5357ed63177624693556db493f37bb57bd replaces bae87d0467 (her heart flies from her). READ-1 yes, READ-2 yes on 9-4 and both old holes. One more for 9-3, about 12:45 PM: sideways the picture swings 100 px with each turn over/under, it is held still on the rides (ENG-W9FIRE). If it is more than a small hook, 16838c5357 ships.
