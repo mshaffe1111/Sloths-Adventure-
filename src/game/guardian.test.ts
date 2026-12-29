@@ -12,6 +12,7 @@ import { heartRow } from './heartRow.ts';
 import { setIntroCardUp } from './introCard.ts';
 import { bubble } from './pieces/guardianPiece.ts';
 import type { PieceHost } from './stagePiece.types.ts';
+import { endCardAt } from '../toy/endCard.ts';
 
 const room = (s: Setting, h: GuardHand, o: Parameters<typeof guardianPlay>[4] = {}) => guardianPlay(GUARDIAN_TOY, guardianLayout, s, h, o), way = (s: Setting, h: GuardHand, o: Parameters<typeof guardianPlay>[4] = {}) => guardianPlay(GUARDIAN_WAY, guardianWayLayout, s, h, o);
 const hostOf = (sim: { e: unknown }) => (sim.e as { pieceHost: PieceHost }).pieceHost;
@@ -132,4 +133,11 @@ test('MY HOOKS IN SHARED FILES, each alive: the level carries the row, the piece
   const { PageWindows } = await import('../components/PageWindows.tsx'), { renderToStaticMarkup } = await import('react-dom/server'), { createElement } = await import('react'), count = { rounds: 3, round: 1, need: 3, read: 1, glows: 1 };
   const plain = renderToStaticMarkup(createElement(PageWindows, { count: { ...count, plain: true, needs: [5, 4, 3] } })), hers = renderToStaticMarkup(createElement(PageWindows, { count })), n = (h: string, w: RegExp) => (h.match(w) ?? []).length;
   assert.equal(n(plain, /<i /g), 12); assert.equal(n(plain, /class="read"/g), 6); assert.equal(n(plain, /class="glow"/g), 1); assert.ok(!/background-image/.test(plain)); assert.equal(n(hers, /background-image/g), 9, 'and her pages as ever');
+});
+test('the end card stands in the upper third and never over whoever\'s head is up there', () => {
+  for (const [w, h] of [[844, 390], [932, 430], [390, 844], [360, 740]]) for (const x of [0.12, 0.35, 0.5, 0.65, 0.88]) for (const y of [10, 60, 150, 260]) {
+    const head = { x0: x * w - 55, x1: x * w + 55, y0: y }, c = endCardAt(w, h, head); assert.ok(c.top < h / 3 && c.top >= 0); assert.ok(w - c.left - c.right >= 250, `room for the words: ${w} ${x} ${y} ${JSON.stringify(c)}`);
+    if (w > h && y < 114) assert.ok(c.left >= head.x1 || w - c.right <= head.x0, `${w} ${x} ${y} ${JSON.stringify(c)}`);
+  }
+  assert.equal(endCardAt(844, 390, null).align, 'center');
 });

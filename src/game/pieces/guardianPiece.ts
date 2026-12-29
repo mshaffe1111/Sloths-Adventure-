@@ -61,6 +61,8 @@ export class GuardianPiece implements StagePiece {
   /** (the engine takes no life while a piece holds him. So as a heart goes, and with none left, no round has him, whatever it says: in 8-10, 12-26, his last one was gone and he played on with none) */
   places(host: PieceHost): boolean { const p = host.player; return !this.hurt && p.hp > 0 && !!this.g.round.places?.(p); }
   holdsHim() { return this.g.part === 'end' || !!this.g.round.holds || this.fresh.holds(); }
+  /** where his head is now (the end card keeps clear of it) */
+  get mouth() { return this.cast.mouth(this.g); }
   /** nobody is struck here */
   takesTap() { this.touch = null; if (this.g.part === 'plays') this.g.round.tap?.(); }
   /** A SLOPPY THUMB: a touch that slipped too far to be a tap and not far enough to be anything else came to nothing (18 to 40 px, swept on the glass 12-29). Lifted within TOUCH, and he has gone no step and
