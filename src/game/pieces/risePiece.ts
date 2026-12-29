@@ -191,6 +191,8 @@ export class RisePiece implements StagePiece {
     if (old === q.c) { this.crumbs(q.roof, q.c); return; }
     if (old >= 0) r.shuts.push({ f: q.roof, c: old, t: 0 });
     r.shuts = r.shuts.filter((k) => k.f !== q.roof || k.c !== q.c); r.holes[q.roof] = q.c; r.above = q.roof;
+    // (over a line he has bumped in just now, and that is spent: there is a way through now, so it blows again. It stayed cold under the ocelot, who sat down over it, and a child waited there for good)
+    if (r.cold === q.c) { r.cold = -1; r.since = 0; }
     // (his puff comes down out of it, as mine goes up)
     this.puffs.push({ x: this.midX(q.c), y: this.ys[q.roof] + 40, t: 0, seen: true, down: true }); this.crumbs(q.roof, q.c);
     this.say(host, 'copy', q.roof, q.c); sound.playCrumble(); if (q.roof === this.row.seat) this.sitDown(host, q.c); this.place();

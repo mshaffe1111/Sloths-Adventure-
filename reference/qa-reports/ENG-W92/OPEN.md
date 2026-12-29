@@ -16,14 +16,14 @@
 ## The find (the lead's yes, 12-28)
 World 9's note, "Through the door", belongs to 9-2 since finds.ts was written. It lies on floor 36, under the ocelot's window, in the middle of black rock, off the only way through that floor (its left end). He sees it from floor 34 on, all the while he works the room out. Not at the right end: there the ocelot's shadow falls. A sure hand never has it (directLevel92.test.ts asks it, both settings); nothing hurts there, and whoever stands by it 20 s still gets on.
 
-## READ-1's cold read and the lead's list (12-28), all cured but the trees
+## READ-1's cold read and the lead's list (12-28), all cured
 | What | Cause | Now |
 |---|---|---|
 | one flick does not lift him in an open shaft | with the roof open three holes stand in a line and the rule counted the upper two: the heat began a floor over his head, in every room | all holes of a line count; "ONE FLICK" (riseRooms.test.ts) asks 960 flicks a setting; `riseplay --shafts` asks 100 shafts by finger, each way up |
 | the ring says here, the stone opens 9 to 14 s later | the ring only marked; what opened was the help that counts tries | the ring stays; the stone turns warm and cracked over him; after 3.6 s of standing there it gives (ASK.opens) |
 | three black cats sideways | his shadow lay on every floor | one shadow; the picture goes up to him till he was seen |
 | light over a black slab, ten flicks for nothing | light went through rock | it stops on the first black rock (dayFoot) |
-| he never seems to climb | the land sank too little | far 0.42, mid 1, near 1.5 of the view (skyHours.ts w9noon `sinks`); **the big trees are painted into the far strip: ART-W6 moves them to the middle one** |
+| he never seems to climb | the land sank too little | far 0.42, mid 1, near 1.5 of the view (skyHours.ts w9noon `sinks`); ART-W6 painted the big trees into the middle strip |
 | flecks upright; end words over the cat | the picture ends inside the wall's torn edge; too little sky over the last floor | more rock behind the edge; 60 px more sky |
 | a heart at floor 43 (the lead's slow hand) | the fire's warning ran out while he still sank back through the line | it warns him on his feet |
 
@@ -40,7 +40,17 @@ World 9's note, "Through the door", belongs to 9-2 since finds.ts was written. I
 
 **The heat's own numbers (the lead's decision, 12-28):** 9-2 keeps the heat it was built and played with (HEAT: he sits down after 1.45 s running, 3 s standing), though 9-1's lane made the shared ones gentler on 12-25. On the joined tree they stand as `RISE_HEAT` in riseHeat.ts, given to `newHeatRun(RISE_HEAT)` (REL-52). Do not take them for a leftover.
 
+## Two stops found on the evening of 12-28, both cured
+| What | Cause | Now |
+|---|---|---|
+| the lead's child, sideways, stood 40 s on floors 40 and 41 after the lid had gone | he fell back while the end lifted. The holes healed over his head as in any room, all heat but the end's was off, and the end's line began a floor over him | from the crack on nothing shuts over him any more: the last line's holes open from whatever floor he is on, stay open, and carry him by themselves as soon as he is within 90 px of their middle, as often as it takes (`homeward`). "THE LID IS GONE" (riseRooms.test.ts): 736 starts a setting, only walking and hopping, the slowest out in 15.0 s |
+| child, Normal, play 19 of 20, stood on floor 34 under the ocelot | up in a line, a bump, the line spent; only then the roof opened over it and the ocelot sat down there. A spent line blows no more, so nothing threw him out | a roof that opens over a spent line warms it (`copy`). "A ROOF THAT OPENS OVER A SPENT LINE WARMS IT": both mirrors with no middle, every column, asked and unasked |
+
+Every hand, by finger or without a page, now fails after 20 s without a new floor or hole. That alarm found the second one.
+
+## Rules other people's tests hold it to
+`petals.test.ts`: only the chimney petals he is sure to meet count (`risePetals`), and the one before the roof on 40 is promised on Normal only. `safeStart.test.ts`: walls on both sides count as a safe start (`walled`). `easyMode.test.ts`: the piece says `neverOnEasy`, its hearts are on Normal only.
+
 ## Open
-1. The trees, above.
-2. No ear, no child and no phone has been at it.
-3. ART-W6's 9-1 lane uses toy number 9-92 too: one of the two needs another at the join. The toy stays: 5 test files play its single rooms.
+1. No ear, no child and no phone has been at it.
+2. ART-W6's 9-1 lane uses toy number 9-92 too: one of the two needs another at the join. The toy stays: 5 test files play its single rooms.

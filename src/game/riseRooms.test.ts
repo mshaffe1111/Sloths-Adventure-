@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { DT, type RealPlay } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { RISE_TOY, riseLayout } from './direct/riseHarness.ts';
-import { RISE, sectionOf, solidFloor } from './riseHeat.ts';
+import { RISE, noMiddle, sectionOf, solidFloor } from './riseHeat.ts';
 import type { RisePiece } from './pieces/risePiece.ts';
 
 const OPENS = 6, WALKS = 9;
@@ -119,4 +119,16 @@ for (const set of ['normal', 'easy'] as const) test(`${set}: THE LID IS GONE: fr
     const took = t - (phase === 'crack' ? RISE.ring + RISE.lies : 0); slow = Math.max(slow, took); if (took > 15 || fell) bad.push(`${phase}, floor ${f} at ${c}, ${low < 0 ? 'shut' : 'open'} under, first ${first < 0 ? 'left' : 'right'}, ${pace} s a way: ${fell ? 'fell to the lowest floor' : `${took.toFixed(1)} s, on ${R.at}`}`);
   }
   assert.ok(n > 600, `${n}`); assert.deepEqual(bad.slice(0, 10), [], `${bad.length} of ${n}`); console.log(`${set}: ${n} ways out, slowest ${slow.toFixed(1)} s`);
+});
+/**
+ * A ROOF THAT OPENS OVER A SPENT LINE WARMS IT (12-28: help built the line at the left, up he went and bumped, and only then the one up there opened the roof over it. The line was cold, the ocelot sat down in the hole, and
+ * the child stood under both till its time was up). In both mirrors with no middle, where a spent line stays cold while he stands on the floor: in every column, asked and unasked, he stands under it and does nothing.
+ */
+for (const set of ['normal', 'easy'] as const) test(`${set}: A ROOF THAT OPENS OVER A SPENT LINE WARMS IT: he stands there and is out within 8 s`, () => {
+  const { r, R } = open(set), row = R.laid.row; let n = 0;
+  for (const { base, roof } of rooms(R)) if (noMiddle(row, roof)) for (let c = 0; c < row.floors[0].cells.length; c++) for (const dx of [-30, 0, 30]) for (const helps of [true, undefined]) {
+    lay(r, R, base, Array.from({ length: roof - base - 1 }, () => c), c, base, c); r.p.x += dx; R.copies = { t: 0, c, roof, ...(helps ? { helps } : {}) }; assert.equal(R.run.cold, c); let t = 0; for (; t < 12 && R.at < roof; t += DT) r.frame({});
+    n++; assert.ok(t <= 8, `floors ${base}-${roof}, column ${c}, ${dx} px off: ${t.toFixed(1)} s, on ${R.at}, cold ${R.run.cold}, the ocelot ${R.cat.phase}`);
+  }
+  assert.equal(n, 36);
 });
