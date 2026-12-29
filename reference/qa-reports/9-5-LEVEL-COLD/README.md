@@ -27,7 +27,7 @@
 | Wall 9, three | it sits on the last step and won't go, so on its head | yes | 0 | **smiled** |
 
 ## Where I wanted to stop
-1. **On the long road, at the fourth time.** Coming back on the upper storey the lump springs right in front of me, always at the same step. If I hit its head, I bounce on it; if I then come down a little short, I fall to the storey below and have to go all the way back to the right, up over the ledges and along the top again, about ten seconds each time for one missed hop. Four times the same. Once I took my thumb off while bouncing, to look, and he drifted off the lump and into the lava.
+1. **On the long road, at the fourth time.** Coming back on the upper storey the lump springs right in front of me, on the second or the third step. If I hit its head, I bounce on it; if I then come down a little short, I fall to the storey below and have to go all the way back to the right, up over the ledges and along the top again, about ten seconds each time for one missed hop. Four times the same. Once I took my thumb off while bouncing, to look, and he drifted off the lump and into the lava.
 2. **After the eighth wall in the first go.** Last heart, last life, and the page starts from the very first step, six minutes back. (How the real game does that I haven't tried; on this page it's the beginning.)
 
 ## Did I grow fond of anybody, and does the level answer?
@@ -35,8 +35,8 @@
 **But I nearly missed it:** about a second after it sits down the picture pulls away to show the whole tower. Let the two of them stand there together for two or three seconds. (Proposed, not tried.)
 
 ## What to change, in this order
-1. **The long road.** Whoever misses the upper step should not lose the whole way back: a way up from the lower storey on the left too, or the second flag at the right end. And while he bounces with no thumb on the glass, he should stay over it.
-2. **Wall 7: three hearts for three different lessons, and no word.** (a) It falls on me where I stand on the only step it can come to. (b) A glowing step melts under me after about two seconds; I'd seen that on the road but had never needed it in a wall. (c) It doesn't move at all as long as I stand beside it; I first stood there for about seven seconds and thought it was broken. The room is worth it. Let (a) or (b) cost no heart here, or let Dot say one sentence after the second loss. In both goes I never heard a word after "Whatever gets landed on, flips!".
+1. **The long road.** Whoever misses the upper step should not lose the whole way back: a way up from the lower storey on the left too, or a flag at the right end. And while he bounces with no thumb on the glass, he should stay over it.
+2. **Wall 7: three hearts for three different lessons, and no word.** (a) It falls on me where I stand on the only step it can come to. (b) A glowing step melts under me after about two seconds; I'd seen that on the road but had never needed it in a wall. (c) It doesn't move at all as long as I stand beside it; I first stood there for about seven seconds and thought it was broken. The room is worth it. Let (a) or (b) cost no heart here, or let Dot say one sentence after the second loss. In both goes I never saw a word after "Whatever gets landed on, flips!".
 3. **A flag before the eighth wall.** From the second flag to the third there's the long road and walls 6, 7 and 8. That's the hardest stretch of the level in one piece.
 4. **Wall 6 solves itself.** The idea is wonderful ("it's working for me!"), but it's over before I've done anything with it. If its first landing were one that I have to choose for it, I'd have learned here what wall 7 asks.
 5. In wall 7 I waited almost nine seconds for it to wake up again after hitting it on the head. Once you're two steps away it could wake sooner.
