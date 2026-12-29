@@ -108,3 +108,32 @@ They ask about living rules (camera, snake on a liana, soft falls, dark, goals, 
 2. A2: one line, and the tools keep the files. About 1 hour. For all worlds at once, if you say so.
 3. A1 with E: the test kit first, then the kits. About a day.
 4. The World 1 sheet (D) as an order of its own.
+
+## F. The plan for the small test kit (A1 with E; waits for a day of its own, the lead 12-29)
+Read in each file by what it names and asks; nothing of this has been run yet.
+
+**There is a home for it already:** `gen2/toyWorld.ts` (152 lines), the rolled world for tests only, which 25 test files and four toys use today. So no second kit beside it: the toy world gets the few sections it lacks. It is no part of the game: only tests and toys (`*Harness.ts`, `wheelFixtureStage.ts`) may name it, and a test says so (as `art/catalogFiles.test.ts` does for the art lists).
+
+### F1. What the toy world lacks, and who waits for it
+| Section to add | What it must hold | The tests that borrow it today from a Worlds 6 to 8 roll |
+|---|---|---|
+| **1. Two lianas over a gap** | one he climbs, one that swings; a snake can lie on it; his landing beyond it | `vineFeel`, `vineSnake`, `snakeCam`, `camRepick`, `forgive`, `firstTimerBot`, `directLevel32`, `settingDials` (the last lines), `gen2/worlds/w1Swing`, `w1Chain` |
+| **2. A rope to creep along** | a rope with a root over it, ends on both sides | `rootCreep`, `ropeCatch` (both end their list with 1-9: look first whether 1-9 will do as it is) |
+| **3. A lip over a fall** | one fall that costs a heart, one soft one | `dotBox`, `w5Lips`, `gen2/hurtFloor`, `gen2/softFalls11`, `gen2/gen2Pits` |
+| **4. A dark stretch** | light props, one wind zone across it | `gen2/dark`, `gen2/hazardAsks` (needs `darkEnds`, `W6S_EMIT`, `W6S_PROPS`: move these three as they are) |
+| **5. A calm creek** | the ground numbers `W6_GROUND` (y, bankH 90, pitDepth 110) and a still stretch | `gen2/padSection`, `rideLay`, `riverLay`, `riverSection`, `stillLay` |
+
+**No section, only a list of rolls:** `goalsEasy`, `gen2/game`, `gen2/verdicts`, `gen2/walkedPath`, `gen2/curate`, `artDress` ask about rolls as such. They get a toy level put on the rolled list in the test's own process, as `rolledSample.ts` does now with an old kit. `gen2/game` also holds the list of levels that were ever rolled: that list goes, its other questions stay.
+
+### F2. Order of the day
+1. `rolledSample.ts`: its answer becomes the toy world's level, by what a test needs (`{ lianas: 2 }`, `{ rope: 1 }`), no longer by a level's number. Its loud error stays: a test that finds no sample stops, never skips.
+2. Section 1 alone, with its 10 tests. **Before the old kit is touched**, each test runs on both samples, the old one and the new one, and on a planted fault (snake not on the liana, camera that does not follow) it must turn red on the new one too. A test that is green on the toy world and could not turn red is worth nothing.
+3. Sections 2 to 5 the same way, each its own commit.
+4. The numbers written into tests that came from old rolls (`walkedPath` MAINS, `softFalls11`'s three marks of 8-5, `verdicts`): taken again on the toy world, from the code BEFORE the kits go, so that they still guard against a change and are not just written down after it.
+5. E2: the living questions move (swimming out of `w6Swim`; `w8Heart` after a look at what 8-6 is asked).
+6. Then A1 and A3 go, with the tests of E1. The lock over all levels must show 102 of 102 unmoved.
+
+### F3. How it is known that nothing was lost
+A list before and after of every test by its name (`--test-reporter=spec`): each name of E2 and E3 must be in both, each of E1 only in the first. The count is in the report.
+
+**What could go wrong:** a rule that only held by luck on the old roll. The new sample may turn such a test red for a true reason. That is a finding for the lane that owns the rule, not a reason to change the sample.
