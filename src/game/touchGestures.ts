@@ -208,6 +208,8 @@ export const TUNING = {
   vineFlickMs: 480,
   /** … rising at least this far (px) … */
   vineFlickRise: 18,
+  /** … and, more up than across, this far in all (px): a child climbs with short quick strokes that lean 20 to 30 degrees, and slipped (REL-52 and the lead, 12-28) */
+  vineFlickFar: 48,
   /** … at no less than this speed over the whole touch (px per ms) */
   vineFlickSpeed: 0.3,
   /** a finger lies still while it stays within this (px) for so long (ms); a thumb trembles a px or two as it lies (the lead, 12-28: a resting thumb pulled up and over let go of a vine one time in two) */
@@ -320,7 +322,7 @@ export const TUNING = {
 export const SENSITIVITY = { min: 0.75, max: 1.35 };
 const DISTANCES = [
   'moveDead', 'reanchor', 'jumpDy', 'duckDy', 'flickPx', 'dragPx', 'tapPx', 'holdPx', 'jabCancelPx', 'nudgeTapPx', 'edgeMovePx', 'slideUpPx',
-  'airUpPx', 'airJumpDy', 'pumpDown', 'pumpUp', 'vineClimbedPx', 'vineFlickRise', 'sweepRise', 'laidPx', 'pumpedPx', 'footPx', 'earlyDragPx', 'liftFlickPx', 'tapRisePx', 'groundJumpPx',
+  'airUpPx', 'airJumpDy', 'pumpDown', 'pumpUp', 'vineClimbedPx', 'vineFlickRise', 'vineFlickFar', 'sweepRise', 'laidPx', 'pumpedPx', 'footPx', 'earlyDragPx', 'liftFlickPx', 'tapRisePx', 'groundJumpPx',
   'trunkSidePx', 'sideGoPx', 'overPx', 'ownPx', 'takePx', 'takeFromPx', 'takeDuckPx', 'restPx',
 ] as const;
 const AT_ONE = Object.fromEntries(DISTANCES.map((k) => [k, TUNING[k]])) as Record<(typeof DISTANCES)[number], number>;
@@ -941,7 +943,7 @@ export class TouchGestures {
         f.sx - (lay ? f.lsx : 0) <= Math.abs(dx) * 1.3 && Math.hypot(dx, rise) / el >= (sweeps ? TUNING.sweepSpeed : TUNING.vineFlickSpeed) &&
         // (and under 45 degrees over, where climbing strokes lean, the same test as a flick while the finger is down: a short climbing stroke
         // that lifted is a climb, CT-3)
-        (Math.abs(dx) >= rise || this.vineLeans(dx, rise, Math.hypot(dx, rise) / el, rise / el))
+        (Math.abs(dx) >= rise || (Math.hypot(dx, rise) >= TUNING.vineFlickFar && this.vineLeans(dx, rise, Math.hypot(dx, rise) / el, rise / el)))
       ) {
         this.setClimb(0);
         this.fireJump(f, false, this.leanOf(dx, rise));
@@ -1658,7 +1660,7 @@ export class TouchGestures {
       const rise = tr[i].y - f.y;
       const mx = f.x - tr[i].x;
       const ms = Math.max(1, this.now - tr[i].t);
-      if (rise > TUNING.jumpDy && this.vineLeans(mx, rise, Math.hypot(mx, rise) / ms, rise / ms) && sx <= rise * TUNING.vineLeapMaxSlant && !this.climbedBefore(f, tr[i].t)) {
+      if (rise > TUNING.jumpDy && Math.hypot(mx, rise) >= TUNING.vineFlickFar && this.vineLeans(mx, rise, Math.hypot(mx, rise) / ms, rise / ms) && sx <= rise * TUNING.vineLeapMaxSlant && !this.climbedBefore(f, tr[i].t)) {
         return { rise, mx };
       }
     }
