@@ -4,15 +4,15 @@
  * Nine builders write in this file at once: put your two lines in the place of your own two notes and leave every other line as it is, and no two of you ever clash.
  */
 import type { DirectLevel } from './lay.ts';
-// (8-1's import, ENG-W5T)
+import { LEVEL_81 } from './level81.ts';
 
 import { LEVEL_82 } from './level82.ts';
 
-// (8-3's import, ENG-W5E)
+import { LEVEL_83 } from './level83.ts'; // (ENG-W5E)
 
-// (8-4's import, DIRECT-68)
+import { LEVEL_84 } from './level84.ts';
 
-// (8-5's import, ENG-W5F)
+import { LEVEL_85 } from './level85.ts'; // (ENG-W5F)
 
 import { LEVEL_86 } from './level86.ts'; // (ENG-SWIM)
 
@@ -20,20 +20,20 @@ import { LEVEL_87 } from './level87.ts';
 
 import { LEVEL_88 } from './level88.ts';
 
-// (8-9's import, ENG-W6BASKET)
+import { LEVEL_89 } from './level89.ts';
 
 import { LEVEL_810 } from './level810.ts'; // (DIRECT-65; DIRECT-62)
 
 export const WORLD_8: readonly DirectLevel[] = [
-  // (8-1: LEVEL_81, here)
+  LEVEL_81,
 
   LEVEL_82,
 
-  // (8-3: LEVEL_83, here)
+  LEVEL_83,
 
-  // (8-4: LEVEL_84, here)
+  LEVEL_84,
 
-  // (8-5: LEVEL_85, here)
+  LEVEL_85,
 
   LEVEL_86,
 
@@ -41,7 +41,7 @@ export const WORLD_8: readonly DirectLevel[] = [
 
   LEVEL_88,
 
-  // (8-9: LEVEL_89, here)
+  LEVEL_89,
 
   LEVEL_810,
 

@@ -76,7 +76,7 @@ export interface WorldInfo {
   bossTitle: string;
   bossQuote: string;
   /** its guardian's level, where nobody is to be fought: what it asks, on its card and on the map */
-  lair?: { goalWords: string; description: string };
+  lair?: { goalWords: string; description: string; /** no clock behind it either (LevelConfig.untimed) */ untimed?: true };
   ambientType: 'gentle_breeze' | 'river_flow' | 'deep_cave' | 'waterfall' | 'tropical_birds' | 'swamp_croaks' | 'ancient_echo' | 'twilight_crickets' | 'volcanic_hum' | 'thunderstorm';
 }
 
@@ -689,6 +689,8 @@ export interface Rope {
 
 export interface Collectible {
   id: number;
+  /** (8-3) it hangs on the way of a throw from hands to hands (troop.ts TroopRow.petals): the reach check of who walks and jumps is not its judge, troopView.ts onAThrow is */
+  thrown?: true;
   /** a petal laid on a required hop's arc (petals.ts arcPetals, by the stage's brief): shown and picked like any petal, never counted
    *  by a share goal (goals.ts goalCounts), as a crumbling limb's petal is not: a bonus over the hop, never what the door asks for */
   arc?: true;
@@ -710,6 +712,8 @@ export interface Collectible {
   under?: number;
   /** he stands on the door's own floor, or took off from it (sanctuaryDoor.ts onDoorFloor): only then does the open door call */
   here?: boolean;
+  /** exit_totem: how far it has its light, 0 to 1 (StagePiece.doorLit); unset: all of it */
+  lit?: number;
   /** the sanctuary door, sealed, with the new HUD (beta): how many of the goal are still missing (the door shows it) */
   missing?: number;
   /** a relic drawn as one of Meeca's trail marks (the mixer's 1-5 marks goal): her M cut in a slab of bark, glowing; or a petal drawn
@@ -727,6 +731,8 @@ export interface Collectible {
   hidden?: boolean;
   /** [ENG-W6LIGHTS] a find that lies in plain sight, as itself (plainFindArt.ts), where nobody could crouch: in the water, say. Taken at a touch. With `hidden` too: buried in the rock of a hall till he digs it up (dugHall.ts DugFalls.prize): not drawn, not taken */
   plain?: true;
+  /** [ENG-W5F] a find's word ("FOUND: ...") rises this much higher (px): where he sits in its ferns it stood across him */
+  wordUp?: number;
   /** how far the search has got, 0..1 (hidden finds) */
   search?: number;
   /** a Hush Fern: he is walking by it now, and how many times he has walked past it (Dot's "Hmm, that fern...", DOT-14) */

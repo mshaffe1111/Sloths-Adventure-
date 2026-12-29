@@ -74,6 +74,7 @@ import { cardWaits, PICTURES_MS, watchPictures, whenPicturesIn } from './game/pi
 import { askList, fetchNext, fetchWhilePlaying, leaveLine, openFirst } from './game/nextFiles.ts';
 import { holdLine, lineAhead } from './audio/line.ts';
 import { warmLateClips } from './game/heroClips.ts';
+import { isEnding, medalCardMay, medalsFiled, medalsKept } from './components/medalShow.ts';
 import { keepAwake, releasesStage, resumeAction, startLoaded, storyBefore, straightOnTo } from './components/screenFlow.ts';
 import { bootDone } from './game/boot.ts';
 import { keepScreenOn, nativeApp } from './game/appShell.ts';
@@ -438,9 +439,10 @@ export default function App() {
     // (on the stage-cleared card they get a row of their own, with the medal chime when it comes in: UI-9)
     if (stats && r.fresh.length) {
       // (the stage-cleared card lists every medal of the run; anywhere else, the ones already popped in play don't pop again)
-      setFreshBadges(screen === 'victory' ? r.fresh : r.fresh.filter((b) => !poppedInRun.current.has(b.id)));
-      if (screen !== 'victory') sound.playShrineUnlocked();
-    }
+      // (and a guardian's ending keeps them for that card: medalShow.ts)
+      setFreshBadges(medalsFiled(r.fresh, poppedInRun.current, screen));
+      if (medalCardMay(screen)) sound.playShrineUnlocked();
+    } else if (stats?.win && !medalCardMay(screen)) setFreshBadges([]); // (one that popped as he played and was lost again before the end is on no card)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen, allLevels, secretFound, thornHeart]);
   // a medal earned in the middle of a stage pops in at the top right away (Matt, 2026-10-31). Every 2 s while playing (not per frame) the
@@ -469,11 +471,17 @@ export default function App() {
     if (screen !== 'boss_intro') setBossCard(false);
   }, [screen]);
   // the stage-cleared card showed this run's medals in its own row (UI-9): no pop-up for the same medals once the card closes
-  const wasVictory = useRef(false);
+  // (nor over a guardian's ending; whoever comes out of one past that card has them on the next screen: medalShow.ts)
+  const ending = isEnding(screen, memoryPlay?.back);
+  const medalsAt = useRef({ victory: false, ending: false });
   useEffect(() => {
-    if (wasVictory.current && screen !== 'victory') setFreshBadges([]);
-    wasVictory.current = screen === 'victory';
-  }, [screen]);
+    const from = medalsAt.current, to = { victory: screen === 'victory', ending };
+    medalsAt.current = to;
+    const kept = medalsKept(freshBadges, poppedInRun.current, from, to);
+    if (kept !== freshBadges) setFreshBadges(kept);
+    if (from.ending && !to.ending && !to.victory && kept.length) sound.playShrineUnlocked();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [screen, ending]);
   const changeCosmetic = (c: CosmeticChoice) => {
     setCosmetic(c);
     saveCosmetic(c);
@@ -773,9 +781,9 @@ export default function App() {
 
   // dev only: the stage-cleared card for a stage with this many stars, as if it had just been won (for screenshots; with a stage's own
   // count chip, the widest words a stage says today, "Grandma's things", so the screen check judges it: fernPiece.ts; `found` puts other
-  // words and things on that chip, for a still of the widest case)
+  // words and things on that chip, for a still of the widest case; `more` what the level itself says: its deed, `less`)
   if (import.meta.env.DEV && typeof window !== 'undefined') {
-    (window as unknown as { __win?: (id: string, stars: number, medals?: string[], found?: StageStats['found']) => void }).__win = (id: string, stars: number, medals?: string[], found?: StageStats['found']) => {
+    (window as unknown as { __win?: (id: string, stars: number, medals?: string[], found?: StageStats['found'], more?: Partial<StageStats>) => void }).__win = (id: string, stars: number, medals?: string[], found?: StageStats['found'], more?: Partial<StageStats>) => {
       const lvl = allLevels.find((l) => l.id === id);
       if (!lvl) return;
       setActiveLevel(lvl);
@@ -783,7 +791,7 @@ export default function App() {
       setClearTime(154);
       setScore(4210);
       setNewBest(true);
-      setLastStats({ win: true, stars, livesLost: 0, heartsLost: 1, floraTotal: 36, floraCollected: 31, timeSec: 154, timeLimit: 300, maxStompChain: 2, maxCombo: 3, stomps: 4, kills: { snake: 3, frog: 2 }, seen: [], id, found: found ?? { words: "Grandma's things", got: 1, of: 2, things: [{ id: 'locket', name: 'locket', found: true }, { id: 'thimble', name: 'thimble', found: false }] } } as StageStats);
+      setLastStats({ win: true, stars, livesLost: 0, heartsLost: 1, floraTotal: 36, floraCollected: 31, timeSec: 154, timeLimit: 300, maxStompChain: 2, maxCombo: 3, stomps: 4, kills: { snake: 3, frog: 2 }, seen: [], id, found: found ?? { words: "Grandma's things", got: 1, of: 2, things: [{ id: 'locket', name: 'locket', found: true }, { id: 'thimble', name: 'thimble', found: false }] }, ...more } as StageStats);
       setFreshBadges(medals ? BADGES.filter((b) => medals.includes(b.id)) : []);
       setScreen('victory');
     };
@@ -1560,15 +1568,15 @@ export default function App() {
       )}
 
       {pageCount && screen === 'playing' && !reading && <PageWindows count={pageCount} />}
-      {pieceWords && screen === 'playing' && !reading && <PieceWords text={pieceWords} />}
+      {pieceWords && screen === 'playing' && !reading && <PieceWords key={pieceWords} text={pieceWords} />}
 
       {/* (a story panel holding play: under the HUD, so its Menu button still pauses; StagePanel.tsx) */}
       {stagePanel && (screen === 'playing' || screen === 'paused') && <StagePanel view={stagePanel} onTap={() => engineRef.current?.hurryPanel()} />}
 
       {reading && FIND_BY_ID[reading] && <FindReader find={FIND_BY_ID[reading]} onClose={closeReader} completes={readingCompletes} dotAway={readingAway} />}
 
-      {/* held back while the stage-cleared and new-skill cards are up: it covered their title ribbons and buttons */}
-      {freshBadges.length > 0 && screen !== 'victory' && <BadgeToast badges={freshBadges} inPlay={screen === 'playing' || screen === 'paused'} onDone={() => setFreshBadges([])} />}
+      {/* held back while the stage-cleared and new-skill cards are up: it covered their title ribbons and buttons; and over a guardian's ending (medalShow.ts) */}
+      {freshBadges.length > 0 && medalCardMay(screen, memoryPlay?.back) && <BadgeToast badges={freshBadges} inPlay={screen === 'playing' || screen === 'paused'} onDone={() => setFreshBadges([])} />}
 
       {slowTip && (
         <div className="tr-toast slow-tip" role="status" aria-live="polite">

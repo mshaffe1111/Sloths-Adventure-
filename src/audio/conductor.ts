@@ -27,7 +27,7 @@ import { playRec, recFor, recForPuzzle, type Surface } from './sfxRec.ts';
 import { playSyllable, voiceReady } from './voiceBank.ts';
 import { Speech, voiceOf, type Tone } from './voiceLine.ts';
 import { playSting, STORY_STING_NAMES, stingDuck, stingVoices } from './stingers.ts';
-import { CALM, type MusicState } from './adaptive.ts';
+import { CALM, soundsUnder, type MusicState } from './adaptive.ts';
 import { DrumSchedule, type DrumBeat, type DrumKind } from './drum.ts';
 import { taiko, woodblock } from './instruments.ts';
 import { CueClock, HUM_LEVEL, SOFT_TONE, humVoice, type HumBuses } from './humVoice.ts';
@@ -355,8 +355,10 @@ export class Conductor {
    * beat's mood. Only the fields given change; the music answers on its next bar line, with fades.
    */
   setMusicState(s: Partial<MusicState>) {
+    const was = soundsUnder(this.mstate.full).all;
     this.mstate = { ...this.mstate, ...s };
     this.loops?.setState(s);
+    if (soundsUnder(this.mstate.full).all !== was) this.applyVolumes(false);
   }
 
   get musicState(): MusicState {
@@ -503,7 +505,9 @@ export class Conductor {
     // the recorded set (sfxRec.ts) plays everything it covers, with its own takes, gaps and caps
     const rec = recFor(name, arg, this.surface);
     if (rec) {
-      playRec(core, rec);
+      // (a flag's chime goes further down than the rest as the music thins: adaptive.ts soundsUnder)
+      const under = soundsUnder(this.mstate.full);
+      playRec(core, rec, name === 'checkpoint' ? { db: under.chime - under.all } : undefined);
       return;
     }
     if (!SFX[name]) return;
@@ -800,15 +804,15 @@ export class Conductor {
     set(core.master.gain, this.muted ? 0 : this.ducked ? 0.25 : 1);
     // (the sliders on an even-decibel bar; the louder one is the overall level, set after the dynamics, the other the balance before
     // them: volumeCurve.ts, R-165.125)
-    const lv = busLevels(this.musicVol, this.sfxVol);
+    const lv = busLevels(this.musicVol, this.sfxVol), under = 10 ** (soundsUnder(this.mstate.full).all / 20);
     set(core.out.gain, lv.out);
     set(core.music.gain, MUSIC_LEVEL * lv.music);
-    set(core.sfx.gain, SFX_BUS * lv.sfx);
+    set(core.sfx.gain, SFX_BUS * lv.sfx * under);
     set(core.amb.gain, (this.paused ? 0.18 : 0.6) * lv.sfx);
     // the reverb and echo tails follow the same volumes as the dry sound
     set(core.sends.music.gain, lv.music);
     set(core.musicEchoSend.gain, lv.music);
-    set(core.sends.sfx.gain, lv.sfx);
+    set(core.sends.sfx.gain, lv.sfx * under);
     set(core.sends.amb.gain, (this.paused ? 0.3 : 1) * lv.sfx);
   }
 

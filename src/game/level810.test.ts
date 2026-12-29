@@ -2,6 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { chairToy } from './direct/chairsToy.ts';
 import { BOSS_DOT_LINE, bossSpeaker } from '../components/BossCards.tsx';
 import { storyBefore } from '../components/screenFlow.ts';
@@ -24,12 +25,12 @@ import { DOT_SAYS, type MonarchRow } from './monarch.ts';
 import type { DreamPiece } from './pieces/dreamPiece.ts';
 import type { MonarchNights } from './pieces/monarchNights.ts';
 
-const open = (s: 'normal' | 'easy' = 'normal') => {
-  const sim = chairToy('8-79', layout810, s), e = sim.e as unknown as { pieces: Array<{ kind: string }>; currentStage: { room: { x0: number; x1: number } }; checkpoint: { x: number; y: number }; fightWon: boolean; runScore: number; loseLife: (r: string) => void };
+const open = (s: 'normal' | 'easy' = 'normal', sim = chairToy('8-79', layout810, s)) => {
+  const e = sim.e as unknown as { pieces: Array<{ kind: string }>; currentStage: { room: { x0: number; x1: number } }; checkpoint: { x: number; y: number }; fightWon: boolean; runScore: number; loseLife: (r: string) => void };
   return { sim, e, p: sim.p, q: e.pieces.find((k) => k.kind === 'monarch') as unknown as MonarchNights, D: e.pieces.find((k) => k.kind === 'dream') as unknown as DreamPiece };
 };
 /** the round he is in is won, and its last pictures have run */
-const wins = (o: ReturnType<typeof open>) => { const r = o.q.round; o.q.m.mode = 'won'; o.q.m.perch ??= o.q.m.row.perches[0]; for (let i = 0; i < 30 * 12 && o.q.round === r && !o.e.fightWon; i++) o.sim.frame({}); };
+const wins = (o: ReturnType<typeof open>) => { const r = o.q.round; o.q.m.mode = 'won'; o.q.m.perch ??= o.q.m.row.perches[0]; for (let i = 0; i < 30 * 20 && o.q.round === r && !o.e.fightWon; i++) o.sim.frame({}); };
 
 const LVL = () => generateAllLevels().find((l) => l.id === '8-10')!;
 
@@ -147,4 +148,19 @@ test('the view may go as far as the trunks of the wood he is in, and no further 
 test('the phone cut him off in the second round: there he goes on', () => {
   const o = open(), host = (o.sim.e as unknown as { pieceHost: Parameters<MonarchNights['resume']>[0] }).pieceHost;
   assert.equal(o.q.resume(host, [0]), false); assert.equal(o.q.resume(host, [9]), false); assert.equal(o.q.resume(host, [1]), true); o.sim.frame({}); assert.equal(o.q.round, 1);
+});
+
+test('the last picture: her book turns all her pages once, in 6 to 8 s, by itself; then she sleeps; a tap turns on, and never ends it; it comes in the last round only', () => {
+  const o = open(); for (const r of [0, 1]) { o.q.now.book = 0; wins(o); assert.equal(o.q.round, r + 1); }
+  const run = (tap: boolean) => { const q = o.q.now; q.m.mode = 'won'; q.m.perch ??= q.m.row.perches[0]; q.book = 0; (q as unknown as { over: number }).over = 0; let n = 0; for (; (q as unknown as { over: number }).over === 0 && n < 900; n++) { if (tap && n % 6 === 0) q.takesTap(); o.sim.frame({}); } return n / 30; };
+  const slow = run(false), quick = run(true); assert.ok(slow > 6.5 && slow < 8 && quick > 1.4 && quick < slow - 2, `${slow} ${quick}`); assert.equal(o.e.fightWon, false);
+});
+test('her night is World 8\'s own (w8night), not the moonrise 8-2 plays before: one paints both, and joined they changed places (12-26)', () => {
+  const { files, levels } = JSON.parse(readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }, skies = (id: string) => [...new Set(levels[id].flat().map((i) => files[i]).filter((f) => /w8(rise|night)-far/.test(f)))];
+  assert.deepEqual(skies('8-10'), ['backdrops/w8night-far.webp']); assert.deepEqual(skies('8-2'), ['backdrops/w8rise-far.webp']);
+  const art = readFileSync(new URL('./pictures/monarchArt.ts', import.meta.url), 'utf8'); assert.match(art, /wood\.sky\([^\n]*, true\);/); assert.match(art, /wood\.painted\(true\)/);
+});
+test('no clock behind her, as on 8-1 to 8-9: none for the level, none on the map; and three stars all the same, however long he sleeps', () => {
+  assert.equal(LVL().untimed, true); assert.equal(LVL().timeLimit, 0); assert.ok(generateAllLevels().filter((l) => l.worldIndex === 8).every((l) => l.untimed && l.timeLimit === 0), 'all of World 8');
+  for (const [hp, want] of [[5, 3], [3, 2]] as const) { const o = open('normal', new RealPlay('8-10', 1)); let stars = 0; (o.sim.e as unknown as { callbacks: { onVictory: (n: number) => void } }).callbacks.onVictory = (n) => { stars = n; }; for (let i = 0; i < 30 * 200; i++) o.sim.frame({}); wins(o); wins(o); o.p.hp = Math.round((hp / 5) * o.p.maxHp); wins(o); for (let i = 0; i < 30 * 40 && !stars; i++) o.sim.frame({}); assert.equal(stars, want, `${hp} of 5 hearts`); }
 });

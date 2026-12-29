@@ -96,9 +96,9 @@ test('a small run on the toy world ships rolls that pass levelCheck on both sett
 });
 
 test("Matt's look-alike rule for now (--apart-near, 2026-10-29): a stage's neighbours in play, and at most 1 in 5 shipped alike any other stage", async () => {
-  // (the gen2 stages of the world just before and after it; one laid by hand is skipped: 8-4, and since 12-25 8-2, each as it gets its place in direct/world8.ts)
+  // (the gen2 stages of the world just before and after it; one laid by hand is skipped: 8-4, 8-7, 8-8, 8-2, 8-9, 8-10, each as it gets its place in direct/world8.ts)
   const rolled = rolledOf(['8-1', '8-2', '8-3', '8-5', '8-6', '8-8', '8-9']);
-  assert.ok(rolled.length >= 3, 'three rolled stages of a world to ask'); assert.ok(!rolled.includes('8-2'), 'laid by hand');
+  assert.deepEqual(rolled, [], 'none of World 8 is rolled any more: 8-9 and 8-5, the last two, are laid by hand (0.10.29)');
   for (const [i, id] of rolled.entries()) assert.deepEqual(await playNeighbours(id), [rolled[i - 1], rolled[i + 1]].filter(Boolean), id);
   const rolls = Array.from({ length: 6 }, (_, i) => ({ seed: i }) as unknown as RollMeasure);
   const alike = new Map<RollMeasure, string[]>(rolls.map((m, i) => [m, i < 4 ? ['8-6'] : []]));

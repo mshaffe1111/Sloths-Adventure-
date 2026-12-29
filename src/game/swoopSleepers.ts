@@ -46,8 +46,8 @@ export function paintSleeper(ctx: CanvasRenderingContext2D, x: number, y: number
   ctx.restore();
 }
 /** only his head over the rim of a hollow, `low` px of him under it (swoopBreath.ts); `br` -1 to 1: his breath */
-export function paintHead(ctx: CanvasRenderingContext2D, x: number, y: number, kid: boolean, face: 1 | -1, br: number): void {
-  const [sx, sy, w, h] = PARTS[kid ? 'kid-asleep' : 'mum-asleep'], W = w / HI, H = h / HI;
+export function paintHead(ctx: CanvasRenderingContext2D, x: number, y: number, kid: boolean, face: 1 | -1, br: number, /** woken, or one eye open so far (peekAt) */ looks: 'awake' | number = 0): void {
+  const [sx, sy, w, h] = PARTS[`${kid ? 'kid' : 'mum'}-${looks === 'awake' ? looks : looks > 0.04 ? `peek${Math.min(PEEKS - 1, Math.floor(looks * PEEKS))}` : 'asleep'}`], W = w / HI, H = h / HI;
   ctx.save(); ctx.translate(x, y); ctx.scale(face, 1 + 0.03 * br); ctx.drawImage(pic!, sx, sy, w, h, -W / 2, -H * 0.5, W, H); ctx.restore();
 }
 /** THE GREAT LEAF, LAID OVER THE SMALLEST ONE (feet at (x, y)): a blanket like everybody's, only fresh and bright. Drawn at the little one's own scale (swoopEnds.ts) */

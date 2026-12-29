@@ -277,7 +277,7 @@ export function thornbarkPanels(kind: 'intro' | 'defeat'): StoryPanel[] {
     { speaker: 'Thornbark', text: 'A sloth. They sent a sloth? No. Nobody sent you.' },
     { speaker: 'Pokey', text: 'I didn\'t beat them. I just kept coming back until they got tired of me.' },
     { speaker: 'Pokey', text: 'You were right, you know. Not to kneel.' },
-    { speaker: 'Thornbark', text: 'I have not heard that since the Pact. The keeper before her sat in my roots through the long afternoons, humming. Your Meeca hums the same song. Tell her an old tree is listening.' },
+    { speaker: 'Thornbark', text: 'I have not heard that since the Pact. The keeper before her sat beside me through the long afternoons, humming. We sat so still that the roots grew over my feet. Your Meeca hums the same song. Tell her an old sloth is listening.' },
     { speaker: 'Thornbark', text: 'Take this Thorn Heart. Go and bring your Meeca home.' },
   ];
   const lines = kind === 'intro' ? intro : defeat;

@@ -56,6 +56,8 @@ export interface StageStats {
   /** a stage that counts in its own words (fernPiece.ts countWords: "Grandma's things"): how many it holds and how many were found (the
    *  end card's count chip) */
   found?: { words: string; got: number; of: number; /** each thing: its painted icon's id (fernPiece.ts THINGS), its name, found */ things?: Array<{ id?: string; name: string; found: boolean }> };
+  /** what he found is told in its other words, whatever his stars (stageClue.ts `less`): the first would not be true (8-6: somebody opened an eye) */
+  less?: true;
   timeSec: number;
   timeLimit: number;
   /** longest stomp chain and combo this stage */
@@ -66,6 +68,8 @@ export interface StageStats {
   kills: Record<string, number>;
   /** creature types that came on screen */
   seen: string[];
+  /** the one thing he did here that the end card names before all else (StagePiece.stats; 8-4: "You gave one away."; 8-6, where nobody can lose a heart and he may have been thrown back all the same: "Slow and steady!") */
+  deed?: { title: string; sub: string };
   /** which stage this was, like "3-10" (a world's tenth stage is its guardian) */
   id?: string;
   /** seconds spent gliding on the leaf and creeping along ropes this stage */
