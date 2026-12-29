@@ -38,6 +38,7 @@ import { playGlide } from '../difficulty/glideHand.ts';
 import { playHome } from '../difficulty/homeHand.ts';
 import { play92 } from '../difficulty/riseHand.ts';
 import { playPepper } from '../difficulty/pepperHand.ts';
+import { playThread } from '../difficulty/threadHand.ts';
 
 export type Pace2 = 'quick' | 'typical';
 /** he is at the door, or where he was when he stopped */
@@ -71,6 +72,7 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '8-3': playCatch, // (ENG-W5E's hand)
   '8-7': playSleep, // (ENG-W6HERD's hand)
   '8-8': playTree, // (ENG-W6LIGHTS's hand)
+  '9-8': playThread, // (ENG-W5D's hand)
   '8-9': playWood, // (ENG-W6BASKET's hand)
   // (her three rounds, by the hands of the Monarch's own tests: monarchPlays.ts. A bot walks, and nobody walks to her: she carries him from wood to wood)
   // (ENG-W6LEAF's: on the stick, belly to belly, a tree where one is wanted, low under the low rocks. The sure one does what it sees 0.13 s late, the ordinary one 0.27 s)

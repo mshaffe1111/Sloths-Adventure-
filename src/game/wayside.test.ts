@@ -27,6 +27,7 @@ import { swapLine } from './dotLines.ts';
 import { FADE_K, GuideQueue, TIPS_GAP_MS, type GuideLine } from './dotGuide.ts';
 import { lessonDotLine } from './lessons.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
+import { LEVEL_98 } from './direct/level98.ts';
 import { layDirect } from './direct/lay.ts';
 
 const levels = generateAllLevels();
@@ -134,8 +135,12 @@ test('plants and payoffs are where the story needs them', () => {
   // someone on the iron road is helping, badly: a net tied with a bow, a thread dropped where he will find it, a hole sewn shut
   // (the net hangs in 8-5 since that level is laid by hand, and Dot says it there: the lead, 12-26)
   assert.match(NET_SAYS, /bow/); assert.ok(LEVEL_85.layouts[0].normal.moths!.some((m) => m.quiet?.net)); assert.equal(stageLine(8, 9), undefined);
-  // (the thread lies in 9-8 itself since that level is laid by hand, from where he comes in to the tower's door, and nobody says a word there: the lead, 12-28)
-  const loose = LEVEL_98.layouts[0].normal.beats.flatMap((b) => (b.behind?.lies ? [b.behind.lies] : [])); assert.equal(loose.length, 1); assert.ok(loose[0].x0 < LEVEL_98.layouts[0].normal.spawn.x + 400 && loose[0].x1 - loose[0].x0 > 300, JSON.stringify(loose)); assert.equal(stageLine(9, 8), undefined);
+  // (9-8 says it without a word since it was laid by hand; the lead, 12-28: a loose thread lies on the ground before the tower, on his way from where he starts to its first knot, and he takes it up)
+  assert.equal(stageLine(9, 8), undefined);
+  for (const s of ['normal', 'easy'] as const) {
+    const l = LEVEL_98.layouts[0][s], b = l.beats.flatMap((q) => (q.behind ? [q.behind] : []))[0], first = b.knots[0], t = b.lies!;
+    assert.ok(t && t.floor === l.spawn.floor && t.floor === first.floor && l.spawn.x < t.x0 && t.x1 - t.x0 > 300 && t.x1 >= first.x - 20 && t.x1 <= first.x + 20, `9-8 ${s}: the dropped thread leads him from the start to its first knot`);
+  }
   assert.match(stageLine(10, 8)!.text, /sewn/);
 });
 
@@ -347,7 +352,6 @@ test('where Dot is away, the thought is Pokey\'s own', () => {
 
 import { GUIDE_MAX_MS, guideShowMs } from './wayside.ts';
 import { LEVEL_85 } from './direct/level85.ts';
-import { LEVEL_98 } from './direct/level98.ts';
 import { NET_SAYS } from './pieces/mothQuietPiece.ts';
 import { LEVEL_65 } from './direct/level65.ts';
 

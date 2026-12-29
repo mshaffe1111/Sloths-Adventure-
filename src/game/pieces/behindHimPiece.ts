@@ -3,7 +3,7 @@
  * stand open while they burn. It takes no heart: it has him, the thread is burnt back to the knot, and he with it. NAMED STAND-INS, code-drawn, for a gray toy.
  */
 import { sound } from '../audio.ts';
-import { Behind, BEHIND, type BehindRow } from '../behindHim.ts';
+import { Behind, BEHIND, type BehindRow, type Was } from '../behindHim.ts';
 import { PHYS } from '../physics.ts';
 import { glowCopies, glowScaleNow, pickGlow } from '../glow.ts';
 import { drawHeroSprite, heroStill } from '../heroSprite.ts';
@@ -16,6 +16,10 @@ import { drawSight, SIGHT } from './threadSights.ts';
 
 /** he says it to himself (Dot is away all through this level, and the engine lets none of hers through) in the last room, when he has let go again and again (dotLinesData.ts say.9-8.hold) */
 export const HOLD_SAYS = 'Hold on. Let it come.';
+/** and what he thinks in the first room, the moment it first hops where he hopped (the lead, 12-28: it stood on the test page only) */
+export const DOES_SAYS = 'It does what I did.';
+/** a shut gate he stands at calls its dark lamps every so often (s) */
+const ASKS = 5;
 const C = { stone: '#8b8b98', dark: '#2a2a31', edge: '#c3c3cf', thread: '#e9e4d6', iron: '#17171c', cold: '#4b4b56', warm: '#ffcf7a', hot: '#fff6dc' };
 /**
  * HE HOLDS ON, in his own sheet's pose (climb_6: one foot braced, both paws before him, the one over the other). Where the middle between his paws is in it, from his feet, facing right, and how
@@ -57,11 +61,17 @@ export class BehindHimPiece implements StagePiece {
   private seed = 1;
   /** a seesaw has thrown him: so long no end holds him (s) */
   private thrown = 0;
+  /** what sits before him has stirred (s left) */
+  private stirT = 0;
+  /** he has thought of it: it does what he did */
+  private thought = false;
   private plats: Platform[] = [];
   /** the cloth his way is sewn on */
   readonly cloth: ThreadCloth | null;
   /** he stands at this shut gate: its light has run back to its lamps */
   private asked = -1;
+  /** how long ago that gate last called its lamps (s) */
+  private askT = 0;
   private back: boolean[] = [];
   /** he holds a ring: how small and slow it has become (0..1, and in the last room it always is); how far the ring has sunk; it swells as he lets go (s) */
   private tame = 0;
@@ -90,7 +100,7 @@ export class BehindHimPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player, it = this.it;
     if (!this.plats.length || !host.platforms.includes(this.plats[0])) this.plats = this.ids.map((id) => host.platforms.find((q) => q.id === id)!);
-    for (let k = 0; k < this.swing.length; k++) { this.swing[k] = Math.max(0, this.swing[k] - dt * 0.7); this.since[k] += dt; this.glint[k] += dt; }
+    for (let k = 0; k < this.swing.length; k++) { this.swing[k] = Math.max(0, this.swing[k] - dt * 0.7); this.since[k] += dt; const g0 = this.glint[k]; this.glint[k] += dt; /* (the gate's call has come to it: it sways) */ if (this.back[k] && g0 < BEHIND.glint && this.glint[k] >= BEHIND.glint && this.it.lit[k] <= 0) this.swing[k] = 0.8; }
     for (const b of this.bits) { b.t -= dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 260 * dt; }
     if (this.bits.length) this.bits = this.bits.filter((b) => b.t > 0);
     for (const w of this.wisps) { w.t -= dt; w.y -= 26 * dt; } while (this.wisps.length && this.wisps[0].t <= 0) this.wisps.shift();
@@ -109,11 +119,13 @@ export class BehindHimPiece implements StagePiece {
       if (e.what === 'ties') { if (e.knot === 0 && this.row.lies && this.winds < 0 && this.wound > this.row.lies.x0) { this.winds = 0; p.x = it.home.x; } sound.playPuzzle('knot'); const K = it.home; host.respawnAt(K.x, K.floor); }
       else if (e.what === 'comes') sound.playPuzzle(it.soft ? 'hum' : 'pop');
       else if (e.what === 'tells') host.says?.(HOLD_SAYS, 'Pokey');
-      else if (e.what === 'hops') sound.playStep();
+      else if (e.what === 'hops') { sound.playStep(); if (!this.thought && it.knot === 0) { this.thought = true; host.says?.(DOES_SAYS, 'Pokey'); } }
       else if (e.what === 'passes') { this.swing[e.lantern] = 1; if (it.lit[e.lantern] <= 0) sound.playPuzzle('press'); }
       // (it answers, but it was too soon, or he has no thread: stone on iron, and a wisp)
       else if (e.what === 'dull') { this.swing[e.lantern] = 0.7; sound.playStoneClick(); const l = this.hung(e.lantern); this.wisps.push({ x: l.x, y: l.y - 8, t: 0.9 }); }
       else if (e.what === 'waits') sound.playPuzzle('hum');
+      // (it still sits there before him: it stirs, he is not forgotten)
+      else if (e.what === 'stirs') { this.stirT = 0.5; sound.playPuzzle('hum'); const z = it.it!; for (let k = 0; k < 5; k++) this.spray(z.x, z.y - 9, 70); }
       else if (e.what === 'lights') { this.once[e.lantern] = true; this.swing[e.lantern] = 1; this.since[e.lantern] = 0; sound.playPuzzle('chime'); }
       else if (e.what === 'glints') { this.glint[e.lantern] = 0; this.back[e.lantern] = false; }
       else if (e.what === 'holds') { sound.playPuzzle('knot'); if (it.it) { for (let k = 0; k < 7; k++) this.spray(it.it.x, it.it.y - BEHIND.up, 90); } }
@@ -131,6 +143,9 @@ export class BehindHimPiece implements StagePiece {
         return;
       }
     }
+    this.stirT = Math.max(0, this.stirT - dt);
+    // (at once as he leaves the knot it kindles there, and throws sparks till it is out: it is coming)
+    if (it.coming > 0 && !it.rests && Math.floor(it.t * 7) !== Math.floor((it.t - dt) * 7)) this.spray(it.home.x, it.home.floor - BEHIND.up, 40 + 50 * it.coming);
     this.thrown = Math.max(0, this.thrown - dt);
     this.seats(host, this.thrown <= 0);
     if (this.winds >= 0 && this.winds < WINDS) { this.winds += dt; p.vx = 0; }
@@ -158,14 +173,21 @@ export class BehindHimPiece implements StagePiece {
     this.row.gates.forEach((g, k) => {
       const q = this.plats[k], open = this.it.open(k), under = Math.abs(p.x - g.x) < BEHIND.gate / 2 + 26 && p.y > g.top && p.y < g.floor + 8, was = this.up[k];
       this.up[k] = open ? Math.min(1, was + dt / BEHIND.moves) : under ? was : Math.max(0, was - dt / BEHIND.moves);
-      // (at a shut one: a light runs from it back to the lamps it waits for. From there)
-      if (!open && was === 0 && this.asked !== k && p.grounded && Math.abs(p.x - g.x) < 42 && Math.abs(p.y - g.floor) < 60) { this.asked = k; for (const n of g.by) if (this.it.lit[n] <= 0) { this.glint[n] = 0; this.back[n] = true; } }
-      if (this.asked === k && Math.abs(p.x - g.x) > 150) this.asked = -1;
-      if (open && was === 0) { sound.playPuzzle('gate'); this.told.push({ t: this.it.t, what: 'opens', n: k }); }
-      if (!open && was > 0 && this.up[k] === 0) { sound.playKnock(); this.told.push({ t: this.it.t, what: 'shuts', n: k }); }
-      q.broken = this.up[k] >= 1;
-      q.height = Math.max(1, (g.floor - g.top) * (1 - this.up[k]));
+      // (at a shut one: a light runs from it back to the lamps it waits for. From there. And again and again, as long as he stands there: with every second stir of what sits before him; the lead, 12-28: a level that
+      // has stopped says nothing, and it called them once)
+      const K = this.it.home, /* (one he is through, its lanterns on the storeys below his knot, has nothing to ask of him) */ ahead = g.by.some((n) => this.row.lanterns[n].y < K.floor), here = !open && was === 0 && ahead && p.grounded && Math.abs(p.x - g.x) < 42 && Math.abs(p.y - g.floor) < 60;
+      if (this.asked === k && !here) this.asked = -1;
+      if (!here) return void this.moves(k, g, q, open, was);
+      this.askT = this.asked === k ? this.askT + dt : Infinity; this.asked = k;
+      if (this.askT >= ASKS + 1 || (this.askT >= ASKS - 0.1 && this.stirT > 0.45)) { this.askT = 0; const dark = g.by.filter((n) => this.it.lit[n] <= 0); for (const n of dark) { this.glint[n] = 0; this.back[n] = true; } if (dark.length) this.told.push({ t: this.it.t, what: 'asks', n: k }); }
+      this.moves(k, g, q, open, was);
     });
+  }
+  private moves(k: number, g: BehindRow['gates'][number], q: Platform, open: boolean, was: number) {
+    if (open && was === 0) { sound.playPuzzle('gate'); this.told.push({ t: this.it.t, what: 'opens', n: k }); }
+    if (!open && was > 0 && this.up[k] === 0) { sound.playKnock(); this.told.push({ t: this.it.t, what: 'shuts', n: k }); }
+    q.broken = this.up[k] >= 1;
+    q.height = Math.max(1, (g.floor - g.top) * (1 - this.up[k]));
   }
   tap(): boolean { return !!this.cloth?.tap(); }
   exit(host: PieceHost) { if (!this.it.stays) return; this.out = 0; this.outAt = { x: host.player.x, fx: this.friend.x, fy: this.friend.y }; }
@@ -231,7 +253,7 @@ export class BehindHimPiece implements StagePiece {
     if (way) host.frame({ x0: p.x - 60, x1: p.x + 60, y0: way.floor - 260, y1: way.floor + 20, foot: 0.8, rate: 1.2 });
     return !!way;
   }
-  /** sideways a lamp may hang over the picture while he waits at its gate: then the view holds both */
+  /** sideways a lamp may hang over the picture while he waits at its gate, and what is to light it may be under it still (thrown up by a seesaw, he is there first: the lead, 12-28): then the view holds them all */
   private look(host: PieceHost) {
     const p = host.player, v = host.view;
     if (this.outlook(host)) return;
@@ -240,7 +262,8 @@ export class BehindHimPiece implements StagePiece {
       if (g.out || this.up[k] > 0.9 || Math.abs(p.x - g.x) > 110 || Math.abs(p.y - g.floor) > 12) return;
       let y0 = p.y - 100, x0 = Math.min(p.x, g.x) - 40, x1 = Math.max(p.x, g.x) + 40;
       for (const n of g.by) { const l = this.hung(n); y0 = Math.min(y0, l.y - 34); x0 = Math.min(x0, l.x - 30); x1 = Math.max(x1, l.x + 30); }
-      if (y0 < p.y - 230) host.frame({ x0, x1, y0, y1: p.y + 24, wide: 1.32 });
+      const z = this.it.it, under = z && z.y > p.y + 140 && z.y < p.y + 480 ? z.y + 26 : 0;
+      if (y0 < p.y - 230 || under) host.frame({ x0, x1, y0, y1: Math.max(p.y + 24, under), wide: 1.32 });
     });
   }
   respawn() { this.burn = 0; if (!this.it.stays) this.it.back(); }
@@ -263,25 +286,33 @@ export class BehindHimPiece implements StagePiece {
     R.gates.forEach((g) => { for (const n of [...g.by, ...(g.falls ?? [])]) {
       // (a cord by the floor runs along it, and up at its gate)
       const l = this.hung(n), y = l.cord && l.cord < 30 ? g.floor - 3 : Math.min(g.top, l.y - 74), way = [[l.x, l.cord && l.cord < 30 ? y : l.y - (l.bud ? 0 : l.cord ? 46 : l.near ? 33 : 22)], [l.x, y], [g.x + (l.cord && l.cord < 30 ? 13 : 0), y], [g.x + (l.cord && l.cord < 30 ? 13 : 0), g.top]] as const, on = it.lit[n] > 0;
-      if (l.cord) { if (!on) { ctx.lineWidth = 4.5; ctx.strokeStyle = C.iron; ctx.beginPath(); way.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.stroke(); ctx.lineWidth = 2.4; ctx.strokeStyle = C.thread; ctx.stroke(); } continue; }
-      const all = way.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - way[i][0], q[1] - way[i][1]), 0), far = on ? Math.min(all, this.since[n] * 1800) : 0;
+      const all = way.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - way[i][0], q[1] - way[i][1]), 0);
+      // (its glint: one bright bit runs down the cord to the gate, so he sees they belong together; and back from a shut gate to a dark lamp)
+      const glints = () => {
+        const u = this.glint[n] / BEHIND.glint;
+        if (!on && u < 1) {
+          let left = (this.back[n] ? 1 - u : u) * all, i = 0;
+          while (i < 2 && left > Math.hypot(way[i + 1][0] - way[i][0], way[i + 1][1] - way[i][1])) { left -= Math.hypot(way[i + 1][0] - way[i][0], way[i + 1][1] - way[i][1]); i++; }
+          const [a, b] = [way[i], way[i + 1]], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = a[0] + ((b[0] - a[0]) * left) / d, yy = a[1] + ((b[1] - a[1]) * left) / d;
+          this.glow(ctx, x, yy, 20, 0.9);
+          ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(x, yy, 4, 0, 7); ctx.fill();
+        }
+      };
+      if (l.cord) { if (!on) { ctx.lineWidth = 4.5; ctx.strokeStyle = C.iron; ctx.beginPath(); way.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.stroke(); ctx.lineWidth = 2.4; ctx.strokeStyle = C.thread; ctx.stroke(); } glints(); continue; }
+      // (gold only as far as is true: of several lamps each lights its own bit of wire, and it runs on to the gate when the last of them burns; READ-1, 12-29: gold up to the gate, and one still dark below the picture)
+      const whole = this.it.open(R.gates.indexOf(g)) || g.by.every((k) => it.lit[k] > 0), far = !on ? 0 : whole ? Math.min(all, Math.max(44, 1800 * Math.min(...g.by.map((k) => this.since[k])))) : Math.min(all, 44, this.since[n] * 1800);
       ctx.lineWidth = paint ? 5 : 4; ctx.strokeStyle = C.iron;
       ctx.beginPath(); way.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.stroke(); if (paint) { ctx.lineWidth = 2.2; ctx.strokeStyle = '#565d78'; ctx.stroke(); }
       if (far > 0) { ctx.lineWidth = 3; ctx.strokeStyle = C.warm; ctx.setLineDash([far, all + 9]); ctx.stroke(); ctx.setLineDash([]); }
-      // (its glint: one bright bit runs down the cord to the gate, once, so he sees they belong together)
-      const u = this.glint[n] / BEHIND.glint;
-      if (!on && u < 1) {
-        let left = (this.back[n] ? 1 - u : u) * all, i = 0;
-        while (i < 2 && left > Math.hypot(way[i + 1][0] - way[i][0], way[i + 1][1] - way[i][1])) { left -= Math.hypot(way[i + 1][0] - way[i][0], way[i + 1][1] - way[i][1]); i++; }
-        const [a, b] = [way[i], way[i + 1]], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = a[0] + ((b[0] - a[0]) * left) / d, yy = a[1] + ((b[1] - a[1]) * left) / d;
-        this.glow(ctx, x, yy, 20, 0.9);
-        ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(x, yy, 4, 0, 7); ctx.fill();
-      }
+      glints();
     } });
     R.gates.forEach((g, k) => {
-      const h = (g.floor - g.top) * (1 - this.up[k]), w = BEHIND.gate;
+      // (he holds the ring on it, and it answers: it trembles, and stands a hand's breadth off the floor as long as he holds; READ-1, 12-29: that it wants holding was told by nothing)
+      const L = it.held ? R.rings?.[it.ring] : undefined, pulls = !!L && this.up[k] === 0 && Math.abs(L.x - g.x) < 60 && Math.abs(L.floor - g.floor) < 8, x = g.x + (pulls ? 0.9 * Math.sin(host.t * 37) : 0);
+      const h = (g.floor - g.top) * (1 - this.up[k]) - (pulls ? 9 + 2 * Math.sin(host.t * 13) : 0), w = BEHIND.gate;
       if (h < 2) return;
-      if (paint) { paintGate(ctx, g.x, g.top, h); return; }
+      if (pulls) this.glow(ctx, g.x, g.floor - 4, 26, 0.7);
+      if (paint) { paintGate(ctx, x, g.top, h); return; }
       ctx.fillStyle = C.iron;
       ctx.fillRect(g.x - w / 2, g.top, w, h);
       ctx.fillStyle = C.edge;
@@ -404,9 +435,9 @@ export class BehindHimPiece implements StagePiece {
   }
   /** a bud on its stalk from the wall; open it is a floor, and it droops before it shuts */
   private bud(ctx: CanvasRenderingContext2D, l: BehindRow['lanterns'][number], k: number, t: number) {
-    const it = this.it, on = it.lit[k] > 0, w = l.bud!, o = on ? Math.min(1, this.since[k] * 7, it.lit[k] * 1.6 + 0.35) : 0, sway = on ? 0 : this.swing[k] * 5 * Math.sin(t * 9);
+    const it = this.it, F = it.flower, holds = F?.k === k ? Math.min(1, (1 - F.left) * 14, F.left * 4) : 0, on = it.lit[k] > 0, w = l.bud!, o = on ? Math.min(1, this.since[k] * 7, it.lit[k] * 1.6 + 0.35) : 0, sway = on ? 0 : this.swing[k] * 5 * Math.sin(t * 9);
     if (on) this.glow(ctx, l.x, l.y + 4, 80, 0.5 + 0.3 * it.left(k));
-    if (this.painted) { ctx.save(); ctx.translate(l.x, l.y); if (o > 0.45) { ctx.scale(0.5 + 0.5 * o, 1.35 - 0.35 * o); thing(ctx, 'flower', 0, 0); } else { ctx.rotate(sway * 0.05); ctx.scale(1 + 0.5 * o, 1 - 0.2 * o); thing(ctx, 'bud', 0, 0); } ctx.restore(); return; }
+    if (this.painted) { ctx.save(); ctx.translate(l.x, l.y); if (o > 0.45) { /* (it holds him: it glows, and its petals stand up round him; they tremble before they let him go) */ if (holds > 0) { this.glow(ctx, 0, -26, 66, 0.55 * holds); if (F!.left < 0.3) ctx.rotate(0.05 * Math.sin(t * 40)); } ctx.scale((0.5 + 0.5 * o) * (1 - 0.06 * holds), (1.35 - 0.35 * o) * (1 + 0.75 * holds)); thing(ctx, 'flower', 0, 0); } else { ctx.rotate(sway * 0.05); ctx.scale(1 + 0.5 * o, 1 - 0.2 * o); thing(ctx, 'bud', 0, 0); } ctx.restore(); return; }
     const petal = (x: number, y: number, rx: number, ry: number, turn: number, c: string) => { ctx.beginPath(); ctx.ellipse(x + sway, y, rx, ry, turn, 0, 7); ctx.strokeStyle = C.iron; ctx.lineWidth = 4; ctx.stroke(); ctx.fillStyle = c; ctx.fill(); };
     for (const s of [-1, 1]) petal(l.x + s * (6 + (w / 2 - 26) * o), l.y + 15 - 6 * o, 9 + 17 * o, 22 - 13 * o, s * 0.25 * (1 - o), on ? C.warm : C.cold);
     petal(l.x, l.y + 14 - 4 * o, 9 + 14 * o, 24 - 13 * o, 0, on ? C.hot : C.stone);
@@ -445,7 +476,7 @@ export class BehindHimPiece implements StagePiece {
     ctx.globalAlpha = 1;
   }
   private spark(ctx: CanvasRenderingContext2D, host: PieceHost) {
-    const it = this.it, q = it.it, p = host.player;
+    const it = this.it, p = host.player, q = this.atPetals(it.it);
     for (const w of this.wisps) { ctx.globalAlpha = 0.55 * Math.min(1, w.t * 2); ctx.strokeStyle = '#aab0c4'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); for (let i = 0; i < 6; i++) { const y = w.y - i * 5, x = w.x + Math.sin(i * 1.1 + w.t * 7) * (1 + i * 0.7); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); }
     for (const b of this.bits) { ctx.globalAlpha = Math.min(1, b.t * 4); ctx.fillStyle = C.warm; ctx.fillRect(b.x - 1.5, b.y - 1.5, 3, 3); }
     ctx.globalAlpha = 1;
@@ -477,13 +508,19 @@ export class BehindHimPiece implements StagePiece {
       ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(q.x, yy, BEHIND.r * z, 0, 7); ctx.fill(); return;
     }
     // (it has stopped before him: low on the floor, small, and it looks up at him)
-    if (it.shyT >= 0) { const low = q.y - 9 - 2 * Math.abs(Math.sin(host.t * 7)); this.glow(ctx, q.x, low, 24 + 3 * Math.sin(host.t * 9), 0.85); if (this.painted) { this.fire(ctx, q.x, low, 0.72, host.t); return; } ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(q.x, low, BEHIND.r * 0.75, 0, 7); ctx.fill(); return; }
+    if (it.shyT >= 0) { const low = q.y - 9 - 2 * Math.abs(Math.sin(host.t * 7)) - 12 * Math.sin(Math.PI * this.stirT * 2); this.glow(ctx, q.x, low, 24 + 3 * Math.sin(host.t * 9) + 26 * this.stirT, 0.85); if (this.painted) { this.fire(ctx, q.x, low, 0.72, host.t); return; } ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(q.x, low, BEHIND.r * 0.75, 0, 7); ctx.fill(); return; }
     // (it waits while he rests: small, and it breathes)
-    if (it.rests) this.glow(ctx, q.x, y, 24 + 5 * Math.sin(host.t * 3), 0.7); else this.glow(ctx, q.x, y, 34 + 4 * Math.sin(host.t * 31) + 60 * this.swells, 0.95);
+    if (it.rests || it.tender) this.glow(ctx, q.x, y, 24 + 5 * Math.sin(host.t * 3), 0.7); else this.glow(ctx, q.x, y, 34 + 4 * Math.sin(host.t * 31) + 60 * this.swells, 0.95);
     const big = 1 + 1.5 * this.swells;
-    if (this.painted) { this.fire(ctx, q.x, y, it.rests ? 0.85 : big, host.t); return; }
+    if (this.painted) { this.fire(ctx, q.x, y, it.rests || it.tender ? 0.85 : big, host.t); return; }
     ctx.fillStyle = C.hot;
     ctx.beginPath(); ctx.arc(q.x, y, BEHIND.r * big, 0, 7); ctx.fill();
+  }
+  /** where it is seen: a flower that holds him stops it at its petals */
+  private atPetals(q: Was | null): Was | null {
+    const F = this.it.flower; if (!q || !F) return q;
+    const l = this.row.lanterns[F.k], w = l.bud! / 2 + 9; if (Math.abs(q.x - l.x) >= w || q.y < l.y - 130 || q.y > l.y + 60) return q;
+    return { ...q, x: l.x + ((Math.abs(q.x - l.x) > 12 ? q.x : this.fireAt || q.x) < l.x ? -w : w), y: l.y };
   }
   /** in paint: a small flame of the same fire as his, blown back as it runs */
   private fire(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, t: number) { const v = x - this.fireAt; this.fireAt = x; this.blown += (Math.max(-1, Math.min(1, v / 5)) - this.blown) * 0.2; ctx.save(); ctx.translate(x, y); ctx.rotate(-1.15 * this.blown + 0.07 * Math.sin(t * 9)); ctx.scale(1, 1 + 0.09 * Math.sin(t * 17)); thing(ctx, 'spark', 0, 0, false, s); ctx.restore(); }

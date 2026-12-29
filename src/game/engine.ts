@@ -2775,6 +2775,7 @@ export class GameEngine {
       this.input.onRope = !!p.hanging && !ownRoof;
       this.input.onNet = p.netId !== undefined;
       this.input.onDug = !!p.dugHold;
+      this.input.onField = p.climbing && !!this.hands && !!feelOf(this.hands.a).again; // (ENG-W5D; only where a push held goes on: 1-4's field stays as it is)
     }
     // (in a spire door's mouth Up goes in, never jumps: the vine rule, spire/spireDoor.ts; read by the touch layer, the keys and the stick)
     if (this.spire?.doors?.length) {
@@ -3430,7 +3431,7 @@ export class GameEngine {
       }
       // Natural Exit A: Reached the Top of the Tree -> Vault onto Branch Platform! (not under a shut gate's bough: fieldPlay.ts, it is
       // no footing until its fruit is freed, so the climb stops at the top)
-      if (p.y <= nearTreeVine.topY + 12 && (this.input.state.up || this.climbAssist > 0 || this.input.state.jumpPressed || this.input.state.left || this.input.state.right) && !this.field?.blocksTop(nearTreeVine)) {
+      if (p.y <= nearTreeVine.topY + 12 && (this.input.state.up || this.climbAssist > 0 || this.input.state.jumpPressed || this.input.state.left || this.input.state.right) && !nearTreeVine.ends && !this.field?.blocksTop(nearTreeVine)) {
         p.climbing = false;
         this.vineCooldownTimer = 0.35;
         this.lastReleasedVineId = nearTreeVine.id;

@@ -4,12 +4,13 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LEVEL_98, level98, route98, S98 } from './direct/level98.ts';
+import { LEVEL_98, level98, route98, S98, TOP } from './direct/level98.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
-import { HOLD_SAYS, type BehindHimPiece } from './pieces/behindHimPiece.ts';
+import { CLIMB_CLEAR } from './vineTop.ts';
+import { DOES_SAYS, HOLD_SAYS, type BehindHimPiece } from './pieces/behindHimPiece.ts';
 import { hand98 } from '../../tools/testlink/w98hand.mjs';
 
 const open = (easy = false) => { setDifficulty(easy ? 'easy' : 'normal'); const r = new RealPlay('9-8', 1), q = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'behindHim') as unknown as BehindHimPiece; return { r, q }; };
@@ -28,11 +29,11 @@ test('the game plays it under its own number, both settings, to its end, no hear
 });
 
 test("World 9's album lies on the floor with the window, before its knot: he comes up, nothing follows him yet, and he may look as long as he likes", () => {
-  const { r, q } = open(), at = LEVEL_98.layouts[0].normal.beats[0].finds![0], knot = q.row.knots.find((k) => k.floor === S98.look)!, vine = LEVEL_98.layouts[0].normal.beats[0].climbs!.find((v) => v.top === S98.look)!;
+  const { r, q } = open(), at = LEVEL_98.layouts[0].normal.beats[0].finds![0], knot = q.row.knots.find((k) => k.floor === S98.look)!, vine = LEVEL_98.layouts[0].normal.beats[0].climbs!.find((v) => v.top === S98.look + TOP)!;
   assert.equal(at.id, 'w9_book');
   assert.ok(at.floor === S98.look && at.x > vine.x + 50 && at.x < knot.x - 60, 'between the vine and the knot, and it hides neither');
   for (let k = 0; k < 10; k++) r.frame({});
-  r.p.x = vine.x + 20; r.p.y = at.floor; r.p.vx = r.p.vy = 0;
+  r.p.x = vine.x + CLIMB_CLEAR + 20; r.p.y = at.floor; r.p.vx = r.p.vy = 0;
   const book = () => (r.e as unknown as { collectibles: Array<{ findId?: string; collected?: boolean }> }).collectibles.find((c) => c.findId === 'w9_book')!;
   assert.ok(book(), 'it is in the level');
   for (let k = 0; k < 60 && r.p.x < at.x - 6; k++) r.frame({ right: true });
@@ -42,7 +43,7 @@ test("World 9's album lies on the floor with the window, before its knot: he com
   assert.equal(q.it.count.zings, 0);
 });
 
-test('nobody says a word in it but one line in its last room (the lead, 12-27)', () => { assert.deepEqual(DOT_LINES.filter((l) => l[1] === '9-8').map((l) => l[4]), [HOLD_SAYS]); for (const s of ['normal', 'easy'] as const) assert.ok(LEVEL_98.layouts[0][s].dotAway); });
+test('nobody says a word in it but his own two: one in its first room, one in its last (the lead, 12-27, 12-28)', () => { assert.deepEqual(DOT_LINES.filter((l) => l[1] === '9-8').map((l) => l[4]), [DOES_SAYS, HOLD_SAYS]); for (const s of ['normal', 'easy'] as const) assert.ok(LEVEL_98.layouts[0][s].dotAway); });
 
 test('IN ITS PAINT it wears nothing of the gray look: the flat drawing under it is gone, in the game and on the toy page', () => {
   for (const s of ['normal', 'easy'] as const) { assert.equal(LEVEL_98.layouts[0][s].gray, undefined); assert.ok(level98(s).gray, 'the gray one is gray'); }

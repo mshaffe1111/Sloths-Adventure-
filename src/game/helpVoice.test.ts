@@ -41,6 +41,7 @@ test("a stage's own end is its goal card's words, where nothing is counted; ever
   assert.equal(card(8, 3), 'This stage: let the monkeys throw\u00a0you');
   assert.equal(card(8, 4), 'This stage: take the lights home\u00a0to\u00a0bed');
   assert.equal(card(8, 6), "This stage: don't wake anybody");
+  assert.equal(card(9, 8), 'This stage: follow the thread\u00a0up');
   assert.equal(card(6, 3), 'This stage: reach the shrine'); // (hand-made, 12-23: no run of vines any more)
   const vines = Object.entries(STAGE_PLAN).flatMap(([w, row]) => row.flatMap((s, i) => (s.type === 'vine_runner' && !s.end ? [[+w, i + 1]] : [])));
   assert.ok(vines.some(([w, m]) => card(w, m) === 'This stage: swing to the end'), 'the runs of vines that are left keep their words');
