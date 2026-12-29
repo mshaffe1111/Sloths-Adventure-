@@ -33,6 +33,7 @@ export class GuardianPiece implements StagePiece {
     const g = this.g;
     this.thumbs(host); host.clear?.(); heartRow.keepAway(!g.hearts);
     this.does(g.step(dt, this.him(host), introCardUp()), host);
+    const turn = g.round.turn?.(); if (turn) host.player.facing = turn;
     // (nobody else's aside over a meeting; what he or she says of its own is said)
     if (!g.word || (g.word.word.who ?? 'guardian') === 'guardian') host.show();
     const box = this.cast.look?.(g, host.player, host.view); if (box) host.frame(box);

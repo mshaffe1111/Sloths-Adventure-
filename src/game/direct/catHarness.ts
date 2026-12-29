@@ -12,11 +12,11 @@ import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const CAT_TOY = '8-76';
 const F = 900, W = 1800;
-export const CAT_HALL: CatRow = { x0: 40, x1: W - 40, floor: F, light: 290, cat: 660, caps: [{ x: 125, high: 92 }, { x: 470, high: 92 }, { x: 800, high: 92 }, { x: 1150, high: 190 }, { x: 1600, high: 110, spots: 3 }], guards: 1505 };
+export const CAT_HALL: CatRow = { x0: 40, x1: W - 40, floor: F, light: 290, cat: 660, caps: [{ x: 125, high: 92 }, { x: 470, high: 92 }, { x: 800, high: 92 }, { x: 1150, high: 190 }, { x: 1375, high: 92 }, { x: 1600, high: 110, spots: 3 }], guards: 1505 };
 const room = { x0: 40, x1: W - 40 };
 export const CAT_ROW: GuardianRow = {
   cast: 'lightCat', name: 'Shadow Prowler', need: 3, end: { moments: [[1.2, 'flat'], [4.6, 'looks']], lasts: 8 },
-  rounds: [{ start: 170, floor: F, room, need: 5 }, { start: 170, floor: F, room, comes: 'stays', need: 4 }, { start: 1050, floor: F, room, comes: 'stays' }],
+  rounds: [{ start: 170, floor: F, room, need: 5 }, { start: 170, floor: F, room, comes: 'stays', need: 5 }, { start: 1050, floor: F, room, comes: 'stays' }],
   words: [
     { when: 'opens', round: 0, text: 'I am the dark between the threads.' }, { when: 'cue', cue: 'home', round: 0, who: 'Dot', text: 'He\'s a cat. Throw it!' }, { when: 'help', round: 0, who: 'Dot', text: 'Tap to throw. Far away from you!' }, { when: 'free', round: 0, text: 'I was aiming for the light.' }, { when: 'cue', cue: 'soft', who: 'Dot', text: 'Don\'t run after it. Let him!' },
     { when: 'opens', round: 1, text: 'I was only stretching.' }, { when: 'cue', cue: 'lit', round: 1, text: 'That one woke up. Not me.' }, { when: 'cue', cue: 'takes', text: 'Mmf. Mmf mmf.' }, { when: 'help', round: 1, who: 'Dot', text: 'Get it up on the mushroom!' }, { when: 'cue', cue: 'tall', round: 1, who: 'Dot', text: 'That one is tall. Hop, then throw!' },
@@ -49,10 +49,11 @@ export const CAT_CAST: GuardianCast = {
     if (b.mode === 'mouth') return Math.abs(H.x - h.x) > 100 ? { goes: H.x > h.x ? 1 : -1 } : {};
     // (out of the way of where he is to land)
     if (b.mode !== 'held') { const at = H.mode === 'leaps' || H.mode === 'wiggles' ? H.to : b.x; if ((b.mode === 'rests' || H.mode === 'wiggles') && H.onto === null && b.on === null && Math.abs(h.x - at) < 125) { const d = h.x < at ? -1 : 1, free = d < 0 ? h.x - R.x0 > 150 : R.x1 - h.x > 150; return { goes: (free ? d : -d) as 1 | -1 }; } return {}; }
-    if (H.mode === 'leaps' || H.mode === 'puzzled' || H.mode === 'down') return {};
-    if (i === 0) { const d = h.facing < 0 ? -1 : 1, clear = d > 0 ? R.x1 - h.x : h.x - R.x0; return clear > 430 ? { punch: true } : { goes: -d as 1 | -1 }; }
-    const k = i === 2 ? H.last : ([1, 2, 0, 3].find((q) => !H.lit[q]) ?? 0), high = R.caps[k].high, tall = high > 140, reach = CatHall.reach(high, tall ? 95 : 0) + 18, cap = R.caps[k].x, right = i === 2 || cap - reach > R.x0 + 30, x = right ? cap - reach : cap + reach, d = right ? 1 : -1;
-    if (Math.abs(x - h.x) > (Math.abs(h.vx) > 30 ? 40 : CAT.cap.half + H.aims(k) - 25)) return { goes: x > h.x ? 1 : -1 }; if (h.facing !== d) return { goes: d }; if (i === 2 && !H.gone) return {}; if (tall) return h.grounded ? { jump: true } : { punch: true }; return { punch: true };
+    // (while he is busy one goes where one wants to throw from; and throws when he looks)
+    const busy = H.mode === 'leaps' || H.mode === 'puzzled' || H.mode === 'down', acts = (d: GuardDoes): GuardDoes => (busy && !d.goes ? {} : d);
+    if (i === 0) { const d = h.facing < 0 ? -1 : 1, clear = d > 0 ? R.x1 - h.x : h.x - R.x0; return acts(clear > 430 ? { punch: true } : { goes: -d as 1 | -1 }); }
+    const k = i === 2 ? H.last : ([1, 2, 0, 3, 4].find((q) => !H.lit[q]) ?? 0), high = R.caps[k].high, tall = high > 140, reach = CatHall.reach(high, tall ? 95 : 0) + 18, cap = R.caps[k].x, right = i === 2 || cap - reach > R.x0 + 30, x = right ? cap - reach : cap + reach, d = right ? 1 : -1;
+    if (Math.abs(x - h.x) > (Math.abs(h.vx) > 30 ? 40 : CAT.cap.half + H.aims(k) - 25)) return { goes: x > h.x ? 1 : -1 }; if (h.facing !== d) return { goes: d }; if (busy || (i === 2 && !H.gone)) return {}; if (tall) return h.grounded ? { jump: true } : { punch: true }; return { punch: true };
   },
 };
 GUARDIANS.lightCat = CAT_CAST;
