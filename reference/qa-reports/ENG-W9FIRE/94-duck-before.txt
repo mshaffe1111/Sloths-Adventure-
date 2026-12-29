@@ -1,0 +1,41 @@
+upright  right 26 px in 0.12 s, lifted        500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  93  answers    - /    -   up again    -   no answer 10 of 10   RED
+upright  right 30 px in 0.12 s, lifted        500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  67  answers    - /    -   up again    -   no answer 10 of 10   RED
+upright  right 40 px in 0.12 s, lifted        500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  53  answers    - /    -   up again    -   no answer 10 of 10   RED
+upright  right 40 px in 0.2 s, lifted         500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  86  answers    - /    -   up again    -   no answer 10 of 10   RED
+upright  right 40 px, held 0.4 s              500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  53  answers    - /    -   up again    -   no answer 10 of 10   RED
+upright  right 60 px in 0.12 s, lifted        500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  41  answers    - /    -   up again    -   no answer 10 of 10   RED
+upright  right 60 px, held 0.1 s              500:ok   300:ok   200:HIT  150:HIT  100:HIT   14 px at  40  answers  250 /  250   up again   33   no answer 6 of 10   RED
+upright  right 60 px in 0.3 s                 500:ok   300:ok   200:HIT  150:HIT  100:HIT   14 px at  86  answers  251 /  280   up again   33   no answer 6 of 10   RED
+upright  right 60 px in 0.5 s                 500:ok   300:HIT  200:HIT  150:HIT  100:HIT   14 px at 139  answers  418 /  468   up again   33   no answer 2 of 10   RED
+upright  left 26 px in 0.12 s, lifted         500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  81  answers    - /    -   up again    -   no answer 10 of 10   RED
+upright  left 40 px in 0.12 s, lifted         500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  54  answers    - /    -   up again    -   no answer 10 of 10   RED
+upright  left 40 px, held 0.2 s               500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  53  answers    - /    -   up again    -   no answer 10 of 10   RED
+upright  left 60 px in 0.12 s, lifted         500:ok   300:ok   200:ok   150:HIT  100:HIT   14 px at  41  answers  150 /  152   up again   33   no answer 4 of 10   RED
+upright  second thumb 26 px, first steers     500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  67  answers    - /    -   up again    -   no answer 10 of 10   RED
+upright  second thumb 40 px, first steers     500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  53  answers    - /    -   up again    -   no answer 10 of 10   RED
+upright  second thumb 60 px, first steers     500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  40  answers    - /    -   up again    -   no answer 10 of 10   RED
+upright  second thumb 90 px, first steers     500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  27  answers  117 /  117   up again    -   no answer 2 of 10   RED
+upright  steering thumb itself 40 px          500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at   -  answers    - /    -   up again    -   no answer 10 of 10   RED
+upright  hop: right 40 px up in 0.12 s        500:ok   300:ok   200:ok   150:HIT  100:HIT   14 px at  54  answers  118 /  148   up again  201
+upright  hop: second thumb 40 px up           500:ok   300:ok   200:ok   150:HIT  100:HIT   14 px at  66  answers  183 /  185   up again  368
+sideways right 26 px in 0.12 s, lifted        500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  94  answers    - /    -   up again    -   no answer 10 of 10   RED
+sideways right 30 px in 0.12 s, lifted        500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  67  answers    - /    -   up again    -   no answer 10 of 10   RED
+sideways right 40 px in 0.12 s, lifted        500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  54  answers    - /    -   up again    -   no answer 10 of 10   RED
+sideways right 40 px in 0.2 s, lifted         500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  86  answers    - /    -   up again    -   no answer 10 of 10   RED
+sideways right 40 px, held 0.4 s              500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  54  answers    - /    -   up again    -   no answer 10 of 10   RED
+sideways right 60 px in 0.12 s, lifted        500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  41  answers    - /    -   up again    -   no answer 10 of 10   RED
+sideways right 60 px, held 0.1 s              500:ok   300:ok   200:HIT  150:HIT  100:HIT   14 px at  41  answers  248 /  248   up again   35   no answer 6 of 10   RED
+sideways right 60 px in 0.3 s                 500:ok   300:1/2  200:HIT  150:HIT  100:HIT   14 px at  85  answers  267 /  271   up again   34   no answer 7 of 10   RED
+sideways right 60 px in 0.5 s                 500:ok   300:HIT  200:HIT  150:HIT  100:HIT   14 px at 139  answers  424 /  468   up again   34   no answer 2 of 10   RED
+sideways left 26 px in 0.12 s, lifted         500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  93  answers    - /    -   up again    -   no answer 10 of 10   RED
+sideways left 40 px in 0.12 s, lifted         500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  53  answers    - /    -   up again    -   no answer 10 of 10   RED
+sideways left 40 px, held 0.2 s               500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  54  answers    - /    -   up again    -   no answer 10 of 10   RED
+sideways left 60 px in 0.12 s, lifted         500:1/2  300:ok   200:ok   150:HIT  100:HIT   14 px at  41  answers  146 /  148   up again   34   no answer 5 of 10   RED
+sideways second thumb 26 px, first steers     500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  67  answers    - /    -   up again    -   no answer 10 of 10   RED
+sideways second thumb 40 px, first steers     500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  53  answers    - /    -   up again    -   no answer 10 of 10   RED
+sideways second thumb 60 px, first steers     500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  41  answers    - /    -   up again    -   no answer 10 of 10   RED
+sideways second thumb 90 px, first steers     500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at  27  answers  114 /  116   up again    -   no answer 2 of 10   RED
+sideways steering thumb itself 40 px          500:HIT  300:HIT  200:HIT  150:HIT  100:HIT   14 px at   -  answers    - /    -   up again    -   no answer 10 of 10   RED
+sideways hop: right 40 px up in 0.12 s        500:ok   300:ok   200:ok   150:HIT  100:HIT   14 px at  53  answers  146 /  149   up again  234
+sideways hop: second thumb 40 px up           500:ok   300:ok   200:ok   150:HIT  100:HIT   14 px at  53  answers  181 /  184   up again  367
+done

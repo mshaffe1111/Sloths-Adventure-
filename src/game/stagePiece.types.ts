@@ -123,6 +123,14 @@ export interface PieceHost {
   help?(text: string, o: { key: string; at?: { x: number; y: number }; /** what it is about, by any name: `helped` takes it back */ about?: string; /** before any aside: it does not wait out the time between two lines, and a story card that has been read makes way (a child stuck at the first new thing) */ now?: true }): void;
   /** he has got there: the help about this is done, on the screen or still waiting its turn (late is worse than lost; DIRECT-65). Unset: no guide */
   helped?(about: string): void;
+  /** [ENG-W9FIRE] a finger lies on the glass whose tap or swipe over or under a branch may yet come */
+  readonly pressing?: boolean;
+  /** [ENG-W9FIRE] he is going round a branch a tap flips him on, from the very press on: no fire has him till he is there */
+  readonly turning?: boolean;
+  /** [ENG-W9FIRE] a thumb has pulled him down (pullThumb.ts): he is ducked, or just going to be */
+  readonly pulled?: boolean;
+  /** [ENG-W9FIRE] ... or a finger is on its way down that may yet pull him */
+  readonly pulling?: boolean;
   /** shake the view (0..1 added to the camera's trauma, which dies away by itself; the player's shake setting scales it) */
   shake(n: number): void;
   /**
@@ -293,6 +301,14 @@ export interface StagePiece {
   ducks?(): boolean;
   /** he ducks now by himself, thumb or none (7-4's first hanging club: so he has seen how) */
   ducksHim?(): boolean;
+  /** [ENG-W9FIRE] he stands before a step of this piece's: a tap here is a hop */
+  tapHops?(p: { x: number; y: number }): boolean;
+  /** [ENG-W9FIRE] one comes at him, on the side of his branch he is on */
+  comesAt?(host: PieceHost): boolean;
+  /** [ENG-W9FIRE] one comes at his head, or will as he lands */
+  wantsDuck?(host: PieceHost): boolean;
+  /** [ENG-W9FIRE] a pull down is as quick here as a flick up (pullThumb.ts) */
+  quickDown?(): boolean;
   /** (ENG-W7HEAD) he rides on it, or is in a hop that ends on it again: no vine he passes is taken */
   carries?(): boolean;
   /** (ENG-W9HEAT) the share (0..1) of his pace this piece leaves him while his feet are on the ground; his jump and his way through the air are his own (pieces/heatPiece.ts) */
@@ -313,6 +329,8 @@ export interface StagePiece {
   noLeaf?(): boolean;
   /** (ENG-W5D) a tap of his, once it is sure to be one (no flick): true when the piece takes it, and he does not punch (pieces/twoHandsPiece.ts: he puts down what he holds) */
   tap?(host: PieceHost): boolean;
+  /** (ENG-W9FIRE) he has gone down in it, and is not to be seen any more: it is a fall out of the world, here and now, with the price it has on this stage */
+  swallows?(): boolean;
   /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */
   readonly limp?: boolean;
   /** (ENG-W6LEAF) IT PAINTS WHAT STANDS BEHIND HIM OVER THE PICTURE: a wall, a hall, a house, a great tree, a storm sky; and in which of its layers. What he must see is then drawn after that layer,
