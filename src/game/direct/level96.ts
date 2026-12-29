@@ -33,19 +33,19 @@ interface Place { name: string; w: number; mud: number[]; hot: Array<[number, nu
 const wall = (w: number) => w - BIG;
 export const PLACES: readonly Place[] = [
   { name: 'give', w: 1240, mud: [430], hot: [[560, 880]], who: [{ x: wall(1240), who: 'big', left: true }], petals: [[300, 60], [720, 70], [980, 60]] },
-  { name: 'keep it', w: 1010, mud: [230], hot: [[320, 720]], who: [{ x: 560, who: 'small', left: true }, { x: wall(1010), who: 'big', left: true }], petals: [[560, 150], [700, 60]] },
+  { name: 'keep it', w: 1010, mud: [230], hot: [[320, 720]], who: [{ x: 560, who: 'small', left: true }, { x: wall(1010), who: 'big', left: true }], petals: [[560, 195], [700, 60]] },
   { name: 'to whom', w: 1450, mud: [230, 825], hot: [[320, 480], [915, 1240]], who: [{ x: 630, who: 'big', left: true }, { x: 1130, who: 'small', left: true }, { x: wall(1450), who: 'big', left: true }], shelf: [540, 1250],
     petals: [[710, UP + 50], [890, UP + 50], [1070, UP + 50], [1350, UP + 90]] },
   { name: 'where', w: 1300, mud: [230], hot: [[320, 560], [860, 1060]], who: [{ x: 700, who: 'big', left: true, follows: [420, wall(1300)] }], petals: [[960, 60], [1180, 60]] },
-  { name: 'let them', w: 1330, rise: PILED, mud: [230], hot: [[320, 1040]], who: [{ x: 570, who: 'small', left: true, pile: true }, { x: 960, who: 'small', left: true, pile: true }], petals: [[570, 150], [765, 60], [960, 150], [1180, 60]] },
-  { name: 'past a robber', w: 1500, mud: [230], hot: [[320, 480], [760, 1120]], who: [{ x: 620, who: 'big', left: true, follows: [420, wall(1500)] }, { x: 960, who: 'small', left: true }], petals: [[960, 150], [1240, 60]] },
+  { name: 'let them', w: 1330, rise: PILED, mud: [230], hot: [[320, 1040]], who: [{ x: 570, who: 'small', left: true, pile: true }, { x: 960, who: 'small', left: true, pile: true }], petals: [[570, 195], [765, 60], [960, 195], [1180, 60]] },
+  { name: 'past a robber', w: 1500, mud: [230], hot: [[320, 480], [760, 1120]], who: [{ x: 620, who: 'big', left: true, follows: [420, wall(1500)] }, { x: 960, who: 'small', left: true }], petals: [[960, 195], [1240, 60]] },
   { name: 'two friends', w: 860, mud: [230], hot: [[320, 420]], who: [{ x: 505, who: 'big', left: true, follows: [470, wall(860)] }], deck: { x0: 610, who: [{ x: wall(860), who: 'big', left: true, shown: true }] }, petals: [[680, SHELF + 60]] },
   { name: 'up to him', w: 760, mud: [230], hot: [[320, 520]], who: [] },
-  { name: 'upstairs', w: 900, flag: 205, mud: [], hot: [[290, 640]], who: [{ x: BIG + 2, who: 'big', tail: true }, { x: 390, who: 'small', left: true }, { x: wall(900), who: 'big', left: true }], petals: [[390, 150], [620, 60]] },
+  { name: 'upstairs', w: 900, flag: 205, mud: [], hot: [[290, 640]], who: [{ x: BIG + 2, who: 'big', tail: true }, { x: 390, who: 'small', left: true }, { x: wall(900), who: 'big', left: true }], petals: [[390, 195], [620, 60]] },
   { name: 'for somebody else', w: 860, mud: [230], hot: [[320, 490]], who: [{ x: wall(860), who: 'big', gives: 582, lifts: true, left: true }], petals: [[400, 60]] },
-  { name: 'the third one', w: 1040, rise: PILED, mud: [230], hot: [[320, 760]], who: [{ x: 540, who: 'small', left: true, pile: true }, { x: 790, who: 'small', left: true, pile: true }], petals: [[540, 150], [790, 150]] },
+  { name: 'the third one', w: 1040, rise: PILED, mud: [230], hot: [[320, 760]], who: [{ x: 540, who: 'small', left: true, pile: true }, { x: 790, who: 'small', left: true, pile: true }], petals: [[540, 195], [790, 195]] },
   { name: 'for him', w: 700, mud: [], hot: [[130, 260]], who: [{ x: wall(700), who: 'big', gives: 390, lifts: true, left: true }], petals: [[200, 60]] },
-  { name: 'all of it', w: 1600, mud: [230, 870], hot: [[320, 740], [1300, 1410]], who: [{ x: 540, who: 'small', left: true }, { x: 1230, who: 'big', gives: 1010, follows: [1155, wall(1600)], left: true }], petals: [[540, 150], [1010, 150], [1355, 60], [1480, 60]] },
+  { name: 'all of it', w: 1600, mud: [230, 870], hot: [[320, 740], [1300, 1410]], who: [{ x: 540, who: 'small', left: true }, { x: 1230, who: 'big', gives: 1010, follows: [1155, wall(1600)], left: true }], petals: [[540, 195], [1010, 195], [1355, 60], [1480, 60]] },
 ];
 const END = { w: 760, paw: 240, exit: 560 };
 const BASE = 600 + PLACES.reduce((n, p) => n + (p.rise ?? UP) + (p.deck ? SHELF : 0), 0);
@@ -94,7 +94,7 @@ export function layout96(_s: Setting, places: readonly Place[] = PLACES, real = 
   // (mud, and whoever may sleep: cool places he makes himself, learned in the first place)
   const cools: CoolRow[] = [...L.coat.puddles.map((q): CoolRow => ({ kind: 'earth', x: q.x, w: q.w, y: q.y })), ...L.coat.hunters.flatMap((h): CoolRow[] => [h.x, ...(h.gives !== undefined ? [h.gives] : [])].map((x) => ({ kind: 'earth', x, w: 112, y: h.y })))];
   return {
-    width: L.width, height: L.height, spawn: { x: 150, floor: BASE }, exit: { x: L.exit.x, floor: L.exit.y }, ...(real ? {} : { gray: true as const }),
+    width: L.width, height: L.height, spawn: { x: 150, floor: BASE }, exit: { x: L.exit.x, floor: L.exit.y }, ...(real ? { lean: true as const } : { gray: true as const }),
     beats: [{
       ...(real ? own96(L) : {}), name: 'the ash fields', x0: 0, x1: L.width, coat: L.coat, hot: L.hot, cools, flags: L.flags, petals: L.petals,
       floors: [...L.floors.map((f): Floor => ({ x0: f.x0, x1: f.x1, y: f.y, style: 'moss_stone', ...(f.deck ? { thin: 24 } : {}) })), ...L.shelves.map((f): Floor => ({ ...f, style: 'moss_stone', thin: 24 }))],

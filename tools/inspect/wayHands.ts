@@ -36,6 +36,7 @@ import { monarchLevel } from '../../src/game/monarchPlays.ts';
 
 import { playGlide } from '../difficulty/glideHand.ts';
 import { playHome } from '../difficulty/homeHand.ts';
+import { playAsh } from '../difficulty/coatHand.ts';
 
 export type Pace2 = 'quick' | 'typical';
 /** he is at the door, or where he was when he stopped */
@@ -70,6 +71,7 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '8-7': playSleep, // (ENG-W6HERD's hand)
   '8-8': playTree, // (ENG-W6LIGHTS's hand)
   '8-9': playWood, // (ENG-W6BASKET's hand)
+  '9-6': playAsh, // (ENG-W9HEAT's hand: whom to give his coat to no bot knows)
   // (her three rounds, by the hands of the Monarch's own tests: monarchPlays.ts. A bot walks, and nobody walks to her: she carries him from wood to wood)
   '8-10': (s, w, n) => { const q = monarchLevel(s, w, n); return { out: q.won, at: q.at }; },
 };

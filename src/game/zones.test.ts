@@ -156,6 +156,7 @@ const NIGHT_ROWS: Readonly<Record<string, { kind: string; /** the row's name in 
 const FIRE_ROWS: typeof NIGHT_ROWS = {
   hotGround: { kind: 'hot ground', at: (r: ReadonlyArray<{ x0: number; x1: number; y: number }>) => r.map((q) => ({ x0: q.x0, x1: q.x1, top: q.y, bottom: q.y })) },
   lampRoad: { kind: 'lamp road', at: (r: { stands: ReadonlyArray<{ x0: number; edge: number; floor: number }> }) => r.stands.map((q) => ({ x0: q.x0, x1: q.edge, top: q.floor, bottom: q.floor })) },
+  coat: { kind: 'hot sleepers', at: (r: { hunters: ReadonlyArray<{ x: number; y: number }> }) => r.hunters.map((q) => ({ x0: q.x - 50, x1: q.x + 50, top: q.y, bottom: q.y })) },
   behind: { kind: 'who follows him', at: (r: { row: { knots: ReadonlyArray<{ x: number; floor: number }> } }) => r.row.knots.map((q) => ({ x0: q.x - 20, x1: q.x + 20, top: q.floor, bottom: q.floor })) },
 };
 const nightLaid = (s: object, rows = NIGHT_ROWS): Array<Place & { kind: string }> => Object.entries(rows).flatMap(([row, q]) => { const v = (s as Record<string, unknown>)[row]; return v ? q.at(v as never).map((k) => ({ ...k, kind: q.kind })) : []; });
@@ -490,13 +491,15 @@ test('a hand-made World 6 level holds the tide or the open gray water, built and
 test("World 9's own counts where he can come to it, and nothing else does: every hand-made level by its own kind, both settings; that taken out, emptied, or lifted out of his reach, it has none", () => {
   const up = 30000;
   /** by level: its row, and the same row with nothing in it, and all of it out of his reach */
-  const OWN: Readonly<Record<string, { row: string; none(w: never): object; away(w: never): object }>> = {
+  const OWN: Readonly<Record<string, { row: string; none(w: never): object; away(w: never): object; /** 9-1's kind, which it has as well: taken away first */ too?: 'hotGround' }>> = {
     '9-4': { row: 'lampRoad', none: (w: { stands: unknown[] }) => ({ ...w, stands: [] }), away: (w: { stands: Array<{ floor: number }> }) => ({ ...w, stands: w.stands.map((q) => ({ ...q, floor: q.floor - up })) }) },
+    '9-6': { row: 'coat', too: 'hotGround', none: (w: { hunters: unknown[] }) => ({ ...w, hunters: [] }), away: (w: { hunters: Array<{ y: number }> }) => ({ ...w, hunters: w.hunters.map((q) => ({ ...q, y: q.y - up })) }) },
     '9-8': { row: 'behind', none: (w: { row: { knots: unknown[] } }) => ({ ...w, row: { ...w.row, knots: [] } }), away: (w: { row: { knots: Array<{ floor: number }> } }) => ({ ...w, row: { ...w.row, knots: w.row.knots.map((q) => ({ ...q, floor: q.floor - up })) } }) },
   };
   const mine = levels.filter((q) => q.worldIndex === 9 && DIRECT_LEVELS[q.id] && !['ascent', 'boss_lair'].includes(q.objectiveType) && !q.secret); assert.deepEqual(mine.map((l) => l.id), Object.keys(OWN), 'every such level is asked by name');
   for (const l of mine) for (const d of ['normal', 'easy'] as const) {
-    const s = generateStage(l, d), reach = validateStage(s).reachableIds, { row, none, away } = OWN[l.id], w = (s as unknown as Record<string, never>)[row], kinds = (more: object) => [...new Set(handLaid({ ...s, ...more } as typeof s, reach).map((q) => q.kind))].filter((k) => HAND_KINDS[9].includes(k));
+    const laid = generateStage(l, d), { row, none, away, too } = OWN[l.id], s = too ? { ...laid, [too]: undefined } : laid, reach = validateStage(laid).reachableIds, w = (s as unknown as Record<string, never>)[row], kinds = (more: object) => [...new Set(handLaid({ ...s, ...more } as typeof s, reach).map((q) => q.kind))].filter((k) => HAND_KINDS[9].includes(k));
+    if (too) assert.ok(handLaid(laid, reach).some((q) => q.kind === FIRE_ROWS[too].kind));
     assert.deepEqual(kinds({}), [FIRE_ROWS[row].kind], `${l.id} (${d})`); assert.deepEqual(kinds({ [row]: undefined }), []); assert.deepEqual(kinds({ [row]: none(w) }), []); assert.deepEqual(kinds({ [row]: away(w) }), []);
   }
 });

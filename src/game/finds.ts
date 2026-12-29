@@ -467,7 +467,7 @@ export const DOT_HINTS: Record<string, string> = {
   w9_note: 'Rising Heat. Often near the bottom, before you start climbing.',
   w9_keepsake: 'Vent Riding. Every fern counts, so crouch by them all.',
   w9_book: "Pell's Thread. Follow it, and check the ledges too.",
-  w9_pocket: "Ash Fields. My envelope corner's out there. Don't read it!",
+  w9_pocket: "Ash Fields, up with the petals. My envelope! Don't read it!",
   w9_snail: 'Ember Canopy. He stays on the ground. Hot feet!',
   w10_note: 'The Thousand Steps. Often down by the bottom step.',
   w10_keepsake: 'Halfway Up. Usually on a ledge near the middle. Look up.',
