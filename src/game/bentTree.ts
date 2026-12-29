@@ -54,7 +54,7 @@ export const BENT = {
   /** the throw's slope (rad): steep, for he goes up a mountain, and a phone is held upright */ slope: 1.274,
   /** from let go to thrown (s) */ whip: 0.1,
   /** a finger down and up this soon that went nowhere is a tap (ms): nobody is thrown by it */ tap: 280,
-  /** nor by a thumb that slips as it lands: down and up this soon (ms), and no further than this (css px); nor by one that rests and creeps: under this much of a full bend */ slip: { ms: 350, px: 40 }, creep: 0.2,
+  /** nor by a thumb that slips as it lands: down and up this soon (ms), and no further than this (css px); nor by one that rests and creeps: under this much of a full bend */ slip: { ms: 450, px: 40 }, creep: 0.2,
 } as const;
 /** the breath (s): out, a still moment, in, a still moment; `adds`: at its height it bends every tree by this much of his thumb's full bend, all by itself */
 export const BREATH = { out: 1.6, hold: 0.35, in: 1.6, adds: 0.45 } as const;
