@@ -1,9 +1,9 @@
-# World 9's hooks in shared files, each switched off alone (12-28 and 12-29; as of 12-29, 10:57 AM ET)
+# World 9's hooks in shared files, each switched off alone (12-28 and 12-29; as of 12-29, 11:05 AM ET)
 
 The lead, 12-28: for each hook of 9-1, 9-2, 9-3, 9-4 and 9-8 in engine.ts, touchGestures.ts, inputEngine.ts and TouchController.tsx one test through the real engine that is red when its line is dead.
-102 hooks: **66 a test had noticed; 31 no test had noticed and has one now; 3 cannot matter; 2 still to be asked; 0 that nobody notices.** Asked on the trial tree (9-2 6212df71ea, 9-1 50ca62bfd, 9-3 and 9-4 d2405d43c5, 9-8 7bd9e99880).
+102 hooks: **66 a test had noticed; 33 no test had noticed and has one now; 3 cannot matter. None is left that nobody notices.** Asked on the trial tree (9-2 6212df71ea, 9-1 50ca62bfd, 9-3 and 9-4 d2405d43c5, 9-8 7bd9e99880).
 
-- `w9Hooks.test.ts.txt`: 21 tests, each seen red with its own line dead. `touchWiring.test.ts.txt`: 2, what the screen hands the game. Both stand in the trial tree and go into the base with the levels they ask.
+- `w9Hooks.test.ts.txt`: 23 tests, each seen red with its own line dead. `touchWiring.test.ts.txt`: 2, what the screen hands the game. Both stand in the trial tree and go into the base with the levels they ask.
 - `list.py`: every hook, its line, and what is put in its place; `run.py <k> <of>` asks them in small copies of the tree and goes on where it stopped (`out-0.tsv`); `one.py <tree> <test file> <hook>...`: is that file red with this hook dead?
 - `list2.py`, `run2.py`: the hooks in the other shared files (level check, sky, backdrop, ground, view), 21, running next.
 - No fault of the game was found by it.
@@ -110,5 +110,5 @@ The lead, 12-28: for each hook of 9-1, 9-2, 9-3, 9-4 and 9-8 in engine.ts, touch
 | 9-8 | ... counted anew each time | engine.ts | no test had noticed; now w9Hooks 20 |
 | 9-8 | no leaf where a piece says so | engine.ts | no test had noticed; now w9Hooks 21 |
 | 9-8 | a tap a piece takes is no punch | engine.ts | no test had noticed; now w9Hooks 21 |
-| 9-8 | no letters where nobody says a word | engine.ts | **not asked yet** |
-| 9-8 | a room sideways: its own width | engine.ts | **not asked yet** |
+| 9-8 | no letters where nobody says a word | engine.ts | no test had noticed; now w9Hooks 22 |
+| 9-8 | a room sideways: its own width | engine.ts | no test had noticed; now w9Hooks 23 |
