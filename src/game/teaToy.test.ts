@@ -2,16 +2,18 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CUP, POURS, Pours, TEA, TEA_ROW, TEA_TOY, teaLayout } from './direct/teaHarness.ts';
+import { CHAIR, CUP, POURS, Pours, SEATS, shelf, Sits, TEA, TEA_ROW, TEA_TOY, teaLayout } from './direct/teaHarness.ts';
+import { anyCakeEaten } from './w5Kit.ts';
+import type { StageStats } from './badges.ts';
 import { GUARDIANS, guardianFaults, type GuardDoes } from './guardian.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy, type GuardHand } from './guardianPlay.ts';
 
-const BOTH = ['normal', 'easy'] as const, F = 900, broke = (r: ReturnType<typeof guardianPlay>) => (r.q.g.rounds as Pours[]).map((q) => q.broke), play = (s: 'normal' | 'easy', h: GuardHand, o = {}) => guardianPlay(TEA_TOY, teaLayout, s, h, { most: 200, ...o });
+const BOTH = ['normal', 'easy'] as const, F = 900, broke = (r: ReturnType<typeof guardianPlay>) => r.q.g.rounds.filter((q) => q instanceof Pours).map((q) => (q as Pours).broke), play = (s: 'normal' | 'easy', h: GuardHand, o = {}) => guardianPlay(TEA_TOY, teaLayout, s, h, { most: 200, ...o });
 /** a toy with his hands free: begun, his rule on */
 function free(s: 'normal' | 'easy', from = 0) {
   const t = guardianToy(TEA_TOY, teaLayout, s), f = (p = {}, n = 1) => { for (let i = 0; i < n; i++) { t.glass(Object.keys(p).length > 0); t.sim.frame(p); } }, r = () => t.q.g.round as Pours; if (from) t.q.resume((t.sim.e as unknown as { pieceHost: Parameters<typeof t.q.resume>[0] }).pieceHost, [from]); for (let i = 0; i < 400 && t.q.g.part !== 'plays'; i++) f(); return { ...t, f, r, p: t.sim.p };
 }
-test('the row: nothing wrong with it but what a toy lacks (a third round, the card in the story)', () => assert.deepEqual(guardianFaults(TEA_ROW), ["2 rounds: a guardian's rule turns twice, so three"]));
+test('the row: nothing wrong with it; Dot says 8 words at the most, she 12', () => { assert.deepEqual(guardianFaults(TEA_ROW), []); for (const w of TEA_ROW.words) assert.ok(w.text.split(' ').length <= (w.who === 'Dot' ? 8 : 12), w.text); });
 test('what she pours: seen a second and more before it slides; never two on their way on the two tables furthest apart, nor on one; and the quick one first, then the slow one, is time enough for both', () => {
   assert.ok(CUP.tips >= 1 && CUP.easyTips >= CUP.tips); const RUN = 285, long = TEA.right - TEA.left, over = 0.65; // (his run, px/s; one table up or down, s)
   for (const s of BOTH) { const tips = s === 'easy' ? CUP.easyTips : CUP.tips, teeters = s === 'easy' ? CUP.easyTeeters : CUP.teeters, falls = (v: number) => tips + (long - 14) / v + 0.2 + teeters, there = (v: number) => tips + (long - 14 - TEA.end) / v + 0.2;
@@ -56,3 +58,48 @@ test('THE HOOK (guardianPiece.ts asks the cast before each step): a pull down le
 });
 test('one flick up is one table: from every table, and from the floor, anywhere under the next one; with 10 px and more to spare', () => { assert.ok(TEA.tops[0] - TEA.tops[1] <= 88 && TEA.tops[1] - TEA.tops[2] <= 88); const q = free('normal'), up = [F, ...TEA.tops]; for (let i = 0; i < 3; i++) for (const x of [TEA.left + 8, 200, 292, 400, TEA.right - 8]) { q.sim.stand(x, up[i]); q.f({}, 6); q.f({ jump: true, press: true }); q.f({ jump: true }, 8); q.f({}, 30); assert.equal(q.p.y, up[i + 1], `from ${i} at ${x}`); } });
 test('what one does who knows it is a hand and nothing more: it asks for no jump in the air, and for no pull on the floor', () => { play('normal', GUARD_HANDS['knows it'], { watch: (sim: { p: { grounded: boolean; y: number } }, q: { g: Parameters<NonNullable<(typeof GUARDIANS)[string]['knows']>>[0] }) => { const p = sim.p as unknown as Parameters<NonNullable<(typeof GUARDIANS)[string]['knows']>>[1], d: GuardDoes = GUARDIANS.hostess.knows!(q.g, { ...p, thumb: true, pushes: 0 }); assert.ok(!(d.jump && !p.grounded)); assert.ok(!(d.pull && p.y >= F)); } }); });
+
+// ── the soft chair ──
+for (const s of BOTH) {
+  test(`${s}, the soft chair: nothing done at all, and it comes, seen two seconds before; it has him, and says so; no heart, ever; one touch, any touch, and he is out, and she pours again`, () => {
+    for (const y of [F, ...TEA.tops]) for (const way of [{ left: true }, { right: true }, { jump: true, press: true }, { down: true }]) {
+      const q = free(s); q.sim.stand(292, y); let seen = 0; for (let i = 0; i < 30 * 12 && !q.r().holds; i++) { q.f(); if (q.r().chair) seen += 1 / 30; }
+      assert.ok(q.r().holds && seen > 1.8, `on ${F - y}: seen ${seen.toFixed(1)} s`); q.f({}, 30 * 40); assert.ok(q.r().holds); assert.equal(q.p.hp, 5); assert.ok(q.q.g.hasSaid('There.')); assert.equal(q.p.x, q.r().chair!.x); q.f(way, 3); q.f({}, 30); assert.ok(!q.r().holds, JSON.stringify(way)); assert.ok(q.q.g.hasSaid('So soon?')); let t = 0; for (; t < 4 && !q.r().open.length; t += 1 / 30) q.f({ left: true }); assert.ok(t < 2, `she pours again after ${t.toFixed(1)} s`);
+    }
+  });
+  test(`${s}, round two: who only waits at one end, his thumb down or not, has it coming, seen a second and more before; who goes in time is never caught; in round one, and in the middle of a table, none comes to a thumb`, () => {
+    const waits = (from: number, x: number, goes = false) => { const q = free(s, from); let seen = 0, had = false; for (let i = 0; i < 30 * 30; i++) { if (goes && q.r().chair?.k === 'comes' && q.r().chair!.t > 0.7) return { seen, had: (q.f({ left: true }, 20), q.f({}, 20), q.r().holds) }; if (!q.r().holds) { q.sim.stand(x, TEA.tops[1]); q.r().still = 0; } q.sim.frame({}); q.glass(true); if (q.r().chair?.k === 'comes') seen += 1 / 30; if (q.r().holds) { had = true; break; } } return { seen, had }; };
+    const two = waits(1, TEA.right - 24); assert.ok(two.had && two.seen >= 1.2, `${two.had}, seen ${two.seen.toFixed(2)} s`); assert.equal(waits(1, TEA.right - 24, true).had, false); assert.equal(waits(1, 292).had, false); assert.equal(waits(0, TEA.right - 24).had, false); const W = s === 'easy' ? CHAIR.easyWaits : CHAIR.waits; assert.ok(W[1] - W[0] >= 1.2);
+  });
+  test(`${s}: who plays is never caught by it: sure, ordinary, late, impatient; a child at most once`, () => {
+    for (const [n, h, most] of [['sure', GUARD_HANDS['knows it'], 0], ['ordinary', GUARD_HANDS.ordinary, 0], ['late', { ...GUARD_HANDS.ordinary, late: 0.47 }, 0], ['impatient', { ...GUARD_HANDS.ordinary, twice: 0.9 }, 0], ['child', GUARD_HANDS.child, 1]] as const) for (const seed of [1, 2, 3]) { let had = 0, was = false; play(s, { ...h, seed }, { from: 1, one: true, watch: (_: unknown, q: { g: { round: unknown } }) => { const now = q.g.round instanceof Pours && q.g.round.holds; if (now && !was) had++; was = now; } }); assert.ok(had <= most, `${n} ${seed}: ${had}`); }
+  });
+}
+// ── round three ──
+const last = (s: 'normal' | 'easy') => { const q = free(s, 2); return { ...q, z: () => q.q.g.round as unknown as Sits }; };
+test('round three: the tables are away, in the other two they stand; the wooden chair comes down on the side he is not, never on his head, the tall one on the other', () => {
+  for (const from of [0, 1]) { const q = free('normal', from); assert.equal(q.sim.e.platforms.filter((f: { broken?: boolean }) => f.broken).length, 0); }
+  const q = last('normal'); q.f({}, 2); assert.equal(q.sim.e.platforms.filter((f: { broken?: boolean }) => f.broken).length, 3); assert.equal(q.p.y, F);
+  for (const x of [60, 200, 291, 293, 400, 530]) { const z = new Sits(false), h = { x, y: F, vx: 0, vy: 0, grounded: true, facing: 1, thumb: false, pushes: 0 as const }; z.rests(0.1, h); assert.ok(Math.abs(z.x - x) > 140, `${x}: ${z.x}`); assert.ok(z.x > TEA.x0 + 40 && z.x < TEA.x1 - 40); assert.equal(z.x + z.tall, TEA.x0 + TEA.x1); }
+});
+for (const s of BOTH) {
+  test(`${s}, round three: from everywhere he who walks to it and stops sits within 15 s, and before that Dot has told him; whoever runs by does not sit; a thumb that holds one way and flicks never does`, () => {
+    for (const x of [50, 140, 292, 440, 534]) { const q = last(s); q.sim.stand(x, F); let t = 0; for (; t < 15 && q.z().k !== 'sits'; t += 1 / 30) { const d = q.z().x - q.p.x; q.f(q.z().landed && Math.abs(d) > 40 ? (d > 0 ? { right: true } : { left: true }) : {}); } assert.ok(t < 11, `from ${x}: ${t.toFixed(1)} s`); q.f({}, 60); assert.ok(q.q.g.hasSaid('Pokey. Sit.')); }
+    for (const way of [{ right: true }, { left: true }]) for (let seed = 1; seed <= 4; seed++) { let z = seed * 7919; const rnd = () => (z = (z * 48271) % 2147483647) / 2147483647, q = last(s); let next = 1.5; for (let t = 0; t < (s === 'easy' ? 40 : 120); t += 1 / 30) { const act = t >= next; if (act) next = t + 1.5 + 2.5 * rnd(); q.f({ ...way, ...(act ? { jump: true, press: true } : {}) }); } assert.equal(q.z().k, 'stands', JSON.stringify(way)); }
+  });
+  test(`${s}, round three, nothing done: she and Dot say their words in their order, the chair comes nearer, Dot goes first, and at 40 s he sits by himself, slowly; not a heart; and it is over`, () => {
+    const q = last(s), words: string[] = []; let t = 0, x = NaN; const w = () => { const v = q.q.g.word?.word.text; if (v && words.at(-1) !== v) words.push(v); };
+    for (; t < 80 && q.q.g.part === 'plays'; t += 1 / 30) { q.f(); w(); if (Number.isNaN(x) && q.z().landed) x = q.z().x; } assert.ok(t > SEATS.self - 1 && t < SEATS.self + 6, `${t.toFixed(1)} s`); assert.ok(Math.abs(q.z().x - 292) < Math.abs(x - 292), 'nearer'); assert.ok(q.z().dot > 10); for (; t < 100 && q.q.g.part !== 'over'; t += 1 / 30) { q.f(); w(); }
+    assert.equal(q.q.g.part, 'over'); assert.equal(q.p.hp, 5); assert.deepEqual(words.filter((v) => v !== 'That one is only wood.'), ['That was the last cup. You\'ll be going, then.', 'Pokey. Sit.', '...If you like, darling.', 'I\'ll go first.', 'Oh.', 'It\'s only a chair, darling.', 'Nine years, and it still pours.']);
+  });
+}
+test('the tall one is not his: she says so, once he has walked to it and stopped, and nothing else comes of it; on Easy whose thumb never rests sits by himself in the end', () => {
+  const q = last('normal'); q.f({}, 30 * 4); for (let i = 0; i < 90; i++) { const d = q.z().tall - q.p.x; q.f(Math.abs(d) > 30 ? (d > 0 ? { right: true } : { left: true }) : {}); } q.f({}, 90); assert.ok(q.q.g.hasSaid('Not that one, darling. That one is taken.')); assert.equal(q.z().k, 'stands'); assert.equal(q.p.hp, 5);
+  const e = last('easy'); let t = 0; for (; t < 70 && e.q.g.part === 'plays'; t += 1 / 30) e.f({ right: true }); assert.ok(t < 58, `${t.toFixed(0)} s`);
+});
+test('THE LAST CUP IS NO TREAT: played to its end, the medal "Not One Crumb" (stats.tookTreat, w5Tempt.ts) has nothing against him', () => {
+  const r = play('normal', GUARD_HANDS['knows it']); assert.ok(r.won); assert.ok(r.words.includes('Nine years, and it still pours.')); const st = (r.sim.e as unknown as { buildStats(win: boolean, stars: number): StageStats }).buildStats(true, 3); assert.notEqual(st.tookTreat, true); assert.equal(anyCakeEaten(), false, 'nor is a cup kept from it');
+});
+test('the shelves: every cup inside the room, none on another, and all of them over the top table, both ways up', () => {
+  for (const wide of [true, false]) for (const need of [4, 5, 7]) { const all = Array.from({ length: need }, (_, n) => shelf(n, need, wide)); all.forEach((q, i) => { assert.ok(q.x > TEA.x0 + 12 && q.x < TEA.x1 - 12 && q.y < TEA.tops[2] - 60, `${wide} ${need} ${i}`); all.slice(i + 1).forEach((p) => assert.ok(Math.abs(p.x - q.x) >= TEA.cup.w * q.k)); }); }
+});

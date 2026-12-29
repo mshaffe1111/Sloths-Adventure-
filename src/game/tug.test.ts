@@ -5,6 +5,9 @@ import assert from 'node:assert/strict';
 import { InputEngine, TUG } from './inputEngine.ts';
 import { TEA, TEA_TOY, teaLayout } from './direct/teaHarness.ts';
 import { guardianToy } from './guardianPlay.ts';
+import { GUARDIANS } from './guardian.ts';
+import { RealPlay } from './realPlay.ts';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const W = 400; (globalThis as unknown as { window: { innerWidth: number } }).window.innerWidth = W;
 /** a finger down at x, then to each [ms, dx, dy], then up: how many tugs, and after which of them the first was told */
@@ -22,4 +25,8 @@ test('a thumb that lands to steer and slips, up to 40 px in every direction, in 
 test('nobody reads them where no piece asks; her three tables ask, and in the engine one tug is one table', () => {
   assert.equal(stroke(300, [[60, 0, 60]], false).n, 0);
   const { sim, q } = guardianToy(TEA_TOY, teaLayout, 'normal'), i = (sim.e as unknown as { input: { tugs: number; readTugs: boolean } }).input; for (let n = 0; n < 400 && q.g.part !== 'plays'; n++) sim.frame({}); assert.equal(i.readTugs, true); i.tugs ??= 0; sim.frame({}); sim.stand(292, TEA.tops[2]); for (let n = 0; n < 10; n++) sim.frame({}); assert.equal(sim.p.y, TEA.tops[2]); i.tugs++; for (let n = 0; n < 40; n++) sim.frame({}); assert.equal(sim.p.y, TEA.tops[1]);
+});
+test('EVERY OTHER STAGE IS AS IT WAS: only a guardian whose cast asks reads tugs, and of the casts only hers; on a stage of each world nothing reads one, and one that is told all the same moves nothing', () => {
+  const dir = new URL('./pieces/', import.meta.url); assert.deepEqual(readdirSync(dir).filter((f) => /\bwantsTugs\b/.test(readFileSync(new URL(f, dir), 'utf8')) && !/test/.test(f)), ['guardianPiece.ts']); assert.ok(Object.keys(GUARDIANS).length > 1); assert.deepEqual(Object.keys(GUARDIANS).filter((k) => GUARDIANS[k].tugs), ['hostess']);
+  for (const id of ['1-1', '2-1', '3-1', '4-1', '5-1', '6-1', '7-1', '8-1']) { const run = (tug: boolean) => { const sim = new RealPlay(id, 1), i = (sim.e as unknown as { input: { tugs: number; readTugs: boolean } }).input; i.tugs = 0; for (let n = 0; n < 60; n++) { if (tug && n % 15 === 0) i.tugs++; sim.frame({ right: true }); assert.ok(!i.readTugs, id); } return [sim.p.x, sim.p.y, sim.p.vy, sim.p.hp]; }; assert.deepEqual(run(true), run(false), id); }
 });

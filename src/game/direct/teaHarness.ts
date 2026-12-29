@@ -101,7 +101,7 @@ export class Pours implements GuardRound {
 }
 
 /** ROUND THREE: her chairs, so long into the round (s) and so far (px). `lands`: the wooden one stands; `hush`: he stands by it, and Dot whispers; `sits`: and then he sits; `says`: Dot says it anyway; `nearer`: she pushes it nearer; `dot`: Dot sits down first; `self`: hands off all the while, his knees give; `easySelf`: on Easy whatever his hands do */
-export const SEATS = { off: 150, /** and pushed nearer */ pushed: 104, seat: 30, lands: 3.4, drops: 0.7, near: 92, easyNear: 112, hush: 0.3, sits: 1.6, turns: 0.4, says: 8, nearer: 15, dot: 25, self: 40, easySelf: 50, walks: 75, tall: 0.6 } as const;
+export const SEATS = { off: 150, /** and pushed nearer */ pushed: 104, seat: 30, lands: 3.4, drops: 0.7, near: 88, hush: 0.3, sits: 1.6, turns: 0.4, says: 8, nearer: 15, dot: 25, self: 40, easySelf: 50, walks: 75, tall: 0.6 } as const;
 export class Sits implements GuardRound {
   t = 0; /** since the round had him, the opening and the end too (s) */ up = 0; side: -1 | 0 | 1 = 0; x = 0; k: 'stands' | 'walks' | 'turns' | 'sits' = 'stands'; s = 0; by = 0; dot = 0; private at = 0; private from = 0; private to = 0; private moved = false; private idle = 0;
   constructor(readonly easy: boolean) {}
@@ -120,7 +120,7 @@ export class Sits implements GuardRound {
     if (this.k === 'turns') { if (this.s >= S.turns) { this.k = 'sits'; this.s = 0; tell.got(); } return; }
     if (this.k === 'sits' || !this.landed) return;
     // (who stops by it wants it; who walks to and fro about it wants it too, and his thumb is only late. Who runs by has forgotten it a moment after)
-    this.by = h.grounded && Math.abs(h.x - this.x) < (this.easy ? S.easyNear : S.near) ? this.by + dt * (stops ? 1 : 0.6) : Math.max(0, this.by - dt * 0.4);
+    this.by = h.grounded && Math.abs(h.x - this.x) < S.near ? this.by + dt * (stops ? 1 : 0.6) : Math.max(0, this.by - dt * 0.4);
     if (this.by >= S.hush || T >= S.says) tell.cue('sit');
     this.at = this.moved && stops && Math.abs(h.x - this.tall) < 44 ? this.at + dt : 0; if (this.at >= S.tall) tell.cue('tall');
     // (a little nearer: as far as the table, and no further)
