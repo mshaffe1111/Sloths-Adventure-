@@ -1,6 +1,7 @@
 /** NOBODY IS HOME, drawn plain and gray (drakeWall.ts; ENG-W5F): the wall, what sticks out over it, the coal and its light, the lava, dust. A sketch by code for the toy; the paint comes when it is judged */
 import { FLOOR, type FloorRound } from './drakeFloor.ts';
 import { TURN, type TurnRound } from './drakeTurn.ts';
+import { drakeBody, drakeHead, loadDrake, type DrakePose } from './drakePaint.ts';
 import { END, type EndScene } from './drakeEnd.ts';
 import { STILL, WALL, type WallRound } from './drakeWall.ts';
 import { coalUp, TAP } from './tapCoal.ts';
@@ -46,13 +47,14 @@ export function drawWall(c: C2, q: WallRound, L: WallLook, t: number, f?: FloorR
   if (S && S.black > 0) { c.globalAlpha = S.black; c.fillStyle = '#33333b'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.roundRect(R.edge - 2, F, far - R.edge + 4, 20, 5); c.fill(); c.stroke(); c.globalAlpha = 1; }
   c.save(); c.translate(dx, 0);
   // (his back behind the wall, lower than it, and he thinks that is enough: sideways one sees there is a whole dragon there)
-  if (lift > 4) { c.fillStyle = '#8f8f9a'; c.strokeStyle = INK; c.lineWidth = 3.5; for (const d of [44, 138]) { const l = Math.min(34, lift + 6); c.beginPath(); c.roundRect(R.x + d, F - lift - 12, 34, l + 12, 9); c.fill(); c.stroke(); c.beginPath(); c.roundRect(R.x + d - 14, F - lift + l - 9, 50, 14, 7); c.fill(); c.stroke(); } }
-  { c.save(); c.translate(0, -lift); const wet = pose?.wet ?? 0, h = f ? 190 * (1 + 0.1 * Math.max(0, pose?.chest ?? 0)) * (1 - 0.42 * Math.max(0, pose?.duck ?? 0)) : Math.min(q.high - 40, 190), x0 = R.x + 20, x1 = R.x + 190, b = 2 * Math.sin(t * 2.1); c.strokeStyle = INK; c.lineWidth = 3.5; c.lineJoin = 'round'; c.fillStyle = G.spike; for (let i = 0; i < 4; i++) { const u = 0.3 + i * 0.17, x = x0 + (x1 - x0) * u, y = F - h * Math.sqrt(Math.max(0, 1 - ((u - 0.25) / 0.78) ** 2)) + b; c.beginPath(); c.moveTo(x - 12, y + 9); c.lineTo(x + 9 + 20 * wet, y - 27 + 4 * i + 26 * wet); c.lineTo(x + 13, y + 11); c.closePath(); c.fill(); c.stroke(); } c.fillStyle = '#8f8f9a'; c.beginPath(); c.moveTo(x0, F); c.lineTo(x0, F - h * 0.96 + b); c.bezierCurveTo(x0 + 70, F - h * 1.12 + b, x1 - 10, F - h * 0.8, x1, F); c.closePath(); c.fill(); c.stroke(); c.restore(); }
+  const P = f && pose && loadDrake() ? painted(q, pose, L, t) : undefined; if (P) drakeBody(c, P);
+  if (!P && lift > 4) { c.fillStyle = '#8f8f9a'; c.strokeStyle = INK; c.lineWidth = 3.5; for (const d of [44, 138]) { const l = Math.min(34, lift + 6); c.beginPath(); c.roundRect(R.x + d, F - lift - 12, 34, l + 12, 9); c.fill(); c.stroke(); c.beginPath(); c.roundRect(R.x + d - 14, F - lift + l - 9, 50, 14, 7); c.fill(); c.stroke(); } }
+  if (!P) { c.save(); c.translate(0, -lift); const wet = pose?.wet ?? 0, h = f ? 190 * (1 + 0.1 * Math.max(0, pose?.chest ?? 0)) * (1 - 0.42 * Math.max(0, pose?.duck ?? 0)) : Math.min(q.high - 40, 190), x0 = R.x + 20, x1 = R.x + 190, b = 2 * Math.sin(t * 2.1); c.strokeStyle = INK; c.lineWidth = 3.5; c.lineJoin = 'round'; c.fillStyle = G.spike; for (let i = 0; i < 4; i++) { const u = 0.3 + i * 0.17, x = x0 + (x1 - x0) * u, y = F - h * Math.sqrt(Math.max(0, 1 - ((u - 0.25) / 0.78) ** 2)) + b; c.beginPath(); c.moveTo(x - 12, y + 9); c.lineTo(x + 9 + 20 * wet, y - 27 + 4 * i + 26 * wet); c.lineTo(x + 13, y + 11); c.closePath(); c.fill(); c.stroke(); } c.fillStyle = '#8f8f9a'; c.beginPath(); c.moveTo(x0, F); c.lineTo(x0, F - h * 0.96 + b); c.bezierCurveTo(x0 + 70, F - h * 1.12 + b, x1 - 10, F - h * 0.8, x1, F); c.closePath(); c.fill(); c.stroke(); c.restore(); }
   // (his tail, on the ground behind him: sideways one sees it. It twitches when a stone has gone by)
-  c.fillStyle = G.him; c.strokeStyle = INK; c.lineWidth = 3.5; const w = (L.shiver > 0 ? 16 : 5) * Math.sin(t * (L.shiver > 0 ? 16 : 1.3)); c.beginPath(); c.moveTo(R.x + 160, F - 46); c.quadraticCurveTo(R.x + 230, F - 30, R.x + 300, F - 26 - w); c.quadraticCurveTo(R.x + 230, F - 6, R.x + 160, F - 2); c.closePath(); c.fill(); c.stroke();
+  if (!P) { c.fillStyle = G.him; c.strokeStyle = INK; c.lineWidth = 3.5; const w = (L.shiver > 0 ? 16 : 5) * Math.sin(t * (L.shiver > 0 ? 16 : 1.3)); c.beginPath(); c.moveTo(R.x + 160, F - 46); c.quadraticCurveTo(R.x + 230, F - 30, R.x + 300, F - 26 - w); c.quadraticCurveTo(R.x + 230, F - 6, R.x + 160, F - 2); c.closePath(); c.fill(); c.stroke(); }
   c.restore(); glow(c, R.x, F - q.high - 14, 120, q.glow); if (!f) { smoke(c, R.x + 6, F - q.high - q.shows - 46, t); him(c, q, L, t); }
   q.stones.forEach((s, i) => stone(c, R.x + ((s.k * 37) % 9) - 4 + (i === 0 && q.loose1 ? WALL.out : 0), F - s.up - WALL.h / 2, s.k));
-  if (pose) { c.save(); c.translate(dx, 0); leans(c, q, pose, L, t); c.restore(); }
+  if (pose) { c.save(); c.translate(dx, 0); if (P) { drakeHead(c, P); if (!P.wet && P.air < 0.1) smoke(c, P.x - 66, P.y - 6, t); } else leans(c, q, pose, L, t); c.restore(); }
 }
 /** before him: the coal, its shadow and light, what flies */
 export function drawCoal(c: C2, q: WallRound, L: WallLook, t: number) {
@@ -89,6 +91,10 @@ function poseOf(f: TurnRound, L: WallLook): Pose {
   const q = f.now, u = q ? Math.min(1, q.t / TURN.lasts[q.deed]) : 0, half = 0.62, peeps = f.part === 'mine' && !q && f.idle < TURN.first ? (f.t % 2.6 > 1.7 ? L.looks : 0.9) : L.looks, s = q?.size ?? 0; const p: Pose = { head: 1, laughs: f.laughs, rests: false, tilt: 0, looks: peeps, lift: 0, duck: 0, paw: 0, side: 0 };
   if (q?.deed === 'hop') { p.lift = u < half ? 92 * s * 4 * (u / half) * (1 - u / half) : 0; p.duck = u >= half ? 0.35 * s * Math.sin(((u - half) / (1 - half)) * Math.PI) : 0; } else if (q?.deed === 'duck') p.duck = Math.sin(Math.min(1, u / 0.9) * Math.PI) ** 0.6; else if (q?.deed === 'tap') p.paw = Math.sin(u * Math.PI); else if (q?.deed === 'turn') p.looks = 1; else if (q?.deed === 'run') p.side = 12 * Math.sin(u * Math.PI * 4);
   if (f.part === 'his' && !q && f.t < TURN.thinks) p.tilt = 0.1 * Math.sin(f.t * 5); if (f.waits && f.hopping < 0) p.paw = Math.max(p.paw, 0.3); if (f.proud > 0 && !q) { const k = Math.min(1, f.proud * 4, (TURN.proud - f.proud) * 6); p.tilt = 0.3 * k; p.duck = -0.5 * k; p.proud = k; p.side = 3 * Math.sin(f.t * 7) * k; } if (f.no > 0) p.side = 9 * Math.sin(f.no * 27); return p;
+}
+/** the same pose, for the painted one */
+function painted(q: WallRound, f: Pose, L: WallLook, t: number): DrakePose {
+  const R = q.row, bob = f.laughs > 0 ? 5 * Math.abs(Math.sin(f.laughs * 11)) : 0, caught = q.top > q.high + 4; return { x: R.x - 14 * f.head + f.side, y: R.floor - Math.max(q.top, 40) - (f.rests ? 24 : 40) * f.head + 30 * (1 - f.head) - bob - f.lift + (f.duck > 0 ? 58 : 26) * f.duck, floor: R.floor, wall: R.x, tilt: -0.12 * L.gape + (f.rests ? 0.08 : 0) + f.tilt + 0.1 * f.duck, gape: L.gape, looks: f.looks, open: (L.blink < 0 && !f.breath) || f.proud || (f.laughs > 0 && !caught) ? 0 : 1, glad: !!f.proud || f.laughs > 0, wide: caught ? 1 : (f.breath ?? 0) * 0.7, duck: f.duck, chest: f.chest ?? 0, air: f.breath ?? 0, tongue: f.tongue ?? 0, wet: f.wet ?? 0, lift: f.lift, low: q.top < 135, t };
 }
 function leans(c: C2, q: WallRound, f: Pose, L: WallLook, t: number) {
   const R = q.row, wet = f.wet ?? 0, rests = f.rests, bob = f.laughs > 0 ? 5 * Math.abs(Math.sin(f.laughs * 11)) : 0, caught = q.top > q.high + 4, X = R.x - 14 * f.head + f.side, Y = R.floor - Math.max(q.top, 40) - (rests ? 24 : 40) * f.head + 30 * (1 - f.head) - bob - f.lift + (f.duck > 0 ? 58 : 26) * f.duck, tilt = -0.12 * L.gape + (rests ? 0.08 : 0) + f.tilt + 0.1 * f.duck;

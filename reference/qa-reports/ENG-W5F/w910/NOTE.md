@@ -50,6 +50,10 @@ All three rounds, and doing nothing, on the guardians' frame. Page: `python3 too
 **Round one, later**
 - The last stone's first coal bumps on his nose: "Ow.", and he laughs. The next one takes the stone.
 
+## The paint, begun ($0)
+- He is carved from his own story pictures (`src/assets/story/drake/drake-sit`, `drake-bowed`) by `tools/art/magmadrake/parts.py` into one sheet of 68 KB, `drake-parts.webp`: head, jaw, neck, body sitting, body bowed, a paw. `src/game/drakePaint.ts` hangs them on the gray sketch's poses; without the sheet the gray is drawn. His eyes are drawn by code, for they look at somebody. `paint-1.webp`, from the built page.
+- Not good yet: his spikes fade out where the neck joins the shoulder (sideways); round one's head over the wall, his paw, the drooping spikes, wall, stones, lava, coal, pot, cup and room are gray.
+
 ## Hooks in the frame
 `guardian.ts`, `guardianPiece.ts`: `fists` (a cast keeps his punch), `steps` (sound and dust each step), `GuardHim.swings` and `.blow`, `brief`, `scene` (the last round's own end, the row's waits for it).
 
