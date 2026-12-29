@@ -1,4 +1,4 @@
-# 9-6 and 9-7: what is gray, and what it becomes (ART-W6, Tue 12-29, @NOW)
+# 9-6 and 9-7: what is gray, and what it becomes (ART-W6, Tue 12-29, 10:17 AM)
 
 Opened and played whole on the built page, both ways up: 9-6 on a0a50b343 (page w96), 9-7 on a965f831c (page bent, "The whole level"). Pokey is 89 px high; "1.9 P" is 1.9 times him.
 **Everything can be carved from our own paint. Hugging Face: 0 pictures, $0.**
