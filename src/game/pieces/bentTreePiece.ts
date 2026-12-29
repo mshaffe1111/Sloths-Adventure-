@@ -9,7 +9,7 @@ import { PHYS } from '../physics.ts';
 import { sound } from '../audio.ts';
 import { vibrate } from '../haptics.ts';
 import { drawSleeper } from '../bentSleepers.ts';
-import { bentPainted, paintBit, paintMountain, paintShed, paintSpurs, paintSteps, paintTree, paintDuskAir, paintEyes, paintLedge, paintLight, paintLit, paintMist, paintPaw, paintPuff, paintSmoke, paintSmokeTree, paintSooty, paintSpark } from '../bentPaint.ts'; // (ART-W6: in paint)
+import { bentPainted, paintBit, paintMountain, paintShed, paintSpurs, paintSteps, paintTree, paintDrift, paintDuskAir, paintEyes, paintLedge, paintLight, paintLit, paintMist, paintPaw, paintPuff, paintSmoke, paintSmokeTree, paintSooty, paintSpark } from '../bentPaint.ts'; // (ART-W6: in paint)
 import { wearW9 } from '../w9Paint.ts';
 import { drawHeroSits, loadHeroSits } from '../heroSits.ts';
 import { drawSmokeTable, drawSmokeWalker, TEA, SEAT } from '../smokeTable.ts';
@@ -622,7 +622,7 @@ export class BentTreePiece implements StagePiece {
     }
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    if (layer === 'far') { if (bentPainted()) paintSpurs(ctx, host.view, host.platforms); return; }
+    if (layer === 'far') { if (bentPainted()) paintSpurs(ctx, host.view, host.platforms, host.t); return; }
     ctx.save();
     // (the look over the day: his own ledges below him are out of the way while it lasts)
     const day = this.far_ > 0.02 ? (this.over ?? this.rows.find((q) => q.day)!) : null, clear = day ? this.far_ : 0;
@@ -678,6 +678,7 @@ export class BentTreePiece implements StagePiece {
       if (this.puff && this.puff.t < 0.6) { const u = this.puff.t / 0.6; ctx.globalAlpha = 1 - u; ctx.fillStyle = '#f4f4f6'; for (const d of [-1, -0.4, 0.4, 1]) { const x = this.puff.x + d * (14 + 46 * u), y = this.puff.y - 8 - 18 * u * (1 - Math.abs(d) * 0.5); if (bentPainted()) { paintPuff(ctx, false, Math.round(d * 5 + 5), x, y, 10 + 8 * u); continue; } ctx.beginPath(); ctx.arc(x, y, 12 * (1 - u * 0.5), 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
       if (this.burst && this.burst.t < 0.9) { const t = this.burst.t; ctx.fillStyle = '#6a6a74'; ctx.globalAlpha = Math.min(1, (0.9 - t) * 3); for (let i = 0; i < 9; i++) { const a = -0.3 - i * 0.32, v = 150 + (i % 3) * 60; ctx.save(); ctx.translate(this.burst.x + (this.blows ? -this.blows * v * 1.5 * t : Math.cos(a) * v * t), this.burst.y + Math.sin(a) * v * t + 330 * t * t); ctx.rotate(i + t * 9); if (bentPainted()) paintBit(ctx, i); else { ctx.beginPath(); ctx.ellipse(0, 0, 10, 4, 0, 0, 7); ctx.fill(); } ctx.restore(); } ctx.globalAlpha = 1; }
       if (this.soot > 0 && this.state !== 'cough') { const u = 1 - this.soot, p = host.player; ctx.fillStyle = '#2c2c31'; for (let i = 0; i < 16; i++) { const a = i * 2.4, d = 12 + (i % 4) * 8 + u * (30 + (i % 5) * 16); ctx.globalAlpha = 1 - u; const x = p.x + Math.cos(a) * d, y = p.y - 44 + Math.sin(a) * d * 1.2 + 70 * u * u; if (bentPainted()) { paintPuff(ctx, true, i, x, y, 17 * (1 - u * 0.4)); continue; } ctx.beginPath(); ctx.arc(x, y, 15 * (1 - u * 0.7), 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
+      if (bentPainted() && this.state === 'cough' && this.out >= 0) paintDrift(ctx, V, host.t, Math.min(1, this.out * 1.6));
       const w = this.walker, table = this.rows.find((z) => z.still);
       if (table && (this.tea >= 0 || w)) drawSmokeTable(ctx, table.x + table.still!.table, table.floor, this.tea >= 0 ? (w ? this.tea + TEA.comes : this.tea) : TEA.comes, this.blownT, !!w && w.x < w.to, this.seat);
       if (w && w.x < w.to) drawSmokeWalker(ctx, w.x, w.y, host.t, w.run, w.air >= 0, w.a);
