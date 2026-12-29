@@ -2,7 +2,7 @@
 
 **Where it stands:** 9-2 is in its real place on this branch, painted, with its words, its note and its own test (`src/game/directLevel92.test.ts`). **Read `reference/qa-reports/ENG-W92/OPEN.md` first.** REL-52 joins it to World 9's one tree (release-0.10.20); my World 9 lines have the shape of theirs (W9_MAP, FIRE_ROWS, OWN).
 
-**9-2 is final: 78528b7a22** (12-29). Lock 99 of 99, draw check, tsc, its own tests and those it can touch are green on it; the whole list runs on REL-52's joined tree. The commits after it change only the test hand, the finger player and 4-10. World 3's w3Tower and w3TowerDark never finished here.
+**9-2 is final: 78528b7a22 and two commits on it, c413d8ff20 and b93b5bb073** (12-29): the hop loop of floor 23 and the ring in the room of the jaws. Lock 99 of 99, draw check, tsc, its own tests are green; the whole list runs on REL-52's joined tree. After the release: the solid roof beside the cat (y 7135) gives a knock and dust when he butts it, no word (the lead). World 3's w3Tower and w3TowerDark never finished here.
 
 **4-10, WHO'S HIGHER?** is a gray toy on this branch, joined with t-eng-w6herd: read `reference/qa-reports/ENG-W410/OPEN.md`. It waits for the lead's play: is landing on her fun? Nothing is painted before that.
 

@@ -52,6 +52,8 @@ World 9's note, "Through the door", belongs to 9-2 since finds.ts was written. I
 | stood more than 20 s on the balcony of floor 23 | the ledge over the sill is 135 px up, one hop is 97 | a hop that fell short, and the oven's breath carries the next one; after 8 s about it, every hop, from anywhere (`ledge`, LEDGE). "THE BALCONY": 60 who go out and back, 60 who go to and fro, all over the sill within 15 s |
 | a headless hand with single hops only hopped on floor 19 under an open shaft for good | a lone hole tires of who knocks on the rock over it, and only standing still or going away ended that | three landings end it too (RISE.downs). "HOPPING ON THE SPOT": every lone hole, up within 5 s |
 
+READ-2 played it the same day and found the rest: who only hopped INSIDE floor 23 was taken out by the breath and drawn back in under the rock, for good (now he is out from under the ledge first, and drawn in only over it); and in the room of the jaws (24 to 28) no ring ever came, for help counts tries and he had none (now after 20 s without a new floor, for the next step from where he stands: `lost`, JAWS).
+
 `riseplay --sloppy` plays that thumb, `--sweep` asks 0 to 40 px of slip in 8 directions, `--sill` the balcony 14 times.
 
 Every hand, by finger or without a page, now fails after 20 s without a new floor or hole. That alarm found the second one.
