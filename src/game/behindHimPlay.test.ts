@@ -214,6 +214,60 @@ test('HELP HELPS (12-28: from the third catch on it came slower and later, and u
   }
 });
 
+test('A CATCH COSTS HIM ABOUT SIX SECONDS AT THE MOST (the law, the lead, 12-28: twelve in the shaft, three times on end): put back at any moment of a room, he is through it no more than six seconds later than without, on the whole; no single one costs eight; and nobody is put back above a lantern that is dark', () => {
+  const run = (way: Way98, who: string, at: number) => {
+    const { r, q } = open(way, 'normal'), h = hand98(r.e, behindRoute(way), who, 1), n0 = q.it.knot, it = q.it as unknown as { has: boolean; climbs(): { x: number; floor: number } | null }, piece = q as unknown as { burn: number }; let k = 0, done = false;
+    for (; k < 30 * 60 && q.it.knot === n0; k++) {
+      r.frame(h.pad());
+      if (done || at < 0 || k < at || !q.it.it || piece.burn > 0) continue;
+      done = true; it.has = true; q.it.misses++; q.it.count.zings++; q.it.rung = it.climbs(); piece.burn = 0.5; const g = q.it.rung;
+      if (g) q.row.gates.forEach((G) => { if (G.by.some((n) => q.row.lanterns[n].holds === g)) assert.ok(G.by.every((n) => q.it.lit[n] > 0 || q.row.lanterns[n].y < g.floor), `${way}, ${who}: put back above a dark lantern`); });
+    }
+    assert.ok(q.it.knot > n0, `${way}, ${who}, caught at step ${at}: still there`); return k / 30;
+  };
+  for (const way of ['turn', 'hop', 'cords', 'row', 'shaft', 'slide', 'round', 'under', 'stair', 'run', 'all'] as const) {
+    const all: number[] = [];
+    for (const who of ['late', 'child', 'small']) { const T = run(way, who, -1); for (const f of [0.35, 0.5, 0.65, 0.8, 0.92]) { const d = run(way, who, Math.round(T * 30 * f)) - T; all.push(d); assert.ok(d < 8, `${way}, ${who}, at ${f}: ${d.toFixed(1)} s`); } }
+    const mean = all.reduce((a, b) => a + b, 0) / all.length; assert.ok(mean < 6, `${way}: ${mean.toFixed(1)} s`);
+  }
+});
+
+test('AN OPEN GATE NEVER SHUTS AGAIN (the law, the lead, 12-29; READ-1: the lamp lit, the gate open, and it shut before them, seven times), in every room: he waits, goes back to the lanterns and the knot, is caught, or goes about at random for a minute', () => {
+  for (const way of ['whole', 'turn', 'hop', 'cords', 'row', 'shaft', 'slide', 'round', 'under', 'run', 'all'] as const) for (const then of ['waits', 'walks', 'caught'] as const) for (const seed of [1, 2, 3]) {
+    const { r, q } = open(way, 'normal'), h = hand98(r.e, behindRoute(way), ['late', 'child', 'small'][seed - 1], seed), gates = q.row.gates.map((g, i) => i).filter((i) => q.row.gates[i].by.length); let k = 0, s = seed * 911 + way.length; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (; k < 30 * 60 && !gates.some((i) => q.up[i] >= 1); k++) r.frame(h.pad());
+    const g = gates.find((i) => q.up[i] >= 1); assert.ok(g !== undefined, `${way}, hand ${seed}: no gate has opened`);
+    let pad: object = {}, n = 0; const piece = q as unknown as { burn: number }, it = q.it as unknown as { has: boolean };
+    for (let i = 0; i < 30 * 60; i++) {
+      if (then === 'caught' && i % 240 === 20 && piece.burn <= 0) { it.has = true; q.it.misses++; piece.burn = 0.5; }
+      if (then !== 'waits' && n-- <= 0) { n = 6 + Math.round(rnd() * 40); const u = rnd(); pad = u < 0.42 ? { left: true } : u < 0.84 ? { right: true } : {}; if (rnd() < 0.35) pad = { ...pad, press: true, jump: true }; if (rnd() < 0.2) pad = { ...pad, up: true }; }
+      r.frame(then === 'waits' ? {} : pad); pad = { ...pad, press: false };
+      assert.ok(q.up[g] >= 1, `${way}, hand ${seed}, ${then}: gate ${g} has shut again after ${(i / 30).toFixed(1)} s`);
+    }
+  }
+});
+
+test('WHAT SITS BEFORE HIM IS SEEN 0.9 s BEFORE IT CAN TOUCH HIM, on his way back as on his way in (the lead, 12-29: he set out to hop over it as it sat there, and it got up and ran at him in that step): from the moment it gets up, whenever he sets out towards it', () => {
+  let met = 0;
+  for (const set of ['normal', 'easy'] as const) for (const way of ['turn', 'hop'] as const) for (const seed of [1, 2, 3, 4]) for (const after of [0, 3, 6, 10, 15]) {
+    const { r, q } = open(way, set), h = hand98(r.e, behindRoute(way), 'late', seed), it = q.it as unknown as { wasShy: boolean }; let was = -1, k = 0;
+    // (as he does it, but he stands under the lantern till it gets up)
+    for (; k < 30 * 25 && !(was >= 0 && q.it.shyT < 0 && !it.wasShy); k++) { was = q.it.shyT; r.frame(was >= 0 && r.p.grounded ? {} : h.pad()); }
+    if (k >= 30 * 25 || !q.it.it) continue;
+    met++; const z = q.it.count.zings;
+    for (let i = 0; i < 27; i++) { const d = (q.it.it?.x ?? r.p.x) - r.p.x; r.frame(i < after ? {} : d > 0 ? { right: true } : { left: true }); assert.equal(q.it.count.zings, z, `${set} ${way} ${seed}: he sets out ${(after / 30).toFixed(2)} s after it got up, and it has him ${(i / 30).toFixed(2)} s after`); }
+  }
+  assert.ok(met >= 40, `it got up before him ${met} times`);
+});
+
+test('IT RIDES AWAY, and he was caught there once: from then on the lamp stays at home, and a hop under it is a hop under it (the lead, 12-29: the second try is quieter)', () => {
+  const { r, q } = open('slide', 'normal'), n = q.row.lanterns.findIndex((l) => l.rides), h = hand98(r.e, behindRoute('slide'), 'small', 1); let far = 0;
+  for (let k = 0; k < 90; k++) { r.frame({}); far = Math.max(far, Math.abs(q.it.where(n) - q.row.lanterns[n].x)); } assert.ok(far > 60, 'before that it rides');
+  for (let k = 0; k < 30 * 60 && q.it.count.zings === 0; k++) r.frame(q.it.it ? { [q.it.it.x > r.p.x ? 'right' : 'left']: true } : h.pad());
+  assert.equal(q.it.count.zings, 1); for (let k = 0; k < 30 * 3.2; k++) r.frame({});
+  for (let k = 0; k < 90; k++) { r.frame({}); assert.ok(Math.abs(q.it.where(n) - q.row.lanterns[n].x) < 2, 'it stays'); }
+});
+
 test('A SHUT GATE CALLS ITS DARK LANTERN, as long as he stands there: a bright bit runs to it as he comes, and again every five or six seconds, on the first visit and on every one after a catch; at every gate that waits for a lantern', () => {
   const rooms = { turn: 1, hop: 2, cords: 3, row: 5, slide: 7, round: 8, under: 9 } as const, X = S98.x0;
   for (const [way, gate] of Object.entries(rooms) as Array<[Way98, number]>) for (const visits of [1, 2]) {
@@ -482,11 +536,12 @@ test('HE CATCHES HIS BREATH: up every vine, thrown or carried up, he stands wher
     const was = q.it.knot;
     r.frame(h.pad());
     if (q.it.knot === was || !q.it.afar) continue;
-    // (six seconds, right there)
-    const x = r.p.x, zings = q.it.count.zings;
-    for (let n = 0; n < 8; n++) r.frame({});
-    for (let n = 0; n < 180; n++) r.frame({});
-    assert.ok(Math.abs(r.p.x - x) < 60 && q.it.count.zings === zings && !q.it.it, `on the storey of knot ${was + 1}, at ${(r.p.x - S98.x0).toFixed(0)}, ${Math.abs(r.p.x - K[was + 1].x).toFixed(0)} px from it`);
+    // (he lets go, and slides to a stand: a third of a second; and then six seconds, right there)
+    const zings = q.it.count.zings;
+    for (let n = 0; n < 12; n++) r.frame({});
+    const x = r.p.x; assert.ok(r.p.grounded, `knot ${was + 1}: he stands`);
+    for (let n = 0; n < 180; n++) { r.frame({}); assert.ok(!q.it.it, `knot ${was + 1}: it has come out`); }
+    assert.ok(Math.abs(r.p.x - x) < 2 && q.it.count.zings === zings && !q.it.it, `on the storey of knot ${was + 1}, at ${(r.p.x - S98.x0).toFixed(0)}, ${Math.abs(r.p.x - K[was + 1].x).toFixed(0)} px from it`);
     stops++;
   }
   assert.ok(q.it.stays, `he is not at the end: knot ${q.it.knot}`);

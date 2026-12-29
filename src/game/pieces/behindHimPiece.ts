@@ -299,16 +299,20 @@ export class BehindHimPiece implements StagePiece {
         }
       };
       if (l.cord) { if (!on) { ctx.lineWidth = 4.5; ctx.strokeStyle = C.iron; ctx.beginPath(); way.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.stroke(); ctx.lineWidth = 2.4; ctx.strokeStyle = C.thread; ctx.stroke(); } glints(); continue; }
-      const far = on ? Math.min(all, this.since[n] * 1800) : 0;
+      // (gold only as far as is true: of several lamps each lights its own bit of wire, and it runs on to the gate when the last of them burns; READ-1, 12-29: gold up to the gate, and one still dark below the picture)
+      const whole = this.it.open(R.gates.indexOf(g)) || g.by.every((k) => it.lit[k] > 0), far = !on ? 0 : whole ? Math.min(all, Math.max(44, 1800 * Math.min(...g.by.map((k) => this.since[k])))) : Math.min(all, 44, this.since[n] * 1800);
       ctx.lineWidth = paint ? 5 : 4; ctx.strokeStyle = C.iron;
       ctx.beginPath(); way.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.stroke(); if (paint) { ctx.lineWidth = 2.2; ctx.strokeStyle = '#565d78'; ctx.stroke(); }
       if (far > 0) { ctx.lineWidth = 3; ctx.strokeStyle = C.warm; ctx.setLineDash([far, all + 9]); ctx.stroke(); ctx.setLineDash([]); }
       glints();
     } });
     R.gates.forEach((g, k) => {
-      const h = (g.floor - g.top) * (1 - this.up[k]), w = BEHIND.gate;
+      // (he holds the ring on it, and it answers: it trembles, and stands a hand's breadth off the floor as long as he holds; READ-1, 12-29: that it wants holding was told by nothing)
+      const L = it.held ? R.rings?.[it.ring] : undefined, pulls = !!L && this.up[k] === 0 && Math.abs(L.x - g.x) < 60 && Math.abs(L.floor - g.floor) < 8, x = g.x + (pulls ? 0.9 * Math.sin(host.t * 37) : 0);
+      const h = (g.floor - g.top) * (1 - this.up[k]) - (pulls ? 9 + 2 * Math.sin(host.t * 13) : 0), w = BEHIND.gate;
       if (h < 2) return;
-      if (paint) { paintGate(ctx, g.x, g.top, h); return; }
+      if (pulls) this.glow(ctx, g.x, g.floor - 4, 26, 0.7);
+      if (paint) { paintGate(ctx, x, g.top, h); return; }
       ctx.fillStyle = C.iron;
       ctx.fillRect(g.x - w / 2, g.top, w, h);
       ctx.fillStyle = C.edge;

@@ -31,7 +31,7 @@ test('at the knot nothing comes, however long he stands; he goes, and a breath l
   assert.equal(p.b.thread.at(-1)!.x, 420);
 });
 
-test('he stands still anywhere but at a knot, and it has him; burnt back, nothing is out and nothing burns', () => {
+test('he stands still anywhere but at a knot, and it has him; burnt back, nothing is out; and what it has lit burns on (the lead, 12-28: a catch costs him no more than about six seconds of work done again)', () => {
   const p = play();
   p.stand(100, 0.2); p.walk(100, 400); p.stand(400, 1);
   assert.equal(saw(p.all, 'zing'), 0, 'not before a breath is over');
@@ -39,9 +39,9 @@ test('he stands still anywhere but at a knot, and it has him; burnt back, nothin
   assert.ok(saw(p.all, 'zing') >= 1);
   p.b.back();
   assert.ok(!p.b.it);
-  assert.equal(p.b.open(0), false);
+  assert.equal(p.b.open(0), true);
   const n = saw(p.all, 'zing');
-  p.stand(100, 4);
+  p.stand(100, 4); assert.equal(p.b.open(0), true);
   assert.equal(saw(p.all, 'zing'), n);
 });
 
@@ -82,12 +82,12 @@ test('HE RESTS on a knot, an old one too: nothing has him, however long; it goes
   assert.ok(saw(p.all, 'zing') > 0, 'off the knot it is a breath behind him, and has him');
 });
 
-test('NO MORE THAN THREE WITHOUT HELP, at any knot (the lead, 12-28): from the third catch on it takes up less than half its room, and it keeps its time and its pace; what he has lit stays lit through every other catch, and both till he ties the next knot; never the cord that lets a gate fall', () => {
+test('NO MORE THAN THREE WITHOUT HELP, at any knot (the lead, 12-28): from the third catch on it takes up less than half its room, and it keeps its time and its pace; what he has lit stays lit through every catch, from the first on, till he ties the next knot; never the cord that lets a gate fall', () => {
   const p = play({ knots: [{ x: 100, floor: F }, { x: 900, floor: F }], lanterns: [{ x: 250, y: F - 40 }, { x: 330, y: F - 18, cord: 20 }], gates: [{ x: 60, top: F - 200, floor: F, by: [], falls: [1] }] });
   const caught = () => { const n = saw(p.all, 'zing'); p.stand(100, 0.2); const t = p.b.t; p.walk(100, 400); while (saw(p.all, 'zing') === n) p.go(him(400)); const lit = p.b.lit.map((l) => l > 0); p.b.back(); return { s: p.b.t - t, lit, after: p.b.lit.map((l) => l > 0) }; };
   const c = [caught(), caught(), caught()];
   assert.ok(c.every((q) => q.lit[0] && q.lit[1]), 'it lit both on its way to him, each time');
-  assert.deepEqual(c.map((q) => q.after), [[false, false], [false, false], [true, false]], 'out after the first and the second; the third time the lamp stays, the cord does not');
+  assert.deepEqual(c.map((q) => q.after), [[true, false], [true, false], [true, false]], 'the lamp stays from the first on, the cord does not');
   assert.equal(p.b.helped, true);
   const more = [caught(), caught()];
   for (const q of more) assert.ok(Math.abs(q.s - c[1].s) < 0.12, `as soon as ever: ${q.s.toFixed(2)} s, ${c[1].s.toFixed(2)}`);
@@ -105,10 +105,11 @@ test('IT LOOKS INTO THE LAMP: once it has had him on this storey, it stays by th
   // (from the lamp to the gate is a short way: he stands before it, and what lit it is soon there)
   const near: BehindRow = { knots: [{ x: 500, floor: F }, { x: 1900, floor: F }], lanterns: [{ x: 300, y: F - 40 }, { x: 420, y: F - 40 }], gates: [{ x: 160, top: F - 200, floor: F, by: [0] }] };
   const p = play(near), once = (): number => { const n = p.all.length; p.stand(500, 0.3); p.walk(500, 190); for (let k = 0; k < 200 && !p.all.slice(n).some((q) => q.what === 'zing'); k++) p.go(him(190)); const e = p.all.slice(n), open = e.find((q) => q.what === 'lights' && q.lantern === 0)!, has = e.find((q) => q.what === 'zing')!; p.b.back(); return has.t - open.t; };
-  const first = once(), second = once(), third = once();
+  // (what he has lit burns on after a catch; who is caught before he lit it comes to a dark one again)
+  const dark = () => { p.b.lit[0] = 0; }, first = once(); assert.ok(p.b.open(0), 'the lamp stays lit after the first catch, and his gate open'); dark(); const second = once(); dark(); const third = once();
   assert.ok(first < 0.6, `at first ${first.toFixed(2)} s`);
   assert.ok(Math.abs(second - first - BEHIND.looks) < 0.07 && Math.abs(third - first - 2 * BEHIND.looks) < 0.07, `then ${second.toFixed(2)} s, then ${third.toFixed(2)} s`);
-  p.stand(500, 20); assert.ok(p.b.open(0), 'and after the third catch the lamp stays lit, and his gate open');
+  p.stand(500, 20); assert.ok(p.b.open(0), 'and it burns on, however long he stands');
   // (the next storey begins anew)
   p.stand(1900, 0.2); assert.equal(p.b.misses, 0);
 });
@@ -213,11 +214,11 @@ test('A LAMP IT LOOKS INTO: it stays by it, on his first try too, and the way to
   assert.ok(Math.abs(time(0.9) - time() - 0.9) < 0.07);
 });
 
-test('A LAMP THAT RIDES rides home and stays there once it has had him three times on its storey: no jump in its ride, and a hop under it lights it', () => {
+test('A LAMP THAT RIDES rides home and stays there once it has had him on its storey (the lead, 12-29: the second try is quieter; it was the third catch): no jump in its ride, and a hop under it lights it', () => {
   const ride: BehindRow = { knots: [{ x: 700, floor: F }, { x: 1900, floor: F }], lanterns: [{ x: 300, y: F - 40, rides: { x1: 480 } }, { x: 300, y: F - 900, rides: { x1: 480 } }], gates: [{ x: 160, top: F - 200, floor: F, by: [0] }] };
   const p = play(ride), at: Array<{ t: number; x: number }> = [], far = (k: number) => Math.max(...[0, 0.4, 0.8, 1.2, 1.6, 2, 2.4, 2.8].map((s) => p.b.where(k, s)));
   const caught = () => { const n = saw(p.all, 'zing'); p.stand(700, 0.2); p.walk(700, 560); for (let k = 0; k < 300 && saw(p.all, 'zing') === n; k++) { p.go(him(560)); at.push({ t: p.b.t, x: p.b.where(0) }); } p.b.back(); };
-  caught(); caught(); assert.ok(far(0) > 470, 'twice: it rides');
+  assert.ok(far(0) > 470, 'before that it rides');
   caught(); for (let k = 0; k < 120; k++) { p.go(him(700)); at.push({ t: p.b.t, x: p.b.where(0) }); }
   assert.ok(far(0) === 300 && p.b.where(0) === 300, 'home, for good');
   assert.ok(far(1) > 470, 'the one on another storey rides on');
