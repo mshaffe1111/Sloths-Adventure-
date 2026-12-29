@@ -3,7 +3,7 @@
  * stand open while they burn. It takes no heart: it has him, the thread is burnt back to the knot, and he with it. NAMED STAND-INS, code-drawn, for a gray toy.
  */
 import { sound } from '../audio.ts';
-import { Behind, BEHIND, type BehindRow } from '../behindHim.ts';
+import { Behind, BEHIND, type BehindRow, type Was } from '../behindHim.ts';
 import { PHYS } from '../physics.ts';
 import { glowCopies, glowScaleNow, pickGlow } from '../glow.ts';
 import { drawHeroSprite, heroStill } from '../heroSprite.ts';
@@ -175,7 +175,7 @@ export class BehindHimPiece implements StagePiece {
       this.up[k] = open ? Math.min(1, was + dt / BEHIND.moves) : under ? was : Math.max(0, was - dt / BEHIND.moves);
       // (at a shut one: a light runs from it back to the lamps it waits for. From there. And again and again, as long as he stands there: with every second stir of what sits before him; the lead, 12-28: a level that
       // has stopped says nothing, and it called them once)
-      const here = !open && was === 0 && g.by.length > 0 && p.grounded && Math.abs(p.x - g.x) < 42 && Math.abs(p.y - g.floor) < 60;
+      const K = this.it.home, /* (one he is through, its lanterns on the storeys below his knot, has nothing to ask of him) */ ahead = g.by.some((n) => this.row.lanterns[n].y < K.floor), here = !open && was === 0 && ahead && p.grounded && Math.abs(p.x - g.x) < 42 && Math.abs(p.y - g.floor) < 60;
       if (this.asked === k && !here) this.asked = -1;
       if (!here) return void this.moves(k, g, q, open, was);
       this.askT = this.asked === k ? this.askT + dt : Infinity; this.asked = k;
@@ -431,9 +431,9 @@ export class BehindHimPiece implements StagePiece {
   }
   /** a bud on its stalk from the wall; open it is a floor, and it droops before it shuts */
   private bud(ctx: CanvasRenderingContext2D, l: BehindRow['lanterns'][number], k: number, t: number) {
-    const it = this.it, on = it.lit[k] > 0, w = l.bud!, o = on ? Math.min(1, this.since[k] * 7, it.lit[k] * 1.6 + 0.35) : 0, sway = on ? 0 : this.swing[k] * 5 * Math.sin(t * 9);
+    const it = this.it, F = it.flower, holds = F?.k === k ? Math.min(1, (1 - F.left) * 14, F.left * 4) : 0, on = it.lit[k] > 0, w = l.bud!, o = on ? Math.min(1, this.since[k] * 7, it.lit[k] * 1.6 + 0.35) : 0, sway = on ? 0 : this.swing[k] * 5 * Math.sin(t * 9);
     if (on) this.glow(ctx, l.x, l.y + 4, 80, 0.5 + 0.3 * it.left(k));
-    if (this.painted) { ctx.save(); ctx.translate(l.x, l.y); if (o > 0.45) { ctx.scale(0.5 + 0.5 * o, 1.35 - 0.35 * o); thing(ctx, 'flower', 0, 0); } else { ctx.rotate(sway * 0.05); ctx.scale(1 + 0.5 * o, 1 - 0.2 * o); thing(ctx, 'bud', 0, 0); } ctx.restore(); return; }
+    if (this.painted) { ctx.save(); ctx.translate(l.x, l.y); if (o > 0.45) { /* (it holds him: it glows, and its petals stand up round him; they tremble before they let him go) */ if (holds > 0) { this.glow(ctx, 0, -26, 66, 0.55 * holds); if (F!.left < 0.3) ctx.rotate(0.05 * Math.sin(t * 40)); } ctx.scale((0.5 + 0.5 * o) * (1 - 0.06 * holds), (1.35 - 0.35 * o) * (1 + 0.75 * holds)); thing(ctx, 'flower', 0, 0); } else { ctx.rotate(sway * 0.05); ctx.scale(1 + 0.5 * o, 1 - 0.2 * o); thing(ctx, 'bud', 0, 0); } ctx.restore(); return; }
     const petal = (x: number, y: number, rx: number, ry: number, turn: number, c: string) => { ctx.beginPath(); ctx.ellipse(x + sway, y, rx, ry, turn, 0, 7); ctx.strokeStyle = C.iron; ctx.lineWidth = 4; ctx.stroke(); ctx.fillStyle = c; ctx.fill(); };
     for (const s of [-1, 1]) petal(l.x + s * (6 + (w / 2 - 26) * o), l.y + 15 - 6 * o, 9 + 17 * o, 22 - 13 * o, s * 0.25 * (1 - o), on ? C.warm : C.cold);
     petal(l.x, l.y + 14 - 4 * o, 9 + 14 * o, 24 - 13 * o, 0, on ? C.hot : C.stone);
@@ -472,7 +472,7 @@ export class BehindHimPiece implements StagePiece {
     ctx.globalAlpha = 1;
   }
   private spark(ctx: CanvasRenderingContext2D, host: PieceHost) {
-    const it = this.it, q = it.it, p = host.player;
+    const it = this.it, p = host.player, q = this.atPetals(it.it);
     for (const w of this.wisps) { ctx.globalAlpha = 0.55 * Math.min(1, w.t * 2); ctx.strokeStyle = '#aab0c4'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); for (let i = 0; i < 6; i++) { const y = w.y - i * 5, x = w.x + Math.sin(i * 1.1 + w.t * 7) * (1 + i * 0.7); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); }
     for (const b of this.bits) { ctx.globalAlpha = Math.min(1, b.t * 4); ctx.fillStyle = C.warm; ctx.fillRect(b.x - 1.5, b.y - 1.5, 3, 3); }
     ctx.globalAlpha = 1;
@@ -511,6 +511,12 @@ export class BehindHimPiece implements StagePiece {
     if (this.painted) { this.fire(ctx, q.x, y, it.rests || it.tender ? 0.85 : big, host.t); return; }
     ctx.fillStyle = C.hot;
     ctx.beginPath(); ctx.arc(q.x, y, BEHIND.r * big, 0, 7); ctx.fill();
+  }
+  /** where it is seen: a flower that holds him stops it at its petals */
+  private atPetals(q: Was | null): Was | null {
+    const F = this.it.flower; if (!q || !F) return q;
+    const l = this.row.lanterns[F.k], w = l.bud! / 2 + 9; if (Math.abs(q.x - l.x) >= w || q.y < l.y - 130 || q.y > l.y + 60) return q;
+    return { ...q, x: l.x + ((Math.abs(q.x - l.x) > 12 ? q.x : this.fireAt || q.x) < l.x ? -w : w), y: l.y };
   }
   /** in paint: a small flame of the same fire as his, blown back as it runs */
   private fire(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, t: number) { const v = x - this.fireAt; this.fireAt = x; this.blown += (Math.max(-1, Math.min(1, v / 5)) - this.blown) * 0.2; ctx.save(); ctx.translate(x, y); ctx.rotate(-1.15 * this.blown + 0.07 * Math.sin(t * 9)); ctx.scale(1, 1 + 0.09 * Math.sin(t * 17)); thing(ctx, 'spark', 0, 0, false, s); ctx.restore(); }
