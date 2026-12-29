@@ -103,3 +103,39 @@ Tapping shortens it (39 s when I tapped all through from second 13 on, instead o
 Small:
 - Sideways the big last words lie right across the two of them and the cup, at the very moment that matters most. Upright they're above.
 - Whoever does nothing at all in round three is carried through in 75 s, without a tap. Kind; but he then sees the end without having played for it. I'd let the last hit wait for him ("Both of us. Now.").
+
+## A returned coal that costs at once (cf0cd5d68 against a3532bb81), Tue 12-29
+
+**NOT FAIR AS IT IS: IT SHOULD GO.** Upright, Normal, by touch. "Ow." comes too late. The pot light and the big words sideways are good.
+
+**What changes.** Everywhere in this boss a coal that lands turns the stone red, and he has a second to hop off. Before, a coal he
+had hit back did the same. Now it takes the heart the moment it lands: no red, no second.
+
+**Why it is not fair**
+1. It only costs somebody who goes to stand under the returned coal to hit it again. That is the bold move the round asks for.
+   Whoever stays away loses nothing and got through just as quickly in my runs (27 to 34 s).
+2. The one rule he has learned, "red, so hop off", stops being true, and nothing on the screen says so.
+
+**The count.** Same hands, same dice on both versions; the free first loss already used up; he always goes to the coal and taps a little wrong.
+
+| how far the tap is off | new: runs of 8 that lost a heart | old: runs of 8 that lost a heart |
+|---|---|---|
+| up to 0.2 s | 0 | 0 |
+| up to 0.3 s | 6 (one of them lost 2) | 0 |
+| up to 0.4 s | 8 (three of them lost 2) | 1 |
+
+With the free loss still there it is milder: 18 mixed runs lost one heart between them, the old version none.
+
+**If the round needs an edge** (ideas, not tried): keep the red but make it shorter for a returned coal, about half a second, or let
+the returned coal fly faster. Both keep the rule he knows.
+
+**The other new things**
+- **"Ow."** (`ow.jpg`): the coal bumps his nose while "I have lost my place." is still up, so "Ow." waits for it and comes about a
+  second and a half later, when Pokey has already hit the next coal. It reads as an answer to the wrong hit. Let "Ow." cut the old
+  line off, or bring "I have lost my place." one stone earlier.
+- **The light in the pot before the flash** (seen sideways): good. One sees the pot glow for about half a second before the white.
+- **The big words sideways:** clear of the cup now. Good.
+- The cup scene and the end ran through sideways with five hearts. No page errors.
+
+**Limits.** A small program did the hopping and tapping; the misses are my guess at a hand, not a measured player. Clock stepped by
+me: no judgment of speed. No sound, no phone. Not cold: I had played it before, and I read the change after the first runs.
