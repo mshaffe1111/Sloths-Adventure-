@@ -139,14 +139,14 @@ export class WallRound implements GuardRound {
     if (this.lull && c.phase === 'away') return;
     if (c.phase === 'away' && c.t >= c.arc.T) { if (this.hold > 0) { this.hold -= dt; if (this.hold < WALL.tells) { if (!this.glow) this.out.push('glows'); this.glow = 1 - Math.max(0, this.hold) / WALL.tells; } if (this.hold > 0) return; } r.from.x = R.x; r.from.up = this.high + 30; if (this.need - this.dropped <= WALL.high && !this.offered) c.loft = 1; c.t = Math.max(c.t, TAP.sulk); }
     else if (c.phase === 'wait') { if (this.hold > 0) { this.hold -= dt; this.glow = Math.min(1, this.glow + dt / WALL.tells); return; } r.from.x = R.x; r.from.up = this.high + 30; c.y = R.floor - r.from.up; }
-    else { r.from.up = WALL.h / 2; r.from.x = R.x - WALL.w / 2 - 8; }
+    else if (this.nosy) { r.from.up = this.high + 26; r.from.x = R.x - 30; } else { r.from.up = WALL.h / 2; r.from.x = R.x - WALL.w / 2 - 8; }
     if (c.phase === 'come') this.glow = Math.max(0, this.glow - dt * 4);
     this.air = c.phase === 'come' || (c.phase === 'hops' && (this.landed < WALL.fresh || !h.grounded)); this.landed += dt; const hit = this.blow > 0 && this.near(c);
     stepCoal(c, r, dt, hit && this.slipped ? { ...this.last, x: c.x - 40 * this.last.facing, y: Math.max(h.y, c.y) } : this.last, hit ? 'tap' : null, this.easy, this.ev);
     for (const e of this.ev) {
-      if (e === 'tap') { this.blow = 0; this.two = this.air && !this.wide; this.trial = this.wide = false; c.run = Math.min(c.run, 2); this.offered = false; this.out.push(this.two ? 'high' : 'tap'); }
+      if (e === 'tap') { this.blow = 0; this.two = this.air && !this.wide; this.trial = this.wide = false; c.run = Math.min(c.run, 2); this.offered = false; this.out.push(this.two ? 'high' : 'tap'); if (this.nosy) { this.hangs = 1.5; this.top += 44; this.drops++; } }
       else if (e === 'home') { this.returns++; const gift = this.gift; this.gift = false; if (this.returns < 4) tell.cue(['', 'tidy', 'speech', 'place'][this.returns]); if (gift) this.laughs = 1.2;
-        if (this.dropped >= WALL.slips && !this.loose1) { this.loose1 = true; this.hangs = 0.42; this.top += 34; this.drops++; this.out.push('loose'); this.leaves(WALL.soon + WALL.tells); continue; } this.loose1 = false; const k = Math.min(this.two ? 2 : 1, this.need - this.dropped); this.knock(k); tell.got(k); this.leaves(WALL.answers + WALL.hangs[Math.min(k, 2) - 1] + WALL.tells); if (!this.lulled && this.dropped >= WALL.lull && this.dropped < this.need) { this.lulled = this.lull = true; } }
+        if (this.dropped >= WALL.slips && !this.loose1) { if (this.nosy) { tell.cue('ow'); this.loose1 = true; this.laughs = 1.1; this.hangs = 0.7; this.out.push('nose', 'loose'); this.leaves(WALL.soon + WALL.tells + 0.1); continue; } this.loose1 = true; this.hangs = 0.42; this.top += 34; this.drops++; this.out.push('loose'); this.leaves(WALL.soon + WALL.tells); continue; } this.loose1 = false; const k = Math.min(this.two ? 2 : 1, this.need - this.dropped); this.knock(k); tell.got(k); this.leaves(WALL.answers + WALL.hangs[Math.min(k, 2) - 1] + WALL.tells); if (!this.lulled && this.dropped >= WALL.lull && this.dropped < this.need) { this.lulled = this.lull = true; } }
       else if (e === 'comes') { this.wide = false; this.out.push('comes'); if (this.offered) tell.cue('hello'); } else if (e === 'lands' || e === 'hop') { if (e === 'lands') this.landed = 0; this.out.push(e); }
     }
   }
@@ -162,6 +162,8 @@ export class WallRound implements GuardRound {
   /** Pokey has seen him stand up before (the cast asks the engine) */ known = false; get brief(): number | undefined { return this.known ? WALL.brief : undefined; }
   /** he has seen that it hides him no more, and stands up (0..1) */ rise = 0; get blind(): boolean { return this.done > 0 && this.done < WALL.stops; }
   /** how often the wall has dropped: he looks another way each time */ drops = 0;
+  /** the last stone's first coal: he wants to hit it back, and it bumps on his nose. He is thrilled */
+  get nosy() { return this.need - this.dropped === 1 && !this.loose1 && !this.gift && this.dropped >= WALL.slips; }
   /** how many stones the last blow took (the page's sound) */ get took(): number { return this.sinks; }
   /** not played: the wall comes to rest; and when it is won he comes up by himself, and stays */
   rests(dt: number, h: GuardHim) { this.out.length = 0; this.swings = h.swings ?? 0; this.was = h.thumb; this.down = -1; this.blow = 0; const won = this.dropped >= this.need; this.falls(dt); if (won) { const d = (this.done += dt * (this.known ? 1.45 : 1)), W = WALL; this.glow = 0; this.laughs = Math.max(0, this.laughs - dt); this.eyes = d < W.ducks0 ? 0 : d < W.stops - 0.35 ? 0.86 - 0.34 * Math.max(0, Math.sin((d - W.ducks0) * 10.4)) : Math.min(1, this.eyes + dt * 2); this.rise = Math.max(0, Math.min(1, (d - W.stands) / W.up)); } else this.eyes = Math.max(0, this.eyes - dt / STILL.gone); if (this.burn) { this.burn.t += dt; if (this.burn.t >= WALL.hop) this.burn = null; } }

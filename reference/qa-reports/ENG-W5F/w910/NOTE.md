@@ -33,7 +33,8 @@ All three rounds, and doing nothing, on the guardians' frame. Page: `python3 too
 - HE LEARNS TO HIT IT BACK (W8-PITCH-1's, accepted): the second coal comes back once, off his nose, to the stone beside, lit from the blow on; later two, then three at the most (Easy: the third coal, once). The stone Pokey hit it from is red from the sparks (Normal). A rally is worth what he hit in it, also when it breaks; one from close (0.2 s) ends it, and one more. The first return comes however close it was hit.
 - For it the wall has 18 stones on Normal (18 px each, before 15 of 22): round two takes nine. Easy is 12, as before.
 - Two beside him not reached: the next comes to him, and Dot: "Hop to the light!" Not for a push held on: that is the blind thumb.
-- **Hearts: NOT where the lead wants them.** By the tests' engine, 30 plays each, Normal: quick, ordinary, child 0.00; a child who always needs 0.9 s to hop, 0.23. Shorter red (0.7 s) changed nothing and breaks the 0.9 s law. Who sees the light in time loses nothing.
+- **On Normal a coal he hit BACK that lands on Pokey costs at once** (the lead, 12:27). The first throw of a rally leaves him his second, and Easy always does. Two hearts gone in it, and he is gentler: one return at the most, no sparks, red holds 1.5 s.
+- **Hearts by the frame's own three persons (`GUARD_HANDS`), 30 plays each, the whole fight, Normal: knows it 0.0, ordinary 0.0, child 1.7 (0 to 4), nobody out of lives. Easy 0.** My first numbers (none for a child) were made with hands of my own that never dither: too kind.
 
 **Round three**
 - Pokey hops, ducks or TAPS, he copies after 0.6 s, right. Then he shows one himself, Pokey does it after him, and he gets it wrong and is proud; the stone goes all the same. Then both hit the coal on its third hop. One stone stays.
@@ -41,10 +42,13 @@ All three rounds, and doing nothing, on the guardians' frame. Page: `python3 too
 - Who has seen the talk between one and two has it in 3 s, or ends it with a tap.
 
 **The end** (`drakeEnd.ts`, W8-PITCH-1's 1 to 7, SCOUT-W7's and the lead's wishes)
-- He steps over the last stone; the white coal; a thumb that lies still lifts the pot (a late tap too; hit, it comes again, slower; the third waits, and after 9 s Dot helps); the square ring; the spark lies down under the pot; the last hop is Pokey's (after 6 s by itself).
+- He steps over the last stone; the white coal, whose light stands in the pot for 0.6 s before it hisses; a thumb that lies still lifts the pot (a late tap too; hit, it comes again, slower; the third waits, and after 9 s Dot helps); the square ring; the spark lies down under the pot; the last hop is Pokey's (after 6 s by itself).
 - He rolls the cold coal over and waits: a tap sends it back. Then his good-bye. Then Pokey's cup: "Is it for me?" A nod, no word. That picture stays.
 - About 53 s, 30 of them words. No heart can go.
 - Pokey's nod is two small dips, for there is none drawn; the pot on his back and the cup in his hand are drawn over him.
+
+**Round one, later**
+- The last stone's first coal bumps on his nose: "Ow.", and he laughs. The next one takes the stone.
 
 ## Hooks in the frame
 `guardian.ts`, `guardianPiece.ts`: `fists` (a cast keeps his punch), `steps` (sound and dust each step), `GuardHim.swings` and `.blow`, `brief`, `scene` (the last round's own end, the row's waits for it).
@@ -53,4 +57,4 @@ All three rounds, and doing nothing, on the guardians' frame. Page: `python3 too
 `round-one.webp` (both rounds' turn as well), `round-two.webp`, `round-two-missed.webp` (right held for ever), `round-three.webp`, `the-end.webp`.
 
 ## Not there
-The scene before. "Ow." in round one (he tries to hit the last one back and it bumps on his nose).
+The scene before.

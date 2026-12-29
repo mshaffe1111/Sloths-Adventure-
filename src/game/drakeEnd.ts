@@ -14,7 +14,7 @@ export const END = {
   /** Pokey stands so far before the lava's edge, the pot stands there, and there he hops to (px) */ him: 240, pot: 70, to: 174,
   /** the white coal, each time slower (s); how high it flies and where it meets him over the ground (px) */ comes: [2.4, 3, 3.6], arch: 70, meets: 128,
   /** a thumb that lies still so long is as good as none (s); a tap so late lifts it too; before that, from here on, it is a blow */ still: 0.6, late: 0.5, near: 1.2, lifts: 0.18, /** it has hung there so long (s): the pot goes up by itself, Dot helps */ hangs: 9,
-  /** all white (s); the deepest breath, and the ring; he laughs */ hiss: 1.8, breath: 1.7, laughs: 1.5,
+  /** the coal is in the pot, and its light shows, so long before it hisses (s) */ glows: 0.6, /** all white (s); the deepest breath, and the ring; he laughs */ hiss: 1.8, breath: 1.7, laughs: 1.5,
   /** the spark goes to the pot, looks back, lies down (s) */ spark: 1.4, back: 0.7,
   /** the last hop (s, px); nobody hops for so long: Dot leans on him */ hop: 0.5, up: 74, leans: 6, sits: 0.8, /** the cold coal: he pushes it, and it rolls (s); there it lies before Pokey (px); it goes back (s); he waits so long */ rolls: 1.5, lies: 44, goes: 0.7, waits: 7, /** Pokey holds it up; he nods; it goes over (s); and he has it: so long to look at (s) */ holds: 0.6, nods: 0.8, gives: 0.8, has: 3,
 } as const;
@@ -40,12 +40,12 @@ export class EndScene implements GuardScene {
     const says = (name: string) => { if (!this.said) { this.said = true; cue(name); } else { this.since += dt; if (!silent) this.spoke = true; } }, told = () => this.said && silent && (this.spoke || this.since > 1);
     if (this.part === 'steps') {
       const u = Math.max(0, Math.min(1, (this.t - END.looks) / END.steps)); if (u > 0 && this.step1 === 0) { this.out.push('leaps'); this.hop = { x0: this.x, to: E - END.him, t: 0, up: 40 }; } if (u >= 1 && this.step1 < 1) this.out.push('boom'); this.step1 = u;
-      if (this.t > END.looks + END.steps + 0.7) { this.to('white'); this.quiet = 0; this.out.push('white'); }
+      if (this.t > END.looks + END.steps + 0.3) { this.to('white'); this.quiet = 0; this.out.push('white'); }
     } else if (this.part === 'white') this.pot(dt, tap);
-    else if (this.part === 'hiss') { const t = this.t; this.white = Math.min(1, t / 0.14) * Math.min(1, Math.max(0, (END.hiss - t) / 1)); if (t > 0.3) { this.wet = 1; this.black = 1; } if (t >= END.hiss) { this.white = 0; this.to('ring'); this.out.push('breath'); } }
+    else if (this.part === 'hiss') { const t = this.t - END.glows; if (t <= 0) { if (this.coal) { this.coal.y += 150 * dt; if (this.t > 0.16) this.coal = null; } } else if (!this.wet && t <= dt * 1.5) this.out.push('hiss'); this.white = t <= 0 ? 0 : Math.min(1, t / 0.14) * Math.min(1, Math.max(0, (END.hiss - t) / 1)); if (t > 0.3) { this.wet = 1; this.black = 1; } if (t >= END.hiss) { this.white = 0; this.to('ring'); this.out.push('breath'); } }
     else if (this.part === 'ring') {
       if (this.t < END.breath) this.breath = Math.min(1, this.t / (END.breath - 0.35)); else if (!this.ring) { const m = this.mouth(); this.ring = { x: m.x - 12, y: m.y - 4, t: 0 }; this.out.push('pff'); } else this.breath = Math.max(0, this.breath - dt * 7);
-      if (this.t > END.breath + 0.7) says('ring'); if (told() && !this.lifted) { this.lifted = true; this.laughs = END.laughs; this.out.push('laughs'); this.t = 9; } if (this.lifted && this.laughs <= 0) { this.lifted = false; this.to('quiet'); }
+      if (this.t > END.breath + 0.45) says('ring'); if (told() && !this.lifted) { this.lifted = true; this.laughs = END.laughs; this.out.push('laughs'); this.t = 9; } if (this.lifted && this.laughs <= 0) { this.lifted = false; this.to('quiet'); }
     } else if (this.part === 'quiet') {
       if (this.t > 0.7) says('quiet'); this.lift = Math.max(0, this.lift - dt * 3); if (this.lift <= 0 && this.down < 1) { this.down = Math.min(1, this.down + dt / 0.5); if (this.down >= 1) this.out.push('sets'); }
       if ((this.said && this.t > 4) || this.spark > 0) { const was = Math.floor(this.spark * 4); this.spark = Math.min(1, this.spark + dt / END.spark); if (Math.floor(this.spark * 4) !== was) this.out.push('spark'); if (this.spark >= 1) this.lies += dt; if (this.lies >= END.back + 0.5 && silent) this.to('near'); }
@@ -75,7 +75,7 @@ export class EndScene implements GuardScene {
     if ((tap && (this.hangs || left <= END.late)) || -left > END.hangs) this.lifted = true; else if (!this.lifted || !this.quiet) this.lifted = this.quiet >= END.still && left < 1.3;
     this.lift = this.lifted ? Math.min(1, this.lift + dt / END.lifts) : Math.max(0, this.lift - dt / END.lifts);
     const u = Math.min(1, this.t / T); this.coal = { x: m.x + (X - m.x) * u, y: m.y + (Y - m.y) * u - 4 * END.arch * u * (1 - u) + (this.hangs ? 4 * Math.sin(this.t * 4) - 6 : 0) };
-    if (u >= 1) { if (this.lift >= 1) { this.coal = null; this.lit = true; this.lifted = false; this.to('hiss'); this.out.push('hiss'); } else this.hangs = true; }
+    if (u >= 1) { if (this.lift >= 1) { this.lit = true; this.lifted = false; this.to('hiss'); this.out.push('pat'); } else this.hangs = true; }
   }
   /** he stands where he stands, and hops when he hops */
   places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean {
