@@ -25,6 +25,14 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**10:50 AM, lane look:**
+- **9-2's "played" TAKEN BACK (10:33):** the sloppy thumb stood up to 90 s on floor 23's balcony (ledge 135 px, one hop 97). Cure: the oven's breath carries the next hop. New hash about 11:20 AM; I play it, READ-2 plays it with the sloppiest thumb. 6212df71ea stands in the base (b136f5561ac143d65815721751972f866f75936f), the new hash goes on top. Early GitHub run 52554570019 on that base, ends about 11:20.
+- **9-8:** READ-1's nearly cold read: "the best level of World 9 I have read". Two faults ordered: an open gate never shuts again (y 2721), wire gold only as far as is true (y 4591). Hash 12:30.
+- **Touch BEFORE table whole** (t-read-2 1354f3e7c1): a flick up of 40 px works everywhere; nearly every quick pull down works only on a vine. The 4 let-gos on 1-4 and 10 lost pulls on 4-10 are the live game's own.
+- **9-6 in paint, first pictures seen and shown to Matt (10:45 AM):** very good; sent back: ears under the mud, cut flowers, hazy ledge, petals off faces. 9-5: late hand's falls 6 to 3, hash 2:00 PM. Words of 9-5, 9-6, 9-7, 9-9: t-w8-pitch-1 844723a051, w9-words.md. The stopwatch find goes to 9-5; names of 9-5/9-7 are still in the old order, ENG-W5H changes them in one commit.
+- What's New 0.10.30 "Hot feet": approved. Hooks 74 of 102.
+- 3-10 at 2345fcae63 builds here; a guardian player for all bosses ordered from ENG-W6HERD. 5-10 words: t-w8-pitch-1 13e74e17b8.
+
 **10:21 AM, decided and running:**
 - **9-2 is PLAYED: 6212df71ea7be530cbf6d3e43b766f120409d47d**, first into the base (its game code = 9423ba4c92; lock 99 of 99, draw check, tsc). Running on it: stageQuality, thumb sweep 0 to 40 px.
 - **Whole list once, on the joined tree, not in each lane.** Trial tree fe132141e39b60c0dc785c40ce5bad0b82727c87 (all five): list in four parts (DIRECT-61, DIRECT-63, ENG-W5JOIN, REL-52), reds about 12:15 PM. Early GitHub run on the base with 9-2 about 11:00. Final head: GitHub's full run alone (it holds 1,498 of 1,501 test files) + lock, draw checks, hidden-code check, my plays. From my last "played" to green about 1 h 10.
