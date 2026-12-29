@@ -75,7 +75,7 @@ export interface GuardTell {
   /** he has one more (or so many) */
   got(n?: number): void;
   /** seen, heard, touched, from x. What it cost him: nothing at all while the last one is just past */
-  missed(x: number): 'heart' | 'free' | 'nothing';
+  missed(x: number, /** it costs nothing this time, whatever the count says: the round has its reason */ soft?: boolean): 'heart' | 'free' | 'nothing';
   /** now is the moment for the row's words of this name (`when: 'cue'`) */
   cue(name: string): void;
 }
@@ -131,13 +131,13 @@ export class Guardian {
   get far() { return this.part === 'end' || this.part === 'over' ? 1 : Math.min(1, (this.i + (this.part === 'seam' ? 1 : this.have / this.need)) / this.rounds.length); }
   private readonly tell: GuardTell = {
     got: (n = 1) => { if (this.part !== 'plays') return; this.have = Math.min(this.need, this.have + n); this.running = 0; this.stuck = 0; this.out.push({ what: 'got' }); },
-    missed: (x) => this.missed(x),
+    missed: (x, soft) => this.missed(x, soft),
     cue: (name) => this.speak('cue', (w) => w.cue === name),
   };
-  private missed(x: number): 'heart' | 'free' | 'nothing' {
+  private missed(x: number, soft = false): 'heart' | 'free' | 'nothing' {
     if (this.part !== 'plays' || this.safe > 0) return 'nothing';
     const C = this.count[this.i], first = this.row.firstFree !== false && !this.freed.has(this.i); C.misses++; this.tries++; this.safe = GUARD.safe; this.freed.add(this.i);
-    let cost: 'heart' | 'free' = this.hearts && !first ? 'heart' : 'free';
+    let cost: 'heart' | 'free' = this.hearts && !first && !soft ? 'heart' : 'free';
     if (cost === 'heart' && ++this.running > GUARD.mercy) { cost = 'free'; this.running = 0; }
     if (cost === 'heart') C.hearts++;
     this.out.push({ what: 'miss', x, cost }); if (first && this.hearts) this.speak('free');

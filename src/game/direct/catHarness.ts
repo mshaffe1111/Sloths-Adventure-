@@ -18,7 +18,7 @@ export const CAT_ROW: GuardianRow = {
   cast: 'lightCat', name: 'Shadow Prowler', need: 3, easyNeed: 2, end: { moments: [[1.2, 'flat'], [4.6, 'looks']], lasts: 8 },
   rounds: [{ start: 170, floor: F, room }, { start: 170, floor: F, room, comes: 'stays', need: 2 }, { start: 660, floor: F, room, comes: 'stays', need: 1, easyNeed: 1 }],
   words: [
-    { when: 'opens', round: 0, text: 'I am the dark between the threads.' }, { when: 'cue', cue: 'home', round: 0, who: 'Dot', text: 'He\'s a cat. Throw it!' }, { when: 'help', round: 0, who: 'Dot', text: 'Tap to throw. Far away from you!' }, { when: 'free', round: 0, text: 'I was aiming for the light.' },
+    { when: 'opens', round: 0, text: 'I am the dark between the threads.' }, { when: 'cue', cue: 'home', round: 0, who: 'Dot', text: 'He\'s a cat. Throw it!' }, { when: 'help', round: 0, who: 'Dot', text: 'Tap to throw. Far away from you!' }, { when: 'free', round: 0, text: 'I was aiming for the light.' }, { when: 'cue', cue: 'soft', who: 'Dot', text: 'Don\'t run after it. Let him!' },
     { when: 'opens', round: 1, text: 'I was only stretching.' }, { when: 'cue', cue: 'lit', round: 1, text: 'That one woke up. Not me.' }, { when: 'help', round: 1, who: 'Dot', text: 'Get it up on the mushroom!' },
     { when: 'opens', round: 2, text: 'This one I guard. I see everything.' }, { when: 'help', round: 2, who: 'Dot', text: 'Stand still. He\'ll wash. Then throw!' },
     { when: 'given', text: 'Fine. I touched it. Once.' }, { when: 'end', at: 5, text: 'Did anyone see that?' },
