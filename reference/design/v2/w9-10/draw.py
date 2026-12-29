@@ -78,9 +78,10 @@ def two():
     drake('plays'); wall(10); ground('stones'); pokey(103, 0, 'tap')
     way('M258 -262 C220 -300 180 -240 162 -80'); way('M170 -62 C220 -120 270 -110 300 -60'); coal(160, -58)
 def three():
-    drake('laughs'); wall(4); ground('firm'); pokey(18, 0)
-    P('<g opacity=".28">'); pokey(112, 0, 'tap'); P('</g>')
-    spark(112, -40); way('M100 -6 C80 -60 50 -60 30 -8'); coal(168, -46, lab='2'); coal(262, -128, lab='1'); way('M172 -50 C190 -100 220 -130 258 -130')
+    P('<g transform="translate(0,-34)">'); drake('laughs'); P('</g>')
+    wall(3); ground('firm'); pokey(60, -58); P('<ellipse cx="60" cy="-3" rx="24" ry="5" fill="#111" opacity=".45"/><ellipse cx="480" cy="-6" rx="110" ry="8" fill="#111" opacity=".45"/>')
+    P('<g transform="translate(262,-86) rotate(-28)"><rect x="-33" y="-11" width="66" height="21" rx="6" fill="#6b6b6b" stroke="#222" stroke-width="3"/></g>')
+    coal(170, -17); spark(-6, -10)
 def end():
     ground('firm'); drake('near', 0); wall(1); pokey(96, 0, 'pot'); coal(96, -190, 24, True); way('M234 -212 C210 -290 130 -290 100 -218'); spark(46, -10)
 
@@ -96,10 +97,10 @@ def panel(px, py, w, h, x0, foot, f, title, text):
 W, H = 1250, 1345
 P(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" font-family="Helvetica, Arial, sans-serif"><rect width="{W}" height="{H}" fill="#f2f2f2"/>')
 P('<text x="25" y="36" font-size="22" font-weight="700">9-10, gray. Upright: 440 px of the world across, Pokey 89 tall. Dotted: the coal’s way, not drawn in the game</text>')
-U = [(one, '1. The wall', ['One coal back,', 'one stone less.', 'The wall sinks.']), (nothing, 'Pokey does nothing', ['Two eyes come up.', 'He does nothing, too.', 'Pokey moves: gone.']), (two, '2. The floor', ['Don’t let it land', 'on my stone! Black', 'holds, pale sinks.']), (three, '3. Two coals', ['I hit 1 and hop off.', 'The spark does what I', 'did: it hits 2.']), (end, 'The last one', ['White, slow. Thumb off.', 'He holds up the pot.', 'The fire goes in.'])]
+U = [(one, '1. The wall', ['One coal back,', 'one stone less.', 'The wall sinks.']), (nothing, 'Pokey does nothing', ['Two eyes come up.', 'He does nothing, too.', 'Pokey moves: gone.']), (two, '2. The floor', ['Don’t let it land', 'on my stone! Black', 'holds, pale sinks.']), (three, '3. Your turn', ['I hop. He hops, too.', 'BOOM: a stone falls.', 'Mine, his, ours.']), (end, 'The last one', ['White, slow. Thumb off.', 'He holds up the pot.', 'The fire goes in.'])]
 for i, (f, t, s) in enumerate(U): panel(25+i*243, 82, 440, 950, -36, 610, f, t, s)
 P('<text x="25" y="672" font-size="22" font-weight="700">Sideways: the same room, the same numbers, more of him</text>')
-L = [(one, '1. The wall', ['He thinks nobody sees him: his spikes, his tail.']), (two, '2. The floor', ['His head is over it now. He laughs, and it spills.']), (three, '3. Two coals', ['The floor is firm again. Pale: where Pokey stood when he hit.']), (end, 'The last one', ['One stone is left. He just steps over it.'])]
+L = [(one, '1. The wall', ['He thinks nobody sees him: his spikes, his tail.']), (two, '2. The floor', ['His head is over it now. He laughs, and it spills.']), (three, '3. Your turn', ['He is much too big to copy a sloth behind a wall.']), (end, 'The last one', ['One stone is left. He just steps over it.'])]
 for i, (f, t, s) in enumerate(L): panel(25+(i % 2)*608, 715+(i//2)*322, 1170, 520, -260, 440, f, t, s)
 P('</svg>')
 print('<!doctype html><meta charset="utf-8"><body style="margin:0">' + ''.join(out))
