@@ -176,6 +176,7 @@ export class LampRoadPiece implements StagePiece {
         if (!p.grounded || Math.abs(p.vx) > 60) this.moves = this.t;
         if (this.t - this.moves < 0.3) { n.r.next = this.t + dt * 1.5; this.waited += dt; }
       }
+      if (n.s.stream) this.climbing(n, dt, host);
       const s = n.s, cold = s.lamps.filter((l, k) => !l.petal && n.r.lit[k] < 0), sure = this.fires.list.filter((q) => q.past && cold.some((l) => q.x > l.x && catches(l, s.floor, q.spec))).length;
       // (a wick that hangs high: the next one waits till this one has shown him that it goes by under it. Else it is on its way at his legs while he gets up on the stone)
       const high = !!s.rounds || cold.some((l) => l.wick > 0), flying = this.fires.list.filter((q) => high || !q.past).length + (sure >= cold.length ? 1 : 0), had = n.r.acts.length, queued = n.r.queue.length, asked = n.r.asked, throws = stepStand(n.s, n.r, this.t, flying, act, host.easy);
@@ -223,6 +224,16 @@ export class LampRoadPiece implements StagePiece {
       if (s.behind !== undefined && back !== this.over.back) this.over = { back, t: 0 };
     }
   }
+  /** UNDER FIRE: is a step asked of him now, or will be as soon as what is on its way has lit its lamp? Then the dark waits */
+  private climbing(n: { s: LampStand; r: StandRun }, dt: number, host: PieceHost) {
+    const s = n.s, up = host.player.grounded ? host.player.y : this.stood, cold = s.lamps.filter((l, k) => !l.petal && n.r.lit[k] < 0), from = (l: Lamp) => (['low', 'high'] as const).some((kind) => catches(l, s.floor, { kind, y: up, side: 1 })), here = cold.filter(from), wants = here.every((l) => this.fires.list.some((q) => q.phase !== 'gone' && q.x > l.x && catches(l, s.floor, q.spec)));
+    // (nor is one thrown at the height he has just left: it would come at his knees)
+    if (!host.player.grounded && Math.abs(host.player.vx) > 60) n.r.next = Math.max(n.r.next, this.t + dt * 3);
+    if (!cold.length || !wants) { if (this.held > 0) n.r.next = Math.max(n.r.next, this.t + ROAD.stands); this.held = 0; return; }
+    if (here.length || this.fires.list.some((q) => q.phase !== 'gone')) this.held = 0.001; else this.held += dt;
+    if (this.held < ROAD.climbs) n.r.next = Math.max(n.r.next, this.t + dt * 1.5); else if (s.throws[n.r.turn % s.throws.length] === 'low') n.r.turn++;
+  }
+  private held = 0;
   /** when the last lamp burnt, and he saw who it is (-1: not yet) */
   private seenAt = -1;
   /** which side whoever throws is on, and how long since it leapt over him to there (s) */

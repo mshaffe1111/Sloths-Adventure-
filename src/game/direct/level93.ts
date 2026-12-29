@@ -1,6 +1,6 @@
 /**
  * 9-3 "EMBER CANOPY", the whole level in gray (ENG-W9FIRE; w9-picks.md, CORRECTED; Matt's pick: Ninja Gaiden Shadow). A toy till it is judged: `window.__play('9-53')` or `?fixture=level93`, DEV only; its page: build.py --toy w93.
- *   1 one ember on top: tap, he is under it     2 on top, below, on top     3 THE FORK: from the top he hops to the higher branch, from below he drops to the lower
+ *   1 one ember on top: tap, he is under it     2 on top, below     3 THE FORK, his choice: from the top he hops to the higher branch, short and hot, from below he drops to the lower, long and quiet
  *   4 THE STUMP: it stands across the top, and below a spark comes: he waits a moment on black bark, and it ticks     5 over, under, over, over, under
  *   6 THE BRANCH HAS KNEES: it is a stick insect, stiff with fright; an ember that runs past him to its tail tickles it, and it takes a step over the fire with him
  *   7 a longer one, with a leaf on its head. Sparks rain out of the high leaves: it opens the leaf over the end of its back, and there he is dry; and embers as before     8 the next branch burns, and it is too afraid: eyes shut. He goes
@@ -28,10 +28,10 @@ export const S93 = {
   ahead: 470, /** ... and it glows from so much further on (px): 0.9 s and more before it is at him, however he comes */ glows: 40,
   /** (where two meet in one trunk he walks on over it, and may stop on it, 14 px apart, as from rock to branch, never over 20: the wood is drawn whole there; READ-2 sank through it, 12-27) */ /** (and three columns of rock between the branches, each with a flag: no flag stands on a branch, for Down means something else at a flag. The lead, 12-27: no more than 2,300 px between two) */ k1: [1414, 1516], k2: [3520, 3626], k3: [4434, 4546],
   /** (THE LAVA BEGINS BEYOND THE FIRST COLUMN, over 1,300 px from where he starts: till there low ground lies under the first branch, so far down that he hangs and walks between them, and comes up again with a hop: the first tap, over and under, is learned with ground beneath him; the lead, 12-28) */ low1: [610, 1414, 984],
-  b1: [610, 1414], b2: [1530, 2640], hi: [2690, 3330], lo: [2600, 3380], /** a stub of a branch, half way up from the lower one */ stub: [3404, 3510, 838], b3: [3640, 4420], stump: [4150, 4206], b4: [4560, 6176], end: 6196,
-  /** the snail lies on the lower way of the fork: seen from the higher one, his who takes the lower; the fire there runs along the underside, never where it is (the lead, 12-28: that way asked nothing) */ snail: 3180,
+  b1: [610, 1414], b2: [1530, 2640], hi: [2690, 3330], lo: [2600, 3388], /** a stub of a branch, half way up from the lower one: at the end of that he is stopped, and a tap or a flick is a hop up it */ stub: [3404, 3510, 838], b3: [3640, 4420], stump: [4150, 4206], b4: [4560, 6176], end: 6196,
+  /** the snail lies on the lower way of the fork: seen from the higher one, his who takes the lower; the fire there runs along the underside, never where it is (the lead, 12-28: that way asked nothing); so near its beginning that both roads show what lies on them before he takes one */ snail: 2810, /** ... from here on the picture holds both, about two seconds before the end of this branch */ looks: [1960, 2690, 2980],
   /** THE SECOND HALF: rock, a stick insect over the fire, rock, the one with the leaf, rock, the burning branch, rock, the one with the leaf again (`sB2`: its tail), rock with the flame, the fire, rock with the door */
-  r1: [6196, 6500], sA: [6518, 6868], r2: [7446, 7772], sB: [7790, 8170], r3: [9644, 10008], b5: [10022, 11968], r4: [11988, 12408], sB2: 12426, r5: [13944, 14508], sC: [14526, 14950], r6: [14968, 15714], flame: 14452, door: 15188, width: 15664,
+  r1: [6196, 6500], sA: [6518, 6868], r2: [7446, 7772], sB: [7790, 8170], r3: [9644, 10008], b5: [10022, 11968], r4: [11988, 12408], sB2: 12426, r5: [13944, 14508], sC: [14526, 14906], r6: [14924, 15714], flame: 14452, door: 15188, width: 15664,
   /** WHERE DO I WAIT: a stump across the top of the burning branch, half way */ stump5: [11400, 11456], /** the hole in the rock at its end */ hole5: 12100,
 } as const;
 const T = S93;
@@ -66,12 +66,13 @@ export function level93Layout(s: Setting): DirectLayout {
         emberBranch: {
           // (one rolls down to the branch's very end as he comes, and there the first piece of bark turns black, ticks, and falls: he sees what black is before he stands on it)
           falls: { branch: 0, piece: 0, near: 300 },
-          tells: WORDS_93.description, lava: T.lava, flame: { x: T.flame, floor: T.y, up: 236, edge: T.r5[1] },
+          tells: WORDS_93.description, lava: T.lava, looks: { from: T.looks[0], to: T.looks[1], x1: T.looks[2], y0: T.high - 150, y1: T.low + 130 }, flame: { x: T.flame, floor: T.y, up: 236, edge: T.r5[1] },
           embers: [
             { branch: 0, side: 1, from: 860, to: 640, ahead: 690 }, asks(ember(0, 1, 910, 760)),
-            asks(ember(1, 1, 1640, 1560)), ember(1, -1, 1960, 1560), ember(1, 1, 2180, 1560),
-            // (the fork: over the higher branch they roll on top, along the lower one from below)
-            ember(2, 1, 2790, 2700), ember(3, -1, 2790, 2610),
+            // (none in the last second and a half before the fork: HE chooses, not the last ember; READ-1 and the lead, 12-28)
+            asks(ember(1, 1, 1640, 1560)), ember(1, -1, 1960, 1560),
+            // (THE FORK IS A CHOICE: the higher road is short and hot, over and at once under, with five petals; the lower one longer and quiet, one from below that asks nothing of who runs, and the snail)
+            ember(2, 1, 2700, 2700), ...(s === 'easy' ? [] : [ember(2, -1, 2700 + TWO, 2700)]), ember(3, -1, 2790, 2610),
             // (the stump: one out of it along the top; then one from below, there about as long after him as black bark holds)
             { branch: 4, side: 1, from: T.stump[0] - 20, to: 3660, ahead: 470 }, { branch: 4, side: -1, from: 4410, to: 3660, ahead: 610 },
             ...comes93(s).five.map(([side, at], i) => (i ? ember(5, side, at, 4580) : asks(ember(5, side, at, 4580)))),
@@ -85,7 +86,7 @@ export function level93Layout(s: Setting): DirectLayout {
         },
       }),
       beat('2 below as well', 1520, 2640, { floors: [leaves(1660, 2540, T.y)], clawRoots: [branch(T.b2, T.y)], petals: petals(2090) }),
-      beat('3 the fork', 2640, 3500, { floors: [leaves(2860, 3260, T.high), { x0: T.stub[0], x1: T.stub[1], y: T.stub[2], thin: 26, style: 'moss_stone' }], clawRoots: [branch(T.hi, T.high), branch(T.lo, T.low)], petals: [{ x: 2980, floor: T.high, n: 1 }, { x: 3060, floor: T.high, n: 1 }, { x: 2980, floor: T.low, n: 1 }, { x: 3060, floor: T.low, n: 1 }], finds: [{ x: T.snail, floor: T.low, id: 'w9_snail' }] }),
+      beat('3 the fork', 2640, 3500, { floors: [leaves(2860, 3260, T.high), { x0: T.stub[0], x1: T.stub[1], y: T.stub[2], thin: 26, style: 'moss_stone' }], clawRoots: [branch(T.hi, T.high), branch(T.lo, T.low)], petals: [2860, 2920, 2980, 3135, 3290].map((x) => ({ x, floor: T.high as number, n: 1 })).concat([{ x: 3080, floor: T.low, n: 1 }]), finds: [{ x: T.snail, floor: T.low, id: 'w9_snail' }] }),
       beat('4 the stump', 3500, 4480, { flags: [flag(3573, T.y), flag(4490, T.y)], floors: [leaves(3700, 4110, T.y), rock(...T.k2), rock(...T.k3)], clawRoots: [{ ...branch(T.b3, T.y), stumps: [{ x0: T.stump[0], x1: T.stump[1], up: 190 }] }], petals: petals(4330) }),
       beat('5 over, under, over, over, under', 4480, 6176, { floors: [leaves(4666, 6046, T.y)], clawRoots: [branch(T.b4, T.y)], petals: petals(6090) }),
       beat('6 it has knees', 6176, 7680, { petals: petals(7650), floors: [rock(...T.r1), rock(...T.r2), leaves(6560, 7412, T.y)], flags: [flag(6290, T.y), flag(7542, T.y)], clawRoots: [alive(T.sA)], sticks: [{ branch: 6, alone: true, tells: WORDS_93.description, steps: ['under', 'over', 'under', 'over', 'under'] /* (one tap for each: two on one side come on the second ride. Here his thumb lay still for 4.3 s over them, 12-28) */ }] }),
@@ -93,11 +94,11 @@ export function level93Layout(s: Setting): DirectLayout {
       beat('7 it shares its leaf', 7680, 10008, {
         petals: petals(9700, 9900), hearts: [{ x: 9960, floor: T.y }],
         floors: [rock(...T.r3), leaves(7832, 8000, T.y), leaves(8000, 9732, T.y, T.rains)], flags: [flag(9760, T.y)], clawRoots: [alive(T.sB)],
-        sticks: [{ branch: 7, leaf: true, tells: WORDS_93.description, steps: ['under', 'over', 'hat', 'under', 'both', 'under', 'under', 'both', 'under', 'over', 'under', 'over', 'under'], next: { dares: T.b5[0] + 200, lands: T.r4, x: T.sB2, steps: ['under', 'both', 'under', 'tail', 'under', 'over', 'both', 'under', 'tail', 'under'] } }],
+        sticks: [{ branch: 7, leaf: true, tells: WORDS_93.description, steps: ['under', 'over', 'hat', 'under', 'tail', 'under', 'both', 'under', 'under', 'tail', 'under', 'over', 'under'] /* (the leaf at her head, then at her tail: he runs back to it between two embers. Ten taps on one spot were the dullest twenty seconds; READ-1 and the lead, 12-28) */, next: { dares: T.b5[0] + 200, lands: T.r4, x: T.sB2, steps: ['under', 'both', 'under', 'tail', 'under', 'over', 'both', 'under', 'tail', 'under'] } }],
       }),
       beat('8 he goes first', 10008, 11978, { petals: petals(11920), floors: [leaves(10208, 11100, T.y), leaves(11100, 13984, T.y, T.rains)], clawRoots: [{ ...branch(T.b5, T.y), stumps: [{ x0: T.stump5[0], x1: T.stump5[1], up: 190 }] }] }),
       beat('9 it dares', 11978, 13934, { petals: petals(12330), floors: [rock(...T.r4)], flags: [flag(12040, T.y)] }),
-      beat('10 the pot, and who comes', 13934, T.width, { petals: petals(14160), floors: [rock(...T.r5), rock(...T.r6), leaves(T.r5[1] + 5, T.r6[0] + 65, T.y)], flags: [flag(T.r5[0] + 110, T.y)] /* (none by the door: its word stood on the door's; the lead, 12-27) */, clawRoots: [alive(T.sC)], sticks: [{ branch: 9, steps: [], leaf: true, comes: { on: BRANCH_MOMENTS.hiss, was: 1 } }] }),
+      beat('10 the pot, and who comes', 13934, T.width, { petals: petals(14160), floors: [rock(...T.r5), rock(...T.r6), leaves(T.r5[1] + 5, T.r6[0] + 65, T.y)], flags: [flag(T.r5[0] + 110, T.y)] /* (none by the door: its word stood on the door's; the lead, 12-27) */, clawRoots: [alive(T.sC)], sticks: [{ branch: 9, steps: [], leaf: true, comes: { on: BRANCH_MOMENTS.sure, was: 1 } /* (she sets off as the drop falls that he will catch: after the hiss nobody waits for her long) */ }] }),
     ],
   };
 }

@@ -362,6 +362,8 @@ export interface GestureEnv {
   branch?(): BranchSide | null;
   /** [ENG-W9FIRE] nothing comes at him on that side: a thumb that only lies there may be about to steer, and turns him no sooner than it lifts */
   calm?(): boolean;
+  /** ... or one glows or comes that will be at him in a while: a press now is about it, however long it is held */
+  comes?(): boolean;
   /** [ENG-W9FIRE] he is where a pull down is as quick as a flick up (pullThumb.ts) */
   pulls?(): boolean;
   /** he holds a wall of a hall he dug (dugHall.ts): the way on lies round its foot and along its roof as often as up it, so a plain push sideways counts (sidePush) */
@@ -652,7 +654,7 @@ export class TouchGestures {
     for (const o of this.fingers.values()) if (this.grips(o, t)) this.hold(o);
     this.pickRole(f, x, y);
     this.fingers.set(id, f); this.pt.down(id, x, y, t); // [ENG-W9FIRE]
-    const side = this.side(), way = this.bt.down(id, x, y, t, f.role === 'action', side); if (side && f.role === 'action') { f.jabT = -1e9; this.says(way); return; } // [ENG-W9FIRE]
+    const side = this.side(), way = this.bt.down(id, x, y, t, f.role === 'action', side, !!this.env?.comes?.()); if (side && f.role === 'action') { f.jabT = -1e9; this.says(way); return; } // [ENG-W9FIRE]
     // the action finger punches as it lands (CT-17); a flick or swipe takes it back within the jab's wind-up (jabMoved)
     if (f.role === 'action') {
       f.jabT = t;

@@ -12,7 +12,7 @@ import type { FirePiece } from './pieces/firePiece.ts';
 import { LampRoadPiece } from './pieces/lampRoadPiece.ts';
 import { PHYS } from './physics.ts';
 import type { RealPlay } from './realPlay.ts';
-import { handFor, WHO, won } from '../../tools/difficulty/fireHands.ts';
+import { handFor, WHO, won, type Who } from '../../tools/difficulty/fireHands.ts';
 
 const SETS = ['normal', 'easy'] as const, F = S94.floor, BLOCK = 2, CORDS = 3, SAYS = 4, RING = 5, STAIR = 6, SHOWS = 7, FIVE = 8, ROADS = { normal: stands94('normal'), easy: stands94('easy') };
 type Set = (typeof SETS)[number];
@@ -237,9 +237,14 @@ test('THE STAIR: each step lights its own lamp and no other, in whichever order 
   const s = ROADS.easy[STAIR], ups = [0, 60, 120]; assert.deepEqual(ups.map((up) => s.lamps.map((l) => catches(l, s.floor, { kind: 'high', y: s.floor - up, side: 1 }))), [[true, false, false], [false, true, false], [false, false, true]]);
   for (const set of SETS) for (const order of [[2, 0, 1], [0, 1, 2]]) { const o = road(set); at(o, STAIR); for (const k of order) { o.r.stand(k === 0 ? s.x0 + 20 : k === 1 ? 7530 : 7640, s.floor - ups[k]); let n = 0; while (o.R.runs[STAIR].lit[k] < 0 && n++ < 330) answers(o); assert.ok(o.R.runs[STAIR].lit[k] >= 0, `${set}, step ${k + 1}`); } assert.equal(o.R.fires.log.filter((q) => q.what === 'touch').length, 0); }
 });
-test('UNDER FIRE, on Normal: on the stair they do not wait for him, one every so often wherever the last one is; on Easy the next waits till this one has gone by', () => {
-  const beats = (set: Set) => { const o = road(set); o.r.safe = true; at(o, STAIR); const g: number[] = []; let most = 0; for (let i = 0; i < 300 && !o.R.runs[STAIR].done; i++) { answers(o); most = Math.max(most, o.R.fires.list.length); } for (const e of o.R.fires.log) if (e.what === 'glow') g.push(e.t); return { gaps: g.slice(1).map((t, i) => t - g[i]), kinds: new Set(o.R.fires.log.map((e) => e.kind)), most }; };
-  const n = beats('normal'), e = beats('easy'), s = ROADS.normal[STAIR].stream!; assert.ok(n.gaps.length >= 5 && n.gaps.every((g) => Math.abs(g - s) < 0.06), n.gaps.map((g) => g.toFixed(2)).join()); assert.equal(n.kinds.size, 2); assert.ok(n.most >= 2); assert.equal(e.most, 1); assert.deepEqual([...e.kinds], ['high']);
+test('UNDER FIRE, on Normal: on the step whose lamp is cold they come one every so often, two in the air at once; but NONE IS THROWN WHILE A STEP IS ASKED OF HIM, nor while he hops across to one: who does the right thing is never touched for it (a high one had him in the air there; the lead, 12-28); on Easy the next waits till this one has gone by; planted', () => {
+  const s = ROADS.normal[STAIR], plays = (who: Who, set: Set, holds = true) => {
+    const o = road(set), hand = handFor(who), asked: string[] = []; o.r.safe = true; at(o, STAIR, s.x0 + 4); if (!holds) (o.R as unknown as { climbing: () => void }).climbing = () => {}; let most = 0, n = 0, glows = 0, t0 = -1, close = Infinity;
+    while (!o.R.runs[STAIR].done && n++ < 30 * 60) { const run = o.R.runs[STAIR], p = o.r.p, from = p.y, air = !p.grounded && Math.abs(p.vx) > 60, cold = s.lamps.filter((_, k) => run.lit[k] < 0), reach = cold.some((l) => (['low', 'high'] as const).some((kind) => catches(l, s.floor, { kind, y: from, side: 1 }))); o.r.frame(hand(o.r.e as never)); most = Math.max(most, o.R.fires.list.filter((q) => q.phase !== 'gone').length); const g = o.R.fires.log.filter((q) => q.what === 'glow'); if (g.length > glows) { glows = g.length; if (t0 >= 0) close = Math.min(close, g.at(-1)!.t - t0); t0 = g.at(-1)!.t; if (air) asked.push('in the air'); if (p.grounded && !reach && o.R.fires.list.filter((q) => q.phase !== 'gone').length > 1) asked.push('one more while a step is asked'); } }
+    return { done: o.R.runs[STAIR].done, touched: o.R.fires.log.filter((q) => q.what === 'touch').length, most, asked, close };
+  };
+  let two = 0; for (const who of ['child', 'late', 'matt'] as const) { const q = plays(who, 'normal'); assert.ok(q.done, who); assert.deepEqual([q.touched, q.asked], [0, []], who); assert.ok(q.close > s.stream! - 0.06, `${who}: ${q.close}`); two = Math.max(two, q.most); const e = plays(who, 'easy'); assert.ok(e.done && e.most === 1, `Easy, ${who}: ${e.most}`); } assert.ok(two >= 2, 'it is under fire still');
+  assert.ok((['child', 'late', 'matt'] as const).some((who) => { const q = plays(who, 'normal', false); return q.touched > 0 || q.asked.length > 0; }), 'planted');
 });
 test('THE STAIR NEVER LIGHTS ITSELF, on Normal: who stands still on its ground has a lamp for each two hearts, as at every other place, and never the three for two', () => {
   const o = road('normal'); at(o, STAIR, 7470); const p = o.r.p, lit: number[] = []; let hits = 0, hp = p.hp, n = 0, was = 0; while (lit.length < 3 && n++ < 30 * 60) { o.r.frame({}); if (p.hp < hp) hits++; hp = p.hp = 5; o.r.died = false; const k = o.R.runs[STAIR].lit.filter((t) => t >= 0).length; if (k > was) { lit.push(hits); was = k; } }

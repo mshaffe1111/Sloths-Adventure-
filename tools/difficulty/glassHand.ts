@@ -14,7 +14,7 @@ export class GlassHand {
   readonly G: TouchGestures; private on = false; private x = 0; private y = 0; private way = ''; private lift = 0; private n = 0; private back = 0; private slides = 0; private pull: Array<[number, number]> | null = null; private pulled = false;
   constructor(private readonly inp: InputEngine, private readonly how: Style, private readonly w = 390, private readonly h = 844, /** he holds right for ever, and taps with the other thumb (fireHands.ts `stubborn`) */ private readonly held = false) {
     this.G = new TouchGestures({ move: (d) => inp.triggerTouchMove(d), duck: (q) => inp.triggerTouchDuck(q), pull: (home) => inp.triggerPull(home), jumpPress: (l, s) => inp.triggerTouchUp(l ?? 0, undefined, s ?? 0), jumpRelease: () => inp.releaseTouchUp(), punch: (q) => inp.triggerTouchPunch(q), punchCancel: () => inp.triggerTouchPunchCancel(), kick: (d) => inp.triggerTouchKick(d ?? 0), mega: () => inp.triggerTouchMega(), climb: (d) => inp.triggerTouchClimb(d), feedback() {}, branch: (q) => inp.triggerBranch(q) },
-      () => w, { assist: () => true, air: () => inp.airJumpReady, refined: () => true, kickNear: () => inp.kickNear, onVine: () => inp.onVine, onRope: () => inp.onRope, branch: () => inp.branchSide, pulls: () => inp.pulls, calm: () => !inp.branchHot });
+      () => w, { assist: () => true, air: () => inp.airJumpReady, refined: () => true, kickNear: () => inp.kickNear, onVine: () => inp.onVine, onRope: () => inp.onRope, branch: () => inp.branchSide, pulls: () => inp.pulls, calm: () => !inp.branchHot, comes: () => inp.branchComes });
     inp.source = 'gesture'; inp.pressing = () => this.G.presses(this.now); inp.pullHeld = () => this.G.pullHeld(); inp.pullBegins = () => this.G.pullBegins(this.now);
   }
   private now = 0;

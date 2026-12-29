@@ -300,9 +300,13 @@ export interface StagePiece {
   /** he ducks now by himself, thumb or none (7-4's first hanging club: so he has seen how) */
   ducksHim?(): boolean;
   /** [ENG-W9FIRE] he stands before a step of this piece's: a tap here is a hop */
-  tapHops?(p: { x: number; y: number }): boolean;
+  tapHops?(p: { x: number; y: number; grounded?: boolean }): boolean;
   /** [ENG-W9FIRE] one comes at him, on the side of his branch he is on */
-  comesAt?(host: PieceHost): boolean;
+  /** ENG-W9FIRE: he has turned out of the way of what comes along side `to` of his branch (1: on top), and it has yet to go by: a tap that would bring him back there is kept till it has */
+  keepsHim?(host: PieceHost, to: 1 | -1): boolean;
+  /** ENG-W9FIRE: he is about to come onto a branch, and something comes along its top: a tap is heard already, and he goes under as he comes to it */
+  nearBranch?(host: PieceHost): boolean;
+  comesAt?(host: PieceHost, /** within so long (s); its own measure if not said */ soon?: number): boolean;
   /** [ENG-W9FIRE] one comes at his head, or will as he lands */
   wantsDuck?(host: PieceHost): boolean;
   /** [ENG-W9FIRE] a pull down is as quick here as a flick up (pullThumb.ts) */

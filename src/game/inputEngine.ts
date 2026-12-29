@@ -75,6 +75,8 @@ export class InputEngine {
   private branchAsk: BranchSide | 'stay' | 'drop' | null = null;
   /** the engine says, every step: something comes at him on the side he is on */
   public branchHot = false;
+  /** ... or glows, or comes, and will be at him in a while: a press now is about that one */
+  public branchComes = false;
   /** the recogniser: a finger lies on the glass whose tap or swipe may yet come */
   public pressing: (() => boolean) | null = null;
   /** [ENG-W9FIRE] the engine says, every step: he is where a pull down is as quick as a flick up (pullThumb.ts) */

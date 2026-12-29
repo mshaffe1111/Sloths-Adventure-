@@ -55,7 +55,7 @@ export const STICK = {
   /** not met yet: every so often (s), for so long (s), an eye opens and a foot shifts so far (px) */
   stirs: { every: 1.5, s: 0.6, foot: 26 },
   /** its head, its tail, and the edge of a rock it comes to: he stops so far before the end (px) while nothing lies beyond */
-  brink: 14,
+  brink: 14, /** ... and a flick there is a hop on the spot, and he comes down on her again, unless the next foothold is no further than this (px): a hop's reach (READ-1, 12-28: a flick at her head threw him into the fire) */ hop: 130,
   /** from the ground to its tail, and from its head to the ground at last, no more than this (px): he runs over it, and no hop is asked */
   gap: 24,
   /** the rain: each spark glows in the leaves so long (s), they set off within so long of each other (s), fall so fast (px/s), so far from each other (px) */
@@ -67,7 +67,7 @@ export const STICK = {
   /** afraid, then brave: it keeps so far behind him (px), lies so high on the branch (px), and does as he does: he goes under one that comes on top, and it pulls itself up out of its way, so high (px), goes at most so fast (px/s); over his head it goes so high (px) and so fast (px/s) */
   behind: 82, lies: 36, pulls: 78, creeps: 460, over: 128, hurries: 430,
   /** the leaves it hangs from are so high over its back, and it is out of sight in them so much higher (px); it climbs up when he is so far past its head (px), in so long (s), and lets itself down in so long (s) */
-  leaves: 112, hides: 98, past: 90, climb: 0.8, down: 1,
+  leaves: 112, hides: 98, past: 90, climb: 0.8, down: 0.65,
 } as const;
 export interface Stick { k: number; phase: 'waits' | 'ember' | 'giggles' | 'steps' | 'back' | 'home' | 'afraid' | 'creeps' | 'over' | 'climbs' | 'up' | 'down'; t: number; hits: number; /** px it has gone from where it was laid */ dx: number; from: number; /** px it hangs over its place */ lift: number; /** he has been off it so long (s) */ off: number;
   /** on Easy nothing costs a heart; what each of its two rides has cost him */ easy: boolean; lost: [number, number];

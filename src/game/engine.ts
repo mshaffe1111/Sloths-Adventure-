@@ -695,6 +695,8 @@ export class GameEngine {
   }
   /** ... the side a thumb asked for while he was still going round, and: he has only just been let off going */
   private clawNext: 'top' | 'under' | null = null;
+  /** ... a tap before he is on the branch: how long it is still kept (s) */
+  private clawLater = 0;
   private clawBack = false;
   /** he stands on it with no Down held: the next is a new one, and takes him under at once */
   private clawFresh = false;
@@ -2839,7 +2841,7 @@ export class GameEngine {
       // [ENG-W9FIRE] (before anything flies: a pull counts from this very step on)
       { const ask = this.pieces.some((q) => q.quickDown?.()) /* (the one condition: take it away, and down is as quick everywhere he stands or falls) */, on = ask && !p.climbing && !p.isVineSwinging && !p.hanging && !p.swim && this.inputGrace <= 0, took = this.input.takePull?.(), pull = took === 'home' ? this.pieces.some((q) => q.wantsDuck?.(this.pieceHost)) : !!took; this.input.pulls = on;
         if (stepPull(this.pullDuck, dt, { pull: on && pull, hop: !on || !!this.input.state.jumpPressed, grounded: p.grounded, held: !!this.input.pullHeld?.(), comes: this.pieces.some((q) => q.ducksHim?.()) })) p.ducking = true; }
-      stepPieces(this.pieces, dt, this.pieceHost); this.input.branchHot = !!this.input.branchSide && this.pieces.some((q) => q.comesAt?.(this.pieceHost)); // [ENG-W9FIRE]
+      stepPieces(this.pieces, dt, this.pieceHost); this.input.branchHot = !!this.input.branchSide && this.pieces.some((q) => q.comesAt?.(this.pieceHost)); this.input.branchComes = this.input.branchHot || (!!this.input.branchSide && this.pieces.some((q) => q.comesAt?.(this.pieceHost, 3))); // [ENG-W9FIRE]
       // (ENG-SWIM: he shakes himself dry: a moment a line may wait on, Dot's, who is beside him)
       if (this.openW && this.openW.shakeT >= 0 && !this.moments.includes(WATER_SHAKE)) this.moments.push(WATER_SHAKE);
       this.humStep();
@@ -7325,10 +7327,12 @@ export class GameEngine {
       const on = p.grounded ? this.clawRoots.find((r) => isTop(r, this.standingOnId)) : undefined;
       this.clawHeld = on && inp.down && !this.inputGrace ? this.clawHeld + dt : 0;
       // [ENG-W9FIRE] (a step between two branches: the tap that was the answer all along is a hop up it)
-      const step = !on && p.grounded && !this.inputGrace && this.pieces.some((q) => q.tapHops?.(p)); if (step && this.branchTap()) { const way = inp.left ? -1 : 1; Object.assign(p, { grounded: false, facing: way, vx: way * 230, vy: -PHYS.jumpV * 0.9, squashX: 0.8, squashY: 1.25 }); this.standingOnId = -1; this.launched = true; this.airDrive = { drive: way, lean: true }; sound.playJump(); return false; }
+      const step = p.grounded && !this.inputGrace && this.pieces.some((q) => q.tapHops?.(p)); if (step && this.branchTap()) { const way = inp.left ? -1 : 1; Object.assign(p, { grounded: false, facing: way, vx: way * 230, vy: -PHYS.jumpV * 0.9, squashX: 0.8, squashY: 1.25 }); this.standingOnId = -1; this.launched = true; this.airDrive = { drive: way, lean: true }; sound.playJump(); return false; }
       // [ENG-W9FIRE] (a branch a tap flips him on: the tap is its own there, never a punch)
-      const tapped = !!on?.tap && !this.inputGrace && (this.branchTap() || ask === 'under' || this.clawNext === 'under');
-      this.clawNext = null; if (on?.tap && !this.inputGrace) this.input.branchSide = 'top';
+      const wants = !!on?.tap && !step && !this.inputGrace && (this.branchTap() || ask === 'under' || ((this.clawNext === 'under' || this.clawLater > 0) && ask !== 'top' && ask !== 'stay')), keeps = wants && this.pieces.some((q) => q.keepsHim?.(this.pieceHost, -1)), tapped = wants && !keeps;
+      this.clawNext = keeps ? 'under' : null; if (on?.tap && !step && !this.inputGrace) this.input.branchSide = this.clawNext ?? 'top';
+      // [ENG-W9FIRE] (the star shows, and he is not on the branch yet: his tap is kept till he is. READ-1, 12-28: star and ember ask the same answer)
+      if (on || ask === 'top' || ask === 'stay') this.clawLater = 0; else { const near = !step && !this.inputGrace && this.pieces.some((q) => q.nearBranch?.(this.pieceHost)); this.clawLater = near ? Math.max(0, this.clawLater - dt) : 0; if (near) { if (ask === 'under' || this.branchTap()) this.clawLater = CLAW.later; this.input.branchSide = this.clawLater > 0 ? 'under' : 'top'; } }
       if (!on?.tap && !step) this.clawTapAt = -1;
       const fresh = this.clawFresh;
       this.clawFresh = !!on && !inp.down; // (a Down that he brought along, letting go of the branch above, is no new one)
@@ -7373,7 +7377,9 @@ export class GameEngine {
     { const [lo, hi] = clawSpan(root), way = inp.right ? 1 : inp.left ? -1 : 0, ends = way > 0 ? p.x >= hi - 1 : way < 0 && p.x <= lo + 1; this.clawEnd = foot && ends && this.clawRoots.some((q) => q !== root && q.tap && q.y > p.y - 4 && q.y < p.y + CLAW.lets && p.x > q.x0 && p.x < q.x1) ? this.clawEnd + dt : 0; }
     const lets = foot && (ask === 'drop' || this.clawEnd >= CLAW.ends); if (lets) { this.claw.fresh = true; this.clawEnd = 0; }
     if (this.clawNext && this.clawNext === (this.claw.mode === 'under' || this.claw.to > 0 ? 'under' : 'top')) this.clawNext = null;
-    const flips = root.tap && (this.clawTapped || this.clawNext === 'top') && this.claw.mode === 'under';
+    const asked = root.tap && this.claw.mode === 'under' && (this.clawTapped || ask === 'top'); if (root.tap && this.clawTapped && this.claw.mode === 'under') { this.clawTapped = false; this.clawNext = 'top'; }
+    const keeps = root.tap && this.clawNext === 'top' && this.claw.mode === 'under' && this.pieces.some((q) => q.keepsHim?.(this.pieceHost, 1)), flips = root.tap && this.clawNext === 'top' && this.claw.mode === 'under' && !keeps;
+    if (keeps && asked && this.claw.bump === undefined) { this.claw.bump = 0; sound.playKnock(); } // (never only silence: he puts his head up, and stays till it has gone by)
     if (flips) { this.clawTapped = false; this.clawNext = null; }
     this.ropeGrace = Math.max(0, this.ropeGrace - dt);
     if (this.ropeGrace > 0 && !this.clawBack) inp.jumpPressed = false;

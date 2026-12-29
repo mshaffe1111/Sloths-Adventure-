@@ -55,6 +55,9 @@ export class StickInsectPiece implements StagePiece {
   /** it winces: how long since (s); it shakes itself: how long since (s) */
   private readonly winces: number[];
   private readonly shakes: number[];
+  /** its embers run on the other side from the list's, till it rains or he is asked again; and the side the last one ran on */
+  private readonly turned: boolean[] = [];
+  private readonly last: Array<1 | -1 | undefined> = [];
   /** what is raining on it now is this step's: where it holds its leaf */
   private readonly over: Array<Side | undefined>;
   /** ALONE: the spark that falls on it before he is there: how long since it began to glow (s; -1: not yet), and has it landed */
@@ -163,13 +166,15 @@ export class StickInsectPiece implements StagePiece {
   private readonly him: StickHim = { x: 0, stands: false, hangs: false, x0: 0, x1: 0 };
   /** the ember, and the rain, for its step `k` */
   private send(i: number, k: number, host: PieceHost) {
-    const s = this.runs[i], r = this.roots[i], w = this.rows[i], steps = stepsOf(w, s), what = steps[k], side = sideOf(steps, k), on = s.phase === 'steps' ? w.stride ?? STICK.stride : 0;
-    Object.assign(this.due[i], { ember: what !== 'hat', rain: rains(what), hit: false }); this.rain[i] = []; if (rains(what)) this.over[i] = what; /* (wet at this step so often, and his thumb still says on: she brings the leaf to him. Who only stands there is asked again) */ if (rains(what) && s.hits >= STICK.brings && host.steer) this.over[i] = host.player.x > (r.x0 + r.x1) / 2 ? 'hat' : 'tail';
+    const s = this.runs[i], r = this.roots[i], w = this.rows[i], steps = stepsOf(w, s), what = steps[k], on = s.phase === 'steps' ? w.stride ?? STICK.stride : 0;
+    // (THE FIRST STAR OF A RIDE, AND ONE THAT IS ASKED AGAIN, IS ALWAYS ON HIS SIDE: a tap at it is right, whichever side he has turned to meanwhile; the ones after it go on from there. READ-1 and the lead, 12-28. Where it rains his place is on top)
+    if (rains(what)) this.turned[i] = false; else if (s.phase !== 'steps') this.turned[i] = (sideOf(steps, k) > 0) === !!host.player.hanging; const side = (this.turned[i] ? -sideOf(steps, k) : sideOf(steps, k)) as 1 | -1, same = this.last[i] === side; this.last[i] = side;
+    Object.assign(this.due[i], { ember: what !== 'hat', rain: rains(what), hit: false }); this.rain[i] = []; if (rains(what)) this.over[i] = what; /* (wet at this step so often, and his thumb still says on: she brings the leaf to him. Who only stands there is asked again) */ if (rains(what) && s.hits >= (what === 'tail' && !s.part ? 1 : STICK.brings) && host.steer) this.over[i] = host.player.x > (r.x0 + r.x1) / 2 ? 'hat' : 'tail';
     if (rains(what)) { this.rain[i] = rainOver(r.x0 + on, r.x1 + on).map((q) => ({ x: q.x, y: r.y - this.up(q.x, r.y), wait: q.wait + longer(s), phase: 'glow', t: 0 })); this.log.push({ t: host.t, what: 'rain', row: i, k }); this.say('rain', () => sound.playRoadStep(6)); }
     if (what === 'hat') return;
     // (with rain: it comes under him as the first sparks are down)
-    const q = this.fires.send({ kind: 'low', side, y: side > 0 ? r.y : r.y + r.thick, from: r.x1 + on + STICK.ahead, to: r.x0 - 30, speed: STICK.speed, ...(costs(s) ? {} : { teach: true as const }), wait: Math.max(longer(s), rains(what) ? STICK.wait : 0) - STICK.sooner }, host);
-    if (s.phase === 'steps' && atOnce(steps, k)) { q.phase = 'fly'; q.t = 0; }
+    const q = this.fires.send({ kind: 'low', side, y: side > 0 ? r.y : r.y + r.thick, from: r.x1 + on + STICK.ahead, to: r.x0 - 30, speed: STICK.speed, ...(k === 0 ? { minds: true as const } : {}), ...(costs(s) ? {} : { teach: true as const }), wait: Math.max(longer(s), rains(what) ? STICK.wait : 0) - STICK.sooner }, host);
+    if (s.phase === 'steps' && same && atOnce(steps, k)) { q.phase = 'fly'; q.t = 0; }
     this.mine.set(q, i);
   }
   /** its sparks fall: on its leaf, where it holds it; on him, where he is not under it; else on its back, and are out */
@@ -192,16 +197,21 @@ export class StickInsectPiece implements StagePiece {
     if (hit) { this.threw = host.t; this.log.push({ t: host.t, what: 'wet', row: i, k: this.runs[i].k }); this.say('wet', () => sound.playHitImpact(false)); if (costs(this.runs[i])) this.ow = { amount: 1, fromX: p.x, hold: true }; else host.toss?.(FIRE.bumpY * 0.6, 0); this.due[i].hit = true; this.tally(i); }
     else if (!this.rain[i].length && this.due[i].rain) { this.due[i].rain = false; this.tally(i); }
   }
-  /** HER HEAD STOPS HIM, as every branch's end has before (READ-1, 12-28: seven falls off it with the thumb held right), and her tail; and the edge of a rock she comes to stops him till she lies there: he walks on only where something is under his next step. A flick takes him off, as ever */
+  /** HER HEAD STOPS HIM, as every branch's end has before (READ-1, 12-28: seven falls off it with the thumb held right), and her tail; and the edge of a rock she comes to stops him till she lies there: he walks on only where something is under his next step. A FLICK takes him off only where the next foothold is within the hop: else he comes down where he hopped */
   rock(host: PieceHost) {
-    const p = host.player; if (p.grounded || p.hanging) { this.on = p.grounded ? host.standingOnId : -1; if (host.t - this.threw > 0.1) this.threw = -9; } if (!p.grounded && (p.hanging || host.t - this.threw > 0.7)) return; // (what had him may have him off his feet: his thumb still says right, and it carries him no further than on them)
-    const under = (a: number, b: number, y: number) => host.platforms.some((q) => !q.broken && q.type !== 'bouncy' && Math.abs(q.y - y) < 30 && q.x < b && q.x + q.width > a), stops = (edge: number, way: 1 | -1, y: number) => { const at = edge - way * STICK.brink, past = (p.x - at) * way; if (past > 0 && past < 60 && !under(way > 0 ? edge + 2 : edge - STICK.gap - 6, way > 0 ? edge + STICK.gap + 6 : edge - 2, y)) { p.x = at; if (p.vx * way > 0) p.vx = 0; } };
-    this.rows.forEach((w, i) => { const r = this.roots[i]; if (!r.off && isTop(r, this.on)) { stops(r.x1, 1, r.y); stops(r.x0, -1, r.y); } else if (w.next && Math.abs(p.y - this.home[i].y) < 6 && p.x > w.next.lands[0] && p.x < w.next.lands[1] + 30) stops(w.next.lands[1], 1, this.home[i].y); });
+    const p = host.player; if (p.grounded || p.hanging) { this.on = p.grounded ? host.standingOnId : -1; if (host.t - this.threw > 0.1) this.threw = -9; } if (p.hanging) return; const air = !p.grounded && host.t - this.threw > 0.7; // (what had him may have him off his feet: his thumb still says right, and it carries him no further than on them)
+    const under = (a: number, b: number, y: number) => host.platforms.some((q) => !q.broken && q.type !== 'bouncy' && Math.abs(q.y - y) < 30 && q.x < b && q.x + q.width > a), stops = (edge: number, way: 1 | -1, y: number) => { const at = edge - way * STICK.brink, past = (p.x - at) * way, far = air ? STICK.hop : STICK.gap + 6; if (past > 0 && past < 60 && p.y < y + 40 && !under(way > 0 ? edge + 2 : edge - far, way > 0 ? edge + far : edge - 2, y)) { p.x = at; if (p.vx * way > 0) p.vx = 0; } };
+    this.rows.forEach((w, i) => { const r = this.roots[i]; if (!r.off && isTop(r, this.on)) { stops(r.x1, 1, r.y); stops(r.x0, -1, r.y); } else if (w.next && (air ? p.y < this.home[i].y + 40 : Math.abs(p.y - this.home[i].y) < 6) && p.x > w.next.lands[0] && p.x < w.next.lands[1] + 30) stops(w.next.lands[1], 1, this.home[i].y); });
   }
   /** what he stood on last; and when something had him there (s) */
   private on = -1;
   private threw = -9;
-  comesAt(host: PieceHost): boolean { return this.fires.hot(host); }
+  /** (a tap that is kept is answered too: she flinches) */
+  keepsHim(host: PieceHost, to: 1 | -1): boolean { if (!this.fires.bars(host, to)) return false; const i = this.rows.findIndex((_, k) => this.has(k, host) !== null); if (i >= 0 && host.t - this.keptAt > 0.1) this.no(i, host); this.keptAt = host.t; return true; }
+  private keptAt = -9;
+  private no(i: number, host: PieceHost) { this.flinch[i] = 0; this.log.push({ t: host.t, what: 'no', row: i, k: this.runs[i].k }); this.say('no', () => sound.playRoadStep(0)); }
+  nearBranch(host: PieceHost): boolean { return this.fires.before(host, this.roots); }
+  comesAt(host: PieceHost, soon?: number): boolean { return this.fires.hot(host, soon); }
   hurts() { return this.fires.hurts() ?? this.ow; }
   /** he taps, and turns over: at once it knows whether that does him any good. If not it flinches, with a low note: never only silence */
   private taps(dt: number, host: PieceHost) {
@@ -211,7 +221,7 @@ export class StickInsectPiece implements StagePiece {
     if (!to || i < 0 || !['waits', 'ember', 'giggles', 'steps'].includes(this.runs[i].phase)) return;
     const next = this.fires.list.filter((q) => this.mine.get(q) === i && q.phase !== 'gone' && !q.past && q.x > p.x - 20).sort((a, b) => a.x - b.x)[0];
     if (!wrongTap(to, next ? next.spec.side : null, this.raining(i))) return;
-    this.flinch[i] = 0; this.log.push({ t: host.t, what: 'no', row: i, k: this.runs[i].k }); this.say('no', () => sound.playRoadStep(0));
+    this.no(i, host);
   }
   guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { this.fires.guideDangers(out); }
   /** put back: one he had not got across on is back at its own side */

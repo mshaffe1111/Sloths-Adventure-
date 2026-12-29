@@ -35,7 +35,7 @@ export const CLAW = {
   /** after a hop off, this long before he may take hold of the same root again (s). After a drop he chose: not until he has stood, or held something else */
   again: 0.4,
   /** [ENG-W9FIRE] he lets go of a branch onto what lies no further under his feet than this (px); walking on at its end over another branch he does so after this (s) */
-  lets: 240, ends: 0.12,
+  lets: 240, ends: 0.12, /** a tap before he is on it, for what comes along it, is kept so long at the most (s), and only while that is still to come */ later: 2,
 } as const;
 
 /** what a line may teach of it (Say.does): under it, back up on top, round its end, taken from the air (`claw-below`: and he had hopped up to it, from footing lower than its underside), let go of one to the next */

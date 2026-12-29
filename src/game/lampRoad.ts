@@ -5,7 +5,7 @@
  * THEY DO WHAT HE DID (`copies`): nothing comes. A light rests in the dark. He hops, and it hops; he ducks, and it ducks, at once; and what he did hangs there as a small light, low or high. Then they
  * come, in his order and as far apart as he did it. It answers HIM: who does nothing is asked, again and again (it hops, it ducks), and nothing comes. Asked so often, any touch of his thumb will do.
  * IT IS BEHIND HIM (`behind`, `rounds`): the lamps he has lit go out, one after the other, up to his back, and he stands in the last of the light, dark on both sides. Now they come from either side, or from both at once;
- * one from behind him lights a lamp before him. All of them lit, and everything burns again. UNDER FIRE (`stream`): they do not wait for him, not while he climbs either.
+ * one from behind him lights a lamp before him. All of them lit, and everything burns again. UNDER FIRE (`stream`): they do not wait for him, not but for the one step a lamp asks of him (ROAD.climbs).
  * Nobody is held for ever: hit twice at a stand, or two that lit nothing: the next one leaps over him, and his lamp is lit; who has been helped so at two stands is helped after one. But where it is behind him nothing plays itself (helpLights).
  * Pure rules (no canvas, no engine, no stage): run by pieces/lampRoadPiece.ts, laid by direct/lay.ts Beat.lampRoad.
  */
@@ -81,7 +81,7 @@ export const ROAD = {
   /** he is held this far before the dark (px), and slowed over so many */
   hold: 22,
   /** so many hits at one stand, or so many that went by and lit nothing, and the next one leaps over him: nobody is held for ever */
-  lets: 2, idle: 2, streams: 6, // (one hit more where a touch costs nothing: he learns it there himself)
+  lets: 2, idle: 2, streams: 3, /** UNDER FIRE NOTHING IS THROWN WHILE A STEP IS ASKED OF HIM (the lead, 12-28: a high one had him in the air as he did the right thing): not while one is on its way that will light the last lamp he can reach from where he stands, nor after that till he stands where the next can be lit, and so long after that (s). Has he not taken the step in so long (s), one comes, alone, and shows him that it goes by under the wick; then he has as long again */ stands: 0.25, climbs: 1.8, // (one hit more where a touch costs nothing: he learns it there himself)
   /** helped so at so many stands, one after the other: from then on after one less */
   tired: 2,
   /** rounds: the next begins so long after the last thing is gone (s) */

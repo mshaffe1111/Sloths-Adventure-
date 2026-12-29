@@ -237,7 +237,7 @@ index 2a81d2e6e..d968bfabb 100644
 +    // (9-3 is a direct level (direct/level93.ts): a tap flips him over a branch or under it; two rides on somebody. Its words the lead's, 12-28)
 +    { ...S('sprint', 'Ember Canopy', 'The branches glow from inside. Tap over the fire, or under it.'), end: 'over the fire, or under\u00a0it', untimed: true },
 +    // (9-4 is a direct level (direct/level94.ts): he makes them throw the fire that lights his way; its third star: a flower out of each of the seven lanterns, LampRoadPiece.star. Its words the lead's, 12-27)
-+    { ...S('sprint', "The Drake's Doorstep", 'Low one, hop! High one, duck!'), end: 'light your own way to the\u00a0door', untimed: true },
++    { ...S('sprint', "The Drake's Doorstep", 'Low one, hop. High one, duck.'), end: 'light your own way to the\u00a0door', untimed: true },
      S('sprint', 'Vent Riding', 'Open your leaf over the vents and ride the hot air.'),
      S('purge', 'Ash Fields', 'Clear the hunters off the ash fields.'),
      S('ascent', 'Lava Steps', 'Climb the cooled lava steps.'),

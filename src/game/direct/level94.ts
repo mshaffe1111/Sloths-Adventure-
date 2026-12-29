@@ -17,7 +17,7 @@ import type { RoadStone } from '../roadStones.ts';
 export const LEVEL_94 = '9-54';
 /** the same in its paint (ART-W6): a number of its own, so the gray one stays gray */
 export const LEVEL_94_PAINT = '9-55';
-export const WORDS_94 = { name: "The Drake's Doorstep", description: 'Low one, hop! High one, duck!', /** Dot's two lines: the first if he stands there, or two came to nothing; the second if he has not hit it for a while (a tap is a punch, a flick the kick: so she says neither) */ copies: 'It does what you do! Hop. Now duck.', tap: 'Tap to hit it back!',
+export const WORDS_94 = { name: "The Drake's Doorstep", description: 'Low one, hop. High one, duck.', /** Dot's two lines: the first if he stands there, or two came to nothing; the second if he has not hit it for a while (a tap is a punch, a flick the kick: so she says neither) */ copies: 'It does what you do! Hop. Now duck.', tap: 'Tap to hit it back!',
   /** the card after the level says this instead of the doormat when a star is missing, whichever it is (stageClue.ts `less`, once 9-4 is this level): true either way, and it says what the third one is for */
   less: { title: 'Seven Lanterns', text: 'Seven lanterns by the road, a flower in each. It flies to whoever lights it.' } } as const;
 export const S94 = { floor: 1000, step: 936, stone: 60, wick: 118, spawn: 150, low: 1060, door: 10330, width: 10620 } as const;
