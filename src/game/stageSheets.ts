@@ -29,10 +29,8 @@
  *                  stage that lays a water wheel (and the wheel's dev fixture)
  *   w6-wheels      World 6's painted sluice wheels (w6WheelArt.ts), for a gen2 stage whose required room has a lever with its own `looks`
  *   sentry         World 7's Stone Sentry (sentrySprite.ts), for 7-5 Stone Sentries
- *   chairs         7-3 Ten Chairs' ring of stone chairs (w7ChairsArt.ts)
- *   crumble        World 7's painted crumbling tiles (crumbleArt.ts), bank-face dressing (w7FaceArt.ts), temple walls and lianas (w7TempleArt.ts) and puzzle pieces
- *                  (w7PuzzleArt.ts), every World 7 stage but the
- *                  guardian's lair
+ *   crumble        World 7's bank-face dressing (w7FaceArt.ts) and temple walls (w7TempleArt.ts), every World 7 stage but the guardian's lair. (Its crumbling tile's
+ *                  sheet is asked for by who lays one: stageManifest.ts 'crumble-tile')
  *   swim           the calm water Pokey swims in and his swim sheets (calmWaterArt.ts, heroSwim.ts), for a stage with calm water
  *   anim:<name>    a clip sheet on its own (Meeca's stage: Pell and the soldiers)
  *   props2         World 1's second sheet (bushes, trunk hollows: protoArt.ts PROTO2_URL), for the stages that have them (STAGE_DRAWS)
@@ -264,12 +262,12 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   // (and a gen2 or LISTED stage that lays a river of rafts: World 2's painted raft is the kit's, riverArt.ts drawRiverLog, R-165.288;
   // a listed stage (2-4) is rolled from its stageTable kit, which GEN2_STAGES does not hold: BUILD-24c found 2-4 asking for no raft sheet)
   const rafts = isGen2Stage(cfg) ? gen2Rafts(cfg.id) : listed && laysRafts(listedStage(cfg.id)!.kit);
-  if (built && (W2_PUZZLES.has(cfg.id) || W1_ROOMS.has(cfg.id) || GEN2_ROOMS.has(cfg.id) || rafts)) out.push('kit-pieces');
+  if (built && (W2_PUZZLES.has(cfg.id) || W1_ROOMS.has(cfg.id) || (isGen2Stage(cfg) && GEN2_ROOMS.has(cfg.id)) || rafts)) out.push('kit-pieces');
   // (and every other stage of Worlds 1-3 and 5, whose floors run over water: its first water has the sign, waterTeach.ts, LV-8)
   if (isGen2Stage(cfg) ? gen2Water(cfg.id) : cfg.objectiveType !== 'boss_lair' && [1, 2, 3, 5].includes(w)) out.push('water-signs');
   // (World 6 on: its creeks and its tide are the dirty, fast water; Worlds 9-10's every stage, whose pits are their own painted water;
   // World 8 on gen2 is treetops with no water at all, soft falls)
-  if ((isGen2Stage(cfg) && w >= 6 && (w !== 8 || gen2Water(cfg.id))) || (w >= 8 && !(w === 8 && isGen2Stage(cfg)) && cfg.objectiveType !== 'boss_lair')) out.push('bad-water');
+  if ((isGen2Stage(cfg) && w >= 6 && (w !== 8 || gen2Water(cfg.id))) || (w >= 9 && cfg.objectiveType !== 'boss_lair')) out.push('bad-water');
   if (w === 7 && cfg.objectiveType !== 'boss_lair' && !cfg.secret) out.push('crumble');
   // 6-8 Stilt Climb: its rising tide is the painted dirty water, and its ledges and shelves are World 6's pieces (w6StiltArt.ts)
   if (built && cfg.id === '6-8') out.push('bad-water', 'w6-stilt');
