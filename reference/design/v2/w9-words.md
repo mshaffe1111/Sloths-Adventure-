@@ -1,6 +1,6 @@
 # World 9, the words still missing: 9-5, 9-6, 9-7, 9-9 (W8-PITCH-1, Tue 12-29)
 
-For the lead's yes; each builder gets their own column. Pattern: the decided words of 9-1 to 9-4 and 9-8. **Lengths counted by a script; that a line is true of the level is READ in the builders' notes and level files, not seen in play.** ("have" = it is in the game or the builder's file, and stays.)
+**The lead's yes, 10:31 AM,** with two rulings: the stopwatch lies in 9-5, the scarf line goes out. Each builder has their own column. Pattern: the decided words of 9-1 to 9-4 and 9-8. **Lengths counted by a script; that a line is true of the level is READ in the builders' notes and level files, not seen in play.** ("have" = it is in the game or the builder's file, and stays.)
 
 | | **9-5 Lava Steps** | **9-6 Ash Fields** | **9-7 Vent Riding** | **9-9 The Drake's Hoard** |
 |---|---|---|---|---|
@@ -28,11 +28,13 @@ For the lead's yes; each builder gets their own column. Pattern: the decided wor
 
 The names, goals, map kinds, journal lines and lines on the way of 9-5 and 9-7 have to change places in the same commit.
 
-## For the lead to decide
-1. **Which find lies in 9-5?** ENG-W5H has a place for one and asked. World 9 has five, and all have a home: note 9-2, snail 9-3, envelope 9-6, stopwatch "Vent Riding", album 9-8. **I'd move the stopwatch to 9-5:** the place is laid, and red holds for exactly one second. On its back it says "I always stopped it a second early." In 9-7 I found no place for it. If it stays in 9-7, then at the tree where the mountain holds its breath: "Vent Riding. Look round where the mountain holds its breath."
+**One commit, by ENG-W5H;** ENG-STEPFOOT takes it from there (the lead, 10:31 AM).
+
+## What was open, and how it was ruled
+1. **RULED: the stopwatch, in 9-5.** 9-7 goes without a find, if no list or medal asks one of every level; ENG-STEPFOOT checks. ENG-W5H has a place for one and asked. World 9 has five, and all have a home: note 9-2, snail 9-3, envelope 9-6, stopwatch "Vent Riding", album 9-8. **Why there:** the place is laid, and red holds for exactly one second. On its back it says "I always stopped it a second early." In 9-7 I found no place for it.
 2. **9-6's envelope** is not laid yet, as far as I found. The hint is true only if it lies on the shelf with the petals (place 3).
 3. **Dot's line in the old 9-5 must not get lost:** "Leaf up, I didn't raise you to wobble. I didn't raise you." Her confession before the mountain rests on it. The leaf is gone, so for 9-7, at the start: **"Sit straight. I didn't raise you to slouch. I didn't raise you."**
 4. **Dot's pouch line in 9-6 stays** ("I'm not touching the pouch..."): the envelope needs it. So Flicker's comes at another place, never right after it.
-5. **Pokey's scarf line goes out** ("I'd still wear Meeca's scarf", old 9-7). As 9-5 it would come before the scene in which Pell first tells him of the scarf. I'd leave it out: the scene does it better.
+5. **RULED: Pokey's scarf line goes out** ("I'd still wear Meeca's scarf", old 9-7). As 9-5 it would come before the scene in which Pell first tells him of the scarf. The scene does it better.
 6. **9-9's journal keeps "not one teacup":** the Drake's "Bring tea. Two cups." stands on it. It says "some paper", not "a speech", so 9-10 keeps its own joke.
 7. **9-6: "nobody here was hunting anybody"** is World 9's law in his words. The shorts are still a stand-in in the level; if they go, his last sentence is "I got cold."
