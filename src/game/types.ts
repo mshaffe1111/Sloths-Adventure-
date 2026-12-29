@@ -185,6 +185,8 @@ export interface PlayerState {
   dugHold?: import('./dugHall.ts').DugHold;
   /** going round a marked root (clawRoot.ts): how far through that turn he is, 0..1 (for the drawing only: pieces/clawRootPiece.ts); unset: he is not */
   clawTurn?: number;
+  /** [ENG-W9FIRE] he is going round a branch a tap flips him on: the fire on the side he leaves no longer has him, that on the other only once he is there (Fires, firePiece.ts) */
+  clawSafe?: boolean;
   /** hanging under a marked root (clawRoot.ts): how long he has hung STILL (s), 0 while he creeps; unset: he hangs under none, or is still going round it */
   clawStill?: number;
   /** how far the rope is drawn giving under him at his hands (world units, for the drawing only: ropeArt.ts ropeDip, heroRope.ts) */
