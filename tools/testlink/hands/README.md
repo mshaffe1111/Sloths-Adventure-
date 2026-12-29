@@ -34,3 +34,4 @@ It sees a pair lying side by side as one, gets behind it and rolls it; `OLD=1` l
 `w910/dr2.mjs <port> <mode> <tap when so near, px, or late s> [secs]`: round two (03459a995), chosen in the page's menu first. `near`, `child`, `slow` (a child 0.1 s late) watch the coal and hop to the stone with the light; `pro`, `eager`, `mash`, `stay`, `blind`, `still`.
 
 5-10, folder `tea`: `tea.mjs <port> <react s> <first|soonest> <pull|walk> [secs] [round to stop after]` catches her cups in rounds one and two (404e758b7): which of two he goes for, and how he gets one table lower. It prints every cup, every word, how long he only stood.
+`w910/dr3.mjs <port> <mode> [late s] [secs] [picture every s]`: round three (3c8932069), chosen in the menu first. `good` plays it as it is meant; `tapper`, `hopper`, `runner` do one thing only; `still` nothing.
