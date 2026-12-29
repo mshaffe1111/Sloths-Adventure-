@@ -295,7 +295,7 @@ import { bossDefForLevel } from './bossDefs.ts';
 import { hitLabel, hitsLeft } from './bossHits.ts';
 import { drawBossOverDark, drawGroundCues } from './bossCues.ts';
 import { prowlerGlow } from './lairProwler.ts';
-import { baseScale, bossViewWidth, bossViewX, frameWide as frameWideOf, frameWideEase, GIANT_FRAME, keepInView } from './bossCamera.ts';
+import { baseScale, bossViewWidth, bossViewX, frameWide as frameWideOf, frameWideEase, GIANT_FRAME, keepInView, nearLimits } from './bossCamera.ts';
 import { fadeShove, gustPush, makePillars, PILLAR, screechShove, type SkyPillar } from './sovereignFight.ts';
 import { CHIME_POSTS, chimeAngle, drawBackCue, drawChimePost, drawScreechCue, setSovereignPillars } from './sovereignArt.ts';
 import { maxHearts } from './secret.ts';
@@ -1081,7 +1081,7 @@ export class GameEngine {
       e.camFocus = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
     },
     frame: (b) => {
-      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.still ? { still: b.still } : {}), ...(b.rate ? { rate: b.rate } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
+      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.still ? { still: b.still } : {}), ...(b.rate ? { rate: b.rate } : {}), ...(b.near ? { near: b.near } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
     },
     clear: () => {
       e.camClear = true;
@@ -8786,7 +8786,7 @@ export class GameEngine {
     if (!fb && was === 1) return;
     const upright = this.viewCssH > this.viewCssW;
     // (the USUAL view's size and band: what it shows at wide 1; the view now is `was` times that)
-    const want = fb ? frameWideOf((this.camera.viewportWidth - Math.abs(this.camFree.side)) / was, this.camera.viewportHeight / was, (upright ? HUD_BAND.port : HUD_BAND.land) / this.zoom / was, Math.min(FRAME_FOOT, this.camFree.foot), fb) : 1;
+    const want = fb ? frameWideOf((this.camera.viewportWidth - Math.abs(this.camFree.side)) / was, this.camera.viewportHeight / was, (upright ? HUD_BAND.port : HUD_BAND.land) / this.zoom / was, Math.min(FRAME_FOOT, this.camFree.foot), fb, fb.near && !upright ? nearLimits(this.zoom * was, this.viewCssH) : undefined) : 1; // (ENG-W6HERD: near)
     this.frameWide = frameWideEase(was, want, dt, fb?.rate);
     if (this.frameWide === was) return;
     // (the view opens about him: where he is on the screen holds as it widens, as the swing's does)

@@ -34,7 +34,7 @@ export const CAT = {
 } as const;
 type Num = (typeof CAT)['normal' | 'easy'];
 export interface CatRow { x0: number; x1: number; floor: number; /** where the light lies as he comes in */ light: number; cat: number; /** the mushrooms, left to right, and how high; the last is the great one, round three's, with its spots */ caps: ReadonlyArray<{ x: number; high: number; spots?: number }>; /** where he lies before the last one */ guards: number }
-export type CatMode = 'sits' | 'walks' | 'watches' | 'proud' | 'wiggles' | 'leaps' | 'puzzled' | 'washes' | 'bats' | 'runs' | 'dares' | 'down' | 'flat';
+export type CatMode = 'sits' | 'walks' | 'watches' | 'aloof' | 'wiggles' | 'leaps' | 'puzzled' | 'washes' | 'bats' | 'runs' | 'dares' | 'down' | 'flat';
 export interface Bead { mode: 'lies' | 'held' | 'flies' | 'rests' | 'under' | 'home' | 'mouth' | 'last'; x: number; /** over the floor (px) */ h: number; vx: number; vy: number; t: number; /** on this mushroom */ on: number | null; from: number }
 
 /** the hall as it is, one for all three rounds: him, the light, the mushrooms */
@@ -138,9 +138,9 @@ export class CatHall {
       case 'watches': face(b.x);
         // (from far off he comes nearer first: where he leaps from has to be seen, upright too)
         if (b.mode === 'rests' && Math.abs(b.x - this.x) > C.keeps.sees) { this.x += Math.sign(b.x - this.x) * C.steals.runs * dt; break; }
-        if (b.mode === 'rests' && this.t > 0.2) { if (this.round === 0 && this.pounces >= 1) this.to2('proud'); else this.wiggles(b.x, b.on, this.pounces ? n.wiggle : n.first); } else if (b.mode === 'held' || b.mode === 'lies') this.to2('sits'); break;
+        if (b.mode === 'rests' && this.t > 0.2) { if (this.round === 0 && this.pounces >= 1) this.to2('aloof'); else this.wiggles(b.x, b.on, this.pounces ? n.wiggle : n.first); } else if (b.mode === 'held' || b.mode === 'lies') this.to2('sits'); break;
       // (he will not. He does not even look. ... Oh, his tail)
-      case 'proud': this.d = b.x < this.x ? 1 : -1; if (b.mode !== 'rests') this.to2('watches'); else if (this.t > C.proud) { face(b.x); this.wiggles(b.x, b.on, n.wiggle); } break;
+      case 'aloof': this.d = b.x < this.x ? 1 : -1; if (b.mode !== 'rests') this.to2('watches'); else if (this.t > C.proud) { face(b.x); this.wiggles(b.x, b.on, n.wiggle); } break;
       case 'wiggles': {
         face(this.to); const has = b.mode === 'held'; if (b.mode === 'flies') { this.to2('watches'); break; }
         // (he has taken it up again under his eyes: then it is he)
