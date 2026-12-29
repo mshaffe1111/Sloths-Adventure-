@@ -105,12 +105,12 @@ function upperTrees(m: { x: number; y: number }): Half {
   const rows = laid(m.x - 2300, m.y - 490, { ...rough, flag: true, day: true }, [
     // (no two in a row ask the same of his thumb: another side, another bend or another moment at every tree)
     { dx: 330, up: 510, back: 96, ...rough }, // short, short, LONG
-    { dx: -300, up: 450, back: 96, ...rough }, // and after the long one it draws in: to the left
+    { dx: -300, up: 450, back: 96, ...rough, risk: undefined }, // and after the long one it draws in: to the left (a miss at the next, or at the last before the walk, costs a breath and no tree: every hand fell there once, and it only made the way long)
     { dx: 200, up: 260, ...rough, lean: LEAN }, // near: between them. And this one has grown the wrong way: it takes the thumb AND the long breath for a middling throw
     { dx: 250, up: 350, ...row, back: 118, flag: true }, // OLD: held before it draws in, to the left
     { dx: -310, up: 450, ...row, old: undefined, risk: undefined, bed: true }, // somebody's bed: softly
     { dx: 200, up: 260, ...row }, // OLD: held before it breathes out, to the right
-    { dx: 330, up: 455, ...row, old: undefined }, // and thin: wait for the long one
+    { dx: 330, up: 455, ...row, old: undefined, risk: undefined }, // and thin: wait for the long one
   ]), up = rows[rows.length - 1], W = { x: up.x + 330, floor: up.floor - 455, guide: true as const };
   up.land = W;
   // WALK 3: the one of smoke goes ahead of him, up and down, and sits down at its table. There stands the still tree: none at all
