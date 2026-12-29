@@ -81,7 +81,10 @@ export class CoatPiece implements StagePiece {
   }
   /** at the bare wall in his coat: the picture goes back so far that the nearer of the two who beg is in it */
   private shows(host: PieceHost) {
-    const p = host.player, i = this.run.hunters.findIndex((h) => h.phase === 'begs' && h.first); if (i < 0) return;
+    const p = host.player;
+    // (who sits up on a shelf: in the picture before he gives his coat to the one under it)
+    if (this.run.on) for (let k = 0; k < this.laid.hunters.length; k++) { const h = this.laid.hunters[k], up = p.y - h.y; if (!h.shown || this.run.hunters[k].phase !== 'shy' || up < 60 || up > 320 || Math.abs(p.x - h.x) > COAT.shown) continue; BOX.x0 = Math.min(h.x - 25, p.x - 12); BOX.x1 = Math.max(h.x + 25, p.x + 12); BOX.y0 = h.y - 150; BOX.y1 = Math.max(p.y, h.y) + 30; host.frame(BOX); return; }
+    const i = this.run.hunters.findIndex((h) => h.phase === 'begs' && h.first); if (i < 0) return;
     const h = this.run.hunters[i], y = this.laid.hunters[i].y; if (Math.abs(p.x - h.x) > COAT.begs.seen) return;
     BOX.x0 = Math.min(h.x, p.x) - 44; BOX.x1 = Math.max(h.x, p.x) + 30; BOX.y0 = y - 190; BOX.y1 = y + 40;
     host.frame(BOX);

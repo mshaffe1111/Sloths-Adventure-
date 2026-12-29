@@ -5,7 +5,7 @@ import './headlessDom.ts';
 import { DT, type Pad, type RealPlay } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { COAT_TOY, COAT_TOY_ROW as T, coatToyLayout } from './direct/coatHarness.ts';
-import { PILED, UP } from './direct/level96.ts';
+import { PILED, SHELF as DECK, UP } from './direct/level96.ts';
 import type { Setting } from './direct/lay.ts';
 import { mudFrom, COAT, HELP, HUNTER, PILE, coatFaults, newCoatRun, stepCoat, type CoatEvent, type CoatRow, type HunterPhase } from './mudCoat.ts';
 import type { CoatPiece } from './pieces/coatPiece.ts';
@@ -121,12 +121,12 @@ const tries = (sim: RealPlay, from: number, y: number, ledge: number, past = -1e
 const WALLS = T.floors.slice(0, -1).map((f) => [H.findLastIndex((h) => h.y === f.y && h.who === 'big' && !h.tail), f.x1] as const).filter(([i]) => i >= 0), LAST = H.findIndex((h) => h.gives !== undefined && !h.follows), SMALL = 1;
 /** the other three ways: two little ones on each other, a tail, a lift */
 const PILES = H.flatMap((h, i) => (h.pile === undefined ? [] : [i])), TAILED = H.findIndex((h) => h.tail), LIFTS = H.findIndex((h) => h.lifts);
-const asleep = (q: ReturnType<typeof toy>) => { q.coat.run.safe = 1e9; q.coat.run.hunters.forEach((z, i) => { z.phase = 'sleeps'; z.x = H[i].follows?.[1] ?? H[i].x; if (H[i].pile !== undefined) { z.nth = PILES.indexOf(i); z.x = H[i].pile! - PILE[z.nth].off; } }); q.sim.frame({}); q.sim.frame({}); };
+const asleep = (q: ReturnType<typeof toy>) => { q.coat.run.safe = 1e9; q.coat.run.hunters.forEach((z, i) => { z.phase = 'sleeps'; z.x = H[i].follows?.[1] ?? H[i].x; if (H[i].pile !== undefined) { z.nth = PILES.filter((k) => k < i && H[k].pile === H[i].pile).length; z.x = H[i].pile! - PILE[z.nth].off; } }); q.sim.frame({}); q.sim.frame({}); };
 for (const s of S) test(`${s}: no jump gets him up a ledge, the lip and the leaf too; from the back of who sleeps there it does, an early second hop or a late one`, () => {
   for (const [i, x] of WALLS) {
-    const h = { ...H[i], x: H[i].follows?.[1] ?? H[i].x }, top = h.y - UP, g = toy(s); g.coat.run.safe = 1e9; assert.equal(tries(g.sim, x, h.y, top), false, `bare to the ledge at ${x}`);
+    const h = { ...H[i], x: H[i].follows?.[1] ?? H[i].x }, top = h.y - (T.floors.some((f) => f.deck && f.y === h.y - DECK) ? DECK : UP), g = toy(s); g.coat.run.safe = 1e9; assert.equal(tries(g.sim, x, h.y, top), false, `bare to the ledge at ${x}`);
     // (the ledge forgives: from the middle of his back, right held, whenever the second hop comes)
-    for (const second of [3, 6, 9, 12, 15, 18]) { const q = toy(s); asleep(q); q.sim.stand(h.x, h.y - HUNTER.big.h); q.sim.frame({}); let up = false; for (let k = 0; k < 90 && !up; k++) { q.sim.frame({ right: true, jump: k < 12 || (k >= second && k < second + 12), press: k === 0 || k === second }); up = q.sim.p.grounded && q.sim.p.y <= top + 1; } assert.ok(up, `ledge at ${x}, second hop after ${(second * DT).toFixed(2)} s`); }
+    for (const second of top === h.y - DECK ? [3, 6, 9, 12, 15] /* (a thin shelf has no lip: 0.6 s is too late there) */ : [3, 6, 9, 12, 15, 18]) { const q = toy(s); asleep(q); q.sim.stand(h.x, h.y - HUNTER.big.h); q.sim.frame({}); let up = false; for (let k = 0; k < 90 && !up; k++) { q.sim.frame({ right: true, jump: k < 12 || (k >= second && k < second + 12), press: k === 0 || k === second }); up = q.sim.p.grounded && q.sim.p.y <= top + 1; } assert.ok(up, `ledge at ${x}, second hop after ${(second * DT).toFixed(2)} s`); }
   }
 });
 for (const s of S) test(`${s}: one hop is enough to get on to who sleeps, big or little, from the side or from before him`, () => {
@@ -202,4 +202,8 @@ for (const s of S) test(`${s}: while he is lifted he is wholly the piece's: the 
 for (const s of S) test(`${s}: at the bare wall the picture shows him the nearer one who begs, upright too`, () => {
   const n = H[PILES[1]], q = toy(s); const host = (q.sim.e as unknown as { pieceHost: { frame(b: { x0: number; x1: number }): void } }).pieceHost, was = host.frame.bind(host); let got = 0, wide = 0; host.frame = (b) => { if (b.x0 <= n.x - 40) { got++; wide = Math.max(wide, b.x1 - b.x0); } was(b); };
   q.sim.stand(n.pile! - 200, n.y); q.coat.run.on = true; for (let k = 0; k < 2 / DT; k++) q.sim.frame({ right: true }); assert.ok(got > 10); assert.ok(wide <= 440 && wide > 300, `${wide} px`);
+});
+for (const s of S) test(`${s}: who sits up on the shelf is in the picture, upright too, before Pokey can give his coat to the one under it`, () => {
+  const k = H.findIndex((h) => h.shown), up = H[k], i = H.findIndex((h) => h.follows && Math.abs(h.y - up.y - DECK) < 1), low = H[i]; assert.ok(k > 0 && i > 0);
+  for (let x = low.x - COAT.give.big + 1; x < up.x + 60; x += 25) { const q = toy(s), host = (q.sim.e as unknown as { pieceHost: { frame(b: { x0: number; x1: number; y0: number }): void } }).pieceHost, was = host.frame.bind(host); let box: { x0: number; x1: number; y0: number } | null = null; host.frame = (b) => { box = { ...b }; was(b); }; q.sim.stand(x, low.y); q.coat.run.on = true; q.sim.frame({}); const b = box as { x0: number; x1: number; y0: number } | null; assert.ok(b && b.x0 <= x && b.x1 >= up.x + 20 && b.x1 - b.x0 <= 440 && b.y0 < up.y - 140, `from ${x}: ${JSON.stringify(b)}`); }
 });

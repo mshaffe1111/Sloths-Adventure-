@@ -8,9 +8,11 @@
  *   4  WHERE?        a big one who trots after the coat and lies down where he gets it: lead him to the ledge
  *   5  LET THEM      two greedy ones, and nobody under the ledge: whoever has a coat lies down there, the second on top of the first. The robbers are the stairs
  *   6  PAST A ROBBER lead him, with a greedy one on the way
+ *      TWO FRIENDS   two storeys, and one of them lives on a shelf half way up: whoever follows is led under it, and the next coat is carried up over his back
  *   7  UP TO HIM     he sits up on the ledge: Pokey holds it up to him, he falls asleep up there, and his tail comes down. Then mud up the tail: a greedy one, and one who waits
  *                    under the next ledge
  *   8  FOR SOMEBODY ELSE  the tired little one has it first; and the big one, who has none himself, lifts Pokey up
+ *      THE THIRD ONE  the greedy ones first, for they are the stairs; the third coat goes up to the tired one, and the big one up there lifts
  *   9  ALL OF IT     mud before a greedy one, and behind him (SCOUT-W7: one way back less); one who follows and has a tired one to think of first; and the ledge
  *  10  up there: a paw, mud on his head, a cloud
  */
@@ -22,10 +24,12 @@ import type { DirectLayout, Floor, Setting } from './lay.ts';
 export const UP = 218;
 /** the ledge over two little ones on top of each other: too high from the back of one */
 export const PILED = 258;
+/** a shelf up to the wall: it has no lip that helps him up, so it hangs a little lower; on Easy he reaches 206 without anybody's back */
+export const SHELF = 214;
 /** the tail comes down so far before the wall */
 const TAIL = 26;
 const BIG = HUNTER.big.w / 2 + 2;
-interface Place { name: string; w: number; mud: number[]; hot: Array<[number, number]>; who: Array<Omit<HunterRow, 'y' | 'tail' | 'pile' | 'lifts'> & { tail?: true; pile?: true; lifts?: true }>; /** its ledge, if not UP */ rise?: number; flag?: number; shelf?: [number, number]; petals?: Array<[x: number, up: number]> }
+interface Place { name: string; w: number; mud: number[]; hot: Array<[number, number]>; who: Array<Omit<HunterRow, 'y' | 'tail' | 'pile' | 'lifts'> & { tail?: true; pile?: true; lifts?: true }>; /** its ledge, if not UP */ rise?: number; flag?: number; /** a shelf up to the wall, SHELF over this floor, and who lives on it; the ledge is over the shelf */ deck?: { x0: number; who: Array<Omit<HunterRow, 'y' | 'tail' | 'pile' | 'lifts'>> }; shelf?: [number, number]; petals?: Array<[x: number, up: number]> }
 const wall = (w: number) => w - BIG;
 export const PLACES: readonly Place[] = [
   { name: 'give', w: 1240, mud: [430], hot: [[560, 880]], who: [{ x: wall(1240), who: 'big', left: true }], petals: [[300, 60], [720, 70], [980, 60]] },
@@ -35,15 +39,18 @@ export const PLACES: readonly Place[] = [
   { name: 'where', w: 1300, mud: [230], hot: [[320, 560], [860, 1060]], who: [{ x: 700, who: 'big', left: true, follows: [420, wall(1300)] }], petals: [[960, 60], [1180, 60]] },
   { name: 'let them', w: 1330, rise: PILED, mud: [230], hot: [[320, 1040]], who: [{ x: 570, who: 'small', left: true, pile: true }, { x: 960, who: 'small', left: true, pile: true }], petals: [[570, 150], [765, 60], [960, 150], [1180, 60]] },
   { name: 'past a robber', w: 1500, mud: [230], hot: [[320, 480], [760, 1120]], who: [{ x: 620, who: 'big', left: true, follows: [420, wall(1500)] }, { x: 960, who: 'small', left: true }], petals: [[960, 150], [1240, 60]] },
+  { name: 'two friends', w: 860, mud: [230], hot: [[320, 420]], who: [{ x: 505, who: 'big', left: true, follows: [470, wall(860)] }], deck: { x0: 610, who: [{ x: wall(860), who: 'big', left: true, shown: true }] }, petals: [[680, SHELF + 60]] },
   { name: 'up to him', w: 760, mud: [230], hot: [[320, 520]], who: [] },
   { name: 'upstairs', w: 900, flag: 205, mud: [], hot: [[290, 640]], who: [{ x: BIG + 2, who: 'big', tail: true }, { x: 390, who: 'small', left: true }, { x: wall(900), who: 'big', left: true }], petals: [[390, 150], [620, 60]] },
   { name: 'for somebody else', w: 860, mud: [230], hot: [[320, 490]], who: [{ x: wall(860), who: 'big', gives: 582, lifts: true, left: true }], petals: [[400, 60]] },
+  { name: 'the third one', w: 1040, rise: PILED, mud: [230], hot: [[320, 760]], who: [{ x: 540, who: 'small', left: true, pile: true }, { x: 830, who: 'small', left: true, pile: true }], petals: [[540, 150], [830, 150]] },
+  { name: 'for him', w: 700, mud: [], hot: [[130, 260]], who: [{ x: wall(700), who: 'big', gives: 390, lifts: true, left: true }], petals: [[200, 60]] },
   { name: 'all of it', w: 1600, mud: [230, 870], hot: [[320, 740], [1300, 1410]], who: [{ x: 540, who: 'small', left: true }, { x: 1230, who: 'big', gives: 1010, follows: [1155, wall(1600)], left: true }], petals: [[540, 150], [1010, 150], [1355, 60], [1480, 60]] },
 ];
 const END = { w: 760, paw: 240, exit: 560 };
-const BASE = 600 + PLACES.reduce((n, p) => n + (p.rise ?? UP), 0);
+const BASE = 600 + PLACES.reduce((n, p) => n + (p.rise ?? UP) + (p.deck ? SHELF : 0), 0);
 
-export interface Laid96 { floors: Array<{ x0: number; x1: number; y: number; name: string }>; shelves: Array<{ x0: number; x1: number; y: number }>; coat: CoatRow; hot: HotRow[]; petals: Array<{ x: number; floor: number; n: number }>; flags: Array<{ x: number; floor: number }>; exit: { x: number; y: number }; width: number; height: number }
+export interface Laid96 { /** in the order he climbs them */ floors: Array<{ x0: number; x1: number; y: number; name: string; deck?: true }>; shelves: Array<{ x0: number; x1: number; y: number }>; coat: CoatRow; hot: HotRow[]; petals: Array<{ x: number; floor: number; n: number }>; flags: Array<{ x: number; floor: number }>; exit: { x: number; y: number }; width: number; height: number }
 /** the places one after the other, each a ledge higher */
 export function lay96(places: readonly Place[] = PLACES): Laid96 {
   const L: Laid96 = { floors: [], shelves: [], coat: { puddles: [], hunters: [] }, hot: [], petals: [], flags: [], exit: { x: 0, y: 0 }, width: 0, height: BASE + 260 };
@@ -57,6 +64,7 @@ export function lay96(places: readonly Place[] = PLACES): Laid96 {
     if (p.shelf) L.shelves.push({ x0: x + p.shelf[0], x1: x + p.shelf[1], y: y - UP });
     for (const [a, up] of p.petals ?? []) L.petals.push({ x: x + a, floor: y - up + 60, n: 1 });
     if (i) L.flags.push({ x: x + (p.flag ?? 90), floor: y });
+    if (p.deck) { y -= SHELF; L.floors.push({ x0: x + p.deck.x0, x1: end, y, name: `${p.name}, on the shelf`, deck: true }); for (const h of p.deck.who) L.coat.hunters.push({ ...h, x: x + h.x, y } as HunterRow); }
     x = end; y -= rise;
   });
   L.floors.push({ x0: x, x1: x + END.w, y, name: 'asleep' });
@@ -72,7 +80,7 @@ export function layout96(_s: Setting, places: readonly Place[] = PLACES): Direct
     width: L.width, height: L.height, spawn: { x: 150, floor: BASE }, exit: { x: L.exit.x, floor: L.exit.y }, gray: true,
     beats: [{
       name: 'the ash fields', x0: 0, x1: L.width, coat: L.coat, hot: L.hot, cools, flags: L.flags, petals: L.petals,
-      floors: [...L.floors.map((f): Floor => ({ x0: f.x0, x1: f.x1, y: f.y, style: 'moss_stone' })), ...L.shelves.map((f): Floor => ({ ...f, style: 'moss_stone', thin: 24 }))],
+      floors: [...L.floors.map((f): Floor => ({ x0: f.x0, x1: f.x1, y: f.y, style: 'moss_stone', ...(f.deck ? { thin: 24 } : {}) })), ...L.shelves.map((f): Floor => ({ ...f, style: 'moss_stone', thin: 24 }))],
     }],
   };
 }
