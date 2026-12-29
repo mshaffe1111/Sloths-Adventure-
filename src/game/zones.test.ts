@@ -1,3 +1,4 @@
+import { RISE, riseYs, type RiseRow } from './riseHeat.ts'; // (9-2)
 import type { MothRow } from './moth.ts';
 import { mothRides } from './mothReach.ts';
 import { boughY } from './nightTree.ts';
@@ -152,9 +153,10 @@ const NIGHT_ROWS: Readonly<Record<string, { kind: string; /** the row's name in 
   // (8-5: from where he takes her feet to where she lets him down, ride after ride, as the level check goes: mothReach.ts; ENG-W5F)
   moths: { kind: 'moth rides', at: (r: readonly MothRow[]) => mothRides(r).map((q) => ({ x0: Math.min(q.from.x, q.to.x), x1: Math.max(q.from.x, q.to.x), top: Math.min(q.from.y, q.to.y), bottom: Math.max(q.from.y, q.to.y) })) },
 };
-/** World 9's own, by its row in the BUILT stage (the lead's ruling, 12-28): 9-1's hot ground, 9-3's burning branches, 9-4's lamp road, 9-8's own: somebody follows him, from knot to knot. Each level laid by hand after them adds its own here */
+/** World 9's own, by its row in the BUILT stage (the lead's ruling, 12-28): 9-1's hot ground, 9-2's rising heat, 9-3's burning branches, 9-4's lamp road, 9-8's own: somebody follows him, from knot to knot. Each level laid by hand after them adds its own here */
 const FIRE_ROWS: typeof NIGHT_ROWS = {
   hotGround: { kind: 'hot ground', at: (r: ReadonlyArray<{ x0: number; x1: number; y: number }>) => r.map((q) => ({ x0: q.x0, x1: q.x1, top: q.y, bottom: q.y })) },
+  rises: { kind: 'rising heat', at: (r: ReadonlyArray<{ row: RiseRow }>) => r.flatMap(({ row }) => { const ys = riseYs(row); return row.floors.flatMap((q, i) => (/[^p]/.test(q.cells) ? [{ x0: row.x, x1: row.x + q.cells.length * RISE.w, top: ys[i + 1], bottom: ys[i] }] : [])); }) }, // (9-2: every storey whose roof he can break)
   lampRoad: { kind: 'lamp road', at: (r: { stands: ReadonlyArray<{ x0: number; edge: number; floor: number }> }) => r.stands.map((q) => ({ x0: q.x0, x1: q.edge, top: q.floor, bottom: q.floor })) },
   behind: { kind: 'who follows him', at: (r: { row: { knots: ReadonlyArray<{ x: number; floor: number }> } }) => r.row.knots.map((q) => ({ x0: q.x - 20, x1: q.x + 20, top: q.floor, bottom: q.floor })) },
 };
@@ -491,6 +493,7 @@ test("World 9's own counts where he can come to it, and nothing else does: every
   const up = 30000;
   /** by level: its row, and the same row with nothing in it, and all of it out of his reach */
   const OWN: Readonly<Record<string, { row: string; none(w: never): object; away(w: never): object }>> = {
+    '9-2': { row: 'rises', none: (w: Array<{ row: RiseRow }>) => w.map((q) => ({ ...q, row: { ...q.row, floors: q.row.floors.map((k) => ({ ...k, cells: 'ppp' })) } })), away: (w: Array<{ row: RiseRow }>) => w.map((q) => ({ ...q, row: { ...q.row, y: q.row.y - up } })) },
     '9-4': { row: 'lampRoad', none: (w: { stands: unknown[] }) => ({ ...w, stands: [] }), away: (w: { stands: Array<{ floor: number }> }) => ({ ...w, stands: w.stands.map((q) => ({ ...q, floor: q.floor - up })) }) },
     '9-8': { row: 'behind', none: (w: { row: { knots: unknown[] } }) => ({ ...w, row: { ...w.row, knots: [] } }), away: (w: { row: { knots: Array<{ floor: number }> } }) => ({ ...w, row: { ...w.row, knots: w.row.knots.map((q) => ({ ...q, floor: q.floor - up })) } }) },
   };
@@ -517,3 +520,4 @@ test("World 8's night counts where he can come to it, and nothing else does: eac
     if (l.id === '8-8') { const change = (t: NightTreeLaid, row: (q: NightTreeLaid['row']) => NightTreeLaid['row']): NightTreeLaid => ({ ...t, row: row(t.row), ...(t.next ? { next: change(t.next, row) } : {}) }), w = s.nightTree!; assert.deepEqual(kinds({ nightTree: change(w, (q) => ({ ...q, beasts: [] })) }), [], 'a tree with nobody in it'); assert.deepEqual(kinds({ nightTree: change(w, (q) => ({ ...q, floor: q.floor - up })) }), [], 'out of his reach'); }
   }
 });
+

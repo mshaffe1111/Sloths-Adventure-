@@ -1784,6 +1784,7 @@ export class GameEngine {
     this.skyZ = 1;
     this.panelLook = null;
     this.travelLook = null; // [ENG-W6TIDE]
+    this.lookHome = null; // [ENG-W5G]
     this.frameWide = 1;
     this.camFrame = null;
     this.lookFrame = null;
@@ -5014,7 +5015,7 @@ export class GameEngine {
         this.applyZoom();
       }
     }
-    this.updateCamera(dt);
+    this.homeCamera(dt); // [ENG-W5G] (updateCamera, and the picture's way home)
     if (this.heroCarried) for (const q of this.pieces) q.layView?.(this.pieceHost, this.camera); // (ENG-W6LEAF: a played ending lays its own picture)
     if (this.mc) {
       this.mc.camera(this.camera, dt);
@@ -9276,7 +9277,8 @@ export class GameEngine {
     // trunk at a wall stay whole in the view, R-165.669 cameraFollow.ts camXRange; any other stage keeps the level's own sides)
     const towerWalls = (this.currentStage as { gen2?: { tower?: unknown } }).gen2?.tower ? this.walls : null;
     const room = this.currentStage.room; // (one room, and nothing beside it: ENG-W7DIG)
-    const [camLo, camHi] = room ? roomXRange(room, vw, p) : camXRange(this.currentStage.config.levelWidth, vw, towerWalls);
+    const [camLo0, camHi0] = room ? roomXRange(room, vw, p) : [0, 0]; const far = room?.far ?? 0; // (ENG-W5G: a room with a balcony on its left: so much further on that side)
+    const [camLo, camHi] = room ? [camLo0 - far, camHi0] : camXRange(this.currentStage.config.levelWidth, vw, towerWalls);
     this.camera.x = Math.max(camLo, Math.min(camHi, this.camera.x));
     // (on a turning spire the view's middle is always him: walking turns the spire, spire.ts spireCamX)
     if (this.spire) this.camera.x = spireCamX(this.doorRun ? doorFrame(this.doorRun).centre : p.x, vw);
@@ -9542,6 +9544,18 @@ export class GameEngine {
 
   // [ENG-W6TIDE] the picture's way along a stretch (lookAlong.ts Travel), under way: and what was held down the step before
   private travelLook: (Travel & { held: number; /** a jump pressed on its way home */ jump?: boolean }) | null = null;
+  // [ENG-W5G] the picture on its way home behind a look he has ended: from where, how long, and where the camera itself is meanwhile
+  private lookHome: { x: number; y: number; t: number; s: number; at: { x: number; y: number } } | null = null;
+  private homeCamera(dt: number) {
+    const h = this.lookHome, c = this.camera;
+    if (h) { c.x = h.at.x; c.y = h.at.y; }
+    this.updateCamera(dt);
+    if (!h) return;
+    h.t += dt; h.at.x = c.x; h.at.y = c.y;
+    if (h.t >= h.s) { this.lookHome = null; return; }
+    const u = h.t / h.s, k = u * u * (3 - 2 * u); c.x = h.x + (c.x - h.x) * k; c.y = h.y + (c.y - h.y) * k;
+  }
+  // [/ENG-W5G]
   private startTravel(row: TravelRow) {
     const c = this.camera, l = this.travelLook ? null : startTravel(row, { x: c.x + c.viewportWidth / 2, y: c.y + c.viewportHeight / 2 }, stillMarks());
     if (l) this.travelLook = { ...l, held: heldBits(this.input.state) };
@@ -9554,17 +9568,22 @@ export class GameEngine {
     l.held = now;
     // (a jump that comes after the press that ended it is his, not the look's: a step and a jump are one thing to a thumb)
     if (l.cut && fresh & HELD_JUMP) l.jump = true;
+    if (l.keeps && this.input.state.jumpPressed) l.flick = { lean: this.input.state.jumpLean ?? 0, slant: this.input.state.jumpSlant ?? 0 }; // (ENG-W5G: the newest one)
     if (l.runs) for (const q of this.pieces) if (q.kind === 'tide' || q.kind === 'turn') q.step(dt, this.pieceHost);
     // (Dot's cards wait for it, but not the line it goes with: ENG-W7DIG)
     if (!l.said) this.pieceHost.show();
-    const on = stepTravel(l, press, dt), at = on ? travelEye(l) : l.from;
+    // [ENG-W5G] (one that keeps what he presses: whatever it is, a step or a jump, ends it for him there and then. The world goes on with his next frame; the picture alone is still on its way home)
+    if (l.keeps && press) this.lookHome = { x: c.x, y: c.y, t: 0, s: l.still ? 0 : l.quick ?? 0.15, at: { x: l.from.x - c.viewportWidth / 2, y: l.from.y - c.viewportHeight / 2 } };
+    const on = stepTravel(l, press, dt) && !this.lookHome, at = on ? travelEye(l) : l.from;
     c.x = Math.max(0, Math.min(Math.max(0, cfg.levelWidth - c.viewportWidth), at.x - c.viewportWidth / 2));
     c.y = Math.max(0, Math.min(Math.max(0, cfg.levelHeight - c.viewportHeight), at.y - c.viewportHeight / 2));
     if (on) return;
     this.travelLook = null;
     // (the press that ended it is spent; a direction still held walks him on; a jump since then is given him now: thrown away, it walked him off the lip)
     this.input.dropPresses();
-    if (l.jump) this.jumpBufferTimer = this.forgive.buffer;
+    // (ENG-W5G: the flick that ended it is made now, as the thumb made it: whole height and lean, on the frame that follows)
+    if (l.flick) { const down = this.input.state.jumpHeld; this.input.triggerTouchUp(l.flick.lean, undefined, l.flick.slant); if (!down) this.input.releaseTouchUp(); }
+    else if (l.jump) this.jumpBufferTimer = this.forgive.buffer;
   }
   // [/ENG-W6TIDE]
 
