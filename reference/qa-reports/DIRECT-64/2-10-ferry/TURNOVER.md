@@ -52,3 +52,6 @@ Written 11:56 AM ET, Tue 12-29. Read NOTES.md first. He lives in a toy (id 2-70)
 | one falls in | he who fell | Oh. |
 | given on Easy | he | Oh, hold on tight, then. |
 | the end | he | Upside down! / It stays crooked. |
+
+## The card at the end (the lead, 12-29)
+At the top of the picture both ways up: UPSIDE DOWN big (`row.won`), Crocus Rex small on its own line (`row.name`). So far only the toy page draws it (`src/toy/FerryToyApp.tsx`, `.mt-end`). No screen of the real game shows a guardian's card yet: `guardCard` is used by the toy pages alone, so whoever joins 2-10 draws it in the game the same way.

@@ -9,7 +9,6 @@ import { bootDone } from '../game/boot.ts';
 import { setDifficulty } from '../game/difficulty.ts';
 import { DIRECT_LEVELS } from '../game/direct/registry.ts';
 import { FERRY_TOY, ferryLayout, ferryPainted } from '../game/direct/ferryHarness.ts';
-import { guardCard } from '../game/guardian.ts';
 import { heartRow } from '../game/heartRow.ts';
 import type { FerryPiece } from '../game/pieces/ferryPiece.ts';
 import type { PageCount, PieceHost } from '../game/stagePiece.types.ts';
@@ -60,7 +59,7 @@ export default function App({ painted = false }: { painted?: boolean }) {
         <div className="mt-row">{(['normal', 'easy'] as const).map((s) => <button type="button" key={s} className={at.s === s ? 'on' : ''} onClick={() => start({ s })}>{s === 'easy' ? 'Easy' : 'Normal'}</button>)}</div>
         <button type="button" onClick={() => { sound.toggleMute(); setMuted(sound.isMuted); }}>{muted ? 'Sound is off' : 'Sound is on'}</button>
       </div>}
-      {done && row && <div className="mt-end">{guardCard(row)}</div>}
+      {done && row && <div className="mt-end"><b>{row.won}</b><span>{row.name}</span></div>}
       {done && <div className="mt-over"><button type="button" className="mt-again" aria-label="Play again" onClick={() => start()}><svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true"><path d="M46 22 A19 19 0 1 0 49 34" fill="none" stroke="#26262b" strokeWidth="6" strokeLinecap="round" /><path d="M34 22 L48 23 L48 9 Z" fill="#26262b" /></svg></button></div>}
       <style>{CSS}</style>
     </div>
@@ -81,6 +80,8 @@ const CSS = `
 .mt-over { position: absolute; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + min(14px, 3vh)); pointer-events: none; } /* (at the bottom, clear of the two sleepers) */
 .mt .mt-again { pointer-events: auto; width: 88px; height: 88px; border-radius: 48px; display: grid; place-items: center; background: #fffbe8; }
 .mt-line { position: absolute; z-index: 75; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); max-width: min(88vw, 420px); padding: 10px 16px; border-radius: 12px; background: #fffbe8; border: 2px solid #26262b; pointer-events: none; text-align: center; font-size: 17px; }
-.mt-end { position: absolute; z-index: 75; left: 0; right: 0; top: 14vh; text-align: center; color: #fffbe8; font-size: clamp(22px, 6vw, 38px); font-weight: 800; text-shadow: 0 2px 0 #26262b; pointer-events: none; }
-@media (orientation: landscape) { .mt-line { bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); padding: 6px 14px; } .mt-end { top: auto; bottom: 20vh; } .mt-over { justify-content: flex-end; padding-right: 24px; } }
+.mt-end { position: absolute; z-index: 75; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 11vh); display: grid; justify-items: center; gap: 2px; text-align: center; color: #fffbe8; line-height: 1.05; font-weight: 800; text-shadow: 0 2px 0 #26262b, 0 0 8px rgba(38,38,43,.55); pointer-events: none; }
+.mt-end b { font-size: clamp(38px, 11.5vw, 54px); font-weight: 800; }
+.mt-end span { font-size: 21px; font-weight: 700; }
+@media (orientation: landscape) { .mt-line { bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); padding: 6px 14px; } .mt-end { top: calc(env(safe-area-inset-top, 0px) + 8px); } .mt-over { justify-content: flex-end; padding-right: 24px; } }
 `;
