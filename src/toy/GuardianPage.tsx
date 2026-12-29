@@ -56,7 +56,7 @@ export function GuardianPage({ places }: { places: GuardPlaces }) {
         {places.length > 1 && <div className="mt-row">{places.map(([says], w) => <button type="button" key={says} className={at.w === w ? 'on' : ''} onClick={() => start({ w })}>{says}</button>)}</div>}
         <button type="button" onClick={() => { sound.toggleMute(); setMuted(sound.isMuted); }}>{muted ? 'Sound is off' : 'Sound is on'}</button>
       </div>}
-      {done && row && card && <div className="mt-end" style={{ left: card.left, right: card.right, top: card.top, textAlign: card.align }}>{guardCard(row.row).split(' · ').map((q, i, all) => <React.Fragment key={q}>{i > 0 && ' '}<span>{q}{i < all.length - 1 && ' ·'}</span></React.Fragment>)}</div>}
+      {done && row && card && <div className="mt-end" style={{ left: card.left, right: card.right, top: card.top, textAlign: card.align }}>{guardCard(row.row).split(' · ').map((q, i) => <React.Fragment key={q}>{i > 0 && <i> · </i>}<span>{q}</span></React.Fragment>)}</div>}
       {done && <div className="mt-over"><button type="button" className="mt-again" aria-label="Play again" onClick={() => start()}><svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true"><path d="M46 22 A19 19 0 1 0 49 34" fill="none" stroke="#26262b" strokeWidth="6" strokeLinecap="round" /><path d="M34 22 L48 23 L48 9 Z" fill="#26262b" /></svg></button></div>}
       <style>{CSS}</style>
     </div>
@@ -79,5 +79,7 @@ const CSS = `
 .mt-line { position: absolute; z-index: 75; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); max-width: min(88vw, 420px); padding: 10px 16px; border-radius: 12px; background: #fffbe8; border: 2px solid #26262b; pointer-events: none; text-align: center; font-size: 17px; }
 .mt-end span { white-space: nowrap; }
 .mt-end { position: absolute; z-index: 75; color: #fffbe8; font-size: clamp(22px, 6vw, 38px); font-weight: 800; text-shadow: 0 2px 0 #26262b; pointer-events: none; }
+.mt-end i { font-style: normal; }
+@media (orientation: portrait) { .mt-end span { display: block; } .mt-end i { display: none; } }
 @media (orientation: landscape) { .mt-end { font-size: 28px; } .mt-over { justify-content: flex-end; padding-right: 24px; } }
 `;

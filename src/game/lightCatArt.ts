@@ -9,7 +9,7 @@ export const wiggleOf = (t: number, secs: number): number => { const u = t / sec
 export function drawHall(c: C, H: CatHall, v: { x: number; y: number; w: number; h: number }, t: number) {
   const F = H.R.floor, lit = H.lit.filter(Boolean).length - (H.done ? 1 : 0) + H.spots, dark = Math.max(0.1, 0.6 - 0.085 * lit);
   c.fillStyle = `rgba(${K.dark}, ${dark.toFixed(2)})`; c.fillRect(v.x - 60, v.y - 60, v.w + 120, v.h + 120);
-  H.R.caps.forEach((q, i) => cap(c, q.x, F, H.up, H.lit[i], H.onto === i && H.h > 0 && H.mode === 'puzzled' ? Math.max(0, 1 - H.t * 2.5) : 0, t, q.high, q.spots ? H.spots : undefined));
+  H.R.caps.forEach((q, i) => cap(c, q.x, F, i === H.last ? H.grown : H.up, H.lit[i], H.onto === i && H.h > 0 && H.mode === 'puzzled' ? Math.max(0, 1 - H.t * 2.5) : 0, t, q.high, q.spots ? H.spots : undefined));
 }
 function glow(c: C, x: number, y: number, r: number, a: number, rgb = '217,255,154') { const g = c.createRadialGradient(x, y, 2, x, y, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
 /** a mushroom: asleep in round one, a bud; then up; and lit. `press`: he has just come down on it */
