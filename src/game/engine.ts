@@ -12263,7 +12263,8 @@ export class GameEngine {
     // one small number per pickup, the combo's bonus inside it (AN-3: no names or words over every flower)
     const comboBonus = !row && this.comboCount > 1 ? this.comboCount * 50 : 0;
     this.runScore += comboBonus;
-    this.addFloatingText(`+${100 + comboBonus}`, x, y - 20, comboBonus ? '#facc15' : pColor);
+    // (over his head, never across his face: picked at his chest it stood there; the lead, 12-29)
+    this.addFloatingText(`+${100 + comboBonus}`, x, Math.abs(x - this.player.x) < 60 ? Math.min(y - 20, this.player.y - 104) : y - 20, comboBonus ? '#facc15' : pColor);
   }
 
   /**

@@ -243,3 +243,15 @@ test('he runs ahead to the end of her way while she hands his coat on, and waits
   const L: CoatRow = { puddles: [{ x: 0, w: 120, y: 0 }], hunters: [{ x: 700, y: 0, who: 'big', gives: 480, follows: [620, 1500] }] }, q = run(L), h = q.r.hunters[0]; q.go(0, 0.1); q.go(740, 1.2, 0, true); assert.equal(h.phase, 'puts'); q.r.on = true;
   q.go(1560, 25, 0, true); assert.ok(h.given); assert.equal(h.phase, 'sleeps'); assert.equal(h.x, 1500); assert.ok(1560 - 700 > COAT.sees);
 });
+test('he runs off from who would lift him: she calls, once, and the paws go up at that moment; the picture keeps her in it as far as an upright one goes; not before the small one is helped, and not again at once', () => {
+  const h = H[LIFTS], q = toy('normal'), c = q.coat as unknown as { called: number; asSeen(i: number, host: object): { phase: string } }, host = (q.sim.e as unknown as { pieceHost: { frame(b: { x0: number; x1: number }): void } }).pieceHost, was = host.frame.bind(host); let kept = 0; host.frame = (b) => { if (b.x1 >= h.x + 20 && b.x1 - b.x0 <= 440) kept++; was(b); };
+  q.sim.stand(h.x - 60, h.y); for (let k = 0; k < 10; k++) q.sim.frame({ left: true }); assert.ok(c.called < 0, 'not before');
+  const z = q.coat.run.hunters[LIFTS]; z.given = true; z.phase = 'offers'; z.t = 1; q.sim.stand(h.x - 95, h.y); kept = 0; const calls = new Set<number>(); let up = false; for (let k = 0; k < 1 / DT; k++) { q.sim.frame({ left: true }); if (c.called > 0) calls.add(c.called); up ||= c.asSeen(LIFTS, host).phase === 'lifts'; }
+  assert.equal(calls.size, 1); assert.ok(up); assert.ok(kept > 15, `${kept}`);
+});
+test('the number of a petal he picks never stands across his face', () => {
+  const { sim } = toy('normal'), e = sim.e as unknown as { addFloatingText: (t: string, x: number, y: number) => void; currentStage: { collectibles: Array<{ type: string; x: number; y: number }> } }; const at: number[] = [];
+  e.addFloatingText = (t, _x, y) => { if (/^\+\d/.test(t)) at.push(y - sim.p.y); }; // (the headless play swallows it)
+  for (const p of e.currentStage.collectibles.filter((c) => c.type === 'flower')) { sim.stand(p.x, p.y + 34); sim.frame({}); }
+  assert.ok(at.length > 20, `${at.length}`); assert.ok(at.every((y) => y < -90), `${Math.max(...at)}`);
+});

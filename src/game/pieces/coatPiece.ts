@@ -22,6 +22,8 @@ export class CoatPiece implements StagePiece {
   readonly neverOnEasy = true;
   private bump: PieceHurt | null = null;
   private flung = 0;
+  /** when who lifts called him back last (game time), and from then on the paws go up */
+  private called = -1e9;
   private splat = { x: 0, y: 0, t: -9 };
   /** he steps aside after a coat is taken, looks at his shorts, then at us: from x to x, for so long now; `held`: the first time */
   private aside: { from: number; to: number; t: number; held: boolean } | null = null;
@@ -56,6 +58,8 @@ export class CoatPiece implements StagePiece {
     // (nor in the moment after a coat is gone, or a bump: one mistake, one price)
     if (r.on || this.aside || this.lifted || r.safe > 0) heat?.coolHim();
     this.watch(host); this.shows(host);
+    // (his small one is helped, he would lift Pokey up, and Pokey runs off for more mud: one sigh, a look, and the paws go up: DIRECT-65, the lead, 12-29)
+    if (!r.on) L.hunters.forEach((h, i) => { const q = r.hunters[i], d = p.x - q.x; if (this.waits(i, p) && r.asks === 0 && p.vx * d > 0 && Math.abs(p.vx) > 60 && Math.abs(d) > 90 && host.t - this.called > COAT.calls.again) { this.called = host.t; sound.playStoneSighs(1); } });
     L.hunters.forEach((h, i) => {
       const q = r.hunters[i], bed = bedOf(h, q), on = q.phase === 'sleeps';
       this.lies(host, L.ids[i], on, q.x, h.y, bed.w, bed.lift + bed.h);
@@ -63,7 +67,7 @@ export class CoatPiece implements StagePiece {
       const v = this.vines[i]; if (v) { const down = on && q.t > HELP.tail; if (v.off && down) sound.playVineGrab(); v.off = !down; }
     });
     // (after the paw a cloud comes, stands over him and goes along: shade, from somebody)
-    if (r.paw >= COAT.plop) { CLOUD.x = p.x + 260 * Math.max(0, 1 - (r.paw - COAT.plop) / 1.1); CLOUD.y = L.paw!.y; heat?.coolNow(CLOUD.x - 90, CLOUD.x + 90, CLOUD.y, true); }
+    if (r.paw >= COAT.plop) { const door = Math.max(0, Math.min(1, (p.x - L.paw!.x - 60) / 180)); /* (before the door it drifts back and up a little, so that the door's own top is seen: the lead, 12-29) */ CLOUD.x = p.x + 260 * Math.max(0, 1 - (r.paw - COAT.plop) / 1.1) - 62 * door; CLOUD.y = L.paw!.y; heat?.coolNow(CLOUD.x - 90, CLOUD.x + 90, CLOUD.y, true); }
   }
   /** where he will lie: here, or (one who follows, near the end of his way) up at the wall */
   private liesAt(i: number): number { const h = this.laid.hunters[i], s = this.run.hunters[i], end = h.follows?.[1]; return end !== undefined && (h.gives === undefined || s.given) && end - s.x < COAT.shuffles ? end : s.x; }
@@ -92,6 +96,8 @@ export class CoatPiece implements StagePiece {
     const p = host.player;
     // (who sits up on a shelf: in the picture before he gives his coat to the one under it, and after, till he sleeps)
     for (let k = 0; k < this.laid.hunters.length; k++) { const h = this.laid.hunters[k], up = p.y - h.y; if (!h.shown || this.run.hunters[k].phase !== 'shy' || up < 60 || up > 320 || Math.abs(p.x - h.x) > COAT.shown) continue; BOX.x0 = Math.min(h.x - 25, p.x - 12); BOX.x1 = Math.max(h.x + 25, p.x + 12); BOX.y0 = h.y - 150; BOX.y1 = Math.max(p.y, h.y) + 30; host.frame(BOX); return; }
+    // (who would lift him is in it too as he goes off: upright he had run out of her sight)
+    if (!this.run.on) for (let k = 0; k < this.laid.hunters.length; k++) { const h = this.run.hunters[k], y = this.laid.hunters[k].y; if (!this.waits(k, p) || Math.abs(p.x - h.x) > COAT.calls.seen) continue; BOX.x0 = Math.min(h.x - 30, p.x - 16); BOX.x1 = Math.max(h.x + 30, p.x + 16); BOX.y0 = y - 190; BOX.y1 = y + 40; host.frame(BOX); return; }
     const i = this.run.hunters.findIndex((h) => h.phase === 'begs' && h.first); if (i < 0) return;
     const h = this.run.hunters[i], y = this.laid.hunters[i].y; if (Math.abs(p.x - h.x) > COAT.begs.seen) return;
     BOX.x0 = Math.min(h.x, p.x) - 44; BOX.x1 = Math.max(h.x, p.x) + 30; BOX.y0 = y - 190; BOX.y1 = y + 40;
@@ -99,10 +105,12 @@ export class CoatPiece implements StagePiece {
   }
   /** how he is drawn now: who lifts, and has not been understood, shows it (DIRECT-65 took it for a happy cat, twice): paws up over his head, empty, and down again; who has helped his small one points to the mud
    *  when Pokey waits by him for something that does not come */
+  private waits(i: number, p: PieceHost['player']): boolean { const h = this.run.hunters[i]; return h.phase === 'offers' && !(h.glad >= 0 && h.glad < COAT.over) && Math.abs(p.x - h.x) < COAT.calls.far && Math.abs(p.y - this.laid.hunters[i].y) < 260; }
   private asSeen(i: number, host: PieceHost): HunterRun {
-    const h = this.run.hunters[i], row = this.laid.hunters[i], p = host.player, d = Math.abs(p.x - h.x);
-    if (h.phase === 'offers' && !(h.glad >= 0 && h.glad < COAT.over) && this.run.asks === 0 && d < COAT.calls.far && Math.abs(p.y - row.y) < 260) {
-      const u = (h.t % COAT.calls.every) - 0.7, rise = HELP.up - HELP.on; if (u < 0 || u > 1.5) return h;
+    const h = this.run.hunters[i];
+    if (this.run.asks === 0 && this.waits(i, host.player)) {
+      // (called: at once)
+      const c = host.t - this.called, u = (c < COAT.calls.every * 3 ? c % COAT.calls.every : (h.t % COAT.calls.every) - 0.7), rise = HELP.up - HELP.on; if (u < 0 || u > 1.5) return h;
       Object.assign(SEEN, h); SEEN.phase = 'lifts'; SEEN.t = HELP.on + rise * Math.min(1, u / 0.45, (1.5 - u) / 0.45); return SEEN;
     }
     if (h.phase === 'shy' && h.bides > COAT.bides) { Object.assign(SEEN, h); SEEN.glad = -1; SEEN.sad = COAT.points + h.bides - COAT.bides; return SEEN; }

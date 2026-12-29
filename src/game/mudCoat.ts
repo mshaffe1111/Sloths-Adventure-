@@ -44,7 +44,7 @@ export const COAT = {
   /** he puts it on (s); walks with it (px/s); looks at the small one before he goes, and rubs his neck after (s) */
   puts: 1, walks: 130, looks: 0.8,
   /** (a pile) he stands at the bare wall, this near (px), still in his coat: they come up and beg; till he is this far from it again; so far off at most, to be in an upright picture with him */
-  begs: { from: 130, till: 420, seen: 390 }, /** who lifts shows it while Pokey is this near and not beside him: paws up, and down again; one such every so long (s) */ calls: { far: 480, every: 2.6 }, /** one with `shown`: from so far off he is in the picture (px): an upright one is 440 wide */ shown: 400,
+  begs: { from: 130, till: 420, seen: 390 }, /** who lifts shows it while Pokey is this near and not beside him: paws up, and down again; one such every so long (s) */ calls: { far: 480, every: 2.6, /** he goes off without having been lifted: she calls him, no sooner than so long after the last time (s), and is in the picture as far as an upright one goes (px) */ again: 5, seen: 385 }, /** one with `shown`: from so far off he is in the picture (px): an upright one is 440 wide */ shown: 400,
   /** a little one gets hold of a coat this much further off than he bumps (px) */
   grabs: 18,
   /** he steps aside in so long (s), so far from the middle of a small one, a big one (px); looks down till then, and at us till then (s) */
