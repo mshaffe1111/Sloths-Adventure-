@@ -392,7 +392,7 @@ test('NO DEAD ENDS: from every tree of the level, on both settings, any hand tha
 test('a thumb that slips as it lands, rests, or creeps never throws him: every slip up to 40 px, eight ways, down for 0.2 to 0.35 s, from 90 px off either edge; a pull just longer does', () => {
   const t = toy('level'); t.walk(1); let id = 9; const n = () => t.P.shots.length;
   const touch = (x: number, dx: number, dy: number, ms: number) => { const t0 = Math.round(time(t) * 1000); t.P.thumb.down(++id, x, 520, t0); t.P.thumb.move(id, x + dx, 520 + dy); t.sim.frame(); t.P.thumb.up(id, t0 + ms); for (let i = 0; i < 4; i++) t.sim.frame(); };
-  for (const x of [90, 300]) for (const ms of [200, 350]) for (let d = 0; d <= 40; d += 2) for (let a = 0; a < 8; a++) { touch(x, Math.cos((a * Math.PI) / 4) * d, Math.sin((a * Math.PI) / 4) * d, ms); assert.ok(n() === 0 && t.P.state === 'on', `${d} px, way ${a}, ${ms} ms`); }
+  for (const x of [90, 300]) for (const ms of [200, 350, 440]) for (let d = 0; d <= 40; d += 2) for (let a = 0; a < 8; a++) { touch(x, Math.cos((a * Math.PI) / 4) * d, Math.sin((a * Math.PI) / 4) * d, ms); assert.ok(n() === 0 && t.P.state === 'on', `${d} px, way ${a}, ${ms} ms`); }
   // (it rests, and creeps 24 px in four seconds, and is lifted)
   t.P.thumb.down(++id, 200, 520, 0); for (let i = 0; i < 120; i++) { t.P.thumb.move(id, 200 - i * 0.2, 520); t.sim.frame(); } t.P.thumb.up(id, 4000); for (let i = 0; i < 6; i++) t.sim.frame(); assert.equal(n(), 0);
   // (and a quick pull that is meant: 0.2 s, 52 px. From finger to flight)
