@@ -19,9 +19,9 @@ export const CAT = {
   throw: { vx: 440, vy: 540, g: 1500, from: 48, bounce: 0.34, keeps: 0.5, rolls: 700, home: 0.75 },
   /** so near his landing is on Pokey (px) */ lands: 78, /** so near he takes the light up again (px) */ takes: 26,
   /** a mushroom: half its cap, half its stem, and so near its middle he stands under it (px) */ cap: { half: 78, stem: 14, under: 55 },
-  /** from the third pounce of round one on he is too proud, for so long (s) */ proud: 1.5,
-  /** with the light in his mouth: so many times he is off again, so fast (px/s), so far (px); so near he lets Pokey come (px); and so long he waits for him (s) */ steals: { times: [2, 3, 4], runs: 400, far: 390, near: 135, waits: 7 },
-  /** round three, spot by spot: so long his eyes are not really shut yet (s); and when he blinks them shut for a moment before that */ sly: [{ till: 0.15, blinks: [] }, { till: 1.4, blinks: [] }, { till: 2.5, blinks: [[0.2, 0.65], [1.25, 1.75]] }] as ReadonlyArray<{ till: number; blinks: ReadonlyArray<readonly [number, number]> }>,
+  /** from the second pounce of round one on he is too proud, for so long (s) */ proud: 2.2,
+  /** with the light in his mouth: so many times he is off again, so fast (px/s), so far (px); so near he lets Pokey come (px); and so long he waits for him (s) */ steals: { times: [3, 4, 5], runs: 400, far: 390, near: 135, waits: 7 },
+  /** round three, spot by spot: so long his eyes are not really shut yet (s); and when he blinks them shut for a moment before that */ sly: [{ till: 0.15, blinks: [] }, { till: 1.8, blinks: [] }, { till: 3.6, blinks: [[0.2, 0.65], [1.2, 1.7], [2.3, 2.85]] }] as ReadonlyArray<{ till: number; blinks: ReadonlyArray<readonly [number, number]> }>,
   /** the way he leaps: so long, and so much longer for the way (s, s/px) */ leap: { least: 0.4, per: 1 / 1500 },
   /** he stays about so far from Pokey (px), and goes there so fast (px/s) */ keeps: { near: 210, far: 330, walks: 130, /** with the light under his nose he goes back first, crouched, till it is so far off (px), so fast (px/s) */ room: 215, backs: 230 },
   /** the light lies there untouched so long, and he sends it over (s) */ waits: 6,
@@ -120,14 +120,15 @@ export class CatHall {
     switch (this.mode) {
       case 'sits': case 'walks': {
         if (!tell && b.mode === 'held') break; face(b.mode === 'lies' ? b.x : p.x); if (b.mode === 'rests') { this.to2('watches'); break; }
-        if (this.round === 2) { const g = R.guards - this.x; if (Math.abs(g) > 8) { this.mode = 'walks'; this.d = g < 0 ? -1 : 1; this.x += Math.sign(g) * Math.min(Math.abs(g), C.keeps.walks * dt); } else { this.mode = 'sits'; this.d = -1; if (tell && b.mode === 'held' && this.held > n.holds && this.over(p.x) !== null) this.wiggles(p.x, this.last, n.eyes); else if (tell && b.mode === 'held' && this.still > n.still && this.t > n.looks) this.to2('washes'); } break; }
+        if (this.round === 2) { const g = R.guards - this.x; if (Math.abs(g) > 8) { this.mode = 'walks'; this.d = g < 0 ? -1 : 1; this.x += Math.sign(g) * Math.min(Math.abs(g), Math.max(C.keeps.walks, Math.min(420, Math.abs(g))) * dt); } else { this.mode = 'sits'; this.d = -1; if (tell && b.mode === 'held' && this.lured > C.lure * 2 && this.held > C.lure * 2) this.wiggles(p.x, this.last, n.eyes); else if (tell && b.mode === 'held' && this.still > n.still && this.t > n.looks) this.to2('washes'); } break; }
         const far = Math.abs(p.x - this.x), way = Math.sign(p.x - this.x); if (far > C.keeps.far + (this.mode === 'walks' ? -50 : 60)) { this.mode = 'walks'; this.x += way * C.keeps.walks * dt; } else if (far < C.keeps.near - (this.mode === 'walks' ? 0 : 60) && this.x > R.x0 + 100 && this.x < R.x1 - 100) { /* (not over him: a few steps back, his eyes on him) */ this.mode = 'walks'; this.x -= (way || 1) * C.keeps.walks * dt; } else { if (this.mode === 'walks') this.to2('sits'); }
         // (who keeps the light is what he looks at)
         if (tell && b.mode === 'held' && (this.held > n.holds || (this.lured > C.lure && this.held > C.lure))) this.wiggles(p.x, this.over(p.x), n.eyes); break;
       }
-      case 'washes': if (moves || (b.mode === 'held' && this.t > n.washes + CAT.sly[Math.min(this.spots, CAT.sly.length - 1)].till)) { this.to2('sits'); if (moves) this.t = n.looks - 0.35; } else if (this.seen) this.to2('watches'); else if (b.mode === 'rests' || (b.mode === 'flies' && b.t > 0.75)) this.to2('watches'); break;
+      // (it has left, and he has not seen it: who runs after it now wakes nobody)
+      case 'washes': if ((moves && b.mode === 'held') || (b.mode === 'held' && this.t > n.washes + CAT.sly[Math.min(this.spots, CAT.sly.length - 1)].till)) { this.to2('sits'); if (moves) this.t = n.looks - 0.35; } else if (this.seen) this.to2('watches'); else if (b.mode === 'rests' || (b.mode === 'flies' && b.t > 0.75)) this.to2('watches'); break;
       case 'bats': if (this.t > 0.45) this.to2('watches'); break;
-      case 'watches': face(b.x); if (b.mode === 'rests' && this.t > 0.2) { if (this.round === 0 && this.pounces >= 2) this.to2('proud'); else this.wiggles(b.x, b.on, this.pounces ? n.wiggle : n.first); } else if (b.mode === 'held' || b.mode === 'lies') this.to2('sits'); break;
+      case 'watches': face(b.x); if (b.mode === 'rests' && this.t > 0.2) { if (this.round === 0 && this.pounces >= 1) this.to2('proud'); else this.wiggles(b.x, b.on, this.pounces ? n.wiggle : n.first); } else if (b.mode === 'held' || b.mode === 'lies') this.to2('sits'); break;
       // (he will not. He does not even look. ... Oh, his tail)
       case 'proud': this.d = b.x < this.x ? 1 : -1; if (b.mode !== 'rests') this.to2('watches'); else if (this.t > C.proud) { face(b.x); this.wiggles(b.x, b.on, n.wiggle); } break;
       case 'wiggles': {

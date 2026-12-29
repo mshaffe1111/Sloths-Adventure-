@@ -490,6 +490,16 @@
     "flora/flowers-atlas.webp",
     "flora/plants-atlas.webp"
    ]
+  },
+  "guardian": {
+   "the engine asks for it on every stage; a gray toy has none of it": [
+    "proto/props-atlas.webp"
+   ]
+  },
+  "cat": {
+   "the engine asks for it on every stage; a gray toy has none of it": [
+    "proto/props-atlas.webp"
+   ]
   }
  }
 }

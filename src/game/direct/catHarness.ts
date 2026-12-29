@@ -16,7 +16,7 @@ export const CAT_HALL: CatRow = { x0: 40, x1: W - 40, floor: F, light: 290, cat:
 const room = { x0: 40, x1: W - 40 };
 export const CAT_ROW: GuardianRow = {
   cast: 'lightCat', name: 'Shadow Prowler', need: 3, end: { moments: [[1.2, 'flat'], [4.6, 'looks']], lasts: 8 },
-  rounds: [{ start: 170, floor: F, room, need: 5, easyNeed: 4 }, { start: 170, floor: F, room, comes: 'stays', need: 4 }, { start: 1050, floor: F, room, comes: 'stays' }],
+  rounds: [{ start: 170, floor: F, room, need: 5 }, { start: 170, floor: F, room, comes: 'stays', need: 4 }, { start: 1050, floor: F, room, comes: 'stays' }],
   words: [
     { when: 'opens', round: 0, text: 'I am the dark between the threads.' }, { when: 'cue', cue: 'home', round: 0, who: 'Dot', text: 'He\'s a cat. Throw it!' }, { when: 'help', round: 0, who: 'Dot', text: 'Tap to throw. Far away from you!' }, { when: 'free', round: 0, text: 'I was aiming for the light.' }, { when: 'cue', cue: 'soft', who: 'Dot', text: 'Don\'t run after it. Let him!' },
     { when: 'opens', round: 1, text: 'I was only stretching.' }, { when: 'cue', cue: 'lit', round: 1, text: 'That one woke up. Not me.' }, { when: 'cue', cue: 'takes', text: 'Mmf. Mmf mmf.' }, { when: 'help', round: 1, who: 'Dot', text: 'Get it up on the mushroom!' }, { when: 'cue', cue: 'tall', round: 1, who: 'Dot', text: 'That one is tall. Hop, then throw!' },
