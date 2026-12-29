@@ -39,6 +39,13 @@ test('ONE LULL: with the second stone out no coal comes, and who only waits for 
 test('he moves, hops, or taps: gone at once. And whoever stands again sees them again', () => {
   for (const pad of [{ left: true }, { press: true, jump: true }, { punch: true }] as Pad[]) { const T = toy(); for (let k = 0; k < 2; k++) { T.until(() => T.w.eyes >= 1, 14); assert.equal(T.w.seen, k + 1, JSON.stringify(pad)); let n = 0; for (; n < 12 && T.w.eyes > 0; n++) T.frame(n < 3 ? pad : {}); assert.ok(n <= 6, `gone after ${n} steps`); T.until(() => false, 0.6); } }
 });
+test('a step has scared him off: whoever stands still again has him back within 2.3 s, time after time, and he throws nothing till then; who never stands still has his next coal all the same', () => {
+  const T = toy(); T.until(() => T.w.eyes >= 1, 14); for (let k = 0; k < 4; k++) { const n = T.log.length; T.until(() => false, 0.12, k % 2 ? { left: true } : { right: true }); T.until(() => false, 0.25); assert.equal(T.w.eyes, 0); const t = T.until(() => T.w.eyes >= 1, 9); assert.ok(t < 2.3, `scare ${k}: ${t.toFixed(1)} s`); if (T.log.slice(n).some((l) => l.e === 'gone') && k) assert.ok(!T.log.slice(n).some((l) => l.e === 'comes') || T.w.offered); }
+  const R = toy(); R.until(() => R.w.dark >= 1, 14); let k = 0; for (; k < 30 * 12 && !R.w.his; k++) R.frame(k % 20 < 10 ? { left: true } : { right: true }); assert.ok(k < 30 * 8, `never still: ${(k / 30).toFixed(1)} s`);
+});
+test('who hammers has one stone at a time: two are for whoever waits for it and meets it', () => {
+  for (const every of [12, 20, 30]) { const T = toy(); let most = 0, was = 0; for (let n = 0; n < 30 * 40 && T.q.g.part === 'plays' || n < 60; n++) { T.frame(n % every === 0 ? { punch: true } : {}); most = Math.max(most, T.q.g.have - was); was = T.q.g.have; } assert.ok(most <= 1 || every === 30, `every ${every / 30} s: ${most}`); }
+});
 test('it was going out as he hit it: it burns again, and is hit', () => { const T = toy(); T.until(() => T.w.dark > 0.3); tap(T); T.until(() => false, 1.2); assert.equal(T.q.g.have, 1); });
 test('the lava: the first time costs nothing, the next a heart; he hops out on to firm ground, and the push that walked him in takes him no further till he asks anew; his fist is his all the while', () => {
   const T = toy(); T.until(() => T.log.some((l) => l.e === 'burnt'), 12, { right: true }); assert.equal(T.p.hp, 5); T.until(() => false, 6, { right: true }); assert.equal(T.log.filter((l) => l.e === 'burnt').length, 1, 'held on: not again'); assert.ok(T.p.grounded && T.p.x <= DRAKE_WALL.edge - WALL.back + 1);

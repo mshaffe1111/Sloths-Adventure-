@@ -31,7 +31,7 @@ export const DRAKE_CAST: GuardianCast = {
   rounds: (row, easy) => [new WallRound(DRAKE_WALL, (easy ? row.easyNeed : undefined) ?? row.need, easy, easy ? WALL.easyStones : WALL.stones)],
   mouth: (g) => { const q = wallOf(g), y = F - q.high - q.shows - 52; return { x: q.row.x, y, head: { x0: q.row.x - 42, x1: q.row.x + 42, y: y + 60 } }; },
   // (it holds still: Pokey, the lava, the wall, and room over it for two eyes and a word. Upright that is all there is; sideways his tail too)
-  look: (g, _p, v) => { const q = wallOf(g), up = v.h > v.w; return { x0: X0 + (up ? 24 : -40), x1: q.row.x + (up ? 34 : 260), y0: F - (up ? 440 : q.stands * WALL.h + 74), y1: F + (up ? 70 : 8), wide: 1.9, still: 'both', foot: up ? 0.62 : 0.9, rate: 3 }; },
+  look: (g, _p, v) => { const q = wallOf(g), up = v.h > v.w; return { x0: X0 + (up ? 24 : -40), x1: q.row.x + (up ? 34 : 260), y0: F - (up ? 440 : q.stands * WALL.h + 20), y1: F + (up ? 70 : -50), wide: 1.9, still: 'both', foot: up ? 0.62 : 0.9, rate: 3 }; },
   steps(dt, host, g) {
     const q = wallOf(g), L = lookOf(q), p = host.player, R = q.row, c = q.coal;
     for (const e of q.out) {
