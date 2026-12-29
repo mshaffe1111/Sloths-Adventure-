@@ -38,11 +38,11 @@ Written 11:56 AM ET, Tue 12-29. Read NOTES.md first. He lives in a toy (id 2-70)
 | first bite | he | Ptoo! All fur. |
 | help | Dot | When he tips, run up to his tail! |
 | won | he | Hmpf. Then we go where it is deep. |
-| two opens | Dot | His bite can throw you to the liana! |
+| two opens | Dot | His bite can throw you to the vine! |
 | then | he | Come closer. I can hardly see you. |
 | first bite | he | Ptoo! Still fur. |
 | after a bite | Dot | Be on his tail when he bites! |
-| 12 s without a lamp | Dot | Go closer! He'll throw you up! |
+| 12 s without a lamp | Dot | Go closer! His bite lifts you! |
 | help | Dot | Lure him! Then back to his tail! |
 | won | he | My jaw is tired. Is that the village? |
 | three opens | Dot | They're coming along! Keep him level! |
