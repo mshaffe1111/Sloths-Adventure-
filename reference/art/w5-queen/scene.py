@@ -32,9 +32,9 @@ class Scene(Page):
             t=cv2.remap(tex,np.abs(((X-x0)*.9+40)%(2*tex.shape[1]-4)-tex.shape[1]+2).astype(np.float32),((Y-y0)*1.9%tex.shape[0]).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_WRAP)[...,:3]; g=t.mean(-1,keepdims=True)/128; c=c*(.55+.5*g)
         else: c=np.broadcast_to(c,s.a.shape[:2]+(3,))
         v=np.clip((Y-y0)/max(1,y1-y0),0,1)[...,None]; c=np.clip(c*(1+hi-1.7*hi*v),0,255); m=aa(d)[...,None]; s.a=np.dstack([c*m,m*255])+s.a*(1-m)
-def room(s,wide):
+def room(s,wide=None):
     """her garden: the great web over all of it, arches and curtains far off in the mist; and the floor comes forward to us, with a carpet"""
-    X,Y=s.grid(); k=1.2 if not wide else .8; hx=1000; top=(F-196)-(470*k) # (the picture's far edge of the floor stands at F-196)
+    X,Y=s.grid(); k=1.0 if wide is None else 1.2 if not wide else .8; hx=1000; top=(F-196)-(470*k) # (the picture's far edge of the floor stands at F-196)
     b=WB.copy(); mx=((X-CX)/k+hx).astype(np.float32); my=((Y-top)/k).astype(np.float32)
     # (her long table and its chairs, painted there, go into the mist: the floor and the far trees come over them)
     fl=b[700:868,150:600].copy()
@@ -48,7 +48,7 @@ def room(s,wide):
     e=np.minimum(np.minimum(fu,1-fu)*2.2,np.minimum(fv,1-fv)*2); base=np.array((138,118,172),np.float32)*(.84+.2*j)[...,None]*(1.06-.3*np.clip((Y-F)/420,0,1))[...,None]; base=base*(1-.45*np.clip(1-e/.09,0,1))[...,None]*(1+.1*np.clip(1-np.abs(e-.16)/.06,0,1))[...,None]
     m=np.clip((Y-(hor+18))/70,0,1)[...,None]; s.a[...,:3]=s.a[...,:3]*(1-m)+base*m
     # a carpet, seen lying: her own lace pattern on plum
-    cy,rx,ry=F+(150 if not wide else 34),(250 if not wide else 330),(74 if not wide else 26); d=np.hypot((X-CX)/rx,(Y-cy)/ry); aa=lambda v:np.clip(v*60+.5,0,1)
+    cy,rx,ry=(F+122,268,64) if wide is None else (F+(150 if not wide else 34),(250 if not wide else 330),(74 if not wide else 26)); d=np.hypot((X-CX)/rx,(Y-cy)/ry); aa=lambda v:np.clip(v*60+.5,0,1)
     s.col((52,24,58),aa(1.03-d)); s.col((122,52,104),aa(1-d)); s.col((214,170,206),aa(.018-np.abs(d-.9))); s.col((150,72,124),aa(.8-d))
     w=np.array(DOILY); M=np.float32([[2*rx*.74*s.Z/270,0,(CX-s.x0-rx*.74)*s.Z],[0,2*ry*.74*s.Z/274,(cy-s.y0-ry*.74)*s.Z]]); o=cv2.warpAffine(w,M,(s.a.shape[1],s.a.shape[0]),flags=cv2.INTER_LINEAR)*.5; s.a=o+s.a*(1-o[...,3:]/255)
     # (light where they play: she is dark, and has to stand out)

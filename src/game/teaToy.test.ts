@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CHAIR, CUP, faceOf, faceY, POURS, Pours, SEATS, shelf, Sits, TEA, TEA_ROW, TEA_TOY, teaLayout } from './direct/teaHarness.ts';
+import { CHAIR, CUP, faceOf, faceY, ironOff, POURS, Pours, SEATS, shelf, Sits, TEA, TEA_ROW, TEA_TOY, teaLayout } from './direct/teaHarness.ts';
 import { anyCakeEaten } from './w5Kit.ts';
 import type { StageStats } from './badges.ts';
 import { GUARDIANS, guardianFaults, type GuardDoes } from './guardian.ts';
@@ -143,4 +143,8 @@ test('WHOEVER TOUCHES IT HAS IT (the lead, 12-29): walking, in a jump, with his 
   const him = (x: number, y: number, grounded: boolean) => ({ x, y, vx: 0, vy: 0, grounded, facing: 1, thumb: true, pushes: 0 as const }), z = new Pours(POURS.normal[1], false, true), at = (u: number, phase: 'slides' | 'teeters' | 'falls', y: number = TEA.tops[1]) => ({ p: POURS.normal[1][0], way: 1 as const, x: TEA.left + u * (TEA.right - TEA.left), y, vy: 0, phase, t: 0, n: 0 });
   for (const u of [0.55, 0.7, 1]) { const c = at(u, u === 1 ? 'teeters' : 'slides'); for (const d of [-49, 0, 49]) { assert.ok(z.touches(c, him(c.x + d, TEA.tops[1], true)), `stands ${d}`); assert.ok(z.touches(c, him(c.x + d, TEA.tops[1] - 38, false)), 'in a jump, over it'); assert.ok(z.touches(c, him(c.x + d, TEA.tops[0] - 50, false)), 'his head, from below'); } assert.ok(!z.touches(c, him(c.x, TEA.tops[0], true)), 'under the table'); assert.ok(!z.touches(c, him(c.x + 60, TEA.tops[1], true))); }
   assert.ok(!z.touches(at(0.3, 'slides'), him(at(0.3, 'slides').x, TEA.tops[1], true)), 'it is hers'); for (const y of [F - 20, F - 70, F - 94]) assert.ok(z.touches(at(1.03, 'falls', y), him(TEA.right + 20, F, true)), `falls, ${F - y} over the floor`);
+});
+test('the General\'s iron: on her till he sits, off after "...Oh.", and only then her true face (the lead, 12-29)', () => {
+  let was: string = ''; const seen: string[] = []; play('normal', GUARD_HANDS['knows it'], { watch: (_: unknown, q: { g: Parameters<typeof faceOf>[0] }) => { const now = `${faceOf(q.g)}${ironOff(q.g) >= 0 ? ' off' : ''}`; if (now !== was) seen.push(now); was = now; } });
+  const i = seen.indexOf('oh'), j = seen.indexOf('oh off'), k = seen.indexOf('true off'); assert.ok(i >= 0 && j > i && k > j, seen.join()); assert.ok(!seen.includes('true') && seen.slice(0, i).every((f) => !f.endsWith('off')));
 });
