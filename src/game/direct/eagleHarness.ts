@@ -15,7 +15,7 @@ export const EAGLE_SKY: SkyRow = { x0: X0, x1: X1, floor: F, lanes: [170, 450, 7
 const room = { x0: X0, x1: X1 };
 export const EAGLE_ROW: GuardianRow = {
   cast: 'eagle', name: 'Sky Sovereign', need: 2, end: { moments: [[1.6, 'crack'], [2.6, 'hatch'], [6.4, 'laughs']], lasts: 9 },
-  rounds: [{ start: 300, floor: F, room }, { start: 300, floor: F, room, comes: 'stays' }, { start: 300, floor: F, room, comes: 'stays', need: 1, easyNeed: 1 }],
+  rounds: [{ start: 300, floor: F, room }, { start: 300, floor: F, room, comes: 'stays', need: 3, easyNeed: 2 }, { start: 300, floor: F, room, comes: 'stays', need: 1, easyNeed: 1 }],
   words: [
     { when: 'opens', round: 0, text: 'Nothing climbs my cliffs.' }, { when: 'cue', cue: 'wake', round: 0, who: 'Dot', text: 'Her wind! Open your leaf!' }, { when: 'cue', cue: 'sits', round: 0, who: 'Pokey', text: 'Excuse me.' }, { when: 'free', round: 0, text: 'You are standing where I land.' }, { when: 'help', round: 0, who: 'Dot', text: 'Up on her wind, then onto her back!' },
     { when: 'opens', round: 1, text: 'Then I stay up here. Forever.' }, { when: 'cue', cue: 'sits', round: 1, who: 'Pokey', text: 'Excuse me again.' }, { when: 'help', round: 1, who: 'Dot', text: 'The chime rings. Then it blows!' },
@@ -31,7 +31,7 @@ export const EAGLE_CAST: GuardianCast = {
   look(g, p, v) {
     const S = skyOf(g), up = v.h > v.w, most = up ? 640 : 1200, xs = [p.x - 40, p.x + 40], add = (a0: number, a1: number) => { const a = Math.min(xs[0], a0), z = Math.max(xs[1], a1); if (z - a <= most) { xs[0] = a; xs[1] = z; } };
     if (S.round === 2 && S.egg.mode !== 'his') add(S.egg.x - 40, S.egg.x + 40); add(S.x - 90, S.x + 90); if (S.mark) add(S.mark.x - 80, S.mark.x + 80); for (const w of S.winds) add(w.x - 70, w.x + 70); if (S.rings) add(EAGLE_SKY.lanes[S.rings.lane] - 70, EAGLE_SKY.lanes[S.rings.lane] + 70);
-    const high = S.round === 2 ? EAGLE_SKY.nest.h + 60 : SKY.flies[S.round] + SKY.over + 70; return { x0: up ? xs[0] : X0, x1: up ? xs[1] : X1, y0: F - high, y1: F + 40, wide: up ? 1.7 : 2.2, foot: 0.72, still: 'both', rate: 2.5 };
+    const high = S.round === 2 ? EAGLE_SKY.nest.h + 60 : SKY.flies[S.round] + SKY.over + 70; return { x0: up ? xs[0] : X0, x1: up ? xs[1] : X1, y0: F - high, y1: F + 40, wide: up ? 1.45 : 1.6, foot: up ? 0.72 : 0.84, still: 'both', rate: 2.5 };
   },
   draw(c, layer, host, g) {
     const S = skyOf(g), over = S.mode === 'dives' || !S.rider;

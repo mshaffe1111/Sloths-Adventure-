@@ -50,7 +50,7 @@ export function guardianPlay(id: string, lay: (s: Setting) => DirectLayout, sett
     let pad: Pad = goes ? (goes > 0 ? { right: true } : { left: true }) : {};
     if (hop > 0 && --hop === 4) pad = { ...pad, press: true, jump: true, up: true }; if (hold > 0) { hold--; pad = { ...pad, jump: true }; }
     // (flicked up, and the thumb stays there till he is down again: one thing, not two. ENG-W5G)
-    if (keeps && !p.grounded) keeps = 2; if (keeps === 2 && p.grounded) keeps = 0; if (now.holds || (keeps && hop < 4)) pad = { ...pad, jump: true };
+    if (keeps && !p.grounded) keeps = 2; if (p.grounded && (keeps === 2 || (keeps && !hop))) keeps = 0; if (now.holds || (keeps && hop < 4)) pad = { ...pad, jump: true };
     if (now.punch && t - hit > 0.5) { hit = t; pad = { ...pad, punch: true }; }
     glass(!!(pad.left || pad.right || pad.jump) || !!h.rests || (!now.off && !!now.goes));
     sim.frame(pad); if (g.word && words.at(-1) !== g.word.word.text) words.push(g.word.word.text); o.watch?.(sim, q, pad);
