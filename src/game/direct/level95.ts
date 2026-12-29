@@ -98,11 +98,12 @@ export function tower95(s: Setting): Tower95 {
   head(r);
   const gaps = [130, 140, 150, 150, 160, 150, 160, 150].map(g), takes: number[] = [], lanes: PlateSpot[] = [], high = 96;
   let px = side + 250, py = r;
-  gaps.forEach((gap, i) => { px += gap; if (i % 3 === 2) py -= 30; lanes.push({ x: px + 47, y: py, black: true }, ...(i < 6 ? [{ x: px + 47, y: py - high, black: true as const }] : [])); takes.push(i < 6 ? 2 * i + [0, 1, 1, 0, 1, 0][i] : 6 + i); px += FLIP.w; });
+  gaps.forEach((gap, i) => { px += gap; if (i % 3 === 2 || i > 5) py -= 30; /* (the last ones climb: so the way back lies out of reach over the way out, but by the turn; ENG-W9FIRE's thumb got up there by accident) */ lanes.push({ x: px + 47, y: py, black: true }, ...(i < 6 ? [{ x: px + 47, y: py - high, black: true as const }] : [])); takes.push(i < 6 ? 2 * i + [0, 1, 1, 0, 1, 0][i] : 6 + i); px += FLIP.w; });
   const t2 = { x: px + g(130), y: py - 40 };
   rock(t2.x, t2.x + 280, t2.y, 110);
   rock(t2.x + 160, t2.x + 270, t2.y - STAIR, 24); rock(t2.x + 5, t2.x + 115, t2.y - 2 * STAIR, 24);
-  const u2 = row(t2.x + 5, t2.y - 2 * STAIR, -1, [[g(160), 30], [g(150), 0], [g(155), 30], [g(195), 10], [g(180), -30], [g(195), 10], [g(160), 30]]);
+  flags.push({ x: t2.x + 110, floor: t2.y }); // (a life lost on the way back is not the whole road again)
+  const u2 = row(t2.x + 5, t2.y - 2 * STAIR, -1, [[g(160), 30], [g(150), 0], [g(150), 30], [g(165), 10], [g(160), -30], [g(165), 10], [g(150), 20]] /* (each is one jump from the last third of a plate) */);
   up = u2.y - 24;
   rock(Math.max(u2.x - g(140), side + 201), side + 200, up, 90); shelf(up);
   for (const i of [1, 4, 7]) over([lanes[takes[i]]], 30); /* (low: over them hang the high plates, and later the net) */ over([1, 3, 5].map((i) => u2.plates[i])); lie(t2.x, t2.x + 180, t2.y, 1); turn(t2.x + 60, t2.y - 2 * STAIR); rock(t2.x + 280, t2.x + 280 + END.w, t2.y - END.turn, END.turn + 110);

@@ -79,6 +79,8 @@ test('every road is sound, and every hop on it, out and home, is one he can make
     const T = tower95(s), roads = T.rows.map((r) => r.road).filter((r) => r !== undefined); assert.equal(T.rows.length, 9); assert.equal(roads.length, 5);
     for (const r of roads) assert.deepEqual(roadFaults(r, T.floors.map((f) => ({ x0: f.x0, x1: f.x1, y: f.y }))), []);
     T.paths.forEach((path, k) => path.slice(1).forEach((b, i) => { const a = path[i], gap = Math.max(0, b.x0 - a.x1, a.x0 - b.x1), up = a.y - b.y; assert.ok(gap <= 252 && up <= 125 && gap + Math.max(0, up) <= 270, `${s} road ${k}, hop ${i}: ${gap} px over, ${up} up`); }));
+    // (no short cut: from no stand of the way out does he get up onto the way back, but by the turn's ledges. A double jump is 185)
+    for (const path of T.paths) { const top = path.reduce((b, q, i) => (i && q.x0 < path[i - 1].x0 && b < 0 ? i : b), -1); if (top < 0) continue; const turn = path.findIndex((q) => q.x1 - q.x0 > 200 && path.indexOf(q) > 0); for (const a of path.slice(0, turn)) for (const b of path.slice(top + 1)) if (Math.max(0, b.x0 - a.x1, a.x0 - b.x1) < 260) assert.ok(a.y - b.y > 195, `${s}: from ${a.x0}, ${a.y} up onto ${b.x0}, ${b.y}: ${a.y - b.y}`); }
     // (each of the three roads that turn ends at a rock he cannot get onto, from the road or from the turn's ledges: a double jump is 185)
     const ends = T.floors.filter((q) => q.x1 - q.x0 === 300 && T.floors.some((b) => Math.abs(b.x1 - q.x0) < 1 && b.y > q.y + 200)); assert.equal(ends.length, 3);
     for (const q of ends) assert.ok(T.floors.filter((b) => b.x1 <= q.x0 + 1 && b.x1 > q.x0 - 260 && b.y > q.y).every((b) => b.y - q.y > 195), `${s}: up onto the rock at ${q.x0}`);
