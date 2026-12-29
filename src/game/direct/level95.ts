@@ -2,10 +2,10 @@
  * 9-5 "LAVA STEPS" (ENG-W5H; reference/design/v2/w9-5-plan.md; the lead, 12-26: "the tower with roads that come back: yes"). Matt's pick: Q*bert. "Whatever gets landed on, flips!"
  * ONE BLACK TOWER in the lava. Its walls stand one over the other (flipStep.ts: one flick, one step); between them a road of plates (plateRoad.ts: his ordinary feet) runs out into the mountain
  * and comes back one storey higher. So at the end his whole way stands there in black, from top to bottom.
- *   road 0   the plates: red, then black. The first lies on the ground     walls 1, 2   any way; then which one first?
- *   road 1   three plates out, up, two home over them: a breath (it was fourteen: "filler", READ-2)     walls 3, 4   it hunts; jump on it
- *   road 2   THE LIZARD GOES AHEAD. All of it is black, and where he lands it goes red; where the lizard has been it holds him     walls 5, 6, 7   it turns the one he can't; so lead it there; two of them
- *   road 3   no danger: the valley, petals, two breaths     wall 8   a step short; and it comes to sit beside him
+ *   road 0   the plates: red, then black. The first lies on the ground     walls 1, 2, 3   any way; then which one first? then the peak
+ *   road 1   three plates out, up, two home over them: a breath (it was fourteen: "filler", READ-2)     walls 4, 5   it hunts; jump on it
+ *   road 2   THE LIZARD GOES AHEAD. All of it is black, and where he lands it goes red; where the lizard has been it holds him     walls 6, 7, 8   it turns the one he can't; so lead it there; two of them
+ *   road 3   no danger: the valley, petals, two breaths     wall 9   a step short; and it comes to sit beside him
  * A toy till it is whole (threadFixtureStage.ts `level95`): 9-56.
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
@@ -66,7 +66,8 @@ export function tower95(s: Setting): Tower95 {
   rows.push(w1);
   const w2 = wall95('five'); rows.push(w2);
   // (a wall over a wall stands as pieces/flipPiece.ts sets it: RISE.clear over the last one's top)
-  let y = F + top(w1) - 205 - low(w2) + top(w2);
+  const wp = wall95('peak'); rows.push(wp);
+  let y = F + top(w1) - 205 - low(w2) + top(w2) - 205 - low(wp) + top(wp);
 
   /** a road's head beside the tower, and its shelf a storey higher; the lift on it stands under the next wall */
   const side = X + T.side, head = (floor: number) => { rock(side - 47, side + 250, floor, 90); flags.push({ x: side + 95, floor }); if (n) hearts.push({ x: side + 190, floor }); };

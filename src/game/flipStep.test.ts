@@ -64,9 +64,9 @@ test('it sinks: he drops to the step right below, which turns over too; over lav
   const top = r.steps.findIndex((q) => q.y === Math.min(...r.steps.map((s) => s.y))), low = r.steps.findIndex((q) => q.x === r.steps[top].x && q.y > r.steps[top].y);
   assert.equal(w.at, top);
   hop(w, DL); hop(w, UR);
-  assert.ok(w.steps[top].red); run(w, 1.6);
+  assert.ok(w.steps[top].red); run(w, FLIP.hold.normal + 0.6);
   assert.equal(w.at, low); assert.ok(w.steps[low].red, 'he landed on it: it turned');
-  run(w, 2); assert.ok(w.says.includes('burn')); assert.equal(w.at, FOOT);
+  run(w, FLIP.hold.normal + 1); assert.ok(w.says.includes('burn')); assert.equal(w.at, FOOT);
 });
 
 test('one flick is one step: the nearest way to it is meant; a flick in the air waits for the landing; a level one between two is never lost: the red one, else up, never where the boulder is', () => {
@@ -104,6 +104,15 @@ test('the thumb: a long slide is one flick; turned, it is the next, lifted or no
   t.move(2, 118, 116); assert.deepEqual(got.slice(2), ['rd']);
 });
 
+test('a sloppy thumb on a wall: a tap that slips up to 40 px, whichever way, is nothing or ONE flick that way, never two and never a hole between them; a thumb that rests, creeps or lifts says nothing', () => {
+  for (let far = 0; far <= 40; far += 2) for (let d = 0; d < 8; d++) for (const parts of [1, 2, 5, 9]) {
+    const got: Array<[number, number]> = [], t = new FlickThumb((x, y) => got.push([x, y])), a = (d * Math.PI) / 4, X = Math.cos(a), Y = Math.sin(a);
+    t.down(1, 200, 500); for (let i = 1; i <= parts; i++) t.move(1, 200 + (X * far * i) / parts, 500 + (Y * far * i) / parts); t.up(1);
+    assert.equal(got.length, far > FLIP.flick || (far === FLIP.flick && got.length) ? 1 : 0, `${far} px, way ${d}, in ${parts}`); if (got.length) assert.ok(got[0][0] * X + got[0][1] * Y > 0.99);
+  }
+  const got: number[] = [], t = new FlickThumb(() => got.push(1)); t.down(1, 100, 100); for (let i = 0; i < 90; i++) t.move(1, 100 + Math.sin(i) * 6, 100 + Math.cos(i * 1.7) * 6); t.up(1); assert.equal(got.length, 0);
+});
+
 test('all black: the wall is whole, and turns no more; the first hop of the toy\'s second wall matters; a wall nobody can do is refused', () => {
   const w = new FlipWall(row(WALLS95.three));
   hop(w, UR); hop(w, UL); hop(w, UR); run(w, FLIP.whole + 0.1); assert.ok(w.whole);
@@ -112,7 +121,7 @@ test('all black: the wall is whole, and turns no more; the first hop of the toy\
   assert.deepEqual([fewest(five, first(-1)), fewest(five, first(1))], [5, 9], 'left first, or right first');
   assert.match(flipFaults(row(['#...', '....', '..#.', '.^..'])).join(), /no way of flicks/);
   assert.match(flipFaults({ ...lastWall95(), out: { x: 0, y: 0 } }).join(), /not one flick from the top of the boulder/);
-  for (const pic of Object.values(WALLS95)) assert.deepEqual(flipFaults(row(pic)), []);
+  for (const [k, pic] of Object.entries(WALLS95)) assert.deepEqual(flipFaults(k === 'shown' ? wall95('shown') : row(pic)), []);
 });
 
 test("the colors stay after a miss: from every coloring of every wall it can be done, and nobody can get stuck (SCOUT-W7's tool): the boulder just landed or cold, with the longer stay, with the help; the first with a boulder without the jump too, and where the jump is the lesson no help takes it away", () => {
@@ -161,9 +170,9 @@ test('the boulder as it runs is the boulder of the tool: 150 plays by chance on 
   for (const [k, help] of [['hunt', 0], ['hunt', 1], ['hunt', 3], ['jump', 0], ['lead', 0], ['jump', 1], ['lead', 1], ['lead', 2], ['lead', 4]] as const) {
     const R = { ...RULES, cold: help === 1 || help === 4 ? BOULDER.colder : BOULDER.cold }, w = tool(k), c0 = w.cells[w.start];
     for (let p = 0; p < 150; p++) {
-      const f = new FlipWall(wall95(k)), dt = f.beatS / 24, S = f.row.steps;
+      const f = new FlipWall(help === 1 ? { ...wall95(k), eases: undefined } : wall95(k)), S = f.row.steps;
       const mine: number[] = w.cells.map((q: { r: number; c: number; ch: string }) => S.findIndex((a, i) => Math.abs(a.x - (q.c - c0.c) * FLIP.dx) < 1 && Math.round((a.y - (f.row.far?.includes(i) ? 78 : 0)) / FLIP.dy) === q.r - c0.r));
-      f.tries = help === 1 ? BOULDER.tries : 0; f.knows = help === 3;
+      f.tries = help === 1 ? BOULDER.tries : help === 4 ? 4 : 0; f.knows = help === 3; const dt = f.beatS / 24; /* (its beats are longer for who has lost here) */
       let s: Beat = { ...begin(w), black: w.black }, hard = 0;
       if (help === 4) { f.tries = 4; f.again(); w.cells.forEach((_: unknown, i: number) => { if (f.steps[mine[i]].hard) hard |= 1 << i; }); assert.equal(f.steps.filter((q) => q.hard).length, 2); f.again(); assert.equal(f.steps.filter((q) => q.hard).length, 2, 'two, and not two more each time'); }
       // (that one is there before he begins, and the lizard has been on it; or he knows, and its landing has turned its step)
@@ -175,7 +184,7 @@ test('the boulder as it runs is the boulder of the tool: 150 plays by chance on 
         if (was.it < 0 && was.clock + 1 >= RULES.enters && s.he === w.enter) break;
         if (to !== was.he) f.flick((w.cells[to].c - w.cells[was.he].c) * FLIP.dx, (w.cells[to].r - w.cells[was.he].r) * FLIP.dy);
         f.says.length = 0;
-        let c = false; for (let i = 0; i < (n ? 24 : 26) && !c; i++) { f.step(dt); c = f.says.includes('caught'); }
+        let c = false; for (let i = 0; i < (n ? 24 : 26) && !c; i++) { Object.assign(f, { idle: 0, here: 0, ...(help === 2 ? {} : { asked: 0 }) }); /* (who has lost twice and STANDS is spared, and a wall helps with time: they have their own tests below; here it is only the longer sleep) */ f.step(dt); c = f.says.includes('caught'); }
         beats++;
         // (all black before it lands again: done, and it never lands)
         if (!c && !f.reds) break;
@@ -282,10 +291,10 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the toy on the real eng
       assert.equal(f.lava, f.wall.row.bed); assert.ok(e.input.thumbs === f.thumb);
       const at = f.wall.place(f.wall.row.start!);
       (r as unknown as { safe: boolean }).safe = false; r.p.invincibleTimer = 0; const h0 = r.p.hp;
-      go(UR); wait(() => f.log.some((q) => q.what === 'caught')); for (let i = 0; i < 6; i++) { r.frame({}); } assert.ok(Math.abs(r.p.x - at.x) < 1 && Math.abs(r.p.y - at.y) < 1 && f.on && f.k === 1, 'this wall again');
+      const on = (d: readonly [number, number]) => { f.wall.flick(d[0], d[1]); r.frame({}); wait(() => f.wall.still, 30); }; on(UR); on(UR); on(DL); wait(() => f.log.some((q) => q.what === 'burn')); for (let i = 0; i < 6; i++) { r.frame({}); } assert.ok(Math.abs(r.p.x - at.x) < 1 && Math.abs(r.p.y - at.y) < 1 && f.on && f.k === 1, 'this wall again');
       assert.ok(r.p.hp < h0, `it costs a heart: ${h0}, ${r.p.hp}`);
       for (let i = 0; i < 40; i++) r.frame({});
-      go(UR); go(UR); wait(() => f.wall.it?.phase === 'sits' && f.wall.it.at === 1); go(DL); go(UL);
+      on(UR); on(UR); on(DL); on(UR); assert.ok(!f.wall.steps[2].red); wait(() => f.wall.it?.phase === 'sits' && f.wall.it.at === 1); go(DL); go(UL);
       wait(() => !Number.isNaN(f.over)); assert.ok(!f.ends());
       // (who hunted him comes up once more, and goes to sleep beside him; it costs him nothing)
       const h1 = r.p.hp, out = f.wall.row.out!; wait(() => f.wall.it!.y === out.y && f.wall.it!.phase === 'cold'); assert.ok(f.wall.it!.x - r.p.x > BOULDER.r + 20 && f.lava < f.walls[0].row.bed && r.p.hp === h1, 'beside him, before the lava goes');
@@ -294,13 +303,31 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the toy on the real eng
   } finally { delete DIRECT_LEVELS[LAVA_TOY]; setDifficulty('normal'); }
 });
 
-test('help at the last wall: after the first miss the boulder comes down on the step under the way out, and stays there till he is on its back; before that it hunts as ever', () => {
-  let w = new FlipWall(lastWall95()); const until = (f: () => boolean, s = 9) => { for (let t = 0; t < s && !f(); t += DT) w.step(DT); assert.ok(f()); }, mid = w.row.short!;
-  hop(w, UR); hop(w, UR); until(() => w.it!.phase === 'sits'); assert.equal(w.it!.at, w.row.boulder);
-  w = new FlipWall(lastWall95()); w.tries = 1; w.again(); hop(w, UR); hop(w, UR); until(() => w.it!.phase === 'sits'); assert.equal(w.it!.at, mid);
-  for (let t = 0; t < 12; t += DT) w.step(DT);
-  assert.deepEqual([w.it!.at, w.it!.phase, w.at], [mid, 'sits', 2], 'it waits for him');
-  hop(w, DL); assert.ok(w.onIt); hop(w, UL, 0.5); assert.equal(w.at, OUT);
+test('the last wall costs nobody a heart by the boulder: it comes down on the step under the way out, behind him, and sits there till he is on its back, however long he looks at it, on any step', () => {
+  for (const easy of [false, true]) for (const where of [0, 2]) {
+    const w = new FlipWall(lastWall95(), easy), mid = w.row.short!; assert.equal(w.row.boulder, mid);
+    hop(w, UR); hop(w, where ? UR : DL); if (w.steps[w.at].red) { hop(w, UR); hop(w, DL); }
+    for (let t = 0; t < 30; t += DT) w.step(DT);
+    assert.deepEqual([w.it!.at, w.it!.phase, w.at, w.tries], [mid, 'sits', where, 0], 'it waits for him');
+    hop(w, where ? DL : UR); assert.ok(w.onIt); hop(w, UL, 0.5); assert.equal(w.at, OUT);
+  }
+});
+
+test('HELP by misses: who has lost twice at a wall has slower beats and longer holds there, and it does not come down on him while he stands; when he moves again he has the best part of a second first', () => {
+  for (const k of ['hunt', 'jump', 'two'] as const) for (const easy of [false, true]) {
+    const stands = (tries: number) => { const w = new FlipWall(wall95(k), easy); w.tries = tries; w.again(); const d = k === 'hunt' ? UL : UR; w.flick(d[0], d[1]); run(w, 0.4); const at = w.at; w.steps[at].hard = true; w.steps[at].red = false; run(w, 40); return { w, at }; };
+    const fresh = new FlipWall(wall95(k), easy), { w, at } = stands(2); assert.ok(w.beatS >= fresh.beatS * 1.4 && w.hold >= fresh.hold * 1.5); assert.deepEqual([w.at, w.tries], [at, 2], `${k}: he stood there`);
+    for (const q of [w.it, w.mate]) if (q?.phase === 'sits' && w.aimOf(q) === at) assert.ok(BOULDER.every * w.beatS - q.t >= BOULDER.dares.again + BOULDER.leap - 1e-6);
+    assert.ok(stands(0).w.says.includes('caught'), `${k}: the first time it does come`);
+  }
+});
+
+test('HELP by time: a wall that has gone on too long turns to stone two by two, never under anybody; and a far step not turned for long is where the boulder goes by itself: whatever he does, it ends', () => {
+  let seed = 9; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (const k of ['lead', 'two'] as const) for (const easy of [false, true]) for (let n = 0; n < 60; n++) {
+    const w = new FlipWall(wall95(k), easy); let t = 0; for (; t < 240 && !w.whole; t += DT) { if (w.still && rnd() < 0.05) w.flick(rnd() - 0.5, rnd() - 0.5); w.step(DT); }
+    assert.ok(w.whole, `${k}, play ${n}: not after ${t.toFixed(0)} s, lost ${w.tries}, ${w.steps.map((q) => (q.hard ? 's' : q.red ? 'R' : 'b')).join('')}`);
+  }
 });
 
 test('the wall that shows: he turns the one he can, and what comes after him turns the one he cannot, by itself; whatever he does there it is done after his first hop within twelve beats, and nobody loses a heart', () => {

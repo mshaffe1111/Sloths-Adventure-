@@ -260,6 +260,8 @@ export interface FocusBox {
   wide?: number;
   /** (ENG-W5H) `frame` only: the view may move IN this far for it (times the usual, under 1): a small place where he would be tiny sideways */
   close?: number;
+  /** (ENG-W5H) `frame` only: what it shows is far off: once the view is open past farView.ts FAR_FROM, plants and lights are drawn small. The last picture of a level; no piece that is played in it */
+  far?: true;
   /** (ENG-W5H) `frame` only: the box keeps this far under the screen's top (css px), where the usual band (cameraFollow.ts HUD_BAND) is the corners' and it stands in the middle; his head keeps under it as under the usual one */
   band?: number;
   /** (ENG-W6HERD) `frame` only: how fast the view opens and closes for it (1/s; unset: bossCamera.ts GIANT_FRAME's) */

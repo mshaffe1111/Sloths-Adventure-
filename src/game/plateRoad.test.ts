@@ -13,6 +13,7 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import type { FlipPiece } from './pieces/flipPiece.ts';
 import { setDifficulty } from './difficulty.ts';
 import { FAR_FROM } from './farView.ts';
+import { hand95 } from '../../tools/engine/hand95.ts';
 import { play95 } from '../../tools/engine/whole95.ts';
 
 const DT = 1 / 30, Y = 500, SET = ['normal', 'easy'] as const;
@@ -50,7 +51,7 @@ test('the lava has him wherever he goes in: beyond the road\'s ends, and where t
   r.step(DT, { x: 100, y: Y, vy: 0, grounded: true }, 1, [undefined], [top, bed]); assert.equal(r.step(DT, { x: 2900, y: Y + 330, vy: 0, grounded: true }, 7, [undefined], [top, bed]), true); assert.equal(r.back([undefined]).y, Y);
 });
 
-test('the boulder: it comes only when he is on its road, hops to him every two beats, goes home when he is off it; its back throws him up and makes it cold; under it, or beside it on its plate, it has him', () => {
+test('the boulder: it comes only when he is on its road, hops to him every two beats, goes home when he is off it; its back throws him up and makes it cold, from whatever side he comes at it; it has him only as it lands on the plate he stands on', () => {
   for (const easy of [false, true]) {
     const chase = { by: [2, 1, 0], home: { x: 100, y: Y } }, B = easy ? BOULDER.beat.easy : BOULDER.beat.normal, a = lay(3, { chase }, easy), it = () => a.r.it!;
     a.stand(-1); a.run(6); assert.equal(it().phase, 'away');
@@ -64,14 +65,18 @@ test('the boulder: it comes only when he is on its road, hops to him every two b
     // (HELP: it has had him three times: it comes down and sleeps for good)
     const d = lay(3, { chase }, easy); for (let i = 0; i < PLATE.tires; i++) { d.stand(0); assert.equal(d.run(12), 'lost'); d.r.back(d.tiles); }
     d.stand(0); assert.equal(d.run(12), 'time'); assert.deepEqual([d.r.it!.phase, d.r.it!.at, d.r.steps[2].red], ['cold', 2, false]); d.stand(2); assert.equal(d.run(2), 'time', 'it lets him by');
-    // (on the last few px of its own plate: one play in 300 stood there for good)
-    const c = lay(3, { chase }, easy); c.stand(0); c.run(9, () => c.r.it!.at === 1 && c.r.it!.phase === 'sits'); c.stand(1, FLIP.w / 2 + 6); assert.equal(c.run(1), 'lost');
+    // (from the side, low, and on the last few px of its own plate, where one play in 300 stood for good: that is its back too)
+    for (const edge of [true, false]) { const c = lay(3, { chase }, easy); c.stand(0); c.run(9, () => c.r.it!.at === 1 && c.r.it!.phase === 'sits'); if (edge) c.stand(1, FLIP.w / 2 + 6); else c.air(750 - BOULDER.r - 15, Y - 8, 250); assert.equal(c.run(1, () => c.r.thrown), 'done'); assert.equal(c.r.it!.phase, 'cold'); }
+    // (it is in the picture nine tenths of a second and more before it can have him: from its coming, and from every landing)
+    assert.ok(BOULDER.drop + BOULDER.every * B >= 0.9 && BOULDER.every * B >= 0.9);
+    // (HELP: each time it has had him it is slower)
+    const e = lay(3, { chase }, easy); e.r.had = 2; assert.ok(e.r.beatS >= B * 1.4);
   }
 });
 
 test('every road is sound, and every hop on it, out and home, is one he can make: no gap over 250 px, no rise over a double jump, and one jump from a run is enough for any that is not marked by its height', () => {
   for (const s of SET) {
-    const T = tower95(s), roads = T.rows.map((r) => r.road).filter((r) => r !== undefined); assert.equal(T.rows.length, 8); assert.equal(roads.length, 4);
+    const T = tower95(s), roads = T.rows.map((r) => r.road).filter((r) => r !== undefined); assert.equal(T.rows.length, 9); assert.equal(roads.length, 4);
     for (const r of roads) assert.deepEqual(roadFaults(r, T.floors.map((f) => ({ x0: f.x0, x1: f.x1, y: f.y }))), []);
     T.paths.forEach((path, k) => path.slice(1).forEach((b, i) => { const a = path[i], gap = Math.max(0, b.x0 - a.x1, a.x0 - b.x1), up = a.y - b.y; assert.ok(gap <= 252 && up <= 125 && gap + Math.max(0, up) <= 270, `${s} road ${k}, hop ${i}: ${gap} px over, ${up} up`); }));
     // (each of the three roads that turn ends at a rock he cannot get onto, from the road or from the turn's ledges: a double jump is 185)
@@ -83,7 +88,7 @@ test('every road is sound, and every hop on it, out and home, is one he can make
 });
 
 test('the whole level is played home on both settings, by a sure hand and by a child\'s: in two minutes or more, and under six', { timeout: 240_000 }, () => {
-  for (const s of SET) for (const who of ['sure', 'child'] as const) for (const seed of [11, 7930, 15849]) { const p = play95(s, who, seed); assert.ok(p.home && p.s >= 120 && p.s < 360, `${s}, ${who}, ${seed}: ${p.home ? 'home' : 'not home'} in ${p.s.toFixed(0)} s, lost ${p.where.join(' ')}`); assert.equal(p.parts.length, 12); }
+  for (const s of SET) for (const who of ['sure', 'child'] as const) for (const seed of [11, 7930, 15849]) { const p = play95(s, who, seed); assert.ok(p.home && p.s >= 120 && p.s < 360, `${s}, ${who}, ${seed}: ${p.home ? 'home' : 'not home'} in ${p.s.toFixed(0)} s, lost ${p.where.join(' ')}`); assert.equal(p.parts.length, 13); }
 });
 
 test('the lava of the real level has him at once, on every road and at every place, and sets him back on something over it: a heart on Normal, none on Easy; every petal lies over a floor or a plate, and none in a rock', () => {
@@ -96,7 +101,7 @@ test('the lava of the real level has him at once, on every road and at every pla
       assert.ok(!st.platforms.some((b) => b.height > 60 && q.x > b.x - 14 && q.x < b.x + b.width + 14 && q.y > b.y + 4 && q.y < b.y + b.height), `${s}: a petal in the rock at ${q.x}, ${q.y}`);
     }
     run(1, () => false);
-    for (let g = 0; g < 8; g++) {
+    for (let g = 0; g < 9; g++) {
       if (!f.on) {
         const k = f.walk ? f.k + 1 : f.k, road = f.roads[k]!, lava = road.row.lava, end = road.row.lift ?? { x: f.rows[k].foot.x, floor: f.rows[k].foot.y };
         for (let x = 10; x < wide - 10; x += 45) {
@@ -108,11 +113,35 @@ test('the lava of the real level has him at once, on every road and at every pla
         }
         Object.assign(p, { x: end.x + (road.row.lift ? 100 : 0), y: end.floor - 1, vx: 0, vy: 0 }); run(0.5, () => false); Object.assign(p, { x: end.x, y: end.floor - 1, vx: 0, vy: 0 });
       }
-      assert.ok(run(6, () => f.on && f.wall.still && !(f as unknown as { lift: unknown }).lift), `${s}, wall ${g + 1}`); if (f.k === 7) break;
+      assert.ok(run(6, () => f.on && f.wall.still && !(f as unknown as { lift: unknown }).lift), `${s}, wall ${g + 1}`); if (f.k === 8) break;
       const was = f.k; f.wall.steps.forEach((q) => { q.red = false; }); (f.wall as unknown as { beat: number }).beat = 0; assert.ok(run(8, () => (f.k > was || f.walk) && !(f as unknown as { lift: unknown }).lift), `${s}: up from wall ${was + 1}`);
     }
-    assert.ok(f.k === 7 && drops > 4 * 140, `${s}: ${drops} drops, wall ${f.k + 1}`);
+    assert.ok(f.k === 8 && drops > 4 * 140, `${s}: ${drops} drops, wall ${f.k + 1}`);
   }); }
+});
+
+test('no dead ends: from every stand of every road, its plates of any color, the late hand is on the next stand within 15 s, and at the last wall too; nothing he has done can leave him where no way goes on', () => {
+  DIRECT_LEVELS[LEVEL_95] = { id: LEVEL_95, layouts: [{ normal: level95Layout('normal'), easy: level95Layout('easy') }] }; let seed = 7, starts = 0; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (const s of SET) { setDifficulty(s); withFixtureConfig(threadFixtureLevel(LEVEL_95), () => {
+    const T = tower95(s), r = new RealPlay(LEVEL_95, 1), f = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'flip') as unknown as FlipPiece, p = r.p, on = () => f.on && f.wall.still && !(f as unknown as { lift: unknown }).lift;
+    const run = (secs: number, until: () => boolean) => { for (let t = 0; t < secs; t += DT) { r.frame({}); if (until()) return true; } return false; };
+    run(1, () => false);
+    for (let g = 0; g < 9; g++) {
+      if (!f.on) {
+        const k = f.walk ? f.k + 1 : f.k, road = f.roads[k]!, path = T.paths[f.roads.slice(0, k).filter((q) => q).length], end = road.row.lift ?? { x: f.rows[k].foot.x, floor: f.rows[k].foot.y };
+        for (let i = 0; i < path.length - 1; i++) for (let n = 0; n < 2; n++) {
+          road.steps.forEach((q) => { q.red = rnd() < 0.5; q.gone = NaN; q.heat = 0; }); road.last = null; Object.assign(p, { x: (path[i].x0 + path[i].x1) / 2 + (rnd() - 0.5) * 60, y: path[i].y - 1, vx: 0, vy: 0 });
+          const hand = hand95(r.e as unknown as Parameters<typeof hand95>[0], f, T, 'late', rnd); let t = 0, there = false;
+          for (; t < 15 && !there; t += DT) { r.frame(hand.next(t).pad ?? {}); there = p.grounded && path.slice(i + 1).some((q) => p.x > q.x0 - 22 && p.x < q.x1 + 22 && Math.abs(p.y - q.y) < 4) && !(p.x > path[i].x0 - 22 && p.x < path[i].x1 + 22 && Math.abs(p.y - path[i].y) < 4) || f.on || !!(f as unknown as { lift: unknown }).lift; }
+          assert.ok(there, `${s}, wall ${k + 1}'s road, stand ${i}: after 15 s he is at ${p.x.toFixed(0)}, ${p.y.toFixed(0)}`); starts++;
+        }
+        Object.assign(p, { x: end.x + (road.row.lift ? 100 : 0), y: end.floor - 1, vx: 0, vy: 0 }); run(0.5, () => false); Object.assign(p, { x: end.x, y: end.floor - 1, vx: 0, vy: 0 });
+      }
+      assert.ok(run(6, on), `${s}, wall ${g + 1}`); if (f.k === 8) break;
+      const was = f.k; f.wall.steps.forEach((q) => { q.red = false; }); (f.wall as unknown as { beat: number }).beat = 0; assert.ok(run(8, () => (f.k > was || f.walk) && !(f as unknown as { lift: unknown }).lift));
+    }
+  }); }
+  assert.ok(starts > 140, `${starts} starts`);
 });
 
 test('on a wall he is pressed as he lands and stands at his full height after; on its ground too (he stood a tenth shorter there for good, ART-W6)', () => {
@@ -125,7 +154,8 @@ test('on a wall he is pressed as he lands and stands at his full height after; o
   });
 });
 
-test('the view from far off is the last picture\'s alone: no piece\'s frame but the end of 9-5 asks to open so wide that plants and lights are drawn small', () => {
-  const dir = new URL('./pieces/', import.meta.url), wides = fs.readdirSync(dir).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts')).flatMap((f) => [...fs.readFileSync(new URL(f, dir), 'utf8').matchAll(/(?:\bwide:|\.wide =) (\d+(?:\.\d+)?)/g)].map((m) => [f, +m[1]] as const));
-  assert.ok(wides.length > 2, 'the pieces were read'); assert.deepEqual(wides.filter(([, w]) => w > FAR_FROM), [['flipPiece.ts', 20]]);
+test('the view from far off is the last picture\'s alone: only the end of 9-5 asks for it, and the engine never goes there unasked', () => {
+  const dir = new URL('./pieces/', import.meta.url), far = fs.readdirSync(dir).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts') && /\bfar(:|( =)) true\b/.test(fs.readFileSync(new URL(f, dir), 'utf8')) && /host\.frame/.test(fs.readFileSync(new URL(f, dir), 'utf8')));
+  assert.deepEqual(far, ['flipPiece.ts']); assert.ok(FAR_FROM > 3);
+  assert.match(fs.readFileSync(new URL('./engine.ts', import.meta.url), 'utf8'), /farView\.on = was > FAR_FROM && !!this\.camFrame\?\.far;/);
 });

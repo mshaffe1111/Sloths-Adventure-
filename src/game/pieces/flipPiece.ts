@@ -201,7 +201,7 @@ export class FlipPiece implements StagePiece {
     if (this.over < RISE.opens) { this.frame(host, this.wall.row); return; }
     const b = this.box, side = FLIP.w / 2 + 16;
     // (all of it, whatever its height: for this once he may be small. It is the picture he takes home; the lead and SCOUT-W7, 12-26)
-    b.x0 = o.x - 76; b.x1 = o.x + 76; b.y0 = o.y - 84; b.y1 = first.foot.y + 60; b.wide = 20; b.close = undefined; b.band = host.view.w > host.view.h ? RISE.brow : undefined;
+    b.x0 = o.x - 76; b.x1 = o.x + 76; b.y0 = o.y - 84; b.y1 = first.foot.y + 60; b.wide = 20; b.far = true; b.close = undefined; b.band = host.view.w > host.view.h ? RISE.brow : undefined;
     for (const w of this.walls) for (const q of w.row.steps) { b.x0 = Math.min(b.x0, q.x - side); b.x1 = Math.max(b.x1, q.x + side); }
     // (and his roads beside it, as far out as this screen shows at that height: in the middle, as a map of the day)
     const far = ((b.y1 - b.y0) * 1.16 * host.view.w) / host.view.h - 2 * GIANT_FRAME.padX, x0 = Math.min(b.x0, ...this.roads.flatMap((q) => (q ? q.row.plates.map((a) => a.x - side) : []))), x1 = Math.max(b.x1, ...this.roads.flatMap((q) => (q ? q.row.plates.map((a) => a.x + side) : [])));

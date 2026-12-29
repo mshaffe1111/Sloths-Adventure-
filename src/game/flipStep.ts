@@ -43,7 +43,7 @@ export const FLIP = {
 } as const;
 
 /** the boulder: a beat (one hop of his at a child's pace, s); it comes down after `enters` beats, hops every `every`, is cold for `cold`. HELP, after so many `tries` lost at this wall: it is cold for `colder`, so the jump is still his to find; its leap and its fall (s); how high he stands on it (px) */
-export const BOULDER = { beat: { normal: 1, easy: 1.35 }, /** HELP: a far step not turned for so long (s): it goes there by itself, wherever he is, and is soon awake again */ gives: 75, /** ... times as long after so many losses here */ slows: [1, 1.2, 1.5, 1.8, 2] as readonly number[], /** HELP, from the second loss at a wall on: while he stands (so long, s), it does not come down on him; and when he moves it takes so long again (s) */ dares: { after: 2, stands: 0.5, again: 0.9 }, enters: 2, tries: 3, every: 2, cold: 3, colder: 5, leap: 0.34, drop: 0.6, lean: 0.5, over: 40, top: 46, r: 29, /** from its back he gets this high (px): a ledge up there is two steps over its step, and no hop from there */ up: 104, /** he stands under it: it hangs this far over his step (px), and then takes so long to come down (s) */ hangs: 165, falls: 0.28, /** a far step it has not turned in so long (s): beside it, it hops only every so many beats */ asks: 40, slow: 3 } as const;
+export const BOULDER = { beat: { normal: 1, easy: 1.35 }, /** HELP: a far step not turned for so long (s): it goes there by itself, wherever he is, and is soon awake again */ gives: 75, /** ... times as long after so many losses here */ slows: [1, 1.3, 1.5, 1.8, 2] as readonly number[], /** HELP, from the second loss at a wall on: while he stands (so long, s), it does not come down on him; and when he moves it takes so long again (s) */ dares: { after: 2, stands: 0.5, again: 0.9 }, enters: 2, tries: 3, every: 2, cold: 3, colder: 5, leap: 0.34, drop: 0.6, lean: 0.5, over: 40, top: 46, r: 29, /** from its back he gets this high (px): a ledge up there is two steps over its step, and no hop from there */ up: 104, /** he stands under it: it hangs this far over his step (px), and then takes so long to come down (s) */ hangs: 165, falls: 0.28, /** a far step it has not turned in so long (s): beside it, it hops only every so many beats */ asks: 40, slow: 3 } as const;
 /** the lizard: its hop to the boulder's back and home (s), how high over the straight way (px), and how long it stands on it (s) */
 export const LIZARD = { hop: 0.42, over: 46, on: 0.8, /** ... it leaps so long after the boulder has come down (s) */ after: 0.35, /** and the boulder is cold for so long (s) */ cold: 1.25 } as const;
 
@@ -340,9 +340,9 @@ export class FlipWall {
       // (THE LAST WALL: once it is on the step under the way out it stays there: it is his way up, and he may look at it as long as he likes.)
       if (it.at === this.row.short) { it.t = Math.min(it.t, B / 2); return; }
       const every = this.every(it.at) * B - BOULDER.leap;
-      if (it.t >= every) { it.to = this.aimOf(it); it.phase = 'leap'; it.t -= every; this.says.push('leap'); }
+      if (it.t >= every - 1e-6) { it.to = this.aimOf(it); it.phase = 'leap'; it.t -= every; this.says.push('leap'); }
     } else if (it.phase === 'cold') {
-      const under = this.onIt && this.at === it.at, till = this.till(it);
+      const under = this.onIt && this.at === it.at, till = this.till(it) - 1e-6; /* (a tie of the beat and the clock is on the beat) */
       // (of two it takes up the beat of both again; whoever has just stepped off it has that beat to himself)
       if (two && it.t >= till && !under) { const m = this.tick % (2 * B), late = (it.t - till >= 0.034 || (!!this.hop && this.at === it.at)) && m >= B; it.phase = 'sits'; it.t = late ? m - 2 * B : m; this.says.push('wakes'); return; }
       if (it.t >= till && !under) { const over = it.t - till; it.phase = 'sits'; it.t = over < 0.034 && !(this.hop && this.at === it.at) ? over : -0.94 * B; it.nap = undefined; /* (he was on it still: it takes a beat more, from the moment he is off) */ this.says.push('wakes'); }

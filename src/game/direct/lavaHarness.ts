@@ -15,6 +15,8 @@ export const LAVA_PAINT_TOY = '9-97';
 export const WALLS95 = {
   three: ['  o ', ' o  ', '  o ', ' ^  '],
   five: ['....o', '.o.o.', 'o.o..', '.S...'],
+  // (Q*bert's own shape, small: eight landings for who sees it, twelve for who goes up on the wrong side)
+  peak: ['..o..', '.o.o.', 'o.o.o', '...S.'],
   hunt: ['o...B', '.o.b.', 'o.o.b', '...S.'],
   jump: ['o.o.o', '.B.S.', 'o.o.o'],
   // (before the next one: he turns the one he can, and what comes after him turns the one he can't. READ-2 tried the next three times and did not see it; the lead, 12-26: show it on two first)
@@ -61,6 +63,7 @@ export const wall95 = (k: Wall95): FlipRow => {
   // (all but the far one are stone once they are black: his one hop, and it does the rest)
   if (k === 'shown') return { ...r, keeps: r.steps.map((_, i) => i).filter((i) => !r.far!.includes(i)) };
   if (k === 'two') return { ...r, eases: [4, 6] };
+  if (k === 'five' || k === 'peak') return { ...r, eases: [3, 5] };
   return k === 'jump' ? { ...r, tell: { after: 2, say: "It can't bite its own back!" } } : r;
 };
 export type Sketch95 = 'sketch' | Wall95 | 'last';
