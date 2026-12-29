@@ -25,6 +25,13 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**10:21 AM, decided and running:**
+- **9-2 is PLAYED: 6212df71ea7be530cbf6d3e43b766f120409d47d**, first into the base (its game code = 9423ba4c92; lock 99 of 99, draw check, tsc). Running on it: stageQuality, thumb sweep 0 to 40 px.
+- **Whole list once, on the joined tree, not in each lane.** Trial tree fe132141e39b60c0dc785c40ce5bad0b82727c87 (all five): list in four parts (DIRECT-61, DIRECT-63, ENG-W5JOIN, REL-52), reds about 12:15 PM. Early GitHub run on the base with 9-2 about 11:00. Final head: GitHub's full run alone (it holds 1,498 of 1,501 test files) + lock, draw checks, hidden-code check, my plays. From my last "played" to green about 1 h 10.
+- Times: 9-1 hash 12:30 PM (new ride: a sleeper breathes in and flings him over the volcano; near or far sleeper; she laughs and rolls), 9-3/9-4 1:00 PM, 9-8 about noon, 9-6 1:00 PM (join 5ba607a977, two new places), 9-7 2:00 PM, 9-9 2:30 PM (ENG-W6MUD, two new rooms).
+- **ART-W6: $0**, 26 pieces for 9-6 and 9-7 (t-art-w6 7868254c0, reference/art/w9-coat/LIST-9-6-AND-9-7.md); 9-7 gets a dim mountainside behind its ledges.
+- **Bosses, designs accepted by the lead:** 1-10 The Knot (three-rounds.png, t-eng-w6lights a7325f0fba; he WALKS up him, no climb); 2-10 The Ferry (t-direct-64 9d16f29649; wave and crown: yes); 3-10 cat; 4-10 "Who's higher?" (Balloon Fight, bosses-3-4.md on t-w8-pitch-2) = ENG-W5G after 9-2; 5-10 Tapper (bosses-5-6.md) = ENG-W6BASKET; 9-10 the wall (Arkanoid; t-w8-pitch-1 36f6bfd525, w9-10.md) with round three = "Pokey begins, and he copies" = ENG-W5F, toy 12:15 PM; 6-10 lunch idea still waits for Matt's yes. The earlier plans for all bosses are on t-w8-pitch-2, reference/design/v2/bosses-*.md. Guardians are outside the 2:00 rule.
+
 **8:23 PM, PACKED UP FOR THE NIGHT (Mon 12-28).** All helpers stopped and pushed; no lane look is set. Matt, 8:12 PM: "Once you tell me this, we'll pack it up for tonight. And we'll have to use all my tokens tomorrow before the weekly reset" (reset Wed 12-30, 2:00 AM ET). **Matt's standing word, 8:14 PM: "Yeah, open the merge when they're ready tomorrow."** = the 0.10.30 PR may be opened as soon as all five pass (9-1, 9-2, 9-3, 9-4, 9-8), without asking again; not a draft; he merges. After it 12 levels are left (he hopes for 8: that needs 9-5, 9-6, 9-7 and 9-9 too; told him it is not promised).
 
 **TOMORROW, FIRST THING (on his "start"):** wake the lanes below, set the lane look, start 9-5, 9-6, 9-7 and the bosses beside the release so that the tokens get used.
