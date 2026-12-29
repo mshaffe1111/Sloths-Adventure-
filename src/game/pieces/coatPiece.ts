@@ -13,7 +13,7 @@ import { COAT, COAT_MOMENTS, HELP, HUNTER, PILE, bedOf, mudFrom, newCoatRun, ste
 const BESIDE = 34;
 export class CoatPiece implements StagePiece {
   readonly kind = 'coat';
-  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  readonly layers: readonly PieceLayer[] = ['back', 'world', 'front'];
   run: CoatRun;
   readonly log: Array<{ t: number; what: CoatEvent['what']; who: number }> = [];
   private readonly now: CoatEvent[] = [];
@@ -149,9 +149,10 @@ export class CoatPiece implements StagePiece {
       for (const q of L.puddles) if (sees(q.x, q.y)) drawPuddle(ctx, q);
       L.hunters.forEach((h, i) => { if (h.gives !== undefined && sees(h.gives, h.y)) drawTired(ctx, h.gives, h.y, r.hunters[i].given, t); });
       L.hunters.forEach((h, i) => { if (sees(r.hunters[i].x, h.y)) { const q = this.asSeen(i, host); drawHunter(ctx, h, q, t, this.walls[i], host.player.x, q.sad > COAT.points ? mudFrom(L, i, q.x) : null); } });
-      if (L.paw) { drawPaw(ctx, L.paw.x, L.paw.y, r.paw); if (r.paw >= COAT.plop) drawCool(ctx, CLOUD, t, v.x, v.x + v.w); }
+      if (L.paw) { drawPaw(ctx, L.paw.x, L.paw.y, r.paw); if (r.paw >= COAT.plop) cloud(ctx, t, v, false); }
       return;
     }
+    if (layer === 'back') { if (L.paw && r.paw >= COAT.plop) cloud(ctx, t, v, true); return; }
     if ((r.bare && !r.on) || this.holds) drawShorts(ctx, host.player, t, !!this.looks || this.holds);
     drawSplat(ctx, this.splat.x, this.splat.y, t - this.splat.t);
   }
@@ -167,4 +168,6 @@ const SEEN = {} as HunterRun;
 const HIM = { x: 0, y: 0, grounded: false, still: false };
 const BOX = { x0: 0, x1: 0, y0: 0, y1: 0 };
 const CLOUD = { kind: 'cloud' as const, x: 0, w: 180, y: 0 };
+/** the cloud hangs behind the door's frame, and its cool lies in front, on the ground: cut under its belly (the lead, 12-29: it stood on the lintel in his last step) */
+const cloud = (ctx: CanvasRenderingContext2D, t: number, v: { x: number; w: number }, belly: boolean) => { const cut = CLOUD.y - 128; ctx.save(); ctx.beginPath(); ctx.rect(v.x - 20, belly ? cut - 400 : cut, v.w + 40, belly ? 400 : 300); ctx.clip(); drawCool(ctx, CLOUD, t, v.x, v.x + v.w); ctx.restore(); };
 export const COAT_PIECE: PieceKind = { id: 'coat', start: (stage) => (stage.coat ? new CoatPiece(stage.coat, stage.coat.hunters.map((h) => { const x = (h.follows?.[1] ?? h.x) + HUNTER[h.who].w / 2; return stage.platforms.some((q) => q.x >= x - 2 && q.x < x + 16 && q.y < h.y - 60); }), stage.vines) : null) };

@@ -52,5 +52,18 @@ Normal: with the coat a bump costs the coat; without it a bump or a burn costs a
 ## Finger on the page, 390x844 and 844x390
 @PLAYS@
 
+## Where the ordinary hand's time goes (0.10 s late, mean of six plays without a page: 187 s; the sure hand 120 s)
+| place | sure | ordinary | more |
+|---|---|---|---|
+| 6 past a robber | 10 | 23 | 13 |
+| 9 upstairs | 6 | 19 | 13 |
+| 12 for him | 6 | 16 | 10 |
+| 3 to whom | 6 | 13 | 7 |
+| 2 keep it | 6 | 12 | 6 |
+| 10 for somebody else | 6 | 11 | 5 |
+| the other nine together | 80 | 93 | 13 |
+
+It is not one place. The three slowest are the three where a greedy one sits between the mud and who needs it: he is robbed there and goes back once. That is the lesson itself, so nothing was shortened.
+
 ## Checked, and not
 @CHECKED@
