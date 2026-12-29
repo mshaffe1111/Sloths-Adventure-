@@ -1,0 +1,28 @@
+"""HIS ROOM for 9-10, out of what World 9 has painted already ($0; ENG-W5F, 12-29): ART-W6's beams, slabs, lava and coal (t-eng-w5h src/assets/w9), Pokey's pot and the cup of the story. One small sheet.
+python3 tools/art/magmadrake/room.py [folder with w9-stones, w9-ground, w9-ember .webp; else src/assets/w9]"""
+import json, os, sys
+import numpy as np
+from PIL import Image, ImageDraw
+D = sys.argv[1] if len(sys.argv) > 1 else 'src/assets/w9'; im = lambda p: Image.open(p).convert('RGBA')
+st, gr, em = (im(f'{D}/w9-{n}.webp') for n in ('stones', 'ground', 'ember')); A = 'src/assets/story/drake/'; P = {}
+def hard(o, cut=150): a = np.array(o); a[..., 3] = np.where(a[..., 3] > cut, a[..., 3], 0); return Image.fromarray(a)
+def beam(box, w, legs=()):
+    """a beam without its legs and its shadow: what hangs under its lower edge goes, and the edge gets its ink again"""
+    o = hard(st.crop(box), 235); a = np.array(o); h = a.shape[0]
+    a[h - 10:, :, 3] = 0; o = Image.fromarray(a).crop((0, 0, a.shape[1], h - 6)); d = ImageDraw.Draw(o); xs = np.where(a[h - 14, :, 3] > 0)[0]; d.line([(int(xs[0]) + 4, h - 11), (int(xs[-1]) - 4, h - 11)], fill=(20, 18, 24, 255), width=7)
+    return o.resize((w, 54), Image.LANCZOS)
+P['beam0'] = beam((385, 5, 587, 84), 216); P['beam1'] = beam((853, 5, 1103, 82), 216, [(36, 84), (176, 226)]); P['beam2'] = beam((295, 239, 635, 316), 216, [(28, 92), (250, 312)]); P['beam3'] = beam((13, 473, 443, 550), 216, [(28, 92), (340, 408)])
+P['slab'] = gr.crop((2, 784, 334, 854)); P['hot'] = gr.crop((341, 784, 673, 854)); P['lava'] = gr.crop((0, 0, 480, 260))
+for k, b in enumerate(((137, 416, 238, 521), (261, 416, 362, 521))): P[f'coal{k}'] = em.crop(b)
+for k, b in enumerate(((136, 252, 364, 369), (648, 252, 876, 369))): P[f'fire{k}'] = em.crop(b)
+P['flame'] = em.crop((923, 33, 987, 158))
+pot = hard(im(A + 'tea-pottin.webp'), 40); P['pot'] = pot.crop(pot.getbbox()).resize((210, 132), Image.LANCZOS)
+c = im(A + 'tea-cup0.webp'); m = Image.new('L', c.size, 0); ImageDraw.Draw(m).polygon([(34, 0), (206, 0), (206, 22), (240, 22), (240, 74), (200, 84), (182, 90), (162, 103), (164, 116), (78, 116), (80, 103), (58, 90), (40, 74), (34, 40)], fill=255); m = m.resize(c.size); o = c.copy(); o.putalpha(Image.fromarray(np.minimum(np.array(c.split()[3]), np.array(m)))); o = o.crop(o.getbbox()); P['cup'] = o.resize((o.width * 2 // 3, o.height * 2 // 3), Image.LANCZOS)
+at, x, y, h = {}, 2, 2, 0
+for n in P:
+    if x + P[n].width > 1000: x, y, h = 2, y + h + 4, 0
+    at[n] = (x, y); x += P[n].width + 4; h = max(h, P[n].height)
+o = Image.new('RGBA', (1000, y + h + 2), (0, 0, 0, 0))
+for n in P: o.paste(P[n], at[n])
+T = 'src/assets/w6to10/bosses/drake-room'; o.save(T + '.webp', quality=88, method=6); json.dump({n: [*at[n], *P[n].size] for n in P}, open(T + '.json', 'w')); print(o.size, os.path.getsize(T + '.webp'))
+b = Image.new('RGBA', o.size, (90, 110, 140, 255)); b.alpha_composite(o); os.makedirs('tools/art/magmadrake/out', exist_ok=True); b.convert('RGB').save('tools/art/magmadrake/out/room.png')

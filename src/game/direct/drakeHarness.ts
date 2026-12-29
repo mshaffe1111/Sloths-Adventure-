@@ -7,7 +7,7 @@ import { sound } from '../audio.ts';
 import { FloorRound } from '../drakeFloor.ts';
 import { TurnRound } from '../drakeTurn.ts';
 import { WALL, WallRound, type WallRow } from '../drakeWall.ts';
-import { drawCoal, drawEnd, drawFlight, drawOurs, drawWall, WallLook } from '../drakeWallArt.ts';
+import { drawCoal, drawEnd, drawFlight, drawRock, drawRoom, drawOurs, drawWall, WallLook } from '../drakeWallArt.ts';
 import { GUARDIANS, type GuardDoes, type Guardian, type GuardianCast, type GuardianRow } from '../guardian.ts';
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
@@ -55,7 +55,7 @@ export const DRAKE_CAST: GuardianCast = {
     L.step(dt, q, p.x, u ?? f);
   },
   hears(e, host, g) { if (e.what === 'won' && g.i === 0) wallOf(g).known = host.shownBefore?.('the drake stands up') ?? false; if (e.what === 'miss') { sound.playLand(0.5); host.shake(e.cost === 'free' ? 0.35 : 0.2); if (e.cost === 'free') { const p = host.player, L = lookOf(wallOf(g)); L.burst(p.x, p.y - 34, 18, 300, true); L.ring = { t: 0, x: p.x, y: p.y - 34, big: true }; sound.playPlayerHurt(); } /* (the one that costs nothing hit him all the same, and he is to see it: the lead, 12-29) */ } else if (e.what === 'won') sound.playRoadStep(16); },
-  draw(c, layer, host, g) { const q = wallOf(g), L = lookOf(q), f = floorOf(g), u = turnOf(g); if (layer === 'world') drawWall(c, q, L, host.t, u ?? f); else if (layer === 'front') { if (u?.scene.on) drawEnd(c, u.scene, host.player, host.view, host.t); else if (u) drawOurs(c, u, L, host.t); else if (f) drawFlight(c, f, L, host.t); else drawCoal(c, q, L, host.t); } },
+  draw(c, layer, host, g) { const q = wallOf(g), L = lookOf(q), f = floorOf(g), u = turnOf(g); if (layer === 'world') { drawRoom(c, q, host.view); drawRock(c, q, host.view, X0); drawWall(c, q, L, host.t, u ?? f); } else if (layer === 'front') { if (u?.scene.on) drawEnd(c, u.scene, host.player, host.view, host.t); else if (u) drawOurs(c, u, L, host.t); else if (f) drawFlight(c, f, L, host.t); else drawCoal(c, q, L, host.t); } },
   knows(g): GuardDoes { const q = wallOf(g), f = floorOf(g), s = turnOf(g)?.scene; if (s?.on && !s.over) return s.part === 'near' && s.open ? { jump: true } : s.part === 'ball' && s.ball >= 1 ? { punch: true } : { off: true }; if (g.part !== 'plays') return {}; const u = turnOf(g); if (u) return u.part === 'mine' ? (u.did || u.now || u.proud > 0 || u.t < 1 ? {} : { jump: true }) : u.part === 'his' ? (u.t > 3 && !u.now ? (u.shows === 'duck' ? { ducks: true } : { jump: true }) : {}) : u.part === 'ours' && (u.waits || Math.abs(u.beat) < 0.2) ? { punch: true } : {}; if (f) { const to = f.aims, hot = f.stones[f.at]?.hot > 0; return f.his ? { punch: true } : to !== null && to !== f.at && !f.hop ? { goes: to > f.at ? 1 : -1 } : hot && !f.hop && to === null ? { goes: f.at > 1 ? -1 : 1 } : {}; } return g.part === 'plays' && q.his ? { punch: true } : {}; },
 };
 GUARDIANS.magmaDrake = DRAKE_CAST;

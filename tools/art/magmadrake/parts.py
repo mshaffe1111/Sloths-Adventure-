@@ -32,17 +32,18 @@ JAW = smooth(MOUTH, shut=False) + [(640, 64), (640, 130), (478, 130), (478, 113)
 jaw = keep(sit, mask(sit.size, JAW)); jaw = keep(jaw, mask(sit.size, [(478, 90), (640, 50), (640, 90), (575, 102), (537, 116), (520, 124), (478, 124)])); line(jaw, MOUTH, 3)
 save('jaw', jaw, (452, 0, 636, 128), pin=(492, 96))
 # HIS NECK: from under his cheek to his shoulders, spikes and all; the game makes it longer or shorter
-neck = keep(sit, mask(sit.size, [(380, 40), (432, 28), (444, 24), (462, 22), (470, 40), (466, 70), (466, 92), (474, 112), (490, 121), (506, 124), (545, 122), (545, 206), (470, 214), (400, 200), (325, 214), (325, 150), (360, 60)], 1.2))
+neck = keep(sit, mask(sit.size, [(380, 40), (432, 28), (444, 24), (462, 22), (470, 40), (466, 70), (466, 92), (474, 112), (490, 121), (506, 124), (545, 122), (545, 216), (470, 216), (396, 216), (397, 168), (393, 146), (360, 140), (360, 60)], 1.2))
 # (its foot fades: there it lies on his shoulders, which are the same skin; and no spike at the very end of it)
-fade = Image.new('L', sit.size, 255); fd = ImageDraw.Draw(fade); fd.rectangle((0, 196, 640, 640), fill=0); fd.polygon([(300, 172), (392, 172), (398, 200), (300, 240)], fill=0); neck = keep(neck, fade.filter(ImageFilter.GaussianBlur(9))); save('neck', neck, (360, 0, 545, 216), head=(478, 66), foot=(470, 184))
+fade = Image.new('L', sit.size, 255); fd = ImageDraw.Draw(fade); fd.rectangle((0, 212, 640, 640), fill=0); neck = keep(neck, fade.filter(ImageFilter.GaussianBlur(2))); save('neck', neck, (360, 0, 545, 216), head=(478, 66), foot=(470, 184))
 # HIS BODY, SITTING, without neck and head
-body = keep(sit, mask(sit.size, [(0, 150), (330, 170), (352, 206), (376, 184), (420, 172), (470, 174), (510, 180), (545, 200), (640, 200), (640, 640), (0, 640)], 2.5)); save('body', body, (0, 160, 636, 626), neck=(470, 206))
+body = keep(sit, mask(sit.size, [(0, 150), (330, 170), (352, 206), (384, 186), (420, 180), (470, 182), (510, 188), (545, 206), (640, 200), (640, 640), (0, 640)], 2.5)); save('body', body, (0, 160, 636, 626), neck=(470, 206))
 # HIS BODY, BOWED: his head goes, and what is behind it is his own neck
 low = keep(bowed, mask(bowed.size, [(0, 0), (520, -10), (560, 58), (572, 84), (566, 108), (556, 132), (552, 156), (556, 190), (580, 206), (640, 300), (720, 300), (720, 470), (0, 470)], 2.5)); save('low', low, (0, 0, 706, 465), neck=(536, 122))
-# HIS PAW, for the edge of the wall and for the cup: his far arm in the bowed picture
-paw = keep(bowed, mask(bowed.size, [(548, 262), (574, 250), (580, 300), (590, 350), (600, 378), (644, 404), (646, 436), (596, 436), (566, 412), (552, 392), (540, 340), (536, 300)], 0.8)); save('paw', paw, (530, 246, 650, 440), arm=(560, 270))
+# HIS TWO HANDS ROUND THE CUP, from the picture that is the last one of World 9
+cup = Image.open(A + 'drake-cup.webp').convert('RGBA')
+hold = keep(cup, mask(cup.size, [(430, 322), (440, 306), (460, 299), (500, 297), (526, 294), (536, 280), (548, 266), (562, 263), (572, 266), (570, 250), (612, 248), (657, 250), (660, 300), (644, 328), (600, 332), (566, 334), (545, 345), (520, 360), (503, 348), (470, 363), (440, 364), (424, 352)], 0.8)); save('hold', hold, (420, 246, 657, 368), cup=(613, 288))
 # ALL OF IT IN ONE SHEET
-n = ['head', 'jaw', 'neck', 'body', 'low', 'paw']; at, x, y, h, W = {}, 2, 2, 0, 1400
+n = ['head', 'jaw', 'neck', 'body', 'low', 'hold']; at, x, y, h, W = {}, 2, 2, 0, 1400
 for k in n:
     w, t = pins[k]['size']
     if x + w > W: x, y, h = 2, y + h + 4, 0
