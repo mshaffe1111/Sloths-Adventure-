@@ -2774,6 +2774,7 @@ export class GameEngine {
       this.input.onNet = p.netId !== undefined;
       this.input.onDug = !!p.dugHold;
       { const v = this.nearTreeVine; this.input.atVine = !!v && p.grounded && !p.climbing && !v.straight && p.y > v.topY + 14 && Math.abs(v.x - p.x) < BEFORE_VINE; } // (ENG-W5D)
+      this.input.onField = p.climbing && !!this.hands && !!feelOf(this.hands.a).again; // (ENG-W5D; only where a push held goes on: 1-4's field stays as it is)
     }
     // (in a spire door's mouth Up goes in, never jumps: the vine rule, spire/spireDoor.ts; read by the touch layer, the keys and the stick)
     if (this.spire?.doors?.length) {

@@ -42,14 +42,14 @@ const KNOTS = [
 const FROM: Record<Way98, number> = { whole: 0, turn: 1, hop: 2, cords: 3, row: 4, throw: 5, shaft: 7, slide: 8, round: 10, under: 11, stair: 12, run: 13, all: 15, last: 16 };
 /** its lanterns, by name: a gate says which it wants */
 const LAMPS = {
-  /* (the first gates are lessons: what lights their lamps stays by them, and he has two seconds) */ way: { x: 80, y: FIRST - 60, keeps: true as const, looks: 0.9 }, behind: { x: 358, y: TURN - 40, /* (who waited under it sees his gate go up, and has time to go) */ looks: 1.8 }, /* (one hop puts his head into it, and that counts: reach) */ high: { x: 84, y: HOP - 172, near: 52, reach: HEAD, looks: 0.7 },
+  /* (the first gates are lessons: what lights their lamps stays by them, and he has two seconds) */ way: { x: 80, y: FIRST - 60, keeps: true as const, looks: 0.9, holds: { x: 160, floor: FIRST } }, behind: { x: 358, y: TURN - 40, /* (who waited under it sees his gate go up, and has time to go) */ looks: 1.8 }, /* (one hop puts his head into it, and that counts: reach) */ high: { x: 84, y: HOP - 172, near: 52, reach: HEAD, looks: 0.7 },
   pull: { x: 392, y: CORDS - 128, near: 54, cord: 46 }, low1: { x: 232, y: CORDS - 18, near: 14, cord: 20 }, low2: { x: 156, y: CORDS - 18, near: 14, cord: 20 },
   one: { x: 170, y: ROW - 172, near: 52, reach: HEAD }, other: { x: 336, y: ROW - 172, near: 52, reach: HEAD },
   climb1: { x: 104, y: SHAFT - 150, near: 72, burns: 12 }, climb2: { x: 396, y: SHAFT - 252, near: 72, burns: 12 }, climb3: { x: 104, y: SHAFT - 354, near: 72, burns: 12 }, climb4: { x: 396, y: SHAFT - 456, near: 72, burns: 12 }, climb5: { x: 104, y: SHAFT - 558, near: 72, burns: 12 },
   rides: { x: 262, y: SLIDE - 134, near: 54, rides: { x1: 412 }, burns: 5, looks: 0.5 },
   wicks: { x: 260, y: ROUND - 160, near: 34, wicks: 3, burns: 5 }, dead: { x: 300, y: DEEP - 150, near: 56, burns: 5 },
   low: { x: 318, y: STAIR - 96, near: 46, bud: 88, burns: 6 }, /* (one hop under it wakes it: with two he came down with the light a step behind him, and had to go back over it at once) */ up: { x: 408, y: STAIR - 220, near: 44, reach: 112, bud: 88, burns: 6, looks: 0.7 },
-  run1: { x: 140, y: RUN - 40, burns: 9 }, run2: { x: 300, y: RUN2 - 120, near: 40, burns: 9 }, run3: { x: 130, y: RUN3 - 40, burns: 9 }, run4: { x: 455, y: RUN4 - UP - 40, burns: 9 }, run5: { x: 190, y: RUN5 - 120, near: 40, burns: 9 }, run6: { x: 330, y: RUN6 - 40, burns: 9 },
+  run1: { x: 140, y: RUN - 40, burns: 9 }, /* (each a storey's end: what burns there holds his thread) */ run2: { x: 300, y: RUN2 - 120, near: 40, burns: 9, holds: { x: 356, floor: RUN2 } }, run3: { x: 130, y: RUN3 - 40, burns: 9, holds: { x: 134, floor: RUN3 } }, run4: { x: 455, y: RUN4 - UP - 40, burns: 9 }, run5: { x: 190, y: RUN5 - 120, near: 40, burns: 9, holds: { x: 136, floor: RUN5 } }, run6: { x: 330, y: RUN6 - 40, burns: 9, holds: { x: 356, floor: RUN6 } },
   first: { x: 236, y: ALL - 172, near: 52, reach: HEAD, burns: 5 }, flown: { x: 62, y: LAST + 92, near: 54, burns: 5 },
 };
 const NAMES = Object.keys(LAMPS) as Array<keyof typeof LAMPS>;
@@ -114,7 +114,7 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
       flags: way === 'whole' ? [KNOTS[6], KNOTS[10], KNOTS[13]].map((q) => ({ ...q, own: true as const })) : [],
       behind: {
         knots: KNOTS,
-        lanterns: NAMES.map((n) => { const l: BehindRow['lanterns'][number] = at(LAMPS[n]); return l.rides ? { ...l, rides: { ...l.rides, x1: X0 + l.rides.x1 } } : l; }),
+        lanterns: NAMES.map((n) => { const l: BehindRow['lanterns'][number] = at(LAMPS[n]); return l.rides ? { ...l, rides: { ...l.rides, x1: X0 + l.rides.x1 } } : l.holds ? { ...l, holds: at(l.holds) } : l; }),
         gates: [
           { x: 368, top: FIRST - H + T, floor: FIRST, by: by('way') }, { x: 76, top: TURN - H + 14, floor: TURN, by: by('behind') }, { x: 424, top: CORDS + 14, floor: HOP, by: by('high') },
           { x: 100, top: ROW + 14, floor: CORDS, by: by('pull') }, { x: 76, top: ROW + 14, floor: CORDS, by: [], falls: by('low1', 'low2') },
