@@ -1,18 +1,18 @@
 # World 9, the words still missing: 9-5, 9-6, 9-7, 9-9 (W8-PITCH-1, Tue 12-29)
 
-**The lead's yes, 10:31 AM,** with two rulings: the stopwatch lies in 9-5, the scarf line goes out. Each builder has their own column. Pattern: the decided words of 9-1 to 9-4 and 9-8. **Lengths counted by a script; that a line is true of the level is READ in the builders' notes and level files, not seen in play.** ("have" = it is in the game or the builder's file, and stays.)
+**Held against their levels by the builders of 9-5, 9-6 and 9-7 (REPORTED, 12-29): true; two things in 9-7 changed for it.** **The lead's yes, 10:31 AM,** with two rulings: the stopwatch lies in 9-5, the scarf line goes out. Each builder has their own column. Pattern: the decided words of 9-1 to 9-4 and 9-8. **Lengths counted by a script; that a line is true of the level is READ in the builders' notes and level files, not seen in play.** ("have" = it is in the game or the builder's file, and stays.)
 
 | | **9-5 Lava Steps** | **9-6 Ash Fields** | **9-7 Vent Riding** | **9-9 The Drake's Hoard** |
 |---|---|---|---|---|
 | **Map word**, picture | Red and black, `paw` | Muddy coat, `shield` | Bent trees, `glide` | Full hands, `key` |
 | **Goal line** | Red turns black, black turns red. Climb the tower over the lava. | The ground is hot, and so are they. Bring everybody some mud. | Bend the tree. Wait for the mountain to breathe. Let go. | Two hands, three things, and every door wants one of them. |
 | **Start card** | turn the tower black | cool everybody down | fly up, tree by tree | find the last door |
-| **Dot's tip** | Whatever gets landed on, flips! *(have)* | They don't want you. They want your mud! | Pull it back. Wait. Let go! | You've only got two hands! Which two? |
-| **Dot, to who is stuck** | | Stay beside him. He'll take it. | Softly... somebody is asleep. *(ENG-STEPFOOT's)* | Put one down. Nothing here gets lost. |
+| **Dot's tip** | Whatever gets landed on, flips! *(have)* | They don't want you. They want your mud! | Pull back... and let go! *(have; ENG-STEPFOOT's)* | You've only got two hands! Which two? |
+| **Dot, to who is stuck** | | Stay beside him. He'll take it. | Wait... it breathes. *(have, where the wind begins)* · Softly... somebody is asleep. *(have)* | Put one down. Nothing here gets lost. |
 | **Journal** | Turned a whole tower black, one step at a time. Something round chased me up. It's asleep beside me now. Nobody tell it. | Gave my coat away all day. It was mud. Nobody here was hunting anybody. They were hot. I had nothing on but shorts. | Flew up a snoring mountain, tree by tree. Somebody in the smoke flew it first. Arms too long. So are mine. | Put everything back where it goes. A table for two, and not one teacup. Then I knocked. Somebody large dropped some paper. |
 | **Hidden find** | Lava Steps. All the way out on the first road. *(see 1)* | Ash Fields, up with the petals. My envelope! Don't read it! | none, see 1 | none in this level |
 | **Flicker, on the way** | Red. Black. Red. I only come in yellow. | Everyone's asleep. Everyone looks happy. What was in that mud? | The mountain snores. I've heard worse. I live with Dot. | What do I do? / I don't have a quiet setting. *(have, with Dot)* |
-| **Where he says it** | the last road: rest, petals | after place 4, before the two greedy ones | the first walk, among the sleepers | as today |
+| **Where he says it** | the last road: rest, petals | after place 4, before the two greedy ones | the first walk, among the sleepers; the snore is faintly heard from the foot on, with smoke far up to see it by | as today |
 | **Kind of danger** | flipping steps | hot sleepers | bent trees | hot floor |
 
 *"Kind of danger" I took to be the short name in `zones.test.ts` ("hot ground", "lamp road"). If you meant another title, tell me.*
