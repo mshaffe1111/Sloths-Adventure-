@@ -10,6 +10,7 @@
  *                  point and runs out along two hanging threads to the climb at a set speed, so he arrives before the light and waits;
  *                  an eye pair far back at the top that opens as he comes and slides away when he is near.
  */
+import { MOTH_PAINT_TOY, mothPaintLayout } from './direct/mothHarness.ts'; // (ART-W6)
 import { MONARCH_THREE, MONARCH_TOY, MONARCH_TWO, monarchLayout, monarchPainted, monarchThreeLayout, monarchTwoLayout } from './direct/monarchHarness.ts'; // (DIRECT-65)
 import { GUARDIAN_TOY, GUARDIAN_WAY, guardianLayout, guardianWayLayout } from './direct/guardianHarness.ts'; // (ENG-W6HERD)
 import { CAT_TOY, catLayout } from './direct/catHarness.ts'; // (ENG-W6HERD)
@@ -93,6 +94,7 @@ import { OPEN_DOOR_TOY, openDoorLayout } from './direct/openDoorHarness.ts';
 import { litWordToyLayout, WORDS_TOY } from './direct/litWordHarness.ts'; // ENG-W6HERD
 import { LEVEL_76, WORDS_76, level76Layout } from './direct/level76.ts'; // (DIRECT-58)
 import { PALM_TOY, palmToyLayout } from './direct/palmHarness.ts'; // (DIRECT-58)
+import { TROOP_TOY, troopWholeLayout } from './direct/troopHarness.ts'; // (ENG-W5E)
 import { TWO_BODIES_TOY, twoBodiesLayout } from './direct/twoBodiesHarness.ts';
 import { HEAVY_TOY, heavyLayout } from './direct/level77.ts'; // DIRECT-62
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
@@ -107,7 +109,7 @@ import { HEAD_TOY, HEADS_HARD, HEADS_TOY, headsHardLayout, headsToyLayout, headT
 import { SLAB_TOY, slabToyLayout } from './direct/slabHarness.ts'; // ENG-W7SENTRY
 import { ALONG_TOY, alongToyLayout } from './direct/alongHarness.ts'; // ENG-W7SENTRY
 import { HALL75_TOY, hall75Layout } from './direct/hall75Harness.ts'; // DIRECT-63
-import { WOOD_ALL_TOY, WOOD_TOY, woodAllLayout, woodToyLayout } from './direct/woodVoiceHarness.ts'; // ENG-W6BASKET
+import { WOOD_ALL_TOY, WOOD_FULL_TOY, WOOD_LAST_TOY, WOOD_LONG_TOY, WOOD_SLEEP_TOY, woodAllLayout, woodFullLayout, woodLastLayout, woodLongLayout, WOOD_PAINT_TOY, woodPaintLayout, woodSleepLayout } from './direct/woodVoiceHarness.ts'; // ENG-W6BASKET
 import { VOICE_TOY, voiceToyLayout } from './direct/voiceHarness.ts'; // ENG-W5T
 import * as CH from './direct/chairsHarness.ts'; // ENG-W5C
 import { RUDE_TOYS } from './direct/rudeHarness.ts'; // ENG-W5G
@@ -152,6 +154,8 @@ import { SOFT_MUD_TOY, softMudToyLayout, SOFT_MUD_WORDS } from './direct/softMud
 import { DOT_PLACE_TOY, dotPlaceToyLayout, DOT_PLACE_WORDS } from './direct/dotPlaceHarness.ts'; // (ENG-W6MUD)
 import { LEAF_WORDS, PULL_TOY, pullToyLayout, ROOF_TOY, roofToyLayout } from './direct/roofLeafHarness.ts'; // (ENG-W6LEAF)
 import { CEILING_TOY, CEILING_WORDS, ceilingToyLayout } from './direct/ceilingHarness.ts'; // (ENG-W6LIGHTS)
+import { HOME_TOY, HOME_WORDS, homeFlowersToyLayout } from './direct/homeFlowersHarness.ts'; // (DIRECT-68)
+import { SUN_PAINT_TOY, SUN_TOY, SUN_WORDS, sunPaintLayout, sunToyLayout } from './direct/sunHarness.ts'; // (ENG-W5T)
 import { SWOOP_BREATH_TOY, SWOOP_LAND_TOY, SWOOP_LEVEL_TOY, SWOOP_ON_TOY, SWOOP_PAINT_TOY, SWOOP_SIX_TOY, SWOOP_TOY, SWOOP_TURNS_TOY, SWOOP_WORDS, swoopToyLayout } from './direct/swoopHarness.ts'; // (ENG-SWIM)
 import { NIGHT_TREE_TOY, NIGHT_TREE_WORDS, nightTreeToyLayout } from './direct/nightTreeHarness.ts'; // (ENG-W6LIGHTS)
 import { CROWNS_TOY, layout73, WORDS_73 } from './direct/level73.ts'; // (DIRECT-61)
@@ -367,6 +371,7 @@ export function threadFixtureLevel(id: string = THREAD_FIXTURE_ID): LevelConfig 
 /** World 3's toy rows by the page's `?fixture=` word and by stage id */
 const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own kit rooms, laid on its floors (a room no direct row lays: the lift toy's) */ rooms?: (platforms: readonly Platform[]) => RoomSpec[]; /** the toy's own patience spots, after its rows (lay.ts DirectLevel.patience) */ patience?: (platforms: readonly Platform[], firstId: number) => ToyPatience; /** the toy's own World 4 pieces no row lays (the falls toy's falls and thief) */ w4?: (platforms: readonly Platform[], firstId: number, firstCid: number, firstVid: number) => ToyW4; /** the toy's own World 4 extras where no direct row lays them (a capuchin, a curtain of water: w4Play.ts W4Extras), after its rows' and its World 4 pieces' */ w4Extras?: () => Partial<W4Extras>; /** the toy's own goal, where it is not 3-2's; `asides: false` no wayside asides (wayside.ts waysideApplies) */ cfg?: Partial<LevelConfig> & { asides?: false }; /** the stage whose config the toy plays on (its world's look; default 3-2) */ from?: string ; /** the test link's build opens it too (ENG-SWIM) */ qa?: true }> = {
   thread: { id: THREAD_FIXTURE_ID, layout: threadToyLayout },
+  'moth-paint': { id: MOTH_PAINT_TOY, layout: (s) => mothPaintLayout('whole', s), from: '8-5', cfg: { asides: false, miniIndex: 5, objectiveType: 'sprint' } }, // (ART-W6: 8-5 in its paint)
   frogs: { id: FROG_FIXTURE_ID, layout: frogToyLayout },
   hum: { id: HUM_FIXTURE_ID, layout: humToyLayout },
   grotto: { id: GROTTO_FIXTURE_ID, layout: grottoToyLayout },
@@ -488,6 +493,9 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   roofleaf: { id: ROOF_TOY, layout: roofToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LEAF_WORDS.leaf }, qa: true }, // (ENG-W6LEAF)
   pulltogether: { id: PULL_TOY, layout: pullToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LEAF_WORDS.pull }, qa: true }, // (ENG-W6LEAF)
   ceiling: { id: CEILING_TOY, layout: ceilingToyLayout, from: '7-2', cfg: { asides: false, miniIndex: 2, objectiveType: 'sprint', ...CEILING_WORDS }, qa: true }, // (ENG-W6LIGHTS)
+  'home-flowers': { id: HOME_TOY, layout: homeFlowersToyLayout, from: '8-8', cfg: { asides: false, miniIndex: 4, objectiveType: 'sprint', travel: 'stay', ...HOME_WORDS }, qa: true }, // (DIRECT-68)
+  sun: { id: SUN_TOY, layout: sunToyLayout, from: '8-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SUN_WORDS }, qa: true }, // (ENG-W5T)
+  'sun-paint': { id: SUN_PAINT_TOY, layout: sunPaintLayout, from: '8-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SUN_WORDS }, qa: true }, // (ENG-W5T)
   swoop: { id: SWOOP_TOY, layout: (s) => swoopToyLayout(s), from: '8-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...SWOOP_WORDS }, qa: true }, // (ENG-SWIM)
   'swoop-painted': { id: SWOOP_PAINT_TOY, layout: (s) => swoopToyLayout(s, 'painted'), from: '8-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...SWOOP_WORDS }, qa: true }, // (ENG-SWIM)
   'swoop-six': { id: SWOOP_SIX_TOY, layout: (s) => swoopToyLayout(s, 'six'), from: '8-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...SWOOP_WORDS }, qa: true }, // (ENG-SWIM)
@@ -599,8 +607,12 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   whoawake: { id: HALL75_TOY, layout: hall75Layout, from: '7-1', cfg: { travel: 'right', asides: false } }, // (DIRECT-63: 7-5 in gray, without its heart)
   slab: { id: SLAB_TOY, layout: slabToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   along: { id: ALONG_TOY, layout: alongToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
-  wood: { id: WOOD_TOY, layout: woodToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } }, // (ENG-W6BASKET: 8-9, whoever speaks, everybody comes)
-  woodall: { id: WOOD_ALL_TOY, layout: woodAllLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  woodall: { id: WOOD_ALL_TOY, layout: woodAllLayout, from: '7-1', cfg: { travel: 'right', asides: false } }, // (ENG-W6BASKET: 8-9, whoever speaks, everybody comes)
+  woodsleep: { id: WOOD_SLEEP_TOY, layout: woodSleepLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  woodfull: { id: WOOD_FULL_TOY, layout: woodFullLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  woodlong: { id: WOOD_LONG_TOY, layout: woodLongLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
+  woodpaint: { id: WOOD_PAINT_TOY, layout: woodPaintLayout, from: '8-9', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'right', asides: false } },
+  woodlast: { id: WOOD_LAST_TOY, layout: woodLastLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   dream: { id: DREAM_TOY, layout: (s) => dreamLayout(s), from: '8-2', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } }, // (DIRECT-59: 8-2 in gray)
   guardian: { id: GUARDIAN_TOY, layout: guardianLayout, from: '8-10', cfg: { asides: false } }, // (ENG-W6HERD: the guardians' base, a gray watchman)
@@ -626,6 +638,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   // (DIRECT-58: 7-6's last floor: a finger, his tiles, and the palm that comes a breath late)
   level74: { id: LEVEL_74, layout: level74Layout, from: '7-4', cfg: { asides: false, miniIndex: 4, objectiveType: 'sprint', travel: 'down', ...WORDS_74 }, qa: true }, // (DIRECT-58: 7-4 in gray)
   level76: { id: LEVEL_76, layout: level76Layout, from: '7-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...WORDS_76 }, qa: true }, // (DIRECT-58: 7-6 in gray)
+  troop: { id: TROOP_TOY, layout: troopWholeLayout, from: '8-1', cfg: { travel: 'right', asides: false } }, // (ENG-W5E: 8-3's monkeys)
   palm: { id: PALM_TOY, layout: (s) => palmToyLayout(s), from: '7-1', cfg: { travel: 'right', asides: false } },
   bodies: { id: TWO_BODIES_TOY, layout: (s) => twoBodiesLayout(s), from: '7-1', cfg: { travel: 'right', asides: false } },
   cracks: { id: CRACK_TOY, layout: (s) => crackToyLayout(s), from: '7-1', cfg: { asides: false, travel: 'up' } },
@@ -643,6 +656,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
 /** may this build open this toy: every one in a DEV build, a `qa` one in the test link's build too; none in the shipped game */
 const opens = (t: { qa?: true } | undefined): boolean => !!t && (devBuild() || (!!t.qa && qaBuild()));
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
+/** every toy's number (toyNumbers.test.ts: none twice) */
+export const toyNumbers = (): string[] => Object.values(TOYS).map((t) => t.id);
 /** a toy's layout by its id, or null (heldThumb.test.ts plays every one; ENG-W5D) */
 export const toyLayoutOf = (id: string): ((s: Setting) => DirectLayout) | null => toyOf(id)?.layout ?? null;
 

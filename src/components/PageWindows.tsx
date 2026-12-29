@@ -3,7 +3,7 @@ import type { PageCount } from '../game/stagePiece.types.ts';
 import './pageWindows.css';
 
 /** her own page out of her sheet (assets/w8/monarch.webp, `page`): where it lies there, and how big the sheet is (px) */
-const PAGE = { x: 794, y: 354, w: 84, h: 71 } as const, SHEET = [1400, 992] as const, SRC = new URL('../assets/w8/monarch.webp', import.meta.url).href;
+const PAGE = { x: 794, y: 354, w: 84, h: 71 } as const, SHEET = [1400, 1168] as const, SRC = new URL('../assets/w8/monarch.webp', import.meta.url).href;
 
 /**
  * HER PAGES at the top of the picture (8-10; engine.ts onWindows, StagePiece.windows; DIRECT-62): one small window for each, round by round. A page read lies in its window; one not yet read is only its dark shape;

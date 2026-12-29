@@ -8,10 +8,13 @@
  *
  *   a flower    he takes from a floor he can hop up from (or off) into its reach, and comes out under it in the other world
  *   the door    from the start there is a way to it; and FROM EVERY FLOOR he can come to, in every one of those, there is a way on to it. One where there is none, and the level is red, by name
+ *   her rounds  a level of several woods (8-10, monarch.ts): nobody walks from one to the next; she carries him, from any floor he can be beside her from, to where the next begins; in the last wood that is the end
  *   the rest    a petal, a flag or the bell is right when a walk of its own world comes to it; anything else wrong in any walk is wrong
  *
  * What it does NOT judge: time (how long it lies still under him), and that it turns over: those are dream.test.ts's, by hands that play it.
  */
+import { besideHer } from './monarch.ts'; // (ENG-W6MUD)
+import { fallFault, roundFalls } from './roundFalls.ts';
 import { bedAt, DREAM, TAPIR, type DreamLaid, type World } from './dream.ts';
 import type { CheckGraph, CheckOptions, CheckResult, WalkUnderSlot } from './levelCheck.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
@@ -60,6 +63,9 @@ export function dreamCheck(stage: GeneratedStage, opts: CheckOptions, check: (st
     return out;
   };
 
+  /** can he be beside her from this floor: standing or with a hop, or (round two) from a flower she hangs by */
+  const herFrom = (p: Platform, only?: NonNullable<GeneratedStage['monarch']>[number]): boolean => (only ? [only] : stage.monarch ?? []).some((R) => p.x < R.x1 && p.x + p.width > R.x0 && (R.flowers ? pads.some((q, k) => row.blooms[k].x > R.x0 && row.blooms[k].x < R.x1 && jump(p, q)) : R.perches.some((q) => besideHer(p, q))));
+
   const walks: Array<{ v: View; res: CheckResult; g: CheckGraph }> = [], graphs = new Map<string, { v: View; g: CheckGraph; on: Set<string> }>(), todo: Array<{ v: View; at: { x: number; y: number }; by: string; from: string[] }> = [];
   /** from a floor to the floors he comes to through a flower: node to nodes (a node: the way it stands, and the floor's key) */
   const links = new Map<string, Set<string>>(), link = (a: string, b: string) => (links.get(a) ?? links.set(a, new Set()).get(a)!).add(b), node = (v: View, key: string) => `${nameOf(v)}|${key}`;
@@ -103,6 +109,12 @@ export function dreamCheck(stage: GeneratedStage, opts: CheckOptions, check: (st
       todo.push({ v: w, at: { x, y }, by: 'he wakes for good', from: [node(v, g.key(lid))] }); continue;
     }
     if (v.woke || !row.hill) for (const p of on) if (stage.exitTotemX >= p.x - 4 && stage.exitTotemX <= p.x + p.width + 4 && Math.abs(p.y - stage.exitTotemY) < 6) ends.add(node(v, g.key(p)));
+    // (her page read, she takes him up and on to the next wood, monarchNights.ts; in the last one the level ends: from the floors he can be beside her from, or come to a flower she hangs by)
+    if (v.world === 'awake') (stage.monarch ?? []).forEach((R, i, all) => {
+      const from = on.filter((p) => herFrom(p, R)).map((p) => node(v, g.key(p))); if (!from.length) return;
+      if (i === all.length - 1) { for (const n of from) ends.add(n); return; }
+      todo.push({ v, at: { x: all[i + 1].start, y: all[i + 1].floor }, by: `she brings him to round ${i + 2}`, from });
+    });
     row.blooms.forEach((q, k) => {
       if (q.beetle && (v.woke || v.world === 'dream')) return;
       const from = on.filter((p) => jump(p, pads[k]) && (!q.low || p.y > q.y + DREAM.arm - 30)).map((p) => node(v, g.key(p))); if (!from.length) return;
@@ -119,7 +131,9 @@ export function dreamCheck(stage: GeneratedStage, opts: CheckOptions, check: (st
   else for (const { v, g } of graphs.values()) for (const p of g.plats) { const n = node(v, g.key(p)); if (met.has(n) && !good.has(n)) bad.push(`${said(v)} there is no way on from floor ${p.id} (x ${Math.round(p.x)}-${Math.round(p.x + p.width)}, y ${Math.round(p.y)})`); }
 
   const errors = [...new Set(bad)], ids = new Set(walks.flatMap((w) => w.res.reachableIds));
-  if (!opts.walls && opts.slots !== false) for (const { v, on, g } of graphs.values()) for (const q of slotsOf(stands(v))) if (g.plats.some((p) => p.id === q.floor && on.has(g.key(p))) && !errors.includes(q.text)) errors.push(q.text);
+  // (in a level of rounds a fall is asked what it costs, at every floor's end, in place of the slots of a road: roundFalls.ts. ENG-W6MUD, the lead 12-26)
+  if (stage.monarch) { if (!opts.walls && opts.slots !== false) for (const { v, on, g } of graphs.values()) for (const f of roundFalls({ ...g, seen: on }, new Set(g.plats.filter((p) => herFrom(p)).map(g.key)), row.mist)) { const e = fallFault(f, said(v)); if (e) errors.push(e); } }
+  else if (!opts.walls && opts.slots !== false) for (const { v, on, g } of graphs.values()) for (const q of slotsOf(stands(v))) if (g.plats.some((p) => p.id === q.floor && on.has(g.key(p))) && !errors.includes(q.text)) errors.push(q.text);
   for (const w of walks) for (const e of w.res.errors) {
     if (EXIT.test(e) || errors.includes(e)) continue;
     if (!MISSED.test(e) || walks.every((o) => o.v.world !== w.v.world || o.res.errors.includes(e))) errors.push(e);

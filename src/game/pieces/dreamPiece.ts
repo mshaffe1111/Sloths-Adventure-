@@ -6,7 +6,8 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { Collectible, Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { FreshThumb, setBackX } from '../freshThumb.ts';
-import { bedAt, breathe, count, DREAM, HILL, letGo, lyingAt, petals, TAPIR, under, type Bloom, type Bough, type DreamLaid, type World } from '../dream.ts';
+import { SecondFlick } from './secondFlick.ts';
+import { bedAt, breathe, count, DOORS, DREAM, HILL, letGo, lyingAt, petals, TAPIR, under, type Bloom, type Bough, type DreamLaid, type World } from '../dream.ts';
 
 import { FONT_DISPLAY, FONT_UI } from '../fonts.ts';
 import type { DotLight } from '../dotLight.ts';
@@ -68,7 +69,7 @@ export class DreamPiece implements StagePiece {
     /** the level itself, with Dot as his guide; not a toy, where she only sits on her bough */ private readonly guided = false) {
     this.fresh = new FreshThumb(host);
     if (row.hill) art.HIM_SHEET.load();
-    this.tapir = row.tapir ? { x: row.tapir.x, y: row.tapir.floor, vx: 0, vy: 0, lies: 9, face: -1 } : null;
+    this.tapir = row.tapir ? { x: row.tapir.x, y: row.tapir.floor, vx: 0, vy: 0, lies: 9, face: lyingAt([...row.awake, ...row.both], row.tapir.x, row.tapir.floor, 1) || -1 } : null;
     this.set(host, 'awake');
     if (row.opens !== undefined && !row.within) this.hang(host, row.opens);
     if (row.within) (this as { far?: unknown }).far = undefined; // (one of several rounds: how far he is, their own piece says)
@@ -78,6 +79,9 @@ export class DreamPiece implements StagePiece {
   /** the last dream is still to be dreamed: there is no door before it (a thin line), and its flower takes whoever comes by it, running or not: the giant is never missed (the lead, 12-24) */
   private owed(): boolean { return !!this.row.hill && !this.woke; }
   private woke = false;
+  /** how often he has woken, and when last (s): so many more stars are out (pictures/dreamArt.ts STARS) */
+  private wakings = 0;
+  private wokeAt = -9;
   /** where this flower leads from here */
   private to(i: number): World { return this.world !== 'awake' ? 'awake' : this.row.blooms[i].beetle ? 'hill' : 'dream'; }
   /** the boughs of a world */
@@ -98,12 +102,13 @@ export class DreamPiece implements StagePiece {
   }
   /** where his last hop began, and which way (1, -1, 0: straight up): a flower he hops AWAY from does not take him back */
   private hop: { x: number; y: number; dir: number } | null = null; private vyWas = 0; private ups = 0;
-  private hops(p: PieceHost['player']) { if (p.grounded) this.hop = null; else if (p.vy < -250 && this.vyWas > p.vy + 150) { const first = !this.hop; this.hop = { x: p.x, y: first ? p.y : this.hop!.y, dir: Math.abs(p.vx) < 40 ? 0 : Math.sign(p.vx) }; /* (on its back, right under the flower he fell from: twice up from there, and he means the flower) */ if (first) this.ups = this.hop.dir ? 0 : this.ups + 1; if (this.ups > 1) this.spent = -1; } this.vyWas = p.grounded ? 0 : p.vy; }
+  private hops(p: PieceHost['player']) { if (p.grounded) this.hop = null; else if (p.vy < -250 && this.vyWas > p.vy + 150) { const first = !this.hop; this.hop = { x: p.x, y: first ? p.y : this.hop!.y, dir: Math.abs(p.vx) < 40 ? 0 : Math.sign(p.vx) }; /* (on its back, right under the flower he fell from, or in it: twice up from there, and he means the flower; and once will do if he comes straight down again: see `back0`) */ if (first) this.ups = this.hop.dir ? 0 : this.ups + 1; if (this.ups > 1) this.spent = -1; } this.vyWas = p.grounded ? 0 : p.vy; }
   private leaves(x: number) { const h = this.hop; return !!h && (x - h.x) * h.dir < -18; }
   private hang(host: PieceHost, i: number) {
     this.hangs = { i, t: 0, bend: 0 };
     this.last = i;
     this.off = 0;
+    this.second.took(host); this.soon = true;
     if (host.player) host.player.vy = 0; // (as a stage opens he is not there yet)
     this.log.push({ t: host.t, what: `hangs ${this.world}`, at: i });
   }
@@ -152,8 +157,10 @@ export class DreamPiece implements StagePiece {
   private lifted(): number { const u = Math.max(0, Math.min(1, (this.lid - HILL.stirs) / HILL.opens)); return this.lid < 0 ? 0 : 74 * u * u * (3 - 2 * u); }
   /** set back, he waits for a fresh thumb */
   readonly fresh: FreshThumb;
-  /** (and the flick that brought him into a flower does not throw him out of it again: half a second, as in 8-10) */
-  holdsHim(): boolean { return this.lid >= 0 || (!!this.hangs && this.hangs.t < 0.5) || this.fresh.holds(); }
+  /** (and the flick that brought him into a flower does not throw him out of it again: half a second, as in 8-10; and a child's flick is often two, the second up to 1.15 s after it on Easy: pieces/secondFlick.ts, ENG-W5F) */
+  holdsHim(): boolean { return this.lid >= 0 || (!!this.hangs && (this.hangs.t < 0.5 || this.soon)) || this.fresh.holds(); }
+  private at1 = 0;
+  private readonly second = new SecondFlick(); private soon = false;
 
   /** he breathes, and what he stands on of himself goes up and down with it */
   private breathes(dt: number, host: PieceHost) {
@@ -181,7 +188,7 @@ export class DreamPiece implements StagePiece {
     this.easy = host.easy; if (this.away(host)) return;
     // (the door is away till he may have it, and with it the wall every level has just past its own: over the tapir's back he came past it)
     if (this.world === 'awake' && host.player.x > this.out[0] + SHRINE_STOP) { host.player.x = this.out[0] + SHRINE_STOP; host.player.vx = Math.min(0, host.player.vx); }
-    this.at0 ??= host.player.x; this.along = Math.max(0, Math.min(1, (host.player.x - this.at0) / Math.max(1, this.out[0] - this.at0)));
+    this.at1 = host.player.x; this.at0 ??= host.player.x; this.along = Math.max(0, Math.min(1, (host.player.x - this.at0) / Math.max(1, this.out[0] - this.at0)));
     this.dotFlies(dt, host.player); this.lostHelp(dt, host);
     this.breathes(dt, host);
     if (this.world !== 'hill') this.rock(host);
@@ -191,6 +198,7 @@ export class DreamPiece implements StagePiece {
     this.free = Math.max(0, this.free - dt);
     if (this.wash > 0) { this.wash += dt; if (this.wash > 0.5) this.wash = 0; }
     if (this.hangs) {
+      this.soon = this.second.tooSoon(host);
       const h = this.hangs, was = this.off, on = !!host.glass?.().on && h.t < DREAM.rests;
       h.t += dt;
       h.bend += ((host.steer ?? 0) - h.bend) * Math.min(1, dt * 6);
@@ -200,7 +208,9 @@ export class DreamPiece implements StagePiece {
     } else {
       if (p.grounded) { this.free = 0; if (host.standingOnId >= 0 && host.standingOnId !== this.row.tapirId) this.spent = -1; }
       // (no flower grows in the beetle's dream: his own eyelid is the way out)
-      const i = this.world === 'hill' || this.free > 0 || p.vy < -430 ? -1 : b.findIndex((q, k) => k !== this.spent && (!this.may || this.may(k)) && !this.leaves(q.x) && (!q.low || (this.hop?.y ?? -Infinity) > q.y + DREAM.arm - 30) && (q.beetle ? !this.woke : !p.grounded) && Math.abs(q.x - p.x) < DREAM.near && p.y - (q.y + DREAM.arm) > -DREAM.above && p.y - (q.y + DREAM.arm) < DREAM.below);
+      // (hopped straight up off its back and coming down again, his thumb still: the flower he woke from has him. Who steers is on his way, and it lets him go. READ-2 thought it dead, 12-26)
+      const back0 = (x: number) => this.ups > 0 && p.vy > 60 && !host.steer && Math.abs(p.x - x) < 34;
+      const i = this.world === 'hill' || this.free > 0 || p.vy < -430 ? -1 : b.findIndex((q, k) => (k !== this.spent || back0(q.x)) && (!this.may || this.may(k)) && !this.leaves(q.x) && (!q.low || (this.hop?.y ?? -Infinity) > q.y + DREAM.arm - 30) && (q.beetle ? !this.woke : !p.grounded) && Math.abs(q.x - p.x) < DREAM.near && p.y - (q.y + DREAM.arm) > -DREAM.above && p.y - (q.y + DREAM.arm) < DREAM.below);
       if (i >= 0) { this.hang(host, i); sound.playVineGrab(); }
       else if (p.y > this.row.mist || (this.row.deep && this.world !== 'hill' && (this.stood || this.doors > 0) && p.y > (this.stood?.y ?? b[this.last].y + DREAM.arm) + this.row.deep)) {
         // (the mist sets him back on the last bough he stood on in this world. Has he stood on none since the door, he woke, or slept, over nothing: he hangs on that flower again as he came to it)
@@ -229,8 +239,12 @@ export class DreamPiece implements StagePiece {
     const next = this.boughs(w).filter((q) => q[0] >= from - 4 && q[0] < x + 470 && Math.abs(q[1] - y) < 330).sort((a, c) => a[0] - c[0])[0], f = this.row.blooms.filter((q) => q.x > x + 40 && q.x < x + 430).sort((a, c) => a.x - c.x)[0];
     if (next) best = Math.max(best, next[0] + Math.min(110, next[2]));
     if (f) best = Math.max(best, f.x + 50);
+    // (the bough ends and there is nothing in reach: he sees what there is, however far off, and that it is too far. READ-2, 12-26: he leapt into the dark there)
+    this.farUp = Infinity;
+    if (!next && !f && on && on.x + on.width - x < 230) { const far = this.boughs(w).filter((q) => q[0] >= from - 4 && q[0] < x + 860 && Math.abs(q[1] - y) < 430).sort((a, c) => a[0] - c[0])[0]; if (far) { this.farUp = far[1]; return Math.min(far[0] + 70, x + 700); } }
     return Math.min(best, x + 540);
   }
+  private farUp = Infinity;
   private look(host: PieceHost) {
     const p = host.player, b = this.row.blooms;
     // (upright he sees two steps ahead, or the next flower is a leap in the dark)
@@ -251,13 +265,16 @@ export class DreamPiece implements StagePiece {
     if (S) { host.frame({ x0: Math.min(S[0], p.x - 60), x1: Math.max(S[1], p.x + 60), y0: y - 250, y1: y + 175, foot: 0.72, wide: 1.65, rate: 3.2 }); return; }
     const t = this.tapir, nose = this.world === 'dream' && !h && t && (this.scent || this.bites < 0.8 || this.licks > 0) && Math.abs(p.x - t.x) < 480 && Math.abs(p.y - t.y) < 330, door = this.woke && this.world === 'awake' && this.out[0] > p.x && this.out[0] - p.x < 540 ? this.out[0] + 70 : 0, /* (awake for good: the door is in the picture) */ x1 = Math.max(door, this.ahead(w1, p.x, y, host));
     if (nose) { host.frame({ x0: Math.min(p.x - 105, t.x - 100), x1: Math.max(t.x + 130, Math.min(x1, p.x + 130)), y0: Math.min(y - 250, t.y - 190), y1: Math.max(y + 130, t.y + 30), foot: 0.72, wide: 1.64, rate: 5 }); return; }
-    host.frame({ x0: p.x - 105, x1, y0: y - 250, y1: y + 175, foot: 0.72, wide: 1.64, rate: 1.7 });
+    host.frame({ x0: p.x - (this.farUp < Infinity ? 60 : 105), x1, y0: Math.min(y - 250, this.farUp - 70), y1: y + 175, foot: 0.72, wide: this.farUp < Infinity ? 1.85 : 1.64, rate: this.farUp < Infinity ? 3 : 1.7 });
   }
   /** the other world is all there is, and his hands open */
   private goThrough(host: PieceHost) {
     const p = host.player, i = this.hangs!.i, q = this.row.blooms[i], to = this.to(i);
     if (to === 'awake' && this.world === 'dream' && this.tapir) this.lieDown(i, host);
     if (to === 'dream') { this.gone.clear(); const f = this.at; if (this.eats !== null && !(f!.step && (q.decoy || q.x < f!.x))) { this.gone.add(this.eats); this.eats = null; } } /* (eaten, for the next dream; by the one after it has grown again: there is always a way on. And at one that makes it his step it is still, if he falls asleep before he is past it) */ this.scent = null;
+    // (it follows him in every dream: from however far. What he has walked since he woke it has slept through; it comes in from behind, over the edge of the picture)
+    const l = this.tapir; if (to === 'dream' && l && this.met && Math.hypot(l.x - q.x, l.y - q.y) > TAPIR.lost) Object.assign(l, { x: q.x - Math.sign(q.x - l.x || 1) * TAPIR.comes, y: q.y + 200 });
+    if (to === 'awake') { this.wakings++; this.wokeAt = host.t; }
     this.set(host, to);
     this.hangs = null; this.off = 0; this.doors++; this.free = 0.7; this.spent = i; this.stood = null; this.ups = 0;
     this.wash = 0.001; this.from = { x: q.x, y: q.y };
@@ -269,10 +286,12 @@ export class DreamPiece implements StagePiece {
     this.log.push({ t: host.t, what: to === 'awake' ? 'awake' : to === 'hill' ? 'the beetle dreams' : 'asleep', at: i });
   }
   private lying(x: number, y: number): 1 | -1 | 0 { return lyingAt([...this.row.awake, ...this.row.both], x, y, this.tapir!.face); }
+  /** which way its nose will be there: to the right if there is room, the way he goes on, so that he comes to its back first and does not stand in its face (READ-2, 12-26) */
+  private faces(x: number, y: number): 1 | -1 { return lyingAt([...this.row.awake, ...this.row.both], x, y, 1) || this.tapir!.face; }
   /** where it will lie if he wakes at this flower */
   private spot(i: number): [number, number] {
     const t = this.tapir!, q = this.row.blooms[i], near = this.met && this.eats === null && Math.abs(t.x - q.x) < 1000 && Math.abs(t.y - q.y) < 1000;
-    return bedAt([...this.row.awake, ...this.row.both], near ? q.x : this.at?.x ?? t.x, near ? q.y + 60 : t.y - 60, t.y, t.face);
+    return bedAt([...this.row.awake, ...this.row.both], near ? q.x : this.at?.x ?? t.x, near ? q.y + 60 : t.y - 60, t.y, 1);
   }
   /** where it lies there is no room for him: whoever would be in it is on its back (woken by a low flower; it has turned over on to him; set back on the ground under it) */
   private upOn(host: PieceHost, more = 0) { const t = this.tapir, p = host.player; if (this.world === 'awake' && t && !this.hangs && this.over === 0 && Math.abs(p.x - t.x) < TAPIR.w / 2 + more && p.y > t.y - TAPIR.h + 6 && p.y < t.y + 10) Object.assign(p, { y: t.y - TAPIR.h - this.up() - 2, vy: Math.max(0, p.vy) }); }
@@ -328,13 +347,15 @@ export class DreamPiece implements StagePiece {
     if (this.room < 0) { if (Math.abs(p.x - t.x) > TAPIR.near) return; this.room = 0; sound.playHeadSnore(0, 0.6); this.log.push({ t: host.t, what: 'tapir opens one eye', at: Math.round(t.x) }); }
     const was = this.room, shut = this.blocks(); this.room += dt;
     const u = Math.max(0, Math.min(1, (this.room - TAPIR.looks - TAPIR.waits) / TAPIR.moves)); t.x = D.x + (D.to - D.x) * u * u * (3 - 2 * u); q.x = t.x - TAPIR.w / 2;
+    // (he does not stand in its sleeping face: he stops at its nose till it has moved over for him. READ-2, 12-26)
+    const nose = t.x - TAPIR.nose - 14; if (u < 1 && p.grounded && p.x > nose && p.x < t.x - TAPIR.w / 2 + 4) { p.x = Math.max(nose, p.x - 260 * dt); p.vx = Math.min(0, p.vx); }
     if (shut && !this.blocks()) this.doorIs(true);
     const done = TAPIR.looks + TAPIR.waits + TAPIR.moves; if (was < done && this.room >= done) { sound.playLand(0.4); this.log.push({ t: host.t, what: 'tapir has made room', at: Math.round(t.x) }); }
   }
   /** it lies down where he wakes: on the first bough of the waking tree under that bloom */
   private lieDown(i: number, host: PieceHost) {
     const t = this.tapir!, [x, y] = this.spot(i);
-    t.face = this.lying(x, y) || t.face;
+    t.face = this.faces(x, y);
     t.x = x; t.y = y; if (Math.abs(x - this.lay) > 40) { this.lay = x; this.shrugs = 0; } /* (at the same place again it sleeps as deep as before) */
     t.vx = t.vy = 0; t.lies = 0;
     this.log.push({ t: host.t, what: 'tapir lies', at: Math.round(t.x) });
@@ -367,7 +388,9 @@ export class DreamPiece implements StagePiece {
     } else this.licks = this.fed = 0;
     const f = this.at;
     // (a dream has no weight: it swims after him through the air, and waits under the flower he hangs on)
-    const h = this.hangs, q = h && this.row.blooms[h.i], tx = this.scent ? t.x : f ? f.x - 92 : q ? q.x : p.x - p.facing * 150, ty = this.scent ? t.y : f ? f.y + 84 : q ? q.y + 268 : p.y - 6, dx = tx - t.x, dy = ty - t.y, d = Math.hypot(dx, dy), v = Math.min(TAPIR.pace, d * 2.6);
+    // (and if there is no room for it under that one, he sees it go off to where it will lie: READ-2 looked for it there, 12-26)
+    const h = this.hangs, q = h && this.row.blooms[h.i], bed = q && !f && !this.scent ? bedAt([...this.row.awake, ...this.row.both], q.x, q.y + 60, q.y + 170, 1) : null, off = !!bed && Math.abs(bed[0] - q!.x) > 150;
+    const tx = this.scent ? t.x : f ? f.x - 92 : off ? bed![0] : q ? q.x : p.x - p.facing * 150, ty = this.scent ? t.y : f ? f.y + 84 : off ? bed![1] - 8 : q ? q.y + 268 : p.y - 6, dx = tx - t.x, dy = ty - t.y, d = Math.hypot(dx, dy), v = Math.min(TAPIR.pace, d * 2.6);
     // (it has eyes for nobody till he first comes by it)
     const gap = Math.hypot(p.x - t.x, p.y - t.y);
     if (!this.met && gap < 330) { this.met = true; this.log.push({ t: host.t, what: 'tapir looks', at: Math.round(t.x) }); }
@@ -377,6 +400,8 @@ export class DreamPiece implements StagePiece {
     t.x += t.vx * dt; t.y += t.vy * dt;
     if (this.scent) t.face = this.row.fruits![this.scent.i].x > t.x ? 1 : -1;
     else if (f) t.face = this.licks > 0 ? (p.x < t.x ? -1 : 1) : 1;
+    else if (bed && d < 220) t.face = this.faces(bed[0], bed[1]); // (as it will lie: it does not turn about as he wakes)
+    else if (off) t.face = dx > 0 ? 1 : -1;
     else if (Math.abs(p.x - t.x) > 12) t.face = p.x > t.x ? 1 : -1;
   }
   places(host: PieceHost): boolean {
@@ -414,11 +439,12 @@ export class DreamPiece implements StagePiece {
     }
     if (layer === 'front') { this.flowers(c, host, true); this.word(c); return; }
     if (this.lid > HILL.stirs + HILL.opens + HILL.looks + HILL.dark * 0.7) { c.fillStyle = '#17120f'; c.fillRect(v.x - 40, v.y - 40, v.w + 80, v.h + 80); return; }
-    this.picture(c, host, this.world);
     // the ring: in it the other world stands whole already
     // (it reaches the furthest corner just as his hands open: there is never a while with nothing happening)
-    const u = this.through(), q = this.hangs && this.row.blooms[this.hangs.i];
-    if (q && u > 0) this.ring(c, host, q.x, q.y, 34 + (Math.hypot(Math.max(q.x - v.x, v.x + v.w - q.x), Math.max(q.y - v.y, v.y + v.h - q.y)) - 34) * u ** 1.4, this.to(this.hangs!.i));
+    const u = this.through(), q = this.hangs && this.row.blooms[this.hangs.i], r = q && u > 0 ? 34 + (Math.hypot(Math.max(q.x - v.x, v.x + v.w - q.x), Math.max(q.y - v.y, v.y + v.h - q.y)) - 34) * u ** 1.4 : 0;
+    // (what the ring covers of this world is not painted under it: ENG-LIGHT)
+    if (r > 0) { c.save(); c.beginPath(); c.rect(v.x - 50, v.y - 50, v.w + 100, v.h + 100); c.arc(q!.x, q!.y, r - 3, 0, Math.PI * 2); c.clip('evenodd'); this.picture(c, host, this.world); c.restore(); } else this.picture(c, host, this.world);
+    if (r > 0) this.ring(c, host, q!.x, q!.y, r, this.to(this.hangs!.i));
     this.dot(c, host); if (this.world === 'awake') this.eyes(c);
     this.flowers(c, host, false);
     this.beetle(c, host);
@@ -435,6 +461,7 @@ export class DreamPiece implements StagePiece {
   /** how clearly each bough of the world he is not in stands there as a line (0 to 1) */
   private readonly lines = new Map<string, number>();
   private outlines(dt: number, p: { x: number; y: number }) {
+    if (this.row.bare) return; // (a lean level shows him none: the bat's flowers carry him to her, not on to a bough, and the line read as a drawing left over. The lead, 12-26)
     for (const O of ['awake', 'dream'] as const) {
       const list = this.boughs(O), want = new Set<number>();
       if (this.world !== 'hill') {
@@ -447,18 +474,18 @@ export class DreamPiece implements StagePiece {
     }
   }
   /** in paint, and the paint is there */
-  private paint(): boolean { return !!this.row.painted && art.painted(); }
+  private paint(): boolean { return !!this.row.painted && art.painted(!!this.row.bare); }
   /** how far up a stem goes that hangs over (x, y): into the rock over it, or out of the picture */
   private roof(all: readonly Bough[], x: number, y: number, top: number): number { return all.reduce((m, o) => (o[3] !== undefined && x > o[0] && x < o[0] + o[2] && o[1] + o[3] < y ? Math.max(m, o[1] + o[3] - 6) : m), top - 30); }
   private inPaint(c: Ctx, host: PieceHost, w: 'awake' | 'dream') {
     const v = host.view, r = this.row, seen = (q: Bough) => q[0] < v.x + v.w + 80 && q[0] + q[2] > v.x - 80 && q[1] < v.y + v.h + 80 && q[1] + (q[3] ?? 90) > v.y - 60, O = w === 'awake' ? 'dream' : 'awake', all = [...r.both, ...r[w]];
-    art.sky(c, v, host.t, w, r.mist);
+    art.sky(c, v, host.t, w, r.mist, this.wakings, host.t - this.wokeAt, r.bare);
     for (const q of r.trunks ?? []) art.tree(c, v, q, w, r.bare);
     if (w === 'dream') art.cloudBefore(c, v, host.t);
     for (const q of all) if (q[3] !== undefined && seen(q)) art.thick(c, v, q, all, w, r.bare);
     if (w === 'awake') for (const [x, y] of r.nooks ?? []) if (x > v.x - 120 && x < v.x + v.w + 120 && y > v.y - 150 && y < v.y + v.h + 90) art.nook(c, x, y, host.t);
     const br = 0.5 + 0.5 * Math.sin(host.t * 2.2);
-    this.boughs(O).forEach((q, k) => { const a = this.lines.get(`${O}${k}`) ?? 0; if (a > 0.03 && seen(q)) art.faint(c, q, w, a * (0.5 + 0.22 * br)); });
+    this.boughs(O).forEach((q, k) => { const a = this.lines.get(`${O}${k}`) ?? 0; if (a > 0.03 && seen(q)) art.faint(c, q, w, a * (w === 'dream' ? 0.86 + 0.14 * br : 0.5 + 0.22 * br)); });
     // (each stem up out of the picture, or into the rock its flower hangs under, or on to the next flower up on the same stem; and one whose flower is far down under the picture is not there: a rope to nowhere)
     this.row.blooms.forEach((q, i) => {
       if (q.x < v.x - 40 || q.x > v.x + v.w + 40 || q.y < v.y - 60) return; const a = 1 - (q.y - v.y - v.h) / 260; if (a <= 0) return;
@@ -470,6 +497,10 @@ export class DreamPiece implements StagePiece {
     if (w === 'awake' && r.doze) art.who(c, r.doze.eyes[0], r.doze.y, this.room - TAPIR.looks, TAPIR.eyes);
     this.door(c, w); this.fruit(c, host, w); this.beast(c, host, w); this.lies(c, host, w);
   }
+  /** himself, asleep: his eye is what he climbs to, and the goal's sign goes from before it (READ-2, 12-26) */
+  mustSee(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void { const H = this.row.hill; if (this.world === 'hill' && H) { const x = H.x + HILL.eye[0] * H.k, y = H.y + HILL.eye[1] * H.k; out.push({ x0: x - 170, y0: y - 120, x1: x + 170, y1: y + 90 }); } }
+  /** the flowers near him: what Dot says of one is never written over it (READ-2, 12-26: "Wake up." lay on the flower) */
+  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void { const x = this.at1; for (const f of this.row.blooms) if (!f.beetle && Math.abs(f.x - x) < 420) out.push({ x0: f.x - 52, y0: f.y - 60, x1: f.x + 52, y1: f.y + 62 }); }
   /** the level's petals, its bell and its flags, in the world they are in: so a growing ring shows and hides them with it */
   private lies(c: Ctx, host: PieceHost, w: 'awake' | 'dream') {
     const v = host.view, seen = (q: { x: number; y: number }) => q.x > v.x - 90 && q.x < v.x + v.w + 90 && q.y > v.y - 90 && q.y < v.y + v.h + 120;
@@ -744,7 +775,6 @@ export class DreamPiece implements StagePiece {
 }
 
 /** where a stage's door is, though it may be away just now */
-const DOORS = new WeakMap<object, number>();
 export const DREAM_PIECE: PieceKind = {
   id: 'dream',
   start(stage, host) {

@@ -1,5 +1,5 @@
 /**
- * TWO WORLDS ON ONE TREE, GRAY (8-2; dream.ts, pieces/dreamPiece.ts): `window.__play('8-60')`, `?fixture=dream`, or its own page (tools/testlink/build.py --toy w82); in no world's list. A toy
+ * TWO WORLDS ON ONE TREE, GRAY (8-2; dream.ts, pieces/dreamPiece.ts): `window.__play('8-20')`, `?fixture=dream`, or its own page (tools/testlink/build.py --toy w82); in no world's list. A toy
  * HARNESS (generalitycheck.ts exempts *Harness.ts).
  *
  *   door    the one thing alone: he hangs over a drop he cannot cross, lets go, and stands on a bough that was a line; the next bloom wakes him on the far side
@@ -15,7 +15,7 @@
 import { DREAM, type Bough, type DreamRow } from '../dream.ts';
 import type { DirectLayout, Setting } from './lay.ts';
 
-export const DREAM_TOY = '8-60';
+export const DREAM_TOY = '8-20';
 export type DreamWay = 'door' | 'road' | 'hill';
 const DOOR: DreamRow = {
   both: [[0, 0, 60, 2000]],
