@@ -29,6 +29,7 @@ test('NOTHING FALLS BETWEEN: a short touch is the tap, or a step, or a hop, from
 test('... only where a tap is worth something: with empty hands and nothing to take out the same touch is what it is on every level, nothing', () => {
   const { t, r, q } = rig(); r.stand(S99.at.boards + 100, S99.ledge); t.run(100); assert.equal(t.input.tapSlides, false);
   const it = q.rooms[4].it; Object.assign(it.things[LID], { is: 'held', free: false }); it.held.push(LID); t.run(100); assert.equal(t.input.tapSlides, true, 'the piece says so, the engine passes it on (engine.ts, one line)');
+  t.input.clearAll(); assert.equal(t.input.tapSlides, false, 'and it does not outlive the stage');
   const b = rig(); b.r.stand(S99.at.boards + 100, S99.ledge); b.t.run(100); b.t.said.length = 0; b.t.push(stroke(1, [[0, 292, 500], [60, 292, 530], [250, 292, 530]])); b.t.run(600);
   assert.deepEqual(b.t.words().filter((w) => /punch|jump|kick/.test(w)), []);
 });
@@ -38,3 +39,10 @@ test('a knock slides too, and the page', () => {
   assert.ok(V.it.count.knocks === 1 || V.it.page === 'in', JSON.stringify(V.it.count));
 });
 test('the page wires it as this rig does (components/TouchController.tsx)', () => assert.match(fs.readFileSync(new URL('../components/TouchController.tsx', import.meta.url), 'utf8'), /tapSlides: \(\) => inputEngine\.tapSlides/));
+test('A THUMB THAT ONLY LIES THERE puts nothing down: it rests, creeps up to 14 px, lifts after 0.7 to 4 s; and two hands full stay full', () => {
+  for (const ms of [700, 1500, 4000]) for (const [dx, dy] of [[0, 0], [10, 0], [-10, 4], [0, 14], [0, -14]]) for (const side of [0.32, 0.75]) {
+    const { t, r, q } = rig(), it = q.rooms[4].it; for (const i of [0, 1]) { Object.assign(it.things[i], { is: 'held', free: false }); it.held.push(i); }
+    r.stand(S99.at.boards + 100, S99.ledge); t.run(200); t.push(stroke(1, [[0, 390 * side, 500], [ms, 390 * side + dx, 500 + dy]])); t.run(ms + 900);
+    assert.equal(it.held.length, 2, `${ms} ms, ${dx}, ${dy}, half ${side}`); assert.ok(Math.abs(r.p.x - S99.at.boards - 100) < 30);
+  }
+});

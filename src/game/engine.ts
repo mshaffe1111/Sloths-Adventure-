@@ -11901,7 +11901,7 @@ export class GameEngine {
     this.input.onRope = false;
     // (nor a swing, a bush or a carving spot: left set from the stage before, they bent her flaps, CT-20)
     this.input.onSwing = false;
-    this.input.inCover = false; this.input.tapSlides = false;
+    this.input.inCover = false;
     (this.input as { carveSpot?: boolean }).carveSpot = false;
     this.input.megaReady = true;
     if (!this.isGameOver || run.fl.through) run.step(dt, this.input.state);

@@ -22,7 +22,8 @@ let bad = 0;
 const LAG = Number(process.env.LAG ?? 0);
 /** STALLS=5: and unevenly so, from nothing to twice LAG, and about every 5 s the page stands still for 0.1 to 0.45 s, as a phone does that is busy (always the same ones for a seed) */
 const STALLS = Number(process.env.STALLS ?? 0); let lagSeed = Number(seed) * 131 + 17, lagNow = LAG; const lagRnd = () => (lagSeed = (lagSeed * 16807) % 2147483647) / 2147483647;
-const play = ([who, seed, stop]) => {
+const play = ([who, seed, stop, lag]) => {
+  /* (he knows how late his own thumb is) */ if (lag) window.__toy.engine().__lag = 0.04 + lag / 1000;
   const e = window.__toy.engine(), W = innerWidth, H = innerHeight, h = window.__hand9(e, window.__route9(), who, seed), f = { on: false, x: 0, y: 0, way: '', held: false }, home = { x: W * 0.32, y: H * 0.7 };
   window.__h = h;
   const send = (type) => window.__finger(type, Math.round(f.x), Math.round(f.y));
@@ -76,7 +77,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   await page.evaluate(`window.__hand9 = ${hand.toString()}`);
   const shot = (n) => page.screenshot({ path: path.join(out, `${way}-${name}-${n}.jpg`), type: 'jpeg', quality: 85 });
   if (shots) await shot('00.0');
-  await page.evaluate(play, [who, Number(seed), process.env.STOP ?? '']);
+  await page.evaluate(play, [who, Number(seed), process.env.STOP ?? '', LAG]);
   const S = () => page.evaluate(() => { const e = window.__toy.engine(), q = e.pieces.find((k) => k.kind === 'behindHim' || k.kind === 'twoHands'); return { t: e.gameTime, x: Math.round(e.player.x), y: Math.round(e.player.y), n: window.__h.n, count: JSON.stringify(q.it.count), /* (what stands and what lies: he, what follows him, his gates) */ lies: [e.player.x, e.player.y, q.it.it?.x ?? 0, q.it.it?.y ?? 0].map(Math.round).join(',') + '|' + (q.up ?? []).map((u) => Math.round(u * 20)).join(','), told: q.told, view: { ...window.__view, w: Math.round(e.camera.viewportWidth), h: Math.round(e.camera.viewportHeight) }, done: !!document.querySelector('.ft-over'), cry: window.__cry }; });
   const t0 = Date.now(); let q, next = 0, lies = '', since = 0;
   for (;;) { q = await S(); if (q.done || q.cry || Date.now() - t0 > 1000 * Number(process.env.SECS ?? 260)) break; if (q.lies !== lies) { lies = q.lies; since = q.t; } /* (NOTHING MOVES FOR 20 s: the play has failed, whatever the hand does after it; the lead, 12-28) */ if (q.t - since > 20) { q.cry = `FAILED: nothing has moved for 20 s, he at ${q.x}, ${q.y}, ${lies}`; break; } if (Number(every) && q.t >= next) { await shot(q.t.toFixed(1).padStart(4, '0')); next = q.t + Number(every); } await page.waitForTimeout(Number(every) ? 15 : 60); }
