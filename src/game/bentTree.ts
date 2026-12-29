@@ -98,7 +98,7 @@ export function rowAt(t: number): number {
   return u > 0 && u < ROW.in ? -hump(u / ROW.in) : 0;
 }
 /** THE PINNED TREE: how far it is bent under the sleeper; he is on it, it stirs, it rolls off (s) */
-export const PINNED = { k: 1.33, near: 136, stirs: 0.45, rolls: 0.9 } as const;
+export const PINNED = { k: 1.33, near: 136, stirs: 0.9, rolls: 2 } as const;
 /** THE COUGH (s): dark in there; the tickle, a lump that jumps up inside the rock, `hcks` times; the great breath in; and out, over the whole day */
 export const COUGH = { dark: 1.5, tickle: 1.5, hcks: 3, draw: 0.8, flies: 2.8, high: 330 } as const;
 
@@ -110,19 +110,18 @@ export function pullOf(dx: number, dy: number, facing: 1 | -1, /** the full bend
   if (len < BENT.dead) return null;
   return { k: Math.min(1, (len - BENT.dead) / (full - BENT.dead)), side: Math.abs(dx) < 6 ? (-facing as -1 | 1) : dx < 0 ? -1 : 1 };
 }
-/** an old tree: the thumb's full bend is this much of another's; the breath, if he held it as that began, adds this much; held: bent at least so far (of a full pull). Bent `tired` times for nothing its wood
- *  is tired for good: it gives to a thumb as any other, and the breath has hold of it whenever he pulls. A thumb that never holds still gets on, too */
-export const OLD = { gives: 0.8, adds: 0.65, held: 0.45, tired: 5 } as const;
+/** an old tree: the thumb's full bend is this much of another's; the breath, if he held it as that began, adds this much; held: bent at least so far (of a full pull). */
+export const OLD = { gives: 0.8, adds: 0.65, held: 0.45 } as const;
 /** softly: bent faster than this (of a full bend, 1/s) it adds up, and at `wakes` the one asleep stirs (on Easy at half as much again); it calms down so fast; after so many it moves over */
 export const SOFT = { rate: 1.1, wakes: 0.3, calms: 0.5, moves: 3 } as const;
 /** NO DEAD ENDS: after so many tries on a tree (or after `few`, once he has been on it `long` s) the one of smoke takes hold with him: any pull back, however far and whenever, bends it as far as it asks for.
  *  A try is a pull to the side the tree wants; thrown the other way on purpose he learns nothing and is given nothing. A tree he has been past already is never asked for twice */
-export const HELP = { after: 4, few: 2, long: 8.5, comes: 0.25 } as const;
+export const HELP = { after: 4, few: 2, long: 7, comes: 0.25 } as const;
 /** a tree's leaves take him out of the air when he comes this near their middle, which is this far over the tip (px, from his middle, `mid` over his feet) */
 export const CROWN = { r: 60, over: 14, mid: 36, /** an old tree's is wider */ old: 20 } as const;
 /** a pull and the breath together: one bend. An old tree: `took`, the breath had hold of it as it began */
-export function withBreath(p: Bend, breath: number, old = false, took = false, tired = false, lean = 0): Bend {
-  const s = lean + (old ? p.side * p.k * (tired ? 1 : OLD.gives) - (took ? OLD.adds * breath : 0) : p.side * p.k - BREATH.adds * breath);
+export function withBreath(p: Bend, breath: number, old = false, took = false, lean = 0): Bend {
+  const s = lean + (old ? p.side * p.k * OLD.gives - (took ? OLD.adds * breath : 0) : p.side * p.k - BREATH.adds * breath);
   return { k: Math.abs(s), side: s < 0 ? -1 : 1 };
 }
 /** the tip, bent (from the foot) */

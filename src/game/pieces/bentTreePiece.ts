@@ -12,6 +12,9 @@ import { drawSleeper } from '../bentSleepers.ts';
 import { drawHeroSits, loadHeroSits } from '../heroSits.ts';
 import { drawSmokeTable, drawSmokeWalker, TEA, SEAT } from '../smokeTable.ts';
 import { WORLD_VIEW_H } from '../cameraFollow.ts';
+import { FreshThumb, setBackX } from '../freshThumb.ts';
+import { LIFT_LINE } from '../liftAgain.ts';
+import { drawDotFrame, flyFrame } from '../dotSprite.ts';
 import { heroStill } from '../heroSprite.ts';
 import { dayBox, drawDay } from '../bentDayLook.ts';
 import { BENT, HELP, BREATH, COUGH, CROWN, OLD, PINNED, ROUGH, ROUGH_ROUND, ROW, ROW_ROUND, BREATH_ROUND, SOFT, bendFor, breathAt, kindAt, roughAt, rowAt, landsAt, pullOf, PullThumb, throwOf, tipAt, withBreath, type Bend, type BentTreeRow } from '../bentTree.ts';
@@ -21,6 +24,8 @@ const NEAR = 26, /** a miss is looked at this long (s) */ LOOK = 0.45, /** and h
 const HOP = { s: 0.32, up: 46 } as const, SMOKE = { after: 3, every: 2.2, /** his pull goes back this long, and is held at the least so long (s) */ pulls: 0.7, holds: 0.5 } as const;
 /** the look over the day: this long, and how fast it comes and goes (s, 1/s) */
 /** a line of Dot's here (s): how long it stays, how long till the same one again, and how often at one tree */
+/** let go with next to nothing left of it: this much of a bend is no throw; up so far (px), and back, in so long (s) */
+const HOPS = { under: 0.3, up: 42, s: 0.5 } as const;
 const SAYS = { stays: 6, apart: 20, times: 3 } as const;
 /** the last mouth (s): dark; a light, and he is in it, his arms up; and it is over, and stays so */
 const WIN = { light: 0.7, up: 1.1, done: 3 } as const;
@@ -39,7 +44,7 @@ export class BentTreePiece implements StagePiece {
   readonly shots: Shot[] = [];
   /** the tree he is on, or was thrown by */
   at: BentTreeRow | null = null;
-  state: 'off' | 'hops' | 'on' | 'whips' | 'flies' | 'lost' | 'gulp' | 'spat' | 'cough' | 'rests' | 'landed' | 'pinned' | 'inside' | 'sits' | 'done' = 'off';
+  state: 'off' | 'hops' | 'on' | 'whips' | 'flies' | 'lost' | 'gulp' | 'spat' | 'cough' | 'rests' | 'landed' | 'pinned' | 'inside' | 'sits' | 'hopped' | 'done' = 'off';
   /** the tree's bend now, his pull and the breath in it; and his pull alone (null: he does not pull) */
   bend: Bend = UPRIGHT;
   pull: Bend | null = null;
@@ -66,7 +71,7 @@ export class BentTreePiece implements StagePiece {
   /** the tree a miss has set him back to: from there he falls no further back */
   private setTo: BentTreeRow | null = null;
   /** the last ground he stood on, on foot: off its edge he is set down there again, for nothing */
-  private safe: { x: number; y: number } | null = null;
+  private safe: { x: number; y: number; on: { x: number; width: number } } | null = null;
   /** the one of smoke on foot: where it is, how fast it goes, in the air since (s, minus: not), how much of it there is */
   private walker: { x: number; y: number; to: number; run: number; air: number; from: number; a: number } | null = null;
   /** the pinned trees whose sleeper has rolled off, since when (s) */
@@ -83,6 +88,8 @@ export class BentTreePiece implements StagePiece {
   /** he is caught: where he was, off the tip, easing in; the leaves that fly up */
   private off = { x: 0, y: 0 };
   private burst: { x: number; y: number; t: number } | null = null;
+  /** the way those leaves are blown (0: they fly up) */
+  private blows = 0;
   /** the one of smoke: the bend he wants, the one he has; then his flight, since when (s) and how long */
   private smoke: { t: number; vx: number; up: number; for: number; flies: boolean; bend: Bend; want: Bend; took?: boolean; /** drawn into the mouth: from here, off the foot, to this height */ x?: number; y?: number; to?: number } | null = null;
   private waits = 0;
@@ -115,11 +122,13 @@ export class BentTreePiece implements StagePiece {
     this.says = !!want && this.up?.text === want && this.up.at === this.at && want;
   }
   /** what Dot says of it, or nothing: the pull; the breath, once two misses in a row were its; an old tree's, its own way round (words are drafts) */
+  /** no thumb alone bends this one far enough */
+  private get windy() { const r = this.at, a = this.asks; return !!r && !!a && (!!r.old || a.k - (r.lean ?? 0) * a.side > 1); }
   get line(): string | false {
     if (!this.tells) return false;
     // (never the opposite of the cure: who let go too soon hears of the breath, who flew over it that it is near)
     const r = this.at, why = r && !r.still ? this.why.get(r) : undefined;
-    return why === 'moment' ? (r!.old || r!.breath === 'rough' || r!.breath === 'row' ? 'Hold on tight... then it breathes.' : 'Wait... it breathes.') : why === 'far' ? 'Not so far...' : why === 'soft' ? 'Softly... somebody is asleep.' : 'Pull back... and let go!';
+    return why === 'moment' ? (r!.bed ? 'Hold it softly... then it breathes.' : r!.old || r!.breath === 'rough' || r!.breath === 'row' ? 'Hold on tight... then it breathes.' : 'Wait... it breathes.') : why === 'short' && this.made ? (this.windy ? (r!.bed ? 'Softly... and wait for the wind.' : 'Further back... and wait for it.') : 'A little further back...') : why === 'far' ? 'Not so far...' : why === 'soft' ? 'Softly... somebody is asleep.' : 'Pull back... and let go!';
   }
   /** Dot's line is wanted: till his first good throw, and again once he has missed twice in a row; never over the one of smoke or the look over the day */
   get tells() {
@@ -131,7 +140,11 @@ export class BentTreePiece implements StagePiece {
     return !this.smoke && !(this.at?.day && this.gaze < GAZE.s) && (this.made ? this.misses >= 2 : true) && this.state !== 'gulp' && this.state !== 'cough' && this.state !== 'pinned' && this.state !== 'inside' && this.state !== 'done';
   }
   private afar = false;
-  constructor(readonly rows: readonly BentTreeRow[]) {}
+  /** off an edge with the thumb still down: set back, he stands till it is lifted (freshThumb.ts) */
+  private readonly oldThumb: FreshThumb;
+  private held = 0;
+  holdsHim(): boolean { return this.oldThumb.holds(); }
+  constructor(readonly rows: readonly BentTreeRow[], host: PieceHost) { this.oldThumb = new FreshThumb(host); }
 
   private breath(host: PieceHost, r: BentTreeRow | null) {
     // (the cough: all of it drawn in, and out)
@@ -212,6 +225,7 @@ export class BentTreePiece implements StagePiece {
     this.fresh = Math.min(1, this.fresh + dt * 3);
     this.leads(dt, host);
     this.speaks(host.t);
+    this.held = this.oldThumb.holds() ? this.held + dt : 0; if (this.held > 1.2) this.says = LIFT_LINE;
     if (this.at?.breath && this.at.breath !== this.ways) {
       // (another way of breathing: it sets in with a breath in, so there is time to pull before the first one out)
       const w = this.at.breath, was = this.ways; this.ways = w;
@@ -229,7 +243,7 @@ export class BentTreePiece implements StagePiece {
     if (this.tea >= 0 && this.blownT < 0 && !this.hush) { this.blownT = 0; this.zero = host.t; sound.playMountainSnore(0); }
     if (this.state !== 'cough') this.soot = Math.max(0, this.soot - dt * 1.5);
     for (const m of [this.rolled, this.moved]) for (const [q, t] of m) m.set(q, t + dt);
-    this.woke = Math.max(0, this.woke - dt / 1.2);
+    this.woke = Math.max(0, this.woke - dt / 1.6);
     for (const s of this.sway.values()) s.t += dt;
     for (const l of this.leaf.values()) l.t += dt;
     if (this.puff) this.puff.t += dt;
@@ -252,8 +266,8 @@ export class BentTreePiece implements StagePiece {
     }
     if (this.state === 'landed') { if (this.t > 1.5) this.state = 'done'; return; }
     if (this.state === 'off') {
-      if (p.grounded && host.standingOnId >= 0) this.safe = { x: p.x, y: p.y };
-      else if (this.safe && p.y > this.safe.y + UNDER && !host.platforms.some((q) => p.x > q.x - 20 && p.x < q.x + q.width + 20 && q.y > p.y - 12 && q.y < p.y + 700)) { p.vx = p.vy = 0; host.setDown?.(this.safe.x - Math.sign(p.x - this.safe.x) * 40, this.safe.y, p.facing); return; }
+      if (p.grounded && host.standingOnId >= 0) { const on = host.platforms.find((q) => q.id === host.standingOnId); if (on) this.safe = { x: p.x, y: p.y, on: { x: on.x, width: on.width } }; }
+      else if (this.safe && p.y > this.safe.y + UNDER && !host.platforms.some((q) => p.x > q.x - 20 && p.x < q.x + q.width + 20 && q.y > p.y - 12 && q.y < p.y + 700)) { p.vx = p.vy = 0; host.setDown?.(setBackX(this.safe.on, this.safe.x), this.safe.y, p.facing); this.oldThumb.setBack(); return; }
       this.afar = !this.rows.some((q) => Math.abs(q.x - p.x) < 420 && Math.abs(q.floor - p.y) < 200);
       const held = p.grounded ? this.rows.find((q) => q.pinned && !this.rolled.has(q) && Math.abs(p.y - q.floor) < 6 && Math.abs(p.x - q.x - tipAt({ k: PINNED.k, side: -1 }).x) < PINNED.near) : undefined;
       if (held) { this.at = held; this.state = 'pinned'; this.t = 0; this.hop = { x: p.x, y: p.y }; host.thumbs?.(this.thumb); return; }
@@ -324,8 +338,6 @@ export class BentTreePiece implements StagePiece {
       const begins = b !== 0 && this.wind === 0;
       if (!b) this.took = false; else if (begins) this.took = !!this.pull && this.pull.k >= OLD.held;
       if (!this.pull && !T.let) this.took = false;
-      const tired = !!r.old && this.worn >= OLD.tired;
-      if (tired && b) this.took = true;
       this.wind = b;
       // (the white one is giving him its chair: he hangs on, the tree swings with his pull)
       if (this.offer && T.let) { this.sway.set(r, { t: 0, ...this.bend }); T.let = null; }
@@ -336,14 +348,19 @@ export class BentTreePiece implements StagePiece {
       const want = this.helped(r, host.t) ? this.asks : null;
       if (said && want && said.side === want.side) { if (r.mouth) { this.take(host, want); return; } this.throws(r, want); return; }
       // (the mouth draws in, and he lets go: it has him)
-      if (said && r.mouth && b < -0.1) { this.take(host, withBreath(said, b, r.old, this.took, tired, r.lean)); return; }
-      if (said) { this.throws(r, withBreath(said, b, r.old, this.took, tired, r.lean)); return; }
+      if (said && r.mouth && b < -0.1) { this.take(host, withBreath(said, b, r.old, this.took, r.lean)); return; }
+      if (said) {
+        const to = withBreath(said, b, r.old, this.took, r.lean);
+        // (the wind has taken it all, or nearly: a hand's breadth up, and back into his leaves, that blow against him. Never nothing)
+        if (to.side !== said.side || to.k < HOPS.under) { this.gone = to; this.state = 'hopped'; this.t = 0; this.smoke = null; this.hop = { x: p.x, y: p.y }; this.burst = { x: p.x, y: p.y - 20, t: 0 }; this.blows = -said.side; sound.playLeafPickup(); vibrate(10); return; }
+        this.throws(r, to); return;
+      }
       const was = this.pull ? this.bend.k : 0;
       this.pull = pullOf(T.dx, T.dy, p.facing, T.full(T.dx, T.dy));
       // (a thumb that was down before he sat counts from now: the tree goes to it, it does not jump)
       if (this.pull && this.t < 0.2) this.pull.k *= this.t / 0.2;
       if (r.bed && !want && !this.moved.has(r) && this.jerked(dt, host, r, this.pull?.k ?? 0)) return;
-      let bent = this.pull ? withBreath(this.pull, b, r.old, this.took, tired, r.lean) : this.free(host, r);
+      let bent = this.pull ? withBreath(this.pull, b, r.old, this.took, r.lean) : this.free(host, r);
       this.lent = want && this.pull && this.pull.k >= BENT.creep && this.pull.side === want.side ? Math.min(1, this.lent + dt / HELP.comes) : 0;
       if (this.lent) { const from = bent.k * bent.side, at = from + (want!.k * want!.side - from) * this.lent; bent = { k: Math.abs(at), side: at < 0 ? -1 : 1 }; }
       this.sit(host, bent);
@@ -353,6 +370,12 @@ export class BentTreePiece implements StagePiece {
       this.pressed = press;
       if (this.pull) { p.facing = -this.pull.side as 1 | -1; if (Math.floor(this.bend.k * 6) !== Math.floor(was * 6)) { sound.playStep(); vibrate(5); } }
       this.dream(dt, host, b, begins);
+      return;
+    }
+    if (this.state === 'hopped') {
+      const u = Math.min(1, this.t / HOPS.s), to = tipAt(this.free(host, r));
+      Object.assign(p, { x: this.hop.x + (r.x + to.x - this.hop.x) * u, y: this.hop.y + (r.floor + to.y - this.hop.y) * u - HOPS.up * 4 * u * (1 - u), vx: 0, vy: 0, grounded: false });
+      if (u >= 1) { this.wrote(host, r.x, r.floor, { fell: true }); this.miss(); this.open(r, host); sound.playLand(1); }
       return;
     }
     if (this.state === 'whips') {
@@ -482,7 +505,7 @@ export class BentTreePiece implements StagePiece {
     this.wrote(host, q.x, q.floor, { fell: false, caught: true });
     this.off = { x: p.x - q.x - t.x, y: p.y - q.floor - t.y };
     this.sway.set(q, { t: 0, k: 1, side });
-    this.burst = { x: q.x + t.x, y: q.floor + t.y - CROWN.over, t: 0 };
+    this.burst = { x: q.x + t.x, y: q.floor + t.y - CROWN.over, t: 0 }; this.blows = 0;
     this.made = true; this.misses = 0; if (q !== this.setTo) this.setTo = null;
     sound.playLeafPickup(); vibrate(20);
     this.open(q, host);
@@ -545,7 +568,8 @@ export class BentTreePiece implements StagePiece {
       return;
     }
     if (r.day && this.gaze < GAZE.s) return;
-    if (this.misses < SMOKE.after || !n || this.pull || this.waits < (this.misses === SMOKE.after ? 0.3 : SMOKE.every)) return;
+    // (it has said goodbye at its table: nobody of smoke comes any more)
+    if (this.misses < SMOKE.after || this.blownT >= 0 || !n || this.pull || this.waits < (this.misses === SMOKE.after ? 0.3 : SMOKE.every)) return;
     if (this.soot > 0 || (r.still && this.waits < TEA.done + 0.6)) return;
     const want = this.asks;
     if (want) this.smoke = { t: 0, vx: 0, up: 0, for: 0, flies: false, bend: UPRIGHT, want };
@@ -562,7 +586,7 @@ export class BentTreePiece implements StagePiece {
   respawn(host: PieceHost) { if (this.state !== 'off') this.shut(host); }
 
   /** the tree; `wind`: the breath on it: its leaves stream the way it goes, and past the thumb's own bend the trunk strains */
-  private tree(ctx: CanvasRenderingContext2D, r: BentTreeRow, b: Bend, wind = 0, t = 0) {
+  private tree(ctx: CanvasRenderingContext2D, r: BentTreeRow, b: Bend, wind = 0, t = 0, /** the breath has hold of it (an old one) */ took = false) {
     const q = tipAt(b), x = r.x, y = r.floor;
     if (b.k > 1) { q.x += Math.sin(t * 70) * 2.5 * (b.k - 1) * 3; q.y += Math.cos(t * 61) * 2 * (b.k - 1) * 3; }
     ctx.lineCap = 'round';
@@ -575,11 +599,12 @@ export class BentTreePiece implements StagePiece {
     // (an old one: rings in its bark, and roots)
     if (r.old) { ctx.strokeStyle = '#55555e'; ctx.lineWidth = 9; for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + d * 10, y - 26); ctx.quadraticCurveTo(x + d * 16, y - 4, x + d * 40, y - 3); ctx.stroke(); } }
     const w = Math.min(1, Math.abs(wind) * 1.3), to = wind > 0 ? -Math.PI : 0;
-    const big = r.old ? 1.45 : 1;
+    // (AN OLD ONE IS PATIENT, and looks it: while it blows, its leaves hang folded: not now. In the still before the next breath they open wide, and stretch: hold on NOW. Held then, they stream with it)
+    const big = r.old ? 1.45 : 1, shut = r.old && !took ? Math.min(1, Math.abs(wind) * 3) : 0;
     for (const d of r.old ? [-1.2, -0.6, 0, 0.6, 1.2] : [-0.75, 0, 0.75]) {
       // (each leaf turns to where the breath goes, the short way round, and flutters in it)
-      const own = a + d, turn = Math.atan2(Math.sin(to + d * 0.5 - own), Math.cos(to + d * 0.5 - own));
-      ctx.save(); ctx.translate(x + q.x, y + q.y); ctx.rotate(own + turn * w + Math.sin(t * 23 + d * 5) * 0.16 * w); ctx.scale(big, big); ctx.beginPath(); ctx.ellipse(24 + 6 * w, 0, 24 + 6 * w, 9 - 2 * w, 0, 0, 7); ctx.fill(); ctx.restore();
+      const own = shut ? a + d * (1 - 0.55 * shut) + (Math.PI - 0.25) * shut * (d < 0 ? -1 : 1) * (0.86 + 0.05 * Math.abs(d)) : a + d, turn = Math.atan2(Math.sin(to + d * 0.5 - own), Math.cos(to + d * 0.5 - own));
+      ctx.save(); ctx.translate(x + q.x, y + q.y); ctx.rotate(shut ? own : own + turn * w + Math.sin(t * 23 + d * 5) * 0.16 * w); ctx.scale(big, big); ctx.beginPath(); ctx.ellipse(24 + 6 * w, 0, 24 + 6 * w, 9 - 2 * w, 0, 0, 7); ctx.fill(); ctx.restore();
     }
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
@@ -615,23 +640,28 @@ export class BentTreePiece implements StagePiece {
       if (r !== this.at && !seen(r.x - 420, r.x + 420, r.floor - 420, r.floor + 60)) continue;
       if (clear > 0.02 && r !== day) { if (clear > 0.98) continue; ctx.globalAlpha = 1 - clear; } else ctx.globalAlpha = 1;
       const on = this.at === r && (this.state === 'on' || this.state === 'whips' || this.state === 'pinned'), held = r.pinned && !this.rolled.has(r);
-      this.tree(ctx, r, on ? this.bend : held ? { k: PINNED.k, side: -1 } : this.free(host, r), this.breath(host, r), host.t);
+      this.tree(ctx, r, on ? this.bend : held ? { k: PINNED.k, side: -1 } : this.free(host, r), this.breath(host, r), host.t, on && this.took);
       if (r.pinned) this.sleeperOn(ctx, r, host.t);
       // (round its foot, the head on its paws at the right; it lifts it as the tree is jerked)
-      if (r.bed) { const m = Math.min(1, (this.moved.get(r) ?? 0) / 0.8), u = this.at === r ? Math.min(1, Math.max(this.woke, this.stir / SOFT.wakes)) : 0; drawSleeper(ctx, r.x - 62 - 34 * m, r.x + 34 - 34 * m, r.floor, 44, host.t + u * Math.sin(host.t * 20) * 0.4, -3.4 * u); }
+      if (r.bed) {
+        const m = Math.min(1, (this.moved.get(r) ?? 0) / 0.8), u = this.at === r ? Math.min(1, Math.max(this.woke * 1.6, this.stir / SOFT.wakes)) : 0, x = r.x - 34 * m, k = this.at === r ? Math.min(1, this.woke * 2.2) : 0;
+        drawSleeper(ctx, x - 62 + Math.sin(host.t * 34) * 2.5 * k, x + 34 + Math.sin(host.t * 34) * 2.5 * k, r.floor, 44, host.t + u * Math.sin(host.t * 20) * 0.4, -4.5 * u);
+        // (a paw comes up and holds on to the trunk: leave it; and a grunt)
+        if (k) { ctx.save(); ctx.strokeStyle = '#a9a9b4'; ctx.lineWidth = 15; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - 30, r.floor - 30); ctx.quadraticCurveTo(x - 44, r.floor - 40 - 40 * k, r.x - 2, r.floor - 40 - 34 * k); ctx.stroke(); ctx.strokeStyle = '#7f7f8b'; ctx.lineWidth = 4; for (const d of [-0.5, 0, 0.5]) { const a = -0.7 + d, q = 34 + 10 * (1 - this.woke); ctx.globalAlpha = k; ctx.beginPath(); ctx.moveTo(x + 48 + Math.cos(a) * q, r.floor - 34 + Math.sin(a) * q); ctx.lineTo(x + 48 + Math.cos(a) * (q + 14), r.floor - 34 + Math.sin(a) * (q + 14)); ctx.stroke(); } ctx.restore(); }
+      }
       const l = this.leaf.get(r);
       if (l) { const u = Math.min(1, l.t / 0.5), y0 = r.floor - BENT.tall * 0.5; ctx.save(); ctx.translate(l.x + Math.sin(u * 9) * 8 * (1 - u), y0 + (r.floor - 5 - y0) * u); ctx.fillStyle = '#26262b'; ctx.beginPath(); ctx.ellipse(0, 0, 17, 6, 0.1, 0, 7); ctx.fill(); ctx.restore(); }
       ctx.globalAlpha = 1;
     } else {
       if (this.puff && this.puff.t < 0.6) { const u = this.puff.t / 0.6; ctx.globalAlpha = 1 - u; ctx.fillStyle = '#f4f4f6'; for (const d of [-1, -0.4, 0.4, 1]) { ctx.beginPath(); ctx.arc(this.puff.x + d * (14 + 46 * u), this.puff.y - 8 - 18 * u * (1 - Math.abs(d) * 0.5), 12 * (1 - u * 0.5), 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
-      if (this.burst && this.burst.t < 0.9) { const t = this.burst.t; ctx.fillStyle = '#6a6a74'; ctx.globalAlpha = Math.min(1, (0.9 - t) * 3); for (let i = 0; i < 9; i++) { const a = -0.3 - i * 0.32, v = 150 + (i % 3) * 60; ctx.save(); ctx.translate(this.burst.x + Math.cos(a) * v * t, this.burst.y + Math.sin(a) * v * t + 330 * t * t); ctx.rotate(i + t * 9); ctx.beginPath(); ctx.ellipse(0, 0, 10, 4, 0, 0, 7); ctx.fill(); ctx.restore(); } ctx.globalAlpha = 1; }
+      if (this.burst && this.burst.t < 0.9) { const t = this.burst.t; ctx.fillStyle = '#6a6a74'; ctx.globalAlpha = Math.min(1, (0.9 - t) * 3); for (let i = 0; i < 9; i++) { const a = -0.3 - i * 0.32, v = 150 + (i % 3) * 60; ctx.save(); ctx.translate(this.burst.x + (this.blows ? -this.blows * v * 1.5 * t : Math.cos(a) * v * t), this.burst.y + Math.sin(a) * v * t + 330 * t * t); ctx.rotate(i + t * 9); ctx.beginPath(); ctx.ellipse(0, 0, 10, 4, 0, 0, 7); ctx.fill(); ctx.restore(); } ctx.globalAlpha = 1; }
       if (this.soot > 0 && this.state !== 'cough') { const u = 1 - this.soot, p = host.player; ctx.fillStyle = '#2c2c31'; for (let i = 0; i < 16; i++) { const a = i * 2.4, d = 12 + (i % 4) * 8 + u * (30 + (i % 5) * 16); ctx.globalAlpha = 1 - u; ctx.beginPath(); ctx.arc(p.x + Math.cos(a) * d, p.y - 44 + Math.sin(a) * d * 1.2 + 70 * u * u, 15 * (1 - u * 0.7), 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
       const w = this.walker, table = this.rows.find((z) => z.still);
       if (table && (this.tea >= 0 || w)) drawSmokeTable(ctx, table.x + table.still!.table, table.floor, this.tea >= 0 ? (w ? this.tea + TEA.comes : this.tea) : TEA.comes, this.blownT, !!w && w.x < w.to, this.seat);
       if (w && w.x < w.to) drawSmokeWalker(ctx, w.x, w.y, host.t, w.run, w.air >= 0, w.a);
       if ((this.state === 'inside' || this.state === 'done') && this.at?.mouth?.light) this.won(ctx, host, this.at.mouth);
       if (this.smoke) this.ghost(ctx);
-      if (this.lent && this.at && this.state === 'on') this.hands(ctx, this.at);
+      if (this.lent && this.at && this.state === 'on') this.hands(ctx, this.at, host.t);
       const b = this.breath(host, this.at);
       this.drift += b * 5;
       if (this.at?.breath && this.at.breath !== true && this.state !== 'cough' && this.far_ < 0.2) this.mist(ctx, host, b);
@@ -666,8 +696,11 @@ export class BentTreePiece implements StagePiece {
   }
   private ledge(ctx: CanvasRenderingContext2D, host: PieceHost, r: BentTreeRow) { const q = host.platforms.find((z) => Math.abs(z.y - r.floor) < 2 && r.x > z.x && r.x < z.x + z.width); if (!q) return; ctx.fillStyle = '#74747c'; ctx.fillRect(q.x, q.y, q.width, q.height); ctx.fillStyle = '#8e8e97'; ctx.fillRect(q.x, q.y, q.width, 8); }
   /** the one of smoke has hold of the tip with him, from the trunk's side where the picture always is, and leans on it */
-  private hands(ctx: CanvasRenderingContext2D, r: BentTreeRow) {
-    const q = tipAt(this.bend), s = -this.bend.side, x = r.x + q.x + s * 54, y = r.floor + q.y + 20;
+  private hands(ctx: CanvasRenderingContext2D, r: BentTreeRow, t: number) {
+    const q = tipAt(this.bend);
+    // (after the goodbye: Dot, both hands on a leaf, flying backwards for all she is worth)
+    if (this.blownT >= 0) { ctx.save(); ctx.globalAlpha = this.lent; const w = this.bend.side, x = r.x + q.x + w * 34, y = r.floor + q.y - 8; ctx.strokeStyle = '#6a6a74'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(r.x + q.x, r.floor + q.y); ctx.lineTo(x, y + 6); ctx.stroke(); drawDotFrame(ctx, flyFrame(t * 1.6), x, y + Math.sin(t * 30) * 1.5, 0.5, w === 1 ? -1 : 1); ctx.restore(); return; }
+    const s = -this.bend.side, x = r.x + q.x + s * 54, y = r.floor + q.y + 20;
     ctx.save(); ctx.globalAlpha = 0.85 * this.lent; ctx.fillStyle = ctx.strokeStyle = '#ffffff'; ctx.lineCap = 'round'; ctx.lineWidth = 9;
     ctx.beginPath(); ctx.ellipse(x, y - 34, 20, 26, s * 0.35, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x + s * 10, y - 68, 18, 0, 7); ctx.fill();
     for (const d of [-8, 8]) { ctx.beginPath(); ctx.moveTo(x - s * 12, y - 46 + d); ctx.quadraticCurveTo(x - s * 34, y - 34 + d, x - s * 56, y - 30 + d); ctx.stroke(); }
@@ -714,4 +747,4 @@ export class BentTreePiece implements StagePiece {
     ctx.restore();
   }
 }
-export const BENT_TREE_PIECE: PieceKind = { id: 'bentTree', start: (stage: GeneratedStage) => { if (!stage.bentTrees?.length) return null; if (stage.bentTrees.some((r) => r.still)) loadHeroSits(); return new BentTreePiece(stage.bentTrees); } };
+export const BENT_TREE_PIECE: PieceKind = { id: 'bentTree', start: (stage: GeneratedStage, host: PieceHost) => { if (!stage.bentTrees?.length) return null; if (stage.bentTrees.some((r) => r.still)) loadHeroSits(); return new BentTreePiece(stage.bentTrees, host); } };

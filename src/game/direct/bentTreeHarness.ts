@@ -56,7 +56,7 @@ function coughRows(): BentTreeRow[] {
   return [{ x, floor, far: LEVEL.far, breath: true, ledge: { x0: x - 300, x1: x + LEDGE.front }, mouth: { ...m, cough: c } }, ...up];
 }
 /**
- * THE WHOLE OF 9-7 IN GRAY (reference/design/v2/w9-7-plan.md): thirty-one trees and three walks. THE FIRST HALF STANDS BY ITSELF (lowerTrees), so that it can change without the second: that only
+ * THE WHOLE OF 9-7 IN GRAY (reference/design/v2/w9-7-plan.md): twenty-eight trees and three walks. THE FIRST HALF STANDS BY ITSELF (lowerTrees), so that it can change without the second: that only
  * asks where the first mouth is. What he walks on is each half's `ground`.
  */
 type Step = { dx: number; up: number; back?: number; front?: number } & Partial<BentTreeRow>;
@@ -89,14 +89,14 @@ function lowerTrees(x: number, floor: number): Half {
     { dx: 310, up: 450, breath: true, old: true, back: 118, front: 410 },
   ]), up = rows[rows.length - 1], W = { x: up.x + 330, floor: up.floor - 455 };
   up.land = W;
-  // WALK 2, before the mouth: up and down twice, and at its end somebody asleep on a tree
-  const P = W.x + 1720, [pin, last] = laid(P, W.floor, { breath: true, pinned: true, flag: true }, [{ dx: 330, up: 455, breath: true, back: 118, flag: true }]);
+  // WALK 2, before the mouth: over two who sleep on top of each other, and at its end somebody asleep on a tree
+  const P = W.x + 1100, [pin, last] = laid(P, W.floor, { breath: true, pinned: true, flag: true, sleepers: [{ x0: W.x + 284, x1: W.x + 614, floor: W.floor, h: 84 }, { x0: W.x + 354, x1: W.x + 544, floor: W.floor - 84, h: 84 }] }, [{ dx: 330, up: 455, breath: true, back: 118, flag: true }]);
   last.mouth = { x: last.x + LEVEL.mouth.dx, y: last.floor - LEVEL.mouth.up };
   const all = [...rows, pin, last];
   return {
     rows: all,
-    ground: [{ x0: 0, x1: rows[0].ledge!.x1, y: floor }, ...S.map((q) => ({ x0: q.x0, x1: q.x1, y: floor - q.h, thin: q.h })), { x0: x - 470, x1: x - 350, y: floor - 168, thin: 168 }, ...ledges(rows.slice(1)), ...walk(W.x - 96, P + LEDGE.front, W.floor, [[380, 210, 84], [590, 190, 168], [1000, 180, 84], [1180, 170, 168]]), ...ledges([last])],
-    flags: [...all.filter((q) => q.flag && !q.pinned).slice(1).map((q) => ({ x: q.x - 66, floor: q.floor })), { x: W.x + 90, floor: W.floor }],
+    ground: [{ x0: 0, x1: rows[0].ledge!.x1, y: floor }, ...S.map((q) => ({ x0: q.x0, x1: q.x1, y: floor - q.h, thin: q.h })), { x0: x - 470, x1: x - 350, y: floor - 168, thin: 168 }, ...ledges(rows.slice(1)), ...walk(W.x - 96, P + LEDGE.front, W.floor, [[380, 330, 84], [450, 190, 168]]), ...ledges([last])],
+    flags: [...all.filter((q) => q.flag && !q.pinned).slice(1).map((q) => ({ x: q.x + 48, floor: q.floor })), { x: W.x + 90, floor: W.floor }],
   };
 }
 /** close to the sleeper: from where the cough of the mouth `m` sets him down */
@@ -110,20 +110,19 @@ function upperTrees(m: { x: number; y: number }): Half {
     { dx: 250, up: 350, ...row, back: 118, flag: true }, // OLD: held before it draws in, to the left
     { dx: -310, up: 450, ...row, old: undefined, risk: undefined, bed: true }, // somebody's bed: softly
     { dx: 200, up: 260, ...row }, // OLD: held before it breathes out, to the right
-    { dx: 330, up: 455, ...row, old: undefined, lean: LEAN }, // grown the way he pulls: a small pull is enough, to the left
-    { dx: -250, up: 300, ...row, old: undefined }, // and thin: wait for the long one
+    { dx: 330, up: 455, ...row, old: undefined }, // and thin: wait for the long one
   ]), up = rows[rows.length - 1], W = { x: up.x + 330, floor: up.floor - 455, guide: true as const };
   up.land = W;
   // WALK 3: the one of smoke goes ahead of him, up and down, and sits down at its table. There stands the still tree: none at all
   const [still, ...rest] = laid(W.x + 2200, W.floor, { breath: 'row', still: { table: 215 }, flag: true, back: 100, front: 445 } as Partial<BentTreeRow>, [
-    { dx: 165, up: 260, breath: true, back: 80 }, { dx: 330, up: 455, breath: true, back: 96 }, { dx: -310, up: 450, breath: true, back: 118 }, { dx: 165, up: 260, breath: true, old: true, back: 118 }, { dx: 310, up: 450, breath: true, back: 118, bed: true }, { dx: -310, up: 450, breath: true, back: 118 }, // it breathes again, all he has learned once more: the wind, the other wind, near, the old one, and somebody's bed: softly, and then wait for it; and the last mouth
+    { dx: 165, up: 260, breath: true, back: 80 }, { dx: 330, up: 455, breath: true, back: 96 }, { dx: 165, up: 260, breath: true, back: 118, bed: true }, { dx: -310, up: 450, breath: true, back: 118 }, // it breathes again: the wind, near, and somebody's bed: softly, and then wait for the wind to the left; and the last mouth
   ]), e = rest[rest.length - 1];
   e.mouth = { x: e.x + LEVEL.mouth.dx, y: e.floor - LEVEL.mouth.up, light: true };
   const all = [...rows, still, ...rest];
   return {
     rows: all,
     ground: [...ledges(rows), ...walk(W.x - 100, still.x + 445, W.floor, [[400, 220, 84], [780, 200, 84], [980, 200, 168], [1420, 210, 84], [1700, 190, 84]]), ...ledges(rest)],
-    flags: [...all.filter((q) => q.flag && !q.still).map((q) => ({ x: q.x - 66, floor: q.floor })), { x: W.x + 60, floor: W.floor }, { x: still.x - 130, floor: still.floor }],
+    flags: [...all.filter((q) => q.flag && !q.still).map((q) => ({ x: q.x + 48, floor: q.floor })), { x: W.x + 60, floor: W.floor }, { x: still.x - 130, floor: still.floor }],
   };
 }
 /** how far a crooked tree leans */
