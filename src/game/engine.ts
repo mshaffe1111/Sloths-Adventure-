@@ -1184,7 +1184,6 @@ export class GameEngine {
     shownBefore: (what) => { const was = e.shown.has(what); e.shown.add(what); return was; },
     wins: (points = 0) => { if (!this.fightWon) this.runScore += points; this.fightWon = true; }, // (DIRECT-65: a boss's level won by a piece)
     oldPush: () => e.oldThumb.holds(), // (ENG-W6LEAF)
-    oldThumb: () => e.setDownThumb('loss'), // (ENG-W6LEAF)
     hands: (mine) => { // (ENG-W6LEAF)
       const s = e.input.state, down = s.down, flick = s.jumpPressed, took = e.input.glass?.takePull() ?? false, sank = !!took || (down && !e.handsDown), pulled = sank || flick;
       e.handsDown = down;

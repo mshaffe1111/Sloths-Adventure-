@@ -18,6 +18,10 @@ const SEEK = { sees: 430, pants: 0.9, shifts: 3, often: 1.7 };
 const SHOWS = 2.5;
 /** from his splash on, so long (s): he looks, rolls, falls in (1.4 s), the picture goes back to them, and they lie there */
 const BATH = 4.4;
+/** the little one: her first roll so soon after he is under the rock (s), a rest between two, how far each goes (px), and how long one takes: she rolls nearly all the while he waits */
+const COMES = { first: 0.3, rests: 0.55, rolls: 122, takes: 0.8 } as const;
+/** she rocks on her back: for so long (s), so far (radians) */
+const STIRS = { s: 1.1, by: 0.2 } as const;
 /** he sits so long after he knocked his head (s): before he goes back; and where he only learns it */
 const KNOCK = { sits: 1.15, mild: 0.7 } as const;
 /** how fast he goes in the pool (px a second) */
@@ -27,7 +31,7 @@ export { TREE } from '../stick.ts';
 /** his own hop, thumb left there (px) */
 const HOP = 104;
 /** the one word: it stays so long (s), comes again there no sooner than this (at the step where he learns it: `lesson`), and no more than so often within so many px (the lead, 12-28: it stood in eight of a child's 45 pictures) */
-const WORD = { stays: 5, apart: 20, lesson: 9, often: 3, place: 400 } as const;
+const WORD = { stays: 5, waits: 7, apart: 20, lesson: 9, often: 3, place: 400 } as const;
 /** so much of a rock's top at its broken-off side (px) bears nothing: no earth, no shade, no root stands out over the air; and a trunk stands so much further in */
 const EDGE = 20, ROOTS = 14;
 const BASIN = 330, BOX = { x0: 0, x1: 0, y0: 0, y1: 0, /** (no further than he is 45 px high on a phone: the lead, 12-25) */ wide: 1.55 };
@@ -51,7 +55,7 @@ export class StickPiece implements StagePiece {
   /** which way each big one's head lies: this way and that, and never against a rock */
   private readonly heads: ReadonlyArray<1 | -1>;
   /** where each lies now; `t`: how long he has been rolling into a tree's shade (s; -1: he lies as he was laid), from where, to where; snug: he sleeps in it; `eye`: he has opened one, this long still (s) */
-  readonly big: Array<{ x: number; from: number; to: number; t: number; snug: boolean; eye: number; /** (she who looks for shade) 0: not yet; 1: on her way there; from 2 on: there, the seconds */ seek: number }>;
+  readonly big: Array<{ x: number; from: number; to: number; t: number; snug: boolean; eye: number; /** (she rolls because he comes, unhurried: COMES) */ own?: boolean; /** (she has begun to rock on her back: STIRS) */ stir?: number; /** (she who looks for shade) 0: not yet; 1: on her way there; from 2 on: there, the seconds */ seek: number }>;
   /** a thumb was on the glass as this was last asked */
   private held = false;
   /** he is just up from fanning himself (s) */
@@ -92,20 +96,22 @@ export class StickPiece implements StagePiece {
   private gathers = -9;
   /** "Pull down. Higher!": when it was said and where (WORD): at the high step till he is over it, and to who knows how and only holds on */
   readonly said: Array<{ t: number; x: number }> = [];
-  /** what he is told just now (stick.ts SAYS): at the high step the pull, till he is over it; at the first low rock to stay low, and again to who has knocked his head at the same one twice; and who has a stick and does not bounce what a thumb does */
+  /** what he is told just now (stick.ts SAYS): at the high step the pull, till he is over it; at the first low rock to stay low; to who has knocked his head where she lies to wait for her, she rolls just then (under a rock with nobody there, the second time: to stay low, again); and who has a stick and does not bounce what a thumb does */
   line: string | null = null;
   private lowAt = -99;
+  /** ... and since when to wait for her: she is on her way to the wall */
+  private waitAt = -99;
   private tells(host: PieceHost) {
     const T = this.row.teach, x = host.player.x, was = this.line; this.line = null; if (!T) return;
     if (x > T.x0 && x < T.x1 && !this.log.some((l) => l.x > T.x1)) this.asked(x, true);
     const first = this.row.roofs?.find((q) => q.mild), sent = this.bumps.filter((b) => b.sends), last = sent[sent.length - 1];
     if (this.lowAt < 0 && first && x > first.x0 - 190 && x < first.x1) this.lowAt = this.now;
-    if (last && last.t > this.lowAt + WORD.stays && sent.filter((b) => Math.abs(b.x - last.x) < 700).length === 2) this.lowAt = this.now;
+    if (last && last.t > this.lowAt + WORD.stays && sent.filter((b) => Math.abs(b.x - last.x) < 700).length === 2 && this.waitAt < last.t) this.lowAt = this.now;
     // (once, for six seconds, on the first ground only: never on the walls behind it and never at the door; the lead, 12-25)
     const took = this.log.find((l) => l.what === 'takes'), since = took ? this.now - took.t : 0;
     // (it goes with the rock: past it nobody has to stay low)
     const by = !!this.row.roofs?.some((q) => q.x1 > x - 90 && q.x0 < x + 700);
-    this.line = this.now - this.lowAt < WORD.stays && by ? SAYS.low : this.asks && Math.abs(x - this.said[this.said.length - 1].x) < WORD.place ? SAYS.pull : took && x < T.x1 && since > 6 && since < 12 && !this.log.some((l) => l.what === 'throws' || l.what === 'deep') ? SAYS.thumb : null;
+    this.line = this.now - this.waitAt < WORD.waits && by ? SAYS.wait : this.now - this.lowAt < WORD.stays && by ? SAYS.low : this.asks && Math.abs(x - this.said[this.said.length - 1].x) < WORD.place ? SAYS.pull : took && x < T.x1 && since > 6 && since < 12 && !this.log.some((l) => l.what === 'throws' || l.what === 'deep') ? SAYS.thumb : null;
     // (its moment is over: gone, on the screen or still waiting its turn. Late, "Pull down. Higher!" stood under the low rock)
     if (was && this.line !== was) host.passTip?.(was);
     if (this.line && this.line !== was) host.say?.(this.line);
@@ -182,6 +188,7 @@ export class StickPiece implements StagePiece {
     this.breathe(host);
     this.belly(dt, host);
     this.dazed(dt, host);
+    this.sheComes(dt, host);
     this.tells(host);
     this.feet(dt, host);
     this.comes(dt, host);
@@ -299,6 +306,8 @@ export class StickPiece implements StagePiece {
     // (before a low rock, while he still decides: the rock over her, and that it goes on, are in the picture. Upright only its edge was; the lead, 12-28)
     const low = this.row.roofs?.find((q) => q.low && p.x > q.x0 - 340 && p.x < q.x0 + 60 && p.y > q.y && p.y < q.y + 500);
     if (low && (p.grounded || this.run.on)) { BOX.x0 = p.x - 60; BOX.x1 = Math.max(p.x + 60, Math.min(low.x0 + 190, p.x + 390)); BOX.y0 = Math.min(p.y - 110, low.y - 30); BOX.y1 = Math.max(p.y, low.y + 240) + 24; host.frame(BOX); }
+    // (under it, at the wall: she who is on her way to him is in the picture)
+    if (this.run.on || p.grounded) this.row.bellies?.forEach((q, i) => { const o = this.big[i], w = q.rolls; if (!w || (q.size ?? 1) >= 1 || o.snug || p.x < w[0] || p.x > w[1] + 90 || Math.abs(p.y - q.y) > 260 || o.x > p.x) return; BOX.x0 = Math.max(o.x - 70, p.x - 330); BOX.x1 = p.x + 46; BOX.y0 = p.y - 150; BOX.y1 = q.y + 20; host.frame(BOX); });
     // (and from a high edge: who lies down there is in the picture before he goes)
     const deep = !this.aloft && this.splash < 0 && this.row.bellies?.find((o) => !o.size && o.x > p.x && o.x < p.x + 460 && o.y > p.y + 230 && o.y < p.y + 700);
     if (deep) { BOX.x0 = p.x - 60; BOX.x1 = deep.x + 70; BOX.y0 = p.y - 90; BOX.y1 = deep.y + 20; host.frame(BOX); host.focus(BOX); }
@@ -337,7 +346,7 @@ export class StickPiece implements StagePiece {
       this.seeks(o, i, dt, host);
       if (p.grounded && !this.run.on && !o.snug && o.t < 0 && Math.abs(p.x - o.x) < 130 * (rows[i].size ?? 1) && Math.abs(p.y - rows[i].y) < 12) o.eye = 0.5;
       if (o.t < 0 || o.snug) return;
-      const pl = host.platforms.find((z) => z.id === this.row.bellyIds[i]), over = Math.max(0.45, Math.abs(o.to - o.from) / SHADE.pace);
+      const pl = host.platforms.find((z) => z.id === this.row.bellyIds[i]), over = Math.max(o.own ? COMES.takes : 0.45, Math.abs(o.to - o.from) / SHADE.pace);
       o.t += dt;
       const u = Math.min(1, o.t / over), s = u * u * (3 - 2 * u);
       o.x = o.from + (o.to - o.from) * s;
@@ -358,7 +367,7 @@ export class StickPiece implements StagePiece {
     o.x = o.to + SEEK.shifts * Math.max(0, Math.sin((o.seek - 2) * SEEK.often)) * Math.sin((o.seek - 2) * 17);
   }
   /** how far round he is as he rolls: once over, the way he goes */
-  private turnOf(o: { from: number; to: number; x: number; t: number; snug: boolean }): number { return o.t < 0 || o.snug || o.to === o.from ? 0 : Math.sign(o.to - o.from) * Math.PI * 2 * ((o.x - o.from) / (o.to - o.from)); }
+  private turnOf(o: { from: number; to: number; x: number; t: number; snug: boolean; stir?: number }): number { const s = this.now - (o.stir ?? -9); return !o.snug && o.t < 0 && s < STIRS.s ? STIRS.by * Math.sin((s / STIRS.s) * Math.PI * 4) * Math.sin((s / STIRS.s) * Math.PI) : o.t < 0 || o.snug || o.to === o.from ? 0 : Math.sign(o.to - o.from) * Math.PI * 2 * ((o.x - o.from) / (o.to - o.from)); }
   /** those who sleep breathe: their ledge goes up and down with them; and whoever is only there when he was helped is there now or not */
   private breathe(host: PieceHost) {
     this.row.bellies?.forEach((q, i) => {
@@ -399,17 +408,39 @@ export class StickPiece implements StagePiece {
     host.heat?.()?.coolHim(); p.vx = 0;
     // (off the stone he comes down a little way back, never up on the ledge he was after)
     if (!p.grounded) { const back = this.rockOver(p.x + 30, p.y); if (host.t - this.bonk < 0.3 && back) p.x = Math.min(p.x, Math.max(p.x - 130 * dt, back.x1 - 16)); return; }
-    if (!d.t) sound.playLand(0.5);
+    if (!d.t) { sound.playLand(0.5); if (d.sends) this.calls(p.x); }
     // (his back to the way he will go: he looks over his shoulder)
     if (d.sends && this.cool) p.facing = this.cool.x < p.x ? 1 : -1;
     d.t += dt;
     if (d.t < (d.sends ? KNOCK.sits : KNOCK.mild)) return;
-    this.daze = null; if (d.sends && this.cool) { this.rollsBack(p.x); this.goesHome(this.cool, host); }
+    this.daze = null; if (d.sends && this.cool) this.goesHome(this.cool, host);
   }
-  /** the little one under this rock rolls back to where she lay, the first he comes to: who looks brings her to the wall with three landings. (Left at the wall, or near it, whoever came back blind was over it before he pulled again) */
-  private rollsBack(x: number) {
-    this.row.bellies?.forEach((q, i) => { const o = this.big[i], w = q.rolls; if (w && (q.size ?? 1) < 1 && x > w[0] - 260 && x < w[1] + 260 && (o.x > w[0] + 2 || o.to > w[0] + 2)) { o.snug = false; this.go(o, w[0]); } });
-    this.atWall.n = 0;
+  /** how long the little one under each low rock has lain still since he is there (s) */
+  private readonly nap: number[] = [];
+  /**
+   * SHE SETS OUT AS HE COMES UNDER THE ROCK (the lead, 12-28: an ordinary hand stood at the wall a second, pulled, and was knocked for good; nothing told it to wait), in short rolls, so that he sees her on her way all the time, and is at the wall
+   * about two seconds after him. What she has rolled she keeps. Each landing on her is one roll more (`enough`)
+   */
+  private sheComes(dt: number, host: PieceHost) {
+    const p = host.player;
+    this.row.bellies?.forEach((q, i) => {
+      const o = this.big[i], w = q.rolls; if (!w || (q.size ?? 1) >= 1) return;
+      const under = !this.daze && !this.home && !!this.rockOver(p.x, p.y) && p.x > w[0] - 700 && p.x < w[1] + 90 && Math.abs(p.y - q.y) < 260;
+      // (from the moment he is under it something moves there: she rocks on her back, an eye open, till she sets out, and after each roll)
+      if (under && o.t < 0 && o.x < w[1] - 2) { o.eye = Math.max(o.eye, 0.3); if (this.now - (o.stir ?? -9) > STIRS.s) o.stir = this.now; }
+      const here = !this.daze && !this.home && !!this.rockOver(p.x, p.y) && p.x > w[0] - 130 && p.x < w[1] + 90 && Math.abs(p.y - q.y) < 260;
+      if (!here || o.t >= 0) { this.nap[i] = here ? 0 : COMES.rests - COMES.first; return; }
+      if (o.x < w[1] - 2 && (this.nap[i] = (this.nap[i] ?? COMES.rests - COMES.first) + dt) >= COMES.rests) { this.go(o, Math.min(w[1], o.x + COMES.rolls)); o.own = true; }
+    });
+  }
+  /** knocked under her rock: she rolls on while he sits there, and he is told so; the second time she goes to the wall at once and waits there for him. Nobody is asked for the same wait twice */
+  private calls(x: number) {
+    this.row.bellies?.forEach((q, i) => {
+      const o = this.big[i], w = q.rolls; if (!w || (q.size ?? 1) >= 1 || x < w[0] - 260 || x > w[1] + 260 || o.x > w[1] - 2) return;
+      const again = this.bumps.filter((b) => b.sends && b.x > w[0] - 260 && b.x < w[1] + 260).length > 1;
+      this.waitAt = this.now; if (o.t >= 0 && !again) return;
+      o.snug = false; this.go(o, again ? w[1] : Math.min(w[1], o.x + COMES.rolls)); o.own = !again;
+    });
   }
   private roof(host: PieceHost) {
     const p = host.player, was = this.wasX; this.wasX = p.x;
@@ -470,10 +501,10 @@ export class StickPiece implements StagePiece {
     if (i < 0 || this.big[i].t >= 0 || this.big[i + 1].x - this.big[i].x <= NESTLE.near + 4 || ++this.fellBetween < NESTLE.misses) return;
     this.fellBetween = 0; this.go(this.big[i], this.big[i + 1].x - NESTLE.near);
   }
-  private go(o: StickPiece['big'][number], to: number) { o.seek = 1; o.from = o.x; o.to = to; o.t = 0; o.eye = 0.9; sound.playLog(); }
+  private go(o: StickPiece['big'][number], to: number) { o.seek = 1; o.own = false; o.from = o.x; o.to = to; o.t = 0; o.eye = 0.9; sound.playLog(); }
   /** he comes down on the ground there: is he waiting at the wall for somebody? */
   private waits(host: PieceHost) {
-    const p = host.player, to = (q: StickLaid['bellies'] extends ReadonlyArray<infer B> | undefined ? B : never) => q.rolls?.[1] ?? q.comes, i = this.row.bellies?.findIndex((q) => { const x = to(q); return x !== undefined && Math.abs(q.y - p.y) < 60 && p.x > x - 100 && p.x < x + 140; }) ?? -1, o = this.big[i], x = i < 0 ? 0 : to(this.row.bellies![i])!;
+    const p = host.player, to = (q: StickLaid['bellies'] extends ReadonlyArray<infer B> | undefined ? B : never) => q.rolls?.[1] ?? q.comes, i = this.row.bellies?.findIndex((q) => { const x = to(q); return x !== undefined && (q.size ?? 1) >= 1 && Math.abs(q.y - p.y) < 60 && p.x > x - 100 && p.x < x + 140; }) ?? -1, o = this.big[i], x = i < 0 ? 0 : to(this.row.bellies![i])!;
     if (!o || o.snug || o.t >= 0 || Math.abs(o.x - x) < 2 || p.x < o.x + 72) return;
     if (this.atWall.i !== i) this.atWall = { i, n: 0 };
     if (++this.atWall.n >= ROLLS.comes) { this.atWall.n = 0; this.go(o, x); }
@@ -583,12 +614,17 @@ export class StickPiece implements StagePiece {
     if (Math.abs(c.x - p.x) < HOME.least && all) return;
     // (as far as the wall in his way, or a short run toward it)
     let to = p.x; const way = Math.sign(c.x - p.x) || 1; if (!all) for (let d = 20; d <= HOME.pace * HOME.cut; d += 20) if (!wayHome(p.x, p.y, p.x + d * way, p.y, floors)) break; else to = p.x + d * way;
-    if (!all && to === p.x) { host.setBack(c.x, c.y, 'loss'); return; }
+    if (!all && to === p.x) { host.setBack(c.x, c.y, 'way'); this.arrives(c.x, c.y); return; }
     const path = all ?? [{ x0: p.x, y0: p.y, x1: to, y1: p.y, up: 0 }];
     this.home = { path, pace: all ? Math.max(HOME.pace, homeLong(path) / HOME.most) : HOME.pace, t: host.t, cut: all ? Infinity : homeLong(path) / HOME.pace, y: p.y, to: c };
     if (all) host.fell?.();
   }
   holdsHim(): boolean { return !!this.home || !!this.daze; }
+  /** back at the canes: he has one in his hands, and the thumb that is down counts at once, old or new: he hops onto it (`up`). A knock and hot feet cost him no life; he stood there for good, 4 of 4 (READ-1, 12-28) */
+  private arrives(x: number, y: number) {
+    const src = [...(this.row.stands ?? []), ...this.trees].find((q) => Math.abs(q.x - x) < TREE.reach && Math.abs(q.y - y) < 20);
+    if (src && this.splash < 0) { this.run.has = true; this.run.left = this.hots; this.run.on = this.run.pull = false; this.near = 0; sound.playVineGrab(); this.log.push({ t: this.now, what: 'takes', x, y, n: this.hots }); this.up = 0.12; }
+  }
   /** where he comes down counts here: hot ground under him or right before him, a low rock over him, one of them who lies near (the pace meter asks: wayMovers.ts) */
   asksOf(x: number, y: number): boolean {
     return this.hot.some((h) => x > h.x0 - 160 && x < h.x1 && h.y > y - 60 && h.y < y + 700) || !!this.rockOver(x, y) || !!this.row.bellies?.some((q, i) => Math.abs(this.big[i].x - x) < 260 && q.y > y - 20 && q.y < y + 700);
@@ -597,14 +633,14 @@ export class StickPiece implements StagePiece {
   places(host: PieceHost): boolean {
     const h = this.home; if (!h) return false;
     const p = host.player, t = host.t - h.t, q = homeAt(h.path, h.pace * Math.max(0, t - 0.12 * (1 - Math.exp(-t / 0.12))));
-    if (t >= h.cut) { this.home = null; host.setBack(h.to.x, h.to.y, 'loss'); return false; }
+    if (t >= h.cut) { this.home = null; host.setBack(h.to.x, h.to.y, 'way'); this.arrives(h.to.x, h.to.y); return false; }
     const way: 1 | -1 = h.to.x < p.x ? -1 : 1;
     if (!q.done) p.facing = way;
     if (p.grounded && q.air) sound.playJump();
     // (his legs go as fast as he does, and in a hop he looks where he goes: up, then down)
     if (!q.air) p.walkCycle += Math.abs(q.x - p.x) * 0.08;
     p.vx = q.done ? 0 : h.pace * way; p.vy = q.air ? (q.y - h.y) * 30 : 0; h.y = q.y; p.x = q.x; p.y = q.y; p.grounded = !q.air;
-    if (q.done) { this.home = null; this.stood = true; host.oldThumb?.(); this.log.push({ t: host.t, what: 'back', x: p.x, y: p.y }); }
+    if (q.done) { this.home = null; this.stood = true; this.arrives(p.x, p.y); this.log.push({ t: host.t, what: 'back', x: p.x, y: p.y }); }
     return !q.done;
   }
   respawn() { this.home = this.daze = null; this.pushedUp = false; this.run.on = false; this.run.touch = 0; this.run.pull = false; this.was = false; }

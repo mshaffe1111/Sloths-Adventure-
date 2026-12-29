@@ -242,8 +242,6 @@ export interface PieceHost {
   hands?(mine: boolean): import('./stick.ts').Hands;
   /** (ENG-W6LEAF) he has been put back and the thumb that is down is still the old one: it does nothing till it lifts (freshThumb.ts), here neither */
   oldPush?(): boolean;
-  /** (ENG-W6LEAF) a piece has walked him back itself after a loss: the thumb that is down is the old one from now on, as after setBack (freshThumb.ts SetDown 'loss') */
-  oldThumb?(): void;
   /** the view: its left and top AND ITS SIZE in world px (never divide it by the zoom again), and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }

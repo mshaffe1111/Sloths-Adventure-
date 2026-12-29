@@ -30,7 +30,9 @@ for (const s of ['normal', 'easy'] as const) test(`9-1 (${s}): the level check g
 test('a petal is his where a throw brings him by it, and nowhere else: over a flat as high as a whole stick pushed in; over the ride down as high as the fall before it gives', () => {
   const st = laid('normal'), over = (x: number, floor: number, up: number) => stickTakes(st, x, floor - up, false), top = Math.round(riseOf(1, true));
   assert.ok(over(T.stand + 40, G, top) && !over(T.stand + 40, G, top + 60));
-  for (const [x, up] of T.tops) { assert.ok(stickTakes(st, x, G - up - 34, false), `${x}`); assert.ok(!stickTakes(st, x, G - up - 260, false), `${x}, too high`); }
+  // (his feet at the top of each flight, as pepperHand.ts flies them: the petals hang lower, where a thumb that only holds comes by)
+  const high = [2433, 2355, 2260, 2232, 2139, 2044, 1943, 1841, 1735, 1576]; assert.equal(high.length, T.tops.length);
+  for (const [i, [x, up]] of T.tops.entries()) { assert.ok(up <= high[i] && stickTakes(st, x, G - up - 34, false), `${x}`); assert.ok(!stickTakes(st, x, G - high[i] - 260, false), `${x}, too high`); }
   assert.match(validateStage({ ...st, collectibles: [...st.collectibles, { ...st.collectibles.find((c) => c.type === 'flower')!, id: 9999, x: T.stand + 40, y: G - top - 90 }] }).errors.join('\n'), /flower #9999 .* is out of reach/);
 });
 test('no throw the check counts on is higher or longer than the engine throws him: a whole stick and one worn halfway, pushed in, over the flat', () => {

@@ -218,7 +218,7 @@ export function bodyOf(q: BellyRow, hot: readonly Strip[]): { x: number; width: 
 /** `spares`: ledges that are not there yet, for the crowns */
 export interface StickLaid extends StickRow { spares: readonly number[]; /** the bellies' own ledges, in their order */ bellyIds: readonly number[] }
 /** the words he is told, by Dot in the game and as a line on the toy page (StickPiece.line) */
-export const SAYS = { thumb: 'Flick up and leave your thumb there.', pull: 'Pull down. Higher!', low: 'Low rock. Stay low!' } as const;
+export const SAYS = { thumb: 'Flick up and leave your thumb there.', pull: 'Pull down. Higher!', low: 'Low rock. Stay low!', wait: 'Wait. Here she comes!' } as const;
 export const STICK_SPARES = 16;
 /** a tree: how long it grows (s); how tall and wide from a stump and from a whole stick (px); he takes a stick this near (off a tree: anywhere under its crown), this soon after it stands */
 export const TREE = { /** a stick pushed in deep on its crown makes a small tree shoot up a bit (px), never over a tall one: who keeps at it gets there, who brings a fresh stick is there sooner */ shoots: 8, /** pushed in deep on its crown it springs with him, so much more (px): from a full-grown one the wall's edge was 24 px under the top of his flight, and a late hand came down beside it again and again */ springs: 36, /** ... and at its foot he is thrown so far over its crown (px) */ roots: 34, grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 60, snaps: 0.22, snapsNew: 0.12, crown: 22, /** its roots reach so far past its crown (px): in a gap a thumb held to one side bounced hard by the wall 9 px outside them, low, for good (12-28) */ beside: 46 } as const;
@@ -227,7 +227,7 @@ export const TREE = { /** a stick pushed in deep on its crown makes a small tree
  * WHO HAS NO STICK ANY MORE GOES BACK FOR ONE BY HIMSELF (the lead, 12-28: sitting with the leaf looked like a rest, and then he was put back). He looks round, and trots there over the floors
  * between: up and down what a hop takes him over (`hop`), across a gap no wider than `leap`. Where something higher stands in the way he trots off and the picture closes on him (`cut` s later).
  */
-export const HOME = { pace: 330, /** and never longer than this on his way (s) */ most: 1.9, /** (his two jumps, one on the other, take him 185) */ hop: 176, leap: 300, over: 34, cut: 0.6, least: 50, bare: 2 } as const;
+export const HOME = { pace: 330, /** and never longer than this on his way (s) */ most: 2.1, /** (his two jumps, one on the other, take him 185) */ hop: 176, leap: 300, over: 34, cut: 0.6, least: 50, bare: 2 } as const;
 export interface HomeHop { x0: number; y0: number; x1: number; y1: number; /** a hop: so high over the higher of its two ends; 0: he runs */ up: number }
 /** his way from (x, y) to (tx, ty) over `tops` (the floors, left to right or not); null: something is in the way */
 export function wayHome(x: number, y: number, tx: number, ty: number, tops: ReadonlyArray<{ x0: number; x1: number; y: number }>): HomeHop[] | null {

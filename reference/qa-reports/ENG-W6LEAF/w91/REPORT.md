@@ -2,6 +2,37 @@
 
 **Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. In its place in `direct/world9.ts` since Monday evening, no pull request.
 
+## Monday 12-28, 7:56 PM: he answers the thumb, she comes while he waits, a longer ride (READ-1's fourth reading, the lead's five points)
+| What READ-1 or the lead found | What it is now |
+|---|---|
+| **Dead thumb.** After a knock he trots home; right still down, or pressed on the way: he stood for good (6 of 6) | A thumb that is down when the trot ends counts, old or new, and so does it where the picture closes on him. `tools/testlink/homethumb.mjs` tries it with real touches on the built page: every hot field and both low rocks, four ways (stays down, lifted once on the way, twice, comes as he sits), both ways up. Answered after 0.03 s as a rule, 0.23 s at worst; law 0.3 |
+| **The circle.** A hand that pulls after about a second of standing never got over the small wall | She rocks on her back, an eye open, from the moment he is under the rock, sets out as he comes near her, rolls nearly all the while (0.8 s a roll, 0.55 s between two) and is at the wall 2.0 s after him. What she has rolled she keeps. With the first knock she rolls on and Dot says "Wait. Here she comes!"; after the second she lies at the wall and waits for him |
+| Five quiet seconds at the wall | none longer than half a second |
+| Set back from the hot table he stood on hot ground | the stone there is cool on both settings; a test goes over every place with sticks |
+| Not found by anyone before: **the quick player was through in 115 s** (Easy 117), the law is 120. My test hand had dawdled at one wall, so 127 was partly luck | cured in the level: the ride down to the pool has four more sleepers, the last after a drop twice as deep. 122 s on both settings |
+| The ride's petals hung over whoever only holds on | they hang where that thumb flies: about 8 of the 14 instead of none |
+
+**Proof on this state**
+| Hand | Where | Out |
+|---|---|---|
+| ordinary (pulls after 0.7, 1, 1.5, 2.2 s of standing), 16 plays | engine, Normal | 16 of 16, 151 to 171 s; one knock at each low rock at the most |
+| ordinary, 1 s, real touches | built page, Normal | upright 170 s, sideways 161; one knock at each low rock |
+| child, real touches | built page, Normal | upright 172 s, sideways 149; no knock |
+| late, 0.3 s, real touches | built page, Normal | upright 172 s, sideways 170; no knock |
+| blind, a pull every 2, 2.5, 3, 3.2, 3.5, 3.8, 4 s, four starts each, 300 s | engine, Normal | 0 of 28 |
+| blind, 4 s and 3 s, 240 s, real touches | built page, Normal, both ways up | 0 of 4: x 10,131 and 10,186 (4 s), 10,381 and 14,258 (3 s) when time was up, 26 to 44 knocks |
+| blind, 2, 3, 4 s, four starts each | engine, Easy | 12 of 12 |
+| child that looks, 32 plays | engine, Normal | 32 of 32; set back 0 times in 23, once in 8, twice in 1 |
+
+To make the 4 s pull stay out I had to make both low rocks two hops longer: at the old length it slipped through in 2 of 4 starts.
+
+**Checks on this state:** tsc, generality, artcheck, greencheck, knowncheck PASS; draw check 9-91 and 9-92 PASS; paintcheck of 9-1 PASS (32 builds); lock against main 4b212821e: 101 of 102 stages unmoved, 816 builds, the one that moved is 9-1. Tests of the stick, its reach, the sounds, set downs, pace, hand-made rules, movers, map word, goals, backdrops: green. pieceSounds.test.ts was red before (the lead saw it): the knock and the trot home say three words once more, judged now. zones.test.ts is red until REL-52 settles it at the join (known). The whole list has NOT run on this state.
+
+**Not checked:** a real child, a phone, sounds by ear, the whole game from the title on this state.
+**Next, a second hash:** no wall under the second low rock, but hot ground and three little sleepers in a row (the lead's decision).
+
+Pictures: 31 she comes while he waits (first rock upright, second sideways); 32 the long ride to the pool.
+
 ## Monday 12-28, 5:56 PM: the second answer, DON'T PULL (the lead, after READ-1's third reading)
 **What it was:** a hand that held right and pulled every three seconds, never looking, was at the door in 134.5 s. Every wall wanted a pull, and a wrong one cost nothing.
 

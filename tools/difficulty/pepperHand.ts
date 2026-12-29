@@ -51,6 +51,22 @@ export function blindPepper(s: Setting, every: number, phase = 0, cap = 300): { 
   }
   return { won: pepperWon(sim), t: sim.t - t0, x: sim.p.x, far, k };
 }
+/**
+ * THE ORDINARY HAND (READ-1, 12-28, on ac3cefe145): it holds on to the right, and where it gets no further for `waits` s it pulls, and again each time so long after. It knows nothing of a rock or of who comes. My child pulled
+ * at random, and less under a rock: so the engine said 32 of 32, and this hand was knocked eleven times. `knocks`: where, for each
+ */
+export function ordinaryPepper(s: Setting, waits = 1, seed = 1, cap = 300): { won: boolean; t: number; x: number; knocks: number[]; k: StickPiece } {
+  const { sim, k } = pepperToy(s), t0 = sim.t; let far = sim.p.x, farAt = t0, pull = 0, stood = 0, a = seed * 7919 + 13; const rnd = () => { a = (a * 1103515245 + 12345) & 0x7fffffff; return a / 0x7fffffff; }; let wait = waits * (0.85 + 0.3 * rnd());
+  while (!pepperWon(sim) && sim.t - t0 < cap) {
+    const p = sim.p; if (Math.abs(p.x - far) > 24) { far = p.x; farAt = sim.t; }
+    if (sim.t - farAt > wait) { farAt = sim.t; pull = 3; wait = waits * (0.85 + 0.3 * rnd()); }
+    // (off his stick: he flicks again, as anybody does)
+    stood = p.grounded && !k.run.on && !k.holdsHim() ? stood + 1 : 0;
+    const see = !k.run.has && k.splash < 0 ? [...(k.row.stands ?? []), ...k.trees].filter((q) => Math.abs(q.x - p.x) < 420 && Math.abs(q.y - p.y) < 80).map((q) => q.x).sort((u, v) => Math.abs(u - p.x) - Math.abs(v - p.x))[0] : undefined;
+    sim.frame({ right: see === undefined || see > p.x + 10, left: see !== undefined && see < p.x - 10, jump: k.run.has, press: k.run.has && stood > 3 && stood % 12 === 4, down: pull-- > 0 });
+  }
+  return { won: pepperWon(sim), t: sim.t - t0, x: sim.p.x, knocks: k.bumps.filter((b) => b.sends).map((b) => Math.round(b.x)), k };
+}
 /** a place that wants a tree: its soft earth, the ground's height and that of what he must get up to (px over the ground), and from where on he is there */
 const CLIMBS = [
   { bed: LAST, up: 0, to: T.wall, past: T.top[0] },
@@ -61,7 +77,7 @@ const CLIMBS = [
 export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap = 300, onFrame?: (sim: RealPlay, k: StickPiece) => void, late = 0): { sim: RealPlay; k: StickPiece; won: boolean; t: number } {
   const { sim, k } = pepperToy(s), done = new Set<number>(), t0 = sim.t;
   let seen = -1, goal = 0;
-  const todo: Pad[] = Array.from({ length: late }, () => ({})), frame = (pad: Pad) => { todo.push(pad); sim.frame(todo.shift()!); onFrame?.(sim, k); };
+  const todo: Pad[] = Array.from({ length: late }, () => ({})), /** (who is late knows it, and pulls that much higher over him: without it, it pulled just after each landing for good) */ ahead = late * 16, frame = (pad: Pad) => { todo.push(pad); sim.frame(todo.shift()!); onFrame?.(sim, k); };
   while (!pepperWon(sim) && sim.t - t0 < cap) {
     const p = sim.p, x = p.x, on = k.run.on, up = T.y - p.y, falls = p.vy > 0;
     // no stick: to the nearest place there is one, and wait there
@@ -95,9 +111,9 @@ export function playPepper(s: Setting, beds: readonly number[] = [0, 1, 2], cap 
     const low = [{ q: T.under1, up: T.pillar.up }, { q: T.under2, up: T.under2.floor[2] }].find((o) => x > o.q.rock[0] - 60 && x < o.q.wall[0] + 4 && up > o.up - 20 && up < o.q.wall[2] + 200);
     if (low) {
       const o = k.big[k.row.bellies!.findIndex((b) => b.x === low.q.lies)], there = o.x > low.q.to - 4, aim = o.t >= 0 ? o.to : o.x;
-      frame(there && p.vy < 0 && up > low.up + 60 ? { jump: true, right: true } : up > low.q.wall[2] - 4 ? { jump: true, right: true } : to(aim, 12)); continue;
+      frame(there && (late || (p.vy < 0 && up > low.up + 60)) ? { jump: true, right: true } : up > low.q.wall[2] - 4 ? { jump: true, right: true } : to(aim, 12)); continue;
     }
-    if (x > T.under1.hot[0] - 10 && x < T.three.rest[0] && up > T.pillar.up - 20 && up < T.three.up) { const c = k.big[k.row.bellies!.findIndex((b) => b.x === T.under1.big)].x; frame({ ...(k.log.at(-1)?.what === 'belly' && p.vy < 0 && up > T.three.up - 60 ? { jump: true, right: true } : to(c, 12)), down: falls && up < T.pillar.up + 160 && Math.abs(c - x) < 60 }); continue; }
+    if (x > T.under1.hot[0] - 10 && x < T.three.rest[0] && up > T.pillar.up - 20 && up < T.three.up) { const c = k.big[k.row.bellies!.findIndex((b) => b.x === T.under1.big)].x; frame({ ...(k.log.at(-1)?.what === 'belly' && p.vy < 0 && up > T.three.up - 60 - (k.log.at(-1)!.n! > 330 ? ahead * 5 : 0) ? { jump: true, right: true } : to(c, 12)), down: falls && up < T.pillar.up + 160 + ahead && Math.abs(c - x) < 60 }); continue; }
     // on the shelf: up and down over him who breathes there till he is full
     if (x > T.four.shelf[0] && x < T.peak[0] && up > T.four.wall - 4 && up < T.peak[2]) { frame(k.log.at(-1)?.what === 'belly' ? { jump: true, right: up > T.peak[2] - 20 } : to(T.four.sleeper[0], 12)); continue; }
     // the gap behind it (on Normal), and the step on the last rock: pushed in, as at the gap and the rock in the field

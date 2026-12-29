@@ -3,7 +3,8 @@
  *   npx tsx tools/testlink/pepperplay.mjs <out dir> [--only upright] [--who late,child,steady,holds] [--shots 1] [--easy 1] [--turn 20, the phone turned every so many seconds] [--page w91p, the painted one]
  * late: knows the way, sees everything 0.3 s late. child: holds on, lifts its flicks, pulls now and then where it gets no further. holds: once on it, it only holds on to the right, and never pulls. flicks: a flick every half second. steady: never stops: right all the way, up and down again and again.
  * blind2, blind3, blind4: held to the right, a pull every 2, 3, 4 s, never looking: they must NOT get out on Normal.
- * Red if one of them does not get out (a blind one: if it does), or the page throws.
+ * ordinary1, ordinary0.7, ordinary1.5: on to the right, and a pull wherever it has got no further for about so many seconds (READ-1's hand of 12-28): out, and each low rock costs it two knocks at the most.
+ * Red if one of them does not get out (a blind one: if it does), an ordinary one is knocked a third time at one rock, or the page throws.
  */
 import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 import { PEPPER as T } from '../../src/game/direct/level91.ts';
@@ -29,7 +30,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
   const up = async () => { if (at) { at = null; dir = 0; await send('touchEnd'); } }, down = async () => { if (!at) { at = [X0, Y0]; dir = 0; await send('touchStart'); } };
   const go = async (dx, dy, ms) => { if (!at) return; const n = Math.max(2, Math.round(ms / 16)), [x, y] = at; for (let i = 1; i <= n; i++) { at = [x + (dx * i) / n, y + (dy * i) / n]; await send('touchMove'); await wait(12); } };
   const steer = async (d) => { await down(); if (d !== dir) { await go((d - dir) * 42, 0, 50); dir = d; } }, pull = async () => { await go(0, 44, 55); await go(0, -44, 100); }, flick = async () => { await down(); await go(4, -76, 80); };
-  const look = () => page.evaluate(([third, wall]) => { const e = window.__toy.engine(), k = e.pieces.find((q) => q.kind === 'stick'), p = e.player, r = k.run, log = k.log; return { rolls: k.big.some((q) => q.t >= 0 && !q.snug && q.to !== q.from && Math.abs(q.x - p.x) < 400), t: e.gameTime, x: p.x, y: p.y, vy: p.vy, g: p.grounded, on: r.on, has: r.has, air: r.air, trees: k.trees.map((q) => ({ x: q.x, y: q.y, h: q.h, w: q.w })), full: k.air, belly: log.filter((q) => q.what === 'belly').at(-1)?.x ?? 0, sticks: [...(k.row.stands ?? []), ...k.trees].filter((q) => Math.abs(q.y - p.y) < 70).map((q) => q.x), end: k.splash >= 0, won: !!e.exitTotemReached, n: k.log.length, last: k.log.at(-1)?.what, rise: k.log.at(-1)?.n ?? 0, way: k.big[k.row.bellies.findIndex((q) => q.yields !== undefined)], him: k.big[k.row.bellies.findIndex((q) => q.rolls)], third: k.big[k.row.bellies.findIndex((q) => q.comes === third)]?.x ?? 0, little: k.big.filter((_, i) => k.row.bellies[i].rolls && k.row.bellies[i].size < 1), big: k.big[k.row.bellies.findIndex((q) => q.comes === wall)]?.x ?? 0, knocks: k.bumps?.length ?? 0, rock: (k.row.roofs ?? []).some((q) => p.x > q.x0 - 330 && p.x < q.x1 + 30 && p.y > q.y && p.y < q.y + 600) }; }, [T.third, T.under1.comes]);
+  const look = () => page.evaluate(([third, wall]) => { const e = window.__toy.engine(), k = e.pieces.find((q) => q.kind === 'stick'), p = e.player, r = k.run, log = k.log; return { held: k.holdsHim(), rolls: k.big.some((q) => q.t >= 0 && !q.snug && q.to !== q.from && Math.abs(q.x - p.x) < 400), t: e.gameTime, x: p.x, y: p.y, vy: p.vy, g: p.grounded, on: r.on, has: r.has, air: r.air, trees: k.trees.map((q) => ({ x: q.x, y: q.y, h: q.h, w: q.w })), full: k.air, belly: log.filter((q) => q.what === 'belly').at(-1)?.x ?? 0, sticks: [...(k.row.stands ?? []), ...k.trees].filter((q) => Math.abs(q.y - p.y) < 70).map((q) => q.x), end: k.splash >= 0, won: !!e.exitTotemReached, n: k.log.length, last: k.log.at(-1)?.what, rise: k.log.at(-1)?.n ?? 0, way: k.big[k.row.bellies.findIndex((q) => q.yields !== undefined)], him: k.big[k.row.bellies.findIndex((q) => q.rolls)], third: k.big[k.row.bellies.findIndex((q) => q.comes === third)]?.x ?? 0, little: k.big.filter((_, i) => k.row.bellies[i].rolls && k.row.bellies[i].size < 1), big: k.big[k.row.bellies.findIndex((q) => q.comes === wall)]?.x ?? 0, knocks: k.bumps?.length ?? 0, rock: (k.row.roofs ?? []).some((q) => p.x > q.x0 - 330 && p.x < q.x1 + 30 && p.y > q.y && p.y < q.y + 600) }; }, [T.third, T.under1.comes]);
   // (playwright's own picture sets a turned page back to its first size, unseen: the browser takes it)
   const pic = async (f) => (!+arg('turn', 0) ? page.screenshot({ path: f, type: 'jpeg', quality: 86 }) : fs.writeFileSync(f, Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 86 })).data, 'base64')));
   const shots = arg('shots', '') || arg('tops', '') ? new Set() : null, snap = async (n) => { if (shots && !shots.has(n) && !(+arg('tops', 0) > 1 && s.x < +arg('tops', 0))) { shots.add(n); await pic(path.join(out, `${who}-${n}-${name}.jpg`)); } };
@@ -59,6 +60,15 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
       if (Math.abs(now.x - still) > 1 || !now.g || now.on) { still = now.x; stillAt = Date.now(); }
       if (Date.now() - stillAt > 1000) { stillAt = Date.now(); await up(); await wait(200); await flick(); }
       await steer(1); if (Date.now() - beat > 1000 * +who.slice(5)) { beat = Date.now(); await pull(); } await wait(16); continue;
+    }
+    if (who.startsWith('ordinary')) {
+      const secs = 1000 * (+who.slice(8) || 1), away = !now.has && !now.held && now.sticks.filter((x) => Math.abs(x - now.x) < 420).sort((a, b) => Math.abs(a - now.x) - Math.abs(b - now.x))[0];
+      if (Math.abs(now.x - still) > 24 || now.held) { still = now.x; stillAt = Date.now(); goal = secs * (0.85 + 0.3 * rnd()); }
+      await steer(away && away < now.x - 10 ? -1 : 1);
+      if (Date.now() - stillAt > (goal || secs)) { stillAt = Date.now(); goal = secs * (0.85 + 0.3 * rnd()); await pull(); }
+      // (off his stick for a moment: it lifts and flicks again)
+      if (now.g && !now.on && !now.held && now.has) { if (!beat) beat = Date.now(); if (Date.now() - beat > 400) { beat = 0; await up(); await wait(60); await steer(1); await flick(); } } else beat = 0;
+      await wait(16); continue;
     }
     if (who === 'steady') {
       // (put back, he is told "lift your thumb, then push again", liftAgain.ts)
@@ -136,6 +146,8 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
   console.log(`   out of the picture: ${await page.evaluate(() => { const O = window.__out, all = Object.values(O).reduce((a, b) => a + b, 0); return `${all.toFixed(1)} s${all ? ` (${Object.entries(O).filter(([, v]) => v > 0.15).map(([k, v]) => `${k}: ${v.toFixed(1)}`).join(', ')})` : ''}`; })}`);
   console.log(`   the word came ${await page.evaluate(() => { const k = window.__toy.engine().pieces.find((q) => q.kind === 'stick'); return `${k.said.length} times: ${k.said.map((q) => `${Math.round(q.x)} at ${q.t.toFixed(0)} s`).join(', ')}`; })}`);
   if (arg('log', '')) console.log(await page.evaluate((all) => window.__toy.engine().pieces.find((q) => q.kind === 'stick').log.filter((l, i, a) => l.what !== 'throws' && l.what !== 'deep' && (all || i > a.length - 60 || ['red', 'gone', 'plants'].includes(l.what))).map((l) => `${l.t.toFixed(1)}${l.what}@${Math.round(l.x)},${Math.round(l.y)}:${l.n ?? ''}`).join(' '), arg('log', '') === 'all'));
+  const knocks = await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'stick').bumps.filter((b) => b.sends).map((b) => Math.round(b.x))), most = Math.max(0, ...[T.under1, T.under2].map((u) => knocks.filter((x) => x > u.rock[0] - 60 && x < u.wall[0] + 60).length));
+  if (who.startsWith('ordinary')) { console.log(`   knocked at: ${knocks.join(', ') || 'nothing'}; at one low rock ${most} at the most`); if (most > 2) bad++; }
   { const got = s.won || s.x >= till || (await look()).won; if (errs.length || (who.startsWith('blind') && !EASY ? got : !got)) bad++; }
   await ctx.close();
 }
