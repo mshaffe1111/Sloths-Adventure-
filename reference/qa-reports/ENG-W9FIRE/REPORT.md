@@ -773,3 +773,6 @@ Longest still thumb 3.8 s. **9-3 is longer than the 125 to 140 s asked for an or
 **Draw checks 9-58 and 9-55 on 9c4cbd204:** PASS, both.
 **Not checked:** a real phone; the whole list (it runs once, on REL-52's joined tree: the lead, 12-29).
 **FINAL, on bae87d04674c0560cb304b94d35f60c055d60755:** the lock against main 4b212821e: 102 of 102 stages unchanged (3,264 builds); 381 tests (touch, thumbs, claws, fire, embers, stick, rows, lamps, level check, blind thumb, ciTests, the components' own): no red; `w9-join.patch` still applies.
+
+**After READ-1's reading of the rows (fc7f3f72e):** the heart was taken for his own joy: it began where he stood, small, while she still winced. Now she laughs first, it grows before her face on the side away from him, stays there half a second, and then flies over to him (`93-31-up-the-heart-is-hers.jpg`, seen upright and sideways on the built page). stickRows.test.ts asks for that wherever on her he stands. READ-1 by touch on 9c4cbd204: blind thumb 0 of 4 at the door; ordinary hand 131 and 135 s.
+Checked on it: the ember, stick, row and blind-thumb tests, no red; tsc 0; generalitycheck PASS; draw check 9-58 PASS; the thumb that never lets go of right 135.5 s, at the door both ways up. The lock was not run again: one piece's drawing and timing changed, no level's layout.
