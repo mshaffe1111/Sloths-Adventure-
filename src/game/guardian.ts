@@ -70,7 +70,7 @@ export interface GuardianRow {
 export const guardCard = (r: Pick<GuardianRow, 'name' | 'won'>): string => `${r.won ?? 'GOOD NIGHT'} · ${r.name.toUpperCase()}`;
 
 /** what a round may know of him this step */
-export interface GuardHim { x: number; y: number; vx: number; vy: number; grounded: boolean; facing: number; /** a thumb is on the glass, and pushes that way */ thumb: boolean; pushes: -1 | 0 | 1 }
+export interface GuardHim { x: number; y: number; vx: number; vy: number; grounded: boolean; facing: number; /** a thumb is on the glass, and pushes that way */ thumb: boolean; pushes: -1 | 0 | 1; /** [ENG-W5F] his blows so far, for a cast with `fists` */ swings?: number }
 export interface GuardTell {
   /** he has one more (or so many) */
   got(n?: number): void;
@@ -208,6 +208,10 @@ export interface GuardianCast {
   look?(g: Guardian, him: { x: number; y: number }, view: { readonly w: number; readonly h: number }): import('./stagePiece.types.ts').FocusBox | null;
   /** what is to be heard and felt of it */
   hears?(e: GuardEvent, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
+  /** [ENG-W5F] his fist is his: a tap is a blow, and the round sees it (GuardHim.swings). Unset: nobody is struck, and a tap is the round's `tap` */
+  fists?: true;
+  /** [ENG-W5F] each step, after the rounds: the picture's own life, what is heard and felt of it */
+  steps?(dt: number, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
   /** he is drawn by it now, and not as ever */
   hero?(c: CanvasRenderingContext2D, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): boolean;
   /** THE HAND'S: what somebody does who knows the round, this moment (guardianPlay.ts makes a person of it) */

@@ -23,14 +23,15 @@ export class GuardianPiece implements StagePiece {
   private hurt: PieceHurt | null = null; private done = false;
   constructor(readonly row: GuardianRow, host: PieceHost, private readonly room: (r: NonNullable<GeneratedStage['room']>) => void) {
     const cast = GUARDIANS[row.cast]; if (!cast) throw new Error(`no guardian's cast '${row.cast}' (guardian.ts GUARDIANS: ${Object.keys(GUARDIANS).join(', ')})`);
-    this.cast = cast; this.g = new Guardian(row, host.easy, cast.rounds(row, host.easy)); this.fresh = new FreshThumb(host); if (!row.easyHearts) this.neverOnEasy = true;
+    this.cast = cast; this.g = new Guardian(row, host.easy, cast.rounds(row, host.easy)); this.fresh = new FreshThumb(host); if (!row.easyHearts) this.neverOnEasy = true; if (cast.fists) (this as { takesTap?: unknown }).takesTap = undefined; // [ENG-W5F]
     if (row.rounds[0].room) room(row.rounds[0].room);
   }
-  private him(host: PieceHost): GuardHim { const p = host.player, G = host.glass?.(), old = this.fresh.holds(); return { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: !!G?.on, pushes: old ? 0 : G?.pushes ?? 0 }; }
+  private him(host: PieceHost): GuardHim { const p = host.player, G = host.glass?.(), old = this.fresh.holds(); return { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: !!G?.on, pushes: old ? 0 : G?.pushes ?? 0, swings: host.swings ?? 0 }; }
   step(dt: number, host: PieceHost) {
     const g = this.g;
     host.clear?.(); heartRow.keepAway(!g.hearts);
     this.does(g.step(dt, this.him(host), introCardUp()), host);
+    this.cast.steps?.(dt, host, g); // [ENG-W5F]
     // (nobody else's aside over a meeting; what he or she says of its own is said)
     if (!g.word || (g.word.word.who ?? 'guardian') === 'guardian') host.show();
     const box = this.cast.look?.(g, host.player, host.view); if (box) host.frame(box);
