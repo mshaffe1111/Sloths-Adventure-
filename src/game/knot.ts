@@ -18,7 +18,7 @@ export const KNOT = {
   /** he rears from this near (px), so long (s), strikes so far beyond, is back after so long; then nothing for so long */ rears: 150, rear: { normal: 1.2, easy: 1.9 }, bite: 34, out: 0.13, back: 0.35, rest: { normal: 1.1, easy: 1.8 },
   /** the first one of all falls short by itself: so one sees what he does before it can cost anything */ free: 1,
   /** wound up: he strains, so long till it gives (s); his head is short of Pokey by this at the least (px) */ gk: 1.5, short: 80,
-  /** no more of a turn than this (of one) in so long (s): Dot goes round, and he looks after her; and so long: he goes after her himself (a second time after half as long) */ gain: 0.2, dot: { normal: 20, easy: 20 }, leads: { normal: 45, easy: 40 }, lap: 3.2, /** on Normal only for one who tries: he has been so much of a turn to and fro since anything came of it (who hops at the wall, or stands, has not) */ tries: 0.6,
+  /** no more of a turn than this (of one) in so long (s): Dot goes round, and he looks after her; and so long: he goes after her himself (a second time after half as long) */ gain: 0.2, dot: { normal: 20, easy: 20 }, leads: { normal: 45, easy: 40 }, lap: 3.2, /** on Normal only for one who tries: he has been so much of a turn to and fro since anything came of it (who hops at the wall, or stands, has not) */ tries: 0.35,
 } as const;
 const cross = (a: Pt, b: Pt, c: Pt) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x), dist = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y);
 

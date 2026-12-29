@@ -352,8 +352,6 @@ export interface GeneratedStage {
   sun?: import('./pieces/sunPiece.ts').SunLaid;
   /** grandmother's footsteps (tiptoe.ts; direct/lay.ts Beat.tiptoe; pieces/tiptoePiece.ts) (ENG-W6LIGHTS) */
   tiptoe?: import('./tiptoe.ts').TipRow;
-  /** the snake on his own leash (knot.ts; direct/lay.ts Beat.knot; pieces/knotPiece.ts) (ENG-W6LIGHTS) */
-  knot?: import('./knot.ts').KnotRow;
   loneChairs?: import('./pieces/chairWallPiece.ts').ChairLaid[];
   fallenChairs?: import('./pieces/chairWallPiece.ts').FallenChairLaid[];
   /** the stone sentries (sentryMan.ts; direct/lay.ts Beat.sentries, run by pieces/sentryPiece.ts; ENG-W7SENTRY) */
