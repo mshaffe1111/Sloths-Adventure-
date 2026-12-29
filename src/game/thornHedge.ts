@@ -1,12 +1,11 @@
 /**
- * thornHedge — THE HEDGE ROUND THORNBARK (S-1, rounds one and two; W8-PITCH-2; reference/design/v2/bosses-9-s1.md, "One bite at a time"): the rule alone, no picture, no engine.
+ * thornHedge — THE HEDGE ROUND THORNBARK (S-1, round one; W8-PITCH-2; reference/design/v2/bosses-9-s1.md, "One bite at a time"): the rule alone, no picture, no engine.
  * He nibbles his way through a hedge of thorns, bite by bite, and what he has bitten stays bitten. After so many bites Thornbark's eyes go red, the red shines out THROUGH THE HOLE, and the thorns
  * throw his arm out where it shone: as high as the hole is, as far as it is deep. The old roots are the one place it never reaches. Nobody is beaten: he is through when he is through.
- * ROUND TWO, the same rule turned once: as the arm goes back it pulls ITS hole shut behind it, and only that one. Each time by less, and the hedge paler, and at last not at all: it gets tired of him.
- * THE ARM COMES THROUGH THE DEEPEST HOLE, and only there do the thorns stand up. So who has bitten a deep one high up eats on below in peace while the arm goes out over his head, and what he eats there stays: where do I want it?
+ * The arm comes through the deepest hole, and only there do the thorns stand up. ROUND TWO is another rule: thornWay.ts.
  * WHO IS STRUCK (READ-1, the lead 12-26: never running was the quickest way): the arm carries him back to the old roots, and the hole closes by a bite; struck again and again, by two, by four: all he had bitten.
  *   So a thumb that only taps never gets through. One arm that finds nobody, and it begins again at one.
- * A life lost: the holes stay as they are, and it is one closing more tired (the one place where that is so; the lead, 12-26).
+ * A life lost: the holes stay as they are (the one place where that is so; the lead, 12-26).
  * Names no stage; a row says where it stands.
  */
 export interface HedgeRow {
@@ -19,9 +18,9 @@ export interface HedgeRow {
 }
 export const HEDGE = {
   /** so far from his middle a bite reaches (px), and how far over his feet his mouth is */
-  reach: 52, mouth: 46,
+  reach: 76, mouth: 46,
   /** so much farther off a tap still means a bite: he steps up to it by himself (px, px/s) */
-  steps: 34, walks: 260,
+  steps: 12, walks: 260,
   /** no two bites closer together than this (s) */
   chews: 0.15,
   /** so many bites and the eyes go red; and so long after a bite they do by themselves (s) */
@@ -32,8 +31,7 @@ export const HEDGE = {
   finger: 56, each: 22, all: 4,
   /** it fills his hole, but for so much over and under it (px): plainly too high to hop */
   spare: 3,
-  /** ROUND TWO: the arm pulls its hole shut by so many bites, the first time, the second, ... and after these by none; one bite every so long (s) */
-  shuts: [2, 2, 2, 1, 1, 1], shutsEasy: [2, 1, 1, 1], pull: 0.17,
+  /** as the arm goes back the hole closes, a bite every so long (s) */ pull: 0.17,
   /** struck once, twice, one after the other: the hole closes by so many bites; after that, by all he has bitten since the last arm */
   loses: [1, 2],
   /** it all closes: a layer every so long, and puts him out (s) */
@@ -57,23 +55,20 @@ export class ThornHedge {
   rest = Infinity;
   /** the hole the arm comes through: its lowest and highest row */
   hole: readonly [number, number] = [0, 0];
-  /** so often it has closed (and one more for each life lost): so tired it is */
-  tired = 0;
-  /** still to be pulled shut behind this arm, and the time to the next bite of it */
-  private pulls = 0; private pull = 0; /** and single bites, because he was struck */ private loses = 0;
+  /** still to close because he was struck (bites), and the time to the next of them (s) */
+  private loses = 0; private pull = 0;
   /** bitten between the last arm and this one */
   private took = 0;
+  /** round one is over: it stands whole, and is another's (thornWay.ts) */
+  get done(): boolean { return this.over; } private over = false;
   /** arms that struck him, one after the other */
   inARow = 0;
   /** this arm has struck him */
   struck = false;
   private last: { r: number; since: number; rest: number } | null = null;
-  constructor(readonly row: HedgeRow, readonly easy = false, public round: 1 | 2 = 1) {
+  constructor(readonly row: HedgeRow, readonly easy = false) {
     this.depth = Array.from({ length: row.high }, () => 0);
   }
-  private get shuts(): readonly number[] { return this.easy ? HEDGE.shutsEasy : HEDGE.shuts; }
-  /** how tired of him it is, 0 to 1 */
-  get pale(): number { return this.round === 2 ? Math.min(1, this.tired / this.shuts.length) : 0; }
 
   /** the rows a body stands before with its feet at y: two of them */
   rowsAt(y: number): readonly [number, number] {
@@ -103,20 +98,16 @@ export class ThornHedge {
     const l = this.last; if (!l || this.rest > HEDGE.sure) return false;
     this.depth[l.r]--; this.bites--; this.since = l.since; this.rest = l.rest + this.rest; this.last = null; return true;
   }
-  /** a life lost: the holes stay, and it is one closing more tired of him */
-  life() { this.mood = 'still'; this.t = 0; this.since = 0; this.pulls = 0; this.loses = 0; if (this.round === 2) this.tired++; }
+  /** a life lost: the holes stay */
+  life() { this.mood = 'still'; this.t = 0; this.since = 0; this.loses = 0; }
   /** the arm has him */
   hit() { this.struck = true; this.loses = HEDGE.loses[this.inARow++] ?? this.took; this.pull = 0.1; }
-  /** it all grows shut, and round two begins */
-  grow() { this.mood = 'grows'; this.t = 0; }
-  /** round two by itself (the page's button; a play cut off) */
-  toTwo() { this.depth.fill(0); this.round = 2; this.mood = 'still'; this.t = 0; this.bites = 0; this.since = 0; this.arms = 0; this.inARow = 0; }
-  /** the arm goes back, and pulls its hole shut behind it */
+  /** he is through: it all grows shut */
+  grow() { this.mood = 'grows'; this.t = 0; this.over = true; }
+  /** the arm goes back: who was struck loses of his hole */
   private closes(dt: number) {
-    if (this.mood === 'out' || !(this.pulls || this.loses) || (this.pull -= dt) > 0) return;
-    this.pull = HEDGE.pull; const [lo, hi] = this.hole;
-    if (!this.pulls) { this.loses--; let at = lo; for (let r = lo; r <= hi; r++) if (this.depth[r] > this.depth[at]) at = r; if (this.depth[at]) { this.depth[at]--; this.grew = at; } return; }
-    this.pulls--; for (let r = this.hole[0]; r <= this.hole[1]; r++) if (this.depth[r]) { this.depth[r]--; this.grew = r; }
+    if (this.mood === 'out' || !this.loses || (this.pull -= dt) > 0) return;
+    this.pull = HEDGE.pull; this.loses--; const [lo, hi] = this.hole; let at = lo; for (let r = lo; r <= hi; r++) if (this.depth[r] > this.depth[at]) at = r; if (this.depth[at]) { this.depth[at]--; this.grew = at; }
   }
   /** the row that closed by one in this step, or -1 */
   grew = -1;
@@ -156,11 +147,11 @@ export class ThornHedge {
     switch (this.mood) {
       case 'grows': {
         if (this.t < HEDGE.layer) return null; this.t -= HEDGE.layer; let any = false; for (let r = 0; r < this.row.high; r++) if (this.depth[r]) { this.depth[r]--; any = true; this.grew = r; }
-        if (any) return null; this.toTwo(); return 'still';
+        return any ? null : go('still');
       }
-      case 'still': if (!this.bites || this.through || (this.rest < HEDGE.sure && this.since <= HEDGE.wakes) || (this.since < HEDGE.wakes && !(this.since > 0 && this.rest > HEDGE.sulks))) return null; this.hole = this.deepest(); return go('red');
+      case 'still': if (!this.bites || this.done || this.through || (this.rest < HEDGE.sure && this.since <= HEDGE.wakes) || (this.since < HEDGE.wakes && !(this.since > 0 && this.rest > HEDGE.sulks))) return null; this.hole = this.deepest(); return go('red');
       case 'red': if (this.t < this.redFor) return null; this.arms++; this.took = this.since; this.since = 0; this.struck = false; return go('out');
-      case 'out': if (this.t < HEDGE.out + HEDGE.stays) return null; if (!this.struck) this.inARow = 0; if (this.round === 2 && !this.through) { this.pulls = this.shuts[this.tired] ?? 0; this.pull = HEDGE.pull; if (this.pulls) this.tired++; } return go('back');
+      case 'out': if (this.t < HEDGE.out + HEDGE.stays) return null; if (!this.struck) this.inARow = 0; return go('back');
       case 'back': return this.t < HEDGE.back ? null : go('still');
     }
   }
