@@ -294,11 +294,21 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the toy on the real eng
   } finally { delete DIRECT_LEVELS[LAVA_TOY]; setDifficulty('normal'); }
 });
 
-test('help at the last wall: after three misses the boulder comes down on the step under the way out, and stays there till he is on its back; before that it hunts as ever', () => {
+test('help at the last wall: after the first miss the boulder comes down on the step under the way out, and stays there till he is on its back; before that it hunts as ever', () => {
   let w = new FlipWall(lastWall95()); const until = (f: () => boolean, s = 9) => { for (let t = 0; t < s && !f(); t += DT) w.step(DT); assert.ok(f()); }, mid = w.row.short!;
   hop(w, UR); hop(w, UR); until(() => w.it!.phase === 'sits'); assert.equal(w.it!.at, w.row.boulder);
-  w = new FlipWall(lastWall95()); w.tries = BOULDER.tries; w.again(); hop(w, UR); hop(w, UR); until(() => w.it!.phase === 'sits'); assert.equal(w.it!.at, mid);
+  w = new FlipWall(lastWall95()); w.tries = 1; w.again(); hop(w, UR); hop(w, UR); until(() => w.it!.phase === 'sits'); assert.equal(w.it!.at, mid);
   for (let t = 0; t < 12; t += DT) w.step(DT);
   assert.deepEqual([w.it!.at, w.it!.phase, w.at], [mid, 'sits', 2], 'it waits for him');
   hop(w, DL); assert.ok(w.onIt); hop(w, UL, 0.5); assert.equal(w.at, OUT);
+});
+
+test('the wall that shows: he turns the one he can, and what comes after him turns the one he cannot, by itself; whatever he does there it is done after his first hop within twelve beats, and nobody loses a heart', () => {
+  let seed = 3; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  assert.deepEqual(flipFaults(wall95('shown')), []); assert.notDeepEqual(flipFaults({ ...wall95('shown'), keeps: [] }), [], 'without its stone the boulder\'s own step is a fault');
+  for (const easy of [false, true]) for (let n = 0; n < 200; n++) {
+    const w = new FlipWall(wall95('shown'), easy), low = w.row.far![0]; assert.equal(w.row.steps.length, 4); assert.ok(w.steps[low].red);
+    hop(w, UL); let t = 0; for (; t < 30 && !w.whole; t += DT) { if (n && rnd() < 0.08) w.flick(rnd() - 0.5, rnd() - 0.5); w.step(DT); }
+    assert.ok(w.whole && !w.steps[low].red, `play ${n}`); assert.ok(t < 12 * w.beatS, `play ${n}: ${t} s`); assert.equal(w.tries, 0, `play ${n}`);
+  }
 });

@@ -4,10 +4,10 @@
  *   THE LIZARD (`lizard`): it hops ahead of him from plate to plate, never far, and its landings count too: on a road that begins black it leaves red, and his own landing makes that hold him.
  *   THE LAVA (`lava`): who falls is back on the last plate or rock that held him, his plates as he left them, that one black under him. A heart on Normal, nothing on Easy.
  *   THE BOULDER (`chase`): the wall's own hunter on a road: from its end it comes at him, plate by plate, two beats a hop, and turns what it lands on. He may jump on it: it throws him up, and it is
- *   cold for three beats. It has him when it lands on him, or he runs into it: back to the rock at the road's turn, and it begins again.
+ *   cold for three beats, from whatever side he comes at it. It has him when it lands on the plate he stands on, and only then: back to the rock at the road's turn, and it begins again; each time it is slower.
  * Pure but for the platforms the engine gave it; run by pieces/flipPiece.ts, laid by direct/lay.ts Beat.flips (a wall's `road` is the way to it).
  */
-import { BOULDER, FLIP, FlipStep, LIZARD, type BoulderRun, type FlipPlace, type LizardRun } from './flipStep.ts';
+import { BOULDER, FLIP, FlipStep, LIZARD, slowed, type BoulderRun, type FlipPlace, type LizardRun } from './flipStep.ts';
 import type { Platform } from './types.ts';
 
 export const PLATE = {
@@ -16,6 +16,7 @@ export const PLATE = {
   /** so far in from a rock's end he is put back (px) */ inside: 34,
   /** the lizard goes on when he is this near it (px), and has sat so long (s) */ near: 330, sits: 0.32,
   /** the boulder comes when he is so near the first of its plates (px); it throws him up so fast (px/s) */ wakes: 620, throws: 760,
+  /** HELP: when it has had him so often, it is tired: it comes down, and sleeps */ tires: 3,
 } as const;
 export interface PlateSpot extends FlipPlace { black?: true; /** it has a foot: red too it holds him */ holds?: true }
 /** the way to a wall: he is set down on it at `from` by the wall before (unset: he walks into the level on it), and steps on the lift at `lift` (unset: the wall stands at its end, on the ground) */
@@ -45,11 +46,13 @@ export class PlateRoad {
   thrown = false;
   /** how many of its plates it has taken */
   went = 0;
+  /** how often it has had him */
+  had = 0;
   /** landings, and falls, for the tests */
   landed = 0; fell = 0;
   constructor(readonly row: RoadRow, readonly easy: boolean) { this.steps = this.fresh(); this.lizard = this.sits(); this.starts(); }
   private starts() { const c = this.row.chase, q = c && this.row.plates[c.by[0]]; this.place = 0; this.it = q ? { at: c.by[0], phase: 'away', t: 0, to: c.by[0], x: q.x, y: q.y - 900 } : null; }
-  get beatS(): number { return this.easy ? BOULDER.beat.easy : BOULDER.beat.normal; }
+  get beatS(): number { return (this.easy ? BOULDER.beat.easy : BOULDER.beat.normal) * slowed(this.had); }
   /** (as a wall's boulder is asked, for its picture) */
   every(): number { return BOULDER.every; }
   till(it: BoulderRun): number { return it.nap ?? BOULDER.cold * this.beatS; }
@@ -82,7 +85,7 @@ export class PlateRoad {
       else if (s.heat > 0 && Math.floor((s.heat / this.hold) ** 1.5 * 6) !== Math.floor((was / this.hold) ** 1.5 * 6)) this.says.push('tick');
     });
     this.stepLizard(dt, p);
-    if (this.stepIt(dt, p, tiles)) { this.last = this.row.chase!.home; this.fell++; this.says.push('caught'); this.starts(); return true; }
+    if (this.stepIt(dt, p, tiles)) { this.last = this.row.chase!.home; this.fell++; this.had++; this.says.push('caught'); this.starts(); return true; }
     // (wherever he goes in, beyond the road's ends too, and though there is ground under the lava: READ-2 leapt off its far end and walked on along the bottom)
     if (p.y < this.row.lava + PLATE.under || !this.last) return false;
     this.fell++; this.says.push('fell');
@@ -104,24 +107,23 @@ export class PlateRoad {
     const P = this.row.plates, first = P[c.by[0]], home = c.home;
     if (it.phase === 'away') {
       // (he is on its road, up from its turn)
-      if (Math.abs(p.x - home.x) > PLATE.wakes || p.y > home.y + 60 || !p.grounded || this.on < 0 || !c.by.includes(this.on)) return false;
+      if (Math.abs(p.x - home.x) > PLATE.wakes || p.y > home.y + 60 || !p.grounded || this.on < 0 || !c.by.includes(this.on) || this.on === c.by[0]) return false;
       it.phase = 'drop'; it.t = 0; this.says.push('comes');
     }
     it.t += dt;
     const lands = (k: number) => { it.at = k; it.phase = 'sits'; it.t = 0; it.x = P[k].x; it.y = P[k].y; const s = this.steps[k], q = tiles[k]; s.gone = NaN; if (q) q.broken = false; s.land(); this.says.push(s.red ? 'itRed' : 'itBlack'); };
-    if (it.phase === 'drop') { const u = Math.min(1, it.t / BOULDER.drop); it.y = first.y - 620 * (1 - u * u); if (u >= 1) lands(c.by[0]); }
+    if (it.phase === 'drop') { const u = Math.min(1, it.t / BOULDER.drop); it.y = first.y - 620 * (1 - u * u); if (u >= 1) { lands(c.by[0]); if (this.had >= PLATE.tires) { it.phase = 'cold'; it.nap = Infinity; const s = this.steps[it.at]; if (s.red) s.land(); this.says.push('cold'); } } }
     else if (it.phase === 'sits') {
       const every = BOULDER.every * B - BOULDER.leap, to = this.aimOf(it);
       if (it.t >= every) { if (to === it.at) it.t = every - 0.2; else { it.to = to; it.phase = 'leap'; it.t -= every; this.says.push('leap'); } }
     } else if (it.phase === 'cold') { if (it.t >= this.till(it)) { it.phase = 'sits'; it.t = 0; this.says.push('wakes'); } }
-    else { const u = Math.min(1, it.t / BOULDER.leap), a = P[it.at], b = P[it.to]; it.x = a.x + (b.x - a.x) * u; it.y = a.y + (b.y - a.y) * u - 2 * BOULDER.over * 4 * u * (1 - u); if (u >= 1) { this.place = c.by.indexOf(it.to); lands(it.to); } }
-    // (on its back: up he goes; into it, or under it: it has him; cold it lets him through)
-    const dx = Math.abs(p.x - it.x), top = it.y - 2 * BOULDER.r;
-    // (nobody shares a plate with it, not on its very edge either)
-    if (it.phase === 'sits' && p.grounded && this.off === 0 && this.on === it.at) return true;
-    if (dx > BOULDER.r + 16 || p.y < top - 6 || p.y - 66 > it.y) return false;
-    if (!p.grounded && p.vy > 0 && p.y < it.y - BOULDER.r * 0.7) { if (it.phase !== 'leap') { it.phase = 'cold'; it.t = 0; const s = this.steps[it.at]; if (s.red) s.land(); } this.thrown = true; this.says.push('cold'); return false; }
-    return it.phase !== 'cold' && it.phase !== 'drop' && !(p.vy < 0 && p.y < it.y - 10);
+    // (THE ONE WAY IT HAS HIM: it comes down on the plate he stands on. What he leaps at is its back, from whatever side, as on the walls)
+    else { const u = Math.min(1, it.t / BOULDER.leap), a = P[it.at], b = P[it.to]; it.x = a.x + (b.x - a.x) * u; it.y = a.y + (b.y - a.y) * u - 2 * BOULDER.over * 4 * u * (1 - u); if (u >= 1) { this.place = c.by.indexOf(it.to); lands(it.to); if (p.grounded && this.off === 0 && this.on === it.at) return true; } }
+    if (it.phase !== 'sits' && it.phase !== 'cold') return false;
+    // (on its back: up he goes, and it is cold)
+    const over = Math.abs(p.x - it.x) <= BOULDER.r + 20 && p.y >= it.y - 2 * BOULDER.r - 6 && p.y - 66 <= it.y;
+    if (p.grounded ? this.off === 0 && this.on === it.at : over && p.vy > 0) { it.phase = 'cold'; it.t = 0; const s = this.steps[it.at]; if (s.red) s.land(); this.thrown = true; this.says.push('cold'); }
+    return false;
   }
   private stepLizard(dt: number, p: Him) {
     const l = this.lizard, r = this.row.lizard;

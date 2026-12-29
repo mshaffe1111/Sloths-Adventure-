@@ -25,7 +25,7 @@ export const FLIP = {
   /** a hop from one to the next (s), and how high it goes over the straight way, up and down (px) */
   hop: 0.3, over: { up: 30, down: 16 },
   /** red holds him this long (s); it is seen to go for the last of it; then it sinks, and is back, red, so long after */
-  hold: { normal: 1, easy: 1.7 }, sink: 0.24, back: 0.8,
+  hold: { normal: 1.7, easy: 2.7 }, /** ... so many times as long after so many losses at this wall */ holds: [1, 1.2, 1.8, 2.5] as readonly number[], sink: 0.24, back: 0.8,
   /** he drops this fast (px/s²) */
   g: 1900,
   /** the wall is his thumb's this near its foot (px); and he is let go so far off it */
@@ -35,6 +35,7 @@ export const FLIP = {
   /** a lean and a flick that come so close together (s) are one hop: that is how he jumps to a side everywhere else (READ-2, 12-26) */ pair: 0.15, /** level, or straight up: less than this much of the other way (the part of 1) */ plain: 0.42,
   /** a flick this much off a step's own way (the cosine) is not meant for it */
   aim: 0.55,
+  /** a long wall (FlipRow.eases) helps with time too: so long at it (s) counts as the first of its helps, and so much more as the next */ eases: { from: 50, each: 25 },
   /** all black: this long (s) before it is told */
   whole: 0.3,
   /** a hop he cannot make: so long he tries, so long he shakes his head (s); so far he gets, out and up (px) */
@@ -42,7 +43,7 @@ export const FLIP = {
 } as const;
 
 /** the boulder: a beat (one hop of his at a child's pace, s); it comes down after `enters` beats, hops every `every`, is cold for `cold`. HELP, after so many `tries` lost at this wall: it is cold for `colder`, so the jump is still his to find; its leap and its fall (s); how high he stands on it (px) */
-export const BOULDER = { beat: { normal: 0.75, easy: 1.1 }, enters: 2, tries: 3, every: 2, cold: 3, colder: 5, leap: 0.34, drop: 0.6, lean: 0.5, over: 40, top: 46, r: 29, /** from its back he gets this high (px): a ledge up there is two steps over its step, and no hop from there */ up: 104, /** he stands under it: it hangs this far over his step (px), and then takes so long to come down (s) */ hangs: 165, falls: 0.28, /** a far step it has not turned in so long (s): beside it, it hops only every so many beats */ asks: 40, slow: 3 } as const;
+export const BOULDER = { beat: { normal: 1, easy: 1.35 }, /** HELP: a far step not turned for so long (s): it goes there by itself, wherever he is, and is soon awake again */ gives: 75, /** ... times as long after so many losses here */ slows: [1, 1.2, 1.5, 1.8, 2] as readonly number[], /** HELP, from the second loss at a wall on: while he stands (so long, s), it does not come down on him; and when he moves it takes so long again (s) */ dares: { after: 2, stands: 0.5, again: 0.9 }, enters: 2, tries: 3, every: 2, cold: 3, colder: 5, leap: 0.34, drop: 0.6, lean: 0.5, over: 40, top: 46, r: 29, /** from its back he gets this high (px): a ledge up there is two steps over its step, and no hop from there */ up: 104, /** he stands under it: it hangs this far over his step (px), and then takes so long to come down (s) */ hangs: 165, falls: 0.28, /** a far step it has not turned in so long (s): beside it, it hops only every so many beats */ asks: 40, slow: 3 } as const;
 /** the lizard: its hop to the boulder's back and home (s), how high over the straight way (px), and how long it stands on it (s) */
 export const LIZARD = { hop: 0.42, over: 46, on: 0.8, /** ... it leaps so long after the boulder has come down (s) */ after: 0.35, /** and the boulder is cold for so long (s) */ cold: 1.25 } as const;
 
@@ -65,7 +66,9 @@ export interface FlipRow { steps: FlipPlace[]; foot: FlipPlace; bed: number; lav
   show?: FlipPlace;
   /** steps with a foot: they turn like any other, but red too they hold him as long as he likes (he has to wait there for the boulder) */
   holds?: readonly number[];
-  /** a long wall: after so many tries lost here two of its steps are stone when he comes back, and stay so: black, whatever lands on them */
+  /** steps that stay as they are once they are black: stone from then on (the wall that shows: nobody can spoil it) */
+  keeps?: readonly number[];
+  /** a long wall: after so many tries lost here (or so long at it, FLIP.eases) two of its steps are stone when he comes back, and stay so: black, whatever lands on them */
   eases?: readonly number[];
   /** a line Dot says after so many tries lost here, till he has jumped on it */
   tell?: { after: number; say: string };
@@ -85,7 +88,9 @@ export class FlipStep {
   hard = false;
   constructor(readonly first: boolean, /** red too it holds him */ readonly holds = false) { this.red = first; }
   get there(): boolean { return Number.isNaN(this.gone); }
-  land(): void { this.red = !this.hard && !this.red; this.heat = 0; this.since = 0; }
+  /** black once, it is stone (FlipRow.keeps) */
+  keeps = false;
+  land(): void { this.red = !this.hard && !this.red; if (this.keeps && !this.red) this.hard = true; this.heat = 0; this.since = 0; }
   /** one step of time; true as it sinks under who stands on it */
   step(dt: number, stood: boolean, hold: number): boolean {
     this.since += dt;
@@ -117,6 +122,8 @@ export function flipNext(row: Pick<FlipRow, 'steps' | 'foot' | 'start' | 'far'>,
 export function boulderNext(row: Pick<FlipRow, 'steps' | 'far'>): number[][] {
   return row.steps.map((a, i) => row.steps.flatMap((b, k) => (k !== i && Math.abs(Math.abs(b.x - a.x) - FLIP.dx) <= FLIP.slack && (Math.abs(Math.abs(b.y - a.y) - FLIP.dy) <= FLIP.slack || (row.far?.includes(k) && b.y > a.y && b.y - a.y < FLIP.dy * 3) || (row.far?.includes(i) && a.y > b.y && a.y - b.y < FLIP.dy * 3)) ? [k] : [])));
 }
+/** HELP: who has lost twice at a place, for him it goes slower there (its beats so many times as long), and slower still after more */
+export const slowed = (lost: number): number => BOULDER.slows[Math.min(BOULDER.slows.length - 1, lost)];
 export interface BoulderRun { at: number; phase: 'away' | 'drop' | 'sits' | 'leap' | 'cold'; t: number; to: number; x: number; y: number; /** cold for the lizard: so long (s) */ nap?: number; /** he stands where it comes down */ hangs?: true; /** at the end it looks here */ look?: FlipPlace; /** it sleeps for good, beside the other: which side it lies (-1, 1) */ met?: 1 | -1 }
 
 /** the lizard: on its ledge, on its way over, on the boulder, on its way home */
@@ -163,44 +170,54 @@ export class FlipWall {
     this.steps = this.fresh(); this.x = row.foot.x; this.y = row.foot.y; this.at = row.start ?? FOOT; this.comes(); this.sits();
   }
   private sits() { const q = this.row.show; this.due = false; this.lizard = q ? { phase: 'home', t: 9, x: q.x, y: q.y, x0: q.x, y0: q.y } : null; }
-  private fresh() { return this.row.steps.map((_, i) => new FlipStep(!this.row.black?.includes(i) && i !== this.row.start, !!this.row.holds?.includes(i))); }
-  private comes() { this.it = this.waits(this.helped ? this.row.short ?? this.row.boulder : this.row.boulder); this.mate = this.waits(this.row.boulder2); this.tick = 0; }
+  private fresh() { return this.row.steps.map((_, i) => { const s = new FlipStep(!this.row.black?.includes(i) && i !== this.row.start, !!this.row.holds?.includes(i)); if (this.row.keeps?.includes(i)) { s.keeps = true; s.hard = !s.red; } return s; }); }
+  private comes() { this.it = this.waits(this.row.boulder); this.mate = this.waits(this.row.boulder2); this.tick = 0; }
   /** the boulder that lies or sits on this step */
   private on(i: number): BoulderRun | null { for (const it of [this.it, this.mate]) if (it && i >= 0 && it.at === i && (it.phase === 'sits' || it.phase === 'cold')) return it; return null; }
   private waits(i: number | undefined): BoulderRun | null { return i === undefined ? null : { at: i, phase: 'away', t: 0, to: i, x: this.row.steps[i].x, y: this.row.steps[i].y - 900 }; }
-  get beatS(): number { return this.easy ? BOULDER.beat.easy : BOULDER.beat.normal; }
+  get beatS(): number { return (this.easy ? BOULDER.beat.easy : BOULDER.beat.normal) * slowed(this.tries); }
   /** he has lost it often enough to be helped */
   get helped(): boolean { return this.tries >= BOULDER.tries; }
   /** how long it is cold (beats) */
-  get coldFor(): number { return this.helped ? BOULDER.colder : BOULDER.cold; }
+  get coldFor(): number { return this.gives ? 1 : this.helped ? BOULDER.colder : BOULDER.cold; }
   /** ... and until when now (s) */
   get coldTill(): number { return this.till(this.it); }
-  till(it: BoulderRun | null): number { return it?.nap ?? this.coldFor * this.beatS + this.beatS - FLIP.hop; }
+  till(it: BoulderRun | null): number { return it?.nap ?? (this.gives ? 0.1 : undefined) ?? this.coldFor * this.beatS + this.beatS - FLIP.hop; }
+  private get gives(): boolean { return !!this.row.far && this.asked >= BOULDER.gives; }
   /** how many beats it stays on this step before it hops */
-  every(i: number): number { return this.asked >= BOULDER.asks && this.near[i].some((k) => this.row.far!.includes(k)) ? BOULDER.slow : BOULDER.every; }
+  every(i: number): number { return this.gives ? 1 : this.asked >= BOULDER.asks && this.near[i].some((k) => this.row.far!.includes(k)) ? BOULDER.slow : BOULDER.every; }
   /** where it looks: the way it would hop; staying longer, first at the step it is wanted on */
   get eyes(): number { return this.eyesOf(this.it!); }
   eyesOf(it: BoulderRun): number { return it.phase === 'leap' ? it.to : it.phase === 'sits' && this.every(it.at) > BOULDER.every && it.t < this.beatS ? this.near[it.at].find((k) => this.row.far!.includes(k))! : this.aimOf(it); }
   /** where he stands on a step: on the boulder, if it is there */
   private topOf(i: number): number { return this.place(i).y - (this.on(i) ? BOULDER.top : 0); }
   place(i: number): FlipPlace { return i === FOOT ? this.row.foot : i === OUT ? this.row.out! : this.row.steps[i]; }
-  get hold(): number { return this.easy ? FLIP.hold.easy : FLIP.hold.normal; }
+  /** (it holds longer where he has lost twice) */
+  get hold(): number { return (this.easy ? FLIP.hold.easy : FLIP.hold.normal) * FLIP.holds[Math.min(FLIP.holds.length - 1, this.tries)]; }
   get still(): boolean { return !this.hop && !this.fall; }
   get reds(): number { return this.steps.filter((s) => s.red).length; }
   /** he is at the foot again, the wall as he left it */
   toFoot(): void { this.nope = null; this.at = this.row.start ?? FOOT; this.hop = this.fall = this.next = null; this.x = this.row.foot.x; this.y = this.row.foot.y; }
+  /** how long he has been at this wall (s), and how long he has stood still */
+  private here = 0; private idle = 0;
+  /** HELP on a long wall: two more of its steps are stone for each of its helps he has come to, by misses or by time. Those that do not hold him yet, then those he has left red, then the lower ones; never one that somebody is on */
+  private ease(): boolean {
+    const e = this.row.eases; if (!e) return false;
+    const by = Math.max(e.filter((k) => this.tries >= k).length, this.here < FLIP.eases.from ? 0 : 1 + Math.floor((this.here - FLIP.eases.from) / FLIP.eases.each)), S = this.row.steps; let some = false;
+    for (let n = 2 * by - this.steps.filter((s) => s.hard).length; n > 0; n--) {
+      const i = S.map((_, i) => i).filter((i) => i !== this.row.start && i !== this.at && i !== this.hop?.to && ![this.it, this.mate].some((q) => q && q.phase !== 'away' && (q.at === i || q.to === i)) && !this.row.far?.includes(i) && !this.steps[i].hard && this.steps[i].there).sort((a, b) => +this.steps[a].holds - +this.steps[b].holds || +this.steps[b].red - +this.steps[a].red || S[b].y - S[a].y)[0];
+      if (i === undefined) break;
+      Object.assign(this.steps[i], { hard: true, red: false, since: 0 }); some = true;
+    }
+    return some;
+  }
   /** he has lost it: at its foot again, and every color as it was (every coloring of every wall can be finished: flipStep.test.ts); his own first step is hard, or he would only sink again */
   again(): void {
     if (this.whole) return;
     for (const s of this.steps) { s.gone = NaN; s.heat = 0; }
     if (this.row.start !== undefined && this.steps[this.row.start].red) this.steps[this.row.start].land();
     this.beat = NaN; this.began = false;
-    // (those that do not hold him yet, then those he has left red, then the lower ones)
-    for (let n = 2 * (this.row.eases ?? []).filter((k) => this.tries >= k).length - this.steps.filter((s) => s.hard).length; n > 0; n--) {
-      const S = this.row.steps, i = S.map((_, i) => i).filter((i) => i !== this.row.start && !this.row.far?.includes(i) && !this.steps[i].hard).sort((a, b) => +this.steps[a].holds - +this.steps[b].holds || +this.steps[b].red - +this.steps[a].red || S[b].y - S[a].y)[0];
-      if (i === undefined) break;
-      Object.assign(this.steps[i], { hard: true, red: false, since: 0 });
-    } this.comes(); this.sits(); this.toFoot(); this.done();
+    this.ease(); this.comes(); this.sits(); this.toFoot(); this.done();
   }
 
   /** he flicked this way (any length). In the air it waits for his landing: one, the last */
@@ -278,6 +295,7 @@ export class FlipWall {
   /** where it would hop now */
   get aims(): number { return this.aimOf(this.it!); }
   aimOf(it: BoulderRun): number {
+    const red = this.gives ? this.row.far!.find((i) => this.steps[i].red) : undefined; if (red !== undefined && red !== it.at) return [...this.near[it.at]].sort((a, b) => this.hops[a][red] - this.hops[b][red])[0] ?? it.at;
     const he = this.hop ? this.hop.to : this.fall?.to ?? this.at, S = this.row.steps, d = (i: number) => (he >= 0 ? this.hops[i][he] : 0), hx = this.place(he >= 0 ? he : this.at).x;
     return [...this.near[it.at]].sort((a, b) => d(a) - d(b) || S[b].y - S[a].y || Math.abs(S[a].x - hx) - Math.abs(S[b].x - hx) || S[b].x - S[a].x)[0] ?? it.at;
   }
@@ -319,8 +337,8 @@ export class FlipWall {
     } else if (it.phase === 'sits') {
       // (it was there before he began: it waits for his first hop)
       if (this.row.waits && !this.began) { if (!this.due) it.t = 0; return; }
-      // (HELP at the last wall: it comes down on the step under the way out, and stays there)
-      if (this.helped && it.at === this.row.short) { it.t = Math.min(it.t, B / 2); return; }
+      // (THE LAST WALL: once it is on the step under the way out it stays there: it is his way up, and he may look at it as long as he likes.)
+      if (it.at === this.row.short) { it.t = Math.min(it.t, B / 2); return; }
       const every = this.every(it.at) * B - BOULDER.leap;
       if (it.t >= every) { it.to = this.aimOf(it); it.phase = 'leap'; it.t -= every; this.says.push('leap'); }
     } else if (it.phase === 'cold') {
@@ -359,9 +377,14 @@ export class FlipWall {
     // (he walks up to the wall's foot by himself)
     if (this.still && this.at === FOOT && this.x !== this.row.foot.x) { const d = this.row.foot.x - this.x; this.x = Math.abs(d) <= FLIP.walk * dt ? this.row.foot.x : this.x + Math.sign(d) * FLIP.walk * dt; }
     if (this.row.far && !this.whole && this.it && this.it.phase !== 'away') this.asked += dt;
+    this.idle = this.still ? this.idle + dt : 0; if (!this.whole) this.here += dt;
+    if (this.row.eases && this.still && !this.whole && Number.isNaN(this.beat) && this.ease()) { this.says.push('black'); this.done(); }
     if (!Number.isNaN(this.beat) && !this.whole) { this.beat += dt; if (this.beat >= FLIP.whole) { this.whole = true; for (const it of [this.it, this.mate]) if (it) this.stone(it); this.says.push('whole'); } }
-    if (this.it && this.it.phase !== 'away' && this.it.phase !== 'drop') this.tick += dt;
-    this.stepIt(dt, this.it); this.stepIt(dt, this.mate); this.stepLizard(dt);
+    // (HELP: it would come down on him who stands there: it waits, and leaves him time when he moves again. Two of them wait together, for they keep one beat)
+    const its = [this.it, this.mate], D = BOULDER.dares, shy = this.tries >= D.after && this.idle > D.stands && its.some((q) => q?.phase === 'sits' && this.aimOf(q) === this.at) && !its.some((q) => q?.phase === 'leap');
+    if (shy) { const most = BOULDER.every * this.beatS - BOULDER.leap - D.again; for (const q of its) if (q?.phase === 'sits' && q.t > most) { this.tick -= q === this.it || this.it?.phase !== 'sits' ? q.t - most : 0; q.t = most; } }
+    else { if (this.it && this.it.phase !== 'away' && this.it.phase !== 'drop') this.tick += dt; this.stepIt(dt, this.it); this.stepIt(dt, this.mate); }
+    this.stepLizard(dt);
     const on = this.still && !this.onIt ? this.at : FOOT;
     this.steps.forEach((s, i) => {
       const was = s.heat;
@@ -401,7 +424,8 @@ export function flipFaults(r: FlipRow): string[] {
   if (r.start === undefined && !flipNext(r, FOOT).length) out.push(`${at}: no step is one flick from its foot`);
   const seen = new Set<number>([r.start ?? FOOT]), q = [r.start ?? FOOT];
   while (q.length) for (const n of flipNext(r, q.pop()!)) if (!seen.has(n)) { seen.add(n); q.push(n); }
-  r.steps.forEach((s, i) => { if (!seen.has(i) && !r.far?.includes(i)) out.push(`${at}: no way of flicks to the step at ${s.x}, ${s.y}`); });
+  // (its own step may be out of his reach: it comes down there, and that turns it)
+  r.steps.forEach((s, i) => { if (!seen.has(i) && !r.far?.includes(i) && !(i === r.boulder && r.keeps?.includes(i))) out.push(`${at}: no way of flicks to the step at ${s.x}, ${s.y}`); });
   if (r.boulder !== undefined && r.far?.some((i) => !boulderNext(r)[i].length)) out.push(`${at}: the boulder cannot come to a far step`);
   if ((r.short === undefined) !== (r.out === undefined)) out.push(`${at}: a way out is the last wall's, and it is a step short`);
   if (r.short !== undefined && r.out && (Math.abs(r.out.x - r.steps[r.short].x) !== FLIP.dx || Math.abs(r.steps[r.short].y - BOULDER.top - BOULDER.up - r.out.y) > 1)) out.push(`${at}: its way out is not one flick from the top of the boulder`);

@@ -3,9 +3,9 @@
  * ONE BLACK TOWER in the lava. Its walls stand one over the other (flipStep.ts: one flick, one step); between them a road of plates (plateRoad.ts: his ordinary feet) runs out into the mountain
  * and comes back one storey higher. So at the end his whole way stands there in black, from top to bottom.
  *   road 0   the plates: red, then black. The first lies on the ground     walls 1, 2   any way; then which one first?
- *   road 1   out, up, and back over it. At the far end a way of plates to a find: he comes home over what he has turned     walls 3, 4   it hunts; jump on it
- *   road 2   THE LIZARD GOES AHEAD. All of it is black, and where he lands it goes red; where the lizard has been it holds him     walls 5, 6   lead it there; two of them
- *   road 3   no danger: the valley, petals, two breaths     wall 7   a step short; and it comes to sit beside him
+ *   road 1   three plates out, up, two home over them: a breath (it was fourteen: "filler", READ-2)     walls 3, 4   it hunts; jump on it
+ *   road 2   THE LIZARD GOES AHEAD. All of it is black, and where he lands it goes red; where the lizard has been it holds him     walls 5, 6, 7   it turns the one he can't; so lead it there; two of them
+ *   road 3   no danger: the valley, petals, two breaths     wall 8   a step short; and it comes to sit beside him
  * A toy till it is whole (threadFixtureStage.ts `level95`): 9-56.
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
@@ -19,8 +19,10 @@ export const LEVEL_95_PAINT = '9-57';
 export const WORDS_95 = { name: 'Lava Steps', description: 'Whatever gets landed on, flips!' } as const;
 /** the tower's middle; so far to its right the roads begin and end (px); a wall's lowest step stands so far over a road's end, a road's head so far over a wall's top; the lava lies so far under a road */
 export const TOWER95 = { x: 3060, side: 330, over: 205, head: 150, lava: 200, foot: 6200, right: 7060 } as const;
-/** the rock that ends a road: so wide, so high over it; beside a turn's ledges so high that he cannot get up on it from them (px) */
-const END = { w: 300, up: 260, turn: 410 } as const;
+/** the rock that ends a road: so wide, so high over it that he cannot get up on it from the turn's ledges (px) */
+const END = { w: 300, turn: 410 } as const;
+/** the two ledges at a turn: each so much over the last (px), one hop and no more (a double jump pressed late kept hands there for minutes) */
+const STAIR = 84;
 const T = TOWER95, X = T.x, F = T.foot;
 
 const at = (r: FlipRow, x: number, y: number): FlipRow => ({ ...r, steps: r.steps.map((q) => ({ x: q.x + x, y: q.y + y })), foot: { x: r.foot.x + x, y: r.foot.y + y }, bed: r.bed + y, ...(r.out ? { out: { x: r.out.x + x, y: r.out.y + y } } : {}), ...(r.show ? { show: { x: r.show.x + x, y: r.show.y + y } } : {}) });
@@ -73,19 +75,17 @@ export function tower95(s: Setting): Tower95 {
   // road 1: out, up, and back over it
   let r = y - T.head;
   head(r);
-  const o1 = row(side + 250, r, 1, [[g(130), 20], [g(150), 34], [g(165), 30], [g(150), -26], [g(175), 40], [g(160), 34]]);
+  const o1 = row(side + 250, r, 1, [[g(130), 20], [g(150), 34], [g(150), 24]]);
   const t1 = { x: o1.x + g(140), y: o1.y - 20 };
-  rock(t1.x, t1.x + 300, t1.y, 110);
-  const spur = row(t1.x + 300, t1.y, 1, [[g(150), 0], [g(170), 30], [g(160), 20]]), fx = spur.x + g(130);
-  // (its end looks like one: a treat, and a rock too high to leap)
-  rock(fx, fx + 170, spur.y, 110); rock(fx + 170, fx + 170 + END.w, spur.y - END.up, END.up + 110); lie(fx - 12, fx + 170, spur.y, 3);
-  rock(t1.x + 170, t1.x + 290, t1.y - 105, 24); rock(t1.x + 10, t1.x + 130, t1.y - 205, 24);
-  const u1 = row(t1.x + 10, t1.y - 205, -1, [[g(150), 36], [g(170), 30], [g(195), 0], [g(165), 40], [g(180), 36]]);
+  rock(t1.x, t1.x + 470, t1.y, 110);
+  rock(t1.x + 470, t1.x + 470 + END.w, t1.y - END.turn, END.turn + 110);
+  rock(t1.x + 170, t1.x + 290, t1.y - STAIR, 24); rock(t1.x + 10, t1.x + 130, t1.y - 2 * STAIR, 24);
+  const u1 = row(t1.x + 10, t1.y - 2 * STAIR, -1, [[g(150), 30], [g(160), 24]]);
   let up = u1.y - 24;
   rock(Math.max(u1.x - g(140), side + 201), side + 200, up, 90); shelf(up);
-  over(o1.plates); over(u1.plates); lie(t1.x, t1.x + 300, t1.y, 3); turn(t1.x + 230, t1.y - 105, t1.x + 70, t1.y - 205);
-  paths.push([{ x0: side - 47, x1: side + 250, y: r }, ...on(o1.plates), { x0: t1.x, x1: t1.x + 300, y: t1.y }, { x0: t1.x + 170, x1: t1.x + 290, y: t1.y - 105 }, { x0: t1.x + 10, x1: t1.x + 130, y: t1.y - 205 }, ...on(u1.plates), { x0: side - 47, x1: Math.max(side + 200, u1.x - g(140)), y: up }]);
-  const road1: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: fx + 300, plates: [...o1.plates, ...spur.plates, ...u1.plates] };
+  over(o1.plates); over(u1.plates); lie(t1.x, t1.x + 190, t1.y, 2); turn(t1.x + 230, t1.y - STAIR, t1.x + 70, t1.y - 2 * STAIR);
+  paths.push([{ x0: side - 47, x1: side + 250, y: r }, ...on(o1.plates), { x0: t1.x, x1: t1.x + 470, y: t1.y }, { x0: t1.x + 170, x1: t1.x + 290, y: t1.y - STAIR }, { x0: t1.x + 10, x1: t1.x + 130, y: t1.y - 2 * STAIR }, ...on(u1.plates), { x0: side - 47, x1: Math.max(side + 200, u1.x - g(140)), y: up }]);
+  const road1: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: t1.x + 780, plates: [...o1.plates, ...u1.plates] };
   const w3 = at(wall95('hunt'), X + FLIP.dx, up - T.over - low(wall95('hunt')));
   rows.push({ ...w3, road: road1 });
   const w4 = wall95('jump'); rows.push(w4);
@@ -99,35 +99,35 @@ export function tower95(s: Setting): Tower95 {
   gaps.forEach((gap, i) => { px += gap; if (i % 3 === 2) py -= 30; lanes.push({ x: px + 47, y: py, black: true }, ...(i < 6 ? [{ x: px + 47, y: py - high, black: true as const }] : [])); takes.push(i < 6 ? 2 * i + [0, 1, 1, 0, 1, 0][i] : 6 + i); px += FLIP.w; });
   const t2 = { x: px + g(130), y: py - 40 };
   rock(t2.x, t2.x + 280, t2.y, 110);
-  rock(t2.x + 160, t2.x + 270, t2.y - 105, 24); rock(t2.x + 5, t2.x + 115, t2.y - 205, 24);
-  const u2 = row(t2.x + 5, t2.y - 205, -1, [[g(160), 30], [g(150), 0], [g(155), 30], [g(195), 10], [g(180), -30], [g(195), 10], [g(160), 30]]);
+  rock(t2.x + 160, t2.x + 270, t2.y - STAIR, 24); rock(t2.x + 5, t2.x + 115, t2.y - 2 * STAIR, 24);
+  const u2 = row(t2.x + 5, t2.y - 2 * STAIR, -1, [[g(160), 30], [g(150), 0], [g(155), 30], [g(195), 10], [g(180), -30], [g(195), 10], [g(160), 30]]);
   up = u2.y - 24;
   rock(Math.max(u2.x - g(140), side + 201), side + 200, up, 90); shelf(up);
-  over(takes.map((k) => lanes[k])); over(u2.plates); lie(t2.x, t2.x + 280, t2.y, 3); turn(t2.x + 215, t2.y - 105, t2.x + 60, t2.y - 205); rock(t2.x + 280, t2.x + 280 + END.w, t2.y - END.turn, END.turn + 110);
-  paths.push([{ x0: side - 47, x1: side + 250, y: r }, ...on(takes.map((k) => lanes[k])), { x0: t2.x, x1: t2.x + 280, y: t2.y }, { x0: t2.x + 160, x1: t2.x + 270, y: t2.y - 105 }, { x0: t2.x + 5, x1: t2.x + 115, y: t2.y - 205 }, ...on(u2.plates), { x0: side - 47, x1: Math.max(side + 200, u2.x - g(140)), y: up }]);
+  over(takes.map((k) => lanes[k])); over(u2.plates); lie(t2.x, t2.x + 180, t2.y, 2); turn(t2.x + 215, t2.y - STAIR, t2.x + 60, t2.y - 2 * STAIR); rock(t2.x + 280, t2.x + 280 + END.w, t2.y - END.turn, END.turn + 110);
+  paths.push([{ x0: side - 47, x1: side + 250, y: r }, ...on(takes.map((k) => lanes[k])), { x0: t2.x, x1: t2.x + 280, y: t2.y }, { x0: t2.x + 160, x1: t2.x + 270, y: t2.y - STAIR }, { x0: t2.x + 5, x1: t2.x + 115, y: t2.y - 2 * STAIR }, ...on(u2.plates), { x0: side - 47, x1: Math.max(side + 200, u2.x - g(140)), y: up }]);
   // (it comes down on the third of them and keeps to those three: he meets it once, and soon)
   const back2 = [2, 1, 0].map((k) => lanes.length + k);
-  const road2: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: t2.x + 500, plates: [...lanes, ...u2.plates], lizard: { at: { x: side + 205, y: r }, takes, home: { x: t2.x + 246, y: t2.y - 105 } }, chase: { by: back2, home: { x: t2.x + 60, y: t2.y - 205 } } };
-  const lead = wall95('lead'), w5 = at(lead, X, up - T.over - low(lead));
-  rows.push({ ...w5, road: road2 });
+  const road2: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: t2.x + 500, plates: [...lanes, ...u2.plates], lizard: { at: { x: side + 205, y: r }, takes, home: { x: t2.x + 246, y: t2.y - STAIR } }, chase: { by: back2, home: { x: t2.x + 60, y: t2.y - 2 * STAIR } } };
+  const shown = wall95('shown'), w0 = at(shown, X, up - T.over - low(shown)); rows.push({ ...w0, road: road2 });
+  const w5 = wall95('lead'), y5 = w0.foot.y + top(w0) - 205 - low(w5); rows.push(w5);
   const w6 = wall95('two'); rows.push(w6);
-  y = w5.foot.y + top(w5) - 205 - low(w6) + top(w6);
+  y = y5 + top(w5) - 205 - low(w6) + top(w6);
 
   // road 3: rest
   r = y - T.head;
   head(r);
   rock(side + 250, side + 760, r, 90);
   const o3 = row(side + 760, r, 1, [[g(110), 24], [g(120), 24]]), t3 = { x: o3.x + g(110), y: o3.y - 20 };
-  rock(t3.x, t3.x + 260, t3.y, 110); rock(t3.x + 150, t3.x + 255, t3.y - 100, 24); rock(t3.x + 5, t3.x + 110, t3.y - 195, 24);
-  const u3 = row(t3.x + 5, t3.y - 195, -1, [[g(120), 24], [g(130), 20]]);
+  rock(t3.x, t3.x + 260, t3.y, 110); rock(t3.x + 150, t3.x + 255, t3.y - STAIR, 24); rock(t3.x + 5, t3.x + 110, t3.y - 2 * STAIR, 24);
+  const u3 = row(t3.x + 5, t3.y - 2 * STAIR, -1, [[g(120), 24], [g(130), 20]]);
   up = u3.y - 20;
   rock(u3.x - g(120), side + 200, up, 90); shelf(up);
-  lie(side + 290, side + 760, r, 5); lie(t3.x, t3.x + 260, t3.y, 3); lie(u3.x - g(120), side + 200, up, 4); over(o3.plates); over(u3.plates); turn(t3.x + 202, t3.y - 100, t3.x + 57, t3.y - 195); rock(t3.x + 260, t3.x + 260 + END.w, t3.y - END.turn, END.turn + 110);
-  paths.push([{ x0: side - 47, x1: side + 760, y: r }, ...on(o3.plates), { x0: t3.x, x1: t3.x + 260, y: t3.y }, { x0: t3.x + 150, x1: t3.x + 255, y: t3.y - 100 }, { x0: t3.x + 5, x1: t3.x + 110, y: t3.y - 195 }, ...on(u3.plates), { x0: side - 47, x1: u3.x - g(120), y: up }]);
+  lie(side + 290, side + 760, r, 5); lie(t3.x, t3.x + 170, t3.y, 2); lie(u3.x - g(120), side + 200, up, 4); over(o3.plates); over(u3.plates); turn(t3.x + 202, t3.y - STAIR, t3.x + 57, t3.y - 2 * STAIR); rock(t3.x + 260, t3.x + 260 + END.w, t3.y - END.turn, END.turn + 110);
+  paths.push([{ x0: side - 47, x1: side + 760, y: r }, ...on(o3.plates), { x0: t3.x, x1: t3.x + 260, y: t3.y }, { x0: t3.x + 150, x1: t3.x + 255, y: t3.y - STAIR }, { x0: t3.x + 5, x1: t3.x + 110, y: t3.y - 2 * STAIR }, ...on(u3.plates), { x0: side - 47, x1: u3.x - g(120), y: up }]);
   const road3: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: t3.x + 400, plates: [...o3.plates, ...u3.plates] };
   const w7 = at(lastWall95(), X, up - T.over);
   rows.push({ ...w7, road: road3 });
-  return { rows, floors, petals, flags, hearts, find: { x: fx + 110, floor: spur.y }, top: w7.out!.y, paths };
+  return { rows, floors, petals, flags, hearts, find: { x: t1.x + 400, floor: t1.y }, top: w7.out!.y, paths };
 }
 
 export function level95Layout(s: Setting): DirectLayout {

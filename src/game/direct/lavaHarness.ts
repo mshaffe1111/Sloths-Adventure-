@@ -17,6 +17,8 @@ export const WALLS95 = {
   five: ['....o', '.o.o.', 'o.o..', '.S...'],
   hunt: ['o...B', '.o.b.', 'o.o.b', '...S.'],
   jump: ['o.o.o', '.B.S.', 'o.o.o'],
+  // (before the next one: he turns the one he can, and what comes after him turns the one he can't. READ-2 tried the next three times and did not see it; the lead, 12-26: show it on two first)
+  shown: ['o...', '.S.B', '..x.'],
   lead: ['...B.b', 'b.S.b.', '.b.x..'],
   two: ['B.o.o.2', '.o.S.o.', '..o.o..'],
 } as const;
@@ -44,10 +46,10 @@ export function wallOf(pic: readonly string[], x: number, y: number, o: Partial<
   const low = Math.max(y, ...steps.map((q) => q.y));
   return { steps, foot: { x, y }, bed: low + (more.start === undefined ? 120 : DEEP), ...(more.start === undefined ? {} : { lava: true as const }), ...(black.length ? { black } : {}), ...(far.length ? { far } : {}), ...more, ...o };
 }
-/** the last: two steps, then none. The ledge hangs two steps over the middle one, and is a flick up to the left from the top of the boulder there: he turns round and jumps on what comes after him */
+/** the last: two steps, then none. What has come after him all day comes down behind him, on the middle one, and sits there: nobody loses a heart before the end. The ledge hangs two steps over the middle one, and is a flick up to the left from the top of the boulder there: he turns round and jumps on what comes after him */
 export function lastWall95(x = 0, y = 0): FlipRow {
   const steps = [0, 1, 2].map((i) => ({ x: x + i * FLIP.dx, y: y - i * FLIP.dy }));
-  return { steps, foot: { x, y }, bed: y + DEEP, lava: true, start: 0, boulder: 0, short: 1, out: { x: steps[1].x - FLIP.dx, y: steps[1].y - BOULDER.top - BOULDER.up } };
+  return { steps, foot: { x, y }, bed: y + DEEP, lava: true, start: 0, boulder: 1, short: 1, out: { x: steps[1].x - FLIP.dx, y: steps[1].y - BOULDER.top - BOULDER.up } };
 }
 /** a wall as the sketch lays it: the first with a boulder can be done without the jump, and the lizard's ledge is over it; the next asks for the jump, and Dot
  *  says it to who has lost two hearts there and not found it (the lead's words, 12-25) */
@@ -56,6 +58,9 @@ export const wall95 = (k: Wall95): FlipRow => {
   if (k === 'hunt') { const b = r.steps[r.boulder!]; return { ...r, black: [...r.black!, r.boulder!], waits: true, show: { x: b.x - 134, y: b.y - 58 } }; }
   // (its outermost steps, left and right, hold him: there he waits for it)
   if (k === 'lead') { const X = r.steps.map((q) => q.x); return { ...r, black: [...r.black!, r.boulder!], eases: [3, 5], holds: [X.indexOf(Math.min(...X)), X.indexOf(Math.max(...X))] }; }
+  // (all but the far one are stone once they are black: his one hop, and it does the rest)
+  if (k === 'shown') return { ...r, keeps: r.steps.map((_, i) => i).filter((i) => !r.far!.includes(i)) };
+  if (k === 'two') return { ...r, eases: [4, 6] };
   return k === 'jump' ? { ...r, tell: { after: 2, say: "It can't bite its own back!" } } : r;
 };
 export type Sketch95 = 'sketch' | Wall95 | 'last';

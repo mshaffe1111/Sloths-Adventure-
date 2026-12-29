@@ -61,6 +61,9 @@ test('the boulder: it comes only when he is on its road, hops to him every two b
     // (on its back)
     const b = lay(3, { chase }, easy); b.stand(0); b.run(9, () => b.r.it!.at === 1 && b.r.it!.phase === 'sits'); b.air(750, Y - 50, 300); assert.equal(b.run(DT * 2, () => b.r.thrown), 'done'); assert.equal(b.r.it!.phase, 'cold');
     b.air(750, Y - 200); b.run(BOULDER.cold * B - 0.3); assert.equal(b.r.it!.phase, 'cold'); b.run(0.6); assert.notEqual(b.r.it!.phase, 'cold');
+    // (HELP: it has had him three times: it comes down and sleeps for good)
+    const d = lay(3, { chase }, easy); for (let i = 0; i < PLATE.tires; i++) { d.stand(0); assert.equal(d.run(12), 'lost'); d.r.back(d.tiles); }
+    d.stand(0); assert.equal(d.run(12), 'time'); assert.deepEqual([d.r.it!.phase, d.r.it!.at, d.r.steps[2].red], ['cold', 2, false]); d.stand(2); assert.equal(d.run(2), 'time', 'it lets him by');
     // (on the last few px of its own plate: one play in 300 stood there for good)
     const c = lay(3, { chase }, easy); c.stand(0); c.run(9, () => c.r.it!.at === 1 && c.r.it!.phase === 'sits'); c.stand(1, FLIP.w / 2 + 6); assert.equal(c.run(1), 'lost');
   }
@@ -68,7 +71,7 @@ test('the boulder: it comes only when he is on its road, hops to him every two b
 
 test('every road is sound, and every hop on it, out and home, is one he can make: no gap over 250 px, no rise over a double jump, and one jump from a run is enough for any that is not marked by its height', () => {
   for (const s of SET) {
-    const T = tower95(s), roads = T.rows.map((r) => r.road).filter((r) => r !== undefined); assert.equal(T.rows.length, 7); assert.equal(roads.length, 4);
+    const T = tower95(s), roads = T.rows.map((r) => r.road).filter((r) => r !== undefined); assert.equal(T.rows.length, 8); assert.equal(roads.length, 4);
     for (const r of roads) assert.deepEqual(roadFaults(r, T.floors.map((f) => ({ x0: f.x0, x1: f.x1, y: f.y }))), []);
     T.paths.forEach((path, k) => path.slice(1).forEach((b, i) => { const a = path[i], gap = Math.max(0, b.x0 - a.x1, a.x0 - b.x1), up = a.y - b.y; assert.ok(gap <= 252 && up <= 125 && gap + Math.max(0, up) <= 270, `${s} road ${k}, hop ${i}: ${gap} px over, ${up} up`); }));
     // (each of the three roads that turn ends at a rock he cannot get onto, from the road or from the turn's ledges: a double jump is 185)
@@ -80,7 +83,7 @@ test('every road is sound, and every hop on it, out and home, is one he can make
 });
 
 test('the whole level is played home on both settings, by a sure hand and by a child\'s: in two minutes or more, and under six', { timeout: 240_000 }, () => {
-  for (const s of SET) for (const sure of [true, false]) for (const seed of [11, 7930, 15849]) { const p = play95(s, sure, seed); assert.ok(p.home && p.s >= 120 && p.s < 360, `${s}, ${sure ? 'sure' : 'child'}, ${seed}: ${p.home ? 'home' : 'not home'} in ${p.s.toFixed(0)} s, lost ${p.where.join(' ')}`); assert.equal(p.parts.length, 11); }
+  for (const s of SET) for (const who of ['sure', 'child'] as const) for (const seed of [11, 7930, 15849]) { const p = play95(s, who, seed); assert.ok(p.home && p.s >= 120 && p.s < 360, `${s}, ${who}, ${seed}: ${p.home ? 'home' : 'not home'} in ${p.s.toFixed(0)} s, lost ${p.where.join(' ')}`); assert.equal(p.parts.length, 12); }
 });
 
 test('the lava of the real level has him at once, on every road and at every place, and sets him back on something over it: a heart on Normal, none on Easy; every petal lies over a floor or a plate, and none in a rock', () => {
@@ -93,7 +96,7 @@ test('the lava of the real level has him at once, on every road and at every pla
       assert.ok(!st.platforms.some((b) => b.height > 60 && q.x > b.x - 14 && q.x < b.x + b.width + 14 && q.y > b.y + 4 && q.y < b.y + b.height), `${s}: a petal in the rock at ${q.x}, ${q.y}`);
     }
     run(1, () => false);
-    for (let g = 0; g < 7; g++) {
+    for (let g = 0; g < 8; g++) {
       if (!f.on) {
         const k = f.walk ? f.k + 1 : f.k, road = f.roads[k]!, lava = road.row.lava, end = road.row.lift ?? { x: f.rows[k].foot.x, floor: f.rows[k].foot.y };
         for (let x = 10; x < wide - 10; x += 45) {
@@ -105,10 +108,10 @@ test('the lava of the real level has him at once, on every road and at every pla
         }
         Object.assign(p, { x: end.x + (road.row.lift ? 100 : 0), y: end.floor - 1, vx: 0, vy: 0 }); run(0.5, () => false); Object.assign(p, { x: end.x, y: end.floor - 1, vx: 0, vy: 0 });
       }
-      assert.ok(run(6, () => f.on && f.wall.still && !(f as unknown as { lift: unknown }).lift), `${s}, wall ${g + 1}`); if (f.k === 6) break;
+      assert.ok(run(6, () => f.on && f.wall.still && !(f as unknown as { lift: unknown }).lift), `${s}, wall ${g + 1}`); if (f.k === 7) break;
       const was = f.k; f.wall.steps.forEach((q) => { q.red = false; }); (f.wall as unknown as { beat: number }).beat = 0; assert.ok(run(8, () => (f.k > was || f.walk) && !(f as unknown as { lift: unknown }).lift), `${s}: up from wall ${was + 1}`);
     }
-    assert.ok(f.k === 6 && drops > 4 * 140, `${s}: ${drops} drops, wall ${f.k + 1}`);
+    assert.ok(f.k === 7 && drops > 4 * 140, `${s}: ${drops} drops, wall ${f.k + 1}`);
   }); }
 });
 
