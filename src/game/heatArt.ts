@@ -5,6 +5,7 @@
  *   cool ground  a dark patch in the shape of who makes it (a leaf, a rock that leans over, a cloud, a wing), and himself over it. Never blue: that is water (the lead, 12-25); only the puddle is
  *   him          pink from the head down as he gets hotter; hops from foot to foot; steam at his feet; at the top he sits and fans himself with a leaf; cooled, a puff of steam and he is himself
  */
+import { coatPainted, paintCloud } from './coatPaint.ts';
 import type { PlayerState } from './types.ts';
 import { drawFootDisc, drawHeroSprite, heroCoatSheet, heroStill, HERO_SPRITE_SCALE } from './heroSprite.ts';
 import { STORY_FRAMES } from './heroStoryData.ts';
@@ -195,6 +196,7 @@ export function drawPatch(ctx: G, h: HotRow): void {
 export function drawCool(ctx: G, c: CoolRow, t: number, x0: number, x1: number): void {
   const at = coolX(c, t), sx = c.w / SHADE.w;
   if (c.kind === 'earth' || at !== at || at + SHADE.wide * sx < x0 || at - SHADE.wide * sx > x1) return;
+  if (c.kind === 'cloud' && coatPainted()) { paintCloud(ctx, at, c.y, c.w, t); return; } // (ART-W6: 9-6's, in paint)
   // (a cloud bobs and a wing beats, their cool stays where it is: only the thing itself would move, and its light with it is one picture: so a very small one)
   const live = c.kind === 'cloud' ? 1 + 0.012 * Math.sin(t * 1.6) : c.kind === 'wing' ? 1 + 0.03 * Math.sin(t * 5) : 1;
   ctx.drawImage(shade(c.kind), at - SHADE.mid * sx, c.y - SHADE.base * live, SHADE.wide * sx, SHADE.base * live + (SHADE.tall - SHADE.base));

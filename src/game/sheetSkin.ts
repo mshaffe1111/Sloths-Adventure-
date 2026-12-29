@@ -7,9 +7,12 @@
 import { releaseSheets } from './atlasLoader.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
 
-interface Skin { world: number; ground: string; kit: string; gate: string }
+interface Skin { world: number; ground: string; kit: string; gate: string; /** the strip on its ground ends in an edge of its own, drawn: it does not melt into the rock (groundPaint.ts lipTile) */ firm?: true }
 const SKINS: Record<string, Skin> = {
   w8gray: { world: 8, ground: new URL('../assets/w8/ground-slate.webp', import.meta.url).href, kit: new URL('../assets/w8/kit-slate.webp', import.meta.url).href, gate: new URL('../assets/w8/gate-slate.webp', import.meta.url).href },
+  // (9-6's field: ash lies firm on World 9's rock; its kit and gate are the world's. ART-W6, 12-29, reference/art/w9-coat/ashground.py)
+  w9field: { firm: true, world: 9, ground: new URL('../assets/w9/ground-ash.webp', import.meta.url).href, kit: new URL('../assets/kits/w9.webp', import.meta.url).href, gate: new URL('../assets/props/gates/w9.webp', import.meta.url).href },
+  w9dusk: { firm: true, world: 9, ground: new URL('../assets/w9/ground-ash.webp', import.meta.url).href, kit: new URL('../assets/kits/w9.webp', import.meta.url).href, gate: new URL('../assets/props/gates/w9.webp', import.meta.url).href },
 };
 let worn: Skin | null = null;
 
@@ -22,6 +25,7 @@ export const sheetAddress = (w: number, sheet: 'ground' | 'kit'): string => (wor
 
 /** the level on wears its own colours: then none of the world's own lights stand in it either (what glows in the ground, what hangs and floats in the air) */
 export const skinOn = (): boolean => worn !== null;
+export const skinFirm = (w: number): boolean => worn?.world === w && !!worn.firm;
 export const hasSkin = (stageId: string): boolean => !!SKINS[stageBackdropStem(stageId) ?? ''];
 
 /** a level begins (or its sheets are asked for, with nothing being played): it wears its own, or its world's. True when that is a change */
