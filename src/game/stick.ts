@@ -150,6 +150,8 @@ export interface BellyRow {
   /** a step short of a rock he throws up onto: who waits long at the rock has him come there by himself (x) */ comes?: number;
   /** each time he is landed on he rolls a bit further (ROLLS) toward the second of these, hard by a wall: there he sleeps on in its shade. Who waits long at the wall has him come by himself */ rolls?: readonly [number, number];
   /** awake, under a low rock: she rolls on under him, there where he will come down, from the first of these to the second and back */ rides?: readonly [number, number];
+  /** takes a deep breath as he comes, and throws him up so high (px), however he comes down on him */ flings?: number;
+  /** ... and laughs so hard that he rolls over: he throws him sideways, so fast (px/s), till he comes down */ kicks?: number;
   /** he is only here if the one of this place in the list was given shade (he finds the cub again that he helped) */ helped?: number;
 }
 /** a low roof over the way: its underside at `y` from x0 to x1. On a whole stick he sits too high for it: he knocks his head and is thrown back; on a worn one he goes under */

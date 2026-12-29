@@ -115,8 +115,8 @@ test('a belly gives back a long fall as a long bounce, never less than its own a
   assert.equal(bellyRise(0), BELLY.rise); assert.ok(bellyRise(500) > bellyRise(400)); assert.equal(bellyRise(5000), BELLY.most);
   const { k } = playPepper('normal', [0, 1, 2], 200), down = k.log.filter((l) => l.what === 'belly' && T.steps.some((q) => l.x > q[0] && l.x < q[1])).map((l) => l.n!);
   assert.equal(down.length, T.steps.length);
-  // (two flights of three, the rock between them)
-  for (let i = 1; i < down.length; i++) if (i !== 3) assert.ok(down[i] > down[i - 1], down.join());
+  // (down to the rock, and behind it two more; then those who fling him, each as high as her row says)
+  for (const i of [1, 2, 4]) assert.ok(down[i] > down[i - 1], down.join()); assert.deepEqual(down.slice(5), [T.fling, T.near, T.kick.up, T.home]);
 });
 test('the petals over the first soft place: a stick pushed in reaches them, worn halfway too; a plain bounce, a whole one, does not', () => {
   const got = (left: number, deep: boolean): number => {
@@ -349,6 +349,24 @@ test('a pull anywhere under it knocks him and sends him back to the canes on the
 test('blue shade under a low rock says that it does not burn there: it lies on cool ground only, and on all of it', () => {
   for (const set of ['normal', 'easy'] as const) { const { sim, k } = pepperToy(set); sim.frame({}); const cool = (k as unknown as { coolUnder(q: object): Array<[number, number]> });
     for (const q of k.row.roofs!.filter((r) => r.low)) { const all = cool.coolUnder(q), hot = sim.stage.hotGround!.filter((h) => h.y > q.y && h.y < q.y + 400 && h.x1 > q.x0 && h.x0 < q.x1); for (const [a, b] of all) assert.ok(a >= q.x0 && b <= q.x1 && !hot.some((h) => h.x0 < b - 1 && h.x1 > a + 1), `${set}: ${a} to ${b}`); assert.equal(all.length, hot.length ? (set === 'easy' ? 2 : 1) : 1, `${set}, ${q.x0}: ${JSON.stringify(all)}`); } }
+});
+test('THE RIDE HOME: one flings him up over the mountain and he falls past the cliff; petals fork there, near or far, never both; the far one laughs him off sideways to the last, and she throws him into the pool; from any start, on both settings, no heart lost, and nobody who lets go is stuck', () => {
+  for (const set of ['normal', 'easy'] as const) for (const way of ['holds', 'near', 'lets go'] as const) for (let x0 = 20710; x0 <= 20890; x0 += 30) {
+    const { sim, k } = pepperToy(set), at = `${set}, ${way}, from ${x0}`, near = T.steps[6][3]; sim.frame({}); sim.frame({}); sim.stand(x0, T.y - T.under2.floor[2]); k.run.has = true; k.run.left = set === 'normal' ? STICK.hots : STICK.easyHots; sim.frame({}); sim.frame({ press: true, jump: true, right: true });
+    let flung = 0, high = Infinity, fast = 0, n = k.log.length; const t0 = sim.t;
+    while (k.splash < 0 && sim.t - t0 < 25) { const f = !!flung && sim.t - flung < 2.4, x = sim.p.x; sim.frame(f && way === 'near' ? { jump: true, right: x < near - 20, left: x > near + 20 } : f && way === 'lets go' ? { jump: true } : { jump: true, right: true }); for (; n < k.log.length; n++) if (k.log[n].what === 'belly' && k.log[n].n === T.fling && !flung) flung = sim.t; if (flung) high = Math.min(high, sim.p.y); if (x > T.steps[7][3] && sim.p.x < T.steps[8][3]) fast = Math.max(fast, sim.p.vx); }
+    assert.ok(k.splash >= 0 && sim.p.hp === 5, `${at}: at ${Math.round(sim.p.x)}`); assert.ok(sim.t - t0 < (way === 'lets go' ? 16 : 11), `${at}: ${(sim.t - t0).toFixed(1)} s`);
+    assert.ok(flung > 0 && T.y - high > T.steps[5][2] + T.fling, `${at}: ${Math.round(T.y - high)} high`); if (way !== 'lets go') assert.ok(fast >= T.kick.v - 30, `${at}: ${fast}`);
+    const got = (q: ReadonlyArray<readonly [number, number]>) => q.filter(([x]) => sim.stage.collectibles.some((c) => c.type === 'flower' && Math.abs(c.x - x) < 3 && c.collected)).length; if (way === 'near') assert.equal(got(T.fork.near), 2, at); if (way === 'holds') assert.equal(got(T.fork.near), 0, at); assert.ok(!(got(T.fork.near) === 2 && got(T.fork.far) === 2), at);
+  }
+});
+test('back to the nearest canes he came by, taken or not, never past them; and the word is only where she is', () => {
+  const { sim, k } = pepperToy('normal'), said: string[] = [], where: number[] = []; sim.frame({}); sim.frame({}); const her = k.big[k.row.bellies!.findIndex((b) => b.x === T.under1.lies)];
+  // (he flew over the canes before the rock with a whole stick from those before)
+  sim.stand(T.under1.rock[0] + 60, T.y - T.pillar.up); k.cool = { x: T.two.stand, y: T.y - T.two.up }; k.run.has = true; k.run.left = STICK.hots; sim.frame({}); sim.frame({ press: true, jump: true, right: true });
+  for (let i = 0; i < 90 && !k.bumps.length; i++) sim.frame({ right: true, jump: true, down: i > 10 }); assert.equal(k.bumps.length, 1);
+  let far = sim.p.x; for (let i = 0; i < 30 * 12; i++) { sim.frame({ right: !k.holdsHim(), jump: !k.holdsHim() }); far = Math.min(far, sim.p.x); if (k.line === SAYS.wait) { said.push(k.line); where.push(Math.abs(her.x - sim.p.x)); } }
+  assert.ok(Math.abs(far - T.pillar.stand) < 40, `back at ${Math.round(far)}`); assert.ok(said.length > 0 && Math.max(...where) <= 480, `${Math.max(...where)}`);
 });
 test('THE ORDINARY HAND (READ-1, 12-28): on to the right, a pull wherever it has stood still a while: past each low rock after two knocks at the most, and at the door', () => {
   for (const [w, seed] of [[0.7, 1], [1, 2], [1, 3], [1.5, 4], [2.2, 5]] as const) { const q = ordinaryPepper('normal', w, seed), at = (r: readonly [number, number]) => q.knocks.filter((x) => x > r[0] - 60 && x < r[1] + 60).length; assert.ok(q.won, `pulls after ${w} s: at ${Math.round(q.x)}, knocked at ${q.knocks}`); for (const u of [T.under1, T.under2]) assert.ok(at(u.rock) <= 2, `${w} s: ${q.knocks}`); }

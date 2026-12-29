@@ -2,11 +2,36 @@
 
 **Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. In its place in `direct/world9.ts` since Monday evening, no pull request.
 
-## Monday 12-28, 8:14 PM: IN WORK, the second low rock as a run (stopped for the night; the good hash is 8735736fcc)
-**What stands:** no wall under the second low rock (x 19,265 to 20,694). The ground there burns; three little sleepers lie on it, each a low bounce from the next, and the last one wakes and rolls on under him to the rock's end (`BellyRow.rides`). Right held and no pull goes through from every start tried; Easy has a step of cool earth between. Blue shade lies on cool ground only, so hot stone looks hot under the rock too. Everything behind it moved 500 px on; the flag stands at 20,800.
-**Checked on it:** tsc; stick.test.ts and stickReach.test.ts, 68 of 68. Built page, real touches: the ordinary hand is out, upright 151 s, sideways 143, never knocked under this rock.
-**Checked on the state just before the sleepers moved a last time (8 to 22 px):** engine: ordinary hand 16 of 16, blind 2 to 6 s 0 of 28, quick hand 121 s on both settings.
-**NOT checked:** pace, sounds, set downs and hand-made tests on this state (the run was cut off, no result); child, late and blind hands on the page (cut off); children in the engine; `homethumb.mjs` under this rock with its new spots; draw check, paintcheck, lock, the whole list.
+## Tuesday 12-29, 10:38 AM: a run under the second low rock, a ride home where something happens
+**The second low rock** (x 19,265 to 20,694; the lead: a second small wall was the first once more). No wall. The ground there burns; three little sleepers lie on it, a low bounce apart. The last wakes as she comes into the picture, 0.9 s before she first rolls, and then rolls on under him, just ahead of him, to the rock's end (`BellyRow.rides`). Right held and no pull goes through from every start; a pull knocks him and sends him back to the canes. From his push on the crest to the rock's end it takes over six seconds, so a blind pull always falls under it. Easy: cool earth between. Blue shade lies on cool ground only: hot stone looks hot under a rock too.
+
+**The ride to the pool** (READ-1: seven bellies all alike, a reward and then padding). No longer than before, ten seconds from the rock on:
+1. two sleepers, as before;
+2. the next takes a deep breath as he comes, seen, and flings him 860 px up over the mountain; the volcano stays in the picture, upright too;
+3. he falls past a cliff, four times a step, onto a plate 720 px wide where two lie. In the air the petals fork: straight down to the near one, or out to the far one, where he goes who only holds on. Nobody gets both pairs;
+4. the far one laughs so hard that she rolls over and throws him sideways, long and flat, to the last;
+5. she throws him into the pool.
+
+Under it all it is a stair. Tested from seven starts, both settings, three ways (holds on, steers to the near one, lets go in the air): always in the pool, no heart lost.
+
+**Back to the nearest canes** he came by, taken or not, never past them. **"Wait. Here she comes!"** stands only while she is in the picture and on her way.
+
+| Hand | Where | Out |
+|---|---|---|
+| ordinary, real touches | page, Normal | upright 146 s, sideways 141; one knock at the first low rock, none at the second |
+| child, real touches | page, Normal | upright 161 s, sideways 150; no knock |
+| late, 0.3 s, real touches | page, Normal | upright 168 s, sideways 183; no knock |
+| blind, 4 s and 3 s, 240 s, real touches | page, Normal, both ways up | 0 of 4 |
+| ordinary, 0.7 to 2.2 s | engine, Normal | 16 of 16, 138 to 157 s |
+| blind, 2, 3, 3.5, 4, 5 s | engine, Normal | 0 of 20; Easy 12 of 12 |
+| child that looks | engine | Normal 32 of 32, 143 to 203 s, set back 0 times in 23, once in 8, twice in 1; Easy 32 of 32, one set back in all |
+
+The thumb law (`homethumb.mjs`), with spots under both rocks now: PASS both ways up.
+
+**Checks on this state:** tsc, generality, artcheck, greencheck, knowncheck PASS; draw check 9-91 and 9-92 PASS; paintcheck 9-1 PASS; lock against main 4b212821e: 101 of 102 stages unmoved, only 9-1 moved; 220 tests of every file that touches the stick, its reach, sounds, set downs, pace, petals, footing, backdrops, hand-made rules: green. stageQuality: see the message with the hash.
+**Not checked:** the whole list (it runs once, on the joined tree), the whole game from the title, Easy on the page, a real child, a phone, sounds by ear. zones.test is red until REL-52 settles it at the join.
+
+Pictures: 33 the run under the second low rock; 34 the ride home.
 
 ## Monday 12-28, 7:56 PM: he answers the thumb, she comes while he waits, a longer ride (READ-1's fourth reading, the lead's five points)
 | What READ-1 or the lead found | What it is now |
