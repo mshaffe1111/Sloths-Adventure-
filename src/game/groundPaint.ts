@@ -13,7 +13,7 @@
  * Every draw returns false (draws nothing) until the world's sheet has loaded; stagePreload.ts asks for it with the world's kit.
  */
 import { trackAtlas } from './atlasLoader.ts';
-import { sheetAddress } from './sheetSkin.ts';
+import { sheetAddress, skinFirm } from './sheetSkin.ts';
 import { GROUND_FRAMES, type GroundSheet } from './groundAtlasData.ts';
 import { FILL_TRIM } from './groundTrimData.ts';
 import { lookHash } from './artRoll.ts';
@@ -664,7 +664,7 @@ export function lipTile(w: number, l: { x: number; y: number; w: number; h: numb
         x.drawImage(img, l.x, l.y, l.w, l.h, 0, 0, l.w, l.h);
         const d = x.getImageData(0, 0, l.w, l.h);
         changed = despillLip(d.data, l.w, l.h);
-        featherLipBand(d.data, l.w, l.h);
+        if (!skinFirm(w)) featherLipBand(d.data, l.w, l.h);
         x.putImageData(d, 0, 0);
         c = cv;
         cleanOrigin.set(cv, { x: l.x, y: l.y });

@@ -167,14 +167,20 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
 
 /** the soft light behind him in a sky that has no hour of its own yet: World 9's pink dawn (its dark pool, scenery.ts POOL, was a brown smudge on the rose; ART-W6, 12-25). Drawn on the levels laid
  *  new (lean.ts) only; the shipped ones keep theirs */
-const SOFT: Readonly<Record<string, SkyHour['pool']>> = { w9dawn: { col: '#ffeee4', a: 0.4 }, w9rose: { col: '#ffeee4', a: 0.4 } };
+const SOFT: Readonly<Record<string, SkyHour['pool']>> = { w9dawn: { col: '#ffeee4', a: 0.4 }, w9rose: { col: '#ffeee4', a: 0.4 }, w9field: { col: '#fff4e4', a: 0.34 }, w9dusk: { col: '#e8b8b0', a: 0.22 } };
 let soft: SkyHour['pool'] | null = null;
 export const softLight = (): SkyHour['pool'] | null => (isLean() ? soft : null);
+
+/** UPRIGHT the view shows less than half of a far painting. One with a landmark stands there by itself: `from`, how far into the painting (0 to 1 of its width) the view begins; `far`, the share of his way it goes. World 9's rose
+ *  dawn: its volcano is in the picture from the first step to the last; it came into sight after 85 s (READ-1, 12-28). Sideways it goes as everywhere */
+const UPRIGHT: Readonly<Record<string, { far: number; from: number }>> = { w9rose: { far: 0.0095, from: 0.55 }, w9field: { far: 0.007, from: 0.5 }, w9dusk: { far: 0.004, from: 0.5 }, w9noon: { far: 0.004, from: 0.5 } };
+let tall: { far: number; from: number } | null = null;
+export const uprightFar = (): { far: number; from: number } | null => (isLean() ? tall : null); // (as softLight: the shipped levels keep theirs)
 
 let now: { stem: string; hour: SkyHour } | null = null;
 let byPlace: ((x: number, coarse?: boolean, y?: number) => SkyHour) | null = null, shown: SkyHour | null = null;
 /** as a stage starts: the set of strips it plays in, or null */
-export function setSkyHour(stem: string | null): void { byPlace = shown = null; soft = (stem !== null && SOFT[stem]) || null; now = stem !== null && SKY_HOURS[stem] ? { stem, hour: SKY_HOURS[stem] } : null; }
+export function setSkyHour(stem: string | null): void { byPlace = shown = null; soft = (stem !== null && SOFT[stem]) || null; tall = (stem !== null && UPRIGHT[stem]) || null; now = stem !== null && SKY_HOURS[stem] ? { stem, hour: SKY_HOURS[stem] } : null; }
 export const skyHour = (): SkyHour | null => now?.hour ?? null;
 /** its name, for what keeps a baked picture ('' : none) */
 export const skyHourKey = (): string => now?.stem ?? '';
