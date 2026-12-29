@@ -22,6 +22,7 @@ export const ROOM = {
   /** the end (s from the plop): over backwards; he walks to the paw, climbs in; it lifts him; it closes; three notes; and only then the picture stops */ end: { tumbles: 0.5, walks: 1.4, climbs: 2.4, lifts: 3, closes: 3.4, shut: 4.2, hums: [4.7, 5.3, 5.9], lasts: 7.8 },
   /** a touch shorter than this that was no hop is a bite, however it slid (s) */ slips: 0.4,
   /** he stands still by the roots so long with nothing red, and he hums two notes and breaks off (s) */ hums: 3, /** and longer: one eye opens and looks from him to the hedge; and then Dot says it (s) */ eye: 6, says: 12,
+  /** only the stump is left, and he has not bitten it so long: Dot says it (s) */ stump: 1.4,
   /** he stands at the root in the open way so long and does not bite: Dot says it (s) */ root: 0.8,
 } as const;
 const WAY_OUT = 0.14;
@@ -157,7 +158,9 @@ export class ThornbarkRoom {
     const L = this.lash, now = L.step(dt);
     if (now === 'red') this.note('the thorns: red', 'red'); if (now === 'arm') { this.note(`his arm at ${L.at}`, 'arm'); tell.cue('arm'); } if (now === 'out') this.note('the thorn', 'out');
     if (now === 'stuck') { this.note('it hangs in his arm', 'stuck'); if (L.two !== 'there') tell.cue('stuck'); } if (now === 'loose') this.note(L.struck ? 'back with it' : 'it tears loose', 'loose');
-    if (now === 'last') { this.note('only a stump is left', 'stuck'); tell.cue('last'); } if (L.mood === 'last' && Math.floor((L.t - dt) / 8) !== Math.floor(L.t / 8)) tell.got(0);
+    if (now === 'last') { this.note('only a stump is left', 'stuck'); }
+    // (Dot says it to who does not bite; who does would still have it on the glass when the paw comes down)
+    if (L.mood === 'last' && !L.bites && L.t > ROOM.stump && L.t - dt <= ROOM.stump) tell.cue('last'); if (L.mood === 'last' && Math.floor((L.t - dt) / 8) !== Math.floor(L.t / 8)) tell.got(0);
     if (now === 'withers') { this.crumbs((L.row.hands[L.n - 1] ?? L.row.from) - 40, L.row.floor - LASH.high, 12); this.note(`withers: ${L.n}`, 'withers'); tell.got(); }
     if (!this.carry && L.strikes(h.x, h.y, ROOM.half)) { L.hit(); this.takes(h, Math.min(this.row.lash.to - 30, L.at + 84), tell, L.row.from); }
   }
@@ -167,7 +170,7 @@ export class ThornbarkRoom {
     const P = ROOM.paw, was = this.pawed; this.pawed += dt;
     if (this.goes > 0) { if ((this.goes -= dt) <= 0) this.pull = 0; return; }
     if (this.pull >= 0) { this.pull += dt; if (this.pull >= P.holds) { this.lash.mood = 'done'; tell?.got(); } return; }
-    if (!tell) return; if (was === 0) { this.note('the last thorn, in his paw', 'arm'); tell.cue('paw'); this.asked = 0; this.idle = 0; this.rested = false; } if (was < P.dot && this.pawed >= P.dot) tell.cue('pull');
+    if (!tell) return; if (was === 0) { this.note('the last thorn, in his paw', 'arm'); tell.hush(); tell.cue('paw'); this.asked = 0; this.idle = 0; this.rested = false; } if (was < P.dot && this.pawed >= P.dot) tell.cue('pull');
     // (he may take all the time there is: no help line that speaks of something else)
     if (Math.floor(was / 8) !== Math.floor(this.pawed / 8)) tell.got(0);
     // (his thumb was still at the stump: that is no pull. Near the paw every touch is one; from farther off once he has spoken and the thumb has rested, and in any case once Dot has)
