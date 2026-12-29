@@ -6,3 +6,4 @@ one() { f=$1; n=$(echo "$f" | tr '/' '_'); s=$(date +%s); timeout 7000 npx tsx -
 export -f one; echo "tree $(git rev-parse HEAD), $(git status --porcelain | wc -l) files changed"; cut -f1 "$O/results.tsv" | grep -vxFf - "$L" > "$O/todo" || true; [ -s "$O/results.tsv" ] || cp "$L" "$O/todo"
 xargs -P "${3:-4}" -I{} bash -c 'one {}' < "$O/todo"
 echo "asked $(wc -l < "$L"), answered $(cut -f1 "$O/results.tsv" | sort -u | wc -l), red $(grep -c '	FAIL	' "$O/results.tsv")"; grep '	FAIL	' "$O/results.tsv"; for x in "$O"/red/*.log; do [ -f "$x" ] && { echo "== $x"; grep -E "^not ok|^  error:|^    [+-] " "$x" | head -12 | cut -c1-300; }; done
+exit 0
