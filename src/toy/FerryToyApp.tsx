@@ -8,7 +8,7 @@ import { startLoaded } from '../components/screenFlow.ts';
 import { bootDone } from '../game/boot.ts';
 import { setDifficulty } from '../game/difficulty.ts';
 import { DIRECT_LEVELS } from '../game/direct/registry.ts';
-import { FERRY_TOY, ferryLayout } from '../game/direct/ferryHarness.ts';
+import { FERRY_TOY, ferryLayout, ferryPainted } from '../game/direct/ferryHarness.ts';
 import { guardCard } from '../game/guardian.ts';
 import { heartRow } from '../game/heartRow.ts';
 import type { FerryPiece } from '../game/pieces/ferryPiece.ts';
@@ -18,23 +18,25 @@ import { sound } from '../game/audio.ts';
 
 type Setting = 'normal' | 'easy';
 type Now = { s: Setting; r: number };
-DIRECT_LEVELS[FERRY_TOY] = { id: FERRY_TOY, layouts: [{ normal: ferryLayout(), easy: ferryLayout() }] };
+const lay = (painted: boolean) => { const L = painted ? ferryPainted(ferryLayout()) : ferryLayout(); DIRECT_LEVELS[FERRY_TOY] = { id: FERRY_TOY, layouts: [{ normal: L, easy: L }] }; };
 type Inside = { pieces: Array<{ kind: string }>; pieceHost: PieceHost };
 const pieceOf = (e: GameEngine | null) => (e as unknown as Inside | null)?.pieces?.find((q) => q.kind === 'guardian') as unknown as FerryPiece | undefined;
-export default function App() {
+export default function App({ painted = false }: { painted?: boolean }) {
   const canvas = React.useRef<HTMLCanvasElement>(null), [input] = React.useState(() => new InputEngine()), engine = React.useRef<GameEngine | null>(null), now = React.useRef<Now>({ s: 'normal', r: 0 });
   const [at, setAt] = React.useState(now.current), [open, setOpen] = React.useState(false), [hp, setHp] = React.useState(5), [done, setDone] = React.useState(false), [count, setCount] = React.useState<PageCount | null>(null), [away, setAway] = React.useState(false), [line, setLine] = React.useState<string | null>(null), [says, setSays] = React.useState<string | null>(null), gone = React.useRef(0), [muted, setMuted] = React.useState(sound.isMuted);
+  /** (the game's own clock: a line stays as long as the game goes, not the wall: DIRECT-68 held the game still, and Dot's words were gone) */
+  const clock = () => (engine.current as unknown as Inside | null)?.pieceHost?.t ?? 0;
   const start = React.useCallback((to: Partial<Now> = {}) => {
     if (!canvas.current) return;
-    engine.current?.stop(); now.current = { ...now.current, r: 0, ...to }; const { s, r } = now.current; setAt(now.current); setOpen(false); setDone(false); setLine(null); setDifficulty(s); setHp(5); input.clearAll();
+    lay(painted); engine.current?.stop(); now.current = { ...now.current, r: 0, ...to }; const { s, r } = now.current; setAt(now.current); setOpen(false); setDone(false); setLine(null); setSays(null); gone.current = 0; setDifficulty(s); setHp(5); input.clearAll();
     // (his last heart: the engine puts him back at the round's flag by itself; out of lives, the page begins this round again)
     const none = () => {}, again = () => start({ r: pieceOf(engine.current)?.g.i ?? 0 });
-    const e = new GameEngine(canvas.current, { ...threadFixtureLevel(FERRY_TOY), unlocked: true }, input, { onProgressUpdate: (_a: number, _b: number, _c: number, h: number) => setHp(h), onDefeat: again, onGameOver: again, onGuide: (text: string, secs: number) => { if (text) { setSays(text); window.clearTimeout(gone.current); gone.current = window.setTimeout(() => setSays(null), Math.max(2.4, secs || 0) * 1000); } }, onFatal: none, onWindows: (w: PageCount | null) => setCount(w && { ...w }), onVictory: () => setDone(true) } as unknown as ConstructorParameters<typeof GameEngine>[3]);
+    const e = new GameEngine(canvas.current, { ...threadFixtureLevel(FERRY_TOY), unlocked: true }, input, { onProgressUpdate: (_a: number, _b: number, _c: number, h: number) => setHp(h), onDefeat: again, onGameOver: again, onGuide: (text: string, secs: number) => { if (text) { setSays(text); gone.current = clock() + Math.max(2.4, secs || 0); } }, onFatal: none, onWindows: (w: PageCount | null) => setCount(w && { ...w }), onVictory: () => setDone(true) } as unknown as ConstructorParameters<typeof GameEngine>[3]);
     engine.current = e; startLoaded(e, false); if (r) pieceOf(e)!.resume((e as unknown as Inside).pieceHost, [r]);
-  }, [input]);
+  }, [input, painted]);
   React.useEffect(() => {
     bootDone(); start(); let raf = 0;
-    const look = () => { raf = requestAnimationFrame(look); setAway(heartRow.away); const g = pieceOf(engine.current)?.g, w = g?.word?.word; setLine(w && (w.who ?? 'guardian') !== 'guardian' ? w.text : null); if (g?.part === 'over') setDone(true); };
+    const look = () => { raf = requestAnimationFrame(look); if (gone.current && clock() > gone.current) { gone.current = 0; setSays(null); } setAway(heartRow.away); const g = pieceOf(engine.current)?.g, w = g?.word?.word; setLine(w && (w.who ?? 'guardian') !== 'guardian' ? w.text : null); if (g?.part === 'over') setDone(true); };
     look(); (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current, start };
     return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
   }, [start]);

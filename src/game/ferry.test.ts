@@ -63,7 +63,7 @@ test('who pushed on against the tail all the while is tipped the other way, and 
 });
 test('ROUND TWO tips him both ways; who goes close to the teeth and runs back is thrown to the liana, and three of those win it; who stays far off gets small throws, and on Normal none of them ever reaches it', () => {
   const a = play('normal', TWO(false), 70, 2); assert.ok(a.won); assert.equal(a.had('caught'), FERRY_GUARDIAN.need); assert.equal(a.lost, 0); assert.equal(a.f.count.throws.filter((q) => q >= FERRY.great).length, FERRY_GUARDIAN.need, `${a.f.count.throws}`);
-  const b = play('normal', TWO(true), 70, 2); assert.ok(!b.won); assert.ok(b.f.count.throws.length >= 3 && b.f.count.throws.every((q) => q < 0.3), `${b.f.count.throws}`); assert.equal(new Set(a.pc.said.filter((l) => l.what === 'won').map((l) => Math.sign(l.a))).size, 2);
+  const b = play('normal', TWO(true), 70, 2); assert.ok(!b.won); assert.ok(b.f.count.throws.length >= 3 && b.f.count.throws.every((q) => q < FERRY.great), `${b.f.count.throws}`); assert.equal(new Set(a.pc.said.filter((l) => l.what === 'won').map((l) => Math.sign(l.a))).size, 2);
   const c = play('easy', TWO(true), 60, 2); assert.ok(c.won && !c.C.given, 'on Easy half way up his back is near enough');
 });
 test('ROUND THREE: who runs against the slope brings them over; nobody is hurt, all three are on, who falls in is back, and a part of the way that is done stays done', () => {
@@ -110,8 +110,8 @@ test('WHOEVER IS THROWN AND HOLDS THE LIANA HAS HIS LAMP, however hard the bite 
     assert.ok(T.f.count.throws.length > 0 || T.had('bite') > 0); }
   assert.ok(caught >= 10 && small >= 10, `${caught} caught, ${small} not`);
 });
-test('ROUND TWO begins with what it is about: Dot says the goal, he asks him closer, and the first thing that happens is the great bite, three seconds long; no tip before it (W8-PITCH-2: "his stranger went close as told and was swallowed")', () => {
-  for (const set of ['normal', 'easy'] as const) { const r = play(set, () => 0, 12, 2), first = r.pc.said.find((l) => l.what === 'gape' || l.what === 'tell')!; assert.equal(first.what, 'gape'); const slam = r.pc.said.find((l) => l.what === 'slam')!; assert.ok(first.t > 4 && first.t < 7, `${first.t}`); assert.ok(slam.t - first.t >= 2.9); }
+test('ROUND TWO begins with what it is about: Dot says the goal, he asks him closer, and the first thing that happens is the great bite, a long one; no tip before it (W8-PITCH-2: "his stranger went close as told and was swallowed")', () => {
+  for (const set of ['normal', 'easy'] as const) { const r = play(set, () => 0, 12, 2), first = r.pc.said.find((l) => l.what === 'gape' || l.what === 'tell')!; assert.equal(first.what, 'gape'); const slam = r.pc.said.find((l) => l.what === 'slam')!; assert.ok(first.t > 4 && first.t < 9, `${first.t}`); assert.ok(slam.t - first.t >= 2.7); }
 });
 test('ROUND THREE for who only stands there: the first wave comes all the same, soon after the first of them is aboard, costs a splash and no heart; and nobody who comes aboard stops on his spot (W8-PITCH-2)', () => {
   for (const at of [-185, 0, 150]) { let near = 0; const r = play('normal', (_f, s) => (Math.abs(s - at) < 14 ? 0 : s < at ? 1 : -1), 16, 3, (T, f) => { const s = f.s(T.sim.p.x); near = f.guests.some((g) => g.swims <= 0 && Math.abs(g.s - s) < 16) ? near + 1 / 30 : 0; assert.ok(near < 1.6, `from ${at}: one stands on his spot`); }); const w = r.pc.said.find((l) => l.what === 'wave'); assert.ok(w && w.t < 13, `${at}: ${w?.t}`); assert.equal(r.C.misses, 0); }
@@ -122,4 +122,8 @@ test('NEARER IS HARDER, SEEN BEFORE IT HAPPENS: between the tips his jaw opens w
 });
 test('THE 15 SECOND LAW in round two: from the end of one bite to the next one he may use, never more, whoever plays; and Dot says it, twice at the most, to who has no lamp', () => {
   for (const set of ['normal', 'easy'] as const) for (const who of [RUNS, () => 0, () => -1, () => 1, TWO(true), TWO(false)] as Who[]) { const r = play(set, who, 60, 2), bites = r.pc.said.filter((l) => l.what === 'gape' || l.what === 'slam').map((l) => l.t); for (let i = 1; i < bites.length; i++) assert.ok(bites[i] - bites[i - 1] <= 15, `${set}: ${bites[i - 1]} to ${bites[i]}`); assert.ok(bites[0] < 8); }
+});
+test('HE BITES BECAUSE POKEY CAME (DIRECT-68 "did not feel it"): the moment he is near enough the breath is drawn, and who then turns and runs to the tail is thrown to the liana, every time, however near he went', () => {
+  for (const set of ['normal', 'easy'] as const) for (const near of [50, 75, 100, 125]) { let came = NaN, t = 0, worst = 0; const r = play(set, (f, s) => { const to = f.mode === 'gape' ? -150 : f.mode === 'calm' ? near : f.mode === 'tip' || f.mode === 'tell' ? (f.dir > 0 ? -170 : 150) : s; return Math.abs(s - to) < 12 ? 0 : s < to ? 1 : -1; }, 60, 2, (_T, f) => { t += 1 / 30; if (f.asks && f.count.throws.length && f.close >= FERRY.great && f.t > FERRY.soonest) came = Number.isNaN(came) ? t : came; else { if (!Number.isNaN(came)) worst = Math.max(worst, t - came); came = NaN; } });
+    assert.ok(r.won && !r.C.given, `${set}, ${near}`); assert.ok(r.f.count.throws.every((q) => q >= FERRY.great), `${set}, ${near}: ${r.f.count.throws}`); assert.ok(worst < 0.2, `${worst}`); }
 });

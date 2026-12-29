@@ -1,0 +1,70 @@
+"""THE PARTS THE GAME DRAWS CROCUS REX FROM (2-10; pieces/ferryPaint.ts): python3 sheet.py -> src/assets/w2-ferry/crocus.webp and .json (partSheet.ts: in the sheet x y w h; in the world, from the middle of his back, x y w h). Two dots a px."""
+import os, json; from heads import *; from fr import R as ROOT
+import re
+K=2
+GREEN=np.array((44,52,34),np.float32)
+def skin(q,inner=True):
+    """one step lighter; the lines INSIDE him dark green and thinner, the outline as it was (premultiplied in, premultiplied out)"""
+    a=q[...,3:]/255; rgb=np.where(a>.004,q[...,:3]/np.maximum(a,1e-3),0); l=rgb.max(-1); warm=np.clip((rgb[...,0]-rgb[...,1]-10)/20,0,1); k=np.where(l>1,((np.maximum(l,1)/255)**.74*255)/np.maximum(l,1),1); rgb=rgb*(1+(k-1)*(1-warm)*np.clip((l-26)/30,0,1))[...,None]
+    if inner:
+        d=nd.distance_transform_edt(q[...,3]>140)/Z; deep=np.clip((d-3.2)/2.2,0,1)*(1-warm); l=rgb.max(-1); fat=cv2.GaussianBlur(cv2.dilate(np.clip(rgb,0,255).astype(np.float32),np.ones((5,5))),(0,0),1.0); dark=np.clip((58-l)/40,0,1)*deep
+        rgb=rgb*(1-(.42*dark)[...,None])+fat*(.42*dark)[...,None]; l=rgb.max(-1); dark=np.clip((52-l)/40,0,1)*deep; rgb=rgb*(1-(.8*dark)[...,None])+GREEN*(.8*dark)[...,None]
+    o=np.zeros_like(q); o[...,:3]=np.clip(rgb,0,255)*a; o[...,3]=q[...,3]; return o
+PARTS={}
+def part(n,q,x0=None):
+    im=out(q,K); b=im.getbbox(); b=(max(0,b[0]-2),max(0,b[1]-2),min(im.width,b[2]+2),min(im.height,b[3]+2)); PARTS[n]=(im.crop(b),b[0]/K+X0,b[1]/K+Y0)
+# his body, from the tail's root to the fold of the neck; what is behind the root is the tail's
+root=ss((X+224)/16)[...,None]
+part('body',skin(C*root*fold(222,14)))
+part('head',skin(C*(1-fold(206,22))))
+# THE TAIL, straight: its top a line, so that the game can bend it (slice by slice); its root at the right
+def tail():
+    sx=132+(X+205)/1.86; top=np.interp(sx,[0,60,100,132,150],[91,91,72.5,60,47.5]); low=np.interp(sx,[0,15,30,60,90,120,132,150],[96,106,113,121,122,119,117,112]); v=(Y+9)/KY; q=samp(B,sx,top-5+v); return q*(ss((X+500)/6)*ss((-196-X)/10))[...,None]*(Y/KY<low-top+9)[...,None]
+part('tail',skin(tail()))
+# THE HEADS WITH THE MOUTH OPEN, from the fold on, and the neck they sit on turned back
+P28=[(214,38),(224,40),(238,44),(248,44),(246,30),(247,18),(256,10),(268,6),(282,8),(292,20),(289,34),(298,24),(310,8),(332,3),(342,12),(338,30),(322,48),(312,58),(308,70),(326,72),(340,62),(356,60),(357,76),(330,84),(304,98),(280,106),(250,104),(226,98),(212,92)]
+HEADS['mid']=('roar_028',P28,(228,44),1.62); BIG['mid']=tuned('roar_028',(250,70,300,95))
+def neck():
+    """the bent neck: his tail's skin laid round, its rag of spikes left off, one clean line round it, and small plates of his own along that line"""
+    cx,cy=206,44; r=np.hypot(X-cx,(Y-cy)); a=np.arctan2(Y-cy,X-cx); t=(a+2.1)/4.1; R1=78+4*np.sin(a*1.3); v=np.clip((R1-r)/(R1-6),0,1); sx=62+78*t; top=np.interp(sx,[0,60,100,132,150],[92,92,74,61,49]); low=np.interp(sx,[0,30,60,90,120,150],[98,112,120,121,118,110]); q=samp(TAIL,sx,top+5+(low-top-8)*v); q[...,3]=255*(q[...,3]>60); 
+    ins=R1-r; al=np.clip(ins*2+.5,0,1); o=np.zeros_like(q); INK=np.array((17,18,13),np.float32); sh=(1-.35*np.clip(v-.35,0,1))[...,None]; rgb=np.where(q[...,3:]>0,q[...,:3],30)*sh; 
+    line=np.clip((2.4-ins)*2+.5,0,1)[...,None]; rgb=rgb*(1-line)+INK*line
+    for i in range(13):   # plates
+        p=-1.75+i*.27; px,py=cx+math.cos(p)*(R1.max()-3),cy+math.sin(p)*(R1.max()-3); u=(X-px)*math.cos(p)+(Y-py)*math.sin(p); w=-(X-px)*math.sin(p)+(Y-py)*math.cos(p); h=np.clip(1-np.abs(w-1.5)/8.5,0,1)*10-u; m=np.minimum(np.minimum(h,u+6),8.5-np.abs(w-1.5)); on=np.clip(m*2+.5,0,1); body_=np.clip((m-1.7)*2+.5,0,1)[...,None]; c=INK*(1-body_)+np.array((58,62,52),np.float32)*(1.15-.05*w[...,None]*.6)*body_; out_=on*(1-al); rgb=np.where(out_[...,None]>0.001,c,rgb); al=np.maximum(al,on)
+    al=al*np.clip(t*7,0,1)*np.clip((1-t)*7,0,1); o[...,:3]=np.clip(rgb,0,255)*al[...,None]; o[...,3]=255*al; return o
+if __name__=='__main__':
+    part('neck',skin(neck())); 
+    for n,turn in (('ajar',-6),('mid',-6),('wide',-6)): part('back-'+n,skin(head(n,(232,-14),turn,True)))
+    # shut, turned back: the walking head mirrored
+    q=np.zeros((H,W,4),np.float32); over(q,put(B,(322,40),(236,-12),1.45,4,True,[(318,28),(345,30),(372,34),(396,46),(436,52),(436,96),(396,104),(350,110),(322,108),(312,80)],((312,0),(1,0),16))); part('back-shut',skin(q))
+    # HIS CROWN: the one of the roar, upright, its middle at the foot of the band
+    f=np.asarray(cut('roar_024')).copy(); r=f[...,:3].astype(int); sat=r.max(-1)-r.min(-1); yy_,xx_=np.mgrid[0:f.shape[0],0:f.shape[1]]; box=(xx_>=293)&(xx_<=346)&(yy_<=32); band=yy_<=31.5; f[...,3]=np.where(box&band&((sat>30)|(yy_<20)),f[...,3],0); lb,nn=nd.label(f[...,3]>40); big_=np.bincount(lb.ravel())[1:].argmax()+1; f[...,3]=np.where(lb==big_,f[...,3],0); q=put(big(Image.fromarray(f)),(320,27),(0,0),1.5); part('crown',q)
+    # THE END: on his back, laughing: his own last frame, without the crown beside him
+    d=np.asarray(cut('defeated_024')).copy(); d[:,306:][...,3]=0; dr=d[...,:3].astype(int); mud=(dr[...,0]-dr[...,1]>14)&(dr[...,0]<134)&(dr[...,0]>50); mud=nd.binary_opening(mud,iterations=1); mud=nd.binary_dilation(mud,iterations=2)&(dr[...,0]-dr[...,1]>4); ys=np.mgrid[0:d.shape[0],0:d.shape[1]]; low=np.interp(ys[1],[0,60,75,110,140,190,215,232,300],[74,66,56,64,70,70,66,80,80]); mud&=ys[0]>low; d[...,3]=np.where(mud,0,d[...,3]); hole=nd.binary_fill_holes(d[...,3]>60)&(np.asarray(cut('defeated_024'))[...,3]>60); d[...,3]=np.where(hole,np.asarray(cut('defeated_024'))[...,3],d[...,3]); lb,nn=nd.label(d[...,3]>60); d[...,3]=np.where(lb==np.bincount(lb.ravel())[1:].argmax()+1,d[...,3],0); q=skin(put(big(Image.fromarray(d)),(150,20),(-20,6),2.02,0)); part('over',q)
+    # THE THREE WHO COME ALONG: the mailman and Gruntlewick as they are painted, and the sloth who builds the raft: the mailman's picture (as the story has it), a straw cap, his one log for the parcel
+    t=open(ROOT+'src/game/storyCelData.ts').read()
+    def cel(n):
+        a_,x_,y_,w_,h_=map(int,re.search(re.escape(n)+r"': \{ a: (\d+), x: (\d+), y: (\d+), w: (\d+), h: (\d+)",t).groups()); return Image.open(ROOT+f'src/assets/characters/cels-{a_}.webp').convert('RGBA').crop((x_,y_,x_+w_,y_+h_))
+    def small(im,h): a=np.asarray(im).astype(np.float32).copy(); a[...,:3]*=a[...,3:]/255; k=h*K/im.height; q=cv2.resize(a,(round(im.width*k),round(h*K)),interpolation=cv2.INTER_AREA); q[...,:3]/=np.maximum(q[...,3:]/255,1e-3); return Image.fromarray(np.clip(q,0,255).astype(np.uint8),'RGBA')
+    def guest(n,im,h=78): q=small(im,h); PARTS[n]=(q,-q.width/K/2,-q.height/K+1.5)
+    guest('mail',cel('po.carry_stand')); guest('mailWalk',cel('po.walk_parcel')); guest('crier',cel('tc.hat_stand'),76); guest('crierHat',cel('tc.hat_shout'),76)
+    from PIL import ImageDraw
+    def builder(n,name,at,turn):
+        im=cel(name); a=np.asarray(im).copy(); r_=a[...,:3].astype(int); hh,ww=a.shape[:2]; yy_,xx_=np.mgrid[0:hh,0:ww]; cap=(yy_<hh*.235)&(r_.max(-1)-r_.min(-1)<40)&(yy_<hh*.13+.10*np.abs(xx_-ww*.5)); g=r_.mean(-1,keepdims=True)/128
+        cap=(yy_<hh*.20)&(np.abs(r_[...,2]-r_[...,0])<26)&(r_.max(-1)<175); a[...,:3]=np.where(cap[...,None],np.clip(np.array((232,196,112))*g*.95,0,255),a[...,:3]); im=Image.fromarray(a); L=Image.new('RGBA',((ww+240)*4,hh*4)); D=ImageDraw.Draw(L); cx,cy=(at[0]*ww+120)*4,at[1]*hh*4; l,b_=ww*2.1,ww*.5
+        D.rounded_rectangle((cx-l,cy-b_,cx+l,cy+b_),b_*.9,fill=(38,26,20,255)); D.rounded_rectangle((cx-l+14,cy-b_+14,cx+l-14,cy+b_-14),b_*.8,fill=(146,104,66,255)); D.rounded_rectangle((cx-l+30,cy-b_+22,cx+l-60,cy-b_*.35),b_*.3,fill=(174,130,84,255))
+        for i in range(5): D.line((cx-l*.8+i*l*.32,cy+(-.2+.13*(i%3))*b_,cx-l*.58+i*l*.32,cy+(-.16+.13*(i%3))*b_),fill=(96,64,42,255),width=9)
+        D.ellipse((cx+l-b_*1.25,cy-b_,cx+l+b_*.25,cy+b_),fill=(38,26,20,255)); D.ellipse((cx+l-b_*1.25+14,cy-b_+14,cx+l+b_*.25-14,cy+b_-14),fill=(226,190,136,255)); D.ellipse((cx+l-b_*.8,cy-b_*.45,cx+l-b_*.2,cy+b_*.45),outline=(150,106,66,255),width=9)
+        L=L.rotate(turn,Image.BICUBIC,center=(cx,cy)).resize((ww+240,hh),1); big__=Image.new('RGBA',(ww+240,hh)); big__.alpha_composite(im,(120,0)); big__.alpha_composite(L); guest(n,big__)
+    builder('raft','po.carry_stand',(.66,.50),8); builder('raftWalk','po.walk_parcel',(.62,.47),8)
+    # the sheet
+    os.makedirs(ROOT+'src/assets/w2-ferry',exist_ok=True); order=sorted(PARTS.items(),key=lambda t:-t[1][0].height); x=y=row=0; WW=2040; pos={}
+    for n,(im,ax,ay) in order:
+        if x+im.width>WW: x=0; y+=row+4; row=0
+        pos[n]=(x,y); x+=im.width+4; row=max(row,im.height)
+    S_=Image.new('RGBA',(WW,y+row)); J={}
+    for n,(im,ax,ay) in order: S_.paste(im,pos[n]); J[n]=[*pos[n],im.width,im.height,ax,ay,im.width/K,im.height/K]
+    S_.save(ROOT+'src/assets/w2-ferry/crocus.webp',quality=90,method=6); json.dump(J,open(ROOT+'src/assets/w2-ferry/crocus.json','w')); print(S_.size,os.path.getsize(ROOT+'src/assets/w2-ferry/crocus.webp'))
+    b=Image.new('RGB',S_.size,(150,176,170)); b.paste(S_,(0,0),S_); b.save('/tmp/crocus.png')
+    def at(src,a,to,k,turn): c,q=math.cos(math.radians(turn)),math.sin(math.radians(turn)); dx,dy=src[0]-a[0],src[1]-a[1]; return round(to[0]-k*(dx*c-dy*q),1),round(to[1]+k*(dx*q+dy*c),1)
+    print('EYES', {'ajar':at((273,64),(226,58),(232,-14),1.62,-6),'mid':at((269,44),(228,44),(232,-14),1.62,-6),'wide':at((317,36),(276,48),(232,-14),1.62,-6),'shut':at((375,54),(322,40),(236,-12),1.45,4)})
