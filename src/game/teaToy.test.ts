@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CHAIR, CUP, faceOf, faceY, ironOff, POURS, Pours, SEATS, shelf, Sits, TEA, TEA_ROW, TEA_TOY, teaLayout } from './direct/teaHarness.ts';
+import { CHAIR, CUP, faceOf, faceY, ironOff, SPANS, POURS, Pours, SEATS, shelf, Sits, TEA, TEA_ROW, TEA_TOY, teaLayout } from './direct/teaHarness.ts';
 import { anyCakeEaten } from './w5Kit.ts';
 import type { StageStats } from './badges.ts';
 import { GUARDIANS, guardianFaults, type GuardDoes } from './guardian.ts';
@@ -147,4 +147,10 @@ test('WHOEVER TOUCHES IT HAS IT (the lead, 12-29): walking, in a jump, with his 
 test('the General\'s iron: on her till he sits, off after "...Oh.", and only then her true face (the lead, 12-29)', () => {
   let was: string = ''; const seen: string[] = []; play('normal', GUARD_HANDS['knows it'], { watch: (_: unknown, q: { g: Parameters<typeof faceOf>[0] }) => { const now = `${faceOf(q.g)}${ironOff(q.g) >= 0 ? ' off' : ''}`; if (now !== was) seen.push(now); was = now; } });
   const i = seen.indexOf('oh'), j = seen.indexOf('oh off'), k = seen.indexOf('true off'); assert.ok(i >= 0 && j > i && k > j, seen.join()); assert.ok(!seen.includes('true') && seen.slice(0, i).every((f) => !f.endsWith('off')));
+});
+test('upright her tables are shorter, and it is the same game: a cup as long on its way, every hand home; and turned over in the middle of it, he, his cup and the tables are where they were, and nobody falls', () => {
+  const S = SPANS as { side: number }, was = S.side;
+  try { S.side = SPANS.up; for (const [n, h] of [['sure', GUARD_HANDS['knows it']], ['ordinary', GUARD_HANDS.ordinary], ['child', GUARD_HANDS.child]] as const) for (const seed of [1, 2, 3]) { const r = play('normal', { ...h, seed }); assert.ok(r.won && r.rounds.every((c) => !c.lives), `${n} ${seed}`); if (n === 'sure') assert.equal(broke(r)[0] + broke(r)[1], 0); } } finally { S.side = was; }
+  const q = free('normal', 1), wide = () => q.sim.e.platforms.find((f: { y: number }) => f.y === TEA.tops[1])!; for (let i = 0; i < 300 && !q.r().open.some((c) => c.phase === 'slides'); i++) q.f({ jump: i % 60 === 0 } as object); q.sim.stand(TEA.right - 10, TEA.tops[1]); q.f(); const c = q.r().open.find((k) => k.phase === 'slides')!, a = q.r().way(c), left = q.r().left(c), side = wide().width;
+  try { S.side = SPANS.up; q.f(); } finally { S.side = was; } assert.ok(wide().width < side); assert.equal(q.p.y, TEA.tops[1]); assert.ok(q.p.x < wide().x + wide().width && q.p.x > wide().x + wide().width - 14); assert.ok(Math.abs(q.r().way(c) - a) < 0.03 && Math.abs(q.r().left(c) - left) < 0.1); q.f(); assert.equal(wide().width, side);
 });

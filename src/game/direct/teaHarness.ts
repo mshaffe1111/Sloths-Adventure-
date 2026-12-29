@@ -18,8 +18,12 @@ import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const TEA_TOY = '5-46';
 const F = 900;
-/** the room, the tables from end to end, their tops (0 the lowest). 460 px of the world across, all of it on the screen upright, Pokey 65 px high (the lead 12-29: nearer; it was 524) */
-export const TEA = { x0: 62, x1: 522, left: 102, right: 482, /** (84 apart: one hop rises 98, so a flick is a table with room to spare, and no stool is needed) */ tops: [F - 48, F - 132, F - 216] as const, thick: 14, /** a cup is so wide and high; he has it so near (px), and with his feet so far over the table's top */ cup: { w: 38, h: 33, /** (his body's half, and 30 px beyond it) */ near: 52, over: 66, /** his height */ him: 89 }, /** the last so many px of a table, where the lace lies: there it is going */ end: 80 } as const;
+const CX = 292;
+/** HER TABLES ARE AS LONG AS THE PICTURE LETS THEM BE (the lead, 12-29): so far from the middle to an end, upright and sideways. A cup is as long on its way on the one as on the other (`k`), so it is one game. `now`: the one that stands (HOSTESS.steps fits them, whichever way the phone is held) */
+export const SPANS = { up: 190, side: 232, /** from a table's end to the wall */ past: 40 } as const;
+const span = { now: SPANS.up as number }, bounds = { x0: CX - SPANS.up - 50, x1: CX + SPANS.up + 50 };
+/** the room, the tables from end to end, their tops (0 the lowest). Upright 460 px of the world across, all of it on the screen */
+export const TEA = { get left() { return CX - span.now; }, get right() { return CX + span.now; }, get x0() { return CX - span.now - SPANS.past; }, get x1() { return CX + span.now + SPANS.past; }, /** so much quicker a cup is than its number */ get k() { return span.now / SPANS.up; }, /** (84 apart: one hop rises 98, so a flick is a table with room to spare, and no stool is needed) */ tops: [F - 48, F - 132, F - 216] as const, thick: 14, /** a cup is so wide and high; he has it so near (px), and with his feet so far over the table's top */ cup: { w: 38, h: 33, /** (his body's half, and 30 px beyond it) */ near: 52, over: 66, /** his height */ him: 89 }, /** the last so many px of a table, where the lace lies: there it is going */ end: 80 } as const;
 export interface Pour { table: 0 | 1 | 2; /** px/s */ v: number; /** with the one before: so long after that one was tipped (s); unset: when nothing is on its way any more */ with?: number; /** the first he can have: it comes to him */ to?: true; /** the very first: gone before he can be there. It breaks, she says "Oh.", and it counts for nothing */ lost?: true }
 const q = (table: 0 | 1 | 2, v: number, w?: number): Pour => ({ table, v: Math.round(v * 0.87), ...(w === undefined ? {} : { with: w }) });
 /** what she pours, round by round, from the beginning again when it is through (but for the first, `lost`: once) */
@@ -37,7 +41,6 @@ export const POURS: { normal: readonly (readonly Pour[])[]; easy: readonly (read
 export const CUP = { /** she lets herself down and tips: so long before it slides (s) */ tips: 1, easyTips: 1.3, /** at the far end it teeters (s) */ teeters: 0.6, easyTeeters: 1, /** the first slow bit of its way (s) */ starts: 0.35, falls: 1500, /** broken: it lies there so long (s) */ hot: 1, /** from one to the next (s); and by so much less for each one caught in a row, at the least */ gap: 0.9, less: 0.12, least: 0.35, /** a caught one flies to the shelf (s) */ flies: 0.5, /** no touch for so long, and she pours no more: she is happy, he stays; and says so (s). Who waits where a cup is going is not doing nothing */ happy: 2.5, says: 4, /** her arm goes with it for so much of its way: hers till then, and nobody has it (a share). Then whoever touches it has it, wherever that is */ hers: 0.5, /** after a broken one no quicker than so (px/s; Easy) */ gentle: [170, 140], /** who finds it hard (Pours.ease): by so much with each broken one, back by so much with each he has; and then they teeter so much longer (s) and slide so much slower (a share) */ harder: 0.35, better: 0.15, longer: 0.7, slower: 0.25, /** (round one, from the third on) he stands where it is going: she pours the next already, if he then has so long to spare (s) */ spare: 2, easySpare: 3, /** he stands over the table he is wanted on for so long, and has never pulled: she shows him (s) */ shows: 0.7 } as const;
 export interface Cup { p: Pour; /** it slides that way */ way: 1 | -1; x: number; y: number; vy: number; phase: 'tips' | 'slides' | 'teeters' | 'falls' | 'broken' | 'caught'; t: number; /** the shelf's place it flies to */ n: number }
 
-const CX = (TEA.x0 + TEA.x1) / 2;
 /** THE SOFT CHAIR. `idle`: no touch at all for so long, and it comes, and has him (s); `waits`: he only stands at one end of a table and no cup is coming to it (rounds with chairs; `easyWaits`). It comes along behind him and stops a hand's breadth away */
 export const CHAIR = { /** it has him: she tucks him in; she pours a cup right over him; Dot has had enough (s) */ tucks: 5, pours: 10, calls: 12, /** ... but the first one lets him go by itself */ lets: 13.5, idle: [6, 8], waits: [2.2, 3.8], easyWaits: [3.4, 5.4], /** it is there in so long (s), and stops so far from him (px) */ runs: 0.9, near: 58, /** the seat over its floor (px); it slides away again in so long (s), and he hops out so fast */ seat: 26, goes: 0.5, hop: 330 } as const;
 export type SoftChair = { x: number; y: number; from: number; way: 1 | -1; k: 'comes' | 'has' | 'goes'; t: number };
@@ -77,7 +80,7 @@ export class Pours implements GuardRound {
     const body = c.y > h.y - TEA.cup.him - 8 && c.y - TEA.cup.h < h.y + 8; return c.phase === 'falls' || !h.grounded ? body : h.y <= TEA.tops[c.p.table] + 4 && h.y > TEA.tops[c.p.table] - TEA.cup.over;
   }
   /** s till it falls */
-  left(c: Cup): number { const far = c.way > 0 ? TEA.right : TEA.left, T = this.teeters; return c.phase === 'teeters' ? T - c.t : T + Math.abs(far - c.x) / c.p.v + (c.phase === 'tips' ? (this.easy ? CUP.easyTips : CUP.tips) - c.t : 0); }
+  left(c: Cup): number { const far = c.way > 0 ? TEA.right : TEA.left, T = this.teeters; return c.phase === 'teeters' ? T - c.t : T + Math.abs(far - c.x) / (c.p.v * TEA.k) + (c.phase === 'tips' ? (this.easy ? CUP.easyTips : CUP.tips) - c.t : 0); }
   /** a heart, in round two (HOSTESS.steps); once taken it does not come again, not after a lost life either */
   readonly gift = { x: CX, y: TEA.tops[0] - 34, taken: false };
   get happy() { return this.still > CUP.happy || this.holds; }
@@ -98,7 +101,7 @@ export class Pours implements GuardRound {
     for (const c of this.cups) {
       c.t += dt; const top = TEA.tops[c.p.table], far = c.way > 0 ? TEA.right : TEA.left;
       if (c.phase === 'tips' && c.t >= (c.p.lost ? 0.45 : this.easy ? CUP.easyTips : CUP.tips)) { c.phase = 'slides'; c.t = 0; }
-      else if (c.phase === 'slides') { c.x += c.way * c.p.v * Math.min(1, 0.35 + c.t / CUP.starts) * dt; if ((c.x - far) * c.way >= 0) { c.x = far; c.phase = 'teeters'; c.t = 0; } }
+      else if (c.phase === 'slides') { c.x += c.way * c.p.v * TEA.k * Math.min(1, 0.35 + c.t / CUP.starts) * dt; if ((c.x - far) * c.way >= 0) { c.x = far; c.phase = 'teeters'; c.t = 0; } }
       else if (c.phase === 'teeters' && (c.p.lost || c.t >= this.teeters)) { c.phase = 'falls'; c.t = 0; c.x = far + c.way * 16; }
       else if (c.phase === 'falls') { c.vy += CUP.falls * dt; c.y += c.vy * dt; if (c.y >= F) { c.y = F; c.phase = 'broken'; c.t = 0; this.hurt = 2.2; if (c.p.lost) { this.settle(); tell.cue('oh'); continue; } this.row = 0; this.broke++; this.settle(); this.careful = true; if (!this.happy) this.ease = Math.min(1, this.ease + CUP.harder); tell.missed(c.x, this.happy); /* (it was Grandmother's: on Normal it costs a heart, the lead 12-29; but for the frame's own mercies, and never him who does nothing or sits) */ tell.cue(`broke ${Math.min(3, ++this.shards)}`); continue; } }
       // (he is there: he has it. On the table he stands on or comes down to, from the moment it is on it)
@@ -108,7 +111,7 @@ export class Pours implements GuardRound {
   }
   private tipped = 0;
   /** were it poured now: so long from the one he waits for to its fall (s) */
-  private spare(on: Cup, next: Pour) { const t = this.teeters; return (this.easy ? CUP.easyTips : CUP.tips) + t + (TEA.right - TEA.left) / next.v - Math.max(0, this.left(on) - t); }
+  private spare(on: Cup, next: Pour) { const t = this.teeters; return (this.easy ? CUP.easyTips : CUP.tips) + t + (TEA.right - TEA.left) / (next.v * TEA.k) - Math.max(0, this.left(on) - t); }
   private settle() { this.rest = Math.max(CUP.least, CUP.gap - CUP.less * this.row); }
   private pour(q0: Pour, h: GuardHim) {
     const v = q0.v * (1 - CUP.slower * this.ease), p = this.careful ? { table: q0.table, v: Math.min(v, this.easy ? CUP.gentle[1] : CUP.gentle[0]) } as Pour : q0.lost ? q0 : { ...q0, v };
@@ -241,22 +244,29 @@ function poured(c: C2, t: number, r: Pours, need: number, wide: boolean) {
 }
 /** where she draws the cloth's corner down, and how far it is now */
 const downBy = (r: Pours, p: { x: number; y: number }) => { if (r.over <= CUP.shows) return null; const u = ((r.over - CUP.shows) % 1.5) / 1.5, d = u < 0.6 ? soft(u / 0.6) : u < 0.8 ? 1 : 1 - soft((u - 0.8) / 0.2), side = p.x > CX ? -1 : 1; return { x: p.x + side * 52, y: p.y, side, end: p.y + 8 + 58 * d }; };
+/** the tables, the walls and all that stands on them, as wide as this way of holding the phone has it */
+function fit(host: PieceHost, g: Guardian) {
+  const want = host.view.w > host.view.h ? SPANS.side : SPANS.up, was = span.now; span.now = want; bounds.x0 = TEA.x0 - 10; bounds.x1 = TEA.x1 + 10;
+  for (const f of host.platforms) if (TEA.tops.some((y) => y === f.y)) { f.x = TEA.left; f.width = TEA.right - TEA.left; } else if (f.y < TEA.tops[2]) { if (f.x < CX) f.width = TEA.x0 - f.x; else { f.width += f.x - TEA.x1; f.x = TEA.x1; } }
+  if (was === want || g.round instanceof Sits) return; const k = want / was, at = (x: number) => CX + (x - CX) * k; host.player.x = at(host.player.x); if (g.round instanceof Pours) { for (const c of g.round.cups) c.x = at(c.x); g.round.chair = null; }
+}
 export const HOSTESS: GuardianCast = {
   rounds: (row, easy) => { warmDot(); loadTeaArt(); return row.rounds.map((_, i) => (i === 2 ? new Sits(easy) : new Pours((easy ? POURS.easy : POURS.normal)[i], easy, i > 0))); },
   mouth: (g) => { const H = hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70 }; /* (over: the card stands over all of it, the cups on the shelf too) */ if (g.part === 'over') return { x: H.x, y: SHELF - 44, head: { x0: H.x - 74, x1: H.x + 74, y: SHELF - 44 } }; return { x: H.x, y: H.y - 108, /* (beside her, and high: under it lies the end she pours at) */ head: { x0: H.x - 74, x1: H.x + 74, y: H.y - (seated(g) ? 20 : 78) } }; },
   // (sideways as near as it goes: the box is what `near` can hold, bossCamera.ts nearHolds; under the hearts there is still room for her, the shelves and him on the top table)
-  look: (_g, _p, v) => (v.w > v.h ? { x0: TEA.x0, x1: TEA.x1, y0: F - 239, y1: F + 26, near: true, still: 'both', rate: 3 } : /* (the frame keeps 40 px more round its box, bossCamera.ts: so all of the room is just in) */ { x0: TEA.x0 + 38, x1: TEA.x1 - 38, y0: SHELF - 34, y1: F + 40, wide: 1.9, still: 'both', foot: 0.66, rate: 3 }),
+  look: (_g, _p, v) => (v.w > v.h ? { x0: TEA.x0, x1: TEA.x1, y0: F - 218, y1: F + 14, near: true, still: 'both', rate: 3 } : /* (the frame keeps 40 px more round its box, bossCamera.ts: so all of the room is just in) */ { x0: TEA.x0 + 38, x1: TEA.x1 - 38, y0: SHELF - 34, y1: F + 40, wide: 1.9, still: 'both', foot: 0.66, rate: 3 }),
   tugs: true, unstruck: true,
   // (round two, on Normal: a heart lies on the lowest table, on his way; it is for who has lost one)
   // (a pull down lets him through the table he stands on; the lowest too, on to the floor)
   steps(dt, host, g) {
+    fit(host, g);
     const p = host.player, L = lets.get(g) ?? { y: 0, left: 0, was: false, on: false, pulled: false, pushes: 0 }; lets.set(g, L); const pull = !!host.tug, G = host.glass?.(), r = g.round;
     if (r instanceof Pours && ((G?.on && (!L.on || (G.pushes && G.pushes !== L.pushes))) || host.flick || pull)) r.touched = true; if (r instanceof Pours) r.pulled = L.pulled; L.on = !!G?.on; L.pushes = G?.pushes ?? 0;
     // (the last round: the tables are cleared away)
-    if (r instanceof Sits) { for (const f of host.platforms) if (f.width === TEA.right - TEA.left && TEA.tops.some((k) => k === f.y)) f.broken = true; return; }
+    if (r instanceof Sits) { for (const f of host.platforms) if (TEA.tops.some((k) => k === f.y)) f.broken = true; return; }
     if (pull && !L.was && p.grounded && g.part !== 'end') { const on = TEA.tops.find((y) => Math.abs(p.y - y) < 6); if (on !== undefined) { L.y = on; L.left = 0.3; L.pulled = true; } }
     if (r instanceof Pours && r.chairs && !r.easy && !r.gift.taken && p.hp < p.maxHp && Math.abs(p.x - r.gift.x) < 34 && p.y <= r.gift.y + 40 && p.y > r.gift.y - 24) { r.gift.taken = true; p.hp++; sound.playHeartPickup(); }
-    L.was = pull; if (L.left > 0) L.left -= dt; for (const f of host.platforms) { const y = TEA.tops.find((k) => k === f.y); if (y !== undefined && f.width === TEA.right - TEA.left) f.broken = L.left > 0 && y === L.y; }
+    L.was = pull; if (L.left > 0) L.left -= dt; for (const f of host.platforms) { const y = TEA.tops.find((k) => k === f.y); if (y !== undefined) f.broken = L.left > 0 && y === L.y; }
   },
   draw(c: C2, layer: PieceLayer, host, g) {
     const t = host.t, v = host.view, z = seated(g); if (z) { last(c, layer, host, g, z); return; } const r = g.round as Pours, S = r.chair;
@@ -295,19 +305,20 @@ export const HOSTESS: GuardianCast = {
 };
 GUARDIANS.hostess = HOSTESS;
 
-const start = { start: TEA.right - 30, floor: TEA.tops[1], room: { x0: TEA.x0 - 10, x1: TEA.x1 + 10 } };
+/** the view's room (GuardRoundRow.room): it goes with the tables (fit) */
+const start = { start: CX + SPANS.up - 30, floor: TEA.tops[1], room: bounds };
 export const TEA_ROW: GuardianRow = {
   cast: 'hostess', name: 'Tarantula Queen', need: 5, easyNeed: 4, rounds: [{ ...start }, { ...start, need: 7, easyNeed: 5, comes: 'stays' }, { ...start, start: CX, floor: F, need: 1, easyNeed: 1, comes: 'stays' }], seam: { secs: 1.6 },
   // (the words: W8-PITCH-1's, reference/design/v2/w5-10.md, 12-29)
   words: [
     { when: 'opens', round: 0, who: 'Dot', text: 'Catch it! That\'s her best china!' }, { when: 'cue', cue: 'oh', round: 0, text: 'Oh.' }, { when: 'cue', cue: 'first', round: 0, text: 'Oh, you caught it, darling.' }, { when: 'help', round: 0, who: 'Dot', text: 'Go where the cup is going!' },
     { when: 'cue', cue: 'broke 1', text: 'That was Grandmother\'s.' }, { when: 'cue', cue: 'broke 2', text: 'So was that.' }, { when: 'cue', cue: 'broke 3', text: 'They were all Grandmother\'s.' }, { when: 'cue', cue: 'stays', text: 'Do stay, darling.' }, { when: 'cue', cue: 'there', text: 'There.' }, { when: 'cue', cue: 'comfy', who: 'Dot', text: 'Too comfy! Hop out!' }, { when: 'cue', cue: 'soon', text: 'So soon?' },
-    { when: 'opens', round: 1, text: 'Everybody at once. It was always like that.' }, { when: 'help', round: 1, who: 'Dot', text: 'The quick one first!' }, { when: 'cue', cue: 'chair', round: 1, who: 'Dot', text: 'Don\'t wait there! A chair!' },
+    { when: 'won', round: 0, text: 'A full shelf. I\'d forgotten how that looks.' }, { when: 'opens', round: 1, text: 'Everybody at once. It was always like that.' }, { when: 'help', round: 1, who: 'Dot', text: 'The quick one first!' }, { when: 'cue', cue: 'chair', round: 1, who: 'Dot', text: 'Don\'t wait there! A chair!' },
     { when: 'given', text: 'I\'ll hold that one for you.' }, { when: 'opens', round: 2, text: 'That was the last cup. You\'ll be going, then.' }, { when: 'cue', cue: 'sit', round: 2, who: 'Dot', text: 'Pokey. Sit.' }, { when: 'help', round: 2, who: 'Dot', text: 'That one is only wood.' },
     { when: 'cue', cue: 'tall', round: 2, text: 'Not that one, darling. That one is taken.' }, { when: 'cue', cue: 'nearer', round: 2, text: '...If you like, darling.' }, { when: 'cue', cue: 'first', round: 2, who: 'Dot', text: 'I\'ll go first.' },
     { when: 'end', at: 0.5, text: '...Oh.' }, { when: 'end', at: 3.2, text: 'It\'s only a chair, darling.' }, { when: 'end', at: 6.4, text: 'Nine years, and it still pours.' },
   ],
   end: { moments: [[1.45, 'iron'], [2.5, 'wiggles'], [5.8, 'pours'], [8.4, 'drinks']], lasts: 9.8 }, won: 'ANOTHER CUP?',
 };
-const plank = (y: number): Floor => ({ x0: TEA.left, x1: TEA.right, y, thin: TEA.thick }) as Floor, block = (x0: number, x1: number, y: number, thick: number): Floor => ({ x0, x1, y, thick }) as Floor, W = TEA.x0 + TEA.x1;
-export const teaLayout = (_s: Setting): DirectLayout => ({ width: W, height: F + 420, spawn: { x: TEA.right - 30, floor: TEA.tops[1] }, exit: { x: W - 20, floor: -900 }, gray: 'night', ownLight: true, beats: [{ name: 'her table', x0: 0, x1: W, floors: [block(0, W, F, 420), block(0, TEA.x0, 60, F - 60), block(TEA.x1, W, 60, F - 60), ...TEA.tops.map(plank)], guardian: TEA_ROW }] });
+const plank = (y: number): Floor => ({ x0: TEA.left, x1: TEA.right, y, thin: TEA.thick }) as Floor, block = (x0: number, x1: number, y: number, thick: number): Floor => ({ x0, x1, y, thick }) as Floor, W = 2 * CX, L0 = CX - SPANS.side - SPANS.past;
+export const teaLayout = (_s: Setting): DirectLayout => ({ width: W, height: F + 420, spawn: { x: CX + SPANS.up - 30, floor: TEA.tops[1] }, exit: { x: W - 20, floor: -900 }, gray: 'night', ownLight: true, beats: [{ name: 'her table', x0: 0, x1: W, floors: [block(0, W, F, 420), block(0, L0, 60, F - 60), block(W - L0, W, 60, F - 60), ...TEA.tops.map(plank)], guardian: TEA_ROW }] });

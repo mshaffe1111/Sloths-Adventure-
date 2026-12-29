@@ -48,7 +48,7 @@ def room(s,wide=None):
     e=np.minimum(np.minimum(fu,1-fu)*2.2,np.minimum(fv,1-fv)*2); base=np.array((138,118,172),np.float32)*(.84+.2*j)[...,None]*(1.06-.3*np.clip((Y-F)/420,0,1))[...,None]; base=base*(1-.45*np.clip(1-e/.09,0,1))[...,None]*(1+.1*np.clip(1-np.abs(e-.16)/.06,0,1))[...,None]
     m=np.clip((Y-(hor+18))/70,0,1)[...,None]; s.a[...,:3]=s.a[...,:3]*(1-m)+base*m
     # a carpet, seen lying: her own lace pattern on plum
-    cy,rx,ry=(F+122,268,64) if wide is None else (F+(150 if not wide else 34),(250 if not wide else 330),(74 if not wide else 26)); d=np.hypot((X-CX)/rx,(Y-cy)/ry); aa=lambda v:np.clip(v*60+.5,0,1)
+    cy,rx,ry=(F+176,292,96) if wide is None else (F+(150 if not wide else 34),(250 if not wide else 330),(74 if not wide else 26)); d=np.hypot((X-CX)/rx,(Y-cy)/ry); aa=lambda v:np.clip(v*60+.5,0,1)
     s.col((52,24,58),aa(1.03-d)); s.col((122,52,104),aa(1-d)); s.col((214,170,206),aa(.018-np.abs(d-.9))); s.col((150,72,124),aa(.8-d))
     w=np.array(DOILY); M=np.float32([[2*rx*.74*s.Z/270,0,(CX-s.x0-rx*.74)*s.Z],[0,2*ry*.74*s.Z/274,(cy-s.y0-ry*.74)*s.Z]]); o=cv2.warpAffine(w,M,(s.a.shape[1],s.a.shape[0]),flags=cv2.INTER_LINEAR)*.5; s.a=o+s.a*(1-o[...,3:]/255)
     # (light where they play: she is dark, and has to stand out)
