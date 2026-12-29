@@ -84,7 +84,7 @@ export function two(/** a room of the whole level: he comes in from the left */ 
       things: [{ kind: 'sock', x: 480, floor: LOFT }, { kind: 'stick', x: 570, floor: LOFT }, { kind: 'lid', x: 706, floor: LOFT }],
       shapes: [{ kind: 'sock', x: G.shape, floor: F }, { kind: 'lid', x: G.hole, floor: LEDGE }],
       doors: [{ x: G.door, top: F - 150, floor: F, by: [0] }, { x: G.last, top: LEDGE - 108, floor: LEDGE, by: [1] }, ...(inIt ? [{ x: 3360, top: LEDGE - 150, floor: LEDGE, by: [], behind: true as const }] : [])],
-      hot: { x0: G.hot, x1: G.cool, floor: F }, ropes: [{ x: G.step - 16, top: LEDGE, bottom: F }], coals: [{ from: 1, to: G.step - 34, every: 1.5, v: 230 }],
+      loose: [{ x0: 760, x1: 862, floor: LOFT }], hot: { x0: G.hot, x1: G.cool, floor: F }, ropes: [{ x: G.step - 16, top: LEDGE, bottom: F }], coals: [{ from: 1, to: G.step - 34, every: 1.5, v: 230 }],
       ...(inIt ? { hooks: { x: 3290, at: [3190, 3250] as const, floor: LEDGE } } : {}), map,
     },
   };
@@ -140,7 +140,7 @@ function shaft(): Room {
       things: [{ kind: 'sock', x: G.sock, floor: LEDGE }, { kind: 'stick', x: G.stick, floor: LEDGE }, { kind: 'lid', x: G.lid, floor: LEDGE }],
       shapes: [{ kind: 'stick', x: G.stickIn, floor: F }, { kind: 'lid', x: G.lidIn, floor: F }],
       doors: [{ x: G.door, top: F - 150, floor: F, by: [0, 1] }, { x: G.back, top: LEDGE - 150, floor: LEDGE, by: [], behind: true }],
-      hot: { x0: G.hot, x1: G.cool, floor: F }, hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
+      loose: [{ x0: G.boards, x1: G.wall, floor: LEDGE }], hot: { x0: G.hot, x1: G.cool, floor: F }, hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
     },
   };
 }
@@ -168,7 +168,7 @@ function boards(): Room {
       things: [{ kind: 'stick', x: G.stick, floor: LEDGE }, { kind: 'lid', x: G.lid, floor: LEDGE }],
       shapes: [{ kind: 'lid', x: G.hole, floor: F, catches: 130 }, { kind: 'stick', x: G.stickIn, floor: F, catches: 140 }],
       doors: [{ x: G.door, top: F - 150, floor: F, by: [0, 1] }, { x: G.back, top: LEDGE - 150, floor: LEDGE, by: [], behind: true }],
-      coals: [{ from: 0, to: G.coals, every: 1.5, v: 230 }], hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
+      loose: [{ x0: G.a0, x1: G.a1, floor: LEDGE }, { x0: G.b0, x1: G.b1, floor: LEDGE }], coals: [{ from: 0, to: G.coals, every: 1.5, v: 230 }], hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
     },
   };
 }
@@ -206,7 +206,7 @@ const moved = (r: Room, dx: number, first: boolean): Room => {
   const m = <Q extends { x: number }>(q: Q): Q => ({ ...q, x: q.x + dx }), h = r.hoard, v = r.visit;
   return {
     long: r.long, petals: r.petals?.map(([x, y]) => [x + dx, y] as const), floors: r.floors.map((q) => ({ ...q, x0: q.x0 + dx, x1: q.x1 + dx })), climbs: r.climbs?.map((c) => ({ ...c, x: (c as { x: number }).x + dx })) as Beat['climbs'],
-    ...(h ? { hoard: { ...h, ...(first ? {} : { from: dx }), things: h.things.map(m), shapes: h.shapes.map(m), doors: h.doors.map(m), hot: h.hot && { ...h.hot, x0: h.hot.x0 + dx, x1: h.hot.x1 + dx }, ropes: h.ropes?.map(m), coals: h.coals?.map((c) => ({ ...c, to: c.to + dx })),
+    ...(h ? { hoard: { ...h, ...(first ? {} : { from: dx }), things: h.things.map(m), shapes: h.shapes.map(m), doors: h.doors.map(m), hot: h.hot && { ...h.hot, x0: h.hot.x0 + dx, x1: h.hot.x1 + dx }, ropes: h.ropes?.map(m), loose: h.loose?.map((q) => ({ ...q, x0: q.x0 + dx, x1: q.x1 + dx })), coals: h.coals?.map((c) => ({ ...c, to: c.to + dx })),
       hooks: h.hooks && { ...h.hooks, x: h.hooks.x + dx, at: [h.hooks.at[0] + dx, h.hooks.at[1] + dx] as const }, frees: h.frees && { ...h.frees, past: h.frees.past + dx },
       map: h.map && { ...h.map, places: h.map.places.map((p) => ({ ...p, x0: p.x0 + dx, x1: p.x1 + dx })), ways: h.map.ways.map((w) => ({ ...w, at: w.at + dx })) } } } : {}),
     ...(v ? { visit: { ...v, door: m(v.door), guest: { x: v.guest.x + dx, past: v.guest.past + dx }, twig: v.twig + dx, table: v.table + dx } } : {}),

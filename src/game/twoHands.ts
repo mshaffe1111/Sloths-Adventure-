@@ -24,6 +24,8 @@ export interface HoardRow {
   coals?: ReadonlyArray<{ from: number; to: number; every: number; v: number }>;
   /** a floor so hot that only the sock gets over it: without it he is so far in, sits down, and trots back the way he came (hoardTools.ts). No heart */
   hot?: { x0: number; x1: number; floor: number };
+  /** LOOSE BOARDS over a shaft (a floor no thicker than 16 px: it holds him, and nothing he lets go): drawn with gaps and light between them; they creak and give as he steps on them */
+  loose?: ReadonlyArray<{ x0: number; x1: number; floor: number }>;
   /** ropes rolled up at the top of a ledge: who stands up there lets them down, for good */
   ropes?: ReadonlyArray<{ x: number; top: number; bottom: number }>;
   /** the rooms as places (hoardWays.ts): with it nobody is locked out, whatever he does */
@@ -44,7 +46,7 @@ export const HANDS2 = {
   takes: 26, away: 54,
   /** a shape takes its thing this near (px), so also from him who stands pushing at its door; it is taken out only this near, or he is through the door before it is down. One just filled holds its
    *  thing so long (s): a tap too many does not undo it */
-  at: 72, out: 36, keeps: 0.9,
+  at: 72, out: 36, keeps: 0.9, /** and one just taken out stays in his hand so long (s) */ outs: 0.5,
   /** a rope is let down by who stands this near it at its top (px) */
   rope: 90,
   /** THE HOT FLOOR without the sock: so far in (px) he sits down with a yelp, so long (s), then he trots back, so fast, in hops so high (px/s) */
@@ -126,6 +128,8 @@ export class TwoHands {
     const k = him.climbing ? -1 : this.near(him, HANDS2.at);
     if (k >= 0) {
       const inIt = this.filled(k), mine = this.held.find((i) => this.things[i].kind === this.row.shapes[k].kind), s = this.row.shapes[k];
+      // (and one just taken out does not go back in at the next tap: a thumb whose tap was felt late, tapped twice, put it back for ever)
+      if (inIt < 0 && mine !== undefined && this.things[mine].shape === -2 - k && this.t < this.things[mine].t) return [];
       if (inIt < 0 && mine !== undefined) {
         this.held.splice(this.held.indexOf(mine), 1);
         Object.assign(this.things[mine], { is: 'in', shape: k, x: s.x, y: s.floor, vx: 0, vy: 0, free: false, t: this.t + HANDS2.keeps });
@@ -133,7 +137,7 @@ export class TwoHands {
         return [{ what: 'fits', thing: mine }];
       }
       if (inIt >= 0 && this.t < this.things[inIt].t) return [];
-      if (inIt >= 0 && this.near(him) === k && this.held.length < 2) { Object.assign(this.things[inIt], { is: 'held', shape: -1 }); this.held.push(inIt); this.count.out++; return [{ what: 'out', thing: inIt }]; }
+      if (inIt >= 0 && this.near(him) === k && this.held.length < 2) { Object.assign(this.things[inIt], { is: 'held', shape: -2 - k, t: this.t + HANDS2.outs }); this.held.push(inIt); this.count.out++; return [{ what: 'out', thing: inIt }]; }
     }
     const last = this.held.filter((i) => this.things[i].kind !== keeps).at(-1);
     if (last === undefined) return this.held.length ? [] : null;

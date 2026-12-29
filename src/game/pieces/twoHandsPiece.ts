@@ -46,6 +46,9 @@ export class TwoHandsPiece implements StagePiece {
   /** the way he last went, for the hand on a vine */
   private open = 0;
   private stirs = -1;
+  /** THE LOOSE BOARDS, plank by plank: how far each is down (px), and how far tipped by what falls through (0..1) */
+  private readonly planks: Array<{ x: number; w: number; y: number; dip: number; tip: number; lean: number }> = [];
+  private onPlank = -1;
   /** since each rope was let down (s) */
   private readonly fell: Array<number | undefined> = [];
   /** since somebody has moved into the sock in the wall (s) */
@@ -64,6 +67,7 @@ export class TwoHandsPiece implements StagePiece {
     }, to));
     this.tools = new HoardTools(row, this.it, under);
     this.up = row.doors.map(() => 0);
+    for (const b of row.loose ?? []) { const n = Math.max(1, Math.round((b.x1 - b.x0) / 34)), w = (b.x1 - b.x0) / n; for (let k = 0; k < n; k++) this.planks.push({ x: b.x0 + w * (k + 0.5), w, y: b.floor, dip: 0, tip: 0, lean: [0.03, -0.045, 0.015, -0.02, 0.05][(k * 3 + this.planks.length) % 5] }); }
     this.glow = row.shapes.map(() => 0);
   }
   private him(host: PieceHost) { const p = host.player; return { x: p.x, y: p.y, facing: p.facing, climbing: !!p.climbing && !p.grounded /* (up at a vine's top he stands: on Easy the vine still has him, and the rule was blind till he took a step) */ }; }
@@ -94,6 +98,7 @@ export class TwoHandsPiece implements StagePiece {
     for (let k = 0; k < this.glow.length; k++) this.glow[k] = Math.max(0, this.glow[k] - dt * 1.4);
     { const h = this.row.hot, x = host.player.x; if (h) this.it.hotSide = this.tools.side || (x < (h.x0 + h.x1) / 2 ? -1 : 1); }
     for (const e of this.it.step(dt, this.him(host))) this.tell(e);
+    this.creak(dt, host);
     this.work(dt, host);
     const p = host.player, B = this.row.sees;
     // (sideways the usual view is lower than two rooms are high; upright it holds them as it is)
@@ -106,6 +111,19 @@ export class TwoHandsPiece implements StagePiece {
     });
   }
 
+  /** they give as he steps on them, one after the other, and tip for what falls through */
+  private creak(dt: number, host: PieceHost) {
+    if (!this.planks.length) return;
+    const p = host.player; let on = -1;
+    this.planks.forEach((q, k) => {
+      const under = p.grounded && Math.abs(p.y - q.y) < 6 && Math.abs(p.x - q.x) <= q.w / 2;
+      if (under) on = k;
+      q.dip += ((under ? 5 : p.grounded && Math.abs(p.y - q.y) < 6 && Math.abs(p.x - q.x) < q.w * 1.5 ? 2 : 0) - q.dip) * Math.min(1, dt * 16);
+      if (this.it.things.some((t) => t.is === 'falls' && Math.abs(t.x - q.x) < q.w * 0.8 && t.y > q.y - 8 && t.y < q.y + 34)) q.tip = 1; else q.tip = Math.max(0, q.tip - dt * 2.6);
+    });
+    if (on !== this.onPlank && on >= 0) sound.playStoneClick();
+    this.onPlank = on;
+  }
   /** the things at work */
   private work(dt: number, host: PieceHost) {
     const p = host.player, H = host.heat?.() ?? null, ev = this.ev, T = this.tools;
@@ -185,6 +203,11 @@ export class TwoHandsPiece implements StagePiece {
       if (inIt >= 0) this.at(ctx, s.kind, s.x, s.floor - 11, { turn: this.stirs === k ? Math.sin(it.t * 11) * 0.13 : 0 });
       if (this.glow[k] > 0) { ctx.globalAlpha = this.glow[k]; ctx.strokeStyle = C.lit; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(s.x - 28, s.floor - 58, 56, 58, 7); ctx.stroke(); ctx.globalAlpha = 1; }
     });
+    // LOOSE BOARDS: light between them, no two quite level
+    if (this.planks.length) {
+      for (const b of R.loose ?? []) { ctx.fillStyle = C.hole; ctx.fillRect(b.x0, b.floor - 1, b.x1 - b.x0, 17); ctx.globalAlpha = 0.85; ctx.fillStyle = C.lit; ctx.fillRect(b.x0, b.floor + 1, b.x1 - b.x0, 12); ctx.globalAlpha = 1; }
+      for (const q of this.planks) { ctx.save(); ctx.translate(q.x, q.y + 6 + q.dip); ctx.rotate(q.lean * (1 + q.dip * 0.4) + 0.9 * q.tip * q.tip); ctx.fillStyle = C.iron; ctx.fillRect(-q.w / 2 + 3, -8, q.w - 6, 16); ctx.fillStyle = C.stick; ctx.fillRect(-q.w / 2 + 5, -6, q.w - 10, 12); ctx.fillStyle = C.iron; ctx.fillRect(-q.w / 2 + 9, -2, 3, 3); ctx.fillRect(q.w / 2 - 12, -2, 3, 3); ctx.restore(); }
+    }
     // the ropes: rolled at the top till he stands there, then down
     (R.ropes ?? []).forEach((r, k) => {
       const u = Math.min(1, (this.fell[k] ?? 0) / 0.45), y = r.top + 8 + (r.bottom - r.top - 14) * u;

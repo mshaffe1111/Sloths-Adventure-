@@ -39,12 +39,13 @@ export function hand99(e, _way, who, seed) {
         // (it came to nothing: once more)
         low = p.grounded ? low + 1 : 0; if (low > 9) { up = false; return out; }
         // (over the edge: the thumb comes off, or he bounces on up there)
-        if (p.x > to.x0 + 12) { if (p.grounded) { ask = 0; up = false; } else if (p.x < to.x0 + 60) out.right = true; return out; }
+        // (he himself, not where a late thumb reckons he will be: the wall still held him, the thumb came off, and he never got up. ENG-W5D's hang)
+        if (p.x > to.x0 + 12 && P.x > to.x0) { if (p.grounded) { ask = 0; up = false; } else if (p.x < to.x0 + 60) out.right = true; return out; }
         out.jump = out.right = true;
         if (p.grounded && p.y <= to.floor + 6) { ask = 0; up = false; }
         return out;
       }
-      const x = to.x0 >= m.places[w.way.from].x1 - 1 ? to.x0 + 60 : to.x1 - 60;
+      const x = to.x1 - to.x0 < 120 ? (to.x0 + to.x1) / 2 : to.x0 >= m.places[w.way.from].x1 - 1 ? to.x0 + 60 : to.x1 - 60;
       // (something stands in his way that he can hop onto: he hops)
       if (!go(x, 8) && p.grounded && Math.abs(p.vx) < 5) { if (++stuck > 3) { stuck = 0; out.press = out.jump = true; } } else if (p.grounded) stuck = 0; else if (P.vy < 0) out.jump = true;
       ask = Math.min(ask, 0.05); return out;
@@ -55,7 +56,8 @@ export function hand99(e, _way, who, seed) {
     if (w.do === 'take') { if (!t.free) { const c = m.places[it.state(him)?.him ?? 0]; out[c.x1 - t.x > 90 && (t.x - c.x0 < 90 || p.x > t.x) ? 'right' : 'left'] = true; return out; } go(t.x, 4); return out; }
     // (beside a filled shape a tap takes that thing out: a step away first)
     if (w.do === 'put') { const k = q.row.shapes.findIndex((h, i) => Math.abs(h.x - p.x) < 76 && Math.abs(h.floor - p.y) < 40 && (it.filled(i) >= 0 || h.kind === t.kind)); if (k >= 0) { out[m.places[it.state(him)?.him ?? 0].x0 < q.row.shapes[k].x - 130 ? 'left' : p.x < q.row.shapes[k].x ? 'left' : 'right'] = true; return out; } out.tap = true; wait = 0.3 + slow; plan = null; return out; }
-    if (go(q.row.shapes[w.shape].x, 22)) { out.tap = true; wait = 0.3 + slow; plan = null; }
+    // (in it goes from anywhere near, as he comes by; out only from right before it)
+    if ((w.do === 'fit' && p.grounded && Math.abs(P.x - q.row.shapes[w.shape].x) < 46) || go(q.row.shapes[w.shape].x, 26)) { out.tap = true; wait = 0.3 + slow; plan = null; }
     return out;
   };
   return at;
