@@ -5,12 +5,12 @@ Written 11:56 AM ET, Tue 12-29. Read NOTES.md first. He lives in a toy (id 2-70)
 ## Files of his own
 | File | What |
 |---|---|
-| src/game/ferry.ts, ferry.test.ts | the rule, 31 tests |
+| src/game/ferry.ts, ferry.test.ts | the rule, 35 tests |
 | src/game/pieces/ferryPiece.ts | the guardians' frame's piece with his back under it |
 | src/game/pieces/ferryPaint.ts | draws him |
 | src/game/direct/ferryHarness.ts | his row, all his words, the layout; `ferryPainted` puts it in paint |
 | src/toy/FerryToyApp.tsx, FerryPaintToyApp.tsx | the pages w210, w210p |
-| src/assets/w2-ferry/crocus.webp, .json | 0.3 MB, one sheet, 2040 x 1313 |
+| src/assets/w2-ferry/crocus.webp, .json | 0.47 MB, one sheet, 2040 x 1525 |
 | reference/art/w2-ferry/ | how it was carved: `python3 sheet.py` makes the sheet again |
 
 ## Lines in shared files

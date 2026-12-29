@@ -11,7 +11,7 @@ import { GUARDIANS, type Guardian, type GuardDoes, type GuardHim, type GuardianC
 import { Ferry, FERRY, type FerryEvent, type FerryRound, type FerryRow, type Guest } from '../ferry.ts';
 import { GuardianPiece } from './guardianPiece.ts';
 import { sound } from '../audio.ts';
-import { CROCUS_ART, drawBough, drawDeep, drawCrocus, drawCrown, drawFish, drawGuest, drawPads, foam, tailLine } from './ferryPaint.ts';
+import { CROCUS_ART, drawBough, drawDeep, drawDepth, drawCrocus, drawCrown, drawFish, drawGuest, drawPads, foam, tailLine } from './ferryPaint.ts';
 
 export interface FerryLaid { row: FerryRow; /** the floor's id */ id: number }
 /** THE RIVER GOES BY between two rounds: so far (px), so fast (px/s), and so it sets off (px/s²) */
@@ -178,7 +178,7 @@ export class FerryPiece extends GuardianPiece {
       const v = host.view, L = this.liana, y = L.topY - 6, x0 = v.x - 20, x1 = v.x + v.w + 20; if (!this.painted || !drawBough(c, x0, x1, y - 6, L.x - 150)) { c.save(); c.fillStyle = this.painted ? '#7a5a3e' : '#74706c'; c.strokeStyle = this.painted ? '#3a2a20' : '#57534f'; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, y - 22); for (let x = Math.ceil(x0 / 40) * 40; x < x1; x += 40) c.lineTo(x, y - 24 + 5 * Math.sin(x * 0.021)); c.lineTo(x1, y - 22); c.lineTo(x1, y + 8); for (let x = Math.floor(x1 / 40) * 40; x > x0; x -= 40) c.lineTo(x, y + 8 + 4 * Math.sin(x * 0.017)); c.closePath(); c.fill(); c.stroke(); c.restore(); } }
     const body = '#8b9186', dark = '#5d6359', belly = '#b9bdb1', a = f.angle, mad = f.dir > 0, up = f.mode === 'tell' && mad ? 1 : f.mode === 'tip' && mad ? 0.7 : f.mode === 'gape' ? 0.6 + 1.2 * f.hard : 0;
     // the tail: it lies on the bank, and curls up behind whoever waits on it
-    if (this.painted) { this.inPaint(c, host); return; }
+    if (this.painted) { const v = host.view; drawDepth(c, Math.max(v.x - 4, R.x + F.bank - this.gone - 26), v.x + v.w + 4, R.water, v.y + v.h); this.inPaint(c, host); return; }
     c.save(); c.fillStyle = body; c.strokeStyle = dark; c.lineWidth = 3; c.lineJoin = 'round'; c.beginPath(); const T0 = R.x + F.bank - 70, T1 = R.x + F.root + 20, lift = (x: number) => this.lift(x);
     for (let x = T0; x <= T1; x += 14) c.lineTo(x, f.surface(x) - lift(x)); for (let x = T1; x >= T0; x -= 14) { const k = (x - T0) / (T1 - T0); c.lineTo(x, f.surface(x) - lift(x) + 4 + 62 * k * k); } c.closePath(); c.fill(); c.stroke(); c.restore();
     const over = f.round === 3 && f.mode === 'done' ? Math.max(0, Math.min(1, (f.t - 1.5) / 0.5)) : 0; c.save(); c.translate(R.x, R.y + 108 * over); c.rotate(a); c.scale(1, 1 - 2 * over); c.lineJoin = 'round'; c.lineWidth = 3; c.strokeStyle = dark;

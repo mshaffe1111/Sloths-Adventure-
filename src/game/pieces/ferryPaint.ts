@@ -52,7 +52,7 @@ export function tailLine(x: number, y: number, angle: number, lies: (x: number) 
 }
 export function drawCrocus(c: G, p: CrocusPose): boolean {
   if (!CROCUS_ART.load()) return false; const A = CROCUS_ART, F = FERRY;
-  if (p.over >= 0.5) { c.save(); c.translate(p.x, p.y); c.rotate(p.angle); shine(c, 205, 18, 175, 105, 0.95 * (2 * p.over - 1)); c.scale(1, Math.max(0.05, 2 * p.over - 1)); A.put(c, 'over', 0, 0); c.restore(); return true; }
+  if (p.over >= 0.5) { c.save(); c.translate(p.x, p.y); c.rotate(p.angle); shine(c, 205, 14, 215, 135, 0.55 * (2 * p.over - 1)); c.scale(1, Math.max(0.05, 2 * p.over - 1)); A.put(c, 'over', 0, 0); c.restore(); return true; }
   c.save(); c.translate(0, 0); if (p.over > 0) { c.translate(0, p.y + 100); c.scale(1, 1 - 2 * p.over * 0.95); c.translate(0, -p.y - 100); }
   tail(c, p.tail); c.translate(p.x, p.y); c.rotate(p.angle); for (const [n, x, y, k] of [['pawB', -140, 70, 1], ['pawF', 46, 76, -1]] as const) { c.save(); c.translate(x, y); c.rotate(p.paddles * k); A.put(c, n, -x, -y); c.restore(); } A.put(c, 'body', 0, 0);
   const back = p.face >= 0.5, turn = Math.max(0.1, Math.abs(1 - 2 * p.face)), lifts = back ? Math.max(0, Math.sin(p.angle)) * F.neck * 0.5 : 0, crown = (at: readonly [number, number, number]) => { if (!p.crowned) return; c.save(); c.translate(at[0], at[1] - p.hop); c.rotate(at[2] + p.spin); A.put(c, 'crown', 0, 0); c.restore(); };
@@ -76,7 +76,14 @@ export function drawPads(c: G, x0: number, x1: number, level: (x: number) => num
   if (!CROCUS_ART.load()) return; const step = 210; for (let i = Math.floor((x0 + ran) / step) - 1; i * step - ran < x1 + 60; i++) { const h = ((i * 7919) % 97 + 97) % 97, x = i * step - ran + h; if (h % 5 === 0 || (x > clear[0] && x < clear[1])) continue; const y = level(x) + 10 + (h % 3) * 9; c.save(); c.translate(x, y); c.rotate(0.05 * Math.sin(t * 1.4 + i)); c.scale(h % 2 ? 1 : -1, 1); CROCUS_ART.put(c, h % 4 ? 'pad' : 'padB', 0, 0, 0.9 + (h % 3) * 0.14); c.restore(); }
 }
 /** a calm bright place in the evening behind his head, so that nothing grows out of his grin: one soft picture, made once */
-function shine(c: G, x: number, y: number, rx: number, ry: number, a: number): void { if (a <= 0 || typeof document === 'undefined') return; const pic = glowPic('#ffe2ae'); c.save(); c.globalAlpha = Math.min(1, a); for (const k of [1, 0.8]) c.drawImage(pic, x - rx * k, y - ry * k, rx * 2 * k, ry * 2 * k); c.restore(); }
+function shine(c: G, x: number, y: number, rx: number, ry: number, a: number): void { if (a <= 0 || typeof document === 'undefined') return; const pic = glowPic('#ffe2ae'); c.save(); c.globalAlpha = Math.min(1, a); for (const k of [1.25, 0.95, 0.65]) c.drawImage(pic, x - rx * k, y - ry * k, rx * 2 * k, ry * 2 * k); c.restore(); }
+/** the deep closes over the village's painting, which ends at another height in each of its layers: a hard line across still water upright. Behind him, clear at the top, all water from `DIM.to` down */
+const DIM = { from: 34, to: 118 }; let dim: HTMLCanvasElement | null = null;
+export function drawDepth(c: G, x0: number, x1: number, water: number, foot: number): void {
+  if (typeof document === 'undefined' || x1 <= x0 || foot <= water + DIM.from) return;
+  if (!dim) { dim = document.createElement('canvas'); dim.width = 2; dim.height = 64; const q = dim.getContext('2d'); if (q) { const g = q.createLinearGradient(0, 0, 0, 64); for (const k of [0, 0.25, 0.5, 0.75, 1]) g.addColorStop(k, `rgba(92,118,116,${k * k * (3 - 2 * k)})`); q.fillStyle = g; q.fillRect(0, 0, 2, 64); } }
+  c.drawImage(dim, x0, water + DIM.from, x1 - x0, DIM.to - DIM.from); if (foot > water + DIM.to) { c.fillStyle = 'rgb(92,118,116)'; c.fillRect(x0, water + DIM.to - 0.5, x1 - x0, foot - water - DIM.to + 2); }
+}
 /** WHAT LIES ON THE BED of his river: a jetty that sank, a mailbox, the village's old bell, weeds, and the king's own throne; and an otter on its way, faster when he slams down */
 export function drawDeep(c: G, x0: number, x1: number, water: number, foot: number, ran: number, fled: number, t: number): void {
   if (!CROCUS_ART.load() || foot < water + 120) return; const bed = water + 470, span = 1900, A = CROCUS_ART, H = [['weed', 60, 20], ['throne', 215, 0], ['weedB', 330, 14], ['jetty', 560, 24], ['weed', 700, 10], ['bell', 830, 4], ['weedB', 960, 16], ['mailbox', 1110, 0], ['weed', 1230, 18], ['banner', 1400, 0], ['weedB', 1500, 8], ['weed', 1740, 16]] as const, at = (q: number, w: number) => x0 - w + ((((q - x0 + w) % span) + span) % span);

@@ -1,8 +1,8 @@
 # 2-10 THE FERRY, whole, in gray and in paint (DIRECT-64)
 
-Written 11:56 AM ET, Tue 12-29. `python3 tools/testlink/build.py --toy w210p` (paint) or `w210` (gray); rounds and Easy in the menu. What the rounds are: THREE-ROUNDS.md (before the strangers played; the changes are below).
+Written 12:44 PM ET, Tue 12-29. `python3 tools/testlink/build.py --toy w210p` (paint) or `w210` (gray); rounds and Easy in the menu. What the rounds are: THREE-ROUNDS.md (before the strangers played; the changes are below).
 Pictures from the running page: 6-painted-upright.jpg, 7-painted-sideways.jpg. 1-upright.jpg and 2-sideways.jpg are the gray of 10:45 AM.
-Files: `src/game/ferry.ts` (rule), `src/game/pieces/ferryPiece.ts` (carries him), `src/game/pieces/ferryPaint.ts` (draws him), `src/game/direct/ferryHarness.ts` (his words), `src/game/ferry.test.ts` (31), `reference/art/w2-ferry/` (how he was carved, $0).
+Files: `src/game/ferry.ts` (rule), `src/game/pieces/ferryPiece.ts` (carries him), `src/game/pieces/ferryPaint.ts` (draws him), `src/game/direct/ferryHarness.ts` (his words), `src/game/ferry.test.ts` (35), `reference/art/w2-ferry/` (how he was carved, $0).
 
 ## What three testers changed
 | Who | What they met | Now |
@@ -15,13 +15,24 @@ Files: `src/game/ferry.ts` (rule), `src/game/pieces/ferryPiece.ts` (carries him)
 | DIRECT-68 | the bite kept its own time | he bites because Pokey came near; from there every run to the tail reaches the liana (test) |
 | DIRECT-68 | sent into the mouth | after a bite Dot says "Be on his tail when he bites!" |
 
+## What the lead met at 12:12 PM (hash a6cc0e070)
+| Point | Now |
+|---|---|
+| the end does not read | he floats 11 degrees up, chin and grin over the water (test), a soft evening light behind his head |
+| the passengers' words 10 px | 17 px, as his own window |
+| sideways the view climbs with Pokey | the view of round two stands still, the water always in it (test) |
+| no village in the first second | the toy page waits for its pictures. In the game `src/game/stageReady.ts` holds the title card until backdrop, sets and every sheet asked for are in, or its time limit is up; `CROCUS_ART` is asked for as the level is built, so it is among them |
+| upright half a screen of flat water | nearer in rounds one and two (660 px of world across); his feet paddle; on the bed a throne, a jetty, a bell, a mailbox, weeds, and an otter that swims by. The hard lines where the painting ended under water are gone |
+| nobody loses a heart | round two bites who still stands in the drawn mouth (34 px from the middle on; 1.9 s of breath before it); round three's second missed wave costs a heart. First miss of a round free. Easy: none |
+
 ## Measured
-By touch on the painted page, a scripted thumb: Normal upright 1:59, sideways 2:00, 0.3 s late; Easy sideways 1:33, 0.5 s late. All won.
-Headless, Normal, child's hand, round two, 16 seeds: middle 28 s, worst 48. Round three, a hand up to 0.67 s late that only runs against the slope: under 90 s.
-**What a frame costs** (my own count on the painted page, two dots a px; the project's limits in brackets): at most 95 pictures (400), 5.7 screens of paint (7.5), 184 fills and strokes (1800). Gradients: 1.65 on the average in the first second at the bank (2), then none.
-Canvas reads on the game's own canvas: none (0). Seven in all on small canvases beside it, each once, as the engine makes its ground and glow pictures.
+By touch on the painted page, a scripted thumb 0.3 s late: round three upright 50 s, sideways 55 s, one heart lost in each (it does not go to meet the waves).
+guardplay.mjs (ENG-W6HERD's): blind thumb on Normal, both ways up, 330 s: not home. Child on Easy: upright home in 93 s, sideways 88 s, five hearts, no miss.
+Headless, Normal, whole: ordinary hand 96 to 103 s, no heart; child 100 to 108 s, none or one; careless (0.8 s late, often wrong) 117 to 141 s, one to three misses in round two, none to two hearts. Easy: no heart for any of them.
+Round two alone, child, 16 seeds: middle 28 s, worst 44.
+**What a frame costs** (my own count on the painted page; the limits in brackets): at most 109 pictures (400), 3.5 screens of paint (7.5), 164 fills and strokes (1800). Gradients: 1.74 on the average in the first moment at the bank (2), then none.
 
 ## Worst first
-1. No stranger has played this hash; the lure is new since DIRECT-68.
-2. The fish are faint: shapes of the game's own open water. World 2 has none of its own.
+1. No stranger has played this hash; the wider bite of round two is new.
+2. The fish are faint: shapes of the game's own open water.
 3. NOT CHECKED: a real phone, sound by ear, drawcheck itself.
