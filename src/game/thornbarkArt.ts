@@ -14,7 +14,7 @@ import { ROOM, type ThornbarkRoom } from './thornbarkRoom.ts';
 import { HEDGE_FRAMES as FR } from './thornhedgeFrames.ts';
 
 type Ctx = CanvasRenderingContext2D;
-const C = { leaf: '#5b6c40', dark: '#38482f', rim: '#0f120f', tip: '#f6eecb', wound: '#cfd3a0', bark: '#8a5a38', bark2: '#2a1a12', ring: '#c08a58', ink: '#120f11', fur: '#6a5b50', red: '#ff4a32', claw: '#dcc8a2', warm: '255, 206, 120' };
+const C = { leaf: '#5b6c40', dark: '#38482f', rim: '#0f120f', tip: '#f6eecb', bark: '#8a5a38', bark2: '#2a1a12', ring: '#c08a58', ink: '#120f11', fur: '#6a5b50', red: '#ff4a32', claw: '#dcc8a2', warm: '255, 206, 120' };
 /** the sheet, world px for each of its own, and where his far shoulder is, from the middle of his seat on the ground */
 const SHEET = new URL('../assets/bosses/thornhedge.webp', import.meta.url).href, K = 1 / 1.75, SHOULDER = { x: -56, y: -142 };
 let pic: HTMLImageElement | null = null, asked = false;
@@ -190,7 +190,6 @@ function lash(c: Ctx, H: ThornbarkRoom, t: number) {
   // (the second of a pair, over the first)
   if (k2 > 0) { const q: Array<[number, number]> = [], m = Math.max(2, Math.round(((tip - from) * k2) / 16)), b = Math.max(0, L.bites - 2); for (let i = 0; i <= m; i++) { const u = i / m; q.push([from + (tip - from) * k2 * u, y - 30 + Math.sin(u * 6 + 2 + t * 24) * 6 * Math.sin(u * Math.PI)]); } vine(c, q, 28 * (1 - 0.22 * b), '#465838'); }
   for (let i = 0; i <= n; i++) { const u = i / n; pts.push([from + (tip - from) * u, y + Math.sin(u * 7 + t * (pull ? 26 : 8)) * (pull ? 7 : 4) * Math.sin(u * Math.PI)]); } vine(c, pts, LASH.thick * (1 - 0.22 * bitten), pull ? '#4c6040' : C.dark);
-  if (pull) { c.fillStyle = C.wound; for (let i = 0; i < bitten; i++) { oval(c, H.at.x + i * 18, y - 10, 11, 9); c.fill(); } }
 }
 /** his arm comes down between them: from his shoulder to his hand on the floor. No thorns on it now */
 function shield(c: Ctx, H: ThornbarkRoom, k: number, at: number, hand = false) {
@@ -199,9 +198,9 @@ function shield(c: Ctx, H: ThornbarkRoom, k: number, at: number, hand = false) {
 /** ROUND TWO: the root at the end of the way: thick, old, pale where he has bitten it, and it glows while the way is open */
 function root(c: Ctx, H: ThornbarkRoom, t: number) {
   const w = H.way, F = H.row.hedge.floor, x = w.rootX; if (!w.way && w.mood !== 'out') return; const k = w.way ? 0.75 + 0.25 * Math.sin(t * 8) : 0.4;
-  c.save(); const g = c.createRadialGradient(x, F - 44, 6, x, F - 44, 74); g.addColorStop(0, `rgba(${C.warm}, ${(0.95 * k).toFixed(3)})`); g.addColorStop(1, `rgba(${C.warm}, 0)`); c.fillStyle = g; c.fillRect(x - 80, F - 88, 110, 88);
+  c.save(); glow(c, x - 8, F - 42, 66, C.warm, 0.75 * k, F + 3);
   c.lineCap = 'round'; for (let i = 2 - w.done; i >= 0; i--) { const q = FR.roots, kx = [0.4, 0.34, 0.36][i], ky = [0.52, 0.55, 0.5][i]; c.save(); c.translate(x - 4 + i * 9 + (H.shook > 0 && !i ? Math.sin(t * 70) * 2 * H.shook : 0), F + 4); if (i % 2) { c.translate(q.w * 0.3, 0); c.scale(-1, 1); } c.drawImage(pic!, q.x, q.y, q.w, q.h, -q.w * kx * 0.42, -q.ay * ky, q.w * kx, q.h * ky); c.restore(); }
-  if (w.bitten) { c.fillStyle = C.wound; for (let i = 0; i < w.bitten; i++) { oval(c, x - 2, F - 38 - i * 14, 9, 8); c.fill(); } }
+  if (w.bitten) for (let i = 0; i < w.bitten; i++) { c.fillStyle = C.bark2; oval(c, x + 7 + i * 3, F - 38 - i * 17, 8.5, 7, 0.3); c.fill(); c.fillStyle = '#dba66c'; oval(c, x + 6 + i * 3, F - 38.5 - i * 17, 6, 4.6, 0.3); c.fill(); }
   c.restore();
 }
 /** the end: his paw, open, and the last thorn in it; and then Pokey */
@@ -239,9 +238,9 @@ export function drawPokey(c: Ctx, H: ThornbarkRoom, host: PieceHost): boolean {
   if (k > 0.45 && pose(c, 'mega_1', p.x + f * H.lunge * 0.55 * k, p.y, f, 0.2 * k)) return true;
   c.save(); c.translate(p.x + f * H.lunge * k, p.y); c.rotate(f * 0.2 * k); c.scale(1 + 0.05 * k, 1 - 0.05 * k); c.translate(-p.x, -p.y); const drew = drawHeroSprite(c, p, host.t);
   if (drew) {
-    // (a leaf still sticks out of his mouth, and his cheek works)
-    const q = Math.sin(H.bit * 34), x = p.x + f * 17, y = p.y - 62, l = 15 * (1 - H.bit / 0.62);
-    c.fillStyle = '#b98050'; oval(c, x - f * 7, y + 2, 7 + 1.6 * q, 6 - 1.2 * q); c.fill(); c.fillStyle = C.leaf; c.strokeStyle = C.rim; c.lineWidth = 1.5; oval(c, x + f * (3 + l / 2), y + 3 + q, l / 2 + 1, 4, f * 0.35); c.fill(); c.stroke();
+    // (his cheek works, and a bit of green still sticks out of his mouth, under his nose)
+    const q = Math.sin(H.bit * 34), x = p.x + f * 15, y = p.y - 52.5, l = 11 * (1 - H.bit / 0.62);
+    c.fillStyle = '#b98050'; oval(c, x - f * 7, y - 1, 5 + 1.5 * q, 4.4 - 1.1 * q); c.fill(); if (l > 2) { c.fillStyle = '#86a04c'; c.strokeStyle = C.rim; c.lineWidth = 1.3; oval(c, x + f * (1 + l / 2), y + 1 + q * 0.7, l / 2 + 0.6, 2.5, f * 0.5); c.fill(); c.stroke(); }
   }
   c.restore(); return drew;
 }
