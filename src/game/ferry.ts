@@ -34,7 +34,7 @@ export const FERRY = {
   /** it is his when the low side is so far up; how long the teeth snap at nothing; */ won: 4 * D, air: 1.7,
   /** THE BITE OF ROUND TWO: he draws breath, and the jaws stand open (s); how near he saw Pokey: nothing there, everything here (px); who is still so near is in it */ gape: { normal: 1.9, easy: 2.4 }, near: { normal: [-30, 120], easy: [-150, 0] }, chop: 105,
   /** shut in his mouth for a beat (s), and then spat out to here: the middle, never the tail, for that is where he has to learn to go */ shut: 0.6, spat: -60, /** round one: who stands at the tail when it is time for the last tip may come down by himself, so long (s) */ teases: 2.6,
-  /** the throw: the least and what the hardest bite puts on it (px/s); from here back the tail end throws; so hard is a great one; and he flies */ up: 400, more: 600, /** a great one, from here up: it reaches the liana wherever it swings */ flies: [1040, 1160], back: -50, great: 0.62,
+  /** the throw: the least and what the hardest bite puts on it (px/s); from here back the tail end throws; so hard is a great one; and he flies */ up: 400, more: 600, /** a great one, from here up: it reaches the liana wherever it swings */ flies: [1040, 1160], back: -50, great: 0.62, /** after so many bites that threw him nowhere the liana comes down so far and so much nearer (px), from here up a throw reaches it, he takes as long to bite as on Easy, and no tips come between */ eases: { after: 2, down: 72, near: 34, great: 0.3 },
   /** given him, the water rocks him up the back so fast (px/s), as far as here */ rocks: 300, to: -110,
   /** ROUND THREE: level is under this; the far bank after so long level (s); each weighs so much of Pokey; how fast they wander, how close they stand (px); how steep their weight can make it */ level: { normal: 6.5 * D, easy: 8 * D }, swims: 24, each: { normal: 0.42, easy: 0.3 }, strolls: 22, close: 34, /** before they come to look, each stops and only turns his eyes, so long (s), one a little after the other */ stops: 1, after: 0.25, heels: { normal: 12 * D, easy: 10 * D },
   /** THE WAVE: when (how far he has swum); its crest begins so far before the middle (px); it lifts most out there, so wide; so strong in Pokey's weights; steeper than this and he is wet, so often at the most; so fast the three come to the middle (px/s) */
@@ -56,8 +56,8 @@ export const ferryFaults = (r: FerryRow): string[] => [...(r.water <= r.y ? ['th
 export class Ferry {
   mode: FerryMode; /** since this mode began */ t = 0; angle = 0; turn = 0; /** round one: tips he has won; round two: great throws caught */ n = 0; /** how fast his feet slip (px/s) */ slip = 0; /** the side that goes down: 1 the teeth's, -1 the tail's */ dir: 1 | -1 = 1;
   /** how hard this bite will be (0..1): how near he saw him */ hard = 0; /** the last throw */ up = 0; /** round three: how far he has swum (0..1), who is on, and which end they like */ far = 0; readonly guests: Guest[] = []; side: 1 | -1 = 1;
-  private given = false; /** the tail's end lies on the bank (0), or in the water (1): the piece says it as the bank goes */ sinks = 0;
-  private idle = 0; private wet = 0; private felt = false; private clacks = 0; private k = -1; private flown = false; private stood = 0; private end: -1 | 0 | 1 = 0; /** seconds since the jaws last shut with a clack */ since = 9; time = 0;
+  /** bites of round two that threw him nowhere */ vain = 0; private given = false; /** the tail's end lies on the bank (0), or in the water (1): the piece says it as the bank goes */ sinks = 0;
+  private idle = 0; private wet = 0; private felt = false; private clacks = 0; private k = -1; private flown = false; /** the bite was in vain: he bites again at once, no tip between */ private again = false; private stood = 0; private end: -1 | 0 | 1 = 0; /** seconds since the jaws last shut with a clack */ since = 9; time = 0;
   readonly count = { bites: 0, nods: 0, shoves: 0, dunks: 0, ohs: 0, waves: 0, wets: 0, first: NaN, /** the angle his running alone has made, both ways, in the first calm */ felt: [0, 0] as [number, number], /** every throw: how hard, 0..1 */ throws: [] as number[], /** round three: s he lay level, and not */ level: 0, tilted: 0 };
   constructor(readonly row: FerryRow, readonly round: FerryRound = 1, readonly easy = false, /** so many of what is counted: tips, great throws, parts of the way */ readonly need = 3) { this.mode = this.round === 3 ? 'swims' : 'bank'; }
   private get set() { return this.easy ? 'easy' as const : 'normal' as const; }
@@ -76,6 +76,9 @@ export class Ferry {
   get holds(): boolean { return this.mode === 'bite' && this.t < FERRY.shut; }
   /** may he go up over the neck to the teeth: only where they matter */
   get neck(): boolean { return (this.mode === 'tell' || this.mode === 'tip' || this.mode === 'air' || this.mode === 'dunk') && this.dir < 0 || this.mode === 'gape' || this.mode === 'slam' || this.round === 3; }
+  /** the liana hangs lower for him now */
+  get eased(): boolean { return this.vain >= FERRY.eases.after; }
+  get great(): number { return this.eased ? FERRY.eases.great : FERRY.great; }
   get steep(): number { return FERRY.tips[this.set][Math.min(2, this.round === 1 ? this.n : 1)]; }
   /** it is given him */
   give() { this.given = true; this.n = this.need; if (this.round === 3) this.far = 1; this.go('done'); }
@@ -89,7 +92,7 @@ export class Ferry {
   private go(m: FerryMode) { this.mode = m; this.t = 0; this.idle = 0; this.clacks = 0; this.wet = 0; }
   /** the next thing he does, and its tell */
   private next(out: FerryEvent[], dir?: 1 | -1) {
-    this.felt = true; if (this.round === 1) this.dir = dir ?? 1; else { this.k = this.k + 1 < ROUND_TWO.length ? this.k + 1 : AGAIN; const q = ROUND_TWO[this.k]; if (q === 'bite') { this.hard = 0; this.dir = 1; this.go('gape'); out.push('gape'); return; } this.dir = q; }
+    this.felt = true; if (this.round === 1) this.dir = dir ?? 1; else { if (this.again) this.again = false; else this.k = this.k + 1 < ROUND_TWO.length ? this.k + 1 : AGAIN; const q = ROUND_TWO[this.k]; if (q === 'bite') { this.hard = 0; this.dir = 1; this.go('gape'); out.push('gape'); return; } this.dir = q; }
     this.go('tell'); out.push('tell');
   }
   step(dt: number, him: Rider): FerryEvent[] {
@@ -115,11 +118,11 @@ export class Ferry {
       if (this.t > (d > 0 ? F.air : 0.9)) { if (this.round === 1 && this.n >= this.need) this.go('done'); else this.go('calm'); }
     } else if (this.mode === 'bite' || this.mode === 'dunk') { to = this.dir * 6 * D * Math.max(0, 1 - this.t * 2); if (this.t > 1.5) this.go('calm'); }
     else if (this.mode === 'gape') {
-      const long = F.gape[set], [a, b] = F.near[set]; if (on) this.hard = Math.max(this.hard, Math.max(0, Math.min(1, (s - a) / (b - a)))); to = lever * 3 * D - 5 * D * Math.min(1, this.t) * (0.4 + 0.6 * this.hard);
+      const long = this.eased ? F.gape.easy : F.gape[set], [a, b] = F.near[set]; if (on) this.hard = Math.max(this.hard, Math.max(0, Math.min(1, (s - a) / (b - a)))); to = lever * 3 * D - 5 * D * Math.min(1, this.t) * (0.4 + 0.6 * this.hard);
       if (this.t > long) { this.go('slam'); this.since = 0; out.push('slam'); this.turn += 1.6 + 2.6 * this.hard; this.flown = false;
         if (on && s > F.chop) { this.count.bites++; out.push('bite'); }
-        else if (on && s < F.back) { const w = Math.min(1, -s / 125), p = this.hard * w; this.flown = p >= F.great; this.up = this.flown ? F.flies[0] + ((F.flies[1] - F.flies[0]) * (p - F.great)) / (1 - F.great) : F.up + F.more * p; this.count.throws.push(+p.toFixed(2)); out.push('throws'); if (this.flown) out.push('great'); } }
-    } else if (this.mode === 'slam') { to = 9 * D * Math.max(0, 1 - this.t * 1.5); if (him.hangs && this.flown) { this.n++; this.flown = false; out.push('caught'); this.go(this.n >= this.need ? 'done' : 'calm'); } else if (this.t > 1.6) this.go('calm'); }
+        else if (on && s < F.back) { const w = Math.min(1, -s / 125), p = this.hard * w; this.flown = p >= this.great; this.up = this.flown ? F.flies[0] + ((F.flies[1] - F.flies[0]) * (p - this.great)) / (1 - this.great) : F.up + F.more * p; this.count.throws.push(+p.toFixed(2)); out.push('throws'); if (this.flown) out.push('great'); } }
+    } else if (this.mode === 'slam') { to = 9 * D * Math.max(0, 1 - this.t * 1.5); if (him.hangs && this.flown) { this.n++; this.flown = false; this.again = this.eased; out.push('caught'); this.go(this.n >= this.need ? 'done' : 'calm'); } else if (this.t > 1.6) { this.vain++; this.again = true; this.go('calm'); } }
     else if (this.mode === 'swims') to = this.ferry(dt, lever, s, on, out);
     else if (this.mode === 'done') { to = this.round === 3 ? 0 : lever * 3 * D; if (this.given && this.round < 3 && on && s > F.to) { rock = -1; to = -7 * D; } }
     if (him.lands && on) this.turn += (him.lands / 1000) * lever * 0.5;

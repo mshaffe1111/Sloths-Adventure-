@@ -64,16 +64,17 @@ export class FerryPiece extends GuardianPiece {
   readonly helps = true as const;
   readonly said: Array<{ t: number; round: number; what: FerryEvent | 'splash'; s: number; a: number }> = [];
   private toss: { in: number; up: number; vx: number } | null = null; /** thrown, he flies where he was thrown: a thumb held towards the teeth flew him straight back into them */ private flies: { vx: number; t: number } | null = null; private push = 0; private was = NaN; /** how far the tail stands up, 0 to 1 */ private stood = 0; private inside = false; /** how far his head is turned back, 0 to 1 */ private face = 0; /** water flung up, 1 to 0 */ private drops = 0; private shown = false; private shake = 0;
-  private thumb = { way: 0 as -1 | 0 | 1, for: 0 }; private hung = 0; /** the river runs past him (px) */ private ran = 0; /** how far he has swum from the bank (px), and how fast he goes */ private gone = 0; private speed = 0; private seen: Ferry; private readonly bank: Platform | undefined; private readonly bankX: number; private readonly vineX: number; private fetched = false;
+  private thumb = { way: 0 as -1 | 0 | 1, for: 0 }; private hung = 0; /** the river runs past him (px) */ private ran = 0; /** how far he has swum from the bank (px), and how fast he goes */ private gone = 0; private speed = 0; private seen: Ferry; private readonly bank: Platform | undefined; private readonly bankX: number; private readonly vineX: number; private readonly vineY: number; private fetched = false;
   constructor(readonly laid: FerryLaid, host: PieceHost, room: (r: NonNullable<GeneratedStage['room']>) => void, private readonly liana: Vine) {
     const row = laid.row; GUARDIANS.ferryman = { ...FERRYMAN, rounds: (g, easy) => ([1, 2, 3] as const).map((n) => new FerryRule(row, n, easy, (easy ? g.easyNeed : undefined) ?? g.need)) };
-    super(row.guardian, host, room); this.seen = this.f; this.bank = host.platforms.find((q) => q.id !== laid.id && Math.abs(q.x + q.width - row.x - FERRY.bank) < 1); this.bankX = this.bank?.x ?? 0; this.vineX = liana.x; this.passes();
+    super(row.guardian, host, room); this.seen = this.f; this.bank = host.platforms.find((q) => q.id !== laid.id && Math.abs(q.x + q.width - row.x - FERRY.bank) < 1); this.bankX = this.bank?.x ?? 0; this.vineX = liana.x; this.vineY = liana.bottomY; this.passes();
   }
+  /** how far the liana has come down for who needs it, 0 to 1 */ private low = 0;
   private get rule() { return this.g.round as FerryRule; }
   get f(): Ferry { return this.rule.f; }
   private floor(host: PieceHost): Platform { return host.platforms.find((q) => q.id === this.laid.id)!; }
   /** the bank and the liana, where the river has them now */
-  private passes() { if (this.bank) this.bank.x = this.bankX - this.gone; this.liana.x = this.vineX + GOES.by - this.gone; this.f.sinks = Math.max(0, Math.min(1, this.gone / 160)); }
+  private passes() { if (this.bank) this.bank.x = this.bankX - this.gone; this.liana.x = this.vineX + GOES.by - this.gone + FERRY.eases.near * this.low; this.liana.bottomY = this.vineY + FERRY.eases.down * this.low; this.f.sinks = Math.max(0, Math.min(1, this.gone / 160)); }
   /** the frame's step, and what it brought: the next round's back lies as this one's lay */
   private frame(dt: number, host: PieceHost) {
     super.step(dt, host); const f = this.f; if (f === this.seen) return;
@@ -90,6 +91,8 @@ export class FerryPiece extends GuardianPiece {
     this.hung = hangs ? this.hung + dt : 0; if (this.hung > (g.part === 'plays' ? GOES.hangs : GOES.over)) { this.hung = 0; host.letGo(); }
     // HE SWIMS: from the bank to the liana, from the liana to the village
     const goal = GOES.by * Math.min(2, g.i + (g.part === 'seam' && !hangs && (g.i > 0 || g.t > 0.6) ? 1 : 0)), left = goal - this.gone; if (left > 0) { this.speed = Math.min(GOES.fast, this.speed + GOES.sets * dt, Math.max(60, Math.sqrt(2 * GOES.sets * left))); const by = Math.min(left, this.speed * dt); this.gone += by; this.ran += by; this.passes(); } else this.speed = 0;
+    // (it comes down slowly, and never while he hangs on it)
+    if (g.i === 1 && f.eased && this.low < 1 && !hangs && this.gone >= GOES.by) { this.low = Math.min(1, this.low + dt / 1.2); this.passes(); }
     // (won, and he is not on the back: the tail throws him on to it, for the bank goes)
     if (g.part === 'seam' && !this.fetched && f.s(p.x) < F.rest - 16 && p.grounded) { this.fetched = true; this.push = 1; sound.playWhoosh(); this.fling(F.spat, 1000, 0, f.s(p.x)); }
     if (on && f.slip) p.x += f.slip * dt;
@@ -138,7 +141,7 @@ export class FerryPiece extends GuardianPiece {
     const to = c.is === 'in' ? CROWN.at : CROWN.to, d = to - x; if (Math.abs(d) > 7) { p.x += Math.sign(d) * Math.min(Math.abs(d), CROWN.walks * dt); p.vx = Math.sign(d) * 40; /* (his legs; the way is this piece's) */ p.facing = d < 0 ? -1 : 1; } else { p.vx = 0; p.facing = 1; if (c.is === 'in') { c.is = 'his'; c.t = 0; sound.playRoadStep(7); } else { c.is = 'flies'; c.t = 0; } }
   }
   /** he begins the round again: on the bank, or on the back lying level */
-  private lies(host: PieceHost) { this.toss = this.flies = null; this.stood = 0; this.inside = false; this.gone = GOES.by * Math.min(2, this.g.i); this.speed = 0; this.passes(); this.floor(host).y = this.f.surface(this.g.at.start); }
+  private lies(host: PieceHost) { this.toss = this.flies = null; this.stood = 0; this.inside = false; this.gone = GOES.by * Math.min(2, this.g.i); this.speed = 0; this.low = 0; this.passes(); this.floor(host).y = this.f.surface(this.g.at.start); }
   respawn(host: PieceHost): void { super.respawn(host); this.seen = this.f; this.lies(host); }
   resume(host: PieceHost, held: readonly number[]): boolean { const i = held[0]; if (i > 0 && i < 3) this.floor(host).y = this.laid.row.y; const ok = super.resume(host, held); if (ok) { this.seen = this.f; this.lies(host); } return ok; }
   guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void { const R = this.f.row; if (this.f.mode === 'tell' || this.f.mode === 'tip') out.push({ x0: R.x + 180, y0: R.y - 160, x1: R.x + FERRY.tip, y1: R.y + 160 }); }

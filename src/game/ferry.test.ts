@@ -49,8 +49,8 @@ test('THE BITE IS ONE: his head is turned back to him; Pokey is shut in it for a
 test('A HELD THUMB NEVER WINS A ROUND: to either end and never let go, in all three rounds. On Normal it is never over; on Easy only the frame gives it him', () => {
   for (const round of [1, 2, 3] as const) for (const set of ['normal', 'easy'] as const) for (const d of [-1, 1] as const) { const r = play(set, () => d, 70, round); if (set === 'normal') assert.ok(!r.won, `round ${round}, ${d}: ${r.t} s`); else assert.ok(!r.won || r.C.given, `round ${round}, easy, ${d}: ${r.t} s`); }
 });
-test('WHO STANDS STILL ON EASY, thumb down or not, is given every round within a minute and a half: he is on the back, and the water rocks him up to its high end', () => {
-  for (const round of [1, 2, 3] as const) { const r = play('easy', () => 0, 90, round); assert.ok(r.C.given, `round ${round}`); assert.equal(r.C.hearts, 0); if (round < 3) { for (let i = 0; i < 60; i++) r.T.sim.frame({}); assert.ok(r.f.s(r.T.sim.p.x) < FERRY.to + 20, `${r.f.s(r.T.sim.p.x)}`); } }
+test('WHO STANDS STILL ON EASY comes through every round (round two may throw him by itself once the liana hangs low), or is given it, within a minute and a half: he is on the back, and the water rocks him up to its high end', () => {
+  for (const round of [1, 2, 3] as const) { const r = play('easy', () => 0, 90, round); assert.ok(r.C.given || (round === 2 && r.won), `round ${round}`); assert.equal(r.C.hearts, 0); if (round < 3) { for (let i = 0; i < 60; i++) r.T.sim.frame({}); assert.ok(r.f.s(r.T.sim.p.x) < FERRY.to + 20, `${r.f.s(r.T.sim.p.x)}`); } }
 });
 test('a wet seat, and who fell in, cost no heart and are no miss on Normal', () => {
   const r = play('normal', (f) => (f.mode === 'tip' || f.mode === 'tell' ? -1 : 0), 40, 2); assert.ok(r.had('dunk') >= 1); assert.equal(r.C.misses, r.had('bite')); const q = play('normal', () => 1, 40, 3); assert.ok(q.had('oh') >= 1); assert.equal(q.C.misses, 0); assert.equal(q.lost, 0);
