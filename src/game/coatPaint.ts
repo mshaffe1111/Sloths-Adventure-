@@ -39,7 +39,7 @@ const step = (t: number, by = 10) => Math.floor(((t * by) % 6) + 6) % 6;
 const nod = (t: number, x: number) => 1.4 * Math.sin(t * 2.1 + x);
 /** he sits up on the ledge and lets one arm hang down over its edge; `has`: with the coat in it */
 function reaches(g: G, x: number, y: number, l: { x: number }, t: number, down: number, has: boolean): void {
-  const px = l.x + 4 + 3 * Math.sin(t * 1.7), py = y + down; along(g, 'reach', [x - 30, y - 60], [l.x, y - 62], [px, py], 12, 1.1, true); if (has) stampAt(g, 'mantle', px, py + 2, 0.95);
+  const px = l.x + 4 + 3 * Math.sin(t * 1.7), py = y + down; along(g, 'hang', [x - 30, y - 60], [l.x, y - 62], [px, py], 16, 1.05, true); if (has) stampAt(g, 'mantle', px, py + 2, 0.95);
 }
 const stampAt = (g: G, n: Name, x: number, y: number, k: number, ky = k) => { g.save(); g.translate(x, y); g.scale(k, ky); stamp(g, n, 0, 0); g.restore(); };
 export const paintMud = (g: G, x: number, y: number, w: number) => stampAt(g, 'mud', x, y, w / 152, 1);
@@ -80,7 +80,7 @@ export function paintHunter(g: G, row: HunterRow, h: HunterRun, t: number, wall:
     return;
   }
   if (row.tail) paintTail(g, row.tail, y, h.x, Math.min(1, h.t / HELP.tail));
-  const bed = bedOf(row, h); paintSleeper(g, h.x, y - bed.lift, who, t, row.left, bed);
+  const bed = bedOf(row, h); paintSleeper(g, h.x, y - bed.lift, who, t, row.left, bed, !!row.tail);
 }
 /** on his feet; `k`: the step */
 function walk(g: G, who: Who, x: number, y: number, d: number, k: number, coat: boolean, face: Name, bob: number): void { cat(g, who, x, y, d, { body: `${coat ? 'trot' : 'walk'}${k}` as Name, face: coat ? 'head-hood' : face, at: [52, -84 + bob + 1.6 * Math.cos((k / 6) * Math.PI * 4)] }); }
@@ -90,10 +90,10 @@ function points(g: G, x: number, y: number, d: number, below: boolean, over: boo
   cat(g, 'big', x, y, d, { body: 'bare', face: 'head-wants', at: [14, -80 + nod(t, 0)], turn: below ? 0.10 : 0, over: over ? [['point', 34 + 8 * jab, below ? -128 + 40 * (1 - u) : -96 + 50 * (1 - u), r]] : [['point', 40 + 8 * jab, -48, r]] });
 }
 /** who sleeps in a coat: the top of his back is where Pokey stands, so only his face and his sides breathe */
-export function paintSleeper(g: G, x: number, y: number, who: Who, t: number, left = false, W: { w: number; h: number; lift?: number } = HUNTER[who]): void {
+export function paintSleeper(g: G, x: number, y: number, who: Who, t: number, left = false, W: { w: number; h: number; lift?: number } = HUNTER[who], /** his tail hangs over the edge (paintTail): no second one */ alone = false): void {
   const d = left ? -1 : 1, ball = W.h > W.w * 0.7, br = 1 + 0.012 * Math.sin(t * 1.9), hk = who === 'big' ? 1.04 : 0.68;
   if (!W.lift) drawShadeW9(g, x, y, W.w * 1.22, 0);
-  g.save(); g.translate(x, y); g.scale(d, 1); g.save(); g.scale((W.w / (ball ? 104 : 172)) * br, W.h / (ball ? 96 : 98)); stamp(g, ball ? 'ball' : 'asleep', 0, 0); g.restore();
+  g.save(); g.translate(x, y); g.scale(d, 1); g.save(); g.scale((W.w / (ball ? 104 : 172)) * br, W.h / (ball ? 96 : 98)); stamp(g, ball ? 'ball' : alone ? 'alone' : 'asleep', 0, 0); g.restore();
   g.translate(W.w * (ball ? 0.2 : 0.325), -Math.max(W.h * 0.35, 33 * hk) + 0.8 * Math.sin(t * 1.9)); g.rotate(ball ? 0.12 : 0.04); g.scale(hk, hk); stamp(g, 'head-hood', 0, 0); g.restore();
 }
 /** her long ringed tail, over the edge and down before the wall: `u` of it is out */
