@@ -16,18 +16,24 @@ const tap = (T: ReturnType<typeof toy>) => { T.frame({ punch: true }); T.frame()
 test('the row holds, but for the two rounds that are not built yet', () => { assert.deepEqual(guardianFaults(DRAKE_ROW, { won: 'WELCOME' }), ["1 rounds: a guardian's rule turns twice, so three"]); });
 test('left to settle, a tap takes one stone; met in the air, two; and the whole wall comes down on its own foot, no gap in it', () => {
   for (const [phase, n] of [['spot', 1], ['hops', 2]] as const) {
-    const T = toy(), high = T.w.high; T.until(() => T.w.coal.phase === phase && T.w.his); tap(T); T.until(() => T.log.some((l) => l.e === 'thunk'), 3); T.until(() => T.w.stones.every((q) => !q.v), 2);
+    const T = toy(), high = T.w.high; T.until(() => T.w.coal.phase === phase && T.w.coal.hop === (n === 2 ? 0 : 3) && T.w.his); tap(T); T.until(() => T.log.some((l) => l.e === 'thunk'), 3); T.until(() => T.w.stones.every((q) => !q.v), 2);
     assert.equal(T.q.g.have, n, phase); assert.equal(T.w.stones.length, WALL.stones - n); assert.equal(Math.round(high - T.w.high), n * WALL.h); T.w.stones.forEach((q, i) => assert.ok(Math.abs(q.up - i * WALL.h) < 0.5)); assert.equal(T.w.loose.length, n);
   }
 });
-test('as it drops he hangs there a moment, and there are his eyes; then he ducks behind it, and only his spikes are left', () => {
-  const T = toy(); T.until(() => T.w.coal.phase === 'hops' && T.w.his); tap(T); T.until(() => T.log.some((l) => l.e === 'out'), 3); let most = 0, long = 0; for (let t = 0; t < 1.5; t += DT) { T.frame(); most = Math.max(most, T.w.shows); if (T.w.shows > 38) long += DT; } assert.ok(most > 42 && long > 0.3, `${most.toFixed(0)} px for ${long.toFixed(2)} s`); assert.ok(T.w.shows < 0.5);
+test('as it drops he hangs there a moment, and there are his eyes, with one stone and with two; then he ducks behind it, and only his spikes are left', () => {
+  for (const [n, least, secs] of [[1, 34, 0.2], [2, 50, 0.4]] as const) { const T = toy(); T.until(() => T.w.coal.phase === (n === 2 ? 'hops' : 'spot') && T.w.his); tap(T); T.until(() => T.log.some((l) => l.e === 'out'), 3); let long = 0; for (let t = 0; t < 1.6; t += DT) { T.frame(); if (T.w.shows > least) long += DT; } assert.ok(long > secs, `${n}: over ${least} px for ${long.toFixed(2)} s`); assert.ok(T.w.shows < 0.5); }
 });
 test('WHO DOES NOTHING: 2.5 s, and very slowly two eyes come up; he looks; the coal goes out; he rolls one over, "Hello?", said once. It costs nothing and wins nothing, however long', () => {
   for (const s of BOTH) {
     const T = toy(s), words: string[] = []; for (let t = 0; t < 60; t += DT) { T.frame(); const w = T.q.g.word?.word.text; if (w && words.at(-1) !== w) words.push(w); }
     const at = (e: WallEvent) => T.log.find((l) => l.e === e)?.t ?? NaN; assert.ok(at('peep') > STILL.after && at('eyes') - at('peep') > 1.3, 'slowly'); assert.ok(at('offers') > at('dark') && at('offers') - at('peep') < 3.5);
     assert.equal(T.w.eyes, 1); assert.equal(T.log.filter((l) => l.e === 'offers').length, 1); assert.equal(words.filter((q) => q === 'Hello?').length, 1); assert.equal(T.q.g.have, 0); assert.equal(T.p.hp, T.p.maxHp); assert.ok(T.w.his, 'the coal lies there for him');
+  }
+});
+test('ONE LULL: with the second stone out no coal comes, and who only waits for it sees him look; who taps or moves has the next one at once; and it is only once', () => {
+  for (const s of BOTH) {
+    const T = toy(s), go = () => { const was = T.q.g.have; T.until(() => T.w.his, 12); tap(T); T.until(() => T.q.g.have > was, 3); }; while (T.w.lull === false && T.q.g.have < 3) go(); const t0 = T.sim.t; assert.ok(T.w.lull); T.until(() => T.w.eyes >= 1, 6); assert.equal(T.w.seen, 1); assert.ok(T.sim.t - t0 < 4.6); T.until(() => T.w.his, 8); assert.ok(T.sim.t - t0 < 8, `${(T.sim.t - t0).toFixed(1)} s`); go(); assert.equal(T.w.lull, false);
+    const Q = toy(s), g2 = () => { const was = Q.q.g.have; Q.until(() => Q.w.his, 12); tap(Q); Q.until(() => Q.q.g.have > was, 3); }; while (!Q.w.lull) g2(); Q.until(() => Q.w.eyes > 0, 4); const t1 = Q.sim.t; Q.frame({ left: true }); Q.until(() => Q.w.his, 6); assert.ok(Q.sim.t - t1 < 3, `${(Q.sim.t - t1).toFixed(1)} s`);
   }
 });
 test('he moves, hops, or taps: gone at once. And whoever stands again sees them again', () => {
