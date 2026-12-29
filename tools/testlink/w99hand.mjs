@@ -1,21 +1,39 @@
 /**
  * A HAND FOR 9-9's GRAY TOY (ENG-W5D): it asks the game's own rule for the shortest way to the end from where everything lies now (TwoHands.plan, hoardWays.ts) and does the next move of it with one
  * thumb; when something comes about otherwise it asks again. who: 'sure'; 'late' (0.25 s between one thing and the next); 'child' (0.5 s; stops, taps for nothing, and now and then goes somewhere else).
+ * Also (ENG-W6MUD): 'sloppy' (the child, and every tap slides up to 40 px as it lands: `slip`, the page's finger does it); 'impatient' (nothing has happened for 1 s: he taps again); and three who know nothing: 'right'
+ * (holds right for ever), 'rests' (a thumb that lies there), 'blind' (right held, a tap or a flick or a pull down or up every 1.5 to 4 s).
  * One self-contained function: it goes into the page as text.
  */
 export function hand99(e, _way, who, seed) {
   let s = seed * 9301 + 7, wait = 0.6, idle = 3, last = '', done = 0, plan = null, ask = 0, stray = 0, way = 1, up = false, low = 0, stuck = 0;
-  const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }, slow = { sure: 0.05, late: 0.25, child: 0.5 }[who];
+  const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }, slow = { sure: 0.05, impatient: 0.05, late: 0.25, child: 0.5, sloppy: 0.5 }[who], kid = who === 'child' || who === 'sloppy';
   /** @type {any} */
   const at = { get n() { return done; }, get last() { return last; } };
+  let calm = 0, next = 2, hold = 0, does = '';
   at.pad = () => {
+    if (who === 'right') return { right: true };
+    if (who === 'rests') return {};
+    if (who === 'blind') {
+      const o = { right: true };
+      if (hold > 0) { hold -= 1 / 30; delete o.right; o[does] = true; if (does === 'jump') o.right = true; return o; }
+      if ((next -= 1 / 30) < 0) { next = 1.5 + rnd() * 2.5; const d = rnd(); done++; if (d < 0.4) o.tap = true; else if (d < 0.7) { o.press = o.jump = true; does = 'jump'; hold = 0.2 + rnd() * 1.5; } else { does = d < 0.88 ? 'down' : 'up'; hold = 0.4 + rnd() * 0.8; } }
+      return o;
+    }
+    const o = think();
+    // (his thumb slides as it lands, any way, up to 40 px)
+    if (who === 'sloppy' && o.tap) { const a = rnd() * 6.283, d = rnd() * 40; o.slip = [d * Math.cos(a), d * Math.sin(a)]; }
+    if (who === 'impatient') { calm = Object.values(o).some(Boolean) || !e.player.grounded || Math.abs(e.player.vx) > 5 ? 0 : calm + 1 / 30; if (calm > 1) { calm = 0; o.tap = true; plan = null; done++; } }
+    return o;
+  };
+  const think = () => {
     // (he reckons with how late his thumb is felt, and sees himself where he will be; `__lag` s: a page's is about 0.04)
     const lag = e.__lag ?? 0.04, P = e.player, p = { x: P.x + P.vx * lag, y: P.y, vx: P.vx, grounded: P.grounded, facing: P.facing, climbing: P.climbing && !P.grounded /* (up at its top he stands) */ }, q = e.pieces.find((k) => k.kind === 'twoHands'), it = q.it, m = q.row.map, out = {}, him = { x: p.x, y: p.y, facing: p.facing, climbing: !!p.climbing };
     if (wait > 0) { wait -= 1 / 30; return out; }
     // (the last room: to the door; what is in his hand under it; and a knock. visit.ts)
     const V = e.pieces.find((k) => k.kind === 'visit');
     if (V && p.x > V.row.guest.past) { const v = V.it, d = V.row.door.x; last = 'the door'; if (v.knocked >= 0 && v.opened < 1) return out; if (v.knocked < 0 && p.x > d - 74) { if (p.x > d - 34) { out.left = true; return out; } if (v.page !== 'out') { out.tap = true; wait = 0.7 + slow; done++; } return out; } out.right = true; return out; }
-    if (who === 'child' && p.grounded) {
+    if (kid && p.grounded) {
       if (stray > 0) { stray -= 1 / 30; out[way > 0 ? 'right' : 'left'] = true; return out; }
       if ((idle -= 1 / 30) < 0) { idle = 2.5 + rnd() * 4; wait = 0.2 + rnd() * 0.5; const d = rnd(); if (d < 0.25) out.tap = true; else if (d < 0.5) { stray = 0.3 + rnd() * 0.7; way = rnd() < 0.5 ? 1 : -1; } return out; }
     }

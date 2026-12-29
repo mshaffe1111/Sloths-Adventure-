@@ -53,6 +53,8 @@ export class TwoHandsPiece implements StagePiece {
   private readonly fell: Array<number | undefined> = [];
   /** since somebody has moved into the sock in the wall (s) */
   private lives = 0;
+  /** how long he has been before what he is to find (s); it was said */
+  private puzzled = 0;
   readonly told: Array<{ t: number; what: string; n?: number }> = [];
 
   constructor(readonly row: HoardRow, private readonly ids: readonly number[], private readonly floors: readonly Platform[], private readonly ropes: readonly Vine[] = []) {
@@ -98,6 +100,7 @@ export class TwoHandsPiece implements StagePiece {
     for (let k = 0; k < this.glow.length; k++) this.glow[k] = Math.max(0, this.glow[k] - dt * 1.4);
     { const h = this.row.hot, x = host.player.x; if (h) this.it.hotSide = this.tools.side || (x < (h.x0 + h.x1) / 2 ? -1 : 1); }
     for (const e of this.it.step(dt, this.him(host))) this.tell(e);
+    this.hint(dt, host);
     this.creak(dt, host);
     this.work(dt, host);
     const p = host.player, B = this.row.sees;
@@ -111,6 +114,13 @@ export class TwoHandsPiece implements StagePiece {
     });
   }
 
+  /** (HoardRow.hint) nobody says a word till he has been there so long; and he has found it: gone */
+  private hint(dt: number, host: PieceHost) {
+    const h = this.row.hint; if (!h || this.puzzled < 0) return;
+    if (this.it.filled(h.shape) < 0) { if (this.puzzled >= h.after) host.passTip?.(h.text); this.puzzled = -1; return; }
+    const was = this.puzzled, x = host.player.x; if (x < h.x0 || x > h.x1) return;
+    this.puzzled += dt; if (was < h.after && this.puzzled >= h.after) { this.told.push({ t: this.it.t, what: 'hint' }); host.tip?.(`hoard:${h.text}`, h.text, 6); }
+  }
   /** they give as he steps on them, one after the other, and tip for what falls through */
   private creak(dt: number, host: PieceHost) {
     if (!this.planks.length) return;
@@ -144,6 +154,8 @@ export class TwoHandsPiece implements StagePiece {
       else if (e === 'bump') sound.playHitImpact(false);
     }
   }
+  /** (a thing in his hand, or one he could take out: a tap that slid as it landed is a tap) */
+  tapSlides(host: PieceHost) { const k = this.it.near(this.him(host)); return this.it.held.length > 0 || (k >= 0 && this.it.filled(k) >= 0); }
   noLeaf() { return this.tools.noLeaf; }
   /** (on his stick, his thumb left up, he goes by a rope and does not take it: with a thing in each hand one would fall. From the ground, up at a rope is up the rope, as ever) */
   carries() { return this.tools.bounce > 0 || this.tools.aims; }
@@ -251,6 +263,7 @@ export class HoardsPiece implements StagePiece {
   private find(host: PieceHost) { const n = this.rooms.findLastIndex((q) => (q.row.from ?? -Infinity) <= host.player.x); this.n = Math.max(0, n); }
   step(dt: number, host: PieceHost) { this.find(host); this.rooms.forEach((q, k) => { q.on = k === this.n; q.step(dt, host); }); }
   tap(host: PieceHost) { this.find(host); return this.now.tap(host); }
+  tapSlides(host: PieceHost) { return this.now.tapSlides(host); }
   noLeaf() { return this.rooms.some((q) => q.noLeaf()); }
   carries() { return this.now.carries(); }
   stops() { return this.rooms.some((q) => q.stops()); }

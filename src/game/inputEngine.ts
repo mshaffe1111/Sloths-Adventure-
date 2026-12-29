@@ -68,6 +68,8 @@ export class InputEngine {
   public onDug = false;
   /** the engine says he stands inside a bush (or fern) a watcher's stretch hides him in: there a slide down hides him even mid-run */
   public inCover = false;
+  /** (ENG-W6MUD) a tap is worth something to him here (StagePiece.tapSlides; touchGestures.ts slidTap) */
+  public tapSlides = false;
   /** the engine says, every frame: a mega punch can start (it is not cooling down), so a held thumb only announces one that will happen */
   public megaReady = true;
   /** who owns the thumbs (thumbs.ts), or null: the touch layer gives every finger to it and says nothing itself */
@@ -356,6 +358,7 @@ export class InputEngine {
     this.state.touchHold = false;
     this.onSwing = false;
     this.inCover = false;
+    this.tapSlides = false;
     this.state.left = false;
     this.state.right = false;
     this.state.up = false;

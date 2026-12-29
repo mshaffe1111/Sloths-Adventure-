@@ -32,6 +32,8 @@ export interface HoardRow {
   map?: HoardMap;
   /** the place he begins in (by its place in the map's list; 0) */
   starts?: number;
+  /** Dot says this, once, to who has been between x0 and x1 so long (s) while this shape still holds its thing: he is let find it by himself */
+  hint?: { x0: number; x1: number; shape: number; after: number; text: string };
   /** HOOKS by the way out: who goes past `x` hangs up on them whatever he still has in his hands (their middles, on this floor), and goes on with both hands empty */
   hooks?: { x: number; at: readonly [number, number]; floor: number };
   /** the hoard that begins here (x): he is in the last one he has come to */

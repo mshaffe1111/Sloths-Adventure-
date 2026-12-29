@@ -106,6 +106,10 @@ export const TUNING = {
    * and two in three of them did nothing (2026-10-25)
    */
   nudgeTapPx: 30,
+  /** (ENG-W6MUD) so far a tap may slide where a tap is worth something (slidTap) */
+  slidPx: 44,
+  /** ... and he went along with it for less than this (ms): under two steps of the game */
+  slidMs: 60,
   nudgeTapMs: 250,
   /** a second finger this close to the steering finger is probably the same hand */
   /**
@@ -362,6 +366,8 @@ export interface GestureEnv {
    * slide down ducked (2026-10-28). The running duck's stricter slant (meant to keep a rolling thumb from stopping him dead) is off there.
    */
   inCover?(): boolean;
+  /** (ENG-W6MUD) a tap is worth something to him here (9-9: he puts down, fits in, knocks): a short touch that slid as it landed, and came to nothing, is that tap (slidTap) */
+  tapSlides?(): boolean;
 }
 
 type Role = 'mover' | 'pending' | 'action' | 'ignored';
@@ -458,6 +464,8 @@ export class TouchGestures {
   private lastMoverUpX = 0;
   private lastMoverUpY = 0;
   private heldDir: 'left' | 'right' | 'none' = 'none';
+  /** (ENG-W6MUD) since when (ms) */
+  private dirAt = -Infinity;
 
   private sink: GestureSink;
   private width: () => number;
@@ -770,7 +778,7 @@ export class TouchGestures {
       const wasReplant = f.tapT0 - this.lastMoverUp < TUNING.replantMs;
       // only a finger that really steered or jumped counts as a "thumb that was just lifted". A finger that merely tapped must not:
       // otherwise every tap in a quick run of taps on the left half would look like a re-plant of the one before, and be eaten
-      const wasTap = stillTap;
+      const wasTap = stillTap, was0 = this.heldDir !== 'none' && t - this.dirAt >= TUNING.slidMs; // (ENG-W6MUD: he had hardly begun to go: that was no step)
       this.setDir('none');
       this.setClimb(0);
       // (only when it was ducking: a "duck off" on every lift filled the play log with duck toggles that never were, QA's 279)
@@ -789,6 +797,7 @@ export class TouchGestures {
         this.sink.kick(edx < 0 ? -1 : 1);
       }
       if (stillTap && !wasReplant && f.jabT === undefined) this.tapAct(f);
+      else if (!stillTap && !wasReplant && !flicked && !was0) this.slidTap(f, t); // (ENG-W6MUD)
       if (!wasTap && !flicked && !f.curl) {
         this.lastMoverUp = t;
         this.lastMoverUpX = f.x;
@@ -828,7 +837,13 @@ export class TouchGestures {
         Math.hypot(f.x0 - this.lastMoverUpX, f.y0 - this.lastMoverUpY) < 100;
       if (replant) return;
       this.tapAct(f);
-    }
+    } else this.slidTap(f, t); // (ENG-W6MUD)
+  }
+  /** (ENG-W6MUD) a short touch that slid 14 to 44 px as it landed and came to nothing: down or slantwise it was no tap, no step and no duck, and where a tap is worth something a thumb that is not
+   *  quite still got nothing for it. There it is that tap; flicked up it is the hop it was meant for */
+  private slidTap(f: Finger, t: number) {
+    if (!this.env?.tapSlides?.() || f.jumped || f.flew || f.ducked || f.megaDone || f.edgeWait || f.jabT !== undefined || t - f.t0 > TUNING.tapMs || Math.hypot(f.x - f.x0, f.y - f.y0) > TUNING.slidPx) return;
+    if (this.flickedUp(f)) { this.fireJump(f, this.canAir()); this.sink.jumpRelease(); } else this.tapAct(f);
   }
 
   /**
@@ -1245,7 +1260,7 @@ export class TouchGestures {
 
   private setDir(d: 'left' | 'right' | 'none') {
     if (d === this.heldDir) return;
-    this.heldDir = d;
+    this.heldDir = d; this.dirAt = this.now; // (ENG-W6MUD)
     this.sink.move(d);
   }
 

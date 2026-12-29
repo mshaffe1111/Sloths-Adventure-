@@ -114,7 +114,7 @@ function pipe(): Room {
       things: [{ kind: 'stick', x: G.stick, floor: F }, { kind: 'lid', x: G.hole, floor: F, in: 0 }],
       shapes: [{ kind: 'lid', x: G.hole, floor: F }, { kind: 'lid', x: G.shape, floor: LEDGE }],
       doors: [{ x: G.door, top: LEDGE - 150, floor: LEDGE, by: [1] }, { x: G.back, top: LEDGE - 150, floor: LEDGE, by: [], behind: true }],
-      ropes: [{ x: G.step - 16, top: LEDGE, bottom: F }], coals: [{ from: 0, to: G.coals, every: 2, v: 260 }], hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
+      ropes: [{ x: G.step - 16, top: LEDGE, bottom: F }], coals: [{ from: 0, to: G.coals, every: 2, v: 260 }], hint: { x0: G.shelf, x1: G.step, shape: 0, after: 15, text: 'What if you lift the lid?' }, hooks: { x: G.hooks + 40, at: [G.hooks - 60, G.hooks], floor: LEDGE }, map: { places, ways, end: O },
     },
   };
 }
@@ -209,7 +209,7 @@ const moved = (r: Room, dx: number, first: boolean): Room => {
   return {
     long: r.long, petals: r.petals?.map(([x, y]) => [x + dx, y] as const), floors: r.floors.map((q) => ({ ...q, x0: q.x0 + dx, x1: q.x1 + dx })), climbs: r.climbs?.map((c) => ({ ...c, x: (c as { x: number }).x + dx })) as Beat['climbs'],
     ...(h ? { hoard: { ...h, ...(first ? {} : { from: dx }), things: h.things.map(m), shapes: h.shapes.map(m), doors: h.doors.map(m), hot: h.hot && { ...h.hot, x0: h.hot.x0 + dx, x1: h.hot.x1 + dx }, ropes: h.ropes?.map(m), loose: h.loose?.map((q) => ({ ...q, x0: q.x0 + dx, x1: q.x1 + dx })), coals: h.coals?.map((c) => ({ ...c, to: c.to + dx })),
-      hooks: h.hooks && { ...h.hooks, x: h.hooks.x + dx, at: [h.hooks.at[0] + dx, h.hooks.at[1] + dx] as const }, frees: h.frees && { ...h.frees, past: h.frees.past + dx },
+      hint: h.hint && { ...h.hint, x0: h.hint.x0 + dx, x1: h.hint.x1 + dx }, hooks: h.hooks && { ...h.hooks, x: h.hooks.x + dx, at: [h.hooks.at[0] + dx, h.hooks.at[1] + dx] as const }, frees: h.frees && { ...h.frees, past: h.frees.past + dx },
       map: h.map && { ...h.map, places: h.map.places.map((p) => ({ ...p, x0: p.x0 + dx, x1: p.x1 + dx })), ways: h.map.ways.map((w) => ({ ...w, at: w.at + dx })) } } } : {}),
     ...(v ? { visit: { ...v, door: m(v.door), guest: { x: v.guest.x + dx, past: v.guest.past + dx }, twig: v.twig + dx, table: v.table + dx } } : {}),
   };

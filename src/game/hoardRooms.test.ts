@@ -102,3 +102,22 @@ test('A VINE GOES THROUGH LOOSE BOARDS AND THROUGH NO OTHER FLOOR, and loose boa
   assert.ok(n >= 4, `${n}`);
   const { r, X, wait } = open('boards'); r.stand(X + B.hole, L); wait(2); assert.ok(Math.abs(r.p.y - L) < 1);
 });
+test('NOBODY WHO KNOWS NOTHING GETS THROUGH, and nobody is lost for it: a thumb that holds right for ever, one that rests, one that holds right and taps, flicks and pulls blindly; whole, and a slow hand gets each of them out', () => {
+  for (const way of NAMES) for (const [who, seeds, secs] of [['right', 1, 30], ['rests', 1, 10], ['blind', 2, 60]] as const) for (let seed = 1; seed <= seeds; seed++) {
+    const { r } = open(way), h = hand99(r.e, null, who, seed), hp = r.p.hp, on = (n: number, g: ReturnType<typeof hand99>, done: () => boolean) => { let k = 0; for (; k < 30 * n && !done(); k++) { const p = g.pad(); r.frame({ left: p.left, right: p.right, up: p.up, down: p.down, punch: p.tap, press: p.press, jump: p.jump }); } return k / 30; };
+    on(secs, h, () => false);
+    if (who !== 'blind') assert.ok(r.p.x < S99.at[way as 'one'] + 2700, `${way}: ${who} is through, at ${r.p.x.toFixed(0)}`);
+    assert.equal(r.p.hp, hp);
+    const n = NAMES.indexOf(way), out = [S99.at.two, S99.at.pipe, S99.at.shaft, S99.at.boards, S99.at.three, S99.at.door][n];
+    const t = on(90, hand99(r.e, null, 'late', 1), () => r.p.x > out + 30); assert.ok(t < 90, `${way}: after ${who} ${seed} a slow hand is not out, at ${(r.p.x - S99.at[way as 'one']).toFixed(0)}, ${r.p.y.toFixed(0)}`);
+  }
+  // (from the porch: 4 minutes of it, and he is still in the first room)
+  const { r } = open('one'), h = hand99(r.e, null, 'blind', 3); for (let k = 0; k < 30 * 240; k++) { const p = h.pad(); r.frame({ left: p.left, right: p.right, up: p.up, down: p.down, punch: p.tap, press: p.press, jump: p.jump }); }
+  assert.ok(r.p.x < S99.at.two);
+});
+test('IN THE PIPE nobody says a word till he has been there 15 s; then Dot does, once, 8 words at most; and who has lifted the lid never hears it', () => {
+  const { room, wait } = open('pipe'), said = () => room.told.filter((q) => q.what === 'hint').length;
+  assert.ok(room.row.hint!.text.split(' ').length <= 8);
+  wait(1.4, { right: true }); wait(12.5); assert.equal(said(), 0); wait(4); assert.equal(said(), 1); wait(30); assert.equal(said(), 1);
+  const b = open('pipe'); b.r.stand(b.X + P.hole, F); b.r.frame({ punch: true }); b.wait(20); assert.equal(b.it.filled(0), -1); assert.equal(b.room.told.some((q) => q.what === 'hint'), false);
+});

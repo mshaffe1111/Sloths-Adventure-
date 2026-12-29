@@ -33,7 +33,7 @@ const play = ([who, seed, stop]) => {
   const act = (pad) => {
     // (a tap: down, and up again two steps on)
     if (tapping && --tapping === 0) up();
-    if (pad.tap) { up(); down(); tapping = 2; return; }
+    if (pad.tap) { up(); down(); tapping = 2; /* (a child's: it slides as it lands, and lies there a fifth of a second and more) */ if (pad.slip) { slide(pad.slip[0], pad.slip[1], 1); tapping = 6 + (e.gameTime * 10 | 0) % 5; } return; }
     if (tapping) return;
     const want = pad.up ? 'up' : pad.down ? 'down' : pad.left ? 'left' : pad.right ? 'right' : '';
     // (up and down begin with a finger freshly put down)
