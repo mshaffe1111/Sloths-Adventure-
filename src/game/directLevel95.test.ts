@@ -1,5 +1,6 @@
 /** 9-5, Lava Steps, IN ITS PLACE IN THE GAME (direct/level95.ts, direct/world9.ts; ENG-W5H): the painted level under its own number, played to its end; its card, its words, its sky, its stopwatch. How it plays: flipStep.test.ts, plateRoad.test.ts */
 import './headlessDom.ts';
+import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { hand95 } from '../../tools/engine/hand95.ts';
@@ -36,6 +37,9 @@ test('its card, its goal, its map word, its sky; no clock; and 9-7 has what stoo
   assert.deepEqual(DOT_LINES.filter((q) => q[1] === ID).map((q) => q[5]), [WORDS_95.tip, "It can't bite its own back!", 'It hops after you. Lead it down there.', HUNG_95, WORDS_95.flicker]);
   for (const w of DOT_LINES.filter((q) => q[1] === ID)) assert.ok(w[5]!.split(' ').length <= 8, w[5]!);
   const said = new Set(LEVEL_95_REAL.layouts[0].normal.beats.flatMap((b) => [...(b.says ?? []).map((q) => q.text), ...(b.flips ?? []).flatMap((q) => [...(q.tell ? [q.tell.say] : []), ...(q.hung ? [q.hung] : [])])])); assert.deepEqual([...said].sort(), DOT_LINES.filter((q) => q[1] === ID).map((q) => q[4]).sort(), 'every line of the level stands in her list, and none that it does not say');
+});
+test('every picture of its own is on the list the level waits for, the lizard too, who is seen first at the fourth wall', () => {
+  const L = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }; for (const at of [0, 1]) { const has = L.levels[ID][at].map((i) => L.files[i]); for (const f of ['w9/w9-crust.webp', 'w6to10/creatures/lavalizard-anim.webp', 'w9/ground-ash.webp', 'backdrops/w9noon-far.webp']) assert.ok(has.includes(f), `${f}, ${at ? 'Easy' : 'Normal'}`); }
 });
 test("World 9's stopwatch lies out at the end of the first road, past the way up: he crouches there and has it; the hint says so", () => {
   for (const s of SETS) {

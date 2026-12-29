@@ -469,4 +469,4 @@ function drawLizard(ctx: CanvasRenderingContext2D, l: LizardRun, hisX: number, t
   ctx.drawImage(img, f[0], f[1], f[2], f[3], -f[4], -f[5], f[2], f[3]);
   ctx.restore();
 }
-export const FLIP_PIECE: PieceKind = { id: 'flip', start: (stage: GeneratedStage, host) => (stage.flips?.length ? (wearCrust(!stage.gray), loadHeroNo(), new FlipPiece(stage.flips, host.easy)) : null) };
+export const FLIP_PIECE: PieceKind = { id: 'flip', start: (stage: GeneratedStage, host) => (stage.flips?.length ? (wearCrust(!stage.gray), loadHeroNo(), stage.flips.some((q) => q.show || q.road?.lizard) && lizardSheet() /* (it is waited for: he shows the trick the first time he is seen) */, new FlipPiece(stage.flips, host.easy)) : null) };
