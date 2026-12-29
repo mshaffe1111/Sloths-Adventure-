@@ -45,7 +45,7 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['visitPiece', 'Knock', 1, 'he knocks at a door: it is a knock (World 9)'],
   ['visitPiece', 'RockFalls', 1, 'a whole speech falls down behind the door, once: a stand-in for a great heap of paper (World 9, a gray toy)', 9],
   // World 7
-  ['bentTreePiece', 'LeafPickup', 2, 'the next tree catches him in its leaves, thrown or coughed out: they rustle'],
+  ['bentTreePiece', 'LeafPickup', 3, 'the next tree catches him in its leaves, thrown or coughed out: they rustle; and so do his own as he hops up against the wind and drops back into them'],
   ['browRoom', 'Knock', 2, 'a stone set in its notch, with its own note; one that slides back (were a landing rock, grit)'],
   ['ceilingPiece', 'RockFalls', 1, 'the stone comes down off the ceiling and lies on the floor: he has to jump into each', 0.6],
   ['ceilingPiece', 'RockWarn', 1, 'it cracks: the grit that comes before the stone'],

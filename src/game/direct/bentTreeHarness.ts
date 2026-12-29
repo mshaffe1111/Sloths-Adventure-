@@ -57,7 +57,7 @@ function coughRows(): BentTreeRow[] {
   return [{ x, floor, far: LEVEL.far, breath: true, ledge: { x0: x - 300, x1: x + LEDGE.front }, mouth: { ...m, cough: c } }, ...up];
 }
 /**
- * THE WHOLE OF 9-7 IN GRAY (reference/design/v2/w9-7-plan.md): twenty-eight trees and three walks. THE FIRST HALF STANDS BY ITSELF (lowerTrees), so that it can change without the second: that only
+ * THE WHOLE OF 9-7 IN GRAY (reference/design/v2/w9-7-plan.md): twenty-nine trees and three walks. THE FIRST HALF STANDS BY ITSELF (lowerTrees), so that it can change without the second: that only
  * asks where the first mouth is. What he walks on is each half's `ground`.
  */
 type Step = { dx: number; up: number; back?: number; front?: number } & Partial<BentTreeRow>;
@@ -81,7 +81,8 @@ function lowerTrees(x: number, floor: number): Half {
   const rows = laid(x, floor, { flag: true, sleepers: S }, [
     { dx: 165, up: 260 }, { dx: 260, up: 260 }, // not all the way; nearly
     { dx: -230, up: 280 }, { dx: 200, up: 260, lean: -LEAN }, // the other side, and back, onto a CROOKED one: it is half bent already, and a small pull goes far
-    { dx: 250, up: 260, breath: true }, // a breath begins, and any moment will do
+    { dx: 250, up: 260, lean: LEAN }, // and crooked the other way, to the left: the same small pull, with the other hand's side
+    { dx: -250, up: 300, breath: true }, // a breath begins, and any moment will do
     { dx: 200, up: 260, breath: true, flag: true }, // WAIT FOR THE WIND
     { dx: 310, up: 450, breath: true, old: true, back: 118, front: 410 }, // BE THERE BEFORE IT
     { dx: 330, up: 455, breath: true, back: 96 }, // thin again; and from it to the left: the wind that helps is the other one
