@@ -136,12 +136,14 @@ function feet(c: Ctx, H: ThornbarkRoom) {
 }
 /** what is left of the hedge: straw on the floor */
 function straw(c: Ctx, H: ThornbarkRoom, k = 1) { const R = H.row.hedge; c.save(); c.globalAlpha = k; c.strokeStyle = '#b3aa78'; c.lineWidth = 3; c.lineCap = 'round'; for (let i = 0; i < 26; i++) { const x = R.x - 10 + some(i + 900) * (R.deep * R.bite[0] + 20), d = (some(i + 930) - 0.5) * 1.6; c.beginPath(); c.moveTo(x, R.floor - 2); c.lineTo(x + Math.sin(d) * 20, R.floor - 3 - Math.cos(d) * 9 * some(i + 960)); c.stroke(); } c.restore(); }
-/** before the arm comes its claws do: through the thorns, slowly, farther and farther, trembling; and then all of it */
+/** BEFORE THE ARM COMES, something pushes from inside: three great thorns at the near side, where Pokey stands, bend outwards and tremble, more and more (the movement is the warning, not a colour; the lead, 12-29); then the claws come through between them, farther and farther; and then all of it */
 function claws(c: Ctx, H: ThornbarkRoom, s: Arm, face: number, k: number, t: number) {
   // (a whole hedge bulges over its own foot: there they begin farther out)
-  const G = FR.arm, whole = H.round === 1, y = (s.y0 + s.y1) / 2, ky = Math.min(K * 1.05, ((s.y1 - s.y0) * 1.25) / G.h), edge = face - (whole ? 8 : -2), out = 16 + 40 * k ** 1.5 + Math.sin(t * 50) * 1.8 * k, part = 0.24;
-  for (let i = 0; i < 3; i++) spike(c, edge + 5, y - 22 + i * 22, Math.PI + (i - 1) * 0.55, 20 + 8 * some(i + 30), 5);
-  c.save(); c.beginPath(); c.rect(edge - 90, y - 80, 92, 160); c.clip(); c.translate(edge - out, y); c.drawImage(pic!, G.x, G.y, G.w * part, G.h, 0, -G.ay * ky, G.w * part * K, G.h * ky); c.restore();
+  const G = FR.arm, R = H.row.hedge, whole = H.round === 1, y = (s.y0 + s.y1) / 2, ky = Math.min(K * 1.05, ((s.y1 - s.y0) * 1.25) / G.h), edge = face - (whole ? 8 : -2), part = 0.24, m = Math.max(0, (k - 0.3) / 0.7), out = 4 + 52 * m ** 1.2 + Math.sin(t * 50) * 1.8 * m;
+  const e = Math.min(1, k / 0.3), bend = 1 - (1 - e) ** 2 + 0.22 * Math.sin(e * Math.PI), top = s.y0 - 7;
+  // (each from where it grew: two over the hole, that hung down along it, and one under it, that lay on the ground)
+  for (const [i, x, y0, lay, stand, long] of [[0, R.x + 6, top - 25, 1.75, 3.35, 60], [1, R.x + 9, top, 1.45, 2.95, 66], [2, R.x + 7, s.y1 - 9, -1.75, -2.8, 50]] as const) spike(c, x - 5 * bend, y0, lay + (stand - lay) * bend + Math.sin(t * (30 + i * 5) + i * 2) * (0.05 + 0.13 * k), long * (0.7 + 0.3 * bend), 9);
+  if (m > 0) { c.save(); c.beginPath(); c.rect(edge - 90, y - 80, 92, 160); c.clip(); c.translate(edge - out, y); c.drawImage(pic!, G.x, G.y, G.w * part, G.h, 0, -G.ay * ky, G.w * part * K, G.h * ky); c.restore(); }
 }
 /** the shadow of a hand and an arm on the floor, its tip at `tip`; `dir` -1: it comes from the right */
 function shadow(c: Ctx, tip: number, from: number, floor: number, e: number, near: number, clock: number, dir: 1 | -1, claws = true) {
