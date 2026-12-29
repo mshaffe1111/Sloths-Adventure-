@@ -3,6 +3,7 @@
  * very large one, two cups. The one of smoke sits on the small chair. It looks round and sees HIM; it gets up, gives him its chair, and pushes the cup over: the visitor it was dreamt for has
  * come. He can do nothing for it and lose nothing by it; the next breath blows it all away. Not a word. (9-9's real table is the same one, without the cups.) Gray only so far.
  */
+import { bentPainted, paintSmoke, paintSmokeThing } from './bentPaint.ts'; // (ART-W6)
 type C = CanvasRenderingContext2D;
 const ease = (u: number) => { const k = Math.max(0, Math.min(1, u)); return k * k * (3 - 2 * k); };
 /** when (s from his coming): it is there; it looks round; it gets up; the cup */
@@ -15,6 +16,15 @@ export function drawSmokeTable(c: C, x: number, y: number, t: number, gone: numb
   c.save(); c.translate(x, y); c.lineCap = 'round'; c.lineJoin = 'round';
   // (each thing goes by itself, to the left and up, and thins)
   const part = (i: number, draw: () => void) => { const k = Math.max(0, g * 1.35 - i * 0.05); c.save(); c.globalAlpha = 0.8 * ease(t / TEA.comes) * Math.max(0, 1 - k * 1.1); c.translate(-330 * k * k - 40 * k, -90 * k * k + Math.sin(k * 9 + i) * 14 * k); c.rotate(-0.5 * k * k); c.scale(1 + 0.9 * k, 1 + 0.3 * k); c.fillStyle = c.strokeStyle = '#ffffff'; draw(); c.restore(); };
+  const steam = (at: number, top: number, s: number, i: number) => { c.save(); c.globalAlpha *= 0.55; c.lineWidth = 3; for (const d of [-5, 4]) { const w = Math.sin(t * 2.4 + d + i) * 5; c.beginPath(); c.moveTo(at + d * s, -top - 22 * s); c.bezierCurveTo(at + d * s + w, -top - 32 * s, at + d * s - w, -top - 38 * s, at + d * s + w * 0.6, -top - 48 * s); c.stroke(); } c.restore(); };
+  if (bentPainted()) {
+    // (in paint, ART-W6: he behind his table; he sits and dreams, looks round, gets up, holds an arm out to the chair, and takes the big one)
+    const up = ease((t - TEA.rises) / (TEA.stands - TEA.rises)), sat = ease((seat - 0.2) / 0.65), at = -104 + 116 * up + 128 * sat, foot = -40 + 6 * up - 34 * Math.sin(Math.PI * up) - 58 * sat - 44 * Math.sin(Math.PI * sat), br = Math.sin(t * 1.9);
+    part(0, () => paintSmokeThing(c, 'big', 148, 0, 1, -1)); part(1, () => paintSmokeThing(c, 'chair', -104, 0));
+    if (!empty) part(3, () => { c.globalAlpha = Math.min(1, c.globalAlpha * 1.2); c.translate(at, foot); c.scale(1 - 0.012 * br, 1 + 0.012 * br); if (sat >= 1) paintSmoke(c, 'sit', 0, 0, -1); else if (sat > 0) paintSmoke(c, 'fly', 0, 0, 1); else if (t < TEA.rises) paintSmoke(c, t < TEA.looks ? 'sit-shut' : 'sit', 0, 0, 1); else if (t < TEA.cup) paintSmoke(c, 'turn', 0, 0, 1); else paintSmoke(c, 'offer', 0, 0, -1); });
+    part(2, () => paintSmokeThing(c, 'table', 10, -66)); part(4, () => { paintSmokeThing(c, 'cup', 56, -73, 1.5, 1); steam(56, 71, 1.5, 1); }); const his = -12 - 28 * ease((t - TEA.cup) / 0.5); part(5, () => { paintSmokeThing(c, 'cup', his, -73, 0.86, -1); steam(his, 71, 0.86, 2); });
+    c.restore(); return;
+  }
   const chair = (at: number, w: number, seat: number, back: number, way: 1 | -1) => { c.lineWidth = w * 0.17; c.beginPath(); c.moveTo(at - way * w / 2, -back); c.lineTo(at - way * w / 2, 0); c.moveTo(at - way * w / 2, -seat); c.lineTo(at + way * w / 2, -seat); c.lineTo(at + way * w / 2, 0); c.stroke(); };
   const cup = (at: number, top: number, s: number, i: number) => { c.beginPath(); c.moveTo(at - 11 * s, -top - 17 * s); c.lineTo(at + 11 * s, -top - 17 * s); c.quadraticCurveTo(at + 9 * s, -top, at, -top); c.quadraticCurveTo(at - 9 * s, -top, at - 11 * s, -top - 17 * s); c.fill(); c.lineWidth = 3 * s; c.beginPath(); c.arc(at + 13 * s, -top - 10 * s, 5 * s, -1.4, 1.6); c.stroke(); c.lineWidth = 2.5; for (const d of [-4, 4]) { const w = Math.sin(t * 2.4 + d + i) * 4; c.beginPath(); c.moveTo(at + d * s, -top - 22 * s); c.quadraticCurveTo(at + d * s + w, -top - 32 * s, at + d * s - w, -top - 42 * s); c.stroke(); } };
   part(0, () => chair(148, 92, 92, 236, -1));
@@ -39,6 +49,7 @@ export function drawSmokeTable(c: C, x: number, y: number, t: number, gone: numb
 }
 /** the one of smoke on foot, a little ahead of him: `x`, `y` its feet, `run` 0..1, `up` in the air. It looks the way it goes: it has not seen him */
 export function drawSmokeWalker(c: C, x: number, y: number, t: number, run: number, up: boolean, a: number): void {
+  if (bentPainted()) { c.save(); c.globalAlpha = 0.85 * a; paintSmoke(c, up ? 'fly' : run > 0.2 ? 'run' : 'stand', x, y, 1, t); c.restore(); return; }
   c.save(); c.translate(x, y - (up ? 0 : Math.abs(Math.sin(t * 11)) * 6 * run)); c.globalAlpha = 0.8 * a; c.fillStyle = c.strokeStyle = '#ffffff'; c.lineCap = 'round';
   const s = Math.sin(t * 11) * run;
   c.beginPath(); c.ellipse(0, -44, 18, 26, 0.12 * run, 0, 7); c.fill(); c.beginPath(); c.arc(7, -80, 18, 0, 7); c.fill();

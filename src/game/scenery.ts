@@ -25,7 +25,7 @@ import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
 import { drawHigh, dropHigh, highCover, highOf, highTop, highReady, type Climb } from './highBackdrop.ts';
 import { backdropStage, shownStem, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, lateStem, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
-import { hourShown, softLight, SKY_HOURS, skyHour } from './skyHours.ts'; // (ENG-W6A)
+import { hourShown, softLight, SKY_HOURS, skyHour, uprightFar } from './skyHours.ts'; // (ENG-W6A)
 import { isLean } from './lean.ts'; // (ENG-LIGHT)
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
 import { hourPart } from './hourRow.ts';
@@ -1938,6 +1938,7 @@ function drawStrip(ctx: CanvasRenderingContext2D, img: Layer, part: keyof typeof
   const iw = layerWpx(img);
   const ih = layerH(img);
   const pitch = tileW(img) * s * STRIP_FIT[part].k;
+  const up = part === 'far' && vh > vw ? uprightFar() : null; if (up) { camX = camX * up.far + up.from * pitch; par = 1; }
   const k = devScale(ctx);
   const top = snapDev(pl.top, k);
   if (stripMode === 'plan' && !(img instanceof HTMLImageElement)) return;

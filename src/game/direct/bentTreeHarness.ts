@@ -4,6 +4,7 @@
  *   'level'  9-7's sketch: up the mountain from tree to tree, each ledge out of any jump's reach. How far; nearly all the way; then the mountain breathes; a ledge no thumb
  *            alone can throw him to; and the mouth it breathes through, close by: there he lets go WITH it, as it draws in
  */
+import { TERRACES } from '../bentPaint.ts';
 import type { DirectLayout, Setting } from './lay.ts';
 import type { BentTreeRow } from '../bentTree.ts';
 
@@ -172,3 +173,6 @@ export function bentToyLayout(_s: Setting, way: string = 'level'): DirectLayout 
     }],
   };
 }
+/** ... and in its paint (ART-W6; bentPaint.ts), under a number of its own, so the gray one stays gray */
+export const BENT_PAINT_TOY = '9-82';
+export const bentPaintLayout = (s: Setting, way = 'whole'): DirectLayout => { const { gray: _gray, ...l } = bentToyLayout(s, way); return { ...l, lean: true as const, /* (the two long terraces and their steps are drawn by bentPaint.ts: 60 thick, the engine took them for ground, ran rock down under them to the foot of the view and hid the sky behind it) */ beats: l.beats.map((b) => ({ ...b, floors: b.floors?.map((q) => (q.thin === 60 ? { ...q, thin: 44, kit: true as const } : q.thin && q.thin > 60 && (q.x0 > TERRACES || q.thin < 100) ? { ...q, kit: true as const } : q)) })) }; };
