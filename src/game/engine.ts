@@ -213,7 +213,7 @@ import { LIFT_LINE, LiftAgain } from './liftAgain.ts';
 import { carryPieces, seenAfter, placePieces, piecesDrawHero, drawPieces, exitPieces, piecesGuideDangers, piecesGuideWants, piecesHoldHim, piecesHold, piecesHurt, piecesPick, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { heroLight, lightAt as veilLightAt, type VeilLight, type VeilShade } from './lightField.ts';
 import { isFalseLiana } from './vineSnake.ts';
-import type { PageCount, PieceHost, StagePiece } from './stagePiece.types.ts';
+import type { PageCount, PieceCard, PieceHost, StagePiece } from './stagePiece.types.ts';
 import { scares } from './dropTrap.ts';
 import { drawTraps, warmTrapArt } from './castArt.ts';
 import { KitPlay, type KitHost, type WantThing } from './puzzlePlay.ts';
@@ -299,7 +299,7 @@ import { bossDefForLevel } from './bossDefs.ts';
 import { hitLabel, hitsLeft } from './bossHits.ts';
 import { drawBossOverDark, drawGroundCues } from './bossCues.ts';
 import { prowlerGlow } from './lairProwler.ts';
-import { baseScale, bossViewWidth, bossViewX, frameWide as frameWideOf, frameWideEase, GIANT_FRAME, keepInView } from './bossCamera.ts';
+import { baseScale, bossViewWidth, bossViewX, frameWide as frameWideOf, frameWideEase, GIANT_FRAME, keepInView, nearLimits } from './bossCamera.ts';
 import { fadeShove, gustPush, makePillars, PILLAR, screechShove, type SkyPillar } from './sovereignFight.ts';
 import { CHIME_POSTS, chimeAngle, drawBackCue, drawChimePost, drawScreechCue, setSovereignPillars } from './sovereignArt.ts';
 import { maxHearts } from './secret.ts';
@@ -466,6 +466,8 @@ export interface GameEngineCallbacks {
   onPieceWords?: (text: string | null) => void;
   /** the small windows a piece has at the top (StagePiece.windows), or null */
   onWindows?: (w: PageCount | null) => void;
+  /** a guardian's card (GuardCard.tsx, StagePiece.endCard), its `head` in css px, and null when it goes */
+  onCard?: (c: PieceCard | null) => void;
   onBossUpdate?: (info: { name: string; hp: number; maxHp: number; phase: number; hits?: number; color?: string; entering?: boolean } | null) => void;
   /** Meeca's stage: its title card or its ending is up (the HUD steps aside), or not; or a level's own ending (StagePiece.ending) */
   onCinematic?: (on: boolean) => void;
@@ -1106,7 +1108,7 @@ export class GameEngine {
       e.camFocus = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
     },
     frame: (b) => {
-      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.still ? { still: b.still } : {}), ...(b.rate ? { rate: b.rate } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
+      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.still ? { still: b.still } : {}), ...(b.rate ? { rate: b.rate } : {}), ...(b.near ? { near: b.near } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
     },
     clear: () => {
       e.camClear = true;
@@ -1180,6 +1182,7 @@ export class GameEngine {
     get steer(): -1 | 0 | 1 { return e.inputGrace > 0 ? 0 : e.input.state.left ? -1 : e.input.state.right ? 1 : 0; },
     get thumb(): boolean { const s = e.input.state; return (e.input.touchesDown ?? 0) > 0 || s.left || s.right || s.up || s.down || s.jumpHeld || !!s.hold; }, // (ENG-W6BASKET)
     get flick(): -1 | 0 | 1 { return e.flicked; },
+    get tug(): boolean { return e.tugged || (e.inputGrace <= 0 && e.input.state.down); }, // (ENG-W89)
     get pull(): boolean { return e.pulled || (e.inputGrace <= 0 && e.input.state.down); },
     get flicked() { return e.gameTime - e.flickedAt; }, // [ENG-W5F]
     get held() { return e.pieceThumb; }, // (ENG-W5E)
@@ -1541,7 +1544,7 @@ export class GameEngine {
   private flicked: -1 | 0 | 1 = 0;
   private flickWas = false;
   private flickSeen = 0;
-  private pulled = false;
+  private pulled = false; private tugged = false; private tugsSeen = 0;
   /** [ENG-W9FIRE] he is down because a thumb pulled (pullThumb.ts) */
   private readonly pullDuck = newPullDuck();
   /** off a climb's top to its one ledge (vaultDir): the bare side, while what his thumb kept from the climb is no push that way: a side held
@@ -2326,7 +2329,7 @@ export class GameEngine {
     // the stage ended the normal way (cleared, restarted, left): nothing to come back to
     clearFlag();
     if (this.quietPlaces) sound.quietPlace(false);
-    this.stepWords(null, null);
+    this.stepWords(null, null, null);
     if (this.hears) { sound.tuneShare(1); sound.ownAir(null); this.hears = false; }
     if (this.currentStage.bells) sound.cutFarBell(); // (ENG-W6MUD)
     if (this.currentStage.faces) sound.cutBreath(); // (ENG-W6MUD)
@@ -2794,7 +2797,7 @@ export class GameEngine {
     if (p.swim?.open) this.input.inCover = true;
     // (ENG-W7HEAD: and riding, leaning with one thumb, a slide down of the other ducks him)
     for (const q of this.pieces) if (q.ducks?.()) this.input.inCover = true;
-    { const s = this.input.state, on = s.jumpPressed || s.kickPressed, way = (s.kickPressed && s.kickDir) || s.jumpLean || s.jumpSlant || (s.left ? -1 : s.right ? 1 : 0) || p.facing; this.flicked = on && !this.flickWas ? (way < 0 ? -1 : 1) : 0; this.flickWas = on; this.input.readFlicks = this.pieces.some((q) => q.wantsFlicks); const f = this.input.flicks; if (f && f.n !== this.flickSeen) { this.flickSeen = f.n; this.pulled = !!f.down; this.flicked = f.down ? 0 : f.way || ((s.left ? -1 : s.right ? 1 : p.facing) < 0 ? -1 : 1); } else this.pulled = false; } // (ENG-W6BASKET)
+    { const s = this.input.state, on = s.jumpPressed || s.kickPressed, way = (s.kickPressed && s.kickDir) || s.jumpLean || s.jumpSlant || (s.left ? -1 : s.right ? 1 : 0) || p.facing; this.flicked = on && !this.flickWas ? (way < 0 ? -1 : 1) : 0; this.flickWas = on; this.input.readFlicks = this.pieces.some((q) => q.wantsFlicks); this.input.readTugs = this.pieces.some((q) => q.wantsTugs); this.tugged = this.input.tugs !== undefined && this.input.tugs !== this.tugsSeen; this.tugsSeen = this.input.tugs; const f = this.input.flicks; if (f && f.n !== this.flickSeen) { this.flickSeen = f.n; this.pulled = !!f.down; this.flicked = f.down ? 0 : f.way || ((s.left ? -1 : s.right ? 1 : p.facing) < 0 ? -1 : 1); } else this.pulled = false; } // (ENG-W6BASKET)
     for (const q of this.pieces) if (q.stops?.()) this.inputGrace = Math.max(this.inputGrace, 0.05); // (ENG-W7SENTRY)
     // on a trunk, a liana or a rope nothing carries him: what he does when he lets go is his own
     if (p.climbing || p.isVineSwinging || p.hanging || p.swim?.open) this.airDrive = newAirDrive();
@@ -5745,7 +5748,7 @@ export class GameEngine {
     if (inp.punchCancel) {
       inp.punchCancel = false;
       if (this.atkQueue?.want === 'punch') this.atkQueue = null;
-      if (this.atk?.want === 'punch' && this.atk.t < this.atk.move.startup) this.atk = null;
+      if (this.atk?.want === 'punch' && this.atk.t < this.atk.move.startup) { this.atk = null; this.tapTaker()?.tapUndone?.(); }
     }
     let want: AttackWant | null = null;
     if (inp.megaPunchPressed && !this.handsFull /* (ENG-W6LEAF) */) want = 'mega';
@@ -5798,7 +5801,7 @@ export class GameEngine {
         // (a jump kick ends the moment he lands if another press is waiting: it used to play on along the ground and swallow the punch)
         this.atkQueue = null;
         if (a) this.endAttack();
-        this.startAttack(q.want, q.face);
+        this.startAttack(q.want, q.face); this.tapTaker()?.tapBegins?.(q.want);
       }
     }
     this.syncAttackPose();
@@ -7604,7 +7607,7 @@ export class GameEngine {
   private lineThings: readonly LaidThing[] = [];
   /** the find it hides in a Hush Fern (wayside.ts fernFind) */
   private lineFern: string | undefined;
-  private damagePlayer(amount: number, fromX?: number, hold = false, by: HurtThing | null = null) {
+  private damagePlayer(amount: number, fromX?: number, hold: boolean | 'stands' = false, by: HurtThing | null = null) {
     const p = this.player;
     if (this.isGameOver || p.invincibleTimer > 0 || this.stompGrace > 0) return;
     if (this.w5?.miss('hurt')) return; // ENG-W5H (in a one-screen room a hurt is a miss: back at its door, no heart)
@@ -7620,14 +7623,14 @@ export class GameEngine {
     if (!(this.claw && this.claw.mode !== 'under' && this.clawRoots.find((r) => r.id === this.claw!.root)?.tap)) this.letGoOfRope(0.6);
     // (on the moss: no knock-back, the slide slows, MOSS.hurtKeep; the lead's ruling, 12-15)
     if (this.mossRide) this.mossRide.v *= MOSS.hurtKeep;
-    else {
+    else if (hold !== 'stands') { // (PieceHurt.hold 'stands': nothing struck him, and his legs are his own, ENG-W89)
     p.vy = -PHYS.hurtKnockV;     // small knockup
     // away from what hit him: it used to push him away from where he FACED, so a hit from behind threw him back into the foe, which
     // hit him again as soon as the 1.2 s of safety ran out (play-testers, 2026-10-25)
     // (a hurt that holds him, PieceHurt.hold: straight up and back down where he stood)
     p.vx = hold ? 0 : knockDir(p.x, p.facing, fromX) * 180;
     }
-    this.airDrive = newAirDrive();
+    if (hold !== 'stands') this.airDrive = newAirDrive();
     this.offTopEnd();
     this.camera.trauma = Math.min(1.0, this.camera.trauma + 0.5);
     sound.playPlayerHurt();
@@ -8915,7 +8918,7 @@ export class GameEngine {
     if (!fb && was === 1) return;
     const upright = this.viewCssH > this.viewCssW;
     // (the USUAL view's size and band: what it shows at wide 1; the view now is `was` times that)
-    const want = fb ? frameWideOf((this.camera.viewportWidth - Math.abs(this.camFree.side)) / was, this.camera.viewportHeight / was, (upright ? HUD_BAND.port : HUD_BAND.land) / this.zoom / was, Math.min(FRAME_FOOT, this.camFree.foot), fb) : 1;
+    const want = fb ? frameWideOf((this.camera.viewportWidth - Math.abs(this.camFree.side)) / was, this.camera.viewportHeight / was, (upright ? HUD_BAND.port : HUD_BAND.land) / this.zoom / was, Math.min(FRAME_FOOT, this.camFree.foot), fb, fb.near && !upright ? nearLimits(this.zoom * was, this.viewCssH) : undefined) : 1; // (ENG-W6HERD: near)
     this.frameWide = frameWideEase(was, want, dt, fb?.rate);
     if (this.frameWide === was) return;
     // (the view opens about him: where he is on the screen holds as it widens, as the swing's does)
@@ -10846,7 +10849,7 @@ export class GameEngine {
       setHeroPoolOff(this.pieces.some((q) => q.ownAir));
       const hills = openRock() ? stripsInkFoot(world.id, this.camera.y, vh, stripVh) : 0, down = hills && hills < vh ? (hillsFoot(this.platforms, this.camera.x, this.camera.y, vw, vh, hills) - hills) / (vh - hills) : 0; // (ENG-W6LEAF: openRock.ts)
       if (this.heroCarried || down > 0) letBackdropDown(this.pieces.reduce((k, q) => Math.max(k, this.heroCarried ? q.backdropLow?.(this.pieceHost) ?? 0 : 0), down), world.id, this.camera.y, vh, stripVh); // (ENG-W6LEAF: open air under a flight)
-      renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh, true);
+      renderScenery(ctx, world.id, this.camera.x - shakeX + this.pieces.reduce((k, q) => k + (q.drifts?.() ?? 0), 0) /* (DIRECT-64) */, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh, true);
       letBackdropDown(0);
       setBackdropTravel(null);
       setBackdropStop(Infinity);
@@ -13527,9 +13530,14 @@ export class GameEngine {
   /** the words a piece has up now (StagePiece.words) */
   private pieceWords: string | null = null;
   private windows = '';
-  private stepWords(to = this.pieces.find((q) => q.words)?.words?.() ?? null, w = this.pieces.find((q) => q.windows)?.windows?.() ?? null) {
+  private cardUp = '';
+  private stepWords(to = this.pieces.find((q) => q.words)?.words?.() ?? null, w = this.pieces.find((q) => q.windows)?.windows?.() ?? null, c = this.pieces.find((q) => q.endCard)?.endCard?.() ?? null) {
     if (to !== this.pieceWords) this.callbacks.onPieceWords?.((this.pieceWords = to));
     const key = w ? `${w.rounds} ${w.round} ${w.need} ${w.read} ${w.glows}` : ''; if (key !== this.windows) { this.windows = key; this.callbacks.onWindows?.(w); }
+    if (!c && !this.cardUp) return;
+    // (his head in css px, to the next 24: it is set anew where the phone is turned or the view still moves, and not for a breath)
+    const k = this.viewCssW / this.camera.viewportWidth, on = (v: number) => Math.round((v * k) / 24) * 24, h = c?.head, head = h ? { x0: on(h.x0 - this.camera.x), x1: on(h.x1 - this.camera.x), y0: on(h.y0 - this.camera.y) } : null, at = c ? `${c.big} ${head ? `${head.x0} ${head.x1} ${head.y0}` : ''}` : '';
+    if (at !== this.cardUp) { this.cardUp = at; this.callbacks.onCard?.(c && { ...c, head }); }
   }
   private stepQuietPlace(dt: number) {
     const s = this.quietPlaces!, was = s.inside, r = stepQuiet(this.currentStage.quiet!, s, { x: this.player.x, moments: this.moments }, dt);

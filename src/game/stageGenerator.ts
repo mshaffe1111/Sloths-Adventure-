@@ -334,6 +334,8 @@ export interface GeneratedStage {
   dream?: import('./dream.ts').DreamLaid;
   /** the wood of the Night-Wing Monarch (monarch.ts; direct/lay.ts Beat.monarch, run by pieces/monarchPiece.ts; DIRECT-65) */
   monarch?: ReadonlyArray<import('./monarch.ts').MonarchRow>;
+  /** a guardian met, not fought (guardian.ts; direct/lay.ts Beat.guardian, run by pieces/guardianPiece.ts; ENG-W6HERD) */
+  guardian?: import('./guardian.ts').GuardianRow;
   /** the level check's alone (hallView.ts): the shut doors of those halls */
   hallDoors?: import('./puzzleCheck.ts').KitWall[];
   /** the laid cracked tiles (crackTile.ts; direct/lay.ts Beat.cracks, run by pieces/crackPiece.ts) */
