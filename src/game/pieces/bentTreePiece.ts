@@ -310,7 +310,7 @@ export class BentTreePiece implements StagePiece {
       this.pull = pullOf(T.dx, T.dy, p.facing, T.full(T.dx, T.dy));
       // (a thumb that was down before he sat counts from now: the tree goes to it, it does not jump)
       if (this.pull && this.t < 0.2) this.pull.k *= this.t / 0.2;
-      if (r.bed && !this.moved.has(r) && this.softly(dt, host, r, this.pull?.k ?? 0)) return;
+      if (r.bed && !this.moved.has(r) && this.jerked(dt, host, r, this.pull?.k ?? 0)) return;
       this.sit(host, this.pull ? withBreath(this.pull, b, r.old, this.took, tired, r.lean) : this.free(host, r));
       // (it presses his tree: the wood is heard)
       const press = Math.abs(b) > 0.4 && (!r.old || this.took);
@@ -345,7 +345,7 @@ export class BentTreePiece implements StagePiece {
     p.vx = this.v.vx + Math.sign(this.v.vx) * PHYS.airStop * dt;
   }
   /** the one asleep round its foot: is it bent too fast? Then it stirs, and the tree slips out of his hand (true) */
-  private softly(dt: number, host: PieceHost, r: BentTreeRow, k: number): boolean {
+  private jerked(dt: number, host: PieceHost, r: BentTreeRow, k: number): boolean {
     // (smoothed: a glass tells of a slow finger in little jumps)
     const more = (k - this.felt) * Math.min(1, dt * 8); this.felt += more;
     this.stir = Math.max(0, this.stir + (this.t < 0.3 ? 0 : Math.max(0, more - SOFT.rate * dt)) - (more > SOFT.rate * dt ? 0 : SOFT.calms * dt));

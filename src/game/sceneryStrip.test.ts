@@ -65,3 +65,13 @@ test('upright, a far strip without a painted sky is drawn just large enough to r
   // sideways nothing changes: the far strip already reaches the top
   assert.equal(farScale(null, 390, 390 / 720, 0), 390 / 720);
 });
+
+test("while a painted world's strips are still coming, the plain sky in their place has the hour the level shows: World 8's night is blue from top to foot, never its look's rose (ENG-W6HERD, the lead 12-26)", async () => {
+  const { standInSky } = await import('./scenery.ts'), look = { sky: ['#0b1238', '#1d3470', '#74559a', '#f0a088'] } as Parameters<typeof standInSky>[0], rgb = (c: string) => [1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16));
+  for (const c of standInSky(look, 'w8night')) { const [r, g, b] = rgb(c); assert.ok(b > g && g > r, c); }
+  // (every hour of World 8 that a level shows and that is not its look's own rose, 12-27: 8-9's gray wood opened under a pink sky on a slow line; a new one without colours of its own is red here)
+  const { FAR_BY_STAGE } = await import('./stageBackdrops.ts');
+  for (const stem of new Set(Object.values(FAR_BY_STAGE[8]))) if (!['w8sunset', 'w8dawn'].includes(stem)) for (const c of standInSky(look, stem)) { const [r, g, b] = rgb(c); assert.ok(Math.max(g, b) >= r, `${stem}: ${c} is rose`); }
+  assert.notDeepEqual(standInSky(look, 'a new hour'), standInSky(look, 'w8gray'), 'planted: a set without colours of its own has the look\'s, and its foot is rose'); assert.ok(rgb(standInSky(look, 'a new hour')[1])[0] > rgb(standInSky(look, 'a new hour')[1])[2]);
+  for (const other of ['w8sunset', 'w1', 'w5']) assert.deepEqual(standInSky(look, other), ['#0b1238', '#f0a088'], `${other}: as it was`);
+});

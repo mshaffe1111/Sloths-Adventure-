@@ -1,0 +1,24 @@
+Planted against beats 1 and 3 (17, one at a time, in a side copy of 3378c0510e; firstSleep.test.ts):
+RED   he does not catch the stem | no tip may come in over it, from the first moment to the far side
+RED   one who only stands by it is put to sleep | nobody is put to sleep there who has not taken hold: stopping beside it, or a th
+RED   it answers under the start card | normal: nobody touches anything: he sees the evening first, then sleeps, and wak
+RED   the level does not open with him on it | normal: nobody touches anything: he sees the evening first, then sleeps, and wak
+RED   a push back does not free him | off it again: a push back sets him on the ledge, a flick throws him off over the
+RED   a flick does not throw him off | one who flicks himself off it falls soft, is led back, catches it again and goes
+RED   a push back drops him past the edge | off it again: a push back sets him on the ledge, a flick throws him off over the
+RED   he falls in the black | the flower at the brink: he hangs out over the drop for as long as a thumb is on
+RED   the painted grip stays on him as he walks | the flower at the brink: he hangs out over the drop for as long as a thumb is on
+RED   tips may come in over it | no tip may come in over it, from the first moment to the far side
+RED   Dot says her word after a miss too | at the second Dot has one word for whoever jumped at it, once, and none for one 
+RED   she says it every time | at the second Dot has one word for whoever jumped at it, once, and none for one 
+RED   a missed hole does not wait | a miss: he looks back the way he has to go; and on the same road again he waits 
+RED   every hole waits after a miss | a miss: he looks back the way he has to go; and on the same road again he waits 
+RED   he looks the wrong way after a miss | a miss: he looks back the way he has to go; and on the same road again he waits 
+RED   the gap lesson is taught there | the lesson for a gap ("Flick up to hop up or over.") is never taught at one cros
+RED   he hangs over the ledge, not the drop | a child who pushes on at once only hangs further out; the moment the thumb goes,
+
+The built page by real touches (tools/testlink/firstplay.mjs):
+upright: to the end; over the first gap at 15.1 s, the second at 36.0; no page error
+sideways: to the end; over the first gap at 15.2 s, the second at 36.5; no page error
+sideways, a thumb from the first second: to the end; over the first gap at 18.0 s, the second at 39.1; no page error
+upright, a thumb from the first second: to the end; over the first gap at 18.0 s, the second at 38.9; no page error

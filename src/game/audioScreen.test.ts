@@ -146,3 +146,16 @@ test('and once the story is over, the next screen puts the music back to full', 
   const level = story.at(70);
   assert.ok(level > 0.95, `10 s after the title came up the story's music level is ${level.toFixed(2)}`);
 });
+
+test('THE LULLABY (StagePiece.music): the stage\'s own piece gives way to it once; paused and played on it stays; begun again, left, or in another stage the stage\'s music is back', () => {
+  const c = (sound as unknown as { c: { setScene(id: string, o?: object): void } }).c, was = c.setScene, ids: string[] = []; c.setScene = (id) => { ids.push(id); };
+  const last = () => ids[ids.length - 1], L = 'score_meeca';
+  try {
+    sound.screen('playing', 8, false, '8-8', 1, 0); const own = last(); assert.notEqual(own, L); sound.lullaby(false); assert.equal(ids.length, 1, 'nothing to say, nothing done');
+    sound.lullaby(true); assert.equal(last(), L); sound.lullaby(true); sound.lullaby(true); assert.equal(ids.length, 2, 'asked for on every tick, begun once');
+    sound.screen('paused', 8, false, '8-8', 1, 0); sound.screen('playing', 8, false, '8-8', 1, 0); assert.equal(last(), L, 'paused in it');
+    sound.lullaby(false); assert.equal(last(), own, 'begun again: a new piece says no');
+    sound.lullaby(true); sound.screen('stage_clear', 8, false, '8-8', 1, 0); const n = ids.length; sound.lullaby(true); assert.ok(ids.length === n, 'over: it asks no more'); sound.screen('playing', 8, false, '8-9', 1, 0); assert.notEqual(last(), L, 'another stage');
+    sound.lullaby(true); sound.screen('world_map', 8, false); assert.notEqual(last(), L); sound.screen('playing', 8, false, '8-8', 1, 0); assert.equal(last(), own);
+  } finally { c.setScene = was; }
+});

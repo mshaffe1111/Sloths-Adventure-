@@ -228,6 +228,45 @@ test('rolling: the shortest tap (one frame), pressed in time, clears a nut at a 
   assert.ok(held >= 4 && held > tap, `a three-frame hop: ${held}`);
 });
 
+// (the lead, 12-25: a slower nut is under him longer. At 0.8 of Normal's pace Easy had 2.3 steps to be right in on the spot, Normal 5.1. PLANTED:
+//  the nut at that pace again, or his body as big as on Normal: red)
+test('rolling: Easy has more moments to hop a nut in than Normal, on the spot, at a walk and at a full run, by the shortest flick and by the button\'s hop', () => {
+  /** in how many steps before it reaches him a press clears it, over four distances (`holdMs`: the button's hop; unset: a flick) */
+  const steps = (easy: boolean, how: 'spot' | 'walk' | 'run', holdMs?: number): number => {
+    let ok = 0;
+    for (const off of [0, 3.1, 6.3, 9.1]) {
+      const play = (pressAt: number): number => {
+        const { r, piece } = world([{ ...NUT, speed: 140 }], { easy });
+        r.useRealInput(holdMs, true);
+        r.stand((how === 'spot' ? NUT.dropX - 330 : 700) + off, Y);
+        r.safe = false;
+        r.p.invincibleTimer = 0;
+        for (let i = 0, k = -1; i < 30 * 14; i++) {
+          const h = piece.list[0];
+          if (h.phase === 'down') k++;
+          const on = how === 'run' || (how === 'walk' && r.p.vx < 140) || (how === 'spot' && h.phase === 'wait');
+          r.frame({ ...(on ? { right: true } : {}), ...(k === pressAt && k >= 0 ? { press: true, jump: true } : {}) });
+          if (h.spent) return k;
+          if (h.phase === 'down' && h.x - r.p.x < -60) return -1;
+        }
+        return -1;
+      };
+      const at = play(-9);
+      assert.ok(at > 0, 'left alone it touches him');
+      for (let k = Math.max(0, at - 24); k <= at; k++) if (play(k) < 0) ok++;
+    }
+    return ok / 4;
+  };
+  try {
+    for (const how of ['spot', 'walk', 'run'] as const) for (const ms of [undefined, 80]) {
+      const n = steps(false, how, ms), e = steps(true, how, ms);
+      assert.ok(e > n, `${how}, ${ms ? 'the button' : 'a flick'}: ${e} steps on Easy, ${n} on Normal`);
+    }
+  } finally {
+    setDifficulty('normal');
+  }
+});
+
 test('rolling: a hazard whose run-in holds a rock he must hop, or a gap, is refused by name', () => {
   const floor = { x: 0, y: 500, width: 4000, height: 400, type: 'solid' as const };
   assert.deepEqual(rollGroundProblems([NUT], [floor]), []);

@@ -1,0 +1,27 @@
+floorsee.mjs 5-8,5-9,5-5 on J9 852382d716d0e8028e383bc7c2d853fd9595ce81, tool 6d3cfb621e, 12-23
+LOOK 5-8 upright normal x 25181 to 25413, y 828, moss_stone solid #85 with 0.53, under its top: protoArt.ts drawGroundChunks 55%
+5-8 upright normal 201 stretches of 183 solids, 2 shut and not judged, 513 s
+LOOK 5-8 upright easy x 11880 to 12216, y 1460, branch solid #42 with 0.59, under its top: protoArt.ts drawBranchArt 74%
+LOOK 5-8 upright easy x 22253 to 22293, y 1238, moss_stone solid #74 with 0.19, under its top: w5MoonLook.ts put 81%
+LOOK 5-8 upright easy x 25181 to 25413, y 828, moss_stone solid #88 with 0.53, under its top: protoArt.ts drawGroundChunks 55%
+5-8 upright easy 212 stretches of 176 solids, 2 shut and not judged, 608 s
+LOOK 5-8 sideways normal x 25181 to 25413, y 828, moss_stone solid #85 with 0.57, under its top: protoArt.ts drawGroundChunks 54%
+5-8 sideways normal 201 stretches of 183 solids, 2 shut and not judged, 617 s
+LOOK 5-8 sideways easy x 22253 to 22293, y 1238, moss_stone solid #74 with 0.17, under its top: w5MoonLook.ts put 79%
+LOOK 5-8 sideways easy x 25181 to 25413, y 828, moss_stone solid #88 with 0.57, under its top: protoArt.ts drawGroundChunks 54%
+5-8 sideways easy 212 stretches of 176 solids, 2 shut and not judged, 737 s
+LOOK 5-9 upright normal x 1213 to 1237, y 5587, kit solid #10 seen 0.45, under its top: scenery.ts layHaze 55%
+5-9 upright normal 131 stretches of 108 solids, 5 shut and not judged, 417 s
+LOOK 5-9 upright easy x 1213 to 1237, y 5587, kit solid #10 seen 0.55, under its top: w5ChairsWood.ts drawWood 55%
+5-9 upright easy 134 stretches of 111 solids, 3 shut and not judged, 381 s
+LOOK 5-9 sideways normal x 1213 to 1237, y 5587, kit solid #10 seen 0.50, under its top: scenery.ts layHaze 50%
+LOOK 5-9 sideways normal x 4791 to 4815, y 3159, kit solid #51 seen 0.56, under its top: w5Art.ts drawW5Part 50%
+5-9 sideways normal 131 stretches of 108 solids, 5 shut and not judged, 472 s
+5-5 upright normal 95 stretches of 66 solids, 0 shut and not judged, 227 s
+LOOK 5-9 sideways easy x 1213 to 1237, y 5587, kit solid #10 seen 0.39, under its top: scenery.ts layHaze 61%
+LOOK 5-9 sideways easy x 4791 to 4815, y 3209, kit solid #52 seen 0.56, under its top: w5Art.ts drawW5Part 50%
+5-9 sideways easy 134 stretches of 111 solids, 3 shut and not judged, 451 s
+5-5 upright easy 100 stretches of 66 solids, 0 shut and not judged, 232 s
+5-5 sideways normal 95 stretches of 66 solids, 0 shut and not judged, 245 s
+5-5 sideways easy 100 stretches of 66 solids, 0 shut and not judged, 262 s
+PASS

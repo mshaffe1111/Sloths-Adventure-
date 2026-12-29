@@ -10,11 +10,13 @@ import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { isLaidClimb, modelPlayed, routeSeconds } from './climbTime.ts';
 import { MODEL_TYPICAL, modelStage } from './stageTime.ts';
 
-const build = (id: string) => {
+/** the second layout asked: any roll but the first */
+const SECOND = 101;
+const build = (id: string, layout: number | null = null) => {
   const l = generateAllLevels().find((x) => x.id === id);
   assert.ok(l, id);
-  setLayoutVariant(null);
-  return generateStage(l);
+  setLayoutVariant(layout);
+  try { return generateStage(l); } finally { setLayoutVariant(null); }
 };
 
 test('asPlayed turns the played stages on for its call only: off after it returns, off after it throws, and a browser is unchanged', () => {
@@ -62,16 +64,20 @@ test('a laid climb is timed along its route, not as a second: every played climb
 });
 
 test('the route model agrees with the old chain model on the old builder\'s own climbs: within 10% each, and reads short on average', () => {
-  const errs: number[] = [];
-  for (const l of generateAllLevels().filter((x) => x.objectiveType === 'ascent')) {
-    const st = build(l.id);
+  const errs: number[] = [], drawn = new Set<string>();
+  // (each climb in the layout the game's list names first, and in a second one, a roll of the computer's: World 8's levels are being laid by hand, 12-26, and one a climb gave fewer than this wants. The same
+  //  bar, more climbs; the lead's ruling, 12-26)
+  for (const l of generateAllLevels().filter((x) => x.objectiveType === 'ascent')) for (const v of [null, SECOND]) {
+    const st = build(l.id, v);
     if (!st.meta?.ascentChain?.length) continue;
+    drawn.add(JSON.stringify(st.platforms));
     const fight = st.enemies.reduce((a, e) => a + (e.type === 'eagle' ? 0 : MODEL_TYPICAL.fightGround), 0);
     const err = (routeSeconds(st, MODEL_TYPICAL) + fight) / modelStage(st, MODEL_TYPICAL).total - 1;
-    console.log(`ROUTE vs CHAIN ${l.id}: ${(100 * err).toFixed(1)}%`);
+    console.log(`ROUTE vs CHAIN ${l.id}${v === null ? '' : ` layout ${v}`}: ${(100 * err).toFixed(1)}%`);
     errs.push(err);
   }
-  // (seven are left since World 7's three were laid by hand, 12-24: every ascent the old builder still makes)
+  assert.equal(drawn.size, errs.length, 'no climb is counted twice: every one is another');
+  // (seven were left when World 7's three were laid by hand, 12-24: every ascent the old builder still makes)
   assert.ok(errs.length >= 7, `old climbs: ${errs.length}`);
   const mean = errs.reduce((a, b) => a + b, 0) / errs.length;
   console.log(`ROUTE vs CHAIN: n ${errs.length}, mean ${(100 * mean).toFixed(1)}%, worst ${(100 * Math.max(...errs.map(Math.abs))).toFixed(1)}%`);

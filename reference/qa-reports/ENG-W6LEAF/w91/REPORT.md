@@ -1,0 +1,169 @@
+# 9-1 Pepper Air, finished for the first look (ENG-W6LEAF, Sun 12-27)
+
+**Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. Not in `direct/world9.ts`, no pull request. Main e99c7d561 is in.
+
+## Last state of Sunday (10:42 PM): the wall, the pair, her back, the pull
+**Read this first tomorrow. OPEN:**
+1. **The one to be fetched (x 10940 to 11705):** the late hand stood 40 s and 48 s there in 2 of 8 whole plays (12 at most in the others). The second of them, sideways, had not reached the door after 200 s (x 18354). Cause not looked for.
+2. **`dressUse.test.ts` is red on this branch, rightly:** w9rose ships and no level stands in it yet. It turns green when 9-1 is laid in `direct/world9.ts` under w9rose. Do not touch the test. Whoever takes the shared commits before that gets the same red.
+3. **The whole suite has not run on this state.** On f8cac8117 I stopped it at 3619 tests: one red, the one above.
+4. The child's hand is over the stairs in 4 s now. That may be too easy for so late a place: `three.gives` 1.8 is the number.
+5. w9ash and w9night with whole rock tops: `python3 tools/art/w9/wholetops.py w9ash2` (or w9night2) makes the picture, together with the level that stands in it; the names are known to paintedBackdrops.ts already.
+6. The game's version is 0.10.29 (main 4b212821e is in). Words, finds, pictures and the two lines in world9.ts are still to do.
+
+**What changed since f8cac8117:**
+- **The wall (x 7610).** Old and rare, neither the kept pull nor the help I took away: with a stick almost burnt up he plants a tiny tree in the middle of the last earth, she lies down in its shade over all the rest, and he only bounces on her. Set up on purpose it held the hand on 66257dd7e just the same. Now after eight landings on her she rolls half her length back and the earth is free. And the bed before it reaches as far as he comes down off the rock (he flew over it).
+  From the rock on, five plays each, seconds: upright late 9, 12, 15, 11, 12; child 15, 15, 15, 15, 17; sideways late 12, 12, 13, 12, 12; child 15, 16, 16, 15, 14. Out of the trap itself, ten plays: 6 to 27.
+- **The pair on the stairs.** Two full throws are enough; who comes down on an empty one has both draw a deep breath, and then all of her throws; who falls between them twice sees the first roll up to the second. Alone: late 10 to 13, child 4. In whole plays 28 to 38 s remained, and that was my test hand: thrown over the wall it steered back. Mended, 15 and 12.
+- **Her back** is closed as she rolls (22). **The pull before the hop** is kept 0.8 s. **The cloud's** small step left of the volcano is gone.
+- **Sideways before the two high walls** the view stands 115 px higher (a level's own data, `landUp`): the flag is in the picture (20).
+
+**Whole plays on the last code, painted page, real touches:** upright late 187 and 183 s, child 153; sideways late 185, and once NOT OUT in 200 (see 1). One line older: sideways child 176, upright late on Easy 150. 148 tests of what I touched, tsc, generality, artcheck, greencheck, stripink PASS; draw check 9-91 and 9-92 PASS (one line older).
+
+---
+
+## After READ-2 (Sunday, 8:11 to 8:53 PM): the lead's seven points of 8:02 PM
+1. **The loose eye** turns with her now (stickArt.ts drawBellyTurned): it was drawn where it is when she lies still.
+2. **The far landscape** ends exactly at the lowest ground in sight, in every frame. It followed him with a lag, and that lag was the smeared strip.
+3. **The big cloud** has an edge. The cut was in the painting: `w9rose` has a sky of its own (tools/art/w9/wholesky.py).
+4. Bellies, pale strips, rock tops: see below, in since db67e0d02.
+5. **The hanging rock** breaks off in stone columns. **The tree at an edge:** its shade, its roots and the earth itself stay on the rock.
+6. **A pull up to 0.4 s before the hop** counts like one after it. A flick alone does not.
+7. **On Normal a held thumb stops at two places now**, on Easy it goes through as before (6 of 6 tries each, engine): a gap behind the rock (as wide as the one before it, soft earth in it), and a step on the last rock (as high as the one in the field, fresh sticks right before it). No heart, no heat, nothing new to learn. For that one help is gone on Normal: he pushed the stick in by himself after four landings on the same spot. Who has done it three times himself is told again instead: "Pull down. Higher!"
+
+Shared drawing: `2cf1ac0ce` after `4a2a29152`, both on main alone. Live levels as before: the test over every stage finds none that has it.
+
+**CHECKED, painted page, real touches, all out:** upright late 196 s, child 160; sideways late 181, child 151; sideways late on Easy 166. The level is 640 px longer. Pictures from the top of every ride, both ways up (16, 17). 145 tests of what I touched, tsc, generality, artcheck, stripink PASS, draw check 9-91 and 9-92 PASS. greencheck was red over the two leaves on his stick: real paint, named in greenknown.json.
+**What I do not trust:** the late hand stood 32 and 33 s at the pair on the stairs in two of its plays (28 at most before). Sideways at the two high walls bare rock still fills half the picture (READ-2's still 07): not touched.
+**NOT CHECKED:** a real child, a phone, the turned phone on this state, the whole suite on this state.
+
+Pictures: 16 upright and 17 sideways from the top of the rides, 18 READ-2's stills before and after, 19 the two new places.
+
+## The shared drawing and the belly (Sunday, 7:20 to 8:10 PM)
+**`4a2a29152` is one commit on main alone**: any World 9 branch takes it with `git cherry-pick 4a2a29152`. Tried on ENG-W9FIRE's 88bd5f34a and ENG-W5D's 7bd9cd4f1: goes in without a conflict.
+- In every World 9 level that is laid, without the level knowing: both sides of a rock are torn (no pale strip, no wall's picture 14 px out), a low place has no gray box, the hills go down to the lowest ground in sight. `openRock.ts`; `lit: true` and my piece's own hills are gone.
+- `w9rose`: World 9's dawn with a middle strip whose rock and trees are whole to their tops. 9-1's page has it. A level asks for it by name; w9dawn stays as it is because the shipped 9-1 and 9-3 show it.
+- **No live pixel moves:** every changed line is behind one question, "World 9 and laid?" `openRock.test.ts` builds every stage of the game on both settings: none is, today. No picture a shipped level uses was touched.
+- **9-1's bellies** are drawn as one picture now (w9Paint.ts `belly`). The comb of white lines is gone. So is a second fault I found beside it: half full, two bellies stood in each other like glass. They now change within one outline.
+- The second level: 9-8's tower and 9-4's night have no torn rock in the open, so there is nothing to see in them but that nothing broke (15).
+
+Played again on the painted page: upright late 171 s, child 147; sideways late 177, child 153; all out. 84 tests of what I touched, tsc, generality, artcheck, stripink PASS; draw check 9-91 and 9-92 PASS.
+Seen on the way, not mine: w9ash and w9night fade out at their rock's top just as w9dawn does.
+
+Pictures: 12 sideways, 13 upright (before above, after below), 14 one belly at seven breaths, 15 the tower.
+
+## The way, and what each place asks
+bare feet · up a step: pull down · three bellies, the last a step short of the rock: come back to him · one who breathes before a rock: he must be full · two who breathe against each other: in step he goes higher each time · the field: a cub looks for shade; a rock that a worn stick does not get over, a tree does · somebody lies on the earth before the wall: give him shade somewhere else · the low roof: a worn stick fits · a gap: a pull for the distance · two under a rock: go while they are EMPTY, the third must be full again · one who has to be fetched to the wall · the gorge and a pillar: his own bridge, and on the next pillar one who must be full · the two against each other again, four in step · a tree, then one who breathes, then the peak · three bellies down, a rock that only a full throw gets him over, three more · the pool, and who comes in after him.
+**Whoever he helps answers:** the cub sleeps in his shade and later lies by its mother on the way down; the one in the way rolls over to his tree; who waits long at a wall has the big one come to him.
+
+## CHECKED, painted page, real touches, every play out
+All at 66257dd7e.
+| s | late (0.3 s behind) | child | quick, never stops |
+|---|---|---|---|
+| upright, Normal | 187 | 165 | 132 |
+| sideways, Normal | 157 | 153 | 115 |
+| sideways, Easy | 172 | 159 | 143 |
+| upright, the phone turned every 30 s | 184 | 129 | |
+
+Set-backs 0 or 1 a play, no heart lost (heat costs time here, never a heart). In the engine 24 random children on both settings all out.
+**A still thumb to the right**, measured before the last pillar came: it stops after 1 to 5 s from most stands. Longer than 4: the field to its rock (4.6), the last three bellies (4.6), the low roof (6, he is knocking his head there); from the first stand 4.1.
+40 stick tests, tsc, generality, artcheck PASS. Draw check 9-91 and 9-92 PASS at 66257dd7e. Full suite at 66257dd7e: cut off by my own limit of 90 minutes: 4638 passed, none failed (one red is the known to-do R-165.312). It did NOT finish.
+
+## The lead's five points of 5:32 PM
+1. **The late hand:** a place, not the hand. The two who breathe against each other held it 40 s. Now they fall in step with him after five or six landings, wherever on them he lands. That place went from about 45 s to 14 to 28. The level has a pillar more since then, so the whole late play is 157 to 187 s: over your 2:40 in three of four.
+2. **The first touch:** the REAL game is right. Played on the dev page, stage 1-2: a thumb put down while the title card is up, as it opens, or after, counts each time. Only one put down before the level is chosen does not, and that finger belongs to the map. The toy page misses it because its glass comes a moment after its picture.
+3. **The hard line over the haze and the smudged box:** a pit's shade between two rocks (protoArt.ts pitsOf). World 9's floors can say `lit` now and get none; 9-1's all do.
+4. **The flat maroon under the picture:** the painted hills ended there. In a level with `uprightFeet` they go down as far as the lowest ground in sight (stickPiece.ts `lower`).
+   3 and 4 are in shared drawing. Every World 9 level with rocks or deep places will have them: `lit: true` on its floors, and the hills need a home outside my piece.
+5. **The pale strip at the left edge of a tall rock** (cured since, see above). Shared drawing: protoArt.ts drawWallArt (1935) hangs the wall's picture 14 px out to the left of the rock and starts it lower than the rock's lip, and the rock's own left end is cut straight. The right ends have a cliff of their own. Also there: that picture is 230 px wide and stands out behind a narrower rock, so 9-1 has none under 270.
+
+## NOT CHECKED
+A real child, a phone, sounds by ear, the live levels' lock. Whether it is harder than World 8's middle: I have no number for that.
+## What I do not trust
+- The quick thumb needs 115 to 143 s: once under 2:00 on this state.
+- Upright on the way down a soft seam shows in the sky where the clouds' picture ends (w9dawn, ART-W6's).
+
+Pictures: 9 before and after, 10 upright with the ground lower, 11 his own bridge.
+
+---
+
+# 9-1 Pepper Air, the full level (ENG-W6LEAF, Sat 12-26)
+
+**Pages:** gray `python3 tools/testlink/build.py --toy w91`, painted `--toy w91p`. Places: `src/game/direct/level91.ts`. Still a toy page: not in `direct/world9.ts`, no pull request.
+
+## The way, and what each place asks
+| | Asks | Built on |
+|---|---|---|
+| Bare feet | one small hot plate before he has a stick | nothing yet |
+| The stand, the high step | stay on the glass; pull down once | |
+| Three bellies | steer | |
+| Three who breathe | **wait** for the full one | the bellies |
+| No shade | the stick is a tree; a cub on a hot plate, nobody has to | pulling down |
+| The low roof | a **worn** stick is the right one | wear |
+| Three under the rock | go while they are **empty**: the same rule, the other way round | the breathing, the roof |
+| His own stairs, four of them | a tall tree each; one over a gorge; one after hot ground; one up to somebody who breathes. The hard place | all of it |
+| The peak, six bellies down | hold on and look; the cub he helped lies by its mother | the bellies |
+| The pool | the last one comes in after him; his last stick stays, small and burnt, with one leaf | |
+
+## Four things the players taught me
+- **The gorge** put my pretend children back 13 times a run. It has soft earth now: whoever falls in grows a tree there and gets up on either side. Since then nobody is put back on the stairs.
+- **A tree that was too small** at a wall was a trap. A stick pushed in deep on its crown makes it shoot up a bit (8 px). A fresh stick is quicker.
+- **Who goes back a step and comes again** counted as not stuck, and was not shown the pull. He does now.
+- **Who walked straight on** at the pool never saw the jaguar come in. He wades in the water now, and the picture holds both, upright too (SCOUT-W7).
+
+Also from SCOUT-W7: on foot he no longer walks through who lies there, the paws lift him onto the belly. From a high edge the picture shows who lies below.
+
+## After READ-1's cold read (YES for Matt) and the lead's order of 2:45 PM
+- **A flick over soft earth never costs him the stick.** Whoever jumps or walks off as he plants it snaps a fresh one off the tree as it shoots up. The pretend child who flicks twice a second used to end in 9 set-backs and never got out; now it gets out in 139 and 167 s with none and one. A flick burns no more than any landing.
+- **The end waits.** Whoever runs straight to the door still sees the splash; the picture opens and holds him and the bathing jaguar for a moment. A tap ends it.
+- **The cub stays a cub in the air**, and it is at the first patch now: as he comes it rolls to the edge of the bare earth and waits there, one eye open. Plant, and it sleeps in the shade; later it lies by its mother on the way down.
+- One bounce at the foot of a tree takes him up through its leaves. Who only pushes at a wall with a stick in his hands hops onto it by himself after 2.5 s. Whoever is landed on opens an eye.
+- Still open: two who breathe against each other in place of the fourth wall, and the seconds that go with it; the camera a fifth lower.
+
+## The half minute more (Sat, after 3:20 PM; state and checks in TURNOVER.md)
+The table above is the way before it. New: two who breathe against each other, full after full he goes higher (after the sleepers, and on the stairs in place of the fourth wall); somebody on the earth before the first wall, who goes where there is shade or has had enough after eight jumps; one to be fetched to the first stair's wall; a pillar in the gorge. The quick thumb needs 117 and 127 s now, the child 116 and 140, the late one 172 and 197.
+
+## CHECKED (9ba2df9be, before these)
+- Built painted page, real touches, Normal, all out: upright late 140, child 144, holds 134, steady 108 s; sideways late 176, child 113, steady 128, holds 132 s. The two late runs are from just before the door moved 170 px on. Middle: 133 s.
+- In the engine, Normal and Easy: a hand that knows all of it 86 s, twelve random children each about 110 s, all out. Who only holds on and never pulls gets there in about 4.5 minutes.
+- 28 tests of the stick; tsc, generality PASS; draw check 9-91 and 9-92 PASS (before the pool's last change).
+- Full suite: 3212 tests passed, none failed, then stopped by my time limit; not run to its end
+## NOT CHECKED
+A real child, a phone, Easy on the page, sounds by ear (the knock on the rock is new), the lock of the live levels.
+## What I do not trust
+- Who knows it all needs under 1:30. The two minutes are a first time's.
+- My random children pull often. A real one who never pulls hangs about at each wall.
+- The restless thumb is still put back one to three times on the wide field.
+
+---
+
+# 9-1 Pepper Air, third round (ENG-W6LEAF, Fri 12-25)
+
+**Pages:** gray `python3 tools/testlink/build.py --toy w91`, painted `--toy w91p` (ART-W6's 4e1006ea5 is in): one layout, one set of rules.
+
+**Who is he fond of, and what does that one do?** The jaguars he bounces on. A tree beside one gives it shade: it rolls into it and sleeps there. At the end the last one, who threw him into the pool, comes in too and floats on his back; who climbs on his belly now is not thrown, he may lie there and is carried to the far rim. No word, no skill, nothing to lose.
+
+## After SCOUT-W7's cold reads
+| | |
+|---|---|
+| Shade for a jaguar | the nearest within 440 px of a tree. The picture shows both. With and without a tree the way on stays open (tested, both soft places) |
+| The thumb while he fans himself | left on the glass, it counts as soon as he is up |
+| All of him carries | head, shoulders, hind paws 130 px, the belly 300 and more; walked past on foot, he opens one eye |
+| The stick's wear is seen | whole, he rides high over the ground; at the last he hops on a stump. Bits break off, it smokes, the last landing glows and cracks. Normal has 8 landings now (was 7), Easy 10 |
+| "Pull down. Higher!" | stays till he is over the wall. A pull by accident had ended it |
+| "Flick up and leave your thumb there." | six seconds, once, only on the first ground |
+| Soil | leaves come out of it already |
+| The haze | World 9's old dark patch behind him; ART-W6 made it light |
+| The stairs | one mirrored, one cub (small bounce, no difference in the way). Folded paws and a tail over the nose need a drawing |
+| Sideways on the way down | the picture opens 1.55 times at the most, he is 45 px high, the next belly is in it. For that the throws are a little lower: about 366, 409, 445, 475 px |
+
+**A number put right.** Easy's reach of a half worn stick is **877 px, not 1034**: a jaguar had carried him in my measuring. The level is refused over 850 now. Normal stays 692 (refused over 660).
+
+## CHECKED
+Built painted page, real touches, Normal, both ways up: late, child, never stops, only holds: all 8 out, 42 to 61 s. Gray sideways, all four, one small merge earlier: 46 to 59 s. In the engine twelve random children on each setting, and the one that only holds, before the last merge: all out. 57 tests on the last state, 223 in 22 files just before it; tsc, generality, artcheck, draw check (both), smoke: PASS.
+## NOT CHECKED
+A real child, a phone, Easy on the page, sounds by ear, the full suite, the lock of the live levels.
+## What I do not trust
+- One jaguar only lies near soft earth. Who plants just at the wall gives shade to nobody.
+- He sleeps half behind the trunk and half behind Pokey. Small trees cover only his head.
+- The restless thumb is still put back three times.

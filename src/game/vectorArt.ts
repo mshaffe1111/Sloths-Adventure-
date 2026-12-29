@@ -18,7 +18,6 @@ import { drawHushFern, drawKeepersBell, drawSearchHint, drawSnail } from './find
 import { drawPlainFind } from './plainFindArt.ts'; // (ENG-W6LIGHTS)
 import { drawThingFern } from './w3Art.ts';
 import { leaf } from './rainforest.ts';
-import { drawGiantBat } from './bossBat.ts';
 import { FONT_UI } from './fonts.ts';
 
 export { drawTreeSnake, drawHarpyEagle, drawOcelot, drawHazardEntity };
@@ -730,14 +729,6 @@ export function drawBossEntity(
       ctx.fillRect(22, -12 + breath + (angry ? -8 : 0), 16, 4);
       break;
     }
-    case 8: {
-      // Night-Wing Monarch: a giant fruit bat with a crown
-      ctx.save();
-      ctx.scale(1.25, 1.25);
-      drawGiantBat(ctx, time, angry);
-      ctx.restore();
-      break;
-    }
     case 9: {
       // Magma Drake: fiery wyrm with horns and little wings
       const hornsDeco = (c: CanvasRenderingContext2D) => {
@@ -1075,7 +1066,7 @@ export function drawCollectible(
     //  two bars)
     ctx.save();
     ctx.translate(0, -bobY - 86);
-    drawGateAura(ctx, world, time, item.isLocked ? 0.45 : 1);
+    drawGateAura(ctx, world, time, item.isLocked ? 0.45 : 0.2 + 0.8 * (item.lit ?? 1));
     ctx.restore();
   }
 
@@ -1259,7 +1250,7 @@ export function drawCollectible(
     case 'exit_totem': {
       // the sanctuary door stands still (it must not bob with the pickups); see sanctuaryDoor.ts
       ctx.translate(0, -bobY);
-      drawSanctuaryDoor(ctx, time, !!item.isLocked, item.missing, world, !!item.touched, !!item.here, item.under);
+      drawSanctuaryDoor(ctx, time, !!item.isLocked, item.missing, world, !!item.touched, !!item.here, item.under, item.lit);
       break;
     }
   }

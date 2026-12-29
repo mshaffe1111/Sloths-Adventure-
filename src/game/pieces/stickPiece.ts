@@ -1,0 +1,482 @@
+/**
+ * pieces/stickPiece — THE STICK HE BOUNCES ON, AND THE TREES IT BECOMES (World 9; stick.ts has the rule, stickArt.ts the look; laid by direct/lay.ts DirectLayout.stick; ENG-W6LEAF).
+ * It reads his hands (PieceHost.hands), throws him (PieceHost.toss), and while he has the stick there is no leaf and no big punch (inHands). A stick pushed into soft earth
+ * stays and grows a crown: shade under it, a step on top of it, as tall as the stick was long, and he snaps a whole new one off it. `log`: what happened and when, for the tests.
+ */
+import { inW9, wearW9 } from '../w9Paint.ts';
+import { sound } from '../audio.ts';
+import { PHYS } from '../physics.ts';
+import { speedFor } from '../sneeze.ts';
+import { BELLY, ENOUGH, ENOUGH2, JOINS, NESTLE, gaspOf, FRIEND, FULL, HEAD, SHADE, ROLLS, STICK, airOf, bellyRise, bodyOf, friendAt, newStick, shareOf, stepStick, type StickLaid, type StickRun } from '../stick.ts';
+import { drawBasin, drawBasinFront, drawBellyTurned, drawCarried, drawEarth, drawOnStick, drawShade, drawSprout, drawStanding, drawTree, pegUp, stampChip, stampPuff, warmStick } from '../stickArt.ts';
+import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+
+/** a tree: how long it grows (s); how tall and wide from a stump and from a whole stick (px); he takes a stick this near (off a tree: anywhere under its crown), this soon after it stands */
+/** she sees him so far off (px); a breath each so many seconds; shifts about so far (px), so often */
+const SEEK = { sees: 430, pants: 0.9, shifts: 3, often: 1.7 };
+/** pushing at a wall, a stick in his hands, so long (s) */
+const SHOWS = 2.5;
+/** from his splash on, so long (s): he looks, rolls, falls in (1.4 s), the picture goes back to them, and they lie there */
+const BATH = 4.4;
+/** how fast he goes in the pool (px a second) */
+const WADES = 95;
+export const TREE = { /** a stick pushed in deep on its crown makes a small tree shoot up a bit (px), never over a tall one: who keeps at it gets there, who brings a fresh stick is there sooner */ shoots: 8, /** ... and at its foot he is thrown so far over its crown (px) */ roots: 34, grows: 0.55, low: 98, high: 172, narrow: 130, wide: 236, reach: 60, snaps: 0.22, snapsNew: 0.12, crown: 22 } as const;
+/** the basin is wider than a bounce is long: nobody bounces over it, and the last belly's throw ends in it */
+/** his own hop, thumb left there (px) */
+const HOP = 104;
+/** so much of a rock's top at its broken-off side (px) bears nothing: no earth, no shade, no root stands out over the air; and a trunk stands so much further in */
+const EDGE = 20, ROOTS = 14;
+const BASIN = 330, BOX = { x0: 0, x1: 0, y0: 0, y1: 0, /** (no further than he is 45 px high on a phone: the lead, 12-25) */ wide: 1.55 };
+export interface Tree { x: number; y: number; share: number; t: number; h: number; w: number; plat: number | null; /** whoever lies near has been asked into its shade */ asked?: boolean; /** how far the ground goes it stands on */ on?: readonly [number, number] }
+/**
+ * BARE FEET ON THIS LEVEL'S HOT GROUND. The heat itself is heatGround.ts's: he goes red, sits, fans himself. Here two things more, or the stick would be for nothing (hopping barefoot is as quick): it
+ * burns more, each landing (`lands`, a share of all he can bear) and each second he stands on it; and who has no stick any more and had to sit is back where he took his last one. A heart never
+ */
+export const FEET = { lands: 0.26, stands: 0.75, helpAfter: 3 } as const;
+interface Puff { x: number; y: number; vx: number; vy: number; r: number; t: number; for: number; dark: boolean }
+
+export class StickPiece implements StagePiece {
+  readonly kind = 'stick';
+  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  run: StickRun;
+  trees: Tree[] = [];
+  readonly log: Array<{ t: number; what: string; x: number; y: number; n?: number }> = [];
+  private readonly hots: number;
+  /** which way each big one's head lies: this way and that, and never against a rock */
+  private readonly heads: ReadonlyArray<1 | -1>;
+  /** where each lies now; `t`: how long he has been rolling into a tree's shade (s; -1: he lies as he was laid), from where, to where; snug: he sleeps in it; `eye`: he has opened one, this long still (s) */
+  readonly big: Array<{ x: number; from: number; to: number; t: number; snug: boolean; eye: number; /** (she who looks for shade) 0: not yet; 1: on her way there; from 2 on: there, the seconds */ seek: number }>;
+  /** a thumb was on the glass as this was last asked */
+  private held = false;
+  /** he is just up from fanning himself (s) */
+  private up = 0;
+  private readonly puffs: Puff[] = [];
+  /** what hot ground breaks off the stick, falling */
+  private readonly chips: Array<{ x: number; y: number; vx: number; vy: number; t: number; /** which of the three it looks like */ n: number }> = [];
+  private was = false;
+  private near = 0;
+  private top = Infinity;
+  private aloft = false;
+  private lean = 0;
+  /** the last place he took a stick (the start, till then): that is where he comes back to; and how often he did */
+  private sits = false;
+  private looked = false;
+  /** the look ahead comes in so long (s; 0: none waits): never over a jaguar on his way into the shade */
+  private lookIn = 0;
+  private stood = true;
+  private cool: { x: number; y: number } | null = null;
+  misses = 0;
+  /** when each belly was last landed on; when he got into the basin; a leaf that shows on the stick as it stands in soft earth */
+  private readonly oof: number[] = [];
+  splash = -1;
+  /** the last of the big ones: where he is now, once Pokey is in the basin; when he went in (-1: not yet); how far he has drifted */
+  friend: ReturnType<typeof friendAt> | null = null;
+  hiss2 = -1;
+  private drift = 0;
+  private bud = 0;
+  /** he pushes on and comes down on the same spot: where, and how often */
+  private spotX = NaN;
+  private spotY = 0;
+  private spotWay = 1;
+  private spots = 0;
+  /** he has pushed it in himself so often; and, on Normal, who knows how and only holds on before a step is told again, not shown (the lead, 12-27): since when */
+  private pulls = 0;
+  private told = -99;
+  get asks(): boolean { return this.now - this.told < 5; }
+  /** (who goes back a little and comes again is still stuck there; on past it, far from it, or up on something, he is not) */
+  private count(steer: number, deep: boolean, x: number, y: number) {
+    const d = (x - this.spotX) * this.spotWay, anew = deep || !(Math.abs(d) < 400) || d > STICK.spot || Math.abs(y - this.spotY) > 30;
+    if (anew) { this.spots = 0; this.spotX = x; this.spotY = y; this.spotWay = steer || this.spotWay; } else if (steer === this.spotWay && Math.abs(d) < STICK.spot) this.spots++;
+  }
+  /** under a low roof: the last time he knocked his head (s) */
+  private bonk = -9;
+  private wasX = NaN;
+  /** how full each breathing one is */
+  readonly air: number[];
+  private chipped = 0;
+  /** a bit flies off it */
+  private chip(x: number, y: number, vx: number, vy: number) { this.chips.push({ x, y, vx, vy, t: 0, n: this.chipped++ }); }
+  /** the last stick, beside the pool: it stays as it is, small and burnt, with one green leaf */
+  last: { x: number; y: number } | null = null;
+  private sat = 0;
+  /** the ground each bed of soft earth lies on */
+  private readonly beds: Array<readonly [number, number]> = [];
+  constructor(readonly row: StickLaid, private readonly easy: boolean, private readonly hot: ReadonlyArray<{ x0: number; x1: number; y: number }> = []) {
+    this.hots = easy ? STICK.easyHots : STICK.hots;
+    this.run = newStick(this.hots, !row.stands?.length);
+    this.big = (row.bellies ?? []).map((q) => ({ x: q.x, from: q.x, to: q.x, t: -1, snug: false, eye: 0, seek: 0 }));
+    this.air = (row.bellies ?? []).map((q) => (q.breath ? airOf(q.breath, 0) : 1));
+    this.heads = (row.bellies ?? []).map((q, i) => { if (q.seeks !== undefined) return q.seeks < q.x ? -1 : 1; const h = hot.find((o) => q.x > o.x0 && q.x < o.x1 && Math.abs(o.y - q.y) < 12); return h && h.x1 - q.x < 125 ? -1 : h && q.x - h.x0 < 125 ? 1 : i % 2 ? -1 : 1; });
+  }
+  settle() { warmStick(); }
+  inHands() { return this.run.has || this.thrown; }
+  offGround() { return this.run.on; }
+  get share() { return shareOf(this.run, this.hots); }
+  /** (under a crown the earth is full of roots: a stick pushed in there springs, and that is how he gets up on it) */
+  /** how far its shade lies on the ground now: as wide as its crown is, and no further than the ground it stands on is hot */
+  shadeOf(q: Tree): readonly [number, number] { const u = Math.min(1, q.t / TREE.grows), s = 1 - (1 - u) ** 3, h = this.hot.find((o) => q.x > o.x0 && q.x < o.x1 && Math.abs(o.y - q.y) < 12); return [Math.max(h?.x0 ?? -Infinity, q.on?.[0] ?? -Infinity, q.x - (q.w / 2) * s), Math.min(h?.x1 ?? Infinity, q.on?.[1] ?? Infinity, q.x + (q.w / 2) * s)]; }
+  /** the ground at one height round x, on over whatever floors meet at it; where it breaks off over the air or lower ground its last `EDGE` px count no more: what grows or lies there would stand out over nothing */
+  private groundAt(x: number, y: number, host: PieceHost): readonly [number, number] {
+    const on = host.platforms.filter((o) => o.height > 200 && Math.abs(o.y - y) < 4); let a = x, b = x;
+    for (let more = true; more; ) { more = false; for (const o of on) if (o.x <= b + 3 && o.x + o.width >= a - 3 && (o.x < a || o.x + o.width > b)) { a = Math.min(a, o.x); b = Math.max(b, o.x + o.width); more = true; } }
+    const walled = (at: number) => host.platforms.some((o) => o.height > 200 && o.y < y - 4 && o.x <= at + 3 && o.x + o.width >= at - 3 && o.y + o.height > y);
+    return [walled(a) ? a : a + EDGE, walled(b) ? b : b - EDGE];
+  }
+  /** shade: under a crown that is open */
+  shadeAt(x: number, y: number): boolean { return this.trees.some((q) => q.t >= TREE.grows * 0.6 && Math.abs(x - q.x) < q.w / 2 && Math.abs(y - q.y) < 30); }
+  private hotAt(host: PieceHost, x: number, y: number): boolean { return !!host.heat?.()?.isHot(x, y); }
+  softAt(x: number, y: number): boolean { return this.row.soft.some((q) => x > q.x0 - 10 && x < q.x1 + 10 && Math.abs(y - q.y) < 12) && !this.trees.some((q) => Math.abs(q.x - x) < q.w / 2 + 8 && Math.abs(y - q.y) < 30); }
+
+  /** the level's time as it last stepped */
+  now = 0;
+  step(dt: number, host: PieceHost) {
+    this.now = host.t;
+    this.breathe(host);
+    this.belly(dt, host);
+    this.feet(dt, host);
+    this.comes(dt, host);
+    this.intoShade(dt, host);
+    this.roof(host);
+    const p = host.player, r = this.run, held = p.climbing || p.hanging || p.isVineSwinging, rises = this.was && !p.grounded && p.vy < -120 && !held;
+    if (held && r.on) r.on = false;
+    const hands = host.hands?.(r.on || (rises && r.has)) ?? { held: false, pull: false };
+    this.was = p.grounded; this.held = hands.held;
+    // (under a low roof there is no higher: a pull there only knocks his head, and burns two; ENG-BOTS2)
+    if (hands.pull && !this.softAt(p.x, p.y) && (this.row.roofs ?? []).some((q) => p.x + 19 > q.x0 && p.x - 19 < q.x1 && p.y > q.y)) hands.pull = false;
+    // (stuck: he shows himself, coming down)
+    let shows = false;
+    if (r.on && this.spots >= STICK.stuck && Math.abs(p.x - this.spotX) < 40 && r.touch <= 0 && p.vy > 0 && !r.pull) { this.spots = 0; if (this.easy || this.pulls < STICK.learned) hands.pull = shows = true; else this.told = host.t; }
+    for (const ev of stepStick(r, dt, hands, { grounded: p.grounded, rises, hot: this.hotAt(host, p.x, p.y), soft: this.softAt(p.x, p.y) }, p.vx, this.hots)) {
+      this.log.push({ t: host.t, what: ev.what === 'throws' && ev.deep ? 'deep' : ev.what, x: p.x, y: p.y, n: r.left });
+      if (ev.what === 'pull') { sound.playWhoosh(); if (!shows) this.pulls++; }
+      else if (ev.what === 'lands') { this.count(host.steer ?? 0, !!ev.deep, p.x, p.y); this.waits(host); this.between(p.x, p.y); if (ev.deep) this.shoots(host); if (ev.hot && !ev.soft) { this.burst(p.x + p.facing * 13, p.y, ev.deep ? 5 : 3, true); this.chip(p.x + p.facing * 13, p.y - 8, p.facing * -70, -190); if (ev.deep) this.chip(p.x + p.facing * 13, p.y - 8, p.facing * 55, -150); if (r.left === 1) { sound.playLog(); this.burst(p.x + p.facing * 13, p.y - 20, 6, true); } } if (ev.soft) { this.bud = 0.55; sound.playLeafPickup(); } }
+      else if (ev.what === 'throws') {
+        // (at the foot of a tree the roots spring too: up through its leaves in one)
+        const foot = ev.deep ? undefined : this.trees.find((q) => q.plat !== null && Math.abs(q.y - p.y) < 14 && Math.abs(q.x - p.x) < q.w * 0.5);
+        host.toss?.(speedFor(foot ? Math.max(ev.rise, foot.h + TREE.roots) : ev.rise, PHYS.gravUp, dt), r.vx);
+        this.was = false;
+        sound.playBounce();
+        this.burst(p.x + p.facing * 13, p.y, ev.deep ? 4 : 2, false);
+        if (ev.deep) host.shake(0.1);
+      } else if (ev.what === 'plants') this.plant(p.x + p.facing * 13, p.y, host);
+      else if (ev.what === 'gone') { this.burst(p.x, p.y - 10, 7, true); for (const k of [-1, 0, 1]) this.chip(p.x + p.facing * 13 + 5 * k, p.y - 14, 85 * k + 12, -200 - 45 * (1 - Math.abs(k))); sound.playLog(); }
+    }
+    if (r.on) {
+      // (no second jump on a stick; the touch layer is told there is one, so that a sink and a flick is heard: it is a pull)
+      p.jumpsLeft = 1; p.isDoubleJumping = false;
+      if (r.touch > 0) p.vx = r.vx;
+      // (let go of, his drift stops: where the foot comes down is what he plays for)
+      else if (!host.steer) p.vx = Math.sign(p.vx) * Math.max(0, Math.abs(p.vx) - PHYS.airStop * dt);
+    }
+    this.lean += ((r.on ? Math.max(-0.17, Math.min(0.17, p.vx / 1700)) : 0) - this.lean) * Math.min(1, dt * 10);
+    this.bud = Math.max(0, this.bud - dt);
+    this.stepTrees(dt, host);
+    this.frame(host);
+    for (let i = this.puffs.length - 1; i >= 0; i--) { const q = this.puffs[i]; q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; if (q.t >= q.for) this.puffs.splice(i, 1); }
+    for (let i = this.chips.length - 1; i >= 0; i--) { const q = this.chips[i]; q.t += dt; q.vy += 900 * dt; q.x += q.vx * dt; q.y += q.vy * dt; if (q.t > 0.7) this.chips.splice(i, 1); }
+    // (a stick worn at all smokes at its foot, the more the shorter it is)
+    if (r.on && this.share < 0.95 && Math.floor(host.t * 9) !== Math.floor((host.t - dt) * 9)) this.puffs.push({ x: p.x + p.facing * 13, y: p.y - 6, vx: 0, vy: -46, r: 4 + 5 * (1 - this.share), t: 0, for: 0.7, dark: true });
+  }
+  private burst(x: number, y: number, n: number, dark: boolean) { for (let i = 0; i < n; i++) { const a = (i + 0.5) / n; this.puffs.push({ x: x + (a - 0.5) * 26, y: y - 4, vx: (a - 0.5) * 150, vy: -30 - 40 * a * (1 - a) * 4, r: 6 + (i % 3) * 2, t: 0, for: 0.34 + (i % 3) * 0.07, dark }); } }
+  private plant(x: number, y: number, host: PieceHost) {
+    this.grow(x, y, shareOf(this.run, this.hots), this.groundAt(x, y, host));
+    host.player.vx = 0;
+    this.near = 0;
+    sound.playLog(); host.shake(0.16);
+    this.burst(x, y, 6, true);
+  }
+  private grow(x: number, y: number, share: number, on?: readonly [number, number]) {
+    const w = TREE.narrow + (TREE.wide - TREE.narrow) * share, h = this.hot.find((o) => x > o.x0 - 40 && x < o.x1 + 40 && Math.abs(o.y - y) < 12);
+    // (clear of a wall the hot ground ends at: its whole crown)
+    const at = h ? Math.max(h.x0 + w * 0.52, Math.min(h.x1 - w * 0.52, x)) : on ? Math.max(on[0] + ROOTS, Math.min(on[1] - ROOTS, x)) : x;
+    const t: Tree = { x: at, y, share, t: 0, h: TREE.low + (TREE.high - TREE.low) * share, w, plat: null, on };
+    this.trees.push(t);
+  }
+  /** deep on a crown: the tree shoots up a bit under him */
+  private shoots(host: PieceHost) {
+    const q = this.trees.find((o) => o.plat !== null && o.plat === host.standingOnId), pl = q && host.platforms.find((o) => o.id === q.plat);
+    if (!q || !pl || q.h >= TREE.high) return;
+    q.h = Math.min(TREE.high, q.h + TREE.shoots); pl.y = q.y - q.h;
+    this.burst(host.player.x, pl.y, 3, false);
+  }
+  /** no ledge is left: the tree furthest behind lends its own */
+  private farOff(q: Tree): number | undefined {
+    const o = this.trees.filter((t) => t !== q && t.plat !== null).sort((a, b) => Math.abs(b.x - q.x) - Math.abs(a.x - q.x))[0], id = o?.plat;
+    if (o) o.plat = null;
+    return id ?? undefined;
+  }
+  private stepTrees(dt: number, host: PieceHost) {
+    const p = host.player, r = this.run;
+    for (const q of this.trees) {
+      const was = q.t;
+      q.t += dt;
+      // (its shade is as wide as its crown is by now, and the shade is the hot ground's own: heatPiece.ts)
+      { const [x0, x1] = this.shadeOf(q); host.heat?.()?.coolNow(x0, x1, q.y); }
+      if (was < TREE.grows && q.t >= TREE.grows) {
+        sound.playStoneHears();
+        // (its crown is a step: one of the stage's spare ledges goes there)
+        const spare = this.row.spares.find((id) => !this.trees.some((o) => o.plat === id)) ?? this.farOff(q), pl = host.platforms.find((o) => o.id === spare);
+        if (pl) { q.plat = pl.id; pl.x = q.x - q.w * 0.5; pl.width = q.w; /* (all of it: beside a wall a gap at its end was a hole he bounced in for good) */ pl.y = q.y - q.h; pl.broken = false; }
+      }
+    }
+    // a whole stick off a tree he stands under, or off the stand
+    // (on foot he takes a breath over it; bouncing by, or flying past with none, he has it in passing, and comes down on it)
+    const flies = !p.grounded && !r.has && !p.climbing && !p.hanging && !p.isVineSwinging, by = r.on || flies ? 140 : 12, at = (x: number, y: number, reach: number = TREE.reach) => Math.abs(x - p.x) < reach && y - p.y < by && y - p.y > -12;
+    const src = this.splash < 0 && (p.grounded || r.on || flies) ? (this.trees.find((q) => (q.t >= TREE.grows || !r.has) && (at(q.x, q.y, q.w * 0.52 + 14) || (p.grounded && host.standingOnId === q.plat))) ?? this.row.stands?.find((q) => at(q.x, q.y))) : undefined;
+    // (a stand or a tree he passes is the place he comes back to, whole stick or not: he was sent back over two rocks to the last one he had needed; ENG-BOTS2)
+    if (src && !('t' in src && (src as Tree).t < TREE.grows)) this.cool = { x: src.x, y: src.y };
+    this.near = src && (!r.has || r.left < this.hots) ? this.near + dt : 0;
+    // (who jumps or walks off as he plants one never goes without: he snaps it off the tree as it shoots up)
+    if (!src || this.near < (r.on || flies ? dt : (src as Partial<Tree>).t! < TREE.grows ? TREE.snapsNew : TREE.snaps)) return;
+    this.near = 0; r.has = true; r.left = this.hots; if (!r.on) r.pull = false;
+    if (flies) { r.on = true; r.touch = 0; r.air = 0; }
+    this.cool = { x: src.x, y: src.y };
+    const l = this.row.look;
+    if (l && !this.looked && !r.on && src.x > l.x0 && src.x < l.x1) this.lookIn = 1.1;
+    sound.playVineGrab();
+    this.log.push({ t: host.t, what: 'takes', x: p.x, y: p.y, n: r.left });
+  }
+  /** a long way up, and down: the picture holds him and the belly he can come down on next (or the basin), so he can choose where */
+  private frame(host: PieceHost) {
+    const p = host.player;
+    // (and from a high edge: who lies down there is in the picture before he goes)
+    const deep = !this.aloft && this.splash < 0 && this.row.bellies?.find((o) => !o.size && o.x > p.x && o.x < p.x + 460 && o.y > p.y + 230 && o.y < p.y + 700);
+    if (deep) { BOX.x0 = p.x - 60; BOX.x1 = deep.x + 70; BOX.y0 = p.y - 90; BOX.y1 = deep.y + 20; host.frame(BOX); host.focus(BOX); }
+    if (p.grounded || !(p.vy < -760 || this.aloft)) { this.aloft = this.aloft && !p.grounded; return; }
+    this.aloft = true;
+    const w = this.row.basin, q = this.row.bellies?.find((o) => !o.size && o.x > p.x - 50 && o.x < p.x + 480 && o.y > p.y) ?? (w && w.x > p.x - 100 && w.x < p.x + 620 && w.y > p.y ? w : undefined);
+    if (!q) return;
+    BOX.x0 = p.x - 60; BOX.x1 = Math.max(p.x + 60, q.x + 70); BOX.y0 = p.y - 90; BOX.y1 = q.y + 20;
+    host.frame(BOX);
+    host.focus(BOX);
+  }
+  /** a belly throws him, on the stick or off it: oof */
+  /** who has a tree beside him rolls into its shade (stick.ts SHADE); and one who is walked past opens an eye */
+  private intoShade(dt: number, host: PieceHost) {
+    const rows = this.row.bellies, p = host.player;
+    const l = this.row.look;
+    if (this.lookIn > 0 && l) {
+      const rolls = this.big.some((o) => o.t >= 0 && !o.snug);
+      this.lookIn = rolls ? 1 : this.lookIn - dt;
+      if (this.run.on || p.x < l.x0 - 60 || p.x > l.x1) this.lookIn = 0;
+      else if (this.lookIn <= 0 && p.grounded) { this.looked = true; host.travel?.({ path: [l.to], go: 0.7, hold: 0.7, back: 0.6 }); }
+    }
+    if (!rows) return;
+    for (const q of this.trees) if (q.t >= TREE.grows + SHADE.waits && !q.asked) {
+      q.asked = true;
+      let i = -1;
+      this.big.forEach((o, k) => { const d = Math.abs(o.x - q.x); if (rows[k].helped === undefined && !rows[k].breath && o.t < 0 && !(this.friend && k === rows.length - 1) && Math.abs(rows[k].y - q.y) < 12 && d < SHADE.near && (i < 0 || d < Math.abs(this.big[i].x - q.x))) i = k; });
+      if (i < 0) continue;
+      const o = this.big[i], h = this.hot.find((z) => o.x > z.x0 && o.x < z.x1 && Math.abs(z.y - rows[i].y) < 12), half = (BELLY.body / 2) * (rows[i].size ?? 1), to = q.x + Math.sign(o.x - q.x) * SHADE.off;
+      o.from = o.x; o.to = h ? Math.max(h.x0 + half, Math.min(h.x1 - half, to)) : to; o.t = 0; o.eye = 0;
+      this.log.push({ t: host.t, what: 'shade', x: o.x, y: rows[i].y, n: i });
+      sound.playLog();
+    }
+    this.big.forEach((o, i) => {
+      o.eye = Math.max(0, o.eye - dt);
+      this.seeks(o, i, dt, host);
+      if (p.grounded && !this.run.on && !o.snug && o.t < 0 && Math.abs(p.x - o.x) < 130 * (rows[i].size ?? 1) && Math.abs(p.y - rows[i].y) < 12) o.eye = 0.5;
+      if (o.t < 0 || o.snug) return;
+      const pl = host.platforms.find((z) => z.id === this.row.bellyIds[i]), over = Math.max(0.45, Math.abs(o.to - o.from) / SHADE.pace);
+      o.t += dt;
+      const u = Math.min(1, o.t / over), s = u * u * (3 - 2 * u);
+      o.x = o.from + (o.to - o.from) * s;
+      // (he who planted it sees who it was for)
+      if (Math.abs(p.x - o.x) < 460) { BOX.x0 = Math.min(p.x, o.x) - 100; BOX.x1 = Math.max(p.x, o.x) + 100; BOX.y0 = p.y - 120; BOX.y1 = rows[i].y + 20; host.frame(BOX); }
+      if (pl) { pl.broken = u < 1; if (u >= 1) { const b = bodyOf({ ...rows[i], x: o.x }, this.hot); pl.x = b.x; pl.width = b.width; } }
+      if (u >= 1 && o.seek === 1) { o.seek = 2; o.t = -1; o.from = o.to = o.x; const w = rows[i].rolls; if (w && o.x >= w[1] - 1) { o.snug = true; sound.playGlide(1); } return; }
+      if (u >= 1) { o.snug = true; this.burst(o.x, rows[i].y, 4, false); sound.playGlide(1); }
+    });
+  }
+  /** she who looks for shade (stick.ts BellyRow.seeks): there she lies at the edge of the bare earth, one eye on it, pants, and now and then shifts about */
+  private seeks(o: StickPiece['big'][number], i: number, dt: number, host: PieceHost) {
+    const q = this.row.bellies![i], p = host.player;
+    if (q.seeks === undefined || o.snug || o.t >= 0) return;
+    if (!o.seek) { if (Math.abs(p.x - q.seeks) < SEEK.sees) { o.seek = 1; o.from = o.x; o.to = q.seeks; o.t = 0; sound.playLog(); } return; }
+    const was = o.seek; o.seek += dt; o.eye = 0.2;
+    if (Math.floor(o.seek / SEEK.pants) !== Math.floor(was / SEEK.pants)) for (let k = 0; k < 2; k++) this.puffs.push({ x: o.x + this.heads[i] * 58, y: q.y - 34 - k * 6, vx: this.heads[i] * 22, vy: -30 - 10 * k, r: 4 + k, t: 0, for: 0.7, dark: false });
+    o.x = o.to + SEEK.shifts * Math.max(0, Math.sin((o.seek - 2) * SEEK.often)) * Math.sin((o.seek - 2) * 17);
+  }
+  /** how far round he is as he rolls: once over, the way he goes */
+  private turnOf(o: { from: number; to: number; x: number; t: number; snug: boolean }): number { return o.t < 0 || o.snug || o.to === o.from ? 0 : Math.sign(o.to - o.from) * Math.PI * 2 * ((o.x - o.from) / (o.to - o.from)); }
+  /** those who sleep breathe: their ledge goes up and down with them; and whoever is only there when he was helped is there now or not */
+  private breathe(host: PieceHost) {
+    this.row.bellies?.forEach((q, i) => {
+      if (q.helped !== undefined) { const pl = host.platforms.find((o) => o.id === this.row.bellyIds[i]); if (pl) pl.broken = !this.big[q.helped].snug; return; }
+      if (!q.breath) return;
+      const a = Math.max(airOf(q.breath, host.t), host.t - (this.step2[i] ?? -9) < 0.35 ? 1 : 0, gaspOf(host.t - (this.gasp[i] ?? -9))), was = this.air[i], pl = host.platforms.find((o) => o.id === this.row.bellyIds[i]);
+      this.air[i] = a;
+      if (pl) pl.y = q.y - BELLY.h * (q.size ?? 1) * (FULL.low + (FULL.high - FULL.low) * a);
+      // (what he lets go of is seen at his nose)
+      if (was >= 1 && a < 1) for (let k = 0; k < 3; k++) this.puffs.push({ x: q.x + this.heads[i] * 112, y: q.y - 58 - k * 7, vx: this.heads[i] * 26, vy: -34 - 12 * k, r: 6 + 2 * k, t: 0, for: 0.9, dark: false });
+    });
+  }
+  /** a low roof (StickRow.roofs): who sits too high knocks his head, is thrown back a little, and comes down on his stick again: so it wears, and in the end he fits */
+  private bonkV = 0;
+  private roof(host: PieceHost) {
+    const p = host.player, was = this.wasX; this.wasX = p.x;
+    if (!this.run.on || p.grounded) return;
+    // (thrown back: for a moment his thumb does not count)
+    if (host.t - this.bonk < 0.3) p.vx = this.bonkV;
+    const top = p.y - pegUp(this.share) - HEAD;
+    for (const q of this.row.roofs ?? []) {
+      if (p.x + 19 <= q.x0 || p.x - 19 >= q.x1 || top >= q.y || p.y < q.y) continue;
+      const out = !(was + 19 > q.x0 && was - 19 < q.x1), hit = host.t - this.bonk > 0.3;
+      if (out) { p.x = was + 19 <= q.x0 ? q.x0 - 19 : q.x1 + 19; this.bonkV = p.vx = was + 19 <= q.x0 ? -150 : 150; if (p.vy < 0) p.vy = 0; }
+      else if (p.vy < 0) { p.vy = 140; this.bonkV = -170 * (Math.sign(p.x - was) || p.facing); }
+      else continue;
+      this.wasX = p.x;
+      if (hit) { this.bonk = host.t; sound.playKnock(); host.shake(0.12); this.burst(p.x, q.y + 4, 4, false); this.log.push({ t: host.t, what: 'bonk', x: p.x, y: p.y, n: this.run.left }); }
+    }
+  }
+  private belly(dt: number, host: PieceHost) {
+    const p = host.player, r = this.run;
+    // (how far he falls: from the highest he was since he left the ground)
+    if (!p.grounded) this.top = Math.min(this.top, p.y);
+    const fall = p.y - this.top, i = p.grounded ? this.row.bellyIds.indexOf(host.standingOnId ?? -1) : -1;
+    if (p.grounded) { this.top = p.y; if (i < 0) this.thrown = false; }
+    if (i < 0 || (this.friend && i === this.row.bellyIds.length - 1)) return;
+    this.oof[i] = host.t; if (this.big[i].t < 0 && !this.big[i].snug) this.big[i].eye = 0.6;
+    const size = this.row.bellies?.[i]?.size ?? 1, joins = !!this.row.bellies?.[i]?.breath?.joins && ((this.same.i === i && this.same.n >= JOINS) || (Math.abs(this.stay.x - this.big[i].x) < 340 && this.stay.n >= ENOUGH2)), mid = joins || /* (after the deep breath all of her throws) */ gaspOf(host.t - (this.gasp[i] ?? -9)) >= FULL.throws || Math.abs(p.x - this.big[i].x) <= (BELLY.w / 2) * size + 12;
+    if (joins) { this.air[i] = 1; this.step2[i] = host.t; }
+    const full = mid && this.air[i] >= FULL.throws, own = this.row.bellies?.[i], rise = full ? bellyRise(fall, size, own?.breath ? own.breath.gives ?? BELLY.breathes : BELLY.gives) : BELLY.small * size;
+    this.enough(i, full, host);
+    if (own?.breath?.again && !full) this.row.bellies!.forEach((q, k) => { if (q.breath?.again && q.y === own.y && Math.abs(this.big[k].x - this.big[i].x) < 340) this.gasp[k] = host.t; });
+    host.toss?.(speedFor(rise, PHYS.gravUp, dt));
+    r.touch = 0; r.pull = false; r.air = 0;
+    sound.playBounce(); host.shake(0.16 + 0.2 * Math.max(0, rise - BELLY.rise) / (BELLY.most - BELLY.rise));
+    this.log.push({ t: host.t, what: full ? 'belly' : 'paws', x: p.x, y: p.y, n: Math.round(rise) });
+  }
+  /** how often he has come down on the same one, and nowhere else between */
+  private same = { i: -1, n: 0 };
+  private stay = { x: 0, n: 0 };
+  /** a belly threw him: till he is down again somewhere else no leaf opens (a thumb left on the glass made each flight twice as long, and he was never in step) */
+  private thrown = false;
+  /** ... who breathes with him since then */
+  private readonly step2: number[] = [];
+  private atWall = 0;
+  private fellBetween = 0;
+  /** somebody came down on him empty (stick.ts GASP): when */
+  private readonly gasp: number[] = [];
+  /** in the gap between two who breathe, for the second time: the first rolls up to the second (stick.ts NESTLE; the late hand stood half a minute at the pair on the stairs, 12-27) */
+  private between(x: number, y: number) {
+    const rows = this.row.bellies ?? [], i = rows.findIndex((q, k) => q.breath?.joins && rows[k + 1]?.breath?.joins && Math.abs(q.y - y) < 12 && rows[k + 1].y === q.y && x > this.big[k].x && x < this.big[k + 1].x && this.big[k + 1].x - this.big[k].x < 340);
+    if (i < 0 || this.big[i].t >= 0 || this.big[i + 1].x - this.big[i].x <= NESTLE.near + 4 || ++this.fellBetween < NESTLE.misses) return;
+    this.fellBetween = 0; this.go(this.big[i], this.big[i + 1].x - NESTLE.near);
+  }
+  private go(o: StickPiece['big'][number], to: number) { o.seek = 1; o.from = o.x; o.to = to; o.t = 0; o.eye = 0.9; sound.playLog(); }
+  /** he comes down on the ground there: is he waiting at the wall for somebody? */
+  private waits(host: PieceHost) {
+    const p = host.player, to = (q: StickLaid['bellies'] extends ReadonlyArray<infer B> | undefined ? B : never) => q.rolls?.[1] ?? q.comes, i = this.row.bellies?.findIndex((q) => { const x = to(q); return x !== undefined && Math.abs(q.y - p.y) < 60 && p.x > x - 100 && p.x < x + 140; }) ?? -1, o = this.big[i], x = i < 0 ? 0 : to(this.row.bellies![i])!;
+    if (!o || o.snug || o.t >= 0 || Math.abs(o.x - x) < 2 || p.x < o.x + 72) return;
+    if (++this.atWall >= ROLLS.comes) { this.atWall = 0; this.go(o, x); }
+  }
+  private enough(i: number, full: boolean, host: PieceHost) {
+    this.waits(host);
+    const way = this.row.bellies![i].rolls, him = this.big[i];
+    if (way) { if (full && him.t < 0 && !him.snug) this.go(him, Math.min(way[1], him.x + ROLLS.step)); return; }
+    this.same = this.same.i === i ? { i, n: this.same.n + 1 } : { i, n: 1 };
+    this.stay = Math.abs(this.stay.x - this.big[i].x) < 340 ? { x: this.stay.x, n: this.stay.n + 1 } : { x: this.big[i].x, n: 1 };
+    this.thrown = true;
+    const q = this.row.bellies![i], o = this.big[i];
+    if (q.yields === undefined || this.same.n < ENOUGH || (o.t >= 0 && !o.snug)) return;
+    // (she sleeps in the shade of a tree on the very earth he needs, and he only bounces on her: half her length back from the wall; the lead, 12-27: a hand stood there 165 s)
+    if (o.snug && o.x > q.yields) { this.same.n = 0; o.snug = false; this.go(o, Math.max(q.yields, o.x - BELLY.body / 2)); return; }
+    if (o.snug || o.seek) return;
+    this.go(o, q.yields);
+  }
+  /** the last one comes in too (stick.ts FRIEND) */
+  private comes(dt: number, host: PieceHost) {
+    const b = this.row.basin, n = (this.row.bellies?.length ?? 0) - 1, p = host.player;
+    if (!b || n < 0 || this.splash < 0) return;
+    const home = this.row.bellies![n], id = this.row.bellyIds[n], pl = host.platforms.find((q) => q.id === id), edge = this.hot.find((o) => home.x > o.x0 && home.x < o.x1 && Math.abs(o.y - home.y) < 12)?.x1 ?? home.x;
+    if (!pl || b.x - home.x > 700) return;
+    const was = this.friend, f = (this.friend = friendAt(host.t - this.splash, home, edge, b)), on = f.in && p.grounded && host.standingOnId === id;
+    // (both of them whole in the picture from the moment he lets himself go, his face too)
+    if ((f.in || f.turn > 0) && (this.exitHolds() || Math.abs(p.x - b.x) < 230)) { BOX.x0 = Math.min(p.x, f.x + this.drift) - 130; BOX.x1 = Math.max(p.x + 40, f.x + this.drift + 150); BOX.y0 = Math.min(p.y - 110, f.y - 90); BOX.y1 = b.y + 30; host.frame(BOX); host.focus(BOX); }
+    if (!f.in) { if (f.turn > 0) pl.broken = true; if (was && !was.turn && f.turn > 0) sound.playLog(); return; }
+    if (this.hiss2 < 0) { this.hiss2 = host.t; pl.broken = false; pl.y = b.y - FRIEND.belly; sound.playSplash(2); host.shake(0.2); this.burst(f.x, b.y - 8, 9, false); this.log.push({ t: host.t, what: 'friend', x: f.x, y: b.y }); }
+    const go = on ? Math.min(FRIEND.drift * dt, FRIEND.to - FRIEND.at - this.drift) : 0;
+    this.drift += go; f.x += this.drift;
+    if (on) p.x += go;
+    pl.x = f.x - BELLY.w / 2; pl.width = BELLY.w;
+  }
+  /** on foot he does not walk through who lies there: big paws lift him up on that belly (off the hot ground, too) */
+  private pawed(host: PieceHost) {
+    const p = host.player;
+    if (!p.grounded || this.run.on || this.splash >= 0 || this.row.bellyIds.includes(host.standingOnId ?? -1)) return;
+    const i = this.big.findIndex((o, k) => { const q = this.row.bellies![k]; return !o.snug && o.t < 0 && q.helped === undefined && Math.abs(o.x - p.x) < (BELLY.body / 2 - 14) * (q.size ?? 1) && Math.abs(q.y - p.y) < 8; });
+    if (i < 0) return;
+    this.oof[i] = host.t;
+    host.toss?.(speedFor(BELLY.small, PHYS.gravUp, 1 / 30));
+    sound.playBounce();
+    this.log.push({ t: host.t, what: 'paws', x: p.x, y: p.y, n: BELLY.small });
+  }
+  /** a stick in his hands and he only pushes against a wall: after a while he hops onto it by himself, and so sees how */
+  private pushed = 0;
+  private shows(dt: number, host: PieceHost) {
+    const p = host.player, pushes = p.grounded && this.run.has && !this.run.on && !this.sits && !!host.steer && Math.abs(p.vx) < 20;
+    this.pushed = pushes ? this.pushed + dt : 0;
+    if (this.pushed > SHOWS) { this.pushed = 0; host.toss?.(speedFor(HOP, PHYS.gravUp, dt)); this.was = true; }
+  }
+  /** at the pool's end the card waits till who comes in after him is in, and the two of them have had a moment of it; a tap ends it */
+  private door = false;
+  exit() { this.door = true; }
+  skip() { this.door = false; }
+  exitHolds(): boolean { return this.door && this.splash >= 0 && !!this.row.basin && this.now - this.splash < BATH; }
+  private feet(dt: number, host: PieceHost) {
+    const p = host.player, b = this.row.basin, door = host.heat?.();
+    if (b && this.splash < 0 && p.grounded && Math.abs(p.x - b.x) < BASIN / 2 && Math.abs(p.y - b.y) < 14) { this.splash = host.t; sound.playSplash(2); this.burst(b.x, b.y - 8, 9, false); this.log.push({ t: host.t, what: 'hiss', x: p.x, y: p.y }); if (this.run.has) { p.vx = 0; this.run.on = this.run.has = false; this.last = { x: b.x + 236, y: b.y }; sound.playLog(); } }
+    // (in the water he wades: so he is still there when somebody comes in after him)
+    if (b && this.splash >= 0 && p.grounded && Math.abs(p.x - b.x) < BASIN / 2 + 10 && Math.abs(p.y - b.y) < 20) p.vx = Math.max(-WADES, Math.min(WADES, p.vx));
+    if (this.run.on) door?.coolHim();
+    this.pawed(host);
+    const hot = p.grounded && !this.run.on && this.hotAt(host, p.x, p.y), lands = hot && !this.stood;
+    this.stood = p.grounded;
+    this.cool ??= p.grounded ? { x: p.x, y: p.y } : null;
+    if (hot) door?.warmHim((lands ? FEET.lands : 0) + dt * FEET.stands);
+    const sat = this.sits; this.sits = !!door?.sits;
+    // (a thumb that stayed on the glass while he fanned himself counts as soon as he is up: he hops onto his stick)
+    this.shows(dt, host);
+    this.up = sat && !this.sits ? 0.12 : this.sits ? 0 : this.up - dt;
+    if (this.up > 0 && this.run.has && !this.run.on && this.held && p.grounded) { this.up = 0; host.toss?.(speedFor(HOP, PHYS.gravUp, dt)); this.was = true; return; }
+    // (with a stick in his hands he gets up and goes on; but who sits down a second time and nothing cooled him between is put back as well)
+    if (p.grounded && !hot) this.sat = 0;
+    if (sat && !this.sits) this.sat++;
+    if (!sat || this.sits || (this.run.has && this.sat < 2) || !this.cool || this.shadeAt(p.x, p.y) || !p.grounded) return;
+    this.sat = 0;
+    this.misses++;
+    this.log.push({ t: host.t, what: 'red', x: p.x, y: p.y, n: this.misses });
+    // (three times: an old root in the next soft earth sprouts by itself)
+    const c = this.cool, bed = this.misses >= FEET.helpAfter && this.row.soft.find((q) => q.x1 > c.x && !this.trees.some((t) => t.x > q.x0 - 10 && t.x < q.x1 + 10));
+    if (bed) { this.misses = 0; this.grow((bed.x0 + bed.x1) / 2, bed.y, 0.5); }
+    host.setBack(c.x, c.y, 'loss');
+    this.run.on = false;
+  }
+  respawn() { this.run.on = false; this.run.touch = 0; this.run.pull = false; this.was = false; }
+  /** who stands or lies in the pool, and how wide each is at the water's line */
+  private wet(host: PieceHost): Array<readonly [number, number]> { const b = this.row.basin!, p = host.player, f = this.friend, out: Array<readonly [number, number]> = []; if (f?.in) out.push([f.x + 4, 250]); if (Math.abs(p.x - b.x) < BASIN / 2 && Math.abs(p.y - b.y) < 8) out.push([p.x, 52]); return out; }
+  /** him, on it: */
+  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+    const r = this.run;
+    if (!r.on) return false;
+    const full = r.pull ? STICK.deep : STICK.touch, down = r.touch > 0 ? (r.pull ? Math.sin(Math.min(1, (full - r.touch) / full + 0.25) * Math.PI * 0.5) : 0.35) : 0;
+    return drawOnStick(ctx, host.player, this.share, down, this.lean, r.pull, this.bud, r.left <= 1);
+  }
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
+    const v = host.view, a = v.x - 40, b = v.x + v.w + 40, p = host.player;
+    if (layer === 'front') { const w = this.row.basin; if (w && w.x + 200 > a && w.x - 200 < b) drawBasinFront(ctx, w.x, w.y, this.splash < 0 ? 1 : Math.min(1, (host.t - this.splash) / 1.3), this.hiss2 < 0 ? 1 : Math.min(1, (host.t - this.hiss2) / 1.3), this.wet(host)); return; }
+    for (const [n, q] of this.row.soft.entries()) if (q.x1 > a && q.x0 < b) { const [e0, e1] = (this.beds[n] ??= this.hot.some((o) => o.x0 < q.x1 && o.x1 > q.x0 && Math.abs(o.y - q.y) < 12) ? [q.x0, q.x1] : this.groundAt((q.x0 + q.x1) / 2, q.y, host)); /* (in hot ground its plates have an end of their own there) */ drawEarth(ctx, Math.max(q.x0, e0), Math.min(q.x1, e1), q.y); for (const [k, x] of [q.x0 + (q.x1 - q.x0) * 0.24, q.x0 + (q.x1 - q.x0) * 0.72].entries()) if (!this.trees.some((t) => Math.abs(t.x - x) < t.w / 2)) drawSprout(ctx, x, q.y, k); }
+    for (const q of this.trees) if (q.x + q.w > a && q.x - q.w < b) { const u = Math.min(1, q.t / TREE.grows), s = 1 - (1 - u) * (1 - u) * (1 - u); const [x0, x1] = this.shadeOf(q); drawShade(ctx, x0, x1, q.y); drawTree(ctx, q.x, q.y, q.h, q.w, s); }
+    const fr = this.friend, last = (this.row.bellies?.length ?? 0) - 1;
+    this.row.bellies?.forEach((q, i) => { if (!(fr && i === last) && (q.helped === undefined || this.big[q.helped].snug)) { const o = this.big[i]; if (o.x + 140 > a && o.x - 140 < b) { drawBellyTurned(ctx, o.x, q.y, this.turnOf(o), host.t, this.heads[i], this.oof[i] ?? -9, q.size, o.snug || q.helped !== undefined, q.breath ? this.air[i] : undefined, o.eye > 0); } } });
+    if (this.row.basin) drawBasin(ctx, this.row.basin.x, this.row.basin.y, this.splash < 0);
+    if (fr && fr.x + 200 > a && fr.x - 200 < b) drawBellyTurned(ctx, fr.x, fr.y + (fr.in ? 1.6 * Math.sin(host.t * 2.4) : 0), fr.turn, host.t, this.heads[last], -9, 1, fr.in);
+    for (const s of this.row.stands ?? []) if (s.x > a - 40 && s.x < b + 40) for (const [i, d] of [-22, 0, 20].entries()) drawStanding(ctx, s.x + d, s.y, 1, (i - 1) * 0.12);
+    if (this.last) drawStanding(ctx, this.last.x, this.last.y, 0.1, 0.1);
+    if (this.run.has && !this.run.on) drawCarried(ctx, p, this.share);
+    for (const q of this.chips) stampChip(ctx, q.x, q.y, 1 - q.t / 0.7, q.n);
+    for (const q of this.puffs) { const u = q.t / q.for; stampPuff(ctx, q.x, q.y, q.r * (0.7 + 0.8 * u), 1 - u, q.dark); }
+  }
+}
+export const STICK_PIECE: PieceKind = { id: 'stick', start: (stage, host) => { if (!stage.stick) return null; wearW9(!stage.gray); inW9('pepper'); inW9('sleeper'); if (stage.stick.basin) inW9('pool'); return new StickPiece(stage.stick, !!host.easy, stage.hotGround); } };
