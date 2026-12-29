@@ -1,6 +1,6 @@
 # 9-10, round one only, in gray, played by a stranger (SCOUT-W7, Tue 12-29, from 11:05 AM)
 
-1e1750552 (t-eng-w5f's head, newer than 93e4b37bf), toy `w910`, Normal. Upright whole four times (as a curious one, impatient, just playing, and one that never plays along), sideways once whole. By touch, clock stepped by me: **nothing about how hard it feels, no sound** (I don't know what a joke's timing is like at full speed). No notes, tests or words list read. In the program's values I saw "need 5" and the end's title only when it came. No page errors, no heart lost anywhere.
+1e1750552 (t-eng-w5f's head, newer than 93e4b37bf), toy `w910`, Normal. Upright whole three times (curious, impatient, just playing), twice more without hitting anything (one walks away, one stands still), sideways once whole. By touch, clock stepped by me: **nothing about how hard it feels, no sound** (I don't know what a joke's timing is like at full speed). No notes, tests or words list read. In the program's values I saw "need 5" and the end's title only when it came. No page errors, no heart lost anywhere.
 
 ![Nobody here; Hello?; there is a speech; lost my place; sorry, roar; and the end](r1.jpg)
 
@@ -21,7 +21,7 @@ I stood still and looked. The coal came to rest in front of me, glowed, went out
 
 ## What is missing, worst first
 1. **The round stops, it doesn't end.** After the last hit his eyes come up, he looks at me, blinks, and for five seconds nothing else happens; then "WELCOME · MAGMA DRAKE" is written there. Welcome to what? I had only just met him. It's round one only, so perhaps the rest will answer it; but this round needs its own last beat: the wall is so low now that he can't hide any more, he notices, and has to say something. (Proposed, not tried.)
-2. **Too quickly over for the one who plays well.** Whoever just hits the coal is through after three hits and 13 seconds, and hears two of his lines. The impatient one needs five hits, also 13 seconds. The slow, curious one gets the whole character, the good one gets the least. The coal could come back a second time before it knocks the stone out: to and fro, that's what he wants, and what I wanted too.
+2. **Too quickly over for the one who plays well.** Whoever just hits the coal is through after three hits and 13 seconds, and hears little: in the sideways run he said nothing at all after the second and the third hit. The impatient one needs five hits, also 13 seconds. The slow, curious one (four hits, a good 40 seconds) gets the whole character, the good one gets the least. The coal could come back a second time before it knocks the stone out: to and fro, that's what he wants, and what I wanted too.
 3. **He watches me, and I can't do anything with it.** He comes up when I stand still. That's an invitation, and I expected something to come of it: that he comes a bit further, that he throws more boldly. Apart from "Hello?" it stays the same for as long as I like.
 4. **Whoever stands still gets no help.** Coal in front of him, 30 seconds, not a word, the picture stands. Whoever walks away gets "Dot: Tap it back!" after about 18 s. One tap still works, so it's no dead end; but it's the shy child who is left alone there.
 Small:
