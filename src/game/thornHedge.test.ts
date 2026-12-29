@@ -33,6 +33,7 @@ test('who goes to the roots when the eyes go red is never struck, even half a se
   for (const round of [1, 2] as const) for (const late of [0.1, 0.3, 0.5]) { const p = play({ every: 0.3, late, round }); assert.equal(p.hits, 0, `round ${round}, late ${late}`); assert.ok(p.h.through); }
   const h = new ThornHedge(R); h.depth.fill(2, 0, 2); const a = h.redFor; h.depth.fill(6, 0, 2); assert.ok(h.redFor - a >= (4 * R.bite[0]) / 285 - 0.02);
 });
+test('who taps as fast as he can does not keep the eyes from going red', () => { const h = new ThornHedge(R); let t = 0; while (h.mood === 'still' && t < 3) { h.bite(at(h), R.floor, 1); h.step(DT); t += DT; } assert.equal(h.mood, 'red'); assert.ok(h.bites <= HEDGE.wakes + 1); });
 test('who never leaves never gets through: struck again and again, the hole closes by all he had bitten', () => {
   for (const every of [0.17, 0.26, 0.5]) for (const round of [1, 2] as const) { const p = play({ every, late: 99, round }); assert.ok(!p.h.through, `every ${every}, round ${round}: through in ${p.t.toFixed(0)} s`); assert.ok(p.hits > 10); }
 });
@@ -65,9 +66,15 @@ test('round three: the light and the thorn stop at his arm; two bites and it wit
   const l = new ThornLash(THORNBARK_ROOM.lash), F = l.row.floor; while (l.mood !== 'red') l.step(DT); l.step(0.1); assert.equal(l.tip, l.row.to, 'at first the whole floor is red'); while (l.t < LASH.lands) l.step(DT); assert.equal(l.tip, l.at);
   while (l.mood === 'red') { assert.ok(!l.strikes(l.at - 40, F, HALF)); l.step(DT); } l.step(0.1); assert.ok(l.strikes(l.at - 60, F, HALF)); assert.ok(!l.strikes(l.at + 30, F, HALF)); assert.ok(!l.strikes(l.at - 60, F - 90, HALF), 'nor who is over it');
   while (l.mood !== 'stuck') l.step(DT); assert.equal(l.bite(l.at + 200, F, 1), null); assert.equal(l.bite(l.at + 30, F, 1), null, 'he must look at it'); assert.ok(l.bite(l.at + 30, F, -1)); l.step(0.2); assert.equal(l.n, 0); assert.ok(l.bite(l.at + 30, F, -1)); steps2(l, 0.3); assert.equal(l.n, 1);
-  while (l.mood !== 'stuck') l.step(DT); while (l.mood === 'stuck') l.step(DT); assert.equal(l.n, 1); const m = new ThornLash(THORNBARK_ROOM.lash); while (m.mood !== 'out') m.step(DT); m.hit(); while (m.mood === 'out') m.step(DT); assert.equal(m.mood, 'back', 'it has what it came for: nothing hangs in the arm');
+  while (l.mood !== 'stuck') l.step(DT); l.bite(l.at - 40, F, 1); while (l.mood === 'stuck') l.step(DT); assert.equal(l.n, 1); assert.equal(l.bites, 1, 'what is bitten stays bitten'); const m = new ThornLash(THORNBARK_ROOM.lash); while (m.mood !== 'out') m.step(DT); m.hit(); while (m.mood === 'out') m.step(DT); assert.equal(m.mood, 'back', 'it has what it came for: nothing hangs in the arm');
 });
 const steps2 = (l: ThornLash, s: number) => { for (let t = 0; t < s; t += DT) l.step(DT); };
+
+test('a pair: while the first hangs the light runs again, and the second takes who stays before the arm; then four bites; and the stump at the end is six, with no light', () => {
+  const l = new ThornLash(THORNBARK_ROOM.lash), F = l.row.floor; l.n = l.row.pairs; while (l.mood !== 'stuck') l.step(DT); while (l.two === 'no') l.step(DT); assert.ok(l.secondFor >= 1.5); let hit = false; const b = l.at - 60; while (l.two === 'light') { l.step(DT); hit ||= l.strikes(b, F, HALF); assert.ok(!l.strikes(l.at + 30, F, HALF)); } assert.ok(hit); assert.equal(l.two, 'there');
+  for (let i = 0; i < 4; i++) { assert.equal(l.mood, 'stuck'); assert.ok(l.bite(l.at + 30, F, -1)); steps2(l, 0.2); } steps2(l, 0.3); assert.equal(l.n, l.row.pairs + 1);
+  l.n = l.row.hands.length; l.mood = 'back'; steps2(l, 0.6); assert.equal(l.mood as string, 'last'); for (let i = 0; i < LASH.last; i++) { assert.equal(l.bite(l.row.from + 40, F, 1), null); assert.ok(l.bite(l.row.from + 40, F, -1)); steps2(l, 0.2); assert.ok(!l.strikes(l.row.from + 40, F, HALF)); } steps2(l, 0.3); assert.equal(l.mood as string, 'done');
+});
 
 // ON THE REAL ENGINE
 test('the row has no faults', () => assert.deepEqual(guardianFaults(THORNBARK_ROW), []));

@@ -17,14 +17,14 @@ const F = 1250, L = 400;
 export const HEDGE_ROW: HedgeRow = { x: L + 218, floor: F, bite: [22, 44], deep: 7, high: 11, roots: [L, L + 96] };
 /** he sits behind it, this far over; the room's right wall */
 export const SITS = L + 474, WALL = L + 640;
-export const THORNBARK_ROOM: ThornbarkRow = { hedge: HEDGE_ROW, sits: SITS, lash: { from: L + 104, to: SITS - 96, floor: F, hands: [L + 272, L + 214, L + 164, L + 246, L + 190], pairs: 3 } };
+export const THORNBARK_ROOM: ThornbarkRow = { hedge: HEDGE_ROW, sits: SITS, lash: { from: L + 104, to: SITS - 96, floor: F, hands: [L + 272, L + 214, L + 164, L + 246, L + 190, L + 164], pairs: 3 } };
 export const THORNBARK_ROW: GuardianRow = {
   cast: 'thornbark', name: 'Thornbark', won: 'FREE AT LAST', need: 1, seam: { secs: 3.2 },
-  rounds: [{ start: L + 48, floor: F }, { start: L + 48, floor: F, comes: 'stays' }, { start: SITS - 150, floor: F, faces: -1, comes: 'stays', need: 5 }],
+  rounds: [{ start: L + 48, floor: F }, { start: L + 48, floor: F, comes: 'stays' }, { start: SITS - 150, floor: F, faces: -1, comes: 'stays', need: 7 }],
   words: [
     { when: 'opens', round: 0, who: 'Dot', text: 'Nibble! Then back to the roots!' }, { when: 'free', round: 0, text: 'That was not me.' }, { when: 'help', round: 0, who: 'Dot', text: 'Red eyes? Back to the roots!' },
     { when: 'opens', round: 1, text: 'It grows back. So come back.' }, { when: 'help', round: 1, who: 'Dot', text: 'Bite high! The arm takes the deepest hole.' },
-    { when: 'opens', round: 2, text: 'They want you now. Get behind me.' }, { when: 'cue', cue: 'stuck', round: 2, who: 'Dot', text: 'It\'s stuck! Bite it!' }, { when: 'help', round: 2, who: 'Dot', text: 'Behind his arm! Then bite the thorn!' },
+    { when: 'opens', round: 2, text: 'They want you now. Get behind me.' }, { when: 'cue', cue: 'stuck', round: 2, who: 'Dot', text: 'It\'s stuck! Bite it!' }, { when: 'cue', cue: 'last', round: 2, who: 'Dot', text: 'That\'s all of it! Eat it up!' }, { when: 'help', round: 2, who: 'Dot', text: 'Behind his arm! Then bite the thorn!' },
     { when: 'end', at: 0.3, text: 'One is left. In my paw.' },
   ],
   end: { moments: [[ROOM.end.plop, 'plop'], [ROOM.end.hums[0], 'hums']], lasts: ROOM.end.lasts },
@@ -50,7 +50,7 @@ export const THORNBARK_CAST: GuardianCast = {
       case 'struck': host.shake(0.25); sound.playBounce(); break;
       case 'lands': sound.playLand(0.5); break;
       case 'through': sound.playRoadStep(0); break;
-      case 'withers': crunch(H.log.length); sound.playRoadStep([0, 2, 4, 7, 12][Math.min(4, H.lash.n - 1)]); break;
+      case 'withers': crunch(H.log.length); sound.playRoadStep([0, 2, 4, 5, 7, 9, 12][Math.min(6, H.lash.n - 1)]); break;
       case 'plop': sound.playBounce(); host.shake(0.15); break;
       case 'hum': sound.playRoadStep([0, 4, 7][H.sings]); break;
       default:
@@ -60,6 +60,7 @@ export const THORNBARK_CAST: GuardianCast = {
   knows(g, h): GuardDoes {
     const H = roomOf(g), it = H.it, l = H.lash; if (g.part !== 'plays' || H.carry) return {};
     if (g.i < 2) { if (it.shut) return h.x > HEDGE_ROW.roots[1] - 22 ? { goes: -1 } : {}; return it.near(h.x, h.y, h.facing) ? { punch: true } : { goes: 1 }; }
+    if (l.mood === 'last') return h.x < l.row.from + 66 && h.facing < 0 ? { punch: true } : { goes: -1 };
     if (l.mood === 'stuck' && l.two !== 'light') { if (h.x > l.at + 30) return { goes: -1 }; return h.facing < 0 || h.x < l.at - 26 ? { punch: true } : { goes: -1 }; }
     // (behind his arm, wherever it comes down; and not all the way to him: one wants to be quick at the thorn)
     const to = l.at + 58; return Math.abs(h.x - to) > 26 ? { goes: h.x > to ? -1 : 1 } : {};

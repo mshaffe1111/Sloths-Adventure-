@@ -120,8 +120,8 @@ function vine(c: Ctx, pts: ReadonlyArray<readonly [number, number]>, w: number, 
 }
 /** the thorns that stand over the old roots now */
 function thicket(c: Ctx, H: ThornbarkRoom, t: number) {
-  if (H.risen <= 0) return; const [x0] = H.row.hedge.roots, y = H.row.hedge.floor, end = H.end >= 0 ? Math.min(1, H.end / 1.4) : 0, k = H.risen * (1 - 0.8 * end), L = H.lash, angry = L.mood === 'red' ? 1 : 0, col = mix(C.dark, '#a59d74', Math.min(1, end + L.n * 0.2)); if (k <= 0.02) return;
-  for (let i = 0; i < 6; i++) { const h = (90 + 150 * some(i + 50)) * k * (1 - 0.13 * L.n), b = x0 - 20 + i * 22, pts: Array<[number, number]> = []; for (let j = 0; j <= 9; j++) { const u = j / 9; pts.push([b + Math.sin(u * 3 + i) * 16 + Math.sin(t * (angry ? 9 : 1.6) + i + u * 3) * (angry ? 7 : 4) * u + u * u * 26, y - h * Math.sin(u * 2.2)]); } vine(c, pts, 15, col); }
+  if (H.risen <= 0) return; const [x0] = H.row.hedge.roots, y = H.row.hedge.floor, end = H.end >= 0 ? Math.min(1, H.end / 1.4) : 0, k = H.risen * (1 - 0.8 * end), L = H.lash, angry = L.mood === 'red' ? 1 : 0, col = mix(C.dark, '#a59d74', Math.min(1, end + L.n * 0.14)); if (k <= 0.02) return;
+  for (let i = 0; i < 6; i++) { const h = (90 + 150 * some(i + 50)) * k * (1 - 0.08 * Math.min(6, L.n)) * (L.mood === 'last' ? 0.62 - 0.08 * L.bites : 1), b = x0 - 20 + i * 22, pts: Array<[number, number]> = []; for (let j = 0; j <= 9; j++) { const u = j / 9; pts.push([b + Math.sin(u * 3 + i) * 16 + Math.sin(t * (angry ? 9 : 1.6) + i + u * 3) * (angry ? 7 : 4) * u + u * u * (L.mood === 'last' ? -30 - 9 * L.bites : 26), y - h * Math.sin(u * 2.2)]); } vine(c, pts, 15, col); }
 }
 function lashLight(c: Ctx, H: ThornbarkRoom) {
   const L = H.lash, second = L.two === 'light'; if (L.mood !== 'red' && L.mood !== 'out' && !second) return; const y = L.row.floor - LASH.high - (second ? 16 : 0), h = LASH.thick + (second ? 24 : 0), k = second ? L.t2 / L.secondFor : L.t / L.redFor;

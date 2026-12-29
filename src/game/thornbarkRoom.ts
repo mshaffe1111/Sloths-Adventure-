@@ -56,7 +56,7 @@ export class ThornbarkRoom {
   }
   /** a lost life: the holes stay (S-1 alone) */
   again() { this.carry = null; this.asked = 0; this.early = false; if (this.round < 2) this.it.life(); else this.lash.again(); }
-  gives() { if (this.round < 2) this.it.depth.fill(this.row.hedge.deep, 0, 2); else { this.lash.n = this.row.lash.hands.length; this.lash.mood = 'done'; } }
+  gives() { if (this.round < 2) this.it.depth.fill(this.row.hedge.deep, 0, 2); else { this.lash.n = this.row.lash.hands.length + 1; this.lash.mood = 'done'; } }
 
   /** how far right he may go, his feet at y */
   stop(y: number): number { const R = this.row.hedge, end = R.x + R.deep * R.bite[0]; return this.round === 2 ? this.row.lash.to - ROOM.half : Math.min(this.it.stop(y, ROOM.half), end - ROOM.half); }
@@ -125,7 +125,8 @@ export class ThornbarkRoom {
     const L = this.lash, now = L.step(dt);
     if (now === 'red') this.note('the thorns: red', 'red'); if (now === 'arm') { this.note(`his arm at ${L.at}`, 'arm'); tell.cue('arm'); } if (now === 'out') this.note('the thorn', 'out');
     if (now === 'stuck') { this.note('it hangs in his arm', 'stuck'); if (L.two !== 'there') tell.cue('stuck'); } if (now === 'loose') this.note(L.struck ? 'back with it' : 'it tears loose', 'loose');
-    if (now === 'withers') { this.crumbs(L.row.hands[L.n - 1] - 40, L.row.floor - LASH.high, 12); this.note(`withers: ${L.n}`, 'withers'); tell.got(); }
+    if (now === 'last') { this.note('only a stump is left', 'stuck'); tell.cue('last'); }
+    if (now === 'withers') { this.crumbs((L.row.hands[L.n - 1] ?? L.row.from) - 40, L.row.floor - LASH.high, 12); this.note(`withers: ${L.n}`, 'withers'); tell.got(); }
     if (!this.carry && L.strikes(h.x, h.y, ROOM.half)) { L.hit(); this.takes(h, Math.min(this.row.lash.to - 30, L.at + 74), tell, L.row.from); }
   }
 
