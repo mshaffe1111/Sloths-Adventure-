@@ -117,7 +117,7 @@ export class LampRoadPiece implements StagePiece {
   private fromBehind(n: { s: LampStand; r: StandRun; i: number }, q: Fire, host: PieceHost) {
     const B = ROAD.backs, k = ++n.r.backs; if (n.s.behind === undefined || k < B.hits) return;
     if (n.s.warns && k % B.hits === 0 && k / B.hits <= B.says) { this.say('warns', () => host.help?.(n.s.warns!, { key: `road:behind:${n.i}:${k}`, now: true })); this.log.push({ t: host.t, what: 'told', stand: n.i }); }
-    const l = n.s.lamps.map((l, i) => ({ l, i })).filter((a) => !!a.l.by && n.r.lit[a.i] < 0 && a.l.x > host.player.x).sort((a, b) => a.l.x - b.l.x)[0]; if (!l) return;
+    const l = n.s.lamps.map((l, i) => ({ l, i })).filter((a) => !!a.l.by && n.r.lit[a.i] < 0 && a.l.x > host.player.x).sort((a, b) => a.l.x - b.l.x)[0]; if (!l || (host.easy && n.r.byHelp)) return; /* (on Easy the other help lights a lamp as well: never two in a row, or the room plays itself) */
     const f = this.fires.send({ kind: q.spec.kind, y: q.spec.y, side: 1, from: q.x, to: l.l.x + 60, speed: ROAD.speed * B.on, leaps: true }, host); f.phase = 'fly'; f.t = 0; this.goesOn.add(f);
   }
   /** has it come to a wick */
@@ -135,7 +135,7 @@ export class LampRoadPiece implements StagePiece {
       if (this.through.has(q)) { q.phase = 'gone'; this.flares.set(key, this.t); this.fires.sparks.burst(l.x, q.y, 6, 100, true); this.say('flares', () => sound.playRoadStep(0)); this.log.push({ t: host.t, what: 'flares', stand: n.i }); break; }
       // (help, where nothing plays itself: the bowl flares up, and is out again: he has seen how, and it asks him again)
       if (q.spec.leaps && !this.goesOn.has(q) && !helpLights(n.s, n.r, host.easy)) { q.phase = 'gone'; n.r.wasted = 0; this.flares.set(key, this.t); this.fires.sparks.burst(l.x, n.s.floor - l.up, 9, 120, true); this.say('flares', () => sound.playRoadStep(0)); this.log.push({ t: host.t, what: 'flares', stand: n.i }); break; }
-      if (n.s.rounds) { n.r.byHelp = !!q.spec.leaps && !this.goesOn.has(q); if (!n.r.byHelp) n.r.hits = 0; }
+      if (n.s.rounds) { n.r.byHelp = !!q.spec.leaps; if (!q.spec.leaps || this.goesOn.has(q)) n.r.hits = 0; }
       n.r.lit[k] = this.t; n.r.wasted = q.spec.leaps && !n.s.shows && !n.s.stream ? ROAD.idle - 1 : 0; q.phase = 'gone'; // (helped to one lamp of a stand: to its next after one less)
       const lit = this.runs.reduce((m, r) => m + r.lit.filter((a) => a >= 0).length, 0);
       this.fires.sparks.burst(l.x, q.y, 9, 150);
