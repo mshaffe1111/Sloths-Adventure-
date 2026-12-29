@@ -6,6 +6,7 @@
  */
 import type { PlayerState } from './types.ts';
 import { drawPaintedHim, drawStoryHim, shadowOf } from './heatArt.ts';
+import { coatPainted, mudOver, paintCoat, paintHunter, paintMud, paintPaw, paintShorts, paintSleeper, paintTired } from './coatPaint.ts'; // (ART-W6: in paint)
 import { COAT, HELP, HUNTER, bedOf, type HunterKind, type HunterRow, type HunterRun, type PuddleRow } from './mudCoat.ts';
 
 type G = CanvasRenderingContext2D;
@@ -96,9 +97,10 @@ const blob = () => pic('blob', 60, 44, 30, 22, (g) => { g.beginPath(); g.moveTo(
 /** (under the title card) every picture is made now */
 export function warmCoat(): void { ash(); peek(); popped(); begs(); shows(); putsOn(); walks(true); walks(false); sits(); sadly(); smiles(); cups(); lifting(); coat(); asleep(); flat(); puddle(); paw(); blob(); catShadow(); }
 
-export const drawPuddle = (ctx: G, q: PuddleRow): void => put(ctx, puddle(), q.x, q.y, q.w / 152, 1);
+export const drawPuddle = (ctx: G, q: PuddleRow): void => coatPainted() ? paintMud(ctx, q.x, q.y, q.w) : put(ctx, puddle(), q.x, q.y, q.w / 152, 1);
 /** a hunter where he is, and what he does; `t` the game's time */
 export function drawHunter(ctx: G, row: HunterRow, h: HunterRun, t: number, /** a wall stands at the end of him as he sleeps: no shade on it */ wall = false, /** where Pokey is */ px = -1e9, /** where he points when there is no mud */ mud: { way: 1 | -1; below: boolean } | null = null): void {
+  if (coatPainted()) { paintHunter(ctx, row, h, t, wall, px, mud); return; }
   const z = size(row.who), far = Math.abs(h.x - row.x) > 1;
   const up = h.phase === 'up' ? 1 - (1 - Math.min(1, h.t / 0.12)) ** 2 : h.phase === 'sinks' ? 1 - Math.min(1, h.t / 0.25) : 0;
   if (h.phase === 'ash' || h.phase === 'shivers' || h.phase === 'sinks' || h.phase === 'up') {
@@ -172,12 +174,12 @@ function reaches(ctx: G, x: number, y: number, l: { x: number; bottom: number },
   const px = l.x + 4 + 3 * Math.sin(t * 1.7), py = y + down;
   ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = LINE; ctx.lineWidth = 20; ctx.beginPath(); ctx.moveTo(x - 34, y - 46); ctx.quadraticCurveTo(l.x, y - 40, px, py); ctx.stroke(); ctx.strokeStyle = FUR; ctx.lineWidth = 14; ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = LINE; oval(ctx, px, py + 4, 13, 11, FUR); if (has) put(ctx, coat(), px, py + 24, 0.9, 0.9); ctx.restore();
 }
-export function drawTired(ctx: G, x: number, y: number, given: boolean, t: number): void { if (given) sleeper(ctx, x, y, 'small', t); else put(ctx, flat(), x, y, 1, 1 + 0.05 * Math.sin(t * 5)); }
+export function drawTired(ctx: G, x: number, y: number, given: boolean, t: number): void { if (coatPainted()) { if (given) paintSleeper(ctx, x, y, 'small', t); else paintTired(ctx, x, y, t); return; } if (given) sleeper(ctx, x, y, 'small', t); else put(ctx, flat(), x, y, 1, 1 + 0.05 * Math.sin(t * 5)); }
 
 /** him in his coat: thick mud on his body, thin on his head (his face stays his), and it drips */
 export function drawCoated(ctx: G, p: PlayerState, t: number): boolean {
   const did = drawPaintedHim(ctx, p, t, (g) => {
-    const c = '122,82,51', head = p.ducking ? -44 : -62, w = g.createLinearGradient(0, head - 12, 0, head + 10); w.addColorStop(0, `rgba(${c},0.3)`); w.addColorStop(1, `rgba(${c},0.8)`);
+    const c = '122,82,51', head = p.ducking ? -44 : -62; if (coatPainted()) { mudOver(g, head); return; } const w = g.createLinearGradient(0, head - 12, 0, head + 10); w.addColorStop(0, `rgba(${c},0.3)`); w.addColorStop(1, `rgba(${c},0.8)`);
     g.fillStyle = p.isDoubleJumping ? `rgba(${c},0.62)` : w; g.fillRect(-100, -160, 200, 176);
     g.globalAlpha = 0.5; g.fillStyle = MUDDARK;
     for (const [x, y, q] of [[-14, -52, 7], [12, -46, 6], [-6, -38, 8], [16, -26, 5], [-18, -18, 6], [4, -10, 5]] as const) { g.beginPath(); g.ellipse(x, y, q, q * 0.7, 0.4, 0, TAU); g.fill(); }
@@ -190,14 +192,14 @@ export function drawCoated(ctx: G, p: PlayerState, t: number): boolean {
 export function drawHoldsOut(ctx: G, p: PlayerState, to: 1 | -1, u: number, t: number, /** to somebody over him: up over his head */ high = false): boolean {
   if (!drawStoryHim(ctx, { ...p, facing: to }, 'talk_a')) return false;
   const k = Math.max(0, Math.min(1, u));
-  put(ctx, coat(), p.x + (p.drawDx ?? 0) + to * (high ? 40 - 34 * k : 40 + 12 * k), p.y - 60 - (high ? 38 * k : 0), 0.9, 0.9 * (1 + 0.03 * Math.sin(t * 7)));
+  const cx = p.x + (p.drawDx ?? 0) + to * (high ? 40 - 34 * k : 40 + 12 * k), cy = p.y - 60 - (high ? 38 * k : 0), ky = 0.9 * (1 + 0.03 * Math.sin(t * 7)); if (coatPainted()) paintCoat(ctx, cx, cy, 0.9, ky); else put(ctx, coat(), cx, cy, 0.9, ky);
   return true;
 }
 /** (a gray stand-in) bare, once he has had a coat: big white shorts with spots */
 export function drawShorts(ctx: G, p: PlayerState, t: number, still = false): void {
   if (p.climbing || p.hanging || p.isVineSwinging || p.swim || p.isDoubleJumping) return;
   const run = still ? 0 : p.grounded ? Math.min(1, Math.abs(p.vx) / 200) : 0.4, y = p.y - 27 - run * 5, flap = Math.sin(t * 20) * 2.5 * run;
-  ctx.save(); ctx.translate(p.x + (p.grounded ? p.drawDx ?? 0 : 0), y); ctx.scale(p.facing, 1); ctx.rotate(run * 0.08);
+  ctx.save(); ctx.translate(p.x + (p.grounded ? p.drawDx ?? 0 : 0), y); ctx.scale(p.facing, 1); ctx.rotate(run * 0.08); if (coatPainted()) { paintShorts(ctx, flap); ctx.restore(); return; }
   ctx.beginPath(); ctx.moveTo(-19, -8); ctx.lineTo(17, -8); ctx.lineTo(23 + flap, 15); ctx.lineTo(4, 15); ctx.lineTo(0, 5); ctx.lineTo(-5, 15); ctx.lineTo(-24 - flap, 14); ctx.closePath();
   ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = LINE; ctx.stroke();
   ctx.fillStyle = '#d8574a'; for (const [x, q] of [[-13, 1], [-2, -3], [11, 0], [15, 9], [-16, 10]] as const) { ctx.beginPath(); ctx.arc(x, q, 2.7, 0, TAU); ctx.fill(); }
@@ -208,8 +210,8 @@ export function drawPaw(ctx: G, x: number, y: number, s: number): void {
   if (s < 0 || s > COAT.paw) return;
   const u = s < COAT.plop ? 1 - (1 - s / COAT.plop) ** 2 : 1 - ((s - COAT.plop) / (COAT.paw - COAT.plop)) ** 2, tip = y + 20 - 150 * u;
   ctx.save(); ctx.beginPath(); ctx.rect(x - 140, y - 300, 280, 300); ctx.clip();
-  put(ctx, paw(), x - 26, tip, 1.15, 1.15);
-  if (s < COAT.plop) put(ctx, blob(), x - 14, tip - 16, 1, 1);
+  if (coatPainted()) paintPaw(ctx, x - 26, tip, s < COAT.plop); else put(ctx, paw(), x - 26, tip, 1.15, 1.15);
+  if (s < COAT.plop && !coatPainted()) put(ctx, blob(), x - 14, tip - 16, 1, 1);
   ctx.restore();
 }
 /** mud thrown up: `s` s since, from (x, y) */

@@ -9,3 +9,6 @@ export const COAT_TOY = '9-96';
 export const COAT_TOY_ROW = lay96();
 export const COAT_WAYS: ReadonlyArray<readonly [string, string]> = [['all', 'The whole level'], ...PLACES.map((p, i): [string, string] => [String(i), `${i + 1}. ${p.name}`])];
 export const coatToyLayout = (s: Setting, way = 'all'): DirectLayout => layout96(s, way === 'all' ? PLACES : PLACES.slice(+way));
+/** ... and in its paint (ART-W6; coatPaint.ts), under a number of its own, so the gray one stays gray */
+export const COAT_PAINT_TOY = '9-97';
+export const coatPaintLayout = (s: Setting, way = 'all'): DirectLayout => { const { gray: _gray, ...l } = coatToyLayout(s, way); return { ...l, lean: true as const }; };
