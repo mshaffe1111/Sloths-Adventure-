@@ -1,19 +1,27 @@
-# ENG-W9FIRE on 9-5's long road, for ENG-W5H (Tue 12-29), t-eng-w5h cf6ab24b1
+# ENG-W9FIRE on 9-5's long road, for ENG-W5H (Tue 12-29)
 
 A sloppy thumb that is not the level's own (`tools/testlink/road95hand.mjs`): lands up to 40 px off, slips up to 40 px, lies 0.2 to 0.35 s for a jump, forgets to lift now and then, jumps too soon or too late, sees plates, lizard and lump 0.2 s late, rests. Stands are those of `tower95().paths[2]`: 0 where he is set down, 9 to 11 the turn, 19 the lift.
-In a tree that has 9-5: `npx tsx tools/testlink/road95count.mjs plays=100 w=844` (engine, through the real recogniser); `node tools/testlink/road95play.mjs <out> ways=sideways plays=10 [easy]` (built page, real touches).
+In a tree that has 9-5: `npx tsx tools/testlink/road95count.mjs plays=100 w=844` (engine, the real recogniser, the real camera); `node tools/testlink/road95play.mjs <out> ways=sideways plays=10 [easy]` (built page, real touches). Read the numbers against each other: this hand is worse than most people's.
 
-## To mend
-1. **A short cut, both settings.** From an upper plate on the way out his two jumps bring him up onto the way back, past the turn: Normal from x 4,295 y 3,602 to x 4,454 y 3,420, and from about x 5,037 to 5,291 onto x 5,266 y 3,430; Easy from x 4,220 y 3,602 to x 4,368 y 3,420, and two more. By accident in 10 to 12 of 100 plays on Normal, 28 to 30 on Easy; fastest home in 9.7 s.
-2. **Normal, stand 16 to 17 (x 4,454 to 4,165): 195 px.** One jump clears it from the last 5 px of the plate only: it needs two. Missed 39 to 44 of 100. 14 to 15 is as wide, but is missed 3 of 100 (the lump throws him there; my guess, not proven).
+## Three states of t-eng-w5h, 100 plays each, sideways / upright
+| | cf6ab24b1 | 08961bd35b | f99d5f4941 |
+|---|---|---|---|
+| Normal, home | 92 / 92 | 85 / 77 (*) | 100 / 100 |
+| Normal, the middle one (s) | 51 / 47 | 72 / 60 | 38 / 41 |
+| Normal, hearts a play | 6.3 / 5.9 | 6.1 / 5.7 | 4.0 / 3.8 |
+| Normal, a life or more lost | 47 / 40 | 64 / 55 | 27 / 27 |
+| Easy, home; the middle one (s) | 100; 29 / 28 | 100; 29 / 29 | 100; 30 / 29 |
+| short cuts, Normal | 12 / 10 | 0 / 0 | 0 / 0 |
+| short cuts, Easy | 30 / 28 | 0 / 2 | 1 / 4 |
+| Normal, leap 16 to 17, missed of 100 | 62 / 57 | 27 / 24 | 37 / 40 |
 
-## On the engine, 100 plays each
-| | Normal, sideways | Normal, upright | Easy, sideways | Easy, upright |
-|---|---|---|---|---|
-| home | 92 | 92 | 100 | 100 |
-| the middle one (s) | 50.6 | 47.2 | 28.6 | 27.6 |
-| hearts a play | 6.3 | 5.9 | 0 | 0 |
-| a life or more lost | 47 | 40 | 0 | 0 |
-| in the lava, on the net, by the lump (a play) | 6.1, 3.1, 0.2 | 5.7, 3.3, 0.3 | 1.4, 1.1, 0.2 | 1.2, 1.1, 0.3 |
+(*) 59 / 59 for a hand that always waits for the lizard, as the road teaches: a life lost set him down at the turn, the lizard sat at the road's beginning. Mended in f99d5f4941.
 
-A miss costs 2.0 s (lava), 1.3 s (net), 5 to 8.5 s (lump), where no life is lost with it. Off a stone of the net in 0.8 s, worst 7.2 s. A life lost there means the whole road again. No place where he could not get on.
+## Found
+1. **The short cut** up from the way out to the way back. Left on Easy: from the upper plate x 4,879 y 3,572 to x 5,049 y 3,370, 202 px: he jumps again as he lands, rises 189, and is taken. 220 would be enough, I think; not tried.
+2. **The leap 16 to 17** (x 4,464 to 4,205) is the hardest of the road.
+3. **The net has a hole under it:** the stone hangs in the middle of the gap, who only just misses falls past it at x 4,180 to 4,260.
+4. **The lump** never has him unseen: at least 1.8 s in the picture before each of its catches. Its leap takes 0.33 s.
+
+**A wrong count of mine, corrected:** "16 to 17 missed 2 to 4 of 100" on 08961bd35b left out everyone who came down on a plate below. The table has the right numbers.
+**Not checked:** how the lump's look reads before it leaps; a real phone.
