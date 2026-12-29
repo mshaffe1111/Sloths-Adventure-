@@ -18,6 +18,7 @@ export const DRAKE_ROW: GuardianRow = {
   rounds: [{ start: X0 + 110, floor: F, room: { x0: X0 - 420, x1: W } }],
   words: [
     { when: 'opens', round: 0, text: 'There is nobody here.' }, { when: 'opens', round: 0, who: 'Pokey', text: 'All right. I\'ll wait.' }, { when: 'free', round: 0, text: 'Sorry. I mean, roar.' }, { when: 'cue', cue: 'hello', round: 0, text: 'Hello?' },
+    { when: 'cue', cue: 'speech', round: 0, text: 'I am to burn you. There is a speech.' }, { when: 'cue', cue: 'place', round: 0, text: 'I have lost my place.' },
     { when: 'help', round: 0, who: 'Dot', text: 'Tap it back!' }, { when: 'given', text: 'That was my elbow.' },
   ],
   end: { moments: [[1.3, 'looks']], lasts: 5 },

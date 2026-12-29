@@ -76,7 +76,7 @@ export class WallRound implements GuardRound {
   /** `n` stones out at the bottom, the rest comes down */
   private knock(n: number) {
     const F = this.row.floor; for (let i = 0; i < n && this.stones.length > 1; i++) { const q = this.stones.shift()!; this.loose.push({ x: this.row.x, y: F - q.up - WALL.h / 2, vx: 620 - 90 * i, vy: -250 - 150 * i, a: 0, va: 9 + 5 * i, t: 0 }); this.dropped++; }
-    this.stones.forEach((q, i) => { q.wait = Math.max(q.wait, i * WALL.zip); }); this.hangs = WALL.hangs[Math.min(n, 2) - 1]; this.top += WALL.starts; this.sinks = n; this.out.push('out');
+    this.stones.forEach((q, i) => { q.wait = Math.max(q.wait, i * WALL.zip); }); this.hangs = WALL.hangs[Math.min(n, 2) - 1]; this.top += WALL.starts; this.drops++; this.sinks = n; this.out.push('out');
   }
   private falls(dt: number) {
     let thunk = false;
@@ -117,7 +117,8 @@ export class WallRound implements GuardRound {
     // (it was going out as he hit it: it burns again)
     if (this.dark > 0 && this.dark < 1 && this.blow > 0 && this.near(c)) this.dark = 0;
     if (this.stale && h.pushes !== this.stale) this.stale = 0;
-    this.falls(dt); this.nothing(dt, h, blow || (!this.stale && (h.pushes !== 0 || Math.abs(h.vx) > STILL.stands)) || !h.grounded || !!this.burn);
+    this.falls(dt); if (this.out.includes('spikes') && this.dropped < this.need && !this.lull) tell.cue(this.lulled ? 'place' : 'speech');
+    this.nothing(dt, h, blow || (!this.stale && (h.pushes !== 0 || Math.abs(h.vx) > STILL.stands)) || !h.grounded || !!this.burn);
     // (lava: he hops out of it by himself)
     if (this.burn) { this.burn.t += dt; if (this.burn.t >= WALL.hop) this.burn = null; } else if (h.x > R.edge - 14 && h.y > R.floor + WALL.burns) { this.burn = { x0: h.x, y0: h.y, t: 0 }; this.stale = h.pushes; this.out.push('burnt'); tell.missed(h.x + 40); }
     if (this.dark > 0) return;
@@ -140,6 +141,7 @@ export class WallRound implements GuardRound {
   /** he has stopped to look; and he does so once */ lull = false; private lulled = false;
   /** s since it came down */ private landed = 0;
   private two = false; private was = false; private done = 0;
+  /** how often the wall has dropped: he looks another way each time */ drops = 0;
   /** how many stones the last blow took (the page's sound) */ get took(): number { return this.sinks; }
   /** not played: the wall comes to rest; and when it is won he comes up by himself, and stays */
   rests(dt: number, h: GuardHim) { this.out.length = 0; this.swings = h.swings ?? 0; this.was = h.thumb; this.down = -1; this.blow = 0; const won = this.dropped >= this.need; this.falls(dt); if (won) { this.done += dt; if (this.done > 1.3) this.eyes = Math.min(1, this.eyes + dt * 0.9); this.glow = 0; } else this.eyes = Math.max(0, this.eyes - dt / STILL.gone); if (this.burn) { this.burn.t += dt; if (this.burn.t >= WALL.hop) this.burn = null; } }
