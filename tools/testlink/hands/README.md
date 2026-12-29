@@ -31,3 +31,4 @@ It sees a pair lying side by side as one, gets behind it and rolls it; `OLD=1` l
 `plain88.mjs <built folder>`: 8-8 in an ordinary browser, clock running, everybody put to bed: is Dot drawn at the end? (A picture not on the toy page's keep list is a clear pixel.)
 
 9-10, folder `w910`: `dr.mjs <port> <mode> [react s] [secs]` plays round one of the first toy (c73986db1): `ordinary`, `quick`, `curious` (stands still till the eyes are up), `eager` (a tap a second), `still`. It prints each stone, each word and when the eyes are up.
+`w910/dr2.mjs <port> <mode> <tap when so near, px, or late s> [secs]`: round two (03459a995), chosen in the page's menu first. `near`, `child`, `slow` (a child 0.1 s late) watch the coal and hop to the stone with the light; `pro`, `eager`, `mash`, `stay`, `blind`, `still`.
