@@ -31,6 +31,7 @@ export class GuardianPiece implements StagePiece {
     const g = this.g;
     host.clear?.(); heartRow.keepAway(!g.hearts);
     this.does(g.step(dt, this.him(host), introCardUp()), host);
+    this.cast.runs?.(host, g, dt);
     // (nobody else's aside over a meeting; what he or she says of its own is said)
     if (!g.word || (g.word.word.who ?? 'guardian') === 'guardian') host.show();
     const box = this.cast.look?.(g, host.player, host.view); if (box) host.frame(box);
@@ -59,6 +60,8 @@ export class GuardianPiece implements StagePiece {
   holdsHim() { return this.g.part === 'end' || !!this.g.round.holds || this.fresh.holds(); }
   /** nobody is struck here */
   takesTap() { if (this.g.part === 'plays') this.g.round.tap?.(); }
+  tapBegins() { if (this.g.part === 'plays') this.g.round.tapBegins?.(); }
+  tapUndone() { this.g.round.tapUndone?.(); }
   private readonly count: PageCount = { rounds: 0, round: 0, need: 0, read: 0, glows: 0, plain: true };
   windows() { const g = this.g; return this.row.windows === false || g.part === 'over' ? null : Object.assign(this.count, { rounds: g.rounds.length, round: g.i, need: g.need, needs: g.needs, read: g.have, glows: g.part === 'plays' ? g.round.glows ?? 0 : 0 }); }
   far() { return this.g.far; }

@@ -86,6 +86,8 @@ export interface GuardRound {
   again(): void;
   /** he tapped: a round that has a use for it. Nobody is struck, and no arm goes up */
   tap?(): void;
+  /** the same tap the moment the finger comes down (a bite must be quick), and that it was a flick after all (StagePiece.tapBegins) */
+  tapBegins?(): void; tapUndone?(): void;
   /** the time in which it is not played (it opens, it is won, the end): what goes on in the picture all the same */
   rests?(dt: number, him: GuardHim): void;
   /** so many would be his for doing it right now (the windows glow) */
@@ -208,6 +210,8 @@ export interface GuardianCast {
   look?(g: Guardian, him: { x: number; y: number }, view: { readonly w: number; readonly h: number }): import('./stagePiece.types.ts').FocusBox | null;
   /** what is to be heard and felt of it */
   hears?(e: GuardEvent, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
+  /** each step, after the rule: what it does to him or to the stage's floors by its own hand */
+  runs?(host: import('./stagePiece.types.ts').PieceHost, g: Guardian, dt: number): void;
   /** he is drawn by it now, and not as ever */
   hero?(c: CanvasRenderingContext2D, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): boolean;
   /** THE HAND'S: what somebody does who knows the round, this moment (guardianPlay.ts makes a person of it) */
