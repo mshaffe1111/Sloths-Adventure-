@@ -48,3 +48,25 @@ Small:
 - The stump takes six bites after everything is already won; three would do.
 - Sideways the big last words lie across Pokey's head.
 Not tried: Easy, losing all hearts, two thumbs that lie.
+
+---
+# Second play: rounds two and three and the end (e26adc982, Tue 12-29, 11:31 to 11:45 AM)
+
+Upright: round two ten times with different thumbs, round three five times to the end or part of it. Sideways rounds two, three and the end once. Normal, by touch, five hearts at the end both ways, no page errors. Not cold on round two: the idea is my own from the first play. Clock stepped by me: nothing about speed or sound.
+
+**YES. Round two has its move now, and the end is the best in the game so far.** One thing still to do: the first thorn of round three.
+
+![Follow my arm in; the arm goes back; the root; the first thorn, and I stand too far off; the paw; he hums](s1-second.jpg)
+
+**1. When did I know what to do, and from what?** From the words, before anything had happened: "It grows back. Follow my arm in." What I did not know was what to do INSIDE: the first time I pushed against the brown trunk until it closed. It cost nothing, and then I bit. The glow at the back drew me in, the arm alone I'd have taken for a danger.
+
+**2. Did I ever feel cheated?** No. Whoever takes the words at their word and runs off the moment the arm shoots out gets hit (the first time free, then a heart); 0.3 s later it's fine. That's fair, the arm is in plain view. Up to 1.2 s late works every time; 2 s late gets one bite in, and the bite stays, which is kind. A thumb that only holds right and taps now and then never gets in (five blows, three hearts in 30 s) and gets no word in that time.
+   One gap: whoever waits in the roots stands there about five seconds until he goes red. Three nibbles at the hedge bring him at once (the round then takes about 18 s instead of 26 to 30). Nobody says so, and it's a nice thing to find out; but the wait could be three seconds.
+
+**3. The last thorn: did I know that it waits for me?** The second time, yes: "One is left. In my paw.", and he holds still. I let him wait 43 seconds; he never took it away from me, and after twelve Dot says "Pull it out!". **The first time I lost it:** my thumb was still biting the stump, and a tap about 1.4 s after the last bite pulled the thorn from 150 px away, before I had read the sentence. Everybody bites there. Let the pull count only once he has finished speaking and I've lifted my thumb once, or only near the paw.
+
+**4. Is the end long enough, too long anywhere?** Right as it is. From the pull to the title about nine seconds: Pokey tumbles, gets up, climbs into the paw, is lifted up, the eyes shut, he hums. Nothing in it is too long. That he lifts him to his face is what I had missed, and better than what I had proposed.
+
+**5. Any more thin air?** On the way to the thorn, no: every bite took, from about 60 px. **But at the very first thorn, yes, and worse than before.** After round two I'm left standing at 755, right under where the arm comes down (662). I don't have to move a step, Dot says "It's stuck! Bite it!", and I tap: 63 taps, nine thorns, nothing. 93 px are too many. Dot's second sentence ("Behind his arm! Then bite the thorn!") doesn't help either, because I AM behind his arm. Let Pokey take the step by himself when I tap under the arm, or let the bite reach the whole way under it, or let Dot say "Go and bite it!".
+
+Fixed since the first play, checked: Dot's wrong sentence at the stump (40 s waited, not a word), three bites instead of six, the last words sideways no longer lie across anybody.
