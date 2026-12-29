@@ -25,6 +25,15 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**11:36 AM, lane look. The five of 0.10.30:**
+- **9-2:** 78528b7a22028070e9d1fb3823321c7137ead814 PLAYED (CHECKED: child upright 175.5 s, slow sideways 235.3, child Easy sideways 169.8, sure upright 110.5; pictures clean), in the base cbdba451848732610a1dbdb758be028d996c2bb9. READ-2's sloppy thumb still to come. Matt's page 1798562132-5535.
+- **9-3/9-4:** bae87d04674c0560cb304b94d35f60c055d60755: 17 plays of mine, all home (CHECKED): 9-3 late, child, Matt's thumb both ways up 145.6 to 149.4 s, child Easy upright 162.5, no heart lost; the "never" hand 177 and 189 s with hits. 9-4 late, child, Matt's thumb 140.5 to 152.9 s, no heart; "never" 191 and 245 s. In the trial tree; "PLAYED" for the base waits only for READ-1 and READ-2. Matt's pages 1798562136-34f6 and 1798562139-5da7.
+- **9-1:** flag after the big drop plus the third belly's breath seen (READ-1), hash about 11:45 AM, then I play it.
+- **9-8:** 1:15 PM (Matt told): child upright 246 to 270 s with 12 to 17 catches, aim under 4:00 with 6. The live 1-4 has 44 side-by-side vines too: the hook hangs on what only 9-8's vines say, 1-4 proven unchanged stroke by stroke before the join.
+- Whole list on the trial tree: parts 1 to 3 through (1,206 files, REPORTED), last part runs; GitHub's early run has 4 expected reds.
+**Side levels:** 9-6 f2818b46791df891bd25dbc2adea194d7c19c8fa painted, picture seen (YES) and shown to Matt; 1 PM. 9-5 7306f29f75 read by a stranger: not yet, "best enemy of World 9"; long road, wall 7, a flag before wall 8, wall 6; about 2:45 PM. 9-7 2176d3b4cf: "lovely, 31 trees, and I wanted to go on"; trees 23 and 28 go, seven points; about 2:45 PM. 9-9 2:30 PM.
+**Guardians:** 3-10 a86116afd2 for playing (DIRECT-62), builder carves the paint. S-1 e26adc9822 second version (SCOUT-W7 plays). 4-10 09b5bb160e read by DIRECT-53: story yes; wind must let go, danger in round two, every landing its own answer. 9-10 rounds one yes, two too easy (first coal beside him, two stones for daring), three being built. 5-10 12:15 PM. Nine calm freed guardians lie unused in src/assets/w6to10/props/guardiansfree.webp.
+
 **11:10 AM, lane look. The five of 0.10.30:**
 - **9-2:** 78528b7a22028070e9d1fb3823321c7137ead814 is final (balcony and floor 19 cured; slow hand 32 of 32 REPORTED). My plays run: child upright 175.5 s, no stop (CHECKED); slow sideways, child Easy, sure still to come. READ-2 plays it with the sloppy thumb.
 - **9-1:** b9f7f52063 CHECKED by me four times (162 to 170 s, all out), but HELD: last flag 3,080 px from the door (levels.test, rule 2,000). New hash about 11:45 AM.
