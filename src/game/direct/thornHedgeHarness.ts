@@ -19,7 +19,7 @@ export const HEDGE_ROW: HedgeRow = { x: L + 218, floor: F, bite: [22, 44], deep:
 export const SITS = L + 474, WALL = L + 640;
 export const THORNBARK_ROOM: ThornbarkRow = { hedge: HEDGE_ROW, sits: SITS, lash: { from: L + 104, to: SITS - 96, floor: F, hands: [L + 262, L + 214, L + 164, L + 246, L + 190, L + 164], pairs: 3 } };
 export const THORNBARK_ROW: GuardianRow = {
-  cast: 'thornbark', name: 'Thornbark', won: 'FREE AT LAST', need: 1, seam: { secs: 3.2 },
+  cast: 'thornbark', name: 'Thornbark', won: 'FREE AT LAST', need: 1, seam: { secs: 3.2 }, helpAgain: true,
   rounds: [{ start: L + 48, floor: F }, { start: L + 48, floor: F, comes: 'stays', need: 3 }, { start: SITS - 150, floor: F, faces: -1, comes: 'stays', need: 8 }],
   words: [
     { when: 'opens', round: 0, who: 'Dot', text: 'Nibble! Then back to the roots!' }, { when: 'free', round: 0, text: 'That was not me.' }, { when: 'help', round: 0, who: 'Dot', text: 'Red eyes? Back to the roots!' }, { when: 'cue', cue: 'hedge', round: 0, who: 'Dot', text: 'The hedge! Walk up and nibble it!' },

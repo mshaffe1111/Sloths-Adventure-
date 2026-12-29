@@ -15,6 +15,7 @@ import type { GuardianPiece } from '../game/pieces/guardianPiece.ts';
 import type { PageCount, PieceHost } from '../game/stagePiece.types.ts';
 import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
+import { endCardAt, type CardPlace } from './endCard.ts';
 
 type Setting = 'normal' | 'easy';
 /** its layouts, in the order of the buttons: what the button says, the stage's id, how it is laid */
@@ -23,7 +24,7 @@ type Inside = { pieces: Array<{ kind: string }>; pieceHost: PieceHost };
 export function GuardianPage({ places }: { places: GuardPlaces }) {
   React.useState(() => { for (const [, id, lay] of places) DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] }; });
   const canvas = React.useRef<HTMLCanvasElement>(null), [input] = React.useState(() => new InputEngine()), engine = React.useRef<GameEngine | null>(null), now = React.useRef<{ s: Setting; w: number; r: number }>({ s: 'normal', w: 0, r: 0 });
-  const [at, setAt] = React.useState(now.current), [open, setOpen] = React.useState(false), [hp, setHp] = React.useState(5), [done, setDone] = React.useState(false), [count, setCount] = React.useState<PageCount | null>(null), [away, setAway] = React.useState(false), [line, setLine] = React.useState<string | null>(null), [muted, setMuted] = React.useState(sound.isMuted);
+  const [at, setAt] = React.useState(now.current), [open, setOpen] = React.useState(false), [hp, setHp] = React.useState(5), [done, setDone] = React.useState(false), [count, setCount] = React.useState<PageCount | null>(null), [away, setAway] = React.useState(false), [line, setLine] = React.useState<string | null>(null), [muted, setMuted] = React.useState(sound.isMuted), [card, setCard] = React.useState<CardPlace | null>(null);
   const start = React.useCallback((to: Partial<{ s: Setting; w: number; r: number }> = {}) => {
     if (!canvas.current) return;
     engine.current?.stop(); now.current = { ...now.current, r: 0, ...to }; const { s, w, r } = now.current; setAt(now.current); setOpen(false); setDone(false); setLine(null); setDifficulty(s); setHp(5); input.clearAll();
@@ -35,7 +36,7 @@ export function GuardianPage({ places }: { places: GuardPlaces }) {
   }, [input, places]);
   React.useEffect(() => {
     bootDone(); start(); let raf = 0;
-    const look = () => { raf = requestAnimationFrame(look); setAway(heartRow.away); const q = (engine.current as unknown as Inside | null)?.pieces?.find((k) => k.kind === 'guardian') as unknown as GuardianPiece | undefined, w = q?.g.word?.word; setLine(w && (w.who ?? 'guardian') !== 'guardian' ? `${w.who}: ${w.text}` : null); if (q?.g.part === 'over') setDone(true); };
+    const look = () => { raf = requestAnimationFrame(look); setAway(heartRow.away); const q = (engine.current as unknown as Inside | null)?.pieces?.find((k) => k.kind === 'guardian') as unknown as GuardianPiece | undefined, w = q?.g.word?.word; setLine(w && (w.who ?? 'guardian') !== 'guardian' ? `${w.who}: ${w.text}` : null); if (q?.g.part === 'over') { setDone(true); const e = engine.current as unknown as { camera: { x: number; y: number; viewportWidth: number } }, k = innerWidth / e.camera.viewportWidth, m = q.mouth, hd = m.head ?? { x0: m.x - 50, x1: m.x + 50, y: m.y + 60 }, at = endCardAt(innerWidth, innerHeight, { x0: (hd.x0 - e.camera.x) * k, x1: (hd.x1 - e.camera.x) * k, y0: (m.y - e.camera.y) * k }); setCard((was) => (was && JSON.stringify(was) === JSON.stringify(at) ? was : at)); } };
     look(); (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current, start };
     return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
   }, [start]);
@@ -55,7 +56,7 @@ export function GuardianPage({ places }: { places: GuardPlaces }) {
         {places.length > 1 && <div className="mt-row">{places.map(([says], w) => <button type="button" key={says} className={at.w === w ? 'on' : ''} onClick={() => start({ w })}>{says}</button>)}</div>}
         <button type="button" onClick={() => { sound.toggleMute(); setMuted(sound.isMuted); }}>{muted ? 'Sound is off' : 'Sound is on'}</button>
       </div>}
-      {done && row && <div className="mt-end">{guardCard(row.row)}</div>}
+      {done && row && card && <div className="mt-end" style={{ left: card.left, right: card.right, top: card.top, textAlign: card.align }}>{guardCard(row.row).split(' · ').map((q, i) => <React.Fragment key={q}>{i > 0 && <i> · </i>}<span>{q}</span></React.Fragment>)}</div>}
       {done && <div className="mt-over"><button type="button" className="mt-again" aria-label="Play again" onClick={() => start()}><svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true"><path d="M46 22 A19 19 0 1 0 49 34" fill="none" stroke="#26262b" strokeWidth="6" strokeLinecap="round" /><path d="M34 22 L48 23 L48 9 Z" fill="#26262b" /></svg></button></div>}
       <style>{CSS}</style>
     </div>
@@ -76,6 +77,9 @@ const CSS = `
 .mt-over { position: absolute; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + min(14px, 3vh)); pointer-events: none; } /* (at the bottom, clear of the two sleepers) */
 .mt .mt-again { pointer-events: auto; width: 88px; height: 88px; border-radius: 48px; display: grid; place-items: center; background: #fffbe8; }
 .mt-line { position: absolute; z-index: 75; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); max-width: min(88vw, 420px); padding: 10px 16px; border-radius: 12px; background: #fffbe8; border: 2px solid #26262b; pointer-events: none; text-align: center; font-size: 17px; }
-.mt-end { position: absolute; z-index: 75; left: 0; right: 0; top: 14vh; text-align: center; color: #fffbe8; font-size: clamp(22px, 6vw, 38px); font-weight: 800; text-shadow: 0 2px 0 #26262b; pointer-events: none; }
-@media (orientation: landscape) { .mt-end { top: auto; bottom: 20vh; } .mt-over { justify-content: flex-end; padding-right: 24px; } }
+.mt-end span { white-space: nowrap; }
+.mt-end { position: absolute; z-index: 75; color: #fffbe8; font-size: clamp(22px, 6vw, 38px); font-weight: 800; text-shadow: 0 2px 0 #26262b; pointer-events: none; }
+.mt-end i { font-style: normal; }
+@media (orientation: portrait) { .mt-end span { display: block; } .mt-end i { display: none; } }
+@media (orientation: landscape) { .mt-end { font-size: 28px; } .mt-over { justify-content: flex-end; padding-right: 24px; } }
 `;

@@ -2,6 +2,7 @@
 import './headlessDom.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
 import { test } from 'node:test';
 import { GUARDIAN_TOY, GUARDIAN_WAY, guardianLayout, guardianWayLayout, WATCHMAN_ROW, WAY_ROW } from './direct/guardianHarness.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
@@ -11,6 +12,7 @@ import { heartRow } from './heartRow.ts';
 import { setIntroCardUp } from './introCard.ts';
 import { bubble } from './pieces/guardianPiece.ts';
 import type { PieceHost } from './stagePiece.types.ts';
+import { endCardAt } from '../toy/endCard.ts';
 
 const room = (s: Setting, h: GuardHand, o: Parameters<typeof guardianPlay>[4] = {}) => guardianPlay(GUARDIAN_TOY, guardianLayout, s, h, o), way = (s: Setting, h: GuardHand, o: Parameters<typeof guardianPlay>[4] = {}) => guardianPlay(GUARDIAN_WAY, guardianWayLayout, s, h, o);
 const hostOf = (sim: { e: unknown }) => (sim.e as { pieceHost: PieceHost }).pieceHost;
@@ -118,4 +120,34 @@ test('the hand flicks a second time where a small child does', () => {
 });
 test('the base knows nobody\'s name', () => {
   for (const f of ['guardian.ts', 'pieces/guardianPiece.ts', 'guardianPlay.ts']) { const s = readFileSync(new URL(f, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ''); assert.ok(!/watchman|monarch|golem|'\d-\d/i.test(s), f); }
+});
+test('a sloppy thumb: a short touch that came to nothing is a tap; one that rests, or walks him, is none; and a clean tap counts once', () => {
+  const T = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'); let taps = 0; T.q.g.round.tap = () => { taps++; }; for (let i = 0; i < 60; i++) T.sim.frame({});
+  const touch = (frames: number, pad = {}) => { const was = taps; for (let i = 0; i < frames; i++) { T.glass(true); T.sim.frame(pad); } for (let i = 0; i < 12; i++) { T.glass(false); T.sim.frame({}); } return taps - was; };
+  assert.equal(touch(6), 1); assert.equal(touch(11), 1); assert.equal(touch(30), 0, 'a thumb at rest'); assert.equal(touch(9, { right: true }), 0, 'he walked'); T.glass(true); T.sim.frame({ punch: true }); T.sim.frame({}); T.sim.frame({}); T.glass(false); for (let i = 0; i < 15; i++) T.sim.frame({}); assert.equal(taps, 3, 'a clean one, once');
+});
+test('MY HOOKS IN SHARED FILES, each alive: the level carries the row, the piece is started, the toys have their addresses, the plain windows are drawn', async () => {
+  const T = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'); assert.equal((T.sim.stage as { guardian?: GuardianRow }).guardian?.cast, 'watchman'); assert.ok(T.q);
+  const { toyNumbers } = await import('./threadFixtureStage.ts'); for (const k of [GUARDIAN_TOY, GUARDIAN_WAY, '8-76']) assert.ok(toyNumbers().includes(k), k);
+  registerHooks({ load: (url, ctx, next) => (url.endsWith('.css') ? { format: 'module', source: '', shortCircuit: true } : next(url, ctx)) });
+  const { PageWindows } = await import('../components/PageWindows.tsx'), { renderToStaticMarkup } = await import('react-dom/server'), { createElement } = await import('react'), count = { rounds: 3, round: 1, need: 3, read: 1, glows: 1 };
+  const plain = renderToStaticMarkup(createElement(PageWindows, { count: { ...count, plain: true, needs: [5, 4, 3] } })), hers = renderToStaticMarkup(createElement(PageWindows, { count })), n = (h: string, w: RegExp) => (h.match(w) ?? []).length;
+  assert.equal(n(plain, /<i /g), 12); assert.equal(n(plain, /class="read"/g), 6); assert.equal(n(plain, /class="glow"/g), 1); assert.ok(!/background-image/.test(plain)); assert.equal(n(hers, /background-image/g), 9, 'and her pages as ever');
+});
+test('the end card stands in the upper third and never over whoever\'s head is up there', () => {
+  for (const [w, h] of [[844, 390], [932, 430], [390, 844], [360, 740]]) for (const x of [0.12, 0.35, 0.5, 0.65, 0.88]) for (const y of [10, 60, 150, 260]) {
+    const head = { x0: x * w - 55, x1: x * w + 55, y0: y }, c = endCardAt(w, h, head); assert.ok(c.top < h / 3 && c.top >= 0); assert.ok(w - c.left - c.right >= 250, `room for the words: ${w} ${x} ${y} ${JSON.stringify(c)}`);
+    if (w > h && y < 114) assert.ok(c.left >= head.x1 || w - c.right <= head.x0, `${w} ${x} ${y} ${JSON.stringify(c)}`);
+  }
+  assert.equal(endCardAt(844, 390, null).align, 'center');
+});
+test('the help line comes again while he still does not do it, for a row that asks: after three more misses or 20 s, three times at the most a round; and for no other row (the lead for S-1, 12-29)', () => {
+  const said = (q: ReturnType<typeof pure>) => q.all.filter((e) => e.what === 'word' && e.word.when === 'help').length, misses = (q: ReturnType<typeof pure>, n: number) => { for (let i = 0; i < n; i++) { q.miss(); q.run(GUARD.safe); } q.run(6); };
+  const q = pure({ helpAgain: true }); q.run(2); misses(q, 3); assert.equal(said(q), 1); misses(q, 2); assert.equal(said(q), 1); misses(q, 1); assert.equal(said(q), 2); for (let i = 0; i < 4; i++) misses(q, 3); q.run(60); assert.equal(said(q), GUARD.help.again.times);
+  // (his last heart, too: three in all)
+  q.g.life(); q.run(30); assert.equal(said(q), 3);
+  // (nothing done at all but standing there, a thumb down: by the clock. And who gets one in between has done it)
+  const c = pure({ helpAgain: true }); c.run(1 + GUARD.help.secs + 3); assert.equal(said(c), 1); c.run(GUARD.help.again.secs); assert.equal(said(c), 2); const d = pure({ helpAgain: true }); d.run(1 + GUARD.help.secs + 1); d.run(14); d.got(); d.run(14); assert.equal(said(d), 1);
+  // (a new round has its own three)
+  const o = pure(); o.run(2); for (let i = 0; i < 4; i++) misses(o, 3); o.run(60); assert.equal(said(o), 1);
 });

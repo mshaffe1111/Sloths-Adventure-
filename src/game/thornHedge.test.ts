@@ -166,6 +166,12 @@ test('the stump: Dot says it only to who does not bite; and what is on the glass
   const a = stump(); for (let i = 0; i < 60 && a.H.lash.mood === 'last'; i++) a.t.sim.frame(i % 8 === 0 ? { punch: true } : {}); assert.equal(a.H.lash.mood, 'paw'); assert.ok(!says(a.t, line));
   const b = stump(); run(b.t, 2); assert.ok(says(b.t, line)); assert.equal(b.t.q.g.word?.word.text, line); for (let i = 0; i < 60 && b.H.lash.mood === 'last'; i++) b.t.sim.frame(i % 8 === 0 ? { punch: true } : {}); b.t.sim.frame({}); b.t.sim.frame({}); assert.notEqual(b.t.q.g.word?.word.text, line); run(b.t, 0.5); assert.equal(b.t.q.g.word?.word.text, 'One is left. In my paw.');
 });
+test('ONE TOUCH, ONE BITE: a finger that slips as it lands and lifts bites once, not twice (the round knows it itself: guardianPiece thumbs leaves it alone)', () => {
+  const t = there(), H = roomIn(t), f = finger(t); t.glass(false); run(t, 0.3); const n = H.it.bites; t.glass(true); f.down(); t.sim.frame({}); f.slides(); for (let i = 0; i < 4; i++) t.sim.frame({}); t.glass(false); for (let i = 0; i < 24; i++) t.sim.frame({}); assert.equal(H.it.bites - n, 1);
+});
+test('who only holds right in round two hears what to do again, and not only once (GuardianRow.helpAgain; the lead, 12-29)', () => {
+  const t = there(1), line = 'Right behind his arm! Run in!'; let times = 0, was = false; for (let i = 0; i < 30 * 45; i++) { t.glass(true); t.sim.p.hp = 5; t.sim.frame({ right: true }); const now = t.q.g.word?.word.text === line; if (now && !was) times++; was = now; } assert.ok(times >= 2 && times <= 3, `${times} times`);
+});
 test('thrown back to the roots and biting the air: an eye opens after 6 s, and after 12 s Dot says where the hedge is', () => {
   const t = there(0), H = roomIn(t), line = 'The hedge! Walk up and nibble it!'; t.sim.p.x = R.roots[0] + 40; for (let i = 0; i < 30 * 11; i++) t.sim.frame(i % 9 === 0 ? { punch: true } : {}); assert.ok(H.stands > 6, `${H.stands}`); assert.ok(!says(t, line)); for (let i = 0; i < 60; i++) t.sim.frame({}); assert.ok(says(t, line));
 });
