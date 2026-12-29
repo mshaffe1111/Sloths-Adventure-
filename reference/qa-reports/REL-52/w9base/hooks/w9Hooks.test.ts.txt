@@ -12,6 +12,7 @@ import { isBarren } from './groundPaint.ts';
 import { openRock } from './openRock.ts';
 import { RealPlay } from './realPlay.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
+import { TouchGestures } from './touchGestures.ts';
 
 interface Inside { pieceHost: PieceHost & { oldPush(): boolean; hands(mine: boolean): { pull: boolean; slow?: boolean } }; pieces: Array<StagePiece & { run?: { has: boolean } }>; atk: { want: string } | null; input: { state: Record<string, unknown> }; checkpoint: { x: number; y: number };
   respawnAtCheckpoint(why: string, take: boolean, note: boolean, as: 'loss' | 'way'): void; reachExit(door: boolean): void; floatingTexts: Array<{ off?: { x0: number; x1: number } }>; claw: { mode: string; bump?: number; root: number } | null; clawRoots: Array<{ id: number; x0: number; x1: number; y: number; tap?: unknown; alive?: boolean; off?: boolean }>;
@@ -76,4 +77,48 @@ test('9-8: before the tower the picture goes with him over the open ground, both
     for (let i = 0; i < 90; i++) r.frame({}); assert.ok(e.camera.x < 20, `${w}: at the start it begins at ${e.camera.x}`);
     r.stand((room.x0 + room.x1) / 2, room.in.floor); for (let i = 0; i < 90; i++) r.frame({}); const mid = e.camera.x + e.camera.viewportWidth / 2; assert.ok(Math.abs(mid - (room.x0 + room.x1) / 2) < 12, `${w}: in the room its middle is ${mid}`);
   }
+});
+test('9-3, the fork: who goes out past the end of the upper branch with the lower one right under him comes down on that one; his claws do not take him back under what he has left', () => {
+  const r = new RealPlay('9-3', 1), e = inside(r) as Inside & { lives: number }, over = (a: Inside['clawRoots'][number]) => e.clawRoots.filter((b) => b.tap && b.y > a.y + 60 && b.y < a.y + 220 && a.x1 > b.x0 && a.x1 < b.x1), left = e.clawRoots.find((q) => q.tap && over(q).length)!, low = over(left)[0], high = e.clawRoots.find((q) => q.tap && q.y < left.y && q.x0 > left.x1 && q.x0 < left.x1 + 120)!; assert.ok(left && low && high);
+  let down = 0;
+  for (let x = high.x0 + 10; x < high.x0 + 100; x += 5) for (const on of [18, 22, 26, 30]) {
+    r.stand(x, high.y); let hung = false; for (let i = 0; i < 45; i++) { e.lives = 3; r.p.hp = 5; const out = r.p.x > left.x1, had = e.claw?.root; r.frame({ left: i < on }); hung ||= out && had !== left.id && e.claw?.root === left.id; } assert.ok(!hung, `from ${x}, ${on} steps to the left: back under the one he has left`); down += +(r.p.grounded && Math.abs(r.p.y - low.y) < 3); r.frame({});
+    (e as { claw: unknown }).claw = null;
+  }
+  assert.ok(down > 5, `${down} came down on the lower one`);
+});
+test('9-3: a new Down takes him under at once, on the very next step; one he brought along from before does not', () => {
+  const { r, e } = branch(); r.frame({ down: true }); assert.ok(e.claw, 'he is on his way'); const h = branch(); h.r.stand((h.root.x0 + h.root.x1) / 2, h.root.y - 60); let n = 0; for (let i = 0; i < 30 && !h.e.claw; i++) { h.r.frame({ down: true }); n += +h.r.p.grounded; } assert.ok(n >= 4, `with a Down from the air he stood ${n} steps first`);
+});
+test('9-3: never mind, it was a flick: taken back as he begins to go round he is on top again and never goes under; not taken back he does', () => {
+  for (const back of [true, false]) { const { r, e } = branch(), inp = r.useRealInput(); r.frame({}); inp.triggerBranch('under'); r.frame({}); r.frame({}); assert.equal(String(e.claw?.mode), 'roll'); if (back) inp.triggerBranch('back'); let under = false; for (let i = 0; i < 40; i++) { r.frame({}); under ||= e.claw?.mode === 'under'; } assert.equal(under, !back, back ? 'taken back' : 'not taken back'); if (back) assert.ok(r.p.grounded && !e.claw); }
+});
+test('9-3: hanging under a branch, a flick up that leans far over is over it as well, never a hop off into the fire; on top the same flick is a jump', () => {
+  const flick = (from: 'under' | 'top') => { const said: string[] = [], o: { side: 'under' | 'top' } = { side: from };
+    const G = new TouchGestures({ move() {}, duck() {}, jumpPress() { said.push('jump'); }, jumpRelease() {}, punch() {}, kick() {}, mega() {}, climb() {}, feedback() {}, branch: (w) => { said.push(w); if (w === 'over') o.side = 'top'; } }, () => 390, { assist: () => true, air: () => false, refined: () => true, kickNear: () => false, branch: () => o.side, calm: () => true, comes: () => false });
+    let t = 1000; G.down(1, 200, 500, t); for (let i = 1; i <= 20; i++) { t += 10; G.move(1, 200 - (74 * i) / 20, 500 - (48 * i) / 20, t); } G.up(1, 126, 452, t + 4); return said; };
+  assert.deepEqual(flick('under'), ['over']); assert.ok(!flick('top').includes('over'));
+});
+test('9-3: a thumb\'s word turns his side for the next thumb at once, before the engine has looked: two taps in one step are there and back', () => {
+  const { r, e } = branch(), inp = r.useRealInput(); r.frame({}); assert.equal(inp.branchSide, 'top'); inp.triggerBranch('turn'); assert.equal(inp.branchSide, 'under'); inp.triggerBranch('turn'); assert.equal(inp.branchSide, 'top'); let under = false; for (let i = 0; i < 40; i++) { r.frame({}); under ||= e.claw?.mode === 'under'; } assert.ok(!under);
+});
+/** 9-4, him at its last flag, nothing thrown at him; and how long he is down */
+function road() { const r = new RealPlay('9-4', 1), f = r.stage.checkpoints!.at(-1)!; r.stand(f.x, f.y); const inp = r.useRealInput(); for (let i = 0; i < 6; i++) r.frame({}); assert.equal(inp.pulls, true); return { r, inp, down: (n: number) => { let k = 0; for (let i = 0; i < n; i++) { r.frame({}); k += +!!r.p.ducking; } return k; } }; }
+test('9-4: one pull ducks him a third of a second, though no Down is held; and as long as the thumb lies where it pulled to', () => {
+  const a = road(); a.inp.pullHeld = () => false; a.inp.triggerPull(); const short = a.down(40); assert.ok(short >= 9 && short <= 14, `${short} steps`);
+  const b = road(); let lies = true; b.inp.pullHeld = () => lies; b.inp.triggerPull(); assert.equal(b.down(45), 45); lies = false; b.down(2); assert.equal(b.down(20), 0, 'it lifts, and he gets up');
+});
+test('9-4: the glass: a pull that shows only as the finger lifts is one; and a short one ducks him only while a high one comes', () => {
+  const pull = (px: number, ducks: boolean, jump: boolean) => { let n = 0; const G = new TouchGestures({ move() {}, duck() {}, jumpPress() {}, jumpRelease() {}, punch() {}, kick() {}, mega() {}, climb() {}, feedback() {}, pull() { n++; } }, () => 390, { assist: () => true, air: () => false, refined: () => true, kickNear: () => false, pulls: () => true, ducks: () => ducks });
+    G.down(1, 300, 500, 1000); if (!jump) for (let i = 1; i <= 6; i++) G.move(1, 300, 500 + (px * i) / 6, 1000 + 12 * i); G.up(1, 300, 500 + px, 1080); return n; };
+  assert.deepEqual([pull(44, true, false), pull(44, true, true), pull(18, true, false), pull(18, false, false), pull(18, true, true), pull(18, false, true)], [1, 1, 1, 0, 1, 0]);
+});
+test('9-8: on its rows of vines a push held to the side goes on from vine to vine, one after the other and never faster than its own beat', () => {
+  const r = new RealPlay('9-8', 1), e = r.e as unknown as { hands: { a: { id: number } } | null; lives: number }, all = r.stage.vines.filter((v) => (v as { field?: { again?: number } }).field?.again) as Array<{ id: number; x: number; topY: number; bottomY: number; field: { again: number } }>, first = all.reduce((a, b) => (b.x < a.x ? b : a)), row = all.filter((v) => Math.abs(v.topY - first.topY) < 200); assert.ok(row.length >= 3, `${row.length} in a row`);
+  const at: number[] = []; let was = -1; r.p.x = first.x; r.p.y = (Math.max(...row.map((v) => v.topY)) + Math.min(...row.map((v) => v.bottomY))) / 2; r.p.climbing = true; r.p.grounded = false; for (let i = 0; i < 8; i++) r.frame({});
+  for (let i = 0; i < 90; i++) { r.frame({ right: true }); const id = e.hands?.a.id ?? -1; if (id !== was) { at.push(i / 30); was = id; } } const gaps = at.slice(1).map((t, i) => t - at[i]); assert.ok(gaps.length >= 2, `${at}`); assert.ok(gaps.every((g) => g >= first.field.again - 0.04), `${gaps.map((g) => g.toFixed(2))}, its beat is ${first.field.again}`);
+});
+test('a piece may take his tap, and then he does not punch; may say there is no leaf, and none opens; and hears whether his thumb is still up', () => {
+  for (const takes of [true, false]) { const r = new RealPlay('9-8', 1), e = inside(r), inp = r.useRealInput(); (e.pieces[0] as { tap?: () => boolean }).tap = () => takes; r.frame({}); inp.triggerTouchPunch(); let on = 0; for (let i = 0; i < 12; i++) { r.frame({}); on += +!!e.atk; } assert.equal(on > 4, !takes, takes ? 'taken' : 'not taken'); }
+  for (const none of [true, false]) { const r = new RealPlay('9-8', 1), e = r.e as unknown as { glide: { on: boolean }; pieces: Array<{ noLeaf?: () => boolean }>; pieceHost: { upHeld: boolean } }; e.pieces[0].noLeaf = () => none; r.stand(r.stage.spawnX, r.stage.spawnY - 700); let on = false, up = false; for (let i = 0; i < 40; i++) { r.frame({ press: i === 3, jump: i >= 3 }); on ||= e.glide.on; up ||= e.pieceHost.upHeld; } assert.equal(on, !none, none ? 'no leaf' : 'the leaf'); assert.ok(up); r.frame({}); assert.equal(e.pieceHost.upHeld, false); }
 });

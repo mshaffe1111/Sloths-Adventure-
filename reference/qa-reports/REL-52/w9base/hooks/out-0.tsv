@@ -1,3 +1,62 @@
+9-8	... the room knows where he is	SURVIVES	518
+9-3	a new Down takes him under at once	SURVIVES	309
+9-3	a tap from below waits till he is round	w9Hooks: 9-3: hanging under it, asked up while an ember is over him, he stays and knocks: he is never silent; and goes when it is	9
+9-3	one asked while he goes round is kept	branchThumb: AS MATT'S THUMB PLAYS IT: he sees one come into the picture, upright, and begins 0.35 s later; tapping 0.12 to 0.2 s lon	13
+9-3	... or walking on at its end	w9Hooks: 9-3, the fork: who goes out past the end of the upper branch with the lower one right under him comes down on that one; 	10
+9-3	no way up through a hole	emberBranch: A TAP IS NEVER DEAD: hanging anywhere under a stump, or under a hole where the bark has gone, one tap and he stands besi	212
+9-3	a flick up under low leaves means the other side too	emberBranch: each ember has who is on its side, and not who is on the other; under the roof of leaves, where no hop clears the one on	206
+9-3	the glass is told his side, on top	w5Joined: 9-3: the engine tells the glass that an ember comes at him, and when he is on no branch says nothing (a join put the lin	4
+9-3	touch: under, any flick is over it	SURVIVES	279
+9-3	touch: comes	branchThumb: A TAP turns him as it lifts: short, long, or sliding 30 px, on either half; however soon after a steering thumb lifted; 	19
+9-3	touch: its stroke is spent	branchThumb: A SWIPE is over or under at once: a dozen px and it is said, once, from either half of the glass, quick or slow; the sam	17
+9-3	touch: it has turned him, no tap besides	branchThumb: A TAP turns him as it lifts: short, long, or sliding 30 px, on either half; however soon after a steering thumb lifted; 	11
+9-3	touch: calm	branchThumb: PRESSED AND HELD, as one comes at him: 0.2 s on the glass and he turns, once, never waiting for the lift, which is nothi	16
+9-3	input: pressing	branchThumb: THE PRESS WINS: a finger on the glass as one reaches him, and it is a tap yet: it waits for that thumb, a third of a sec	12
+9-3	glass to input: branch	touchWiring: every word of the recogniser is heard, every question of it answered, every line the input waits for is given, and the w	1
+9-3	glass knows: calm	touchWiring: every word of the recogniser is heard, every question of it answered, every line the input waits for is given, and the w	1
+9-3	input knows: pressing	touchWiring: every word of the recogniser is heard, every question of it answered, every line the input waits for is given, and the w	1
+9-4	host.pulling	pullThumb: THE PULL WINS: a finger on its way down as one reaches his head, and the duck within a tenth of a second (0.15 s on Easy	6
+9-4	... and stays while a coal comes	pullThumb: IN THE LEVEL: a pull, the thumb already gone, a twentieth of a second to nearly a second and a half before it is at him:	5
+9-4	a duck by a pull is a duck	SURVIVES	169
+9-4	touch: a pull seen as it lifts	SURVIVES	114
+9-4	touch: up from a duck as quick	pullThumb: UP FROM IT by the same thumb, never lifted: a hop at once, on either half, from a short pull and a long one, and from a 	7
+9-4	touch: pullHeld	pullThumb: FROM ANY FINGER: a second thumb while the first steers, 26 px on; the steering thumb itself, which goes on steering; and	6
+9-4	glass to input: pull	touchWiring: every word of the recogniser is heard, every question of it answered, every line the input waits for is given, and the w	1
+9-4	glass knows: ducks	touchWiring: every word of the recogniser is heard, every question of it answered, every line the input waits for is given, and the w	1
+9-4	input knows: pullHeld	touchWiring: every word of the recogniser is heard, every question of it answered, every line the input waits for is given, and the w	1
+9-8	host.upHeld	SURVIVES	242
+9-8	held to the side on a vine it goes on	behindHimPlay: THREE VINES: a thumb held to one side takes him from the first to the last, and does not leave him hanging there	216
+9-8	no leaf where a piece says so	SURVIVES	218
+9-4	duckComes	SURVIVES	188
+9-3	he lands on the branch below	SURVIVES	467
+9-3	it moves, and he with it	stickInsect: an ember that runs past him to its tail tickles it, and it takes a step with him on it or under it: he keeps his place o	238
+9-3	never mind: it was a flick	SURVIVES	199
+9-3	he lets go by one pull down	branchThumb: THE FORK, both roads by one plain stroke each: hanging at its end he pulls down, or only goes on, and stands on the lowe	14
+9-3	down is only onto something	branchThumb: THE FORK, both roads by one plain stroke each: hanging at its end he pulls down, or only goes on, and stands on the lowe	15
+9-3	clawSafe while he turns	stickInsect: three thumbs to the door, on Normal the two that read, none loses more than three hearts; who taps blindly there runs ou	103
+9-3	the glass is told his side, under	branchThumb: THE FORK, both roads by one plain stroke each: hanging at its end he pulls down, or only goes on, and stands on the lowe	14
+9-3	hurt halfway round he goes on round	stickInsect: one that has him halfway round, and costs a heart, does not cost him his hold too: at every moment of a turn, up or down	179
+9-3	touch: the finger goes down	branchThumb: A SWIPE is over or under at once: a dozen px and it is said, once, from either half of the glass, quick or slow; the sam	18
+9-3	touch: it moves	branchThumb: A SWIPE is over or under at once: a dozen px and it is said, once, from either half of the glass, quick or slow; the sam	27
+9-3	touch: it lifts	branchThumb: A TAP turns him as it lifts: short, long, or sliding 30 px, on either half; however soon after a steering thumb lifted; 	27
+9-3	touch: a thumb that lies, tick	branchThumb: PRESSED AND HELD, as one comes at him: 0.2 s on the glass and he turns, once, never waiting for the lift, which is nothi	28
+9-3	touch: a tap that lasts is no mega	branchThumb: PRESSED AND HELD, as one comes at him: 0.2 s on the glass and he turns, once, never waiting for the lift, which is nothi	18
+9-3	input: his side turns with the word	SURVIVES	172
+9-3	glass knows: branch	touchWiring: every word of the recogniser is heard, every question of it answered, every line the input waits for is given, and the w	1
+9-3	glass knows: comes	touchWiring: every word of the recogniser is heard, every question of it answered, every line the input waits for is given, and the w	0
+9-4	host.pulled	pullThumb: IN THE LEVEL: a pull, the thumb already gone, a twentieth of a second to nearly a second and a half before it is at him:	4
+9-4	a pull ducks him	pullThumb: THE PULL WINS: a finger on its way down as one reaches his head, and the duck within a tenth of a second (0.15 s on Easy	6
+9-4	... till his thumb lifts	SURVIVES	123
+9-4	touch: a pull down	pullThumb: A PULL IS A PULL as soon as it is clearly one: 26 to 90 px, quick or slow, lifted at once or held, on either half, a lit	3
+9-4	touch: a short quick flick is a hop	pullThumb: A SHORT QUICK FLICK UP hops, where a pull is quick: 24 px in 0.12 s, any thumb; elsewhere it never did	6
+9-4	touch: it runs him and never holds him down	pullThumb: FROM ANY FINGER: a second thumb while the first steers, 26 px on; the steering thumb itself, which goes on steering; and	5
+9-4	touch: pullBegins	pullThumb: THE PULL WINS: a finger on its way down as one reaches his head, and the duck within a tenth of a second (0.15 s on Easy	8
+9-4	touch: ducks	SURVIVES	115
+9-4	glass knows: pulls	touchWiring: every word of the recogniser is heard, every question of it answered, every line the input waits for is given, and the w	1
+9-4	input knows: pullBegins	touchWiring: every word of the recogniser is heard, every question of it answered, every line the input waits for is given, and the w	1
+9-8	a vine that ends in the air ends the climb	behindHimPlay: THE SHAFT LETS NOBODY FALL FROM ITS TOP (the lead, 12-28: nine catches there): a vine that ends in the air ends the clim	223
+9-8	... counted anew each time	SURVIVES	213
+9-8	a tap a piece takes is no punch	SURVIVES	222
 9-1	heat door on the host	stick: not ok 7 - normal: a hand that knows gets to the basin, planting in every bed, or leaving one out, and loses n | error: 'beds 0,1,2: x 9200'	30
 9-1	nothing grows on hot ground	SURVIVES	116
 9-1	host.oldPush	SURVIVES	124
@@ -7,14 +66,12 @@
 9-1	glass: a thumb is down	SURVIVES	85
 9-1	glass: only those that are there	SURVIVES	82
 9-2	... and is forgotten at a new stage	SURVIVES	208
-9-2	... the room knows where he is	SURVIVES	212
 9-3	host.turning	branchThumb: not ok 12 - SAFE FROM THE START OF THE SWING, and it is quick at its start: one on the side he leaves goes thr | error: |-	8
 9-3	branchComes	w5Joined: not ok 14 - 9-3: the engine tells the glass that an ember comes at him, and when he is on no branch says nothi | error: 'said in 31 and NaN of 1200 steps'	42
 9-3	what a thumb asks is taken	branchThumb: not ok 7 - THE FORK, both roads by one plain stroke each: hanging at its end he pulls down, or only goes on, a | error: |-	6
 9-3	kept under while an ember is there	starAndEmber: not ok 1 - ONE TAP, at the star, a third of a second later, or at the ember itself, and it goes by him, everyw | error: |-	26
 9-1	heatP is found	stick: not ok 7 - normal: a hand that knows gets to the basin, planting in every bed, or leaving one out, and loses n | error: 'beds 0,1,2: x 9200'	39
 9-1	nor is anything laid there	SURVIVES	126
-9-1	host.oldThumb	SURVIVES	118
 9-1	host.hands: down held is no new pull	SURVIVES	96
 9-1	hands full: no mega punch	SURVIVES	87
 9-1	land up	SURVIVES	82
