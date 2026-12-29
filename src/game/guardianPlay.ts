@@ -37,7 +37,7 @@ export function guardianPlay(id: string, lay: (s: Setting) => DirectLayout, sett
   if (from) q.resume((sim.e as unknown as { pieceHost: Parameters<GuardianPiece['resume']>[0] }).pieceHost, [from]);
   let s = (h.seed ?? 1) * 7919; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; rnd();
   const key = (d: GuardDoes) => `${d.goes ?? 0}${+!!d.off}${+!!d.punch}`, line: Array<{ at: number; d: GuardDoes }> = [];
-  let now: GuardDoes = {}, was = '', hop = 0, hold = 0, again = -1; const words: string[] = [];
+  let now: GuardDoes = {}, was = '', hit = -9, hop = 0, hold = 0, again = -1; const words: string[] = [];
   let t = 0; for (; t < (o.most ?? 240) && g.part !== 'over' && !(o.one && (g.i !== from || g.part === 'end' || g.part === 'seam')); t += 1 / 30) {
     const him: GuardHim = { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: true, pushes: 0 }, d = h.only ?? cast.knows(g, him), k = key(d);
     // (what is right has turned: he does it, late; now and then he has not seen it, and later still)
@@ -49,7 +49,7 @@ export function guardianPlay(id: string, lay: (s: Setting) => DirectLayout, sett
     if (again > 0 && t >= again) { hop = 5; hold = 4; again = -1; }
     let pad: Pad = goes ? (goes > 0 ? { right: true } : { left: true }) : {};
     if (hop > 0 && --hop === 4) pad = { ...pad, press: true, jump: true, up: true }; if (hold > 0) { hold--; pad = { ...pad, jump: true }; }
-    if (now.punch && !(Math.round(t * 30) % 15)) pad = { ...pad, punch: true };
+    if (now.punch && t - hit > 0.5) { hit = t; pad = { ...pad, punch: true }; }
     glass(!!(pad.left || pad.right || pad.jump) || !!h.rests || (!now.off && !!now.goes));
     sim.frame(pad); if (g.word && words.at(-1) !== g.word.word.text) words.push(g.word.word.text); o.watch?.(sim, q, pad);
   }
