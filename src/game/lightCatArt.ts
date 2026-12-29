@@ -30,14 +30,14 @@ interface Pose { /** his shoulders and his hips over the floor (px) */ front: nu
 /** what he is doing now, as a pose */
 export function poseOf(H: CatHall, t: number): Pose {
   const p: Pose = { front: 58, back: 60, long: 128, sway: 0, head: 0, wide: 0.35, ears: 0, tail: 0.25 * Math.sin(t * 1.6), paw: 0 }, T = H.t;
-  if (H.mode === 'watches') return { ...p, front: 50, wide: 0.7, ears: 1, tail: 0.5 * Math.sin(t * 9) };
+  if (H.mode === 'watches') return { ...p, ...(H.bead.mode === 'rests' && Math.abs(H.bead.x - H.x) > CAT.keeps.sees ? { walk: T * 17, long: 146 } : {}), front: 50, wide: 0.7, ears: 1, tail: 0.5 * Math.sin(t * 9) };
   if (H.mode === 'wiggles') { const w = wiggleOf(T, H.secs), k = Math.min(1, T * 6); return { ...p, front: 58 - 32 * k, back: 60 + 12 * k, sway: w, head: 10 * k, wide: 0.7 + 0.3 * k, ears: 1, tail: 1.1 * Math.sin(T * 17), long: 128 - 10 * k }; }
   if (H.mode === 'leaps') { const u = T / H.long; return { ...p, front: 60, back: 52, long: 168, head: -6, wide: 1, ears: -0.6, tail: 0.1, paw: 1, at: u }; }
   if (H.mode === 'puzzled') { const k = Math.min(1, T * 5), look = T > 0.5; return { ...p, front: 46, back: 52 + 12 * Math.sin(Math.min(1, T * 4) * Math.PI), head: look ? 16 : 4, wide: look ? 0.25 : 1, ears: look ? -0.3 : 1, paw: look ? 0.45 + 0.2 * Math.sin(T * 7) : 0, tail: 0.6 * k * Math.sin(T * 5), ask: T > 0.75 }; }
   if (H.mode === 'runs') return { ...p, front: 56 + 8 * Math.sin(T * 16), back: 56 - 8 * Math.sin(T * 16), long: 146, walk: T * 17, head: -8, wide: 0.6, ears: 0.4, tail: 0.7 };
   if (H.mode === 'dares') return { ...p, front: 30, back: 70, long: 120, sway: 0.7 * Math.sin(T * 9), head: 4, wide: 0.9, ears: 1, tail: 1.1 * Math.sin(T * 9) };
   if (H.mode === 'walks') return { ...p, front: 52, back: 52, walk: t * 7, wide: 0.5 };
-  if (H.mode === 'proud') return { ...p, front: 74, back: 44, long: 100, head: -10, shut: T > 0.9 ? 0.45 : 1, wide: 0.2, ears: T > 0.9 ? -0.7 : 0.2, tail: 1.2 * Math.sin(T * (7 + 7 * T)), proud: true };
+  if (H.mode === 'aloof') return { ...p, front: 74, back: 44, long: 100, head: -10, shut: T > 0.9 ? 0.45 : 1, wide: 0.2, ears: T > 0.9 ? -0.7 : 0.2, tail: 1.2 * Math.sin(T * (7 + 7 * T)), proud: true };
   // (spot by spot: he washes; he washes, and looks; he nods)
   if (H.mode === 'washes' && H.spots === 2) return { ...p, front: 56, back: 38, long: 106, shut: H.sees ? 0.35 : 1, head: H.sees ? 0 : 18 + 2 * Math.sin(T * 2), ears: H.sees ? 1 : -0.4, wide: 0.3, tail: 0.1 * Math.sin(t) };
   if (H.mode === 'washes') return { ...p, front: 62, back: 40, long: 104, shut: 1, peeks: H.sees && H.spots > 0, paw: 0.9, lick: Math.sin(T * 9), head: 6, wide: 0.8 };

@@ -98,6 +98,8 @@ export interface GuardRound {
   readonly blind?: boolean;
   /** it has him in its hands this step, and puts him there */
   places?(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean;
+  /** asked once a step: it turns him round, that way; null: as he is */
+  turn?(): 1 | -1 | null;
   /** his thumb does nothing now */
   readonly holds?: boolean;
   /** (ENG-W5G) is there rising air of its own at (x, y): the open leaf is carried up in it (StagePiece.lifts) */
