@@ -25,6 +25,14 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**11:10 AM, lane look. The five of 0.10.30:**
+- **9-2:** 78528b7a22028070e9d1fb3823321c7137ead814 is final (balcony and floor 19 cured; slow hand 32 of 32 REPORTED). My plays run: child upright 175.5 s, no stop (CHECKED); slow sideways, child Easy, sure still to come. READ-2 plays it with the sloppy thumb.
+- **9-1:** b9f7f52063 CHECKED by me four times (162 to 170 s, all out), but HELD: last flag 3,080 px from the door (levels.test, rule 2,000). New hash about 11:45 AM.
+- **9-3/9-4:** bae87d04674c0560cb304b94d35f60c055d60755 to play, two hours early. 9-3 at 146 to 148 s accepted; a heart from her after a whole row accepted. I play after 9-2.
+- **9-8:** 12:30 PM.
+**Guardians, all in gray, strangers' plays:** 2-10 (564869150f): one of the best ideas, round two NOT YET (128 s without a lamp), rulings given; first carved paint seen, YES, lighter skin, shown to Matt. S-1 (8e0bb63162): "the best thing I've played this week" (round three); the last thorn becomes the player's, round two gets its own move. 9-10 round one (1e1750552): laughed three times, "shy, given the dragon's part"; ends on its own beat, more of him for a good player. 5-10 (504e2e5208): tables 84 px, pull down = a table down, caught on the napkin: YES; sideways too small, the frame learns to come nearer (ENG-W6HERD). 4-10 first look 12:15.
+**Side levels:** 9-6 (7337e49eaa) both new places in, half painted, 1 PM. 9-9 (aae0baf011) both new rooms play through, every hand 120 to 240 s, 2:30 PM. 9-5, 9-7: 2 PM.
+
 **10:50 AM, lane look:**
 - **9-2's "played" TAKEN BACK (10:33):** the sloppy thumb stood up to 90 s on floor 23's balcony (ledge 135 px, one hop 97). Cure: the oven's breath carries the next hop. New hash about 11:20 AM; I play it, READ-2 plays it with the sloppiest thumb. 6212df71ea stands in the base (b136f5561ac143d65815721751972f866f75936f), the new hash goes on top. Early GitHub run 52554570019 on that base, ends about 11:20.
 - **9-8:** READ-1's nearly cold read: "the best level of World 9 I have read". Two faults ordered: an open gate never shuts again (y 2721), wire gold only as far as is true (y 4591). Hash 12:30.
