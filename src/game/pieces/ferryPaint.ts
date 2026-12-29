@@ -20,33 +20,39 @@ export interface CrocusPose {
   /** his eye: to Pokey (world px), wide for a fright, shut */ look: number; mood: 'sees' | 'wide' | 'shut';
   /** his crown: on him; how high it hops over his brow, and how it turns there */ crowned: boolean; hop: number; spin: number;
   /** he has rolled over, 0 to 1 */ over: number;
-  /** the line his tail lies along: its height at x; from its end to its root */ tail: (x: number) => number; from: number; to: number;
+  /** the line his tail lies along, from its end to its root, world px */ tail: ReadonlyArray<readonly [number, number]>;
 }
 /** HIS EYE: on the phone it says when he bites, so it is larger than a crocodile's */
 function eye(c: G, x: number, y: number, p: CrocusPose, flip: number): void {
   const wide = p.mood === 'wide', rx = wide ? 11 : 9.5, ry = wide ? 11 : 7.5; c.save(); c.translate(x, y); c.rotate(flip * 0.22);
-  if (p.mood === 'shut') { c.strokeStyle = INK; c.lineWidth = 3.2; c.lineCap = 'round'; c.beginPath(); c.arc(0, -3, 8, 0.35, Math.PI - 0.35); c.stroke(); c.restore(); return; }
+  if (p.mood === 'shut') { c.fillStyle = '#454b33'; c.beginPath(); c.ellipse(0, 0, 11, 8.5, 0, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 3.2; c.lineCap = 'round'; c.beginPath(); c.arc(0, -3, 8, 0.35, Math.PI - 0.35); c.stroke(); c.restore(); return; }
   c.fillStyle = INK; c.beginPath(); c.ellipse(0, 0, rx + 2.6, ry + 2.6, 0, 0, 7); c.fill(); c.fillStyle = wide ? '#fff3c4' : '#ffd55e'; c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, 7); c.fill();
   const to = Math.max(-1, Math.min(1, p.look)); c.fillStyle = INK; c.beginPath(); c.ellipse(to * (rx - 4), wide ? 0 : -1, wide ? 2.6 : 3.4, wide ? 3 : ry - 1, 0, 0, 7); c.fill(); c.fillStyle = '#ffffff'; c.beginPath(); c.arc(to * (rx - 4) + 1.6, -3, 1.7, 0, 7); c.fill();
   // (his brow over it: that is the look)
   if (!wide) { c.fillStyle = '#2b3322'; c.beginPath(); c.moveTo(-rx - 5, -ry - 1); c.quadraticCurveTo(0, -ry - 6, rx + 5, -ry - 1); c.lineTo(rx + 4, -ry + 3); c.quadraticCurveTo(0, -ry + 1.6, -rx - 4, -ry + 3); c.closePath(); c.fill(); }
   c.restore();
 }
-/** his tail along its line, slice by slice, each turned as the line is there: it bends and does not shear */
-function tail(c: G, p: CrocusPose): void {
-  const T = CROCUS_ART.parts.tail, pic = CROCUS_ART.cut('tail'); if (!pic) return; const N = 30, pts: Array<[number, number, number]> = []; let len = 0;
-  for (let i = 0; i <= N * 2; i++) { const x = p.from + ((p.to - p.from) * i) / (N * 2), y = p.tail(x); if (i) len += Math.hypot(x - pts[i - 1][0], y - pts[i - 1][1]); pts.push([x, y, len]); }
-  const w = T[6], k = T[2] / w, s = len / w; let j = 0;
+/** his tail along its line, slice by slice, each turned as the line is there; where it bends up they fan out below, so each is as much longer as the fan is open */
+function tail(c: G, line: CrocusPose['tail']): void {
+  const T = CROCUS_ART.parts.tail, pic = CROCUS_ART.cut('tail'), n = line.length; if (!pic || n < 3) return; const at = [0]; for (let i = 1; i < n; i++) at.push(at[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+  const len = at[n - 1], N = 40, w = T[6], k = T[2] / w, s = len / w, P = (d: number): [number, number] => { let q = 0; while (q < n - 2 && at[q + 1] < d) q++; const u = (d - at[q]) / Math.max(1e-6, at[q + 1] - at[q]); return [line[q][0] + (line[q + 1][0] - line[q][0]) * u, line[q][1] + (line[q + 1][1] - line[q][1]) * u]; };
+  const turn = (i: number) => { const [x0, y0] = P(Math.max(0, (len * (i - 0.6)) / N)), [x1, y1] = P(Math.min(len, (len * (i + 1.6)) / N)); return Math.atan2(y1 - y0, x1 - x0); };
   for (let i = 0; i < N; i++) {
-    const a = (len * i) / N, b = (len * (i + 1)) / N; while (j < pts.length - 2 && pts[j + 1][2] < a) j++; const at = (d: number, q: number) => { while (q < pts.length - 2 && pts[q + 1][2] < d) q++; const [x0, y0, l0] = pts[q], [x1, y1, l1] = pts[q + 1], u = (d - l0) / Math.max(1e-6, l1 - l0); return [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u] as const; };
-    const [x0, y0] = at(a, j), [x1, y1] = at(b, j), more = i < N - 1 ? 1.5 : 0, sw = (b - a) / s; c.save(); c.translate(x0, y0); c.rotate(Math.atan2(y1 - y0, x1 - x0)); c.drawImage(pic, (a / s) * k, 0, Math.min(sw + more / s, w - a / s) * k, T[3], 0, T[5], (sw + more / s) * s, T[7]); c.restore();
+    const [x, y] = P((len * i) / N), r = turn(i), bend = i < N - 1 ? Math.abs(Math.atan2(Math.sin(turn(i + 1) - r), Math.cos(turn(i + 1) - r))) : 0, sw = w / N, more = Math.min(w - sw * (i + 1), 1.2 + (bend * T[7] * (0.35 + (0.65 * i) / N)) / s);
+    c.save(); c.translate(x, y); c.rotate(r); c.drawImage(pic, sw * i * k, 0, (sw + more) * k, T[3], 0, T[5], (sw + more) * s, T[7]); c.restore();
   }
+}
+/** THE LINE OF HIS TAIL: flat along `lies` (on the bank, or in the water) and, as it stands up, a curl behind whoever is on his back; `stood` 0 to 1. The root is on his body, at (x, y), which lies at `angle` */
+export function tailLine(x: number, y: number, angle: number, lies: (x: number) => number, from: number, stood: number, sway: number): Array<[number, number]> {
+  const N = 48, out: Array<[number, number]> = [], ca = Math.cos(angle), sa = Math.sin(angle), C: ReadonlyArray<readonly [number, number]> = [[34 + sway * 0.6, -132], [2 + sway * 0.5, -140], [-40 + sway * 0.3, -122], [-66, -80], [-70, -34], [-52, -6], [-22, 0], [0, 0]];
+  const cat = (u: number): [number, number] => { const q = Math.min(C.length - 2, Math.floor(u * (C.length - 1))), v = u * (C.length - 1) - q, p = (i: number) => C[Math.max(0, Math.min(C.length - 1, i))], f = (d: 0 | 1) => 0.5 * (2 * p(q)[d] + (p(q + 1)[d] - p(q - 1)[d]) * v + (2 * p(q - 1)[d] - 5 * p(q)[d] + 4 * p(q + 1)[d] - p(q + 2)[d]) * v * v + (3 * p(q)[d] - p(q - 1)[d] - 3 * p(q + 1)[d] + p(q + 2)[d]) * v * v * v); return [f(0), f(1)]; };
+  for (let i = 0; i <= N; i++) { const u = i / N, fx = from + (x - from) * u, fy = lies(fx), [cx, cy] = cat(u), wx = x + cx * ca - cy * sa, wy = y + cx * sa + cy * ca; out.push([fx + (wx - fx) * stood, fy + (wy - fy) * stood]); } return out;
 }
 export function drawCrocus(c: G, p: CrocusPose): boolean {
   if (!CROCUS_ART.load()) return false; const A = CROCUS_ART, F = FERRY;
   if (p.over >= 0.5) { c.save(); c.translate(p.x, p.y); c.scale(1, Math.max(0.05, 2 * p.over - 1)); A.put(c, 'over', 0, 0); c.restore(); return true; }
   c.save(); c.translate(0, 0); if (p.over > 0) { c.translate(0, p.y + 100); c.scale(1, 1 - 2 * p.over * 0.95); c.translate(0, -p.y - 100); }
-  tail(c, p); c.translate(p.x, p.y); c.rotate(p.angle); A.put(c, 'body', 0, 0);
+  tail(c, p.tail); c.translate(p.x, p.y); c.rotate(p.angle); A.put(c, 'body', 0, 0);
   const back = p.face >= 0.5, turn = Math.max(0.1, Math.abs(1 - 2 * p.face)), lifts = back ? Math.max(0, Math.sin(p.angle)) * F.neck * 0.5 : 0, crown = (at: readonly [number, number, number]) => { if (!p.crowned) return; c.save(); c.translate(at[0], at[1] - p.hop); c.rotate(at[2] + p.spin); A.put(c, 'crown', 0, 0); c.restore(); };
   if (back) {
     c.save(); c.translate(206, 44); c.scale(0.55 + 0.45 * turn, 1); c.translate(-206, -44); c.translate(0, -lifts * 0.55); A.put(c, 'neck', 0, 0); c.restore();
@@ -58,6 +64,14 @@ export function drawCrown(c: G, x: number, y: number, turn: number): void { c.sa
 /** THE FOAM where he lies in the water: from x0 to x1 along `level`, small and never the same, more of it the more he rocks */
 export function foam(c: G, x0: number, x1: number, level: (x: number) => number, t: number, rocks: number): void {
   c.save(); c.fillStyle = '#eef8f4'; const n = Math.round((x1 - x0) / 17); for (let i = 0; i <= n; i++) { const u = i / n, x = x0 + (x1 - x0) * u + 5 * Math.sin(t * 1.3 + i * 2.1), k = 0.55 + 0.45 * Math.sin(t * 2.2 + i * 1.7), end = u < 0.06 || u > 0.94 ? 1.5 : 1; c.globalAlpha = 0.5 + 0.35 * k; c.beginPath(); c.ellipse(x, level(x) + 1.5, (7 + 4 * k) * end * (1 + rocks), (2.2 + 1.2 * k) * end * (1 + rocks), 0, 0, 7); c.fill(); } c.restore();
+}
+/** the bough: the river's own long log, end to end across the picture; it goes by with the liana (`at`: a point of it, world px) */
+export function drawBough(c: G, x0: number, x1: number, y: number, at: number): boolean {
+  if (!CROCUS_ART.load()) return false; const w = CROCUS_ART.parts.bough[6] - 1; for (let i = Math.floor((x0 - at) / w); at + i * w < x1; i++) { c.save(); c.translate(at + i * w + (i % 2 ? w : 0), y); if (i % 2) c.scale(-1, 1); CROCUS_ART.put(c, 'bough', 0, 0); c.restore(); } return true;
+}
+/** lily pads on the water, going by: that is how one sees that he swims */
+export function drawPads(c: G, x0: number, x1: number, level: (x: number) => number, ran: number, t: number, clear: readonly [number, number]): void {
+  if (!CROCUS_ART.load()) return; const step = 210; for (let i = Math.floor((x0 + ran) / step) - 1; i * step - ran < x1 + 60; i++) { const h = ((i * 7919) % 97 + 97) % 97, x = i * step - ran + h; if (h % 5 === 0 || (x > clear[0] && x < clear[1])) continue; const y = level(x) + 10 + (h % 3) * 9; c.save(); c.translate(x, y); c.rotate(0.05 * Math.sin(t * 1.4 + i)); c.scale(h % 2 ? 1 : -1, 1); CROCUS_ART.put(c, h % 4 ? 'pad' : 'padB', 0, 0, 0.9 + (h % 3) * 0.14); c.restore(); }
 }
 /** the three who come along, in the order they do: standing, walking, and how each says good day */
 const CAST = [['mail', 'mailWalk', 'mail'], ['crier', 'crier', 'crierHat'], ['raft', 'raftWalk', 'raft']] as const;

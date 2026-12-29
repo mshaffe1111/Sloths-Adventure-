@@ -57,6 +57,9 @@ if __name__=='__main__':
         D.ellipse((cx+l-b_*1.25,cy-b_,cx+l+b_*.25,cy+b_),fill=(38,26,20,255)); D.ellipse((cx+l-b_*1.25+14,cy-b_+14,cx+l+b_*.25-14,cy+b_-14),fill=(226,190,136,255)); D.ellipse((cx+l-b_*.8,cy-b_*.45,cx+l-b_*.2,cy+b_*.45),outline=(150,106,66,255),width=9)
         L=L.rotate(turn,Image.BICUBIC,center=(cx,cy)).resize((ww+240,hh),1); big__=Image.new('RGBA',(ww+240,hh)); big__.alpha_composite(im,(120,0)); big__.alpha_composite(L); guest(n,big__)
     builder('raft','po.carry_stand',(.66,.50),8); builder('raftWalk','po.walk_parcel',(.62,.47),8)
+    # OUT OF WORLD 2'S OWN: the long log, its middle (laid side by side, every second one mirrored, it is the bough), and two lily pads that drift by
+    lg=Image.open(ROOT+'src/assets/w2-1115/w2-loglong.webp').convert('RGBA').crop((130,0,1180,149)); q=small(lg,50); PARTS['bough']=(q,0,-25)
+    for n,f_ in (('pad','w2-pad-small'),('padB','w2-pad-small-sunk')): q=small(Image.open(ROOT+f'src/assets/w2-1115/{f_}.webp').convert('RGBA'),30); PARTS[n]=(q,-q.width/K/2,-16)
     # the sheet
     os.makedirs(ROOT+'src/assets/w2-ferry',exist_ok=True); order=sorted(PARTS.items(),key=lambda t:-t[1][0].height); x=y=row=0; WW=2040; pos={}
     for n,(im,ax,ay) in order:

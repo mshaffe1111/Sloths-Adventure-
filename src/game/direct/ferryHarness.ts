@@ -21,9 +21,9 @@ export const FERRY_GUARDIAN: GuardianRow = {
   end: { moments: [[0.3, 'off'], [1.5, 'rolls'], [2.7, 'crown']], lasts: 10.6 },
 };
 /** the liana hangs over the tail's end of the back */
-export const FERRY_LAID: FerryRow = { x: X, y: Y, bank: GROUND, water: GROUND + 60, vine: { s: -120, up: 196, long: 200 }, guardian: FERRY_GUARDIAN, wave: 'A wave! To the front, then back!', tells: { text: "Go closer! He'll throw you up!", tail: 'Be on his tail when he bites!', after: 12, again: 20 } };
+export const FERRY_LAID: FerryRow = { x: X, y: Y, bank: GROUND, water: GROUND + 60, vine: { s: -120, up: 180, long: 200 }, guardian: FERRY_GUARDIAN, wave: 'A wave! To the front, then back!', tells: { text: "Go closer! He'll throw you up!", tail: 'Be on his tail when he bites!', after: 12, again: 20 } };
 /** the same in paint, before World 2's own village */
-export const ferryPainted = (L: DirectLayout): DirectLayout => ({ ...L, gray: undefined, beats: L.beats.map((b) => ({ ...b, ...(b.ferry ? { ferry: { ...b.ferry, painted: true as const } } : {}) })) });
+export const ferryPainted = (L: DirectLayout): DirectLayout => ({ ...L, width: L.width + 760, gray: undefined, beats: L.beats.map((b) => ({ ...b, floors: [...(b.floors ?? []), { x0: L.width - 40 + 40, x1: L.width + 700, y: Y - 6, style: 'moss_stone' as const }], ...(b.ferry ? { ferry: { ...b.ferry, painted: true as const } } : {}) })) });
 export function ferryLayout(_s?: Setting): DirectLayout {
   const row = FERRY_LAID, width = row.x + 900; return {
     width, height: GROUND + 500, spawn: { x: 380, floor: GROUND }, exit: { x: 200, floor: GROUND }, endsSelf: true, gray: true,
