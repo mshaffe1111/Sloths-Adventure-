@@ -76,6 +76,8 @@ export interface GuardTell {
   got(n?: number): void;
   /** seen, heard, touched, from x. What it cost him: nothing at all while the last one is just past */
   missed(x: number, /** it costs nothing this time, whatever the count says: the round has its reason */ soft?: boolean): 'heart' | 'free' | 'nothing';
+  /** [ENG-W5F] the round itself sees that he does not know what to do: its help line, now (said once) */
+  help(): void;
   /** now is the moment for the row's words of this name (`when: 'cue'`) */
   cue(name: string): void;
 }
@@ -132,6 +134,7 @@ export class Guardian {
   private readonly tell: GuardTell = {
     got: (n = 1) => { if (this.part !== 'plays') return; this.have = Math.min(this.need, this.have + n); this.running = 0; this.stuck = 0; this.out.push({ what: 'got' }); },
     missed: (x, soft) => this.missed(x, soft),
+    help: () => this.speak('help'),
     cue: (name) => this.speak('cue', (w) => w.cue === name),
   };
   private missed(x: number, soft = false): 'heart' | 'free' | 'nothing' {

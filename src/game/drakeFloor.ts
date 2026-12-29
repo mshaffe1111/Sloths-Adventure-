@@ -28,7 +28,7 @@ export class FloorRound implements GuardRound {
   readonly stones: FloorStone[]; at = 1; phase: FloorPhase = 'waits'; t = 0; to = 1; x = 0; y = 0; private hold: number = FLOOR.first; private x0 = 0; private y0 = 0;
   /** the lava has come (0..1) */ spill = 0; /** the head is over the wall (0..1) */ head = 0; laughs = 0; gentle = false; still = 0; hits = 0; /** for the hands and tests: landed on him, landed beside */ landed = 0; whiffs = 0;
   hop: { x0: number; y0: number; to: number; t: number } | null = null; burn: { x0: number; to: number; t: number } | null = null; /** he shakes his head: no stone there (s) */ no = 0;
-  private swings = -1; private blow = 0; private down = -1; private was = false; private meant = false; private pushT = 0; private push: -1 | 0 | 1 = 0; private fired = false; private side: 1 | -1 = -1; private last = { x: 0, y: 0 };
+  private swings = -1; private blow = 0; private down = -1; private was = false; private meant = false; private pushT = 0; private push: -1 | 0 | 1 = 0; private fired = false; private side: 1 | -1 = -1; private idle = 0; private last = { x: 0, y: 0 };
   constructor(readonly one: WallRound, readonly need: number, readonly easy: boolean, /** so many stones stand as it begins */ readonly stands: number) {
     const e = one.row.edge; this.stones = [2, 1, 0].map((k) => ({ x: e - FLOOR.w / 2 - k * FLOOR.apart, hot: 0, gone: NaN }));
   }
@@ -61,7 +61,7 @@ export class FloorRound implements GuardRound {
     if (h.pushes !== this.push) { this.push = h.pushes; this.pushT = 0; this.fired = false; } else this.pushT += dt;
     if (kick && !this.here) { blow = false; this.hops(kick); }
     if (this.push && !this.fired && (!this.here || this.pushT > FLOOR.slid)) { this.fired = true; if (!this.hop) this.hops(this.push); }
-    this.still = blow || h.pushes || !h.grounded || this.burn ? 0 : this.still + dt; this.blow = blow ? FLOOR.alive : Math.max(0, this.blow - dt);
+    this.still = blow || h.pushes || !h.grounded || this.burn ? 0 : this.still + dt; this.blow = blow ? FLOOR.alive : Math.max(0, this.blow - dt); this.idle = blow || h.pushes ? 0 : this.idle + dt; if (this.idle > 10) tell.help();
     if (this.hop) { this.hop.t += dt; if (this.hop.t >= FLOOR.hop) { this.at = this.hop.to; this.hop = null; this.out.push('stands'); } }
     // the stones: red holds him a second
     this.stones.forEach((q, i) => {
@@ -79,7 +79,7 @@ export class FloorRound implements GuardRound {
     else if (this.phase === 'flies') {
       const u = Math.min(1, this.t / this.flies), q = this.stones[this.to]; this.x = this.x0 + (q.x - this.x0) * u; this.y = this.y0 + (F - 17 - this.y0) * u - 4 * FLOOR.arch * u * (1 - u);
       if (this.his && this.blow > 0) { this.blow = 0; this.phase = 'home'; this.t = 0; this.x0 = this.x; this.y0 = this.y; this.gentle = false; this.out.push('tap'); } else if (this.t >= this.flies + (this.here ? FLOOR.grace : 0)) this.lands();
-    } else { const u = Math.min(1, this.t / FLOOR.home), R = this.one.row, x1 = R.x - 44; this.x = this.x0 + (x1 - this.x0) * u; this.y = this.y0 + (F - 11 - this.y0) * u - 4 * 40 * u * (1 - u); if (u >= 1) { this.hits++; this.one.takes(1); tell.got(1); this.phase = 'waits'; this.t = 0; this.hold = FLOOR.after; this.laughs = 1.1; this.out.push('laughs'); } }
+    } else { const u = Math.min(1, this.t / FLOOR.home), R = this.one.row, x1 = R.x - 44; this.x = this.x0 + (x1 - this.x0) * u; this.y = this.y0 + (F - 11 - this.y0) * u - 4 * 40 * u * (1 - u); if (u >= 1) { this.hits++; this.one.takes(1); tell.got(1); if (this.hits === 2) tell.cue('wrist'); this.phase = 'waits'; this.t = 0; this.hold = FLOOR.after; this.laughs = 1.1; this.out.push('laughs'); } }
   }
   /** what goes on whoever plays: the lava comes, his head comes up, he laughs, somebody shakes his head */
   private lives(dt: number) { this.spill = Math.min(1, this.spill + dt / 0.7); this.head = Math.min(1, this.head + dt / 0.6); this.laughs = Math.max(0, this.laughs - dt); this.no = Math.max(0, this.no - dt); }

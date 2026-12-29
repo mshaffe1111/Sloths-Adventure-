@@ -10,6 +10,14 @@ Rounds one and two, and doing nothing, on the guardians' frame. Page: `python3 t
 - Scared off by a step he is up again about 2 s later, and throws nothing till then. A short push while they look at each other is a step, no tap that slid.
 - After the lava, a thumb still held on takes him no further till it asks anew. He can tap all the while.
 
+**The lead's rulings after SCOUT-W7's cold play (12-29, 11:09 AM), as built**
+- The round ends on its own beat: he ducks and ducks behind a wall that is too low, sees that it is seen, "Oh.", stands up; Pokey: "It starts with..."; he laughs, it spills: "Sorry. I mean, roar." No card between.
+- From the second stone on a coal goes to and fro once more: the first time the stone only comes loose and sticks out. Real touch, first word to fifth stone: quick 19 s, ordinary 31, child and sloppy 34.
+- After "Hello?" the coal is a present: hit back, he laughs. It counts as any other.
+- Ten seconds of nothing: Dot, once, "Tap it back!" (round two: "Hit it before it lands!").
+- Sideways one sees a whole back and tail behind the wall.
+- Still to come with the end: Pokey goes over to him before the picture stops.
+
 **Round two**
 - One push or one flick is one hop to the next stone. Nobody walks off a stone by mistake.
 - Only a coal turns a stone, Pokey's own feet do not (in 9-5 they do). With both, he would stand on red every other hop.
@@ -22,7 +30,7 @@ Rounds one and two, and doing nothing, on the guardians' frame. Page: `python3 t
 `guardian.ts`, `guardianPiece.ts`: `fists` (a cast keeps his punch), `steps` (sound and dust each step), `GuardHim.swings` and `.blow`.
 
 ## Pictures, by real touch (`film.mjs`)
-`round-one.webp` (an earlier hash, further off), `round-two.webp`, `round-two-missed.webp` (right held for ever).
+`round-one.webp` (both rounds' turn as well), `round-two.webp`, `round-two-missed.webp` (right held for ever).
 
 ## Not there
 Round three, the scene before, the end. The page says WELCOME when round two is won.

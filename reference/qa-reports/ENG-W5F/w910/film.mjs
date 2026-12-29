@@ -16,7 +16,7 @@ while (ms < +secs * 1000) {
   if (who === 'right' || who === 'blind') { if (!hold) { hold = true; await send('touchStart', 1, W * 0.25, H * 0.7); await p.clock.runFor(17); await send('touchMove', 1, W * 0.25 + 60, H * 0.7); } }
   if (f.on && ms >= f.until) { f.on = false; await send('touchEnd', 2); }
   else if (f.on && (f.dx || f.dy)) { const u = Math.min(1, 1 - (f.until - ms) / f.T); await send('touchMove', 2, f.x + f.dx * u, f.y + f.dy * u); }
-  if (!['nothing', 'right', 'rests', 'blind', 'impatient'].includes(who) && !f.on && s.go) { if (gs < 0) gs = ms; if (ms - gs >= late) { gs = -1; first = -1; Object.assign(f, { on: true, T: 130, until: ms + 130, x: W * 0.5, y: H * 0.7, dx: 70 * s.go, dy: 0 }); await send('touchStart', 2, f.x, f.y); continue; } } else if (!s.go) gs = -1;
+  if (!['nothing', 'right', 'rests', 'blind'].includes(who) && !f.on && s.go) { if (gs < 0) gs = ms; if (ms - gs >= late) { gs = -1; first = -1; Object.assign(f, { on: true, T: 130, until: ms + 130, x: W * 0.5, y: H * 0.7, dx: 70 * s.go, dy: 0 }); await send('touchStart', 2, f.x, f.y); continue; } } else if (!s.go) gs = -1;
   if (who === 'rests' && !hold) { hold = true; await send('touchStart', 1, W * 0.6, H * 0.8); }
   if (who === 'blind' && ms > f.next) { f.next = ms + 1500 + rnd() * 2500; await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: W * 0.25 + 60, y: H * 0.7, id: 1 }, { x: W * 0.75, y: H * 0.7, id: 2 }] }); await p.clock.runFor(70); ms += 70; await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [{ x: W * 0.25 + 60, y: H * 0.7, id: 1 }] }); }
   if (!['nothing', 'right', 'rests', 'blind'].includes(who) && !f.on) {

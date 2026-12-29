@@ -17,6 +17,10 @@ export const WALL = {
   /** in the air: down for no longer than this (s): a quick thumb has two stones, an ordinary one now and then */ fresh: 0.46,
   /** after the wall has dropped, so long till he answers (s); before each coal the light behind the wall shows so long (s) */
   answers: 0.7, tells: 0.4,
+  /** from this stone on it goes to and fro once more: the first time the stone only comes loose, sticks out so far (px), and he answers so soon (s) */
+  slips: 1, out: 20, soon: 0.3,
+  /** HE NOTICES (the round is won): he ducks, and ducks, behind a wall that is too low; stops (s); that is seen; and he stands up, so long (s) */
+  ducks0: 0.8, stops: 2.1, stands: 2.9, up: 1,
   /** ONE LULL: when so many are out, no coal comes for once: is he still there? So he comes up by himself while one only waits for the next, and everybody has seen him (stones) */
   lull: 2,
   /** from so many on (of what this round needs, from the end) they come high */
@@ -32,7 +36,7 @@ export const STILL = {
   /** up: first only the tops of them, a moment there, then all of him that dares (s, s, s) */
   peeps: 0.55, waits: 0.35, rises: 0.7, /** the share of the way that is only a peep */ peep: 0.5,
   /** gone (s). Scared off by a step, not by a coal that hit: after so long of standing still he is there again, that much quicker, and no coal comes till then; nobody stands still for so long: the coal after all (s) */
-  gone: 0.08, again: 1.2, bolder: 0.5, gives: 4,
+  gone: 0.08, again: 1.2, bolder: 0.5, gives: 4, /** he has done nothing for so long: Dot says what to do (s) */ dot: 10,
   /** how high they stand over the wall (px) */
   up: 52,
   /** they have looked at him for so long: the coal that lies there goes out, so fast; and when it has been out for so long he rolls him a new one, gently (s) */
@@ -41,7 +45,7 @@ export const STILL = {
   stands: 14,
 } as const;
 export interface WallRow { /** the wall's middle, the floor both stand on, the floor's edge before the lava, and where he plays (world x) */ x: number; floor: number; edge: number; plays: number }
-export type WallEvent = 'glows' | 'comes' | 'lands' | 'hop' | 'tap' | 'high' | 'out' | 'thunk' | 'peep' | 'eyes' | 'gone' | 'dark' | 'offers' | 'burnt' | 'spikes' | 'no' | 'hops' | 'stands' | 'tells' | 'splash' | 'laughs' | 'spills';
+export type WallEvent = 'glows' | 'comes' | 'lands' | 'hop' | 'tap' | 'high' | 'out' | 'thunk' | 'peep' | 'eyes' | 'gone' | 'dark' | 'offers' | 'burnt' | 'spikes' | 'no' | 'hops' | 'stands' | 'tells' | 'splash' | 'laughs' | 'spills' | 'loose' | 'gift';
 /** a stone that is out: it flies off behind the wall */
 export interface Loose { x: number; y: number; vx: number; vy: number; a: number; va: number; t: number }
 
@@ -64,7 +68,7 @@ export class WallRound implements GuardRound {
   private builds() { this.stones = Array.from({ length: this.stands }, (_, i) => ({ up: i * WALL.h, v: 0, wait: 0, k: i })); this.top = this.high; this.loose = []; }
   /** how high the wall is now, where its last stone is */
   get high(): number { const q = this.stones.at(-1); return q ? q.up + WALL.h : 0; }
-  again() { this.builds(); this.coal = newCoal(this.court); this.hangs = 0; this.eyes = 0; this.still = 0; this.lies = 0; this.dark = 0; this.offered = false; this.hold = 0.5; this.glow = 0; this.dropped = 0; this.sinks = 0; this.burn = null; this.blow = 0; this.down = -1; this.done = 0; this.stale = 0; this.looked = 0; this.lull = this.lulled = this.shy = this.wide = false; }
+  again() { this.builds(); this.coal = newCoal(this.court); this.hangs = 0; this.eyes = 0; this.still = 0; this.lies = 0; this.dark = 0; this.offered = false; this.hold = 0.5; this.glow = 0; this.dropped = 0; this.sinks = 0; this.burn = null; this.blow = 0; this.down = -1; this.done = 0; this.stale = 0; this.looked = 0; this.lull = this.lulled = this.shy = this.wide = this.loose1 = this.gift = false; this.returns = 0; this.rise = 0; this.laughs = 0; }
   given() { while (this.dropped < this.need) this.knock(1); }
   get glows() { return this.air && this.coal.phase !== 'spot' && inReach(this.coal, this.last) ? 2 : 0; }
   private last = { x: 0, y: 0, facing: 1, grounded: true };
@@ -109,7 +113,7 @@ export class WallRound implements GuardRound {
     if (this.offered) return;
     if (this.eyes < 1 || (!spot && !this.lull)) return; this.looked += dt;
     if (this.looked > S.dark && !this.lull) { if (!this.dark) this.out.push('dark'); this.dark = Math.min(1, this.dark + dt / S.fades); }
-    if (this.looked > S.dark + S.fades + S.offers) { this.offered = true; this.dark = 0; Object.assign(c, { phase: 'away', t: TAP.sulk, sulks: true, sniffed: true, loft: 0, run: 0, x: this.row.x, far: 1 }); c.arc.T = 0; this.hold = 0; this.out.push('offers'); }
+    if (this.looked > S.dark + S.fades + S.offers) { this.offered = true; this.dark = 0; Object.assign(c, { phase: 'away', t: TAP.sulk, sulks: true, sniffed: true, loft: 0, run: 0, x: this.row.x, far: 1 }); c.arc.T = 0; this.hold = 0; this.gift = true; this.out.push('offers'); }
   }
   private fled = false; private wait = 0; /** s they have looked at him */ private looked = 0; private still0 = 0;
   /** the coal is behind the wall again, and comes after so long (s) */
@@ -123,7 +127,7 @@ export class WallRound implements GuardRound {
     // (it was going out as he hit it: it burns again)
     if (this.dark > 0 && this.dark < 1 && this.blow > 0 && this.near(c)) this.dark = 0;
     if (this.stale && h.pushes !== this.stale) this.stale = 0;
-    this.falls(dt); if (this.out.includes('spikes') && this.dropped < this.need && !this.lull) tell.cue(this.lulled ? 'place' : 'speech');
+    this.falls(dt); this.laughs = Math.max(0, this.laughs - dt); if (this.still > STILL.dot) tell.help();
     this.nothing(dt, h, blow || (!this.stale && (h.pushes !== 0 || Math.abs(h.vx) > STILL.stands)) || !h.grounded || !!this.burn, blow, blow && this.near(c));
     // (lava: he hops out of it by himself)
     if (this.burn) { this.burn.t += dt; if (this.burn.t >= WALL.hop) this.burn = null; } else if (h.x > R.edge - 14 && h.y > R.floor + WALL.burns) { this.burn = { x0: h.x, y0: h.y, t: 0 }; this.stale = h.pushes; this.out.push('burnt'); tell.missed(h.x + 40); }
@@ -138,7 +142,8 @@ export class WallRound implements GuardRound {
     stepCoal(c, r, dt, hit && this.slipped ? { ...this.last, x: c.x - 40 * this.last.facing, y: Math.max(h.y, c.y) } : this.last, hit ? 'tap' : null, this.easy, this.ev);
     for (const e of this.ev) {
       if (e === 'tap') { this.blow = 0; this.two = this.air && !this.wide; this.trial = this.wide = false; c.run = Math.min(c.run, 2); this.offered = false; this.out.push(this.two ? 'high' : 'tap'); }
-      else if (e === 'home') { const k = Math.min(this.two ? 2 : 1, this.need - this.dropped); this.knock(k); tell.got(k); this.leaves(WALL.answers + WALL.hangs[Math.min(k, 2) - 1] + WALL.tells); if (!this.lulled && this.dropped >= WALL.lull && this.dropped < this.need) { this.lulled = this.lull = true; } }
+      else if (e === 'home') { this.returns++; const gift = this.gift; this.gift = false; if (this.returns < 4) tell.cue(['', 'tidy', 'speech', 'place'][this.returns]); if (gift) this.laughs = 1.2;
+        if (this.dropped >= WALL.slips && !this.loose1) { this.loose1 = true; this.hangs = 0.42; this.top += 34; this.drops++; this.out.push('loose'); this.leaves(WALL.soon + WALL.tells); continue; } this.loose1 = false; const k = Math.min(this.two ? 2 : 1, this.need - this.dropped); this.knock(k); tell.got(k); this.leaves(WALL.answers + WALL.hangs[Math.min(k, 2) - 1] + WALL.tells); if (!this.lulled && this.dropped >= WALL.lull && this.dropped < this.need) { this.lulled = this.lull = true; } }
       else if (e === 'comes') { this.wide = false; this.out.push('comes'); if (this.offered) tell.cue('hello'); } else if (e === 'lands' || e === 'hop') { if (e === 'lands') this.landed = 0; this.out.push(e); }
     }
   }
@@ -150,10 +155,12 @@ export class WallRound implements GuardRound {
   /** a tap that has hit nothing yet; one hit nothing since this coal set out: who hammers has one stone, never two */ private trial = false; private wide = false;
   /** s since it came down */ private landed = 0;
   private two = false; private was = false; private done = 0;
+  /** the bottom stone sticks out: the next one takes it */ loose1 = false; /** he rolled this one over himself, a present: hit back, he laughs (s) */ gift = false; laughs = 0; private returns = 0;
+  /** he has seen that it hides him no more, and stands up (0..1) */ rise = 0; get blind(): boolean { return this.done > 0 && this.done < WALL.stops; }
   /** how often the wall has dropped: he looks another way each time */ drops = 0;
   /** how many stones the last blow took (the page's sound) */ get took(): number { return this.sinks; }
   /** not played: the wall comes to rest; and when it is won he comes up by himself, and stays */
-  rests(dt: number, h: GuardHim) { this.out.length = 0; this.swings = h.swings ?? 0; this.was = h.thumb; this.down = -1; this.blow = 0; const won = this.dropped >= this.need; this.falls(dt); if (won) { this.done += dt; if (this.done > 1.3) this.eyes = Math.min(1, this.eyes + dt * 0.9); this.glow = 0; } else this.eyes = Math.max(0, this.eyes - dt / STILL.gone); if (this.burn) { this.burn.t += dt; if (this.burn.t >= WALL.hop) this.burn = null; } }
+  rests(dt: number, h: GuardHim) { this.out.length = 0; this.swings = h.swings ?? 0; this.was = h.thumb; this.down = -1; this.blow = 0; const won = this.dropped >= this.need; this.falls(dt); if (won) { const d = (this.done += dt), W = WALL; this.glow = 0; this.laughs = Math.max(0, this.laughs - dt); this.eyes = d < W.ducks0 ? 0 : d < W.stops - 0.35 ? 0.86 - 0.34 * Math.max(0, Math.sin((d - W.ducks0) * 10.4)) : Math.min(1, this.eyes + dt * 2); this.rise = Math.max(0, Math.min(1, (d - W.stands) / W.up)); } else this.eyes = Math.max(0, this.eyes - dt / STILL.gone); if (this.burn) { this.burn.t += dt; if (this.burn.t >= WALL.hop) this.burn = null; } }
   places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean {
     const b = this.burn, R = this.row; if (!b) { const x = R.edge - WALL.back; if (this.stale && (p.x - x) * this.stale > 0) { p.x = x; p.vx = 0; } return false; } const u = Math.min(1, b.t / WALL.hop), x1 = R.edge - WALL.back;
     p.x = b.x0 + (x1 - b.x0) * u; p.y = Math.min(R.floor - (u > 0.98 ? 1 : 0), b.y0 + (R.floor - b.y0) * u) - 4 * WALL.hopUp * u * (1 - u); p.vx = 0; p.vy = 0; p.grounded = false; return true;
