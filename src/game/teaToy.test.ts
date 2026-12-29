@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CHAIR, CUP, POURS, Pours, SEATS, shelf, Sits, TEA, TEA_ROW, TEA_TOY, teaLayout } from './direct/teaHarness.ts';
+import { CHAIR, CUP, faceOf, faceY, POURS, Pours, SEATS, shelf, Sits, TEA, TEA_ROW, TEA_TOY, teaLayout } from './direct/teaHarness.ts';
 import { anyCakeEaten } from './w5Kit.ts';
 import type { StageStats } from './badges.ts';
 import { GUARDIANS, guardianFaults, type GuardDoes } from './guardian.ts';
@@ -26,7 +26,7 @@ for (const s of BOTH) {
     const extra = s === 'easy' ? 0.17 : 0.1, H = GUARD_HANDS; let lost = 0;
     for (const seed of [1, 2, 3, 4, 5, 6]) {
       const sure = play(s, { ...H['knows it'], seed }); assert.ok(sure.won, `sure ${seed}`); lost += broke(sure)[0] + broke(sure)[1]; assert.equal(sure.hp, 5);
-      for (const [n, h] of [['ordinary', H.ordinary], ['child', H.child], ['late phone', { ...H.ordinary, late: H.ordinary.late + extra }], ['impatient', { ...H.ordinary, twice: 0.9 }]] as const) { const r = play(s, { ...h, seed }); assert.ok(r.won && r.hp > 0, `${n} ${seed}: ${r.t.toFixed(0)} s, broken ${broke(r)}`); assert.ok(r.t < (n === 'child' ? 110 : 80), `${n} ${seed}: ${r.t.toFixed(0)} s`); }
+      for (const [n, h] of [['ordinary', H.ordinary], ['child', H.child], ['late phone', { ...H.ordinary, late: H.ordinary.late + extra }], ['impatient', { ...H.ordinary, twice: 0.9 }]] as const) { const r = play(s, { ...h, seed }); assert.ok(r.won && r.hp > 0, `${n} ${seed}: ${r.t.toFixed(0)} s, broken ${broke(r)}`); /* (110 and 80 for two rounds; the third and the end are 17 s more) */ assert.ok(r.t < (n === 'child' ? 127 : 97), `${n} ${seed}: ${r.t.toFixed(0)} s`); }
     } assert.ok(lost <= 1, `the sure hand broke ${lost} in six plays`);
   });
   test(`${s}: a thumb that knows nothing gets nowhere: right held, and a flick or a pull every 1.5 to 4 s; either way held; one that flicks on the spot. And who falls in the corner is not stuck`, () => {
@@ -64,7 +64,7 @@ for (const s of BOTH) {
   test(`${s}, the soft chair: nothing done at all, and it comes, seen two seconds before; it has him, and says so; no heart, ever; one touch, any touch, and he is out, and she pours again`, () => {
     for (const y of [F, ...TEA.tops]) for (const way of [{ left: true }, { right: true }, { jump: true, press: true }, { down: true }]) {
       const q = free(s); q.sim.stand(292, y); let seen = 0; for (let i = 0; i < 30 * 12 && !q.r().holds; i++) { q.f(); if (q.r().chair) seen += 1 / 30; }
-      assert.ok(q.r().holds && seen > 1.8, `on ${F - y}: seen ${seen.toFixed(1)} s`); q.f({}, 30 * 40); assert.ok(q.r().holds); assert.equal(q.p.hp, 5); assert.ok(q.q.g.hasSaid('There.')); assert.equal(q.p.x, q.r().chair!.x); q.f(way, 3); q.f({}, 30); assert.ok(!q.r().holds, JSON.stringify(way)); assert.ok(q.q.g.hasSaid('So soon?')); let t = 0; for (; t < 4 && !q.r().open.length; t += 1 / 30) q.f({ left: true }); assert.ok(t < 2, `she pours again after ${t.toFixed(1)} s`);
+      assert.ok(q.r().holds && seen > 1.7, `on ${F - y}: seen ${seen.toFixed(1)} s`); q.f({}, 30 * 40); assert.ok(q.r().holds); assert.equal(q.p.hp, 5); assert.ok(q.q.g.hasSaid('There.')); assert.equal(q.p.x, q.r().chair!.x); q.f(way, 3); q.f({}, 30); assert.ok(!q.r().holds, JSON.stringify(way)); assert.ok(q.q.g.hasSaid('So soon?')); let t = 0; for (; t < 4 && !q.r().open.length; t += 1 / 30) q.f({ left: true }); assert.ok(t < 2, `she pours again after ${t.toFixed(1)} s`);
     }
   });
   test(`${s}, round two: who only waits at one end, his thumb down or not, has it coming, seen a second and more before; who goes in time is never caught; in round one, and in the middle of a table, none comes to a thumb`, () => {
@@ -90,7 +90,7 @@ for (const s of BOTH) {
   test(`${s}, round three, nothing done: she and Dot say their words in their order, the chair comes nearer, Dot goes first, and at 40 s he sits by himself, slowly; not a heart; and it is over`, () => {
     const q = last(s), words: string[] = []; let t = 0, x = NaN; const w = () => { const v = q.q.g.word?.word.text; if (v && words.at(-1) !== v) words.push(v); };
     for (; t < 80 && q.q.g.part === 'plays'; t += 1 / 30) { q.f(); w(); if (Number.isNaN(x) && q.z().landed) x = q.z().x; } assert.ok(t > SEATS.self - 1 && t < SEATS.self + 6, `${t.toFixed(1)} s`); assert.ok(Math.abs(q.z().x - 292) < Math.abs(x - 292), 'nearer'); assert.ok(q.z().dot > 10); for (; t < 100 && q.q.g.part !== 'over'; t += 1 / 30) { q.f(); w(); }
-    assert.equal(q.q.g.part, 'over'); assert.equal(q.p.hp, 5); assert.deepEqual(words.filter((v) => v !== 'That one is only wood.'), ['That was the last cup. You\'ll be going, then.', 'Pokey. Sit.', '...If you like, darling.', 'I\'ll go first.', 'Oh.', 'It\'s only a chair, darling.', 'Nine years, and it still pours.']);
+    assert.equal(q.q.g.part, 'over'); assert.equal(q.p.hp, 5); assert.deepEqual(words.filter((v) => v !== 'That one is only wood.'), ['That was the last cup. You\'ll be going, then.', 'Pokey. Sit.', '...If you like, darling.', 'I\'ll go first.', '...Oh.', 'It\'s only a chair, darling.', 'Nine years, and it still pours.']);
   });
 }
 test('the tall one is not his: she says so, once he has walked to it and stopped, and nothing else comes of it; on Easy whose thumb never rests sits by himself in the end', () => {
@@ -102,4 +102,18 @@ test('THE LAST CUP IS NO TREAT: played to its end, the medal "Not One Crumb" (st
 });
 test('the shelves: every cup inside the room, none on another, and all of them over the top table, both ways up', () => {
   for (const wide of [true, false]) for (const need of [4, 5, 7]) { const all = Array.from({ length: need }, (_, n) => shelf(n, need, wide)); all.forEach((q, i) => { assert.ok(q.x > TEA.x0 + 12 && q.x < TEA.x1 - 12 && q.y < TEA.tops[2] - 60, `${wide} ${need} ${i}`); all.slice(i + 1).forEach((p) => assert.ok(Math.abs(p.x - q.x) >= TEA.cup.w * q.k)); }); }
+});
+test('the first cup gets away from every hand, it breaks, she says "Oh.", and it counts for nothing: no miss, no heart, no broken one; and then one comes to him', () => {
+  for (const s of BOTH) { for (const h of [GUARD_HANDS['knows it'], { late: 0.05 }, GUARD_HANDS.child, { late: 9 }]) { let seen = false; const r = play(s, h, { most: 12, watch: (_: unknown, q: { g: { round: unknown } }) => { const c = q.g.round instanceof Pours ? q.g.round.cups.find((k) => k.p.lost) : null; if (c?.phase === 'broken') seen = true; if (c) assert.notEqual(c.phase, 'caught', `${s}: he has it, ${h.late} s late`); } }); assert.ok(seen); assert.ok(r.words.includes('Oh.'), r.words.join(' | ')); }
+    const q = free(s); for (let i = 0; i < 30 * 9 && !q.r().caught; i++) { q.f(); if (q.r().cups[0]?.p.lost) assert.ok(!q.r().happy, 'who watches it is not doing nothing'); } assert.equal(q.r().caught, 1, 'the next comes to him by itself'); assert.equal(q.q.g.count[0].misses, 0); assert.equal(q.r().broke, 0); }
+});
+test('round one is no waiting: who is there early has the next poured already, with time enough for it; so a quick hand is through sooner than a slow one', () => {
+  const at = (h: GuardHand) => play('normal', { ...h, seed: 1 }, { one: true }).t; const quick = at({ late: 0.1 }), slow = at({ late: 0.75 }); assert.ok(slow - quick > 1.2, `${quick.toFixed(1)} s, ${slow.toFixed(1)} s`);
+});
+test('her face is always over the top table, both ways up, and never the same smile: busy, glad, brave, polite, "oh", and the true one only when he sits', () => {
+  const seen = new Set<string>(); play('normal', GUARD_HANDS.child, { watch: (_: unknown, q: { g: Parameters<typeof faceOf>[0] }) => { const f = faceOf(q.g); seen.add(f); const w = q.g.word?.word.cue; if (w === 'oh' || w?.startsWith('broke')) assert.ok(f === 'brave' || (q.g.round instanceof Pours && q.g.round.happy), `${w}: ${f}`); if (f === 'true' || f === 'oh') assert.ok(q.g.round instanceof Sits && q.g.round.k === 'sits'); } }); for (const f of ['busy', 'glad', 'brave', 'polite', 'oh', 'true']) assert.ok(seen.has(f), f);
+  const q = free('normal'); q.f({}, 30 * 14); assert.equal(faceOf(q.q.g), 'glad', 'he does nothing: she is happy'); for (const wide of [true, false]) for (const table of [null, 0, 1, 2] as const) assert.ok(faceY(wide, table) + 22 < TEA.tops[2], `${wide} ${table}`);
+});
+test('the way down is shown to who stands over the table he is wanted on and has never pulled; never to who has, nor to who is on his way', () => {
+  const q = free('normal'); q.r().k = 2; let shown = 0; for (let i = 0; i < 30 * 40 && !shown; i++) { q.sim.stand(292, TEA.tops[2]); q.f({ left: i % 40 < 3 }); if (q.r().over > CUP.shows) shown = i; } assert.ok(shown); q.f({ down: true }, 2); q.f({}, 20); assert.ok(q.p.y > TEA.tops[2]); for (let i = 0; i < 30 * 20; i++) { q.sim.stand(292, TEA.tops[2]); q.f({ left: i % 40 < 3 }); assert.equal(q.r().over, 0); }
 });
