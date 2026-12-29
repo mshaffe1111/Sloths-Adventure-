@@ -8,7 +8,7 @@ Real level, Normal, both ways up. Put down in each place by a script.
 | The hand | Upright | Sideways |
 |---|---|---|
 | Hops on the spot, never steers, sloppy flicks (10 times each) | out and on the next floor every time, 6 to 14 s | every time, 10 to 15 s |
-| Hops, and walks back INTO the room before every hop, whatever happens | up after 41 to 100 s; once not within 2 min | up after 7 to 65 s; once not within 2 min |
+| Hops, and walks back INTO the room before every hop, whatever happens | up after 36 to 100 s; once not within 2 min | up after 7 to 65 s; once not within 2 min |
 
 The breath takes him to the door, out and up to the ledge, and leaves him there. On 78528b7a22 my script was in this loop for minutes. The second hand works against the help on purpose, a child does not do that; I would leave it.
 
