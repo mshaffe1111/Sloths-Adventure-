@@ -133,8 +133,8 @@ export interface PieceHost {
   readonly pulled?: boolean;
   /** [ENG-W9FIRE] ... or a finger is on its way down that may yet pull him */
   readonly pulling?: boolean;
-  /** ENG-W9FIRE: a thumb has asked for a hop, or a pull for a duck, since the last step, and he has not begun it yet */
-  readonly ordered?: 'hop' | 'duck' | null;
+  /** ENG-W9FIRE: a thumb has asked for a hop since the last step, and he has not begun it yet */
+  readonly ordered?: 'hop' | null;
   /** shake the view (0..1 added to the camera's trauma, which dies away by itself; the player's shake setting scales it) */
   shake(n: number): void;
   /**

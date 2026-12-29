@@ -768,4 +768,7 @@ Longest still thumb 3.8 s. **9-3 is longer than the 125 to 140 s asked for an or
 **What I saw myself:** stills of the child's upright run at the first row of the second ride, at the row of four, and at the second stump. The stars stand in their order before her head, the nearest the biggest; she laughs after. A small thing: at the last row the lower stars stand before the rock.
 **In their real places (`w9-join.patch`, unchanged, goes on):** pace 6-1 to 9-4, petals, safeStart, heldUp, finds, wayside, helpVoice, directLevel94, storyStyle, mapWord, stageClue, zones: 186 pass, 2 red, both REL-52's (zones asks for 9-3's kind by name), cured in their tree.
 **Checks on this state:** both pages GREEN; tsc 0; generalitycheck PASS; the tests of touch, thumbs, claws, fire, embers, stick, lamps and the level check: no red.
-**Not checked:** a real phone; the whole list, the lock against main and the draw checks (next, on this hash).
+**THE BLACK BARK at the second stump (the lead: does one frame decide there?): no.** In the engine, his thumb made later by one frame after the other on top of the hand's own delay, twenty starts each: the child's hand loses nothing up to 0.30 s later, two of twenty at 0.33 s, all from 0.37 s; the late hand nothing up to 0.23 s, one of twenty at 0.27 s; on Easy neither up to 0.40 s. The rule is 0.10 s on Normal, 0.17 on Easy.
+**A quick duck has no such hole as the hop had:** 4,992 pulls, the same with and without a cure, so that half of it is taken out again (the commit after 9c4cbd204).
+**Draw checks 9-58 and 9-55 on 9c4cbd204:** PASS, both.
+**Not checked:** a real phone; the whole list (it runs once, on REL-52's joined tree: the lead, 12-29).

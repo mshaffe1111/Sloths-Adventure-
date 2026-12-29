@@ -2,9 +2,9 @@
 Branch t-eng-w9fire. The newest commit holds both levels (`--toy w94p`, `--toy w93p`). The end of REPORT.md beside this says what was checked on it.
 
 **Open, in this order:**
-1. On that hash: the whole list, the lock against main (4b212821e), the draw checks 9-58 and 9-55; then "final" to the lead with every red by name. REL-52 takes it when the lead has played it.
-2. READ-1 and READ-2 read it: the rows (READ-1's blind thumb and their own hand timed), the 24 px hop (READ-2: hit at 0.16 s; not reproduced here).
-3. 9-3 takes an ordinary hand 146 to 148 s, asked was 125 to 140: the lead's word.
+1. The lock against main (4b212821e) on the newest hash, then "final" to the lead. The whole list runs on REL-52's joined tree, not here (the lead, 12-29).
+2. READ-1 and READ-2 read it: the rows (READ-1's blind thumb, their own hand timed), the 24 px hop (READ-2: hit at 0.16 s; not reproduced here). The lead plays it.
+3. Settled by the lead: 9-3 stays 146 to 148 s long; the heart from her after a whole row stays; two of 40 blind on their last life is accepted.
 4. REL-52 has the sky list, the zones' kind, the count of vine levels and liftAgain. ENG-W5D builds on `quickDown`.
 
 **Paint for 9-3:** the list is `reference/design/v2/w9-3-paint.md`. **Paint wanted for 9-4 (ART-W6):** the Drake's eyes and claw, the lanterns by the way, the black claws in the sky at the start, the cut smoke.

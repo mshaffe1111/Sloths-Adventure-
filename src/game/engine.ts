@@ -1195,7 +1195,7 @@ export class GameEngine {
     get turning() { const q = e.input; return !!e.player.clawSafe || (!!q.branchSide && (!!q.branchTurns?.() || (q.state.punchPressed && !q.state.punchHold))); }, // [ENG-W9FIRE]
     get pressing() { return !!e.input.branchSide && !!e.input.branchPress?.(); }, // [ENG-W9FIRE]
     get pulled() { return e.pullDuck.t >= 0; }, // [ENG-W9FIRE]
-    get ordered() { return e.inputGrace > 0 ? null : e.input.state.jumpPressed ? 'hop' as const : e.input.pullAsked?.() ? 'duck' as const : null; }, // [ENG-W9FIRE]
+    get ordered() { return e.inputGrace > 0 ? null : e.input.state.jumpPressed ? 'hop' as const : null; }, // [ENG-W9FIRE]
     get pulling() { return e.input.pulls && !!e.input.pullBegins?.(); }, // [ENG-W9FIRE]
     setDown: (x, y, facing) => {
       Object.assign(e.player, { x, y, facing, vx: 0, vy: 0, grounded: true });
