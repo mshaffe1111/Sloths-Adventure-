@@ -22,28 +22,32 @@ FACES = {'calm': ('head_calm', (240, 150), 92, 1.5), 'looks': ('head_calm', (240
 EYES = {'head_angry': (275, 162), 'head_strike': (256, 128)}
 pieces = {}
 for name, (src, eye, r, k) in FACES.items():
-    f = F[src]; im = biggest(atlas.crop((f['x'], f['y'], f['x'] + f['w'], f['y'] + f['h']))); eye = eye or EYES[src]; im = bulge(im, eye[0], eye[1], r, k); q = HEAD * PX; s = im.resize((round(im.width * q), round(im.height * q)), Image.LANCZOS); al = np.asarray(s)[..., 3] > 128; left = int(np.argmax(al.any(0))) if name == 'dazed' else 0; col = np.flatnonzero(al[:, left + 6]) if name == 'dazed' else None
-    # (dazed he lies on his chin: his neck comes in level, at the cut itself)
-    pieces[name] = (s, {'ax': left + 5, 'ay': round(float(col[0] + col[-1]) / 2, 1)} if name == 'dazed' else {'ax': round(f['ax'] * q, 1), 'ay': round(f['ay'] * q, 1)})
+    f = F[src]; im = biggest(atlas.crop((f['x'], f['y'], f['x'] + f['w'], f['y'] + f['h']))); eye = eye or EYES[src]; im = bulge(im, eye[0], eye[1], r, k); q = HEAD * PX; s = im.resize((round(im.width * q), round(im.height * q)), Image.LANCZOS); a = np.asarray(s).copy(); yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype(float)
+    # (his neck is cut straight across, square to the way it runs, where the collar sits: nothing of it hangs out below)
+    way = np.array([1.0, 0.0]) if name == 'dazed' else np.array([f['dx'], f['dy']]); A0 = np.array([np.argmax((a[..., 3] > 128).any(0)) + 7.0, 0]) if name == 'dazed' else np.array([f['ax'], f['ay']]) * q + way * 5
+    along = (xx - A0[0]) * way[0] + (yy - A0[1]) * way[1]; a[..., 3] = (a[..., 3] * np.clip(along + .5, 0, 1)).astype('uint8'); band = (np.abs(along - 2) < 2) & (a[..., 3] > 100); l, n = nd.label(band); k = 1 + int(np.argmax(nd.sum(band, l, range(1, n + 1)))); by, bx = np.nonzero(l == k); across = (bx - A0[0]) * -way[1] + (by - A0[1]) * way[0]; mid = (across.min() + across.max()) / 2; at = A0 + np.array([-way[1], way[0]]) * mid
+    fy, fx = np.nonzero(a[..., 3] > 128); pieces[name] = (Image.fromarray(a), {'ax': round(float(at[0]), 1), 'ay': round(float(at[1]), 1), 'dx': round(float(way[0]), 3), 'dy': round(float(way[1]), 3), 'wide': round(float(across.max() - across.min()) / PX, 1), 'fx': round(float(np.median(fx)), 1), 'fy': round(float(np.median(fy)), 1)}); print(name, pieces[name][1])
 # THE HOSE
 strip = np.asarray(Image.open(os.path.join(A, 'enemies/venom-body.webp')).convert('RGB')).astype(float); h = strip.shape[0]; back = strip[int(h * .05):int(h * .50)]
 head = np.asarray(atlas.crop((F['head_calm']['x'], F['head_calm']['y'], F['head_calm']['x'] + 440, F['head_calm']['y'] + 361))).astype(float)
 g = head[(head[..., 3] > 250) & (head[..., 1] > head[..., 0] + 40) & (head[..., 1] > 90) & (head[..., 1] < 170)][:, :3]; to = np.median(g, 0); fr = np.median(back.reshape(-1, 3), 0); print('his head', to, 'his strip', fr)
 T = 40; H = round(T * PX); half = H // 2; L = round(150 * PX) # one length of the pattern: 150 units; the hose is painted 40 high and laid as thick as one wants
-b = Image.fromarray(np.clip(back + (to - fr), 0, 255).astype('uint8')).resize((L, half), Image.LANCZOS); b = np.asarray(b).astype(float); under = np.roll(b[::-1], L // 2 + 23, 1); skin = np.vstack([b, under])
-# (his own marks come in from both edges; the light falls on the middle of the upper half, and the edges turn away)
-v = (np.arange(skin.shape[0]) + .5) / skin.shape[0]; light = 1 + .20 * np.exp(-((v - .34) / .15) ** 2) - .42 * np.clip((np.abs(v - .46) - .27) / .27, 0, 1) ** 1.5; skin = np.clip(skin * light[:, None, None], 0, 255)
-# (no outline in it: the painter draws that, one smooth line, or it breaks in the bends)
-pieces['skin'] = (Image.fromarray(skin.astype('uint8')).convert('RGBA'), {})
+b = np.asarray(Image.fromarray(np.clip(back + (to - fr), 0, 255).astype('uint8')).resize((L, half), Image.LANCZOS)).astype(float); under = np.roll(b[::-1], L // 2 + 23, 1); hose = np.vstack([b, under]); n = hose.shape[0]
+cream = strip[int(h * .585):int(h * .955)]; chin = head[(head[..., 3] > 250) & (head[..., 0] > 215) & (head[..., 2] > 150) & (head[..., 2] < 200)][:, :3]; cream = np.clip(cream + (np.median(chin, 0) - np.median(cream.reshape(-1, 3), 0)), 0, 255).astype('uint8'); v = (np.arange(n) + .5) / n
+# (his belly is always the under side: seven skins, from none of it, where he hangs straight down, to all of it, where he lies level. The painter takes the one that fits, and turns it over)
+for k in range(7):
+    skin = hose * (1 + .22 * np.exp(-((v - .30) / .13) ** 2) - .30 * np.clip((np.abs(v - .48) - .28) / .24, 0, 1) ** 1.4)[:, None, None]; m = round(n * .36 * (k / 6) ** .8)
+    if m > 5: c = np.asarray(Image.fromarray(cream).resize((L, m), Image.LANCZOS)).astype(float) * (1.03 - .34 * (np.arange(m) / m) ** 2.2)[:, None, None]; skin[n - m:] = c; skin[n - m - 2:n - m + 1] = skin[n - m - 2:n - m + 1] * .35 + np.array([40, 30, 24]) * .65
+    pieces['skin%d' % k] = (Image.fromarray(np.clip(skin, 0, 255).astype('uint8')).convert('RGBA'), {})
 # THE COLLAR
 C = json.load(open(os.path.join(A, 'w6to10/props/collar.json')))['_atlas']['frames']['collar-closed']; c = Image.open(os.path.join(A, 'w6to10/props/collar.webp')).convert('RGBA').crop((C['x'], C['y'], C['x'] + C['w'], C['y'] + C['h'])); q = 58 * PX / c.width; c = c.resize((round(c.width * q), round(c.height * q)), Image.LANCZOS); a = np.asarray(c).copy(); mid = round(c.height * .47); far, near = a.copy(), a.copy(); far[mid:, :, 3] = 0
 # (the near half is the lower rim: from the ring's inner edge down)
 hh, ww = a.shape[:2]; yy, xx = np.mgrid[0:hh, 0:ww]; inner = ((xx - ww / 2) / (ww * .36)) ** 2 + ((yy - hh * .36) / (hh * .27)) ** 2 < 1; near[(yy < mid) & ~((np.abs(xx - ww / 2) > ww * .36))] = 0; near[inner] = 0; far[near[..., 3] > 0] = 0
 pieces['far'] = (Image.fromarray(far), {}); pieces['near'] = (Image.fromarray(near), {})
-W = 700; x = y = row = 0; sheet = Image.new('RGBA', (W, 900)); out = {}
+W = 700; x = y = row = 0; sheet = Image.new('RGBA', (W, 1500)); out = {}
 for n, (im, more) in sorted(pieces.items(), key=lambda p: -p[1][0].height):
     if x + im.width + 3 > W: x = 0; y += row + 3; row = 0
     sheet.paste(im, (x, y)); out[n] = {'x': x, 'y': y, 'w': im.width, 'h': im.height, **more}; x += im.width + 3; row = max(row, im.height)
 sheet = sheet.crop((0, 0, W, y + row)); p = os.path.join(A, 'enemies/knot.webp'); sheet.save(p, quality=88, method=6); print(sheet.size, os.path.getsize(p))
-open(os.path.join(R, 'src/game/knotSheet.ts'), 'w').write('/** Generated by reference/art/w1-knot/make.py: never hand-edit. The Knot\'s faces, his skin (one length of it) and his collar, KNOT_PX sheet px for one unit; (ax, ay): where his neck comes in */\nexport interface KnotPiece { x: number; y: number; w: number; h: number; ax?: number; ay?: number }\nexport const KNOT_PX = %s;\nexport const KNOT_SHEET = %s as const satisfies Record<string, KnotPiece>;\n' % (PX, json.dumps(out).replace('"', '')))
+open(os.path.join(R, 'src/game/knotSheet.ts'), 'w').write('/** Generated by reference/art/w1-knot/make.py: never hand-edit. The Knot\'s faces, his skins (one length of each, by how much of his belly shows) and his collar, KNOT_PX sheet px for one unit; (ax, ay): where his neck comes in, (dx, dy) which way, `wide` how wide (units); (fx, fy) the middle of his face */\nexport interface KnotPiece { x: number; y: number; w: number; h: number; ax?: number; ay?: number; dx?: number; dy?: number; wide?: number; fx?: number; fy?: number }\nexport const KNOT_PX = %s;\nexport const KNOT_SHEET = %s as const satisfies Record<string, KnotPiece>;\n' % (PX, json.dumps(out).replace('"', '')))
 b = Image.new('RGB', sheet.size, '#bfe0b0'); b.paste(sheet, (0, 0), sheet); b.save('/tmp/claude-0/s/632033719436/scratchpad/snake/sheet.png')

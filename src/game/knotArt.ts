@@ -2,16 +2,17 @@
 import { drawDotFrame, flyFrame } from './dotSprite.ts';
 import { FONT_UI } from './fonts.ts';
 import { KNOT, type Bough, type Pt } from './knot.ts';
-import { paintBody, paintCoil, paintHead, paintLoop, paintTies } from './knotPaint.ts';
+import { paintBody, paintCoil, paintHead, paintLoop, paintStump, paintTies, paintTree } from './knotPaint.ts';
 import type { KnotView } from './knotRounds.ts';
 
 type C2 = CanvasRenderingContext2D;
 const INK = '#33333a', BODY = '#8f8f99', BACK = '#a9a9b2', DARK = '#5c5c66', WOOD = '#6f6f79';
-export function drawWood(c: C2, boughs: readonly Bough[], stumps: ReadonlyArray<{ x0: number; x1: number; up: number }>, floor: number) {
+export function drawWood(c: C2, boughs: readonly Bough[], stumps: ReadonlyArray<{ x0: number; x1: number; up: number }>, floor: number, /** the boughs are the world's own */ own = false) {
+  if (own) boughs = []; if (stumps.length && stumps.every((s) => paintStump(c, s.x0, s.x1, s.up, floor))) stumps = [];
   c.save(); c.fillStyle = WOOD; c.strokeStyle = INK; c.lineWidth = 3; for (const b of boughs) { c.beginPath(); c.roundRect(b.x0, b.y, b.x1 - b.x0, b.thick, 8); c.fill(); c.stroke(); } for (const s of stumps) { c.beginPath(); c.roundRect(s.x0, floor - s.up, s.x1 - s.x0, s.up + 2, [8, 8, 0, 0]); c.fill(); c.stroke(); } c.restore();
 }
-export function drawHole(c: C2, v: KnotView) {
-  const h = v.hole; c.save(); c.fillStyle = '#3a3a42'; c.beginPath(); c.ellipse(h.x, h.y, 40, 46, 0, 0, 7); c.fill();
+export function drawHole(c: C2, v: KnotView, floor: number, up: number) {
+  const h = v.hole; c.save(); if (!paintTree(c, h, floor, up)) { c.fillStyle = '#3a3a42'; c.beginPath(); c.ellipse(h.x, h.y, 40, 46, 0, 0, 7); c.fill(); }
   if (paintCoil(c, v)) { c.restore(); return; }
   // (what is not out lies coiled: rings, as many as there is of him)
   const rings = v.coil / 130; for (let i = 0; i < rings; i++) { const y = h.y + 32 - i * 13; c.strokeStyle = INK; c.lineWidth = 17; c.globalAlpha = Math.min(1, rings - i); c.beginPath(); c.ellipse(h.x + 12, y, 36 - i * 2, 8, 0, 0, 7); c.stroke(); c.strokeStyle = i % 2 ? BODY : BACK; c.lineWidth = 12; c.stroke(); } c.restore();

@@ -9,7 +9,7 @@ import { warmDot } from '../dotSprite.ts';
 import { GUARDIANS, type GuardDoes, type GuardianCast, type GuardianRow } from '../guardian.ts';
 import { knotFaults, type KnotRow } from '../knot.ts';
 import { drawAsk, drawBody, drawHead, drawHole, drawLoop, drawMarks, drawWood } from '../knotArt.ts';
-import { warmKnot } from '../knotPaint.ts';
+import { warmGrove, warmKnot } from '../knotPaint.ts';
 import { RoundHim, ThroughHim, UpHim, type KnotRound, type ThroughRow, type UpRow } from '../knotRounds.ts';
 import type { FocusBox } from '../stagePiece.types.ts';
 import type { DirectLayout, Floor, Setting } from './lay.ts';
@@ -36,9 +36,9 @@ const now = (g: { round: unknown }) => g.round as KnotRound;
 /** what is to be heard of it */
 const NOISE: Record<string, () => void> = { turn: () => sound.playPuzzle('lift'), rears: () => sound.playWhoosh(), strikes: () => sound.playKnock(), gk: () => sound.playLog(), taut: () => sound.playKnock(), out: () => sound.playWhoosh(), vain: () => sound.playWhoosh(), back: () => sound.playWhoosh(), step: () => sound.playRoadStep(0), shies: () => sound.playWhoosh(), nose: () => sound.playRoadStep(4), falls: () => sound.playLand(1), scratched: () => sound.playRoadStep(7), lifts: () => sound.playExitChime() };
 export const KNOT_CAST: GuardianCast = {
-  rounds: (_row, easy) => { warmDot(); warmKnot(); return [new RoundHim(KNOT_ROW, easy), new UpHim(UP_ROW, easy), new ThroughHim(THROUGH_ROW, easy)]; },
+  rounds: (_row, easy) => { warmDot(); warmKnot(); warmGrove(); return [new RoundHim(KNOT_ROW, easy), new UpHim(UP_ROW, easy), new ThroughHim(THROUGH_ROW, easy)]; },
   // (round three: the loop, and then the knot, are what one looks at: his words stand on the side where they are not)
-  mouth: (g) => { const r = now(g), h = r.view.pts.at(-1)!, third = r instanceof ThroughHim, end = third && r.part === 'tied', free = !third || end ? -1 : h.x < THROUGH_ROW.loop ? -1 : 1, top = r instanceof RoundHim && r.view.head === 'gk' ? Math.min(h.y - 40, KNOT_ROW.boughs[0].y - 62) : h.y - 40;
+  mouth: (g) => { const r = now(g), h = r.view.pts.at(-1)!, third = r instanceof ThroughHim, end = third && r.part === 'tied', free = !third || end ? -1 : h.x < THROUGH_ROW.loop ? -1 : 1, top = r instanceof RoundHim && r.view.head === 'gk' ? Math.min(h.y - 40, KNOT_ROW.boughs[0].y - 84) : third && !end ? h.y - 62 : h.y - 44;
     // (round one won: over all his loops, for they are what one wants to see. The end: always over him, or the bubble hops from side to side as he falls)
     return { x: h.x, y: end ? h.y - 48 : top, ...(end ? {} : { head: { x0: h.x - 34, x1: h.x + 34, y: h.y } }), ...(third ? { mid: h.x + 150 * free } : {}) }; },
   // (one room, one picture, both ways up; the view never moves in it. The frame keeps 40 px of air of its own: so much less is asked)
@@ -46,8 +46,8 @@ export const KNOT_CAST: GuardianCast = {
   draw(c, layer, host, g) {
     const r = now(g), v = r.view, i = g.i; if (layer === 'world') { for (const n of r.noise.splice(0)) { NOISE[n]?.(); if (n === 'gk' || n === 'falls') host.shake(0.3); } }
     const boughs = i === 0 ? KNOT_ROW.boughs : i === 1 ? UP_ROW.boughs : [THROUGH_ROW.bough], stumps = (i === 0 ? KNOT_ROW : i === 1 ? UP_ROW : { stumps: [] }).stumps ?? [];
-    if (layer === 'world') { drawHole(c, v); if (!v.bears) drawWood(c, boughs, stumps, F); drawBody(c, v, host.t); if (v.bears) drawWood(c, boughs, stumps, F); drawLoop(c, v, false); /* (in the end Pokey is before him: it is his hand that is to be seen) */ if (i < 2 || g.part === 'end' || g.part === 'over') drawHead(c, v, host.t); }
-    else if (layer === 'front') { drawLoop(c, v, true); if (i === 2 && g.part !== 'end' && g.part !== 'over') drawHead(c, v, host.t); if (v.asks) drawAsk(c, host.player.x, host.player.y - 104, v.since); drawMarks(c, v, host.t, !!g.word && (g.word.word.who ?? 'guardian') === 'guardian'); }
+    if (layer === 'back') { drawHole(c, v, F, host.view.y); } else if (layer === 'world') { drawWood(c, boughs, stumps, F, true); drawBody(c, v, host.t); drawLoop(c, v, false); /* (Pokey is before him, always to be seen) */ drawHead(c, v, host.t); }
+    else if (layer === 'front') { drawLoop(c, v, true); if (v.asks) drawAsk(c, host.player.x, host.player.y - 104, v.since); drawMarks(c, v, host.t, !!g.word && (g.word.word.who ?? 'guardian') === 'guardian'); }
   },
   hears(e, _host, g) { if (e.what === 'moment') (now(g) as ThroughHim).comes(e.name); else if (e.what === 'got') sound.playRoadStep(g.have > 1 ? 7 : 4); },
   /** who knows it (on the stump he finds his feet before he hops the other way): round and round by the stump; round once and up; still, and then through */
@@ -66,8 +66,8 @@ export const KNOT_CAST: GuardianCast = {
 };
 GUARDIANS.knot = KNOT_CAST;
 const block = (x0: number, x1: number, y: number, thick: number, kit = false): Floor => ({ x0, x1, y, thick, ...(kit ? { kit: true as const } : {}) }) as Floor;
-const shelf = (b: KnotRow['boughs'][0]): Floor => ({ x0: b.x0, x1: b.x1, y: b.y, thin: b.thick, kit: true }) as Floor;
+const shelf = (b: KnotRow['boughs'][0]): Floor => ({ x0: b.x0, x1: b.x1, y: b.y, thin: b.thick, style: 'branch' }) as Floor;
 const wood = (r: { boughs?: KnotRow['boughs']; stumps?: KnotRow['stumps']; bough?: KnotRow['boughs'][0] }) => [...(r.boughs ?? (r.bough ? [r.bough] : [])).map(shelf), ...(r.stumps ?? []).map((s) => block(s.x0, s.x1, F - s.up, s.up, true))];
 const faults = knotFaults(KNOT_ROW); if (faults.length) throw new Error(faults.join('; '));
-export const leashLayout = (_s: Setting = 'normal'): DirectLayout => ({ width: W, height: F + 900, spawn: { x: KNOT_ROW.start, floor: F }, exit: { x: W - 20, floor: -900 }, gray: true, ownLight: true, beats: [{ name: 'the knot', x0: 0, x1: W, floors: [block(0, W, F, 900), ...[[0, X[0]], [KNOT_ROW.x1, X[1]], [X[1] + WIDE, X[2]], [X[2] + WIDE, W]].map(([a, z]) => block(a, z, F - 900, 900)), ...wood(KNOT_ROW), ...wood(UP_ROW), ...wood(THROUGH_ROW)], guardian: KNOT_GUARD }] });
+export const leashLayout = (_s: Setting = 'normal'): DirectLayout => ({ width: W, height: F + 900, spawn: { x: KNOT_ROW.start, floor: F }, exit: { x: W - 20, floor: -900 }, bareAir: true, beats: [{ name: 'the knot', x0: 0, x1: W, floors: [{ x0: 0, x1: W, y: F }, ...wood(KNOT_ROW), ...wood(UP_ROW), ...wood(THROUGH_ROW)], guardian: KNOT_GUARD }] });
 export const leashToyLayout = leashLayout;

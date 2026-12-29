@@ -504,7 +504,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   'swoop-level': { id: SWOOP_LEVEL_TOY, layout: (s) => swoopToyLayout(s, 'level'), from: '8-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...SWOOP_WORDS }, qa: true }, // (ENG-SWIM)
   'swoop-land': { id: SWOOP_LAND_TOY, layout: (s) => swoopToyLayout(s, 'land'), from: '8-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...SWOOP_WORDS }, qa: true }, // (ENG-SWIM)
   'swoop-on': { id: SWOOP_ON_TOY, layout: (s) => swoopToyLayout(s, 'on'), from: '8-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...SWOOP_WORDS }, qa: true }, // (ENG-SWIM)
-  leash: { id: LEASH_TOY, layout: leashToyLayout, from: '8-8', cfg: { asides: false, miniIndex: 8, objectiveType: 'sprint', targetCount: 0, travel: 'stay', name: 'The Knot', description: 'He is only so long.' } }, // (ENG-W6LIGHTS)
+  leash: { id: LEASH_TOY, layout: leashToyLayout, from: '1-2', cfg: { asides: false, miniIndex: 8, objectiveType: 'sprint', targetCount: 0, travel: 'stay', name: 'The Knot', description: 'He is only so long.' } }, // (ENG-W6LIGHTS)
   'night-tree': { id: NIGHT_TREE_TOY, layout: nightTreeToyLayout, from: '8-8', cfg: { asides: false, miniIndex: 8, objectiveType: 'sprint', ...NIGHT_TREE_WORDS }, qa: true }, // (ENG-W6LIGHTS)
   // (the whole of 7-3, till it takes its own number in the registry; DIRECT-61)
   crowns: { id: CROWNS_TOY, layout: (s) => layout73(s), from: '7-3', cfg: { asides: false, miniIndex: 3, objectiveType: 'sprint', name: WORDS_73.name, description: WORDS_73.goal }, qa: true },
