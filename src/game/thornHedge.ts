@@ -20,7 +20,7 @@ export const HEDGE = {
   /** so far from his middle a bite reaches (px), and how far over his feet his mouth is */
   reach: 76, mouth: 46,
   /** so much farther off a tap still means a bite: he steps up to it by himself (px, px/s) */
-  steps: 12, walks: 260,
+  steps: 46, walks: 260,
   /** no two bites closer together than this (s) */
   chews: 0.15,
   /** so many bites and the eyes go red; and so long after a bite they do by themselves (s) */

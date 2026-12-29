@@ -2,6 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { HEDGE_ROW as R, HEDGE_TOY, roomOf, THORNBARK_ROOM, THORNBARK_ROW, thornbarkLayout, SITS } from './direct/thornHedgeHarness.ts';
 import { guardianFaults, GUARDIANS } from './guardian.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy } from './guardianPlay.ts';
@@ -10,7 +11,7 @@ import { HEDGE, ThornHedge } from './thornHedge.ts';
 import { LASH, ThornLash } from './thornLash.ts';
 import { WAY, ThornWay } from './thornWay.ts';
 import { ROOM } from './thornbarkRoom.ts';
-import { SHADOW_RUNS } from './thornbarkArt.ts';
+import { armEnds, SHADOW_RUNS } from './thornbarkArt.ts';
 
 const DT = 1 / 30, HALF = 22, HIGH = 48, V = 285 * DT;
 const at = (h: ThornHedge, y = R.floor) => Math.min(h.stop(y, HALF), R.x + R.deep * R.bite[0]);
@@ -165,6 +166,18 @@ test('the stump: Dot says it only to who does not bite; and what is on the glass
   const line = "That's all of it! Eat it up!", stump = () => { const t = there(2), H = roomIn(t); t.sim.p.x = SITS - 110; run(t, 6); H.lash.n = 8; H.lash.bites = 0; H.carry = null; H.lash.mood = 'last'; H.lash.t = 0; t.sim.p.x = 545; t.sim.p.facing = -1; return { t, H }; };
   const a = stump(); for (let i = 0; i < 60 && a.H.lash.mood === 'last'; i++) a.t.sim.frame(i % 8 === 0 ? { punch: true } : {}); assert.equal(a.H.lash.mood, 'paw'); assert.ok(!says(a.t, line));
   const b = stump(); run(b.t, 2); assert.ok(says(b.t, line)); assert.equal(b.t.q.g.word?.word.text, line); for (let i = 0; i < 60 && b.H.lash.mood === 'last'; i++) b.t.sim.frame(i % 8 === 0 ? { punch: true } : {}); b.t.sim.frame({}); b.t.sim.frame({}); assert.notEqual(b.t.q.g.word?.word.text, line); run(b.t, 0.5); assert.equal(b.t.q.g.word?.word.text, 'One is left. In my paw.');
+});
+test('ONE TOUCH, ONE BITE: a finger that slips as it lands and lifts bites once, not twice (the round knows it itself: guardianPiece thumbs leaves it alone)', () => {
+  const t = there(), H = roomIn(t), f = finger(t); t.glass(false); run(t, 0.3); const n = H.it.bites; t.glass(true); f.down(); t.sim.frame({}); f.slides(); for (let i = 0; i < 4; i++) t.sim.frame({}); t.glass(false); for (let i = 0; i < 24; i++) t.sim.frame({}); assert.equal(H.it.bites - n, 1);
+});
+test('who only holds right in round two hears what to do again, and not only once (GuardianRow.helpAgain; the lead, 12-29)', () => {
+  const t = there(1), line = 'Right behind his arm! Run in!'; let times = 0, was = false; for (let i = 0; i < 30 * 45; i++) { t.glass(true); t.sim.p.hp = 5; t.sim.frame({ right: true }); const now = t.q.g.word?.word.text === line; if (now && !was) times++; was = now; } assert.ok(times >= 2 && times <= 3, `${times} times`);
+});
+test('DIRECT-65: the hole is deeper than his bite reaches, and he taps where he stood: he takes the step himself', () => {
+  const t = there(), H = roomIn(t); t.glass(true); H.it.depth[0] = H.it.depth[1] = 3; t.sim.p.x = R.x - 28; t.sim.p.facing = 1; const n = H.it.bites; for (let i = 0; i < 30; i++) t.sim.frame(i % 10 === 0 ? { punch: true } : {}); assert.ok(H.it.bites > n, `still at ${t.sim.p.x.toFixed(0)}`);
+});
+test('DIRECT-65: drawn back, his arm never comes out behind him: it is drawn no farther right than under his body', () => {
+  const t = there(); assert.ok(armEnds(roomIn(t)) <= SITS + 40); const art = readFileSync(new URL('./thornbarkArt.ts', import.meta.url), 'utf8'), arm = art.slice(art.indexOf('function arm(')); const clip = arm.indexOf('c.rect(a.x0 - 40, y - 200, ends - a.x0 + 40, 400); c.clip();'), drawn = arm.indexOf("put(c, 'arm'"); assert.ok(clip > 0 && clip < drawn);
 });
 test('thrown back to the roots and biting the air: an eye opens after 6 s, and after 12 s Dot says where the hedge is', () => {
   const t = there(0), H = roomIn(t), line = 'The hedge! Walk up and nibble it!'; t.sim.p.x = R.roots[0] + 40; for (let i = 0; i < 30 * 11; i++) t.sim.frame(i % 9 === 0 ? { punch: true } : {}); assert.ok(H.stands > 6, `${H.stands}`); assert.ok(!says(t, line)); for (let i = 0; i < 60; i++) t.sim.frame({}); assert.ok(says(t, line));

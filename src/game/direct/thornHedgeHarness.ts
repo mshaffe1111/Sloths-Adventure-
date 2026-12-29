@@ -19,7 +19,7 @@ export const HEDGE_ROW: HedgeRow = { x: L + 218, floor: F, bite: [22, 44], deep:
 export const SITS = L + 474, WALL = L + 640;
 export const THORNBARK_ROOM: ThornbarkRow = { hedge: HEDGE_ROW, sits: SITS, lash: { from: L + 104, to: SITS - 96, floor: F, hands: [L + 262, L + 214, L + 164, L + 246, L + 190, L + 164], pairs: 3 } };
 export const THORNBARK_ROW: GuardianRow = {
-  cast: 'thornbark', name: 'Thornbark', won: 'FREE AT LAST', need: 1, seam: { secs: 3.2 },
+  cast: 'thornbark', name: 'Thornbark', won: 'FREE AT LAST', need: 1, seam: { secs: 3.2 }, helpAgain: true,
   rounds: [{ start: L + 48, floor: F }, { start: L + 48, floor: F, comes: 'stays', need: 3 }, { start: SITS - 150, floor: F, faces: -1, comes: 'stays', need: 8 }],
   words: [
     { when: 'opens', round: 0, who: 'Dot', text: 'Nibble! Then back to the roots!' }, { when: 'free', round: 0, text: 'That was not me.' }, { when: 'help', round: 0, who: 'Dot', text: 'Red eyes? Back to the roots!' }, { when: 'cue', cue: 'hedge', round: 0, who: 'Dot', text: 'The hedge! Walk up and nibble it!' },
@@ -34,7 +34,7 @@ export const THORNBARK_CAST: GuardianCast = {
   rounds: (_row, easy) => { const H = new ThornbarkRoom(THORNBARK_ROOM, easy); return [0, 1, 2].map((i) => new ThornbarkRound(i, H)); },
   mouth: () => ({ x: SITS - 34, y: F - 304, head: { x0: SITS - 84, x1: SITS + 68, y: F - 240 } }),
   // (upright from the roots to his back, his face whole; sideways the hedge from top to bottom)
-  look: (g, _p, v) => (v.h > v.w ? { x0: L + 22, x1: SITS + 118, y0: F - 500, y1: F + 24, foot: 0.77, wide: 1.4, rate: 4 } : { x0: L, x1: SITS + 90, y0: F - (g.i < 2 ? 500 : 340), y1: F + (g.i < 2 ? 40 : 84), wide: 1.12, rate: g.i < 2 ? 4 : 1.6, ...(g.i < 2 ? {} : { foot: 0.8, still: 'both' as const }) }),
+  look: (g, _p, v) => (v.h > v.w ? { x0: L + 22, x1: SITS + 118, y0: F - 500, y1: F + 24, foot: 0.77, wide: 1.4, rate: 4 } : { x0: L, x1: SITS + 90, y0: F - (g.i < 2 ? 486 : 340), y1: F + /* (under the floor room for what Dot says: it lay over the bite, DIRECT-65) */ 84, wide: 1.12, rate: g.i < 2 ? 4 : 1.6, ...{ foot: g.i < 2 ? 0.92 : 0.8, still: 'both' as const } }),
   draw(c, layer, host, g) { const H = roomOf(g); if (layer === 'world') drawBack(c, H, host); else if (layer === 'front') drawFront(c, H, host); },
   hero: (c, host, g) => drawPokey(c, roomOf(g), host),
   hears(e, _host, g) { if (e.what === 'end') roomOf(g).begin(); },
