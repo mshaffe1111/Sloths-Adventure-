@@ -8,6 +8,7 @@ import { FERRY_GUARDIAN, FERRY_LAID, FERRY_TOY, ferryLayout, ferryPainted } from
 import { guardianPlay, guardianToy, GUARD_HANDS } from './guardianPlay.ts';
 import { readFileSync } from 'node:fs';
 import { GUARDIAN_TOY, guardianLayout } from './direct/guardianHarness.ts';
+import { GameEngine } from './engine.ts';
 import { Ferry, FERRY, ferryFaults } from './ferry.ts';
 import { GOES, type FerryPiece } from './pieces/ferryPiece.ts';
 import type { PieceHost } from './stagePiece.types.ts';
@@ -63,9 +64,9 @@ test('who pushed on against the tail all the while is tipped the other way, and 
   for (const held of [true, false]) { const f = new Ferry(FERRY_LAID), x = FERRY_LAID.x + FERRY.tail - 20; let out: string[] = []; for (let i = 0; i < 200 && !out.includes('tell'); i++) out = f.step(1 / 30, { x, on: true, thumb: { way: held ? -1 : 0, for: i / 30 } }); assert.ok(out.includes('shove')); assert.equal(f.dir, held ? -1 : 1);
     if (held) { for (let i = 0; i < 120 && (f.mode as string) !== 'air'; i++) f.step(1 / 30, { x: FERRY_LAID.x + 150, on: true }); assert.equal(f.mode, 'air'); assert.equal(f.n, 0); } }
 });
-test('ROUND TWO tips him both ways; who goes close to the teeth and runs back is thrown to the liana, and three of those win it; who stays far off gets small throws, and on Normal none of them ever reaches it', () => {
+test('ROUND TWO tips him both ways; who goes close to the teeth and runs back is thrown to the liana, and three of those win it; who stays far off is only yawned at on Normal, never thrown', () => {
   const a = play('normal', TWO(false), 70, 2); assert.ok(a.won); assert.equal(a.had('caught'), FERRY_GUARDIAN.need); assert.equal(a.lost, 0); assert.equal(a.f.count.throws.filter((q) => q >= FERRY.great).length, FERRY_GUARDIAN.need, `${a.f.count.throws}`);
-  const b = play('normal', TWO(true), 70, 2); assert.ok(!b.won); assert.ok(b.f.count.throws.length >= 3 && b.f.count.throws.every((q) => q < FERRY.great), `${b.f.count.throws}`); assert.equal(new Set(a.pc.said.filter((l) => l.what === 'won').map((l) => Math.sign(l.a))).size, 2);
+  const b = play('normal', TWO(true), 70, 2); assert.ok(!b.won); assert.equal(b.f.count.throws.length, 0); assert.ok(b.had('yawn') >= 3, `${b.had('yawn')}`); assert.equal(new Set(a.pc.said.filter((l) => l.what === 'won').map((l) => Math.sign(l.a))).size, 2);
   const c = play('easy', TWO(true), 60, 2); assert.ok(c.won && !c.C.given, 'on Easy half way up his back is near enough');
 });
 test('ROUND THREE: who runs against the slope brings them over; nobody is hurt, all three are on, who falls in is back, and a part of the way that is done stays done', () => {
@@ -106,14 +107,15 @@ test('a very late, nervous hand (0.6 and 0.67 s, always against the slope) is ti
 test('and it is not for nothing: who parks at one end, or in the middle, does not bring them over in the time of a hand that moves (Normal)', () => {
   for (const at of [-150, 0, 150]) { const r = play('normal', (_f, s) => (Math.abs(s - at) < 14 ? 0 : s < at ? 1 : -1), 60, 3); assert.ok(!r.won, `parked at ${at}: ${r.t} s`); }
 });
-test('WHOEVER IS THROWN AND HOLDS THE LIANA HAS HIS LAMP, however hard the bite was: every nearness and every place at the tail end, before the liana comes down and after (READ-2 caught it and got nothing, 12-29)', () => {
-  let caught = 0, small = 0; for (const vain of [0, 2]) for (const near of [-30, 0, 30, 60, 90, 120]) for (const tail of [-60, -90, -120, -150, -180]) {
-    let bit = false, hung = false, had = 0; const T = play('normal', (f, s) => { const to = f.mode === 'gape' ? (f.t < 0.9 ? near : tail) : f.mode === 'calm' ? near : f.mode === 'tip' || f.mode === 'tell' ? (f.dir > 0 ? -170 : 150) : s; return Math.abs(s - to) < 10 ? 0 : s < to ? 1 : -1; }, 40, 2, (Q, f) => { if (f.vain < vain && !bit) f.vain = vain; if (bit) return; if (f.mode === 'slam') { if (Q.sim.p.isVineSwinging) { hung = true; } had = Q.q.g.have; } else if (hung || had || (f.count.throws.length && f.mode === 'calm')) { bit = true; had = Q.q.g.have; if (hung) { caught++; assert.equal(had, 1, `near ${near}, from ${tail}, after ${vain}: he holds it and has nothing`); } else small++; } });
-    assert.ok(T.f.count.throws.length > 0 || T.had('bite') > 0); }
-  assert.ok(caught >= 10 && small >= 10, `${caught} caught, ${small} not`);
+test('WHO STANDS ON HIS TAIL AS HE BITES ALWAYS GOES UP, holds the liana and has his lamp: over the whole tail end, however near he had come, whichever way he looks, wherever the liana swings, on both settings, before it comes down and after; and a bite that is none (nobody came near) is a yawn that throws nobody (READ-2, DIRECT-53 and the lead, 12-29)', () => {
+  let n = 0; for (const set of ['normal', 'easy'] as const) for (const vain of [0, 2]) for (const near of [40, 60, 90, 120]) for (const [k, tail] of [-54, -70, -90, -110, -130, -150, -170, -186].entries()) {
+    let over = false, hung = false, slams = 0; const late = (k % 4) * 0.35, T = play(set, (f, s) => { const to = f.mode === 'gape' ? (f.t < 0.55 ? near : tail) : f.mode === 'calm' ? (f.t < 1 + late ? -150 : near) : f.mode === 'slam' ? tail : s; return Math.abs(s - to) < 6 ? (f.mode === 'gape' && f.t > 1.75 && f.t < 1.79 && k % 2 ? 1 : 0) : s < to ? 1 : -1; }, 16, 2, (Q, f) => { if (!f.count.throws.length && f.vain < vain) f.vain = vain; if (over) return; if (f.mode === 'slam' && f.t < 0.04) { slams++; } if (Q.sim.p.isVineSwinging) hung = true; if (slams && Q.q.g.have) over = true; });
+    const s = T.pc.said.find((l) => l.what === 'slam'); assert.ok(s, `${set} ${near} ${tail}: he bit`); if (s.s >= FERRY.back) continue; n++; assert.ok(hung && over, `${set}, near ${near}, on the tail at ${s.s}, after ${vain}: up and a lamp`); }
+  assert.ok(n >= 100, `${n} bites with him on the tail`);
+  for (const at of [-186, -120, -80]) { const y = play('normal', (_f, s) => (Math.abs(s - at) < 8 ? 0 : s < at ? 1 : -1), 30, 2); assert.ok(y.had('yawn') >= 2, `${at}`); assert.equal(y.had('slam') + y.had('throws') + y.had('bite'), 0, `${at}`); }
 });
 test('ROUND TWO begins with what it is about: Dot says the goal, he asks him closer, and the first thing that happens is the great bite, a long one; no tip before it (W8-PITCH-2: "his stranger went close as told and was swallowed")', () => {
-  for (const set of ['normal', 'easy'] as const) { const r = play(set, () => 0, 12, 2), first = r.pc.said.find((l) => l.what === 'gape' || l.what === 'tell')!; assert.equal(first.what, 'gape'); const slam = r.pc.said.find((l) => l.what === 'slam')!; assert.ok(first.t > 4 && first.t < 9, `${first.t}`); assert.ok(slam.t - first.t >= 2.7); }
+  for (const set of ['normal', 'easy'] as const) { const r = play(set, () => 0, 12, 2), first = r.pc.said.find((l) => l.what === 'gape' || l.what === 'tell')!; assert.equal(first.what, 'gape'); const slam = r.pc.said.find((l) => l.what === 'slam' || l.what === 'yawn')!; /* (who only stands where he came down is not near enough: a yawn) */ assert.ok(first.t > 4 && first.t < 9, `${first.t}`); assert.ok(slam.t - first.t >= 2.7); }
 });
 test('ROUND THREE for who only stands there: the first wave comes all the same, soon after the first of them is aboard, costs a splash and no heart (the free one); and nobody who comes aboard stops on his spot (W8-PITCH-2)', () => {
   for (const at of [-185, 0, 150]) { let near = 0; const r = play('normal', (_f, s) => (Math.abs(s - at) < 14 ? 0 : s < at ? 1 : -1), 16, 3, (T, f) => { const s = f.s(T.sim.p.x); near = f.guests.some((g) => g.swims <= 0 && Math.abs(g.s - s) < 16) ? near + 1 / 30 : 0; assert.ok(near < 1.6, `from ${at}: one stands on his spot`); }); const w = r.pc.said.find((l) => l.what === 'wave'); assert.ok(w && w.t < 13, `${at}: ${w?.t}`); assert.equal(r.C.hearts, 0); assert.equal(r.lost, 0); }
@@ -147,7 +149,9 @@ test('ROUND TWO CATCHES WHO STAYS IN THE DRAWN MOUTH, and nobody else: the breat
     said.forEach((l, i) => { if (l.what !== 'slam') return; const breath = said.slice(0, i).reverse().find((q) => q.what === 'gape')!; assert.ok(l.t - breath.t >= 0.9, `${l.t - breath.t} s of warning`); }); }
   const short = play('normal', (f, s) => (f.mode === 'tip' ? (f.dir > 0 ? -1 : 1) : Math.abs(s - 10) < 8 ? 0 : s < 10 ? 1 : -1), 45, 2); assert.equal(short.had('bite'), 0); assert.equal(short.lost, 0);
 });
-test('THE WATER STAYS IN THE PICTURE sideways all through round two, wherever he hangs, and the view stands still (the lead, 12-29)', () => {
-  let hung = 0, lo = Infinity, hi = -Infinity; const r = play('normal', TWO(false), 60, 2, (T, f) => { const e = T.sim.e as unknown as { camera: { y: number; viewportHeight: number }; viewCssW: number; viewCssH: number }, g = T.q.g; assert.ok(e.viewCssW > e.viewCssH); if (g.part !== 'plays' || g.t < 2) return; if (T.sim.p.isVineSwinging) hung++; assert.ok(FERRY_LAID.water < e.camera.y + e.camera.viewportHeight * 0.86, `${f.mode}: the water at ${FERRY_LAID.water}, the foot at ${e.camera.y + e.camera.viewportHeight}`); lo = Math.min(lo, e.camera.y); hi = Math.max(hi, e.camera.y); });
-  assert.ok(r.won && hung > 20, `${hung}`); assert.ok(hi - lo < 30, `the view moved by ${hi - lo}`);
+test('THE WATER STAYS IN THE PICTURE sideways all through round two, in every flight and wherever he hangs, and the view stands still, on small phones and big ones (the lead, 12-29; DIRECT-53 saw it go on the high flight)', () => {
+  for (const [w, h] of [[844, 390], [740, 360], [932, 430]]) { let hung = 0, went = 0, flew = Infinity, lo = Infinity, hi = -Infinity, set = false; const r = play('normal', TWO(false), 60, 2, (T, f) => {
+    const e = T.sim.e as unknown as { camera: { y: number; viewportHeight: number }; viewCssW: number; viewCssH: number; applyZoom(): void }, g = T.q.g; if (!set) { set = true; /* (the headless hand runs no camera: this one runs the game's own) */ (e as unknown as { updateCamera(d: number): void }).updateCamera = (GameEngine.prototype as unknown as { updateCamera(d: number): void }).updateCamera.bind(e); Object.assign(e, { viewCssW: w, viewCssH: h, introT: 99 }); e.applyZoom(); } if (g.part !== 'plays' || g.t < 2) return;
+    if (T.sim.p.isVineSwinging) hung++; flew = Math.min(flew, T.sim.p.y); const at = (FERRY_LAID.water - e.camera.y) / e.camera.viewportHeight; assert.ok(at < 0.92 && at > 0.6, `${w}, ${f.mode}: the water stands at ${at.toFixed(2)} of the view`); lo = Math.min(lo, e.camera.y); hi = Math.max(hi, e.camera.y); }, () => { const go = hung > 0 && hung % 8 === 0 && hung !== went; if (go) went = hung; return go; /* (and he jumps off the liana, higher still) */ });
+    assert.ok(r.won && hung >= 8, `${hung}`); assert.ok(flew < FERRY_LAID.y - 280, `he flew: ${FERRY_LAID.y - flew}`); assert.ok(hi - lo < 80, `${w}: the view moved by ${hi - lo}`) /* (no more than keeps his head whole as he jumps off the liana) */; }
 });

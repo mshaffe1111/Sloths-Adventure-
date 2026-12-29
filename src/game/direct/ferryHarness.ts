@@ -14,14 +14,14 @@ export const FERRY_GUARDIAN: GuardianRow = {
   rounds: [{ start: 380, floor: GROUND }, ON, ON],
   words: [
     { when: 'opens', round: 0, who: 'Dot', text: "Get on his back! He can't bite there!" }, { when: 'free', round: 0, text: 'Ptoo! All fur.' }, { when: 'help', round: 0, who: 'Dot', text: 'When he tips, run up to his tail!' }, { when: 'won', round: 0, text: 'Hmpf. Then we go where it is deep.' },
-    { when: 'opens', round: 1, who: 'Dot', text: 'His bite can throw you to the vine!' }, { when: 'opens', round: 1, text: 'Come closer. I can hardly see you.' }, { when: 'free', round: 1, text: 'Ptoo! Still fur.' }, { when: 'help', round: 1, who: 'Dot', text: 'Lure him! Then back to his tail!' }, { when: 'won', round: 1, text: 'My jaw is tired. Is that the village?' },
-    { when: 'opens', round: 2, who: 'Dot', text: "They're coming along! Keep him level!" }, { when: 'help', round: 2, who: 'Dot', text: 'They go one way. You go the other!' },
+    { when: 'opens', round: 1, who: 'Dot', text: 'His bite can throw you to the vine!' }, { when: 'opens', round: 1, text: 'Come closer. I can hardly see you.' }, { when: 'free', round: 1, text: 'Ptoo! Still fur.' }, { when: 'help', round: 1, who: 'Dot', text: 'Go close! When he gapes, run back!' }, { when: 'won', round: 1, text: 'My jaw is tired. Is that the village?' },
+    { when: 'opens', round: 2, who: 'Dot', text: "They're coming along! Keep him level!" }, { when: 'help', round: 2, who: 'Dot', text: 'Stand where nobody else stands!' },
     { when: 'given', text: 'Oh, hold on tight, then.' }, { when: 'end', at: 2, text: 'Upside down!' }, { when: 'end', at: 7, text: 'It stays crooked.' },
   ],
   end: { moments: [[0.3, 'off'], [1.5, 'rolls'], [2.7, 'crown']], lasts: 10.6 },
 };
 /** the liana hangs over the tail's end of the back */
-export const FERRY_LAID: FerryRow = { x: X, y: Y, bank: GROUND, water: GROUND + 60, vine: { s: -120, up: 180, long: 200 }, guardian: FERRY_GUARDIAN, wave: 'A wave! To the front, then back!', tells: { text: "Go closer! His bite lifts you!", tail: 'Be on his tail when he bites!', after: 12, again: 20 } };
+export const FERRY_LAID: FerryRow = { x: X, y: Y, bank: GROUND, water: GROUND + 60, vine: { s: -120, up: 180, long: 200 }, guardian: FERRY_GUARDIAN, wave: 'A wave! To the front, then back!', tells: { text: 'Lure him! Then back to his tail!', tail: 'Be on his tail when he bites!', after: 12, again: 20, up: 'Higher! Right up to his tail!', side: 'They go one way. You go the other!' } };
 /** the same in paint, before World 2's own village */
 export const ferryPainted = (L: DirectLayout): DirectLayout => ({ ...L, width: L.width + 1760, gray: undefined, beats: L.beats.map((b) => ({ ...b, floors: [...(b.floors ?? []), { x0: L.width - 40 + 40, x1: L.width + 1700, y: Y - 6, style: 'moss_stone' as const }], ...(b.ferry ? { ferry: { ...b.ferry, painted: true as const } } : {}) })) });
 export function ferryLayout(_s?: Setting): DirectLayout {

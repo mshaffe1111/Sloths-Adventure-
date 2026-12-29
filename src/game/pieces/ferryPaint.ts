@@ -52,8 +52,8 @@ export function tailLine(x: number, y: number, angle: number, lies: (x: number) 
 }
 export function drawCrocus(c: G, p: CrocusPose): boolean {
   if (!CROCUS_ART.load()) return false; const A = CROCUS_ART, F = FERRY;
-  if (p.over >= 0.5) { c.save(); c.translate(p.x, p.y); c.rotate(p.angle); shine(c, 205, 14, 215, 135, 0.55 * (2 * p.over - 1)); c.scale(1, Math.max(0.05, 2 * p.over - 1)); A.put(c, 'over', 0, 0); c.restore(); return true; }
-  c.save(); c.translate(0, 0); if (p.over > 0) { c.translate(0, p.y + 100); c.scale(1, 1 - 2 * p.over * 0.95); c.translate(0, -p.y - 100); }
+  /* (halfway round he is under: he goes in, and comes up grinning, and is never seen flat in the air, DIRECT-53) */ const dips = 70 * Math.sin(Math.PI * p.over); if (p.over >= 0.5) { c.save(); c.translate(p.x, p.y + dips); c.rotate(p.angle); shine(c, 205, 14, 215, 135, 0.55 * (2 * p.over - 1)); c.scale(1, 0.4 + 1.2 * (p.over - 0.5)); A.put(c, 'over', 0, 0); c.restore(); return true; }
+  c.save(); c.translate(0, 0); if (p.over > 0) { c.translate(0, p.y + 100 + dips); c.scale(1, 1 - 1.2 * p.over); c.translate(0, -p.y - 100); }
   tail(c, p.tail); c.translate(p.x, p.y); c.rotate(p.angle); for (const [n, x, y, k] of [['pawB', -140, 70, 1], ['pawF', 46, 76, -1]] as const) { c.save(); c.translate(x, y); c.rotate(p.paddles * k); A.put(c, n, -x, -y); c.restore(); } A.put(c, 'body', 0, 0);
   const back = p.face >= 0.5, turn = Math.max(0.1, Math.abs(1 - 2 * p.face)), lifts = back ? Math.max(0, Math.sin(p.angle)) * F.neck * 0.5 : 0, crown = (at: readonly [number, number, number]) => { if (!p.crowned) return; c.save(); c.translate(at[0], at[1] - p.hop); c.rotate(at[2] + p.spin); A.put(c, 'crown', 0, 0); c.restore(); };
   if (back) {

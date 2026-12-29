@@ -42,7 +42,7 @@ Written 11:56 AM ET, Tue 12-29. Read NOTES.md first. He lives in a toy (id 2-70)
 | then | he | Come closer. I can hardly see you. |
 | first bite | he | Ptoo! Still fur. |
 | after a bite | Dot | Be on his tail when he bites! |
-| 12 s without a lamp | Dot | Go closer! His bite lifts you! |
+| 12 s without a lamp | Dot | Lure him! Then back to his tail! |
 | help | Dot | Lure him! Then back to his tail! |
 | won | he | My jaw is tired. Is that the village? |
 | three opens | Dot | They're coming along! Keep him level! |
@@ -54,4 +54,11 @@ Written 11:56 AM ET, Tue 12-29. Read NOTES.md first. He lives in a toy (id 2-70)
 | the end | he | Upside down! / It stays crooked. |
 
 ## The card at the end (the lead, 12-29)
-At the top of the picture both ways up: UPSIDE DOWN big (`row.won`), Crocus Rex small on its own line (`row.name`). So far only the toy page draws it (`src/toy/FerryToyApp.tsx`, `.mt-end`). No screen of the real game shows a guardian's card yet: `guardCard` is used by the toy pages alone, so whoever joins 2-10 draws it in the game the same way.
+In the real game now, one for all guardians (commit 6124ff21db): a row's `won` stands big at the top for 3 s, the name small under it, clear of the head (`GuardianPiece.endCard`, engine `onCard`, `components/GuardCard.tsx`); then the level is won. A row without `won` ends as ever.
+storyBosses.ts `won` puts the same words over the talk after the fight: 2-10 would say UPSIDE DOWN twice, one right after the other. For whoever joins it to decide.
+
+## One more line in the engine
+`FocusBox.holds` (with still 'both'): no flight moves the view. Unset, nothing changes; only round two of 2-10, sideways, sets it.
+
+## The words that changed after DIRECT-53
+Round one, halfway up: "Higher! Right up to his tail!" (twice at the most). Round two: "Lure him! Then back to his tail!" first; the help "Go close! When he gapes, run back!". Round three: "They go one way. You go the other!" as the first one is on; the help "Stand where nobody else stands!".

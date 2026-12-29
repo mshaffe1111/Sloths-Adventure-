@@ -25,12 +25,22 @@ Files: `src/game/ferry.ts` (rule), `src/game/pieces/ferryPiece.ts` (carries him)
 | upright half a screen of flat water | nearer in rounds one and two (660 px of world across); his feet paddle; on the bed a throne, a jetty, a bell, a mailbox, weeds, and an otter that swims by. The hard lines where the painting ended under water are gone |
 | nobody loses a heart | round two bites who still stands in the drawn mouth (34 px from the middle on; 1.9 s of breath before it); round three's second missed wave costs a heart. First miss of a round free. Easy: none |
 
+## What DIRECT-53 met, playing cold (YES, it may go out)
+| Point | Now |
+|---|---|
+| on his tail as Dot asks, and thrown forward | a bite throws everyone on the tail end up to the liana (test: over 100 bites, whole tail, both settings); where nobody came near he only yawns |
+| Dot's hints in the wrong order | "Lure him! Then back to his tail!" first; nobody is sent to the teeth without being told to run |
+| round one, halfway up, four seconds of nothing | Dot: "Higher! Right up to his tail!" |
+| "They go one way" came after the first wave | said as the first passenger is on, and the wave comes a second later |
+| squashed flat in the roll | he goes under and comes up grinning |
+| flat brown bank under the high flight | the view no longer climbs with a flight; my earlier test of this ran no camera and proved nothing, the new one runs the game's own on three phone sizes |
+
 ## Measured
 By touch on the painted page, a scripted thumb 0.3 s late: round three upright 50 s, sideways 55 s, one heart lost in each (it does not go to meet the waves).
 guardplay.mjs (ENG-W6HERD's): blind thumb on Normal, both ways up, 330 s: not home. Child on Easy: upright home in 93 s, sideways 88 s, five hearts, no miss.
 Headless, Normal, whole: ordinary hand 96 to 103 s, no heart; child 100 to 108 s, none or one; careless (0.8 s late, often wrong) 117 to 141 s, one to three misses in round two, none to two hearts. Easy: no heart for any of them.
 Round two alone, child, 16 seeds: middle 28 s, worst 44.
-**What a frame costs** (my own count on the painted page; the limits in brackets): at most 109 pictures (400), 3.5 screens of paint (7.5), 164 fills and strokes (1800). Gradients: 1.74 on the average in the first moment at the bank (2), then none.
+(The numbers from here on are of 12:44 PM, before DIRECT-53's points.) **What a frame costs** (my own count on the painted page; the limits in brackets): at most 109 pictures (400), 3.5 screens of paint (7.5), 164 fills and strokes (1800). Gradients: 1.74 on the average in the first moment at the bank (2), then none.
 
 ## Worst first
 1. No stranger has played this hash; the wider bite of round two is new.
