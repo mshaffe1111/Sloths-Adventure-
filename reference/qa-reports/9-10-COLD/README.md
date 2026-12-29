@@ -139,3 +139,29 @@ the returned coal fly faster. Both keep the rule he knows.
 
 **Limits.** A small program did the hopping and tapping; the misses are my guess at a hand, not a measured player. Clock stepped by
 me: no judgment of speed. No sound, no phone. Not cold: I had played it before, and I read the change after the first runs.
+
+## In paint (d80dd30d1), Tue 12-29, afternoon
+
+**He is wonderful in paint. THE STONES ARE NOT READABLE YET, and round two lives on them.** Pictures: `stones.jpg` (nothing; lit; red; sunk).
+
+**Can I still read which stone is lit, and which is red?**
+- **Lit (the coal is coming here): no.** A few thin brown cracks and one wisp of smoke, on a dark stone in front of a dark background,
+  above the brightest thing in the picture, the lava. Measured on the stone upright, average brightness goes from about 62 to 66 out of 255. I
+  looked for the coal, not for the stone.
+- **Red (hop off): yes, if one looks there, but it's too little.** The cracks glow, the stone itself stays dark. And it gets weaker towards the
+  end of its second, just when it ought to press. When Pokey stands on it he covers a good part of it.
+- **Gone: it looks like floor.** Where the stone sank, the gray floor line and a dark strip of rock run on from bank to bank. One
+  could believe one can stand there.
+
+**What I'd do** (not tried): the lit stone gets a glowing edge all round and light falling upward, the way the coal has its halo; the red
+stone goes red as a whole and gets brighter until it sinks; take the floor line and the rock strip away between the stones, so there is only lava.
+
+**Everything else**
+- "Ow." comes on the bump now, on the right hit. Good. The coal that cost at once is gone: "red" holds its second.
+- Eyes over the wall, "There is nobody here.", with the whole green back behind it: funnier than in gray.
+- **The square he puffs at the end** ("That was a practice one.") is a hard white frame. In gray it was a joke, in paint it looks like a picture that is
+  missing. Make it out of smoke, square and soft.
+- **The kettle hangs in the air** above Pokey from the catch to the end, and nobody holds it. Let him hold it or let it land.
+- Round one, two and three and the end run through both ways up, five hearts, no page errors.
+
+**Limits:** not cold; a small program played the hands; no speed, no sound, no phone. How a bright phone screen shows the dark stones I can't say.
