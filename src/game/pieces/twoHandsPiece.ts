@@ -131,7 +131,7 @@ export class TwoHandsPiece implements StagePiece {
   /** the look ahead (HoardRow.look); and who looks out at him as he goes by */
   private sights(dt: number, host: PieceHost) {
     const p = host.player, l = this.row.look, q = this.row.peeps;
-    if (l && this.on && this.looks >= 0 && p.grounded && p.x > l.x0 && p.x < l.x1 && Math.abs(p.y - l.floor) < 6 && (this.looks += dt) > 0.12) { this.looks = -1; if (host.view.h > host.view.w) { this.told.push({ t: this.it.t, what: 'look' }); host.travel?.({ path: [[l.to[0], l.to[1]]], go: 0.8, hold: 1, back: 0.7 }); } }
+    if (l && this.on && this.looks >= 0 && p.grounded && p.x > l.x0 && p.x < l.x1 && Math.abs(p.y - l.floor) < 6 && (this.looks += dt) > 0.12) { this.looks = -1; if (host.view.h > host.view.w) { this.told.push({ t: this.it.t, what: 'look' }); host.travel?.({ path: [[l.to[0], l.to[1]]], go: 0.8, hold: 1, back: 0.6, stays: 1.5 /* (a thumb still on its way ended it before it was there) */ }); } }
     if (q && this.peep.in) {
       const near = Math.abs(p.x - q.x) < 170 && Math.abs(p.y - q.floor) < 60;
       if (near && this.peep.t < 0) { this.peep.t = 0; this.told.push({ t: this.it.t, what: 'peeps' }); } else if (this.peep.t >= 0) this.peep.t += dt;

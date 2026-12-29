@@ -21,7 +21,7 @@ export const VISIT = {
   /** he is at the door (px) */
   at: 92,
   /** after his knock (s): the speech falls down; it is quiet; the door begins to open; it is open */
-  falls: 0.4, opens: 3, open: 3.6,
+  falls: 0.4, opens: 3.9, open: 4.5,
   /** the sock: how fast it hops, how high (px/s), so far behind him it stays (px) */
   runs: 330, hop: 250, behind: 58, g: 1500,
   /** he stands at the door with empty hands: after so long it hops against it, and again every so often (s) */

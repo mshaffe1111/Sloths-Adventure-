@@ -198,3 +198,9 @@ test('NO STICK AND NO DOUBLE HOP TAKES HIM OVER A WALL, a low roof or a hot floo
   }
 });
 const B4X = S99.shaft;
+test('NOBODY GETS BACK OVER A DOOR THAT FELL SHUT BEHIND HIM, stick or no: he was shut out of his own room', () => {
+  for (const way of ['two', 'pipe', 'shaft', 'boards', 'three'] as const) for (let seed = 1; seed <= 4; seed++) {
+    const { r, it, X, hold } = open(way), i = it.things.findIndex((t) => t.kind === 'stick'); if (seed % 2) hold(i); let s = seed * 7919; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    r.stand(X + 100, r.p.y); let on = 0; for (let k = 0; k < 30 * 15; k++) { const press = k % (14 + seed * 5) === 0 || rnd() < 0.06; if (press) on = 10; r.frame({ left: true, press, jump: on-- > 0 }); assert.ok(r.p.x > X - 110, `${way} ${seed}: back over it, at ${(r.p.x - X).toFixed(0)}, ${r.p.y.toFixed(0)}`); }
+  }
+});

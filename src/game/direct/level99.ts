@@ -27,6 +27,8 @@ const solid = (x0: number, x1: number, y: number, thin: number): Floor => ({ x0,
 /** a low roof over a passage, its middle and end */
 const roof = (x0: number, x1: number): Floor => ({ x0, x1, y: SKY, style, thin: LOW - SKY, roof: true });
 
+/** the wall over a door in a ledge (back over it on his stick he was shut out of his own room) */
+const over = (x: number): Floor => solid(x - 10, x + 10, SKY, LEDGE - 150 - SKY);
 /** ONE THING AT A TIME, and at the third he has no hand left */
 const A = { sock: 330, hot: 560, cool: 1140, stick: 1310, step: 1570, lid: 1710, low: 1870, hole: 2280, door: 2372, hooks: 2540, back: 2640, long: 2750 } as const;
 function one(easy: boolean): Room {
@@ -42,7 +44,7 @@ function one(easy: boolean): Room {
   ];
   return {
     long: G.long, petals: [[210, F], [440, F], [720, F - 60], [980, F - 60], [1210, F], [1440, F - 170], [1670, LEDGE], [2010, LEDGE], [2170, LEDGE], [2460, LEDGE]],
-    floors: [{ x0: 0, x1: G.step, y: F, style }, solid(G.step, G.long, LEDGE, DEEP - LEDGE), solid(G.step - 34, G.step, LEDGE, 14), roof(G.low, G.door + 10)],
+    floors: [{ x0: 0, x1: G.step, y: F, style }, solid(G.step, G.long, LEDGE, DEEP - LEDGE), solid(G.step - 34, G.step, LEDGE, 14), roof(G.low, G.door + 10), over(G.back)],
     hoard: {
       things: [{ kind: 'sock', x: G.sock, floor: F }, { kind: 'stick', x: G.stick, floor: F }, { kind: 'lid', x: G.lid, floor: LEDGE }],
       shapes: [{ kind: 'lid', x: G.hole, floor: LEDGE }],
@@ -81,7 +83,7 @@ export function two(/** a room of the whole level: he comes in from the left */ 
       // the sock's door, in a wall
       solid(G.door - 10, G.door + 10, SKY, F - 150 - SKY),
       // the ledge, and the low passage
-      solid(G.step, 3420, LEDGE, DEEP - LEDGE), solid(G.step - 34, G.step, LEDGE, 14), roof(G.low, inIt ? G.last + 10 : 3420),
+      solid(G.step, 3420, LEDGE, DEEP - LEDGE), solid(G.step - 34, G.step, LEDGE, 14), roof(G.low, inIt ? G.last + 10 : 3420), ...(inIt ? [over(3360)] : []),
     ],
     hoard: {
       things: [{ kind: 'sock', x: 480, floor: LOFT }, { kind: 'stick', x: 570, floor: LOFT }, { kind: 'lid', x: 706, floor: LOFT }],
@@ -110,7 +112,7 @@ function pipe(): Room {
     long: G.long, petals: [[230, F], [440, F], [660, G.top], [940, G.top], [1210, F], [1320, F - 170], [1470, LEDGE], [1740, LEDGE]],
     floors: [
       solid(0, G.shelf, LEDGE, DEEP - LEDGE), { x0: G.shelf, x1: G.step, y: F, style }, solid(G.pipe, G.end, G.top, F - G.slit - G.top), solid(G.step - 34, G.step, LEDGE, 14), solid(G.step, G.long, LEDGE, DEEP - LEDGE),
-      solid(G.door - 10, G.door + 10, SKY, LEDGE - 150 - SKY),
+      over(G.door), over(G.back),
     ],
     hoard: {
       things: [{ kind: 'stick', x: G.stick, floor: F }, { kind: 'lid', x: G.hole, floor: F, in: 0 }],
@@ -121,7 +123,7 @@ function pipe(): Room {
   };
 }
 /** THE SHAFT CARRIES FOR HIM: all three are wanted below; what he puts down on the loose boards is there before him */
-const B4 = { sock: 210, stick: 330, lid: 450, boards: 700, vine: 780, wall: 860, stickIn: 1000, lidIn: 1130, door: 1236, hot: 1330, cool: 1950, up: 2090, /* (the ledge begins beside its vine: vineTop.ts CLIMB_CLEAR) */ top: 2090 + CLIMB_CLEAR, hooks: 2300, back: 2390, long: 2490 } as const;
+const B4 = { /* (it hops by him and lies down last, and looks back at him: he comes to it with both hands full) */ sock: 470, stick: 210, lid: 340, boards: 700, vine: 780, wall: 860, stickIn: 1000, lidIn: 1130, door: 1236, hot: 1330, cool: 1950, up: 2090, /* (the ledge begins beside its vine: vineTop.ts CLIMB_CLEAR) */ top: 2090 + CLIMB_CLEAR, hooks: 2300, back: 2390, long: 2490 } as const;
 function shaft(): Room {
   const U = 0, V = 1, B = 2, S = 3, C = 4, O = 5, G = B4;
   const places: Place[] = [
@@ -138,7 +140,7 @@ function shaft(): Room {
       { x0: 0, x1: G.top, y: F, style }, solid(0, G.boards - 200, LEDGE, DEEP - LEDGE), { x0: G.boards - 200, x1: G.boards, y: LEDGE, style, thin: 24, roof: true }, solid(G.boards, G.wall, LEDGE, 14),
       // (a wall over the way on: down is the way)
       solid(G.wall, G.wall + 22, SKY, LEDGE + 14 - SKY), { x0: G.wall, x1: G.up - 60, y: LEDGE, style, thin: 24, roof: true }, solid(G.door - 10, G.door + 10, LEDGE + 24, F - 150 - LEDGE - 24),
-      solid(G.top, G.long, LEDGE, DEEP - LEDGE),
+      solid(G.top, G.long, LEDGE, DEEP - LEDGE), over(G.back),
     ],
     hoard: {
       things: [{ kind: 'sock', x: G.sock, floor: LEDGE }, { kind: 'stick', x: G.stick, floor: LEDGE }, { kind: 'lid', x: G.lid, floor: LEDGE }],
@@ -166,7 +168,7 @@ function boards(): Room {
       solid(0, G.a0, LEDGE, DEEP - LEDGE), { x0: G.a0, x1: G.s3, y: F, style }, solid(G.a0, G.a1, LEDGE, 14), /* (a slit under it: a coal gets through, not he) */ solid(G.a1, G.b0, LEDGE, F - 36 - LEDGE), solid(G.b0, G.b1, LEDGE, 14),
       // (a wall over the way on: down is the way)
       solid(G.b1, G.b1 + 22, SKY, LEDGE + 14 - SKY), { x0: G.b1, x1: G.s1 - 60, y: LEDGE, style, thin: 24, roof: true }, solid(G.door - 10, G.door + 10, LEDGE + 24, F - 150 - LEDGE - 24),
-      solid(G.s1, G.s2, F - 77, DEEP - F + 77), solid(G.s2, G.s3, F - 154, DEEP - F + 154), solid(G.s3, G.long, LEDGE, DEEP - LEDGE),
+      solid(G.s1, G.s2, F - 77, DEEP - F + 77), solid(G.s2, G.s3, F - 154, DEEP - F + 154), solid(G.s3, G.long, LEDGE, DEEP - LEDGE), over(G.back),
     ],
     hoard: {
       things: [{ kind: 'stick', x: G.stick, floor: LEDGE }, { kind: 'lid', x: G.lid, floor: LEDGE }],
@@ -177,7 +179,7 @@ function boards(): Room {
   };
 }
 /** ALL THREE, and two hands */
-const C3 = { land: 180, sock: 420, stick: 540, lid: 660, step: 960, hot: 1210, cool: 1830, sockIn: 1925, stickIn: 2050, lidIn: 2175, door: 2280, long: 2470 } as const;
+const C3 = { land: 180, sock: 420, stick: 540, lid: 660, step: 960, hot: 1210, cool: 1930, sockIn: 2025, stickIn: 2150, lidIn: 2275, door: 2380, long: 2570 } as const;
 function three(): Room {
   const I = 0, B = 1, U = 2, S = 3, O = 4, G = C3;
   const places: Place[] = [
@@ -189,7 +191,7 @@ function three(): Room {
     { from: U, to: S, needs: 'sock', also: 'lid', unless: 0, at: G.hot - 40 }, /* (he goes, and the coal rolls what he left lying there over to him) */ { from: S, to: U, needs: 'sock', sweeps: 0, at: G.cool + 40 }, { from: S, to: O, open: 0, at: G.door - 40 },
   ];
   return {
-    long: G.long, petals: [[300, F], [780, F], [900, F - 170], [1080, LEDGE], [1380, LEDGE - 60], [1670, LEDGE - 60], [1865, LEDGE], [2370, LEDGE]],
+    long: G.long, petals: [[300, F], [780, F], [900, F - 170], [1080, LEDGE], [1380, LEDGE - 60], [1670, LEDGE - 60], [1965, LEDGE], [2470, LEDGE]],
     floors: [solid(0, G.land, LEDGE, DEEP - LEDGE), { x0: G.land, x1: G.step, y: F, style }, solid(G.step, G.long, LEDGE, DEEP - LEDGE), solid(G.step - 34, G.step, LEDGE, 14), solid(G.door - 10, G.door + 10, SKY, LEDGE - 170 - SKY)],
     hoard: {
       things: [{ kind: 'sock', x: G.sock, floor: F }, { kind: 'stick', x: G.stick, floor: F }, { kind: 'lid', x: G.lid, floor: F }],
