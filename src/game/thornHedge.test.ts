@@ -161,6 +161,11 @@ test('SCOUT-W7: a thumb that is still at the stump does not pull the last thorn 
   const pulls = (x: number, tapping: number) => { const t = there(2), H = roomIn(t); H.lash.n = 6; H.lash.mood = 'paw'; t.sim.p.x = x; run(t, 0.05); for (let i = 0; i < 30 * 20; i++) { t.sim.frame(i % tapping === 0 ? { punch: true } : {}); if (H.pull >= 0 || H.pulling) return H.pawed; } return 99; };
   const far = SITS - 196 - 150; assert.ok(pulls(far, 6) >= 2.8); assert.ok(pulls(far, 20) >= 2.8); assert.ok(pulls(far, 6) < 13); assert.ok(pulls(SITS - 196 - 50, 6) < 1.4);
 });
+test('the stump: Dot says it only to who does not bite; and what is on the glass goes as his paw begins to move (GuardTell.hush)', () => {
+  const line = "That's all of it! Eat it up!", stump = () => { const t = there(2), H = roomIn(t); t.sim.p.x = SITS - 110; run(t, 6); H.lash.n = 8; H.lash.bites = 0; H.carry = null; H.lash.mood = 'last'; H.lash.t = 0; t.sim.p.x = 545; t.sim.p.facing = -1; return { t, H }; };
+  const a = stump(); for (let i = 0; i < 60 && a.H.lash.mood === 'last'; i++) a.t.sim.frame(i % 8 === 0 ? { punch: true } : {}); assert.equal(a.H.lash.mood, 'paw'); assert.ok(!says(a.t, line));
+  const b = stump(); run(b.t, 2); assert.ok(says(b.t, line)); assert.equal(b.t.q.g.word?.word.text, line); for (let i = 0; i < 60 && b.H.lash.mood === 'last'; i++) b.t.sim.frame(i % 8 === 0 ? { punch: true } : {}); b.t.sim.frame({}); b.t.sim.frame({}); assert.notEqual(b.t.q.g.word?.word.text, line); run(b.t, 0.5); assert.equal(b.t.q.g.word?.word.text, 'One is left. In my paw.');
+});
 test('thrown back to the roots and biting the air: an eye opens after 6 s, and after 12 s Dot says where the hedge is', () => {
   const t = there(0), H = roomIn(t), line = 'The hedge! Walk up and nibble it!'; t.sim.p.x = R.roots[0] + 40; for (let i = 0; i < 30 * 11; i++) t.sim.frame(i % 9 === 0 ? { punch: true } : {}); assert.ok(H.stands > 6, `${H.stands}`); assert.ok(!says(t, line)); for (let i = 0; i < 60; i++) t.sim.frame({}); assert.ok(says(t, line));
 });

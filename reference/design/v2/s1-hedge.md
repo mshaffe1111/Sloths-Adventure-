@@ -14,7 +14,10 @@
 From the page and the story: "Nibble! Then back to the roots!", "Run.". MINE: "That was not me." · "Red eyes? Back to the roots!" · "They want you now. Get behind me." · "It's stuck! Bite it!" · "Behind his arm! Then bite the thorn!" · "That's all of it! Eat it up!" · "One is left. In my paw." · the card "FREE AT LAST · THORNBARK".
 
 ## IN PAINT, and SCOUT-W7's second play worked in (Tue 12-29, 12:16 PM; `pics/s1-in-paint.jpg`, from the running page, sideways and upright)
-- **No drawn guides.** The red box is gone from all three rounds. The shadow of the arm (or of the thorns) runs out along the floor as far as it will come and lies there; dust runs with it; his eye is red, the thorns round the hole stand up. A test holds it: full length at least 0.9 s before, longer on Easy.
+- **No drawn guides.** The red box is gone from all three rounds. The shadow of the arm (or of the thorns) runs out along the floor as far as it will come and lies there; dust runs with it; his eye is red, his claws come through the thorns, farther and farther, and the thorns round the hole stand up. No red glow anywhere but his eye. A test holds it: full length at least 0.9 s before, longer on Easy.
+- **The hedge** has grown: a round ragged top, bulging sides, a wide foot. A hole is a low arch, and through it one sees the hedge's own far side, dark, so it stands on the ground wherever he bites; a few thorns stand at the hole's feet, in front of Pokey.
+- **Pokey bites** with `mega_1` from his own sheet (both hands and his head thrown forward), and pulls the last thorn with it. Nothing to buy.
+- **`GuardTell.hush()`** (guardian.ts, new, W8-PITCH-2): what is being said is over. S-1 uses it as the paw begins to move.
 - **The heap** by the roots grows with each bite, and in round three stands up against him.
 - **Under his arm** a tap takes the step to the thorn by itself (up to 120 px past where a bite reaches).
 - **The last thorn:** from farther off than 90 px a pull counts only 2.8 s after his paw is down and once the thumb has rested 0.3 s (or once Dot has spoken, 12 s). Near the paw at once.

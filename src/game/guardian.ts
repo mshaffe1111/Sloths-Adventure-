@@ -78,6 +78,8 @@ export interface GuardTell {
   missed(x: number): 'heart' | 'free' | 'nothing';
   /** now is the moment for the row's words of this name (`when: 'cue'`) */
   cue(name: string): void;
+  /** what is being said is over: something else begins (S-1's last thorn: the stump's line stood under it, W8-PITCH-2) */
+  hush(): void;
 }
 /** ONE ROUND'S RULE: all a builder writes of it */
 export interface GuardRound {
@@ -135,6 +137,7 @@ export class Guardian {
     got: (n = 1) => { if (this.part !== 'plays') return; this.have = Math.min(this.need, this.have + n); this.running = 0; this.stuck = 0; this.out.push({ what: 'got' }); },
     missed: (x) => this.missed(x),
     cue: (name) => this.speak('cue', (w) => w.cue === name),
+    hush: () => { this.waiting = []; this.word = null; },
   };
   private missed(x: number): 'heart' | 'free' | 'nothing' {
     if (this.part !== 'plays' || this.safe > 0) return 'nothing';
