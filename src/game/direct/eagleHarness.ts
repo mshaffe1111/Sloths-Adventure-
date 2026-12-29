@@ -20,7 +20,7 @@ export const EAGLE_ROW: GuardianRow = {
   rounds: [{ start: 300, floor: F, room }, { start: 300, floor: F, room, comes: 'stays', need: 3, easyNeed: 2 }, { start: 300, floor: F, room, comes: 'stays', need: 1, easyNeed: 1 }],
   words: [
     { when: 'opens', round: 0, text: 'Nothing climbs my cliffs.' }, { when: 'cue', cue: 'wake', round: 0, who: 'Dot', text: 'Her wind! Open your leaf!' }, { when: 'cue', cue: 'sinks', round: 0, who: 'Pokey', text: 'Excuse me.', cuts: true }, { when: 'cue', cue: 'bucks', round: 0, text: 'Off. Off! OFF!', cuts: true }, { when: 'cue', cue: 'bump', text: 'That is my stomach.', cuts: true }, { when: 'free', round: 0, text: 'You are standing where I land.' }, { when: 'help', round: 0, who: 'Dot', text: 'Up on her wind, then onto her back!' },
-    { when: 'opens', round: 1, text: 'Then I stay up here. Forever.' }, { when: 'cue', cue: 'sinks', round: 1, who: 'Pokey', text: 'Excuse me again.', cuts: true }, { when: 'cue', cue: 'slides', round: 1, text: 'Not the tail. NOT the tail!', cuts: true }, { when: 'help', round: 1, who: 'Dot', text: 'The chime rings. Then it blows!' },
+    { when: 'opens', round: 1, text: 'Then I stay up here. Forever.' }, { when: 'cue', cue: 'sinks', round: 1, who: 'Pokey', text: 'Excuse me again.', cuts: true }, { when: 'cue', cue: 'slides', round: 1, text: 'NOT the tail!', cuts: true }, { when: 'help', round: 1, who: 'Dot', text: 'The chime rings. Then it blows!' },
     { when: 'opens', round: 2, text: 'The nest! No. No, no, no!' }, { when: 'cue', cue: 'rolls', round: 2, who: 'Dot', text: 'Under it, Pokey! Under it!' }, { when: 'cue', cue: 'hers1', round: 2, text: 'I have it. I have it.' }, { when: 'cue', cue: 'hers2', round: 2, text: 'You have hands. Use them!' }, { when: 'help', round: 2, who: 'Dot', text: 'Stand where it comes down!' },
     { when: 'given', text: 'Oh, sit down. My wings are tired.' }, { when: 'end', at: 0.3, text: 'Enough. I am on the ground.' }, { when: 'end', at: 4.4, text: MAMA },
   ],
@@ -29,11 +29,11 @@ const skyOf = (g: { rounds: readonly unknown[] }) => (g.rounds[0] as SkyRound).S
 export const EAGLE_CAST: GuardianCast = {
   rounds: (row, easy) => { const two = row.rounds[1], S = new Sky(EAGLE_SKY, easy ? SKY.easy : SKY.normal, easy, (easy ? two.easyNeed : undefined) ?? two.need ?? row.need); return [0, 1, 2].map((i) => new SkyRound(i, S)); },
   // (the chick's one word hangs at the egg: it is on his head)
-  mouth: (g) => { const S = skyOf(g); if (g.word?.word.text === MAMA) return { x: S.egg.x, y: F - S.egg.h - 72, head: { x0: S.egg.x - 28, x1: S.egg.x + 28, y: F - S.egg.h - 30 } }; const x = S.x + S.d * 60, y = F - S.h - 34; return { x, y, head: { x0: x - 44, x1: x + 44, y: y + 40 } }; },
+  mouth: (g) => { const S = skyOf(g); if (g.word?.word.text === MAMA) return { x: S.egg.x, y: F - S.egg.h - 72, head: { x0: S.egg.x - 28, x1: S.egg.x + 28, y: F - S.egg.h - 30 } }; const x = S.x + S.d * (S.rider ? 205 : 60), y = F - S.h - (S.rider ? -14 : 34); /* (with him on her back her words stand before her, never over him) */ return { x, y, head: { x0: x - 44, x1: x + 44, y: y + 40 } }; },
   // (him, her, and the wind she has left: from the floor to over the highest he can come. The whole height all the time, so nothing jumps)
   look(g, p, v) {
     const S = skyOf(g), up = v.h > v.w, most = up ? (S.round === 2 ? 640 : 500) : 900, xs = [p.x - 40, p.x + 40], add = (a0: number, a1: number) => { const a = Math.min(xs[0], a0), z = Math.max(xs[1], a1); if (z - a <= most) { xs[0] = a; xs[1] = z; } };
-    if (S.round === 2 && S.egg.mode !== 'his') add(S.egg.x - 40, S.egg.x + 40); add(S.x - 90, S.x + 90); if (S.mark) add(S.mark.x - 80, S.mark.x + 80); for (const w of S.winds) add(w.x - 70, w.x + 70); if (S.rings) add(EAGLE_SKY.lanes[S.rings.lane] - 70, EAGLE_SKY.lanes[S.rings.lane] + 70);
+    if (S.round === 2 && S.egg.mode !== 'his') add(S.egg.x - 40, S.egg.x + 40); add(S.x - 90, S.x + 90); if (S.rider) add(Math.min(S.x, S.x + S.d * 330), Math.max(S.x, S.x + S.d * 330)); if (S.mark) add(S.mark.x - 80, S.mark.x + 80); for (const w of S.winds) add(w.x - 70, w.x + 70); if (S.rings) add(EAGLE_SKY.lanes[S.rings.lane] - 70, EAGLE_SKY.lanes[S.rings.lane] + 70);
     const high = S.round === 2 ? EAGLE_SKY.nest.h + 50 : SKY.flies[S.round] + SKY.over + 95; return { x0: xs[0], x1: xs[1], y0: F - high, y1: F + 30, wide: S.round === 2 ? 1.45 : 1.2, foot: up ? 0.72 : 0.92, still: 'both', rate: 2.5, ...(up ? {} : { near: true as const }) };
   },
   draw(c, layer, host, g) {
