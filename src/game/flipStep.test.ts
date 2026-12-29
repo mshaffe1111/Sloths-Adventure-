@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BOULDER, FLIP, FlickPair, FlickThumb, FlipWall, FOOT, OUT, WHY, boulderNext, fewest, flipFaults, type FlipRow } from './flipStep.ts';
+import { BOULDER, FLIP, FlickPair, FlickThumb, FlipWall, FOOT, OUT, WHY, boulderNext, fewest, flipFaults, flipNext, type FlipRow } from './flipStep.ts';
 import { LAVA_TOY, lastWall95, lavaToyLayout, wall95, WALLS95, wallOf } from './direct/lavaHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
@@ -332,6 +332,13 @@ test('WAITING: he stands still, safe, two hops or more from the lump, and it is 
 });
 test('he stands under it and stays: after five seconds Dot has a word for him, once; not where nothing hangs', () => {
   const w = new FlipWall(wall95('shown')), b = w.row.boulder!; w.at = b; w.x = w.row.steps[b].x; w.y = w.row.steps[b].y; w.steps[b].red = false; w.it!.t = 1e-6; run(w, 4); assert.equal(w.it!.hangs, true); assert.ok(w.hung < BOULDER.word); run(w, 4); assert.ok(w.hung > BOULDER.word); assert.ok(w.row.hung!.split(' ').length <= 8); w.flick(...UL); run(w, 0.5); assert.equal(w.hung, 0); assert.equal(wall95('five').hung, undefined);
+});
+test('it always ends: every other step is stone by now, and he only jumps on the lump again and again; it goes to its step for him all the same, soon', () => {
+  for (const k of ['shown', 'lead'] as const) for (const easy of [false, true]) for (let n = 0; n < 40; n++) {
+    let seed = 11 + 7919 * n, t = 0, act = 0; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647), w = new FlipWall(wall95(k), easy); w.tries = 3; w.again();
+    for (; t < 150 && !w.whole; t += DT) { if (w.still && t > act) { const it = w.it, o = flipNext(w.row, w.at).filter((i) => w.steps[i].there), back = o.find((i) => it?.at === i && it.phase === 'sits'), i = back ?? o[Math.floor(rnd() * o.length)]; if (i !== undefined) { const q = w.row.steps[i]; w.flick(q.x - w.x, Math.sign(q.y - w.y) * 72); act = t + 0.35 + rnd() * 0.3; } } w.step(DT); }
+    assert.ok(w.whole, `${k}, ${easy ? 'Easy' : 'Normal'}, play ${n}: ${w.steps.map((q) => (q.hard ? 's' : q.red ? 'R' : 'b')).join('')}`);
+  }
 });
 test('HELP by time: a wall that has gone on too long turns to stone two by two, never under anybody; and a far step not turned for long is where the boulder goes by itself: whatever he does, it ends', () => {
   let seed = 9; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);

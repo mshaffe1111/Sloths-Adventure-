@@ -99,11 +99,11 @@ export function tower95(s: Setting): Tower95 {
   const gaps = [130, 140, 150, 150, 160, 150, 135, 130].map(g), takes: number[] = [], lanes: PlateSpot[] = [], high = 96;
   let px = side + 250, py = r;
   gaps.forEach((gap, i) => { px += gap; if (i % 3 === 2 || i > 5) py -= 30; /* (the last ones climb: so the way back lies out of reach over the way out, but by the turn; ENG-W9FIRE's thumb got up there by accident) */ lanes.push({ x: px + 47, y: py, black: true }, ...(i < 6 ? [{ x: px + 47, y: py - high, black: true as const }] : [])); takes.push(i < 6 ? 2 * i + [0, 1, 1, 0, 1, 0][i] : 6 + i); px += FLIP.w; });
-  const t2 = { x: px + g(130), y: py - 40 };
+  const t2 = { x: px + g(130), y: py - 60 };
   rock(t2.x, t2.x + 280, t2.y, 110);
   rock(t2.x + 160, t2.x + 270, t2.y - STAIR, 24); rock(t2.x + 5, t2.x + 115, t2.y - 2 * STAIR, 24);
   flags.push({ x: t2.x + 110, floor: t2.y }); // (a life lost on the way back is not the whole road again)
-  const u2 = row(t2.x + 5, t2.y - 2 * STAIR, -1, [[g(160), 30], [g(150), 0], [g(150), 30], [g(165), 10], [g(160), -30], [g(165), 10], [g(150), 20]] /* (each is one jump from the last third of a plate) */);
+  const u2 = row(t2.x + 5, t2.y - 2 * STAIR, -1, [[g(160), 30], [g(140), 0], [g(140), 20], [g(150), 10], [g(150), -20], [g(150), 10], [g(140), 20]] /* (each is one jump from the last third of a plate) */);
   up = u2.y - 24;
   rock(Math.max(u2.x - g(140), side + 201), side + 200, up, 90); shelf(up);
   for (const i of [1, 4, 7]) over([lanes[takes[i]]], 30); /* (low: over them hang the high plates, and later the net) */ over([1, 3, 5].map((i) => u2.plates[i])); lie(t2.x, t2.x + 180, t2.y, 1); turn(t2.x + 60, t2.y - 2 * STAIR); rock(t2.x + 280, t2.x + 280 + END.w, t2.y - END.turn, END.turn + 110);
@@ -111,7 +111,7 @@ export function tower95(s: Setting): Tower95 {
   // (it comes down on the third of them and keeps to those three: he meets it once, and soon)
   const back2 = [2, 1, 0].map((k) => lanes.length + k);
   // (a hop missed up there costs one step, not the whole way round: a stone in each gap, one hop under the lower side of it; SCOUT-W7, 12-29)
-  const net2: PlateSpot[] = u2.plates.slice(1).map((q, i) => { const a = u2.plates[i]; return { x: (a.x + q.x) / 2, y: Math.max(a.y, q.y) + STAIR - 6 }; });
+  const net2: PlateSpot[] = u2.plates.slice(1).map((q, i) => { const a = u2.plates[i]; return { x: q.x + (a.x > q.x ? 1 : -1) * (FLIP.w + 6), y: Math.max(a.y, q.y) + STAIR - 6 }; }); /* (hard by the plate he is on his way to: who just misses it comes down there, not past the stone; ENG-W9FIRE's thumb) */
   const road2: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: t2.x + 500, plates: [...lanes, ...u2.plates, ...net2], net: { plates: net2.map((_, k) => lanes.length + u2.plates.length + k), on: u2.plates.map((_, k) => lanes.length + k) }, lizard: { at: { x: side + 205, y: r }, takes, home: { x: t2.x + 246, y: t2.y - STAIR } }, chase: { by: back2, home: { x: t2.x + 60, y: t2.y - 2 * STAIR } } };
   const shown = wall95('shown'), w0 = at(shown, X, up - T.over - low(shown)); rows.push({ ...w0, road: road2 });
   const w5 = wall95('lead'), y5 = w0.foot.y + top(w0) - 205 - low(w5); rows.push(w5);

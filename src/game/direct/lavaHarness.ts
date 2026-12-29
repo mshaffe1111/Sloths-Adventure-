@@ -59,14 +59,15 @@ export function lastWall95(x = 0, y = 0): FlipRow {
 export const HUNG_95 = 'It wants your step!';
 export const wall95 = (k: Wall95): FlipRow => {
   const r0 = wallOf(WALLS95[k], 0, 0), r: FlipRow = r0.boulder === undefined ? r0 : { ...r0, hung: HUNG_95 };
-  if (k === 'hunt') { const b = r.steps[r.boulder!]; return { ...r, black: [...r.black!, r.boulder!], waits: true, show: { x: b.x - 134, y: b.y - 58 } }; }
+  if (k === 'hunt') { const b = r.steps[r.boulder!]; return { ...r, black: [...r.black!, r.boulder!], waits: true, eases: [7, 9], show: { x: b.x - 134, y: b.y - 58 } }; }
   // (its outermost steps, left and right, hold him: there he waits for it)
   if (k === 'lead') { const X = r.steps.map((q) => q.x); return { ...r, black: [...r.black!, r.boulder!], eases: [3, 5], free: 1, tell: { after: 2, say: 'It hops after you. Lead it down there.', still: true }, holds: [X.indexOf(Math.min(...X)), X.indexOf(Math.max(...X))] }; }
   // (stone once they are black, but for the far one and the one between him and the boulder: that one it can undo)
-  if (k === 'shown') { const B = r.steps[r.boulder!]; return { ...r, free: 1, keeps: r.steps.map((_, i) => i).filter((i) => !r.far!.includes(i) && !(Math.abs(r.steps[i].x - B.x) === FLIP.dx && r.steps[i].y < B.y)) }; }
+  if (k === 'shown') { const B = r.steps[r.boulder!]; return { ...r, free: 1, eases: [2, 4], keeps: r.steps.map((_, i) => i).filter((i) => !r.far!.includes(i) && !(Math.abs(r.steps[i].x - B.x) === FLIP.dx && r.steps[i].y < B.y)) }; }
   if (k === 'two') return { ...r, eases: [4, 6] };
   if (k === 'five' || k === 'peak') return { ...r, eases: [3, 5] };
-  return k === 'jump' ? { ...r, tell: { after: 2, say: "It can't bite its own back!" } } : r;
+  // (these two only by time, and after many misses: that he may jump on it is his to find)
+  return k === 'jump' ? { ...r, eases: [7, 9], tell: { after: 2, say: "It can't bite its own back!" } } : r;
 };
 export type Sketch95 = 'sketch' | Wall95 | 'last';
 /** the sketch is all of them in their order; or the ground and one alone, to try it */
