@@ -21,13 +21,13 @@ S=[ # name, what is meant (up, down, tap, none), the moment the answer is counte
  ('down: 24 px in 0.12 s, right','down',0,[D(2)]+sw(2,0,24,120)+[U(2,130)]),('down: 40 px in 0.12 s, lifted, right','down',0,[D(2)]+sw(2,0,40,120)+[U(2,130)]),('down: 40 px in 0.12 s, lifted, left','down',0,[D(1)]+sw(1,0,40,120)+[U(1,130)]),
  ('down: 60 px in 0.12 s, lifted, right','down',0,[D(2)]+sw(2,0,60,120)+[U(2,130)]),('down: 60 px in 0.12 s, lifted, left','down',0,[D(1)]+sw(1,0,60,120)+[U(1,130)]),('down: 40 px, held 0.4 s, right','down',0,[D(2)]+sw(2,0,40,120)+[U(2,520)]),('down: 60 px in 0.5 s, right','down',0,[D(2)]+sw(2,0,60,500)+[U(2,510)]),('down: 45 px leaning 35 deg right','down',0,lean(45,35,1)),
 ]
-Z="e.claw=null;p.hanging=false;p.clawStill=p.clawTurn=undefined;p.vx=p.vy=0;p.hp=5;p.invincibleTimer=9;"
+Z="e.claw=null;p.hanging=false;p.clawStill=p.clawTurn=undefined;p.climbing=p.isVineSwinging=false;p.swim=undefined;p.vx=p.vy=0;p.hp=5;p.invincibleTimer=9;"
 FLICK={'ev':[[0,'down',2,0,0],[17,'move',2,0,-30],[34,'move',2,0,-64],[170,'up',2]],'after':300}
 PULL={'ev':[[0,'down',2,0,0],[17,'move',2,0,45],[34,'move',2,0,90],[500,'up',2]],'after':600}
 HEAD="const q=e.pieces.find(z=>z.kind==='head'),b=q.ball,f=q.row.path[7];Object.assign(b,{k:7,x:XX,y:f.y-64,dir:1,vx:60,vy:0,air:false,asleep:false,stun:0,ended:false,edge:false,bed:false,turn:0});q.shown=true;q.met=-1;q.over=false;q.on='on';q.who=0;p.x=b.x;p.y=b.y-64;p.vx=0;p.vy=0;p.grounded=true;p.hp=5;return 1"
 PLACES={ # level, what, how he gets there, is he there?
  'ground':('1-4','ground',[{'js':Z+"p.x=140;p.y=10886"},{'w':350}],lambda s:s['g']),
- 'vine':('1-4','vine',[{'js':Z+"p.x=1148;p.y=10885"},{'w':200},FLICK,{'w':300}],lambda s:s['c']),
+ 'vine':('1-4','vine',[{'js':Z+"p.x=1161;p.y=6450;p.grounded=false"},{'w':34},FLICK,{'w':300},{'js':"p.y=6370;p.vy=0"},{'w':200}],lambda s:s['c'] and 6350<s['y']<6390),
  'rope':('3-5','rope',[{'js':Z+"p.x=7400;p.y=760"},{'w':250},FLICK,{'w':400}],lambda s:s['h']),
  'cloth':('5-6','before the cloth',[{'js':Z+"p.x=2620;p.y=1050"},{'w':400}],lambda s:s['g']),
  'head':('7-4','riding the head',[{'js':HEAD.replace('XX','6300')},{'w':300}],lambda s:s['g']),

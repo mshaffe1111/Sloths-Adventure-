@@ -2,8 +2,11 @@
 import sys,json,zlib; from t import ask; from rows import *
 P,places,out=sys.argv[1:4]; R=json.load(open(out)) if False else {}
 def cell(pl,name,mark,ev,k,least=0):
+    """he is put there, as often as it takes (5 at most), then the stroke"""
     lv,_,how,there=PLACES[pl]; seed=zlib.crc32(f'{pl}|{name}|{k}'.encode())
-    r=ask(P,{'seed':seed},*how,{'phase':[1,6,11][k]},{'st':1},{'ev':ev,'after':600,'least':least}); return r[-2],r[-1],there(r[-2])
+    for i in range(5):
+        if there(ask(P,{'seed':seed},*how,{'st':1})[-1]): break
+    r=ask(P,{'seed':seed+1},{'phase':[1,6,11][k]},{'st':1},{'ev':ev,'after':600,'least':least}); return r[-2],r[-1],there(r[-2])
 def read(a,o,ctrl,mark):
     """what he does, and when (ms after the mark)"""
     E={}
