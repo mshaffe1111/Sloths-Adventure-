@@ -3,15 +3,15 @@
  *   ONE. He looks: go while his eyes are shut, stand still while they are open, and put out his lamps.
  *   TWO. He has no lamps, he only listens. Shut eyes mean nothing now: go when the wind blows, and bring him blanket, cap and pillow.
  *   THREE. All that wakes him now is you. The wind blows, his eyes are shut: do not go. Stand still yourself, so that he falls asleep.
- * TWO LAYOUTS of the same three rounds: one room and his five hearts (`8-73`); three posts along a way, he walks from one to the next, and no hearts at all (`8-74`).
- * `window.__play('8-73')`, `?fixture=guardian`, `guardianway`, or its own page (tools/testlink/build.py --toy guardian); in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts).
+ * TWO LAYOUTS of the same three rounds: one room and his five hearts (`8-77`); three posts along a way, he walks from one to the next, and no hearts at all (`8-74`).
+ * `window.__play('8-77')`, `?fixture=guardian`, `guardianway`, or its own page (tools/testlink/build.py --toy guardian); in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts).
  */
 import { sound } from '../audio.ts';
 import { GUARDIANS, type Guardian, type GuardDoes, type GuardHim, type GuardianCast, type GuardianRow, type GuardRound, type GuardTell } from '../guardian.ts';
 import type { PieceHost, PieceLayer } from '../stagePiece.types.ts';
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
-export const GUARDIAN_TOY = '8-73', GUARDIAN_WAY = '8-74';
+export const GUARDIAN_TOY = '8-77', GUARDIAN_WAY = '8-74';
 const F = 900, WIDE = 640, IN = 50;
 /** all his numbers, Normal and Easy (s, px) */
 export const WATCH = {
