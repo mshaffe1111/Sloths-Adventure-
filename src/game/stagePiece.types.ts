@@ -252,6 +252,9 @@ export interface FocusBox {
   still?: true | 'both';
   /** (ENG-W6BASKET) `frame` only: the view may open this wide for it (times the usual), where the plain cap (bossCamera.ts GIANT_FRAME.max) would cut off the place he has to reach */
   wide?: number;
+  /** (ENG-W6HERD) `frame` only, SIDEWAYS: not only wider but nearer, too: the nearest view that holds this box, Pokey 60 px or taller on the glass, and no nearer than the paint is sharp (bossCamera.ts NEAR). `wide` says
+   *  nothing then. On an 844 x 390 phone it holds a box up to about 1020 by 265 (nearHolds). Upright as ever */
+  near?: true;
   /** (ENG-W6HERD) `frame` only: how fast the view opens and closes for it (1/s; unset: bossCamera.ts GIANT_FRAME's) */
   rate?: number;
 }

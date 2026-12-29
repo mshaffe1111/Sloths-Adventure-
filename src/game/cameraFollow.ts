@@ -422,6 +422,8 @@ export interface Box {
   wide?: number;
   /** how fast it opens and closes for it (FocusBox.rate) */
   rate?: number;
+  /** sideways it may come nearer for it, too (FocusBox.near; ENG-W6HERD) */
+  near?: true;
 }
 
 /** what to show of a landing at (x, y): the first of the ledge past it, and the space over it he comes down through. (Upright the
