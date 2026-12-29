@@ -130,3 +130,23 @@ test('9-8: sideways its tower is seen as tall as the level says, not as every ot
   const tall = (say: boolean) => { const r = new RealPlay('9-8', 1), e = inside(r), room = (e.currentStage as unknown as { room: { land?: number } }).room, land = room.land!; if (!say) delete room.land; delete e.updateCamera; e.viewCssW = 844; e.viewCssH = 390; e.applyZoom(); r.stand(r.stage.spawnX, r.stage.spawnY); for (let i = 0; i < 60; i++) r.frame({}); return [e.camera.viewportHeight, land]; };
   const [is, land] = tall(true); assert.ok(Math.abs(is - land) < 1, `${is}, it says ${land}`); assert.ok(Math.abs(tall(false)[0] - land) > 5);
 });
+test('9-8: out of the tower at the top the picture goes on with him to the door, both ways up', () => {
+  for (const [w, h] of [[390, 844], [844, 390]]) {
+    const r = new RealPlay('9-8', 1), e = inside(r), out = (e.currentStage as unknown as { room: { out: { from: number; floor: number; x1: number } } }).room.out; delete e.updateCamera; e.viewCssW = w; e.viewCssH = h; e.applyZoom();
+    r.stand(out.x1 - 60, out.floor); for (let i = 0; i < 90; i++) r.frame({}); assert.ok(r.p.x > out.from && Math.abs(r.p.y - out.floor) < 3, `he stands out there: ${r.p.x}, ${r.p.y}`); assert.ok(r.p.x + 30 <= e.camera.x + e.camera.viewportWidth, `${w}: he is at ${r.p.x}, the picture ends at ${e.camera.x + e.camera.viewportWidth}`);
+  }
+});
+/**
+ * WHAT ONLY DRAWS cannot be asked headless (no painted strip, no rock sheet); how it looks is the lead's play and the draw check's. But that each of these lines is still CODE can be read, comments taken out: a join put one
+ * behind a // and nobody saw it. (hooks/list2.py: with any of them dead every test was green)
+ */
+test("World 9's drawing hooks are code, not comment: the sky's soft light, its volcano upright, the country that sinks, the strips it borrows, the broken rock, its flowers, nothing on hot ground, a vent whole on its rock", () => {
+  const code = (f: string) => transformSync(readFileSync(new URL(f, import.meta.url), 'utf8'), { loader: 'ts', target: 'esnext' }).code.replace(/\s+/g, ' '), WANT: Record<string, RegExp[]> = {
+    './scenery.ts': [/const soft = softLight\(\); if \(soft\) return soft;/, /part === "far" && vh > vw \? uprightFar\(\) : null/, /yo \* 0\.3 \+ sunkBy\("far"\) \* vh/, /yo \* 0\.8 \+ sunkBy\("mid"\) \* vh/, /yo \+ sunkBy\("near"\) \* vh/, /if \(!hour \|\| hour\.deep \|\| y >=/, /hour\.deep \?\? hour\.gray\[2\]/],
+    './paintedBackdrops.ts': [/if \(!own && REST_OF\[stem\]\) return urlFor\(REST_OF\[stem\], part\);/],
+    './protoArt.ts': [/if \(openRock\(\) && !slim\) \{/, /if \(openRock\(\) && !slim && p\.height >= HANGS && open\.left && open\.right\) \{/, /openRock\(\) && !open\.bare \? \{ left: !!open\.left, right: !!open\.right \}/, /for \(const q of outline\.sides\) drawHangSide\(ctx, w, q\);/, /if \(outline\.stone\) inkColumns\(ctx, outline\.stone\);/],
+    './terrain.ts': [/if \(isBarren\(px, p\.y\)\) return;/], './groundPaint.ts': [/const cut = dry\.length > 0 \|\| !!ends\?\.left \|\| !!ends\?\.right;/, /const whole = w !== 9 \|\| warmSide\(\) \|\| !openRock\(\);/],
+    './envKit.ts': [/\(name === "steamvent" \|\| name === "obsidian"\) && ground/],
+  };
+  for (const [f, all] of Object.entries(WANT)) { const c = code(f); for (const re of all) assert.match(c, re, f); }
+});
