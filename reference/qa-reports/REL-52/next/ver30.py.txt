@@ -1,4 +1,4 @@
-# ver30.py <tree root> [YYYY-MM-DD]: 0.10.30's version and What's New. The words are a DRAFT (REL-52, 12-29) till the lead has said yes to them
+# ver30.py <tree root> [YYYY-MM-DD]: 0.10.30's version and What's New. The words: the lead's yes, 12-29, 10:41 AM ET, as they stand
 import sys
 S=sys.argv[1].rstrip('/')+'/'; DAY=sys.argv[2] if len(sys.argv)>2 else '2026-12-29'
 TITLE='Hot feet'

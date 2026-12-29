@@ -13,13 +13,13 @@
 - **At a rock's edge** he no longer drops in through its side when he comes down fast a little over the end. In every level (ENG-BOTS2).
 - **Between two vines** he takes the nearer one, or the one he faces. In every level; it is felt in 1-4 (ENG-W5D).
 - **Dot's "Lift your thumb. Then push again."** no longer blinks when something bumps him where he stands (REL-52).
-- **What's New** (<the lead's yes>): <words>
+- **What's New** (the lead's yes): "Five new stages in World 9! 9-1, 9-2, 9-3, 9-4 and 9-8 are all new." / "9-1: hot, hot, HOT! I bounce on my stick from shade to shade." / "9-2: every hole lets the heat in! 9-3: over the fire, or under it?" / "9-4: low one, hop! High one, duck! 9-8: somebody does just what I did..." / "I don't slip into the side of a rock any more when I land on its edge."
 
 ## What changed
 | From | In one line |
 |---|---|
 | ENG-W6LEAF (`<hash>`) | 9-1 |
-| ENG-W5G (`6212df71ea7be530cbf6d3e43b766f120409d47d`) | 9-2 |
+| ENG-W5G (`<final hash; 6212df71ea is in since 10:38 AM>`) | 9-2 |
 | ENG-W9FIRE (`<hash>`) | 9-3, 9-4 |
 | ENG-W5D (`<hash>`; `3d1076148`) | 9-8; the nearer vine |
 | ENG-BOTS2 (`68f004b68f`) | the rock's edge |
