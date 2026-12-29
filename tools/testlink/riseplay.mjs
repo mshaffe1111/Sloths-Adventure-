@@ -32,8 +32,12 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   let on = 0, n = 0;
   const touch = (type, x = tx, y = ty) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] });
   const lift = async () => { if (on) await touch('touchEnd'); on = 0; };
-  const slide = async (d) => { if (on === d) return; await lift(); if (!d) return; await page.waitForTimeout(30); await touch('touchStart'); on = d; for (const k of [14, 34, 58, 72]) await touch('touchMove', tx + d * k); };
-  const flick = async (d = 0) => { await lift(); await page.waitForTimeout(20); await touch('touchStart'); on = 9; for (const k of [1, 2, 3, 4, 5]) await touch('touchMove', tx + d * k * 9, ty - k * 15); await page.waitForTimeout(120); await lift(); };
+  const slide = async (d) => { if (on === d) return; await lift(); if (!d) return; await page.waitForTimeout(30); await touch('touchStart'); on = d; if (sloppy) await slips(Math.random() * 20, Math.random() * 2 * Math.PI); for (const k of [14, 34, 58, 72]) await touch('touchMove', tx + d * k); };
+  // (--sloppy: a thumb that lands anywhere, slips up to 40 px whichever way before it goes, and stays 0.2 to 0.35 s: the page of 12-29)
+  const sloppy = argv.includes('--sloppy'), slips = async (px, way) => { for (const k of [0.5, 1]) { await touch('touchMove', tx + Math.cos(way) * px * k, ty + Math.sin(way) * px * k); await page.waitForTimeout(15); } };
+  const flick = async (d = 0, slip = sloppy ? [Math.random() * 40, Math.random() * 2 * Math.PI] : null) => {
+    if (slip) { await lift(); await page.waitForTimeout(20); await touch('touchStart'); on = 9; await slips(...slip); const x = tx + Math.cos(slip[1]) * slip[0], y = ty + Math.sin(slip[1]) * slip[0], off = sloppy ? (Math.random() - 0.5) * 50 : 0; for (const k of [1, 2, 3, 4, 5]) await touch('touchMove', x + d * k * 9 + (off * k) / 5, y - k * 15); await page.waitForTimeout(sloppy ? 100 + Math.random() * 150 : 120); await lift(); return; }
+    await lift(); await page.waitForTimeout(20); await touch('touchStart'); on = 9; for (const k of [1, 2, 3, 4, 5]) await touch('touchMove', tx + d * k * 9, ty - k * 15); await page.waitForTimeout(120); await lift(); };
   const shot = async (what) => { await page.screenshot({ path: path.join(out, `${name}-${String(++n).padStart(2, '0')}-${what}.png`) }); };
   const got = new Set(), once = async (what) => { if (!got.has(what)) { got.add(what); await shot(what); } };
   const wait = (ms) => page.waitForTimeout(ms);
@@ -55,6 +59,27 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
       // (the lead's play, 12-28: the lid is gone, and he has fallen back to the last room's lowest floor, x 19, under black rock. The hand plays on from there; the pictures say what a player sees)
       await page.evaluate(() => { const e = window.__toy.engine(), R = e.pieces.find((k) => k.kind === 'rise'), T = R.ys.length - 1, q = R.run; R.ys.forEach((_, i) => R.looked.add(i)); R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; q.holes.fill(-1); q.weak.fill(-1); q.shuts = []; q.cold = -1; q.since = 0; q.holes[T - 3] = 2; q.holes[T - 2] = q.holes[T - 1] = q.holes[T] = 0; R.end = { c: 0, t: 0, phase: 'lifts' }; R.ask = R.copies = null; Object.assign(e.player, { x: R.laid.row.x + 19, y: R.ys[T - 4] - 2, vx: 0, vy: 0, grounded: false }); R.at = T - 4; R.thrown = false; });
       await wait(900); await shot('fallen'); q = await S(); t0 = q.t;
+    }
+    if (argv.includes('--sill')) {
+      // (THE BALCONY: out, and up over the sill, by itself, 14 times: a sloppy thumb stood there 20 s, 12-29)
+      const secs = []; for (let i = 0; i < 14; i++) {
+        await lift(); await page.evaluate(() => { const e = window.__toy.engine(), R = e.pieces.find((q) => q.kind === 'rise'); R.ys.forEach((_, f) => R.looked.add(f)); R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; Object.assign(e.player, { x: R.laid.row.x + 90, y: R.ys[23] - 2, vx: 0, vy: 0, grounded: false }); R.at = 23; R.thrown = false; });
+        await wait(300); q = await S(); const p0 = riseHand(q, { lift, slide, flick, wait, S, once: async () => {}, now: Date.now }, { hand }), from = q.t, path = [];
+        while (q.t - from < 25 && !(q.g && q.at > 23)) { q = await S(); path.push(`${Math.round(q.x)},${Math.round(q.ys[23] - q.y)}${q.g ? '' : '^'}`); const g = p0.look(q); for (let r = g.next(); !r.done; ) r = g.next(await r.value); await wait(16); }
+        secs.push(+(q.t - from).toFixed(1)); if (q.t - from > 12) console.log(`  ${name}: ${(q.t - from).toFixed(1)} s: ${path.filter((_, j) => j % 3 === 0).slice(0, 90).join(' ')}`);
+      }
+      console.log(`  ${name}: over the sill in ${secs.join(' ')} s`); return;
+    }
+    if (argv.includes('--sweep')) {
+      // (A SLIP AS THE THUMB LANDS, 0 to 40 px in steps of 2, 8 ways: then the flick, and he is up; or then nothing, and it is no more than a step. On the lowest floor, under whole thin crust)
+      let upN = 0, all = 0, far = 0, hops = 0; const put = () => page.evaluate(() => { const e = window.__toy.engine(), R = e.pieces.find((q) => q.kind === 'rise'), q = R.run; q.holes.fill(-1); q.weak.fill(-1); q.shuts = []; q.cold = -1; R.ys.forEach((_, f) => R.looked.add(f)); R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; Object.assign(R, { short: 0, tries: 0, hops: 0, alone: 0, tread: 0, lets: null }); R.thrown = false; R.ask = R.copies = R.flare = null; Object.assign(e.player, { x: R.laid.row.x + 210, y: R.ys[0], vx: 0, vy: 0, grounded: true }); R.at = 0; });
+      for (let w = 0; w < 8; w++) for (let px = 0; px <= 40; px += 2) for (const goes of [true, false]) {
+        await put(); await wait(120); const a = await S(); let up = 0, dx = 0;
+        if (goes) await flick(0, [px, (w * Math.PI) / 4]); else { await touch('touchStart'); on = 9; await slips(px, (w * Math.PI) / 4); await wait(170); await lift(); }
+        for (let j = 0; j < 14; j++) { await wait(25); const k = await S(); up = Math.max(up, a.ys[0] - k.y); dx = Math.max(dx, Math.abs(k.x - a.x)); if (k.holes[1] >= 0) up = 999; }
+        if (goes) { all++; if (up > 40) upN++; else { bad++; console.log(`  ${name}: THE FLICK WAS LOST after a slip of ${px} px, way ${w * 45} degrees: ${Math.round(up)} px up`); } } else { far = Math.max(far, dx); if (up > 40) hops++; }
+      }
+      console.log(`  ${name}: after a slip ${upN} of ${all} flicks lifted him; a slip alone moved him ${Math.round(far)} px at most, and made him hop ${hops} times of ${all}`); return;
     }
     if (argv.includes('--shafts')) {
       // (ONE FLICK IN EVERY OPEN SHAFT, by a real finger: every room, every column a line can stand in, its roof whole and open, the steam 1 s and 6 s old; he stands, flicks once, and the finger is off the glass. READ-1, 12-28)
