@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BOULDER, FLIP, FlickPair, FlickThumb, FlipWall, FOOT, OUT, boulderNext, fewest, flipFaults, type FlipRow } from './flipStep.ts';
+import { BOULDER, FLIP, FlickPair, FlickThumb, FlipWall, FOOT, OUT, WHY, boulderNext, fewest, flipFaults, type FlipRow } from './flipStep.ts';
 import { LAVA_TOY, lastWall95, lavaToyLayout, wall95, WALLS95, wallOf } from './direct/lavaHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
@@ -330,12 +330,19 @@ test('HELP by time: a wall that has gone on too long turns to stone two by two, 
   }
 });
 
-test('the wall that shows: he turns the one he can, and what comes after him turns the one he cannot, by itself; whatever he does there it is done after his first hop within twelve beats, and nobody loses a heart', () => {
-  let seed = 3; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  assert.deepEqual(flipFaults(wall95('shown')), []); assert.notDeepEqual(flipFaults({ ...wall95('shown'), keeps: [] }), [], 'without its stone the boulder\'s own step is a fault');
-  for (const easy of [false, true]) for (let n = 0; n < 200; n++) {
-    const w = new FlipWall(wall95('shown'), easy), low = w.row.far![0]; assert.equal(w.row.steps.length, 4); assert.ok(w.steps[low].red);
-    hop(w, UL); let t = 0; for (; t < 30 && !w.whole; t += DT) { if (n && rnd() < 0.08) w.flick(rnd() - 0.5, rnd() - 0.5); w.step(DT); }
-    assert.ok(w.whole && !w.steps[low].red, `play ${n}`); assert.ok(t < 12 * w.beatS, `play ${n}: ${t} s`); assert.equal(w.tries, 0, `play ${n}`);
+test('the wall that shows asks for one choice: he stands to the left, and what comes after him turns the one he cannot; he stands to the right, and it comes at him and undoes that step. The first time costs no heart: it sits on the stone and looks after him', () => {
+  const R = wall95('shown'), low = R.far![0], B = R.steps[R.boulder!], left = R.steps.findIndex((q) => q.x < B.x - 130 && q.y < B.y), right = R.steps.findIndex((q) => q.x === B.x - FLIP.dx && q.y < B.y); assert.equal(R.steps.length, 5); assert.deepEqual([...R.keeps!].sort(), R.steps.map((_, i) => i).filter((i) => i !== low && i !== right)); assert.deepEqual(flipFaults(R), []);
+  for (const easy of [false, true]) {
+    const a = new FlipWall(R, easy); hop(a, UR); hop(a, DL); hop(a, UL); assert.equal(a.at, left); let t = 0; for (; t < 30 && !a.whole; t += DT) a.step(DT); assert.ok(a.whole && !a.tries, 'to the left: done'); assert.ok(t < 8 * a.beatS, `${t}`);
+    const b = new FlipWall(R, easy); hop(b, UL); hop(b, DR); hop(b, UR); assert.equal(b.at, right); assert.equal(b.steps[right].red, false); for (t = 0; t < 30 && !b.tries; t += DT) b.step(DT);
+    assert.deepEqual([b.tries, b.spared, b.steps[right].red, b.still, b.it!.at, b.it!.phase], [1, true, true, false, right, 'sits'], 'to the right: undone, and it is seen'); assert.ok(b.it!.look); b.flick(...UL); assert.equal(b.next, null, 'nothing he does is heard yet');
+    run(b, WHY.back + 0.1); assert.deepEqual([b.x, b.y], [b.row.foot.x, b.row.foot.y], 'he is at his first step, and it still sits there'); assert.equal(b.it!.at, right); run(b, WHY.s); assert.ok(b.still && b.at === R.start && b.it!.phase === 'away' && b.it!.look === undefined, 'and he may go on');
+    b.tries = 2; assert.equal(b.spared, false, 'the next one costs');
+    // (whatever he does there, it ends)
+    let seed = 3; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647); for (let n = 0; n < 100; n++) { const w = new FlipWall(R, easy); for (t = 0; t < 240 && !w.whole; t += DT) { if (w.still && rnd() < 0.05) w.flick(rnd() - 0.5, rnd() - 0.5); w.step(DT); } assert.ok(w.whole, `play ${n}: lost ${w.tries}`); }
   }
+});
+test('the wall of the lure: its first loss costs no heart, by the boulder or by a step that sinks; after the second Dot says it in eight words, though he has jumped on it already', () => {
+  const r = wall95('lead'); assert.equal(r.free, 1); assert.deepEqual([r.tell!.after, r.tell!.still], [2, true]); assert.ok(r.tell!.say.split(' ').length <= 8); for (const k of ['hunt', 'jump', 'two', 'five', 'peak'] as const) assert.equal(wall95(k).free, undefined, k);
+  const w = new FlipWall(r); w.tries = 1; assert.ok(w.spared); w.tries = 2; assert.ok(!w.spared); assert.equal(new FlipWall(wall95('hunt')).spared, true); const h = new FlipWall(wall95('hunt')); h.tries = 1; assert.equal(h.spared, false);
 });

@@ -19,8 +19,8 @@ export const WALLS95 = {
   peak: ['..o..', '.o.o.', 'o.o.o', '...S.'],
   hunt: ['o...B', '.o.b.', 'o.o.b', '...S.'],
   jump: ['o.o.o', '.B.S.', 'o.o.o'],
-  // (before the next one: he turns the one he can, and what comes after him turns the one he can't. READ-2 tried the next three times and did not see it; the lead, 12-26: show it on two first)
-  shown: ['o...', '.S.B', '..x.'],
+  // (before the next one, small: what comes after him turns the one he can't, if he stands to the left of it; to the right it comes straight at him, and undoes that one. READ-2 tried the next three times and did not see it: show it on a small one first; SCOUT-W7, 12-29: let me choose)
+  shown: ['o.o.', '.S.B', '..x.'],
   lead: ['...B.b', 'b.S.b.', '.b.x..'],
   two: ['B.o.o.2', '.o.S.o.', '..o.o..'],
 } as const;
@@ -59,9 +59,9 @@ export const wall95 = (k: Wall95): FlipRow => {
   const r = wallOf(WALLS95[k], 0, 0);
   if (k === 'hunt') { const b = r.steps[r.boulder!]; return { ...r, black: [...r.black!, r.boulder!], waits: true, show: { x: b.x - 134, y: b.y - 58 } }; }
   // (its outermost steps, left and right, hold him: there he waits for it)
-  if (k === 'lead') { const X = r.steps.map((q) => q.x); return { ...r, black: [...r.black!, r.boulder!], eases: [3, 5], holds: [X.indexOf(Math.min(...X)), X.indexOf(Math.max(...X))] }; }
-  // (all but the far one are stone once they are black: his one hop, and it does the rest)
-  if (k === 'shown') return { ...r, keeps: r.steps.map((_, i) => i).filter((i) => !r.far!.includes(i)) };
+  if (k === 'lead') { const X = r.steps.map((q) => q.x); return { ...r, black: [...r.black!, r.boulder!], eases: [3, 5], free: 1, tell: { after: 2, say: 'It hops after you. Lead it down there.', still: true }, holds: [X.indexOf(Math.min(...X)), X.indexOf(Math.max(...X))] }; }
+  // (stone once they are black, but for the far one and the one between him and the boulder: that one it can undo)
+  if (k === 'shown') { const B = r.steps[r.boulder!]; return { ...r, free: 1, keeps: r.steps.map((_, i) => i).filter((i) => !r.far!.includes(i) && !(Math.abs(r.steps[i].x - B.x) === FLIP.dx && r.steps[i].y < B.y)) }; }
   if (k === 'two') return { ...r, eases: [4, 6] };
   if (k === 'five' || k === 'peak') return { ...r, eases: [3, 5] };
   return k === 'jump' ? { ...r, tell: { after: 2, say: "It can't bite its own back!" } } : r;

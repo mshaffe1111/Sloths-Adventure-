@@ -108,11 +108,17 @@ export function tower95(s: Setting): Tower95 {
   paths.push([{ x0: side - 47, x1: side + 250, y: r }, ...on(takes.map((k) => lanes[k])), { x0: t2.x, x1: t2.x + 280, y: t2.y }, { x0: t2.x + 160, x1: t2.x + 270, y: t2.y - STAIR }, { x0: t2.x + 5, x1: t2.x + 115, y: t2.y - 2 * STAIR }, ...on(u2.plates), { x0: side - 47, x1: Math.max(side + 200, u2.x - g(140)), y: up }]);
   // (it comes down on the third of them and keeps to those three: he meets it once, and soon)
   const back2 = [2, 1, 0].map((k) => lanes.length + k);
-  const road2: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: t2.x + 500, plates: [...lanes, ...u2.plates], lizard: { at: { x: side + 205, y: r }, takes, home: { x: t2.x + 246, y: t2.y - STAIR } }, chase: { by: back2, home: { x: t2.x + 60, y: t2.y - 2 * STAIR } } };
+  // (a hop missed up there costs one step, not the whole way round: a stone in each gap, one hop under the lower side of it; SCOUT-W7, 12-29)
+  const net2: PlateSpot[] = u2.plates.slice(1).map((q, i) => { const a = u2.plates[i]; return { x: (a.x + q.x) / 2, y: Math.max(a.y, q.y) + STAIR - 6 }; });
+  const road2: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: t2.x + 500, plates: [...lanes, ...u2.plates, ...net2], net: { plates: net2.map((_, k) => lanes.length + u2.plates.length + k), on: u2.plates.map((_, k) => lanes.length + k) }, lizard: { at: { x: side + 205, y: r }, takes, home: { x: t2.x + 246, y: t2.y - STAIR } }, chase: { by: back2, home: { x: t2.x + 60, y: t2.y - 2 * STAIR } } };
   const shown = wall95('shown'), w0 = at(shown, X, up - T.over - low(shown)); rows.push({ ...w0, road: road2 });
   const w5 = wall95('lead'), y5 = w0.foot.y + top(w0) - 205 - low(w5); rows.push(w5);
-  const w6 = wall95('two'); rows.push(w6);
-  y = y5 + top(w5) - 205 - low(w6) + top(w6);
+  // (a breath, a flag and a heart before the wall with two: from the flag before it is the long road and two walls. The lead and SCOUT-W7, 12-29)
+  y = y5 + top(w5); r = y - T.head;
+  rock(side - 47, side + 330, r, 90); flags.push({ x: side + 95, floor: r }); if (n) hearts.push({ x: side + 175, floor: r }); paths.push([{ x0: side - 47, x1: side + 330, y: r }]);
+  const w6 = at(wall95('two'), X, r - T.over - low(wall95('two')));
+  rows.push({ ...w6, road: { from: { x: side, floor: r }, lift: { x: side + 280, floor: r }, lava: r + T.lava, x0: side - 60, x1: side + 400, plates: [] } });
+  y = w6.foot.y + top(w6);
 
   // road 3: rest
   r = y - T.head;

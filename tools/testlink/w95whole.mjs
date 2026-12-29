@@ -38,7 +38,7 @@ const play = ([s, who, seed]) => {
     if (m.done) return;
     if (now() !== part && !f.lift) { m.parts.push(+(t - t0).toFixed(1)); t0 = t; part = now(); }
     if (r0 && r0.fell > f0) { m.lost++; m.where.push(`road ${f.roads.slice(0, k0).filter((q) => q).length} at ${Math.round(e.player.x)}, for stand ${hand.aim}${r0.last && r0.last === r0.row.chase?.home ? ' (the boulder)' : ''}`); hand.lost(t); }
-    for (const q of f.log.splice(0)) if (q.what === 'caught' || q.what === 'burn') { m.lost++; m.where.push(`wall ${f.k + 1}`); hand.lost(t); }
+    for (const q of f.log.splice(0)) if (q.what === 'caught' || q.what === 'burn') { const free = f.wall.tries > 0 && f.wall.spared; if (!free) m.lost++; m.where.push(`wall ${f.k + 1}${free ? ' (free)' : ''}`); hand.lost(t); }
     if (!Number.isNaN(f.over)) { m.parts.push(+(t - t0).toFixed(1)); m.done = t; pad({}); return; }
     if (f.lift) held.length = 0; else held.push(hand.next(t)); const q = !f.lift && held.length > late ? held.shift() : {}; /* (a late finger: what he meant some steps ago) */ if (q.flick) flick(q.flick); else if (f.on || f.lift) pad({}); else pad(q.pad ?? {});
     void fell; void walls;
