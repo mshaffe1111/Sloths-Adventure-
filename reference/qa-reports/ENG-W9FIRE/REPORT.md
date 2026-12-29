@@ -776,3 +776,8 @@ Longest still thumb 3.8 s. **9-3 is longer than the 125 to 140 s asked for an or
 
 **After READ-1's reading of the rows (fc7f3f72e):** the heart was taken for his own joy: it began where he stood, small, while she still winced. Now she laughs first, it grows before her face on the side away from him, stays there half a second, and then flies over to him (`93-31-up-the-heart-is-hers.jpg`, seen upright and sideways on the built page). stickRows.test.ts asks for that wherever on her he stands. READ-1 by touch on 9c4cbd204: blind thumb 0 of 4 at the door; ordinary hand 131 and 135 s.
 Checked on it: the ember, stick, row and blind-thumb tests, no red; tsc 0; generalitycheck PASS; draw check 9-58 PASS; the thumb that never lets go of right 135.5 s, at the door both ways up. The lock was not run again: one piece's drawing and timing changed, no level's layout.
+
+**After READ-2's reading (3bdfd5a56):** sideways the picture followed each of his turns, 114 of the phone's 390 px up and down within one row. Now it stands from the first star of a row till the last is by: 1 px (`93-32-side-the-picture-stands.jpg`, one still every 0.4 s, the row of four). Tested on two phone sizes, both settings, all six rows, begun standing, hanging and in the middle of a turn, all of him and every star in it; planted. Upright it moves once, as it opens for the row, and stands then: not changed.
+READ-2 on 9c4cbd204: the 24 px hop gone (hit only 0.02 s before), the slips gone, the order of a row reads both ways up.
+Checked on it: 67 tests of embers, insects, rows and blind thumb, no red; tsc 0; generalitycheck PASS; draw check 9-58 PASS; by touch sideways: child 149.1 s, matt slow on Easy 159.7 s, no heart lost. Upright not played again.
+
