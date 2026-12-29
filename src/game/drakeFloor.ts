@@ -1,0 +1,100 @@
+/**
+ * drakeFloor — DON'T LET IT LAND ON MY STONE (9-10, round two; ENG-W5F, W8-PITCH-1's reference/design/v2/w9-10.md): his head is over the wall now, he laughs, and it spills. Three stones in lava. A coal comes down on Pokey's own stone:
+ * hit it before it lands, and it takes a stone out of the wall. Landed, it turns the stone red, and red holds a second: who hops off is safe, who stays sinks. Then it flies to the stone BESIDE him: he must be there first.
+ * One push, or one flick, is one hop to the next stone; nobody walks off by mistake. A coal that is on its way to where he stands: whatever his thumb does then is the blow, however it slips.
+ * WHO DOES NOTHING: no new coal comes, the Drake lays his chin on the wall and does nothing either; after a while he throws one gently, and that one harms no stone.
+ * Pure rules (no canvas, no engine, no stage). The wall is round one's (drakeWall.ts); the ground under the stones stays as it is, and only looks and counts as lava.
+ */
+import type { GuardHim, GuardRound, GuardTell } from './guardian.ts';
+import type { WallRound } from './drakeWall.ts';
+
+export const FLOOR = {
+  /** how wide a stone is, and from middle to middle (px) */ w: 76, apart: 100,
+  /** the light on the stone it will come down on, and his look (s); the flight; from so long before it lands a blow counts; and a blow is alive so long */
+  tells: 0.55, normal: { flies: 1.1, open: 0.72 }, easy: { flies: 1.4, open: 0.9 }, alive: 0.12, /** (and as it touches the stone it is not too late yet) */ grace: 0.1,
+  /** how high over the straight line it flies (px) */ arch: 120, home: 0.46,
+  /** a hop from stone to stone (s, px) */ hop: 0.34, up: 58,
+  /** a thumb that pushes while the coal comes down on him: a blow that slid, unless it lasts so long (s): then he does want to go */ slid: 0.25, short: 0.42,
+  /** red holds him so long (s); a red stone nobody stands on is black again after; one that sank is back after */ holds: 1, cools: 2.6, back: 2.4,
+  /** he sinks (s), and hops out (s, px) */ sinks: 0.24, out: 0.55, outUp: 110,
+  /** till the next one: after a hit, after one that landed (s) */ after: 1.25, landed: 1.5, /** the first */ first: 2.6,
+  /** nothing done for so long: he does nothing either; then a gentle one, so slow (s) */ still: 2.5, offers: 5.5, gentle: 1.9,
+  /** where it goes, hit by hit: 0 his own stone, 1 the one beside him */ goes: { normal: [0, 0, 1, 0, 1, 1], easy: [0, 0, 1, 1] },
+} as const;
+export interface FloorStone { x: number; /** s since it turned red; 0: black */ hot: number; /** s since it sank; NaN: it is there */ gone: number }
+export type FloorPhase = 'waits' | 'tells' | 'flies' | 'home';
+
+export class FloorRound implements GuardRound {
+  readonly stones: FloorStone[]; at = 1; phase: FloorPhase = 'waits'; t = 0; to = 1; x = 0; y = 0; private hold: number = FLOOR.first; private x0 = 0; private y0 = 0;
+  /** the lava has come (0..1) */ spill = 0; /** the head is over the wall (0..1) */ head = 0; laughs = 0; gentle = false; still = 0; hits = 0; /** for the hands and tests: landed on him, landed beside */ landed = 0; whiffs = 0;
+  hop: { x0: number; y0: number; to: number; t: number } | null = null; burn: { x0: number; to: number; t: number } | null = null; /** he shakes his head: no stone there (s) */ no = 0;
+  private swings = -1; private blow = 0; private down = -1; private was = false; private meant = false; private pushT = 0; private push: -1 | 0 | 1 = 0; private fired = false; private side: 1 | -1 = -1; private last = { x: 0, y: 0 };
+  constructor(readonly one: WallRound, readonly need: number, readonly easy: boolean, /** so many stones stand as it begins */ readonly stands: number) {
+    const e = one.row.edge; this.stones = [2, 1, 0].map((k) => ({ x: e - FLOOR.w / 2 - k * FLOOR.apart, hot: 0, gone: NaN }));
+  }
+  get N() { return this.easy ? FLOOR.easy : FLOOR.normal; }
+  get flies() { return this.gentle ? FLOOR.gentle : this.N.flies; }
+  get out() { return this.one.out; }
+  again() { this.one.sets(this.stands); for (const q of this.stones) { q.hot = 0; q.gone = NaN; } Object.assign(this, { at: 1, phase: 'waits', t: 0, hold: 1.4, spill: 1, head: 1, laughs: 0, gentle: false, still: 0, hits: 0, hop: null, burn: null, no: 0, blow: 0, down: -1, push: 0, fired: false, pushT: 0 }); }
+  given() { while (this.hits < this.need) { this.hits++; this.one.takes(1); } this.phase = 'waits'; this.hold = 9; }
+  /** it comes down on the stone he is on */ get here(): boolean { return this.phase === 'flies' && this.to === this.at && !this.hop && !this.burn; }
+  /** and a blow has it now */ get his(): boolean { return this.here && this.t >= this.flies - this.N.open; }
+  /** the stone it goes to, from the first light on */ get aims(): number | null { return this.phase === 'tells' || this.phase === 'flies' ? this.to : null; }
+  get holds() { return !!this.burn; }
+  private there(i: number) { const q = this.stones[i]; return !!q && Number.isNaN(q.gone); }
+  private hops(d: -1 | 1) { const to = this.at + d; if (this.hop || this.burn) return; if (!this.there(to)) { this.no = 0.35; this.out.push('no'); return; } this.hop = { x0: this.last.x, y0: this.last.y, to, t: 0 }; this.out.push('hops'); }
+  private mouth() { const R = this.one.row; return { x: R.x - 62, y: R.floor - this.one.top - 26 }; }
+  private throws() {
+    const plan = this.easy ? FLOOR.goes.easy : FLOOR.goes.normal, beside = !this.gentle && plan[Math.min(this.hits, plan.length - 1)] === 1; this.to = this.at;
+    if (beside) { const can = ([this.side, -this.side] as const).map((d) => this.at + d).filter((i) => this.there(i) && !this.stones[i].hot); if (can.length) { this.to = can[0]; this.side = -Math.sign(this.to - this.at) as 1 | -1; } else { this.phase = 'waits'; this.hold = 0.4; return; } }
+    this.phase = 'tells'; this.t = 0; this.out.push('tells');
+  }
+  private lands() {
+    const q = this.stones[this.to], him = this.to === this.at && !this.hop && !this.burn; this.phase = 'waits'; this.hold = FLOOR.landed; this.t = 0; this.out.push('splash');
+    if (this.gentle) { this.gentle = false; return; } q.hot = 0.001; if (him) this.landed++; else this.whiffs++;
+  }
+  step(dt: number, h: GuardHim, tell: GuardTell) {
+    this.out.length = 0; const F = this.one.row.floor; this.last = { x: h.x, y: h.y }; this.one.settles(dt); this.lives(dt);
+    // his thumb: a blow; a touch that was only a moment (it slid); a push, once for each time it is asked
+    const n = h.swings ?? 0; if (this.swings < 0) this.swings = n; let blow = n !== this.swings, kick: -1 | 0 | 1 = 0; this.swings = n; if (blow) { if ((h.blow ?? '').startsWith('kick')) kick = h.facing < 0 ? -1 : 1; this.down = -1; }
+    if (h.thumb) { this.down = this.down < 0 ? (this.was ? -1 : 0) : this.down + dt; if (this.down === 0) this.meant = this.here; else if (this.down > 0 && this.down < FLOOR.slid && this.here) this.meant = true; } else { if (this.down >= 0 && this.down <= FLOOR.short && this.meant) blow = true; this.down = -1; } this.was = h.thumb;
+    if (h.pushes !== this.push) { this.push = h.pushes; this.pushT = 0; this.fired = false; } else this.pushT += dt;
+    if (kick && !this.here) { blow = false; this.hops(kick); }
+    if (this.push && !this.fired && (!this.here || this.pushT > FLOOR.slid)) { this.fired = true; if (!this.hop) this.hops(this.push); }
+    this.still = blow || h.pushes || !h.grounded || this.burn ? 0 : this.still + dt; this.blow = blow ? FLOOR.alive : Math.max(0, this.blow - dt);
+    if (this.hop) { this.hop.t += dt; if (this.hop.t >= FLOOR.hop) { this.at = this.hop.to; this.hop = null; this.out.push('stands'); } }
+    // the stones: red holds him a second
+    this.stones.forEach((q, i) => {
+      if (!Number.isNaN(q.gone)) { q.gone += dt; if (q.gone >= FLOOR.back) { q.gone = NaN; q.hot = 0; } return; }
+      if (!q.hot) return; q.hot += dt; const on = this.at === i && !this.hop && !this.burn;
+      if (on && q.hot >= FLOOR.holds) { q.gone = 0; this.burn = { x0: q.x, to: [1, 0, 2].find((k) => k !== i && this.there(k) && !this.stones[k].hot) ?? [1, 0, 2].find((k) => k !== i)!, t: 0 }; this.out.push('burnt'); tell.missed(q.x + 30); } else if (!on && q.hot >= FLOOR.cools) q.hot = 0;
+    });
+    if (this.burn) { this.burn.t += dt; if (this.burn.t >= FLOOR.sinks + FLOOR.out) { this.at = this.burn.to; const q = this.stones[this.at]; q.gone = NaN; q.hot = 0; this.burn = null; this.hold = Math.max(this.hold, 0.9); this.out.push('stands'); } }
+    // the coal
+    this.t += dt; const m = this.mouth();
+    if (this.phase === 'waits') {
+      this.x = m.x; this.y = m.y; if (this.burn) return; this.hold -= dt; if (this.hold > 0) return;
+      if (this.still > FLOOR.still) { if (this.still < FLOOR.offers) return; this.gentle = true; this.still = 0; } this.throws();
+    } else if (this.phase === 'tells') { this.x = m.x; this.y = m.y; if (this.t >= FLOOR.tells) { this.phase = 'flies'; this.t = 0; this.x0 = m.x; this.y0 = m.y; this.laughs = 0; this.out.push('comes'); } }
+    else if (this.phase === 'flies') {
+      const u = Math.min(1, this.t / this.flies), q = this.stones[this.to]; this.x = this.x0 + (q.x - this.x0) * u; this.y = this.y0 + (F - 17 - this.y0) * u - 4 * FLOOR.arch * u * (1 - u);
+      if (this.his && this.blow > 0) { this.blow = 0; this.phase = 'home'; this.t = 0; this.x0 = this.x; this.y0 = this.y; this.gentle = false; this.out.push('tap'); } else if (this.t >= this.flies + (this.here ? FLOOR.grace : 0)) this.lands();
+    } else { const u = Math.min(1, this.t / FLOOR.home), R = this.one.row, x1 = R.x - 44; this.x = this.x0 + (x1 - this.x0) * u; this.y = this.y0 + (F - 11 - this.y0) * u - 4 * 40 * u * (1 - u); if (u >= 1) { this.hits++; this.one.takes(1); tell.got(1); this.phase = 'waits'; this.t = 0; this.hold = FLOOR.after; this.laughs = 1.1; this.out.push('laughs'); } }
+  }
+  /** what goes on whoever plays: the lava comes, his head comes up, he laughs, somebody shakes his head */
+  private lives(dt: number) { this.spill = Math.min(1, this.spill + dt / 0.7); this.head = Math.min(1, this.head + dt / 0.6); this.laughs = Math.max(0, this.laughs - dt); this.no = Math.max(0, this.no - dt); }
+  rests(dt: number, h: GuardHim) {
+    this.out.length = 0; this.last = { x: h.x, y: h.y }; if (this.one.stones.length > this.stands) this.one.sets(this.stands); this.one.settles(dt); this.swings = h.swings ?? 0; this.was = h.thumb; this.down = -1; this.push = h.pushes; this.fired = true;
+    const began = this.spill; this.lives(dt); if (began === 0) { this.laughs = 1.2; this.out.push('spills'); // (he stands anywhere: to the nearest stone)
+      this.at = this.stones.reduce((b, q, i) => (Math.abs(q.x - h.x) < Math.abs(this.stones[b].x - h.x) ? i : b), 0); this.hop = { x0: h.x, y0: h.y, to: this.at, t: 0 }; }
+    if (this.hop) { this.hop.t += dt; if (this.hop.t >= FLOOR.hop) { this.at = this.hop.to; this.hop = null; } } if (this.phase !== 'waits') { this.phase = 'waits'; }
+  }
+  places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean {
+    const F = this.one.row.floor; if (!this.spill) return false;
+    const arc = (x0: number, y0: number, x1: number, u: number, up: number) => { p.x = x0 + (x1 - x0) * u; p.y = Math.min(F - (u > 0.97 ? 1 : 0), y0 + (F - y0) * u) - 4 * up * u * (1 - u); p.vx = 0; p.vy = 0; p.grounded = false; };
+    if (this.burn) { const b = this.burn, to = this.stones[b.to].x; if (b.t < FLOOR.sinks) { p.x = b.x0; p.y = F - 1; p.vx = p.vy = 0; } else arc(b.x0, F, to, Math.min(1, (b.t - FLOOR.sinks) / FLOOR.out), FLOOR.outUp); return true; }
+    if (this.hop) { arc(this.hop.x0, this.hop.y0, this.stones[this.hop.to].x, Math.min(1, this.hop.t / FLOOR.hop), FLOOR.up); return true; }
+    // (he stands on his stone, and may hop on the spot: to the side goes only who asks for it)
+    const c = this.stones[this.at].x, d = c - p.x; p.x += Math.abs(d) < 3 ? d : d * 0.35; p.vx = 0; return false;
+  }
+}

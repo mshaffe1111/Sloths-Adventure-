@@ -26,7 +26,7 @@ export class GuardianPiece implements StagePiece {
     this.cast = cast; this.g = new Guardian(row, host.easy, cast.rounds(row, host.easy)); this.fresh = new FreshThumb(host); if (!row.easyHearts) this.neverOnEasy = true; if (cast.fists) (this as { takesTap?: unknown }).takesTap = undefined; // [ENG-W5F]
     if (row.rounds[0].room) room(row.rounds[0].room);
   }
-  private him(host: PieceHost): GuardHim { const p = host.player, G = host.glass?.(), old = this.fresh.holds(); return { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: !!G?.on, pushes: old ? 0 : G?.pushes ?? 0, swings: host.swings ?? 0 }; }
+  private him(host: PieceHost): GuardHim { const p = host.player, G = host.glass?.(), old = this.fresh.holds(); return { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: !!G?.on, pushes: old ? 0 : G?.pushes ?? 0, swings: host.swings ?? 0, blow: p.attackMove }; }
   step(dt: number, host: PieceHost) {
     const g = this.g;
     host.clear?.(); heartRow.keepAway(!g.hearts);

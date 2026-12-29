@@ -41,7 +41,7 @@ export const STILL = {
   stands: 14,
 } as const;
 export interface WallRow { /** the wall's middle, the floor both stand on, the floor's edge before the lava, and where he plays (world x) */ x: number; floor: number; edge: number; plays: number }
-export type WallEvent = 'glows' | 'comes' | 'lands' | 'hop' | 'tap' | 'high' | 'out' | 'thunk' | 'peep' | 'eyes' | 'gone' | 'dark' | 'offers' | 'burnt' | 'spikes';
+export type WallEvent = 'glows' | 'comes' | 'lands' | 'hop' | 'tap' | 'high' | 'out' | 'thunk' | 'peep' | 'eyes' | 'gone' | 'dark' | 'offers' | 'burnt' | 'spikes' | 'no' | 'hops' | 'stands' | 'tells' | 'splash' | 'laughs' | 'spills';
 /** a stone that is out: it flies off behind the wall */
 export interface Loose { x: number; y: number; vx: number; vy: number; a: number; va: number; t: number }
 
@@ -73,6 +73,10 @@ export class WallRound implements GuardRound {
   get holds() { return !!this.burn; }
   /** hopped out of the lava: the push that walked him in takes him no further than where he stands, till his thumb asks anew. His fist is his all the while */ private stale: -1 | 0 | 1 = 0;
 
+  /** (round two has the wall from here, drakeFloor.ts) so many stand; so many out; it moves */
+  sets(n: number) { this.stones = Array.from({ length: n }, (_, i) => ({ up: i * WALL.h, v: 0, wait: 0, k: i + this.stands - n })); this.top = this.high; this.hangs = 0; this.loose = []; }
+  takes(n: number) { this.knock(n); }
+  settles(dt: number) { this.falls(dt); }
   /** `n` stones out at the bottom, the rest comes down */
   private knock(n: number) {
     const F = this.row.floor; for (let i = 0; i < n && this.stones.length > 1; i++) { const q = this.stones.shift()!; this.loose.push({ x: this.row.x, y: F - q.up - WALL.h / 2, vx: 620 - 90 * i, vy: -250 - 150 * i, a: 0, va: 9 + 5 * i, t: 0 }); this.dropped++; }
