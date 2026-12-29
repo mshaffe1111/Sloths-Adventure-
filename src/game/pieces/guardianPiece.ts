@@ -33,7 +33,7 @@ export class GuardianPiece implements StagePiece {
     const g = this.g;
     this.thumbs(host); host.clear?.(); heartRow.keepAway(!g.hearts);
     this.does(g.step(dt, this.him(host), introCardUp()), host);
-    const turn = g.round.turn?.(); if (turn) host.player.facing = turn;
+    const turn = g.round.turn?.(); if (turn) { host.player.facing = turn; this.faced = turn; this.turned = true; }
     // (nobody else's aside over a meeting; what he or she says of its own is said)
     if (!g.word || (g.word.word.who ?? 'guardian') === 'guardian') host.show();
     const box = this.cast.look?.(g, host.player, host.view); if (box) host.frame(box);
@@ -65,18 +65,18 @@ export class GuardianPiece implements StagePiece {
   /** nobody is struck here */
   takesTap() { this.touch = null; if (this.g.part === 'plays') this.g.round.tap?.(); }
   /** A SLOPPY THUMB: a touch that slipped too far to be a tap and not far enough to be anything else came to nothing (18 to 40 px, swept on the glass 12-29). Lifted within TOUCH, and he has gone no step and
-   *  not hopped for it: it was meant as a tap. One that lies there longer is a thumb at rest, and does nothing */
-  private touch: { t: number; x: number; came: boolean } | null = null; private wasOn = false;
+   *  not hopped for it, nor turned round by it: it was meant as a tap. One that lies there longer is a thumb at rest, and does nothing */
+  private touch: { t: number; x: number; faces: number; came: boolean } | null = null; private wasOn = false;
   private thumbs(host: PieceHost) {
     if (!this.g.round.tap) return; const G = host.glass?.(), p = host.player, on = !!G?.on;
-    if (on && !this.wasOn) this.touch = { t: host.t, x: p.x, came: false };
-    const T = this.touch; if (T && (Math.abs(p.x - T.x) > 9 || !p.grounded)) T.came = true;
+    if (on && !this.wasOn) this.touch = { t: host.t, x: p.x, faces: this.faced, came: false }; this.faced = p.facing;
+    const T = this.touch; /* (a short push the other way turns him: that was all it was for. It threw the light too, 12-29) */ if (T && (Math.abs(p.x - T.x) > 9 || !p.grounded || (p.facing !== T.faces && !this.turned))) T.came = true; if (!on) this.turned = false;
     if (!on && this.wasOn && T) { if (!T.came && host.t - T.t <= TOUCH) this.late = host.t; else this.touch = null; }
     // (the glass says a clean tap itself, a moment after it lifts: that one is not counted twice)
     if (this.late !== null && host.t - this.late > 0.07) { const was = this.touch; this.late = null; if (was && !was.came) this.takesTap(); }
     this.wasOn = on;
   }
-  private late: number | null = null;
+  private late: number | null = null; /** which way he looked, a step ago */ private faced = 1; /** the round has turned him itself */ private turned = false;
   private readonly count: PageCount = { rounds: 0, round: 0, need: 0, read: 0, glows: 0, plain: true };
   windows() { const g = this.g; return this.row.windows === false || g.part === 'over' ? null : Object.assign(this.count, { rounds: g.rounds.length, round: g.i, need: g.need, needs: g.needs, read: g.have, glows: g.part === 'plays' ? g.round.glows ?? 0 : 0 }); }
   far() { return this.g.far; }

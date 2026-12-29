@@ -20,3 +20,6 @@ The frame is `src/game/guardian.ts`; its header says what it does and why. The g
 **The toy page:** `python3 tools/testlink/build.py --toy guardian`.
 
 7-10 and 8-10 keep their own frames and are not on this one.
+
+**The help line again** (`GuardianRow.helpAgain: true`; the lead for S-1, 12-29): while he still does not do it, after three more misses or 20 s without getting on, three times at most a round. Unset: once a round, as before.
+**A short push is no tap** (12-29): a touch that turns him round was for turning; it throws, taps or answers nothing.

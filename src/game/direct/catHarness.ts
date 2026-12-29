@@ -15,7 +15,7 @@ const F = 900, W = 1800;
 export const CAT_HALL: CatRow = { x0: 40, x1: W - 40, floor: F, light: 290, cat: 660, caps: [{ x: 125, high: 92 }, { x: 470, high: 92 }, { x: 800, high: 92 }, { x: 1150, high: 190 }, { x: 1375, high: 92 }, { x: 1600, high: 110, spots: 3 }], guards: 1505 };
 const room = { x0: 40, x1: W - 40 };
 export const CAT_ROW: GuardianRow = {
-  cast: 'lightCat', name: 'Shadow Prowler', need: 3, end: { moments: [[1.2, 'flat'], [4.6, 'looks']], lasts: 10.5 },
+  cast: 'lightCat', name: 'Shadow Prowler', need: 3, helpAgain: true, end: { moments: [[1.2, 'flat'], [4.6, 'looks']], lasts: 10.5 },
   rounds: [{ start: 170, floor: F, room, need: 5 }, { start: 170, floor: F, room, comes: 'stays', need: 5 }, { start: 1200, floor: F, room, comes: 'stays' }],
   words: [
     { when: 'opens', round: 0, text: 'Nobody passes me in the dark. Nobody.' }, { when: 'cue', cue: 'home', round: 0, who: 'Dot', text: 'He\'s a cat. Throw it!' }, { when: 'help', round: 0, who: 'Dot', text: 'Tap to throw. Far away from you!' }, { when: 'free', round: 0, text: 'I was aiming for the light.' }, { when: 'cue', cue: 'soft', who: 'Dot', text: 'Let him chase it! Not you!' }, { when: 'cue', cue: 'mine', round: 0, text: 'Mine. Obviously.' }, { when: 'cue', cue: 'there', round: 0, who: 'Dot', text: 'He waits there! Throw the other way!' },
@@ -55,12 +55,12 @@ export const CAT_CAST: GuardianCast = {
     if (b.mode !== 'held') { const at = H.mode === 'leaps' || H.mode === 'wiggles' ? H.to : b.x; if ((b.mode === 'rests' || H.mode === 'wiggles') && H.onto === null && b.on === null && Math.abs(h.x - at) < 125) { const d = h.x < at ? -1 : 1, free = d < 0 ? h.x - R.x0 > 150 : R.x1 - h.x > 150; return { goes: (free ? d : -d) as 1 | -1 }; } return {}; }
     // (while he is busy one goes where one wants to throw from; and throws when he looks)
     const busy = H.mode === 'leaps' || H.mode === 'puzzled' || H.mode === 'down', acts = (d: GuardDoes): GuardDoes => (busy && !d.goes ? {} : d);
-    if (i === 0) { const d = h.facing < 0 ? -1 : 1, clear = (k: number) => (k > 0 ? R.x1 - h.x : h.x - R.x0) > 430;
+    if (i === 0) { const d = h.facing < 0 ? -1 : 1, clear = (k: number) => (k > 0 ? R.x1 - h.x : h.x - R.x0) > (k === d ? 400 : 500);
       // (he sits where it would come down: turn round, or go nearer and throw it over him)
       if (H.knows) { const good = (k: 1 | -1) => clear(k) && Math.abs(H.lies(h.x, k) - H.x) > CAT.waitsThere.has + 40; if (good(d)) return acts({ punch: true }); if (good(-d as 1 | -1)) return acts({ goes: -d as 1 | -1 }); return acts({ goes: (H.x > h.x ? 1 : -1) }); }
       return acts(clear(d) ? { punch: true } : { goes: -d as 1 | -1 }); }
     const k = i === 2 ? H.last : ([1, 2, 0, 3, 4].find((q) => !H.lit[q]) ?? 0), high = R.caps[k].high, tall = high > 140, reach = CatHall.reach(high, tall ? 95 : 0) + 18, cap = R.caps[k].x, right = i === 2 || cap - reach > R.x0 + 30, x = right ? cap - reach : cap + reach, d = right ? 1 : -1;
-    if (Math.abs(x - h.x) > (Math.abs(h.vx) > 30 ? 40 : CAT.cap.half + H.aims(k) - 25)) return { goes: x > h.x ? 1 : -1 }; if (h.facing !== d) return { goes: d }; if (busy || (i === 2 && !H.gone)) return {}; if (tall) return h.grounded ? { jump: true } : { punch: true }; return { punch: true };
+    if (Math.abs(x - h.x) > (Math.abs(h.vx) > 30 ? 40 : CAT.cap.half + H.aims(k) - 25)) return { goes: x > h.x ? 1 : -1 }; if (h.facing !== d) return { goes: /* (room to turn round in) */ i === 2 && h.x > x - 60 ? -1 : d }; if (busy || (i === 2 && !H.gone)) return {}; if (tall) return h.grounded ? { jump: true } : { punch: true }; return { punch: true };
   },
 };
 GUARDIANS.lightCat = CAT_CAST;
