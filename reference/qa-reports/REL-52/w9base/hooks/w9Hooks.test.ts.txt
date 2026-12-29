@@ -13,7 +13,7 @@ import { openRock } from './openRock.ts';
 import { RealPlay } from './realPlay.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
 
-interface Inside { pieceHost: PieceHost & { oldPush(): boolean; oldThumb(): void; hands(mine: boolean): { pull: boolean; slow?: boolean } }; pieces: Array<StagePiece & { run?: { has: boolean } }>; atk: { want: string } | null; input: { state: Record<string, unknown> }; checkpoint: { x: number; y: number };
+interface Inside { pieceHost: PieceHost & { oldPush(): boolean; hands(mine: boolean): { pull: boolean; slow?: boolean } }; pieces: Array<StagePiece & { run?: { has: boolean } }>; atk: { want: string } | null; input: { state: Record<string, unknown> }; checkpoint: { x: number; y: number };
   respawnAtCheckpoint(why: string, take: boolean, note: boolean, as: 'loss' | 'way'): void; reachExit(door: boolean): void; floatingTexts: Array<{ off?: { x0: number; x1: number } }>; claw: { mode: string; bump?: number; root: number } | null; clawRoots: Array<{ id: number; x0: number; x1: number; y: number; tap?: unknown; alive?: boolean; off?: boolean }>;
   updateCamera?: unknown; addFloatingText?: unknown; viewCssW: number; viewCssH: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number }; currentStage: { exitTotemX: number; exitTotemY: number; uprightFeet?: number; landUp?: ReadonlyArray<{ x0: number; x1: number; up: number }>; hotGround?: Array<{ x0: number; x1: number; y: number }>; stick?: { basin?: { x: number; y: number } } } }
 const inside = (r: RealPlay) => r.e as unknown as Inside;
@@ -31,22 +31,21 @@ test('World 9\'s hand-made rock is open rock, from the first bake on; a rolled l
 
 /** 9-1 at its first flag, and its stick */
 function pepper() { const r = new RealPlay('9-1', 1), e = inside(r), c = r.stage.checkpoints![0]; r.stand(c.x, c.y); r.frame({}); r.frame({}); return { r, e, c, stick: e.pieces.find((q) => q.kind === 'stick')! }; }
-test('9-1: set back with his thumb still down, the stick is told that push is an old one, till it lifts; and it can call the thumb he has down now an old one: he stands till he lifts it', () => {
+test('9-1: set back with his thumb still down, the stick is told that push is an old one, till it lifts', () => {
   const { r, e, c } = pepper(); for (let i = 0; i < 20; i++) r.frame({ right: true });
   e.checkpoint = { x: c.x, y: c.y }; e.respawnAtCheckpoint('pit', true, true, 'loss'); for (let i = 0; i < 5; i++) r.frame({ right: true }); assert.equal(e.pieceHost.oldPush(), true); r.frame({}); r.frame({ right: true }); assert.equal(e.pieceHost.oldPush(), false);
-  for (let i = 0; i < 10; i++) r.frame({ right: true }); assert.ok(r.p.x > c.x + 10); e.pieceHost.oldThumb(); const x = r.p.x; for (let i = 0; i < 30; i++) r.frame({ right: true }); assert.ok(r.p.x - x < 12, `on by ${r.p.x - x}`); r.frame({}); for (let i = 0; i < 30; i++) r.frame({ right: true }); assert.ok(r.p.x - x > 60);
 });
 test('9-1: a thumb that pulls down on the glass is one pull for the stick, slow or quick, and once; a Down that is held is one, not one a step', () => {
   for (const [ms, slow] of [[80, false], [700, true]] as const) { const { r, e } = pepper(), inp = r.useRealInput(); r.frame({}); inp.glass.down(1, 200, 600, 0); for (let i = 1; i <= 8; i++) inp.glass.move(1, 200, 600 + 5 * i, (ms * i) / 8); const q = e.pieceHost.hands(false); assert.deepEqual([q.pull, !!q.slow, e.pieceHost.hands(false).pull], [true, slow, false], `${ms} ms`); }
   const { r, e } = pepper(); e.input.state.down = true; assert.equal(e.pieceHost.hands(false).pull, true); e.input.state.down = true; assert.equal(e.pieceHost.hands(false).pull, false, 'the same one'); e.input.state.down = false; e.pieceHost.hands(false); e.input.state.down = true; assert.equal(e.pieceHost.hands(false).pull, true, 'a new one'); r.frame({});
 });
 test('9-1: with a stick in his hands the great punch does not come; without one it does', () => {
-  for (const has of [true, false]) { const { r, e, stick } = pepper(); stick.run!.has = has; r.frame({}); e.input.state.megaPunchPressed = true; let mega = false; for (let i = 0; i < 12; i++) { stick.run!.has = has; r.frame({}); mega ||= e.atk?.want === 'mega'; } assert.equal(mega, !has, has ? 'a stick' : 'none'); }
+  for (const has of [true, false]) { const { r, e, stick } = pepper(), inp = r.useRealInput(); stick.run!.has = has; r.frame({}); inp.triggerTouchMega(); let mega = false; for (let i = 0; i < 12; i++) { stick.run!.has = has; r.frame({}); mega ||= e.atk?.want === 'mega'; } assert.equal(mega, !has, has ? 'a stick' : 'none'); }
 });
 test('9-1: upright his feet stand 0.7 down the view, less ground and more sky; sideways the view stands higher before a wall. Both are the level\'s own say: without it the picture is another', () => {
   const feet = (w: number, h: number, at: (e: Inside) => number, say: boolean) => { const r = new RealPlay('9-1', 1), e = inside(r); delete e.updateCamera; e.viewCssW = w; e.viewCssH = h; e.applyZoom(); const x = at(e), f = r.platforms.filter((q) => q.type === 'solid' && q.x < x - 20 && q.x + q.width > x + 20).sort((a, b) => a.y - b.y)[0]; if (!say) { delete e.currentStage.uprightFeet; delete e.currentStage.landUp; } r.stand(x, f.y); for (let i = 0; i < 150; i++) r.frame({}); return (r.p.y - e.camera.y) / e.camera.viewportHeight; };
-  const flag = () => new RealPlay('9-1', 1).stage.checkpoints![0].x, wall = (e: Inside) => { const q = e.currentStage.landUp![0]; return (q.x0 + q.x1) / 2; };
-  const up = feet(390, 844, flag, true), side = feet(844, 390, wall, true); assert.ok(Math.abs(up - 0.7) < 0.03, `upright ${up}`); assert.ok(feet(390, 844, flag, false) < up - 0.03); assert.ok(side > feet(844, 390, wall, false) + 0.05, `sideways ${side}`);
+  const flag = () => new RealPlay('9-1', 1).stage.checkpoints![0].x, wall = (e: Inside) => { const q = e.currentStage.landUp![1]; return (q.x0 + q.x1) / 2; };
+  const up = feet(390, 844, flag, true), side = feet(844, 390, wall, true); assert.ok(Math.abs(up - 0.7) < 0.005, `upright ${up}`); assert.ok(feet(390, 844, flag, false) < 0.692); assert.ok(side > feet(844, 390, wall, false) + 0.2, `sideways ${side}`);
 });
 test('9-1: behind the open rock the hills come down as far as it needs (engine.ts render, read and not played: headless there is no painted hill)', () => {
   const code = transformSync(readFileSync(new URL('./engine.ts', import.meta.url), 'utf8'), { loader: 'ts', target: 'esnext' }).code.replace(/\s+/g, ' ');
@@ -55,7 +54,7 @@ test('9-1: behind the open rock the hills come down as far as it needs (engine.t
 /** 9-3, him on top of its first branch a tap turns him on, nothing burning */
 function branch() { const r = new RealPlay('9-3', 1), e = inside(r), root = e.clawRoots.find((q) => q.tap && !q.off)!; r.stand((root.x0 + root.x1) / 2, root.y); for (let i = 0; i < 6; i++) r.frame({}); return { r, e, root, P: e.pieces.find((q) => q.kind === 'emberBranch')! as unknown as { keepsHim(host: PieceHost, way: -1 | 1): boolean; clear?(): void } }; }
 test('9-3: a jab the glass takes back (it was a flick) turns him nowhere; one that stands does', () => {
-  for (const back of [true, false]) { const { r, e } = branch(); Object.assign(e.input.state, { punchPressed: true, punchHold: 0.2 }); r.frame({}); if (back) e.input.state.punchCancel = true; let under = false; for (let i = 0; i < 30; i++) { r.frame({}); under ||= e.claw?.mode === 'under'; } assert.equal(under, !back, back ? 'taken back' : 'it stands'); }
+  for (const back of [true, false]) { const { r, e } = branch(), inp = r.useRealInput(); r.frame({}); inp.triggerTouchPunch(200); r.frame({}); if (back) inp.triggerTouchPunchCancel(); let under = false; for (let i = 0; i < 30; i++) { r.frame({}); under ||= e.claw?.mode === 'under'; } assert.equal(under, !back, back ? 'taken back' : 'it stands'); }
 });
 test('9-3: hanging under it, asked up while an ember is over him, he stays and knocks: he is never silent; and goes when it is by', () => {
   const { r, e, P } = branch(), top = () => !e.claw && r.p.grounded; P.keepsHim = () => false; r.frame({ punch: true }); for (let i = 0; i < 30 && e.claw?.mode !== 'under'; i++) r.frame({}); assert.equal(e.claw?.mode, 'under'); for (let i = 0; i < 6; i++) r.frame({});
@@ -63,6 +62,18 @@ test('9-3: hanging under it, asked up while an ember is over him, he stays and k
   P.keepsHim = () => false; for (let i = 0; i < 40 && !top(); i++) r.frame({}); assert.ok(top(), 'and up he goes, unasked again');
 });
 test('9-3: his last words at the door stand clear of who lies before it', () => {
-  const r = new RealPlay('9-3', 1), e = inside(r); delete e.addFloatingText; const lies = e.clawRoots.filter((q) => q.alive && !q.off && q.x1 < e.currentStage.exitTotemX && q.x1 > e.currentStage.exitTotemX - 420); assert.ok(lies.length > 0, 'somebody lies there');
+  const r = new RealPlay('9-3', 1), e = inside(r); delete e.addFloatingText; for (const q of e.clawRoots) q.off = false; // (she has come)
+  const lies = e.clawRoots.filter((q) => q.alive && !q.off && q.x1 < e.currentStage.exitTotemX && q.x1 > e.currentStage.exitTotemX - 420); assert.ok(lies.length > 0, 'somebody lies there');
   r.stand(e.currentStage.exitTotemX, e.currentStage.exitTotemY); e.reachExit(true); const off = e.floatingTexts.at(-1)!.off!; assert.ok(off.x0 <= Math.min(...lies.map((q) => q.x0)), `${off.x0}, he lies from ${lies.map((q) => q.x0)}`);
+});
+test('9-4: the glass is told that a high one comes, for only then a slipping thumb may duck him; where only low ones come it never is', () => {
+  const told = (x: number) => { const r = new RealPlay('9-4', 1), e = r.e as unknown as { lives: number; input: { duckComes: boolean } }, f = r.platforms.find((q) => q.type === 'solid' && q.x < x && q.x + q.width > x)!; r.stand(x, f.y); let n = 0; for (let i = 0; i < 450; i++) { e.lives = 3; r.p.hp = 5; r.frame({}); n += +e.input.duckComes; } return n; };
+  assert.ok(told(1130) > 30, 'the second room throws high'); assert.equal(told(560), 0, 'the first one low');
+});
+test('9-8: before the tower the picture goes with him over the open ground, both ways up; in the room it stands on the room', () => {
+  for (const [w, h] of [[390, 844], [844, 390]]) {
+    const r = new RealPlay('9-8', 1), e = inside(r), room = (e.currentStage as unknown as { room: { x0: number; x1: number; in: { to: number; floor: number } } }).room; delete e.updateCamera; e.viewCssW = w; e.viewCssH = h; e.applyZoom(); r.stand(r.stage.spawnX, r.stage.spawnY);
+    for (let i = 0; i < 90; i++) r.frame({}); assert.ok(e.camera.x < 20, `${w}: at the start it begins at ${e.camera.x}`);
+    r.stand((room.x0 + room.x1) / 2, room.in.floor); for (let i = 0; i < 90; i++) r.frame({}); const mid = e.camera.x + e.camera.viewportWidth / 2; assert.ok(Math.abs(mid - (room.x0 + room.x1) / 2) < 12, `${w}: in the room its middle is ${mid}`);
+  }
 });

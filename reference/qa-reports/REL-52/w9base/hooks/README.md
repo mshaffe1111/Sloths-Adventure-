@@ -1,10 +1,10 @@
-# World 9's hooks in shared files, each switched off alone (12-28, stopped at 8:14 PM ET, unfinished)
+# World 9's hooks in shared files, each switched off alone (begun 12-28; 12-29, 10:21 AM ET: the rest is running)
 
 The lead, 12-28, 7:42 PM: for each hook of 9-1, 9-2, 9-3, 9-4 and 9-8 in engine.ts, touchGestures.ts, inputEngine.ts and TouchController.tsx one test through the real engine that is red when its line is dead.
 Asked on the trial tree w9next12. **43 of 99 asked: 22 were noticed by a test, 21 stayed green.** Of the 21: 12 have a new test now, seen red with the line dead; 5 have a test begun that is not right yet; 3 are lines that cannot matter; 1 was asked of the wrong level. **56 are still to be asked.**
 
 - `list.py`: every hook with its line and what is put in its place. `run.py <k> <of>`: asks them in small copies of the tree and goes on where it stopped (its results: `out-0.tsv`). `one.py <tree> <test file> <hook>...`: is that file red with this hook dead?
-- `w9Hooks.test.ts.txt`: 10 tests, 6 green, 4 red (5, 6, 8, 10): MY scenarios are not right yet; no fault of the game is known from them. `touchWiring.test.ts.txt`: 2 tests, green. Both stand in w9next13 and go in with the levels, not before.
+- `w9Hooks.test.ts.txt`: 12 tests, all green since 12-29, 10:21 AM, each seen red with its own line dead (the four that were red were set up wrongly; the game was right). `touchWiring.test.ts.txt`: 2 tests, green. Both stand in w9next13 and go in with the levels, not before.
 - Not looked at yet: the other shared files the five change (realReach, clawRoot, groundPaint, protoArt, skyHours, scenery, realPlay, cameraFollow, levelCheck and the rest).
 
 | Level | Hook | File | A test that notices |
@@ -16,16 +16,16 @@ Asked on the trial tree w9next12. **43 of 99 asked: 22 were noticed by a test, 2
 | 9-1 | nor is anything laid there | engine.ts | stayed green; cannot matter: no level with hot ground has dressing (asked of all nine levels of World 9): the line has nothing to do |
 | 9-1 | open rock is set | engine.ts | stayed green; NOW red: w9Hooks 2 |
 | 9-1 | host.oldPush | engine.ts | stayed green; NOW red: w9Hooks 3 |
-| 9-1 | host.oldThumb | engine.ts | stayed green; NOW red: w9Hooks 3 |
+| 9-1 | host.oldThumb | engine.ts | gone since 50ca62bfd: 9-1 does not need it any more |
 | 9-1 | host.hands: takes the pull | engine.ts | stayed green; NOW red: w9Hooks 4 |
 | 9-1 | host.hands: his thumbs are its own | engine.ts | red: stick |
 | 9-1 | host.hands: down held is no new pull | engine.ts | stayed green; NOW red: w9Hooks 4 |
 | 9-1 | handsFull is asked each step | engine.ts | red: stick |
 | 9-1 | hands full: no leaf | engine.ts | red: stick |
-| 9-1 | hands full: no mega punch | engine.ts | **stayed green; test begun, not right yet: w9Hooks 5** |
+| 9-1 | hands full: no mega punch | engine.ts | stayed green; NOW red: w9Hooks 5 |
 | 9-1 | hands empty when the pieces are made anew | engine.ts | stayed green; cannot matter: called from the constructor alone (read, not tried) |
-| 9-1 | upright feet | engine.ts | **stayed green; test begun, not right yet: w9Hooks 6** |
-| 9-1 | land up | engine.ts | **stayed green; test begun, not right yet: w9Hooks 6** |
+| 9-1 | upright feet | engine.ts | stayed green; NOW red: w9Hooks 6 |
+| 9-1 | land up | engine.ts | stayed green; NOW red: w9Hooks 6 |
 | 9-1 | hills come down behind open rock | engine.ts | stayed green; NOW red: w9Hooks 7 (the code read, not played) |
 | 9-1 | glass: a thumb is down | TouchController.tsx | stayed green; NOW red: touchWiring |
 | 9-1 | glass: it moves | TouchController.tsx | stayed green; NOW red: touchWiring |
@@ -36,15 +36,15 @@ Asked on the trial tree w9next12. **43 of 99 asked: 22 were noticed by a test, 2
 | 9-2 | ... and is forgotten at a new stage | engine.ts | stayed green; cannot matter: the line stands in the constructor, and every level gets a new engine (read, not tried) |
 | 9-2 | a flick that ended a look is made | engine.ts | red: riseHeat |
 | 9-2 | a room with a balcony: so much further | engine.ts | red: riseHeat |
-| 9-2 | ... the room knows where he is | engine.ts | **stayed green on 9-2's tests; the hook is 9-8's (its room has the way in and out): ask 9-8's tests** |
+| 9-8 | ... the room knows where he is | engine.ts | stayed green on 9-8's tests too; NOW red: w9Hooks 12 |
 | 9-3 | a tap is the branch's | engine.ts | red: branchThumb |
-| 9-3 | ... taken back, it is none | engine.ts | **stayed green; test begun, not right yet: w9Hooks 8** |
+| 9-3 | ... taken back, it is none | engine.ts | stayed green; NOW red: w9Hooks 8 |
 | 9-3 | host.turning | engine.ts | red: branchThumb |
 | 9-3 | host.pressing | engine.ts | red: branchThumb |
 | 9-3 | branchHot | engine.ts | red: w5Joined |
 | 9-3 | branchComes | engine.ts | red: w5Joined |
 | 9-3 | the lava swallows him | engine.ts | red: emberBranch |
-| 9-3 | last words keep clear of a branch | engine.ts | **stayed green; test begun, not right yet: w9Hooks 10** |
+| 9-3 | last words keep clear of a branch | engine.ts | stayed green; NOW red: w9Hooks 10 |
 | 9-3 | what a thumb asks is taken | engine.ts | red: branchThumb |
 | 9-3 | a tap on a step is a hop | engine.ts | red: branchThumb |
 | 9-3 | kept on top while an ember is there | engine.ts | red: starAndEmber |
