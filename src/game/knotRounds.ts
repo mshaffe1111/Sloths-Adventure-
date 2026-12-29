@@ -18,7 +18,7 @@ export const RISE = {
 } as const;
 export const COMES = {
   /** in so many steps he comes to look, so long from one to the next, each so quick (s) */ steps: { normal: 4, easy: 3 }, each: { normal: 0.75, easy: 0.8 }, quick: 0.28, /** Pokey has to have stood for so long first (s) */ still: 0.35,
-  /** stirs he, back he goes: so many of them */ shies: { normal: 2, easy: 1 }, /** Dot says it after so long in which he has not come at all (s) */ line: 6,
+  /** a twitch, and he holds still; stirs Pokey for so long, he shrinks back by one, and by another for each such while more (s) */ twitch: { normal: 0.3, easy: 0.45 }, /** Dot says it after so long in which he has not come at all (s) */ line: 6,
   /** nose to nose (px), and so near he stays as he follows; so fast (px/s) */ nose: 66, near: 74, fast: { normal: 235, easy: 200 },
   /** looked at for so long he is known, on Normal (s); then as ever: rears, strikes, is back */ knows: 3.4, bite: 34, /** through himself by so much: gk (px) */ through: 62, gk: 1.5, /** he shakes himself out of the first one (s) */ slips: 0.7,
 } as const;
@@ -95,7 +95,7 @@ export class UpHim implements KnotRound {
 
 /** THREE: he will not follow; he comes to look; and then through himself. And the end */
 export class ThroughHim implements KnotRound {
-  noise: string[] = []; part: 'home' | 'nose' | 'rears' | 'strikes' | 'back' | 'gk' | 'slips' | 'tied' = 'home'; t = 0; private back: Pt = { x: 0, y: 0 }; /** so many steps he has come */ n = 0; private u = 0; private since = 0; private still = 0; private alone = 0; private stood = 0; /** Pokey's side of the loop, as he came to him */ side: 1 | -1 = -1; head: Pt; private aim: Pt = { x: 0, y: 0 }; private him: Pt; /** so often through himself, of so often */ times = 0; readonly need: number; private free = true;
+  noise: string[] = []; part: 'home' | 'nose' | 'rears' | 'strikes' | 'back' | 'gk' | 'slips' | 'tied' = 'home'; t = 0; private back: Pt = { x: 0, y: 0 }; /** so many steps he has come */ n = 0; private u = 0; private since = 0; private still = 0; private stirred = 0; private alone = 0; private stood = 0; /** Pokey's side of the loop, as he came to him */ side: 1 | -1 = -1; head: Pt; private aim: Pt = { x: 0, y: 0 }; private him: Pt; /** so often through himself, of so often */ times = 0; readonly need: number; private free = true;
   /** the end: which moment, and since */ scene: '' | 'falls' | 'itches' | 'scratched' | 'lifts' = ''; s = 0;
   readonly set: 'normal' | 'easy';
   constructor(readonly row: ThroughRow, readonly easy: boolean) { this.set = easy ? 'easy' : 'normal'; this.need = easy ? row.times.easy : row.times.normal; this.him = { x: row.start, y: row.floor - MID }; this.side = row.start < row.loop ? -1 : 1; this.head = this.home; }
@@ -104,13 +104,13 @@ export class ThroughHim implements KnotRound {
   private get home(): Pt { return { x: this.row.loop + this.side * 92, y: this.row.floor - 178 }; }
   private get steps() { return COMES.steps[this.set]; }
   step(dt: number, him: GuardHim, tell: GuardTell) {
-    this.t += dt; const R = this.row, F = R.floor, stirs = Math.abs(him.vx) > 25 || !him.grounded || him.pushes !== 0; this.him = { x: him.x, y: him.y - MID }; this.still = stirs ? 0 : this.still + dt;
+    this.t += dt; const R = this.row, F = R.floor, stirs = Math.abs(him.vx) > 25 || !him.grounded || him.pushes !== 0; this.him = { x: him.x, y: him.y - MID }; this.still = stirs ? 0 : this.still + dt; this.stirred = stirs ? this.stirred + dt : 0;
     const face: Pt = { x: him.x - this.sideOf(him.x) * COMES.nose, y: F - 62 };
     if (this.part === 'home') {
       this.since += dt; if (!this.n && this.u < 0.05) { this.side = this.sideOf(him.x); this.alone += dt; if (this.alone > COMES.line) tell.cue('still'); }
-      if (stirs && this.n) { this.n = Math.max(0, this.n - COMES.shies[this.set]); this.since = 0; this.noise.push('shies'); if (!this.n) tell.cue('shies'); }
+      if (this.stirred > COMES.twitch[this.set] && this.n) { this.n--; this.stirred = 0; this.since = 0; this.noise.push('shies'); if (!this.n) tell.cue('shies'); }
       else if (!stirs && this.still > COMES.still && this.since > COMES.each[this.set] && this.n < this.steps) { this.n++; this.since = 0; this.alone = 0; this.noise.push('step'); }
-      this.u = toward(this.u, this.n / this.steps, dt / COMES.quick / this.steps); this.head = mix(this.home, face, this.u);
+      if (!stirs || this.n / this.steps < this.u) this.u = toward(this.u, this.n / this.steps, dt / COMES.quick / this.steps); /* (a twitch: he freezes where he is) */ this.head = mix(this.home, face, this.u);
       if (this.u >= 1 && this.side === this.sideOf(him.x)) { this.to('nose'); this.stood = 0; this.noise.push('nose'); tell.cue('nose'); }
     } else if (this.part === 'nose') {
       // (as ever: after him, as far as he goes)
