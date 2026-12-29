@@ -96,6 +96,8 @@ export interface GuideLine {
    * the HUD said 51/116 as Dot said "Still 68" (QA, 5-3, v198)
    */
   counted?: boolean;
+  /** HELP for one who struggles, and whoever sends it said so (PieceHost.help, GuideOpts.lost): Tips says it as it says help after struggle, whatever its key is called (dotGuideHelp.ts helpAllows; ENG-W6MUD, 12-26) */
+  help?: true;
   /** the thing it introduces for the first time (dotTips.ts FIRST_OF): "Tips" says it once per save */
   mech?: string;
   /** its data NAMES that thing (StageHint.thing, a kit's tip: engine.ts GuideOpts.thing): it is the thing's teach, and Tips says it only
@@ -235,6 +237,10 @@ export function storyWaits(up: boolean, endT: number, t: number): boolean {
  * back once, after it): a stage's opening words held the gap's lesson back past 2-2's first river.
  */
 export const CALM = { startMs: 2500, gapMs: 10000, repeatMax: 2, moveCapMs: 12000, goneMs: 2500, nearMs: 30000 } as const;
+/** the same words of HELP (GuideLine.help) come again no sooner than this after they last went up (SCOUT-W6, 12-26: 8-1's throw line, heard in the lesson, was never seen in the tower, eleven misses long) */
+export const HELP_AGAIN_MS = 20000;
+/** ... and at most so often at the same place (its words, within LATE.px of where they went up before, along and up): the lead, 12-26 */
+export const HELP_MAX = 3;
 /** "Tips" (dotTips.ts): at least this long from one line's start to the next's, for everything but the urgent lines (a warning, the
  *  locked exit, a first-time hazard about to hit, a lesson's next step) */
 export const TIPS_GAP_MS = 30000;
@@ -537,6 +543,10 @@ export class GuideQueue {
   private readInPlay(cur: Showing, now: number): boolean {
     return cur.landedPlayed !== undefined && this.played(now) - cur.landedPlayed >= readMs(cur.hint ? `${cur.line.text} ${cur.hint}` : cur.line.text);
   }
+  /** a level's help whose very words went up less than HELP_AGAIN_MS ago waits (a card cut short and coming back does not) */
+  private helpWaits(w: Waiting, now: number): boolean {
+    return !!w.line.help && !w.back && now - (this.heard.get(norm(w.line.text))?.at ?? -Infinity) < HELP_AGAIN_MS;
+  }
   private failedWaits(l: GuideLine, now: number): boolean {
     // (between two helpers, the ladder and who saw him lose a second life. The ladder's own lines are paced by his put-backs, three at a new piece
     //  at the least: held back by these 6 s, 1-1's
@@ -545,7 +555,7 @@ export class GuideQueue {
   }
   /** when the lines of the last 30 s started (Tips' TIPS_BUSY) */
   private starts: number[] = [];
-  private heard = new Map<string, { n: number; base: number }>();
+  private heard = new Map<string, { n: number; base: number; /** when it last went up (ms) */ at: number; /** help: where he was, each time (px) */ px: Array<[number, number]> }>();
   /** (calm) when each line was last started, by key (for SAME_TIP) */
   private saidAt = new Map<string, number>();
   /** ENG-CARDLIFE (3): his x where each card first went up this stage (begin; the last tick's env.px) */
@@ -831,7 +841,8 @@ export class GuideQueue {
   }
 
   push(line: GuideLine, now: number): void {
-    if (!line.text || this.has(line.key, line.text)) return;
+    // (Dot's second rung, the same words with the place she flies to, waits behind the first while that is still up; it was dropped)
+    if (!line.text || (line.help && line.at ? this.has(line.key, '') : this.has(line.key, line.text))) return;
     // (calm: a warning said often enough this stage, or one saying what another said a moment ago, is not said: tick's rules, here
     // too, for a warning that cuts in at once. 1-7's "Hide! Into a bush!" came 10 s after "Slide down in a bush to hide!")
     if (this.calm && line.kind === 'danger' && ((this.heard.get(norm(line.text))?.n ?? 0) >= this.repeatWarn || SAME_TIP.get(line.key)?.some((k) => now - (this.saidAt.get(k) ?? -1e9) < CALM.nearMs))) return;
@@ -1013,6 +1024,7 @@ export class GuideQueue {
     if (goal && !this.waiting.some((w) => this.ownFirst(w) && !heldBack(w.line, env) && !env?.hush?.(w.line))) return goal;
     for (const w of this.waiting) {
       if (heldBack(w.line, env) || env?.hush?.(w.line) || this.failedWaits(w.line, now)) continue;
+      if (this.helpWaits(w, now)) continue; // (it waits, and holds nobody up)
       // (a stage's own teach line outranks the stock lines of its priority waiting with it, R-165.147: 1-3's trap tip queued behind the
       // gap's and the foe's lessons and came after the first trap)
       // (and a story line the stage's data lays goes before the asides and the plain information waiting with it: GuideLine.laid)
@@ -1043,7 +1055,7 @@ export class GuideQueue {
     this.starts = [...this.starts.filter((t) => now - t < BUSY_WINDOW_MS), now];
     this.goneSince = -1;
     const k = norm(line.text);
-    this.heard.set(k, { n: (this.heard.get(k)?.n ?? 0) + 1, base });
+    this.heard.set(k, { n: (this.heard.get(k)?.n ?? 0) + 1, base, at: now, px: [...(this.heard.get(k)?.px ?? []), ...(line.help ? [[this.lastEnv?.px ?? 0, this.lastEnv?.py ?? 0] as [number, number]] : [])] });
     this.saidAt.set(line.key, now);
     if (!this.firstAt.has(line.key) && this.lastEnv?.px !== undefined) this.firstAt.set(line.key, this.lastEnv.px);
     this.history = [line, ...this.history.filter((h) => h.key !== line.key)].slice(0, GUIDE.historyN);
@@ -1130,13 +1142,15 @@ export class GuideQueue {
       if (general(w.line) && env.behind?.(w.line)) return false;
       if (this.calm && !isUrgent(w.line)) {
         const h = this.heard.get(norm(w.line.text));
+        if (h && w.line.help && !w.back && h.px.filter(([x, y]) => Math.abs(x - (env.px ?? 0)) <= LATE.px && Math.abs(y - (env.py ?? 0)) <= LATE.px).length >= HELP_MAX) return false;
+        // (HELP is no reminder: who misses the same thing again further on is told again, and she flies there with the same words the second time. Whoever sends it counts his misses; HELP_AGAIN_MS apart, `best`)
         // (a card cut short mid-read is the same saying, being finished: not a repeat; nor a first-time lesson a level's line came in over,
         //  said once more, unless its move has been done since)
         // (help for who has just failed is never a repeat, but for the words the other helper has only just said: at a rope both the watch and the
         //  ladder say "Slide your thumb to creep along.", at his second and his third fall there)
         const f = this.failedLine;
         if (w.line.failed && f && isLadder(f) !== isLadder(w.line) && sameWords(f.text, w.line.text) && this.played(now) - this.failedAt < FAILED.sameMs) return false;
-        if (h && !w.back && !w.line.failed && ((h.n >= this.repeatMax && !w.again) || (w.line.move && env.moveCount(w.line.move) > h.base))) {
+        if (h && !w.back && !w.line.failed && ((h.n >= this.repeatMax && !w.again && !w.line.help) || (w.line.move && env.moveCount(w.line.move) > h.base))) {
           if (w.line.next) skipped.push(w.line.next);
           return false;
         }
@@ -1211,7 +1225,7 @@ export class GuideQueue {
       const shown = age >= GUIDE.minShowMs;
       if (this.clearCur) {
         if (shown) why = 'cleared';
-      } else if (!isUrgent(l) && !l.ctest && this.readInPlay(cur, now) && this.waiting.some((w) => w.line.failed && !heldBack(w.line, env) && !this.failedWaits(w.line, now))) {
+      } else if (!isUrgent(l) && !l.ctest && this.readInPlay(cur, now) && this.waiting.some((w) => w.line.failed && !heldBack(w.line, env) && !this.failedWaits(w.line, now) && !this.helpWaits(w, now))) {
         // (help for who has just failed is not kept waiting by words he has had time to read, blinking or not: 4-4 on the page, a player who fell
         //  three times had the ropes' line up 21 s and no help, for on her clock it was unread)
         why = 'read';
@@ -1307,7 +1321,7 @@ export class GuideQueue {
     }
     // (1-1's help ladder line goes first, whatever waits: a line of the same kind queued before it, held back by the blink or the gaps
     // between lines, held the step line 14 s unseen when he stopped to look, INT-1-1, the Critic's delta 2)
-    const any = env.hold ? undefined : this.waiting.find((w) => (w.line.anyway || w.line.failed) && !heldBack(w.line, env) && !this.failedWaits(w.line, now));
+    const any = env.hold ? undefined : this.waiting.find((w) => (w.line.anyway || w.line.failed) && !heldBack(w.line, env) && !this.failedWaits(w.line, now) && !this.helpWaits(w, now));
     if (any) {
       this.waiting.splice(this.waiting.indexOf(any), 1);
       this.begin(any.line, now, 0);
@@ -1333,7 +1347,7 @@ export class GuideQueue {
    *  in full gives way to it by this too (ENG-MUST (B)) */
   private mayStart(b: Waiting, now: number, env: TickEnv): boolean {
     if (env.hold || roomShut(b.line, env)) return false;
-    if (b.line.failed) return !this.failedWaits(b.line, now);
+    if (b.line.failed) return !this.failedWaits(b.line, now) && !this.helpWaits(b, now);
     // (ENG-DOTQ: a repeat, a general line said before, does not start with the level's own line due a blink away ahead: it would be cut
     //  at once. It waits and comes after that line)
     if (general(b.line) && !b.back && (this.saidAt.has(b.line.key) || (this.heard.get(norm(b.line.text))?.n ?? 0) > 0) && env.laidSoon?.()) return false;

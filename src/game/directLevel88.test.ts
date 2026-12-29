@@ -3,7 +3,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
-import { FIND_88, level88Layout, SLY_88, TWINS_88 } from './direct/level88.ts';
+import { FIND_88, HOP_88, HOP_AFTER, level88Layout, SLY_88, TWINS_88 } from './direct/level88.ts';
 import { NIGHT_TREE_TOY } from './direct/nightTreeHarness.ts';
 import { DIRECT_LEVELS, directStage } from './direct/registry.ts';
 import type { NightTreePiece } from './pieces/nightTreePiece.ts';
@@ -51,4 +51,13 @@ test('PETALS ON THE WHOLE OF HIS WAY (petals.test.ts counts on it): played, each
 test('to and fro is how it is played: the guide\'s watch over who gets nowhere ("This way, Pokey! Try over here.") keeps quiet in it, by the trees and by the doors', () => {
   const r = chairToy(NIGHT_TREE_TOY, level88Layout, 'easy'), e = r.e as unknown as { guideView(v: GuideView): GuideView; pieces: Array<{ kind: string; helps?: boolean }> }; r.frame({}); assert.equal(e.guideView(emptyGuideView()).lostWatch, true);
   const others = e.pieces.filter((q) => q.kind !== 'nightTree'); assert.ok(!others.some((q) => q.helps), 'and it is the tree that says so');
+});
+test('WHO ONLY STANDS AND WATCHES hears once what to do, after 40 s (Easy 25); who has put one to bed never does, and one that waits its turn goes as the first is asleep', () => {
+  const run = (set: 'normal' | 'easy', secs: number, bed = -1) => { const r = chairToy(NIGHT_TREE_TOY, level88Layout, set), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'nightTree') as unknown as NightTreePiece, said: number[] = [], over: number[] = [], cb = (r.e as unknown as { callbacks: { onGuide?: (t: string, s: number, passed?: boolean) => void } }).callbacks, was = cb.onGuide;
+    let f = 0; cb.onGuide = (t, s, passed) => { if (t === HOP_88) (passed ? over : said).push(f / 30); was?.(t, s, passed); };
+    for (; f < secs * 30; f++) { if (bed >= 0 && f === Math.round(bed * 30)) (P as unknown as { tell(e: object, h: unknown): void }).tell({ what: 'tucked', who: 0 }, host(r.e)); r.frame({}); } return { said, over }; };
+  const host = (e: unknown) => ({ moment: (id: string) => { (e as { moments: string[] }).moments.push(id); }, t: 0, shake() {}, player: { x: 0, y: 0 } });
+  for (const set of ['normal', 'easy'] as const) { const q = run(set, HOP_AFTER[set] + 8); assert.equal(q.said.length, 1, set); assert.ok(q.said[0] >= HOP_AFTER[set] - 0.1 && q.said[0] < HOP_AFTER[set] + 1.5, `${set}: at ${q.said[0]} s`);
+    assert.deepEqual(run(set, HOP_AFTER[set] + 8, 10).said, [], `${set}: one in bed after 10 s`); const late = run(set, HOP_AFTER[set] + 8, HOP_AFTER[set] + 3); assert.equal(late.said.length, 1); assert.equal(late.over.length, 1, `${set}: it goes as the first is in bed`); }
+  assert.ok(words(HOP_88) <= 4);
 });

@@ -3,6 +3,7 @@
  * river or animal (an animal's patch or a flier's sky included), so a new player who just runs right keeps his lives. Before the fix 210
  * of 324 builds had something there, and running right from the start of 8-2, 9-3 and 10-1 lost a life in the first 5 seconds every time.
  * One other start is as safe (the lead, 2026-12-26): a BOUGH THAT HOLDS HIM at its end (a sleepwalk row's `ends`). Its ground may end there; the engine then has to show that nothing he does up there costs him anything.
+ * And so is one OVER SOFT WATER (8-4, DIRECT-68, 2026-12-26): he runs off it, falls in with a splash, and stands on the bough he left. The same engine has to show it: no heart, no life, and never set back further than that (SOFT_BACK).
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -28,7 +29,7 @@ function inTheStart(st: GeneratedStage & { zones?: Array<{ x0: number; kind: str
     if (p.x > x + 1) break;
     x = Math.max(x, p.x + p.width);
   }
-  if (x < to && !holdsAt(st, x)) out.push(`the ground ends at ${Math.round(x)}`);
+  if (x < to && !holdsAt(st, x) && !softUnder(st)) out.push(`the ground ends at ${Math.round(x)}`);
   return out;
 }
 
@@ -36,17 +37,21 @@ function inTheStart(st: GeneratedStage & { zones?: Array<{ x0: number; kind: str
 function holdsAt(st: GeneratedStage & { spawnY?: number }, x: number): boolean {
   const row = st.sleepwalk; return [...(row?.ends ?? []), ...(row?.ground?.up?.ends ?? [])].some((e) => e.dir > 0 && Math.abs(e.x - x) < 1 && Math.abs(e.y - (st.spawnY ?? 0)) < 1);
 }
-/** is it such a start: its ground ends within SAFE_START, and it is let through only because it holds him */
-const endsEarly = (st: GeneratedStage & { spawnY?: number }): boolean => st.platforms.some((p) => p.x <= st.spawnX && p.x + p.width >= st.spawnX && p.x + p.width < st.spawnX + SAFE_START && Math.abs(p.y - (st.spawnY ?? 0)) < 1 && holdsAt(st, p.x + p.width));
-/** the engine, fetched only when it is asked for: with a canvas in the house 8-4 builds another stage than the one read here */
+/** under every bough of this stage lies water that only wets him (homeFlowers.ts: 8-4) */
+const softUnder = (st: GeneratedStage): boolean => !!st.homeFlowers;
+/** ... and he stands again on the bough he fell from, or so far at most from where he last stood (px); or, gone the wrong way (behind where he began), where he began */
+const SOFT_BACK = 400;
+/** is it such a start: its ground ends within SAFE_START, and it is let through only because it holds him, or because he falls soft */
+const endsEarly = (st: GeneratedStage & { spawnY?: number }): boolean => st.platforms.some((p) => p.x <= st.spawnX && p.x + p.width >= st.spawnX && p.x + p.width < st.spawnX + SAFE_START && Math.abs(p.y - (st.spawnY ?? 0)) < 1 && (holdsAt(st, p.x + p.width) || softUnder(st)));
+/** the engine, fetched only when it is asked for (the stages above are read without a drawing surface, as they always were) */
 const engine = async () => { await import('./headlessDom.ts'); return { ...(await import('./realPlay.ts')), ...(await import('./direct/chairsToy.ts')) }; };
 /** what a new player does up there, 8 s each: only right, only left, and hopping off its end */
 const THUMBS: Array<[string, (k: number) => Record<string, boolean>]> = [['running right', () => ({ right: true })], ['running left', () => ({ left: true })], ['hopping right', (k) => ({ right: true, press: k % 24 === 0, jump: k % 24 < 10 })], ['jumping twice, right', (k) => ({ right: true, press: k % 40 === 0 || k % 40 === 12, jump: k % 40 < 24 })]];
 /** what that costs him in the engine, his invincible time off (empty: nothing). Easy takes no heart for a fall out of the world: there it is the way he is set back that tells */
-function costs(play: () => RealPlay): string[] {
+function costs(play: () => RealPlay, soft = false): string[] {
   return THUMBS.flatMap(([name, keys]) => {
-    const r = play(), lives = () => (r.e as unknown as { lives: number }).lives; r.safe = false; r.p.invincibleTimer = 0; r.frame({}); const hp0 = r.p.hp, lives0 = lives(); let hp = hp0, least = lives0, back = 0;
-    for (let k = 0; k < 240; k++) { const { x, y } = r.p; r.frame(keys(k)); if (Math.hypot(r.p.x - x, r.p.y - y) > 250) back++; hp = Math.min(hp, r.p.hp); least = Math.min(least, lives()); }
+    const r = play(), lives = () => (r.e as unknown as { lives: number }).lives; r.safe = false; r.p.invincibleTimer = 0; r.frame({}); const hp0 = r.p.hp, lives0 = lives(); let hp = hp0, least = lives0, back = 0, stood = r.p.x; const began = r.p.x, under = () => (r.e.platforms as Array<{ id: number; x: number; y: number; width: number }>).find((q) => Math.abs(q.y - r.p.y) < 6 && q.x - 20 <= r.p.x && q.x + q.width + 20 >= r.p.x)?.id; let bough = under();
+    for (let k = 0; k < 240; k++) { const { x, y } = r.p; r.frame(keys(k)); if (Math.hypot(r.p.x - x, r.p.y - y) > 250 && !(soft && (Math.abs(r.p.x - stood) <= SOFT_BACK || (bough !== undefined && under() === bough) || (x < began && Math.abs(r.p.x - began) < 100)))) back++; if (r.p.grounded) { stood = r.p.x; bough = under() ?? bough; } hp = Math.min(hp, r.p.hp); least = Math.min(least, lives()); }
     return hp < hp0 || least < lives0 || back ? [`${name}: hearts ${hp0} to ${hp}, lives ${lives0} to ${least}, set back ${back} times`] : [];
   });
 }
@@ -54,7 +59,7 @@ function costs(play: () => RealPlay): string[] {
 test('Worlds 8-10: nothing that hurts in the first 1,300 px of a running stage, on every layout and both difficulties', async () => {
   const stages = generateAllLevels().filter((l) => l.worldIndex >= 8 && !l.secret && l.objectiveType !== 'boss_lair' && l.objectiveType !== 'ascent');
   assert.ok(stages.length >= 20);
-  const bad: string[] = [], held: Array<[(typeof stages)[number], number | null, 'normal' | 'easy']> = [];
+  const bad: string[] = [], held: Array<[(typeof stages)[number], number | null, 'normal' | 'easy', boolean]> = [];
   for (const cfg of stages) {
     for (const seed of [null, 1, 2]) {
       for (const diff of ['normal', 'easy'] as const) {
@@ -62,14 +67,14 @@ test('Worlds 8-10: nothing that hurts in the first 1,300 px of a running stage, 
         const st = generateStage({ ...cfg, unlocked: true }, diff);
         setLayoutVariant(null);
         const what = inTheStart(st as never);
-        if (!what.length && endsEarly(st as never)) held.push([cfg, seed, diff]);
+        if (!what.length && endsEarly(st as never)) held.push([cfg, seed, diff, softUnder(st)]);
         if (what.length) bad.push(`${cfg.id} layout ${seed ?? 'designed'} ${diff}: ${what.join(', ')}`);
       }
     }
   }
   if (held.length) {
     const { RealPlay } = await engine();
-    for (const [cfg, seed, diff] of held) { setDifficulty(diff); for (const c of costs(() => new RealPlay(cfg.id, seed as number, { ...cfg, unlocked: true }))) bad.push(`${cfg.id} layout ${seed ?? 'designed'} ${diff}: ${c}`); }
+    for (const [cfg, seed, diff, soft] of held) { setDifficulty(diff); for (const c of costs(() => new RealPlay(cfg.id, seed as number, { ...cfg, unlocked: true }), soft)) bad.push(`${cfg.id} layout ${seed ?? 'designed'} ${diff}: ${c}`); }
     setDifficulty('normal');
   }
   assert.deepEqual(bad, []);
@@ -88,6 +93,24 @@ test('a start on a bough that holds him at its end passes, on both difficulties;
     assert.deepEqual(inTheStart({ ...st, zones: [{ kind: 'thorns', x0: x }] } as never), [`zone thorns@${Math.round(x)}`]); assert.deepEqual(inTheStart({ ...st, rivers: [{ x0: x }] } as never), [`river@${Math.round(x)}`]);
     const off = made(loose); assert.equal(endsEarly(off), false); assert.equal(inTheStart(off).length, 1, `${diff}: the bough holds him no more`); assert.ok(cost((d) => loose(noFloor(d))).some((c) => c.startsWith('running right')), `${diff}: and he runs off it to his cost`);
     assert.deepEqual(inTheStart(made(noFloor)), []); assert.ok(cost(noFloor).some((c) => c.startsWith('hopping right')), `${diff}: hopping off it costs him`); assert.ok(!cost(noFloor).some((c) => c.startsWith('running right')), `${diff}: running he is held`);
+  }
+  setDifficulty('normal');
+});
+
+test('a start over soft water passes, on both difficulties; and it is caught when an animal, a zone or a river is planted there, when the water is taken away, when a fall costs him a heart, and when it sets him far back', async () => {
+  const { RealPlay } = await engine(), cfg = generateAllLevels().find((l) => l.id === '8-4')!;
+  type Back = (x: number, y: number, as: 'loss' | 'way', paid?: boolean) => void;
+  /** 8-4 in the engine, what a fall does to him changed */
+  const play = (change?: (r: RealPlay, was: Back) => Back) => () => { const r = new RealPlay('8-4', 1), host = (r.e as unknown as { pieceHost: { setBack: Back } }).pieceHost; if (change) host.setBack = change(r, host.setBack.bind(host)); return r; };
+  for (const diff of ['normal', 'easy'] as const) {
+    setDifficulty(diff); const st = generateStage({ ...cfg, unlocked: true }, diff);
+    assert.ok(softUnder(st) && endsEarly(st), `${diff}: it is such a start`); assert.deepEqual(inTheStart(st), [], diff);
+    let fell = 0; assert.deepEqual(costs(play((_r, was) => (...a) => { fell++; was(...a); }), true), [], diff); assert.ok(fell > 0, `${diff}: he did fall in`);
+    const x = st.spawnX + 600, y = st.spawnY ?? 0; assert.deepEqual(inTheStart({ ...st, enemies: [{ type: 'boar', x, y, patrolMinX: x - 40, patrolMaxX: x + 40 } as never] }), [`boar@${Math.round(x)}`]);
+    assert.deepEqual(inTheStart({ ...st, zones: [{ kind: 'thorns', x0: x }] } as never), [`zone thorns@${Math.round(x)}`]); assert.deepEqual(inTheStart({ ...st, rivers: [{ x0: x }] } as never), [`river@${Math.round(x)}`]);
+    assert.equal(inTheStart({ ...st, homeFlowers: undefined }).length, 1, `${diff}: no water, no soft fall`);
+    assert.ok(costs(play((r, was) => (...a) => { was(...a); r.p.hp--; }), true).length, `${diff}: a fall that takes a heart`);
+    assert.ok(costs(play((_r, was) => (bx, by, ...a) => was(bx - 900, by, ...a)), true).length, `${diff}: a fall that sets him far back`);
   }
   setDifficulty('normal');
 });

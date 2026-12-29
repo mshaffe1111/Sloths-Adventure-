@@ -186,6 +186,8 @@ export interface GeneratedStage {
   dug?: import('./dugHall.ts').DugHall[];
   /** drawn lean (direct/lay.ts DirectLayout.lean, lean.ts; ENG-LIGHT) */
   lean?: true;
+  /** none of the world's lit dressing (direct/lay.ts DirectLayout.clearNight, clearNight.ts) [ENG-W5F] */
+  clearNight?: true;
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
   dotAway?: true;
   /** the hour turns as he goes (hourRow.ts, ENG-LIGHT) */
@@ -245,6 +247,10 @@ export interface GeneratedStage {
   birds?: import('./stoneBird.ts').BirdLaid[];
   /** the great stone bird at the stage's end, whose gate is the door (greatBird.ts, ENG-W6LEAF; pieces/greatBirdPiece.ts) */
   greatBird?: import('./greatBird.ts').GreatBirdRow;
+  /** (ENG-W5E) the night monkeys who play catch with him (troop.ts) */
+  troop?: import('./troop.ts').TroopRow;
+  babies?: import('./babies.ts').BabiesRow;
+  smallest?: import('./smallest.ts').SmallestRow;
   /** its door says nothing as he goes in (engine.ts SHRINE_LINE): where the door is somebody who opens her eyes (the great bird; the lead, 12-23) */
   quietDoor?: true;
   /** its open door does not call "Touch the door!" either (sanctuaryDoor.ts): 8-6, where nobody says a word at the end (the lead, 12-25) */
@@ -340,6 +346,10 @@ export interface GeneratedStage {
   swoop?: import('./swoop.ts').SwoopRow;
   /** the tree of night animals (nightTree.ts; direct/lay.ts Beat.nightTree; pieces/nightTreePiece.ts) (ENG-W6LIGHTS) */
   nightTree?: import('./pieces/nightTreePiece.ts').NightTreeLaid;
+  /** roads out and home by the flowers he left (homeFlowers.ts; direct/lay.ts Beat.homeFlowers; pieces/homeFlowersPiece.ts) (DIRECT-68) */
+  homeFlowers?: import('./homeFlowers.ts').HomeRow[];
+  /** the hill's shadow and the great leaves (sunLeaves.ts; direct/lay.ts Beat.sun; pieces/sunPiece.ts) (ENG-W5T) */
+  sun?: import('./pieces/sunPiece.ts').SunLaid;
   /** grandmother's footsteps (tiptoe.ts; direct/lay.ts Beat.tiptoe; pieces/tiptoePiece.ts) (ENG-W6LIGHTS) */
   tiptoe?: import('./tiptoe.ts').TipRow;
   loneChairs?: import('./pieces/chairWallPiece.ts').ChairLaid[];
@@ -370,8 +380,17 @@ export interface GeneratedStage {
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
   /** the great face after the last of them (brow.ts): it ends the level by itself */
   golemBrow?: import('./brow.ts').BrowLaid;
+  /** (ENG-W5T) how far the country behind travels with him (scenery.ts Travel); unset: as everywhere */
+  travel?: import('./scenery.ts').Travel;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
+  /** THE OFFENDED MOTH (moth.ts; pieces/mothPiece.ts runs and draws it; ENG-W5F) */
+  moths?: readonly import('./moth.ts').MothRow[];
+  greatMoth?: import('./moth.ts').GreatMoth;
+  /** what stands over him as he steps into its door, instead of its world's line (engine.ts SHRINE_LINE): at most eight words, in cream */
+  doorSays?: string;
+  /** nothing of its world's own hangs, drifts or shades before the picture (direct/lay.ts DirectLayout.bareAir) (DIRECT-68) */
+  bareAir?: true;
   /** what may grow along its floors (grows.ts): [] nothing; not said: all its world has */
   grows?: readonly string[];
   /** A ROOM WITH ITS OWN LIGHT, its whole view painted by its piece: the world's sky is not drawn under it, and none of its haze, hanging leaves or edge shade is laid over it (7-10: upright they lay brown over the giant and over his one line; DIRECT-65) */

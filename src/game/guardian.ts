@@ -25,7 +25,9 @@ export type GuardSpeaker = 'guardian' | 'Dot' | 'Pokey';
 export interface GuardWord {
   text: string;
   /** `opens`: the round begins; `free`: his first miss of it, that cost nothing; `help`: he gets nowhere; `given`: it is given him; `won`: he has all of it; `end`: with `at`, so long into the end (s) */
-  when: 'opens' | 'free' | 'help' | 'given' | 'won' | 'end';
+  when: 'opens' | 'free' | 'help' | 'given' | 'won' | 'end' | 'cue';
+  /** with `cue`: the round itself says when (GuardTell.cue) */
+  cue?: string;
   /** the round it belongs to (0 first); unset: every one, but said once */
   round?: number;
   at?: number;
@@ -37,6 +39,8 @@ export interface GuardRoundRow {
   start: number; floor: number; faces?: 1 | -1;
   /** the first is where he comes in. `set`: set down there, unseen if the seam is dark; `stays`: he stays where he is, the rule alone turns; `walks`: it lies on his way, and begins when he is at `start` or past it. Unset: `set` */
   comes?: 'set' | 'stays' | 'walks';
+  /** so many to get in this one, and on Easy, where the rounds are not alike. Unset: the row's */
+  need?: number; easyNeed?: number;
   /** the view's room (GeneratedStage.room) */
   room?: { x0: number; x1: number; roams?: true };
 }
@@ -72,12 +76,20 @@ export interface GuardTell {
   got(n?: number): void;
   /** seen, heard, touched, from x. What it cost him: nothing at all while the last one is just past */
   missed(x: number): 'heart' | 'free' | 'nothing';
+  /** now is the moment for the row's words of this name (`when: 'cue'`) */
+  cue(name: string): void;
 }
 /** ONE ROUND'S RULE: all a builder writes of it */
 export interface GuardRound {
   step(dt: number, him: GuardHim, tell: GuardTell): void;
   /** the rule from its beginning (a lost life). What HE has learned he keeps: so what it knows of that, it keeps too */
   again(): void;
+  /** he tapped: a round that has a use for it. Nobody is struck, and no arm goes up */
+  tap?(): void;
+  /** the same tap the moment the finger comes down (a bite must be quick), and that it was a flick after all (StagePiece.tapBegins) */
+  tapBegins?(): void; tapUndone?(): void;
+  /** the time in which it is not played (it opens, it is won, the end): what goes on in the picture all the same */
+  rests?(dt: number, him: GuardHim): void;
   /** so many would be his for doing it right now (the windows glow) */
   readonly glows?: number;
   /** it is given him: what is to be seen of that */
@@ -95,7 +107,8 @@ export interface GuardCount { misses: number; hearts: number; lives: number; giv
 
 export class Guardian {
   i = 0; part: GuardPart = 'waits'; /** s in this part */ t = 0; have = 0; rounds: readonly GuardRound[];
-  readonly need: number;
+  /** so many in each round */
+  readonly needs: readonly number[];
   /** a miss can cost a heart in this play */
   readonly hearts: boolean;
   /** what became of each round, for the tests, the hand and the builder's own numbers */
@@ -105,8 +118,9 @@ export class Guardian {
   private readonly freed = new Set<number>(); private readonly said = new Set<string>(); private readonly heard = new Set<string>(); private waiting: Array<{ word: GuardWord; t: number }> = []; private moments = 0; private lingers = 0; /** he was set down in the dark: it gets light again */ private dawns = false;
   private out: GuardEvent[] = [];
   constructor(readonly row: GuardianRow, readonly easy: boolean, rounds: readonly GuardRound[]) {
-    this.rounds = rounds; this.need = (easy ? row.easyNeed : undefined) ?? row.need; this.hearts = row.hearts !== false && (!easy || !!row.easyHearts); this.count = row.rounds.map(() => ({ misses: 0, hearts: 0, lives: 0, given: false, t: 0 }));
+    this.rounds = rounds; this.needs = row.rounds.map((q) => (easy ? q.easyNeed ?? q.need ?? row.easyNeed : undefined) ?? q.need ?? row.need); this.hearts = row.hearts !== false && (!easy || !!row.easyHearts); this.count = row.rounds.map(() => ({ misses: 0, hearts: 0, lives: 0, given: false, t: 0 }));
   }
+  get need() { return this.needs[this.i]; }
   get round() { return this.rounds[this.i]; }
   get at() { return this.row.rounds[this.i]; }
   private get seam() { return this.row.seam?.secs ?? GUARD.seam; }
@@ -120,6 +134,7 @@ export class Guardian {
   private readonly tell: GuardTell = {
     got: (n = 1) => { if (this.part !== 'plays') return; this.have = Math.min(this.need, this.have + n); this.running = 0; this.stuck = 0; this.out.push({ what: 'got' }); },
     missed: (x) => this.missed(x),
+    cue: (name) => this.speak('cue', (w) => w.cue === name),
   };
   private missed(x: number): 'heart' | 'free' | 'nothing' {
     if (this.part !== 'plays' || this.safe > 0) return 'nothing';
@@ -150,7 +165,7 @@ export class Guardian {
   /** `up`: the level's own card stands before the picture */
   step(dt: number, him: GuardHim, up = false): GuardEvent[] {
     if (this.part === 'waits') { this.t += dt; if (up && this.t < GUARD.waits) return this.take(); this.goes(0, 'stays'); }
-    this.t += dt; this.safe = Math.max(0, this.safe - dt); this.idle = him.thumb ? 0 : this.idle + dt; const C = this.count[this.i];
+    const was = this.part; this.t += dt; this.safe = Math.max(0, this.safe - dt); this.idle = him.thumb ? 0 : this.idle + dt; const C = this.count[this.i];
     if (this.part === 'walks') { const s = this.at.start, f = this.at.faces ?? 1; if ((him.x - s) * f >= 0 && him.grounded) this.goes(this.i, 'stays'); }
     else if (this.part === 'opens') { if (this.t >= GUARD.opens) { this.to('plays'); this.speak('opens'); this.out.push({ what: 'begins' }); } }
     else if (this.part === 'plays') {
@@ -168,6 +183,7 @@ export class Guardian {
       const E = this.row.end; for (; this.moments < E.moments.length && this.t >= E.moments[this.moments][0]; this.moments++) this.out.push({ what: 'moment', name: E.moments[this.moments][1] });
       this.speak('end', (w) => this.t >= (w.at ?? 0)); if (this.t >= E.lasts) { this.to('over'); this.word = null; this.waiting = []; this.out.push({ what: 'wins' }); }
     }
+    if (was !== 'plays') this.round.rests?.(dt, him);
     this.words(dt, up || this.dims > 0 || !!this.round.blind);
     return this.take();
   }
@@ -194,6 +210,8 @@ export interface GuardianCast {
   look?(g: Guardian, him: { x: number; y: number }, view: { readonly w: number; readonly h: number }): import('./stagePiece.types.ts').FocusBox | null;
   /** what is to be heard and felt of it */
   hears?(e: GuardEvent, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
+  /** each step, after the rule: what it does to him or to the stage's floors by its own hand */
+  runs?(host: import('./stagePiece.types.ts').PieceHost, g: Guardian, dt: number): void;
   /** he is drawn by it now, and not as ever */
   hero?(c: CanvasRenderingContext2D, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): boolean;
   /** THE HAND'S: what somebody does who knows the round, this moment (guardianPlay.ts makes a person of it) */

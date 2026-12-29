@@ -83,7 +83,7 @@ export function layout810(_s: Setting): DirectLayout {
     beats: [
       { name: 'come here', x0: 0, x1: W, floors: wood(WOOD_ROW, W, 0, DOWN), monarch: row(WOOD_ROW, 0, DOWN) },
       { name: 'the way over is only there for a sleeper', x0: X2, x1: X2 + W2, floors: [], dreams: dream(TWO, X2, W2), monarch: row(TWO_ROW, X2, 0) },
-      { name: 'be there first', x0: X3, x1: X3 + W3, floors: wood(ROUND_ROW, W3, X3, DOWN), monarch: row(ROUND_ROW, X3, DOWN) },
+      { name: 'be there first', x0: X3, x1: X3 + W3, floors: [...wood(ROUND_ROW, W3, X3, DOWN), block(all + 20, all + 180, 100, 24)], /* (the last: under the shrine nobody sees, behind the wood's far trunk: heldUp.test.ts) */ monarch: row(ROUND_ROW, X3, DOWN) },
     ],
   };
 }
