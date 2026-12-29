@@ -27,7 +27,7 @@ export const RISE = {
   wakes: 0.5, comes: 0.95, lands: 1.4, sleeps: 1.9, beside: 40, back: 24,
   /** ... then the lava goes down, and the whole way he came is there, black */
   opens: 2.3, look: 5.4, /** ... the taller the way, the longer it takes: so fast it goes down at the most (px/s), and then the picture stands (s) */ down: 1150, stands: 1.6, /** ... sideways it may stand up to here (css px): between the hearts and the progress card, under neither */ brow: 14, /** sideways the view moves in for one wall, this far at most (times the usual); so much air over a wall's top step (px), upright and sideways (there the room the frame leaves over it holds his head) */
-  close: 0.62, air: 84, airWide: 81, /** ... and it stands in the middle, under the progress card (it reaches 68 css px down), not under the corners' hearts */ band: 72,
+  close: 0.62, air: 84, airWide: 81, /** ... and it stands in the middle, under the progress card (it reaches 68 css px down), not under the corners' hearts */ band: 72, /** upright: the wall's lowest step (and 44 px) so far down the picture */ foot: 0.7,
 } as const;
 const moved = (r: FlipRow, x: number, y: number): FlipRow => ({ ...r, steps: r.steps.map((q) => ({ x: q.x + x, y: q.y + y })), foot: { x: r.foot.x + x, y: r.foot.y + y }, bed: r.bed + y, ...(r.out ? { out: { x: r.out.x + x, y: r.out.y + y } } : {}), ...(r.show ? { show: { x: r.show.x + x, y: r.show.y + y } } : {}) });
 const ease = (u: number) => u * u * (3 - 2 * u);
@@ -124,7 +124,7 @@ export class FlipPiece implements StagePiece {
     if (r.thrown) { host.toss?.(PLATE.throws); p.jumpsLeft = Math.max(1, p.jumpsLeft); }
     // (the boulder on his road is in the picture with him: an upright phone shows little more than one plate ahead)
     if (r.it && r.it.phase !== 'away' && Math.abs(r.it.x - p.x) < 620) {
-      const b = this.box, wide = host.view.w > host.view.h; b.close = b.band = undefined; b.wide = undefined;
+      const b = this.box, wide = host.view.w > host.view.h; b.close = b.band = b.foot = undefined; b.wide = undefined;
       b.x0 = Math.min(p.x, r.it.x) - 62; b.x1 = Math.max(p.x, r.it.x) + 62; b.y0 = Math.min(p.y, r.row.plates[r.it.at].y) - (wide ? 150 : 260); b.y1 = Math.max(p.y, r.row.plates[r.it.at].y) + 60; host.frame(b); host.focus(b);
     }
     for (const s of r.says.splice(0)) if (s !== 'fell' && s !== 'caught') this.say(s === 'hops' ? 'hop' : s, host);
@@ -201,7 +201,7 @@ export class FlipPiece implements StagePiece {
     if (this.over < RISE.opens) { this.frame(host, this.wall.row); return; }
     const b = this.box, side = FLIP.w / 2 + 16;
     // (all of it, whatever its height: for this once he may be small. It is the picture he takes home; the lead and SCOUT-W7, 12-26)
-    b.x0 = o.x - 76; b.x1 = o.x + 76; b.y0 = o.y - 84; b.y1 = first.foot.y + 60; b.wide = 20; b.far = true; b.close = undefined; b.band = host.view.w > host.view.h ? RISE.brow : undefined;
+    b.x0 = o.x - 76; b.x1 = o.x + 76; b.y0 = o.y - 84; b.y1 = first.foot.y + 60; b.wide = 20; b.far = true; b.close = b.foot = undefined; b.band = host.view.w > host.view.h ? RISE.brow : undefined;
     for (const w of this.walls) for (const q of w.row.steps) { b.x0 = Math.min(b.x0, q.x - side); b.x1 = Math.max(b.x1, q.x + side); }
     // (and his roads beside it, as far out as this screen shows at that height: in the middle, as a map of the day)
     const far = ((b.y1 - b.y0) * 1.16 * host.view.w) / host.view.h - 2 * GIANT_FRAME.padX, x0 = Math.min(b.x0, ...this.roads.flatMap((q) => (q ? q.row.plates.map((a) => a.x - side) : []))), x1 = Math.max(b.x1, ...this.roads.flatMap((q) => (q ? q.row.plates.map((a) => a.x + side) : [])));
@@ -236,6 +236,8 @@ export class FlipPiece implements StagePiece {
     if (y !== Infinity) { b.y0 = Math.min(b.y0, y - 84); b.y1 = Math.max(b.y1, y + 40); b.x0 = Math.min(b.x0, host.player.x - side); b.x1 = Math.max(b.x1, host.player.x + side); }
     // (sideways the wall's height is the picture's: he is not to be tiny in it)
     b.close = wide ? RISE.close : undefined; b.band = wide ? RISE.band : undefined;
+    // (upright the wall stands low in the picture: under it is only lava; the lead, 12-29)
+    b.foot = wide ? undefined : RISE.foot;
     host.frame(b); host.focus(b);
   }
   private say(s: FlipSay, host: PieceHost) {

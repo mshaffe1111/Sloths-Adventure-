@@ -93,10 +93,33 @@ export function paintBoulder(g: G, cold: boolean, wakes: number, turn: number, l
   if (wakes > 0) { const a = g.globalAlpha; g.globalAlpha = a * 0.55 * wakes * wakes; stamp(g, 'ball-hot', -38, -38); g.globalAlpha = a; }
   stamp(g, wakes > 0 ? 'waking' : 'shut', -26, -18);
 }
+const DEEP95: readonly (readonly [number, string])[] = [[0, '#76171b'], [0.26, '#5e131a'], [0.55, '#86241b'], [1, '#ab3a1b']];
+let blob95: HTMLCanvasElement | undefined;
+/** one slow bubble in the deep, drawn once: round, lit from below, a light rim over it */
+function blob(): HTMLCanvasElement {
+  if (blob95) return blob95;
+  const c = blob95 = document.createElement('canvas'); c.width = c.height = 128; const b = c.getContext('2d')!;
+  const d = b.createRadialGradient(64, 84, 6, 64, 64, 58); d.addColorStop(0, '#f08a2c'); d.addColorStop(0.45, '#cf4a1e'); d.addColorStop(1, '#8a1f1b'); b.fillStyle = d; b.beginPath(); b.arc(64, 64, 58, 0, 7); b.fill();
+  b.strokeStyle = 'rgba(255,196,104,.75)'; b.lineWidth = 6; b.lineCap = 'round'; b.beginPath(); b.arc(64, 64, 46, 3.6, 4.7); b.stroke();
+  return c;
+}
+/** what lives in the deep: slow bubbles that come up, grow, and are gone under the bright strip. One about every 90 px */
+function deepLava95(g: G, y: number, x0: number, x1: number, y1: number, t: number): void {
+  const im0 = blob(), a = g.globalAlpha;
+  for (let k = Math.floor(x0 / 90) - 1; k * 90 < x1 + 40; k++) {
+    const r = (k * 0.618034) % 1, q = r < 0 ? r + 1 : r, u = (t * (0.075 + 0.04 * q) + q * 5) % 1, by = y + 470 - 340 * u, s = (13 + 17 * q) * (0.55 + 0.45 * u) * (1 + 0.05 * Math.sin(t * 2.1 + k));
+    if (by - s > y1) continue;
+    g.globalAlpha = a * Math.min(1, u * 6) * Math.min(1, (1 - u) * 7) * 0.8; g.drawImage(im0, k * 90 + 50 * q + 7 * Math.sin(t * 0.7 + k * 2) - s, by - s, 2 * s, 2 * s);
+  }
+  g.globalAlpha = a;
+}
 /** the glowing rock below, its top at y, and the hot air over it */
 export function paintLava95(g: G, y: number, x0: number, x1: number, y1: number, t: number): void {
-  // (its strip is 124 deep under its top; its last red goes on down, and darker)
-  if (y1 > y + 120) { const d = g.createLinearGradient(0, y + 120, 0, y + 420); d.addColorStop(0, '#76171b'); d.addColorStop(1, '#3a0c14'); g.fillStyle = d; g.fillRect(x0, y + 120, x1 - x0, y1 - y - 120); }
+  // (its strip is 124 deep under its top; its last red goes on down, darker, and then it glows from below: upright that is four tenths of the picture, and it lives)
+  if (y1 > y + 120) {
+    const d = g.createLinearGradient(0, y + 120, 0, Math.max(y + 460, y1)); for (const [k, c] of DEEP95) d.addColorStop(k, c); g.fillStyle = d; g.fillRect(x0, y + 120, x1 - x0, y1 - y - 120);
+    if (y1 > y + 170 && x1 - x0 < 1500) deepLava95(g, y, x0, x1, y1, t);
+  }
   drawLavaW9(g, x0, x1, y, Math.max(20, y1 - y), t);
   for (let k = Math.ceil(x0 / 150); k * 150 < x1; k++) { const u = (t * 0.35 + k * 0.618) % 1; drawTrembleW9(g, k * 150 + ((k * 53) % 60), y - 6, u, t); }
 }
