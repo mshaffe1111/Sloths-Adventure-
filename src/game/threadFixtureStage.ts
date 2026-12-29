@@ -622,8 +622,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   sentry: { id: SENTRY_TOY, layout: sentryToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   whoawake: { id: HALL75_TOY, layout: hall75Layout, from: '7-1', cfg: { travel: 'right', asides: false } }, // (DIRECT-63: 7-5 in gray, without its heart)
   lava: { id: LAVA_TOY, layout: lavaToyLayout, from: '7-1', cfg: { asides: false, travel: 'up' } }, // (ENG-W5H: 9-5 in gray)
-  level95: { id: LEVEL_95, layout: level95Layout, from: '9-5', cfg: { asides: false, travel: 'up', objectiveType: 'sprint', goalWords: 'climb to the top', ...WORDS_95 } }, // (ENG-W5H: the whole of 9-5, in gray)
-  'level95-paint': { id: LEVEL_95_PAINT, layout: level95PaintLayout, from: '9-5', cfg: { asides: false, travel: 'up', objectiveType: 'sprint', goalWords: 'climb to the top', ...WORDS_95 } }, // (ENG-W5H: ... in ART-W6's paint)
+  level95: { id: LEVEL_95, layout: level95Layout, from: '9-5', cfg: { asides: false, travel: 'up', objectiveType: 'sprint', goalWords: WORDS_95.end, ...WORDS_95 } }, // (ENG-W5H: the whole of 9-5, in gray)
+  'level95-paint': { id: LEVEL_95_PAINT, layout: level95PaintLayout, from: '9-5', cfg: { asides: false, travel: 'up', objectiveType: 'sprint', goalWords: WORDS_95.end, ...WORDS_95 } }, // (ENG-W5H: ... in ART-W6's paint)
   'lava-paint': { id: LAVA_PAINT_TOY, layout: (q) => lavaPaintLayout(q), from: '9-1', cfg: { asides: false, travel: 'up' } }, // (ART-W6: 9-5 in paint, at noon)
   slab: { id: SLAB_TOY, layout: slabToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   along: { id: ALONG_TOY, layout: alongToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },

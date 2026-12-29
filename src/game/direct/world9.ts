@@ -10,7 +10,7 @@ import type { DirectLevel } from './lay.ts';
 
 import { LEVEL_94_REAL } from './level94.ts'; // (ENG-W9FIRE)
 
-// (9-5's import)
+import { LEVEL_95_REAL } from './level95.ts'; // (ENG-W5H)
 
 // (9-6's import)
 
@@ -29,7 +29,7 @@ export const WORLD_9: readonly DirectLevel[] = [
 
   LEVEL_94_REAL,
 
-  // (9-5: LEVEL_95, here)
+  LEVEL_95_REAL,
 
   // (9-6: LEVEL_96, here)
 

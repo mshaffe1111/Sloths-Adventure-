@@ -465,7 +465,7 @@ export const DOT_HINTS: Record<string, string> = {
   w8_pocket: "Glide by Moonlight. My map! Up the dead tree. Fall long!",
   w8_snail: "Long Swings. Pale one, twice! Let go late. She throws high.",
   w9_note: 'Rising Heat. Often near the bottom, before you start climbing.',
-  w9_keepsake: 'Vent Riding. Every fern counts, so crouch by them all.',
+  w9_keepsake: 'Lava Steps. All the way out on the first road.',
   w9_book: "Pell's Thread. Follow it, and check the ledges too.",
   w9_pocket: "Ash Fields. My envelope corner's out there. Don't read it!",
   w9_snail: 'Ember Canopy. He stays on the ground. Hot feet!',

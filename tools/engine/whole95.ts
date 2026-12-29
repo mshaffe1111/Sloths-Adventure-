@@ -35,7 +35,7 @@ export function play95(s: 'normal' | 'easy', who: Any95, seed: number, o: { tell
       held.push(hand ? hand.next(t) : blind()); const m = held.length > late ? held.shift()! : {};
       if (f.on) {
         r.frame({}); if (f.on && m.flick) f.wall.flick(...m.flick);
-        for (const q of f.log.splice(0)) if (q.what === 'caught' || q.what === 'burn') { const free = f.wall.tries > 0 && f.wall.spared; if (!free) lost++; where.push(`w${f.k + 1}${free ? ' (free)' : ''}`); hand?.lost(t); held.length = 0; }
+        for (const q of f.log.splice(0)) if (q.what === 'caught' || q.what === 'burn') { const free = f.wall.tries > 0 && f.wall.spared; if (!free) lost++; where.push(`w${f.k + 1}${q.what === 'burn' ? 'sank' : ''}${free ? ' (free)' : ''}`); hand?.lost(t); held.length = 0; }
         if (++stuck > 30 * 240) { where.push(`STUCK on wall ${f.k + 1}`); break; }
         continue;
       }

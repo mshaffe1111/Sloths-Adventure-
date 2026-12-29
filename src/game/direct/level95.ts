@@ -8,7 +8,7 @@
  *   road 3   no danger: the valley, petals, two breaths     wall 9   a step short; and it comes to sit beside him
  * A toy till it is whole (threadFixtureStage.ts `level95`): 9-56.
  */
-import type { DirectLayout, Floor, Setting } from './lay.ts';
+import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import { FLIP, type FlipRow } from '../flipStep.ts';
 import type { PlateSpot, RoadRow } from '../plateRoad.ts';
 import { lastWall95, wall95, wallOf, WALLS95 } from './lavaHarness.ts';
@@ -16,7 +16,8 @@ import { lastWall95, wall95, wallOf, WALLS95 } from './lavaHarness.ts';
 export const LEVEL_95 = '9-56';
 /** the same in its paint */
 export const LEVEL_95_PAINT = '9-57';
-export const WORDS_95 = { name: 'Lava Steps', description: 'Whatever gets landed on, flips!' } as const;
+/** its words (W8-PITCH-1, reference/design/v2/w9-words.md): its goal line, the card he starts by, Dot's first line, and what Flicker says where he rests */
+export const WORDS_95 = { name: 'Lava Steps', description: 'Red turns black, black turns red. Climb the tower over the lava.', end: 'turn the tower\u00a0black', tip: 'Whatever gets landed on, flips!', flicker: 'Red. Black. Red. I only come in yellow.' } as const;
 /** the tower's middle; so far to its right the roads begin and end (px); a wall's lowest step stands so far over a road's end, a road's head so far over a wall's top; the lava lies so far under a road */
 export const TOWER95 = { x: 3060, side: 330, over: 205, head: 150, lava: 200, foot: 6200, right: 7060 } as const;
 /** the rock that ends a road: so wide, so high over it that he cannot get up on it from the turn's ledges (px) */
@@ -34,7 +35,7 @@ function row(x: number, y: number, way: 1 | -1, hops: ReadonlyArray<readonly [nu
   for (const [gap, up] of hops) { x += way * gap; y -= up; plates.push({ x: x + (way * FLIP.w) / 2, y, ...more }); x += way * FLIP.w; }
   return { plates, x, y };
 }
-export interface Tower95 { rows: FlipRow[]; floors: Floor[]; petals: Array<{ x: number; floor: number; n: number }>; flags: Array<{ x: number; floor: number }>; hearts: Array<{ x: number; floor: number }>; find: { x: number; floor: number }; top: number;
+export interface Tower95 { rows: FlipRow[]; floors: Floor[]; petals: Array<{ x: number; floor: number; n: number }>; flags: Array<{ x: number; floor: number }>; hearts: Array<{ x: number; floor: number }>; find: { x: number; floor: number }; /** where he may rest, on the last road */ rest: { x: number; floor: number }; top: number;
   /** each road's way, stand by stand, from where he is set down to its lift (for the hands that play it) */
   paths: Stand95[][] }
 export interface Stand95 { x0: number; x1: number; y: number }
@@ -104,7 +105,7 @@ export function tower95(s: Setting): Tower95 {
   const u2 = row(t2.x + 5, t2.y - 2 * STAIR, -1, [[g(160), 30], [g(150), 0], [g(155), 30], [g(195), 10], [g(180), -30], [g(195), 10], [g(160), 30]]);
   up = u2.y - 24;
   rock(Math.max(u2.x - g(140), side + 201), side + 200, up, 90); shelf(up);
-  for (const k of takes) over([lanes[k]], k < 12 && !(k % 2) ? 30 : 52); /* (under a high plate it hangs lower, or that covers it) */ over(u2.plates); lie(t2.x, t2.x + 180, t2.y, 2); turn(t2.x + 215, t2.y - STAIR, t2.x + 60, t2.y - 2 * STAIR); rock(t2.x + 280, t2.x + 280 + END.w, t2.y - END.turn, END.turn + 110);
+  for (const k of takes) over([lanes[k]], 30); /* (low: over them hang the high plates, and later the net) */ over(u2.plates); lie(t2.x, t2.x + 180, t2.y, 2); turn(t2.x + 215, t2.y - STAIR, t2.x + 60, t2.y - 2 * STAIR); rock(t2.x + 280, t2.x + 280 + END.w, t2.y - END.turn, END.turn + 110);
   paths.push([{ x0: side - 47, x1: side + 250, y: r }, ...on(takes.map((k) => lanes[k])), { x0: t2.x, x1: t2.x + 280, y: t2.y }, { x0: t2.x + 160, x1: t2.x + 270, y: t2.y - STAIR }, { x0: t2.x + 5, x1: t2.x + 115, y: t2.y - 2 * STAIR }, ...on(u2.plates), { x0: side - 47, x1: Math.max(side + 200, u2.x - g(140)), y: up }]);
   // (it comes down on the third of them and keeps to those three: he meets it once, and soon)
   const back2 = [2, 1, 0].map((k) => lanes.length + k);
@@ -134,7 +135,7 @@ export function tower95(s: Setting): Tower95 {
   const road3: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: t3.x + 400, plates: [...o3.plates, ...u3.plates] };
   const w7 = at(lastWall95(), X, up - T.over);
   rows.push({ ...w7, road: road3 });
-  return { rows, floors, petals, flags, hearts, find: { x: t1.x + 400, floor: t1.y }, top: w7.out!.y, paths };
+  return { rows, floors, petals, flags, hearts, find: { x: t1.x + 400, floor: t1.y }, rest: { x: side + 300, floor: road3.from!.floor }, top: w7.out!.y, paths };
 }
 
 export function level95Layout(s: Setting): DirectLayout {
@@ -143,9 +144,13 @@ export function level95Layout(s: Setting): DirectLayout {
     width: T.right, height: F + 420, spawn: { x: 150, floor: F }, exit: { x: X, floor: t.top }, endsSelf: true, flagsMet: true, fall: 'heart', gray: true,
     beats: [{
       name: 'the tower', x0: 0, x1: T.right, floors: t.floors, flips: t.rows, petals: t.petals, flags: t.flags, ...(t.hearts.length ? { hearts: t.hearts } : {}),
-      says: [{ x: 0, text: 'Whatever gets landed on, flips!' }],
+      // (World 9's stopwatch, out at the end of the first road; and Flicker, on the last, where nothing hunts him)
+      finds: [{ id: 'w9_keepsake', ...t.find }], fireflies: {}, /* (he rides on the strap) */
+      says: [{ x: 0, text: WORDS_95.tip }, { x: t.rest.x, text: WORDS_95.flicker, story: 'Flicker', band: [t.rest.floor - 130, t.rest.floor + 30], passX: t.rest.x + 420 }],
     }],
   };
 }
 /** ... in World 9's paint, at noon (ART-W6's crustPaint.ts) */
 export const level95PaintLayout = (s: Setting): DirectLayout => { const { gray: _gray, ...l } = level95Layout(s); return { ...l, lean: true as const }; };
+/** 9-5 in its place (world9.ts): the painted one */
+export const LEVEL_95_REAL: DirectLevel = { id: '9-5', layouts: [{ normal: level95PaintLayout('normal'), easy: level95PaintLayout('easy') }] };

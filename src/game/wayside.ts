@@ -296,16 +296,16 @@ export const WAYSIDE: Record<number, WorldWay> = {
     ],
   },
   // heat, a staircase of a volcano, and a lieutenant who keeps dropping his thread
-  // 2 Rising Heat · 3 Ember Canopy · 4 The Drake's Doorstep · 5 Vent Riding · 6 Ash Fields · 7 Lava Steps · 8 Pell's Thread · 9 The Drake's Hoard
+  // 2 Rising Heat · 3 Ember Canopy · 4 The Drake's Doorstep · 5 Lava Steps · 6 Ash Fields · 7 Vent Riding · 8 Pell's Thread · 9 The Drake's Hoard
   9: {
     stages: {
       2: dot('start', 'It\'s hot. I\'m a small bird in a large oven. Somebody should write that down.'),
       3: pokey('half', 'It\'s so hot Dot has stopped glowing and started sweating. I didn\'t know birds could do that.'),
       // (4: none. 9-4 is hand-made, direct/level94.ts: nobody there says "Visitor" now, and Dot speaks only to who is lost, WORDS_94)
-      // (she mothers him, and catches herself: the confession at the foot of the mountain explains it)
-      5: dot('start', 'Leaf up, I didn\'t raise you to wobble. I didn\'t raise you.'),
+      // (5: none. 9-5 is hand-made, direct/level95.ts, and says its own lines itself)
       6: dot('half', 'I\'m not touching the pouch. Look. Hands off. Wings off. I\'m a bird.'),
-      7: pokey('half', 'It\'s boiling out, and I\'d still wear Meeca\'s scarf. All of it. Right now.'),
+      // (she mothers him, and catches herself: the confession at the foot of the mountain explains it)
+      7: dot('start', 'Sit straight. I didn\'t raise you to slouch. I didn\'t raise you.'),
       // (8, Pell's Thread: nobody says a word in it, direct/level98.ts)
       9: talk(
         dot('start', 'Plan for the Drake: you say something dry, I panic, he gets confused. It\'s worked eight times.'),

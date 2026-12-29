@@ -1,0 +1,47 @@
+/** 9-5, Lava Steps, IN ITS PLACE IN THE GAME (direct/level95.ts, direct/world9.ts; ENG-W5H): the painted level under its own number, played to its end; its card, its words, its sky, its stopwatch. How it plays: flipStep.test.ts, plateRoad.test.ts */
+import './headlessDom.ts';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { hand95 } from '../../tools/engine/hand95.ts';
+import { goalInfo } from '../components/hud/goalInfo.ts';
+import { STAGE_CLUES } from '../components/stageClue.ts';
+import { setDifficulty } from './difficulty.ts';
+import { LEVEL_95_REAL, level95PaintLayout, tower95, WORDS_95 } from './direct/level95.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { DOT_LINES } from './dotLinesData.ts';
+import { FIND_BY_ID } from './finds.ts';
+import { validateStage } from './levelCheck.ts';
+import type { FlipPiece } from './pieces/flipPiece.ts';
+import { DT, levelConfig, RealPlay } from './realPlay.ts';
+import { stageBackdropStem } from './stageBackdrops.ts';
+import { generateStage } from './stageGenerator.ts';
+import { STAGE_PLAN } from './stagePlan.ts';
+
+const ID = '9-5', SETS = ['normal', 'easy'] as const;
+const open = (s: 'normal' | 'easy') => { setDifficulty(s); const r = new RealPlay(ID, 1); return { r, f: (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'flip') as unknown as FlipPiece }; };
+for (const s of SETS) test(`${s}: the game lays the painted level, whole, nothing gray and nobody of the old one; the level check has nothing against it; a hand plays it to its end`, { timeout: 120_000 }, () => {
+  assert.equal(DIRECT_LEVELS[ID], LEVEL_95_REAL); const st = generateStage(levelConfig(ID), s);
+  assert.deepEqual([st.gray, st.enemies.length, st.vines.length], [undefined, 0, 0]); assert.equal(st.flips!.length, 9); assert.deepEqual(validateStage(st).errors, []);
+  assert.deepEqual([...new Set(st.collectibles.map((q) => q.type))].sort(), s === 'normal' ? ['find', 'flower', 'heart'] : ['find', 'flower']);
+  assert.deepEqual(JSON.parse(JSON.stringify(LEVEL_95_REAL.layouts[0][s])), JSON.parse(JSON.stringify(level95PaintLayout(s))));
+  const { r, f } = open(s); let won = false, seed = 5; (r.e as unknown as { callbacks: { onVictory: () => void } }).callbacks.onVictory = () => { won = true; }; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const hand = hand95(r.e as unknown as Parameters<typeof hand95>[0], f, tower95(s), 'sure', rnd); let t = 0;
+  for (; t < 420 && !won; t += DT) { const m = hand.next(t); if (f.on) { r.frame({}); if (f.on && m.flick) f.wall.flick(...m.flick); } else r.frame(m.pad ?? {}); }
+  assert.ok(won, `not won after ${t.toFixed(0)} s, at wall ${f.k + 1}`); setDifficulty('normal');
+});
+test('its card, its goal, its map word, its sky; no clock; and 9-7 has what stood here: the two changed places', () => {
+  const c = levelConfig(ID); assert.deepEqual([c.name, c.description, c.timeLimit, c.travel], [WORDS_95.name, WORDS_95.description, 0, 'up']); assert.equal(goalInfo(c).line, `This stage: ${WORDS_95.end}`); assert.deepEqual(c.map, { word: 'Red and black', icon: 'paw' }); assert.equal(stageBackdropStem(ID), 'w9noon');
+  assert.equal(STAGE_CLUES[ID].title, 'Cooled Steps'); assert.equal(STAGE_CLUES['9-7'].title, 'The Mountain Breathes'); assert.equal(STAGE_PLAN[9][6].name, 'Vent Riding');
+  assert.deepEqual(DOT_LINES.filter((q) => q[1] === ID).map((q) => q[5]), [WORDS_95.tip, "It can't bite its own back!", 'It hops after you. Lead it down there.', WORDS_95.flicker]);
+  for (const w of DOT_LINES.filter((q) => q[1] === ID)) assert.ok(w[5]!.split(' ').length <= 8, w[5]!);
+  const said = new Set(LEVEL_95_REAL.layouts[0].normal.beats.flatMap((b) => [...(b.says ?? []).map((q) => q.text), ...(b.flips ?? []).flatMap((q) => (q.tell ? [q.tell.say] : []))])); assert.deepEqual([...said].sort(), DOT_LINES.filter((q) => q[1] === ID).map((q) => q[4]).sort(), 'every line of the level stands in her list, and none that it does not say');
+});
+test("World 9's stopwatch lies out at the end of the first road, past the way up: he crouches there and has it; the hint says so", () => {
+  for (const s of SETS) {
+    const { r } = open(s), T = tower95(s), at = T.find, it = () => (r.e as unknown as { collectibles: Array<{ findId?: string; collected?: boolean; hidden?: boolean }> }).collectibles.find((q) => q.findId === 'w9_keepsake')!; assert.ok(it() && it().hidden);
+    assert.match(FIND_BY_ID.w9_keepsake.hint, /^Lava Steps\..*first road/); const up = T.paths[1].find((q) => q.y < at.floor && q.x0 > T.paths[1][0].x1 + 200 && q.x1 - q.x0 === 120)!; assert.ok(at.x > up.x1 + 60, 'past the ledges he goes up by');
+    Object.assign(r.p, { x: at.x - 60, y: at.floor - 1, vx: 0, vy: 0 }); for (let k = 0; k < 10; k++) r.frame({}); for (let k = 0; k < 60 && r.p.x < at.x - 6; k++) r.frame({ right: true }); for (let k = 0; k < 30; k++) r.frame({});
+    let k = 0; for (; k < 30 * 8 && !it().collected; k++) r.frame({ down: true }); assert.ok(it().collected, `${s}: crouched there ${(k / 30).toFixed(1)} s, at ${r.p.x.toFixed(0)}`);
+  }
+  setDifficulty('normal');
+});

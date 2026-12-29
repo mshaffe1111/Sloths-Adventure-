@@ -6,6 +6,6 @@ import { ToyPage, type Toy } from './ToyPage.tsx';
 const piece = (pieces: ReadonlyArray<{ kind: string }>) => pieces.find((q) => q.kind === 'flip') as unknown as FlipPiece | undefined;
 const TOY: Toy = {
   id: LEVEL_95_PAINT, ways: [['paint', 'In paint'], ['gray', 'In gray']], lay: (way, setting) => (way === 'gray' ? level95Layout : level95PaintLayout)(setting),
-  line: WORDS_95.description, gone: (q) => (piece(q)?.roads[0]?.landed ?? 0) > 1, dot: ["It can't bite its own back!", 'It hops after you. Lead it down there.'],
+  line: WORDS_95.tip, gone: (q) => (piece(q)?.roads[0]?.landed ?? 0) > 1, dot: ["It can't bite its own back!", 'It hops after you. Lead it down there.'],
 };
 export default function App() { return <ToyPage toy={TOY} />; }
