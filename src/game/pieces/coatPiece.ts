@@ -7,7 +7,7 @@ import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '..
 import { sound } from '../audio.ts';
 import { drawCool, drawStoryHim } from '../heatArt.ts';
 import { drawCoated, drawHoldsOut, drawHunter, drawPaw, drawPuddle, drawShorts, drawSplat, drawTired, warmCoat } from '../coatArt.ts';
-import { COAT, COAT_MOMENTS, HELP, HUNTER, PILE, bedOf, mudFrom, newCoatRun, stepCoat, type CoatEvent, type CoatLaid, type CoatRun } from '../mudCoat.ts';
+import { COAT, COAT_MOMENTS, HELP, HUNTER, PILE, bedOf, mudFrom, newCoatRun, stepCoat, type CoatEvent, type CoatLaid, type CoatRun, type HunterRun } from '../mudCoat.ts';
 
 /** the shade beside who sleeps: so far past each end of him (px) */
 const BESIDE = 34;
@@ -90,12 +90,23 @@ export class CoatPiece implements StagePiece {
   /** at the bare wall in his coat: the picture goes back so far that the nearer of the two who beg is in it */
   private shows(host: PieceHost) {
     const p = host.player;
-    // (who sits up on a shelf: in the picture before he gives his coat to the one under it)
-    if (this.run.on) for (let k = 0; k < this.laid.hunters.length; k++) { const h = this.laid.hunters[k], up = p.y - h.y; if (!h.shown || this.run.hunters[k].phase !== 'shy' || up < 60 || up > 320 || Math.abs(p.x - h.x) > COAT.shown) continue; BOX.x0 = Math.min(h.x - 25, p.x - 12); BOX.x1 = Math.max(h.x + 25, p.x + 12); BOX.y0 = h.y - 150; BOX.y1 = Math.max(p.y, h.y) + 30; host.frame(BOX); return; }
+    // (who sits up on a shelf: in the picture before he gives his coat to the one under it, and after, till he sleeps)
+    for (let k = 0; k < this.laid.hunters.length; k++) { const h = this.laid.hunters[k], up = p.y - h.y; if (!h.shown || this.run.hunters[k].phase !== 'shy' || up < 60 || up > 320 || Math.abs(p.x - h.x) > COAT.shown) continue; BOX.x0 = Math.min(h.x - 25, p.x - 12); BOX.x1 = Math.max(h.x + 25, p.x + 12); BOX.y0 = h.y - 150; BOX.y1 = Math.max(p.y, h.y) + 30; host.frame(BOX); return; }
     const i = this.run.hunters.findIndex((h) => h.phase === 'begs' && h.first); if (i < 0) return;
     const h = this.run.hunters[i], y = this.laid.hunters[i].y; if (Math.abs(p.x - h.x) > COAT.begs.seen) return;
     BOX.x0 = Math.min(h.x, p.x) - 44; BOX.x1 = Math.max(h.x, p.x) + 30; BOX.y0 = y - 190; BOX.y1 = y + 40;
     host.frame(BOX);
+  }
+  /** how he is drawn now: who lifts, and has not been understood, shows it (DIRECT-65 took it for a happy cat, twice): paws up over his head, empty, and down again; who has helped his small one points to the mud
+   *  when Pokey waits by him for something that does not come */
+  private asSeen(i: number, host: PieceHost): HunterRun {
+    const h = this.run.hunters[i], row = this.laid.hunters[i], p = host.player, d = Math.abs(p.x - h.x);
+    if (h.phase === 'offers' && !(h.glad >= 0 && h.glad < COAT.over) && this.run.asks === 0 && d < COAT.calls.far && Math.abs(p.y - row.y) < 260) {
+      const u = (h.t % COAT.calls.every) - 0.7, rise = HELP.up - HELP.on; if (u < 0 || u > 1.5) return h;
+      Object.assign(SEEN, h); SEEN.phase = 'lifts'; SEEN.t = HELP.on + rise * Math.min(1, u / 0.45, (1.5 - u) / 0.45); return SEEN;
+    }
+    if (h.phase === 'shy' && h.bides > COAT.bides) { Object.assign(SEEN, h); SEEN.glad = -1; SEEN.sad = COAT.points + h.bides - COAT.bides; return SEEN; }
+    return h;
   }
   /** he holds the coat out */
   private get holds(): boolean { return this.run.on && this.run.hold > COAT.give.shows && this.grounded; }
@@ -122,14 +133,14 @@ export class CoatPiece implements StagePiece {
   stops() { if (this.lifted) return true; const a = this.aside; return (this.run.paw >= 0 && this.run.paw < COAT.paw) || (!!a && a.t > 0 && a.t < (a.held ? COAT.us : COAT.steps)); }
   holdsHim() { return this.stops(); }
   /** (a lost life takes his coat; who sleeps sleeps on, and who is on his way with a coat has brought it) */
-  respawn() { const r = this.run; r.on = false; r.hold = 0; r.at = -1e9; this.aside = null; r.safe = 0; r.paw = -1; this.bump = null; this.flung = 0; r.hunters.forEach((h, i) => { const l0 = this.laid.hunters[i]; if (h.phase === 'sleeps' || h.phase === 'shy') return; if (h.phase === 'follows') { h.phase = 'shy'; h.t = 0; return; } if (h.phase === 'offers' || h.phase === 'lifts') { h.phase = 'offers'; h.t = 0; return; } if (h.phase === 'trots' || (h.phase === 'puts' && l0.pile !== undefined)) { if (h.nth < 0) h.nth = r.hunters.filter((q, k) => q.nth >= 0 && this.laid.hunters[k].pile === l0.pile).length; h.x = l0.pile! - PILE[h.nth].off; h.phase = 'sleeps'; h.t = 0; return; } const l = this.laid.hunters[i]; if (l.gives !== undefined && (h.phase === 'looks' || h.phase === 'brings' || h.phase === 'comes' || (h.phase === 'puts' && !h.given))) { h.given = true; h.x = l.x; h.phase = l.lifts ? 'offers' : 'shy'; } else h.phase = h.phase === 'puts' ? 'sleeps' : 'ash'; h.t = 0; }); }
+  respawn() { const r = this.run; r.on = false; r.hold = 0; r.at = -1e9; this.aside = null; r.safe = 0; r.paw = -1; this.bump = null; this.flung = 0; r.hunters.forEach((h, i) => { const l0 = this.laid.hunters[i]; if (h.phase === 'sleeps' || h.phase === 'shy') return; if (h.phase === 'follows') { h.phase = 'shy'; h.t = 0; return; } if (h.phase === 'offers' || h.phase === 'lifts') { h.phase = 'offers'; h.t = 0; return; } if (l0.goes && (h.phase === 'trots' || h.phase === 'puts')) { h.x = l0.follows![1]; h.phase = 'sleeps'; h.t = 0; return; } if (h.phase === 'trots' || (h.phase === 'puts' && l0.pile !== undefined)) { if (h.nth < 0) h.nth = r.hunters.filter((q, k) => q.nth >= 0 && this.laid.hunters[k].pile === l0.pile).length; h.x = l0.pile! - PILE[h.nth].off; h.phase = 'sleeps'; h.t = 0; return; } const l = this.laid.hunters[i]; if (l.gives !== undefined && (h.phase === 'looks' || h.phase === 'brings' || h.phase === 'comes' || (h.phase === 'puts' && !h.given))) { h.given = true; h.x = l.x; h.phase = l.lifts ? 'offers' : 'shy'; } else h.phase = h.phase === 'puts' ? 'sleeps' : 'ash'; h.t = 0; }); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, L = this.laid, r = this.run, t = host.t, sees = (x: number, y: number) => x > v.x - 200 && x < v.x + v.w + 200 && y > v.y - 60 && y < v.y + v.h + 200;
     if (layer === 'world') {
       for (const q of L.puddles) if (sees(q.x, q.y)) drawPuddle(ctx, q);
       L.hunters.forEach((h, i) => { if (h.gives !== undefined && sees(h.gives, h.y)) drawTired(ctx, h.gives, h.y, r.hunters[i].given, t); });
-      L.hunters.forEach((h, i) => { if (sees(r.hunters[i].x, h.y)) drawHunter(ctx, h, r.hunters[i], t, this.walls[i], host.player.x, r.hunters[i].sad > COAT.points ? mudFrom(L, i, r.hunters[i].x) : null); });
+      L.hunters.forEach((h, i) => { if (sees(r.hunters[i].x, h.y)) { const q = this.asSeen(i, host); drawHunter(ctx, h, q, t, this.walls[i], host.player.x, q.sad > COAT.points ? mudFrom(L, i, q.x) : null); } });
       if (L.paw) { drawPaw(ctx, L.paw.x, L.paw.y, r.paw); if (r.paw >= COAT.plop) drawCool(ctx, CLOUD, t, v.x, v.x + v.w); }
       return;
     }
@@ -144,6 +155,7 @@ export class CoatPiece implements StagePiece {
     return this.run.on && drawCoated(ctx, p, host.t);
   }
 }
+const SEEN = {} as HunterRun;
 const HIM = { x: 0, y: 0, grounded: false, still: false };
 const BOX = { x0: 0, x1: 0, y0: 0, y1: 0 };
 const CLOUD = { kind: 'cloud' as const, x: 0, w: 180, y: 0 };

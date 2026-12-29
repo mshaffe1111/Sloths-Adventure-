@@ -63,7 +63,7 @@ export function coatHand(who, rnd) {
       back = false;
       if (who === 'kind' || who === 'knows') { const w = bigs.find((h) => who === 'kind' || h.lifts) && bigs.find((h) => h.gives !== undefined && !h.given && (h.phase === 'shy' || h.phase === 'follows')); if (w) { kind = true; return Math.abs(w.gives - 40 - s.x) < 20 ? { d: 0 } : leap(go(w.gives - 40)); } }
       if (!free) {
-        const to = bigs.filter((h) => !['puts', 'sleeps'].includes(h.phase) || (h.phase === 'sleeps' && h.follows && h.follows[1] - h.x > 4)), k = (pick[f.y] ??= rnd() < 0.5 ? 0 : 9), h = to[Math.min(k, to.length - 1)];
+        const to = bigs.filter((h) => !['puts', 'trots', 'sleeps'].includes(h.phase) || (h.phase === 'sleeps' && h.follows && h.follows[1] - h.x > 4)), k = (pick[f.y] ??= rnd() < 0.5 ? 0 : 9), h = to[Math.min(k, to.length - 1)];
         if (!h || ['looks', 'brings', 'comes'].includes(h.phase)) return { d: 0 };
         // (who follows: on ahead to the ledge, never so far that he loses sight, and there stand still)
         if (h.follows && h.phase !== 'sleeps' && (h.gives === undefined || h.given)) { if (h.x - s.x > 330) return leap(1); if (s.x - h.x > 330) return h.phase === 'follows' ? { d: 0 } : leap(-1); return s.x < h.follows[1] + 30 ? leap(1) : { d: 0 }; }

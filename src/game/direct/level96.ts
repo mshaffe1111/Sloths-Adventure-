@@ -12,7 +12,7 @@
  *   7  UP TO HIM     he sits up on the ledge: Pokey holds it up to him, he falls asleep up there, and his tail comes down. Then mud up the tail: a greedy one, and one who waits
  *                    under the next ledge
  *   8  FOR SOMEBODY ELSE  the tired little one has it first; and the big one, who has none himself, lifts Pokey up
- *      THE THIRD ONE  the greedy ones first, for they are the stairs; the third coat goes up to the tired one, and the big one up there lifts
+ *      THE THIRD ONE  the greedy ones first, for they are the stairs; up there is mud again, a third one who grabs, a tired one, and a big one who lifts
  *   9  ALL OF IT     mud before a greedy one, and behind him (SCOUT-W7: one way back less); one who follows and has a tired one to think of first; and the ledge
  *  10  up there: a paw, mud on his head, a cloud
  */
@@ -39,13 +39,13 @@ export const PLACES: readonly Place[] = [
   { name: 'where', w: 1300, mud: [230], hot: [[320, 560], [860, 1060]], who: [{ x: 700, who: 'big', left: true, follows: [420, wall(1300)] }], petals: [[960, 60], [1180, 60]] },
   { name: 'let them', w: 1330, rise: PILED, mud: [230], hot: [[320, 660], [780, 1040]], who: [{ x: 570, who: 'small', left: true, pile: true }, { x: 960, who: 'small', left: true, pile: true }], petals: [[570, 195], [765, 60], [960, 195], [1180, 60]] },
   { name: 'past a robber', w: 1500, mud: [230], hot: [[320, 480], [760, 1120]], who: [{ x: 620, who: 'big', left: true, follows: [420, wall(1500)] }, { x: 960, who: 'small', left: true }], petals: [[960, 195], [1240, 60]] },
-  { name: 'two friends', w: 860, heart: 150, mud: [230], hot: [[320, 420]], who: [{ x: 505, who: 'big', left: true, follows: [470, wall(860)] }], deck: { x0: 610, who: [{ x: wall(860), who: 'big', left: true, shown: true }] }, petals: [[680, SHELF + 60]] },
+  { name: 'two friends', w: 860, heart: 150, mud: [230], hot: [[320, 420]], who: [{ x: 505, who: 'big', left: true, follows: [470, wall(860)], goes: true }], deck: { x0: 610, who: [{ x: wall(860), who: 'big', left: true, shown: true }] }, petals: [[560, 150]] },
   { name: 'up to him', w: 760, mud: [230], hot: [[320, 520]], who: [] },
   { name: 'upstairs', w: 900, flag: 205, mud: [], hot: [[290, 640]], who: [{ x: BIG + 2, who: 'big', tail: true }, { x: 390, who: 'small', left: true }, { x: wall(900), who: 'big', left: true }], petals: [[390, 195], [620, 60]] },
   { name: 'for somebody else', w: 860, mud: [230], hot: [[320, 490]], who: [{ x: wall(860), who: 'big', gives: 582, lifts: true, left: true }], petals: [[400, 60]] },
   { name: 'the third one', w: 1040, rise: PILED, mud: [230], hot: [[320, 690]], who: [{ x: 540, who: 'small', left: true, pile: true }, { x: 790, who: 'small', left: true, pile: true }], petals: [[540, 195], [790, 195]] },
-  { name: 'for him', w: 700, heart: 330, mud: [], hot: [[130, 260]], who: [{ x: wall(700), who: 'big', gives: 390, lifts: true, left: true }], petals: [[200, 60]] },
-  { name: 'all of it', w: 1600, mud: [230, 870], hot: [[320, 740], [1300, 1410]], who: [{ x: 540, who: 'small', left: true }, { x: 1230, who: 'big', gives: 1010, follows: [1155, wall(1600)], left: true }], petals: [[540, 195], [1010, 195], [1355, 60], [1480, 60]] },
+  { name: 'for him', w: 980, heart: 145, mud: [230], hot: [[330, 610]], who: [{ x: 540, who: 'small', left: true }, { x: wall(980), who: 'big', gives: 690, lifts: true, left: true }], petals: [[540, 195]] },
+  { name: 'all of it', w: 1740, mud: [230, 870], hot: [[320, 740], [1300, 1410]], who: [{ x: 540, who: 'small', left: true }, { x: 1230, who: 'big', gives: 1010, follows: [1155, wall(1740)], left: true }], petals: [[540, 195], [1010, 195], [1355, 60], [1560, 60]] },
 ];
 const END = { w: 760, paw: 240, exit: 560 };
 const BASE = 600 + PLACES.reduce((n, p) => n + (p.rise ?? UP) + (p.deck ? SHELF : 0), 0);

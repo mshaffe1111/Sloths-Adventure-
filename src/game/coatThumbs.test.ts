@@ -31,15 +31,15 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: from every state of eve
     const mine = T.coat.hunters.map((h, i) => i).filter((i) => { const h = T.coat.hunters[i]; return h.y === f.y || (T.floors[k].deck && h.y === T.floors[k - 1].y) || (T.floors[k + 1].deck && h.y === T.floors[k + 1].y) || (h.tail && Math.abs(h.tail.bottom + 18 - f.y) < 8); });
     type One = [i: number, x: number, how: 'sleeps' | 'given'];
     const each: One[][] = mine.flatMap((i): One[][] => { const h = T.coat.hunters[i]; return [...(h.follows ? [h.follows[0], (h.follows[0] + h.follows[1]) / 2, h.follows[1]] : [h.x]).map((x): One[] => [[i, x, 'sleeps']]), ...(h.gives !== undefined ? [[[i, h.x, 'given'] as One]] : [])]; });
-    for (const state of [[], ...each, mine.map((i): One => [i, T.coat.hunters[i].follows?.[1] ?? T.coat.hunters[i].x, 'sleeps'])]) for (const on of [false, true]) for (const from of [0.12, 0.55, 0.97]) {
-      const r = play(s, 'late', 3, { upTo: k + 1, secs: 45, set: (sim, coat) => {
+    for (const state of [[], ...each, mine.map((i): One => [i, T.coat.hunters[i].follows?.[1] ?? T.coat.hunters[i].x, 'sleeps'])]) for (const on of [false, true]) for (const from of [0.12, 0.55, 0.97]) for (const who of ['late', 'hops']) { // ('hops' runs on to the wall and pushes there: he found the one dead end 'late' never came to, 12-29)
+      const r = play(s, who, 3, { upTo: k + 1, secs: 45, set: (sim, coat) => {
         coat.run.on = on; coat.run.bare = !on;
         for (const [i, x, how] of state) { const h = coat.run.hunters[i], row = T.coat.hunters[i]; if (how === 'given') { h.given = true; h.phase = row.lifts ? 'offers' : 'shy'; continue; } h.phase = 'sleeps'; h.t = 5; h.x = x; h.given = row.gives !== undefined; if (row.pile !== undefined) { h.nth = coat.run.hunters.filter((q, j) => q.nth >= 0 && T.coat.hunters[j].pile === row.pile).length; h.x = row.pile - PILE[h.nth].off; } }
-        sim.stand(f.x0 + (f.x1 - f.x0) * from, f.y);
+        sim.stand(Math.min(f.x1 - 26, f.x0 + (f.x1 - f.x0) * from), f.y); /* (never inside the wall) */
       } });
-      n++; if (r.t > worst) { worst = r.t; where = `${f.name}, ${JSON.stringify(state)}, ${on ? 'in a coat' : 'bare'}, from ${from}`; }
-      calm = Math.max(calm, r.longest); assert.ok(r.longest < 15, `${f.name}, ${JSON.stringify(state)}, from ${from}: ${r.longest.toFixed(0)} s and nothing happened`);
-      assert.ok(r.ok, `${f.name}, ${JSON.stringify(state)}, ${on ? 'in a coat' : 'bare'}, from ${from}: 45 s, and still at ${Math.round(r.x - f.x0)}`);
+      n++; if (r.t > worst) { worst = r.t; where = `${f.name}, ${JSON.stringify(state)}, ${on ? 'in a coat' : 'bare'}, from ${from}, ${who}`; }
+      calm = Math.max(calm, r.longest); assert.ok(r.longest < 15, `${f.name}, ${JSON.stringify(state)}, from ${from}, ${who}, ${on ? 'in a coat' : 'bare'}: ${r.longest.toFixed(0)} s and nothing happened`);
+      assert.ok(r.ok, `${f.name}, ${JSON.stringify(state)}, ${on ? 'in a coat' : 'bare'}, from ${from}, ${who}: 45 s, and still at ${Math.round(r.x - f.x0)}`);
     }
   });
   tc.diagnostic(`${s}: ${n} states, the longest ${worst.toFixed(0)} s: ${where}; never more than ${calm.toFixed(1)} s in which nothing happened`);
