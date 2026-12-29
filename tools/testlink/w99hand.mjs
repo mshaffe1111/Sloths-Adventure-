@@ -32,7 +32,7 @@ export function hand99(e, _way, who, seed) {
       const to = m.places[w.way.to], a = w.way.at;
       // (up, and off the lip the rope hangs from)
       if (w.way.vine && p.grounded && Math.abs(p.y - to.floor) < 6 && p.x < to.x0) { out.right = true; ask = 0; return out; }
-      if (w.way.vine) { if (p.climbing || go(a, 20)) { delete out.left; delete out.right; if (Math.abs(p.y - to.floor) < 6 && p.grounded) ask = 0; else out[to.floor > m.places[w.way.from].floor ? 'down' : 'up'] = true; } return out; }
+      if (w.way.vine) { if (p.climbing || go(a, 36)) { /* (well within its reach: he holds up or down, he does not stand on the spot first) */ delete out.left; delete out.right; if (Math.abs(p.y - to.floor) < 6 && p.grounded) ask = 0; else out[to.floor > m.places[w.way.from].floor ? 'down' : 'up'] = true; } return out; }
       if (w.way.needs === 'stick') {
         // (up, his thumb left there; and he leans at the wall till he is over it)
         if (!up) { if (!go(a, 20)) return out; up = true; low = 0; out.press = out.jump = true; return out; }

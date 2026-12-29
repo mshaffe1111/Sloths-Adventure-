@@ -10,6 +10,7 @@
  *   door   a table for two, a page under a door, and a door with no lock: with empty hands he knocks (visit.ts)
  * Nobody can be locked out and nothing here takes a heart (twoHands.ts, hoardWays.ts plays every order of each room before a thumb does).
  */
+import { CLIMB_CLEAR } from '../vineTop.ts';
 import type { HoardMap, Place, Way } from '../hoardWays.ts';
 import type { HoardRow } from '../twoHands.ts';
 import type { VisitRow } from '../visit.ts';
@@ -116,24 +117,24 @@ function pipe(): Room {
   };
 }
 /** THE SHAFT CARRIES FOR HIM: all three are wanted below; what he puts down on the loose boards is there before him */
-const B4 = { sock: 210, stick: 330, lid: 450, boards: 700, vine: 780, wall: 860, stickIn: 1010, lidIn: 1100, door: 1200, hot: 1300, cool: 1760, up: 1900, top: 1960, hooks: 2110, back: 2200, long: 2300 } as const;
+const B4 = { sock: 210, stick: 330, lid: 450, boards: 700, vine: 780, wall: 860, stickIn: 1010, lidIn: 1100, door: 1200, hot: 1300, cool: 1760, up: 1900, /* (the ledge begins beside its vine: vineTop.ts CLIMB_CLEAR) */ top: 1900 + CLIMB_CLEAR, hooks: 2110, back: 2200, long: 2300 } as const;
 function shaft(): Room {
   const U = 0, V = 1, B = 2, S = 3, C = 4, O = 5, G = B4;
   const places: Place[] = [
     { name: 'up here', x0: 0, x1: G.boards, top: SKY, floor: LEDGE }, { name: 'the loose boards', x0: G.boards, x1: G.wall, top: SKY, floor: LEDGE, sheds: B }, { name: 'below', x0: G.boards - 200, x1: G.door, top: LEDGE + 14, floor: F },
-    { name: 'before the hot floor', x0: G.door, x1: G.hot, top: LEDGE + 14, floor: F }, { name: 'past it', x0: G.cool, x1: G.top, top: LEDGE + 14, floor: F }, { name: 'the hooks', x0: G.up - 60, x1: G.long, top: SKY, floor: LEDGE },
+    { name: 'before the hot floor', x0: G.door, x1: G.hot, top: LEDGE + 14, floor: F }, { name: 'past it', x0: G.cool, x1: G.top, top: LEDGE + 14, floor: F }, { name: 'the hooks', x0: G.top, x1: G.long, top: SKY, floor: LEDGE },
   ];
   const ways: Way[] = [
     { from: U, to: V, at: G.boards - 20 }, { from: V, to: U, at: G.boards + 20 }, { from: V, to: B, vine: true, at: G.vine }, { from: B, to: V, vine: true, at: G.vine }, { from: B, to: S, open: 0, at: G.door - 40 }, { from: S, to: B, open: 0, at: G.door + 40 },
     { from: S, to: C, needs: 'sock', at: G.hot - 40 }, { from: C, to: S, needs: 'sock', at: G.cool + 40 }, { from: C, to: O, vine: true, at: G.up },
   ];
   return {
-    long: G.long, climbs: [{ x: G.vine, top: LEDGE, bottom: F }, { x: G.up, top: LEDGE, bottom: F }], petals: [[120, LEDGE], [580, LEDGE], [780, F - 110], [900, F], [1250, F], [1450, F - 60], [1620, F - 60], [1820, F], [1900, F - 120], [2030, LEDGE]],
+    long: G.long, climbs: [{ x: G.vine, top: LEDGE, bottom: F }, { x: G.up, top: LEDGE + 14, bottom: F }], petals: [[120, LEDGE], [580, LEDGE], [780, F - 110], [900, F], [1250, F], [1450, F - 60], [1620, F - 60], [1820, F], [1900, F - 120], [2030, LEDGE]],
     floors: [
       { x0: 0, x1: G.top, y: F, style }, solid(0, G.boards - 200, LEDGE, DEEP - LEDGE), { x0: G.boards - 200, x1: G.boards, y: LEDGE, style, thin: 24, roof: true }, solid(G.boards, G.wall, LEDGE, 14),
       // (a wall over the way on: down is the way)
       solid(G.wall, G.wall + 22, SKY, LEDGE + 14 - SKY), { x0: G.wall, x1: G.up - 60, y: LEDGE, style, thin: 24, roof: true }, solid(G.door - 10, G.door + 10, LEDGE + 24, F - 150 - LEDGE - 24),
-      solid(G.up - 60, G.top, LEDGE, 14), solid(G.top, G.long, LEDGE, DEEP - LEDGE),
+      solid(G.top, G.long, LEDGE, DEEP - LEDGE),
     ],
     hoard: {
       things: [{ kind: 'sock', x: G.sock, floor: LEDGE }, { kind: 'stick', x: G.stick, floor: LEDGE }, { kind: 'lid', x: G.lid, floor: LEDGE }],
