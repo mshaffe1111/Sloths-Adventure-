@@ -4,7 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
 import { LEVEL_94, level94Layout, stands94 } from './direct/level94.ts';
-import { ROAD, startsAt } from './lampRoad.ts';
+import { fireAsks } from './fireLine.ts';
+import { ROAD, startsAt, wantOf } from './lampRoad.ts';
 import { LampRoadPiece } from './pieces/lampRoadPiece.ts';
 
 type Setting = 'normal' | 'easy'; type How = 'right' | 'left' | 'stands' | 'taps';
@@ -24,4 +25,23 @@ test('FROM TWENTY PLACES IN EACH, holding right, holding left, only tapping, onl
 });
 test('THE FIRST FROM BEHIND HIM IS FREE ONCE: on Normal the next that has him costs a heart, as everywhere; on Easy none ever does', () => {
   const n = there('normal', 5, 4400, 'right'); assert.equal(n.free, 1, JSON.stringify(n)); assert.ok(n.hits >= 4 && n.hearts === n.hits - 1, JSON.stringify(n)); const e = there('easy', 5, 4400, 'right'); assert.equal(e.hearts, 0); assert.ok(e.hits >= 4);
+});
+/** he answers only what comes from before him (READ-1's hand, 12-29), from x on */
+function front(set: Setting, k: number, x: number): { secs: number; done: boolean; hearts: number; said: string[]; backs: number[]; at: number[] } {
+  const r = chairToy(LEVEL_94, level94Layout, set), R = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'lampRoad') as unknown as LampRoadPiece, s = stands94(set)[k], e = r.e as unknown as { guide(text: string, ...more: unknown[]): unknown; currentStage: { collectibles: Array<{ type: string; collected?: boolean }> } }, guide = e.guide.bind(e), said: string[] = [], at: number[] = []; e.guide = (text, ...more) => { if (text === s.warns) { said.push(text); at.push(R.fires.log.filter((q) => q.what === 'touch').length); } return guide(text, ...more); };
+  r.safe = false; for (const c of e.currentStage.collectibles) if (c.type === 'heart') c.collected = true; for (let j = 0; j < k; j++) { R.runs[j].done = true; R.runs[j].lit.fill(0); } (R as unknown as { shownEnd: number }).shownEnd = s.edge; r.stand(x, s.floor); let n = 0, hop = -99, hearts = 0;
+  while (!R.runs[k].done && n++ < 30 * 60) {
+    const p = r.p, a = fireAsks(R.fires.list.filter((q) => q.vx < 0), { x: p.x, y: p.y, vx: 0, grounded: p.grounded, ducking: p.ducking }, 0.3), w = s.copies && R.ready && !R.fires.list.length && !R.runs[k].queue.length ? wantOf(s, R.runs[k]) : null; if (p.grounded && n - hop > 26 && (a?.act === 'hop' || w === 'low')) hop = n;
+    r.frame({ right: x > s.x0 + 100, press: hop === n, jump: n - hop < 5, down: a?.act === 'duck' || w === 'high' }); hearts += Math.max(0, 5 - r.p.hp); r.p.hp = 5; r.died = false;
+  }
+  return { secs: n / 30, done: R.runs[k].done, hearts, said, backs: R.runs.map((q) => q.backs), at };
+}
+test('WHO ANSWERS ONLY WHAT COMES FROM BEFORE HIM is told, and is out in under 30 s with two hearts gone at the most, from either edge of either room (READ-1: a life, 34 to 47 s, and not a word): after the second from behind Dot says it, and from then on each of them flies on off him to its lamp; planted: without that he is not out in a minute, and nobody says a thing', () => {
+  for (const [set, k, s] of ROOMS) for (const x of [startsAt(s)[1], s.edge - ROAD.hold - 4]) { const q = front(set, k, x), name = `${set}, stand ${k}, from ${x}: ${JSON.stringify(q)}`; assert.ok(q.done && q.secs < 30, name); assert.ok(q.hearts <= (set === 'easy' ? 0 : 2), name); assert.equal(q.said.length, 1, name); assert.ok(q.at[0] <= 4 && q.said[0].split(/\s+/).length <= 8, name); }
+  const B = ROAD.backs as { hits: number }, was = B.hits; B.hits = 99; try { const q = front('normal', 5, 4400); assert.ok(!q.done && !q.said.length, JSON.stringify(q)); } finally { B.hits = was; }
+});
+test('three times she says it, and no more; and who does nothing at all is not carried through on Normal: those from before him are his own', () => {
+  const r = chairToy(LEVEL_94, level94Layout, 'normal'), R = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'lampRoad') as unknown as LampRoadPiece, host = (r.e as unknown as { pieceHost: { t: number; player: unknown; help(t: string, o: { key: string }): void } }).pieceHost, keys: string[] = [], s = stands94('normal')[5], run = R.runs[5]; for (let j = 0; j < 5; j++) R.runs[j].done = true; r.stand(4400, s.floor);
+  const hit = R as unknown as { fromBehind(n: unknown, q: unknown, host: unknown): void }; const h = Object.assign(Object.create(host), { help: (_: string, o: { key: string }) => keys.push(o.key) }); for (let i = 0; i < 12; i++) hit.fromBehind({ s, r: run, i: 5 }, { x: 4400, spec: { kind: 'low', y: s.floor } }, h); assert.equal(keys.length, ROAD.backs.says); assert.equal(new Set(keys).size, 3, 'each its own, or it is said once');
+  const q = there('normal', 5, 4400, 'stands', 60); assert.ok(q.hits > 8 && q.longest < 15);
 });

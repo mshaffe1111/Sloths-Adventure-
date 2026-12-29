@@ -781,3 +781,19 @@ Checked on it: the ember, stick, row and blind-thumb tests, no red; tsc 0; gener
 READ-2 on 9c4cbd204: the 24 px hop gone (hit only 0.02 s before), the slips gone, the order of a row reads both ways up.
 Checked on it: 67 tests of embers, insects, rows and blind thumb, no red; tsc 0; generalitycheck PASS; draw check 9-58 PASS; by touch sideways: child 149.1 s, matt slow on Easy 159.7 s, no heart lost. Upright not played again.
 
+# 9-4, the rooms dark on both sides, after READ-1 (Tue 12-29, 12:30 PM), a161d295302f9bebd620672700c0bf650a784471
+
+**Found by READ-1 at x 4,408 and x 9,018:** whoever holds right stands at the end of the light, one ball after the other bursts on his back, nothing changes: 32 s for an ordinary hand, minutes for one that hops blindly.
+**Why, three things:** he looked back only while the thumb was off; the first ball there was free every time (12 to 14 hits a minute, no heart); on one px (x 4,210, x 8,810) the room began neither by itself nor for one who stood still.
+**Now:** he looks where the next one comes from, from its first glow till it is by, thumb on right or not, and back for 0.9 s where one had him (`94-28`, `94-29`; only how he is drawn). Free once on Normal, then a heart each. The rooms begin on that px. darkRooms.test.ts is the lead's law: twenty starts in each, holding right, holding left, only tapping, only standing, both settings: something new within 15 s (about 12 measured).
+**"Something new" for who does nothing** is a bowl that flares and goes out: on Normal nothing plays itself (the lead, 12-27).
+**x 7,836, where the lead's never hand "stood" 8.9 s (8.7 s in my play):** it did not stand there. Its finger lay unmoved on right while he was at the end of the light on the stair (x about 7,708), one ball every 5 to 6 s, and moved first at the next step, x 7,836: the player names that place.
+**By touch on the page:** child sideways 142.0 s, no heart; never upright 193.6 s, four hearts (x 1,948 twice, x 4,408 twice), at the door.
+**9-3:** she does not wince while her heart is before her face (READ-1).
+**Checked:** draw checks 9-55 and 9-58 PASS; tsc 0; generalitycheck PASS; the tests of these pieces, no red. **Not checked:** the lock again (no layout changed), a real phone, the whole list.
+**Noted, not done (READ-1):** the eyes in the dark are seen 0.7 s at the edge, half cut off upright: longer and further in; the paper wisps of smoke; the black legs in the sky.
+
+**After READ-1's second reading and the lead's word (054a7b2f8d4561f990baa7cf590a81bef8a2831d):** who answered only what came from before him lost a life in the first dark room, without a word. Now, after the second from behind that has him in one room, Dot says "Behind you! They come from there, too.", again after two more, three times at the most; and from the second on each of them flies on off him to its lamp, which burns. Those from before him stay his own. In the engine, from either edge: room 1 out in 21 s with two hearts gone (a life, 34 to 47 s before, READ-1), room 2 in 14 s with two; Easy 18 s, none. Of 40 hands that hold right and hop (or hop and duck) blindly none is at 9-4's door. Child, late and Matt's thumb: no heart, times as before. Seen on the page, `94-30`, `94-31`. darkRooms.test.ts asks for all of it, planted.
+`w9-join.patch` has one more line for Dot's list (`say.9-4.behind`) and the test that counts them; with it directLevel94, helpVoice, storyStyle, dotLines, helpRung, playerText, wayside, tips: no red.
+**Not checked:** a real phone; the draw check and the lock again (nothing new is drawn, no layout changed); the whole list.
+
