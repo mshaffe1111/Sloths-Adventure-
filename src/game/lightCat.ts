@@ -35,7 +35,7 @@ export const CAT = {
   /** under a dark mushroom with the light in his hands, for so long, he is what the cat leaps at (s) */ lure: 1.2,
   /** he has not moved and not tapped for so long: nobody plays (s). Longer than the longest wait for one pounce */ idle: 8,
   /** so often under his paw in one round, and from then on it costs nothing */ knows: 2,
-  /** lying flat, his paw comes down on the last of it (s); and so long after that his collar comes off */ pat: 2.7, falls: 1.5,
+  /** lying flat, his paw comes down on the last of it (s); and so long after that his collar comes off; and he purrs, from so long after it on, a breath every so often */ pat: 2.7, falls: 1.5, purrs: { from: 2.2, each: 2 },
   normal: { wiggle: 1.2, first: 1.7, under: 0.5, puzzled: 1.1, slower: 0.35, /** he looks at who holds the light, after so long; and for so long (s) */ holds: 4.5, eyes: 2, washes: 1.8, looks: 0.75, still: 0.7, aim: 70, helped: 160 },
   easy: { wiggle: 2, first: 2.2, under: 0.5, puzzled: 1.1, slower: 0.35, holds: 7, eyes: 2.4, washes: 2.8, looks: 0.5, still: 0.5, aim: 110, helped: 300 },
 } as const;

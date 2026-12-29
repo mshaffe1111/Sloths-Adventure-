@@ -8,7 +8,7 @@ import { CAT_EYES, CAT_HALL_URL, CAT_PARTS, LIGHT_CAT_URL, type CatPart } from '
 
 type C = CanvasRenderingContext2D;
 type Part = keyof typeof CAT_PARTS;
-const K = { ink: '#0d0e1b', fur: '#454d72', furLow: '#353b59', mark: '#2c3150', back: '#141830', heart: '#fffde2', warm: '#ffce5c' };
+const K = { ink: '#0d0e1b', fur: '#454d72', furLow: '#353b59', mark: '#2c3150', cold: '#9ec8ee', back: '#141830', heart: '#fffde2', warm: '#ffce5c' };
 const PIC: Record<'cat' | 'hall', { im: HTMLImageElement | null; ready: boolean }> = { cat: { im: null, ready: false }, hall: { im: null, ready: false } };
 /** asked for, and there: both pictures */
 export function loadCatArt(): boolean {
@@ -127,7 +127,7 @@ export function drawCat(c: C, H: CatHall, t: number) {
   { const cs = Math.cos(E.turn), sn = Math.sin(E.turn); E.mouth = { x: H.x + H.d * (AT + 76 * cs - 54 * sn), y: F - H.h + E.y + 76 * sn + 54 * cs }; }
   // his tail, and its tip has a mind of its own
   const tx = AT + b.tail![0], ty = b.tail![1] * s, w = P.tail; c.beginPath(); c.moveTo(tx + 5, ty); if (flat) c.bezierCurveTo(tx - 34, ty + 14, tx - 62, Math.min(-7, ty + 40), tx - 88, Math.min(-8, ty + 34) - 24 * Math.max(0, w)); else if (B.b === 'sit') c.bezierCurveTo(tx - 26, -5, tx - 54, -7, tx - 74 + 7 * w, -18 - 14 * w); else if (air) c.bezierCurveTo(tx - 50, ty - 4, tx - 86, ty + 18, tx - 118, ty + 60 + 20 * w); else c.bezierCurveTo(tx - 52, ty + 14, tx - 62 + 10 * w, ty - 42, tx - 44 + 30 * w, ty - 70 - 6 * w);
-  c.strokeStyle = K.ink; c.lineWidth = 16; c.stroke(); c.strokeStyle = K.furLow; c.lineWidth = 12.4; c.stroke(); c.save(); c.translate(-0.8, -1.4); c.strokeStyle = K.fur; c.lineWidth = 7; c.stroke(); c.restore(); /* (his rings, down to the tip) */ c.lineCap = 'butt'; c.strokeStyle = K.mark; c.lineWidth = 11.6; c.setLineDash([4.5, 11]); c.lineDashOffset = -9; c.stroke(); c.setLineDash([]); c.lineDashOffset = 0; c.lineCap = 'round';
+  c.save(); c.translate(0, -2.1); c.strokeStyle = K.cold; c.lineWidth = 16; c.stroke(); c.restore(); c.strokeStyle = K.ink; c.lineWidth = 16; c.stroke(); c.strokeStyle = K.furLow; c.lineWidth = 12.4; c.stroke(); c.save(); c.translate(-0.8, -1.4); c.strokeStyle = K.fur; c.lineWidth = 7; c.stroke(); c.restore(); /* (his rings, down to the tip) */ c.lineCap = 'butt'; c.strokeStyle = K.mark; c.lineWidth = 11.6; c.setLineDash([4.5, 11]); c.lineDashOffset = -9; c.stroke(); c.setLineDash([]); c.lineDashOffset = 0; c.lineCap = 'round';
   // (as he wiggles his feet stay, and his behind goes)
   c.save(); c.transform(1, 0, -sway, 1, 0, 0); c.scale(1, s); c.translate(AT, 0); part(c, B.b); c.restore();
   // the paw he has up: over what is under it, or after the light, behind his face; at his mouth, before it

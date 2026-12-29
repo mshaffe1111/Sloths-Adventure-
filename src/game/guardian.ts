@@ -220,6 +220,8 @@ export interface GuardianCast {
   mouth(g: Guardian): { x: number; y: number; head?: { x0: number; x1: number; y: number } };
   /** what the view keeps in, each step; null: the level's own view */
   look?(g: Guardian, him: { x: number; y: number }, view: { readonly w: number; readonly h: number }): import('./stagePiece.types.ts').FocusBox | null;
+  /** once every step, in every part of it: for what only the host can do with him, or what is to be heard in between */
+  runs?(host: import('./stagePiece.types.ts').PieceHost, g: Guardian, dt: number): void;
   /** what is to be heard and felt of it */
   hears?(e: GuardEvent, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
   /** he is drawn by it now, and not as ever */

@@ -71,8 +71,18 @@ def ear_part(back):
 def paw_part():
     """his arm with the paw from below (swat3_008): from the elbow, at its left, to the paw"""
     a=np.asarray(cut('swat3_008')).astype(np.float32).copy(); a[...,3]*=poly(a.shape,[(392,94),(440,92),(486,90),(486,150),(436,150),(392,138)])/255.; a=a[84:154,386:486]; return shade(edge(big(fur(grey(np.pad(a,((3,3),(3,3),(0,0)))),gain=1.8,mix=.7)),soft=3))
+COLD=(158,200,238)
+def rim(b,k,wide=2.1,p=4):
+    """the shaft of light behind him: a thin cold line over his ink wherever nothing of him is above it, and a breath of it in the fur below. Dark cat on dark rock (the lead, 12-29)"""
+    b=np.pad(b,((p*U,0),(2*U,2*U),(0,0))); a=b[...,3]/255; n=wide/k*U; up=lambda j:np.vstack([a[j:],np.zeros((j,a.shape[1]),np.float32)]) if j else a
+    m=np.max([up(max(1,round(n*q))) for q in (.25,.5,.75,1)],0); m=np.maximum(m,np.max([np.roll(up(max(1,round(n*.6))),s,1) for s in (round(n*.5),-round(n*.5))],0)); sky=np.maximum.accumulate(a>.5,0); m=np.clip(m-a,0,1)*(~sky); m=cv2.GaussianBlur(m.astype(np.float32),(0,0),U*.12/k+.6)
+    row=np.where(sky.any(0),sky.argmax(0),10**6); d=(np.arange(a.shape[0])[:,None]-row[None])/U*k; inn=np.where(d>2.2,np.exp(-np.maximum(d-2.2,0)/5.5),0)*.34*a; inn=cv2.GaussianBlur(inn.astype(np.float32),(0,0),U*.5)[...,None]; c=np.array(COLD,np.float32)
+    b[...,:3]=np.minimum(b[...,:3]*(1-inn*.6)+c*inn*b[...,3:]/255,b[...,3:]); o=m[...,None]*.92; return np.dstack([c*o,o*255])*(1-b[...,3:]/255)+b
 def main():
-    items=[]; put=lambda name,b,k,at,more={}: items.append((name,shrink(b,k),k,at,more))
+    items=[]; lit=lambda v:(v[0]+2,v[1]+4)
+    def put(name,b,k,at,more={}):
+        if name!='paw': b=rim(b,k); at=lit(at); more={q:lit(v) for q,v in more.items()}
+        items.append((name,shrink(b,k),k,at,more))
     for name,(n,q) in B.items():
         b=part(n,q); k=q['k']; ys=np.where(b[...,3].max(1)>120)[0]; g=ys[-1]/U; put(name,b,k,(q['neck'][0]+4,g),{'neck':(q['neck'][0]+4,q['neck'][1]+4),'tail':(q['base'][0]+4,q['base'][1]+4)})
     # he sits: the freed jaguar's own body

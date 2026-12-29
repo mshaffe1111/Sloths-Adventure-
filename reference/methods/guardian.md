@@ -23,3 +23,4 @@ The frame is `src/game/guardian.ts`; its header says what it does and why. The g
 
 **The help line again** (`GuardianRow.helpAgain: true`; the lead for S-1, 12-29): while he still does not do it, after three more misses or 20 s without getting on, three times at most a round. Unset: once a round, as before.
 **A short push is no tap** (12-29): a touch that turns him round was for turning; it throws, taps or answers nothing.
+**Every step** (`GuardianCast.runs(host, g, dt)`, as W8-PITCH-2 named it, 12-29): for what only the host can do, and for what is heard between the events (the cat's landing, his purr).
