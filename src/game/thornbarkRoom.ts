@@ -17,6 +17,7 @@ export const ROOM = {
   /** the hedge falls to straw, and the thorns stand up over the old roots (s) */ falls: 1.1,
   /** the arm, or a thorn, carries him off: so long (s), and so high an arc (px) */ carries: 0.42, arc: 46,
   /** the end (s): the last thorn is seen; he goes to the paw; has hold of it; it comes out; it is quiet */ end: { goes: 2.6, pulls: 3.8, plop: 5.2, hums: [6.4, 7, 7.6], lasts: 9.6 },
+  /** a touch shorter than this that was no hop is a bite, however it slid (s) */ slips: 0.4,
   /** he stands still by the roots so long with nothing red, and he hums two notes and breaks off (s) */ hums: 3,
 } as const;
 const some = (n: number) => { const q = Math.sin(n * 91.7) * 43758.5; return q - Math.floor(q); };
@@ -44,7 +45,8 @@ export class ThornbarkRoom {
   /** the end scene, s in it, or -1 */
   end = -1; /** notes hummed: since each (s) */ readonly notes: Array<{ t: number; i: number }> = [];
   private quiet = 0;
-  private asked = 0; private early = false; /** the finger slid as it landed: if he jumps now it was a flick, and the bite never was; else it was a tap that slipped (s left to know) */ private slid = 0; private tops: Array<readonly [Platform, number, number]> | null = null; private grown = false;
+  private asked = 0; private early = false; /** the finger slid as it landed: if he jumps now it was a flick, and the bite never was; else it was a tap that slipped (s left to know) */ private slid = 0; private kept = 0;
+  /** the touch that is on the glass: how long (s), and whether it was a tap or a hop by now. A short one that was neither has slipped as it landed: a bite too */ private touch = -1; private tapped = false; private hopped = false; private tops: Array<readonly [Platform, number, number]> | null = null; private grown = false;
   constructor(readonly row: ThornbarkRow, readonly easy: boolean) { this.it = new ThornHedge(row.hedge, easy); this.lash = new ThornLash(row.lash, easy); this.shown = this.it.depth.map(() => 0); }
   note(what: string, cue?: Cue) { this.log.push({ t: +this.t.toFixed(2), what }); if (cue) this.cues.push(cue); }
 
@@ -60,10 +62,10 @@ export class ThornbarkRoom {
 
   /** how far right he may go, his feet at y */
   stop(y: number): number { const R = this.row.hedge, end = R.x + R.deep * R.bite[0]; return this.round === 2 ? this.row.lash.to - ROOM.half : Math.min(this.it.stop(y, ROOM.half), end - ROOM.half); }
-  begins() { this.asked = HEDGE.chews + 0.1; this.early = true; }
-  taps() { if (!this.early) this.asked = HEDGE.chews + 0.1; this.early = false; }
+  begins() { this.tapped = true; /* (the same finger, that slid and was a tap after all: it has bitten) */ if (this.kept > 0) { this.kept = 0; this.early = true; return; } this.asked = HEDGE.chews + 0.1; this.early = true; }
+  taps() { this.tapped = true; if (!this.early) this.asked = HEDGE.chews + 0.1; this.early = false; }
   undone() {
-    if (!this.early) return; this.early = false; this.slid = 0.14;
+    if (!this.early) return; this.early = false; this.slid = 0.14; this.kept = 0.34;
   }
   private flicked() {
     this.slid = 0; this.asked = 0;
@@ -90,7 +92,7 @@ export class ThornbarkRoom {
     if (this.fallen > 0) { this.fallen = Math.min(1, this.fallen + dt / ROOM.falls); this.risen = Math.min(1, this.risen + dt / ROOM.falls); }
     if (this.carry && (this.carry.t += dt) > ROOM.carries) { this.carry = null; this.cues.push('lands'); }
     if (this.end >= 0) { this.ends(dt); return; }
-    if (this.slid > 0) { this.slid -= dt; if (!h.grounded && h.vy < 0) this.flicked(); }
+    this.kept = Math.max(0, this.kept - dt); if (this.slid > 0) { this.slid -= dt; if (!h.grounded && h.vy < 0) this.flicked(); }
     if (tell && this.asked > 0 && !this.carry) this.bites(h);
     if (this.round < 2) this.hedge(dt, h, tell); else if (tell) this.thorns(dt, h, tell);
     // (he stands quite still by the old roots, and nothing is red: Thornbark hums two notes of her song and breaks off; the third time it is three)
@@ -154,14 +156,22 @@ export class ThornbarkRoom {
     const u = Math.min(1, c.t / ROOM.carries); p.x = c.x + (c.to - c.x) * (1 - (1 - u) ** 1.6); p.y = c.y + (F - c.y) * u - ROOM.arc * Math.sin(Math.PI * u); p.vx = 0; p.vy = 0; p.grounded = u >= 1; return true;
   }
 
+  /** a tap is meant for what is there to bite: he turns to it. False: nothing is */
+  private turns(p: { x: number; y: number; facing: number }): boolean {
+    const L = this.lash; if (this.round === 2) { const f = L.mood === 'last' || p.x > L.at - 20 ? -1 : p.facing; if (!L.near(p.x, p.y, f)) return false; p.facing = f; } else { if (!this.it.near(p.x, p.y, 1, HEDGE.steps)) return false; p.facing = 1; }
+    return true;
+  }
   /** what stands stops him; a bite takes him a step in; the tops of what is left under a high hole hold him */
   runs(host: PieceHost, dt: number) {
     const p = host.player, it = this.it, R = this.row.hedge;
     for (let r = 0; r < this.shown.length; r++) this.shown[r] = it.depth[r] > this.shown[r] ? it.depth[r] : Math.max(it.depth[r], this.shown[r] - dt / 0.14);
     if (!this.tops) this.tops = host.platforms.filter((q) => q.art === 'kit' && q.x >= R.x - 1 && q.x < R.x + R.deep * R.bite[0] && q.y < R.floor - 1).map((q) => [q as Platform, Math.round((R.floor - q.y) / R.bite[1]), Math.round((q.x - R.x) / R.bite[0])] as const);
     for (const [q, r, c] of this.tops) q.broken = this.round === 2 || !!this.fallen || !(it.depth[r] > c && it.depth[r - 1] <= c);
+    const G = host.glass?.(); if (G?.on) { if (this.touch < 0) { this.touch = 0; this.tapped = this.hopped = false; } this.touch += dt; if (!p.grounded) this.hopped = true; }
+    else if (this.touch >= 0) { if (this.touch < ROOM.slips && !this.tapped && !this.hopped && !this.carry && this.end < 0 && !(this.round < 2 && this.it.shut) && this.turns(p)) this.asked = HEDGE.chews + 0.1; this.touch = -1; }
     if (this.end >= 0) { p.facing = this.end < ROOM.end.goes ? 1 : p.x > this.paw - 44 + 8 && this.end < ROOM.end.pulls ? -1 : 1; return; }
     if (this.carry) return;
+    if (this.asked > 0) this.turns(p);
     const stop = this.stop(p.y); if (p.x > stop) { p.x = Math.max(stop, p.x - 330 * dt - Math.max(0, p.vx * dt)); if (p.vx > 0) p.vx = 0; }
     // (the thorns stand over the roots now: he comes up against them, and that is all)
     const from = this.row.lash.from + 26; if (this.round === 2 && this.risen > 0.3 && p.x < from) { p.x = Math.min(from, p.x + 400 * dt); if (p.vx < 0) p.vx = 0; }

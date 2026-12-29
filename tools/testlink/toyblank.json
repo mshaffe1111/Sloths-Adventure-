@@ -490,6 +490,26 @@
     "flora/flowers-atlas.webp",
     "flora/plants-atlas.webp"
    ]
+  },
+  "thorns": {
+   "the gray toy stands in World 7's place: its wood, ground, bough kit and gate are drawn flat instead (pieces/grayPiece.ts)": [
+    "backdrops/w7-far.webp",
+    "backdrops/w7-mid.webp",
+    "backdrops/w7-near.webp",
+    "backdrops/w7-sky.webp",
+    "ground/w7.webp",
+    "kits/w7.webp",
+    "props/gates/w7.webp",
+    "w6to10/props-made/w7c-b.webp",
+    "w6to10/props-made/w7c.webp",
+    "w7/climb.webp"
+   ],
+   "the engine asks for it on every stage; a gray toy has none of it": [
+    "flora/flowers-atlas.webp",
+    "flora/leaves-atlas.webp",
+    "flora/plants-atlas.webp",
+    "proto/props-atlas.webp"
+   ]
   }
  }
 }

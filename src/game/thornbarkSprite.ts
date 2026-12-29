@@ -56,3 +56,16 @@ export const thornbarkSprite = createPaintedBoss({
     return name;
   },
 });
+
+/** HE IS HIMSELF AGAIN: his eyes shut and at peace, and his mouth no longer pulled down, over the frame `idle` as `still` has just drawn it (a mend in code, $0, till ART-W6 paints him one; W8-PITCH-2) */
+export function calmThornbark(ctx: CanvasRenderingContext2D) {
+  const f = THORNBARK_FRAMES.idle, k = 0.5; ctx.save(); ctx.shadowBlur = 0; ctx.shadowColor = 'transparent'; ctx.scale(k, k); ctx.translate(-f.ax, -f.ay); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const [x, y, rx, turn] of [[262.5, 119, 10.5, 0.16], [291.5, 119.5, 7, -0.12]] as const) {
+    ctx.fillStyle = '#3a2e2c'; ctx.beginPath(); ctx.ellipse(x, y, rx, 6.6, turn, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#d9c8a2'; ctx.lineWidth = 1.7; ctx.beginPath(); ctx.ellipse(x, y - 1.6, rx * 0.62, 4, turn, 0.25, Math.PI - 0.25); ctx.stroke();
+  }
+  // (the brow above no longer bends down to the nose)
+  ctx.strokeStyle = '#cbb896'; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(254, 112.5); ctx.quadraticCurveTo(263, 109.5, 272, 113.5); ctx.stroke();
+  ctx.strokeStyle = '#241a19'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(256, 131); ctx.quadraticCurveTo(259, 135.5, 266, 134.6); ctx.stroke(); ctx.beginPath(); ctx.moveTo(284, 134.4); ctx.quadraticCurveTo(289.5, 135, 292, 130.5); ctx.stroke();
+  ctx.restore();
+}
