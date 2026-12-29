@@ -1,8 +1,8 @@
 /**
  * hoardTools — THE THINGS ARE TOOLS (twoHands.ts; World 9, 9-9; ENG-W5D). Each does what it is for by itself, the moment it is needed; the thumb learns nothing new.
  *   the sock   on hot ground he is in it, up to his middle: he hops along on one leg, nothing warms him, and his jump is low. On cool ground he is out of it, and has it in his hand
- *   the stick  as 9-1's (the lead, 12-29: a move learned eight levels ago never means something else): one flick, and he comes down ON it and is thrown over a ledge (HANDS2.bounces). As long as a thumb is
- *              on the glass, or flicks again, it goes on; lifted, or up on the ledge, he stands. No second hop on it, as in 9-1. On hot ground it does not carry him. While he has it no leaf opens
+ *   the stick  as 9-1's (the lead, 12-29: a move learned eight levels ago never means something else): one flick, and he comes down ON it and is thrown over a ledge (HANDS2.bounces). As long as the thumb
+ *              that flicked stays up, or flicks again, it goes on; lifted, or up on the ledge, he stands (steering does not keep him on it: a late thumb that set his drift right bounced 17 times on the spot). No second hop on it, as in 9-1. On hot ground it does not carry him. While he has it no leaf opens
  *   the lid    a coal that rolls at him hops off it and goes home. Without it the coal takes him along, back the way he came (never a heart), and whatever lies loose with him
   *   the hot floor (HoardRow.hot) asks for the sock: without it he is a little way in, yelps, sits down, and trots back where he came from. No heart, whatever he holds is still his
  * The stick is a STAND-IN until 9-1's own is built. Pure of drawing and of sound; names no level.
@@ -62,7 +62,7 @@ export class HoardTools {
     this.flicked = him.flick;
     if (this.aims && him.grounded) {
       // (up on the ledge he is there: he stands, whatever his thumb does)
-      if (him.y > this.from - 60 && !hot && !this.worn && this.sits <= 0 && !this.trots && (!this.bounce || this.again || him.flick || him.steer !== 0)) { does.vy = -H.bounces[Math.min(this.bounce, H.bounces.length - 1)]; this.bounce++; this.count.bounces++; this.again = false; out.push('bounces'); }
+      if (him.y > this.from - 60 && !hot && !this.worn && this.sits <= 0 && !this.trots && (!this.bounce || this.again || him.flick)) { does.vy = -H.bounces[Math.min(this.bounce, H.bounces.length - 1)]; this.bounce++; this.count.bounces++; this.again = false; out.push('bounces'); }
       else { this.aims = false; this.bounce = 0; }
     } else if (!this.aims) this.bounce = 0;
     this.stood = him.grounded && does.vy === undefined;

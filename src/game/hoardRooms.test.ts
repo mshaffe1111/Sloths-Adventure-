@@ -180,7 +180,7 @@ test('BOXES: from everywhere about them, looking either way, a tap takes out onl
   }
   assert.ok(outs > 100);
 });
-test('THE STICK IS 9-1\'S: one flick puts him on it, thumb lifted at once, and leaning he is over the ledge; a thumb on the glass keeps him on it; lifted, he stands; and it takes him over no hot floor', () => {
+test('THE STICK IS 9-1\'S: one flick puts him on it, thumb lifted at once, and leaning he is over the ledge; the thumb left up keeps him on it; lifted, he stands, and steering does not keep him on it; and it takes him over no hot floor', () => {
   for (const set of ['normal', 'easy'] as const) for (const [way, step] of [['one', S99.one.step], ['two', S99.two.step], ['pipe', P.step], ['three', S99.three.step]] as const) {
     const { r, room, it, X, hold } = open(way, set); hold(it.things.findIndex((t) => t.kind === 'stick')); r.stand(X + step - 90, F); for (let k = 0; k < 8; k++) r.frame({});
     // (one flick: the thumb is off the glass again after a tenth of a second; then the other leans him at the wall)
@@ -189,6 +189,7 @@ test('THE STICK IS 9-1\'S: one flick puts him on it, thumb lifted at once, and l
     assert.ok(up && room.tools.count.bounces >= 1, `${way} ${set}: at ${r.p.y.toFixed(0)}, ${room.tools.count.bounces} bounces`);
   }
   const { r, room, X, hold, wait } = open('one'); hold(1); r.stand(X + 1200, F); wait(0.3); for (let k = 0; k < 4; k++) r.frame({ press: k === 0, jump: true }); wait(4); assert.equal(room.tools.count.bounces, 1, 'nobody touches the glass: once, and he stands'); assert.ok(r.p.grounded);
+  const n = room.tools.count.bounces; for (let k = 0; k < 4; k++) r.frame({ press: k === 0, jump: true }); for (let k = 0; k < 150; k++) r.frame(k % 20 < 10 ? { right: true } : { left: true }); assert.equal(room.tools.count.bounces, n + 1, 'who only steers in the air bounces once');
   for (let k = 0; k < 90; k++) r.frame({ press: k === 0, jump: true }); assert.ok(room.tools.count.bounces >= 3, 'the thumb stays: on and on');
 });
 test('NO STICK AND NO DOUBLE HOP TAKES HIM OVER A WALL, a low roof or a hot floor: 5 thumbs in each room that bounce, hop again at the top and lean on, with nothing but the stick', () => {

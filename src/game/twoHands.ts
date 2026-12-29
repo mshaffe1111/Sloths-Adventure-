@@ -70,7 +70,7 @@ export const HANDS2 = {
   home: 0.9, noWay: 1.2,
   /** THE SOCK, on hot ground: he is in it. How high it hops as he goes, and the most he jumps in it (px/s); so long on cool ground, and he is out (s) */
   sockHop: 300, sockJump: 470, sockOff: 0.12,
-  /** THE STICK is 9-1's (stick.ts): one flick, and he comes down on it; it throws him over a ledge (px/s), and on, a little higher, as long as a thumb is on the glass */
+  /** THE STICK is 9-1's (stick.ts): one flick, and he comes down on it; it throws him over a ledge (px/s), and on, a little higher, as long as the thumb that flicked stays up */
   bounces: [980, 1010],
   /** A COAL: how big (px); it throws him back this fast, this long (px/s, s) */
   coal: 15, back: 430, backs: 0.42, /** ... and its light runs along the floor before it so far (px): upright he saw the coal itself only 0.53 s before it had him */ light: 260,

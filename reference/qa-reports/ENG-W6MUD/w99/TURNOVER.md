@@ -6,7 +6,16 @@
 - **Tests**: twoHands, twoHandsPlay, visit, hoardRooms, hoardTouch. The whole law of no dead ends: `npx tsx tools/inspect/hoardLaw.ts <room> <normal|easy> <late|child> <every n-th>`.
 - **Hands**: `tools/testlink/w99hand.mjs`: sure, late, child, sloppy, impatient, greedy (no `slow` at all: it never waits), right, rests, blind. On the page: `SECS=300 LAG=100 node tools/testlink/w9play.mjs w99 <out> whole <normal|easy> <hand> <seed> 0`.
 - **Paint**: PAINT.md beside this file.
-- **Said in the level** (HoardRow.hints; each once, 8 words at most): room one, both hands full and the lid at his feet for 1 s: "Tap to put one down. Nothing gets lost."; the loft: "You've only got two hands! Which two?", gone when he holds two; the pipe room after 15 s with the lid still on: "What if you lift the lid?". The first is W8-PITCH-1's "Put one down. Nothing here gets lost." with the word TAP in it, said where a tap is first worth something, not after 10 s of standing.
+- **Said in the level** (HoardRow.hints; each once, 8 words at most; hoardRooms.test.ts listens at the engine's onGuide): room one, both hands full and the lid at his feet for 1 s: "Tap to put one down. Nothing gets lost." (never to who has tapped by himself); the loft: "You've only got two hands! Which two?", gone when he holds two; the pipe room after 15 s with the lid still on: "What if you lift the lid?"; on Easy only, after 8 s before the first ledge with the stick in his hand: "Flick up, with the stick!".
+
+## After ENG-W5T's play (t-eng-w5t 316f06e98a, reference/qa-reports/ENG-W5T/9-9-stranger/): the lead's seven rulings of 12-29, all in
+1. **The stick is 9-1's**: one flick, he comes down on it and is thrown over the ledge (HANDS2.bounces). The thumb that flicked, left up, keeps him on it (steering does not); lifted, or up on the ledge, he stands. No second hop on it. Not on hot ground.
+2. and 3. **Boxes**: out from 60 px on both sides, in from 84, never out of one he does not look at (he looks at one he stands before, `before` 34; what counts is where he was as his thumb came down); 120 px apart at least.
+4. **The look** (HoardRow.look): upright, once, as he comes into the loft, to the ledge behind the gate and back (2.4 s; the first 1.5 s no press ends it).
+5. **One sock** (HoardsPiece.follows): it is in no room he has not come to; it hops after him from the hook, or in at the picture's edge.
+6. **The friend**: from the third sock's room on its eyes are seen; in room four it lies down last in the row and looks back at him; in room five it looks out of a box between the shafts, once (HoardRow.peeps).
+7. Easy's word for the stick, above.
+What the stick changed around it: every wall and low roof goes up to SKY (y 220), and over every door that falls shut stands a wall: he got over them. Off hot ground nobody hops: he yelps.
 
 ## The join (9-9 into World 9's list): in one commit
 1. `export const LEVEL_99: DirectLevel = { id: '9-9', layouts: [{ normal, easy }] }` in level99.ts, from the PAINTED layout (level99() is gray: ART-W6 first), and into `src/game/direct/world9.ts`, as LEVEL_98.
