@@ -1,5 +1,5 @@
 /**
- * thornbarkRoom — S-1, THORNBARK, WHOLE (gray; W8-PITCH-2): his three rounds in one room, on the guardians' base (guardian.ts).
+ * thornbarkRoom — S-1, THORNBARK, WHOLE (W8-PITCH-2): his three rounds in one room, on the guardians' base (guardian.ts).
  *   ONE    the hedge (thornHedge.ts): bite; red eyes; back to the old roots.      TWO   his arm is the way in (thornWay.ts).      THREE   the thorns go for Pokey, and his arm is what keeps them off (thornLash.ts).
  *   THE LAST THORN is in his own paw. He holds it out and waits, and nothing happens till the thumb pulls: a tap, a flick, a step back from it, slipped or not. It is the move of the whole fight (SCOUT-W7, the lead 12-29).
  *   THE END  plop. Pokey climbs into the open paw, it closes round him, and he hums. Nobody was struck, not once.

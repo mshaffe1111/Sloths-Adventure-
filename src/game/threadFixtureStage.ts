@@ -617,7 +617,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   dream: { id: DREAM_TOY, layout: (s) => dreamLayout(s), from: '8-2', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } }, // (DIRECT-59: 8-2 in gray)
   guardian: { id: GUARDIAN_TOY, layout: guardianLayout, from: '8-10', cfg: { asides: false } }, // (ENG-W6HERD: the guardians' base, a gray watchman)
   cat: { id: CAT_TOY, layout: catLayout, from: '8-10', cfg: { asides: false } }, // (ENG-W6HERD: 3-10 anew, gray)
-  thorns: { id: HEDGE_TOY, layout: thornbarkLayout, from: '7-10', cfg: { asides: false } }, // (W8-PITCH-2: S-1 anew, gray)
+  thorns: { id: HEDGE_TOY, layout: thornbarkLayout, from: '7-10', cfg: { asides: false } }, // (W8-PITCH-2: S-1 anew, in paint)
   guardianway: { id: GUARDIAN_WAY, layout: guardianWayLayout, from: '8-10', cfg: { asides: false } },
   monarch: { id: MONARCH_TOY, layout: (s) => monarchPainted(monarchLayout(s)), from: '8-10', cfg: { asides: false } }, // (8-10, painted: DIRECT-62; the gray one is the toy page w810)
   monarch3: { id: MONARCH_THREE, layout: (s) => monarchPainted(monarchThreeLayout(s)), from: '8-10', cfg: { asides: false } },

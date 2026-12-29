@@ -10,6 +10,7 @@ import { HEDGE, ThornHedge } from './thornHedge.ts';
 import { LASH, ThornLash } from './thornLash.ts';
 import { WAY, ThornWay } from './thornWay.ts';
 import { ROOM } from './thornbarkRoom.ts';
+import { SHADOW_RUNS } from './thornbarkArt.ts';
 
 const DT = 1 / 30, HALF = 22, HIGH = 48, V = 285 * DT;
 const at = (h: ThornHedge, y = R.floor) => Math.min(h.stop(y, HALF), R.x + R.deep * R.bite[0]);
@@ -167,6 +168,9 @@ test('he stands at the root in the open way and does not bite: Dot says it, once
   const t = there(1), H = roomIn(t); for (let i = 0; i < 30 * 12 && H.way.mood !== 'back'; i++) t.sim.frame(H.way.mood === 'red' || H.way.mood === 'out' ? { left: t.sim.p.x > R.roots[0] + 60 } : {}); assert.ok(H.way.way); for (let i = 0; i < 75; i++) t.sim.frame({ right: true }); assert.ok(says(t, 'Bite the root!'));
 });
 test('every danger is to be seen 0.9 s before it comes, on both settings', () => { assert.ok(HEDGE.red >= 0.9 && HEDGE.redEasy >= 0.9); assert.ok(LASH.red - LASH.lands >= 0.9 && LASH.second >= 0.9); assert.ok(WAY.red >= 0.9); });
+test('the shadow lies there its full length 0.9 s and more before the arm or the thorn comes, and longer on Easy (the lead, 12-29)', () => {
+  for (const [n, e] of [[HEDGE.red, HEDGE.redEasy], [WAY.red, WAY.redEasy], [LASH.red, LASH.redEasy], [LASH.second, LASH.secondEasy]] as const) { assert.ok(n - SHADOW_RUNS >= 0.9, `${n}`); assert.ok(e > n); }
+});
 test('Dot says eight words at the most', () => { for (const w of THORNBARK_ROW.words) if (w.who === 'Dot') assert.ok(w.text.split(' ').length <= 8, w.text); });
 test('Easy gives it to who gets nowhere, and the end comes', () => {
   const r = guardianPlay(HEDGE_TOY, thornbarkLayout, 'easy', { late: 0.1, only: { goes: 1, punch: true } }, { most: 260 }); assert.ok(r.won); assert.ok(r.rounds[0].given); assert.ok(roomOf(r.q.g).log.some((q) => q.what === 'plop'));

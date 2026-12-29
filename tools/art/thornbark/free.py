@@ -27,6 +27,7 @@ speck = (lo > 150) & (hi - lo < 30) & ((yy > 395) | ((xx > 388) & (yy > 108))) &
 rim = (lo > 120) & (np.array(al.filter(ImageFilter.MinFilter(5))) < 60) & (xx > 235) & (xx < 312) & (yy > 425) & (yy < 492); a[..., :3][rim] = (22, 18, 20)
 nose = (lo > 95) & (xx > 385) & (yy < 128) & (np.array(al.filter(ImageFilter.MinFilter(9))) < 128); a[..., :3][nose] = (18, 15, 17)
 ring = (np.array(al.filter(ImageFilter.MinFilter(5))) < 128) & (a[..., 3] > 0) & ~hand & ~bone; a[..., :3][ring] = (18, 15, 17)
+low = (np.array(al.filter(ImageFilter.MinFilter(5))) < 128) & (a[..., 3] > 0) & (hand | bone); a[..., :3][low] = (18, 15, 17) # (the bone and his claws have an ink line there too)
 med = np.array(Image.fromarray(a[..., :3].clip(0, 255).astype('uint8')).filter(ImageFilter.MedianFilter(5))).astype(float); lone = (a[..., :3].mean(-1) > med.mean(-1) + 26) & (np.array(al.filter(ImageFilter.MinFilter(25))) < 128) & ~hand & ~bone; a[..., :3][lone] = med[lone]
 core = np.array(al.filter(ImageFilter.MinFilter(5))) > 60; a[..., 3][core] = 255; a[..., :3][(a[..., 3] < 250) & (a[..., 3] > 0) & ~hand & ~bone] = (18, 15, 17)
 # one step lighter, and warm from the side he looks to (the lead, 12-29): the ink stays ink, the fur takes the light, most of all where nothing stands between him and it
