@@ -249,6 +249,10 @@ test('he runs off from who would lift him: she calls, once, and the paws go up a
   const z = q.coat.run.hunters[LIFTS]; z.given = true; z.phase = 'offers'; z.t = 1; q.sim.stand(h.x - 95, h.y); kept = 0; const calls = new Set<number>(); let up = false; for (let k = 0; k < 1 / DT; k++) { q.sim.frame({ left: true }); if (c.called > 0) calls.add(c.called); up ||= c.asSeen(LIFTS, host).phase === 'lifts'; }
   assert.equal(calls.size, 1); assert.ok(up); assert.ok(kept > 15, `${kept}`);
 });
+test('a little one takes the coat from either side: whoever touches his picture in mud has been noticed, in front of him or behind him', () => {
+  const touch = HUNTER.small.w / 2 + 14; // (his drawn half, and Pokey's)
+  for (const side of [-1, 1]) for (const at of [20, 50, touch]) { const w = run(ONE); w.go(0, 0.1); if (side > 0) w.go(900, 0.1); w.go(500 + side * at, 1.6); assert.ok(w.log.some((e) => e.what === 'takes'), `${side * at}`); assert.equal(w.r.hunters[0].way, side); }
+});
 test('the number of a petal he picks never stands across his face', () => {
   const { sim } = toy('normal'), e = sim.e as unknown as { addFloatingText: (t: string, x: number, y: number) => void; currentStage: { collectibles: Array<{ type: string; x: number; y: number }> } }; const at: number[] = [];
   e.addFloatingText = (t, _x, y) => { if (/^\+\d/.test(t)) at.push(y - sim.p.y); }; // (the headless play swallows it)
