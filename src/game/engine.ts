@@ -1104,7 +1104,7 @@ export class GameEngine {
       e.camFocus = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
     },
     frame: (b) => {
-      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.still ? { still: b.still } : {}), ...(b.line ? { line: b.line } : {}), ...(b.rate ? { rate: b.rate } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
+      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.still ? { still: b.still } : {}), ...(b.rate ? { rate: b.rate } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
     },
     clear: () => {
       e.camClear = true;
@@ -9200,8 +9200,6 @@ export class GameEngine {
     if (fb) this.camera.targetY = focusY(this.camera.targetY, fb, focusHero(p.x, p.y), low ? (vh * free.foot) / AHEAD.heroPad.b : vh, band);
     // (a frame that says where its foot stands, upright: a web of leaves over a drop, w5Pads.ts PADS.foot)
     if (this.camFrame?.foot && (this.viewCssH > this.viewCssW || this.camFrame.still === 'both')) { const y = this.camFrame.y1 - vh * this.camFrame.foot; this.camera.targetY = this.camFrame.still ? y : Math.min(this.camera.targetY, y); }
-    // (a line that is held: ENG-W9FIRE)
-    const line = this.camFrame?.line; if (line) this.camera.targetY = line.y - vh * line.at;
     // (what is free of the drawn buttons across the view: from `offX` on, `freeW` wide; all of it, unless a piece asks: PieceHost.clear)
     const offX = Math.max(0, -free.side), freeW = vw - Math.abs(free.side);
     if (this.camFrame) {
@@ -9253,7 +9251,7 @@ export class GameEngine {
     }
     this.camHeroXWas = p.x;
     // (standing, never even for a moment while the view eases)
-    if (p.grounded) { if (this.camFrame?.still !== 'both' && !line) this.camera.y = Math.min(this.camera.y, underHud(p.y, band)); }
+    if (p.grounded) { if (this.camFrame?.still !== 'both') this.camera.y = Math.min(this.camera.y, underHud(p.y, band)); }
     // (and rising past a plain jump's height, toward the same hold, but never more than CAM_RISE_STEP a frame: the eased view trailed a
     // bounce by 50 px and more, and a hold applied at once moved the view 44-72 px in one frame, a snap (the Critic, INT-1-1); the old
     // worst step was 10.8. It acts only once he is a jump's rise over the height he left, where refY is that height)
@@ -9271,7 +9269,7 @@ export class GameEngine {
       const held = opens ? this.camera.y : Math.max(y0 - CAM_RISE_STEP, Math.min(y0 + CAM_RISE_STEP, this.camera.y));
       const me = focusHero(p.x, p.y);
       // (a view that stands still by its own box, sideways too: he has only to be whole in it)
-      this.camera.y = Math.max(me.y1 - vh * AHEAD.heroPad.b, Math.min(me.y0 - (this.camFrame?.still === 'both' || line ? 0 : band), held));
+      this.camera.y = Math.max(me.y1 - vh * AHEAD.heroPad.b, Math.min(me.y0 - (this.camFrame?.still === 'both' ? 0 : band), held));
       if (!fb && Math.abs(this.camera.y - this.camera.targetY) < 1) this.camFocused = false;
     }
 

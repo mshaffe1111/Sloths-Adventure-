@@ -5,7 +5,7 @@
 import { PHYS } from '../physics.ts';
 import { sound } from '../audio.ts';
 import { isTop, type ClawRoot, type StiltRoot } from '../clawRoot.ts';
-import { barkOf, BRANCH, HELD, heldLine, lineOf, wayOn, emberFire, newDrip, stepBark, stepDrip, thickEnd, type Bark, type EmberRow } from '../emberBranch.ts';
+import { barkOf, BRANCH, wayOn, emberFire, newDrip, stepBark, stepDrip, thickEnd, type Bark, type EmberRow } from '../emberBranch.ts';
 import { branchLeaves, drawEmber, drawGlow, EMBER, Sparks } from '../emberArt.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -59,8 +59,6 @@ export class EmberBranchPiece implements StagePiece {
     this.plats = new Map(platforms.filter((q) => ids.has(q.id)).map((q) => [q.id, q]));
   }
   private say(name: string, play: () => void) { this.heard.push(name); play(); }
-  /** the line the picture's height is held on (y) */
-  private line: number | null = null;
   private note(what: EmberBranchPiece['log'][number]['what'], x: number, host: PieceHost) { this.log.push({ t: host.t, what, x }); }
 
   step(dt: number, host: PieceHost) {
@@ -75,15 +73,12 @@ export class EmberBranchPiece implements StagePiece {
       }
       this.near[i] = near || (!!q.once && this.near[i]);
     });
-    this.line = lineOf(this.line, p, this.roots);
     // (the fire under him stays in the picture: upright there is room; sideways the view opens a little for it. On one that is somebody its own piece frames them both, stickInsectPiece.ts)
     if (p.x > (this.roots[0]?.x0 ?? 0) - 200 && p.y < this.row.lava + 160 && !this.roots.some((r) => r.alive && p.x > r.x0 - 60 && p.x < r.x1 + 40)) {
       const L = this.row.looks, V = BRANCH.view, tall = host.view.h > host.view.w;
-      // (its height is held on the branch, or the rock, he is on: emberBranch.ts HELD)
-      const at = HELD.off ? null : this.line, y = at ?? p.y, line = (foot: number) => (at === null ? {} : heldLine(at, host.view, foot));
-      if (L && p.x > L.from && p.x < L.to && p.y < L.y1) host.frame({ x0: p.x - V.behind, x1: Math.max(L.x1, p.x + V.ahead), y0: L.y0, y1: L.y1, wide: V.looks[tall ? 0 : 1], rate: V.rate, ...(tall ? {} : line(0)) }); // (upright it opens as far as the level is deep, and stands there by itself)
-      else if (tall) host.frame({ x0: p.x - BRANCH.view.behind, x1: p.x + BRANCH.view.ahead, y0: y - 200, y1: Math.min(this.row.lava + 36, y + 380), wide: 1.3, ...line(Math.min(this.row.lava + 36, y + 380)) }); // (and what comes at him itself, 0.7 s and more before it is at him: with the usual view it was 0.5; the lead, 12-28)
-      else host.frame({ x0: p.x - 120, x1: p.x + 420, y0: Math.min(y, this.high(p.x)) - 96, y1: this.row.lava + 12, wide: 1.25, ...line(0) });
+      if (L && p.x > L.from && p.x < L.to && p.y < L.y1) host.frame({ x0: p.x - V.behind, x1: Math.max(L.x1, p.x + V.ahead), y0: L.y0, y1: L.y1, wide: V.looks[tall ? 0 : 1], rate: V.rate });
+      else if (tall) host.frame({ x0: p.x - BRANCH.view.behind, x1: p.x + BRANCH.view.ahead, y0: p.y - 200, y1: Math.min(this.row.lava + 36, p.y + 380), wide: 1.3 }); // (and what comes at him itself, 0.7 s and more before it is at him: with the usual view it was 0.5; the lead, 12-28)
+      else host.frame({ x0: p.x - 120, x1: p.x + 420, y0: Math.min(p.y, this.high(p.x)) - 96, y1: this.row.lava + 12, wide: 1.25 });
     }
     this.fires.step(dt, host);
     this.sparks.step(dt); this.sinks(dt, host);
@@ -157,7 +152,7 @@ export class EmberBranchPiece implements StagePiece {
   private lean = 0;
   guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { this.fires.guideDangers(out); }
   /** put back: the bark is whole again (a required piece is whole again), and no ember of before is in the air */
-  respawn(host?: PieceHost) { this.sunk = -1; this.line = null; this.asks.clear(); this.fires.clear(); this.hits = 0; const x = host?.player.x ?? -Infinity; /* (put back in the middle of a branch: what set off before he was there has gone by) */ this.near.forEach((_, i) => { const q = this.row.embers[i]; this.near[i] = x > this.roots[q.branch].x0 && x < q.from && x > q.from - q.ahead + 60; }); this.crumbs.length = 0; for (const list of this.bark) for (const b of list) { Object.assign(b, { black: false, stood: 0, gone: false }); const f = this.plats.get(b.id); if (f) f.broken = false; } }
+  respawn(host?: PieceHost) { this.sunk = -1; this.asks.clear(); this.fires.clear(); this.hits = 0; const x = host?.player.x ?? -Infinity; /* (put back in the middle of a branch: what set off before he was there has gone by) */ this.near.forEach((_, i) => { const q = this.row.embers[i]; this.near[i] = x > this.roots[q.branch].x0 && x < q.from && x > q.from - q.ahead + 60; }); this.crumbs.length = 0; for (const list of this.bark) for (const b of list) { Object.assign(b, { black: false, stood: 0, gone: false }); const f = this.plats.get(b.id); if (f) f.broken = false; } }
 
   /** still under the flame: the pot up over his head */
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {

@@ -418,8 +418,6 @@ export interface Box {
   /** upright, the box's foot stands this far down the view (0..1): over a drop, the way he goes has the screen and not the drop */
   foot?: number;
   still?: true | 'both';
-  /** its height is held on this line of the world (stagePiece.types.ts FocusBox.line; ENG-W9FIRE) */
-  line?: { y: number; at: number };
   /** the view may open this wide for it (stagePiece.types.ts FocusBox.wide) */
   wide?: number;
   /** how fast it opens and closes for it (FocusBox.rate) */

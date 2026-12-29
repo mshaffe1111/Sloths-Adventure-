@@ -71,17 +71,6 @@ export function stepBark(b: Bark, dt: number, on: boolean, easy: boolean): 'tick
 /** the ember as fire along a line */
 export const emberFire = (q: EmberRow['embers'][number], r: Pick<ClawRoot, 'y' | 'thick'>): FireRow => ({ kind: 'low', side: q.side, y: q.side > 0 ? r.y : r.y + r.thick, from: q.from, to: q.to, speed: BRANCH.speed, ahead: q.ahead });
 
-/** THE PICTURE'S HEIGHT IS HELD on the branch he is on (READ-2 and the lead, 12-29: it went after each of his turns, and the next ember was not where the eye had left it). Where he stands on rock the view has the ground there too: `up` px under its top sideways, `at` of it down upright; so it moves not at all as he comes onto one, and turns, hops and hangs in a picture that stands. `off`: a planted fault */
-export const HELD = { up: 298, at: 0.55, over: 230, under: 214, off: false };
-/** the line he is on: where he stands; the branch he hangs from; while he turns or is in the air, the last one, till he is well away from it */
-export function lineOf(was: number | null, p: { x: number; y: number; grounded: boolean; hanging?: unknown }, roots: ReadonlyArray<Pick<ClawRoot, 'x0' | 'x1' | 'y' | 'thick'>>): number | null {
-  if (p.grounded) return p.y;
-  if (p.hanging) { const r = roots.filter((q) => p.x > q.x0 - 40 && p.x < q.x1 + 40 && p.y > q.y && p.y < q.y + HELD.under).sort((a, b) => b.y - a.y)[0]; if (r) return r.y; }
-  return was !== null && p.y > was - HELD.over && p.y < was + HELD.under ? was : null;
-}
-/** the line for PieceHost.frame: a branch at y, in this view, with all down to `foot` in it (upright, where there is less room) */
-export const heldLine = (y: number, v: { w: number; h: number }, foot: number): { line?: { y: number; at: number } } => (HELD.off ? {} : { line: { y, at: v.h > v.w ? Math.min(HELD.at, 0.9 - (foot - y) / v.h) : HELD.up / v.h } });
-
 export interface Drip { t: number; y: number; falls: boolean; still: number; pot: number; done: boolean; /** a drop falls and his pot is up under it: that is the one, whatever he does now */ sure?: true }
 export const newDrip = (): Drip => ({ t: 0, y: 0, falls: false, still: 0, pot: 0, done: false });
 /** the flame and the pot. `y` is how far the drop has fallen (px) */
