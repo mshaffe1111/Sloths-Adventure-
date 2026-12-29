@@ -21,10 +21,27 @@ export const W9_PAINT = {
   'jag-back': ['pepper', 94, 592, 786, 384],
   'jag-belly': ['pepper', 0, 980, 786, 384],
   'jag-legs': ['pepper', 790, 980, 786, 384],
-  'bowl': ['pepper', 0, 1368, 660, 180],
   'pot': ['pepper', 664, 1368, 150, 138],
   'leaf': ['pepper', 818, 1368, 156, 108],
-  'wet': ['pepper', 0, 1552, 900, 78],
   'burnt': ['pepper', 904, 1552, 90, 48],
   'peg': ['pepper', 998, 1552, 90, 36],
-} as const satisfies Record<string, readonly ['ground' | 'pepper', number, number, number, number]>;
+  // (made by reference/art/w9-pepper/sleepers.py)
+  'jag-full': ['sleeper', 0, 0, 786, 384],
+  'jag-flat': ['sleeper', 790, 0, 786, 384],
+  'jag-bare': ['sleeper', 0, 388, 786, 384],
+  'jag-snug': ['sleeper', 790, 388, 120, 132],
+  'jag-eye': ['sleeper', 914, 388, 78, 72],
+  'jag-shade': ['sleeper', 0, 776, 786, 42],
+  // (reference/art/w9-pepper/ember.py)
+  'coal': ['sleeper', 996, 388, 120, 138],
+  'coal-hot': ['sleeper', 1120, 388, 120, 138],
+  'chip-a': ['sleeper', 1244, 388, 72, 42],
+  'chip-b': ['sleeper', 1320, 388, 72, 42],
+  'chip-c': ['sleeper', 1396, 388, 72, 42],
+  // (reference/art/w9-pepper/pool.py; two dots a px)
+  'pool': ['pool', 0, 0, 860, 280],
+  'pool-veil': ['pool', 0, 284, 860, 280],
+  'pool-rim': ['pool', 0, 568, 860, 280],
+  'pool-ring': ['pool', 0, 852, 240, 32],
+  'pool-steam': ['pool', 244, 852, 80, 140],
+} as const satisfies Record<string, readonly ['ground' | 'pepper' | 'sleeper' | 'pool', number, number, number, number]>;

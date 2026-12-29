@@ -21,7 +21,7 @@ const F = 900;
 const SETTINGS = ['normal', 'easy'] as const;
 const LAY: Record<string, (s: Setting) => DirectLayout> = { [H.CHAIR_TOY]: H.chairToyLayout, [H.CHAIRS_TOY]: H.chairsToyLayout, [H.DINING_TOY]: H.diningToyLayout, [H.CUSHION_TOY]: H.cushionToyLayout, [H.LADDER_TOY]: (s) => H.ladderToyLayout(s) };
 const toy = (id: string, s: Setting) => chairToy(id, LAY[id], s);
-const hearts = (sim: RealPlay) => (sim.e as unknown as { health: number; lives: number });
+const hearts = (sim: RealPlay) => ({ health: sim.p.hp, lives: (sim.e as unknown as { lives: number }).lives });
 const chair = (sim: RealPlay, s = 0, i = 0) => w5Of(sim).chairs.view[s].st.chairs[i];
 /** nothing at all for `secs`: how many times a seat took him */
 function idle(sim: RealPlay, secs: number): number {

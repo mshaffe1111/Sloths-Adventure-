@@ -1,0 +1,17 @@
+The merge a04039f1ce36af83adaea34256ca60d262a94a06 (7e945a0ce's swim + 262b76e18e69cd1764f540a8cc7cd6ae2655a1fa). tsc clean; generalitycheck PASS, 26 literals, 26 known.
+exit, tests passed and failed, seconds, file (one process each):
+0  pass 12  fail 0  src/game/openWater.test.ts
+0  pass 3  fail 0  src/game/openWaterThumb.test.ts
+0  pass 6  fail 0  src/game/gen2/w6Swim.test.ts
+0  pass 2  fail 0  src/game/labelSafe.test.ts
+0  pass 4  fail 0  src/game/sealedLine.test.ts
+0  pass 23  fail 0  src/game/rowsRow.test.ts
+0  pass 11  fail 0  src/game/bloomRow.test.ts
+0  pass 12  fail 0  src/game/w5Joined.test.ts
+0  pass 10  fail 0  src/game/directLevel49.test.ts
+0  pass 10  fail 0  src/game/directLevel51.test.ts
+0  pass 3  fail 0  src/game/w5OwnRows.test.ts
+#fixture=swim on the real page, Right held and a leap now and then, real time:
+sideways TO THE DOOR in 24.2 s, lives 3 -> 3, 3 leaps, page errors 0
+upright TO THE DOOR in 25.2 s, lives 3 -> 3, 4 leaps, page errors 0
+NOT run on the merge: the lock, the bots, drawcheck, the wide sweep (the lead: a preview, not a release)

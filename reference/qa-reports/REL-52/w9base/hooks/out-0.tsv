@@ -1,0 +1,43 @@
+9-1	heat door on the host	stick: not ok 7 - normal: a hand that knows gets to the basin, planting in every bed, or leaving one out, and loses n | error: 'beds 0,1,2: x 9200'	30
+9-1	nothing grows on hot ground	SURVIVES	116
+9-1	host.oldPush	SURVIVES	124
+9-1	host.hands: his thumbs are its own	stick: not ok 6 - in the engine: on the stick no leaf opens and no second jump is spent, however long the thumb stays | error: |-	47
+9-1	hands full: no leaf	stick: not ok 6 - in the engine: on the stick no leaf opens and no second jump is spent, however long the thumb stays | error: |-	35
+9-1	upright feet	SURVIVES	89
+9-1	glass: a thumb is down	SURVIVES	85
+9-1	glass: only those that are there	SURVIVES	82
+9-2	... and is forgotten at a new stage	SURVIVES	208
+9-2	... the room knows where he is	SURVIVES	212
+9-3	host.turning	branchThumb: not ok 12 - SAFE FROM THE START OF THE SWING, and it is quick at its start: one on the side he leaves goes thr | error: |-	8
+9-3	branchComes	w5Joined: not ok 14 - 9-3: the engine tells the glass that an ember comes at him, and when he is on no branch says nothi | error: 'said in 31 and NaN of 1200 steps'	42
+9-3	what a thumb asks is taken	branchThumb: not ok 7 - THE FORK, both roads by one plain stroke each: hanging at its end he pulls down, or only goes on, a | error: |-	6
+9-3	kept under while an ember is there	starAndEmber: not ok 1 - ONE TAP, at the star, a third of a second later, or at the ember itself, and it goes by him, everyw | error: |-	26
+9-1	heatP is found	stick: not ok 7 - normal: a hand that knows gets to the basin, planting in every bed, or leaving one out, and loses n | error: 'beds 0,1,2: x 9200'	39
+9-1	nor is anything laid there	SURVIVES	126
+9-1	host.oldThumb	SURVIVES	118
+9-1	host.hands: down held is no new pull	SURVIVES	96
+9-1	hands full: no mega punch	SURVIVES	87
+9-1	land up	SURVIVES	82
+9-1	glass: it moves	SURVIVES	85
+9-2	a look he ended: the picture goes home	directLevel92: not ok 6 - it is off the shortest way: a sure hand goes from the start to the door, both settings, and never h | error: |-	14
+9-2	a flick that ended a look is made	riseHeat: not ok 18 - A FLICK IS NEVER LOST: made while the picture is up at the roof it is done on the next frame, whol | error: 'at 0.1 s, leaning -1: [{"up":0,"v":0,"dx":0},{"up":14,"v":0,"dx":-27.7749999999999	51
+9-3	a tap is the branch's	branchThumb: not ok 8 - THE STEP BEFORE THE PILLAR: a tap is a hop up it, wherever on it he stands | error: '3424: 3424, 838'	7
+9-3	host.pressing	branchThumb: not ok 13 - THE PRESS WINS: a finger on the glass as one reaches him, and it is a tap yet: it waits for that t | error: |-	7
+9-3	the lava swallows him	emberBranch: not ok 15 - INTO THE LAVA: he goes down slowly in a splash and a puff, his arms up, is gone in little more tha | error: 'normal 1421: 61 frames'	188
+9-3	a tap on a step is a hop	branchThumb: not ok 8 - THE STEP BEFORE THE PILLAR: a tap is a hop up it, wherever on it he stands | error: '3424: 3424, 838'	8
+9-3	... and he knocks	SURVIVES	211
+9-1	hot ground slows his feet	heatGround: not ok 6 - normal: in the game: he hops, he is slower, he sits, he gets up; not one heart; the shade has him h | error: |-	62
+9-1	open rock is set	SURVIVES	125
+9-1	host.hands: takes the pull	SURVIVES	117
+9-1	handsFull is asked each step	stick: not ok 6 - in the engine: on the stick no leaf opens and no second jump is spent, however long the thumb stays | error: |-	39
+9-1	hands empty when the pieces are made anew	SURVIVES	89
+9-1	hills come down behind open rock	SURVIVES	84
+9-1	glass: it lifts	SURVIVES	83
+9-2	... and the camera walks it	riseHeat: not ok 36 - A STEP IS NEVER LOST: made while the picture is up at the roof he walks from the next frame on, as | error: |-	64
+9-2	a room with a balcony: so much further	riseHeat: not ok 52 - upright on the balcony the picture goes with him to the tree and back: he is whole in it all the w | error: 'x -27: the picture begins at -50'	49
+9-3	... taken back, it is none	SURVIVES	189
+9-3	branchHot	w5Joined: not ok 14 - 9-3: the engine tells the glass that an ember comes at him, and when he is on no branch says nothi | error: 'said in NaN and 48 of 1200 steps'	40
+9-3	last words keep clear of a branch	SURVIVES	210
+9-3	kept on top while an ember is there	starAndEmber: not ok 1 - ONE TAP, at the star, a third of a second later, or at the ember itself, and it goes by him, everyw | error: |-	26
+9-3	a tap before he is on the branch is kept	starAndEmber: not ok 1 - ONE TAP, at the star, a third of a second later, or at the ember itself, and it goes by him, everyw | error: |-	26
+9-3	no claws in what is not there	stickInsect: not ok 17 - three thumbs to the door, on Normal the two that read, none loses more than three hearts; who taps | error: 'easy never: at 14884'	77

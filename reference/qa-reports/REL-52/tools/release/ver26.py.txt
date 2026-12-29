@@ -1,0 +1,12 @@
+import sys
+S='/tmp/claude-0/s/814435744300/scratchpad/val/'
+S8="7-8 can give all three stars now. Every heart kept, all the way to the top!"
+PO="At 2-2's ponds the lily pads wait for me now, if I keep falling in!"
+NET="When the internet is slow, stages open a bit sooner again."
+W2="World 2's lantern, the round door and the town crier are whole again."
+TH="After a fall I wait till you push again. I don't run off the same edge twice!"
+L=[S8,PO,NET,W2] if sys.argv[1]=='A' else [TH,S8,PO,NET]
+print([len(x) for x in L]); q=lambda x:"'"+x.replace("'","\\'")+"'"
+p=S+'src/game/whatsNew.ts'; s=open(p,encoding='utf8').read(); k="export const WHATS_NEW: Release[] = [\n"; assert s.count(k)==1
+e="  {\n    version: '0.10.26',\n    date: '2026-12-25',\n    title: 'Three stars at the top',\n    items: [\n"+''.join(f"      {q(x)},\n" for x in L)+"    ],\n  },\n"
+open(p,'w',encoding='utf8').write(s.replace(k,k+e)); p=S+'package.json'; s=open(p).read(); assert s.count('"version": "0.10.25"')==1; open(p,'w').write(s.replace('"version": "0.10.25"','"version": "0.10.26"'))

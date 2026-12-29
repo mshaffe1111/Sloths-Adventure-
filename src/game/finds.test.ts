@@ -12,6 +12,8 @@ import { BAY, type DugHall } from './dugHall.ts';
 import { mudDug } from './softMud.ts';
 import { swimsTo } from './swimsTo.ts';
 import { stageAt } from './tide.ts';
+import { crestsOf } from './swoop.ts';
+import { flownFaults } from './swoopShadow.ts';
 
 const levels = generateAllLevels();
 
@@ -93,6 +95,16 @@ test('each find sits in its own stage, on ground the player can reach, clear of 
       }
       continue;
     }
+    // (or it hangs on a dead top over a wood he flies across: 8-6's map, the lead's ruling, 12-25, 'it hangs caught on the dead top … where he lands and looks around'. No floor: the level check flies
+    //  him up there by the level's own rules, swoopView.ts, and `res` above is that check; that landing there gives it him is directLevel86.test.ts's)
+    const tops = plain && stage.swoop ? crestsOf(stage.swoop).filter((q) => q.holds === expected.id) : [];
+    if (tops.length) {
+      const m = { x: tops[0].x + tops[0].mast![0], y: tops[0].y - tops[0].mast![1] };
+      assert.ok(tops.length === 1 && Math.abs(c.x - m.x) < 60 && Math.abs(c.y - m.y) < 80, `${l.id}: it hangs by the place where he lands`);
+      assert.deepEqual(flownFaults(stage.swoop!), [], `${l.id}: he gets up there`);
+      assert.ok(m.x - stage.spawnX > 320 && stage.exitTotemX - m.x > 320, `${l.id}: away from the start and the exit`);
+      continue;
+    }
     assert.equal(c.hidden, !plain && expected.kind !== 'note' && expected.kind !== 'snail', `${l.id}: a fern hides it, unless it is a note, the snail or in plain sight`);
     const plat = stage.platforms.find((p) => p.type === 'solid' && c.x >= p.x && c.x <= p.x + p.width && Math.abs(p.y - (c.y + 26)) < 1);
     assert.ok(plat, `${l.id}: the find stands on a solid platform`);
@@ -151,10 +163,10 @@ test('the bonus token opens only when all 30 are found, and is never stored or h
   for (let w = 1; w <= 10; w++) for (let m = 1; m <= 10; m++) assert.notEqual(findForStage(w, m)?.id, BONUS_FIND.id);
 });
 
-test('exactly three finds in the whole game lie in plain sight by the mark, each by a ruling of the lead\'s: 6-5\'s rattle, 6-6\'s feather and 7-7\'s bear. The next one needs a ruling of its own', () => {
+test('exactly four finds in the whole game lie in plain sight by the mark, each by a ruling of the lead\'s: 6-5\'s rattle, 6-6\'s feather, 7-7\'s bear and 8-6\'s map (12-25). The next one needs a ruling of its own', () => {
   for (const s of ['normal', 'easy'] as const) {
     const marked = levels.flatMap((l) => stageFinds(generateStage(l, s)).filter((f) => { const c = f.c as { plain?: true; hidden?: boolean } | undefined; return c?.plain && !c.hidden /* (in a hall's rock is not in plain sight) */; }).map((f) => `${l.id} ${f.findId}`));
-    assert.deepEqual(marked, ['6-5 w6_keepsake', '6-6 w6_pocket', '7-7 w7_keepsake'], s);
+    assert.deepEqual(marked, ['6-5 w6_keepsake', '6-6 w6_pocket', '7-7 w7_keepsake', '8-6 w8_pocket'], s);
   }
 });
 

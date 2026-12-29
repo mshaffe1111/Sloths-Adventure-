@@ -13,7 +13,10 @@ import {
 import { lookFor, type Look } from './scenery.ts';
 import { getSoil, capTransform } from './soil.ts';
 import { isRich } from './rainforest.ts';
+import { isBarren } from './groundPaint.ts';
 import { paintDecorAt } from './envKit.ts';
+import { isClearNight } from './clearNight.ts'; // [ENG-W5F]
+import { growsNow } from './grows.ts';
 import { drawGroundFlora, groundFlora } from './paintedScenery.ts';
 import { polishEnabled, polishTier, rigFor, type Rig } from './polish.ts';
 import { getSceneSeed } from './sceneSeed.ts';
@@ -374,6 +377,7 @@ function topDecor(view: CanvasRenderingContext2D, p: Platform, look: Look, r: RN
   let ctx = view;
   const had = farView.on ? farPics.get(p) : undefined, far = farView.on && !had ? document.createElement('canvas') : null, put = (pic: HTMLCanvasElement) => view.drawImage(pic, p.x - FAR_PIC.side, p.y - FAR_PIC.up, p.width + 2 * FAR_PIC.side, FAR_PIC.up + FAR_PIC.down);
   if (far) { far.width = Math.ceil((p.width + 2 * FAR_PIC.side) * FAR_PIC.scale); far.height = Math.ceil((FAR_PIC.up + FAR_PIC.down) * FAR_PIC.scale); const g = far.getContext('2d'); if (g) { ctx = g; g.scale(FAR_PIC.scale, FAR_PIC.scale); g.translate(FAR_PIC.side - p.x, FAR_PIC.up - p.y); farPics.set(p, far); } }
+  if (growsNow()?.length === 0) return; // (nothing grows in this level: grows.ts)
   const capT = tone(look.ground.cap);
   const isGround = p.height >= 50;
   const step = isGround ? 54 : 46;
@@ -421,7 +425,9 @@ function topDecor(view: CanvasRenderingContext2D, p: Platform, look: Look, r: RN
 
 function topItem(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG, px: number, capT: Tone) {
   {
-    if (paintDecorAt(ctx, curWorld, look, px, p.y, r, p)) return;
+    if (isBarren(px, p.y)) return; // (nothing grows on hot ground, World 9)
+    if (isClearNight()) return; // [ENG-W5F]
+    if (paintDecorAt(ctx, curWorld, look, px, p.y, r, p) || growsNow()) return; // (a level that names what grows grows nothing else)
     const roll = r();
     if (roll < 0.5) drawGrass(ctx, px, p.y - 2, 13 + r() * 11, capT, r, 5);
     else if (roll < 0.72) {
