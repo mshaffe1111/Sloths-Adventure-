@@ -1,0 +1,71 @@
+/** 9-2 in its place (direct/level92.ts): that it is the painted level and nothing else, its words, its note off the shortest way, the balcony its line belongs to, and that the level check knows the way up. How it plays: riseHeat.test.ts, riseRooms.test.ts (ENG-W5G) */
+import './headlessDom.ts';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { goalInfo } from '../components/hud/goalInfo.ts';
+import { handRun } from '../../tools/inspect/wayHands.ts';
+import { layout92, LEVEL_92, WORDS_92 } from './direct/level92.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { risePaintLayout } from './direct/riseHarness.ts';
+import { DOT_LINES } from './dotLinesData.ts';
+import { DOT_HINTS } from './finds.ts';
+import { setDifficulty } from './difficulty.ts';
+import { validateStage } from './levelCheck.ts';
+import { seenAfter } from './pieces/index.ts';
+import type { RisePiece } from './pieces/risePiece.ts';
+import { levelConfig, RealPlay } from './realPlay.ts';
+import { riseYs, type RiseRow } from './riseHeat.ts';
+import { riseRides } from './riseReach.ts';
+import { stageBackdropStem } from './stageBackdrops.ts';
+import { generateStage } from './stageGenerator.ts';
+import type { StagePiece } from './stagePiece.types.ts';
+import { stageLine } from './wayside.ts';
+
+const ID = '9-2', SETS = ['normal', 'easy'] as const, words = (s: string) => s.split(/[\s\u00a0]+/).length;
+const rowOf = (s: 'normal' | 'easy') => LEVEL_92.layouts[0][s].beats[0].rises![0];
+for (const s of SETS) test(`${s}: the level is the painted one, whole, with no gray left and nobody of the old climb in it; the level check has nothing against it`, () => {
+  assert.equal(DIRECT_LEVELS[ID], LEVEL_92);
+  const st = generateStage(levelConfig(ID), s), v = validateStage(st); assert.equal(st.gray, undefined); assert.equal(st.rises?.length, 1); assert.deepEqual([st.enemies.length, st.vines.length], [0, 0]); assert.deepEqual(v.errors, []);
+  assert.deepEqual(st.collectibles.map((q) => q.findId ?? q.type).sort(), ['exit_totem', 'w9_note']);
+  const l = LEVEL_92.layouts[0][s], own = { ...l, beats: l.beats.map(({ finds: _f, says: _s, ...b }) => b) }; assert.deepEqual(JSON.parse(JSON.stringify(own)), JSON.parse(JSON.stringify(risePaintLayout('level', s))));
+});
+test('its words: the card, the goal, the map, the sky; Dot has two lines and both stand in her list to the letter', () => {
+  const c = levelConfig(ID); assert.deepEqual([c.objectiveType, c.travel, c.description, c.map?.word], ['sprint', 'up', WORDS_92.goal, 'Hole by hole']); assert.equal(goalInfo(c).line, `This stage: ${WORDS_92.end}`); assert.equal(stageBackdropStem(ID), 'w9noon');
+  assert.ok(words(WORDS_92.dot) <= 8 && words(WORDS_92.rest) <= 12); assert.equal(stageLine(9, 2)!.text, WORDS_92.rest); assert.deepEqual(DOT_LINES.filter((q) => q[1] === ID).map((q) => q[4]), [WORDS_92.dot, WORDS_92.rest]);
+});
+test("her line about the oven belongs to the balcony: every floor out there lies in its place, both settings, and nothing of the shaft's inside", () => {
+  const at = stageLine(9, 2)!.at as { x0: number; x1: number; y0: number; y1: number };
+  for (const s of SETS) {
+    const row = rowOf(s), ys = riseYs(row), out = LEVEL_92.layouts[0][s].beats[0].floors!.filter((q) => q.x1 < row.x && q.y <= ys[row.rest!] && q.y >= ys[row.rest!] - 90); assert.equal(out.length, 3, 'the balcony and its two stairs');
+    for (const q of out) assert.ok(q.y >= at.y0 && q.y <= at.y1 && Math.min(q.x1, at.x1) - Math.max(q.x0, at.x0) > 50, JSON.stringify(q)); assert.ok(at.x1 < row.x && at.y1 === ys[row.rest!] && at.y0 === ys[row.rest!] - 90);
+  }
+});
+/** a play in its place, that he stands on floor f at x in, as if he had come there */
+const open = (s: 'normal' | 'easy', f: number, x: number) => { setDifficulty(s); const r = new RealPlay(ID, 1), R = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'rise') as unknown as RisePiece; for (let k = 0; k < 10; k++) r.frame({}); Object.assign(r.p, { x, y: R.ys[f], vx: 0, vy: 0, grounded: true }); for (let k = 0; k < 6; k++) r.frame({}); return { r, R, got: () => !(r.e as unknown as { collectibles: Array<{ findId?: string; collected?: boolean }> }).collectibles.some((q) => q.findId === 'w9_note' && !q.collected) }; };
+test("World 9's note lies under the ocelot's window: he walks to it on the floor there and has it by touching it, no heart lost, and may stand by it as long as he likes and still gets on", () => {
+  for (const s of SETS) {
+    const row = rowOf(s), F = row.seat! - 1, note = LEVEL_92.layouts[0][s].beats[0].finds![0]; assert.equal(note.floor, riseYs(row)[F]); assert.equal(seenAfter((new RealPlay(ID, 1).e as unknown as { pieces: StagePiece[] }).pieces), 'world', 'and is drawn over the wall behind it'); assert.ok(/^tp+$/.test(row.floors[F - 1].cells), 'the only way through that floor is at its left end, and the note at its right');
+    const { r, R, got } = open(s, F, row.x + 70), hp = r.p.hp; assert.ok(!got(), 'from where he comes up he has to walk to it');
+    for (let k = 0; k < 30 * 5 && !got(); k++) r.frame({ right: true }); assert.ok(got(), s); assert.equal(R.at, F);
+    for (let k = 0; k < 30 * 20; k++) r.frame({}); assert.equal(r.p.hp, hp); assert.ok(R.at === F || R.at === F - 1, `after 20 s by it he is on floor ${R.at}`);
+    // (nobody is shut in there: he walks to and fro, hops, and is down again under it, where the line begins)
+    let low = R.at; for (let k = 0; k < 30 * 30 && low === F; k++) { r.frame({ left: k % 120 < 60, right: k % 120 >= 60, jump: k % 40 < 4, press: k % 40 === 0 }); low = Math.min(low, R.at); } assert.ok(low < F, 'and on: down to the line');
+  }
+  setDifficulty('normal');
+});
+test('it is off the shortest way: a sure hand goes from the start to the door, both settings, and never has it; and its hint says where, not what to do', () => {
+  for (const s of SETS) { let has = false; const q = handRun(ID, s, 'quick', 1, (r) => { has ||= !(r.e as unknown as { collectibles: Array<{ findId?: string; collected?: boolean }> }).collectibles.some((c) => c.findId === 'w9_note' && !c.collected); }); assert.ok(q.out, q.at); assert.equal(q.hearts, 0); assert.equal(has, false); }
+  assert.match(DOT_HINTS.w9_note, /^Rising Heat\. .*window/); setDifficulty('normal');
+});
+test("Dot's line is said to whoever stands where he came in, both settings, once he has arrived; and not to one who has made his hole first (it was laid, and never said: the toy page has a line of its own)", () => {
+  type Said = { proto: { hints: Array<{ text: string; shown?: boolean }> }; arriving: unknown; pieceHost: { moment(n: string): void } };
+  for (const s of SETS) for (const first of [false, true]) { setDifficulty(s); const r = new RealPlay(ID, 1), e = r.e as unknown as Said, line = e.proto.hints.find((q) => q.text === WORDS_92.dot)!; if (first) e.pieceHost.moment('rise:hole'); for (let k = 0; k < 300 && (e.arriving || k < 30); k++) r.frame({}); assert.equal(!!line.shown, !first, `${s}, ${first ? 'his hole first' : 'he stands'}`); }
+  setDifficulty('normal');
+  const say = layout92('normal').beats[0].says![0]; assert.equal(say.text, WORDS_92.dot); assert.equal(say.unless, 'rise:hole'); assert.ok(say.x <= LEVEL_92.layouts[0].normal.spawn.x);
+});
+test('planted: the way up is the row\'s: a floor of plain rock, or a high roof with no line under it, leads nowhere, and the level check says so', () => {
+  const st = generateStage(levelConfig(ID), 'normal'), laid = st.rises![0], ground = st.platforms, up = (row: RiseRow) => riseRides([{ ...laid, row }], ground), high = (id: number) => ground.find((q) => q.id === id)!.y, has = (all: Array<[number, number]>, f: number) => all.some(([a, to]) => high(to) < high(a) && laid.ids[f - 1].some((q) => q.mid === to));
+  assert.ok(has(up(laid.row), 2) && has(up(laid.row), 3));
+  const but = (f: number, cells: string): RiseRow => ({ ...laid.row, floors: laid.row.floors.map((q, i) => (i === f - 1 ? { ...q, cells } : q)) });
+  assert.ok(!has(up(but(2, 'ppp')), 3), 'no line, no throw'); assert.ok(validateStage({ ...st, rises: [{ ...laid, row: but(2, 'ppp') }] } as typeof st).errors.some((q) => /exit/.test(q)), 'and the door is out of reach');
+});
