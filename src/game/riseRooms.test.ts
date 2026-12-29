@@ -103,3 +103,20 @@ for (const set of ['normal', 'easy'] as const) test(`${set}: ONE FLICK, every op
   }
   assert.ok(n > 500, `${n} asked`); assert.deepEqual(bad.slice(0, 12), [], `${bad.length} of ${n}`); console.log(`${set}: ${n} flicks`);
 });
+/**
+ * THE LID IS GONE, AND THERE IS ONLY UP (the lead's play, 12-28: he fell back to floor 40, under black rock, and stood there 40 s: the last lift began a floor higher and no other heat blew). From every floor and column of
+ * the last room, with the lid cracking and with it gone, floor 41 open or shut, a thumb that sees nothing, only runs to and fro and hops, is out within 15 s; and whoever is over the lowest floor never falls to it again.
+ */
+for (const set of ['normal', 'easy'] as const) test(`${set}: THE LID IS GONE: from every floor and column a thumb that only walks and hops is out within 15 s, and nobody falls to the lowest floor again`, () => {
+  const { r, R } = open(set), top = R.ys.length - 1, base = sectionOf(R.laid.row, top - 1).base, bad: string[] = []; let n = 0, slow = 0; assert.equal(top - base, 4, 'four floors, the lift from the second');
+  for (const phase of ['crack', 'lifts'] as const) for (const low of [-1, 2]) for (let f = base; f < top; f++) for (let c = 0; c < 3; c++) for (const first of [-1, 1]) for (const pace of [0.9, 1.5]) for (const beat of [0, 2.5]) for (const seed of [1, 2]) {
+    if (f === base + 1 && low === c) continue;
+    lay(r, R, base, [low, 0, 0], -1, f, c); if (phase === 'lifts') R.run.holes[top] = 0; R.end = { c: 0, t: phase === 'lifts' ? 40 : 0, phase }; R.beat = beat; n++;
+    // (each way takes it 0.6 to 1.4 of its pace: one that swung to the same px each time turned 20 px short of the steam for ever, and no thumb does that)
+    let t = 0, fell = false, k = first, turn = 0, z = seed * 7919 + n; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647, over = f > base; turn = pace * (0.6 + 0.8 * rnd());
+    for (; t < 20 && R.end?.phase !== 'gone' && !(r.p.grounded && r.p.y <= R.ys[top] + 3); t += DT) { if (t >= turn) { k = k < 0 ? 1 : -1; turn = t + pace * (0.6 + 0.8 * rnd()); } const h = Math.round(t / DT) % 24; r.frame({ left: k < 0, right: k > 0, press: h === 0, jump: h < 5 }); if (over && t > 0.2 && r.p.grounded && R.at === base) fell = true; }
+    // (while the lid cracks nobody can be out: 2.7 s of it)
+    const took = t - (phase === 'crack' ? RISE.ring + RISE.lies : 0); slow = Math.max(slow, took); if (took > 15 || fell) bad.push(`${phase}, floor ${f} at ${c}, ${low < 0 ? 'shut' : 'open'} under, first ${first < 0 ? 'left' : 'right'}, ${pace} s a way: ${fell ? 'fell to the lowest floor' : `${took.toFixed(1)} s, on ${R.at}`}`);
+  }
+  assert.ok(n > 600, `${n}`); assert.deepEqual(bad.slice(0, 10), [], `${bad.length} of ${n}`); console.log(`${set}: ${n} ways out, slowest ${slow.toFixed(1)} s`);
+});

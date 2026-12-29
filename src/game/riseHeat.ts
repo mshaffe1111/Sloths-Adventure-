@@ -40,7 +40,7 @@ export const RISE = {
   /** the cork: he floats up (s), sticks (s; a knock or a tread on him, and he goes at once), and goes (px/s) */
   comes: 0.8, /** so long he waits for whoever stands in his way (s), then he shoulders him aside */ nudge: 0.35, sticks: 2.2, pops: 1150, /** whoever falls on him as he only sits there, he throws up again (px/s): one low storey and a hand */ catches: 800,
   /** the last floor: the ring on its way down (s), lying there (s), and how fast it lifts him (px/s), how high over that floor (px) */
-  ring: 2, lies: 0.7, lifts: 330, out: 230,
+  ring: 2, lies: 0.7, lifts: 360, out: 230, /** and how near its middle it takes him (px): the whole slab, and a hand more */ takes: 90,
 } as const;
 /** WHAT RIDES IN A CHIMNEY THAT GOES THROUGH ITS ROOF, once for each: so many petals, the last so far under the roof, and he has one this near (px); over the roof he cheers so long (s) */
 export const GIFT = { n: 7, roof: 70, near: 46, cheer: 0.8 } as const;

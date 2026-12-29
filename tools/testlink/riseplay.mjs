@@ -50,7 +50,12 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     if (way) { await page.getByRole('button', { name: 'Switch' }).click(); await page.getByRole('button', { name: { one: 'One chimney', two: 'Which two?', ask: 'Where? Ask up there', quick: 'Quick!', down: 'Down to go up', friend: 'Who can?', copy: 'He copies me', rest: 'The rest', chick: 'Who first?', last: 'The last one', mirror: 'And no middle', seat: 'He keeps it open' }[way] }).click(); await page.waitForTimeout(200); }
     if (argv.includes('--easy') && !game) { await page.getByRole('button', { name: 'Switch' }).click(); await page.getByRole('button', { name: 'Normal', exact: true }).click(); await page.waitForTimeout(200); if (await page.getByText('Normal', { exact: true }).count()) await page.getByRole('button', { name: 'Switch' }).click(); }
     let q; for (const end = Date.now() + 60000; !(q = await S()) || !q.g || q.t < 0.4; await wait(20)) if (Date.now() > end) throw new Error('it never starts');
-    const t0 = q.t, hp = q.hp; await shot('start');
+    let t0 = q.t; const hp = q.hp; await shot('start');
+    if (argv.includes('--fallen')) {
+      // (the lead's play, 12-28: the lid is gone, and he has fallen back to the last room's lowest floor, x 19, under black rock. The hand plays on from there; the pictures say what a player sees)
+      await page.evaluate(() => { const e = window.__toy.engine(), R = e.pieces.find((k) => k.kind === 'rise'), T = R.ys.length - 1, q = R.run; R.ys.forEach((_, i) => R.looked.add(i)); R.first = { t: 99, x: 0, y: 0, at: 0, floor: 0, cut: true }; q.holes.fill(-1); q.weak.fill(-1); q.shuts = []; q.cold = -1; q.since = 0; q.holes[T - 3] = 2; q.holes[T - 2] = q.holes[T - 1] = q.holes[T] = 0; R.end = { c: 0, t: 0, phase: 'lifts' }; R.ask = R.copies = null; Object.assign(e.player, { x: R.laid.row.x + 19, y: R.ys[T - 4] - 2, vx: 0, vy: 0, grounded: false }); R.at = T - 4; R.thrown = false; });
+      await wait(900); await shot('fallen'); q = await S(); t0 = q.t;
+    }
     if (argv.includes('--shafts')) {
       // (ONE FLICK IN EVERY OPEN SHAFT, by a real finger: every room, every column a line can stand in, its roof whole and open, the steam 1 s and 6 s old; he stands, flicks once, and the finger is off the glass. READ-1, 12-28)
       const all = await page.evaluate(() => { const R = window.__toy.engine().pieces.find((k) => k.kind === 'rise'), F = R.laid.row.floors, out = []; for (let base = 0; base < F.length; ) { let roof = base + 1; while (roof < F.length && F[roof - 1].up < 300 && !/^p+$/.test(F[roof - 1].cells)) roof++; if (roof - base > 2) for (let c = 0; c < 3; c++) if (F[roof - 2].cells[c] === 't' && F[roof - 3].cells[c] === 't') for (const open of F[roof - 1].cells[c] === 'p' ? [false] : [false, true]) for (const age of [1, 6]) out.push({ base, roof, c, open, age }); base = roof; } return out; });
@@ -90,12 +95,14 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     const marks = [{ t: t0, n: q.log.length, f: 0 }]; let hpWas = q.hp;
     // (where the seconds go, room by room; also of a play that never got out)
     split = () => { const ev = (a, b, w) => q.log.slice(a.n, b.n).filter((k) => k === w).length; marks.push({ t: q.t, n: q.log.length, f: q.at }); for (let i = 1; i < marks.length; i++) { const a = marks[i - 1], b = marks[i], roof = section(a.f).roof, r = section(a.f).base === a.f ? roof : b.f; if (b.t - a.t > 0.5) console.log(`  ${name} floors ${a.f}-${r}${b.f < r ? ` (still at ${b.f})` : ''} ${q.cells[r - 1]}: ${(b.t - a.t).toFixed(0)} s, holes ${ev(a, b, 'hole')}, thrown ${ev(a, b, 'thrown')}, bumps ${ev(a, b, 'bump')}, fell ${ev(a, b, 'fell')}, grew shut ${ev(a, b, 'heals')}, sat ${ev(a, b, 'sits')}, helped ${ev(a, b, 'kind')}`); } };
-    const outs = []; let looks = 0, outside = 0, worst = 0, lastX = q.x, lastY = q.y, lastT = q.t, longest = 0, where = '', was = q.log.length, secs = [];
+    const outs = []; let newHoles = -1, newAt = -1, newT = 0, looks = 0, outside = 0, worst = 0, lastX = q.x, lastY = q.y, lastT = q.t, longest = 0, where = '', was = q.log.length, secs = [];
     for (const end = Date.now() + cap * 1000; ; await wait(16)) {
       q = await S();
       // (he has walked on to the note: it lies open over the picture, and he closes it)
       if (game && !got.has('note') && !(await page.evaluate(() => window.__toy.engine().collectibles.some((c) => c.findId === 'w9_note' && !c.collected)))) { const x = page.locator('button:has-text("Close"):visible').first(); if (await x.count()) { await lift(); await wait(600); await once('note'); await x.tap(); await wait(400); console.log(`  ${name}: he found the note, floor ${q.at}`); continue; } }
       if (q.g && Math.abs(q.y - q.ys[top]) < 4) break;
+      // (nothing new for 20 s of the stage's clock, no floor and no hole: that is a player who is stuck, not one who is slow)
+      { const holes = q.log.filter((k) => k === 'hole' || k === 'copy' || k === 'kind').length; if (holes !== newHoles || q.at !== newAt) { newHoles = holes; newAt = q.at; newT = q.t; } else if (q.t - newT > 20) throw new Error(`${name}: 20 s without a new floor or hole: ${JSON.stringify({ ...q, log: q.log.slice(-14) })}`); }
       if (Date.now() > end) throw new Error(`${name}: ${cap} s and still at ${JSON.stringify({ ...q, log: q.log.slice(-12) })}`);
       if (q.hp < hpWas) { console.log(`  ${name}: a heart at ${(q.t - t0).toFixed(1)} s, floor ${q.at}, x ${Math.round(q.x)}, after ${q.log.slice(-4).join(' ')}`); await once(`heart-${q.at}`); } hpWas = q.hp;
       if (q.seat >= 0) await once(`seat-${q.seat}`); if (q.log.at(-1) === 'wakes') await once('wakes');

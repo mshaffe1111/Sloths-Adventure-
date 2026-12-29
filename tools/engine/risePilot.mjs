@@ -88,6 +88,8 @@ export function riseHand(q0, io, { hand = 'sure', eager: isEager = false, own: i
     if (wall && f === base + 1 && h1 !== L) { yield* go(mid(wall.c), 6); return; }
     if (hand === 'child' && rnd() < 0.02) { yield io.slide(rnd() < 0.5 ? 1 : -1); yield io.wait(400); }
     const B = climbs ? [...q.cells[f]].flatMap((k, i) => (k === 't' ? [i] : [])).sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0] : near0 ? 0 : L, side = climbs ? (L < B ? -1 : 1) : near0 || L < n - 1 ? 1 : -1, hB = climbs ? q.holes[f + 1] : h1;
+    // (under the foot of the last lift: up by the hole that stands open there, and over to it)
+    if (q.end && q.end.phase === 'lifts' && q.g && q.at < top - 3) { const h = q.holes[q.at + 1]; if (h < 0) { yield io.lift(); return; } if (yield* go(mid(h), 16)) { yield io.lift(); yield io.flick(); yield io.wait(500); } return; }
     if (q.end) { yield* go(mid(q.end.c), 16); if (q.end.phase === 'gone') yield io.slide(1); return; }
     if (!q.g && !q.thrown && q.cells[roof - 1][0] === 'm' && q.cells[roof - 2][1] !== 't' && q.holes[sec.base + 2] === 0 && q.holes[sec.base + 3] === 0 && q.holes[roof] !== 0) { yield io.slide(0); return; }
     if (!q.g) {
