@@ -8,6 +8,10 @@ import { COAT_TOY, COAT_TOY_ROW as T, coatToyLayout } from './direct/coatHarness
 import { PILED, SHELF as DECK, UP } from './direct/level96.ts';
 import type { Setting } from './direct/lay.ts';
 import { mudFrom, COAT, HELP, HUNTER, PILE, coatFaults, newCoatRun, stepCoat, type CoatEvent, type CoatRow, type HunterPhase } from './mudCoat.ts';
+import { coatView } from './coatView.ts';
+import { layDirect } from './direct/lay.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { validateStage } from './levelCheck.ts';
 import type { CoatPiece } from './pieces/coatPiece.ts';
 import type { HeatPiece } from './pieces/heatPiece.ts';
 
@@ -206,4 +210,10 @@ for (const s of S) test(`${s}: at the bare wall the picture shows him the nearer
 for (const s of S) test(`${s}: who sits up on the shelf is in the picture, upright too, before Pokey can give his coat to the one under it`, () => {
   const k = H.findIndex((h) => h.shown), up = H[k], i = H.findIndex((h) => h.follows && Math.abs(h.y - up.y - DECK) < 1), low = H[i]; assert.ok(k > 0 && i > 0);
   for (let x = low.x - COAT.give.big + 1; x < up.x + 60; x += 25) { const q = toy(s), host = (q.sim.e as unknown as { pieceHost: { frame(b: { x0: number; x1: number; y0: number }): void } }).pieceHost, was = host.frame.bind(host); let box: { x0: number; x1: number; y0: number } | null = null; host.frame = (b) => { box = { ...b }; was(b); }; q.sim.stand(x, low.y); q.coat.run.on = true; q.sim.frame({}); const b = box as { x0: number; x1: number; y0: number } | null; assert.ok(b && b.x0 <= x && b.x1 >= up.x + 20 && b.x1 - b.x0 <= 440 && b.y0 < up.y - 140, `from ${x}: ${JSON.stringify(b)}`); }
+});
+test('the level check: with everybody where he will lie there is a way to the door; one who can be brought no mud, or half a pile, is no way, and it says so', () => {
+  const st = layDirect(threadFixtureLevel(COAT_TOY), coatToyLayout('normal'), 'normal'), ways = (coat: typeof st.coat) => validateStage({ ...st, coat }).errors.join('; '), c = st.coat!, y = H[0].y;
+  const said = { whole: ways(c), nobody: ways(undefined), 'no mud at the first place': ways({ ...c, puddles: c.puddles.filter((q) => q.y !== y) }), 'half a pile': ways({ ...c, hunters: c.hunters.map((h, i) => (i === PILES[1] ? { ...h, pile: undefined } : h)) }) };
+  assert.deepEqual(Object.entries(said).map(([k, v]) => `${k}: ${v ? 'no way' : 'a way'}`), ['whole: a way', 'nobody: no way', 'no mud at the first place: no way', 'half a pile: no way']);
+  assert.equal(coatView(st).vines!.length, st.vines.length); assert.equal(coatView({ ...st, coat: { ...c, puddles: [] } }).vines!.length, st.vines.length - 1, 'no mud, no tail');
 });

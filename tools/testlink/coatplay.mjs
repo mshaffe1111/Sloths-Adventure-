@@ -51,15 +51,17 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     if (argv.includes('easy')) { await page.locator('.ft-chip').tap(); await page.getByRole('button', { name: 'Normal' }).tap(); q = await until((s) => s.easy && s.g && s.t > 0.4 && s.t < 9, 20, 'it is not Easy'); }
     const from = argv.includes('--from') ? argv[argv.indexOf('--from') + 1] : '';
     if (from) { await page.locator('.ft-chip').tap(); await page.getByRole('button', { name: new RegExp(`^${from}\\. `) }).tap(); await page.waitForTimeout(400); await page.evaluate(() => { window.__floors = window.__shelves = undefined; }); q = await until((s) => s.g && s.t > 0.4 && s.t < 9, 20, 'that place never starts'); }
-    let r = Number(arg('--seed', 17)); const queue = [], hand = coatHand(who, () => { r = (r * 1664525 + 1013904223) >>> 0; return r / 4294967296; }), t0 = q.t; let hp = q.hp, lost = 0, up2 = 0; const at = { x: 0, y: 0, n: 0, t: q.t };
+    let r = Number(arg('--seed', 17)); const queue = []; let held = { d: 0 }; const hand = coatHand(who, () => { r = (r * 1664525 + 1013904223) >>> 0; return r / 4294967296; }), t0 = q.t; let hp = q.hp, lost = 0, up2 = 0; const at = { x: 0, y: 0, n: 0, t: q.t };
     await shot('start');
     for (const end = Date.now() + 420000; ; await page.waitForTimeout(12)) {
       q = await S();
       if (q.x > q.exit - 45) break;
       if (Date.now() > end) throw new Error(`420 s and still at ${Math.round(q.x)}, ${Math.round(q.y)}`);
       if (q.hp < hp) lost += hp - q.hp; hp = q.hp;
-      queue.push([q.t, hand({ ...q, still: Math.abs(q.vx) < 60 })]); while (queue.length > 1 && queue[1][0] <= q.t - lag) queue.shift();
-      const m = queue[0][0] <= q.t - lag ? queue[0][1] : { d: 0 }; if (lag && m.hop && queue[0][2]) delete m.hop; queue[0][2] = 1;
+      queue.push([q.t, hand({ ...q, still: Math.abs(q.vx) < 60 })]);
+      // (a late finger does what it wanted then: the newest that is due, and no hop between two looks is lost)
+      let m = held; for (; queue.length && queue[0][0] <= q.t - lag; queue.shift()) m = { ...queue[0][1], ...(m.hop && !queue[0][1].hop ? { hop: true, once: m.once } : {}) };
+      held = { ...m }; delete held.hop;
       // (nothing moves for 20 s: he is stuck, whatever the clock says)
       if (Math.abs(q.x - at.x) > 30 || Math.abs(q.y - at.y) > 30 || q.log.length > at.n) Object.assign(at, { x: q.x, y: q.y, n: q.log.length, t: q.t }); if (q.t - at.t > 20 && who !== 'blind') throw new Error(`20 s and nothing moves: x ${Math.round(q.x)}, y ${Math.round(q.y)}`);
       if (who === 'blind' && q.t - t0 > 90) break;

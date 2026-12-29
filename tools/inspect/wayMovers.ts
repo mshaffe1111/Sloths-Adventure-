@@ -16,6 +16,8 @@ type Any = Record<string, never>;
 export const STIRS = { near: 900, slide: 2.2, /** a petal this far to the side of him on it he has to lean over to (m) */ lean: 0.6, /** what he has done counts as done this long (s) */ now: 0.1, /** an ear so far up has heard him (tiptoe.ts, 0 to 1); a gift is so long on its way and patted down (s) */ hears: 0.05, gift: 2.2 } as const;
 type Doors = { at: number; babe: string; stare: unknown; gifts: readonly number[]; sleepers: ReadonlyArray<{ door: number; ear: number; eye: number }> };
 
+/** an animal is close (wayPace.ts PACE.foe) */
+const PACE_FOE = 260;
 /** by a piece's kind. `dir`: the way his thumb pushes; `on`: the platform he stands on */
 const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = {
   // a stone with a face: asked, it takes a breath and moves; a gate stands open for a while (faceStone.ts)
@@ -100,6 +102,13 @@ const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = 
   monarch: (q: { m: { mode: string; up: number; off: number; out: boolean }; round?: number; rows?: readonly unknown[]; now?: { brings: number | null }; brings?: number | null }) => {
     const m = q.m; if (m.mode === 'breath' || ((m.mode === 'comes' || m.mode === 'settles' || m.mode === 'hangs') && !m.out && (m.off > 0 || (m.mode === 'comes' && m.up > 0)))) return 'deed';
     return ['comes', 'reads', 'carries', 'stands', 'won'].includes(m.mode) || typeof (q.now ?? q).brings === 'number' ? 'watch' : null;
+  },
+  // the coat of mud (mudCoat.ts; 9-6, ENG-W9HEAT): whatever happens to it this step (he has it, somebody takes it), he holds it out to somebody, or a greedy one comes up before him: that is the deed. Whoever has it puts
+  // it on, trots off with it, brings it to his small one, or lifts him; or comes after him, and he waits: watching. To walk along with it, or before one who follows, is nothing
+  coat: (q: { now: readonly unknown[]; run: { on: boolean; hold: number; asks: number; hunters: ReadonlyArray<{ phase: string; x: number }> }; laid: { hunters: ReadonlyArray<{ y: number }> } }, p) => {
+    const near = (i: number, far: number) => Math.abs(q.run.hunters[i].x - p.x) < far && Math.abs(q.laid.hunters[i].y - p.y) < 320, some = (far: number, ...ph: string[]) => q.run.hunters.some((h, i) => ph.includes(h.phase) && near(i, far));
+    if (q.now.length || q.run.hold > 0 || q.run.asks > 0 || some(PACE_FOE, 'shivers', 'up')) return 'deed';
+    return some(STIRS.near, 'puts', 'trots', 'looks', 'brings', 'comes', 'lifts', 'follows') ? 'watch' : null;
   },
   // a carving, before it begins for him and after it is done
   picture: (q: { run?: unknown }) => (q.run ? 'watch' : null),

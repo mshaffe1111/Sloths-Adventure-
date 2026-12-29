@@ -32,7 +32,7 @@ export const COAT = {
   /** he gives: this near beside a big one, a small one (px from their middles); still for so long (s); he holds it out from `shows` on */
   give: { big: 128, small: 92, wait: 0.8, shows: 0.22, /** pushing on the spot, so long; the spot is so wide to each side (px) */ busy: 1, spot: 46, /** who follows and has lain down in the wrong place once: from then on, away from the wall, he takes it only after this many times as long */ again: 2 },
   /** who follows: he sees a coat from this far; keeps this far off (a short stop gives him nothing), and comes this near once Pokey has stood so long (s); so fast (px/s); from this near to the end of his way he shuffles up to it */
-  sees: 440, wakes: 120, heels: 146, close: 96, stood: 0.7, trots: 165, shuffles: 150,
+  sees: 440, wakes: 120, heels: 146, close: 96, stood: 0.7, trots: 215, shuffles: 150,
   /** Pokey has walked off when he is this far (px); a big one whose small one Pokey was kind to looks over to him so long (s), and then at Pokey */
   walked: 330, over: 1.7,
   /** he has stood by a sad one so long (s): he points to the nearest mud, up to so far below him (px) */

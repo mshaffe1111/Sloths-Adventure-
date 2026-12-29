@@ -16,9 +16,9 @@
  *   9  ALL OF IT     mud before a greedy one, and behind him (SCOUT-W7: one way back less); one who follows and has a tired one to think of first; and the ledge
  *  10  up there: a paw, mud on his head, a cloud
  */
-import { HUNTER, type CoatRow, type HunterRow } from '../mudCoat.ts';
+import { COAT_MOMENTS, HUNTER, type CoatRow, type HunterRow } from '../mudCoat.ts';
 import type { CoolRow, HotRow } from '../heatGround.ts';
-import type { DirectLayout, Floor, Setting } from './lay.ts';
+import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 
 /** a ledge: too high for his double jump, and one hop and a jump from the back of who sleeps there */
 export const UP = 218;
@@ -35,7 +35,7 @@ export const PLACES: readonly Place[] = [
   { name: 'give', w: 1240, mud: [430], hot: [[560, 880]], who: [{ x: wall(1240), who: 'big', left: true }], petals: [[300, 60], [720, 70], [980, 60]] },
   { name: 'keep it', w: 1010, mud: [230], hot: [[320, 720]], who: [{ x: 560, who: 'small', left: true }, { x: wall(1010), who: 'big', left: true }], petals: [[560, 150], [700, 60]] },
   { name: 'to whom', w: 1450, mud: [230, 825], hot: [[320, 480], [915, 1240]], who: [{ x: 630, who: 'big', left: true }, { x: 1130, who: 'small', left: true }, { x: wall(1450), who: 'big', left: true }], shelf: [540, 1250],
-    petals: [[710, UP + 50], [800, UP + 50], [890, UP + 50], [980, UP + 50], [1070, UP + 50], [1160, UP + 50], [1350, UP + 90]] },
+    petals: [[710, UP + 50], [890, UP + 50], [1070, UP + 50], [1350, UP + 90]] },
   { name: 'where', w: 1300, mud: [230], hot: [[320, 560], [860, 1060]], who: [{ x: 700, who: 'big', left: true, follows: [420, wall(1300)] }], petals: [[960, 60], [1180, 60]] },
   { name: 'let them', w: 1330, rise: PILED, mud: [230], hot: [[320, 1040]], who: [{ x: 570, who: 'small', left: true, pile: true }, { x: 960, who: 'small', left: true, pile: true }], petals: [[570, 150], [765, 60], [960, 150], [1180, 60]] },
   { name: 'past a robber', w: 1500, mud: [230], hot: [[320, 480], [760, 1120]], who: [{ x: 620, who: 'big', left: true, follows: [420, wall(1500)] }, { x: 960, who: 'small', left: true }], petals: [[960, 150], [1240, 60]] },
@@ -51,6 +51,23 @@ const END = { w: 760, paw: 240, exit: 560 };
 const BASE = 600 + PLACES.reduce((n, p) => n + (p.rise ?? UP) + (p.deck ? SHELF : 0), 0);
 
 export interface Laid96 { /** in the order he climbs them */ floors: Array<{ x0: number; x1: number; y: number; name: string; deck?: true }>; shelves: Array<{ x0: number; x1: number; y: number }>; coat: CoatRow; hot: HotRow[]; petals: Array<{ x: number; floor: number; n: number }>; flags: Array<{ x: number; floor: number }>; exit: { x: number; y: number }; width: number; height: number }
+/** its words (W8-PITCH-1, the lead's yes, 12-29: reference/design/v2/w9-words.md on t-w8-pitch-1). Dot: the first time a coat is taken; and to who stands by the first big one in his coat and gives nothing. Flicker looks back at the sleepers */
+export const WORDS_96 = {
+  name: 'Ash Fields', description: 'The ground is hot, and so are they. Bring everybody some mud.', end: 'cool everybody\u00a0down',
+  mud: "They don't want you. They want your mud!", stays: "Stay beside him. He'll take it.", asleep: "Everyone's asleep. Everyone looks happy. What was in that mud?",
+} as const;
+/** what stands in the real level and not in its gray toy: the words, Flicker, and Dot's envelope on the shelf with the petals */
+function own96(L: Laid96): Partial<Beat> {
+  const at = (name: string) => L.floors.find((f) => f.name === name)!, first = at('give'), shelf = L.shelves[0], five = at('let them');
+  return {
+    fireflies: {}, finds: [{ x: shelf.x1 - 70, floor: shelf.y, id: 'w9_pocket' }],
+    says: [
+      { x: 0, text: WORDS_96.mud, teach: true, on: COAT_MOMENTS.takes },
+      { x: first.x1 - 330, beforeX: first.x1, text: WORDS_96.stays, teach: true, on: COAT_MOMENTS.mud, after: 7, unless: COAT_MOMENTS.takes },
+      { x: five.x0 + 60, text: WORDS_96.asleep, story: 'Flicker', passX: five.x0 + 700 },
+    ],
+  };
+}
 /** the places one after the other, each a ledge higher */
 export function lay96(places: readonly Place[] = PLACES): Laid96 {
   const L: Laid96 = { floors: [], shelves: [], coat: { puddles: [], hunters: [] }, hot: [], petals: [], flags: [], exit: { x: 0, y: 0 }, width: 0, height: BASE + 260 };
@@ -72,15 +89,17 @@ export function lay96(places: readonly Place[] = PLACES): Laid96 {
   L.coat.paw = { x: x + END.paw, y }; L.exit = { x: x + END.exit, y }; L.width = x + END.w;
   return L;
 }
-export function layout96(_s: Setting, places: readonly Place[] = PLACES): DirectLayout {
+export function layout96(_s: Setting, places: readonly Place[] = PLACES, real = false): DirectLayout {
   const L = lay96(places);
   // (mud, and whoever may sleep: cool places he makes himself, learned in the first place)
   const cools: CoolRow[] = [...L.coat.puddles.map((q): CoolRow => ({ kind: 'earth', x: q.x, w: q.w, y: q.y })), ...L.coat.hunters.flatMap((h): CoolRow[] => [h.x, ...(h.gives !== undefined ? [h.gives] : [])].map((x) => ({ kind: 'earth', x, w: 112, y: h.y })))];
   return {
-    width: L.width, height: L.height, spawn: { x: 150, floor: BASE }, exit: { x: L.exit.x, floor: L.exit.y }, gray: true,
+    width: L.width, height: L.height, spawn: { x: 150, floor: BASE }, exit: { x: L.exit.x, floor: L.exit.y }, ...(real ? {} : { gray: true as const }),
     beats: [{
-      name: 'the ash fields', x0: 0, x1: L.width, coat: L.coat, hot: L.hot, cools, flags: L.flags, petals: L.petals,
+      ...(real ? own96(L) : {}), name: 'the ash fields', x0: 0, x1: L.width, coat: L.coat, hot: L.hot, cools, flags: L.flags, petals: L.petals,
       floors: [...L.floors.map((f): Floor => ({ x0: f.x0, x1: f.x1, y: f.y, style: 'moss_stone', ...(f.deck ? { thin: 24 } : {}) })), ...L.shelves.map((f): Floor => ({ ...f, style: 'moss_stone', thin: 24 }))],
     }],
   };
 }
+/** 9-6 as it will stand in world9.ts, once it is painted (ART-W6) and the lead has played it. Not entered before */
+export const LEVEL_96: DirectLevel = { id: '9-6', layouts: [{ normal: layout96('normal', PLACES, true), easy: layout96('easy', PLACES, true) }] };
