@@ -456,8 +456,9 @@ export const SFX: Record<string, Fx> = {
   },
   /** [ENG-STEPFOOT] a whole mountain asleep, one half of a breath, `arg` 0 out, 1 in, 2 a short one out, half a second and faint (pieces/bentTreePiece.ts, whose clock it is): deep and slow. In, a rattle that climbs; out, a long breath that
    *  falls with a flutter in it. Each is loudest at its middle, as the wind it makes is. Its weight is over 400 Hz too, where a phone has a voice */
-  mountainSnore(core, _k, arg = 0) {
-    const c = core.ctx, t = c.currentTime, d = out(core, 0.7), secs = arg === 2 ? 0.55 : 1.6, swell = c.createGain(), hump = new Float32Array(new ArrayBuffer(33 * 4));
+  mountainSnore(core, _k, kind = 0) {
+    // (3 and 4: out and in from far off, heard at its foot before anybody has felt it)
+    const c = core.ctx, t = c.currentTime, arg = kind % 3, d = out(core, kind > 2 ? 0.2 : 0.7), secs = arg === 2 ? 0.55 : 1.6, swell = c.createGain(), hump = new Float32Array(new ArrayBuffer(33 * 4));
     // (the wind's own shape, bentTree.ts breathAt: the ear knows its height, eyes shut)
     for (let i = 0; i < 33; i++) hump[i] = FLOOR + (arg === 1 ? 0.42 : arg === 2 ? 0.8 : 1.15) * Math.sin((Math.PI * i) / 32) ** 1.6;
     swell.gain.setValueCurveAtTime(hump, t, secs); swell.connect(d);

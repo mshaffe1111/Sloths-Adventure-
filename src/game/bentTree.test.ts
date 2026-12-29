@@ -347,6 +347,11 @@ test('nothing of any of these stages goes over the top of its world: the view st
     if (r.mouth?.cough) assert.ok(r.mouth.cough.y > 700, `${way}: the smaller hole at ${r.mouth.cough.y}`);
   }
 });
+test('Dot does not say it over and over: the same words six seconds, twenty apart, three times at one tree', () => {
+  const t = toy('level'); t.walk(1); const ups: number[] = []; let was: string | false = false;
+  for (let i = 0; i < 120 * 30; i++) { t.sim.frame(); const now = t.P.says; if (now && now !== was) ups.push(time(t)); was = now; }
+  assert.equal(ups.length, 3); assert.ok(ups[1] - ups[0] >= 20 && ups[2] - ups[1] >= 20, ups.join(' '));
+});
 /** THE HANDS (the lead's page of 12-29): each says what it does next: wait (s), then pull so far (css px) that way (rad off straight back), over so long, hold, and let go. `lull`: lets go only while no breath helps */
 type Hand = (r: () => number) => { wait: number; px: number; off: number; over: number; hold: number; wrong?: boolean; lull?: true };
 const HANDS: Record<string, Hand> = {
