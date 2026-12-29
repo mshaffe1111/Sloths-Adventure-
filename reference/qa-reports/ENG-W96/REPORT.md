@@ -1,71 +1,56 @@
-# 9-6 Ash Fields, whole, in gray (ENG-W9HEAT), Sat 12-26
+# 9-6 Ash Fields (ENG-W9HEAT), Tue 12-29
 
-`python3 tools/testlink/build.py --toy w96` (the switch, top left, opens it at any of its places), or `?fixture=w96` (stage 9-96). Rule: src/game/mudCoat.ts. Level: src/game/direct/level96.ts. Main b1670be5f is in it. In no world's list yet.
+Branch `t-eng-w7face`, hash: see the last section. To play: `python3 tools/testlink/build.py --toy w96p` (painted; the switch, top left, opens it at any place) or the game itself, stage 9-6. Rule: src/game/mudCoat.ts. Piece: src/game/pieces/coatPiece.ts. Level: src/game/direct/level96.ts. Paint: ART-W6 (src/game/coatPaint.ts).
 
-**Little ones grab, big ones ask, and one of them follows. To stay beside somebody with the coat IS giving.**
+**Wet mud is a coat. The little ones grab it, the big ones ask for it, and to stay beside somebody with it IS giving. Who has it sleeps, and is a step.**
 
 ## What I do not trust, worst first
-1. **Whether place 4 is found:** he trots after the coat, and lies down where he gets it. Nobody is stuck, but whether a child then thinks "I lead him" only a child can say.
-2. **Whether place 5 is found:** till then a greedy one is to be hopped over. Here nobody sits under the ledge, and he is to let them have it. Who is robbed sees it by himself (the robber trots to the wall and lies down there); who hops over both stands at a bare wall with his coat, and has to go back.
-3. **A child still needs over three minutes on the page:** 3:13 to 3:24 (it was 3:21 to 3:33). Without a page it is 2:20 to 2:47 on Normal, 2:07 to 3:00 on Easy.
-4. **The hand that knows needs 94 s, as before:** the new ways up are no slower than the old one, so they gave it no seconds.
-5. Seven of the ten climbs are still a hop on a sleeper's back.
-6. The coat in his paw, the shorts, the tail, the lift: all stand-ins. The top one of the pile is a tall bundle, not yet a cat curled up. No real phone, nobody has heard it.
+@WORST@
 
-## Three other ways up (the lead, Saturday 2:09 PM)
-| place | whom has he helped | how that one helps him |
-|---|---|---|
-| 5 let them | two greedy little ones | whoever has a coat trots to the wall and lies down, the second on top of the first. That ledge is 258 high: from one of them no jump gets there, from both one does, with an early second hop or a late one |
-| 7 up to him | a big one up on the ledge, a paw hanging down | Pokey holds the coat up to him; he falls asleep up there, and his tail comes down: a climb |
-| 8 for somebody else | the tired little one | the big one, who has no coat himself, cups his paws and lifts Pokey up. (Bring him a coat too, and he sleeps, and is a step like the others) |
+## The lead's six orders of 12:31 PM
+| # | order | how it is now | how it is checked |
+|---|---|---|---|
+| 1 | the mum calls, and stays | he runs off without having been lifted: one sigh, she looks at him, and her paws go up at that moment, not up to 2.6 s later. She calls again after 5 s at the soonest. She waits there for ever, and the picture keeps her in it up to 385 px off (upright is 440 wide) | test "he runs off from who would lift him"; pictures upright and sideways |
+| 2 | a cat takes the mud from behind too | the reach is as long as his picture: whoever touches it in mud has been noticed, left or right. Without mud he bumps no further than before | test "from either side" |
+| 3 | the hot tiles of place 11 | the edge of the pool is cool ground for 65 px more, on the side he comes back to; the first hot tile after the pool is that much later | played; the heat rule's own tests |
+| 4 | the pointing arm | @ARM@ | |
+| 5 | "+100" never on his face | it starts 104 px over his feet when he picks something at his own place | test: all the petals of the level; without the change it fails at 44 px |
+| 6 | trousers in the roll and on the climb | @TROUSERS@ | |
+| | the cloud at the door | it drifts back as he nears the door, so its top is seen | pictures |
 
-**A rule I changed:** a stop of a second beside the one who follows laid him down in the wrong place, in one play six times over. Once fresh mud has woken him there, away from the wall he takes it only after twice as long. At the wall it is as before.
+## The dead end behind the coat, and how it is tested now
+**What it was:** place 13. The big one hands his coat on to the tired little one and follows whoever has mud. A quick hand ran on to the wall in a new coat while she was still handing the first one on. She only sees 440 px; he stood at the wall 700 px away, she never came, and nothing ever happened again.
+**Why my test had not found it:** its hands all wait, or turn round after a while. None ran to the wall and stayed there.
+**Now:**
+- She comes to the end of her way to whoever waits there in her coat, however far off he is; and if she lies asleep in the wrong place she gets up for it.
+- The law test ("from every state of every place he gets on") has a second hand, 'hops': it runs to the wall, pushes there and hops, and never turns back by itself. 804 starts for each setting: every place, everybody awake, each one alone asleep at both ends of his way and in the middle, all asleep, with a coat and without, from three points, both hands.
+- A start fails after 45 s, or when nothing at all has happened for 15 s. The longest is 23 s, the longest quiet 8.2 s.
+- A test of its own for her: "he runs ahead to the end of her way".
+**What it still does not test:** two or more of them half way through something at the same moment. Only whole plays go through that.
 
 ## The places, each a new question
 | | question | what is new |
 |---|---|---|
 | 1 give | will you stay with him? | a shy big one under a ledge |
 | 2 keep it | can you keep it? | a greedy little one on the way: hop |
-| 3 to whom | who gets it? | two big ones: over the shelf with petals, or low and long |
+| 3 to whom | who gets it? | two big ones: over the shelf, or low and long |
 | 4 where | where does he lie down? | he follows the coat |
 | 5 let them | what if they have it? | the robbers are the stairs |
 | 6 past a robber | two things at once | lead him, and hop |
-| 7 up to him | how do you give it to somebody up there? | hold it up; his tail; then mud up the tail, past a greedy one, to the next big one |
-| 8 for somebody else | who needs it more? | the tired little one; the big one hands it on, or smiles when Pokey does it; then he lifts him |
-| 9 all of it | | one puddle, a greedy one, one who follows and has a tired one beside him, the ledge |
-| 10 the end | | the paw, mud on his head, a cloud |
+| 7 two friends | where must he lie to help his friend? | one below, one on the shelf; both are seen from below before the first coat is spent |
+| 8 up to him | how do you give it to somebody up there? | hold it up; his tail comes down; mud up the tail |
+| 9 upstairs | the same, over a hot stretch | mud up the tail, past the heat, to the next big one |
+| 10 for somebody else | who needs it more? | the tired little one; then the big one lifts Pokey |
+| 11 the third one | is one step enough? | two robbers on hot tiles are the stairs |
+| 12 for him | the tired one is far, over the hot tiles, past a robber | the coat is what crosses the heat |
+| 13 all of it | | robbers, one who follows and has a tired one |
+| 14 the end | | the paw, mud for him, a cloud |
 
-## The lead's and SCOUT-W7's points of Saturday
-- **Not only standing gives:** 0.8 s standing, 1 s pushing on the spot, a hop beside him the moment he lands. Going by, or a leap that comes down beside him, gives nothing.
-- **The coat goes to the little one:** the big one looks over to him and smiles, a paw on his heart, then at Pokey; he is not sad till Pokey has walked off.
-- **He who follows never goes where Pokey cannot get out:** his way lies on one floor, with its mud, and a level that says otherwise does not build. By the end of his way he shuffles up to the wall, so no pocket is left.
+## Hearts (the lead, 12:02 PM)
+Normal: with the coat a bump costs the coat; without it a bump or a burn costs a heart. Easy: no hearts are lost. Two hearts lie on the way (place 7 and place 12). The flags give none back.
 
-## Found on the way
-- A child could put the follower to sleep in the wrong place and stood at the wall for ever. Now fresh mud that goes by, or stands on his back, wakes him.
-- He trotted so close that any short stop gave him the coat. Now he keeps 146 px off, and comes near when Pokey has stood for 0.7 s.
-- Hopping at the ledge beside the big one did not count: the hop was too high for the check. It does now, and it is tested.
+## Finger on the page, 390x844 and 844x390
+@PLAYS@
 
-## Measured, without a page (five plays each for child and late), all to the door
-| thumb | Normal | hearts | Easy | hearts |
-|---|---|---|---|---|
-| has understood | 94 s | 0 | 95 s | 0 |
-| kind (the tired one first) | 96 s | 0 | 96 s | 0 |
-| late | 106 to 115 s | 0 | 101 to 119 s | 0 |
-| child | 140 to 167 s | 0 to 3 | 127 to 180 s | 0 |
-| holds right | 146 s | 0 | 147 s | 0 |
-
-## Measured on the built page, a finger on the glass, upright and sideways, fourteen plays, all to the door
-| thumb | Normal | hearts | Easy | hearts |
-|---|---|---|---|---|
-| has understood | 98 and 100 s | 0 | not on the page | |
-| kind | 100 and 110 s | 0 | not on the page | |
-| late | 154 and 155 s | 0 | not on the page | |
-| child | 193 and 195 s | 2 and 2 | 195 and 204 s | 0 |
-| holds right | 149 and 152 s | 0 | 151 and 155 s | 0 |
-
-A robbed Pokey has new mud and stands there again within 8 s, reckoned at a run (a test).
-
-## Tests, on 35064cda1 (the code has not changed since)
-- 9-6's own, its thumbs, the heat, piece hook and sounds, the CI list, Easy's hearts: 88 of 88. levels.test.ts, every direct level, sound, hero, the link's own: 754 of 754. tsc, the generality check.
-- Each new way was broken on purpose, seven faults: six turned their own test red. The seventh (the lift no longer telling the engine it holds him) did not: no test sees that one.
-- Not run: the full list, the draw check, the lock against main.
+## Checked, and not
+@CHECKED@

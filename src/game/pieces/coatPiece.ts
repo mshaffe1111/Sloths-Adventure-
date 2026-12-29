@@ -67,7 +67,7 @@ export class CoatPiece implements StagePiece {
       const v = this.vines[i]; if (v) { const down = on && q.t > HELP.tail; if (v.off && down) sound.playVineGrab(); v.off = !down; }
     });
     // (after the paw a cloud comes, stands over him and goes along: shade, from somebody)
-    if (r.paw >= COAT.plop) { const door = Math.max(0, Math.min(1, (p.x - L.paw!.x - 60) / 180)); /* (before the door it drifts back and up a little, so that the door's own top is seen: the lead, 12-29) */ CLOUD.x = p.x + 260 * Math.max(0, 1 - (r.paw - COAT.plop) / 1.1) - 62 * door; CLOUD.y = L.paw!.y; heat?.coolNow(CLOUD.x - 90, CLOUD.x + 90, CLOUD.y, true); }
+    if (r.paw >= COAT.plop) { const door = Math.max(0, Math.min(1, (p.x - L.paw!.x - 60) / 180)); /* (before the door it drifts back, so that the door's own top is seen: the lead, 12-29) */ CLOUD.x = p.x + 260 * Math.max(0, 1 - (r.paw - COAT.plop) / 1.1) - 96 * door; CLOUD.y = L.paw!.y; heat?.coolNow(CLOUD.x - 90, CLOUD.x + 90, CLOUD.y, true); }
   }
   /** where he will lie: here, or (one who follows, near the end of his way) up at the wall */
   private liesAt(i: number): number { const h = this.laid.hunters[i], s = this.run.hunters[i], end = h.follows?.[1]; return end !== undefined && (h.gives === undefined || s.given) && end - s.x < COAT.shuffles ? end : s.x; }
