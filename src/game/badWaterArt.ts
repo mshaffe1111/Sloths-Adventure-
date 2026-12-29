@@ -16,12 +16,11 @@ export const BAD_WATER_URL = new URL('../assets/props/w6-water.webp', import.met
  * (tools/art/hfground/packwater810.py). Worlds 6 and 7 keep World 6's.
  */
 const WORLD_URLS: Record<number, string> = {
-  8: new URL('../assets/props/w8-water.webp', import.meta.url).href,
   9: new URL('../assets/props/w9-water.webp', import.meta.url).href,
   10: new URL('../assets/props/w10-water.webp', import.meta.url).href,
 };
 /** each world's deep water under the strip (its bottom rows) */
-const WORLD_DEEP: Record<number, string> = { 8: '#1d2235', 9: '#4b1e0a', 10: '#2d2f34' };
+const WORLD_DEEP: Record<number, string> = { 9: '#4b1e0a', 10: '#2d2f34' };
 /** the sheet the current world's water is drawn from (setBadWaterWorld) */
 export const currentBadWaterUrl = (): string => badWaterUrl(world);
 /** the sheet a world's water is drawn from */
@@ -45,11 +44,12 @@ let world = 6;
 const sheets = new Map<string, { img: HTMLImageElement | null; ready: boolean }>();
 let img: HTMLImageElement | null = null;
 let ready = false;
-/** draw this world's water from here on (each caller that knows the world sets it; the sheet starts loading) */
+/** draw this world's water from here on (each caller that knows the world sets it). Its sheet is loaded by who draws or asks for it, never by this: every level of Worlds 7 and 8 unpacked one, and none has water (12-29) */
 export function setBadWaterWorld(w: number): void {
   if (w === world) return;
   world = w;
-  load();
+  img = null;
+  ready = false;
 }
 function load() {
   const url = badWaterUrl(world);

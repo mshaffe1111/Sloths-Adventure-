@@ -25,7 +25,7 @@ import { drawCutArt } from './w1CutArt.ts';
 import { drawCrumbleTile } from './crumbleArt.ts';
 import { SHOWS_BREAK, breaks, drawCrumbs, dryBough } from './dryBough.ts';
 import { shakeOffset as breakShake } from './spanArt.ts';
-import { drawW7SwingLiana, drawW7TempleWall, groundUnder, HIGH_LEDGE, highLedge, meetsHigher, standLine } from './w7TempleArt.ts';
+import { drawW7TempleWall, groundUnder, HIGH_LEDGE, highLedge, meetsHigher, standLine } from './w7TempleArt.ts';
 import { drawW7Face } from './w7FaceArt.ts';
 import { drawW810Face } from './w810FaceArt.ts';
 import { shakeOffset } from './spanArt.ts';
@@ -819,8 +819,6 @@ const LIANA_THICK = 15;
  */
 export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number; topY: number; bottomY: number; id: number }, ang: number): boolean {
   if (!protoArtReady()) return false;
-  // (World 7: a stone lintel with its own knotted liana, not the leafy clump: w7TempleArt.ts)
-  if (kitWorld === 7 && drawW7SwingLiana(ctx, v, ang)) return true;
   // World 2's painted rope (a coil at the top and a loop at the bottom) read as a noose, and World 9's is a swing seat on two ropes:
   // those worlds swing on World 1's jungle liana instead
   const borrow = SWING_LIANA_FROM_W1.has(kitWorld);

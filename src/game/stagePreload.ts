@@ -26,9 +26,7 @@ import { w8FungusReady } from './w8FungusArt.ts';
 import { W8_FUNGUS_URL } from './w8FungusData.ts';
 import { loadW8Decor } from './w8DecorArt.ts';
 import { W8B_URL, W8C_A_URL, W8C_B_URL, W8GLOW_URL, W8VAR_URL } from './w8DecorData.ts';
-import { W7_PUZZLE_URLS, w7PuzzleReady } from './w7PuzzleArt.ts';
 import { SENTRY_URLS, sentryReady } from './sentrySprite.ts';
-import { W7_CHAIRS_URL, w7ChairsReady } from './w7ChairsArt.ts';
 import { W7_TEMPLE_URLS, w7TempleReady } from './w7TempleArt.ts';
 import { enterWorld, pendingSheets, releaseSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
 import { wearSkin } from './sheetSkin.ts';
@@ -195,15 +193,10 @@ export function start(keys: readonly string[]): string[] {
     } else if (k === 'sentry') {
       sentryReady();
       urls.push(...SENTRY_URLS);
-    } else if (k === 'chairs') {
-      w7ChairsReady();
-      urls.push(W7_CHAIRS_URL);
     } else if (k === 'crumble') {
-      crumbleArtReady();
       w7FaceReady();
-      w7PuzzleReady();
       w7TempleReady();
-      urls.push(CRUMBLE_ART_URL, ...W7_FACE_URLS, ...W7_PUZZLE_URLS, ...W7_TEMPLE_URLS);
+      urls.push(...W7_FACE_URLS, ...W7_TEMPLE_URLS);
     } else if (k === 'w2-wheel') {
       w2WheelReady();
       urls.push(W2_WHEEL_URL);
