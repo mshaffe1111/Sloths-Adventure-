@@ -100,6 +100,8 @@ export interface GuardRound {
   places?(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean;
   /** his thumb does nothing now */
   readonly holds?: boolean;
+  /** (ENG-W5G) is there rising air of its own at (x, y): the open leaf is carried up in it (StagePiece.lifts) */
+  lifts?(x: number, y: number): boolean;
 }
 export type GuardPart = 'waits' | 'walks' | 'opens' | 'plays' | 'seam' | 'end' | 'over';
 export type GuardEvent = { what: 'round'; i: number; how: 'set' | 'stays' | 'walks' | 'back' } | { what: 'begins' | 'got' | 'given' | 'won' | 'end' | 'wins' } | { what: 'miss'; x: number; cost: 'heart' | 'free' } | { what: 'moment'; name: string } | { what: 'word'; word: GuardWord };
@@ -216,7 +218,7 @@ export interface GuardianCast {
   /** THE HAND'S: what somebody does who knows the round, this moment (guardianPlay.ts makes a person of it) */
   knows?(g: Guardian, him: GuardHim): GuardDoes;
 }
-export interface GuardDoes { goes?: -1 | 0 | 1; jump?: boolean; punch?: boolean; /** both thumbs off */ off?: boolean }
+export interface GuardDoes { goes?: -1 | 0 | 1; jump?: boolean; punch?: boolean; /** both thumbs off */ off?: boolean; /** and the thumb stays up there: the leaf */ holds?: boolean }
 export const GUARDIANS: Record<string, GuardianCast> = {};
 
 /** WHAT IS WRONG WITH A ROW, in plain words; none: []. `story`: his entry in storyBosses.ts, for the card */
