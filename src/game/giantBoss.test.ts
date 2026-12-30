@@ -241,7 +241,7 @@ test('each phase adds one World 1 move: little snakes, then the stump cracks; a 
 // no two lairs share a layout: the ledges of every giant differ from the others'
 test('every giant boss has its own layout', () => {
   const sig = (w: number) => JSON.stringify((bossDefFor(w).perches ?? []).map((p) => [Math.round(p.dx / 100), Math.round(p.up / 50), p.kind ?? (p.moving ? 'm' : 's')]));
-  const giants = [1, 2, 3, 9].filter((w) => bossDefFor(w).perches?.length);
+  const giants = [1, 2, 4, 9].filter((w) => bossDefFor(w).perches?.length);
   assert.equal(new Set(giants.map(sig)).size, giants.length);
 });
 
