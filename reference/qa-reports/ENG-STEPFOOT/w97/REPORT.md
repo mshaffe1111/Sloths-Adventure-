@@ -1,5 +1,17 @@
 # 9-7 Vent Riding in its place in the game (ENG-STEPFOOT, Wed 12-30, 2:05 PM)
 
+> **Since then (Wed 12-30, 5:07 PM).** The rest of this report is the state of 2:05 PM; what follows came after it.
+>
+> **In 0.10.31** (join f0f7c66c3f):
+> - **The camera** (0a58a76833): 9-7 had lowered the foot line for every frame that stands still both ways, and so moved the picture in 9-2, 8-1 and 9-3 (REL-52's find). Now only a frame that says `low` has it, and only 9-7's sideways one does. 9-2, 8-1 and 9-3 against the frozen head: not measured by me.
+> - **The flags** (e151b034c4): his way winds up over itself, but flags counted by x, so three higher up, further left, were never his. They count in the order he meets them now (`flagsMet`), and there are three more: the first walk's end, the third walk well before the crest, tree 27. Longest way between two 2,180 px.
+> - **No water, so a proof:** thrown from every tree to both sides and off the open end of both walks, every fall ends within 15 s, hearts and lives whole (directLevel97.test.ts; the lead's ruling, 12-30, in levels.test.ts).
+> - **Pace:** the quick hand needs 111.7 s, so by the lead's word 9-7 is on the riddle list; the typical player 157.1 and 142.5 s (Normal), 154.7 and 139.6 s (Easy).
+> - "Lift your thumb. Then push again." is said here again: ENG-W6MUD's 0792e6440a.
+> - Part 1 of the full list on 2346e69546: 189 of 189, green.
+>
+> **For 0.10.32, not in 0.10.31:** tree 28 (7d80b3683f). SCOUT-W7 did what Dot says there and still needed three tries: a quick thumb had to pull 0.65 to 0.75 of the way, and only at the wind's height. The wind bends that tree further now (BREATH.slim), and 0.45 to 0.75 will do. Four clumsy runs on the toy page: first try each time. **Not run with it:** the real level by touch, the full list, clipcheck, paintcheck.
+
 `8778cbc803e02e95d7e98addff99b8f9684210f8`, on ENG-W5H's one join 570ba05d3f, with ART-W6's long sleepers (a3d36546e8) in it. In the game it is stage 9-7 (`window.__play('9-7')` in the dev build); the toy page is still there (`python3 tools/testlink/build.py --toy bentp`).
 Pictures: game-*.jpg the REAL game (before the slope of the lower mountain was set back); upright.jpg, sideways.jpg, win-*.jpg the toy page on this state.
 
