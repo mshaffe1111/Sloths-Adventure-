@@ -1,10 +1,10 @@
-# ENG-W5G, turnover note (Mon 12-28)
+# ENG-W5G, turnover note (Wed 12-30)
 
 **Where it stands:** 9-2 is in its real place on this branch, painted, with its words, its note and its own test (`src/game/directLevel92.test.ts`). **Read `reference/qa-reports/ENG-W92/OPEN.md` first.** REL-52 joins it to World 9's one tree (release-0.10.20); my World 9 lines have the shape of theirs (W9_MAP, FIRE_ROWS, OWN).
 
 **9-2 is final: 78528b7a22 and two commits on it, c413d8ff20 and b93b5bb073** (12-29): the hop loop of floor 23 and the ring in the room of the jaws. Lock 99 of 99, draw check, tsc, its own tests are green; the whole list runs on REL-52's joined tree. After the release: the solid roof beside the cat (y 7135) gives a knock and dust when he butts it, no word (the lead). World 3's w3Tower and w3TowerDark never finished here.
 
-**4-10, WHO'S HIGHER?** is a gray toy on this branch, joined with t-eng-w6herd: read `reference/qa-reports/ENG-W410/OPEN.md`. It waits for the lead's play: is landing on her fun? Nothing is painted before that.
+**4-10, WHO'S HIGHER?** is the real 4-10 on this branch since 12-30, painted, on the one guardians' base 20061a4507: read `reference/qa-reports/ENG-W410/OPEN.md`. It waits for the lead's play. Her collar is ART-W6's to paint (the block "THE COLLAR" in `tools/art/w4-410/puppet.py`); after it: `puppet.py`, then `npx tsx tools/art/w4-410/small.mts` (the story's pictures) and the journal card. On the join: `NOT_DIZZY` in bossArt.ts is {4, 10} here and {3, 10} there, both belong in it.
 
 **Start here**
 - `reference/qa-reports/ENG-W92/LEVEL.md`: the level, the seconds, what I do not trust. `WISHES.md`: for ART-W6 (1, 2, 3 may start; the lamp waits). Pictures in `level/`.
