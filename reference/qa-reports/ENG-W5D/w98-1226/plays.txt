@@ -1,0 +1,51 @@
+# w98p (9-8 in paint) by one finger on the built page, 12-26. The last two plays: 21555be6f; the two 'small' before them: 89c7838ec; the first six: fe48ccca0 (its Easy child, sideways, was kept at one gate: the fault cured since)
+sideways normal late 1: AT THE DOOR 140.4 s, {"zings":0,"lit":20,"passed":27,"hops":60,"throws":2}; view 951 by 439, it is out of the picture 7.8% of the time, at most 50 steps on end; it lights something out of the picture: never; at a shut gate, steps without its lamps in the picture: gate 1: 0 of 7, gate 5: 0 of 57, gate 7: 0 of 6, gate 10: 5 of 5, gate 11: 0 of 39
+upright normal late 1: AT THE DOOR 140.9 s, {"zings":0,"lit":20,"passed":27,"hops":60,"throws":2}; view 560 by 1212, it is out of the picture 0.0% of the time, at most 0 steps on end; it lights something out of the picture: never; at a shut gate, steps without its lamps in the picture: gate 1: 0 of 6, gate 5: 0 of 57, gate 7: 0 of 7, gate 10: 5 of 5, gate 11: 0 of 36
+upright easy child 2: AT THE DOOR 147.4 s, {"zings":1,"lit":20,"passed":26,"hops":66,"throws":2}; view 560 by 1212, it is out of the picture 0.0% of the time, at most 0 steps on end; it lights something out of the picture: never; at a shut gate, steps without its lamps in the picture: gate 0: 0 of 10, gate 1: 0 of 7, gate 5: 0 of 59, gate 10: 6 of 6, gate 11: 0 of 36
+sideways easy child 2: NOT THERE (step 97, 1381, 1101)  291.1 s, {"zings":44,"lit":50,"passed":59,"hops":109,"throws":2}; view 931 by 430, it is out of the picture 3.0% of the time, at most 47 steps on end; it lights something out of the picture: never; at a shut gate, steps without its lamps in the picture: gate 1: 0 of 5, gate 5: 0 of 59, gate 7: 0 of 455, gate 10: 5 of 5, gate 11: 0 of 36
+upright normal never 3: AT THE DOOR 145.9 s, {"zings":2,"lit":20,"passed":29,"hops":72,"throws":2}; view 560 by 1212, it is out of the picture 0.0% of the time, at most 0 steps on end; it lights something out of the picture: never; at a shut gate, steps without its lamps in the picture: gate 1: 0 of 6, gate 5: 0 of 5, gate 9: 0 of 1
+sideways normal never 3: AT THE DOOR 152.6 s, {"zings":2,"lit":25,"passed":32,"hops":85,"throws":2}; view 950 by 439, it is out of the picture 5.3% of the time, at most 37 steps on end; it lights something out of the picture: never; at a shut gate, steps without its lamps in the picture: gate 1: 0 of 6, gate 5: 0 of 5, gate 10: 4 of 4
+upright normal small 2: AT THE DOOR 162.1 s, {"zings":3,"lit":22,"passed":32,"hops":69,"throws":2}; view 560 by 1212, it is out of the picture 0.0% of the time, at most 0 steps on end; it lights something out of the picture: never; at a shut gate, steps without its lamps in the picture: gate 1: 0 of 11, gate 5: 0 of 59, gate 7: 0 of 13, gate 10: 5 of 5, gate 11: 0 of 37
+sideways normal small 2: AT THE DOOR 183.8 s, {"zings":9,"lit":22,"passed":36,"hops":72,"throws":2}; view 951 by 439, it is out of the picture 5.8% of the time, at most 47 steps on end; it lights something out of the picture: never; at a shut gate, steps without its lamps in the picture: gate 1: 0 of 10, gate 5: 0 of 59, gate 7: 0 of 186, gate 10: 6 of 6, gate 11: 0 of 36
+upright easy small 5: AT THE DOOR 175.2 s, {"zings":4,"lit":26,"passed":39,"hops":83,"throws":2}; view 560 by 1212, it is out of the picture 0.0% of the time, at most 0 steps on end; it lights something out of the picture: never; at a shut gate, steps without its lamps in the picture: gate 0: 0 of 10, gate 1: 0 of 12, gate 5: 0 of 62, gate 11: 0 of 37
+sideways easy small 5: AT THE DOOR 188.6 s, {"zings":9,"lit":25,"passed":41,"hops":82,"throws":2}; view 951 by 439, it is out of the picture 3.5% of the time, at most 45 steps on end; it lights something out of the picture: never; at a shut gate, steps without its lamps in the picture: gate 0: 0 of 10, gate 1: 0 of 7, gate 5: 0 of 59, gate 7: 0 of 135, gate 11: 0 of 34
+sideways normal small 2: AT THE DOOR 164.6 s, {"zings":4,"lit":23,"passed":31,"hops":66,"throws":2}; view 950 by 439, it is out of the picture 6.4% of the time, at most 47 steps on end; it lights something out of the picture: never; at a shut gate, steps without its lamps in the picture: gate 1: 0 of 12, gate 5: 0 of 57, gate 7: 0 of 67, gate 10: 6 of 6, gate 11: 0 of 36
+upright normal small 2: AT THE DOOR 176.1 s, {"zings":5,"lit":25,"passed":34,"hops":69,"throws":2}; view 560 by 1212, it is out of the picture 0.0% of the time, at most 0 steps on end; it lights something out of the picture: never; at a shut gate, steps without its lamps in the picture: gate 1: 0 of 12, gate 5: 0 of 55, gate 7: 0 of 65, gate 10: 4 of 4, gate 11: 0 of 37
+upright normal late 1: AT THE DOOR 140.2 s, {"zings":0,"lit":22,"passed":30,"hops":62,"throws":2}; view 560 by 1212, it is out of the picture 0.0% of the time, at most 0 steps on end; it lights something out of the picture: never; at a shut gate, steps without its lamps in the picture: gate 1: 0 of 6, gate 5: 0 of 55, gate 7: 0 of 7, gate 10: 4 of 4, gate 11: 0 of 39
+sideways normal late 1: AT THE DOOR 140.4 s, {"zings":0,"lit":22,"passed":28,"hops":61,"throws":2}; view 951 by 439, it is out of the picture 7.7% of the time, at most 50 steps on end; it lights something out of the picture: never; at a shut gate, steps without its lamps in the picture: gate 1: 0 of 9, gate 5: 0 of 59, gate 7: 0 of 6, gate 10: 5 of 5, gate 11: 0 of 39
+
+# what a frame draws, standing at each knot (img: pictures, limit 400; area: screens, limit 7.5; fs: fills and strokes, limit 1800; clip: limit 19; no gradient, shadow, readback)
+upright
+   {"y":6800,"img":235,"area":2.91,"fs":348,"clip":2}
+   {"y":6272,"img":251,"area":2.99,"fs":349,"clip":2}
+   {"y":6096,"img":251,"area":3.07,"fs":359,"clip":2}
+   {"y":5806,"img":248,"area":3.08,"fs":360,"clip":2}
+   {"y":5516,"img":244,"area":3,"fs":381,"clip":2}
+   {"y":5226,"img":245,"area":3,"fs":396,"clip":2}
+   {"y":4881,"img":308,"area":2.96,"fs":381,"clip":2}
+   {"y":4591,"img":326,"area":2.95,"fs":392,"clip":2}
+   {"y":3831,"img":337,"area":3.19,"fs":384,"clip":2}
+   {"y":3541,"img":320,"area":3.25,"fs":399,"clip":2}
+   {"y":3251,"img":282,"area":3.23,"fs":380,"clip":2}
+   {"y":2961,"img":262,"area":3.13,"fs":319,"clip":2}
+   {"y":2495,"img":244,"area":2.91,"fs":316,"clip":2}
+   {"y":2150,"img":242,"area":2.91,"fs":312,"clip":2}
+   {"y":1446,"img":236,"area":2.96,"fs":275,"clip":2}
+   {"y":1101,"img":188,"area":2.46,"fs":221,"clip":2}
+sideways
+   {"y":6800,"img":155,"area":2.32,"fs":281,"clip":3}
+   {"y":6272,"img":165,"area":2.5,"fs":274,"clip":3}
+   {"y":6096,"img":165,"area":2.49,"fs":263,"clip":3}
+   {"y":5806,"img":168,"area":2.46,"fs":253,"clip":3}
+   {"y":5516,"img":169,"area":2.48,"fs":250,"clip":3}
+   {"y":5226,"img":149,"area":2.44,"fs":235,"clip":3}
+   {"y":4881,"img":160,"area":2.39,"fs":236,"clip":3}
+   {"y":4591,"img":238,"area":2.38,"fs":267,"clip":3}
+   {"y":3831,"img":182,"area":2.49,"fs":222,"clip":3}
+   {"y":3541,"img":175,"area":2.74,"fs":215,"clip":3}
+   {"y":3251,"img":188,"area":2.63,"fs":218,"clip":3}
+   {"y":2961,"img":174,"area":2.49,"fs":213,"clip":3}
+   {"y":2495,"img":144,"area":2.32,"fs":168,"clip":3}
+   {"y":2150,"img":179,"area":2.5,"fs":190,"clip":3}
+   {"y":1446,"img":151,"area":2.44,"fs":144,"clip":3}
+   {"y":1101,"img":151,"area":2.25,"fs":131,"clip":3}

@@ -6,10 +6,13 @@ import { readFileSync } from 'node:fs';
 import { BOSS_TIPS } from './bossDefs.ts';
 import { BOSS_CARD_TEXT } from './bossCardLines.ts';
 import { DIRECT_LEVELS, SECRET_LEVELS } from './direct/registry.ts';
+import { THORNBARK_ROW } from './direct/levelS1.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
 import { THORNBARK_LEVEL } from './secret.ts';
 import { generateStage } from './stageGenerator.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { dotPresent } from './wayside.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
 import { thornbarkPanels } from './storyBosses.ts';
 import type { GuardianPiece } from './pieces/guardianPiece.ts';
@@ -26,6 +29,11 @@ test('it starts on the first try and on every one after it, on both settings: no
 test('he is free: the level ends by itself, once, with points for it and for every heart left', () => {
   const { r, q, e } = play(); for (let i = 0; i < 200; i++) r.frame({}); (q.g as unknown as { goes(i: number, how: string): void }).goes(2, 'set'); for (let i = 0; i < 200; i++) r.frame({});
   q.g.round.given!(); (q.g as unknown as { have: number }).have = q.g.need; let score = -1; for (let i = 0; i < 30 * 40 && score < 0; i++) { r.frame({}); if (e.fightWon) score = e.runScore; } assert.ok(score > 0, `${q.g.part} ${q.g.i}`); for (let i = 0; i < 90; i++) r.frame({}); assert.equal(e.runScore, score);
+});
+test('his line is said once: on the card over the last picture; the talk after it has his name alone', () => { assert.equal(THORNBARK_ROW.won, 'FREE AT LAST'); assert.equal(thornbarkPanels('defeat')[0].chapter, 'THORNBARK'); });
+test('SENT IS NOT HEARD (the lead, 12-30): Dot is away through World 7 and the game says no line of hers then; every line of help in here is Pokey\'s own, and the real game does say it', () => {
+  const dot = dotPresent(THORNBARK_LEVEL.worldIndex, THORNBARK_LEVEL.miniIndex); assert.equal(dot, false); let n = 0;
+  for (const w of THORNBARK_ROW.words) if (w.who) { n++; assert.equal(w.who, 'Pokey', w.text); assert.equal(engineGuideLine(w.text, 'S-1', { who: w.who as 'Pokey', laid: true, dot })?.text, w.text); } assert.equal(n, 9);
 });
 test('nobody tells of a fight any more: the goal, the card, both tips, the journal; and his last words before it still lead into it', () => {
   assert.equal(THORNBARK_LEVEL.goalWords, 'Nibble a way through to him');

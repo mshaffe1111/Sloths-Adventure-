@@ -1,0 +1,40 @@
+7-92 (7-2's toy, third) on t-direct-52 38a248abe7863b3ea38a036e8bec6264dda17390, 12-23
+LOOK 7-92 upright normal x 796 to 836, y 1397, moss_stone solid #26 with 0.58, under its top: protoArt.ts drawBranchArt 58%
+LOOK 7-92 upright normal x 1006 to 1142, y 770, kit solid #31 seen 0.46, under its top: sneezeArt.ts drawNose 100%
+7-92 upright normal 100 stretches of 56 solids, 0 shut and not judged, 201 s
+LOOK 7-92 upright easy x 796 to 836, y 1397, moss_stone solid #26 with 0.58, under its top: protoArt.ts drawBranchArt 58%
+LOOK 7-92 upright easy x 1006 to 1142, y 770, kit solid #31 seen 0.46, under its top: sneezeArt.ts drawNose 100%
+7-92 upright easy 100 stretches of 56 solids, 0 shut and not judged, 201 s
+LOOK 7-92 sideways normal x 1006 to 1142, y 770, kit solid #31 seen 0.50, under its top: sneezeArt.ts drawNose 100%
+7-92 sideways normal 100 stretches of 56 solids, 0 shut and not judged, 217 s
+LOOK 7-92 sideways easy x 1006 to 1142, y 770, kit solid #31 seen 0.50, under its top: sneezeArt.ts drawNose 100%
+7-92 sideways easy 100 stretches of 56 solids, 0 shut and not judged, 217 s
+PASS
+
+LEDGE 7-92 upright normal x 620, y 800: 132 px unbroken, force 202 (the floor he looks from 105), from x 720, y 964
+LEDGE 7-92 upright normal x 820, y 799: 154 px unbroken, force 176 (the floor he looks from 105), from x 720, y 964
+LEDGE 7-92 upright normal x 974, y 637: 101 px unbroken, force 149 (the floor he looks from 186), from x 1074, y 770
+LEDGE 7-92 upright normal x 1174, y 637: 119 px unbroken, force 149 (the floor he looks from 186), from x 1074, y 770
+LEDGE 7-92 upright normal x 1528, y 307: 101 px unbroken, force 122 (the floor he looks from 82), from x 1628, y 420
+LEDGE 7-92 upright normal x 1070, y 307: 92 px unbroken, force 117 (the floor he looks from 99), from x 970, y 420
+LEDGE 7-92 upright normal x 870, y 2136: 92 px unbroken, force 96 (the floor he looks from 111), from x 970, y 2325
+LEDGE 7-92 upright normal x 870, y 1236: 92 px unbroken, force 94 (the floor he looks from 109), from x 970, y 1335
+LEDGE 7-92 upright normal x 1266, y 1438: 106 px unbroken, force 88 (the floor he looks from 0), from x 1166, y 1582
+LEDGE 7-92 upright normal x 1278, y 301: 97 px unbroken, force 88 (the floor he looks from 104), from x 1178, y 420
+LEDGE 7-92 upright normal x 1266, y 1946: 106 px unbroken, force 77 (the floor he looks from 0), from x 1166, y 2077
+LEDGE 7-92 upright normal x 1258, y 2845: 106 px unbroken, force 76 (the floor he looks from 100), from x 1158, y 2985
+7-92 upright normal 20 painted lines within a leap; the real floors' own tops: 66 at the least, 115 in the middle
+LEDGE 7-92 sideways normal x 688, y 801: 200 px unbroken, force 475 (the floor he looks from 150), from x 488, y 964
+LEDGE 7-92 sideways normal x 1174, y 571: 135 px unbroken, force 265 (the floor he looks from 238), from x 1074, y 770
+LEDGE 7-92 sideways normal x 488, y 799: 200 px unbroken, force 264 (the floor he looks from 150), from x 488, y 964
+LEDGE 7-92 sideways normal x 1152, y 333: 92 px unbroken, force 224 (the floor he looks from 0), from x 852, y 420
+LEDGE 7-92 sideways normal x 974, y 637: 113 px unbroken, force 206 (the floor he looks from 238), from x 1074, y 770
+LEDGE 7-92 sideways normal x 1174, y 638: 119 px unbroken, force 206 (the floor he looks from 238), from x 1074, y 770
+LEDGE 7-92 sideways normal x 716, y 747: 151 px unbroken, force 179 (the floor he looks from 181), from x 416, y 840
+LEDGE 7-92 sideways normal x 870, y 1236: 97 px unbroken, force 136 (the floor he looks from 163), from x 970, y 1335
+LEDGE 7-92 sideways normal x 870, y 2136: 97 px unbroken, force 135 (the floor he looks from 166), from x 970, y 2325
+LEDGE 7-92 sideways normal x 952, y 342: 103 px unbroken, force 128 (the floor he looks from 0), from x 852, y 420
+LEDGE 7-92 sideways normal x 1266, y 1438: 113 px unbroken, force 125 (the floor he looks from 0), from x 1166, y 1582
+LEDGE 7-92 sideways normal x 1500, y 295: 108 px unbroken, force 123 (the floor he looks from 115), from x 1400, y 420
+7-92 sideways normal 39 painted lines within a leap; the real floors' own tops: 87 at the least, 163 in the middle
+PASS

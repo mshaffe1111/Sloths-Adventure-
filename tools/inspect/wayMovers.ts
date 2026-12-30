@@ -83,6 +83,10 @@ const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = 
   // the last sun (sunLeaves.ts LastSun): it asks him to stand still in it, thumb off, till it goes: that is the deed, as it is under the giant's sentence; then the star comes and the first leaf is opened for
   // him: on its way because he stood there (ENG-W5T). Walking up to it, or standing beside it, is nothing
   sun: (q: { sun: { last?: { stood: number; out: number; at: number } } }) => { const l = q.sun.last; return !l ? null : l.out < 0 ? (l.stood > 0 ? 'deed' : null) : l.at < 0 ? 'watch' : null; },
+  // the stick he bounces on (stick.ts; 9-1, ENG-W6LEAF). On it, over hot ground or right before it, under a low rock, or over one of them who lies there: where he comes down is what he plays for, and it is
+  // his at every landing: the deed. What he has set going he waits for: a tree that grows, one of them who rolls, one who fills with breath beside him. Bouncing on over cool stone is nothing
+  stick: (q: { run: { on: boolean }; asksOf?(x: number, y: number): boolean; trees: ReadonlyArray<{ t: number }>; big: ReadonlyArray<{ x: number; t: number; snug: boolean }>; home?: unknown }, p) =>
+    (q.run.on && q.asksOf?.(p.x, p.y) ? 'deed' : q.trees.some((t) => t.t < 0.6) || q.big.some((b) => b.t >= 0 && !b.snug && Math.abs(b.x - p.x) < STIRS.near / 2) ? 'watch' : null),
   // the night monkeys (troop.ts, chain.ts, tug.ts; ENG-W5E): somebody holds out her hands to him, or two pull at him: now is his moment. Held, or in the air between two of them, he sees it come: that is
   // watching, and for 4 s at the most. Walking on under them with nobody's hands on him is nothing
   troop: (q: { by: number; cue: boolean; fly?: unknown; tug?: unknown }) => (q.cue || (q.by >= 0 && q.tug) ? 'deed' : q.by >= 0 || q.fly ? 'watch' : null),

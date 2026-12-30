@@ -151,8 +151,13 @@ function feet(c: Ctx, H: ThornbarkRoom) {
   const R = H.row.hedge; if (H.fallen > 0 || H.shown[0] <= 0.3) return; const end = R.x + R.deep * R.bite[0], F = R.floor + 7, at: Array<readonly [number, number]> = [[R.x - 6, 1]]; if (R.x + H.shown[0] * R.bite[0] >= end - 1) at.push([end + 14, -1]);
   for (const [x, d] of at) { c.fillStyle = C.rim; oval(c, x, F, 21, 8); c.fill(); c.fillStyle = C.dark; oval(c, x, F, 18, 6); c.fill(); for (const [u, a, l] of [[-11, -2.5, 17], [-4, -1.95, 25], [4, -1.35, 20], [11, -0.8, 15]] as const) spike(c, x + u * d, F - 2, d > 0 ? a : -Math.PI - a, l, 4.5); }
 }
-/** what is left of the hedge: straw on the floor */
-function straw(c: Ctx, H: ThornbarkRoom, k = 1) { const R = H.row.hedge; c.save(); c.globalAlpha = k; c.strokeStyle = '#b3aa78'; c.lineWidth = 3; c.lineCap = 'round'; for (let i = 0; i < 26; i++) { const x = R.x - 10 + some(i + 900) * (R.deep * R.bite[0] + 20), d = (some(i + 930) - 0.5) * 1.6; c.beginPath(); c.moveTo(x, R.floor - 2); c.lineTo(x + Math.sin(d) * 20, R.floor - 3 - Math.cos(d) * 9 * some(i + 960)); c.stroke(); } c.restore(); }
+/** what is left of the hedge: dry stems lying on the floor, a few thorns still on them, and leaves */
+function straw(c: Ctx, H: ThornbarkRoom, k = 1) {
+  const R = H.row.hedge, wide = R.deep * R.bite[0]; c.save(); c.globalAlpha *= k; c.lineCap = 'round';
+  for (let i = 0; i < 9; i++) { const x = R.x - 6 + (i + 0.6 * some(i + 900)) * (wide / 8.6), l = 15 + 13 * some(i + 930), y = R.floor + 1 + 4 * some(i + 960), up = 3 + 5 * some(i + 990), d = some(i + 910) < 0.5 ? -1 : 1; for (const [col, w] of [[C.rim, 5], ['#857b49', 2.8]] as const) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x - l, y); c.quadraticCurveTo(x - l * 0.1 * d, y - up, x + l, y - 1); c.stroke(); } if (i % 2) spike(c, x - l * 0.2, y - up * 0.5, -Math.PI / 2 + d * 0.5, 9, 2.6); }
+  for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? '#8f8852' : '#a59b62'; c.strokeStyle = C.rim; c.lineWidth = 1.4; oval(c, R.x + some(i + 700) * wide, R.floor + 3 + 3 * some(i + 720), 5.5, 2.2, (some(i + 740) - 0.5) * 0.9); c.fill(); c.stroke(); }
+  c.restore();
+}
 /** BEFORE THE ARM COMES, something pushes from inside: three great thorns at the near side, where Pokey stands, bend outwards and tremble, more and more (the movement is the warning, not a colour; the lead, 12-29); then the claws come through between them, farther and farther; and then all of it */
 function claws(c: Ctx, H: ThornbarkRoom, s: Arm, face: number, k: number, t: number) {
   // (a whole hedge bulges over its own foot: there they begin farther out)
@@ -235,12 +240,13 @@ function paw(c: Ctx, H: ThornbarkRoom, t: number, hand = false) {
 }
 /** his fingers, before Pokey: open, and then they close round him, carefully */
 function fingers(c: Ctx, H: ThornbarkRoom, t: number) {
-  const h = H.hand; if (h.down < 1) return; const q = h.shut * h.shut * (3 - 2 * h.shut), breath = q * Math.sin(t * 1.6) * 1.2; c.lineCap = 'round'; c.lineJoin = 'round';
+  const h = H.hand, k = h.down; if (k <= 0.05) return; c.save(); if (k < 1) { /* (as his arm comes down they come with it) */ const F = H.row.hedge.floor, sx = H.row.sits + SHOULDER.x, sy = F + SHOULDER.y; c.translate(sx + (h.x - sx) * k, sy + (h.y - sy) * k); c.rotate(0.55 * (1 - k)); c.translate(-h.x, -h.y); } const q = h.shut * h.shut * (3 - 2 * h.shut), breath = q * Math.sin(t * 1.6) * 1.2; c.lineCap = 'round'; c.lineJoin = 'round';
   for (let i = 2; i >= 0; i--) {
     // (a claw is long, thick at its foot and bent; shut it stands up before him, and its tip leans over him)
     const x = h.x - 30 + i * 13 * (0.55 + 0.45 * q), y = h.y - 3 + i * 3.4, turn = Math.PI + 0.1 - i * 0.1 + q * (1.32 + i * 0.1) + breath * 0.02, l = 36 - i * 2; c.save(); c.translate(x, y); c.rotate(turn);
     const g = c.createLinearGradient(0, -5, 0, 6); g.addColorStop(0, '#a98f69'); g.addColorStop(0.45, C.claw); g.addColorStop(1, '#f3e6c6'); c.beginPath(); c.moveTo(-3, -5.5); c.bezierCurveTo(l * 0.4, -9, l * 0.8, -4, l, 6); c.bezierCurveTo(l * 0.7, 2.5, l * 0.35, 1.5, -3, 5); c.closePath(); c.fillStyle = g; c.strokeStyle = C.ink; c.lineWidth = 3; c.stroke(); c.fill(); c.restore();
   }
+  c.restore();
 }
 
 /** one of his own frames, his feet at x, y; `turn` over them, forward. False: his sheet is not in */

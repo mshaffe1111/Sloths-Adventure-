@@ -21,7 +21,8 @@ import type { GuideFeed, LessonFeed } from './components/dot/DotGuide.tsx';
 import { MeecaWords } from './components/MeecaWords.tsx';
 import { PieceWords } from './components/PieceWords.tsx';
 import { PageWindows } from './components/PageWindows.tsx';
-import type { PageCount } from './game/stagePiece.types.ts';
+import { GuardCard } from './components/GuardCard.tsx';
+import type { PageCount, PieceCard } from './game/stagePiece.types.ts';
 import { controlStyle, subscribeControls, type ControlStyle } from './game/controlPrefs.ts';
 import type { CoachStep } from './game/touchCoach.ts';
 import { ControlSwitch } from './components/ControlSwitch.tsx';
@@ -383,6 +384,7 @@ export default function App() {
   const [stagePanel, setStagePanel] = useState<StagePanelView | null>(null);
   const [pieceWords, setPieceWords] = useState<string | null>(null);
   const [pageCount, setPageCount] = useState<PageCount | null>(null);
+  const [pieceCard, setPieceCard] = useState<PieceCard | null>(null);
   /** 1-1's help offer holds the stage (engine.ts onHelpOffer): the phone may sleep behind it */
   const [helpOffer, setHelpOffer] = useState(false);
   /** the find on screen was the last of the 30 */
@@ -928,11 +930,13 @@ export default function App() {
         setStagePanel(null);
         setPieceWords(null);
         setPageCount(null);
+        setPieceCard(null);
         engine = new GameEngine(canvasRef.current, lvl, inputEngineRef.current, {
           onFatal: () => setScreen('world_map'),
           onStagePanel: (v) => setStagePanel(v),
           onPieceWords: (v) => setPieceWords(v),
           onWindows: (v) => setPageCount(v && { ...v }),
+          onCard: (v) => setPieceCard(v),
           onSlowDevice: () => {
             if (!slowTipShown()) setSlowTip(slowTipText(navigator.userAgent));
           },
@@ -1568,6 +1572,7 @@ export default function App() {
       )}
 
       {pageCount && screen === 'playing' && !reading && <PageWindows count={pageCount} />}
+      {pieceCard && screen === 'playing' && !reading && <GuardCard card={pieceCard} />}
       {pieceWords && screen === 'playing' && !reading && <PieceWords key={pieceWords} text={pieceWords} />}
 
       {/* (a story panel holding play: under the HUD, so its Menu button still pauses; StagePanel.tsx) */}
@@ -1576,7 +1581,7 @@ export default function App() {
       {reading && FIND_BY_ID[reading] && <FindReader find={FIND_BY_ID[reading]} onClose={closeReader} completes={readingCompletes} dotAway={readingAway} />}
 
       {/* held back while the stage-cleared and new-skill cards are up: it covered their title ribbons and buttons; and over a guardian's ending (medalShow.ts) */}
-      {freshBadges.length > 0 && medalCardMay(screen, memoryPlay?.back) && <BadgeToast badges={freshBadges} inPlay={screen === 'playing' || screen === 'paused'} onDone={() => setFreshBadges([])} />}
+      {freshBadges.length > 0 && !(pieceCard && screen === 'playing') && medalCardMay(screen, memoryPlay?.back) && <BadgeToast badges={freshBadges} inPlay={screen === 'playing' || screen === 'paused'} onDone={() => setFreshBadges([])} />}
 
       {slowTip && (
         <div className="tr-toast slow-tip" role="status" aria-live="polite">

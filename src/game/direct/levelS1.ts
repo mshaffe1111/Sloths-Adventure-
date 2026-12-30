@@ -19,11 +19,11 @@ export const THORNBARK_ROOM: ThornbarkRow = { hedge: HEDGE_ROW, sits: SITS, lash
 export const THORNBARK_ROW: GuardianRow = {
   cast: 'thornbark', name: 'Thornbark', won: 'FREE AT LAST', need: 1, seam: { secs: 3.2 }, helpAgain: true,
   rounds: [{ start: L + 48, floor: F }, { start: L + 48, floor: F, comes: 'stays', need: 3 }, { start: SITS - 150, floor: F, faces: -1, comes: 'stays', need: 8 }],
-  words: [
-    { when: 'opens', round: 0, who: 'Dot', text: 'Nibble! Then back to the roots!' }, { when: 'free', round: 0, text: 'That was not me.' }, { when: 'help', round: 0, who: 'Dot', text: 'Red eyes? Back to the roots!' }, { when: 'cue', cue: 'hedge', round: 0, who: 'Dot', text: 'The hedge! Walk up and nibble it!' },
-    { when: 'opens', round: 1, text: 'It grows back. Follow my arm in.' }, { when: 'help', round: 1, who: 'Dot', text: 'Right behind his arm! Run in!' }, { when: 'cue', cue: 'root', round: 1, who: 'Dot', text: 'Bite the root!' },
-    { when: 'opens', round: 2, text: 'They want you now. Get behind me.' }, { when: 'cue', cue: 'stuck', round: 2, who: 'Dot', text: 'It\'s stuck! Bite it!' }, { when: 'cue', cue: 'last', round: 2, who: 'Dot', text: 'That\'s all of it! Eat it up!' }, { when: 'help', round: 2, who: 'Dot', text: 'Behind his arm! Then bite the thorn!' },
-    { when: 'cue', cue: 'paw', round: 2, text: 'One is left. In my paw.' }, { when: 'cue', cue: 'pull', round: 2, who: 'Dot', text: 'Pull it out!' },
+  /* (all of them Pokey's own thoughts: Dot is away through World 7, and the real game says no line of hers while she is, dotLines.ts engineGuideLine; on the toy's page alone they were heard. 12-30) */ words: [
+    { when: 'opens', round: 0, who: 'Pokey', text: "I'll nibble. Then back to the roots!" }, { when: 'free', round: 0, text: 'That was not me.' }, { when: 'help', round: 0, who: 'Pokey', text: 'Red eyes? Back to the roots!' }, { when: 'cue', cue: 'hedge', round: 0, who: 'Pokey', text: 'That hedge looks tasty. One nibble?' },
+    { when: 'opens', round: 1, text: 'It grows back. Follow my arm in.' }, { when: 'help', round: 1, who: 'Pokey', text: 'Right behind his arm: in I go!' }, { when: 'cue', cue: 'root', round: 1, who: 'Pokey', text: "I'll bite the root!" },
+    { when: 'opens', round: 2, text: 'They want you now. Get behind me.' }, { when: 'cue', cue: 'stuck', round: 2, who: 'Pokey', text: "It's stuck! Now I bite!" }, { when: 'cue', cue: 'last', round: 2, who: 'Pokey', text: "The last bit! I'll eat it up!" }, { when: 'help', round: 2, who: 'Pokey', text: 'Behind his arm! Then I bite!' },
+    { when: 'cue', cue: 'paw', round: 2, text: 'One is left. In my paw.' }, { when: 'cue', cue: 'pull', round: 2, who: 'Pokey', text: "I'll pull it out!" },
   ],
   end: { moments: [[ROOM.end.climbs, 'climbs in'], [ROOM.end.shut, 'closes'], [ROOM.end.hums[0], 'hums']], lasts: ROOM.end.lasts },
 };

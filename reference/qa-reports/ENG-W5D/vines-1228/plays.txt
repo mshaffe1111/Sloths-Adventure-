@@ -1,0 +1,80 @@
+1-10 sideways at 746,560 faces left  [before] 0.00 s stands (x 774), 0.10 s holds 780 (x 780), 1.27 s in the air (x 780), 1.53 s stands (x 823); after 1.5 s 272 px up
+1-10 sideways at 746,560 faces left  [now] 0.01 s stands (x 774), 0.07 s holds 780 (x 780), 1.24 s in the air (x 780), 1.51 s stands (x 823); after 1.5 s 272 px up
+1-10 sideways at 746,560 faces right [before] 0.01 s stands (x 774), 0.08 s holds 780 (x 780), 1.25 s in the air (x 780), 1.51 s stands (x 823); after 1.5 s 272 px up
+1-10 sideways at 746,560 faces right [now] 0.02 s stands (x 774), 0.08 s holds 780 (x 780), 1.25 s in the air (x 780), 1.52 s stands (x 823); after 1.5 s 272 px up
+1-10 sideways at 764,560 faces left  [before] 0.02 s stands (x 774), 0.08 s holds 780 (x 780), 1.25 s in the air (x 780), 1.51 s stands (x 823); after 1.5 s 272 px up
+1-10 sideways at 764,560 faces left  [now] 0.01 s stands (x 774), 0.08 s holds 780 (x 780), 1.25 s in the air (x 780), 1.51 s stands (x 823); after 1.5 s 272 px up
+1-10 sideways at 764,560 faces right [before] 0.02 s stands (x 774), 0.09 s holds 780 (x 780), 1.25 s in the air (x 780), 1.52 s stands (x 823); after 1.5 s 272 px up
+1-10 sideways at 764,560 faces right [now] 0.01 s stands (x 774), 0.08 s holds 780 (x 780), 1.25 s in the air (x 780), 1.51 s stands (x 823); after 1.5 s 272 px up
+1-10 upright at 746,560 faces left  [before] 0.01 s stands (x 774), 0.08 s holds 780 (x 780), 1.25 s in the air (x 780), 1.51 s stands (x 823); after 1.5 s 272 px up
+1-10 upright at 746,560 faces left  [now] 0.01 s stands (x 774), 0.07 s holds 780 (x 780), 1.24 s in the air (x 780), 1.51 s stands (x 823); after 1.5 s 272 px up
+1-10 upright at 746,560 faces right [before] 0.02 s stands (x 774), 0.08 s holds 780 (x 780), 1.25 s in the air (x 780), 1.52 s stands (x 823); after 1.5 s 272 px up
+1-10 upright at 746,560 faces right [now] 0.02 s stands (x 774), 0.08 s holds 780 (x 780), 1.25 s in the air (x 780), 1.52 s stands (x 823); after 1.5 s 272 px up
+1-10 upright at 764,560 faces left  [before] 0.02 s stands (x 774), 0.08 s holds 780 (x 780), 1.25 s in the air (x 780), 1.52 s stands (x 823); after 1.5 s 272 px up
+1-10 upright at 764,560 faces left  [now] 0.02 s stands (x 774), 0.08 s holds 780 (x 780), 1.25 s in the air (x 780), 1.52 s stands (x 823); after 1.5 s 272 px up
+1-10 upright at 764,560 faces right [before] 0.02 s stands (x 774), 0.09 s holds 780 (x 780), 1.25 s in the air (x 780), 1.52 s stands (x 823); after 1.5 s 272 px up
+1-10 upright at 764,560 faces right [now] 0.02 s stands (x 774), 0.09 s holds 780 (x 780), 1.25 s in the air (x 780), 1.52 s stands (x 823); after 1.5 s 272 px up
+1-4 sideways at 256,8744 faces left  [before] 0.02 s stands (x 256), 0.06 s holds 214 (x 214), 1.63 s in the air (x 214); after 1.5 s 372 px up
+1-4 sideways at 256,8744 faces left  [now] 0.02 s stands (x 256), 0.06 s holds 214 (x 214), 1.62 s in the air (x 214); after 1.5 s 372 px up
+1-4 sideways at 256,8744 faces right [before] 0.02 s stands (x 256), 0.05 s holds 214 (x 214), 1.62 s in the air (x 214); after 1.5 s 372 px up
+1-4 sideways at 256,8744 faces right [now] 0.02 s stands (x 256), 0.06 s holds 294 (x 294), 1.62 s in the air (x 294); after 1.5 s 372 px up
+1-4 sideways at 448,9425 faces left  [before] 0.01 s stands (x 448), 0.12 s holds 490 (x 490); after 1.5 s 352 px up
+1-4 sideways at 448,9425 faces left  [now] 0.00 s stands (x 448), 0.07 s holds 410 (x 410); after 1.5 s 359 px up
+1-4 sideways at 448,9425 faces right [before] 0.00 s stands (x 448), 0.07 s holds 490 (x 490); after 1.5 s 352 px up
+1-4 sideways at 448,9425 faces right [now] 0.02 s stands (x 448), 0.06 s holds 490 (x 490); after 1.5 s 352 px up
+1-4 upright at 256,8744 faces left  [before] 0.02 s stands (x 256), 0.06 s holds 214 (x 214), 1.62 s in the air (x 214); after 1.5 s 372 px up
+1-4 upright at 256,8744 faces left  [now] 0.03 s stands (x 256), 0.06 s holds 214 (x 214), 1.63 s in the air (x 214); after 1.5 s 372 px up
+1-4 upright at 256,8744 faces right [before] 0.03 s stands (x 256), 0.06 s holds 214 (x 214), 1.63 s in the air (x 214); after 1.5 s 372 px up
+1-4 upright at 256,8744 faces right [now] 0.02 s stands (x 256), 0.06 s holds 294 (x 294), 1.62 s in the air (x 294); after 1.5 s 372 px up
+1-4 upright at 448,9425 faces left  [before] 0.02 s stands (x 448), 0.12 s holds 490 (x 490); after 1.5 s 359 px up
+1-4 upright at 448,9425 faces left  [now] 0.02 s stands (x 448), 0.09 s holds 410 (x 410); after 1.5 s 359 px up
+1-4 upright at 448,9425 faces right [before] 0.02 s stands (x 448), 0.06 s holds 490 (x 490); after 1.5 s 352 px up
+1-4 upright at 448,9425 faces right [now] 0.02 s stands (x 448), 0.05 s holds 490 (x 490); after 1.5 s 352 px up
+10-2 sideways at 512,6877 faces left  [before] 0.01 s stands (x 512), 0.08 s in the air (x 512), 0.11 s holds 540 (x 540), 1.21 s in the air (x 540), 1.51 s stands (x 588); after 1.5 s 272 px up
+10-2 sideways at 512,6877 faces left  [now] 0.01 s stands (x 512), 0.08 s in the air (x 512), 0.11 s holds 540 (x 540), 1.21 s in the air (x 540), 1.51 s stands (x 588); after 1.5 s 272 px up
+10-2 sideways at 512,6877 faces right [before] 0.00 s stands (x 512), 0.07 s in the air (x 512), 0.10 s holds 540 (x 540), 1.20 s in the air (x 540), 1.50 s stands (x 588); after 1.5 s 272 px up
+10-2 sideways at 512,6877 faces right [now] 0.00 s stands (x 512), 0.07 s in the air (x 512), 0.10 s holds 540 (x 540), 1.20 s in the air (x 540), 1.50 s stands (x 588); after 1.5 s 272 px up
+10-2 sideways at 525,6877 faces left  [before] 0.02 s stands (x 525), 0.06 s in the air (x 525), 0.09 s holds 540 (x 540), 1.19 s in the air (x 540), 1.49 s stands (x 588); after 1.5 s 272 px up
+10-2 sideways at 525,6877 faces left  [now] 0.02 s stands (x 525), 0.06 s in the air (x 525), 0.09 s holds 540 (x 540), 1.19 s in the air (x 540), 1.49 s stands (x 588); after 1.5 s 272 px up
+10-2 sideways at 525,6877 faces right [before] 0.00 s stands (x 525), 0.07 s in the air (x 525), 0.10 s holds 540 (x 540), 1.20 s in the air (x 540), 1.50 s stands (x 588); after 1.5 s 272 px up
+10-2 sideways at 525,6877 faces right [now] 0.03 s stands (x 525), 0.06 s holds 540 (x 540), 1.23 s in the air (x 540), 1.53 s stands (x 588); after 1.5 s 272 px up
+10-2 sideways at 545,6877 faces left  [before] 0.02 s stands (x 545), 0.06 s in the air (x 545), 0.09 s holds 540 (x 540), 1.19 s in the air (x 540), 1.49 s stands (x 588); after 1.5 s 272 px up
+10-2 sideways at 545,6877 faces left  [now] 0.03 s stands (x 545), 0.06 s holds 540 (x 540), 1.23 s in the air (x 540), 1.53 s stands (x 588); after 1.5 s 272 px up
+10-2 sideways at 545,6877 faces right [before] 0.00 s stands (x 545), 0.07 s in the air (x 545), 0.10 s holds 540 (x 540), 1.20 s in the air (x 540), 1.50 s stands (x 588); after 1.5 s 272 px up
+10-2 sideways at 545,6877 faces right [now] 0.02 s stands (x 545), 0.06 s holds 540 (x 540), 1.22 s in the air (x 540), 1.52 s stands (x 588); after 1.5 s 272 px up
+10-2 upright at 512,6877 faces left  [before] 0.02 s stands (x 512), 0.09 s in the air (x 512), 0.12 s holds 540 (x 540), 1.22 s in the air (x 540), 1.52 s stands (x 588); after 1.5 s 272 px up
+10-2 upright at 512,6877 faces left  [now] 0.00 s stands (x 512), 0.10 s in the air (x 512), 0.14 s holds 540 (x 540), 1.24 s in the air (x 540), 1.54 s stands (x 588); after 1.5 s 272 px up
+10-2 upright at 512,6877 faces right [before] 0.02 s stands (x 512), 0.06 s in the air (x 512), 0.09 s holds 540 (x 540), 1.19 s in the air (x 540), 1.49 s stands (x 588); after 1.5 s 272 px up
+10-2 upright at 512,6877 faces right [now] 0.00 s stands (x 512), 0.07 s in the air (x 512), 0.10 s holds 540 (x 540), 1.20 s in the air (x 540), 1.50 s stands (x 588); after 1.5 s 272 px up
+10-2 upright at 525,6877 faces left  [before] 0.00 s stands (x 525), 0.07 s in the air (x 525), 0.10 s holds 540 (x 540), 1.20 s in the air (x 540), 1.50 s stands (x 588); after 1.5 s 272 px up
+10-2 upright at 525,6877 faces left  [now] 0.00 s stands (x 525), 0.04 s in the air (x 525), 0.07 s holds 540 (x 540), 1.17 s in the air (x 540), 1.47 s stands (x 588); after 1.5 s 272 px up
+10-2 upright at 525,6877 faces right [before] 0.03 s stands (x 525), 0.06 s in the air (x 525), 0.09 s holds 540 (x 540), 1.19 s in the air (x 540), 1.49 s stands (x 588); after 1.5 s 272 px up
+10-2 upright at 525,6877 faces right [now] 0.02 s stands (x 525), 0.06 s holds 540 (x 540), 1.22 s in the air (x 540), 1.52 s stands (x 588); after 1.5 s 272 px up
+10-2 upright at 545,6877 faces left  [before] 0.00 s stands (x 545), 0.04 s in the air (x 545), 0.07 s holds 540 (x 540), 1.17 s in the air (x 540), 1.47 s stands (x 588); after 1.5 s 272 px up
+10-2 upright at 545,6877 faces left  [now] 0.00 s stands (x 545), 0.04 s holds 540 (x 540), 1.20 s in the air (x 540), 1.50 s stands (x 588); after 1.5 s 272 px up
+10-2 upright at 545,6877 faces right [before] 0.03 s stands (x 545), 0.06 s in the air (x 545), 0.09 s holds 540 (x 540), 1.19 s in the air (x 540), 1.49 s stands (x 588); after 1.5 s 272 px up
+10-2 upright at 545,6877 faces right [now] 0.02 s stands (x 545), 0.05 s holds 540 (x 540), 1.22 s in the air (x 540), 1.52 s stands (x 588); after 1.5 s 272 px up
+3-7 sideways at 506,1100 faces left  [before] 0.01 s stands (x 506), 0.08 s in the air (x 506), 0.11 s holds 500 (x 500), 1.08 s in the air (x 500), 1.31 s holds 584 (x 584); after 1.5 s 348 px up
+3-7 sideways at 506,1100 faces left  [now] 0.03 s stands (x 506), 0.09 s holds 500 (x 500), 1.16 s in the air (x 500), 1.39 s holds 584 (x 584); after 1.5 s 326 px up
+3-7 sideways at 506,1100 faces right [before] 0.02 s stands (x 506), 0.06 s in the air (x 506), 0.09 s holds 500 (x 500), 1.06 s in the air (x 500), 1.29 s holds 584 (x 584); after 1.5 s 341 px up
+3-7 sideways at 506,1100 faces right [now] 0.00 s stands (x 506), 0.04 s holds 500 (x 500), 1.10 s in the air (x 500), 1.34 s holds 584 (x 584); after 1.5 s 326 px up
+3-7 sideways at 536,1100 faces left  [before] 0.00 s in the air (x 536), 0.07 s holds 500 (x 500), 0.10 s in the air (x 544), 0.13 s holds 500 (x 500), 1.13 s in the air (x 500), 1.37 s holds 584 (x 584); after 1.5 s 326 px up
+3-7 sideways at 536,1100 faces left  [now] 0.00 s in the air (x 536), 0.04 s holds 500 (x 500), 1.14 s in the air (x 500), 1.37 s holds 584 (x 584); after 1.5 s 319 px up
+3-7 sideways at 536,1100 faces right [before] 0.02 s in the air (x 536), 0.06 s holds 500 (x 500), 0.09 s in the air (x 544), 0.12 s holds 500 (x 500), 1.12 s in the air (x 500), 1.36 s holds 584 (x 584); after 1.5 s 326 px up
+3-7 sideways at 536,1100 faces right [now] 0.00 s in the air (x 536), 0.07 s holds 500 (x 500), 1.17 s in the air (x 500), 1.40 s holds 584 (x 584); after 1.5 s 319 px up
+3-7 sideways at 542,850 faces left  [before] 0.00 s stands (x 542), 0.07 s in the air (x 542), 0.10 s holds 584 (x 584), 1.07 s in the air (x 584), 1.33 s stands (x 541); after 1.5 s 250 px up
+3-7 sideways at 542,850 faces left  [now] 0.00 s stands (x 542), 0.04 s in the air (x 542), 0.07 s holds 584 (x 584), 1.04 s in the air (x 584), 1.30 s stands (x 541); after 1.5 s 250 px up
+3-7 sideways at 542,850 faces right [before] 0.00 s stands (x 542), 0.04 s in the air (x 542), 0.07 s holds 584 (x 584), 1.04 s in the air (x 584), 1.30 s stands (x 541); after 1.5 s 250 px up
+3-7 sideways at 542,850 faces right [now] 0.00 s stands (x 542), 0.04 s holds 584 (x 584), 1.10 s in the air (x 584), 1.37 s stands (x 541); after 1.5 s 250 px up
+3-7 upright at 506,1100 faces left  [before] 0.01 s stands (x 506), 0.08 s in the air (x 506), 0.11 s holds 500 (x 500), 1.07 s in the air (x 500), 1.31 s holds 584 (x 584); after 1.5 s 348 px up
+3-7 upright at 506,1100 faces left  [now] 0.01 s stands (x 506), 0.08 s holds 500 (x 500), 1.15 s in the air (x 500), 1.38 s holds 584 (x 584); after 1.5 s 333 px up
+3-7 upright at 506,1100 faces right [before] 0.02 s stands (x 506), 0.06 s in the air (x 506), 0.09 s holds 500 (x 500), 1.06 s in the air (x 500), 1.29 s holds 584 (x 584); after 1.5 s 341 px up
+3-7 upright at 506,1100 faces right [now] 0.02 s stands (x 506), 0.06 s holds 500 (x 500), 1.12 s in the air (x 500), 1.36 s holds 584 (x 584); after 1.5 s 326 px up
+3-7 upright at 536,1100 faces left  [before] 0.00 s in the air (x 536), 0.07 s holds 500 (x 500), 0.10 s in the air (x 544), 0.13 s holds 500 (x 500), 1.13 s in the air (x 500), 1.37 s holds 584 (x 584); after 1.5 s 326 px up
+3-7 upright at 536,1100 faces left  [now] 0.00 s in the air (x 536), 0.07 s holds 500 (x 500), 1.17 s in the air (x 500), 1.40 s holds 584 (x 584); after 1.5 s 319 px up
+3-7 upright at 536,1100 faces right [before] 0.03 s in the air (x 536), 0.06 s holds 500 (x 500), 0.09 s in the air (x 544), 0.13 s holds 500 (x 500), 1.13 s in the air (x 500), 1.36 s holds 584 (x 584); after 1.5 s 326 px up
+3-7 upright at 536,1100 faces right [now] 0.03 s in the air (x 536), 0.06 s holds 500 (x 500), 1.16 s in the air (x 500), 1.39 s holds 584 (x 584); after 1.5 s 319 px up
+3-7 upright at 542,850 faces left  [before] 0.03 s stands (x 542), 0.06 s in the air (x 542), 0.09 s holds 584 (x 584), 1.06 s in the air (x 584), 1.33 s stands (x 541); after 1.5 s 250 px up
+3-7 upright at 542,850 faces left  [now] 0.03 s stands (x 542), 0.06 s in the air (x 542), 0.09 s holds 584 (x 584), 1.06 s in the air (x 584), 1.33 s stands (x 541); after 1.5 s 250 px up
+3-7 upright at 542,850 faces right [before] 0.03 s stands (x 542), 0.09 s in the air (x 542), 0.13 s holds 584 (x 584), 1.09 s in the air (x 584), 1.36 s stands (x 541); after 1.5 s 250 px up
+3-7 upright at 542,850 faces right [now] 0.03 s stands (x 542), 0.06 s holds 584 (x 584), 1.13 s in the air (x 584), 1.39 s stands (x 541); after 1.5 s 250 px up

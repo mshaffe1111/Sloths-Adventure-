@@ -1,0 +1,9 @@
+not ok 120 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+not ok 356 - from World 6 on: every climbing vine stands in front of a bough, never in it or on its face
+not ok 410 - 9-8 normal: two minutes or more for the quick player, and never over 4 s with nothing to do
+not ok 411 - 9-8 easy: two minutes or more for the quick player, and never over 4 s with nothing to do
+not ok 98 - a stage's own end is its goal card's words, where nothing is counted; every other stage's card is as it was
+not ok 275 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+not ok 276 - the stages AS PLAYED grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+not ok 258 - plants and payoffs are where the story needs them
+not ok 334 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none

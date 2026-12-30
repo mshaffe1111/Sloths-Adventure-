@@ -210,7 +210,7 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
       <Confetti stars={secret ? 3 : starsEarned} />
 
       <div className="clr-card clr-won" role="dialog" aria-label="Stage cleared">
-        <ClrRibbon title={secret ? 'FREE AT LAST!' : 'STAGE CLEARED!'} />
+        <ClrRibbon title={secret ? 'HE IS FREE!' : 'STAGE CLEARED!'} />
 
         {hero}
 

@@ -1,0 +1,254 @@
+diff --git a/src/game/cameraFollow.ts b/src/game/cameraFollow.ts
+index 56b6f65b0..24333a335 100644
+--- a/src/game/cameraFollow.ts
++++ b/src/game/cameraFollow.ts
+@@ -418,6 +418,8 @@ export interface Box {
+   /** upright, the box's foot stands this far down the view (0..1): over a drop, the way he goes has the screen and not the drop */
+   foot?: number;
+   still?: true | 'both';
++  /** its height is held on this line of the world (stagePiece.types.ts FocusBox.line; ENG-W9FIRE) */
++  line?: { y: number; at: number };
+   /** the view may open this wide for it (stagePiece.types.ts FocusBox.wide) */
+   wide?: number;
+   /** how fast it opens and closes for it (FocusBox.rate) */
+diff --git a/src/game/emberBranch.ts b/src/game/emberBranch.ts
+index 30758c439..918f19831 100644
+--- a/src/game/emberBranch.ts
++++ b/src/game/emberBranch.ts
+@@ -71,6 +71,17 @@ export function stepBark(b: Bark, dt: number, on: boolean, easy: boolean): 'tick
+ /** the ember as fire along a line */
+ export const emberFire = (q: EmberRow['embers'][number], r: Pick<ClawRoot, 'y' | 'thick'>): FireRow => ({ kind: 'low', side: q.side, y: q.side > 0 ? r.y : r.y + r.thick, from: q.from, to: q.to, speed: BRANCH.speed, ahead: q.ahead });
+ 
++/** THE PICTURE'S HEIGHT IS HELD on the branch he is on (READ-2 and the lead, 12-29: it went after each of his turns, and the next ember was not where the eye had left it). Where he stands on rock the view has the ground there too: `up` px under its top sideways, `at` of it down upright; so it moves not at all as he comes onto one, and turns, hops and hangs in a picture that stands. `off`: a planted fault */
++export const HELD = { up: 298, at: 0.55, over: 230, under: 214, off: false };
++/** the line he is on: where he stands; the branch he hangs from; while he turns or is in the air, the last one, till he is well away from it */
++export function lineOf(was: number | null, p: { x: number; y: number; grounded: boolean; hanging?: unknown }, roots: ReadonlyArray<Pick<ClawRoot, 'x0' | 'x1' | 'y' | 'thick'>>): number | null {
++  if (p.grounded) return p.y;
++  if (p.hanging) { const r = roots.filter((q) => p.x > q.x0 - 40 && p.x < q.x1 + 40 && p.y > q.y && p.y < q.y + HELD.under).sort((a, b) => b.y - a.y)[0]; if (r) return r.y; }
++  return was !== null && p.y > was - HELD.over && p.y < was + HELD.under ? was : null;
++}
++/** the line for PieceHost.frame: a branch at y, in this view, with all down to `foot` in it (upright, where there is less room) */
++export const heldLine = (y: number, v: { w: number; h: number }, foot: number): { line?: { y: number; at: number } } => (HELD.off ? {} : { line: { y, at: v.h > v.w ? Math.min(HELD.at, 0.9 - (foot - y) / v.h) : HELD.up / v.h } });
++
+ export interface Drip { t: number; y: number; falls: boolean; still: number; pot: number; done: boolean; /** a drop falls and his pot is up under it: that is the one, whatever he does now */ sure?: true }
+ export const newDrip = (): Drip => ({ t: 0, y: 0, falls: false, still: 0, pot: 0, done: false });
+ /** the flame and the pot. `y` is how far the drop has fallen (px) */
+diff --git a/src/game/engine.ts b/src/game/engine.ts
+index 4c22828c0..6165cdd1d 100644
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -1104,7 +1104,7 @@ export class GameEngine {
+       e.camFocus = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
+     },
+     frame: (b) => {
+-      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.still ? { still: b.still } : {}), ...(b.rate ? { rate: b.rate } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
++      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.still ? { still: b.still } : {}), ...(b.line ? { line: b.line } : {}), ...(b.rate ? { rate: b.rate } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
+     },
+     clear: () => {
+       e.camClear = true;
+@@ -9200,6 +9200,8 @@ export class GameEngine {
+     if (fb) this.camera.targetY = focusY(this.camera.targetY, fb, focusHero(p.x, p.y), low ? (vh * free.foot) / AHEAD.heroPad.b : vh, band);
+     // (a frame that says where its foot stands, upright: a web of leaves over a drop, w5Pads.ts PADS.foot)
+     if (this.camFrame?.foot && (this.viewCssH > this.viewCssW || this.camFrame.still === 'both')) { const y = this.camFrame.y1 - vh * this.camFrame.foot; this.camera.targetY = this.camFrame.still ? y : Math.min(this.camera.targetY, y); }
++    // (a line that is held: ENG-W9FIRE)
++    const line = this.camFrame?.line; if (line) this.camera.targetY = line.y - vh * line.at;
+     // (what is free of the drawn buttons across the view: from `offX` on, `freeW` wide; all of it, unless a piece asks: PieceHost.clear)
+     const offX = Math.max(0, -free.side), freeW = vw - Math.abs(free.side);
+     if (this.camFrame) {
+@@ -9251,7 +9253,7 @@ export class GameEngine {
+     }
+     this.camHeroXWas = p.x;
+     // (standing, never even for a moment while the view eases)
+-    if (p.grounded) { if (this.camFrame?.still !== 'both') this.camera.y = Math.min(this.camera.y, underHud(p.y, band)); }
++    if (p.grounded) { if (this.camFrame?.still !== 'both' && !line) this.camera.y = Math.min(this.camera.y, underHud(p.y, band)); }
+     // (and rising past a plain jump's height, toward the same hold, but never more than CAM_RISE_STEP a frame: the eased view trailed a
+     // bounce by 50 px and more, and a hold applied at once moved the view 44-72 px in one frame, a snap (the Critic, INT-1-1); the old
+     // worst step was 10.8. It acts only once he is a jump's rise over the height he left, where refY is that height)
+@@ -9269,7 +9271,7 @@ export class GameEngine {
+       const held = opens ? this.camera.y : Math.max(y0 - CAM_RISE_STEP, Math.min(y0 + CAM_RISE_STEP, this.camera.y));
+       const me = focusHero(p.x, p.y);
+       // (a view that stands still by its own box, sideways too: he has only to be whole in it)
+-      this.camera.y = Math.max(me.y1 - vh * AHEAD.heroPad.b, Math.min(me.y0 - (this.camFrame?.still === 'both' ? 0 : band), held));
++      this.camera.y = Math.max(me.y1 - vh * AHEAD.heroPad.b, Math.min(me.y0 - (this.camFrame?.still === 'both' || line ? 0 : band), held));
+       if (!fb && Math.abs(this.camera.y - this.camera.targetY) < 1) this.camFocused = false;
+     }
+ 
+diff --git a/src/game/heldHeight.test.ts b/src/game/heldHeight.test.ts
+new file mode 100644
+index 000000000..305f49e8a
+--- /dev/null
++++ b/src/game/heldHeight.test.ts
+@@ -0,0 +1,28 @@
++/** THE PICTURE STANDS WHILE HE TURNS (READ-2 and the lead, 12-29: it went after him each time he turned over or under, a quarter of the phone, and the next ember was not where the eye had left it): all of 9-3, as a child plays it, by the real recogniser and the real camera */
++import './headlessDom.ts';
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { chairToy } from './direct/chairsToy.ts';
++import { LEVEL_93, level93Layout, S93 as T } from './direct/level93.ts';
++import { HELD } from './emberBranch.ts';
++import { GameEngine } from './engine.ts';
++import { handFor, won } from '../../tools/difficulty/fireHands.ts';
++import { GlassHand } from '../../tools/difficulty/glassHand.ts';
++
++/** each turn, over or under: where, and how far the branch he turns round has moved on the glass (CSS px, up or down) in the 0.7 s from its first frame; and was he ever cut off */
++export function turns(w: number, h: number, set: 'normal' | 'easy'): { done: boolean; all: Array<{ x: number; px: number; to: string }>; cut: string[] } {
++  const r = chairToy(LEVEL_93, level93Layout, set), e = r.e as unknown as { updateCamera(): void; applyZoom(): void; camera: { x: number; y: number; viewportHeight: number }; pieces: Array<{ kind: string; roots?: Array<{ x0: number; x1: number; y: number; thick: number }> }> }; r.safe = false; e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e); Object.assign(e, { viewCssW: w, viewCssH: h, introT: 99 }); e.applyZoom();
++  const G = new GlassHand(r.useRealInput(undefined, true), 'quick', w, h), hand = handFor('child'), all: Array<{ x: number; px: number; to: string }> = [], cut: string[] = []; let n = 0, was = false, open: { x: number; y: number; from: number; px: number; to: string; left: number } | null = null; const c = e.camera, on = (y: number) => ((y - c.y) / c.viewportHeight) * h;
++  while (!won(r.e as never) && n++ < 30 * 220) {
++    G.step(hand(r.e as never), (n * 1000) / 30, !!r.p.hanging); r.frame({}); if (r.p.hp < 3) r.p.hp = 5; const p = r.p, turning = p.clawTurn !== undefined;
++    if (turning && !was) { const y = e.pieces.flatMap((q) => q.roots ?? []).filter((q) => p.x > q.x0 - 40 && p.x < q.x1 + 40).map((q) => q.y).sort((a, b) => Math.abs(a - p.y + 40) - Math.abs(b - p.y + 40))[0]; if (open) all.push(open); open = { x: Math.round(p.x), y, from: on(y), px: 0, to: p.hanging ? 'under' : 'over', left: 21 }; } was = turning;
++    if (open) { open.px = Math.max(open.px, Math.abs(on(open.y) - open.from)); if (--open.left <= 0) { all.push(open); open = null; } }
++    if ((p.hanging || p.grounded) && n > 60) { const top = on(p.y - 84), foot = on(p.y); if (top < 0 || foot > h) cut.push(`${Math.round(p.x)}: ${Math.round(top)} to ${Math.round(foot)}`); }
++  }
++  return { done: won(r.e as never), all, cut };
++}
++if (process.env.SAY) for (const off of [true, false]) for (const [w, h] of [[844, 390], [667, 375], [390, 844], [360, 640]] as const) { HELD.off = off; const q = turns(w, h, 'normal'); HELD.off = false; const s = [...q.all].sort((a, b) => b.px - a.px); console.log(off ? 'before' : 'after', w, q.done, q.all.length, 'turns, middle', s[s.length >> 1].px.toFixed(0), 'worst', s.slice(0, 7).map((k) => `${k.px.toFixed(0)}@${k.x}${k.to}`).join(' '), 'cut', q.cut.slice(0, 4).join('; ')); }
++test('AT EVERY TURN OF THE WHOLE LEVEL, both settings, on four phones, upright and sideways: the branch he turns round moves by 12 px of the glass at the most (but once, upright, where the picture opens for the two roads), and he is never cut off; planted: without the held height it goes up and down by a fifth of the phone', () => {
++  for (const [w, h] of [[844, 390], [667, 375], [390, 844], [360, 640]] as const) for (const set of ['normal', 'easy'] as const) { const q = turns(w, h, set), looks = T.looks[0], name = `${w} by ${h}, ${set}`; assert.ok(q.done && q.all.length > 50, `${name}: ${q.all.length} turns`); assert.deepEqual(q.all.filter((k) => k.px > 12 && !(h > w && k.x > looks - 90 && k.x < looks + 90)).map((k) => `${k.x} ${k.to}: ${Math.round(k.px)}`), [], name); assert.deepEqual(q.cut, [], name); }
++  HELD.off = true; try { assert.ok(turns(844, 390, 'normal').all.filter((k) => k.px > 78).length > 20, 'planted'); } finally { HELD.off = false; }
++});
+diff --git a/src/game/pieces/emberBranchPiece.ts b/src/game/pieces/emberBranchPiece.ts
+index 78602bd93..0ca8c152c 100644
+--- a/src/game/pieces/emberBranchPiece.ts
++++ b/src/game/pieces/emberBranchPiece.ts
+@@ -5,7 +5,7 @@
+ import { PHYS } from '../physics.ts';
+ import { sound } from '../audio.ts';
+ import { isTop, type ClawRoot, type StiltRoot } from '../clawRoot.ts';
+-import { barkOf, BRANCH, wayOn, emberFire, newDrip, stepBark, stepDrip, thickEnd, type Bark, type EmberRow } from '../emberBranch.ts';
++import { barkOf, BRANCH, HELD, heldLine, lineOf, wayOn, emberFire, newDrip, stepBark, stepDrip, thickEnd, type Bark, type EmberRow } from '../emberBranch.ts';
+ import { branchLeaves, drawEmber, drawGlow, EMBER, Sparks } from '../emberArt.ts';
+ import { drawHeroSprite } from '../heroSprite.ts';
+ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+@@ -59,6 +59,8 @@ export class EmberBranchPiece implements StagePiece {
+     this.plats = new Map(platforms.filter((q) => ids.has(q.id)).map((q) => [q.id, q]));
+   }
+   private say(name: string, play: () => void) { this.heard.push(name); play(); }
++  /** the line the picture's height is held on (y) */
++  private line: number | null = null;
+   private note(what: EmberBranchPiece['log'][number]['what'], x: number, host: PieceHost) { this.log.push({ t: host.t, what, x }); }
+ 
+   step(dt: number, host: PieceHost) {
+@@ -73,12 +75,15 @@ export class EmberBranchPiece implements StagePiece {
+       }
+       this.near[i] = near || (!!q.once && this.near[i]);
+     });
++    this.line = lineOf(this.line, p, this.roots);
+     // (the fire under him stays in the picture: upright there is room; sideways the view opens a little for it. On one that is somebody its own piece frames them both, stickInsectPiece.ts)
+     if (p.x > (this.roots[0]?.x0 ?? 0) - 200 && p.y < this.row.lava + 160 && !this.roots.some((r) => r.alive && p.x > r.x0 - 60 && p.x < r.x1 + 40)) {
+       const L = this.row.looks, V = BRANCH.view, tall = host.view.h > host.view.w;
+-      if (L && p.x > L.from && p.x < L.to && p.y < L.y1) host.frame({ x0: p.x - V.behind, x1: Math.max(L.x1, p.x + V.ahead), y0: L.y0, y1: L.y1, wide: V.looks[tall ? 0 : 1], rate: V.rate });
+-      else if (tall) host.frame({ x0: p.x - BRANCH.view.behind, x1: p.x + BRANCH.view.ahead, y0: p.y - 200, y1: Math.min(this.row.lava + 36, p.y + 380), wide: 1.3 }); // (and what comes at him itself, 0.7 s and more before it is at him: with the usual view it was 0.5; the lead, 12-28)
+-      else host.frame({ x0: p.x - 120, x1: p.x + 420, y0: Math.min(p.y, this.high(p.x)) - 96, y1: this.row.lava + 12, wide: 1.25 });
++      // (its height is held on the branch, or the rock, he is on: emberBranch.ts HELD)
++      const at = HELD.off ? null : this.line, y = at ?? p.y, line = (foot: number) => (at === null ? {} : heldLine(at, host.view, foot));
++      if (L && p.x > L.from && p.x < L.to && p.y < L.y1) host.frame({ x0: p.x - V.behind, x1: Math.max(L.x1, p.x + V.ahead), y0: L.y0, y1: L.y1, wide: V.looks[tall ? 0 : 1], rate: V.rate, ...(tall ? {} : line(0)) }); // (upright it opens as far as the level is deep, and stands there by itself)
++      else if (tall) host.frame({ x0: p.x - BRANCH.view.behind, x1: p.x + BRANCH.view.ahead, y0: y - 200, y1: Math.min(this.row.lava + 36, y + 380), wide: 1.3, ...line(Math.min(this.row.lava + 36, y + 380)) }); // (and what comes at him itself, 0.7 s and more before it is at him: with the usual view it was 0.5; the lead, 12-28)
++      else host.frame({ x0: p.x - 120, x1: p.x + 420, y0: Math.min(y, this.high(p.x)) - 96, y1: this.row.lava + 12, wide: 1.25, ...line(0) });
+     }
+     this.fires.step(dt, host);
+     this.sparks.step(dt); this.sinks(dt, host);
+@@ -152,7 +157,7 @@ export class EmberBranchPiece implements StagePiece {
+   private lean = 0;
+   guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { this.fires.guideDangers(out); }
+   /** put back: the bark is whole again (a required piece is whole again), and no ember of before is in the air */
+-  respawn(host?: PieceHost) { this.sunk = -1; this.asks.clear(); this.fires.clear(); this.hits = 0; const x = host?.player.x ?? -Infinity; /* (put back in the middle of a branch: what set off before he was there has gone by) */ this.near.forEach((_, i) => { const q = this.row.embers[i]; this.near[i] = x > this.roots[q.branch].x0 && x < q.from && x > q.from - q.ahead + 60; }); this.crumbs.length = 0; for (const list of this.bark) for (const b of list) { Object.assign(b, { black: false, stood: 0, gone: false }); const f = this.plats.get(b.id); if (f) f.broken = false; } }
++  respawn(host?: PieceHost) { this.sunk = -1; this.line = null; this.asks.clear(); this.fires.clear(); this.hits = 0; const x = host?.player.x ?? -Infinity; /* (put back in the middle of a branch: what set off before he was there has gone by) */ this.near.forEach((_, i) => { const q = this.row.embers[i]; this.near[i] = x > this.roots[q.branch].x0 && x < q.from && x > q.from - q.ahead + 60; }); this.crumbs.length = 0; for (const list of this.bark) for (const b of list) { Object.assign(b, { black: false, stood: 0, gone: false }); const f = this.plats.get(b.id); if (f) f.broken = false; } }
+ 
+   /** still under the flame: the pot up over his head */
+   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+diff --git a/src/game/pieces/stickInsectPiece.ts b/src/game/pieces/stickInsectPiece.ts
+index b5bb17be3..a62d63230 100644
+--- a/src/game/pieces/stickInsectPiece.ts
++++ b/src/game/pieces/stickInsectPiece.ts
+@@ -5,6 +5,7 @@
+ import { sound } from '../audio.ts';
+ import type { ClawRoot } from '../clawRoot.ts';
+ import { isTop } from '../clawRoot.ts';
++import { HELD, heldLine, lineOf } from '../emberBranch.ts';
+ import { branchLeaves, drawGlow, EMBER, Sparks } from '../emberArt.ts';
+ import { FIRE, type Fire } from '../fireLine.ts';
+ import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+@@ -155,7 +156,9 @@ export class StickInsectPiece implements StagePiece {
+       this.winces[i] += dt; this.shakes[i] += dt; for (const q of this.marks[i]) q.t += dt; if (this.shakes[i] < STICK.shakes) { this.fades[i] = this.shakes[i] / STICK.shakes; if (this.shakes[i] + dt >= STICK.shakes) { this.marks[i].length = 0; this.fades[i] = 0; } }
+       // (the picture goes with them, both in it and the fire under them, and never opens or closes on the way)
+       // (and what is before her head is in it, wherever on her he stands, till he is off her: upright one waited 11 s for a ride that was over, READ-1 12-28)
+-      if (on) { const high = stepsOf(w, s).some(rains) && this.up((r.x0 + r.x1) / 2, r.y) > 150, tall = host.view.h > host.view.w, row = this.due[i].row && this.due[i].left > 0; if (!row || tall) this.held = null; else this.held ??= { x: host.view.x - r.x0, y: host.view.y }; if (this.held && STICK.row.stands) this.stands(r, this.held, host); else host.frame({ x0: r.x0 - (tall ? 0 : 24), x1: r.x1 + (row ? STICK.row.sees : 150), y0: r.y - (high ? 270 : 100), y1: r.y + (high ? 250 : 330), wide: tall ? (row ? 1.95 : 1.62) : 1.25 }); }
++      // (over her, under her, turning or in a hop: one picture, its height held on her back: emberBranch.ts HELD)
++      if (on) this.line = r.y; else if (this.lineOn === i) this.line = p.grounded ? null : lineOf(this.line, p, [r]); this.lineOn = on ? i : this.line === null && this.lineOn === i ? -1 : this.lineOn;
++      if (on || (this.lineOn === i && !HELD.off)) { const high = stepsOf(w, s).some(rains) && this.up((r.x0 + r.x1) / 2, r.y) > 150, tall = host.view.h > host.view.w, row = this.due[i].row && this.due[i].left > 0; if (!row || tall) this.held = null; else this.held ??= host.view.x - r.x0; const foot = r.y + (high ? 250 : 330), line = heldLine(r.y, host.view, foot); if (this.held !== null && line.line) { const v = host.view, x = Math.max(r.x1 + STICK.row.sees - v.w + 20, Math.min(r.x0 - 44, r.x0 + this.held)); host.frame({ x0: x + 1, x1: x + v.w - 1, y0: r.y - 100, y1: foot, still: 'both', wide: 1.25, ...line }); } else host.frame({ x0: r.x0 - (tall ? 0 : 24), x1: r.x1 + (row ? STICK.row.sees : 150), y0: r.y - (high ? 270 : 100), y1: foot, wide: tall ? (row ? 1.95 : 1.62) : 1.25, ...line }); }
+       // (he gets off, and it is afraid: the picture holds its face and all of the ground he runs over)
+       else if (w.next && !s.part && (s.phase === 'home' || s.phase === 'afraid') && p.x < r.x1 + 372) host.frame({ x0: r.x1 - 74, x1: r.x1 + 386, y0: r.y - 130, y1: r.y + 330, still: 'both', wide: 1.3, rate: 6 });
+       // (he goes with it: standing, by his place; hanging, the engine keeps him where his claws hold it, clawMove)
+@@ -168,11 +171,10 @@ export class StickInsectPiece implements StagePiece {
+     for (const q of [...this.mine.keys()]) if (q.phase === 'gone') this.mine.delete(q);
+     if (this.gift && (this.gift.t += dt) >= STICK.gift.after + STICK.gift.stays + STICK.gift.flies) { this.gift = null; host.heart?.(p.x, p.y - 50); }
+   }
+-  /** WHILE A ROW IS UNDER WAY THE PICTURE STANDS, sideways: it keeps the height it had as the row began, and its place to her; he turns in it. It followed each of his turns, up and down by a quarter of the phone, and the next ember was not where the eye had left it (READ-2, 12-29). Upright there is room for both, and it stands by itself */
+-  private held: { x: number; y: number } | null = null;
+-  private stands(r: ClawRoot, h: { x: number; y: number }, host: PieceHost) {
+-    const v = host.view, x = Math.max(r.x1 + STICK.row.sees - v.w + 20, Math.min(r.x0 - 44, r.x0 + h.x)), y1 = r.y + 330; host.frame({ x0: x + 1, x1: x + v.w - 1, y0: r.y - 100, y1, foot: (y1 - h.y) / v.h, still: 'both', wide: 1.25 });
+-  }
++  /** the line the picture's height is held on, and on which of them he is; and while a row is under way, sideways, its place to her across: he turns in a picture that stands (READ-2, 12-29) */
++  private line: number | null = null;
++  private lineOn = -1;
++  private held: number | null = null;
+   /** a heart from her: how long since the row was by (s), and whose it is */
+   private gift: { t: number; i: number } | null = null;
+   /** where it is now, and how big: before her face, then on its way to him; null: none is to be seen */
+@@ -247,7 +249,7 @@ export class StickInsectPiece implements StagePiece {
+   guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { this.fires.guideDangers(out); }
+   /** put back: one he had not got across on is back at its own side */
+   respawn(host: PieceHost) {
+-    this.gift = null; this.held = null; this.fires.clear(); this.mine.clear(); const x = host.player.x;
++    this.gift = null; this.held = null; this.line = null; this.lineOn = -1; this.fires.clear(); this.mine.clear(); const x = host.player.x;
+     this.runs.forEach((s, i) => {
+       this.fate[i] = null; this.rain[i] = []; Object.assign(this.due[i], { ember: false, rain: false, hit: false, left: 0, row: false, clean: false });
+       const w = this.rows[i], h = this.home[i], done = s.phase === 'home' || s.phase === 'climbs' || s.phase === 'up', put = (q: Partial<Stick>) => { Object.assign(s, { t: 0, hits: 0, off: 9, lift: 0 }, q); this.lay(i); };
+diff --git a/src/game/stagePiece.types.ts b/src/game/stagePiece.types.ts
+index eebded2ee..9b754fdb6 100644
+--- a/src/game/stagePiece.types.ts
++++ b/src/game/stagePiece.types.ts
+@@ -264,6 +264,8 @@ export interface FocusBox {
+   foot?: number;
+   /** (frame, with a foot) upright the view stands still on the box while he moves up and down in it (a hall whose floors ride); 'both': sideways too */
+   still?: true | 'both';
++  /** (ENG-W9FIRE) `frame` only: THE VIEW'S HEIGHT IS HELD: this line of the world (y) stands so far down it (`at`, 0..1), whatever he does over or under it; it follows only the line itself (9-3's branches: he turns over and under them, and the next ember is where the eye left it) */
++  line?: { y: number; at: number };
+   /** (ENG-W6BASKET) `frame` only: the view may open this wide for it (times the usual), where the plain cap (bossCamera.ts GIANT_FRAME.max) would cut off the place he has to reach */
+   wide?: number;
+   /** (ENG-W6HERD) `frame` only: how fast the view opens and closes for it (1/s; unset: bossCamera.ts GIANT_FRAME's) */
+diff --git a/src/game/stickInsect.ts b/src/game/stickInsect.ts
+index aef9647d7..5c45653d9 100644
+--- a/src/game/stickInsect.ts
++++ b/src/game/stickInsect.ts
+@@ -43,7 +43,7 @@ export const STICK = {
+   /** an ember comes out so far past its head (px), so fast (px/s): whoever stands at its very head sees it itself 0.7 s and more before it is at him, upright too, and its glow long before (the lead, 12-28) */
+   ahead: 156, speed: 225, /** its glow is so much shorter than any other's (s): one hardly waits for it, and still sees it in time */ sooner: 0.3,
+   /** in a row each is at him so long after the last (s): he has time to turn for each, and no thumb that taps every 1.5 s or slower, whatever it begins with, meets four of them. Their stars stand so far behind each other (px), and the picture holds so much before her head for them (px). When a row is by she laughs, so long (s): a breath */
+-  row: { normal: 0.85, easy: 1.1, apart: 44, sees: 330, /** (sideways the picture stands still while one is under way) */ stands: true }, breath: 1, /** ... and a heart from her: she laughs first (s), it grows before her face, on the side away from him, and stays there (s), and then it flies over to him (s). It is seen to be hers (READ-1, 12-29: it began where he stood, and was taken for his own joy) */ gift: { after: 0.35, stays: 0.5, flies: 0.5, /** so far before her face (px) */ off: 26 },
++  row: { normal: 0.85, easy: 1.1, apart: 44, sees: 330 }, breath: 1, /** ... and a heart from her: she laughs first (s), it grows before her face, on the side away from him, and stays there (s), and then it flies over to him (s). It is seen to be hers (READ-1, 12-29: it began where he stood, and was taken for his own joy) */ gift: { after: 0.35, stays: 0.5, flies: 0.5, /** so far before her face (px) */ off: 26 },
+   /** it giggles so long, then it steps so long (s); the next one sets off as it steps, and where it runs on the same side as the last, at once, with no glow: nobody waits, and he is out of its way already */
+   giggles: 0.15, step: 0.5,
+   /** hit once at a step: the next one glows so much longer (s); so often or oftener: so much longer (s) */
+diff --git a/src/game/stickRows.test.ts b/src/game/stickRows.test.ts
+index 0f80cc917..f56d9b0ef 100644
+--- a/src/game/stickRows.test.ts
++++ b/src/game/stickRows.test.ts
+@@ -6,6 +6,7 @@ import { sound } from './audio.ts';
+ import { chairToy } from './direct/chairsToy.ts';
+ import { LEVEL_93, level93Layout, S93 as T } from './direct/level93.ts';
+ import { GameEngine } from './engine.ts';
++import { HELD } from './emberBranch.ts';
+ import { FIRE, type Fire } from './fireLine.ts';
+ import type { StickInsectPiece } from './pieces/stickInsectPiece.ts';
+ import { GlassHand } from '../../tools/difficulty/glassHand.ts';
+@@ -71,7 +72,7 @@ test('THE PICTURE STANDS WHILE A ROW IS UNDER WAY, sideways: he turns in it, and
+     return { y: y1 - y0, x: x1 - x0, whole };
+   };
+   for (const size of [[844, 390], [667, 375]] as const) for (const set of SETS) for (const [part, k] of EVERY) for (const begins of ['on top', 'under', 'turning'] as const) { const q = moves(set, part, k, size, begins), name = `${size[0]}, ${set}, ride ${part + 2}, step ${k}, ${begins}: ${q.y.toFixed(0)} up and down, ${q.x.toFixed(0)} across`; assert.ok(q.y >= 0 && q.y < 8 && q.x < 8, name); assert.ok(q.whole, `${name}: all in it`); }
+-  const R = STICK.row as { stands: boolean }; R.stands = false; try { assert.ok(moves('normal', 1, EVERY.at(-1)![1], [844, 390], 'on top').y > 150, 'planted'); } finally { R.stands = true; }
++  HELD.off = true; try { assert.ok(moves('normal', 1, EVERY.at(-1)![1], [844, 390], 'on top').y > 150, 'planted'); } finally { HELD.off = false; }
+ });
+ test('FINGER TO SAFE INSIDE A ROW: for the second, third and fourth as for the first, a finger that lands anywhere from 0.95 s before it is at him to the very moment has turned him out of its way, and out of the way of the others; no finger, and that one has him, alone; planted: no tap is kept till the one before is by', () => {
+   const holes = (set: Setting, leads: readonly number[]): string[] => { const out: string[] = []; for (const [part, k] of EVERY) for (let j = 0; j < at(set, part, k).many; j++) for (const lead of leads) { const h = touched(set, part, k, j, lead); if (h.length) out.push(`${set}, ride ${part + 2}, step ${k}, ember ${j + 1}, ${lead} s before: ${h.map((q) => q + 1)}`); } return out; };
