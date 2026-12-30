@@ -6,7 +6,7 @@ import type { Square } from './picture.ts';
 import type { Material } from './materials.ts';
 import { TAU, dot, drawHim } from './himArt.ts';
 import { drawAnimal } from '../animalArt.ts'; // [ENG-W6LIGHTS]
-import { drawFloor, drawRaft, drawStill, drawStream, footOf, legOf, loadCross, put, putHim } from './crossPaint.ts'; // [ENG-W6MUD]
+import { drawFloor, drawRaft, drawStill, drawStream, footOf, legOf, loadCross, put, putHim, putLowLeg } from './crossPaint.ts'; // [ENG-W6MUD]
 import { MATERIALS } from './materials.ts'; // [ENG-W6MUD]
 
 /** [ENG-W6MUD] this frame is drawn in carved stone (crossPaint.ts); not: the flat gray look below, until the picture is in, and in any other material */
@@ -213,8 +213,10 @@ export function drawCross(ctx: CanvasRenderingContext2D, g: CrossGame, cell: num
     }
   });
   // (every shin first, then the chairs, every foot, and everybody small last: no leg ever hides a chair, a small one or him)
-  feet((l, x, lift) => { if (!stone) shin(ctx, x, l.y, stick(l, x), lift, C); else if (!stick(l, x)) put(ctx, legOf(l.who as Walker), x, l.y - lift, l.way < 0, 1, 0.92); });
+  feet((l, x, lift) => { if (!stone) shin(ctx, x, l.y, stick(l, x), lift, C); else if (!stick(l, x) && l.y !== 1) put(ctx, legOf(l.who as Walker), x, l.y - lift, l.way < 0, 1, 0.92); });
   chairs(ctx, g, C);
+  // (the row right under the chairs: its legs fade before them. Behind the chairs they ended in a flat cut at the chairs' feet)
+  if (stone) feet((l, x, lift) => { if (l.y === 1 && !stick(l, x)) putLowLeg(ctx, l.who as Walker, x, l.y - lift, l.way < 0, 0.92); });
   feet((l, x, lift) => { if (stone) put(ctx, stick(l, x) ? 'stick' : footOf(l.who as Walker), x, l.y + 0.06 - lift, l.way < 0); else foot(ctx, x, l.y, l.who as Walker, stick(l, x), lift, C); });
   // (the small ones still waiting; the next one is the one on his back)
   const on = g.squares.length;
