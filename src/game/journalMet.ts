@@ -45,7 +45,13 @@ export const ROAD_STAGES = {
   warm_ocelot: ['9-2'],
   branch_with_knees: ['9-3'],
   lamp_thrower: ['9-4'],
+  hopping_boulder: ['9-5'],
+  hot_ocelots: ['9-6'],
+  worn_out_one: ['9-6'],
+  long_sleepers: ['9-7'],
+  smoke_one: ['9-7'],
   light_behind: ['9-8'],
+  hopping_sock: ['9-9'],
 } as const satisfies Record<string, readonly string[]>;
 export type RoadId = keyof typeof ROAD_STAGES;
 export const ROAD_IDS = Object.keys(ROAD_STAGES) as RoadId[];

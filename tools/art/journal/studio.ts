@@ -23,6 +23,10 @@ import { folk, warmTreeFolk } from '../../../src/game/treeFolk.ts';
 import type { Beast } from '../../../src/game/nightTree.ts';
 import { drawCub, loadCubs } from '../../../src/game/cubsPaint.ts';
 import { drawJaguarBack, inW9, wearW9 } from '../../../src/game/w9Paint.ts';
+import { inCrust, paintBoulder, wearCrust } from '../../../src/game/crustPaint.ts';
+import { coatPainted, paintHunter, paintTired } from '../../../src/game/coatPaint.ts';
+import { bentPainted, paintSleeper as paintLong, paintSmoke } from '../../../src/game/bentPaint.ts';
+import { hoardPainted, paintEyes99, paintThing } from '../../../src/game/hoardPaint.ts';
 import { inCanopy, paintStick, wearCanopy } from '../../../src/game/canopyPaint.ts';
 import { POSE, stickPose, type StickLook } from '../../../src/game/stickPose.ts';
 import { inEmber, paintEmber, paintLamp, wearEmber } from '../../../src/game/emberPaint.ts';
@@ -58,6 +62,12 @@ const DRAW: Record<string, (g: G) => void> = {
     for (const [c, w] of [['#2a2320', 7], ['#d9cfb8', 3.6]] as const) { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(-60, -6); g.bezierCurveTo(-30, 18, 20, -30, 62, -12); g.stroke(); }
     thing(g, 'spark', 72, -22, false, 2.1);
   },
+  hopping_boulder: (g) => { paintBoulder(g, false, 0, 0.25, 0.5, 0.4); },
+  hot_ocelots: (g) => { const h = (x: number, who: 'big' | 'small') => paintHunter(g, { x: x - 400, y: 0, who } as never, { phase: 'follows', t: 1, x, way: 1, glad: -1, sad: 0 } as never, 0.4, false, x + 60, null); h(96, 'small'); h(-34, 'big'); },
+  worn_out_one: (g) => { paintTired(g, 0, 0, 0.2); },
+  long_sleepers: (g) => { paintLong(g, -163, 163, 0, 87, 0.8); },
+  smoke_one: (g) => { paintSmoke(g, 'offer', 0, 0, 1); },
+  hopping_sock: (g) => { paintThing(g, 'sock', false); paintEyes99(g, -1.5, -42, 1, false, 1.2, 0); },
   seven_sleepwalkers: (g) => { for (const [k, i] of [0, 1, 3, 4, 5, 2, 6].entries()) { const back = k < 3; drawSleeper(g, i, (k % 2 ? 'b' : 'a') as never, back ? (k - 1) * 46 : (k - 4.5) * 47, back ? -46 : 8, 1, 1); } },
   stone_friends: (g) => { for (let i = 0; i < 10; i++) { const row = i < 5 ? 0 : 1; drawChair(g, (i % 5) * 84 - 168 + (row ? 0 : 0), row ? 0 : -104, i, 1, 1, { x: 0, y: 200 }, { lean: 0, side: 1 }); } },
   warm_ocelot: (g) => { knowShaft({ x: -300, floors: [{ cells: Array(12).fill(0) }] } as never, [0]); paintCat(g, { phase: 'sits', t: 2, x: 0, y: 0, vy: 0 }, 1, 1, false); },
@@ -67,8 +77,8 @@ const CUB = ['waits', 'leap', 'stride'];
 
 /** every sheet these need, asked for; are they in? */
 function warm(): boolean {
-  mothPaint.on = true; loadTwoHeads(); wearW9(true); wearCanopy(true); wearEmber(true); wearThread(true); wearRise(true); paintTroop(true); warmV(); warmNeighbours([]); warmSentries(); warmRude({ guard: true });
-  return [feastArtReady(), loadStones(), loadSleepers(), mothReady(), twoHeadsReady(), dreamIn(), inW9('pepper'), troopIn(), warmTreeFolk(), loadCubs(), inW9('sleeper'), inCanopy(), inEmber(), inThread(), inRise()].every(Boolean);
+  mothPaint.on = true; loadTwoHeads(); wearW9(true); wearCanopy(true); wearEmber(true); wearThread(true); wearRise(true); wearCrust(true); paintTroop(true); warmV(); warmNeighbours([]); warmSentries(); warmRude({ guard: true });
+  return [feastArtReady(), loadStones(), loadSleepers(), mothReady(), twoHeadsReady(), dreamIn(), inW9('pepper'), troopIn(), warmTreeFolk(), loadCubs(), inW9('sleeper'), inCanopy(), inEmber(), inThread(), inRise(), inCrust(), coatPainted(), bentPainted(), hoardPainted()].every(Boolean);
 }
 /** drawn twice so that what it asks for on the first is there on the second; cut to its own edges; at `k` px for one of the game's */
 (window as unknown as { studio: object }).studio = {

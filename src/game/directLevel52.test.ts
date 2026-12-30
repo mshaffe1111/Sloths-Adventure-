@@ -295,8 +295,10 @@ test('no chair costs a heart, and a sit is only a wiggle: on every stretch he wa
   });
 });
 
-test("the Butler's journal card: met in 5-M now, and an old save keeps it", () => {
-  assert.deepEqual([...ROAD_STAGES.butler], ['5-M']);
+test("the Butler's journal card: met in 5-M first, never here, and an old save keeps it", () => {
+  // (every stage that has him: journalCast.test.ts)
+  assert.equal(ROAD_STAGES.butler[0], '5-M');
+  assert.ok(!(ROAD_STAGES.butler as readonly string[]).includes('5-2'));
   assert.ok(cardMet('butler', ['butler'], []), 'a save that has met him');
   assert.ok(cardMet('butler', [], [{ id: '5-M', completed: true }]));
   assert.ok(!cardMet('butler', [], []));

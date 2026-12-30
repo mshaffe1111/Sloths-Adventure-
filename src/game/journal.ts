@@ -31,8 +31,8 @@ export const PREDATOR_ENTRIES: Record<PredatorId, PredatorEntry> = {
   jaguar: { id: 'jaguar', name: 'Jaguar', tip: 'Flick up when it crouches to leap. Three hits beat it.', first: 3 },
   spider: { id: 'spider', name: 'Jumping Spider', tip: 'Crouches, then rushes. Tap to punch it first.', first: 5 },
   tayra: { id: 'tayra', name: 'Tayra', tip: 'Stands up to sniff, then dashes low. Flick up over it.', first: 6 },
-  caiman: { id: 'caiman', name: 'Spectacled Caiman', tip: 'Lunges and snaps. Step back, then punch. Stomps just bounce off.', first: 9 },
-  harpy: { id: 'harpy', name: 'Night Harpy', tip: 'Slides low, then stomps. Flick up twice, punch it while dizzy.', first: 9 }, // (World 8's two, 8-7 and 8-8, are laid by hand without her since 12-25)
+  caiman: { id: 'caiman', name: 'Spectacled Caiman', tip: 'Lunges and snaps. Step back, then punch. Stomps just bounce off.', first: 10 },
+  harpy: { id: 'harpy', name: 'Night Harpy', tip: 'Slides low, then stomps. Flick up twice, punch it while dizzy.', first: 10 }, // (Worlds 8 and 9 are laid by hand without her)
 };
 
 /** the predator cards in the order the journey meets them (every saved id, once) */
@@ -86,7 +86,13 @@ export const ROAD_ENTRIES: readonly RoadEntry[] = [
   { id: 'warm_ocelot', name: 'The Ocelot Who Likes It Warm', tip: "He's stuck in the hole. Stand on him, and he pops out.", first: 9, stages: ROAD_STAGES.warm_ocelot },
   { id: 'branch_with_knees', name: 'The Branch with Knees', tip: 'Tap to swing under it before an ember rolls by.', first: 9, stages: ROAD_STAGES.branch_with_knees },
   { id: 'lamp_thrower', name: 'The Lamp Thrower', tip: 'Flick up over a low coal. Slide down under a high one.', first: 9, stages: ROAD_STAGES.lamp_thrower },
+  { id: 'hopping_boulder', name: 'The Hopping Boulder', tip: 'It hops after you. Flick up and land on top of it.', first: 9, stages: ROAD_STAGES.hopping_boulder },
+  { id: 'hot_ocelots', name: 'The Ocelots of the Ash', tip: 'Stand still beside one. He takes the mud and falls asleep.', first: 9, stages: ROAD_STAGES.hot_ocelots },
+  { id: 'worn_out_one', name: 'The Worn-Out Little One', tip: "Too tired to grab. Give his mother the mud. She'll bring it.", first: 9, stages: ROAD_STAGES.worn_out_one },
+  { id: 'long_sleepers', name: 'The Long Sleepers', tip: 'Flick up and walk over them. They sigh, and sleep on.', first: 9, stages: ROAD_STAGES.long_sleepers },
+  { id: 'smoke_one', name: 'The One Made of Smoke', tip: 'Missed a few times? Watch how it pulls, and do the same.', first: 9, stages: ROAD_STAGES.smoke_one },
   { id: 'light_behind', name: 'The Light Behind Him', tip: 'It goes where you went. Stop at a knot, and it waits.', first: 9, stages: ROAD_STAGES.light_behind },
+  { id: 'hopping_sock', name: 'The Sock That Hops', tip: 'Take it along for the hot floor. It always hops back.', first: 9, stages: ROAD_STAGES.hopping_sock },
 ];
 
 export interface GuardianEntry {
