@@ -46,8 +46,6 @@ export class PullThumb {
     if (f.low !== null) { f.low = Math.max(f.low, y); if (f.low - y < PULL.turns) return false; f.low = null; f.trail = []; }
     f.trail.push({ x, y, t }); while (f.trail.length > 1 && t - f.trail[0].t > PULL.within) f.trail.shift();
     if (!asks || !quick) return false;
-    // (a thumb that steers him flicks up and comes home, as deep as it likes: that is no quick pull. Recorded thumbs did it 12 times in 7,169 touches; 12-29. A slide down held is a duck there as ever)
-    if (plain && runs && f.lay && t - f.lay.t < PULL.home) return false;
     // (recorded thumbs, 12-29: one that turns him goes round in an arc whose last bit runs straight down; one that lands to steer settles, ever slower. So everywhere else the whole stroke is to be as steep, and it is to be so quick)
     const top = f.trail.reduce((p, q) => (q.y < p.y ? q : p)); if (plain && runs) { let sways = 0; for (let k = 1; k < f.trail.length; k++) { const d = Math.abs(f.trail[k].x - f.trail[k - 1].x); if (d >= 2) sways += d; /* (less is a tremble) */ } if (y - top.y < Math.abs(x - top.x) * PULL.plain.steepSteers || sways > (y - top.y) * PULL.plain.sways) return false; }
     if (plain && !runs && !(f.lay && t - f.lay.t < PULL.home)) for (const q of f.trail) if (y - q.y >= PULL.plain.lifts && y - q.y >= Math.abs(x - q.x) * PULL.steep && y - q.y >= (t - q.t) * PULL.plain.mean) { f.near = { x, y, t }; break; }
