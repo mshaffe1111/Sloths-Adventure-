@@ -1,6 +1,6 @@
 # After World 9's end: 9-1's ground edge, 9-5's lump (ENG-W9HEAT, Wed 12-30, 5:35 PM ET)
 
-Base 9ad51c7c10. Two commits on `t-eng-w7face`.
+Base 9ad51c7c10. On `t-eng-w7face`. Parts 1 and 2 are in ENG-W6MUD's join as 6ecca627be.
 
 ## 1. The ground at hot ground (2b6542f8d1; groundPaint.ts drawLip, lipEnd, layBare)
 - **Was:** where hot ground begins, the strip was cut flat at the walking line, through whatever flower or blade of grass stood there. Mine, from 12-30: `line = y + 1`.
@@ -17,5 +17,19 @@ Base 9ad51c7c10. Two commits on `t-eng-w7face`.
 - **The lava too** (the lead: yes, 12-30): he lies on the lava that took him, his last heart as well, then he is thrown back to his first step; the wall begins anew after 0.6 s. On the roads he had sunk 52 px under it by then, out of sight: now he lies on it.
 - Test: lumpSeen.test.ts. Picture: 9-5-the-lump-is-seen.webp
 
+## 3. 9-8, five leftovers (level98.ts, behindHim.ts, pieces/behindHimPiece.ts)
+- **Words:** "The knot first." on every storey. "Then the lantern" was untrue where a storey has none.
+- **The seesaw:** it throws him no higher than the stone over that end lets him (`room`). From the right end he flew against the ledge.
+- **"My stair", upright 52 s for a late hand:** not the look at the cloth. Played alone, upright and sideways are the same (8 s); on a busy machine the finger comes later upright, and the storey punished that. (a) The second flower hung 28 px from the vine's hole. (b) Each flower took two timed hops (124 px; one hop is 95). (c) He was caught through the open flower from below. Now: flowers at 276 and 366, 90 and 182 up; the storey 290 high; a step of 100 at the hole; petals keep him till he has landed. 24 tries, no screen, 0.23 s late, 9 of 10 through: 52 s before, 13 s now (child 75, 13). By touch, 0.1 to 0.2 s late: 7 to 9 s, both ways up.
+- **Knots** at least 80 px from a hole (`KNOT_CLEAR`), or a step between (the seesaw's storey).
+- **Petals:** at most six in 1245 px of height, what the tallest phone shows; it was ten. 26 in the tower, 39 before.
+- **Seen on the way, not cured:** at 0.23 s late (child, 12 tries) 9 of 10 through: the seesaw 93 s (one never), "Under it" 87, "At a run" 80 and 56, "All of it" 66. The lead's to say.
+- Tests: behindHimPlay.test.ts (NOBODY IS THROWN AGAINST STONE; UP THROUGH AN OPEN FLOWER), directLevel98.test.ts (knots, petals). Changed in old tests: the standing places in three of them, for the flowers and the step stand elsewhere; the fewest petals, 28 to 24.
+- The hand (w98hand.mjs) gave up a flick after 6 steps; a finger 0.23 s late is felt after 7. It now waits as long as its finger takes.
+
+## 4. World 9's column sides (openRock.ts rockSides, protoArt.ts hangsInColumns)
+9-1 shows them on five rocks, 9-9 on two. 9-2 to 9-8 fetched the picture (14 KB) and never painted it. Now only the levels with such a rock ask for it; the seven lists in stageFiles.json are without it (recordfiles --check on the shipped build: the lists hold all that is asked for). Test: openRock.test.ts.
+
 ## Learned
 A cut that hides one fault makes the next: `y - 9`, `y - 2`, `y + 1` were three tries at where to cut. The cure was not to cut there at all.
+"It happens only upright" was not about upright: it was the later finger. Play the two alone before looking for a cause in the picture.
