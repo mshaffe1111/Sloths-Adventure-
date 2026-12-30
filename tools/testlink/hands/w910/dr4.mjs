@@ -17,7 +17,7 @@ while(t<+secs){ const q=await J(X),{f,u,s}=q;
   else if(s.on){ if(s.p==='white'){ if(end==='tap'&&s.coal!==null&&s.coal<110&&s.hits<9&&t-last>1.2&&!s.hangs)await act(tap()); if(end==='late'&&s.coal!==null&&s.coal<30&&t-last>1.2)await act(tap()); if(end==='held'&&!held){held=true;await act(post('down a .3 .75; move a 6 0 34'));} } else if(end!=='none'&&s.p==='near'&&s.t>1.6&&t-last>1)await act(hop()); else if(end!=='none'&&s.p==='ball'&&s.ball>=0.95&&t-last>1)await act(tap()); }
   else if(q.part!=='plays'){}
   else if(q.i===0){ ch('cp',q.c[0],()=>{sinceC=t;rx=rnd();}); if(q.c[0]==='spot'&&t-sinceC>rx&&t-last>0.6)await act(tap()); }
-  else if(q.i===1){ const fl=['tells','flies','back'].includes(f.ph)&&f.show!=='on', key=f.ph==='flies'&&seen.k2==='tells'+f.to+f.r?seen.k2:f.ph+f.to+f.r; ch('k2',key,()=>{needHop=t;rx=rnd();jd=H[2]+(Math.random()-0.5)*40;}); const red=f.st[f.at]==='r'||f.st[f.at]==='s'; if(!red)redAt=null; else if(redAt===null){redAt=t;}
+  else if(q.i===1){ const fl=['tells','flies','back'].includes(f.ph)&&f.show!=='on', key=(['tells','flies','back'].includes(f.ph)?'go':f.ph)+f.to+f.r; /* (one light, one clock: it began again as the coal left his nose, and every hand was half a second late in a rally, till 12-30) */ ch('k2',key,()=>{needHop=t;rx=rnd();jd=H[2]+(Math.random()-0.5)*40;}); const red=f.st[f.at]==='r'||f.st[f.at]==='s'; if(!red)redAt=null; else if(redAt===null){redAt=t;}
     if(mode==='early'&&f.ph==='flies'&&f.to===f.at&&t-last>1.2)await act(tap());
     else if(fl&&f.to!==f.at){ if(mode!=='stuck'&&!f.hop&&!f.burn&&t-needHop>rx)await act(push(Math.sign(f.to-f.at))); }
     else if(f.ph==='flies'&&f.to===f.at&&!f.hop&&f.show!=='on'&&f.d<jd&&t-last>0.35&&!(mode==='misses'&&f.r>0))await act(tap());
