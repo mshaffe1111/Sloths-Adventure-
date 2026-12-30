@@ -134,7 +134,7 @@ export class FerryPiece extends GuardianPiece {
     // (halfway up while he tips it is safe, and nothing comes of it: Dot says where to, twice at the most, DIRECT-53)
     this.half = g.i === 0 && g.part === 'plays' && f.mode === 'tip' && f.dir > 0 && on && f.t > 1.6 && f.s(p.x) < 20 ? this.half + dt : 0; if (this.half > 0.5) this.rule.cues.push('higher');
     if (f.round === 3 && f.mode === 'done' && f.t > 1.55 && f.t - dt <= 1.55) this.drops = 1;
-    if (g.i === 1 && g.part === 'plays') { this.dark += dt; if (f.count.bites && f.mode === 'calm') this.rule.cues.push('bitten'); if (this.dark > FERRY.dark) this.rule.cues.push('dark'); } const had = g.have;
+    if (g.i === 1 && g.part === 'plays') { this.dark += dt; if (f.count.bites && f.mode === 'calm') this.rule.cues.push('bitten'); if (this.dark > FERRY.dark && !g.row.words.some((w) => w.when === 'help' && w.round === 1 && g.hasSaid(w.text))) this.rule.cues.push('dark'); /* (not after the help line: that says the same) */ } const had = g.have;
     this.fetches(dt, host); this.frame(dt, host); if (g.have !== had || g.part !== 'plays') this.dark = 0;
   }
   /** a throw that lands him at `to` on the back */

@@ -28,7 +28,7 @@ export const FERRY = {
   /** he snaps at the bank, far too short, every so long (s) */ snaps: 1.2,
   /** the first calm, once he stands on the back; every other; the tell (s) */ feels: 3.2, calm: 1.5, /** round two's first: Dot has said what it is about, he has asked him closer; and that first bite waits for him */ asks: 6.5, /** HE BITES BECAUSE POKEY CAME: near enough for the great one, and he draws breath; who does not come is bitten at all the same after so long, small (s) */ patient: 3.6, soonest: 0.7, waits1: 2.8, tells: { normal: 0.9, easy: 1.3 },
   /** so long at the tail in round one's calm, and it pushes him back */ waits: 0.8, tail: -110,
-  /** round two, so long without a lamp: Dot says how (s) */ dark: 12, /** the back swings like a boat: how fast, and how soon it rests */ swing: 4.6, rests: 0.55,
+  /** round two, so long without a lamp: Dot says how (s) */ dark: 16, /** the back swings like a boat: how fast, and how soon it rests */ swing: 4.6, rests: 0.55,
   /** his feet slip: from this slope on, so fast (px/s²), held back by so much (1/s) */ slips: 4 * D, slide: 1250, drag: 2.1,
   /** the teeth have him from here on; the tail's end is under water, and he sits there so long (s): dunked; a tip nobody ends is given up after (s) */ teeth: 172, /** in his mouth (px) */ mouth: 225, soak: 0.35, gives: 7,
   /** it is his when the low side is so far up; how long the teeth snap at nothing; */ won: 4 * D, air: 1.7,
