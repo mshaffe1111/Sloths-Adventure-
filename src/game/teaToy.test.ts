@@ -3,6 +3,8 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CHAIR, CUP, faceOf, faceY, glowOf, MUG, SPANS, POURS, Pours, SEATS, shelf, Sits, TEA, TEA_ROW, TEA_TOY, teaLayout } from './direct/teaHarness.ts';
+import { readFileSync } from 'node:fs';
+import { CX, HOSTESS } from './teaCast.ts';
 import { anyCakeEaten } from './w5Kit.ts';
 import type { StageStats } from './badges.ts';
 import { GUARDIANS, guardianFaults, type GuardDoes } from './guardian.ts';
@@ -139,7 +141,7 @@ test('round two on Normal: a heart on the lowest table, for who has lost one; wh
   assert.equal(at('normal', 1, 3).p.hp, 4); assert.equal(at('normal', 1, 5).r().gift.taken, false); assert.equal(at('normal', 0, 3).p.hp, 3); assert.equal(at('easy', 1, 3).p.hp, 3); const q = at('normal', 1, 2); q.sim.stand(q.r().gift.x, TEA.tops[0]); q.f({}, 5); assert.equal(q.p.hp, 3); q.r().again(); assert.ok(q.r().gift.taken);
 });
 test('WHOEVER TOUCHES IT HAS IT (the lead, 12-29): walking, in a jump, with his head from below, and one that falls past him; 30 px beyond his body to both sides; but not while it is hers, nor through a table he only stands under', () => {
-  const him = (x: number, y: number, grounded: boolean) => ({ x, y, vx: 0, vy: 0, grounded, facing: 1, thumb: true, pushes: 0 as const }), z = new Pours(POURS.normal[1], false, true), at = (u: number, phase: 'slides' | 'teeters' | 'falls', y: number = TEA.tops[1]) => ({ p: POURS.normal[1][0], way: 1 as const, x: TEA.left + u * (TEA.right - TEA.left), y, vy: 0, phase, t: 0, n: 0 });
+  const him = (x: number, y: number, grounded: boolean) => ({ x, y, vx: 0, vy: 0, grounded, facing: 1, thumb: true, pushes: 0 as const }), z = new Pours(POURS.normal[1], false, true), at = (u: number, phase: 'slides' | 'teeters' | 'falls', y: number = TEA.tops[1]) => ({ p: POURS.normal[1][0], way: 1 as const, x: TEA.left + u * (TEA.right - TEA.left), y, vy: 0, phase, t: 0, n: 0, up: 0 });
   for (const u of [0.55, 0.7, 1]) { const c = at(u, u === 1 ? 'teeters' : 'slides'); for (const d of [-49, 0, 49]) { assert.ok(z.touches(c, him(c.x + d, TEA.tops[1], true)), `stands ${d}`); assert.ok(z.touches(c, him(c.x + d, TEA.tops[1] - 38, false)), 'in a jump, over it'); assert.ok(z.touches(c, him(c.x + d, TEA.tops[0] - 50, false)), 'his head, from below'); } assert.ok(!z.touches(c, him(c.x, TEA.tops[0], true)), 'under the table'); assert.ok(!z.touches(c, him(c.x + 60, TEA.tops[1], true))); }
   assert.ok(!z.touches(at(0.3, 'slides'), him(at(0.3, 'slides').x, TEA.tops[1], true)), 'it is hers'); for (const y of [F - 20, F - 70, F - 94]) assert.ok(z.touches(at(1.03, 'falls', y), him(TEA.right + 20, F, true)), `falls, ${F - y} over the floor`);
 });
@@ -152,4 +154,34 @@ test('upright her tables are shorter, and it is the same game: a cup as long on 
   try { S.side = SPANS.up; for (const [n, h] of [['sure', GUARD_HANDS['knows it']], ['ordinary', GUARD_HANDS.ordinary], ['child', GUARD_HANDS.child]] as const) for (const seed of [1, 2, 3]) { const r = play('normal', { ...h, seed }); assert.ok(r.won && r.rounds.every((c) => !c.lives), `${n} ${seed}`); if (n === 'sure') assert.equal(broke(r)[0] + broke(r)[1], 0); } } finally { S.side = was; }
   const q = free('normal', 1), wide = () => q.sim.e.platforms.find((f: { y: number }) => f.y === TEA.tops[1])!; for (let i = 0; i < 300 && !q.r().open.some((c) => c.phase === 'slides'); i++) q.f({ jump: i % 60 === 0 } as object); q.sim.stand(TEA.right - 10, TEA.tops[1]); q.f(); const c = q.r().open.find((k) => k.phase === 'slides')!, a = q.r().way(c), left = q.r().left(c), side = wide().width;
   try { S.side = SPANS.up; q.f(); } finally { S.side = was; } assert.ok(wide().width < side); assert.equal(q.p.y, TEA.tops[1]); assert.ok(q.p.x < wide().x + wide().width && q.p.x > wide().x + wide().width - 14); assert.ok(Math.abs(q.r().way(c) - a) < 0.03 && Math.abs(q.r().left(c) - left) < 0.1); q.f(); assert.equal(wide().width, side);
+});
+// ── the lead's seven, after DIRECT-63's cold play of the real level (12-30) ──
+test('NO CUP GOES THROUGH HIM: while it is hers her leg holds it up over whoever stands or hops in its way, the one that slips too; then it comes down, and he has it. In every play of every hand, and for one who stands at her pot', () => {
+  const was = HOSTESS.knows!; let lifted = 0; /** (one or two steps while it goes up are nothing one sees) */ const inHim = new Map<unknown, number>(); const watch = (sim: { p: { x: number; y: number; grounded: boolean } }, q: { g: { round: unknown } }) => {
+    const r = q.g.round; if (!(r instanceof Pours)) return; for (const c of r.cups) if (c.phase === 'slides' && (c.p.lost || r.way(c) < 0.5)) { const y = c.y - c.up; if (c.up > 40) lifted++; const n = Math.abs(c.x - sim.p.x) < 34 && y > sim.p.y - 80 && y - 30 < sim.p.y - 16 ? (inHim.get(c) ?? 0) + 1 : 0; inHim.set(c, n); if (n > 3) assert.fail(`${c.p.v} px/s, at ${(r.way(c) * 100).toFixed(0)}%, ${(sim.p.y - y).toFixed(0)} px over his feet, lifted ${c.up.toFixed(0)}`); }
+  };
+  for (const h of [GUARD_HANDS['knows it'], GUARD_HANDS.ordinary, GUARD_HANDS.child]) for (const s of ['normal', 'easy'] as const) play(s, h, { watch });
+  try { HOSTESS.knows = (g, h) => { const r = g.round, k = r instanceof Pours ? r.open[0] : undefined; if (g.part !== 'plays' || !k || (r as Pours).holds) return was.call(HOSTESS, g, h); (k as { way: number }).way *= -1; const d = was.call(HOSTESS, g, h); (k as { way: number }).way *= -1; return d; }; play('normal', { ...GUARD_HANDS.ordinary, }, { watch, most: 60 }); } finally { HOSTESS.knows = was; }
+  assert.ok(lifted > 20, `${lifted} steps`);
+});
+test('EVERYBODY AT ONCE: part two asks for eleven, and at its end three are on their way at once, the fast one on the top table, the middle one under it, the slow one on the lowest; never three before that, and never in part one', () => {
+  for (const s of ['normal', 'easy'] as const) for (const h of [GUARD_HANDS['knows it'], GUARD_HANDS.ordinary]) {
+    let most = 0, first = -1; const seen = new Set<string>(); const r = play(s, h, { watch: (_: unknown, q: { g: { i: number; have: number; need: number; round: unknown } }) => { const z = q.g.round; if (!(z instanceof Pours)) return; const on = z.open; if (on.length === 3) { if (first < 0) first = q.g.need - q.g.have; assert.equal(q.g.i, 1); assert.deepEqual([...on].sort((a, b) => a.p.v - b.p.v).map((c) => c.p.table), [0, 1, 2]); seen.add('three'); } most = Math.max(most, on.length); } });
+    assert.equal(r.won, true); assert.equal(most, 3, `${s}: ${most}`); assert.equal(first, 3, 'three are wanted still'); assert.ok(seen.has('three'));
+  }
+  assert.deepEqual([TEA_ROW.rounds[1].need, TEA_ROW.rounds[1].easyNeed], [11, 8]);
+});
+test('she is seen pouring the first one, a second and more after the sign has gone, and it breaks before the rule begins; then Dot has her say, and the next is poured only after it', () => {
+  let begun = -1, poured = -1, broke = -1, told = -1, real_ = -1; const r = play('normal', GUARD_HANDS['knows it'], { most: 12, watch: (sim: { t: number }, q: { g: { part: string; word: { word: { text: string } } | null; round: unknown } }) => {
+    const z = q.g.round, t = sim.t; if (!(z instanceof Pours)) return; if (begun < 0 && q.g.part === 'opens') begun = t; const c = z.cups[0]; if (c?.p.lost && c.phase === 'tips' && c.t > 0 && poured < 0) poured = t; if (c?.p.lost && c.phase === 'broken' && broke < 0) { broke = t; assert.equal(q.g.part, 'opens'); } if (q.g.word?.word.text.startsWith('Catch it') && told < 0) told = t; if (z.open.length && real_ < 0) real_ = t;
+  } }); void r;
+  assert.ok(poured - begun >= 0.4 && broke > poured + 1, `${begun} ${poured} ${broke}`); assert.ok(real_ > broke + 1.4, `poured ${real_ - broke} s after it broke`); assert.ok(told > 0 && told < real_ + 3.2);
+});
+test('everybody hears whose the tall one is, whichever way he goes; and "It\'s only a chair, darling." only who tried it or could not make up his mind', () => {
+  const quickly = play('normal', GUARD_HANDS['knows it']); assert.ok(quickly.words.includes('Not that one, darling. That one is taken.')); assert.ok(!quickly.words.includes('It\'s only a chair, darling.'));
+  const z = new Sits(false), said: string[] = [], tell = { cue: (n: string) => void said.push(n), got() {} } as never, h = (x: number, vx = 0) => ({ x, y: F, vx, vy: 0, grounded: true, facing: 1, thumb: true, pushes: 0 as const }); for (let t = 0; t < 9; t += 1 / 30) z.step(1 / 30, h(CX + 170, t > 6 ? 0 : 0) as never, tell); assert.ok(said.includes('doubts') && !said.includes('tall'), 'who only stands there has not heard it yet'); for (let x = CX + 170; x > CX; x -= 8) z.step(1 / 30, h(x, -240) as never, tell); assert.ok(said.includes('tall'), 'as he goes by it');
+});
+test('a full shelf is put away cup after cup, and only then it is longer; both shelves hold eleven inside the room', () => {
+  for (const wide of [false, true]) { const Q = Array.from({ length: 11 }, (_, n) => shelf(n, 11, wide)); assert.ok(Q.every((q) => q.x > TEA.x0 - 40 && q.x < TEA.x1 + 40)); for (let i = 1; i < 11; i++) if (!wide || i !== 6) assert.ok(Q[i].x - Q[i - 1].x > 44 * Q[i].k * 0.75, `${wide} ${i}`); }
+  const src = readFileSync(new URL('./teaCast.ts', import.meta.url), 'utf8'); assert.match(src, /since > 2\.5 \|\| !away\(/);
 });

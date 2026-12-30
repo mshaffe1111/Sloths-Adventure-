@@ -13,7 +13,7 @@ export const GUARD = {
   /** a hit can cost again after so long (s) */ safe: 1.2,
   /** so many in a row, nothing got between them, and the next is for nothing */ mercy: 2,
   /** the level's own card is up 6 s at the longest: nothing begins under it, for so long at the most (s) */ waits: 9,
-  /** a round has him, and its rule begins so long after (s) */ opens: 0.8,
+  /** a round has him, and its rule begins so long after (s; GuardRoundRow.opens for its own) */ opens: 0.8,
   /** from round to round (s), and of that so long to go dark, and to be light again */ seam: 1.6, dims: 0.4, lights: 0.45, /** a word still up keeps the seam open, so long at the most (s) */ lingers: 4, /** and for what still goes on of the round (s) */ after: 40,
   /** the help line: after so many misses in this round, or so long without getting on (s) */ help: { misses: 3, secs: 18, /** and again, for a row that asks for it (GuardianRow.helpAgain): so many more misses, or so long since, and nothing got in between; so often in a round, all told */ again: { misses: 3, secs: 20, times: 3 } },
   /** on Easy the round is given him: so many misses, or so long without getting on, his hand on the glass all the while (s) */ gives: { misses: 6, secs: 60 }, /** no touch for so long, and nobody is playing (s) */ away: 8,
@@ -30,6 +30,8 @@ export interface GuardWord {
   cue?: string;
   /** (ENG-W5G) it is for this very moment: whatever is being said, or waits to be, gives way to it */
   cuts?: true;
+  /** (ENG-W6BASKET) only if the round has given this cue before (GuardTell.cue; it need not have words of its own) */
+  after?: string;
   /** the round it belongs to (0 first); unset: every one, but said once */
   round?: number;
   at?: number;
@@ -43,6 +45,8 @@ export interface GuardRoundRow {
   comes?: 'set' | 'stays' | 'walks';
   /** so many to get in this one, and on Easy, where the rounds are not alike. Unset: the row's */
   need?: number; easyNeed?: number;
+  /** (ENG-W6BASKET) its rule begins so long after it has him, the first time (s). Unset: GUARD.opens */
+  opens?: number;
   /** (ENG-W5F) s from this one to the next, where the seams are not alike. Unset: the row's */
   seam?: number;
   /** the view's room (GeneratedStage.room) */
@@ -141,7 +145,7 @@ export class Guardian {
   readonly count: GuardCount[];
   word: { word: GuardWord; left: number; t: number; secs: number } | null = null;
   private safe = 0; /** misses one after the other, nothing got between them */ private running = 0; private stuck = 0; private idle = 0; private tries = 0; private gap = 0; /** the help line in this round: so often; so many misses there were then, and so long since (s) */ private helps = { n: 0, tries: 0, t: 0 };
-  private readonly freed = new Set<number>(); private readonly said = new Set<string>(); private readonly heard = new Set<string>(); private waiting: Array<{ word: GuardWord; t: number }> = []; private moments = 0; private lingers = 0; private busy = 0; /** he was set down in the dark: it gets light again */ private dawns = false;
+  private readonly freed = new Set<number>(); private readonly said = new Set<string>(); private readonly heard = new Set<string>(); /** every cue there was */ private readonly cued = new Set<string>(); private waiting: Array<{ word: GuardWord; t: number }> = []; private moments = 0; private lingers = 0; private busy = 0; /** he was set down in the dark: it gets light again */ private dawns = false;
   private out: GuardEvent[] = []; /** (ENG-W5F) his blows, as a short turn began */ private taps: number | null = null;
   constructor(readonly row: GuardianRow, readonly easy: boolean, rounds: readonly GuardRound[]) {
     this.rounds = rounds; this.needs = row.rounds.map((q) => (easy ? q.easyNeed ?? q.need ?? row.easyNeed : undefined) ?? q.need ?? row.need); this.hearts = row.hearts !== false && (!easy || !!row.easyHearts); this.count = row.rounds.map(() => ({ misses: 0, hearts: 0, lives: 0, given: false, t: 0 }));
@@ -160,7 +164,7 @@ export class Guardian {
   private readonly tell: GuardTell = {
     got: (n = 1) => { if (this.part !== 'plays') return; this.have = Math.min(this.need, this.have + n); this.running = 0; this.stuck = 0; this.helps.t = 0; this.helps.tries = this.tries; this.out.push({ what: 'got' }); },
     missed: (x, soft) => this.missed(x, soft),
-    cue: (name, now) => { const n = this.waiting.length; this.speak('cue', (w) => w.cue === name); if (now && this.waiting.length > n) { this.waiting = this.waiting.splice(n); this.word = null; this.gap = 0; } },
+    cue: (name, now) => { this.cued.add(name); const n = this.waiting.length; this.speak('cue', (w) => w.cue === name); if (now && this.waiting.length > n) { this.waiting = this.waiting.splice(n); this.word = null; this.gap = 0; } },
     told: (name, n = 1) => { const w = this.row.words.filter((q) => q.when === 'cue' && q.cue === name && (q.round ?? this.i) === this.i)[n - 1]; return !w || this.heard.has(w.text); },
     help: () => this.speak('help'),
     hush: () => { this.waiting = []; this.word = null; },
@@ -175,7 +179,9 @@ export class Guardian {
     return cost;
   }
   /** the next round has him, or this one again */
+  private opening: number = GUARD.opens;
   private goes(i: number, how: 'set' | 'stays' | 'walks' | 'back') {
+    this.opening = how === 'back' ? GUARD.opens : this.row.rounds[i].opens ?? GUARD.opens;
     this.helps = { n: how === 'back' ? this.helps.n : 0, tries: 0, t: 0 }; this.i = i; this.have = 0; this.safe = 0; this.running = 0; this.stuck = 0; this.idle = 0; this.tries = 0; this.lingers = 0; this.busy = 0; this.waiting = []; this.word = null; this.dawns = how === 'set'; this.to(how === 'walks' ? 'walks' : 'opens'); this.out.push({ what: 'round', i, how });
   }
   private to(p: GuardPart) { this.part = p; this.t = 0; }
@@ -189,14 +195,14 @@ export class Guardian {
   resume(i: number): GuardEvent[] | null { if (!(i > 0 && i < this.rounds.length)) return null; for (const w of this.row.words) if ((w.round ?? 9) < i) this.said.add(w.text); this.goes(i, 'set'); return this.take(); }
   private take() { const o = this.out; this.out = []; return o; }
   private speak(when: GuardWord['when'], pick?: (w: GuardWord) => boolean) {
-    for (const w of this.row.words) if (w.when === when && (w.round ?? this.i) === this.i && !this.said.has(w.text) && (!pick || pick(w))) { this.said.add(w.text); if (w.cuts) { this.word = null; this.gap = 0; this.waiting = []; } this.waiting.push({ word: w, t: 0 }); }
+    for (const w of this.row.words) if (w.when === when && (w.round ?? this.i) === this.i && !this.said.has(w.text) && (!w.after || this.cued.has(w.after)) && (!pick || pick(w))) { this.said.add(w.text); if (w.cuts) { this.word = null; this.gap = 0; this.waiting = []; } this.waiting.push({ word: w, t: 0 }); }
   }
   /** `up`: the level's own card stands before the picture */
   step(dt: number, him: GuardHim, up = false): GuardEvent[] {
     if (this.part === 'waits') { this.t += dt; if (up && this.t < GUARD.waits) return this.take(); this.goes(0, 'stays'); }
     const was = this.part; this.t += dt; this.safe = Math.max(0, this.safe - dt); this.idle = him.thumb ? 0 : this.idle + dt; const C = this.count[this.i];
     if (this.part === 'walks') { const s = this.at.start, f = this.at.faces ?? 1; if ((him.x - s) * f >= 0 && him.grounded) this.goes(this.i, 'stays'); }
-    else if (this.part === 'opens') { if (this.t >= GUARD.opens) { this.to('plays'); this.speak('opens'); this.out.push({ what: 'begins' }); } }
+    else if (this.part === 'opens') { if (this.t >= this.opening) { this.to('plays'); this.speak('opens'); this.out.push({ what: 'begins' }); } }
     else if (this.part === 'plays') {
       C.t += dt; if (this.idle < GUARD.away) this.stuck += dt;
       this.round.step(dt, him, this.tell);

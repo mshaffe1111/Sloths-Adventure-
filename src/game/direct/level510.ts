@@ -8,7 +8,7 @@ import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 
 const start = { start: CX + SPANS.up - 30, floor: TEA.tops[1], room: bounds };
 export const QUEEN_ROW: GuardianRow = {
-  cast: 'hostess', name: 'Tarantula Queen', need: 5, easyNeed: 4, rounds: [{ ...start }, { ...start, need: 7, easyNeed: 5, comes: 'stays' }, { ...start, start: CX, floor: F, need: 1, easyNeed: 1, comes: 'stays' }], seam: { secs: 1.6 },
+  cast: 'hostess', name: 'Tarantula Queen', need: 5, easyNeed: 4, rounds: [{ ...start, /* (one sees her pour the first, and it slips) */ opens: 2.3 }, { ...start, need: 11, easyNeed: 8, comes: 'stays' }, { ...start, start: CX, floor: F, need: 1, easyNeed: 1, comes: 'stays' }], seam: { secs: 1.6 },
   // (the words: W8-PITCH-1's, reference/design/v2/w5-10.md, 12-29)
   words: [
     { when: 'opens', round: 0, text: 'Oh.' }, { when: 'cue', cue: 'china', round: 0, who: 'Dot', text: 'Catch it! That\'s her best china!' }, { when: 'cue', cue: 'pull', who: 'Dot', text: 'Pull down! Drop through!' }, { when: 'cue', cue: 'first', round: 0, text: 'Oh, you caught it, darling.' }, { when: 'help', round: 0, who: 'Dot', text: 'Go where the cup is going!' },
@@ -16,7 +16,7 @@ export const QUEEN_ROW: GuardianRow = {
     { when: 'won', round: 0, text: 'A full shelf. I\'d forgotten how that looks.' }, { when: 'opens', round: 1, text: 'Everybody at once. It was always like that.' }, { when: 'help', round: 1, who: 'Dot', text: 'The quick one first!' }, { when: 'cue', cue: 'chair', round: 1, who: 'Dot', text: 'Don\'t wait there! A chair!' },
     { when: 'given', text: 'I\'ll hold that one for you.' }, { when: 'opens', round: 2, text: 'That was the last cup. You\'ll be going, then.' }, { when: 'cue', cue: 'sit', round: 2, who: 'Dot', text: 'Pokey. Sit.' }, { when: 'help', round: 2, who: 'Dot', text: 'That one is only wood.' },
     { when: 'cue', cue: 'tall', round: 2, text: 'Not that one, darling. That one is taken.' }, { when: 'cue', cue: 'nearer', round: 2, text: '...If you like, darling.' }, { when: 'cue', cue: 'first', round: 2, who: 'Dot', text: 'I\'ll go first.' },
-    { when: 'end', at: 0.5, text: '...Oh.' }, { when: 'end', at: 3.2, text: 'It\'s only a chair, darling.' }, { when: 'end', at: 6.4, text: 'Nine years, and it still pours.' },
+    { when: 'end', at: 0.5, text: '...Oh.' }, { when: 'end', at: 3.2, after: 'doubts', text: 'It\'s only a chair, darling.' }, { when: 'end', at: 6.4, text: 'Nine years, and it still pours.' },
   ],
   end: { moments: [[2.5, 'wiggles'], [5.8, 'pours'], [8.4, 'drinks']], lasts: 9.8 }, won: 'ANOTHER CUP?',
 };
