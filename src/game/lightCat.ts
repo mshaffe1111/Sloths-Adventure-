@@ -75,6 +75,8 @@ export class CatHall {
   private get takes() { return this.round === 0 ? (this.won ? 1 : 0) : this.round > 1 ? 3 + (this.spots === 2 ? 1 : 0) : this.R.caps.some((_, k) => this.wants(k)) ? (this.lit.filter(Boolean).length >= 2 ? 2 : 1) : 3; }
   /** the great one */
   get last() { return this.R.caps.length - 1; }
+  /** where he comes to lie in the end */
+  get lying() { return this.R.caps[this.last].x + (this.R.caps[this.last].x > this.R.x1 - 330 ? -40 : 40); }
   get done() { return this.lit[this.last]; }
   /** the mushroom this round is about: the unlit ones it may be */
   wants(i: number) { return this.open(i) && !this.lit[i] && (this.round === 2 ? i === this.last : this.round === 1 && i < this.last); }

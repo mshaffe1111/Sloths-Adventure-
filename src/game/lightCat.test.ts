@@ -152,3 +152,7 @@ test('who stands before his paws in round three and does nothing: after his seco
 test('HE FALLS ASLEEP IN THE PICTURE, all of him and what he pats, upright and sideways, wherever it was thrown from', () => {
   for (const v of [{ w: 523, h: 1130 }, { w: 1100, h: 508 }]) for (const x of [700, 1100, 1300, 1500, 1700]) { const t = toy('normal', 2); holds(t, x, 1); t.H.lit = t.H.lit.map(() => true); Object.assign(t.H, { spots: 3, mode: 'flat', t: 4, x: 1460, d: -1, h: 0 }); const b = CAT_CAST.look!(t.q.g, t.sim.p, v)!; assert.ok(b.x0 <= 1460 - 230 && b.x1 >= 1460 + 150 && b.x1 - b.x0 <= Math.max(523, 900), `${v.w} ${x}: ${b.x0} to ${b.x1}`); if (v.w === 523) assert.ok(b.x1 - b.x0 <= 523); }
 });
+test('nobody stands before his face as he falls asleep: whoever threw from there has stepped aside before he lies', () => {
+  for (const x of [1300, 1420, 1500, 1590, 1640]) { const t = toy('normal', 2); holds(t, x, 1); t.H.spots = 2; t.q.g.have = 2; Object.assign(t.H, { mode: 'leaps', onto: 5, to: 1600, from: { x: 1400, h: 0 }, long: 0.5, t: 0 }); Object.assign(t.H.bead, { mode: 'rests', x: 1600, h: 118, on: 5 });
+    for (let i = 0; i < 30 * 12 && (t.H.mode as string) !== 'flat'; i++) t.run(1 / 30); assert.equal(t.H.mode, 'flat'); assert.equal(Math.round(t.H.x), t.H.lying); t.run(CAT.pat - 0.3); const him = t.sim.p.x; assert.ok(him < t.H.x - 270 || him > t.H.x + 95, `${x}: he stands ${Math.round(him - t.H.x)} px from him`); t.run(1); assert.ok(Math.abs(t.sim.p.x - him) < 6 && t.sim.p.facing === 1 || him > t.H.x); }
+});
