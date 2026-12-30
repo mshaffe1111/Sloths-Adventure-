@@ -52,7 +52,16 @@ for bay, (a, b) in enumerate(((60, 640), (820, 1290), (1470, 2050))):
         d = r.uniform(-14, 14); shelf(a + r.uniform(-30, 40), b + r.uniform(-40, 30), y + d)
 for x, y, i, k in ((730, 1560, BIG, .72), (1378, 1545, CHAIR, 1.1), (1372, 1440, CHAIR, 1.05), (2108, 1560, BIG, .66), (250, 1570, CHEST, 1.5), (1020, 1570, CHEST, 1.25)): put(i.transpose(Image.FLIP_LEFT_RIGHT) if x in (1372, 2108) else i, x, y, k)
 for j, x in enumerate((400, 500, 580, 1180, 1250, 1560, 1690, 1800, 1930)): put((box, jar, basket)[j % 3](j + 7), x, 1572, 1.25)
-for x, y in ((726, 560), (1380, 430), (2106, 700), (1376, 1010), (330, 950)): put(LAMP, x, y + 170, .95); LAMPS.append((x, y + 128))
+def arm():
+    """what a lamp hangs from: a plate nailed to the wall, an iron arm with its stay, three links (its end, where the lamp's hook goes in, is 26 right of the plate and 24 under it)"""
+    s = P(60, 56, 14, 16); I_ = IRON * .92; s.fill(s.line([(2, 15), (12, 11), (21, 2)], 2.8), I_, bevel=1.2, ink=1.6); s.fill(s.box(0, -2.4, 29, 2.2, 1.6), I_, bevel=1.6, ink=1.7); s.fill(s.disc(29, -.2, 3.4), I_, bevel=1.4, ink=1.6); s.fill(s.box(-6, -12, 4, 20, 2.4), I_, bevel=2, ink=1.7); [s.lay(col(214, 222, 228), s.disc(-1, y, 1.6) * 2) for y in (-7, 15)]
+    for k, y in enumerate((7, 14, 21)): (lambda d: s.fill(1.5 - np.abs(d - 1.5), I_, bevel=1, ink=1.3))(s.disc(26, y, 2.6 if k % 2 else 3.6, 5.)); 
+    return s
+def hang(x, y):
+    """a lamp on its arm, its hook at x, y: on bare wall, before no book and no chair (the lead, 12-30: nothing hangs in the air)"""
+    i = Image.fromarray(np.dstack([np.clip(ARM.c, 0, 255) * ARM.a[..., None], ARM.a * 255]).round().astype(np.uint8), 'RGBa').resize((ARM.w * 3, ARM.h * 3), Image.BOX).convert('RGBA'); put(i, x - 26 * 3 + (ARM.w / 2 - ARM.ox) * 3, y - 24 * 3 + (ARM.h - ARM.oy) * 3); put(LAMP, x, y + LAMP.height * .95 - 26, .95); LAMPS.append((x, y + 104))
+ARM = arm()
+for x, y in ((744, 590), (1392, 330), (1392, 800), (2124, 640)): hang(x, y)
 A_ = np.asarray(L).astype(np.float32); al = A_[..., 3:] / 255; sh = np.roll(np.roll(wrap(al[..., 0], 9), 12, 0), 10, 1)[..., None]; C = C * (1 - .55 * sh); things = A_[..., :3]
 # --- dim: all of it goes back into the wall's own dusk; only round a lamp it has its colors
 near = np.zeros((T, W), np.float32)

@@ -83,10 +83,17 @@ export function paintHotWall(g: G, x0: number, x1: number, y: number): void {
 export function paintHotTop(g: G, x0: number, x1: number, y: number, t: number): void { const a = g.globalAlpha; g.globalAlpha = a * (0.34 + 0.07 * Math.sin(t * 2.2)); g.fillStyle = '#ffe3a2'; g.fillRect(x0 + 5, y - 6, x1 - x0 - 10, 7); g.globalAlpha = a; }
 /** what tells of him, at the wall */
 export function paintHis(g: G, n: 'bed' | 'cooled' | 'drawing', x: number, y: number): void { stamp(g, n, x, y); }
-/** a lamp on its chain, and its light down to the floor: for the small new chair, not for the large one */
+/** the beam that chain hangs from: from one wall of the room to the other, high over everybody (nothing hangs in the air) */
+export const BEAM_UP = 284;
+export function paintRoomBeam(g: G, x0: number, x1: number, floor: number, v0: number, v1: number): void {
+  const [sx, sy, sw, sh, ax, ay] = HOARD_PAINT.post, y = floor - BEAM_UP, n = Math.max(1, Math.round((x1 - x0) / 60)), w = (x1 - x0) / n;
+  for (let i = 0; i < n; i++) { const x = x0 + i * w; if (x > v1 || x + w < v0) continue; g.save(); g.translate(x, y); g.rotate(-Math.PI / 2); g.scale(1, w / 60); g.drawImage(im!, sx, sy, sw, sh, -ax, -ay, sw / HOARD_DOTS, sh / HOARD_DOTS); g.restore(); }
+  g.fillStyle = 'rgba(16,10,30,0.42)'; g.fillRect(Math.max(x0, v0), y - 13, Math.min(x1, v1) - Math.max(x0, v0), 26);
+}
+/** a lamp on its chain, and its light down to the floor: for the small new chair, not for the large one. The chain goes round the beam */
 export function paintLampLight(g: G, x: number, floor: number, top: number): void {
   cone ??= made(96, 128, (u, v) => { const w = 0.10 + 0.40 * v, d = Math.abs(u - 0.5) / w; return [255, 214, 142, 0.52 * soft(1.25 - d * 1.1) * (0.35 + 0.65 * v) * soft(v * 5) * soft((1 - v) * 9)]; });
-  g.drawImage(cone, x - 130, floor - 206, 260, 216); const [sx, sy, sw, sh, ax] = HOARD_PAINT.chain, d = sh / HOARD_DOTS; for (let y = floor - 258 - d; y > top - d; y -= d) g.drawImage(im!, sx, sy, sw, sh, x - ax, y, sw / HOARD_DOTS, d + 0.3); stamp(g, 'lamp', x, floor - 258);
+  g.drawImage(cone, x - 130, floor - 206, 260, 216); const [sx, sy, sw, sh, ax] = HOARD_PAINT.chain, d = sh / HOARD_DOTS; const over = floor - BEAM_UP; for (let y = floor - 246 - d; y > Math.max(top - d, over - 14); y -= d) g.drawImage(im!, sx, sy, sw, sh, x - ax, y, sw / HOARD_DOTS, d + 0.3); if (over > top - 20) stamp(g, 'band', x, over, 1, 1.9); stamp(g, 'lamp', x, floor - 246);
 }
 /** beyond the door it is morning, and there it stands, from here to the right edge of the picture */
 export function paintOutside(g: G, x: number, floor: number, v: { x: number; y: number; w: number; h: number }): void {
