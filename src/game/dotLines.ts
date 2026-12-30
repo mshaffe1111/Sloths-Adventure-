@@ -199,7 +199,7 @@ export function passedKeys(text: string, stageId: string, dot: boolean): Readonl
 
 /** how long a stage's own teach line (StageHint.teach) may wait for a clear moment: it is the lesson for its beat, never old news */
 export const TEACH_WAIT_MS = 60000;
-export function engineGuideLine(text: string, stageId: string, o: { boss?: boolean; flight?: boolean; dot?: boolean; ms?: number; teach?: boolean; lock?: boolean; who?: SayWho; warn?: boolean; laid?: boolean; pastX?: number; lost?: { key: string; at?: { x: number; y: number }; now?: true }; thing?: string; gustLane?: number } = {}): GuideLine | null {
+export function engineGuideLine(text: string, stageId: string, o: { boss?: boolean; flight?: boolean; dot?: boolean; ms?: number; teach?: boolean; lock?: boolean; who?: SayWho; warn?: boolean; laid?: boolean; waitMs?: number; pastX?: number; lost?: { key: string; at?: { x: number; y: number }; now?: true }; thing?: string; gustLane?: number } = {}): GuideLine | null {
   // (a stage's own story moment, its speaker named by its data (engine.ts GuideOpts `who`: a race's end): a story line in those words,
   // on the story switch on every help setting, as the wayside's beats are (dotGuideHelp.ts helpAllows). Dot's words are never put in
   // Pokey's mouth: with her away, her line is not said)
@@ -207,7 +207,7 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
   // stage's own teach line does and the queue sees that it is shown, GuideLine.laid. A race's end keeps its 9 s: it is old news after)
   // (ENG-W6LIGHTS: a lesson or a warning by a speaker is that lesson, in his name)
   if (o.who && o.who !== 'Dot' && !o.laid && (o.warn || o.teach)) { const l = engineGuideLine(text, stageId, { ...o, who: undefined }); return l && { ...l, who: o.who }; }
-  if (o.who) return o.who === 'Dot' && o.dot === false ? null : { key: `engine:${text}`, text, kind: 'story', who: o.who, source: 'story', waitMs: o.laid ? TEACH_WAIT_MS : RACE_END_WAIT_MS, ...(o.laid ? { laid: true as const } : {}) };
+  if (o.who) return o.who === 'Dot' && o.dot === false ? null : { key: `engine:${text}`, text, kind: 'story', who: o.who, source: 'story', waitMs: o.waitMs ?? (o.laid ? TEACH_WAIT_MS : RACE_END_WAIT_MS), ...(o.laid ? { laid: true as const } : {}) };
   // (Dot's help when he is lost (lostWatch.ts, ENG-37B): the level's own words for the next place, struggle help in its own key, so Tips
   // says it as it says help after struggle (dotGuideHelp.ts helpAllows) and Quiet does not; at rung 2 she flies to `at`, a little way
   // toward the place (DotGuide.tsx: a struggle line with a point is flown to). Dot's words are never put in Pokey's mouth)

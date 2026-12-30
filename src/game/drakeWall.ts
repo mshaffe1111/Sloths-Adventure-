@@ -16,11 +16,11 @@ export const WALL = {
   hangs: [0.58, 0.85] as const, ducks: 0.12, /** and he starts: up by so much (px), so that his eyes are there with one stone as well */ starts: 20,
   /** in the air: down for no longer than this (s): a quick thumb has two stones, an ordinary one now and then */ fresh: 0.46,
   /** after the wall has dropped, so long till he answers (s); before each coal the light behind the wall shows so long (s) */
-  answers: 0.7, tells: 0.4,
+  answers: 0.6, tells: 0.4,
   /** from this stone on it goes to and fro once more: the first time the stone only comes loose, sticks out so far (px), and he answers so soon (s) */
   slips: 1, out: 20, soon: 0.3,
   /** HE NOTICES (the round is won): he ducks, and ducks, behind a wall that is too low; stops (s); that is seen; and he stands up, so long (s) */
-  ducks0: 0.8, stops: 2.1, stands: 2.9, up: 1, /** who has seen it: all of it in so long (s) */ brief: 3, /** a coal that hops beside him and that he does not hit, though he is awake: after so long it swells and shivers, so long (s), and bursts; who is this near (px) is singed. Told before, and the first is free (the lead, 12-30) */ ripe: 1.4, swells: 1, singes: 96, clear: 84, /** the scene before: till the first coal; of that he draws breath (s) */ speech: 6.2, draws: 1.3,
+  ducks0: 0.6, stops: 1.5, stands: 2, up: 0.7, /** who has seen it: all of it in so long (s) */ brief: 3, /** a coal that hops beside him and that he does not hit, though he is awake: after so long it swells and shivers, so long (s), and bursts; who is this near (px) is singed. Told before, and the first is free (the lead, 12-30) */ ripe: 1.4, swells: 1, singes: 96, clear: 84, /** HOT ONES, Normal: from his so-manieth coal on they swell as they come, and burst so soon after they are down (s), till one has cost Pokey a heart: then he is sorry, and throws none any more (the lead, 12-30: one moment in it that an ordinary hand can lose a heart to) */ hot: { from: 2, bursts: 0.48, /** (so long before that it lies still: who steps aside is out of it) */ lies: 0.2 }, /** the scene before: till the first coal; of that he draws breath (s) */ speech: 6.2, draws: 1.3,
   /** ONE LULL: when so many are out, no coal comes for once: is he still there? So he comes up by himself while one only waits for the next, and everybody has seen him (stones) */
   lull: 2,
   /** from so many on (of what this round needs, from the end) they come high */
@@ -32,7 +32,7 @@ export const WALL = {
 } as const;
 export const STILL = {
   /** he has done nothing for so long, and the coal has lain for so long: they begin to come up (s) */
-  after: 2.5, lain: 0.5,
+  after: 2.5, lain: 0.5, /** (in the lull, where no coal comes anyway: sooner) */ lulls: 2,
   /** up: first only the tops of them, a moment there, then all of him that dares (s, s, s) */
   peeps: 0.55, waits: 0.35, rises: 0.7, /** the share of the way that is only a peep */ peep: 0.5,
   /** gone (s). Scared off by a step, not by a coal that hit: after so long of standing still he is there again, that much quicker, and no coal comes till then; nobody stands still for so long: the coal after all (s) */
@@ -70,7 +70,7 @@ export class WallRound implements GuardRound {
   private builds() { this.stones = Array.from({ length: this.stands }, (_, i) => ({ up: i * WALL.h, v: 0, wait: 0, k: i })); this.top = this.high; this.loose = []; }
   /** how high the wall is now, where its last stone is */
   get high(): number { const q = this.stones.at(-1); return q ? q.up + WALL.h : 0; }
-  again() { this.builds(); this.coal = newCoal(this.court); this.hangs = 0; this.eyes = 0; this.still = 0; this.lies = 0; this.dark = 0; this.offered = false; this.ripe = 0; this.hold = 0.5; this.glow = 0; this.dropped = 0; this.sinks = 0; this.burn = null; this.blow = 0; this.down = -1; this.done = 0; this.stale = 0; this.looked = 0; this.lull = this.lulled = this.shy = this.wide = this.loose1 = this.gift = false; this.returns = 0; this.rise = 0; this.laughs = 0; }
+  again() { this.builds(); this.coal = newCoal(this.court); this.hangs = 0; this.eyes = 0; this.still = 0; this.lies = 0; this.dark = 0; this.offered = false; this.ripe = 0; this.hot = this.set = this.paid = false; this.hotly = 0; this.hold = 0.5; this.glow = 0; this.dropped = 0; this.sinks = 0; this.burn = null; this.blow = 0; this.down = -1; this.done = 0; this.stale = 0; this.looked = 0; this.lull = this.lulled = this.shy = this.wide = this.loose1 = this.gift = false; this.returns = 0; this.rise = 0; this.laughs = 0; }
   given() { while (this.dropped < this.need) this.knock(1); }
   get glows() { return this.air && this.coal.phase !== 'spot' && inReach(this.coal, this.last) ? 2 : 0; }
   private last = { x: 0, y: 0, facing: 1, grounded: true };
@@ -111,7 +111,8 @@ export class WallRound implements GuardRound {
     if (moved) { if (was > 0) { this.eyes = Math.max(0, was - dt / S.gone); if (was > 0.15 && !this.fled) { this.fled = true; this.out.push('gone'); if (!hits) { this.shy = true; this.still0 = 0; } } } else this.fled = false; if (this.dark > 0) { this.dark = 0; this.offered = false; this.leaves(0.35); if (this.shy) this.lull = true; } if (!spot) this.offered = false; return; }
     if (this.fled) { this.eyes = Math.max(0, was - dt / S.gone); if (!this.eyes) this.fled = false; return; }
     const quick = this.shy ? S.bolder : 1;
-    if (this.still < (this.shy ? S.again : S.after) || (!this.eyes && !this.shy && this.lies < S.lain && !this.lull) || this.hangs > 0) return;
+    if (this.hot) return; /* (a hot one is on its way: he waits for that) */
+    if (this.still < (this.shy ? S.again : this.lull ? S.lulls : S.after) || (!this.eyes && !this.shy && this.lies < S.lain && !this.lull) || this.hangs > 0) return;
     if (this.eyes < S.peep) { this.eyes = Math.min(S.peep, this.eyes + (dt * S.peep) / (S.peeps * quick)); if (!was) this.out.push('peep'); if (this.eyes >= S.peep) this.wait = S.waits * quick; }
     else if (this.wait > 0) this.wait -= dt; else if (this.eyes < 1) { this.eyes = Math.min(1, this.eyes + (dt * (1 - S.peep)) / (S.rises * quick)); if (this.eyes >= 1) { this.seen++; this.out.push('eyes'); } }
     if (this.offered) return;
@@ -149,7 +150,7 @@ export class WallRound implements GuardRound {
       if (e === 'tap') { this.blow = 0; this.two = this.air && !this.wide; this.trial = this.wide = false; c.run = Math.min(c.run, 2); this.offered = false; this.out.push(this.two ? 'high' : 'tap'); if (this.nosy) { this.hangs = 1.5; this.top += 44; this.drops++; } }
       else if (e === 'home') { this.returns++; const gift = this.gift; this.gift = false; if (this.returns < 4) tell.cue(['', 'tidy', 'speech', 'place'][this.returns]); if (gift) this.laughs = 1.2;
         if (this.dropped >= WALL.slips && !this.loose1) { if (this.nosy) { tell.cue('ow', true); this.loose1 = true; this.laughs = 1.1; this.hangs = 0.7; this.out.push('nose', 'loose'); this.leaves(WALL.soon + WALL.tells + 0.1); continue; } this.loose1 = true; this.hangs = 0.42; this.top += 34; this.drops++; this.out.push('loose'); this.leaves(WALL.soon + WALL.tells); continue; } this.loose1 = false; const k = Math.min(this.two ? 2 : 1, this.need - this.dropped); this.knock(k); tell.got(k); this.leaves(WALL.answers + WALL.hangs[Math.min(k, 2) - 1] + WALL.tells); if (!this.lulled && this.dropped >= WALL.lull && this.dropped < this.need) { this.lulled = this.lull = true; } }
-      else if (e === 'comes') { this.wide = false; this.out.push('comes'); if (this.offered) tell.cue('hello'); } else if (e === 'lands' || e === 'hop') { if (e === 'lands') this.landed = 0; this.out.push(e); }
+      else if (e === 'comes') { this.wide = false; this.hot = !this.easy && !this.paid && !this.offered && !this.gift && !this.speaks && !this.nosy && this.returns >= WALL.hot.from; this.hotly = this.lay = 0; this.set = false; this.out.push('comes'); if (this.hot) this.out.push('swells'); if (this.offered) tell.cue('hello'); } else if (e === 'lands' || e === 'hop') { if (e === 'lands') this.landed = 0; this.out.push(e); }
     }
   }
   /** as it came down the two were looking at each other; and it pushed: then it was a step, to see what he does, and no tap that slid */ private watched = false; private pushed = false;
@@ -164,8 +165,17 @@ export class WallRound implements GuardRound {
   /** Pokey has seen him stand up before (the cast asks the engine) */ known = false; get brief(): number | undefined { return this.known ? WALL.brief : undefined; }
   /** he has seen that it hides him no more, and stands up (0..1) */ rise = 0; get blind(): boolean { return this.done > 0 && this.done < WALL.stops; }
   /** how often the wall has dropped: he looks another way each time */ drops = 0;
-  /** it has hopped beside him so long, unhit (s); and how far it has swollen (0..1) */ private ripe = 0; private pin = 0; get swells(): number { return Math.max(0, Math.min(1, (this.ripe - WALL.ripe) / WALL.swells)); }
+  /** it has hopped beside him so long, unhit (s); and how far it has swollen (0..1) */ private ripe = 0; private pin = 0; private set = false; /** s since it came down */ private lay = 0; /** this one is hot; and he throws no more of them */ private hot = false; /** one of them has cost him a heart */ paid = false; private hotly = 0;
+  get swells(): number { if (this.hotly > 0) return this.hotly; return Math.max(0, Math.min(1, (this.ripe - WALL.ripe) / WALL.swells)); }
   private ripens(dt: number, h: GuardHim, tell: GuardTell) {
+    if (this.hot) {
+      const q = this.coal, R = this.row, cold = () => { this.hot = this.set = false; this.hotly = 0; }; if (q.phase === 'come') { this.hotly = Math.min(0.65, this.hotly + (dt * 0.65) / 0.8); return; }
+      if ((q.phase !== 'hops' && q.phase !== 'spot') || this.eyes > 0) cold(); /* (hit; or he looks, and it goes out) */
+      else {
+        this.lay += dt; if (this.lay > WALL.hot.bursts - WALL.hot.lies) { if (!this.set) { this.set = true; this.pin = q.x; } q.x = this.pin; q.arc.x0 = q.arc.x1 = this.pin; } this.hotly = Math.min(1, 0.65 + (0.35 * this.lay) / WALL.hot.bursts);
+        if (this.lay >= WALL.hot.bursts) { cold(); this.out.push('bursts'); if (Math.abs(h.x - q.x) < WALL.singes && h.y > R.floor - WALL.clear && tell.missed(q.x) === 'heart') this.paid = true; this.leaves(0.5); } return;
+      }
+    }
     const c = this.coal; const by = c.phase === 'spot' || c.phase === 'hops'; if (!by || this.speaks || this.offered || this.gift || this.lull || this.dark > 0 || this.eyes > 0) { if (!by || this.eyes > 0) this.ripe = 0; return; }
     if (this.still > 1.6 && this.ripe < WALL.ripe) return; /* (who stands still is shy with him: no coal bursts for that) */ const was = this.ripe; this.ripe += dt; if (was < WALL.ripe && this.ripe >= WALL.ripe) { this.out.push('swells'); this.pin = c.x; tell.help(); } if (this.ripe >= WALL.ripe) { c.x = this.pin; c.arc.x0 = c.arc.x1 = this.pin; } /* (now it comes after him no more: who steps aside is out of it) */
     if (this.ripe >= WALL.ripe + WALL.swells) { this.ripe = 0; this.out.push('bursts'); if (Math.abs(h.x - c.x) < WALL.singes && h.y > this.row.floor - WALL.clear) tell.missed(c.x); this.leaves(1.1); }

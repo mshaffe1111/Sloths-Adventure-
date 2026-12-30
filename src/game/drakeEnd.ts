@@ -10,13 +10,13 @@ import type { GuardHim, GuardScene } from './guardian.ts';
 import type { WallEvent, WallRound } from './drakeWall.ts';
 
 export const END = {
-  /** he looks at the stone, steps over it (s); so far, and one foot more (px) */ looks: 1, steps: 0.9, over: 44, foot: 44,
+  /** he looks at the stone, steps over it (s); so far, and one foot more (px) */ looks: 0.7, steps: 0.8, over: 44, foot: 44,
   /** Pokey stands so far before the lava's edge, the pot stands there, and there he hops to (px) */ him: 240, pot: 70, to: 174,
-  /** the white coal, each time slower (s); how high it flies and where it meets him over the ground (px) */ comes: [2.4, 3, 3.6], arch: 70, meets: 128,
+  /** the white coal, each time slower (s); how high it flies and where it meets him over the ground (px) */ comes: [2.1, 2.8, 3.5], arch: 70, meets: 128,
   /** a thumb that lies still so long is as good as none (s); a tap so late lifts it too; before that, from here on, it is a blow */ still: 0.6, late: 0.5, near: 1.2, lifts: 0.18, /** it has hung there so long (s): the pot goes up by itself, Dot helps */ hangs: 9,
-  /** the coal is in the pot, and its light shows, so long before it hisses (s) */ glows: 0.6, /** the steam (s): it wells up out of the pot and over him, and as it lies thickest, all is wet and black. A pale light over the picture only as it hisses: so much at the most, so long (s) (the lead, 12-30: never a white picture); the deepest breath, and the ring; he laughs */ hiss: 1.5, thick: 0.5, pale: 0.4, flash: 0.28, breath: 1.7, laughs: 1.5,
+  /** the coal is in the pot, and its light shows, so long before it hisses (s) */ glows: 0.6, /** the steam (s): it wells up out of the pot and over him, and as it lies thickest, all is wet and black. A pale light over the picture only as it hisses: so much at the most, so long (s) (the lead, 12-30: never a white picture); the deepest breath, and the ring; he laughs */ hiss: 1.5, thick: 0.5, pale: 0.4, flash: 0.28, breath: 1.4, laughs: 1,
   /** the spark goes to the pot, looks back, lies down (s) */ spark: 1.4, back: 0.7,
-  /** the last hop (s, px); nobody hops for so long: Dot leans on him */ hop: 0.5, up: 74, leans: 6, sits: 0.8, /** the cold coal: he pushes it, and it rolls (s); there it lies before Pokey (px); it goes back (s); he waits so long */ rolls: 1.5, lies: 44, goes: 0.7, waits: 7, /** Pokey holds it up; he nods; it goes over (s); and he has it: so long to look at (s) */ holds: 0.6, nods: 0.8, gives: 0.8, has: 3,
+  /** the last hop (s, px); nobody hops for so long: Dot leans on him */ hop: 0.5, up: 74, leans: 6, sits: 0.8, /** the cold coal: he pushes it, and it rolls (s); there it lies before Pokey (px); it goes back (s); he waits so long */ rolls: 1.1, lies: 44, goes: 0.6, waits: 6, /** Pokey holds it up; he nods; it goes over (s); and he has it: so long to look at (s) */ holds: 0.6, nods: 0.8, gives: 0.7, has: 2,
 } as const;
 export type EndPart = 'steps' | 'white' | 'hiss' | 'ring' | 'quiet' | 'near' | 'hops' | 'sits' | 'ball' | 'gift';
 
@@ -51,14 +51,14 @@ export class EndScene implements GuardScene {
       if (this.t > END.breath + 0.3) says('ring'); if (told() && !this.lifted) { this.lifted = true; this.laughs = END.laughs; this.out.push('laughs'); this.t = 9; } if (this.lifted && this.laughs <= 0) { this.lifted = false; this.to('quiet'); }
     } else if (this.part === 'quiet') {
       if (this.t > 0.7) says('quiet'); this.lift = Math.max(0, this.lift - dt * 3); if (this.lift <= 0 && this.down < 1) { this.down = Math.min(1, this.down + dt / 0.5); if (this.down >= 1) this.out.push('sets'); }
-      if ((this.said && (this.t > 4 || (told() && this.t > 1.2))) || this.spark > 0) { const was = Math.floor(this.spark * 4); this.spark = Math.min(1, this.spark + dt / END.spark); if (Math.floor(this.spark * 4) !== was) this.out.push('spark'); if (this.spark >= 1) this.lies += dt; if (this.lies >= END.back + 0.3 && silent) this.to('near'); }
+      if ((this.said && this.t > 2.6) || (this.said && told() && this.t > 1.2) || this.spark > 0) { const was = Math.floor(this.spark * 4); this.spark = Math.min(1, this.spark + dt / END.spark); if (Math.floor(this.spark * 4) !== was) this.out.push('spark'); if (this.spark >= 1) this.lies += dt; if (this.lies >= END.back + 0.3 && silent) this.to('near'); }
     } else if (this.part === 'near') {
       if (this.foot === 0) this.out.push('foot'); this.foot = Math.min(1, this.foot + dt / 0.8); if (this.t > 0.6) says('pot');
       const asks = this.open && (tap || h.pushes > 0 || (!h.grounded && h.vy < 0)), leans = this.t > END.leans && silent; if (asks || leans) { this.to('hops'); this.hop = { x0: this.x, to: E - END.to, t: 0, up: leans ? 26 : END.up }; this.out.push(leans ? 'leans' : 'hops'); }
     } else if (this.part === 'hops') { if (!this.hop) this.to('sits'); }
     else if (this.part === 'sits') { this.sits = Math.min(1, this.sits + dt / END.sits); if (this.t > 1.1) this.to('ball'); }
     else if (this.part === 'gift') {
-      if (this.t > 0.5) { if (this.cup === 0) this.out.push('cup'); this.cup = Math.min(1, this.cup + dt / END.holds); } if (this.cup >= 1 && this.t > 1.5) says('forme');
+      if (this.t > 0.5) { if (this.cup === 0) this.out.push('cup'); this.cup = Math.min(1, this.cup + dt / END.holds); } if (this.cup >= 1 && this.t > 1.2) says('forme');
       if (this.nods < 0 && told()) this.nods = 0; else if (this.nods >= 0 && this.nods < END.nods) { const was = this.nods; this.nods += dt; if (Math.floor(was / 0.4) !== Math.floor(this.nods / 0.4)) this.out.push('pat'); }
       else if (this.nods >= END.nods) { this.gave = Math.min(1, this.gave + dt / END.gives); if (this.gave >= 1) { if (this.has === 0) this.out.push('has'); this.has += dt; if (this.has >= END.has || (press && this.has > 0.6)) this.over = true; } }
     } else if (!this.home) { if (this.t > 0.6) { if (this.ball < 0) { this.ball = 0; this.out.push('rolls'); } this.ball = Math.min(1, this.ball + dt / END.rolls); } if (this.ball > 0.75 && tap) { this.home = true; this.t = 0; this.out.push('back'); } else if (this.t > END.waits) this.to('gift'); }

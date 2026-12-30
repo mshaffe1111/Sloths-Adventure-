@@ -21,6 +21,12 @@ export function loadDrakeSmall(how: 'sits' | 'cup' = 'sits'): boolean {
   if (!p.im && typeof Image !== 'undefined') { const im = (p.im = new Image()); trackAtlas(im, p.url, () => { p.ready = true; }, () => { p.im = null; }, () => { p.im = null; p.ready = false; }); }
   return p.ready;
 }
+/** in the level's last picture: he has sat up, looks left, and holds the cup in his own two hands, its middle at (x, y); `b`: world px to a picture px; `air`: his breath */
+export const CUP_AT = [615, 290] as const;
+export function drawDrakeSits(ctx: CanvasRenderingContext2D, x: number, floor: number, b: number, air = 0): boolean {
+  if (!loadDrakeSmall('cup')) return false;
+  const G = DRAKE_SMALL.cup; ctx.save(); ctx.translate(x + CUP_AT[0] * b, floor); ctx.scale(-b, b * (1 + air)); drawSheet(ctx, PIC.cup.im!, 0, 0, G.w, G.h, 0, -G.footY, G.w, G.h); ctx.restore(); return true;
+}
 /** him, his feet at the origin, looking right; false while he loads */
 export function drawDrakeSmall(ctx: CanvasRenderingContext2D, how: 'sits' | 'cup'): boolean {
   if (!loadDrakeSmall(how)) return false;

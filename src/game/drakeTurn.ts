@@ -17,13 +17,13 @@ export type Deed = 'hop' | 'duck' | 'tap' | 'turn' | 'run';
 export const TURN = {
   /** he does it so long after Pokey (s) */ copies: 0.6,
   /** how long each takes him (s): of that he is up, or down, in the middle */ lasts: { hop: 0.8, duck: 0.9, tap: 0.45, turn: 0.7, run: 0.9 } as Readonly<Record<Deed, number>>,
-  /** he is proud of it for so long (s) */ pleased: 1.7,
-  /** he thinks, and then he shows (s); shows it again after so long (s) */ thinks: 1.7, again: 3.6,
+  /** he is proud of it for so long (s) */ pleased: 1.3,
+  /** he thinks, and then he shows (s); shows it again after so long (s) */ thinks: 1.3, again: 3.6,
   /** the coal's three hops: how high (px), how long each (s); the pause before, and before another try (s); so early or late is at once (s) */
-  hops: [70, 125, 190], each: [0.62, 0.78, 0.95], before: 1.3, retry: 2, near: { normal: 0.3, easy: 0.4 },
+  hops: [70, 125, 190], each: [0.62, 0.78, 0.95], before: 1, retry: 1.6, near: { normal: 0.3, easy: 0.4 },
   /** they have missed it so often: now he waits for Pokey */ waits: 2,
   /** nothing done for so long: he pushes the coal nearer; hops first, a small one; Dot; a stone falls off by itself (s) */ nudge: 5, first: 8, dot: 15, falls: 25,
-  /** help comes sooner to who tries (s): a stone falls by itself; so many wrong ones, then he copies no more and shows his own; after so many Dot says where to look */ tries: 13, wrong: 2, look: 4,
+  /** help comes sooner to who tries (s): a stone falls by itself; so many wrong ones, then he copies no more and shows his own; after so many Dot says where to look */ tries: 10, wrong: 2, look: 4, /** he has shown his, and nobody does anything for so long (s): Dot */ waits4: 4,
   /** a run is one after so long (s) */ runs: 0.35,
   /** the coal lies so far before the lava's edge (px) */ lies: 46,
 } as const;
@@ -67,7 +67,7 @@ export class TurnRound implements GuardRound {
     // who only stands
     if (this.idle > TURN.nudge && !this.nudged && this.part !== 'ours') { this.nudged = true; this.out.push('nudge'); }
     if (this.idle > TURN.first && !this.small && this.part === 'mine' && !this.now) { this.small = true; this.does('hop', 0.3); }
-    if (this.idle > TURN.dot) tell.help();
+    if (this.part === 'his' && this.idle > TURN.waits4 && this.t > TURN.waits4) tell.cue('look'); if (this.idle > TURN.dot) tell.help();
     if ((this.idle > TURN.falls || (this.tried && this.since > TURN.tries && (this.part !== 'ours' || this.waits)) || this.since > TURN.falls) && !this.now && this.through < 0 && !this.leant) { this.leant = true; this.idle = 0; this.stone(tell); this.laughs = 0.8; if (this.part === 'mine') this.did ??= 'hop'; this.after(tell); }
   }
   private after(tell: GuardTell) { if (this.count >= this.need) this.next('done', tell); else { this.next(this.part === 'mine' ? 'his' : 'ours', tell); if (this.part === 'his') this.hold = TURN.thinks; } }

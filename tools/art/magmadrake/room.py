@@ -29,7 +29,12 @@ for k, b in enumerate(((137, 416, 238, 521), (261, 416, 362, 521))): P[f'coal{k}
 for k, b in enumerate(((136, 252, 364, 369), (648, 252, 876, 369))): P[f'fire{k}'] = em.crop(b)
 P['flame'] = em.crop((923, 33, 987, 158))
 pot = hard(im(A + 'tea-pottin.webp'), 40); P['pot'] = pot.crop(pot.getbbox()).resize((210, 132), Image.LANCZOS)
-c = im(A + 'tea-cup0.webp'); m = Image.new('L', c.size, 0); ImageDraw.Draw(m).polygon([(34, 0), (206, 0), (206, 22), (240, 22), (240, 74), (200, 84), (182, 90), (162, 103), (164, 116), (78, 116), (80, 103), (58, 90), (40, 74), (34, 40)], fill=255); m = m.resize(c.size); o = c.copy(); o.putalpha(Image.fromarray(np.minimum(np.array(c.split()[3]), np.array(m)))); o = o.crop(o.getbbox()); P['cup'] = o.resize((o.width * 2 // 3, o.height * 2 // 3), Image.LANCZOS)
+# THE CUP: the Drake's own, of his tea at the end (drake-cup.webp), for it is one and the same: the half of it no hand lies on, that half the other way round, and a handle (DIRECT-63, 12-30)
+Z = 4; dc = im(A + 'drake-cup.webp').crop((470, 210, 657, 330)); half = Image.new('L', (dc.width * Z, dc.height * Z), 0)
+ImageDraw.Draw(half).polygon([(int(x * Z), int(y * Z)) for x, y in ((139, 41.6), (160, 41.8), (174, 43.2), (182, 45.2), (184.8, 47.6), (184.2, 53), (181.6, 64), (177, 77), (170, 90), (161.5, 100.5), (158.4, 103.6), (160.6, 108), (159.4, 110.6), (152, 111.6), (139, 111.8))], fill=255)
+r = dc.copy(); r.putalpha(Image.fromarray(np.minimum(np.array(dc.split()[3]), np.array(half.resize(dc.size, Image.LANCZOS))))); r = r.crop((144, 40, 187, 113)); cw, ch = 2 * r.width + 16, r.height; cup = Image.new('RGBA', (cw * Z, ch * Z), (0, 0, 0, 0)); d = ImageDraw.Draw(cup)
+for w, col in ((8.4, (20, 24, 21, 255)), (4.2, (240, 243, 243, 255))): d.ellipse([int(v * Z) for v in (72 - w / 2, 15 - w / 2, 97 + w / 2, 44 + w / 2)], outline=col, width=int(w * Z))
+cup = cup.resize((cw, ch), Image.LANCZOS); cup.alpha_composite(r, (44, 0)); cup.alpha_composite(r.transpose(Image.FLIP_LEFT_RIGHT), (1, 0)); P['cup'] = cup.resize((cw * 2, ch * 2), Image.LANCZOS)
 # THE FLOOR'S EDGE of World 9, pale ash (ENG-W5H's ground-ash): two pieces without a flower, and both again the other way round. And the black pillars where his hall ends for Pokey
 ash = im(next(p for p in (f'{D}/w9-ash.webp', f'{D}/ground-ash.webp') if os.path.exists(p))); a1, a2 = ash.crop((1101, 2094, 1247, 2152)), ash.crop((1447, 2094, 1541, 2152)); rim = Image.new('RGBA', (480, 60), (0, 0, 0, 0)); x = 0
 for q in (a1, a2, a1.transpose(Image.FLIP_LEFT_RIGHT), a2.transpose(Image.FLIP_LEFT_RIGHT)): rim.paste(q, (x, 2)); x += q.width

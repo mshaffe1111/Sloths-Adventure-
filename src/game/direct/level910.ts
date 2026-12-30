@@ -15,8 +15,8 @@ import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 const F = 640, HIGH = 970, X0 = 640, EDGE = X0 + 290, W = 1900, /** (the far wall) */ FAR = 40;
 export const DRAKE_WALL: WallRow = { x: EDGE + 62 + WALL.w / 2, floor: F, edge: EDGE, plays: X0 + 130, from: X0 };
 export const DRAKE_ROW: DrakeGuardianRow = {
-  cast: 'magmaDrake', lair: DRAKE_WALL, name: 'Magma Drake', won: 'WELCOME', need: 5, easyNeed: 4, /** (the wall is what counts, and nothing else does) */ windows: false, /** (he notices that the wall hides him no more, drakeWall.ts WALL.ducks0 to up) */ seam: { secs: 4.4 },
-  rounds: [{ start: X0 + 110, floor: F, room: { x0: X0 - 420, x1: W } }, { start: EDGE - 138, floor: F, room: { x0: X0 - 420, x1: W }, comes: 'stays', need: 9, easyNeed: 5, seam: 2.2 }, { start: X0 + 170, floor: F, room: { x0: X0 - 420, x1: W }, comes: 'stays', need: 3, easyNeed: 3 }],
+  cast: 'magmaDrake', lair: DRAKE_WALL, name: 'Magma Drake', won: 'WELCOME', need: 5, easyNeed: 4, /** (the wall is what counts, and nothing else does) */ windows: false, /** (he notices that the wall hides him no more, drakeWall.ts WALL.ducks0 to up) */ seam: { secs: 3 },
+  rounds: [{ start: X0 + 110, floor: F, room: { x0: X0 - 420, x1: W } }, { start: EDGE - 138, floor: F, room: { x0: X0 - 420, x1: W }, comes: 'stays', need: 7, easyNeed: 5, seam: 2.2 }, { start: X0 + 170, floor: F, room: { x0: X0 - 420, x1: W }, comes: 'stays', need: 3, easyNeed: 3 }],
   words: [
     { when: 'opens', round: 0, text: 'There is nobody here.' }, { when: 'opens', round: 0, who: 'Pokey', text: 'All right. I\'ll wait.' }, { when: 'cue', cue: 'hello', round: 0, text: 'Hello?' },
     { when: 'cue', cue: 'tidy', round: 0, text: 'You came. And I did not tidy.' }, { when: 'cue', cue: 'speech', round: 0, text: 'I am to burn you. There is a speech.' }, { when: 'cue', cue: 'place', round: 0, text: 'I have lost my place.' }, { when: 'cue', cue: 'ow', round: 0, text: 'Ow.' }, { when: 'won', round: 0, text: 'Oh.' }, { when: 'won', round: 0, who: 'Pokey', text: 'It starts with "I am to burn you." You did that part.' },
