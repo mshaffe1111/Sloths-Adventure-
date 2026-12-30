@@ -534,7 +534,8 @@
     "proto/props-atlas.webp"
    ],
    "it stands in World 4's place: its bough kit is not laid here (whosHigherArt.ts paints the floor)": [
-    "kits/w4.webp"
+    "kits/w4.webp",
+    "kits/w8.webp"
    ]
   }
  }

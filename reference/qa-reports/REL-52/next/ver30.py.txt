@@ -1,0 +1,14 @@
+# ver30.py <tree root> [YYYY-MM-DD]: 0.10.30's version and What's New. The words: the lead's yes, 12-29, 10:41 AM ET, as they stand
+import sys
+S=sys.argv[1].rstrip('/')+'/'; DAY=sys.argv[2] if len(sys.argv)>2 else '2026-12-29'
+TITLE='Hot feet'
+L=["Five new stages in World 9! 9-1, 9-2, 9-3, 9-4 and 9-8 are all new.",
+   "9-1: hot, hot, HOT! I bounce on my stick from shade to shade.",
+   "9-2: every hole lets the heat in! 9-3: over the fire, or under it?",
+   "9-4: low one, hop! High one, duck! 9-8: somebody does just what I did...",
+   "I don't slip into the side of a rock any more when I land on its edge."]
+assert all(len(x)<=90 for x in L); q=lambda x:"'"+x.replace("'","\\'")+"'"
+p=S+'src/game/whatsNew.ts'; s=open(p,encoding='utf8').read(); k="export const WHATS_NEW: Release[] = [\n"; assert s.count(k)==1 and "'0.10.30'" not in s
+e=f"  {{\n    version: '0.10.30',\n    date: '{DAY}',\n    title: {q(TITLE)},\n    items: [\n"+''.join(f"      {q(x)},\n" for x in L)+"    ],\n  },\n"
+open(p,'w',encoding='utf8').write(s.replace(k,k+e)); p=S+'package.json'; s=open(p).read(); assert s.count('"version": "0.10.29"')==1; open(p,'w').write(s.replace('"version": "0.10.29"','"version": "0.10.30"'))
+print('0.10.30,',TITLE,[len(x) for x in L])

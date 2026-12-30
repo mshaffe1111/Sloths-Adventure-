@@ -1,11 +1,11 @@
 /**
- * EVERY HOLE LETS THE HEAT IN, gray (9-2, Ice Climber; ENG-W5G, 12-25; riseHeat.ts, pieces/risePiece.ts, lay.ts Beat.rises). `window.__play('9-92')` or `?fixture=w92`, DEV only, in no world's list; as one
+ * EVERY HOLE LETS THE HEAT IN, gray (9-2, Ice Climber; ENG-W5G, 12-25; riseHeat.ts, pieces/risePiece.ts, lay.ts Beat.rises). `window.__play('9-52')` or `?fixture=w92`, DEV only, in no world's list; as one
  * page: python3 tools/testlink/build.py --toy w92. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id.
  */
 import { RISE, riseYs, type RiseRow } from '../riseHeat.ts';
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
-export const RISE_TOY = '9-92';
+export const RISE_TOY = '9-52';
 /** the same in its paint, as far as it is painted (ART-W6; toy/RisePaintToyApp.tsx) */
 export const risePaintLayout = (way: string, s: Setting): DirectLayout => { const L = riseLayout(way, s); return { ...L, gray: undefined, lean: true as const, bareAir: true as const, beats: L.beats.map((b) => ({ ...b, floors: b.floors!.map((q) => (q.thin === 60 ? { ...q, x0: q.x0 - 60, thin: RISE.thick } /* (the balcony hangs: any deeper and it is painted as ground, black all the way down beside the shaft; it reaches under the tall rock) */ : q.thin === 760 ? { ...q, thin: 700, kit: true as const } : q.thin === 45 || q.thin === 90 ? { ...q, kit: true as const } /* (rock and stairs stand on it: risePaint.ts paintBalcony) */ : q.x1 - q.x0 === WALL ? { ...q, kit: true as const } /* (the shaft's own walls: the piece draws them) */ : q)) })) }; };
 /** the shaft stands free, a chimney in the sky: how thick its two walls are, how far they go up over its last floor (px); sideways the view is so tall (ENG-W5D's room.land) */

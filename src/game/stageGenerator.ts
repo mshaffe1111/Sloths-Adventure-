@@ -178,14 +178,24 @@ export interface GeneratedStage {
   fireflies?: import('./fireflies.ts').FirefliesLaid[];
   /** THE HAND THAT DOES WHAT HE DID (copyHand.ts; pieces/copyHandPiece.ts; direct/lay.ts Beat.copies; ENG-W7DIG) */
   copies?: import('./copyHand.ts').CopyRow;
+  /** THE ONE BEHIND HIM (behindHim.ts; pieces/behindHimPiece.ts; direct/lay.ts Beat.behind; ENG-W5D); `gates`: its gates' platforms */
+  behind?: { row: import('./behindHim.ts').BehindRow; gates: readonly number[] };
+  /** A THING IN EACH HAND (twoHands.ts; pieces/twoHandsPiece.ts; direct/lay.ts Beat.hoard; ENG-W5D); `doors`: its doors' platforms */
+  hoards?: ReadonlyArray<{ row: import('./twoHands.ts').HoardRow; doors: readonly number[]; /** its rolled ropes' vines */ ropes?: readonly number[] }>;
+  /** SOMEBODY WHO KNOCKS (visit.ts; pieces/visitPiece.ts; Beat.visit; ENG-W5D); `door`: its door's platform */
+  visit?: { row: import('./visit.ts').VisitRow; door: number };
   /** THE RUNE ONLY HE CAN BREAK (golemFight.ts; pieces/golemPiece.ts; direct/lay.ts Beat.fight; DIRECT-65), beside `copies` */
   fight?: import('./golemFight.ts').FightRow;
   /** the stage is one room: the view never leaves it sideways (cameraFollow.ts roomXRange; direct/lay.ts DirectLayout.room) */
-  room?: { x0: number; x1: number; /** sideways the view is this tall (px; unset: the usual): a narrow tower fills more of it (ENG-W5D) */ land?: number; /** the picture may go so much further to the left (a balcony: ENG-W5G) */ far?: number; roams?: true };
+  room?: { x0: number; x1: number; /** sideways the view is this tall (px; unset: the usual): a narrow tower fills more of it (ENG-W5D) */ land?: number; /** its way out at the right: past it the view goes on with him (cameraFollow.ts RoomOut; ENG-W5D) */ out?: import('./cameraFollow.ts').RoomOut; in?: import('./cameraFollow.ts').RoomIn; /** the picture may go so much further to the left (a balcony: ENG-W5G) */ far?: number; roams?: true };
   /** THE HALLS HE DUG (dugHall.ts; pieces/dugHallPiece.ts; direct/lay.ts Beat.dug; ENG-W6LIGHTS): he holds any side of any square of it */
   dug?: import('./dugHall.ts').DugHall[];
   /** drawn lean (direct/lay.ts DirectLayout.lean, lean.ts; ENG-LIGHT) */
   lean?: true;
+  /** (ENG-W6LEAF) upright his feet stand so far down the view (direct/lay.ts) */
+  uprightFeet?: number;
+  /** (ENG-W6LEAF) direct/lay.ts landUp */
+  landUp?: ReadonlyArray<{ x0: number; x1: number; up: number }>;
   /** none of the world's lit dressing (direct/lay.ts DirectLayout.clearNight, clearNight.ts) [ENG-W5F] */
   clearNight?: true;
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
@@ -241,6 +251,8 @@ export interface GeneratedStage {
   climbStones?: import('./climbStones.ts').ClimbLaid[];
   /** the noses that sneeze (sneeze.ts, ENG-W6LEAF; pieces/sneezePiece.ts) */
   noses?: import('./sneeze.ts').NoseLaid[];
+  /** the stick he bounces on, its soft earth and hot ground (stick.ts, ENG-W6LEAF; pieces/stickPiece.ts) */
+  stick?: import('./stick.ts').StickLaid;
   /** hot ground, and what is cool on it (heatGround.ts, ENG-W9HEAT; pieces/heatPiece.ts) */
   hotGround?: import('./heatGround.ts').HotRow[];
   coolPlaces?: import('./heatGround.ts').CoolRow[];
@@ -343,6 +355,16 @@ export interface GeneratedStage {
   chairWalls?: import('./pieces/chairWallPiece.ts').ChairWallLaid[];
   /** the ceilings that stop his head (ceilingStone.ts; direct/lay.ts Beat.ceilings; pieces/ceilingPiece.ts) (ENG-W6LIGHTS) */
   ceilings?: import('./pieces/ceilingPiece.ts').CeilingLaid[];
+  /** [ENG-W9FIRE] the slow coals he taps back (tapCoal.ts; direct/lay.ts Beat.tapCoals; pieces/tapCoalPiece.ts) */
+  tapCoals?: import('./tapCoal.ts').TapCoalRow[];
+  /** [ENG-W9FIRE] fire along a line (fireLine.ts; Beat.fires; pieces/firePiece.ts) */
+  fires?: import('./fireLine.ts').FireRow[];
+  /** [ENG-W9FIRE] marked branches that are stick insects (stickInsect.ts) */
+  sticks?: import('./stickInsect.ts').StickRow[];
+  /** [ENG-W9FIRE] the lamps he lights by letting the fire past him (lampRoad.ts) */
+  lampRoad?: import('./lampRoad.ts').LampRoadRow;
+  /** [ENG-W9FIRE] branches over the fire (emberBranch.ts) */
+  emberBranch?: import('./emberBranch.ts').EmberRow;
   /** the plain beams that stop his head (beam.ts; direct/lay.ts Beat.beams; pieces/beamPiece.ts) (ENG-W6LIGHTS) */
   beams?: import('./pieces/beamPiece.ts').BeamLaid[];
   /** (ENG-W6MUD) oldHouse.ts */

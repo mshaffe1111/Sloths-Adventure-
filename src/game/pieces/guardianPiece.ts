@@ -25,15 +25,17 @@ export class GuardianPiece implements StagePiece {
   private hurt: PieceHurt | null = null; private done = false;
   constructor(readonly row: GuardianRow, host: PieceHost, private readonly room: (r: NonNullable<GeneratedStage['room']>) => void) {
     const cast = GUARDIANS[row.cast]; if (!cast) throw new Error(`no guardian's cast '${row.cast}' (guardian.ts GUARDIANS: ${Object.keys(GUARDIANS).join(', ')})`);
-    this.cast = cast; this.g = new Guardian(row, host.easy, cast.rounds(row, host.easy)); this.fresh = new FreshThumb(host); if (!row.easyHearts) this.neverOnEasy = true;
+    this.cast = cast; this.g = new Guardian(row, host.easy, cast.rounds(row, host.easy)); this.fresh = new FreshThumb(host); if (!row.easyHearts) this.neverOnEasy = true; if (cast.fists) (this as { takesTap?: unknown }).takesTap = undefined; // (ENG-W5F)
+   
     if (row.rounds[0].room) room(row.rounds[0].room);
   }
-  private him(host: PieceHost): GuardHim { const p = host.player, G = host.glass?.(), old = this.fresh.holds(); return { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: !!G?.on, pushes: old ? 0 : G?.pushes ?? 0 }; }
+  private him(host: PieceHost): GuardHim { const p = host.player, G = host.glass?.(), old = this.fresh.holds(); return { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: !!G?.on, pushes: old ? 0 : G?.pushes ?? 0, swings: host.swings ?? 0, blow: p.attackMove, ducks: p.ducking }; }
   step(dt: number, host: PieceHost) {
     const g = this.g;
     if (this.stands !== null && !this.done && (this.stands -= dt) <= 0) this.wins(host);
-    this.thumbs(host); host.clear?.(); heartRow.keepAway(!g.hearts);
+    this.thumbs(host); host.clear?.(); heartRow.keepAway(!g.hearts); this.cast.steps?.(dt, host, g);
     this.does(g.step(dt, this.him(host), introCardUp()), host);
+    this.cast.runs?.(host, g, dt);
     const turn = g.round.turn?.(); if (turn) { host.player.facing = turn; this.faced = turn; this.turned = true; }
     // (nobody else's aside over a meeting; what he or she says of its own is said)
     if (!g.word || (g.word.word.who ?? 'guardian') === 'guardian') host.show();
@@ -49,7 +51,7 @@ export class GuardianPiece implements StagePiece {
         host.flagAt?.(R.start, R.floor); if (g.i > 0 && e.how !== 'back') host.keep?.(R.start, R.floor, [g.i]);
         // (the thumb that was down as the rule turned is the old rule's: he stands till a new one comes. On the way to it he walks on: it is his own way)
         if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();
-      } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: true }; }
+      } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: this.cast.unstruck ? 'stands' : true }; }
       else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey');
       else if (e.what === 'wins' && !this.done) { if (this.row.won) this.stands = GUARD.card; else this.wins(host); }
       this.cast.hears?.(e, host, g);
@@ -66,18 +68,25 @@ export class GuardianPiece implements StagePiece {
   hurts(): PieceHurt | null { const h = this.hurt; this.hurt = null; return h; }
   /** (the engine takes no life while a piece holds him. So as a heart goes, and with none left, no round has him, whatever it says: in 8-10, 12-26, his last one was gone and he played on with none) */
   places(host: PieceHost): boolean { const p = host.player; return !this.hurt && p.hp > 0 && !!this.g.round.places?.(p); }
-  holdsHim() { return this.g.part === 'end' || this.stands !== null || !!this.g.round.holds || this.fresh.holds(); }
+  holdsHim() { return (this.g.part === 'end' && !(this.g.round.scene && !this.g.round.scene.over && this.g.round.scene.open)) || this.stands !== null || !!this.g.round.holds || this.fresh.holds(); }
   /** where his head is now (the end card keeps clear of it) */
   get mouth() { return this.cast.mouth(this.g); }
+  /** (ENG-W6BASKET: GuardianCast.tugs) */
+  get wantsTugs() { return !!this.cast.tugs; }
   /** (ENG-W5G: a round that makes its own wind) */
   lifts(x: number, y: number) { return this.g.round.lifts?.(x, y) ?? false; }
+  /** (DIRECT-64: GuardianCast.drifts) */
+  drifts(): number { return this.cast.drifts?.(this.g) ?? 0; }
+  /** (W8-PITCH-2: the finger comes down; and it was a flick after all) */
+  tapBegins() { if (this.g.part === 'plays') this.g.round.tapBegins?.(); }
+  tapUndone() { this.g.round.tapUndone?.(); }
   /** nobody is struck here */
   takesTap() { this.touch = null; if (this.g.part === 'plays') this.g.round.tap?.(); }
   /** A SLOPPY THUMB: a touch that slipped too far to be a tap and not far enough to be anything else came to nothing (18 to 40 px, swept on the glass 12-29). Lifted within TOUCH, and he has gone no step and
    *  not hopped for it, nor turned round by it: it was meant as a tap. One that lies there longer is a thumb at rest, and does nothing */
   private touch: { t: number; x: number; faces: number; came: boolean } | null = null; private wasOn = false;
   private thumbs(host: PieceHost) {
-    if (!this.g.round.tap) return; const G = host.glass?.(), p = host.player, on = !!G?.on;
+    if (!this.g.round.tap || this.g.round.tapBegins || this.cast.fists) return; /* (one that has already bitten as the finger came down is not asked twice, W8-PITCH-2; nor one whose cast has his fists) */ const G = host.glass?.(), p = host.player, on = !!G?.on;
     if (on && !this.wasOn) this.touch = { t: host.t, x: p.x, faces: this.faced, came: false }; this.faced = p.facing;
     const T = this.touch; /* (a short push the other way turns him: that was all it was for. It threw the light too, 12-29) */ if (T && (Math.abs(p.x - T.x) > 9 || !p.grounded || (p.facing !== T.faces && !this.turned))) T.came = true; if (!on) this.turned = false;
     if (!on && this.wasOn && T) { if (!T.came && host.t - T.t <= TOUCH) this.late = host.t; else this.touch = null; }
@@ -89,8 +98,6 @@ export class GuardianPiece implements StagePiece {
   private readonly count: PageCount = { rounds: 0, round: 0, need: 0, read: 0, glows: 0, plain: true };
   windows() { const g = this.g; return this.row.windows === false || g.part === 'over' ? null : Object.assign(this.count, { rounds: g.rounds.length, round: g.i, need: g.need, needs: g.needs, read: g.have, glows: g.part === 'plays' ? g.round.glows ?? 0 : 0 }); }
   far() { return this.g.far; }
-  /** (GuardianCast.drifts) */
-  drifts(): number { return this.cast.drifts?.(this.g) ?? 0; }
   /** (a stage that ends by itself, and no boss's: a toy) */
   ends() { return this.done; }
   drawHero(c: Ctx, host: PieceHost) { return this.cast.hero?.(c, host, this.g) ?? false; }
@@ -122,8 +129,8 @@ export function bubble(c: Ctx, text: string, m: ReturnType<GuardianCast['mouth']
     side = him < m.x ? 1 : -1; const room = (d: number) => (d > 0 ? v.x + v.w - H.x1 : H.x0 - v.x) - tail - 40 * px; if (room(side) < 7 * s && room(-side) > room(side)) side = -side;
     q = lay(c, text, Math.max(6 * s, Math.min(room(side), 12 * s))); h = q.lines.length * L + 14 * px; x = side > 0 ? H.x1 : H.x0; y = H.y; top = Math.max(high, y - h / 2);
   }
-  const w = q.w / 2 + 14 * px, X = Math.max(v.x + w + 8 * px, Math.min(v.x + v.w - w - 8 * px, side ? x + side * (tail + w) : x));
-  c.translate(x, y); c.scale(open, open); c.translate(-x, -y); c.fillStyle = '#fffbe8'; c.strokeStyle = '#26262b'; c.lineWidth = 2.5 * px; c.lineJoin = 'round';
+  const w = q.w / 2 + 14 * px, X = Math.max(v.x + w + 8 * px, Math.min(v.x + v.w - w - 8 * px, side ? x + side * (tail + w) : m.mid ?? x));
+  /* (never a crumb of tiny writing: its letters are their full size from the first moment, it only comes out of the air; the lead 12-29, ENG-W6BASKET) */ c.globalAlpha *= open; const G = 0.92 + 0.08 * open; c.translate(x, y); c.scale(G, G); c.translate(-x, -y); c.fillStyle = '#fffbe8'; c.strokeStyle = '#26262b'; c.lineWidth = 2.5 * px; c.lineJoin = 'round';
   c.beginPath(); c.roundRect(X - w, top, 2 * w, h, 12 * px); c.fill(); c.stroke();
   // (its tail: down to him, or across)
   const a = 8 * px, e = 1.5 * px, tx = Math.max(X - w + 18 * px, Math.min(X + w - 18 * px, x)), ty = Math.max(top + 14 * px, Math.min(top + h - 14 * px, y)), P: Array<[number, number]> = side ? [[X - side * (w - e), ty - a], [x, y], [X - side * (w - e), ty + a]] : [[tx - a, top + h - e], [x, y], [tx + a, top + h - e]];

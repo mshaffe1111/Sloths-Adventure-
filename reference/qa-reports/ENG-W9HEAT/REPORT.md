@@ -6,11 +6,11 @@ Base: main f4ea3b3b5. Gray. In no level yet. `python3 tools/testlink/build.py --
 1. **Nobody has heard the hiss.** It is a new sound made in code (`hiss`: a small "tss" for a hot foot, a long "pssh" when he is cooled). The sound tests pass; no ear has judged it.
 2. **No real child, no real phone.** The three thumbs are programs. Speed on a phone was not measured; while he is hot he is drawn on a small canvas of his own first (one, always the same).
 3. **The fan is not a painted pose.** He sits in his painted "slump" with a leaf drawn in front. World 9's paint needs a real one: sitting, fanning, face up.
-4. The full test list was not run. Run: this piece's 15 tests, levels.test.ts (16 of 16, before the last change of three numbers in heatGround.ts), the piece, sound, hero and World 7 level tests (295 of 295, also before it), tsc, the generality check.
+4. The full test list was not run. Run on this code: see "Tests" at the bottom.
 5. A finger's play of the page knows where the shade is: it proves a thumb can do it, not that a child will.
 
 ## The rule (src/game/heatGround.ts, HEAT)
-- On hot ground he goes pink, hops from foot to foot, gets slower (from 35% on, down to 45% of his pace), and at the top sits and fans himself 1.5 s. 1.45 s running, 3 s standing; Easy 1.5 times as long. Never a heart.
+- On hot ground he goes pink, hops from foot to foot, gets slower (from 20% on, down to 40% of his pace), and at the top sits and fans himself 1.5 s. 2.3 s running, 6 s standing; Easy 1.5 times as long. He gets up cool. Sat twice and nothing cooled him between: the next cool place shimmers, once. Never a heart.
 - Shade, a puddle, ground that is not hot, water, a vine: over at once, in that step.
 - In the air he gets no hotter and has his full pace. **So a hop is the way over**, and nobody has to say so.
 - He gets up with enough left to go on: the longest stretch a level may lay costs one more rest at most.
@@ -26,21 +26,40 @@ Laid wrong, the level does not build and says why (heatFaults): no cool place in
 | | time to the door | sits down |
 |---|---|---|
 | the same ground with no heat, never stops | 31.1 s | |
-| never stops, only runs | 36.8 s | 2 |
-| hops when his feet are hot | 31.3 s | 0 |
-| late (stops 0.9 s anywhere), 6 plays | 75 to 81 s | 10 to 14 |
-| child (to and fro, stands, hops), 6 plays | 57 to 71 s | 6 to 10 |
-| Easy: never / late / child | 31 / 57 to 63 / 52 to 71 s | 0 / 0 to 3 / 1 to 6 |
+| never stops, only runs | 32.2 s | 0 |
+| hops when his feet are hot | 31.5 s | 0 |
+| late (stops 0.9 s anywhere), 6 plays | 57 to 63 s | 0 to 2 |
+| child (to and fro, stands, hops), 6 plays | 52 to 65 s | 1 to 4 |
+| Easy: never / late / child | 31 / 54 to 56 / 51 to 62 s | 0 / 0 / 0 to 2 |
 
-My first numbers let him run through it all for 0.3 s: the heat was only paint. Now running costs 6 s.
-Not one heart lost in any play. Built page, a finger on the glass, to the door: upright and sideways, Normal (51 s) and Easy (49 s); at each of about 500 to 670 looks on hot ground something cool was in the picture.
+The lead's ruling (3:27 PM): a child sat 6 to 10 times, too often. Standing time alone changed almost nothing (3 to 7 s: 5 to 10 sits): it was his slow running that sat him down, so running got longer, too. **The price: who only runs now loses 1 s to the heat, where he lost 6.** The test holds the lead's numbers (child 4, late 5).
+Not one heart lost in any play. Built page, a finger on the glass, to the door: upright and sideways, Normal and Easy (49 s; Easy before the last change of numbers); at each of about 500 to 670 looks on hot ground something cool was in the picture.
 Each cure taken out turns its test red: the slower pace, the sitting, getting up cooler, ending at once.
 
 ## World 9's list
 `src/game/direct/world9.ts`: a place for each of the ten levels' two lines, empty, so nothing in the game changes. Joining World 8's list, registry.ts will clash in two places: keep both lines.
 
-## What 9-1 to 9-9 may want more of (not built)
-- **9-6, the mud coat:** another piece saying "he is cool now". Today only a cool place, water or a vine does.
-- **9-4 and 9-9, his gaze:** hot ground that MOVES, or comes and goes. Today only shade moves; hot ground lies still.
-- **9-5, 9-9:** hot ground on a floor that moves or falls. Today only on still, level floors.
-- **9-1:** the pogo fits as it is (feet that touch for a moment hardly get hot), so the ground gives him the reason for the stick.
+## Heat and shade that come, go and move (the lead, 2:49 PM: 9-1's shade grows, 9-4's look slides, 9-6's mud and sleepers)
+`host.heat?.()` in any piece's step (heatGround.ts HeatDoor). What is said holds for ONE step; say it again each step; stop, and it is gone.
+
+| | |
+|---|---|
+| `hotNow(x0, x1, y)` | this ground is hot now; the glow is drawn here (9-4's look) |
+| `coolNow(x0, x1, y)` | shade here now, as wide as it is by now; the blue on the ground is drawn here, the crown or the sleeper by whoever says so (9-1, 9-6) |
+| `coolHim()` | nothing warms him this step (9-6's mud, 9-9's sock) |
+| `warmHim(by)` | he is this much hotter, once: 9-1's landings (the lead, 3:29 PM: a hop is the way over everywhere, but where a level's own piece says otherwise) |
+| `isHot(x, y)` | is this spot hot now, shade counted (9-1's stick) |
+| `heat`, `sits` | 0 to 1; he sits and fans himself |
+
+- Plain ground never warms him. A level with only another piece's heat lays `hot: []` in a beat.
+- `kind: 'earth'` in `cools`: soft ground where he can MAKE a shade. It is not cool and draws nothing, but it counts as a cool place in sight: 9-1's turn ("no shade is in sight") could not be laid without it. The lead: only where he can make the shade himself and has learned it. No check sees that; it is the level's own to keep.
+- **The check cannot see what is said in play.** That a cool place is in sight from 9-4's look, and that its heat never lasts, is that level's own to test.
+- Looked at on the built page, both ways up, with a stand-in that slides and one that opens. Not yet used by a real level.
+
+## Still not built
+- Hot ground laid on a floor that moves or falls (9-5, 9-9). A piece can say it with `hotNow` each step.
+
+## Tests, on this code
+- With the numbers of 3:33 PM: this piece's 21, the piece-sound and piece-hook tests, tsc, the generality check; the built page, a finger, Normal, both ways up.
+- Just before them: levels.test.ts 16 of 16; the piece, sound, hero and every direct level's tests, 767 of 767; the page on Easy.
+- Not run: the full list, the draw check, the lock.

@@ -16,6 +16,8 @@
   "src/assets/props/stage-art.webp": {"blocks": 89, "paint": "the leaf badge"},
   "src/assets/w4-43/bud-closed.webp": {"blocks": 77, "paint": "the bud's sepals"},
   "public/pwa-maskable-512x512.png": {"blocks": 72, "paint": "the leaves behind Pokey"},
+  "src/assets/w9/w9-pepper.webp": {"blocks": 78, "paint": "the two leaves on his stick (ENG-W6LEAF 2026-12-27)"},
+  "src/assets/w9/w9-canopy.webp": {"blocks": 13, "paint": "the insect's own leaf, 9-3 (ART-W6 2026-12-27)"},
   "src/assets/w4-43/pad.webp": {"blocks": 55, "paint": "the lily pad"},
   "src/assets/ui/slider-track.webp": {"blocks": 51, "paint": "the slider's green"},
   "src/assets/w4-43/leaf-open.webp": {"blocks": 45, "paint": "the open leaf"},

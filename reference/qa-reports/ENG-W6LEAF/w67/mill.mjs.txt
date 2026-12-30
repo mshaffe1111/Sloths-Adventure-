@@ -1,0 +1,34 @@
+// mill.mjs <port> <stage> <upright|sideways> <out.json> [cover]: at places of the way, wheels turned: whole frame ms; ms and screens of every main-canvas draw by site; with `cover`, what of each draw is seen
+import { createRequire } from 'node:module'; import fs from 'node:fs';
+const { chromium } = createRequire('/home/user/Sloths-Adventure-/x.js')('playwright');
+const [port, id, how, out, cover] = process.argv.slice(2), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const SPOTS = { '6-7': [['reeds', 1015, 1500], ['bank', 2560, 1500], ['pool', 4600, 1700], ['channel1', 5000 + 660 + 330, 1330], ['swings', 7800, 1170], ['roots', 8900, 1190], ['channel2', 12100, 1150], ['planks', 13800, 1000], ['door', 15300, 700]] }[id];
+const b = await chromium.launch(), ctx = await b.newContext({ viewport: how === 'upright' ? { width: 390, height: 844 } : { width: 844, height: 390 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+await ctx.route(/script\.google\.com/, (r) => r.abort()); const p = await ctx.newPage(); p.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
+await p.goto(`http://127.0.0.1:${port}/?lessons=off&layout=0`, { timeout: 200000 });
+for (let i = 0; i < 600 && !(await p.evaluate(() => typeof window.__play === 'function').catch(() => false)); i++) await sleep(300);
+for (let k = 0; k < 10; k++) { await p.evaluate((s) => window.__play(s, 1), id).catch(() => {}); await sleep(3500); if (await p.evaluate((s) => window.__engine?.()?.currentStage?.config?.id === s, id).catch(() => false)) break; }
+await sleep(3000);
+const r = await p.evaluate(({ spots, cover }) => {
+  const e = window.__engine(), c = e.ctx, P2 = CanvasRenderingContext2D.prototype; window.requestAnimationFrame = () => 0; e.isPaused = false; const W = e.currentStage.config.levelWidth, flush = () => c.getImageData(0, 0, 1, 1);
+  const put = (x, y) => Object.assign(e.player, { x, y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, health: 5 });
+  const hold = () => { if (e.lives < 9) e.lives = 9; if (e.quality !== 0) { e.quality = 0; e.resizeCanvas(); } };
+  const turned = []; for (const w of e.currentStage.wheels ?? []) { if (e.moments && !e.moments.includes(`wheel:${w.id}`)) e.moments.push(`wheel:${w.id}`); turned.push(w.id); }
+  for (let k = 0; k < 700; k++) { put(e.player.x, e.player.y); hold(); e.update(1 / 30); }
+  if (!spots) { const solid = e.platforms.filter((q) => q.type === 'solid' && q.width > 60 && !q.bed), f = (x) => solid.filter((q) => q.x <= x + 40 && q.x + q.width >= x - 40).sort((a, d) => a.y - d.y)[0]?.y ?? 1000; spots = Array.from({ length: 14 }, (_, i) => { const x = 500 + (W - 1500) * i / 13; return [`x${x | 0}`, x, f(x)]; }); }
+  const site = () => new Error().stack.split('\n').slice(3, 8).map((q) => /at (?:Object\.|_?[A-Z]\w*\.)?([\w$<>]+)/.exec(q)?.[1] ?? '?').filter((q) => q !== 'tile' && q !== 'stamp' && q !== 'drawPieces').slice(0, 3).join('<');
+  let mode = 0, n = 0, skip = -1, list = [];
+  const wrap = (k, area) => { const f = P2[k]; P2[k] = function (...a) { if (!mode || this !== c) return f.apply(this, a); const i = n++; if (mode === 1) { flush(); const t = performance.now(); f.apply(this, a); flush(); const d = performance.now() - t, m = this.getTransform(); let [x, y, w, h] = area(a, this); const X0 = Math.max(0, Math.min(m.a * x + m.c * y + m.e, m.a * (x + w) + m.c * (y + h) + m.e)), X1 = Math.min(c.canvas.width, Math.max(m.a * x + m.c * y + m.e, m.a * (x + w) + m.c * (y + h) + m.e)), Y0 = Math.max(0, Math.min(m.b * x + m.d * y + m.f, m.b * (x + w) + m.d * (y + h) + m.f)), Y1 = Math.min(c.canvas.height, Math.max(m.b * x + m.d * y + m.f, m.b * (x + w) + m.d * (y + h) + m.f)); (list[i] ??= { s: `${k === 'drawImage' ? '' : k + ' '}${site()}`, im: k === 'drawImage' ? `${a[0].width}x${a[0].height}` : '', q: this.imageSmoothingQuality, ms: 0, px: Math.max(0, X1 - X0) * Math.max(0, Y1 - Y0), at: [X0 | 0, Y0 | 0, X1 | 0, Y1 | 0] }).ms += d; return; } if (i === skip) return; return f.apply(this, a); }; };
+  wrap('drawImage', (a) => a.length === 9 ? a.slice(5) : [a[1], a[2], a[3] ?? a[0].width, a[4] ?? a[0].height]); wrap('fillRect', (a) => a); wrap('fill', () => [0, 0, 0, 0]); wrap('stroke', () => [0, 0, 0, 0]); wrap('fillText', () => [0, 0, 0, 0]);
+  const res = [];
+  for (const [name, x, y] of spots) {
+    for (let k = 0; k < 90; k++) { put(x, y); hold(); e.update(1 / 30); } put(x, y); for (let k = 0; k < 3; k++) e.render();
+    const ts = []; for (let k = 0; k < 15; k++) { flush(); const t = performance.now(); e.render(); flush(); ts.push(performance.now() - t); } ts.sort((a, d) => a - d);
+    list = []; mode = 1; const T = 6; for (let k = 0; k < T; k++) { n = 0; e.render(); } mode = 0; const draws = list.map((q) => ({ ...q, ms: +(q.ms / T).toFixed(3), scr: +(q.px / c.canvas.width / c.canvas.height).toFixed(3) }));
+    if (cover) { mode = 2; const all = () => { n = 0; e.render(); return new Uint32Array(c.getImageData(0, 0, c.canvas.width, c.canvas.height).data.buffer); }; skip = -1; const A = all(), A2 = all(); let nz = 0; for (let j = 0; j < A.length; j++) if (A[j] !== A2[j]) nz++; draws.noise = nz;
+      draws.forEach((q, i) => { if (q.ms < 0.12) return; skip = i; const Z = all(); let v = 0; for (let j = 0; j < A.length; j++) if (A[j] !== Z[j]) v++; q.seen = +(v / A.length).toFixed(3); }); skip = -1; mode = 0; res.push({ name, noise: nz, ms: +ts[7].toFixed(1), y: e.cameraY ?? e.camera?.y, draws }); }
+    else res.push({ name, ms: +ts[7].toFixed(1), draws });
+  }
+  return { turned, res, url: c.canvas.width + 'x' + c.canvas.height };
+}, { spots: SPOTS, cover });
+fs.writeFileSync(out, JSON.stringify(r)); console.log(r.turned.join(), r.url, r.res.map((q) => `${q.name} ${q.ms} (${q.draws.reduce((a, d) => a + d.ms, 0).toFixed(1)} in ${q.draws.length}${q.noise !== undefined ? ' noise ' + q.noise : ''})`).join(' | ')); await b.close();

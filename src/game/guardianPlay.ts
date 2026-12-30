@@ -36,8 +36,8 @@ export function guardianPlay(id: string, lay: (s: Setting) => DirectLayout, sett
   if (!cast.knows) throw new Error(`the cast '${g.row.cast}' does not say what one does who knows it (GuardianCast.knows)`);
   if (from) q.resume((sim.e as unknown as { pieceHost: Parameters<GuardianPiece['resume']>[0] }).pieceHost, [from]);
   let s = (h.seed ?? 1) * 7919; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; rnd();
-  const key = (d: GuardDoes) => `${d.goes ?? 0}${+!!d.off}${+!!d.punch}${+!!d.holds}`, line: Array<{ at: number; d: GuardDoes }> = [];
-  let now: GuardDoes = {}, was = '', hit = -9, hop = 0, hold = 0, keeps = 0, again = -1; const words: string[] = [];
+  const key = (d: GuardDoes) => `${d.goes ?? 0}${+!!d.off}${+!!d.punch}${+!!d.pull}${+!!d.ducks}${+!!d.holds}`, line: Array<{ at: number; d: GuardDoes }> = [];
+  let now: GuardDoes = {}, was = '', hit = -9, pulled = -9, hop = 0, hold = 0, keeps = 0, again = -1; const words: string[] = [];
   let t = 0; for (; t < (o.most ?? 240) && g.part !== 'over' && !(o.one && (g.i !== from || g.part === 'end' || g.part === 'seam')); t += 1 / 30) {
     const him: GuardHim = { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: true, pushes: 0 }, d = h.only ?? cast.knows(g, him), k = key(d);
     // (what is right has turned: he does it, late; now and then he has not seen it, and later still)
@@ -52,6 +52,8 @@ export function guardianPlay(id: string, lay: (s: Setting) => DirectLayout, sett
     // (flicked up, and the thumb stays there till he is down again: one thing, not two. ENG-W5G)
     if (keeps && !p.grounded) keeps = 2; if (p.grounded && (keeps === 2 || (keeps && !hop))) keeps = 0; if (now.holds || (keeps && hop < 4)) pad = { ...pad, jump: true };
     if (now.punch && t - hit > 0.5) { hit = t; pad = { ...pad, punch: true }; }
+    if (now.pull && d.pull && p.grounded && t - pulled > 0.35) { pulled = t; pad = { ...pad, down: true }; } // (ENG-W6BASKET)
+    if (now.ducks && p.grounded) pad = { down: true }; // (ENG-W5F)
     glass(!!(pad.left || pad.right || pad.jump) || !!h.rests || (!now.off && !!now.goes));
     sim.frame(pad); if (g.word && words.at(-1) !== g.word.word.text) words.push(g.word.word.text); o.watch?.(sim, q, pad);
   }

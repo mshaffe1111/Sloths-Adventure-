@@ -140,12 +140,12 @@ export const STAGE_LINES: Record<string, string> = {
   // World 9 · Volcanic Jungle
   '9-1': 'The air tastes like pepper out here. I sneezed twice and kept going. Sneezing is the fastest thing I do.',
   '9-2': 'Climbed a tower by breaking its ceilings. Every hole let the heat up after me. Somebody up there keeps one window open.',
-  '9-3': "Swung over rock that glowed from underneath. I've never been so keen to get to the next vine.",
-  '9-4': 'He said visitor, then he said intruder. I stayed out of sight and tried to be the first one.',
+  '9-3': 'Ran along branches that burn from the inside. The longest one had legs, and a face. She let me walk over her anyway.',
+  '9-4': 'Somebody threw hot coals at me until every lamp was lit. The mat says WELCOME. It also says GO AWAY.',
   '9-5': 'Opened my leaf over the vents and the hot air carried me up. Nice to be carried, for once.',
   '9-6': 'Cleared the hunters off the ash fields. Everything here is gray, including them, and eventually me.',
   '9-7': 'Climbed the lava steps. Cooled, they told me. I checked every one with a claw first. That took a while.',
-  '9-8': "Picked up the thread Pell keeps dropping. He's sewing the seam shut, very badly. I think it's on purpose.",
+  '9-8': "Followed Pell's thread up a tower. Something small did everything I did, a breath behind me. Good company.",
   '9-9': "Fought through the Drake's hoard. Gold everywhere, and not one teacup. I think that's what he's missing.",
   '9-10': 'He lost his place in his own speech. I helped him find it. Then I put his fire out.',
   // World 10 · Stormy Highlands Fortress

@@ -98,7 +98,7 @@ interface WorldWay {
   each?: true;
 }
 
-const dot = (at: WayAt, text: string): StageWay => ({ at, who: 'Dot', text });
+const dot = (at: WayAt | WayBox, text: string): StageWay => ({ at, who: 'Dot', text });
 const pokey = (at: WayAt, text: string): StageWay => ({ at, who: 'Pokey', text });
 const petal = (at: WayAt | WayBox, text: string): StageWay => ({ at, who: 'Petal', text });
 const flicker = (at: WayAt, text: string): StageWay => ({ at, who: 'Flicker', text });
@@ -301,13 +301,14 @@ export const WAYSIDE: Record<number, WorldWay> = {
     stages: {
       // (on the balcony of the climb's rest, both settings, out of the heat: directLevel92.test.ts holds the balcony there)
       2: { at: { x0: 300, x1: 656, y0: 4415, y1: 4505 }, who: 'Dot', text: 'I\'m a small bird. That was a large oven. Write that down.' },
-      3: pokey('half', 'It\'s so hot Dot has stopped glowing and started sweating. I didn\'t know birds could do that.'),
-      4: dot('start', 'When he says "Visitor," don\'t answer. When he says "Intruder," really don\'t answer.'),
+      // (9-3 is hand-made, direct/level93.ts: said on the ground after his first ride on her)
+      3: dot({ x0: 7446, x1: 7772, y0: 760, y1: 760 }, 'That branch blinked. I\'m a bird. I know branches.'),
+      // (4: none. 9-4 is hand-made, direct/level94.ts: nobody there says "Visitor" now, and Dot speaks only to who is lost, WORDS_94)
       // (she mothers him, and catches herself: the confession at the foot of the mountain explains it)
       5: dot('start', 'Leaf up, I didn\'t raise you to wobble. I didn\'t raise you.'),
       6: dot('half', 'I\'m not touching the pouch. Look. Hands off. Wings off. I\'m a bird.'),
       7: pokey('half', 'It\'s boiling out, and I\'d still wear Meeca\'s scarf. All of it. Right now.'),
-      8: dot('half', 'More thread. Either the lieutenant is very careless, or he wants us to find him.'),
+      // (8, Pell's Thread: nobody says a word in it, direct/level98.ts)
       9: talk(
         dot('start', 'Plan for the Drake: you say something dry, I panic, he gets confused. It\'s worked eight times.'),
         ['Flicker', 'What do I do?'],

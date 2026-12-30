@@ -13,6 +13,7 @@ export const SKY = {
   /** her back: half of what bears him, and half of what is drawn of her (px) */ back: 100, wing: 128, /** staring up at him she drifts under him, so fast (px/s), once two dives have not brought him down on her */ drifts: 110,
   /** she sinks so far with him on her (px; round by round), in so long (s), and then she tips him off */ storey: [42, 30, 0], /** her very first dive is at nobody: so far beside him (px) */ nobody: 210, rides: 1.5, /** she tips over backward so far (rad), and he slides to her tail, so far from her middle; and wherever he came down on her, he ends up so far behind it, at the back of her neck: not on her face (px) */ tilts: 0.24, tail: 92, behind: 36, /** the last landing of round two: she only looks at him (s) */ stares: 2.3, tips: { up: 300, off: 300, /** and nobody sits on her again for so long (s): tipped off he came down on her once more, and it counted twice */ shy: 1.8 },
   /** half of a column of wind, and half of her shadow (px) */ lane: 110, shadow: 74, /** and it draws him to its middle (1/s), till his thumb has pushed outward for so long (s): then it lets go, and helps him out (px/s) */ draws: 3.6, lets: 0.15, helps: 170, /** who comes into it running is caught all the same: only after so long in it does a thumb count that was down before (s) */ caught: 0.5,
+  /** no wind brings the middle of him nearer to a wall than this (px) */ wall: 22,
   /** he comes up under her: her belly is so far under her back (px); he is knocked down (px/s), and no wind has him for so long (s) */ belly: 66, /** and half of that is so wide (px) */ body: 78, knocks: { down: 240, off: 0.6 }, /** his height (px) */ tall: 89,
   /** the wind reaches so far over her back (px) */ over: 105, /** and so far a leaf carries him from there down to her (px) */ glides: 270,
   /** on the ground she sits like a hen: her back is so high (px) */ sits: 58,
@@ -164,7 +165,7 @@ export class SkyRound implements GuardRound {
   places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean {
     const S = this.S, r = S.rider; if (S.thrown) { S.thrown = 0; p.vy = -SKY.tips.up; p.vx = (p.x < S.mid ? 1 : -1) * SKY.tips.off; p.grounded = false; return true; }
     if (S.knocked) { S.knocked = false; p.vy = SKY.knocks.down; p.grounded = false; return true; }
-    if (!r) { const w = p.grounded ? undefined : S.within(p.x, S.R.floor - p.y); if (w) p.x += S.out.t > 0 ? (S.out.t >= SKY.lets ? S.out.d * SKY.helps * this.dt : 0) : (w.x - p.x) * Math.min(1, SKY.draws * this.dt); return false; }
+    if (!r) { const w = p.grounded ? undefined : S.within(p.x, S.R.floor - p.y); if (w) { const by = S.out.t > 0 ? (S.out.t >= SKY.lets ? S.out.d * SKY.helps * this.dt : 0) : (w.x - p.x) * Math.min(1, SKY.draws * this.dt); p.x = by > 0 ? Math.max(p.x, Math.min(S.R.x1 - SKY.wall, p.x + by)) : Math.min(p.x, Math.max(S.R.x0 + SKY.wall, p.x + by)); /* (never through the wall: it blew him out behind the cliff) */ }; return false; }
     p.x = S.x + r.dx * Math.cos(S.tilt); p.y = S.R.floor - S.h + r.dx * Math.sin(S.tilt) + Math.max(0, Math.abs(r.dx) - 40) * 0.2; /* (her back goes down under him, and his feet with it) */ p.vx = 0; p.vy = 0; p.grounded = true; return true;
   }
 }

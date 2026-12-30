@@ -4,13 +4,13 @@
  * Many builders write in this file at once: put your two lines in the place of your own two notes and leave every other line as it is, and no two of you ever clash.
  */
 import type { DirectLevel } from './lay.ts';
-// (9-1's import)
+import { LEVEL_91 } from './level91.ts'; // (ENG-W6LEAF)
 
 import { LEVEL_92 } from './level92.ts'; // (ENG-W5G)
 
-// (9-3's import)
 
-// (9-4's import)
+import { LEVEL_93_REAL } from './level93.ts'; // (ENG-W9FIRE)
+import { LEVEL_94_REAL } from './level94.ts'; // (ENG-W9FIRE)
 
 // (9-5's import)
 
@@ -18,20 +18,21 @@ import { LEVEL_92 } from './level92.ts'; // (ENG-W5G)
 
 // (9-7's import)
 
-// (9-8's import)
+import { LEVEL_98 } from './level98.ts';
 
 // (9-9's import)
 
 // (9-10's import)
 
 export const WORLD_9: readonly DirectLevel[] = [
-  // (9-1: LEVEL_91, here)
+  LEVEL_91,
 
   LEVEL_92,
 
-  // (9-3: LEVEL_93, here)
 
-  // (9-4: LEVEL_94, here)
+  LEVEL_93_REAL,
+
+  LEVEL_94_REAL,
 
   // (9-5: LEVEL_95, here)
 
@@ -39,7 +40,7 @@ export const WORLD_9: readonly DirectLevel[] = [
 
   // (9-7: LEVEL_97, here)
 
-  // (9-8: LEVEL_98, here)
+  LEVEL_98,
 
   // (9-9: LEVEL_99, here)
 

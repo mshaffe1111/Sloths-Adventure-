@@ -1,6 +1,6 @@
 /**
  * riseBoot — 9-2 FOR THE DRAW CHECK (ART-W6): the check sets him down on a floor, and there no hole is open, nothing blows and the ocelot is not there: it would count an empty shaft. With this the two floors he stands between have a hole in one
- * line that blows, the four under them one each, and the ocelot sits in the roof over him; in the last chimney the fire burns: PERF_BOOT=/tools/engine/riseBoot.ts PERF_SPOT_AT=$(npx tsx tools/engine/riseBoot.ts) DRAWCHECK_SCENARIOS=9-92 node tools/perf/drawcheck.mjs
+ * line that blows, the four under them one each, and the ocelot sits in the roof over him; in the last chimney the fire burns: PERF_BOOT=/tools/engine/riseBoot.ts PERF_SPOT_AT=$(npx tsx tools/engine/riseBoot.ts) DRAWCHECK_SCENARIOS=9-52 node tools/perf/drawcheck.mjs
  */
 import { riseLayout } from '../../src/game/direct/riseHarness.ts';
 import { riseYs } from '../../src/game/riseHeat.ts';

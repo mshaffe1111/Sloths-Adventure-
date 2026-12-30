@@ -18,6 +18,8 @@
  *
  * Pure: no engine, no drawing. Floors are counted from the ground, 0, up; `holes[f]` is the column of floor f's hole, or -1.
  */
+/** how the hot ground feels here: as 9-2 was built and played (12-25 to 12-28). The hot ground's own numbers were made gentler for 9-1's long ways (heatGround.ts HEAT); his ways here are a few steps, and he would never sit down */
+export const RISE_HEAT: import('./heatGround.ts').HeatFeel = { run: 1.45, stand: 3, hops: 0.25, slow: 0.35, least: 0.45, up: 0.3 };
 export const RISE = {
   /** a cell of crust, the hole in it, how thick (px): ceilingStone.ts CEIL's own, whose edges and paws these are */
   w: 140, hole: 120, thick: 30,

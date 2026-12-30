@@ -10,9 +10,9 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Platform } from '../types.ts';
 import { PHYS } from '../physics.ts';
 import { CEIL, holdUnder, newPaws, pawsOn, slabsOf, type CeilingStone, type Paws } from '../ceilingStone.ts';
-import { ASK, JAWS, LEDGE, BREATH, BRISK, breathAt, fillOf, FLARE, TRIES, breakAt, breaks, CHICK, COPY, SLIP, FIRST, HEAL, healsAt, hiddenIn, noMiddle, stepHeal, warmAgain, WALL_W, warmed, fullOf, GIFT, giftYs, heatAt, linesOf, newRise, openAt, RISE, SEAT, riseV, lineFor, sectionOf, noThree, overIt, riseYs, stepRise, type RiseRow, type RiseRun } from '../riseHeat.ts';
+import { ASK, JAWS, LEDGE, BREATH, BRISK, breathAt, fillOf, FLARE, TRIES, breakAt, breaks, CHICK, COPY, SLIP, FIRST, HEAL, healsAt, hiddenIn, noMiddle, stepHeal, warmAgain, WALL_W, warmed, fullOf, GIFT, giftYs, heatAt, linesOf, newRise, openAt, RISE, RISE_HEAT, SEAT, riseV, lineFor, sectionOf, noThree, overIt, riseYs, stepRise, type RiseRow, type RiseRun } from '../riseHeat.ts';
 import { HEAT, newHeatRun, paceOf, stepHeat, type HeatRun } from '../heatGround.ts';
-import { askHeat, drawHotHim, drawSteam, drawStoryPose, hotFoot, warmHeat } from '../heatArt.ts';
+import { askHeat, drawHotHim, drawFootSteam, drawSteam, drawStoryPose, hotFoot, warmHeat } from '../heatArt.ts';
 import { heroStill } from '../heroSprite.ts';
 import { drawSeatLight } from '../riseSeat.ts';
 import { drawCollectible } from '../vectorArt.ts';
@@ -73,7 +73,7 @@ export class RisePiece implements StagePiece {
   private bits: Bit[] = [];
   private puffs: Array<{ x: number; y: number; t: number; seen?: boolean; down?: true }> = [];
   /** how hot he is (heatGround.ts), and since when the holes blow (s) */
-  heat: HeatRun = newHeatRun(); hot = false; private blown = 0; private foot = -1;
+  heat: HeatRun = newHeatRun(RISE_HEAT); hot = false; private blown = 0; private foot = -1;
   /** lifts that fell short of the roof he is under */
   private knockedAt = -9;
   private short = 0; private under = -1;
@@ -484,7 +484,7 @@ export class RisePiece implements StagePiece {
     const ev = stepHeat(this.heat, dt, { hot: this.hot, cool: p.grounded && !this.hot, runs: Math.abs(p.vx) > HEAT.runs }, host.easy);
     if (ev === 'cooled') sound.playHiss(1);
     if (ev === 'sits') { p.vx = 0; sound.playLand(0.5); this.say(host, 'sits', f, c); this.miss(1); }
-    if (this.hot && this.heat.heat >= HEAT.hops && this.heat.sits <= 0) { const k = hotFoot(this.heat.heat, host.t).foot; if (k !== this.foot && this.foot >= 0) sound.playHiss(0); this.foot = k; } else this.foot = -1;
+    if (this.hot && this.heat.heat >= RISE_HEAT.hops && this.heat.sits <= 0) { const k = hotFoot(this.heat.heat, host.t, RISE_HEAT.slow).foot; if (k !== this.foot && this.foot >= 0) sound.playHiss(0); this.foot = k; } else this.foot = -1;
   }
   /** out, and down on the roof: he stands and sees who comes up after him, about a second */
   private sees = false; private roofed = false; private seen = false;
@@ -704,7 +704,7 @@ if (this.thrown) {
       return;
     }
   }
-  respawn() { this.net = null; this.lets = null; this.flare = null; this.blew = 0; this.slip = null; this.ask = null; this.was = null; this.heat = newHeatRun(); this.stood = -Infinity; this.thrown = false; this.paws = this.ys.map(newPaws); this.place(); }
+  respawn() { this.net = null; this.lets = null; this.flare = null; this.blew = 0; this.slip = null; this.ask = null; this.was = null; this.heat = newHeatRun(RISE_HEAT); this.stood = -Infinity; this.thrown = false; this.paws = this.ys.map(newPaws); this.place(); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, p = host.player, q = this.cat;
@@ -721,7 +721,7 @@ if (this.thrown) {
       ctx.save(); if (this.squash > 0) { ctx.translate(q.x, q.y); ctx.scale(1 + 0.22 * this.squash, 1 - 0.34 * this.squash); ctx.translate(-q.x, -q.y); } drawCat(ctx, q, RISE.sticks, host.t, this.catOn !== undefined && this.run.holes[this.catOn] === q.c); ctx.restore();
       return;
     }
-    drawBits(ctx, this.bits); drawSteam(ctx, p, this.heat, this.hot, host.t);
+    drawBits(ctx, this.bits); drawFootSteam(ctx, p, this.heat, this.hot, host.t); drawSteam(ctx, p, this.heat, host.t); /* (the steam at his feet and what is over him are two since 9-1: heatArt.ts) */
     if (this.ask && this.ask.f >= 0) drawAsk(ctx, this.ask, this.midX(this.ask.c), this.ys[this.ask.roof], this.ys[this.ask.f], host.t, this.ys.flatMap((y, f) => (f > this.at && f <= this.ask!.roof && !openAt(this.run, f, this.ask!.c) ? [[y, this.ys[f - 1]] as const] : [])));
     if (this.first && this.first.t > 0) drawAnswer(ctx, this.first, host.t);
     if (this.cheers < 1) drawCheer(ctx, p, this.cheers);

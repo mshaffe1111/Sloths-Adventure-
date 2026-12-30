@@ -23,7 +23,7 @@ test('World 8: a word of its own for every level laid by hand, and for no other:
   assert.equal(new Set(mine.map((l) => l.map!.word)).size, mine.length);
 });
 test('World 9 the same: every level laid by hand has its own word, no other has one, none twice, 14 letters at the most, each with a painted icon', () => {
-  const w = levels.filter((l) => l.worldIndex === 9), mine = w.filter((l) => DIRECT_LEVELS[l.id]); assert.ok(mine.some((l) => l.id === '9-2')); assert.deepEqual(w.filter((l) => l.map).map((l) => l.id), mine.map((l) => l.id));
+  const w = levels.filter((l) => l.worldIndex === 9), mine = w.filter((l) => DIRECT_LEVELS[l.id]); assert.ok(['9-2', '9-3', '9-4', '9-8'].every((id) => mine.some((l) => l.id === id))); assert.deepEqual(w.filter((l) => l.map).map((l) => l.id), mine.map((l) => l.id));
   for (const l of mine) { const { word, icon } = l.map!; assert.ok(word.length <= 14 && !/sprint|race|\brun/i.test(word), `${l.id}: ${word}`); assert.ok((PAINTED_NAMES as readonly string[]).includes(icon) && icon !== 'sprint', `${l.id}: ${icon}`); }
   assert.equal(new Set(mine.map((l) => l.map!.word)).size, mine.length);
 });

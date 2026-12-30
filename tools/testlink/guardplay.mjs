@@ -31,7 +31,7 @@ const look = () => {
   // (nothing moves: his place, the count and every number the round holds are as they were)
   const flat = (o, n = 0) => (o && typeof o === 'object' && n < 3 ? Object.entries(o).filter(([a]) => !['t', 'log', 'R', 'n', 'row'].includes(a)).map(([, v]) => flat(v, n + 1)).join() : typeof o === 'number' ? Math.round(o / 6) : typeof o === 'function' ? '' : String(o)), key = `${Math.round(p.x / 6)} ${Math.round(p.y / 6)} ${g.part} ${g.i} ${g.have} ${flat(g.round)}`;
   if (key !== R.key) { R.key = key; R.since = e.gameTime; } R.dull = Math.max(R.dull, e.gameTime - R.since); R.least = Math.min(R.least, k); { const m = `${g.i + 1} ${g.rounds[0].S?.mode ?? g.part}`; const q2 = ((R.sizes ??= {})[m] ??= []); q2.push(Math.round(79 * k)); }
-  return { t: e.gameTime, run: e.gameTime - R.t0, part: g.part, i: g.i, hp: p.hp, goes: d.goes ?? 0, jump: !!d.jump, punch: !!d.punch, holds: !!d.holds, up: !p.grounded, still: e.gameTime - R.since, dull: R.dull, least: R.least, sizes: R.sizes, misses: g.count.map((c) => c.misses).join('/'), given: g.count.filter((c) => c.given).length };
+  return { t: e.gameTime, run: e.gameTime - R.t0, part: g.part, i: g.i, hp: p.hp, goes: d.goes ?? 0, jump: !!d.jump, punch: !!d.punch, holds: !!d.holds, pull: !!d.pull, up: !p.grounded, still: e.gameTime - R.since, dull: R.dull, least: R.least, sizes: R.sizes, misses: g.count.map((c) => c.misses).join('/'), given: g.count.filter((c) => c.given).length };
 };
 const play = async (name, way) => {
   const [width, height] = way === 'upright' ? [short, long] : [long, short], ctx = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true, deviceScaleFactor: process.argv.includes('sharp') ? 2 : 1 }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), errors = [], P = PEOPLE[name];
@@ -43,7 +43,7 @@ const play = async (name, way) => {
   const L = { x: width * 0.28, y: height * 0.78 }, A = { x: width * 0.7, y: height * 0.72 }; let down = 0;
   const steer = async (d) => { if (d === down) return; if (down) await send('touchEnd'); down = d; if (d) { await send('touchStart', L.x, L.y); await send('touchMove', L.x + d * 24, L.y); await send('touchMove', L.x + d * 52, L.y); } };
   const tap = async () => { await steer(0); await send('touchStart', A.x, A.y); if (P.slips) { const a = rnd() * 2 * Math.PI, far = P.slips * rnd(), ms = 200 + 150 * rnd(); for (let i = 1; i <= 4; i++) { await wait(ms / 4 - 8); await send('touchMove', A.x + (Math.cos(a) * far * i) / 4, A.y + (Math.sin(a) * far * i) / 4); } } else await wait(60); await send('touchEnd'); };
-  const flick = async () => { await steer(0); await send('touchStart', A.x, A.y); for (const u of [22, 52, 88]) { await wait(12); await send('touchMove', A.x, A.y - u); } await wait(70); await send('touchEnd'); };
+  const flick = async (way = 1) => { await steer(0); await send('touchStart', A.x, A.y); for (const u of [22, 52, 88]) { await wait(12); await send('touchMove', A.x, A.y - u * way); } await wait(70); await send('touchEnd'); };
   // (the leaf, ENG-W5G: a flick up, and the same thumb stays up there and leans where he wants to go, till he is down; `held`: which way, or null)
   let held = null; const lets = async () => { if (held === null) return; held = null; await send('touchEnd'); };
   const leaf = async (d) => { if (held === d) return; if (held === null) { await steer(0); await wait(20); await send('touchStart', A.x - 90, A.y); if (P.slips) { const a = rnd() * 2 * Math.PI, far = P.slips * rnd(); await send('touchMove', A.x - 90 + Math.cos(a) * far, A.y + Math.sin(a) * far); await wait(15); } } for (const u of [0.25, 0.5, 0.75, 1]) await send('touchMove', A.x - 90 + d * 72 * u, A.y - 80 * u); held = d; };
@@ -52,7 +52,7 @@ const play = async (name, way) => {
     q = await page.evaluate(look); if (q.part === 'over') { home = true; break; }
     if (P.blind) { await steer(1); if (q.run > blindAt) { blindAt = q.run + 1.5 + 2.5 * rnd(); await (rnd() < 0.7 ? tap() : flick()); } }
     else {
-      const want = `${q.goes} ${q.jump} ${q.punch} ${q.holds}`; if (want !== was) { was = want; due.push({ at: q.t + Math.max(0.05, P.late + (P.wobble ?? 0) * (rnd() + rnd() - 1) * 2) + (rnd() < (P.wrong ?? 0) ? 0.7 : 0), d: { goes: q.goes, jump: q.jump, punch: q.punch, holds: q.holds } }); }
+      const want = `${q.goes} ${q.jump} ${q.punch} ${q.holds} ${q.pull}`; if (want !== was) { was = want; due.push({ at: q.t + Math.max(0.05, P.late + (P.wobble ?? 0) * (rnd() + rnd() - 1) * 2) + (rnd() < (P.wrong ?? 0) ? 0.7 : 0), d: { goes: q.goes, jump: q.jump, punch: q.punch, holds: q.holds, pull: q.pull } }); }
       while (due.length && due[0].at <= q.t) now = due.shift().d;
       if (held !== null && !q.up && q.t - acted > 0.3) await lets();
       if ((held !== null && q.up) || (now.holds && q.up)) { await leaf(now.goes); await wait(12); continue; }
@@ -61,6 +61,8 @@ const play = async (name, way) => {
       await steer(now.goes && q.goes && now.goes !== q.goes ? 0 : now.goes);
       // (a hop with something in it: the one thing he does without waiting to see)
       if (now.jump && q.jump && !q.up && q.t - acted > 0.9) { acted = q.t; await flick(); await wait(40); const u = await page.evaluate(look); if (u.punch) await tap(); if (P.twice) { await wait(P.twice * 1000); await flick(); } }
+      // (a pull down: 5-10's tables)
+      else if (now.pull && q.pull && !q.up && q.t - acted > 0.45) { acted = q.t; await flick(-1); }
       else if (((now.punch && q.punch) || (P.bored && q.still > P.bored)) && !now.goes && q.t - acted > 0.7) { acted = q.t; await tap(); }
     }
     if (every && Date.now() - t0 > k * every * 1000) await page.screenshot({ path: path.join(out, `${name}-${way}${easy ? '-easy' : ''}-${String(k++).padStart(3, '0')}.jpg`), type: 'jpeg', quality: 82 });

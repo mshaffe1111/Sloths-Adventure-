@@ -1,0 +1,34 @@
+upright  stands: tap, 120 ms, no move                   (truly 167 ms) hop: 0 of 6
+upright  stands: tap, 200 ms, no move                   (truly 242 ms) hop: 0 of 6
+upright  stands: swipe up 76 px in 80 ms, stays         (truly 67 ms) hop: 6 of 6, 0.14 s (0.13 to 0.15) · hop from its first move: 6 of 6, 0.08 s (0.07 to 0.08) · first bounce: 6 of 6, 0.87 s (0.85 to 0.87)
+upright  stands: swipe up 76 px in 200 ms, stays        (truly 151 ms) hop: 6 of 6, 0.16 s (0.14 to 0.18) · hop from its first move: 6 of 6, 0.07 s (0.06 to 0.08) · first bounce: 6 of 6, 0.90 s (0.87 to 0.90)
+upright  stands: swipe up 76 px in 350 ms, stays        (truly 267 ms) hop: 6 of 6, 0.22 s (0.19 to 0.25) · hop from its first move: 6 of 6, 0.11 s (0.05 to 0.13) · first bounce: 6 of 6, 0.93 s (0.92 to 0.98)
+upright  stands: swipe up 76 px in 500 ms, stays        (truly 383 ms) hop: 6 of 6, 0.34 s (0.33 to 0.46) · hop from its first move: 6 of 6, 0.19 s (0.17 to 0.30) · first bounce: 6 of 6, 1.07 s (1.06 to 1.20)
+upright  stands: swipe up 25 px in 200 ms, stays        (truly 77 ms) hop: 0 of 6 · hop from its first move: 0 of 6 · first bounce: 0 of 6
+upright  rides: thumb there, slides 40 px right in 60 ms (truly 36 ms) path: 6 of 6, 0.06 s (0.05 to 0.09)
+upright  rides: thumb there, slides 40 px right in 400 ms (truly 350 ms) path: 6 of 6, 0.28 s (0.27 to 0.30)
+upright  rides: thumb there, slides 22 px right in 200 ms (truly 183 ms) path: 0 of 6
+upright  rides: lifts, down again 150 ms later to the right (truly 37 ms) path: 6 of 6, 0.04 s (0.03 to 0.04)
+upright  rides: pulls down 44 px in 55 ms               (truly 33 ms) pull: 6 of 6, 0.06 s (0.04 to 0.09)
+upright  rides: pulls down 44 px in 150 ms              (truly 132 ms) pull: 6 of 6, 0.10 s (0.09 to 0.11)
+upright  rides: pulls down 44 px in 250 ms              (truly 221 ms) pull: 6 of 6, 0.17 s (0.15 to 0.17)
+upright  rides: pulls down 44 px in 400 ms              (truly 349 ms) pull: 6 of 6, 0.33 s (0.33 to 0.35)
+upright  rides: pulls down 70 px in 400 ms              (truly 365 ms) pull: 6 of 6, 0.13 s (0.12 to 0.15)
+upright  stands: pulls down 44 px in 150 ms, thumb new  (truly 81 ms) goes up: 6 of 6, 0.16 s (0.13 to 0.17)
+sideways stands: tap, 120 ms, no move                   (truly 162 ms) hop: 0 of 6
+sideways stands: tap, 200 ms, no move                   (truly 277 ms) hop: 0 of 6
+sideways stands: swipe up 76 px in 80 ms, stays         (truly 70 ms) hop: 6 of 6, 0.14 s (0.10 to 0.15) · hop from its first move: 6 of 6, 0.07 s (0.03 to 0.09) · first bounce: 6 of 6, 0.88 s (0.85 to 0.93)
+sideways stands: swipe up 76 px in 200 ms, stays        (truly 165 ms) hop: 6 of 6, 0.19 s (0.14 to 0.19) · hop from its first move: 6 of 6, 0.07 s (0.03 to 0.08) · first bounce: 6 of 6, 0.92 s (0.88 to 0.93)
+sideways stands: swipe up 76 px in 350 ms, stays        (truly 268 ms) hop: 6 of 6, 0.23 s (0.21 to 0.27) · hop from its first move: 6 of 6, 0.09 s (0.06 to 0.14) · first bounce: 6 of 6, 0.96 s (0.93 to 1.00)
+sideways stands: swipe up 76 px in 500 ms, stays        (truly 376 ms) hop: 6 of 6, 0.34 s (0.29 to 0.34) · hop from its first move: 6 of 6, 0.17 s (0.05 to 0.18) · first bounce: 6 of 6, 1.06 s (0.99 to 1.09)
+sideways stands: swipe up 25 px in 200 ms, stays        (truly 108 ms) hop: 0 of 6 · hop from its first move: 0 of 6 · first bounce: 0 of 6
+sideways rides: thumb there, slides 40 px right in 60 ms (truly 30 ms) path: 6 of 6, 0.06 s (0.04 to 0.07)
+sideways rides: thumb there, slides 40 px right in 400 ms (truly 357 ms) path: 6 of 6, 0.30 s (0.20 to 0.30)
+sideways rides: thumb there, slides 22 px right in 200 ms (truly 200 ms) path: 0 of 6
+sideways rides: lifts, down again 150 ms later to the right (truly 36 ms) path: 6 of 6, 0.04 s (0.02 to 0.05)
+sideways rides: pulls down 44 px in 55 ms               (truly 34 ms) pull: 6 of 6, 0.07 s (0.03 to 0.08)
+sideways rides: pulls down 44 px in 150 ms              (truly 149 ms) pull: 6 of 6, 0.12 s (0.09 to 0.12)
+sideways rides: pulls down 44 px in 250 ms              (truly 225 ms) pull: 6 of 6, 0.16 s (0.11 to 0.19)
+sideways rides: pulls down 44 px in 400 ms              (truly 363 ms) pull: 6 of 6, 0.34 s (0.33 to 0.35)
+sideways rides: pulls down 70 px in 400 ms              (truly 351 ms) pull: 6 of 6, 0.15 s (0.09 to 0.18)
+sideways stands: pulls down 44 px in 150 ms, thumb new  (truly 80 ms) goes up: 6 of 6, 0.14 s (0.13 to 0.16)
