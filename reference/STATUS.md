@@ -25,6 +25,17 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**3:20 PM, Wed 12-30, lane look.**
+- **0.10.30:** run 52804814550 still 20 of 20 queued. REL-52's own list 737 of 1,501, 0 red, about 6:45 PM.
+- **THE JOIN is not frozen yet, about 4:00 PM.** Newest b31401713afeb360b277c2d9f70b7599474b6ed0 (t-eng-w5h). REL-52's camera find is cured at the piece (0a58a76833: 108 of 108 the same, 316 of 316 other live runs the same); pictures of 9-1 to 9-4 and 9-8 on both heads: as passed.
+  - REDS of the tests that walk over every level, each cured in the level: 9-6 quick hand 119.6 s (ENG-W9HEAT, 3:50 PM: the big one comes after his mud); 9-7's flags (ENG-STEPFOOT); 9-9's three (ENG-W6MUD, done: 0792e6440a2356d0007d65b0fd3f1178b9b133bd); easyMode (ENG-W5H).
+  - RULINGS: 9-7 goes on the riddle list (typical 120 s in EVERY run, quick 90 s); 1-9 has two animals fewer on EASY only, the bar of 70 stays; one bounce of the stick is enough in 9-9; the Naturalist medal at 51.
+  - MY PLAYS on 49046f165a: 9-5 child upright 210 s no heart, child sideways 253 s two hearts, late sideways 145 s none. DIRECT-62 says YES to 9-5, SCOUT-W7 YES to 9-9.
+- **3-10 cat:** NO to 9aba7ac7fe: the body is made of two cats (running head loose, five legs, neck seams). ART-W6 paints, ENG-W6HERD the code; one sheet of ALL frames enlarged about 4 PM. DIRECT-62 plays the fight cold.
+- **9-10:** gold stones need a rim against the yellow lava, then the real level about 6 PM.
+- **Matt** (asked again 3:13 PM about book, journal, menus): answered; his "push" for the second release is also his yes to the 34 stories; do not ask again. Open question to him: World 6's boss.
+- **After the hash:** 9-1's first screen, a 2 to 3 px edge (groundPaint.ts drawLip); 9-7's tree 28 too narrow; 9-5: the lump that takes the last heart unseen; handMade: one planted rope at a thick lip.
+
 **2:46 PM, Wed 12-30, lane look.**
 - **0.10.30:** run 52804814550 still 20 of 20 queued. PUBLISHING needs GitHub too (website and APK), so nothing goes live while it stands. REL-52's own list: 629 of 1,501, 0 red, through about 7 PM. ONE OR TWO releases: decided by which is ready when GitHub comes back; 0.10.30 is not held back.
 - **THE JOIN (0.10.31), ENG-W5H:** 8e1bfb9bec5dafb5acc922ed4037cb5323f9fbef: 9-5 new (2.2 s always, 1.0 s of shiver, first free), 9-6 4294f3d5f2, 9-7 816db29db4, 9-9 b7a42592a4, book a59cb6dbcb. OPEN: toy pages do not build (vite.testlink.config.ts broken in the join); ENG-W9HEAT's ground cure 7c90fc19641c22533defec2181194e0cba75f7e4 goes on top (REL-52's cold read found the hole); are 9-5's hints HEARD on Normal; REL-52 measures engine.ts's camera on 9-2, 9-3, 9-4; the start screen's error (5-M's list) opened once more on the built game.
