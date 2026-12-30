@@ -59,3 +59,11 @@ Round two alone, child, 16 seeds: middle 28 s, worst 44.
 1. No stranger has played this hash; the wider bite of round two is new.
 2. The fish are faint: shapes of the game's own open water.
 3. NOT CHECKED: a real phone, sound by ear, drawcheck itself.
+
+## After the cold read (DIRECT-63) and the lead's decisions, 6:13 PM ET, Wed 12-30
+
+- His wide mouth is a sign: from the moment he sees Pokey near it stands open 2.0 s on Normal, 2.4 s on Easy, always, and then he bites. Half open means nothing yet. Test: over 1000 ways of walking in. Why 2.0 and not 1.6: eight plays each in round two (rule and hands, no page), hearts lost on the average by a hand that goes on 0.35 s after the mouth is wide: child 1.6 at 1.6 s, 0.5 at 2.0 s; slow child 4.4 and 1.25; careless 12.4 and 0.25.
+- Round two: "Lure him! Then back to his tail!" first (after 6 s or the first bite), the vine line after it.
+- Round one: who lets go at the tail waits there for the tip, and it counts; then the tail puts him back to the middle. A thumb held against the tail still wins nothing.
+- Ending (15-ending.jpg): the wave rolls on and is gone, the roll throws Pokey up, he comes down on the belly and stands on it.
+- 14-head-turned-over-tried.jpg: his head turned over too, tried and left: the grin becomes a sulk, the eye lies in the water, the crown has nowhere to sit.

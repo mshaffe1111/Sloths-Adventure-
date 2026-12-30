@@ -28,11 +28,11 @@ export const FERRY = {
   /** he snaps at the bank, far too short, every so long (s) */ snaps: 1.2,
   /** the first calm, once he stands on the back; every other; the tell (s) */ feels: 3.2, calm: 1.5, /** round two's first: Dot has said what it is about, he has asked him closer; and that first bite waits for him */ asks: 6.5, /** HE BITES BECAUSE POKEY CAME: near enough for the great one, and he draws breath; who does not come is bitten at all the same after so long, small (s) */ patient: 3.6, soonest: 0.7, waits1: 2.8, tells: { normal: 0.9, easy: 1.3 },
   /** so long at the tail in round one's calm, and it pushes him back */ waits: 0.8, tail: -110,
-  /** round two, so long without a lamp: Dot says how (s) */ dark: 16, /** the back swings like a boat: how fast, and how soon it rests */ swing: 4.6, rests: 0.55,
+  /** round two, so long without a lamp: Dot says how (s) */ dark: 6, /** and so long without one: what the liana is for (s) */ vine: 12, /** the back swings like a boat: how fast, and how soon it rests */ swing: 4.6, rests: 0.55,
   /** his feet slip: from this slope on, so fast (px/s²), held back by so much (1/s) */ slips: 4 * D, slide: 1250, drag: 2.1,
   /** the teeth have him from here on; the tail's end is under water, and he sits there so long (s): dunked; a tip nobody ends is given up after (s) */ teeth: 172, /** in his mouth (px) */ mouth: 225, soak: 0.35, gives: 7,
   /** it is his when the low side is so far up; how long the teeth snap at nothing; */ won: 4 * D, air: 1.7,
-  /** THE BITE OF ROUND TWO: he draws breath, and the jaws stand open (s); how near he saw Pokey: nothing there, everything here (px); who is still so near is in it */ gape: { normal: 1.9, easy: 2.4 }, near: { normal: [-60, 90], easy: [-150, 0] }, chop: 34,
+  /** THE BITE OF ROUND TWO: he draws breath, and the jaws stand open (s); how near he saw Pokey: nothing there, everything here (px); who is still so near is in it */ gape: { normal: 1.9, easy: 2.4 }, near: { normal: [-60, 90], easy: [-150, 0] }, chop: 34, /** HIS MOUTH IS A SIGN ONE CAN TRUST: from the moment he sees Pokey near it stands WIDE open, always just so long, and then he bites (s). Before that it is never more than `ajar` open. The clock ran from his half-open yawn, and the same wide mouth stood 2.4 s or 0.07 s (DIRECT-63, 12-30). Two seconds were measured: at 1.6 a slow child who goes a third of a second too far in lost four hearts, at 2 it does not */ wide: { normal: 2, easy: 2.4 }, ajar: 0.66,
   /** shut in his mouth for a beat (s), and then spat out to here: the middle, never the tail, for that is where he has to learn to go */ shut: 0.6, spat: -60, /** round one: who stands at the tail when it is time for the last tip may come down by himself, so long (s) */ teases: 2.6,
   /** a real bite throws whoever is on his tail end up to the liana, so fast (px/s), wherever it swings; the tail end begins here; so near is near enough for a bite */ flies: [1040, 1160], back: -50, great: 0.62, /** after so many bites that threw him nowhere the liana comes down so far and so much nearer (px), from here up a throw reaches it, he takes as long to bite as on Easy, and no tips come between */ eases: { after: 2, down: 20, near: 34, great: 0.3 },
   /** given him, the water rocks him up the back so fast (px/s), as far as here */ rocks: 300, to: -110,
@@ -57,6 +57,7 @@ export class Ferry {
   mode: FerryMode; /** since this mode began */ t = 0; angle = 0; turn = 0; /** round one: tips he has won; round two: great throws caught */ n = 0; /** how fast his feet slip (px/s) */ slip = 0; /** the side that goes down: 1 the teeth's, -1 the tail's */ dir: 1 | -1 = 1;
   /** how hard this bite will be (0..1): how near he saw him */ hard = 0; /** the last throw */ up = 0; /** round three: how far he has swum (0..1), who is on, and which end they like */ far = 0; readonly guests: Guest[] = []; side: 1 | -1 = 1;
   /** bites of round two that threw him nowhere */ vain = 0; /** how near he sees him now (0..1): between the tips his jaw stands just so far open, live, and that is the whole teaching (the lead, 12-29) */ close = 0; private given = false; /** the tail's end lies on the bank (0), or in the water (1): the piece says it as the bank goes */ sinks = 0;
+  /** round two: since he saw him near, and his mouth went wide (s); under 0: not yet */ saw = -1;
   private idle = 0; private wet = 0; private felt = false; private clacks = 0; private k = -1; /** the tail end threw him, and he has not come down: if he holds the liana now, it is his, however hard the bite was (READ-2, 12-29) */ thrown = false; /** hard enough to reach it */ flown = false; /** the bite was in vain: he bites again at once, no tip between */ private again = false; private stood = 0; private end: -1 | 0 | 1 = 0; /** seconds since the jaws last shut with a clack */ since = 9; time = 0;
   readonly count = { bites: 0, nods: 0, shoves: 0, dunks: 0, ohs: 0, waves: 0, wets: 0, first: NaN, /** the angle his running alone has made, both ways, in the first calm */ felt: [0, 0] as [number, number], /** every throw: how hard, 0..1 */ throws: [] as number[], /** round three: s he lay level, and not */ level: 0, tilted: 0 };
   constructor(readonly row: FerryRow, readonly round: FerryRound = 1, readonly easy = false, /** so many of what is counted: tips, great throws, parts of the way */ readonly need = 3) { this.mode = this.round === 3 ? 'swims' : 'bank'; }
@@ -89,7 +90,7 @@ export class Ferry {
   get jaws(): number {
     const t = this.t, bites = this.dir > 0; if (this.mode === 'tell') return bites ? 0.25 * Math.min(1, t * 2) : 0; if (this.mode === 'tip') return bites ? 0.55 + 0.45 * Math.min(1, t) - (this.since < 0.12 ? 0.7 : 0) : 0;
     if (this.mode === 'air' && bites) { const k = (t % 0.42) / 0.42; return t > 1.26 ? 0.3 * Math.max(0, 1.7 - t) : k < 0.62 ? 0.35 + k : Math.max(0, 1 - (k - 0.62) * 9); } if (this.mode === 'bite') return t < 0.1 ? 1 - t * 10 : t < FERRY.shut ? 0 : Math.max(0, 1 - (t - FERRY.shut) * 1.6);
-    if (this.mode === 'gape') return Math.max(this.close * 0.8, Math.min(1, t * 2.2) * (0.3 + 0.7 * this.hard)); if (this.asks) return Math.max(0.06 + 0.74 * this.close, (0.3 + 0.7 * this.hard) * (this.yawned / 0.6)); if (this.mode === 'slam') return 0;
+    const half = FERRY.ajar; if (this.mode === 'gape') return this.saw >= 0 ? half + (1 - half) * Math.min(1, this.saw * 8) : Math.min(half, Math.max(0.06 + 0.6 * this.close, Math.min(1, t * 2.2) * (0.3 + 0.7 * this.hard))); if (this.asks) return Math.min(half, Math.max(0.06 + 0.6 * this.close, (0.3 + 0.7 * this.hard) * (this.yawned / 0.6))); if (this.mode === 'slam') return 0;
     if (this.mode === 'bank') { const k = this.time % FERRY.snaps; return k < 0.5 ? k * 1.7 : 0; } return 0;
   }
   /** what he does next */
@@ -97,7 +98,7 @@ export class Ferry {
   private go(m: FerryMode) { this.mode = m; this.t = 0; this.idle = 0; this.clacks = 0; this.wet = 0; }
   /** the next thing he does, and its tell */
   private next(out: FerryEvent[], dir?: 1 | -1) {
-    this.felt = true; if (this.round === 1) this.dir = dir ?? 1; else { if (this.again) this.again = false; else this.k = this.k + 1 < ROUND_TWO.length ? this.k + 1 : AGAIN; const q = ROUND_TWO[this.k]; if (q === 'bite') { this.hard = 0; this.dir = 1; this.go('gape'); out.push('gape'); return; } this.dir = q; }
+    this.felt = true; if (this.round === 1) this.dir = dir ?? 1; else { if (this.again) this.again = false; else this.k = this.k + 1 < ROUND_TWO.length ? this.k + 1 : AGAIN; const q = ROUND_TWO[this.k]; if (q === 'bite') { this.hard = 0; this.saw = -1; this.dir = 1; this.go('gape'); out.push('gape'); return; } this.dir = q; }
     this.go('tell'); out.push('tell');
   }
   step(dt: number, him: Rider): FerryEvent[] {
@@ -110,9 +111,9 @@ export class Ferry {
       if (him.hangs) this.t = Math.min(this.t, this.round === 2 ? 0 : long - 0.9);
       if (on && s > F.teeth) { out.push('nod'); this.count.nods++; this.since = 0; if (this.count.nods % 2) this.t = Math.min(this.t, long - 0.8); else this.next(out); }
       // (who pushed on against the tail all the while has seen nothing of it: he is tipped the other way)
-      else if (this.idle > F.waits && this.t > long - 0.3) { const held = !!him.thumb && him.thumb.way < 0 && him.thumb.for > F.waits + 0.5; if (held || this.n < 2) { this.count.shoves++; out.push('shove'); } this.next(out, held ? -1 : 1); }
+      else if (this.idle > F.waits && this.t > long - 0.3) { /* (who came by himself and let go waits for the tip there, and it counts: he was flicked off, towards the teeth, DIRECT-63) */ if (this.held(him)) { this.count.shoves++; out.push('shove'); this.next(out, -1); } else this.next(out, 1); }
       else if ((this.t > long || lured) && on && (this.round > 1 || s >= F.tail)) this.next(out);
-    } else if (this.mode === 'tell') { to += this.dir * 3 * D * Math.min(1, this.t * 2); if (this.dir > 0 && on && s > F.teeth && this.since > 0.3) { this.since = 0; this.count.nods++; out.push('nod'); } if (this.t > F.tells[set]) { if (this.round === 1 && this.dir > 0 && on && s < F.tail) { /* (he waits for him; not for ever) */ if (this.t > F.tells[set] + F.teases) { this.t = 0; this.count.shoves++; out.push('shove'); } } else { this.go('tip'); out.push('tip'); } } }
+    } else if (this.mode === 'tell') { to += this.dir * 3 * D * Math.min(1, this.t * 2); if (this.dir > 0 && on && s > F.teeth && this.since > 0.3) { this.since = 0; this.count.nods++; out.push('nod'); } if (this.t > F.tells[set]) { if (this.round === 1 && this.dir > 0 && on && s < F.tail && this.held(him)) { /* (he waits for him; not for ever) */ if (this.t > F.tells[set] + F.teases) { this.t = 0; this.count.shoves++; out.push('shove'); } } else { this.go('tip'); out.push('tip'); } } }
     else if (this.mode === 'tip') {
       const d = this.dir; to = d * this.steep + lever * (this.steep + F.over); if (d > 0 && this.since > 0.75 && s > 40) { this.since = 0; out.push('clack'); }
       this.wet = d < 0 && on && s < F.rest + 14 && this.angle < -0.6 * this.steep ? this.wet + dt : 0;
@@ -120,18 +121,19 @@ export class Ferry {
       else if (this.t > 0.4 && d * this.angle < -F.won) { this.go('air'); if (this.round === 1 && d > 0) this.n++; out.push('won'); } else if (this.t > (this.round === 2 ? 5 : F.gives)) { this.go('calm'); out.push('gives'); }
     } else if (this.mode === 'air') {
       const d = this.dir, up = -d * 11 * D * Math.max(0, 1 - Math.max(0, this.t - 1) * 1.6); to = d > 0 ? Math.min(to, up) : Math.max(to, up); const k = Math.floor((this.t + 0.12) / 0.42); if (k > this.clacks && k <= 3) { this.clacks = k; if (d > 0) { this.since = 0; out.push('clack'); this.turn += 0.35; } }
-      if (this.t > (d > 0 ? F.air : 0.9)) { if (this.round === 1 && this.n >= this.need) this.go('done'); else this.go('calm'); }
+      if (this.t > (d > 0 ? F.air : 0.9)) { if (this.round === 1 && this.n >= this.need) this.go('done'); else { this.go('calm'); /* (it is done, and his mouth is shut: now the tail puts him back to the middle, for the next) */ if (this.round === 1 && d > 0 && on && s < F.tail) { this.count.shoves++; out.push('shove'); } } }
     } else if (this.mode === 'bite' || this.mode === 'dunk') { to = this.dir * 6 * D * Math.max(0, 1 - this.t * 2); if (this.t > 1.5) this.go('calm'); }
     else if (this.mode === 'gape') {
-      const long = this.breath, [a, b] = F.near[set]; if (on) this.hard = Math.max(this.hard, Math.max(0, Math.min(1, (s - a) / (b - a)))); to = lever * 3 * D - 5 * D * Math.min(1, this.t) * (0.4 + 0.6 * this.hard);
+      const [a, b] = F.near[set]; if (on) this.hard = Math.max(this.hard, Math.max(0, Math.min(1, (s - a) / (b - a)))); to = lever * 3 * D - 5 * D * Math.min(1, this.t) * (0.4 + 0.6 * this.hard);
       // (nobody came near: he yawns, and shuts it again. It snapped, and threw who stood on his tail, as Dot says, on to his nose: DIRECT-53)
-      if (this.t > long && this.hard < this.great) { this.vain++; this.again = true; this.yawned = 0.6; this.go('calm'); out.push('yawn'); }
-      else if (this.t > long) { this.go('slam'); this.since = 0; out.push('slam'); this.turn += 1.6 + 2.6 * this.hard; this.flown = this.thrown = false;
+      if (this.saw >= 0) this.saw += dt; else if (this.hard >= this.great) this.saw = 0;
+      if (this.saw < 0) { if (this.t > this.breath) { this.vain++; this.again = true; this.yawned = 0.6; this.go('calm'); out.push('yawn'); } }
+      else if (this.saw > F.wide[set]) { this.go('slam'); this.since = 0; out.push('slam'); this.turn += 1.6 + 2.6 * this.hard; this.flown = this.thrown = false;
         if (on && s > F.chop) { this.count.bites++; out.push('bite'); }
         else if (on && s < F.back) { /* (a bite is a bite: whoever is on his tail end then goes up to the liana, wherever on it he stands; the lead, 12-29) */ const p = Math.max(this.great, this.hard * Math.min(1, -s / 125)); this.flown = true; this.up = F.flies[0] + ((F.flies[1] - F.flies[0]) * (p - this.great)) / (1 - this.great); this.thrown = true; this.count.throws.push(+p.toFixed(2)); out.push('throws'); out.push('great'); } }
     } else if (this.mode === 'slam') { to = 9 * D * Math.max(0, 1 - this.t * 1.5); if (on && this.t > 0.3) this.thrown = false; if (him.hangs && this.thrown) { this.n++; this.thrown = false; this.again = this.eased; out.push('caught'); this.go(this.n >= this.need ? 'done' : 'calm'); } else if (this.t > 1.6) { this.vain++; this.again = true; this.thrown = false; this.go('calm'); } }
     else if (this.mode === 'swims') to = this.ferry(dt, lever, s, on, out);
-    else if (this.mode === 'done') { to = this.round === 3 ? (this.t > 1.5 ? F.floats2 : 0) : lever * 3 * D; if (this.given && this.round < 3 && on && s > F.to) { rock = -1; to = -7 * D; } }
+    else if (this.mode === 'done') { /* (a wave on its way goes on: it stood behind him like glass, DIRECT-63) */ if (this.wave !== null) { this.wave -= this.pace * dt; if (this.wave < -F.lifts - 2 * F.broad) this.wave = null; } to = this.round === 3 ? (this.t > 1.5 ? F.floats2 : 0) : lever * 3 * D; if (this.given && this.round < 3 && on && s > F.to) { rock = -1; to = -7 * D; } }
     if (him.lands && on) this.turn += (him.lands / 1000) * lever * 0.5;
     to = Math.max(-most, Math.min(most, to)); this.turn += ((to - this.angle) * F.swing * F.swing - 2 * F.rests * F.swing * this.turn) * dt; this.angle = Math.max(-most, Math.min(most, this.angle + this.turn * dt));
     // (his feet: they slip only downhill; in round one's calm they hold at the tail, or he would slide off it on to the bank)
@@ -146,10 +148,12 @@ export class Ferry {
   /** where one steps on: in the picture before Pokey, never on his spot or behind him */
   private place(s: number) { const F = FERRY; return s + F.before < F.neck - 20 ? Math.max(F.root + 30, s + F.before) : s - F.before; }
   /** how much he runs about, over the last seconds (px/s) */ private busy = 0; private lastS = 0; private no = 0; private from = 0; /** he tips him more gently now */ gentle = false;
-  /** round two: how long the jaws stand open before he bites (s); the first bite waits for Pokey */
-  private get breath(): number { const F = FERRY; return !this.count.throws.length && !this.vain && !this.n ? F.waits1 : this.eased ? F.gape.easy : F.gape[this.set]; }
+  /** his thumb has pushed on against the tail all the while */
+  private held(him: Rider): boolean { return !!him.thumb && him.thumb.way < 0 && him.thumb.for > FERRY.waits + 0.5; }
+  /** round two: how long he yawns for nobody (s); the first waits longer */
+  private get breath(): number { const F = FERRY; return !this.count.throws.length && !this.vain && !this.n ? F.waits1 : F.gape[this.set]; }
   /** he only winds up, and nothing he does can cost a heart yet: he shows which way he will tip, or draws breath with his jaws open (to a tenth of a second before the bite) */
-  get winds(): boolean { return this.mode === 'tell' ? this.t < FERRY.tells[this.set] - 0.1 : this.mode === 'gape' && this.t < this.breath - 0.1; }
+  get winds(): boolean { return this.mode === 'tell' ? this.t < FERRY.tells[this.set] - 0.1 : this.mode === 'gape' && this.saw < FERRY.wide[this.set] - 0.1; }
   /** he lies level enough to swim */
   get lies(): boolean { return Math.abs(this.angle) < FERRY.level[this.set]; }
   /** round three, a step: who is on, where they wander, how it lies; the angle it goes to */

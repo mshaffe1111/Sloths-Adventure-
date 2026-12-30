@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import { GUARDIAN_TOY, guardianLayout } from './direct/guardianHarness.ts';
 import { GameEngine } from './engine.ts';
 import { Ferry, FERRY, ferryFaults } from './ferry.ts';
+import { bellyAt } from './pieces/ferryPaint.ts';
 import { GOES, type FerryPiece } from './pieces/ferryPiece.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 
@@ -60,9 +61,17 @@ const TWO = (shy: boolean): Who => (f, s, was, him) => { const to = (x: number) 
 test('a wet seat, and who fell in, cost no heart and are no miss on Normal', () => {
   const r = play('normal', (f, s, was, him) => (f.mode === 'tip' || f.mode === 'tell' ? -1 : TWO(false)(f, s, was, him)), 40, 2); assert.ok(r.had('dunk') >= 1); assert.equal(r.C.misses, r.had('bite')); const q = play('normal', () => 1, 40, 3); assert.ok(q.had('oh') >= 1); assert.equal(q.C.misses, 0); assert.equal(q.lost, 0);
 });
-test('who pushed on against the tail all the while is tipped the other way, and it is no win; who let go of it is tipped to the teeth', () => {
-  for (const held of [true, false]) { const f = new Ferry(FERRY_LAID), x = FERRY_LAID.x + FERRY.tail - 20; let out: string[] = []; for (let i = 0; i < 200 && !out.includes('tell'); i++) out = f.step(1 / 30, { x, on: true, thumb: { way: held ? -1 : 0, for: i / 30 } }); assert.ok(out.includes('shove')); assert.equal(f.dir, held ? -1 : 1);
-    if (held) { for (let i = 0; i < 120 && (f.mode as string) !== 'air'; i++) f.step(1 / 30, { x: FERRY_LAID.x + 150, on: true }); assert.equal(f.mode, 'air'); assert.equal(f.n, 0); } }
+test('who pushed on against the tail all the while is tipped the other way, and it is no win; WHO LET GO OF IT AND WAITS THERE IS NOT FLICKED OFF: the tip comes, and it counts; then the tail puts him back to the middle (the lead, 12-30)', () => {
+  const x = FERRY_LAID.x + FERRY.tail - 20, f = new Ferry(FERRY_LAID); let out: string[] = []; for (let i = 0; i < 200 && !out.includes('tell'); i++) out = f.step(1 / 30, { x, on: true, thumb: { way: -1, for: i / 30 } }); assert.ok(out.includes('shove')); assert.equal(f.dir, -1);
+  for (let i = 0; i < 120 && (f.mode as string) !== 'air'; i++) f.step(1 / 30, { x: FERRY_LAID.x + 150, on: true }); assert.equal(f.mode, 'air'); assert.equal(f.n, 0);
+  // (wherever in the calm or the tell he came there)
+  for (const easy of [false, true]) for (let from = 0; from < 5; from += 0.25) { const q = new Ferry(FERRY_LAID, 1, easy), all: string[] = []; for (let i = 0; i < 400 && !all.includes('shove') && !all.includes('bite'); i++) all.push(...q.step(1 / 30, { x: i / 30 < from ? FERRY_LAID.x - 20 : FERRY_LAID.x + FERRY.rest, on: true, thumb: { way: 0, for: 9 } })); assert.ok(!all.includes('bite'), `from ${from}`); assert.equal(q.n, 1, `from ${from}: ${all}`); assert.ok(all.indexOf('won') < all.indexOf('shove'), `${all}`); }
+});
+test('HIS MOUTH IS A SIGN ONE CAN TRUST: at whatever moment Pokey walks in, however near, and after bites in vain, it stands wide open just as long, and then he bites; and wide open it is never for anything else (DIRECT-63, 12-30: 2.4 s to 0.07 s)', () => {
+  for (const easy of [false, true]) { const long = FERRY.wide[easy ? 'easy' : 'normal'], seen: number[] = []; let yawns = 0;
+    for (const vain of [0, 2]) for (let go = 0; go < 14; go += 0.1) for (const near of [-40, 0, 40, 90, 150]) for (const stay of [0, 0.5, 9]) { const f = new Ferry(FERRY_LAID, 2, easy); f.vain = vain; let s = -130, wide = NaN, back = false;
+      for (let t = 0; t < go + 7; t += 1 / 30) { if (!Number.isNaN(wide) && t > wide + stay) back = true; if (t > go) s = back ? Math.max(-130, s - 260 / 30) : Math.min(near, s + 260 / 30); const out = f.step(1 / 30, { x: FERRY_LAID.x + s, on: true }); if (out.includes('slam')) { assert.ok(!Number.isNaN(wide), 'a bite with no sign'); seen.push(t - wide); wide = NaN; if (t > go) break; } if (out.includes('yawn')) { yawns++; assert.ok(Number.isNaN(wide), 'wide open, and no bite'); } if (f.jaws >= 0.72 && Number.isNaN(wide) && f.mode !== 'bite' && f.dir > 0 && f.mode !== 'tip' && f.mode !== 'air') wide = t; } }
+    assert.ok(seen.length > 500 && yawns > 10, `${seen.length}, ${yawns}`); assert.ok(Math.max(...seen) - Math.min(...seen) < 0.07 && Math.abs(Math.min(...seen) - long) < 0.12, `${easy}: ${Math.min(...seen).toFixed(2)} to ${Math.max(...seen).toFixed(2)} s`); }
 });
 test('ROUND TWO tips him both ways; who goes close to the teeth and runs back is thrown to the liana, and three of those win it; who stays far off is only yawned at on Normal, never thrown', () => {
   const a = play('normal', TWO(false), 70, 2); assert.ok(a.won); assert.equal(a.had('caught'), FERRY_GUARDIAN.need); assert.equal(a.lost, 0); assert.equal(a.f.count.throws.filter((q) => q >= FERRY.great).length, FERRY_GUARDIAN.need, `${a.f.count.throws}`);
@@ -149,13 +158,25 @@ test('ROUND TWO CATCHES WHO STAYS IN THE DRAWN MOUTH, and nobody else: the breat
     said.forEach((l, i) => { if (l.what !== 'slam') return; const breath = said.slice(0, i).reverse().find((q) => q.what === 'gape')!; assert.ok(l.t - breath.t >= 0.9, `${l.t - breath.t} s of warning`); }); }
   const short = play('normal', (f, s) => (f.mode === 'tip' ? (f.dir > 0 ? -1 : 1) : Math.abs(s - 10) < 8 ? 0 : s < 10 ? 1 : -1), 45, 2); assert.equal(short.had('bite'), 0); assert.equal(short.lost, 0);
 });
+/** (as deep into his mouth as time allows: the highest flight there is) */
+const DEEP: Who = (f, s, _was, him) => { const to = (x: number) => (Math.abs(s - x) < 14 ? 0 : s < x ? 1 : -1); return him.hangs || f.mode === 'slam' ? 0 : f.mode === 'gape' ? (f.saw < 1 ? (s < 125 ? 1 : 0) : to(-150)) : f.mode === 'tip' ? (f.dir > 0 ? -1 : 1) : to(60); };
 test('THE WATER STAYS IN THE PICTURE sideways all through round two, in every flight and wherever he hangs, and the view stands still, on small phones and big ones (the lead, 12-29; DIRECT-53 saw it go on the high flight)', () => {
-  for (const [w, h] of [[844, 390], [740, 360], [932, 430]]) { let hung = 0, went = 0, flew = Infinity, lo = Infinity, hi = -Infinity, set = false; const r = play('normal', TWO(false), 60, 2, (T, f) => {
+  for (const [w, h] of [[844, 390], [740, 360], [932, 430]]) { let hung = 0, went = 0, flew = Infinity, lo = Infinity, hi = -Infinity, set = false; const r = play('normal', DEEP, 60, 2, (T, f) => {
     const e = T.sim.e as unknown as { camera: { y: number; viewportHeight: number }; viewCssW: number; viewCssH: number; applyZoom(): void }, g = T.q.g; if (!set) { set = true; /* (the headless hand runs no camera: this one runs the game's own) */ (e as unknown as { updateCamera(d: number): void }).updateCamera = (GameEngine.prototype as unknown as { updateCamera(d: number): void }).updateCamera.bind(e); Object.assign(e, { viewCssW: w, viewCssH: h, introT: 99 }); e.applyZoom(); } if (g.part !== 'plays' || g.t < 2) return;
-    if (T.sim.p.isVineSwinging) hung++; flew = Math.min(flew, T.sim.p.y); const at = (FERRY_LAID.water - e.camera.y) / e.camera.viewportHeight; assert.ok(at < 0.92 && at > 0.6, `${w}, ${f.mode}: the water stands at ${at.toFixed(2)} of the view`); lo = Math.min(lo, e.camera.y); hi = Math.max(hi, e.camera.y); }, () => { const go = hung > 0 && hung % 8 === 0 && hung !== went; if (go) went = hung; return go; /* (and he jumps off the liana, higher still) */ });
-    assert.ok(r.won && hung >= 8, `${hung}`); assert.ok(flew < FERRY_LAID.y - 280, `he flew: ${FERRY_LAID.y - flew}`); assert.ok(hi - lo < 80, `${w}: the view moved by ${hi - lo}`) /* (no more than keeps his head whole as he jumps off the liana) */; }
+    if (T.sim.p.isVineSwinging) { hung++; went++; } else went = 0; flew = Math.min(flew, T.sim.p.y); const at = (FERRY_LAID.water - e.camera.y) / e.camera.viewportHeight; const top = FERRY_LAID.y - T.sim.p.y > 310; /* (the last hand's breadth of the highest flight there is, 341 px: water still in the picture, his head whole) */ assert.ok(at < (top ? 0.94 : 0.92) && at > 0.6, `${w}, ${f.mode}: the water stands at ${at.toFixed(2)} of the view`); lo = Math.min(lo, e.camera.y + (top ? 15 : 0)); hi = Math.max(hi, e.camera.y); }, () => { return went === 40; /* (and he jumps off the liana as it swings, higher still) */ });
+    assert.ok(r.won && hung >= 8, `${hung}`); assert.ok(flew < FERRY_LAID.y - 320, `he flew: ${FERRY_LAID.y - flew}`); assert.ok(hi - lo < 80, `${w}: the view moved by ${hi - lo}`) /* (no more than keeps his head whole as he jumps off the liana) */; }
 });
 test('"HIGHER!" IS FOR WHO STANDS HALFWAY UP while he tips, within 4 s, and never for who runs up, be he late (12-30: it came when the round was won)', () => {
   const says = (who: Who) => { const r = play('normal', who, 40, 1); return { r, said: r.T.q.g.hasSaid('Higher! Right up to his tail!') }; };
   assert.ok(says((f, s) => (f.mode === 'tip' && f.dir > 0 ? (s < -45 ? 1 : s > -15 ? -1 : 0) : s < -40 ? 1 : 0)).said); for (const late of [RUNS, ((_f, s, was) => (was.mode === 'tip' ? -1 : s < 0 ? 1 : 0)) as Who]) { const q = says(late); assert.ok(q.r.won); assert.ok(!q.said); }
+});
+test('ROUND TWO, WHAT DOT SAYS: first how (lure him, and back), within 7 s or at the first bite; then what the liana is for; never the other way round (DIRECT-63, 12-30)', () => {
+  const LURE = 'Lure him! Then back to his tail!', VINE = 'His bite can throw you to the vine!', order = (who: Who) => { const at: Record<string, number> = {}; let t0 = NaN; play('normal', who, 30, 2, (T) => { if (T.q.g.part === 'plays' && Number.isNaN(t0)) t0 = T.q.g.t === undefined ? 0 : T.sim.e.gameTime; const w = T.q.g.word?.word.text; if (w && !(w in at)) at[w] = T.sim.e.gameTime - t0; }); return at; };
+  const far = order((_f, s) => (s > -110 ? -1 : s < -140 ? 1 : 0)), bit = order((_f, s) => (s < 90 ? 1 : 0)); for (const q of [far, bit]) { assert.ok(q[LURE] < 9, `${JSON.stringify(q)}`); assert.ok(!(VINE in q) || q[VINE] > q[LURE], JSON.stringify(q)); } assert.ok(VINE in far, JSON.stringify(far));
+});
+test('THE ENDING: a wave on its way rolls on and is gone, and Pokey stands on his belly, not over it (DIRECT-63, 12-30)', () => {
+  const f = new Ferry(FERRY_LAID, 3); for (let i = 0; i < 30 * 13 && f.wave === null; i++) f.step(1 / 30, { x: FERRY_LAID.x, on: true }); assert.ok(f.wave !== null); f.give(); let was = f.wave!, n = 0; while (f.wave !== null && n++ < 600) { f.step(1 / 30, { x: FERRY_LAID.x, on: true }); if (f.wave !== null) { assert.ok(f.wave < was); was = f.wave; } } assert.ok(n < 30 * 10, `${n / 30} s`);
+  // (and through the roll itself: he goes up with it, and is down again only when the belly is there)
+  const T = guardianToy(FERRY_TOY, ferryLayout, 'normal'), host = (T.sim.e as unknown as { pieceHost: PieceHost }).pieceHost; T.q.resume(host, [2]); for (let i = 0; i < 90; i++) T.sim.frame({}); const q = (T.q as unknown as FerryPiece).f; q.give(); let up = 0, down = 0; for (let i = 0; i < 30 * 5; i++) { T.sim.frame({}); if (q.mode === 'done' && q.t > 1.5 && q.t < 1.95) { up++; assert.ok(!T.sim.p.grounded, `on nothing at ${q.t.toFixed(2)}`); } if (q.t > 2.4 && T.sim.p.grounded) down++; } assert.ok(up > 10 && down > 30, `${up}, ${down}`);
+  for (let s = -215; s <= 175; s += 5) assert.ok(bellyAt(s) >= 10 && bellyAt(s) <= 40, `${s}: ${bellyAt(s)}`);
 });
