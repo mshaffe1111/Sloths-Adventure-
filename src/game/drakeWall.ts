@@ -48,6 +48,8 @@ export interface WallRow { /** the wall's middle, the floor both stand on, the f
 export type WallEvent = 'glows' | 'comes' | 'lands' | 'hop' | 'tap' | 'high' | 'out' | 'thunk' | 'peep' | 'eyes' | 'gone' | 'dark' | 'offers' | 'burnt' | 'spikes' | 'no' | 'hops' | 'stands' | 'tells' | 'splash' | 'laughs' | 'spills' | 'loose' | 'gift' | 'leaps' | 'ducks' | 'copies' | 'boom' | 'pat' | 'clonk' | 'nudge' | 'tock' | 'pleased' | EndEvent;
 /** (and what is heard of the end: drakeEnd.ts) */ export type EndEvent = 'white' | 'hiss' | 'breath' | 'pff' | 'sets' | 'spark' | 'foot' | 'leans' | 'rolls' | 'back' | 'sings' | 'nose' | 'cup' | 'has' | 'swells' | 'bursts' | 'cools';
 /** a stone that is out: it flies off behind the wall */
+/** half as high as a thing of the pile stands, turned by `a`: it lands on its lowest corner and tips over flat, never stands half in the floor (the lead, 12-30) */
+export const tall = (a: number) => (Math.abs(Math.sin(a)) * WALL.w + Math.abs(Math.cos(a)) * WALL.h) / 2;
 export interface Loose { /** which of the pile it is (the picture's own) */ k?: number; x: number; y: number; vx: number; vy: number; a: number; va: number; t: number }
 
 export class WallRound implements GuardRound {
@@ -98,7 +100,7 @@ export class WallRound implements GuardRound {
       q.v += WALL.falls * dt; q.up -= q.v * dt; if (q.up <= at) { q.up = at; if (i === 0 && q.v > 100) thunk = true; q.v = q.v > 90 ? -q.v * WALL.bounce : 0; }
     });
     if (thunk) this.out.push('thunk');
-    for (const q of this.loose) { q.t += dt; q.vy += 1300 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.a += q.va * dt; const f = this.row.floor - WALL.h / 2; if (q.y > f) { q.y = f; q.vy *= -0.42; q.vx *= 0.7; q.va *= 0.6; } } this.loose = this.loose.filter((q) => q.t < 2.4);
+    for (const q of this.loose) { q.t += dt; q.vy += 1300 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.a += q.va * dt; const f = this.row.floor - tall(q.a); if (q.y > f && q.vy < 0) q.y = f; /* (on its way up a corner only lifts it) */ else if (q.y > f) { const hard = q.vy > 200; q.y = f; q.vy *= -0.42; q.vx *= 0.7; q.va *= hard ? 0.6 : 0; if (!hard) q.a += (Math.round(q.a / Math.PI) * Math.PI - q.a) * Math.min(1, dt * 12); q.y = Math.min(q.y, this.row.floor - tall(q.a)); } } this.loose = this.loose.filter((q) => q.t < 2.4);
     // (he hangs where he was; then he sees that there is nothing before him any more)
     if (this.hangs > 0) { this.hangs -= dt; if (this.hangs <= 0) this.out.push('spikes'); } else { const to = this.high; this.top = this.top > to ? Math.max(to, this.top - (Math.max(30, this.top - to) * dt) / WALL.ducks) : to; }
   }

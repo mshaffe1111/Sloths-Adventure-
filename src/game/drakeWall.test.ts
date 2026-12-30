@@ -239,3 +239,10 @@ test('HOT ONES, round one: from his third coal on, on Normal, they swell as they
 });
 
 test('"NOW ME. IS THIS ANYTHING?": he has shown his, nobody does anything: Dot after four seconds, and no later than six', () => { const T = three(), f = T.f; T.deed('hop'); T.until(() => f.part === 'his' && !!f.now?.shows, 12); const t0 = T.sim.t; let at = NaN; for (let k = 0; k < 30 * 9 && !(at > 0); k++) { T.frame(); if (T.q.g.word?.word.text === 'Look what he does!') at = T.sim.t - t0; } assert.ok(at > 2 && at < 6.5, `${at}`); });
+
+test('what flies out of his pile lands on its lowest corner and tips over flat: none ever stands half in the floor, and all lie flat before they fade (the lead, 12-30)', () => {
+  const deep = (a: number) => (Math.abs(Math.sin(a)) * WALL.w + Math.abs(Math.cos(a)) * WALL.h) / 2;
+  for (const s of BOTH) { const T = toy(s), F = DRAKE_WALL.floor, last = new Map<object, number>(); let worst = -99, n = 0, askew = 0, near = 999; const look = () => { for (const q of T.w.loose) { if (!last.has(q)) n++; last.set(q, q.a); if (q.t > 1.9 && q.vx >= 0) near = Math.min(near, q.x - DRAKE_WALL.x); worst = Math.max(worst, q.y + deep(q.a) - F); if (q.t > 1.9) askew = Math.max(askew, Math.abs(Math.sin(q.a))); } };
+    for (let k = 0; k < 30 * 60 && T.q.g.i === 0; k++) { T.frame(T.w.his ? { punch: true } : {}); look(); }
+    assert.ok(n >= 4, `${n} flew`); assert.ok(worst < 0.5, `${s}: ${worst.toFixed(1)} px in the floor`); assert.ok(askew < 0.1, `${s}: ${askew.toFixed(2)}`); assert.ok(near > 200, `${s}: and they still fly out from under him, ${near.toFixed(0)} px`); }
+});

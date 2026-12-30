@@ -109,3 +109,5 @@ The scene before.
 - The lava crusts over (cools()); he sits up with the cup (drake-cup.webp), and Pokey's cup is cut from the same picture; the first coal he heads back reddens nothing; Dot after 4 s of "Now me."
 - For every guardian (guardianPiece.ts): no card on his face (guideDangers), a word still waiting after 3 s is dropped (`says(text, who, help, waitMs)`).
 - `winds` for ENG-W6HERD's guardianAll.test.ts: 9-10 passes all four; its last form (7f7d6bb72a) knows a guardian nobody can reach: `outOfReach: true` in his cast.
+- The lead's one look, 6:18 PM: a board from his pile stood on end by his tail, half in the floor (27.8 px at worst). Cause: a thing's middle stopped 9 px over the floor whichever way it was turned. Now it lands on its lowest corner, tips over and lies flat (`tall()`, drakeWall.ts; its own test, red on the old code; lies-flat.webp). Picture only: no rule of the fight reads it.
+- OPEN: guardianAll.test.ts (7f7d6bb72a) is red on one of five for 9-10, "he was reached": 0.0022. In my own run he is near for 5 steps of 2226, all in the air, as the lava throws Pokey back. ENG-W6HERD and the lead decide.
