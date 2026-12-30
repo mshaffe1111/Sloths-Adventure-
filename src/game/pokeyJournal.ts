@@ -147,7 +147,7 @@ export const STAGE_LINES: Record<string, string> = {
   '9-7': 'Climbed the lava steps. Cooled, they told me. I checked every one with a claw first. That took a while.',
   '9-8': "Followed Pell's thread up a tower. Something small did everything I did, a breath behind me. Good company.",
   '9-9': "Fought through the Drake's hoard. Gold everywhere, and not one teacup. I think that's what he's missing.",
-  '9-10': 'He lost his place in his own speech. I helped him find it. Then I put his fire out.',
+  '9-10': 'He lost his place in his own speech, so I helped. Then I put his fire out. He has mugs. Not one teacup.',
   // World 10 · Stormy Highlands Fortress
   '10-1': 'The door in the netting was exactly my width. Somebody measured me. I went through it anyway.',
   '10-2': "I didn't count the steps on the way up. Somebody at the top already is.",

@@ -120,6 +120,8 @@ export interface GuardRound {
   lifts?(x: number, y: number): boolean;
   /** (ENG-W5F) he has seen the turn after this round before: it lasts only so long (s), nobody waits for its words, and a tap ends it. Unset: whole */
   readonly brief?: number;
+  /** (ENG-W5F) a new touch ends the word that is up, in the turn after this round and in its end scene (while that wants nothing of his thumb): so long a word stands at the least (s). Unset: words stand their time */
+  readonly hurries?: number;
   /** (ENG-W5F) the last round's own end, which he plays himself: the row's `end` waits for it */
   readonly scene?: GuardScene;
 }
@@ -139,7 +141,7 @@ export class Guardian {
   readonly count: GuardCount[];
   word: { word: GuardWord; left: number; t: number; secs: number } | null = null;
   private safe = 0; /** misses one after the other, nothing got between them */ private running = 0; private stuck = 0; private idle = 0; private tries = 0; private gap = 0; /** the help line in this round: so often; so many misses there were then, and so long since (s) */ private helps = { n: 0, tries: 0, t: 0 };
-  private readonly freed = new Set<number>(); private readonly said = new Set<string>(); private readonly heard = new Set<string>(); private waiting: Array<{ word: GuardWord; t: number }> = []; private moments = 0; private lingers = 0; private busy = 0; /** he was set down in the dark: it gets light again */ private dawns = false;
+  private readonly freed = new Set<number>(); private readonly said = new Set<string>(); private readonly heard = new Set<string>(); private waiting: Array<{ word: GuardWord; t: number }> = []; private moments = 0; private lingers = 0; private busy = 0; private thumb = true; /** he was set down in the dark: it gets light again */ private dawns = false;
   private out: GuardEvent[] = []; /** (ENG-W5F) his blows, as a short turn began */ private taps: number | null = null;
   constructor(readonly row: GuardianRow, readonly easy: boolean, rounds: readonly GuardRound[]) {
     this.rounds = rounds; this.needs = row.rounds.map((q) => (easy ? q.easyNeed ?? q.need ?? row.easyNeed : undefined) ?? q.need ?? row.need); this.hearts = row.hearts !== false && (!easy || !!row.easyHearts); this.count = row.rounds.map(() => ({ misses: 0, hearts: 0, lives: 0, given: false, t: 0 }));
@@ -215,6 +217,7 @@ export class Guardian {
       this.speak('end', (w) => this.t >= (w.at ?? 0)); if (this.t >= E.lasts) { this.to('over'); this.word = null; this.waiting = []; this.out.push({ what: 'wins' }); }
     }
     if (was !== 'plays') this.round.rests?.(dt, him);
+    if (him.thumb && !this.thumb && this.word && (this.part === 'seam' || (this.part === 'end' && !this.round.scene?.open)) && this.word.t >= (this.round.hurries ?? Infinity)) this.word.left = 0; this.thumb = him.thumb; // (ENG-W5F)
     this.words(dt, up || this.dims > 0 || !!this.round.blind);
     return this.take();
   }
@@ -246,6 +249,10 @@ export interface GuardianCast {
   mouth(g: Guardian): { x: number; y: number; head?: { x0: number; x1: number; y: number }; /** (ENG-W6LIGHTS) the middle of the bubble, where it must not stand over its own tail: what lies beside him stays to be seen. Unset: x */ mid?: number };
   /** what the view keeps in, each step; null: the level's own view */
   look?(g: Guardian, him: { x: number; y: number }, view: { readonly w: number; readonly h: number }): import('./stagePiece.types.ts').FocusBox | null;
+  /** he only winds up, or shows what is coming, and nothing he does can cost a heart yet. Every guardian of a level says it, and guardianAll.test.ts holds him to it: nobody is hurt in a wind-up, nor by touching him */
+  winds?(g: Guardian): boolean;
+  /** nobody gets to him: he sits behind lava, or water. Said only of one it is true of: guardianAll.test.ts asks another whether he can be stood against, and this one whether he really cannot */
+  readonly outOfReach?: true;
   /** (ENG-W6BASKET) every step BEFORE the rule, with the engine's own things in its hand: a floor that lets him through at a pull */
   steps?(dt: number, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
   /** (W8-PITCH-2, ENG-W5F) every step AFTER the rule, in every part of it: what it does to him or to the floors by its own hand, the picture's own life, what is heard in between */
