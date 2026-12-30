@@ -19,6 +19,7 @@ const TUNE = [0, 2, 4, 7, 9, 12] as const;
 export const DRAKE_CAST: GuardianCast = {
   fists: true,
   rounds: (row, easy) => { const one = new WallRound((row as DrakeGuardianRow).lair, (easy ? row.easyNeed : undefined) ?? row.need, easy, easy ? WALL.easyStones : WALL.stones), n = (k: number) => (easy ? row.rounds[k].easyNeed : undefined) ?? row.rounds[k].need!; const shakes = one.stands - one.need - n(1) - n(2) - 1; /* (one is left at the end; what is over he shakes off himself) */ return [one, new FloorRound(one, n(1), easy, one.stands - one.need - shakes, shakes), new TurnRound(one, n(2), easy, n(2) + 1)]; },
+  outOfReach: true, // (he sits behind lava)
   // (one: a coal that swells, or the lava's brink. Two: his own stone is red, or the one he hops to. Three: nothing at all)
   winds: (g) => { const q = wallOf(g), f = floorOf(g); return g.i > 1 ? true : f ? f.winds : q.winds; },
   hero(c, host, g) { const s = turnOf(g)?.scene, n = s?.pose; return !!n && pokey(c, n, host.player.x, host.player.y); },

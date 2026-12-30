@@ -108,4 +108,4 @@ The scene before.
 - A thumb that only pushes on has no coal at all in the lava round: 0 of 40 blind thumbs are through.
 - The lava crusts over (cools()); he sits up with the cup (drake-cup.webp), and Pokey's cup is cut from the same picture; the first coal he heads back reddens nothing; Dot after 4 s of "Now me."
 - For every guardian (guardianPiece.ts): no card on his face (guideDangers), a word still waiting after 3 s is dropped (`says(text, who, help, waitMs)`).
-- `winds` for ENG-W6HERD's guardianAll.test.ts: 9-10 passes all four, with one change to the test (guardianAll-9-10.patch): nobody can stand against a guardian behind lava, so "as near as he is let" counts too. Theirs to accept.
+- `winds` for ENG-W6HERD's guardianAll.test.ts: 9-10 passes all four; its last form (7f7d6bb72a) knows a guardian nobody can reach: `outOfReach: true` in his cast.
