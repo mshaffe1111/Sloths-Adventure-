@@ -176,6 +176,8 @@ export class TwoHandsPiece implements StagePiece {
     const back = this.tools.sits > 0 || this.tools.trots; if (back && !this.was) this.backs++; this.was = back;
     if (this.tools.has('sock') || p.x > h.x1 - 60) { if (this.hotSaid && this.hotT > 0) host.helped?.('hot'); this.hotT = this.backs = 0; return; }
     if (!back && (p.x < h.x0 - 150 || Math.abs(p.y - h.floor) > 200)) return;
+    // (a gate still shut between him and it: first things first; SCOUT-W7 heard it at the double gate)
+    if (this.row.doors.some((d, k) => d.x > p.x && d.x < h.x0 && !this.it.open(k))) return;
     this.hotT += dt;
     if (this.hotSaid < HANDS2.times && !back && (this.backs >= HANDS2.sentBack || this.hotT >= HANDS2.hotFor)) { this.hotSaid++; this.hotT = this.hotSaid * -10; this.backs = 0; host.help?.(HOT_SAYS, { key: `hot:${h.x0}:${this.hotSaid}`, about: 'hot', now: true }); }
   }

@@ -70,6 +70,9 @@ test('ONE THING IN, AND SHE GOES ON (SCOUT-W7: 68 s of silence at the double gat
         assert.ok(at.length >= 2 && at[0] <= HANDS2.gate + HANDS2.name + 1 && at.length <= HANDS2.times, `${set} gate ${Math.round(d.x)}, the ${kind} in: "${want}" at ${at.map((q) => q.toFixed(0)).join()} s`); } });
       if (row.hot) for (const runs of [true, false]) { hots++; const { r, sent } = open(set); r.stand(row.hot.x0 - 60, row.hot.floor); sent.length = 0; for (let k = 0; k < 30 * 20; k++) r.frame({ right: runs && k % 90 < 45 }); assert.ok(sent.some((q) => q.text === HOT_SAYS && q.o?.lost), `${set} the hot floor at ${row.hot.x0}, ${runs ? 'running at it' : 'standing'}: ${JSON.stringify(sent.map((q) => q.text))}`); }
     });
+    // (and never while a shut gate stands between him and it: SCOUT-W7, at the double gate)
+    let behind = 0; rows.forEach(({ row }) => { const d = row.hot && row.doors.find((q) => !q.behind && q.by.length && q.x < row.hot!.x0 && q.x > row.hot!.x0 - 400); if (!d) return; behind++; const { r, sent } = open(set); sent.length = 0; tries(r, { x: d.x, floor: d.floor, miss: [], name: '' }, 60, false); assert.ok(!sent.some((q) => q.text === HOT_SAYS), `${set}: at the shut gate at ${d.x}`); });
+    assert.ok(behind >= 1, 'a hot floor behind a gate');
     assert.ok(gates >= 7 && hots >= 6, `${gates} gates, ${hots} floors`);
   } } finally { setDifficulty('normal'); }
 });
