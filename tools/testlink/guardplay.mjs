@@ -1,6 +1,6 @@
 /**
  * ANY GUARDIAN'S TOY, PLAYED WHOLE BY TOUCH ON THE BUILT PAGE (ENG-W6HERD, for all six bosses):
- *   node tools/testlink/guardplay.mjs <toy> <out dir> [who=quick,ordinary,child,impatient,sloppy,blind] [ways=upright,sideways] [easy] [place=0] [round=1] [stills=<seconds>] [secs=330] [size=390x844] [sizes: how big he is in each part of it]
+ *   node tools/testlink/guardplay.mjs <toy> <out dir> [who=quick,ordinary,child,impatient,sloppy,blind] [ways=upright,sideways] [easy] [place=0] [round=1] [stills=<seconds>] [secs=330] [size=390x844] [sizes: how big he is in each part of it] [words: every line of Dot's card, read off the glass, and for how long] [idle=<round>: from that round on he only stands there, to see what help comes]
  * First: python3 tools/testlink/build.py --toy <toy>. The page must be a GuardianPage (src/toy/GuardianPage.tsx). What is right to do comes from the guardian's own cast (GuardianCast.knows); this makes one person's
  * fingers of it, late as he is, and sends real touches through the browser. Nothing in the game is set, but the setting, the place and the round one asks for.
  *   quick 0.12 s late; ordinary 0.3; child 0.5, now and then wrong, flicks twice; impatient: ordinary, and taps when for a second nothing in his hands has changed; sloppy: ordinary, his taps last 0.2 to 0.35 s and slip up to
@@ -26,14 +26,16 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(BASE, '/').replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch(), every = Number(arg('stills', '0')), most = Number(arg('secs', '330')), [short, long] = arg('size', '390x844').split('x').map(Number), wait = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
-let failed = 0; const mid = (v) => [...v].sort((a, b) => a - b)[v.length >> 1];
+const idle = Number(arg('idle', '0')); let failed = 0; const mid = (v) => [...v].sort((a, b) => a - b)[v.length >> 1];
 /** what is so on the page now, and what one who knows it would do */
 const look = () => {
   const e = window.__toy.engine(), q = e.pieces.find((k) => k.kind === 'guardian'), g = q.g, p = e.player, d = q.cast.knows(g, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: true, pushes: 0 }), k = innerWidth / e.camera.viewportWidth, R = (window.__run ??= { least: 9, t0: e.gameTime, key: '', since: e.gameTime, dull: 0 });
   // (nothing moves: his place, the count and every number the round holds are as they were)
   const flat = (o, n = 0) => (o && typeof o === 'object' && n < 3 ? Object.entries(o).filter(([a]) => !['t', 'log', 'R', 'n', 'row'].includes(a)).map(([, v]) => flat(v, n + 1)).join() : typeof o === 'number' ? Math.round(o / 6) : typeof o === 'function' ? '' : String(o)), key = `${Math.round(p.x / 6)} ${Math.round(p.y / 6)} ${g.part} ${g.i} ${g.have} ${flat(g.round)}`;
   if (key !== R.key) { R.key = key; R.since = e.gameTime; } R.dull = Math.max(R.dull, e.gameTime - R.since); R.least = Math.min(R.least, k); { const m = `${g.i + 1} ${g.rounds[0].S?.mode ?? g.part}`; const q2 = ((R.sizes ??= {})[m] ??= []); q2.push(Math.round(79 * k)); }
-  return { t: e.gameTime, run: e.gameTime - R.t0, part: g.part, i: g.i, hp: p.hp, goes: d.goes ?? 0, jump: !!d.jump, punch: !!d.punch, holds: !!d.holds, pull: !!d.pull, up: !p.grounded, still: e.gameTime - R.since, dull: R.dull, least: R.least, sizes: R.sizes, misses: g.count.map((c) => c.misses).join('/'), given: g.count.filter((c) => c.given).length };
+  // (what stands on the glass in Dot's card, read off the page itself: from when, and how long. COMMON 11: sent is not heard)
+  { const b = document.querySelector('.dg-bub:not(.dg-toast)'), on = b && Number(getComputedStyle(b).opacity) > 0.6 && b.getBoundingClientRect().width > 0, w = on ? (b.querySelector('.dg-bub-body p')?.innerText ?? b.innerText).trim() : ''; R.dot ??= []; const l = R.dot.at(-1), now = performance.now() / 1000; if (w && (l?.w !== w || now - l.b > 1)) R.dot.push({ w, i: g.i + 1, a: now, b: now }); else if (w) l.b = now; }
+  return { t: e.gameTime, run: e.gameTime - R.t0, part: g.part, i: g.i, hp: p.hp, goes: d.goes ?? 0, jump: !!d.jump, punch: !!d.punch, holds: !!d.holds, pull: !!d.pull, up: !p.grounded, still: e.gameTime - R.since, dull: R.dull, least: R.least, sizes: R.sizes, dot: R.dot, misses: g.count.map((c) => c.misses).join('/'), given: g.count.filter((c) => c.given).length };
 };
 /** through the front door, to `level`: the save, the title, the talk; and the engine the page keeps, handed out as a toy's page does */
 const inGame = async (page, seen) => {
@@ -63,7 +65,8 @@ const play = async (name, way) => {
   const t0 = Date.now(); let now = { goes: 0 }, due = [], was = '', acted = -9, blindAt = 1.5, k = 0, q = null, home = false;
   while (Date.now() - t0 < most * 1000) {
     q = await page.evaluate(look); if (q.part === 'over') { home = true; break; }
-    if (P.blind) { await steer(1); if (q.run > blindAt) { blindAt = q.run + 1.5 + 2.5 * rnd(); await (rnd() < 0.7 ? tap() : flick()); } }
+    if (idle && q.i + 1 >= idle) { if (held !== null) await lets(); await steer(0); }
+    else if (P.blind) { await steer(1); if (q.run > blindAt) { blindAt = q.run + 1.5 + 2.5 * rnd(); await (rnd() < 0.7 ? tap() : flick()); } }
     else {
       const want = `${q.goes} ${q.jump} ${q.punch} ${q.holds} ${q.pull}`; if (want !== was) { was = want; due.push({ at: q.t + Math.max(0.05, P.late + (P.wobble ?? 0) * (rnd() + rnd() - 1) * 2) + (rnd() < (P.wrong ?? 0) ? 0.7 : 0), d: { goes: q.goes, jump: q.jump, punch: q.punch, holds: q.holds, pull: q.pull } }); }
       while (due.length && due[0].at <= q.t) now = due.shift().d;
@@ -83,8 +86,8 @@ const play = async (name, way) => {
   }
   await lets(); await steer(0); await wait(400); await page.screenshot({ path: path.join(out, `${name}-${way}${easy ? '-easy' : ''}-end.jpg`), type: 'jpeg', quality: 85 });
   if (game && home) for (let i = 0; i < 9; i++) { await wait(1400); await seen(`after-${i}`); if (i > 3) { const go = page.locator('button:has-text("Continue"):visible, button:has-text("Next"):visible, button:has-text("Skip"):visible').first(); if (await go.count()) await go.tap().catch(() => {}); } }
-  const ok = (P.blind && !easy ? !home : home || (P.blind && easy)) && !errors.length; if (!ok) failed++;
-  console.log(`${ok ? 'ok ' : 'BAD'} ${name} ${way}${easy ? ' easy' : ''}: ${home ? `home in ${q.run.toFixed(0)} s` : `not home after ${q.run.toFixed(0)} s (round ${q.i + 1}, ${q.part})`}, hearts ${q.hp}, misses ${q.misses}, given ${q.given}, nothing moved for ${q.dull.toFixed(1)} s at the most, Pokey ${(79 * q.least).toFixed(0)} px at the least, ${mid(Object.values(q.sizes).flat())} in the middle${process.argv.includes('sizes') ? ` (${Object.entries(q.sizes).map(([m, v]) => `${m} ${Math.min(...v)}-${mid(v)}`).join(', ')})` : ''}${errors.length ? `; ERRORS ${errors.join(' | ')}` : ''}`);
+  const ok = (idle || (P.blind && !easy ? !home : home || (P.blind && easy))) && !errors.length; if (!ok) failed++;
+  console.log(`${ok ? 'ok ' : 'BAD'} ${name} ${way}${easy ? ' easy' : ''}: ${home ? `home in ${q.run.toFixed(0)} s` : `not home after ${q.run.toFixed(0)} s (round ${q.i + 1}, ${q.part})`}, hearts ${q.hp}, misses ${q.misses}, given ${q.given}, nothing moved for ${q.dull.toFixed(1)} s at the most, Pokey ${(79 * q.least).toFixed(0)} px at the least, ${mid(Object.values(q.sizes).flat())} in the middle${process.argv.includes('sizes') ? ` (${Object.entries(q.sizes).map(([m, v]) => `${m} ${Math.min(...v)}-${mid(v)}`).join(', ')})` : ''}${errors.length ? `; ERRORS ${errors.join(' | ')}` : ''}${process.argv.includes('words') ? (q.dot ?? []).map((l) => `\n      round ${l.i}, ${(l.b - l.a).toFixed(1)} s on the glass: ${JSON.stringify(l.w)}`).join('') : ''}`);
   await ctx.close();
 };
 await Promise.all(who.flatMap((w) => arg('ways', 'upright,sideways').split(',').map((v) => play(w, v))));
