@@ -1079,6 +1079,9 @@ async function walk(browser, base, save, size, devBase, kept) {
 
 // ---- run ----------------------------------------------------------------------------------------------------------------------------
 const t0 = Date.now();
+// (a time limit's SIGTERM closes the browser under every walk, by playwright's own hand, and this script lives on to say its verdict: that is how it came to "19 stale", 12-30)
+let stopped = 0;
+process.on('SIGTERM', () => { stopped = Math.max(1, Math.round((Date.now() - t0) / 1000)); });
 console.log(`clip check: every menu screen at 412x915 and 915x412, on a fresh, an old and a finished save`);
 const server = process.env.CLIPCHECK_URL ? { url: process.env.CLIPCHECK_URL.replace(/\/$/, ''), stop: () => {} } : await startServer();
 // (the help offer's route: a development build of its own; CLIPCHECK_DEV_URL points at a dev server instead)
@@ -1122,7 +1125,7 @@ for (const [k, { b, where }] of [...groups].sort((a, z) => order[a[1].b.kind] - 
 const missed = results.flatMap((r) => r.missed.map((m) => `${r.tag}: ${m}`));
 const errs = [...new Set(results.flatMap((r) => r.errors))];
 console.log('\n' + (lines.join('\n') || '✓ no breaches'));
-const broke = results.filter((r) => r.broke).map((r) => `${r.tag}: ${r.broke}`);
+const broke = results.filter((r) => r.broke).map((r) => `${r.tag}: ${r.broke}${stopped ? `: STOPPED FROM OUTSIDE after ${stopped} s (a time limit round the command?), not by the game` : ''}`);
 if (broke.length) console.log(`\nWALKS THAT BROKE OFF (what came after was NOT looked at):\n  ${broke.join('\n  ')}`);
 if (missed.length) console.log(`\ncould not open:\n  ${missed.join('\n  ')}`);
 if (errs.length) console.log(`\npage errors:\n  ${errs.slice(0, 6).join('\n  ')}`);

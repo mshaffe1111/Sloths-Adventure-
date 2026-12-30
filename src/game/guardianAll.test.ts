@@ -12,17 +12,20 @@ import { engineGuideLine } from './dotLines.ts';
 import { GUARDIANS } from './guardian.ts';
 import type { GuardianPiece } from './pieces/guardianPiece.ts';
 import { type Pad, RealPlay } from './realPlay.ts';
+import { THORNBARK_LEVEL } from './secret.ts';
 import { withSetting } from './settingDials.ts';
 import { GUARDIAN_TOY, guardianLayout } from './direct/guardianHarness.ts';
 import { guardianToy } from './guardianPlay.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { generateAllLevels } from './worldsData.ts';
 
+/** (S-1, the secret one, is in no world's list) */
+const play = (id: string) => (id === THORNBARK_LEVEL.id ? new RealPlay(id, 1, THORNBARK_LEVEL) : new RealPlay(id, 1));
 // (asked of the piece: 2-10's row stands inside its ferry, and the stage's own `guardian` is empty there; ENG-W6MUD)
-const IDS = generateAllLevels().filter((l) => DIRECT_LEVELS[l.id] && (new RealPlay(l.id, 1).e as unknown as { pieces?: Array<{ kind: string }> }).pieces?.some((k) => k.kind === 'guardian')).map((l) => l.id);
+const IDS = [...generateAllLevels(), THORNBARK_LEVEL].filter((l) => (l === THORNBARK_LEVEL || DIRECT_LEVELS[l.id]) && (play(l.id).e as unknown as { pieces?: Array<{ kind: string }> }).pieces?.some((k) => k.kind === 'guardian')).map((l) => l.id);
 interface Toy { sim: RealPlay; q: GuardianPiece; /** what came to the page, and whether its filter let it through */ said: Array<{ text: string; through: boolean }> }
 const real = (id: string): Toy => {
-  const sim = new RealPlay(id, 1), e = sim.e as unknown as { pieces: Array<{ kind: string }>; callbacks: { onGuide: (text: string, s: number, passed?: boolean, o?: object) => void } }, q = e.pieces.find((k) => k.kind === 'guardian') as unknown as GuardianPiece, said: Toy['said'] = [];
+  const sim = play(id), e = sim.e as unknown as { pieces: Array<{ kind: string }>; callbacks: { onGuide: (text: string, s: number, passed?: boolean, o?: object) => void } }, q = e.pieces.find((k) => k.kind === 'guardian') as unknown as GuardianPiece, said: Toy['said'] = [];
   e.callbacks.onGuide = (text, _s, passed, o) => { if (!passed) said.push({ text, through: !!engineGuideLine(text, id, { dot: true, ...o } as never)?.text }); }; sim.safe = false; sim.p.invincibleTimer = 0; return { sim, q, said };
 };
 const thumb = (sim: RealPlay) => { (sim.e as unknown as { input: { touchesDown: number } }).input.touchesDown = 1; }, hostOf = (sim: RealPlay) => (sim.e as unknown as { pieceHost: PieceHost }).pieceHost;
