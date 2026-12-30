@@ -5,10 +5,11 @@ Branch `t-eng-w7face`, hash: see the last section. To play: `python3 tools/testl
 **Wet mud is a coat. The little ones grab it, the big ones ask for it, and to stay beside somebody with it IS giving. Who has it sleeps, and is a step.**
 
 ## What I do not trust, worst first
-1. The lead's mark for the sloppy child, under 4:00, is met in four of eight plays; the others are 4 to 14 s over. The longest quiet is 15.5 s, half a second over the mark. Places 10 and 14 take longest.
-2. A child on Easy needed 3:52 and 4:03 before the last changes; not played on the page since.
-3. Nobody has heard the call or the sniff, and nobody has played it on a real phone.
-4. A big sleeper's back throws him a little higher than the ground does (22% faster). No picture shows it.
+1. The sloppy child, Normal, on the last level (with 'behind him'), seed 5: 232 s upright, 262 sideways, one quiet of 17 s in place 3; other tests ran beside it, so it may be a little slow. The lead accepts a few seconds over 4:00.
+2. A very halting thumb (it stands 6 tenths of every second) that wanders on past both thieves of 'the third one' and then turns back loses a heart.
+3. Easy has not been played on the page since Tuesday: by its tests, and by DIRECT-53 on Easy before the last changes.
+4. Nobody has heard the call or the sniff, and nobody has played it on a real phone.
+5. A big sleeper's back throws him a little higher than the ground does. No picture shows it.
 
 ## The lead's six orders of 12:31 PM
 | # | order | how it is now | how it is checked |
@@ -33,8 +34,14 @@ Branch `t-eng-w7face`, hash: see the last section. To play: `python3 tools/testl
 | one robber less on Easy | the one in place 6: he cost a child 25 s there, now 16 | test |
 | mud behind the robber of place 6 | who was robbed ran 730 px back and 730 on | the law test |
 
+## Wednesday afternoon (DIRECT-53's second read, REL-52's read, the lead)
+- **Robbed where both thieves must have him:** the mud in his fur keeps him cool 3 s, till he stands on cool ground. Tests: a halting thumb gets out of every such field unhurt (red without it); who never had a coat has none of it; it carries nobody over another field.
+- **The ground, second half:** World 9's open rock waits for two pictures. One function answers for who draws and for who keeps (groundSheetIn). Test: both orders, the second failing twice, given up before.
+- **One place more, 'behind him':** the sure hand was home in 119.6 s, two minutes are the least. Now 126 s without a page on Normal, 127 on Easy; on the page 132 and 133 s, 0 hearts. The child's hand needs 7 s for it.
+- Dot speaks after 3.5 s, he gets up after 10; her joke is said on the floor of 'all of it'; nothing of a cut bloom at hot ground; the one on the shelf notices him from all of it.
+
 ## The dead end behind the coat, and how it is tested now
-**What it was:** place 13. The big one hands his coat on to the tired little one and follows whoever has mud. A quick hand ran on to the wall in a new coat while she was still handing the first one on. She only sees 440 px; he stood at the wall 700 px away, she never came, and nothing ever happened again.
+**What it was:** place 14 ('all of it'). The big one hands his coat on to the tired little one and follows whoever has mud. A quick hand ran on to the wall in a new coat while she was still handing the first one on. She only sees 440 px; he stood at the wall 700 px away, she never came, and nothing ever happened again.
 **Why my test had not found it:** its hands all wait, or turn round after a while. None ran to the wall and stayed there.
 **Now:**
 - She comes to the end of her way to whoever waits there in her coat, however far off he is; and if she lies asleep in the wrong place she gets up for it.
@@ -57,12 +64,13 @@ Branch `t-eng-w7face`, hash: see the last section. To play: `python3 tools/testl
 | 9 upstairs | the same, over a hot stretch | mud up the tail, past the heat, to the next big one |
 | 10 for somebody else | who needs it more? | the tired little one; then the big one lifts Pokey |
 | 11 the third one | is one step enough? | two robbers on hot tiles are the stairs |
-| 12 for him | the tired one is far, over the hot tiles, past a robber | the coat is what crosses the heat |
-| 13 all of it | | robbers, one who follows and has a tired one |
-| 14 the end | | the paw, mud for him, a cloud |
+| 12 behind him | the mud lies behind him: who comes to whom? | past the one who wants it; he comes after it and is the step |
+| 13 for him | the tired one is far, over the hot tiles, past a robber | the coat is what crosses the heat |
+| 14 all of it | | robbers, one who follows and has a tired one |
+| 15 the end | | the paw, mud for him, a cloud |
 
 ## Hearts (the lead, 12:02 PM)
-Normal: with the coat a bump costs the coat; without it a bump or a burn costs a heart. Easy: no hearts are lost. Two hearts lie on the way (place 7 and place 12). The flags give none back.
+Normal: with the coat a bump costs the coat; without it a bump or a burn costs a heart. Easy: no hearts are lost. Two hearts lie on the way (place 7 and place 13). The flags give none back.
 
 ## Finger on the page, 390x844 and 844x390
 Wednesday, dff16e61e2, the sloppy child on Normal (the lead's four seeds; theirs was 301 s with seed 5):
@@ -90,7 +98,8 @@ On 1fc00d8769 (Tue 12-29), every hand both ways up. After it only the cloud at t
 |---|---|---|---|
 | 6 past a robber | 10 | 23 | 13 |
 | 9 upstairs | 6 | 19 | 13 |
-| 12 for him | 6 | 16 | 10 |
+| 12 behind him | the mud lies behind him: who comes to whom? | past the one who wants it; he comes after it and is the step |
+| 13 for him | 6 | 16 | 10 |
 | 3 to whom | 6 | 13 | 7 |
 | 2 keep it | 6 | 12 | 6 |
 | 10 for somebody else | 6 | 11 | 5 |
@@ -99,4 +108,4 @@ On 1fc00d8769 (Tue 12-29), every hand both ways up. After it only the cloud at t
 It is not one place. The three slowest are the three where a greedy one sits between the mud and who needs it: he is robbed there and goes back once. That is the lesson itself, so nothing was shortened.
 
 ## Checked, and not
-@CHECKED@
+On the hash of the last commit of the level (a6976b4b6e): its own tests 81 of 81, handMadePace 9-6 both settings, types; pictures of the new place both ways up. On 7c90fc1964, before the new place: shipped build, chunk check, draw check 9-6, clip check. NOT: the whole list of tests in one go by me (77 of 555 files on 7c90fc1964; nothing of 9-6 red but its pace, cured since), a real phone, sound.
