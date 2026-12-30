@@ -150,7 +150,7 @@ export class BentTreePiece implements StagePiece {
     if (this.state === 'off' && this.afar) return false;
     return !this.smoke && !(this.at?.day && this.gaze < GAZE.s) && (this.made ? this.misses >= 2 : true) && this.state !== 'gulp' && this.state !== 'cough' && this.state !== 'pinned' && this.state !== 'inside' && this.state !== 'done';
   }
-  private afar = false;
+  private afar = true;
   /** off an edge with the thumb still down: set back, he stands till it is lifted (freshThumb.ts) */
   private readonly oldThumb: FreshThumb;
   private held = 0;
