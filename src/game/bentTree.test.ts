@@ -275,7 +275,7 @@ const onFoot = (t: Toy, to: BentTreeRow, most = 25) => {
 };
 const petals = (t: Toy) => (t.sim.e as unknown as { collectibles: Array<{ type: string; x: number; y: number; collected?: boolean }> }).collectibles.filter((q) => q.type === 'flower');
 test('the petals: at most six in a picture, never two screens without one, none in the rock', () => {
-  const t = toy('whole'), all = petals(t), rows = t.P.rows, plats = (t.sim.e as unknown as { platforms: Array<{ x: number; y: number; width: number; height: number }> }).platforms; assert.ok(all.length >= 30, `${all.length}`);
+  const t = toy('whole'), all = petals(t), rows = t.P.rows, plats = (t.sim.e as unknown as { platforms: Array<{ x: number; y: number; width: number; height: number }> }).platforms; assert.ok(all.length >= 29, `${all.length}`);
   for (const q of all) assert.ok(!plats.some((z) => q.x > z.x && q.x < z.x + z.width && q.y > z.y && q.y < z.y + z.height), `${q.x},${q.y} is in the rock`);
   // (what a phone shows at the widest, him at his smallest: 48 px upright, 45 sideways)
   for (const [w, h] of [[684, 1477], [1576, 728]]) for (const q of all) for (const [dx, dy] of [[0, 0], [w, 0], [0, h], [w, h], [w / 2, h / 2]]) {
@@ -286,9 +286,9 @@ test('the petals: at most six in a picture, never two screens without one, none 
   for (const [w, h] of [[684, 1477], [1576, 728]]) { let gone = 0; for (let i = 1; i < way.length; i++) { const a = way[i - 1], b = way[i], n = Math.max(1, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 40)); if (rows.some((r) => r.mouth && r.x === a.x)) { gone = 0; continue; }
     for (let k = 1; k <= n; k++) { const x = a.x + ((b.x - a.x) * k) / n, y = a.y + ((b.y - a.y) * k) / n; gone = all.some((q) => Math.abs(q.x - x) < w / 2 && Math.abs(q.y - y) < h / 2) ? 0 : gone + Math.hypot(b.x - a.x, b.y - a.y) / n / Math.min(w, h); assert.ok(gone < 2, `${gone.toFixed(1)} screens without, at ${Math.round(x)},${Math.round(y)}`); } } }
 });
-test('the whole level, thirty trees and three walks: every ledge can be had with the bend its tree asks for, at its moment, on both settings; the walks on foot; no heart is lost', () => {
+test('the whole level, twenty-nine trees and three walks: every ledge can be had with the bend its tree asks for, at its moment, on both settings; the walks on foot; no heart is lost', () => {
   for (const setting of ['normal', 'easy'] as const) {
-    const t = toy('whole', setting), hp = t.e.player.hp, rows = t.P.rows; assert.equal(rows.length, 30);
+    const t = toy('whole', setting), hp = t.e.player.hp, rows = t.P.rows; assert.equal(rows.length, 29);
     for (let i = 0; i < rows.length; i++) {
       if (t.P.state === 'off') onFoot(t, rows[i]);
       t.until(() => t.P.at === rows[i] && (t.P.state === 'on' || t.P.state === 'pinned'), 330, `on tree ${i + 1}`);

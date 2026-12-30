@@ -6,6 +6,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { TouchRig, stroke } from './touchRig.ts';
 import { PadInput } from './padControl.ts';
 import { withFixtureConfig } from './realPlay.ts';
@@ -50,6 +51,7 @@ const HOLDS: Record<string, { make: (w: number) => TouchRig; ready?: (r: TouchRi
   'the ground': { make: bare([]), ready: (r) => r.r.stand(3000, 4000), done: (r, x, d) => (r.p.x - x) * d > 40 },
   'a vine': { make: bare([vine(1, 3000)]), ready: (r) => r.r.climb(r.r.vines[0], 2400), done: (r, _x, d) => !r.p.climbing && r.p.vx * d > 0 },
   'two vines': { make: bare([vine(1, 3000, { field: true }), vine(2, 3056, { field: true }), vine(3, 2944, { field: true })]), ready: (r) => r.r.climb(r.r.vines[0], 2400), done: (r, x, d) => (r.p.x - x) * d > 20 && r.p.climbing },
+  'two vines, a push held goes on': { make: bare([vine(1, 3000, { field: { again: 0.24 } }), vine(2, 3056, { field: { again: 0.24 } }), vine(3, 2944, { field: { again: 0.24 } })]), ready: (r) => r.r.climb(r.r.vines[0], 2400), done: (r, x, d) => (r.p.x - x) * d > 20 && r.p.climbing },
   'a liana': { make: bare([vine(1, 3000, { vineType: 'swing_liana' })]), ready: (r) => r.r.swing(r.r.vines[0], { angle: 0, omega: 0.2, len: 200 }), done: (r, _x, d) => !!r.p.isVineSwinging && (d > 0 ? r.input.state.right : r.input.state.left) },
   'a net': { make: (w) => new TouchRig(NET_TOY, 1, w), ready: (r) => { r.r.stand(760, NET_ROW.floor); r.clear(); r.run(300); r.input.triggerTouchClimb(-1); r.input.triggerTouchUp(0); r.run(500); r.input.releaseTouchUp(); r.input.triggerTouchClimb(0); }, done: (r, x, d) => r.p.netId !== undefined && (r.p.x - x) * d > 20 },
   'a dug wall, under its roof': { make: dug('wall'), done: (r, x) => !!r.p.hanging && x - r.p.x > 20, ways: [-1] },
@@ -158,4 +160,21 @@ test('he hangs from his own roof, the thumb has lifted, and it pushes up again: 
   });
   all(() => { for (const [way, w] of [WAYS[0], WAYS[1]]) { const r = HOLDS[DUGS[1]].make(w), e = r.r.e as unknown as { dugHold: DugHold | null }; let off = false; r.clear(); r.run(600); thumb(r, way, [[120, 0, -70]], 600, () => { off ||= !e.dugHold; }); if (!off) bad.push(`${way} ${w}: under a closed roof a quick flick up does not let go`); } }, CLOSED);
   assert.deepEqual(bad, []);
+});
+test('BETWEEN VINES SIDE BY SIDE WHERE A PUSH HELD GOES ON (9-8) a calm push is a push (ENG-W5D, 12-29: of 45 to 80 px in 0.2 to 0.4 s, held, half did nothing, of shorter ones all; a child hung there till the light had him): a thumb that lands and goes 25 to 80 px to the side takes him to the next vine, slow or quick', () => all(() => {
+  const bad: string[] = [], H = HOLDS['two vines, a push held goes on'];
+  for (const [way, w] of WAYS) { if (way === 'pad') continue; for (const d of [1, -1] as const) for (const px of [25, 40, 60, 80]) for (const ms of [100, 200, 300, 400]) {
+    const r = H.make(w); H.ready!(r); r.clear(); r.run(200); const x = r.p.x; let did = false;
+    thumb(r, way, [[ms, px * d, 0]], 500, () => { did ||= H.done(r, x, d); });
+    if (!did) bad.push(`${way} ${w}: ${px * d} px in ${ms} ms: ${r.words().join(' ')}`);
+  } }
+  assert.deepEqual(bad, []);
+}));
+test('and nowhere else: on 1-4\'s vines side by side a thumb is read as ever (REL-52, 12-29)', () => all(() => {
+  for (const [what, want] of [['two vines', false], ['two vines, a push held goes on', true], ['a vine', false]] as const) { const H = HOLDS[what], r = H.make(390); H.ready!(r); r.run(200); assert.ok(r.p.climbing, what); assert.equal(r.input.onField, want, what); }
+}));
+test('the page asks the game all that the rig asks it, so what is tested here is what a thumb meets', () => {
+  const read = (f: string) => readFileSync(new URL(f, import.meta.url), 'utf8'), asks = [...read('./touchRig.ts').matchAll(/(\w+): \(\) => !?inp\.\w+/g)].map((m) => m[1]);
+  assert.ok(asks.includes('onField') && asks.length >= 8, asks.join());
+  for (const q of asks) assert.match(read('../components/TouchController.tsx'), new RegExp(`\\b${q}: \\(\\) => !?inputEngine\\.`), q);
 });

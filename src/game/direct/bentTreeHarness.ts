@@ -57,7 +57,7 @@ function coughRows(): BentTreeRow[] {
   return [{ x, floor, far: LEVEL.far, breath: true, ledge: { x0: x - 300, x1: x + LEDGE.front }, mouth: { ...m, cough: c } }, ...up];
 }
 /**
- * THE WHOLE OF 9-7 IN GRAY (reference/design/v2/w9-7-plan.md): thirty trees and three walks. THE FIRST HALF STANDS BY ITSELF (lowerTrees), so that it can change without the second: that only
+ * THE WHOLE OF 9-7 IN GRAY (reference/design/v2/w9-7-plan.md): twenty-nine trees and three walks. THE FIRST HALF STANDS BY ITSELF (lowerTrees), so that it can change without the second: that only
  * asks where the first mouth is. What he walks on is each half's `ground`.
  */
 type Step = { dx: number; up: number; back?: number; front?: number } & Partial<BentTreeRow>;
@@ -113,20 +113,22 @@ function upperTrees(m: { x: number; y: number }): Half {
     { dx: -310, up: 450, ...row, old: undefined, risk: undefined, bed: true }, // somebody's bed: softly
     { dx: 200, up: 260, ...row, risk: undefined }, // OLD: held before it breathes out, to the right (missed, he stays on it: thrown back onto the bed, an impatient thumb lost half a minute between the two)
     { dx: 330, up: 455, ...row, old: undefined, risk: undefined }, // and thin: wait for the long one
-  ]), up = rows[rows.length - 1], W = { x: up.x + 330, floor: up.floor - 455, guide: true as const };
+  ]), up = rows[rows.length - 1], W = { x: up.x + 330, floor: up.floor - 455, guide: true as const, look: up.x + 330 + CREST };
   up.land = W;
-  // WALK 3: the one of smoke goes ahead of him, up and down, and sits down at its table. There stands the still tree: none at all
-  const [still, ...rest] = laid(W.x + 2200, W.floor, { breath: 'row', still: { table: 215 }, flag: true, back: 100, front: 445 } as Partial<BentTreeRow>, [
-    { dx: 165, up: 260, breath: true, back: 80 }, { dx: 330, up: 455, breath: true, back: 96 }, { dx: 165, up: 260, breath: true, lean: LEAN }, { dx: -310, up: 450, breath: true, back: 118, bed: true }, { dx: 310, up: 450, breath: true, back: 118 }, // it breathes again: the wind; near; a crooked one that leans his way already, to the left: all his thumb, or a little and the wind; somebody's bed: softly, and then wait for the wind; and the last mouth
+  // WALK 3: the one of smoke goes ahead of him, up and down; on the crest it stands and looks out, where the far mountain smokes as the one inside snores; and it sits down at its table. There stands the still tree: none at all
+  const [still, ...rest] = laid(W.x + 3500, W.floor, { breath: 'row', still: { table: 215 }, flag: true, back: 100, front: 445 } as Partial<BentTreeRow>, [
+    { dx: 165, up: 260, breath: true, back: 80 }, { dx: 330, up: 455, breath: true, back: 96 }, { dx: 165, up: 260, breath: true, back: 118, bed: true }, { dx: 310, up: 450, breath: true, back: 118 }, // it breathes again: the wind; near; somebody's bed: softly, and then wait for the wind; and the last mouth
   ]), e = rest[rest.length - 1];
   e.mouth = { x: e.x + LEVEL.mouth.dx, y: e.floor - LEVEL.mouth.up, light: true };
   const all = [...rows, still, ...rest];
   return {
     rows: all,
-    ground: [...ledges(rows), ...walk(W.x - 100, still.x + 445, W.floor, [[400, 220, 84], [780, 200, 84], [980, 200, 168], [1420, 210, 84], [1700, 190, 84]]), ...ledges(rest)],
+    ground: [...ledges(rows), ...walk(W.x - 100, still.x + 445, W.floor, [[400, 220, 84], [780, 200, 84], [980, 200, 168], [1420, 210, 84], [1880, 200, 84], [2080, 200, 168], [2280, 200, 168], [2480, 200, 84], [3000, 190, 84]]), ...ledges(rest)],
     flags: [...all.filter((q) => q.flag && !q.still).map((q) => ({ x: q.x + 48, floor: q.floor })), { x: W.x + 60, floor: W.floor }, { x: still.x - 130, floor: still.floor }],
   };
 }
+/** the crest of the third walk, from where he lands: the middle of its top */
+const CREST = 2270;
 /** how far a crooked tree leans */
 const LEAN = 0.3;
 /** both halves, the cough between them */
@@ -140,11 +142,11 @@ export function wholeLevel(): Half {
  * THE PETALS: each lies where a good shot comes to its end, at the brow of the next tree's leaves. So it shows him no curve before he has tried, and praises him as he gets there (however he does: whoever is on the
  * tree has it, none is ever lost). On the walks, over the backs and the steps he hops onto. Never more than six in a picture (bentTree.test.ts)
  */
-export function bentPetals(W: Half): Array<{ x: number; floor: number; n: number }> {
-  const out: Array<{ x: number; y: number }> = [];
-  W.rows.forEach((r, i) => { const b = W.rows[i - 1]; if (!b || b.mouth || b.land || r.pinned || r.still) return; out.push({ x: r.x - 12 * Math.sign(r.x - b.x) + BENT.out * (r.lean ?? 0), y: r.floor - BENT.tall + BENT.dip * Math.abs(r.lean ?? 0) - 46 }); });
+export function bentPetals(W: Half): Array<{ x: number; floor: number; n: number; own?: true }> {
+  const out: Array<{ x: number; y: number; own?: true }> = [];
+  W.rows.forEach((r, i) => { const b = W.rows[i - 1]; if (!b || b.mouth || b.land || r.pinned || r.still) return; out.push({ x: r.x - 12 * Math.sign(r.x - b.x) + BENT.out * (r.lean ?? 0), y: r.floor - BENT.tall + BENT.dip * Math.abs(r.lean ?? 0) - 46, own: true }); });
   for (const q of W.ground) if ((q.thin ?? 0) > 60) { const over = W.ground.find((z) => z !== q && (z.thin ?? 0) > q.thin! && z.x0 < q.x1 && z.x1 > q.x0); if (!over) out.push({ x: (q.x0 + q.x1) / 2, y: q.y - PETAL_UP - 8 }); }
-  return out.map((q) => ({ x: Math.round(q.x), floor: Math.round(q.y + PETAL_UP), n: 1 }));
+  return out.map((q) => ({ x: Math.round(q.x), floor: Math.round(q.y + PETAL_UP), n: 1, ...(q.own ? { own: true as const } : {}) }));
 }
 export const wholeTrees = (): BentTreeRow[] => wholeLevel().rows;
 export function bentToyLayout(_s: Setting, way: string = 'level'): DirectLayout {

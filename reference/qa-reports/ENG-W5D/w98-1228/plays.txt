@@ -1,0 +1,15 @@
+== normal late 7
+sideways normal late 7: AT THE DOOR 145.7 s, {"zings":0,"lit":24,"passed":30,"hops":63,"throws":2}; view 1212 
+upright normal late 7: AT THE DOOR 146.1 s, {"zings":0,"lit":24,"passed":31,"hops":64,"throws":2}; view 560 by
+== normal child 3
+upright normal child 3: AT THE DOOR 152.5 s, {"zings":0,"lit":24,"passed":31,"hops":66,"throws":2}; view 560 b
+sideways normal child 3: AT THE DOOR 158.0 s, {"zings":1,"lit":24,"passed":30,"hops":66,"throws":2}; view 1212
+== easy child 2
+sideways easy child 2: AT THE DOOR 155.3 s, {"zings":0,"lit":24,"passed":31,"hops":62,"throws":2}; view 1212 b
+upright easy child 2: AT THE DOOR 156.0 s, {"zings":0,"lit":24,"passed":29,"hops":59,"throws":2}; view 560 by 
+== normal small 2
+upright normal small 2: AT THE DOOR 175.5 s, {"zings":2,"lit":27,"passed":35,"hops":78,"throws":2}; view 560 b
+sideways normal small 2: AT THE DOOR 176.8 s, {"zings":2,"lit":27,"passed":38,"hops":81,"throws":2}; view 1212
+== easy small 5
+sideways easy small 5: AT THE DOOR 158.3 s, {"zings":0,"lit":24,"passed":32,"hops":69,"throws":2}; view 1212 b
+upright easy small 5: AT THE DOOR 165.7 s, {"zings":1,"lit":26,"passed":33,"hops":67,"throws":2}; view 560 by 

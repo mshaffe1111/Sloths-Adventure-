@@ -71,7 +71,7 @@ const belly = () => pic('belly', 130, 66, (c) => { c.fillStyle = '#8e8e97'; c.st
 export function drawBelly(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, hit: number, f: 1 | -1 = 1, size = 1, snug = false, air?: number, rolls = 0) {
   if (size !== 1) { ctx.save(); ctx.translate(x, y); ctx.scale(size, size); drawBelly(ctx, 0, 0, t, hit, f, 1, snug, air, rolls); ctx.restore(); return; }
   const a = t - hit, k = a < 0.5 ? 1 - 0.5 * Math.cos(a * 22) * Math.exp(-a * 7) : air !== undefined ? FULL.low + (FULL.high - FULL.low) * air : snug ? 1.03 + 0.07 * Math.sin(t * 1.25) : 1 + 0.05 * Math.sin(t * 2.2 + x);
-  if (inW9('pepper')) { const hit_ = a < 0.6 ? Math.cos(a * 20) * Math.exp(-a * 6.5) : 0; drawJaguarBack(ctx, x, y, f, a < 0.6 ? 1 - 0.10 * hit_ : air !== undefined ? FULL.low + (FULL.high - FULL.low) * air : snug ? 1.03 + 0.055 * Math.sin(t * 1.25) : 1 + 0.03 * Math.sin(t * 2.2 + x), Math.max(0, 24 * hit_), a < 0.6 && air !== undefined ? Math.max(air, 0.25) : air, snug, rolls); return; }
+  if (inW9('pepper')) { const hit_ = a < 0.6 ? Math.cos(a * 20) * Math.exp(-a * 6.5) : 0; drawJaguarBack(ctx, x, y, f, a < 0.6 ? 1 - 0.10 * hit_ : air !== undefined ? FULL.low + (FULL.high - FULL.low) * air : snug ? 1.03 + 0.055 * Math.sin(t * 1.25) : 1 + 0.03 * Math.sin(t * 2.2 + x), Math.max(0, 24 * hit_), a < 0.6 && air !== undefined ? Math.max(air, 0.25) : air, snug, rolls, a >= 0 && a < LAUGHS); return; }
   ctx.save(); ctx.translate(x, y - 36); ctx.scale(f, 1); ctx.drawImage(flop(), -110, 0, 220, 40); ctx.restore();
   const h = 54 * k, w = 124 * (2 - k); ctx.drawImage(belly(), x - w / 2, y - h, w, h + 2);
 }
@@ -87,9 +87,11 @@ export function stampChip(ctx: CanvasRenderingContext2D, x: number, y: number, a
   if (inW9('sleeper')) { ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, a * 2.6)); ctx.translate(x, y); ctx.rotate((1 - a) * (n % 2 ? -8 : 7) + n * 1.3); stampW9(ctx, CHIPS[n % 3], -12, -7); ctx.restore(); return; }
   ctx.globalAlpha = Math.max(0, a); ctx.drawImage(burnt(), x - 13, y - 7, 26, 14); ctx.globalAlpha = 1; }
 /** ... as he rolls: turned about the middle of him */
+/** so long (s) a sleeper laughs, the eye pressed shut, when somebody lands on her; then she opens it and looks */
+const LAUGHS = 0.45;
 export function drawBellyTurned(ctx: CanvasRenderingContext2D, x: number, y: number, turn: number, t: number, f: 1 | -1, hit = -9, size = 1, snug = false, air?: number, /** he has an eye open: it turns with him */ eye = false) {
-  if (!turn) { drawBelly(ctx, x, y, t, hit, f, size, snug, air); if (eye) drawEye(ctx, x, y, f, size); return; }
-  ctx.save(); ctx.translate(x, y - (38 + 60 * Math.abs(Math.sin(turn))) * size); /* (he is longer than he is high: no head in the rock) */ ctx.rotate(turn); drawBelly(ctx, 0, 38 * size, t, -9, f, size, snug, air, Math.max(0.05, Math.min(1, 2.5 * Math.abs(Math.sin(turn))))); if (eye) drawEye(ctx, 0, 38 * size, f, size); ctx.restore(); /* (a cub is a cub in the air, too) */
+  if (!turn) { drawBelly(ctx, x, y, t, hit, f, size, snug, air); if (eye && t - hit >= LAUGHS) drawEye(ctx, x, y, f, size); return; }
+  ctx.save(); ctx.translate(x, y - (38 + 88 * Math.abs(Math.sin(turn)) + 36 * Math.max(0, -Math.cos(turn))) * size); /* (he is longer than he is high, and his legs are longer than his back is thick: no head and no paw in the rock) */ ctx.rotate(turn); drawBelly(ctx, 0, 38 * size, t, -9, f, size, snug, air, Math.max(0.05, Math.min(1, 2.5 * Math.abs(Math.sin(turn))))); if (eye) drawEye(ctx, 0, 38 * size, f, size); ctx.restore(); /* (a cub is a cub in the air, too) */
 }
 const bowl = () => pic('bowl', 220, 60, (c) => { c.fillStyle = '#c9d6db'; c.fillRect(20, 6, 180, 44); c.fillStyle = '#5d5d66'; c.strokeStyle = INK; c.lineWidth = 3; for (const x of [2, 194]) { c.beginPath(); c.rect(x, 0, 24, 56); c.fill(); c.stroke(); } });
 const pot = () => pic('pot', 50, 46, (c) => { c.fillStyle = '#a5a5ae'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.moveTo(8, 14); c.quadraticCurveTo(0, 44, 25, 44); c.quadraticCurveTo(50, 44, 42, 14); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(4, 13); c.lineTo(46, 13); c.stroke(); });
@@ -108,15 +110,15 @@ export function drawBasinFront(ctx: CanvasRenderingContext2D, x: number, y: numb
   for (const [w, at] of [[u, x], [u2, x - 60]] as const) if (w < 1) for (let i = 0; i < 13; i++) { const k = (i * 0.618) % 1, up = (Math.sin(i * 12.9898) * 43758.5453) % 1, v = Math.min(1, w * 1.25 - k * 0.2); if (v > 0) stampPuff(ctx, at + (k - 0.5) * 190 * (0.5 + v * 0.7), y - 20 - 230 * v * (0.45 + 0.55 * Math.abs(up)), 16 + 34 * v, 1 - v, false); }
 }
 /** him on the stick: hugging it, his toes on the peg. `down` 0..1: how deep it is pressed now; `lean`: the tilt (radians) */
-export function drawOnStick(ctx: CanvasRenderingContext2D, p: PlayerState, share: number, down: number, lean: number, pulled: boolean, bud = 0, last = false): boolean {
+export function drawOnStick(ctx: CanvasRenderingContext2D, p: PlayerState, share: number, down: number, lean: number, /** how far he has gathered himself for a push (0, 1; a little over it as he drops into it) */ pulled: number, bud = 0, last = false, /** so small he makes himself under a low rock (0, 1) */ small = 0): boolean {
   const f = p.facing;
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.rotate(lean);
   ctx.save(); ctx.translate(f * 17, 0); ctx.rotate(f * 0.05); ctx.scale(1, 1 - down * 0.14); /* (one landing left in it: it trembles, and its foot glows) */ if (last) ctx.translate(1.3 * Math.sin(p.y * 1.7 + p.x), 0); stampStick(ctx, share, true, last); if (last && !inW9('sleeper')) ctx.drawImage(ember(), -13, -17, 26, 26); if (bud > 0) { const u = Math.min(1, bud * 4); if (inW9('pepper')) stampW9(ctx, 'leaf', -26 * u, -stickLen(share) - 30 * u, 52 * u, 36 * u); else ctx.drawImage(leaf(), -26 * u, -stickLen(share) - 30 * u, 52 * u, 36 * u); } ctx.restore();
-  ctx.translate(-f * 3, -pegUp(share) * (1 - down * 0.5));
+  ctx.translate(-f * 3, -pegUp(share) * (1 - down * 0.5) + 9 * pulled + 17 * small);
   // (pulled in: he hangs his weight on it)
-  ctx.scale(f * (1 + down * 0.16), (1 - down * 0.24) * (pulled ? 0.93 : 1));
+  ctx.scale(f * (1 + down * 0.16) * (1 + 0.1 * pulled), (1 - down * 0.24) * (1 - 0.17 * pulled) * (1 - 0.13 * small));
   const ok = heroStill(ctx, pulled || down > 0 ? 'climb_2' : p.vy < 0 ? 'climb_0' : 'climb_1', false);
   ctx.restore();
   return ok;
@@ -140,9 +142,18 @@ export function drawTree(ctx: CanvasRenderingContext2D, x: number, y: number, h:
   ctx.drawImage(trunk(), x - 20, y - up + ch * 0.45, 40, up - ch * 0.45 + 4);
   ctx.drawImage(crown(), x - wide / 2, y - up - 6, wide, ch);
 }
+/** THE COOL UNDER A LOW ROCK (StickRow.roofs low; ART-W6, 12-28): a blue shade on the ground from edge to edge of it, darkest in its middle, and a cool dimness in the air under the stone: "low" and "cool" before one
+ *  reads anything, and what she sleeps in. Two pictures made once and stretched. `y`: the rock's underside, `deep`: so far under it the ground lies */
+const lowPool = () => pic('low-pool', 256, 48, (c) => { for (let k = 0; k < 256; k++) for (let j = 0; j < 48; j += 2) { const u = Math.abs(k - 127.5) / 128, v = (j - 14) / (j < 14 ? 14 : 34), a = Math.min(1, (1 - u) * 7) * (0.36 + 0.34 * (1 - u * u)) * Math.max(0, 1 - v * v); if (a > 0.005) { c.fillStyle = `rgba(17,24,48,${a.toFixed(3)})`; c.fillRect(k, j, 1, 2); } } });
+const lowAir = () => pic('low-air', 128, 112, (c) => { // (its first 16 rows lie over the stone's broken foot: they come in softly and near black; its sides go out wide, and wider the lower: shade, no beam)
+  for (let k = 0; k < 128; k++) for (let j = 0; j < 112; j++) { const v = Math.max(0, (j - 16) / 95), u = Math.min(1, Math.min(k, 127 - k) / (26 + 38 * v)), a = u * u * (3 - 2 * u) * (0.37 - 0.29 * v) * Math.min(1, j / 16); if (a > 0.005) { const b = Math.min(1, j / 24); c.fillStyle = `rgba(${Math.round(16 + 32 * b)},${Math.round(18 + 22 * b)},${Math.round(26 + 44 * b)},${a.toFixed(3)})`; c.fillRect(k, j, 1, 1); } }
+});
+export function drawLowShade(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, /** where the ground there is cool: only there it lies in blue shade. Hot stone keeps its own color, blue says that it does not burn */ cool: ReadonlyArray<readonly [number, number]> = [[x0, x1]], deep = 240): void {
+  ctx.drawImage(lowAir(), x0 + 2, y - 40, x1 - x0 - 4, deep + 40); for (const [a, b] of cool) ctx.drawImage(lowPool(), a - 8, y + deep - 12, b - a + 16, 40);
+}
 /** a crown's shade on the ground: dark, with the crown's own lobes at its edge (never blue: that was water; the lead, 12-25) */
 const shade = () => pic('shade', 240, 32, (c) => { c.fillStyle = '#1f2127'; c.fillRect(0, 0, 240, 20); c.beginPath(); for (const [x, r] of [[20, 9], [48, 13], [84, 14], [122, 13], [158, 14], [194, 13], [222, 9]]) { c.moveTo(x + r, 17); c.arc(x, 17, r, 0, 7); } c.fill(); });
 export function drawShade(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number) { if (x1 > x0 && inW9('ground')) { drawShadeW9(ctx, (x0 + x1) / 2, y, x1 - x0); return; } const cv = shade(); if (x1 > x0) ctx.drawImage(cv, x0, y - 5, x1 - x0, 32); }
 export function stampPuff(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, a: number, dark: boolean) { const wet = inW9('pepper'); ctx.globalAlpha = a; ctx.drawImage(dark ? (wet ? soot() : smoke()) : wet ? steam() : puff(), x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1; }
 /** under the title card: nothing is baked while he plays */
-export function warmStick() { stick(); burnt(); pegPic(); puff(); smoke(); earth(); trunk(); crown(); leaf(); flop(); belly(); bowl(); pot(); shade(); eye(); ember(); steam(); soot(); }
+export function warmStick() { stick(); burnt(); pegPic(); puff(); smoke(); earth(); trunk(); crown(); leaf(); flop(); belly(); bowl(); pot(); shade(); eye(); ember(); steam(); soot(); lowPool(); lowAir(); }
