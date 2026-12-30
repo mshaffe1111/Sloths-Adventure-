@@ -89,6 +89,21 @@ First piece `5d9accd5a2dc50eae33104503445ac4a5e0c441c` (ocelot, wall; the lead: 
 5. **2-10's crocodile (DIRECT-64):** not out of a slice of him, but painted new it can be done at $0 (reference/art/w2-ferry/ferry-trial.webp, a first try, too much like a wall). Only after 2-10 is said yes to in gray.
 6. 8-9's littlest on his back, if asked; 9-6 when the lead says so.
 
+
+## 12-30, evening (written 6:14 PM): newest first
+| What | Hash | On | Checked | Not checked |
+|---|---|---|---|---|
+| 1-10 Venom Fang: collar, thick neck, one outline, a real bow when he looks back | 62c5891a7bd422b12a2957c10d68387a46b98b6f | ENG-W6LIGHTS 8213b49d7d | real level both ways, 225 tests, draw check | Easy on this hash, whole test list |
+| S-1 Thornbark's arm (8 pictures) and claws (3), not wired in | b1a15985004cebaf0b8b0e011f0d1b58f3a979a1 | W8-PITCH-2 03bd063393 | only put together by hand | anything in the game |
+| Crocus Rex whole in the story (alone in its commit) | 20806e616d0e1c2b550542eb6fc02e80bbc9ab4b | 0.10.32's 115fcd68cc | 138 story and art tests, artcheck | seen in the story itself |
+| Reaver, Monarch, stone Drake solid in the story | de19a77ae519c07425a66984950f1857e544f0da | the one above | the same | the same |
+| 4-10 collar | 0a5c01db14cf458d755c1949cc7c06138ae310d6 | ENG-W5G 920663a765 | toy both ways | Easy, real level, draw check |
+| 5-10 Queen; then her chair | 6423528e692dea81fe8a6d27f259f1d5957b2ae1; 85425ebd4ceae644d6565d530fcc8dd0a722032c | ENG-W6BASKET 08069ff686 | toy both ways, draw check; chair: tests only | chair in the level |
+
+Never use b7b2880cef (the crocodile made from the old sheet: it brings the Queen's paper back).
+**Now:** the ending's cards (src/assets/story/cards): reference/art/guardian-eye/cards-side-by-side.jpg. Another animal than in the level: 1-10, 3-10, 5-10, and 4-10 half; 2-10 wants his flower crown and yellow eye; 9-10 waits for its new game. No collar on a card: they come after World 10.
+One iron for all: tools/art/iron/band.py (the stone is drawn by each level).
+
 ---
 (12-25)
 
