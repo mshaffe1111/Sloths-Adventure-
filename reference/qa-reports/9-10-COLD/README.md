@@ -165,3 +165,30 @@ stone goes red as a whole and gets brighter until it sinks; take the floor line 
 - Round one, two and three and the end run through both ways up, five hearts, no page errors.
 
 **Limits:** not cold; a small program played the hands; no speed, no sound, no phone. How a bright phone screen shows the dark stones I can't say.
+
+## The stones again (455cae711), Wed 12-30, 1:05 to 1:20 PM ET
+
+**YES, NOW I CAN READ THEM, both ways up. For me 9-10 may go on.** Picture: `stones2.jpg` (nothing; lit; red; sunk), against `stones.jpg` before.
+
+The same measurement, same patch of stone, upright, average brightness of 255:
+
+| | before (d80dd30d1) | now (455cae711) |
+|---|---|---|
+| nothing | 62 | 61 |
+| lit, as the coal arrives | 66 | **128** |
+| red | 100, only the cracks | 84 to 87, but the whole stone red (149/58/46) |
+
+- **Lit:** at once, out of the corner of the eye, from the moment Drake opens his mouth, and under Pokey's own feet too (5 of 5 dangerous coals).
+- **Red:** no mistaking it for gold or for black.
+- **Sunk:** only lava there. Nobody will step into that.
+- **The square** is smoke now, and funny again.
+- All three rounds and the end ran through both ways up, five hearts, no page errors.
+
+**Small things, none holds it up**
+1. Red gets hardly brighter towards the end (84 to 87). A quick flicker in the last quarter second would say "now".
+2. The gold is a flat frame with straight corners laid on a ragged stone. It should follow the stone's edge.
+3. A sunken stone comes back up in the same red as one that is about to sink. I couldn't tell the two apart in a still picture.
+4. Whoever does nothing gets coals on his own stone without any gold. They do him no harm (45 s, no heart), so it's no lie, but it looks like a forgotten warning.
+5. The kettle still hangs in the air; the builder knows.
+
+**Limits:** not cold; a small program played the hands; no speed, no sound, no phone. Whether one can stand on a stone that comes back red I did not try.
