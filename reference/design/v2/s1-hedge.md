@@ -1,16 +1,23 @@
-# S-1, THORNBARK, "One bite at a time": all three rounds and the end (W8-PITCH-2, Tue 12-29)
+# S-1, THORNBARK, "One bite at a time": all three rounds and the end (W8-PITCH-2, Tue 12-29; the real level, Wed 12-30)
+**NOW: this IS stage S-1** (found from 7-7): his talk, the card, the room, "FREE AT LAST", his talk, the Thorn Heart. The old fight, its brain, puppet and snarling picture are gone. Goal "Nibble a way through to him"; card "His eyes go red? Back to the old roots." The level is data in `src/game/direct/levelS1.ts`. Pictures of the real game: `pics/s1-real-up.jpg`, `pics/s1-real-side.jpg`. Where a line further down says something else, this counts:
+- **Every help is Pokey's own thought.** Dot is away through World 7 and the real game says no line of hers there; on the toy page alone they were heard. The nine: "I'll nibble. Then back to the roots!" · "Red eyes? Back to the roots!" · "That hedge looks tasty. One nibble?" · "Right behind his arm: in I go!" · "I'll bite the root!" · "It's stuck! Now I bite!" · "The last bit! I'll eat it up!" · "Behind his arm! Then I bite!" · "I'll pull it out!". The lead has not said yes to these words yet.
+- **Seen, not only sent:** each of the eight that teach was read off the screen of the real game on Normal, upright and sideways, by a hand that understands nothing; asked for again it is seen again.
+- **Round two:** the way stands open 4 s, every time (Easy 5). "in I go!" comes only while there is a way in, or as his eyes go red for the next. Who stands back and is never struck hears it too, after 18 s.
+- **The light at the roots is true:** it ends where his claws end; a test walks Pokey through it px by px. His claws are painted where they strike.
+- **The bone's front end is gone** (it stood in the open hole, and at the end looked like the bone of his arm); his far hand is there. The end behind him stays. **Upright there is no veil.**
+- **No collar on him:** he is the one who would not kneel; the thorns are what holds him.
 **Play it:** `python3 tools/testlink/build.py --toy thorns`; the page is `tools/testlink/dist-toy-thorns/index.html`. Menu: each round alone, Normal or Easy. Pictures: `pics/s1-three-rounds.jpg`, `pics/s1-freed.jpg`.
-**Files:** the rules `src/game/thornHedge.ts` (one), `thornWay.ts` (two), `thornLash.ts` (three); what they do to Pokey `thornbarkRoom.ts`; the picture `thornbarkArt.ts`; row, words, hand `direct/thornHedgeHarness.ts`; tests `thornHedge.test.ts`. On the guardians' base (t-eng-w6herd 411d4ee24) and main 4b212821e. Where the lines on the rounds below speak of red light, see IN PAINT: there is none any more.
+**Files:** the rules `src/game/thornHedge.ts` (one), `thornWay.ts` (two), `thornLash.ts` (three); what they do to Pokey `thornbarkRoom.ts`; the picture `thornbarkArt.ts`; row, words, hand, level `direct/levelS1.ts`; the toy page `direct/thornHedgeHarness.ts`; tests `thornHedge.test.ts`, `levelS1.test.ts`. On the guardians' base (t-eng-w6herd 411d4ee24) and main 4b212821e. Where the lines on the rounds below speak of red light, see IN PAINT: there is none any more.
 
 ## The three rounds (SCOUT-W7 played it cold, 12-29; its four points and the lead's order are in)
 1. **Bite, and run.** Four bites, red eyes, "Run.", and the old roots glow warm. The arm comes out through his own hole, as high as the hole. Whoever is struck is carried back to the roots and the hole closes by one bite; struck again at once, by two; and then by all he had bitten. Through: Thornbark opens his eyes and looks at him, 1.7 s, before anything else happens. Then it all grows shut and puts him out.
-2. **His arm is the way in** (`thornWay.ts`). "It grows back. Follow my arm in." A bite closes at once. Three nibbles, or 2.4 s of nothing, and the whole way through the hedge glows red. The arm tears it open; as it goes back, the way stands open behind it, 3.1 s (Easy 4.1; half a second more each time he came too late). At its end a root: two bites and it snaps, the hedge closes and puts him gently out. Three roots. Whoever is struck: the arm takes the thorns back with it, and no way opens. Too late costs nothing, and what is bitten stays bitten.
+2. **His arm is the way in** (`thornWay.ts`). "It grows back. Follow my arm in." A bite closes at once. Three nibbles, or 2.4 s of nothing, and the whole way through the hedge glows red. The arm tears it open; as it goes back, the way stands open behind it, 4 s (Easy 5), the same every time. At its end a root: two bites and it snaps, the hedge closes and puts him gently out. Three roots. Whoever is struck: the arm takes the thorns back with it, and no way opens. Too late costs nothing, and what is bitten stays bitten.
 3. **Behind me.** The thorns let go of Thornbark, grow over the old roots and go for Pokey. Red runs along the whole floor; Thornbark's arm comes down, the red stops at it, and so does the thorn. It hangs in his arm: two bites, from as far as 78 px. Three alone, then three in pairs (one more bite, or back behind the arm?), then the stump: three bites.
-- **The last thorn is the player's.** "One is left. In my paw." His paw lies open, the thorn stands in it, and nothing happens. He looks at Pokey, then at the thorn, every 6 s; after 12 s Dot: "Pull it out!" A tap, a slipped tap, a flick up or sideways, or a step back from it: Pokey goes there, holds on, pulls. *Plop.*
+- **The last thorn is the player's.** "One is left. In my paw." His paw lies open, the thorn stands in it, and nothing happens. He looks at Pokey, then at the thorn, every 6 s; after 12 s Pokey: "I'll pull it out!" A tap, a slipped tap, a flick up or sideways, or a step back from it: Pokey goes there, holds on, pulls. *Plop.*
 - **The end answers:** Pokey climbs into the open paw, it lifts him and closes round him, Thornbark shuts his eyes and hums three notes. Only then the picture stops. If Pokey stands still at the roots in rounds one or two, he hums two and breaks off; the third time three.
 - **A lost life:** round one keeps the holes, round two the roots he is through, round three begins again. **Easy:** no heart, more time, and after 6 misses or a minute it is given.
 
-## Words (all YES, the lead 12-29; NEW since, the lead left the first to me: "It grows back. Follow my arm in." · "Right behind his arm! Run in!" · "Pull it out!")
+## The words before 12-30 (now see the top; all YES, the lead 12-29; NEW since, the lead left the first to me: "It grows back. Follow my arm in." · "Right behind his arm! Run in!" · "Pull it out!")
 From the page and the story: "Nibble! Then back to the roots!", "Run.". MINE: "That was not me." · "Red eyes? Back to the roots!" · "They want you now. Get behind me." · "It's stuck! Bite it!" · "Behind his arm! Then bite the thorn!" · "That's all of it! Eat it up!" · "One is left. In my paw." · the card "FREE AT LAST · THORNBARK".
 
 ## IN PAINT, and SCOUT-W7's second play worked in (Tue 12-29, 12:16 PM; `pics/s1-in-paint.jpg`, from the running page, sideways and upright)
@@ -20,9 +27,9 @@ From the page and the story: "Nibble! Then back to the roots!", "Run.". MINE: "T
 - **`GuardTell.hush()`** (guardian.ts, new, W8-PITCH-2): what is being said is over. S-1 uses it as the paw begins to move.
 - **The heap** by the roots grows with each bite, and in round three stands up against him.
 - **Under his arm** a tap takes the step to the thorn by itself (up to 120 px past where a bite reaches).
-- **The last thorn:** from farther off than 90 px a pull counts only 2.8 s after his paw is down and once the thumb has rested 0.3 s (or once Dot has spoken, 12 s). Near the paw at once.
-- **At the roots, nothing red:** after 6 s one eye opens and looks at Pokey and at the hedge; after 12 s Dot: "The hedge! Walk up and nibble it!"
-- **Round two:** his eyes go red by themselves after 2.4 s (was 4.2). Who stands at the root and does not bite: Dot, "Bite the root!" (NEW, the lead has not seen it).
+- **The last thorn:** from farther off than 90 px a pull counts only 2.8 s after his paw is down and once the thumb has rested 0.3 s (or once the help has spoken, 12 s). Near the paw at once.
+- **At the roots, nothing red:** after 6 s one eye opens and looks at Pokey and at the hedge; after 12 s Pokey: "That hedge looks tasty. One nibble?"
+- **Round two:** his eyes go red by themselves after 2.4 s (was 4.2). Who stands at the root and does not bite: Pokey, "I'll bite the root!"
 - **Pictures:** `python3 tools/art/thornbark/free.py`, then `sheet.py` (runs `parts.py`), writes `src/assets/bosses/thornhedge.webp` (2048 x 1430) and `src/game/thornhedgeFrames.ts`.
 
 ## PAINT: all ours, nothing to buy (looked at one by one, Tue 12-29, 11:40 AM)
@@ -52,8 +59,8 @@ From the page and the story: "Nibble! Then back to the roots!", "Run.". MINE: "T
 The three pictures (face awake, long arm, open paw, about $1.00) came out of his own painting. Only if there is money over:
 - **Pokey bites** (Wan2.2 image to video, first and last frame pinned to his standing picture, 8 takes, about 15 minutes, **about $0.70, a guess** from ART-NEXT-d's). "The little orange-brown sloth leans forward, takes one big quick bite with his whole head, leans back and chews with full cheeks. His feet stay where they are. Flat background, no camera movement."
 
-**The weak places, for whoever finishes it:** his drawn eye is code, not paint (small on a phone, but the only thing he looks with); the fur is shown at about 600 px of its 520, a little soft; the bone he sits on stays in the picture in every round.
+**The weak places, for whoever finishes it:** his drawn eye is code, not paint (small on a phone, but the only thing he looks with); the fur is shown at about 600 px of its 520, a little soft; the end of the bone behind him stays in the picture in every round.
 
 **Nothing bought.** Work for ART-W6 without buying, a guess: the cutting S to M, his three parts M.
-**In the story, done, $0:** once freed he is that same sitting sloth, a sprig of leaves on his head (`thornbarkSprite.ts freedThornbark`; `pics/s1-freed.jpg`), one step lighter and warm from the left since 11:40 AM. The old fight still in the game ends on the snarling `rest`: it goes with it.
+**In the story, done, $0:** once freed he is that same sitting sloth, a sprig of leaves on his head (`thornbarkSprite.ts freedThornbark`; `pics/s1-freed.jpg`), one step lighter and warm from the left since 11:40 AM. The old fight ended on the snarling `rest`: both are gone.
 **Sounds nobody has listened to:** the crunch (made in code) and all the borrowed ones.
