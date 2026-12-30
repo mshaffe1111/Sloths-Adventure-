@@ -675,6 +675,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.8.hurt2", "", "wayside", "story", "One branch, then the next. You told me that. I'm telling you.", "One branch, then the next. You told me that. I'm telling you.", null, null, null],
   // (9-8: his own thought as it first hops where he hopped, the lead, 12-28; and in its last room: the lead's words, 12-27, after READ-2 never found that he must hold)
   ["say.9-8.does", "9-8", "stage hint", "help", "It does what I did.", "It does what I did.", null, null, null],
+  ["say.9-8.knot", "9-8", "stage hint", "help", "The knot first, then the lantern.", "The knot first, then the lantern.", null, null, null],
   ["say.9-8.hold", "9-8", "stage hint", "help", "Hold on. Let it come.", "Hold on. Let it come.", null, null, null],
   ["way.8-2", "8-2", "wayside", "story", "I had a joke saved for you in the mangrove. Three days of flying and it's gone. It had a bird in it.", "My saved joke's gone. It had a bird in it.", null, null, null],
   ["lost.8-2.first", "8-2", "stage hint", "help", "Hop up into the flower and hang on.", "Hop up into the flower and hang on.", null, null, null],

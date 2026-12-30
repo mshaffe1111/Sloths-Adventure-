@@ -10,6 +10,7 @@ import { GUARDIAN_TOY, guardianLayout, WATCHMAN_ROW } from './direct/guardianHar
 import type { DirectLayout, Setting } from './direct/lay.ts';
 import { GUARD, Guardian, GUARDIANS, type GuardDoes, type GuardEvent, type GuardHim, type GuardianCast, type GuardianRow, type GuardRound, type GuardTell } from './guardian.ts';
 import { guardianPlay, guardianToy } from './guardianPlay.ts';
+import { GameEngine } from './engine.ts';
 import { InputEngine, TUG } from './inputEngine.ts';
 import { bubble } from './pieces/guardianPiece.ts';
 import { RealPlay, type Pad } from './realPlay.ts';
@@ -85,6 +86,9 @@ test('GuardRound.lifts (ENG-W5G): rising air of the round\'s own carries the ope
 });
 test('GuardianCast.drifts (DIRECT-64): the painted backdrop goes by for a guardian who says so, and stands for every other', () => {
   const t = real({ drifts: (g) => g.t * 10 }); t.plays(); t.sim.frame({}); assert.ok(t.q.drifts() > 0); assert.equal(real().q.drifts(), 0); const src = readFileSync(new URL('./engine.ts', import.meta.url), 'utf8'); assert.match(src, /renderScenery\(ctx, world\.id, this\.camera\.x - shakeX \+ this\.pieces\.reduce\(\(k, q\) => k \+ \(q\.drifts\?\.\(\) \?\? 0\), 0\)/);
+});
+test('FocusBox.holds (DIRECT-64): with still both, no flight moves the view; without it, it goes up after him as ever', () => {
+  const run = (holds: boolean) => { const t = real({ look: () => ({ x0: 100, x1: 700, y0: 560, y1: 920, foot: 0.8, still: 'both', ...(holds ? { holds: true } : {}) }) as never }); /* (the headless hand runs no camera of its own: the game's) */ const E = t.sim.e as unknown as { updateCamera(d: number): void }; E.updateCamera = (GameEngine.prototype as unknown as typeof E).updateCamera.bind(E); t.plays(); for (let i = 0; i < 90; i++) t.sim.frame({}); const c = (t.sim.e as unknown as { camera: { y: number } }).camera, y = c.y; let most = 0; for (let i = 1; i < 24; i++) { Object.assign(t.sim.p, { y: 900 - 13 * i, vy: -1500, grounded: false }); t.sim.frame({}); most = Math.max(most, Math.abs(c.y - y)); } return most; }; const on = run(true), off = run(false); assert.ok(on < 2, `${on}`); assert.ok(off > 20, `${off}`);
 });
 test('mouth().mid (ENG-W6LIGHTS): the bubble stands there and not over its own tail; and it comes out of the air at its full size (the lead, 12-29)', () => {
   const sizes: number[] = [], c = new Proxy({ canvas: { clientWidth: 844 }, globalAlpha: 1, measureText: (s: string) => ({ width: s.length * 11 }), scale: (k: number) => void sizes.push(k) } as Record<string, unknown>, { get: (o, k) => o[k as string] ?? (() => {}), set: () => true }) as unknown as CanvasRenderingContext2D, v = { x: 0, y: 0, w: 844, h: 390, zoom: 1 };

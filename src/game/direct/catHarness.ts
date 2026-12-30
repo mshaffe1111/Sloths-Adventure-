@@ -24,7 +24,7 @@ export const CAT_ROW: GuardianRow = {
     { when: 'given', text: 'Fine. I touched it. Once.' }, { when: 'end', at: 5, text: 'Did anyone see that?' },
   ],
 };
-const HEARD = new WeakMap<CatHall, { n: number; purrs: number; fell: boolean }>();
+const HEARD = new WeakMap<CatHall, { n: number; purrs: number }>();
 const hallOf = (g: { rounds: readonly unknown[] }) => (g.rounds[0] as CatRound).H;
 export const CAT_CAST: GuardianCast = {
   rounds: (_row, easy) => { const H = new CatHall(CAT_HALL, easy ? CAT.easy : CAT.normal, easy); return [0, 1, 2].map((i) => new CatRound(i, H)); },
@@ -40,11 +40,11 @@ export const CAT_CAST: GuardianCast = {
     const high = Math.max(...H.R.caps.map((c, k) => (H.wants(k) && Math.abs(c.x - p.x) < 520 ? c.high + 36 : 0)), H.h + 100, 170);
     return { x0: Math.max(H.R.x0, xs[0]), x1: Math.min(H.R.x1, xs[1]), y0: F - (up ? 330 : high), y1: F + (up ? 50 : 10), wide: up ? 1.39 : 1.52, foot: 0.74, rate: 2.5, near: true };
   },
-  // (four soft feet come down on the ground, or on a cap; the iron ring on the floor; and, nobody asked him to, he purrs. All of it sounds we own but the purr)
+  // (four soft feet come down on the ground, or on a cap; and, nobody asked him to, he purrs. All of it sounds we own but the purr)
   runs(host, g) {
-    const H = hallOf(g), was = HEARD.get(H) ?? { n: 0, purrs: 0, fell: false }; HEARD.set(H, was); if (H.log.length < was.n) was.n = 0;
+    const H = hallOf(g), was = HEARD.get(H) ?? { n: 0, purrs: 0 }; HEARD.set(H, was); if (H.log.length < was.n) was.n = 0;
     for (const l of H.log.slice(was.n)) if (l === 'nothing' || l === 'claws' || l === 'soft' || l === 'hit' || l.startsWith('cap')) { if (l !== 'hit') { sound.playLand(1); host.shake(0.12); } } else if (l === 'mine') sound.playLand(0.45); was.n = H.log.length;
-    if (H.mode !== 'flat') { was.purrs = 0; was.fell = false; return; } const T = H.t - CAT.pat; if (!was.fell && T > CAT.falls + 0.42) { was.fell = true; sound.playStoneClick(); }
+    if (H.mode !== 'flat') { was.purrs = 0; return; } const T = H.t - CAT.pat;
     if (T > CAT.purrs.from + was.purrs * CAT.purrs.each) { was.purrs++; sound.playCatPurr(0.85); }
   },
   draw(c, layer, host, g) {

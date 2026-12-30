@@ -24,7 +24,9 @@ function glow(c: C, x: number, y: number, r: number, a: number, rgb: string) {
   if (!g) { g = GLOW[rgb] = document.createElement('canvas'); g.width = g.height = 128; const q = g.getContext('2d'); if (!q) return; const f = q.createRadialGradient(64, 64, 1, 64, 64, 64); f.addColorStop(0, `rgba(${rgb},1)`); f.addColorStop(0.3, `rgba(${rgb},.52)`); f.addColorStop(0.65, `rgba(${rgb},.14)`); f.addColorStop(1, `rgba(${rgb},0)`); q.fillStyle = f; q.fillRect(0, 0, 128, 128); }
   c.globalAlpha = Math.min(1, a); c.drawImage(g, x - r, y - r, r * 2, r * 2); c.globalAlpha = 1;
 }
-const TEAL = '96,232,220', GOLD = '255,206,104', LEAF = '170,222,96';
+const TEAL = '96,232,220', GOLD = '255,206,104', LEAF = '170,222,96', RED = '255,84,70';
+/** how bright the stone on his collar is, 0 to 1: in the fight it burns; he pats the last of the light, and it goes out; asleep, it is there again, faintly */
+export const collarLight = (H: Pick<CatHall, 'mode' | 't'>): number => { if (H.mode !== 'flat') return 1; const out = Math.max(0, 1 - Math.max(0, H.t - CAT.pat - 0.5) / 0.8), back = Math.max(0, Math.min(1, (H.t - CAT.collar.back) / 1.6)); return Math.max(out, back * CAT.collar.faint); };
 /** how his back half goes, -1 to 1: slow, then faster, and still for a blink before he leaps */
 export const wiggleOf = (t: number, secs: number): number => { const u = t / secs; if (u < 0.12 || u > 0.93) return 0; const w = (u - 0.12) / 0.81; return Math.sin(t * (13 + 13 * w)) * (0.45 + 0.55 * w); };
 
@@ -143,12 +145,11 @@ export function drawCat(c: C, H: CatHall, t: number) {
   ear(76, -4, ears.f, ears.ft, 0.82, ears.back > 0 && ears.f > 40); part(c, 'face');
   const lx = calm ? 0 : dx / off, ly = calm ? 0 : dy / off, open = 1 - (P.shut ?? 0);
   for (const near of [false, true]) { const [x, y, rx, ry] = CAT_EYES[near ? 'near' : 'far']; c.save(); c.translate(x, y); eye(c, near, rx, ry, lx, ly, P.peeks && near ? 0.9 : H.smug ? 0.45 : open, P.wide); c.restore(); }
-  // (it stays on him to the end; and then it is only a ring of iron on the floor)
-  const loose = flat ? Math.max(0, T - CAT.pat - CAT.falls) : 0; if (!loose) part(c, 'collar');
+  // (it stays on him: only its light goes out as he is himself again, and in the last picture it is back, faintly. The lead, 12-30: how the collars fall is World 10's to show)
+  part(c, 'collar'); const pact = collarLight(H); glow(c, -8, -27, 25, 0.75 * pact, RED); c.fillStyle = `rgb(${Math.round(70 + 185 * pact)},${Math.round(62 + 42 * pact)},${Math.round(78 + 4 * pact)})`; c.strokeStyle = K.ink; c.lineWidth = 1.8; c.beginPath(); c.moveTo(-8, -34); c.lineTo(-3.4, -27); c.lineTo(-8, -20); c.lineTo(-12.6, -27); c.closePath(); c.fill(); c.stroke();
   ear(41, -12, ears.n - flick, ears.nt, 1, ears.back > 0 && ears.n < -30);
   if (P.lick !== undefined) { c.fillStyle = '#d98f97'; c.strokeStyle = K.ink; c.lineWidth = 1.6; c.beginPath(); c.ellipse(74, 60 + 2 * P.lick, 4.6, 5.5 + 2.5 * P.lick, 0, 0, 7); c.fill(); c.stroke(); }
   c.restore();
-  if (loose) { const u = Math.min(1, loose / 0.42), drop = E.y * (1 - u * u) - 11 * u - 9 * Math.abs(Math.sin(Math.max(0, loose - 0.42) * 11)) * Math.max(0, 1 - (loose - 0.42) * 2.4); c.save(); c.translate(AT + 4 - 20 * u, drop); c.rotate(-1.45 * u); part(c, 'collar', 1 - 0.12 * u); c.restore(); }
   if (up && P.lick !== undefined) arm();
   c.restore();
 }

@@ -6,7 +6,7 @@ import { CAT_CAST, CAT_HALL, CAT_ROW, CAT_TOY, catLayout } from './direct/catHar
 import { guardianFaults, type GuardHim } from './guardian.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy } from './guardianPlay.ts';
 import { CAT, CatHall, type CatRound } from './lightCat.ts';
-import { poseOf, wiggleOf } from './lightCatArt.ts';
+import { collarLight, poseOf, wiggleOf } from './lightCatArt.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 
 type T = ReturnType<typeof guardianToy>;
@@ -127,3 +127,6 @@ test('from the fifth mushroom to round three it is 8 s at the most, whether he g
   for (const goes of [true, false]) for (const x of [250, 800, 1500]) { const t = toy('normal', 1); t.H.lit = [true, true, false, true, true, false]; t.H.took = 2; holds(t, CAT_HALL.caps[2].x - CatHall.reach(92) - 18, 1); throws(t); for (let i = 0; i < 300 && !t.H.lit[2]; i++) t.run(1 / 30); assert.ok(t.H.lit[2]); t.sim.p.x = x; let s = 0; for (; s < 40 && t.H.bead.mode !== 'held'; s += 1 / 30) t.run(1 / 30, goes && t.H.bead.mode === 'mouth' ? to(t.H.x, t.sim.p, 40) : {}); assert.ok(s <= 8, `${goes} ${x} ${s.toFixed(1)}`); }
 });
 test('a window glows only for a mushroom that will count', () => { const t = toy('normal', 1), R = t.q.g.rounds[1]; Object.assign(t.H, { mode: 'wiggles', onto: 1 }); t.H.bead.mode = 'rests'; assert.equal(R.glows, 1); t.H.lit[1] = true; assert.equal(R.glows, 0); });
+test('HIS COLLAR STAYS ON: its light burns in the fight, goes out as he is himself again, and is back, faintly, in the last picture (the lead, 12-30)', () => {
+  const at = (mode: 'sits' | 'flat', t: number) => collarLight({ mode, t }); assert.equal(at('sits', 3), 1); assert.equal(at('flat', CAT.pat), 1); assert.equal(at('flat', CAT.pat + 2), 0); const last = at('flat', CAT_ROW.end.lasts); assert.ok(last > 0.2 && last < 0.5, `${last}`);
+});
