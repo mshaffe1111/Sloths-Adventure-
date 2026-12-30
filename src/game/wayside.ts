@@ -479,6 +479,11 @@ export interface WayProbe {
 
 /** which line (if any) is due right now. A fall is answered first; the scripted line waits its turn. */
 /** a line Dot says, or answers in, where she is away */
+/**
+ * FLICKER HAS A WORD ON THIS STAGE (its own line, or an answer in its talk): then he has to be there, for who is not in the picture is not heard (speaker.ts). A level laid by hand seats him itself (a beat's `fireflies` row);
+ * for one that is rolled pieces/firefliesPiece.ts asks here and seats him on Pokey's strap: 10-3's "Hold on. I'm keeping my light up" and two of 10-6's three lines had never been said (ENG-W6MUD, 12-30)
+ */
+export const flickerSpeaks = (world: number, mini: number): boolean => { const s = stageLine(world, mini); return !!s && [s, ...(s.more ?? [])].some((l) => l.who === 'Flicker'); };
 const hers = (p: WayProbe, l: WayLine & { more?: readonly WayLine[] }): boolean => !!p.dotAway && (l.who === 'Dot' || !!l.more?.some((m) => m.who === 'Dot'));
 export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: WayLine[] } } | null {
   // the fern's hint comes first, at the very start, and only while the fern is still waiting to be found
