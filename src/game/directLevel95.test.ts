@@ -67,6 +67,10 @@ test("a flick goes down too: Dot's word for it gets through her own queue on Tip
     go(90); assert.equal(lines.length, 2, 'and again'); assert.deepEqual(lines.map((q) => q?.kind), ['teach', 'must']); assert.ok(engineGuideLine(SLANT_95, ID, { warn: true, dot: false } as never), 'with Dot off too');
     // (and a word for who is stuck is HELP: a plain tip is dropped on Normal; once at each wall)
     const O: object[] = [], was = cb.onGuide; cb.onGuide = (t, n, gone, o) => { if (t === "It can't bite its own back!") O.push(o ?? {}); was(t, n, gone, o); }; (w as { row: object }).row = { ...w.row, slant: undefined, tell: { after: 1, say: "It can't bite its own back!" } }; w.tries = 2; go(60); assert.equal(O.length, 1); assert.ok('lost' in O[0], JSON.stringify(O));
+    // (where a fall begins to cost, and that a red step lets go: seen on Normal, through her queue; the lead, 12-30)
+    const H = new Map<string, object>(), Q2 = new GuideQueue(true, TIPS_GAP_MS), seen = new Set<string>(); cb.onGuide = (t, _n, gone, o) => { if (gone) return; H.set(t, o ?? {}); const l = engineGuideLine(t, ID, o ?? {}); if (l) Q2.push(l, ms); }; const look = (n: number) => { for (let k = 0; k < n; k++) { r.frame({}); ms += DT * 1000; const c = Q2.tick(ms, { danger: false, moveCount: () => 0 }); if (c) seen.add(c.line.text); } };
+    for (const q of w.steps) q.red = false; Object.assign(w, { beat: 0, row: { ...w.row, tell: undefined } }); for (let k = 0; k < 400 && !((f.k as number) === 1 && f.wall.still); k++) look(1); assert.equal(f.k as number, 1); look(60); assert.ok('lost' in H.get(COSTS_95)! && seen.has(COSTS_95), [...seen].join(' | '));
+    const v = f.wall; v.steps[v.at].red = true; look(400); assert.ok('lost' in H.get(LETS_95)! && seen.has(LETS_95), [...seen].join(' | '));
   }
   setDifficulty('normal'); forgetSent();
 });
