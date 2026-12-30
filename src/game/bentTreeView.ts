@@ -23,7 +23,7 @@ export function thrownTo(rows: readonly BentTreeRow[], i: number): { x: number; 
   const b = bendFor(r, dx, up, most(r, dx)) ?? bendFor(r, dx - Math.sign(dx) * wide, up, most(r, dx));
   return b ? to : null;
 }
-export function bentTreeView<S extends { bentTrees?: readonly BentTreeRow[]; platforms: Platform[]; vines?: Vine[]; exitTotemX: number; exitTotemY: number }>(stage: S): S {
+export function bentTreeView<S extends { collectibles?: ReadonlyArray<{ x: number; y: number }>; bentTrees?: readonly BentTreeRow[]; platforms: Platform[]; vines?: Vine[]; exitTotemX: number; exitTotemY: number }>(stage: S): S {
   const rows = stage.bentTrees; if (!rows?.length) return stage;
   let id = Math.max(...stage.platforms.map((p) => p.id)) + 1, vine = Math.max(0, ...(stage.vines ?? []).map((v) => v.id)) + 1; const steps: Platform[] = [], ropes: Vine[] = [];
   // (as troopView.ts: something to climb where he is thrown from, as high as where he comes down, and a floor from its top over to there)
@@ -35,5 +35,7 @@ export function bentTreeView<S extends { bentTrees?: readonly BentTreeRow[]; pla
   // (whoever is taken by the last mouth, or stands at the goal, is done: the floor the stage's end is written on)
   const last = rows[rows.length - 1], end = stage.platforms.find((p) => stage.exitTotemX > p.x - 40 && stage.exitTotemX < p.x + p.width + 40 && p.x > last.x);
   if (end && last.mouth && Math.abs(last.mouth.x - last.x) < 330 && last.floor - last.mouth.y < 260) way({ x: last.x, y: last.floor }, { x: end.x + end.width / 2, y: end.y });
-  return { ...stage, platforms: [...stage.platforms, ...steps], vines: [...(stage.vines ?? []), ...ropes] };
+  // (what hangs at a tree's leaves is his who sits in them: it counts from the tree's foot, so it is his where that ledge is reached, and nowhere else)
+  const hangs = (c: { x: number; y: number }) => rows.find((r) => Math.hypot(c.x - r.x, c.y - r.floor + BENT.tall + 40) < 70), collectibles = stage.collectibles?.map((c) => { const r = hangs(c); return r ? { ...c, y: r.floor - 60 } : c; });
+  return { ...stage, ...(collectibles ? { collectibles } : {}), platforms: [...stage.platforms, ...steps], vines: [...(stage.vines ?? []), ...ropes] };
 }
