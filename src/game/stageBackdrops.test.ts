@@ -35,7 +35,7 @@ test('backdrops: every world alternates three or four painted sets, its early li
 });
 
 test('backdrops: each new far strip is there at the far layers\' height (1302, native resolution: X-16; seamless: VI-4), well under the size limit; and the sinkhole is Matt\'s redo', () => {
-  assert.deepEqual([...FAR_ONLY].sort(), ['w10dusk', 'w10gale', 'w10storm', 'w1b', 'w1kapok', 'w1rain', 'w1sun2', 'w1sunrise', 'w2evening', 'w2mist', 'w2rapids', 'w3cavern', 'w3crystal', 'w3sinkhole', 'w4mist', 'w4storm', 'w4terraces', 'w6copper', 'w6gold', 'w6honey', 'w6night', 'w6noon', 'w6plum', 'w6predawn', 'w6roof', 'w6white', 'w7blue', 'w7court', 'w7dawn', 'w7dusk', 'w7dust', 'w7long', 'w7noon', 'w7rain', 'w8dawn', 'w8deep', 'w8glide', 'w8gray', 'w8night', 'w8rise', 'w8stars', 'w8sunset', 'w9ash', 'w9crust', 'w9leaf', 'w9night', 'w9noon', 'w9rose']);
+  assert.deepEqual([...FAR_ONLY].sort(), ['w10dusk', 'w10gale', 'w10storm', 'w1b', 'w1kapok', 'w1rain', 'w1sun2', 'w1sunrise', 'w2evening', 'w2mist', 'w2rapids', 'w3cavern', 'w3crystal', 'w3sinkhole', 'w4mist', 'w4storm', 'w4terraces', 'w6copper', 'w6gold', 'w6honey', 'w6night', 'w6noon', 'w6plum', 'w6predawn', 'w6roof', 'w6white', 'w7blue', 'w7court', 'w7dawn', 'w7dusk', 'w7dust', 'w7long', 'w7noon', 'w7rain', 'w8dawn', 'w8deep', 'w8glide', 'w8gray', 'w8night', 'w8rise', 'w8stars', 'w8sunset', 'w9ash', 'w9crust', 'w9dusk', 'w9leaf', 'w9night', 'w9noon', 'w9rose']);
   for (const stem of FAR_ONLY) {
     const f = new URL(`../assets/backdrops/${stem}-far.webp`, import.meta.url);
     const buf = fs.readFileSync(f);
