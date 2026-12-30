@@ -1,0 +1,120 @@
+diff --git a/src/game/lightCatArt.ts b/src/game/lightCatArt.ts
+index 453dbaa086..2d3d5e72b1 100644
+--- a/src/game/lightCatArt.ts
++++ b/src/game/lightCatArt.ts
+@@ -80,21 +80,25 @@ export function poseOf(H: CatHall, t: number): Pose {
+   if (H.mode === 'flat') { const pat = T > CAT.pat - 0.25 && T < CAT.pat + 1.6; return { ...p, front: 20, back: 24, long: 158, head: 14, ears: -0.5, shut: T < 0.9 || T > 7 ? 1 : T < CAT.pat ? 0.45 : 0, wide: T > CAT.pat ? 0.9 : 0.5, tail: 0.15 * Math.sin(t), paw: pat ? (T < CAT.pat ? 0.9 : 0.12) : 0, you: T > CAT.pat + 0.6 }; }
+   return { ...p, front: 62, back: H.round === 2 ? 36 : 44, long: 108 };
+ }
+-const WALKS: readonly Part[] = ['walk0', 'walk1', 'walk2', 'walk3', 'walk4', 'walk5'], RUNS: readonly Part[] = ['run0', 'run1', 'run2', 'run3', 'run4', 'run5', 'run6'];
+-/** which of his bodies, and how his head sits on it: down (px), and turned (radians) */
+-function bodyOf(H: CatHall, P: Pose): { b: Part; dy: number; turn: number } {
++const WALKS: readonly Part[] = ['walk0', 'walk1', 'walk2', 'walk3', 'walk4', 'walk5'];
++/** which of his bodies; and beyond how his head sits on it (CatPart.head): turned so much more (radians) */
++function bodyOf(H: CatHall, P: Pose): { b: Part; turn: number; /** so much longer, and lower for it: he runs */ long?: number } {
+   const far = H.x * H.d, turnOf = (n: number, step: number) => ((Math.floor(far / step) % n) + n) % n, m = H.mode;
+-  if (m === 'leaps' || m === 'down') return { b: 'leap', dy: 0, turn: -0.06 };
+-  if (m === 'wiggles' || (m === 'dares' && H.h <= 0)) return { b: 'bow', dy: -14, turn: 0 };
+-  if (m === 'flat') return { b: 'flat', dy: -16, turn: 0.1 };
+-  if (m === 'runs' || m === 'dares') return { b: RUNS[turnOf(7, 46)], dy: 2, turn: -0.05 };
+-  if (P.walk) return { b: WALKS[turnOf(6, 25)], dy: 0, turn: 0 };
+-  if (m === 'washes' || m === 'sits' || m === 'aloof' || (m === 'puzzled' && H.smug)) return { b: 'sit', dy: -16, turn: m === 'aloof' ? -0.26 : -0.1 };
+-  return { b: 'crouch', dy: 0, turn: 0 };
++  if (m === 'leaps' || m === 'down') return { b: 'leap', turn: 0 };
++  // (low in front, one paw forward: he has seen it. Before he leaps, and when he dares one to come)
++  if (m === 'wiggles' || (m === 'dares' && H.h <= 0)) return { b: 'stalk', turn: 0 };
++  if (m === 'flat') return { b: 'flat', turn: 0 };
++  // (he runs on the walk's own strides, faster than he walks, longer, lower, and bounding: one coat, one line)
++  if (m === 'runs' || m === 'dares') return { b: WALKS[turnOf(6, 40)], turn: 0, long: 1.12 };
++  if (P.walk) return { b: WALKS[turnOf(6, 25)], turn: 0 };
++  if (m === 'washes' || m === 'sits' || m === 'aloof' || (m === 'puzzled' && H.smug)) return { b: 'sit', turn: m === 'aloof' ? -0.16 : 0 };
++  // (one of his four paws is up, and he looks under it, or strikes: no fifth)
++  if (P.paw >= 0.3) return { b: 'lifts', turn: 0 };
++  return { b: 'stalk', turn: 0 };
+ }
+-/** how his ears stand: near and far, each turned (degrees), so tall, and from behind */
+-type Ears = { n: number; nt: number; f: number; ft: number; back: number };
+-const EARS: Record<'up' | 'keen' | 'flat' | 'one' | 'soft', Ears> = { up: { n: -16, nt: 1, f: 16, ft: 1, back: 0 }, keen: { n: -5, nt: 1.08, f: 22, ft: 1.08, back: 0 }, flat: { n: -70, nt: 0.66, f: 58, ft: 0.64, back: 1 }, one: { n: -50, nt: 0.92, f: 16, ft: 1, back: 1 }, soft: { n: -34, nt: 0.88, f: 32, ft: 0.88, back: 0 } };
++/** how his ears stand: near and far, each turned (degrees), so tall */
++type Ears = { n: number; nt: number; f: number; ft: number };
++const EARS: Record<'up' | 'keen' | 'flat' | 'one' | 'soft', Ears> = { up: { n: -16, nt: 1, f: 16, ft: 1 }, keen: { n: -5, nt: 1.08, f: 22, ft: 1.08 }, flat: { n: -70, nt: 0.66, f: 58, ft: 0.64 }, one: { n: -50, nt: 0.92, f: 16, ft: 1 }, soft: { n: -34, nt: 0.88, f: 32, ft: 0.88 } };
+ const earsOf = (H: CatHall, P: Pose): Ears => { const m = H.mode; if (m === 'aloof') return EARS.one; if (m === 'washes') return P.peeks || H.sees ? EARS.one : EARS.soft; if (m === 'puzzled') return H.smug ? EARS.soft : P.ears < 0 ? EARS.one : EARS.keen; if (m === 'flat') return H.t > CAT.pat + 0.6 ? EARS.keen : EARS.soft; if (m === 'leaps' || m === 'down') return EARS.up; return P.ears > 0.3 ? EARS.keen : EARS.up; };
+ /** one eye, its middle at the origin. look: where to, -1 to 1 each way; open: 1 wide, 0 shut */
+ function eye(c: C, near: boolean, rx: number, ry: number, lx: number, ly: number, open: number, wide: number) {
+@@ -113,8 +117,13 @@ function eye(c: C, near: boolean, rx: number, ry: number, lx: number, ly: number
+ /** what has to go over softly from one pose to the next: his head and his ears */
+ interface Eased { /** where the light is when he has it (px in the world) */ mouth: { x: number; y: number }; t: number; y: number; x: number; turn: number; e: Ears; body: Part; since: number; mode: string }
+ const EASED = new WeakMap<CatHall, Eased>();
+-/** his collar on his neck, from the middle of the back of his head: where, how turned, how wide his neck is there, how far it goes back and forward, where the stone sits, where the fur over it begins */
+-const WORN = { sit: { x: 2, y: 38, a: -1.18, wide: 50, from: 7, to: 24, bow: 16, fur: 3 }, goes: { x: -8, y: 10, a: -0.3, wide: 58, from: 5, to: 24, bow: 16, fur: 2 }, flat: { x: -6, y: 8, a: -0.2, wide: 52, from: 5, to: 24, bow: 16, fur: 2 }, air: { x: -8, y: 6, a: -0.2, wide: 56, from: 5, to: 24, bow: 16, fur: 2 } } as const;
++/** THE PAINTED TAIL ALONG A LINE (a curve's eight numbers): so many slices, each turned as the line runs there, a hair longer than its place so that no gap shows */
++const SLICES = 16;
++function bend(c: C, k: readonly number[]) {
++  const im = PIC.cat.im, P: CatPart = CAT_PARTS.tail; if (!im || !PIC.cat.ready) return;
++  const at = (u: number, i: 0 | 1) => { const v = 1 - u; return v * v * v * k[i] + 3 * v * v * u * k[2 + i] + 3 * v * u * u * k[4 + i] + u * u * u * k[6 + i]; }, high = P.h / 2, wide = P.w / SLICES;
++  for (let i = 0; i < SLICES; i++) { const u = i / SLICES, x = at(u, 0), y = at(u, 1), X = at(u + 1 / SLICES, 0), Y = at(u + 1 / SLICES, 1), far = Math.hypot(X - x, Y - y); c.save(); c.translate(x, y); c.rotate(Math.atan2(Y - y, X - x)); c.drawImage(im, P.x + i * wide, P.y, wide, P.h, -0.6, -high / 2, far + 1.6, high); c.restore(); }
++}
+ /** his neck is so far before his middle, on every body: his face stays where it was */
+ const AT = 17;
+ /** `P`: another pose than the one his rule asks for, and `ears`: how he holds them (his story pictures, reference/art/w3-cat/small.html) */
+@@ -122,41 +131,36 @@ export function drawCat(c: C, H: CatHall, t: number, P: Pose = poseOf(H, t), ear
+   if (!loadCatArt()) return; const F = H.R.floor, B = bodyOf(H, P), b: CatPart = CAT_PARTS[B.b], T = H.t, air = H.mode === 'leaps' || H.mode === 'down', flat = H.mode === 'flat';
+   // his shadow, on what is under him
+   c.fillStyle = 'rgba(6,8,20,.42)'; c.beginPath(); c.ellipse(H.x - H.d * 14, F - (H.onto !== null && !air ? H.h : 0) - 1, flat ? 120 : 84, 8, 0, 0, 7); c.fill();
+-  c.save(); c.translate(H.x, F - H.h); c.scale(H.d, 1); c.lineJoin = c.lineCap = 'round'; if (H.mode === 'leaps') { c.translate(0, -50); c.rotate((P.at! - 0.45) * 0.9); c.translate(0, 50); }
+-  const want = ears0 ? EARS[ears0] : earsOf(H, P); let E = EASED.get(H); const n = b.neck!, by = n[1] + B.dy + (P.lick ? 2 * P.lick : 0) + (H.mode === 'washes' && H.spots === 2 && !H.sees ? 14 + 3 * Math.sin(T * 2) : 0), dt = E ? t - E.t : 9;
++  c.save(); c.translate(H.x, F - H.h); c.scale(H.d, 1); c.lineJoin = c.lineCap = 'round'; /* (he bounds) */ if (H.mode === 'runs' && H.h < 1) c.translate(0, -9 * Math.abs(Math.sin(((H.x * H.d) / 240) * Math.PI))); if (H.mode === 'leaps') { c.translate(0, -50); c.rotate((P.at! - 0.45) * 0.9); c.translate(0, 50); }
++  const want = ears0 ? EARS[ears0] : earsOf(H, P); let E = EASED.get(H); const n = b.head!, long = B.long ?? 1, squat = 1 / Math.sqrt(long), hx = AT + n[0] * long, by = n[1] * squat + (P.lick ? 2 * P.lick : 0) + (H.mode === 'washes' && H.spots === 2 && !H.sees ? 14 + 3 * Math.sin(T * 2) : 0), dt = E ? t - E.t : 9;
+   // (his chin never in the floor)
+-  const y1 = air ? by : Math.min(by, -66), eyesAt = { x: H.x + H.d * (AT + 62), y: F - H.h + y1 + 22 }, dx = (H.eyes.x - eyesAt.x) * H.d, dy = F - H.eyes.h - eyesAt.y, off = Math.hypot(dx, dy) || 1, calm = P.you || P.aloof || (P.shut ?? 0) > 0.6, turn1 = B.turn + (calm ? 0 : Math.max(-0.2, Math.min(0.2, Math.atan2(dy, Math.max(40, dx)) * 0.28))) + (P.ask ? 0.2 * Math.sin(T * 3) : 0);
+-  if (!E || dt > 0.4 || dt < 0) { E = { mouth: { x: 0, y: 0 }, t, x: 0, y: y1, turn: turn1, e: { ...want }, body: B.b, since: t, mode: H.mode }; EASED.set(H, E); } else { const k = Math.min(1, dt * 16), g = Math.min(1, dt * 12); E.t = t; E.y += (y1 - E.y) * k; E.turn += (turn1 - E.turn) * k; for (const q of ['n', 'nt', 'f', 'ft'] as const) E.e[q] += (want[q] - E.e[q]) * g; E.e.back = want.back; if (H.mode !== E.mode) { E.mode = H.mode; E.since = t; } }
++  const y1 = air ? by : Math.min(by, -66), eyesAt = { x: H.x + H.d * (hx + 62), y: F - H.h + y1 + 22 }, dx = (H.eyes.x - eyesAt.x) * H.d, dy = F - H.eyes.h - eyesAt.y, off = Math.hypot(dx, dy) || 1, calm = P.you || P.aloof || (P.shut ?? 0) > 0.6, turn1 = n[2] + B.turn + (calm ? 0 : Math.max(-0.2, Math.min(0.2, Math.atan2(dy, Math.max(40, dx)) * 0.28))) + (P.ask ? 0.2 * Math.sin(T * 3) : 0);
++  if (!E || dt > 0.4 || dt < 0) { E = { mouth: { x: 0, y: 0 }, t, x: hx, y: y1, turn: turn1, e: { ...want }, body: B.b, since: t, mode: H.mode }; EASED.set(H, E); } else { const k = Math.min(1, dt * 16), g = Math.min(1, dt * 12); E.t = t; E.x += (hx - E.x) * k; E.y += (y1 - E.y) * k; E.turn += (turn1 - E.turn) * k; for (const q of ['n', 'nt', 'f', 'ft'] as const) E.e[q] += (want[q] - E.e[q]) * g; if (H.mode !== E.mode) { E.mode = H.mode; E.since = t; } }
+   // (he gives a little as he goes over into another pose, and he breathes)
+   const s = air ? 1 : 1 - 0.05 * Math.max(0, 1 - (t - E.since) / 0.14) + (P.walk || H.mode === 'runs' ? 0 : 0.008 * Math.sin(t * 2.2)), sway = P.sway * 0.16;
+-  { const cs = Math.cos(E.turn), sn = Math.sin(E.turn); E.mouth = { x: H.x + H.d * (AT + 76 * cs - 54 * sn), y: F - H.h + E.y + 76 * sn + 54 * cs }; }
+-  // his tail, and its tip has a mind of its own
+-  const tx = AT + b.tail![0], ty = b.tail![1] * s, w = P.tail; c.beginPath(); c.moveTo(tx + 5, ty); if (flat) c.bezierCurveTo(tx - 34, ty + 14, tx - 62, Math.min(-7, ty + 40), tx - 88, Math.min(-8, ty + 34) - 24 * Math.max(0, w)); else if (B.b === 'sit') c.bezierCurveTo(tx - 26, -5, tx - 54, -7, tx - 74 + 7 * w, -18 - 14 * w); else if (air) c.bezierCurveTo(tx - 50, ty - 4, tx - 86, ty + 18, tx - 118, ty + 60 + 20 * w); else c.bezierCurveTo(tx - 52, ty + 14, tx - 62 + 10 * w, ty - 42, tx - 44 + 30 * w, ty - 70 - 6 * w);
+-  c.save(); c.translate(0, -2.1); c.strokeStyle = K.cold; c.lineWidth = 16; c.stroke(); c.restore(); c.strokeStyle = K.ink; c.lineWidth = 16; c.stroke(); c.strokeStyle = K.furLow; c.lineWidth = 12.4; c.stroke(); c.save(); c.translate(-0.8, -1.4); c.strokeStyle = K.fur; c.lineWidth = 7; c.stroke(); c.restore(); /* (his rings, down to the tip) */ c.lineCap = 'butt'; c.strokeStyle = K.mark; c.lineWidth = 11.6; c.setLineDash([4.5, 11]); c.lineDashOffset = -9; c.stroke(); c.setLineDash([]); c.lineDashOffset = 0; c.lineCap = 'round';
++  { const cs = Math.cos(E.turn), sn = Math.sin(E.turn); E.mouth = { x: H.x + H.d * (E.x + 76 * cs - 54 * sn), y: F - H.h + E.y + 76 * sn + 54 * cs }; }
++  // his tail, and its tip has a mind of its own: his own painted one, laid out straight in the sheet, and bent here along its line, slice by slice
++  const tx = AT + b.tail![0] * long, ty = b.tail![1] * s * squat, w = P.tail;
++  bend(c, flat ? [tx + 7, ty, tx - 34, ty + 14, tx - 62, Math.min(-7, ty + 40), tx - 88, Math.min(-8, ty + 34) - 24 * Math.max(0, w)] : B.b === 'sit' ? [tx + 7, ty, tx - 26, -5, tx - 54, -7, tx - 74 + 7 * w, -18 - 14 * w] : air ? [tx + 7, ty, tx - 50, ty - 4, tx - 86, ty + 18, tx - 118, ty + 60 + 20 * w] : [tx + 7, ty, tx - 52, ty + 14, tx - 62 + 10 * w, ty - 42, tx - 44 + 30 * w, ty - 70 - 6 * w]);
+   // (as he wiggles his feet stay, and his behind goes)
+-  c.save(); c.transform(1, 0, -sway, 1, 0, 0); c.scale(1, s); c.translate(AT, 0); part(c, B.b); c.restore();
++  c.save(); c.transform(1, 0, -sway, 1, 0, 0); c.scale(1, s); c.translate(AT, 0); part(c, B.b, long, squat);
++  // (his collar is on him in the paint, and stays: only the light of its stone goes out as he is himself again, and in the last picture it is back, faintly. The lead, 12-30: how the collars fall is World 10's to show)
++  { const pact = P.pact ?? collarLight(H), [x, y] = b.stone!; c.translate(x * long, y * squat); glow(c, 0, 0, 22, 0.75 * pact, RED); c.fillStyle = `rgb(${Math.round(70 + 185 * pact)},${Math.round(62 + 42 * pact)},${Math.round(78 + 4 * pact)})`; c.strokeStyle = K.ink; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, -6.5); c.lineTo(4.6, 0); c.lineTo(0, 6.5); c.lineTo(-4.6, 0); c.closePath(); c.fill(); c.stroke(); }
++  c.restore();
+   // the paw he has up: over what is under it, or after the light, behind his face; at his mouth, before it
+   const arm = () => {
+-    const wash = P.lick !== undefined, bats = H.mode === 'bats', mx = 72, my = 62, cs = Math.cos(E.turn), sn = Math.sin(E.turn), X = wash ? AT + mx * cs - my * sn : flat ? 132 : bats ? AT + 116 : AT + 106, Y = wash ? E.y + mx * sn + my * cs + 7 + 4 * P.lick! : flat ? -9 - 46 * P.paw : bats ? -104 : -10 - 40 * P.paw, sx = AT + (wash ? 2 : flat ? 30 : 6), sy = wash ? -60 : flat ? -24 : -46, ex = AT + (wash ? 34 : flat ? 62 : bats ? 72 : 52), ey = wash ? -22 : flat ? -14 : bats ? -66 : -26;
++    const wash = P.lick !== undefined, mx = 72, my = 62, cs = Math.cos(E.turn), sn = Math.sin(E.turn), X = wash ? E.x + mx * cs - my * sn : flat ? 132 : AT + 106, Y = wash ? E.y + mx * sn + my * cs + 7 + 4 * P.lick! : flat ? -9 - 46 * P.paw : -10 - 40 * P.paw, sx = AT + (wash ? 2 : flat ? 30 : 6), sy = wash ? -60 : flat ? -24 : -46, ex = AT + (wash ? 34 : flat ? 62 : 52), ey = wash ? -22 : flat ? -14 : -26;
+     c.beginPath(); c.moveTo(sx, sy); c.quadraticCurveTo((sx + ex) / 2 - 4, (sy + ey) / 2 + 9, ex, ey); c.strokeStyle = K.ink; c.lineWidth = 22; c.stroke(); c.strokeStyle = K.furLow; c.lineWidth = 18.6; c.stroke(); c.save(); c.translate(-1, -2); c.strokeStyle = K.fur; c.lineWidth = 12; c.stroke(); c.restore();
+     c.fillStyle = K.mark; for (const [u, o] of [[0.25, -3], [0.55, 4], [0.8, -3]] as const) { c.beginPath(); c.ellipse(sx + (ex - sx) * u + o, sy + (ey - sy) * u + 6 * u * (1 - u) * 4 * 0.4, 3.4, 2.5, 0.6, 0, 7); c.fill(); }
+     c.save(); c.translate(ex, ey); c.rotate(Math.atan2(Y - ey, X - ex)); c.translate(-6, 0); part(c, 'paw', Math.max(0.75, Math.min(1.12, (Math.hypot(X - ex, Y - ey) + 6) / 50)), 0.82); c.restore();
+-  }, up = !air && (P.paw >= 0.3 || (flat && P.paw >= 0.1)); if (up && P.lick === undefined) arm();
+-  // HIS HEAD: the ears, the face, the eyes, the collar
+-  const ears = E.e, ear = (x: number, y: number, a: number, tall: number, wide: number, back: boolean) => { c.save(); c.translate(x, y); c.rotate((a * Math.PI) / 180); part(c, back ? 'earBack' : 'ear', wide, tall); c.restore(); }, flick = H.mode === 'sits' && t % 3.4 < 0.16 ? 14 * Math.sin(((t % 3.4) / 0.16) * Math.PI) : 0;
+-  // HIS COLLAR: it goes round his neck, not round his head: small, under his jaw and his nape, and his head lies over it (the lead, 12-30). How it lies goes with how his neck stands: up as he sits, forward as he walks
+-  // (it stays on him: only its light goes out as he is himself again, and in the last picture it is back, faintly. The lead, 12-30: how the collars fall is World 10's to show)
+-  { const W = WORN[B.b === 'sit' ? 'sit' : flat ? 'flat' : air ? 'air' : 'goes'], nx = AT + W.x, ny = E.y + W.y; c.save(); c.translate(nx, ny); c.rotate(W.a + E.turn * 0.5);
+-    // (the neck in it: his fur, from the shoulders up to under his head)
+-    /* (narrower behind the collar and under his head: its corners stood out from both, 12-30) */ const h = W.wide / 2, neck = (k: number) => { c.beginPath(); c.moveTo(-W.from, -(h - 13) * k); c.quadraticCurveTo(0, -h * k, 7, -h * k); c.lineTo(W.to, -(h - 9) * k); c.lineTo(W.to, (h - 9) * k); c.lineTo(7, h * k); c.quadraticCurveTo(0, h * k, -W.from, (h - 13) * k); c.closePath(); c.fill(); }; c.fillStyle = K.ink; neck(1); c.fillStyle = K.furLow; neck(0.93); c.save(); c.translate(0, -W.wide * 0.16); c.fillStyle = K.fur; neck(0.6); c.restore();
+-    part(c, 'collar', 0.8, (W.wide + 9) / 118); const pact = P.pact ?? collarLight(H); c.translate(-W.bow, 0); glow(c, 0, 0, 22, 0.75 * pact, RED); c.fillStyle = `rgb(${Math.round(70 + 185 * pact)},${Math.round(62 + 42 * pact)},${Math.round(78 + 4 * pact)})`; c.strokeStyle = K.ink; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, -6.5); c.lineTo(4.6, 0); c.lineTo(0, 6.5); c.lineTo(-4.6, 0); c.closePath(); c.fill(); c.stroke(); c.restore(); }
+-  c.save(); c.translate(AT, E.y); c.rotate(E.turn);
+-  ear(76, -4, ears.f, ears.ft, 0.82, ears.back > 0 && ears.f > 40); part(c, 'face');
+-  // (the fur under his jaw and his nape lies over the collar's edge: there only)
+-  { const W = WORN[B.b === 'sit' ? 'sit' : flat ? 'flat' : air ? 'air' : 'goes']; c.save(); c.rotate(-E.turn); c.translate(W.x, W.y); c.rotate(W.a + E.turn * 0.5); c.translate(W.fur, 0); /* (two rows, the under one the other way up and longer: locks, no even teeth) */ c.save(); c.translate(1.5, 1); part(c, 'ruff', 0.74, -(W.wide - 18) / 83); c.restore(); part(c, 'ruff', 0.52, (W.wide - 9) / 83); c.restore(); }
++  }, up = P.lick !== undefined || (flat && P.paw >= 0.1); if (up && P.lick === undefined) arm();
++  // HIS HEAD: the ears, the face, the eyes
++  const ears = E.e, ear = (x: number, y: number, a: number, tall: number, wide: number) => { c.save(); c.translate(x, y); c.rotate((a * Math.PI) / 180); part(c, 'ear', wide, tall); c.restore(); }, flick = H.mode === 'sits' && t % 3.4 < 0.16 ? 14 * Math.sin(((t % 3.4) / 0.16) * Math.PI) : 0;
++  c.save(); c.translate(E.x, E.y); c.rotate(E.turn);
++  ear(76, -4, ears.f, ears.ft, 0.82); part(c, 'face');
+   const lx = calm ? 0 : dx / off, ly = calm ? 0 : dy / off, open = 1 - (P.shut ?? 0);
+   for (const near of [false, true]) { const [x, y, rx, ry] = CAT_EYES[near ? 'near' : 'far']; c.save(); c.translate(x, y); eye(c, near, rx, ry, lx, ly, P.peeks && near ? 0.9 : H.smug ? 0.45 : open, P.wide); c.restore(); }
+-  ear(41, -12, ears.n - flick, ears.nt, 1, ears.back > 0 && ears.n < -30);
++  ear(41, -12, ears.n - flick, ears.nt, 1);
+   if (P.lick !== undefined) { c.fillStyle = '#d98f97'; c.strokeStyle = K.ink; c.lineWidth = 1.6; c.beginPath(); c.ellipse(74, 60 + 2 * P.lick, 4.6, 5.5 + 2.5 * P.lick, 0, 0, 7); c.fill(); c.stroke(); }
+   c.restore();
+   if (up && P.lick !== undefined) arm();
