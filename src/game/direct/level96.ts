@@ -29,7 +29,7 @@ export const SHELF = 214;
 /** the tail comes down so far before the wall */
 const TAIL = 26;
 const BIG = HUNTER.big.w / 2 + 2;
-interface Place { name: string; w: number; mud: number[]; hot: Array<[number, number]>; who: Array<Omit<HunterRow, 'y' | 'tail' | 'pile' | 'lifts'> & { tail?: true; pile?: true; lifts?: true }>; /** its ledge, if not UP */ rise?: number; flag?: number; /** a heart lies here, on Normal: after what costs most (a flag gives none back) */ heart?: number; /** a shelf up to the wall, SHELF over this floor, and who lives on it; the ledge is over the shelf */ deck?: { x0: number; who: Array<Omit<HunterRow, 'y' | 'tail' | 'pile' | 'lifts'>> }; shelf?: [number, number]; petals?: Array<[x: number, up: number]> }
+interface Place { name: string; w: number; mud: number[]; hot: Array<[number, number]>; /** on Easy, where somebody who would have been a cool place in it is not there */ easyHot?: Array<[number, number]>; who: Array<Omit<HunterRow, 'y' | 'tail' | 'pile' | 'lifts'> & { tail?: true; pile?: true; lifts?: true }>; /** its ledge, if not UP */ rise?: number; flag?: number; /** a heart lies here, on Normal: after what costs most (a flag gives none back) */ heart?: number; /** a shelf up to the wall, SHELF over this floor, and who lives on it; the ledge is over the shelf */ deck?: { x0: number; who: Array<Omit<HunterRow, 'y' | 'tail' | 'pile' | 'lifts'>> }; shelf?: [number, number]; petals?: Array<[x: number, up: number]> }
 const wall = (w: number) => w - BIG;
 export const PLACES: readonly Place[] = [
   { name: 'give', w: 1240, mud: [430], hot: [[560, 880]], who: [{ x: wall(1240), who: 'big', left: true }], petals: [[300, 60], [720, 70], [980, 60]] },
@@ -38,7 +38,7 @@ export const PLACES: readonly Place[] = [
     petals: [[710, UP + 50], [890, UP + 50], [1070, UP + 50], [1350, UP + 90]] },
   { name: 'where', w: 1300, mud: [230], hot: [[320, 560], [860, 1060]], who: [{ x: 700, who: 'big', left: true, follows: [420, wall(1300)] }], petals: [[960, 60], [1180, 60]] },
   { name: 'let them', w: 1330, rise: PILED, mud: [230], hot: [[320, 660], [780, 1040]], who: [{ x: 570, who: 'small', left: true, pile: true }, { x: 960, who: 'small', left: true, pile: true }], petals: [[570, 195], [765, 60], [960, 195], [1180, 60]] },
-  { name: 'past a robber', w: 1500, mud: [230], hot: [[320, 480], [760, 1120]], who: [{ x: 620, who: 'big', left: true, follows: [420, wall(1500)] }, { x: 960, who: 'small', left: true }], petals: [[960, 195], [1240, 60]] },
+  { name: 'past a robber', w: 1500, mud: [230], hot: [[320, 480], [760, 1120]], easyHot: [[320, 480], [760, 900], [1020, 1120]], who: [{ x: 620, who: 'big', left: true, follows: [420, wall(1500)] }, { x: 960, who: 'small', left: true, normal: true }], petals: [[960, 195], [1240, 60]] },
   { name: 'two friends', w: 860, heart: 150, mud: [230], hot: [[320, 420]], who: [{ x: 505, who: 'big', left: true, follows: [470, wall(860)], goes: true }], deck: { x0: 610, who: [{ x: wall(860), who: 'big', left: true, shown: true }] }, petals: [[560, 150]] },
   { name: 'up to him', w: 760, mud: [230], hot: [[320, 520]], who: [] },
   { name: 'upstairs', w: 900, flag: 205, mud: [], hot: [[290, 640]], who: [{ x: BIG + 2, who: 'big', tail: true }, { x: 390, who: 'small', left: true }, { x: wall(900), who: 'big', left: true }], petals: [[390, 195], [620, 60]] },
@@ -69,7 +69,7 @@ function own96(L: Laid96): Partial<Beat> {
   };
 }
 /** the places one after the other, each a ledge higher */
-export function lay96(places: readonly Place[] = PLACES): Laid96 {
+export function lay96(places: readonly Place[] = PLACES, s: Setting = 'normal'): Laid96 {
   const L: Laid96 = { floors: [], shelves: [], coat: { puddles: [], hunters: [] }, hot: [], petals: [], flags: [], hearts: [], exit: { x: 0, y: 0 }, width: 0, height: BASE + 260 };
   let x = 0, y = BASE;
   places.forEach((p, i) => {
@@ -77,7 +77,7 @@ export function lay96(places: readonly Place[] = PLACES): Laid96 {
     L.floors.push({ x0: x, x1: x + p.w, y, name: p.name });
     for (const m of p.mud) L.coat.puddles.push({ x: x + m, w: 130, y });
     for (const { tail, pile, lifts, ...h } of p.who) if (!tail || i) L.coat.hunters.push({ ...h, x: x + h.x, y, ...(tail ? { tail: { x: x - TAIL, bottom: y + (places[i - 1].rise ?? UP) - 18 } } : {}), ...(pile ? { pile: end } : {}), ...(lifts ? { lifts: { x: end + 40, y: y - rise } } : {}), ...(h.gives !== undefined ? { gives: x + h.gives } : {}), ...(h.follows ? { follows: [x + h.follows[0], x + h.follows[1]] as const } : {}) });
-    for (const [a, b] of p.hot) L.hot.push({ x0: x + a, x1: x + b, y, burns: true });
+    for (const [a, b] of (s === 'easy' && p.easyHot) || p.hot) L.hot.push({ x0: x + a, x1: x + b, y, burns: true });
     if (p.shelf) L.shelves.push({ x0: x + p.shelf[0], x1: x + p.shelf[1], y: y - UP });
     for (const [a, up] of p.petals ?? []) L.petals.push({ x: x + a, floor: y - up + 60, n: 1 });
     if (p.heart !== undefined) L.hearts.push({ x: x + p.heart, floor: y });
@@ -85,13 +85,17 @@ export function lay96(places: readonly Place[] = PLACES): Laid96 {
     if (p.deck) { y -= SHELF; L.floors.push({ x0: x + p.deck.x0, x1: end, y, name: `${p.name}, on the shelf`, deck: true }); for (const h of p.deck.who) L.coat.hunters.push({ ...h, x: x + h.x, y } as HunterRow); }
     x = end; y -= rise;
   });
+  // (who is there on Normal only comes last in the list: on Easy everybody else keeps his number)
+  L.coat.hunters.sort((a, b) => +!!a.normal - +!!b.normal);
+  // (Easy: one robber less, in the place that cost a child most: the lead, 12-30)
+  if (s === 'easy') L.coat.hunters = L.coat.hunters.filter((h) => !h.normal);
   L.floors.push({ x0: x, x1: x + END.w, y, name: 'asleep' });
   L.flags.push({ x: x + 90, floor: y });
   L.coat.paw = { x: x + END.paw, y }; L.exit = { x: x + END.exit, y }; L.width = x + END.w;
   return L;
 }
 export function layout96(s: Setting, places: readonly Place[] = PLACES, real = false): DirectLayout {
-  const L = lay96(places);
+  const L = lay96(places, s);
   // (mud, and whoever may sleep: cool places he makes himself, learned in the first place)
   const cools: CoolRow[] = [...L.coat.puddles.map((q): CoolRow => ({ kind: 'earth', x: q.x, w: q.w, y: q.y })), ...L.coat.hunters.flatMap((h): CoolRow[] => [h.x, ...(h.gives !== undefined ? [h.gives] : [])].map((x) => ({ kind: 'earth', x, w: 112, y: h.y })))];
   return {

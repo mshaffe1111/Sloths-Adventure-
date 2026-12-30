@@ -22,7 +22,7 @@ export function play(s: 'normal' | 'easy', who: string, seed: number, o: { set?:
   let held = 0, second = -1, high = false, lost = 0, hp = sim.p.hp, still = 0, most = 0, was = 0, quiet = 0, longest = 0, seen = coat.log.length;
   const there = () => (o.upTo !== undefined ? sim.p.grounded && T.floors.findIndex((f) => f.y === sim.p.y) >= o.upTo : sim.p.x >= T.exit.x - 40);
   while (!there() && sim.t - t0 < (o.secs ?? 300)) {
-    queue.push(hand({ still: Math.abs(sim.p.vx) < 60, t: sim.t, x: sim.p.x, y: sim.p.y, g: sim.p.grounded, c: sim.p.climbing, on: coat.run.on, floors: T.floors, shelves: T.shelves, puddles: T.coat.puddles, hunters: T.coat.hunters.map((h, i) => ({ ...h, x: coat.run.hunters[i].x, phase: coat.run.hunters[i].phase, given: coat.run.hunters[i].given })) }) as Move);
+    queue.push(hand({ still: Math.abs(sim.p.vx) < 60, t: sim.t, x: sim.p.x, y: sim.p.y, g: sim.p.grounded, c: sim.p.climbing, on: coat.run.on, floors: T.floors, shelves: T.shelves, puddles: T.coat.puddles, hunters: T.coat.hunters.slice(0, coat.run.hunters.length).map((h, i) => ({ ...h, x: coat.run.hunters[i].x, phase: coat.run.hunters[i].phase, given: coat.run.hunters[i].given })) }) as Move);
     // (a finger that is felt later: what it wanted then)
     const m = queue.length > late ? queue.shift()! : { d: 0 as const };
     const pad: Pad = m.d > 0 ? { right: true } : m.d < 0 ? { left: true } : {};

@@ -28,7 +28,7 @@ for (const [s, lag] of [['normal', 0.1], ['easy', 0.17]] as const) test(`${s}: a
 for (const s of ['normal', 'easy'] as const) test(`${s}: from every state of every place he gets on`, (tc) => {
   let n = 0, worst = 0, where = '', calm = 0;
   T.floors.slice(0, -1).forEach((f, k) => {
-    const mine = T.coat.hunters.map((h, i) => i).filter((i) => { const h = T.coat.hunters[i]; return h.y === f.y || (T.floors[k].deck && h.y === T.floors[k - 1].y) || (T.floors[k + 1].deck && h.y === T.floors[k + 1].y) || (h.tail && Math.abs(h.tail.bottom + 18 - f.y) < 8); });
+    const mine = T.coat.hunters.map((h, i) => i).filter((i) => { const h = T.coat.hunters[i]; if (h.normal && s === 'easy') return false; return h.y === f.y || (T.floors[k].deck && h.y === T.floors[k - 1].y) || (T.floors[k + 1].deck && h.y === T.floors[k + 1].y) || (h.tail && Math.abs(h.tail.bottom + 18 - f.y) < 8); });
     type One = [i: number, x: number, how: 'sleeps' | 'given'];
     const each: One[][] = mine.flatMap((i): One[][] => { const h = T.coat.hunters[i]; return [...(h.follows ? [h.follows[0], (h.follows[0] + h.follows[1]) / 2, h.follows[1]] : [h.x]).map((x): One[] => [[i, x, 'sleeps']]), ...(h.gives !== undefined ? [[[i, h.x, 'given'] as One]] : [])]; });
     for (const state of [[], ...each, mine.map((i): One => [i, T.coat.hunters[i].follows?.[1] ?? T.coat.hunters[i].x, 'sleeps'])]) for (const on of [false, true]) for (const from of [0.12, 0.55, 0.97]) for (const who of ['late', 'hops']) { // ('hops' runs on to the wall and pushes there: he found the one dead end 'late' never came to, 12-29)

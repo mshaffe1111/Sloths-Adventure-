@@ -247,7 +247,14 @@ test('he runs off from who would lift him: she calls, once, and the paws go up a
   const h = H[LIFTS], q = toy('normal'), c = q.coat as unknown as { called: number; asSeen(i: number, host: object): { phase: string } }, host = (q.sim.e as unknown as { pieceHost: { frame(b: { x0: number; x1: number }): void } }).pieceHost, was = host.frame.bind(host); let kept = 0; host.frame = (b) => { if (b.x1 >= h.x + 20 && b.x1 - b.x0 <= 440) kept++; was(b); };
   q.sim.stand(h.x - 60, h.y); for (let k = 0; k < 10; k++) q.sim.frame({ left: true }); assert.ok(c.called < 0, 'not before');
   const z = q.coat.run.hunters[LIFTS]; z.given = true; z.phase = 'offers'; z.t = 1; q.sim.stand(h.x - 95, h.y); kept = 0; const calls = new Set<number>(); let up = false; for (let k = 0; k < 1 / DT; k++) { q.sim.frame({ left: true }); if (c.called > 0) calls.add(c.called); up ||= c.asSeen(LIFTS, host).phase === 'lifts'; }
-  assert.equal(calls.size, 1); assert.ok(up); assert.ok(kept > 15, `${kept}`);
+  assert.equal(calls.size, 1); assert.ok(up); assert.ok(kept > 5, `${kept}`);
+  // (while she calls all of her is asked for, face and paws, and then no more than her middle: the lead, 12-30)
+  const wide = (since: number) => { let at = 0; const old = host.frame; host.frame = (b) => { at = b.x1 - h.x; }; q.sim.stand(h.x - 330, h.y); c.called = (q.sim.e as unknown as { gameTime: number }).gameTime - since; q.sim.frame({}); host.frame = old; return at; };
+  assert.ok(wide(0.5) >= HUNTER.big.w / 2, 'her whole width'); assert.ok(wide(COAT.calls.looks + 0.2) < 40, 'and back');
+});
+test('Easy has one robber less, and only that: whoever is there on both has the same number', () => {
+  const n = coatToyLayout('normal').beats[0].coat!.hunters, e = coatToyLayout('easy').beats[0].coat!.hunters; assert.equal(n.length - e.length, 1); assert.deepEqual(e, n.slice(0, -1)); assert.equal(n.at(-1)!.who, 'small');
+  const place = T.floors.find((f) => f.y === n.at(-1)!.y)!; assert.equal(place.name, 'past a robber'); assert.deepEqual(H, n);
 });
 test('a little one takes the coat from either side: whoever touches his picture in mud has been noticed, in front of him or behind him', () => {
   const touch = HUNTER.small.w / 2 + 14; // (his drawn half, and Pokey's)
