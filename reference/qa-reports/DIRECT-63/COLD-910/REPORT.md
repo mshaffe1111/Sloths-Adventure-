@@ -32,3 +32,12 @@ One run sideways (2:39, no hit) and one upright (to WELCOME, two hearts lost), N
 - Also cured, seen on the way: the first ball he heads back leaves my own plate black; "Ow!" comes at once; Dot says "Look what he does!" about 3 s after "Now me. Is this anything?".
 - `9-the-hot-coal.jpg`: he asks something now. From his third coal on it swells as it flies and bursts about 0.5 s after it is down; the first burst cost nothing, the second a heart, and the next coal was a small one again.
 - STILL THERE, and mine to have said in the afternoon: `8-the-copied-punch.jpg`. If Pokey PUNCHES at "Do something. I am not looking.", the Drake copies it with a plain green tube out of his forehead (`drakeWallArt.ts:71`, `drakeArm` by `pose.paw`). Who hops never sees it. I had it in my notes of the first read and left it out of the list above.
+
+## Third look, Wed 12-30: t-eng-w5f 8e1de6b1471c6b0da5d1ca16e56ad2c402df277f
+
+Normal, once upright and once sideways, both to the card, Dot's lessons learned. Only his arm was looked for. No page errors. Keys, in turns; no thumb, no sound.
+
+- The arm is gone in all three places, both ways up (`10-third-look-no-arm.jpg`): he copies the punch by leaning over the wall and butting with his nose, eyes shut and beaming; he goes for the high coal with his nose; the cold one comes from under his nose. The punch and the cold coal were seen in frames 250 ms apart, the coal he reaches for alone the same, the strike together 100 ms apart.
+- The cup at the end is as it was in the second look: his own two arms.
+- Tapping alone (every 0.25 s, no steering) goes through rounds one and two: 2:24 and 1 hit, both ways up.
+- `11-neck-and-shoulder.jpg`, small: where the neck meets the shoulder its outline fades out for a finger's breadth, and a pale rectangle shows on his upper arm. The rectangles were in my notes of the first read, and I had not passed them on.
