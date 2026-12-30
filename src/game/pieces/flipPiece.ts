@@ -121,7 +121,7 @@ export class FlipPiece implements StagePiece {
     if (!r) return false;
     if (!this.tiles[k]?.every((q) => q && host.platforms.includes(q))) this.tiles[k] = (r.row.ids ?? []).map((id) => host.platforms.find((q) => q.id === id));
     const tiles = this.tiles[k];
-    if (this.fell) { this.fell = false; const b = r.back(tiles); host.setBack(b.x, b.y, 'loss', !this.easy && !r.row.free); return false; }
+    if (this.fell) { this.fell = false; r.took = null; const b = r.back(tiles); host.setBack(b.x, b.y, 'loss', !this.easy && !r.row.free); return false; }
     this.stone.since += dt;
     if (r.step(dt, p, host.standingOnId, tiles, host.platforms)) { this.fell = true; if (!this.easy && !r.row.free) this.hurt = true; host.shake(0.25); }
     // (thrown up off its back he has his second jump again, as off any back he lands on)
@@ -246,10 +246,12 @@ export class FlipPiece implements StagePiece {
     for (const q of r.out ? [...r.steps, r.foot, r.out] : [...r.steps, r.foot]) { b.x0 = Math.min(b.x0, q.x - side); b.x1 = Math.max(b.x1, q.x + side); b.y0 = Math.min(b.y0, q.y - air); b.y1 = Math.max(b.y1, q.y + 44); }
     // (on the boulder at the top he stands higher still)
     if (r === this.wall.row && this.wall.still) b.y0 = Math.min(b.y0, this.wall.y - air);
+    // (what hangs over him, waiting for his step, is in the picture whole. Sideways it hung off its top, or behind the progress card: that goes all but away for it, `mustSee`)
+    const hangs = r === this.wall.row ? this.wall.above : []; for (const q of hangs) b.y0 = Math.min(b.y0, r.steps[q.at].y - BOULDER.hangs - 2 * BOULDER.r - 8);
     if (r.show) { b.x1 = Math.max(b.x1, r.show.x + side); b.y0 = Math.min(b.y0, r.show.y - (wide ? 22 : 60)); }
     if (y !== Infinity) { b.y0 = Math.min(b.y0, y - 84); b.y1 = Math.max(b.y1, y + 40); b.x0 = Math.min(b.x0, host.player.x - side); b.x1 = Math.max(b.x1, host.player.x + side); }
     // (sideways the wall's height is the picture's: he is not to be tiny in it)
-    b.close = wide ? RISE.close : undefined; b.band = wide ? RISE.band : undefined;
+    b.close = wide ? RISE.close : undefined; b.band = wide ? (hangs.length ? RISE.brow : RISE.band) : undefined;
     // (upright the wall stands low in the picture: under it is only lava; the lead, 12-29)
     b.foot = wide ? undefined : RISE.foot;
     host.frame(b); host.focus(b);
@@ -279,6 +281,8 @@ export class FlipPiece implements StagePiece {
     if (this.on && w.downFor > 0) for (const i of flipNext(w.row, w.at)) if (i >= 0 && w.steps[i].red) { const s = w.place(i); out.push({ x0: s.x - FLIP.w / 2, x1: s.x + FLIP.w / 2, y0: s.y - 70, y1: s.y + 40 }); }
     if (r?.it && ['drop', 'sits', 'leap'].includes(r.it.phase)) { box(r.it.x, r.it.y); const to = r.row.plates[r.it.phase === 'leap' ? r.it.to : r.aimOf(r.it)]; box(to.x, to.y); }
   }
+  /** what hangs over him: the progress card never hides it */
+  mustSee(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void { if (this.on && Number.isNaN(this.over)) for (const q of this.wall.above) { const s = this.wall.row.steps[q.at], R = BOULDER.r + 8; out.push({ x0: s.x - R, x1: s.x + R, y0: s.y - BOULDER.hangs - 2 * R, y1: s.y - BOULDER.hangs }); } }
   hurts(host: PieceHost): PieceHurt | null { if (!this.hurt) return null; this.hurt = false; return { amount: 1, fromX: host.player.x, hold: true }; }
   /** A RUN THE PHONE CUT OFF goes on at a flag, and every flag stands on a road: the wall that road goes to; those before it are done */
   forFlag(): number[] { const k = this.walk ? this.k + 1 : this.k; return [k, this.roads[k]?.turned ? 1 : 0]; }
@@ -336,7 +340,7 @@ export class FlipPiece implements StagePiece {
       if (q.lift && !lifting && sees(q.lift.x, q.lift.floor)) { if (inCrust()) paintLift(ctx, q.lift.x, q.lift.floor, t, true); else drawFlip(ctx, q.lift.x, q.lift.floor, this.stone, r.hold, t, true, 1); }
       if (up && q.lift && !lifting) { const s = up.row.steps[up.row.start!]; post(ctx, s.x, Math.max(s.y + 10, v.y - 60), Math.min(this.under(s.x, s.y, host), v.y + v.h + 60), away(v)); }
       if (q.from && k <= this.k + (this.walk || !this.lift ? 1 : 0) && (k <= this.k || this.walk)) { if (k) post(ctx, q.from.x, Math.max(q.from.floor + 10, v.y - 60), Math.min(this.under(q.from.x, q.from.floor, host), v.y + v.h + 60), away(v)); if (sees(q.from.x, q.from.floor)) drawFlip(ctx, q.from.x, q.from.floor, this.stone, r.hold, t, true, 1); }
-      if (r.it && r.it.phase !== 'away') drawBoulder(ctx, r, q.plates, r.it, t);
+      const it = r.took ?? r.it; if (it && it.phase !== 'away') drawBoulder(ctx, r, q.plates, it, t);
       if (r.lizard && sees(r.lizard.x, r.lizard.y)) drawLizard(ctx, r.lizard, host.player.x, t, r.way);
     });
   }

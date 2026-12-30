@@ -232,7 +232,7 @@ test('he jumps on it: its step is black, it is cold and still, and he stands hig
   hop(w, UL, 0.5); assert.equal(w.at, OUT); assert.ok(w.says.includes('up'));
   const c = new FlipWall(wall95('jump')), reds = () => c.steps.map((q) => +q.red).join('');
   hop(c, UL); let was = reds(); for (let t = 0; t < 20 && !c.says.includes('caught'); t += DT) { if (c.it?.phase !== 'cold') was = reds(); c.step(DT); }
-  assert.ok(c.says.includes('caught') && c.at === c.row.start && c.tries === 1); assert.equal(reds(), was); assert.ok(was.split('0').length > 2 && !c.steps[c.row.start!].red, 'not all red again');
+  assert.ok(c.says.includes('caught') && c.why && c.it?.phase === 'sits' && c.it.at === c.at, 'who came down on him sits there and is seen'); run(c, WHY.s + 0.1); assert.ok(!c.why && c.at === c.row.start && c.tries === 1); assert.equal(reds(), was); assert.ok(was.split('0').length > 2 && !c.steps[c.row.start!].red, 'not all red again');
   assert.equal(c.coldFor, 3); c.tries = 3; assert.equal(c.coldFor, 5);
   // (over the lava the same; and his first step is hard again, whatever he left it)
   const f = new FlipWall(wall95('five')); hop(f, UL); hop(f, DR); hop(f, UL); hop(f, DR); assert.equal(f.at, f.row.start); const left = f.steps.map((q) => +q.red);
