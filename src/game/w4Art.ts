@@ -73,6 +73,10 @@ export function drawW4(ctx: CanvasRenderingContext2D, n: W4Piece, x: number, bot
  *  its own size, and the deck's sub-pixel bend resolved on a grid twice as fine as the painting's own) */
 export const BENT_SCALE = 2;
 
+/** the fern bridge painting's deck (the walk along its stem): its top in the frame's own px at column `col`, a curve fitted to the
+ *  painting (tools/art/frond/opaque.py measures it; frame 408 x 130, w4PropsData.ts frondBridge) */
+export const FROND_DECK = { top: (col: number) => 135.1 - 0.4456 * col + 0.0010804 * col * col } as const;
+
 /** a bent piece, baked once: the painting with every column moved so the line `deckTop` names lies flat on row `deckRow` (bake px) */
 type BentBake = { cv: HTMLCanvasElement; deckRow: number; of: HTMLImageElement; piece: W4Piece };
 const bentBakes = new WeakMap<(col: number) => number, BentBake>();

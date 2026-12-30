@@ -1,7 +1,8 @@
 import { TextGlyph } from '../icons/TextGlyph.tsx';
-import React, { useState } from 'react';
-import type { BadgeStore, LevelRecord } from '../../game/badges.ts';
+import React, { useRef, useState } from 'react';
+import { WORLD_NAMES, type BadgeStore, type LevelRecord } from '../../game/badges.ts';
 import { GUARDIAN_ENTRIES, PREDATOR_ENTRIES, PREDATOR_ORDER, ROAD_ENTRIES, predatorMet, roadMet } from '../../game/journal.ts';
+import { GONE } from '../../game/journalMet.ts';
 import { loreFor } from '../../game/creatureLore.ts';
 import { CreaturePic } from '../CreaturePic.tsx';
 import { PaintedIcon } from '../icons/PaintedIcon.tsx';
@@ -31,70 +32,98 @@ interface Card {
   name: string;
   tip: string;
   world: number;
+  guardian?: boolean;
   met: boolean;
   foot: React.ReactNode;
 }
 
 /**
- * The creature cards (the Trophy Room's Jungle Journal, moved into the satchel whole). Tap a met creature and its short backstory pops
- * up (Matt, 2026-10-31), with its picture big and Dot's tip for it.
+ * The creature cards, world by world (12-30: with the hand-made worlds in it the book holds over fifty, and by kind nobody finds anybody): in each world the predators, then whoever is met on the road in the order of the
+ * stages, then its guardian. A world where nobody has been met yet is one locked line. The row of numbers at the top jumps to a world. Tap a met creature and its short backstory pops up (Matt, 2026-10-31), with its
+ * picture big and Dot's tip for it.
  */
 export const CreaturesTab: React.FC<{ store: BadgeStore; levels: LevelRecord[] }> = ({ store, levels }) => {
   const [open, setOpen] = useState<Card | null>(null);
+  const heads = useRef<Record<number, HTMLDivElement | null>>({});
   const bossDone = (w: number) => levels.some((l) => l.worldIndex === w && l.miniIndex === 10 && l.completed);
-  const preds: Card[] = PREDATOR_ORDER.map((id) => {
-    const e = PREDATOR_ENTRIES[id];
-    const met = predatorMet(id, store.seen, levels);
-    return { id, art: id, name: e.name, tip: e.tip, world: e.first, met, foot: met ? predatorFoot(store.kills[id] ?? 0) : <PaintedIcon name="lock" size={16} label="Not met yet" /> };
-  });
-  const road: Card[] = ROAD_ENTRIES.map((r) => {
-    const met = roadMet(r, levels, store.seen);
-    return { id: r.id, art: r.id, name: r.name, tip: r.tip, world: r.first, met, foot: met ? <TextGlyph name="check" size={16} label="Met" /> : <PaintedIcon name="lock" size={16} label="Not met yet" /> };
-  });
+  const metTick = <TextGlyph name="check" size={16} label="Met" />;
+  const notYet = <PaintedIcon name="lock" size={16} label="Not met yet" />;
+  const others: Card[] = [
+    ...PREDATOR_ORDER.filter((id) => !GONE.includes(id) || predatorMet(id, store.seen, levels)).map((id) => {
+      const e = PREDATOR_ENTRIES[id], met = predatorMet(id, store.seen, levels);
+      return { id, art: id, name: e.name, tip: e.tip, world: e.first, met, foot: met ? predatorFoot(store.kills[id] ?? 0) : notYet };
+    }),
+    ...ROAD_ENTRIES.map((r) => {
+      const met = roadMet(r, levels, store.seen);
+      return { id: r.id, art: r.id, name: r.name, tip: r.tip, world: r.first, met, foot: met ? metTick : notYet };
+    }),
+  ];
   const guards: Card[] = GUARDIAN_ENTRIES.map((g) => {
     const met = bossDone(g.world);
-    return { id: g.art, art: g.art, name: g.name, tip: `Guardian of World ${g.world}.`, world: g.world, met, foot: met ? <TextGlyph name="check" size={16} label="Defeated" /> : <PaintedIcon name="lock" size={16} label="Locked" /> };
+    return { id: g.art, art: g.art, name: g.name, tip: `Guardian of World ${g.world}.`, world: g.world, guardian: true, met, foot: met ? <TextGlyph name="check" size={16} label={g.done} /> : <PaintedIcon name="lock" size={16} label="Locked" /> };
   });
-  const metCount = preds.filter((c) => c.met).length;
-  const section = (title: string, list: Card[], locked: (c: Card) => string) => (
-    <>
-      <div className="tr-sec">{title}</div>
-      <div className="tr-grid tr-grid-j">
-        {list.map((c) => (
-          <div
-            key={c.id}
-            className={`tr-card ${c.met ? 'sc-tap' : 'lock'}`}
-            role={c.met ? 'button' : undefined}
-            tabIndex={c.met ? 0 : undefined}
-            onClick={c.met ? () => setOpen(c) : undefined}
-            onKeyDown={c.met ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(c); } } : undefined}
-          >
-            <div className="tr-cpic" style={cardWorld(c.world)}>
-              <CreaturePic id={c.art} w={120} h={74} locked={!c.met} />
-            </div>
-            <div className="tr-cn">{c.met ? c.name : '???'}</div>
-            <div className="tr-ct">{c.met ? c.tip : locked(c)}</div>
-            <div className="tr-cf">
-              <span>World {c.world}</span>
-              <b>{c.foot}</b>
-            </div>
-          </div>
-        ))}
-      </div>
-    </>
-  );
+  const worlds = WORLD_NAMES.map((name, i) => {
+    const w = i + 1, list = [...others.filter((c) => c.world === w), guards[i]];
+    return { w, name, list, met: list.filter((c) => c.met).length };
+  });
+  const locked = (c: Card) => (c.guardian ? `Guardian of World ${c.world}. Finish the 10th stage to meet it.` : 'Not met yet. Keep exploring.');
+  const jump = (w: number) => heads.current[w]?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   return (
     <>
       <div className="tr-sub tr-jsub">
-        {metCount} of {preds.length} predators met · {road.filter((c) => c.met).length} of {road.length} others · {guards.filter((c) => c.met).length} of {guards.length} guardians · tap one for its story
+        {others.filter((c) => c.met).length} of {others.length} creatures met · {guards.filter((c) => c.met).length} of {guards.length} guardians · tap one for its story
       </div>
-      {section('Predators', preds, () => 'Not met yet. Keep exploring.')}
-      {section('Met on the road', road, () => 'Not met yet. Keep exploring.')}
-      {section('Guardians', guards, (c) => `Guardian of World ${c.world}. Beat the 10th stage to meet it.`)}
+      <nav className="cr-jump" aria-label="Jump to a world">
+        {worlds.map(({ w, name, met }) => (
+          <button key={w} type="button" className={met ? '' : 'none'} aria-label={`World ${w}, ${name}`} onClick={() => jump(w)}>
+            {w}
+          </button>
+        ))}
+      </nav>
+      {worlds.map(({ w, name, list, met }) => (
+        <React.Fragment key={w}>
+          <div className="tr-sec cr-world" ref={(e) => { heads.current[w] = e; }}>
+            <span>World {w} · {name}</span>
+            <small>{met} of {list.length}</small>
+          </div>
+          {met ? (
+            <div className="tr-grid tr-grid-j">
+              {list.map((c) => (
+                <div
+                  key={c.id}
+                  className={`tr-card ${c.met ? 'sc-tap' : 'lock'}`}
+                  role={c.met ? 'button' : undefined}
+                  tabIndex={c.met ? 0 : undefined}
+                  onClick={c.met ? () => setOpen(c) : undefined}
+                  onKeyDown={c.met ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(c); } } : undefined}
+                >
+                  <div className="tr-cpic" style={cardWorld(c.world)}>
+                    <CreaturePic id={c.art} w={120} h={74} locked={!c.met} />
+                  </div>
+                  <div className="tr-cn">{c.met ? c.name : '???'}</div>
+                  <div className="tr-ct">{c.met ? c.tip : locked(c)}</div>
+                  <div className="tr-cf">
+                    <span>{c.guardian ? 'Guardian' : ''}</span>
+                    <b>{c.foot}</b>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="ss-row lock ss-world">
+              <span className="ss-ic"><PaintedIcon name="lock" size={16} /></span>
+              <span className="ss-t">
+                <b>{list.length} to meet</b>
+                <small>Nobody met here yet. Keep exploring.</small>
+              </span>
+            </div>
+          )}
+        </React.Fragment>
+      ))}
       {open && (
         <SatchelPopup title="Creature" label={open.name} onClose={() => setOpen(null)} className="cr-pop">
           <div className="cr-pic" style={cardWorld(open.world)}>
-            <CreaturePic id={open.art} w={300} h={180} />
+            <CreaturePic id={open.art} w={300} h={156} />
           </div>
           <h2 className="st-name">{open.name}</h2>
           <div className="cr-from">World {open.world}</div>

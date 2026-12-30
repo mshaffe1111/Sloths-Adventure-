@@ -29,11 +29,11 @@ export const CHAPTERS: Array<{ id: ChapterId; name: string }> = [
 
 /** the little scene each page plays (JournalDemo.tsx) */
 export type DemoId =
-  | 'run' | 'jump' | 'double' | 'duck' | 'gap' | 'glide'
+  | 'run' | 'jump' | 'double' | 'duck' | 'gap' | 'glide' | 'chimes' | 'warm' | 'swim' | 'dig'
   | 'punch' | 'kick' | 'mega' | 'stomp' | 'nostomp' | 'bird' | 'big' | 'boss'
-  | 'climb' | 'swing' | 'bounce' | 'shimmy'
-  | 'hide' | 'sleepers'
-  | 'water' | 'crumble' | 'moving' | 'collapse' | 'drops'
+  | 'climb' | 'swing' | 'bounce' | 'shimmy' | 'under'
+  | 'hide' | 'sleepers' | 'still' | 'knock'
+  | 'water' | 'crumble' | 'moving' | 'collapse' | 'sit'
   | 'shrine' | 'goals' | 'heart' | 'power' | 'flag' | 'cage' | 'finds' | 'ferns';
 
 /** Pokey's pose on the page's tile (a still from the same sprite) */
@@ -138,6 +138,60 @@ export const PAGES: JournalPage[] = [
       keys: [{ how: 'Hold Space as you start to fall', what: 'Open the leaf' }, { how: 'A D or ← →', what: 'Steer while you drift' }, { how: 'Let go of Space', what: 'Drop normally' }],
     },
   },
+  {
+    id: 'chimes', chapter: 'moving', title: 'Chimes, then wind', demo: 'chimes', pose: 'hang', open: { cleared: ['4-2', '4-3', '4-4', '4-5', '4-6', '4-8', '4-9'] },
+    where: 'Learned in World 4', riddle: 'Something rings before it blows.',
+    intro: 'The chimes ring before a gust comes, and they swing the way it will blow.',
+    lines: {
+      screen: [
+        { how: 'Lift your thumb on a rope', what: 'Hold tight till it\'s over' },
+        { glyph: 'up', how: 'Flick up when they swing your way', what: 'Let go of the rope and ride it' },
+        { glyph: 'up', how: 'Flick up with the wind behind you, and hold', what: 'Open the leaf and go far' },
+      ],
+      pad: [{ how: 'Let go of the pad on a rope', what: 'Hold tight till it\'s over' }, { how: 'Jump when they swing your way', what: 'Let go of the rope and ride it' }, { how: 'Hold Jump with the wind behind you', what: 'Open the leaf and go far' }],
+      keys: [{ how: 'Let go of the keys on a rope', what: 'Hold tight till it\'s over' }, { how: 'Space when they swing your way', what: 'Let go of the rope and ride it' }, { how: 'Hold Space with the wind behind you', what: 'Open the leaf and go far' }],
+    },
+  },
+  {
+    id: 'warm', chapter: 'moving', title: 'Warm air', demo: 'warm', pose: 'jump', open: { cleared: ['5-5', '5-7', '5-8'] },
+    where: 'Learned in World 5', riddle: 'It goes up. So could you.',
+    intro: 'Warm air and steam lift a sloth with a leaf open. Over a teapot, the lid rattles first.',
+    lines: {
+      screen: [
+        { glyph: 'up', how: 'Flick up, and hold your thumb there', what: 'Open the leaf and rise' },
+        { glyph: 'run', how: 'Slide left or right', what: 'Steer off at the top' },
+      ],
+      pad: [{ how: 'Jump, and hold the button', what: 'Open the leaf and rise' }, { how: 'Pad ← →', what: 'Steer off at the top' }],
+      keys: [{ how: 'Jump, and hold Space', what: 'Open the leaf and rise' }, { how: 'A D or ← →', what: 'Steer off at the top' }],
+    },
+  },
+  {
+    id: 'swim', chapter: 'moving', title: 'Swim', demo: 'swim', pose: 'run', open: { cleared: ['6-1', '6-2', '6-3', '6-9'] },
+    where: 'Learned in World 6', riddle: 'Sloths are slow everywhere but here.',
+    intro: 'In clear water Pokey is quick, and he knows it. If you can\'t see the bottom, get out: that water is somebody\'s.',
+    lines: {
+      screen: [
+        { glyph: 'run', how: 'Hold your thumb where you want to go', what: 'Swim there' },
+        { glyph: 'down', how: 'Slide down', what: 'Dive', sub: 'let go and he floats back up' },
+        { glyph: 'up', how: 'Flick up at the top', what: 'Leap out' },
+      ],
+      pad: [{ how: 'Pad ← →', what: 'Swim' }, { how: 'Pad ↓', what: 'Dive', sub: 'let go and he floats back up' }, { how: 'Jump at the top', what: 'Leap out' }],
+      keys: [{ how: 'A D or ← →', what: 'Swim' }, { how: 'S or ↓', what: 'Dive', sub: 'let go and he floats back up' }, { how: 'Space at the top', what: 'Leap out' }],
+    },
+  },
+  {
+    id: 'dig', chapter: 'moving', title: 'Dig', demo: 'dig', pose: 'punch', open: { cleared: ['6-1', '6-4', '6-9'] },
+    where: 'Learned in World 6', riddle: 'That\'s no wall.',
+    intro: 'Soft mud gives way if he keeps at it. Three good shoves and the hole stays open.',
+    lines: {
+      screen: [
+        { glyph: 'run', how: 'Slide into the mud and keep pushing', what: 'Dig sideways' },
+        { glyph: 'down', how: 'Stand on it, slide down and hold', what: 'Dig down' },
+      ],
+      pad: [{ how: 'Hold the pad into the mud', what: 'Dig sideways' }, { how: 'Stand on it and hold Pad ↓', what: 'Dig down' }],
+      keys: [{ how: 'Hold A or D into the mud', what: 'Dig sideways' }, { how: 'Stand on it and hold S or ↓', what: 'Dig down' }],
+    },
+  },
 
   // ───────────── Fighting ─────────────
   {
@@ -176,9 +230,16 @@ export const PAGES: JournalPage[] = [
     lines: same([{ how: 'Jump and come down on its head', what: 'Stomp', sub: 'most foes can be stomped' }]),
   },
   {
-    id: 'nostomp', chapter: 'fighting', title: 'Not this one!', demo: 'nostomp', pose: 'punch', open: { lesson: ['nostomp'] },
-    where: 'Coming up on your travels', riddle: 'Some foes do not like being stood on.',
-    ...fromLesson('nostomp'),
+    id: 'nostomp', chapter: 'fighting', title: 'Not this one!', demo: 'nostomp', pose: 'jump', open: { lesson: ['nostomp'], cleared: ['3-9'] },
+    where: 'Coming up on your travels', riddle: 'Some backs are not for landing on.',
+    intro: 'Most animals can be landed on. Not a rolling pangolin, and not a spider. Go over them, not on them.',
+    lines: {
+      screen: [
+        { glyph: 'up', how: 'Flick up as it comes', what: 'Jump right over' },
+      ],
+      pad: [{ how: 'Jump as it comes', what: 'Jump right over' }],
+      keys: [{ how: 'Space as it comes', what: 'Jump right over' }],
+    },
   },
   {
     id: 'bird', chapter: 'fighting', title: 'Swooping birds', demo: 'bird', pose: 'duck', open: { lesson: ['eagle'] },
@@ -191,12 +252,13 @@ export const PAGES: JournalPage[] = [
     ...fromLesson('tough'),
   },
   {
-    id: 'boss', chapter: 'fighting', title: 'Boss fights', demo: 'boss', pose: 'punch', open: { tip: [['1-10', 'boss:start']], cleared: ['1-10'] },
-    where: 'At the end of World 1', riddle: 'Every world has a ruler.',
-    intro: 'Every world ends with a boss. It always warns you before it attacks: get out of the way, then hit it while it is open.',
+    id: 'boss', chapter: 'fighting', title: 'Guardians', demo: 'boss', pose: 'punch', open: { tip: [['1-10', 'boss:start']], cleared: ['1-10'] },
+    where: 'At the end of World 1', riddle: 'Every world has somebody at the far end.',
+    intro: 'Every world ends with a guardian. Watch what he does, because that\'s what you\'ll use. Some are beaten that way, and some only needed somebody to work it out.',
     lines: same([
-      { how: 'Watch for the warning', what: 'Get out of the way', sub: 'a flash, a rear back, a line on the floor' },
-      { how: 'When it is dazed or its weak spot glows', what: 'Hit it' },
+      { how: 'Watch first', what: 'See what he does', sub: 'a deep breath, a look, a light on the floor' },
+      { how: 'When it comes', what: 'Get out of the way, or send it back' },
+      { how: 'When he\'s dizzy, or wide open', what: 'That\'s your turn' },
     ]),
   },
 
@@ -230,6 +292,20 @@ export const PAGES: JournalPage[] = [
       keys: [{ how: 'Jump up into the rope', what: 'Grab on' }, { how: 'A D or ← →', what: 'Shimmy along' }, { how: 'S or ↓ and Space', what: 'Let go' }],
     },
   },
+  {
+    id: 'under', chapter: 'climbing', title: 'Under the branch', demo: 'under', pose: 'hang', open: { cleared: ['6-1', '6-2', '6-6', '6-7', '6-8', '6-9', '9-3'] },
+    where: 'Learned in World 6', riddle: 'Which side of a branch is the right one? Yes.',
+    intro: 'A sloth is as happy under a branch as on it. On a pale, claw-worn one he can roll right around.',
+    lines: {
+      screen: [
+        { glyph: 'down', how: 'Hold down on a pale root', what: 'Roll under and hang' },
+        { glyph: 'run', how: 'Slide left or right', what: 'Creep along' },
+        { glyph: 'up', how: 'Flick up', what: 'Back on top' },
+      ],
+      pad: [{ how: 'Hold Pad ↓ on a pale root', what: 'Roll under and hang' }, { how: 'Pad ← →', what: 'Creep along' }, { how: 'Jump', what: 'Back on top' }],
+      keys: [{ how: 'Hold S or ↓ on a pale root', what: 'Roll under and hang' }, { how: 'A D or ← →', what: 'Creep along' }, { how: 'Space', what: 'Back on top' }],
+    },
+  },
 
   // ───────────── Sneaking ─────────────
   {
@@ -253,11 +329,40 @@ export const PAGES: JournalPage[] = [
     id: 'sleepers', chapter: 'sneaking', title: 'Sleeping snakes', demo: 'sleepers', pose: 'punch',
     open: { tip: [tip('1-3', "Snake napping under a hive ahead! Punch the vine! Don't worry, it only gives him a fright.")], cleared: ['1-3'] },
     where: 'Learned in World 1', riddle: 'Shh... zzz...',
-    intro: 'Some snakes are fast asleep. Creep up and hit first. Get too close and they wake up.',
+    intro: 'Some snakes are fast asleep, right in the way. Look up. If a hive hangs over one, knock it down and he\'ll leave in a hurry. It only gives him a fright.',
     lines: {
-      screen: [{ glyph: 'tap', how: 'Get beside it and tap', what: 'Punch it before it wakes' }],
-      pad: [{ how: 'Get beside it, press Punch', what: 'Punch it before it wakes' }],
-      keys: [{ how: 'Get beside it, press J', what: 'Punch it before it wakes' }],
+      screen: [
+        { glyph: 'tap', how: 'Tap beside the vine the hive hangs on', what: 'Drop it by the snake' },
+        { glyph: 'tap', how: 'No hive? Get beside him and tap', what: 'Punch before he wakes' },
+      ],
+      pad: [{ how: 'Punch the vine the hive hangs on', what: 'Drop it by the snake' }, { how: 'No hive? Get beside him and punch', what: 'Punch before he wakes' }],
+      keys: [{ how: 'J beside the vine the hive hangs on', what: 'Drop it by the snake' }, { how: 'No hive? Get beside him and press J', what: 'Punch before he wakes' }],
+    },
+  },
+  {
+    id: 'still', chapter: 'sneaking', title: 'Stand still', demo: 'still', pose: 'stand', open: { cleared: ['3-1', '3-2', '3-3', '3-4', '3-5', '3-6', '3-7', '4-3'] },
+    where: 'Learned in World 3', riddle: 'Try doing nothing. You\'re good at it.',
+    intro: 'Some things only happen for a sloth who waits. Glowworms light up, and curled ferns open into a bridge.',
+    lines: {
+      screen: [
+        { how: 'Lift your thumb in the dark', what: 'Glowworms wake' },
+        { how: 'Lift your thumb by a curled fern', what: 'It opens' },
+      ],
+      pad: [{ how: 'Let go of the pad in the dark', what: 'Glowworms wake' }, { how: 'Let go of the pad by a curled fern', what: 'It opens' }],
+      keys: [{ how: 'Let go of the keys in the dark', what: 'Glowworms wake' }, { how: 'Let go of the keys by a curled fern', what: 'It opens' }],
+    },
+  },
+  {
+    id: 'knock', chapter: 'sneaking', title: 'Knock first', demo: 'knock', pose: 'punch', open: { cleared: ['7-5', '7-8', '7-9', '7-10'] },
+    where: 'Learned in World 7', riddle: 'He\'s asleep, not gone.',
+    intro: 'In the ruins a punch is a knock. Some stones are asleep standing up, and one who is woken politely comes along, walking where you walked.',
+    lines: {
+      screen: [
+        { glyph: 'tap', how: 'Tap in front of him', what: 'Knock' },
+        { glyph: 'run', how: 'Walk on', what: 'He follows, a moment late' },
+      ],
+      pad: [{ how: 'Punch button in front of him', what: 'Knock' }, { how: 'Walk on', what: 'He follows, a moment late' }],
+      keys: [{ how: 'J in front of him', what: 'Knock' }, { how: 'Walk on', what: 'He follows, a moment late' }],
     },
   },
 
@@ -265,7 +370,10 @@ export const PAGES: JournalPage[] = [
   {
     id: 'water', chapter: 'dangers', title: 'Water', demo: 'water', pose: 'jump', open: { lesson: ['water'] },
     where: 'Coming up in World 2', riddle: 'Sloths can swim, but not here.',
-    ...fromLesson('water'),
+    intro: 'Falling into a river costs a heart or a life. Jump from bank to bank, or ride the logs. There is water Pokey can swim in. It\'s clear to the bottom, and it comes later.',
+    lines: same([
+      { glyph: 'jump', how: 'Time your jump', what: 'Land on a log', sub: 'logs drift, so aim ahead of one' },
+    ]),
   },
   {
     id: 'crumble', chapter: 'dangers', title: 'Crumbling branches', demo: 'crumble', pose: 'run', open: { lesson: ['crumble'] },
@@ -285,13 +393,17 @@ export const PAGES: JournalPage[] = [
     lines: same([{ how: 'Keep running; stop only on a mossy fork', what: 'Stay ahead of it' }]),
   },
   {
-    id: 'drops', chapter: 'dangers', title: 'Snakes from above', demo: 'drops', pose: 'punch',
-    // (it opened on clearing the hand-built 1-9's ring; the new 1-9 (BUILD-19) drops no snakes, so nothing opens it until R-165.281
-    //  re-homes it to the first stage that really drops them: the lead's ruling 10:35 AM ET 11-18)
-    open: { tip: [], cleared: [] },
-    where: 'Found in World 1', riddle: 'Something is up in the canopy.',
-    intro: 'Sometimes snakes drop out of the trees and block the way. Beat every one of them and the way opens.',
-    lines: same([{ how: 'Punch and kick them all', what: 'Open the way' }]),
+    id: 'sit', chapter: 'dangers', title: 'Don\'t sit', demo: 'sit', pose: 'duck', open: { cleared: ['5-1', '5-2', '5-5', '5-6'] },
+    where: 'Learned in World 5', riddle: 'Bark is safe. Soft isn\'t.',
+    intro: 'In the Queen\'s garden, bark holds and soft doesn\'t. Stop on something soft and Pokey starts to settle in.',
+    lines: {
+      screen: [
+        { glyph: 'run', how: 'Keep sliding', what: 'Walk off it in time' },
+        { glyph: 'run', how: 'Slide left and right', what: 'Wiggle free if he sat down' },
+      ],
+      pad: [{ how: 'Keep the pad held', what: 'Walk off it in time' }, { how: 'Pad ← → ← →', what: 'Wiggle free if he sat down' }],
+      keys: [{ how: 'Keep walking', what: 'Walk off it in time' }, { how: 'A D A D', what: 'Wiggle free if he sat down' }],
+    },
   },
 
   // ───────────── Finding things ─────────────

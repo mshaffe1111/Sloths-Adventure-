@@ -104,7 +104,7 @@ export const JournalBook: React.FC<{
         <>
           <div className="jb-sub">Met here</div>
           <div className="jb-met">
-            {ex.creatures.slice(0, 6).map((c) => (
+            {ex.creatures.map((c) => (
               <span key={c.id} className="jb-crit" title={c.name}>
                 <CreaturePic id={c.id} w={54} h={36} />
                 <small>{c.name}</small>

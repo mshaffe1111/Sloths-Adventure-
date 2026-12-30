@@ -14,7 +14,7 @@ import { drawDotFrame, flyFrame } from './dotSprite.ts';
 import { sovereignSprite } from './sovereignSprite.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
 import { drawSpireFern } from './spire/spireFern.ts';
-import { bakeW4Bent, drawW4, drawW4Bent, drawW4Cut, w4ArtReady, w4Height, type W4Piece } from './w4Art.ts';
+import { FROND_DECK, bakeW4Bent, drawW4, drawW4Bent, drawW4Cut, w4ArtReady, w4Height, type W4Piece } from './w4Art.ts';
 import { drawFallBodies, drawFallFoot, drawFallLips, drawFallsBit } from './w4FallsArt.ts';
 import { drawFx } from './bossFx.ts';
 import { drawLogArt } from './protoArt.ts';
@@ -1925,9 +1925,6 @@ function drawUpdraft(ctx: CanvasRenderingContext2D, u: Updraft, t: number) {
   }
 }
 
-/** the fern bridge painting's deck (the walk along its stem): its top in the frame's own px at column `col`, a curve fitted to the
- *  painting (tools/art/frond/opaque.py measures it; frame 408 x 130, w4PropsData.ts frondBridge) */
-const FROND_DECK = { top: (col: number) => 135.1 - 0.4456 * col + 0.0010804 * col * col } as const;
 
 /** a frond's drawn span across [left, right] (world px): its root at the spot's edge, the curl that stands there, and the bridge it
  *  unrolls into with the painting's 20 px past each end (drawFrond) */

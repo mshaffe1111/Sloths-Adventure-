@@ -909,6 +909,8 @@
 /* a phone held upright: the chapters become a row you can scroll, and a page stacks */
 @media (max-width: 640px) {
   .jr-split { flex-direction: column; }
+  .jr-head .ui-h2 { font-size: 16px; padding-left: 1.1em; padding-right: .9em; }
+  .jr-back { padding: 0 10px 0 8px; font-size: 14px; }
   .jr-chapters { width: auto; flex-direction: row; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
   .jr-ch-extra { margin-top: 0; }
   .jr-page { flex-direction: column; }
@@ -1705,6 +1707,16 @@
 .ss-row.lock { cursor: default; border-color: #4a3622; background: linear-gradient(180deg, #d9c9a6, #c6b086); opacity: .85; box-shadow: none; }
 .ss-ic { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; color: #fff4d8; background: radial-gradient(circle at 40% 35%, #6fbf5a, #2f7a3a); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .2); }
 .ss-row.lock .ss-ic { background: #8b7656; }
+/* the creature book, world by world (12-30): the row of world numbers, each a thumb wide, and a world's heading with how many are met */
+.cr-jump { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px 6px; margin: 8px 0 2px; }
+@media (orientation: landscape) { .cr-jump { grid-template-columns: repeat(10, 1fr); } }
+.cr-jump button { min-width: 44px; min-height: 44px; border-radius: 12px; border: 2px solid #6b4a2c; background: linear-gradient(180deg, #ffe9b8, #e6c37e); color: #3b2412; font-family: var(--font-fun); font-size: 18px; line-height: 1; box-shadow: 0 3px 0 #24130a; cursor: pointer; }
+.cr-jump button:active { transform: translateY(2px); box-shadow: 0 1px 0 #24130a; }
+.cr-jump button.none { background: linear-gradient(180deg, #cbb98f, #ab9869); color: #4a3622; }
+.cr-world { scroll-margin-top: 8px; }
+.cr-world small { order: 2; flex: none; }
+.cr-world::after { order: 1; }
+.ss-world { width: 100%; }
 .ss-memory .ss-ic { background: radial-gradient(circle at 40% 35%, #f2b6c8, #b85c7a); }
 .ss-tower .ss-ic { background: radial-gradient(circle at 40% 35%, #a2a9b8, #4f5868); }
 .ss-boss .ss-ic, .ss-beaten .ss-ic { background: radial-gradient(circle at 40% 35%, #f0b04a, #a85a17); }
@@ -1779,7 +1791,7 @@
 @keyframes mp-in { 0% { transform: translate(-50%, -24px) scale(.6); opacity: 0; } 14% { transform: translate(-50%, 0) scale(1.06); opacity: 1; } 20%, 86% { transform: translate(-50%, 0) scale(1); opacity: 1; } 100% { transform: translate(-50%, -16px); opacity: 0; } }
 @media (orientation: landscape) and (max-height: 500px) { .mp-pop { top: max(8px, env(safe-area-inset-top)); } }
 @media (prefers-reduced-motion: reduce) { .mp-pop { animation: none; transform: translateX(-50%); } }
-@media (orientation: landscape) and (max-height: 500px) { .cr-pic { height: 108px; } .st-big .tr-medal { zoom: .75; } .cr-lore { font-size: 15px; margin: 4px; } }
+@media (orientation: landscape) and (max-height: 500px) { .cr-pic { height: 84px; flex: none; } .cr-pic > div { zoom: .5; } .st-big .tr-medal { zoom: .75; } .cr-lore { font-size: 15px; margin: 4px; } }
 /* a medal sideways: its art beside its words, so all it says is on the card without a scroll */
 @media (orientation: landscape) and (max-height: 500px) { .st-close .nv-body { display: grid; grid-template-columns: auto 1fr; gap: 0 16px; align-content: start; justify-items: center; } .st-close .st-big { grid-row: 1 / span 9; align-self: center; } .st-close .st-pg { width: calc(100% - 20px); align-items: center; } .st-close .st-desc { margin-bottom: 4px; } }
 .sh-head .nv-back { position: static; flex: none; }

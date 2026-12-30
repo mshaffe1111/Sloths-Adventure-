@@ -29,6 +29,9 @@ import { MONARCH_SMALL } from '../../../src/game/monarchSmall.ts';
 import { DRAKE_FRAMES } from '../../../src/game/drakeAtlasData.ts';
 import { IRONCLAW_FRAMES } from '../../../src/game/ironclawAtlasData.ts';
 import { W3_FRAMES } from '../../../src/game/w3PropsData.ts';
+import { NEIGHBOUR_FRAMES } from '../../../src/game/neighboursAtlasData.ts';
+import { imageSize } from './size.mts';
+import DOZER from '../../../src/assets/w8/dozer.json' with { type: 'json' };
 
 type R = { x: number; y: number; w: number; h: number };
 type Frames = Record<string, R>;
@@ -37,6 +40,10 @@ type Seqs = Record<string, readonly string[]>;
 interface Pick { sheet: string; frames: Frames; seqs?: Seqs; pick: string | [string, number]; flip?: boolean }
 
 const E = (n: string) => `enemies/${n}`;
+/** a file that is one picture */
+const whole = (sheet: string): Pick => ({ sheet, frames: { all: { x: 0, y: 0, ...imageSize(`src/assets/${sheet}`) } }, pick: 'all' });
+/** drawn by the studio (tools/art/journal/studio.mjs) */
+const DRAWN = ['polite_chairs', 'cake_beetles', 'minute_sitters', 'somebody_hungry', 'fishing_heron', 'climbing_stones', 'sneezing_face', 'stone_sentry', 'laughing_stone', 'rolling_heads', 'dream_tapir', 'night_catchers', 'offended_moth', 'seven_sleepwalkers', 'the_pretender', 'three_cubs', 'belly_jaguars', 'branch_with_knees', 'lamp_thrower', 'light_behind', 'stone_friends', 'warm_ocelot'] as const;
 export const PICKS: Record<string, Pick> = {
   // the predators (ids as the engine marks them met: badges.ts PREDATORS)
   snake: { sheet: E('goldsnake-anim.webp'), frames: GOLDSNAKE_ANIM, seqs: GOLDSNAKE_SEQ, pick: ['rear', 0.5] },
@@ -57,6 +64,14 @@ export const PICKS: Record<string, Pick> = {
   seamstress: { sheet: E('seamstress-poses.webp'), frames: SEAMSTRESS_FRAMES, pick: 'idle' },
   pell: { sheet: E('pell-anim.webp'), frames: PELL_ANIM, seqs: PELL_SEQ, pick: ['idle', 0.3] },
   soldier: { sheet: E('soldier-anim.webp'), frames: SOLDIER_ANIM, seqs: SOLDIER_SEQ, pick: ['idle_a', 0.3] },
+  // (Worlds 3 to 9, 12-30: whoever is one picture in the game; the others the game puts together from parts, so the studio draws them with the game's own drawing: studio.ts)
+  giant_sloth: whole('w3-33/giant-lie.webp'),
+  pangolin_mum: whole('w3-39/mum-stand.webp'),
+  yawning_manatee: { sheet: 'w6/neighbours.webp', frames: NEIGHBOUR_FRAMES as unknown as Frames, pick: 'manatee-wide' },
+  otter_lookouts: { sheet: 'w6/basket-otters.webp', frames: { looks: { x: 256, y: 0, w: 256, h: 256 } }, pick: 'looks' },
+  cross_crab: { sheet: 'w6/mud-crab.webp', frames: { snaps: { x: 176 * 8, y: 0, w: 176, h: 150 } }, pick: 'snaps' },
+  the_dozer: { sheet: 'w8/dozer.webp', frames: { asleep: { x: DOZER.asleep[0], y: DOZER.asleep[1], w: DOZER.asleep[2], h: DOZER.asleep[3] } }, pick: 'asleep' },
+  ...Object.fromEntries(DRAWN.map((id) => [id, whole(`../../tools/art/journal/drawn/${id}.png`)])),
   // the guardians, by world, as the fights draw them (bossArt.ts PAINTED)
   guardian_1: { sheet: E('venom-atlas.webp'), frames: VENOM_FRAMES, pick: 'idle' },
   guardian_2: { sheet: E('croc-anim.webp'), frames: CROC_ANIM_FRAMES, seqs: CROC_CLIPS, pick: ['roar', 0.3] },

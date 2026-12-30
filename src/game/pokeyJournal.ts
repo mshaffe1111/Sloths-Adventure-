@@ -71,13 +71,13 @@ export const STAGE_LINES: Record<string, string> = {
   // World 3 · Mossy Grotto
   '3-1': "Followed the glowworm light down into the grotto. I'm dim, but I'm steady. It was enough today.",
   '3-2': 'Ocelots never look up, so I went along the ceiling. Finally, a puzzle made for me.',
-  '3-3': 'The footprints went round us in a circle. Then the ocelots went round too. I went straight through.',
+  '3-3': "Something huge was walking over me, so I walked when it walked. It turned out to be a sloth. That explains the pace.",
   '3-4': 'The glowworms hummed and I crept along. Turns out slow is exactly the right speed for a song.',
   '3-5': 'Grandma always said these vines were asleep. Most of them were. I threw a pebble for the one that wasn\'t.',
   '3-6': "Grandma's things, tucked in among the ferns. I crouched and said hello to a great many ferns.",
   '3-7': "Past the dead end, something hummed. We went the long way round to find it. The long way is my best way.",
   '3-8': "Threw a glow-bead up and climbed after it, eight times. Dot calls it a trick. I'm just good at waiting.",
-  '3-9': 'They closed a ring around me, ocelots and a jaguar. I broke out of it. Slowly, but out.',
+  '3-9': "Everyone was running the other way. Most only needed something small. The cub needed somebody to sit with. I'm good at sitting.",
   '3-10': "Outwaited the Prowler in the dark. Two hours. I've waited longer than that for a vine to end.",
   // World 4 · Mist Cascades
   '4-1': 'That was never the Prowler. That was the General, using him like a hand. I climbed back up anyway.',
