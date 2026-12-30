@@ -104,9 +104,9 @@ export class FlipPiece implements StagePiece {
     for (const s of says) { this.log.push({ t: host.t, wall: this.k, what: s, at: w.at }); this.say(s, host); }
     if (w.row.slant && w.downFor > SLANT.first) host.tip?.('flips:slant', w.row.slant, 5, { teach: true });
     if (w.row.slant && w.downFor > SLANT.again) host.tip?.('flips:slant2', w.row.slant, 6, { must: true });
-    if (w.hung > BOULDER.word && w.row.hung) host.tip?.('flips:hung', w.row.hung, 5);
+    if (w.hung > BOULDER.word && w.row.hung) this.aids(host, 'flips:hung', w.row.hung);
     const tell = w.row.tell;
-    if (!tell || w.tries < tell.after || (w.knows && !tell.still) || w.whole) this.dot = null; else if (!this.dot) { this.dot = tell.say; host.tip?.(tell.still ? 'flips:lead' : 'flips:back', tell.say, 6, tell.still ? { must: true } : undefined); }
+    if (!tell || w.tries < tell.after || (w.knows && !tell.still) || w.whole) this.dot = null; else if (!this.dot) { this.dot = tell.say; this.aids(host, tell.still ? 'flips:lead' : 'flips:back', tell.say); }
     const N = w.nope, n = N && w.still ? this.tries(N) : null; this.no = N && n && N.t >= FLIP.nope.tries ? { u: (N.t - FLIP.nope.tries) / FLIP.nope.shakes, f: N.f } : null;
     if (n) this.put(host, w.x + n.x, w.y - n.y, n.y === 0, 0, n.y ? -120 : 0); else this.put(host, w.x, w.y, w.still, w.hop ? (w.hop.x1 - w.hop.x0) / w.hop.T : 0, w.fall ? w.fall.v : w.hop ? (w.hop.t < w.hop.T / 2 ? -200 : 200) : 0);
     if (says.includes('off')) { this.give(host); p.vx = w.facing * 200; return; }
@@ -171,6 +171,9 @@ export class FlipPiece implements StagePiece {
     this.walls.push(new FlipWall(m, this.easy)); this.up.push(-RISE.lift * 0.45);
     host.show(); sound.playCrumble();
   }
+  /** A WORD FOR WHO IS STUCK at this wall, once at each: help, that goes past the time between two lines; a plain tip is never said on Normal (ENG-W6MUD, 12-30) */
+  private readonly helped = new Set<string>();
+  private aids(host: PieceHost, key: string, text: string) { const k = `${key}:${this.k}`; if (this.helped.has(k)) return; this.helped.add(k); host.help?.(text, { key: k, now: true }); }
   /** Easy: a whole wall gives a heart back */
   private heart(host: PieceHost) { const p = host.player; if (p.hp < p.maxHp) { p.hp++; sound.playHeartPickup(); } }
   private rise(dt: number, host: PieceHost) {

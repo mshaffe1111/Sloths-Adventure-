@@ -65,12 +65,13 @@ export const SLANT_95 = 'Flick down and across. He hops down!';
 const LEAD_95 = { after: 2, say: 'It hops after you. Lead it down there.', still: true } as const;
 export const wall95 = (k: Wall95): FlipRow => {
   const r0 = wallOf(WALLS95[k], 0, 0), r: FlipRow = r0.boulder === undefined ? r0 : { ...r0, hung: HUNG_95 };
-  if (k === 'hunt') { const b = r.steps[r.boulder!]; return { ...r, black: [...r.black!, r.boulder!], waits: true, eases: [7, 9], show: { x: b.x - 134, y: b.y - 58 } }; }
+  if (k === 'hunt') { const b = r.steps[r.boulder!]; return { ...r, black: [...r.black!, r.boulder!], waits: true, free: 1, eases: [2, 4], show: { x: b.x - 134, y: b.y - 58 } }; }
   // (its outermost steps, left and right, hold him: there he waits for it)
-  if (k === 'lead') { const X = r.steps.map((q) => q.x); return { ...r, black: [...r.black!, r.boulder!], eases: [3, 5], free: 1, tell: LEAD_95, holds: [X.indexOf(Math.min(...X)), X.indexOf(Math.max(...X))] }; }
+  if (k === 'lead') { const X = r.steps.map((q) => q.x); return { ...r, black: [...r.black!, r.boulder!], eases: [2, 4], free: 1, tell: LEAD_95, holds: [X.indexOf(Math.min(...X)), X.indexOf(Math.max(...X))] }; }
   // (stone once they are black, but for the far one and the one between him and the boulder: that one it can undo)
   if (k === 'shown') { const B = r.steps[r.boulder!]; return { ...r, free: 1, eases: [2, 4], tell: LEAD_95, keeps: r.steps.map((_, i) => i).filter((i) => !r.far!.includes(i) && !(Math.abs(r.steps[i].x - B.x) === FLIP.dx && r.steps[i].y < B.y)) }; }
-  if (k === 'two') return { ...r, eases: [4, 6] };
+  // (the first loss at something new costs no heart: the lump at the fourth wall, the two of them here; the lead, 12-30: a child lost two at each)
+  if (k === 'two') return { ...r, free: 1, eases: [2, 4] };
   if (k === 'nap') return { ...r, eases: [4, 6], naps: true };
   if (k === 'five') return { ...r, eases: [3, 5], slant: SLANT_95 };
   if (k === 'peak') return { ...r, eases: [3, 5] };
