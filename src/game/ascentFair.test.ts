@@ -67,7 +67,7 @@ test('the layouts that used to have no way up are fixed (same seeds as the audit
 });
 
 test('the validator knows the clamp: a platform beyond the world edge does not count, and a vine out there cannot be grabbed', () => {
-  const l = ascents.find((a) => a.id === '9-2')!;
+  const l = ascents.find((a) => a.id === '10-2')!; // (a climb that is still rolled: 9-2 and 9-7 are laid by hand now)
   const s = buildStage(l, 0);
   assert.equal(validateStage(s).ok, true);
   // push the climb's whole top half past the right edge: nothing is left to stand on
