@@ -11,7 +11,7 @@ export interface Opener { wall: number; places: readonly Place[] }
 interface Row { id: string; wall?: number; x: number; floor: number; hook?: { x0: number; x1: number; up: number }; seat?: { x0: number; x1: number; y: number } }
 interface Lead { id: string; x: number; floor: number; home: number }
 interface Trade { rooms: ReadonlyArray<{ pieces: ReadonlyArray<{ kind: string; id: string; variant?: string; wants?: string; at?: { on: number; at: number } }> }> }
-interface Stage { platforms: readonly Platform[]; ropes?: readonly Rope[]; gaits?: ReadonlyArray<{ y: number; from: number; closing?: { wall: number } }>; kit?: unknown; proto?: unknown;
+interface Stage { platforms: readonly Platform[]; guardian?: { rounds: ReadonlyArray<{ start: number; floor: number }> }; ropes?: readonly Rope[]; gaits?: ReadonlyArray<{ y: number; from: number; closing?: { wall: number } }>; kit?: unknown; proto?: unknown;
   faces?: ReadonlyArray<{ ask: number; stone: number; gate?: unknown }>; greatDoors?: ReadonlyArray<{ x: number; floor: number; toe: number }>; heavy?: ReadonlyArray<{ plate?: { x0: number; x1: number; floor: number }; doorId?: number }>;
   dug?: ReadonlyArray<{ x0: number; y: number; shut?: readonly number[] }>; fight?: unknown; room?: unknown;
   rollers?: ReadonlyArray<{ edges?: unknown; gateId?: number; stones: ReadonlyArray<{ x: number; floor: number }> }> }
@@ -44,6 +44,8 @@ export function wallOpeners(stage: Stage): Opener[] {
   // (7-10: won, the giant lifts him out over the wall of the room)
   const room = stage.room as { x0: number; x1: number } | undefined;
   if (stage.fight && room) for (const w of P) if (w.type === 'solid' && w.height >= 400 && (Math.abs(w.x - room.x1) < 2 || Math.abs(w.x + w.width - room.x0) < 2)) { const f = P.filter((p) => p.x <= room.x0 + 40 && p.x + p.width >= room.x1 - 40 && p !== w).sort((a, b) => a.y - b.y)[0]; if (f) out.push({ wall: w.id, places: [{ x: (room.x0 + room.x1) / 2, y: f.y }] }); }
+  // (a guardian met, not fought, guardian.ts: his level ends by itself, and no wall behind his last round is ever walked past: S-1's)
+  const G = stage.guardian?.rounds.at(-1); if (G) for (const w of P) if (w.type === 'solid' && w.height >= 400 && w.x >= G.start && w.y < G.floor - 200 && w.y + w.height >= G.floor - 4) out.push({ wall: w.id, places: [{ x: G.start, y: G.floor }] });
   // (the first lean toys, one long floor and no edges: each of its stones)
   for (const l of stage.rollers ?? []) if (!l.edges && l.gateId !== undefined) out.push({ wall: l.gateId, places: l.stones.map((s) => ({ x: s.x - 21, y: s.floor })) });
   return out;

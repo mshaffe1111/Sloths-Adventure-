@@ -1,6 +1,6 @@
 /**
- * The secret: a hidden Thorn Gate in stage 7-7 leads to Thornbark's Hollow, a boss fight outside the ten worlds.
- * Beating him earns the Thorn Heart: one extra heart, for good.
+ * The secret: a hidden Thorn Gate in stage 7-7 leads to Thornbark's Hollow, outside the ten worlds: Thornbark, bound by thorns (direct/levelS1.ts).
+ * Freeing him earns the Thorn Heart: one extra heart, for good.
  */
 import type { LevelConfig } from './types.ts';
 
@@ -15,9 +15,10 @@ export const THORNBARK_LEVEL: LevelConfig = {
   objectiveType: 'boss_lair',
   targetCount: 1,
   timeLimit: 0,
-  levelWidth: 2600,
-  levelHeight: 900,
-  description: 'The Jungle Guardian was twisted by the thorns. Only a true sloth hero can free him.',
+  levelWidth: 1440,
+  levelHeight: 2100,
+  description: 'The Jungle Guardian is bound by thorns. Nibble a way through to him.',
+  goalWords: 'Nibble a way through to him',
   unlocked: true,
   completed: false,
   stars: 0,
@@ -47,7 +48,7 @@ function write(key: string) {
 /** has the player found the gate? */
 export const gateFound = () => read(KEY_FOUND);
 export const markGateFound = () => write(KEY_FOUND);
-/** has the player beaten Thornbark? */
+/** has the player freed Thornbark? */
 export const hasThornHeart = () => read(KEY_HEART);
 export const markThornHeart = () => write(KEY_HEART);
 
