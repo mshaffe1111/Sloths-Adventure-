@@ -76,6 +76,36 @@ if __name__=='__main__':
         im,ax,ay=PARTS[n]; q=np.asarray(im).copy(); x0,y0,x1,y1=box; r=q[y0:y1,x0:x1].astype(int); m=np.zeros(q.shape[:2],np.uint8); m[y0:y1,x0:x1]=(bad(r[...,0],r[...,1],r[...,2])&(r[...,3]>0)).astype(np.uint8)*255; m=cv2.dilate(m,np.ones((7,7),np.uint8)); m[q[...,3]==0]=0
         q[...,:3]=cv2.inpaint(q[...,:3].copy(),m,5,cv2.INPAINT_TELEA); PARTS[n]=(Image.fromarray(q),ax,ay); print('mended',n,int((m>0).sum()))
     mends('over',(490,180,590,280),lambda r,g,b:r>g+14); mends('back-ajar',(168,66,206,106),lambda r,g,b:np.minimum(np.minimum(r,g),b)>120)
+    # WHERE THE HEAD GOES INTO THE BENT NECK (ART-W6's eye, 12-30): the rag of black spikes behind the crown, and under the shut jaw a straight black line, fade into the neck behind them
+    for n,poly,soft in (('back-ajar',[(318,70),(460,70),(460,156),(392,152),(342,132),(318,114)],5),('back-mid',[(338,90),(480,90),(480,196),(402,188),(354,164),(338,138)],5),('back-wide',[(352,100),(480,100),(480,220),(424,210),(374,180),(352,150)],5),('back-shut',[(214,262),(236,222),(290,222),(372,212),(372,262)],6)):
+        im,ax,ay=PARTS[n]; q=np.asarray(im).copy(); m=np.zeros(q.shape[:2],np.uint8); cv2.fillPoly(m,[np.int32(poly)],255); m=cv2.GaussianBlur(m.astype(np.float32)/255,(0,0),soft); q[...,3]=np.clip(q[...,3]*(1-np.clip(m*1.3,0,1)),0,255).astype(np.uint8); PARTS[n]=(Image.fromarray(q),ax,ay)
+    # THE SAME ANIMAL (the lead, 12-30): on his back his far fist stood behind his brow like a black lump: out, and the skull has its line; and he was a smooth light green one: his green takes the fight's own olive, its shade and its scales
+    def same():
+        im,ax,ay=PARTS['over']; q=np.asarray(im).astype(np.float32); hh,ww=q.shape[:2]
+        line=np.array([(575,222),(640,234),(720,230),(800,236),(852,276),(874,340),(888,420),(928,492),(990,540),(1075,592)],float)/4+(780,0)
+        t=np.linspace(0,1,len(line)); tt=np.linspace(0,1,160); from scipy.interpolate import PchipInterpolator as PI
+        c=np.stack([PI(t,line[:,0])(tt),PI(t,line[:,1])(tt)],1); up=np.vstack([c,[(1130/4+780,592/4),(1130/4+780,330/4),(1100/4+780,-5),(575/4+780,-5)]]); m=np.zeros((hh,ww),np.uint8); cv2.fillPoly(m,[np.int32(up*16)],255,cv2.LINE_AA,4); m=m.astype(np.float32)/255; q[...,3]*=1-m
+        # (what of the fist lies on the skull is filled from beside it)
+        junk=np.zeros((hh,ww),np.uint8); cv2.fillPoly(junk,[np.int32((np.array([(866,300),(900,350),(912,400),(990,520),(1052,566),(1040,590),(985,560),(930,505),(880,440),(864,380)],float)/4+(780,0))*16)],255,cv2.LINE_AA,4); rgb=cv2.inpaint(np.clip(q[...,:3],0,255).astype(np.uint8),(junk>0).astype(np.uint8)*255,4,cv2.INPAINT_TELEA).astype(np.float32); q[...,:3]=rgb
+        ink=np.zeros((hh,ww),np.uint8); cv2.polylines(ink,[np.int32((c+(0,1.2))*16)],False,255,4,cv2.LINE_AA,4); ink=ink.astype(np.float32)/255; q[...,:3]=q[...,:3]*(1-ink[...,None])+np.array((18,20,16),np.float32)*ink[...,None]; q[...,3]=np.maximum(q[...,3],ink*255)
+        # the fight's paint, as numbers: what is lit of his body and head
+        lab=lambda z: cv2.cvtColor(np.clip(z,0,255).astype(np.uint8)[None] if z.ndim==2 else np.clip(z,0,255).astype(np.uint8),cv2.COLOR_RGB2LAB).astype(np.float32)
+        ref=np.concatenate([np.asarray(PARTS[n][0])[np.asarray(PARTS[n][0])[...,3]>250][:,:3] for n in ('body','head')]); rl=lab(ref.astype(np.float32))[0]; rl=rl[rl[:,0]>70]
+        L=lab(q[...,:3]); r,g,b=q[...,0],q[...,1],q[...,2]; mx=q[...,:3].max(-1)
+        green=np.clip((g-r+6)/14,0,1)*np.clip((mx-46)/26,0,1); green=cv2.GaussianBlur(green.astype(np.float32),(0,0),1.0); sel=green>.8; me,sd=L[sel].mean(0),L[sel].std(0); mr,sr=rl.mean(0),rl.std(0); print('green',me.round(),'fight',mr.round())
+        N=L.copy(); N[...,0]=(L[...,0]-me[0])*1.15+mr[0]-4; N[...,1]=(L[...,1]-me[1])*.5+mr[1]-1; N[...,2]=(L[...,2]-me[2])*.6+mr[2]+8
+        # its scales: a plate of his own flank, laid over all that is green but the face
+        B=np.asarray(PARTS['body'][0]).astype(np.float32); plate=lab(B[70:150,300:640,:3])[...,0]; plate=(plate-cv2.GaussianBlur(plate,(0,0),14)); row=np.concatenate([plate,plate[:,::-1]],1); tex=np.tile(np.concatenate([row,row[::-1]],0),(4,3))[:hh,:ww]
+        face=np.clip((np.mgrid[0:hh,0:ww][1]-800)/60,0,1); N[...,0]+=np.minimum(tex,10)*(1.0*(1-face)+.3*face)
+        # (and round: darker to the lower edge and to his outline, as the fight's)
+        d=nd.distance_transform_edt(q[...,3]>128); N[...,0]-=16*np.exp(-d/9)
+        z=cv2.cvtColor(np.clip(N,0,255).astype(np.uint8),cv2.COLOR_LAB2RGB).astype(np.float32); q[...,:3]=q[...,:3]*(1-green[...,None])+z*green[...,None]
+        # (and the fight's black line all round him)
+        o_=np.clip((3.4-d)/1.4,0,1)[...,None]; q[...,:3]=q[...,:3]*(1-o_)+np.array((18,20,16),np.float32)*o_
+        # the belly and the throat a little of the same evening
+        warm=np.clip((r-g-6)/14,0,1)*np.clip((mx-90)/40,0,1)*(1-np.clip((np.minimum(r,b)-150)/40,0,1)); warm=cv2.GaussianBlur(warm.astype(np.float32),(0,0),1.0)[...,None]; q[...,:3]=q[...,:3]*(1-warm)+q[...,:3]*np.array((.80,.80,.72),np.float32)*warm
+        PARTS['over']=(Image.fromarray(np.clip(q,0,255).astype(np.uint8)),ax,ay)
+    same()
     for n in ('over','body','back-wide','back-mid','back-ajar','back-shut','head','neck','tail','pawF','pawB'):
         im,ax,ay=PARTS[n]; q=np.asarray(im).copy(); lb,nn=nd.label(q[...,3]>8); z=np.bincount(lb.ravel()); k=np.isin(lb,[i for i in range(1,nn+1) if z[i]<140]); q[k]=0; PARTS[n]=(Image.fromarray(q),ax,ay)
     # the sheet
