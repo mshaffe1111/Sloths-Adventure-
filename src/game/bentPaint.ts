@@ -54,9 +54,9 @@ export const paintBit = (g: G, i: number): void => stamp(g, i % 3 ? 'leaf' : 'dr
 /** the mountain's face, from its hole's middle: at each height how far out the rock stands (the gray one's own line, read off once, broken into columns' steps) */
 const curve = (() => {
   const L: Array<[number, number]> = [], q = (ax: number, ay: number, cx: number, cy: number, ex: number, ey: number) => { for (let i = L.length ? 1 : 0; i <= 40; i++) { const u = i / 40; L.push([(1 - u) ** 2 * ax + 2 * u * (1 - u) * cx + u * u * ex, (1 - u) ** 2 * ay + 2 * u * (1 - u) * cy + u * u * ey]); } };
-  q(3400, -4700, 60, -1700, 24, -900); q(24, -900, -6, -560, -34, -330); q(-34, -330, -92, -60, -52, 150); q(-52, 150, -34, 270, 30, 380); q(30, 380, 130, 900, 330, 2600); return L;
+  q(5900, -4700, 60, -1700, 24, -900); /* (so far back up there that it never stands behind the third walk's table, which looked as if a stair of rock went on from it) */ q(24, -900, -6, -560, -34, -330); q(-34, -330, -92, -60, -52, 150); q(-52, 150, -34, 270, 30, 380); q(30, 380, 130, 900, 330, 2600); return L;
 })();
-const outAt = (y: number): number => { let i = 1; while (i < curve.length - 1 && curve[i][1] < y) i++; const [ax, ay] = curve[i - 1], [bx, by] = curve[i]; return ax + ((bx - ax) * (y - ay)) / (by - ay || 1); };
+export const outAt = (y: number): number => { let i = 1; while (i < curve.length - 1 && curve[i][1] < y) i++; const [ax, ay] = curve[i - 1], [bx, by] = curve[i]; return ax + ((bx - ax) * (y - ay)) / (by - ay || 1); };
 /** [from, to, how far out] of each column that shows at the side */
 const steps = (() => { const S: Array<readonly [number, number, number]> = []; for (let y = -4700, n = 0; y < 2600; n++) { const r = Math.abs(Math.sin(n * 91.7 + 3) * 9301.7) % 1, h = 40 + 62 * r, s = Math.abs(Math.sin(n * 47.3) * 7177.3) % 1; S.push([y, Math.min(2600, y + h), outAt(y + h / 2) + (s - 0.5) * 22]); y += h; } return S; })();
 export interface Holes { /** the hole's half width and height now */ rx: number; ry: number; /** the smaller one, over it: where, and how far open (0..1.5) */ small?: { x: number; y: number; open: number }; /** the lump: where, and how it wobbles */ lump?: { x: number; y: number; q: number } }
