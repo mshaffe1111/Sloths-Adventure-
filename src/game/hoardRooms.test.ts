@@ -180,6 +180,15 @@ test('BOXES: from everywhere about them, looking either way, a tap takes out onl
   }
   assert.ok(outs > 100);
 });
+test('FROM THE END OF THE PIPE he reaches down to the box beside it: a tap there takes the lid out, another, later, puts it back, on both settings; from the middle of the pipe, and from a ledge a storey over a box, it is not his', () => {
+  for (const set of ['normal', 'easy'] as const) for (const off of [-8, 0, 10, 16]) {
+    const { r, it, X, wait } = open('pipe', set), at = X + P.end + off; r.stand(at, P.top); wait(0.2); assert.ok(r.p.grounded && Math.abs(r.p.y - P.top) < 2, `${set}: he stands on its end, ${off}`);
+    r.frame({ punch: true }); wait(0.2); assert.deepEqual([...it.held], [LID], `${set}: from ${off} px past its end`);
+    wait(1.2); r.stand(at, P.top); r.frame({ punch: true }); wait(0.2); assert.equal(it.things[LID].is, 'in', `${set}: and in again, from ${off}`);
+  }
+  const { r, it, X, wait } = open('pipe'); r.stand(X + P.pipe + 200, P.top); wait(0.2); r.frame({ punch: true }); wait(0.3); assert.equal(it.things[LID].is, 'in');
+  for (const way of NAMES) { const o = open(way); o.room.row.shapes.forEach((s, k) => { if (o.it.filled(k) < 0) return; assert.equal(o.it.near({ x: s.x, y: s.floor - 154, facing: 1, climbing: false }), -1, `${way}: ${k} from a storey over it`); }); }
+});
 test('THE STICK IS 9-1\'S: one flick puts him on it, thumb lifted at once, and leaning he is over the ledge; the thumb left up keeps him on it; lifted, he stands, and steering does not keep him on it; and it takes him over no hot floor', () => {
   for (const set of ['normal', 'easy'] as const) for (const [way, step] of [['one', S99.one.step], ['two', S99.two.step], ['pipe', P.step], ['three', S99.three.step]] as const) {
     const { r, room, it, X, hold } = open(way, set); hold(it.things.findIndex((t) => t.kind === 'stick')); r.stand(X + step - 90, F); for (let k = 0; k < 8; k++) r.frame({});
