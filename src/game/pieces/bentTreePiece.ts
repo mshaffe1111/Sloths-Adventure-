@@ -22,7 +22,7 @@ import { LIFT_LINE } from '../liftAgain.ts';
 import { drawDotFrame, flyFrame } from '../dotSprite.ts';
 import { heroStill } from '../heroSprite.ts';
 import { dayBox, drawDay } from '../bentDayLook.ts';
-import { AGAIN, helpsFrom, roundOf, BENT, HELP, BREATH, COUGH, CROWN, OLD, PINNED, ROUGH, ROUGH_ROUND, ROW, ROW_ROUND, BREATH_ROUND, SOFT, bendFor, breathAt, kindAt, roughAt, rowAt, landsAt, pullOf, PullThumb, throwOf, tipAt, withBreath, type Bend, type BentTreeRow } from '../bentTree.ts';
+import { AGAIN, helpsFrom, roundOf, BENT, HELP, addsTo, BREATH, COUGH, CROWN, OLD, PINNED, ROUGH, ROUGH_ROUND, ROW, ROW_ROUND, BREATH_ROUND, SOFT, bendFor, breathAt, kindAt, roughAt, rowAt, landsAt, pullOf, PullThumb, throwOf, tipAt, withBreath, type Bend, type BentTreeRow } from '../bentTree.ts';
 
 /** while he is inside the rock, in the dark and in the light, his place is so far beside it (px): he is drawn where he is, and Flicker does not float before his face */
 const ASIDE = 92;
@@ -217,7 +217,7 @@ export class BentTreePiece implements StagePiece {
   /** the shiver of a tree let go of, tapped, or landed in, as a bend to the right (to the left: minus) */
   private shiver(r: BentTreeRow) { const s = this.sway.get(r); return s && s.t < 1.6 ? s.side * -Math.sin(s.t * 15) * Math.exp(-s.t * 3) * s.k * 0.5 : 0; }
   /** a tree nobody pulls: the breath presses it, and it shivers */
-  private free(host: PieceHost, r: BentTreeRow): Bend { const k = (r.lean ?? 0) + (r.old ? 0 : -BREATH.adds * this.breath(host, r)) + this.shiver(r) * (r.old ? 0.5 : 1); return { k: Math.abs(k), side: k < 0 ? -1 : 1 }; }
+  private free(host: PieceHost, r: BentTreeRow): Bend { const k = (r.lean ?? 0) + (r.old ? 0 : -addsTo(r) * this.breath(host, r)) + this.shiver(r) * (r.old ? 0.5 : 1); return { k: Math.abs(k), side: k < 0 ? -1 : 1 }; }
   private sit(host: PieceHost, b: Bend) { const r = this.at!, q = tipAt(b); this.bend = b; Object.assign(host.player, { x: r.x + q.x + this.off.x, y: r.floor + q.y + this.off.y, vx: 0, vy: 0, grounded: true }); }
   private open(r: BentTreeRow, host: PieceHost) { this.at = r; this.state = 'on'; this.pull = null; this.t = this.waits = 0; this.smoke = null; this.took = false; if (r.still && this.tea < 0) { this.tea = 0; this.offer = true; this.idle = 0; } this.stir = this.felt = this.lent = 0; if (!this.since.has(r)) { this.since.set(r, host.t); for (const q of this.rows) { if (q === r) break; this.past.add(q); } } this.thumb.let = null; this.thumb.tapped = false; host.thumbs?.(this.thumb); const n = this.next(); if (n) host.player.facing = n.x < r.x ? -1 : 1; this.again(r, host); }
   /** he sits there again after a miss: the breath this tree wants is on its way, unless it would come as soon by itself */
@@ -392,9 +392,9 @@ export class BentTreePiece implements StagePiece {
       const want = this.helped(r, host.t) ? this.asks : null;
       if (said && want && said.side === want.side) { if (r.mouth) { this.take(host, want); return; } this.throws(r, want); return; }
       // (the mouth draws in, and he lets go: it has him)
-      if (said && r.mouth && b < -0.1) { this.take(host, withBreath(said, b, r.old, this.took, r.lean)); return; }
+      if (said && r.mouth && b < -0.1) { this.take(host, withBreath(said, b, r.old, this.took, r.lean, addsTo(r))); return; }
       if (said) {
-        const to = withBreath(said, b, r.old, this.took, r.lean);
+        const to = withBreath(said, b, r.old, this.took, r.lean, addsTo(r));
         // (the wind has taken it all, or nearly: a hand's breadth up, and back into his leaves, that blow against him. Never nothing)
         if (to.side !== said.side || to.k < HOPS.under) { this.gone = to; this.state = 'hopped'; this.t = 0; this.smoke = null; this.hop = { x: p.x, y: p.y }; this.burst = { x: p.x, y: p.y - 20, t: 0 }; this.blows = -said.side; sound.playLeafPickup(); vibrate(10); return; }
         this.throws(r, to); return;
@@ -404,7 +404,7 @@ export class BentTreePiece implements StagePiece {
       // (a thumb that was down before he sat counts from now: the tree goes to it, it does not jump)
       if (this.pull && this.t < 0.2) this.pull.k *= this.t / 0.2;
       if (r.bed && !want && !this.moved.has(r) && this.jerked(dt, host, r, this.pull?.k ?? 0)) return;
-      let bent = this.pull ? withBreath(this.pull, b, r.old, this.took, r.lean) : this.free(host, r);
+      let bent = this.pull ? withBreath(this.pull, b, r.old, this.took, r.lean, addsTo(r)) : this.free(host, r);
       this.lent = want && this.pull && this.pull.k >= BENT.creep && this.pull.side === want.side ? Math.min(1, this.lent + dt / HELP.comes) : 0;
       if (this.lent) { const from = bent.k * bent.side, at = from + (want!.k * want!.side - from) * this.lent; bent = { k: Math.abs(at), side: at < 0 ? -1 : 1 }; }
       this.sit(host, bent);
@@ -593,7 +593,7 @@ export class BentTreePiece implements StagePiece {
       if (this.pull) { this.smoke = null; this.waits = 0; return; }
       if (r.mouth) {
         // (at the mouth: he pulls, HOLDS while it blows, and lets go with it as it draws)
-        s.bend = withBreath({ k: 0.85 * Math.min(1, s.t / SMOKE.pulls) ** 0.7, side: s.want.side }, b);
+        s.bend = withBreath({ k: 0.85 * Math.min(1, s.t / SMOKE.pulls) ** 0.7, side: s.want.side }, b, false, false, 0, addsTo(r));
         if (s.t < SMOKE.pulls + SMOKE.holds || b > -0.6) return;
         const q = tipAt(s.bend), secs = 0.8;
         Object.assign(s, { flies: true, t: 0, for: secs, x: q.x, y: q.y, vx: (r.mouth.x - r.x - q.x) / secs, up: 0, to: r.mouth.y - r.floor });
@@ -606,8 +606,8 @@ export class BentTreePiece implements StagePiece {
         if (!b) s.took = false; else if (begins) s.took = k >= OLD.held;
         s.bend = withBreath({ k, side: s.want.side }, b, true, s.took);
       }
-      const wind = -s.want.side * BREATH.adds * b, give = Math.max(0, Math.min(1, s.want.k + wind)), k = give * Math.min(1, s.t / SMOKE.pulls) ** 0.7;
-      if (!r.old) s.bend = withBreath({ k, side: s.want.side }, b);
+      const wind = -s.want.side * addsTo(r) * b, give = Math.max(0, Math.min(1, s.want.k + wind)), k = give * Math.min(1, s.t / SMOKE.pulls) ** 0.7;
+      if (!r.old) s.bend = withBreath({ k, side: s.want.side }, b, false, false, 0, addsTo(r));
       if (s.t < SMOKE.pulls + SMOKE.holds || s.bend.side !== s.want.side || s.bend.k < s.want.k - 0.03) return;
       const v = throwOf(r, s.want), dx = Math.abs(landsAt(v.vx, v.up, BENT.tall - (r.floor - n!.y)) ?? 0);
       Object.assign(s, { ...v, flies: true, t: 0, for: dx / Math.max(1, Math.abs(v.vx)) });
@@ -626,7 +626,7 @@ export class BentTreePiece implements StagePiece {
     if (!r || !n) return null;
     if (r.mouth) return { k: 0.85, side: -1 };
     const mid = bendFor(r, n.x - r.x, r.floor - n.y) ?? bendFor(r, (n.x - r.x) * 0.8, r.floor - n.y);
-    return mid && { ...mid, k: r.old ? Math.min(mid.k, OLD.gives + OLD.adds * 0.94) : r.breath ? Math.min(mid.k, 0.94 + BREATH.adds) : Math.min(mid.k, 1) };
+    return mid && { ...mid, k: r.old ? Math.min(mid.k, OLD.gives + OLD.adds * 0.94) : r.breath ? Math.min(mid.k, 0.94 + addsTo(r)) : Math.min(mid.k, 1) };
   }
   ends() { return this.state === 'done'; }
   /** the look back over the day is his alone: the flag's CHECKPOINT! waits till the view is back, and is dropped if he has flown on by then */
