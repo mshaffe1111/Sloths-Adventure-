@@ -48,6 +48,7 @@ export class CoatPiece implements StagePiece {
       else if (e.what === 'takes') { sound.playHiss(1); host.moment?.(COAT_MOMENTS.takes); const h = L.hunters[e.who]; this.aside = { from: p.x, to: h.tail ? p.x : this.liesAt(e.who) + COAT.aside[h.who], t: 0, held: !this.seen }; this.seen = true; }
       else if (e.what === 'nosed') host.moment?.(COAT_MOMENTS.nosed);
       else if (e.what === 'wakes') host.moment?.(COAT_MOMENTS.wakes);
+      else if (e.what === 'rolls') sound.playStoneSighs(0.6);
       else if (e.what === 'lies') sound.playStoneSighs(0.8);
       else if (e.what === 'lifts') sound.playWhoosh();
       else if (e.what === 'gives') sound.playSplash(2);

@@ -30,7 +30,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
   const S = () => page.evaluate(() => {
     const e = window.__toy?.engine?.(), c = e?.pieces?.find((q) => q.kind === 'coat'), z = e?.pieces?.find((q) => q.kind === 'heat'); if (!c) return null;
     const p = e.player, L = c.laid;
-    return { t: e.gameTime, x: p.x, y: p.y, g: p.grounded, c: p.climbing, vx: p.vx, vy: p.vy, hp: p.hp, on: c.run.on, paw: c.run.paw, look: c.looks, holds: c.holds, sad: c.run.hunters.findIndex((h) => h.sad > 0.4), points: c.run.hunters.findIndex((h) => h.sad > 2.2), glad: Math.max(...c.run.hunters.map((h) => h.glad)), heat: z.heat, sits: z.sits, easy: e.pieceHost.easy, log: c.log.map((q) => q.what), floors: window.__floors ??= e.platforms.filter((q) => q.art !== 'kit' && (q.width > 400 && q.height > 40 || (q.width > 200 && q.height <= 40 && e.platforms.some((w) => w.height > 40 && Math.abs(w.x - q.x - q.width) < 2)))).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })).sort((a, b) => b.y - a.y),
+    return { t: e.gameTime, x: p.x, y: p.y, g: p.grounded, c: p.climbing, vx: p.vx, vy: p.vy, hp: p.hp, on: c.run.on, paw: c.run.paw, look: c.looks, holds: c.holds, sad: c.run.hunters.findIndex((h) => h.sad > 0.4), points: c.run.hunters.findIndex((h) => h.sad > 2.2), glad: Math.max(...c.run.hunters.map((h) => h.glad)), heat: z.heat, sits: z.sits, easy: e.pieceHost.easy, log: c.log.map((q) => q.what), when: c.log.map((q) => q.t), floors: window.__floors ??= e.platforms.filter((q) => q.art !== 'kit' && (q.width > 400 && q.height > 40 || (q.width > 200 && q.height <= 40 && e.platforms.some((w) => w.height > 40 && Math.abs(w.x - q.x - q.width) < 2)))).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })).sort((a, b) => b.y - a.y),
       shelves: window.__shelves ??= e.platforms.filter((q) => q.art !== 'kit' && q.width > 400 && q.height <= 40 && !e.platforms.some((w) => w.height > 40 && Math.abs(w.x - q.x - q.width) < 2)).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y })), exit: e.currentStage.shrine?.x ?? L.paw.x + 320, puddles: L.puddles, hunters: L.hunters.map((h, i) => ({ ...h, x: c.run.hunters[i].x, phase: c.run.hunters[i].phase, at: c.run.hunters[i].t, given: c.run.hunters[i].given })) };
   });
   const cdp = await ctx.newCDPSession(page), tx = width * 0.4, ty = height * 0.8;
@@ -51,11 +51,12 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     if (argv.includes('easy')) { await page.locator('.ft-chip').tap(); await page.getByRole('button', { name: 'Normal' }).tap(); q = await until((s) => s.easy && s.g && s.t > 0.4 && s.t < 9, 20, 'it is not Easy'); }
     const from = argv.includes('--from') ? argv[argv.indexOf('--from') + 1] : '';
     if (from) { await page.locator('.ft-chip').tap(); await page.getByRole('button', { name: new RegExp(`^${from}\\. `) }).tap(); await page.waitForTimeout(400); await page.evaluate(() => { window.__floors = window.__shelves = undefined; }); q = await until((s) => s.g && s.t > 0.4 && s.t < 9, 20, 'that place never starts'); }
-    let r = Number(arg('--seed', 17)); const queue = []; let held = { d: 0 }; const hand = coatHand(who, () => { r = (r * 1664525 + 1013904223) >>> 0; return r / 4294967296; }), t0 = q.t; let hp = q.hp, lost = 0, up2 = 0; const at = { x: 0, y: 0, n: 0, t: q.t };
+    let r = Number(arg('--seed', 17)); const queue = [], ways = []; let held = { d: 0 }; const hand = coatHand(who, () => { r = (r * 1664525 + 1013904223) >>> 0; return r / 4294967296; }), t0 = q.t; let hp = q.hp, lost = 0, up2 = 0; const at = { x: 0, y: 0, n: 0, t: q.t };
     await shot('start');
     for (const end = Date.now() + 420000; ; await page.waitForTimeout(12)) {
       q = await S();
       if (q.x > q.exit - 45) break;
+      { const k = q.floors.findIndex((f) => Math.abs(f.y - q.y) < 4 && q.x >= f.x0 && q.x <= f.x1) + 1; if (q.g && k > (ways.at(-1)?.[1] ?? 0)) ways.push([q.t, k]); }
       if (Date.now() > end) throw new Error(`420 s and still at ${Math.round(q.x)}, ${Math.round(q.y)}`);
       if (q.hp < hp) lost += hp - q.hp; hp = q.hp;
       queue.push([q.t, hand({ ...q, still: Math.abs(q.vx) < 60 })]);
@@ -82,6 +83,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     await lift(); if (who === 'blind' && q.x < q.exit - 45) { await shot('blind'); console.log(`${name}, ${q.easy ? 'Easy' : 'Normal'}, "blind": 90 s, and he is at ${Math.round(q.x)} of ${Math.round(q.exit)}: right`); return; }
     if (who === 'blind') throw new Error('a blind thumb is at the door');
     await shot('door');
+    // (the holes: so long nothing happened to anybody, and in which place; and each place that took long)
+    { const w = [t0, ...q.when, q.t], where = (t) => ways.findLast(([a]) => a <= t)?.[1] ?? 0; const holes = w.slice(1).map((t, i) => [t - w[i], w[i]]).filter(([d]) => d > 12).map(([d, a]) => `${d.toFixed(0)} s in ${where(a)} from ${(a - t0).toFixed(0)}`), long = ways.map(([a, k], i) => [(ways[i + 1]?.[0] ?? q.t) - a, k]).filter(([d]) => d > 30).map(([d, k]) => `${k}: ${d.toFixed(0)} s`); console.log(`  holes over 12 s: ${holes.join(', ') || 'none'}; places over 30 s: ${long.join(', ') || 'none'}`); }
     console.log(`${name}, ${q.easy ? 'Easy' : 'Normal'}, "${who}"${lag ? `, ${lag} s late` : ''}${sloppy ? ', sloppy' : ''}: to the door in ${(q.t - t0).toFixed(0)} s; hearts lost ${lost}, coats ${q.log.filter((w) => w === 'mud').length}, taken ${q.log.filter((w) => w === 'takes').length}`);
   } catch (e) { bad++; console.log(`FAIL ${name}: ${e.message}`); await shot('fail'); }
   if (errs.length) { bad++; console.log(`${name}: page errors: ${errs.slice(0, 3).join(' | ')}`); }
