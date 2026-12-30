@@ -318,6 +318,8 @@ export class W5Play {
     return c ? cupRock(t - c.at, c.side) : 0;
   }
 
+  /** px/s: how fast the tray on a rail that he stands on carried him this step (0: none does): it moves after the engine has looked at what carries him, so it says so itself (engine.ts carryVx) */
+  railVx = 0;
   /** each trolley's body and seat platforms where its state has them (home: not solid, out of his lane; the seat a floor only when out) */
   private placeTrolleys() {
     (this.w5.trolleys ?? []).forEach((tr, i) => {
@@ -567,7 +569,7 @@ export class W5Play {
     // THE POLITE TROLLEYS (w5Kit.ts stepTrolley): rolling to and fro; toward him it stops within reach and offers its seat (soft ground,
     // the rule below), then goes home; on its top it carries him. Its body and seat platforms follow its state (placeTrolleys)
     this.onTrolleySeat = false;
-    this.trayDip = 0;
+    this.trayDip = 0; this.railVx = 0;
     (w5.trolleys ?? []).forEach((tr, i) => {
       const st = this.trolleySt[i];
       const mid = heroMid(p), feet = heroFeet(p);
@@ -578,7 +580,7 @@ export class W5Play {
       p.noShadow = this.onTrolleySeat || undefined;
       const r = stepTrolley(tr, st, { mid, feet, onTop, onSeat, seen: ahead(st.x + TROLLEY.w / 2, tr.y, TROLLEY.meet) && Math.abs(feet - tr.y) < SIGHT.level }, dt);
       this.trolleySt[i] = r.s;
-      if (onTop && r.dx) p.x += r.dx;
+      if (onTop && r.dx) { p.x += r.dx; /* (a plain trolley waits while he is in the air; one on a rail runs on) */ if (tr.rail) this.railVx = r.dx / dt; }
       // ENG-W5G: on a rail the silk dips under them both, and hums as it rolls out over the gap
       if (tr.rail) {
         const m = (q: TrolleyState) => railSag(tr, q.x + TROLLEY.w / 2);
