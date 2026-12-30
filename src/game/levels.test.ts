@@ -288,6 +288,9 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
     // (nor do two worlds on one tree: the mist sets him back on the last floor he stood on, awake or asleep. directLevel82.test.ts lets him go off both ends of every floor and in every gap of either world, in the real
     //  engine, unprotected, both settings, his hearts and lives whole: red where the mist does not catch him. DIRECT-65)
     else if (s.dream && s.waterY === undefined) continue;
+    // (nor do the bent trees: who falls is on his tree again, and off a walk back on it. directLevel97.test.ts drops him off both ends of every ledge and walk and into every gap in the real engine, both settings, still and
+    //  held either way, his hearts and lives whole: red where the catch is out. ENG-STEPFOOT)
+    else if (s.bentTrees && s.waterY === undefined) continue;
     // (and a level laid by hand whose ground goes from edge to edge with no gap, every floor over a floor below it: the spire's own proof, asked of the built stage. 8-8's three trees)
     else if (DIRECT_LEVELS[l.id] && s.waterY === undefined && !spireFallFaults(s).length) continue;
     else assert.ok(s.waterY !== undefined && s.waterY > s.spawnY, `${l.id} has water below the spawn`);
