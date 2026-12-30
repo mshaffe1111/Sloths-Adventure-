@@ -13,7 +13,7 @@ export type Stir = 'deed' | 'watch' | null;
 type Him = { x: number; y: number; vx: number; grounded: boolean };
 type Any = Record<string, never>;
 /** how near a thing must be for him to have to do with it (px); how long before he comes to it a thing on the slide is something to do (s): his eye, and his thumb */
-export const STIRS = { near: 900, slide: 2.2, /** a petal this far to the side of him on it he has to lean over to (m) */ lean: 0.6, /** what he has done counts as done this long (s) */ now: 0.1, /** an ear so far up has heard him (tiptoe.ts, 0 to 1); a gift is so long on its way and patted down (s) */ hears: 0.05, gift: 2.2 } as const;
+export const STIRS = { near: 900, slide: 2.2, /** a petal this far to the side of him on it he has to lean over to (m) */ lean: 0.6, /** what he has done counts as done this long (s) */ now: 0.1, /** an ear so far up has heard him (tiptoe.ts, 0 to 1); a gift is so long on its way and patted down (s) */ hears: 0.05, gift: 2.2, /** a coal so near runs at him (px) */ coal: 260 } as const;
 type Doors = { at: number; babe: string; stare: unknown; gifts: readonly number[]; sleepers: ReadonlyArray<{ door: number; ear: number; eye: number }> };
 
 /** by a piece's kind. `dir`: the way his thumb pushes; `on`: the platform he stands on */
@@ -105,6 +105,17 @@ const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = 
     const m = q.m; if (m.mode === 'breath' || ((m.mode === 'comes' || m.mode === 'settles' || m.mode === 'hangs') && !m.out && (m.off > 0 || (m.mode === 'comes' && m.up > 0)))) return 'deed';
     return ['comes', 'reads', 'carries', 'stands', 'won'].includes(m.mode) || typeof (q.now ?? q).brings === 'number' ? 'watch' : null;
   },
+  // a thing in each hand (twoHands.ts; 9-9, ENG-W6MUD). Which two of three he takes, where he lays one down, into which hole it goes and when it comes out again is all the level asks: each of these, the moment it is done, is the
+  // deed, and so is a coal that runs at him. What he has set going he waits for: a coal on its way to roll his stick out of the pipe. The walk between them, a hook that takes his things off him, a gate that goes up by
+  // itself, a hot floor he only stands before: nothing
+  twoHands: (q: { now: { told: ReadonlyArray<{ t: number; what: string }>; it: { t: number; things: ReadonlyArray<{ rolls?: number; is: string }> }; tools: { coals?: ReadonlyArray<{ x: number; y: number; vx: number }> } } }, p) => {
+    const r = q.now, w = r.told.at(-1); let k = r.told.length - 1; for (; k >= 0 && r.it.t - r.told[k].t < STIRS.now; k--) if (['takes', 'puts', 'throws', 'fits', 'out'].includes(r.told[k].what)) return 'deed';
+    if (r.tools.coals?.some((c) => Math.abs(c.y - p.y) < 60 && (p.x - c.x) * c.vx > 0 && Math.abs(p.x - c.x) < STIRS.coal)) return 'deed';
+    return w && r.it.things.some((s) => s.rolls !== undefined && s.is === 'falls') ? 'watch' : null;
+  },
+  // ... and its last door (visit.ts): the page he has got, or gives back, and his knock are deeds; the page on its way out to him, the breath before the knock, the speech that falls down and the door that goes open he waits
+  // for. The room before it, however much there is to see in it, is a walk: nothing
+  visit: (q: { it: { page: string; auto: number; knocked: number; opened: number; t: number; took: number } }) => { const v = q.it; return v.t - v.took < STIRS.now || (v.knocked >= 0 && v.knocked < STIRS.now) ? 'deed' : v.page === 'out' || v.auto >= 0 || (v.knocked >= 0 && v.opened < 1) ? 'watch' : null; },
   // a carving, before it begins for him and after it is done
   picture: (q: { run?: unknown }) => (q.run ? 'watch' : null),
 };

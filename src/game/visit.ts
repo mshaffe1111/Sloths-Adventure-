@@ -51,6 +51,8 @@ export class Visit {
   private butts = 0;
   /** a breath, and he knocks by himself (s left), or -1 */
   auto = -1;
+  /** when he last got the page (s of its own clock) */
+  took = -9;
   /** since he stands before the door and does nothing (s); what has been said */
   private stood = 0; private had: boolean | null = null;
   private readonly told = new Set<'gives' | 'now'>();
@@ -79,7 +81,7 @@ export class Visit {
     if (this.page === 'out') { const u = Math.min(1, this.pageT / V.slides); this.pageX = D - 12 - (V.lies - 12) * (1 - (1 - u) * (1 - u)); if (u >= 1) this.page = 'lies'; }
     const d = Math.abs(him.x - this.pageX);
     if (d > V.away) this.free = true;
-    if (this.page === 'lies' && this.free && here && d < V.takes) { this.page = 'held'; out.push('takes'); }
+    if (this.page === 'lies' && this.free && here && d < V.takes) { this.page = 'held'; this.took = this.t; out.push('takes'); }
     if (this.page === 'in') this.pageX = Math.min(D + 30, this.pageX + 260 * dt);
     // A BREATH, AND HE KNOCKS (he has gone up to it meanwhile: pieces/visitPiece.ts)
     if (this.auto >= 0) { if (!this.near(him)) this.auto = -1; else if ((this.auto -= dt) < 0) { if (D - him.x > V.knocks + 16) this.auto = 0; else { this.auto = -1; this.knocked = 0; this.count.knocks++; out.push('knocks'); } } }
