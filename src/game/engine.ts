@@ -300,8 +300,6 @@ import { hitLabel, hitsLeft } from './bossHits.ts';
 import { drawBossOverDark, drawGroundCues } from './bossCues.ts';
 import { prowlerGlow } from './lairProwler.ts';
 import { baseScale, bossViewWidth, bossViewX, frameWide as frameWideOf, frameWideEase, GIANT_FRAME, keepInView, nearLimits } from './bossCamera.ts';
-import { fadeShove, gustPush, makePillars, PILLAR, screechShove, type SkyPillar } from './sovereignFight.ts';
-import { CHIME_POSTS, chimeAngle, drawBackCue, drawChimePost, drawScreechCue, setSovereignPillars } from './sovereignArt.ts';
 import { maxHearts } from './secret.ts';
 import { drawLeafCover, drawPushLog, drawSeed, markSeedFound, seedFound, waterArt, type ProtoExtras } from './protoStage.ts';
 import { climbU, CHEER_SECONDS, drawArrived, drawLateOnce, footfallsBetween, hasClip, heroClipsEnabled, heroClipsLive, resetHeroClips, warmHeroClips } from './heroClips.ts';
@@ -917,11 +915,6 @@ export class GameEngine {
   private zzzTimer = 0;
   /** World 4: the push the wind adds to the hero this frame, px/s */
   private windV = 0;
-  /** 4-10, the Sky Sovereign: her rock pillars (sovereignFight.ts), the shove of her screech (fading) and the push of her gust, px/s */
-  private skyPillars: SkyPillar[] | null = null;
-  private bossShove = 0;
-  private bossGust = 0;
-  private chimeT = 0;
   /** Worlds 5 and 6: what webs and the mudflat do to run speed and jump this frame (1 = nothing) */
   private dragSpeed = 1;
   private dragJump = 1;
@@ -1756,8 +1749,6 @@ export class GameEngine {
     this.fightWon = false;
     this.arenaHazards.clear();
     if (this.boss) this.bossDef = bossDefForLevel(config);
-    this.skyPillars = this.bossDef?.pillars && this.currentStage.arena ? makePillars(this.currentStage.arena.left) : null;
-    setSovereignPillars(this.skyPillars);
     // Easy (difficulty.ts): a guardian takes about two thirds as many hits, each hit worth the same, and warns a little longer (tellMul)
     if (this.boss && this.bossDef?.hits && this.easy) {
       const per = this.boss.maxHp / this.bossDef.hits;
@@ -3860,7 +3851,7 @@ export class GameEngine {
         if (p.grounded) this.glideOpen = 0;
 
         const x0 = p.x;
-        p.x += (p.vx + this.windV + this.bossShove + this.bossGust) * dt;
+        p.x += (p.vx + this.windV) * dt;
         p.y += p.vy * dt;
         // (a shut fig gate is wood from every side: its end a wall, its underside a head stop; fieldPlay.ts lid)
         this.field?.lid(p, dt, x0);
@@ -3886,7 +3877,7 @@ export class GameEngine {
       const openSwim = !!p.swim?.open;
       if (!p.climbing && !p.isVineSwinging && !p.hanging && !this.mossRide && !openSwim) {
         const half = 19;
-        const prevX = p.x - (p.vx + this.windV + this.bossShove + this.bossGust) * dt;
+        const prevX = p.x - (p.vx + this.windV) * dt;
         // (which way his thumb presses, for the lip of the floor he has just left, below)
         const thumb = this.input.state.left ? -1 : this.input.state.right ? 1 : 0;
         for (const plat of this.platforms) {
@@ -4048,7 +4039,7 @@ export class GameEngine {
       // (the moss: caught on a run from the air, or walked into a slope from its ground end; a floor over it, or level with it, wins: at
       // a ground end the run hands him to its floor, and the moss there caught him straight back, every frame, mossSlide.ts mossLand)
       const mossNew = this.mossRide || this.mossThrown || p.hanging || p.climbing || p.isVineSwinging || !this.mossPaths.length ? null
-        : mossLand(this.mossPaths, p.x - (p.vx + this.windV + this.bossShove + this.bossGust) * dt, playerPrevFeet, p.x, playerFeet, p.vx, p.vy, wasDown);
+        : mossLand(this.mossPaths, p.x - (p.vx + this.windV) * dt, playerPrevFeet, p.x, playerFeet, p.vx, p.vy, wasDown);
       if (mossNew && !floors.some((f) => f.y <= mossAt(this.mossPaths[mossNew.run], mossNew.s).y + 1)) {
         floors.length = 0;
         this.mossRide = mossNew;
@@ -5273,7 +5264,6 @@ export class GameEngine {
           this.collectibles.push({ id: 80000 + this.minionSeq++, type: 'heart', x, y: a.floor - 40, collected: false, bobPhase: 0 });
           this.spawnSparkBurst(x, a.floor - 60, '#fda4af');
         },
-        onPillar: (pl, broke) => this.pillarSlammed(pl, broke),
         guide: (key, line) => {
           const id = this.currentStage.config.id;
           if (tipHeard(id, 'boss:' + key)) return false;
@@ -5294,7 +5284,6 @@ export class GameEngine {
       };
     }
     const c = this.bossCtx;
-    c.pillars = this.skyPillars ?? undefined;
     c.px = p.x;
     c.py = p.y;
     c.pGrounded = p.grounded;
@@ -5304,73 +5293,6 @@ export class GameEngine {
     for (const e of this.enemies) if (e.minion && !e.defeated) alive++;
     c.minionsAlive = alive;
     return c;
-  }
-
-  /** 4-10: her dive or swoop hit a rock pillar. It shakes and cracks; the slam that breaks it knocks its top off and leaves a stump */
-  private pillarSlammed(pl: SkyPillar, broke: boolean) {
-    const i = this.skyPillars?.indexOf(pl) ?? -1;
-    const plat = this.platforms.find((q) => q.pillar === i);
-    if (!plat) return;
-    const floor = plat.y + plat.height;
-    for (let k = 0; k < (broke ? 5 : 2); k++) this.spawnDebrisBurst(pl.x + (Math.random() - 0.5) * pl.w, plat.y + Math.random() * plat.height, '#a8a29e');
-    if (broke) {
-      plat.y = floor - PILLAR.stump;
-      plat.height = PILLAR.stump;
-      sound.playHitImpact(true, 'armor');
-      this.camera.trauma = Math.max(this.camera.trauma, 0.8);
-    }
-  }
-
-  /**
-   * 4-10: what the Sky Sovereign's screech and gust do to him (sovereignFight.ts), and her feathers stopping on the rocks. A screech's front
-   * shoves him once as it passes (not behind a rock; crouched, much less); the gust pushes him while it blows (the leaf rides it).
-   */
-  private stepSkyFight(b: BossEntity, c: BossCtx, dt: number) {
-    const p = this.player;
-    const floor = c.arena.floor;
-    const ps = this.skyPillars ?? [];
-    this.bossShove = fadeShove(this.bossShove, dt);
-    let gust = 0;
-    const bodyTop = playerHurtRect(p).y;
-    const free = !p.climbing && !p.isVineSwinging && !p.hanging;
-    for (const h of this.hazards) {
-      if (h.kind !== 'push') continue;
-      const src = h.src ?? h.x;
-      const dir: 1 | -1 = h.dir >= 0 ? 1 : -1;
-      if (h.look === 'screech') {
-        if (h.shoved || (p.x - src) * dir < 0 || (h.x - p.x) * dir < 0) continue;
-        h.shoved = true;
-        const v = free ? screechShove({ ps, srcX: src, dir, px: p.x, bodyTop, floor, ducking: p.ducking, grounded: p.grounded }) : 0;
-        if (v !== 0) {
-          this.bossShove = v;
-          this.camera.trauma = Math.min(1, Math.max(this.camera.trauma, 0.35));
-          this.addFloatingText(p.ducking && p.grounded ? 'HOLD ON!' : 'BLOWN BACK!', p.x, p.y - 80, '#bae6fd');
-        }
-      } else if (h.look === 'gust' && free) {
-        gust = gustPush({ ps, srcX: src, dir, phase: b.phase, px: p.x, bodyTop, floor, grounded: p.grounded, gliding: this.glide.on });
-      }
-    }
-    this.bossGust = gust;
-    // the chimes ring while she winds up her wingbeats (sovereignArt.ts swings them)
-    const br = b.ai;
-    if (br?.move === 'wingGust' && br.state === 'tell') {
-      this.chimeT -= dt;
-      if (this.chimeT <= 0) {
-        this.chimeT = 0.32;
-        sound.playVineGrab();
-      }
-    } else this.chimeT = 0;
-    // her feathers do not go through rock
-    for (const h of this.hazards) {
-      if (h.kind !== 'bolt' || h.life <= 0) continue;
-      for (const pl of ps) {
-        if (Math.abs(h.x - pl.x) < pl.w / 2 + h.w / 2 && h.y > floor - pl.h - h.h / 2) {
-          h.life = 0;
-          this.spawnSparkBurst(h.x, h.y, '#fde68a');
-          break;
-        }
-      }
-    }
   }
 
   /** a summoned animal joins the fight */
@@ -5548,8 +5470,6 @@ export class GameEngine {
       },
     });
 
-    if (this.skyPillars) this.stepSkyFight(b, c, dt);
-
     // ---- what hurts Pokey ----
     const boxes: Rect[] = [];
     if (bodyHurts(b, def)) boxes.push({ x: b.x - b.width / 2, y: b.y - b.height / 2, w: b.width, h: b.height });
@@ -5632,8 +5552,6 @@ export class GameEngine {
       const won = this.currentStage.config.secret ? 'Thornbark is free.' : end ? 'Victory!' : this.currentStage.config.worldIndex === 10 ? 'The General is down.' : 'The way north is open.';
       this.addFloatingText(won, b.x, b.y - 70, '#ec4899');
       if (!end) this.spawnDebrisBurst(b.x, b.y, '#dc2626');
-      this.bossShove = 0;
-      this.bossGust = 0;
     }
     this.reportBoss();
   }
@@ -8360,8 +8278,6 @@ export class GameEngine {
     this.flightClear = false;
     this.drowsyShow = 0;
     this.windV = 0;
-    this.bossShove = 0;
-    this.bossGust = 0;
     this.dragSpeed = 1;
     this.dragJump = 1;
     // 6-8: the tide starts again under his flag, waiting a moment (risingTide.ts)
@@ -11258,17 +11174,10 @@ export class GameEngine {
     if (this.wants) drawWantsFront(ctx, this.wants, this.gameTime, (x, y) => this.onScreen(x, y, 400));
 
     // Render Boss
-    if (this.skyPillars && this.currentStage.arena) {
-      const a = this.currentStage.arena;
-      const ang = chimeAngle(this.boss && !this.boss.defeated ? this.boss : null, this.gameTime);
-      for (const dx of CHIME_POSTS) drawChimePost(ctx, a.left + dx, a.floor, ang);
-    }
     if (this.boss && (!this.boss.defeated || this.bossDef?.ending) && this.bossDef) {
       const floor = this.currentStage.arena?.floor ?? 560;
       drawBossFighter(ctx, this.boss, this.bossDef, this.gameTime, this.currentStage.config.worldIndex, floor, this.openMul);
       drawGroundCues(ctx, this.boss, this.bossDef, floor, this.gameTime, 1, this.currentStage.arena ?? undefined);
-      if (this.skyPillars && !this.boss.defeated && this.bossDef.stompSpot) drawBackCue(ctx, this.boss, this.bossDef.stompSpot, floor, this.gameTime);
-      if (this.skyPillars && !this.boss.defeated) drawScreechCue(ctx, this.boss, floor, this.gameTime, (this.bossDef.moves.screech?.tell ?? 1) * (this.bossCtx?.tellMul ?? 1));
     }
 
     profMark(ctx, 'enemies');

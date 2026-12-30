@@ -16,14 +16,13 @@ import { venomRig } from './venomRig.ts';
 import { crocSprite } from './crocSprite.ts';
 import { prowlerSprite } from './prowlerSprite.ts';
 import { reaverSprite } from './reaverSprite.ts';
-import { sovereignSprite } from './sovereignSprite.ts';
+import { drawEagleSmall } from './whosHigherSmall.ts';
 import { drakeSprite } from './drakeSprite.ts';
 import { ironclawSprite } from './ironclawSprite.ts';
 import { drawGolemSmall } from './golemSmall.ts';
 import { drawMonarchSmall } from './monarchSmall.ts';
 import { thornbarkSprite } from './thornbarkSprite.ts';
 import { drawW4 } from './w4Art.ts';
-import { drawSkyPush } from './sovereignArt.ts';
 import { FONT_UI } from './fonts.ts';
 import { drawFx, drawFxRun, fxFrame } from './bossFx.ts';
 import { glowPic } from './glow.ts';
@@ -36,22 +35,25 @@ const AURA_GLOW = [[0, '#fecaca'], [0.55, '#ef4444'], [1, 'rgba(239,68,68,0)']] 
 const OPEN_GLOW = [[0, 'rgba(255,255,255,0.95)'], [0.35, 'rgba(253,224,71,0.7)'], [1, 'rgba(251,146,60,0)']] as const;
 
 /** the bosses that have a painted version (none for 7 and 8: nobody fights the Golem or the Monarch: golemSmall.ts, monarchSmall.ts) */
-const PAINTED: Record<number, PaintedBoss> = { 1: venomRig, 2: crocSprite, 3: prowlerSprite, 4: sovereignSprite, 5: queenSprite, 6: reaverSprite, 9: drakeSprite, 10: ironclawSprite };
+const PAINTED: Record<number, PaintedBoss> = { 1: venomRig, 2: crocSprite, 3: prowlerSprite, 5: queenSprite, 6: reaverSprite, 9: drakeSprite, 10: ironclawSprite };
 
 /** the poses the painted bosses strike on the story cards: calm, angry (while it speaks its threat) and beaten */
 const CARD_POSES: Record<number, [string, string, string]> = {
   1: ['idle', 'threat', 'dead'],
   2: ['idle', 'roar', 'defeated'],
   3: ['idle', 'alert', 'dead'],
-  4: ['glide', 'alert', 'dead'],
   5: ['idle', 'screech', 'dead'],
   6: ['idle', 'roar', 'deadheap'],
   9: ['idle', 'enrage', 'petrified'],
   10: ['idle', 'roar', 'fallen'],
 };
 
+/** the guardians a story card shows after their level as they are, not dizzy: nobody beats the eagle of World 4 (`beaten` is how she is after it), and the General's fall is no joke */
+export const NOT_DIZZY: ReadonlySet<number> = new Set([4, 10]);
+
 /** draws the painted version of a boss for a story card (feet at the origin, facing right); false if this world has none or it is still loading */
 export function drawPaintedCardBoss(ctx: CanvasRenderingContext2D, world: number, angry: boolean, beaten: boolean): boolean {
+  if (world === 4) return drawEagleSmall(ctx, beaten ? 'sits' : angry ? 'angry' : 'flies');
   if (world === 7) return drawGolemSmall(ctx);
   if (world === 8) return drawMonarchSmall(ctx);
   const painted = PAINTED[world];
@@ -427,9 +429,6 @@ export function drawHazards(ctx: CanvasRenderingContext2D, list: BossHazard[], t
           drawMarker(ctx, h, time, 0.8);
           if (h.look === 'rock') drawGrit(ctx, h, time);
         } else drawDrop(ctx, h, time);
-        break;
-      case 'push':
-        drawSkyPush(ctx, h, time);
         break;
       case 'puddle':
         drawPuddle(ctx, h, time);

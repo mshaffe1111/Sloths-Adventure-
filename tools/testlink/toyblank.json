@@ -6,6 +6,17 @@
   ]
  },
  "toys": {
+  "eagle": {
+   "the engine asks for it on every stage; this toy brings its own hall": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "proto/props-atlas.webp"
+   ],
+   "it stands in World 4's place: its bough kit is not laid here (whosHigherArt.ts paints the floor)": [
+    "kits/w4.webp",
+    "kits/w8.webp"
+   ]
+  },
   "w89": {
    "the gray toy stands in World 7's place: its wood, ground, bough kit and gate are drawn flat instead (pieces/grayPiece.ts)": [
     "backdrops/w7-far.webp",
