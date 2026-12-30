@@ -106,6 +106,9 @@ test('WHAT SHE COSTS (the lead, 12-30): an ordinary hand about one heart, a chil
 test('SHE AIMS WHERE HE IS GOING: who runs on runs into the second shadow, seen a whole second; who stops or turns is not touched', () => {
   for (const stops of [false, true]) { const t = toy(); marked(t); t.S.storeys = t.S.landed = 1; t.S.winds.length = 0; t.p.hp = 5; const right = t.S.mark!.x < 450; t.p.x = t.S.mark!.x = right ? 100 : 800; /* (a long way to run) */ const run: Pad = right ? { right: true } : { left: true }; t.run(3, run, () => t.S.mode === 'turns'); const m = t.S.mark!.x; const aims = Math.max(EAGLE_SKY.x0 + 80, Math.min(EAGLE_SKY.x1 - 80, t.p.x + (right ? 228 : -228))); assert.ok(Math.abs(m - aims) < 30 && Math.abs(m - t.p.x) > 60, `${m} ${t.p.x}`); t.run(3, () => (stops ? {} : Math.abs(t.p.x - m) > 30 ? run : {}), () => t.S.mode === 'pulls' || t.S.mode === 'glides'); assert.equal(t.q.g.count[0].misses, stops ? 0 : 1, `${stops}`); }
 });
+test('"Excuse me." is up the moment he is down on her, over his own head, not hers', () => {
+  const t = toy(); t.run(1.2); Object.assign(t.p, { x: t.S.x, y: F - t.S.h - 60, vy: 50, vx: 0, grounded: false }); t.run(1.5, { jump: true }, () => !!t.S.rider); t.run(0.1); assert.equal(t.q.g.word?.word.text, 'Excuse me.'); t.run(0.6); const m = t.q.mouth; assert.ok(Math.abs(m.x - t.p.x) < 12 && m.y < t.p.y - 85 && m.y > t.p.y - 110, `${m.x} ${t.p.x} ${m.y} ${t.p.y}`);
+});
 test('IT IS HEARD AS WELL AS SEEN: her cry as her shadow comes for him, a second or more before she is there; the chime a second before its wind', () => {
   const was = { cry: sound.playEagleScreech, chime: sound.playWindChime }, at: Record<string, number[]> = { cry: [], chime: [] }; let c = 0; sound.playEagleScreech = () => { at.cry.push(c); }; sound.playWindChime = () => { at.chime.push(c); };
   try {

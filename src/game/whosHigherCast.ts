@@ -1,6 +1,6 @@
 /** whosHigherCast — how the Sky Sovereign plays on the guardians' frame (4-10; whosHigher.ts, whosHigherHer.ts, whosHigherArt.ts; the row direct/level410.ts; ENG-W5G). pieces/index.ts brings it in */
 import { sound } from './audio.ts';
-import { EAGLE_SKY, MAMA } from './direct/level410.ts';
+import { EAGLE_SKY, EXCUSE, MAMA } from './direct/level410.ts';
 import { GUARDIANS, type GuardDoes, type GuardianCast } from './guardian.ts';
 import { drawHeroSprite } from './heroSprite.ts';
 import { SKY, Sky, SkyRound } from './whosHigher.ts';
@@ -12,12 +12,13 @@ const skyOf = (g: { rounds: readonly unknown[] }) => (g.rounds[0] as SkyRound).S
 const EAGLE_CAST: GuardianCast = {
   rounds: (row, easy) => { const two = row.rounds[1], S = new Sky(EAGLE_SKY, easy ? SKY.easy : SKY.normal, easy, (easy ? two.easyNeed : undefined) ?? two.need ?? row.need); return [0, 1, 2].map((i) => new SkyRound(i, S)); },
   // (the chick's one word hangs at the egg: it is on his head)
-  mouth: (g) => { const S = skyOf(g); if (g.word?.word.text === MAMA) return { x: S.egg.x, y: S.R.floor - S.egg.h - 72, head: { x0: S.egg.x - 28, x1: S.egg.x + 28, y: S.R.floor - S.egg.h - 30 } }; const sat = S.rider || S.shy > 0, x = S.x + (sat ? S.side * 150 : S.d * (S.mode === 'down' ? -60 : 60)), y = S.R.floor - S.h - (sat ? 20 : 34); /* (with him on her back her words stand before her, never over him) */ return { x, y, head: { x0: x - 44, x1: x + 44, y: y + 40 } }; },
+  mouth: (g) => { const S = skyOf(g); if (g.word?.word.text === MAMA) return { x: S.egg.x, y: S.R.floor - S.egg.h - 72, head: { x0: S.egg.x - 28, x1: S.egg.x + 28, y: S.R.floor - S.egg.h - 30 } }; if (g.word?.word.text === EXCUSE) { const r = S.rider, x = r ? S.x + r.dx : S.x - S.side * SKY.behind, y = S.R.floor - S.h - SKY.tall - 6; return { x, y, head: { x0: x - 30, x1: x + 30, y: y + 40 } }; }
+    const sat = S.rider || S.shy > 0, x = S.x + (sat ? S.side * 150 : S.d * (S.mode === 'down' ? -60 : 60)), y = S.R.floor - S.h - (sat ? 20 : 34); /* (with him on her back her words stand before her, never over him) */ return { x, y, head: { x0: x - 44, x1: x + 44, y: y + 40 } }; },
   // (him, her, and the wind she has left: from the floor to over the highest he can come. The whole height all the time, so nothing jumps)
   look(g, p, v) {
     const S = skyOf(g), up = v.h > v.w, most = up ? 480 : 900, far = up ? 620 : 900, xs = [p.x - 40, p.x + 40], add = (a0: number, a1: number, m = most) => { const a = Math.min(xs[0], a0), z = Math.max(xs[1], a1); if (z - a <= m) { xs[0] = a; xs[1] = z; } };
     if (S.round === 2 && S.egg.mode !== 'his') add(S.egg.x - 40, S.egg.x + 40, far); /* (she herself, always: as wide as it takes) */ if (S.round < 2 || S.egg.mode === 'his') add(S.x - 90, S.x + 90, far); else add(S.x - 90, S.x + 90); if (S.rider) add(Math.min(S.x, S.x + S.d * 280), Math.max(S.x, S.x + S.d * 280)); /* (he is on her: the two of them and what she says, nothing else) */ const two = !!S.rider || S.shy > 0.7; if (S.mark) add(S.mark.x - 80, S.mark.x + 80); if (!two) for (const w of S.winds) add(w.x - 70, w.x + 70); if (S.rings && !two) add(EAGLE_SKY.lanes[S.rings.lane] - 70, EAGLE_SKY.lanes[S.rings.lane] + 70, far);
-    const high = S.round === 2 ? EAGLE_SKY.nest.h + 50 : SKY.flies[S.round] + SKY.over + 95; return { x0: xs[0], x1: xs[1], y0: S.R.floor - high, y1: S.R.floor + 30, wide: 1.6, foot: up ? 0.72 : 0.92, still: 'both', rate: 2.5, ...(up ? {} : { near: true as const }) };
+    const high = S.round === 2 ? EAGLE_SKY.nest.h + 50 : SKY.flies[S.round] + SKY.over + 95; return { x0: xs[0], x1: xs[1], y0: S.R.floor - high, y1: S.R.floor + 30, wide: 1.6, foot: up ? 0.72 : 0.92, still: 'both', rate: S.rider ? 4 : 2.5, ...(up ? {} : { near: true as const }) };
   },
   draw(c, layer, host, g) {
     const S = skyOf(g), over = S.mode === 'dives' || !S.rider;

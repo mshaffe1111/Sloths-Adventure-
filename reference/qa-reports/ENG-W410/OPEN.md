@@ -1,29 +1,26 @@
-# 4-10, WHO'S HIGHER?: the toy, painted (ENG-W5G, Tue 12-29)
+# 4-10, WHO'S HIGHER? (ENG-W5G; 12-30, Wed)
 
-The page is W8-PITCH-2's, `reference/design/v2/bosses-3-4.md` on t-w8-pitch-2, idea A (after Balloon Fight, 1984), accepted by the lead 12-29. On the guardians' base (guardian.ts), in no world's list. Third state: DIRECT-53 played it twice (`reference/qa-reports/DIRECT-53/STRANGER-4-10.md`, `STRANGER-4-10-AGAIN.md` on t-direct-53): yes to paint.
+**It is the real 4-10 now**: `src/game/direct/level410.ts` (row, words, layout), `whosHigher.ts` (the rule, every number in SKY), `whosHigherCast.ts` (view, hands, sounds), `whosHigherHer.ts` and `whosHigherArt.ts` (the picture), `whosHigherSmall.ts` (she in the story). Tests: `whosHigher.test.ts`, `level410.test.ts`, `pieceKinds.test.ts`. The page behind it: W8-PITCH-2's `reference/design/v2/bosses-3-4.md`, idea A (after Balloon Fight, 1984).
 
-**Play it:** `python3 tools/testlink/build.py --toy eagle`; by finger `node tools/testlink/guardplay.mjs eagle OUT who=quick,child,sloppy,impatient,blind [easy] [round=2]` (ENG-W6HERD's, for every guardian; it can hold the leaf now).
-**Files:** the rule `src/game/whosHigher.ts` (all numbers in SKY), she `whosHigherHer.ts`, the hall `whosHigherArt.ts` (their sheets by `tools/art/w4-410/puppet.py` and `hall.py`), the row, the words and the cast `direct/eagleHarness.ts`, the test `whosHigher.test.ts`. In the base: a round may make its own wind (`GuardRound.lifts`), a word may cut in (`GuardWord.cuts`), and the test hand can keep its thumb up (`GuardDoes.holds`). Pictures: `upright.jpg`, `sideways.jpg`.
+**Play it.** The toy: `python3 tools/testlink/build.py --toy eagle`, then `node tools/testlink/guardplay.mjs eagle OUT who=child ways=upright`. The real game: `BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir B`, then the same with `game=B level=4-10`: through the title, the talk, the level, the card, the talk after it.
 
-**How it goes.** Before anything can hurt she dives at nobody, beside him. ONE: her shadow follows, stops, 1.2 s later she is there (Easy 1.8); her wind carries the open leaf past her; down on her back, twice. From the first landing on she comes twice in a row on Normal, 0.9 s apart, both shadows seen. TWO: the chime rings 1.1 s before its lane blows, always one beside her; after his first landing a second one with it, under her, and she spreads her wings on it: whoever goes up there knocks his head. Three landings. Who stands still 4 s, and not at the ringing chime, has her shadow on him. THREE: the egg rolls round the nest 2 s and comes down 95 px or more from where he stands; whatever of him it touches has it. The end is on the ground.
+**How it goes.** Her first dive goes beside him and shows it. ONE: her shadow and her cry; it stops; a second later she is there (Easy 1.8). Her wind lifts the open leaf over her: down on her back, twice. TWO: she stays up; a chime rings a second before its lane blows; three times. THREE: an egg rolls out of the nest, and he has to be under it.
+Whoever sat on her has her after him: once, and on Normal up to two more, each aimed where he is going, each seen a whole second. Whom she has hit she leaves for that rush. Every wind of a kind blows the same time, always.
+**Help one can see:** after two winds he did not come up on she is tired (and says she is not): a storey lower, on one spot, and both winds beside her stay open.
 
-**Five landings, five answers:** "Excuse me." / she bucks, "Off. Off! OFF!" / stiff as a branch, "Do I look like a branch?" / she tips, he slides to the tail, "NOT the tail!" / her head goes right round, she looks at him and says nothing, and the nest shakes. On Easy there are four, without the tail.
+**What she costs** (Normal, scripted hands, 24 plays each): ordinary 0.6 hearts, a child 1.6 to 1.9, nobody over 3; Easy none. The lead's order of 12-30: ordinary 1, a child 1 to 2, nobody more than 3.
 
-**What the toy taught**
-- The wind drew him to its middle harder than his thumb could push: he hung at its edge. A pull of ours must always be weaker than a thumb, or let go. Law test over every lane, way, place and height.
-- Tipped off her back he fell on her again and it counted twice; she came up from her dive under him and he had her for nothing; hanging under a lane she kept him over her for good. Each has its test.
-- A late thumb passed her by 100 px, over a drawn wing: her whole back counts now, and after two dives in vain she drifts under him.
-- Her words stood over him: with him on her back she turns to the middle and speaks before her.
+**Five answers:** "Excuse me." / "Off. Off! OFF!" / "Do I look like a branch?" / "NOT the tail!" / her head goes right round, and nobody says a word. Four on Easy.
 
-## After DIRECT-53's second play (12-29)
-- He stands on her tail and goes down with it; wherever he came down on her, he ends up behind her neck, not on her face.
-- "She means you." is back, and "Do I look like a branch?" (W8-PITCH-2) stands for "Excuse me again.": she holds her wings stiff for it.
-- She stays under the nest while the egg rolls, so her words do not cover it.
-- Coming in too soon after a tip-off he slid down behind her: now she shrugs and he is off again. No count, no heart.
-- Painted, all of it, $0: `upright.jpg`, `sideways.jpg`, `PAINT.md`; the first stills of her in the gray: `first-upright.jpg`, `first-sideways.jpg`.
+## What it taught
+- Two lanes joined can bring the same piece twice, and git sees nothing: a second, unseen eagle flew along. `pieceKinds.test.ts`.
+- A loop that steps by a remainder can stand still for good on a rounding error (the wind's slices). The draw check found it, no play had.
+- What moves him by our own hand must look at the walls itself.
+- A picture cut out of a hazy one is hazy too: hold every sheet on a loud colour (ART-W6).
+- A hand that knows everything dithers where she covers the lane he chose: help has to make the world stand still, not only easier.
 
 ## Open
-1. The words are the builder's, but Dot's two lines and "Excuse me", which are the page's, and the branch.
-2. "...Mama?" hangs at the egg, but the base has no voice of its own for a chick.
-3. Upright Pokey is 64 to 66 px high in the middle of a play and 46 at the least (the child's hand; 49 the quick one), sideways 60 and 52: the view is near while he sits on her, and opens only as far as he and she are apart (`look`). What it will need in paint: `PAINT.md`.
-4. No lock, no draw check, no ear, no child, no phone.
+1. My words, not yet looked at by the one who wrote the page: "You are standing where I land.", "That is my stomach.", "Then I stay up here. Forever.", "The nest! No. No, no, no!", "I am not tired. I am hovering.", "Enough. I am on the ground.", "COME UP ANY TIME."
+2. No child has played it, and no phone has shown it. She is cut from 360 px frames: a little soft on a very sharp one.
+3. The old eagle's dark sheet (`sovereign-atlas`) still flies far off in 4-2, 4-5 and 4-9, and in the ending's line-up: another bird than this one. ART-W6's or the lead's to decide.
+4. Fields of the old fights nobody uses any more in bossAI.ts and engine.ts (`stompSpot`, `stunCap`, `frameAir`, `groundAt`), and her pieces on `boss-fx.webp`: to go when the last lane has taken its old fight out.
