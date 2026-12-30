@@ -29,6 +29,7 @@ const SAYS: ReadonlyArray<readonly [file: string, call: string, n: number, who: 
   ['engine.ts', "setDownThumb('way')", 2, 'a one-screen room\'s door (World 5); PieceHost.setDown: 7-6\'s hall falls and he stands beside it'],
   ['pieces/basketPiece.ts', "setBack(at.x, at.y, 'loss', !this.easy)", 1, 'an otter caught him: back in his basket'],
   ['pieces/basketPiece.ts', "setBack(x, floorUnder(host.platforms, x, p.y - 160, 400)?.y ?? p.y, 'loss', !this.easy)", 1, 'caught, and he never had a basket: a little way back'],
+  ['pieces/ferryPiece.ts', "setBack(back.x, back.y, 'loss')", 1, '2-10: he went over the jaws into the river: back on the bank, or out there on his back'],
   ['pieces/behindHimPiece.ts', "setBack(K.x, K.floor, 'loss')", 1, 'what followed him has him: the thread is burnt back to his last knot, and he with it'],
   ['pieces/gaitPiece.ts', "setBack(r.knock.to.x, r.knock.to.y, 'loss')", 1, 'a great foot came down on him'],
   ['pieces/hallPiece.ts', "setBack(x, y, 'way')", 1, 'HE WALKED THROUGH A DOOR, into the next hall or the last room'],

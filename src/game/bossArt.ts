@@ -901,7 +901,7 @@ function drawShock(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
 
 function drawWave(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
   const fade = clamp01(h.life / 0.5);
-  // the painted ones: Crocus Rex's breaking wave of mud, the Tarantula Queen's ripple of silk, rolling the way they run
+  // the painted ones: the Marsh Reaver's breaking wave of mud, the Tarantula Queen's ripple of silk, rolling the way they run
   if (h.look === 'mud' || h.look === 'silk') {
     const w = h.look === 'mud' ? h.h * 1.5 : h.w * 2.2;
     const wob = 1 + 0.04 * Math.sin(time * 18);
@@ -1188,51 +1188,6 @@ function drawWeakPoint(ctx: CanvasRenderingContext2D, b: BossEntity, def: BossDe
   ctx.restore();
 }
 
-/** a piranha caught in a leap: grey back, red belly, a mouth of teeth. Drawn at the origin facing right */
-/** the river flooding in along the floor from the arena edge: a rippling warning first, then dark water full of leaping piranhas */
-function drawFlood(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
-  const fl = h.floorY;
-  const dir = h.dir || 1;
-  const edge = h.ox ?? h.x;
-  const full = h.growTo ?? h.w;
-  if (h.warn > 0) {
-    // the warning: rings spread and the mud darkens along where the water is going to reach
-    // (soft: the mud darkening in overlapping soft shadows, thinning toward where the water will reach, and little painted splashes
-    // welling up along it: no hard band or stroked rings)
-    const u = 1 - h.warn / Math.max(0.01, h.warnMax);
-    const pulse = 0.55 + 0.45 * Math.sin(time * (8 + u * 16));
-    for (let k = 0; k <= Math.ceil(full / 50); k++) {
-      const f = (k * 50) / full;
-      drawSoftShadow(ctx, edge + dir * k * 50, fl - 4, 110, 22, (0.3 + 0.4 * u) * pulse * (1 - f * 0.8));
-    }
-    for (let i = 0; i < 4; i++) {
-      const px = edge + dir * (full * ((i + 0.5) / 4));
-      const ph = (time * 1.4 + i * 0.3) % 1;
-      drawFx(ctx, 'splash', px, fl + 2, 14 + ph * 26, { ay: 1, alpha: 0.7 * u * (1 - ph) });
-    }
-    ctx.globalAlpha = 1;
-    return;
-  }
-  const x0 = Math.min(edge, edge + dir * h.w);
-  ctx.globalAlpha = 1;
-  // the painted river water (a strip, mirrored copy to copy so the joins match), sliding a little as it laps
-  drawFxRun(ctx, 'flood', x0, x0 + h.w, fl + 2, 30, { ay: 1, offset: Math.sin(time * 1.3) * 10 + time * 14 });
-  // the piranhas, each leaping in turn
-  const n = Math.max(1, Math.floor(h.w / 70));
-  for (let i = 0; i < n; i++) {
-    const per = 1.5 + ((i * 37 + Math.floor(h.seed * 10)) % 7) * 0.12;
-    const ph = (time / per + i * 0.37 + h.seed) % 1;
-    if (ph > 0.38) continue;
-    const u = ph / 0.38;
-    const px = x0 + (h.w * (i + 0.5 + Math.sin(h.seed * 9 + i) * 0.25)) / n;
-    const py = fl - 14 - Math.sin(u * Math.PI) * (13 + (i % 3) * 5);
-    const ang = -Math.cos(u * Math.PI) * 0.9 * -dir;
-    drawFx(ctx, 'piranha', px, py, 36, { flipX: dir < 0, rot: -ang });
-    // the splash where it goes in and comes out
-    if (u < 0.14 || u > 0.86) drawFx(ctx, 'splash', px, fl - 12, 30, { ay: 1, alpha: 0.9 });
-  }
-}
-
 /** a thunderhead rolling in along the floor from the arena edge: gathering and flickering first, then a dark bank of cloud that crackles */
 function drawStorm(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
   const fl = h.floorY;
@@ -1332,7 +1287,6 @@ function drawBlaze(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
 
 /** lava (or anything else) that rises along the floor from the arena edge: a glowing crack first, then a bubbling pool that grows */
 function drawStrip(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
-  if (h.look === 'flood') return drawFlood(ctx, h, time);
   if (h.look === 'storm') return drawStorm(ctx, h, time);
   if (h.look === 'blaze') return drawBlaze(ctx, h, time);
   const fl = h.floorY;

@@ -1,0 +1,60 @@
+# 2-10 THE FERRY (DIRECT-64)
+
+Written 5:00 PM ET, Wed 12-30: THE REAL LEVEL. Pictures from the built game: 10-real-upright.jpg (map, his card, four of Dot's lines, the end, the goal card), 11-real-sideways.jpg. 6 and 7 are the toy page of 12-29.
+
+## Played on the built game, from the map, by touches
+| Hand | Upright | Sideways |
+|---|---|---|
+| ordinary, Normal | home, 105 s, 5 hearts, on to the goal card | home, 102 s, 5 hearts |
+| child, Normal | home, 104 s, 5 hearts | home, 129 s, 4 hearts |
+| Easy | sloppy hand: home, 84 s, 5 hearts | child: home, 105 s, 5 hearts |
+| blind thumb, Normal | out of lives in round one | out of lives in round one |
+
+Seconds are the level's own clock. Each hand was played once.
+Every one of Dot's eleven lines was read off the real level's screen on Normal, each by a hand that does what the line is for.
+clipcheck.mjs, the finished save both ways up: PASS.
+drawcheck.mjs on 2-10, both ways up: PASS (3.7 screens of 7.5, 88 pictures of 400, no gradient).
+His frames looked at three times enlarged: two red petals on his flank, a white smear under the crown and some specks painted out. He wears no collar in any of them, so none falls and none glows.
+
+## What three testers changed
+| Who | What they met | Now |
+|---|---|---|
+| READ-2 | held the liana after a middling throw: no lamp, 128 s | whoever is thrown and holds it has his lamp; a hop never reaches it, its end curls up |
+| READ-2 | a brown half lamp | gone |
+| W8-PITCH-2 | "come closer", then a plain tip swallowed them | the great bite is the first thing; one tip between two bites |
+| W8-PITCH-2 | who stands in round three sees nothing | the first wave always comes, Dot tells it, it costs a splash |
+| READ-2, W8-PITCH-2 | the first hat hidden behind Pokey | he hops on in front, lifts his hat |
+| DIRECT-68 | the bite kept its own time | he bites because Pokey came near; from there every run to the tail reaches the liana (test) |
+| DIRECT-68 | sent into the mouth | after a bite Dot says "Be on his tail when he bites!" |
+
+## What the lead met at 12:12 PM (hash a6cc0e070)
+| Point | Now |
+|---|---|
+| the end does not read | he floats 11 degrees up, chin and grin over the water (test), a soft evening light behind his head |
+| the passengers' words 10 px | 17 px, as his own window |
+| sideways the view climbs with Pokey | the view of round two stands still, the water always in it (test) |
+| no village in the first second | the toy page waits for its pictures. In the game `src/game/stageReady.ts` holds the title card until backdrop, sets and every sheet asked for are in, or its time limit is up; `CROCUS_ART` is asked for as the level is built, so it is among them |
+| upright half a screen of flat water | nearer in rounds one and two (660 px of world across); his feet paddle; on the bed a throne, a jetty, a bell, a mailbox, weeds, and an otter that swims by. The hard lines where the painting ended under water are gone |
+| nobody loses a heart | round two bites who still stands in the drawn mouth (34 px from the middle on; 1.9 s of breath before it); round three's second missed wave costs a heart. First miss of a round free. Easy: none |
+
+## What DIRECT-53 met, playing cold (YES, it may go out)
+| Point | Now |
+|---|---|
+| on his tail as Dot asks, and thrown forward | a bite throws everyone on the tail end up to the liana (test: over 100 bites, whole tail, both settings); where nobody came near he only yawns |
+| Dot's hints in the wrong order | "Lure him! Then back to his tail!" first; nobody is sent to the teeth without being told to run |
+| round one, halfway up, four seconds of nothing | Dot: "Higher! Right up to his tail!" |
+| "They go one way" came after the first wave | said as the first passenger is on, and the wave comes a second later |
+| squashed flat in the roll | he goes under and comes up grinning |
+| flat brown bank under the high flight | the view no longer climbs with a flight; my earlier test of this ran no camera and proved nothing, the new one runs the game's own on three phone sizes |
+
+## Measured
+By touch on the painted page, a scripted thumb 0.3 s late: round three upright 50 s, sideways 55 s, one heart lost in each (it does not go to meet the waves).
+guardplay.mjs (ENG-W6HERD's): blind thumb on Normal, both ways up, 330 s: not home. Child on Easy: upright home in 93 s, sideways 88 s, five hearts, no miss.
+Headless, Normal, whole: ordinary hand 96 to 103 s, no heart; child 100 to 108 s, none or one; careless (0.8 s late, often wrong) 117 to 141 s, one to three misses in round two, none to two hearts. Easy: no heart for any of them.
+Round two alone, child, 16 seeds: middle 28 s, worst 44.
+(The numbers from here on are of 12:44 PM, before DIRECT-53's points.) **What a frame costs** (my own count on the painted page; the limits in brackets): at most 109 pictures (400), 3.5 screens of paint (7.5), 164 fills and strokes (1800). Gradients: 1.74 on the average in the first moment at the bank (2), then none.
+
+## Worst first
+1. No stranger has played this hash; the wider bite of round two is new.
+2. The fish are faint: shapes of the game's own open water.
+3. NOT CHECKED: a real phone, sound by ear, drawcheck itself.
