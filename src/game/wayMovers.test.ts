@@ -68,6 +68,7 @@ test('what he only waits for counts for 4 s between two deeds, however long it t
 });
 test('the last picture of a level that ends by itself is no play; every hand on the list is for a level laid by hand', () => {
   assert.deepEqual([closing([{ kind: 'hall', brow: { run: { done: 5 } } } as never]), closing([{ kind: 'hall', brow: { run: { done: 0 } } } as never]), closing([{ kind: 'hall' }])], [true, false, false]);
+  assert.deepEqual([closing([{ kind: 'flip', over: 0 } as never]), closing([{ kind: 'flip', over: NaN } as never])], [true, false]);
   for (const id of Object.keys(WAY_HANDS)) assert.ok(DIRECT_LEVELS[id], id);
   assert.ok(KNOWN.length >= 10);
 });

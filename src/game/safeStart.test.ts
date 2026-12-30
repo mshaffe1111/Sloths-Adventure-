@@ -4,6 +4,8 @@
  * of 324 builds had something there, and running right from the start of 8-2, 9-3 and 10-1 lost a life in the first 5 seconds every time.
  * One other start is as safe (the lead, 2026-12-26): a BOUGH THAT HOLDS HIM at its end (a sleepwalk row's `ends`). Its ground may end there; the engine then has to show that nothing he does up there costs him anything.
  * And so is one OVER SOFT WATER (8-4, DIRECT-68, 2026-12-26): he runs off it, falls in with a splash, and stands on the bough he left. The same engine has to show it: no heart, no life, and never set back further than that (SOFT_BACK).
+ * And one whose FIRST LAVA IS FREE (9-5, the lead, 2026-12-30): the rule is the same, nothing there hurts, and the engine measures it: at every plate of that road he comes down on it twice and sinks, runs off it and hops off it, and it costs no
+ * heart and no life, and he stands again on the plate he left. The first lava that does cost lies past SAFE_START, and past two plates or more that have sunk under him for nothing.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -29,7 +31,7 @@ function inTheStart(st: GeneratedStage & { zones?: Array<{ x0: number; kind: str
     if (p.x > x + 1) break;
     x = Math.max(x, p.x + p.width);
   }
-  if (x < to && !holdsAt(st, x) && !softUnder(st) && !walled(st)) out.push(`the ground ends at ${Math.round(x)}`);
+  if (x < to && !holdsAt(st, x) && !softUnder(st) && !walled(st) && !freeRoad(st)) out.push(`the ground ends at ${Math.round(x)}`);
   return out;
 }
 
@@ -44,6 +46,8 @@ function walled(st: GeneratedStage & { spawnY?: number }): boolean {
 }
 /** under every bough of this stage lies water that only wets him (homeFlowers.ts: 8-4) */
 const softUnder = (st: GeneratedStage): boolean => !!st.homeFlowers;
+/** his first road lies over lava that costs him nothing (plateRoad.ts `free`: 9-5), it reaches past SAFE_START, and two plates or more lie in it */
+const freeRoad = (st: GeneratedStage): boolean => { const r = st.flips?.[0]?.road; return !!r?.free && r.x1 >= st.spawnX + SAFE_START && r.plates.filter((q) => !q.black && q.x > st.spawnX && q.x < st.spawnX + SAFE_START).length >= 2; };
 /** ... and he stands again on the bough he fell from, or so far at most from where he last stood (px); or, gone the wrong way (behind where he began), where he began */
 const SOFT_BACK = 400;
 /** is it such a start: its ground ends within SAFE_START, and it is let through only because it holds him, or because he falls soft */
@@ -61,10 +65,27 @@ function costs(play: () => RealPlay, soft = false): string[] {
   });
 }
 
+/** what the free road costs him after all (empty: nothing), and whether the first lava past it does cost (Normal) */
+function freeFaults(play: () => RealPlay, diff: 'normal' | 'easy'): string[] {
+  const out: string[] = [], n = play().stage.flips![0].road!.plates.length; let sank = 0;
+  for (let k = 0; k < n; k++) for (const how of ['stands', 'runs right', 'runs left', 'hops off'] as const) {
+    const r = play(), f = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'flip') as unknown as { roads: Array<{ fell: number; on: number; row: { lava: number; plates: Array<{ x: number; y: number }> } }> }, road = f.roads[0], at = road.row.plates[k], lives = () => (r.e as unknown as { lives: number }).lives; r.safe = false; r.p.invincibleTimer = 0;
+    for (let i = 0; i < 15; i++) r.frame({}); const hp = r.p.hp, had = lives(); Object.assign(r.p, { x: at.x, y: at.y - 1, vx: 0, vy: 0 }); for (let i = 0; i < 5; i++) r.frame({}); if (road.on !== k) { out.push(`plate ${k}: he does not stand on it`); continue; }
+    // (it is black under him at his first landing: he comes down on it a second time, and stands)
+    let left = { x: r.p.x, y: r.p.y }, t = 0; for (; t < 240 && !road.fell; t++) { if (r.p.grounded) left = { x: r.p.x, y: r.p.y }; r.frame(how === 'stands' ? { press: t === 0, jump: t < 3 } : how === 'runs right' ? { right: true } : how === 'runs left' ? { left: true } : { right: true, press: t === 0, jump: t < 6 }); }
+    if (!road.fell) { if (how === 'stands' && !r.stage.platforms.some((q) => q.y >= at.y && q.y < road.row.lava && at.x > q.x && at.x < q.x + q.width && q.height > 30)) out.push(`plate ${k}: it never sank under him`); continue; } /* (one that lies on the rock drops him nowhere) */ if (how === 'stands') sank++;
+    for (let i = 0; i < 60; i++) r.frame({}); if (r.p.hp < hp || lives() < had) out.push(`plate ${k}, he ${how}: hearts ${hp} to ${r.p.hp}, lives ${had} to ${lives()}`); if (Math.hypot(r.p.x - left.x, r.p.y - left.y) > 60) out.push(`plate ${k}, he ${how}: set back to ${Math.round(r.p.x)}, ${Math.round(r.p.y)}, not where he left (${Math.round(left.x)}, ${Math.round(left.y)})`);
+  }
+  if (sank < 2) out.push(`only ${sank} plates sank under him for nothing`);
+  // (planted: the same lava, not free, costs a heart on Normal: so the measure can say no)
+  if (diff === 'normal') { const r = play(), road = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'flip') as unknown as { roads: Array<{ fell: number; row: { free?: true; plates: Array<{ x: number; y: number }> } }> }, q = road.roads[0]; q.row = { ...q.row, free: undefined }; r.safe = false; r.p.invincibleTimer = 0; for (let i = 0; i < 15; i++) r.frame({}); const hp = r.p.hp, at = q.row.plates[1]; Object.assign(r.p, { x: at.x, y: at.y - 1, vx: 0, vy: 0 }); for (let i = 0; i < 160 && !q.fell; i++) r.frame({ press: i === 6, jump: i > 5 && i < 9 }); for (let i = 0; i < 60; i++) r.frame({}); if (r.p.hp !== hp - 1) out.push(`planted: lava that is not free costs ${hp - r.p.hp} hearts`); }
+  return out;
+}
+
 test('Worlds 8-10: nothing that hurts in the first 1,300 px of a running stage, on every layout and both difficulties', async () => {
   const stages = generateAllLevels().filter((l) => l.worldIndex >= 8 && !l.secret && l.objectiveType !== 'boss_lair' && l.objectiveType !== 'ascent');
   assert.ok(stages.length >= 20);
-  const bad: string[] = [], held: Array<[(typeof stages)[number], number | null, 'normal' | 'easy', boolean]> = [];
+  let free = 0; const bad: string[] = [], held: Array<[(typeof stages)[number], number | null, 'normal' | 'easy', boolean]> = [];
   for (const cfg of stages) {
     for (const seed of [null, 1, 2]) {
       for (const diff of ['normal', 'easy'] as const) {
@@ -82,6 +103,9 @@ test('Worlds 8-10: nothing that hurts in the first 1,300 px of a running stage, 
     for (const [cfg, seed, diff, soft] of held) { setDifficulty(diff); for (const c of costs(() => new RealPlay(cfg.id, seed as number, { ...cfg, unlocked: true }), soft)) bad.push(`${cfg.id} layout ${seed ?? 'designed'} ${diff}: ${c}`); }
     setDifficulty('normal');
   }
+  // (the free lava, measured: every plate of that road, both settings: he stands on it till it sinks, runs off it to either side, hops off it. No heart, no life, back on the plate he left; and the next road's lava does cost)
+  for (const cfg of stages) if (freeRoad(generateStage({ ...cfg, unlocked: true }, 'normal'))) { const { RealPlay } = await engine(); for (const diff of ['normal', 'easy'] as const) { setDifficulty(diff); bad.push(...freeFaults(() => new RealPlay(cfg.id, 1), diff).map((q) => `${cfg.id} ${diff}: ${q}`)); } setDifficulty('normal'); free++; }
+  assert.equal(free, 1, '9-5, and no other');
   assert.deepEqual(bad, []);
 });
 

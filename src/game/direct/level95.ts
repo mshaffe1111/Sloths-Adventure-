@@ -11,7 +11,7 @@
 import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import { FLIP, type FlipRow } from '../flipStep.ts';
 import type { PlateSpot, RoadRow } from '../plateRoad.ts';
-import { lastWall95, wall95, wallOf, WALLS95 } from './lavaHarness.ts';
+import { lastWall95, wall95, wallOf, WALLS95, SLANT_95 } from './lavaHarness.ts';
 
 export const LEVEL_95 = '9-56';
 /** the same in its paint */
@@ -56,14 +56,14 @@ export function tower95(s: Setting): Tower95 {
   // road 0: in from the left, at the foot
   rock(0, 640, F, 260);
   const a0 = row(640, F, 1, [[g(110), 0], [g(125), 24], [g(140), 20]]), i0 = a0.x + g(120);
-  rock(i0, i0 + 190, F - 40, 260);
+  rock(i0, i0 + 190, F - 40, 260); flags.push({ x: i0 + 95, floor: F - 40 }); // (the first of them: between the start and the second road stand three walls)
   const b0 = row(i0 + 190, F - 40, 1, [[g(135), 26], [g(150), 26], [g(150), -36], [g(140), -30]]);
   const end0 = b0.x + g(130);
   rock(end0, X + 210, F, 260);
   paths.push([{ x0: 0, x1: 640, y: F }, ...on(a0.plates), { x0: i0, x1: i0 + 190, y: F - 40 }, ...on(b0.plates), { x0: end0, x1: X + 210, y: F }]);
-  const road0: RoadRow = { lava: F + 150, x0: 0, x1: end0 + 20, plates: [{ x: 420, y: F - FLIP.thin }, ...a0.plates, ...b0.plates] };
+  const road0: RoadRow = { free: true, lava: F + 150, x0: 0, x1: end0 + 20, plates: [{ x: 420, y: F - FLIP.thin }, ...a0.plates, ...b0.plates] };
   over([a0.plates[0], a0.plates[2], b0.plates[1], b0.plates[2]]); lie(i0, i0 + 190, F - 40, 1);
-  const w1 = { ...wallOf(WALLS95.three, X, F), bed: F, road: road0 };
+  const w1 = { ...wallOf(WALLS95.three, X - 2 * FLIP.dx, F), bed: F, slant: SLANT_95, road: road0 };
   rows.push(w1);
   const w2 = wall95('five'); rows.push(w2);
   // (a wall over a wall stands as pieces/flipPiece.ts sets it: RISE.clear over the last one's top)
@@ -71,7 +71,7 @@ export function tower95(s: Setting): Tower95 {
   let y = F + top(w1) - 205 - low(w2) + top(w2) - 205 - low(wp) + top(wp);
 
   /** a road's head beside the tower, and its shelf a storey higher; the lift on it stands under the next wall */
-  const side = X + T.side, head = (floor: number) => { rock(side - 47, side + 250, floor, 90); flags.push({ x: side + 95, floor }); if (n) hearts.push({ x: side + 190, floor }); };
+  const side = X + T.side, head = (floor: number, flag = 95, heart = 190) => { rock(side - 47, side + 250, floor, 90); flags.push({ x: side + flag, floor }); if (n) hearts.push({ x: side + heart, floor }); };
   const shelf = (floor: number) => rock(side - 47, side + 200, floor, 90);
 
   // road 1: out, up, and back over it
@@ -95,7 +95,7 @@ export function tower95(s: Setting): Tower95 {
 
   // road 2: the lizard goes ahead. Two plates at each place, one over the other; it takes one of them. (Under the turn only the low one: the way back hangs over it, and he struck his head)
   r = y - T.head;
-  head(r);
+  head(r, 62, 122); // (the lizard lies further out: no heart on its back)
   const gaps = [130, 140, 150, 150, 160, 150, 135, 130].map(g), takes: number[] = [], lanes: PlateSpot[] = [], high = 96;
   let px = side + 250, py = r;
   gaps.forEach((gap, i) => { px += gap; if (i % 3 === 2 || i > 5) py -= 30; /* (the last ones climb: so the way back lies out of reach over the way out, but by the turn; ENG-W9FIRE's thumb got up there by accident) */ lanes.push({ x: px + 47, y: py, black: true }, ...(i < 6 ? [{ x: px + 47, y: py - high, black: true as const }] : [])); takes.push(i < 6 ? 2 * i + [0, 1, 1, 0, 1, 0][i] : 6 + i); px += FLIP.w; });
@@ -118,24 +118,27 @@ export function tower95(s: Setting): Tower95 {
   // (a breath, a flag and a heart before the wall with two: from the flag before it is the long road and two walls. The lead and SCOUT-W7, 12-29)
   y = y5 + top(w5); r = y - T.head;
   rock(side - 47, side + 330, r, 90); flags.push({ x: side + 95, floor: r }); if (n) hearts.push({ x: side + 175, floor: r }); paths.push([{ x0: side - 47, x1: side + 330, y: r }]);
-  const w6 = at(wall95('two'), X, r - T.over - low(wall95('two')));
+  const eighth = wall95(n ? 'two' : 'nap'), w6 = at(eighth, X, r - T.over - low(eighth));
   rows.push({ ...w6, road: { from: { x: side, floor: r }, lift: { x: side + 280, floor: r }, lava: r + T.lava, x0: side - 60, x1: side + 400, plates: [] } });
   y = w6.foot.y + top(w6);
 
   // road 3: rest
   r = y - T.head;
   head(r);
-  rock(side + 250, side + 760, r, 90);
-  const o3 = row(side + 760, r, 1, [[g(110), 24], [g(120), 24]]), t3 = { x: o3.x + g(110), y: o3.y - 20 };
+  rock(side + 250, side + 600, r, 90);
+  const o3 = row(side + 600, r, 1, [[g(110), 24], [g(120), 24]]), t3 = { x: o3.x + g(110), y: o3.y - 20 };
   rock(t3.x, t3.x + 260, t3.y, 110); rock(t3.x + 150, t3.x + 255, t3.y - STAIR, 24); rock(t3.x + 5, t3.x + 110, t3.y - 2 * STAIR, 24);
   const u3 = row(t3.x + 5, t3.y - 2 * STAIR, -1, [[g(120), 24], [g(130), 20]]);
   up = u3.y - 20;
   rock(u3.x - g(120), side + 200, up, 90); shelf(up);
-  lie(side + 290, side + 760, r, 2); lie(t3.x, t3.x + 170, t3.y, 1); lie(u3.x - g(120), side + 200, up, 2); over([u3.plates[0]]); turn(t3.x + 57, t3.y - 2 * STAIR); rock(t3.x + 260, t3.x + 260 + END.w, t3.y - END.turn, END.turn + 110);
-  paths.push([{ x0: side - 47, x1: side + 760, y: r }, ...on(o3.plates), { x0: t3.x, x1: t3.x + 260, y: t3.y }, { x0: t3.x + 150, x1: t3.x + 255, y: t3.y - STAIR }, { x0: t3.x + 5, x1: t3.x + 110, y: t3.y - 2 * STAIR }, ...on(u3.plates), { x0: side - 47, x1: u3.x - g(120), y: up }]);
+  lie(side + 290, side + 600, r, 2); lie(t3.x, t3.x + 170, t3.y, 1); lie(u3.x - g(120), side + 200, up, 1); over([u3.plates[0]]); turn(t3.x + 57, t3.y - 2 * STAIR); rock(t3.x + 260, t3.x + 260 + END.w, t3.y - END.turn, END.turn + 110);
+  paths.push([{ x0: side - 47, x1: side + 600, y: r }, ...on(o3.plates), { x0: t3.x, x1: t3.x + 260, y: t3.y }, { x0: t3.x + 150, x1: t3.x + 255, y: t3.y - STAIR }, { x0: t3.x + 5, x1: t3.x + 110, y: t3.y - 2 * STAIR }, ...on(u3.plates), { x0: side - 47, x1: u3.x - g(120), y: up }]);
   const road3: RoadRow = { from: { x: side, floor: r }, lift: { x: side, floor: up }, lava: r + T.lava, x0: side - 60, x1: t3.x + 400, plates: [...o3.plates, ...u3.plates] };
   const w7 = at(lastWall95(), X, up - T.over);
   rows.push({ ...w7, road: road3 });
+  // (a petal over a step of each wall that stands where it is laid: upright never more than two screens lie between two of them; the lead, 12-30)
+  const over1 = (w: FlipRow, k: number) => over([w.steps[k]]), topOf = (w: FlipRow, x: number) => w.steps.reduce((b, q, i) => (!w.far?.includes(i) && (q.y < w.steps[b].y || (q.y === w.steps[b].y && Math.abs(q.x - x) < Math.abs(w.steps[b].x - x))) ? i : b), w.start ?? 0);
+  over1(w1, topOf(w1, 0)); over1(w3, topOf(w3, w3.foot.x)); over1(w0, topOf(w0, w0.foot.x + FLIP.dx)); over1(w6, topOf(w6, w6.foot.x));
   return { rows, floors, petals, flags, hearts, find: { x: t1.x + 400, floor: t1.y }, rest: { x: side + 300, floor: road3.from!.floor }, top: w7.out!.y, paths };
 }
 

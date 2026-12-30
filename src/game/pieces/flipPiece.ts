@@ -16,7 +16,7 @@ import { vibrate } from '../haptics.ts';
 import { trackAtlas } from '../atlasLoader.ts';
 import { inCrust, paintBoulder, paintDrop, paintHaze95, paintLava95, paintLedge, paintLift, paintNub, paintPost, paintStep95, paintTurn, paintTwo, wearCrust } from '../crustPaint.ts';
 import { drawHeroNo, loadHeroNo } from '../heroNo.ts';
-import { BOULDER, FLIP, FlickPair, FlickThumb, FlipStep, FlipWall, FOOT, LIZARD, OUT, type BoulderRun, type FlipPlace, type FlipRow, type FlipSay, type LizardRun } from '../flipStep.ts';
+import { BOULDER, FLIP, FlickPair, FlickThumb, FlipStep, FlipWall, FOOT, LIZARD, OUT, type BoulderRun, type FlipPlace, type FlipRow, type FlipSay, type LizardRun, SLANT } from '../flipStep.ts';
 
 export const RISE = {
   /** the lift to the next wall (s), and a step of it comes up in so long, so long after the one before, from so deep (px) */
@@ -102,6 +102,8 @@ export class FlipPiece implements StagePiece {
     if (w.still !== this.stood) { this.stood = w.still; this.press = w.still ? 1 : -0.6; }
     const says = w.says.splice(0);
     for (const s of says) { this.log.push({ t: host.t, wall: this.k, what: s, at: w.at }); this.say(s, host); }
+    if (w.row.slant && w.downFor > SLANT.first) host.tip?.('flips:slant', w.row.slant, 5);
+    if (w.row.slant && w.downFor > SLANT.again) host.tip?.('flips:slant2', w.row.slant, 6);
     if (w.hung > BOULDER.word && w.row.hung) host.tip?.('flips:hung', w.row.hung, 5);
     const tell = w.row.tell;
     if (!tell || w.tries < tell.after || (w.knows && !tell.still) || w.whole) this.dot = null; else if (!this.dot) { this.dot = tell.say; host.tip?.(tell.still ? 'flips:lead' : 'flips:back', tell.say, 6); }
@@ -118,9 +120,9 @@ export class FlipPiece implements StagePiece {
     if (!r) return false;
     if (!this.tiles[k]?.every((q) => q && host.platforms.includes(q))) this.tiles[k] = (r.row.ids ?? []).map((id) => host.platforms.find((q) => q.id === id));
     const tiles = this.tiles[k];
-    if (this.fell) { this.fell = false; const b = r.back(tiles); host.setBack(b.x, b.y, 'loss', !this.easy); return false; }
+    if (this.fell) { this.fell = false; const b = r.back(tiles); host.setBack(b.x, b.y, 'loss', !this.easy && !r.row.free); return false; }
     this.stone.since += dt;
-    if (r.step(dt, p, host.standingOnId, tiles, host.platforms)) { this.fell = true; if (!this.easy) this.hurt = true; host.shake(0.25); }
+    if (r.step(dt, p, host.standingOnId, tiles, host.platforms)) { this.fell = true; if (!this.easy && !r.row.free) this.hurt = true; host.shake(0.25); }
     // (thrown up off its back he has his second jump again, as off any back he lands on)
     if (r.thrown) { host.toss?.(PLATE.throws, host.steer ? undefined : 0 /* (no thumb pushes him: he goes straight up, and comes down where he was; SCOUT-W7 drifted into the lava) */); p.jumpsLeft = Math.max(1, p.jumpsLeft); }
     // (the boulder on his road is in the picture with him: an upright phone shows little more than one plate ahead)
@@ -200,13 +202,13 @@ export class FlipPiece implements StagePiece {
     if (this.over < RISE.opens) { this.frame(host, this.wall.row); return; }
     const b = this.box, side = FLIP.w / 2 + 16;
     // (all of it, whatever its height: for this once he may be small. It is the picture he takes home; the lead and SCOUT-W7, 12-26)
-    b.x0 = o.x - 76; b.x1 = o.x + 76; b.y0 = o.y - 84; b.y1 = first.foot.y + 60; const whole = b.y1 - b.y0; b.wide = 20; b.far = true; b.close = undefined; b.foot = host.view.w > host.view.h ? RISE.endsWide : RISE.ends; b.band = host.view.w > host.view.h ? RISE.brow : undefined;
+    b.x0 = o.x - 76; b.x1 = o.x + 76; b.y0 = o.y - 84; b.y1 = first.foot.y + 60; b.wide = 20; b.still = 'both'; b.far = true; b.close = undefined; b.foot = host.view.w > host.view.h ? RISE.endsWide : RISE.ends; b.band = host.view.w > host.view.h ? RISE.brow : undefined;
     for (const w of this.walls) for (const q of w.row.steps) { b.x0 = Math.min(b.x0, q.x - side); b.x1 = Math.max(b.x1, q.x + side); }
-    // (and his roads beside it, as far out as this screen shows at that height: in the middle, as a map of the day)
-    const far = (whole * 1.16 * host.view.w) / host.view.h - 2 * GIANT_FRAME.padX, x0 = Math.min(b.x0, ...this.roads.flatMap((q) => (q ? q.row.plates.map((a) => a.x - side) : []))), x1 = Math.max(b.x1, ...this.roads.flatMap((q) => (q ? q.row.plates.map((a) => a.x + side) : [])));
-    if (x1 - x0 <= far) { b.x0 = x0; b.x1 = x1; b.still = 'both'; } else if (x1 > b.x1) b.x1 = Math.max(b.x1, Math.min(x1, b.x0 + far));
     // (its foot goes down with the lava: the way comes out of it wall by wall, and the picture is never more lava than way)
     b.y1 = Math.min(b.y1, this.lava);
+    // (and his roads beside it, those that are out of the lava, as far as this screen shows at that height; the tower and the two on it always whole: at first it swung to where the roads would be, and cut him off. DIRECT-62, 12-30)
+    const far = ((b.y1 - b.y0) * 1.16 * host.view.w) / host.view.h - 2 * GIANT_FRAME.padX, out = this.roads.flatMap((q) => (q ? q.row.plates.filter((a) => a.y < this.lava) : [])), x0 = Math.min(b.x0, ...out.map((a) => a.x - side)), x1 = Math.max(b.x1, ...out.map((a) => a.x + side));
+    if (x1 - x0 <= far) { b.x0 = x0; b.x1 = x1; } else b.x1 = Math.max(b.x1, Math.min(x1, b.x0 + far));
     host.frame(b); host.focus(b);
   }
   /** who has hunted him all the way only wanted to be where he is */
@@ -254,6 +256,13 @@ export class FlipPiece implements StagePiece {
     else if (s === 'burn' || s === 'caught') { this.hurt = !this.wall.spared; host.shake(0.25); }
     else if (s === 'whole') { sound.playCheckpoint(); host.shake(0.12); vibrate(40); host.moment?.(`flips:${this.k + 1}`); }
     else if (s === 'up') { sound.playCheckpoint(); vibrate(40); }
+  }
+  /** the boulder, where it is and where it would come down: Dot's card keeps off both */
+  guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
+    if (!Number.isNaN(this.over)) return;
+    const R = BOULDER.r + 6, box = (x: number, y: number) => out.push({ x0: x - R, x1: x + R, y0: y - 2 * R, y1: y }), w = this.wall, r = this.road;
+    if (this.on) for (const q of [w.it, w.mate]) if (q && ['drop', 'sits', 'leap'].includes(q.phase)) { box(q.x, q.y); const to = w.row.steps[q.phase === 'sits' ? w.aimOf(q) : q.to]; box(to.x, to.y); }
+    if (r?.it && ['drop', 'sits', 'leap'].includes(r.it.phase)) { box(r.it.x, r.it.y); const to = r.row.plates[r.it.phase === 'leap' ? r.it.to : r.aimOf(r.it)]; box(to.x, to.y); }
   }
   hurts(host: PieceHost): PieceHurt | null { if (!this.hurt) return null; this.hurt = false; return { amount: 1, fromX: host.player.x, hold: true }; }
   /** A RUN THE PHONE CUT OFF goes on at a flag, and every flag stands on a road: the wall that road goes to; those before it are done */

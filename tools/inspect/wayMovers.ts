@@ -120,9 +120,10 @@ export function stirs(pieces: readonly { kind: string }[], p: Him, dir: number, 
   }
   return out;
 }
-/** the level is over and shows him its last picture by itself: from here on it is no play (7-9: the brow lies level, and he opens his eyes; 7-10: the giant is won; 8-4: he is home at the gate, it opens, and he looks into the jar; 8-6: he is down on the last bed and gives the leaf away, till he stands at the foot of the wood and walks again; 8-10: she has read the last page of the last round) */
+/** the level is over and shows him its last picture by itself: from here on it is no play (7-9: the brow lies level, and he opens his eyes; 7-10: the giant is won; 8-4: he is home at the gate, it opens, and he looks into the jar; 8-6: he is down on the last bed and gives the leaf away, till he stands at the foot of the wood and walks again; 8-10: she has read the last page of the last round; 9-5: he stands on the top ledge, and the lava goes down) */
 export const closing = (pieces: readonly { kind: string }[]): boolean => pieces.some((q) => (q.kind === 'hall' && !!(q as unknown as { brow?: { run: { done: unknown } } }).brow?.run.done) || (q.kind === 'copyHand' && (q as unknown as { fight?: { part: string } }).fight?.part === 'end') || (q.kind === 'sleepwalk' && (q as unknown as { run: { done: boolean } }).run.done) || (q.kind === 'homeFlowers' && (q as unknown as { runs: ReadonlyArray<{ phase: string }> }).runs.at(-1)?.phase === 'done')
   || (q.kind === 'monarch' && ((n: { m: { mode: string }; round?: number; rows?: readonly unknown[] }) => n.m.mode === 'won' && (n.round ?? 0) === (n.rows?.length ?? 1) - 1)(q as never))
+  || (q.kind === 'flip' && !Number.isNaN((q as unknown as { over: number }).over))
   || (q.kind === 'swoop' && ((s: { part: string; home: number }) => s.part === 'lays' || (s.part === 'flies' && !Number.isNaN(s.home)))(q as never)));
 /** the kinds it knows (for its test) */
 export const KNOWN = Object.keys(OF);

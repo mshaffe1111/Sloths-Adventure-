@@ -99,7 +99,8 @@ test('the lava of the real level has him at once, on every road and at every pla
     const r = new RealPlay(LEVEL_95, 1), e = r.e as unknown as { pieces: Array<{ kind: string }>; currentStage: { platforms: Platform[]; collectibles: Array<{ type: string; x: number; y: number }> } }, f = e.pieces.find((q) => q.kind === 'flip') as unknown as FlipPiece, p = r.p, st = e.currentStage, wide = Math.max(...st.platforms.map((q) => q.x + q.width)); let drops = 0;
     const run = (secs: number, until: () => boolean) => { for (let t = 0; t < secs; t += DT) { r.frame({}); if (until()) return true; } return false; };
     for (const q of st.collectibles.filter((c) => c.type === 'flower')) {
-      assert.ok(st.platforms.some((b) => q.x > b.x - 30 && q.x < b.x + b.width + 30 && b.y > q.y && b.y < q.y + 130), `${s}: a petal over nothing at ${q.x}, ${q.y}`);
+      // (or over a step of a wall that stands where it is laid)
+      assert.ok(tower95(s).rows.some((w) => w.road && w.steps.some((b, i) => !w.far?.includes(i) && Math.abs(b.x - q.x) < 30 && b.y > q.y && b.y < q.y + 130)) || st.platforms.some((b) => q.x > b.x - 30 && q.x < b.x + b.width + 30 && b.y > q.y && b.y < q.y + 130), `${s}: a petal over nothing at ${q.x}, ${q.y}`);
       assert.ok(!st.platforms.some((b) => b.height > 60 && q.x > b.x - 14 && q.x < b.x + b.width + 14 && q.y > b.y + 4 && q.y < b.y + b.height), `${s}: a petal in the rock at ${q.x}, ${q.y}`);
     }
     run(1, () => false);

@@ -13,16 +13,19 @@ export const LAVA_PAINT_TOY = '9-97';
  *  the ground at the first one's foot. `jump` is SCOUT-W7's. `hunt`: the boulder's first hop is onto a step that was black, straight down to him; it can be done without the jump, however he has colored it.
  *  `lead`: all of it black but the one he cannot reach; in every short way the boulder's landing on that one is the end. `five`: the hop everybody makes first, up to the right, costs nine; left first, and it is five */
 export const WALLS95 = {
-  three: ['  o ', ' o  ', '  o ', ' ^  '],
+  // (up, up, and then the only one left lies slantwise below him: there he learns that a flick goes down too. DIRECT-62 found that by luck; the lead, 12-30)
+  three: ['  o ', ' o o', '^   '],
   five: ['....o', '.o.o.', 'o.o..', '.S...'],
   // (Q*bert's own shape, small: eight landings for who sees it, twelve for who goes up on the wrong side)
   peak: ['..o..', '.o.o.', 'o.o.o', '...S.'],
   hunt: ['o...B', '.o.b.', 'o.o.b', '...S.'],
   jump: ['o.o.o', '.B.S.', 'o.o.o'],
-  // (before the next one, small: what comes after him turns the one he can't, if he stands to the left of it; to the right it comes straight at him, and undoes that one. READ-2 tried the next three times and did not see it: show it on a small one first; SCOUT-W7, 12-29: let me choose)
-  shown: ['o.o.', '.S.B', '..x.'],
+  // (before the next one, small: the one step he can turn lies to the right, and there it comes straight at him and undoes it; only if he goes back from there does what comes after him turn the one he can't. So nobody has it by luck: DIRECT-62 had, 12-30. READ-2 tried the next three times and did not see it: show it on a small one first; SCOUT-W7, 12-29: let me choose)
+  shown: ['b.o.', '.S.B', '..x.'],
   lead: ['...B.b', 'b.S.b.', '.b.x..'],
   two: ['B.o.o.2', '.o.S.o.', '..o.o..'],
+  // (Easy: the second lies asleep already, where a child's first hop goes; the lead, 12-30)
+  nap: ['B.o.2..', '.o.S.o.', '..o.o..'],
 } as const;
 export type Wall95 = keyof typeof WALLS95;
 /** a far step lies this much lower than its place in the wall (px): out of his reach, and seen to be */
@@ -57,15 +60,20 @@ export function lastWall95(x = 0, y = 0): FlipRow {
  *  says it to who has lost two hearts there and not found it (the lead's words, 12-25) */
 /** Dot, to who stands where it wants to come down, and stays (SCOUT-W7's words, 12-29) */
 export const HUNG_95 = 'It wants your step!';
+/** ... and to who has only a step below him left to turn: a flick goes slantwise down as it goes up */
+export const SLANT_95 = 'Flick down and across. He hops down!';
+const LEAD_95 = { after: 2, say: 'It hops after you. Lead it down there.', still: true } as const;
 export const wall95 = (k: Wall95): FlipRow => {
   const r0 = wallOf(WALLS95[k], 0, 0), r: FlipRow = r0.boulder === undefined ? r0 : { ...r0, hung: HUNG_95 };
   if (k === 'hunt') { const b = r.steps[r.boulder!]; return { ...r, black: [...r.black!, r.boulder!], waits: true, eases: [7, 9], show: { x: b.x - 134, y: b.y - 58 } }; }
   // (its outermost steps, left and right, hold him: there he waits for it)
-  if (k === 'lead') { const X = r.steps.map((q) => q.x); return { ...r, black: [...r.black!, r.boulder!], eases: [3, 5], free: 1, tell: { after: 2, say: 'It hops after you. Lead it down there.', still: true }, holds: [X.indexOf(Math.min(...X)), X.indexOf(Math.max(...X))] }; }
+  if (k === 'lead') { const X = r.steps.map((q) => q.x); return { ...r, black: [...r.black!, r.boulder!], eases: [3, 5], free: 1, tell: LEAD_95, holds: [X.indexOf(Math.min(...X)), X.indexOf(Math.max(...X))] }; }
   // (stone once they are black, but for the far one and the one between him and the boulder: that one it can undo)
-  if (k === 'shown') { const B = r.steps[r.boulder!]; return { ...r, free: 1, eases: [2, 4], keeps: r.steps.map((_, i) => i).filter((i) => !r.far!.includes(i) && !(Math.abs(r.steps[i].x - B.x) === FLIP.dx && r.steps[i].y < B.y)) }; }
+  if (k === 'shown') { const B = r.steps[r.boulder!]; return { ...r, free: 1, eases: [2, 4], tell: LEAD_95, keeps: r.steps.map((_, i) => i).filter((i) => !r.far!.includes(i) && !(Math.abs(r.steps[i].x - B.x) === FLIP.dx && r.steps[i].y < B.y)) }; }
   if (k === 'two') return { ...r, eases: [4, 6] };
-  if (k === 'five' || k === 'peak') return { ...r, eases: [3, 5] };
+  if (k === 'nap') return { ...r, eases: [4, 6], naps: true };
+  if (k === 'five') return { ...r, eases: [3, 5], slant: SLANT_95 };
+  if (k === 'peak') return { ...r, eases: [3, 5] };
   // (these two only by time, and after many misses: that he may jump on it is his to find)
   return k === 'jump' ? { ...r, eases: [7, 9], tell: { after: 2, say: "It can't bite its own back!" } } : r;
 };

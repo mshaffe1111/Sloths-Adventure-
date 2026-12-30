@@ -30,6 +30,8 @@ export interface RoadRow { from?: { x: number; floor: number }; lift?: { x: numb
   chase?: { by: number[]; home: FlipPlace };
   /** stones a step under the way back, in its gaps: not there till he has stood on one of `on` */
   net?: { plates: number[]; on: number[] };
+  /** THE FIRST ROAD: its lava costs no heart on Normal either, he only stands again where he left: here he learns that red sinks */
+  free?: true;
   /** the plates among the stage's platforms (direct/lay.ts) */
   ids?: number[] }
 export type RoadSay = 'black' | 'red' | 'tick' | 'sink' | 'itBlack' | 'itRed' | 'hops' | 'fell' | 'leap' | 'comes' | 'cold' | 'wakes' | 'caught';

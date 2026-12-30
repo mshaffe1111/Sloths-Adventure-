@@ -40,7 +40,7 @@ export function play95(s: 'normal' | 'easy', who: Any95, seed: number, o: { tell
         continue;
       }
       r.frame(m.pad ?? {});
-      if (road && road.fell > fell) { lost++; hand?.lost(t); where.push(`r${f.roads.slice(0, k).filter((q) => q).length}:${hand?.aim ?? ''}${road.last && !('plate' in road.last) && road.row.chase && road.last === road.row.chase.home ? 'B' : ''}`); }
+      if (road && road.fell > fell) { if (!road.row.free) lost++; hand?.lost(t); where.push(`r${f.roads.slice(0, k).filter((q) => q).length}:${hand?.aim ?? ''}${road.last && !('plate' in road.last) && road.row.chase && road.last === road.row.chase.home ? 'B' : ''}`); }
       if (++stuck > 30 * 120) { where.push(`STUCK at ${r.p.x.toFixed(0)},${r.p.y.toFixed(0)}`); break; }
     }
     secs.push(t - t0);

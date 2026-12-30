@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BOULDER, FLIP, FlickPair, FlickThumb, FlipWall, FOOT, OUT, WHY, boulderNext, fewest, flipFaults, flipNext, type FlipRow } from './flipStep.ts';
+import { BOULDER, FLIP, FlickPair, FlickThumb, FlipWall, FOOT, OUT, SLANT, WHY, boulderNext, fewest, flipFaults, flipNext, type FlipRow } from './flipStep.ts';
 import { LAVA_TOY, lastWall95, lavaToyLayout, wall95, WALLS95, wallOf } from './direct/lavaHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
@@ -115,8 +115,8 @@ test('a sloppy thumb on a wall: a tap that slips up to 40 px, whichever way, is 
 
 test('all black: the wall is whole, and turns no more; the first hop of the toy\'s second wall matters; a wall nobody can do is refused', () => {
   const w = new FlipWall(row(WALLS95.three));
-  hop(w, UR); hop(w, UL); hop(w, UR); run(w, FLIP.whole + 0.1); assert.ok(w.whole);
-  hop(w, DL); assert.ok(!w.steps[1].red && w.whole);
+  hop(w, UR); hop(w, UR); hop(w, DR); run(w, FLIP.whole + 0.1); assert.ok(w.whole);
+  hop(w, UL); assert.ok(w.steps.every((q) => !q.red) && w.whole);
   const five = row(WALLS95.five), first = (x: number) => five.steps.findIndex((q) => q.x === 1000 + x * FLIP.dx && q.y === 1000 - FLIP.dy);
   assert.deepEqual([fewest(five, first(-1)), fewest(five, first(1))], [5, 9], 'left first, or right first');
   assert.match(flipFaults(row(['#...', '....', '..#.', '.^..'])).join(), /no way of flicks/);
@@ -286,8 +286,8 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the toy on the real eng
       for (let i = 0; i < 300 && !f.on; i++) r.frame({ right: true });
       assert.ok(f.on && e.input.thumbs === f.thumb);
       const wait = (g: () => boolean, n = 400) => { for (let i = 0; i < n && !g(); i++) r.frame({}); assert.ok(g()); }, go = (d: readonly [number, number]) => { f.wall.flick(...d); r.frame({}); wait(() => f.wall.still || f.k > 0, 30); };
-      go(UR); go(UL); go(UR); const y = r.p.y, lava = f.lava;
-      wait(() => f.k === 1 && f.wall.still); assert.ok(r.p.y < y - 100 && f.lava < lava - 100, 'up, and the lava after him');
+      go(UR); go(UR); go(DR); const y = r.p.y, lava = f.lava;
+      wait(() => f.k === 1 && f.wall.still); assert.ok(r.p.y < y - 100 && f.lava < lava - 30, 'up, and the lava after him');
       assert.equal(f.lava, f.wall.row.bed); assert.ok(e.input.thumbs === f.thumb);
       const at = f.wall.place(f.wall.row.start!);
       (r as unknown as { safe: boolean }).safe = false; r.p.invincibleTimer = 0; const h0 = r.p.hp;
@@ -329,6 +329,18 @@ test('HELP for a thumb that rests: a red step that has sunk under him holds twic
 test('WAITING: he stands still, safe, two hops or more from the lump, and it is not coming at him: then it need not dawdle; never where it could hurt him, and never on a wall that has no step for it alone', () => {
   const w = new FlipWall(wall95('shown')); hop(w, UR); hop(w, DL); hop(w, UL); let brisk = 0, all = 0; for (let t = 0; t < 12 && !w.whole; t += DT) { all++; if (w.waiting) { brisk++; assert.ok(w.still && !w.steps[w.at].red); for (const q of [w.it!]) assert.ok(q.phase !== 'leap' || q.to !== w.at); } w.step(DT); } assert.ok(w.whole && brisk > all / 3, `${brisk} of ${all}`);
   const near = new FlipWall(wall95('shown')); hop(near, UR); run(near, 4); assert.equal(near.waiting, false, 'where it comes at him'); for (const k of ['hunt', 'jump', 'two'] as const) { const q = new FlipWall(wall95(k)); hop(q, UL); q.steps[q.at].red = false; run(q, 1); assert.equal(q.waiting, false, k); }
+});
+test('A FLICK GOES DOWN TOO: the first wall is laid so that its last step lies slantwise below him and is the only one left; there Dot has a word, and again after 6 s; where a red step lies over him too she says nothing, nor when he has gone down', () => {
+  const r = { ...wallOf(WALLS95.three, 0, 0), bed: 0, slant: 'x' } as FlipRow; for (const k of ['three', 'five'] as const) if (k === 'five') assert.ok(wall95(k).slant!.split(' ').length <= 8);
+  const w = new FlipWall(r); run(w, 2); assert.equal(w.downFor, 0, 'at its foot: up'); hop(w, UR); run(w, 1); assert.equal(w.downFor, 0); hop(w, UR); assert.equal(w.reds, 1); run(w, SLANT.first + 0.1); assert.ok(w.downFor > SLANT.first && w.downFor < SLANT.again); run(w, SLANT.again); assert.ok(w.downFor > SLANT.again);
+  for (const d of [DR, [1, 0.1], [0.5, 0.9]] as const) { const q = new FlipWall(r); hop(q, UR); hop(q, UR); hop(q, d); assert.equal(q.reds, 0, `${d}`); } hop(w, DR); run(w, 0.5); assert.ok(w.whole); assert.equal(w.downFor, 0);
+  assert.equal(new FlipWall({ ...r, slant: undefined }).downFor, 0);
+});
+test("Easy's eighth wall: the second lump lies asleep where a child's first hop goes, black under it, and never wakes; he may stand on it; the first comes and lies down beside it; whatever he does it ends, and it costs a child less than Normal's", () => {
+  const R = wall95('nap'), m = R.boulder2!, S = R.steps[R.start!]; assert.deepEqual(flipFaults(R), []); assert.ok(Math.abs(Math.abs(R.steps[m].x - S.x) - FLIP.dx) < 1 && R.steps[m].y === S.y - FLIP.dy, 'one hop up from where he begins');
+  const w = new FlipWall(R, true); assert.deepEqual([w.mate!.phase, w.steps[m].red], ['cold', false]); hop(w, UR); assert.equal(w.at, m); assert.ok(w.onIt && !w.steps[m].red); run(w, 60); assert.ok(w.mate!.phase === 'cold' || w.whole);
+  const play = (k: 'nap' | 'two') => { let lost = 0; for (let n = 0; n < 150; n++) { let seed = 11 + 7919 * n, t = 0; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647), q = new FlipWall(wall95(k), true); for (; t < 240 && !q.whole; t += DT) { if (q.still && rnd() < 0.05) q.flick(rnd() - 0.5, rnd() - 0.5); q.step(DT); } assert.ok(q.whole, `${k}, play ${n}`); lost += q.tries; } return lost; };
+  assert.ok(play('nap') < 0.75 * play('two'));
 });
 test('he stands under it and stays: after five seconds Dot has a word for him, once; not where nothing hangs', () => {
   const w = new FlipWall(wall95('shown')), b = w.row.boulder!; w.at = b; w.x = w.row.steps[b].x; w.y = w.row.steps[b].y; w.steps[b].red = false; w.it!.t = 1e-6; run(w, 4); assert.equal(w.it!.hangs, true); assert.ok(w.hung < BOULDER.word); run(w, 4); assert.ok(w.hung > BOULDER.word); assert.ok(w.row.hung!.split(' ').length <= 8); w.flick(...UL); run(w, 0.5); assert.equal(w.hung, 0); assert.equal(wall95('five').hung, undefined);
