@@ -14,7 +14,7 @@ import { generateStage } from './stageGenerator.ts';
 const here = path.dirname(fileURLToPath(import.meta.url));
 /** the files that draw off the big sheet, each with what makes a stage ask for it (stageManifest.ts drawsBossPieces) */
 const COVERED: Record<string, string> = {
-  'bossArt.ts': 'boss', 'bossCues.ts': 'boss', 'venomRig.ts': 'boss', 'sovereignArt.ts': 'boss', 'lairCroc.ts': 'boss', 'lairSovereign.ts': 'boss',
+  'bossArt.ts': 'boss', 'bossCues.ts': 'boss', 'sovereignArt.ts': 'boss', 'lairCroc.ts': 'boss', 'lairSovereign.ts': 'boss',
   'scenery.ts': 'world 10', 'pieces/handsPiece.ts': 'hands', 'zoneArt.ts': 'zones', 'puzzlePlay.ts': 'kit',
 };
 const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : /\.ts$/.test(e.name) && !/\.test\.ts$|Data\.ts$/.test(e.name) ? [path.join(d, e.name)] : []));

@@ -10,8 +10,6 @@
  *   front  screen space, last (vignette and the cave ceiling)
  */
 
-import { drawVenomBack, drawVenomFront, drawVenomWorld } from './lairVenom.ts';
-import { drawVenomObjects } from './lairVenomObjects.ts';
 import { drawCrocBack, drawCrocFront, drawCrocWorld } from './lairCroc.ts';
 import { drawCrocObjects } from './lairCrocObjects.ts';
 import { drawProwlerBack, drawProwlerFront, drawProwlerWorld } from './lairProwler.ts';
@@ -28,7 +26,7 @@ import { breath, glowLine, unitLine, vignette } from './lairKit.ts';
 import { fillAlong, fillAt, keptGradient } from './artKit.ts';
 import type { Platform, TreeStructure, Vine } from './types.ts';
 
-export type LairKind = 'drake' | 'venom' | 'croc' | 'prowler' | 'sovereign' | 'queen' | 'reaver' | 'warcamp';
+export type LairKind = 'drake' | 'croc' | 'prowler' | 'sovereign' | 'queen' | 'reaver' | 'warcamp';
 
 /**
  * A lair that owns its scene paints the entire backdrop itself (no world parallax underneath) and draws the trees, vines and ledges
@@ -36,13 +34,12 @@ export type LairKind = 'drake' | 'venom' | 'croc' | 'prowler' | 'sovereign' | 'q
  * backdrop; every new lair should own its scene.
  */
 export function lairOwnsScene(kind: LairKind): boolean {
-  return kind === 'venom' || kind === 'croc' || kind === 'prowler' || kind === 'sovereign' || kind === 'queen' || kind === 'reaver' || kind === 'warcamp';
+  return kind === 'croc' || kind === 'prowler' || kind === 'sovereign' || kind === 'queen' || kind === 'reaver' || kind === 'warcamp';
 }
 
 /** the trees, vines and ledges of a lair that owns its scene, in its own style */
 export function drawLairObjects(ctx: CanvasRenderingContext2D, kind: LairKind, platforms: Platform[], vines: Vine[], trees: TreeStructure[], cam: { x: number; y: number; viewportWidth: number; viewportHeight: number }, time: number) {
-  if (kind === 'venom') drawVenomObjects(ctx, platforms, vines, trees, cam, time);
-  else if (kind === 'croc') drawCrocObjects(ctx, platforms, vines, trees, cam, time);
+  if (kind === 'croc') drawCrocObjects(ctx, platforms, vines, trees, cam, time);
   else if (kind === 'prowler') drawProwlerObjects(ctx, platforms, vines, trees, cam, time);
   else if (kind === 'sovereign') drawSovereignObjects(ctx, platforms, vines, trees, cam, time);
   else if (kind === 'queen') drawQueenObjects(ctx, platforms, vines, trees, cam, time);
@@ -103,7 +100,6 @@ export function drawLairBack(ctx: CanvasRenderingContext2D, kind: LairKind, v: L
   if (kind === 'queen') return drawQueenBack(ctx, v, a, time, bossX, phase);
   if (kind === 'reaver') return drawReaverBack(ctx, v, a, time, bossX, phase);
   if (kind === 'warcamp') return drawWarcampBack(ctx, v, a, time, bossX, phase);
-  if (kind === 'venom') return drawVenomBack(ctx, v, a, time, bossX);
   if (kind === 'croc') return drawCrocBack(ctx, v, a, time, bossX, phase);
   const k = KITS[kind];
   const [r, g, b] = k.glow;
@@ -196,7 +192,6 @@ export function drawLairWorld(ctx: CanvasRenderingContext2D, kind: LairKind, a: 
   if (kind === 'queen') return drawQueenWorld(ctx, a, view, time);
   if (kind === 'reaver') return drawReaverWorld(ctx, a, view, time);
   if (kind === 'warcamp') return drawWarcampWorld(ctx, a, view, time);
-  if (kind === 'venom') return drawVenomWorld(ctx, a, view, time);
   if (kind === 'croc') return drawCrocWorld(ctx, a, view, time);
   const k = KITS[kind];
   const f = a.floor;
@@ -329,7 +324,6 @@ export function drawLairFront(ctx: CanvasRenderingContext2D, kind: LairKind, v: 
   if (kind === 'queen') return drawQueenFront(ctx, v, time);
   if (kind === 'reaver') return drawReaverFront(ctx, v, time);
   if (kind === 'warcamp') return drawWarcampFront(ctx, v, time);
-  if (kind === 'venom') return drawVenomFront(ctx, v, time);
   if (kind === 'croc') return drawCrocFront(ctx, v, time);
   const k = KITS[kind];
   const [r, g, b] = k.glow;

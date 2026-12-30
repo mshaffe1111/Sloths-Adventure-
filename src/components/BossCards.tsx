@@ -23,7 +23,7 @@ const COARSE = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer:
  * guide, not a narrator). Key: the world, 11 for Thornbark.
  */
 export const BOSS_DOT_LINE: Record<number, string> = {
-  1: 'When the floor flashes, get off it!',
+  1: 'He follows you everywhere. Everywhere!',
   2: 'He rolls hard. Hit him while he is dizzy.',
   3: 'He fades away. Turn and find him!',
   4: 'Stay close to the rocks, Pokey.',

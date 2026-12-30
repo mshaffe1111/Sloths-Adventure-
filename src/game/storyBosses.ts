@@ -41,15 +41,17 @@ export const BOSS_STORIES: Record<number, BossStory> = {
       { speaker: 'Pokey', text: 'I usually do.', sting: 'laugh' },
     ],
     defeat: [
-      { speaker: 'Venom Fang', text: 'Beaten. By a sloth. Not even a fast one. The slowest sloth in the whole rainforest.' },
+      { speaker: 'Venom Fang', text: 'Tied up. By the slowest sloth in the whole rainforest.' },
       { speaker: 'Pokey', text: 'Wait till the neighbors hear.', sting: 'laugh' },
-      { speaker: 'Venom Fang', text: 'If anyone asks, I tied myself in this knot on purpose.' },
-      { speaker: 'Pokey', text: 'Sure you did.' },
-      { speaker: 'Venom Fang', text: 'Don\'t look at the collar. It itches. It always itches. She thanked me too, on the way past. I am not often thanked. The king at the river has a crown now. Don\'t laugh at it.', boss: 'calm', cue: 'tender', intensity: 0.4 },
+      { speaker: 'Venom Fang', text: 'She thanked me, on the way past. I am not often thanked.', boss: 'calm', cue: 'tender', intensity: 0.4 },
+      { speaker: 'Venom Fang', text: 'The king at the river has a crown now. Don\'t laugh.', boss: 'calm' },
       { speaker: 'Pokey', text: 'May I go past now?' },
-      { speaker: 'Venom Fang', text: 'You asked. Nobody asks.', boss: 'calm' },
+      { speaker: 'Venom Fang', text: 'Mind the knot, little branch.', boss: 'calm' },
     ],
-    tip: 'Venom Fang strikes after a red ring flashes. Jump over the lunge, then punch his head.',
+    // (nobody is beaten: he ties himself; direct/level110.ts, ENG-W6LIGHTS 12-29)
+    won: 'SAME TIME TOMORROW?',
+    scene: { title: 'The Knot', hint: 'Meet the guardian of World 1.' },
+    tip: 'He is only so long. Go round him.',
   },
   2: {
     intro: [

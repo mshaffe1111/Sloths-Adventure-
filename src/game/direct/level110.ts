@@ -24,7 +24,7 @@ const room = (i: number) => ({ x0: X[i], x1: i ? X[i] + WIDE : KNOT_ROW.x1 });
 /** what the view keeps to: it adds 30 px on either side, and upright every one of them makes Pokey smaller */
 const seen = (i: number) => ({ x0: room(i).x0 + (i ? 30 : 18), x1: room(i).x1 - (i ? 30 : 18) });
 export const KNOT_GUARD: GuardianRow = {
-  cast: 'knot', name: 'Venom Fang', need: 2, won: 'VICTORY', seam: { secs: 1.6, dark: true }, gives: { misses: 12, secs: 75 },
+  cast: 'knot', name: 'Venom Fang', need: 2, won: 'SAME TIME TOMORROW?', seam: { secs: 1.6, dark: true }, gives: { misses: 12, secs: 75 },
   rounds: [{ start: KNOT_ROW.start, floor: F, room: seen(0), need: 3, easyNeed: 2 }, { start: UP_ROW.start, floor: F, room: seen(1) }, { start: THROUGH_ROW.start, floor: F, room: seen(2), need: 2, easyNeed: 1 }],
   words: [
     { when: 'opens', round: 0, text: 'Little branch. I will ssqueeze you.' }, { when: 'help', round: 0, who: 'Dot', text: 'Go round the log! He\'s only so long!' }, { when: 'free', round: 0, text: 'That was a warning.' }, { when: 'won', round: 0, text: 'I sstopped because I wanted to.' },

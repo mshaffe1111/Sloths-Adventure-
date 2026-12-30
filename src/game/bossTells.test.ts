@@ -7,34 +7,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { BossPlay } from './bossPlay.ts';
-import { venomPose, VF } from './venomFang.ts';
 import { darkReveal } from './bossCues.ts';
 import { hitLabel, hitsLeft } from './bossHits.ts';
 import { bodyHurts } from './bossAI.ts';
 import { POUNCE } from './bossDefs.ts';
 import type { BossEntity } from './types.ts';
-
-test("1-10: Dot's tip comes before the first lunge, which rears back for at least 0.6 s with a hiss", () => {
-  const sim = new BossPlay('1-10');
-  sim.skipEntrance();
-  for (let i = 0; i < 30 * 30 && sim.tells.filter((t) => t.move === 'sweep').length < 3; i++) sim.frame();
-  const tip = sim.guides.find((g) => /rears back/i.test(g.text));
-  assert.ok(tip, "Dot's lunge tip was never said");
-  const lunges = sim.tells.filter((t) => t.move === 'sweep');
-  assert.ok(lunges.length >= 2);
-  assert.ok(lunges[0].t0 - tip.t >= 3, `the first lunge came ${(lunges[0].t0 - tip.t).toFixed(1)} s after Dot's tip`);
-  for (const l of lunges.slice(0, -1)) assert.ok(l.dur >= 0.6, `a wind-up of ${l.dur.toFixed(2)} s`);
-  // (his hiss as he rears back is his own tell sound: audio.ts playBossTell, SN-4)
-  assert.match(readFileSync(new URL('./engine.ts', import.meta.url), 'utf8'), /sound\.playBossTell\(/);
-  // the head draws up and back over the first 0.6 s of the wind-up, so it reads as a rear-back, not a twitch
-  assert.ok(VF.rear >= 0.6);
-  const b = sim.boss;
-  const at = (t: number) => venomPose({ ...b, ai: { ...b.ai!, state: 'tell', move: 'sweep', t } } as BossEntity, sim.arena.floor, 0);
-  const moved = (t: number) => Math.hypot(at(t).jx - at(0).jx, at(t).jy - at(0).jy);
-  const rise = moved(VF.rear);
-  const half = moved(VF.rear / 2);
-  assert.ok(rise > 80 && half < rise * 0.85, `the head moves ${rise.toFixed(0)} px (half way ${half.toFixed(0)})`);
-});
 
 test('3-10: in the dark the Prowler is drawn back over it, faintly while he prowls and lit as he winds up and strikes', () => {
   const sim = new BossPlay('3-10');
@@ -151,31 +128,6 @@ test("3-10 on a fresh phone: Dot's first-time tips are said (the opening, and ea
   }
 });
 
-test('1-10 upright: the tree, the stump and the vine stay in view through every lunge', () => {
-  const sim = new BossPlay('1-10', false, { w: 390, h: 844 });
-  sim.skipEntrance();
-  const a = sim.arena;
-  const c = sim.e.camera as { x: number; viewportWidth: number };
-  let lunges = 0;
-  let quiet = 0;
-  // Pokey goes to different spots through the fight (by the tree, the stump, the middle, near the coils)
-  const spots = [a.left + 40, a.left + 400, a.left + 800, a.left + 1100];
-  for (let i = 0; i < 30 * 40; i++) {
-    const x = spots[Math.floor(i / 150) % spots.length];
-    sim.frame(Math.abs(sim.p.x - x) > 20 ? (sim.p.x < x ? { right: true } : { left: true }) : {});
-    const st = sim.boss.ai!.state;
-    // (not just after he is hurt or comes back from a lost life: the view snaps to him then and eases back)
-    if ((sim.p as { invincibleTimer: number }).invincibleTimer > 0) quiet = 30;
-    if (quiet > 0) quiet--;
-    else if ((st === 'tell' || st === 'act') && sim.boss.ai!.move === 'sweep' && sim.boss.ai!.t > 0.4) {
-      lunges++;
-      const v0 = c.x, v1 = c.x + c.viewportWidth;
-      for (const dx of [20, 330, 660]) assert.ok(a.left + dx > v0 && a.left + dx < v1, `refuge at ${dx} out of view (${Math.round(v0 - a.left)}..${Math.round(v1 - a.left)}) with Pokey at ${Math.round(sim.p.x - a.left)}`);
-    }
-  }
-  assert.ok(lunges > 10);
-});
-
 test('3-10: a hero near him who dodges LEFT out of the ring to the wall still meets his back when he lands (QA repro), both ways up', () => {
   for (const screen of [{ w: 844, h: 390 }, { w: 390, h: 844 }]) {
     const sim = new BossPlay('3-10', false, screen);
@@ -208,30 +160,6 @@ test('3-10: a hero near him who dodges LEFT out of the ring to the wall still me
       Object.assign(sim.def.moves, moves);
     }
   }
-});
-
-test("1-10: his coils never hurt by touch, and Dot's cracking-stump line waits until Pokey stands on the cracking stump", () => {
-  const sim = new BossPlay('1-10');
-  sim.skipEntrance();
-  const b = sim.boss;
-  for (const mv of Object.keys(sim.def.moves)) {
-    for (const [state, t] of [['tell', 0.8], ['act', 0.2], ['rec', 0.2], ['idle', 0]] as const) {
-      assert.equal(bodyHurts({ ...b, ai: { ...b.ai!, state, move: mv, t } } as BossEntity, sim.def), false, `${mv} ${state}`);
-    }
-  }
-  assert.equal(sim.def.guide?.[3], undefined, 'no cracking line at the phase change');
-  // into phase 3, on open ground: nothing said about the stump
-  b.hp = Math.floor(b.maxHp * 0.3);
-  for (let i = 0; i < 90; i++) sim.frame();
-  const crack = sim.def.crackTip!;
-  assert.ok(!sim.guides.some((g) => g.text === crack), 'said while on open ground');
-  // up on the stump: said
-  const stump = (sim.e.platforms as Array<{ x: number; y: number; width: number; crackFrom?: number }>).find((p) => p.crackFrom !== undefined)!;
-  sim.p.x = stump.x + stump.width / 2;
-  sim.p.y = stump.y - 30;
-  sim.p.vy = 0;
-  for (let i = 0; i < 30; i++) sim.frame();
-  assert.ok(sim.guides.some((g) => g.text === crack), 'not said on the cracking stump');
 });
 
 test("3-10: a move's first wind-up, when Dot names it, runs long enough to read her line before it strikes", () => {

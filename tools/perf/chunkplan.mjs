@@ -51,7 +51,7 @@ export const LAYERS = [
   ['runs', /^src\/game\/(dotFlight[A-Za-z]*|meeca[A-Za-z]*|chase|risingTide|lantern|glide|swim)\.ts$/],
   ['bosses', /^src\/game\/(boss[A-Z][A-Za-z]*|lair[A-Z][A-Za-z]*|sovereign[A-Z][A-Za-z]*|paintedBoss)\.ts$/],
   ['puzzle', /^src\/game\/puzzle[A-Z][A-Za-z]*\.ts$/],
-  ['story', /^src\/game\/(story[A-Za-z_]*|victoryScenes|endCards|journal[A-Za-z]*|pokeyJournal|movesJournal)\.ts$/],
+  ['story', /^src\/game\/(story[A-Za-z_]*|endCards|journal[A-Za-z]*|pokeyJournal|movesJournal)\.ts$/],
 ];
 
 /** the top of the game: these, and every module that imports one of them, always stay in the main script */
