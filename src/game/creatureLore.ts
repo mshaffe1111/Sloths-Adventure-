@@ -52,7 +52,13 @@ export const CREATURE_LORE: Record<string, string> = {
   warm_ocelot: "Hot air comes up through every hole here, and this ocelot thinks that's the best thing about the place. He floats up on it, round as a pillow, and gets stuck. He's cross until he pops out, and then he waves.",
   branch_with_knees: "Pokey had been walking on it for a while when it took a step. It's a stick insect, and it is so afraid of fire that it goes stiff. When he went first, it followed.",
   lamp_thrower: "Somebody in the dark throws hot coals down the road. They miss Pokey and light the lamps behind him, one after another. It's either terrible aim or the kindest thing that has happened to him all day.",
+  hopping_boulder: "It's round, it's heavy, and it goes wherever Pokey goes. It turns his black steps red again and seems to think it's helping. By the top of the tower it had sat down beside him, and he was too tired to argue.",
+  hot_ocelots: "The ground in the ash fields is too hot to lie on, and no one there has slept in days. They don't want to eat Pokey, they want his mud. The big ones ask, and the little ones grab.",
+  worn_out_one: "The other little ones pop out of the ash and snatch. This one just lies there and looks. His mother gave him the only coat of mud she had, and sat back down on the hot ground without one.",
+  long_sleepers: "The ocelots of the ash got their mud at last, lay down in it, and have been asleep ever since. They stretch out so far that Pokey crosses them like a bridge, from tail to ears. One of them sighed.",
+  smoke_one: "Somebody made of smoke keeps turning up ahead of Pokey, about his size, with the same long arms. It flies the hard ones first, so he can see how it's done. Later it sat at a table for two, and gave him its chair.",
   light_behind: 'It goes where Pokey went and hops where he hopped, a moment later. Every lamp he walked past, it lit. He ran from it most of the way up the tower, which is how they both got there.',
+  hopping_sock: "It lay in the first room, one large sock, and it was in every room after that. By the third it had eyes. At the last door it looked up at Pokey, who has hands, and it went in holding one of them.",
   // ── guardians ──
   guardian_1: 'Venom Fang guards the Emerald Canopy because nobody else wanted the job. A collar from the north holds him there now. Underneath the hissing, he is mostly tired.',
   guardian_2: 'Crocus Rex crowned himself king of the river and wears the crown crooked so everyone can see it is real. He makes the village wait for everything, because he can.',

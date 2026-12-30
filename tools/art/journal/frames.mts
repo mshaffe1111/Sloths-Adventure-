@@ -43,7 +43,7 @@ const E = (n: string) => `enemies/${n}`;
 /** a file that is one picture */
 const whole = (sheet: string): Pick => ({ sheet, frames: { all: { x: 0, y: 0, ...imageSize(`src/assets/${sheet}`) } }, pick: 'all' });
 /** drawn by the studio (tools/art/journal/studio.mjs) */
-const DRAWN = ['polite_chairs', 'cake_beetles', 'minute_sitters', 'somebody_hungry', 'fishing_heron', 'climbing_stones', 'sneezing_face', 'stone_sentry', 'laughing_stone', 'rolling_heads', 'dream_tapir', 'night_catchers', 'offended_moth', 'seven_sleepwalkers', 'the_pretender', 'three_cubs', 'belly_jaguars', 'branch_with_knees', 'lamp_thrower', 'light_behind', 'stone_friends', 'warm_ocelot'] as const;
+const DRAWN = ['polite_chairs', 'cake_beetles', 'minute_sitters', 'somebody_hungry', 'fishing_heron', 'climbing_stones', 'sneezing_face', 'stone_sentry', 'laughing_stone', 'rolling_heads', 'dream_tapir', 'night_catchers', 'offended_moth', 'seven_sleepwalkers', 'the_pretender', 'three_cubs', 'belly_jaguars', 'branch_with_knees', 'lamp_thrower', 'light_behind', 'stone_friends', 'warm_ocelot', 'hopping_boulder', 'hot_ocelots', 'worn_out_one', 'long_sleepers', 'smoke_one', 'hopping_sock'] as const;
 export const PICKS: Record<string, Pick> = {
   // the predators (ids as the engine marks them met: badges.ts PREDATORS)
   snake: { sheet: E('goldsnake-anim.webp'), frames: GOLDSNAKE_ANIM, seqs: GOLDSNAKE_SEQ, pick: ['rear', 0.5] },
@@ -74,6 +74,7 @@ export const PICKS: Record<string, Pick> = {
   ...Object.fromEntries(DRAWN.map((id) => [id, whole(`../../tools/art/journal/drawn/${id}.png`)])),
   cake_beetles: { ...whole('../../tools/art/journal/drawn/cake_beetles.png'), own: 119 / 360 }, // (puzzleAtlasData.ts b15)
   somebody_hungry: { ...whole('../../tools/art/journal/drawn/somebody_hungry.png'), own: 2 / 3 }, // (theVArt.ts: made at 2 px a game px, drawn here at 3)
+  hopping_sock: { ...whole('../../tools/art/journal/drawn/hopping_sock.png'), own: 0.75 }, // (hoardPaintData.ts: 2.25 dots a game px, drawn here at 3)
   // the guardians, by world, as the fights draw them (bossArt.ts PAINTED)
   guardian_1: { sheet: E('venom-atlas.webp'), frames: VENOM_FRAMES, pick: 'idle' },
   guardian_2: { sheet: E('croc-anim.webp'), frames: CROC_ANIM_FRAMES, seqs: CROC_CLIPS, pick: ['roar', 0.3] },

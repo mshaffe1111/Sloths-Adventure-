@@ -53,7 +53,13 @@ const HOLDS: Record<RoadId, (s: Row) => boolean> = {
   warm_ocelot: (s) => full(s.rises),
   branch_with_knees: (s) => full(s.sticks),
   lamp_thrower: (s) => full(s.tapCoals),
+  hopping_boulder: (s) => some(s.flips, (r) => !!r.boulder),
+  hot_ocelots: (s) => full(s.coat?.hunters),
+  worn_out_one: (s) => some(s.coat?.tired, (i) => i >= 0),
+  long_sleepers: (s) => some(s.bentTrees, (r) => full(r.sleepers)),
+  smoke_one: (s) => full(s.bentTrees),
   light_behind: (s) => full(s.behind),
+  hopping_sock: (s) => some(s.hoards, (r) => some(r.row.things, (q) => q.kind === 'sock')),
 };
 
 /** animals a stage lays as foes that have no card, and why */
@@ -66,7 +72,8 @@ const SOMEBODY: Record<string, readonly RoadId[] | string> = {
   walkers: ['giant_sloth'], gaits: ['giant_sloth'], threads: ['glowworms'], theV: ['somebody_hungry'], ringsUp: ['otter_lookouts'], sitters: ['otter_lookouts'], neighbours: ['yawning_manatee', 'fishing_heron'], softMud: ['cross_crab'],
   climbStones: ['climbing_stones'], noses: ['sneezing_face'], chairWalls: ['stone_friends'], heads: ['rolling_heads'], sentries: ['stone_sentry'], sentryWays: ['stone_sentry'], ways: ['stone_sentry'], golemHalls: ['stone_sentry'], fight: ['stone_sentry'],
   rollers: ['laughing_stone'], dream: ['dream_tapir'], troop: ['night_catchers'], babies: ['night_catchers'], smallest: ['night_catchers'], moths: ['offended_moth'], greatMoth: ['offended_moth'], swoop: ['the_dozer'], sleepwalk: ['seven_sleepwalkers'],
-  nightTree: ['the_pretender'], woodVoice: ['three_cubs'], stick: ['belly_jaguars'], rises: ['warm_ocelot'], sticks: ['branch_with_knees'], tapCoals: ['lamp_thrower'], lampRoad: ['lamp_thrower'], behind: ['light_behind'],
+  nightTree: ['the_pretender'], woodVoice: ['three_cubs'], stick: ['belly_jaguars'], rises: ['warm_ocelot'], sticks: ['branch_with_knees'], tapCoals: ['lamp_thrower'], lampRoad: ['lamp_thrower'], behind: ['light_behind'], flips: ['hopping_boulder'], coat: ['hot_ocelots', 'worn_out_one'], bentTrees: ['long_sleepers', 'smoke_one'],
+  hoards: ['hopping_sock'], visit: ['hopping_sock'],
   friends: 'the mum, the cub, the bat and the salamander he helped in 3-9: the pangolin mum has the card for them all',
   parades: 'beetles, frogs and bats running by in 3-9: nobody stops',
   frogLines: 'the frogs of 3-3 are stepping places, each there for a breath',
@@ -80,7 +87,7 @@ const SOMEBODY: Record<string, readonly RoadId[] | string> = {
 /** rows nobody lives in: ground, light, doors, weather, words, the shape of the stage */
 const THINGS: ReadonlySet<string> = new Set(`
 config trees platforms vines ropes collectibles spawnX spawnY exitTotemX exitTotemY checkpoints direct proto enemies hints boss lean grows doorSays says goalLine
-afar arena arrive backdrops bareAir beams bells boards boughMist buckets cascades ceilings chase claw clawRoots clearNight clocks clusters columnDress copies countWords cracks crown daisyX daisyY dare dot dotAway dotFar dotPlaces
+afar arena arrive backdrops bareAir beams bells boards boughMist buckets cascades ceilings chase claw clawRoots clearNight clocks clusters columnDress coolPlaces copies countWords cracks crown daisyX daisyY dare dot dotAway dotFar dotPlaces
 dress dug edgeExit emberBranch endsSelf faces fallPrice fallenChairs feathers fireflies footprints fuses gates gen2 glints glowMushrooms gorge greatDoors groundLook halls heartFalls heavy helpAt helps hollows homeFlowers horns
 hotGround hourOut hours houses hulls humPoint hung hush inDark jackfruit kit lamp landUp lanes ledges lessonsInTime lessonsWait letDowns limbs links loneChairs lookAlong looks lostPlaces lunch meta missFloors moss nets noDoorCall
 notches openWater ownLight panels pictures pods post quiet quietDoor riverDoors rivers rolling roofLeaves room safeWater searchFerns shows shrineQuiet sky slabs slideRocks spire sprays stiltRoots stonePrints stroke sun tanks tempo
