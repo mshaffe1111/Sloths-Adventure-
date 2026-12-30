@@ -48,27 +48,27 @@ export function groundUrl(w: number): string {
 /** start a world's ground sheet loading; true once it is in */
 export function warmGround(w: number): boolean {
   if (!hasGround(w)) return false;
-  const whole = w !== 9 || warmSide() || !openRock(); // (World 9's open rock is not drawn, nor baked, before its sides' columns are in)
+  if (w === 9) warmSide();
   if (!imgs.has(w) && typeof Image !== 'undefined') {
     const im = new Image();
     imgs.set(w, im);
     trackAtlas(im, groundUrl(w), () => { ready.add(w); }, () => { imgs.delete(w); }, () => { imgs.delete(w); ready.delete(w); cleanFills.delete(w); for (const k of [...cleanLips.keys()]) if (k.startsWith(`${w}:`)) cleanLips.delete(k); });
   }
-  return whole && ready.has(w);
+  return groundSheetIn(w);
 }
-/** the columns down the side of World 9's hanging rock (columnSideData.ts), a small sheet of their own; true once they are in, or would not come twice (the stone alone is drawn then) */
+/** the columns down the side of World 9's hanging rock (columnSideData.ts), a small sheet of their own; given up when they would not come twice (the stone alone is drawn then) */
 let side: HTMLImageElement | null = null, sideIn = false, sideLost = 0;
-function warmSide(): boolean {
+function warmSide(): void {
   if (!side && typeof Image !== 'undefined' && sideLost < 2) { const im = new Image(); side = im; trackAtlas(im, new URL('../assets/ground/w9side.webp', import.meta.url).href, () => { sideIn = true; }, () => { side = null; sideLost++; }, () => { side = null; sideIn = false; }); }
-  return sideIn || sideLost > 1;
 }
+/** can a world's ground be drawn now? The one answer for who draws it (warmGround) and for who keeps what was drawn (protoArt.ts, a square painted before this holds is none yet); asks for nothing.
+ *  World 9's open rock is not drawn, nor baked, before its sides' columns are in, or given up */
+export const groundSheetIn = (w: number): boolean => ready.has(w) && (w !== 9 || !openRock() || sideIn || sideLost > 1);
 function sheet(w: number): { img: HTMLImageElement; g: GroundSheet } | null {
   if (!warmGround(w)) return null;
   const img = imgs.get(w);
   return img ? { img, g: GROUND_FRAMES[w] } : null;
 }
-/** is that sheet in now? (asks for nothing) */
-export const groundSheetIn = (w: number): boolean => ready.has(w);
 /** a world's ground sheet once it has loaded (groundStack.ts draws a painted underside strip from it), or null */
 export const groundSheetImage = (w: number): HTMLImageElement | null => sheet(w)?.img ?? null;
 

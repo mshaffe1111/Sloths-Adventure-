@@ -245,6 +245,36 @@ test("the ground's own picture comes last: the very next frame has every square 
   } finally { setLean(false); restore(); }
 });
 
+// (REL-52's read of the cure above, 12-30: World 9's open rock waits for a second picture, its sides' columns, and what was painted between the two was taken for ground)
+test("World 9's open rock waits for two pictures: whichever comes last, and when the second will not come at all, no square painted before that counts, and the next frame has the soil of all of them", async () => {
+  const { recs, ctx2d, restore } = stubArt(); const { setLean } = await import('./lean.ts'), { setOpenRock } = await import('./openRock.ts');
+  const G = globalThis as unknown as Record<string, unknown>, Stub = G.Image as new () => { onload: (() => void) | null; onerror?: (() => void) | null }, held = new Map<string, { onload: (() => void) | null; onerror?: (() => void) | null }>(), wasTimer = globalThis.setTimeout;
+  // (the two pictures come when they are told to; every other one at once)
+  G.Image = class extends Stub { set src(u: string) { const n = u.split('/').pop()!; if (u.includes('/ground/w9')) held.set(n, this); else wasTimer(() => this.onload?.(), 0); } };
+  // (a picture that failed is asked for again after 4 s: here at once)
+  globalThis.setTimeout = ((fn: () => void, ms = 0, ...r: unknown[]) => wasTimer(fn, ms > 1000 ? 0 : ms, ...(r as []))) as typeof setTimeout;
+  const soon = () => new Promise((r) => wasTimer(r, 12));
+  try {
+    const { drawProtoScene, protoArtReady, releaseGroundChunks, setKitWorld } = await import('./protoArt.ts'), { groundSheetIn, groundUrl, warmGround } = await import('./groundPaint.ts'), { releaseSheets } = await import('./atlasLoader.ts');
+    const side = new URL('../assets/ground/w9side.webp', import.meta.url).href, fill = GROUND_FRAMES[9].fills;
+    setKitWorld(9); setOpenRock(true); setLean(true); for (let i = 0; i < 20 && !protoArtReady(); i++) await soon();
+    const plats = [P(10000, 10700, 1400, { height: 600 }), P(10700, 11400, 1450, { height: 600 })], main = ctx2d('main', { width: 1100, height: 540 }) as unknown as CanvasRenderingContext2D; main.setTransform(2, 0, 0, 2, -10240 * 2, -1280 * 2);
+    const view = { x0: 10240, x1: 11263, y0: 1280, y1: 1791 }, st = { brokeAt: new Map(), movedAt: new Map() }; let ground: unknown = null;
+    const frame = () => { recs.length = 0; drawProtoScene(main, plats, [], [], 0, view, st); return new Set(recs.filter((r) => r.into !== 'main' && r.a.length === 8 && ((r.src === ground && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h)) || isCleanCopy(r.src))).map((r) => r.into)).size; };
+    const comes = async (n: string) => { if (n === 'w9.webp') ground = held.get(n); held.get(n)!.onload!(); await soon(); }, fails = async (n: string) => { held.get(n)!.onerror!(); await soon(); };
+    for (const [name, first, last] of [
+      ['the ground, then its sides', () => comes('w9.webp'), () => comes('w9side.webp')],
+      ['its sides, then the ground', () => comes('w9side.webp'), () => comes('w9.webp')],
+      ['the ground, and its sides fail twice', async () => { await comes('w9.webp'); await fails('w9side.webp'); assert.equal(groundSheetIn(9), false, 'once is not given up'); warmGround(9); }, () => fails('w9side.webp')],
+      ['its sides are given up, then the ground', async () => {}, () => comes('w9.webp')],
+    ] as Array<[string, () => Promise<void>, () => Promise<void>]>) {
+      releaseGroundChunks(); releaseSheets([groundUrl(9), side]); held.clear(); warmGround(9); await soon();
+      assert.equal(groundSheetIn(9), false, name); frame(); await first(); assert.equal(groundSheetIn(9), false, `${name}: half of it`); assert.equal(frame(), 0, `${name}: nothing of it yet`);
+      await last(); assert.ok(groundSheetIn(9), `${name}: now it can be drawn`); assert.equal(warmGround(9), groundSheetIn(9), 'one answer'); const n = frame(); assert.ok(n >= 8, `${name}: ${n} of 8 squares have their soil in the first frame after it`);
+    }
+  } finally { setOpenRock(false); setLean(false); globalThis.setTimeout = wasTimer; restore(); }
+});
+
 // FIX-22b (0.9.9's drawcheck, 2-2 sideways at the spur: 8.18 screens a frame > 7.5): a sheet arriving in play (the pads' ripple, the
 // first time a pad sank) was in the ground squares' key, so every square was thrown away at once and the whole ground drawn live, soil
 // tile by tile and the blob darkening, for the frames it took to paint them again: 5.7 screens a frame became 10.7.
