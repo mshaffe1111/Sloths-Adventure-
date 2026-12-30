@@ -236,7 +236,7 @@ test('he jumps on it: its step is black, it is cold and still, and he stands hig
   assert.equal(c.coldFor, 3); c.tries = 3; assert.equal(c.coldFor, 5);
   // (over the lava the same; and his first step is hard again, whatever he left it)
   const f = new FlipWall(wall95('five')); hop(f, UL); hop(f, DR); hop(f, UL); hop(f, DR); assert.equal(f.at, f.row.start); const left = f.steps.map((q) => +q.red);
-  hop(f, UR); run(f, 0.1); hop(f, UL); hop(f, DR); run(f, 3); assert.ok(f.says.includes('burn')); assert.ok(!f.steps[f.row.start!].red && f.at === f.row.start); assert.equal(left.length, 6);
+  hop(f, UR); run(f, 0.1); hop(f, UL); hop(f, DR); run(f, 3); assert.ok(f.says.includes('burn')); run(f, WHY.burnt); assert.ok(!f.why && !f.steps[f.row.start!].red && f.at === f.row.start); assert.equal(left.length, 6);
 });
 
 test('a hop he cannot make he tries, and shakes his head; the next flick is heard at once; it costs him nothing', () => {
@@ -293,7 +293,7 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the toy on the real eng
       (r as unknown as { safe: boolean }).safe = false; r.p.invincibleTimer = 0; const h0 = r.p.hp;
       const on = (d: readonly [number, number]) => { f.wall.flick(d[0], d[1]); r.frame({}); wait(() => f.wall.still, 30); }; on(UR); on(UR); on(DL); wait(() => f.log.some((q) => q.what === 'burn')); assert.ok(f.log.findIndex((q) => q.what === 'warns') >= 0 && f.log.findIndex((q) => q.what === 'warns') < f.log.findIndex((q) => q.what === 'burn'), 'warned');
       // (the first one that lets go under him costs nothing: there he learns it. The next does)
-      for (let i = 0; i < 40; i++) r.frame({}); assert.equal(r.p.hp, h0, 'the first costs nothing'); f.wall.fall = { v: 0, y: f.wall.row.bed, to: null }; wait(() => f.log.filter((q) => q.what === 'burn').length > 1); for (let i = 0; i < 6; i++) { r.frame({}); } assert.ok(Math.abs(r.p.x - at.x) < 1 && Math.abs(r.p.y - at.y) < 1 && f.on && f.k === 1, 'this wall again');
+      for (let i = 0; i < 40; i++) r.frame({}); assert.equal(r.p.hp, h0, 'the first costs nothing'); f.wall.fall = { v: 0, y: f.wall.row.bed, to: null }; wait(() => f.log.filter((q) => q.what === 'burn').length > 1); for (let i = 0; i < 24; i++) { r.frame({}); } assert.ok(Math.abs(r.p.x - at.x) < 1 && Math.abs(r.p.y - at.y) < 1 && f.on && f.k === 1, 'this wall again');
       assert.ok(r.p.hp < h0, `it costs a heart: ${h0}, ${r.p.hp}`);
       for (let i = 0; i < 40; i++) r.frame({});
       on(UR); on(UR); on(DL); on(UR); assert.ok(!f.wall.steps[2].red); wait(() => f.wall.it?.phase === 'sits' && f.wall.it.at === 1); go(DL); go(UL);

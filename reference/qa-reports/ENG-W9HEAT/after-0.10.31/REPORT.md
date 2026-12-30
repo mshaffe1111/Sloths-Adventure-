@@ -14,7 +14,7 @@ Base 9ad51c7c10. Two commits on `t-eng-w7face`.
 - **Was, after it hit:** the wall began anew in the same instant, so in the scene of his last heart the lump was gone. **Is:** it sits on him and looks at him; he is thrown back to his first step and 1.3 s later the wall begins anew. That is what the free losses showed already. On the road it stays till he is back.
 - **Was, while it hangs over him, sideways:** cut off by the picture's top or behind the progress card, walls 4 to 8. **Is:** it hangs 20 px lower, the picture holds it whole, and the card goes all but away for it (mustSee).
 - **As hard as before:** 40 plays each, before and after: child 213 / 215 s (Easy 208 / 207), sure 151 / 151, finger 197 / 194; hearts lost half 1 / 1.
-- Not done: when the LAVA takes his last heart he lies on his first step, not in the lava. Same cause (the wall begins anew at once). The lead's to say.
+- **The lava too** (the lead: yes, 12-30): he lies on the lava that took him, his last heart as well, then he is thrown back to his first step; the wall begins anew after 0.6 s. On the roads he had sunk 52 px under it by then, out of sight: now he lies on it.
 - Test: lumpSeen.test.ts. Picture: 9-5-the-lump-is-seen.webp
 
 ## Learned
