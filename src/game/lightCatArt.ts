@@ -92,7 +92,7 @@ function bodyOf(H: CatHall, P: Pose): Body {
   if (m === 'wiggles' || (m === 'dares' && H.h <= 0)) return { b: 'stalk', turn: 0 };
   if (m === 'flat') return { b: 'flat', turn: 0 };
   // (his run, step for step with the bounds the rule makes, so that a foot that is down stays down: all four gathered, off, up in front and then down in front, and on his front paws)
-  if (m === 'runs') { const v = H.high ? H.bound : airs(H.bound), tips = (H.high ? -0.3 : -0.17) * Math.cos(Math.PI * v); return H.high || (v > 0 && v < 1) || H.h > 40 ? { b: 'leap', turn: 0, up: /* (the foot he pushes off with, or comes down on, is on the ground and never in it) */ Math.max(0, 84 * Math.abs(Math.sin(tips)) - H.h), tips } : { b: v ? 'walk1' : 'walk4', turn: 0, up: 0, tips: v ? 0.06 : -0.06 }; }
+  if (m === 'runs') { const v = H.high ? H.bound : airs(H.bound), tips = (H.high ? -0.3 : -0.17) * Math.cos(Math.PI * v); return H.high || (v > 0 && v < 1) || H.h > 40 ? { b: 'leap', turn: 0, up: /* (the foot he pushes off with, or comes down on, is on the ground and never in it) */ Math.max(0, 112 * Math.abs(Math.sin(tips)) - H.h), tips } : { b: v ? 'walk1' : 'walk4', turn: 0 }; }
   if (m === 'dares') return { b: 'leap', turn: 0, up: 0, tips: 0 };
   // (after a light far off he does not walk: as fast as he runs, he runs)
   if (P.walk && m === 'watches') return GALLOP[turnOf(5, 52)];
@@ -140,7 +140,7 @@ export function drawCat(c: C, H: CatHall, t: number, P: Pose = poseOf(H, t), ear
   if (!loadCatArt()) return; const F = H.R.floor, B = bodyOf(H, P), b: CatPart = CAT_PARTS[B.b], T = H.t, air = H.mode === 'leaps' || H.mode === 'down', flat = H.mode === 'flat';
   // his shadow, on what is under him
   c.fillStyle = 'rgba(6,8,20,.42)'; c.beginPath(); c.ellipse(H.x - H.d * 14, F - (H.onto !== null && !air && H.mode !== 'runs' && H.mode !== 'dares' ? H.h : 0) - 1, flat ? 120 : 84, 8, 0, 0, 7); c.fill();
-  c.save(); c.translate(H.x, F - H.h); c.scale(H.d, 1); c.lineJoin = c.lineCap = 'round'; /* (he bounds) */ if (B.up !== undefined) { c.translate(0, -B.up - 48); c.rotate(B.tips!); c.translate(0, 48); } if (H.mode === 'leaps') { c.translate(0, -50); c.rotate((P.at! - 0.45) * 0.62); c.translate(0, 50); }
+  c.save(); c.translate(H.x, F - H.h); c.scale(H.d, 1); c.lineJoin = c.lineCap = 'round'; /* (he bounds) */ if (B.up !== undefined) { c.translate(0, -B.up - 48); c.rotate(B.tips!); c.translate(0, 48); } if (H.mode === 'leaps') { const u = P.at!, q = (u - 0.45) * 0.62, top = H.onto === null ? 0 : H.R.caps[H.onto].high, over = H.h - H.from.h * (1 - u) - top * u; /* (nor does a foot go into the ground as he leaps off and comes down) */ c.translate(0, -50 - Math.max(0, 112 * Math.abs(Math.sin(q)) - over)); c.rotate(q); c.translate(0, 50); }
   const want = ears0 ? EARS[ears0] : earsOf(H, P); let E = EASED.get(H); const n = b.head!, long = B.long ?? 1, squat = 1 / Math.sqrt(long), hx = AT + n[0] * long, by = n[1] * squat + (P.lick ? 2 * P.lick : 0) + (H.mode === 'washes' && H.spots === 2 && !H.sees ? 14 + 3 * Math.sin(T * 2) : 0), dt = E ? t - E.t : 9;
   // (his chin never in the floor)
   const y1 = air ? by : Math.min(by, -66), eyesAt = { x: H.x + H.d * (hx + 62), y: F - H.h + y1 + 22 }, dx = (H.eyes.x - eyesAt.x) * H.d, dy = F - H.eyes.h - eyesAt.y, off = Math.hypot(dx, dy) || 1, calm = P.you || P.aloof || (P.shut ?? 0) > 0.6, turn1 = n[2] + B.turn + (calm ? 0 : Math.max(-0.2, Math.min(0.2, Math.atan2(dy, Math.max(40, dx)) * 0.28))) + (P.ask ? 0.2 * Math.sin(T * 3) : 0);
