@@ -25,9 +25,9 @@ test('9-1: nothing grows on hot ground or in the basin; on the next level everyt
   const b = e.currentStage.stick!.basin!; assert.ok(isBarren(b.x, b.y), 'the basin');
   new RealPlay('1-1', 1); assert.ok(!isBarren((hot[0].x0 + hot[0].x1) / 2, hot[0].y));
 });
-test('World 9\'s hand-made rock is open rock, from the first bake on; a rolled level of it, and the next world, are not', () => {
-  for (const id of ['9-1', '9-3', '9-4']) { new RealPlay(id, 1); assert.equal(openRock(), true, id); }
-  new RealPlay('9-9', 1); assert.equal(openRock(), false, '9-9'); new RealPlay('9-1', 1); new RealPlay('10-1', 1); assert.equal(openRock(), false, '10-1');
+test('World 9\'s hand-made rock is open rock, from the first bake on; the next world is not (every level of it is laid by hand now)', () => {
+  for (const id of ['9-1', '9-3', '9-4', '9-6', '9-9']) { new RealPlay(id, 1); assert.equal(openRock(), true, id); }
+  new RealPlay('9-1', 1); new RealPlay('10-1', 1); assert.equal(openRock(), false, '10-1');
 });
 
 /** 9-1 at its first flag, and its stick */
