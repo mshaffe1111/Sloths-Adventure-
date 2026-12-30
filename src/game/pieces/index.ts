@@ -132,6 +132,7 @@ import { HALL_PIECE } from './hallPiece.ts';
 import { DREAM_PIECE } from './dreamPiece.ts';
 import { MONARCH_PIECE } from './monarchNights.ts'; // (DIRECT-65)
 import { GUARDIAN_PIECE } from './guardianPiece.ts'; // (ENG-W6HERD)
+import '../whosHigherCast.ts'; // (ENG-W5G: 4-10's cast)
 import { AFAR_PIECE } from './afarPiece.ts'; // (DIRECT-64)
 import { PICTURE_PIECE } from './picturePiece.ts';
 import { TAP_COAL_PIECE } from './tapCoalPiece.ts'; // (ENG-W9FIRE)

@@ -2133,7 +2133,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (the night tree ends it as he sleeps in the last of its trees; one that begins again never does. ENG-W6LIGHTS)
   let lastTree = nightTree; while (lastTree?.next) lastTree = lastTree.next;
   if (swoop?.hill && !swoop.foot && !L.endsSelf) throw new Error(`direct level ${config.id}: a flight with a hill behind its last bed ends its level by itself: endsSelf`); // (ENG-SWIM)
-  if (L.endsSelf && !L.sleepwalk && !golemBrows.length && !lastDoors && !L.greatMoth && !swoop?.hill && !homeRoads.length && !ferry && !(lastTree && !lastTree.row.again)) throw new Error(`direct level ${config.id}: it ends by itself, and nothing in it does`);
+  if (L.endsSelf && !L.sleepwalk && !golemBrows.length && !lastDoors && !L.greatMoth && !swoop?.hill && !homeRoads.length && !ferry && !(lastTree && !lastTree.row.again) && !L.beats.some((b) => b.guardian) /* (his last round does: pieces/guardianPiece.ts ends) */) throw new Error(`direct level ${config.id}: it ends by itself, and nothing in it does`);
   // (a level that ends by itself has no shrine: nothing to reach, and nobody tells him to)
   const overIt = slabOver(L.beats.flatMap((b) => b.words ?? []), L.exit); // (ENG-W7DIG)
   if (!L.endsSelf) pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP, ...(great ? { own: true as const } : {}), ...(overIt === undefined ? {} : { under: overIt }) });

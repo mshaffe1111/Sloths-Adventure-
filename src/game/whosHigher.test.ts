@@ -26,10 +26,9 @@ test('the row has no faults; three people get home, on both settings, in 0:40 to
   assert.deepEqual(guardianFaults(EAGLE_ROW), []);
   for (const s of BOTH) for (const w of ['knows it', 'ordinary', 'child'] as const) for (let seed = 1; seed <= 8; seed++) { const r = guardianPlay(EAGLE_TOY, eagleLayout, s, { ...GUARD_HANDS[w], seed }); assert.ok(r.won && r.t > 40 && r.t <= 145, `${s} ${w} ${seed}: ${r.won} ${r.t.toFixed(0)} s, ${r.rounds.map((q) => q.t.toFixed(0))}`); if (s === 'easy') assert.equal(r.hp, 5); }
 });
-test('her shadow stands still for 1.2 s before she is there (1.8 on Easy); who stays under it is hit, the first time for nothing; who steps out is not', () => {
+test('her shadow stands still for a second before she is there (1.8 on Easy); who stays under it is hit, and pays from the first time on, on Normal; who steps out is not', () => {
   for (const s of BOTH) {
-    const t = toy(s); marked(t); const still = t.S.mark!.x, secs = t.run(4, {}, () => t.S.mode === 'pulls'); assert.ok(secs >= (s === 'easy' ? 1.8 : 1.2), `${secs}`); assert.ok(Math.abs(still - t.p.x) < 30); assert.equal(t.q.g.count[0].misses, 1); assert.equal(t.p.hp, 5);
-    t.run(8, {}, () => t.q.g.count[0].misses > 1); t.run(0.2); assert.equal(t.p.hp, s === 'easy' ? 5 : 4);
+    const t = toy(s); marked(t); const still = t.S.mark!.x, secs = t.run(4, {}, () => t.S.mode === 'pulls'); assert.ok(secs >= (s === 'easy' ? 1.8 : 1), `${secs}`); assert.ok(Math.abs(still - t.p.x) < 30); assert.equal(t.q.g.count[0].misses, 1); t.run(0.2); assert.equal(t.p.hp, s === 'easy' ? 5 : 4); assert.ok(t.q.g.hasSaid('You are standing where I land.'));
     const u = toy(s); wake(u); assert.equal(u.q.g.count[0].misses, 0);
   }
 });
@@ -97,4 +96,12 @@ test('THE WIND IS DRAWN TO ITS END, whatever the clock says: slices join, none i
 });
 test('NO HIDDEN HELP: her winds blow the same time from the first to the fifth, for who was hit and for who was not', () => {
   for (const s of BOTH) for (const hit of [false, true]) { const t = toy(s), all: number[] = []; let seen = 0; t.run(90, () => { const m = t.S.mark; if (t.S.winds.length && t.S.log.filter((q) => q === 'wake').length > seen) { seen++; all.push(t.S.winds.at(-1)!.lasts); } t.p.hp = 5; if (hit || !m || Math.abs(m.x - t.p.x) > 120) return {}; return m.x < 450 ? { right: true } : { left: true }; }, () => all.length >= 5); assert.equal(all.length, 5, `${s} ${hit} ${all}`); assert.deepEqual([...new Set(all)], [t.S.n.wind]); }
+});
+test('WHAT SHE COSTS (the lead, 12-30): an ordinary hand about one heart, a child one or two, nobody more than three; and whom she has hit she does not strike again in the same rush', () => {
+  const hearts = (w: 'ordinary' | 'child') => Array.from({ length: 12 }, (_, i) => guardianPlay(EAGLE_TOY, eagleLayout, 'normal', { ...GUARD_HANDS[w], seed: 13 + i * 13 }).rounds.reduce((a, q) => a + q.hearts, 0)), mean = (q: number[]) => q.reduce((a, b) => a + b) / q.length;
+  const o = hearts('ordinary'), c = hearts('child'); assert.ok(mean(o) >= 0.5 && mean(o) <= 1.4, `ordinary ${o}`); assert.ok(mean(c) >= 1 && mean(c) <= 2, `child ${c}`); assert.ok(Math.max(...o, ...c) <= 3, `${o} ${c}`);
+  const t = toy('normal', 1); t.S.storeys = 1; t.S.landed = 3; t.run(12, {}, () => t.S.mode === 'marks'); t.run(8, {}, () => t.S.mode === 'pulls'); assert.equal(t.q.g.count[1].misses, 1);
+});
+test('SHE AIMS WHERE HE IS GOING: who runs on runs into the second shadow, seen a whole second; who stops or turns is not touched', () => {
+  for (const stops of [false, true]) { const t = toy(); marked(t); t.S.storeys = t.S.landed = 1; t.S.winds.length = 0; t.p.hp = 5; const right = t.S.mark!.x < 450, run: Pad = right ? { right: true } : { left: true }; t.run(3, run, () => t.S.mode === 'turns'); const m = t.S.mark!.x; assert.ok((m - t.p.x) * (right ? 1 : -1) > 90, `${m} ${t.p.x}`); t.run(3, () => (stops ? {} : Math.abs(t.p.x - m) > 30 ? run : {}), () => t.S.mode === 'pulls' || t.S.mode === 'glides'); assert.equal(t.q.g.count[0].misses, stops ? 0 : 1, `${stops}`); }
 });
