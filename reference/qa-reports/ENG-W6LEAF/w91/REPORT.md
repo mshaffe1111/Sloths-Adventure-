@@ -1,6 +1,160 @@
 # 9-1 Pepper Air, finished for the first look (ENG-W6LEAF, Sun 12-27)
 
-**Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. Not in `direct/world9.ts`, no pull request. Main e99c7d561 is in.
+**Toy:** `w91p` (painted), `w91` (gray): `python3 tools/testlink/build.py --toy w91p`. In its place in `direct/world9.ts` since Monday evening, no pull request.
+
+## Tuesday 12-29, 11:17 AM: a run under the second low rock, a ride home where something happens
+**The second low rock** (x 19,265 to 20,694; the lead: a second small wall was the first once more). No wall. The ground there burns; three little sleepers lie on it, a low bounce apart. The last wakes as she comes into the picture, 0.9 s before she first rolls, and then rolls on under him, just ahead of him, to the rock's end (`BellyRow.rides`). Right held and no pull goes through from every start; a pull knocks him and sends him back to the canes. From his push on the crest to the rock's end it takes over six seconds, so a blind pull always falls under it. Easy: cool earth between. Blue shade lies on cool ground only: hot stone looks hot under a rock too.
+
+**The ride to the pool** (READ-1: seven bellies all alike, a reward and then padding). About nine seconds from the rock on:
+1. two sleepers, as before;
+2. the next takes a deep breath as he comes, seen, and flings him 860 px up over the mountain; the volcano stays in the picture, upright too;
+3. he falls past a cliff, four times a step, onto a plate 1,000 px wide. In its middle the stone is cool, with a flag and fresh canes: there he comes down who only holds on, within 120 px from every start, and there the near sleeper throws him too. The flag always lights (tested; REL-52's find: the last one stood 3,080 px from the door, the rule is 2,000, now 1,682). In the air the petals fork: straight down to the near sleeper, or out to the flag. Nobody gets both pairs;
+4. one hop on, the far one laughs so hard that she rolls over and throws him sideways, long and flat, to the last;
+5. she throws him into the pool.
+
+Under it all it is a stair. Tested from seven starts, both settings, three ways (holds on, steers to the near one, lets go in the air): always in the pool, no heart lost.
+
+**Back to the nearest canes** he came by, taken or not, never past them. **"Wait. Here she comes!"** stands only while she is in the picture and on her way.
+
+| Hand | Where | Out |
+|---|---|---|
+| ordinary, real touches | page, Normal | upright 147 s, sideways 165; one knock at the first low rock, none at the second |
+| child, real touches | page, Normal | upright 160 s, sideways 148; no knock |
+| late, 0.3 s, real touches | page, Normal | upright 178 s, sideways 182; no knock |
+| blind, 4 s and 3 s, 240 s, real touches | page, Normal, both ways up, before the flag came in (they never get that far) | 0 of 4 |
+| ordinary, 0.7 to 2.2 s | engine, Normal | 16 of 16, 139 to 158 s |
+| blind, 2, 3, 3.5, 4, 5 s | engine, Normal | 0 of 20; Easy 12 of 12 |
+| child; ordinary, real touches | page, Easy, before the flag | 146 s both ways up; 131 and 132 s |
+| child that looks | engine, before the flag | Normal 32 of 32, 143 to 203 s, set back 0 times in 23, once in 8, twice in 1; Easy 32 of 32, one set back in all |
+
+The thumb law (`homethumb.mjs`), with spots under both rocks now: PASS both ways up.
+
+**Checks on this state:** tsc, generality, artcheck, greencheck, knowncheck PASS; draw check 9-91 and 9-92 PASS; paintcheck 9-1 PASS; lock against main 4b212821e: 101 of 102 stages unmoved, only 9-1 moved; the tests around the stick, and 61 files that walk over every level (levels, flags, petals, footing, goals, words, helps): result in the message with the hash.
+**Not checked:** the whole list (it runs once, on the joined tree), the whole game from the title, a real child, a phone, sounds by ear. zones.test is red until REL-52 settles it at the join.
+
+Pictures: 33 the run under the second low rock; 34 the ride home.
+
+## Monday 12-28, 7:56 PM: he answers the thumb, she comes while he waits, a longer ride (READ-1's fourth reading, the lead's five points)
+| What READ-1 or the lead found | What it is now |
+|---|---|
+| **Dead thumb.** After a knock he trots home; right still down, or pressed on the way: he stood for good (6 of 6) | A thumb that is down when the trot ends counts, old or new, and so does it where the picture closes on him. `tools/testlink/homethumb.mjs` tries it with real touches on the built page: every hot field and both low rocks, four ways (stays down, lifted once on the way, twice, comes as he sits), both ways up. Answered after 0.03 s as a rule, 0.23 s at worst; law 0.3 |
+| **The circle.** A hand that pulls after about a second of standing never got over the small wall | She rocks on her back, an eye open, from the moment he is under the rock, sets out as he comes near her, rolls nearly all the while (0.8 s a roll, 0.55 s between two) and is at the wall 2.0 s after him. What she has rolled she keeps. With the first knock she rolls on and Dot says "Wait. Here she comes!"; after the second she lies at the wall and waits for him |
+| Five quiet seconds at the wall | none longer than half a second |
+| Set back from the hot table he stood on hot ground | the stone there is cool on both settings; a test goes over every place with sticks |
+| Not found by anyone before: **the quick player was through in 115 s** (Easy 117), the law is 120. My test hand had dawdled at one wall, so 127 was partly luck | cured in the level: the ride down to the pool has four more sleepers, the last after a drop twice as deep. 122 s on both settings |
+| The ride's petals hung over whoever only holds on | they hang where that thumb flies: about 8 of the 14 instead of none |
+
+**Proof on this state**
+| Hand | Where | Out |
+|---|---|---|
+| ordinary (pulls after 0.7, 1, 1.5, 2.2 s of standing), 16 plays | engine, Normal | 16 of 16, 151 to 171 s; one knock at each low rock at the most |
+| ordinary, 1 s, real touches | built page, Normal | upright 170 s, sideways 161; one knock at each low rock |
+| child, real touches | built page, Normal | upright 172 s, sideways 149; no knock |
+| late, 0.3 s, real touches | built page, Normal | upright 172 s, sideways 170; no knock |
+| blind, a pull every 2, 2.5, 3, 3.2, 3.5, 3.8, 4 s, four starts each, 300 s | engine, Normal | 0 of 28 |
+| blind, 4 s and 3 s, 240 s, real touches | built page, Normal, both ways up | 0 of 4: x 10,131 and 10,186 (4 s), 10,381 and 14,258 (3 s) when time was up, 26 to 44 knocks |
+| blind, 2, 3, 4 s, four starts each | engine, Easy | 12 of 12 |
+| child that looks, 32 plays | engine, Normal | 32 of 32; set back 0 times in 23, once in 8, twice in 1 |
+
+To make the 4 s pull stay out I had to make both low rocks two hops longer: at the old length it slipped through in 2 of 4 starts.
+
+**Checks on this state:** tsc, generality, artcheck, greencheck, knowncheck PASS; draw check 9-91 and 9-92 PASS; paintcheck of 9-1 PASS (32 builds); lock against main 4b212821e: 101 of 102 stages unmoved, 816 builds, the one that moved is 9-1. Tests of the stick, its reach, the sounds, set downs, pace, hand-made rules, movers, map word, goals, backdrops: green. pieceSounds.test.ts was red before (the lead saw it): the knock and the trot home say three words once more, judged now. zones.test.ts is red until REL-52 settles it at the join (known). The whole list has NOT run on this state.
+
+**Not checked:** a real child, a phone, sounds by ear, the whole game from the title on this state.
+**Next, a second hash:** no wall under the second low rock, but hot ground and three little sleepers in a row (the lead's decision).
+
+Pictures: 31 she comes while he waits (first rock upright, second sideways); 32 the long ride to the pool.
+
+## Monday 12-28, 5:56 PM: the second answer, DON'T PULL (the lead, after READ-1's third reading)
+**What it was:** a hand that held right and pulled every three seconds, never looking, was at the door in 134.5 s. Every wall wanted a pull, and a wrong one cost nothing.
+
+**What it is now.** A LOW ROCK hangs over cool ground. Under it he makes himself small and hops low by himself. The wall there is 112 px high: too high for that hop and for a flick. A pull brings his head to the stone: a knock, he is off his stick, sits, looks back over his shoulder and trots to the canes, on his own feet, no heart; the old thumb is dead until it lifts. The way over is the little one who lies in the rock's shade: each landing on her rolls her nearer to the wall (three landings), and off her he gets over it, low. Who only waits at the wall sees her come after six hops. After a bump she lies in her old place again: left at the wall, she let the blind hand through.
+| Where (Normal x) | What |
+|---|---|
+| 2,500 to 2,856 | the lesson, right after the first wall that wants a pull. A pull there only sits him down; he keeps his stick. Dot, once: "Low rock. Stay low!" |
+| 5,460 | a step on the second rock that right alone does not take (READ-1's second dull place) |
+| 13,475 to 15,040 | the dullest twenty seconds: one earth, tree, wall stays before it; then low (the rock), low (the little one), HIGH (a big one, and a push on him) |
+| 18,385 to 19,740 | the other way round: the push up on the crest, and at once under a rock |
+On Easy a pull under a rock does nothing.
+
+**Proof.** Held right, a pull every so many seconds, never looking; where it stands still for a second it lifts and flicks again.
+| Hand | Where | Out |
+|---|---|---|
+| blind, 2, 2.5, 3, 3.5, 4 s, four starts each, 300 s | engine, Normal | 0 of 20; furthest x 14,377, the wall under the new rock |
+| blind, the same | engine, Easy | 20 of 20, 111 to 142 s |
+| blind, 3 s, 230 s, real touches | built page, Normal, upright and sideways | 0 of 2; at the new rock (x 14,205 and 13,946) when time was up, 21 and 22 knocks |
+| child that looks, two kinds, 32 plays | engine, Normal | 32 of 32, 141 to 239 s; set back 0 times in 11, once in 16, twice in 5 |
+| late, 0.3 s, real touches | built page, Normal | upright 184 s, sideways 165; no set back |
+| child, real touches | built page, Normal | upright 178 s (one knock), sideways 166 (none) |
+| late; blind 3 s | built page, Easy, upright (one state older) | 160 s; 138 s, out |
+
+Out of the picture: 0.0 s in all of them. Longest place in the last four: 26 s at the wall in the field, once. That was my test hand (of two trees it steered back to the first for good); mended, eleven plays of that stretch: 8 to 22 s.
+**Three faults found on the way, all cured, each with a test:** a pull of the old thumb got him up on his stick after a set back, and he hopped on the spot for good (READ-1's dead thumb, one way more); a tree in the middle of a gap held a thumb that only holds on, 9 px outside its roots; Dot's "Pull down. Higher!" could still stand when he was under the low rock, in the real game only.
+
+**Also in this state**
+- **No stick any more:** he sits without a leaf, looks back (ART-W6's picture) and trots to the last canes himself; where something higher than his two jumps is in the way he starts off and the picture closes. Twice at one place, or far from the last canes with soft earth behind him: a tree has grown there. Who pushes at a wall with nothing in his hands goes back for a stick after two seconds (four engine hands had stood under her wall for good).
+- **The hot table** burns at its foot on Normal, its canes stand there; cool on Easy only.
+- **In its place:** `direct/world9.ts`, LEVEL_91, under w9rose. The level check knows the stick, who lies there, the trees and the low rocks (`stickReach.ts`, with counter-tests). Flags, petals, the map word, the goal line, a played hand (`wayHands.ts`) and the pace meter (`wayMovers.ts`): 127 and 129 s for the sure hand, 162 and 182 for the ordinary one, never over 4 s with nothing to do.
+- The end words are its own: "Cool feet at last.", about 48 px of air upright.
+- The game shut at a flag with no canes near, and opened again: he has a stick.
+- I had built the lead's older idea too (no canes after the low roof on Normal, soft earth instead). With the new places it made more than two set backs; it is out again.
+
+**Checks on 01835b411:** tsc, generality, artcheck, greencheck, knowncheck PASS; draw check 9-91 and 9-92 PASS (run again on this state); paintcheck of 9-1 PASS; lock against main 4b212821e: 101 of 102 stages unmoved, 816 builds, the one that moved is 9-1. The whole list is running on it: one red so far, mapWord.test.ts (World 9 may have map words now, as on the 0.10.30 base), renewed in the commit after it. roadmapcheck cannot run here (shallow clone).
+**Inside the whole game** (the shipping build, from the title): the late hand is at the door after 2:44, upright, no hit, 32 of 67 petals, three stars; map, card, Dot's lines, pool, door and results looked at. There "Low rock. Stay low!" still stood 700 px behind the rock; it goes with the rock now.
+**Not checked:** a real child, a phone, sounds.
+
+Pictures: 27, 28 the rough room; 29 start, lesson and rooms upright, in paint; 30 under the rock, sideways, from the plays.
+
+---
+
+## Monday 12-28, 3:35 PM: the lead's thirteen, after the stranger (ENG-W5T) and READ-1
+| # | What | Now |
+|---|---|---|
+| 1 | the cliff where she has to be fetched cost him the stick | the stone from x 11,545 to the wall is cool: no landing burns there; she comes after six |
+| 2, 11 | pulls that were lost | none is, see the table; standing still he pushes the stick in where he stands; on one of them a pull carries 60 px higher; his body drops at once and stays gathered till the push is spent |
+| 3, 7 | "Pull down. Higher!" | only where a push helps: right before a step it gets him over, never over soft earth, never without a stick worth it (2 landings or less), at the second landing before the step (0.7 s). Whole plays: 1 time each |
+| 4 | a stump under a wall | the hot table (x 6,780) has a cool foot with fresh sticks; each other wall has sticks, earth or one of them at its foot |
+| 5, 10 | out of the picture | 0.0 s in all ten whole plays, measured each frame; sideways the picture looks up 170 px at the foot of twelve walls, never so far that his feet pass 84 % of its height |
+| 6 | sitting with the leaf | next hash: no fanning, he looks back and trots to the sticks himself |
+| 7 | a wall that wants a pull | on Normal the first step (x 1,910) is one: nobody shows it to him any more, it costs nothing there. A held right thumb comes no further. On Easy he is shown, as before |
+| 8 | set back though he sat on her | who has reached something cool when the sitting ends is safe |
+| 9 | dead thumb after a set-back, 51 s | he hopped on the spot at the sticks, and by that the word took him for moved. He stands now, so "Lift your thumb. Then push again." comes |
+| 12 | earth, tree, wall four times | the second pillar has no earth: sticks, and a push at its lip over a shallow gap; whoever falls in finds sticks there |
+| 13 | gray line in the sky | gone; my sky picture ended hard at the join (wholesky.py). The end words: 6 px from the edge by the engine's rule for all such words; not changed |
+
+**The thumb, built page, real touches, 6 each and both ways up (thumbtime.mjs; whole table: thumb-after.txt).** Seconds from the first move.
+| pull in the air | before (ba3a0ff9b) | now |
+|---|---|---|
+| 44 px in 0.03 s, after a rest | lost 12 of 12 | 0.06 |
+| 44 px in 0.13 s | 0.13 | 0.11 |
+| 44 px in 0.22 s | 0.19 | 0.17 |
+| 44 px in 0.35 s | lost 12 of 12 | 0.33 |
+| 70 px in 0.35 s | 0.17 | 0.14 |
+| standing, 44 px | nothing (READ-1: 9 of 9) | up after 0.15 |
+Off the ground by a swipe up: 0.13 to 0.34 from the touch, as before. Not answered, as before: a tap (a punch in the whole game), 25 px up, 22 px aside.
+On a hot plate, while he sits and fans himself, a press waits until he is up (up to 1.4 s); it is not lost.
+
+**Whole plays, painted page:** Normal upright late 160, 155, 165, child 155; sideways late 156, 162, 165, child 148; Easy upright late 138, child 131. All out, no stick burnt up, no set-back, longest place 20 s.
+168 tests of what I touched, tsc, generality, artcheck, greencheck, knowncheck, draw check 9-91 and 9-92 PASS. Lock on 277ca1ce1: 102 of 102 live stages unmoved; not run again since.
+ART-W6's c5ca53630 is in. 9-3 and 9-4 looked at with its rock (REL-52's base, before and after): no harm. 9-2 not: its branch has no shared rock yet.
+**Open:** in the soft earth of the gap (x 10,100) a held thumb gets no word: a push only plants there, so ours would be wrong; lifting the thumb is enough.
+
+---
+
+## Monday 12-28, 2:07 PM: where the late hand stood, and the page with all its pictures
+**One cause in three places: 24 to 26 px of air over an edge.** Who steers instead of only holding comes to the wall a third of a second late, and hits the rock just under its edge, each time the same.
+- **The one to be fetched** (40, 48 s): what the player sees: she lies at the wall, his head is over the edge already, he aims back at the middle of her as he falls, pushes to the wall again, and hits it 26 px too low. Set up: 34 bounces in a row. Tight against the wall she throws 400 now, not 300, and all of her throws. 16 late plays there: 8 to 13 s.
+- **The wall in the field**, from a full-grown crown (44 s once, on Easy): 24 px. A crown pushed in deep springs 36 px with him. 16 late plays: 8 to 24 s.
+- **The pair on the stairs** (53 s once). I wrote on Sunday that this was my test hand. THAT WAS WRONG. The count of "waits at the wall" added up over the whole level, so the second one rolled off to the wall at his first touch; then the two lay 380 px apart, and every help for a pair ended at 340. Each wall counts for itself now, the helps reach 420, and once they breathe with him they keep to it while he bounces. Set up on purpose: 33 to 51 s before, 6 to 10 after (16 plays); as he comes: 6 to 12.
+
+**The built page lacked four pictures** (touch-fx, flowers, plants, faces810); READ-2 and all of Sunday's looks were without them. They are in, `toyblank` asks for none. With them two faults came to light, both cured: sand dust on her fur and in the middle of the pool; and, my own of Sunday, **one who does not breathe had no belly for the moment he landed on her** (w9Belly.test.ts holds it).
+
+**Whole plays, painted page, real touches.** Last code: upright late 164, 164; sideways late 201 (under the rock 26), child 156; on Easy sideways late 160, 159. One line older (without the crown's spring): 12 late plays on Normal, 153 to 185 s, longest place 24; child 136, 149, 195; Easy upright child 137, late 181 (the 44 s above). All out.
+Can a sure hand pass the stairs without the pair? No: the wall is 560, the highest push from the ground 232, one full throw 300. It takes two full throws.
+
+Pictures: 23 upright, 24 sideways, whole, with every picture in.
+
+---
 
 ## Last state of Sunday (10:42 PM): the wall, the pair, her back, the pull
 **Read this first tomorrow. OPEN:**

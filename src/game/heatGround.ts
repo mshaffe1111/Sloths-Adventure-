@@ -56,6 +56,8 @@ export interface HeatDoor {
   /** he is this much hotter (0 to 1), at once: once for one landing. Everywhere a hop is the way over hot ground, but where a level's own piece says otherwise (the lead, 12-25: 9-1, where only the
    *  stick is). Lost when something cool has him, or he sits */
   warmHim(by: number): void;
+  /** (ENG-W6LEAF) at the top he does not rest here: he sits without a leaf, looks back over his shoulder this way, and whoever says it takes him there (stickPiece.ts) */
+  turns(way: -1 | 1): void;
   /** is the ground at (x, y) hot now: laid or said, and nothing cool on it? (a stick's foot, a thing put down) */
   isHot(x: number, y: number): boolean;
   /** how hot he is, 0 to 1; he sits and fans himself */
@@ -88,17 +90,20 @@ export function inCool(c: CoolRow, x: number, y: number, t: number): boolean {
 export const onHot = (h: HotRow, x: number, y: number): boolean => x >= h.x0 && x <= h.x1 && Math.abs(y - h.y) <= HEAT.foot;
 
 /** how he is: `heat` 0 to 1; `sits`: seconds of fanning still to go; `since`: how long ago he was cooled, and how hot he was then (for the look) */
-export interface HeatRun { heat: number; sits: number; since: number; was: number; /** how often he sat since something cooled him */ sat: number }
+/** how hot ground feels: what a level may have its own way (9-2 is a climb of a few steps on each floor, 9-1 a long way over it) */
+export type HeatFeel = { readonly [K in 'run' | 'stand' | 'hops' | 'slow' | 'least' | 'up']: number };
+export interface HeatRun { heat: number; sits: number; since: number; was: number; /** how often he sat since something cooled him */ sat: number; /** a level's own numbers (9-2's); unset: HEAT's */ feel?: HeatFeel }
 export type HeatEvent = 'hops' | 'sits' | 'up' | 'cooled' | null;
-export const newHeatRun = (): HeatRun => ({ heat: 0, sits: 0, since: Infinity, was: 0, sat: 0 });
+export const newHeatRun = (feel?: HeatFeel): HeatRun => ({ heat: 0, sits: 0, since: Infinity, was: 0, sat: 0, ...(feel ? { feel } : {}) });
 
 /** one step. `cool`: something cool has him; `hot`: his feet are on hot ground (cool wins); neither: he is in the air */
 export function stepHeat(r: HeatRun, dt: number, him: { hot: boolean; cool: boolean; runs: boolean; /** hotter by this much, now (HeatDoor.warmHim) */ adds?: number }, easy: boolean): HeatEvent {
+  const N = r.feel ?? HEAT;
   r.since += dt;
   if (him.cool) {
     const was = r.heat, sat = r.sits > 0;
     r.heat = 0; r.sits = 0; r.sat = 0;
-    if (was < HEAT.hops && !sat) return null;
+    if (was < N.hops && !sat) return null;
     r.since = 0; r.was = was;
     return 'cooled';
   }
@@ -106,20 +111,20 @@ export function stepHeat(r: HeatRun, dt: number, him: { hot: boolean; cool: bool
     // (a jump that came in the same step: he drops back down first, and fans himself then)
     if (!him.hot) return null;
     r.sits -= dt;
-    r.heat = HEAT.up + (1 - HEAT.up) * Math.max(0, r.sits / HEAT.sit);
+    r.heat = N.up + (1 - N.up) * Math.max(0, r.sits / HEAT.sit);
     if (r.sits > 0) return null;
-    r.sits = 0; r.heat = HEAT.up;
+    r.sits = 0; r.heat = N.up;
     return 'up';
   }
   if (!him.hot && !him.adds) return null;
   const was = r.heat;
-  r.heat = Math.min(1, r.heat + (him.adds ?? 0) + (him.hot ? dt / ((him.runs ? HEAT.run : HEAT.stand) * (easy ? HEAT.easy : 1)) : 0));
+  r.heat = Math.min(1, r.heat + (him.adds ?? 0) + (him.hot ? dt / ((him.runs ? N.run : N.stand) * (easy ? HEAT.easy : 1)) : 0));
   // (he sits down on the ground, never in the air)
   if (r.heat >= 1 && him.hot) { r.sits = HEAT.sit; r.sat++; return 'sits'; }
-  return was < HEAT.hops && r.heat >= HEAT.hops ? 'hops' : null;
+  return was < N.hops && r.heat >= N.hops ? 'hops' : null;
 }
 /** the share of his pace he has */
-export const paceOf = (r: HeatRun): number => (r.heat <= HEAT.slow ? 1 : 1 - (1 - HEAT.least) * ((r.heat - HEAT.slow) / (1 - HEAT.slow)));
+export const paceOf = (r: HeatRun): number => { const N = r.feel ?? HEAT; return r.heat <= N.slow ? 1 : 1 - (1 - N.least) * ((r.heat - N.slow) / (1 - N.slow)); };
 
 /** the names of its moments (Say.on): he sat down for the first time; something cool ended it for the first time */
 export const HEAT_MOMENTS = { sat: 'heat:sat', cooled: 'heat:cooled' } as const;

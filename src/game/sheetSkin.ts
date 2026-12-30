@@ -13,7 +13,7 @@ const SKINS: Record<string, Skin> = {
   // (9-6's field: ash lies firm on World 9's rock; its kit and gate are the world's. ART-W6, 12-29, reference/art/w9-coat/ashground.py)
   w9field: { firm: true, veins: true, world: 9, ground: new URL('../assets/w9/ground-ash.webp', import.meta.url).href, kit: new URL('../assets/kits/w9.webp', import.meta.url).href, gate: new URL('../assets/props/gates/w9.webp', import.meta.url).href },
   w9dusk: { firm: true, world: 9, ground: new URL('../assets/w9/ground-ash.webp', import.meta.url).href, kit: new URL('../assets/kits/w9.webp', import.meta.url).href, gate: new URL('../assets/props/gates/w9.webp', import.meta.url).href },
-  w9noon: { firm: true, world: 9, ground: new URL('../assets/w9/ground-ash.webp', import.meta.url).href, kit: new URL('../assets/kits/w9.webp', import.meta.url).href, gate: new URL('../assets/props/gates/w9.webp', import.meta.url).href },
+  w9crust: { firm: true, world: 9, ground: new URL('../assets/w9/ground-ash.webp', import.meta.url).href, kit: new URL('../assets/kits/w9.webp', import.meta.url).href, gate: new URL('../assets/props/gates/w9.webp', import.meta.url).href },
 };
 let worn: Skin | null = null;
 

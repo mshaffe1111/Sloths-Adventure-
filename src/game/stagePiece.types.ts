@@ -110,6 +110,8 @@ export interface PieceHost {
    * a host that has no guide (a test's)
    */
   say?(text: string): void;
+  /** ENG-W9FIRE: he has a heart back, from somebody, at (x, y), as from one he picks up */
+  heart?(x: number, y: number): void;
   /** he has caught a petal of the piece's own, at (x, y): it counts, sounds and shows its number as any petal does. `row` (1, 2, 3 …): it is one of many
    *  that hang in a row, and counts plain: 100, no chain feeds on it or is fed by it; its note is its place in the row. Unset on a test's host */
   petal?(x: number, y: number, row?: number): void;
@@ -123,6 +125,16 @@ export interface PieceHost {
   help?(text: string, o: { key: string; at?: { x: number; y: number }; /** what it is about, by any name: `helped` takes it back */ about?: string; /** before any aside: it does not wait out the time between two lines, and a story card that has been read makes way (a child stuck at the first new thing) */ now?: true }): void;
   /** he has got there: the help about this is done, on the screen or still waiting its turn (late is worse than lost; DIRECT-65). Unset: no guide */
   helped?(about: string): void;
+  /** [ENG-W9FIRE] a finger lies on the glass whose tap or swipe over or under a branch may yet come */
+  readonly pressing?: boolean;
+  /** [ENG-W9FIRE] he is going round a branch a tap flips him on, from the very press on: no fire has him till he is there */
+  readonly turning?: boolean;
+  /** [ENG-W9FIRE] a thumb has pulled him down (pullThumb.ts): he is ducked, or just going to be */
+  readonly pulled?: boolean;
+  /** [ENG-W9FIRE] ... or a finger is on its way down that may yet pull him */
+  readonly pulling?: boolean;
+  /** ENG-W9FIRE: a thumb has asked for a hop since the last step, and he has not begun it yet */
+  readonly ordered?: 'hop' | null;
   /** shake the view (0..1 added to the camera's trauma, which dies away by itself; the player's shake setting scales it) */
   shake(n: number): void;
   /**
@@ -242,6 +254,8 @@ export interface PieceHost {
   // [/ENG-W6HERD]
   /** (ENG-W6LEAF, stick.ts) what his hands say of a thing he holds, read once a step: a thumb on the glass (or jump held), and pulled down or flicked again just now. `mine`: he is on it, and the flick and the pull are the thing's (no second jump, no duck) */
   hands?(mine: boolean): import('./stick.ts').Hands;
+  /** (ENG-W6LEAF) he has been put back and the thumb that is down is still the old one: it does nothing till it lifts (freshThumb.ts), here neither */
+  oldPush?(): boolean;
   /** the view: its left and top AND ITS SIZE in world px (never divide it by the zoom again), and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }
@@ -301,6 +315,18 @@ export interface StagePiece {
   ducks?(): boolean;
   /** he ducks now by himself, thumb or none (7-4's first hanging club: so he has seen how) */
   ducksHim?(): boolean;
+  /** [ENG-W9FIRE] he stands before a step of this piece's: a tap here is a hop */
+  tapHops?(p: { x: number; y: number; grounded?: boolean }): boolean;
+  /** [ENG-W9FIRE] one comes at him, on the side of his branch he is on */
+  /** ENG-W9FIRE: he has turned out of the way of what comes along side `to` of his branch (1: on top), and it has yet to go by: a tap that would bring him back there is kept till it has */
+  keepsHim?(host: PieceHost, to: 1 | -1): boolean;
+  /** ENG-W9FIRE: he is about to come onto a branch, and something comes along its top: a tap is heard already, and he goes under as he comes to it */
+  nearBranch?(host: PieceHost): boolean;
+  comesAt?(host: PieceHost, /** within so long (s); its own measure if not said */ soon?: number): boolean;
+  /** [ENG-W9FIRE] one comes at his head, or will as he lands */
+  wantsDuck?(host: PieceHost): boolean;
+  /** [ENG-W9FIRE] a pull down is as quick here as a flick up (pullThumb.ts) */
+  quickDown?(): boolean;
   /** (ENG-W7HEAD) he rides on it, or is in a hop that ends on it again: no vine he passes is taken */
   carries?(): boolean;
   /** (ENG-W9HEAT) the share (0..1) of his pace this piece leaves him while his feet are on the ground; his jump and his way through the air are his own (pieces/heatPiece.ts) */

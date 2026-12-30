@@ -405,7 +405,8 @@ test('different variants give different layouts, but boss lairs stay as designed
 
 test('random layouts are not stuck in "safe mode": vine-swing stages really have swing vines', () => {
   const vineLevels = levels.filter((l) => l.objectiveType === 'vine_runner' && l.worldIndex * 10 + l.miniIndex > 40);
-  assert.ok(vineLevels.length > 5);
+  // (by name: 9-3 and 9-4 were two of them till their own hand-made levels stood, World 9, 12-28; a level that comes or goes is written down here)
+  assert.deepEqual(vineLevels.map((l) => l.id), ['4-4', '6-7', '8-3', '8-5', '10-6']);
   let withSwing = 0;
   for (const l of vineLevels.slice(0, 12)) {
     setLayoutVariant(777);
