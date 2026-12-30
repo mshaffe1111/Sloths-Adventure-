@@ -42,8 +42,9 @@ function hose(c: C2, line: readonly Pt[], o: { /** how wide his neck is, where h
       const b = bits[q], cos = Math.cos(b.r), e = b.len < 6 ? 3 : 2, /* (in a bend the outer side opens: so much longer is each length, and the next lies over it) */ gape = q + 1 < bits.length ? Math.min(14, Math.abs(Math.sin(bits[q + 1].r - b.r)) * b.w * 0.55) : 0, s = P[`skin${Math.round(Math.min(1, Math.abs(cos) * 1.12) * SKINS)}`]; c.save(); c.translate(b.x, b.y); c.rotate(b.r); if (cos < 0) c.scale(1, -1);
       for (let d = 0; d < b.len - 0.01; ) { const at = (starts[q] + d) % tile, part = Math.min(b.len - d, tile - at), more = Math.min(part + (b.len < 20 ? 1.4 : 0.8) + gape, tile - at); c.drawImage(sheet!, s.x + at * KNOT_PX, s.y, more * KNOT_PX, s.h, d - 0.3, -b.w / 2 + e, more + 0.3, b.w - 2 * e); d += part; } c.restore();
     }
-    // (his two edges last, each one line from end to end: laid with the skin they jumped at every length of it and broke up in the bends, ART-W6. On the inside of a bend an edge that runs back over itself is left out)
-    c.strokeStyle = LINE; c.lineWidth = 2.4; for (const m of [-1, 1]) { c.beginPath(); let px = 0, py = 0, on = false; for (let q = i; q <= k; q++) { const e = q === k, b = bits[e ? k - 1 : q], p = q > i ? bits[q - 1] : b, a = e ? b.r : Math.atan2(Math.sin(b.r) + Math.sin(p.r), Math.cos(b.r) + Math.cos(p.r)), h = (e ? b.w : (b.w + p.w) / 2) / 2 - 1.1, x = b.x + (e ? Math.cos(b.r) * b.len : 0) - Math.sin(a) * h * m, y = b.y + (e ? Math.sin(b.r) * b.len : 0) + Math.cos(a) * h * m; if (!on) { c.moveTo(x, y); on = true; } else if ((x - px) * Math.cos(p.r) + (y - py) * Math.sin(p.r) < 0.2) continue; else c.lineTo(x, y); px = x; py = y; } c.stroke(); }
+    // (his two edges last, each one line from end to end: laid with the skin they jumped at every length of it and broke up in the bends, ART-W6. On the inside of a bend an edge that runs back over itself is left out, and where he doubles back so close that it would lie on his own skin it is not drawn)
+    const within = (x: number, y: number, r: number) => { for (let q = i; q < k; q++) { const b = bits[q], C = Math.cos(b.r), S = Math.sin(b.r), u = Math.max(0, Math.min(b.len, (x - b.x) * C + (y - b.y) * S)); if (Math.hypot(x - b.x - C * u, y - b.y - S * u) < r) return true; } return false; };
+    c.strokeStyle = LINE; c.lineWidth = 2.4; for (const m of [-1, 1]) { c.beginPath(); let px = 0, py = 0, on = false; for (let q = i; q <= k; q++) { const e = q === k, b = bits[e ? k - 1 : q], p = q > i ? bits[q - 1] : b, a = e ? b.r : Math.atan2(Math.sin(b.r) + Math.sin(p.r), Math.cos(b.r) + Math.cos(p.r)), h = (e ? b.w : (b.w + p.w) / 2) / 2 - 1.1, x = b.x + (e ? Math.cos(b.r) * b.len : 0) - Math.sin(a) * h * m, y = b.y + (e ? Math.sin(b.r) * b.len : 0) + Math.cos(a) * h * m; if (within(x, y, h - 2.6)) { on = false; continue; } if (!on) { c.moveTo(x, y); on = true; } else if ((x - px) * Math.cos(p.r) + (y - py) * Math.sin(p.r) < 0.2) continue; else c.lineTo(x, y); px = x; py = y; } c.stroke(); }
   };
   // (in lengths of a hand's breadth; his neck is one, however it widens, and a ring is one)
   for (let i = 0; i < bits.length; ) { let k = i, n = 0, left = 0; for (let q = i; q < bits.length; q++) left += bits[q].len; while (k < bits.length && (o.ring || n < 110 || left - n < 90)) n += bits[k++].len; lay(i, k, k === bits.length); i = k; }
@@ -74,15 +75,29 @@ function alive(line: readonly Pt[], t: number, calm: number, held: number): Pt[]
     for (let k = 1; k <= n; k++) { const f = k / n, e = Math.sin(Math.PI * f), wave = amp * e * Math.sin((at + f * len) / 25 - t * 1.9); out.push(k === n ? b : { x: a.x + (b.x - a.x) * f + nx * wave, y: a.y + (b.y - a.y) * f + ny * wave + sag * e }); } at += len;
   } return out;
 }
+/** the shortest way from `s`, going `e`, to `z`, going `w`, that never turns closer than BOW: an arc, a straight, an arc. Of two as good he takes the one that hangs below his head */
+const BOW = 31;
+export function bowed(s: Pt, e: Pt, z: Pt, w: Pt, f: 1 | -1): Pt[] | null {
+  const turn = 2 * Math.PI, span = (a: number, b: number, side: number) => { const d = ((b - a) * side) % turn; const v = d < 0 ? d + turn : d; return v > turn - 1e-3 ? 0 : v; }, a0 = Math.atan2(e.y, e.x), a1 = Math.atan2(w.y, w.x); let best: { long: number; way: Pt[] } | null = null;
+  for (const m of [1, -1]) for (const n of [1, -1]) {
+    // (m, n: 1 turns with the clock on the screen; the middles of the two arcs, and the straight that touches both)
+    const A = { x: s.x - Math.sin(a0) * BOW * m, y: s.y + Math.cos(a0) * BOW * m }, B = { x: z.x - Math.sin(a1) * BOW * n, y: z.y + Math.cos(a1) * BOW * n }, D = Math.hypot(B.x - A.x, B.y - A.y), t = Math.atan2(B.y - A.y, B.x - A.x); if (m !== n && D < 2 * BOW) continue;
+    const h = m === n ? t : t + m * Math.asin((2 * BOW) / D), straight = m === n ? D : Math.sqrt(D * D - 4 * BOW * BOW), u = span(a0, h, m), v = span(h, a1, n), long = (u + v) * BOW + straight + (n === -f ? 0 : 46); if (best && best.long <= long) continue;
+    const way: Pt[] = [], arc = (C: Pt, from: number, by: number, side: number) => { const steps = Math.ceil(by / 0.17); for (let i = 1; i <= steps; i++) { const a = from + (side * by * i) / steps; way.push({ x: C.x + Math.sin(a) * BOW * side, y: C.y - Math.cos(a) * BOW * side }); } };
+    arc(A, a0, u, m); const o = way.at(-1) ?? s, c = Math.ceil(straight / 9); for (let i = 1; i <= c; i++) way.push({ x: o.x + (Math.cos(h) * straight * i) / c, y: o.y + (Math.sin(h) * straight * i) / c }); arc(B, h, v, n); best = { long, way };
+  }
+  return best && best.long < Math.hypot(z.x - s.x, z.y - s.y) + 330 ? best.way : null;
+}
 /** his line, and at its end his neck: one bow from the way he comes into the way he holds his head, never tighter than he is thick */
 function necked(v: KnotView, q: Pose, t: number): Pt[] {
   const w = v.pts, all = smoothed([...w.slice(0, -1), q.at], (i) => (v.bears && i < 5 ? TAUT : ROUND)), line = alive(all, t, v.head === 'gk' || v.head === 'looks' || v.head === 'bliss' ? 5 : 3.4, v.bears ? w[3].x + 1 : -Infinity);
   // (the last of it is his neck's)
   let cut = 0; const shorter = (need: number) => { while (line.length > 3 && cut < need) { const a = line[line.length - 2], b = line[line.length - 1]; cut += Math.hypot(b.x - a.x, b.y - a.y); line.pop(); } }, comes = () => { const s = line.at(-1)!, b = line[line.length - 2], m = Math.max(0.1, Math.hypot(s.x - b.x, s.y - b.y)); return { x: (s.x - b.x) / m, y: (s.y - b.y) / m }; };
-  shorter(84); let e = comes(); const back = e.x * q.way.x + e.y * q.way.y < -0.2; if (back) { shorter(128); e = comes(); } const s = line.at(-1)!, d = Math.hypot(q.at.x - s.x, q.at.y - s.y), H = back ? Math.max(58, d * 0.52) : Math.min(46, d * 0.42);
-  // (he has to turn round: he swings out to the side he comes from under his head, so far that the bow is as wide as he is thick)
-  const nx = -e.y, ny = e.x, by = -(q.way.x * nx + q.way.y * ny), out = back ? Math.sign(by || 1) * Math.max(0, 46 - Math.abs((q.at.x - s.x) * nx + (q.at.y - s.y) * ny + by * H)) : 0;
-  const p1 = { x: s.x + e.x * H + nx * out, y: s.y + e.y * H + ny * out }, p2 = { x: q.at.x - q.way.x * H + nx * out, y: q.at.y - q.way.y * H + ny * out }; for (let i = 1; i <= 20; i++) { const u = i / 20, o = 1 - u; line.push({ x: o ** 3 * s.x + 3 * o * o * u * p1.x + 3 * o * u * u * p2.x + u ** 3 * q.at.x, y: o ** 3 * s.y + 3 * o * o * u * p1.y + 3 * o * u * u * p2.y + u ** 3 * q.at.y }); } return line;
+  shorter(84); let e = comes(); const on = line.at(-1)!, back = e.x * q.way.x + e.y * q.way.y < -0.2 || (q.at.x - on.x) * q.way.x + (q.at.y - on.y) * q.way.y < 0; if (back) { shorter(v.weave ? 96 : 150); e = comes(); } const s = line.at(-1)!;
+  // (he has to turn round: he swings out and comes back under his head in arcs)
+  if (back) { const bow = bowed(s, e, q.at, q.way, q.f); if (bow) { line.push(...bow); return line; } }
+  const d = Math.hypot(q.at.x - s.x, q.at.y - s.y), H = Math.min(back ? 90 : 46, d * (back ? 0.52 : 0.42));
+  const p1 = { x: s.x + e.x * H, y: s.y + e.y * H }, p2 = { x: q.at.x - q.way.x * H, y: q.at.y - q.way.y * H }; for (let i = 1; i <= 20; i++) { const u = i / 20, o = 1 - u; line.push({ x: o ** 3 * s.x + 3 * o * o * u * p1.x + 3 * o * u * u * p2.x + u ** 3 * q.at.x, y: o ** 3 * s.y + 3 * o * o * u * p1.y + 3 * o * u * u * p2.y + u ** 3 * q.at.y }); } return line;
 }
 /** the General's iron on him: one closed band across his neck (tools/art/iron/band.py) */
 function collar(c: C2, q: Pose) { const p = P.near, k = (P[q.face].wide! + 1.5) / 44; c.save(); c.translate(q.at.x + q.way.x, q.at.y + q.way.y); c.rotate(Math.atan2(q.way.y, q.way.x) + Math.PI / 2); c.scale(k, 1); c.drawImage(sheet!, p.x, p.y, p.w, p.h, -p.w / KNOT_PX / 2, -p.h / KNOT_PX / 2, p.w / KNOT_PX, p.h / KNOT_PX); c.restore(); }
