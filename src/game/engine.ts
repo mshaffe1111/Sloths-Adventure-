@@ -1108,7 +1108,7 @@ export class GameEngine {
       e.camFocus = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
     },
     frame: (b) => {
-      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.close ? { close: b.close } : {}), ...(b.far ? { far: true as const } : {}), ...(b.band ? { band: b.band } : {}), ...(b.still ? { still: b.still } : {}), ...(b.rate ? { rate: b.rate } : {}), ...(b.step ? { step: b.step } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
+      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.close ? { close: b.close } : {}), ...(b.far ? { far: true as const } : {}), ...(b.band ? { band: b.band } : {}), ...(b.still ? { still: b.still } : {}), ...(b.rate ? { rate: b.rate } : {}), ...(b.step ? { step: b.step } : {}), ...(b.low ? { low: true as const } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
     },
     clear: () => {
       e.camClear = true;
@@ -1135,11 +1135,11 @@ export class GameEngine {
     petal: (x, y, row) => e.pickedSmall('flower', x, y, row),
     picks: (c) => { if (c.collected) return; c.collected = true; delete c.held; e.player.fruitsCollected++; e.runScore += 100; recorder.event('pickup', `${c.type} ${Math.round(c.x)}`); },
     // [ENG-W5F: the golden orchid posts' three words, pieces/darePiece.ts]
-    tip: (key, text, seconds, o) => {
+    tip: (key, text, seconds) => {
       const id = e.currentStage.config.id;
       if (e.arriving || tipHeard(id, key)) return;
       markTipHeard(id, key);
-      e.guide(text, seconds, o?.must ? WARN_LINE : o?.teach ? TEACH_LINE : undefined); // [ENG-W5H]
+      e.guide(text, seconds);
     },
     passTip: (text) => e.callbacks.onGuide?.(text, 0, true),
     hush: () => e.clearGuide(), // (ENG-W6STROKE)
@@ -9326,8 +9326,8 @@ export class GameEngine {
     if (this.camFocused) {
       const held = opens ? this.camera.y : Math.max(y0 - (this.camFrame?.step ?? CAM_RISE_STEP), Math.min(y0 + (this.camFrame?.step ?? CAM_RISE_STEP), this.camera.y));
       const me = focusHero(p.x, p.y);
-      // (a view that stands still by its own box, sideways too: he has only to be whole in it)
-      this.camera.y = Math.max(me.y1 - vh * (this.camFrame?.still === 'both' ? 1 : AHEAD.heroPad.b), Math.min(me.y0 - (this.camFrame?.still === 'both' ? 0 : band), held));
+      // (a view that stands still by its own box, sideways too: he has only to be whole in it; at its foot too, where the box says `low`)
+      this.camera.y = Math.max(me.y1 - vh * (this.camFrame?.low ? 1 : AHEAD.heroPad.b), Math.min(me.y0 - (this.camFrame?.still === 'both' ? 0 : band), held));
       if (!fb && Math.abs(this.camera.y - this.camera.targetY) < 1) this.camFocused = false;
     }
 
@@ -13846,7 +13846,7 @@ export class GameEngine {
     // (Dot is away on this level: only its own lines, by their speakers, and the locked exit's; ENG-W6LIGHTS)
     // (nothing is said over the whole climb: ENG-W6STROKE)
     if (this.stroke && this.stroke.back >= 0) return;
-    if (this.ownWords && !ownSaid(o)) return; // (ENG-W6MUD: ownWords.ts)
+    if (this.ownWords && !ownSaid(o, text)) return; // (ENG-W6MUD: ownWords.ts)
     if (dotOffBy(this.currentStage, this.player.x) && !o?.lock && !(o?.who && o.who !== 'Dot')) return;
     // (the recorder's `dot` moment is logged when she has shown it, takeShown)
     // (the tips just marked sent are kept on the phone once this line has been shown: tipMemory.ts)

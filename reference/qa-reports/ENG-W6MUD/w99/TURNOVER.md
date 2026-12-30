@@ -17,12 +17,29 @@
 7. Easy's word for the stick, above.
 What the stick changed around it: every wall and low roof goes up to SKY (y 220), and over every door that falls shut stands a wall: he got over them. Off hot ground nobody hops: he yelps.
 
-## The join (9-9 into World 9's list): in one commit
-1. `export const LEVEL_99: DirectLevel = { id: '9-9', layouts: [{ normal, easy }] }` in level99.ts, from the PAINTED layout (level99() is gray: ART-W6 first), and into `src/game/direct/world9.ts`, as LEVEL_98.
-2. The words: `python3 reference/design/v2/w9-words/place99.py` (t-w8-pitch-1, 1c970ddaf567b21cccc94dc10c70e754168206f2), run at the root in that same commit. Its two guesses to look at: kind 'sprint', `untimed: true`.
-3. Dot's and Flicker's four lines (way.9-9) stay before the first thing lies there (x 330).
-4. Shared files of mine that others touch as well: touchGestures.ts, inputEngine.ts, engine.ts (1 line beside `inCover`), TouchController.tsx, touchRig.ts, stagePiece.types.ts.
-5. Then the gates that only know listed levels: drawcheck, clipcheck, paintcheck, seedlist; 9-1's own stick in the place of `drawThing('stick')`.
+## Where it stands (Wed 12-30, 2:42 PM ET)
+The hash that goes into the one join for 0.10.31: b7a42592a46edabc4077d6514b99be4c0eb2fdf8 (painted, in its place in World 9, on the frozen 0.10.30). LEVEL_99 is in `src/game/direct/level99Paint.ts`; the rooms in `level99.ts`.
+
+### After SCOUT-W7's two plays of the painted level (reference/qa-reports/9-9-COLD/README.md, t-w7-scout), by the lead's word
+1. **The last door**: one tap gives the page back, he steps up, a breath, he knocks (Visit.auto). Who does nothing is told: 4 s with the page, 3 s without. The sock stays on his near side.
+2. **Only the level's own words** (`ownWords.ts`, StagePiece.ownWords): none of the game's general lines in 9-9, whatever part of the code says them. At a shut gate: what the holes want, then which thing is missing, by name, anew after each thing that goes in.
+3. **The rope**: both hands full, only a thumb held up for half a second takes it, never a hop. (By place it could not be told apart: the wall ends 3 px from the rope.)
+4. **Holes**: within 60 px, whichever way he looks. From the pipe's end he bends down to the box (HANDS2.stoops).
+5. **Hints are help** (host.help), never host.tip: a tip is not said on Normal at all.
+6. **Flicker rides on the strap** (`fireflies: {}`): who is not in the picture is not heard (speaker.ts).
+7. **The quiet room** has the one named row in the pace test (RESTS, tools/inspect/wayPace.ts): 5.8 s of 6.
+
+### Learned, for the next builder
+- **Sent is not heard.** A test at onGuide saw every hint go out; on the page Normal never said one. Ask `engineGuideLine` and `helpAllows` too, and listen once in the real game, on Normal.
+- **Test where the thumb ends up**, not where you would stand: everybody who runs right hops from the wall.
+- **A clock that a hop starts anew never runs out** for a child, who hops.
+- **Run the law of no dead ends after every change of a rule**, however small: it found 14 starts stuck for good after a two-line change to the rope.
+- **Play the hands late as well**: the child stood on the pipe for ever in 1 of 40 plays with a quick page, in 4 of 40 with his thumb felt 0.1 s late.
+- **A level laid by hand must be on four lists nobody tells you of**: tools/inspect/wayHands.ts, tools/inspect/wayMovers.ts, zones.test.ts (its own kind), levelCheck.ts (a view of its ways).
+
+### Proposed building rules (the lead decides)
+- A line a level says is tested as HEARD, on Normal and on Easy, by the setting's own filter, and once in the real game. (It could be a check: every text a piece sends, through helpAllows.)
+- At every place where nothing opens, standing still for 15 s brings a true word, and hopping there does not put it off.
 
 ## Known, and left as it is
 - Draw count of my own on the gray page (not the gate): at most 281 drawImage in a frame (limit 400), 2 gradients (limit 2), no shadow, no readback, only source-over and lighter.

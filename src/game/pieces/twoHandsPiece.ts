@@ -117,7 +117,7 @@ export class TwoHandsPiece implements StagePiece {
     for (let k = 0; k < this.glow.length; k++) this.glow[k] = Math.max(0, this.glow[k] - dt * 1.4);
     { const h = this.row.hot, x = host.player.x; if (h) this.it.hotSide = this.tools.side || (x < (h.x0 + h.x1) / 2 ? -1 : 1); }
     for (const e of this.it.step(dt, this.him(host))) this.tell(e);
-    this.wishes(dt, host); this.hints(dt, host); this.gates(dt, host); this.sights(dt, host);
+    this.wishes(dt, host); this.hints(dt, host); this.gates(dt, host); this.hotFloor(dt, host); this.sights(dt, host);
     this.creak(dt, host);
     this.work(dt, host);
     const p = host.player, B = this.row.sees;
@@ -156,19 +156,30 @@ export class TwoHandsPiece implements StagePiece {
     });
   }
   /** AT A SHUT GATE, among its holes: what they want; and then which thing is missing, by its name (the lead, 12-30: a shut gate said nothing, or "Flick up"). A thing that goes in begins it anew */
-  private readonly gateT: Array<{ t: number; n: number; named: boolean }> = [];
+  private readonly gateT: Array<{ t: number; n: number; said: number }> = [];
   private gates(dt: number, host: PieceHost) {
-    const R = this.row, p = host.player;
+    const R = this.row, p = host.player, H = HANDS2;
     R.doors.forEach((d, k) => {
       if (d.behind || !d.by.length) return;
-      const g = (this.gateT[k] ??= { t: 0, n: 0, named: false }), miss = d.by.filter((n) => this.it.filled(n) < 0), about = `gate:${Math.round(d.x)}`;
-      if (!miss.length || this.it.open(k)) { if (g.t >= HANDS2.gate) host.helped?.(about); g.t = 0; g.n = d.by.length; return; }
-      const got = d.by.length - miss.length; if (got !== g.n) { if (g.t >= HANDS2.gate) host.helped?.(about); g.n = got; g.t = 0; }
-      if (p.x > d.x || p.x < Math.min(...d.by.map((n) => R.shapes[n].x).filter((x) => x > d.x - 460), d.x) - 90 || p.y > d.floor + 6 || p.y < d.floor - 200 || p.climbing) return;
+      const g = (this.gateT[k] ??= { t: 0, n: 0, said: 0 }), miss = d.by.filter((n) => this.it.filled(n) < 0), about = `gate:${Math.round(d.x)}`, got = d.by.length - miss.length;
+      if (got !== g.n) { host.helped?.(about); Object.assign(g, { t: 0, n: got, said: 0 }); }
+      if (!miss.length || p.x > d.x || p.x < Math.min(...d.by.map((n) => R.shapes[n].x).filter((x) => x > d.x - 460), d.x) - 90 || p.y > d.floor + 6 || p.y < d.floor - 200 || p.climbing) return;
       const was = g.t; g.t += dt;
-      if (was < HANDS2.gate && g.t >= HANDS2.gate && !this.shared.holes) { this.shared.holes = true; host.help?.(GATE_SAYS, { key: `${about}:holes`, about, now: true }); }
-      if (g.t >= HANDS2.gate + HANDS2.name && !g.named) { g.named = true; host.help?.(gateNames(miss.map((n) => R.shapes[n].kind), this.it.held.map((i) => this.it.things[i].kind)), { key: `${about}:name`, about, now: true }); }
+      if (was < H.gate && g.t >= H.gate && !this.shared.holes) { this.shared.holes = true; g.t = H.gate; host.help?.(GATE_SAYS, { key: `${about}:holes`, about, now: true }); }
+      if (g.said < H.times && g.t >= (this.shared.holes && got ? H.name : H.gate + H.name) + g.said * H.repeat) { g.said++; host.help?.(gateNames(miss.map((n) => R.shapes[n].kind), this.it.held.map((i) => this.it.things[i].kind)), { key: `${about}:name:${got}:${g.said}`, about, now: true }); }
     });
+  }
+  /** BEFORE THE HOT FLOOR WITHOUT THE SOCK: sent back twice, or some time there and no way on: it is said what gets over */
+  private hotT = 0; private backs = 0; private was = false; private hotSaid = 0;
+  private hotFloor(dt: number, host: PieceHost) {
+    const h = this.row.hot, p = host.player; if (!h) return;
+    const back = this.tools.sits > 0 || this.tools.trots; if (back && !this.was) this.backs++; this.was = back;
+    if (this.tools.has('sock') || p.x > h.x1 - 60) { if (this.hotSaid && this.hotT > 0) host.helped?.('hot'); this.hotT = this.backs = 0; return; }
+    if (!back && (p.x < h.x0 - 150 || Math.abs(p.y - h.floor) > 200)) return;
+    // (a gate still shut between him and it: first things first; SCOUT-W7 heard it at the double gate)
+    if (this.row.doors.some((d, k) => d.x > p.x && d.x < h.x0 && !this.it.open(k))) return;
+    this.hotT += dt;
+    if (this.hotSaid < HANDS2.times && !back && (this.backs >= HANDS2.sentBack || this.hotT >= HANDS2.hotFor)) { this.hotSaid++; this.hotT = this.hotSaid * -10; this.backs = 0; host.help?.(HOT_SAYS, { key: `hot:${h.x0}:${this.hotSaid}`, about: 'hot', now: true }); }
   }
   /** what is said once in the whole level, whichever room (HoardsPiece) */
   shared: { holes: boolean } = { holes: false };
@@ -218,15 +229,22 @@ export class TwoHandsPiece implements StagePiece {
   tapSlides(host: PieceHost) { const k = this.it.near(this.him(host)); return this.it.held.length > 0 || (k >= 0 && this.it.filled(k) >= 0); }
   noLeaf() { return this.tools.noLeaf; }
   /** (on his stick, his thumb left up, he goes by a rope and does not take it: with a thing in each hand one would fall. From the ground, up at a rope is up the rope, as ever.
-   *  And with both hands full the rope he let down is taken only by a wish: a hop from right under it, or his thumb held up beside it. SCOUT-W7, 12-30: every hop beside it cost him a thing, six in 14 s) */
+   *  And with both hands full the rope he let down is taken only by a wish: his thumb held up at it (HANDS2.wish), never by a hop. SCOUT-W7, 12-30: every hop there cost him a thing, six in 14 s) */
   carries(host?: PieceHost) {
     if (this.tools.bounce > 0 || this.tools.aims) return true;
     const p = host?.player; if (!p || p.climbing || this.it.held.length < 2) return false;
-    return !!this.row.ropes?.some((r) => Math.abs(p.x - r.x) < 80) && !this.row.ropes.some((r) => (Math.abs(r.x - p.x) < 80 && (Math.abs(this.offAt - r.x) <= (this.it.held.some((i) => this.it.things[i].kind === 'stick') ? HANDS2.under1 : HANDS2.under2) || this.upT >= HANDS2.wish || (p.grounded && !!host?.upPush && !host.upHeld /* (a flick begins with both) */))));
+return this.byRope(p.x, 80) && !(this.upT >= HANDS2.wish || (p.grounded && !!host?.upPush && !host.upHeld /* (a flick begins with both) */));
   }
-  /** where he last left the ground; how long his thumb has been held up beside a rope (s) */
-  private offAt = 0; private upT = 0;
-  private wishes(dt: number, host: PieceHost) { const p = host.player; if (p.grounded) this.offAt = p.x; this.upT = (host.upHeld || host.upPush) && this.row.ropes?.some((r) => Math.abs(p.x - r.x) < 40) ? this.upT + dt : 0; }
+  private byRope(x: number, near: number) { return !!this.row.ropes?.some((r, k) => Math.abs(x - r.x) < near && !this.ropes[k]?.off); }
+  /** how long his thumb has been held up at a rope (s); the hops there with both hands full that took him nowhere */
+  private upT = 0; private vain = 0; private air = false; private from = 0;
+  private wishes(dt: number, host: PieceHost) {
+    const p = host.player, at = this.byRope(p.x, 40); this.upT = (host.upHeld || host.upPush) && at ? this.upT + dt : 0;
+    // (hop after hop at the rope, both hands full and no stick in them: how it is done)
+    if (this.air && p.grounded && at && this.it.held.length > 1 && !this.it.held.some((i) => this.it.things[i].kind === 'stick') && Math.abs(p.y - this.from) < 6 && ++this.vain === HANDS2.vain) host.help?.(ROPE_SAYS, { key: `rope:${this.row.from ?? 0}`, about: 'rope', now: true });
+    if (p.climbing) { if (this.vain >= HANDS2.vain) host.helped?.('rope'); this.vain = -99; }
+    if (p.grounded) this.from = p.y; this.air = !p.grounded && !p.climbing;
+  }
   stops() { return this.limp0; }
   /** (sat down on the hot floor, or trotting back: his thumb does nothing, no hop either) */
   holdsHim() { return this.tools.sits > 0 || this.tools.trots; }
@@ -347,6 +365,8 @@ export class TwoHandsPiece implements StagePiece {
 }
 /** SEVERAL HOARDS IN ONE LEVEL, one after the other (HoardRow.from): each its own things and its own hands. He is in the last one he has come to, and only that one hears his tap and holds the view */
 export const GATE_SAYS = 'Each hole wants its own thing.';
+export const HOT_SAYS = 'Too hot! Only the sock gets over.';
+export const ROPE_SAYS = 'Hold your thumb up to climb.';
 /** what is missing at a gate, by name; and one he has in his hand: that it goes in there */
 export const gateNames = (miss: readonly ThingKind[], held: readonly ThingKind[]): string => {
   const has = miss.find((k) => held.includes(k)); if (has) return `The ${has} fits here. Tap!`;

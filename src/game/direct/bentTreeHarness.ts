@@ -98,7 +98,7 @@ function lowerTrees(x: number, floor: number): Half {
   return {
     rows: all,
     ground: [{ x0: 0, x1: rows[0].ledge!.x1, y: floor }, ...S.map((q) => ({ x0: q.x0, x1: q.x1, y: floor - q.h, thin: q.h })), { x0: x - 470, x1: x - 350, y: floor - 168, thin: 168 }, ...ledges(rows.slice(1)), ...walk(W.x - 96, P + LEDGE.front, W.floor, [[380, 330, 84], [450, 190, 168]]), ...ledges([last])],
-    flags: [...all.filter((q) => q.flag && !q.pinned).slice(1).map((q) => ({ x: q.x + 48, floor: q.floor })), { x: W.x + 90, floor: W.floor }],
+    flags: [{ x: x - 240, floor }, /* (the first walk's end) */ ...all.filter((q) => q.flag && !q.pinned).slice(1).map((q) => ({ x: q.x + 48, floor: q.floor })), { x: W.x + 90, floor: W.floor }],
   };
 }
 /** close to the sleeper: from where the cough of the mouth `m` sets him down */
@@ -117,14 +117,14 @@ function upperTrees(m: { x: number; y: number }): Half {
   up.land = W;
   // WALK 3: the one of smoke goes ahead of him, up and down; on the crest it stands and looks out, where the far mountain smokes as the one inside snores; and it sits down at its table. There stands the still tree: none at all
   const [still, ...rest] = laid(W.x + 3500, W.floor, { breath: 'row', still: { table: 215 }, flag: true, back: 100, front: 445 } as Partial<BentTreeRow>, [
-    { dx: 165, up: 260, breath: true, back: 80 }, { dx: 330, up: 455, breath: true, back: 96 }, { dx: 165, up: 260, breath: true, back: 118, bed: true }, { dx: 310, up: 450, breath: true, back: 118 }, // it breathes again: the wind; near; somebody's bed: softly, and then wait for the wind; and the last mouth
+    { dx: 165, up: 260, breath: true, back: 80 }, { dx: 330, up: 455, breath: true, back: 96, flag: true }, { dx: 165, up: 260, breath: true, back: 118, bed: true }, { dx: 310, up: 450, breath: true, back: 118 }, // it breathes again: the wind; near; somebody's bed: softly, and then wait for the wind; and the last mouth
   ]), e = rest[rest.length - 1];
   e.mouth = { x: e.x + LEVEL.mouth.dx, y: e.floor - LEVEL.mouth.up, light: true };
   const all = [...rows, still, ...rest];
   return {
     rows: all,
     ground: [...ledges(rows), ...walk(W.x - 100, still.x + 445, W.floor, [[400, 220, 84], [780, 200, 84], [980, 200, 168], [1420, 210, 84], [1880, 200, 84], [2080, 200, 168], [2280, 200, 168], [2480, 200, 84], [3000, 190, 84]]), ...ledges(rest)],
-    flags: [...all.filter((q) => q.flag && !q.still).map((q) => ({ x: q.x + 48, floor: q.floor })), { x: W.x + 60, floor: W.floor }, { x: still.x - 130, floor: still.floor }],
+    flags: [...all.filter((q) => q.flag && !q.still).map((q) => ({ x: q.x + 48, floor: q.floor })), { x: W.x + 60, floor: W.floor }, { x: W.x + 1190, floor: W.floor }, /* (long before the crest: no word stands in the look from there) */ { x: still.x - 130, floor: still.floor }],
   };
 }
 /** the crest of the third walk, from where he lands: the middle of its top */
@@ -136,7 +136,7 @@ export function wholeLevel(): Half {
   const low = lowerTrees(2100, 12800), m = low.rows[low.rows.length - 1].mouth!;
   m.cough = { x: m.x + 66, y: m.y - 820 };
   const up = upperTrees(m);
-  return { rows: [...low.rows, ...up.rows], ground: [...low.ground, ...up.ground], flags: [...low.flags, ...up.flags] };
+  return { rows: [...low.rows, ...up.rows], ground: [...low.ground, ...up.ground], /* in the order he meets them (flagsMet): up, and on every walk to the right */ flags: [...low.flags, ...up.flags].sort((a, b) => b.floor - a.floor || a.x - b.x) };
 }
 /**
  * THE PETALS: each lies where a good shot comes to its end, at the brow of the next tree's leaves. So it shows him no curve before he has tried, and praises him as he gets there (however he does: whoever is on the
@@ -153,7 +153,7 @@ export function bentToyLayout(_s: Setting, way: string = 'level'): DirectLayout 
   if (way === 'whole') {
     const W = wholeLevel(), first = W.rows[0], e = W.rows[W.rows.length - 1], width = e.mouth!.x + 700;
     return {
-      width, height: first.floor + 500, spawn: { x: 260, floor: first.floor }, exit: { x: width - 60, floor: e.floor }, gray: true, endsSelf: true,
+      width, height: first.floor + 500, spawn: { x: 260, floor: first.floor }, exit: { x: width - 60, floor: e.floor }, gray: true, endsSelf: true, flagsMet: true, /* (his way winds up over itself: by x the flags higher up, further left, were never his) */
       beats: [{ name: 'vent riding, whole', x0: 0, x1: width, floors: [...W.ground, { x0: width - 160, x1: width, y: e.floor, thin: 44 }].map((q) => ({ ...q, style: 'moss_stone' as const })), flags: W.flags, petals: bentPetals(W), bentTrees: W.rows }],
     };
   }

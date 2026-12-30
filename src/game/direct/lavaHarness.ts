@@ -62,6 +62,8 @@ export function lastWall95(x = 0, y = 0): FlipRow {
 export const HUNG_95 = 'It wants your step!';
 /** ... and to who has only a step below him left to turn: a flick goes slantwise down as it goes up */
 export const SLANT_95 = 'Flick down and across. He hops down!';
+/** ... as the first red step shivers under him; and at the first wall over lava, for the road and the wall before it are free (the lead, 12-30) */
+export const LETS_95 = "It won't hold you long. Keep hopping!", COSTS_95 = 'From here, a fall costs a heart.';
 const LEAD_95 = { after: 2, say: 'It hops after you. Lead it down there.', still: true } as const;
 export const wall95 = (k: Wall95): FlipRow => {
   const r0 = wallOf(WALLS95[k], 0, 0), r: FlipRow = r0.boulder === undefined ? r0 : { ...r0, hung: HUNG_95 };

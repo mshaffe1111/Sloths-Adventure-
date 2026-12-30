@@ -177,8 +177,7 @@ export interface PieceHost {
   addRope?(r: Omit<Rope, 'id'>): Rope;
   // [ENG-W5F: the golden orchid posts, pieces/darePiece.ts]
   /** Dot's first-time line (`key` remembers it: once a stage), as World 5's own pieces say theirs (w5Play.ts W5Host.tip) */
-  /** (ENG-W5H) `teach`: a lesson: it does not wait out Tips' 30 s between two lines; `must`: he cannot get on without it: at once, on every help setting */
-  tip?(key: string, text: string, seconds: number, o?: { teach?: true; must?: true }): void;
+  tip?(key: string, text: string, seconds: number): void;
   /** this line's moment has passed (he has done what it says): off the screen, up or still waiting */
   passTip?(text: string): void;
   /** no line now: what is up or waiting goes (an ending that is to be looked at) */
@@ -287,6 +286,8 @@ export interface FocusBox {
   rate?: number;
   /** (ENG-STEPFOOT) `frame` only: the view may go this far up or down in one frame for it (px; unset: engine.ts CAM_RISE_STEP), where he himself goes up far faster than a jump */
   step?: number;
+  /** (ENG-STEPFOOT) `frame` only, with `still` 'both': he may go down to the very foot of the picture, where he is else kept above the clear view's foot (cameraFollow.ts AHEAD.heroPad): a tree bent down there must not push the view after him */
+  low?: true;
 }
 
 /**

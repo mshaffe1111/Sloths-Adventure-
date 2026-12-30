@@ -49,14 +49,24 @@ function stamp(g: G, n: Name, x: number, y: number, u = 0, du?: number, dv?: num
 /** which of the cold ones stands here: always the same one at one place */
 const pick = (x: number, y: number): 0 | 1 | 2 => (Math.abs(Math.round(x / 64) * 7 + Math.round(y / 72) * 5) % 3) as 0 | 1 | 2;
 
+/** ITS LAST SECOND (the lead, 12-30): the glow beats, three times in all (never faster), and it runs down in drops, more and more of them */
+function paintGoing(g: G, sag: number, u: number): void {
+  const a = g.globalAlpha, beat = 0.5 - 0.5 * Math.cos(u * 6 * Math.PI);
+  g.globalAlpha = a * (0.25 + 0.65 * beat); g.fillStyle = '#fff6c4';
+  g.beginPath(); g.ellipse(0, 5 + sag * 0.8, 44, 7.5, 0, 0, 7); g.fill();
+  g.globalAlpha = a; g.lineWidth = 2; g.strokeStyle = '#a5360f'; g.fillStyle = '#ffb02e';
+  for (let i = 0; i < 5; i++) { const q = u * 2.4 - i * 0.32, d = q - Math.floor(q); if (q <= 0) continue; const x = [-26, 18, -6, 34, -38][i], y = 26 + sag * 0.5 + 62 * d * d, r = 5.5 - 2.5 * d; g.globalAlpha = a * (1 - d * d); g.beginPath(); g.moveTo(x, y - r * 2.4); g.quadraticCurveTo(x + r * 1.5, y, x, y + r); g.quadraticCurveTo(x - r * 1.5, y, x, y - r * 2.4); g.fill(); g.stroke(); }
+  g.globalAlpha = a;
+}
 /** a step, its top's middle at 0, 0. `hot` 0..1 how far it has given under him; `green` 0..1: it turns no more; `since` it last turned (s) */
-export function paintStep95(g: G, x: number, y: number, red: boolean, hot: number, since: number, t: number, green: number, /** a foot under it: it holds him, whatever its color */ root: boolean): void {
+export function paintStep95(g: G, x: number, y: number, red: boolean, hot: number, since: number, t: number, green: number, /** a foot under it: it holds him, whatever its color */ root: boolean, /** 0..1: its last second under him */ warn = 0): void {
   if (root && !red) stamp(g, 'root', -38, 20);
   if (red) {
-    const f = `hot${Math.floor(t * 5) % 4}` as Name, sag = hot * 13, b = 1 + 0.05 * Math.sin(t * 3);
+    const f = `hot${Math.floor(t * 5) % 4}` as Name, sag = hot * 5 + warn * 7 /* (flipStep.ts sagOf) */, b = 1 + 0.05 * Math.sin(t * 3);
     if (sag < 0.5) { g.save(); g.scale(1, b); stamp(g, f, -59, -16); g.restore(); }
     // (it sags in its middle under him: slices, each leaning as the line does there)
     else for (let i = 0, N = 24, w = 118 / N; i < N; i++) { const at = (q: number) => sag * Math.max(0, 1 - ((q - 59) / 46) ** 2), a = i * w, d0 = at(a), d1 = at(a + w); g.save(); g.transform(1, (d1 - d0) / w, 0, 1, a - 59, d0 - 16); stamp(g, f, 0, 0, a, w + (i < N - 1 ? 0.5 : 0)); g.restore(); }
+    if (warn > 0) paintGoing(g, sag, warn);
     // (the hot one sits IN its foot: the stone before it, or its drops hid it)
     if (root) { const q = 17 + sag * 0.5; stamp(g, 'root', -38, q); g.fillStyle = '#16111a'; g.fillRect(-33, q - 3.6, 66, 4.6); g.fillStyle = '#86828c'; g.fillRect(-31.8, q - 2.5, 63.6, 2.4); }
   } else {

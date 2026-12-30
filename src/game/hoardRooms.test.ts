@@ -8,7 +8,7 @@ import { level99, S99, type Way99 } from './direct/level99.ts';
 import { HAND, IN, settled, wayOut } from './hoardWays.ts';
 import { GameEngine } from './engine.ts';
 import { HANDS2, hoardFaults, TwoHands, type HoardRow } from './twoHands.ts';
-import type { HoardsPiece } from './pieces/twoHandsPiece.ts';
+import { ROPE_SAYS, type HoardsPiece } from './pieces/twoHandsPiece.ts';
 import type { Setting } from './direct/lay.ts';
 // @ts-ignore (a plain .mjs tool: it goes into the built page as text)
 import { hand99 } from '../../tools/testlink/w99hand.mjs';
@@ -254,17 +254,20 @@ test("SCOUT-W7'S OWN WAY, 12-30: with his back to the sock's hole, 51 px on one 
     r.stand(X + k + off, F); wait(0.2); r.p.facing = left ? -1 : 1; r.frame({ punch: true }); wait(0.2); assert.ok(it.held.includes(sock), `${set}: from ${off}`);
   }
 });
-test('A ROPE HE HAS LET DOWN never takes a thing out of his full hands as he goes by: hops beside it, on the stick and off it, to and fro, 14 s; right under it a flick is a wish, and so is a thumb held up beside it; with a hand free it is taken as ever', () => {
+test('A ROPE HE HAS LET DOWN never empties his full hands by a hop, wherever he hops from: SCOUT-W7\'s own way, pressed against the wall 3 px from it, every length of flick from 0.07 to 0.37 s, and beside it; only his thumb held up takes it; with a hand free a hop does, as ever; and who hops there in vain is told', () => {
   for (const way of ['three', 'one', 'pipe', 'two'] as const) for (const set of ['normal', 'easy'] as const) {
-    const go = () => { const o = open(way, set), rope = o.room.row.ropes![0], v = o.r.stage.vines.find((q) => Math.abs(q.x - rope.x) < 2)!; o.it.made |= 1; v.off = false; return { ...o, rope }; };
-    const sock = (o: { it: { things: ReadonlyArray<{ kind: string }> } }, kind: string) => o.it.things.findIndex((t) => t.kind === kind);
-    for (const off of [-60, -45, -32]) { const o = go(), two = way === 'pipe' ? ['lid', 'stick'] : ['sock', 'stick']; for (const q of two) o.hold(sock(o, q));
-      o.r.stand(o.rope.x + off, F); let n = 0; for (let k = 0; k < 30 * 14; k++) { o.r.frame({ press: k % 40 === 5, jump: k % 40 >= 5 && k % 40 < 12 }); if (o.it.count.thrown > n) n = o.it.count.thrown; if (o.r.p.grounded && Math.abs(o.r.p.x - (o.rope.x + off)) > 12) o.r.stand(o.rope.x + off, F); }
-      assert.equal(n, 0, `${way} ${set}: from ${off} px beside it he lost ${n}`); }
-    const u = go(); for (const q of way === 'pipe' ? ['lid', 'stick'] : ['sock', 'lid']) u.hold(sock(u, q)); u.r.stand(u.rope.x - 4, F); u.wait(0.2); u.r.frame({ press: true, jump: true }); for (let k = 0; k < 24; k++) u.r.frame({ jump: true }); assert.ok(u.r.p.climbing, `${way} ${set}: right under it`);
-    // (slid up and held, at its foot beside it, the stick in his hand: 14 places of the law stood there for good while this was no wish)
-    const s = go(); for (const q of ['stick', 'lid']) s.hold(sock(s, q)); s.r.stand(s.rope.x - 33, F); s.wait(0.2); for (let k = 0; k < 24 && !s.r.p.climbing; k++) s.r.frame({ up: true }); assert.ok(s.r.p.climbing, `${way} ${set}: up held`);
-    const f = go(); f.hold(sock(f, 'lid')); f.r.stand(f.rope.x - 34, F); f.wait(0.2); f.r.frame({ press: true, jump: true }); for (let k = 0; k < 14 && !f.r.p.climbing; k++) f.r.frame({ jump: true }); assert.ok(f.r.p.climbing, `${way} ${set}: a hand free, beside it`);
+    const go = (...kinds: string[]) => { const o = open(way, set), rope = o.room.row.ropes![0], v = o.r.stage.vines.find((q) => Math.abs(q.x - rope.x) < 2)!, said: string[] = []; (o.r.e as unknown as { callbacks: { onGuide?: (t: string) => void } }).callbacks.onGuide = (t) => { if (t) said.push(t); };
+      o.it.made |= 1; v.off = false; for (const k of kinds) o.hold(o.it.things.findIndex((t) => t.kind === k)); return { ...o, rope, said }; };
+    const other = way === 'pipe' ? 'lid' : 'sock', at = `${way} ${set}`;
+    for (const kinds of [[other, 'stick'], ...(way === 'pipe' ? [] : [['sock', 'lid']])]) for (const off of [null, -20, -45, -60]) for (let held = 2; held <= 11; held += 3) {
+      const o = go(...kinds); o.r.stand(o.rope.x + (off ?? -40), F); if (off === null) o.wait(0.6, { right: true }); const x = o.r.p.x; if (off === null) assert.ok(Math.abs(x - o.rope.x) < 8, `${at}: the wall is ${(x - o.rope.x).toFixed(0)} px from it`);
+      for (let n = 0; n < 5; n++) { for (let k = 0; k < 40; k++) o.r.frame({ right: off === null, press: k === 3, jump: k >= 3 && k < 3 + held }); if (o.r.p.y < F - 4) o.r.stand(x, F); }
+      assert.equal(o.it.count.thrown, 0, `${at} ${kinds}: from ${off ?? 'the wall'}, his flick held ${(held / 30).toFixed(2)} s`); assert.equal(o.it.held.length, 2);
+      if (!kinds.includes('stick') && off !== -60 && off !== -45) assert.ok(o.said.includes(ROPE_SAYS), `${at}: five hops in vain, and nobody says how`); }
+    // (his thumb held up, a flick left up or slid up and held; the stick takes him over the ledge first, with both things)
+    if (way !== 'pipe') for (const off of [-3, -30]) { const u = go('sock', 'lid'); u.r.stand(u.rope.x + off, F); u.wait(0.2); u.r.frame({ press: true, jump: true }); let k = 0; for (; k < 45 && !u.r.p.climbing; k++) u.r.frame({ jump: true }); assert.ok(u.r.p.climbing, `${at}: held up from ${off}`); assert.ok(k / 30 >= HANDS2.wish - 0.1); }
+    const s = go(other, 'stick'); s.r.stand(s.rope.x - 33, F); s.wait(0.2); for (let k = 0; k < 24 && !s.r.p.climbing; k++) s.r.frame({ up: true }); assert.ok(s.r.p.climbing, `${at}: slid up and held`);
+    const f = go('lid'); f.r.stand(f.rope.x - 34, F); f.wait(0.2); f.r.frame({ press: true, jump: true }); for (let k = 0; k < 14 && !f.r.p.climbing; k++) f.r.frame({ jump: true }); assert.ok(f.r.p.climbing, `${at}: a hand free, beside it`);
   }
 });
 test('WHO COMES BACK TO A ROOM FINDS IT WHOLE (the lead, 12-30): after closing the game he stands at its flag, every thing in its first place, and gets out from there; all seven rooms, late, sloppy and wild, on both settings, and nothing in them costs him a heart, a fall or a step back', async () => {

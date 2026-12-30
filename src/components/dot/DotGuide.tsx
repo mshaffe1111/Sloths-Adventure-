@@ -475,7 +475,7 @@ export class GuideRun {
    */
   engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: SayWho, warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine, about?: readonly string[], closes?: string, thing?: string, gustLane?: number, moment?: LineMoment, place?: LessonPlace, room?: number): void {
     // (a level that says only its own words: engine.ts guide holds the rest back, and so does this, whoever sends it: ENG-W6MUD, ownWords.ts)
-    if (this.view.ownWords && !(teach || lock || who || warn || laid || lost || closes)) return;
+    if (this.view.ownWords && text !== LIFT_LINE && !(teach || lock || who || warn || laid || lost || closes)) return;
     // (put back, and he holds his old push for nothing: liftAgain.ts. On every setting)
     if (text === LIFT_LINE) { this.queue.push(liftGuideLine(helpVoice(text, this.dot, false).who), this.clock); return; }
     // (1-1's help ladder, helpLadder.ts: its lines go straight in as struggle help, on Help and Tips, never on Quiet. Her tip rules

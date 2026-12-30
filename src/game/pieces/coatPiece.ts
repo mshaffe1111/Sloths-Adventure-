@@ -61,7 +61,9 @@ export class CoatPiece implements StagePiece {
     this.stepAside(dt, host);
     // (nor is he warmed while he is made to stand there)
     // (nor in the moment after a coat is gone, or a bump: one mistake, one price)
-    if (r.on || this.aside || this.lifted || r.safe > 0) heat?.coolHim();
+    // (robbed on hot ground: the mud left in his fur, till he stands on cool ground)
+    if (r.damp > 0 && !this.aside && p.grounded && heat && !heat.isHot(p.x, p.y)) r.damp = 0;
+    if (r.on || this.aside || this.lifted || r.safe > 0 || r.damp > 0) heat?.coolHim();
     this.watch(host); this.shows(host);
     // (his small one is helped, he would lift Pokey up, and Pokey runs off for more mud: one sigh, a look, and the paws go up: DIRECT-65, the lead, 12-29)
     if (!r.on) L.hunters.forEach((h, i) => { const q = r.hunters[i], d = p.x - q.x; if (this.waits(i, p) && r.asks === 0 && p.vx * d > 0 && Math.abs(p.vx) > 60 && Math.abs(d) > 90 && host.t - this.called > COAT.calls.again) { this.called = host.t; sound.playStoneSighs(1); } });
@@ -154,7 +156,7 @@ export class CoatPiece implements StagePiece {
   stops() { if (this.lifted) return true; const a = this.aside; return (this.run.paw >= 0 && this.run.paw < COAT.paw) || (!!a && a.t > 0 && a.t < (a.held ? COAT.us : COAT.steps)); }
   holdsHim() { return this.stops(); }
   /** (a lost life takes his coat; who sleeps sleeps on, and who is on his way with a coat has brought it) */
-  respawn() { const r = this.run; r.on = false; r.hold = 0; r.at = -1e9; this.aside = null; r.safe = 0; r.paw = -1; this.bump = null; this.flung = 0; r.hunters.forEach((h, i) => { const l0 = this.laid.hunters[i]; if (h.phase === 'sleeps' || h.phase === 'shy') return; if (h.phase === 'follows') { h.phase = 'shy'; h.t = 0; return; } if (h.phase === 'offers' || h.phase === 'lifts') { h.phase = 'offers'; h.t = 0; return; } if (l0.goes && (h.phase === 'trots' || h.phase === 'puts')) { h.x = l0.follows![1]; h.phase = 'sleeps'; h.t = 0; return; } if (h.phase === 'trots' || (h.phase === 'puts' && l0.pile !== undefined)) { if (h.nth < 0) h.nth = r.hunters.filter((q, k) => q.nth >= 0 && this.laid.hunters[k].pile === l0.pile).length; h.x = l0.pile! - PILE[h.nth].off; h.phase = 'sleeps'; h.t = 0; return; } const l = this.laid.hunters[i]; if (l.gives !== undefined && (h.phase === 'looks' || h.phase === 'brings' || h.phase === 'comes' || (h.phase === 'puts' && !h.given))) { h.given = true; h.x = l.x; h.phase = l.lifts ? 'offers' : 'shy'; } else h.phase = h.phase === 'puts' ? 'sleeps' : 'ash'; h.t = 0; }); }
+  respawn() { const r = this.run; r.on = false; r.hold = 0; r.at = -1e9; this.aside = null; r.safe = r.damp = 0; r.paw = -1; this.bump = null; this.flung = 0; r.hunters.forEach((h, i) => { const l0 = this.laid.hunters[i]; if (h.phase === 'sleeps' || h.phase === 'shy') return; if (h.phase === 'follows') { h.phase = 'shy'; h.t = 0; return; } if (h.phase === 'offers' || h.phase === 'lifts') { h.phase = 'offers'; h.t = 0; return; } if (l0.goes && (h.phase === 'trots' || h.phase === 'puts')) { h.x = l0.follows![1]; h.phase = 'sleeps'; h.t = 0; return; } if (h.phase === 'trots' || (h.phase === 'puts' && l0.pile !== undefined)) { if (h.nth < 0) h.nth = r.hunters.filter((q, k) => q.nth >= 0 && this.laid.hunters[k].pile === l0.pile).length; h.x = l0.pile! - PILE[h.nth].off; h.phase = 'sleeps'; h.t = 0; return; } const l = this.laid.hunters[i]; if (l.gives !== undefined && (h.phase === 'looks' || h.phase === 'brings' || h.phase === 'comes' || (h.phase === 'puts' && !h.given))) { h.given = true; h.x = l.x; h.phase = l.lifts ? 'offers' : 'shy'; } else h.phase = h.phase === 'puts' ? 'sleeps' : 'ash'; h.t = 0; }); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, L = this.laid, r = this.run, t = host.t, sees = (x: number, y: number) => x > v.x - 200 && x < v.x + v.w + 200 && y > v.y - 60 && y < v.y + v.h + 200;

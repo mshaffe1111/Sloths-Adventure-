@@ -526,6 +526,8 @@ function easyStageOn(stage: Stage): Stage {
     stage.config = { ...stage.config, targetCount: target };
   }
   if (gen2) {
+    // (the ones its sections mark as not there on Easy: Socket.easy `out`)
+    stage.enemies = stage.enemies.filter((e) => !e.outOnEasy);
     const ring = stage.proto?.ring;
     if (ring) ring.waves = ring.waves.map((w) => w.filter((_, i) => i % 2 === 0));
   }

@@ -65,3 +65,46 @@ test("no rock of the lower mountain stands behind the last walk's table or the t
   const rows = generateStage(levelConfig(ID), 'normal').bentTrees!, m = rows.find((r) => r.mouth?.cough)!.mouth!, i = rows.findIndex((r) => r.still);
   for (const r of rows.slice(i)) { const dy = r.floor - m.y; if (dy > -4700) assert.ok(m.x + outAt(dy) > r.x + 800, `tree ${rows.indexOf(r) + 1}: the rock begins ${Math.round(m.x + outAt(dy) - r.x)} px on`); }
 });
+test('his way winds up over itself: every flag, met in its order, is the place he comes back to from then on, and one lower down never again; none 2,300 px or more from the one before, as he goes', () => {
+  for (const s of SETS) {
+    setDifficulty(s); const r = new RealPlay(ID, 1), e = r.e as unknown as { pieces: Array<{ kind: string }>; pieceHost: never; checkpoint: { x: number; y: number } }, P = e.pieces.find((q) => q.kind === 'bentTree') as unknown as BentTreePiece, F = r.stage.checkpoints!;
+    const stand = (f: { x: number; y: number }) => { P.respawn(e.pieceHost); Object.assign(r.p, { x: f.x, y: f.y, vx: 0, vy: 0, grounded: true }); for (let k = 0; k < 6; k++) r.frame({}); };
+    assert.ok(F.every((f, i) => f.order === i && (!i || f.y <= F[i - 1].y)), 'up all the way'); let x = r.stage.spawnX; for (const f of F) { assert.ok(Math.abs(f.x - x) < 2300, `${x} to ${f.x}`); x = f.x; }
+    for (const f of F) { stand(f); assert.deepEqual([e.checkpoint.x, e.checkpoint.y], [f.x, f.y], `${s}: the flag at ${f.x}, ${f.y} is his`); }
+    stand(F[3]); assert.equal(e.checkpoint.x, F[F.length - 1].x, 'never back');
+  }
+  setDifficulty('normal');
+});
+test('no fall leaves the world and none costs a heart: thrown from every tree to either side, by little, half and all of a pull, and off the open end of every walk, still or held either way: each ends within 15 s in a tree, on the ground or at the table; both settings', () => {
+  for (const s of SETS) {
+    setDifficulty(s); const r = new RealPlay(ID, 1), e = r.e as unknown as { pieces: Array<{ kind: string }>; pieceHost: never; lives: number }, P = e.pieces.find((q) => q.kind === 'bentTree') as unknown as BentTreePiece, R = P.rows, lives = e.lives, hp = r.p.hp; let n = 0, id = 1, falls = 0;
+    const put = (x: number, y: number) => { P.respawn(e.pieceHost); Object.assign(r.p, { x, y, vx: 0, vy: 0, grounded: true }); };
+    const ends = (pad: object, what: string, down: number) => {
+      let still = 0, t = 0; const from = r.p.y; for (; t < 450 && still < 15; t++) { r.frame(pad); const st = P.state as string; still = st === 'on' || st === 'sits' || st === 'rests' || st === 'done' || (st === 'off' && r.p.grounded) ? still + 1 : 0; }
+      n++; assert.ok(still >= 15, `${s}, ${what}: it has no end (${P.state}, ${Math.round(r.p.x)}, ${Math.round(r.p.y)})`); assert.deepEqual([r.p.hp, e.lives], [hp, lives], `${s}, ${what}: it cost him`); assert.ok(r.p.y < from + down, `${s}, ${what}: from ${Math.round(from)} down to ${Math.round(r.p.y)}`);
+    };
+    // (the pinned tree throws him by itself: only that it ends)
+    R.forEach((q, i) => { if (q.pinned) { put(q.x, q.floor); ends({}, `tree ${i + 1}, pinned`, 600); return; } for (const side of [-1, 1]) for (const px of [28, 45, 60, 75]) {
+      put(q.x, q.floor); for (let k = 0; k < 150 && !(P.at === q && P.state === 'on'); k++) r.frame({}); assert.equal(P.at, q); for (let k = 0; k < 8; k++) r.frame({});
+      const was = P.shots.length; P.thumb.down(++id, 300, 300, 0); for (let k = 1; k <= 14; k++) { P.thumb.move(id, 300 + (side * px * k) / 14, 300); r.frame({}); } P.thumb.up(id, 9000); r.frame({}); r.frame({});
+      ends({}, `tree ${i + 1}, thrown by ${side * px}`, 1000); if (P.shots.slice(was).some((z) => z.fell)) falls++;
+    } });
+    for (const q of R) if (q.land) { const f = r.stage.platforms.find((p) => Math.abs(p.y - q.land!.floor) < 2 && p.x <= q.land!.x && p.x + p.width >= q.land!.x)!; for (const pad of [{}, { right: true }, { left: true }]) for (const vx of [0, -330]) {
+      put(f.x + 60, f.y); for (let k = 0; k < 20; k++) r.frame({}); assert.ok(r.p.grounded && Math.abs(r.p.y - f.y) < 3); Object.assign(r.p, { x: f.x - 40, vx, grounded: false }); ends(pad, `off the walk after tree ${R.indexOf(q) + 1}, ${Object.keys(pad)[0] ?? 'still'}, ${vx}`, 600);
+    } }
+    assert.ok(n >= 28 * 8 + 13 && falls > 40, `${n} times, ${falls} into nothing`);
+  }
+  setDifficulty('normal');
+});
+test("the look back over the day is his alone: the flag he lands by is his at once, its CHECKPOINT! waits till the view is back; at every other flag it comes as ever; and the level asks for its own words only", () => {
+  setDifficulty('normal'); const r = new RealPlay(ID, 1), e = r.e as unknown as { pieces: Array<{ kind: string }>; pieceHost: never; addFloatingText(t: string, ...a: unknown[]): void; checkpoint: { x: number } | null }, P = e.pieces.find((q) => q.kind === 'bentTree') as unknown as BentTreePiece, R = P.rows, i = R.findIndex((q) => q.mouth?.cough), words: Array<{ t: string; far: number }> = [];
+  assert.equal(P.ownWords, true); const add = e.addFloatingText.bind(e); e.addFloatingText = (t, ...a) => { words.push({ t, far: (P as unknown as { far_: number }).far_ }); add(t, ...a); }; const said = () => words.filter((q) => q.t === 'CHECKPOINT!');
+  const put = (k: number) => { P.respawn(e.pieceHost); Object.assign(r.p, { x: R[k].x, y: R[k].floor, vx: 0, vy: 0, grounded: true }); for (let n = 0; n < 60 && !(P.at === R[k] && P.state === 'on'); n++) r.frame({}); for (let n = 0; n < 10; n++) r.frame({}); };
+  put(R.findIndex((q, k) => k > 0 && q.flag && !q.pinned)); assert.equal(said().length, 1, 'a flag among the first trees'); put(i); words.length = 0;
+  P.thumb.down(2, 300, 300, 0); P.thumb.move(2, 240, 300); for (let n = 0; n < 200 && (P as unknown as { wind: number }).wind > -0.45; n++) r.frame({}); P.thumb.up(2, 900);
+  for (let n = 0; n < 400 && !(P.at === R[i + 1] && P.state === 'on'); n++) r.frame({}); assert.equal(P.at, R[i + 1]);
+  // (he touches the flag as the tree sways down with him, a moment sooner or later: here at once, while the day still lies open)
+  const f = r.stage.checkpoints!.find((q) => Math.abs(q.x - R[i + 1].x) < 70 && Math.abs(q.y - R[i + 1].floor) < 60)!; assert.ok(f && (P as unknown as { far_: number }).far_ > 0.5); (e as unknown as { flagWord: object | null }).flagWord ??= { x: f.x, y: f.y - 90 };
+  for (let n = 0; n < 200; n++) r.frame({}); assert.equal(said().length, 1, 'and then it comes');
+  assert.ok(said().every((q) => q.far <= 0.02), JSON.stringify(said()));
+});

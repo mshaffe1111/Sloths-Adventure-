@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BENT, BREATH, BREATH_ROUND, OLD, ROUGH, ROUGH_ROUND, ROW, ROW_ROUND, kindAt, roughAt, rowAt, bendFor, breathAt, landsAt, pullOf, PullThumb, throwOf, tipAt, withBreath, type BentTreeRow } from './bentTree.ts';
+import { AHEAD } from './cameraFollow.ts';
 import { GameEngine } from './engine.ts';
 import { validateStage } from './levelCheck.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
@@ -440,6 +441,18 @@ test('in the leaves early: as a throw takes him up, the picture goes with him fa
   const t = toy('level'); t.walk(1); const e = t.sim.e as unknown as { camera: { y: number }; viewCssW: number; viewCssH: number; updateCamera: () => void; applyZoom(): void }, c = e.camera; e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e); e.viewCssW = 844; e.viewCssH = 390; e.applyZoom(); for (let i = 0; i < 60; i++) t.sim.frame(); let y = c.y; const most = { flies: 0 };
   t.P.thumb.down(1, 300, 300, 0); t.P.thumb.move(1, 300 - BENT.dead - 0.63 * (BENT.pull - BENT.dead), 300); t.sim.frame(); t.P.thumb.up(1, 900); t.until(() => t.P.state === 'flies', 10, 'thrown'); most.flies = 99; for (let i = 0; i < 9; i++) { y = c.y; t.sim.frame(); if (i > 1) most.flies = Math.min(most.flies, y - c.y); }
   assert.ok(most.flies > 15, `as he flies: ${most.flies}`); // (engine.ts, two lines: the climb over a jump's height, and a frame's own way there and back; either one dead: 11)
+});
+test("a frame that stands still both ways and says nothing more keeps him over the clear view's foot, as before 9-7; only one that says `low`, as the trees' does, lets him down to the picture's own (REL-52, 12-30: 9-2 and 8-1 had moved by it)", () => {
+  type E = { camera: { y: number; viewportHeight: number }; viewCssW: number; viewCssH: number; updateCamera: () => void; applyZoom(): void; pieces: object[]; player: { x: number; y: number } };
+  const feet = (more: object) => {
+    const t = toy('level'), e = t.sim.e as unknown as E; e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e); e.viewCssW = 844; e.viewCssH = 390; e.applyZoom(); for (let i = 0; i < 30; i++) t.sim.frame();
+    const p = e.player; e.pieces = [{ kind: 'box', layers: [], step: (_dt: number, h: { frame(b: object): void }) => h.frame({ x0: p.x - 300, x1: p.x + 300, y0: p.y - 420, y1: p.y + 2, foot: 0.995, still: 'both', ...more }), draw() {} }];
+    for (let i = 0; i < 90; i++) t.sim.frame(); return (p.y - e.camera.y) / e.camera.viewportHeight;
+  };
+  const old = feet({}), low = feet({ low: true }); assert.ok(old <= AHEAD.heroPad.b + 0.005, `as before: ${old.toFixed(3)}`); assert.ok(low > 0.97, `low: ${low.toFixed(3)}`);
+  // (and the trees' own box says it)
+  const t = toy('level'), e = t.sim.e as unknown as E; e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e); e.viewCssW = 844; e.viewCssH = 390; e.applyZoom(); t.walk(1); for (let i = 0; i < 60; i++) t.sim.frame();
+  t.P.thumb.down(1, 300, 300, 0); t.P.thumb.move(1, 300 - BENT.pull, 300); const y = e.camera.y; for (let i = 0; i < 40; i++) t.sim.frame(); assert.ok(Math.abs(e.camera.y - y) < 1 && t.P.bend.k > 0.9, `the view goes after him as he pulls: ${(e.camera.y - y).toFixed(1)}`);
 });
 test('the level check walks the whole level by its throws, on both settings; and with any one tree that throws too short it says so', () => {
   for (const setting of ['normal', 'easy'] as const) {

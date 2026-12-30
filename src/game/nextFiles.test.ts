@@ -68,6 +68,10 @@ test('the line: held twice it is free when both let go; letting go twice counts 
   const a = holdLine(), b = holdLine(); let free = false; void lineFree().then(() => { free = true; }); a(); a(); await sleep(5); assert.ok(lineHeld() && !free); b(); await sleep(5); assert.ok(free && !lineHeld()); await lineFree();
   const c = holdLine(); await lineFree(20); assert.ok(lineHeld(), 'the time was up'); c();
 });
+test('no level on the recorded list names a file past its end: two lists merged row by row count by different numbers, and the start screen threw as it fetched ahead (ENG-W6A found it on the join of 12-30)', () => {
+  const Q = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }, past = (levels: Record<string, number[][]>) => Object.entries(levels).filter(([, v]) => v.flat().some((i) => !Q.files[i])).map(([k]) => k);
+  assert.deepEqual(past(Q.levels), []); assert.equal(new Set(Q.files).size, Q.files.length); assert.deepEqual(past({ ...Q.levels, '5-M': [[Q.files.length], [], []] }), ['5-M'], 'and it would see one');
+});
 test('the recorded list: every level of the game, and every file of it is there', () => {
   const Q = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> };
   // (12-30: two recordings merged line by line left 5-M numbers past the list's end: the game threw on its start screen, and 5-M never got past its loading picture)

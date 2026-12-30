@@ -254,7 +254,7 @@ export class BentTreePiece implements StagePiece {
     // (sideways the picture stands close, and still: his tree's foot at its very edge, the next one's leaves at the other: he is 45 px there, never less)
     // (no wider than that takes: frame() would leave room for the hearts' band over it as well)
     const wide = Math.max(1, Math.min(NEAR_VIEW, Math.max((r.floor + 2 - y0) / (WORLD_VIEW_H * 0.995), ((x1 - x0 + 40) * host.view.h) / host.view.w / WORLD_VIEW_H)));
-    if (host.view.w > host.view.h) { host.frame({ x0, x1, y0, y1: Math.max(r.floor + 2, this.state === 'flies' || (this.state === 'lost' && this.t < SUNK) ? Math.min(p.y, r.floor + UNDER - 30) + 40 : -Infinity), foot: 0.995, still: 'both', wide, ...near }); return; }
+    if (host.view.w > host.view.h) { host.frame({ x0, x1, y0, y1: Math.max(r.floor + 2, this.state === 'flies' || (this.state === 'lost' && this.t < SUNK) ? Math.min(p.y, r.floor + UNDER - 30) + 40 : -Infinity), foot: 0.995, still: 'both', low: true, wide, ...near }); return; }
     host.frame({ x0, x1, y0: Math.min(y0, this.state === 'flies' ? p.y - 110 : Infinity), y1: r.floor + 2, ...near });
   }
 
@@ -629,6 +629,10 @@ export class BentTreePiece implements StagePiece {
     return mid && { ...mid, k: r.old ? Math.min(mid.k, OLD.gives + OLD.adds * 0.94) : r.breath ? Math.min(mid.k, 0.94 + BREATH.adds) : Math.min(mid.k, 1) };
   }
   ends() { return this.state === 'done'; }
+  /** the look back over the day is his alone: the flag's CHECKPOINT! waits till the view is back, and is dropped if he has flown on by then */
+  hasTheWord() { return this.state === 'cough' || this.far_ > 0.02 || (!!this.at?.day && this.state === 'on' && this.gaze < GAZE.s); }
+  /** the game's general words are not true here ("Fall, and you start again here": a fall costs one throw): what is said in it are its own (ownWords.ts, ENG-W6MUD; the lead, 12-30) */
+  readonly ownWords = true;
   respawn(host: PieceHost) { if (this.state !== 'off') this.shut(host); }
 
   /** the tree; `wind`: the breath on it: its leaves stream the way it goes, and past the thumb's own bend the trunk strains */

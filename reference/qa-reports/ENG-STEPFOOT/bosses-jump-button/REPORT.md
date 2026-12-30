@@ -22,7 +22,7 @@ Share of 44 s in which a simple script ran up and down the arena floor. It does 
 
 **Not looked at:** sideways, the buttons on the left side, Easy, real play by a hand.
 
-# The cure (3d66aa099e96931e4fc933d469dda4da3eed1f07, one commit straight on main ba83039a1; 8:52 PM)
+# The cure (3d66aa099e96931e4fc933d469dda4da3eed1f07, one commit straight on main ba83039a1; 8:49 PM)
 For the release after 0.10.21, in no level's hash. Pictures: `before-after.jpg` (each boss: before, then after; top 390 x 844, bottom 320 x 568), `left-side-easy-and-worlds-7-to-10.jpg`.
 
 **One place in the engine** (`overPad`, updateCamera): with the drawn buttons on and the phone upright, a fight's floor stands clear over Kick, on every size of phone. The sums are DIRECT-65's `padClear` (padControl.ts), so 7-10's new fight can use the same one. The view may hang past the level's foot for it; the painted ground runs on there in all ten arenas.
