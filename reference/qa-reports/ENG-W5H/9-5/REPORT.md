@@ -1,4 +1,38 @@
-# 9-5 LAVA STEPS, READY TO JOIN (ENG-W5H, Wed 12-30)
+# 9-5 LAVA STEPS, AS IT GOES OUT (ENG-W5H, Wed 12-30, afternoon)
+
+**State:** in the one join for 0.10.31, frozen at 2346e69546f095562a689fca6599565505df59c7. DIRECT-62: "Is it fair now: YES. May it go out: YES" (at 8e1bfb9bec). The lead: "It is yours, and it is good."
+**Next step:** the full list in eight parts on that hash; then REL-52's release. A phone.
+
+## What changed since the morning (below)
+- **A red step holds the same time, always:** 2.2 s on Normal, 3.0 on Easy, on walls and roads. It had been 1.7 s and up to three times as long after losses: meant as help, it read as chance (DIRECT-62 lost five hearts to it). For its last second it shivers, its glow beats three times, it drips, he sinks with it (30). A flick in that second still goes.
+- **Looking costs nothing:** every wall begins on a black step or on ground, after a loss too; red turns black as he lands. A test asks every wall, both settings.
+- The first step that lets go under him is free; so is the first loss at walls 4, 6, 7 and 8, where something new is. Help by time comes after 32 s, not 50.
+- A fall never finishes a wall. The next plate of the second road is in the picture. Half on the lift is on it.
+- Dot: "It won't hold you long. Keep hopping!", "From here, a fall costs a heart." (the first wall over lava). All her words here are help, or a must: Normal drops a plain tip without a sound.
+
+## Counted (Normal, 60 plays, at 2.2 s)
+| Hand | Home | Half in | 9 of 10 in | Hearts lost, half / 9 of 10 | 3 or fewer, of 100 |
+|---|---|---|---|---|---|
+| child | 60 | 208 s | 245 s | 1 / 3 | 100 |
+| sure | 60 | 152 s | 177 s | 0 / 0 | 100 |
+| rests | 58 | 308 s | 351 s | 7 / 11 | 7 |
+Easy, 0.17 s late: 40 of 40 home, hearts 0 / 1 (before these changes).
+By touch, a child at f19adf7853: upright 207 s, no heart; sideways 211 s, one heart. The lead's own: 210 s and none, 253 s and two.
+
+## On the after-list
+- The lump that takes the last heart is gone in the next picture: nobody sees it land (DIRECT-62).
+- At wall 6 the lump can hang behind the hearts and the card.
+- One in ten of a child's plays takes a little over four minutes (the lead: good enough).
+
+## Learned
+1. A help that nobody can see is chance to him. Show it, or leave it out.
+2. "It passes" after a change that should alter a count: look at the count first. I had 100 layouts proven for a change that had changed nothing.
+3. Lists that count by number are never merged row by row; take one whole and record anew.
+4. A file no test reads breaks unseen: the toy pages' build file has a test now (toyPages.test.ts).
+
+---
+
+# BEFORE IT: Wed 12-30, noon
 
 **State:** joined onto REL-52's frozen 0.10.30 (55f250b7e4dc2527f7b3e3e6a57b8fae771c1c79). The lead and DIRECT-62 played it at 19781856f0 and said yes, with three points; all three are done below.
 **Next step:** the lead's word "played" on the last hash; then REL-52 joins it. A phone.

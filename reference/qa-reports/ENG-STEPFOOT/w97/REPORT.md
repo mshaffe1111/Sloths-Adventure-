@@ -1,4 +1,4 @@
-# 9-7 Vent Riding in its place in the game (ENG-STEPFOOT, Wed 12-30, 2:05 PM)
+# 9-7 Vent Riding in its place in the game (ENG-STEPFOOT, Wed 12-30, 2:02 PM)
 
 > **Since then (Wed 12-30, 5:07 PM).** The rest of this report is the state of 2:05 PM; what follows came after it.
 >
