@@ -128,7 +128,7 @@ export class Pours implements GuardRound {
       else if (c.phase === 'teeters' && c.t >= this.teeters(c.p)) { c.phase = 'falls'; c.t = 0; c.x = far + c.way * 16; }
       else if (c.phase === 'falls') { c.vy += CUP.falls * dt; c.y += c.vy * dt; if (c.y >= F) { c.y = F; c.phase = 'broken'; c.t = 0; this.hurt = 2.2; this.row = 0; this.broke++; this.settle(); this.careful = true; tell.missed(c.x, this.happy); /* (it was Grandmother's: on Normal it costs a heart, the lead 12-29; but for the frame's own mercies, and never him who does nothing or sits) */ if (!this.happy) tell.cue(`broke ${Math.min(3, ++this.shards)}`); /* (never from a smiling face) */ continue; } }
       // (he is there: he has it. On the table he stands on or comes down to, from the moment it is on it)
-      if (this.touches(c, h)) { c.phase = 'caught'; c.t = 0; c.y -= c.up; c.up = 0; c.n = this.caught++; this.row++; this.settle(); this.careful = false; this.glad = 1.3; tell.got(); if (this.caught === 1) tell.cue('first'); }
+      if (this.touches(c, h)) { c.phase = 'caught'; c.t = 0; c.y -= c.up; c.up = 0; c.n = this.caught++; this.row++; this.settle(); this.careful = false; this.glad = 1.3; tell.got(); if (this.caught === 1) tell.cue('first', true); /* (at once: what Dot asked is done) */ }
     }
     this.cups = this.cups.filter((c) => !((c.phase === 'broken' || c.phase === 'caught') && c.t > 1.2));
   }
@@ -268,7 +268,7 @@ export const shelf = (n: number, need: number, wide: boolean): { x: number; y: n
   const l = Math.ceil(need / 2), left = n < l, m = left ? l : need - l, i = left ? n : n - l, d = Math.min(29, 150 / l); return { x: (left ? TEA.x0 + 62 : TEA.x1 - 62) + (i - (m - 1) / 2) * d, y: TEA.tops[2] - 78, k: (0.68 * d) / 29 };
 };
 /** how high her face is: always over the top table, never behind it (only her arm with the pot goes down) */
-export const faceY = (wide: boolean, table: 0 | 1 | 2 | null): number => TEA.tops[2] - (wide ? 46 : 68) + (table === null ? 0 : (2 - table) * 4);
+export const faceY = (wide: boolean, table: 0 | 1 | 2 | null): number => TEA.tops[2] - (wide ? 57 : 68) + (table === null ? 0 : (2 - table) * 4);
 const H0 = (g: Guardian): { x: number; y: number } => hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70 };
 /** what is left of it: the cup itself, in five pieces that jump apart and lie down (white teeth on a brown patch looked like a trap, in the real 5-10, 12-30) */
 function shards(c: C2, k: Cup) {
