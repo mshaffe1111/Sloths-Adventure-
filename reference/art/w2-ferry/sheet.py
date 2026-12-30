@@ -70,6 +70,14 @@ if __name__=='__main__':
     def sunk(n,box,h,k=.5):
         im=pr.crop(tuple(int(v*q_) for v in box)); a=np.asarray(im).copy(); lb,nn=nd.label(a[...,3]>70); keep=np.bincount(lb.ravel())[1:].argmax()+1; m=nd.binary_dilation(lb==keep,iterations=2); a[...,3]=np.where(m,a[...,3],0); im=Image.fromarray(a); im=im.crop(im.getbbox()); q=np.asarray(small(im,h)).astype(np.float32); q[...,:3]=q[...,:3]*(1-k)+DEEP*k; q=Image.fromarray(q.astype(np.uint8),'RGBA'); PARTS[n]=(q,-q.width/K/2,-q.height/K)
     sunk('throne',(183,3,280,181),190); sunk('banner',(643,0,692,163),170); sunk('jetty',(0,403,240,536),120); sunk('mailbox',(490,533,558,648),96); sunk('bell',(305,656,389,757),92); sunk('weed',(85,0,181,179),170,.6); sunk('weedB',(0,264,102,402),130,.6); sunk('otter',(569,986,694,1069),58,.28)
+    # LOOKED AT THREE TIMES ENLARGED (12-30): two red petals of the crown that lay on his flank, a white smear under the crown, and specks of a few px beside him are painted out
+    import cv2
+    def mends(n,box,bad):
+        im,ax,ay=PARTS[n]; q=np.asarray(im).copy(); x0,y0,x1,y1=box; r=q[y0:y1,x0:x1].astype(int); m=np.zeros(q.shape[:2],np.uint8); m[y0:y1,x0:x1]=(bad(r[...,0],r[...,1],r[...,2])&(r[...,3]>0)).astype(np.uint8)*255; m=cv2.dilate(m,np.ones((7,7),np.uint8)); m[q[...,3]==0]=0
+        q[...,:3]=cv2.inpaint(q[...,:3].copy(),m,5,cv2.INPAINT_TELEA); PARTS[n]=(Image.fromarray(q),ax,ay); print('mended',n,int((m>0).sum()))
+    mends('over',(490,180,590,280),lambda r,g,b:r>g+14); mends('back-ajar',(168,66,206,106),lambda r,g,b:np.minimum(np.minimum(r,g),b)>120)
+    for n in ('over','body','back-wide','back-mid','back-ajar','back-shut','head','neck','tail','pawF','pawB'):
+        im,ax,ay=PARTS[n]; q=np.asarray(im).copy(); lb,nn=nd.label(q[...,3]>8); z=np.bincount(lb.ravel()); k=np.isin(lb,[i for i in range(1,nn+1) if z[i]<140]); q[k]=0; PARTS[n]=(Image.fromarray(q),ax,ay)
     # the sheet
     os.makedirs(ROOT+'src/assets/w2-ferry',exist_ok=True); order=sorted(PARTS.items(),key=lambda t:-t[1][0].height); x=y=row=0; WW=2040; pos={}
     for n,(im,ax,ay) in order:
