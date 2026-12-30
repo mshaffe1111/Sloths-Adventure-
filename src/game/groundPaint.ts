@@ -432,8 +432,50 @@ const LIP_GAPS: Readonly<Record<number, ReadonlyArray<ReadonlyArray<readonly [nu
 /** the next place at x or beyond it (`way` 1: to the right, -1: to the left) where a strip may end its flowers */
 export function lipGap(w: number, x: number, way: 1 | -1): number {
   const all = LIP_GAPS[w]; if (!all) return x;
-  for (let t = Math.floor(x / LIP_W), n = 0; n < 3; t += way, n++) { const row = all[((t % all.length) + all.length) % all.length], u = x - t * LIP_W, hit = way > 0 ? row.find((q) => q[1] >= u) : [...row].reverse().find((q) => q[0] <= u); if (hit) return t * LIP_W + (way > 0 ? Math.max(u, hit[0]) : Math.min(u, hit[1])); }
+  for (let t = Math.floor(x / LIP_W), n = 0; n < 3; t += way, n++) { const row = all[((t % all.length) + all.length) % all.length], u = x - t * LIP_W, hit = way > 0 ? row.find((q) => q[1] >= u) : [...row].reverse().find((q) => q[0] <= u); if (hit) return t * LIP_W + (way > 0 ? (u < hit[0] ? hit[0] + 1 : u) : u > hit[1] ? hit[1] - 1 : u); }
   return x;
+}
+/** where each of those strips is bare ground from its top down (columns of its frame; on the firm-edged sheet of a level's own, sheetSkin.ts, clear of the notches in its foot), and the row down to which that ground is laid at an end: below the lowest flower; a foot that is straight goes with it, one that is not stays */
+const LIP_BARE: Readonly<Record<number, { own: ReadonlyArray<readonly [number, number]>; firm: ReadonlyArray<readonly [number, number]> }>> = { 9: { own: [[444, 474], [444, 474], [446, 474]], firm: [[976, 1001], [978, 1001], [972, 1001]] } };
+const bareLow = (w: number): number => (skinFirm(w) ? 74 : 82);
+/** of each column of a strip: `ground`, the row its ground begins at, and `high`, the topmost row with anything on it (a blade of grass may lean out over a column it does not stand on) */
+const lipTops = new WeakMap<object, { ground: Int16Array; high: Int16Array } | null>();
+function lipTopsOf(src: CanvasImageSource, l: { w: number; h: number }): { ground: Int16Array; high: Int16Array } | null {
+  const known = lipTops.get(src as object); if (known !== undefined) return known;
+  let t: { ground: Int16Array; high: Int16Array } | null = null;
+  try {
+    const d = (src as HTMLCanvasElement).getContext?.('2d')?.getImageData(0, 0, l.w, l.h).data;
+    if (d) { const on = (x: number, r: number) => d[(r * l.w + x) * 4 + 3] > 128; t = { ground: new Int16Array(l.w), high: new Int16Array(l.w) }; for (let x = 0; x < l.w; x++) { let r = 62, k = LIP_INSET; while (r > 0 && on(x, r - 1)) r--; while (k < r && !on(x, k)) k++; t.ground[x] = r; t.high[x] = k; } }
+  } catch { t = null; }
+  lipTops.set(src as object, t); return t;
+}
+/** the ground's own top round column c of a strip, `way` into it (rows): the lowest of a few columns, so that no blade of grass on it counts */
+function lipTop(src: CanvasImageSource, l: { w: number; h: number }, c: number, way: 1 | -1): number | null {
+  const t = lipTopsOf(src, l); if (!t) return null;
+  let low = 0; for (let i = 0; i < 5; i++) low = Math.max(low, t.ground[Math.max(0, Math.min(l.w - 1, Math.round(c) + way * i))]); return low;
+}
+/** the next place at x or beyond it (`way`) where a strip's flowers may end: in a gap (lipGap), and not through a blade of grass there; none in that gap: the gap it is, for a whole flower is worth more than a blade */
+function lipEnd(w: number, x: number, way: 1 | -1, ls: ReadonlyArray<{ x: number; y: number; w: number; h: number }>, img: HTMLImageElement): number {
+  const g = lipGap(w, x, way); if (!LIP_GAPS[w]) return g;
+  for (let e = g; Math.abs(e - g) < 24; e += way * 0.7) {
+    if (Math.abs(lipGap(w, e, way) - e) > 0.01) break; // (out of this gap)
+    const t = Math.floor(e / LIP_W), l = ls[((t % ls.length) + ls.length) % ls.length], [src] = lipTile(w, l, img), T = lipTopsOf(src, l), c = Math.min(l.w - 1, Math.floor(((e - t * LIP_W) * l.w) / LIP_W)); if (!T) return g;
+    let low = 0; for (let k = Math.max(0, c - 7); k <= Math.min(l.w - 1, c + 7); k++) low = Math.max(low, T.ground[k]);
+    if (T.high[c] >= low - 5) return e;
+  }
+  return g;
+}
+/** p..q of a lip at an end of its flowers, with no flower to cut: the bare ground of the strip that goes on beside it (`way` 1: to the right of q, -1: to the left of p), its top meeting that strip's, its foot where it is */
+function layBare(ctx: C, w: number, p: number, q: number, way: 1 | -1, top: number, h: number, ls: ReadonlyArray<{ x: number; y: number; w: number; h: number }>, img: HTMLImageElement): void {
+  const at = way > 0 ? q : p, t = Math.floor(at / LIP_W), n = ((t % ls.length) + ls.length) % ls.length, l = ls[n], stretch = LIP_BARE[w]?.[skinFirm(w) ? 'firm' : 'own'][n]; if (!stretch) return;
+  const [src, bx, by] = lipTile(w, l, img), u = l.w / LIP_W, k = h / l.h, long = (stretch[1] - stretch[0]) / u;
+  const foot = bareLow(w), a = lipTop(src, l, (at - t * LIP_W) * u, way), b = lipTop(src, l, stretch[0], 1), high = a === null || b === null ? 1 : (foot - a) / (foot - b);
+  // (away from the strip beside it, piece by piece, every other one turned round: no seam within. Each stretch slopes down from its first column: that one lies at the strip, so the ground comes down to the hot one)
+  for (let done = 0, odd = false; done < q - p - 0.01; done += long, odd = !odd) {
+    const len = Math.min(long, q - p - done), x = way > 0 ? q - done - len : p + done, from = odd ? stretch[1] - len * u : stretch[0], turn = way > 0 !== odd, deep = (foot - LIP_INSET) * high;
+    ctx.save(); if (turn) { ctx.translate(2 * x + len, 0); ctx.scale(-1, 1); }
+    ctx.drawImage(src, bx + from, by + LIP_INSET, len * u, foot - LIP_INSET, x, top + (foot - deep) * k, len, deep * k); ctx.restore();
+  }
 }
 /** the top lip along x0..x1 with Pokey's walking line at y (repeats laid from the world's origin, so touching banks run on as one) */
 export function drawLip(ctx: C, w: number, x0: number, x1: number, y: number, view?: { x0: number; x1: number }, /** which of its ends lies in the open */ ends?: { left: boolean; right: boolean }): boolean {
@@ -449,9 +491,14 @@ export function drawLip(ctx: C, w: number, x0: number, x1: number, y: number, vi
   if (offSquare(a, top, b, top + h)) return true;
   const dry = barren.length ? barren.filter((q) => Math.abs(q.y - y) < 6 && q.x1 > a - LIP_W && q.x0 < b + LIP_W).sort((q, r) => q.x0 - r.x0) : barren;
   const cut = dry.length > 0 || !!ends?.left || !!ends?.right;
+  const bare: Array<[number, number, 1 | -1]> = [];
   if (cut) {
-    // (its ground from end to end, its flowers from gap to gap: lipGap)
-    ctx.save(); ctx.beginPath(); const line = y + 1, lay = (p: number, q: number, l: boolean, r: boolean) => { if (q <= p) return; ctx.rect(p, line, q - p, top + h + 4 - line); const m = l ? lipGap(w, p, 1) : p, n = r ? lipGap(w, q, -1) : q; if (n > m) ctx.rect(m, top - 4, n - m, line - top + 4); }; /* (from the ground itself: from 9 px over it the foot of a bloom that hangs low stood at the end as a red square, DIRECT-53, 12-30) */
+    // (its ground from end to end, its flowers from gap to gap: lipGap. Where a flower would be cut: at hot ground the strip's own bare ground stands instead, layBare; at an end in the open
+    //  the end piece's own rock covers the ground from a few px under the line down, and the line itself stood out past it)
+    ctx.save(); ctx.beginPath(); const low = top + ((bareLow(w) - 1) * h) / f.h /* (a row over the bare ground's foot: no hair between the two) */, part = (p: number, q: number, way: 1 | -1, open: boolean) => { if (q <= p) return; if (open) ctx.rect(p, y + 5, q - p, low - y - 5); else bare.push([p, q, way]); };
+    // (where the two meet is on a whole pixel: over half a one each their foot, fading out, shone through as a hair)
+    const at = ctx.getTransform?.(), even = (x: number) => (at && at.a > 0 && !at.b && !at.c ? (Math.round(x * at.a + at.e) - at.e) / at.a : x);
+    const lay = (p: number, q: number, l: boolean, r: boolean) => { if (q <= p) return; const gl = l ? lipEnd(w, p, 1, ls, img) : p, gr = r ? lipEnd(w, q, -1, ls, img) : q, m = gl > p ? Math.min(q, even(gl)) : p, n = gr < q ? Math.max(m, even(gr)) : q; ctx.rect(p, low, q - p, top + h + 4 - low); if (n > m) ctx.rect(m, top - 4, n - m, low - top + 4); part(p, m, 1, !!ends?.left && p === x0); part(n, q, -1, !!ends?.right && q === x1); };
     let from = ends?.left ? x0 : a - LIP_W, open = !!ends?.left; for (const q of dry) { lay(from, q.x0 + 6, open, true); if (q.x1 - 6 > from) { from = q.x1 - 6; open = true; } } lay(from, ends?.right ? x1 : b + LIP_W, open, !!ends?.right); ctx.clip();
   }
   for (let x = Math.floor(a / LIP_W) * LIP_W; x < b; x += LIP_W) {
@@ -465,6 +512,7 @@ export function drawLip(ctx: C, w: number, x0: number, x1: number, y: number, vi
     ctx.drawImage(src, sx - l.x + bx, sy - l.y + by, sw, sh, x, top + (sy - l.y) * k, LIP_W + 0.6, sh * k);
   }
   if (cut) ctx.restore();
+  for (const [p, q, way] of bare) layBare(ctx, w, p, q, way, top, h, ls, img);
   return true;
 }
 
