@@ -20,7 +20,7 @@ import { LEVEL_95_REAL } from './level95.ts'; // (ENG-W5H)
 
 import { LEVEL_98 } from './level98.ts';
 
-import { LEVEL_99 } from './level99.ts'; // (ENG-W6MUD)
+import { LEVEL_99 } from './level99Paint.ts'; // (ENG-W6MUD)
 
 // (9-10's import)
 

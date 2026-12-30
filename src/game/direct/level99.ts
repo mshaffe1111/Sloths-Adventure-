@@ -14,7 +14,7 @@ import { CLIMB_CLEAR } from '../vineTop.ts';
 import type { HoardMap, Place, Way } from '../hoardWays.ts';
 import type { HoardRow } from '../twoHands.ts';
 import type { VisitRow } from '../visit.ts';
-import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
+import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 
 export type Way99 = 'whole' | 'one' | 'two' | 'pipe' | 'shaft' | 'boards' | 'three' | 'door';
 const style = 'moss_stone' as const, F = 1000, LOFT = F - 280, TOP = LOFT - 200, LEDGE = F - 230, LOW = LEDGE - 108, /** the top of every wall and low roof: out of reach of his stick and a hop on top of it (from a ledge at 480 it was not, and he went round the lid's lock over the roof) */ SKY = TOP - 300, /* (the ground goes on down out of the picture) */ DEEP = F + 220;
@@ -233,6 +233,3 @@ export function level99(s: Setting, way: Way99 = 'whole'): DirectLayout {
     })),
   };
 }
-/** the level itself, in its paint */
-export const paint99 = (s: Setting): DirectLayout => ({ ...level99(s), gray: undefined });
-export const LEVEL_99: DirectLevel = { id: '9-9', layouts: [{ normal: paint99('normal'), easy: paint99('easy') }] };

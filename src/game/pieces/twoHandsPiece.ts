@@ -9,11 +9,14 @@ import { drawHeroSprite } from '../heroSprite.ts';
 import { glowCopies, glowScaleNow, pickGlow } from '../glow.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform, Vine } from '../types.ts';
+import { hoardPainted, paintBars, paintDusk, paintHis, paintHotTop, paintHotWall, paintCoal, paintCord, paintEyes99, paintHooks, paintHouse, paintPipe, paintPlank, paintRope, paintSlab, paintThing, paintUnder, paintWorn } from '../hoardPaint.ts'; // (ART-W6: in paint)
+import { wearW9 } from '../w9Paint.ts';
 
 const C = { iron: '#17171c', bar: '#c3c3cf', dust: '#8d8a86', hole: '#3a3a42', lid: '#b9bcc9', stick: '#a58f78', sock: '#d9d2c4', rim: '#26262c', lit: '#fff6dc', cord: '#17171c' };
 
 /** a thing, standing on (0, 0), about 34 high; `one`: all of it in this one colour (its shape in the dust) */
 export function drawThing(ctx: CanvasRenderingContext2D, kind: ThingKind, one?: string) {
+  if (hoardPainted()) { paintThing(ctx, kind, !!one); return; }
   ctx.lineCap = ctx.lineJoin = 'round';
   const part = (make: () => void, c: string, w = 3) => { ctx.beginPath(); make(); ctx.strokeStyle = one ?? C.rim; ctx.lineWidth = one ? 1 : w; ctx.fillStyle = one ?? c; ctx.fill(); ctx.stroke(); };
   if (kind === 'lid') {
@@ -30,7 +33,7 @@ export function drawThing(ctx: CanvasRenderingContext2D, kind: ThingKind, one?: 
 
 export class TwoHandsPiece implements StagePiece {
   readonly kind = 'twoHands';
-  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  readonly layers: readonly PieceLayer[] = ['wall', 'world', 'front'];
   readonly it: TwoHands;
   readonly tools: HoardTools;
   /** he is in this hoard (HoardsPiece) */
@@ -211,7 +214,8 @@ export class TwoHandsPiece implements StagePiece {
     ctx.save(); ctx.beginPath(); ctx.rect(-70, -140, 140, 104); ctx.clip();
     const drew = drawHeroSprite(ctx, { ...p, x: 0, y: 0, vx: 0, grounded: true, drawDx: 0, noShadow: true } as typeof p, host.t);
     ctx.restore();
-    if (drew) {
+    if (drew && hoardPainted()) { ctx.scale(p.facing, 1); paintWorn(ctx); }
+    else if (drew) {
       ctx.lineJoin = 'round'; ctx.scale(p.facing, 1);
       ctx.fillStyle = C.sock; ctx.strokeStyle = C.rim; ctx.lineWidth = 3.5;
       ctx.beginPath(); ctx.moveTo(-22, -50); ctx.lineTo(22, -50); ctx.lineTo(17, -16); ctx.quadraticCurveTo(34, -14, 34, -6); ctx.quadraticCurveTo(34, 0, 24, 0); ctx.lineTo(-8, 0); ctx.quadraticCurveTo(-19, -1, -18, -14); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -222,8 +226,9 @@ export class TwoHandsPiece implements StagePiece {
   }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
+    if (layer === 'wall') { if (!hoardPainted()) return; const h = this.row.hot, v = host.view, sees = (a: number, b: number) => a < v.x + v.w && b > v.x; if (h && sees(h.x0, h.x1)) paintHotWall(ctx, h.x0, h.x1, h.floor); for (const q of this.row.his ?? []) if (sees(q.x - 120, q.x + 120)) paintHis(ctx, q.n, q.x, q.y); return; }
     ctx.save();
-    if (layer === 'world') this.room(ctx); else this.hands(ctx, host);
+    if (layer === 'world') { if (hoardPainted() && !this.row.from) paintHouse(ctx, host.view, host.platforms); if (hoardPainted()) for (const q of this.row.pipes ?? []) paintPipe(ctx, q.x0, q.x1, q.top, q.floor, host.view.x, host.view.x + host.view.w); this.room(ctx, host.t); } else this.hands(ctx, host);
     ctx.restore();
   }
   private at(ctx: CanvasRenderingContext2D, kind: ThingKind, x: number, y: number, o: { one?: string; turn?: number; k?: number } = {}) {
@@ -231,51 +236,56 @@ export class TwoHandsPiece implements StagePiece {
     drawThing(ctx, kind, o.one);
     ctx.restore();
   }
-  private room(ctx: CanvasRenderingContext2D) {
-    const it = this.it, R = this.row;
+  private room(ctx: CanvasRenderingContext2D, t: number) {
+    const it = this.it, R = this.row, paint = hoardPainted(); if (paint && R.hot) paintHotTop(ctx, R.hot.x0, R.hot.x1, R.hot.floor, t);
     for (const c of R.cracks ?? []) { ctx.fillStyle = C.iron; ctx.beginPath(); ctx.moveTo(c.x0, c.floor); ctx.lineTo(c.x1, c.floor); ctx.lineTo(c.x1 - 7, c.floor + 26); ctx.lineTo(c.x0 + 5, c.floor + 26); ctx.closePath(); ctx.fill(); }
     R.doors.forEach((d, k) => {
       // (a cord from each shape to its door)
       ctx.strokeStyle = it.open(k) ? C.lit : C.cord; ctx.lineWidth = 3;
-      for (const n of d.by) { const s = R.shapes[n]; ctx.beginPath(); ctx.moveTo(s.x, s.floor - 58); ctx.lineTo(s.x, d.top + 8); ctx.lineTo(d.x, d.top + 8); ctx.stroke(); }
+      for (const n of d.by) { const s = R.shapes[n]; if (paint) { paintCord(ctx, [[s.x, s.floor - 58], [s.x, d.top + 8], [d.x, d.top + 8]], it.open(k)); continue; } ctx.beginPath(); ctx.moveTo(s.x, s.floor - 58); ctx.lineTo(s.x, d.top + 8); ctx.lineTo(d.x, d.top + 8); ctx.stroke(); }
       const h = (d.floor - d.top) * (1 - this.up[k]), w = HANDS2.door;
       if (h < 2) return;
+      if (paint) { paintBars(ctx, d.x, d.top, h); return; }
       ctx.fillStyle = C.iron; ctx.fillRect(d.x - w / 2, d.top, w, h);
       ctx.fillStyle = C.bar; for (const x of [-6, 0, 6]) ctx.fillRect(d.x + x - 1.5, d.top, 3, Math.max(0, h - 5));
       ctx.fillRect(d.x - w / 2, d.top + h - 6, w, 4);
     });
     // THE SHAPES: a dusty slab against the wall, and the place where the thing always lay
     R.shapes.forEach((s, k) => {
-      const inIt = it.filled(k);
-      ctx.fillStyle = C.iron; ctx.beginPath(); ctx.roundRect(s.x - 28, s.floor - 58, 56, 58, 7); ctx.fill();
-      ctx.fillStyle = C.dust; ctx.beginPath(); ctx.roundRect(s.x - 25, s.floor - 55, 50, 52, 5); ctx.fill();
-      this.at(ctx, s.kind, s.x, s.floor - 11, { one: C.hole });
+      const inIt = it.filled(k), hot = inIt < 0 && (R.coals ?? []).some((c) => c.from === k);
+      if (paint) paintSlab(ctx, s.x, s.floor, hot); else { ctx.fillStyle = C.iron; ctx.beginPath(); ctx.roundRect(s.x - 28, s.floor - 58, 56, 58, 7); ctx.fill();
+      ctx.fillStyle = C.dust; ctx.beginPath(); ctx.roundRect(s.x - 25, s.floor - 55, 50, 52, 5); ctx.fill(); }
+      if (!paint || !hot) this.at(ctx, s.kind, s.x, s.floor - 11, { one: C.hole });
       // (it stirs as he stands there with a hand free: it would come out)
       if (inIt >= 0) this.at(ctx, s.kind, s.x, s.floor - 11, { turn: this.stirs === k ? Math.sin(it.t * 11) * 0.13 : 0 });
       if (this.glow[k] > 0) { ctx.globalAlpha = this.glow[k]; ctx.strokeStyle = C.lit; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(s.x - 28, s.floor - 58, 56, 58, 7); ctx.stroke(); ctx.globalAlpha = 1; }
     });
     // LOOSE BOARDS: light between them, no two quite level
     if (this.planks.length) {
-      for (const b of R.loose ?? []) { ctx.fillStyle = C.hole; ctx.fillRect(b.x0, b.floor - 1, b.x1 - b.x0, 17); ctx.globalAlpha = 0.85; ctx.fillStyle = C.lit; ctx.fillRect(b.x0, b.floor + 1, b.x1 - b.x0, 12); ctx.globalAlpha = 1; }
-      for (const q of this.planks) { ctx.save(); ctx.translate(q.x, q.y + 6 + q.dip); ctx.rotate(q.lean * (1 + q.dip * 0.4) + 0.9 * q.tip * q.tip); ctx.fillStyle = C.iron; ctx.fillRect(-q.w / 2 + 3, -8, q.w - 6, 16); ctx.fillStyle = C.stick; ctx.fillRect(-q.w / 2 + 5, -6, q.w - 10, 12); ctx.fillStyle = C.iron; ctx.fillRect(-q.w / 2 + 9, -2, 3, 3); ctx.fillRect(q.w / 2 - 12, -2, 3, 3); ctx.restore(); }
+      for (const b of R.loose ?? []) { if (paint) { paintUnder(ctx, b.x0, b.x1, b.floor); continue; } ctx.fillStyle = C.hole; ctx.fillRect(b.x0, b.floor - 1, b.x1 - b.x0, 17); ctx.globalAlpha = 0.85; ctx.fillStyle = C.lit; ctx.fillRect(b.x0, b.floor + 1, b.x1 - b.x0, 12); ctx.globalAlpha = 1; }
+      for (const [i, q] of this.planks.entries()) { ctx.save(); ctx.translate(q.x, q.y + 6 + q.dip); ctx.rotate(q.lean * (1 + q.dip * 0.4) + 0.9 * q.tip * q.tip); if (paint) { paintPlank(ctx, i * 2 + (i >> 2), q.w); ctx.restore(); continue; } ctx.fillStyle = C.iron; ctx.fillRect(-q.w / 2 + 3, -8, q.w - 6, 16); ctx.fillStyle = C.stick; ctx.fillRect(-q.w / 2 + 5, -6, q.w - 10, 12); ctx.fillStyle = C.iron; ctx.fillRect(-q.w / 2 + 9, -2, 3, 3); ctx.fillRect(q.w / 2 - 12, -2, 3, 3); ctx.restore(); }
     }
     // the ropes: rolled at the top till he stands there, then down
     (R.ropes ?? []).forEach((r, k) => {
       const u = Math.min(1, (this.fell[k] ?? 0) / 0.45), y = r.top + 8 + (r.bottom - r.top - 14) * u;
+      if (paint) { paintRope(ctx, r.x, r.top + 4, u > 0 ? y : r.top + 4, u < 1 ? (u > 0 ? y : r.top - 10) : null); return; }
       const line = (c: string, w: number) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(r.x, r.top + 4); ctx.lineTo(r.x, y); ctx.stroke(); };
       if (u > 0) { line(C.iron, 8); line(C.stick, 4.5); for (let q = r.top + 34; q < y; q += 34) { ctx.fillStyle = C.iron; ctx.beginPath(); ctx.arc(r.x, q, 6.5, 0, 7); ctx.fill(); ctx.fillStyle = C.stick; ctx.beginPath(); ctx.arc(r.x, q, 4.5, 0, 7); ctx.fill(); } }
       if (u < 1) { const q = u > 0 ? y : r.top - 10; ctx.strokeStyle = C.iron; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(r.x, q, 9, 0, 7); ctx.stroke(); ctx.strokeStyle = C.stick; ctx.lineWidth = 4.5; ctx.stroke(); }
     });
     // SOMEBODY LIVES IN THE SOCK, once it hangs in the wall and he has gone on: two eyes over its rim, and they blink. He comes back for it, and they duck
     { const k = R.shapes.findIndex((s) => s.kind === 'sock'); if (k >= 0 && this.lives > 0.8) { const s = R.shapes[k], u = Math.min(1, (this.lives - 0.8) * 3), shut = this.lives % 3.1 < 0.13;
+      if (paint) paintEyes99(ctx, s.x - 1.5, s.floor - 50 - 6 * u, u, shut, 1.5, 0); else
       for (const q of [-7, 3]) { ctx.fillStyle = C.iron; ctx.beginPath(); ctx.arc(s.x + q, s.floor - 50 - 6 * u, 5.5 * u, 0, 7); ctx.fill(); if (!shut) { ctx.fillStyle = C.lit; ctx.beginPath(); ctx.arc(s.x + q, s.floor - 50 - 6 * u, 4 * u, 0, 7); ctx.fill(); ctx.fillStyle = C.iron; ctx.beginPath(); ctx.arc(s.x + q + 1.5, s.floor - 50 - 6 * u, 1.8 * u, 0, 7); ctx.fill(); } } } }
     // the hole a coal comes out of glows till its lid is on; the coals
     for (const c of R.coals ?? []) if (it.filled(c.from) < 0) { const s = R.shapes[c.from]; this.shine(ctx, s.x, s.floor - 26, 42, 0.5 + 0.12 * Math.sin(it.t * 5)); }
     for (const c of this.tools.coals) if (!c.home) this.ahead(ctx, c.x, c.y, Math.sign(c.vx), HANDS2.light);
-    for (const c of this.tools.coals) { this.shine(ctx, c.x, c.y - HANDS2.coal, 34, 0.7); ctx.save(); ctx.translate(c.x, c.y - HANDS2.coal); ctx.rotate(c.turn); ctx.fillStyle = '#3a2a28'; ctx.beginPath(); ctx.arc(0, 0, HANDS2.coal, 0, 7); ctx.fill(); ctx.strokeStyle = '#ff8a3c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-10, -4); ctx.lineTo(0, 3); ctx.lineTo(9, -5); ctx.moveTo(0, 3); ctx.lineTo(-2, 11); ctx.stroke(); ctx.restore(); }
+    for (const c of this.tools.coals) { this.shine(ctx, c.x, c.y - HANDS2.coal, 34, 0.7); ctx.save(); ctx.translate(c.x, c.y - HANDS2.coal); ctx.rotate(c.turn); if (paint) { paintCoal(ctx, HANDS2.coal); ctx.restore(); continue; } ctx.fillStyle = '#3a2a28'; ctx.beginPath(); ctx.arc(0, 0, HANDS2.coal, 0, 7); ctx.fill(); ctx.strokeStyle = '#ff8a3c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-10, -4); ctx.lineTo(0, 3); ctx.lineTo(9, -5); ctx.moveTo(0, 3); ctx.lineTo(-2, 11); ctx.stroke(); ctx.restore(); }
     // THE HOOKS by the way out: a board on the wall, two hooks; what he hangs up swings a little
-    if (R.hooks) { const [a, b] = R.hooks.at, y = R.hooks.floor - 92; ctx.fillStyle = C.iron; ctx.fillRect(a - 34, y - 9, b - a + 68, 18); ctx.fillStyle = C.stick; ctx.fillRect(a - 31, y - 6, b - a + 62, 12); for (const x of [a, b]) for (const [c, w] of [[C.iron, 8], [C.bar, 4]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y + 2); ctx.lineTo(x, y + 16); ctx.arc(x + 6, y + 16, 6, Math.PI, 0, true); ctx.stroke(); } }
-    if (R.peeps) { const s = R.peeps, u = this.peep.out; ctx.fillStyle = C.iron; ctx.beginPath(); ctx.roundRect(s.x - 28, s.floor - 58, 56, 58, 7); ctx.fill(); ctx.fillStyle = C.dust; ctx.beginPath(); ctx.roundRect(s.x - 25, s.floor - 55, 50, 52, 5); ctx.fill(); this.at(ctx, 'sock', s.x, s.floor - 11, this.peep.in ? {} : { one: C.hole }); if (this.peep.in && u > 0.05) this.twoEyes(ctx, s.x - 2, s.floor - 50 - 9 * u, u, this.seen); }
+    if (R.hooks && paint) paintHooks(ctx, (R.hooks.at[0] + R.hooks.at[1]) / 2, R.hooks.floor - 92);
+    else if (R.hooks) { const [a, b] = R.hooks.at, y = R.hooks.floor - 92; ctx.fillStyle = C.iron; ctx.fillRect(a - 34, y - 9, b - a + 68, 18); ctx.fillStyle = C.stick; ctx.fillRect(a - 31, y - 6, b - a + 62, 12); for (const x of [a, b]) for (const [c, w] of [[C.iron, 8], [C.bar, 4]] as const) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y + 2); ctx.lineTo(x, y + 16); ctx.arc(x + 6, y + 16, 6, Math.PI, 0, true); ctx.stroke(); } }
+    if (R.peeps && paint) { const s = R.peeps, u = this.peep.out; paintSlab(ctx, s.x, s.floor, false); this.at(ctx, 'sock', s.x, s.floor - 11, this.peep.in ? {} : { one: C.hole }); if (this.peep.in && u > 0.05) this.twoEyes(ctx, s.x - 2, s.floor - 50 - 9 * u, u, this.seen); }
+    else if (R.peeps) { const s = R.peeps, u = this.peep.out; ctx.fillStyle = C.iron; ctx.beginPath(); ctx.roundRect(s.x - 28, s.floor - 58, 56, 58, 7); ctx.fill(); ctx.fillStyle = C.dust; ctx.beginPath(); ctx.roundRect(s.x - 25, s.floor - 55, 50, 52, 5); ctx.fill(); this.at(ctx, 'sock', s.x, s.floor - 11, this.peep.in ? {} : { one: C.hole }); if (this.peep.in && u > 0.05) this.twoEyes(ctx, s.x - 2, s.floor - 50 - 9 * u, u, this.seen); }
     for (const q of it.things) if (q.kind === 'sock' && q.is === 'comes') { const hop = Math.abs(Math.sin(it.t * 9)), sq = 1 + 0.08 * (hop - 0.5); ctx.save(); ctx.translate(q.x, q.y); ctx.scale(1 / sq, sq); drawThing(ctx, 'sock'); if (this.eyes) this.twoEyes(ctx, -2, -42, 1, 1); ctx.restore(); }
     for (const q of it.things) if (this.eyes && q.kind === 'sock' && q.is === 'lies' && !q.hung) this.twoEyes(ctx, q.x - 2, q.y - 32 - 10 * this.awake, this.awake, this.seen);
     for (const q of it.things) if (q.is === 'lies' || q.is === 'falls') this.at(ctx, q.kind, q.x, q.y - (q.hung ? 40 : 0), { turn: q.is === 'falls' ? q.vy * 0.004 : q.hung ? 0.07 * Math.sin(it.t * 2.2 + q.x) : 0 });
@@ -292,7 +302,7 @@ export class TwoHandsPiece implements StagePiece {
   /** the one in the sock, as it hops along (0, 0 its foot) */
   friend(ctx: CanvasRenderingContext2D) { drawThing(ctx, 'sock'); this.twoEyes(ctx, -2, -42, 1, 1); }
   private twoEyes(ctx: CanvasRenderingContext2D, x: number, y: number, u: number, way: number) {
-    if (u < 0.05) return; const shut = this.it.t % 3.1 < 0.13;
+    if (u < 0.05) return; const shut = this.it.t % 3.1 < 0.13; if (hoardPainted()) { paintEyes99(ctx, x, y, u, shut, 1.5 * way, 0); return; }
     for (const q of [-5, 5]) { ctx.fillStyle = C.iron; ctx.beginPath(); ctx.arc(x + q, y, 5.5 * u, 0, 7); ctx.fill(); if (!shut) { ctx.fillStyle = C.lit; ctx.beginPath(); ctx.arc(x + q, y, 4 * u, 0, 7); ctx.fill(); ctx.fillStyle = C.iron; ctx.beginPath(); ctx.arc(x + q + 1.5 * way, y, 1.8 * u, 0, 7); ctx.fill(); } }
   }
   private shine(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, a: number) { ctx.globalAlpha = a; ctx.drawImage(pickGlow(glowCopies('#ff8a3c', 'orb', 128), r * 2 * glowScaleNow(ctx)), x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1; }
@@ -312,11 +322,11 @@ export class TwoHandsPiece implements StagePiece {
 /** SEVERAL HOARDS IN ONE LEVEL, one after the other (HoardRow.from): each its own things and its own hands. He is in the last one he has come to, and only that one hears his tap and holds the view */
 export class HoardsPiece implements StagePiece {
   readonly kind = 'twoHands';
-  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  readonly layers: readonly PieceLayer[] = ['wall', 'world', 'front'];
   private n = 0;
   /** the furthest room he has been in; how fast the sock goes up and down on its way */
   private come = -1; private vy = 0;
-  constructor(readonly rooms: readonly TwoHandsPiece[]) {
+  constructor(readonly rooms: readonly TwoHandsPiece[], /** where the last room begins that has none (visitPiece.ts), or 0 */ private readonly after = 0) {
     // THERE IS ONLY ONE SOCK (the lead, 12-29: never two in one picture). It is not in a room he has not come to: it hops after him. From its third on its eyes are seen: somebody lives in it
     let n = 0; for (const q of rooms) { const i = q.row.things.findIndex((t) => t.kind === 'sock'); if (i >= 0) { q.eyes = ++n > 2; if (n > 1) Object.assign(q.it.things[i], { is: 'comes', free: false }); } }
   }
@@ -356,9 +366,11 @@ export class HoardsPiece implements StagePiece {
   holdsHim() { return this.rooms.some((q) => q.holdsHim()); }
   respawn() { this.rooms.forEach((q) => q.respawn()); }
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost) { return this.now.drawHero(ctx, host); }
-  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) { for (const q of this.rooms) q.draw(ctx, layer, host); const w = this.way; if (w && w.i < 0 && layer === 'world') { ctx.save(); ctx.translate(w.x, w.y); this.rooms[w.room].friend(ctx); ctx.restore(); } }
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) { if (layer === 'wall' && hoardPainted()) paintDusk(ctx, host.view, this.from ??= [...this.rooms.map((q) => q.row.from ?? 0), ...(this.after ? [this.after] : [])]); for (const q of this.rooms) q.draw(ctx, layer, host); const w = this.way; if (w && w.i < 0 && layer === 'world') { ctx.save(); ctx.translate(w.x, w.y); this.rooms[w.room].friend(ctx); ctx.restore(); } }
+  private from: number[] | null = null;
 }
 export const TWO_HANDS_PIECE: PieceKind = { id: 'twoHands', start: (stage, host) => {
+  if (stage.hoards?.length) { wearW9(!stage.gray); hoardPainted(); }
   const rooms = (stage.hoards ?? []).map((h) => new TwoHandsPiece(h.row, h.doors, host.platforms, (h.ropes ?? []).map((id) => stage.vines.find((v) => v.id === id)!)));
-  return rooms.length > 1 ? new HoardsPiece(rooms) : rooms[0] ?? null;
+  return rooms.length > 1 ? new HoardsPiece(rooms, stage.visit ? stage.visit.row.twig - 270 : 0) : rooms[0] ?? null;
 } };

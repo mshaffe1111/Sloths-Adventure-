@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { hand98 } from './w98hand.mjs';
 import { hand99 } from './w99hand.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), `dist-toy-${process.argv[2]}`), toy = process.argv[2], hand = { w98: hand98, w98p: hand98, w99: hand99 }[toy], first = { w98: 'whole', w98p: 'whole', w99: 'whole' }[toy], [out, way = first, set = 'normal', who = 'late', seed = '1', every = '0'] = process.argv.slice(3), shots = process.argv.includes('shots');
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), `dist-toy-${process.argv[2]}`), toy = process.argv[2], hand = { w98: hand98, w98p: hand98, w99: hand99, w99p: hand99 }[toy], first = { w98: 'whole', w98p: 'whole', w99: 'whole', w99p: 'whole' }[toy], [out, way = first, set = 'normal', who = 'late', seed = '1', every = '0'] = process.argv.slice(3), shots = process.argv.includes('shots');
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
