@@ -172,9 +172,9 @@ test('the boulder as it runs is the boulder of the tool: 150 plays by chance on 
     for (let p = 0; p < 150; p++) {
       const f = new FlipWall(help === 1 ? { ...wall95(k), eases: undefined } : wall95(k)), S = f.row.steps;
       const mine: number[] = w.cells.map((q: { r: number; c: number; ch: string }) => S.findIndex((a, i) => Math.abs(a.x - (q.c - c0.c) * FLIP.dx) < 1 && Math.round((a.y - (f.row.far?.includes(i) ? 78 : 0)) / FLIP.dy) === q.r - c0.r));
-      f.tries = help === 1 ? BOULDER.tries : help === 4 ? 4 : 0; f.knows = help === 3; const dt = f.beatS / 24; /* (its beats are longer for who has lost here) */
+      const one = (f.row.eases?.[1] ?? 1) - 1; /* (one of its helps, not yet the second) */ f.tries = help === 1 ? BOULDER.tries : help === 4 ? one : 0; f.knows = help === 3; const dt = f.beatS / 24; /* (its beats are longer for who has lost here) */
       let s: Beat = { ...begin(w), black: w.black }, hard = 0;
-      if (help === 4) { f.tries = 4; f.again(); w.cells.forEach((_: unknown, i: number) => { if (f.steps[mine[i]].hard) hard |= 1 << i; }); assert.equal(f.steps.filter((q) => q.hard).length, 2); f.again(); assert.equal(f.steps.filter((q) => q.hard).length, 2, 'two, and not two more each time'); }
+      if (help === 4) { f.tries = one; f.again(); w.cells.forEach((_: unknown, i: number) => { if (f.steps[mine[i]].hard) hard |= 1 << i; }); assert.equal(f.steps.filter((q) => q.hard).length, 2); f.again(); assert.equal(f.steps.filter((q) => q.hard).length, 2, 'two, and not two more each time'); }
       // (that one is there before he begins, and the lizard has been on it; or he knows, and its landing has turned its step)
       if (k === 'hunt') { run(f, 4); assert.equal(f.it!.phase, 'sits'); s.it = w.enter; if (f.knows) s.black &= ~(1 << w.enter); }
       for (let n = 0; n < 40; n++) {
@@ -212,7 +212,7 @@ test('two boulders: from every coloring it can be done, nobody gets stuck, and m
       s = T.beat(w, s, to, o);
       if (was.a < 0 && was.clock + 1 >= 2 && (s.he === o.p || s.he === o.q)) break;
       if (to !== was.he) f.flick((w.cells[to].c - w.cells[was.he].c) * FLIP.dx, (w.cells[to].r - w.cells[was.he].r) * FLIP.dy);
-      f.says.length = 0; let c = false; for (let i = 0; i < (n ? 24 : 26) && !c; i++) { f.step(dt); c = f.says.includes('caught'); }
+      f.says.length = 0; let c = false; for (let i = 0; i < (n ? 24 : 26) && !c; i++) { Object.assign(f, { here: 0 }); /* (a wall helps with time: its own test, below) */ f.step(dt); c = f.says.includes('caught'); }
       beats++; if (!c && !f.reds) break;
       assert.equal(c, !!s.caught, `play ${p}, beat ${n + 1}: caught`); if (c) { caught++; break; }
       const at = (it: FlipWall['it']) => (!it || it.phase === 'away' || it.phase === 'drop' ? -1 : mine.indexOf(it.phase === 'leap' ? it.to : it.at)); if (s.ca || s.cb) cold++;
@@ -373,6 +373,6 @@ test('the wall that shows asks for one choice: he stands to the left, and what c
   }
 });
 test('the wall of the lure: its first loss costs no heart, by the boulder or by a step that sinks; after the second Dot says it in eight words, though he has jumped on it already', () => {
-  const r = wall95('lead'); assert.equal(r.free, 1); assert.deepEqual([r.tell!.after, r.tell!.still], [2, true]); assert.ok(r.tell!.say.split(' ').length <= 8); for (const k of ['hunt', 'jump', 'two', 'five', 'peak'] as const) assert.equal(wall95(k).free, undefined, k);
-  const w = new FlipWall(r); w.tries = 1; assert.ok(w.spared); w.tries = 2; assert.ok(!w.spared); assert.equal(new FlipWall(wall95('hunt')).spared, true); const h = new FlipWall(wall95('hunt')); h.tries = 1; assert.equal(h.spared, false);
+  const r = wall95('lead'); assert.equal(r.free, 1); assert.deepEqual([r.tell!.after, r.tell!.still], [2, true]); assert.ok(r.tell!.say.split(' ').length <= 8); for (const k of ['hunt', 'shown', 'lead', 'two'] as const) assert.equal(wall95(k).free, 1, `${k}: something new there, and its first loss costs no heart (the lead, 12-30: a child lost two at the fourth wall and two at the eighth)`); for (const k of ['jump', 'five', 'peak', 'nap'] as const) assert.equal(wall95(k).free, undefined, k);
+  const w = new FlipWall(r); w.tries = 1; assert.ok(w.spared); w.tries = 2; assert.ok(!w.spared); const h = new FlipWall(wall95('hunt')); h.tries = 1; assert.equal(h.spared, true); h.tries = 2; assert.equal(h.spared, false); const j = new FlipWall(wall95('jump')); assert.equal(j.spared, true); j.tries = 1; assert.equal(j.spared, false);
 });

@@ -65,6 +65,8 @@ test("a flick goes down too: Dot's word for it gets through her own queue on Tip
     const w = f.wall, at = (i: number) => { w.at = i; const q = w.place(i); w.x = q.x; w.y = q.y; }; at(2); w.steps.forEach((q, i) => { q.red = i === 1; }); assert.ok(!up.includes(slant)); go(150); assert.ok(up.includes(slant), `${s}: ${up.join(' | ')}`);
     const D: Array<{ x0: number; y0: number; x1: number; y1: number }> = [], q = w.place(1); f.guideDangers(D); assert.ok(D.some((b) => b.x0 < q.x - 30 && b.x1 > q.x + 30 && b.y0 < q.y - 40 && b.y1 > q.y), 'the red step kept clear');
     go(90); assert.equal(lines.length, 2, 'and again'); assert.deepEqual(lines.map((q) => q?.kind), ['teach', 'must']); assert.ok(engineGuideLine(SLANT_95, ID, { warn: true, dot: false } as never), 'with Dot off too');
+    // (and a word for who is stuck is HELP: a plain tip is dropped on Normal; once at each wall)
+    const O: object[] = [], was = cb.onGuide; cb.onGuide = (t, n, gone, o) => { if (t === "It can't bite its own back!") O.push(o ?? {}); was(t, n, gone, o); }; (w as { row: object }).row = { ...w.row, slant: undefined, tell: { after: 1, say: "It can't bite its own back!" } }; w.tries = 2; go(60); assert.equal(O.length, 1); assert.ok('lost' in O[0], JSON.stringify(O));
   }
   setDifficulty('normal'); forgetSent();
 });
