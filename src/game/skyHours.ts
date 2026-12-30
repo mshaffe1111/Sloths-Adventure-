@@ -53,6 +53,13 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
     clear: ['#c8f4f0', '#86dfe0', '#3ea9bd', '#1f7a96'], top: [[172, 246, 228, 0.55], [220, 255, 242, 0.8]], gray: ['#7f8789', '#676f71', '#4b5254'],
     sand: ['#fff3c8', '#f3dca0', '#d8ba80', '#ae9262'],
   },
+  // (9-5's noon over the lava, ART-W6: its black columns bleached by the sun; no water lies in it: its water's colors are World 6's noon, never shown)
+  w9crust: {
+    sun: '#fffbe4', deep: '#a04a1e',
+    earth: [198, 146, 92, 0.42], pale: 0.16, edge: [255, 240, 196, 0.6], wood: [214, 170, 116, 0.36], pool: { col: '#fffdf0', a: 0.34 },
+    clear: ['#c8f4f0', '#86dfe0', '#3ea9bd', '#1f7a96'], top: [[172, 246, 228, 0.55], [220, 255, 242, 0.8]], gray: ['#7f8789', '#676f71', '#4b5254'],
+    sand: ['#fff3c8', '#f3dca0', '#d8ba80', '#ae9262'],
+  },
   // (World 9 in the morning, deep under the leaves: 9-3, ART-W6; no water lies in it: its water's colors are World 6's noon, never shown)
   w9leaf: {
     sun: '#fdf2b8',
@@ -175,7 +182,7 @@ export const softLight = (): SkyHour['pool'] | null => (isLean() ? soft : null);
 
 /** UPRIGHT the view shows less than half of a far painting. One with a landmark stands there by itself: `from`, how far into the painting (0 to 1 of its width) the view begins; `far`, the share of his way it goes. World 9's rose
  *  dawn: its volcano is in the picture from the first step to the last; it came into sight after 85 s (READ-1, 12-28). Sideways it goes as everywhere */
-const UPRIGHT: Readonly<Record<string, { far: number; from: number }>> = { w9rose: { far: 0.0095, from: 0.55 }, w9field: { far: 0.007, from: 0.5 }, w9dusk: { far: 0.004, from: 0.5 } };
+const UPRIGHT: Readonly<Record<string, { far: number; from: number }>> = { w9rose: { far: 0.0095, from: 0.55 }, w9field: { far: 0.007, from: 0.5 }, w9dusk: { far: 0.004, from: 0.5 }, w9crust: { far: 0.004, from: 0.5 } };
 let tall: { far: number; from: number } | null = null;
 export const uprightFar = (): { far: number; from: number } | null => (isLean() ? tall : null); // (as softLight: the shipped levels keep theirs)
 
