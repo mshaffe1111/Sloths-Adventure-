@@ -7,6 +7,7 @@
  * DOING NOTHING makes her happy: she pours no more, she says so, and in the end a soft chair has him. It costs time, never a heart.
  * Her picture is teaArt.ts; her row, her words and her room are the level's (direct/level510.ts). Her parlour is as wide as the phone is held (SPANS), so everything stands from its middle and its floor (CX, F).
  */
+import { controlStyle } from './controlPrefs.ts';
 import { sound } from './audio.ts';
 import { drawDotFrame, flyFrame, warmDot } from './dotSprite.ts';
 import { heroStill } from './heroSprite.ts';
@@ -266,7 +267,7 @@ const lets = new WeakMap<Guardian, { y: number; left: number; was: boolean; on: 
 /** THE SHELF: upright one, high over her; sideways there is no room over her, so two small ones, left and right of her. The n-th of them stands at x, on y, so big */
 export const shelf = (n: number, need: number, wide: boolean): { x: number; y: number; k: number } => {
   if (!wide) { const d = Math.min(40, 396 / need); return { x: CX + (n - (need - 1) / 2) * d, y: SHELF, k: (0.9 * d) / 40 }; }
-  const l = Math.ceil(need / 2), left = n < l, m = left ? l : need - l, i = left ? n : n - l, d = Math.min(29, 150 / l); return { x: (left ? TEA.x0 + 62 : TEA.x1 - 62) + (i - (m - 1) / 2) * d, y: TEA.tops[2] - 78, k: (0.68 * d) / 29 };
+  const l = Math.ceil(need / 2), left = n < l, m = left ? l : need - l, i = left ? n : n - l, d = Math.min(29, 132 / l), mid = 122 + ((m - 1) / 2) * d + 18; /* (close to her on both sides: the lives stand at the picture's left) */ return { x: CX + (left ? -mid : mid) + (i - (m - 1) / 2) * d, y: TEA.tops[2] - 78, k: (0.68 * d) / 29 };
 };
 /** how high her face is: always over the top table, never behind it (only her arm with the pot goes down) */
 export const faceY = (wide: boolean, table: 0 | 1 | 2 | null): number => TEA.tops[2] - (wide ? 57 : 68) + (table === null ? 0 : (2 - table) * 4);
@@ -295,11 +296,13 @@ function fit(host: PieceHost, g: Guardian) {
   for (const f of host.platforms) if (TEA.tops.some((y) => y === f.y)) { f.x = TEA.left; f.width = TEA.right - TEA.left; } else if (f.y < TEA.tops[2]) { if (f.x < CX) f.width = TEA.x0 - f.x; else { f.width += f.x - TEA.x1; f.x = TEA.x1; } }
   if (was === want || g.round instanceof Sits) return; const k = want / was, at = (x: number) => CX + (x - CX) * k; host.player.x = at(host.player.x); if (g.round instanceof Pours) { for (const c of g.round.cups) c.x = at(c.x); g.round.chair = null; }
 }
+/** upright: where the floor stands (a share of the view's height). On a short phone lower, so that her shelf is under the hearts and the lights, and her words over her head, not on her face (320 x 568, 12-30); with the drawn buttons as high as they need it */
+export const footOf = (v: { w: number; h: number; zoom?: number }): number => (controlStyle() === 'pad' ? 0.66 : Math.min(0.8, Math.max(0.66, (F + 40 - SHELF + 34 + 88 / (v.zoom ?? 0.74)) / v.h)));
 export const HOSTESS: GuardianCast = {
   rounds: (row, easy) => { warmDot(); loadTeaArt(); return row.rounds.map((_, i) => (i === 2 ? new Sits(easy) : new Pours((easy ? POURS.easy : POURS.normal)[i], easy, i > 0, i > 0 ? TRIO[easy ? 'easy' : 'normal'] : [], (easy ? row.rounds[i].easyNeed : row.rounds[i].need) ?? row.need))); },
-  mouth: (g) => { const H = hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70 }; /* (over: her shelves have gone up, so the card stands over her back, under the hearts and the lives: it lay across them in the real 5-10, 12-30) */ if (g.part === 'over') return { x: H.x, y: H.y - 100, head: { x0: H.x - 74, x1: H.x + 74, y: H.y - 100 } }; return { x: H.x, y: H.y - 108, /* (beside her, and high: under it lies the end she pours at) */ head: { x0: H.x - 74, x1: H.x + 74, y: H.y - (seated(g) ? 20 : 78) } }; },
+  mouth: (g) => { const H = hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70 }; /* (over: her shelves have gone up, so the card stands over her back, under the hearts and the lives: it lay across them in the real 5-10, 12-30) */ if (g.part === 'over') return { x: H.x, y: H.y - 100, head: { x0: H.x - 74, x1: H.x + 74, y: H.y - 100 } }; return { x: H.x, y: H.y - 108, head: { x0: H.x - 74, x1: H.x + 74, y: H.y - (seated(g) ? 20 : 6) } }; },
   // (sideways as near as it goes: the box is what `near` can hold, bossCamera.ts nearHolds; under the hearts there is still room for her, the shelves and him on the top table)
-  look: (_g, _p, v) => (v.w > v.h ? { x0: TEA.x0, x1: TEA.x1, y0: F - 218, y1: F + 14, near: true, still: 'both', rate: 3 } : /* (the frame keeps 40 px more round its box, bossCamera.ts: so all of the room is just in) */ { x0: TEA.x0 + 38, x1: TEA.x1 - 38, y0: SHELF - 34, y1: F + 40, wide: 1.9, still: 'both', foot: 0.66, rate: 3 }),
+  look: (_g, _p, v) => (v.w > v.h ? { x0: TEA.x0, x1: TEA.x1, y0: F - 218, y1: F + 14, near: true, still: 'both', /* (it stands: it sank as he went down to the lowest table, and the lights lay on her lace) */ foot: 0.885, rate: 3 } : /* (the frame keeps 40 px more round its box, bossCamera.ts: so all of the room is just in) */ { x0: TEA.x0 + 38, x1: TEA.x1 - 38, y0: SHELF - 34, y1: F + 40, wide: 1.9, still: 'both', foot: footOf(v), rate: 3 }),
   // (her face, and all of her tables: one place that stands still, so a card finds room beside it at once and never has to move. It lay over her face, and ran from the cups; the real 5-10, 12-30)
   wants(g) {
     const H = H0(g), top = H.y - 60, wide = span.now === SPANS.side, r = g.round; if (!(r instanceof Pours)) return [{ x0: CX - SEATS.off - 60, x1: CX + SEATS.off + 60, y0: top, y1: F + 10 }];

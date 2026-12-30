@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CHAIR, CUP, faceOf, faceY, glowOf, MUG, SPANS, POURS, Pours, SEATS, shelf, Sits, TEA, TEA_ROW, TEA_TOY, teaLayout } from './direct/teaHarness.ts';
 import { readFileSync } from 'node:fs';
-import { CX, HOSTESS } from './teaCast.ts';
+import { CX, footOf, HOSTESS } from './teaCast.ts';
 import { anyCakeEaten } from './w5Kit.ts';
 import type { StageStats } from './badges.ts';
 import { GUARDIANS, guardianFaults, type GuardDoes } from './guardian.ts';
@@ -184,4 +184,7 @@ test('everybody hears whose the tall one is, whichever way he goes; and "It\'s o
 test('a full shelf is put away cup after cup, and only then it is longer; both shelves hold eleven inside the room', () => {
   for (const wide of [false, true]) { const Q = Array.from({ length: 11 }, (_, n) => shelf(n, 11, wide)); assert.ok(Q.every((q) => q.x > TEA.x0 - 40 && q.x < TEA.x1 + 40)); for (let i = 1; i < 11; i++) if (!wide || i !== 6) assert.ok(Q[i].x - Q[i - 1].x > 44 * Q[i].k * 0.75, `${wide} ${i}`); }
   const src = readFileSync(new URL('./teaCast.ts', import.meta.url), 'utf8'); assert.match(src, /since > 2\.5 \|\| !away\(/);
+});
+test('on every phone, upright, her shelf hangs under the hearts and the lights, and there is room for her words over her head (320 x 568 had neither, 12-30)', () => {
+  for (const [w, h] of [[320, 568], [360, 640], [375, 667], [360, 740], [390, 844], [412, 915]]) { const zoom = w / 528, v = { w: 528, h: h / zoom, zoom }, top = F + 40 - v.h * footOf(v), css = (y: number) => (y - top) * zoom; assert.ok(css(shelf(0, 11, false).y - 30) >= 84, `${w} x ${h}: the shelf ${css(shelf(0, 11, false).y - 30).toFixed(0)}`); assert.ok(css(faceY(false, null) - 108) - 12 - 57 >= 96, `${w} x ${h}: her words`); assert.ok(css(F) < h * 0.8, 'the floor over the thumbs'); }
 });
