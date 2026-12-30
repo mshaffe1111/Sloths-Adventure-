@@ -38,6 +38,7 @@
  * entry that no longer shows up fails the check until it is deleted, and knowncheck.mjs fails when one is added. A contact sheet of every
  * screen with a breach (outlined red, numbered) is written to <out>/contact.jpg.
  */
+import { verdictOf } from './clipverdict.mjs';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import net from 'node:net';
@@ -349,7 +350,7 @@ function stillFrames({ max }) {
 }
 
 // ---- one walk: one save at one size -----------------------------------------------------------------------------------------------
-async function walk(browser, base, save, size, devBase) {
+async function walk(browser, base, save, size, devBase, kept) {
   const tag = `${save} ${size.id}`;
   const ctx = await browser.newContext({ viewport: size.viewport, deviceScaleFactor: 1, hasTouch: true, isMobile: true, serviceWorkers: 'block' });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
@@ -358,10 +359,9 @@ async function walk(browser, base, save, size, devBase) {
   const cdp = await ctx.newCDPSession(page);
   await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: size.insets });
   if (CPU > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
-  const errors = [];
+  // (kept outside: a walk that breaks off keeps what it has seen, clipverdict.mjs)
+  const { errors, found, missed } = kept;
   page.on('pageerror', (e) => errors.push(e.message));
-  const found = [];
-  const missed = [];
   let shotN = 0;
   // requests in flight on this page (a sound streaming is not the screen; an aborted one ends with requestfailed)
   const inflight = new Set();
@@ -1089,7 +1089,7 @@ try {
   // warm vite's dependency pass once, so six pages don't race it
   { const p = await browser.newPage(); await p.goto(`${server.url}/?lessons=off`); await p.locator('.ttl-play').waitFor({ timeout: 90000 }).catch(() => {}); await p.close(); }
   const jobs = SAVES.flatMap((s) => SIZES.map((z) => [s, z])).filter(([s, z]) => !process.env.CLIPCHECK_WALKS || process.env.CLIPCHECK_WALKS.split(',').includes(`${s}:${z.id}`));
-  results = await Promise.all(jobs.map(([s, z]) => walk(browser, server.url, s, z, devServer.url).catch((e) => ({ tag: `${s} ${z.id}`, found: [], missed: [`walk: ${e.message.split('\n')[0]}`], errors: [] }))));
+  results = await Promise.all(jobs.map(([s, z]) => { const kept = { errors: [], found: [], missed: [] }; return walk(browser, server.url, s, z, devServer.url, kept).catch((e) => ({ tag: `${s} ${z.id}`, ...kept, broke: `${e.message.split('\n')[0]} (after ${Math.round((Date.now() - t0) / 1000)} s)` })); }));
 } finally {
   await browser.close();
   server.stop();
@@ -1122,6 +1122,8 @@ for (const [k, { b, where }] of [...groups].sort((a, z) => order[a[1].b.kind] - 
 const missed = results.flatMap((r) => r.missed.map((m) => `${r.tag}: ${m}`));
 const errs = [...new Set(results.flatMap((r) => r.errors))];
 console.log('\n' + (lines.join('\n') || '✓ no breaches'));
+const broke = results.filter((r) => r.broke).map((r) => `${r.tag}: ${r.broke}`);
+if (broke.length) console.log(`\nWALKS THAT BROKE OFF (what came after was NOT looked at):\n  ${broke.join('\n  ')}`);
 if (missed.length) console.log(`\ncould not open:\n  ${missed.join('\n  ')}`);
 if (errs.length) console.log(`\npage errors:\n  ${errs.slice(0, 6).join('\n  ')}`);
 // known entries that no longer show up: delete them from clipknown.json
@@ -1129,8 +1131,7 @@ const live = new Set([...groups.values()].map(({ b }) => knownKey(b)));
 const stale = KNOWN.known.filter((k) => !live.has(knownKey(k)));
 // (only a full walk can say an entry is gone: CLIPCHECK_ONLY / CLIPCHECK_WALKS runs skip this)
 const fullRun = !ONLY && !process.env.CLIPCHECK_WALKS;
-if (stale.length && fullRun) console.log(`\n✗ stale known entries: fixed, so delete them from tools/perf/clipknown.json (the list only shrinks):\n  ${stale.map((k) => `${k.kind} ${k.sel} "${k.text}"`).join('\n  ')}`);
-const staleN = fullRun ? stale.length : 0;
+if (stale.length && fullRun && !missed.length && !broke.length) console.log(`\n✗ stale known entries: fixed, so delete them from tools/perf/clipknown.json (the list only shrinks):\n  ${stale.map((k) => `${k.kind} ${k.sel} "${k.text}"`).join('\n  ')}`);
 fs.writeFileSync(path.join(out, 'breaches.json'), JSON.stringify([...groups.values()].map(({ b, where }) => ({ kind: b.kind, sel: b.sel, text: b.text, detail: b.detail, where: [...new Set(where)] })), null, 1));
 
 // the contact sheet: every screen with a breach, the breaches listed under it
@@ -1152,6 +1153,6 @@ figure{margin:0;background:#333;padding:4px;width:260px}figure.side{width:420px}
   await b2.close();
 }
 const secs = Math.round((Date.now() - t0) / 1000);
-const verdict = fresh ? `FAIL: ${fresh} new breach(es)` : staleN ? `FAIL: ${staleN} stale known entr${staleN === 1 ? 'y' : 'ies'}` : missed.length ? 'FAIL: some screens could not be opened' : 'PASS';
-console.log(`\n${verdict}${known ? ` (${known} known)` : ''} (${secs} s; contact sheet and breaches.json in ${out})`);
-process.exit(fresh || staleN ? 1 : missed.length ? 2 : 0);
+const verdict = verdictOf({ fresh, known, stale, missed, broke, fullRun, secs, out });
+console.log(`\n${verdict.line}`);
+process.exit(verdict.code);
