@@ -18,8 +18,8 @@ import { drawSight, SIGHT } from './threadSights.ts';
 export const HOLD_SAYS = 'Hold on. Let it come.';
 /** and what he thinks in the first room, the moment it first hops where he hopped (the lead, 12-28: it stood on the test page only) */
 export const DOES_SAYS = 'It does what I did.';
-/** ... and on a storey he goes about on without having come by its knot: nothing follows him there, and its lantern stays dark (the lead, 12-29) */
-export const KNOT_SAYS = 'The knot first, then the lantern.';
+/** ... and on a storey he goes about on without having come by its knot: nothing follows him there. (Not "then the lantern": not every storey has one, and by the buds the one in sight hung on the storey below; the lead, 12-30) */
+export const KNOT_SAYS = 'The knot first.';
 /** a shut gate he stands at calls its dark lamps every so often (s) */
 const ASKS = 5;
 const C = { stone: '#8b8b98', dark: '#2a2a31', edge: '#c3c3cf', thread: '#e9e4d6', iron: '#17171c', cold: '#4b4b56', warm: '#ffcf7a', hot: '#fff6dc' };
