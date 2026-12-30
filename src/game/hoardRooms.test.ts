@@ -240,6 +240,14 @@ test('DOT AND FLICKER TALK IN THE PORCH, all four lines: who is not in the pictu
     }
   }
 });
+test('... AND ON NORMAL TOO, before any chat (the lead, 12-30): each hint goes out as help, which her settings Help and Tips both say and Quiet does not, though it was sent as a tip Tips never said; and it is taken back once it is over', async () => {
+  const { engineGuideLine } = await import('./dotLines.ts'), { helpAllows } = await import('./dotGuideHelp.ts');
+  const o = open('two', 'normal'), sent: Array<[string, Record<string, unknown> | undefined]> = []; (o.r.e as unknown as { callbacks: { onGuide?: (t: string, ms: number, x?: unknown, g?: Record<string, unknown>) => void } }).callbacks.onGuide = (t, _ms, _x, g) => { sent.push([t, g]); };
+  o.r.stand(o.X + 440, S99.loft); o.wait(4); const [text, g] = sent.find((q) => q[0])!; assert.equal(text, "You've only got two hands! Which two?");
+  const line = engineGuideLine(text, '9-9', { dot: true, ms: 6000, ...(g as object) })!, plain = engineGuideLine(text, '9-9', { dot: true, ms: 6000 })!;
+  assert.deepEqual((['teach', 'reminders', 'quiet'] as const).map((h) => helpAllows(line, h, new Set())), [true, true, false]); assert.equal(helpAllows(plain, 'reminders', new Set()), false, 'as a tip it was never said there');
+  o.hold(0); o.hold(1); o.wait(0.5); assert.ok(sent.some(([, q]) => q?.closes === `hoard:${text}`), 'both hands full: it is over');
+});
 test('WHO COMES BACK TO A ROOM FINDS IT WHOLE (the lead, 12-30): after closing the game he stands at its flag, every thing in its first place, and gets out from there; all seven rooms, late, sloppy and wild, on both settings, and nothing in them costs him a heart, a fall or a step back', async () => {
   const { HOARD_PLAYS, hoardCosts } = await import('./direct/hoardCosts.ts'), { RealPlay } = await import('./realPlay.ts'), { setDifficulty } = await import('./difficulty.ts');
   try {
