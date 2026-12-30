@@ -62,6 +62,16 @@ All three rounds, and doing nothing, on the guardians' frame. Page: `python3 too
 - A second mouth with its corner up for the laugh and the cup.
 - Not good yet: his spikes do not hang when he is wet, Pokey has no nod, the far eye of his bowed head sits high.
 
+## Wed 12-30: on the one base, and finished in paint
+- Joined ENG-W6HERD's base 20061a4507 (the release head) and ART-W6's 796d479052: his wall is his own hoard, twelve kinds of thing, each 18 high; the lava has a crust, a line of light and two shores.
+- THE SCENE BEFORE: "There is nobody here." "All right. I'll wait." He draws breath for his speech, his spikes go up, a coal slips out: 6.2 s; a tap has it sooner; who has seen it does not wait.
+- NOBODY GETS PAST HIS WALL: quick blows carried Pokey over the gap and through the Drake, out of the room. Found by the one base's hands; a test with leaps and blows in every round.
+- Pokey holds the kettle up with both arms, holds out the cup, and nods (his own story poses). The hit is the game's own spark. The stones lie in the lava, foot under; the gold follows their edge; red flickers just before it goes; a stone that comes back is black.
+- Hearts, measured anew: the base's persons strike when they mean to (before: only on every half second of the clock, which made them clumsier). Normal, 30 plays: child 0.6 (0 to 3), ordinary 0; Easy 0. The game is the same; the 1.4 to 1.7 of 12-29 were the ruler's.
+- By real touch in real time with `tools/testlink/guardplay.mjs`, not mine: child upright 186 s, sideways 209 s (two hearts), sloppy upright 185 s; Easy: ordinary sideways 147 s, child upright 164 s. (Eight at once on a full machine all looked far worse: one or two at a time.)
+- `tools/testlink/tours/w910.mjs` plays the page to its card at each build. `sheet-upright.webp`, `sheet-sideways.webp`: the child's play, a picture every 6 s.
+- He wears no collar in any painting we own, so none is drawn.
+
 ## Hooks in the frame
 `guardian.ts`, `guardianPiece.ts`: `fists` (a cast keeps his punch), `steps` (sound and dust each step), `GuardHim.swings` and `.blow`, `brief`, `scene` (the last round's own end, the row's waits for it).
 
