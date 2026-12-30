@@ -39,11 +39,15 @@ export class GuardianPiece implements StagePiece {
     this.does(g.step(dt, this.him(host), introCardUp()), host);
     this.cast.runs?.(host, g, dt);
     const turn = g.round.turn?.(); if (turn) { host.player.facing = turn; this.faced = turn; this.turned = true; }
+    if (this.aside !== null && g.word?.word.text !== this.aside) this.passes(host);
     // (nobody else's aside over a meeting; what he or she says of its own is said)
     if (!g.word || (g.word.word.who ?? 'guardian') === 'guardian') host.show();
     const box = this.cast.look?.(g, host.player, host.view), v = host.view;
     /* (upright with the drawn buttons nobody's floor stands under Kick: on the smallest phones it did, 12-30) */ if (box?.foot && v.h > v.w && controlStyle() === 'pad') box.foot = Math.min(box.foot, padClear(v.h * v.zoom)); if (box) host.frame(box);
   }
+  /** (W8-PITCH-2) what Dot or Pokey says of its own, while it is up here. Cut short (a round that turns, a life), it goes from the page's queue too: it waited there, behind `show`, and came out in the NEXT help's place, old, and that help was never seen (S-1, 12-30) */
+  private aside: string | null = null;
+  private passes(host: PieceHost) { if (this.aside !== null) host.passTip?.(this.aside); this.aside = null; }
   private does(events: readonly GuardEvent[], host: PieceHost) {
     const g = this.g, p = host.player;
     for (const e of events) {
@@ -55,7 +59,7 @@ export class GuardianPiece implements StagePiece {
         // (the thumb that was down as the rule turned is the old rule's: he stands till a new one comes. On the way to it he walks on: it is his own way)
         if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();
       } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: this.cast.unstruck ? 'stands' : true }; }
-      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey');
+      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.passes(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey', ...(e.word.when === 'help' ? [true as const] : [])); }
       else if (e.what === 'wins' && !this.done) { if (this.row.won) this.stands = GUARD.card; else this.wins(host); }
       this.cast.hears?.(e, host, g);
     }
@@ -74,6 +78,8 @@ export class GuardianPiece implements StagePiece {
   holdsHim() { return (this.g.part === 'end' && !(this.g.round.scene && !this.g.round.scene.over && this.g.round.scene.open)) || this.stands !== null || !!this.g.round.holds || this.fresh.holds(); }
   /** where his head is now (the end card keeps clear of it) */
   get mouth() { return this.cast.mouth(this.g); }
+  /** (ENG-W6BASKET: GuardianCast.wants) */
+  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { const w = this.cast.wants?.(this.g); if (w) out.push(...w); }
   /** (ENG-W6BASKET: GuardianCast.tugs) */
   get wantsTugs() { return !!this.cast.tugs; }
   /** (ENG-W5G: a round that makes its own wind) */

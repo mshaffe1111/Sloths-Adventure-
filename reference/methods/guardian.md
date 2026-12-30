@@ -31,6 +31,9 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 | Hook | Where | Whose | What for |
 |---|---|---|---|
 | `helpAgain`, `runs`, a push is no tap | row, cast, piece | ENG-W6HERD, W8-PITCH-2 | Dot's help again; every step AFTER the rule: `runs(host, g, dt)` |
+| `wants(g)` | cast | ENG-W89 | what Dot's card must leave to be seen (px in the world): his face, and what the round is about. Unset, her card may lie over his face, sideways above all |
+| `helpWaits` | round | W8-PITCH-2 | her help would be wrong this moment: it waits |
+| `GUARD.reads.flies` | base | ENG-W89 | a word of Dot's stands so much longer, for she flies up with it first |
 | `notYet` | round | ENG-W6HERD | true while the round cannot yet be played (he is out of the picture): Dot's help waits, and the time without getting on is not counted |
 | `steps`, `tugs`, `unstruck` | cast | ENG-W6BASKET | every step BEFORE the rule: `steps(dt, host, g)`; a pull down (`PieceHost.tug`); a miss that throws nobody |
 | `hush`, `tapBegins`, `tapUndone` | tell, round | W8-PITCH-2 | end what is said; bite as the finger comes down |
@@ -55,3 +58,8 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 5. The old fight out: `BOSS_DEFS`, sprite, data, lair, bot tactic, cues, `vectorArt.ts`, his sheets (kept under `reference/art/` if yours are carved from them), CATALOG-MASTER.csv rows and `catalog_master.py --emit`. A test that only knew his fight goes with it; one that guards a rule of all fights moves to another guardian (bossTells.test.ts).
 6. `tools/perf/recordfiles.mjs <dist> --only <id>`; `level<id>.test.ts` after `level310.test.ts`.
 7. Walk it from the title to the stage card, both ways up, and look at every picture.
+
+## Is each of Dot's lines SEEN? (the lead, 12-30)
+A toy page shows a guardian's words by itself; the real page shows Dot's in her own card, and there a line can be said and never seen. So, in the real level:
+- Every word is a word of the row (`words`), called by name with `tell.cue(name)`. `host.says` out of a guardian's own files is wiped in the next step; a test in `guardianHooks.test.ts` is red for it.
+- Let a hand do what each line is for, and read the line off the screen: `reference/art/w3-cat/words.mjs` does it for 3-10 (12 lines, both ways up), says how long each stood there whole, and how much of his face her card lay over. Copy it, and write the hand anew for your rounds.

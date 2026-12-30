@@ -171,3 +171,7 @@ test('ROUND THREE NEVER BEGINS WITH HIM OUT OF THE PICTURE (DIRECT-62, 12-30: th
     for (let i = 0; i < 30 * 12 && t.H.apart; i++) t.run(1 / 30, { right: true }); t.run(0.2, { right: true }); assert.equal(t.H.apart, false); for (let i = 0; i < 30 * 6 && (t.H.mode as string) !== 'washes'; i++) t.run(1 / 30); assert.equal(t.H.mode, 'washes');
   }
 });
+test("Dot's card is told his face, on whichever side of him it is, and the light; the light under his paw is nobody's to see (12-30: her card lay over his face, sideways)", () => {
+  const t = toy(), H = t.H, G = t.q.g, wants = () => CAT_CAST.wants!(G); Object.assign(H, { mode: 'runs', x: 700, h: 0, d: 1 }); Object.assign(H.bead, { mode: 'rests', x: 300, h: 10 });
+  const [face, light] = wants(); assert.ok(face.x0 >= 700 && face.x1 > 800); assert.ok(light.x0 < 300 && light.x1 > 300); H.d = -1; assert.ok(wants()[0].x1 <= 700); H.bead.mode = 'under'; assert.equal(wants().length, 1);
+});
