@@ -25,7 +25,7 @@ for c in crops:
         im = im.crop(bb)
     if c['flip']:
         im = im.transpose(Image.FLIP_LEFT_RIGHT)
-    k = min(BOX[0] / im.width, BOX[1] / im.height, 1.0)
+    k = min(BOX[0] / im.width, BOX[1] / im.height, c.get('own') or 1.0)
     im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
     pics.append((c['id'], im))
 

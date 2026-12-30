@@ -3,7 +3,7 @@
  * means "a minion" everywhere: not counted as a kill (knockOut: `e.id < 9000`), swept away when the boss falls. 1-9's ring drops its
  * snakes and prowlers with ids from 9500 (updateRing), so they read as minions too: every one of them counts for the stage's goal
  * (goals.ts: "the ring's snakes ... count too") and none of them is counted as a predator beaten for the medals (Predator Patrol,
- * Pest Control), the creature cards ("Defeated xN") or the journal's note.
+ * Pest Control), the creature cards ("Settled xN") or the journal's note.
  *
  * Correct: an animal that counts toward the stage's beat-the-animals goal is a predator beaten in the stage's report.
  */
