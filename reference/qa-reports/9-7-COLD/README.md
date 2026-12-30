@@ -1,4 +1,4 @@
-# 9-7, the bending trees in paint, played whole (SCOUT-W7, Wed 12-30, 12:15 to 12:40 PM ET)
+# 9-7, the bending trees in paint, played whole (SCOUT-W7, Wed 12-30, 12:15 to 12:33 PM ET)
 
 Build: 6bda16160 (t-eng-stepfoot), toy `bentp`, "The whole level", Normal, upright and sideways, by touch. Pictures: `w97.jpg`.
 
@@ -11,9 +11,9 @@ It is the prettiest level of World 9 I have played, and nobody gets stuck in it.
    Whoever pulls at once, as all twenty-four trees before have taught, has the tree snap out from under the thumb, and Pokey sits down instead of flying.
    It happened in every run. I took it for a bug, and only then for a joke. Let him sit down first, on arrival, before
    the tree answers to me; or, if I'm already pulling, let me fly and leave the chair out.
-2. **Tree 28, the second sleeping cat.** The one that costs most: three tries nearly every time, once four. Here I need two things at once, pull softly AND
+2. **Tree 28, the second sleeping cat.** The one that costs most: three or four tries in every one of my eight runs. Here I need two things at once, pull softly AND
    wait for the wind, but Dot's first word is again only "Softly... somebody is asleep." The right one, "Softly... and wait for
-   the wind.", came only in the run with four tries. Say it at the first miss.
+   the wind.", came only after the third miss. Say it at the first miss.
 3. **The haze across the lower part of the picture in the second half.** I took it for something that rises and will get me. I waited 70 s: it does nothing. If it's
    only weather, make it thinner or keep it behind the pillars. If it's meant to frighten, it has to rise.
 
@@ -36,11 +36,11 @@ tree; now and then one tree lower (none to two times a run). I never lost a hear
 ## Numbers
 Eight runs through to the end (five with a clumsy thumb that learns to wait for the wind, one that never learns, and one each way up in pieces): no one stuck, five hearts each.
 - Clumsy thumb: 158, 180, 181, 191, 198 s. Never learns the wind: 186 s. So **2:38 to 3:18**, above the 2:00 to 2:45 you had in mind; nothing in it felt long to me on film.
-- Most tries: trees 5 and 28 (three nearly always); 9, 21 and 22 (two or three).
+- Most tries: tree 28 (three or four) and tree 5 (three); 9, 21 and 22 (two or three).
 - No page errors.
 
 ## Is there something to be afraid of? Whom did I grow fond of?
-Afraid: no. It is a kind level, the lava stays far below. After a boss-like 9-6 I didn't miss it. Fond: of the cats, at once, and of the white Pokey who walks ahead and sits
+Afraid: no. It is a kind level, the lava stays far below. I didn't miss it. Fond: of the cats, at once, and of the white Pokey who walks ahead and sits
 down to tea at a chair far too big for him. I was sorry the last tree was the last: after the hole lights up there's only the button. One more look at him, or a word, would be nice.
 
 ## Smaller
