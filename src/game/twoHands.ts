@@ -60,10 +60,15 @@ export const HANDS2 = {
   at: 84, out: 60, /** ... and who stands before it looks at it, whichever way he is turned (as wide as it is drawn) */ before: 34, behind: 60, keeps: 0.9, /** and one just taken out stays in his hand so long (s) */ outs: 0.5,
   /** he bends down to one so far under his feet (px): from the end of the pipe, 84 px over it, a child stood right above the lid, tapped it, and nothing happened, for good (ART-W6's play, 12-30) */
   stoops: 92,
-  /** both hands full, a rope is taken only by a wish: a hop from this near under it (px), or a thumb held up beside it so long (s). With no stick in them the rope is the only way up, and a flick up anywhere at it is that wish (`under2`) */
-  under1: 24, under2: 46, wish: 0.35,
-  /** at a shut gate so long (s) and it is said what its holes want, once; and so much longer, which thing is missing, by name, once at each gate */
-  gate: 4, name: 10,
+  /** both hands full, a rope is taken only by a wish: his thumb held up at it so long (s), never by a hop, wherever he hops from. Who runs right ends pressed against the wall, 3 px from the rope: right under it is the ordinary
+   *  place to hop from there, and no wish (SCOUT-W7: 5 of 5 threw a thing down; flicks of up to 0.37 s) */
+  wish: 0.5,
+  /** ... and who hops there so often in vain is told how */
+  vain: 3,
+  /** at a shut gate so long (s) and it is said what its holes want, once; and so much longer, which thing is missing, by name; and again each so many s, so often, as long as nothing goes in (a thing that goes in begins it anew) */
+  gate: 4, name: 10, repeat: 25, times: 3,
+  /** before the hot floor without the sock, sent back so often, or so long there (s): it is said what gets over */
+  sentBack: 2, hotFor: 12,
   /** a rope is let down by who stands this near it at its top (px) */
   rope: 90,
   /** THE HOT FLOOR without the sock: so far in (px) he sits down with a yelp, so long (s), then he trots back, so fast, in hops so high (px/s) */

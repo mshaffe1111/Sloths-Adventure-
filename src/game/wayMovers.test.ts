@@ -80,6 +80,15 @@ test('the night tree (8-8): by the three doors an ear going up while he moves, a
   const tree = (calm: number) => ({ kind: 'nightTree', doors: null, tree: { calm } }); assert.deepEqual([walks(tree(-1)), now(tree(-1)), now(tree(0.5))], [null, null, 'watch']);
 });
 
+test('a thing in each hand (9-9): taking one up, laying it down, fitting it in, taking it out, a coal running at him, the page and the knock are deeds; what he waits for is watched; a gate going up by itself, a hook, a hint, a coal that runs away from him, and the last room, however much stands in it, are nothing', () => {
+  const say = (q: object, x = 0): Stir => stirs([q as never], { x, y: 0, vx: 200, grounded: true }, 1, -1, () => undefined);
+  const hoard = (what: string, ago = 0, coals: object[] = [], things: object[] = []) => ({ kind: 'twoHands', now: { told: [{ t: 10 - ago, what }], it: { t: 10, things }, tools: { coals } } });
+  for (const w of ['takes', 'puts', 'throws', 'fits', 'out']) assert.deepEqual([say(hoard(w)), say(hoard(w, 0.5))], ['deed', null], w);
+  for (const w of ['opens', 'shuts', 'hangs', 'hint', 'look', 'lands', 'rope', 'goes', 'peeps']) assert.equal(say(hoard(w)), null, `planted: ${w}`);
+  assert.deepEqual([say(hoard('opens', 0, [{ x: 200, y: 0, vx: -210 }])), say(hoard('opens', 0, [{ x: 200, y: 0, vx: 210 }])), say(hoard('opens', 0, [{ x: 900, y: 0, vx: -210 }])), say(hoard('opens', 9, [], [{ rolls: 9.9, is: 'falls' }])), say(hoard('opens', 9, [], [{ rolls: 9.9, is: 'lies' }]))], ['deed', null, null, 'watch', null]);
+  const door = (q: object) => ({ kind: 'visit', it: { page: 'no', auto: -1, knocked: -1, opened: 0, t: 10, took: -9, ...q } });
+  assert.deepEqual([say(door({})), say(door({ page: 'out' })), say(door({ page: 'held', took: 10 })), say(door({ page: 'held', took: 5 })), say(door({ page: 'in', auto: 0.3 })), say(door({ page: 'in', knocked: 0.05 })), say(door({ page: 'in', knocked: 2 })), say(door({ page: 'in', knocked: 5, opened: 1 }))], [null, 'watch', 'deed', null, 'watch', 'deed', 'watch', null]);
+});
 test('the flight (8-6): from the last bed on he only looks, the leaf given away; in the air, standing on a crown, and on his feet before and after it, nothing of that counts', () => {
   const at = (part: string, home = NaN) => closing([{ kind: 'swoop', part, home } as never]);
   assert.deepEqual([at('walks'), at('takes'), at('flies'), at('flies', 90), at('lays', 90), at('foot', 90)], [false, false, false, true, true, false]);
