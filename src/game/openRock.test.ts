@@ -61,3 +61,9 @@ test('a hanging rock\'s side is whole columns: from its top to its foot without 
     assert.deepEqual(R.line.map(([x, y]) => [Math.round(2000 - x), y]), L.line.map(([x, y]) => [Math.round(x), y]));
   }
 });
+
+test("the columns' picture is fetched where a rock hangs with its side seen, and nowhere else: two of World 9's levels (nine asked for it, seven for nothing; 12-30); the lists the levels wait for say the same", async () => {
+  const { RealPlay } = await import('./realPlay.ts'), { rockSides } = await import('./openRock.ts'), { setDifficulty } = await import('./difficulty.ts'), L = JSON.parse((await import('node:fs')).readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }, side = L.files.indexOf('ground/w9side.webp');
+  for (const s of ['normal', 'easy'] as const) { setDifficulty(s); const has = Array.from({ length: 9 }, (_, i) => `9-${i + 1}`).filter((id) => { new RealPlay(id, 1); return rockSides(); }); assert.deepEqual(has, ['9-1', '9-9'], s); } setDifficulty('normal');
+  assert.ok(side >= 0); assert.deepEqual(Object.entries(L.levels).filter(([, v]) => v.some((g) => g.includes(side))).map(([id]) => id), ['9-1', '9-9']);
+});

@@ -21,7 +21,7 @@ import { canvasLost } from './canvasLost.ts';
 import { cropToBox } from './drawThrift.ts';
 import { isLean } from './lean.ts';
 import { COLUMN_SIDE } from './columnSideData.ts';
-import { openRock, type HangSide } from './openRock.ts';
+import { rockSides, type HangSide } from './openRock.ts';
 
 type C = CanvasRenderingContext2D;
 
@@ -48,7 +48,7 @@ export function groundUrl(w: number): string {
 /** start a world's ground sheet loading; true once it is in */
 export function warmGround(w: number): boolean {
   if (!hasGround(w)) return false;
-  if (w === 9) warmSide();
+  if (w === 9 && rockSides()) warmSide();
   if (!imgs.has(w) && typeof Image !== 'undefined') {
     const im = new Image();
     imgs.set(w, im);
@@ -62,8 +62,8 @@ function warmSide(): void {
   if (!side && typeof Image !== 'undefined' && sideLost < 2) { const im = new Image(); side = im; trackAtlas(im, new URL('../assets/ground/w9side.webp', import.meta.url).href, () => { sideIn = true; }, () => { side = null; sideLost++; }, () => { side = null; sideIn = false; }); }
 }
 /** can a world's ground be drawn now? The one answer for who draws it (warmGround) and for who keeps what was drawn (protoArt.ts, a square painted before this holds is none yet); asks for nothing.
- *  World 9's open rock is not drawn, nor baked, before its sides' columns are in, or given up */
-export const groundSheetIn = (w: number): boolean => ready.has(w) && (w !== 9 || !openRock() || sideIn || sideLost > 1);
+ *  World 9's open rock, where one hangs with its sides seen, is not drawn, nor baked, before their columns are in, or given up */
+export const groundSheetIn = (w: number): boolean => ready.has(w) && (w !== 9 || !rockSides() || sideIn || sideLost > 1);
 function sheet(w: number): { img: HTMLImageElement; g: GroundSheet } | null {
   if (!warmGround(w)) return null;
   const img = imgs.get(w);
