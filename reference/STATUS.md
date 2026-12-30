@@ -25,6 +25,20 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**6:35 PM, Wed 12-30, lane look.**
+- **0.10.30: PR 107 still open**, clean; waits for Matt. **0.10.31 (f0f7c66c3f) green**, waits for his "push" (asked 5:55, again 6:28).
+- **0.10.32 (ENG-W6MUD): bundle 1 whole, b48aa252443926740fbb61399aef7a6ee31dfeef** (5-6 tray, 8-10 guard, 9-1 edge, 9-5, ENG-W6LEAF's 3.98 MB). Its base 115fcd68cc: 264 of 264 green (the last one on ENG-W5H's machine). Walk of b48aa25244 in two halves (ENG-W6MUD, ENG-W5H), about 7:05 PM; then bundle 2: ART-W6's story commits, 9-8, column sides, late pictures, the duck, REL-52's dealing 45eaf8643d (waits on their machine for release-0.10.20). Guardians rehearsed together: types clean.
+- **Matt was shown the Drake (6:19 PM).** Owed: Queen, S-1 pictures after my plays.
+- **Guardians:**
+  - 9-10 b0557a20f9 PLAYED, YES (128 to 208 s, 2 to 4 hearts left, blind never home); DIRECT-63 second read: YES with one cure (the green tube when he copies a punch), ENG-W5F's new hash 6:50; then the real game with guardreal.mjs (in b1335be501).
+  - 5-10 e47981f44b played: end lovely, round two too dear (ordinary 1 to 2 hearts left, child lost a life); DIRECT-65 found why: the lit lace is wider than the spot that catches. Next hash 8:00 PM: lace, a cup that breaks costs a heart always, a caught one never.
+  - 2-10 f1ee0c412f played: 95 to 106 s, all six kept five hearts: too cheap; dots on the water line out; newest ee1007ddaf6487558dcffa8981761641d7ed7224; DIRECT-65 reads it cold now.
+  - 4-10 c5b8dff038be3a6a3286845599c9e07636d28957 (fall-back), my play running; new: she comes in low once, 7:50 PM.
+  - S-1 bcf4e4e5cc02e36b8eaa1b51cecf64e8a155cf82, arm in; my play next, DIRECT-63 cold.
+  - 3-10 new hash about 8:00 PM (three rings, he posts himself in front). 1-10 about 9:15 PM. 6-10 waits for Matt's yes or no.
+- **Ending cards, ART-W6:** 1-10 and the council YES; 4-10, 5-10 mended now; then old story scenes: Crocus Rex, the Queen's three, the Drake's. $0.
+- **Late pictures, ENG-STEPFOOT:** eleven levels ask too late (A, 8:00 PM); on a poor first line 7-8 shows stand-ins over 25 s (B, right after). One recording with ENG-W6A's stamp.
+
 **6:02 PM, Wed 12-30, lane look.**
 - **0.10.30: PR 107 still open**, mergeable, clean; waits for Matt. After it: deploy, APK in the chat, test link; REL-52 pushes f0f7c66c3f to release-0.10.20.
 - **0.10.31: GREEN.** Run 52848805617, 37 of 37, ended 5:54 PM, on f0f7c66c3fc2e5a3fc9520f8bba84c5425e1c4d8. Matt was sent the 34 stories and Pokey's eight lines as a file and **asked for his "push" at 5:55 PM** (open question). REL-52's PR file read, sum f85986b4...; two places open in it (0.10.30's merge commit; the story line).
