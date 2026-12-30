@@ -8,6 +8,7 @@ import { STRUGGLE_LINES } from './dotGuideWatch.ts';
 import { dotText } from './dotLines.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { LESSONS, lessonDotLine, lessonSaidBy, type LessonId } from './lessons.ts';
+import { LIFT_LINE } from './liftAgain.ts';
 import { stuckLine } from './stuckHelper.ts';
 import { GATE_SAYS, HOT_SAYS, ROPE_SAYS, gateNames, type HoardsPiece } from './pieces/twoHandsPiece.ts';
 import { HANDS2 } from './twoHands.ts';
@@ -46,6 +47,9 @@ test('NOT ONE OF HER GENERAL LINES gets through in it, whatever part of the code
   // (and its own do: help, and the talk of the porch)
   run.view = { ...emptyGuideView(), stageId: '9-9', ownWords: true }; run.dotSay.setHelp('reminders'); run.queue.reset();
   run.engineLine(GATE_SAYS, 6000, undefined, undefined, undefined, undefined, undefined, undefined, { key: 'gate:1:holes', now: true }); assert.ok(run.queue.has('gate:1:holes'));
+  // (and the word about his thumb, true at every gate, on every setting: liftAgain.test.ts plays it in every level)
+  for (const help of ['teach', 'reminders', 'quiet'] as const) { run.dotSay.setHelp(help); run.queue.reset(); run.engineLine(LIFT_LINE, 6000); assert.ok(run.queue.waitingUnsaid((l) => l.text === LIFT_LINE) || run.queue.cur?.line.text === LIFT_LINE, help); }
+  run.dotSay.setHelp('reminders');
   run.say({ key: 'story:L', text: 'Glow quietly.', kind: 'story', who: 'Dot', source: 'story' }); assert.ok(run.queue.has('story:L'));
 });
 for (const set of ['normal', 'easy'] as const) test(`${set}: AT EVERY SHUT GATE AND AT THE LAST DOOR, SCOUT-W7's own way, 30 s of running at it, hopping, hopping twice: only the level's own words, and what is missing by its name; and she is told that only they count`, () => {
