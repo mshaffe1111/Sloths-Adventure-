@@ -29,7 +29,7 @@ test('the level the map opens is his hall, on both settings: no guardian to stri
   const l = LVL();
   for (const s of ['normal', 'easy'] as const) {
     const st = generateStage(l, s);
-    assert.equal(st.guardian?.cast, 'lightCat', s); assert.ok(st.ownLight && st.room); assert.equal(st.gray, undefined);
+    assert.equal(st.guardian?.cast, 'lightCat', s); assert.ok(st.ownLight && st.room); assert.equal(st.gray, undefined); assert.ok(st.endsSelf && !st.collectibles.some((c) => c.type === 'exit_totem'), 'no shrine: it ends with him');
     assert.equal(st.boss ?? null, null); assert.equal(st.arena ?? null, null); assert.ok(st.platforms.every((p) => p.art === 'hidden'), 'no ground of the world\'s own under his');
     assert.ok(!builtStageKeys(st).some((k) => /lair|boss/.test(k)));
   }
@@ -53,6 +53,9 @@ test('in the real game his card stands over the last picture, GOOD NIGHT and his
   let cards = 0;
   for (let i = 0; i < 30 * 90 && !e.fightWon; i++) { if (g.part === 'plays') g.have = g.need; r.frame({}); const c = q.endCard(); if (c && !e.fightWon) { cards++; assert.deepEqual([c.big, c.small], ['GOOD NIGHT', 'Shadow Prowler']); } }
   assert.ok(e.fightWon, `${g.part} ${g.i}`); assert.ok(cards > 60, `${cards} frames of the card`);
+  // (and it is told once)
+  const seen: number[] = []; const f = new RealPlay('3-10', 1), h = f.e as unknown as { pieces: Array<{ kind: string }>; callbacks: { onVictory(s: number): void } }, u = h.pieces.find((k) => k.kind === 'guardian') as unknown as GuardianPiece; h.callbacks.onVictory = (n) => { seen.push(n); };
+  for (let i = 0; i < 30 * 95; i++) { if (u.g.part === 'plays') u.g.have = u.g.need; f.frame({}); } assert.deepEqual(seen, [3], 'won once, three stars with every heart');
 });
 
 test('on the drawn buttons, upright, his feet stand over the top of Kick, on every size of phone', () => {

@@ -26,9 +26,8 @@ export const CAT_ROW: CatGuardianRow = {
 const block = (x0: number, x1: number, y: number, thick: number): Floor => ({ x0, x1, y, thick }) as Floor;
 export function layout310(_s: Setting): DirectLayout {
   return {
-    width: W + 200, height: F + 420, spawn: { x: 170, floor: F }, exit: { x: W + 130, floor: F }, ownLight: true, room,
-    /* (his floor runs on under the far wall, and there, unseen, stands the shrine every level has: as in 7-10) */
-    beats: [{ name: 'he is a cat', x0: 0, x1: W, floors: [block(0, W + 200, F, 420), block(0, WALL, 100, F - 100), block(W - WALL, W, 100, F - 100)], guardian: CAT_ROW }],
+    width: W, height: F + 420, spawn: { x: 170, floor: F }, /* (it ends with him, asleep: there is no shrine, and nobody tells him of one) */ endsSelf: true, exit: { x: W - 120, floor: F }, ownLight: true, room,
+    beats: [{ name: 'he is a cat', x0: 0, x1: W, floors: [block(0, W, F, 420), block(0, WALL, 100, F - 100), block(W - WALL, W, 100, F - 100)], guardian: CAT_ROW }],
   };
 }
 
