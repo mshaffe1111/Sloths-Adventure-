@@ -1,5 +1,87 @@
 [
  {
+  "id": "still",
+  "stage": "3-3",
+  "title": "Stand still",
+  "riddle": "Try doing nothing. You're good at it.",
+  "intro": "Some things only happen for a sloth who waits. Glowworms light up, and curled ferns open into a bridge.",
+  "lines": [
+   {
+    "how": "Lift your thumb in the dark",
+    "what": "Glowworms wake"
+   },
+   {
+    "how": "Lift your thumb by a curled fern",
+    "what": "It opens"
+   }
+  ],
+  "wanted": true
+ },
+ {
+  "id": "chimes",
+  "stage": "4-4",
+  "title": "Chimes, then wind",
+  "riddle": "Something rings before it blows.",
+  "intro": "The chimes ring before a gust comes, and they swing the way it will blow.",
+  "lines": [
+   {
+    "how": "Lift your thumb on a rope",
+    "what": "Hold tight till it's over"
+   },
+   {
+    "glyph": "tap",
+    "how": "Tap when they swing your way",
+    "what": "Let go of the rope and ride it"
+   },
+   {
+    "glyph": "up",
+    "how": "Flick up with the wind behind you",
+    "what": "Open the leaf and go far"
+   }
+  ],
+  "wanted": true
+ },
+ {
+  "id": "sit",
+  "stage": "5-1",
+  "title": "Don't sit",
+  "riddle": "Bark is safe. Soft isn't.",
+  "intro": "In the Queen's garden, bark holds and soft doesn't. Stop on something soft and Pokey starts to settle in.",
+  "lines": [
+   {
+    "glyph": "run",
+    "how": "Keep sliding",
+    "what": "Walk off it in time"
+   },
+   {
+    "glyph": "run",
+    "how": "Slide left and right",
+    "what": "Wiggle free if he sat down"
+   }
+  ],
+  "wanted": true
+ },
+ {
+  "id": "warm",
+  "stage": "5-5",
+  "title": "Warm air",
+  "riddle": "It goes up. So could you.",
+  "intro": "Warm air and steam lift a sloth with a leaf open. Over a teapot, the lid rattles first.",
+  "lines": [
+   {
+    "glyph": "up",
+    "how": "Flick up, and hold your thumb there",
+    "what": "Open the leaf and rise"
+   },
+   {
+    "glyph": "run",
+    "how": "Slide left or right",
+    "what": "Steer off at the top"
+   }
+  ],
+  "wanted": true
+ },
+ {
   "id": "swim",
   "stage": "6-1",
   "title": "Swim",
@@ -22,7 +104,8 @@
     "how": "Flick up at the top",
     "what": "Leap out"
    }
-  ]
+  ],
+  "wanted": true
  },
  {
   "id": "under",
@@ -46,7 +129,8 @@
     "how": "Flick up",
     "what": "Back on top"
    }
-  ]
+  ],
+  "wanted": true
  },
  {
   "id": "dig",
@@ -65,7 +149,28 @@
     "how": "Stand on it, slide down and hold",
     "what": "Dig down"
    }
-  ]
+  ],
+  "wanted": true
+ },
+ {
+  "id": "knock",
+  "stage": "7-5",
+  "title": "Knock first",
+  "riddle": "He's asleep, not gone.",
+  "intro": "In the ruins a punch is a knock. Some stones are asleep standing up, and one who is woken politely comes along, walking where you walked.",
+  "lines": [
+   {
+    "glyph": "tap",
+    "how": "Tap in front of him",
+    "what": "Knock"
+   },
+   {
+    "glyph": "run",
+    "how": "Walk on",
+    "what": "He follows, a moment late"
+   }
+  ],
+  "wanted": true
  },
  {
   "id": "basket",
@@ -80,7 +185,6 @@
     "what": "Shuffle"
    },
    {
-    "glyph": "hold",
     "how": "Lift your thumb",
     "what": "Sit still, like lunch"
    },
@@ -89,7 +193,8 @@
     "how": "Flick up",
     "what": "Hop out"
    }
-  ]
+  ],
+  "wanted": false
  },
  {
   "id": "cracked",
@@ -108,26 +213,8 @@
     "how": "Step on, then step back",
     "what": "Drop it"
    }
-  ]
- },
- {
-  "id": "knock",
-  "stage": "7-5",
-  "title": "Knock first",
-  "riddle": "He's asleep, not gone.",
-  "intro": "Some stones are asleep standing up. Wake one politely and he comes along, walking where you walked.",
-  "lines": [
-   {
-    "glyph": "tap",
-    "how": "Tap in front of him",
-    "what": "Knock"
-   },
-   {
-    "glyph": "run",
-    "how": "Walk on",
-    "what": "He follows, a moment late"
-   }
-  ]
+  ],
+  "wanted": false
  },
  {
   "id": "push",
@@ -142,11 +229,11 @@
     "what": "Push"
    },
    {
-    "glyph": "hold",
     "how": "Lift your thumb",
     "what": "It settles"
    }
-  ]
+  ],
+  "wanted": false
  },
  {
   "id": "bloom",
@@ -161,11 +248,11 @@
     "what": "Hang on"
    },
    {
-    "glyph": "hold",
     "how": "Lift your thumb",
     "what": "Fall asleep, or wake up"
    }
-  ]
+  ],
+  "wanted": false
  },
  {
   "id": "caught",
@@ -184,7 +271,8 @@
     "how": "Hold your other thumb to one side",
     "what": "Swing wider"
    }
-  ]
+  ],
+  "wanted": false
  },
  {
   "id": "swoop",
@@ -194,7 +282,6 @@
   "intro": "The leaf folds when you let go and opens when you hold. The longer he falls, the higher he comes up.",
   "lines": [
    {
-    "glyph": "hold",
     "how": "Lift your thumb",
     "what": "Fold the leaf and dive"
    },
@@ -203,7 +290,8 @@
     "how": "Put it down again and hold",
     "what": "Open it and swoop up"
    }
-  ]
+  ],
+  "wanted": false
  },
  {
   "id": "bridge",
@@ -213,7 +301,6 @@
   "intro": "Sleepwalkers go straight on, whatever is there. Pokey can be a wall, or he can be a bridge.",
   "lines": [
    {
-    "glyph": "hold",
     "how": "Lift your thumb and stand in their way",
     "what": "They turn around"
    },
@@ -222,7 +309,8 @@
     "how": "Step off into the gap",
     "what": "Hang there, and they cross"
    }
-  ]
+  ],
+  "wanted": false
  },
  {
   "id": "call",
@@ -236,7 +324,8 @@
     "how": "Tap",
     "what": "Call"
    }
-  ]
+  ],
+  "wanted": false
  },
  {
   "id": "stick",
@@ -256,16 +345,16 @@
     "what": "Push it in: higher off hard ground, a tree in soft earth"
    },
    {
-    "glyph": "hold",
     "how": "Lift your thumb",
     "what": "Stand"
    }
-  ]
+  ],
+  "wanted": false
  },
  {
   "id": "coals",
   "stage": "9-4",
-  "title": "Coals in the dark",
+  "title": "Let it by",
   "riddle": "Let it by. It's not for you.",
   "intro": "A coal that flies past lights the lamp behind him, and a lit lamp opens the road.",
   "lines": [
@@ -279,12 +368,13 @@
     "how": "Slide down",
     "what": "Duck a high one"
    }
-  ]
+  ],
+  "wanted": false
  },
  {
   "id": "flip",
   "stage": "9-5",
-  "title": "Red and black steps",
+  "title": "Flip steps",
   "riddle": "Whatever gets landed on, flips.",
   "intro": "Black holds. Red sinks after a moment. Every landing turns a step over, so think about the way back.",
   "lines": [
@@ -293,7 +383,8 @@
     "how": "Flick to the side you want",
     "what": "One flick, one step"
    }
-  ]
+  ],
+  "wanted": false
  },
  {
   "id": "bend",
@@ -308,11 +399,11 @@
     "what": "Bend it"
    },
    {
-    "glyph": "hold",
     "how": "Lift your thumb",
     "what": "Let go and fly"
    }
-  ]
+  ],
+  "wanted": false
  },
  {
   "id": "hands",
@@ -331,6 +422,7 @@
     "how": "Tap at a shape in the dust",
     "what": "Fit the thing into it"
    }
-  ]
+  ],
+  "wanted": false
  }
 ]
