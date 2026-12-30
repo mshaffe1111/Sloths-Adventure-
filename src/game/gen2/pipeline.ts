@@ -14,6 +14,7 @@
  * The result is a GeneratedStage (what the engine already plays) with the hand-built stages' proto extras, and `gen2` (what was built).
  * Same seed, same stage; Easy and Normal share the seed AND the section sequence (Normal picks, Easy lays the same picks by its rules).
  */
+import { doKept, keptOf, listsLaid } from './kept.ts';
 import { worldVerdictLines } from './worldVerdicts.ts';
 import { layMoon, moveMoon, oneBeam } from '../moon.ts';
 import { layPacer } from './pacerLay.ts';
@@ -1685,7 +1686,7 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
       let dy = dy0;
       for (const d of [...new Set([0, -40, 40, -80, 80, -120, -160].map((o) => dy0 + o).concat([dy0 / 2, -120, -80, -40, 0]))]) {
         for (const extra of [0, 100, 200, 400]) {
-          band = lianaBand({ x: a.x, y: a.y, w: a.w }, { x: lv.x, topY: lv.y, bottomY: lv.y + lv.h }, lv.hang.swing!, d, w + extra + padW, need, minFor(d), budget.difficulty, dblOK, held);
+          band = lianaBand({ x: a.x, y: a.y, w: a.w }, { x: lv.x, topY: lv.y, bottomY: lv.y + lv.h }, lv.hang!.swing!, d, w + extra + padW, need, minFor(d), budget.difficulty, dblOK, held);
           if (band) {
             dy = d;
             w += extra;
@@ -1699,7 +1700,7 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
       y = a.y + dy;
       // (a dialled perch's window is its far end's (SWING_SEEN): recorded at the whole px the piece is laid at)
       const at = lv.hang.swing!.grip || held ? { x: R(x), y: R(y), w: R(w + padW) } : { x, y, w };
-      lv.hang.window = lianaRelease({ x: lv.x, topY: lv.y, bottomY: lv.y + lv.h }, lv.hang.swing!, at, budget.difficulty, held);
+      lv.hang.window = lianaRelease({ x: lv.x, topY: lv.y, bottomY: lv.y + lv.h }, lv.hang!.swing!, at, budget.difficulty, held);
       lv.hang.gap = [a.x + a.w, x];
       // (`hurt`, ENG-S5: Normal's gap is a hollow with the world's hurt floor, no steps out; Easy keeps the soft pit and its stair back)
       const hurt = !!pl.hurt && !pl.water && budget.difficulty !== 'easy';
@@ -4922,6 +4923,18 @@ export function checkAndRepair(b: Built, budget: StageBudget, repairs: Repair[],
 }
 
 /**
+ * The check of a plan laid once, with its repair: a proven plan's own (`R`, no air judged) or the one Easy takes from Normal's build. A plan
+ * that carries what the check did to it (`kept`, kept.ts) has it done again and is not checked again.
+ */
+function checkReplay(b: Built, budget: StageBudget, repairs: Repair[], R: BuildRequest['replay']): Verdict {
+  if (R?.kept) { doKept(R.kept, b.stage); return { ok: true }; }
+  const was = R?.keep && listsLaid(b.stage);
+  const v = checkAndRepair(b, budget, repairs, new Set(), true, !R);
+  if (was) R!.keep!(v.ok ? keptOf(was, b.stage) : null);
+  return v;
+}
+
+/**
  * Build one stage: passes 1-6, the repair loop and the length loop. Easy first lays Normal's plan (the section sequence), so the
  * two difficulties are the same stage under different rules. Deterministic: the same request gives the same stage.
  */
@@ -5377,7 +5390,7 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
       if (e instanceof TowerRefusal) throw new Error(`gen2 ${req.config.id} (easy): Normal's plan refused on Easy: ${e.message}`);
       throw e;
     }
-    const v = checkAndRepair(b, budget, repairs, new Set(), true, !R);
+    const v = checkReplay(b, budget, repairs, R);
     const st = b.stage;
     const fast = gen2Model(st, MODEL_FAST);
     st.gen2.modelled = { typical: Math.round(gen2Model(st, MODEL_TYPICAL) * 10) / 10, fast: Math.round(fast * 10) / 10 };
@@ -5395,8 +5408,9 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
   // (a proven plan replayed, gen2/seedList.ts: the search's own final lay, one lay and its check, as the search's last step ran them)
   if (req.replay) {
     const repairs: Repair[] = [];
-    const b = assemble(req, budget, graph, req.replay.seed, { plan: req.replay.plan, recent: req.recent, usedVersions: req.usedVersions });
-    const v = checkAndRepair(b, budget, repairs, new Set(), true, false);
+    const R = req.replay;
+    const b = assemble(req, budget, graph, R.seed, { plan: R.plan, recent: req.recent, usedVersions: req.usedVersions });
+    const v = checkReplay(b, budget, repairs, req.replay);
     const st = b.stage;
     st.gen2.rerolls = req.replay.rerolls;
     st.gen2.repairs = repairs;

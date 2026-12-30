@@ -16,6 +16,7 @@
  * Under Node (the tests and the tools: no page, no build, nothing to fetch) a reader that finds a list never asked for reads the
  * stage's file on the spot (loadNow), so a test builds 1-1 as it always has; seedListLoad.test.ts plants the page's side.
  */
+import type { Kept } from './kept.ts';
 import { buildGen2Stage, provenGen2Stage } from './pipeline.ts';
 import { PROVEN_INDEX } from './provenIndex.ts';
 import { stageRow } from './worlds/stageTable.ts';
@@ -33,7 +34,7 @@ export const SEED_LIST_TARGET = 300;
 export const QUIET_MAX = 4;
 
 /** one stage's list as stored: section ids once (`dict`), then per seed its packed plan (packPlan) */
-export interface PackedList { dict: string[]; seeds: number[]; plans: string[]; quiet?: number[]; outro?: number[]; stamp?: string }
+export interface PackedList { dict: string[]; seeds: number[]; plans: string[]; quiet?: number[]; outro?: number[]; stamp?: string; kept?: Array<{ normal: Kept; easy: Kept } | null> }
 
 /**
  * The generator's stamp this game was built with (tools/engine/genStamp.mjs, a hash of the generator and its kits, put in by the build):
@@ -44,6 +45,11 @@ declare const __GEN_STAMP__: string | undefined;
 let genStamp: string | undefined = typeof __GEN_STAMP__ !== 'undefined' ? __GEN_STAMP__ : undefined;
 /** the tests and the tools, which no build stamps: play as a game built with this stamp; returns the undo */
 export function plantGenStamp(s: string | undefined): () => void { const was = genStamp; genStamp = s; return () => { genStamp = was; }; }
+/** what the check did to a listed seed's build on a setting (kept.ts), when the list is written under this very generator */
+export function keptFor(stageId: string, seed: number, difficulty: Difficulty): Kept | undefined {
+  const L = listStamped(stageId) ? list(stageId)! : undefined;
+  return L?.kept?.[L.seeds.indexOf(seed)]?.[difficulty];
+}
 /** is the stage's list written under this very generator */
 export const listStamped = (stageId: string): boolean => { const s = list(stageId)?.stamp; return !!s && s === genStamp; };
 type Replay = NonNullable<BuildRequest['replay']>;
@@ -81,8 +87,8 @@ export function unpackPlan(s: string, dict: readonly string[]): Replay {
 
 /** a list as a version: its seeds and packed plans hashed (FNV-1a, 8 hex digits). The index holds it (seedlist.ts writes it), so a run can
  *  say which list it was drawn from without the list in hand (testRound.ts) */
-export function listVersion({ stamp: _, ...l }: PackedList): string {
-  // (the layouts alone: the stamp is written anew with every release, and names no other layout)
+export function listVersion({ stamp: _, kept: __, ...l }: PackedList): string {
+  // (the layouts alone: the stamp and what is kept under it are written anew with every release, and names no other layout)
   const s = JSON.stringify(l);
   let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++) {
@@ -257,8 +263,16 @@ export function provenPlan(stageId: string, seed: number): Replay | undefined {
  */
 export function buildPlayStage(config: LevelConfig, kit: WorldKit, seed: number, difficulty: Difficulty): Gen2Stage {
   const r = provenPlan(config.id, seed);
+  const kept = r && keptFor(config.id, seed, difficulty);
+  if (kept) {
+    // (whatever goes wrong here, the long way below is what the player gets)
+    try {
+      const st = buildGen2Stage({ config, kit, seed, difficulty, replay: { ...r, proven: true, kept } });
+      if (!st.gen2.errors?.length) return st;
+    } catch { /* below */ }
+  }
   if (r) {
-    const st = buildGen2Stage({ config, kit, seed, difficulty, replay: listStamped(config.id) ? { ...r, proven: true } : r });
+    const st = buildGen2Stage({ config, kit, seed, difficulty, replay: r });
     if (!st.gen2.errors?.length) return st;
   }
   return provenGen2Stage({ config, kit, seed, difficulty });
