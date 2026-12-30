@@ -25,6 +25,16 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**2:18 PM, Wed 12-30, lane look.**
+- **0.10.30:** GitHub's run 52804814550 still queued, 20 of 20. REL-52's own list goes on.
+- **9-5:** bcb113026fe0a9d8359e9f4204225caa5e33109b. My hands: child 179 s/1 heart, 186 s/2, late 166 s/1. DIRECT-62 in the real game: NO, ten hearts: slabs let go under a standing Pokey with no warning. ORDERED: 1 s of shiver, the same time every time, Dot once, the first one free, walls 4, 7 and 8. This one decides whether tonight holds.
+- **9-6:** PLAYED dff16e61e2808cf36459d714df8069093f4967d1 (sloppy child 240 s/3 hearts, impatient 123 s/0, blind gets nowhere): IN. DIRECT-53 YES. Five small cures, hash about 2:40 PM.
+- **9-7:** 6a36c4c4b5ddb5ce654c42cea4fcce0f90fa22c8; found in the real game: nobody taught the pull (only the toy page did); mended. Two small ones to come.
+- **9-9:** b4e5985ac3366466b608fc7a753075384fdb721d: door and words cured (SCOUT-W7); the rope from the wall still empties his hands 5 of 5; that, a second word at a half-filled gate, the sock at the door: about 2:50 PM. stageQuality looks at its third fixed layout too (same 150, same 3%): my yes, as on 12-23 and 12-26.
+- **Creature book:** 890ba62766f59c7dbac94dcabdc9ffb2a4172cb0 on the frozen head; waits for Matt's yes to 28 stories and Pokey's lines (asked since 1:48 PM), then six cards on the join.
+- **Ending cards:** cat done 05da180e7390cd3ea78ea66e31a043360b06fc65; six more wrong in the live game (Golem, squirrels, flicker, pell, magma-drake, crocus-rex), ART-W6 mends them at $0, in the release with 3-10.
+- **3-10 cat:** in the real level, checks running. **World 7's Flicker line:** to the narrator, with 10-3 and 10-6.
+
 **1:47 PM, Wed 12-30, lane look.**
 - **0.10.30:** GitHub's run 52804814550 still queued (since 12:41 PM). REL-52's own run of all 1,501 test files on the frozen head: 428 done at 1:17 PM, no red; the other jobs after it.
 - **9-9:** b2460c8e6c1dd06c84f68e1d1b277137e76abc11 PLAYED (child on Normal 205/217 s, sloppy on Easy 230/257 s, no heart lost); SCOUT-W7 cold: "the best riddle level in World 9", NOT YET: gates and last door say nothing or the wrong thing, rope catches with full hands, things come out only when he faces them. Four cures at ENG-W6MUD, about 2:30 PM.
