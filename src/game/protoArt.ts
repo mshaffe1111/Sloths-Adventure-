@@ -40,7 +40,7 @@ import { frameFoot } from './art/inventory.ts';
 import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
 import { PROTO3_FRAMES } from './proto3AtlasData.ts';
-import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, drawLip, drawHangSide, drawSoil, shadeSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, offSquare, setPaintBox, type DepthAt, warmEnd, earthBack } from './groundPaint.ts';
+import { groundSheetIn, DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, drawLip, drawHangSide, drawSoil, shadeSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, offSquare, setPaintBox, type DepthAt, warmEnd, earthBack } from './groundPaint.ts';
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
@@ -2883,6 +2883,8 @@ interface GroundChunks {
   epoch: Map<string, number>;
   /** the screen scale each square was painted at (R-165.650: a zooming camera keeps its squares, drawn scaled until painted again) */
   at: Map<string, number>;
+  /** the squares painted while the world's ground picture was still on its way: what stands on the ground is in them, the ground is not */
+  bare: Set<string>;
   /** the view height (depthView, rounded) each square's darkening was laid out for: it follows the zoom as the scale does */
   dv: Map<string, number>;
   /** the scale and view height the last frame was drawn at: squares of another are painted again only once the zoom holds */
@@ -3031,7 +3033,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   // (a bough's joins and a stacked leg's ceilings go by more than the banks beside them: there all of it is painted again)
   if (!chunks || chunks.key !== key || ((chunks.sig !== sig || chunks.plats !== platforms) && (groundLook === 'bough' || stackZones.length > 0))) {
     releaseGroundChunks();
-    chunks = { key, plats: platforms, sig, banks: groundRects(banks), lips: stepFootLips(banks), tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: paintAt, lastDv: dvNow, ring: { cx0: NaN, cx1: NaN, cy0: NaN, cy1: NaN, epoch: -1, scale: 0, dv: NaN, whole: false, pace: { x0: view.x0, y0: view.y0, x1: view.x1, y1: view.y1, fast: 0, settled: false } } };
+    chunks = { key, plats: platforms, sig, banks: groundRects(banks), lips: stepFootLips(banks), tiles: new Map(), order: [], epoch: new Map(), at: new Map(), bare: new Set(), dv: new Map(), last: paintAt, lastDv: dvNow, ring: { cx0: NaN, cx1: NaN, cy0: NaN, cy1: NaN, epoch: -1, scale: 0, dv: NaN, whole: false, pace: { x0: view.x0, y0: view.y0, x1: view.x1, y1: view.y1, fast: 0, settled: false } } };
   }
   const c = chunks;
   /** squares to be painted again though no sheet came: a bank near them is another */
@@ -3044,6 +3046,10 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
     c.lips = lips;
     c.sig = sig;
   }
+  // (the ground's own picture has come: what was painted without it is no square yet, and all in view are painted at once. They counted as painted, and were done again one a frame: 9-6, whose
+  //  ground comes last, began on a slow phone with its grass and its mud in the air over the lava. The lead, 12-30)
+  const soil = groundSheetIn(kitWorld);
+  if (soil && c.bare.size) { for (const k of c.bare) if (c.tiles.has(k)) { freeTile(c.tiles.get(k)); c.tiles.delete(k); c.epoch.delete(k); c.at.delete(k); c.dv.delete(k); c.order.splice(c.order.indexOf(k), 1); } c.bare.clear(); c.ring.whole = false; }
   c.plats = platforms;
   const ready = hit && c.next?.sig === sig ? c.next.tiles : null;
   if (hit) for (const k of [...c.tiles.keys()]) {
@@ -3070,6 +3076,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
     const cv = as ? as.cv : square(cx, cy);
     if (as) ready!.delete(k);
     else if (cv) made++;
+    if (!soil) c.bare.add(k);
     c.tiles.set(k, cv);
     c.epoch.set(k, sheetEpoch.n);
     c.at.set(k, paintAt);
@@ -3168,6 +3175,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       }
       if (!c.tiles.has(k)) c.order.push(k);
       const cv = square(cx, cy);
+      if (!soil) c.bare.add(k);
       c.tiles.set(k, cv);
       c.epoch.set(k, sheetEpoch.n);
       c.at.set(k, paintAt);
