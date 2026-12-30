@@ -522,10 +522,12 @@ function easyStageOn(stage: Stage): Stage {
   } else if ((kind === 'purge' || kind === 'gauntlet') && stage.enemies.length) {
     // (Easy's goal as goals.ts gen2EasyGoal set it: 65% of the animals it holds, capped at what the kid bot reaches, LV-24; else gen2's
     // own Easy bar, budget.quota.check)
-    const target = stage.easyGoal ?? Math.max(1, Math.min(stage.config.targetCount, stage.gen2!.budget.quota.check, stage.enemies.length));
+    const there = stage.enemies.filter((e) => !e.outOnEasy).length, target = Math.min(stage.easyGoal ?? Math.max(1, Math.min(stage.config.targetCount, stage.gen2!.budget.quota.check, there)), there);
     stage.config = { ...stage.config, targetCount: target };
   }
   if (gen2) {
+    // (the ones its sections mark as not there on Easy: Socket.easy `out`)
+    stage.enemies = stage.enemies.filter((e) => !e.outOnEasy);
     const ring = stage.proto?.ring;
     if (ring) ring.waves = ring.waves.map((w) => w.filter((_, i) => i % 2 === 0));
   }
