@@ -103,6 +103,7 @@ import { hoardView } from './hoardView.ts'; // (ENG-W6MUD)
 import { flipsView } from './flipsView.ts'; // (ENG-W5H)
 import { climbView, throwReach } from './climbView.ts'; // (ENG-W6LEAF)
 import { WOOD } from './woodVoice.ts';
+import { coatView } from './coatView.ts'; // (ENG-W9HEAT)
 import { stickLinks, stickTakes } from './stickReach.ts'; // (ENG-W6LEAF)
 import { sleeperView, sleeperWalls } from './sleeperView.ts'; // (ENG-W6HERD)
 import { wallOpeners, type Opener } from './wallOpeners.ts'; // (ENG-W6HERD)
@@ -841,6 +842,7 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
   if (stage.dream) return dreamCheck(stage, opts, validateStage, (a, b) => jumpOK(a, b).ok, (st) => walkUnderSlotsAll(st).filter((q) => !SLOT_KNOWN.has(q.id)));
   // (steps and pads that come and go are a way on, and only those: comesAndGoes.ts, ENG-W5H)
   stage = asIfThere(stage);
+  stage = coatView(stage); // (ENG-W9HEAT: who sleeps in his coat is a step, where he will lie: coatView.ts)
   stage = climbView(stage); // (ENG-W6LEAF: the stones that climb with him, and the noses that sneeze: climbView.ts)
   stage = behindView(stage); // (ENG-W5D: the seesaws that throw him and the buds that open, behindView.ts)
   stage = hoardView(stage); // (ENG-W6MUD: the doors his things open and the ropes he lets down, hoardView.ts)

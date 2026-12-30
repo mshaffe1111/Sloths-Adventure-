@@ -67,6 +67,8 @@ function sheet(w: number): { img: HTMLImageElement; g: GroundSheet } | null {
   const img = imgs.get(w);
   return img ? { img, g: GROUND_FRAMES[w] } : null;
 }
+/** is that sheet in now? (asks for nothing) */
+export const groundSheetIn = (w: number): boolean => ready.has(w);
 /** a world's ground sheet once it has loaded (groundStack.ts draws a painted underside strip from it), or null */
 export const groundSheetImage = (w: number): HTMLImageElement | null => sheet(w)?.img ?? null;
 

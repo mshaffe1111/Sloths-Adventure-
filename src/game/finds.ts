@@ -467,7 +467,7 @@ export const DOT_HINTS: Record<string, string> = {
   w9_note: "Rising Heat. Look around where somebody keeps a window open.",
   w9_keepsake: 'Lava Steps. All the way out on the first road.',
   w9_book: "Pell's Thread. Follow it, and check the ledges too.",
-  w9_pocket: "Ash Fields. My envelope corner's out there. Don't read it!",
+  w9_pocket: "Ash Fields, up with the petals. My envelope! Don't read it!",
   w9_snail: 'Ember Canopy. He took the low branch. Hot feet!',
   w10_note: 'The Thousand Steps. Often down by the bottom step.',
   w10_keepsake: 'Halfway Up. Usually on a ledge near the middle. Look up.',

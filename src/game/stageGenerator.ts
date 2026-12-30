@@ -258,6 +258,8 @@ export interface GeneratedStage {
   /** hot ground, and what is cool on it (heatGround.ts, ENG-W9HEAT; pieces/heatPiece.ts) */
   hotGround?: import('./heatGround.ts').HotRow[];
   coolPlaces?: import('./heatGround.ts').CoolRow[];
+  /** the coat of wet mud, and who wants it (mudCoat.ts; pieces/coatPiece.ts) */
+  coat?: import('./mudCoat.ts').CoatLaid;
   /** a shaft of thin crusts with heat under them (riseHeat.ts, ENG-W5G; pieces/risePiece.ts) */
   rises?: import('./pieces/risePiece.ts').RiseLaid[];
   /** the floors a miss costs a heart on (missFall.ts, ENG-W6LEAF; pieces/missFallPiece.ts) */

@@ -189,6 +189,7 @@ import { birdFaults, petalAt, newBirdRun, type BirdLaid, type BirdRow } from '..
 import { missFaults, type MissFloorRow } from '../missFall.ts'; // (ENG-W6LEAF)
 import { BELLY, STICK_SPARES, bodyOf, stickFaults } from '../stick.ts'; // (ENG-W6LEAF)
 import { NOSE, noseFaults, type NoseLaid, type NoseRow } from '../sneeze.ts'; // (ENG-W6LEAF)
+import { COAT_MOMENTS, HUNTER, coatFaults, type CoatLaid, type CoatRow } from '../mudCoat.ts'; // (ENG-W9HEAT)
 import { FLIP, flipFaults, type FlipRow } from '../flipStep.ts'; // (ENG-W5H)
 import { roadFaults as plateFaults } from '../plateRoad.ts'; // (ENG-W5H)
 import { HEAT_MOMENTS, heatFaults, type CoolRow, type HotRow } from '../heatGround.ts'; // (ENG-W9HEAT)
@@ -432,6 +433,7 @@ const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]
   mudMoments, jackMoments, bellMoments, dotMoments, // mud dug through, what it held taken; the jackfruit gone, and come down (softMud.ts, jackfruit.ts, ENG-W6MUD)
   (beats) => (beats.some((b) => b.chairWalls?.some((r) => r.mode === 'asks')) ? Object.values(CHAIR_MOMENTS) : []), // (ENG-W6LIGHTS)
   (beats) => (beats.some((b) => b.hot) ? Object.values(HEAT_MOMENTS) : []), // he has sat down in the heat; something cool ended it (heatGround.ts, ENG-W9HEAT)
+  (beats) => (beats.some((b) => b.coat) ? Object.values(COAT_MOMENTS) : []), // a coat of mud on, taken, somebody sleeps in it (mudCoat.ts, ENG-W9HEAT)
   (beats) => (beats.some((b) => b.rises?.length) ? Object.values(RISE_MOMENTS) : []), // a hole knocked, the heat floats him, throws him (riseHeat.ts, ENG-W5G)
   (beats) => (beats.some((b) => b.hot?.length) ? Object.values(HEAT_MOMENTS) : []), // he has sat down in the heat; something cool ended it (heatGround.ts, ENG-W9HEAT)
   wordMoments, // a lit word has lit (litWord.ts, ENG-W6HERD)
@@ -897,6 +899,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** (ENG-W9HEAT) HOT GROUND, and WHAT IS COOL on it (heatGround.ts): strips on top of the beat's floors, and leaves, rocks, clouds, wings and puddles; a leaf, a cloud or a wing may move. It costs
    *  him time, never a heart. Checked over the whole level: heatFaults (from every hot place a cool one is in an upright view, at any time) */
   hot?: HotRow[]; cools?: CoolRow[];
+  /** (ENG-W9HEAT) THE COAT OF WET MUD (mudCoat.ts, 9-6): puddles he gets it from, and the humps in the ash who want it: who gets it sleeps, a step and a patch of shade. One a level. Checked: coatFaults */
+  coat?: CoatRow;
   /** (ENG-W5G) A SHAFT OF THIN CRUSTS WITH HEAT UNDER THEM (riseHeat.ts), one a stage: each hole he knocks lets the heat in, and two in one line throw him. Its walls are the beat's own floors. Checked: riseFaults */
   rises?: RiseRow[];
   /** CRACKED TILES (crackTile.ts CrackRow): each holds 1.1 s from his first foot, then falls whole and lies where it lands; on a face it holds it down. `home` is where he
@@ -1424,6 +1428,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const fists: FistVineLaid[] = [], wallWater: WallWaterRow[] = [], climbStones: ClimbLaid[] = [], noses: NoseLaid[] = []; // (ENG-W6LEAF)
   const bellyIds: number[] = [], spareIds: number[] = []; // (ENG-W6LEAF: the ledges a planted stick's crown takes; not there till then)
   // (ENG-W9HEAT: hot ground and what is cool, checked over the whole level: a shade of one beat may be the one in sight from another)
+  let coat: CoatLaid | null = null;
   const hotGround: HotRow[] = L.beats.flatMap((b) => b.hot ?? []), coolPlaces: CoolRow[] = L.beats.flatMap((b) => b.cools ?? []);
   if (hotGround.length || coolPlaces.length) {
     const bad = heatFaults(hotGround, coolPlaces, L.beats.flatMap((b) => b.floors ?? []), [{ x: L.spawn.x, y: L.spawn.floor }, ...L.beats.flatMap((b) => b.flags ?? []).map((f) => ({ x: f.x, y: f.floor }))])
@@ -1591,6 +1596,13 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       fists.push({ ...f, vineId });
     }
     for (const w of b.wallWater ?? []) { const bad = wallWaterFaults(w, L); if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`); wallWater.push({ ...w }); } // (ENG-W6LEAF)
+    if (b.coat) { // (ENG-W9HEAT: who sleeps in a coat is a thin floor, there from then on: `rises`, for the level check)
+      const bad = coat ? ['a second coat of mud (one a level)'] : coatFaults(b.coat, L.beats.flatMap((q) => q.floors ?? []));
+      if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
+      const lies = (x: number, y: number, who: keyof typeof HUNTER) => { const K = HUNTER[who]; platforms.push({ id: pid++, x: x - K.w / 2 + 6, y: y - K.h, width: K.w - 12, height: 20, type: 'solid', art: 'kit', broken: true, rises: true } as Platform); return pid - 1; };
+      const tails = b.coat.hunters.map((h) => { if (!h.tail) return -1; const id = vines.length + 1; vines.push({ id, x: h.tail.x, topY: h.y, bottomY: h.tail.bottom, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true, off: true, wakes: true } as Vine); return id; });
+      coat = { ...b.coat, tails, ids: b.coat.hunters.map((h) => lies(h.x, h.y, h.who)), tired: b.coat.hunters.map((h) => (h.gives === undefined ? -1 : lies(h.gives, h.y, 'small'))) };
+    }
     for (const n of b.noses ?? []) { // (ENG-W6LEAF)
       // (a stone that climbs may be what catches him: its places count as thin floors)
       const stones = L.beats.flatMap((q) => (q.climbStones ?? []).flatMap((c) => c.stones.flatMap((t) => t.places.map((p) => { const at = ledgeAt(t, p); return { x0: at.x, x1: at.x + at.w, y: p.y, thin: STONE.thin }; }))));
@@ -2665,7 +2677,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(flips.length ? { flips } : {}), // (ENG-W5H)
     ...(fists.length ? { fists } : {}), ...(wallWater.length ? { wallWater } : {}), ...(climbStones.length ? { climbStones } : {}), ...(noses.length ? { noses } : {}), ...(L.stick ? { stick: { ...L.stick, spares: spareIds, bellyIds } } : {}), // (ENG-W6LEAF)
     ...(L.beats.some((b) => b.hot) ? { hotGround, coolPlaces } : {}), // (ENG-W9HEAT)
-    ...(hotGround.length ? { hotGround, coolPlaces } : {}), // (ENG-W9HEAT)
+    ...(hotGround.length ? { hotGround, coolPlaces } : {}), ...(coat ? { coat } : {}), // (ENG-W9HEAT)
     ...(rises.length ? { rises } : {}), // (ENG-W5G)
     ...(L.beats.some((b) => b.missFloors?.length) ? { missFloors: L.beats.flatMap((b) => b.missFloors ?? []) } : {}), ...(birds.length ? { birds } : {}), ...(great ? { greatBird: great } : {}), ...(L.quietDoor || great ? { quietDoor: true as const } : {}), // (ENG-W6LEAF)
     ...(swoop ? { quietDoor: true as const, noDoorCall: true as const } : {}), // (ENG-SWIM: nobody says a word at its door, and the door does not call)

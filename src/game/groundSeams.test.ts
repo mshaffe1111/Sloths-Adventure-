@@ -218,6 +218,33 @@ test("a dip pocket's soil (gen2 World 1) is painted into the ground's squares wi
   }
 });
 
+// THE FIRST FRAME HAS ITS GROUND (the lead, 12-30, 9-6 on a slow phone: grass, petals and mud in the air over the lava, and the ground came in square by square under them as he played)
+test("the ground's own picture comes last: the very next frame has every square of the view with its soil, not one more a frame; upright (lean) too", async () => {
+  const { recs, sheets, ctx2d, restore } = stubArt();
+  const { setLean } = await import('./lean.ts');
+  try {
+    const { drawProtoScene, protoArtReady, releaseGroundChunks, setKitWorld } = await import('./protoArt.ts');
+    const { groundSheetIn, warmGround } = await import('./groundPaint.ts');
+    const { releaseSheets } = await import('./atlasLoader.ts'); const { groundUrl } = await import('./groundPaint.ts');
+    for (const lean of [false, true]) {
+      setKitWorld(1); setLean(lean); releaseGroundChunks(); releaseSheets([groundUrl(1)]); assert.equal(groundSheetIn(1), false, 'its ground is not in');
+      for (let i = 0; i < 20 && !protoArtReady(); i++) await new Promise((r) => setTimeout(r, 5));
+      const plats = [P(10000, 10700, 1400, { height: 600 }), P(10700, 11400, 1450, { height: 600 })];
+      const main = ctx2d('main', { width: 1100, height: 540 }) as unknown as CanvasRenderingContext2D;
+      main.setTransform(2, 0, 0, 2, -10240 * 2, -1280 * 2);
+      const view = { x0: 10240, x1: 11263, y0: 1280, y1: 1791 }, st = { brokeAt: new Map(), movedAt: new Map() }, fill = GROUND_FRAMES[1].fills;
+      const soil = (r: Rec) => (sheets.includes(r.src as object) && r.a.length === 8 && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h)) || (r.a.length === 8 && isCleanCopy(r.src));
+      // (the first frames, under the card: nothing of the ground can be drawn)
+      drawProtoScene(main, plats, [], [], 0, view, st);
+      warmGround(1); for (let i = 0; i < 40 && !groundSheetIn(1); i++) await new Promise((r) => setTimeout(r, 5));
+      assert.ok(groundSheetIn(1), 'and now it is');
+      recs.length = 0; drawProtoScene(main, plats, [], [], 0, view, st);
+      const into = new Set(recs.filter((r) => r.into !== 'main' && soil(r)).map((r) => r.into));
+      assert.ok(into.size >= 8, `${lean ? 'lean' : 'as ever'}: ${into.size} of 8 squares have their soil in the first frame after it`);
+    }
+  } finally { setLean(false); restore(); }
+});
+
 // FIX-22b (0.9.9's drawcheck, 2-2 sideways at the spur: 8.18 screens a frame > 7.5): a sheet arriving in play (the pads' ripple, the
 // first time a pad sank) was in the ground squares' key, so every square was thrown away at once and the whole ground drawn live, soil
 // tile by tile and the blob darkening, for the frames it took to paint them again: 5.7 screens a frame became 10.7.

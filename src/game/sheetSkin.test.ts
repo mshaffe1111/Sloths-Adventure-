@@ -25,6 +25,6 @@ test('going in and coming out, the sheets that were worn are let go, and only th
   hold(groundUrl(8)); hold(kitUrl(8)); hold('x/moth.webp'); wearSkin(PAINT); assert.deepEqual(gone, ['w8.webp', 'w8.webp']); assert.equal(heldSheets(), 1);
   hold(groundUrl(8)); hold(kitUrl(8)); wearSkin(OTHER); assert.deepEqual(gone.slice(2).sort(), ['ground-slate.webp', 'kit-slate.webp']); assert.equal(heldSheets(), 1); releaseWorldArt();
 });
-test('two levels wear one, 8-9 (12-26) and 9-5 (its floors of ash, ART-W6, 12-29); and who does never waits for the glowing pieces of the ground', () => {
-  assert.deepEqual(LEVELS.filter((l) => hasSkin(l.id)).map((l) => l.id), ['8-9', '9-5']); const base = LEVELS.find((l) => l.id === '8-3')!, on = { hand: true, paint: true }; assert.ok(stageSheets(base, on).includes('faces810')); assert.ok(!stageSheets({ ...base, id: PAINT }, on).includes('faces810'));
+test('three levels wear one, 8-9 (12-26), 9-5 and 9-6 (floors of ash, ART-W6, 12-29); and who does never waits for the glowing pieces of the ground', () => {
+  assert.deepEqual(LEVELS.filter((l) => hasSkin(l.id)).map((l) => l.id), ['8-9', '9-5', '9-6']); const base = LEVELS.find((l) => l.id === '8-3')!, on = { hand: true, paint: true }; assert.ok(stageSheets(base, on).includes('faces810')); assert.ok(!stageSheets({ ...base, id: PAINT }, on).includes('faces810'));
 });

@@ -36,6 +36,7 @@ import { monarchLevel } from '../../src/game/monarchPlays.ts';
 
 import { playGlide } from '../difficulty/glideHand.ts';
 import { playHome } from '../difficulty/homeHand.ts';
+import { playAsh } from '../difficulty/coatHand.ts';
 import { play92 } from '../difficulty/riseHand.ts';
 import { playPepper } from '../difficulty/pepperHand.ts';
 import { playThread } from '../difficulty/threadHand.ts';
@@ -77,6 +78,7 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '9-7': playTrees, // (ENG-STEPFOOT's hand)
   '9-8': playThread, // (ENG-W5D's hand)
   '8-9': playWood, // (ENG-W6BASKET's hand)
+  '9-6': playAsh, // (ENG-W9HEAT's hand: whom to give his coat to no bot knows)
   // (her three rounds, by the hands of the Monarch's own tests: monarchPlays.ts. A bot walks, and nobody walks to her: she carries him from wood to wood)
   // (ENG-W6LEAF's: on the stick, belly to belly, a tree where one is wanted, low under the low rocks. The sure one does what it sees 0.13 s late, the ordinary one 0.27 s)
   '9-1': (s, w) => { const q = playPepper(s, [0, 1, 2], 300, undefined, w === 'quick' ? 4 : 8); return { out: q.won, at: `x ${Math.round(q.sim.p.x)}, y ${Math.round(q.sim.p.y)}` }; },

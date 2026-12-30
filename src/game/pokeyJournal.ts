@@ -143,7 +143,7 @@ export const STAGE_LINES: Record<string, string> = {
   '9-3': 'Ran along branches that burn from the inside. The longest one had legs, and a face. She let me walk over her anyway.',
   '9-4': 'Somebody threw hot coals at me until every lamp was lit. The mat says WELCOME. It also says GO AWAY.',
   '9-5': "Turned a whole tower black, one step at a time. Something round chased me up. It's asleep beside me now. Nobody tell it.",
-  '9-6': 'Cleared the hunters off the ash fields. Everything here is gray, including them, and eventually me.',
+  '9-6': 'Gave my coat away all day. It was mud. Nobody here was hunting anybody. They were hot. I had nothing on but shorts.',
   '9-7': 'Flew up a snoring mountain, tree by tree. Somebody in the smoke flew it first. Arms too long. So are mine.',
   '9-8': "Followed Pell's thread up a tower. Something small did everything I did, a breath behind me. Good company.",
   '9-9': 'Put everything back where it goes. A table for two, and not one teacup. Then I knocked. Somebody large dropped some paper.',
