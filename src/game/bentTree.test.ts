@@ -257,6 +257,19 @@ test('somebody\'s bed: jerked, the tree slips out of his hand and nothing is los
   const v = at().t; pull(v, k, 20); assert.ok(v.P.pull); v.until(() => Math.abs((v.P as unknown as { wind: number }).wind) < 0.02, 200, 'the still'); v.P.thumb.up(1, 900); v.until(() => v.P.shots.length > 0, 200, 'down'); assert.ok(!v.P.shots[0].fell && v.P.shots[0].y < -200, `${v.P.shots[0].x},${v.P.shots[0].y}`);
   assert.deepEqual(withBreath({ k: 1, side: -1 }, 0, false, false, 0.3), { k: 0.7, side: -1 }); assert.deepEqual(withBreath({ k: 0.5, side: 1 }, 0, false, false, 0.3), { k: 0.8, side: 1 });
 });
+test('the last bed stands round a slender tree: with the wind any soft pull throws him on, from under half a thumb to three quarters; without it none does', () => {
+  /** pulled so far in 0.3 s, held till the wind helps this much, let go: is he on the next tree? */
+  const goes = (k: number, wind: number) => {
+    const t = toy('whole'), i = t.P.rows.findLastIndex((q) => q.bed), r = t.P.rows[i], W = t.P as unknown as { wind: number }; Object.assign(t.e.player, { x: r.x, y: r.floor, vx: 0, vy: 0, grounded: true });
+    t.until(() => t.P.at === r && t.P.state === 'on', 60, 'on the bed'); for (let j = 0; j < 12; j++) t.sim.frame();
+    const side = t.P.asks!.side, px = BENT.dead + k * (BENT.pull - BENT.dead); t.P.thumb.down(1, 300, 300, 0); for (let j = 1; j <= 9; j++) { t.P.thumb.move(1, 300 + (side * px * j) / 9, 300); t.sim.frame(); }
+    t.until(() => (wind ? -side * W.wind > wind : Math.abs(W.wind) < 0.02), 200, 'the wind'); assert.ok(t.P.pull, `${k}: nobody wakes`); t.P.thumb.up(1, 5000);
+    const n = t.P.shots.length; t.until(() => t.P.shots.length > n, 200, 'down'); for (let j = 0; j < 40 && t.P.state !== 'on'; j++) t.sim.frame();
+    return t.P.at === t.P.rows[i + 1];
+  };
+  for (const k of [0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75]) { assert.ok(goes(k, 0.9), `${k} with the wind`); assert.ok(!goes(k, 0), `${k} without`); }
+  assert.ok(goes(0.65, 0.5) && goes(0.75, 0.5), 'and with half of it');
+});
 test('the third miss on a tree brings two long breaths in a row, from the start of a round on, in a round just as long', () => {
   let top = 0; const outs: number[] = []; for (let t = 0; t <= ROUGH_ROUND + 0.01; t += 0.01) { const b = kindAt(t); if (b > 0) top = Math.max(top, b); else if (top) { outs.push(Math.round(top * 100) / 100); top = 0; } }
   assert.deepEqual(outs, [1, 1]); assert.ok(kindAt(ROUGH_ROUND - 0.05) === 0 && kindAt(0) === 0 && kindAt(ROUGH_ROUND - 0.8) < 0);
