@@ -67,3 +67,4 @@ Round two alone, child, 16 seeds: middle 28 s, worst 44.
 - Round one: who lets go at the tail waits there for the tip, and it counts; then the tail puts him back to the middle. A thumb held against the tail still wins nothing.
 - Ending (15-ending.jpg): the wave rolls on and is gone, the roll throws Pokey up, he comes down on the belly and stands on it.
 - 14-head-turned-over-tried.jpg: his head turned over too, tried and left: the grin becomes a sulk, the eye lies in the water, the crown has nowhere to sit.
+- Dot's cards (16-dots-cards.jpg, 6:27 PM ET): none lies on his face, wherever it is turned (the first one did, sideways). By touch on the real page each stands 2.1 to 2.6 s; none is wiped. "Stand where nobody else stands!" was seen in an Easy play, its time not measured.

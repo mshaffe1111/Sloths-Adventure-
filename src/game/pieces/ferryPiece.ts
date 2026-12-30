@@ -170,7 +170,11 @@ export class FerryPiece extends GuardianPiece {
   private lies(host: PieceHost) { this.toss = this.flies = null; this.stood = 0; this.inside = false; this.gone = GOES.by * Math.min(2, this.g.i); this.speed = 0; this.low = 0; this.goesBy(); this.floor(host).y = this.f.surface(this.g.at.start); }
   respawn(host: PieceHost): void { super.respawn(host); this.seen = this.f; this.lies(host); }
   resume(host: PieceHost, held: readonly number[]): boolean { const i = held[0]; if (i > 0 && i < 3) this.floor(host).y = this.laid.row.y; const ok = super.resume(host, held); if (ok) { this.seen = this.f; this.lies(host); } return ok; }
-  guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void { const R = this.f.row; if (this.f.mode === 'tell' || this.f.mode === 'tip') out.push({ x0: R.x + 180, y0: R.y - 160, x1: R.x + FERRY.tip, y1: R.y + 160 }); }
+  /** no card of Dot's lies on his face, wherever it is turned (ENG-W5F's rule for every guardian; the first card of all lay over the snapping mouth, 12-30); and while he tips, nor on the water where the teeth come down */
+  guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
+    const f = this.f, R = f.row, F = FERRY; if (this.g.part === 'over') return; out.push(f.turned ? { x0: R.x + 40, y0: R.y - 130, x1: R.x + 265, y1: R.y + 70 } : { x0: R.x + 170, y0: R.y - 75, x1: R.x + F.tip, y1: R.y + 70 });
+    if (f.mode === 'tell' || f.mode === 'tip') out.push({ x0: R.x + 180, y0: R.y - 160, x1: R.x + F.tip, y1: R.y + 160 });
+  }
   draw(c: C, layer: PieceLayer, host: PieceHost): void { if (layer === 'world' || layer === 'front') this.paint(c, layer, host); super.draw(c, layer, host); }
   private paint(c: C, layer: PieceLayer, host: PieceHost): void {
     const f = this.f, R = f.row, F = FERRY, t = host.t;
