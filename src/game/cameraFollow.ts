@@ -418,6 +418,8 @@ export interface Box {
   /** upright, the box's foot stands this far down the view (0..1): over a drop, the way he goes has the screen and not the drop */
   foot?: number;
   still?: true | 'both';
+  /** (with 'both') no flight moves it (FocusBox.holds) */
+  holds?: true;
   /** the view may open this wide for it (stagePiece.types.ts FocusBox.wide) */
   wide?: number;
   /** how fast it opens and closes for it (FocusBox.rate) */
@@ -779,10 +781,16 @@ export function camXRange(levelW: number, vw: number, walls: { minX: number; max
 }
 /** a stage that is one room (GeneratedStage.room): this much of the wall at each side is seen with it (px), so that he, his back to it, is whole */
 export const ROOM_SEE = 30;
+/** a room with a way out at its right (ENG-W5D): once he is past `from`, on that floor, the view may go on with him, to `x1` */
+export interface RoomOut { from: number; floor: number; x1: number }
+/** ...and a way in at its left, on that floor: he comes from `x0`, and by the time he is at `to` the view is the room's (it closes over the `over` px before) */
+export interface RoomIn { to: number; floor: number; x0: number; over: number }
 /** ...and the camera's range there: never past that, and in its middle where the view is as wide */
-export function roomXRange(room: { x0: number; x1: number }, vw: number): [number, number] {
-  const mid = (room.x0 + room.x1 - vw) / 2, lo = room.x0 - ROOM_SEE, hi = room.x1 + ROOM_SEE - vw;
-  return hi <= lo ? [mid, mid] : [lo, hi];
+export function roomXRange(room: { x0: number; x1: number; out?: RoomOut; in?: RoomIn }, vw: number, him?: { x: number; y: number }): [number, number] {
+  const mid = (room.x0 + room.x1 - vw) / 2, lo = room.x0 - ROOM_SEE, hi = room.x1 + ROOM_SEE - vw, o = room.out;
+  const [a0, b] = hi <= lo ? [mid, mid] : [lo, hi], i = room.in;
+  const a = i && him && him.x < i.to && him.y > i.floor - 160 ? Math.min(a0, i.x0 + (a0 - i.x0) * Math.max(0, 1 - (i.to - him.x) / i.over)) : a0;
+  return o && him && him.x > o.from && him.y <= o.floor + 1 ? [a, Math.max(b, o.x1 + ROOM_SEE - vw)] : [a, b];
 }
 /** the camera's left edge, moved just enough to keep his middle (at px) HERO_KEEP px inside a view `vw` wide (or centred, if narrower) */
 export function keepHeroX(camX: number, px: number, vw: number): number {

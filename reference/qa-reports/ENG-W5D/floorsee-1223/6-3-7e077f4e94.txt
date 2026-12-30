@@ -1,0 +1,22 @@
+floorsee.mjs 6-3 on t-direct-63 7e077f4e941be49c68bfef94a6b8653222e03bba, tool cbd0788f74, 12-23
+LOOK 6-3 upright normal x 4776 to 4848, y 1576, kit solid #67 seen 0.58, under its top: neighboursArt.ts put 58%
+LOOK 6-3 upright normal x 6694 to 6766, y 1576, kit solid #71 seen 0.44, under its top: scenery.ts drawFitted 56%
+LOOK 6-3 upright normal x 10568 to 10640, y 1576, kit solid #85 seen 0.48, under its top: scenery.ts drawFitted 52%
+LOOK 6-3 upright normal x 15478 to 15550, y 1576, kit solid #91 seen 0.39, under its top: scenery.ts drawFitted 61%
+6-3 upright normal 95 stretches of 90 solids, 0 shut and not judged, 49 of deep water's bottom not asked, 172 s
+LOOK 6-3 upright easy x 4596 to 4668, y 1576, kit solid #67 seen 0.38, under its top: scenery.ts drawFitted 62%
+LOOK 6-3 upright easy x 6453 to 6525, y 1576, kit solid #71 seen 0.58, under its top: neighboursArt.ts put 58%
+LOOK 6-3 upright easy x 10159 to 10231, y 1576, kit solid #85 seen 0.48, under its top: scenery.ts drawFitted 52%
+LOOK 6-3 upright easy x 14865 to 14937, y 1576, kit solid #91 seen 0.48, under its top: scenery.ts drawFitted 52%
+6-3 upright easy 96 stretches of 91 solids, 0 shut and not judged, 46 of deep water's bottom not asked, 177 s
+LOOK 6-3 sideways normal x 4776 to 4848, y 1576, kit solid #67 seen 0.55, under its top: neighboursArt.ts put 55%
+LOOK 6-3 sideways normal x 6694 to 6766, y 1576, kit solid #71 seen 0.43, under its top: scenery.ts drawFitted 57%
+LOOK 6-3 sideways normal x 10568 to 10640, y 1576, kit solid #85 seen 0.49, under its top: scenery.ts drawFitted 51%
+LOOK 6-3 sideways normal x 15478 to 15550, y 1576, kit solid #91 seen 0.40, under its top: scenery.ts drawFitted 60%
+6-3 sideways normal 95 stretches of 90 solids, 0 shut and not judged, 49 of deep water's bottom not asked, 189 s
+LOOK 6-3 sideways easy x 4596 to 4668, y 1576, kit solid #67 seen 0.32, under its top: scenery.ts drawFitted 68%
+LOOK 6-3 sideways easy x 6453 to 6525, y 1576, kit solid #71 seen 0.49, under its top: scenery.ts drawFitted 51%
+LOOK 6-3 sideways easy x 10159 to 10231, y 1576, kit solid #85 seen 0.49, under its top: scenery.ts drawFitted 51%
+LOOK 6-3 sideways easy x 14865 to 14937, y 1576, kit solid #91 seen 0.49, under its top: scenery.ts drawFitted 51%
+6-3 sideways easy 96 stretches of 91 solids, 0 shut and not judged, 46 of deep water's bottom not asked, 194 s
+PASS

@@ -109,7 +109,7 @@ export class UpHim implements KnotRound {
 /** THREE: he will not follow; he comes to look; and then through himself. And the end */
 export class ThroughHim implements KnotRound {
   noise: string[] = []; part: 'home' | 'nose' | 'rears' | 'strikes' | 'back' | 'gk' | 'slips' | 'tied' = 'home'; t = 0; private back: Pt = { x: 0, y: 0 }; /** so many steps he has come */ n = 0; private u = 0; private since = 0; private still = 0; private stirred = 0; private alone = 0; private stood = 0; /** Pokey has run through in vain so often; since the last time, and which way (s) */ vain = 0; private swings = 9; private way = 1; /** how far the hoop is open (0..1) */ private open = 0; /** Pokey's side of the loop, as he came to him */ side: 1 | -1 = -1; head: Pt; private aim: Pt = { x: 0, y: 0 }; private him: Pt; /** so often through himself, of so often */ times = 0; readonly need: number; private free = true;
-  /** the end: which moment, and since */ scene: '' | 'falls' | 'itches' | 'scratched' | 'lifts' = ''; s = 0;
+  /** the end: which moment, and since */ act: '' | 'falls' | 'itches' | 'scratched' | 'lifts' = ''; s = 0;
   readonly set: 'normal' | 'easy';
   constructor(readonly row: ThroughRow, readonly easy: boolean) { this.set = easy ? 'easy' : 'normal'; this.need = easy ? row.times.easy : row.times.normal; this.him = { x: row.start, y: row.floor - MID }; this.side = row.start < row.loop ? -1 : 1; this.head = this.home; }
   again() { this.to('home'); this.n = this.u = this.still = this.alone = this.stood = 0; this.times = 0; this.side = this.row.start < this.row.loop ? -1 : 1; this.head = this.home; }
@@ -146,11 +146,11 @@ export class ThroughHim implements KnotRound {
   private sideOf(x: number): 1 | -1 { return x < this.row.loop ? -1 : 1; }
   given() { this.to('tied'); }
   /** the end's moments, as the row has them */
-  comes(what: string) { this.scene = what as ThroughHim['scene']; this.s = 0; this.noise.push(what); }
+  comes(what: string) { this.act = what as ThroughHim['act']; this.s = 0; this.noise.push(what); }
   rests(dt: number, him: GuardHim) { this.t += dt; this.s += dt; this.him = { x: him.x, y: him.y - MID }; }
   /** the end: he steps back before it falls, to it to scratch, and through */
   places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean {
-    if (this.part !== 'tied') { keeps(p, this.row); return false; } const g = this.row.gate, x = this.scene === 'scratched' ? g - 84 : this.scene === 'lifts' ? (this.s < 0.7 ? g - 84 : this.s < LEAVES.goes ? g + 70 : this.row.x1 - 19) : g - 128, was = p.x; p.x = toward(p.x, x, (this.scene === 'scratched' ? 120 : 250) / 30); p.y = Math.min(this.row.floor, p.y + 14); p.vx = (p.x - was) * 30; p.vy = 0; p.grounded = true; if (this.looksBack && Math.abs(p.vx) < 1) (p as { facing?: number }).facing = -1; return true;
+    if (this.part !== 'tied') { keeps(p, this.row); return false; } const g = this.row.gate, x = this.act === 'scratched' ? g - 84 : this.act === 'lifts' ? (this.s < 0.7 ? g - 84 : this.s < LEAVES.goes ? g + 70 : this.row.x1 - 19) : g - 128, was = p.x; p.x = toward(p.x, x, (this.act === 'scratched' ? 120 : 250) / 30); p.y = Math.min(this.row.floor, p.y + 14); p.vx = (p.x - was) * 30; p.vy = 0; p.grounded = true; if (this.looksBack && Math.abs(p.vx) < 1) (p as { facing?: number }).facing = -1; return true;
   }
   get view(): KnotView {
     const R = this.row, F = R.floor, b = R.bough, top = b.y - KNOT.off, m: Pt = { x: R.loop, y: F - (F - b.y - 18) / 2 - 2 }, on: Pt[] = [R.hole, { x: b.x0 - 6, y: top }], end = this.part === 'tied', g = end ? 1 : this.part === 'gk' ? smooth(this.t / 0.25) : 0;
@@ -159,12 +159,12 @@ export class ThroughHim implements KnotRound {
     return { pts: [...on, { x: R.loop, y: top }, ...neck], hole: R.hole, coil: 0, head: this.part === 'rears' ? 'rears' : this.part === 'strikes' ? 'strikes' : this.part === 'gk' ? 'gk' : this.part === 'home' && this.swings < COMES.tongue ? 'bleh' : this.part === 'nose' || this.u > 0.1 ? 'looks' : this.since < 0.4 && this.alone < 0.4 ? 'shy' : 'calm', since: this.t, at: this.part === 'rears' ? this.aim : this.him, open: this.open, loop: { x: m.x + this.sway, y: m.y - 30 * g, w: 31 + 17 * this.open - 20 * g * this.open, h: (F - b.y - 18) / 2 - 50 * g }, ties: this.times } ;
   }
   /** out under him, Pokey turns round once more; and he has opened his eyes */
-  get looksBack() { return this.scene === 'lifts' && this.s > LEAVES.turns && this.s < LEAVES.goes; }
+  get looksBack() { return this.act === 'lifts' && this.s > LEAVES.turns && this.s < LEAVES.goes; }
   /** the knot across the way: tight; and lifted */
   private gate(): KnotView {
-    const R = this.row, F = R.floor, g = R.gate, fall = this.scene === '' ? 0 : this.scene === 'falls' ? Math.min(1, (this.s / 0.35) ** 2) : 1, lift = this.scene === 'lifts' ? smooth(this.s / 1) : 0, itch = this.scene === 'itches' ? Math.sin(this.s * 26) * 4 * (0.5 + 0.5 * Math.sin(this.s * 3)) : 0, cy = F - 74 - 190 * (1 - fall) - 150 * lift, pts: Pt[] = [R.hole, { x: R.bough.x0 - 6, y: R.bough.y - KNOT.off }, { x: R.bough.x1 + 13, y: R.bough.y - KNOT.off }];
+    const R = this.row, F = R.floor, g = R.gate, fall = this.act === '' ? 0 : this.act === 'falls' ? Math.min(1, (this.s / 0.35) ** 2) : 1, lift = this.act === 'lifts' ? smooth(this.s / 1) : 0, itch = this.act === 'itches' ? Math.sin(this.s * 26) * 4 * (0.5 + 0.5 * Math.sin(this.s * 3)) : 0, cy = F - 74 - 190 * (1 - fall) - 150 * lift, pts: Pt[] = [R.hole, { x: R.bough.x0 - 6, y: R.bough.y - KNOT.off }, { x: R.bough.x1 + 13, y: R.bough.y - KNOT.off }];
     for (let i = 0; i <= 44; i++) { const a = 0.5 + (i / 44) * 2 * Math.PI * 0.94, W = 52 + 30 * lift; pts.push({ x: g + itch + W * Math.sin(2 * a), y: cy + (56 - 26 * lift) * Math.sin(3 * a + 0.4) }); }
-    const bows = this.scene === 'scratched' ? smooth(this.s / 0.5) : this.scene === 'lifts' ? 1 : 0, head: Pt = { x: g - 62 - 6 * lift + itch, y: cy - 14 - 16 * bows * (1 - lift) + 48 * lift }; pts.push(head);
-    return { pts, hole: R.hole, coil: 0, head: this.scene === 'itches' ? 'itches' : this.scene === 'lifts' && this.s > LEAVES.turns ? 'looks' : this.scene === 'scratched' || this.scene === 'lifts' ? 'bliss' : 'gk', since: this.s, at: this.him, weave: true, asks: this.scene === 'itches' && this.s > 1.1 };
+    const bows = this.act === 'scratched' ? smooth(this.s / 0.5) : this.act === 'lifts' ? 1 : 0, head: Pt = { x: g - 62 - 6 * lift + itch, y: cy - 14 - 16 * bows * (1 - lift) + 48 * lift }; pts.push(head);
+    return { pts, hole: R.hole, coil: 0, head: this.act === 'itches' ? 'itches' : this.act === 'lifts' && this.s > LEAVES.turns ? 'looks' : this.act === 'scratched' || this.act === 'lifts' ? 'bliss' : 'gk', since: this.s, at: this.him, weave: true, asks: this.act === 'itches' && this.s > 1.1 };
   }
 }

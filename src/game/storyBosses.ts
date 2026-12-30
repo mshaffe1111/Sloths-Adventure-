@@ -24,7 +24,7 @@ export interface BossLine {
 export interface BossStory {
   intro: BossLine[];
   defeat: BossLine[];
-  /** what the card over his talk after the fight says, where nobody was beaten (else VICTORY) */
+  /** what the card over his talk after the fight says, where nobody was beaten (else VICTORY). '': his name alone: his own line stood on the card at the end of the level (GuardCard.tsx; the lead, 12-29) */
   won?: string;
   /** and that scene in the list of scenes, and what opens it (else "<his name> Falls", "Beat the guardian ...") */
   scene?: { title: string; hint: string };
@@ -49,7 +49,7 @@ export const BOSS_STORIES: Record<number, BossStory> = {
       { speaker: 'Venom Fang', text: 'Mind the knot, little branch.', boss: 'calm' },
     ],
     // (nobody is beaten: he ties himself; direct/level110.ts, ENG-W6LIGHTS 12-29)
-    won: 'SAME TIME TOMORROW?',
+    won: '', // (his line stands on the card at the end of the level: level110.ts KNOT_GUARD)
     scene: { title: 'The Knot', hint: 'Meet the guardian of World 1.' },
     tip: 'He is only so long. Go round him.',
   },
@@ -257,7 +257,7 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
   });
   return chapter(
     {
-      name: `${kind === 'intro' ? 'BOSS' : story.won ?? 'VICTORY'} · ${bossName.toUpperCase()}`,
+      name: [kind === 'intro' ? 'BOSS' : story.won ?? 'VICTORY', bossName.toUpperCase()].filter(Boolean).join(' · '),
       w: world,
       m: BOSS_MOODS[world] ?? 'day',
       base: { particles: world === 9 ? 'embers' : world === 10 ? 'rain' : 'sparkles' },

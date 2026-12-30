@@ -1,4 +1,4 @@
-/** The word and the small picture beside a stage's number on the map: World 8 has its own (stagePlan.ts), every other world the word of its kind, as before */
+/** The word and the small picture beside a stage's number on the map: Worlds 8 and 9 have their own (stagePlan.ts), every other world the word of its kind, as before */
 import '../game/headlessDom.ts';
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
@@ -22,8 +22,13 @@ test('World 8: a word of its own for every level laid by hand, and for no other:
   for (const l of mine) { const { word, icon } = l.map!; assert.ok(word.length <= 14 && !/sprint|race|\brun/i.test(word), `${l.id}: ${word}`); assert.ok((PAINTED_NAMES as readonly string[]).includes(icon) && icon !== 'sprint', `${l.id}: ${icon}`); }
   assert.equal(new Set(mine.map((l) => l.map!.word)).size, mine.length);
 });
+test('World 9 the same: every level laid by hand has its own word, no other has one, none twice, 14 letters at the most, each with a painted icon', () => {
+  const w = levels.filter((l) => l.worldIndex === 9), mine = w.filter((l) => DIRECT_LEVELS[l.id]); assert.ok(['9-2', '9-3', '9-4', '9-8'].every((id) => mine.some((l) => l.id === id))); assert.deepEqual(w.filter((l) => l.map).map((l) => l.id), mine.map((l) => l.id));
+  for (const l of mine) { const { word, icon } = l.map!; assert.ok(word.length <= 14 && !/sprint|race|\brun/i.test(word), `${l.id}: ${word}`); assert.ok((PAINTED_NAMES as readonly string[]).includes(icon) && icon !== 'sprint', `${l.id}: ${icon}`); }
+  assert.equal(new Set(mine.map((l) => l.map!.word)).size, mine.length);
+});
 test('every other world says the word of its kind, and the map asks the stage first, in all three places', () => {
-  for (const l of levels) if (l.worldIndex !== 8) assert.equal(l.map, undefined, l.id);
+  for (const l of levels) if (l.worldIndex !== 8 && l.worldIndex !== 9) assert.equal(l.map, undefined, l.id);
   assert.equal(STAGE_TYPES.sprint.label, 'Sprint');
   const src = readFileSync(new URL('./WorldMap.tsx', import.meta.url), 'utf8'); assert.equal(src.match(/map\?\.word \?\?/g)?.length, 2); assert.equal(src.match(/map\?\.icon as PaintedName \| undefined\) \?\?/g)?.length, 1); assert.equal(src.match(/stageTypeInfo\([^)]*\)\.label/g)?.length, 1);
 });

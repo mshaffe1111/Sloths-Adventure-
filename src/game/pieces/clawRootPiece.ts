@@ -561,4 +561,4 @@ class ClawRootPiece implements StagePiece {
   }
 }
 
-export const CLAW_ROOT_PIECE: PieceKind = { id: 'clawRoot', start: (stage) => (stage.clawRoots?.length || stage.stiltRoots?.length ? new ClawRootPiece(stage.clawRoots ?? [], stage.stiltRoots ?? [], stage.openWater ?? [], !!stage.stroke) : null) };
+export const CLAW_ROOT_PIECE: PieceKind = { id: 'clawRoot', start: (stage) => (stage.emberBranch && !stage.gray ? null /* (9-3 in paint draws its own: canopyPaint.ts) */ : stage.clawRoots?.length || stage.stiltRoots?.length ? new ClawRootPiece((stage.clawRoots ?? []).filter((r) => !r.alive), stage.stiltRoots ?? [], stage.openWater ?? [], !!stage.stroke) : null) };

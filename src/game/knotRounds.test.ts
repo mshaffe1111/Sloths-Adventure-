@@ -10,7 +10,7 @@ import { BOSS_STORIES } from './storyBosses.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 
 const him = (x: number, o: Partial<GuardHim> = {}): GuardHim => ({ x, y: 1000, vx: 0, vy: 0, grounded: true, facing: 1, thumb: false, pushes: 0, ...o });
-const tells = () => { const log: string[] = [], tell: GuardTell = { got: (n = 1) => { log.push(`got${n}`); }, missed: () => { log.push('missed'); return 'heart'; }, cue: (n) => { log.push(n); } }; return { log, tell }; };
+const tells = () => { const log: string[] = [], tell: GuardTell = { got: (n = 1) => { log.push(`got${n}`); }, missed: () => { log.push('missed'); return 'heart'; }, cue: (n) => { log.push(n); }, told: () => true, help: () => {}, hush: () => {} }; return { log, tell }; };
 
 test('his row is in order, his card says what the game says, and the toy is found by its name', () => { assert.deepEqual(guardianFaults(KNOT_GUARD, BOSS_STORIES[1]), []); assert.equal(threadFixtureLevel(LEASH_TOY).name, 'The Knot'); assert.ok(GUARDIANS.knot); for (const w of KNOT_GUARD.words) if (w.who === 'Dot') assert.ok(w.text.split(' ').length <= 8, w.text); });
 test('who knows it, an ordinary hand and a child of six get home on both settings, and on Easy without a heart lost', () => {
@@ -75,7 +75,7 @@ test('NO DEAD END: from anywhere in a round, after any way of running and hoppin
   }
 });
 test('THE END: his moments in their order, Pokey stands before the knot, scratches, and goes out under it', () => {
-  const T = guardianToy(LEASH_TOY, leashLayout, 'easy'), h = (T.sim.e as unknown as { pieceHost: Parameters<typeof T.q.resume>[0] }).pieceHost, g = T.q.g; T.q.resume(h, [2]); for (let i = 0; i < 40; i++) T.sim.frame({}); const Q = g.round as ThroughHim; Q.given(); g.have = 1; let before = 0, back = 0; for (let i = 0; i < 30 * 13 && g.part !== 'over'; i++) { T.sim.frame({}); if (Q.scene === 'scratched') before = T.sim.p.x; if (Q.looksBack && T.sim.p.facing < 0 && T.sim.p.x > THROUGH_ROW.gate) back++; } assert.equal(g.part, 'over'); assert.ok(before < THROUGH_ROW.gate - 60 && before > THROUGH_ROW.gate - 110, `${before}`); assert.ok(T.sim.p.x > THROUGH_ROW.gate + 60, 'out under it'); assert.ok(back > 15, `he looks back once: ${back / 30} s`);
+  const T = guardianToy(LEASH_TOY, leashLayout, 'easy'), h = (T.sim.e as unknown as { pieceHost: Parameters<typeof T.q.resume>[0] }).pieceHost, g = T.q.g; T.q.resume(h, [2]); for (let i = 0; i < 40; i++) T.sim.frame({}); const Q = g.round as ThroughHim; Q.given(); g.have = 1; let before = 0, back = 0; for (let i = 0; i < 30 * 13 && g.part !== 'over'; i++) { T.sim.frame({}); if (Q.act === 'scratched') before = T.sim.p.x; if (Q.looksBack && T.sim.p.facing < 0 && T.sim.p.x > THROUGH_ROW.gate) back++; } assert.equal(g.part, 'over'); assert.ok(before < THROUGH_ROW.gate - 60 && before > THROUGH_ROW.gate - 110, `${before}`); assert.ok(T.sim.p.x > THROUGH_ROW.gate + 60, 'out under it'); assert.ok(back > 15, `he looks back once: ${back / 30} s`);
 });
 test('the bubble stands with its middle where it is told to, its tail at his mouth', () => {
   const at: number[] = [], c = new Proxy({ canvas: { clientWidth: 390 }, measureText: (t: string) => ({ width: t.length * 11 }) } as Record<string, unknown>, { get: (o, k) => o[k as string] ?? ((...a: number[]) => { if (k === 'moveTo' || k === 'lineTo') at.push(a[0]); }), set: () => true }) as unknown as CanvasRenderingContext2D, v = { x: 0, y: 0, w: 640, h: 1385, zoom: 0.6 } as never;
