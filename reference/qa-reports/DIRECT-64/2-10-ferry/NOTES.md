@@ -1,6 +1,6 @@
 # 2-10 THE FERRY (DIRECT-64)
 
-Written 5:00 PM ET, Wed 12-30: THE REAL LEVEL. Pictures from the built game: 10-real-upright.jpg (map, his card, four of Dot's lines, the end, the goal card), 11-real-sideways.jpg. 6 and 7 are the toy page of 12-29.
+Written 5:47 PM ET, Wed 12-30: THE REAL LEVEL. Pictures from the built game: 10-real-upright.jpg (map, his card, four of Dot's lines, the end, the goal card), 11-real-sideways.jpg. 6 and 7 are the toy page of 12-29.
 
 ## Played on the built game, from the map, by touches
 | Hand | Upright | Sideways |
@@ -14,6 +14,7 @@ Seconds are the level's own clock. Each hand was played once.
 Every one of Dot's eleven lines was read off the real level's screen on Normal, each by a hand that does what the line is for.
 clipcheck.mjs, the finished save both ways up: PASS.
 drawcheck.mjs on 2-10, both ways up: PASS (3.7 screens of 7.5, 88 pictures of 400, no gradient).
+12-him-three-times.jpg: him enlarged, after the lead's word on the last picture and ART-W6's list (12-30): on his back he has the fight's olive, scales and black line, his far fist is out, the crown sits crooked on his skull; the shut jaw, the breast, the back of the crown and the bend of the tail join. Played again after it: ordinary upright 99 s with five hearts, child sideways 144 s with two, both home.
 His frames looked at three times enlarged: two red petals on his flank, a white smear under the crown and some specks painted out. He wears no collar in any of them, so none falls and none glows.
 
 ## What three testers changed

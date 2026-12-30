@@ -155,3 +155,7 @@ test('THE WATER STAYS IN THE PICTURE sideways all through round two, in every fl
     if (T.sim.p.isVineSwinging) hung++; flew = Math.min(flew, T.sim.p.y); const at = (FERRY_LAID.water - e.camera.y) / e.camera.viewportHeight; assert.ok(at < 0.92 && at > 0.6, `${w}, ${f.mode}: the water stands at ${at.toFixed(2)} of the view`); lo = Math.min(lo, e.camera.y); hi = Math.max(hi, e.camera.y); }, () => { const go = hung > 0 && hung % 8 === 0 && hung !== went; if (go) went = hung; return go; /* (and he jumps off the liana, higher still) */ });
     assert.ok(r.won && hung >= 8, `${hung}`); assert.ok(flew < FERRY_LAID.y - 280, `he flew: ${FERRY_LAID.y - flew}`); assert.ok(hi - lo < 80, `${w}: the view moved by ${hi - lo}`) /* (no more than keeps his head whole as he jumps off the liana) */; }
 });
+test('"HIGHER!" IS FOR WHO STANDS HALFWAY UP while he tips, within 4 s, and never for who runs up, be he late (12-30: it came when the round was won)', () => {
+  const says = (who: Who) => { const r = play('normal', who, 40, 1); return { r, said: r.T.q.g.hasSaid('Higher! Right up to his tail!') }; };
+  assert.ok(says((f, s) => (f.mode === 'tip' && f.dir > 0 ? (s < -45 ? 1 : s > -15 ? -1 : 0) : s < -40 ? 1 : 0)).said); for (const late of [RUNS, ((_f, s, was) => (was.mode === 'tip' ? -1 : s < 0 ? 1 : 0)) as Who]) { const q = says(late); assert.ok(q.r.won); assert.ok(!q.said); }
+});
