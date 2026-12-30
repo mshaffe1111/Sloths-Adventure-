@@ -5,13 +5,14 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { BOSS_DOT_LINE, bossSpeaker } from '../components/BossCards.tsx';
+import { endCardAt } from '../components/endCard.ts';
 import { CRESTS } from '../components/icons/crests.ts';
 import { goalInfo } from '../components/hud/goalInfo.ts';
 import { storyBefore } from '../components/screenFlow.ts';
 import { NOT_DIZZY } from './bossArt.ts';
 import { BOSS_DEFS, BOSS_TIPS } from './bossDefs.ts';
 import { CREATURE_LORE } from './creatureLore.ts';
-import { EAGLE_ROW } from './direct/level410.ts';
+import { EAGLE_ROW, EAGLE_SKY } from './direct/level410.ts';
 import { guardianFaults } from './guardian.ts';
 import type { GuardianPiece } from './pieces/guardianPiece.ts';
 import { RealPlay } from './realPlay.ts';
@@ -46,6 +47,10 @@ test('her line is said once: on the card; what she says on the ground, the talk 
 test('in the real engine it opens in round one, and she speaks', () => {
   const r = new RealPlay('4-10', 1), q = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.filter((k) => k.kind === 'guardian') as unknown as GuardianPiece[];
   assert.equal(q.length, 1); for (let i = 0; i < 90; i++) r.frame({}); assert.equal(q[0].g.i, 0); assert.ok(q[0].g.hasSaid('Nothing climbs my cliffs.'));
+});
+test('THE END TITLE KEEPS OFF THE NEST (the lead, 12-30): with no word up, what the card has to stand clear of is the nest, and sideways it stands left of it', () => {
+  const r = new RealPlay('4-10', 1), q = (r.e as unknown as { pieces: GuardianPiece[] }).pieces.find((k) => k.kind === 'guardian')!; q.g.word = null; const h = q.mouth.head!, n = EAGLE_SKY.nest;
+  assert.ok(h.x0 <= n.x - 90 && h.x1 >= n.x + 74, 'the whole of it, twigs and slab'); const at = endCardAt(844, 390, { x0: h.x0 * 0.86, x1: h.x1 * 0.86, y0: 40 }); assert.ok(844 - at.right <= h.x0 * 0.86);
 });
 test('THE COLLAR (the lead, 12-30): its stone burns all through the fight, goes out on the ground, and is back, faintly, in the last picture; it never falls, for it is in the paint', () => {
   for (const mode of ['glides', 'dives', 'ridden', 'pulls'] as const) assert.equal(collarLight({ mode, t: 3 }), 1);

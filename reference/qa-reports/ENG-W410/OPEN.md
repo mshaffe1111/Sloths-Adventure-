@@ -18,13 +18,12 @@ Whoever sat on her has her after him: once, and on Normal up to two more, each a
 - What moves him by our own hand must look at the walls itself.
 - A picture cut out of a hazy one is hazy too: hold every sheet on a loud colour (ART-W6).
 - Read what is said off the glass: "Excuse me." was two seconds late behind Dot's card, and Dot hovered on "Off. Off! OFF!". A log said both were fine.
-- Take a sheet off one level's file list, and look who else draws it: 4-10's list was the only one that named the far eagle of 4-2, 4-5 and 4-9.
+- Who draws a sheet is asked of the built levels, not of the code that could: I said for a day that a dark eagle flies in 4-2, 4-5 and 4-9, and none does.
 - What sits on the ground is laid on it, never cut off at it.
 - A hand that knows everything dithers where she covers the lane he chose: help has to make the world stand still, not only easier.
 
 ## Open
 1. My words, not yet looked at by the one who wrote the page: "You are standing where I land.", "That is my stomach.", "Then I stay up here. Forever.", "The nest! No. No, no, no!", "I am not tired. I am hovering.", "Enough. I am on the ground.", "COME UP ANY TIME."
 2. No child has played it, and no phone has shown it. She is cut from 360 px frames: a little soft on a very sharp one.
-3. The old eagle's dark sheet (`sovereign-atlas`) still flies far off in 4-2, 4-5 and 4-9, and in the ending's line-up: another bird than this one. ART-W6's or the lead's to decide.
-4. Sideways the last word of the end title stands on the empty nest: it reads, it is not pretty.
-5. Fields of the old fights nobody uses any more in bossAI.ts and engine.ts (`stompSpot`, `stunCap`, `frameAir`, `groundAt`), and her pieces on `boss-fx.webp`: to go when the last lane has taken its old fight out.
+3. The old eagle's dark sheet (`sovereign-atlas`) is drawn by no level any more: the old generator's 4-5 and 4-9 had it, and both are hand-made (built and looked at, 12-30). It ships and is never fetched; it goes with that generator (`filelist.nolevel.json`, "going").
+4. Fields of the old fights nobody uses any more in bossAI.ts and engine.ts (`stompSpot`, `stunCap`, `frameAir`, `groundAt`), and her pieces on `boss-fx.webp`: to go when the last lane has taken its old fight out.
