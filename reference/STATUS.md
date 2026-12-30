@@ -25,6 +25,13 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**1:47 PM, Wed 12-30, lane look.**
+- **0.10.30:** GitHub's run 52804814550 still queued (since 12:41 PM). REL-52's own run of all 1,501 test files on the frozen head: 428 done at 1:17 PM, no red; the other jobs after it.
+- **9-9:** b2460c8e6c1dd06c84f68e1d1b277137e76abc11 PLAYED (child on Normal 205/217 s, sloppy on Easy 230/257 s, no heart lost); SCOUT-W7 cold: "the best riddle level in World 9", NOT YET: gates and last door say nothing or the wrong thing, rope catches with full hands, things come out only when he faces them. Four cures at ENG-W6MUD, about 2:30 PM.
+- **9-6:** clumsy child 226 to 261 s, sleepers raised 8 px for the slow swipe, plays again, about 2:30 PM. **9-7:** in, long sleepers in. **9-5:** asked.
+- **Creature book** (ENG-W6A 2145606d38 on t-eng-w6a): 28 new cards, 8 new How to Play pages, looked at, good. ALL WORDS SENT TO MATT 1:50 PM FOR HIS YES (28 stories, Pokey's 3-3, 3-9, 5-1, 7-1, the card after 4-8). Still: two soft pictures, World 9's last cast (boulder, two of 9-6, long sleepers, one of smoke, the sock).
+- **3-10 cat:** DIRECT-62 YES (8a128659df); into the real 3-10 now. **9-10:** pile of hoard and lava painted 796d479052f4c9fed6e03fedde8efdc642c032c3, good; joined hash about 5 PM.
+
 **1:16 PM, Wed 12-30, lane look.**
 - **0.10.30:** run 52804814550 STILL QUEUED since 12:41 PM, all 20 jobs: GitHub's own trouble (a news report of an Actions incident opened 12-30, 7:13 AM ET). Left where it is, no cancel, no second push. REL-52 runs everything GitHub asks on its own machine on the frozen head meanwhile. Yesterday's five red jobs (run 52554570019): each named and cured in the head (REPORTED).
 - **World 9's end:** 9-9 PLAYED painted 7f55ae9cc2 (child on Easy 205 s both ways, late on Normal 163/166 s), IN; final join 6138b09cbf7cb30cc634be89bb00ce7775a9cf92 with SCOUT-W7; still: lamps on hooks (ART-W6), Flicker's answers unheard, picture list. 9-7 IN, long sleepers repainted a3d36546e89413c9a94f0879aff1695942439799 (seen, good), 2:51 for the ordinary hand stands. 9-6: ground whole from the first frame (engine), sleeper gets up by himself after 9 s; clumsy child 262/267 s, must be under 4:00. 9-5: DIRECT-62 waits for the joined hash.
