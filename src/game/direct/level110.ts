@@ -71,6 +71,6 @@ const block = (x0: number, x1: number, y: number, thick: number, kit = false): F
 const shelf = (b: KnotRow['boughs'][0]): Floor => ({ x0: b.x0, x1: b.x1, y: b.y, thin: b.thick, style: 'branch' }) as Floor;
 const wood = (r: { boughs?: KnotRow['boughs']; stumps?: KnotRow['stumps']; bough?: KnotRow['boughs'][0] }) => [...(r.boughs ?? (r.bough ? [r.bough] : [])).map(shelf), ...(r.stumps ?? []).map((s) => block(s.x0, s.x1, F - s.up, s.up, true))];
 const faults = knotFaults(KNOT_ROW); if (faults.length) throw new Error(faults.join('; '));
-export const layout110 = (_s: Setting = 'normal'): DirectLayout => ({ width: W, height: F + 900, spawn: { x: KNOT_ROW.start, floor: F }, exit: { x: W - 20, floor: -900 }, bareAir: true, beats: [{ name: 'the knot', x0: 0, x1: W, floors: [{ x0: 0, x1: W, y: F }, ...wood(KNOT_ROW), ...wood(UP_ROW), ...wood(THROUGH_ROW)], guardian: KNOT_GUARD }] });
+export const layout110 = (_s: Setting = 'normal'): DirectLayout => ({ width: W, height: F + 900, spawn: { x: KNOT_ROW.start, floor: F }, exit: { x: W - 20, floor: -900 }, bareAir: true, endsSelf: true, beats: [{ name: 'the knot', x0: 0, x1: W, floors: [{ x0: 0, x1: W, y: F }, ...wood(KNOT_ROW), ...wood(UP_ROW), ...wood(THROUGH_ROW)], guardian: KNOT_GUARD }] });
 
 export const LEVEL_110: DirectLevel = { id: '1-10', layouts: [{ normal: layout110('normal'), easy: layout110('easy') }] };
