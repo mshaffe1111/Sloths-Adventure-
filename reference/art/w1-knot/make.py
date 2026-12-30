@@ -39,11 +39,13 @@ for k in range(7):
     skin = hose * (1 + .22 * np.exp(-((v - .30) / .13) ** 2) - .30 * np.clip((np.abs(v - .48) - .28) / .24, 0, 1) ** 1.4)[:, None, None]; m = round(n * .36 * (k / 6) ** .8)
     if m > 5: c = np.asarray(Image.fromarray(cream).resize((L, m), Image.LANCZOS)).astype(float) * (1.03 - .34 * (np.arange(m) / m) ** 2.2)[:, None, None]; skin[n - m:] = c; skin[n - m - 2:n - m + 1] = skin[n - m - 2:n - m + 1] * .35 + np.array([40, 30, 24]) * .65
     pieces['skin%d' % k] = (Image.fromarray(np.clip(skin, 0, 255).astype('uint8')).convert('RGBA'), {})
-# THE COLLAR
-C = json.load(open(os.path.join(A, 'w6to10/props/collar.json')))['_atlas']['frames']['collar-closed']; c = Image.open(os.path.join(A, 'w6to10/props/collar.webp')).convert('RGBA').crop((C['x'], C['y'], C['x'] + C['w'], C['y'] + C['h'])); q = 58 * PX / c.width; c = c.resize((round(c.width * q), round(c.height * q)), Image.LANCZOS); a = np.asarray(c).copy(); mid = round(c.height * .47); far, near = a.copy(), a.copy(); far[mid:, :, 3] = 0
-# (the near half is the lower rim: from the ring's inner edge down)
-hh, ww = a.shape[:2]; yy, xx = np.mgrid[0:hh, 0:ww]; inner = ((xx - ww / 2) / (ww * .36)) ** 2 + ((yy - hh * .36) / (hh * .27)) ** 2 < 1; near[(yy < mid) & ~((np.abs(xx - ww / 2) > ww * .36))] = 0; near[inner] = 0; far[near[..., 3] > 0] = 0
-pieces['far'] = (Image.fromarray(far), {}); pieces['near'] = (Image.fromarray(near), {})
+# THE COLLAR: the General's one iron, the same for all who wear it (tools/art/iron/band.py, ART-W6; the lead, 12-30): a closed grey band with round studs across his neck, no spike; at the neck's two outlines it goes out of sight behind him. 44 units is his neck; the painter makes it as wide as the neck of the face he has. Its stone is the painter's (knotPaint.ts stone())
+import sys; sys.path.insert(0, os.path.join(R, 'tools/art/iron'))
+from band import band
+bw, bh = 48, 26; z = PX * 2; a = np.zeros((round(bh * z), round(bw * z), 4), np.float32); yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]] / z; X = xx - bw / 2; bow = lambda x: bh / 2 + 5.0 * (1 - (x / 22.) ** 2) - 1.5
+inside = np.clip((22.6 - np.abs(X)) * z / 2 + .5, 0, 1); b, _ = band(a, [(bw / 2 + x, bow(x)) for x in np.linspace(-25, 25, 11)], 12.5, z, studs=(.17, .33, .67, .83), within=inside)
+rim = np.clip((np.abs(X) - 20.9) * z / 1.5, 0, 1)[..., None]; b[..., :3] = b[..., :3] * (1 - rim) + np.array([15, 14, 20]) * rim # (its ends, where it goes round)
+near = Image.fromarray(b.round().astype('uint8'), 'RGBA').resize((round(bw * PX), round(bh * PX)), Image.LANCZOS); pieces['near'] = (near, {})
 # HIS HOME: World 1's trunk with the mossy hollow (props2-atlas `hollow`), its light fringe taken off
 t = np.asarray(Image.open(os.path.join(A, 'proto/props2-atlas.webp')).convert('RGBA').crop((203, 0, 404, 418))).copy(); solid = nd.binary_erosion(t[..., 3] > 200, iterations=2); t[..., 3] = np.clip(nd.gaussian_filter(solid.astype(float), .7) * 1.6 - .3, 0, 1) * 255; t = t[16:384]; q = .8 * PX
 pieces['tree'] = (Image.fromarray(t).resize((round(t.shape[1] * q), round(t.shape[0] * q)), Image.LANCZOS), {'ax': round(97 * q, 1), 'ay': round(206 * q, 1)})
@@ -63,8 +65,8 @@ def stands(pose, src, eye, r, k, up, wide):
     im = Image.open(os.path.join(HERE, 'src/story-%s.webp' % pose)).convert('RGBA'); f = F[src]; j = np.array(JOIN[pose]); way = np.array([f['dx'], f['dy']]); e = j + (np.array(eye) - np.array([f['ax'], f['ay']])); im = bulge(im, e[0], e[1], r, k)
     a = np.asarray(im).copy(); hole = nd.binary_closing(a[..., 3] > 200, iterations=9) & (a[..., 3] < 200); hole[:int(j[1] + 60)] = False; under = np.zeros_like(a); under[hole] = (29, 18, 16, 255); back = Image.fromarray(under); back.alpha_composite(im); im = back # (the crack between his neck and his front coil)
     out = Image.new('RGBA', im.size)
-    for half in ('far', 'near'):
-        q = pieces[half][0]; k = wide / q.width; q = q.resize((wide, round(q.height * k * .9)), Image.LANCZOS).rotate(-np.degrees(np.arctan2(way[1], way[0])) - 90, expand=True, resample=Image.BICUBIC); at = j + way * up
+    for half in ('near',):
+        q = pieces[half][0]; k = wide / q.width; q = q.resize((wide, round(q.height * k)), Image.LANCZOS).rotate(-np.degrees(np.arctan2(way[1], way[0])) - 90, expand=True, resample=Image.BICUBIC); at = j + way * up
         if half == 'near': out.alpha_composite(im)
         out.alpha_composite(q, (round(at[0] - q.width / 2), round(at[1] - q.height / 2)))
     # (the stone on it: red while the General has him, nearly out once he has tied himself; knotPaint.ts stone())
@@ -73,6 +75,18 @@ def stands(pose, src, eye, r, k, up, wide):
     return out
 poses = {'calm': stands('calm', 'head_calm', (240, 150), 92, 1.4, 6, 215), 'angry': stands('angry', 'head_angry', (275, 162), 92, 1.35, 6, 215), 'tied': stands('tied', 'head_defeated', (205, 118), 90, 1.25, 6, 215)}; out = {}; x = 0; H = 0; cut = {}
 for k, im in poses.items(): b = im.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox(); cut[k] = im.crop(b).resize((round((b[2] - b[0]) * .42), round((b[3] - b[1]) * .42)), Image.LANCZOS)
+def throat(im, way, off, cream=(200, 170, 146), Z=6):
+    """one line under his chin (and down his nape): the old rig laid his throat in short straight bits whose corners stood out (what is outside `way` goes, what was a notch inside it is his belly's shade)"""
+    from scipy.interpolate import make_interp_spline
+    p = np.array(way, float); t = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; c = make_interp_spline(t, p, 3)(np.linspace(0, t[-1], 80)); n = np.gradient(c, axis=0); n = np.stack([-n[:, 1], n[:, 0]], 1) / np.hypot(*n.T)[:, None] * off
+    def area(q): m = Image.new('L', (im.width * Z, im.height * Z)); ImageDraw.Draw(m).polygon([tuple(v * Z) for v in q], fill=255); return m.resize(im.size, Image.BOX)
+    a = np.asarray(im).astype(float); gone = np.asarray(area(np.r_[c, (c + n)[::-1]])) / 255; a[..., 3] *= 1 - gone; dark = (a[..., :3].sum(-1) < 330) | (a[..., 3] < 250); inner = np.asarray(area(np.r_[c, (c - n * .55)[::-1]])) / 255 * dark; m = nd.gaussian_filter(inner, .5)[..., None]
+    a[..., :3] = a[..., :3] * (1 - m) + np.array(cream) * m; a[..., 3] = np.where(inner > .5, 255, a[..., 3]); out = Image.fromarray(a.round().clip(0, 255).astype('uint8'), 'RGBA')
+    line = Image.new('L', (im.width * Z, im.height * Z)); d = ImageDraw.Draw(line)
+    for x, y in make_interp_spline(t, p, 3)(np.linspace(0, t[-1], 900)): d.ellipse([(x - 1.15) * Z, (y - 1.15) * Z, (x + 1.15) * Z, (y + 1.15) * Z], fill=255)
+    ink = Image.new('RGBA', im.size, (29, 14, 12, 0)); ink.putalpha(line.resize(im.size, Image.BOX)); out.alpha_composite(ink); return out
+cut['tied'] = throat(cut['tied'], [(638, 159), (655, 156.6), (672, 150.5), (686, 140.5), (697, 128), (706.5, 113.5)], 9)
+cut['angry'] = throat(cut['angry'], [(193.6, 102.5), (189.5, 114), (184.6, 128), (180.2, 144), (176.6, 160)], 6, (72, 140, 114))
 sheet = Image.new('RGBA', (sum(i.width + 3 for i in cut.values()), max(i.height for i in cut.values())))
 for k, im in cut.items(): sheet.paste(im, (x, 0)); out[k] = {'x': x, 'y': 0, 'w': im.width, 'h': im.height}; x += im.width + 3
 p = os.path.join(A, 'enemies/venom-small.webp'); sheet.save(p, quality=88, method=6); print(sheet.size, os.path.getsize(p), out)
