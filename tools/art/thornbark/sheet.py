@@ -60,10 +60,33 @@ def out(n): i = Image.open(O + n + '.png').convert('RGBA'); return ImageOps.mirr
 P = {n: (out(f).crop((52, 104, 588, 604)), 372 - 52, 594 - 104) for n, f in (('sleeps', 'asleep'), ('sleepsArm', 'asleep-armless'), ('wakes', 'awake'), ('wakesArm', 'awake-armless'), ('gladArm', 'content-armless'))}
 arm = out('arm-claws'); arm = arm.crop((arm.split()[3].point(lambda v: 255 if v > 120 else 0).getbbox()[0], 0, arm.width, arm.height)); paw = out('paw'); P['arm'] = (arm, arm.width - 40, arm.height // 2); P['paw'] = (paw, paw.width - 40, paw.height // 2 + 5)
 g, dd, sd, m = hedge(False), hedge(True), hedge(False, True), heap(); P['shade'] = (sd, L, T + H); P['hedge'] = (g, L, T + H); P['dead'] = (dd, L, T + H); P['heap'] = (m, m.width // 2, m.height - 6)
+def strand(long, core, lo, mid, hi, light, seed):
+    """THE THORN BRANCHES THAT MOVE (ART-W6, 12-30: they were smooth tubes drawn in code beside a hedge painted leaf by leaf): the painted hanging one, pulled straight along its own middle, as thick all along, lying; its end goes on into its beginning"""
+    q = ours('thorn-hang-b').crop((0, 26, 72, 336)); body = q.split()[3].filter(ImageFilter.MinFilter(7)); mids, wide = [], []
+    for y in range(q.height):
+        xs = [x for x in range(q.width) if body.getpixel((x, y)) > 110]; mids.append((xs[0] + xs[-1]) / 2 if xs else mids[-1]); wide.append(xs[-1] - xs[0] + 6 if xs else wide[-1])
+    soft = lambda v, n: [sum(v[max(0, i - n):i + n + 1]) / len(v[max(0, i - n):i + n + 1]) for i in range(len(v))]; mids, wide = soft(mids, 5), soft(wide, 16); Hh = int(core * 3.9); o = Image.new('RGBA', (q.height, Hh), (0, 0, 0, 0))
+    for y in range(q.height):
+        row = q.crop((0, y, q.width, y + 1)).rotate(90, expand=True); k = core / wide[y]; row = row.resize((1, max(1, int(q.width * k))), Image.LANCZOS); o.paste(row, (y, int(Hh / 2 - (q.width - mids[y]) * k)))
+    k = core / 11; o = o.resize((int(o.width * k), Hh), Image.LANCZOS); two = Image.new('RGBA', (o.width * 2, Hh), (0, 0, 0, 0)); two.paste(o, (0, 0)); two.paste(ImageOps.mirror(o), (o.width, 0)); w = Image.new('RGBA', (long, Hh), (0, 0, 0, 0)); n = max(1, round(long / two.width)); two = two.resize((long // n, Hh), Image.LANCZOS)
+    for i in range(n): w.paste(two, (i * two.width, 0))
+    w = ImageChops.offset(w, seed, 0); return tone(w, lo, mid, hi, 0.8, light)
+def inked(i, r):
+    a = i.split()[3]; wide = Image.new('L', (i.width * 3, i.height)); [wide.paste(a, (k * i.width, 0)) for k in range(3)]; b = wide.filter(ImageFilter.MaxFilter(r * 2 + 1)).filter(ImageFilter.GaussianBlur(0.7)).crop((i.width, 0, i.width * 2, i.height)); o = Image.new('RGBA', i.size, INK); o.putalpha(b); o.alpha_composite(i); return o
+def rope(long, high):
+    """three of them wound round each other, and long pale thorns on it: what holds him, and what comes for Pokey"""
+    o = Image.new('RGBA', (long, high), (0, 0, 0, 0)); T3 = [inked(strand(long, 21, (12, 17, 13), m, h, l, s), 2) for m, h, l, s in (((56, 74, 46), (134, 152, 96), 0.92, 0), ((70, 86, 52), (158, 168, 112), 1.0, 170), ((48, 66, 44), (120, 142, 92), 0.88, 330))]; turns = 5; T3 = [q.crop((0, q.height // 2 - 17, long, q.height // 2 + 17)) for q in T3] # (their own thorns go: they were cut where one goes under the next)
+    for x in range(long):
+        z = sorted(range(3), key=lambda k: math.cos(2 * math.pi * (x * turns / long + k / 3)))
+        for k in z: w = 2 * math.pi * (x * turns / long + k / 3); col = T3[k].crop((x, 0, x + 1, T3[k].height)); d = math.cos(w); col = ImageEnhance.Brightness(col).enhance(0.8 + 0.2 * d); o.alpha_composite(col, (x, int(high / 2 - T3[k].height / 2 + 13 * math.sin(w))))
+    rnd.seed(12); l = Image.new('RGBA', (long * S, high * S), (0, 0, 0, 0)); d = ImageDraw.Draw(l); x, side = 30, 1
+    while x < long - 40: thorn(d, x, high / 2 + side * 17, side * math.pi / 2 + rnd.uniform(-0.6, 0.6), rnd.uniform(24, 36), rnd.uniform(5, 7.5)); x += rnd.uniform(38, 74); side = -side if rnd.random() < 0.8 else side
+    o.alpha_composite(l.resize(o.size, Image.LANCZOS)); return o
+P['rope'] = (rope(1080, 112), 0, 56); P['strand'] = (inked(strand(510, 19, (12, 17, 13), (64, 80, 50), (150, 162, 106), 1.0, 0), 2), 0, 37)
 r = warm(ours('hide-root-arch').crop((172, 0, 345, 180))); P['roots'] = (r, 0, r.height - 4)
 at, place = {}, [('sleeps', 0, 0), ('sleepsArm', 540, 0), ('wakes', 1080, 0), ('wakesArm', 0, 504), ('gladArm', 540, 504), ('arm', 1080, 504), ('paw', 1080, 680), ('hedge', 1630, 0), ('dead', 1630, 0), ('heap', 0, 0), ('roots', 0, 0)]
 x = y = 0; sheet = Image.new('RGBA', (2048, 1430), (0, 0, 0, 0))
-spot = {'sleeps': (0, 0), 'sleepsArm': (538, 0), 'wakes': (1076, 0), 'wakesArm': (0, 502), 'gladArm': (538, 502), 'arm': (1076, 502), 'paw': (1076, 676), 'hedge': (1612, 0), 'heap': (0, 1006), 'roots': (440, 1006)}
+spot = {'sleeps': (0, 0), 'sleepsArm': (538, 0), 'wakes': (1076, 0), 'wakesArm': (0, 502), 'gladArm': (538, 502), 'arm': (1076, 502), 'paw': (1076, 676), 'hedge': (1612, 0), 'heap': (0, 1006), 'roots': (440, 1006), 'rope': (0, 1300), 'strand': (630, 1200)}
 for n, q in spot.items(): i, ax, ay = P[n]; assert q[0] + i.width <= 2048 and q[1] + i.height <= 1430, (n, q, i.size); sheet.alpha_composite(i, q); at[n] = (*q, *i.size, ax, ay)
 for n, q in (('dead', (1376, 880)), ('shade', (1150, 880))): i, ax, ay = P[n]; k = 0.5; i = i.resize((int(i.width * k), int(i.height * k)), Image.LANCZOS); assert q[1] + i.height <= 1430 and q[0] + i.width <= 1600, i.size; sheet.alpha_composite(i, q); at[n] = (*q, *i.size, ax * k, ay * k)
 sheet.save('src/assets/bosses/thornhedge.webp', quality=88, method=6)

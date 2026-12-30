@@ -57,6 +57,8 @@ export const THORNBARK_CAST: GuardianCast = {
       default:
     }
   },
+  /** nothing but his arm as it is out, or the thorn as it comes, costs a heart; all before it only tells */
+  winds(g) { const H = roomOf(g), l = H.lash; return g.i === 0 ? H.it.mood !== 'out' : g.i === 1 ? H.way.mood !== 'out' : l.mood !== 'out' && l.two !== 'light'; },
   /** WHO KNOWS IT, and keeps to the low hole */
   knows(g, h): GuardDoes {
     const H = roomOf(g), it = H.it, l = H.lash; if (g.part !== 'plays' || H.carry) return {};

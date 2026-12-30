@@ -84,7 +84,7 @@ function him(c: Ctx, H: ThornbarkRoom, red: number, host: PieceHost) {
   if (red > 0.4 && (H.round === 0 ? H.it : H.way).mood === 'red') says(c, 'Run.', x - 30, y - 322, 30);
 }
 /** what holds him: two of the thorns, across him */
-const bonds = (c: Ctx) => { vine(c, bent([-74, -6], [6, -178], [118, -60], 16), 14); vine(c, bent([-66, -128], [26, -74], [96, -176], 16), 13); };
+const bonds = (c: Ctx) => { vine(c, bent([-74, -6], [6, -178], [118, -60], 16), 14, true, true); vine(c, bent([-66, -128], [26, -74], [96, -176], 16), 13, true, true); };
 const redEye = (c: Ctx, red: number) => { const ex = -88, ey = -242.6; glow(c, ex, ey, 17, '255, 70, 44', 0.7 * red); c.globalAlpha = red; c.fillStyle = C.red; oval(c, ex, ey, 6.4, 4.4, 0.35); c.fill(); c.fillStyle = '#ffe0b0'; oval(c, ex - 1, ey, 2.4, 1.9, 0.35); c.fill(); };
 const iris = (c: Ctx, x: number, y: number) => { c.fillStyle = '#34281a'; oval(c, x, y, 5.2, 5.1); c.fill(); c.fillStyle = '#8a7440'; oval(c, x, y + 0.4, 4.3, 4.2); c.fill(); c.fillStyle = C.ink; oval(c, x, y + 0.2, 2.7, 2.9); c.fill(); c.fillStyle = '#fffdf4'; oval(c, x - 1.3, y - 1.3, 1.3, 1.2); c.fill(); };
 /** THE SCENE BEFORE HIS LEVEL (storyArt.ts): the same old sloth in the same thorns, sitting with his feet at 0, 0 and looking right; the thorns speak out of him (red), or he does. False: his sheet is not in yet */
@@ -112,7 +112,7 @@ function holes(H: ThornbarkRoom): Pt[][] {
   for (let r = 0; r < R.high; r++) {
     if (H.shown[r] <= 0.06) continue; const a = r; while (r + 1 < R.high && H.shown[r + 1] > 0.06) r++; const y0 = R.floor - (r + 1) * h, y1 = R.floor - a * h, X = (k: number) => R.x + H.shown[k] * w, low = a === 0, top = X(r), thru = top >= end - 1, p: Pt[] = [[R.x - 110, y0 + 34], [R.x - 34, y0 + 25], [R.x - 4, y0 + 13]];
     if (thru) p.push([R.x + 30, y0 - 3], [R.x + 74, y0 - 11], [end - 46, y0 - 8], [end - 8, y0 + 5], [end + 24, y0 + 19], [end + 110, y0 + 30]);
-    else { if (top - R.x > 50) p.push([R.x + (top - R.x) * 0.3, y0 - 2], [R.x + (top - R.x) * 0.66, y0 - 5]); p.push([top - 13, y0 + 3], [top - 1, y0 + 15]); for (let k = r; k >= a; k--) { const y = R.floor - (k + 1) * h; if (k < r) p.push([X(k) - 3 + 5 * some(k + 40), y + 8]); p.push([X(k) + 3 + 4 * some(k), y + h * 0.5]); } }
+    else { if (top - R.x > 50) p.push([R.x + (top - R.x) * 0.3, y0 - 2], [R.x + (top - R.x) * 0.66, y0 - 5]); p.push([top - 13, y0 + 3], [top - 1, y0 + 15]); for (let k = r; k >= a; k--) { const y = R.floor - (k + 1) * h; if (k < r) p.push([X(k) - 9 + 9 * some(k + 40), y + 8]); p.push([X(k) + 2 + 9 * some(k), y + h * 0.5]); } }
     if (low) p.push([thru ? end + 110 : X(a) - 2, R.floor + 14], [R.x - 110, R.floor + 14]); else p.push([X(a) - 10, y1 - 5], [R.x + (X(a) - R.x) * 0.45, y1 + 3], [R.x - 4, y1 - 4], [R.x - 34, y1 - 14], [R.x - 110, y1 - 22]);
     out.push(p);
   }
@@ -134,7 +134,7 @@ function hedge(c: Ctx, H: ThornbarkRoom, t: number, red: number, back: boolean) 
     for (let r = 0; r < R.high; r++) {
       const y = R.floor - (r + 1) * h, deep = H.round === 1 ? H.way.depth(r) : it.depth[r], taste = r === 1 && deep === 0 && H.round === 0, x0 = R.x + H.shown[r] * w + 2; if (!(deep > 0 || taste) || x0 >= end - 4) continue;
       for (let i = 0; i < (taste ? 1 : 2); i++) { const d = 11 + 4 * some(r * 5 + i + 60), yy = y + (taste ? 27 : 13 + i * 20), cx = x0 - d * 0.6 + (i ? 1 : -1); c.fillStyle = C.rim; c.beginPath(); c.arc(cx, yy, d + 2, -1.2, 1.2); c.fill(); c.strokeStyle = '#98a468'; c.lineWidth = 2.6; c.beginPath(); c.arc(cx, yy, d - 1, -0.9, 0.9); c.stroke(); }
-      const up = H.round === 0 && it.barred(r) && !taste ? Math.min(1, red * 1.6) : 0; if (up > 0.05) for (let i = 0; i < 3; i++) spike(c, x0 + 6, y + 8 + i * 14, Math.PI + (i - 1) * 0.22 + Math.sin(t * 40 + i) * 0.04, 34 * up);
+      const up = H.round === 0 && it.barred(r) && !taste ? Math.min(1, red * 1.6) : 0; if (up > 0.05) for (let i = 0; i < 3; i++) { const q = r * 7 + i; spike(c, x0 + 1 + 9 * some(q + 80), y + 7 + i * 13 + 6 * some(q + 90), Math.PI + (some(q + 100) - 0.5) * 1.1 + Math.sin(t * 40 + i) * 0.04, (20 + 26 * some(q + 110)) * up, 4 + 2.5 * some(q + 120)); }
     }
     // (and those round the hole bristle, on the side he stands)
     if (red > 0 && H.round < 2) for (let i = 0; i < 9; i++) { const y = R.floor - 14 - i * 26, r = Math.floor((R.floor - y) / h); if (H.shown[r] > 0.06 || H.shown[r - 1] > 0.06 || (H.round === 1 && i < 4)) continue; spike(c, R.x + 3 + shake, y, Math.PI + (some(i + 7) - 0.5) * 0.9 + Math.sin(t * 34 + i) * 0.05, (22 + 26 * some(i)) * red, 5); }
@@ -188,18 +188,24 @@ function arm(c: Ctx, H: ThornbarkRoom, a: Arm) {
   for (let i = 0; i < 4; i++) { const u = a.x0 + 104 * kx / K * 0.6 + i * 44; if (u > Math.min(x - 20, ends - 60)) break; vine(c, bent([u, y - half], [u + 20, y - 2], [u + 12, y + half], 4), 5); }
 }
 // ROUND THREE
-/** a thick thorn from here to there, with its spikes */
-function vine(c: Ctx, pts: ReadonlyArray<readonly [number, number]>, w: number, col: string = C.dark) {
-  // (a thick one is three thin ones wound round each other)
-  if (w > 11) { const n = pts.length - 1; for (const [o, k, q] of [[0, 0.42, '#2b3825'], [2.1, 0.46, col], [4.2, 0.4, '#4a5a38']] as const) vine(c, pts.map(([x, y], i) => { const [u, v] = pts[Math.max(0, i - 1)], [a, b] = pts[Math.min(n, i + 1)], d = Math.hypot(a - u, b - v) || 1, s = Math.sin(i * 1.05 + o) * w * 0.34 * (i === n ? 0.4 : 1); return [x - ((b - v) / d) * s, y + ((a - u) / d) * s] as const; }), Math.min(10, w * k), q); return; }
-  for (let i = 1; i < pts.length; i += 2) { const [x, y] = pts[i], [u, v] = pts[i - 1], a = Math.atan2(y - v, x - u), s = Math.floor(i / 2) % 2 ? 1 : -1; spike(c, x - Math.sin(a) * s * w * 0.35, y + Math.cos(a) * s * w * 0.35, a + s * (1.35 + 0.3 * some(i)), w * 0.55 + 9 + 7 * some(i + 5), Math.min(6, 2 + w * 0.2)); }
-  c.lineCap = 'round'; c.lineJoin = 'round'; for (const [q, d, o] of [[C.rim, w + 5, 0], [col, w, 0], ['rgba(140, 152, 98, 0.5)', w * 0.22, -w * 0.22]] as const) { c.strokeStyle = q; c.lineWidth = d; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y + o) : c.moveTo(x, y + o))); c.stroke(); }
+/** a thorn branch from here to there, painted (sheet.py `rope`, `strand`: slices of it laid along the line): `w` thick, thinner to its far end when that is `free` */
+function vine(c: Ctx, pts: ReadonlyArray<readonly [number, number]>, w: number, free = false, both = false) {
+  const thick = w > 11, q = thick ? FR.rope : FR.strand, k = thick ? w / 38 : w / 17, step = Math.max(4, w * 0.36), P: Pt[] = [], n = pts.length - 1; if (n < 1) return;
+  for (let i = 0; i < n; i++) { const a = pts[Math.max(0, i - 1)], b = pts[i], d = pts[i + 1], e = pts[Math.min(n, i + 2)], m = Math.max(1, Math.round(Math.hypot(d[0] - b[0], d[1] - b[1]) / step)); for (let j = 0; j < m; j++) { const u = j / m, f = (z: 0 | 1) => 0.5 * (2 * b[z] + (d[z] - a[z]) * u + (2 * a[z] - 5 * b[z] + 4 * d[z] - e[z]) * u * u + (3 * b[z] - a[z] - 3 * d[z] + e[z]) * u ** 3); P.push([f(0), f(1)]); } } P.push([pts[n][0], pts[n][1]]);
+  // (a very thick one is three of them wound round each other, each as it is painted)
+  if (w > 20) { const every = 7, L = P.filter((_, i) => i % every === 0 || i === P.length - 1); for (const o of [0, 2.1, 4.2]) vine(c, L.map(([x, y], i) => { const [a, b] = L[Math.max(0, i - 1)], [d, e] = L[Math.min(L.length - 1, i + 1)], l = Math.hypot(d - a, e - b) || 1, q = Math.sin(i * 1.15 + o) * w * 0.3; return [x - ((e - b) / l) * q, y + ((d - a) / l) * q] as Pt; }), w * 0.52, free, both); return; }
+  let run = 0; const N = P.length - 1, rest = P.map(() => 0); for (let i = N - 1; i >= 0; i--) rest[i] = rest[i + 1] + Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]);
+  for (let i = 0; i < N; i++) {
+    const [x, y] = P[i], [u, v] = P[i + 1], l = Math.hypot(u - x, v - y), thin = free ? Math.min(1, 0.3 + (both ? Math.min(rest[i], rest[0] - rest[i]) : rest[i]) / (w * 3.4)) : 1, sw = Math.min(q.w - 2, (l + 1.6) / k), sx = (run / k) % (q.w - sw); run += l;
+    c.save(); c.translate(x, y); c.rotate(Math.atan2(v - y, u - x)); c.drawImage(pic!, q.x + sx, q.y, sw, q.h, -0.8, -q.ay * k * thin, l + 1.6, q.h * k * thin); c.restore();
+  }
+  if (free) for (const [[x, y], [u, v]] of both ? [[P[N], P[N - 1]], [P[0], P[1]]] : [[P[N], P[N - 1]]]) spike(c, x, y, Math.atan2(y - v, x - u), 10 + w * 0.5, Math.max(2.4, w * 0.18));
 }
 /** what he has bitten off lies by the old roots, more with each bite; and in round three that same heap stands up against him */
 function heap(c: Ctx, H: ThornbarkRoom, t: number) {
-  const [x0] = H.row.hedge.roots, y = H.row.hedge.floor, end = H.end >= 0 ? Math.min(1, H.end / 1.4) : 0, up = H.risen * (1 - 0.8 * end), L = H.lash, angry = L.mood === 'red' ? 1 : 0, eaten = H.round === 0 ? Math.min(1, H.it.bites / 14) : 1; if (eaten <= 0 && up <= 0) return;
+  const [x0] = H.row.hedge.roots, y = H.row.hedge.floor, end = H.end >= 0 ? Math.min(1, H.end / 1.4) : 0, up = H.risen * (1 - end), L = H.lash, angry = L.mood === 'red' ? 1 : 0, eaten = H.round === 0 ? Math.min(1, H.it.bites / 14) : 1; if (eaten <= 0 && up <= 0) return;
   // (first the long ones, behind the heap)
-  if (up > 0.02) for (let i = 0; i < 6; i++) { const h = [150, 236, 96, 188, 128, 74][i] * up * (1 - 0.08 * Math.min(6, L.n)) * (L.mood === 'last' ? 0.62 - 0.14 * L.bites : L.mood === 'paw' || L.mood === 'done' ? 0.25 : 1), b = x0 - 20 + i * 22, pts: Array<[number, number]> = []; for (let j = 0; j <= 9; j++) { const u = j / 9; pts.push([b + Math.sin(u * 3 + i) * 16 + Math.sin(t * (angry ? 9 : 1.6) + i + u * 3) * (angry ? 7 : 4) * u + u * u * (L.mood === 'last' ? -30 - 18 * L.bites : 26), y - h * Math.sin(u * 2.2)]); } vine(c, pts, [13, 17, 9, 14, 12, 8][i], i % 2 ? C.dark : '#465838'); }
+  if (up > 0.02) for (let i = 0; i < 6; i++) { const h = [150, 236, 96, 188, 128, 74][i] * up * (1 - 0.08 * Math.min(6, L.n)) * (L.mood === 'last' ? 0.62 - 0.14 * L.bites : L.mood === 'paw' || L.mood === 'done' ? 0.25 : 1), b = x0 - 20 + i * 22, pts: Array<[number, number]> = []; for (let j = 0; j <= 9; j++) { const u = j / 9; pts.push([b + Math.sin(u * 3 + i) * 16 + Math.sin(t * (angry ? 9 : 1.6) + i + u * 3) * (angry ? 7 : 4) * u + u * u * (L.mood === 'last' ? -30 - 18 * L.bites : 26), y - h * Math.sin(u * 2.2)]); } vine(c, pts, [13, 17, 9, 14, 12, 8][i], true); }
   const k = K * (0.24 + 0.2 * eaten + 0.32 * up) * (up > 0 ? 1 - 0.05 * Math.min(7, L.n) : 1); c.save(); c.translate(x0 + 34 + 8 * up + (angry ? Math.sin(t * 40) * 1.5 : 0), y + 5); put(c, 'heap', k, k * (0.8 + 0.2 * eaten)); c.restore();
 }
 /** the thorns will come: their shadow, over the floor as far as they reach; when his arm stands in it, only so far, and behind it it is warm */
@@ -214,8 +220,8 @@ function lash(c: Ctx, H: ThornbarkRoom, t: number) {
   const L = H.lash, from = L.row.from - 24, y = L.row.floor - LASH.high, tip = L.tip; if (L.mood === 'calm' || L.mood === 'red' || L.mood === 'done' || tip < from + 12) return;
   const pull = L.mood === 'stuck', n = Math.max(3, Math.round((tip - from) / 16)), pts: Array<[number, number]> = [], bitten = L.mood === 'stuck' ? Math.min(2, L.bites) : 0, k2 = L.two === 'there' ? 1 : L.two === 'light' ? Math.max(0, Math.min(1, (L.t2 - L.secondFor) / LASH.out)) : 0;
   // (the second of a pair, over the first)
-  if (k2 > 0) { const q: Array<[number, number]> = [], m = Math.max(2, Math.round(((tip - from) * k2) / 16)), b = Math.max(0, L.bites - 2); for (let i = 0; i <= m; i++) { const u = i / m; q.push([from + (tip - from) * k2 * u, y - 30 + Math.sin(u * 6 + 2 + t * 24) * 6 * Math.sin(u * Math.PI)]); } vine(c, q, 28 * (1 - 0.22 * b), '#465838'); }
-  for (let i = 0; i <= n; i++) { const u = i / n; pts.push([from + (tip - from) * u, y + Math.sin(u * 7 + t * (pull ? 26 : 8)) * (pull ? 7 : 4) * Math.sin(u * Math.PI)]); } vine(c, pts, LASH.thick * (1 - 0.22 * bitten), pull ? '#4c6040' : C.dark);
+  if (k2 > 0) { const q: Array<[number, number]> = [], m = Math.max(2, Math.round(((tip - from) * k2) / 16)), b = Math.max(0, L.bites - 2); for (let i = 0; i <= m; i++) { const u = i / m; q.push([from + (tip - from) * k2 * u, y - 30 + Math.sin(u * 6 + 2 + t * 24) * 6 * Math.sin(u * Math.PI)]); } vine(c, q, 28 * (1 - 0.22 * b), true); }
+  for (let i = 0; i <= n; i++) { const u = i / n; pts.push([from + (tip - from) * u, y + Math.sin(u * 7 + t * (pull ? 26 : 8)) * (pull ? 7 : 4) * Math.sin(u * Math.PI)]); } vine(c, pts, LASH.thick * (1 - 0.22 * bitten), true);
 }
 /** his arm comes down between them: from his shoulder to his hand on the floor. No thorns on it now */
 function shield(c: Ctx, H: ThornbarkRoom, k: number, at: number, hand = false) {
@@ -233,7 +239,7 @@ function root(c: Ctx, H: ThornbarkRoom, t: number) {
 function paw(c: Ctx, H: ThornbarkRoom, t: number, hand = false) {
   const F = H.row.hedge.floor, h = H.hand, k = h.down, sx = H.row.sits + SHOULDER.x, sy = F + SHOULDER.y, hx = sx + (h.x - sx) * k, hy = sy + (h.y - sy) * k, pulls = H.pull >= 0 && H.end < 0, shake = pulls ? Math.sin(t * 40) * 2 : 0; c.lineCap = 'round';
   // (his forearm lies along the floor, palm up, and goes up as it is: its other end is behind him. The palm of the picture lies 282 px before its shoulder and 16 over it)
-  { const up = (F - 26 - h.y) / 74; c.save(); if (hand) { /* (before the bone, up to his near arm) */ c.beginPath(); c.rect(hx - 200, F - 260, H.row.sits - 89 - hx + 200, 300); c.clip(); } c.translate(hx, hy - 3); c.rotate(0.55 * (1 - k) - 0.1 * up); c.translate(282 * K, 16 * K); put(c, 'paw'); c.restore(); } if (!hand) return;
+  { const up = (F - 26 - h.y) / 74; c.save(); if (hand) { /* (up to his near arm) */ c.beginPath(); c.rect(hx - 200, F - 260, H.row.sits - 89 - hx + 200, 300); c.clip(); } c.translate(hx, hy - 3); c.rotate(0.55 * (1 - k) - 0.1 * up); c.translate(282 * K, 16 * K); put(c, 'paw'); c.restore(); } if (!hand) return;
   if (k < 1) return; const out = H.end; if (out < 0 && H.lash.mood === 'paw' && !pulls) { const g = c.createRadialGradient(hx - 6, hy - 26, 4, hx - 6, hy - 26, 60), q = 0.6 + 0.3 * Math.sin(t * 4); g.addColorStop(0, `rgba(${C.warm}, ${q.toFixed(3)})`); g.addColorStop(1, `rgba(${C.warm}, 0)`); c.fillStyle = g; c.fillRect(hx - 70, hy - 90, 130, 90); }
   const x0 = H.paw + 28, y0 = F - 36, tx = out < 0 ? x0 + shake - (pulls ? 5 : 0) : x0 - 120 * out, ty = out < 0 ? y0 : y0 - 330 * out + 520 * out * out; if (out > 1.2 && ty > F) return;
   c.save(); c.translate(tx, Math.min(ty, F - 4)); c.rotate(-0.55 - (pulls ? 0.12 : 0) - Math.max(0, out) * 9); spike(c, 0, 6, -Math.PI / 2, 54, 9); c.restore();

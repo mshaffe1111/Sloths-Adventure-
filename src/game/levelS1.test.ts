@@ -16,6 +16,8 @@ import { dotPresent } from './wayside.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
 import { thornbarkPanels } from './storyBosses.ts';
 import type { GuardianPiece } from './pieces/guardianPiece.ts';
+import { GUARDIANS } from './guardian.ts';
+import type { PieceHost } from './stagePiece.types.ts';
 
 const play = (variant = 1) => { const r = new RealPlay('S-1', variant, THORNBARK_LEVEL); return { r, q: (r.e as unknown as { pieces: GuardianPiece[] }).pieces.find((k) => k.kind === 'guardian')!, e: r.e as unknown as { runScore: number; fightWon: boolean; boss: unknown } }; };
 
@@ -39,4 +41,12 @@ test('nobody tells of a fight any more: the goal, the card, both tips, the journ
   assert.equal(THORNBARK_LEVEL.goalWords, 'Nibble a way through to him');
   const tip = 'Nibble through the thorns. When his eyes go red, back to the old roots.', intro = thornbarkPanels('intro'); assert.equal(BOSS_TIPS[11], tip); assert.equal(intro.at(-1)!.text, 'I cannot hold them much longer. Run. Please.'); assert.ok(JSON.stringify(intro.at(-1)).includes(tip));
   assert.equal(BOSS_CARD_TEXT[11], 'His eyes go red? Back to the old roots.'); assert.match(readFileSync(new URL('./pokeyJournal.ts', import.meta.url), 'utf8'), /'S-1': 'Ate my way through a hedge of thorns\./);
+});
+test('NOBODY IS HURT IN A WIND-UP (ENG-W6HERD\'s guardianAll.test.ts asks it of the hundred levels, not of a secret one): a heart goes only while his arm or the thorn is out, and only at a miss', () => {
+  let hearts = 0; for (const [i, bites] of [[0, true], [1, false], [2, false]] as const) {
+    const { r, q } = play(), g = q.g, cast = GUARDIANS.thornbark; r.safe = false; r.p.invincibleTimer = 0; assert.equal(typeof cast.winds, 'function'); for (let k = 0; k < 900 && g.part !== 'plays'; k++) r.frame({}); if (i) q.resume((r.e as unknown as { pieceHost: PieceHost }).pieceHost, [i]);
+    let hp = r.p.hp, late = 0, wound = false, seen = q.log.length;
+    for (let k = 0; k < 30 * 60 && g.i === i; k++) { const w = cast.winds!(g); (r.e as unknown as { input: { touchesDown: number } }).input.touchesDown = 1; r.frame({ ...(i === 2 ? { left: true } : { right: true }), ...(bites && k % 12 === 0 ? { punch: true } : {}) }); if (q.log.slice(seen).some((l) => l.e.what === 'miss')) { late = 4; wound = w; } seen = q.log.length; if (r.p.hp < hp) { hearts++; assert.ok(late > 0, `round ${i + 1}: a heart without a miss`); assert.ok(!wound, `round ${i + 1}: struck in a wind-up`); } late--; if (r.p.hp < 3) r.p.hp = 5; hp = r.p.hp; }
+  }
+  assert.ok(hearts > 3, `${hearts} hearts: it looked at nothing`);
 });
