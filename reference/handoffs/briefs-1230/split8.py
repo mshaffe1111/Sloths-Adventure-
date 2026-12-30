@@ -58,7 +58,7 @@ def plan():
     for l in Y('gates.yml').split('\n'):
         m = re.match(r'^\s+(- )?run: (.*)', l)
         if m and not any(k in m.group(2) for k in known): die('gates.yml runs what no part has: ' + m.group(2))
-    mine = {'src/game/art/inventory.test.ts'}
+    mine = {'src/game/art/inventory.test.ts', 'tools/engine/seedlist.test.ts'}  # (the second one makes a whole second checkout: 5 GB)
     cost = lambda f: T.get(f, 7) if f in T or not re.search(r'directLevel9[5-9]|hoardRooms|plateRoad|mudCoat|bentTree|flipStep', f) else 200
     rows = [('test', f, cost(f), 'npx tsx --test ' + f) for f in tests - mine] + [('job',) + j for j in jobs]; rows.sort(key=lambda r: (-r[2], r[1]))
     pool = {i: 0 for i in range(1, N + 1)}; last = {i: sum(j[1] for j in alone.get(i, [])) for i in pool}; out = {i: [] for i in pool}
