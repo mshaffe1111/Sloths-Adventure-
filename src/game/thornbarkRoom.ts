@@ -139,7 +139,7 @@ export class ThornbarkRoom {
     this.waited = w.way && !w.bitten && h.x > this.stop(h.x, h.y) - 24 && h.x > this.row.hedge.x ? this.waited + dt : 0; if (this.waited > ROOM.root && this.waited - dt <= ROOM.root) tell.cue('root');
     if (now === 'heals') this.cues.push('heals'); if (now === 'red') this.note('red', 'red'); if (now === 'out') this.note(`arm ${w.arms}`, 'out'); if (now === 'shuts') this.note('it closes', 'closes');
     if (w.mood === 'out' && w.t >= WAY_OUT && w.t - dt < WAY_OUT && !w.struck) this.cues.push('thud');
-    if (now === 'back') { this.note(w.struck ? 'back with it: no way' : 'the way is open', w.struck ? 'closes' : 'opens'); if (!w.struck) tell.got(0); }
+    if (now === 'back') { this.note(w.struck ? 'back with it: no way' : 'the way is open', w.struck ? 'closes' : 'opens'); }
     if (now === 'snaps') { this.shook = 1; this.at = { x: w.rootX, y: this.row.hedge.floor - 60 }; this.crumbs(w.rootX, this.row.hedge.floor - 40, 12); this.note(`root ${w.done} snaps`, 'snaps'); tell.got(); }
     if (!this.carry && w.strikes(h.x, h.y, ROOM.touch, ROOM.high)) { w.hit(); this.takes(h, this.row.hedge.roots[1] - 34, tell, this.row.hedge.x + 60); }
   }

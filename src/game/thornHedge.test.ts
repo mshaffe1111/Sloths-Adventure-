@@ -181,6 +181,10 @@ test('ONE TOUCH, ONE BITE: a finger that slips as it lands and lifts bites once,
 test('who only holds right in round two hears what to do again, and not only once (GuardianRow.helpAgain; the lead, 12-29)', () => {
   const t = there(1), line = "Right behind his arm: in I go!"; let times = 0, was = false; for (let i = 0; i < 30 * 45; i++) { t.glass(true); t.sim.p.hp = 5; t.sim.frame({ right: true }); const now = t.q.g.word?.word.text === line; if (now && !was) { times++; const w = roomIn(t).way; assert.ok(w.way || w.mood === 'red' || w.mood === 'out', `said while ${w.mood}: there is no way in`); } was = now; } assert.ok(times >= 2 && times <= 3, `${times} times`);
 });
+test('who stands back in round two and is never struck hears it too: a way that opens and shuts without him is no step on (found in the real game, 12-30)', () => {
+  const t = there(1), line = "Right behind his arm: in I go!"; let at = -1, ways = 0, was = false; for (let i = 0; i < 30 * 30 && at < 0; i++) { t.glass(i % 14 < 2); t.sim.p.x = 483; t.sim.p.vx = 0; t.sim.frame({}); const w = roomIn(t).way.way; if (w && !was) ways++; was = w; if (t.q.g.word?.word.text === line) at = i / 30; }
+  assert.equal(t.q.g.count[1].misses, 0); assert.ok(ways >= 1, 'no way opened'); assert.ok(at > 10 && at < 26, `at ${at} s`);
+});
 test('DIRECT-65: the hole is deeper than his bite reaches, and he taps where he stood: he takes the step himself', () => {
   const t = there(), H = roomIn(t); t.glass(true); H.it.depth[0] = H.it.depth[1] = 3; t.sim.p.x = R.x - 28; t.sim.p.facing = 1; const n = H.it.bites; for (let i = 0; i < 30; i++) t.sim.frame(i % 10 === 0 ? { punch: true } : {}); assert.ok(H.it.bites > n, `still at ${t.sim.p.x.toFixed(0)}`);
 });
