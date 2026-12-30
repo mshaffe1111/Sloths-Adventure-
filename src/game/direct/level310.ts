@@ -13,7 +13,7 @@ const F = 900, W = 1800, /** (the wall at each end) */ WALL = 40;
 export const CAT_HALL: CatRow = { x0: WALL, x1: W - WALL, floor: F, light: 290, cat: 660, caps: [{ x: 125, high: 92 }, { x: 470, high: 92 }, { x: 800, high: 92 }, { x: 1150, high: 190 }, { x: 1375, high: 92 }, { x: 1600, high: 110, spots: 3 }], guards: 1505 };
 const room = { x0: WALL, x1: W - WALL };
 export const CAT_ROW: CatGuardianRow = {
-  cast: 'lightCat', hall: CAT_HALL, name: 'Shadow Prowler', won: 'GOOD NIGHT', need: 3, helpAgain: true, end: { moments: [[1.2, 'flat'], [4.6, 'looks']], lasts: 11.5 },
+  cast: 'lightCat', hall: CAT_HALL, name: 'Shadow Prowler', won: 'GOOD NIGHT', need: 3, helpAgain: true, end: { moments: [[1.2, 'flat'], [4.6, 'looks']], lasts: 12 },
   rounds: [{ start: 170, floor: F, room, need: 5 }, { start: 170, floor: F, room, comes: 'stays', need: 5 }, { start: 1200, floor: F, room, comes: 'stays' }],
   words: [
     { when: 'opens', round: 0, text: 'Nobody passes me in the dark. Nobody.' }, { when: 'cue', cue: 'home', round: 0, who: 'Dot', text: 'He\'s a cat. Throw it!' }, { when: 'help', round: 0, who: 'Dot', text: 'Tap to throw. Far away from you!' }, { when: 'free', round: 0, text: 'I was aiming for the light.' }, { when: 'cue', cue: 'soft', who: 'Dot', text: 'Let him chase it! Not you!' }, { when: 'cue', cue: 'mine', round: 0, text: 'Mine. Obviously.' }, { when: 'cue', cue: 'there', round: 0, who: 'Dot', text: 'He waits there! Throw the other way!' },

@@ -37,7 +37,7 @@ export const CAT = {
   /** he has not moved and not tapped for so long: nobody plays (s). Longer than the longest wait for one pounce */ idle: 8,
   /** so often under his paw in one round, and from then on it costs nothing */ knows: 2,
   /** lying flat, his paw comes down on the last of it (s); and he purrs, from so long after it on, a breath every so often */ pat: 2.7, /** the light on his collar is back in the last picture from then on (s), so bright */ collar: { back: 8.2, faint: 0.35 }, purrs: { from: 2.2, each: 2 },
-  normal: { wiggle: 1.2, first: 1.7, under: 0.5, puzzled: 1.1, slower: 0.35, /** he looks at who holds the light, after so long; and for so long (s) */ holds: 4.5, eyes: 2, washes: 1.8, looks: 0.75, still: 0.7, aim: 70, helped: 160 },
+  normal: { wiggle: 1.35, first: 1.7, under: 0.5, puzzled: 1.1, slower: 0.35, /** he looks at who holds the light, after so long; and for so long (s) */ holds: 4.5, eyes: 2, washes: 1.8, looks: 0.75, still: 0.7, aim: 70, helped: 160 },
   easy: { wiggle: 2, first: 2.2, under: 0.5, puzzled: 1.1, slower: 0.35, holds: 7, eyes: 2.4, washes: 2.8, looks: 0.5, still: 0.5, aim: 110, helped: 300 },
 } as const;
 type Num = (typeof CAT)['normal' | 'easy'];
@@ -101,7 +101,7 @@ export class CatHall {
   private find(p: GuardHim, d: 1 | -1, up: number): { i: number; far: number; vy: number } | null {
     const T = CAT.throw, x = p.x + d * 18; let best = Infinity, got: { i: number; far: number; vy: number } | null = null;
     // (a little of the aiming is done for him; more on Easy; and after two that went beside the same one, nearly all of it. The tall one, after two that never got up there: this one does, from the ground too)
-    this.R.caps.forEach((c, i) => { const vy = this.tries[i] >= 2 ? Math.max(T.vy, Math.sqrt(2 * T.g * Math.max(0, c.high + 30 - T.from - up))) : T.vy, far = CatHall.reach(c.high, up, vy); if (!this.wants(i) || (c.x - p.x) * d < -CAT.cap.half || Number.isNaN(far)) return; /* (his own table, from right under it or anywhere nearer than a throw goes: it is not a matter of where. It flew past to the wall, and Dot said to throw; DIRECT-62, 12-30) */ const off = this.round === 2 && Math.abs(c.x - p.x) < far ? 0 : Math.abs(c.x - x - d * far); if (off < CAT.cap.half + this.aims(i) && off < best) { best = off; got = { i, far, vy }; } });
+    this.R.caps.forEach((c, i) => { const vy = this.tries[i] >= 2 ? Math.max(T.vy, Math.sqrt(2 * T.g * Math.max(0, c.high + 30 - T.from - up))) : T.vy, far = CatHall.reach(c.high, up, vy); if (!this.wants(i) || (c.x - p.x) * d < -CAT.cap.half || Number.isNaN(far)) return; /* (from right beside it, or anywhere nearer than a throw goes: up it goes, and down on it. It flew over it to the wall, and Dot said to throw (DIRECT-62, 12-30); and a child stood under a purple one with the light in his hands, half a minute long. At a purple one the first that flew over is his own: the next goes up) */ const off = (this.round === 2 || this.tries[i] > 0) && Math.abs(c.x - p.x) < far ? 0 : Math.abs(c.x - x - d * far); if (off < CAT.cap.half + this.aims(i) && off < best) { best = off; got = { i, far, vy }; } });
     return got;
   }
   throws(p: GuardHim) {
