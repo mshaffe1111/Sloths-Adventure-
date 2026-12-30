@@ -95,8 +95,15 @@ function stone(c: C2, q: Pose, pact: number) {
   if (pact > 0.02) { glow ??= shines(); const was = c.globalAlpha; c.globalAlpha = was * pact; c.drawImage(glow, -20, -20, 40, 40); c.globalAlpha = was; }
   c.fillStyle = `rgb(${Math.round(70 + 185 * pact)}, ${Math.round(62 + 42 * pact)}, ${Math.round(78 + 4 * pact)})`; c.strokeStyle = LINE; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, -6.5); c.lineTo(5, 0); c.lineTo(0, 6.5); c.lineTo(-5, 0); c.closePath(); c.fill(); c.stroke(); c.restore();
 }
+/** nearer to his hollow than this his head is still in it (units) */ const HOME = { neck: 58 } as const;
 export function paintBody(c: C2, v: KnotView, t: number): boolean {
-  if (!ready || !sheet) return false; const q = pose(v, t), h = v.hole; c.save(); hose(c, necked(v, q, t), { neck: P[q.face].wide! + 1, breath: t, weave: !!v.weave });
+  if (!ready || !sheet) return false; const q = pose(v, t), h = v.hole, wide = P[q.face].wide! + 1, far = Math.hypot(q.at.x - h.x, q.at.y - h.y);
+  // (his head still in his hollow: he rises out of his own pile there, and nothing of him lies over the tree)
+  if (far < HOME.neck) {
+    const s = { x: h.x + 2, y: h.y + 58 }, k = Math.min(30, far * 0.5 + 16), a = { x: s.x - 6 * q.f, y: s.y - k }, b = { x: q.at.x - q.way.x * k, y: q.at.y - q.way.y * k }, line = Array.from({ length: 13 }, (_, i) => { const u = i / 12, o = 1 - u; return { x: o ** 3 * s.x + 3 * o * o * u * a.x + 3 * o * u * u * b.x + u ** 3 * q.at.x, y: o ** 3 * s.y + 3 * o * o * u * a.y + 3 * o * u * u * b.y + u ** 3 * q.at.y }; });
+    c.save(); c.beginPath(); c.ellipse(h.x + 4, h.y + 3, 45, 50, 0, 0, 7); c.clip(); hose(c, line, { neck: wide, wide: wide * 0.92 }); c.restore(); if (far > 30) { c.save(); c.beginPath(); c.rect(h.x + 20, h.y - 80, 200, 200); c.clip(); let from = 0; for (let i = 1; i < 9; i++) from += Math.hypot(line[i].x - line[i - 1].x, line[i].y - line[i - 1].y); hose(c, line.slice(-5), { neck: wide, wide: wide * 0.92, from }); c.restore(); } return true;
+  }
+  c.save(); hose(c, necked(v, q, t), { neck: wide, breath: t, weave: !!v.weave });
   // (out of the dark of his hollow)
   const g = c.createRadialGradient(h.x, h.y, 4, h.x, h.y, 34); g.addColorStop(0, 'rgba(34, 24, 18, 1)'); g.addColorStop(0.45, 'rgba(34, 24, 18, .9)'); g.addColorStop(1, 'rgba(34, 24, 18, 0)'); c.fillStyle = g; c.beginPath(); c.ellipse(h.x - 4, h.y, 26, 34, 0, 0, 7); c.fill(); c.restore(); return true;
 }
