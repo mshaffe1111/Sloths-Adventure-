@@ -11,8 +11,12 @@ export const isOpenRock = (world: number, stage: { direct?: true }): boolean => 
 
 let open = false;
 /** as a stage starts (the engine) */
-export function setOpenRock(on: boolean): void { open = on; }
+export function setOpenRock(on: boolean): void { open = on; sides = false; }
 export const openRock = (): boolean => open;
+let sides = false;
+/** whether any of the stage's rocks hangs so that its side is seen in columns (protoArt.ts hangsInColumns): only then is their picture fetched. Two of World 9's levels have such a rock, and nine of them asked for it (12-30) */
+export function setRockSides(on: boolean): void { sides = on; }
+export const rockSides = (): boolean => open && sides;
 
 /** `under`: so far under the ground's line the hills' foot goes, so that no torn edge shows it (px); `ahead`: ground still so far out at the side has them begin to come down, so that they are there as it comes in (px) */
 export const HILLS = { under: 14, ahead: 420, /** what is thicker than this (px) is ground: no roof, no ledge, no belly */ thick: 340, /** a gap in the ground wider than this (px) is seen through to the foot of the view */ gap: 6 } as const;

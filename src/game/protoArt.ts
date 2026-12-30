@@ -1457,6 +1457,8 @@ export function warmEnds(platforms: readonly Platform[]) {
   }
 }
 
+/** does one of the stage's rocks hang so that its side is seen in columns (openRock.ts hangSide)? Asked once, as a stage starts */
+export const hangsInColumns = (platforms: readonly Platform[]): boolean => { if (!openRock()) return false; const B = groundBanks(platforms); return B.some((p) => { if (p.height < HANGS) return false; const how = bankOpen(p, B); return !!how && !!soilOutline(kitWorld, p, how.open, p.y + p.height + 2000).sides; }); };
 /**
  * The outline drawBankArt cuts a bank's soil to, as one closed path (its top under the lip, each side, its bottom), and the soil's x range.
  * The soil runs down to `viewBottom` (out of sight), or, with `open.underside`, stops at the bank's own bottom: there the sides stop where
