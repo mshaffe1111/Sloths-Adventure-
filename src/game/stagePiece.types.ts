@@ -161,7 +161,7 @@ export interface PieceHost {
    *  ink picture under 1 (strokeArt.ts inkOf makes one from its paint). Unset, or always 1: a stage in colour */
   colourAt?(x: number, y: number): number;
   /** this line now, by a speaker who stands in the stage (speaker.ts): the level's own words for what has just happened (ENG-W6BASKET). Unset: no guide */
-  says?(text: string, who: import('./speaker.ts').SayWho, /** (ENG-W5F) still waiting its turn after so long (ms) it is old news, and never said. Unset: a laid line's own time */ waitMs?: number): void;
+  says?(text: string, who: import('./speaker.ts').SayWho, /** (W8-PITCH-2) it is help for who gets nowhere: each asking is seen, never dropped as said before (GuideLine.failed) */ help?: true, /** (ENG-W5F) still waiting its turn after so long (ms) it is old news, and never said. Unset: a laid line's own time */ waitMs?: number): void;
   /** he has just done what a laid line teaches (Say.does): it goes if it is up, and is never said if it was still to come (ENG-W6BASKET). Unset: no guide */
   did?(what: NonNullable<import('./protoStage.ts').StageHint['does']>): void;
   /** the puzzle kit's glowing things this step (puzzlePlay.ts lights(): a bead set down, landed or flying, a lit cradle; a carried bead
