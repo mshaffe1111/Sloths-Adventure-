@@ -20,6 +20,18 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.30',
+    date: '2026-12-30',
+    title: 'Hot feet',
+    items: [
+      'Five new stages in World 9! 9-1, 9-2, 9-3, 9-4 and 9-8 are all new.',
+      '9-1: hot, hot, HOT! I bounce on my stick from shade to shade.',
+      '9-2: every hole lets the heat in! 9-3: over the fire, or under it?',
+      '9-4: low one, hop! High one, duck! 9-8: somebody does just what I did...',
+      'I don\'t slip into the side of a rock any more when I land on its edge.',
+    ],
+  },
+  {
     version: '0.10.29',
     date: '2026-12-27',
     title: 'Almost morning',
