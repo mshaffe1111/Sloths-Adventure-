@@ -37,7 +37,7 @@ function eye(c: G, x: number, y: number, p: CrocusPose, flip: number): void {
 /** his tail along its line, slice by slice, each turned as the line is there; where it bends up they fan out below, so each is as much longer as the fan is open */
 function tail(c: G, line: CrocusPose['tail']): void {
   const T = CROCUS_ART.parts.tail, pic = CROCUS_ART.cut('tail'), n = line.length; if (!pic || n < 3) return; const at = [0]; for (let i = 1; i < n; i++) at.push(at[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
-  const len = at[n - 1], N = 40, w = T[6], k = T[2] / w, s = len / w, P = (d: number): [number, number] => { let q = 0; while (q < n - 2 && at[q + 1] < d) q++; const u = (d - at[q]) / Math.max(1e-6, at[q + 1] - at[q]); return [line[q][0] + (line[q + 1][0] - line[q][0]) * u, line[q][1] + (line[q + 1][1] - line[q][1]) * u]; };
+  const len = at[n - 1], N = 84, w = T[6], k = T[2] / w, s = len / w, P = (d: number): [number, number] => { let q = 0; while (q < n - 2 && at[q + 1] < d) q++; const u = (d - at[q]) / Math.max(1e-6, at[q + 1] - at[q]); return [line[q][0] + (line[q + 1][0] - line[q][0]) * u, line[q][1] + (line[q + 1][1] - line[q][1]) * u]; };
   const turn = (i: number) => { const [x0, y0] = P(Math.max(0, (len * (i - 0.6)) / N)), [x1, y1] = P(Math.min(len, (len * (i + 1.6)) / N)); return Math.atan2(y1 - y0, x1 - x0); };
   for (let i = 0; i < N; i++) {
     const [x, y] = P((len * i) / N), r = turn(i), bend = i < N - 1 ? Math.abs(Math.atan2(Math.sin(turn(i + 1) - r), Math.cos(turn(i + 1) - r))) : 0, sw = w / N, more = Math.min(w - sw * (i + 1), 1.2 + (bend * T[7] * (0.35 + (0.65 * i) / N)) / s);
@@ -54,7 +54,11 @@ export function drawCrocus(c: G, p: CrocusPose): boolean {
   if (!CROCUS_ART.load()) return false; const A = CROCUS_ART, F = FERRY;
   /* (halfway round he is under: he goes in, and comes up grinning, and is never seen flat in the air, DIRECT-53) */ const dips = 70 * Math.sin(Math.PI * p.over); if (p.over >= 0.5) { c.save(); c.translate(p.x, p.y + dips); c.rotate(p.angle); shine(c, 205, 14, 215, 135, 0.55 * (2 * p.over - 1)); c.scale(1, 0.4 + 1.2 * (p.over - 0.5)); A.put(c, 'over', 0, 0); c.restore(); return true; }
   c.save(); c.translate(0, 0); if (p.over > 0) { c.translate(0, p.y + 100 + dips); c.scale(1, 1 - 1.2 * p.over); c.translate(0, -p.y - 100); }
-  tail(c, p.tail); c.translate(p.x, p.y); c.rotate(p.angle); for (const [n, x, y, k] of [['pawB', -140, 70, 1], ['pawF', 46, 76, -1]] as const) { c.save(); c.translate(x, y); c.rotate(p.paddles * k); A.put(c, n, -x, -y); c.restore(); } A.put(c, 'body', 0, 0);
+  tail(c, p.tail); c.translate(p.x, p.y); c.rotate(p.angle); for (const [n, x, y, k] of [['pawB', -140, 70, 1], ['pawF', 46, 76, -1]] as const) { c.save(); c.translate(x, y); c.rotate(p.paddles * k); A.put(c, n, -x, -y); c.restore(); }
+  // (his breast goes on under the bend and into the water, behind his belly: it ended there in a sharp corner, and the rock showed through, ART-W6)
+  c.fillStyle = '#252a1d'; c.strokeStyle = INK; c.lineWidth = 2.6; c.beginPath(); c.moveTo(-228, 58); c.lineTo(-228, 75); c.quadraticCurveTo(-196, 80, -146, 106); c.lineTo(-146, 58); c.closePath(); c.fill(); c.beginPath(); c.moveTo(-228, 75); c.quadraticCurveTo(-196, 80, -146, 106); c.stroke();
+  if (p.face >= 0.5) { c.fillStyle = '#252a1d'; c.strokeStyle = INK; c.lineWidth = 2.6; c.beginPath(); c.moveTo(120, 60); c.lineTo(120, 118); c.quadraticCurveTo(196, 142, 252, 104); c.lineTo(236, 66); c.closePath(); c.fill(); c.beginPath(); c.moveTo(120, 118); c.quadraticCurveTo(196, 142, 252, 104); c.stroke(); }
+  A.put(c, 'body', 0, 0);
   const back = p.face >= 0.5, turn = Math.max(0.1, Math.abs(1 - 2 * p.face)), lifts = back ? Math.max(0, Math.sin(p.angle)) * F.neck * 0.5 : 0, crown = (at: readonly [number, number, number]) => { if (!p.crowned) return; c.save(); c.translate(at[0], at[1] - p.hop); c.rotate(at[2] + p.spin); A.put(c, 'crown', 0, 0); c.restore(); };
   if (back) {
     c.save(); c.translate(206, 44); c.scale(0.55 + 0.45 * turn, 1); c.translate(-206, -44); c.translate(0, -lifts * 0.55); A.put(c, 'neck', 0, 0); c.restore();

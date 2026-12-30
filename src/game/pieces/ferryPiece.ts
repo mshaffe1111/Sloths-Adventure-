@@ -22,7 +22,7 @@ const AHEAD = 110;
 const HANDS = 128;
 /** THE CROWN, at the end (s): it bobs up beside him so far from his middle (px); Pokey goes for it, so fast (px/s), carries it over his head, and it sits on what is uppermost of him: his chin */
 export const CROWN = { up: 2.7, at: -110, goes: 3.4, walks: 165, to: 168, sits: 228, jumps: 0.35, /** and then he goes ashore, where the three wave (px from the middle) */ ashore: 364,
-  /** in paint he lies otherwise: the crown on his cheek, and from there Pokey hops ashore over his snout */ painted: { to: 112, sits: 172, high: 4, hops: 150 } } as const;
+  /** in paint he lies otherwise: the crown sits on his skull, behind the brow, crooked (`leans`), its band down over the bone; and from there Pokey hops ashore over his snout */ painted: { to: 112, sits: 146, high: 37, leans: -0.42, hops: 150 } } as const;
 /** A ROUND FOR THE FRAME: the back's own rule. What happened to it, the piece says (`tells`); what it costs, the frame */
 export class FerryRule implements GuardRound {
   f: Ferry; /** got, and misses at x, since the last step */ private got = 0; private bad: number[] = []; hangs = false;
@@ -211,8 +211,8 @@ export class FerryPiece extends GuardianPiece {
   /** how high his tail stands over its line at x */
   private lift(x: number): number { const R = this.f.row, F = FERRY, k = Math.max(0, Math.min(1, (R.x + F.root + 6 - x) / 95)), end = Math.max(0, Math.min(1, (x - R.x - F.bank + 40) / 60)); return (74 * this.stood + 30 * Math.sin(Math.PI * Math.min(1, this.push))) * Math.sin(Math.PI * Math.pow(k, 0.55)) * end; }
   private crownAt(host: PieceHost): readonly [number, number, number] | null {
-    const k = this.crown, R = this.f.row, p = host.player, t = host.t, P = this.laid.row.painted; if (!k) return null; const his = [p.x, p.y - 80, 0.06 * Math.sin(t * 7)] as const, at = P ? CROWN.painted.sits : CROWN.sits, on = [R.x + at, R.y + at * Math.tan(this.f.angle) + (P ? CROWN.painted.high : -3), 0.3] as const, u = k.is === 'flies' ? Math.min(1, k.t / CROWN.jumps) : 0, up = Math.min(1, k.t * 3);
-    return k.is === 'in' ? [R.x + CROWN.at, R.water - 8 + 34 * (1 - up) + 3 * Math.sin(t * 2), 0.15 * Math.sin(t * 1.7)] : k.is === 'his' ? his : k.is === 'on' ? on : [his[0] + (on[0] - his[0]) * u, his[1] + (on[1] - his[1]) * u - 60 * Math.sin(Math.PI * u), 0.3 * u];
+    const k = this.crown, R = this.f.row, p = host.player, t = host.t, P = this.laid.row.painted; if (!k) return null; const his = [p.x, p.y - 80, 0.06 * Math.sin(t * 7)] as const, at = P ? CROWN.painted.sits : CROWN.sits, on = [R.x + at, R.y + at * Math.tan(this.f.angle) + (P ? CROWN.painted.high : -3), P ? CROWN.painted.leans : 0.3] as const, u = k.is === 'flies' ? Math.min(1, k.t / CROWN.jumps) : 0, up = Math.min(1, k.t * 3);
+    return k.is === 'in' ? [R.x + CROWN.at, R.water - 8 + 34 * (1 - up) + 3 * Math.sin(t * 2), 0.15 * Math.sin(t * 1.7)] : k.is === 'his' ? his : k.is === 'on' ? on : [his[0] + (on[0] - his[0]) * u, his[1] + (on[1] - his[1]) * u - 60 * Math.sin(Math.PI * u), on[2] * u];
   }
   private inPaint(c: C, host: PieceHost): void {
     const f = this.f, R = f.row, F = FERRY, t = host.t, shakes = f.mode === 'air' ? 0.07 * Math.sin(t * 30) * this.shake : f.holds ? 0.05 * Math.sin(t * 38) : 0, crown = this.crownAt(host), head = R.x + (this.face > 0.5 ? 165 : 250);
