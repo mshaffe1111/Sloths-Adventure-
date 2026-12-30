@@ -64,6 +64,8 @@ export interface GuardianRow {
   easyHearts?: true;
   /** the help line comes again while he still does not do it (GUARD.help.again). Unset: once a round */
   helpAgain?: true;
+  /** (ENG-W6BASKET) 'hers': the cast shows by itself which miss costs nothing (GuardTell.missed soft), and every other one costs a heart: no first one free, no third, none right after another. One can see the rule then */
+  mercies?: 'hers';
   /** false: the first miss of a round costs as any other */
   firstFree?: false;
   /** s from round to round; dark: the picture goes dark in it (it must, where he is `set` down) */
@@ -170,10 +172,10 @@ export class Guardian {
     hush: () => { this.waiting = []; this.word = null; },
   };
   private missed(x: number, soft = false): 'heart' | 'free' | 'nothing' {
-    if (this.part !== 'plays' || this.safe > 0) return 'nothing';
-    const C = this.count[this.i], first = this.row.firstFree !== false && !this.freed.has(this.i); C.misses++; this.tries++; this.safe = GUARD.safe; this.freed.add(this.i);
+    const own = this.row.mercies === 'hers'; if (this.part !== 'plays' || (this.safe > 0 && !own)) return 'nothing';
+    const C = this.count[this.i], first = !own && this.row.firstFree !== false && !this.freed.has(this.i); C.misses++; this.tries++; this.safe = GUARD.safe; this.freed.add(this.i);
     let cost: 'heart' | 'free' = this.hearts && !first && !soft ? 'heart' : 'free';
-    if (cost === 'heart' && ++this.running > GUARD.mercy) { cost = 'free'; this.running = 0; }
+    if (cost === 'heart' && !own && ++this.running > GUARD.mercy) { cost = 'free'; this.running = 0; }
     if (cost === 'heart') C.hearts++;
     this.out.push({ what: 'miss', x, cost }); if (first && this.hearts) this.speak('free');
     return cost;
@@ -252,7 +254,7 @@ export interface GuardianCast {
   /** all that is to be seen, in every part of it */
   draw(c: CanvasRenderingContext2D, layer: import('./stagePiece.types.ts').PieceLayer, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
   /** where his words come from, over his head (world px); and his head, from side to side and how high its middle is: where there is no room over it they stand beside it, never over his face (sideways) */
-  mouth(g: Guardian): { x: number; y: number; head?: { x0: number; x1: number; y: number }; /** (ENG-W6LIGHTS) the middle of the bubble, where it must not stand over its own tail: what lies beside him stays to be seen. Unset: x */ mid?: number };
+  mouth(g: Guardian): { x: number; y: number; head?: { x0: number; x1: number; y: number }; /** (ENG-W6BASKET) beside his head: on the other side from here. Unset: from Pokey */ off?: number; /** (ENG-W6LIGHTS) the middle of the bubble, where it must not stand over its own tail: what lies beside him stays to be seen. Unset: x */ mid?: number };
   /** what the view keeps in, each step; null: the level's own view */
   look?(g: Guardian, him: { x: number; y: number }, view: { readonly w: number; readonly h: number; /** css px to one of the world's */ readonly zoom?: number }): import('./stagePiece.types.ts').FocusBox | null;
   /** (ENG-W6BASKET) what Dot's card must leave to be seen (world px): his face, and what the round is about. Unset: her card knows of nothing here, and lay over the Queen's face in the real 5-10, 12-30 */

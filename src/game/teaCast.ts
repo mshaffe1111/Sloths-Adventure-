@@ -31,7 +31,8 @@ export const POURS: { normal: readonly (readonly Pour[])[]; easy: readonly (read
   normal: [
     [{ ...q(2, 1500), lost: true }, { ...q(1, 150), to: true }, q(2, 160), q(0, 175), q(1, 205), q(2, 190), q(0, 195), q(1, 230), q(2, 210)],
     // (pairs: a slow one and a quick one over it, or a quick one and a slow one after it; the quick one first is always enough for both, teaToy.test.ts)
-    [q(1, 110), q(2, 245, 0.9), q(0, 110), q(1, 245, 0.8), q(2, 235), q(1, 115, 0.9), q(1, 110), q(0, 255, 0.8), q(0, 235), q(1, 115, 0.8), q(2, 115), q(1, 255, 0.8)],
+    // (slower than they were, 110 and 245, and longer on the edge: by touch it cost an ordinary hand four hearts. Now, 200 plays for each hand up to 0.3 s later still: an ordinary one never more than 1, a child at most 3 in 99 of 100; the lead, 12-30)
+    [q(1, 92), q(2, 225, 0.9), q(0, 92), q(1, 225, 0.8), q(2, 225), q(1, 92, 0.9), q(1, 92), q(0, 225, 0.8), q(0, 225), q(1, 92, 0.8), q(2, 92), q(1, 225, 0.8)],
   ],
   easy: [
     [{ ...q(2, 1500), lost: true }, { ...q(1, 125), to: true }, q(2, 125), q(1, 155), q(0, 135), q(1, 160), q(2, 140)],
@@ -40,17 +41,23 @@ export const POURS: { normal: readonly (readonly Pour[])[]; easy: readonly (read
 };
 /** AT THE END OF PART TWO THREE AT ONCE, "Everybody at once" (the lead, 12-30): the fast one on the top table, the middle one under it, the slow one on the lowest: so they are to be had, from the top down, and one can learn it. They stand there first, all three, and are seen; then they go one after the other. It comes ONCE, when only three are wanted still, and costs one heart at the most (a child's hands broke all three, and again, and never came home, 12-30) */
 export const TRIO: { normal: readonly Pour[]; easy: readonly Pour[] } = { normal: [{ ...q(2, 235), stands: 2 }, { ...q(1, 140, 0.6), stands: 2.4 }, { ...q(0, 95, 0.6), stands: 2.8 }], easy: [{ ...q(2, 170), stands: 2.2 }, { ...q(1, 110, 0.7), stands: 2.7 }, { ...q(0, 78, 0.7), stands: 3.2 }] };
+/** the lace at a table's end, as it is painted (drawTable: its middle 41 px in, 45 px to each side): so far in from the end he is on it */
+export const LACE = 41 + 45;
 export const MUG = { v: 105, easy: 90, teeters: 1.5, easyTeeters: 1.9 } as const;
-export const CUP = { /** she lets herself down and tips: so long before it slides (s) */ tips: 1, easyTips: 1.3, /** at the far end it teeters (s) */ teeters: 0.6, easyTeeters: 1, /** the first slow bit of its way (s) */ starts: 0.35, falls: 1500, /** broken: it lies there so long (s) */ hot: 1, /** from one to the next (s); and by so much less for each one caught in a row, at the least */ gap: 0.9, less: 0.12, least: 0.35, /** a caught one flies to the shelf (s) */ flies: 0.5, /** no touch for so long, and she pours no more: she is happy, he stays; and says so (s). Who waits where a cup is going is not doing nothing */ happy: 2.5, says: 4, /** her arm goes with it for so much of its way: hers till then, and nobody has it (a share). Then whoever touches it has it, wherever that is */ hers: 0.5, /** and who stands in its way then: she lifts it over his head, so fast (px/s), and so far over it (px). (Standing at her pot was enough to win, 45 s and none broken, when he had it there: measured 12-30) */ lifts: 950, clear: 14, /** the first one, that slips: she tips it so long, once the level's sign has gone and she has looked round (s), and it goes so fast (px/s) */ slips: [0.45, 0.65, 760], /** Dot says her word, and only then the first real one is poured (s) */ told: 1.5,  /** (round one, from the third on) he stands where it is going: she pours the next already, if he then has so long to spare (s) */ spare: 2, easySpare: 3, /** he stands over the table he is wanted on for so long, and has never pulled: Dot says it (s) */ shows: 1 } as const;
-export interface Cup { p: Pour; /** it slides that way */ way: 1 | -1; x: number; y: number; vy: number; phase: 'tips' | 'slides' | 'teeters' | 'falls' | 'broken' | 'caught'; t: number; /** the shelf's place it flies to */ n: number; /** her leg holds it up over his head, so high (px): he stands in its way while it is hers */ up: number }
+export const CUP = { /** she lets herself down and tips: so long before it slides (s) */ tips: 1, easyTips: 1.3, /** at the far end it teeters (s) */ teeters: 0.85, easyTeeters: 1, /** the first slow bit of its way (s) */ starts: 0.35, falls: 1500, /** broken: it lies there so long (s) */ hot: 1, /** from one to the next (s); and by so much less for each one caught in a row, at the least */ gap: 0.9, less: 0.12, least: 0.35, /** a caught one flies to the shelf (s) */ flies: 0.5, /** no touch for so long, and she pours no more: she is happy, he stays; and says so (s). Who waits where a cup is going is not doing nothing */ happy: 2.5, says: 4, /** her arm goes with it for so much of its way: hers till then, and nobody has it (a share). Then whoever touches it has it, wherever that is */ hers: 0.5, /** and who stands in its way then: she lifts it over his head, so fast (px/s), and so far over it (px). (Standing at her pot was enough to win, 45 s and none broken, when he had it there: measured 12-30) */ lifts: 950, clear: 4, /** the first one, that slips: she tips it so long, once the level's sign has gone and she has looked round (s), and it goes so fast (px/s) */ slips: [0.45, 0.65, 760], /** Dot says her word, and only then the first real one is poured (s) */ told: 1.5,  /** (round one, from the third on) he stands where it is going: she pours the next already, if he then has so long to spare (s) */ spare: 2, easySpare: 3, /** he stands over the table he is wanted on for so long, and has never pulled: Dot says it (s) */ shows: 1 } as const;
+/** her leg has it so far over the floor (px), holds it so long, and takes it up again in so long (s) */
+export const SAVES = { over: 34, holds: 0.35, up: 0.55 } as const;
+/** Dot's way down through the table: one flight (s) */
+export const SHOWS = { each: 1.5 } as const;
+export interface Cup { p: Pour; /** it slides that way */ way: 1 | -1; x: number; y: number; vy: number; phase: 'tips' | 'slides' | 'teeters' | 'falls' | 'broken' | 'caught' | 'saved'; t: number; /** the shelf's place it flies to */ n: number; /** her leg holds it up over his head, so high (px): he stands in its way while it is hers */ up: number }
 
 /** THE SOFT CHAIR. `idle`: no touch at all for so long, and it comes, and has him (s); `waits`: he only stands at one end of a table and no cup is coming to it (rounds with chairs; `easyWaits`). It comes along behind him and stops a hand's breadth away */
 export const CHAIR = { /** it has him: she tucks him in; she pours a cup right over him; Dot has had enough (s) */ tucks: 5, pours: 10, calls: 12, /** ... but the first one lets him go by itself */ lets: 13.5, idle: [6, 8], waits: [2.2, 3.8], easyWaits: [3.4, 5.4], /** it is there in so long (s), and stops so far from him (px) */ runs: 0.9, near: 58, /** the seat over its floor (px); it slides away again in so long (s), and he hops out so fast */ seat: 26, goes: 0.5, hop: 330 } as const;
 export type SoftChair = { x: number; y: number; from: number; way: 1 | -1; k: 'comes' | 'has' | 'goes'; t: number };
 export class Pours implements GuardRound {
-  cups: Cup[] = []; t = 0; row = 0; caught = 0; broke = 0; private shards = 0; /** he has done nothing for so long (s) */ still = 0; /** the next of what she pours */ k = 0; private rest = 0.2; /** glad of a catch, hurt by a broken one: so long still (s) */ glad = 0; hurt = 0; /** he stands over the table he is wanted on: so long (s). `pulled`: he knows the way down */ over = 0; pulled = false; /** one has just broken: the next comes alone, in her great mug, till he has one again */ careful = false;
+  cups: Cup[] = []; t = 0; row = 0; caught = 0; broke = 0; private shards = 0; /** he has done nothing for so long (s) */ still = 0; /** the next of what she pours */ k = 0; private rest: number; /** glad of a catch, hurt by a broken one: so long still (s) */ glad = 0; hurt = 0; /** he stands over the table he is wanted on: so long (s). `pulled`: he knows the way down */ over = 0; pulled = false; /** one has just broken: the next comes alone, in her great mug, till he has one again */ careful = false;
   chair: SoftChair | null = null; /** he only waits: so long, and where */ camps = 0; private campsAt = 0; /** a new touch, whatever it is (HOSTESS.steps) */ touched = false; private lets = false;
-  constructor(readonly pours: readonly Pour[], readonly easy: boolean, /** who only waits at one end has a chair coming */ readonly chairs = false, /** and these three when three are wanted still, of so many */ readonly trio: readonly Pour[] = [], readonly wants = 0) {}
+  constructor(readonly pours: readonly Pour[], readonly easy: boolean, /** who only waits at one end has a chair coming */ readonly chairs = false, /** and these three when three are wanted still, of so many */ readonly trio: readonly Pour[] = [], readonly wants = 0, /** she pours the first so long after the rule has begun (s): her word is said by then */ readonly first = 0.2) { this.rest = first; }
   /** the next of the three */ private j = 0; /** they have been, since his last life; and one of them is broken already */ private were = false; private cost = false; /** Dot has been heard */ private told = false;
   private get atOnce() { return this.trio.length > 0 && !this.careful && !this.were && this.caught >= this.wants - 3; }
   get holds() { return this.chair?.k === 'has'; }
@@ -68,12 +75,12 @@ export class Pours implements GuardRound {
     if (!c) { if (due(0) && h.grounded) { const way = (on !== undefined && end ? (h.x > CX ? 1 : -1) : h.x > CX ? 1 : -1) as 1 | -1, from = on !== undefined ? (way > 0 ? TEA.left + 40 : TEA.right - 40) : way > 0 ? TEA.x0 + 40 : TEA.x1 - 40; this.chair = { x: from, y: h.y, from, way, k: 'comes', t: 0 }; if (this.sat) tell.cue('chair'); } }
     else if (c.k === 'comes') {
       if (!due(0)) { c.k = 'goes'; c.t = 0; } else { const u = Math.min(1, c.t / CHAIR.runs), to = h.x - c.way * CHAIR.near; c.x = c.from + (to - c.from) * u * (2 - u); if (due(1)) { c.k = 'has'; c.t = 0; c.x = h.x; this.touched = false; this.sat++; tell.cue('there'); } }
-    } else if (c.k === 'has') { if (this.sat > 1 && c.t >= CHAIR.calls) tell.cue('comfy'); if (this.touched || (this.sat === 1 && c.t >= CHAIR.lets)) { c.k = 'goes'; c.t = 0; this.lets = true; this.still = this.camps = 0; tell.cue('soon'); } }
+    } else if (c.k === 'has') { if (this.sat > 1 && c.t >= CHAIR.calls) tell.cue('comfy'); if (this.touched || (this.sat === 1 && c.t >= CHAIR.lets)) { const he = this.touched; c.k = 'goes'; c.t = 0; this.lets = true; this.still = this.camps = 0; if (he) tell.cue('soon'); /* (not when it let him go) */ } }
     else if (c.t > CHAIR.goes) this.chair = null;
     this.touched = false;
   }
-  again() { this.chair = null; this.camps = 0; this.lets = false; this.cups = []; this.t = 0; this.row = 0; this.caught = 0; this.k = this.pours[0].lost ? 1 : 0; this.rest = 0.2; this.careful = false; this.j = 0; this.were = this.cost = false; }
-  given() { for (const c of this.cups) if (c.phase !== 'caught' && c.phase !== 'broken') { c.phase = 'caught'; c.t = 0; } }
+  again() { this.fell = this.inRow = 0; this.lostAt = -9; this.shows = null; this.chair = null; this.camps = 0; this.lets = false; this.cups = []; this.t = 0; this.row = 0; this.caught = 0; this.k = this.pours[0].lost ? 1 : 0; this.rest = 0.2; /* (after a lost life at once) */ this.careful = false; this.j = 0; this.were = this.cost = false; }
+  given() { for (const c of this.cups) if (c.phase !== 'caught' && c.phase !== 'broken' && c.phase !== 'saved') { c.phase = 'caught'; c.t = 0; c.n = this.caught++; } }
   /** those he can still have, the most pressing first (never the one that slips) */
   get open(): Cup[] { return this.cups.filter((c) => !c.p.lost && (c.phase === 'tips' || c.phase === 'slides' || c.phase === 'teeters')).sort((a, b) => this.left(a) - this.left(b)); }
   private tips(p: Pour) { return p.stands ?? (this.easy ? CUP.easyTips : CUP.tips); }
@@ -92,9 +99,18 @@ export class Pours implements GuardRound {
   }
   /** WHOEVER TOUCHES IT HAS IT (the lead, 12-29): on its own table, in a jump with his head or paws, and one that falls from below. Not through a table he only stands under; and not while it is hers */
   touches(c: Cup, h: GuardHim): boolean {
-    if (c.phase !== 'slides' && c.phase !== 'teeters' && c.phase !== 'falls') return false; if (c.phase === 'slides' && this.way(c) < CUP.hers) return false; if (Math.abs(h.x - c.x) >= TEA.cup.near || c.up > 45) return false;
-    if (c.p.lost) return false; const body = c.y > h.y - TEA.cup.him - 8 && c.y - TEA.cup.h < h.y + 8; return c.phase === 'falls' || !h.grounded ? body : h.y <= TEA.tops[c.p.table] + 4 && h.y > TEA.tops[c.p.table] - TEA.cup.over;
+    if (c.phase !== 'slides' && c.phase !== 'teeters' && c.phase !== 'falls') return false; if (c.phase === 'slides' && this.way(c) < CUP.hers) return false;
+    // (IT STANDS ON THE EDGE, AND THE LIT LACE SAYS HERE: whoever stands on that lace has it, all of its width. He had it only within 52 px, and the lace is 90 wide: a heart lost without a fault, DIRECT-65 12-30)
+    if (c.phase === 'teeters' && !c.p.lost && h.grounded && Math.abs(h.y - TEA.tops[c.p.table]) < 6 && Math.abs(h.x - c.x) <= LACE) return true;
+    if (Math.abs(h.x - c.x) >= TEA.cup.near || c.up > 45 || c.p.lost) return false; const body = c.y > h.y - TEA.cup.him - 8 && c.y - TEA.cup.h < h.y + 8; return c.phase === 'falls' || !h.grounded ? body : h.y <= TEA.tops[c.p.table] + 4 && h.y > TEA.tops[c.p.table] - TEA.cup.over;
   }
+  /** she has it herself, and it costs nothing: the first one lost in a round; one after two broken in a row; of the three at once all but the first; one right after another; and whatever falls while he only sits */
+  private spares(c: Cup) { return this.happy || !this.fell || this.inRow >= 2 || (this.trio.includes(c.p) && this.cost) || this.t - this.lostAt < GUARD.safe; }
+  /** one is lost, broken or not: the next comes alone, in her great mug */
+  private lostOne(c: Cup, h: GuardHim) { this.fell++; this.lostAt = this.t; if (c.phase === 'saved') this.inRow = 0; if (this.trio.includes(c.p)) this.cost = true; this.settle(); this.careful = true; if (!this.pulled && h.y < TEA.tops[c.p.table] - 40) this.shows = 0; }
+  private fell = 0; private inRow = 0; private lostAt = -9;
+  /** DOT SHOWS THE WAY DOWN (the lead, 12-30: a child who does not read stood on the top table for half a minute): since one was lost under him and he has never pulled, she flies down through the table he stands on, twice. So long (s); null: she does not */ shows: number | null = null;
+  dotOut() { return this.shows !== null; }
   /** s till it falls */
   left(c: Cup): number { const far = c.way > 0 ? TEA.right : TEA.left, T = this.teeters(c.p); return c.phase === 'teeters' ? T - c.t : T + Math.abs(far - c.x) / (c.p.v * TEA.k) + (c.phase === 'tips' ? this.tips(c.p) - c.t : 0); }
   /** a heart, in round two (HOSTESS.steps); once taken it does not come again, not after a lost life either */
@@ -111,10 +127,11 @@ export class Pours implements GuardRound {
   }
   /** (for the sound of it) */
   slipped = false;
-  rests(dt: number) { this.glad = Math.max(0, this.glad - dt); this.hurt = Math.max(0, this.hurt - dt); if (this.chair && this.chair.k !== 'has') this.chair = null; for (const c of this.cups) if (c.phase === 'caught' || c.phase === 'broken') c.t += dt; else if (c.phase === 'tips' && !c.p.lost) { c.phase = 'broken'; c.t = 9; } this.cups = this.cups.filter((c) => c.t < 2); }
+  rests(dt: number) { this.glad = Math.max(0, this.glad - dt); this.hurt = Math.max(0, this.hurt - dt); if (this.chair && this.chair.k !== 'has') this.chair = null; for (const c of this.cups) if (c.phase === 'caught' || c.phase === 'broken' || c.phase === 'saved') c.t += dt; else if (c.phase === 'tips' && !c.p.lost) { c.phase = 'broken'; c.t = 9; } this.cups = this.cups.filter((c) => c.t < 2); }
   step(dt: number, h: GuardHim, tell: GuardTell) {
+    if (this.shows !== null && ((this.shows += dt) > SHOWS.each * 2 || this.pulled)) this.shows = null;
     this.t += dt; if (this.holds) this.still += dt; else if (h.thumb || !h.grounded || this.waits(h) || this.above(h) || !this.k) this.still = 0; else this.still += dt; if (this.still > CUP.says) tell.cue('stays'); this.chairStep(dt, h, tell); this.glad = Math.max(0, this.glad - dt); this.hurt = Math.max(0, this.hurt - dt);
-    const O = this.open[0]; this.over = O && !O.p.lost && !this.pulled && h.grounded && TEA.tops.some((y) => Math.abs(h.y - y) < 6) && h.y < TEA.tops[O.p.table] - 40 ? this.over + dt : 0; if (this.over > CUP.shows) tell.cue('pull'); const way = () => this.cups.filter((c) => c.phase !== 'caught' && c.phase !== 'broken');
+    const O = this.open[0]; this.over = O && !O.p.lost && !this.pulled && h.grounded && TEA.tops.some((y) => Math.abs(h.y - y) < 6) && h.y < TEA.tops[O.p.table] - 40 ? this.over + dt : 0; if (this.over > CUP.shows) tell.cue('pull'); const way = () => this.cups.filter((c) => c.phase !== 'caught' && c.phase !== 'broken' && c.phase !== 'saved');
     const on = way(), last = this.cups.at(-1), three = this.atOnce && (this.j > 0 || !on.length), next = three ? this.trio[this.j] : this.pours[this.k % this.pours.length];
     if (this.happy) { /* (she only looks) */ }
     else if (!next) { /* (all three are on their way) */ }
@@ -128,11 +145,16 @@ export class Pours implements GuardRound {
       if (c.phase === 'tips' && c.t >= this.tips(c.p)) { c.phase = 'slides'; c.t = 0; }
       else if (c.phase === 'slides') { c.x += this.lift(c, h, dt, c.p.v * TEA.k) * c.way * c.p.v * TEA.k * Math.min(1, 0.35 + c.t / CUP.starts) * dt; if ((c.x - far) * c.way >= 0) { c.x = far; c.phase = 'teeters'; c.t = 0; } }
       else if (c.phase === 'teeters' && c.t >= this.teeters(c.p)) { c.phase = 'falls'; c.t = 0; c.x = far + c.way * 16; }
-      else if (c.phase === 'falls') { c.vy += CUP.falls * dt; c.y += c.vy * dt; if (c.y >= F) { c.y = F; c.phase = 'broken'; c.t = 0; this.hurt = 2.2; this.row = 0; this.broke++; this.settle(); this.careful = true; const more = this.trio.includes(c.p) && this.cost; if (this.trio.includes(c.p)) this.cost = true; tell.missed(c.x, this.happy || more); /* (it was Grandmother's: on Normal it costs a heart, the lead 12-29; but for the frame's own mercies, and never him who does nothing or sits) */ if (!this.happy) tell.cue(`broke ${Math.min(3, ++this.shards)}`); /* (never from a smiling face) */ continue; } }
+      else if (c.phase === 'falls') {
+        c.vy += CUP.falls * dt; c.y += c.vy * dt;
+        // (WHAT BREAKS COSTS A HEART, always; what shall cost nothing does not break: her leg shoots down and has it over the floor, and one sees it. On Easy no cup costs anything, and they break. The lead, 12-30)
+        if (!this.easy && c.y >= F - SAVES.over && this.spares(c)) { c.phase = 'saved'; c.y = F - SAVES.over; c.t = 0; this.row = 0; this.lostOne(c, h); tell.missed(c.x, true); continue; }
+        if (c.y >= F) { c.y = F; c.phase = 'broken'; c.t = 0; this.hurt = 2.2; this.row = 0; this.broke++; this.inRow++; this.lostOne(c, h); tell.missed(c.x, this.happy); if (!this.happy) tell.cue(`broke ${Math.min(3, ++this.shards)}`); /* (never from a smiling face) */ continue; }
+      }
       // (he is there: he has it. On the table he stands on or comes down to, from the moment it is on it)
-      if (this.touches(c, h)) { c.phase = 'caught'; c.t = 0; c.y -= c.up; c.up = 0; c.n = this.caught++; this.row++; this.settle(); this.careful = false; this.glad = 1.3; tell.got(); if (this.caught === 1) tell.cue('first', true); /* (at once: what Dot asked is done) */ }
+      if (this.touches(c, h)) { this.inRow = 0; c.phase = 'caught'; c.t = 0; c.y -= c.up; c.up = 0; c.n = this.caught++; this.row++; this.settle(); this.careful = false; this.glad = 1.3; tell.got(); if (this.caught === 1) tell.cue('first', true); /* (at once: what Dot asked is done) */ }
     }
-    this.cups = this.cups.filter((c) => !((c.phase === 'broken' || c.phase === 'caught') && c.t > 1.2));
+    this.cups = this.cups.filter((c) => !((c.phase === 'broken' || c.phase === 'caught' || c.phase === 'saved') && c.t > 1.2));
   }
   private tipped = 0;
   /** were it poured now: so long from the one he waits for to its fall (s) */
@@ -148,36 +170,38 @@ export class Pours implements GuardRound {
 }
 
 /** ROUND THREE: her chairs, so long into the round (s) and so far (px). `lands`: the wooden one stands; `hush`: he stands by it, and Dot whispers; `sits`: and then he sits; `says`: Dot says it anyway; `nearer`: she pushes it nearer; `dot`: Dot sits down first; `self`: hands off all the while, his knees give; `easySelf`: on Easy whatever his hands do */
-export const SEATS = { off: 112, /** and pushed nearer */ pushed: 92, seat: 30, lands: 3.4, drops: 0.7, near: 88, hush: 0.3, sits: 1.6, turns: 0.4, says: 8, nearer: 15, dot: 25, self: 40, easySelf: 50, walks: 75, tall: 0.6 } as const;
+export const SEATS = { off: 112, /** the tall one stands; she says whose it is once her first word is said, or he goes to it (s); and the wooden one comes down so long after she has said it (s): her words are gone when he gets there */ tall1: 1.6, tells: 3.4, after: 2.7, /** and pushed nearer */ pushed: 92, seat: 30, drops: 0.7, near: 88, hush: 0.3, sits: 1.6, turns: 0.4, /** all from the moment it stands there */ says: 4.6, nearer: 11.6, dot: 21.6, self: 36.6, easySelf: 46.6, walks: 75, tall: 0.6 } as const;
 export class Sits implements GuardRound {
-  t = 0; /** since the round had him, the opening and the end too (s) */ up = 0; side: -1 | 0 | 1 = 0; x = 0; k: 'stands' | 'walks' | 'turns' | 'sits' = 'stands'; s = 0; by = 0; dot = 0; private at = 0; private from = 0; private to = 0; private moved = false; /** he has set off, since both stand */ private off = false; private idle = 0;
+  t = 0; /** since the round had him, the opening and the end too (s) */ up = 0; side: -1 | 0 | 1 = 0; x = 0; k: 'stands' | 'walks' | 'turns' | 'sits' = 'stands'; s = 0; by = 0; dot = 0; /** when the wooden one stands (this.t) */ lands = Infinity; private at = 0; private from = 0; private to = 0; private moved = false; private idle = 0;
   constructor(readonly easy: boolean) {}
   /** (she sits on his chair already: in the real 5-10 there were two of her, 12-30) */
   dotOut() { return this.dot > 0; }
-  again() { this.t = this.up = this.s = this.by = this.dot = this.at = this.idle = 0; this.side = 0; this.k = 'stands'; this.from = this.to = 0; this.moved = this.off = false; }
+  again() { this.t = this.up = this.s = this.by = this.dot = this.at = this.idle = 0; this.side = 0; this.k = 'stands'; this.from = this.to = 0; this.moved = false; this.lands = Infinity; }
   /** the wooden one is let down on the side he is not */
   private set(h: { x: number }) { if (this.side) return; this.side = h.x < CX ? 1 : -1; this.x = this.from = this.to = CX + this.side * SEATS.off; }
   get tall() { return CX - this.side * SEATS.off; }
-  get landed() { return this.t >= SEATS.lands; }
+  get landed() { return this.t >= this.lands; }
   get faces(): 1 | -1 { return this.x < CX ? 1 : -1; }
   get holds() { return this.k !== 'stands'; }
   given() { if (this.k === 'stands') { this.k = 'sits'; this.s = 0; } }
   rests(dt: number, h: GuardHim) { this.set(h); this.up += dt; this.s += dt; }
   step(dt: number, h: GuardHim, tell: GuardTell) {
-    this.set(h); this.t += dt; this.up += dt; this.s += dt; this.idle = h.thumb ? 0 : this.idle + dt; if (h.pushes || !h.grounded) this.moved = true; const T = this.t, S = SEATS, stops = h.grounded && Math.abs(h.vx) < 30;
+    this.set(h); this.t += dt; this.up += dt; this.s += dt; this.idle = h.thumb ? 0 : this.idle + dt; if (h.pushes || !h.grounded) this.moved = true; const S = SEATS, stops = h.grounded && Math.abs(h.vx) < 30;
+    // (EVERYBODY HEARS WHOSE THE TALL ONE IS, while it is the only one there and he stands on its side; the wooden one comes after it. She said it at the wrong one, DIRECT-65 12-30)
+    const near = Math.abs(h.x - this.tall) < 44; if (this.t >= S.tells || (this.t >= S.tall1 && near && this.moved)) tell.cue('tall'); if (this.lands === Infinity && (tell.told('tall') || this.t > 9)) this.lands = this.t + S.after;
+    const T = this.t - this.lands;
     if (this.k === 'walks') { if (Math.abs(this.x - h.x) < 3) { this.k = 'turns'; this.s = 0; } return; }
     if (this.k === 'turns') { if (this.s >= S.turns) { this.k = 'sits'; this.s = 0; tell.got(); } return; }
     if (this.k === 'sits' || !this.landed) return;
     // (who stops by it wants it; who walks to and fro about it wants it too, and his thumb is only late. Who runs by has forgotten it a moment after)
     this.by = h.grounded && Math.abs(h.x - this.x) < S.near ? this.by + dt * (stops ? 1 : 0.6) : Math.max(0, this.by - dt * 0.4);
     if (this.by >= S.hush || T >= S.says) tell.cue('sit');
-    // (EVERYBODY HEARS WHOSE THAT ONE IS (the lead, 12-30): who tries it, and who goes by it to the other)
-    this.off ||= Math.abs(h.vx) > 30; this.at = this.moved && stops && Math.abs(h.x - this.tall) < 44 ? this.at + dt : 0; if (this.at >= S.tall || (this.off && (h.x - this.tall) * this.side > -20)) tell.cue('tall');
+    this.at = this.moved && stops && near ? this.at + dt : 0;
     // (and who has tried it, or could not make up his mind, is told afterwards that it was only a chair)
     if (this.at >= S.tall || T >= S.says) tell.cue('doubts');
     // (a little nearer: as far as the table, and no further)
     if (T >= S.nearer && this.to === this.from && Math.abs(h.x - this.x) > 95) { this.to = CX + this.side * S.pushed; tell.cue('nearer'); }
-    if (this.to !== this.from) { const u = Math.min(1, (T - S.nearer) / 1.1); this.x = this.from + (this.to - this.from) * u * u * (3 - 2 * u); }
+    if (this.to !== this.from) { const u = Math.max(0, Math.min(1, (T - S.nearer) / 1.1)); this.x = this.from + (this.to - this.from) * u * u * (3 - 2 * u); }
     if (T >= S.dot) { if (!this.dot) tell.cue('first'); this.dot += dt; }
     if (this.by >= S.sits) { this.k = 'turns'; this.s = 0; } else if (h.grounded && ((T >= S.self && this.idle > 3) || (this.easy && T >= S.easySelf))) { this.k = 'walks'; this.s = 0; }
   }
@@ -207,10 +231,26 @@ const quick = (k: Cup) => k.p.v >= 180, kindOf = (k: Cup) => (k.p.great ? 'great
 export const faceOf = (g: Guardian): Face => { const r = g.round; if (r instanceof Sits) return r.k === 'sits' ? (into(g) < 2.2 ? 'oh' : 'true') : 'polite'; const q = r as Pours, w = g.word?.word.cue; if (!q.happy && ((g.word?.word.when === 'opens' && g.i === 0) || w?.startsWith('broke'))) return 'brave'; /* (her face goes with her words, however late they come) */ return q.happy ? 'glad' : q.hurt > 0 ? 'brave' : q.glad > 0 ? 'glad' : q.at ? 'busy' : 'calm'; };
 /** what he has caught stands behind her, and so one can count */
 function shelves(c: C2, need: number, wide: boolean, top: number, has: (n: number) => boolean, /** it was as long as for so many, and is now so far on to `need` (0..1) */ was = need, u = 1) {
-  const rows = (n: number) => { const all = Array.from({ length: n }, (_, i) => shelf(i, n, wide)); return wide ? [all.filter((q) => q.x < CX), all.filter((q) => q.x > CX)] : [all]; }, half = wide ? 18 : 26, now = rows(need), old = u < 1 ? rows(was) : now;
-  // (they hang on her own threads)
-  now.forEach((row, i) => { if (!row.length) return; const o = old[i].length ? old[i] : row, x0 = o[0].x + (row[0].x - o[0].x) * u - half, x1 = o.at(-1)!.x + (row.at(-1)!.x - o.at(-1)!.x) * u + half; thread(c, x0 + 7, top, row[0].y + 2); thread(c, x1 - 7, top, row[0].y + 2); c.save(); c.translate(x0, row[0].y); c.scale((x1 - x0) / 120, 1); put(c, 'shelf', 0, 0); c.restore(); });
+  type P = ReturnType<typeof shelf>; const rows = (n: number): P[][] => { const all = Array.from({ length: n }, (_, i) => shelf(i, n, wide)); if (!wide) return [all]; const y0 = all[0].y; return [-1, 1].flatMap((d) => [0, 1].map((r) => all.filter((q) => (q.x - CX) * d > 0 && (q.y > y0 + 1) === !!r))); }, half = wide ? 20 : 26, now = rows(need), old = u < 1 ? rows(was) : now;
+  // (they hang on her own threads; one that was not there comes)
+  now.forEach((row, i) => { if (!row.length) return; const o = old[i].length ? old[i] : row, x0 = o[0].x + (row[0].x - o[0].x) * u - half, x1 = o.at(-1)!.x + (row.at(-1)!.x - o.at(-1)!.x) * u + half; c.save(); if (!old[i].length) c.globalAlpha *= u; thread(c, x0 + 7, top, row[0].y + 2); thread(c, x1 - 7, top, row[0].y + 2); c.translate(x0, row[0].y); c.scale((x1 - x0) / 120, 1); put(c, 'shelf', 0, 0); c.restore(); });
   if (u >= 1) now.flat().forEach((q, n) => { if (has(n)) cup(c, q.x, q.y, q.k); else shade(c, q.x, q.y + 1, 11, 0.5, 0.3); });
+}
+/** how many one sees on it. Those that are given him (Easy) come out of her hand one after the other: it was three and then eight in one blink, 12-30 */
+const seen = new WeakMap<Guardian, { n: number; at: number; gives: boolean; flies: Array<{ n: number; t: number }> }>();
+const GIVES = { each: 0.2, takes: 0.4 } as const;
+function onShelf(g: Guardian, t: number) {
+  const S = seen.get(g) ?? { n: 0, at: 0, gives: false, flies: [] }; seen.set(g, S); if (g.have < S.n || t < S.at) { S.n = g.have; S.at = t; S.gives = false; S.flies = []; }
+  if (g.have - S.n > 1) S.gives = true; if (!S.gives) S.n = g.have; else if (S.n >= g.have) S.gives = false; else if (t - S.at >= GIVES.each) { S.at = t; S.flies.push({ n: S.n++, t }); }
+  S.flies = S.flies.filter((q) => t - q.t < GIVES.takes); return S;
+}
+/** where he stood as she set off */
+let from = { x: CX, y: TEA.tops[2] as number };
+/** Dot by his side, over the table he is on; down through it; and once more. The table lets her through as it lets him */
+function wayDown(c: C2, t: number, s: number, him: { x: number; y: number; grounded: boolean }) {
+  const u = (s % SHOWS.each) / SHOWS.each; if (him.grounded) from = { x: him.x, y: him.y }; const way = from.x > CX ? -1 : 1, x = from.x + way * 46, a = soft((u - 0.25) / 0.5), y = from.y - 66 + 84 * a;
+  c.save(); c.globalAlpha = Math.min(1, u * 8, (1 - u) * 6); c.strokeStyle = 'rgba(190,255,214,.75)'; c.lineWidth = 3; c.lineCap = 'round'; if (a > 0.1 && a < 1) { c.beginPath(); for (const d of [-9, 0, 9]) { c.moveTo(x + d, y - 26 - 34 * a); c.lineTo(x + d, y - 26); } c.stroke(); }
+  drawDotFrame(c, flyFrame(t), x, y, 0.5, way); c.restore();
 }
 /** HER FULL SHELF IS PUT AWAY, one cup after the other, behind her back (they were gone from one frame to the next, DIRECT-63 12-30): the first after so long, the next so much later, each on its way for so long, and then the shelf grows (s) */
 const AWAY = { first: 0.25, each: 0.17, takes: 0.42, grows: 0.35 } as const;
@@ -226,7 +266,7 @@ export const glowOf = (g: Guardian, t = 0): number => { const e = into(g), on = 
 function last(c: C2, layer: PieceLayer, host: PieceHost, g: Guardian, z: Sits) {
   if (layer !== 'world') return; const t = host.t, v = host.view; drawParlour(c, CX, F, v); if (!z.side) return;
   const wide = v.w > v.h, H = hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70, t }, over = g.part === 'end' || g.part === 'over', e = into(g); H.x = CX; H.y += (F - 176 - H.y) * Math.min(1, (t - H.t) * 2.5); H.t = t; hangs.set(g, H);
-  const need = g.needs[1], pours = over && e > 5.8 && e < 7.8, mine = z.x < CX ? CX - 34 : CX + 34, his = z.x < CX ? CX + 34 : CX - 34, top = v.y - 60, a = soft((z.up - 1) / 0.8), drop = soft((z.t - SEATS.lands + SEATS.drops) / SEATS.drops), down = (u: number) => -(1 - u) * (F - top), D = duster(z), face = faceOf(g), px = mine - z.faces * 50;
+  const need = g.needs[1], pours = over && e > 5.8 && e < 7.8, mine = z.x < CX ? CX - 34 : CX + 34, his = z.x < CX ? CX + 34 : CX - 34, top = v.y - 60, a = soft((z.up - 1) / 0.8), drop = z.lands === Infinity ? 0 : soft((z.t - z.lands + SEATS.drops) / SEATS.drops), down = (u: number) => -(1 - u) * (F - top), D = duster(z), face = faceOf(g), px = mine - z.faces * 50;
   // (at the last her shelves go up on their threads: her line stands there now)
   c.save(); c.translate(0, -300 * soft((e - 8.3) / 1.2)); shelves(c, need, wide, top, () => true); c.restore(); drawQueen(c, H.x, H.y, face === 'polite' ? { x: z.landed ? z.x : z.tall, y: F } : { x: host.player.x, y: host.player.y - 50 }, t, top, pours ? [[px, LAST.tea - 62]] : a >= 1 && D.on ? [[D.x, D.y - 20]] : [], face, glowOf(g, t));
   TEA.tops.forEach((y, i) => { const u = soft((z.up - (2 - i) * 0.2) / LAST.goes); if (u < 1) { c.save(); c.translate(0, -(y - top + 80) * u); drawTable(c, TEA.left, TEA.right, y, i === 0, [], t); c.restore(); } });
@@ -267,11 +307,14 @@ const lets = new WeakMap<Guardian, { y: number; left: number; was: boolean; on: 
 /** THE SHELF: upright one, high over her; sideways there is no room over her, so two small ones, left and right of her. The n-th of them stands at x, on y, so big */
 export const shelf = (n: number, need: number, wide: boolean): { x: number; y: number; k: number } => {
   if (!wide) { const d = Math.min(40, 396 / need); return { x: CX + (n - (need - 1) / 2) * d, y: SHELF, k: (0.9 * d) / 40 }; }
-  const l = Math.ceil(need / 2), left = n < l, m = left ? l : need - l, i = left ? n : n - l, d = Math.min(29, 132 / l), mid = 122 + ((m - 1) / 2) * d + 18; /* (close to her on both sides: the lives stand at the picture's left) */ return { x: CX + (left ? -mid : mid) + (i - (m - 1) / 2) * d, y: TEA.tops[2] - 78, k: (0.68 * d) / 29 };
+// (sideways: beside the tables, three in a row, the second row under the first: over them it is hers to speak. A word of hers lay over the shelf, 12-30)
+  const l = Math.ceil(need / 2), left = n < l, m = left ? l : need - l, i = left ? n : n - l, row = Math.floor(i / 3), inRow = Math.min(3, m - row * 3); return { x: CX + (left ? -1 : 1) * (SPANS.side + SPANS.past + 58) + ((i % 3) - (inRow - 1) / 2) * 30, y: TEA.tops[2] - 6 + row * 44, k: 0.68 };
 };
 /** how high her face is: always over the top table, never behind it (only her arm with the pot goes down) */
 export const faceY = (wide: boolean, table: 0 | 1 | 2 | null): number => TEA.tops[2] - (wide ? 57 : 68) + (table === null ? 0 : (2 - table) * 4);
 const H0 = (g: Guardian): { x: number; y: number } => hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70 };
+/** one she has caught herself: over the floor, and up again with her leg; null: it is away */
+const savedY = (k: Cup): number | null => { const u = (k.t - SAVES.holds) / SAVES.up; return u >= 1 ? null : F - SAVES.over - 190 * soft(Math.max(0, u)); };
 /** what is left of it: the cup itself, in five pieces that jump apart and lie down (white teeth on a brown patch looked like a trap, in the real 5-10, 12-30) */
 function shards(c: C2, k: Cup) {
   for (let i = 0; i < 5; i++) {
@@ -286,6 +329,7 @@ function poured(c: C2, t: number, r: Pours, need: number, wide: boolean) {
     for (const k of r.cups) {
       if (k.phase === 'caught') { const u = Math.min(1, k.t / CUP.flies), P = place(Math.min(need - 1, k.n)); if (u < 1) cup(c, k.x + (P.x - k.x) * u, k.y + (P.y - k.y) * u - 70 * Math.sin(Math.PI * u), 1); }
       else if (k.phase === 'broken') { if (k.t < CUP.hot) { c.globalAlpha = 1 - k.t / CUP.hot; c.fillStyle = '#a5602f'; c.beginPath(); c.ellipse(k.x, F, 34, 6, 0, 0, 7); c.fill(); shards(c, k); c.globalAlpha = 1; } }
+      else if (k.phase === 'saved') { const y = savedY(k); if (y !== null) cup(c, k.x, y, 1, 0, k.t < 0.3 ? 0 : t, kindOf(k)); }
       else if (k.phase === 'teeters') cup(c, k.x + k.way * 6, k.y, 1, k.way * (0.22 + 0.2 * Math.sin(k.t * 20)), t, kindOf(k));
       else if (k.phase === 'falls') cup(c, k.x, k.y, 1, k.way * (0.5 + k.t * 5), 0, kindOf(k)); else { if (quick(k) && k.phase === 'slides') { c.strokeStyle = 'rgba(255,251,232,.7)'; c.lineWidth = 3; for (const [d, l] of [[-8, 26], [-20, 38]] as const) { c.beginPath(); c.moveTo(k.x - k.way * 24, k.y + d); c.lineTo(k.x - k.way * (24 + l), k.y + d); c.stroke(); } } cup(c, k.x, k.y - k.up, 1, 0, t, kindOf(k)); }
     }
@@ -299,8 +343,8 @@ function fit(host: PieceHost, g: Guardian) {
 /** upright: where the floor stands (a share of the view's height). On a short phone lower, so that her shelf is under the hearts and the lights, and her words over her head, not on her face (320 x 568, 12-30); with the drawn buttons as high as they need it */
 export const footOf = (v: { w: number; h: number; zoom?: number }): number => (controlStyle() === 'pad' ? 0.66 : Math.min(0.8, Math.max(0.66, (F + 40 - SHELF + 34 + 88 / (v.zoom ?? 0.74)) / v.h)));
 export const HOSTESS: GuardianCast = {
-  rounds: (row, easy) => { warmDot(); loadTeaArt(); return row.rounds.map((_, i) => (i === 2 ? new Sits(easy) : new Pours((easy ? POURS.easy : POURS.normal)[i], easy, i > 0, i > 0 ? TRIO[easy ? 'easy' : 'normal'] : [], (easy ? row.rounds[i].easyNeed : row.rounds[i].need) ?? row.need))); },
-  mouth: (g) => { const H = hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70 }; /* (over: her shelves have gone up, so the card stands over her back, under the hearts and the lives: it lay across them in the real 5-10, 12-30) */ if (g.part === 'over') return { x: H.x, y: H.y - 100, head: { x0: H.x - 74, x1: H.x + 74, y: H.y - 100 } }; return { x: H.x, y: H.y - 108, head: { x0: H.x - 74, x1: H.x + 74, y: H.y - (seated(g) ? 20 : 6) } }; },
+  rounds: (row, easy) => { warmDot(); loadTeaArt(); return row.rounds.map((_, i) => (i === 2 ? new Sits(easy) : new Pours((easy ? POURS.easy : POURS.normal)[i], easy, i > 0, i > 0 ? TRIO[easy ? 'easy' : 'normal'] : [], (easy ? row.rounds[i].easyNeed : row.rounds[i].need) ?? row.need, i > 0 ? 2.5 : 0.2))); },
+  mouth: (g) => { const H = hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70 }; /* (over: her shelves have gone up, so the card stands over her back, under the hearts and the lives: it lay across them in the real 5-10, 12-30) */ if (g.part === 'over') return { x: H.x, y: H.y - 100, head: { x0: H.x - 74, x1: H.x + 74, y: H.y - 100 } }; const at = g.round instanceof Pours ? g.round.at : null; /* (never where she pours) */ return { x: H.x, y: H.y - 108, ...(at ? { off: at.way > 0 ? TEA.left : TEA.right } : {}), head: { x0: H.x - 74, x1: H.x + 74, y: H.y - (seated(g) ? 20 : 6) } }; },
   // (sideways as near as it goes: the box is what `near` can hold, bossCamera.ts nearHolds; under the hearts there is still room for her, the shelves and him on the top table)
   look: (_g, _p, v) => (v.w > v.h ? { x0: TEA.x0, x1: TEA.x1, y0: F - 218, y1: F + 14, near: true, still: 'both', /* (it stands: it sank as he went down to the lowest table, and the lights lay on her lace) */ foot: 0.885, rate: 3 } : /* (the frame keeps 40 px more round its box, bossCamera.ts: so all of the room is just in) */ { x0: TEA.x0 + 38, x1: TEA.x1 - 38, y0: SHELF - 34, y1: F + 40, wide: 1.9, still: 'both', foot: footOf(v), rate: 3 }),
   // (her face, and all of her tables: one place that stands still, so a card finds room beside it at once and never has to move. It lay over her face, and ran from the cups; the real 5-10, 12-30)
@@ -328,15 +372,17 @@ export const HOSTESS: GuardianCast = {
   },
   draw(c: C2, layer: PieceLayer, host, g) {
     const t = host.t, v = host.view, z = seated(g); if (z) { last(c, layer, host, g, z); return; } const r = g.round as Pours, S = r.chair;
-    if (layer === 'front') poured(c, t, r, g.need, v.w > v.h);
+    if (layer === 'front') { poured(c, t, r, g.need, v.w > v.h); if (r.shows !== null) wayDown(c, t, r.shows, host.player); }
     if (layer === 'front' && S?.k === 'has') { put(c, 'armchairFront', S.x, S.y + 5, S.way); tucked(c, S, t, H0(g)); }
     if (layer !== 'world') return; drawParlour(c, CX, F, v);
     const at = r.at, wide = v.w > v.h, H = hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70, t }, to = faceY(wide, at ? at.p.table : null), face = faceOf(g); /* (he stands before her face: she looks round him) */ const him = host.player, before = him.y < TEA.tops[2] + 60 && Math.abs(him.x - CX) < 74 ? (him.x > CX ? -1 : 1) * 46 : 0; H.x += (CX + (before || (at ? -at.way * 24 : 0)) - H.x) * Math.min(1, (t - H.t) * 6); H.y += (to - H.y) * Math.min(1, (t - H.t) * 7); H.t = t; hangs.set(g, H);
-    const need = g.need, flying = (n: number) => r.cups.some((k) => k.phase === 'caught' && k.n === n && k.t < CUP.flies), place = (n: number) => shelf(n, need, wide); const since = g.i !== 1 ? 99 : g.part === 'opens' ? (g.count[1].t > 0 ? 99 : g.t) : g.part === 'plays' ? g.count[1].t + GUARD.opens : 99;
-    if (since > 2.5 || !away(c, g.needs[0], need, wide, v.y - 60, since, H)) shelves(c, need, wide, v.y - 60, (n) => n < g.have && !flying(n));
+    const need = g.need, flying = (n: number) => r.cups.some((k) => k.phase === 'caught' && k.n === n && k.t < CUP.flies), place = (n: number) => shelf(n, need, wide); const O = onShelf(g, t), since = g.i !== 1 ? 99 : g.part === 'opens' ? (g.count[1].t > 0 ? 99 : g.t) : g.part === 'plays' ? g.count[1].t + GUARD.opens : 99;
+    if (since > 2.5 || !away(c, g.needs[0], need, wide, v.y - 60, since, H)) shelves(c, need, wide, v.y - 60, (n) => n < O.n && !flying(n) && !O.flies.some((q) => q.n === n));
+    for (const q of O.flies) { const P = place(q.n), u = (t - q.t) / GIVES.takes; cup(c, H.x + (P.x - H.x) * u, H.y - 40 + (P.y - H.y + 40) * u - 50 * Math.sin(Math.PI * u), P.k); }
     const arms: Array<[number, number]> = [], from = at ? (at.way > 0 ? TEA.left : TEA.right) - at.way * 14 : 0, tip = at ? Math.min(1, Math.max(0, at.t - 0.35) / 0.3) : 0; if (at) arms.push([from, TEA.tops[at.p.table] - 62]);
     // (and for the first half of its way her arm goes with it: hers still)
     for (const k of r.cups) if (k.phase === 'slides' && ((!k.p.lost && r.way(k) < CUP.hers) || k.up > 4)) arms.push([k.x - k.way * 24, k.y - 16 - k.up]);
+    for (const k of r.cups) { const y = k.phase === 'saved' ? savedY(k) : null; if (y !== null) arms.push([k.x - k.way * 14, y - 4]); }
     const tuck = S && tuckArm(S, H); if (tuck) arms.push(tuck);
     drawQueen(c, H.x, H.y, face === 'busy' ? { x: from, y: TEA.tops[at!.p.table] - 40 } : face === 'brave' ? { x: r.cups.find((k) => k.phase === 'broken')?.x ?? host.player.x, y: F } : { x: host.player.x, y: host.player.y - 50 }, t, v.y - 60, arms, face, glowOf(g, t));
     TEA.tops.forEach((y, i) => drawTable(c, TEA.left, TEA.right, y, i === 0, r.cups.filter((k) => k.p.table === i && (k.phase === 'tips' || k.phase === 'slides' || k.phase === 'teeters')).map((k) => k.way), t));

@@ -8,7 +8,7 @@ import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 
 const start = { start: CX + SPANS.up - 30, floor: TEA.tops[1], room: bounds };
 export const QUEEN_ROW: GuardianRow = {
-  cast: 'hostess', name: 'Tarantula Queen', need: 5, easyNeed: 4, rounds: [{ ...start, /* (one sees her pour the first, and it slips) */ opens: 2.3 }, { ...start, need: 11, easyNeed: 8, comes: 'stays' }, { ...start, start: CX, floor: F, need: 1, easyNeed: 1, comes: 'stays' }], seam: { secs: 1.6 },
+  cast: 'hostess', mercies: 'hers', name: 'Tarantula Queen', need: 5, easyNeed: 4, rounds: [{ ...start, /* (one sees her pour the first, and it slips) */ opens: 2.3 }, { ...start, need: 11, easyNeed: 8, comes: 'stays' }, { ...start, start: CX, floor: F, need: 1, easyNeed: 1, comes: 'stays' }], seam: { secs: 1.6 },
   // (the words: W8-PITCH-1's, reference/design/v2/w5-10.md, 12-29)
   words: [
     { when: 'opens', round: 0, text: 'Oh.' }, { when: 'cue', cue: 'china', round: 0, who: 'Dot', text: 'Catch it! That\'s her best china!' }, { when: 'cue', cue: 'pull', who: 'Dot', text: 'Pull down! Drop through!' }, { when: 'cue', cue: 'first', round: 0, text: 'Oh, you caught it, darling.' }, { when: 'help', round: 0, who: 'Dot', text: 'Go where the cup is going!' },
@@ -21,10 +21,10 @@ export const QUEEN_ROW: GuardianRow = {
   end: { moments: [[2.5, 'wiggles'], [5.8, 'pours'], [8.4, 'drinks']], lasts: 9.8 }, won: 'ANOTHER CUP?',
 };
 
-const plank = (y: number): Floor => ({ x0: TEA.left, x1: TEA.right, y, thin: TEA.thick }) as Floor, block = (x0: number, x1: number, y: number, thick: number): Floor => ({ x0, x1, y, thick }) as Floor, W = 2 * CX, WALL = CX - SPANS.side - SPANS.past;
+const plank = (y: number): Floor => ({ x0: TEA.left, x1: TEA.right, y, thin: TEA.thick }) as Floor, block = (x0: number, x1: number, y: number, thick: number): Floor => ({ x0, x1, y, thick }) as Floor, W = 2 * CX, /** (the room at rest is the upright one; turned, the walls go back: teaCast.ts fit) */ WALL = CX - SPANS.up - SPANS.past;
 export function layout510(_s: Setting): DirectLayout {
   return {
-    width: W, height: F + 420, spawn: { x: CX + SPANS.up - 30, floor: TEA.tops[1] }, /* (it ends with him at her table: there is no shrine, and nobody tells him of one) */ endsSelf: true, exit: { x: W - WALL - 12, floor: F } /* (at the far end: nobody goes further than a level's exit) */, ownLight: true, room: bounds,
+    width: W, height: F + 420, spawn: { x: CX + SPANS.up - 30, floor: TEA.tops[1] }, /* (it ends with him at her table: there is no shrine, and nobody tells him of one) */ endsSelf: true, exit: { x: W - WALL - 12, floor: F } /* (at the far end: nobody goes much further than a level's exit, 35 px) */, ownLight: true, room: bounds,
     beats: [{ name: 'her table', x0: 0, x1: W, floors: [block(0, W, F, 420), block(0, WALL, 60, F - 60), block(W - WALL, W, 60, F - 60), ...TEA.tops.map(plank)], guardian: QUEEN_ROW }],
   };
 }
