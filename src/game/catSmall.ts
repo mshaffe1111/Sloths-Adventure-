@@ -1,6 +1,6 @@
 /**
  * catSmall — THE CAT WHERE THE STORY SHOWS HIM (ENG-W6HERD, 12-30; as golemSmall.ts and monarchSmall.ts). Three pictures, put together out of his own parts by the level's own drawing (reference/art/w3-cat/small.html, small.py):
- * how he sits; how the General's horn has him, low, his ears flat and his collar hot; and how it was nothing at all, after 3-10, his collar's light nearly out. Among the ten guardians, in World 3's arrival, beside his name.
+ * how he sits; how the General's horn has him, low, his ears flat and his collar hot; and how he is after 3-10, sleepy and a little caught out, his collar's light nearly out. Among the ten guardians, in World 3's arrival, beside his name.
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { drawSheet } from './sheetBake.ts';
@@ -8,8 +8,8 @@ import { drawSheet } from './sheetBake.ts';
 export const CAT_SMALL_URL = new URL('../assets/w3-310/cat-small.webp', import.meta.url).href;
 /** the sheet, and in it (px) each picture and the point between his feet; `face`: his head, for the round window beside his name */
 export const CAT_SMALL = {
-  w: 1558, h: 419,
-  sits: { x: 0, y: 0, w: 451, h: 394, footX: 264, footY: 390 }, horn: { x: 495, y: 0, w: 562, h: 298, footX: 324, footY: 293 }, after: { x: 1101, y: 0, w: 457, h: 419, footX: 262, footY: 415 },
+  w: 1560, h: 394,
+  sits: { x: 0, y: 0, w: 451, h: 394, footX: 264, footY: 390 }, horn: { x: 495, y: 0, w: 562, h: 298, footX: 324, footY: 293 }, after: { x: 1101, y: 0, w: 459, h: 367, footX: 262, footY: 363 },
   face: { x: 208, y: 0, w: 243, h: 240 },
 } as const;
 /** story card units to a picture px (bossArt.ts drawPaintedCardBoss): 330 scene units high at scale 1, sitting */
