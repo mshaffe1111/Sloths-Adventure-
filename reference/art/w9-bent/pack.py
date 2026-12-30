@@ -8,6 +8,7 @@ for n, (ox, oy, w, h) in A.items():
     i = Image.open(f'{f}/tr-{n}.png'); b = i.getchannel('A').point(lambda v: 255 if v > 5 else 0).getbbox(); b = (0, b[1], i.width, b[3]) if n in ('slim', 'old', 'crook') else b; add(n, i.crop(b), ox - b[0] / 3, oy - b[1] / 3)
 C = json.load(open(cats + '/at.json'))
 for n in ('asleep', 'ball'): add(n, Image.open(f'{cats}/body-{n}.png'), C[n][0] / 3, C[n][1] / 3)
+for n, (ax, ay, _, _) in json.load(open(cats + '/long.json')).items(): add(n, Image.open(f'{cats}/{n}.png'), ax, ay)   # (long.py: at full length)
 i = Image.open(f'{cats}/head-hood.png'); b = i.getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox(); add('head', i.crop(b), (174 - b[0]) / 3, (198 - b[1]) / 3)
 HALF = ('bank0', 'bank1', 'sm-light', 'sm-mist0', 'sm-mist1', 'lump')   # (soft or far things: half the dots, bentPaint.ts draws them twice as large)
 P = [(n, i.resize((round(i.width / 2), round(i.height / 2)), Image.LANCZOS), ax / 2, ay / 2) if n in HALF else (n, i, ax, ay) for n, i, ax, ay in P]
