@@ -57,6 +57,7 @@ export class CoatPiece implements StagePiece {
       else if (e.what === 'bump') { const back = Math.abs(p.vx) > 40 ? -Math.sign(p.vx) : p.x < r.hunters[e.who].x ? -1 : 1; if (host.easy) { sound.playLand(0.8); host.toss?.(300, back * 400); } else { this.bump = { amount: 1, fromX: p.x - back * 20 }; this.flung = back; } }
     }
     for (const h of r.hunters) if (h.nosed > 0 && (h.nosed % COAT.nose.every) < dt) sound.playSniff();
+    this.springs(p);
     this.stepAside(dt, host);
     // (nor is he warmed while he is made to stand there)
     // (nor in the moment after a coat is gone, or a bump: one mistake, one price)
@@ -73,6 +74,12 @@ export class CoatPiece implements StagePiece {
     // (after the paw a cloud comes, stands over him and goes along: shade, from somebody)
     if (r.paw >= COAT.plop) { const door = Math.max(0, Math.min(1, (p.x - L.paw!.x - 60) / 180)); /* (before the door it drifts back, so that the door's own top is seen: the lead, 12-29) */ CLOUD.x = p.x + 260 * Math.max(0, 1 - (r.paw - COAT.plop) / 1.1) - 96 * door; CLOUD.y = L.paw!.y; heat?.coolNow(CLOUD.x - 90, CLOUD.x + 90, CLOUD.y, true); }
   }
+  /** he hops off a big sleeper's back: up he goes, a little faster than from the ground */
+  private springs(p: PieceHost['player']) {
+    const off = this.onBack && !p.grounded && p.vy < 0 && !p.climbing; if (off) p.vy *= COAT.springs;
+    this.onBack = p.grounded && this.laid.hunters.some((h, i) => h.who === 'big' && this.run.hunters[i].phase === 'sleeps' && Math.abs(p.y - (h.y - HUNTER.big.h)) < 3 && Math.abs(p.x - this.run.hunters[i].x) < HUNTER.big.w / 2 + 14);
+  }
+  private onBack = false;
   /** where he will lie: here, or (one who follows, near the end of his way) up at the wall */
   private liesAt(i: number): number { const h = this.laid.hunters[i], s = this.run.hunters[i], end = h.follows?.[1]; return end !== undefined && (h.gives === undefined || s.given) && end - s.x < COAT.shuffles ? end : s.x; }
   /** one step to the side he goes on to: whoever has the coat keeps his face free */
