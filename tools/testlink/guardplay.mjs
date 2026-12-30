@@ -1,6 +1,6 @@
 /**
  * ANY GUARDIAN'S TOY, PLAYED WHOLE BY TOUCH ON THE BUILT PAGE (ENG-W6HERD, for all six bosses):
- *   node tools/testlink/guardplay.mjs <toy> <out dir> [who=quick,ordinary,child,impatient,sloppy,blind] [ways=upright,sideways] [easy] [place=0] [round=1] [stills=<seconds>] [secs=330] [size=390x844] [sizes: how big he is in each part of it]
+ *   node tools/testlink/guardplay.mjs <toy> <out dir> [who=quick,ordinary,child,impatient,sloppy,blind] [ways=upright,sideways] [easy] [place=0] [round=1] [stills=<seconds>] [secs=330] [size=390x844] [watch=<file>] [sizes: how big he is in each part of it]
  * First: python3 tools/testlink/build.py --toy <toy>. The page must be a GuardianPage (src/toy/GuardianPage.tsx). What is right to do comes from the guardian's own cast (GuardianCast.knows); this makes one person's
  * fingers of it, late as he is, and sends real touches through the browser. Nothing in the game is set, but the setting, the place and the round one asks for.
  *   quick 0.12 s late; ordinary 0.3; child 0.5, now and then wrong, flicks twice; impatient: ordinary, and taps when for a second nothing in his hands has changed; sloppy: ordinary, his taps last 0.2 to 0.35 s and slip up to
@@ -37,6 +37,8 @@ const play = async (name, way) => {
   const [width, height] = way === 'upright' ? [short, long] : [long, short], ctx = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true, deviceScaleFactor: process.argv.includes('sharp') ? 2 : 1 }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), errors = [], P = PEOPLE[name];
   page.on('pageerror', (q) => errors.push(q.message.slice(0, 200)));
   await page.goto(`http://127.0.0.1:${srv.address().port}/`); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
+  // (watch=<file>: that script runs in the page all through the play, and what its window.__watched() gives at the end, a list of [name, picture], is written down: every step of a movement, out of a real play)
+  if (arg('watch', '')) await page.evaluate(fs.readFileSync(arg('watch', ''), 'utf8'));
   await page.evaluate(([s, w, r]) => window.__toy.start({ s, w, r }), [easy ? 'easy' : 'normal', Number(arg('place', '0')), Number(arg('round', '1')) - 1]); await page.waitForFunction(() => window.__toy.engine().player.grounded);
   let seed = 7919 * (name.length + width); const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; rnd();
   const send = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(x), y: Math.round(y) }] });
@@ -71,6 +73,7 @@ const play = async (name, way) => {
   await lets(); await steer(0); await wait(400); await page.screenshot({ path: path.join(out, `${name}-${way}${easy ? '-easy' : ''}-end.jpg`), type: 'jpeg', quality: 85 });
   const ok = (P.blind && !easy ? !home : home || (P.blind && easy)) && !errors.length; if (!ok) failed++;
   console.log(`${ok ? 'ok ' : 'BAD'} ${name} ${way}${easy ? ' easy' : ''}: ${home ? `home in ${q.run.toFixed(0)} s` : `not home after ${q.run.toFixed(0)} s (round ${q.i + 1}, ${q.part})`}, hearts ${q.hp}, misses ${q.misses}, given ${q.given}, nothing moved for ${q.dull.toFixed(1)} s at the most, Pokey ${(79 * q.least).toFixed(0)} px at the least, ${mid(Object.values(q.sizes).flat())} in the middle${process.argv.includes('sizes') ? ` (${Object.entries(q.sizes).map(([m, v]) => `${m} ${Math.min(...v)}-${mid(v)}`).join(', ')})` : ''}${errors.length ? `; ERRORS ${errors.join(' | ')}` : ''}`);
+  if (arg('watch', '')) for (const [k, u] of await page.evaluate(() => window.__watched?.() ?? [])) fs.writeFileSync(path.join(out, `${name}-${way}-${k}.jpg`), Buffer.from(u.split(',')[1], 'base64'));
   await ctx.close();
 };
 await Promise.all(who.flatMap((w) => arg('ways', 'upright,sideways').split(',').map((v) => play(w, v))));

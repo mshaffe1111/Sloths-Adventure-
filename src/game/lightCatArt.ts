@@ -91,6 +91,8 @@ function bodyOf(H: CatHall, P: Pose): Body {
   // (low in front, one paw forward: he has seen it. Before he leaps, and when he dares one to come)
   if (m === 'wiggles' || (m === 'dares' && H.h <= 0)) return { b: 'stalk', turn: 0 };
   if (m === 'flat') return { b: 'flat', turn: 0 };
+  // (off the ground he is stretched, whatever step it would be)
+  if ((m === 'runs' || m === 'dares') && H.h > 24) return { b: 'leap', turn: 0, up: 0, tips: 0 };
   if (m === 'runs' || m === 'dares') return GALLOP[turnOf(5, 52)];
   // (after a light far off he does not walk: as fast as he runs, he runs)
   if (P.walk && m === 'watches') return GALLOP[turnOf(5, 52)];
@@ -145,7 +147,7 @@ export function drawCat(c: C, H: CatHall, t: number, P: Pose = poseOf(H, t), ear
   if (!E || dt > 0.4 || dt < 0) { E = { mouth: { x: 0, y: 0 }, t, x: hx, y: y1, turn: turn1, e: { ...want }, body: B.b, since: t, mode: H.mode }; EASED.set(H, E); } else { const k = Math.min(1, dt * 16), g = Math.min(1, dt * 12); E.t = t; E.x += (hx - E.x) * k; E.y += (y1 - E.y) * k; E.turn += (turn1 - E.turn) * k; for (const q of ['n', 'nt', 'f', 'ft'] as const) E.e[q] += (want[q] - E.e[q]) * g; if (H.mode !== E.mode) { E.mode = H.mode; E.since = t; } }
   // (he gives a little as he goes over into another pose, and he breathes)
   const s = air ? 1 : 1 - 0.05 * Math.max(0, 1 - (t - E.since) / 0.14) + (P.walk || H.mode === 'runs' ? 0 : 0.008 * Math.sin(t * 2.2)), sway = P.sway * 0.12;
-  { const cs = Math.cos(E.turn), sn = Math.sin(E.turn); E.mouth = { x: H.x + H.d * (E.x + 76 * cs - 54 * sn), y: F - H.h + E.y + 76 * sn + 54 * cs }; }
+  /* (where the light is when he has it: his mouth, turned with his head, and with all of him as he bounds) */ { const cs = Math.cos(E.turn), sn = Math.sin(E.turn), mx = E.x + 72 * cs - 56 * sn, my = E.y + 72 * sn + 56 * cs, q = B.tips ?? 0, X = mx * Math.cos(q) - (my + 48) * Math.sin(q), Y = mx * Math.sin(q) + (my + 48) * Math.cos(q) - 48 - (B.up ?? 0); E.mouth = { x: H.x + H.d * X, y: F - H.h + Y }; }
   // his tail, and its tip has a mind of its own: his own painted one, laid out straight in the sheet, and bent here along its line, slice by slice
   const tx = AT + b.tail![0] * long, ty = b.tail![1] * s * squat, w = P.tail;
   bend(c, flat ? [tx + 7, ty, tx - 34, ty + 14, tx - 62, Math.min(-7, ty + 40), tx - 88, Math.min(-8, ty + 34) - 24 * Math.max(0, w)] : B.b === 'sit' || B.b === 'sit1' ? [tx + 7, ty, tx - 26, -5, tx - 54, -7, tx - 74 + 7 * w, -18 - 14 * w] : air ? [tx + 7, ty, tx - 50, ty - 4, tx - 86, ty + 18, tx - 118, ty + 60 + 20 * w] : [tx + 7, ty, tx - 52, ty + 14, tx - 62 + 10 * w, ty - 42, tx - 44 + 30 * w, ty - 70 - 6 * w]);
@@ -175,4 +177,4 @@ export function drawCat(c: C, H: CatHall, t: number, P: Pose = poseOf(H, t), ear
   c.restore();
 }
 /** what stands over his head for a moment: nothing under his paw */
-export function drawMarks(c: C, H: CatHall) { const m = H.mode === 'puzzled' && H.t > 0.75 && H.t < 2.2 ? '?' : null; if (!m) return; c.save(); c.font = "800 46px 'Outfit', sans-serif"; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = 8; c.strokeStyle = K.ink; c.fillStyle = '#fffbe8'; const x = H.x + H.d * 95, y = H.R.floor - H.h - 108; c.strokeText(m, x, y); c.fillText(m, x, y); c.restore(); }
+export function drawMarks(c: C, H: CatHall) { const m = H.mode === 'puzzled' && H.t > 0.75 && H.t < 2.2 ? '?' : null; if (!m) return; c.save(); c.font = "800 46px 'Outfit', sans-serif"; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = 8; c.strokeStyle = K.ink; c.fillStyle = '#fffbe8'; /* (over his ears, and before them: it stood on his face) */ const x = H.x + H.d * 128, y = H.R.floor - H.h - 176; c.strokeText(m, x, y); c.fillText(m, x, y); c.restore(); }

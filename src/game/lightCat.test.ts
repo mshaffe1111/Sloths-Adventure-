@@ -159,3 +159,15 @@ test('nobody stands before his face as he falls asleep: whoever threw from there
 test('A PURPLE ONE, RIGHT BESIDE HIM: the first throw that flies over it is his own, the next goes up and down on it (a child stood there half a minute, 12-30)', () => {
   const R = CAT_HALL, c = R.caps[1].x; for (const x of [c - 100, c - 60, c - 5]) { const t = toy('normal', 1); t.H.lit[0] = true; holds(t, x, 1); throws(t); for (let i = 0; i < 60 && t.H.bead.mode === 'flies'; i++) t.run(1 / 30); assert.notEqual(t.H.bead.on, 1, `the first, ${x - c}`); t.run(6); holds(t, x, 1); t.H.tries[1] = Math.max(1, t.H.tries[1]); throws(t); for (let i = 0; i < 60 && t.H.bead.mode === 'flies'; i++) t.run(1 / 30); assert.equal(t.H.bead.on, 1, `the second, ${x - c}`); }
 });
+test('ROUND THREE NEVER BEGINS WITH HIM OUT OF THE PICTURE (DIRECT-62, 12-30: the last of round two was the far left one, and he washed where nobody saw it): the picture goes with him till he sits; Dot sends Pokey to him; he washes when Pokey is there', () => {
+  for (const v of [{ w: 523, h: 1130 }, { w: 1100, h: 508 }]) {
+    const t = toy('normal', 1), R = CAT_HALL, box = () => CAT_CAST.look!(t.q.g, t.sim.p, v)!; t.H.lit = [false, true, true, true, true, false]; t.H.took = 2; t.q.g.have = 4; holds(t, R.caps[0].x + CatHall.reach(92) + 18, -1); throws(t); for (let i = 0; i < 300 && !t.H.lit[0]; i++) t.run(1 / 30); assert.ok(t.H.lit[0], 'the far left one is the last');
+    for (let i = 0; i < 30 * 20 && t.q.g.i < 2; i++) t.run(1 / 30, t.H.bead.mode === 'mouth' ? to(t.H.x, t.sim.p, 40) : {}); assert.equal(t.q.g.i, 2);
+    // (he only stands there)
+    Object.assign(t.sim.p, { x: 300, vx: 0 }); let seen = 0, off = 0, washed = false; for (let i = 0; i < 30 * 16; i++) { t.run(1 / 30); washed ||= t.H.mode === 'washes'; if (t.H.shown < CAT.far.shown) { const b = box(); seen++; if (t.H.x - 60 < b.x0 - 1 || t.H.x + 60 > b.x1 + 1) off++; } }
+    assert.ok(seen > 30, `${seen}`); assert.equal(off, 0, 'while he walks and sits down he is the picture'); assert.equal(washed, false, 'nobody washes for nobody'); assert.ok(t.H.shown >= CAT.far.shown);
+    assert.equal(said(t, 'go').length, 1); assert.equal(said(t, 'go2').length, 1); assert.equal(said(t, 'help').length, 0, 'never "stand still" from there'); { const b = box(); assert.ok(b.x0 <= t.sim.p.x && b.x1 >= t.sim.p.x, 'and then Pokey is'); }
+    // (he goes: and there it is as ever)
+    for (let i = 0; i < 30 * 12 && t.H.apart; i++) t.run(1 / 30, { right: true }); t.run(0.2, { right: true }); assert.equal(t.H.apart, false); for (let i = 0; i < 30 * 6 && (t.H.mode as string) !== 'washes'; i++) t.run(1 / 30); assert.equal(t.H.mode, 'washes');
+  }
+});

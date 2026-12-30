@@ -93,6 +93,8 @@ export interface GuardTell {
 }
 /** ONE ROUND'S RULE: all a builder writes of it */
 export interface GuardRound {
+  /** (3-10, 12-30) what it asks cannot be done yet, for he is not where it is to be done: its help line would be wrong, and waits; no time without getting on is counted */
+  readonly notYet?: boolean;
   step(dt: number, him: GuardHim, tell: GuardTell): void;
   /** the rule from its beginning (a lost life). What HE has learned he keeps: so what it knows of that, it keeps too */
   again(): void;
@@ -196,7 +198,7 @@ export class Guardian {
     if (this.part === 'walks') { const s = this.at.start, f = this.at.faces ?? 1; if ((him.x - s) * f >= 0 && him.grounded) this.goes(this.i, 'stays'); }
     else if (this.part === 'opens') { if (this.t >= GUARD.opens) { this.to('plays'); this.speak('opens'); this.out.push({ what: 'begins' }); } }
     else if (this.part === 'plays') {
-      C.t += dt; if (this.idle < GUARD.away) this.stuck += dt;
+      C.t += dt; if (this.idle < GUARD.away && !this.round.notYet) this.stuck += dt;
       this.round.step(dt, him, this.tell);
       this.helped(dt);
       const G = this.row.gives === false || !this.easy ? null : this.row.gives ?? GUARD.gives;
@@ -220,7 +222,7 @@ export class Guardian {
   }
   /** he gets nowhere: the help line; and, where the row asks for it, again while he still does not do it */
   private helped(dt: number) {
-    const A = GUARD.help.again, H = this.helps; if (this.idle < GUARD.away) H.t += dt;
+    if (this.round.notYet) return; const A = GUARD.help.again, H = this.helps; if (this.idle < GUARD.away) H.t += dt;
     if (this.row.helpAgain && H.n > 0 && H.n < A.times && (this.tries - H.tries >= A.misses || H.t >= A.secs)) for (const w of this.row.words) if (w.when === 'help' && (w.round ?? this.i) === this.i) this.said.delete(w.text);
     if (this.tries < GUARD.help.misses && this.stuck < GUARD.help.secs && !(this.row.helpAgain && H.n)) return;
     const n = this.waiting.length; this.speak('help'); if (this.waiting.length > n) { H.n++; H.t = 0; H.tries = this.tries; }
