@@ -1,3 +1,4 @@
+import { farView } from './farView.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
 import { drawSanctuaryDoor } from './sanctuaryDoor.ts';
 import type { PlayerState, Enemy, BossEntity, Collectible } from './types.ts';
@@ -1088,7 +1089,7 @@ export function drawCollectible(
     case 'flower':
     case 'fruit': {
       // a glowing bloom; the species rotates through the collection so no two pickups in a row look alike
-      fillGlow(ctx, 'bloom', 0, 0, 2, 24, [[0, 'rgba(255, 236, 170, 0.6)'], [1, 'rgba(255, 236, 170, 0)']]);
+      if (!farView.on) fillGlow(ctx, 'bloom', 0, 0, 2, 24, [[0, 'rgba(255, 236, 170, 0.6)'], [1, 'rgba(255, 236, 170, 0)']]);
       // the painted flower when it is on and loaded (the vector bloom below is the fallback and the classic look)
       // World 1's harvests gather Meeca's petals (stagePlan.ts)
       // (a stage's own petal where its plan row has one, StageSpec.looks: 1-5's folded petals)

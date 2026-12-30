@@ -189,6 +189,8 @@ import { birdFaults, petalAt, newBirdRun, type BirdLaid, type BirdRow } from '..
 import { missFaults, type MissFloorRow } from '../missFall.ts'; // (ENG-W6LEAF)
 import { BELLY, STICK_SPARES, bodyOf, stickFaults } from '../stick.ts'; // (ENG-W6LEAF)
 import { NOSE, noseFaults, type NoseLaid, type NoseRow } from '../sneeze.ts'; // (ENG-W6LEAF)
+import { FLIP, flipFaults, type FlipRow } from '../flipStep.ts'; // (ENG-W5H)
+import { roadFaults as plateFaults } from '../plateRoad.ts'; // (ENG-W5H)
 import { HEAT_MOMENTS, heatFaults, type CoolRow, type HotRow } from '../heatGround.ts'; // (ENG-W9HEAT)
 import { riseFaults, type RiseRow } from '../riseHeat.ts'; // (ENG-W5G)
 import { layRise, RISE_MOMENTS, type RiseLaid } from '../pieces/risePiece.ts'; // (ENG-W5G)
@@ -423,6 +425,7 @@ const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]
   stoneMoments, // a stone he stood on comes out again over his head: 'stones:again:<floor>' (climbStones.ts, DIRECT-52)
   roofMomentNames, // a roof leaf open, shut, stuck, the whole roof open (roofLeaf.ts, ENG-W6LEAF)
   (beats) => (beats.some((b) => b.sentries?.length) ? ['sentry:goodbye', ...beats.flatMap((b) => b.sentries ?? []).flatMap((q) => (q.id ? ['awake', 'thanked', 'gift', ...(q.comes ? ['late'] : [])].map((w) => `sentry:${w}:${q.id}`) : [])), ...beats.flatMap((b) => (b.heavy ? [b] : [])).map((_, i) => `heavy:open:${i + 1}`)] : []), // a sentry up, thanked, his present had, their mosses; the doors, by x (ENG-W7SENTRY)
+  (beats) => beats.flatMap((b) => b.flips ?? []).map((_, i) => `flips:${i + 1}`), // the crust: a wall all black (flipStep.ts, ENG-W5H)
   (beats) => (beats.some((b) => b.slabs?.length) ? ['slabs:all', ...beats.flatMap((b) => b.slabs ?? []).map((_, i) => `slab:${i + 1}`)] : []), // the stones with a letter (slabRow.ts, ENG-W7SENTRY)
   (beats) => beats.flatMap((b) => b.helps ?? []).map((_, i) => `help:${i + 1}`), // a slab that comes for whoever falls again (helpSlab.ts, ENG-W7SENTRY)
   (beats) => beats.flatMap((b) => b.heads ?? []).flatMap((h) => [HEAD_MOMENTS.heard, HEAD_MOMENTS.wrong, ...(h.second ? [HEAD_MOMENTS.met, HEAD_MOMENTS.one, HEAD_MOMENTS.missed] : []), ...h.path.filter((f) => f.land).map((_, i) => headOpens(i))]), // the rolling heads (headMoments.ts, ENG-W7HEAD)
@@ -979,6 +982,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   stonePrints?: StonePrints[];
   /** STONES WITH A LETTER (slabRow.ts SlabRow; ENG-W7SENTRY): set flush in the floor, 220 px wide; his step shakes the dust out of the letter. They never move. Checked: slabFaults */
   slabs?: SlabRow[];
+  /** (ENG-W5H) THE CRUST (flipStep.ts): a wall of steps that flip as he lands, one flick one step; one row a wall, from the bottom up. Checked: flipFaults */
+  flips?: FlipRow[];
   /** (ENG-W7SENTRY) A SLAB COMES OUT OF THE WALL over a hole, from its near lip, after his `after`-th fall into it, and stays till the level begins anew (helpSlab.ts). Checked: helpFaults */
   helps?: HelpRow[];
   /** (ENG-W6BASKET) "COME... WAIT!": little ones who do what his voice says (a tap), moths who fly to where Dot talks in her sleep (woodVoice.ts); one a level. Checked: woodFaults */
@@ -1415,6 +1420,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const claw: ClawRow = { stretches: [], tugs: [] };
   const horns: number[] = [];
   let great: GreatBirdRow | undefined; // (ENG-W6LEAF)
+  const flips: FlipRow[] = []; // (ENG-W5H)
   const fists: FistVineLaid[] = [], wallWater: WallWaterRow[] = [], climbStones: ClimbLaid[] = [], noses: NoseLaid[] = []; // (ENG-W6LEAF)
   const bellyIds: number[] = [], spareIds: number[] = []; // (ENG-W6LEAF: the ledges a planted stick's crown takes; not there till then)
   // (ENG-W9HEAT: hot ground and what is cool, checked over the whole level: a shade of one beat may be the one in sight from another)
@@ -1611,6 +1617,13 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     sentries.push(...(b.sentries ?? [])); // (ENG-W7SENTRY)
     slabs.push(...(b.slabs ?? [])); // (ENG-W7SENTRY)
+    // [ENG-W5H]
+    for (const c of b.flips ?? []) { const bad = flipFaults(c); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
+      if (!c.road) { flips.push(c); continue; }
+      const no = plateFaults(c.road, L.beats.flatMap((q) => q.floors ?? [])); if (no.length) throw new Error(`direct level ${config.id}: ${no.join('; ')}`);
+      flips.push({ ...c, road: { ...c.road, ids: c.road.plates.map((q, i) => { platforms.push({ id: pid++, x: q.x - FLIP.w / 2, y: q.y, width: FLIP.w, height: FLIP.thin, type: 'solid', art: 'kit', ...(c.road!.net?.plates.includes(i) ? { broken: true } : {}) /* (not up yet: plateRoad.ts) */ } as Platform); return pid - 1; }) } });
+    }
+    // [/ENG-W5H]
     for (const h of b.helps ?? []) { // (ENG-W7SENTRY)
       const all = L.beats.flatMap((q) => q.floors ?? []), bad = helpFaults(h, all); if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
       helps.push(layHelp(h, all, (p) => { platforms.push({ id: pid++, type: 'solid', art: 'kit', broken: true, rises: true, ...p } as Platform); return pid - 1; }));
@@ -2128,7 +2141,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (the night tree ends it as he sleeps in the last of its trees; one that begins again never does. ENG-W6LIGHTS)
   let lastTree = nightTree; while (lastTree?.next) lastTree = lastTree.next;
   if (swoop?.hill && !swoop.foot && !L.endsSelf) throw new Error(`direct level ${config.id}: a flight with a hill behind its last bed ends its level by itself: endsSelf`); // (ENG-SWIM)
-  if (L.endsSelf && !L.sleepwalk && !golemBrows.length && !lastDoors && !L.greatMoth && !swoop?.hill && !homeRoads.length && !(lastTree && !lastTree.row.again) && !L.beats.some((q) => q.bentTrees?.some((t) => t.goal || t.mouth)) /* (ENG-STEPFOOT) */) throw new Error(`direct level ${config.id}: it ends by itself, and nothing in it does`);
+  if (L.endsSelf && !L.sleepwalk && !golemBrows.length && !lastDoors && !flips.some((q) => q.short !== undefined) /* (ENG-W5H) */ && !L.greatMoth && !swoop?.hill && !homeRoads.length && !(lastTree && !lastTree.row.again) && !L.beats.some((q) => q.bentTrees?.some((t) => t.goal || t.mouth)) /* (ENG-STEPFOOT) */) throw new Error(`direct level ${config.id}: it ends by itself, and nothing in it does`);
   // (a level that ends by itself has no shrine: nothing to reach, and nobody tells him to)
   const overIt = slabOver(L.beats.flatMap((b) => b.words ?? []), L.exit); // (ENG-W7DIG)
   if (!L.endsSelf) pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP, ...(great ? { own: true as const } : {}), ...(overIt === undefined ? {} : { under: overIt }) });
@@ -2649,6 +2662,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(clawRoots.length ? { clawRoots } : {}), ...(stiltRoots.length ? { stiltRoots } : {}), // (ENG-W6CLAW)
     ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), ...(prints.length ? { footprints: prints } : {}), // (ENG-W6MUD)
     ...(tides.length ? { tides } : {}), ...(wheels.length ? { wheels } : {}), ...(buckets.length ? { buckets } : {}), ...(tanks.length ? { tanks } : {}), ...(troughs.length ? { troughs: { rows: troughs, posts: troughs.flatMap((t) => troughPosts(t, platforms, L.height)) } } : {}), ...(boardOwn.length ? { boards: layBoards(boardOwn, platforms, L.height) } : {}), ...(hullOwn.length ? { hulls: hullsOf(hullOwn, platforms, [...tides.map((t) => ({ x0: t.x0, x1: t.x1, y: topMark(t) })), ...water.filter((w) => w.kind === 'clear').map((w) => ({ x0: w.x0, x1: w.x1, y: w.y }))]) } : {}), ...(lookAlong.length ? { lookAlong } : {}), ...(thorns.length ? { thorns } : {}), // [ENG-W6TIDE]
+    ...(flips.length ? { flips } : {}), // (ENG-W5H)
     ...(fists.length ? { fists } : {}), ...(wallWater.length ? { wallWater } : {}), ...(climbStones.length ? { climbStones } : {}), ...(noses.length ? { noses } : {}), ...(L.stick ? { stick: { ...L.stick, spares: spareIds, bellyIds } } : {}), // (ENG-W6LEAF)
     ...(L.beats.some((b) => b.hot) ? { hotGround, coolPlaces } : {}), // (ENG-W9HEAT)
     ...(hotGround.length ? { hotGround, coolPlaces } : {}), // (ENG-W9HEAT)
