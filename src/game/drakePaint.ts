@@ -79,7 +79,7 @@ export function drakePeek(c: C2, x: number, top: number, foot: number, shows: nu
   c.restore(); return true;
 }
 /** his back behind the wall in round one: his neck goes up behind it, and he thinks that hides him. `shiver`: a stone has gone by */
-export function drakeBack(c: C2, wall: number, floor: number, t: number, shiver: number): boolean { if (!loadDrake()) return false; const q = AT.low; c.save(); c.translate(wall + 300 + (shiver > 0 ? 2.5 * Math.sin(shiver * 80) : 0), floor + 6); c.scale(-B, B * (1 + 0.012 * Math.sin(t * 2.1))); c.translate(0, -q.h); img(c, 'low'); c.restore(); return true; }
+export function drakeBack(c: C2, wall: number, floor: number, t: number, shiver: number, draws = 0): boolean { if (!loadDrake()) return false; const q = AT.low; c.save(); c.translate(wall + 300 + (shiver > 0 ? 2.5 * Math.sin(shiver * 80) : 0), floor + 6); c.scale(-B, B * (1 + 0.012 * Math.sin(t * 2.1) + 0.09 * draws)); c.translate(0, -q.h); img(c, 'low'); c.restore(); return true; }
 export function drakeHead(c: C2, p: DrakePose): boolean {
   if (!loadDrake()) return false; const H = AT.head, [ju, jv] = H.jaw, g = 0.46 * p.gape; c.save(); c.translate(p.x, p.y); c.rotate(p.tilt); c.scale(-K, K); c.translate(-66, -58); c.lineJoin = c.lineCap = 'round';
   if (g > 0.02) { const m = [165, 70], k = Math.cos(g), s = Math.sin(g), ex = ju + (m[0] - ju) * k - (m[1] - jv) * s, ey = jv + (m[0] - ju) * s + (m[1] - jv) * k; c.fillStyle = '#3a2427'; c.beginPath(); c.moveTo(ju, jv); c.lineTo(62, 82); c.lineTo(m[0], m[1]); c.lineTo(ex, ey); c.closePath(); c.fill(); c.fillStyle = '#a8656c'; c.beginPath(); c.ellipse(ju + (ex - ju) * 0.55, jv + (ey - jv) * 0.55 - 3, 34, 7, Math.atan2(ey - jv, ex - ju), 0, 7); c.fill(); }

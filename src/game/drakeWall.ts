@@ -20,7 +20,7 @@ export const WALL = {
   /** from this stone on it goes to and fro once more: the first time the stone only comes loose, sticks out so far (px), and he answers so soon (s) */
   slips: 1, out: 20, soon: 0.3,
   /** HE NOTICES (the round is won): he ducks, and ducks, behind a wall that is too low; stops (s); that is seen; and he stands up, so long (s) */
-  ducks0: 0.8, stops: 2.1, stands: 2.9, up: 1, /** who has seen it: all of it in so long (s) */ brief: 3,
+  ducks0: 0.8, stops: 2.1, stands: 2.9, up: 1, /** who has seen it: all of it in so long (s) */ brief: 3, /** the scene before: till the first coal; of that he draws breath (s) */ speech: 6.2, draws: 1.3,
   /** ONE LULL: when so many are out, no coal comes for once: is he still there? So he comes up by himself while one only waits for the next, and everybody has seen him (stones) */
   lull: 2,
   /** from so many on (of what this round needs, from the end) they come high */
@@ -130,15 +130,15 @@ export class WallRound implements GuardRound {
     // (it was going out as he hit it: it burns again)
     if (this.dark > 0 && this.dark < 1 && this.blow > 0 && this.near(c)) this.dark = 0;
     if (this.stale && h.pushes !== this.stale) this.stale = 0;
-    this.falls(dt); this.laughs = Math.max(0, this.laughs - dt); if (this.still > STILL.dot) tell.help();
-    this.nothing(dt, h, blow || (!this.stale && (h.pushes !== 0 || Math.abs(h.vx) > STILL.stands)) || !h.grounded || !!this.burn, blow, blow && this.near(c));
+    this.speech(dt, blow); this.falls(dt); this.laughs = Math.max(0, this.laughs - dt); if (this.still > STILL.dot) tell.help();
+    if (this.speaks) this.still = 0; this.nothing(dt, h, this.speaks || blow || (!this.stale && (h.pushes !== 0 || Math.abs(h.vx) > STILL.stands)) || !h.grounded || !!this.burn, blow, blow && this.near(c));
     // (lava: he hops out of it by himself)
     if (this.burn) { this.burn.t += dt; if (this.burn.t >= WALL.hop) this.burn = null; } else if (h.x > R.edge - 14 && h.y > R.floor + WALL.burns) { this.burn = { x0: h.x, y0: h.y, t: 0 }; this.stale = h.pushes; this.out.push('burnt'); tell.missed(h.x + 40); }
     if (this.dark > 0) return;
     // (behind the wall: a breath, a light, and over it comes)
     if (this.lull && c.phase === 'away') return;
     if (c.phase === 'away' && c.t >= c.arc.T) { if (this.hold > 0) { this.hold -= dt; if (this.hold < WALL.tells) { if (!this.glow) this.out.push('glows'); this.glow = 1 - Math.max(0, this.hold) / WALL.tells; } if (this.hold > 0) return; } r.from.x = R.x; r.from.up = this.high + 30; if (this.need - this.dropped <= WALL.high && !this.offered) c.loft = 1; c.t = Math.max(c.t, TAP.sulk); }
-    else if (c.phase === 'wait') { if (this.hold > 0) { this.hold -= dt; this.glow = Math.min(1, this.glow + dt / WALL.tells); return; } r.from.x = R.x; r.from.up = this.high + 30; c.y = R.floor - r.from.up; }
+    else if (c.phase === 'wait') { if (this.hold > 0) { this.hold -= dt; if (!this.speaks || this.hold < WALL.tells) this.glow = Math.min(1, this.glow + dt / WALL.tells); return; } r.from.x = R.x; r.from.up = this.high + 30; c.y = R.floor - r.from.up; }
     else if (this.nosy) { r.from.up = this.high + 26; r.from.x = R.x - 30; } else { r.from.up = WALL.h / 2; r.from.x = R.x - WALL.w / 2 - 8; }
     if (c.phase === 'come') this.glow = Math.max(0, this.glow - dt * 4);
     this.air = c.phase === 'come' || (c.phase === 'hops' && (this.landed < WALL.fresh || !h.grounded)); this.landed += dt; const hit = this.blow > 0 && this.near(c);
@@ -164,6 +164,10 @@ export class WallRound implements GuardRound {
   /** how often the wall has dropped: he looks another way each time */ drops = 0;
   /** the last stone's first coal: he wants to hit it back, and it bumps on his nose. He is thrilled */
   get nosy() { return this.need - this.dropped === 1 && !this.loose1 && !this.gift && this.dropped >= WALL.slips; }
+  /** THE SCENE BEFORE, once: "There is nobody here." "All right. I'll wait." He draws breath for his speech, his spikes go up with it, and a coal slips out. A tap has it sooner; who has seen it has no wait at all */
+  speaks = false; private before = 0; draws = 0;
+  begins() { this.speaks = true; this.before = WALL.speech; this.hold = WALL.speech; }
+  private speech(dt: number, hurry: boolean) { if (!this.speaks) return; if (hurry && this.before > WALL.draws) { this.before = WALL.draws; this.hold = WALL.draws; } const was = this.before; this.before -= dt; if (was > WALL.draws && this.before <= WALL.draws) this.out.push('breath'); this.draws = this.before < WALL.draws ? Math.min(1, (WALL.draws - Math.max(0, this.before)) / (WALL.draws * 0.8)) : 0; if (this.before <= 0) { this.draws = Math.max(0, 1 + this.before / 0.25); if (this.before < -0.25) { this.speaks = false; this.draws = 0; } } }
   /** how many stones the last blow took (the page's sound) */ get took(): number { return this.sinks; }
   /** not played: the wall comes to rest; and when it is won he comes up by himself, and stays */
   rests(dt: number, h: GuardHim) { this.out.length = 0; this.swings = h.swings ?? 0; this.was = h.thumb; this.down = -1; this.blow = 0; const won = this.dropped >= this.need; this.falls(dt); if (won) { const d = (this.done += dt * (this.known ? 1.45 : 1)), W = WALL; this.glow = 0; this.laughs = Math.max(0, this.laughs - dt); this.eyes = d < W.ducks0 ? 0 : d < W.stops - 0.35 ? 0.86 - 0.34 * Math.max(0, Math.sin((d - W.ducks0) * 10.4)) : Math.min(1, this.eyes + dt * 2); this.rise = Math.max(0, Math.min(1, (d - W.stands) / W.up)); } else this.eyes = Math.max(0, this.eyes - dt / STILL.gone); if (this.burn) { this.burn.t += dt; if (this.burn.t >= WALL.hop) this.burn = null; } }
