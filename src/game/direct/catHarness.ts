@@ -15,11 +15,11 @@ const F = 900, W = 1800;
 export const CAT_HALL: CatRow = { x0: 40, x1: W - 40, floor: F, light: 290, cat: 660, caps: [{ x: 125, high: 92 }, { x: 470, high: 92 }, { x: 800, high: 92 }, { x: 1150, high: 190 }, { x: 1375, high: 92 }, { x: 1600, high: 110, spots: 3 }], guards: 1505 };
 const room = { x0: 40, x1: W - 40 };
 export const CAT_ROW: GuardianRow = {
-  cast: 'lightCat', name: 'Shadow Prowler', need: 3, helpAgain: true, end: { moments: [[1.2, 'flat'], [4.6, 'looks']], lasts: 10.5 },
+  cast: 'lightCat', name: 'Shadow Prowler', need: 3, helpAgain: true, end: { moments: [[1.2, 'flat'], [4.6, 'looks']], lasts: 11.5 },
   rounds: [{ start: 170, floor: F, room, need: 5 }, { start: 170, floor: F, room, comes: 'stays', need: 5 }, { start: 1200, floor: F, room, comes: 'stays' }],
   words: [
     { when: 'opens', round: 0, text: 'Nobody passes me in the dark. Nobody.' }, { when: 'cue', cue: 'home', round: 0, who: 'Dot', text: 'He\'s a cat. Throw it!' }, { when: 'help', round: 0, who: 'Dot', text: 'Tap to throw. Far away from you!' }, { when: 'free', round: 0, text: 'I was aiming for the light.' }, { when: 'cue', cue: 'soft', who: 'Dot', text: 'Let him chase it! Not you!' }, { when: 'cue', cue: 'mine', round: 0, text: 'Mine. Obviously.' }, { when: 'cue', cue: 'there', round: 0, who: 'Dot', text: 'He waits there! Throw the other way!' },
-    { when: 'opens', round: 1, text: 'I was only stretching.' }, { when: 'cue', cue: 'lit', round: 1, text: 'That one woke up. Not me.' }, { when: 'cue', cue: 'takes', text: 'Mmf. Mmf mmf.' }, { when: 'help', round: 1, who: 'Dot', text: 'Get it up on the mushroom!' }, { when: 'cue', cue: 'tall', round: 1, who: 'Dot', text: 'That one is tall. Hop, then throw!' },
+    { when: 'opens', round: 1, text: 'I was only stretching.' }, { when: 'cue', cue: 'lit', round: 1, text: 'That one woke up. Not me.' }, { when: 'cue', cue: 'takes', text: 'Mmf. Mmf mmf.' }, { when: 'cue', cue: 'fetch', who: 'Dot', text: 'Get it back! Go to him!' }, { when: 'help', round: 1, who: 'Dot', text: 'Get it up on the mushroom!' }, { when: 'cue', cue: 'tall', round: 1, who: 'Dot', text: 'That one is tall. Hop, then throw!' },
     { when: 'opens', round: 2, text: 'This one I guard. I see everything.' }, { when: 'cue', cue: 'lit', round: 2, text: 'That was the floor\'s fault.' }, { when: 'help', round: 2, who: 'Dot', text: 'Stand still. He\'ll wash. Then throw!' },
     { when: 'given', text: 'Fine. I touched it. Once.' }, { when: 'end', at: 5, text: 'Did anyone see that?' },
   ],
