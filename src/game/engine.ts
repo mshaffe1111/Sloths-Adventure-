@@ -1108,7 +1108,7 @@ export class GameEngine {
       e.camFocus = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
     },
     frame: (b) => {
-      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.close ? { close: b.close } : {}), ...(b.far ? { far: true as const } : {}), ...(b.band ? { band: b.band } : {}), ...(b.still ? { still: b.still } : {}), ...(b.rate ? { rate: b.rate } : {}), ...(b.step ? { step: b.step } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
+      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.close ? { close: b.close } : {}), ...(b.far ? { far: true as const } : {}), ...(b.band ? { band: b.band } : {}), ...(b.still ? { still: b.still } : {}), ...(b.rate ? { rate: b.rate } : {}), ...(b.step ? { step: b.step } : {}), ...(b.low ? { low: true as const } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
     },
     clear: () => {
       e.camClear = true;
@@ -9326,8 +9326,8 @@ export class GameEngine {
     if (this.camFocused) {
       const held = opens ? this.camera.y : Math.max(y0 - (this.camFrame?.step ?? CAM_RISE_STEP), Math.min(y0 + (this.camFrame?.step ?? CAM_RISE_STEP), this.camera.y));
       const me = focusHero(p.x, p.y);
-      // (a view that stands still by its own box, sideways too: he has only to be whole in it)
-      this.camera.y = Math.max(me.y1 - vh * (this.camFrame?.still === 'both' ? 1 : AHEAD.heroPad.b), Math.min(me.y0 - (this.camFrame?.still === 'both' ? 0 : band), held));
+      // (a view that stands still by its own box, sideways too: he has only to be whole in it; at its foot too, where the box says `low`)
+      this.camera.y = Math.max(me.y1 - vh * (this.camFrame?.low ? 1 : AHEAD.heroPad.b), Math.min(me.y0 - (this.camFrame?.still === 'both' ? 0 : band), held));
       if (!fb && Math.abs(this.camera.y - this.camera.targetY) < 1) this.camFocused = false;
     }
 

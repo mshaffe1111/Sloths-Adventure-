@@ -287,6 +287,8 @@ export interface FocusBox {
   rate?: number;
   /** (ENG-STEPFOOT) `frame` only: the view may go this far up or down in one frame for it (px; unset: engine.ts CAM_RISE_STEP), where he himself goes up far faster than a jump */
   step?: number;
+  /** (ENG-STEPFOOT) `frame` only, with `still` 'both': he may go down to the very foot of the picture, where he is else kept above the clear view's foot (cameraFollow.ts AHEAD.heroPad): a tree bent down there must not push the view after him */
+  low?: true;
 }
 
 /**

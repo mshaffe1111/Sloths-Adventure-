@@ -254,7 +254,7 @@ export class BentTreePiece implements StagePiece {
     // (sideways the picture stands close, and still: his tree's foot at its very edge, the next one's leaves at the other: he is 45 px there, never less)
     // (no wider than that takes: frame() would leave room for the hearts' band over it as well)
     const wide = Math.max(1, Math.min(NEAR_VIEW, Math.max((r.floor + 2 - y0) / (WORLD_VIEW_H * 0.995), ((x1 - x0 + 40) * host.view.h) / host.view.w / WORLD_VIEW_H)));
-    if (host.view.w > host.view.h) { host.frame({ x0, x1, y0, y1: Math.max(r.floor + 2, this.state === 'flies' || (this.state === 'lost' && this.t < SUNK) ? Math.min(p.y, r.floor + UNDER - 30) + 40 : -Infinity), foot: 0.995, still: 'both', wide, ...near }); return; }
+    if (host.view.w > host.view.h) { host.frame({ x0, x1, y0, y1: Math.max(r.floor + 2, this.state === 'flies' || (this.state === 'lost' && this.t < SUNK) ? Math.min(p.y, r.floor + UNDER - 30) + 40 : -Infinity), foot: 0.995, still: 'both', low: true, wide, ...near }); return; }
     host.frame({ x0, x1, y0: Math.min(y0, this.state === 'flies' ? p.y - 110 : Infinity), y1: r.floor + 2, ...near });
   }
 
