@@ -2,6 +2,7 @@
  * 5-10's picture (ENG-W89; the rules and where everything stands: direct/teaHarness.ts). The Queen is carved from her own calm pictures, her china and furniture are World 5's (reference/art/w5-queen/pack.py: teaArtData.ts),
  * and she is put together here every frame. HER EYES AND HER MOUTH ARE PAINTED HERE, for they live: one face for each feeling. Every length in the world's px.
  */
+import { cachedLinearGradient, cachedRadialGradient } from './gradCache.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { PARLOUR, PARLOUR_URL, TEA_DOTS, TEA_PARTS, TEA_URL, type TeaPart } from './teaArtData.ts';
 
@@ -39,7 +40,7 @@ const dot = (c: C, col: string, x: number, y: number, rx: number, ry = rx) => { 
 function face(c: C, f: Face, lx: number, ly: number, t: number) {
   const glad = f === 'glad' || f === 'true', wide = f === 'brave' || f === 'oh' ? 1.16 : 1, blink = f !== 'true' && f !== 'oh' && t % 4.3 < 0.13; c.lineCap = 'round'; c.lineJoin = 'round';
   // (her cheeks)
-  for (const m of [-1, 1]) { const a = glad ? 0.55 : f === 'polite' ? 0.08 : 0.22; c.save(); c.translate(m * 20, 5); c.scale(1, 0.62); const g = c.createRadialGradient(0, 0, 1, 0, 0, 10); g.addColorStop(0, `rgba(214,96,86,${a})`); g.addColorStop(0.5, `rgba(214,96,86,${a * 0.6})`); g.addColorStop(1, 'rgba(214,96,86,0)'); c.fillStyle = g; c.fillRect(-10, -10, 20, 20); c.restore(); }
+  for (const m of [-1, 1]) { const a = glad ? 0.55 : f === 'polite' ? 0.08 : 0.22; c.save(); c.translate(m * 20, 5); c.scale(1, 0.62); c.fillStyle = cachedRadialGradient(c, 0, 0, 1, 0, 0, 10, [[0, `rgba(214,96,86,${a})`], [0.5, `rgba(214,96,86,${a * 0.6})`], [1, 'rgba(214,96,86,0)']]); c.fillRect(-10, -10, 20, 20); c.restore(); }
   // (three small pairs, beads)
   for (const [ex, ey, r] of BEADS) for (const m of [-1, 1]) {
     const x = m * ex; c.strokeStyle = INK; if (f === 'true' || blink) { c.lineWidth = 1.1; c.beginPath(); c.arc(x, ey + r * 0.6, r * 0.9, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); continue; }
@@ -52,10 +53,10 @@ function face(c: C, f: Face, lx: number, ly: number, t: number) {
       const up = f === 'true' ? 5.4 : -2.4; c.lineWidth = 2.2; c.beginPath(); c.moveTo(cx - rx, ey + 1.6); c.quadraticCurveTo(cx, ey + 1.6 - 2 * up, cx + rx, ey + 1.6); c.stroke(); c.lineWidth = 1; for (const k of [0.6, 0.85, 1.02]) { const X = cx + m * rx * k, Y = ey + 1.6 - up * (1 - Math.min(1, k * k)); c.beginPath(); c.moveTo(X, Y); c.lineTo(X + m * 2.7, Y - (f === 'true' ? 1 : -1) * (1.5 - k)); c.stroke(); } continue;
     }
     const L = LIDS[f as Exclude<Face, 'true'>], lid = (q: number) => ey + ry * (L[0] + L[1] * q * m + L[2] * (q * q - 0.5)), pr = f === 'brave' ? 4.1 : f === 'glad' ? 5.4 : 4.9, px = cx + lx * rx * 0.4 - m * 0.7, py = ey + ly * ry * 0.34;
-    dot(c, INK, cx, ey, rx + 1.15, ry + 1.15); c.save(); oval(c, cx, ey, rx, ry); c.clip(); const g = c.createLinearGradient(0, ey - ry, 0, ey + ry); g.addColorStop(0, '#d6beaa'); g.addColorStop(1, WHITE); c.fillStyle = g; c.fillRect(cx - rx, ey - ry, 2 * rx, 2 * ry);
-    dot(c, INK, px, py, pr + 0.55, pr * 1.06 + 0.55); const i = c.createLinearGradient(0, py - pr, 0, py + pr); i.addColorStop(0, '#3e1e18'); i.addColorStop(1, '#b06438'); c.fillStyle = i; oval(c, px, py, pr, pr * 1.06); c.fill(); dot(c, '#140a0c', px, py - 0.2, pr * 0.58, pr * 0.62); dot(c, '#fffffa', px - pr * 0.34, py - pr * 0.42, pr * 0.34, pr * 0.32); c.globalAlpha = 0.85; dot(c, '#fff0dc', px + pr * 0.36, py + pr * 0.42, pr * 0.15); c.globalAlpha = 1;
+    dot(c, INK, cx, ey, rx + 1.15, ry + 1.15); c.save(); oval(c, cx, ey, rx, ry); c.clip(); c.fillStyle = cachedLinearGradient(c, 0, ey - ry, 0, ey + ry, [[0, '#d6beaa'], [1, WHITE]]); c.fillRect(cx - rx, ey - ry, 2 * rx, 2 * ry);
+    dot(c, INK, px, py, pr + 0.55, pr * 1.06 + 0.55); c.save(); c.translate(px, py); c.fillStyle = cachedLinearGradient(c, 0, -pr, 0, pr, [[0, '#3e1e18'], [1, '#b06438']]); oval(c, 0, 0, pr, pr * 1.06); c.fill(); c.restore(); dot(c, '#140a0c', px, py - 0.2, pr * 0.58, pr * 0.62); dot(c, '#fffffa', px - pr * 0.34, py - pr * 0.42, pr * 0.34, pr * 0.32); c.globalAlpha = 0.85; dot(c, '#fff0dc', px + pr * 0.36, py + pr * 0.42, pr * 0.15); c.globalAlpha = 1;
     // (her lid)
-    c.beginPath(); c.moveTo(cx - rx * 1.2, ey - ry * 1.4); for (let q = -1.2; q <= 1.21; q += 0.2) c.lineTo(cx + q * rx, lid(q)); c.lineTo(cx + rx * 1.2, ey - ry * 1.4); c.closePath(); const h = c.createLinearGradient(0, ey - ry, 0, ey); h.addColorStop(0, '#46302e'); h.addColorStop(1, '#805e52'); c.fillStyle = h; c.fill(); c.lineWidth = 1.2; c.stroke(); c.restore();
+    c.beginPath(); c.moveTo(cx - rx * 1.2, ey - ry * 1.4); for (let q = -1.2; q <= 1.21; q += 0.2) c.lineTo(cx + q * rx, lid(q)); c.lineTo(cx + rx * 1.2, ey - ry * 1.4); c.closePath(); c.fillStyle = cachedLinearGradient(c, 0, ey - ry, 0, ey, [[0, '#46302e'], [1, '#805e52']]); c.fill(); c.lineWidth = 1.2; c.stroke(); c.restore();
     c.lineWidth = 1.2; for (const k of [0.7, 0.98]) { const X = cx + m * rx * k, Y = Math.min(ey, lid(m * k)) + (k > 0.9 ? 0.3 * ry : 0); c.beginPath(); c.moveTo(X, Y); c.lineTo(X + m * 3, Y - 1.9 + k * 0.6); c.stroke(); }
     // (her brow goes up in the middle)
     if (f === 'brave' || f === 'polite') { c.strokeStyle = '#2c1c1c'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(cx - m * rx, ey - ry * 1.13 - 1.9); c.quadraticCurveTo(cx, ey - ry * 1.25, cx + m * rx, ey - ry * 1.13 + 1.9); c.stroke(); }
