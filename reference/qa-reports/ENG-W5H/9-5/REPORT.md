@@ -1,3 +1,65 @@
+# 9-5 LAVA STEPS, READY TO JOIN (ENG-W5H, Wed 12-30)
+
+**State:** joined onto REL-52's frozen 0.10.30 (55f250b7e4dc2527f7b3e3e6a57b8fae771c1c79). The lead and DIRECT-62 played it at 19781856f0 and said yes, with three points; all three are done below.
+**Next step:** the lead's word "played" on the last hash; then REL-52 joins it. A phone.
+
+## The three points
+1. **A flick goes down too.** The first wall is laid so that his third step lies slantwise under him and is the only red one left. Dot, as he stands there: "Flick down and across. He hops down!", and again after 6 s. No hand, no arrow. (28)
+2. **The look back.** He and the lump are whole in every picture of it, upright and sideways, never behind the hearts or the progress card; the tower comes out of the lava beside its roads. (26, 27)
+3. **The fifth wall is not won by luck.** The lump goes only where he leads it; Dot, once he has missed: "It hops after you. Lead it down there."
+
+Also done, the lead's small ones: the heart stands off the lizard; Easy's wall 8 has one more lump, asleep, where a child's first hop goes; petals lie between the walls. My own: the first road's lava costs no heart, and it has a flag.
+
+## By touch on the built page (`node tools/testlink/w95whole.mjs <out> --who ...`), all home, no page error
+| Hand | Way up | Setting | Home in | Hearts | Hash |
+|---|---|---|---|---|---|
+| child | upright | Normal | 297 s | 5 | f43d4175d |
+| child | sideways | Easy | 202 s | 0 | f43d4175d |
+| ordinary, 0.10 s late | sideways | Normal | 237 s | 2 | f43d4175d |
+| late, sees it 0.45 s late | upright, sideways | Normal | 156 s, 170 s | 0, 1 | f43d4175d |
+| late, once more | upright, sideways | Normal | 194 s, 167 s | 0, 0 | 2db1125a8 |
+| sure | upright, sideways | Normal | 168 s, 159 s | 1, 3 | f43d4175d |
+| sure, once more | upright, sideways | Normal | 178 s, 180 s | 1, 3 | 2db1125a8 |
+
+Page, map and hand from one tree each time. **The four plays that stood at the long road's turn on 12-29 do not stand there any more**; I think an old page met a new map, and I have not proved that.
+
+## Counted (100 plays each, Normal, at 2db1125a8; `npx tsx tools/engine/play95.ts 100 all`)
+| Hand | Home | Half in | 9 of 10 in | Hearts lost, half / 9 of 10 | 3 or fewer |
+|---|---|---|---|---|---|
+| sure | 100 | 158 s | 195 s | 0 / 1 | 100 |
+| ordinary | 100 | 202 s | 242 s | 1 / 3 | 97 |
+| late | 100 | 160 s | 186 s | 0 / 1 | 100 |
+| child | 100 | 209 s | 259 s | 2 / 4 | 82 |
+| impatient | 100 | 177 s | 234 s | 0 / 1 | 100 |
+| rests | 100 | 342 s | 388 s | 7 / 10 | 1 |
+| **0.17 s late at every press, and never allows for it** | **10** | | | 12 / 15 | 1 |
+| blind thumb | 0 | | | | |
+
+The hand that is 0.17 s late falls on the first plates and on the long road, about 8 times there a play. That is not new: 5 of 20 home on the build the lead played, 2 of 20 now. A person learns to press earlier; this hand does not.
+Easy, 60 plays before the last touches: child 212 s, impatient 206 s, all home; blind 0.
+
+## Found today, and cured
+- **Dot's new line was asked for and never said.** Between two of her plain lines lie 30 s, and the opening line had just been. My test only heard the wall ask. Now it goes in as a lesson, the second time as a must, and the test goes through her own queue.
+- **Sideways her card lay on the very step it spoke of.** It keeps off it.
+- **In the look back he went behind the card at the top.** I had taken it for the picture's edge: the numbers of the view were right all along. The test measures against the card and fails on the old view.
+- `ascentFair.test.ts` asked 9-2 for a rolled climb; 9-2 is laid by hand since the join. It asks 10-4, which is still rolled.
+
+## Learned
+1. "The piece asks for a line" is not "the child reads it". Test through the queue, with the settings a child has.
+2. When he looks cut off, enlarge the picture before you turn the camera.
+
+## What I don't trust
+- No real thumb and no phone has played it.
+- Wall 8 costs a child most, 0.9 hearts a play.
+- Whether anybody finds the stopwatch past the first road's turn.
+
+## Pictures
+24 a child upright, 25 an ordinary hand sideways, 29 a late hand sideways: whole plays by touch, a still after each part. 26, 27 the look back in the real game; 28 Dot's word for the flick down, real game, both ways up.
+
+---
+
+# BEFORE IT: Tue 12-29
+
 # 9-5 LAVA STEPS, IN ITS PLACE (ENG-W5H, Tue 12-29)
 
 **State:** 9-5 is in World 9's list: nine walls, five roads, both settings, ART-W6's new noon. In the game `window.__play('9-5')`; as a page `python3 tools/testlink/build.py --toy w95l`. Branch t-eng-w5h; the change of places with 9-7 is one commit: 712dbd822e649eb065f66a15a82909a83aa76ca3.

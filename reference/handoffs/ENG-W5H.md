@@ -1,4 +1,13 @@
-# ENG-W5H: turnover (Tue 12-29)
+# ENG-W5H: turnover (Wed 12-30)
+
+**State:** 9-5 Lava Steps is joined onto the frozen 0.10.30 and has the cures of the lead's and DIRECT-62's plays. Its own lists in `stageFiles.json` are recorded.
+**Read first:** `reference/qa-reports/ENG-W5H/9-5/REPORT.md`, its top part.
+**Next step:** the lead's word "played" on the last hash of t-eng-w5h, then that hash to REL-52. If the full test list shows a red (my last message says how far it got), it comes first.
+**Open:** a phone.
+
+---
+
+# Before it (Tue 12-29)
 
 **State:** 9-5 Lava Steps stands in its place in World 9 (direct/world9.ts), with its words, find, sky and list of pictures. 9-5 and 9-7 have changed places (one commit, 712dbd822e649eb065f66a15a82909a83aa76ca3); 9-7 is ENG-STEPFOOT's from there.
 **Read first:** `reference/qa-reports/ENG-W5H/9-5/REPORT.md` (the way up, the counts, what I don't trust).
