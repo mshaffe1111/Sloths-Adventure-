@@ -63,7 +63,7 @@ export interface Pose { /** the light of his collar, where it is not his rule's 
 /** what he is doing now, as a pose */
 export function poseOf(H: CatHall, t: number): Pose {
   const p: Pose = { front: 58, back: 60, long: 128, sway: 0, head: 0, wide: 0.35, ears: 0, tail: 0.25 * Math.sin(t * 1.6), paw: 0 }, T = H.t;
-  if (H.mode === 'watches') return { ...p, ...(H.bead.mode === 'rests' && Math.abs(H.bead.x - H.x) > CAT.keeps.sees ? { walk: T * 17, long: 146 } : {}), front: 50, wide: 0.7, ears: 1, tail: 0.5 * Math.sin(t * 9) };
+  if (H.mode === 'watches') return { ...p, ...(H.fetches || (H.bead.mode === 'rests' && Math.abs(H.bead.x - H.x) > CAT.keeps.sees) ? { walk: T * 17, long: 146 } : {}), front: 50, wide: 0.7, ears: 1, tail: 0.5 * Math.sin(t * 9) };
   if (H.mode === 'wiggles') { const w = wiggleOf(T, H.secs), k = Math.min(1, T * 6); return { ...p, front: 58 - 32 * k, back: 60 + 12 * k, sway: w, head: 10 * k, wide: 0.7 + 0.3 * k, ears: 1, tail: 1.1 * Math.sin(T * 17), long: 128 - 10 * k }; }
   if (H.mode === 'leaps') { const u = T / H.long; return { ...p, front: 60, back: 52, long: 168, head: -6, wide: 1, ears: -0.6, tail: 0.1, paw: 1, at: u }; }
   if (H.mode === 'puzzled' && H.smug) return { ...p, front: 60, back: 44, long: 106, wide: 0.25, tail: 0.5 * Math.sin(T * 6) };

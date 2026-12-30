@@ -18,7 +18,7 @@ const look = ([side, seen, gaveUp]) => {
   if (g.i === 0) {
     if (b.mode === 'held' && !has(/a cat\. Throw/)) return wants('a cat. Throw'); if (b.mode === 'held' && !has(/Tap to throw/)) return wants('Tap to throw');
     if (!has(/Let him chase/)) { if (b.mode === 'flies' || b.mode === 'rests') return wants('Let him chase', { goes: Math.abs(b.x - P.x) > 12 ? Math.sign(b.x - P.x) : 0 }); if (b.mode === 'held') return wants('Let him chase', { tap: true }); return s; }
-    if (!has(/He waits there/)) { if (b.mode === 'held') { const d = P.facing < 0 ? -1 : 1, room = d > 0 ? R.x1 - P.x : P.x - R.x0; return wants('He waits there', room > 420 ? { tap: H.mode !== 'leaps' && H.mode !== 'puzzled' } : { goes: -d }); } return s; }
+    if (!has(/Go past him/)) { if (b.mode === 'held') { const d = P.facing < 0 ? -1 : 1, room = d > 0 ? R.x1 - P.x : P.x - R.x0; return wants('Go past him', (H.knows || room > 420) ? { tap: H.mode !== 'leaps' && H.mode !== 'puzzled' } : { goes: -d }); } return s; }
     return std();
   }
   if (g.i === 1) {

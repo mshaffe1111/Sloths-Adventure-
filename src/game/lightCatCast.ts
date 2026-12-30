@@ -32,6 +32,8 @@ export const CAT_CAST: GuardianCast = {
     const high = Math.max(...H.R.caps.map((c, k) => (H.wants(k) && Math.abs(c.x - p.x) < 520 ? c.high + 36 : 0)), H.h + 100, 170);
     return { x0: Math.max(H.R.x0, xs[0]), x1: Math.min(H.R.x1, xs[1]), y0: H.R.floor - (up ? 330 : high), y1: H.R.floor + (up ? 50 : 10), wide: up ? 1.39 : 1.52, foot: 0.74, rate: 2.5, near: true };
   },
+  // (a mushroom that is not up yet, or the great one still a bud, bears nobody)
+  steps(_dt, host, g) { const H = hallOf(g), R = H.R; R.caps.forEach((c, k) => { for (const q of host.platforms) if (q.y === R.floor - c.high && q.x < c.x && q.x + q.width > c.x) q.broken = !H.open(k); }); },
   // (four soft feet come down on the ground, or on a cap; and, nobody asked him to, he purrs. All of it sounds we own but the purr)
   runs(host, g) {
     const H = hallOf(g), p = host.player;
@@ -59,10 +61,14 @@ export const CAT_CAST: GuardianCast = {
     // (while he is busy one goes where one wants to throw from; and throws when he looks)
     const busy = H.mode === 'leaps' || H.mode === 'puzzled' || H.mode === 'down', acts = (d: GuardDoes): GuardDoes => (busy && !d.goes ? {} : d);
     if (i === 0) { const d = h.facing < 0 ? -1 : 1, clear = (k: number) => (k > 0 ? R.x1 - h.x : h.x - R.x0) > (k === d ? 400 : 500);
-      // (he sits where it would come down: turn round, or go nearer and throw it over him)
-      if (H.knows) { const good = (k: 1 | -1) => clear(k) && Math.abs(H.lies(h.x, k) - H.x) > CAT.waitsThere.has + 40; if (good(d)) return acts({ punch: true }); if (good(-d as 1 | -1)) return acts({ goes: -d as 1 | -1 }); return acts({ goes: (H.x > h.x ? 1 : -1) }); }
+      // (he holds that side: past him, and on that way)
+      if (H.knows) return !H.past || d !== H.side ? acts({ goes: H.side }) : acts({ punch: true });
       return acts(clear(d) ? { punch: true } : { goes: -d as 1 | -1 }); }
     const k = i === 2 ? H.last : ([1, 2, 0, 3, 4].find((q) => !H.lit[q]) ?? 0), high = R.caps[k].high, tall = high > 140, reach = CatHall.reach(high, tall ? 95 : 0) + 18, cap = R.caps[k].x, right = i === 2 || cap - reach > R.x0 + 30, x = right ? cap - reach : cap + reach, d = right ? 1 : -1;
+    // (from up on a mushroom the tall one is in the way: down first)
+    if (h.grounded && H.behind(h.x, R.floor - h.y, k)) return { goes: cap > h.x ? 1 : -1 };
+    // (Dot says it, and it is so: he washes for nobody he cannot see)
+    if (i === 2 && H.apart) return { goes: H.x > h.x ? 1 : -1 };
     // (whichever side of it he is, looking at it and as far as a throw goes: he throws. He walked to and fro for one spot, 12-30)
     if (!tall && i === 1 && !busy) { const gap = cap - h.x, off = Math.abs(gap), wide = CAT.cap.half + H.aims(k) - 30; if (Math.sign(gap) === h.facing && off < reach + wide && (H.tries[k] > 0 || off > reach - wide || /* (he does not look for the very spot for ever: a slow hand ran past it to and fro, the light in his hands, 45 s long, and that is what the cat leapt at) */ H.held > 1.4)) return { punch: true }; }
     if (Math.abs(x - h.x) > (Math.abs(h.vx) > 30 && h.facing !== d ? 40 : CAT.cap.half + H.aims(k) - 25)) return { goes: x > h.x ? 1 : -1 }; if (h.facing !== d) return { goes: /* (room to turn round in) */ i === 2 && h.x > x - 60 ? -1 : d }; if (busy || (i === 2 && !H.gone)) return {}; if (tall) return h.grounded ? { jump: true } : { punch: true }; return { punch: true };
