@@ -26,7 +26,7 @@ export const FLOOR = {
   /** till the next one: after a hit, after one that landed (s) */ after: 0.8, landed: 1.1, /** the first */ first: 1.9, /** after the very first one: till it has sunk and is back */ seen: 1.5,
   /** he gets so many back, coal by coal; it flies to his nose so long (s) */ returns: { normal: [0, 1, 2, 2, 3], easy: [0, 1] }, nose: 0.46, /** so many hearts gone in it, and the middle stone is cool from then on, and one sees it: no coal makes it red, and who stands on it has the next one there (the lead, 12-30: no hidden times) */ mercy: 2, cool: 1,
   /** so many beside him that he did not go to: the next one comes to him; not to a push held on for so long (s): that one asks for a way, and knows nothing */ comes: 2, held: 3,
-  /** he has asked "Is it for me?", and keeps the next coal in his mouth till Pokey has said "No.", and so long more; never longer than (s) */ asks: 11, /** he has hurt Pokey: so long he is sorry (s) */ sorry: 1.3, stays: 1,
+  /** he has asked "Is it for me?", and keeps the next coal in his mouth till Pokey has said "No.", and he "No. Of course not.", and so long more, for it is his best line (the lead, 12-30); never longer than (s) */ asks: 14, /** he has hurt Pokey: so long he is sorry (s) */ sorry: 1.3, stays: 1.5,
   /** nothing done for so long: he does nothing either; then a gentle one, so slow (s) */ still: 2.5, offers: 5.5, gentle: 1.9,
   /** where it goes, hit by hit: 0 his own stone, 1 the one beside him */ goes: { normal: [0, 0, 1, 0, 1, 1, 0, 1, 0], easy: [0, 0, 1, 1] },
 } as const;
@@ -109,7 +109,7 @@ export class FloorRound implements GuardRound {
     // the coal
     this.t = this.phase === 'flies' && this.rush > 1 ? Math.min(this.flies - FLOOR.fist, this.t + dt * this.rush) : this.t + dt; const m = this.mouth();
     if (this.phase === 'waits') {
-      this.x = m.x; this.y = m.y; if (this.burn) return; if (this.owes) { this.still = 0; return; } /* (first he asks) */ if (this.waitsFor > 0) { if (!this.answered && tell.told('wrist', 2)) { this.answered = true; this.waitsFor = Math.min(this.waitsFor, FLOOR.stays); } this.waitsFor -= dt; this.still = 0; this.hold = Math.max(this.hold, 0.2); return; } this.hold -= dt; if (this.hold > 0) return;
+      this.x = m.x; this.y = m.y; if (this.burn) return; if (this.owes) { this.still = 0; return; } /* (first he asks) */ if (this.waitsFor > 0) { if (!this.answered && tell.told('wrist', 3)) { this.answered = true; this.waitsFor = Math.min(this.waitsFor, FLOOR.stays); } this.waitsFor -= dt; this.still = 0; this.hold = this.answered ? 0 : Math.max(this.hold, 0.2); return; } this.hold -= dt; if (this.hold > 0) return;
       if (this.still > FLOOR.still && this.show !== 'on') { if (this.still < FLOOR.offers) return; this.gentle = true; this.still = 0; } else if (this.hasty) this.gentle = true; this.hasty = false; this.throws();
     } else if (this.phase === 'tells') { this.x = m.x; this.y = m.y; if (this.t >= FLOOR.tells) { this.phase = 'flies'; this.t = 0; this.early = false; this.rush = 0; this.x0 = m.x; this.y0 = m.y; this.tx = this.stones[this.to].x; this.laughs = 0; this.out.push('comes'); } }
     else if (this.phase === 'flies') {

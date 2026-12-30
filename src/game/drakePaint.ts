@@ -12,9 +12,14 @@ import AT from '../assets/w6to10/bosses/drake-parts.json' with { type: 'json' };
 type C2 = CanvasRenderingContext2D; type Part = keyof typeof AT;
 export const DRAKE_SHEET = new URL('../assets/w6to10/bosses/drake-parts.webp', import.meta.url).href;
 const cuts = new Map<Part, HTMLCanvasElement>(); let im: HTMLImageElement | null = null, there = false;
+/** his throat runs down to his chest in one line: the plate below it was cut off straight where his chin once lay, and stood out as a flap when he stretched. Once, as the picture is cut out */
+function throat(k: HTMLCanvasElement) {
+  const c = k.getContext('2d'); if (!c) return; const line = () => { c.moveTo(111, 108); c.bezierCurveTo(116, 136, 132, 166, 172, 196); }; c.save(); c.globalCompositeOperation = 'destination-out'; c.beginPath(); line(); c.lineTo(k.width, 196); c.lineTo(k.width, 60); c.lineTo(125, 100); c.closePath(); c.fill(); c.restore();
+  c.strokeStyle = INK; c.lineWidth = 4.5; c.lineCap = 'round'; c.beginPath(); line(); c.stroke();
+}
 export function loadDrake(): boolean {
   if (im || typeof Image === 'undefined') return there; const img = (im = new Image());
-  trackAtlas(img, DRAKE_SHEET, () => { if (img.naturalWidth < 100) return; for (const n of Object.keys(AT) as Part[]) { const p = AT[n], c = document.createElement('canvas'); c.width = p.w; c.height = p.h; c.getContext('2d')?.drawImage(img, p.x, p.y, p.w, p.h, 0, 0, p.w, p.h); cuts.set(n, c); } there = true; }, () => { im = null; }, () => { im = null; there = false; cuts.clear(); });
+  trackAtlas(img, DRAKE_SHEET, () => { if (img.naturalWidth < 100) return; for (const n of Object.keys(AT) as Part[]) { const p = AT[n], c = document.createElement('canvas'); c.width = p.w; c.height = p.h; c.getContext('2d')?.drawImage(img, p.x, p.y, p.w, p.h, 0, 0, p.w, p.h); if (n === 'neck') throat(c); cuts.set(n, c); } there = true; }, () => { im = null; }, () => { im = null; there = false; cuts.clear(); });
   return there;
 }
 /** HIS ROOM (tools/art/magmadrake/room.py): what World 9 had painted already, Pokey's pot and the cup */
@@ -49,8 +54,6 @@ export function drakeBody(c: C2, p: DrakePose): boolean {
 export const HERO_SHEET = new URL('../assets/hero/hero-story.webp', import.meta.url).href; let im5: HTMLImageElement | null = null, there5 = false; const HK = 0.437;
 export function loadPokey(): boolean { if (!im5 && typeof Image !== 'undefined') { const g = (im5 = new Image()); trackAtlas(g, HERO_SHEET, () => { there5 = g.naturalWidth > 100; }, () => { im5 = null; }, () => { im5 = null; there5 = false; }); } return there5; }
 export function pokey(c: C2, name: 'cheer_c' | 'look_a' | 'look_down' | 'talk_a', x: number, y: number): boolean { if (!loadPokey() || !im5) return false; const f = STORY_FRAMES[name]; c.drawImage(im5, f.x, f.y, f.w, f.h, x - f.ax * HK, y - f.ay * HK, f.w * HK, f.h * HK); return true; }
-/** an arm that comes over the wall: his skin, light above and dark below, and three claws; its paw at (x, y), so long, turned */
-export function drakeArm(c: C2, x: number, y: number, long: number, a: number) { c.save(); c.translate(x, y); c.rotate(a); c.strokeStyle = INK; c.lineWidth = 3.2; c.lineJoin = 'round'; c.fillStyle = cachedLinearGradient(c, 0, -14, 0, 14, [[0, '#87968a'], [0.5, SKIN], [1, DARK]]); c.beginPath(); c.roundRect(0, -13, long, 26, 12); c.fill(); c.stroke(); c.fillStyle = '#d8d2bc'; for (const d of [-8, 1, 10]) { c.beginPath(); c.moveTo(3, d - 5); c.lineTo(-12, d + 1); c.lineTo(3, d + 5); c.closePath(); c.fill(); c.stroke(); } c.restore(); }
 /** the ground of World 9 over a block of the toy's gray, and its edge */
 export const GROUND_SHEET = new URL('../assets/ground/w9.webp', import.meta.url).href; let im3: HTMLImageElement | null = null, there3 = false;
 export function rock(c: C2, x0: number, y0: number, x1: number, y1: number, edge: 'top' | null = 'top'): boolean {

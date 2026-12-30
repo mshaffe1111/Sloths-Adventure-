@@ -31,7 +31,7 @@ export type TurnPart = 'mine' | 'his' | 'ours' | 'done';
 
 export class TurnRound implements GuardRound {
   readonly hurries = 0.4;
-  part: TurnPart = 'mine'; t = 0; idle = 0; /** what Pokey did for "mine" */ did: Deed | null = null; /** he does this now: so long (s), so big (a very small one: less) */ now: { deed: Deed; t: number; size: number; shows: boolean; wrong?: boolean } | null = null; laughs = 0; /** he got it wrong, and is proud (s) */ pleased = 0; /** since the last stone: so long (s); he did something; not what was asked, so often */ since = 0; private tried = false; private off = 0; /** he shakes his head (s) */ no = 0; private from = 0;
+  part: TurnPart = 'mine'; t = 0; idle = 0; /** what Pokey did for "mine" */ did: Deed | null = null; /** he does this now: so long (s), so big (a very small one: less) */ now: { deed: Deed; t: number; size: number; shows: boolean; wrong?: boolean; /** the coal was so high as he began (px): his head goes up to it */ up: number } | null = null; laughs = 0; /** he got it wrong, and is proud (s) */ pleased = 0; /** since the last stone: so long (s); he did something; not what was asked, so often */ since = 0; private tried = false; private off = 0; /** he shakes his head (s) */ no = 0; private from = 0;
   /** the coal: where it is, how high over the ground */ x: number; up = 0; hopping = -1; ht = 0; misses = 0; /** it goes through the wall (s; <0: no) */ through = -1; nudged = false; firm = 0; count = 0;
   private line: Array<{ deed: Deed; at: number }> = []; private hold: number = TURN.before; private swings = -1; private was = { air: false, duck: false, face: 0, run: 0, x: 0 }; private small = false; private leant = false; private struck: number | null = null;
   constructor(readonly one: WallRound, readonly need: number, readonly easy: boolean, /** so many stones stand as it begins */ readonly stands: number) { this.x = one.row.edge - TURN.lies; this.scene = new EndScene(one); }
@@ -43,7 +43,7 @@ export class TurnRound implements GuardRound {
   again() { this.one.sets(this.stands); Object.assign(this, { part: 'mine', t: 0, idle: 0, did: null, now: null, up: 0, hopping: -1, ht: 0, misses: 0, pleased: 0, since: 0, tried: false, off: 0, no: 0, through: -1, nudged: false, firm: 1, count: 0, line: [], hold: TURN.before, small: false, leant: false, struck: null, x: this.one.row.edge - TURN.lies }); }
   given() { while (this.count < this.need) this.stone(); this.part = 'done'; }
   private stone(tell?: GuardTell) { this.count++; this.since = 0; this.tried = false; this.off = 0; this.one.tops(); this.out.push('out'); tell?.got(1); }
-  private does(deed: Deed, size = 1, shows = false, wrong = false) { this.now = { deed, t: 0, size, shows, wrong }; this.out.push(deed === 'hop' ? 'leaps' : deed === 'duck' ? 'ducks' : 'copies'); }
+  private does(deed: Deed, size = 1, shows = false, wrong = false) { this.now = { deed, t: 0, size, shows, wrong, up: this.up }; this.out.push(deed === 'hop' ? 'leaps' : deed === 'duck' ? 'ducks' : 'copies'); }
   private next(p: TurnPart, tell: GuardTell) { this.part = p; this.t = 0; this.idle = 0; this.small = false; this.leant = false; this.nudged = false; this.line = []; if (p !== 'done') tell.cue(p); if (p === 'ours') { this.hold = TURN.before + 1.2; this.hopping = -1; } }
   /** what he does this step, of all that he copies */
   private deeds(h: GuardHim, dt: number): Deed[] {
