@@ -26,7 +26,7 @@ The frame is `src/game/guardian.ts`; its header says what it does and why. The g
 **Every step** (`GuardianCast.runs(host, g, dt)`, as W8-PITCH-2 named it, 12-29): for what only the host can do, and for what is heard between the events (the cat's landing, his purr).
 
 ## One base for all the bosses (12-29: six builders' hooks joined)
-Everything is off unless a row, a round or a cast asks for it, but the bubble (it comes out of the air at its full size) and the end card. Each has a test in `src/game/guardianHooks.test.ts` that was seen red with the hook dead (36 of 36).
+Everything is off unless a row, a round or a cast asks for it, but the bubble (it comes out of the air at its full size) and the end card. Each has a test in `src/game/guardianHooks.test.ts` that was seen red with the hook dead (38 of 38).
 
 | Hook | Where | Whose | What for |
 |---|---|---|---|
@@ -36,5 +36,10 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 | `help`, `cue(name, now)`, `told`, round `seam`, `brief`, `scene`, `fists`, `swings`/`blow`/`ducks` | tell, row, round, cast, him | ENG-W5F | help now; a word this moment; is it said; a turn of its own length; a short one for who knows it; an end he plays; his fist is his |
 | `cuts`, `lifts` | word, round | ENG-W5G | a word this moment, said in the row; rising air |
 | `drifts`; `won` and the card in the game (`GuardCard.tsx`, `GUARD.card`) | cast, row | DIRECT-64 | the country goes by; his own line over the last picture |
+| `FocusBox.holds` | `look` | DIRECT-64 | with still 'both': no flight moves the view |
 | `mouth().mid` | cast | ENG-W6LIGHTS | the bubble beside its tail |
 | hands: `pull`, `ducks`, `holds` | `GuardDoes`, guardianPlay, guardplay.mjs | ENG-W6BASKET, ENG-W5F, ENG-W5G | |
+
+**His line is said once** (DIRECT-64, the lead 12-29): a row with `won` has it on the card; storyBosses.ts then says `won: ''`, and the talk after it has his name alone. `guardianFaults` says so where it is forgotten.
+
+**THE COLLAR STAYS ON** (the lead, 12-30): a guardian who is freed keeps his collar. It never falls, cracks or opens: World 10 shows how all of them do, and that must stay the first time. Where a cast paints its glow: it goes out as he is freed, and comes back faintly in the last picture.
