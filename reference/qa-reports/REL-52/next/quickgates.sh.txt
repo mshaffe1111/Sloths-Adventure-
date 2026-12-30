@@ -4,7 +4,7 @@ cd "$1" || exit 1; bad=0
 ask() { local n="$1"; shift; local t=$SECONDS; "$@" > /tmp/qg.out 2>&1; local r=$?; echo "$([ $r = 0 ] && echo PASS || echo "RED ($r)")  $n  $((SECONDS-t)) s  $(tail -1 /tmp/qg.out | cut -c1-110)"; [ $r = 0 ] || { bad=1; grep -E "✗|^not ok|error" /tmp/qg.out | head -5 | cut -c1-220; }; }
 ask tsc npx tsc --noEmit -p .
 ask art node tools/perf/artcheck.mjs
-ask build env BASE_PATH=/Sloths-Adventure-/ npx vite build
+ask build env RECORD=1 BASE_PATH=/Sloths-Adventure-/ npx vite build
 ask chunks node tools/perf/chunkcheck.mjs
 ask known node tools/perf/knowncheck.mjs
 ask generality npx tsx tools/engine/generalitycheck.ts
