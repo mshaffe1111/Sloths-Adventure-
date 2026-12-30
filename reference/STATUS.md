@@ -25,6 +25,15 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**5:30 PM, Wed 12-30, lane look.**
+- **0.10.30: PR 107 OPEN since 5:26 PM** (run 52804814550 green, 37 of 37, on 55f250b7e4; file sum right). Matt told, with the link and "Create a merge commit". A watcher waits for his merge (script mw.sh). After it: deploy, APK in the chat with the version in its name, test link; then REL-52 pushes f0f7c66c3f to release-0.10.20.
+- **0.10.31 frozen: f0f7c66c3fc2e5a3fc9520f8bba84c5425e1c4d8**; run 52848805617: 16 green, 19 running, 2 waiting, no red. Its own list WHOLE: 1,542 of 1,542, 12,151 tests, 2 reds explained (papers cured; buildcheck was the machine: processor time 55.6 / 56.3 ms); REL-52's 134 files on 9ad51c7c10: 134, 0 red. File ready but for the run, my last 9-9 play on 9ad51c7c10 (running after the eagle) and the merge commit. Needs Matt's "push" = also his OK on the 34 stories and Pokey's lines. After midnight: the date first.
+- **0.10.32 (ENG-W6MUD, t-eng-w6mud): 115fcd68cc8e6759af39a6b1981ddf0990dba1b5** = joins 1 and 2, tree 28 (PLAYED: child 181 s, sloppy 196 s, YES), 7-3's shins, 5-6's hot tea. Long walk of 264 files, answer about 6:45 PM. Guardians only on the lead's word.
+- **Guardians:** 2-10 fight YES (f1b1480be6), last picture open. 4-10 real cdc99b71373b9192d5e8d2dcea33c4ac6318495b, the lead plays it now, DIRECT-63 reads it cold; all its lines YES. 5-10 read cold: YES after the cup that goes through Pokey; four more cups, one moment of three; hash 7:15 PM; ART-W6's Queen 6423528e692dea81fe8a6d27f259f1d5957b2ae1 seen, good. 3-10 to play next. S-1 6:15, 9-10 6:30, 1-10 8:00. 6-10 waits for Matt.
+- **Started 5:26 PM on f0f7c66c3f:** ENG-W5D the whole game's quicker touch (plan first); ENG-W6LEAF the dead kits of Worlds 6 to 8.
+- **ENG-W9HEAT:** 9-1's edge done, 2b6542f8d153a42dda8af6df1ad2e218b2ef656f (380 places of 30 px at most, nothing in other worlds); 9-5's lump 7:00 PM. **ENG-STEPFOOT:** measures only whether a hop on a moving tray should go with it (World 5); no build before the lead's word.
+- **Matt's pages** since 5:05 PM: 9-5 w95q, 9-6 w96q, 9-7 w97q, 9-9 w99q (all from 9ad51c7c10).
+
 **4:56 PM, Wed 12-30, lane look.**
 - **0.10.30 (55f250b7e4): GitHub moves since 4:33 PM**, 21 green, 16 running, no red at 4:54. End about 5:25; then the PR at once, from REL-52's finished file (sum compared). REL-52's own list: 1,149 of 1,501, 0 red, stopped as GitHub began.
 - **0.10.31 frozen anew: 9ad51c7c1053e167b6798b744375772b9276d3f8** (one line against 2346e69546: 1-9 on Easy asked 12 petals, 21 again; and three times in papers). Parts on 2346e69546: 0 (cured red), 2 (193) and 8 (191) GREEN; 1, 3 to 7 running. REL-52 runs the 134 files that feel the difference. Cameras 424 of 424 the same, lock right, 1-9 Normal the same.
