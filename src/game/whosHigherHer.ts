@@ -17,12 +17,12 @@ const OWN = {};
 const ease = (u: number) => { const k = Math.max(0, Math.min(1, u)); return k * k * (3 - 2 * k); };
 
 /** how bright the stone on her collar is, 0..1: it burns all through the fight; down on the ground, freed, it goes out; and in the last picture it is there again, faintly (the lead, 12-30: the collar itself stays on, World 10 shows how they fall) */
-export const collarLight = (S: Pick<Sky, 'mode' | 't'>): number => (S.mode !== 'down' ? 1 : Math.max(1 - ease((S.t - 1.2) / 0.9), 0.38 * ease((S.t - PACT) / 1.4)));
+export const collarLight = (S: Pick<Sky, 'mode' | 't'>): number => (S.mode !== 'down' ? 1 : Math.max(1 - ease((S.t - 1.6) / 0.9), 0.3 * ease((S.t - PACT) / 1.2)));
 /** so long after the egg is caught the light is back (s) */
-export const PACT = 8.6;
+export const PACT = 10.6;
 function stone(c: G, on: number) {
   c.save(); c.translate((150 - 133) * K * 2, (257 - 219) * K * 2); c.globalAlpha = 0.85 * on; c.beginPath(); c.arc(0, 0, 17, 0, 7); fillAt(c, glow(c, 2, 0.05, [[0, 'rgba(255,96,84,1)'], [0.35, 'rgba(255,72,72,.5)'], [1, 'rgba(255,60,70,0)']]), 0, 0, 17); c.globalAlpha = 1;
-  const m = (a: number, b: number) => Math.round(a + (b - a) * on); c.fillStyle = `rgb(${m(74, 255)},${m(64, 104)},${m(80, 82)})`; c.strokeStyle = INK; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, -7); c.lineTo(5.2, 0); c.lineTo(0, 7); c.lineTo(-5.2, 0); c.closePath(); c.fill(); c.stroke(); c.fillStyle = `rgba(255,255,255,${(0.25 + 0.45 * on).toFixed(2)})`; c.beginPath(); c.arc(-1.4, -2.2, 1.3, 0, 7); c.fill(); c.restore();
+  const m = (a: number, b: number) => Math.round(a + (b - a) * on); c.fillStyle = `rgb(${m(78, 255)},${m(82, 104)},${m(94, 82)})`; c.strokeStyle = INK; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, -7); c.lineTo(5.2, 0); c.lineTo(0, 7); c.lineTo(-5.2, 0); c.closePath(); c.fill(); c.stroke(); c.fillStyle = `rgba(255,255,255,${(0.25 + 0.45 * on).toFixed(2)})`; c.beginPath(); c.arc(-1.4, -2.2, 1.3, 0, 7); c.fill(); c.restore();
 }
 /** what she does just now: her wings (0 level, + down, - up), how stiff, her body's tilt, her head's, her face */
 export interface Pose { near: number; far: number; /** how wide they are held (1: as cut) */ wide: number; /** how much of their height is left: on the ground they lie on it, feathers and all (cut off at the stone they ended in one straight line, ART-W6 12-30) */ flat: number; tilt: number; head: number; crest: number; /** 0 as painted, 1 wide open */ eye: number; /** half shut, 0..1 */ lid: number; blush: number; shut: boolean; /** her head turned right round, 0..1 */ round: number; /** where she looks (px) */ look: { x: number; y: number } }
@@ -42,7 +42,7 @@ export function poseOf(S: Sky, t: number): Pose {
   else if (m === 'down') { const k = ease(S.t * 0.7); P.far = 0.74 * k + (1 - k) * beat(14, 0.4); P.near = 0.42 * k + (1 - k) * beat(14, 0.4); P.wide = 0.8 - 0.06 * k; P.flat = 1 - 0.4 * k; P.tilt = -0.1 * k; P.head = 0.1 - 0.14 * k; P.crest = 0.85; P.eye = 1; P.lid = 0.34; P.shut = S.t > 2.2; P.blush = 0.55; P.look = { x: 4, y: 3 }; }
   else if (S.tired) { both(beat(15, 0.5, 0.05)); P.tilt = -0.16; P.head = 0.2 + 0.05 * Math.sin(t * 6); P.crest = 0.75; P.eye = 1; P.lid = 0.45 + 0.1 * Math.sin(t * 6); P.look = { x: 2, y: 4 }; }
   else if (covers) { both(beat(9, 0.05, -0.02)); P.wide = 0.95; }
-  if (S.round === 2 && m !== 'down') { P.eye = 1; P.look = { x: 5, y: S.egg.mode === 'nest' || S.egg.mode === 'rolls' ? -5 : 3 }; P.crest = 0; }
+  if (S.round === 2 && m !== 'down') { P.eye = 1; P.look = { x: 5, y: S.egg.mode === 'nest' || S.egg.mode === 'rolls' || S.egg.mode === 'dances' ? -5 : 3 }; P.crest = 0; }
   return P;
 }
 export function drawHer(c: G, S: Sky, t: number) {
@@ -53,7 +53,7 @@ export function drawHer(c: G, S: Sky, t: number) {
   c.rotate(P.tilt); wing('far', 12, 7, P.far, -1); body(); stone(c, collarLight(S));
   // (her head about its own middle: only so does it turn round on her neck; and then it is before her wing)
   const near = () => wing('wing', -2, 11, P.near, 1); if (P.round > 0.4) near();
-  c.save(); c.translate(24 - 10 * P.round, 23 - 9 * P.round); c.rotate(P.head); const f = 1 - 2 * P.round, mid = 17; c.translate(mid, 0); c.scale(Math.abs(f) < 0.14 ? 0.14 : f, 1); c.translate(-mid, 0);
+  c.save(); c.translate(24 - 10 * P.round, 23 - 9 * P.round); c.rotate(P.head); const f = 1 - 2 * P.round, mid = 17; c.translate(mid, 0); c.scale(Math.abs(f) < 0.6 ? (f < 0 ? -0.6 : 0.6) : f, 1) /* (never a thin strip: it jumps over to the other side in one step) */; c.translate(-mid, 0);
   c.save(); c.translate(1, -21); c.rotate(-1.05 * P.crest); put(c, im, 'crest', HEAD * (1 - 0.12 * P.crest)); c.restore(); put(c, im, P.shut ? 'shut' : 'head', HEAD); face(c, P); c.restore();
   if (P.round <= 0.4) near(); c.restore();
 }

@@ -106,6 +106,13 @@ test("what Pokey says of its own goes from the page's queue as it goes from here
   cue('one'); run(0.5); assert.deepEqual(log, ['+One long thought of his own, all of it.']); (t.q.g as unknown as { goes(i: number, how: string): void }).goes(1, 'stays'); run(0.2); assert.deepEqual(log.slice(1), ['-One long thought of his own, all of it.']);
   for (let i = 0; i < 400 && t.q.g.part !== 'plays'; i++) t.sim.frame({}); t.R[1].does = (g) => g.cue('two'); run(6); assert.deepEqual(log.slice(2), ['+Two.', '-Two.']);
 });
+test('one that has run out here by itself is left on the page to be read, for Dot flies in first; what is for this very moment clears it at once (the real 4-10, ENG-W5G, 12-30)', () => {
+  for (const cuts of [false, true]) {
+    const t = real(), log: Array<[string, number]> = [], h = t.e.pieceHost as unknown as { says?: (s: string) => void; passTip?: (s: string) => void }; let k = 0; Object.assign(h, { says: () => void log.push(['+', k]), passTip: () => void log.push(['-', k]) });
+    (t.q.g.row as { words: GuardianRow['words'] }).words = [{ when: 'cue', cue: 'one', who: 'Dot', text: 'Her wind! Open your leaf!' }, { when: 'cue', cue: 'now', text: 'Excuse me.', cuts: true }]; t.plays(); t.R[0].does = (g) => g.cue('one'); let out = 0; for (; k < 300; k++) { t.sim.frame({}); if (!out && log.length && !t.q.g.word) out = k; if (cuts && out && k === out + 10) t.R[0].does = (g) => g.cue('now'); }
+    assert.deepEqual(log.map(([q]) => q), ['+', '-']); const after = (log[1][1] - out) / 30; assert.ok(cuts ? after < 0.5 : after > 2.5 && after < 3.5, `${cuts}: ${after}`);
+  }
+});
 test("a guardian's help by Dot or Pokey goes to the page as help: asked for again it is no repeat there; any other word of theirs is (W8-PITCH-2, 12-30: the second and third time were never seen)", () => {
   const t = real(), sent: unknown[][] = [], h = t.e.pieceHost as unknown as { says?: (...a: unknown[]) => void }; h.says = (...a) => void sent.push(a);
   (t.q.g.row as { words: GuardianRow['words'] }).words = [{ when: 'help', who: 'Pokey', text: 'Like so.' }, { when: 'cue', cue: 'one', who: 'Pokey', text: 'Hm.' }]; t.plays(); t.R[0].does = (g) => { g.help(); g.cue('one'); }; for (let i = 0; i < 200; i++) t.sim.frame({}); assert.deepEqual(sent, [['Like so.', 'Pokey', true], ['Hm.', 'Pokey']]);

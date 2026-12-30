@@ -1,6 +1,6 @@
 /**
  * eagleBoot — 4-10 ANEW FOR THE DRAW CHECK (ENG-W5G): the check only sets him down, and there no wind blows yet. With this it is round two at its fullest: two winds, all three chimes, one ringing, her shadow on the ground, she over him, the nest:
- * PERF_BOOT=/tools/engine/eagleBoot.ts PERF_SPOT_AT=$(npx tsx tools/engine/eagleBoot.ts) DRAWCHECK_SCENARIOS=8-77 node tools/perf/drawcheck.mjs
+ * PERF_BOOT=/tools/engine/eagleBoot.ts PERF_SPOT_AT=$(npx tsx tools/engine/eagleBoot.ts) DRAWCHECK_SCENARIOS=4-77 node tools/perf/drawcheck.mjs
  */
 import type { Sky } from '../../src/game/whosHigher.ts';
 interface Piece { g?: { part: string; rounds: Array<{ S?: Sky }> } }

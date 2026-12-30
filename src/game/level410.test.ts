@@ -42,7 +42,7 @@ test('the level the map opens is the top of her spire, on both settings: no guar
 });
 test('her line is said once: on the card; what she says on the ground, the talk after it goes on with', () => {
   assert.equal(EAGLE_ROW.won, 'COME UP ANY TIME.'); assert.equal(BOSS_STORIES[4].won, ''); const end = EAGLE_ROW.words.filter((w) => w.when === 'end').map((w) => w.text), after = BOSS_STORIES[4].defeat.map((q) => q.text);
-  assert.deepEqual(end, ['Enough. I am on the ground.', '...Mama?', 'She means you.']); assert.ok(after[0].startsWith('I am never on the ground.')); assert.ok(!after.some((t) => end.includes(t)));
+  assert.deepEqual(end, ['Fine. I am on the ground. Happy?', '...Mama?', "I'm not your mama. ...Am I?", 'She means you.']); assert.ok(after[0].startsWith('I am never on the ground.')); assert.ok(!after.some((t) => end.includes(t)));
 });
 test('in the real engine it opens in round one, and she speaks', () => {
   const r = new RealPlay('4-10', 1), q = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.filter((k) => k.kind === 'guardian') as unknown as GuardianPiece[];
