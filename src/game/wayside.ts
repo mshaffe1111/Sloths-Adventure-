@@ -306,7 +306,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
       // (4: none. 9-4 is hand-made, direct/level94.ts: nobody there says "Visitor" now, and Dot speaks only to who is lost, WORDS_94)
       // (5: none. 9-5 is hand-made, direct/level95.ts, and says its own lines itself)
       // (on the last floor but one, before anybody is near: half way it hid the cat on his shelf, DIRECT-53, 12-30; mudCoat.test.ts holds the place there)
-      6: dot({ x0: 13290, x1: 13500, y0: 818, y1: 818 }, 'I\'m not touching the pouch. Look. Hands off. Wings off. I\'m a bird.'),
+      6: dot({ x0: 14070, x1: 14280, y0: 818, y1: 818 }, 'I\'m not touching the pouch. Look. Hands off. Wings off. I\'m a bird.'),
       // (7: none. 9-7 is hand-made, direct/level97.ts, and says its own lines itself: Dot's "Sit straight" too)
       // (8, Pell's Thread: nobody says a word in it, direct/level98.ts)
       9: talk(
