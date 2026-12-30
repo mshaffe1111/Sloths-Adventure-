@@ -1,13 +1,24 @@
-# The base of 0.10.30: World 9's one tree (12-28, 5:08 PM ET)
+# The base of 0.10.30: World 9's one tree (12-29, 1:07 PM ET)
 
 **It is this branch, release-0.10.20.** In it: main 4b212821e69bde67614bc859b47349aa5072edbd (0.10.29), the rock's edge (ENG-BOTS2), 9-4 and 9-8 in their real places, 9-1 and 9-3 as toys till they are handed over. A lane that wants to try itself on it: `git fetch origin release-0.10.20 && git merge -m "World 9's one tree [skip ci]" FETCH_HEAD`; nobody has to, REL-52 joins.
 
+**State, 12-29, 1:07 PM.** In the base, played by the lead: 9-1, 9-2, 9-3. On the CANDIDATE (`w9cand3.bundle`, 8ae0a606290f475dd62581fcb722000a8146cb34): the base + 9-8 + 9-4's last commit, all five in their places. It goes into the base on the lead's GO.
+
 | Level | Lane | Inside | State |
 |---|---|---|---|
-| 9-1 | t-eng-w6leaf | 5054edd07c3ef5495d664df9b6bede0067ef0c89 | toy; what it owes is below |
-| 9-3 | t-eng-w9fire | 3594f9e271ec278eae117f978fc694d95fb8a5a8 | toy; what it owes is below |
-| 9-4 | t-eng-w9fire | the same, with their join patch | in its place; its newest comes with 9-3's last hash |
-| 9-8 | t-eng-w5d | 54336bcc9cc922f70073945b969f3237205aefa4 | in its place; its layout is being changed, taken again at the lead's hash |
+| 9-1 | t-eng-w6leaf | 5f5e9ef73b2e4ee77447b47bbcac7deb5d4114c6 | IN THE BASE, played |
+| 9-2 | t-eng-w5g | 78528b7a22 + c413d8ff20 + b93b5bb0739ebbf3933afc76725dcd222c20d188 (two commits, not the branch: it carries 4-10) | IN THE BASE, played |
+| 9-3 | t-eng-w9fire | e58e2858983b8071005dc1a18c767fddf707e1a0 | IN THE BASE, played |
+| 9-4 | t-eng-w9fire | base: what came with 9-3; candidate: b73fdb4b3c3158c3d7acf986aa5d04960de5382d + Dot's third line | waits for READ-1's word |
+| 9-8 | t-eng-w5d | base: the old one (can freeze); candidate: 55663c2aac8f9803572b0f653699c1dedea8ccc4, its twelve files the lane's byte for byte | waits for READ-2 and the lead. NEVER the branch's tip (the whole game's touch change) |
+
+**To stand on the candidate** (no branch of its own: this session pushes to release-0.10.20 only):
+
+    git fetch origin release-0.10.20 t-eng-w5d t-eng-w9fire
+    git show origin/release-0.10.20:reference/qa-reports/REL-52/w9base/w9cand3.bundle > /tmp/c.bundle
+    git fetch /tmp/c.bundle w9cand3 && git worktree add --detach /tmp/cand FETCH_HEAD
+
+**Checked on the candidates today:** the lock (only the five differ from 0.10.29); draw check of all five both ways up; the same thumbs over the 97 other levels, 388 runs, 23,128 s, 0 differ; nothing hidden behind a comment; picture lists; every sheet a level draws is asked for before its title card goes. The whole list, 1,501 files, runs on the first candidate at DIRECT-61, DIRECT-63 and ENG-W5JOIN (`whole/cand-1..3.txt`). Below this line: how it was on 12-28.
 
 **The vine change is IN since 12-28, 2:29 PM ET** (ENG-W5D's 3d1076148: between two vines the nearer one, or the one he faces; for the whole game; the lead's yes). Played by touch in 1-4, 1-10, 3-7 and 10-2, before and now, 80 flicks (t-eng-w5d dc26a42756675efae347eab136ac1950f652e1be, REPORT.md 12-28): only 1-4 takes another vine, the one he faces. On this base, with it: 1-1's recorded plays 9 of 9 (all replay), vineFeel, vineField, vinePair, vineSnake, ropeCatch, camRepick, w5Lips, levels, mossSlide and the tower and picture tests, no red. READ-2's find on 9-8 is closed with it.
 
