@@ -10,7 +10,7 @@ Rules those tests held moved to a guardian who is still fought (the crash into t
 ## What only the real game showed
 1. The level's walls close at the exit, and it stood beside the start: Pokey was held fast. It stands at the far end now (test).
 2. The frame keeps every line down but its own words. Six of Dot's hints went past it: the toy page showed them, the game never did. They are words of the row now, called by name (`FerryRule.cues`), and level210.test.ts forbids the old way.
-3. ENG-W6HERD's 3-10 came into my branch with an older base and is out again here. When 3-10 is joined, look that its own files are there: git may take this branch's "gone" for the newer word.
+3. JOIN THE ONE CLEAN COMMIT, NEVER THE BRANCH t-direct-64. The branch once held 3-10's files from an older base and took them out again: joined before 3-10, git drops 3-10's page without a word and calls ten more of its files deleted (tried, 12-30). The clean commit has 2-10 alone, straight on 20061a4507; with it all of them stay.
 
 ## Files of his own
 | File | What |
