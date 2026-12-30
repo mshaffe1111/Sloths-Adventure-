@@ -93,14 +93,17 @@ export const BOSS_STORIES: Record<number, BossStory> = {
       { speaker: 'Sky Sovereign', text: 'The cat says you outwaited him. Cats lie.' },
     ],
     defeat: [
-      { speaker: 'Sky Sovereign', text: 'Enough. I am on the ground. I am never on the ground. The owls will be talking about this for a year.' },
+      { speaker: 'Sky Sovereign', text: 'I am never on the ground. The owls will be talking about this for a year.' },
       { speaker: 'Pokey', text: 'I won\'t tell anybody.' },
       { speaker: 'Dot', text: 'I\'m telling everybody.', sting: 'laugh' },
       { speaker: 'Sky Sovereign', text: 'The cat did not lie, then. The cliff is yours. I am relieved, if you must know. Do not repeat that. And I did not cut your ledge. I will not have it said that I did.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I know. I heard who did.' },
       { speaker: 'Sky Sovereign', text: 'Good. Watch the next collar. The General\'s hand is on every one of them, and it does not ask.', boss: 'calm' },
     ],
-    tip: 'Sky Sovereign dives from above. Dodge sideways, then punch her as she pulls out of the dive.',
+    // (her own line stands on the card at the end of the level: COME UP ANY TIME., direct/level410.ts)
+    won: '',
+    scene: { title: 'Who\'s Higher?', hint: 'Meet the guardian of World 4.' },
+    tip: 'Below her she dives at you. Above her she can do nothing. Ride her wind up.',
   },
   5: {
     intro: [
