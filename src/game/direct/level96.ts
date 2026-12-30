@@ -44,6 +44,8 @@ export const PLACES: readonly Place[] = [
   { name: 'upstairs', w: 900, flag: 205, mud: [], hot: [[290, 640]], who: [{ x: BIG + 2, who: 'big', tail: true }, { x: 390, who: 'small', left: true }, { x: wall(900), who: 'big', left: true }], petals: [[390, 195], [620, 60]] },
   { name: 'for somebody else', w: 860, mud: [230], hot: [[320, 490]], who: [{ x: wall(860), who: 'big', gives: 582, lifts: true, left: true }], petals: [[400, 60]] },
   { name: 'the third one', w: 1040, rise: PILED, mud: [230], hot: [[385, 690]], who: [{ x: 540, who: 'small', left: true, pile: true }, { x: 790, who: 'small', left: true, pile: true }], petals: [[540, 195], [790, 195]] },
+  // (the mud lies behind him: past him, and he comes after it. The sure hand was home in 119.6 s: the lead, 12-30: one small thing more to do)
+  { name: 'behind him', w: 780, mud: [575], hot: [[390, 490]], who: [{ x: 300, who: 'big', left: true, follows: [290, wall(780)], goes: true }], petals: [[440, 60], [690, 60]] },
   { name: 'for him', w: 980, heart: 145, mud: [230], hot: [[330, 610]], who: [{ x: 540, who: 'small', left: true }, { x: wall(980), who: 'big', gives: 690, lifts: true, left: true }], petals: [[540, 195]] },
   { name: 'all of it', w: 1740, mud: [230, 870], hot: [[320, 740], [1300, 1410]], who: [{ x: 540, who: 'small', left: true }, { x: 1230, who: 'big', gives: 1010, follows: [1155, wall(1740)], left: true }], petals: [[540, 195], [1010, 195], [1355, 60], [1560, 60]] },
 ];
