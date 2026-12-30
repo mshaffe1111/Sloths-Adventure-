@@ -667,7 +667,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.7.hurt0", "", "wayside", "story", "He tells the ruins \"I'm fine.\" Nobody argues. Flicker blinks.", "He tells the ruins \"I'm fine.\" Nobody argues. Flicker blinks.", null, null, null],
   ["way.7.hurt1", "", "wayside", "story", "A stone face watched him fall. It has seen slower.", "A stone face watched him fall. It has seen slower.", null, null, null],
   ["way.7.hurt2", "", "wayside", "story", "Don't tell Dot. She'd have so much to say about it. Tell her anyway.", "Don't tell Dot. She'd have so much to say. Tell her anyway.", null, null, null],
-  ["way.7.hurt3", "", "wayside", "story", "Dot would know what to say. I don't. Are you all right?", "Dot would know what to say. I don't. Are you all right?", null, null, null],
+  ["way.7.hurt3", "", "wayside", "story", "Dot would know what to say. The ruins don't. He gets up.", "Dot would know what to say. The ruins don't. He gets up.", null, null, null],
   ["way.7-2", "7-2", "wayside", "story", "Flowers push up between the old stones, thin and stubborn. He tells the buds to take their time.", "Flowers grow between the stones. He tells them to take their time.", null, null, null],
   ["way.7-6", "7-6", "wayside", "story", "Flicker's quiet. When I say Meeca's name, his light goes funny.", "Flicker's quiet. When I say Meeca's name, his light goes funny.", null, null, null],
   ["way.8.hurt0", "", "wayside", "story", "Ow. Oh, that was you. I'm so used to it being me.", "Ow, oh, that was you, I'm so used to it being me.", null, null, null],
