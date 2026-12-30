@@ -166,7 +166,7 @@ stone goes red as a whole and gets brighter until it sinks; take the floor line 
 
 **Limits:** not cold; a small program played the hands; no speed, no sound, no phone. How a bright phone screen shows the dark stones I can't say.
 
-## The stones again (455cae711), Wed 12-30, 1:05 to 1:20 PM ET
+## The stones again (455cae711), Wed 12-30, 1:03 to 1:08 PM ET
 
 **YES, NOW I CAN READ THEM, both ways up. For me 9-10 may go on.** Picture: `stones2.jpg` (nothing; lit; red; sunk), against `stones.jpg` before.
 
@@ -176,7 +176,7 @@ The same measurement, same patch of stone, upright, average brightness of 255:
 |---|---|---|
 | nothing | 62 | 61 |
 | lit, as the coal arrives | 66 | **128** |
-| red | 100, only the cracks | 84 to 87, but the whole stone red (149/58/46) |
+| red | 104 falling to 87, only the cracks | 84 to 87, but the whole stone red (149/58/46) |
 
 - **Lit:** at once, out of the corner of the eye, from the moment Drake opens his mouth, and under Pokey's own feet too (5 of 5 dangerous coals).
 - **Red:** no mistaking it for gold or for black.
