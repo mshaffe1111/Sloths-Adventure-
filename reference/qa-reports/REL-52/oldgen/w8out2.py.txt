@@ -1,0 +1,23 @@
+import re
+exec(open('/tmp/claude-0/s/814435744300/scratchpad/w8out.py').read().split("g='src/game/gen2/game.ts'")[0])
+sub('src/game/engine.ts',"    // (World 8's bat roosts hang in front of the roost tree's hollows: after the hides)\n    if (this.proto?.watch && this.currentStage.config.worldIndex === 8) this.drawRoosts(ctx);\n","")
+b='src/game/batArt.ts'
+s=rd(b); i=s.index('/**'); j=s.index(' */\n',i)+4
+s=s[:i]+"""/**
+ * batArt — fruit bats, from the fruitbat sheets (fruitbatAnimData.ts): one hanging or fluttering (the friends' parade, friendsArt.ts; a
+ * bat who wants something, wantArt.ts), one on the flying cycle (drawn at half its size, a faint glow on its eye, a small code touch;
+ * World 8's watcher flies its pass as one, engine.ts), and a sleeper's slow "z". Everything draws false while its sheet loads.
+ * (World 8's painted roosts, their hides and seed pods went with its old generator, 12-28.)
+ */
+"""+s[j:]
+wr(b,s)
+sub(b,"FRUITBAT_SEQ, W8C, W8C_URL, W8ROOST, W8ROOST_URL } from","FRUITBAT_SEQ } from"); sub(b,"import { W8ROOST_B, W8ROOST_B_URL } from './w8DecorData.ts';\n","")
+cut(b,r"const BRANCH = make.*?const DRESS = [^\n]*\n")
+cut(b,r"/\*\* the roost branch over the stretch's ground, how far apart.*?\n")
+cut(b,r"export const ROOST = \{[^\n]*\n")
+cut(b,r"const hash01 = .*?\n\};\n\n"); cut(b,r"/\*\* start loading the sheets \(a World 8 stage with roosts.*?every\(Boolean\);\n\n")
+cut(b,r"/\*\*\n \* One roost over \(x, ground y\).*?\n\}\n\n")
+cut(b,r"/\*\* the roost branch's walkable top.*?(?=/\*\*\n \*|/\*\* the watcher's|/\*\*[^\n]*\n(?:[^\n]*\n)*?export function drawBatSweep)")
+cut(b,r"/\*\*\n \* A roost stretch's hiding place.*?\n\}\n\n")
+z='src/game/puzzlePlay.ts'
+sub(z,"import { drawSeedPile, drawSeedPod } from './batArt.ts';\n",""); cut(z,r"[^\n]*drawSeedPod\(ctx[^\n]*\n"); cut(z,r"[^\n]*drawSeedPile\(ctx[^\n]*\n")

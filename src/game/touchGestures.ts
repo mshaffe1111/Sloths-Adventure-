@@ -27,6 +27,8 @@
  * Pure logic: times are passed in, outputs go to a sink. The unit tests drive it with scripted fingers.
  */
 
+import { BranchThumb, type BranchSide, type BranchWay } from './branchThumb.ts'; // [ENG-W9FIRE]
+import { PULL, PullThumb } from './pullThumb.ts'; // [ENG-W9FIRE]
 import type { ThumbReader } from './thumbs.ts';
 
 export interface GestureSink {
@@ -46,6 +48,10 @@ export interface GestureSink {
   mega(): void;
   /** hold climbing up (-1), down (1) or stop (0) on a vine or trunk, with no jump and no duck (refined controls) */
   climb?(dir: -1 | 0 | 1): void;
+  /** [ENG-W9FIRE] over a branch, or under it (branchThumb.ts) */
+  branch?(way: BranchWay): void;
+  /** [ENG-W9FIRE] a thumb pulled down where down is as quick as up (pullThumb.ts): he ducks, and gets up by himself */
+  pull?(home?: boolean): void;
   /** what a touch just did, and where the finger is (the mark on screen, touchMarks.ts; and a buzz where the phone gives one) */
   feedback(kind: 'jump' | 'duck' | 'punch' | 'kick' | 'mega', x?: number, y?: number): void;
 }
@@ -287,6 +293,8 @@ export const TUNING = {
   sideMs: 80,
   /** … and, while he climbs, one that went this far across in its last moments (px in 150 ms): a thumb held up or down leans slowly, one that pushes goes */
   sideGoPx: 12,
+  /** a thumb that landed so lately (ms) and goes to the side means it (between vines side by side) */
+  freshMs: 700,
   /** a standing flick leaning this far off straight up (degrees) carries him that way at LEAN_SPEED of a run (Matt, CT-27) */
   slantDeg: 35,
   /** a straight flick up on a vine climbs on this long after its finger lifts (ms): about 55 px, a flick's worth (CT-5) */
@@ -352,8 +360,20 @@ export interface GestureEnv {
    * flick up and over still lets go, as off a trunk
    */
   onNet?(): boolean;
+  /** [ENG-W9FIRE] he is on a branch a tap flips him on: on which side, or going to which (branchThumb.ts); null: on none */
+  branch?(): BranchSide | null;
+  /** [ENG-W9FIRE] nothing comes at him on that side: a thumb that only lies there may be about to steer, and turns him no sooner than it lifts */
+  calm?(): boolean;
+  /** ... or one glows or comes that will be at him in a while: a press now is about it, however long it is held */
+  comes?(): boolean;
+  /** where a pull ducks him: a high one is on its way to him */
+  ducks?(): boolean;
+  /** [ENG-W9FIRE] he is where a pull down is as quick as a flick up (pullThumb.ts) */
+  pulls?(): boolean;
   /** he holds a wall of a hall he dug (dugHall.ts): the way on lies round its foot and along its roof as often as up it, so a plain push sideways counts (sidePush) */
   onDug?(): boolean;
+  /** he climbs one of several vines side by side: a plain push takes the next in his other hand, so there too it is told by its way (sidePush); only a quick one was, and of a child's calm pushes six in ten did nothing (ENG-W5D, 12-29) */
+  onField?(): boolean;
   /** who owns the thumbs now (thumbs.ts), or null: while somebody does, every finger is its and nothing here is said */
   thumbs?(): ThumbReader | null;
   /**
@@ -546,7 +566,29 @@ export class TouchGestures {
   }
   /** a straight flick on a vine or trunk climbs until this time (ms; Infinity while its finger is down): CT-5 */
   private flickClimbUntil = NaN;
+  /** [ENG-W9FIRE] */
+  private readonly bt = new BranchThumb();
+  private side(): BranchSide | null { return this.env?.branch?.() ?? null; }
+  private says(way: BranchWay | null): boolean { if (way) this.sink.branch?.(way); return !!way; }
+  /** a finger lies on the glass whose tap or swipe may yet come (a fire that is at him then waits a moment: firePiece.ts) */
+  presses(t: number): boolean { return this.bt.presses(t); }
+  private readonly pt = new PullThumb();
+  /** so far up is a flick (px); where a pull down is quick, a short quick one up is one too */
+  private jumpPx(): number { return this.env?.pulls?.() ? Math.min(PULL.hop, TUNING.groundJumpPx) : TUNING.groundJumpPx; }
+  private upSpeed(): number { return this.env?.pulls?.() ? Math.min(PULL.upSpeed, TUNING.riseSpeed) : TUNING.riseSpeed; }
+  /** a finger lies where it pulled him down to (pullThumb.ts) */
+  pullHeld(): boolean { return this.pt.holds(); }
+  /** ... or one is on its way down that may yet be a pull */
+  pullBegins(t: number): boolean { return !!this.env?.pulls?.() && this.pt.begins(t); }
+  /** a finger has pulled him down: that is all it said. It is no tap and holds no mega; a lone one may steer from there, and any may flick up */
+  private pulled(f: Finger, home: boolean) {
+    f.megaDone = true; if (f.jabT !== undefined) { f.jabT = -1e9; this.sink.punchCancel?.(); }
+    if (f.role === 'pending' && !this.mover()) { f.role = 'mover'; f.ax = f.x; f.ay = f.y0; }
+    if (!home) this.sink.feedback('duck', f.x, f.y); this.sink.pull?.(home);
+  }
   private fireJump(f: Finger, air: boolean, lean: -1 | 0 | 1 = 0) {
+    // [ENG-W9FIRE] (under a branch any flick up is over it, however it leans: never a hop off into the fire)
+    if (this.side() === 'under' || this.bt.spent(f.id)) { if (!this.bt.spent(f.id)) this.says('over'); f.jumped = f.role === 'mover' ? f.jumped : true; f.consumed = f.role !== 'mover' || f.consumed; f.ay = f.lowY = f.y; f.riseT0 = NaN; return; }
     // on a vine or a trunk, straight up always climbs, whichever thumb flicks it (Matt, 2026-10-29, polish report CT-5): a second thumb's
     // straight flick let go and leapt. It climbs while the finger is down and `vineFlickClimbMs` after; leaning 20 degrees or more leaps
     if (this.vine() && lean === 0 && !f.flickClimb) {
@@ -617,7 +659,8 @@ export class TouchGestures {
     }
     for (const o of this.fingers.values()) if (this.grips(o, t)) this.hold(o);
     this.pickRole(f, x, y);
-    this.fingers.set(id, f);
+    this.fingers.set(id, f); this.pt.down(id, x, y, t); // [ENG-W9FIRE]
+    const side = this.side(), way = this.bt.down(id, x, y, t, f.role === 'action', side, !!this.env?.comes?.()); if (side && f.role === 'action') { f.jabT = -1e9; this.says(way); return; } // [ENG-W9FIRE]
     // the action finger punches as it lands (CT-17); a flick or swipe takes it back within the jab's wind-up (jabMoved)
     if (f.role === 'action') {
       f.jabT = t;
@@ -707,6 +750,12 @@ export class TouchGestures {
     if (f.role === 'mover' && f.jumped && !f.curl && t > b4.t && t - f.fe < TUNING.creepMs) this.bendsHome(f, b4, t);
     while (f.trail.length > 2 && t - f.trail[0].t > TUNING.duckTrailMs) f.trail.shift();
     f.deep = Math.max(f.deep, Math.min(x, this.width() - x));
+    // [ENG-W9FIRE] (its stroke has been answered over or under: it still steers, and nothing else comes of it)
+    this.says(this.bt.move(id, x, y, t, this.side()));
+    if (this.bt.spent(id)) { f.ay = f.lowY = f.y; f.lowX = f.x; f.riseT0 = NaN; f.hist = [{ t, y, x }]; f.trail = [{ t, x, y }]; if (f.role === 'pending' && !this.mover()) { f.role = 'mover'; f.ax = f.x; } if (f.role !== 'mover') { f.consumed = true; return; } }
+    { const on = f.role !== 'ignored' && !!this.env?.pulls?.(); const q = this.pt.move(id, x, y, t, on, f.role === 'mover' && this.heldDir !== 'none', this.env?.ducks?.() ?? true); if (q) this.pulled(f, q === 'home'); if (on && f.role !== 'mover' && this.pt.pulls(id)) { f.x0 = x; f.y0 = y; f.t0 = t; f.consumed = false; return; }
+      // (a thumb that runs him never holds him down, however far it went: he gets up by himself, and runs on)
+      if (on && f.role === 'mover' && this.heldDir !== 'none' && !this.pt.lies(id) && (this.duckOn || this.pt.pulls(id))) f.ay = f.y; } // [ENG-W9FIRE] (what it does next begins where it is)
     if (f.role === 'mover') this.steer(f);
     else if (f.grip) this.wakes(f, t);
     else if (this.takesOver(f, t)) return;
@@ -750,6 +799,8 @@ export class TouchGestures {
     if (this.owned.delete(id)) { this.owner()?.up(id, t); return; }
     const f = this.fingers.get(id);
     if (!f) return;
+    { const q = this.pt.move(id, x, y, t, f.role !== 'ignored' && !!this.env?.pulls?.(), f.role === 'mover' && this.heldDir !== 'none', this.env?.ducks?.() ?? true); if (q) this.pulled(f, q === 'home'); } this.pt.gone(id); // [ENG-W9FIRE]
+    const spent = this.bt.spent(id); this.says(this.bt.up(id, x, y, t, this.side())); if (spent) { f.ay = f.lowY = y; f.riseT0 = NaN; f.hist = [{ t, y, x }]; f.y0 = y; f.x0 = x; f.jabT = -1e9; } // [ENG-W9FIRE]
     if (f.flickClimb) {
       f.x = x;
       f.y = y;
@@ -904,6 +955,7 @@ export class TouchGestures {
 
   /** a tap: always a punch (the fight turns one in the air into a jump kick) */
   private tapAct(f: Finger) {
+    if (this.side()) return; // [ENG-W9FIRE] (it has turned him)
     this.sink.feedback('punch', f.x, f.y);
     this.sink.punch();
   }
@@ -913,6 +965,7 @@ export class TouchGestures {
     if (this.owned.delete(id)) { this.owner()?.up(id, t); return; }
     const f = this.fingers.get(id);
     if (!f) return;
+    this.bt.gone(id); this.pt.gone(id); // [ENG-W9FIRE]
     if (f.flickClimb) this.flickClimbUntil = t + TUNING.vineFlickClimbMs;
     if (f.role === 'mover') this.setClimb(0);
     this.fingers.delete(id);
@@ -968,6 +1021,7 @@ export class TouchGestures {
       if (f.jumped) this.sink.jumpRelease();
     }
     this.fingers.clear();
+    this.bt.clear(); this.pt.clear(); // [ENG-W9FIRE]
     this.setDir('none');
     this.duckOn = false;
     this.sink.duck(false);
@@ -977,6 +1031,7 @@ export class TouchGestures {
   /** call a few times a second while any finger is down: drives holds and undecided fingers that stopped moving */
   tick(t: number) {
     this.now = t;
+    if (!this.env?.calm?.()) this.says(this.bt.tick(t, this.side())); // [ENG-W9FIRE]
     this.takesHold();
     const o = this.owner();
     if (o?.wantsOld && this.fingers.size) { const lie = [...this.fingers.values()]; this.fingers.clear(); this.restate(); for (const f of lie) { this.owned.add(f.id); o.down(f.id, f.x, f.y, t, true); } }
@@ -1124,7 +1179,7 @@ export class TouchGestures {
     if (this.vine() || this.rope() || this.mover()) return;
     for (const f of this.fingers.values()) {
       const rise = f.lowY - f.y;
-      if (f.role !== 'pending' || f.consumed || !(rise >= TUNING.groundJumpPx) || rise < Math.abs(f.x - f.lowX) * TUNING.riseSlant || rise / Math.max(1, f.trail[f.trail.length - 1].t - f.riseT0) < TUNING.riseSpeed) continue;
+      if (f.role !== 'pending' || f.consumed || !(rise >= this.jumpPx()) || rise < Math.abs(f.x - f.lowX) * TUNING.riseSlant || rise / Math.max(1, f.trail[f.trail.length - 1].t - f.riseT0) < TUNING.riseSpeed) continue;
       f.consumed = true;
       this.fireJump(f, this.canAir(), this.leanOf(f.x - f.lowX, rise));
     }
@@ -1216,7 +1271,7 @@ export class TouchGestures {
   /** this very point makes its rise a jump (steer's `quick`): it holds the run's way as the ones after it do, or he was told to stop, and to jump, in one breath */
   private leaps(f: Finger): boolean {
     const q = this.riseFrom(f);
-    return !this.duckOn && q.rise >= TUNING.groundJumpPx && q.speed >= TUNING.riseSpeed && q.rise >= Math.abs(q.across) * TUNING.riseSlant;
+    return !this.duckOn && q.rise >= this.jumpPx() && q.speed >= this.upSpeed() && q.rise >= Math.abs(q.across) * TUNING.riseSlant;
   }
   /** the lock is over: an arc is forgiven, the anchor stays where it came along to; a slide back past overPx counts whole, from where the anchor was. The new `dx` */
   private settles(f: Finger, dx: number): number {
@@ -1241,7 +1296,11 @@ export class TouchGestures {
   }
   private rests(f: Finger) { f.rx = f.x; f.ry = f.y; f.sideT = NaN; }
   /** he holds a wall he dug, and ONLY there is a push told so: on a tree, a vine or a liana a resting thumb that rolls 18 px must not drop him (READ-1 on 5-2 and 1-5; the lead, 12-24), they keep trunkSide's distances */
-  private still(): boolean { return this.vine() && !!this.env?.onDug?.(); }
+  private still(): boolean {
+    if (!this.vine()) return false; if (this.env?.onDug?.()) return true;
+    // (and between vines side by side, of a thumb that has just landed: it pushes. One that lies there and rolls does not mean the next vine)
+    const m = this.env?.onField?.() ? this.mover() : undefined; return !!m && (this.heldDir !== 'none' || this.now - m.t0 < TUNING.freshMs);
+  }
 
   private setDir(d: 'left' | 'right' | 'none') {
     if (d === this.heldDir) return;
@@ -1366,13 +1425,14 @@ export class TouchGestures {
     // (and a quick flick up from wherever the thumb has drifted to is a jump too: a thumb steering for a while rolls down the glass,
     // and its flick up then never got back above where it was planted, so the jump was eaten, QA v200 at 5-3's steps)
     const q = this.riseFrom(f);
-    const quick = !f.jumped && !this.duckOn && q.rise >= (air ? jdy : TUNING.groundJumpPx) && q.speed >= TUNING.riseSpeed && q.rise >= Math.abs(q.across) * TUNING.riseSlant && ropeUp;
+    const pulls = this.duckOn && !!this.env?.pulls?.(); // [ENG-W9FIRE] (up from a duck as quick as down)
+    const quick = !f.jumped && (!this.duckOn || pulls) && q.rise >= (air ? jdy : this.jumpPx()) && q.speed >= this.upSpeed() && q.rise >= Math.abs(q.across) * TUNING.riseSlant && ropeUp;
     if (dyJ < -jdy && !f.jumped && (vUp >= 0.15 || dyJ < -jdy * 2) && ropeUp) {
       // (with the lean of its rise, as the quick flick below: a hop off a rope or a let-go goes the way it leaned, CT-21)
       this.fireJump(f, air, q.rise > 0 ? this.leanOf(q.across, q.rise) : 0);
     } else if (quick) {
       // (the anchor moves down to the low point, so the thumb held up there keeps the jump held, and the wiggle for the second works)
-      f.ay = f.lowY;
+      f.ay = f.lowY; if (pulls) { this.duckOn = false; this.sink.duck(false); } // [ENG-W9FIRE]
       this.fireJump(f, air, this.leanOf(q.across, q.rise));
     } else if (dy > -TUNING.jumpDy * 0.4 && f.jumped) {
       f.jumped = false;
@@ -1577,7 +1637,7 @@ export class TouchGestures {
     if (el <= window) {
       const sp = lifting ? TUNING.flickLiftSpeed : TUNING.flickSpeed;
       const upish = dy < 0 && ay >= ax * 0.85;
-      if (ay >= (upish ? TUNING.groundJumpPx : TUNING.flickPx * 0.9) && (upish || (dy > 0 && ay >= ax)) && ay / el >= sp * 0.75) {
+      if (ay >= (upish ? this.jumpPx() : TUNING.flickPx * 0.9) && (upish || (dy > 0 && ay >= ax)) && ay / el >= sp * 0.75) {
         f.consumed = true;
         if (dy < 0) {
           this.fireJump(f, this.canAir(), this.leanOf(dx, -dy));
@@ -1641,7 +1701,7 @@ export class TouchGestures {
     // (and a lone one, that nobody can tell yet from one about to steer: it does both. It was waited for, and one that went over at once ran and never jumped, READ-1; clearly up only: a slanted one is `due`. With something near enough to kick nothing is: a kick's stroke rises too, as it begins)
     if (!lifting && !this.env?.air() && !this.vine() && !this.rope()) {
       const q = this.riseFrom(f), lone = f.role === 'pending' && !this.mover();
-      const up = q.rise >= TUNING.groundJumpPx && q.speed >= TUNING.riseSpeed, over = Math.abs(q.across);
+      const up = q.rise >= this.jumpPx() && q.speed >= this.upSpeed(), over = Math.abs(q.across);
       if (up && q.rise >= over * (lone ? TUNING.loneSlant : TUNING.riseSlant)) {
         this.fireJump(f, false, this.leanOf(q.across, q.rise));
         return true;
@@ -1677,7 +1737,7 @@ export class TouchGestures {
     // a still finger held down: mega (but not while the last one is still cooling down: the thumb waits, and it goes off the moment it can)
     // (nor by a second finger of the hand that holds the phone, at the same edge)
     if (!f.megaDone && !f.nearThumb && el >= TUNING.holdMs && !(f.deep <= TUNING.gripPx && [...this.fingers.values()].some((o) => o.grip && o.x0 < this.width() / 2 === f.x0 < this.width() / 2)) && Math.hypot(dx, dy) <= TUNING.holdPx && this.stillNow(f)) {
-      if (this.env?.megaReady && !this.env.megaReady()) return false;
+      if ((this.env?.megaReady && !this.env.megaReady()) || this.side() /* [ENG-W9FIRE] (there it is a tap that lasts) */) return false;
       f.megaDone = true;
       // the mega never uses the finger up: a thumb that was only resting can still steer if it slides, and still jump if it flicks (a
       // second thumb used to be spent until lifted, so the flick after a rest did nothing: CT-7)

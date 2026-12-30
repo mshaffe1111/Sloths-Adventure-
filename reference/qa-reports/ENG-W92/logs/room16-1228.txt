@@ -1,0 +1,9 @@
+9-2, the mirror room (floors 16 to 19), ten plays a hand and setting, headless (npx tsx reference/qa-reports/ENG-W92/room16.mts slow steps). Mon 12-28.
+Both hands are 0.28 to 0.98 s late at every step and both know that the line belongs in the middle.
+  slow   holds the thumb down till it looks again: at 275 px/s that is 77 to 270 px, and the middle slab is 140 wide. At a side a wall stops him; in the middle nothing does.
+  steps  judges how far it is, slides for so long (30% too short or too long), and lifts.
+slow  normal, s in the room: 21 22 24 25 32 35 38 39 42 42 | first holes in the middle 14 of 56 | whole level 199 / 234 / 251 (fastest, middle, slowest)
+slow  easy:                  16 20 31 37 38 39 39 41 44 47 | 13 of 48 | 202 / 237 / 252
+steps normal:                 6  6  6  6  6  7  7  7  8  9 | 10 of 10 | 173 / 188 / 215
+steps easy:                   6  6  6  7  7  7  7  7  8  9 | 10 of 10 | 167 / 190 / 200
+Tried and taken out again: once the ring lies in the middle, a knock up to 60 px beside its slab counts as one on it. slow normal 22 to 42 s, easy 20 to 44: nothing gained, he knocks at the walls.

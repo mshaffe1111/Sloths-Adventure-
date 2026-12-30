@@ -29,7 +29,7 @@ function inTheStart(st: GeneratedStage & { zones?: Array<{ x0: number; kind: str
     if (p.x > x + 1) break;
     x = Math.max(x, p.x + p.width);
   }
-  if (x < to && !holdsAt(st, x) && !softUnder(st)) out.push(`the ground ends at ${Math.round(x)}`);
+  if (x < to && !holdsAt(st, x) && !softUnder(st) && !walled(st)) out.push(`the ground ends at ${Math.round(x)}`);
   return out;
 }
 
@@ -37,12 +37,17 @@ function inTheStart(st: GeneratedStage & { zones?: Array<{ x0: number; kind: str
 function holdsAt(st: GeneratedStage & { spawnY?: number }, x: number): boolean {
   const row = st.sleepwalk; return [...(row?.ends ?? []), ...(row?.ground?.up?.ends ?? [])].some((e) => e.dir > 0 && Math.abs(e.x - x) < 1 && Math.abs(e.y - (st.spawnY ?? 0)) < 1);
 }
+/** he begins in a shaft (riseHeat.ts: 9-2): solid rock from over his head down to his floor, left and right of him, both within SAFE_START: he cannot come to where the ground ends */
+function walled(st: GeneratedStage & { spawnY?: number }): boolean {
+  const y = st.spawnY ?? 0, wall = (from: number, to: number) => st.platforms.some((p) => p.type === 'solid' && !p.broken && p.x >= from && p.x + p.width <= to && p.y <= y - 600 && p.y + p.height >= y - 1);
+  return !!st.rises?.length && wall(st.spawnX - SAFE_START, st.spawnX) && wall(st.spawnX, st.spawnX + SAFE_START);
+}
 /** under every bough of this stage lies water that only wets him (homeFlowers.ts: 8-4) */
 const softUnder = (st: GeneratedStage): boolean => !!st.homeFlowers;
 /** ... and he stands again on the bough he fell from, or so far at most from where he last stood (px); or, gone the wrong way (behind where he began), where he began */
 const SOFT_BACK = 400;
 /** is it such a start: its ground ends within SAFE_START, and it is let through only because it holds him, or because he falls soft */
-const endsEarly = (st: GeneratedStage & { spawnY?: number }): boolean => st.platforms.some((p) => p.x <= st.spawnX && p.x + p.width >= st.spawnX && p.x + p.width < st.spawnX + SAFE_START && Math.abs(p.y - (st.spawnY ?? 0)) < 1 && (holdsAt(st, p.x + p.width) || softUnder(st)));
+const endsEarly = (st: GeneratedStage & { spawnY?: number }): boolean => st.platforms.some((p) => p.x <= st.spawnX && p.x + p.width >= st.spawnX && p.x + p.width < st.spawnX + SAFE_START && Math.abs(p.y - (st.spawnY ?? 0)) < 1 && (holdsAt(st, p.x + p.width) || softUnder(st) || walled(st)));
 /** the engine, fetched only when it is asked for (the stages above are read without a drawing surface, as they always were) */
 const engine = async () => { await import('./headlessDom.ts'); return { ...(await import('./realPlay.ts')), ...(await import('./direct/chairsToy.ts')) }; };
 /** what a new player does up there, 8 s each: only right, only left, and hopping off its end */
@@ -111,6 +116,16 @@ test('a start over soft water passes, on both difficulties; and it is caught whe
     assert.equal(inTheStart({ ...st, homeFlowers: undefined }).length, 1, `${diff}: no water, no soft fall`);
     assert.ok(costs(play((r, was) => (...a) => { was(...a); r.p.hp--; }), true).length, `${diff}: a fall that takes a heart`);
     assert.ok(costs(play((_r, was) => (bx, by, ...a) => was(bx - 900, by, ...a)), true).length, `${diff}: a fall that sets him far back`);
+  }
+  setDifficulty('normal');
+});
+
+test('a start in a shaft passes: rock on both sides holds him, and 8 s of any thumb cost him nothing; with one wall away, or an animal in it, it is caught', async () => {
+  const { RealPlay } = await engine(), cfg = generateAllLevels().find((l) => l.id === '9-2')!;
+  for (const diff of ['normal', 'easy'] as const) {
+    setDifficulty(diff); const st = generateStage({ ...cfg, unlocked: true }, diff); assert.ok(endsEarly(st)); assert.deepEqual(inTheStart(st), []); assert.deepEqual(costs(() => new RealPlay('9-2', 1)), []);
+    const y = st.spawnY ?? 0, open = { ...st, platforms: st.platforms.filter((p) => !(p.x > st.spawnX && p.width < 60 && p.y <= y - 600 && p.y + p.height >= y - 1)) }; assert.equal(inTheStart(open).length, 1, `${diff}: no wall at his right`);
+    assert.deepEqual(inTheStart({ ...st, enemies: [{ type: 'boar', x: st.spawnX + 200, y, patrolMinX: st.spawnX + 160, patrolMaxX: st.spawnX + 240 } as never] }), [`boar@${Math.round(st.spawnX + 200)}`]);
   }
   setDifficulty('normal');
 });

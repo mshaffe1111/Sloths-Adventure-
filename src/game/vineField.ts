@@ -25,6 +25,8 @@ export interface FieldFeel {
   twoDown: number;
   push: number;
   pushTwo: number;
+  /** a side push HELD goes on to the next vine after so long (s), one hand after the other, and off the last one (ENG-W5D, 9-8). Absent: one push, one step, as ever */
+  again?: number;
 }
 
 /** 1-4.md and FEEL-LATTICE.md §3-7: vines 70-90 px apart are in reach; slide 2x (the room's sign tries 1.6x); two hands 1.6x up, 0.5x

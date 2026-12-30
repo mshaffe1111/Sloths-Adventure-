@@ -1,0 +1,53 @@
+one finger on the built page (last build; three programs shared the machine):
+upright, hand sure: up in 125.0 s; holes 44, floated 20, thrown at 9, 15, 22, 32, 41, 45, 51, 58, 65, 80, 90, 96, 102, 109, 118 s, fell 10, sat in the heat 0, petals 80, helped 1, out of the picture 0 of 1134 looks (0 px), hearts lost 0; longest still 5.3 s; the view 523 x 1131
+sideways, hand sure: up in 142.1 s; holes 44, floated 20, thrown at 8, 15, 22, 30, 38, 43, 49, 56, 62, 100, 109, 115, 121, 128, 135 s, fell 8, sat in the heat 0, petals 78, helped 1, out of the picture 0 of 1238 looks (0 px), hearts lost 0; longest still 5.2 s; the view 1335 x 617
+sideways, hand child: up in 173.4 s; holes 54, floated 20, thrown at 8, 18, 26, 44, 55, 66, 71, 80, 110, 128, 134, 144, 158, 166 s, fell 8, sat in the heat 0, petals 79, helped 1, out of the picture 0 of 961 looks (0 px), hearts lost 0; longest still 3.8 s; the view 1333 x 616
+upright, hand child: up in 197.0 s; holes 58, floated 24, thrown at 8, 21, 28, 45, 62, 73, 82, 93, 98, 104, 124, 137, 141, 149, 155, 163, 165, 172, 190 s, fell 13, sat in the heat 0, petals 72, helped 4, out of the picture 0 of 1112 looks (0 px), hearts lost 0; longest still 4.2 s; the view 524 x 1134
+
+the builds just before it, same rules but the net:
+  upright: a heart at 164.2 s, floor 40, x 215, after thrown flare bump burns
+upright, hand child: up in 178.9 s; holes 64, floated 20, thrown at 7, 16, 27, 42, 49, 65, 69, 76, 103, 104, 120, 135, 144, 151, 163, 171 s, fell 9, sat in the heat 0, petals 78, helped 2, out of the picture 0 of 1113 looks (0 px), hearts lost 1; longest still 3.7 s; the view 524 x 1135
+sideways, hand child: up in 192.1 s; holes 60, floated 21, thrown at 7, 18, 27, 41, 53, 60, 72, 77, 83, 123, 144, 153, 161, 167, 176, 185 s, fell 10, sat in the heat 0, petals 79, helped 3, out of the picture 0 of 1194 looks (0 px), hearts lost 0; longest still 5.8 s; the view 1333 x 616
+  upright: a heart at 170.6 s, floor 40, x 198, after flare bump shut burns
+upright, hand child: up in 181.6 s; holes 65, floated 21, thrown at 8, 16, 25, 41, 49, 57, 61, 67, 94, 115, 121, 129, 137, 145, 146, 148, 169, 174 s, fell 15, sat in the heat 0, petals 79, helped 4, out of the picture 0 of 1385 looks (0 px), hearts lost 1; longest still 3.9 s; the view 524 x 1135
+sideways, hand child: up in 191.2 s; holes 60, floated 23, thrown at 7, 15, 24, 36, 49, 55, 60, 66, 118, 130, 139, 148, 149, 160, 184 s, fell 12, sat in the heat 0, petals 77, helped 4, out of the picture 0 of 1132 looks (0 px), hearts lost 0; longest still 3.2 s; the view 1333 x 616
+upright, hand sure: up in 116.2 s; holes 44, floated 20, thrown at 8, 14, 20, 27, 35, 40, 45, 51, 58, 75, 83, 89, 95, 101, 109 s, fell 9, sat in the heat 0, petals 80, helped 1, out of the picture 0 of 1308 looks (0 px), hearts lost 0; longest still 4.5 s; the view 524 x 1133
+sideways, hand sure: up in 120.1 s; holes 45, floated 20, thrown at 7, 12, 19, 26, 34, 39, 45, 51, 58, 78, 86, 92, 99, 106, 113 s, fell 8, sat in the heat 0, petals 79, helped 0, out of the picture 0 of 1332 looks (0 px), hearts lost 0; longest still 3.8 s; the view 1333 x 616
+upright, hand sure: up in 104.8 s; holes 45, floated 21, thrown at 6, 12, 18, 25, 32, 37, 42, 48, 57, 65, 70, 76, 83, 91, 98 s, fell 10, sat in the heat 0, petals 80, helped 0, out of the picture 0 of 1987 looks (0 px), hearts lost 0; longest still 3.5 s; the view 524 x 1134
+sideways, hand sure: up in 101.2 s; holes 44, floated 21, thrown at 6, 11, 17, 24, 32, 36, 41, 47, 56, 72, 76, 78, 82, 87, 94 s, fell 8, sat in the heat 0, petals 80, helped 1, out of the picture 0 of 1984 looks (0 px), hearts lost 0; longest still 2.9 s; the view 1333 x 616
+upright, hand child, Easy: up in 172.4 s; holes 61, floated 21, thrown at 7, 16, 24, 41, 50, 58, 65, 72, 74, 78, 84, 109, 123, 128, 138, 148, 157, 162, 163, 165 s, fell 16, sat in the heat 0, petals 79, helped 3, out of the picture 0 of 1279 looks (0 px), hearts lost 0; longest still 3.3 s; the view 524 x 1134
+sideways, hand child, Easy: up in 163.0 s; holes 53, floated 22, thrown at 7, 15, 23, 35, 46, 56, 60, 67, 85, 97, 104, 113, 123, 131, 155 s, fell 12, sat in the heat 0, petals 77, helped 1, out of the picture 0 of 1232 looks (0 px), hearts lost 0; longest still 3.3 s; the view 1333 x 616
+sideways, hand never: up in 266.3 s; holes 99, floated 36, thrown at 5, 11, 36, 64, 70, 77, 83, 110, 123, 142, 148, 191, 194, 198, 204, 208, 214, 220, 237, 242, 246, 248, 261 s, fell 18, sat in the heat 2, petals 57, helped 16, out of the picture 0 of 250 looks (0 px), hearts lost 0; longest still 6.2 s; the view 1333 x 616
+upright, hand never: up in 304.6 s; holes 73, floated 30, thrown at 5, 20, 26, 52, 65, 73, 76, 78, 82, 91, 111, 231, 235, 239, 242, 246, 248, 255, 257, 267, 295 s, fell 13, sat in the heat 4, petals 70, helped 10, out of the picture 0 of 271 looks (0 px), hearts lost 0; longest still 6.7 s; the view 558 x 1208
+
+hands that see nothing, 100 each, unshielded:
+level normal up 100 of 100 median 243.3 worst 367 worst fall 2
+1 line       median 9 p90 19 worst 26
+2 there      median 11 p90 24 worst 48
+3 cork       median 9 p90 20 worst 30
+4 which two  median 17 p90 30 worst 48
+5 ask        median 15 p90 26 worst 48
+A copies     median 17 p90 31 worst 46
+A2 no middle median 31 p90 49 worst 97
+6 rest       median 9 p90 42 worst 104
+7 quick      median 19 p90 39 worst 87
+8 down       median 11 p90 19 worst 38
+B chick      median 28 p90 53 worst 90
+9 who can    median 13 p90 19 worst 26
+10 all       median 22 p90 52 worst 79
+hearts lost: none 81 one 16 more 3 most 2
+level easy up 100 of 100 median 256.1 worst 344.9 worst fall 2
+1 line       median 9 p90 20 worst 28
+2 there      median 12 p90 22 worst 44
+3 cork       median 10 p90 20 worst 27
+4 which two  median 18 p90 31 worst 40
+5 ask        median 18 p90 32 worst 52
+A copies     median 19 p90 35 worst 63
+A2 no middle median 33 p90 55 worst 118
+6 rest       median 13 p90 43 worst 90
+7 quick      median 19 p90 28 worst 49
+8 down       median 14 p90 24 worst 33
+B chick      median 31 p90 62 worst 93
+9 who can    median 13 p90 24 worst 30
+10 all       median 23 p90 40 worst 65
+hearts lost: none 100 one 0 more 0 most 0

@@ -1,0 +1,6 @@
+floorsee.mjs 6-6 on t-direct-58 f5b13bffc03ee0f7d99f7610a0fff076fca46370, tool 73cb4caed6, 12-23; heldcheck: 1 RED each setting, x 3160 y 652
+6-6 upright easy 88 stretches of 79 solids, 0 shut and not judged, 76 of deep water's bottom not asked, 2 trunk ends out of the picture not asked, 315 s
+6-6 upright normal 88 stretches of 79 solids, 0 shut and not judged, 77 of deep water's bottom not asked, 2 trunk ends out of the picture not asked, 319 s
+6-6 sideways normal 88 stretches of 79 solids, 0 shut and not judged, 77 of deep water's bottom not asked, 2 trunk ends out of the picture not asked, 357 s
+6-6 sideways easy 88 stretches of 79 solids, 0 shut and not judged, 76 of deep water's bottom not asked, 2 trunk ends out of the picture not asked, 360 s
+PASS

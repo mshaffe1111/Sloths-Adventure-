@@ -19,6 +19,7 @@ import { gen2Model } from './gen2/pipeline.ts';
 import { fastFloor, FLOOR_FAST, FLOOR_TYPICAL, MODEL_FAST, MODEL_TYPICAL, modelStage, targetSeconds } from './stageTime.ts';
 import { asPlayed } from './extraStages.ts';
 import { modelPlayed } from './climbTime.ts';
+import { RIDDLE_QUICK, RIDDLES } from '../../tools/inspect/riddles.ts';
 
 const levels = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair');
 const horizontal = levels.filter((l) => l.objectiveType !== 'ascent');
@@ -128,7 +129,7 @@ test('every ordinary stage takes the typical player at least 125 s and the quick
     if (isPlayed(l)) {
       const t = playedSeconds(l.id, 'middle'), f = playedSeconds(l.id, 'expert');
       if (!(t >= FLOOR_TYPICAL)) bad.push(`${l.id} played: typical ${t.toFixed(0)} s`);
-      if (!(f >= FLOOR_FAST)) bad.push(`${l.id} played: fast ${f.toFixed(0)} s`);
+      if (!(f >= (l.id in RIDDLES ? RIDDLE_QUICK /* (a level of riddles: tools/inspect/riddles.ts) */ : FLOOR_FAST))) bad.push(`${l.id} played: fast ${f.toFixed(0)} s`);
       continue;
     }
     for (const v of VARIANTS) {
