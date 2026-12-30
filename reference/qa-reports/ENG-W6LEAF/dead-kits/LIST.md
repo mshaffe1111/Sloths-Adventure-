@@ -157,3 +157,24 @@ Laid by `items-1-2.sh` beside this file (tried on a fresh checkout of that base:
 - **1-10:** the mossy shelf shows no crack for the 2 s before it goes, and then breaks into World 7's gray carved ruin stones. In World 1 nothing made by hands should stand (Matt's rule), and a child gets no warning to see.
 - **The journal's page view, upright, 390 wide:** "HOW TO PLAY" and "Page 2..." are squeezed under the closing cross.
 - `handMade.test.ts` is red on the bare base too: 9-8's climbing vines top out in boughs.
+
+## H. Item 3: World 1's sheet out of Worlds 6 to 8 (`proto/props-atlas.webp`, 14.6 MB of memory in 30 levels)
+**H1. What the code can ask it for.** Every kit picture goes through one function (`protoArt.ts` frameOf): a world's own picture, or World 1's if its kit lacks it. The sheet has 19; the kits of Worlds 2 to 4 and 6 to 10 lack five: the pushed log at rest and moving, the golden seed, the leaves over a nook shut and parted. (World 5's lacks 12 and keeps the sheet.) Besides that, Worlds 2 and 9 swing on World 1's liana. And the journal's two pages with a log draw it, whatever level he came from.
+
+**H2. Who holds one.** All 30 levels, both settings, 3 layouts: none.
+
+**H3. Played whole on the built page, every picture followed to the screen, baked copies included.** The probe is proved by 2-8, where it catches the seed.
+| World | Levels played to the door | Its guardian | Drawn from World 1's sheet |
+|---|---|---|---|
+| 6 | 6-3, 6-6, 6-9 | 6-10, all three rounds | never |
+| 7 | 7-3, 7-4, 7-6, 7-8 | 7-10, to the end | never |
+| 8 | 8-3, 8-4, 8-5 | 8-10, three rounds and the scene | never |
+
+How: the levels by the thumbs of the test players and the levels' own hands, recorded and given again to the page's own touch controls; 7-10 and 8-10 by their hands' real touches. **6-10 has no hand of its own: he was set beside her and kept alive, only his hits were real taps.** All on Normal. Four more plays left the recorded way before the door and do not count (8-6, 8-7, 8-9, and 7-10's first).
+
+**H4. The change** (`item-3.patch`, on top of items 1 and 2): `firstKit.ts` says which worlds lean on the sheet and which are proved to do without. A level that ever lays a log, a seed or such leaves there asks for it before it opens. The journal's log pages wait for it (else a plain brown bar lay there for 0.2 s). 6-6 and 7-8 played again without it, and looked at beside the first plays: the same pictures.
+
+## I. Named by others, not looked at by me yet
+- **From ENG-W5G, 12-30:** `enemies/sovereign-atlas.webp`; no World 4 level draws it since 4-10 is "Who's Higher?". Still named by `sovereignSprite.ts`, `engine.ts` drawSovereignWatch, `w4Play.ts` drawSovereignPass (laid only by the old `w4Stage49.ts`), `diveRow.test.ts`, the cast's art list. Also `stompSpot`, `stunCap`, `frameAir`, `groundAt` in `bossAI.ts` and `engine.ts`, and her pieces on `boss-fx.webp`; whether another guardian's old fight uses one is open.
+- **`w7/crumble.webp` and the breaking shelf's code:** go when the new 1-10 (The Knot) is in, if nobody else lays such a tile by then (the lead, 12-29).
+
