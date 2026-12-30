@@ -1,0 +1,31 @@
+// mill.mjs <port> <stage> <upright|sideways> <out.json> [cover]: at places of the way, wheels turned: whole frame ms; ms and screens of every main-canvas draw by site; with `cover`, what of each draw is seen
+import { createRequire } from 'node:module'; import fs from 'node:fs';
+const { chromium } = createRequire('/home/user/Sloths-Adventure-/x.js')('playwright');
+const [port, id, how, out, cover] = process.argv.slice(2), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const SPOTS = { '6-7': [['reeds', 1015, 1500], ['bank', 2560, 1500], ['pool', 4600, 1700], ['channel1', 5000 + 660 + 330, 1330], ['swings', 7800, 1170], ['roots', 8900, 1190], ['channel2', 12100, 1150], ['planks', 13800, 1000], ['door', 15300, 700]] }[id];
+const b = await chromium.launch(), ctx = await b.newContext({ viewport: how === 'upright' ? { width: 390, height: 844 } : { width: 844, height: 390 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+await ctx.route(/script\.google\.com/, (r) => r.abort()); const p = await ctx.newPage(); p.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
+await p.goto(`http://127.0.0.1:${port}/?lessons=off&layout=0`, { timeout: 200000 });
+for (let i = 0; i < 600 && !(await p.evaluate(() => typeof window.__play === 'function').catch(() => false)); i++) await sleep(300);
+for (let k = 0; k < 10; k++) { await p.evaluate((s) => window.__play(s, 1), id).catch(() => {}); await sleep(3500); if (await p.evaluate((s) => window.__engine?.()?.currentStage?.config?.id === s, id).catch(() => false)) break; }
+await sleep(3000);
+const r = await p.evaluate(({ spots, cover }) => {
+  const e = window.__engine(), c = e.ctx, P2 = CanvasRenderingContext2D.prototype; window.requestAnimationFrame = () => 0; e.isPaused = false; const W = e.currentStage.config.levelWidth, flush = () => c.getImageData(0, 0, 1, 1);
+  const put = (x, y) => Object.assign(e.player, { x, y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, health: 5 });
+  const hold = () => { if (e.lives < 9) e.lives = 9; if (e.quality !== 0) { e.quality = 0; e.resizeCanvas(); } };
+  const turned = []; for (const w of e.currentStage.wheels ?? []) { if (e.moments && !e.moments.includes(`wheel:${w.id}`)) e.moments.push(`wheel:${w.id}`); turned.push(w.id); }
+  for (let k = 0; k < 700; k++) { put(e.player.x, e.player.y); hold(); e.update(1 / 30); }
+  if (!spots) { const solid = e.platforms.filter((q) => q.type === 'solid' && q.width > 60 && !q.bed), f = (x) => solid.filter((q) => q.x <= x + 40 && q.x + q.width >= x - 40).sort((a, d) => a.y - d.y)[0]?.y ?? 1000; spots = Array.from({ length: 14 }, (_, i) => { const x = 500 + (W - 1500) * i / 13; return [`x${x | 0}`, x, f(x)]; }); }
+  const site = () => new Error().stack.split('\n').slice(3, 8).map((q) => /at (?:Object\.|_?[A-Z]\w*\.)?([\w$<>]+)/.exec(q)?.[1] ?? '?').filter((q) => q !== 'tile' && q !== 'stamp' && q !== 'drawPieces').slice(0, 3).join('<');
+  const res = [];
+  for (const [name, x, y] of spots) {
+    for (let k = 0; k < 90; k++) { put(x, y); hold(); e.update(1 / 30); } put(x, y); for (let k = 0; k < 3; k++) e.render();
+    const med = (o, N = 24) => { window.__whole = o; const t0 = []; for (let k = 0; k < N; k++) { flush(); const t = performance.now(); e.render(); flush(); t0.push(performance.now() - t); } return t0; };
+    const T = [[], []]; for (let z = 0; z < 4; z++) { T[0].push(...med(true, 8)); T[1].push(...med(false, 8)); } const mid = (q) => +q.sort((a, d) => a - d)[q.length >> 1].toFixed(1);
+    const all = (o) => { window.__whole = o; e.render(); return c.getImageData(0, 0, c.canvas.width, c.canvas.height).data.slice(); }, A = all(true), ua = cover && c.canvas.toDataURL('image/png'), N = all(false), ub = cover && c.canvas.toDataURL('image/png'), A2 = all(true);
+    const df = (p, z) => { let n = 0, big = 0, max = 0; for (let i = 0; i < p.length; i += 4) { const m = Math.max(Math.abs(p[i] - z[i]), Math.abs(p[i + 1] - z[i + 1]), Math.abs(p[i + 2] - z[i + 2])); if (m > 0) n++; if (m > 6) big++; if (m > max) max = m; } return `${(400 * n / p.length).toFixed(2)}% differ, ${big} px over 6, most ${max}`; };
+    res.push({ name, whole: mid(T[0]), cut: mid(T[1]), same: df(A, A2), diff: df(A, N), ua, ub }); }
+  return { turned, res, url: c.canvas.width + 'x' + c.canvas.height };
+}, { spots: SPOTS, cover });
+for (const q of r.res) console.log(id, how, q.name.padEnd(9), 'whole', q.whole, 'cut', q.cut, '|', q.same, '|', q.diff); console.log('mean', (r.res.reduce((a, q) => a + q.whole, 0) / r.res.length).toFixed(1), (r.res.reduce((a, q) => a + q.cut, 0) / r.res.length).toFixed(1));
+if (cover) { fs.mkdirSync(out, { recursive: true }); for (const q of r.res) for (const [n, u] of [['a', q.ua], ['b', q.ub]]) fs.writeFileSync(`${out}/${id}-${how}-${q.name}-${n}.png`, Buffer.from(u.split(',')[1], 'base64')); } await b.close();

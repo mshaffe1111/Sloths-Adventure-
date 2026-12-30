@@ -1,0 +1,54 @@
+// how long from finger down to him moving, on 9-8's built page, by an imperfect thumb. node react98.cjs [tries]
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const dist = path.join(__dirname, 'f8/tools/testlink/dist-toy-w98p'), T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png' }, N = +(process.argv[2] ?? 20);
+const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); });
+let s = 7; const rnd = (a, b) => { s = (s * 16807) % 2147483647; return a + (b - a) * (s / 2147483647); };
+// a thumb: rests a moment, then goes (dx, dy) in `ms`, curving, with a tremble; `hold` more on the glass
+const thumb = (dx, dy, ms, hold, lies = 0) => { const rest = lies || rnd(0, 50), out = []; for (let t = 0; t <= rest + ms + hold; t += 16) { const u = Math.max(0, Math.min(1, (t - rest) / ms)), e = u * u * (3 - 2 * u), bow = Math.sin(Math.PI * u) * 5; out.push([t, dx * e + rnd(-1.5, 1.5) + (dy ? bow : 0), dy * e + rnd(-1.5, 1.5) + (dx && !dy ? bow : 0)]); } return out; };
+const sg = () => (rnd(0, 1) < 0.5 ? -1 : 1), deg = Math.PI / 180;
+const up = (ms, hold) => { const a = rnd(0, 35) * deg * sg(), d = rnd(40, 90); return thumb(Math.sin(a) * d, -Math.cos(a) * d, ms, hold); }, off = (ms, hold, a0, a1) => { const a = rnd(a0, a1) * deg, d = rnd(45, 100); return thumb(Math.sin(a) * d, -Math.cos(a) * d, ms, hold); };
+const slop = () => rnd(120, 350), pull = (dx, dy, ms) => thumb(dx, dy, ms, 60, rnd(500, 900));
+const K = {
+  'PULL FROM A RESTING THUMB: to the side, he runs': { at: 'floor', path: () => pull(sg() * rnd(45, 85), 0, rnd(80, 160)), ok: 'moves', rests: true },
+  'PULL FROM A RESTING THUMB: up, he jumps': { at: 'floor', path: () => { const a = rnd(0, 30) * deg * sg(), d = rnd(45, 85); return pull(Math.sin(a) * d, -Math.cos(a) * d, rnd(80, 160)); }, ok: 'air', rests: true },
+  'PULL FROM A RESTING THUMB: up, he takes the vine': { at: 'foot', path: () => { const a = rnd(0, 30) * deg * sg(), d = rnd(45, 85); return pull(Math.sin(a) * d, -Math.cos(a) * d, rnd(80, 160)); }, ok: 'climbs', rests: true },
+  'PULL FROM A RESTING THUMB: up and over, he lets go': { at: 'vine', path: () => { const a = rnd(30, 65) * deg, d = rnd(45, 90); return pull(Math.sin(a) * d, -Math.cos(a) * d, rnd(80, 160)); }, ok: 'off', rests: true },
+  'SECOND THUMB: he runs, the other flicks up, he jumps': { at: 'floor', path: () => up(slop(), 40), ok: 'air', first: true },
+  'SECOND THUMB: he runs, the other pulls up from rest': { at: 'floor', path: () => { const a = rnd(0, 30) * deg * sg(), d = rnd(45, 85); return pull(Math.sin(a) * d, -Math.cos(a) * d, rnd(80, 160)); }, ok: 'air', first: true, rests: true },
+  'sloppy, 0.12-0.35 s: up, he jumps': { at: 'floor', path: () => up(slop(), rnd(0, 80)), ok: 'air' },
+  'sloppy, 0.12-0.35 s: up, he takes the vine': { at: 'foot', path: () => up(slop(), rnd(0, 80)), ok: 'climbs' },
+  'sloppy, 0.12-0.35 s: up and over, he lets go': { at: 'vine', path: () => off(slop(), rnd(0, 80), 30, 65), ok: 'off' },
+  'runs: a swipe sideways, 0.12-0.2 s': { at: 'floor', path: () => thumb(sg() * rnd(40, 80), 0, rnd(80, 150), 40), ok: 'moves' },
+  'runs: a slow swipe, 0.35-0.6 s': { at: 'floor', path: () => thumb(sg() * rnd(40, 80), 0, rnd(350, 600), 200), ok: 'moves' },
+  'jumps: a flick up, 0.12-0.2 s': { at: 'floor', path: () => up(rnd(80, 150), 40), ok: 'air' },
+  'takes the vine: a flick up, 0.12-0.2 s': { at: 'foot', path: () => up(rnd(80, 150), 40), ok: 'climbs' },
+  'takes the vine: a slow swipe up, 0.35-0.6 s': { at: 'foot', path: () => up(rnd(350, 600), 200), ok: 'climbs' },
+  'lets go: a flick up and over, 0.12-0.2 s': { at: 'vine', path: () => off(rnd(80, 150), 40, 30, 65), ok: 'off' },
+  'lets go: a flick sideways, 0.12-0.2 s': { at: 'vine', path: () => off(rnd(80, 150), 40, 75, 95), ok: 'off' },
+  'lets go: a slow swipe up and over, 0.35-0.6 s': { at: 'vine', path: () => off(rnd(350, 600), 200, 30, 65), ok: 'off' },
+  'lets go: a slow swipe sideways, 0.35-0.6 s': { at: 'vine', path: () => off(rnd(350, 600), 200, 75, 95), ok: 'off' },
+  'over to the next vine: a flick sideways, 0.12-0.2 s': { at: 'shaft', path: () => off(rnd(80, 150), 40, 70, 100), ok: 'next' },
+  'over to the next vine: a slow swipe sideways': { at: 'shaft', path: () => off(rnd(350, 600), 200, 75, 95), ok: 'next' },
+  'a tap, 0.12-0.2 s, he runs already': { at: 'run', path: () => thumb(0, 0, rnd(80, 150), 40), ok: 'jab' },
+};
+srv.listen(0, '127.0.0.1', async () => { const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+  await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n, w, h]) => { const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), p = await ctx.newPage(), cdp = await ctx.newCDPSession(p); p.on('pageerror', (e) => console.log(n, String(e).slice(0, 200)));
+    await p.goto(`http://127.0.0.1:${srv.address().port}/`); await p.waitForFunction(() => window.__toy?.engine?.(), null, { timeout: 60000 }); await p.waitForTimeout(3500);
+    await p.evaluate(() => { const e = window.__toy.engine(), R = (window.__r = { ev: [], st: [] }), was = e.update.bind(e); for (const k of ['touchstart', 'touchmove', 'touchend']) window.addEventListener(k, (q) => { const t = q.changedTouches[0]; R.ev.push([k, performance.now(), t.clientX, t.clientY]); }, { capture: true, passive: true }); e.update = (dt) => { was(dt); const q = e.player; R.st.push([performance.now(), q.x, q.y, !!q.climbing, !!q.grounded, q.punchTimer ?? q.attackTimer ?? 0]); }; });
+    for (const [name, C] of Object.entries(K).filter(([k]) => !process.env.ONLY || new RegExp(process.env.ONLY).test(k))) { const T0 = [], T1 = []; let lost = 0; const how = [];
+      for (let i = 0; i < N; i++) { const off0 = C.at === 'foot' ? rnd(-22, 22) : 0;
+        await p.evaluate(([at, off0, LONG]) => { const e = window.__toy.engine(), q = e.player, B = e.pieces.find((k) => k.kind === 'behindHim'), K = B.row.knots; B.it.back?.(); e.vineCooldownTimer = 0; e.lastReleasedVineId = null; const long = LONG, F = K[1].floor, S = K[7].floor; const [x, y] = { floor: long ? [230, K[0].floor] : [1160, F], run: [1160, F], foot: [994 + off0, F], vine: [994, F - 120], shaft: [1210, S - 200] }[at]; Object.assign(q, { x, y, vx: 0, vy: 0, climbing: at === 'vine' || at === 'shaft', grounded: !(at === 'vine' || at === 'shaft'), invincibleTimer: 9, jumpsLeft: 2, facing: 1 }); }, [C.at, off0, !!C.first]);
+        await p.waitForTimeout(rnd(350, 420)); const path0 = C.path(), X = w * rnd(0.25, 0.4), Y = h * rnd(0.62, 0.75);
+        const before = await p.evaluate(() => { window.__r.ev = []; window.__r.st = []; const q = window.__toy.engine().player; return [q.x, q.y, !!q.climbing, !!q.grounded]; });
+        const F1 = C.first ? [{ x: w * 0.2 + 40, y: h * 0.72, id: 0 }] : [], X2 = C.first ? w * rnd(0.68, 0.8) : X;
+        if (C.first) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: w * 0.2, y: h * 0.72, id: 0 }] }); for (const q of [14, 28, 40]) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: w * 0.2 + q, y: h * 0.72, id: 0 }] }); } await p.waitForTimeout(220); await p.evaluate(() => { window.__r.ev = []; window.__r.st = []; }); }
+        const send = (type, pt) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? F1 : [...F1, { x: X2 + pt[1], y: Y + pt[2], id: 1 }] }); const t0 = Date.now(); void send('touchStart', path0[0]); for (const pt of path0.slice(1)) { const d = t0 + pt[0] - Date.now(); if (d > 0) await new Promise((r) => setTimeout(r, d)); void send('touchMove', pt); } await send('touchEnd'); await p.waitForTimeout(650); if (C.first) await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        const r = await p.evaluate(() => window.__r), dn = r.ev.find((e) => e[0] === 'touchstart'), hit = r.st.find((q) => q[0] > dn[1] && ({ moves: Math.abs(q[1] - before[0]) > 1, air: !q[4] && !q[3] && q[2] < before[1] - 1, climbs: q[3], off: !q[3], next: q[3] && Math.abs(q[1] - before[0]) > 20 || !q[3], jab: q[5] > 0 })[C.ok]);
+        const wrong = (C.at === 'vine' || C.at === 'shaft') && !before[2]; if (wrong) { how.push('(not on the vine)'); continue; }
+        if (!hit && process.env.TRACE) { const sp = []; let w = ''; for (const q of r.st.filter((q) => q[0] > r.ev[0][1])) { const a = q[3] ? 'climbs' : q[4] ? 'ground' : 'air'; if (a !== w) sp.push(`${Math.round(q[0] - r.ev[0][1])}ms ${a} (${Math.round(q[1] - before[0])},${Math.round(q[2] - before[1])})`); w = a; } console.log('   LOST', n, name.slice(0, 40), 'from', off0.toFixed(0), 'stroke', path0.filter((_, k) => k % 3 === 0 || k === path0.length - 1).map((q) => `${Math.round(q[1])},${Math.round(q[2])}`).join(' '), '=>', sp.join(' ')); }
+        if (!hit) { lost++; const l = path0.at(-1), end = r.st.at(-1); how.push(`${Math.round(l[1])},${Math.round(l[2])} in ${Math.round(l[0])} ms: ${C.at === 'vine' || C.at === 'shaft' ? `y ${Math.round(end[2] - before[1])}` : `x ${Math.round(end[1] - before[0])} y ${Math.round(end[2] - before[1])}`}`); continue; }
+        // (the last word his thumb had said by then: what the game itself took)
+        const from = C.rests ? r.ev.find((e) => e[0] === 'touchmove' && Math.hypot(e[2] - dn[2], e[3] - dn[3]) > 5) : dn; if (C.rests && from) dn[1] = from[1]; const go = r.ev.find((e) => Math.hypot(e[2] - dn[2], e[3] - dn[3]) >= (C.ok === 'moves' ? 16 : C.ok === 'air' || C.ok === 'climbs' ? 26 : 34)); T0.push(hit[0] - dn[1]); T1.push(go ? Math.max(0, hit[0] - go[1]) : NaN); }
+      const med = (a) => { const q = a.filter((v) => !Number.isNaN(v)).sort((x, y) => x - y); return q.length ? `${Math.round(q[q.length >> 1])} (worst ${Math.round(q.at(-1))})` : '-'; };
+      console.log(`${n} | ${name} | from the stroke's beginning to moving ${med(T0)} ms | after he had gone far enough ${med(T1)} ms | lost ${lost} of ${N} ${how.slice(0, 4).join('; ')}`); }
+    await ctx.close(); })); await b.close(); srv.close(); });

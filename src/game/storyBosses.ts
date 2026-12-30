@@ -24,7 +24,7 @@ export interface BossLine {
 export interface BossStory {
   intro: BossLine[];
   defeat: BossLine[];
-  /** what the card over his talk after the fight says, where nobody was beaten (else VICTORY) */
+  /** what the card over his talk after the fight says, where nobody was beaten (else VICTORY). '': his name alone: his own line stood on the card at the end of the level (GuardCard.tsx; the lead, 12-29) */
   won?: string;
   /** and that scene in the list of scenes, and what opens it (else "<his name> Falls", "Beat the guardian ...") */
   scene?: { title: string; hint: string };
@@ -255,7 +255,7 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
   });
   return chapter(
     {
-      name: `${kind === 'intro' ? 'BOSS' : story.won ?? 'VICTORY'} · ${bossName.toUpperCase()}`,
+      name: [kind === 'intro' ? 'BOSS' : story.won ?? 'VICTORY', bossName.toUpperCase()].filter(Boolean).join(' · '),
       w: world,
       m: BOSS_MOODS[world] ?? 'day',
       base: { particles: world === 9 ? 'embers' : world === 10 ? 'rain' : 'sparkles' },
@@ -290,7 +290,7 @@ export function thornbarkPanels(kind: 'intro' | 'defeat'): StoryPanel[] {
     return b;
   });
   return chapter(
-    { name: kind === 'intro' ? 'THE HOLLOW · THORNBARK' : 'FREE AT LAST · THORNBARK', w: 7, m: 'night', base: { particles: 'sparkles' } },
+    { name: /* (freed, his line has just stood on the card over the last picture: here his name alone) */ kind === 'intro' ? 'THE HOLLOW · THORNBARK' : 'THORNBARK', w: 7, m: 'night', base: { particles: 'sparkles' } },
     beats,
   );
 }

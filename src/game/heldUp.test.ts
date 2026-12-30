@@ -55,6 +55,10 @@ test("a claw's root (World 6, clawRoot.ts): held by its trunk, or by a foot in t
   const red = (r: object) => say({ ...at, clawRoots: [{ ...root, ...r }] }).length;
   assert.deepEqual([red({ trunk: { x0: 400, x1: 500 } }), red({ feet: [{ x: 900, y: 1600, wet: true }] }), red({ feet: [{ x: 60, y: 1500 }] }), red({ feet: [{ x: 700, y: 1500 }] }), red({})], [0, 0, 0, 1, 1]);
 });
+test('a claw\'s root that is a stick insect (9-3): held by its own legs where there are leaves for them; planted: no leaves over it, too high for its legs, or only over its tail, and it is RED; so is a plain branch under the same leaves', () => {
+  const leaves = (q: Partial<Platform>) => floor({ y: 200, height: 890, width: 900, ...q }), red = (r: object, ...p: Platform[]) => say({ config: { id: 'toy', levelHeight: 2000 }, platforms: p, clawRoots: [{ x0: 0, x1: 900, y: 1200, ...r }] } as never).length;
+  assert.deepEqual([red({ alive: true }, leaves({})) + red({ alive: true }, leaves({ height: 1100 })), red({ alive: true }), red({ alive: true }, leaves({ height: 600 })), red({ alive: true }, leaves({ width: 300 })), red({}, leaves({}))], [0, 1, 1, 1, 1]);
+});
 test("a claw's root that grows out of a stilt or a wall beside it (ENG-W6CLAW): held by what is really there; a stilt with a bare top holds nothing", () => {
   const root = { x0: 1000, x1: 1300, y: 500 }, stilt = { x: 980, w: 64, top: -900, foot: 900, bare: false }, on = (x: number, what: string) => ({ ...root, grown: [{ end: -1, x, w: 64, on: what }] });
   const red = (clawRoots: object[], more: object = {}) => heldUp({ config: { id: 't', levelHeight: 1200, worldIndex: 6 }, platforms: [], clawRoots, ...more } as never).all.filter((h) => !h.by).length;

@@ -1,5 +1,5 @@
 /**
- * WORLD 8's FIRST-TIME LINES ARE HEARD ON NORMAL (DIRECT-68, 12-26; the lead's order). Normal's own setting for Dot (Tips) says a line a piece sends by host.tip only if its words stand in dotTips.ts
+ * WORLD 8's (AND, SINCE 12-28, WORLD 9's) FIRST-TIME LINES ARE HEARD ON NORMAL (DIRECT-68, 12-26; the lead's order). Normal's own setting for Dot (Tips) says a line a piece sends by host.tip only if its words stand in dotTips.ts
  * FIRST_OF, and drops it without a sound otherwise. A toy page shows every line, so 8-4 went a whole day with a Dot who taught nothing in the game itself (READ-2 found it). Here every line that a hand-made
  * level of World 8 teaches goes the whole way: the real engine, the piece's own host, the page's own queue on Tips, a new save; and it has to come up on the card.
  *   YOUR LEVEL IS RED?  "never heard": add the words to FIRST_OF (one thing a line).  "does not name them": give the piece `teaches()`, the list of every line it sends by host.tip.
@@ -19,7 +19,7 @@ import type { PieceHost, StagePiece } from './stagePiece.types.ts';
 import { forgetSent } from './tipMemory.ts';
 import { generateAllLevels } from './worldsData.ts';
 
-const LEVELS = generateAllLevels().filter((l) => l.worldIndex === 8 && DIRECT_LEVELS[l.id]).map((l) => l.id);
+const LEVELS = generateAllLevels().filter((l) => (l.worldIndex === 8 || l.worldIndex === 9) && DIRECT_LEVELS[l.id]).map((l) => l.id);
 type Inside = { pieces: StagePiece[]; pieceHost: PieceHost; arriving: unknown; proto?: { hints: StageHint[] }; callbacks: { onGuide?: (text: string, s: number, passed?: boolean, o?: object) => void }; guide(text: string, s: number, o?: object): void };
 
 /** the level on Normal, a new save; `send` says something to the engine: is it up on the card within 15 s? */
@@ -39,7 +39,7 @@ function heard(id: string, words: string, send: (e: Inside) => void): boolean {
 }
 const piecesOf = (id: string): StagePiece[] => (new RealPlay(id, 1).e as unknown as Inside).pieces;
 
-test('every line a hand-made level of World 8 teaches comes up on the card on Normal, the first time', () => {
+test('every line a hand-made level of World 8 or 9 teaches comes up on the card on Normal, the first time', () => {
   assert.ok(LEVELS.length); const mute: string[] = [];
   for (const id of LEVELS) {
     for (const pc of piecesOf(id)) for (const [i, words] of (pc.teaches?.() ?? []).entries()) { if (!heard(id, words, (e) => e.pieceHost.tip!(`w8Says:${i}`, words, 3))) mute.push(`${id}, ${pc.kind}: "${words}" is never heard on Normal`); }

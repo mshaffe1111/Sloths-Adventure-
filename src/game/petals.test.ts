@@ -4,6 +4,7 @@
  * required jump's arc; and a harvest still holds enough for its goal.
  */
 import './headlessDom.ts'; // (first: without a page the level list hands out stages nobody plays)
+import { risePetals } from './riseReach.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';
@@ -93,6 +94,8 @@ function met(st: GeneratedStage): Array<{ x: number; y: number; late?: boolean }
   for (let q = (s as { nightTree?: NightTreeLaid }).nightTree; q; q = q.next) for (const end of [-1, 1] as const) {
     if (q.row.beasts.filter((b) => !b.twin).length > q.row.hollows.filter((h) => h.end !== end).length) out.push({ x: end < 0 ? q.row.x + PETAL.far : q.row.x + q.row.w - PETAL.far, y: q.row.floor });
   }
+  // (9-2's ride in its chimneys: riseReach.ts)
+  for (const r of s.rises ?? []) out.push(...risePetals(r.row));
   const slide = (s as { proto?: { slide?: SlideStage } }).proto?.slide;
   if (slide?.normal.petals.length) for (let x = slide.breaks.x0; x <= slide.outAt.x; x += 100) out.push({ x, y: slide.breaks.y });
   return out;
@@ -145,4 +148,8 @@ test('planted: 8-1: who goes low at every tree but one, and high there, where th
   assert.ok(far(row) <= LONG, `${far(row)}`);
   const no = (which: (l: SunRow['leaves'][number]) => boolean): SunRow => ({ ...row, leaves: row.leaves.map((l) => (which(l) ? { ...l, petal: undefined } : l)) });
   assert.ok(far(no((l) => !!l.lamp || !!l.kept)) > LONG, 'nothing on the way out'); assert.ok(far(no((l) => l.way === 'up')) > LONG, 'nothing on any high way');
+});
+test('planted: 9-2: its petals are its chimneys\' own: with roofs of plain rock over them the climb is bare, and named', () => {
+  const st = generateStage({ ...levels.find((l) => l.id === '9-2')!, unlocked: true }, 'normal'), laid = st.rises![0], LONG = 2 * 840 + 400, far = (s: GeneratedStage) => { const g = petalGaps(s, met(s), 0)[0]; return g[1] - g[0]; };
+  assert.ok(far(st) <= LONG, `${far(st)}`); assert.ok(far({ ...st, rises: [{ ...laid, row: { ...laid.row, floors: laid.row.floors.map((q) => ({ ...q, cells: q.cells.replace(/[^p]/g, 'p') })) } }] }) > LONG);
 });

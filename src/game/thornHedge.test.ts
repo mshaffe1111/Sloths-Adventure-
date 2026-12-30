@@ -97,7 +97,7 @@ test('a pair: while the first hangs the light runs again, and the second takes w
 });
 
 // ON THE REAL ENGINE
-test('the row has no faults', () => assert.deepEqual(guardianFaults(THORNBARK_ROW), []));
+test('the row has no faults', () => assert.deepEqual(guardianFaults(THORNBARK_ROW, { won: '' }), []));
 test('three people set him free on both settings, and Easy takes no heart', () => {
   for (const s of ['normal', 'easy'] as const) for (const w of ['knows it', 'ordinary', 'child'] as const) for (let seed = 1; seed <= 4; seed++) {
     const r = guardianPlay(HEDGE_TOY, thornbarkLayout, s, { ...GUARD_HANDS[w], seed }), hearts = r.rounds.reduce((n, c) => n + c.hearts, 0); if (process.env.SAY) console.log(s, w, seed, r.won, `${r.t.toFixed(0)} s, hp ${r.hp}`, r.rounds.map((c) => `${c.t.toFixed(0)}s ${c.misses}m ${c.hearts}h ${c.lives}l${c.given ? ' given' : ''}`).join(' | '), r.words.length);
@@ -195,7 +195,7 @@ test('he stands at the root in the open way and does not bite: Dot says it, once
 });
 test('every danger is to be seen 0.9 s before it comes, on both settings', () => { assert.ok(HEDGE.red >= 0.9 && HEDGE.redEasy >= 0.9); assert.ok(LASH.red - LASH.lands >= 0.9 && LASH.second >= 0.9); assert.ok(WAY.red >= 0.9); });
 test('the shadow lies there its full length 0.9 s and more before the arm or the thorn comes, and longer on Easy (the lead, 12-29)', () => {
-  for (const [n, e] of [[HEDGE.red, HEDGE.redEasy], [WAY.red, WAY.redEasy], [LASH.red, LASH.redEasy], [LASH.second, LASH.secondEasy]] as const) { assert.ok(n - SHADOW_RUNS >= 0.9, `${n}`); assert.ok(e > n); }
+  for (const [n, e] of [[HEDGE.red, HEDGE.redEasy], [WAY.red, WAY.redEasy], [LASH.red, LASH.redEasy], [LASH.second, LASH.secondEasy]] as const) { assert.ok(n - SHADOW_RUNS >= 1, `${n}`); assert.ok(e > n); }
 });
 test('Dot says eight words at the most', () => { for (const w of THORNBARK_ROW.words) if (w.who === 'Dot') assert.ok(w.text.split(' ').length <= 8, w.text); });
 test('Easy gives it to who gets nowhere, and the end comes', () => {

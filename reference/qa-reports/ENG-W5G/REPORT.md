@@ -123,3 +123,13 @@ is trunks end to end, the joins show. 4. The chest is a stretched crate. 5. A fl
 
 ## Hours
 Start line 9:27 AM ET; finished 12:06 PM. Cost: not read.
+
+## 5-7's frame: the great tree (12-22, for J6.1)
+- **The tree is smoothed `low`** as it is drawn (greatTreeArt.ts): its picture is enlarged about three times on a phone, and `high` was more than half its cost.
+- **Nothing of the backdrop is drawn behind its solid trunk** (backdropOpen.ts; engine.ts `behindTrunk`; the strips and pool in scenery.ts, the sky light in w5LightLook.ts). The
+  trunk's solid columns are a table read off the picture (`TRUNK_SOLID`, by tools/art/w5/trunksolid.py); a new picture fails greatTree.test.ts until its table is made again.
+  Each picture is cut by its source box, with no clip (PERFORMANCE-RULES: rectangles only). Off while the view shakes.
+- **Measured** (logs/tree-frame.txt): upright 15.3 to 20.5 ms down to 10.8 to 13.8, sideways 15.5 to 19.6 down to 10.0 to 14.4; 4-3 on the same page 8.5 to 9.6 upright, 11.3 to 13.7
+  sideways. ENG-LAIRDRAW's worst place, 995@1996, gains least, since little trunk is in view: 19.8 to 16.9 upright, 18.0 to 15.8 sideways. So 5-7 is NOT under 1.2 times 4-3 everywhere.
+- **What he sees**: the cut changes no pixel in 8 views; the smoothing changes none by more than 13 of 255, 0.13 to 0.45 on average (pics-treeframe/, before and after).
+- **What is left there** is not the tree: two lights at once (the backdrop and the light row each drawn twice) and the swaying leaves.

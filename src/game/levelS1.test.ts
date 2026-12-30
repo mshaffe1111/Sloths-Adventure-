@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { BOSS_TIPS } from './bossDefs.ts';
 import { BOSS_CARD_TEXT } from './bossCardLines.ts';
 import { DIRECT_LEVELS, SECRET_LEVELS } from './direct/registry.ts';
+import { THORNBARK_ROW } from './direct/levelS1.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
 import { THORNBARK_LEVEL } from './secret.ts';
@@ -27,6 +28,7 @@ test('he is free: the level ends by itself, once, with points for it and for eve
   const { r, q, e } = play(); for (let i = 0; i < 200; i++) r.frame({}); (q.g as unknown as { goes(i: number, how: string): void }).goes(2, 'set'); for (let i = 0; i < 200; i++) r.frame({});
   q.g.round.given!(); (q.g as unknown as { have: number }).have = q.g.need; let score = -1; for (let i = 0; i < 30 * 40 && score < 0; i++) { r.frame({}); if (e.fightWon) score = e.runScore; } assert.ok(score > 0, `${q.g.part} ${q.g.i}`); for (let i = 0; i < 90; i++) r.frame({}); assert.equal(e.runScore, score);
 });
+test('his line is said once: on the card over the last picture; the talk after it has his name alone', () => { assert.equal(THORNBARK_ROW.won, 'FREE AT LAST'); assert.equal(thornbarkPanels('defeat')[0].chapter, 'THORNBARK'); });
 test('nobody tells of a fight any more: the goal, the card, both tips, the journal; and his last words before it still lead into it', () => {
   assert.equal(THORNBARK_LEVEL.goalWords, 'Nibble a way through to him');
   const tip = 'Nibble through the thorns. When his eyes go red, back to the old roots.', intro = thornbarkPanels('intro'); assert.equal(BOSS_TIPS[11], tip); assert.equal(intro.at(-1)!.text, 'I cannot hold them much longer. Run. Please.'); assert.ok(JSON.stringify(intro.at(-1)).includes(tip));
