@@ -1,4 +1,4 @@
-# 9-6 Ash Fields (ENG-W9HEAT), Tue 12-29
+# 9-6 Ash Fields (ENG-W9HEAT), Wed 12-30
 
 Branch `t-eng-w7face`, hash: see the last section. To play: `python3 tools/testlink/build.py --toy w96p` (painted; the switch, top left, opens it at any place) or the game itself, stage 9-6. Rule: src/game/mudCoat.ts. Piece: src/game/pieces/coatPiece.ts. Level: src/game/direct/level96.ts. Paint: ART-W6 (src/game/coatPaint.ts).
 
@@ -19,6 +19,17 @@ Branch `t-eng-w7face`, hash: see the last section. To play: `python3 tools/testl
 | 5 | "+100" never on his face | it starts 104 px over his feet when he picks something at his own place | test: all the petals of the level; without the change it fails at 44 px |
 | 6 | trousers in the roll and on the climb | ART-W6: they stay on through the somersault both ways, up the tail, and on his back after a bump. In mud his face is clean and a thin light line runs round him | pictures |
 | | the cloud at the door | it drifts back as he nears the door, so its top is seen | pictures |
+
+## Wednesday: DIRECT-53's cold read (YES, on Easy) and the lead's play
+| what | how it is now | how it is checked |
+|---|---|---|
+| the ground was missing in the first pictures, in the real game too | 9-6's own ground picture comes last, and the squares painted before it counted as done: one was redone a frame. Now all in view are painted in the first frame after it is in (protoArt.ts, for every level) | groundSeams.test.ts, red without it (5 of 8 squares); the real game, 4x slower, pictures 0.3 s late, the ground 4 s late: whole from the first frame, both ways up |
+| a cat asleep in the wrong place helps nobody | he sniffs, his head comes up, one eye opens; after 5 s of waiting Dot says "He would wake for mud."; after 9 s he goes to the wall by himself | test: a thumb that stops too early on purpose, both settings, who then fetches mud and who only stands there; pictures |
+| narrow hot strips pressed into teeth | cut out of the pattern where two columns meet best, never pressed under 0.74 | test over every strip; pictures of every edge, upright |
+| flowers cut off straight | the base's cure (lipGap) holds for the ash ground | pictures of every edge, upright |
+| the mum | as she calls all of her is in the picture, then back | test; pictures |
+| one robber less on Easy | the one in place 6: he cost a child 25 s there, now 16 | test |
+| mud behind the robber of place 6 | who was robbed ran 730 px back and 730 on | the law test |
 
 ## The dead end behind the coat, and how it is tested now
 **What it was:** place 13. The big one hands his coat on to the tired little one and follows whoever has mud. A quick hand ran on to the wall in a new coat while she was still handing the first one on. She only sees 440 px; he stood at the wall 700 px away, she never came, and nothing ever happened again.

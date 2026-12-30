@@ -63,14 +63,14 @@ export const PILE = [{ w: 150, h: 42, off: 77 }, { w: 104, h: 96, off: 54 }] as 
 /** a tail comes down in so long (s); a lift: he steps on in `on`, is up at `up`, and set down at `down` (s) */
 export const HELP = { tail: 0.7, on: 0.25, up: 0.95, down: 1.25 } as const;
 /** how high a sleeper lies over his floor's line, from his feet, and how high and long he is */
-export const bedOf = (row: HunterRow, h: Pick<HunterRun, 'nth'>): { lift: number; w: number; h: number } => (h.nth < 0 ? { lift: 0, w: HUNTER[row.who].w, h: HUNTER[row.who].h } : { lift: h.nth ? PILE[0].h : 0, w: PILE[h.nth].w, h: PILE[h.nth].h });
+export const bedOf = (row: HunterRow, h: Pick<HunterRun, 'nth'>): { lift: number; w: number; h: number } => (h.nth < 0 ? { lift: 0, w: HUNTER[row.who].w, h: row.full ?? HUNTER[row.who].h } : { lift: h.nth ? PILE[0].h : 0, w: PILE[h.nth].w, h: PILE[h.nth].h });
 
 /** who sits up on a ledge has it from down here: his tail's end is so far over that floor (px) */
 const TAIL_OVER = 18;
 const askAt = (row: HunterRow, h: { x: number }) => (row.tail ? { x: row.tail.x, y: row.tail.bottom + TAIL_OVER } : { x: h.x, y: row.y });
 
 export interface PuddleRow { x: number; w: number; y: number }
-export interface HunterRow { /** he is there on Normal only */ normal?: true; x: number; y: number; who: HunterKind; /** a small tired one lies here: he gets the first coat */ gives?: number; /** he trots after a coat, between these two (his middle) */ follows?: readonly [number, number]; /** (with `follows`) wherever he gets it, he trots on to the end of his way and lies down there: to his friend on the shelf over it */ goes?: true; /** he sits on a ledge: his tail comes down here, from his floor to this height (its end) */ tail?: { x: number; bottom: number }; /** (a little one) he lies down here: the wall's x; the first on the ground, the next on top of him */ pile?: number; /** (with `gives`) he lifts Pokey up to here */ lifts?: { x: number; y: number }; /** who comes in under him in a coat is shown him (pieces/coatPiece.ts) */ shown?: true; /** he sleeps with his head to the left (his back to a wall on his right) */ left?: true }
+export interface HunterRow { /** asleep he lies this high, not HUNTER's: a slow swipe hops lower, and missed the shelf over him by a hand (the lead's child, 12-30): from the ground to him it is now as far as from him to it */ full?: number; /** he is there on Normal only */ normal?: true; x: number; y: number; who: HunterKind; /** a small tired one lies here: he gets the first coat */ gives?: number; /** he trots after a coat, between these two (his middle) */ follows?: readonly [number, number]; /** (with `follows`) wherever he gets it, he trots on to the end of his way and lies down there: to his friend on the shelf over it */ goes?: true; /** he sits on a ledge: his tail comes down here, from his floor to this height (its end) */ tail?: { x: number; bottom: number }; /** (a little one) he lies down here: the wall's x; the first on the ground, the next on top of him */ pile?: number; /** (with `gives`) he lifts Pokey up to here */ lifts?: { x: number; y: number }; /** who comes in under him in a coat is shown him (pieces/coatPiece.ts) */ shown?: true; /** he sleeps with his head to the left (his back to a wall on his right) */ left?: true }
 export interface CoatRow { puddles: PuddleRow[]; hunters: HunterRow[]; /** the end: here a big paw comes up behind him and gives him mud, and a cloud comes over */ paw?: { x: number; y: number } }
 /** as the stage holds it: each hunter's step (a platform, there once he sleeps), and the tired one's */
 export interface CoatLaid extends CoatRow { ids: number[]; tired: number[]; /** each tail's climb, or -1 */ tails: number[] }
@@ -192,7 +192,7 @@ export function stepCoat(l: CoatRow, r: CoatRun, dt: number, him: { x: number; y
           h.nosed = smells ? h.nosed + dt : 0; if (smells) { h.smelt += dt; if (h.smelt >= COAT.nose.says && h.smelt - dt < COAT.nose.says) out.push({ what: 'nosed', who: i }); }
           if (wrong) h.lain += dt; if (h.lain >= COAT.nose.rolls) { h.nosed = h.smelt = h.lain = 0; go(h, 'trots'); out.push({ what: 'rolls', who: i }); break; }
         }
-        if (row.follows && r.on && him.grounded && row.follows[1] - h.x > 4 && (Math.abs(dx) < COAT.wakes || row.follows[1] - him.x < COAT.begs.from) && him.y <= row.y + 8 && him.y >= row.y - K.h - 8 && h.t > 1) { h.woken++; h.nosed = h.smelt = h.lain = 0; go(h, 'follows'); out.push({ what: 'wakes', who: i }); } break;
+        if (row.follows && r.on && him.grounded && row.follows[1] - h.x > 4 && (Math.abs(dx) < COAT.wakes || row.follows[1] - him.x < COAT.begs.from) && him.y <= row.y + 8 && him.y >= row.y - (row.full ?? K.h) - 8 && h.t > 1) { h.woken++; h.nosed = h.smelt = h.lain = 0; go(h, 'follows'); out.push({ what: 'wakes', who: i }); } break;
     }
   });
   if (l.paw && r.paw < 0 && him.grounded && Math.abs(him.y - l.paw.y) < 8 && Math.abs(him.x - l.paw.x) < 24) { r.paw = 0; out.push({ what: 'paw', who: -1 }); }
