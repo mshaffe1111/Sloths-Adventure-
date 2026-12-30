@@ -3,6 +3,7 @@
  * for they look at somebody. The pictures look right, he looks left. False while the picture is not in: then the gray is drawn.
  */
 import { trackAtlas } from './atlasLoader.ts';
+import { STORY_FRAMES } from './heroStoryData.ts';
 import ROOM from '../assets/w6to10/bosses/drake-room.json' with { type: 'json' };
 import AT from '../assets/w6to10/bosses/drake-parts.json' with { type: 'json' };
 
@@ -42,6 +43,10 @@ export function drakeBody(c: C2, p: DrakePose): boolean {
   const [nu, nv] = q.neck, foot = { x: x0 - nu * B, y: F + 6 - (q.h - nv) * B * sq * br }, top = headAt(p, AT.head.neck[0], AT.head.neck[1]), N = AT.neck, dx = foot.x - top.x, dy = foot.y - top.y, len = Math.hypot(dx, dy), long = N.foot[1] - N.head[1];
   c.save(); c.translate(top.x, top.y); c.rotate(Math.atan2(dy, dx) - Math.PI / 2); c.scale(-K * 0.98, Math.max(0.25, len / long)); c.translate(-N.head[0], -N.head[1]); img(c, 'neck'); c.restore(); c.save(); c.translate(x0, F + 6); c.scale(-B, B * sq * br); c.translate(0, -q.h); img(c, n); c.restore(); return true;
 }
+/** POKEY in the end, in the poses his own story has: arms up under the kettle, a hand out with the cup, eyes down and up again for the nod */
+export const HERO_SHEET = new URL('../assets/hero/hero-story.webp', import.meta.url).href; let im5: HTMLImageElement | null = null, there5 = false; const HK = 0.437;
+export function loadPokey(): boolean { if (!im5 && typeof Image !== 'undefined') { const g = (im5 = new Image()); trackAtlas(g, HERO_SHEET, () => { there5 = g.naturalWidth > 100; }, () => { im5 = null; }, () => { im5 = null; there5 = false; }); } return there5; }
+export function pokey(c: C2, name: 'cheer_c' | 'look_a' | 'look_down' | 'talk_a', x: number, y: number): boolean { if (!loadPokey() || !im5) return false; const f = STORY_FRAMES[name]; c.drawImage(im5, f.x, f.y, f.w, f.h, x - f.ax * HK, y - f.ay * HK, f.w * HK, f.h * HK); return true; }
 /** his two hands round the cup, the cup's middle at (x, y) */
 export function drakeHolds(c: C2, x: number, y: number): boolean { if (!loadDrake()) return false; const q = AT.hold.cup; c.save(); c.translate(x, y); c.scale(-B, B); c.translate(-q[0], -q[1]); img(c, 'hold'); c.restore(); return true; }
 /** an arm that comes over the wall: his skin, light above and dark below, and three claws; its paw at (x, y), so long, turned */

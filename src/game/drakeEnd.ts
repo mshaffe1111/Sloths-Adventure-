@@ -27,6 +27,8 @@ export class EndScene implements GuardScene {
   /** the spark's way to the pot (0..1); it lies there */ spark = 0; lies = 0; /** the pot sings: so long (s) */ sings = 0; /** the cold coal between them: from him (0) to Pokey (1) */ ball = -1; /** Pokey has sent it back */ home = false; /** the cup: out of his pocket (0..1), over to him (0..1); he has it (s); Pokey nods (s; <0: not yet) */ cup = 0; gave = 0; has = 0; nods = -1;
   x = 0; private hop: { x0: number; to: number; t: number; up: number } | null = null; private swings = -1; private quiet = 0; private lifted = false; private said = false; private spoke = false; private since = 0; private flew = 0;
   constructor(readonly one: WallRound) {}
+  /** how Pokey stands: under the kettle, with the cup held out, nodding */
+  get pose(): 'cheer_c' | 'look_a' | 'look_down' | 'talk_a' | null { if (!this.on || this.hop) return null; if (this.lift > 0.35 && this.down <= 0) return 'cheer_c'; if (this.nods >= 0 && this.nods < END.nods) return (this.nods / 0.4) % 1 < 0.55 ? 'look_down' : 'talk_a'; return this.cup > 0.2 && this.gave < 0.25 ? 'talk_a' : null; }
   private get R() { return this.one.row; }
   get lifts() { return this.part === 'steps' ? 34 * Math.sin(Math.PI * Math.max(0, Math.min(1, (this.t - END.looks) / END.steps))) : 0; }
   /** all he has come to Pokey (px) */ get come() { return this.step1 * END.over + this.foot * END.foot; }

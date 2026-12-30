@@ -12,7 +12,12 @@ def beam(box, w, legs=()):
     a[h - 10:, :, 3] = 0; o = Image.fromarray(a).crop((0, 0, a.shape[1], h - 6)); d = ImageDraw.Draw(o); xs = np.where(a[h - 14, :, 3] > 0)[0]; d.line([(int(xs[0]) + 4, h - 11), (int(xs[-1]) - 4, h - 11)], fill=(20, 18, 24, 255), width=7)
     return o.resize((w, 54), Image.LANCZOS)
 P['beam0'] = beam((385, 5, 587, 84), 216); P['beam1'] = beam((853, 5, 1103, 82), 216, [(36, 84), (176, 226)]); P['beam2'] = beam((295, 239, 635, 316), 216, [(28, 92), (250, 312)]); P['beam3'] = beam((13, 473, 443, 550), 216, [(28, 92), (340, 408)])
-P['slab'] = gr.crop((2, 784, 334, 854)); P['hot'] = gr.crop((341, 784, 673, 854)); P['lava'] = gr.crop((0, 0, 480, 260))
+P['slab'] = gr.crop((2, 784, 334, 854))
+# THE SAME STONE IN ITS TWO STATES (never alike): red all over, its own light and dark kept; and the light that lies round it, which follows its ragged edge
+sl = np.array(P['slab']).astype(float); lum = (sl[..., :3] @ [0.3, 0.59, 0.11]) / 255; k = np.clip((lum - 0.08) / 0.4, 0, 1)[..., None]; red = np.concatenate([(1 - k) * np.array([150, 24, 20]) + k * np.array([255, 112, 72]), sl[..., 3:]], 2); ink = (lum < 0.07) & (sl[..., 3] > 120); red[ink, :3] = [58, 10, 14]; P['red'] = Image.fromarray(red.astype('uint8'))
+big = Image.new('L', (372, 110), 0); big.paste(P['slab'].split()[3], (20, 20)); from PIL import ImageFilter, ImageChops
+rimm = big.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(2)); soft = big.filter(ImageFilter.MaxFilter(17)).filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * 0.75)); al = ImageChops.lighter(rimm, soft); gold = Image.new('RGBA', big.size, (255, 222, 130, 0)); gold.putalpha(al); P['gold'] = gold
+P['lava'] = gr.crop((0, 0, 480, 260))
 for k, b in enumerate(((137, 416, 238, 521), (261, 416, 362, 521))): P[f'coal{k}'] = em.crop(b)
 for k, b in enumerate(((136, 252, 364, 369), (648, 252, 876, 369))): P[f'fire{k}'] = em.crop(b)
 P['flame'] = em.crop((923, 33, 987, 158))

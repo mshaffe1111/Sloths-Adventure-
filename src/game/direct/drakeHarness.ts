@@ -5,6 +5,7 @@
  */
 import { sound } from '../audio.ts';
 import { FloorRound } from '../drakeFloor.ts';
+import { pokey } from '../drakePaint.ts';
 import { TurnRound } from '../drakeTurn.ts';
 import { WALL, WallRound, type WallRow } from '../drakeWall.ts';
 import { drawCoal, drawEnd, drawFlight, drawRock, drawRoom, drawOurs, drawWall, WallLook } from '../drakeWallArt.ts';
@@ -36,6 +37,7 @@ const TUNE = [0, 2, 4, 7, 9, 12] as const;
 export const DRAKE_CAST: GuardianCast = {
   fists: true,
   rounds: (row, easy) => { const one = new WallRound(DRAKE_WALL, (easy ? row.easyNeed : undefined) ?? row.need, easy, easy ? WALL.easyStones : WALL.stones), n = (k: number) => (easy ? row.rounds[k].easyNeed : undefined) ?? row.rounds[k].need!; return [one, new FloorRound(one, n(1), easy, one.stands - one.need), new TurnRound(one, n(2), easy, one.stands - one.need - n(1))]; },
+  hero(c, host, g) { const s = turnOf(g)?.scene, n = s?.pose; return !!n && pokey(c, n, host.player.x, host.player.y); },
   mouth: (g) => { const q = wallOf(g); if (floorOf(g)) { const y = F - q.top - 104; const X = q.row.x - (turnOf(g)?.scene.come ?? 0); return { x: X - 14, y, head: { x0: X - 84, x1: X + 52, y: y + 60 } }; } const y = F - q.high - q.shows - 52; return { x: q.row.x, y, head: { x0: q.row.x - 42, x1: q.row.x + 42, y: y + 60 } }; },
   // (it holds still: Pokey, the lava, the wall, and room over it for two eyes and a word. Upright that is all there is; sideways his tail too)
   look: (g, _p, v) => { const q = wallOf(g), up = v.h > v.w; return { x0: X0 + (up ? 24 : 40), x1: q.row.x + (up ? 34 : 300), y0: F - (up ? 440 : q.stands * WALL.h - 50), y1: F + (up ? 70 : 20), /* (sideways as low as his feet let it stand: asked higher, the view went up with each hop, W8-PITCH-1) */ wide: 1.9, still: 'both', foot: up ? 0.62 : 0.9, rate: 3 }; },
