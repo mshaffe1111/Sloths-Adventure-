@@ -44,5 +44,5 @@ test('both lines of the way are heard in the game, each where it belongs: Dot be
   setDifficulty('normal');
 });
 test('every picture of its own is on the list the level waits for, on both settings', () => {
-  const L = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }; for (const at of [0, 1]) { const has = L.levels[ID][at].map((i) => L.files[i]); for (const f of ['w9/w9-bent.webp', 'w9/ground-ash.webp', 'backdrops/w9dusk-far.webp', 'characters/dot-atlas.webp']) assert.ok(has.includes(f), `${f}, ${at ? 'Easy' : 'Normal'}`); }
+  const L = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }; for (const at of [0, 1]) { const has = L.levels[ID][at].map((i) => L.files[i]); for (const f of ['w9/w9-bent.webp', 'w9/ground-ash.webp', 'backdrops/w9dusk-far.webp', 'pickups/petal.webp'] /* (Dot's own picture is there since the title: she speaks in every level) */) assert.ok(has.includes(f), `${f}, ${at ? 'Easy' : 'Normal'}`); }
 });
