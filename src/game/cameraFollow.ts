@@ -430,6 +430,8 @@ export interface Box {
   rate?: number;
   /** this far up or down a frame at the most, for it (FocusBox.step) */
   step?: number;
+  /** he may go down to the picture's very foot in it (FocusBox.low) */
+  low?: true;
 }
 
 /** what to show of a landing at (x, y): the first of the ledge past it, and the space over it he comes down through. (Upright the
