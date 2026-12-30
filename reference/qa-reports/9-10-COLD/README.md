@@ -192,3 +192,26 @@ The same measurement, same patch of stone, upright, average brightness of 255:
 5. The kettle still hangs in the air; the builder knows.
 
 **Limits:** not cold; a small program played the hands; no speed, no sound, no phone. Whether one can stand on a stone that comes back red I did not try.
+
+## The stones in front of the new lava (5633571ec), Wed 12-30, 2:50 to 3:20 PM ET
+
+**STILL READABLE, YES. Red is better than ever. GOLD HAS LOST: it now lies in front of yellow.** Picture: `stones3.jpg` (nothing; lit; red; sunk).
+
+Upright, average brightness of 255. "Same patch" is the one I measured before; it now takes in a strip of the new lava, so I also measured the stone's top alone.
+
+| | same patch, before (455cae711) | same patch, now | stone's top alone, now |
+|---|---|---|---|
+| nothing | 61 | 106 | 70 |
+| lit | 128 (2.1 times nothing) | 138 (1.3 times) | 104 to 112 (1.5 times); its upper edge 130 to 155 against 56 |
+| red | 84 to 87 | 133 rising to 151 | 122 rising to 146, color 254/109/75 at the end |
+
+- **Red:** bright, whole, and clearly brighter towards the end. My pictures are 0.13 s apart, so the quick flicker itself I can't confirm.
+- **Gold:** I still see it, mostly by the thin line on top and the gray of the stone. But the brightest thing in the picture is the yellow lava right under it, and the gold is the same yellow. **What
+  I'd do** (not tried): leave the stone as it is and darken the uppermost strip of lava to orange, or make the lit edge white.
+- **Under his own feet, the gentle coals:** the gold is there, but so faint I had to look for it. They do no harm, so that is all right.
+- A stone that comes back up is pale at first and then black. No red any more. Good.
+- **The kettle:** Pokey holds it over his head. The square is soft smoke. Both good.
+- **His wall out of his own hoard** (books, a pan, a drawer) is the best new thing: one sees who he is before he says a word.
+- All three rounds and the end ran through both ways up, five hearts, no page errors.
+
+**Limits:** not cold; a small program played the hands; no speed, no sound, no phone.
