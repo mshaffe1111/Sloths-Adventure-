@@ -247,6 +247,8 @@ export interface PieceHost {
   readonly swings?: number;
   /** (ENG-W5D) he flicked up, and his thumb is still there (a jump held) */
   readonly upHeld?: boolean;
+  /** (ENG-W6MUD) his thumb is slid up and held there: up a vine, no hop */
+  readonly upPush?: boolean;
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   /** (ENG-W5T) Dot's card that stands now, or is on its way (guideShown.ts): what says "I'll wait!" is waited for */

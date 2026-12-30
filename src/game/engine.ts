@@ -1197,6 +1197,7 @@ export class GameEngine {
     neighbourAt: (id) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.where(id) ?? null,
     herdGap: (k) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.gapAt(k) ?? null,
     get swings() { return e.swingId; },
+    get upPush() { return e.input.state.up; }, // (ENG-W6MUD)
     get upHeld() { return e.input.state.jumpHeld; }, // (ENG-W5D; `flick` on this branch: 0.10.29 has a flick of its own, with its way)
     get turning() { const q = e.input; return !!e.player.clawSafe || (!!q.branchSide && (!!q.branchTurns?.() || (q.state.punchPressed && !q.state.punchHold))); }, // [ENG-W9FIRE]
     get pressing() { return !!e.input.branchSide && !!e.input.branchPress?.(); }, // [ENG-W9FIRE]

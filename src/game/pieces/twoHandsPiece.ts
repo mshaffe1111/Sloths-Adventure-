@@ -222,11 +222,11 @@ export class TwoHandsPiece implements StagePiece {
   carries(host?: PieceHost) {
     if (this.tools.bounce > 0 || this.tools.aims) return true;
     const p = host?.player; if (!p || p.climbing || this.it.held.length < 2) return false;
-    return !!this.row.ropes?.some((r) => Math.abs(p.x - r.x) < 80) && !this.row.ropes.some((r) => (Math.abs(r.x - p.x) < 80 && (Math.abs(this.offAt - r.x) <= (this.it.held.some((i) => this.it.things[i].kind === 'stick') ? HANDS2.under1 : HANDS2.under2) || this.upT >= HANDS2.wish)));
+    return !!this.row.ropes?.some((r) => Math.abs(p.x - r.x) < 80) && !this.row.ropes.some((r) => (Math.abs(r.x - p.x) < 80 && (Math.abs(this.offAt - r.x) <= (this.it.held.some((i) => this.it.things[i].kind === 'stick') ? HANDS2.under1 : HANDS2.under2) || this.upT >= HANDS2.wish || (p.grounded && !!host?.upPush && !host.upHeld /* (a flick begins with both) */))));
   }
   /** where he last left the ground; how long his thumb has been held up beside a rope (s) */
   private offAt = 0; private upT = 0;
-  private wishes(dt: number, host: PieceHost) { const p = host.player; if (p.grounded) this.offAt = p.x; this.upT = host.upHeld && this.row.ropes?.some((r) => Math.abs(p.x - r.x) < 40) ? this.upT + dt : 0; }
+  private wishes(dt: number, host: PieceHost) { const p = host.player; if (p.grounded) this.offAt = p.x; this.upT = (host.upHeld || host.upPush) && this.row.ropes?.some((r) => Math.abs(p.x - r.x) < 40) ? this.upT + dt : 0; }
   stops() { return this.limp0; }
   /** (sat down on the hot floor, or trotting back: his thumb does nothing, no hop either) */
   holdsHim() { return this.tools.sits > 0 || this.tools.trots; }

@@ -262,6 +262,8 @@ test('A ROPE HE HAS LET DOWN never takes a thing out of his full hands as he goe
       o.r.stand(o.rope.x + off, F); let n = 0; for (let k = 0; k < 30 * 14; k++) { o.r.frame({ press: k % 40 === 5, jump: k % 40 >= 5 && k % 40 < 12 }); if (o.it.count.thrown > n) n = o.it.count.thrown; if (o.r.p.grounded && Math.abs(o.r.p.x - (o.rope.x + off)) > 12) o.r.stand(o.rope.x + off, F); }
       assert.equal(n, 0, `${way} ${set}: from ${off} px beside it he lost ${n}`); }
     const u = go(); for (const q of way === 'pipe' ? ['lid', 'stick'] : ['sock', 'lid']) u.hold(sock(u, q)); u.r.stand(u.rope.x - 4, F); u.wait(0.2); u.r.frame({ press: true, jump: true }); for (let k = 0; k < 24; k++) u.r.frame({ jump: true }); assert.ok(u.r.p.climbing, `${way} ${set}: right under it`);
+    // (slid up and held, at its foot beside it, the stick in his hand: 14 places of the law stood there for good while this was no wish)
+    const s = go(); for (const q of ['stick', 'lid']) s.hold(sock(s, q)); s.r.stand(s.rope.x - 33, F); s.wait(0.2); for (let k = 0; k < 24 && !s.r.p.climbing; k++) s.r.frame({ up: true }); assert.ok(s.r.p.climbing, `${way} ${set}: up held`);
     const f = go(); f.hold(sock(f, 'lid')); f.r.stand(f.rope.x - 34, F); f.wait(0.2); f.r.frame({ press: true, jump: true }); for (let k = 0; k < 14 && !f.r.p.climbing; k++) f.r.frame({ jump: true }); assert.ok(f.r.p.climbing, `${way} ${set}: a hand free, beside it`);
   }
 });
