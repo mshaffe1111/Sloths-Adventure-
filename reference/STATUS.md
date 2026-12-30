@@ -25,6 +25,16 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**4:22 PM, Wed 12-30, lane look.**
+- **0.10.31 FROZEN: 2346e69546f095562a689fca6599565505df59c7** (t-eng-w5h), plan e8c819510ada, 1,514 test files + 28 jobs. Nine parts running since 4:20 PM (0 REL-52, 1 ENG-STEPFOOT, 2 ENG-W9HEAT, 3 ENG-W6A, 4 ENG-W6MUD, 5 ENG-W5T, 6 DIRECT-61, 7 ENG-W5JOIN, 8 ENG-W5H), about 40 min. REL-52's compare checks (cameras, lock, thumbs, 1-9 Normal, old save) until about 6:45 PM. My plays of 9-7 and 9-5 on it: running.
+- **0.10.30 (55f250b7e4):** GitHub still queued. REL-52's own list 792 of 1,501, 0 red; yesterday's candidate 0d6040a496 whole: 1,501, 0 red (REPORTED).
+- **GUARDIANS: the pause is over (3:59 PM), all on base 20061a4507.** After any join PIECE_KINDS.push(GUARDIAN_PIECE) must stand once in pieces/index.ts. Collar never falls; glow out as he is freed, faintly back at the end.
+  - 9-10 real: ENG-W5F 6144769c7d2c24503c544291ce00fafe16fbaec3, DIRECT-63 reads it cold (5:30 PM), then I play it.
+  - S-1 real about 5:20 (W8-PITCH-2); 2-10 real about 6:15 (DIRECT-64); 5-10 real about 7:00 (ENG-W6BASKET); 4-10 real about 7:15 (ENG-W5G; must cost a heart); 1-10 real about 8:00 (ENG-W6LIGHTS, words approved).
+  - 3-10: cat's head 8ee94ab3d7fd5e3106de1f861e1bad26edda2726 YES; strips of a run and a strike next.
+  - 6-10: waits for Matt's yes or no.
+- **Story heads** of Snake King, Queen, Sovereign: b849d849f04d06a0a9fb28f8bd10b2aee1506b33 YES, for the release after World 9's end.
+
 **3:51 PM, Wed 12-30, lane look.**
 - **0.10.30:** run 52804814550 still 20 of 20 queued (since 12:41 PM).
 - **THE JOIN:** ENG-W5H joins the last four on b31401713a: 9-6 e8c43f72c0fc7b912b2f3fbdd7bbac1c794e2697, 9-9 0792e6440a2356d0007d65b0fd3f1178b9b133bd, 9-7 e151b034c47c8fb752634b0bcc561e65128edde7 (ten flags in the order he meets them), 1-9 on Easy and the riddle list. Then FROZEN, then the eight parts at once (all machines ready).
