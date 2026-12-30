@@ -26,3 +26,11 @@ All on `t-eng-w6herd`, on main 0.10.29 (4b212821e).
 - If a test hand loses hearts, look at `knows` first: twice on 12-29 it was the adviser turning to and fro on one spot, not the level.
 - Sheets for the lead: `reference/qa-reports/310-cat/310-in-paint-upright.jpg`, `-sideways.jpg` (guardplay `stills=1.5 sharp`).
 - NOT RUN: whole suite, drawcheck, clipcheck, a real phone, sound.
+
+## Wed 12-30: THE REAL 3-10
+- `direct/level310.ts` (hall, row, words), `lightCatCast.ts` (cast), `level310.test.ts`; the toy (`--toy cat`, 8-76) plays the same level. The old fight is out; his old frames lie in `reference/art/w3-cat/src/`, for `pack.py` carves him from them.
+- In the story: `catSmall.ts` (sits, horn, after; his eyes alone in the arrival). Made by `reference/art/w3-cat/small.html`, `small.cjs`, `small.py`; after that `tools/art/journal/pack.py`.
+- The collar on its own neck is ART-W6's (`lightCatArt.ts` WORN).
+- The words have the lead's yes (12-30); the story text on his creature card goes to Matt with the pictures.
+- Open: the ending's card `story/cards/shadow-prowler.webp` still has the old head: ART-W6 has it. The word "Settled" under him in the creature book: SETTLED in `journal.ts` on ENG-W6A's branch.
+- Learned: never move a folder's files while tests run in it, not even to a newer hash (I lost a run so); say no time that was not read from the clock.

@@ -43,3 +43,14 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 **His line is said once** (DIRECT-64, the lead 12-29): a row with `won` has it on the card; storyBosses.ts then says `won: ''`, and the talk after it has his name alone. `guardianFaults` says so where it is forgotten.
 
 **THE COLLAR STAYS ON** (the lead, 12-30): a guardian who is freed keeps his collar. It never falls, cracks or opens: World 10 shows how all of them do, and that must stay the first time. Where a cast paints its glow: it goes out as he is freed, and comes back faintly in the last picture.
+
+**The drawn buttons** (ENG-W6HERD, 12-30): upright, with the buttons drawn on the glass, no `foot` a cast asks for in `look` lays his floor under Kick any more (320 x 568 showed it). In the frame, so for all of you; nothing to do.
+
+## Into the real game: what 3-10 needed (12-30; 8-10 by DIRECT-62 before it)
+1. `direct/level<id>.ts` with the row and `layout<id>`, its number in the registry; the cast in a file of its own that `pieces/index.ts` imports (never in a `*Harness.ts`); the toy's harness only passes both on. No `gray`; `ownLight: true`; a last thin floor under the shrine nobody sees (heldUp.test.ts).
+2. `worldsData.ts` `lair` (the map's line, the card's, `untimed`): with `goalWords` there are no clubs and no FIGHT.
+3. Words: `storyBosses.ts` (`intro`, `defeat`, `won: ''`, `scene`, `tip`), `BossCards.tsx` BOSS_DOT_LINE, `bossDefs.ts` BOSS_TIPS, `pokeyJournal.ts`, `creatureLore.ts`. None may say punch, hit, beat or fight.
+4. His picture everywhere else: `<him>Small.ts`, one sheet drawn by the level's own drawing (`reference/art/w3-cat/small.html`), used by `bossArt.ts` drawPaintedCardBoss, `crests.ts`, the journal (`tools/art/journal/frames.mts`, `pack.py`) and `StoryPlayer.tsx` (ask for it early). `bossArt.ts` NOT_DIZZY: no stars round who was not beaten. Look at him in every scene he is in, upright: `sceneList()` and `scenePanels()` name them.
+5. The old fight out: `BOSS_DEFS`, sprite, data, lair, bot tactic, cues, `vectorArt.ts`, his sheets (kept under `reference/art/` if yours are carved from them), CATALOG-MASTER.csv rows and `catalog_master.py --emit`. A test that only knew his fight goes with it; one that guards a rule of all fights moves to another guardian (bossTells.test.ts).
+6. `tools/perf/recordfiles.mjs <dist> --only <id>`; `level<id>.test.ts` after `level310.test.ts`.
+7. Walk it from the title to the stage card, both ways up, and look at every picture.
