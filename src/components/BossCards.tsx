@@ -27,7 +27,7 @@ export const BOSS_DOT_LINE: Record<number, string> = {
   2: 'He rolls hard. Hit him while he is dizzy.',
   3: 'He fades away. Turn and find him!',
   4: 'Stay close to the rocks, Pokey.',
-  5: 'Jump the venom, then hit what glows.',
+  5: 'Is that her best china, Pokey?', // (ENG-W89, 12-30)
   6: 'Low sweep, jump. High swipe, duck.',
   8: 'Shut your eyes when I say, Pokey.', // (the lead, 12-26)
   9: 'Fire comes at chest height. Duck or jump!',

@@ -10,7 +10,6 @@ import { openLeft, opensSoon, weakOpen, weakRect } from './bossAI.ts';
 import { drawBossEntity } from './vectorArt.ts';
 import { withHurtFlash } from './hurtFlash.ts';
 import { demoPlayer, drawMilo } from './miloVariants.ts';
-import { queenSprite } from './queenSprite.ts';
 import type { PaintedBoss } from './paintedBoss.ts';
 import { venomRig } from './venomRig.ts';
 import { crocSprite } from './crocSprite.ts';
@@ -21,6 +20,7 @@ import { drakeSprite } from './drakeSprite.ts';
 import { ironclawSprite } from './ironclawSprite.ts';
 import { drawGolemSmall } from './golemSmall.ts';
 import { drawMonarchSmall } from './monarchSmall.ts';
+import { drawQueenSmall } from './queenSmall.ts';
 import { thornbarkSprite } from './thornbarkSprite.ts';
 import { drawW4 } from './w4Art.ts';
 import { drawSkyPush } from './sovereignArt.ts';
@@ -35,8 +35,8 @@ import { cachedLinearGradient, cachedRadialGradient } from './gradCache.ts';
 const AURA_GLOW = [[0, '#fecaca'], [0.55, '#ef4444'], [1, 'rgba(239,68,68,0)']] as const;
 const OPEN_GLOW = [[0, 'rgba(255,255,255,0.95)'], [0.35, 'rgba(253,224,71,0.7)'], [1, 'rgba(251,146,60,0)']] as const;
 
-/** the bosses that have a painted version (none for 7 and 8: nobody fights the Golem or the Monarch: golemSmall.ts, monarchSmall.ts) */
-const PAINTED: Record<number, PaintedBoss> = { 1: venomRig, 2: crocSprite, 3: prowlerSprite, 4: sovereignSprite, 5: queenSprite, 6: reaverSprite, 9: drakeSprite, 10: ironclawSprite };
+/** the bosses that have a painted version (none for 5, 7 and 8: nobody fights the Queen, the Golem or the Monarch: queenSmall.ts, golemSmall.ts, monarchSmall.ts) */
+const PAINTED: Record<number, PaintedBoss> = { 1: venomRig, 2: crocSprite, 3: prowlerSprite, 4: sovereignSprite, 6: reaverSprite, 9: drakeSprite, 10: ironclawSprite };
 
 /** the poses the painted bosses strike on the story cards: calm, angry (while it speaks its threat) and beaten */
 const CARD_POSES: Record<number, [string, string, string]> = {
@@ -44,14 +44,17 @@ const CARD_POSES: Record<number, [string, string, string]> = {
   2: ['idle', 'roar', 'defeated'],
   3: ['idle', 'alert', 'dead'],
   4: ['glide', 'alert', 'dead'],
-  5: ['idle', 'screech', 'dead'],
   6: ['idle', 'roar', 'deadheap'],
   9: ['idle', 'enrage', 'petrified'],
   10: ['idle', 'roar', 'fallen'],
 };
 
+/** the guardians a story card shows after their level as they are, not dizzy: nobody beats the Queen of World 5 (`beaten` is how she is after it), and the General's fall is no joke */
+export const NOT_DIZZY: ReadonlySet<number> = new Set([5, 10]);
+
 /** draws the painted version of a boss for a story card (feet at the origin, facing right); false if this world has none or it is still loading */
 export function drawPaintedCardBoss(ctx: CanvasRenderingContext2D, world: number, angry: boolean, beaten: boolean): boolean {
+  if (world === 5) return drawQueenSmall(ctx, beaten ? 'after' : angry ? 'polite' : 'calm');
   if (world === 7) return drawGolemSmall(ctx);
   if (world === 8) return drawMonarchSmall(ctx);
   const painted = PAINTED[world];

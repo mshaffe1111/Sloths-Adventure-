@@ -442,9 +442,9 @@ export const BADGES: BadgeDef[] = [
   one('untouched_guardian', 'Untouched Guardian', 'gold', 'shield', 'boss', 'Beat a world guardian without taking a hit',
     (c) => won(c) && isGuardianStage(c.stage!.id) && noHit(c.stage!)),
   one('thorn_heart', 'Heart of Thorns', 'gold', 'thornheart', 'thornHeart', 'Free Thornbark and earn the Thorn Heart', (c) => c.thornHeart),
-  // World 5: "Nobody has ever not eaten the cake." Beat the Tarantula Queen with no cake sniffed and no cup drunk in the whole world: a stage he slipped on is
+  // World 5: "Nobody has ever not eaten the cake." Win the Tarantula Queen over (5-10) with no cake sniffed and no cup drunk on the way in the whole world (the cup she pours him at the end is hers to give, and does not count): a stage he slipped on is
   // made good by clearing it again without (w5Kit.ts recordCake, forgetCakes)
-  one('not_one_crumb', 'Not One Crumb', 'gold', 'cake', 'shield', 'Beat the Tarantula Queen with no cake sniffed and no cup of tea drunk in all of World 5',
+  one('not_one_crumb', 'Not One Crumb', 'gold', 'cake', 'shield', 'Come to the Tarantula Queen\'s table with no cake sniffed and no cup of tea drunk in all of World 5, and win her over',
     (c) => won(c) && c.stage!.id === '5-10' && c.cakeFree === true, { redo: (c) => c.cakeStages ?? [] }),
   one('jungle_hero', 'Jungle Hero', 'gold', 'trophy', 'trophy', 'Defeat General Iron-Claw and finish the game on Normal', finishedNormal),
 

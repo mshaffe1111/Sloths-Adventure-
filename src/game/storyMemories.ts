@@ -91,12 +91,12 @@ export const GARDEN = chapter({ name: 'MEMORY · GRANDMA\'S GARDEN', w: 5, m: 'g
 // ═════════════════════════════════ World 5 · the middle of the story ═════════════════════════════════
 
 /** the head of the Queen's table, the chair she dusts and the cup she fills (the plate of "Tea at four", where he sits down in it); she is on her table by the cup, her collar still on */
-const HEAD_OF_TABLE = { plate: 'tea-four', plateX: 0.76, zoom: 1, focusX: 0.5 }, STILL = pan(1, 0.5, 0.58, 1.05, 0.48, 0.58, 8), HOSTESS = 'B5@.505^.675*.32%>';
+const HEAD_OF_TABLE = { plate: 'tea-four', plateX: 0.76, zoom: 1, focusX: 0.5 }, STILL = pan(1, 0.5, 0.58, 1.05, 0.48, 0.58, 8), HOSTESS = 'B5@.505^.675*.32%<';
 
 export const TEA = chapter({ name: 'WORLD 5 · TEA WITH THE QUEEN', w: 5, m: 'dusk', cue: 'tender', i: 0.3, base: { ...HEAD_OF_TABLE, particles: 'petals' } }, [
   N('The Tarantula Queen didn\'t bow. She laid out four cups, a plate of small cakes, and a napkin that was clearly not a napkin. The fourth cup went at the head of the table, in front of an empty chair.', `P:idle@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { cue: 'comedy', i: 0.35, p: STILL }),
-  QUEEN('Sit. I know you\'re in a hurry. Sit anyway. I haven\'t poured for anyone in nine years, and I\'d like to remember how it\'s done.', `P:idle@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`),
-  D('Pokey, it\'s a trap.', `P:worried@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`),
+  QUEEN('I know you\'re in a hurry. Stay anyway. I haven\'t poured for anyone in nine years, and I\'d like to remember how it\'s done.', `P:idle@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`),
+  D('Pokey, it\'s still a trap.', `P:worried@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`),
   P('It\'s a tea.', `P:talk@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { p: STILL }),
   D('It\'s a trap with cookies, which is the worst kind. I\'m not drinking anything. I\'m forty percent sugar already.', '=', { sting: 'laugh' }),
   N('Pokey drank the whole cup, down to the leaves. The Queen watched every sip.', `P:happy@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { cue: 'tender', i: 0.4, p: STILL }),

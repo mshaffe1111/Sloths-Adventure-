@@ -10,7 +10,7 @@ import { CROC_ATLAS_SIZE, CROC_FRAMES } from '../../game/crocAtlasData.ts';
 import { IRONCLAW_ATLAS_SIZE, IRONCLAW_FRAMES } from '../../game/ironclawAtlasData.ts';
 import { MONARCH_SMALL, MONARCH_SMALL_URL } from '../../game/monarchSmall.ts';
 import { PROWLER_ATLAS_SIZE, PROWLER_FRAMES } from '../../game/prowlerAtlasData.ts';
-import { QUEEN_ATLAS_SIZE, QUEEN_FRAMES } from '../../game/queenAtlasData.ts';
+import { QUEEN_SMALL, QUEEN_SMALL_URL } from '../../game/queenSmall.ts';
 import { REAVER_ATLAS_SIZE, REAVER_FRAMES } from '../../game/reaverAtlasData.ts';
 import { SOVEREIGN_ATLAS_SIZE, SOVEREIGN_FRAMES } from '../../game/sovereignAtlasData.ts';
 import { THORNBARK_ATLAS_SIZE, THORNBARK_FRAMES } from '../../game/thornbarkAtlasData.ts';
@@ -45,7 +45,7 @@ const u = {
   croc: new URL('../../assets/enemies/croc-atlas.webp', import.meta.url).href,
   prowler: new URL('../../assets/enemies/prowler-atlas.webp', import.meta.url).href,
   sovereign: new URL('../../assets/enemies/sovereign-atlas.webp', import.meta.url).href,
-  queen: new URL('../../assets/enemies/queen-atlas.webp', import.meta.url).href,
+  queen: QUEEN_SMALL_URL,
   reaver: new URL('../../assets/enemies/reaver-atlas.webp', import.meta.url).href,
   golem: new URL('../../assets/w7/golem-crest.webp', import.meta.url).href,
   monarch: MONARCH_SMALL_URL,
@@ -75,7 +75,7 @@ export const CRESTS: Record<string, CrestSpec> = {
   '2': spec(GUARDIANS[1], u.croc, CROC_ATLAS_SIZE, CROC_FRAMES, 'roar', 0.8, 0.4, 122),
   '3': spec(GUARDIANS[2], u.prowler, PROWLER_ATLAS_SIZE, PROWLER_FRAMES, 'idle', 0.84, 0.45, 84),
   '4': spec(GUARDIANS[3], u.sovereign, SOVEREIGN_ATLAS_SIZE, SOVEREIGN_FRAMES, 'idle', 0.68, 0.33, 88),
-  '5': spec(GUARDIANS[4], u.queen, QUEEN_ATLAS_SIZE, QUEEN_FRAMES, 'idle2', 0.5, 0.45, 120),
+  '5': spec(GUARDIANS[4], u.queen, QUEEN_SMALL, { face: QUEEN_SMALL.face }, 'face', 0.5, 0.5, 290),
   '6': spec(GUARDIANS[5], u.reaver, REAVER_ATLAS_SIZE, REAVER_FRAMES, 'idle', 0.55, 0.2, 100),
   '7': spec(GUARDIANS[6], u.golem, { w: 260, h: 296 }, { face: { x: 0, y: 0, w: 260, h: 296 } }, 'face', 0.5, 0.52, 236),
   '8': spec(GUARDIANS[7], u.monarch, MONARCH_SMALL, { sign: MONARCH_SMALL.sign }, 'sign', 0.5, 0.5, 236),
