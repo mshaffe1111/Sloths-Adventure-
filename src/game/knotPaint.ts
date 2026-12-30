@@ -9,7 +9,7 @@ import type { KnotView } from './knotRounds.ts';
 import { KNOT_PX, KNOT_SHEET, type KnotPiece } from './knotSheet.ts';
 
 type C2 = CanvasRenderingContext2D; type Face = 'calm' | 'looks' | 'bliss' | 'angry' | 'strikes' | 'dazed' | 'tired';
-/** how thick: in his middle, at either end, and in his collar */ const FULL = 32, THIN = 23, NECK = 40, LINE = '#1d1210', GREEN = '#468a6d', /** how round he bends; where he is walked on he keeps closer to the way */ ROUND = 72, TAUT = 34, SKINS = 6;
+/** how thick: in his middle, at either end, and in his collar */ const FULL = 32, THIN = 23, NECK = 40, LINE = '#1d1210', /** down the front of his collar */ STONE = 9, GREEN = '#468a6d', /** how round he bends; where he is walked on he keeps closer to the way */ ROUND = 72, TAUT = 34, SKINS = 6;
 let sheet: HTMLImageElement | null = null, ready = false;
 export function warmKnot(): void { if (typeof Image === 'undefined' || sheet) return; const img = (sheet = new Image()); trackAtlas(img, new URL('../assets/enemies/knot.webp', import.meta.url).href, () => { ready = true; }, () => { sheet = null; }, () => { sheet = null; ready = false; }); }
 const P = KNOT_SHEET as Record<string, KnotPiece>;
@@ -81,13 +81,19 @@ function necked(v: KnotView, q: Pose, t: number): Pt[] {
   const p1 = { x: s.x + e.x * H, y: s.y + e.y * H }, p2 = { x: q.at.x - q.way.x * H, y: q.at.y - q.way.y * H }; for (let i = 1; i <= 16; i++) { const u = i / 16, o = 1 - u; line.push({ x: o ** 3 * s.x + 3 * o * o * u * p1.x + 3 * o * u * u * p2.x + u ** 3 * q.at.x, y: o ** 3 * s.y + 3 * o * o * u * p1.y + 3 * o * u * u * p2.y + u ** 3 * q.at.y }); } return line;
 }
 function collar(c: C2, q: Pose, half: 'far' | 'near') { const p = P[half], k = (P[q.face].wide! * 1.02) / 44; c.save(); c.translate(q.at.x + q.way.x, q.at.y + q.way.y); c.rotate(Math.atan2(q.way.y, q.way.x) + Math.PI / 2); c.scale(k, k * 0.9); c.drawImage(sheet!, p.x, p.y, p.w, p.h, -p.w / KNOT_PX / 2, -p.h / KNOT_PX / 2, p.w / KNOT_PX, p.h / KNOT_PX); c.restore(); }
+/** the stone on it, red while the General has him: the same one the cat of 3-10 wears */
+function stone(c: C2, q: Pose, pact: number) {
+  c.save(); c.translate(q.at.x + q.way.x, q.at.y + q.way.y); c.rotate(Math.atan2(q.way.y, q.way.x) + Math.PI / 2); c.translate(0, STONE);
+  if (pact > 0.02) { const g = c.createRadialGradient(0, 0, 1, 0, 0, 20); g.addColorStop(0, `rgba(255, 70, 70, ${(0.7 * pact).toFixed(3)})`); g.addColorStop(1, 'rgba(255, 70, 70, 0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 20, 0, 7); c.fill(); }
+  c.fillStyle = `rgb(${Math.round(70 + 185 * pact)}, ${Math.round(62 + 42 * pact)}, ${Math.round(78 + 4 * pact)})`; c.strokeStyle = LINE; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, -6.5); c.lineTo(5, 0); c.lineTo(0, 6.5); c.lineTo(-5, 0); c.closePath(); c.fill(); c.stroke(); c.restore();
+}
 export function paintBody(c: C2, v: KnotView, t: number): boolean {
   if (!ready || !sheet) return false; const q = pose(v, t), h = v.hole; c.save(); collar(c, q, 'far'); hose(c, necked(v, q, t), { neck: true, breath: t, weave: !!v.weave });
   // (out of the dark of his hollow)
   const g = c.createRadialGradient(h.x, h.y, 4, h.x, h.y, 34); g.addColorStop(0, 'rgba(34, 24, 18, 1)'); g.addColorStop(0.45, 'rgba(34, 24, 18, .9)'); g.addColorStop(1, 'rgba(34, 24, 18, 0)'); c.fillStyle = g; c.beginPath(); c.ellipse(h.x - 4, h.y, 26, 34, 0, 0, 7); c.fill(); c.restore(); return true;
 }
 export function paintHead(c: C2, v: KnotView, t: number): boolean {
-  if (!ready || !sheet) return false; const q = pose(v, t), p = P[q.face]; c.save(); c.translate(q.at.x, q.at.y); c.rotate(q.tilt); c.scale(q.f, 1); c.drawImage(sheet, p.x, p.y, p.w, p.h, -p.ax! / KNOT_PX, -p.ay! / KNOT_PX, p.w / KNOT_PX, p.h / KNOT_PX); c.restore(); collar(c, q, 'near'); return true;
+  if (!ready || !sheet) return false; const q = pose(v, t), p = P[q.face]; c.save(); c.translate(q.at.x, q.at.y); c.rotate(q.tilt); c.scale(q.f, 1); c.drawImage(sheet, p.x, p.y, p.w, p.h, -p.ax! / KNOT_PX, -p.ay! / KNOT_PX, p.w / KNOT_PX, p.h / KNOT_PX); c.restore(); collar(c, q, 'near'); stone(c, q, v.pact ?? 1); return true;
 }
 const ring = (x: number, y: number, w: number, h: number, a0: number, a1: number, n: number): Pt[] => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (i / n) * (a1 - a0); return { x: x + w * Math.cos(a), y: y + h * Math.sin(a) }; });
 /** his loop hangs across the way as a hoop: the far half behind Pokey, the near half before him */

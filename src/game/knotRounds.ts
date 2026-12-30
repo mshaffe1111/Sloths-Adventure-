@@ -25,7 +25,7 @@ export const COMES = {
 /** the end, once he is lifted: Pokey is under and past him, and turns round; and goes (s) */
 export const LEAVES = { turns: 1.7, goes: 4.3 } as const;
 /** what there is of him to be seen, this moment */
-export interface KnotView { /** his line from the hollow to his head */ pts: Pt[]; hole: Pt; /** left in the hollow (px) */ coil: number; head: 'sorry' | 'bleh' | 'calm' | 'rears' | 'strikes' | 'gk' | 'looks' | 'shy' | 'itches' | 'bliss'; since: number; /** what he looks at */ at: Pt; /** Dot, on her way round, and where she goes */ dot?: [Pt, Pt]; /** his loop, hanging or tight: half as wide, half as high */ loop?: { x: number; y: number; w: number; h: number }; /** he can be walked on */ bears?: boolean; /** so many knots he has in himself on the bough */ ties?: number; /** his nose is at Pokey's: now the hoop is worth something (0..1) */ open?: number; /** Pokey wonders */ asks?: boolean; /** a true knot: he crosses himself by turns over and under */ weave?: boolean }
+export interface KnotView { /** how bright the stone on his collar is (0..1). Unset: it burns */ pact?: number; /** his line from the hollow to his head */ pts: Pt[]; hole: Pt; /** left in the hollow (px) */ coil: number; head: 'sorry' | 'bleh' | 'calm' | 'rears' | 'strikes' | 'gk' | 'looks' | 'shy' | 'itches' | 'bliss'; since: number; /** what he looks at */ at: Pt; /** Dot, on her way round, and where she goes */ dot?: [Pt, Pt]; /** his loop, hanging or tight: half as wide, half as high */ loop?: { x: number; y: number; w: number; h: number }; /** he can be walked on */ bears?: boolean; /** so many knots he has in himself on the bough */ ties?: number; /** his nose is at Pokey's: now the hoop is worth something (0..1) */ open?: number; /** Pokey wonders */ asks?: boolean; /** a true knot: he crosses himself by turns over and under */ weave?: boolean }
 export interface UpRow extends KnotRow { /** boughs: the low one, then the high one */ start: number }
 export interface ThroughRow { x0: number; x1: number; floor: number; bough: Bough; hole: Pt; /** the middle of his loop */ loop: number; /** through it so often */ times: Readonly<Record<'normal' | 'easy', number>>; start: number; /** where the knot falls, across the way */ gate: number }
 export interface KnotRound extends GuardRound { readonly view: KnotView; /** what was to be heard since the last look */ noise: string[] }
@@ -106,6 +106,7 @@ export class UpHim implements KnotRound {
   }
 }
 
+/** the light on his collar is back so long after the knot is lifted (s), so bright */ export const PACT = { back: 3.1, faint: 0.35 } as const;
 /** THREE: he will not follow; he comes to look; and then through himself. And the end */
 export class ThroughHim implements KnotRound {
   noise: string[] = []; part: 'home' | 'nose' | 'rears' | 'strikes' | 'back' | 'gk' | 'slips' | 'tied' = 'home'; t = 0; private back: Pt = { x: 0, y: 0 }; /** so many steps he has come */ n = 0; private u = 0; private since = 0; private still = 0; private stirred = 0; private alone = 0; private stood = 0; /** Pokey has run through in vain so often; since the last time, and which way (s) */ vain = 0; private swings = 9; private way = 1; /** how far the hoop is open (0..1) */ private open = 0; /** Pokey's side of the loop, as he came to him */ side: 1 | -1 = -1; head: Pt; private aim: Pt = { x: 0, y: 0 }; private him: Pt; /** so often through himself, of so often */ times = 0; readonly need: number; private free = true;
@@ -160,11 +161,13 @@ export class ThroughHim implements KnotRound {
   }
   /** out under him, Pokey turns round once more; and he has opened his eyes */
   get looksBack() { return this.act === 'lifts' && this.s > LEAVES.turns && this.s < LEAVES.goes; }
+  /** HIS COLLAR STAYS ON (the lead, 12-30: how they fall is World 10's to show). Only the light of its stone goes out as he is scratched, and in the last picture it is back, faintly; as the cat's of 3-10 (lightCatArt.ts) */
+  get pact(): number { return this.act === 'scratched' ? Math.max(0, 1 - Math.max(0, this.s - 0.3) / 0.8) : this.act === 'lifts' ? PACT.faint * Math.max(0, Math.min(1, (this.s - PACT.back) / 1.4)) : 1; }
   /** the knot across the way: tight; and lifted */
   private gate(): KnotView {
     const R = this.row, F = R.floor, g = R.gate, fall = this.act === '' ? 0 : this.act === 'falls' ? Math.min(1, (this.s / 0.35) ** 2) : 1, lift = this.act === 'lifts' ? smooth(this.s / 1) : 0, itch = this.act === 'itches' ? Math.sin(this.s * 26) * 4 * (0.5 + 0.5 * Math.sin(this.s * 3)) : 0, cy = F - 74 - 190 * (1 - fall) - 150 * lift, pts: Pt[] = [R.hole, { x: R.bough.x0 - 6, y: R.bough.y - KNOT.off }, { x: R.bough.x1 + 13, y: R.bough.y - KNOT.off }];
     for (let i = 0; i <= 44; i++) { const a = 0.5 + (i / 44) * 2 * Math.PI * 0.94, W = 52 + 30 * lift; pts.push({ x: g + itch + W * Math.sin(2 * a), y: cy + (56 - 26 * lift) * Math.sin(3 * a + 0.4) }); }
     const bows = this.act === 'scratched' ? smooth(this.s / 0.5) : this.act === 'lifts' ? 1 : 0, head: Pt = { x: g - 62 - 6 * lift + itch, y: cy - 14 - 16 * bows * (1 - lift) + 48 * lift }; pts.push(head);
-    return { pts, hole: R.hole, coil: 0, head: this.act === 'itches' ? 'itches' : this.act === 'lifts' && this.s > LEAVES.turns ? 'looks' : this.act === 'scratched' || this.act === 'lifts' ? 'bliss' : 'gk', since: this.s, at: this.him, weave: true, asks: this.act === 'itches' && this.s > 1.1 };
+    return { pts, hole: R.hole, coil: 0, head: this.act === 'itches' ? 'itches' : this.act === 'lifts' && this.s > LEAVES.turns ? 'looks' : this.act === 'scratched' || this.act === 'lifts' ? 'bliss' : 'gk', since: this.s, at: this.him, weave: true, pact: this.pact, asks: this.act === 'itches' && this.s > 1.1 };
   }
 }

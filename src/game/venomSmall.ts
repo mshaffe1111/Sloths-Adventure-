@@ -8,8 +8,8 @@ import { VENOM_SMALL } from './venomSmallSheet.ts';
 
 export const VENOM_SMALL_URL = new URL('../assets/enemies/venom-small.webp', import.meta.url).href;
 export type VenomPose = keyof typeof VENOM_SMALL;
-/** story card units to a picture px (bossArt.ts drawPaintedCardBoss): 290 scene units high at scale 1, as he sits */
-const K = 290 / VENOM_SMALL.calm.h / (3 * 0.62 * 1.3);
+/** story card units to a picture px (bossArt.ts drawPaintedCardBoss): 320 scene units high at scale 1, as he sits */
+const K = 320 / VENOM_SMALL.calm.h / (3 * 0.62 * 1.3);
 let img: HTMLImageElement | null = null, ready = false;
 /** asked for, and there */
 export function loadVenomSmall(): boolean {
