@@ -33,7 +33,19 @@ export const SEED_LIST_TARGET = 300;
 export const QUIET_MAX = 4;
 
 /** one stage's list as stored: section ids once (`dict`), then per seed its packed plan (packPlan) */
-export interface PackedList { dict: string[]; seeds: number[]; plans: string[]; quiet?: number[]; outro?: number[] }
+export interface PackedList { dict: string[]; seeds: number[]; plans: string[]; quiet?: number[]; outro?: number[]; stamp?: string }
+
+/**
+ * The generator's stamp this game was built with (tools/engine/genStamp.mjs, a hash of the generator and its kits, put in by the build):
+ * a list written under the same stamp (`stamp`, tools/engine/provenKept.ts) is taken at its word at play; under another, or none (Node,
+ * a list just rebuilt), a plan is laid and judged the long way, as ever. So a stale list costs a slow start, never an unproven level.
+ */
+declare const __GEN_STAMP__: string | undefined;
+let genStamp: string | undefined = typeof __GEN_STAMP__ !== 'undefined' ? __GEN_STAMP__ : undefined;
+/** the tests and the tools, which no build stamps: play as a game built with this stamp; returns the undo */
+export function plantGenStamp(s: string | undefined): () => void { const was = genStamp; genStamp = s; return () => { genStamp = was; }; }
+/** is the stage's list written under this very generator */
+export const listStamped = (stageId: string): boolean => { const s = list(stageId)?.stamp; return !!s && s === genStamp; };
 type Replay = NonNullable<BuildRequest['replay']>;
 const JOIN = { walk: 'w', step: 's', pit: 'p', jump: 'j', turn: 't' } as const;
 const UNJOIN: Record<string, PlanSlot['join']> = { w: 'walk', s: 'step', p: 'pit', j: 'jump', t: 'turn' };
@@ -69,7 +81,8 @@ export function unpackPlan(s: string, dict: readonly string[]): Replay {
 
 /** a list as a version: its seeds and packed plans hashed (FNV-1a, 8 hex digits). The index holds it (seedlist.ts writes it), so a run can
  *  say which list it was drawn from without the list in hand (testRound.ts) */
-export function listVersion(l: PackedList): string {
+export function listVersion({ stamp: _, ...l }: PackedList): string {
+  // (the layouts alone: the stamp is written anew with every release, and names no other layout)
   const s = JSON.stringify(l);
   let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++) {
@@ -245,7 +258,7 @@ export function provenPlan(stageId: string, seed: number): Replay | undefined {
 export function buildPlayStage(config: LevelConfig, kit: WorldKit, seed: number, difficulty: Difficulty): Gen2Stage {
   const r = provenPlan(config.id, seed);
   if (r) {
-    const st = buildGen2Stage({ config, kit, seed, difficulty, replay: r });
+    const st = buildGen2Stage({ config, kit, seed, difficulty, replay: listStamped(config.id) ? { ...r, proven: true } : r });
     if (!st.gen2.errors?.length) return st;
   }
   return provenGen2Stage({ config, kit, seed, difficulty });

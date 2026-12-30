@@ -8,6 +8,8 @@ import { readFileSync } from 'node:fs';
 // @ts-ignore (a plain .mjs tool, shared with tools/perf/chunkcheck.mjs and its test)
 import { chunkOf } from './tools/perf/chunkplan.mjs';
 import { stageFiles, swLine } from './tools/perf/stagefilesplugin.ts';
+// @ts-ignore (a plain .mjs tool: the generator's stamp, gen2/seedList.ts GEN_STAMP)
+import { genStamp } from './tools/engine/genStamp.mjs';
 
 // the time of the latest commit, shown on the start screen so you can tell which version a device has. The deploy checks out the commit,
 // so git has it; GAME_BUILD_TIME overrides it (the preview build has no git folder); the build time is the last resort.
@@ -41,7 +43,7 @@ export default defineConfig(() => {
   const buildTime = lastUpdate();
   return {
     base,
-    define: { __GIT_COMMIT__: JSON.stringify(gitCommit()), __BUILD_TIME__: JSON.stringify(buildTime), __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version) },
+    define: { __GEN_STAMP__: JSON.stringify(genStamp()), __GIT_COMMIT__: JSON.stringify(gitCommit()), __BUILD_TIME__: JSON.stringify(buildTime), __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version) },
     plugins: [
       react(),
       // the published stamp an open copy of the game compares itself with (src/game/updates.ts)

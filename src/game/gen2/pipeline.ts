@@ -5286,6 +5286,9 @@ function buildGen2StageOn(req: BuildRequest): Gen2Stage {
   // the flags are judged by the same rule as every rolled stage's; a lay that cannot run is refused by name, chaseLay.ts)
   // (and its rolling nuts and fruit once the chase is laid, before the verdicts, so the ground a by-ground lay clears is the ground judged)
   const chased = layChaseStage(st, (uid) => PIECES_OF.get(st)?.get(uid) ?? [], req.kit, req.difficulty === 'easy');
+  // (a proven plan under the generator's own stamp: judged when its list was written and by CI since, with every rule below; none of them
+  // changes the stage. gen2/seedList.ts GEN_STAMP)
+  if (req.replay?.proven && !st.gen2.errors?.length && !chased.length) { st.gen2.errors = []; return st; }
   applyVerdicts(st, req);
   st.gen2.errors = rollErrors(st.gen2);
   st.gen2.errors.push(...chased);
