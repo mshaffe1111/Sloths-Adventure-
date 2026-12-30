@@ -10,7 +10,7 @@ def walk(cx,cy,tail,base,*r): h,i=ringed(*r); return dict(k=.74,neck=(cx,cy),hea
 T=lambda *p:[P0,*p,(-9,260)]
 B={
  'stalk':('idle_020',dict(k=.74,neck=(284,60),head=[(330,-30),(327,18),(319,32),(313,60),(313,96),(318,108),(332,118),(357,131),(420,131),(420,-30)],ring=[(300,1),(286,6),(275,13),(266,29),(260,50),(260,66),(264,82),(272,97),(284,107),(306,104),(306,99),(292,91),(284,75),(281,57),(285,38),(293,24),(302,18),(317,30),(329,20),(312,8),(307,0)],tail=T((82,60),(97,66),(110,52),(112,70),(108,92),(84,97),(80,112),(70,132),(60,170)),base=(108,62))),
- 'lifts':('hurt_002',dict(k=.74,neck=(262,64),head=[(268,-30),(270,20),(281,40),(296,58),(308,72),(316,92),(420,92),(420,-30)],ring=[(256,27),(244,33),(249,50),(253,66),(262,79),(276,89),(290,88),(300,86),(299,72),(283,71),(271,60),(262,46),(259,32)],tail=T((104,92),(110,96),(105,112),(103,135),(80,160),(60,235)),base=(106,108))),
+ 'lifts':('hurt_002',dict(k=.74,spots=.8,neck=(262,64),head=[(268,-30),(270,20),(281,40),(296,58),(308,72),(316,92),(420,92),(420,-30)],ring=[(256,27),(244,33),(249,50),(253,66),(262,79),(276,89),(290,88),(300,86),(299,72),(283,71),(271,60),(262,46),(259,32)],tail=T((104,92),(110,96),(105,112),(103,135),(80,160),(60,235)),base=(106,108))),
  'leap':('defeated_006',dict(k=.80,spots=1.0,neck=(280,48),head=[(306,-30),(303,20),(298,45),(302,66),(314,76),(330,84),(420,84),(420,-30)],ring=[(286,5),(276,14),(267,20),(264,36),(262,56),(267,72),(278,85),(290,91),(297,80),(284,70),(276,56),(276,40),(284,24),(298,14)],tail=T((112,58),(121,64),(112,84),(98,99),(76,105),(62,114),(50,122),(-9,122)),base=(112,76))),
  'walk0':('walk_006',walk(315,47,T((118,40),(127,62),(131,88),(108,100),(98,135),(95,200)),(130,74),(326, 12),(314, 50),(345, 84))),
  'walk1':('walk_012',walk(325,47,T((130,40),(138,62),(137,84),(120,96),(103,108),(98,200)),(138,74),(341, 21),(327, 58),(344, 92))),
@@ -26,23 +26,52 @@ def shade(b,top=1.16,low=.74,y0=None,y1=None):
     ys=np.where(b[...,3].max(1)>20)[0]; y0=ys[0] if y0 is None else y0; y1=ys[-1] if y1 is None else y1; t=np.clip((np.arange(b.shape[0])-y0)/(y1-y0),0,1); k=(top+(low-top)*t**1.1)[:,None,None]; b=b.copy(); b[...,:3]=np.minimum(b[...,:3]*k,b[...,3:]); return b
 def grey(a):
     r=a[...,:3]; warm=np.clip((r[...,0]-r[...,2]-3)/6,0,1)*(r.max(-1)<150); l=r.min(-1); a[...,:3]=r*(1-warm[...,None])+(l[...,None]*np.array([.95,1,1.2]))*warm[...,None]; return a
-def part(n,q):
+# HIS COLLAR (the lead, 12-30): one closed iron band with round studs, painted once for all twelve bodies; it goes round his neck and out of sight at the neck's own outline; no spike. The red stone is the code's, in the middle of it.
+# per body: `top` and `low`, the clean lines of his neck, from his shoulder and his chest to under his head; `mid`, the middle of the band from the nape to the throat; `front`, what lies before it (a leg)
+COLLAR={
+ 'stalk':dict(top=[(258,9),(277,4),(300,8),(318,17),(345,32)],low=[(266,102),(280,108),(300,112),(332,118)],mid=[(303,8),(283,22),(271,46),(271,70),(280,91),(295,108)],front=[(262,106),(283,103),(300,106),(330,112),(350,125),(350,150),(262,150)],ink=(1,4)),
+ 'lifts':dict(top=[(238,36),(250,31),(260,21),(274,2)],low=[(266,97),(277,92),(290,85),(312,80)],mid=[(254,22),(251,42),(256,60),(265,75),(285,96)],studs=(.30,.69,.86)),
+ 'leap':dict(top=[(258,10),(273,15),(288,18),(322,24)],low=[(262,78),(284,88),(300,87),(318,85)],mid=[(283,17),(272,33),(268,51),(272,70),(284,88)],front=[(236,70),(250,75),(272,85),(289,92),(300,96),(300,120),(236,120)]),
+ 'flat':dict(top=[(284,10),(298,17),(311,19),(342,26)],low=[(290,74),(305,77),(318,82),(340,84)],mid=[(311,19),(303,34),(301,49),(304,64),(312,80)],front=[(270,69),(295,74),(312,79),(326,86),(345,96),(345,120),(270,120)]),
+ 'walk0':dict(top=[(290,7),(304,9),(318,10),(330,14),(352,26)],low=[(299,98),(311,92),(326,92),(348,96)],mid=[(321,10),(311,28),(308,48),(312,68),(321,89)]),
+ 'walk1':dict(top=[(304,6),(320,13),(335,16),(358,22)],low=[(302,100),(314,94),(332,95),(352,100)],mid=[(336,16),(322,34),(317,55),(321,75),(332,94)]),
+ 'walk2':dict(top=[(304,13),(320,21),(333,24),(358,32)],low=[(303,92),(310,96),(323,103),(348,112)],mid=[(333,24),(318,42),(310,64),(312,85),(329,110)],studs=(.11,.30,.69)),
+ 'walk3':dict(top=[(302,16),(315,27),(328,35),(350,52)],low=[(287,99),(294,103),(306,109),(334,116)],mid=[(321,30),(306,50),(297,71),(298,91),(314,118)],studs=(.11,.30,.69)),
+ 'walk4':dict(top=[(298,8),(313,18),(326,25),(348,44)],low=[(296,95),(302,96),(313,102),(338,109)],mid=[(320,21),(307,40),(300,60),(301,80),(318,110)],studs=(.11,.30,.69)),
+ 'walk5':dict(top=[(294,7),(311,9),(324,14),(348,32)],low=[(302,94),(314,96),(327,99),(348,104)],mid=[(317,10),(307,27),(303,46),(307,66),(320,93)],front=[(296,95),(312,92),(330,95),(350,104),(350,140),(296,140)],ink=(0,4)),
+}
+SITS=[(160,30),(172,40),(188,46),(204,46),(221,40)] # (the same where he sits, in that picture's own px)
+def line(p,n=160):
+    p=np.array(p,float); d=np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T))]; from scipy.interpolate import CubicSpline as CS; return CS(d,p)(np.linspace(0,d[-1],n))
+def bare_neck(a,f,q,ring):
+    """the old iron off him, spikes and all, and his plain coat where it was, inside the neck's clean lines"""
+    C_=COLLAR[q]; h,w=a.shape[:2]; yy,xx=np.mgrid[0:h,0:w]; M=line(C_['mid'])+4; edge_=np.interp(yy[:,0],M[:,1],M[:,0]); y0,y1=M[0,1]-16,M[-1,1]+2
+    old=nd.binary_dilation(poly(a.shape,np.array(ring)+4)>128,iterations=5)|((xx>edge_[:,None]-8)&(yy>y0)&(yy<y1)); neck=poly(a.shape,np.vstack([line(C_['top']),line(C_['low'])[::-1],(line(C_['mid'])-(24,0))[30:125][::-1]])+4,.35)/255.
+    old=old|((neck>.5)&(xx>edge_[:,None]-9)); frt=poly(a.shape,np.array(C_['front'])+4)>128 if 'front' in C_ else np.zeros((h,w),bool); old&=~frt; o=cv2.GaussianBlur(old.astype(np.float32),(0,0),.8)
+    x=int(M[80,0]); y=int(M[70,1]); coat=np.median(f[y-26:y+14,x-52:x-16,:3].reshape(-1,3),0); al=f[...,3]/255.; al2=al*(1-o)+neck*o; rgb=f[...,:3]*(1-o[...,None])+coat*o[...,None]; return np.dstack([np.where((al<.5)[...,None]&(neck>.1)[...,None],coat,rgb),np.maximum(al2,neck*(~frt))*255]).astype(np.float32)
+def band(b,mid,wide,z=U,front=None,off=4,studs=(.11,.30,.69,.86),ink_=None):
+    """the band on a picture z times the source (clear parts taken in): iron with a light down its middle, darker where it turns away, inked on both sides, four round studs"""
+    h,w=b.shape[:2]; M=(line(mid,700)+off)*z; yy,xx=np.mgrid[0:h,0:w]; from scipy.spatial import cKDTree as KT; x0,y0=np.maximum(M.min(0)-wide*z*1.4,0).astype(int); x1,y1=(M.max(0)+wide*z*1.4).astype(int); sl=(slice(y0,min(h,y1)),slice(x0,min(w,x1))); P=np.c_[xx[sl].ravel(),yy[sl].ravel()]
+    dd,i=KT(M).query(P); T_=np.gradient(M,axis=0); T_/=np.hypot(*T_.T)[:,None]; r=P-M[i]; v=(r*np.c_[-T_[i,1],T_[i,0]]).sum(1)/(wide*z/2); past=np.abs((r*T_[i]).sum(1))>.6*z; u=i/(len(M)-1.); sh=yy[sl].shape; v=v.reshape(sh); u=u.reshape(sh); inside=np.clip((1-np.abs(v))*wide*z/2/1.2+.5,0,1)*(~past.reshape(sh))
+    al=b[sl][...,3]/255.; 
+    if front is not None: inside=inside*(1-poly(b.shape,(np.array(front)+off)*z,1.)[sl]/255.)
+    dn=1-.42*np.clip(np.abs(u-.5)*2-.35,0,1)**1.3*1.5; l=(106+38*np.exp(-((v-.12)/.42)**2)-26*np.clip(np.abs(v)-.55,0,1)/.45)*dn; ink=np.clip((np.abs(v)-.80)/.10,0,1); l=l*(1-ink)+15*ink; l*=1-.22*np.exp(-((np.abs(v)-.62)/.05)**2)  # (a fine groove along each side)
+    c=np.stack([l*.90,l*.95,l*1.05],-1)
+    for q in studs:
+        m=M[int(q*(len(M)-1))]; t=T_[int(q*(len(M)-1))]; fl=np.sqrt(max(.12,1-(abs(q-.5)*2*.92)**2)); R=wide*z*.225; px,py=xx[sl]-m[0],yy[sl]-m[1]; ct=(px*t[0]+py*t[1])/fl; cn=-px*t[1]+py*t[0]; e=np.hypot(ct,cn)/R; k=np.clip((1.32-e)*R/1.5,0,1)[...,None]; c=c*(1-k)+np.array([13,14,19])*k
+        k=np.clip((1-e)*R/1.5,0,1)[...,None]; s_=np.clip(1-np.hypot(px+R*.30,py+R*.38)/(R*1.45),0,1); g=(96+134*s_**.9)*dn[int(np.clip(m[1]-sl[0].start,0,sh[0]-1)),int(np.clip(m[0]-sl[1].start,0,sh[1]-1))]**.6; c=c*(1-k)+np.stack([g*.92,g*.96,g*1.03],-1)*k
+    lie=1-.34*np.exp(-np.maximum(np.abs(v)-1,0)*wide/2/3.2)*(np.abs(v)>.9)*(~past.reshape(sh)); out=b.copy(); k=(inside)[...,None]; out[sl][...,:3]=out[sl][...,:3]*lie[...,None]*(1-k)+c*k*al[...,None]
+    if ink_: # (the line of the leg before it)
+        g_l=np.zeros((h,w),np.uint8); cv2.polylines(g_l,[np.int32((np.array(front[ink_[0]:ink_[1]],float)+off)*z*16)],False,255,int(1.5*z),cv2.LINE_AA,4); k=(g_l/255.)[...,None]*b[...,3:]/255; out[...,:3]=out[...,:3]*(1-k)+np.array(INK,np.float32)*k
+    return out
+def part(n,q,name=None):
     a=np.asarray(cut(n)).astype(np.float32).copy(); a[...,3]*=1-np.maximum(poly(a.shape,q['head']),poly(a.shape,q['tail']))/255.; a[...,3]*=nd.binary_dilation(nd.binary_opening(a[...,3]>110,iterations=2),iterations=3); lb,k=nd.label(a[...,3]>60)
     if k>1: s=nd.sum(np.ones_like(lb),lb,range(1,k+1)); a[...,3]=np.where((lb==0)|(lb==1+int(np.argmax(s))),a[...,3],0)
     w=not n.startswith(('pounce','gallop')); a=np.pad(a,((4,4),(4,4),(0,0))); f=fur(grey(a.copy()),gain=1.62 if w else 1.68,mix=.72,even=.3 if w else .6)
     if w: l=f[...,:3].max(-1); one=l[...,None]*np.array([.615,.675,1.0]); s_=(np.clip((l-26)/20,0,1)*.8)[...,None]; f[...,:3]=f[...,:3]*(1-s_)+one*s_  # (one coat, whichever clip he comes from)
-    if 'ring' in q: # (the collar stays iron, the same iron on every body; its red stones are the code's to light)
-        m=poly(a.shape,np.array(q['ring'])+4,.7)/255.; 
-        if 'spots' in q: K_=marks((a.shape[0]*U,a.shape[1]*U),k=q['spots'],turn=-14,at=(7,3)); K_=cv2.resize(K_,(a.shape[1],a.shape[0]),interpolation=cv2.INTER_AREA); f[...,:3]*=(1+(K_-1)*.62)[...,None] # (this clip has lost its rosettes: his own again)
-        f[...,:3]=f[...,:3]*(1-m[...,None])+iron(a,m)*m[...,None]
+    if 'spots' in q: K_=marks((a.shape[0]*U,a.shape[1]*U),k=q['spots'],turn=-14,at=(7,3)); K_=cv2.resize(K_,(a.shape[1],a.shape[0]),interpolation=cv2.INTER_AREA); f[...,:3]*=(1+(K_-1)*.62)[...,None] # (this clip has lost its rosettes: his own again)
+    if name in COLLAR: C_=COLLAR[name]; f=bare_neck(a,f,name,q['ring']); return shade(edge(band(big(f),C_['mid'],10.4/q['k'],front=C_.get('front'),ink_=C_.get('ink'),studs=C_.get('studs',(.11,.30,.69,.86))),trim=1.7 if n.startswith(('walk','idle')) else .9))
     return shade(edge(big(f),trim=1.7 if n.startswith(('walk','idle')) else .9))
-def iron(a,m):
-    """what of `a` lies under `m`, as the one iron his collar is made of"""
-    l=a[...,:3].max(-1); r=a[...,:3]; l=np.where((r[...,0]>r[...,1]+14)|(r[...,1]>r[...,0]+14),l*.62,l); o=(m>.5)&(l>30)&(a[...,3]>200); l=np.clip(l*(96/max(1,np.median(l[o]))),0,235); l=np.where(l<30,l*.8,l); return np.stack([l*.9,l*.94,l*1.04],-1)
-def collared(j):
-    """the jaguar's body has no collar: the one out of hurt_002, turned and laid round his neck (half its size: a picture of 2 px a source px was halved)"""
-    a=np.asarray(cut('hurt_002')).astype(np.float32); ring=B['lifts'][1]['ring']; m=poly(a.shape,ring,.6)/255.*(a[...,3]>128); lay=np.dstack([iron(a,m)*m[...,None],m*255]).astype(np.float32); t=np.radians(-40); k=1.93/2; c,q=np.cos(t)*k,np.sin(t)*k; A=np.array([[c,-q],[q,c]]); to=np.array([(307+8)/2,(121-80+8)/2]); M=np.c_[A,to-A@np.array([249,33])]
-    o=cv2.warpAffine(lay,M,(j.shape[1],j.shape[0]),flags=cv2.INTER_CUBIC); o=np.clip(o,0,255); al=o[...,3:]/255; r=j.copy(); r[...,:3]=o[...,:3]+j[...,:3]*(1-al); return r
 TAILS=[(98,70),(89,87),(77,101),(62,112),(46,118.5),(30,118.5),(17.5,110),(11.5,96),(13,82),(20.5,73)]
 def tail_part(L=150,k=.74):
     """his own tail out of idle_020 laid out straight: its root left, its tip closed; dark rings, a dark tip"""
@@ -106,18 +135,18 @@ def rim(b,k,wide=2.1,p=4):
 HEAD_AT={'stalk':(3,-2,0),'lifts':(-6,-24,-8),'leap':(-3,-6,-3),'flat':(-1,-15,4),'sit':(-18,-40,-8),'sit1':(-14,-34,6)}  # (units from `neck`, and turned, degrees)
 g_=lambda m:cv2.GaussianBlur(m.astype(np.float32),(0,0),1.5)
 ARM=dict(turn=-88,**{'from':(306,358),'to':(356,382)},upper=[(286,282),(330,268),(362,300),(382,340),(388,372),(380,398),(358,411),(334,402),(312,372),(292,330)],fade=(292,26),own=(330,300))
-STONE={'stalk':(266,57),'lifts':(258,64),'leap':(270,60),'flat':(302,58),'walk0':(308,61),'walk1':(316,63),'walk2':(307,71),'walk3':(296,75),'walk4':(301,66),'walk5':(307,59)}
+STONE={n:tuple(line(c['mid'])[80]) for n,c in COLLAR.items()}  # (the red stone: the middle of the band)
 def main():
     items=[]; lit=lambda v:(v[0]+2,v[1]+4)
     def put(name,b,k,at,more={}):
         if name not in ('paw','tail','arm'): b=rim(b,k); at=lit(at); more={q:lit(v) for q,v in more.items()}
         items.append((name,shrink(b,k),k,at,more))
     for name,(n,q) in B.items():
-        b=part(n,q); k=q['k']; ys=np.where(b[...,3].max(1)>120)[0]; g=ys[-1]/U; put(name,b,k,(q['neck'][0]+4,g),{'neck':(q['neck'][0]+4,q['neck'][1]+4),'tail':(q['base'][0]+4,q['base'][1]+4),**({'head':tuple(q['neck'][c_]+4+HEAD_AT.get(name,(0,0,0))[c_]/k for c_ in (0,1)),'stone':(STONE[name][0]+4,STONE[name][1]+4)} if name in STONE else {})})
+        b=part(n,q,name); k=q['k']; ys=np.where(b[...,3].max(1)>120)[0]; g=ys[-1]/U; put(name,b,k,(q['neck'][0]+4,g),{'neck':(q['neck'][0]+4,q['neck'][1]+4),'tail':(q['base'][0]+4,q['base'][1]+4),**({'head':tuple(q['neck'][c_]+4+HEAD_AT.get(name,(0,0,0))[c_]/k for c_ in (0,1)),'stone':(STONE[name][0]+4,STONE[name][1]+4)} if name in STONE else {})})
     # he sits: the freed jaguar's own body
     j=np.asarray(Image.open(R+'src/assets/w6to10/props/guardiansfree.webp').convert('RGBA').crop((0,80,522,534))).astype(np.float32).copy(); off=np.array([0,80]); m=poly(j.shape,np.array(SIT)-off)/255.; hole=poly(j.shape,np.array([(310,430),(296,446),(284,458),(312,465),(330,476),(342,476),(336,462),(322,446)])-off)/255.; j[...,3]=m*(1-hole)*255
     bad=(j[...,:3].min(-1)>135)&(np.mgrid[0:j.shape[0],0:j.shape[1]][0]<340); j[...,:3]=cv2.inpaint(np.clip(j[...,:3],0,255).astype(np.uint8),nd.binary_dilation(bad,iterations=2).astype(np.uint8)*255,4,cv2.INPAINT_TELEA)
-    j=cv2.resize(np.pad(j,((8,8),(8,8),(0,0))),None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); s=.29; j=collared(fur(j,gain=1.34,mix=.72,to=(74,82,118))); b=shade(edge(big(j),trim=.3,ink=1.35*1/(s*2),soft=4)); ys=np.where(b[...,3].max(1)>120)[0]; f=lambda x,y:((x+8)/2,(y-80+8)/2); m_=lambda:{'neck':f(372,166),'tail':f(118,455),'head':(f(372,166)[0]-18/(s*2),f(372,166)[1]-40/(s*2)),'stone':f(338,149)}; put('sit',b,s*2,(f(372,0)[0],ys[-1]/U),m_())
+    j=cv2.resize(np.pad(j,((8,8),(8,8),(0,0))),None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); s=.29; j=fur(j,gain=1.34,mix=.72,to=(74,82,118)); pale=nd.binary_dilation((j[...,:3].min(-1)>112)&(poly(j.shape,[(145,14),(172,14),(186,40),(165,46),(145,40)])>128),iterations=1); j[...,:3][pale]=(66,72,106); on=lambda q:band(q,SITS,10.4/(s*2),off=0,studs=(.42,.66,.88)); b=shade(edge(on(big(j)),trim=.3,ink=1.35*1/(s*2),soft=4)); ys=np.where(b[...,3].max(1)>120)[0]; f=lambda x,y:((x+8)/2,(y-80+8)/2); m_=lambda:{'neck':f(372,166),'tail':f(118,455),'head':(f(372,166)[0]-18/(s*2),f(372,166)[1]-40/(s*2)),'stone':(172.5,40.5)}; put('sit',b,s*2,(f(372,0)[0],ys[-1]/U),m_())
     # (the same with his near front leg away: he washes, and the paw at his mouth is that one. Four legs)
     at_=lambda pts,soft=.35:poly(j.shape,(np.array(pts,float)-off+8)/2,soft)/255.; j1=j.copy(); see=lambda x,y:j[int((y-80+8)/2),int((x+8)/2),:3]
     leg=curve([(262,352),(280,344),(300,338),(330,338),(349,342),(355,360),(361,392),(369,424),(378,452),(400,478),(440,520),(400,530),(345,524),(341,494),(322,446),(300,412)],6); gone=at_(leg)
@@ -129,7 +158,7 @@ def main():
     foot=at_([(376,452),(430,452),(480,460),(480,520),(376,520)],.3); a1*=1-foot; src=at_([(333,450),(390,450),(398,466),(414,472),(431,482),(439,502),(424,514),(398,518),(358,517),(350,505),(341,476)],.4)*(j[...,3]/255); k_=.91; o=(np.array([333,452])-off+8)/2; to=(np.array([377,452])-off+8)/2
     lay=np.dstack([j[...,:3]*.86*src[...,None],src*255]).astype(np.float32); lay=np.clip(cv2.warpAffine(lay,np.float32([[k_,0,to[0]-k_*o[0]],[0,k_*1.04,to[1]-k_*1.04*o[1]]]),(j.shape[1],j.shape[0]),flags=cv2.INTER_CUBIC),0,255); al=lay[...,3:]/255
     j1[...,:3]=lay[...,:3]+j1[...,:3]*(1-al); j1[...,3]=np.maximum(a1,lay[...,3])
-    b1=shade(edge(big(j1),trim=.3,ink=1.35*1/(s*2),soft=4)); put('sit1',b1,s*2,(f(372,0)[0],ys[-1]/U),{**m_(),'head':tuple(f(372,166)[c0]+HEAD_AT['sit1'][c0]/(s*2) for c0 in (0,1)),'arm':f(*ARM['own'])})
+    b1=shade(edge(on(big(j1)),trim=.3,ink=1.35*1/(s*2),soft=4)); put('sit1',b1,s*2,(f(372,0)[0],ys[-1]/U),{**m_(),'head':tuple(f(372,166)[c0]+HEAD_AT['sit1'][c0]/(s*2) for c0 in (0,1)),'arm':f(*ARM['own'])})
     # the arm he washes: his own near leg out of the same picture, bent up: from his shoulder (its own point) down to the elbow and up to his mouth
     j=np.pad(j,((0,0),(0,70),(0,0))) # (room for the paw)
     sc=lambda pts:(np.array(pts,float)-off+8)/2; legm=at_([(281,374),(286,352),(312,338),(349,338),(355,360),(361,392),(372,424),(386,452),(398,467),(414,471),(431,481),(440,501),(425,515),(398,519),(360,517),(346,502),(337,482),(322,452),(299,404)],.3)*(j[...,3]/255); lay=np.dstack([j[...,:3]*legm[...,None],legm*255]).astype(np.float32); t_=np.radians(ARM['turn']); c_,q_=np.cos(t_),np.sin(t_); A_=np.array([[c_,-q_],[q_,c_]]); E0,E1=sc(ARM['from']),sc(ARM['to']); lay=np.clip(cv2.warpAffine(lay,np.c_[A_,E1-A_@E0],(j.shape[1],j.shape[0]),flags=cv2.INTER_CUBIC),0,255)
@@ -145,12 +174,13 @@ def main():
     crop=[]
     for name,o,k,at,more in items:
         al=o[...,3]>8; ys,xs=np.where(al.any(1))[0],np.where(al.any(0))[0]; x0,y0,x1,y1=xs[0],ys[0],xs[-1]+1,ys[-1]+1; f=lambda p:(p[0]*k*D-x0,p[1]*k*D-y0); crop.append((name,o[y0:y1,x0:x1],f(at),{q:f(v) for q,v in more.items()}))
-    W=2040; x=y=row=0; place={}
+    W=2040; place={}; rows=[] # (each part in the first row that still has room for it)
     for name,o,at,more in sorted(crop,key=lambda q:-q[1].shape[0]):
         h,w=o.shape[:2]
-        if x+w>W: x=0; y+=row+4; row=0
-        place[name]=(x,y); x+=w+4; row=max(row,h)
-    H=y+row; sh=np.zeros((H,W,4),np.float32); out={}
+        t=next((t for t in rows if t[1]+w<=W),None)
+        if t is None: t=[rows[-1][0]+rows[-1][2]+4 if rows else 0,0,h]; rows.append(t)
+        place[name]=(t[1],t[0]); t[1]+=w+4
+    H=rows[-1][0]+rows[-1][2]; sh=np.zeros((H,W,4),np.float32); out={}
     for name,o,at,more in crop:
         x,y=place[name]; h,w=o.shape[:2]; sh[y:y+h,x:x+w]=o; r=lambda v:round(float(v)/D,1); out[name]={'x':x,'y':y,'w':w,'h':h,'ox':r(at[0]),'oy':r(at[1]),**{q:[r(v[0]-at[0]),r(v[1]-at[1])]+([round(float(np.radians(HEAD_AT.get(name,(0,0,0))[2])),3)] if q=='head' else []) for q,v in more.items()}}
     sh[...,:3]/=np.maximum(sh[...,3:]/255,1e-3); im=Image.fromarray(np.clip(sh,0,255).round().astype(np.uint8)); os.makedirs(R+'src/assets/w3-310',exist_ok=True); im.save(R+'src/assets/w3-310/light-cat.webp',quality=90,method=6); im.save('/tmp/claude-0/s/977303329011/scratchpad/sheet.png') if os.path.isdir('/tmp/claude-0/s/977303329011/scratchpad') else None
