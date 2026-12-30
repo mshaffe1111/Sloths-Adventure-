@@ -22,6 +22,15 @@ def clean(sheet, F, keep=(), light=196, grow=150, hot=26, dark=255):
             if far.any() and np.percentile(lo[sl][far], 60) > dark: continue  # (her white breast: light feathers round it, no dark ones)
             g = m | (N.binary_dilation(m, iterations=2) & (lo[sl] > grow) & (hi[sl] - lo[sl] < 40)); g |= N.binary_dilation(g) & (lo[sl] > 84) & (hi[sl] - lo[sl] < 40); b[sl][..., 3][g] = 0; gone += int(g.sum())
     return a, gone
+def bare(a, f, eyes, small=26):
+    """two of her frames had a whole slab of paper baked in (enrage: pink, with dashed cutting marks; summon: cream round her little ones): all that is light and not her fur goes, then what floats loose"""
+    b = a[f['y']:f['y'] + f['h'], f['x']:f['x'] + f['w']]; lo, hi = b[..., :3].min(-1), b[..., :3].max(-1); own = np.zeros(lo.shape, bool)
+    for x0, y0, x1, y1 in eyes: own[y0:y1, x0:x1] = True
+    may = (lo > 92) & (b[..., 3] > 0) & ~own; l, k = N.label(may); far = np.bincount(l.ravel(), (lo > 150).ravel()); out = may & (far[l] >= 3)  # (truly pale somewhere: paper; else a light on her fur)
+    out |= b[..., 3] == 0
+    for _ in range(2): out |= N.binary_dilation(out) & ((lo > 70) | (hi - lo > 60) & (hi > 110) & (b[..., 2] > 60)) & ~own  # (the light left on her outline)
+    l, k = N.label(~out & (b[..., 3] > 60), np.ones((3, 3))); n = np.bincount(l.ravel()); out |= (n[l] < small) & (l > 0)
+    b[..., 3][out] = 0; return int(out.sum())
 def disc(r): y, x = np.mgrid[-r:r + 1, -r:r + 1]; return x * x + y * y <= r * r
 OWN = {'sovereign.alert': [(468, 22, 642, 359), (232, 14, 480, 150, 0), (630, 14, 800, 150, 0)], 'sovereign.dead': [(380, 30, 740, 262)], 'sovereign.glide': [(441, 30, 656, 285)], 'queen.idle': [(435, 170, 551, 262)]}  # (what is hers for certain: no paper there; with a 0: a loose edge there is closed, paper may go)
 def story(a, f, white, fill, dark, bridge, own=()):
@@ -38,9 +47,10 @@ def story(a, f, white, fill, dark, bridge, own=()):
     body = solid & ~gap; close = lambda r: N.binary_fill_holes(N.binary_closing(np.pad(body, 30), disc(r)))[30:-30, 30:-30]; tight = N.binary_closing(np.pad(body, 30), disc(3))[30:-30, 30:-30]; hl, hk = N.label(N.binary_fill_holes(tight) & ~tight); hs = N.sum_labels(hl > 0, hl, range(1, hk + 1)); tight |= np.isin(hl, 1 + np.flatnonzero(np.array(hs) < 420)); whole = np.where(wide, close(bridge), tight if len(own) else close(2)) & ~gap; whole = N.binary_opening(whole, disc(3)); lb, k = N.label(whole); size = N.sum_labels(whole, lb, range(1, k + 1)); whole &= np.isin(lb, 1 + np.flatnonzero(np.array(size) > 900))
     y = np.linspace(0, 1, b.shape[0])[:, None, None]; c = np.array(fill, np.float32) * (1.05 - .2 * y); t = al[..., None] / 255; rgb = b[..., :3] * t + c * (1 - t); edge = N.gaussian_filter(whole.astype(np.float32), .8); depth = N.distance_transform_edt(whole); given = (al < 128) & (depth < 5); rgb = np.where(given[..., None], rgb * (.25 + .75 * np.clip(depth / 5, 0, 1))[..., None], rgb)
     out = np.dstack([rgb, np.maximum(np.where(gap | ~N.binary_dilation(whole, iterations=1), 0, al), np.where(whole, 255, edge * 255) * ~gap)]); a[f['y']:f['y'] + f['h'], f['x']:f['x'] + f['w']] = out.clip(0, 255); return int(gap.sum()), int((whole & (al < 90)).sum())
+BARE = {'enrage': [(98, 48, 128, 64)], 'summon': []}
 if __name__ == '__main__':
     for sheet, ts, var, keep, kw in (('queen-atlas', 'queenAtlasData.ts', 'FRAMES', ('enrage', 'summon', 'webslam', 'cocoon', 'venom', 'dizzy'), {}), ('sovereign-atlas', 'sovereignAtlasData.ts', 'FRAMES', ('launch', 'impact'), dict(light=200, grow=176, dark=88))):
-        F = frames(ts, var); a, gone = clean(sheet, F, keep, **kw); print(sheet, len(F), 'frames', gone, 'dots of paper out'); Image.fromarray(a.astype(np.uint8)).save(E / f'{sheet}.webp', quality=92, method=6, alpha_quality=100)
+        F = frames(ts, var); a, gone = clean(sheet, F, keep, **kw); gone += sum(bare(a, F[n], e) for n, e in BARE.items()) if sheet == 'queen-atlas' else 0; print(sheet, len(F), 'frames', gone, 'dots of paper out'); Image.fromarray(a.astype(np.uint8)).save(E / f'{sheet}.webp', quality=92, method=6, alpha_quality=100)
     F = frames('storyHdData_guard.ts', 'HD_GUARD_FRAMES'); A = [np.asarray(Image.open(D / f'src/guard-{i}-before.webp').convert('RGBA')).copy() for i in range(3)]
     for n, f in F.items():
         if n.startswith('queen'): print(n, story(A[f['p']], f, 190, (126, 88, 62), 110, 3, OWN.get(n, ())))
