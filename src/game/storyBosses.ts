@@ -264,7 +264,7 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
   );
 }
 
-/** The secret boss: the Jungle Guardian, twisted by thorns. After the fight he is himself again. */
+/** The secret guardian, bound by thorns (S-1). Freed, he is himself again. */
 export function thornbarkPanels(kind: 'intro' | 'defeat'): StoryPanel[] {
   const intro: BossLine[] = [
     { speaker: 'Thornbark', text: 'Leave my hollow, little sloth. The thorns do not like visitors. Today, neither do I.' },
@@ -286,11 +286,11 @@ export function thornbarkPanels(kind: 'intro' | 'defeat'): StoryPanel[] {
     const angry = kind === 'intro' && talks && line.boss !== 'calm';
     const pokey = line.speaker === 'Pokey' ? (kind === 'defeat' ? 'happy' : 'talk') : 'idle';
     const b: Beat = { s: line.speaker, t: line.text, c: `P:${pokey}@.24 T${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<` };
-    if (kind === 'intro' && i === lines.length - 1) b.tip = 'A red glow means an attack is coming. A hook or Mega Punch breaks it. Hit him when he tires.';
+    if (kind === 'intro' && i === lines.length - 1) b.tip = 'Nibble through the thorns. When his eyes go red, back to the old roots.';
     return b;
   });
   return chapter(
-    { name: kind === 'intro' ? 'SECRET BOSS · THORNBARK' : 'VICTORY · THORNBARK', w: 7, m: 'night', base: { particles: 'sparkles' } },
+    { name: kind === 'intro' ? 'THE HOLLOW · THORNBARK' : 'FREE AT LAST · THORNBARK', w: 7, m: 'night', base: { particles: 'sparkles' } },
     beats,
   );
 }

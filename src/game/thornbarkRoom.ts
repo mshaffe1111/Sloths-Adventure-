@@ -14,11 +14,11 @@ import type { Platform } from './types.ts';
 
 export interface ThornbarkRow { hedge: HedgeRow; lash: LashRow; /** his middle (px) */ sits: number }
 export const ROOM = {
-  half: 22, high: 48,
+  half: 22, high: 48, /** ... and so far from his middle a claw or a thorn must reach to have touched him: less than he is seen to be wide, so nobody is struck whom they do not touch in the picture (px; SCOUT-W7, the lead, 12-29) */ touch: 12,
   /** he is through: Thornbark looks at him so long, before anything else happens (s) */ looks: 1.7,
   /** the hedge falls to straw, and the thorns stand up over the old roots (s) */ falls: 1.1,
   /** the arm, or a thorn, carries him off: so long (s), and so high an arc (px) */ carries: 0.42, arc: 46,
-  /** the last thorn: his arm comes down so long (s); he looks at Pokey, then at the thorn, and again after so long; Dot says it after so long; Pokey holds on to it so long, then it comes out */ paw: { down: 0.9, looks: 6, dot: 12, holds: 0.7, /** a pull from farther off than this counts only once he has spoken (s), and the thumb that was still biting has rested (s) */ near: 90, speaks: 2.8, rests: 0.3 },
+  /** the last thorn: his arm comes down so long (s); he looks at Pokey, then at the thorn, and again after so long; Dot says it after so long; Pokey holds on to it so long, then it comes out */ paw: { down: 0.9, looks: 6, dot: 12, /** a thumb that never stops pulls it after so long (s) */ gives: 6, holds: 0.7, /** a pull from farther off than this counts only once he has spoken (s), and the thumb that was still biting has rested (s) */ near: 90, speaks: 2.8, rests: 0.3 },
   /** the end (s from the plop): over backwards; he walks to the paw, climbs in; it lifts him; it closes; three notes; and only then the picture stops */ end: { tumbles: 0.5, walks: 1.4, climbs: 2.4, lifts: 3, closes: 3.4, shut: 4.2, hums: [4.7, 5.3, 5.9], lasts: 7.8 },
   /** a touch shorter than this that was no hop is a bite, however it slid (s) */ slips: 0.4,
   /** he stands still by the roots so long with nothing red, and he hums two notes and breaks off (s) */ hums: 3, /** and longer: one eye opens and looks from him to the hedge; and then Dot says it (s) */ eye: 6, says: 12,
@@ -141,7 +141,7 @@ export class ThornbarkRoom {
     if (w.mood === 'out' && w.t >= WAY_OUT && w.t - dt < WAY_OUT && !w.struck) this.cues.push('thud');
     if (now === 'back') { this.note(w.struck ? 'back with it: no way' : 'the way is open', w.struck ? 'closes' : 'opens'); if (!w.struck) tell.got(0); }
     if (now === 'snaps') { this.shook = 1; this.at = { x: w.rootX, y: this.row.hedge.floor - 60 }; this.crumbs(w.rootX, this.row.hedge.floor - 40, 12); this.note(`root ${w.done} snaps`, 'snaps'); tell.got(); }
-    if (!this.carry && w.strikes(h.x, h.y, ROOM.half, ROOM.high)) { w.hit(); this.takes(h, this.row.hedge.roots[1] - 34, tell, this.row.hedge.x + 60); }
+    if (!this.carry && w.strikes(h.x, h.y, ROOM.touch, ROOM.high)) { w.hit(); this.takes(h, this.row.hedge.roots[1] - 34, tell, this.row.hedge.x + 60); }
   }
   private hedge(dt: number, h: GuardHim, tell: GuardTell | null) {
     const it = this.it, R = this.row.hedge;
@@ -150,7 +150,7 @@ export class ThornbarkRoom {
     if (now === 'red') this.note('red', 'red');
     if (now === 'out') this.note(`arm ${it.arms}: ${Math.round(R.x - it.sweep().x0)} px out`, 'out');
     if (a && it.t >= HEDGE.out && it.t - dt < HEDGE.out && !it.struck) this.cues.push('thud');
-    if (tell && !this.carry && it.strikes(h.x, h.y, ROOM.half, ROOM.high)) { it.hit(); this.takes(h, R.roots[1] - 34, tell, R.x + 60); }
+    if (tell && !this.carry && it.strikes(h.x, h.y, ROOM.touch, ROOM.high)) { it.hit(); this.takes(h, R.roots[1] - 34, tell, R.x + 60); }
     // (an arm that found nobody: he has got on, though nothing is won yet; no help line is due)
     if (now === 'back' && !it.struck) tell?.got(0);
   }
@@ -162,7 +162,7 @@ export class ThornbarkRoom {
     // (Dot says it to who does not bite; who does would still have it on the glass when the paw comes down)
     if (L.mood === 'last' && !L.bites && L.t > ROOM.stump && L.t - dt <= ROOM.stump) tell.cue('last'); if (L.mood === 'last' && Math.floor((L.t - dt) / 8) !== Math.floor(L.t / 8)) tell.got(0);
     if (now === 'withers') { this.crumbs((L.row.hands[L.n - 1] ?? L.row.from) - 40, L.row.floor - LASH.high, 12); this.note(`withers: ${L.n}`, 'withers'); tell.got(); }
-    if (!this.carry && L.strikes(h.x, h.y, ROOM.half)) { L.hit(); this.takes(h, Math.min(this.row.lash.to - 30, L.at + 84), tell, L.row.from); }
+    if (!this.carry && L.strikes(h.x, h.y, ROOM.touch)) { L.hit(); this.takes(h, Math.min(this.row.lash.to - 30, L.at + 84), tell, L.row.from); }
   }
 
   /** THE LAST THORN: his paw is open, and nothing happens till the thumb pulls. Any way it does it counts */
@@ -174,7 +174,7 @@ export class ThornbarkRoom {
     // (he may take all the time there is: no help line that speaks of something else)
     if (Math.floor(was / 8) !== Math.floor(this.pawed / 8)) tell.got(0);
     // (his thumb was still at the stump: that is no pull. Near the paw every touch is one; from farther off once he has spoken and the thumb has rested, and in any case once Dot has)
-    this.idle = this.asked > 0 ? 0 : this.idle + dt; if (this.idle > P.rests) this.rested = true; if (this.pawed < P.down || !(Math.abs(this.paw - h.x) < P.near || (this.pawed > P.speaks && (this.rested || this.pawed > P.dot)))) { this.asked = 0; return; }
+    this.idle = this.asked > 0 ? 0 : this.idle + dt; if (this.idle > P.rests) this.rested = true; if (this.pawed < P.down || !(Math.abs(this.paw - h.x) < P.near || (this.pawed > P.speaks && (this.rested || this.pawed > P.gives)))) { this.asked = 0; return; }
     const away = h.pushes < 0 && h.x > this.paw - 78; if (this.asked > 0 || (!h.grounded && h.vy < 0) || away) { this.asked = 0; this.from = h.x; this.walk = this.goes = 0.02 + Math.abs(this.paw - 44 - h.x) / 230; this.note(`he pulls, from ${Math.round(this.paw - h.x)} px off`, 'pulls'); }
   }
   private idle = 0; private rested = false;
@@ -249,4 +249,6 @@ export class ThornbarkRound implements GuardRound {
   rests(dt: number, him: GuardHim) { this.enters(); this.H.step(dt, him, null); }
   places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }) { return this.H.places(p); }
   get holds() { return !!this.H.carry || this.H.pulling; }
+  /** round two's help says "Run in!": only while there is a way in, or as his eyes go red for the next */
+  get helpWaits() { return this.i === 1 && !this.H.way.way && !(this.H.way.mood === 'red' && this.H.way.t < 0.5); }
 }

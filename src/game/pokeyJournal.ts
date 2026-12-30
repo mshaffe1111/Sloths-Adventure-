@@ -125,7 +125,7 @@ export const STAGE_LINES: Record<string, string> = {
   '7-8': 'Climbed to the top of the temple. Turned to tell Dot the view was good. A stone listened. Politely.',
   '7-9': 'I walked up and down on him all evening. He says it helped.',
   '7-10': 'The Golem called me fast. It took him a while to say it. I made him say it twice.',
-  'S-1': "Thornbark fought exactly like me, only meaner. I'd always wondered what I look like angry. Not great.",
+  'S-1': 'Ate my way through a hedge of thorns. It kept growing back. I kept coming back. It got tired first.',
   // World 8 · Twilight Treetops
   '8-1': "The sun went to bed and the leaves went with it. Somebody held the last ones open for me. I didn't see who.",
   '8-2': 'Fell asleep a lot today. Climbed up somebody enormous and stood on his eyelid. He woke up. It was me.',

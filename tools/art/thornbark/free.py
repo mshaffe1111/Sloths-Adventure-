@@ -33,4 +33,11 @@ core = np.array(al.filter(ImageFilter.MinFilter(5))) > 60; a[..., 3][core] = 255
 # one step lighter, and warm from the side he looks to (the lead, 12-29): the ink stays ink, the fur takes the light, most of all where nothing stands between him and it
 A8 = a[..., 3] / 255.; soft = np.array(Image.fromarray((A8 * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(16))) / 255.; open_side = np.clip(np.roll(soft, 0, 1) - np.pad(soft, ((0, 0), (0, 34)))[:, 34:], 0, 1); lum = a[..., :3].mean(-1) / 255.; fur = np.clip((lum - 0.10) / 0.22, 0, 1) * (1 - 0.8 * np.clip((lum - 0.5) / 0.25, 0, 1))
 side = np.clip((xx - 60) / 360., 0, 1) * np.clip(1.15 - yy / 620., 0, 1); k = fur * (0.10 + 0.26 * side + 0.85 * open_side); a[..., :3] = a[..., :3] * (1 + 0.16 * fur[..., None]) + k[..., None] * np.array([96, 66, 30]); a[..., :3] = np.minimum(a[..., :3], 250)
+# the big bone he sat on: its front end goes (S-1's hole showed it cut off, and under his lifted arm it looked like the arm's own: SCOUT-W7, 12-29). What it hid, his far hand, is drawn
+front = ((xx > 383) & (yy > 392)) | ((yy > 440) & (xx > np.interp(yy, [440, 446, 478, 498, 520], [366, 366, 361, 342, 338]))); a[..., 3][front] = 0
+hl = Image.new('RGBA', (W * 4, H * 4), (0, 0, 0, 0)); hd = ImageDraw.Draw(hl)
+for cx, cy in ((364, 488), (373, 486), (381, 482)): hd.polygon([(q * 4) for p in ((cx - 5, cy - 16), (cx + 4, cy - 16), (cx + 5, cy + 6), (cx + 1, cy + 18), (cx - 3, cy + 6)) for q in p], fill=(196, 178, 146, 255), outline=(18, 15, 17, 255), width=8)
+hd.ellipse((348 * 4, 418 * 4, 388 * 4, 478 * 4), fill=(18, 15, 17, 255)); hd.ellipse((351 * 4, 420 * 4, 385 * 4, 475 * 4), fill=(58, 49, 48, 255))
+for k in range(5): hd.line(((356 + k * 6) * 4, (436 + k * 3) * 4, (360 + k * 5) * 4, (462 + k) * 4), fill=(34, 28, 29, 255), width=7)
+under = Image.alpha_composite(hl.resize((W, H), Image.LANCZOS), Image.fromarray(a.clip(0, 255).astype('uint8'))); a = np.array(under).astype(float)
 o = Image.fromarray(a.clip(0, 255).astype('uint8')); line = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0)); ImageDraw.Draw(line).line([(x * S, y * S) for x, y in back], fill=(20, 16, 18, 255), width=5 * S, joint='curve'); o.alpha_composite(line.resize((W, H), Image.LANCZOS)); o.save('src/assets/bosses/thornbark-free.webp', quality=90, method=6); print(o.size)

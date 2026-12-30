@@ -11,7 +11,8 @@ import { drawHeroSloth, drawGirlfriendDaisy } from './vectorArt.ts';
 import { MEECA, warmStoryMeeca } from './jennifurSprite.ts';
 import { releaseHd } from './storyHd.ts';
 import { actorDx, footing, followScroll, GROUNDED, groundOf, shadowFor, showActor, type StoryCharacter } from './storyActors.ts';
-import { freedThornbark, thornbarkSprite, warmFreedThornbark } from './thornbarkSprite.ts';
+import { boundThornbark, thornbarkReady } from './thornbarkArt.ts';
+import { freedThornbark, warmFreedThornbark } from './thornbarkSprite.ts';
 import { drawMilo } from './miloVariants.ts';
 import type { StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
 import { drawGiant, giantK } from './storyGiant.ts';
@@ -671,7 +672,7 @@ export function warmStoryCast() {
   warmStoryMeeca();
   warmStoryDot();
   warmCels();
-  warmFreedThornbark();
+  warmFreedThornbark(); thornbarkReady();
 }
 
 /** a plate fills the picture (cover), the painting's own floor under the actors; until it has loaded the picture is a dark ground, never another world's scenery */
@@ -977,9 +978,9 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
       if (face === -1) ctx.scale(-1, 1);
       ctx.save();
       // (a great old sloth: he sits, and is taller than Pokey all the same)
-      const big = a.beaten ? 0.82 : 0.62; ctx.scale(s * big, s * big);
-      // the painted sloth warlord: roaring while the thorns have him; and once he is free the old sloth he is, sitting, his eyes shut (the lead, 12-26 and 12-29: `rest` snarls)
-      const shown = a.beaten ? freedThornbark(ctx) : thornbarkSprite.still(ctx, a.angry ? 'roar' : 'march1');
+      const big = 0.82; ctx.scale(s * big, s * big);
+      // (bound: the thorns speak out of him, `angry`, or he does himself; and once he is free the same, his eyes shut, a sprig on his head: the lead, 12-26 and 12-29. As he sits in his level, so nothing jumps from the scene to it)
+      const shown = a.beaten ? freedThornbark(ctx) : boundThornbark(ctx, !!a.angry);
       ctx.restore();
       if (!shown) {
         ctx.scale(s * 1.3, s * 1.3);

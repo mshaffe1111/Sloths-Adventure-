@@ -65,8 +65,8 @@ def bowed(src, turn, dx=0, dy=0):
     return q
 def armless(o):
     """him without the far arm: the arm that comes through the hedge is that one, a picture of its own, drawn behind him"""
-    m = Image.new('L', (620 * S, 620 * S), 255); P = [(366, 292), (356, 318), (345, 345), (356, 372), (372, 402), (387, 436), (397, 470), (403, 505), (404, 526), (436, 526), (436, 292)]; ImageDraw.Draw(m).polygon([(x * S, y * S) for x, y in P], fill=0); o = o.copy(); o.putalpha(ImageChops.multiply(o.split()[3], m.resize((620, 620), Image.LANCZOS)))
-    return over(o, lambda d, k: d.line([(x * k, y * k) for x, y in P[:9]], fill=INK, width=int(4 * k), joint='curve'))
+    m = Image.new('L', (620 * S, 620 * S), 255); P = [(366, 292), (356, 318), (345, 345), (356, 372), (372, 402), (387, 436), (397, 470), (403, 505), (404, 526), (401, 545), (397, 562), (390, 580), (386, 600), (440, 600), (440, 292)]; ImageDraw.Draw(m).polygon([(x * S, y * S) for x, y in P], fill=0); o = o.copy(); o.putalpha(ImageChops.multiply(o.split()[3], m.resize((620, 620), Image.LANCZOS)))
+    return over(o, lambda d, k: d.line([(x * k, y * k) for x, y in P[:12]], fill=INK, width=int(4 * k), joint='curve'))
 for n, src, t in (('asleep', g, 14), ('awake', awake, 30), ('content', smile(g.copy()), 34)): b = bowed(src, t, -4, 6); b.save(f'{O}/{n}.png'); armless(b).save(f'{O}/{n}-armless.png')
 # HIS PAW, OPEN: the same arm turned over, a palm of soft dark skin in it, and longer claws
 def claws(o, at, long, up):
