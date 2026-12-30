@@ -18,6 +18,8 @@ import { drawSight, SIGHT } from './threadSights.ts';
 export const HOLD_SAYS = 'Hold on. Let it come.';
 /** and what he thinks in the first room, the moment it first hops where he hopped (the lead, 12-28: it stood on the test page only) */
 export const DOES_SAYS = 'It does what I did.';
+/** ... and on a storey he goes about on without having come by its knot: nothing follows him there, and its lantern stays dark (the lead, 12-29) */
+export const KNOT_SAYS = 'The knot first, then the lantern.';
 /** a shut gate he stands at calls its dark lamps every so often (s) */
 const ASKS = 5;
 const C = { stone: '#8b8b98', dark: '#2a2a31', edge: '#c3c3cf', thread: '#e9e4d6', iron: '#17171c', cold: '#4b4b56', warm: '#ffcf7a', hot: '#fff6dc' };
@@ -119,6 +121,7 @@ export class BehindHimPiece implements StagePiece {
       if (e.what === 'ties') { if (e.knot === 0 && this.row.lies && this.winds < 0 && this.wound > this.row.lies.x0) { this.winds = 0; p.x = it.home.x; } sound.playPuzzle('knot'); const K = it.home; host.respawnAt(K.x, K.floor); }
       else if (e.what === 'comes') sound.playPuzzle(it.soft ? 'hum' : 'pop');
       else if (e.what === 'tells') host.says?.(HOLD_SAYS, 'Pokey');
+      else if (e.what === 'wonders') host.says?.(KNOT_SAYS, 'Pokey');
       else if (e.what === 'hops') { sound.playStep(); if (!this.thought && it.knot === 0) { this.thought = true; host.says?.(DOES_SAYS, 'Pokey'); } }
       else if (e.what === 'passes') { this.swing[e.lantern] = 1; if (it.lit[e.lantern] <= 0) sound.playPuzzle('press'); }
       // (it answers, but it was too soon, or he has no thread: stone on iron, and a wisp)
@@ -161,7 +164,7 @@ export class BehindHimPiece implements StagePiece {
   private seats(host: PieceHost, carries: boolean) {
     const p = host.player, it = this.it, n = this.row.gates.length;
     it.boards.forEach((b, k) => ([-1, 1] as const).forEach((side, j) => {
-      const q = this.plats[n + k * 2 + j], y = b.seat(side).y, on = carries && p.grounded && p.vy >= 0 && Math.abs(p.y - q.y) < 9 && p.x > q.x - 10 && p.x < q.x + q.width + 10;
+      const q = this.plats[n + k * 2 + j], y = b.seat(side).y, on = carries && p.grounded && p.vy >= 0 && Math.abs(p.y - q.y) < 9 && p.x > q.x - BEHIND.rim && p.x < q.x + q.width + BEHIND.rim;
       q.y = y; if (on) p.y = y;
     }));
     let m = n + it.boards.length * 2;

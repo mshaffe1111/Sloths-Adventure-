@@ -272,6 +272,8 @@ export interface FocusBox {
   foot?: number;
   /** (frame, with a foot) upright the view stands still on the box while he moves up and down in it (a hall whose floors ride); 'both': sideways too */
   still?: true | 'both';
+  /** (DIRECT-64, 2-10) with still 'both': not even a flight higher than a jump moves it (engine.ts `lift`); he has only to be whole in it. Unset: as ever */
+  holds?: true;
   /** (ENG-W6BASKET) `frame` only: the view may open this wide for it (times the usual), where the plain cap (bossCamera.ts GIANT_FRAME.max) would cut off the place he has to reach */
   wide?: number;
   /** (ENG-W6HERD) `frame` only, SIDEWAYS: not only wider but nearer, too: the nearest view that holds this box, Pokey 60 px or taller on the glass, and no nearer than the paint is sharp (bossCamera.ts NEAR). `wide` says
