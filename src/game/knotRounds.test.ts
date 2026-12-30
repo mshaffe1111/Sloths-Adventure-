@@ -99,3 +99,15 @@ test('TWO, WITHOUT A WORD: Dot flies up along him when nobody goes up, again and
   const up = fly('bears', 6.4), more = fly('bears', 12); assert.ok(up.length > 25 && up[0] > up.at(-1)! + 250, 'up'); assert.ok(more.length > up.length * 1.5, 'and again'); assert.deepEqual(fly('bears', 4.9), []);
   const down = [...fly('over', 0.9), ...fly('there', 1)]; assert.ok(down[0] < UP_ROW.boughs[1].x1 && down.at(-1)! > UP_ROW.boughs[0].x1 + 60, 'down'); for (let i = 1; i < down.length; i++) assert.ok(down[i] >= down[i - 1] - 1e-9);
 });
+test('ONE THUMB PLAYS ALL OF IT: it steers, or it flicks, never both, and steers again 0.27 to 0.47 s after a flick. An ordinary one is home within 85 s without a heart lost; one half a second late gets home too (on the real page, 12-30: round two took 40 s, for a stump had to be cleared on the way back)', () => {
+  const run = (late: number, off: number, seed: number) => {
+    const T = guardianToy(LEASH_TOY, leashLayout, 'normal'), g = T.q.g, p = T.sim.p, K = GUARDIANS.knot; let s = seed * 7919, now: ReturnType<NonNullable<typeof K.knows>> = {}, was = '', hop = -9, t = 0; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, due: Array<{ at: number; d: typeof now }> = []; rnd();
+    for (; t < 200 && g.part !== 'over'; t += 1 / 30) {
+      const d = K.knows!(g, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: true, pushes: 0 }), k = `${d.goes ?? 0}${+!!d.jump}`; if (k !== was) { was = k; due.push({ at: t + Math.max(0.05, late + 0.16 * (rnd() + rnd() - 1)), d }); } while (due.length && due[0].at <= t) now = due.shift()!.d;
+      const goes = now.goes && d.goes && now.goes !== d.goes ? 0 : now.goes; if (now.jump && d.jump && p.grounded && t - hop > 0.9) hop = t; const f = Math.round((t - hop) * 30);
+      T.glass(!!goes || f < 8); T.sim.frame(f < off ? { press: f === 3, jump: f >= 3 && f < 8 } : goes ? { left: goes < 0, right: goes > 0 } : {});
+    } return { t, hp: p.hp, won: g.part === 'over' };
+  };
+  for (const [late, off] of [[0.12, 8], [0.3, 11], [0.3, 14]]) for (let seed = 1; seed <= 6; seed++) { const r = run(late, off, seed); assert.ok(r.won && r.t < 85 && r.hp === 5, `${late} s late, ${off} frames off, ${seed}: ${r.t.toFixed(0)} s, ${r.hp} hearts`); }
+  for (let seed = 1; seed <= 6; seed++) assert.ok(run(0.5, 14, seed).won, `the slow one, ${seed}`);
+});

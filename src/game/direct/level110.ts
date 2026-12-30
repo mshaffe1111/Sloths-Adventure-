@@ -1,7 +1,7 @@
 /**
  * 1-10, Venom Fang, World 1's guardian and the first one anybody meets: THE KNOT (design W8-PITCH-2, reference/design/v2/bosses-1-2.md; the lead 12-29; ENG-W6LIGHTS). Nobody is beaten in it: he is a snake on a leash, and the
  * leash is himself. The rule is knot.ts and knotRounds.ts, the picture knotArt.ts and knotPaint.ts, on the guardians' frame (guardian.ts). Three rooms of World 1's grove stand side by side, each with his hollow tree at its left.
- *   The boughs hang 120 up: he walks under them with his head clear, and two hops go 47 px over them. A stump stands at a bough's very end (9 to 15 px: he comes up through the wood, and a nudge is enough, one thumb steering
+ *   The boughs hang 120 up: he walks under them with his head clear, and two hops go 47 px over them. A stump stands at a bough's very end (round two's is walked past; 9 to 15 px: he comes up through the wood, and a nudge is enough, one thumb steering
  *   late): at 141 off a hand half a second late never got home (12-29).
  * THE WORDS: the builder's and W8-PITCH-2's, kept by the lead 12-29; three he had in the game already (storyBosses.ts 1).
  */
@@ -17,8 +17,9 @@ import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 
 const F = 1000, WIDE = 620, X = [500, 1700, 2900] as const, W = X[2] + WIDE + 500;
 export const KNOT_ROW: KnotRow & { start: number } = { x0: X[0], x1: X[0] + 600, floor: F, start: X[0] + 200, boughs: [{ x0: X[0] + 300, x1: X[0] + 541, y: F - 120, thick: 18 }], stumps: [{ x0: X[0] + 556, x1: X[0] + 600, up: 77 }], hole: { x: X[0] + 26, y: F - 46 }, turns: { normal: 3, easy: 2 } };
-/** the low one to go round, and his own upstairs: no higher than sideways can show with Pokey 50 px (two good hops reach it; who comes so is put out again) */
-export const UP_ROW: UpRow = { x0: X[1], x1: X[1] + WIDE, floor: F, start: X[1] + 110, boughs: [{ x0: X[1] + 334, x1: X[1] + 460, y: F - 120, thick: 18 }, { x0: X[1], x1: X[1] + 136, y: F - 240, thick: 24 }], stumps: [{ x0: X[1] + 275, x1: X[1] + 325, up: 77 }], hole: { x: X[1] + 26, y: F - 178 }, turns: { normal: 1, easy: 1 } };
+/** (its stump is one he walks past: solid, a hop had to clear it on the way back under him, and one thumb was at it for 30 to 55 s; and broad and low, or who is a third of a second late has walked off it before he hops, 12-30)
+ *  the low one to go round, and his own upstairs: no higher than sideways can show with Pokey 50 px (two good hops reach it; who comes so is put out again) */
+export const UP_ROW: UpRow = { x0: X[1], x1: X[1] + WIDE, floor: F, start: X[1] + 110, boughs: [{ x0: X[1] + 334, x1: X[1] + 460, y: F - 120, thick: 18 }, { x0: X[1], x1: X[1] + 136, y: F - 240, thick: 24 }], stumps: [{ x0: X[1] + 252, x1: X[1] + 333, up: 52, past: true }], hole: { x: X[1] + 26, y: F - 178 }, turns: { normal: 1, easy: 1 } };
 export const THROUGH_ROW: ThroughRow = { x0: X[2], x1: X[2] + WIDE, floor: F, start: X[2] + 110, bough: { x0: X[2] + 225, x1: X[2] + 455, y: F - 222, thick: 24 }, hole: { x: X[2] + 26, y: F - 254 }, loop: X[2] + 350, times: { normal: 2, easy: 1 }, gate: X[2] + 520 };
 const room = (i: number) => ({ x0: X[i], x1: i ? X[i] + WIDE : KNOT_ROW.x1 });
 /** what the view keeps to: it adds 30 px on either side, and upright every one of them makes Pokey smaller */
@@ -70,17 +71,17 @@ export const KNOT_CAST: GuardianCast = {
     if (r instanceof RoundHim) { const B = KNOT_ROW.boughs[0], S = KNOT_ROW.stumps![0]; if (h.y < B.y + 6) return { goes: -1 }; if (h.y < F - S.up + 6 && h.x > B.x1 + 20) return h.grounded ? { goes: -1, jump: h.vx < 60 } : { goes: h.facing < 0 ? -1 : 1 }; if (!h.grounded) return { goes: h.x < B.x0 ? 0 : h.facing < 0 ? -1 : 1 }; return { goes: 1, jump: h.x > S.x0 - 76 }; }
     if (r instanceof UpHim) { const [L, H] = UP_ROW.boughs, S = UP_ROW.stumps![0]; if (r.part === 'there') return { goes: 1 }; if (r.part === 'over' || r.part === 'gk') return {}; 
       // (taut: on him, up; else along the ground to where his head lies, and up from there)
-      if (r.part === 'bears') { const over = h.x > S.x0 - 80 && h.x < S.x1 + 19; if (h.x < H.x1 + 20 && h.y < H.y + 6) return { goes: h.x > H.x1 - 60 ? -1 : 0 }; return (h.x < r.foot - 4 && h.y < r.bears(h.x) + (h.x > L.x0 - 19 && h.x < L.x1 ? 20 : 6)) || h.x > r.foot + 8 || (h.x > r.foot - 24 && h.facing < 0) ? { goes: -1 } : { goes: 1, jump: over }; }
+      if (r.part === 'bears') { if (h.x < H.x1 + 20 && h.y < H.y + 6) return { goes: h.x > H.x1 - 60 ? -1 : 0 }; return (h.x < r.foot - 4 && h.y < r.bears(h.x) + (h.x > L.x0 - 19 && h.x < L.x1 ? 20 : 6)) || h.x > r.foot + 8 || (h.x > r.foot - 24 && h.facing < 0) ? { goes: -1 } : { goes: 1 }; }
       if (h.y < L.y + 6 && h.x > L.x0 - 30) return { goes: 1 };
       if (!h.grounded) return { goes: h.x > L.x1 ? 0 : h.facing < 0 ? -1 : 1 }; // (once off the ground he keeps his way)
-      if (h.x > S.x1 + 19) return { goes: -1, jump: h.x < S.x1 + 80 }; if (h.x > S.x0 - 19 && h.y < F - S.up + 6) return { goes: 1, jump: h.vx > -60 }; return { goes: 1, jump: h.x > S.x0 - 80 }; }
+      if (h.x > S.x1 + 19 || (h.y > F - 6 && Math.abs(r.K.round) > 0.4)) return { goes: -1 }; /* (back under him: he walks past the stump) */ if (h.x > S.x0 - 19 && h.y < F - S.up + 6) return { goes: 1, jump: h.vx > -60 }; return { goes: 1, jump: h.x > S.x0 - 80 }; }
     return {};
   },
 };
 GUARDIANS.knot = KNOT_CAST;
 const block = (x0: number, x1: number, y: number, thick: number, kit = false): Floor => ({ x0, x1, y, thick, ...(kit ? { kit: true as const } : {}) }) as Floor;
 const shelf = (b: KnotRow['boughs'][0]): Floor => ({ x0: b.x0, x1: b.x1, y: b.y, thin: b.thick, style: 'branch' }) as Floor;
-const wood = (r: { boughs?: KnotRow['boughs']; stumps?: KnotRow['stumps']; bough?: KnotRow['boughs'][0] }) => [...(r.boughs ?? (r.bough ? [r.bough] : [])).map(shelf), ...(r.stumps ?? []).map((s) => block(s.x0, s.x1, F - s.up, s.up, true))];
+const wood = (r: { boughs?: KnotRow['boughs']; stumps?: KnotRow['stumps']; bough?: KnotRow['boughs'][0] }) => [...(r.boughs ?? (r.bough ? [r.bough] : [])).map(shelf), ...(r.stumps ?? []).map((s) => (s.past ? ({ x0: s.x0, x1: s.x1, y: F - s.up, thin: 12, kit: true }) as Floor : block(s.x0, s.x1, F - s.up, s.up, true)))];
 const faults = knotFaults(KNOT_ROW); if (faults.length) throw new Error(faults.join('; '));
 export const layout110 = (_s: Setting = 'normal'): DirectLayout => ({ width: W, height: F + 900, spawn: { x: KNOT_ROW.start, floor: F }, exit: { x: W - 20, floor: -900 }, bareAir: true, endsSelf: true, beats: [{ name: 'the knot', x0: 0, x1: W, floors: [{ x0: 0, x1: W, y: F }, ...wood(KNOT_ROW), ...wood(UP_ROW), ...wood(THROUGH_ROW)], guardian: KNOT_GUARD }] });
 

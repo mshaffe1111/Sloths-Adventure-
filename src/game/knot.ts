@@ -10,7 +10,7 @@
  */
 export interface Pt { x: number; y: number }
 export interface Bough { x0: number; x1: number; y: number; thick: number }
-export interface KnotRow { /** the room, one screen */ x0: number; x1: number; floor: number; boughs: readonly Bough[]; /** a stump to hop up by, from the floor on to it and from it on to the bough, one hop each */ stumps?: ReadonlyArray<{ x0: number; x1: number; up: number }>; /** where his tail is fast (his hollow) */ hole: Pt; /** once round is not enough: so often, on Normal and on Easy */ turns: Readonly<Record<'normal' | 'easy', number>> }
+export interface KnotRow { /** the room, one screen */ x0: number; x1: number; floor: number; boughs: readonly Bough[]; /** a stump to hop up by, from the floor on to it and from it on to the bough, one hop each */ stumps?: ReadonlyArray<{ /** one walks past it, as one goes under a bough, and stands on it all the same */ past?: true; x0: number; x1: number; up: number }>; /** where his tail is fast (his hollow) */ hole: Pt; /** once round is not enough: so often, on Normal and on Easy */ turns: Readonly<Record<'normal' | 'easy', number>> }
 export const KNOT = {
   /** his body is so thick (px), and goes round a corner so far off the wood; each time round lies so much further out */ thick: 22, off: 13, lay: 19,
   /** he comes after him so fast (px/s; Pokey runs 285), and stops so far from him */ fast: { normal: 215, easy: 170 }, near: 92, /** the last turn is closed: so much faster, he has him now */ dash: 2.4,

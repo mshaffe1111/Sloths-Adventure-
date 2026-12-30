@@ -121,5 +121,7 @@ export function paintTree(c: C2, hole: Pt, floor: number, up: number): boolean {
   for (let i = 0, t = y - a * k; t > up - a * k; i++, t -= a * k) row(0, a, t, i % 2 === 0); for (let i = 0, t = y + H; t < floor; i++, t += b * k) row(p.h - b, b, t, i % 2 === 0); row(0, p.h, y, false); c.restore(); return true;
 }
 export function paintStump(c: C2, x0: number, x1: number, up: number, floor: number): boolean {
-  if (!stumpReady || !stump) return false; const U = STUMP, kx = (x1 - x0 + 14) / (U.x1 - U.x0), ky = (up + 4) / (U.foot - U.top); c.drawImage(stump, U.x, U.y, U.w, U.h, x0 - 7 - U.x0 * kx, floor + 4 - U.foot * ky, U.w * kx, U.h * ky); return true;
+  if (!stumpReady || !stump) return false; const U = STUMP, kx = (x1 - x0 + 14) / (U.x1 - U.x0), ky = Math.max((up + 4) / (U.foot - U.top), kx * 0.82);
+  // (a broad low one keeps its shape, and stands deeper in the ground)
+  c.save(); c.beginPath(); c.rect(x0 - 80, floor - up - 80, x1 - x0 + 160, up + 84); c.clip(); c.drawImage(stump, U.x, U.y, U.w, U.h, x0 - 7 - U.x0 * kx, floor - up - U.top * ky, U.w * kx, U.h * ky); c.restore(); return true;
 }
