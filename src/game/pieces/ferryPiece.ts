@@ -32,7 +32,8 @@ export class FerryRule implements GuardRound {
     // (a wet seat and who fell in cost nothing: they are no miss. On Easy nothing does, and there they count, so that who gets nowhere is given it)
     else if (this.easy && (e === 'dunk' || e === 'oh')) this.bad.push(this.row.x + FERRY.rest);
   }
-  step(_dt: number, _him: GuardHim, tell: GuardTell) { for (; this.got > 0; this.got--) tell.got(); for (const x of this.bad.splice(0)) tell.missed(x); }
+  /** (Dot's words for what has just happened: the row's own, by name. Said past the frame they were never on the screen: it keeps every other line down while he plays, 12-30) */ readonly cues: string[] = [];
+  step(_dt: number, _him: GuardHim, tell: GuardTell) { for (const c of this.cues.splice(0)) tell.cue(c); for (; this.got > 0; this.got--) tell.got(); for (const x of this.bad.splice(0)) tell.missed(x); }
   again() { this.f = new Ferry(this.row, this.n, this.easy, this.need); this.got = 0; this.bad = []; }
   given() { this.f.give(); }
   /** a lamp is dark or lit, never half (the lead, 12-29): half lit it sent READ-2 looking for its other half */
@@ -73,7 +74,7 @@ const crown = (c: C) => { c.fillStyle = '#d9d2b0'; c.beginPath(); c.moveTo(-20, 
 export class FerryPiece extends GuardianPiece {
   readonly helps = true as const;
   readonly said: Array<{ t: number; round: number; what: FerryEvent | 'splash'; s: number; a: number }> = [];
-  private toss: { in: number; up: number; vx: number } | null = null; /** thrown, he flies where he was thrown: a thumb held towards the teeth flew him straight back into them */ private flies: { vx: number; t: number } | null = null; private push = 0; private was = NaN; /** how far the tail stands up, 0 to 1 */ private stood = 0; private inside = false; /** how far his head is turned back, 0 to 1 */ private face = 0; /** water flung up, 1 to 0 */ private drops = 0; private shown = false; private shake = 0; /** his crown hops: he saw him as near as can be (1 to 0) */ private hop = 0; /** round two, since the last lamp (s), and how often Dot has said it */ private dark = 0; private told = 0; /** since her last word (s), and the bites she knows of */ private quiet = 0; private bitten = 0; /** round one: so long he stands halfway up (s), and how often she has said it */ private half = 0; private halves = 0;
+  private toss: { in: number; up: number; vx: number } | null = null; /** thrown, he flies where he was thrown: a thumb held towards the teeth flew him straight back into them */ private flies: { vx: number; t: number } | null = null; private push = 0; private was = NaN; /** how far the tail stands up, 0 to 1 */ private stood = 0; private inside = false; /** how far his head is turned back, 0 to 1 */ private face = 0; /** water flung up, 1 to 0 */ private drops = 0; private shown = false; private shake = 0; /** his crown hops: he saw him as near as can be (1 to 0) */ private hop = 0; /** round two, since the last lamp (s), and how often Dot has said it */ private dark = 0; /** since her last word (s), and the bites she knows of */ /** round one: so long he stands halfway up (s), and how often she has said it */ private half = 0;
   private thumb = { way: 0 as -1 | 0 | 1, for: 0 }; private hung = 0; /** the river runs past him (px), and how fast now (px/s) */ private ran = 0; private runs = 0; /** the fish: how frightened (1 to 0), and how far they have fled (px) */ private fright = 0; private fled = 0; /** how far he has swum from the bank (px), and how fast he goes */ private gone = 0; private speed = 0; private seen: Ferry; private readonly bank: Platform | undefined; /** in paint the far bank is a piece of ground like the first */ private readonly shore: Platform | undefined; private readonly bankX: number; private readonly vineX: number; private readonly vineY: number; private fetched = false;
   constructor(readonly laid: FerryLaid, host: PieceHost, room: (r: NonNullable<GeneratedStage['room']>) => void, private readonly liana: Vine) {
     const row = laid.row; GUARDIANS.ferryman = { ...FERRYMAN, rounds: (g, easy) => ([1, 2, 3] as const).map((n) => new FerryRule(row, n, easy, (easy ? g.easyNeed : undefined) ?? g.need)) };
@@ -131,9 +132,9 @@ export class FerryPiece extends GuardianPiece {
     const v = host.view; if (!this.shown && f.mode === 'bank' && f.round === 1 && f.time > 0.9) { this.shown = true; if (v.x + v.w < R.x + F.tip - 40) host.travel?.({ path: [[R.x + F.neck - 40, v.y + v.h / 2]], go: 0.8, hold: 1, back: 0.6, runs: true }); }
     // (Dot, twice at the most: after so long without a lamp)
     // (halfway up while he tips it is safe, and nothing comes of it: Dot says where to, twice at the most, DIRECT-53)
-    this.half = g.i === 0 && g.part === 'plays' && f.mode === 'tip' && f.dir > 0 && on && f.t > 1.6 && f.s(p.x) < 20 ? this.half + dt : 0; if (this.half > 0.5 && this.halves < 2 && !g.word) { this.halves++; this.half = -4; host.says?.(R.tells.up, 'Dot'); }
+    this.half = g.i === 0 && g.part === 'plays' && f.mode === 'tip' && f.dir > 0 && on && f.t > 1.6 && f.s(p.x) < 20 ? this.half + dt : 0; if (this.half > 0.5) this.rule.cues.push('higher');
     if (f.round === 3 && f.mode === 'done' && f.t > 1.55 && f.t - dt <= 1.55) this.drops = 1;
-    if (g.i === 1 && g.part === 'plays') { this.dark += dt; const bitten = f.count.bites > this.bitten; if (!g.word && ((bitten && this.quiet > 6 && f.mode === 'calm') || (this.quiet > R.tells.after && this.dark > R.tells.after) || (this.told && this.quiet > R.tells.again && this.dark > R.tells.after))) { this.told++; this.quiet = 0; host.says?.(bitten ? R.tells.tail : R.tells.text, 'Dot'); this.bitten = f.count.bites; } this.quiet += dt; } const had = g.have;
+    if (g.i === 1 && g.part === 'plays') { this.dark += dt; if (f.count.bites && f.mode === 'calm') this.rule.cues.push('bitten'); if (this.dark > FERRY.dark) this.rule.cues.push('dark'); } const had = g.have;
     this.fetches(dt, host); this.frame(dt, host); if (g.have !== had || g.part !== 'plays') this.dark = 0;
   }
   /** a throw that lands him at `to` on the back */
@@ -143,13 +144,13 @@ export class FerryPiece extends GuardianPiece {
     const f = this.f, s = f.s(host.player.x); this.say(e, host);
     const fling = (to: number, up: number, wait = 0) => this.fling(to, up, wait, s);
     if (e === 'snaps' || e === 'clack') { sound.playLogKnock(false); this.shake = 1; } if (e === 'tell') sound.playBossTell(2); if (e === 'tip') sound.playWhoosh();
-    if (e === 'bite') { sound.playLogKnock(false); fling(FERRY.spat, 640, FERRY.shut); host.shake(0.25); }
+    if (e === 'bite') { this.dark = 0; /* (one hint at a time) */ sound.playLogKnock(false); fling(FERRY.spat, 640, FERRY.shut); host.shake(0.25); }
     if (e === 'dunk') { sound.playSplash(); fling(-20, 480, 0.1); this.drops = 1; }
     // (his chin lands and he flies: straight up, to where the liana hangs; whoever stands nearer to the middle only hops)
     if (e === 'gape') sound.playWhoosh(); if (e === 'slam' && f.hard > 0.93) this.hop = 1; if (e === 'slam') { sound.playLogKnock(false); this.shake = 1; this.drops = 0.4 + 0.6 * f.hard; host.shake(0.15 + 0.35 * f.hard); if (s >= FERRY.back && s <= FERRY.chop) host.toss?.(260); }
     if (e === 'throws') { sound.playBounce(); // (it swings by itself: he is thrown to where its foot will be as he gets there; nobody aims a throw he did not aim)
       const v = this.liana, air = f.up / 1900, to = v.x + Math.sin(vineAngle(v, host.vineClock + air)) * (v.bottomY - v.topY) * 0.85 - f.row.x; this.toss = { in: 0, up: f.up, vx: Math.sign(to - s || 1) * Math.max(45, Math.abs(to - s) / air) }; } if (e === 'caught') host.shake(0.1);
-    if (e === 'oh') sound.playSplash(); if (e === 'wave') { sound.playWhoosh(); if (f.count.waves === 1) host.says?.(this.laid.row.wave, 'Dot'); } if (e === 'wet') { sound.playSplash(); this.drops = 1; host.shake(0.15); } if (e === 'boards') { sound.playStep(); if (f.guests.length === 1) host.says?.(this.laid.row.tells.side, 'Dot'); }
+    if (e === 'oh') sound.playSplash(); if (e === 'wave') { sound.playWhoosh(); this.rule.cues.push('wave'); } if (e === 'wet') { sound.playSplash(); this.drops = 1; host.shake(0.15); } if (e === 'boards') { sound.playStep(); this.rule.cues.push('aboard'); }
     if (e === 'nod') { sound.playBounce(); fling(-70, 480); } if (e === 'shove') { sound.playWhoosh(); this.push = 1; fling(30, 420); } if (e === 'won') host.shake(0.2);
   }
   /** shut in his mouth he is not drawn */
