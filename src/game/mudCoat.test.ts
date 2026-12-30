@@ -7,6 +7,7 @@ import { chairToy } from './direct/chairsToy.ts';
 import { COAT_TOY, COAT_TOY_ROW as T, coatToyLayout } from './direct/coatHarness.ts';
 import { PILED, SHELF as DECK, UP } from './direct/level96.ts';
 import type { Setting } from './direct/lay.ts';
+import { WAYSIDE } from './wayside.ts';
 import { hotCut } from './w9Paint.ts';
 import { mudFrom, COAT, COAT_MOMENTS, HELP, HUNTER, PILE, coatFaults, newCoatRun, stepCoat, type CoatEvent, type CoatRow, type HunterPhase } from './mudCoat.ts';
 import { coatView } from './coatView.ts';
@@ -281,6 +282,28 @@ for (const s of S) for (const fetch of [true, false]) test(`${s}: a thumb that s
 test('hot ground too narrow for a whole pattern is cut, never squeezed; every hot stretch of the level', () => {
   for (const q of T.hot) { const long = q.x1 - q.x0 - 60, c = hotCut(long); if (c) assert.ok(c > 0 && c <= long && long < 205); else assert.ok(long / Math.max(1, Math.round(long / 240)) / 240 > 0.74, `${long}`); }
   assert.ok(T.hot.some((q) => hotCut(q.x1 - q.x0 - 60)));
+});
+test("Dot's joke on the way is said on the floor of 'all of it', before anybody is near", () => {
+  const at = WAYSIDE[9].stages[6] as unknown as { at: { x0: number; x1: number; y0: number; y1: number } }, f = T.floors.find((q) => q.name === 'all of it')!; assert.equal(at.at.y0, f.y); assert.equal(at.at.y1, f.y); assert.ok(at.at.x0 > f.x0 && at.at.x1 < f.x0 + 300); assert.ok(H.every((h) => h.y !== f.y || h.x - at.at.x1 > 200));
+});
+/** ROBBED WHERE HE IS MEANT TO BE (DIRECT-53, the lead, 12-30): places 5 and 11 want both thieves to have him, on hot ground */
+const robbed = (name: string, k: number, after: (q: ReturnType<typeof toy>, go: (x: number, pace?: number) => void) => void) => {
+  const f = T.floors.find((q) => q.name === name)!, i = H.map((h, j) => j).filter((j) => H[j].y === f.y && H[j].who === 'small')[k], q = toy('normal'), hp = q.sim.p.hp;
+  // (`pace`: he goes on for so much of the time, and stands for the rest of each second)
+  const go = (x: number, pace = 1) => { for (let n = 0; n < 20 / DT && Math.abs(q.sim.p.x - x) > 10; n++) q.sim.frame((n * DT) % 1 < pace ? (x > q.sim.p.x ? { right: true } : { left: true }) : {}); };
+  q.coat.run.on = true; q.sim.stand(H[i].x, H[i].y); for (let n = 0; n < 5 / DT && q.coat.run.on; n++) q.sim.frame({}); assert.ok(!q.coat.run.on, 'robbed'); after(q, go); return { lost: hp - q.sim.p.hp, q, f };
+};
+test('robbed on hot ground he gets out of it, back or on, with a halting thumb too, and it costs no heart: both thieves of places 5 and 11', () => {
+  for (const name of ['let them', 'the third one']) for (const k of [0, 1]) for (const pace of [1, 0.3]) {
+    const f = T.floors.find((q) => q.name === name)!, h = H.filter((q) => q.y === f.y)[k], hot = T.hot.find((q) => q.y === f.y && q.x0 <= h.x && q.x1 >= h.x); if (!hot) continue;
+    for (const to of [hot.x0 - 40, hot.x1 + 40]) assert.equal(robbed(name, k, (_q, go) => go(to, pace)).lost, 0, `${name} ${k}, ${pace}, to ${to - f.x0}`);
+  }
+});
+test('the mud left in his fur ends on cool ground, and who never had a coat has none of it: no hot field is crossed by it', () => {
+  const { q, f } = robbed('the third one', 0, (_q, go) => go(T.hot.find((h) => h.y === T.floors.find((g) => g.name === 'the third one')!.y)!.x1 + 30)); q.sim.frame({}); assert.equal(q.coat.run.damp, 0, 'over');
+  const hot = T.hot.find((h) => h.y === f.y)!, sits = (p: ReturnType<typeof toy>) => { p.coat.run.safe = 0; p.sim.stand((hot.x0 + hot.x1) / 2 + 90, f.y); p.sim.p.invincibleTimer = 0; let t = 0; while (t < 9 && !p.heat.sits) { p.sim.frame({}); t += DT; } return t; };
+  const bare = toy('normal'); assert.equal(bare.coat.run.damp, 0); const t = sits(bare); assert.ok(t < 7, `${t}`); assert.ok(Math.abs(sits(q) - t) < 0.7, 'as hot for him as for who was never robbed');
+  assert.ok(COAT.damp * 285 > Math.max(...T.hot.map((h) => (h.x1 - h.x0) / 2)), 'long enough to be out of any');
 });
 test('the number of a petal he picks never stands across his face', () => {
   const { sim } = toy('normal'), e = sim.e as unknown as { addFloatingText: (t: string, x: number, y: number) => void; currentStage: { collectibles: Array<{ type: string; x: number; y: number }> } }; const at: number[] = [];
