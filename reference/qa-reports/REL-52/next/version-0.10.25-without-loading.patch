@@ -1,0 +1,34 @@
+diff --git a/package.json b/package.json
+index 2e67363830..b6c9719686 100644
+--- a/package.json
++++ b/package.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "sloths-rainforest-adventures",
+   "private": true,
+-  "version": "0.10.24",
++  "version": "0.10.25",
+   "type": "module",
+   "scripts": {
+     "dev": "vite --port=3000 --host=0.0.0.0",
+diff --git a/src/game/whatsNew.ts b/src/game/whatsNew.ts
+index 729fe56836..121c910642 100644
+--- a/src/game/whatsNew.ts
++++ b/src/game/whatsNew.ts
+@@ -19,6 +19,16 @@ export interface Release {
+ }
+ 
+ export const WHATS_NEW: Release[] = [
++  {
++    version: '0.10.25',
++    date: '2026-12-25',
++    title: 'Up and over, in one stroke',
++    items: [
++      'One stroke up and over steers me from anywhere. And a quick flick is never lost!',
++      '7-4 sets off smoothly now. No more stutter in my first steps!',
++      'World 4\'s monkeys, and Meeca on the title, are whole again. No forest shines through!',
++    ],
++  },
+   {
+     version: '0.10.24',
+     date: '2026-12-24',

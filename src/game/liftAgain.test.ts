@@ -54,6 +54,19 @@ test('told, and put back and holding once more: told once more, the first taken 
   run(0.5, { right: true }); back(); run(2, { right: true }); back(); run(2, { right: true });
   assert.deepEqual(log.map((q) => q.gone), [false, true, false]);
 });
+test('thrown up where he stands, his old push still held, he has not moved: her words stay; the same push lifted, a hop of his own takes them down', () => {
+  const { r, e, log, run, back } = bare();
+  run(0.5, { right: true }); back(); run(1, { right: true });
+  assert.equal(log.length, 1);
+  const y = r.p.y;
+  let up = 0;
+  for (let n = 0; n < 3; n++) { e.pieceHost.toss!(280); for (let i = 0; i < 30; i++) { r.frame({ right: true }); up = Math.max(up, y - r.p.y); } }
+  assert.ok(up > LIFT.moved * 2, `thrown ${up} px`);
+  assert.deepEqual(log.map((q) => q.gone), [false], 'he stands where he stood');
+  run(0.2, {});
+  e.pieceHost.toss!(280); run(0.2, {});
+  assert.deepEqual(log.map((q) => q.gone), [false, true]);
+});
 test('EVERY LEVEL OF EVERY WORLD: put back at a flag with the thumb held the way he travels, it is said within 1.2 s and stands while he does', () => {
   const bad: string[] = [];
   let n = 0;

@@ -1,0 +1,101 @@
+/**
+ * THE GUARDIANS' BASE, THE HOOKS OF ALL SIX BUILDERS (12-29, joined by ENG-W6HERD; whose each is stands with it in guardian.ts). Every one is off unless a row, a round or a cast asks for it, and every one has a test
+ * here that is red when it is dead (tried one by one: reference/methods/guardian.md). No builder's cast is needed: this one does what the test says, in the gray watchman's room.
+ */
+import './headlessDom.ts';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { GUARDIAN_TOY, guardianLayout, WATCHMAN_ROW } from './direct/guardianHarness.ts';
+import type { DirectLayout, Setting } from './direct/lay.ts';
+import { GUARD, Guardian, GUARDIANS, type GuardDoes, type GuardEvent, type GuardHim, type GuardianCast, type GuardianRow, type GuardRound, type GuardTell } from './guardian.ts';
+import { guardianPlay, guardianToy } from './guardianPlay.ts';
+import { GameEngine } from './engine.ts';
+import { InputEngine, TUG } from './inputEngine.ts';
+import { bubble } from './pieces/guardianPiece.ts';
+import { RealPlay, type Pad } from './realPlay.ts';
+
+const HIM: GuardHim = { x: 100, y: 0, vx: 0, vy: 0, grounded: true, facing: 1, thumb: true, pushes: 0 };
+type Does = Partial<Omit<GuardRound, 'step' | 'again'>>;
+/** a round that does what the test says, once */
+class Says implements GuardRound { [k: string]: unknown; does: ((t: GuardTell) => void) | null = null; seen: string[] = []; step(_d: number, _h: GuardHim, t: GuardTell) { this.seen.push('rule'); const f = this.does; this.does = null; f?.(t); } again() {} }
+const three = (more: Does[] = []) => [0, 1, 2].map((i) => Object.assign(new Says(), more[i] ?? {})) as unknown as Says[];
+const pure = (row: Partial<GuardianRow> = {}, more: Does[] = []) => { const R = three(more), g = new Guardian({ ...WATCHMAN_ROW, ...row }, false, R as unknown as GuardRound[]), all: GuardEvent[] = []; const run = (s: number, him = HIM) => { for (let i = 0; i < s * 30 - 1e-6; i++) all.push(...g.step(1 / 30, him)); }; const says = (f: (t: GuardTell) => void) => { R[g.i].does = f; run(1 / 30); }; return { R, g, all, run, says, up: () => g.word?.word.text ?? null }; };
+/** the same three rounds in the real engine, a cast of the test's own round them */
+const GRAY = GUARDIANS.watchman;
+const real = (cast: Partial<GuardianCast> = {}, more: Does[] = [], setting: Setting = 'normal') => {
+  const R = three(more); GUARDIANS.hooks = { rounds: () => R as unknown as GuardRound[], draw() {}, mouth: () => ({ x: 400, y: 300 }), ...cast };
+  const lay = (s: Setting): DirectLayout => { const L = guardianLayout(s); return { ...L, beats: L.beats.map((b) => ({ ...b, guardian: { ...WATCHMAN_ROW, cast: 'hooks' } })) }; }, t = guardianToy(GUARDIAN_TOY, lay, setting), e = t.sim.e as unknown as { input: InputEngine; pieceHost: { tug?: boolean; swings?: number } };
+  const plays = () => { for (let i = 0; i < 400 && t.q.g.part !== 'plays'; i++) t.sim.frame({}); assert.equal(t.q.g.part, 'plays'); };
+  return { ...t, R, e, plays, lay };
+};
+const WORDS = (add: GuardianRow['words']) => ({ words: [...WATCHMAN_ROW.words, ...add] });
+
+test('GuardWord.cuts (ENG-W5G): a word for this very moment takes the place of what is said; any other waits its turn', () => {
+  for (const cuts of [true, undefined] as const) { const q = pure(WORDS([{ when: 'cue', cue: 'long', text: 'This is a word that stays up for a good long while.' }, { when: 'cue', cue: 'now', text: 'NOW!', ...(cuts ? { cuts } : {}) }])); q.run(7); q.says((t) => t.cue('long')); q.run(0.5); assert.match(q.up()!, /^This is/); q.says((t) => t.cue('now')); q.run(0.1); assert.equal(q.up() === 'NOW!', !!cuts); }
+});
+test('GuardTell.cue(name, now) (ENG-W5F): this very moment; and told: that word has been begun', () => {
+  const two = WORDS([{ when: 'cue', cue: 'long', text: 'This is a word that stays up for a good long while.' }, { when: 'cue', cue: 'ask', text: 'Well?' }, { when: 'cue', cue: 'ask', text: 'Well then?' }]);
+  for (const now of [true, undefined] as const) { const q = pure(two); let told: boolean[] = []; q.run(7); q.says((t) => t.cue('long')); q.run(0.5); q.says((t) => { told.push(t.told('ask')); t.cue('ask', now); }); q.run(0.1); assert.equal(q.up() === 'Well?', !!now); q.says((t) => void told.push(t.told('ask'), t.told('ask', 2), t.told('nobody'))); assert.deepEqual(told, [false, !!now, false, true]); told = []; }
+});
+test('GuardTell.hush (W8-PITCH-2): what is said is over, and what waits is not said; GuardTell.help (ENG-W5F): the help line, now, and once', () => {
+  const two = WORDS([{ when: 'cue', cue: 'a', text: 'The first of two words.' }, { when: 'cue', cue: 'b', text: 'The second of two words.' }]), q = pure(two); q.run(7); q.says((t) => { t.cue('a'); t.cue('b'); }); q.run(0.3); assert.equal(q.up(), 'The first of two words.'); q.says((t) => t.hush()); assert.equal(q.up(), null); q.run(3); assert.ok(!q.g.hasSaid('The second of two words.'));
+  const h = pure(), said = () => h.all.filter((e) => e.what === 'word' && e.word.when === 'help').length; h.run(7); assert.equal(said(), 0); h.says((t) => t.help()); h.run(0.6); assert.equal(said(), 1); h.says((t) => t.help()); h.run(5); assert.equal(said(), 1);
+});
+/** from the last one got to the next round (s) */
+const turn = (row: Partial<GuardianRow>, more: Does[], him: (t: number) => GuardHim = () => HIM) => { const q = pure({ words: WATCHMAN_ROW.words.filter((w) => w.when !== 'won'), ...row }, more); q.run(8); q.says((t) => t.got(99)); let t = 0; for (; t < 12 && q.g.i === 0; t += 1 / 30) q.run(1 / 30, him(t)); return t; };
+test('a seam of its own for one round (ENG-W5F): GuardRoundRow.seam; and GuardRound.brief: who knows the turn has a short one, and a tap ends it', () => {
+  const usual = turn({}, []), R = WATCHMAN_ROW.rounds; assert.ok(Math.abs(turn({ rounds: [{ ...R[0], seam: 4 }, R[1], R[2]] }, []) - 4) < 0.2 && usual < 3);
+  assert.ok(Math.abs(turn({ seam: { secs: 5 } }, [{ brief: 1 }]) - 1) < 0.15); const tapped = turn({ seam: { secs: 5 } }, [{ brief: 3 }], (t) => ({ ...HIM, swings: t > 0.9 ? 1 : 0 })); assert.ok(tapped > 0.8 && tapped < 1.2, `${tapped}`);
+});
+test('GuardRound.scene (ENG-W5F): an end he plays himself comes before the row\'s end, with words of its own, and his thumb is his while it is open', () => {
+  let steps = 0, over = false; const scene = { get over() { return over; }, open: true, step(_d: number, _h: GuardHim, cue: (n: string) => void, silent: boolean) { if (++steps === 3) cue('last'); if (silent && steps > 60) over = true; } }, q = pure(WORDS([{ when: 'cue', cue: 'last', text: 'One more thing.' }]), [{}, {}, { scene }]);
+  q.g.resume(2); q.run(8); q.says((t) => t.got(99)); assert.equal(q.g.part, 'end'); q.run(1); assert.ok(steps > 20); assert.equal(q.up(), 'One more thing.'); const moments = () => q.all.filter((e) => e.what === 'moment').length; assert.equal(moments(), 0); q.run(6); assert.ok(over); q.run(20); assert.ok(moments() > 0); assert.equal(q.g.part, 'over');
+  for (const open of [true, false]) { const t = real({}, [{}, {}, { scene: { over: false, open, step() {} } }]); t.q.resume((t.sim.e as unknown as { pieceHost: never }).pieceHost, [2]); t.plays(); t.R[2].does = (k) => k.got(99); t.sim.frame({}); t.sim.frame({}); assert.equal(t.q.g.part, 'end'); assert.equal(t.q.holdsHim(), !open); }
+});
+test('GuardianCast.steps is before the rule (ENG-W6BASKET), runs after it (W8-PITCH-2, ENG-W5F), each once a step', () => {
+  const t = real(); GUARDIANS.hooks.steps = () => void t.R[0].seen.push('steps'); GUARDIANS.hooks.runs = () => void t.R[0].seen.push('runs'); t.plays(); t.R[0].seen.length = 0; t.sim.frame({}); t.sim.frame({}); assert.deepEqual(t.R[0].seen, ['steps', 'rule', 'runs', 'steps', 'rule', 'runs']);
+});
+/** a finger down at x, then to each [ms, dx, dy], then up: how many tugs, and after which of them the first was told (ENG-W89's test) */
+function stroke(x: number, way: ReadonlyArray<readonly [number, number, number]>, reads = true) {
+  const i = new InputEngine(), see = (i as unknown as { countTouches: (e: object) => void }).countTouches; i.readTugs = reads; const at = (type: string, t: number, dx: number, dy: number) => see({ type, timeStamp: 1000 + t, touches: [], changedTouches: [{ identifier: 7, clientX: x + dx, clientY: 500 + dy }] }); at('touchstart', 0, 0, 0); let told = -1;
+  way.forEach(([t, dx, dy], n) => { at('touchmove', t, dx, dy); if (i.tugs && told < 0) told = n; }); const [t, dx, dy] = way.at(-1) ?? [30, 0, 0]; at('touchend', t + 10, dx, dy); return { n: i.tugs, told };
+}
+test('a tug down (ENG-W6BASKET): a short stroke straight down, told at once; no steering thumb, no slip; and read only where a cast asks (tugs)', () => {
+  const was = globalThis.window.innerWidth; (globalThis.window as { innerWidth: number }).innerWidth = 400;
+  assert.deepEqual(stroke(300, [[30, 0, 15], [60, 2, 34], [90, 2, 80]]), { n: 1, told: 1 }); assert.equal(stroke(300, [[TUG.within + 30, 0, 60]]).n, 0); assert.equal(stroke(300, [[60, 30, 34]]).n, 0); assert.equal(stroke(300, [[60, 0, -60]]).n, 0); assert.equal(stroke(300, [[60, 0, 60]], false).n, 0);
+  for (let d = 0; d < 8; d++) for (let far = 0; far <= 40; far += 4) { const a = (d * Math.PI) / 4; assert.equal(stroke(90, [[80, Math.cos(a) * far, Math.sin(a) * far]]).n, 0); } (globalThis.window as { innerWidth: number }).innerWidth = was;
+  for (const tugs of [true, undefined] as const) { const seen: boolean[] = [], t = real({ ...(tugs ? { tugs } : {}), steps: (_d, host) => void seen.push(!!host.tug) }); t.plays(); assert.equal(t.e.input.readTugs, !!tugs); t.e.input.tugs = 0; t.sim.frame({}); t.sim.frame({}); seen.length = 0; t.e.input.tugs++; t.sim.frame({}); t.sim.frame({}); assert.deepEqual(seen, [true, false]); }
+  for (const id of ['1-1', '5-1', '8-1']) { const r = new RealPlay(id, 1); r.frame({}); assert.equal((r.e as unknown as { input: InputEngine }).input.readTugs, false, id); }
+});
+test('GuardianCast.unstruck (ENG-W6BASKET): the heart goes and he runs on; without it he is thrown, as ever', () => {
+  const run = (unstruck: boolean) => { const t = real(unstruck ? { unstruck: true } : {}); t.plays(); const miss = () => { t.R[0].does = (k) => void k.missed(t.sim.p.x + 30); t.sim.frame({ right: true }); }; miss(); for (let i = 0; i < 60; i++) t.sim.frame({ right: i > 40 }); const hp = t.sim.p.hp; miss(); t.sim.frame({ right: true }); return { lost: hp - t.sim.p.hp, vy: t.sim.p.vy, vx: t.sim.p.vx }; }, on = run(true), off = run(false);
+  assert.equal(on.lost, 1); assert.equal(off.lost, 1); assert.ok(on.vx > 60 && on.vy >= 0 && Math.abs(on.vy) < 40, JSON.stringify(on)); assert.ok(off.vx < on.vx - 40 || off.vy < -40, JSON.stringify(off));
+});
+test('GuardianCast.fists (ENG-W5F): his tap is a blow, and the round sees which; without it nobody is struck, and it is the round\'s tap', () => {
+  for (const fists of [true, undefined] as const) { let taps = 0, him: GuardHim | null = null; const t = real({ ...(fists ? { fists } : {}) }, [{ tap: () => void taps++ }]); (t.R[0] as unknown as GuardRound).step = (_d, h) => { him = h; }; t.plays(); t.sim.frame({}); const n = him!.swings ?? 0; let blow = false; for (let i = 0; i < 12; i++) { t.sim.frame(i ? {} : { punch: true }); blow ||= !!him!.blow; } assert.equal(him!.swings! > n && blow, !!fists); assert.equal(taps, fists ? 0 : 1); t.sim.frame({ down: true }); for (let i = 0; i < 6; i++) t.sim.frame({ down: true }); assert.equal(him!.ducks, true); }
+});
+test('GuardRound.tapBegins (W8-PITCH-2): it bites as the finger comes down, `tap` still follows, a flick takes it back; and one sloppy touch is one bite', () => {
+  const log: string[] = [], t = real({}, [{ tap: () => void log.push('tap'), tapBegins: () => void log.push('begins'), tapUndone: () => void log.push('undone') }]); t.plays(); t.sim.frame({ punch: true }); assert.equal(log[0], 'begins'); for (let i = 0; i < 12; i++) t.sim.frame({}); assert.deepEqual(log, ['begins', 'tap']);
+  log.length = 0; t.sim.frame({ punch: true }); (t.e.input.state as { punchCancel: boolean }).punchCancel = true; for (let i = 0; i < 12; i++) t.sim.frame({}); assert.deepEqual(log, ['begins', 'undone']);
+  // (a touch that slips is a tap for a round that only has `tap`, and nothing more for one that has bitten already)
+  const slips = (r: Does) => { let n = 0; const q = real({}, [{ ...r, tap: () => void n++ }]); q.plays(); q.glass(false); q.sim.frame({}); q.glass(true); for (let i = 0; i < 6; i++) q.sim.frame({}); q.glass(false); for (let i = 0; i < 8; i++) q.sim.frame({}); return n; }; assert.equal(slips({}), 1); assert.equal(slips({ tapBegins() {} }), 0);
+});
+test('GuardRound.lifts (ENG-W5G): rising air of the round\'s own carries the open leaf, and only where it says', () => {
+  const t = real({}, [{ lifts: (x: number) => x > 500 }]); t.plays(); assert.equal(t.q.lifts(600, 0), true); assert.equal(t.q.lifts(400, 0), false); assert.equal(real().q.lifts(600, 0), false);
+});
+test('GuardianCast.drifts (DIRECT-64): the painted backdrop goes by for a guardian who says so, and stands for every other', () => {
+  const t = real({ drifts: (g) => g.t * 10 }); t.plays(); t.sim.frame({}); assert.ok(t.q.drifts() > 0); assert.equal(real().q.drifts(), 0); const src = readFileSync(new URL('./engine.ts', import.meta.url), 'utf8'); assert.match(src, /renderScenery\(ctx, world\.id, this\.camera\.x - shakeX \+ this\.pieces\.reduce\(\(k, q\) => k \+ \(q\.drifts\?\.\(\) \?\? 0\), 0\)/);
+});
+test('FocusBox.holds (DIRECT-64): with still both, no flight moves the view; without it, it goes up after him as ever', () => {
+  const run = (holds: boolean) => { const t = real({ look: () => ({ x0: 100, x1: 700, y0: 560, y1: 920, foot: 0.8, still: 'both', ...(holds ? { holds: true } : {}) }) as never }); /* (the headless hand runs no camera of its own: the game's) */ const E = t.sim.e as unknown as { updateCamera(d: number): void }; E.updateCamera = (GameEngine.prototype as unknown as typeof E).updateCamera.bind(E); t.plays(); for (let i = 0; i < 90; i++) t.sim.frame({}); const c = (t.sim.e as unknown as { camera: { y: number } }).camera, y = c.y; let most = 0; for (let i = 1; i < 24; i++) { Object.assign(t.sim.p, { y: 900 - 13 * i, vy: -1500, grounded: false }); t.sim.frame({}); most = Math.max(most, Math.abs(c.y - y)); } return most; }; const on = run(true), off = run(false); assert.ok(on < 2, `${on}`); assert.ok(off > 20, `${off}`);
+});
+test('mouth().mid (ENG-W6LIGHTS): the bubble stands there and not over its own tail; and it comes out of the air at its full size (the lead, 12-29)', () => {
+  const sizes: number[] = [], c = new Proxy({ canvas: { clientWidth: 844 }, globalAlpha: 1, measureText: (s: string) => ({ width: s.length * 11 }), scale: (k: number) => void sizes.push(k) } as Record<string, unknown>, { get: (o, k) => o[k as string] ?? (() => {}), set: () => true }) as unknown as CanvasRenderingContext2D, v = { x: 0, y: 0, w: 844, h: 390, zoom: 1 };
+  const at = (mid?: number) => { const q = bubble(c, 'Oh.', { x: 400, y: 200, ...(mid === undefined ? {} : { mid }) }, v, 1, 100)!; return Math.round((q.x0 + q.x1) / 2); }; assert.equal(at(), 400); assert.equal(at(520), 520); sizes.length = 0; for (const open of [0.05, 0.3, 1]) bubble(c, 'Oh.', { x: 400, y: 200 }, v, open, 100); assert.ok(sizes.length === 3 && sizes.every((k) => k >= 0.9 && k <= 1), sizes.join());
+});
+test('the hand can pull down (ENG-W6BASKET), duck (ENG-W5F), and keep its thumb up there after a flick (ENG-W5G)', () => {
+  const pads = (d: GuardDoes) => { const all: Pad[] = [], t = real({ knows: (_g, h) => (h.grounded || !d.holds ? d : {}) }); guardianPlay(GUARDIAN_TOY, t.lay, 'normal', { late: 0.1 }, { most: 5, watch: (_s, _q, p) => void all.push(p) }); return all; };
+  const pulls = pads({ pull: true }).filter((p) => p.down).length; assert.ok(pulls > 5 && pulls < 20, `${pulls}`); assert.ok(pads({ ducks: true }).filter((p) => p.down).length > 100); const longest = (l: Pad[]) => { let m = 0, n = 0; for (const p of l) m = Math.max(m, (n = p.jump ? n + 1 : 0)); return m; }; assert.ok(longest(pads({ jump: true, holds: true })) > longest(pads({ jump: true })) + 5);
+});
+test('WHO ASKS FOR NOTHING HAS NOTHING: the watchman, his rounds and his row use none of it', () => { const t = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'); for (const k of ['steps', 'runs', 'tugs', 'unstruck', 'fists', 'drifts'] as const) assert.equal(GRAY[k], undefined, k); for (const r of t.q.g.rounds) for (const k of ['brief', 'scene', 'lifts', 'tapBegins', 'tapUndone'] as const) assert.equal((r as GuardRound)[k], undefined, k); assert.equal(GUARD.help.again.times, 3); assert.equal(t.q.wantsTugs, false); assert.equal(t.q.drifts(), 0); });

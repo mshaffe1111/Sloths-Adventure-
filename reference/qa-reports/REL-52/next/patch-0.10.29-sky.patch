@@ -1,0 +1,27 @@
+diff --git a/src/game/scenery.ts b/src/game/scenery.ts
+index 57f9696fa4..3bb5433045 100644
+--- a/src/game/scenery.ts
++++ b/src/game/scenery.ts
+@@ -436,7 +436,7 @@ const nowMs = (): number => (typeof performance !== 'undefined' ? performance.no
+ const skies = new Map<string, HTMLCanvasElement>();
+ /** its colours, top and foot: the world's own sky; but where a set shows another hour than its world's look, that set's own (read off its far strip): World 8's look runs down to rose, and its night stood in pink */
+ export const standInSky = (look: Pick<Look, 'sky'>, stem: string): readonly [string, string] => SET_SKY[stem] ?? [look.sky[0], look.sky[look.sky.length - 1]];
+-const SET_SKY: Readonly<Record<string, readonly [string, string]>> = { w8night: ['#0b1238', '#235f96'] };
++const SET_SKY: Readonly<Record<string, readonly [string, string]>> = { w8night: ['#0b1238', '#235f96'], w8gray: ['#424f6f', '#a3abb8'], w8stars: ['#050b21', '#174167'], w8deep: ['#0a192d', '#294361'], w8glide: ['#090d2d', '#1862a8'], w8rise: ['#132a38', '#507266'] };
+ function waitingSky(look: Look, world: number): HTMLCanvasElement {
+   const [top, foot] = standInSky(look, shownStem(world)), key = top + foot, hit = skies.get(key);
+   if (hit) return hit;
+diff --git a/src/game/sceneryStrip.test.ts b/src/game/sceneryStrip.test.ts
+index 10751dcf73..6000821ce4 100644
+--- a/src/game/sceneryStrip.test.ts
++++ b/src/game/sceneryStrip.test.ts
+@@ -69,5 +69,9 @@ test('upright, a far strip without a painted sky is drawn just large enough to r
+ test("while a painted world's strips are still coming, the plain sky in their place has the hour the level shows: World 8's night is blue from top to foot, never its look's rose (ENG-W6HERD, the lead 12-26)", async () => {
+   const { standInSky } = await import('./scenery.ts'), look = { sky: ['#0b1238', '#1d3470', '#74559a', '#f0a088'] } as Parameters<typeof standInSky>[0], rgb = (c: string) => [1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16));
+   for (const c of standInSky(look, 'w8night')) { const [r, g, b] = rgb(c); assert.ok(b > g && g > r, c); }
++  // (every hour of World 8 that a level shows and that is not its look's own rose, 12-27: 8-9's gray wood opened under a pink sky on a slow line; a new one without colours of its own is red here)
++  const { FAR_BY_STAGE } = await import('./stageBackdrops.ts');
++  for (const stem of new Set(Object.values(FAR_BY_STAGE[8]))) if (!['w8sunset', 'w8dawn'].includes(stem)) for (const c of standInSky(look, stem)) { const [r, g, b] = rgb(c); assert.ok(Math.max(g, b) >= r, `${stem}: ${c} is rose`); }
++  assert.notDeepEqual(standInSky(look, 'a new hour'), standInSky(look, 'w8gray'), 'planted: a set without colours of its own has the look\'s, and its foot is rose'); assert.ok(rgb(standInSky(look, 'a new hour')[1])[0] > rgb(standInSky(look, 'a new hour')[1])[2]);
+   for (const other of ['w8sunset', 'w1', 'w5']) assert.deepEqual(standInSky(look, other), ['#0b1238', '#f0a088'], `${other}: as it was`);
+ });

@@ -136,7 +136,7 @@ test('THE VILLAGE DRIFTS BY in paint while he swims and never while he lies stil
   assert.ok(r.won); assert.ok(seen['0seam'] > 600 && seen['1seam'] > 600 && seen['2plays'] > 2000, JSON.stringify(seen)); assert.ok(!seen['0plays'] && !seen['1plays']);
   const gray = guardianToy(FERRY_TOY, ferryLayout, 'normal'); for (let i = 0; i < 60; i++) gray.sim.frame({ right: true }); assert.equal(gray.q.drifts(), 0); const other = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'); for (let i = 0; i < 60; i++) other.sim.frame({}); assert.equal(other.q.drifts(), 0);
   // (the engine's one line: with it dead the backdrop stands)
-  assert.match(readFileSync(new URL('./engine.ts', import.meta.url), 'utf8'), /renderScenery\(ctx, world\.id, this\.camera\.x - shakeX \+ this\.pieces\.reduce\(\(k, q\) => k \+ \(q\.drifts\?\.\(\) \?\? 0\), 0\),/);
+  assert.match(readFileSync(new URL('./engine.ts', import.meta.url), 'utf8'), /renderScenery\(ctx, world\.id, this\.camera\.x - shakeX \+ this\.pieces\.reduce\(\(k, q\) => k \+ \(q\.drifts\?\.\(\) \?\? 0\), 0\)(?: \/\*[^*]*\*\/)?,/);
 });
 test('ROUND THREE COSTS A CARELESS ONE HIS HEART: who keeps him level but sleeps through the waves gets a splash from the first and loses exactly one heart; on Easy none', () => {
   for (const set of ['normal', 'easy'] as const) { const r = play(set, (f, s) => { const w = f.guests.reduce((q, z) => q + (z.swims > 0 ? 0 : FERRY.each[set] * z.s), 0), to = f.wave !== null && f.wave > 0 ? -60 : Math.max(-185, Math.min(160, -w)); return Math.abs(s - to) < 14 ? 0 : s < to ? 1 : -1; }, 90, 3); assert.ok(r.won, set); assert.equal(r.lost, set === 'normal' ? 1 : 0, `${set}: ${r.C.misses} misses`); }

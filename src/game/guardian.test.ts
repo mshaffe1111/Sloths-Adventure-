@@ -129,7 +129,7 @@ test('a sloppy thumb: a short touch that came to nothing is a tap; one that rest
 });
 test('MY HOOKS IN SHARED FILES, each alive: the level carries the row, the piece is started, the toys have their addresses, the plain windows are drawn', async () => {
   const T = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'); assert.equal((T.sim.stage as { guardian?: GuardianRow }).guardian?.cast, 'watchman'); assert.ok(T.q);
-  const { toyNumbers } = await import('./threadFixtureStage.ts'); for (const k of [GUARDIAN_TOY, GUARDIAN_WAY, '8-76']) assert.ok(toyNumbers().includes(k), k);
+  const { toyNumbers } = await import('./threadFixtureStage.ts'); for (const k of [GUARDIAN_TOY, GUARDIAN_WAY]) assert.ok(toyNumbers().includes(k), k);
   registerHooks({ load: (url, ctx, next) => (url.endsWith('.css') ? { format: 'module', source: '', shortCircuit: true } : next(url, ctx)) });
   const { PageWindows } = await import('../components/PageWindows.tsx'), { renderToStaticMarkup } = await import('react-dom/server'), { createElement } = await import('react'), count = { rounds: 3, round: 1, need: 3, read: 1, glows: 1 };
   const plain = renderToStaticMarkup(createElement(PageWindows, { count: { ...count, plain: true, needs: [5, 4, 3] } })), hers = renderToStaticMarkup(createElement(PageWindows, { count })), n = (h: string, w: RegExp) => (h.match(w) ?? []).length;

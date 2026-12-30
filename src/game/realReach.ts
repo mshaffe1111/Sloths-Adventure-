@@ -60,6 +60,12 @@ import { DOOR, type SpireDoor } from './spire/spireDoor.ts';
 import { bloomUp, TUG, tugOut, type RudeRows, type ThirstyState, type TugState } from './w5Rude.ts'; // (ENG-W5D)
 import { breathAt, breathOf, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts'; // (ENG-W5D)
 import type { W5Rooms } from './w5Rooms.ts'; // (ENG-W5D)
+import { fireAsks, type FireKind } from './fireLine.ts'; // [ENG-W9FIRE]
+import { catches, wantOf } from './lampRoad.ts'; // [ENG-W9FIRE]
+import type { LampRoadPiece } from './pieces/lampRoadPiece.ts'; // [ENG-W9FIRE]
+import type { TapCoalPiece } from './pieces/tapCoalPiece.ts'; // [ENG-W9FIRE]
+import type { EmberBranchPiece } from './pieces/emberBranchPiece.ts'; // [ENG-W9FIRE]
+import type { StickInsectPiece } from './pieces/stickInsectPiece.ts'; // [ENG-W9FIRE]
 import type { Trolley } from './w5Kit.ts'; // (ENG-W5D)
 
 export type NodeKind = 'p' | 'v' | 'r' | 'l' | 'b' | 'n';
@@ -214,6 +220,9 @@ export const REACH_CHAIR = { ladder: true };
 /** the musical web's leaves (ENG-W5E; w5Pads.ts), on unless planted off (padsReach.test.ts plants each off: RED). `tune`: he goes by the tune;
  *  `rung`: a bell's leaves play once its line has been held (off: they never do) */
 export const REACH_PADS = { tune: true, rung: true };
+/** [ENG-W9FIRE] the lamp road (lampRoad.ts) and the slow coal (tapCoal.ts): at the stand that holds him he answers each coal as the fire's own rule asks (fireLine.ts fireAsks), from the footing whose height reaches
+ *  the wick, till the lamps burn; and he taps the coal home till it stays. Only the engine's own lamps open the road. A planted fault turns one off (lampRoadReach.test.ts) */
+export const REACH_FIRE = { taps: true, /** a branch he flips on (emberBranch.ts) */ flips: true, /** ... whose burnt bark is whole again as each try begins, as after every set-back */ whole: true, /** a branch that is somebody (stickInsect.ts): he rides it */ rides: true };
 
 /** World 5's second half (ENG-W5D): a pot in the middle of his floor (5-5), Dot's tug, the thirsty flower, the trolley's rail and the creep under a cloth (5-6), the note on the empty chair (5-7),
  *  the moonflowers' steps (5-8), the one-screen rooms (5-9), a crumbling step whole again after each try (5-7); on unless planted off (w5ReachPieces.test.ts plants each off: RED) */
@@ -672,10 +681,15 @@ export class RealReach {
    *  set-back makes them whole (engine.ts crumbledWhole). Left as an earlier try broke it, a step he had not stood on yet was no place to go for any
    *  later one: 5-7's at (1780, 672) */
   private wholeCrumble() {
+    if (REACH_FIRE.whole) this.boughs()?.respawn(); // [ENG-W9FIRE] (and black bark, with no ember of an earlier try in the air)
     if (!REACH_W5.whole || this.sim.stage.config.worldIndex !== 5) return;
     const cookies = new Set(this.feast()?.row.cookies.map((c) => c.id));
     for (const q of this.sim.platforms) if (q.type === 'fragile' && !cookies.has(q.id) && (q.broken || q.fragileTimer !== undefined)) Object.assign(q, { broken: false, fragileTimer: undefined, regrowAt: undefined });
   }
+
+  /** [ENG-W9FIRE] the branches over the fire; and the stumps on them tried already, each way */
+  private boughs() { return (this.sim.e.pieces as ReadonlyArray<{ kind: string }>).find((q) => q.kind === 'emberBranch') as unknown as EmberBranchPiece | undefined; }
+  private readonly stumps = new Set<string>();
 
   /**
    * the cookies he may not do without (ENG-W5D: a run over a real drop, and LET IT BREAK's) are whole as each move begins: he comes to them
@@ -1648,10 +1662,105 @@ export class RealReach {
   }
 
   /** stand still where Dot picks a knot, and on a frond's spot, wherever those spots have been reached */
+  /** where the lamp road's light ended when he last looked */
+  private lit = -Infinity;
+  /** how often he has tried each stump, each way */
+  private readonly stumpTries = new Map<string, number>();
+  /** [ENG-W9FIRE] the lamp road's stand that holds him, and the slow coal: played where he has got to; true when the light went on (REACH_FIRE) */
+  private workFire(): boolean {
+    const sim = this.sim, all = sim.e.pieces as ReadonlyArray<{ kind: string }>, road = all.find((q) => q.kind === 'lampRoad') as unknown as LampRoadPiece | undefined, tap = all.find((q) => q.kind === 'tapCoal') as unknown as TapCoalPiece | undefined;
+    let changed = false;
+    const n = road?.now;
+    // (the light has gone on, by whatever he did on a move of his: where he stood at its end he can walk on now)
+    const end = road?.end ?? 0;
+    if (road && end !== this.lit) {
+      this.lit = end;
+      const ends = road.row.stands.flatMap((q) => [q.edge, ...(q.edges ?? [])]).filter((e) => e < end);
+      for (const a of [...this.reached.values()]) if (a.kind === 'p' && ends.some((e) => a.b! > e - 60 && a.b! < e)) { const pl = sim.platforms.find((q) => q.id === a.id), m = this.reached.size; this.stretches.set(a.id, (this.stretches.get(a.id) ?? []).filter((k) => k.b !== a.b)); if (pl) this.add(this.standAnchor(pl, a.b! - 2), a.key); changed ||= this.reached.size > m; }
+    }
+    if (n && !n.s.on) {
+      // (where he stands is what it flies at: the first footing of the stand he has got to from which something thrown there reaches the wick)
+      const kinds: FireKind[] = n.s.copies || n.s.shows || n.s.rounds ? ['low', 'high'] : n.s.throws, wick = n.s.lamps.find((l, k) => !l.petal && n.r.lit[k] < 0) ?? n.s.lamps[0]; // (all of them lit, and the light not gone on yet: he waits there)
+      const spots = [...this.reached.values()].filter((a) => a.kind === 'p' && a.b! > n.s.x0 && a.a! < n.s.edge && a.y! <= n.s.floor).sort((a, b) => b.y! - a.y!);
+      const a = spots.find((q) => kinds.some((kind) => catches(wick, n.s.floor, { kind, y: q.y!, side: 1 })));
+      if (a) {
+        sim.stand((Math.max(n.s.x0 + 20, a.a!) + Math.min(n.s.edge - 40, a.b!)) / 2, a.y!);
+        for (let f = 0; f < 30 * 24 && !n.r.done; f++, this.frames++) {
+          const p = sim.p, ask = fireAsks(road!.fires.list, { x: p.x, y: p.y, vx: p.vx, grounded: p.grounded, ducking: p.ducking }, 0.3);
+          // (where the light goes first, he does it after it; where they do what he does, he begins)
+          const want = !road!.fires.list.length && p.grounded && !p.ducking && f % 24 === 0 ? wantOf(n.s, n.r) : null;
+          sim.frame({ press: (ask?.act === 'hop' || want === 'low') && p.grounded, jump: !p.grounded || ask?.act === 'hop' || want === 'low', down: ask?.act === 'duck' || want === 'high' });
+        }
+        changed = n.r.done;
+        this.notes.push(`lamp road, stand ${n.i + 1}: ${changed ? 'lit' : 'still dark'}`);
+      }
+    }
+    // (a stump across the top of a branch a tap flips him on: under it and up again beyond, as he goes on foot. And the flame at the end: he stands still under it with the pot)
+    const boughs = this.boughs();
+    // (and an ember that sits on its top, `sits`: past it below, the same way, only onward)
+    for (const r of boughs?.roots ?? []) for (const q of [...(r.stumps ?? []), ...boughs!.sitters(r)]) for (const way of 'sits' in q ? [1] as const : [1, -1] as const) {
+      const key = `${r.id}:${q.x0}:${way}`, near = way > 0 ? q.x0 - 30 : q.x1 + 30, a = r.tap && REACH_FIRE.flips && !this.stumps.has(key) ? this.standingNear(near - 12, near + 12, r.y, 40) : undefined;
+      if (!a) continue;
+      sim.stand(near, r.y);
+      const from = 1 + 22 * (this.stumpTries.get(key) ?? 0) /* (each time he goes at another moment) */; for (let f = 0; f < 200 + from && !(f > 60 + from && sim.p.grounded); f++, this.frames++) { const p = sim.p, past = way > 0 ? p.x > q.x1 + 30 : p.x < q.x0 - 30; if (f < from) { sim.frame({}); continue; } sim.frame({ punch: (f === from && p.grounded) || (past && p.hanging && f % 14 === 0), right: way > 0 && !past && p.hanging, left: way < 0 && !past && p.hanging }); }
+      const on = sim.p.grounded && Math.abs(sim.p.y - r.y) < 2 && (sim.p.x - q.x0) * way > 0 ? sim.platforms.find((k) => k.id === sim.standingOn) : undefined;
+      // (an ember may have had him there: he tries it again, five times)
+      { const n = (this.stumpTries.get(key) ?? 0) + 1; this.stumpTries.set(key, n); if (on || n >= 5) this.stumps.add(key); else changed = true; }
+      this.notes.push(`the ${'sits' in q ? 'ember that sits' : 'stump'} at ${Math.round(q.x0)}, ${way > 0 ? 'on' : 'back'}: ${on ? 'under it' : 'no way'}`);
+      if (on) { this.add(this.standAnchor(on, sim.p.x), a.key); changed = true; }
+    }
+    // (a branch that is somebody: from where he has got on it he rides it across, out of the way of each ember by a tap; where it is then he can get off. One that lets itself down is there from then on)
+    const sticks = all.find((q) => q.kind === 'stickInsect') as unknown as StickInsectPiece | undefined;
+    sticks?.runs.forEach((s, i) => {
+      const r = sticks.roots[i], id = r.tops![0].id, pl = sim.platforms.find((q) => q.id === id)!, a = [...this.reached.values()].findLast((q) => q.kind === 'p' && q.id === id && q.a! < r.x1 && q.b! > r.x0), next = sticks.rows[i].next;
+      // (it was afraid, and he has gone first: on the ground over there he waits, and it comes and lies down as his way on)
+      // (or it has done so already, while he tried his ways over there)
+      if (next && !this.stumps.has(`stick:${i}:dared`) && (s.part || ['home', 'afraid', 'creeps', 'over'].includes(s.phase))) {
+        const g = [...this.reached.values()].find((q) => q.kind === 'p' && Math.abs(q.y! - r.y - s.lift) < 40 && q.b! > next.lands[0] + 4 && q.a! < next.lands[1]);
+        if (!g || !REACH_FIRE.rides) return;
+        this.stumps.add(`stick:${i}:dared`);
+        sim.stand((next.lands[0] + next.lands[1]) / 2, r.y + s.lift);
+        for (let f = 0; f < 30 * 25 && !s.part; f++, this.frames++) sim.frame({});
+        this.notes.push(`stick insect ${i + 1}: ${s.part ? 'it dared' : 'it did not come'}`);
+        if (s.part) { this.stretches.delete(id); this.openArea.clear(); this.add(this.standAnchor(pl, r.x0 + 40), g.key); changed = true; }
+        return;
+      }
+      // (it has gone across with him while he tried his ways on it: he can get off there all the same)
+      if (s.phase === 'home' && !sticks.rows[i].comes && REACH_FIRE.rides && !this.stumps.has(`stick:${i}:${s.part}`)) { const b = [...this.reached.values()].findLast((q) => q.kind === 'p' && q.id === id); this.stumps.add(`stick:${i}:${s.part}`); if (b) { this.notes.push(`stick insect ${i + 1}: it was across already`); this.stretches.delete(id); this.openArea.clear(); this.add(this.standAnchor(pl, r.x0 + 150), b.key); changed = true; } return; }
+      if (s.phase === 'home') { if (sticks.rows[i].comes && !this.stumps.has(`stick:${i}`)) { this.stumps.add(`stick:${i}`); this.requeue(); changed = true; } return; }
+      if (!a || !REACH_FIRE.rides || !sticks.rows[i].steps.length || s.phase === 'climbs' || s.phase === 'up') return;
+      sim.stand(r.x0 + 150, r.y);
+      let wait = 0;
+      for (let f = 0; f < 30 * 60 && (s.phase as string) !== 'home'; f++, this.frames++) { // (a ride takes some 40 s on Easy, with its rows)
+        const p = sim.p, q = sticks.fires.list.find((k) => k.phase === 'fly' && !k.past && k.x > p.x - 10 && k.x - p.x < 190), flip: boolean = !!q && (q.spec.side < 0) === !!p.hanging && wait <= 0, best = sticks.best(i), go = best === null || p.hanging ? 0 : best - p.x, up: boolean = best !== null && !!p.hanging && wait <= 0 && !(q && q.spec.side > 0);
+        wait = flip || up ? 14 : wait - 1; sim.frame({ punch: flip || up, right: go > 20, left: go < -20 });
+      }
+      this.notes.push(`stick insect ${i + 1}: ${(s.phase as string) === 'home' ? 'across' : 'not across'}`);
+      if ((s.phase as string) !== 'home') return;
+      this.stumps.add(`stick:${i}:${s.part}`); this.stretches.delete(id); this.openArea.clear(); this.add(this.standAnchor(pl, r.x0 + 150), a.key); changed = true;
+    });
+    const f0 = boughs?.row.flame;
+    if (f0 && !boughs!.drip.done && this.standingNear(f0.x - 10, f0.x + 10, f0.floor, 40)) {
+      sim.stand(f0.x, f0.floor);
+      for (let f = 0; f < 240 && !boughs!.drip.done; f++, this.frames++) sim.frame({});
+      if (boughs!.drip.done) changed = true;
+    }
+    tap?.rows.forEach((r, i) => {
+      const c = tap.runs[i], a = c.phase === 'lit' || !r.lamp || !REACH_FIRE.taps ? undefined : this.standingNear(r.x - 60, r.x + 60, r.floor, 40);
+      if (!a) return;
+      sim.stand(Math.max(a.a!, Math.min(a.b!, r.x)), r.floor);
+      for (let f = 0; f < 30 * 60 && c.phase !== 'lit'; f++, this.frames++) { const p = sim.p, d = c.x - p.x, down = c.phase === 'spot', far = down && Math.abs(d) > 70; sim.frame({ punch: down && !far && f % 12 === 0, right: far && d > 0, left: far && d < 0 }); }
+      if (c.phase === 'lit') changed = true;
+      this.notes.push(`the slow coal: ${c.phase === 'lit' ? 'up in its lamp' : 'still in play'}`);
+    });
+    if (changed) sim.wait(0.2);
+    return changed;
+  }
+
   private workPieces(): boolean {
     const sim = this.sim;
     // (each in turn, all of them; ENG-W5D)
-    if ([this.workRude(), this.workMoon(), this.workRail()].some(Boolean)) return true;
+    if ([this.workRude(), this.workMoon(), this.workRail(), this.workFire()].some(Boolean)) return true;
     const w4 = sim.w4?.w4;
     if (!w4) return false;
     let changed = false;
