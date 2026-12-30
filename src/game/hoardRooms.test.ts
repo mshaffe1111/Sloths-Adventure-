@@ -180,6 +180,12 @@ test('BOXES: from everywhere about them, looking either way, a tap takes out onl
   }
   assert.ok(outs > 100);
 });
+test('WHAT ROLLS OUT OF THE PIPE IS HEARD ONCE, as it comes out; and nobody says "This way" to who goes back for a thing', () => {
+  const { r, it, X, wait } = open('pipe'), step = it.step.bind(it); let lands: number[] = []; it.step = (dt, him) => { const o = step(dt, him); for (const e of o) if (e.what === 'lands' && e.thing === STICK) lands.push(it.things[STICK].x - X); return o; };
+  r.stand(X + P.hole, F); wait(0.3); r.frame({ punch: true }); wait(0.3); r.stand(X + P.pipe - 200, F); wait(6);
+  assert.ok(it.held.includes(STICK) || it.things[STICK].x < X + P.pipe, `it came out: ${it.things[STICK].is} at ${it.things[STICK].x - X}`); assert.ok(lands.length <= 2 && lands.every((x) => x < P.pipe), JSON.stringify(lands)); lands = []; wait(4); assert.deepEqual(lands, []);
+  assert.equal((r.e as unknown as { guideView(o: object): { lostWatch?: boolean } }).guideView({ flags: {} }).lostWatch, true);
+});
 test('FROM THE END OF THE PIPE he reaches down to the box beside it: a tap there takes the lid out, another, later, puts it back, on both settings; from the middle of the pipe, and from a ledge a storey over a box, it is not his', () => {
   for (const set of ['normal', 'easy'] as const) for (const off of [-8, 0, 10, 16]) {
     const { r, it, X, wait } = open('pipe', set), at = X + P.end + off; r.stand(at, P.top); wait(0.2); assert.ok(r.p.grounded && Math.abs(r.p.y - P.top) < 2, `${set}: he stands on its end, ${off}`);

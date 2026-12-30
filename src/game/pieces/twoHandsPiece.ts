@@ -323,6 +323,8 @@ export class TwoHandsPiece implements StagePiece {
 export class HoardsPiece implements StagePiece {
   readonly kind = 'twoHands';
   readonly layers: readonly PieceLayer[] = ['wall', 'world', 'front'];
+  /** Dot's general help ("This way, Pokey! Try over here.") stays quiet: going back for a thing is how this is played, and it has hints of its own (StagePiece.helps) */
+  readonly helps = true;
   private n = 0;
   /** the furthest room he has been in; how fast the sock goes up and down on its way */
   private come = -1; private vy = 0;

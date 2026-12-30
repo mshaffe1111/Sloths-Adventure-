@@ -82,7 +82,7 @@ export const HANDS2 = {
    *  its shapes lie at least `off` from it (px), so it is a wall before he is there */
   door: 20, moves: 0.25, shuts: 0.14, under: 26, off: 90, /** two shapes stand so far from each other (px) */ between: 120, /** he is so far past a door that falls shut behind him (px) */ gone: 70, /** two things on the floor lie so far from each other (px) */ apart: 34,
 } as const;
-export interface Thing { kind: ThingKind; x: number; y: number; vx: number; vy: number; is: 'lies' | 'held' | 'falls' | 'in' | 'lost' | 'gone' | /** on its way here (pieces/twoHandsPiece.ts HoardsPiece) */ 'comes'; /** which shape it is in */ shape: number; /** he may take it up */ free: boolean; t: number; /** it falls down a shaft into this shape */ into?: number; /** it falls from his hand (no coal has it) */ mine?: boolean; /** on a hook */ hung?: boolean }
+export interface Thing { kind: ThingKind; x: number; y: number; vx: number; vy: number; is: 'lies' | 'held' | 'falls' | 'in' | 'lost' | 'gone' | /** on its way here (pieces/twoHandsPiece.ts HoardsPiece) */ 'comes'; /** which shape it is in */ shape: number; /** it rolls out of a pipe by itself: heard once, as it comes out (15 landings a second were a patter; the lead's play, 12-30) */ rolls?: boolean; /** he may take it up */ free: boolean; t: number; /** it falls down a shaft into this shape */ into?: number; /** it falls from his hand (no coal has it) */ mine?: boolean; /** on a hook */ hung?: boolean }
 export interface HandsHim { x: number; y: number; facing: 1 | -1; climbing: boolean; /** where he was as his thumb came down for this tap: running by, he looked at the box then */ was?: number }
 export type HandsEvent = { what: 'takes' | 'puts' | 'throws' | 'lands' | 'fits' | 'out' | 'lost' | 'home' | 'calls' | 'hangs' | 'goes'; thing: number } | { what: 'opens' | 'shuts'; door: number } | { what: 'rope'; rope: number };
 
@@ -199,9 +199,9 @@ export class TwoHands {
         if (spit) { Object.assign(q, { y: f, vx: -Math.sign(spit.to - this.row.shapes[spit.from].x) * H.hopsOff, vy: -H.trotHop, free: false }); return; }
         // (never one on top of the other: it rolls off to the side with room)
       if (y >= f) { const on = this.things.find((o) => o !== q && o.is === 'lies' && Math.abs(o.y - f) < 3 && Math.abs(o.x - q.x) < H.apart); if (on) { const to = on.x + (q.x >= on.x ? 1 : -1) * H.apart, a = this.wall(q.x, to, f - 14); q.x = Math.abs(a - on.x) >= H.apart - 1 && this.floor(a, f - 1) === f ? a : this.wall(q.x, 2 * on.x - to, f - 14); }
-        Object.assign(q, { y: f, vx: 0, vy: 0, is: 'lies' }); out.push({ what: 'lands', thing: i }); }
+        Object.assign(q, { y: f, vx: 0, vy: 0, is: 'lies' }); if (!(q.rolls &&= !!this.row.pipes?.some((c) => c.clears && Math.abs(f - c.floor) < 4 && q.x > c.x0 - 8 && q.x < c.x1 + 8))) out.push({ what: 'lands', thing: i }); }
       } else if (q.is === 'lost' && (q.t -= dt) <= 0) { const h = this.row.things[i]; const full = h.in !== undefined && this.filled(h.in) < 0; Object.assign(q, { is: full ? 'in' : 'lies', shape: full ? h.in : -1, x: h.x, y: h.floor, free: !full, into: undefined }); out.push({ what: 'home', thing: i }); }
-      if (q.is === 'lies') { const s = this.row.pipes?.find((a) => a.clears && Math.abs(q.y - a.floor) < 4 && q.x > a.x0 - 8 && q.x < a.x1 + 8); if (s) Object.assign(q, { is: 'falls', vx: s.clears! * 210, vy: -60, free: true }); }
+      if (q.is === 'lies') { const s = this.row.pipes?.find((a) => a.clears && Math.abs(q.y - a.floor) < 4 && q.x > a.x0 - 8 && q.x < a.x1 + 8); if (s) Object.assign(q, { is: 'falls', vx: s.clears! * 210, vy: -60, free: true, rolls: true }); }
       const d = Math.max(Math.abs(q.x - him.x), Math.abs(q.y - him.y));
       if (!q.free && q.is !== 'in' && q.is !== 'held' && d > H.away) q.free = true;
       if (q.is === 'lies' && q.free && this.held.length < 2 && !him.climbing && Math.abs(q.x - him.x) < H.takes && Math.abs(q.y - him.y) < 30) { q.is = 'held'; q.hung = false; this.held.push(i); this.count.taken++; out.push({ what: 'takes', thing: i }); }
