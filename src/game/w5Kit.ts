@@ -342,6 +342,8 @@ export interface TrolleyStep {
   rolled: boolean;
   /** its seat began to fold out this frame: its little bell */
   offered: boolean;
+  /** on a rail: he rides on it, on its tray or in a hop over it */
+  guest?: true;
 }
 
 /** the bark between his body and its body on the side `side` (-1 its left, 1 its right); negative when they overlap that way */
@@ -384,7 +386,7 @@ function stepRail(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt: number):
   const at = (b: -1 | 1) => (b < 0 ? tr.x0 : tr.x1 - T.w), mid = inp.mid;
   // (in the air over its tray: a hop on it, still its guest)
   const above = !inp.onTop && inp.feet < tr.y - T.h - 1 && mid > s.x - T.half && mid < s.x + T.w + T.half;
-  const guest = inp.onTop || (above && s.dir !== s.bank && s.phase === 'roll');
+  const guest = inp.onTop || (above && s.dir !== s.bank && (s.phase === 'roll' || s.phase === 'offer')); // (its beat counts on while he hops: who hops from the first moment sets out too)
   if (!inp.onTop && !above) {
     s.over = false;
     if (mid <= r.x0 || s.bank === undefined) s.bank = mid <= (r.x0 + r.x1) / 2 ? -1 : 1;
@@ -408,7 +410,7 @@ function stepRail(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt: number):
     const g = go(to, R.speed, at(to));
     // (in at the far bank: it has done its turn, and stands till he steps off)
     if (g.s.x === at(to)) Object.assign(g.s, { over: true, phase: 'turn', t: 0 });
-    return g;
+    return { ...g, guest: true };
   }
   if (inp.onTop || above) return { s: { ...s, phase: 'turn', t: s.phase === 'turn' ? s.t : 0 }, dx: 0, rolled: false, offered: false };
   // (to his bank, for him; from far off it is simply there)

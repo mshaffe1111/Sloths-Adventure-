@@ -5,6 +5,7 @@
  * engine only hands it what it needs through `W5Host`, as World 4 does (w4Play.ts). (The old soft chairs, cakes, tray butlers, pots, threads, closing orchids,
  * cocoons and jumping spiders went on 12-23: no stage laid one.)
  */
+import { railLaunch } from './ride.ts';
 import { inShy, TemptWatch } from './w5Tempt.ts';
 import { drawPetal } from './petalSprites.ts';
 import { doorCallShown } from './sanctuaryDoor.ts';
@@ -318,8 +319,10 @@ export class W5Play {
     return c ? cupRock(t - c.at, c.side) : 0;
   }
 
-  /** px/s: how fast the tray on a rail that he stands on carried him this step (0: none does): it moves after the engine has looked at what carries him, so it says so itself (engine.ts carryVx) */
+  /** px/s: how fast the tray on a rail that he stands on, or hops over, ran this step (0: none does): it moves after the engine has looked at what carries him, so it says so itself (engine.ts groundJump) */
   railVx = 0;
+  /** he was in a hop over that tray a step ago */
+  private railAir = false;
   /** each trolley's body and seat platforms where its state has them (home: not solid, out of his lane; the seat a floor only when out) */
   private placeTrolleys() {
     (this.w5.trolleys ?? []).forEach((tr, i) => {
@@ -569,7 +572,7 @@ export class W5Play {
     // THE POLITE TROLLEYS (w5Kit.ts stepTrolley): rolling to and fro; toward him it stops within reach and offers its seat (soft ground,
     // the rule below), then goes home; on its top it carries him. Its body and seat platforms follow its state (placeTrolleys)
     this.onTrolleySeat = false;
-    this.trayDip = 0; this.railVx = 0;
+    this.trayDip = 0; this.railVx = 0; let air = false;
     (w5.trolleys ?? []).forEach((tr, i) => {
       const st = this.trolleySt[i];
       const mid = heroMid(p), feet = heroFeet(p);
@@ -580,7 +583,12 @@ export class W5Play {
       p.noShadow = this.onTrolleySeat || undefined;
       const r = stepTrolley(tr, st, { mid, feet, onTop, onSeat, seen: ahead(st.x + TROLLEY.w / 2, tr.y, TROLLEY.meet) && Math.abs(feet - tr.y) < SIGHT.level }, dt);
       this.trolleySt[i] = r.s;
-      if (onTop && r.dx) { p.x += r.dx; /* (a plain trolley waits while he is in the air; one on a rail runs on) */ if (tr.rail) this.railVx = r.dx / dt; }
+      // (come down on a tray that runs: he has flown along with it this step, and what was the tray's of his speed is the tray's again; both, and each hop crept 3 px forward)
+      const down = !!tr.rail && onTop && this.railAir && !!r.dx; if (down) { const d = Math.sign(r.dx); if (p.vx * d >= 0 && p.vx * d <= Math.abs(r.dx / dt) + 1) p.vx = 0; }
+      if (onTop && r.dx && !down) p.x += r.dx;
+      // (a plain trolley waits while he is in the air; one on a rail runs on under him. It has set out while he hopped: he goes with it from there)
+      if (tr.rail && r.guest && r.dx) { this.railVx = r.dx / dt; if (r.rolled && !onTop) p.vx = railLaunch(p.vx, this.railVx); }
+      if (tr.rail && (r.guest || onTop)) air = !onTop;
       // ENG-W5G: on a rail the silk dips under them both, and hums as it rolls out over the gap
       if (tr.rail) {
         const m = (q: TrolleyState) => railSag(tr, q.x + TROLLEY.w / 2);
@@ -593,6 +601,7 @@ export class W5Play {
       const words = tr.rail ? W5_TEACH.rail : W5_TEACH.trolley;
       if (r.s.phase !== 'home' && ahead(r.s.x + TROLLEY.w / 2, tr.y)) h.tip(said(words), words, 4, undefined, spot(r.s.x + TROLLEY.w / 2, tr.y));
     });
+    this.railAir = air;
     this.placeTrolleys();
     this.stepCups(); // ENG-W5T
 
