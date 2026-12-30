@@ -58,9 +58,9 @@ A_ = np.asarray(L).astype(np.float32); al = A_[..., 3:] / 255; sh = np.roll(np.r
 near = np.zeros((T, W), np.float32)
 for x, y in LAMPS: dx = np.minimum(np.abs(xx - x), W - np.abs(xx - x)); near = np.maximum(near, np.clip(1 - np.hypot(dx, (yy - y) * .92) / 360, 0, 1) ** 1.5)
 near = near[..., None]; gray = things.mean(-1, keepdims=True); mute = (things * .55 + gray * .45); mute = mute * np.array((.98, .86, .84)); k = .44 + .36 * near; P_ = C * (1 - al) + (C.mean() * np.array((1.08, .92, .98)) * (1 - k) + mute * k * .92) * al
-P_ = P_ * (.74 + .62 * near) + np.array((255, 158, 74.)) * near * .115; lamp = np.zeros((T, W), np.float32)
+P_ = P_ * (.74 + .62 * near) + np.array((255, 158, 74.)) * near * .09; lamp = np.zeros((T, W), np.float32)
 for x, y in LAMPS: dx = np.minimum(np.abs(xx - x), W - np.abs(xx - x)); lamp = np.maximum(lamp, np.clip(1 - np.hypot(dx, yy - y) / 34, 0, 1))
-P_ = P_ + np.array((255, 206, 120.)) * (lamp ** .9)[..., None] * .62; P_ = P_ * (1 - .34 * ss((yy - 1330) / 420))[..., None] * (1 - .22 * ss((240 - yy) / 260))[..., None]; P_ = P_ * .86 + np.array((70, 48, 56.)) * .14; P_ = np.clip(P_, 0, 255)
+P_ = P_ + np.array((255, 206, 120.)) * (lamp ** .9)[..., None] * .34; P_ = P_ * (1 - .34 * ss((yy - 1330) / 420))[..., None] * (1 - .22 * ss((240 - yy) / 260))[..., None]; P_ = P_ * .86 + np.array((70, 48, 56.)) * .14; P_ = np.clip(P_, 0, 255)
 B = repo + '/src/assets/backdrops/w9hoard-'; Image.fromarray(P_[JOIN:].round().astype(np.uint8)).save(B + 'far.webp', quality=80, method=6); a = np.asarray(Image.open(repo + '/src/assets/backdrops/w9ash-sky.webp').convert('RGBA'))[..., 3]; Image.fromarray(np.dstack([P_[:H], a]).round().astype(np.uint8)).save(B + 'sky.webp', quality=84, method=6)
 for n in ('mid', 'near'): i = Image.open(repo + f'/src/assets/backdrops/w9ash-{n}.webp'); Image.new('RGBA', i.size, (0, 0, 0, 0)).save(B + n + '.webp', quality=10, method=6)
 if len(F_) > 3: Image.fromarray(P_.round().astype(np.uint8)).resize((1300, round(T * 1300 / W)), Image.LANCZOS).save(F_[3])
