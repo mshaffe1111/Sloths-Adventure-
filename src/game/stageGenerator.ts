@@ -405,6 +405,8 @@ export interface GeneratedStage {
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
   /** the great face after the last of them (brow.ts): it ends the level by itself */
   golemBrow?: import('./brow.ts').BrowLaid;
+  /** walls of steps that flip as he lands (flipStep.ts; direct/lay.ts Beat.flips, run by pieces/flipPiece.ts) (ENG-W5H) */
+  flips?: import('./flipStep.ts').FlipRow[];
   /** (ENG-W5T) how far the country behind travels with him (scenery.ts Travel); unset: as everywhere */
   travel?: import('./scenery.ts').Travel;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */

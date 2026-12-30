@@ -18,6 +18,7 @@ import type { GaitPiece } from './pieces/gaitPiece.ts';
 test('frameWide: 1 while the box fits; as wide as its width or its height under the HUD band asks; never past the cap', () => {
   const box = (w: number, h: number) => ({ x0: 0, x1: w, y0: -h, y1: 0 });
   assert.equal(frameWide(1000, 600, 100, 0.9, box(300, 200)), 1, 'it fits: the usual view');
+  assert.equal(frameWide(1000, 600, 100, 0.9, { ...box(300, 200), close: 0.6 }), 0.6, 'a box that asks may bring the view in, so far and no further');
   assert.equal(frameWide(440, 950, 150, 0.9, box(600, 300)), (600 + 2 * GIANT_FRAME.padX + 8) / 440, 'upright: its width asks');
   assert.equal(frameWide(1170, 540, 155, 0.9, box(140, 470)), (470 + 2 * GIANT_FRAME.padY) / (540 * 0.9 - 155), 'sideways: its height under the band asks');
   assert.equal(frameWide(440, 950, 150, 0.9, box(2000, 300)), GIANT_FRAME.max, 'never wider than the cap: he stays a readable size');

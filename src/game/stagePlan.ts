@@ -60,7 +60,7 @@ const W8_MAP: ReadonlyArray<import('./types.ts').MapWord> = [
 ];
 
 /** ... and World 9's, for the levels laid by hand so far, by stage */
-const W9_MAP: Readonly<Record<number, import('./types.ts').MapWord>> = { 1: { word: 'Pepper Air', icon: 'shake' }, 2: { word: 'Hole by hole', icon: 'ascent' }, 3: { word: 'Over or under', icon: 'leaf' }, 4: { word: 'Lamplight', icon: 'sparkle' }, 8: { word: 'Loose thread', icon: 'liana' }, 9: { word: 'Full hands', icon: 'key' } };
+const W9_MAP: Readonly<Record<number, import('./types.ts').MapWord>> = { 1: { word: 'Pepper Air', icon: 'shake' }, 2: { word: 'Hole by hole', icon: 'ascent' }, 3: { word: 'Over or under', icon: 'leaf' }, 4: { word: 'Lamplight', icon: 'sparkle' }, 5: { word: 'Red and black', icon: 'paw' }, 8: { word: 'Loose thread', icon: 'liana' }, 9: { word: 'Full hands', icon: 'key' } };
 
 /** stages 1-9 of each world (the tenth is the guardian's lair) */
 export const STAGE_PLAN: Record<number, StageSpec[]> = {
@@ -233,9 +233,10 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     { ...S('sprint', 'Ember Canopy', 'The branches glow from inside. Tap over the fire, or under it.'), end: 'over the fire, or under\u00a0it', untimed: true },
     // (9-4 is a direct level (direct/level94.ts): he makes them throw the fire that lights his way; its third star: a flower out of each of the seven lanterns, LampRoadPiece.star. Its words the lead's, 12-27)
     { ...S('sprint', "The Drake's Doorstep", 'Low one, hop. High one, duck.'), end: 'light your own way to the\u00a0door', untimed: true },
-    S('sprint', 'Vent Riding', 'Open your leaf over the vents and ride the hot air.'),
+    // (9-5 and 9-7 changed places: the lead, 12-23. 9-5 is a direct level (direct/level95.ts): he turns a tower black, step by step, and it ends by itself beside who came after him)
+    { ...S('sprint', 'Lava Steps', 'Red turns black, black turns red. Climb the tower over the lava.'), travel: 'up', end: 'turn the tower\u00a0black', untimed: true, asides: false },
     S('purge', 'Ash Fields', 'Clear the hunters off the ash fields.'),
-    S('ascent', 'Lava Steps', 'Climb the cooled lava steps.'),
+    S('sprint', 'Vent Riding', 'Open your leaf over the vents and ride the hot air.'),
     { ...S('sprint', "Pell's Thread", 'One loose thread goes into the old tower. Follow it up.'), travel: 'up', end: 'follow the thread\u00a0up' },
     // (9-9 is a direct level (direct/level99.ts): a thing in each hand, and he knocks; no fight, nothing is counted. Its words the lead's, 12-29)
     { ...S('sprint', "The Drake's Hoard", 'Two hands, three things, and a door that wants all three.'), end: 'find the last\u00a0door', untimed: true },
