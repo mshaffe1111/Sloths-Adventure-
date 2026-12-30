@@ -15,6 +15,8 @@ const hallOf = (g: { rounds: readonly unknown[] }) => (g.rounds[0] as CatRound).
 export const CAT_CAST: GuardianCast = {
   rounds: (row, easy) => { const H = new CatHall((row as CatGuardianRow).hall, easy ? CAT.easy : CAT.normal, easy); return [0, 1, 2].map((i) => new CatRound(i, H)); },
   mouth: (g) => { const H = hallOf(g), x = H.x + H.d * 80, flat = H.mode === 'flat', y = H.R.floor - H.h - (flat ? 122 : H.mode === 'sits' || H.mode === 'washes' || H.mode === 'aloof' || H.smug ? 178 : 150); return { x, y, head: { x0: x - 50, x1: x + 50, y: y + 72 } }; },
+  // (only where he comes down does his paw cost a heart: `leaps`, landed)
+  winds: (g) => hallOf(g).mode !== 'leaps',
   // (Dot's card lay over his face, sideways, 12-30: his face, wherever it is, and the light are to be seen)
   wants: (g) => { const H = hallOf(g), b = H.bead, y = H.R.floor - H.h, up = H.mode === 'sits' || H.mode === 'washes' || H.mode === 'aloof' || H.smug, a = H.x + H.d * 5, z = H.x + H.d * 128; return [{ x0: Math.min(a, z), x1: Math.max(a, z), y0: y - (up ? 185 : 150), y1: y - (up ? 75 : 5) }, ...(b.mode === 'under' || b.h < 0 ? [] : [{ x0: b.x - 26, x1: b.x + 26, y0: H.R.floor - b.h - 26, y1: H.R.floor - b.h + 26 }])]; },
   // (Pokey, the light and him: the three are what it is about. As near as they let it)

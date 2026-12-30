@@ -34,6 +34,7 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 | `wants(g)` | cast | ENG-W89 | what Dot's card must leave to be seen (px in the world): his face, and what the round is about. Unset, her card may lie over his face, sideways above all |
 | `helpWaits` | round | W8-PITCH-2 | her help would be wrong this moment: it waits |
 | `GUARD.reads.flies` | base | ENG-W89 | a word of Dot's stands so much longer, for she flies up with it first |
+| `winds(g)` | cast | ENG-W6HERD | **every guardian of a level has to say it:** he only winds up, nothing he does can cost a heart yet. `guardianAll.test.ts` finds every level by its row and holds him to it |
 | `notYet` | round | ENG-W6HERD | true while the round cannot yet be played (he is out of the picture): Dot's help waits, and the time without getting on is not counted |
 | `steps`, `tugs`, `unstruck` | cast | ENG-W6BASKET | every step BEFORE the rule: `steps(dt, host, g)`; a pull down (`PieceHost.tug`); a miss that throws nobody |
 | `hush`, `tapBegins`, `tapUndone` | tell, round | W8-PITCH-2 | end what is said; bite as the finger comes down |
