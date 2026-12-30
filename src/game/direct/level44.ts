@@ -4,7 +4,7 @@
  * right, in the design's order:
  *
  *   1 THE WORKS      the soldiers' works at the cliff's end: a short line with ground under it (the catch is automatic, one tap lets go).
- *                    Dot: "Soldiers' ropes! Grab on. Flick up to let go!" (a teach)
+ *                    Dot: "Soldiers' ropes! Grab on. Flick up to let go." (a teach)
  *   2 OFF THE EDGE   three lines over the white: a taut line, a hanging line on its pulley (the swing), a taut line
  *   3 BOTH HANDS     the long line: the hand-over-hand shimmy is his rest. A small soldiers' deck under it (a flag)
  *   4 THE STORM      a gust lane over two hops, its chime on the end post he lets go from: the chimes swing before each gust, a let-go

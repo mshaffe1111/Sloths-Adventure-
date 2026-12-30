@@ -842,6 +842,7 @@
 .jr-new-s { font-size: 12px; padding: 2px 6px; }
 .jr-dot { width: 10px; height: 10px; flex: none; border-radius: 50%; background: #2fbf6c; box-shadow: 0 0 0 2px #e9fff1, 0 0 8px rgba(47, 191, 108, .8); }
 .jr-main { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.jr-main.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 40px), transparent); mask-image: linear-gradient(#000 calc(100% - 40px), transparent); }
 .jr-short .jr-main { margin-top: 8px; display: flex; flex-direction: column; }
 .jr-short .jr-page { flex: 1; min-height: 0; }
 .jr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
@@ -901,19 +902,25 @@
   .jr-pose { width: 74px; height: 74px; }
   .jr-page-title { font-size: 23px; }
   .jr-intro { font-size: 13px; line-height: 1.38; }
-  .jr-line { padding: 6px 9px; gap: 10px; }
-  .jr-glyph { width: 42px; height: 42px; }
+  .jr-line { padding: 2px 9px; gap: 10px; }
+  .jr-glyph { width: 36px; height: 36px; }
   .jr-line-txt b { font-size: 15px; }
-  .jr-page-txt { gap: 6px; }
+  .jr-line-txt small { line-height: 1.15; }
+  .jr-lines { gap: 4px; }
+  .jr-page { gap: 12px; }
+  .jr-left { width: min(38%, 340px); }
+  .jr-page-txt { gap: 4px; }
+  .jr-page-kick { min-height: 16px; }
 }
 /* a phone held upright: the chapters become a row you can scroll, and a page stacks */
 @media (max-width: 640px) {
+  .jr { height: 100%; }
   .jr-split { flex-direction: column; }
   .jr-head .ui-h2 { font-size: 16px; padding-left: 1.1em; padding-right: .9em; }
   .jr-back { padding: 0 10px 0 8px; font-size: 14px; }
   .jr-chapters { width: auto; flex-direction: row; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
   .jr-ch-extra { margin-top: 0; }
-  .jr-page { flex-direction: column; }
+  .jr-page { flex-direction: column; gap: 10px; box-sizing: border-box; padding-bottom: 4px; }
   .jr-left { display: contents; }
   .jr-left .jr-nav { order: 3; }
   .jr-page-txt { order: 2; }
@@ -1791,7 +1798,7 @@
 @keyframes mp-in { 0% { transform: translate(-50%, -24px) scale(.6); opacity: 0; } 14% { transform: translate(-50%, 0) scale(1.06); opacity: 1; } 20%, 86% { transform: translate(-50%, 0) scale(1); opacity: 1; } 100% { transform: translate(-50%, -16px); opacity: 0; } }
 @media (orientation: landscape) and (max-height: 500px) { .mp-pop { top: max(8px, env(safe-area-inset-top)); } }
 @media (prefers-reduced-motion: reduce) { .mp-pop { animation: none; transform: translateX(-50%); } }
-@media (orientation: landscape) and (max-height: 500px) { .cr-pic { height: 84px; flex: none; } .cr-pic > div { zoom: .5; } .st-big .tr-medal { zoom: .75; } .cr-lore { font-size: 15px; margin: 4px; } }
+@media (orientation: landscape) and (max-height: 500px) { .nv-card.cr-pop { max-width: 700px; } .cr-pop .nv-body { display: grid; grid-template-columns: 45% 1fr; grid-template-rows: auto auto 1fr auto; gap: 0 16px; align-items: start; } .cr-pop .cr-pic { grid-row: 1 / -1; align-self: stretch; height: auto; min-height: 176px; margin: 2px 0 4px; } .cr-pic > div { zoom: .88; } .cr-pop .st-name { margin-top: 0; } .st-big .tr-medal { zoom: .75; } .cr-lore { font-size: 15px; margin: 4px; } }
 /* a medal sideways: its art beside its words, so all it says is on the card without a scroll */
 @media (orientation: landscape) and (max-height: 500px) { .st-close .nv-body { display: grid; grid-template-columns: auto 1fr; gap: 0 16px; align-content: start; justify-items: center; } .st-close .st-big { grid-row: 1 / span 9; align-self: center; } .st-close .st-pg { width: calc(100% - 20px); align-items: center; } .st-close .st-desc { margin-bottom: 4px; } }
 .sh-head .nv-back { position: static; flex: none; }

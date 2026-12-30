@@ -43,7 +43,7 @@ const rope = (l: LineRow, id: number): Rope => ({ id, x0: l.x0, x1: l.x1, y: l.y
 
 /** the lead's words for 4-4, verbatim (the brief, 12-15): the one place a test holds them */
 const WORDS = {
-  ropes: "Soldiers' ropes! Grab on. Flick up to let go!",
+  ropes: "Soldiers' ropes! Grab on. Flick up to let go.",
   horn: 'Hear a horn? Hang still till the rope settles.',
   somebody: "Somebody's on the other end of that.",
   /** the chimes' line: the World 4 kit's own words, laid as this stage's teach (the lead's ruling C, 12-15) */

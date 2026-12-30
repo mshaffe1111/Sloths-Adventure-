@@ -190,7 +190,7 @@ export function deathCause(v: Pick<GuideView, 'platforms' | 'lostTo'>, at: { x: 
   return nearLog(v, at) ? 'water' : 'fall';
 }
 
-/** the level's own line about its ropes, the first it lays (4-4's "Soldiers' ropes! Grab on. Flick up to let go!"), as the engine has it; undefined: it has none */
+/** the level's own line about its ropes, the first it lays (4-4's "Soldiers' ropes! Grab on. Flick up to let go."), as the engine has it; undefined: it has none */
 export const ropeLine = (v: Pick<GuideView, 'hints'>): { text: string; teach?: true } | undefined => v.hints.find((h) => /\bropes?\b/i.test(h.text));
 
 /** he has just gone in the water: a warning of it, up or waiting (the level's "This river's deep.", the engine's "The water's rising!"), has nothing

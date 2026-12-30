@@ -231,7 +231,7 @@ export const PAGES: JournalPage[] = [
   },
   {
     id: 'nostomp', chapter: 'fighting', title: 'Not this one!', demo: 'nostomp', pose: 'jump', open: { lesson: ['nostomp'], cleared: ['3-9'] },
-    where: 'Coming up on your travels', riddle: 'Some backs are not for landing on.',
+    where: 'Learned in World 3', riddle: 'Some backs are not for landing on.',
     intro: 'Most animals can be landed on. Not a rolling pangolin, and not a spider. Go over them, not on them.',
     lines: {
       screen: [
@@ -243,7 +243,7 @@ export const PAGES: JournalPage[] = [
   },
   {
     id: 'bird', chapter: 'fighting', title: 'Swooping birds', demo: 'bird', pose: 'duck', open: { lesson: ['eagle'] },
-    where: 'Coming up on your travels', riddle: 'Keep an eye on the sky.',
+    where: 'Learned in World 1', riddle: 'Keep an eye on the sky.',
     ...fromLesson('eagle'),
   },
   {
@@ -275,7 +275,7 @@ export const PAGES: JournalPage[] = [
   },
   {
     id: 'bounce', chapter: 'climbing', title: 'Bouncy mushrooms', demo: 'bounce', pose: 'jump', open: { lesson: ['bounce'] },
-    where: 'Coming up on your travels', riddle: 'Boing!',
+    where: 'Learned in World 1', riddle: 'Boing!',
     ...fromLesson('bounce'),
   },
   {
@@ -369,7 +369,7 @@ export const PAGES: JournalPage[] = [
   // ───────────── Dangers ─────────────
   {
     id: 'water', chapter: 'dangers', title: 'Water', demo: 'water', pose: 'jump', open: { lesson: ['water'] },
-    where: 'Coming up in World 2', riddle: 'Sloths can swim, but not here.',
+    where: 'Learned in World 2', riddle: 'Sloths can swim, but not here.',
     intro: 'Falling into a river costs a heart or a life. Jump from bank to bank, or ride the logs. There is water Pokey can swim in. It\'s clear to the bottom, and it comes later.',
     lines: same([
       { glyph: 'jump', how: 'Time your jump', what: 'Land on a log', sub: 'logs drift, so aim ahead of one' },
@@ -382,7 +382,7 @@ export const PAGES: JournalPage[] = [
   },
   {
     id: 'moving', chapter: 'dangers', title: 'Moving platforms', demo: 'moving', pose: 'stand', open: { lesson: ['moving'] },
-    where: 'Coming up on your travels', riddle: 'Wait for it...',
+    where: 'Learned in World 2', riddle: 'Wait for it...',
     ...fromLesson('moving'),
   },
   {
@@ -425,7 +425,7 @@ export const PAGES: JournalPage[] = [
   },
   {
     id: 'power', chapter: 'finding', title: 'Power-ups', demo: 'power', pose: 'run', open: { lesson: ['power'] },
-    where: 'Found in World 1', riddle: 'A little boost.',
+    where: 'Found on your travels', riddle: 'A little boost.',
     ...fromLesson('power'),
   },
   {
@@ -435,7 +435,7 @@ export const PAGES: JournalPage[] = [
   },
   {
     id: 'cage', chapter: 'finding', title: 'Friends in cages', demo: 'cage', pose: 'punch', open: { lesson: ['cage'] },
-    where: 'Coming up in World 2', riddle: 'Someone needs your help.',
+    where: 'Learned in World 2', riddle: 'Someone needs your help.',
     ...fromLesson('cage'),
   },
   {

@@ -257,6 +257,20 @@ export const HowToPlay: React.FC<Props> = ({ onClose, intro = false }) => {
     else onClose();
   });
 
+  // there is more under the edge: the page fades out there until he has scrolled to its end
+  const [more, setMore] = React.useState(false);
+  React.useEffect(() => {
+    const m = mainRef.current;
+    if (!m) return;
+    const look = () => setMore(m.scrollHeight - m.scrollTop - m.clientHeight > 8);
+    look();
+    const sizes = new ResizeObserver(look);
+    sizes.observe(m);
+    for (const c of m.children) sizes.observe(c);
+    m.addEventListener('scroll', look, { passive: true });
+    return () => { sizes.disconnect(); m.removeEventListener('scroll', look); };
+  }, [view, short]);
+
   // the chapter that is open stays in sight in the row of chapters (upright it scrolls sideways)
   const stripRef = React.useRef<HTMLElement>(null);
   React.useEffect(() => {
@@ -341,7 +355,7 @@ export const HowToPlay: React.FC<Props> = ({ onClose, intro = false }) => {
               </button>
             </nav>
 
-            <div className="jr-main" ref={mainRef}>
+            <div className={`jr-main${more ? ' more' : ''}`} ref={mainRef}>
               {view.kind === 'extras' && <Extras />}
               {view.kind === 'chapter' && (
                 <div className="jr-grid">
