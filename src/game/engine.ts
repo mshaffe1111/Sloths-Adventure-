@@ -1135,11 +1135,11 @@ export class GameEngine {
     petal: (x, y, row) => e.pickedSmall('flower', x, y, row),
     picks: (c) => { if (c.collected) return; c.collected = true; delete c.held; e.player.fruitsCollected++; e.runScore += 100; recorder.event('pickup', `${c.type} ${Math.round(c.x)}`); },
     // [ENG-W5F: the golden orchid posts' three words, pieces/darePiece.ts]
-    tip: (key, text, seconds, o) => {
+    tip: (key, text, seconds) => {
       const id = e.currentStage.config.id;
       if (e.arriving || tipHeard(id, key)) return;
       markTipHeard(id, key);
-      e.guide(text, seconds, o?.must ? WARN_LINE : o?.teach ? TEACH_LINE : undefined); // [ENG-W5H]
+      e.guide(text, seconds);
     },
     passTip: (text) => e.callbacks.onGuide?.(text, 0, true),
     hush: () => e.clearGuide(), // (ENG-W6STROKE)

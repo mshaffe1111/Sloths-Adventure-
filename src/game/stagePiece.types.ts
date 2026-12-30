@@ -177,8 +177,7 @@ export interface PieceHost {
   addRope?(r: Omit<Rope, 'id'>): Rope;
   // [ENG-W5F: the golden orchid posts, pieces/darePiece.ts]
   /** Dot's first-time line (`key` remembers it: once a stage), as World 5's own pieces say theirs (w5Play.ts W5Host.tip) */
-  /** (ENG-W5H) `teach`: a lesson: it does not wait out Tips' 30 s between two lines; `must`: he cannot get on without it: at once, on every help setting */
-  tip?(key: string, text: string, seconds: number, o?: { teach?: true; must?: true }): void;
+  tip?(key: string, text: string, seconds: number): void;
   /** this line's moment has passed (he has done what it says): off the screen, up or still waiting */
   passTip?(text: string): void;
   /** no line now: what is up or waiting goes (an ending that is to be looked at) */

@@ -102,8 +102,8 @@ export class FlipPiece implements StagePiece {
     if (w.still !== this.stood) { this.stood = w.still; this.press = w.still ? 1 : -0.6; }
     const says = w.says.splice(0);
     for (const s of says) { this.log.push({ t: host.t, wall: this.k, what: s, at: w.at }); this.say(s, host); }
-    if (w.row.slant && w.downFor > SLANT.first) host.tip?.('flips:slant', w.row.slant, 5, { teach: true });
-    if (w.row.slant && w.downFor > SLANT.again) host.tip?.('flips:slant2', w.row.slant, 6, { must: true });
+    if (w.row.slant && w.downFor > SLANT.first) this.aids(host, 'flips:slant', w.row.slant);
+    if (w.row.slant && w.downFor > SLANT.again && !this.helped.has(`must:${this.k}`)) { this.helped.add(`must:${this.k}`); host.say?.(w.row.slant); }
     if (w.row.costs && w.still && !w.whole) this.aids(host, 'flips:costs', w.row.costs);
     if (w.hung > BOULDER.word && w.row.hung) this.aids(host, 'flips:hung', w.row.hung);
     const tell = w.row.tell;
