@@ -139,6 +139,9 @@ export interface GuideView {
   /** the stage names its places and the lost watch helps (lostWatch.ts, ENG-37B): the back-and-forth stuck watch keeps quiet (one voice); so it does where a piece
    *  helps him itself (StagePiece.helps) */
   lostWatch?: boolean;
+  /** (ENG-W6BASKET) he is met by a guardian (guardian.ts), whose rounds have help of their own: the page's own for a second death in one spot, for going to and fro and for kicks in the air keeps quiet
+   *  ("That spot again. Slow down and look first." stood 11 s over 5-10, 12-30) */
+  met?: boolean;
   levelH: number;
   enemies: readonly GuideEnemy[];
   platforms: readonly GuidePlatform[];

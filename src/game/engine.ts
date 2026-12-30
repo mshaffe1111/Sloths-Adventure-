@@ -291,7 +291,6 @@ import {
 } from './fight.ts';
 import { drawJaguar, drawBoa, drawCaiman, drawTayra } from './predators.ts';
 import { drawEntrance, ENTRANCE_LONG, entranceBeat, takeEntranceLength } from './bossEntrance.ts';
-import { queenTeaTableX } from './lairQueen.ts';
 import { drawLairBack, drawLairFront, drawLairObjects, drawLairWorld, lairOwnsScene } from './lairArt.ts';
 import { EASY_OPEN_MUL, bodyHurts, hazardBox, interruptBoss, stepBoss, stepHazards, vulnerability, weakOpen, weakRect } from './bossAI.ts';
 import type { BossCtx, BossDef, BossHazard } from './bossAI.ts';
@@ -360,8 +359,6 @@ import { STAGE_PANELS } from './storyStage.ts';
 import { introCardUp } from './introCard.ts';
 import type { StoryPanel } from './story.ts';
 
-/** how far right of the painted tea table the Queen stands for her tea (her pot hangs over it as she faces left) */
-const TEA_STAND = 150;
 /** how far past the view's edge a log's knock is still heard (px): the bank it slides out from is about to come into view */
 const KNOCK_HEARD = 160;
 /** the freeze moment's slow motion (real seconds; ENG-19a NEW 4, 1-9.md: a cast animal beaten by his stillness inside its reach) */
@@ -781,8 +778,7 @@ export class GameEngine {
   /** a stage's own reveal (a camera move to show something, 6-8's crown) runs until this game time: Dot's lines that can wait, wait */
   public revealUntil = -1;
   /** a giant's entrance while it plays (the fight and the player wait) */
-  /** `tea`: the Tarantula Queen's tea (bossDefs entrance.tea, the long version only): where the fight starts her, to walk back to */
-  private entrance: { t: number; total: number; roared: boolean; named: boolean; tea: { home: number } | null } | null = null;
+  private entrance: { t: number; total: number; roared: boolean; named: boolean } | null = null;
   private entranceDone = false;
   /** the line on screen is one of the boss fight's (bossCtx.guide) */
   private bossGuideUp = false;
@@ -1167,7 +1163,7 @@ export class GameEngine {
     waterHushed: (x) => !!e.openW?.hushed(x), // (ENG-W6A)
     waterShiver: (x, k) => e.openW?.shiver(x, k),
     did: (what) => e.waterDid(what), // (ENG-W6BASKET)
-    says: (text, who) => e.saysAs(text, who), // (ENG-W6BASKET)
+    says: (text, who, help) => e.saysAs(text, who, help), // (ENG-W6BASKET)
     dangers: (out) => { e.w5?.guideDangers(out, e.player); piecesGuideDangers(e.pieces, out); }, // (ENG-W6MUD)
     // [ENG-W6TIDE]
     had: (name) => e.moments.includes(name),
@@ -5407,28 +5403,16 @@ export class GameEngine {
     if (!this.entrance) {
       if (this.entranceDone) return false;
       const total = takeEntranceLength(this.currentStage.config.id);
-      const tea = def.entrance?.tea && total >= ENTRANCE_LONG ? { home: b.x } : null;
-      this.entrance = { t: 0, total, roared: false, named: false, tea };
+      this.entrance = { t: 0, total, roared: false, named: false };
       this.bossIntro = true; // the usual first roar is part of the entrance instead
       b.ai.alpha = 0;
       this.reportBoss();
     }
     const en = this.entrance;
     en.t += dt;
-    const beat = entranceBeat(en.t, en.total, !!en.tea);
+    const beat = entranceBeat(en.t, en.total);
     b.ai.alpha = beat.reveal;
     b.ai.intro = beat.u;
-    if (en.tea && this.currentStage.arena) {
-      // her tea: at the painted table (facing it from its right, so the pot she holds is over it) until she has roared, then she
-      // skitters back, still facing the sloth, to where the fight starts her
-      const a = this.currentStage.arena;
-      const view = { x: this.camera.x, y: this.camera.y, vw: this.camera.viewportWidth, vh: this.camera.viewportHeight };
-      const home = this.teaHome();
-      const at = Math.min(en.tea.home, queenTeaTableX(view, a) + TEA_STAND);
-      const back = Math.max(0, Math.min(1, (beat.u - 0.7) / 0.22));
-      b.x = at + (home - at) * back * back * (3 - 2 * back);
-      b.facing = -1;
-    }
     const world = this.currentStage.config.worldIndex;
     if (beat.roaring && !en.roared) {
       en.roared = true;
@@ -5455,7 +5439,6 @@ export class GameEngine {
       }
     }
     if (en.t >= en.total) {
-      if (en.tea) b.x = this.teaHome();
       this.entrance = null;
       this.entranceDone = true;
       // (a tap made to skip the entrance is not played on the fight's first frame, seconds later)
@@ -5687,8 +5670,7 @@ export class GameEngine {
     const levelH = this.currentStage.config.levelHeight;
     const portrait = h > w;
     // in a tall narrow window the arena is wider than the screen: the boss makes its entrance close enough to be seen
-    // (not during the Queen's tea: she stands at her table and the view goes to her, teaAimK)
-    if (portrait && b.ai?.state === 'roar' && b.ai.roarReason === 'enter' && !this.entrance?.tea) b.x = Math.min(b.x, p.x + 540);
+    if (portrait && b.ai?.state === 'roar' && b.ai.roarReason === 'enter') b.x = Math.min(b.x, p.x + 540);
     const baseViewW = w / baseScale({ w, h, levelH, worldViewH: WORLD_VIEW_H, portraitViewW: PORTRAIT_VIEW_W });
     const def = this.bossDef;
     const want = bossViewWidth({
@@ -8868,21 +8850,6 @@ export class GameEngine {
   /**
    * Camera Controller with lookahead and trauma screen shake
    */
-  /** where the Queen's tea sends her home to: her fight start (upright, as close to Pokey as any entering boss is put, updateCamera) */
-  private teaHome(): number {
-    const home = this.entrance?.tea?.home ?? this.boss?.x ?? 0;
-    return this.viewCssH > this.viewCssW ? Math.min(home, this.player.x + 540) : home;
-  }
-
-  /** how far the view is turned over to the Queen's tea table (0..1): upright only, through the pour, easing off as she walks home */
-  private teaAimK(): number {
-    const en = this.entrance;
-    if (!en?.tea || !this.boss || this.viewCssH <= this.viewCssW) return 0;
-    const u = en.t / en.total;
-    const k = Math.min(1, u / 0.3) * (1 - Math.max(0, Math.min(1, (u - 0.7) / 0.2)));
-    return k * k * (3 - 2 * k);
-  }
-
   /** the swing camera's widening now and where it is easing to (cameraFollow.ts SWING_CAM; the zoom is divided by it, applyZoom) */
   private swingWide = 1;
   private swingWideWant = 1;
@@ -9194,10 +9161,6 @@ export class GameEngine {
       tx = Math.max(p.x + 70 - vw, Math.min(p.x - 70, tx));
       this.camera.targetX = tx;
       this.camera.targetY = Math.min(this.camera.targetY, this.currentStage.arena.floor - vh * (this.bossDef?.floorAt ?? 0.7));
-      // the Queen's tea, upright: the narrow view goes over to her table while she pours and eases back as she skitters home
-      // (sideways, both already fit). Everything holds still in the entrance, so Pokey may be off the edge for those seconds.
-      const k = this.teaAimK();
-      if (k > 0) this.camera.targetX += (bs.x - TEA_STAND * 0.6 - vw / 2 - this.camera.targetX) * k;
     }
 
     const pad = this.overPad, free = this.camFree, low = free.foot < AHEAD.heroPad.b && Number.isFinite(this.camAnchorY);
@@ -9284,10 +9247,8 @@ export class GameEngine {
     // the easing never loses him off the side: the aim keeps him in the view, but on a narrow view the eased camera trailed a quick swing
     // back by 60 px or more, and on 5-4's long silk lines upright (320 x 782) he swung out past the left edge (QA v200). The framing is
     // the aim's; this only keeps his whole body (and a little room) inside while the camera catches up (cameraFollow.ts keepHeroX)
-    const teaK = this.teaAimK();
     // (a puzzle room's pan to a far gate or to the far guards a bell calls goes there for a moment, leaving him: puzzlePlay.ts ring, ENG-CAM29)
-    const kept = this.roomAim?.pan ? this.camera.x : keepHeroX(this.camera.x, p.x, vw);
-    this.camera.x = kept + (this.camera.x - kept) * teaK;
+    this.camera.x = this.roomAim?.pan ? this.camera.x : keepHeroX(this.camera.x, p.x, vw);
     // (and on a widened swing the eased camera keeps ALL of his drawn pose in, behind him too: SWING_CAM.body, cameraFollow.ts)
     if (sv && this.swingWide > 1) {
       const hb = swingHeroBox(p.x, p.y, facing);
@@ -9886,6 +9847,7 @@ export class GameEngine {
     out.dotOut = !!this.w4?.dotOut() || !!this.w5?.rude?.dotOut() || this.pieces.some((q) => q.dotOut?.()); // (ENG-W5G: or at a ribbon; ENG-W6BASKET: or in a basket with him; ENG-W6LIGHTS: or over his bed)
     out.dotAway = dotOffBy(this.currentStage, p.x);
     out.slide = !!this.slideRun?.sliding;
+    out.met = !!this.currentStage.guardian;
     out.lostWatch = !!this.currentStage.lostPlaces?.length || this.pieces.some((q) => q.helps);
     out.stageId = cfg.id;
     out.travel = this.mode.travel;
@@ -11556,7 +11518,7 @@ export class GameEngine {
           eyeRgb: this.bossDef.entrance?.eye,
           darkRgb: this.bossDef.entrance?.dark,
         },
-        entranceBeat(this.entrance.t, this.entrance.total, !!this.entrance.tea),
+        entranceBeat(this.entrance.t, this.entrance.total),
         this.gameTime
       );
     }
@@ -13808,7 +13770,7 @@ export class GameEngine {
   }
 
   /** a piece's own line from its row, by a speaker who stands in the stage (stagePiece.types.ts says; ENG-W6BASKET) */
-  saysAs(text: string, who: SayWho) { this.sayLaid(text, TIP_SAY_S, who); }
+  saysAs(text: string, who: SayWho, help?: true) { if (help) this.guide(text, TIP_SAY_S, { who, laid: true, lost: { key: `engine:${text}` } }); else this.sayLaid(text, TIP_SAY_S, who); }
   /**
    * A line in the stage's own words that its data lays at a place (a says row, StageHint.story; a piece's own line from its row, a
    * wrong or rude fern's `say`): said as the level's story line by its speaker, so her queue shows it on every help setting with the

@@ -37,10 +37,14 @@ export class GuardianPiece implements StagePiece {
     this.does(g.step(dt, this.him(host), introCardUp()), host);
     this.cast.runs?.(host, g, dt);
     const turn = g.round.turn?.(); if (turn) { host.player.facing = turn; this.faced = turn; this.turned = true; }
+    if (this.aside !== null && g.word?.word.text !== this.aside) this.passes(host);
     // (nobody else's aside over a meeting; what he or she says of its own is said)
     if (!g.word || (g.word.word.who ?? 'guardian') === 'guardian') host.show();
     const box = this.cast.look?.(g, host.player, host.view); if (box) host.frame(box);
   }
+  /** (W8-PITCH-2) what Dot or Pokey says of its own, while it is up here. Cut short (a round that turns, a life), it goes from the page's queue too: it waited there, behind `show`, and came out in the NEXT help's place, old, and that help was never seen (S-1, 12-30) */
+  private aside: string | null = null;
+  private passes(host: PieceHost) { if (this.aside !== null) host.passTip?.(this.aside); this.aside = null; }
   private does(events: readonly GuardEvent[], host: PieceHost) {
     const g = this.g, p = host.player;
     for (const e of events) {
@@ -52,7 +56,7 @@ export class GuardianPiece implements StagePiece {
         // (the thumb that was down as the rule turned is the old rule's: he stands till a new one comes. On the way to it he walks on: it is his own way)
         if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();
       } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: this.cast.unstruck ? 'stands' : true }; }
-      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey');
+      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.passes(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey', ...(e.word.when === 'help' ? [true as const] : [])); }
       else if (e.what === 'wins' && !this.done) { if (this.row.won) this.stands = GUARD.card; else this.wins(host); }
       this.cast.hears?.(e, host, g);
     }
@@ -71,6 +75,10 @@ export class GuardianPiece implements StagePiece {
   holdsHim() { return (this.g.part === 'end' && !(this.g.round.scene && !this.g.round.scene.over && this.g.round.scene.open)) || this.stands !== null || !!this.g.round.holds || this.fresh.holds(); }
   /** where his head is now (the end card keeps clear of it) */
   get mouth() { return this.cast.mouth(this.g); }
+  /** (ENG-W6BASKET: GuardRound.dotOut) */
+  dotOut() { return !!this.g.round.dotOut?.(); }
+  /** (ENG-W6BASKET: GuardianCast.wants) */
+  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { const w = this.cast.wants?.(this.g); if (w) out.push(...w); }
   /** (ENG-W6BASKET: GuardianCast.tugs) */
   get wantsTugs() { return !!this.cast.tugs; }
   /** (ENG-W5G: a round that makes its own wind) */
@@ -101,11 +109,12 @@ export class GuardianPiece implements StagePiece {
   /** (a stage that ends by itself, and no boss's: a toy) */
   ends() { return this.done; }
   drawHero(c: Ctx, host: PieceHost) { return this.cast.hero?.(c, host, this.g) ?? false; }
+  private beside: { word: object | null; wide: boolean; side: number } = { word: null, wide: false, side: 0 };
   draw(c: Ctx, layer: PieceLayer, host: PieceHost) {
     // (the engine's 'glow' begins at the view's corner; for a cast every layer is the world's)
     const g = this.g, v = host.view, glow = layer === 'glow'; c.save(); if (glow) c.translate(-v.x, -v.y);
     c.save(); this.cast.draw(c, layer, host, g); c.restore();
-    const W = glow ? g.word : null; if (W && (W.word.who ?? 'guardian') === 'guardian') { bubble(c, W.word.text, this.cast.mouth(g), v, Math.min(1, W.t * 7, W.left * 7), host.player.x); }
+    const W = glow ? g.word : null; if (W && (W.word.who ?? 'guardian') === 'guardian') { if (this.beside.word !== W || this.beside.wide !== v.w > v.h) this.beside = { word: W, wide: v.w > v.h, side: 0 }; bubble(c, W.word.text, this.cast.mouth(g), v, Math.min(1, W.t * 7, W.left * 7), host.player.x, this.beside); }
     if (glow && g.dims > 0) { c.fillStyle = `rgba(20, 20, 36, ${g.dims.toFixed(3)})`; c.fillRect(v.x - 40, v.y - 40, v.w + 80, v.h + 80); }
     c.restore();
   }
@@ -120,13 +129,13 @@ function lay(c: Ctx, text: string, most: number): Lines {
   return (laid = { key, lines, w: Math.max(...lines.map((l) => c.measureText(l).width)) });
 }
 /** his words over his head, or beside it where there is no room; never under 17 px on the glass, all of them in the picture, clear of the hearts and the windows; opening and shutting as one. `him`: they stand on the other side */
-export function bubble(c: Ctx, text: string, m: ReturnType<GuardianCast['mouth']>, v: PieceHost['view'], open: number, him: number): { x0: number; x1: number; y0: number; y1: number } | null {
+export function bubble(c: Ctx, text: string, m: ReturnType<GuardianCast['mouth']>, v: PieceHost['view'], open: number, him: number, /** the side it stands on: it keeps it as long as this line is up (it jumped left, right, left in the real 5-10, DIRECT-63 12-30) */ keeps: { side: number } = { side: 0 }): { x0: number; x1: number; y0: number; y1: number } | null {
   if (open <= 0) return null;
   const px = v.w / (c.canvas?.clientWidth || v.w), s = 17 * px, L = s * 1.26, tail = 12 * px, high = v.y + (v.h > v.w ? 96 : 56) * px, H = m.head;
   c.save(); c.font = `700 ${s.toFixed(1)}px 'Outfit', sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
   let q = lay(c, text, Math.min(v.w - 40 * px, 16 * s)), h = q.lines.length * L + 14 * px, top = Math.max(high, m.y - tail - h), x = m.x, y = m.y, side = 0;
   if (H && m.y - tail - h < high) {
-    side = him < m.x ? 1 : -1; const room = (d: number) => (d > 0 ? v.x + v.w - H.x1 : H.x0 - v.x) - tail - 40 * px; if (room(side) < 7 * s && room(-side) > room(side)) side = -side;
+    side = keeps.side || (him < m.x ? 1 : -1); const room = (d: number) => (d > 0 ? v.x + v.w - H.x1 : H.x0 - v.x) - tail - 40 * px; if (!keeps.side && room(side) < 7 * s && room(-side) > room(side)) side = -side; keeps.side = side;
     q = lay(c, text, Math.max(6 * s, Math.min(room(side), 12 * s))); h = q.lines.length * L + 14 * px; x = side > 0 ? H.x1 : H.x0; y = H.y; top = Math.max(high, y - h / 2);
   }
   const w = q.w / 2 + 14 * px, X = Math.max(v.x + w + 8 * px, Math.min(v.x + v.w - w - 8 * px, side ? x + side * (tail + w) : m.mid ?? x));

@@ -251,8 +251,8 @@ test("3-10: a move's first wind-up, when Dot names it, runs long enough to read 
   }
 });
 
-test("2-10, 4-10 and 5-10: the body never hurts by touch while the boss winds up (QA, Matt's 2up4: 4 of 8 hearts in 2-10 were touching a winding-up caiman)", () => {
-  for (const id of ['2-10', '4-10', '5-10']) {
+test("2-10 and 4-10: the body never hurts by touch while the boss winds up (QA, Matt's 2up4: 4 of 8 hearts in 2-10 were touching a winding-up caiman)", () => {
+  for (const id of ['2-10', '4-10']) {
     const sim = new BossPlay(id);
     sim.skipEntrance();
     const b = sim.boss;

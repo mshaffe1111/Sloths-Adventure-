@@ -18,8 +18,6 @@ import { drawProwlerBack, drawProwlerFront, drawProwlerWorld } from './lairProwl
 import { drawProwlerObjects } from './lairProwlerObjects.ts';
 import { drawSovereignBack, drawSovereignFront, drawSovereignWorld } from './lairSovereign.ts';
 import { drawSovereignObjects } from './lairSovereignObjects.ts';
-import { drawQueenBack, drawQueenFront, drawQueenWorld } from './lairQueen.ts';
-import { drawQueenObjects } from './lairQueenObjects.ts';
 import { drawReaverBack, drawReaverFront, drawReaverWorld } from './lairReaver.ts';
 import { drawReaverObjects } from './lairReaverObjects.ts';
 import { drawWarcampBack, drawWarcampFront, drawWarcampWorld } from './lairWarcamp.ts';
@@ -28,7 +26,7 @@ import { breath, glowLine, unitLine, vignette } from './lairKit.ts';
 import { fillAlong, fillAt, keptGradient } from './artKit.ts';
 import type { Platform, TreeStructure, Vine } from './types.ts';
 
-export type LairKind = 'drake' | 'venom' | 'croc' | 'prowler' | 'sovereign' | 'queen' | 'reaver' | 'warcamp';
+export type LairKind = 'drake' | 'venom' | 'croc' | 'prowler' | 'sovereign' | 'reaver' | 'warcamp';
 
 /**
  * A lair that owns its scene paints the entire backdrop itself (no world parallax underneath) and draws the trees, vines and ledges
@@ -36,7 +34,7 @@ export type LairKind = 'drake' | 'venom' | 'croc' | 'prowler' | 'sovereign' | 'q
  * backdrop; every new lair should own its scene.
  */
 export function lairOwnsScene(kind: LairKind): boolean {
-  return kind === 'venom' || kind === 'croc' || kind === 'prowler' || kind === 'sovereign' || kind === 'queen' || kind === 'reaver' || kind === 'warcamp';
+  return kind === 'venom' || kind === 'croc' || kind === 'prowler' || kind === 'sovereign' || kind === 'reaver' || kind === 'warcamp';
 }
 
 /** the trees, vines and ledges of a lair that owns its scene, in its own style */
@@ -45,7 +43,6 @@ export function drawLairObjects(ctx: CanvasRenderingContext2D, kind: LairKind, p
   else if (kind === 'croc') drawCrocObjects(ctx, platforms, vines, trees, cam, time);
   else if (kind === 'prowler') drawProwlerObjects(ctx, platforms, vines, trees, cam, time);
   else if (kind === 'sovereign') drawSovereignObjects(ctx, platforms, vines, trees, cam, time);
-  else if (kind === 'queen') drawQueenObjects(ctx, platforms, vines, trees, cam, time);
   else if (kind === 'reaver') drawReaverObjects(ctx, platforms, vines, trees, cam, time);
   else if (kind === 'warcamp') drawWarcampObjects(ctx, platforms, vines, trees, cam, time);
 }
@@ -100,7 +97,6 @@ const EGG = {};
 export function drawLairBack(ctx: CanvasRenderingContext2D, kind: LairKind, v: LairView, a: LairArena, time: number, bossX: number, phase = 1) {
   if (kind === 'prowler') return drawProwlerBack(ctx, v, a, time, bossX, phase);
   if (kind === 'sovereign') return drawSovereignBack(ctx, v, a, time, bossX, phase);
-  if (kind === 'queen') return drawQueenBack(ctx, v, a, time, bossX, phase);
   if (kind === 'reaver') return drawReaverBack(ctx, v, a, time, bossX, phase);
   if (kind === 'warcamp') return drawWarcampBack(ctx, v, a, time, bossX, phase);
   if (kind === 'venom') return drawVenomBack(ctx, v, a, time, bossX);
@@ -193,7 +189,6 @@ export function drawLairBack(ctx: CanvasRenderingContext2D, kind: LairKind, v: L
 export function drawLairWorld(ctx: CanvasRenderingContext2D, kind: LairKind, a: LairArena, view: LairView, time: number) {
   if (kind === 'prowler') return drawProwlerWorld(ctx, a, view, time);
   if (kind === 'sovereign') return drawSovereignWorld(ctx, a, view, time);
-  if (kind === 'queen') return drawQueenWorld(ctx, a, view, time);
   if (kind === 'reaver') return drawReaverWorld(ctx, a, view, time);
   if (kind === 'warcamp') return drawWarcampWorld(ctx, a, view, time);
   if (kind === 'venom') return drawVenomWorld(ctx, a, view, time);
@@ -326,7 +321,6 @@ export function drawLairWorld(ctx: CanvasRenderingContext2D, kind: LairKind, a: 
 export function drawLairFront(ctx: CanvasRenderingContext2D, kind: LairKind, v: LairView, time: number) {
   if (kind === 'prowler') return drawProwlerFront(ctx, v, time);
   if (kind === 'sovereign') return drawSovereignFront(ctx, v, time);
-  if (kind === 'queen') return drawQueenFront(ctx, v, time);
   if (kind === 'reaver') return drawReaverFront(ctx, v, time);
   if (kind === 'warcamp') return drawWarcampFront(ctx, v, time);
   if (kind === 'venom') return drawVenomFront(ctx, v, time);
