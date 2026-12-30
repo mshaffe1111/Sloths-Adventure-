@@ -471,7 +471,7 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
    *  on a floor, the clock's warn and active inside its period */
   spores?: Array<{ x0: number; x1: number; floor: number; period: number; warn: number; active: number; offset?: number }>;
   /** petals in a row on a floor: the first one's x, how many, how far apart */
-  petals?: Array<Spot & { n: number; apart?: number }>;
+  petals?: Array<Spot & { n: number; apart?: number; /** its piece draws it (types.ts Collectible.own) */ own?: true }>;
   /** STAND-TO-FIND (World 5, ENG-W5A; w5Kit.ts FindStump, w5Play.ts): a bare stump with a sparkle on a floor at x; stand still against it
    *  about a second and its hidden petal pops out. Bark only: never laid over soft ground (stumpFaults). A secret, never the way on */
   stumps?: Array<Spot & { id?: string }>;
@@ -1860,7 +1860,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     for (const h of b.hollows ?? []) hollowRows.push({ ...h, beat: b.name });
     for (const [k, dx, dy] of b.troop?.petals ?? []) { const m = b.troop!.monkeys[k]; pick({ type: 'flower', botanicalVariant: 'hibiscus', thrown: true, x: Math.round(m.x + dx), y: Math.round(m.y + dy) }); } // (8-3: on the way of a good throw)
-    for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP });
+    for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP, ...(p.own ? { own: true as const } : {}) });
     for (const r of b.trolleys ?? []) {
       const tr: Trolley = { x0: r.x0, x1: r.x1, y: r.floor, home: r.home ? (r.home === 'left' ? -1 : 1) : L.spawn.x <= r.x0 ? 1 : -1, ...(r.start !== undefined ? { start: r.start } : {}), ...(r.id ? { id: r.id } : {}), ...(r.rail ? { rail: { x0: 0, x1: 0, plank: 0, ...(r.rail === 'only' ? { only: true as const } : {}) } } : {}) };
       const hx = trolleyHomeX(tr);

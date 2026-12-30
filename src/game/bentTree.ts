@@ -32,7 +32,7 @@ export interface BentTreeRow {
   /** SOMEBODY'S BED: one sleeps round its foot. Bent softly (SOFT) it sleeps on; jerked, it stirs and the tree slips out of his hand. After three it has moved over, asleep */
   bed?: true;
   /** a throw from here goes to a piece of ground he WALKS on, not to a tree: its place (where to land); `guide`: the one of smoke goes ahead of him from there to the next tree, and sits down at its table */
-  land?: { x: number; floor: number; guide?: true };
+  land?: { x: number; floor: number; guide?: true; /** on that walk the one of smoke stops here and looks out over the land till he is beside it (x) */ look?: number };
   /** A SLEEPER HOLDS IT DOWN: it lies bent over to the left as far as it goes. He comes to it, climbs on; the sleeper turns over and rolls off; and up it goes, with him */
   pinned?: true;
   /** hunters asleep on the way to it: the floors they are are the stage's own (x0..x1, `h` high on `floor`); looks only */
