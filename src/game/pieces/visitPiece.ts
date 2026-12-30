@@ -36,6 +36,7 @@ export class VisitPiece implements StagePiece {
     }
     this.ev.length = 0;
   }
+  tapSlides(host: PieceHost) { return this.it.taps(this.him(host)); }
   tap(host: PieceHost): boolean { const mine = this.it.tap(this.him(host), this.ev); this.hear(); return mine; }
   step(dt: number, host: PieceHost) {
     const it = this.it, D = this.row.door, was = it.opened;

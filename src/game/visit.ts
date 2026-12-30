@@ -21,7 +21,7 @@ export const VISIT = {
   /** he is at the door (px) */
   at: 92,
   /** after his knock (s): the speech falls down; it is quiet; the door begins to open; it is open */
-  falls: 0.4, opens: 2.3, open: 2.9,
+  falls: 0.4, opens: 3.3, open: 3.9,
   /** the sock: how fast it hops, how high (px/s), so far behind him it stays (px) */
   runs: 330, hop: 250, behind: 58, g: 1500,
   /** he stands at the door with empty hands: after so long it hops against it, and again every so often (s) */
@@ -48,6 +48,8 @@ export class Visit {
   constructor(readonly row: VisitRow) { this.pageX = row.door.x; this.guest = { x: row.guest.x, up: 0, v: 0, face: 1, is: 'wall', looks: 0 }; }
   get opened() { return this.knocked < 0 ? 0 : Math.max(0, Math.min(1, (this.knocked - VISIT.opens) / (VISIT.open - VISIT.opens))); }
   private near(him: VisitHim) { return Math.abs(him.y - this.row.floor) < 40 && him.x < this.row.door.x && this.row.door.x - him.x < VISIT.at; }
+  /** a tap is worth something to him: the page in his hand, or he is at the door */
+  taps(him: VisitHim) { return this.page === 'held' || (this.near(him) && this.knocked < 0); }
   /** a tap. True: it was for the page, and no fist goes out; at the door with nothing in his hands it IS his fist */
   tap(him: VisitHim, out: VisitEvent[]): boolean {
     if (this.page === 'held') {
