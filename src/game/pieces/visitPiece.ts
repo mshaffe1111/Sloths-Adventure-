@@ -8,7 +8,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { Platform } from '../types.ts';
 import { Visit, VISIT, type VisitEvent, type VisitRow } from '../visit.ts';
 import { drawThing } from './twoHandsPiece.ts';
-import { hoardPainted, paintDoor99, paintEyes99, paintLampLight, paintOuter, paintOutside, paintRoom99, paintSpill } from '../hoardPaint.ts'; // (ART-W6: in paint)
+import { hoardPainted, paintDoor99, paintEyes99, paintLampLight, paintOuter, paintOutside, paintRoom99, paintRoomBeam, paintSpill } from '../hoardPaint.ts'; // (ART-W6: in paint)
 
 const C = { iron: '#17171c', dark: '#3a3a42', stone: '#8d8a86', wood: '#6f6a70', pale: '#c3c3cf', paper: '#efe9da', ink: '#8a857c', leaf: '#7fae6a', light: '#fff1cf', glass: 'rgba(215, 226, 240, 0.28)' };
 type G = CanvasRenderingContext2D;
@@ -50,8 +50,10 @@ export class VisitPiece implements StagePiece {
     if (it.opened !== was || it.opened >= 1) { const q = host.platforms.find((k) => k.id === this.id) as Platform | undefined; if (q) { q.broken = it.opened >= 0.7; } }
     void D;
   }
+  /** the wall to the left of his room: its beam rests there */
+  private wall: number | null = null;
   draw(ctx: G, layer: PieceLayer, host: PieceHost) {
-    if (layer === 'wall') { if (!hoardPainted()) return; const R = this.row, v = host.view; if (R.table - 236 < v.x + v.w && R.table > v.x) paintLampLight(ctx, R.table - 100, R.floor, v.y); if (R.door.x < v.x + v.w) paintOuter(ctx, R.door.x + 11, R.floor, v, true); if (this.it.opened > 0) paintOutside(ctx, R.door.x + 4, R.floor, v); return; }
+    if (layer === 'wall') { if (!hoardPainted()) return; const R = this.row, v = host.view; if (this.wall === null) { const L = host.platforms.filter((q) => q.width <= 30 && q.x < R.twig && q.x > R.twig - 900 && q.y < R.floor - 310 && q.y + q.height > R.floor - 270).map((q) => q.x + q.width / 2); this.wall = L.length ? Math.max(...L) : R.twig - 400; } if (R.door.x > v.x && this.wall < v.x + v.w) paintRoomBeam(ctx, this.wall, R.door.x, R.floor, v.x, v.x + v.w); if (R.table - 236 < v.x + v.w && R.table > v.x) paintLampLight(ctx, R.table - 100, R.floor, v.y); if (R.door.x < v.x + v.w) paintOuter(ctx, R.door.x + 11, R.floor, v, true); if (this.it.opened > 0) paintOutside(ctx, R.door.x + 4, R.floor, v); return; }
     ctx.save(); ctx.lineCap = ctx.lineJoin = 'round';
     if (layer === 'world') this.room(ctx); else this.front(ctx, host);
     ctx.restore();
