@@ -34,3 +34,9 @@ All on `t-eng-w6herd`, on main 0.10.29 (4b212821e).
 - The words have the lead's yes (12-30); the story text on his creature card goes to Matt with the pictures.
 - The ending's card is ART-W6's (reference/art/w3-cat-card/). Open: The word "Settled" under him in the creature book: SETTLED in `journal.ts` on ENG-W6A's branch.
 - Learned: never move a folder's files while tests run in it, not even to a newer hash (I lost a run so); say no time that was not read from the clock.
+- After the lead's NO to his body (12-30, 3:17 PM): ART-W6 made every body from clean paint and a rounder head. The six steps of the walk, `leap`, `stalk`, `lifts`, `sit`, `sit1`, `flat`; which one when: `bodyOf` in `lightCatArt.ts`.
+- HIS RUN has one beat, the rule's (`CAT.steals.bound`, `CatHall.bound`, `airs`): the drawing only follows it. Two beats added together made him float, and nobody saw it in single stills: look at eight pictures of ONE run.
+- ROUND THREE begins only with him and Pokey in one picture: `CAT.far`, `apart`, `shown`; Dot says to go to him (`GuardRound.notYet` holds her help back meanwhile).
+- LOOK AT HIM with: `reference/art/w3-cat/frames.cjs` (all his frames, both facings, enlarged; needs vite on 5199) and `guardplay.mjs ... sharp watch=reference/art/w3-cat/strips.js` (a run and a strike out of a real play). The sheets: `reference/qa-reports/310-cat/310-all-frames.jpg`, `310-strip-run.jpg`, `310-strip-strike.jpg`.
+- THE CHILD'S HAND sideways missed in round two because it never threw: it ran to and fro past the exact spot (`knows`, now it throws after 1.4 s of holding). That mends the test hand, not the fight.
+- DIRECT-62's smaller points, still open: after two misses in round three Dot could say something of her own; upright the picture is tight; a violet cap looks gray in Pokey's light; once a tap did not throw.
