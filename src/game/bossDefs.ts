@@ -1543,108 +1543,6 @@ const REAVER: BossDef = {
   },
 };
 
-// ───────────────────────────── 9. Magma Drake ─────────────────────────────
-
-const DRAKE: BossDef = {
-  world: 9,
-  name: 'Magma Drake',
-  // a giant: the painted frames are drawn 3.2 times their old size, so Pokey is a small figure under it
-  scale: 3.2,
-  w: 430,
-  h: 220,
-  artDy: 0,
-  speed: [60, 84, 114],
-  prefer: 520,
-  gap: [1.3, 0.95, 0.7],
-  chain: 0.4,
-  color: '#fb923c',
-  color2: '#7c2d12',
-  // two hit points per hit: a hook or a kick is one segment of the bar, a jab half of one
-  hp: 48,
-  hits: 24,
-  // the head is its one weak point: high up, and open only in the moment after it attacks (or when it is stunned)
-  weak: { dx: 150, dy: 175, w: 120, h: 100 },
-  arenaW: 1400,
-  lair: 'drake',
-  // five ledges, a stair up the left to a high centre perch and a moving one on the right: somewhere to go round the boss
-  perches: [
-    { dx: 70, up: 70, w: 190 },
-    { dx: 330, up: 140, w: 170 },
-    { dx: 640, up: 215, w: 240 },
-    { dx: 990, up: 150, w: 130, moving: { range: 110, speed: 1.0 } },
-    { dx: 1140, up: 90, w: 190 },
-  ],
-  // at 35% the floor by each fence floods with lava, so the ledges and the open middle are the safe ground
-  onPhase: (phase, _b, c) => {
-    if (phase !== 3) return;
-    for (const dir of [1, -1] as const) {
-      const edge = dir > 0 ? c.arena.left : c.arena.right;
-      const h = makeHazard({
-        kind: 'strip', x: edge, y: c.arena.floor - 9, floorY: c.arena.floor, w: 6, h: 18, warn: 1.8, warnMax: 1.8,
-        life: 1e9, maxLife: 1e9, dmg: 1, dir, ox: edge, growTo: 190, growRate: 55, color: '#fb923c', color2: '#b91c1c', look: 'lava',
-      });
-      c.hazards.push(h);
-    }
-    c.text('THE FLOOR IS LAVA!', c.arena.left + 300, c.arena.floor - 280, '#fb923c');
-    c.shake(0.6);
-  },
-  moves: {
-    // a long gout of flame at chest height: duck under it or jump it
-    fireBreath: {
-      tell: 0.9,
-      act: 1.2,
-      rec: 1.5,
-      max: 900,
-      pose: 'spit',
-      onAct: (b, c) => {
-        const h = beam(c, b, 700, 60, 46, 0, 1.1, '#fdba74', '#dc2626');
-        h.look = 'fire';
-      },
-    },
-    // lava geysers burst up on marked spots
-    eruption: {
-      tell: 0.95,
-      act: 0.3,
-      rec: 1.3,
-      pose: 'roar',
-      onTell: (b, c) => {
-        const xs = b.phase >= 2 ? [0, -250, 250, 500] : [0, -260, 260];
-        xs.forEach((off, i) => {
-          const x = Math.max(c.arena.left + 40, Math.min(c.arena.right - 40, c.px + off));
-          const h = column(c, x, 1.0 + i * 0.08, 240, '#fb923c', '#b91c1c', 0.6);
-          h.look = 'lava';
-        });
-      },
-    },
-    // a tail spin at head height on both sides: duck under it or back off
-    wingSweep: {
-      tell: 0.6,
-      act: 0.36,
-      rec: 1.2,
-      max: 460,
-      pose: 'whip',
-      tick: (b, c) => {
-        b.ai!.hurt = [...bothSides(b, c, 180, 80, 36), bodyBox(b)];
-      },
-    },
-    // a huge leap: the landing makes lava waves and leaves a burning patch
-    leapCrush: leapMove({
-      tell: 0.9,
-      act: 0.95,
-      rec: 1.5,
-      height: 300,
-      phase: 2,
-      min: 320,
-      onLand: (b, c) => {
-        impact(b, c, 1.0, '#ea580c');
-        for (const d of [-1, 1] as const) floorWave(c, b.x + d * (b.width / 2), d, 380, '#fb923c', '#b91c1c', true).look = 'lava';
-        const p = makeHazard({ kind: 'puddle', x: b.x, y: c.arena.floor - 7, floorY: c.arena.floor, w: 220, h: 14, life: 3.4, maxLife: 3.4, eff: 'none', dmg: 1, color: '#fb923c', color2: '#b91c1c', look: 'lava' });
-        c.hazards.push(p);
-      },
-    }),
-  },
-};
-
 // ───────────────────────────── 10. General Iron-Claw ─────────────────────────────
 
 /**
@@ -2015,7 +1913,6 @@ export const BOSS_DEFS: Record<number, BossDef> = {
   5: QUEEN,
   6: REAVER,
   // (none for 7 and none for 8: nobody strikes the Golem or the Monarch, their levels are direct/level710.ts and level810.ts)
-  9: DRAKE,
   10: GENERAL,
 };
 
@@ -2031,7 +1928,7 @@ export const BOSS_TIPS: Record<number, string> = {
   6: 'The Marsh Reaver is a giant of the blackwater. Jump his low spear sweep and the mud waves, duck the high swipe, then hit whatever glows: back, neck, head, or flank.',
   7: 'He does what you did, only later. Do it, and be gone.',
   8: 'Three nights, three pages. She only wants to stay awake.',
-  9: 'The Magma Drake breathes fire at chest height, so duck or jump it. Keep off the lava geysers.',
+  9: 'Send them back. Let the last one come.',
   10: 'General Iron-Claw is the last giant. Jump his shocks and clubs, dodge the lightning columns, let him crash into a wall, then hit whatever glows: head, pauldron, mouth, foot, knuckles, cape, or belly.',
 };
 

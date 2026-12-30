@@ -2,10 +2,12 @@
  * pieces/guardianPiece — A GUARDIAN IS MET (guardian.ts; ENG-W6HERD): the frame in the engine. It asks the rounds, and does for all of them what 7-10 and 8-10 each did by hand: his flag and the kept place at a
  * round's start, the last heart that is lost while something holds him, the thumb that was down when the rule turned, the heart row, the windows beside it, the words, the dark, the points at the end.
  */
+import { controlStyle } from '../controlPrefs.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { GUARD, Guardian, GUARDIANS, type GuardEvent, type GuardHim, type GuardianCast, type GuardianRow } from '../guardian.ts';
 import { heartRow } from '../heartRow.ts';
 import { introCardUp } from '../introCard.ts';
+import { padClear } from '../padControl.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PageCount, PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
@@ -13,6 +15,8 @@ type Ctx = CanvasRenderingContext2D;
 /** a touch this short was a tap, wherever it slipped (s) */
 const TOUCH = 0.48;
 
+/** (ENG-W5F; the lead, 12-30) a word of the fight still waiting for its turn on the screen after so long (ms) is old news: dropped, for every guardian */
+const LATE = 3000;
 export class GuardianPiece implements StagePiece {
   readonly kind = 'guardian';
   readonly layers: readonly PieceLayer[] = ['back', 'world', 'front', 'glow'];
@@ -37,10 +41,15 @@ export class GuardianPiece implements StagePiece {
     this.does(g.step(dt, this.him(host), introCardUp()), host);
     this.cast.runs?.(host, g, dt);
     const turn = g.round.turn?.(); if (turn) { host.player.facing = turn; this.faced = turn; this.turned = true; }
+    if (this.aside !== null && g.word?.word.text !== this.aside) this.passes(host);
     // (nobody else's aside over a meeting; what he or she says of its own is said)
     if (!g.word || (g.word.word.who ?? 'guardian') === 'guardian') host.show();
-    const box = this.cast.look?.(g, host.player, host.view); if (box) host.frame(box);
+    const box = this.cast.look?.(g, host.player, host.view), v = host.view;
+    /* (upright with the drawn buttons nobody's floor stands under Kick: on the smallest phones it did, 12-30) */ if (box?.foot && v.h > v.w && controlStyle() === 'pad') box.foot = Math.min(box.foot, padClear(v.h * v.zoom)); if (box) host.frame(box);
   }
+  /** (W8-PITCH-2) what Dot or Pokey says of its own, while it is up here. Cut short (a round that turns, a life), it goes from the page's queue too: it waited there, behind `show`, and came out in the NEXT help's place, old, and that help was never seen (S-1, 12-30) */
+  private aside: string | null = null;
+  private passes(host: PieceHost) { if (this.aside !== null) host.passTip?.(this.aside); this.aside = null; }
   private does(events: readonly GuardEvent[], host: PieceHost) {
     const g = this.g, p = host.player;
     for (const e of events) {
@@ -52,7 +61,7 @@ export class GuardianPiece implements StagePiece {
         // (the thumb that was down as the rule turned is the old rule's: he stands till a new one comes. On the way to it he walks on: it is his own way)
         if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();
       } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: this.cast.unstruck ? 'stands' : true }; }
-      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey');
+      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.passes(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey', e.word.when === 'help' ? true : undefined, LATE); }
       else if (e.what === 'wins' && !this.done) { if (this.row.won) this.stands = GUARD.card; else this.wins(host); }
       this.cast.hears?.(e, host, g);
     }
@@ -69,6 +78,8 @@ export class GuardianPiece implements StagePiece {
   /** (the engine takes no life while a piece holds him. So as a heart goes, and with none left, no round has him, whatever it says: in 8-10, 12-26, his last one was gone and he played on with none) */
   places(host: PieceHost): boolean { const p = host.player; return !this.hurt && p.hp > 0 && !!this.g.round.places?.(p); }
   holdsHim() { return (this.g.part === 'end' && !(this.g.round.scene && !this.g.round.scene.over && this.g.round.scene.open)) || this.stands !== null || !!this.g.round.holds || this.fresh.holds(); }
+  /** (ENG-W5F) no card of Dot's or Pokey's lies over his face (DIRECT-63, 12-30: 9-10 sideways, the first time he shows it) */
+  guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { if (this.g.part === 'waits' || this.g.part === 'over') return; const h = this.mouth.head; if (h) out.push({ x0: h.x0, x1: h.x1, y0: h.y - 44, y1: h.y + 40 }); }
   /** where his head is now (the end card keeps clear of it) */
   get mouth() { return this.cast.mouth(this.g); }
   /** (ENG-W6BASKET: GuardianCast.tugs) */
