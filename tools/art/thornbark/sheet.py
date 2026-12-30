@@ -1,6 +1,6 @@
 """S-1's PICTURES ($0, all from our own paint; W8-PITCH-2, 12-29): Thornbark asleep, awake and content, with and without his far arm; that arm; his open paw; the hedge, green and dying; the old roots; the heap of bitten thorns.
 One sheet, src/assets/bosses/thornhedge.webp, and its frames, src/game/thornhedgeFrames.ts. python3 tools/art/thornbark/sheet.py   (needs origin/art-director)"""
-import io, math, os, random, subprocess, sys
+import io, json, math, os, random, subprocess, sys
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 O = 'tools/art/thornbark/out/'; os.environ['IRIS'] = '0'; subprocess.run([sys.executable, 'tools/art/thornbark/parts.py'], check=True, env=os.environ)
 def ours(n): return Image.open(io.BytesIO(subprocess.run(['git', 'show', f'origin/art-director:reference/art/cut/w1-{n}.png'], capture_output=True).stdout)).convert('RGBA')
@@ -58,7 +58,7 @@ def warm(i): a = i.split()[3]; o = ImageEnhance.Brightness(ImageEnhance.Color(i.
 def out(n): i = Image.open(O + n + '.png').convert('RGBA'); return ImageOps.mirror(i)
 # he looks to the left in the game: every picture of him is turned here once; the ground is at y 594, his seat at x 372 of the turned one
 P = {n: (out(f).crop((52, 104, 588, 604)), 372 - 52, 594 - 104) for n, f in (('sleeps', 'asleep'), ('sleepsArm', 'asleep-armless'), ('wakes', 'awake'), ('wakesArm', 'awake-armless'), ('gladArm', 'content-armless'))}
-arm = out('arm-claws'); arm = arm.crop((arm.split()[3].point(lambda v: 255 if v > 120 else 0).getbbox()[0], 0, arm.width, arm.height)); paw = out('paw'); P['arm'] = (arm, arm.width - 40, arm.height // 2); P['paw'] = (paw, paw.width - 40, paw.height // 2 + 5)
+arm = out('arm-claws'); arm = arm.crop((arm.split()[3].point(lambda v: 255 if v > 120 else 0).getbbox()[0], 0, arm.width, arm.height)); P['arm'] = (arm, arm.width - 40, arm.height // 2)
 g, dd, sd, m = hedge(False), hedge(True), hedge(False, True), heap(); P['shade'] = (sd, L, T + H); P['hedge'] = (g, L, T + H); P['dead'] = (dd, L, T + H); P['heap'] = (m, m.width // 2, m.height - 6)
 def strand(long, core, lo, mid, hi, light, seed):
     """THE THORN BRANCHES THAT MOVE (ART-W6, 12-30: they were smooth tubes drawn in code beside a hedge painted leaf by leaf): the painted hanging one, pulled straight along its own middle, as thick all along, lying; its end goes on into its beginning"""
@@ -85,11 +85,19 @@ def rope(long, high):
 P['rope'] = (rope(1080, 112), 0, 56); P['strand'] = (inked(strand(510, 19, (12, 17, 13), (64, 80, 50), (150, 162, 106), 1.0, 0), 2), 0, 37)
 r = warm(ours('hide-root-arch').crop((172, 0, 345, 180))); P['roots'] = (r, 0, r.height - 4)
 at, place = {}, [('sleeps', 0, 0), ('sleepsArm', 540, 0), ('wakes', 1080, 0), ('wakesArm', 0, 504), ('gladArm', 540, 504), ('arm', 1080, 504), ('paw', 1080, 680), ('hedge', 1630, 0), ('dead', 1630, 0), ('heap', 0, 0), ('roots', 0, 0)]
-x = y = 0; sheet = Image.new('RGBA', (2048, 1430), (0, 0, 0, 0))
-spot = {'sleeps': (0, 0), 'sleepsArm': (538, 0), 'wakes': (1076, 0), 'wakesArm': (0, 502), 'gladArm': (538, 502), 'arm': (1076, 502), 'paw': (1076, 676), 'hedge': (1612, 0), 'heap': (0, 1006), 'roots': (440, 1006), 'rope': (0, 1300), 'strand': (630, 1200)}
-for n, q in spot.items(): i, ax, ay = P[n]; assert q[0] + i.width <= 2048 and q[1] + i.height <= 1430, (n, q, i.size); sheet.alpha_composite(i, q); at[n] = (*q, *i.size, ax, ay)
+x = y = 0; sheet = Image.new('RGBA', (2048, 2040), (0, 0, 0, 0))
+# the arm he lays down for Pokey, step by step, and its claws, that go before Pokey (reach.py, ART-W6): they look to the left already
+subprocess.run([sys.executable, 'tools/art/thornbark/reach.py'], check=True); J = json.load(open(O + 'reach.json')); more, X, Y, high, cx = {}, 0, 1432, 0, 1076
+for n, i, (px, py) in [(f'reach{k}', Image.open(f'{O}reach-{k}.png'), J['shoulder']) for k in range(len(J['reach']))] + [(f'claws{k}', Image.open(f'{O}claws-{k}.png'), q['palm']) for k, q in enumerate(J['claws'])]:
+    b = i.getbbox(); i = i.crop(b)
+    if n[0] == 'c': P[n] = (i, px - b[0], py - b[1]); more[n] = (cx, 680); cx += i.width + 2; continue
+    if X + i.width > 2048: X, Y, high = 0, Y + high + 2, 0
+    P[n] = (i, px - b[0], py - b[1]); more[n] = (X, Y); X += i.width + 2; high = max(high, i.height)
+
+spot = {'sleeps': (0, 0), 'sleepsArm': (538, 0), 'wakes': (1076, 0), 'wakesArm': (0, 502), 'gladArm': (538, 502), 'arm': (1076, 502), 'hedge': (1612, 0), 'heap': (0, 1006), 'roots': (440, 1006), 'rope': (0, 1300), 'strand': (630, 1200)}
+for n, q in {**spot, **more}.items(): i, ax, ay = P[n]; assert q[0] + i.width <= 2048 and q[1] + i.height <= (2040 if n in more else 1430), (n, q, i.size); sheet.alpha_composite(i, q); at[n] = (*q, *i.size, ax, ay)
 for n, q in (('dead', (1376, 880)), ('shade', (1150, 880))): i, ax, ay = P[n]; k = 0.5; i = i.resize((int(i.width * k), int(i.height * k)), Image.LANCZOS); assert q[1] + i.height <= 1430 and q[0] + i.width <= 1600, i.size; sheet.alpha_composite(i, q); at[n] = (*q, *i.size, ax * k, ay * k)
 sheet.save('src/assets/bosses/thornhedge.webp', quality=88, method=6)
-rows = ', '.join(f"{n}: {{ x: {v[0]}, y: {v[1]}, w: {v[2]}, h: {v[3]}, ax: {v[4]:g}, ay: {v[5]:g} }}" for n, v in at.items())
-open('src/game/thornhedgeFrames.ts', 'w').write(f"/** GENERATED by tools/art/thornbark/sheet.py: where each of S-1's pictures lies in thornhedge.webp, and the point of it that stands on the ground (the hedge: its near side's foot; the arm and the paw: the shoulder) */\nexport const HEDGE_FRAMES = {{ {rows} }} as const;\nexport const HEDGE_SHEET = {{ w: {sheet.width}, h: {sheet.height} }} as const;\n")
+PAL, SHO, TUR, REA = 'palm', 'shoulder', 'turn', 'reach'; rows = ', '.join(f"{n}: {{ x: {v[0]}, y: {v[1]}, w: {v[2]}, h: {v[3]}, ax: {v[4]:g}, ay: {v[5]:g} }}" for n, v in at.items())
+open('src/game/thornhedgeFrames.ts', 'w').write(f"/** GENERATED by tools/art/thornbark/sheet.py: where each of S-1's pictures lies in thornhedge.webp, and the point of it that stands on the ground (the hedge: its near side's foot; the arm, and `reach`: the shoulder; `claws`: the palm) */\nexport const HEDGE_FRAMES = {{ {rows} }} as const;\nexport const HEDGE_SHEET = {{ w: {sheet.width}, h: {sheet.height} }} as const;\n/** his palm in each `reach`, from his shoulder (world px), and how his hand is turned (0 tucked, 5 on the floor, 13 lifted) */\nexport const REACH: ReadonlyArray<readonly [number, number, number]> = [{', '.join(f'[{(q[PAL][0] - J[SHO][0]) / Q:.1f}, {(q[PAL][1] - J[SHO][1]) / Q:.1f}, {q[TUR]:.3f}]' for q in J[REA])}];\n")
 print(at, os.path.getsize('src/assets/bosses/thornhedge.webp') // 1024, 'KB')

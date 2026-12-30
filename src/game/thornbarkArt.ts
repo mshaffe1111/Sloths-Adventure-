@@ -11,12 +11,12 @@ import type { PieceHost } from './stagePiece.types.ts';
 import { HEDGE, type Arm } from './thornHedge.ts';
 import { LASH } from './thornLash.ts';
 import { ROOM, type ThornbarkRoom } from './thornbarkRoom.ts';
-import { HEDGE_FRAMES as FR } from './thornhedgeFrames.ts';
+import { REACH, HEDGE_FRAMES as FR } from './thornhedgeFrames.ts';
 
 type Ctx = CanvasRenderingContext2D;
 const C = { leaf: '#5b6c40', dark: '#38482f', rim: '#0f120f', tip: '#f6eecb', bark: '#8a5a38', bark2: '#2a1a12', ring: '#c08a58', ink: '#120f11', fur: '#6a5b50', red: '#ff4a32', claw: '#dcc8a2', warm: '255, 206, 120' };
 /** the sheet, world px for each of its own, and where his far shoulder is, from the middle of his seat on the ground */
-const SHEET = new URL('../assets/bosses/thornhedge.webp', import.meta.url).href, K = 1 / 1.75, SHOULDER = { x: -56, y: -142 };
+const SHEET = new URL('../assets/bosses/thornhedge.webp', import.meta.url).href, K = 1 / 1.75, SHOULDER = { x: -56, y: -142 }, /** the picture of `REACH` with his hand on the floor */ DOWN = 5;
 let pic: HTMLImageElement | null = null, asked = false;
 export function thornbarkReady(): boolean {
   if (!asked && typeof Image !== 'undefined') { asked = true; const im = new Image(); trackAtlas(im, SHEET, () => { pic = im; }, () => { asked = false; }, () => { pic = null; asked = false; }); }
@@ -39,8 +39,8 @@ export function drawBack(c: Ctx, H: ThornbarkRoom, host: PieceHost) {
   if (!thornbarkReady()) return; const red = redOf(H), it = H.it, w = H.way, t = host.t, R = H.row.hedge, one = H.round === 0 && H.came < 0, two = H.round === 1 && H.came < 0, a = one ? it.arm() : two ? w.arm() : null, m = one ? it : two ? w : null;
   // (his arm is behind the hedge and behind him, and behind Pokey: it is seen in the hole, and where it comes out; and in the hole the back of the hedge still stands)
   roots(c, H, t); heap(c, H, t); hedge(c, H, t, red, true); if (two) root(c, H, t); if (a) arm(c, H, a);
-  if (H.round === 2 && H.end < 0 && H.lash.arm > 0) shield(c, H, H.lash.arm, H.lash.at); if (H.lash.mood === 'paw' || H.end >= 0) paw(c, H, t);
-  him(c, H, red, host); if (H.round === 2 && H.end < 0 && H.lash.arm > 0) shield(c, H, H.lash.arm, H.lash.at, true); if (H.lash.mood === 'paw' || H.end >= 0) paw(c, H, t, true);
+  if (H.round === 2 && H.end < 0 && H.lash.arm > 0) shield(c, H, H.lash.arm, H.lash.at); if (H.lash.mood === 'paw' || H.end >= 0) paw(c, H);
+  him(c, H, red, host); if (H.round === 2 && H.end < 0 && H.lash.arm > 0) shield(c, H, H.lash.arm, H.lash.at, true); if (H.lash.mood === 'paw' || H.end >= 0) lastThorn(c, H, t);
   hedge(c, H, t, red, false);
   if (m && (m.mood === 'red' || m.mood === 'out')) { const s = m.sweep(), k = m.mood === 'red' ? m.t : 9; if (m.mood === 'red') claws(c, H, s, one ? s.x1 : R.x, m.t / m.redFor, t); shadow(c, s.x0, s.x1, R.floor, 1 - (1 - Math.min(1, k / SHADOW_RUNS)) ** 2, Math.min(1, k / m.redFor), t, -1); }
   if (H.round === 2 && H.end < 0) lashTells(c, H, t);
@@ -235,25 +235,21 @@ function root(c: Ctx, H: ThornbarkRoom, t: number) {
   if (w.bitten) for (let i = 0; i < w.bitten; i++) { c.fillStyle = C.bark2; oval(c, x + 2 + i * 3, F - 42 - i * 17, 13, 11, 0.3); c.fill(); c.fillStyle = '#dba66c'; oval(c, x + i * 3, F - 42.5 - i * 17, 10, 7.8, 0.3); c.fill(); c.strokeStyle = '#8f5f35'; c.lineWidth = 1.6; for (const d of [-3, 0.5, 4]) { c.beginPath(); c.moveTo(x - 6 + i * 3, F - 43 - i * 17 + d); c.lineTo(x + 6 + i * 3, F - 41 - i * 17 + d); c.stroke(); } }
   c.restore();
 }
-/** the end: his paw, open, and the last thorn in it; and then Pokey */
-function paw(c: Ctx, H: ThornbarkRoom, t: number, hand = false) {
-  const F = H.row.hedge.floor, h = H.hand, k = h.down, sx = H.row.sits + SHOULDER.x, sy = F + SHOULDER.y, hx = sx + (h.x - sx) * k, hy = sy + (h.y - sy) * k, pulls = H.pull >= 0 && H.end < 0, shake = pulls ? Math.sin(t * 40) * 2 : 0; c.lineCap = 'round';
-  // (his forearm lies along the floor, palm up, and goes up as it is: its other end is behind him. The palm of the picture lies 282 px before its shoulder and 16 over it)
-  { const up = (F - 26 - h.y) / 74; c.save(); if (hand) { /* (up to his near arm) */ c.beginPath(); c.rect(hx - 200, F - 260, H.row.sits - 89 - hx + 200, 300); c.clip(); } c.translate(hx, hy - 3); c.rotate(0.55 * (1 - k) - 0.1 * up); c.translate(282 * K, 16 * K); put(c, 'paw'); c.restore(); } if (!hand) return;
-  if (k < 1) return; const out = H.end; if (out < 0 && H.lash.mood === 'paw' && !pulls) { const g = c.createRadialGradient(hx - 6, hy - 26, 4, hx - 6, hy - 26, 60), q = 0.6 + 0.3 * Math.sin(t * 4); g.addColorStop(0, `rgba(${C.warm}, ${q.toFixed(3)})`); g.addColorStop(1, `rgba(${C.warm}, 0)`); c.fillStyle = g; c.fillRect(hx - 70, hy - 90, 130, 90); }
-  const x0 = H.paw + 28, y0 = F - 36, tx = out < 0 ? x0 + shake - (pulls ? 5 : 0) : x0 - 120 * out, ty = out < 0 ? y0 : y0 - 330 * out + 520 * out * out; if (out > 1.2 && ty > F) return;
-  c.save(); c.translate(tx, Math.min(ty, F - 4)); c.rotate(-0.55 - (pulls ? 0.12 : 0) - Math.max(0, out) * 9); spike(c, 0, 6, -Math.PI / 2, 54, 9); c.restore();
+/** WHERE HIS OPEN HAND IS (ART-W6's arm, sheet.py `reach`, `claws`): out from his chest and down to the floor, and up again with Pokey in it; `i` its picture, `x`, `y` the middle of his palm, `turn` how it is turned */
+function palm(H: ThornbarkRoom) {
+  const h = H.hand, F = H.row.hedge.floor, k = h.down * h.down * (3 - 2 * h.down), n = REACH.length - 1, at = k < 1 ? DOWN * k : DOWN + (n - DOWN) * Math.max(0, Math.min(1, (F - 26 - h.y) / 74)), a = REACH[Math.floor(at)], b = REACH[Math.ceil(at)], u = at % 1, m = (z: 0 | 1 | 2) => a[z] + (b[z] - a[z]) * u;
+  return { i: Math.round(at), x: k < 1 ? H.row.sits + SHOULDER.x + m(0) : h.x, y: k < 1 ? F + SHOULDER.y + m(1) : h.y, turn: m(2) };
 }
-/** his fingers, before Pokey: open, and then they close round him, carefully */
-function fingers(c: Ctx, H: ThornbarkRoom, t: number) {
-  const h = H.hand, k = h.down; if (k <= 0.05) return; c.save(); if (k < 1) { /* (as his arm comes down they come with it) */ const F = H.row.hedge.floor, sx = H.row.sits + SHOULDER.x, sy = F + SHOULDER.y; c.translate(sx + (h.x - sx) * k, sy + (h.y - sy) * k); c.rotate(0.55 * (1 - k)); c.translate(-h.x, -h.y); } const q = h.shut * h.shut * (3 - 2 * h.shut), breath = q * Math.sin(t * 1.6) * 1.2; c.lineCap = 'round'; c.lineJoin = 'round';
-  for (let i = 2; i >= 0; i--) {
-    // (a claw is long, thick at its foot and bent; shut it stands up before him, and its tip leans over him)
-    const x = h.x - 30 + i * 13 * (0.55 + 0.45 * q), y = h.y - 3 + i * 3.4, turn = Math.PI + 0.1 - i * 0.1 + q * (1.32 + i * 0.1) + breath * 0.02, l = 36 - i * 2; c.save(); c.translate(x, y); c.rotate(turn);
-    const g = c.createLinearGradient(0, -5, 0, 6); g.addColorStop(0, '#a98f69'); g.addColorStop(0.45, C.claw); g.addColorStop(1, '#f3e6c6'); c.beginPath(); c.moveTo(-3, -5.5); c.bezierCurveTo(l * 0.4, -9, l * 0.8, -4, l, 6); c.bezierCurveTo(l * 0.7, 2.5, l * 0.35, 1.5, -3, 5); c.closePath(); c.fillStyle = g; c.strokeStyle = C.ink; c.lineWidth = 3; c.stroke(); c.fill(); c.restore();
-  }
-  c.restore();
+/** the end: his arm, behind him, his hand open. It bends before his chest, and is nowhere under the floor */
+function paw(c: Ctx, H: ThornbarkRoom) { const q = palm(H), [dx, dy] = REACH[q.i]; c.save(); c.translate(q.x - dx, q.y - dy); put(c, `reach${q.i}` as Frame); c.restore(); }
+/** and the last thorn in it */
+function lastThorn(c: Ctx, H: ThornbarkRoom, t: number) {
+  const q = palm(H), F = H.row.hedge.floor, out = H.end, pulls = H.pull >= 0 && out < 0; if (out < 0 && H.hand.down >= 1 && H.lash.mood === 'paw' && !pulls) glow(c, q.x, q.y - 14, 52, C.warm, 0.6 + 0.3 * Math.sin(t * 4), F);
+  const x = out < 0 ? q.x + 2 + (pulls ? Math.sin(t * 40) * 2 - 5 : 0) : q.x - 120 * out, y = out < 0 ? q.y - 8 : F - 34 - 330 * out + 520 * out * out; if (out > 1.2 && y > F) return;
+  c.save(); c.translate(x, Math.min(y, F - 4)); c.rotate((out < 0 ? 0.2 * q.turn : 0) - 0.4 - (pulls ? 0.2 : 0) - Math.max(0, out) * 9); spike(c, 0, 6, -Math.PI / 2, 54, 9); c.restore();
 }
+/** his claws, before Pokey: open, and then they close round him, carefully */
+function fingers(c: Ctx, H: ThornbarkRoom, t: number) { const q = palm(H), e = H.hand.shut, k = e * e * (3 - 2 * e); c.save(); c.translate(q.x, q.y); c.rotate(q.turn + k * Math.sin(t * 1.6) * 0.012); put(c, `claws${Math.round(k * 4)}` as Frame); c.restore(); }
 
 /** one of his own frames, his feet at x, y; `turn` over them, forward. False: his sheet is not in */
 function pose(c: Ctx, name: string, x: number, y: number, facing: number, turn: number): boolean { const s = stdStill(name); if (!s) return false; const q = s.f; c.save(); c.translate(x, y); c.scale(facing, 1); c.rotate(turn); c.drawImage(s.img, q.x, q.y, q.w, q.h, -q.ax * POKEY_K, -q.ay * POKEY_K, q.w * POKEY_K, q.h * POKEY_K); c.restore(); return true; }

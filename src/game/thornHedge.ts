@@ -26,7 +26,7 @@ export const HEDGE = {
   /** so many bites and the eyes go red; and so long after a bite they do by themselves (s) */
   wakes: 4, sulks: 6,
   /** the eyes are red so long before the arm (s), Easy longer; it shoots out, stays, goes back (s) */
-  red: 1.5, redEasy: 2.2, /** and longer by this for each bite the hole is deep: the way home is longer */ way: 0.075, out: 0.14, stays: 0.38, back: 0.5,
+  red: 1.3, redEasy: 2.2, /** and longer by this for each bite the hole is deep: the way home is longer */ way: 0.075, out: 0.14, stays: 0.38, back: 0.5,
   /** how far the arm comes out of a hole so many bites deep (px): through a small one only a finger; from this many on, as far as the roots */
   finger: 56, each: 22, all: 4,
   /** it fills his hole, but for so much over and under it (px): plainly too high to hop */

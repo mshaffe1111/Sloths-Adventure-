@@ -11,7 +11,7 @@ import type { HedgeRow, Arm } from './thornHedge.ts';
 
 export const WAY = {
   /** so many nibbles and the eyes go red; and by themselves after so long (s) */ wakes: 3, alone: 2.4,
-  /** the eyes (s); the arm out, how long it stays, back (s) */ red: 1.9, redEasy: 2.6, out: 0.14, stays: 0.36, back: 0.45,
+  /** the eyes (s); the arm out, how long it stays, back (s) */ red: 1.4, redEasy: 2.6, out: 0.14, stays: 0.36, back: 0.45,
   /** from the arm's going back on, the way stands open so long (s); a layer closes every so long, and a nibble after so long */ open: 4, openEasy: 5, /* (the same every time: a time that grows with each miss reads as chance, the lead's rule 12, 12-30) */ layer: 0.09, heals: 0.32,
   /** roots, and bites for each */ roots: 3, bites: 2, chews: 0.15, /** a bite reaches so far from his middle (px) */ reach: 76,
   /** the root stands so far before the hedge's far end; the way is so high (rows) */ root: 26, rows: 2, spare: 3,

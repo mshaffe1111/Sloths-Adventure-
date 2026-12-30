@@ -21,7 +21,7 @@ export interface LashRow {
 }
 export const LASH = {
   /** between two; the light, and of that so long till the arm is down; out, back (s) */
-  calm: 1.1, red: 1.9, redEasy: 2.7, lands: 0.45, out: 0.13, back: 0.45,
+  calm: 1.1, red: 1.4, redEasy: 2.7, lands: 0.45, out: 0.13, back: 0.45,
   /** it hangs in the arm so long (s); so many bites and it is done; no two closer together (s) */
   stuck: 3.2, stuckEasy: 5, bites: 2, last: 3, chews: 0.15,
   /** a pair: so long after the first is stuck the light runs again, and so long till the second is there (s) */

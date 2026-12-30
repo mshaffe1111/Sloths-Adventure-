@@ -6,7 +6,9 @@
 - **The light at the roots is true:** it ends where his claws end; a test walks Pokey through it px by px. His claws are painted where they strike.
 - **The bone is gone, all of it** (who sees it asks what it is; its end stood in the open hole, and under his lifted arm it looked like the arm's own): he sits on an old mossy stone, one of ours (`free.py`). **Upright there is no veil.**
 - **What holds him and comes for Pokey is painted** (ART-W6's look, 12-30): our own hanging thorn, pulled straight, three wound to a rope (`sheet.py` `strand`, `rope`), laid along the line in slices (`thornbarkArt.ts vine`). His smile no longer runs up into his eye; the thorns in a hole are none like the next.
-- **STILL TO COME, ART-W6 paints it:** the arm he lays down for Pokey, out of his shoulder, and its claws (`paw()`, `fingers()`).
+- **The arm he lays down for Pokey is ART-W6's** (`reach.py`, needs scipy; `sheet.py` runs it): 14 pictures from tucked to lifted, his shoulder the same point in each, the claws apart, for they go before Pokey (`thornbarkArt.ts palm`, `paw`, `fingers`).
+- **A careless hand pays** (the lead asked, 12-30: three sloppy plays without one hit). His eyes are red 1.3 s in round one (and longer by the way home), 1.4 s in two and three, the same every time; Easy as before. In the rule, eight tries each on Normal: who watches him loses nothing; a child about one heart, in round two; who runs 1.1 s late four, in round two; all of them win. A test holds the two ends. Whoever never runs does not get through on Normal.
+- **All hearts lost** (played in the real game): a life goes, the round begins again with five hearts.
 - **He says when he only winds up** (`THORNBARK_CAST.winds`): a heart goes only while his arm or the thorn is out.
 - **No collar on him:** he is the one who would not kneel; the thorns are what holds him.
 **Play it:** `python3 tools/testlink/build.py --toy thorns`; the page is `tools/testlink/dist-toy-thorns/index.html`. Menu: each round alone, Normal or Easy. Pictures: `pics/s1-three-rounds.jpg`, `pics/s1-freed.jpg`.

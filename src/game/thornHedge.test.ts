@@ -104,6 +104,10 @@ test('three people set him free on both settings, and Easy takes no heart', () =
     assert.ok(r.won, `${s} ${w} ${seed}`); if (s === 'easy') assert.equal(hearts, 0); if (w === 'knows it') assert.equal(hearts, 0);
   }
 });
+test('A CARELESS HAND PAYS, and who watches him does not (the lead, 12-30: three sloppy plays, and not one hit): on Normal', () => {
+  const plays = (h: Parameters<typeof guardianPlay>[3]) => { let hearts = 0; for (let seed = 1; seed <= 4; seed++) { const r = guardianPlay(HEDGE_TOY, thornbarkLayout, 'normal', { ...h, seed }, { most: 300 }); assert.ok(r.won); hearts += r.rounds.reduce((n, c) => n + c.hearts, 0); } return hearts / 4; };
+  assert.equal(plays(GUARD_HANDS.ordinary), 0); const dreams = plays({ late: 1.1, wobble: 0.15 }); assert.ok(dreams >= 1.5, `who runs a second too late loses ${dreams} hearts`);
+});
 type Sim = ReturnType<typeof guardianToy>;
 const roomIn = (t: Sim) => roomOf(t.q.g), run = (t: Sim, s: number, pad: Parameters<Sim['sim']['frame']>[0] = {}) => { for (let i = 0; i < s * 30; i++) t.sim.frame(pad); };
 /** in play, in this round, before the hedge */
