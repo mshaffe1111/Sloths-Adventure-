@@ -1,5 +1,5 @@
 """The Golem's card of the ending (src/assets/story/cards/stone-golem.webp): the council of the ten, as the game shows them today, in the story's own ruins (ART-W6, 12-30).
-python3 reference/art/ending-cards/council.py <out.webp>     (all from our own paint; the cat's two layers: cat.html)"""
+python3 reference/art/ending-cards/council.py <out.webp>     (all from our own paint; the snake of 1-10 and the hostess of 5-10 as they are in their levels: venom.py, queen.py; the cat's two layers: cat.html)"""
 import sys, json
 from pathlib import Path
 import numpy as np, cv2
@@ -31,8 +31,8 @@ croc = K.frames('crocAnimData.ts', 'CROC_ANIM_FRAMES')
 cat = rgba(D / 'src/cat-body.png'); cat.alpha_composite(rgba(D / 'src/cat-head.png').transform(cat.size, Image.AFFINE, (1, 0, 72, 0, 1, -30)))  # (his head down on his shoulders, where the collar was)
 WHO = {
     'golem': rgba(A / 'w7/golem-small.webp'), 'drake': rgba(A / 'story/drake/drake-sit.webp'), 'cat': tidy(cat, cold=True),
-    'venom': tidy(cut(fs, free['free-venom']), (236, 240, 214), gray=True), 'eagle': tidy(cut(fs, free['free-sovereign']), (226, 230, 232), pale=7), 'otter': tidy(cut(fs, free['free-reaver']), (196, 184, 178)),
-    'queen': rgba(A / 'w6to10/gemini/queen-collar-off.webp').crop((0, 0, 235, 151)), 'croc': tidy(cut(rgba(A / 'enemies/croc-anim.webp'), croc['idle_009']), (50, 49, 33), pale=5, down=.95), 'monarch': MS.her(True, 0)[0]}
+    'venom': rgba(D / 'src/venom-free.png'), 'eagle': tidy(cut(fs, free['free-sovereign']), (226, 230, 232), pale=7), 'otter': tidy(cut(fs, free['free-reaver']), (196, 184, 178)),
+    'queen': rgba(D / 'src/queen-calm.png'), 'croc': tidy(cut(rgba(A / 'enemies/croc-anim.webp'), croc['idle_009']), (50, 49, 33), pale=5, down=.95), 'monarch': MS.her(True, 0)[0]}
 WHO = {k: v.crop(v.getbbox()) for k, v in WHO.items()}
 plate = K.backdrop('ruins').convert('RGBA'); pic = plate.copy()
 r2 = lambda pts: [(330 + x * .7526, 300 + y * .7526) for x, y in pts]
@@ -60,10 +60,10 @@ front([(490, 422), (500, 350), (490, 320), (500, 288), (518, 240), (570, 188), (
 front([(983, 425), (1004, 413), (1030, 399), (1049, 379), (1056, 352), (1045, 348), (1018, 332), (1028, 308), (1065, 303), (1080, 288), (1070, 240), (1068, 190), (1090, 163), (1130, 178), (1160, 158), (1182, 178), (1217, 183), (1227, 250), (1197, 300), (1202, 330), (1187, 380), (1207, 410), (1232, 427), (1190, 462), (1168, 440), (1158, 402), (1130, 387), (1092, 387), (1062, 432), (1040, 442), (1030, 422)])
 seat('cat', 1186, 576, 170, flip=True, wide=.45)
 seat('otter', 446, 676, 200, flip=True)
-seat('venom', 612, 648, 192)
+seat('venom', 612, 650, 214)
 seat('eagle', 1392, 470, 200, flip=True)
 seat('drake', 1482, 800, 290, flip=True)
-seat('queen', 802, 572, 86, wide=.6)
+seat('queen', 802, 584, 124, wide=.5)
 seat('croc', 1000, 862, 118, lie=9, shade=.62)
 # below the floor's lip the card goes to dark, as its sisters do
 yy = np.mgrid[:H, :W][0]; t = np.clip((yy - 880) / 60, 0, 1)[..., None]; end = np.asarray(pic.convert('RGB')).astype(np.float32); end = end * (1 - t) + np.array([13, 24, 17]) * t
