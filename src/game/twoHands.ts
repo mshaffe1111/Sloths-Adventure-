@@ -55,11 +55,15 @@ export interface HoardRow {
 export const HANDS2 = {
   /** he takes up what lies this near (px), and it is his again once he has been this far off */
   takes: 26, away: 54,
-  /** a shape takes its thing this near (px); it is taken out from this near, on either side, by who looks at it (never out of one behind him; the lead, 12-29: within reach is what looks within reach; at 36 a stranger touched
+  /** a shape takes its thing this near (px); it is taken out from this near, on either side, whichever way he looks (the lead, 12-30: 45 px off with his back to it SCOUT-W7 tapped twice, got nothing, and thought the sock gone for good; and 12-29: within reach is what looks within reach; at 36 a stranger touched
    *  the box, got nothing, and thought she had spoilt the room); of two in reach the one he faces (`behind`: so much farther the other counts). One just filled holds its thing so long (s): a tap too many does not undo it */
   at: 84, out: 60, /** ... and who stands before it looks at it, whichever way he is turned (as wide as it is drawn) */ before: 34, behind: 60, keeps: 0.9, /** and one just taken out stays in his hand so long (s) */ outs: 0.5,
   /** he bends down to one so far under his feet (px): from the end of the pipe, 84 px over it, a child stood right above the lid, tapped it, and nothing happened, for good (ART-W6's play, 12-30) */
   stoops: 92,
+  /** both hands full, a rope is taken only by a wish: a hop from this near under it (px), or a thumb held up beside it so long (s). With no stick in them the rope is the only way up, and a flick up anywhere at it is that wish (`under2`) */
+  under1: 24, under2: 46, wish: 0.35,
+  /** at a shut gate so long (s) and it is said what its holes want, once; and so much longer, which thing is missing, by name, once at each gate */
+  gate: 4, name: 10,
   /** a rope is let down by who stands this near it at its top (px) */
   rope: 90,
   /** THE HOT FLOOR without the sock: so far in (px) he sits down with a yelp, so long (s), then he trots back, so fast, in hops so high (px/s) */
@@ -113,7 +117,7 @@ export class TwoHands {
   filled(shape: number) { return this.things.findIndex((q) => q.is === 'in' && q.shape === shape); }
   open(door: number) { return this.kept[door] ? this.kept[door] === 'open' : this.row.doors[door].behind ? true : this.row.doors[door].by.every((k) => this.filled(k) >= 0); }
   /** the filled shape he could take from here with a hand free, or -1: the one he faces first */
-  near(him: HandsHim, within: number = HANDS2.out) { return this.reach(him, (k, ahead) => (ahead && this.filled(k) >= 0 ? within : 0)); }
+  near(him: HandsHim, within: number = HANDS2.out) { return this.reach(him, (k) => (this.filled(k) >= 0 ? within : 0)); }
   /** the shape in reach that counts for him, `far`: how near this one must be (0: it does not count) */
   private reach(him: HandsHim, far: (k: number, ahead: boolean) => number) {
     let best = -1, d = Infinity;
@@ -149,7 +153,7 @@ export class TwoHands {
   tap(him: HandsHim, /** this he does not put down here (the sock he is in) */ keeps?: ThingKind): HandsEvent[] | null {
     const has = (k: number) => this.held.find((i) => this.things[i].kind === this.row.shapes[k].kind);
     // (what a tap could do at each: in, if it is empty and he has its thing; out, if it is filled and he has a hand free; one just filled hears no second tap)
-    const k = him.climbing ? -1 : this.reach(him, (n, ahead) => { const q = this.filled(n); return q < 0 ? (has(n) === undefined ? 0 : HANDS2.at) : this.t < this.things[q].t ? HANDS2.at : ahead && this.held.length < 2 ? HANDS2.out : 0; });
+    const k = him.climbing ? -1 : this.reach(him, (n) => { const q = this.filled(n); return q < 0 ? (has(n) === undefined ? 0 : HANDS2.at) : this.t < this.things[q].t ? HANDS2.at : this.held.length < 2 ? HANDS2.out : 0; });
     if (k >= 0) {
       const inIt = this.filled(k), mine = has(k), s = this.row.shapes[k];
       // (and one just taken out does not go back in at the next tap: a thumb whose tap was felt late, tapped twice, put it back for ever)

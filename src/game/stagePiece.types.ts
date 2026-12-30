@@ -122,6 +122,8 @@ export interface PieceHost {
    * time), said on Help and Tips, never on Quiet. `key` is the rung's own (said once); `at` is where she flies to (world px), a little way
    * toward the place. SENT HERE IT IS HELP, whatever the key's name (GuideLine.help). Unset on a host that has no guide (a test's)
    */
+  /** (ENG-W6MUD) his arm goes out, as at a tap of his own (9-9: he knocks) */
+  fist?(): void;
   help?(text: string, o: { key: string; at?: { x: number; y: number }; /** what it is about, by any name: `helped` takes it back */ about?: string; /** before any aside: it does not wait out the time between two lines, and a story card that has been read makes way (a child stuck at the first new thing) */ now?: true }): void;
   /** he has got there: the help about this is done, on the screen or still waiting its turn (late is worse than lost; DIRECT-65). Unset: no guide */
   helped?(about: string): void;
@@ -246,6 +248,8 @@ export interface PieceHost {
   readonly swings?: number;
   /** (ENG-W5D) he flicked up, and his thumb is still there (a jump held) */
   readonly upHeld?: boolean;
+  /** (ENG-W6MUD) his thumb is slid up and held there: up a vine, no hop */
+  readonly upPush?: boolean;
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   /** (ENG-W5T) Dot's card that stands now, or is on its way (guideShown.ts): what says "I'll wait!" is waited for */
@@ -333,7 +337,7 @@ export interface StagePiece {
   /** [ENG-W9FIRE] a pull down is as quick here as a flick up (pullThumb.ts) */
   quickDown?(): boolean;
   /** (ENG-W7HEAD) he rides on it, or is in a hop that ends on it again: no vine he passes is taken */
-  carries?(): boolean;
+  carries?(host?: PieceHost): boolean;
   /** (ENG-W9HEAT) the share (0..1) of his pace this piece leaves him while his feet are on the ground; his jump and his way through the air are his own (pieces/heatPiece.ts) */
   footPace?(): number;
   /** (ENG-W7SENTRY) a short moment of this piece's: his thumb does nothing while it lasts, and he stands (they hold the door for him, and he looks back) */
@@ -467,6 +471,8 @@ export interface StagePiece {
   exitHolds?(): boolean;
   /** the open door does not call him yet ("Touch the door!"): somebody he brings is still on the way; or the piece says it itself (sanctuaryDoor.ts drawDoorCall) */
   exitWaits?(): boolean;
+  /** (ENG-W6MUD) in its level only the level's own words are said: none of the game's general lines (first lessons, the stuck helpers, the goal), whatever part of the code says them. Help and stories go out as ever (ownWords.ts) */
+  readonly ownWords?: true;
   /**
    * its exit moment PLACES him this step (a played ending: 4-7's last lip, pieces/edgeExitPiece.ts), after the engine's own step: true while
    * it does. While any piece carries him no life is lost and no fall sets him back (the engine, carryPieces)
