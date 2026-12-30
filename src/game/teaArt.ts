@@ -79,8 +79,8 @@ export function drawQueen(c: C, x: number, y: number, looks: { x: number; y: num
   for (const m of [-1, 1]) { leg('legA', m, 46, -24, -0.24 - droop + w(2 + m)); leg('legB', m, 38, -6, -0.35 - droop * 0.6 + w(4 + m)); }
   c.save(); c.translate(x, y - 46); part(c, 'dome', 1, breath); c.restore();
   for (const [ax, ay] of arms) { const m = ax < x ? -1 : 1, sx = x + m * 42, sy = y - 20, dx = -Math.abs(ax + m * 4 - sx), dy = ay - 2 - sy, l = Math.hypot(dx, dy); c.save(); c.translate(sx, sy); if (m > 0) c.scale(-1, 1); c.rotate(Math.atan2(dy, dx)); c.scale(l / SPAN, 0.95); c.rotate(-LIES); part(c, 'legA'); c.restore(); }
-  // (round her neck: under her chin one sees it)
-  c.save(); c.translate(x, y + 14); part(c, 'collar', 0.72, 0.68); if (glow > 0.01) { c.lineCap = 'round'; for (const [w, q] of [[13, 0.12], [7, 0.2], [2, 0.5]] as const) { c.strokeStyle = `rgba(176,34,28,${(q * glow).toFixed(3)})`; c.lineWidth = w; c.beginPath(); c.ellipse(0, 0, 50, 35.5, 0, 0.1 * Math.PI, 0.9 * Math.PI); c.stroke(); } } c.restore();
+  // (round her neck, close under her chin: it hung there like a hoop, with the room showing between it and her, ART-W6 12-30)
+  c.save(); c.translate(x, y + 7); part(c, 'collar', 0.72, 0.68); if (glow > 0.01) { c.lineCap = 'round'; for (const [w, q] of [[13, 0.12], [7, 0.2], [2, 0.5]] as const) { c.strokeStyle = `rgba(176,34,28,${(q * glow).toFixed(3)})`; c.lineWidth = w; c.beginPath(); c.ellipse(0, 0, 50, 35.5, 0, 0.1 * Math.PI, 0.9 * Math.PI); c.stroke(); } } c.restore();
   c.save(); c.translate(x, y); part(c, 'head'); c.scale(K, K); face(c, f, Math.max(-1, Math.min(1, (looks.x - x) / 150)), Math.max(-1, Math.min(1, (looks.y - y) / 110)), t); c.restore();
 }
 /** her hand behind what it holds */
@@ -94,7 +94,7 @@ export function shade(c: C, x: number, y: number, r: number, a: number, flat = 0
 }
 /** one of her tables from x0 to x1, its top at y: bare wood to run on, her lace at both ends. `stir`: a cup is on its way to that end; `low`: it stands on the floor */
 export function drawTable(c: C, x0: number, x1: number, y: number, low: boolean, stir: ReadonlyArray<-1 | 1>, t: number) {
-  for (const x of [x0 + 30, x1 - 30]) put(c, low ? 'foot' : 'post', x, y + 12);
+  for (const x of [x0 + 30, x1 - 30]) { /* (the lowest stands: on two round feet, each with its shadow) */ if (low) shade(c, x, y + 48, 20, 0.6, 0.28); put(c, low ? 'foot' : 'post', x, y + 12); if (low) { c.strokeStyle = '#2c1816'; c.lineWidth = 1.6; dot(c, '#6b3d28', x, y + 46.5, 8.5, 4); c.stroke(); dot(c, '#9a6242', x - 1.5, y + 45.3, 5, 1.4); } }
   c.save(); c.translate(x0, y); part(c, 'board', (x1 - x0) / 380, 1); c.restore();
   for (const e of [-1, 1] as const) { const on = stir.includes(e), x = e < 0 ? x0 + 41 : x1 - 41; c.save(); c.translate(x, y); if (on) { c.rotate(0.035 * Math.sin(t * 13)); c.scale(1 + 0.03 * Math.sin(t * 9), 1 + 0.07 * Math.sin(t * 9 + 1)); } part(c, 'lace', 1, 0.82); if (on) { c.strokeStyle = `rgba(255,236,170,${(0.55 + 0.35 * Math.sin(t * 9)).toFixed(2)})`; c.lineWidth = 3; oval(c, 0, 8, 42, 11); c.stroke(); } c.restore(); }
 }
