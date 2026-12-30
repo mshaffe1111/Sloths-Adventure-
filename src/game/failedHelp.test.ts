@@ -85,7 +85,7 @@ test('he has got past the place while it waited: it is dropped, never said of a 
 });
 
 test('"had time to read" is time he has played: who falls every 2 s blinks all the time, her clock hardly moves, and the level\'s own line gives way all the same', () => {
-  const ROPES = "Soldiers' ropes! Grab on. Tap once to let go.", seenAt = (counts: boolean): number => {
+  const ROPES = "Soldiers' ropes! Grab on. Flick up to let go!", seenAt = (counts: boolean): number => {
     const q = new GuideQueue(true), dot = new DotSay(q, 'reminders', new Set(), new Set()), w = new StruggleWatch();
     q.fadeK = FADE_K;
     q.readDone = q.seesScreen = true;
@@ -144,7 +144,7 @@ test('who fell off a swinging vine is told to let it swing; off a rope, to creep
     assert.equal(deathLine('rope', help), CREEP);
   }
   const v = new RealPlay('4-4', 1).e.guideView(emptyGuideView()), own = ropeLine(v)!;
-  assert.equal(own.text, "Soldiers' ropes! Grab on. Tap once to let go.");
+  assert.equal(own.text, "Soldiers' ropes! Grab on. Flick up to let go!");
   const w = new StruggleWatch();
   w.death(3000, 600, 'rope', false, undefined, own.text);
   assert.equal(w.death(3000, 600, 'rope', false, undefined, own.text)?.text, own.text);

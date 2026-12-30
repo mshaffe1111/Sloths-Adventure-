@@ -271,7 +271,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.4-3.mist", "4-3", "stage hint", "story", "Thick mist! Maybe it settles for sloths who wait.", "Thick mist! Maybe it settles for sloths who wait.", null, null, null],
   // (4-4's own lines, said where direct/level44.ts lays them (LINE_IDS_44): the lead's words, 12-15 (DIRECT-44's brief); two teach rows
   //  and the first horn's story line)
-  ["say.4-4.ropes", "4-4", "stage hint", "info", "Soldiers' ropes! Grab on. Tap once to let go.", "Soldiers' ropes! Grab on. Tap once to let go.", null, null, "soldiers' rope"],
+  ["say.4-4.ropes", "4-4", "stage hint", "info", "Soldiers' ropes! Grab on. Flick up to let go!", "Soldiers' ropes! Grab on. Flick up to let go!", null, null, "soldiers' rope"],
   ["say.4-4.horn", "4-4", "stage hint", "info", "Hear a horn? Hang still till the rope settles.", "Hear a horn? Hang still till the rope settles.", null, null, "the rope ahead"],
   ["say.4-4.somebody", "4-4", "stage hint", "story", "Somebody's on the other end of that.", "Somebody's on the other end of that.", null, null, null],
   ["say.3-9.out.pokey", "3-9", "stage hint", "story", "Then somebody should go.", "Then somebody should go.", null, null, null],

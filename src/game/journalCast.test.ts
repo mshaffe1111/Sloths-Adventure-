@@ -7,7 +7,6 @@ import assert from 'node:assert/strict';
 import { PREDATORS, JOURNAL_CARDS } from './badges.ts';
 import { ROAD_IDS, ROAD_STAGES, type RoadId } from './journalMet.ts';
 import { PAGES } from './movesJournal.ts';
-import { GUARDIAN_ENTRIES } from './journal.ts';
 import { generateStage } from './stageGenerator.ts';
 import { generateAllLevels } from './worldsData.ts';
 
@@ -123,10 +122,6 @@ test('the caiman and the night harpy are met in World 10, by the names of its st
 test('the medal counts every card there is to meet, and no more', () => {
   assert.equal(new Set(JOURNAL_CARDS).size, JOURNAL_CARDS.length);
   for (const id of ROAD_IDS) assert.ok(ROAD_STAGES[id].length > 0, `${id} is met nowhere`);
-});
-
-test('a guardian nobody fights is Settled, never Defeated: a 10th stage with no boss in it', () => {
-  for (const g of GUARDIAN_ENTRIES) assert.equal(g.done, BUILT.get(`${g.world}-10`)!.boss ? 'Defeated' : 'Settled', `World ${g.world}: ${g.name}`);
 });
 
 /** How to Play's pages of the hand-made worlds open as a stage that HAS the thing is cleared */

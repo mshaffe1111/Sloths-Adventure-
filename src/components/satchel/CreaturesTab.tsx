@@ -21,10 +21,10 @@ export const cardWorld = (w: number): React.CSSProperties | undefined => {
 };
 
 /**
- * A met predator's corner: how many Pokey has beaten, once there is at least one. Before that (and for the ones you dodge more than
- * fight, like the Harpy Eagle) a "Defeated ×0" reads like a failure, so it shows the same "met" tick as the others (lead, 2026-11-01).
+ * A met predator's corner: how many Pokey has settled with (the book's one word for it, beaten or helped: W8-PITCH-1, 12-30), once there is at least one. Before that (and for the ones you dodge more than
+ * fight, like the Harpy Eagle) a "Settled ×0" reads like a failure, so it shows the same "met" tick as the others (lead, 2026-11-01).
  */
-export const predatorFoot = (kills: number): React.ReactNode => (kills > 0 ? `Defeated ×${kills}` : <TextGlyph name="check" size={16} label="Met" />);
+export const predatorFoot = (kills: number): React.ReactNode => (kills > 0 ? `Settled ×${kills}` : <TextGlyph name="check" size={16} label="Met" />);
 
 interface Card {
   id: string;
@@ -60,7 +60,7 @@ export const CreaturesTab: React.FC<{ store: BadgeStore; levels: LevelRecord[] }
   ];
   const guards: Card[] = GUARDIAN_ENTRIES.map((g) => {
     const met = bossDone(g.world);
-    return { id: g.art, art: g.art, name: g.name, tip: `Guardian of World ${g.world}.`, world: g.world, guardian: true, met, foot: met ? <TextGlyph name="check" size={16} label={g.done} /> : <PaintedIcon name="lock" size={16} label="Locked" /> };
+    return { id: g.art, art: g.art, name: g.name, tip: `Guardian of World ${g.world}.`, world: g.world, guardian: true, met, foot: met ? <TextGlyph name="check" size={16} label="Settled" /> : <PaintedIcon name="lock" size={16} label="Locked" /> };
   });
   const worlds = WORLD_NAMES.map((name, i) => {
     const w = i + 1, list = [...others.filter((c) => c.world === w), guards[i]];

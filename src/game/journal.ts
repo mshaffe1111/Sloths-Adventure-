@@ -92,18 +92,13 @@ export const ROAD_ENTRIES: readonly RoadEntry[] = [
 export interface GuardianEntry {
   world: number;
   name: string;
-  /** how it ended: the Golem and the Monarch are not beaten, whatever they wanted is done */
-  done: 'Defeated' | 'Settled';
   /** its full-body painted picture in creatureArt.ts (every guardian has one: the frame its fight draws) */
   art: string;
 }
 
-/** the worlds whose guardian nobody fights (their 10th stage runs a piece of its own: journalMet.test.ts holds this to the built stages) */
-export const SETTLED: ReadonlySet<number> = new Set([7, 8]);
 export const GUARDIAN_ENTRIES: GuardianEntry[] = GUARDIANS.map((name, i) => ({
   world: i + 1,
   name,
-  done: SETTLED.has(i + 1) ? 'Settled' : 'Defeated',
   art: `guardian_${i + 1}`,
 }));
 
