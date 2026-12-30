@@ -21,7 +21,8 @@ const F = 900;
 const SETTINGS = ['normal', 'easy'] as const;
 const LAY: Record<string, (s: Setting) => DirectLayout> = { [H.CHAIR_TOY]: H.chairToyLayout, [H.CHAIRS_TOY]: H.chairsToyLayout, [H.DINING_TOY]: H.diningToyLayout, [H.CUSHION_TOY]: H.cushionToyLayout, [H.LADDER_TOY]: (s) => H.ladderToyLayout(s) };
 const toy = (id: string, s: Setting) => chairToy(id, LAY[id], s);
-const hearts = (sim: RealPlay) => ({ health: sim.p.hp, lives: (sim.e as unknown as { lives: number }).lives });
+/** (his hearts are `hp`, and a life lost is `died`: `lives` never moves in a headless play) */
+const hearts = (sim: RealPlay) => ({ h: sim.p.hp, died: sim.died });
 const chair = (sim: RealPlay, s = 0, i = 0) => w5Of(sim).chairs.view[s].st.chairs[i];
 /** nothing at all for `secs`: how many times a seat took him */
 function idle(sim: RealPlay, secs: number): number {
@@ -79,12 +80,12 @@ for (const s of SETTINGS) {
       sim.safe = false;
       sim.stand(x, y);
       sim.frame({ right: true });
-      const h0 = { h: hearts(sim).health, l: hearts(sim).lives };
+      const h0 = hearts(sim);
       const sits = idle(sim, 60);
       out.push(`${id}@${x}: ${sits}`);
       most = Math.max(most, sits);
       assert.ok(sits <= 1, `${id} at ${x}: sat ${sits} times`);
-      assert.deepEqual({ h: hearts(sim).health, l: hearts(sim).lives }, h0, 'no heart, no life');
+      assert.deepEqual(hearts(sim), h0, 'no heart, no life');
     }
     t.diagnostic(`${s}: sits in 60 s: ${out.join(', ')}`);
     assert.equal(most, 1, 'and somewhere he was caught (the check sees a catch)');

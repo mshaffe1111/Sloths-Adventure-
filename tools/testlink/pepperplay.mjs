@@ -2,7 +2,9 @@
  * PEPPER AIR'S PAGE, PLAYED ON THE BUILT PAGE by one thumb of real touch events in real time (ENG-W6LEAF; direct/stickHarness.ts), both ways up:
  *   npx tsx tools/testlink/pepperplay.mjs <out dir> [--only upright] [--who late,child,steady,holds] [--shots 1] [--easy 1] [--turn 20, the phone turned every so many seconds] [--page w91p, the painted one]
  * late: knows the way, sees everything 0.3 s late. child: holds on, lifts its flicks, pulls now and then where it gets no further. holds: once on it, it only holds on to the right, and never pulls. flicks: a flick every half second. steady: never stops: right all the way, up and down again and again.
- * Red if one of them does not get out, or the page throws.
+ * blind2, blind3, blind4: held to the right, a pull every 2, 3, 4 s, never looking: they must NOT get out on Normal.
+ * ordinary1, ordinary0.7, ordinary1.5: on to the right, and a pull wherever it has got no further for about so many seconds (READ-1's hand of 12-28): out, and each low rock costs it two knocks at the most.
+ * Red if one of them does not get out (a blind one: if it does), an ordinary one is knocked a third time at one rock, or the page throws.
  */
 import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 import { PEPPER as T } from '../../src/game/direct/level91.ts';
@@ -15,7 +17,7 @@ await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] }); let bad = 0;
 const G = T.y, HIGH = [...T.steps.map((q) => q[3]), T.basin], g = T.two.gorge;
 /** a place that wants a tree: its soft earth, the ground there, the ground he must get up to, and from where on he is over (level91.ts) */
-const EASY = !!arg('easy', ''), CLIMBS = [[T.gapLow, T.wall - T.gapDeep, T.wall, T.gap[1]], ...(EASY ? [] : [[T.gapULow, T.wall - T.gapDeep, T.wall, T.gapU[1]]]), [T.beds[3], 0, T.wall, T.top[0]], [T.two.low, T.two.up - T.two.deep, T.pillar.up, g[1]], [T.two.bed, T.two.up, T.pillar.up, g[0]], [T.pillar.low, T.pillar.up - T.pillar.deep, T.bed2.up, T.pillar.gorge[1]], [T.pillar.bed, T.pillar.up, T.bed2.up, T.pillar.gorge[0]], [T.bed2.low, T.bed2.up - T.bed2.deep, T.three.up, T.bed2.gorge[1]], [T.four.bed, T.four.up, T.four.wall, T.four.shelf[0]]];
+const EASY = !!arg('easy', ''), CLIMBS = [[T.gapLow, T.wall - T.gapDeep, T.wall, T.gap[1]], ...(EASY ? [] : [[T.gapULow, T.wall - T.gapDeep, T.wall, T.gapU[1]]]), [T.beds[3], 0, T.wall, T.top[0]], [T.two.low, T.two.up - T.two.deep, T.pillar.up, g[1]], [T.two.bed, T.two.up, T.pillar.up, g[0]], [T.four.bed, T.four.up, T.four.wall, T.four.shelf[0]]];
 for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 390]].filter((q) => !arg('only', '') || q[0] === arg('only', ''))) for (const who of arg('who', 'late,child,steady,holds').split(',')) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errs = [];
   page.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
@@ -28,12 +30,14 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
   const up = async () => { if (at) { at = null; dir = 0; await send('touchEnd'); } }, down = async () => { if (!at) { at = [X0, Y0]; dir = 0; await send('touchStart'); } };
   const go = async (dx, dy, ms) => { if (!at) return; const n = Math.max(2, Math.round(ms / 16)), [x, y] = at; for (let i = 1; i <= n; i++) { at = [x + (dx * i) / n, y + (dy * i) / n]; await send('touchMove'); await wait(12); } };
   const steer = async (d) => { await down(); if (d !== dir) { await go((d - dir) * 42, 0, 50); dir = d; } }, pull = async () => { await go(0, 44, 55); await go(0, -44, 100); }, flick = async () => { await down(); await go(4, -76, 80); };
-  const look = () => page.evaluate((third) => { const e = window.__toy.engine(), k = e.pieces.find((q) => q.kind === 'stick'), p = e.player, r = k.run, log = k.log; return { rolls: k.big.some((q) => q.t >= 0 && !q.snug && q.to !== q.from && Math.abs(q.x - p.x) < 400), t: e.gameTime, x: p.x, y: p.y, vy: p.vy, g: p.grounded, on: r.on, has: r.has, air: r.air, trees: k.trees.map((q) => ({ x: q.x, y: q.y, h: q.h, w: q.w })), full: k.air, belly: log.filter((q) => q.what === 'belly').at(-1)?.x ?? 0, sticks: [...(k.row.stands ?? []), ...k.trees].filter((q) => Math.abs(q.y - p.y) < 70).map((q) => q.x), end: k.splash >= 0, won: !!e.exitTotemReached, n: k.log.length, last: k.log.at(-1)?.what, rise: k.log.at(-1)?.n ?? 0, way: k.big[k.row.bellies.findIndex((q) => q.yields !== undefined)], him: k.big[k.row.bellies.findIndex((q) => q.rolls)], third: k.big[k.row.bellies.findIndex((q) => q.comes === third)]?.x ?? 0 }; }, T.third);
+  const look = () => page.evaluate(([third, wall]) => { const e = window.__toy.engine(), k = e.pieces.find((q) => q.kind === 'stick'), p = e.player, r = k.run, log = k.log; return { held: k.holdsHim(), rolls: k.big.some((q) => q.t >= 0 && !q.snug && q.to !== q.from && Math.abs(q.x - p.x) < 400), t: e.gameTime, x: p.x, y: p.y, vy: p.vy, g: p.grounded, on: r.on, has: r.has, air: r.air, trees: k.trees.map((q) => ({ x: q.x, y: q.y, h: q.h, w: q.w })), full: k.air, belly: log.filter((q) => q.what === 'belly').at(-1)?.x ?? 0, sticks: [...(k.row.stands ?? []), ...k.trees].filter((q) => Math.abs(q.y - p.y) < 70).map((q) => q.x), end: k.splash >= 0, won: !!e.exitTotemReached, n: k.log.length, last: k.log.at(-1)?.what, rise: k.log.at(-1)?.n ?? 0, way: k.big[k.row.bellies.findIndex((q) => q.yields !== undefined)], him: k.big[k.row.bellies.findIndex((q) => q.rolls)], third: k.big[k.row.bellies.findIndex((q) => q.comes === third)]?.x ?? 0, little: k.big.filter((_, i) => k.row.bellies[i].rolls && k.row.bellies[i].size < 1), big: k.big[k.row.bellies.findIndex((q) => q.comes === wall)]?.x ?? 0, knocks: k.bumps?.length ?? 0, rock: (k.row.roofs ?? []).some((q) => p.x > q.x0 - 330 && p.x < q.x1 + 30 && p.y > q.y && p.y < q.y + 600) }; }, [T.third, T.under1.comes]);
   // (playwright's own picture sets a turned page back to its first size, unseen: the browser takes it)
   const pic = async (f) => (!+arg('turn', 0) ? page.screenshot({ path: f, type: 'jpeg', quality: 86 }) : fs.writeFileSync(f, Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 86 })).data, 'base64')));
   const shots = arg('shots', '') || arg('tops', '') ? new Set() : null, snap = async (n) => { if (shots && !shots.has(n) && !(+arg('tops', 0) > 1 && s.x < +arg('tops', 0))) { shots.add(n); await pic(path.join(out, `${who}-${n}-${name}.jpg`)); } };
   // (--from 13600,1150 --till 14400: one stretch alone, from a stand on, a whole stick in his hands)
-  const from = arg('from', ''), till = +arg('till', '1e9'); if (from) { const [x, h] = from.split(',').map(Number); await page.evaluate(([x, y, tree, third]) => { const e = window.__toy.engine(), k = e.pieces.find((q) => q.kind === 'stick'); e.player.x = x; e.player.y = y; e.player.vx = e.player.vy = 0; k.run.has = true; k.run.left = k.hots; if (tree) k.grow(tree[0], third, tree[1]); }, [x, G - h - 2, arg('tree', '') ? arg('tree', '').split(',').map(Number) : null, G]); await wait(1500 + 400 * Math.random()); }
+  const from = arg('from', ''), till = +arg('till', '1e9'); if (from) { const [x, h] = from.split(',').map(Number); await page.evaluate(([x, y, tree, third, left, roll]) => { const e = window.__toy.engine(), k = e.pieces.find((q) => q.kind === 'stick'); e.player.x = x; e.player.y = y; e.player.vx = e.player.vy = 0; k.run.has = true; k.run.left = left || k.hots; if (tree) k.grow(tree[0], third, tree[1]); if (roll) k.go(k.big[k.row.bellies.findIndex((q) => q.x === roll[0])], roll[1]); }, [x, G - h - 2, arg('tree', '') ? arg('tree', '').split(',').map(Number) : null, G, +arg('left', '0'), arg('roll', '') ? arg('roll', '').split(',').map(Number) : null]); await wait(1500 + 2600 * Math.random()); }
+  // (seconds in which more of him than his feet is out of the picture, by place)
+  await page.evaluate(() => { const O = (window.__out = {}); let was = performance.now(); const look = () => { requestAnimationFrame(look); const n = performance.now(), e = window.__toy.engine(), p = e?.player, c = e?.camera, dt = Math.min(0.1, (n - was) / 1000); was = n; if (!p || !c) return; if (p.y - 45 > c.y + c.viewportHeight || p.y - 45 < c.y || p.x < c.x || p.x > c.x + c.viewportWidth) { const k = Math.round(p.x / 100) * 100; O[k] = (O[k] ?? 0) + dt; } }; look(); });
   await wait(700); const t0 = Date.now(), seen = []; let s = await look(), far = 0, farAt = Date.now(), beat = Date.now(), seed = 7, was = -1, goal = 0, still = 0, stillAt = Date.now(); const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
   while (!s.won && s.x < till && Date.now() - t0 < +arg('cap', '200') * 1000) {
     // (--turn 20: every so many seconds the phone is turned, the thumb lifted for it)
@@ -51,6 +55,21 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
     if (who === 'holds') { if (s.g && !s.on && !now.on && s.has) { await up(); await wait(40); await steer(1); await flick(); await wait(250); } else await steer(1); await wait(16); continue; }
     // (flicks: right all the way, and a flick about every half second, whatever is under him: the hands of a child who hops everywhere, READ-1)
     if (who === 'flicks') { await steer(1); if (Date.now() - beat > 520) { beat = Date.now(); await up(); await wait(30); await flick(); await steer(1); } await wait(16); continue; }
+    // (blind2, blind3, blind4: right held, a pull every so many seconds, and it never looks; READ-1, 12-28. On Normal it may not get out. Where he stands still a second it lifts and flicks again)
+    if (who.startsWith('blind')) {
+      if (Math.abs(now.x - still) > 1 || !now.g || now.on) { still = now.x; stillAt = Date.now(); }
+      if (Date.now() - stillAt > 1000) { stillAt = Date.now(); await up(); await wait(200); await flick(); }
+      await steer(1); if (Date.now() - beat > 1000 * +who.slice(5)) { beat = Date.now(); await pull(); } await wait(16); continue;
+    }
+    if (who.startsWith('ordinary')) {
+      const secs = 1000 * (+who.slice(8) || 1), away = !now.has && !now.held && now.sticks.filter((x) => Math.abs(x - now.x) < 420).sort((a, b) => Math.abs(a - now.x) - Math.abs(b - now.x))[0];
+      if (Math.abs(now.x - still) > 24 || now.held) { still = now.x; stillAt = Date.now(); goal = secs * (0.85 + 0.3 * rnd()); }
+      await steer(away && away < now.x - 10 ? -1 : 1);
+      if (Date.now() - stillAt > (goal || secs)) { stillAt = Date.now(); goal = secs * (0.85 + 0.3 * rnd()); await pull(); }
+      // (off his stick for a moment: it lifts and flicks again)
+      if (now.g && !now.on && !now.held && now.has) { if (!beat) beat = Date.now(); if (Date.now() - beat > 400) { beat = 0; await up(); await wait(60); await steer(1); await flick(); } } else beat = 0;
+      await wait(16); continue;
+    }
     if (who === 'steady') {
       // (put back, he is told "lift your thumb, then push again", liftAgain.ts)
       if (now.last === 'red' || (stuck && Math.abs(now.x - still) < 1 && Date.now() - stillAt > 3000)) { stillAt = Date.now(); await up(); await wait(250); }
@@ -70,7 +89,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
     if (who === 'child') {
       const near = s.trees.filter((q) => Math.abs(q.x - s.x) < 260 && s.y > q.y - q.h && s.y < q.y + 40).at(-1);
       if (stuck && near && Math.abs(near.x - s.x) > 30) await steer(Math.sign(near.x - s.x)); else await steer(1);
-      if (falls && rnd() < (stuck ? 0.12 : 0.012)) await pull();
+      if (falls && !(s.rock && rnd() < (s.knocks ? 0.99 : 0.85)) && rnd() < (stuck ? 0.12 : 0.012)) await pull();
       if (rnd() < 0.004) { await up(); await wait(200); }
       await wait(16); continue;
     }
@@ -95,16 +114,21 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
     if (s.x > T.gap[0] - 90 && s.x < T.gap[0] && over < T.wall + 60) { await steer(1); await down(); await wait(16); continue; }
     if (!EASY && s.x > T.gapU[0] - 110 && s.x < T.gapU[0] && over > T.wall - 20 && over < T.wall + 60) { await steer(1); await down(); await wait(16); continue; }
     if (s.x > T.roofU[1] + 20 && s.x < T.restU[0] && over > T.wall - 20 && over < T.restU[2]) { const d = s.last === 'belly' && s.vy < 0 ? 99 : T.sleepersU[2][0] - s.x; await steer(Math.abs(d) > 24 ? Math.sign(d) : 0); await wait(16); continue; }
+    // under a low rock: no pull; on the little one till she lies at the wall, and off her over it. Behind the first a big one, and a pull on him
+    const low = [[T.under1, T.pillar.up, 0]].find(([q, u]) => s.x > q.rock[0] - 60 && s.x < q.wall[0] + 4 && over > u - 20 && over < q.wall[2] + 200);
+    if (low) { const [q, u, n] = low, o = s.little[n], there = o.x > q.to - 4, aim = o.t >= 0 ? o.to : o.x, d = over > q.wall[2] - 4 || (there && s.vy < 0 && over > u + 60) ? 99 : aim - s.x; await steer(Math.abs(d) > 22 ? Math.sign(d) : 0); await wait(16); continue; }
+    if (s.x > T.under2.rock[0] - 60 && s.x < T.under2.rock[1] + 20 && over > T.under2.floor[2] - 20 && over < T.under2.floor[2] + 240) { await steer(1); await wait(16); continue; }
+    if (s.x > T.under1.hot[0] - 10 && s.x < T.three.rest[0] && over > T.pillar.up - 20 && over < T.three.up + 40) { const d = s.last === 'belly' && s.vy < 0 && over > T.three.up - 80 ? 99 : s.big - s.x; await steer(Math.abs(d) > 24 ? Math.sign(d) : 0); if (Math.abs(d) < 70) await down(); await wait(16); continue; }
+    if (s.x > T.stepB[0] - 140 && s.x < T.stepB[0] && over > T.restB[2] - 20 && over < T.stepB[2]) { await steer(s.x < T.stepB[0] - 60 || s.vy < -200 ? 1 : 0); await down(); await wait(16); continue; }
     // under the rock: on from an empty one; on the shelf: up from a full one
     if (s.x > T.hotU[0] - 40 && s.x < T.roofU[1] && over > T.wall - 20) { const i = T.sleepersU.findLastIndex((q) => q[0] < s.x + 130), d = i < 0 || s.last === 'paws' ? 99 : T.sleepersU[i][0] - s.x; await steer(Math.abs(d) > 30 ? Math.sign(d) : 0); await wait(16); continue; }
-    if (s.x > T.bed2.top[0] - 10 && s.x < T.bed2.gorge[0] + 20 && over > T.bed2.up - 4 && over < T.three.up + 60) { const d = (s.last === 'belly' && s.vy < 0) || over > T.three.up - 30 ? 99 : T.bed2.sleeper[0] - s.x; await steer(Math.abs(d) > 24 ? Math.sign(d) : 0); await wait(16); continue; }
     if (s.x > T.four.shelf[0] && s.x < T.peak[0] && over > T.four.wall - 4 && over < T.peak[2]) { const d = T.four.sleeper[0] - s.x; await steer(s.last === 'belly' && over > T.peak[2] - 60 ? 1 : Math.abs(d) > 24 ? Math.sign(d) : 0); await wait(16); continue; }
     // he has to be fetched: with him, landing by landing, and at the wall up
     if (s.x > T.one.hot[0] - 20 && s.x < T.two.rest[0] && over > T.one.up - 20 && over < T.two.up + 300) { const there = s.him.x > T.one.to - 4, aim = s.him.t >= 0 ? s.him.to : s.him.x, d = there && !falls ? 99 : aim - s.x; await steer(Math.abs(d) > 24 ? Math.sign(d) : 0); await wait(16); continue; }
     const c = CLIMBS.find((q) => s.x > q[0][0] - 10 && s.x < q[3] && over > q[1] - 20 && over < q[2] + 260);
     if (c) {
-      const foot = G - c[1], tree = s.trees.find((q) => Math.abs(q.y - foot) < 30 && q.x > c[0][0] - 40 && q.x < c[0][1] + 40 && q.h + 232 > c[2] - c[1] - 40), mid = (c[0][0] + c[0][1]) / 2;
-      if (!tree && ((c[0] === T.two.low && over > T.two.up) || (c[0] === T.pillar.low && over > T.pillar.up) || (c[0] === T.bed2.low && over > T.bed2.up))) { await steer(1); await wait(16); continue; }
+      const foot = G - c[1], /* (of two the one he is at: it steered back to the first for good) */ tree = s.trees.filter((q) => Math.abs(q.y - foot) < 30 && q.x > c[0][0] - 40 && q.x < c[0][1] + 40 && q.h + 232 > c[2] - c[1] - 40).sort((u, v) => Math.abs(u.x - s.x) - Math.abs(v.x - s.x))[0], mid = (c[0][0] + c[0][1]) / 2;
+      if (!tree && ((c[0] === T.two.low && over > T.two.up))) { await steer(1); await wait(16); continue; }
       if (!tree) { const d = mid - s.x; await steer(Math.abs(d) > 70 ? Math.sign(d) : 0); if (s.x > c[0][0] + 16 && s.x < c[0][1] - 16) await down(); await wait(16); continue; }
       const out = over > c[2] - 4, above = s.y < foot - tree.h + 6, d = Math.min(tree.x + (s.y < foot - tree.h - 6 ? tree.w / 2 - 24 : 16), c[3] - 24) - s.x;
       await steer(out || (above && !falls) ? 1 : Math.abs(d) > 24 ? Math.sign(d) : 0); if (!out) await down(); await wait(16); continue;
@@ -115,13 +139,17 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
   }
   await up(); await snap('end');
   const log = await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'stick').log.map((l) => l.what)), n = (w) => log.filter((q) => q === w).length;
-  console.log(`${name} ${who}${arg('easy', '') ? ` (Easy, ${await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'stick').hots)} landings a stick)` : ''}: ${s.won || s.x >= till || (await look()).won ? 'OUT' : 'NOT OUT'} in ${((Date.now() - t0) / 1000).toFixed(0)} s, x ${Math.round(s.x)}; ${n('on')} times on it, ${n('lands')} landings, ${n('pull')} pulls, ${n('plants')} planted, ${n('gone')} burnt out, ${n('red')} red${errs.length ? `, PAGE ERRORS ${errs}` : ''}${turns ? `; turned ${turns} times` : ''}`);
+  console.log(`${name} ${who}${arg('easy', '') ? ` (Easy, ${await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'stick').hots)} landings a stick)` : ''}: ${s.won || s.x >= till || (await look()).won ? 'OUT' : 'NOT OUT'} in ${((Date.now() - t0) / 1000).toFixed(0)} s, x ${Math.round(s.x)}; ${n('on')} times on it, ${n('lands')} landings, ${n('pull')} pulls, ${n('plants')} planted, ${n('gone')} burnt out, ${n('red')} red, ${n('knocked')} times his head on a rock${errs.length ? `, PAGE ERRORS ${errs}` : ''}${turns ? `; turned ${turns} times` : ''}`);
   // (where the time went: each place and its seconds, the longest first)
-  const PLACES = [['the stand', T.hot2[0]], ['bellies', T.rest[1]], ['the breathing rock', T.restB[1]], ['the pair', T.restS[1]], ['the field', T.block[1]], ['the wall', T.top[0]], ['the low roof', T.restR[1]], ['the gap', T.hotU[0]], ['under the rock', T.one.hot[0]], ['the one to fetch', T.two.rest[0]], ['the gorge', T.pillar.bed[0]], ['the pillar', T.bed2.top[0]], ['the one on the pillar', T.three.rest[0]], ['the pair on the stairs', T.four.rest[0]], ['the shelf', T.peak[0]], ['the crest', T.steps[3][0]], ['down', T.low[0]], ['the pool', 1e9]];
+  const PLACES = [['the stand', T.step[1]], ['the lesson', T.hot2[0]], ['bellies', T.rest[1]], ['the breathing rock', T.restB[1]], ['the pair', T.restS[1]], ['the field', T.block[1]], ['the wall', T.top[0]], ['the low roof', T.restR[1]], ['the gap', T.hotU[0]], ['under the rock', T.one.hot[0]], ['the one to fetch', T.two.rest[0]], ['the gorge', T.pillar.top[0]], ['the low rock', T.under1.wall[1]], ['the high wall', T.three.rest[0]], ['the pair on the stairs', T.four.rest[0]], ['the shelf', T.peak[0]], ['the crest', T.under2.floor[0]], ['the last rock', T.steps[3][0]], ['down', T.low[0]], ['the pool', 1e9]];
   const spent = await page.evaluate((P) => { const out = {}; let was = 0; for (const l of window.__toy.engine().pieces.find((q) => q.kind === 'stick').log) { const k = P.find((q) => l.x < q[1])[0]; out[k] = (out[k] ?? 0) + l.t - was; was = l.t; } return Object.entries(out).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => `${k} ${v.toFixed(0)}`).join(', '); }, PLACES);
   console.log(`   longest (s): ${spent}`);
+  console.log(`   out of the picture: ${await page.evaluate(() => { const O = window.__out, all = Object.values(O).reduce((a, b) => a + b, 0); return `${all.toFixed(1)} s${all ? ` (${Object.entries(O).filter(([, v]) => v > 0.15).map(([k, v]) => `${k}: ${v.toFixed(1)}`).join(', ')})` : ''}`; })}`);
+  console.log(`   the word came ${await page.evaluate(() => { const k = window.__toy.engine().pieces.find((q) => q.kind === 'stick'); return `${k.said.length} times: ${k.said.map((q) => `${Math.round(q.x)} at ${q.t.toFixed(0)} s`).join(', ')}`; })}`);
   if (arg('log', '')) console.log(await page.evaluate((all) => window.__toy.engine().pieces.find((q) => q.kind === 'stick').log.filter((l, i, a) => l.what !== 'throws' && l.what !== 'deep' && (all || i > a.length - 60 || ['red', 'gone', 'plants'].includes(l.what))).map((l) => `${l.t.toFixed(1)}${l.what}@${Math.round(l.x)},${Math.round(l.y)}:${l.n ?? ''}`).join(' '), arg('log', '') === 'all'));
-  if (errs.length || !(s.won || s.x >= till || (await look()).won)) bad++;
+  const knocks = await page.evaluate(() => window.__toy.engine().pieces.find((q) => q.kind === 'stick').bumps.filter((b) => b.sends).map((b) => Math.round(b.x))), most = Math.max(0, ...[T.under1, T.under2].map((u) => knocks.filter((x) => x > u.rock[0] - 60 && x < u.rock[1] + 90).length));
+  if (who.startsWith('ordinary')) { console.log(`   knocked at: ${knocks.join(', ') || 'nothing'}; at one low rock ${most} at the most`); if (most > 2) bad++; }
+  { const got = s.won || s.x >= till || (await look()).won; if (errs.length || (who.startsWith('blind') && !EASY ? got : !got)) bad++; }
   await ctx.close();
 }
 await browser.close(); srv.close(); process.exit(bad ? 1 : 0);

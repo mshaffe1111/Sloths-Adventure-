@@ -187,7 +187,7 @@ export interface GeneratedStage {
   /** THE RUNE ONLY HE CAN BREAK (golemFight.ts; pieces/golemPiece.ts; direct/lay.ts Beat.fight; DIRECT-65), beside `copies` */
   fight?: import('./golemFight.ts').FightRow;
   /** the stage is one room: the view never leaves it sideways (cameraFollow.ts roomXRange; direct/lay.ts DirectLayout.room) */
-  room?: { x0: number; x1: number; /** sideways the view is this tall (px; unset: the usual): a narrow tower fills more of it (ENG-W5D) */ land?: number; /** its way out at the right: past it the view goes on with him (cameraFollow.ts RoomOut; ENG-W5D) */ out?: import('./cameraFollow.ts').RoomOut; in?: import('./cameraFollow.ts').RoomIn; roams?: true };
+  room?: { x0: number; x1: number; /** sideways the view is this tall (px; unset: the usual): a narrow tower fills more of it (ENG-W5D) */ land?: number; /** its way out at the right: past it the view goes on with him (cameraFollow.ts RoomOut; ENG-W5D) */ out?: import('./cameraFollow.ts').RoomOut; in?: import('./cameraFollow.ts').RoomIn; /** the picture may go so much further to the left (a balcony: ENG-W5G) */ far?: number; roams?: true };
   /** THE HALLS HE DUG (dugHall.ts; pieces/dugHallPiece.ts; direct/lay.ts Beat.dug; ENG-W6LIGHTS): he holds any side of any square of it */
   dug?: import('./dugHall.ts').DugHall[];
   /** drawn lean (direct/lay.ts DirectLayout.lean, lean.ts; ENG-LIGHT) */
@@ -258,6 +258,8 @@ export interface GeneratedStage {
   coolPlaces?: import('./heatGround.ts').CoolRow[];
   /** the coat of wet mud, and who wants it (mudCoat.ts; pieces/coatPiece.ts) */
   coat?: import('./mudCoat.ts').CoatLaid;
+  /** a shaft of thin crusts with heat under them (riseHeat.ts, ENG-W5G; pieces/risePiece.ts) */
+  rises?: import('./pieces/risePiece.ts').RiseLaid[];
   /** the floors a miss costs a heart on (missFall.ts, ENG-W6LEAF; pieces/missFallPiece.ts) */
   missFloors?: import('./missFall.ts').MissFloorRow[];
   /** the small stone birds, each asleep on its petal (stoneBird.ts, ENG-W6LEAF; pieces/stoneBirdPiece.ts) */

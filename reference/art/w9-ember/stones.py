@@ -1,6 +1,7 @@
 """9-4's STONES TO HOP (ENG-W9FIRE, 12-27), $0: cut as ART-W6 cut the doorstep (ember.py, THE DOORSTEP) out of World 9's own black stone: a pale upper face and an ink line, so that they are seen before the red.
   block-110         whole: under the wicks, where only high ones fly
-  back-/front-<w>   A TABLE OF STONE, where low ones roll: a capstone on legs, and the coal goes through under it, seen, before the far legs and behind the near ones (the lead, 12-27: nothing burns in the middle of a rock)
+  table-<w>         A TABLE OF STONE, where low ones roll: a capstone on legs, and the coal goes through under it, seen, before the far legs and behind the near ones (the lead, 12-27: nothing burns in the middle of a rock).
+                    LEGS on the screen: the outline of each near leg, ink and all, x from the table's left side and y up from the road (roadStones.ts): a coal is not drawn where one stands
 python3 stones.py <repo> <out>  (needs ../w9-pepper/wood.py)   -> w9-stones.webp, and its table on the screen. 3 dots a px of the world; in each picture the top he stands on is y 8, the ground y 68, its sides 6 px in"""
 import sys, os, json; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../w9-pepper'))
 from wood import *
@@ -18,7 +19,7 @@ def whole(w):
     P.lay(INK9, P.line(fr + fr[:1], 2.0)); P.lay(INK9, P.line(q + q[:1], 1.8)); return P.small()
 def leg(P, x0, x1, top, n, lit, seed, foot=F):
     r = np.random.default_rng(seed); j = lambda k: float(r.uniform(-k, k)); m = (x0 + x1) / 2; fr = [(x0 + 1, top), (x1 - 1, top), (x1 - 1.6 + j(1), top + 16), (x1 + 1.5, foot - 4), (x1 - 2, foot), (x0 + 2, foot), (x0 - 1.5, foot - 5), (x0 + 1.4 + j(1), top + 18)]
-    body(P, fr, n, lit); P.on(np.array((96, 90, 98.)) * lit * 1.3, P.poly([(x0 + 1, top), (m - 1, top), (m - 2, foot), (x0 + 2, foot)], 1.) * .55); P.on(INK9, P.line([(m - 1, top + 8), (m + 2, top + 17), (m, top + 25)], .9) * .8); P.lay(INK9, P.line(fr + fr[:1], 1.9))
+    body(P, fr, n, lit); P.on(np.array((96, 90, 98.)) * lit * 1.3, P.poly([(x0 + 1, top), (m - 1, top), (m - 2, foot), (x0 + 2, foot)], 1.) * .55); P.on(INK9, P.line([(m - 1, top + 8), (m + 2, top + 17), (m, top + 25)], .9) * .8); P.lay(INK9, P.line(fr + fr[:1], 1.9)); return fr
 def wide(w): return 11. if w < 80 else 13. if w < 110 else 16.
 def back(w):
     P = Pic(w + 12, H + 16); r = np.random.default_rng(w + 7); n = noise(P, 2.4, w + 7); a, b = A, A + w; L = wide(w); under = T + CAP
@@ -30,13 +31,15 @@ def back(w):
     P.on((30, 24, 30), np.clip((P.y - T - CAP + 5) / 5, 0, 1) * P.poly(cap) * .5); q = lid(P, a, b, n)
     for c in ([(a + w * .33, T), (a + w * .36, T + 7), (a + w * .32, T + 13)], [(b - w * .2, T + CAP - 2), (b - w * .17, T + 9), (b - w * .22, T + 4)]): P.on(INK9, P.line(c, 1.) * .9)
     P.lay(INK9, P.line(cap + cap[:1], 2.0)); P.lay(INK9, P.line(q + q[:1], 1.8)); return P.small()
+LEGS = {}
+def grown(fr, d=1.): m = sum(x for x, _ in fr) / len(fr); return [[round(x + (d if x > m else -d) - A, 1), round(F - 3 - y, 1)] for x, y in fr]
 def front(w):
-    P = Pic(w + 12, H + 16); n = noise(P, 2.4, w + 13); a, b = A, A + w; L = wide(w); leg(P, a + 1.5, a + 1.5 + L, T + CAP - 1.5, n, 1., w + 21); leg(P, b - 1.5 - L, b - 1.5, T + CAP - 1.5, n, .86, w + 22); return P.small()
+    P = Pic(w + 12, H + 16); n = noise(P, 2.4, w + 13); a, b = A, A + w; L = wide(w); LEGS[w] = [grown(leg(P, a + 1.5, a + 1.5 + L, T + CAP - 1.5, n, 1., w + 21)), grown(leg(P, b - 1.5 - L, b - 1.5, T + CAP - 1.5, n, .86, w + 22))]; return P.small()
 ims = {'block-110': whole(110)}
-for w in OPEN: ims[f'back-{w}'], ims[f'front-{w}'] = back(w), front(w)
-W = 1290; x = y = 0; h = 228; at = {}; spots = []
+for w in OPEN: ims[f'table-{w}'] = Image.alpha_composite(back(w).convert('RGBA'), front(w).convert('RGBA'))
+W = 900; x = y = 0; h = 228; at = {}; spots = []
 for k, i in ims.items():
     if x + i.width > W: x, y = 0, y + h + 6
     at[k] = [x, y, i.width, i.height]; x += i.width + 6
 O = Image.new('RGBA', (W, y + h), (0, 0, 0, 0)); [O.paste(i, (at[k][0], at[k][1])) for k, i in ims.items()]
-O.save(out + '/w9-stones.webp', quality=88, method=6); O.save(out + '/w9-stones.png'); print(O.size, os.path.getsize(out + '/w9-stones.webp')); print(json.dumps(at))
+O.save(out + '/w9-stones.webp', quality=88, method=6); O.save(out + '/w9-stones.png'); print(O.size, os.path.getsize(out + '/w9-stones.webp')); print(json.dumps(at)); print(json.dumps(LEGS))

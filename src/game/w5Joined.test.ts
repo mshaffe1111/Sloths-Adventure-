@@ -9,6 +9,7 @@ import { chairToy } from './direct/chairsToy.ts';
 import { CHAIR_TOY } from './direct/chairsHarness.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
 import { PIECE_KINDS } from './pieces/index.ts';
+import { RealPlay } from './realPlay.ts';
 
 const LOW = 1100, HIGH = 880, THIN = 24;
 /** the feast's blocks on a thin upper floor (700..3900) over a lower road */
@@ -147,4 +148,9 @@ test('every piece is on the list of pieces once, and no two have one name (World
   // ('moth' is one thing in two makings, mothPiece.ts for one moth, oneMothPiece.ts for a level of them: each starts only where the other does not)
   const names = new Map<string, number>(); for (const k of PIECE_KINDS) names.set(k.id, (names.get(k.id) ?? 0) + 1);
   assert.deepEqual([...names].filter(([id, n]) => n > (id === 'moth' ? 2 : 1)).map(([id]) => id), []);
+});
+test('9-3: the engine tells the glass that an ember comes at him, and when he is on no branch says nothing (a join put the line behind a comment, and types and 186 test files were green: REL-52, 12-28)', () => {
+  const r = new RealPlay('9-3', 1), e = r.e as unknown as { input: { branchHot: boolean; branchComes: boolean; branchSide: unknown }; lives: number }; let hot = 0, comes = 0, loose = 0;
+  for (let i = 0; i < 30 * 40; i++) { e.lives = 3; r.p.hp = 5; r.frame({ right: i % 90 < 60 }); hot += +e.input.branchHot; comes += +e.input.branchComes; loose += +(e.input.branchHot && !e.input.branchSide); }
+  assert.ok(hot > 10 && comes >= hot, `said in ${hot} and ${comes} of 1200 steps`); assert.equal(loose, 0);
 });

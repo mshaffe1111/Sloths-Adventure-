@@ -1,0 +1,94 @@
+upright  right 26 px in 0.12 s, lifted        500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  82  answers  112 /  139   up again   67
+upright  right 30 px in 0.12 s, lifted        500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  67  answers  113 /  116   up again   67
+upright  right 40 px in 0.12 s, lifted        500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  54  answers   81 /   83   up again   37
+upright  right 40 px in 0.2 s, lifted         500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  86  answers  113 /  116   up again   67
+upright  right 40 px, held 0.4 s              500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  53  answers   79 /   81   up again  133
+upright  right 60 px in 0.12 s, lifted        500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  41  answers   80 /   84   up again   38
+upright  right 60 px, held 0.1 s              500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  40  answers   81 /   86   up again   39
+upright  right 60 px in 0.3 s                 500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  85  answers  115 /  134   up again   67
+upright  right 60 px in 0.5 s                 500:ok   300:ok   200:ok   150:ok   100:ok    14 px at 139  answers  181 /  187   up again  133
+upright  left 26 px in 0.12 s, lifted         500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  93  answers  145 /  148   up again  100
+upright  left 40 px in 0.12 s, lifted         500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  54  answers  114 /  116   up again   67
+upright  left 40 px, held 0.2 s               500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  54  answers  105 /  113   up again   69
+upright  left 60 px in 0.12 s, lifted         500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  41  answers   81 /  103   up again   64
+upright  second thumb 26 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  66  answers  113 /  130   up again   34
+upright  second thumb 40 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  54  answers  112 /  116   up again   33
+upright  second thumb 60 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  41  answers   83 /  107   up again   34
+upright  second thumb 90 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  27  answers   79 /   88   up again   34
+upright  steering thumb itself 40 px          500:ok   300:ok   200:ok   150:ok   100:ok    14 px at   -  answers  101 /  106   up again   38   RED
+upright  hop: right 40 px up in 0.12 s        500:ok   300:ok   200:ok   150:ok   100:HIT   14 px at  54  answers  123 /  149   up again  301
+upright  hop: second thumb 40 px up           500:ok   300:ok   200:ok   150:HIT  100:HIT   14 px at  54  answers  177 /  186   up again  334
+sideways right 26 px in 0.12 s, lifted        500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  84  answers  142 /  148   up again  100
+sideways right 30 px in 0.12 s, lifted        500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  67  answers  112 /  115   up again   70
+sideways right 40 px in 0.12 s, lifted        500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  54  answers  114 /  115   up again   67
+sideways right 40 px in 0.2 s, lifted         500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  85  answers  146 /  148   up again  103
+sideways right 40 px, held 0.4 s              500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  53  answers  113 /  115   up again  168
+sideways right 60 px in 0.12 s, lifted        500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  40  answers   80 /  106   up again   67
+sideways right 60 px, held 0.1 s              500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  42  answers   84 /  104   up again   67
+sideways right 60 px in 0.3 s                 500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  86  answers  146 /  148   up again  100
+sideways right 60 px in 0.5 s                 500:ok   300:ok   200:ok   150:ok   100:ok    14 px at 138  answers  181 /  184   up again  136
+sideways left 26 px in 0.12 s, lifted         500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  93  answers  146 /  147   up again  100
+sideways left 40 px in 0.12 s, lifted         500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  53  answers  111 /  117   up again   67
+sideways left 40 px, held 0.2 s               500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  57  answers  104 /  116   up again   67
+sideways left 60 px in 0.12 s, lifted         500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  41  answers   90 /  106   up again   66
+sideways second thumb 26 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  67  answers  111 /  135   up again   37
+sideways second thumb 40 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  53  answers  109 /  115   up again   34
+sideways second thumb 60 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  41  answers  101 /  104   up again   34
+sideways second thumb 90 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  26  answers   77 /   82   up again   33
+sideways steering thumb itself 40 px          500:ok   300:ok   200:ok   150:ok   100:ok    14 px at   -  answers   94 /  103   up again   34
+sideways hop: right 40 px up in 0.12 s        500:ok   300:ok   200:ok   150:1/2  100:HIT   14 px at  54  answers  141 /  156   up again  234
+sideways hop: second thumb 40 px up           500:ok   300:ok   200:ok   150:1/2  100:HIT   14 px at  53  answers  180 /  185   up again  367
+upright  Easy right 26 px in 0.12 s, lifted        500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  92  answers  145 /  148   up again  100
+upright  Easy right 30 px in 0.12 s, lifted        500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  68  answers  116 /  117   up again   67
+upright  Easy right 40 px in 0.12 s, lifted        500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  54  answers  109 /  110   up again   68
+upright  Easy right 40 px in 0.2 s, lifted         500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  85  answers  148 /  148   up again  100
+upright  Easy right 40 px, held 0.4 s              500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  53  answers  115 /  116   up again  167
+upright  Easy right 60 px in 0.12 s, lifted        500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  41  answers   81 /   83   up again   34
+upright  Easy right 60 px, held 0.1 s              500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  40  answers   82 /   83   up again   34
+upright  Easy right 60 px in 0.3 s                 500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  85  answers  149 /  151   up again  100
+upright  Easy right 60 px in 0.5 s                 500:ok   300:ok   200:ok   150:ok   100:ok    14 px at 139  answers  181 /  182   up again  133
+upright  Easy left 26 px in 0.12 s, lifted         500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  81  answers  116 /  149   up again   67
+upright  Easy left 40 px in 0.12 s, lifted         500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  53  answers  115 /  117   up again   66
+upright  Easy left 40 px, held 0.2 s               500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  54  answers  116 /  118   up again   66
+upright  Easy left 60 px in 0.12 s, lifted         500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  41  answers   84 /  102   up again   34
+upright  Easy lay 0.7 s, then 44 px in 0.03 s      500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  21  answers   76 /   77   up again   34
+upright  Easy lay 0.7 s, then 44 px in 0.35 s      500:ok   300:ok   200:ok   150:HIT  100:HIT   14 px at 136  answers  197 /  345   up again   33   no answer 1 of 5
+upright  Easy left, lay 0.7 s, 44 px in 0.03 s     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  17  answers   73 /   80   up again   34
+upright  Easy second thumb 26 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  66  answers  107 /  111   up again   34
+upright  Easy second thumb 40 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  54  answers  111 /  112   up again   33
+upright  Easy second thumb 60 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  41  answers   98 /  103   up again   34
+upright  Easy second thumb 90 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  27  answers   72 /   79   up again   34
+upright  Easy steering thumb itself 40 px          500:ok   300:ok   200:ok   150:ok   100:ok    14 px at   -  answers   87 /  106   up again   33
+upright  Easy hop: right 40 px up in 0.12 s        500:ok   300:ok   200:ok   150:HIT  100:HIT   14 px at  52  answers  142 /  151   up again  234
+upright  Easy hop: second thumb 40 px up           500:ok   300:ok   200:ok   150:HIT  100:HIT   14 px at  53  answers  167 /  170   up again  333
+sideways Easy right 26 px in 0.12 s, lifted        500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  81  answers  124 /  137   up again   67
+sideways Easy right 30 px in 0.12 s, lifted        500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  78  answers  116 /  136   up again  100
+sideways Easy right 40 px in 0.12 s, lifted        500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  54  answers  100 /  114   up again   66
+sideways Easy right 40 px in 0.2 s, lifted         500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  86  answers  136 /  147   up again  101
+sideways Easy right 40 px, held 0.4 s              500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  54  answers  112 /  119   up again  167
+sideways Easy right 60 px in 0.12 s, lifted        500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  40  answers   89 /  107   up again   33
+sideways Easy right 60 px, held 0.1 s              500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  40  answers   80 /   95   up again   34
+sideways Easy right 60 px in 0.3 s                 500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  85  answers  143 /  147   up again  102
+sideways Easy right 60 px in 0.5 s                 500:ok   300:ok   200:HIT  150:ok   100:ok    14 px at 139  answers  192 /  441   up again  200   RED
+sideways Easy left 26 px in 0.12 s, lifted         500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  82  answers  144 /  146   up again  100
+sideways Easy left 40 px in 0.12 s, lifted         500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  54  answers  112 /  114   up again   67
+sideways Easy left 40 px, held 0.2 s               500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  54  answers  114 /  118   up again   67
+sideways Easy left 60 px in 0.12 s, lifted         500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  40  answers   79 /   81   up again   34
+sideways Easy lay 0.7 s, then 44 px in 0.03 s      500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  16  answers   79 /   79   up again   34
+sideways Easy lay 0.7 s, then 44 px in 0.35 s      500:ok   300:ok   200:ok   150:HIT  100:HIT   14 px at 128  answers  194 /  355   up again   33   no answer 1 of 5
+sideways Easy left, lay 0.7 s, 44 px in 0.03 s     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  17  answers   77 /   78   up again   33
+sideways Easy second thumb 26 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  66  answers  113 /  114   up again   33
+sideways Easy second thumb 40 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  54  answers  112 /  114   up again   33
+sideways Easy second thumb 60 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  41  answers   80 /   82   up again   33
+sideways Easy second thumb 90 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  26  answers   80 /   81   up again   33
+sideways Easy steering thumb itself 40 px          500:ok   300:ok   200:ok   150:ok   100:ok    14 px at   -  answers   86 /  101   up again   33
+sideways Easy hop: right 40 px up in 0.12 s        500:ok   300:ok   200:ok   150:HIT  100:HIT   14 px at  54  answers  145 /  150   up again  234
+sideways Easy hop: second thumb 40 px up           500:ok   300:ok   200:ok   150:HIT  100:HIT   14 px at  53  answers  179 /  179   up again  367
+(final build) upright  lay 0.7 s, then 44 px in 0.03 s      500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  17  answers   45 /   65   up again   33
+(final build) upright  lay 0.7 s, then 44 px in 0.35 s      500:ok   300:ok   200:ok   150:HIT  100:HIT   14 px at 128  answers  179 /  346   up again   34   no answer 2 of 10
+(final build) upright  left, lay 0.7 s, 44 px in 0.03 s     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  17  answers   79 /   80   up again   33
+(final build) sideways lay 0.7 s, then 44 px in 0.03 s      500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  17  answers   44 /   55   up again   33
+(final build) sideways lay 0.7 s, then 44 px in 0.35 s      500:ok   300:ok   200:ok   150:HIT  100:HIT   14 px at 128  answers  176 /  341   up again   34   no answer 2 of 10
+(final build) sideways left, lay 0.7 s, 44 px in 0.03 s     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  17  answers   77 /   79   up again   34
+(final build) upright  second thumb 26 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  67  answers  100 /  132   up again   33
+(final build) upright  second thumb 40 px, first steers     500:ok   300:ok   200:ok   150:ok   100:ok    14 px at  54  answers  101 /  101   up again   34
