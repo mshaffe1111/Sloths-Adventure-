@@ -1,0 +1,26 @@
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright'); const [,, dist, out] = process.argv;
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webm': 'audio/webm' };
+const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': T[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+await new Promise((r) => srv.listen(0, '127.0.0.1', r)); fs.mkdirSync(out, { recursive: true });
+const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+for (const [n, W, H] of [['upright', 390, 844], ['sideways', 844, 390]]) {
+  const p = await (await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })).newPage(); p.on('pageerror', (e) => console.log('ERR', e.message));
+  await p.goto(`http://127.0.0.1:${srv.address().port}/`); await p.waitForFunction(() => window.__toy?.engine?.()?.pieces?.length); await p.waitForTimeout(900);
+  const put = (i, m) => p.evaluate(([i, m]) => { const e = window.__toy.engine(), q = e.pieces.find((z) => z.kind === 'bentTree'), r = q.rows[i]; if (q.state !== 'off') q.shut(e.pieceHost); Object.assign(e.player, { x: r.x, y: r.floor, vx: 0, vy: 0, grounded: true }); q.at = r; q.misses = m; }, [i, m]);
+  const shot = (k) => p.screenshot({ path: `${out}/${n}-${k}.jpg`, type: 'jpeg', quality: 84 });
+  const when = (f) => p.waitForFunction(f, null, { timeout: 15000, polling: 16 });
+  const Q = `window.__toy.engine().pieces.find((z) => z.kind === 'bentTree')`;
+  const w = (c) => p.waitForFunction(c, null, { timeout: 15000, polling: 16 });
+  const pick = async (name) => { await p.locator('.ft-chip').tap(); await p.getByRole('button', { name, exact: true }).tap(); await p.waitForTimeout(900); };
+  let i = 0;
+  await pick('The still tree'); await put(0, 0);
+  for (const c of [`${Q}.tea > 0.7`, `${Q}.tea > 1.5`, `${Q}.tea > 2.1`, `${Q}.tea > 3.6`]) { await w(c); await shot('c' + String(i++)); }
+  await p.evaluate(() => { const q = window.__toy.engine().pieces.find((z) => z.kind === 'bentTree'); q.thumb.down(1, 200, 300, 0); q.thumb.move(1, 118, 300); }); await p.waitForTimeout(200); await p.evaluate(() => { window.__toy.engine().pieces.find((z) => z.kind === 'bentTree').thumb.up(1, 900); });
+  for (const c of [`${Q}.state === 'flies' && ${Q}.t > 0.45`, `${Q}.blownT > 0.4`]) { await w(c); await shot('c' + String(i++)); }
+  await pick('Three old trees'); await put(1, 0); await p.waitForTimeout(1500); await w(`${Q}.wind > 0.9`); await shot('c' + String(i++));
+  await pick('Up the mountain'); await put(3, 0); await p.waitForTimeout(2200); await w(`${Q}.wind > 0.9`); await shot('c' + String(i++));
+  console.log(n, await p.evaluate(() => { const e = window.__toy.engine(), k = innerWidth / e.camera.viewportWidth, q = e.pieces.find((z) => z.kind === 'bentTree'); return `tree 4: zoom ${k.toFixed(3)}, he ${(84 * k).toFixed(0)} px, feet at ${Math.round((e.player.y - e.camera.y) * k)}, foot ${Math.round((q.at.floor - e.camera.y) * k)}, next ledge ${Math.round((q.rows[4].floor - e.camera.y) * k)} of ${innerHeight}`; }));
+  await p.context().close();
+}
+await b.close(); srv.close(); console.log('ok');

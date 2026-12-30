@@ -13,6 +13,7 @@ import {
 import { lookFor, type Look } from './scenery.ts';
 import { getSoil, capTransform } from './soil.ts';
 import { isRich } from './rainforest.ts';
+import { isBarren } from './groundPaint.ts';
 import { paintDecorAt } from './envKit.ts';
 import { isClearNight } from './clearNight.ts'; // [ENG-W5F]
 import { growsNow } from './grows.ts';
@@ -33,6 +34,7 @@ import { drawSilkStrand } from './w5Look.ts';
 import { drawStep, drawPillar } from './columnArt.ts';
 import { drawBadWater, setBadWaterWorld } from './badWaterArt.ts';
 import { drawPitWater } from './stageArt.ts';
+import { farView } from './farView.ts';
 
 /** worlds painted with the new baked ground (grown world by world) */
 let curWorld = 1;
@@ -368,8 +370,13 @@ interface DecorPlan {
   items: { x: number; d: number }[];
 }
 const decorPlans = new WeakMap<Platform, DecorPlan>();
+/** from far off (farView.ts): what grows on a floor in one picture, at half its size, with so much room round it (px) */
+const FAR_PIC = { scale: 0.5, side: 60, up: 150, down: 30 } as const, farPics = new WeakMap<Platform, HTMLCanvasElement>();
 
-function topDecor(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG, time = 0) {
+function topDecor(view: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG, time = 0) {
+  let ctx = view;
+  const had = farView.on ? farPics.get(p) : undefined, far = farView.on && !had ? document.createElement('canvas') : null, put = (pic: HTMLCanvasElement) => view.drawImage(pic, p.x - FAR_PIC.side, p.y - FAR_PIC.up, p.width + 2 * FAR_PIC.side, FAR_PIC.up + FAR_PIC.down);
+  if (far) { far.width = Math.ceil((p.width + 2 * FAR_PIC.side) * FAR_PIC.scale); far.height = Math.ceil((FAR_PIC.up + FAR_PIC.down) * FAR_PIC.scale); const g = far.getContext('2d'); if (g) { ctx = g; g.scale(FAR_PIC.scale, FAR_PIC.scale); g.translate(FAR_PIC.side - p.x, FAR_PIC.up - p.y); farPics.set(p, far); } }
   if (growsNow()?.length === 0) return; // (nothing grows in this level: grows.ts)
   const capT = tone(look.ground.cap);
   const isGround = p.height >= 50;
@@ -393,14 +400,17 @@ function topDecor(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG
     // (a ledge above or below the view: nothing it grows can show; 400 covers the tallest plant, 40 what hangs over its lip. A tall
     // stage drew every ledge's ferns, up to 1000 path fills a frame in 2-6, PERF-B 2026-10-30)
     if (p.y + 40 < curT || p.y - 400 > curB) {
+      if (far) farPics.delete(p);
       r.seek((entry + plan.total) | 0);
       return;
     }
+    if (had) { put(had); r.seek((entry + plan.total) | 0); return; }
     for (const it of plan.items) {
-      if (it.x < curL - 150 || it.x > curR + 150) continue;
+      if (!far && (it.x < curL - 150 || it.x > curR + 150)) continue;
       r.seek((entry + it.d) | 0);
       draw(it.x);
     }
+    if (far) put(far);
     r.seek((entry + plan.total) | 0);
     return;
   }
@@ -409,11 +419,13 @@ function topDecor(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG
     if (entry !== undefined) items.push({ x, d: ((r.state!() - entry) | 0) });
     draw(x);
   }
+  if (far) put(far);
   if (entry !== undefined && r.seek) decorPlans.set(p, { x: p.x, w: p.width, entry, total: (r.state!() - entry) | 0, items });
 }
 
 function topItem(ctx: CanvasRenderingContext2D, p: Platform, look: Look, r: RNG, px: number, capT: Tone) {
   {
+    if (isBarren(px, p.y)) return; // (nothing grows on hot ground, World 9)
     if (isClearNight()) return; // [ENG-W5F]
     if (paintDecorAt(ctx, curWorld, look, px, p.y, r, p) || growsNow()) return; // (a level that names what grows grows nothing else)
     const roll = r();

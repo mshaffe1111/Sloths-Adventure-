@@ -20,6 +20,31 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.31',
+    date: '2026-12-30',
+    title: 'Full hands',
+    items: [
+      'Four more new stages in World 9! 9-5, 9-6, 9-7 and 9-9 are all new.',
+      '9-5: red turns black, black turns red. Up the tower, over the lava!',
+      '9-6: hot ground, hot animals, and one coat of mud. Everybody gets some!',
+      '9-7: the tree bends, the mountain breathes out... and I fly!',
+      '9-9: two hands, three things, and a door that wants all three.',
+      'My creature book knows 34 new faces, and How to Play has eight new pages.',
+    ],
+  },
+  {
+    version: '0.10.30',
+    date: '2026-12-30',
+    title: 'Hot feet',
+    items: [
+      'Five new stages in World 9! 9-1, 9-2, 9-3, 9-4 and 9-8 are all new.',
+      '9-1: hot, hot, HOT! I bounce on my stick from shade to shade.',
+      '9-2: every hole lets the heat in! 9-3: over the fire, or under it?',
+      '9-4: low one, hop! High one, duck! 9-8: somebody does just what I did...',
+      'I don\'t slip into the side of a rock any more when I land on its edge.',
+    ],
+  },
+  {
     version: '0.10.29',
     date: '2026-12-27',
     title: 'Almost morning',

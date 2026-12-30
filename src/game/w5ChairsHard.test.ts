@@ -15,13 +15,14 @@ import type { RealPlay } from './realPlay.ts';
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
 const { firstTimer } = await import('../../tools/inspect/firsttimer.ts');
 const chair = (sim: RealPlay, s = 0) => w5Of(sim).chairs.view[s].st.chairs[0];
-const hearts = (sim: RealPlay) => { return [sim.p.hp, (sim.e as unknown as { lives: number }).lives]; };
+/** (his hearts are `hp`, and a life lost is `died`: `lives` never moves in a headless play. The play must be off its shield, or no hit counts) */
+const hearts = (sim: RealPlay) => { assert.ok(!sim.safe, 'off its shield'); return [sim.p.hp, sim.died]; };
 type Pad = Parameters<RealPlay['frame']>[0];
 
 // ───────────────────────────── carry ─────────────────────────────
 /** he dawdles at x (after `late` s, so every phase of the beat comes up) till a chair sits him, then does `free` till he stands again */
 function sitAndFree(lay: (s: Setting) => DirectLayout, s: Setting, x: number, late: number, free: (i: number) => Pad) {
-  const sim = chairToy(H.CARRY_TOY, lay, s), was = hearts(sim);
+  const sim = chairToy(H.CARRY_TOY, lay, s); sim.safe = false; const was = hearts(sim);
   sim.stand(x - 40, 900);
   for (let i = 0; i < late; i++) sim.frame();
   while (sim.p.x < x) sim.frame({ right: true });
@@ -95,7 +96,7 @@ for (const s of ['normal', 'easy'] as const) {
     // (come up over the edge at every speed and height a jump may have there)
     let n = 0, wood = 0;
     for (const dy of [-60, -36, -20, 0, 14]) for (const dx of [-30, -10, 10, 30]) for (const vy of [0, 120, 260]) {
-      const sim = chairToy(H.LIP_TOY, H.lipToyLayout, s), was = String(hearts(sim));
+      const sim = chairToy(H.LIP_TOY, H.lipToyLayout, s); sim.safe = false; const was = String(hearts(sim));
       sim.stand(FACE - 60, 1100);
       sim.frame({ left: true });
       for (let i = 0; i < 30 * 14 && lipGap(lipOf(sim).row, lipOf(sim).st.chairs[0]) > 0.5; i++) sim.frame();

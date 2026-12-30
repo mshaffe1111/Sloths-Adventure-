@@ -44,11 +44,12 @@ export class Fires {
     this.hurt = null;
     this.sparks.step(dt);
     const him = this.body(host), p = host.player;
+    const side = p.hanging ? -1 : p.grounded ? 1 : 0; if (side && this.side && side !== this.side) { this.turnsAt = [this.turnsAt[1], this.turnsAt[2], host.t]; if (this.soonest(this.side, host) === Infinity && this.soonest(side, host) < FIRE.keeps) this.wrongAt = host.t; for (const q of this.list) if (q.spec.side === this.side && !q.past && (p.x - q.x) * Math.sign(q.vx) > 0) q.answered = true; } if (side) this.side = side;
     // (spared: he blinks, and they go through where he is)
     this.calm = Math.max(0, this.calm - dt); if (this.calm > 0) p.invincibleTimer = Math.max(p.invincibleTimer, this.calm);
     for (const q of this.list) {
       // (he is going round his branch: none has him till he is there. And one that reaches him while his press is on its way waits for it a moment)
-      const near = q.phase === 'fly' && !q.hit && !q.past && !q.spec.leaps && this.calm <= 0, turns = !!host.turning, pulls = p.clawStill === undefined && !!host.pulling, saved = turns || (!!q.pulls && (q.spec.kind === 'high' ? !!him.ducking : !p.grounded && p.vy < 0));
+      const near = q.phase === 'fly' && !q.hit && !q.past && !q.spec.leaps && this.calm <= 0, turns = !!host.turning, asked = p.clawStill === undefined && !p.hanging && q.spec.kind === 'low' && host.ordered === 'hop', pulls = p.clawStill === undefined && (!!host.pulling || asked) /* (a hop that is asked for and not begun yet counts as well: one reached him in that very step; READ-2, 12-28: 24 px up, 0.16 s before, hit twice) */, saved = turns || (!!q.pulls && (q.spec.kind === 'high' ? !!him.ducking : !p.grounded && p.vy < 0));
       // (and so where down is a pull (pullThumb.ts): a pull waits for its duck, and a flick for its hop)
       if (near && q.late === undefined && !turns && ((host.pressing && p.clawStill !== undefined === (q.spec.side < 0)) || (pulls && p.grounded && !him.ducking)) && fireTouches(q.x + q.vx * dt, q.y, him, q.spec)) { q.late = 0; q.pulls = pulls; }
       else if (q.late !== undefined && q.late < Infinity) q.late = saved ? Infinity : q.late + dt;
@@ -79,9 +80,26 @@ export class Fires {
   hurts(): PieceHurt | null { return this.hurt; }
   /** the next one that comes at him where he stands, or would were he down again, is a high one */
   wantsDuck(host: PieceHost): boolean { const p = host.player; return fireAsks(this.list, { ...this.body(host), y: p.grounded ? p.y : host.platforms.reduce((m, f) => (!f.broken && p.x > f.x && p.x < f.x + f.width && f.y >= p.y - 4 ? Math.min(m, f.y) : m), Infinity), vx: 0, grounded: true, ducking: false }, 1.4, host.easy)?.act === 'duck'; }
-  /** one glows or comes along the side of the branch he is on, and would be at him within FIRE.hot s */
-  hot(host: PieceHost): boolean { const p = host.player; return this.list.some((q) => { if (q.phase === 'gone' || q.past || q.hit || q.spec.leaps || (q.spec.side < 0) !== !!p.hanging) return false; const way = Math.sign(p.x - q.x), d = Math.abs(p.x - q.x) - FIRE.r - FIRE.half; return way === Math.sign(q.vx) && Math.abs(fireY(q.spec) - (p.hanging ? p.y - 71 : p.y - FIRE.r)) < 30 && d / Math.max(1, (q.vx - p.vx) * way) + (q.phase === 'glow' ? Math.max(0, fireGlow(host.easy, q.spec) - q.t) : 0) < FIRE.hot; }); }
-  clear() { this.calm = 0; this.list = []; this.hurt = null; this.down = false; }
+  /** one glows or comes along the side of the branch he is on, and would be at him within so long (s) */
+  hot(host: PieceHost, soon: number = FIRE.hot): boolean { const p = host.player; return this.list.some((q) => { if (q.phase === 'gone' || q.past || q.hit || q.spec.leaps || (q.spec.side < 0) !== !!p.hanging) return false; if (q.late !== undefined && q.late < Infinity) return true; /* (it is at him, and waits for his thumb: a press that is held is a tap now too; READ-2, 12-28: it flew on through him, was not counted, and the hold never became one) */ const way = Math.sign(p.x - q.x), d = Math.abs(p.x - q.x) - FIRE.r - FIRE.half; return way === Math.sign(q.vx) && Math.abs(fireY(q.spec) - (p.hanging ? p.y - 71 : p.y - FIRE.r)) < 30 && d / Math.max(1, (q.vx - p.vx) * way) + (q.phase === 'glow' ? Math.max(0, fireGlow(host.easy, q.spec) - q.t) : 0) < soon; }); }
+  /** so long till this one is at him, at his pace now (s); Infinity: it has gone by, or never comes */
+  private till(q: Fire, host: PieceHost): number { const p = host.player; if (q.phase === 'gone' || q.past || q.hit || q.spec.leaps) return Infinity; const way = Math.sign(p.x - q.x), d = Math.abs(p.x - q.x) - FIRE.r - FIRE.half; return d < 0 ? 0 : way !== Math.sign(q.vx) ? Infinity : d / Math.max(1, (q.vx - p.vx) * way) + (q.phase === 'glow' ? Math.max(0, fireGlow(host.easy, q.spec) - q.t) : 0); }
+  /** the soonest on that side (s) */
+  private soonest(side: 1 | -1, host: PieceHost): number { return this.list.reduce((m, q) => (q.spec.side === side ? Math.min(m, this.till(q, host)) : m), Infinity); }
+  /** a turn to side `to` now would bring him into one that has yet to go by him there: he has turned out of its way already, or his tap is about the next one, that comes on his own side after it. Asked every step as long as his tap is kept */
+  bars(host: PieceHost, to: 1 | -1): boolean {
+    if (this.calm > 0) return false; const next = this.soonest(-to as 1 | -1, host), goes = this.list.some((q) => { if (q.spec.side !== to) return false; const t = this.till(q, host); return t < FIRE.keeps && ((!!q.answered && !!q.spec.minds) || t < next && next < Infinity); }), on = host.t - this.barred < 0.1; if (!goes) return false;
+    if (!on && next < Infinity && !this.list.some((q) => q.spec.row && q.phase !== 'gone') && (host.t - this.turnsAt[0] < FIRE.hasty || host.t - this.wrongAt < FIRE.wrong)) return false; this.barred = host.t; return true;
+  }
+  private barred = -9;
+  /** when he last turned: the last three times (s) */
+  private turnsAt = [-9, -9, -9];
+  /** ... and into the way of one, though none came where he was (s) */
+  private wrongAt = -9;
+  /** one glows or comes along the top of this branch, towards him, and he is on his way to it: on the rock just before it, or in the air over it. A tap now is about that one */
+  before(host: PieceHost, roots: ReadonlyArray<{ x0: number; x1: number; y: number; off?: boolean }>): boolean { const p = host.player; return this.list.some((q) => q.phase !== 'gone' && !q.past && !q.hit && !q.spec.leaps && q.spec.side > 0 && (p.x - q.x) * Math.sign(q.vx) > 0 && roots.some((r) => !r.off && Math.abs(r.y - q.spec.y) < 2 && p.x > r.x0 - FIRE.before && p.x < r.x1 + 20 && Math.abs(p.y - r.y) < 130)); }
+  private side: 1 | -1 | 0 = 0;
+  clear() { this.barred = this.wrongAt = -9; this.calm = 0; this.list = []; this.hurt = null; this.down = false; }
 
   /** under him: its shadow and its light on the ground before it */
   drawUnder(ctx: CanvasRenderingContext2D, host: PieceHost) {

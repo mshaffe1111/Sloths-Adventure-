@@ -59,6 +59,9 @@ const W8_MAP: ReadonlyArray<import('./types.ts').MapWord> = [
   { word: 'Bedtime', icon: 'home' }, { word: 'Lullaby', icon: 'moon' }, { word: 'Quiet walk', icon: 'fern' },
 ];
 
+/** ... and World 9's, for the levels laid by hand so far, by stage */
+const W9_MAP: Readonly<Record<number, import('./types.ts').MapWord>> = { 1: { word: 'Pepper Air', icon: 'shake' }, 2: { word: 'Hole by hole', icon: 'ascent' }, 3: { word: 'Over or under', icon: 'leaf' }, 4: { word: 'Lamplight', icon: 'sparkle' }, 5: { word: 'Red and black', icon: 'paw' }, 6: { word: 'Muddy coat', icon: 'shield' }, 7: { word: 'Bent trees', icon: 'glide' }, 8: { word: 'Loose thread', icon: 'liana' }, 9: { word: 'Full hands', icon: 'key' } };
+
 /** stages 1-9 of each world (the tenth is the guardian's lair) */
 export const STAGE_PLAN: Record<number, StageSpec[]> = {
   // ACT I · THE TRAIL
@@ -221,17 +224,25 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     // (8-9 is a direct level, direct/level89.ts: the shrine opens when all three are home; its third star is for Dot's sleep, WoodVoicePiece.star)
     { ...S('stealth', "Monarch's Wood", "Through the Monarch's wood. Don't wake Dot."), end: "don't wake\u00a0Dot", untimed: true, travel: 'right', asides: false },
   ] as StageSpec[]).map((q, i): StageSpec => ({ ...q, ...(q.end ? { map: W8_MAP[i] } : {}) })),
-  9: [
-    S('sprint', 'Pepper Air', 'Run through the hot, peppery air of the volcanic jungle.'),
-    S('ascent', 'Rising Heat', 'Climb the warm ledges up the volcano.'),
-    S('vine_runner', 'Ember Canopy', 'Swing over the glowing rock.'),
-    S('stealth', "The Drake's Doorstep", 'First he says, "Visitor." Then he says, "Intruder." Stay out of sight.'),
-    S('sprint', 'Vent Riding', 'Open your leaf over the vents and ride the hot air.'),
-    S('purge', 'Ash Fields', 'Clear the hunters off the ash fields.'),
-    S('ascent', 'Lava Steps', 'Climb the cooled lava steps.'),
+  9: ([
+    // (a direct level, direct/level91.ts; its words the lead's, 12-28. No clock: one of its lessons is to wait)
+    { ...S('sprint', 'Pepper Air', 'The ground burns. Bounce from shade to shade.'), end: 'bounce to the\u00a0pool', untimed: true, travel: 'right', asides: false },
+    // (9-2 is a direct level (direct/level92.ts): a climb of its own rules, no rolled ascent; the shrine alone opens its exit. Its words the lead's, 12-28, WORDS_92)
+    { ...S('sprint', 'Rising Heat', 'Break the pale floor, climb through. The heat follows up every\u00a0hole.'), travel: 'up', end: 'up, hole by\u00a0hole' },
+    // (9-3 is a direct level (direct/level93.ts): a tap flips him over a branch or under it; two rides on somebody. Its words the lead's, 12-28)
+    { ...S('sprint', 'Ember Canopy', 'The branches glow from inside. Tap over the fire, or under it.'), end: 'over the fire, or under\u00a0it', untimed: true },
+    // (9-4 is a direct level (direct/level94.ts): he makes them throw the fire that lights his way; its third star: a flower out of each of the seven lanterns, LampRoadPiece.star. Its words the lead's, 12-27)
+    { ...S('sprint', "The Drake's Doorstep", 'Low one, hop. High one, duck.'), end: 'light your own way to the\u00a0door', untimed: true },
+    // (9-5 and 9-7 changed places: the lead, 12-23. 9-5 is a direct level (direct/level95.ts): he turns a tower black, step by step, and it ends by itself beside who came after him)
+    { ...S('sprint', 'Lava Steps', 'Red turns black, black turns red. Climb the tower over the lava.'), travel: 'up', end: 'turn the tower\u00a0black', untimed: true, asides: false },
+    // (9-6 is a direct level (direct/level96.ts): whoever has his mud sleeps, and is a step. Its words the writers', 12-29)
+    { ...S('sprint', 'Ash Fields', 'The ground is hot, and so are they. Bring everybody some mud.'), travel: 'right', end: 'cool everybody\u00a0down', untimed: true },
+    // (9-7 is a direct level (direct/level97.ts): trees throw him up a mountain that is asleep, and it ends by itself in the mountain's last mouth. No clock: its lesson is to wait. Its words the lead's, 12-29)
+    { ...S('sprint', 'Vent Riding', 'Bend the tree. Wait for the mountain to breathe. Let go.'), end: 'fly up, tree by\u00a0tree', untimed: true, travel: 'right', asides: false },
     { ...S('sprint', "Pell's Thread", 'One loose thread goes into the old tower. Follow it up.'), travel: 'up', end: 'follow the thread\u00a0up' },
-    S('gauntlet', "The Drake's Hoard", "Fight through the Drake's hoard and reach the shrine."),
-  ],
+    // (9-9 is a direct level (direct/level99.ts): a thing in each hand, and he knocks; no fight, nothing is counted. Its words the lead's, 12-29)
+    { ...S('sprint', "The Drake's Hoard", 'Two hands, three things, and a door that wants all three.'), end: 'find the last\u00a0door', untimed: true },
+  ] as StageSpec[]).map((q, i): StageSpec => ({ ...q, ...(W9_MAP[i + 1] ? { map: W9_MAP[i + 1] } : {}) })),
   10: [
     S('sprint', 'The Door Made for Him', 'Go through the door in the netting. It is exactly your width.'),
     S('ascent', 'The Thousand Steps', 'Climb the thousand steps toward the fortress.'),

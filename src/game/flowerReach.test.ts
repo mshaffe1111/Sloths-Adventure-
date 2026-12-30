@@ -3,8 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { onAThrow } from './troopView.ts';
 import { onAFlight } from './swoopView.ts';
+import { onATree } from './bentTreeView.ts';
 import type { Collectible, Platform } from './types.ts';
 import { badPickups, fixPickups, reachable } from './flowerReach.ts';
+import { stickTakes } from './stickReach.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { buildProtoStage } from './protoStage.ts';
@@ -187,8 +189,9 @@ test('every flower, fruit and leaf in every stage is somewhere he can get it', (
       const st = generateStage(l);
       // (the stage's moss runs too: a petal over a run he slides is his, as the level check counts it)
       // (a petal in the air of 8-3 is his if a throw that a friend catches brings him by it, and only then: troopView.ts onAThrow, red with one moved off in directLevel83.test.ts;
-      //  one in the air of 8-6 if a flight from the crown before it brings him by it and on: swoopView.ts onAFlight, red with one moved off in directLevel86.test.ts)
-      for (const c of outOfReach(st, skillHeldAt('glide', (l.worldIndex - 1) * 10 + l.miniIndex))) if (!(c.thrown && st.troop && onAThrow(st.troop, c)) && !(st.swoop && onAFlight(st.swoop, c))) bad.push(`${l.id}/${v} ${c.type} (${Math.round(c.x)}, ${Math.round(c.y)})`);
+      //  one in the air of 8-6 if a flight from the crown before it brings him by it and on: swoopView.ts onAFlight, red with one moved off in directLevel86.test.ts;
+      //  one at the leaves of a tree of 9-7 if he sits in them: bentTreeView.ts onATree, red with one moved off in directLevel97.test.ts)
+      for (const c of outOfReach(st, skillHeldAt('glide', (l.worldIndex - 1) * 10 + l.miniIndex))) if (!(c.thrown && st.troop && onAThrow(st.troop, c)) && !(st.swoop && onAFlight(st.swoop, c)) && !(st.bentTrees && onATree(st.bentTrees, c)) && !(st.stick && stickTakes(st, c.x, c.y, false))) bad.push(`${l.id}/${v} ${c.type} (${Math.round(c.x)}, ${Math.round(c.y)})`);
       if (v === 1) {
         // (as the game judges it: 1-1 on its flown arcs, levelCheck.ts validateAsJudged; changed, INT-1-1)
         const errs = validateAsJudged(st).errors.filter((e) => /out of reach|inside platform|overlap/.test(e));

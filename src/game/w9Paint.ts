@@ -30,9 +30,15 @@ function strip(g: G, n: W9Name, period: number, x0: number, x1: number, y: numbe
   for (let q = Math.floor(Math.max(x0, v0) / period) * period; q < Math.min(x1, v1); q += period) { const a = Math.max(x0, q), b = Math.min(x1, q + period); if (b > a) stampW9(g, n, a, y, undefined, undefined, a - q, b - a); }
 }
 const END = 30, HOT = 240;
+/** where the pattern's beginning and its end meet with the least seam, for a stretch between the two broken ends of 40, 50 ... 200 (px of the world; measured on w9-ground.webp: every pair of columns, the nearest in color) */
+const MEET = [31, 8, 42, 10, 28, 18, 21, 87, 96, 117, 60, 106, 106, 95, 123, 145, 103] as const;
+/** hot ground this long between its ends: so much of the pattern's beginning, then its end; 0: long enough to be drawn whole */
+export const hotCut = (long: number): number => (long >= 205 ? 0 : Math.min(long, MEET[Math.max(0, Math.min(MEET.length - 1, Math.round((long - 40) / 10)))]));
 /** hot ground from x0 to x1, the ground's line at y; its two ends break off in plates. `v0`, `v1`: what is seen of it */
 export function drawHotW9(g: G, x0: number, x1: number, y: number, v0 = x0, v1 = x1): boolean {
   if (!loadW9('ground')) return false; const n = Math.max(1, Math.round((x1 - x0 - 2 * END) / HOT)), long = (x1 - x0 - 2 * END) / n; if (long < 40) { strip(g, 'hot', HOT, x0, x1, y - 8, v0, v1); return true; }
+  // (too narrow for a whole pattern: cut out of it, never squeezed: pressed to a fifth it stood there in teeth. DIRECT-53 and the lead, 12-30)
+  const c = hotCut(long); if (c && n === 1) { const a = x0 + END; if (a < v1 && a + long > v0) { stampW9(g, 'hot', a, y - 8, c + 0.5, undefined, 0, c); stampW9(g, 'hot', a + c, y - 8, long - c + 0.5, undefined, HOT - (long - c), long - c); } } else
   // (whole patterns between its ends, a little drawn out or in, so that end and strip meet as they were painted)
   for (let i = 0; i < n; i++) { const a = x0 + END + i * long; if (a < v1 && a + long > v0) stampW9(g, 'hot', a, y - 8, long + 0.5); }
   if (x0 + END > v0) stampW9(g, 'hot-l', x0, y - 8, END + 0.5); if (x1 - END < v1) stampW9(g, 'hot-r', x1 - END, y - 8); return true;
@@ -70,28 +76,42 @@ let softPic: HTMLCanvasElement | null = null;
 /** the belly as it is now: one picture of it, or two that go over into each other (`to`, so far as `u` says) WITHIN ONE LINE, which lies between their two: laid each at its own height, the one stood over the other like
  *  a glass bell. `f`: a little higher or lower as a whole; `dent`: it gives where he lands and swells beside it. Laid slice by slice into a picture of its own, each slice from one whole pixel of it to another, and
  *  shown as ONE picture: laid straight on the screen the slices' edges fell between its pixels and stood there as a comb of pale lines (the lead, 12-27) */
-function belly(g: G, m: Belly, to: Belly, u: number, f: number, dent: number): void {
+function belly(g: G, m: Belly, to: Belly, u: number, f: number, dent: number, /** he rolls: without its first px, whose lower corner stood out behind his haunch */ rolls = 0): void {
   const { w: W, up, k: K } = SOFT, MX = 124, GR = 122, { from, step } = LINE;
   if (!softPic) { softPic = document.createElement('canvas'); softPic.width = W * K; softPic.height = up * K; }
   const c = softPic.getContext('2d')!; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W * K, up * K); c.imageSmoothingQuality = 'high';
   const give = (q: number) => (dent < 0.6 ? 1 : 1 - (dent * Math.exp(-((q / 27) ** 2)) - dent * 0.3 * Math.exp(-(((Math.abs(q) - 50) / 15) ** 2))) / 60);
-  for (const o of u > 0 && u < 1 ? [m, to] : [u > 0 ? to : m]) {
-    if (o === to) c.globalAlpha = u * u * (3 - 2 * u);
+  const two = u > 0 && u < 1;
+  for (const o of two ? [m, to] : [u > 0 ? to : m]) {
+    if (two && o === to) c.globalAlpha = u * u * (3 - 2 * u);
     const high = (i: number) => (f * give(from + i * step - MX) * (LINE[m][i] + (LINE[to][i] - LINE[m][i]) * u)) / LINE[o][i];
     // (each slice leans as the line does there, so that its edge meets the next one's)
-    for (let i = 0; i < W / step; i++) { const a = i * step, f0 = high(i), f1 = high(i + 1), l0 = LINE[o][i]; c.setTransform(K, (-l0 * K * (f1 - f0)) / step, 0, K, a * K, up * K); stampW9(c as unknown as G, o, 0, -GR * f0, step, GR * f0, from + a, step, GR); }
+    for (let i = rolls ? 3 : 0; i < W / step; i++) { const a = i * step, f0 = high(i), f1 = high(i + 1), l0 = LINE[o][i]; c.setTransform(K, (-l0 * K * (f1 - f0)) / step, 0, K, a * K, up * K); stampW9(c as unknown as G, o, 0, -GR * f0, step, GR * f0, from + a, step, GR); }
   }
   g.drawImage(softPic, from - MX, -up, W, up);
 }
+let backPic: HTMLCanvasElement | null = null;
+/** his back where he lies on it: painted flat, for nobody sees it. As he rolls it is in sight, a ruler's cut with no line (READ-2, 12-27): there it is closed, a shallow round of his own fur with his own ink. `round`: how far it stands out, 0 to 1 */
+function closedBack(g: G, round: number): void {
+  const W = 134, H = 13, K = 3, X = 69, MX = 124;
+  if (!backPic) {
+    backPic = document.createElement('canvas'); backPic.width = W * K; backPic.height = H * K; const c = backPic.getContext('2d')!; c.scale(K, K);
+    const line = () => { c.beginPath(); c.moveTo(0, -1); c.bezierCurveTo(10, 7, 34, 11, 66, 11); c.bezierCurveTo(100, 11, 124, 7, 134, -1); };
+    // (his fur goes on over the cut as in a mirror)
+    c.save(); line(); c.closePath(); c.clip(); c.scale(1, -1); stampW9(c as unknown as G, 'jag-flat', -X, -121.5); stampW9(c as unknown as G, 'jag-bare', -X, -121.5); c.restore();
+    line(); c.strokeStyle = '#2b1d16'; c.lineWidth = 1.7; c.lineCap = 'round'; c.stroke();
+  }
+  g.drawImage(backPic, X - MX, -0.8, W, H * round);
+}
 /** one of the big ones, flat on his back, his belly's middle at x, on the ground at y; `way` 1: his head to the right. `k`: how full his belly is now (1: as he lies, he breathes a little), `dent`: how far it gives
  *  in its middle under him who lands on it (px). His back, then the belly alone, then his near legs before it: three pictures, one place */
-export function drawJaguarBack(g: G, x: number, y: number, way: 1 | -1, k: number, dent: number, /** how full of air he is, 0 to 1 (one who breathes: 9-1's sleepers); undefined: he only lies there */ air?: number, snug = false, /** he rolls: his shadow stays on the ground */ rolls = false): void {
-  const W = 262, MX = 124, GR = 122, S = inW9('sleeper'); g.save(); g.translate(x, y); g.scale(way, 1); if (S && !rolls) stampW9(g, 'jag-shade', -MX, -7); stampW9(g, S ? 'jag-bare' : 'jag-back', -MX, -GR);
+export function drawJaguarBack(g: G, x: number, y: number, way: 1 | -1, k: number, dent: number, /** how full of air he is, 0 to 1 (one who breathes: 9-1's sleepers); undefined: he only lies there */ air?: number, snug = false, /** he rolls (0 to 1: how far round his back is in sight): his shadow stays on the ground */ rolls = 0, /** somebody has just come down on him: he laughs, his eye pressed shut (jag-oof: his front end with another face) */ oof = false): void {
+  const W = 262, MX = 124, GR = 122, S = inW9('sleeper'); g.save(); g.translate(x, y); g.scale(way, 1); if (S && !rolls) stampW9(g, 'jag-shade', -MX, -7); if (S && rolls) closedBack(g, rolls); if (S && oof) { stampW9(g, 'jag-bare', -MX, -GR, 560 / 3, 128, 0, 560 / 3); stampW9(g, 'jag-oof', -MX + 560 / 3 - 0.2, -GR); } else stampW9(g, S ? 'jag-bare' : 'jag-back', -MX, -GR);
   // (full to bursting, or sunk in between his haunch and his ribs: two pictures of the same belly, and the plain one between them. They go over into each other as he breathes)
-  if (!S || air === undefined) { if (dent < 0.6) stampW9(g, 'jag-belly', -MX, -GR * k, W, GR * k, 0, W, GR); else belly(g, 'jag-belly', 'jag-belly', 0, k, dent); }
-  else if (air < 0.5) belly(g, 'jag-flat', 'jag-belly', air * 2, 1, dent);
-  else belly(g, 'jag-belly', 'jag-full', air * 2 - 1, 1 + 0.012 * Math.sin(performance.now() / 90) * (air > 0.98 ? 1 : 0), dent);
-  stampW9(g, 'jag-legs', -MX, -GR + dent * 0.12); if (S && snug) stampW9(g, 'jag-snug', EYE.x - 26, EYE.y - 26); g.restore();
+  if (!S || air === undefined) { if (dent < 0.6 && !rolls) stampW9(g, 'jag-belly', -MX, -GR * k, W, GR * k, 0, W, GR); else belly(g, 'jag-belly', 'jag-belly', 0, k, dent, rolls); }
+  else if (air < 0.5) belly(g, 'jag-flat', 'jag-belly', air * 2, 1, dent, rolls);
+  else belly(g, 'jag-belly', 'jag-full', air * 2 - 1, 1 + 0.012 * Math.sin(performance.now() / 90) * (air > 0.98 ? 1 : 0), dent, rolls);
+  stampW9(g, 'jag-legs', -MX, -GR + dent * 0.12); if (S && snug && !oof) stampW9(g, 'jag-snug', EYE.x - 26, EYE.y - 26); g.restore();
 }
 /** where his eye is in those pictures (px from the middle of his belly, and the ground) */
 const EYE = { x: 115.2, y: -43.8 } as const;

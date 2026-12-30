@@ -38,12 +38,28 @@ export interface SkyHour {
   gray: readonly [string, string, string];
   /** what the near strip's foot sinks into, where no water lies under it (scenery.ts sinkInDark; unset: the gray water's foot, with its far lights) */
   deep?: string;
+  /** THE COUNTRY SINKS under him as he climbs (a shaft in the open, 9-2): how far each strip has gone down when he is at the very top, a share of the view's height; how high he is his piece says (setSunk). Unset: it stays */
+  sinks?: { far: number; mid: number; near: number };
   /** the sand, top to foot, at 0, 0.35, 0.62 (0.75 on the bed) and 1 */
   sand: readonly [string, string, string, string];
   /** what the trees of an earlier hour are dyed with as this one comes over them (hourRow.ts): their paint times this, against its low light */
   dye?: string;
 }
 export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
+  // (World 9 at noon: 9-2, ART-W6; no water lies in it: its water's colors are World 6's noon, never shown)
+  w9noon: {
+    sun: '#fffbe4', deep: '#12301f', sinks: { far: 0.42, mid: 1, near: 1.5 },
+    earth: [120, 112, 78, 0.12], edge: [255, 246, 200, 0.36], wood: [196, 184, 138, 0.18], pool: { col: '#eefbe8', a: 0.1 },
+    clear: ['#c8f4f0', '#86dfe0', '#3ea9bd', '#1f7a96'], top: [[172, 246, 228, 0.55], [220, 255, 242, 0.8]], gray: ['#7f8789', '#676f71', '#4b5254'],
+    sand: ['#fff3c8', '#f3dca0', '#d8ba80', '#ae9262'],
+  },
+  // (9-5's noon over the lava, ART-W6: its black columns bleached by the sun; no water lies in it: its water's colors are World 6's noon, never shown)
+  w9crust: {
+    sun: '#fffbe4', deep: '#a04a1e',
+    earth: [198, 146, 92, 0.42], pale: 0.16, edge: [255, 240, 196, 0.6], wood: [214, 170, 116, 0.36], pool: { col: '#fffdf0', a: 0.34 },
+    clear: ['#c8f4f0', '#86dfe0', '#3ea9bd', '#1f7a96'], top: [[172, 246, 228, 0.55], [220, 255, 242, 0.8]], gray: ['#7f8789', '#676f71', '#4b5254'],
+    sand: ['#fff3c8', '#f3dca0', '#d8ba80', '#ae9262'],
+  },
   // (World 9 in the morning, deep under the leaves: 9-3, ART-W6; no water lies in it: its water's colors are World 6's noon, never shown)
   w9leaf: {
     sun: '#fdf2b8',
@@ -158,11 +174,28 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
   },
 };
 
+/** the soft light behind him in a sky that has no hour of its own yet: World 9's pink dawn (its dark pool, scenery.ts POOL, was a brown smudge on the rose; ART-W6, 12-25). Drawn on the levels laid
+ *  new (lean.ts) only; the shipped ones keep theirs */
+const SOFT: Readonly<Record<string, SkyHour['pool']>> = { w9dawn: { col: '#ffeee4', a: 0.4 }, w9rose: { col: '#ffeee4', a: 0.4 }, w9field: { col: '#fff4e4', a: 0.34 }, w9dusk: { col: '#e8b8b0', a: 0.22 } };
+let soft: SkyHour['pool'] | null = null;
+export const softLight = (): SkyHour['pool'] | null => (isLean() ? soft : null);
+
+/** UPRIGHT the view shows less than half of a far painting. One with a landmark stands there by itself: `from`, how far into the painting (0 to 1 of its width) the view begins; `far`, the share of his way it goes. World 9's rose
+ *  dawn: its volcano is in the picture from the first step to the last; it came into sight after 85 s (READ-1, 12-28). Sideways it goes as everywhere */
+const UPRIGHT: Readonly<Record<string, { far: number; from: number }>> = { w9rose: { far: 0.0095, from: 0.55 }, w9field: { far: 0.007, from: 0.5 }, w9dusk: { far: 0.004, from: 0.5 }, w9crust: { far: 0.004, from: 0.5 } };
+let tall: { far: number; from: number } | null = null;
+export const uprightFar = (): { far: number; from: number } | null => (isLean() ? tall : null); // (as softLight: the shipped levels keep theirs)
+
 let now: { stem: string; hour: SkyHour } | null = null;
 let byPlace: ((x: number, coarse?: boolean, y?: number) => SkyHour) | null = null, shown: SkyHour | null = null;
 /** as a stage starts: the set of strips it plays in, or null */
-export function setSkyHour(stem: string | null): void { byPlace = shown = null; now = stem !== null && SKY_HOURS[stem] ? { stem, hour: SKY_HOURS[stem] } : null; }
+export function setSkyHour(stem: string | null): void { byPlace = shown = null; soft = (stem !== null && SOFT[stem]) || null; tall = (stem !== null && UPRIGHT[stem]) || null; now = stem !== null && SKY_HOURS[stem] ? { stem, hour: SKY_HOURS[stem] } : null; }
 export const skyHour = (): SkyHour | null => now?.hour ?? null;
+let sunk = 0;
+/** how high he is on his way up, 0 to 1 (SkyHour.sinks) */
+export function setSunk(u: number): void { sunk = Math.min(1, Math.max(0, u)); }
+/** so far has a strip of the hour that is shown gone down (a share of the view's height) */
+export const sunkBy = (part: 'far' | 'mid' | 'near'): number => (sunk > 0 ? (skyHour()?.sinks?.[part] ?? 0) * sunk : 0);
 /** its name, for what keeps a baked picture ('' : none) */
 export const skyHourKey = (): string => now?.stem ?? '';
 /** a #rrggbb with an opacity of its own */

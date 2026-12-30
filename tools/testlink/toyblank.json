@@ -6,6 +6,12 @@
   ]
  },
  "toys": {
+  "w96": {
+   "the gray toy stands in World 9's place: its thin shelves and its gate are drawn flat instead (pieces/grayPiece.ts)": [
+    "kits/w9.webp",
+    "props/gates/w9.webp"
+   ]
+  },
   "w89": {
    "the gray toy stands in World 7's place: its wood, ground, bough kit and gate are drawn flat instead (pieces/grayPiece.ts)": [
     "backdrops/w7-far.webp",
@@ -489,6 +495,17 @@
    "asked for with every stage; nothing grows or blooms in the gray hour, so nothing of it is drawn": [
     "flora/flowers-atlas.webp",
     "flora/plants-atlas.webp"
+   ]
+  },
+  "bent": {
+   "the gray toy stands in World 9's place: its sky, ground, kit and gate are drawn flat instead (pieces/grayPiece.ts, bentTreePiece.ts)": [
+    "ground/w9.webp",
+    "props/faces810.webp"
+   ],
+   "the engine asks for it on every stage; a gray toy has none of it": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "proto/props-atlas.webp"
    ]
   }
  }

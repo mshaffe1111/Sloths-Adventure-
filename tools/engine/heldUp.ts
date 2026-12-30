@@ -27,7 +27,7 @@ interface ClawRootRow { x0: number; x1: number; y: number; trunk?: { x0: number;
 interface StiltRow { x: number; w: number; top: number; foot: number; bare?: boolean }
 export interface HeldStage {
   config: { id: string; levelHeight: number; worldIndex?: number };
-  platforms: Platform[]; vines?: Vine[]; checkpoints?: Array<Spot & { post?: boolean }>; exitTotemX?: number; exitTotemY?: number;
+  platforms: Platform[]; vines?: Vine[]; checkpoints?: Array<Spot & { post?: boolean }>; exitTotemX?: number; exitTotemY?: number; flips?: ReadonlyArray<{ out?: { x: number; y: number } }>;
   dare?: { posts?: Spot[]; steams?: Array<{ x: number; floor: number }> } | null; proto?: unknown; limbs?: Limb[]; /** 8-4's roads: their piece paints the trunks he climbs and slim trees under his landings (homeFlowers.ts woodOf) */ homeFlowers?: HomeRow[]; clawRoots?: ClawRootRow[]; stiltRoots?: StiltRow[];
 }
 
@@ -91,7 +91,9 @@ export function heldUp(st: HeldStage): { all: Held[]; unknown: string[] } {
   const stands = (what: string, x: number, y: number) => { const p = P.find((q) => x >= q.x - TOUCH && x <= q.x + q.width + TOUCH && Math.abs(q.y - y) <= FOOT); all.push({ kind: 'grounded', what, x: Math.round(x), y: Math.round(y), by: p ? 'the floor under it' : null }); };
   for (const c of st.checkpoints ?? []) if (!c.post) stands('a flag', c.x, c.y);
   const door = doorOf(st); // (a dream level's is away while he sleeps: judged where it stands)
-  if (door !== undefined && st.exitTotemY !== undefined) stands('the shrine', door, st.exitTotemY);
+  // (9-5 has no shrine: it ends on the ledge over its last wall, which its piece draws; flipStep.ts `out`, ENG-W5H)
+  const ledge = st.flips?.at(-1)?.out;
+  if (door !== undefined && st.exitTotemY !== undefined && !(ledge && Math.abs(ledge.x - door) <= FOOT && Math.abs(ledge.y - st.exitTotemY) <= FOOT)) stands('the shrine', door, st.exitTotemY);
   for (const q of st.dare?.posts ?? []) stands('a golden post', q.x, q.y);
   for (const q of st.dare?.steams ?? []) stands('a steaming pot', q.x, q.floor);
   const w5 = ((st.proto as { w5?: Row } | null | undefined)?.w5 ?? {}) as Row;

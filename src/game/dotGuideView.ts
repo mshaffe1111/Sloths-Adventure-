@@ -139,6 +139,8 @@ export interface GuideView {
   /** the stage names its places and the lost watch helps (lostWatch.ts, ENG-37B): the back-and-forth stuck watch keeps quiet (one voice); so it does where a piece
    *  helps him itself (StagePiece.helps) */
   lostWatch?: boolean;
+  /** only the level's own words are said (ownWords.ts; ENG-W6MUD) */
+  ownWords?: boolean;
   levelH: number;
   enemies: readonly GuideEnemy[];
   platforms: readonly GuidePlatform[];

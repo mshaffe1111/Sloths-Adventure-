@@ -64,7 +64,7 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
       },
       () => window.innerWidth,
       // jump help (game/jumpHelp.ts): the recogniser asks whether it is on, and whether he is in the air with a second jump to spare
-      { branch: () => inputEngine.branchSide /* [ENG-W9FIRE] */, pulls: () => inputEngine.pulls /* [ENG-W9FIRE] */, calm: () => !inputEngine.branchHot, steerHand, assist: () => jumpHelp() !== 'off', air: () => inputEngine.airJumpReady, megaReady: () => inputEngine.megaReady, refined: refinedControls, kickNear: () => inputEngine.kickNear, thumbs: () => inputEngine.thumbs, onVine: () => inputEngine.onVine, onSwing: () => inputEngine.onSwing, onRope: () => inputEngine.onRope, onNet: () => inputEngine.onNet, onDug: () => inputEngine.onDug, onField: () => inputEngine.onField, atVine: () => inputEngine.atVine, downs: () => inputEngine.downs, inCover: () => inputEngine.inCover },
+      { branch: () => inputEngine.branchSide /* [ENG-W9FIRE] */, pulls: () => inputEngine.pulls /* [ENG-W9FIRE] */, calm: () => !inputEngine.branchHot, comes: () => inputEngine.branchComes, ducks: () => inputEngine.duckComes, steerHand, assist: () => jumpHelp() !== 'off', air: () => inputEngine.airJumpReady, megaReady: () => inputEngine.megaReady, refined: refinedControls, kickNear: () => inputEngine.kickNear, thumbs: () => inputEngine.thumbs, onVine: () => inputEngine.onVine, onSwing: () => inputEngine.onSwing, onRope: () => inputEngine.onRope, onNet: () => inputEngine.onNet, onDug: () => inputEngine.onDug, onField: () => inputEngine.onField, atVine: () => inputEngine.atVine, downs: () => inputEngine.downs, inCover: () => inputEngine.inCover, tapSlides: () => inputEngine.tapSlides },
     );
   }
   const G = gestures.current;
@@ -143,6 +143,15 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
     };
   }, [G]);
 
+  // EVERY PIXEL OF A FINGER, FROM ITS FIRST ONE (ENG-W5D, 12-30; Matt on 9-3: "it's not reactive enough"): Chrome keeps the first 15 px of a finger to itself, in case it is a tap, unless the page takes the landing for
+  // its own. Of 3,802 recorded first steps half had waited 159 ms and more for the first word of a move at all, and 23 ms for these rules. React's own listener is passive and cannot say so: this one can
+  const pad = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = pad.current, takes = (e: TouchEvent) => { if (e.cancelable) e.preventDefault(); };
+    el?.addEventListener('touchstart', takes, { passive: false });
+    return () => el?.removeEventListener('touchstart', takes);
+  }, []);
+
   // the moment the touch really happened (the browser's own stamp), not the moment this code got to run: a janky frame used to make a
   // quick flick look slow. Falls back to the clock if the stamp is missing or from a different clock (some old browsers use the date).
   const stamp = (e: React.TouchEvent): number => touchTime(e.timeStamp, performance.now());
@@ -151,11 +160,13 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
   const fingerDown = (id: number, x: number, y: number, now: number, r = 0) => {
     recorder.touch('d', id, x, y, now, r);
     G.down(id, x, y, now);
+    inputEngine.glass.down(id, x, y, now); // (ENG-W6LEAF: stick.ts)
     trace.current.down(id, x, y);
     still.current.set(id, { x, y, t: now });
   };
   const fingerMove = (id: number, x: number, y: number, now: number) => {
     recorder.touch('m', id, x, y, now);
+    inputEngine.glass.move(id, x, y, now); // (ENG-W6LEAF)
     const sf = still.current.get(id);
     if (sf && Math.hypot(x - sf.x, y - sf.y) > STILL_PX) still.current.delete(id);
     if (inputEngine.carveSpot) {
@@ -172,12 +183,14 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
   };
   const fingerCancel = (id: number, now: number) => {
     recorder.touch('c', id, 0, 0, now);
+    inputEngine.glass.up(id); // (ENG-W6LEAF)
     G.cancelFinger(id, now);
     trace.current.up(id);
     still.current.delete(id);
   };
   const fingerUp = (id: number, x: number, y: number, now: number) => {
     recorder.touch('u', id, x, y, now);
+    inputEngine.glass.up(id); // (ENG-W6LEAF)
     if (!trace.current.circling(id)) G.up(id, x, y, now);
     // (a short tap that stayed put, at the trunk: a try at the carving that carved nothing)
     const sf = still.current.get(id);
@@ -204,6 +217,7 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
     const now = stamp(e);
     // (a finger whose lift was never reported is let go: it must not hold the steering, CT-16)
     G.keepOnly(Array.from(e.touches, (t) => t.identifier), now);
+    inputEngine.glass.keepOnly(Array.from(e.touches, (t) => t.identifier)); // (ENG-W6LEAF)
     cardTrail.keepOnly(Array.from(e.touches, (t) => t.identifier));
     for (let i = 0; i < e.changedTouches.length; i++) {
       const t = e.changedTouches[i];
@@ -240,6 +254,7 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
 
   return (
     <div
+      ref={pad}
       onTouchStart={onStart}
       onTouchMove={onMove}
       onTouchEnd={onEnd}

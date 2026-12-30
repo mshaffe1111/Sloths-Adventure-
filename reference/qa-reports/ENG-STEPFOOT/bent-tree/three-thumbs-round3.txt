@@ -1,0 +1,17 @@
+sideways late: DONE in 20 s, 8 throws (3 into the leaves), misses by tree 0 0 0 2 1; he is 38 px on the glass at the least; ledge or tree out of the picture as he lets go: 0; throws after three misses: 0; he was not whole in the picture 0 of 551 looks
+   1:0.72+ 2:0.72* 3:0.73+ 4:0.72- 4:0.98- 4:1.42* 5:1.42- 5:0.53*
+upright late: DONE in 20 s, 7 throws (3 into the leaves), misses by tree 0 0 0 1 1; he is 52 px on the glass at the least; ledge or tree out of the picture as he lets go: 0; throws after three misses: 0; he was not whole in the picture 0 of 572 looks
+   1:0.71+ 2:0.73* 3:0.70+ 4:0.81- 4:1.41* 5:1.43- 5:0.54*
+sideways child: DONE in 15 s, 7 throws (4 into the leaves), misses by tree 0 0 0 1 1; he is 38 px on the glass at the least; ledge or tree out of the picture as he lets go: 0; throws after three misses: 0; he was not whole in the picture 0 of 389 looks
+   1:0.72* 2:0.73* 3:1.01* 4:0.39- 4:1.12+ 5:1.43- 5:0.57*
+upright child: DONE in 20 s, 8 throws (3 into the leaves), misses by tree 0 0 0 2 1; he is 52 px on the glass at the least; ledge or tree out of the picture as he lets go: 0; throws after three misses: 0; he was not whole in the picture 0 of 535 looks
+   1:0.71+ 2:0.76* 3:0.68+ 4:0.61- 4:0.83- 4:1.42* 5:1.37- 5:0.64*
+upright child easy: DONE in 20 s, 8 throws (2 into the leaves), misses by tree 0 0 1 1 1; he is 52 px on the glass at the least; ledge or tree out of the picture as he lets go: 0; throws after three misses: 0; he was not whole in the picture 0 of 476 looks
+   1:0.72+ 2:0.75+ 3:0.33- 3:0.98* 4:0.64- 4:1.30+ 5:1.40- 5:0.52*
+sideways child easy: DONE in 20 s, 8 throws (4 into the leaves), misses by tree 0 0 0 2 1; he is 38 px on the glass at the least; ledge or tree out of the picture as he lets go: 0; throws after three misses: 0; he was not whole in the picture 0 of 491 looks
+   1:0.73* 2:0.72* 3:0.68+ 4:0.85- 4:0.77- 4:1.45* 5:1.39- 5:0.51*
+upright wild: DONE in 12 s, 8 throws (4 into the leaves), misses by tree 0 0 1 1 1; he is 46 px on the glass at the least; ledge or tree out of the picture as he lets go: 6; throws after three misses: 0; he was not whole in the picture 0 of 364 looks
+   1:0.70+ 2:1.00* 3:1.02* 4:0.55= 3:0.44+ 4:1.26* 5:0.68- 5:0.04*
+sideways wild: DONE in 20 s, 12 throws (4 into the leaves), misses by tree 0 0 2 4 1; he is 36 px on the glass at the least; ledge or tree out of the picture as he lets go: 0; throws after three misses: 1; he was not whole in the picture 0 of 690 looks
+   1:0.90* 2:0.77+ 3:1.30- 3:0.57+ 4:1.00- 4:0.77- 4:1.00- 4:0.51* 3:0.54+ 4:1.39* 5:1.21- 5:0.11*
+Fri Dec 25 21:07:07 UTC 2026

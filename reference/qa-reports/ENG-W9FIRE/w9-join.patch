@@ -91,7 +91,7 @@ index d2414ab1f..b82a7f20b 100644
  
 diff --git a/src/game/directLevel94.test.ts b/src/game/directLevel94.test.ts
 new file mode 100644
-index 000000000..0b4ef354b
+index 000000000..5820c5b91
 --- /dev/null
 +++ b/src/game/directLevel94.test.ts
 @@ -0,0 +1,32 @@
@@ -124,14 +124,14 @@ index 000000000..0b4ef354b
 +  const lit = R.meetLit as number[]; assert.equal(lit.length, 7); lit.fill(1); assert.equal(R.star, true); lit[3] = -1; assert.equal(R.star, false);
 +  assert.equal(calculateLevelStars(900, c.timeLimit, 1, 1, 0), 3); assert.equal(calculateLevelStars(900, c.timeLimit, 1, 0, 0), 2);
 +});
-+test("Dot's two lines stand in her list, to the letter, and the old one does not", () => {
-+  const mine = DOT_LINES.filter((q) => q[1] === ID); assert.deepEqual(mine.map((q) => q[5]), [WORDS_94.copies, WORDS_94.tap]);
++test("Dot's three lines stand in her list, to the letter, and the old one does not", () => {
++  const mine = DOT_LINES.filter((q) => q[1] === ID); assert.deepEqual(mine.map((q) => q[5]), [WORDS_94.copies, WORDS_94.behind, WORDS_94.tap]);
 +});
 diff --git a/src/game/dotLinesData.ts b/src/game/dotLinesData.ts
-index 32d21ac8b..009ebb339 100644
+index 32d21ac8b..f01135455 100644
 --- a/src/game/dotLinesData.ts
 +++ b/src/game/dotLinesData.ts
-@@ -685,8 +685,9 @@ export const DOT_LINES: readonly DotLineRow[] = [
+@@ -685,8 +685,10 @@ export const DOT_LINES: readonly DotLineRow[] = [
    ["way.9.hurt1", "", "wayside", "story", "Don't scare me like that. My wings only go one speed when I'm scared, and it's sideways.", "Don't scare me, don't, when I'm scared my wings go sideways.", null, null, null],
    ["way.9.hurt2", "", "wayside", "story", "Walk it off. Not on the lava. Around the lava.", "Walk it off. Not on the lava. Around the lava.", null, null, null],
    ["way.9-2", "9-2", "wayside", "story", "It's hot. I'm a small bird in a large oven. Somebody should write that down.", "Hot, hot, so hot, I'm a small bird in a big oven.", null, null, null],
@@ -139,6 +139,7 @@ index 32d21ac8b..009ebb339 100644
 -  ["way.9-4", "9-4", "wayside", "story", "When he says \"Visitor,\" don't answer. When he says \"Intruder,\" really don't answer.", "When he says \"Visitor,\" don't answer. \"Intruder\"? Really don't answer.", null, null, null],
 +  ["way.9-3", "9-3", "wayside", "story", "That branch blinked. I'm a bird. I know branches.", "That branch blinked. I'm a bird. I know branches.", null, null, null],
 +  ["say.9-4.copies", "9-4", "stage hint", "help", "It does what you do! Hop. Now duck.", "It does what you do! Hop. Now duck.", null, null, null],
++  ["say.9-4.behind", "9-4", "stage hint", "help", "Behind you! They come from there, too.", "Behind you! They come from there, too.", null, null, null],
 +  ["say.9-4.tap", "9-4", "stage hint", "help", "Tap to hit it back!", "Tap to hit it back!", null, null, null],
    ["way.9-5", "9-5", "wayside", "story", "Leaf up, I didn't raise you to wobble. I didn't raise you.", "Leaf up, I didn't raise you to wobble. I didn't raise you.", null, null, null],
    ["way.9-6", "9-6", "wayside", "story", "I'm not touching the pouch. Look. Hands off. Wings off. I'm a bird.", "Not touching the pouch. Look. Hands off. Wings off. I'm a bird.", null, null, null],
@@ -211,7 +212,7 @@ index a2bebe8a5..637711745 100644
    // summit. w10after, the sky clearing after the storm, and w10night, the summit under clear stars (painted 2026-11-01), wait until the
    // rain ends with the storm: rain under a clear sky read wrong, the lead 2026-10-31)
 diff --git a/src/game/stagePlan.ts b/src/game/stagePlan.ts
-index 2a81d2e6e..d968bfabb 100644
+index 2a81d2e6e..1c3dfa95a 100644
 --- a/src/game/stagePlan.ts
 +++ b/src/game/stagePlan.ts
 @@ -59,6 +59,9 @@ const W8_MAP: ReadonlyArray<import('./types.ts').MapWord> = [
@@ -237,7 +238,7 @@ index 2a81d2e6e..d968bfabb 100644
 +    // (9-3 is a direct level (direct/level93.ts): a tap flips him over a branch or under it; two rides on somebody. Its words the lead's, 12-28)
 +    { ...S('sprint', 'Ember Canopy', 'The branches glow from inside. Tap over the fire, or under it.'), end: 'over the fire, or under\u00a0it', untimed: true },
 +    // (9-4 is a direct level (direct/level94.ts): he makes them throw the fire that lights his way; its third star: a flower out of each of the seven lanterns, LampRoadPiece.star. Its words the lead's, 12-27)
-+    { ...S('sprint', "The Drake's Doorstep", 'Low one, hop! High one, duck!'), end: 'light your own way to the\u00a0door', untimed: true },
++    { ...S('sprint', "The Drake's Doorstep", 'Low one, hop. High one, duck.'), end: 'light your own way to the\u00a0door', untimed: true },
      S('sprint', 'Vent Riding', 'Open your leaf over the vents and ride the hot air.'),
      S('purge', 'Ash Fields', 'Clear the hunters off the ash fields.'),
      S('ascent', 'Lava Steps', 'Climb the cooled lava steps.'),

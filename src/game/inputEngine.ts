@@ -1,3 +1,4 @@
+import { GlassWatch } from './stick.ts'; // (ENG-W6LEAF)
 import { KEY_THUMB, type FourWay, type FourWayDir, type ThumbReader } from './thumbs.ts';
 import { vibrate } from './haptics.ts';
 import type { InputState } from './types.ts';
@@ -79,6 +80,10 @@ export class InputEngine {
   private branchAsk: BranchSide | 'stay' | 'drop' | null = null;
   /** the engine says, every step: something comes at him on the side he is on */
   public branchHot = false;
+  /** ... or glows, or comes, and will be at him in a while: a press now is about that one */
+  public branchComes = false;
+  /** where a pull ducks him: a high one is on its way to him */
+  public duckComes = false;
   /** the recogniser: a finger lies on the glass whose tap or swipe may yet come */
   public pressing: (() => boolean) | null = null;
   /** [ENG-W9FIRE] the engine says, every step: he is where a pull down is as quick as a flick up (pullThumb.ts) */
@@ -113,8 +118,12 @@ export class InputEngine {
   public branchTurns(): boolean { return this.branchAsk !== null && this.branchAsk !== 'stay' && this.branchAsk !== 'drop'; }
   /** a press is on its way: a finger that may yet be one, or one the engine has not taken */
   public branchPress(): boolean { return this.branchAsk !== null || !!this.pressing?.(); }
+  /** (ENG-W6MUD) a tap is worth something to him here (StagePiece.tapSlides; touchGestures.ts slidTap) */
+  public tapSlides = false;
   /** the engine says, every frame: a mega punch can start (it is not cooling down), so a held thumb only announces one that will happen */
   public megaReady = true;
+  /** (ENG-W6LEAF) the glass watched, nothing taken from it: a thumb on it, a thumb pulled down (stick.ts) */
+  public readonly glass = new GlassWatch();
   /** who owns the thumbs (thumbs.ts), or null: the touch layer gives every finger to it and says nothing itself */
   public thumbs: ThumbReader | null = null;
   /** a mode takes both thumbs, or gives them back (null). Whatever was held goes with it; the same owner again changes nothing */
@@ -401,6 +410,7 @@ export class InputEngine {
     this.state.touchHold = false;
     this.onSwing = false;
     this.inCover = false;
+    this.tapSlides = false;
     this.state.left = false;
     this.state.right = false;
     this.state.up = false;

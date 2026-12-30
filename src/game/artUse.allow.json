@@ -816,12 +816,6 @@
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
-  "id": "src/assets/w6to10/props-made/w9b.json#hot-platform",
-  "owner": "w9-pieces helper",
-  "world": "W9",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
   "id": "src/assets/w6to10/props-made/w9b.json#scorched-bridge",
   "owner": "w9-pieces helper",
   "world": "W9",

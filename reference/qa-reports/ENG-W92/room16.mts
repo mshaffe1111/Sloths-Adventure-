@@ -1,0 +1,4 @@
+import { play92 } from '/home/user/Sloths-Adventure-/tools/difficulty/riseHand.ts';
+for (const who of process.argv.slice(2)) for (const s of ['normal','easy'] as const) { const T:number[]=[], all:number[]=[]; let mid=0, tot=0;
+ for (let n=1;n<=10;n++) { let t0=-1,t=0,lg=0,ended=false; const q0=play92(s, who as never, n, 400, (r:any)=>{ t+=1/30; const R=r.e.pieces.find((q:any)=>q.kind==='rise'); if (t0<0 && R.at===16 && r.p.grounded) { t0=t; lg=R.log.length; } if (t0>=0 && !ended) { for (; lg<R.log.length; lg++) { const q=R.log[lg]; if (q.what==='kind') lg=lg; if (q.what==='hole' && q.f===17) { tot++; if (q.c===1) mid++; } } if (R.at>=19) { ended=true; T.push(t-t0); } } }); all.push(q0.seconds); }
+ T.sort((a,b)=>a-b); all.sort((a,b)=>a-b); console.log(who,s,'room 16-19:',T.map(x=>x.toFixed(0)).join(' '),'| his first holes in the middle',mid,'of',tot,'| whole level',all[0].toFixed(0),all[5].toFixed(0),all[9].toFixed(0)); }

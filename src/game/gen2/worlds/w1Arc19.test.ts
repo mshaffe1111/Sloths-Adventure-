@@ -5,6 +5,10 @@
  * between; Easy never harder than Normal.
  * Planted faults: reference/qa-reports/BUILD-19/planted-faults.py (each one turns a named test here red).
  */
+import { setDifficulty } from '../../difficulty.ts';
+import { RealPlay } from '../../realPlay.ts';
+import { easyStage } from '../../easyMode.ts';
+import { generateStage } from '../../stageGenerator.ts';
 import '../../headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -91,13 +95,15 @@ test('1-9 the arc beat for beat, on every roll and both settings', () => {
   }
 });
 
-test("1-9's boas: the designed eleven on both settings (no top-up: its goal is petals), each beside its tool; two eagles", () => {
+test("1-9's boas: the designed eleven on both settings, the second on the stair marked to go on Easy (the lead, 12-30; no top-up: its goal is petals), each beside its tool; two eagles", () => {
   const PER: Record<string, number> = { 'w1-19-forest-freeze': 2, 'w1-19-stair': 2, 'w1-19-miss': 1, 'w1-19-roost': 1, 'w1-19-read-load': 1, 'w1-19-read-roost': 1, 'w1-19-read-bare': 1, 'w1-19-hunters': 1, 'w1-19-old-boa': 1 };
   for (const d of BOTH) for (const seed of SEEDS) {
     const st = built(seed, d);
     const tag = `${d} seed ${seed}`;
-    assert.equal(st.enemies.filter((e) => e.type === 'boa').length, 11, `${tag}: eleven boas`);
+    assert.equal(st.enemies.filter((e) => e.type === 'boa').length, 11, `${tag}: its boas`);
     for (const [id, n] of Object.entries(PER)) assert.equal(boasIn(st, id).length, n, `${tag}: ${id}`);
+    // (Easy: one fewer, the stair's second; easyMode.ts)
+    assert.deepEqual(st.enemies.filter((e) => (e as { outOnEasy?: true }).outOnEasy).map((e) => e.x), d === 'easy' ? [boasIn(st, 'w1-19-stair')[1].x] : [], `${tag}: who is not there on Easy`);
     for (const id of ['w1-19-arrival', 'w1-19-exit']) assert.equal(boasIn(st, id).length, 0, `${tag}: no boa in ${id}`);
     // (a trapped boa lies under its own load: beat 1 and the first read; and beat 1's handle is outside Easy's engage, 195 px)
     for (const [id, k] of [['w1-19-forest-freeze', 1], ['w1-19-read-load', 0]] as const) {
@@ -120,6 +126,14 @@ test("1-9's boas: the designed eleven on both settings (no top-up: its goal is p
   }
 });
 
+test("1-9 on Easy as it is played: ten boas; Normal has its eleven", () => {
+  const boas = (d: 'normal' | 'easy') => { const g = generateStage(cfg, d); return (d === 'easy' ? easyStage(g) : g).enemies.filter((e) => e.type === 'boa').length; };
+  assert.deepEqual([boas('normal'), boas('easy')], [11, 10]);
+});
+test("1-9 on Easy still asks for 21 petals as it is played, though a boa is gone: its goal counts petals, never animals (it asked for 12 for an afternoon, 12-30; REL-52 saw it)", () => {
+  setDifficulty('easy');
+  try { const st = (new RealPlay('1-9', 1) as unknown as { stage: { config: { targetCount: number }; enemies: unknown[] } }).stage; assert.deepEqual([st.config.targetCount, st.enemies.length], [21, 12]); } finally { setDifficulty('normal'); }
+});
 test("beat 2: the freeze boa a root step below the bough he stands on, inside its engage from the step's edge, so a rear can't reach him there", () => {
   for (const d of BOTH) for (const seed of SEEDS) {
     const st = built(seed, d);

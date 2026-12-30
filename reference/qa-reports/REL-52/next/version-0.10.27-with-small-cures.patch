@@ -1,0 +1,35 @@
+diff --git a/package.json b/package.json
+index c1a48a3a48..6e0d7063cf 100644
+--- a/package.json
++++ b/package.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "sloths-rainforest-adventures",
+   "private": true,
+-  "version": "0.10.26",
++  "version": "0.10.27",
+   "type": "module",
+   "scripts": {
+     "dev": "vite --port=3000 --host=0.0.0.0",
+diff --git a/src/game/whatsNew.ts b/src/game/whatsNew.ts
+index 79688b0ce6..de15609376 100644
+--- a/src/game/whatsNew.ts
++++ b/src/game/whatsNew.ts
+@@ -19,6 +19,17 @@ export interface Release {
+ }
+ 
+ export const WHATS_NEW: Release[] = [
++  {
++    version: '0.10.27',
++    date: '2026-12-26',
++    title: 'Everybody to bed',
++    items: [
++      'Two new stages in World 8! Nobody to fight, and I can\'t lose a heart there.',
++      '8-7: seven little ones walk in their sleep. I\'m the wall, and I\'m the bridge!',
++      '8-8: the whole tree is up! I bump them from below, then roll them into bed.',
++      'If I keep falling in one spot, Dot tells me what to do. Thank you, Dot!',
++    ],
++  },
+   {
+     version: '0.10.26',
+     date: '2026-12-25',

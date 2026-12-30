@@ -1,0 +1,4 @@
+upright  hop: right 24 px up in 0.12 s        240:ok   200:ok   180:ok   160:ok   140:ok   120:ok    14 px at  80  answers  151 /  167   up again  367
+upright  hop: left 24 px up in 0.12 s         240:ok   200:ok   180:ok   160:ok   140:ok   120:ok    14 px at  80  answers  151 /  152   up again  367
+sideways hop: right 24 px up in 0.12 s        240:ok   200:ok   180:ok   160:ok   140:ok   120:ok    14 px at  93  answers  149 /  168   up again  367
+sideways hop: left 24 px up in 0.12 s         240:ok   200:ok   180:ok   160:ok   140:ok   120:ok    14 px at  81  answers  149 /  150   up again  367

@@ -33,7 +33,7 @@ Laid wrong, the level does not build and says why (heatFaults): no cool place in
 | Easy: never / late / child | 31 / 54 to 56 / 51 to 62 s | 0 / 0 / 0 to 2 |
 
 The lead's ruling (3:27 PM): a child sat 6 to 10 times, too often. Standing time alone changed almost nothing (3 to 7 s: 5 to 10 sits): it was his slow running that sat him down, so running got longer, too. **The price: who only runs now loses 1 s to the heat, where he lost 6.** The test holds the lead's numbers (child 4, late 5).
-Not one heart lost in any play. Built page, a finger on the glass, to the door: upright and sideways, Normal and Easy (49 s; Easy before the last change of numbers); at each of about 500 to 670 looks on hot ground something cool was in the picture.
+Not one heart lost in any play. (**Corrected:** until 3:42 PM the headless thumbs could not be hurt at all, a RealPlay is `safe` unless told, so their "no heart" proved nothing; the finger on the page could be. Since then they can be hurt, and lose none: the same numbers.) Built page, a finger on the glass, to the door: upright and sideways, Normal and Easy (49 s; Easy before the last change of numbers); at each of about 500 to 670 looks on hot ground something cool was in the picture.
 Each cure taken out turns its test red: the slower pace, the sitting, getting up cooler, ending at once.
 
 ## World 9's list
@@ -45,7 +45,7 @@ Each cure taken out turns its test red: the slower pace, the sitting, getting up
 | | |
 |---|---|
 | `hotNow(x0, x1, y)` | this ground is hot now; the glow is drawn here (9-4's look) |
-| `coolNow(x0, x1, y)` | shade here now, as wide as it is by now; the blue on the ground is drawn here, the crown or the sleeper by whoever says so (9-1, 9-6) |
+| `coolNow(x0, x1, y, own?)` | shade here now, as wide as it is by now; a dark patch on the ground is drawn here, the crown or the sleeper by whoever says so (9-1, 9-6); `own`: he draws his own shadow, too |
 | `coolHim()` | nothing warms him this step (9-6's mud, 9-9's sock) |
 | `warmHim(by)` | he is this much hotter, once: 9-1's landings (the lead, 3:29 PM: a hop is the way over everywhere, but where a level's own piece says otherwise) |
 | `isHot(x, y)` | is this spot hot now, shade counted (9-1's stick) |
@@ -55,6 +55,8 @@ Each cure taken out turns its test red: the slower pace, the sitting, getting up
 - `kind: 'earth'` in `cools`: soft ground where he can MAKE a shade. It is not cool and draws nothing, but it counts as a cool place in sight: 9-1's turn ("no shade is in sight") could not be laid without it. The lead: only where he can make the shade himself and has learned it. No check sees that; it is the level's own to keep.
 - **The check cannot see what is said in play.** That a cool place is in sight from 9-4's look, and that its heat never lasts, is that level's own to test.
 - Looked at on the built page, both ways up, with a stand-in that slides and one that opens. Not yet used by a real level.
+
+**Shade is dark, not blue (the lead, 4:02 PM: blue read as water):** in the shape of the leaf, the rock, the cloud or the wing that makes it. The two stills here show the first look, in blue.
 
 ## Still not built
 - Hot ground laid on a floor that moves or falls (9-5, 9-9). A piece can say it with `hotNow` each step.
