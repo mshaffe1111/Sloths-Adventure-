@@ -13588,7 +13588,8 @@ export class GameEngine {
         if (this.stageHint?.text === text) this.clearGuide();
       },
       passTip: (text) => this.callbacks.onGuide?.(text, 0, true),
-      hurt: () => this.damagePlayer(1, undefined, false, 'tea'), // ENG-W5G: hot tea
+      // ENG-W5G: hot tea. (It falls on him from above: caught in the air he does not go up from it, or the knock is a third jump, and a ride is passed without its trolley. ENG-STEPFOOT)
+      hurt: () => { const falls = p.grounded ? null : Math.max(0, p.vy); this.damagePlayer(1, undefined, false, 'tea'); if (falls !== null) p.vy = Math.max(p.vy, falls); },
       float: (text, x, y, color, life) => this.addFloatingText(text, x, y, color, life),
       rescue: () => {
         p.crittersRescued++;
