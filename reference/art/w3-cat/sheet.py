@@ -19,7 +19,9 @@ def cat(n,look=(.4,.1),shut=0,ears=(-16,16)):
         x,y=r(x,y); e=lambda a,b,c,dx=0,dy=0:d.ellipse([x+dx*Z-a*Z,y+dy*Z-b*Z,x+dx*Z+a*Z,y+dy*Z+b*Z],fill=c)
         if shut: d.arc([x-rx*Z,y-ry*Z*.9,x+rx*Z,y+ry*Z*.6],20,160,fill=(12,13,26),width=int(3.4*Z)); continue
         e(rx+1.9,ry+1.9,(13,14,27)); e(rx,ry,(178,238,130)); e(rx*.55,ry*.75,(11,13,24),look[0]*rx*.3,look[1]*ry*.3); e(ry*.24,ry*.24,(255,255,255),look[0]*rx*.3-2,-ry*.3)
-    x,y=r(41,-12); lay(W,'ear',x,y,ha+math.radians(ears[0])); return W
+    x,y=r(41,-12); lay(W,'ear',x,y,ha+math.radians(ears[0]))
+    if n=='sit1': q=P['sit1']; lay(W,'arm',gx+q['arm'][0]*Z,gy+q['arm'][1]*Z)  # (the arm he washes: over his face)
+    return W
 if __name__=='__main__':
     N=[n for n in ('sit','sit1','stalk','lifts','leap','flat','walk0','walk1','walk2','walk3','walk4','walk5') if n in P]; c=3; w,h=640,444; O=Image.new('RGB',(c*w,-(-len(N)//c)*(h+4)),(58,68,86)); d=ImageDraw.Draw(O)
     for i,n in enumerate(N): q=cat(n,shut=n in('flat','sit1')).resize((w,h),Image.LANCZOS); O.paste(q,(i%c*w,i//c*(h+4)),q); d.text((i%c*w+8,i//c*(h+4)+h-18),n,fill=(230,230,220))
