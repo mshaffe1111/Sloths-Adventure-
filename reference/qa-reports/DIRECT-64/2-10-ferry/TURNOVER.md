@@ -15,7 +15,7 @@ Rules those tests held moved to a guardian who is still fought (the crash into t
 ## Files of his own
 | File | What |
 |---|---|
-| src/game/ferry.ts, ferry.test.ts | the rule, 35 tests |
+| src/game/ferry.ts, ferry.test.ts | the rule, 36 tests |
 | src/game/pieces/ferryPiece.ts | the guardians' frame's piece with his back under it |
 | src/game/pieces/ferryPaint.ts | draws him |
 | src/game/direct/level210.ts, level210.test.ts | the level: his row, all his words, the layout; 6 tests of the real one |
