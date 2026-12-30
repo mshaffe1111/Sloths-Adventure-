@@ -228,6 +228,18 @@ test('HEARD, NOT ONLY LAID (ENG-W5H, 9-5): every line of the level comes out of 
   const stick = (set: Setting) => says('one', set, (o) => { o.hold(1); o.r.stand(o.X + S99.one.step - 90, F); o.wait(13); }); assert.ok(stick('easy').includes('Flick up, with the stick!')); assert.ok(!stick('normal').includes('Flick up, with the stick!'), 'only on Easy');
 });
 
+test('DOT AND FLICKER TALK IN THE PORCH, all four lines: who is not in the picture is not heard (speaker.ts), so he rides on the strap, in every room, both ways up', async () => {
+  const { RealPlay } = await import('./realPlay.ts'), { stageLine } = await import('./wayside.ts'), { speakerOn } = await import('./speaker.ts');
+  const talk = stageLine(9, 9)!; assert.deepEqual([talk, ...talk.more!].map((q) => q.who), ['Dot', 'Flicker', 'Dot', 'Flicker']);
+  for (const [w, h] of [[390, 844], [844, 390]]) {
+    const r = new RealPlay('9-9', 1), e = r.e as unknown as { viewCssW: number; viewCssH: number; applyZoom(): void; updateCamera?: unknown; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number }; guideView(o: object): { w5?: never[]; dotAway?: boolean } };
+    delete e.updateCamera; e.viewCssW = w; e.viewCssH = h; e.applyZoom();
+    for (const [x, y] of [[r.stage.spawnX, r.stage.spawnY], ...r.stage.checkpoints!.map((c) => [c.x, c.y])]) {
+      r.stand(x, y); for (let k = 0; k < 90; k++) r.frame({}); const v = e.guideView({ flags: {} }), c = e.camera;
+      assert.ok(!v.dotAway && speakerOn('Flicker', v.w5 ?? [], r.p.x, { x0: c.x, x1: c.x + c.viewportWidth, y0: c.y, y1: c.y + c.viewportHeight }), `${w}: he is not in the picture at ${x}`);
+    }
+  }
+});
 test('WHO COMES BACK TO A ROOM FINDS IT WHOLE (the lead, 12-30): after closing the game he stands at its flag, every thing in its first place, and gets out from there; all seven rooms, late, sloppy and wild, on both settings, and nothing in them costs him a heart, a fall or a step back', async () => {
   const { HOARD_PLAYS, hoardCosts } = await import('./direct/hoardCosts.ts'), { RealPlay } = await import('./realPlay.ts'), { setDifficulty } = await import('./difficulty.ts');
   try {
