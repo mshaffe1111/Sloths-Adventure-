@@ -8,12 +8,12 @@ import { drawSheet } from './sheetBake.ts';
 export const CAT_SMALL_URL = new URL('../assets/w3-310/cat-small.webp', import.meta.url).href;
 /** the sheet, and in it (px) each picture and the point between his feet; `face`: his head, for the round window beside his name */
 export const CAT_SMALL = {
-  w: 1633, h: 366,
-  sits: { x: 0, y: 0, w: 496, h: 346, footX: 274, footY: 341 }, horn: { x: 540, y: 0, w: 552, h: 285, footX: 320, footY: 280 }, after: { x: 1136, y: 0, w: 497, h: 366, footX: 271, footY: 361 },
-  face: { x: 262, y: 0, w: 234, h: 240 },
+  w: 1558, h: 419,
+  sits: { x: 0, y: 0, w: 451, h: 394, footX: 264, footY: 390 }, horn: { x: 495, y: 0, w: 562, h: 298, footX: 324, footY: 293 }, after: { x: 1101, y: 0, w: 457, h: 419, footX: 262, footY: 415 },
+  face: { x: 208, y: 0, w: 243, h: 240 },
 } as const;
-/** story card units to a picture px (bossArt.ts drawPaintedCardBoss): 300 scene units high at scale 1, sitting */
-const K = 300 / 341 / (3 * 0.62 * 1.3);
+/** story card units to a picture px (bossArt.ts drawPaintedCardBoss): 330 scene units high at scale 1, sitting */
+const K = 330 / 390 / (3 * 0.62 * 1.3);
 
 let img: HTMLImageElement | null = null, ready = false;
 /** asked for, and there */
@@ -26,7 +26,7 @@ export function loadCatSmall(): boolean {
   return ready;
 }
 /** his two eyes where he sits: their middles and how far round each (px in the sheet) */
-const EYES = [[411, 145, 27, 27], [464, 140, 18, 25]] as const;
+const EYES = [[366, 143, 28, 27], [420, 136, 18, 25]] as const;
 /** only his eyes, as they lie in the picture: what shows of him in the dark */
 export function drawCatEyes(ctx: CanvasRenderingContext2D): void {
   if (!loadCatSmall()) return;
