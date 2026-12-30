@@ -1,0 +1,336 @@
+[
+ {
+  "id": "swim",
+  "stage": "6-1",
+  "title": "Swim",
+  "riddle": "Sloths are slow everywhere but here.",
+  "intro": "In clear water Pokey is quick, and he knows it. If you can't see the bottom, get out: that water is somebody's.",
+  "lines": [
+   {
+    "glyph": "run",
+    "how": "Hold your thumb where you want to go",
+    "what": "Swim there"
+   },
+   {
+    "glyph": "down",
+    "how": "Slide down",
+    "what": "Dive",
+    "sub": "let go and he floats back up"
+   },
+   {
+    "glyph": "up",
+    "how": "Flick up at the top",
+    "what": "Leap out"
+   }
+  ]
+ },
+ {
+  "id": "under",
+  "stage": "6-2",
+  "title": "Under the branch",
+  "riddle": "Which side of a branch is the right one? Yes.",
+  "intro": "A sloth is as happy under a branch as on it. On a pale, claw-worn one he can roll right around.",
+  "lines": [
+   {
+    "glyph": "down",
+    "how": "Hold down on a pale root",
+    "what": "Roll under and hang"
+   },
+   {
+    "glyph": "run",
+    "how": "Slide left or right",
+    "what": "Creep along"
+   },
+   {
+    "glyph": "up",
+    "how": "Flick up",
+    "what": "Back on top"
+   }
+  ]
+ },
+ {
+  "id": "dig",
+  "stage": "6-4",
+  "title": "Dig",
+  "riddle": "That's no wall.",
+  "intro": "Soft mud gives way if he keeps at it. Three good shoves and the hole stays open.",
+  "lines": [
+   {
+    "glyph": "run",
+    "how": "Slide into the mud and keep pushing",
+    "what": "Dig sideways"
+   },
+   {
+    "glyph": "down",
+    "how": "Stand on it, slide down and hold",
+    "what": "Dig down"
+   }
+  ]
+ },
+ {
+  "id": "basket",
+  "stage": "6-5",
+  "title": "In the basket",
+  "riddle": "Nobody looks twice at lunch.",
+  "intro": "Inside a basket Pokey is just a basket, as long as he holds still while the otters look.",
+  "lines": [
+   {
+    "glyph": "run",
+    "how": "Slide left or right",
+    "what": "Shuffle"
+   },
+   {
+    "glyph": "hold",
+    "how": "Lift your thumb",
+    "what": "Sit still, like lunch"
+   },
+   {
+    "glyph": "up",
+    "how": "Flick up",
+    "what": "Hop out"
+   }
+  ]
+ },
+ {
+  "id": "cracked",
+  "stage": "7-1",
+  "title": "Cracked tiles",
+  "riddle": "It holds. For now.",
+  "intro": "A cracked tile falls a moment after the first step. Run on, and it was a road. Step back, and it drops on whatever is below.",
+  "lines": [
+   {
+    "glyph": "run",
+    "how": "Keep going",
+    "what": "Cross it"
+   },
+   {
+    "glyph": "run",
+    "how": "Step on, then step back",
+    "what": "Drop it"
+   }
+  ]
+ },
+ {
+  "id": "knock",
+  "stage": "7-5",
+  "title": "Knock first",
+  "riddle": "He's asleep, not gone.",
+  "intro": "Some stones are asleep standing up. Wake one politely and he comes along, walking where you walked.",
+  "lines": [
+   {
+    "glyph": "tap",
+    "how": "Tap in front of him",
+    "what": "Knock"
+   },
+   {
+    "glyph": "run",
+    "how": "Walk on",
+    "what": "He follows, a moment late"
+   }
+  ]
+ },
+ {
+  "id": "push",
+  "stage": "7-7",
+  "title": "Push a stone",
+  "riddle": "It goes. It just doesn't come back.",
+  "intro": "Lean on a round stone and it rolls. Pokey can push it but never pull it, so look where it will end up first.",
+  "lines": [
+   {
+    "glyph": "run",
+    "how": "Slide into it and hold",
+    "what": "Push"
+   },
+   {
+    "glyph": "hold",
+    "how": "Lift your thumb",
+    "what": "It settles"
+   }
+  ]
+ },
+ {
+  "id": "bloom",
+  "stage": "8-2",
+  "title": "The sleepy flower",
+  "riddle": "Close your eyes, and there's a branch.",
+  "intro": "Hang from the big flower and let go, and Pokey dreams. In the dream other branches are there. Another flower wakes him up.",
+  "lines": [
+   {
+    "glyph": "hold",
+    "how": "Jump to the stem and keep your thumb down",
+    "what": "Hang on"
+   },
+   {
+    "glyph": "hold",
+    "how": "Lift your thumb",
+    "what": "Fall asleep, or wake up"
+   }
+  ]
+ },
+ {
+  "id": "caught",
+  "stage": "8-3",
+  "title": "Thrown and caught",
+  "riddle": "Somebody up there has her hands out.",
+  "intro": "The night monkeys throw Pokey from one to the next. Fly only to one whose eyes are open. Shut eyes don't catch.",
+  "lines": [
+   {
+    "glyph": "up",
+    "how": "Flick up near the top of the swing",
+    "what": "Fly to the next one"
+   },
+   {
+    "glyph": "run",
+    "how": "Hold your other thumb to one side",
+    "what": "Swing wider"
+   }
+  ]
+ },
+ {
+  "id": "swoop",
+  "stage": "8-6",
+  "title": "Swoop",
+  "riddle": "To go up, go down first.",
+  "intro": "The leaf folds when you let go and opens when you hold. The longer he falls, the higher he comes up.",
+  "lines": [
+   {
+    "glyph": "hold",
+    "how": "Lift your thumb",
+    "what": "Fold the leaf and dive"
+   },
+   {
+    "glyph": "hold",
+    "how": "Put it down again and hold",
+    "what": "Open it and swoop up"
+   }
+  ]
+ },
+ {
+  "id": "bridge",
+  "stage": "8-7",
+  "title": "Wall and bridge",
+  "riddle": "You are the bridge.",
+  "intro": "Sleepwalkers go straight on, whatever is there. Pokey can be a wall, or he can be a bridge.",
+  "lines": [
+   {
+    "glyph": "hold",
+    "how": "Lift your thumb and stand in their way",
+    "what": "They turn around"
+   },
+   {
+    "glyph": "run",
+    "how": "Step off into the gap",
+    "what": "Hang there, and they cross"
+   }
+  ]
+ },
+ {
+  "id": "call",
+  "stage": "8-9",
+  "title": "Call",
+  "riddle": "Come!",
+  "intro": "The little ones run to the spot where he called. So do the big moths, so call, and then don't be there.",
+  "lines": [
+   {
+    "glyph": "tap",
+    "how": "Tap",
+    "what": "Call"
+   }
+  ]
+ },
+ {
+  "id": "stick",
+  "stage": "9-1",
+  "title": "The bouncing stick",
+  "riddle": "The ground is hot. The stick doesn't mind.",
+  "intro": "Come down on the stick and it throws him up again. Hot ground burns a little off it each time.",
+  "lines": [
+   {
+    "glyph": "hold",
+    "how": "Jump, and keep your thumb down",
+    "what": "Bounce"
+   },
+   {
+    "glyph": "down",
+    "how": "Slide down in the air",
+    "what": "Push it in: higher off hard ground, a tree in soft earth"
+   },
+   {
+    "glyph": "hold",
+    "how": "Lift your thumb",
+    "what": "Stand"
+   }
+  ]
+ },
+ {
+  "id": "coals",
+  "stage": "9-4",
+  "title": "Coals in the dark",
+  "riddle": "Let it by. It's not for you.",
+  "intro": "A coal that flies past lights the lamp behind him, and a lit lamp opens the road.",
+  "lines": [
+   {
+    "glyph": "up",
+    "how": "Flick up",
+    "what": "Hop a low one"
+   },
+   {
+    "glyph": "down",
+    "how": "Slide down",
+    "what": "Duck a high one"
+   }
+  ]
+ },
+ {
+  "id": "flip",
+  "stage": "9-5",
+  "title": "Red and black steps",
+  "riddle": "Whatever gets landed on, flips.",
+  "intro": "Black holds. Red sinks after a moment. Every landing turns a step over, so think about the way back.",
+  "lines": [
+   {
+    "glyph": "jump",
+    "how": "Flick to the side you want",
+    "what": "One flick, one step"
+   }
+  ]
+ },
+ {
+  "id": "bend",
+  "stage": "9-7",
+  "title": "Bend the tree",
+  "riddle": "Pull back. Wait for it.",
+  "intro": "Hold on to the top of a tree and pull. The further it bends, the further he flies the other way.",
+  "lines": [
+   {
+    "glyph": "run",
+    "how": "Slide back and hold",
+    "what": "Bend it"
+   },
+   {
+    "glyph": "hold",
+    "how": "Lift your thumb",
+    "what": "Let go and fly"
+   }
+  ]
+ },
+ {
+  "id": "hands",
+  "stage": "9-9",
+  "title": "Two hands",
+  "riddle": "And three things.",
+  "intro": "Pokey carries one thing in each hand and picks up what he walks over. With both full, something has to wait.",
+  "lines": [
+   {
+    "glyph": "tap",
+    "how": "Tap",
+    "what": "Put down what he picked up last"
+   },
+   {
+    "glyph": "tap",
+    "how": "Tap at a shape in the dust",
+    "what": "Fit the thing into it"
+   }
+  ]
+ }
+]

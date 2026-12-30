@@ -1,0 +1,210 @@
+[
+ {
+  "id": "polite_chairs",
+  "stage": "5-2",
+  "rank": 1,
+  "name": "The Polite Chairs",
+  "tip": "Slide back to face them, and they freeze. Never sit down.",
+  "story": "The Queen's chairs bow when a guest goes by. They have waited years for one who stays, so they creep a little closer to be sure. No one has told them that the creeping is why guests leave."
+ },
+ {
+  "id": "cake_beetles",
+  "stage": "5-3",
+  "rank": 2,
+  "name": "The Cake Beetles",
+  "tip": "Fast asleep, and hard as a plate. Flick up and step across.",
+  "story": "The beetles came to the tea table for one bite of cake. Just one. That was a while ago. They breathe slowly and don't notice feet. \"Must be good cake,\" said Pokey, and kept walking."
+ },
+ {
+  "id": "minute_sitters",
+  "stage": "5-7",
+  "rank": 3,
+  "name": "The Just-a-Minute Crowd",
+  "tip": "They only sat down for a minute. Climb past them. Don't join.",
+  "story": "Everyone in this tree was on the way somewhere. Then they saw a cup of tea and a soft place, and sat down for just a minute. The tea is still warm. That's the part Pokey doesn't like."
+ },
+ {
+  "id": "somebody_hungry",
+  "stage": "6-2",
+  "rank": 1,
+  "name": "Somebody Hungry",
+  "tip": "Hang under a root, thumb off, or tap fruit down to him.",
+  "story": "Somebody strolls along under the gray water, in step with whoever is above it. Fruit makes him stop, and then burp. He pokes at feet with a spear, misses by an inch and says excuse me. Pokey thinks that's worse."
+ },
+ {
+  "id": "yawning_manatee",
+  "stage": "6-3",
+  "rank": 1,
+  "name": "The Yawning Manatee",
+  "tip": "That gray rock is her back. Flick up and ride along.",
+  "story": "She looks like a rock until she yawns. Then Pokey yawns, and Dot yawns, and there goes the morning. When her whole family moves at once it's a stampede. It is a slow one. You could knit during it."
+ },
+ {
+  "id": "fishing_heron",
+  "stage": "6-3",
+  "rank": 3,
+  "name": "The Fishing Heron",
+  "tip": "Step on while her head is down. She swallows, up you go.",
+  "story": "The heron keeps her head low until there is a fish, and high until it is swallowed. She has never asked who is standing on it. She may be polite. She may not have noticed."
+ },
+ {
+  "id": "otter_lookouts",
+  "stage": "6-5",
+  "rank": 2,
+  "name": "The Otter Lookouts",
+  "tip": "Lift your thumb while they look. Move when they turn away.",
+  "story": "The otters watch the river by turns, so that one of them can always nap. A basket with a sloth in it is still a basket. A basket that giggles gets a second look."
+ },
+ {
+  "id": "climbing_stones",
+  "stage": "7-2",
+  "rank": 3,
+  "name": "The Climbing Stones",
+  "tip": "Flick up onto one. Two eyes open where it comes out next.",
+  "story": "These stones have lived in the same wall forever and never once seen the top. Then a sloth started up it. They go in, they come out a little higher, and they look at him as if this was their idea."
+ },
+ {
+  "id": "sneezing_face",
+  "stage": "7-2",
+  "rank": 2,
+  "name": "The Face That Sneezes",
+  "tip": "Stand on its nose and lift your thumb. Wait for it.",
+  "story": "A face as big as a house is set in the old wall. It has held still for longer than anyone can remember, with moss up its nose. Pokey stood on it for one breath. That did it."
+ },
+ {
+  "id": "stone_sentry",
+  "stage": "7-5",
+  "rank": 1,
+  "name": "The Stone Sentry",
+  "tip": "Tap to wake him. He walks where you walked, a moment late.",
+  "story": "He has slept standing at the same door so long that there's dust on his feet. Knock, and he lifts his moss like a hat. He is bald under it. Then he comes along, politely, and doesn't ask where."
+ },
+ {
+  "id": "laughing_stone",
+  "stage": "7-7",
+  "rank": 1,
+  "name": "The Stone That Laughs",
+  "tip": "Slide into it to push. You can't pull, so think first.",
+  "story": "A small round stone sleeps on the hillside. Push it off the wrong edge and it laughs, and it still doesn't wake up. Pokey is seeing it home. It is not far. It is just mostly the wrong way."
+ },
+ {
+  "id": "rolling_heads",
+  "stage": "7-4",
+  "rank": 2,
+  "name": "The Rolling Heads",
+  "tip": "Stay on top. Slide sideways, and it leans that way next.",
+  "story": "Two great stone heads lost their bodies a long time ago, and rolling is all they have left. They sleep until someone leans. Then they go down through the whole temple, floor by floor, with their eyes wide open."
+ },
+ {
+  "id": "dream_tapir",
+  "stage": "8-2",
+  "rank": 2,
+  "name": "The Dream Tapir",
+  "tip": "It sleeps wherever you wake. Flick up onto its back.",
+  "story": "The tapir follows Pokey through every dream because it likes the company. It likes fruit better. Wherever he wakes up it is already there, asleep, as if it had always been in that spot. He tries not to take the fruit part personally."
+ },
+ {
+  "id": "night_catchers",
+  "stage": "8-3",
+  "rank": 1,
+  "name": "The Catching Monkeys",
+  "tip": "Hang on. Flick up when somebody holds out her hands.",
+  "story": "The night monkeys play catch until the moon goes down. Last night it was a mango. Tonight it's Pokey, who is rounder and says thank you. Never fly to one with her eyes shut. She is only resting them, but still."
+ },
+ {
+  "id": "offended_moth",
+  "stage": "8-5",
+  "rank": 1,
+  "name": "The Offended Moth",
+  "tip": "Touch her and you hold on. Flick up to push off.",
+  "story": "All she wants is to visit her flowers in peace. A sloth keeps grabbing her feet and kicking off. He says sorry every time, and he means it every time. She forgets all about him whenever there is a lamp."
+ },
+ {
+  "id": "the_dozer",
+  "stage": "8-6",
+  "rank": 3,
+  "name": "The Dozer",
+  "tip": "Land softly beside her. When she turns over, up you go.",
+  "story": "The Dozer is the biggest sleeper in the wood, with her own wing for a blanket. When she sighs, out comes gold dust. When she rolls over, anybody close by goes straight up in the air. She has no idea."
+ },
+ {
+  "id": "seven_sleepwalkers",
+  "stage": "8-7",
+  "rank": 1,
+  "name": "The Seven Sleepwalkers",
+  "tip": "Lift your thumb in their way, they turn. Hang, they cross.",
+  "story": "Seven little ones share one nest. On the darkest night they all got up and walked off in their nightcaps, sound asleep. The beds were still warm. Dot counted them home, a little slower each time."
+ },
+ {
+  "id": "the_pretender",
+  "stage": "8-8",
+  "rank": 3,
+  "name": "The One Who Pretends",
+  "tip": "She creeps out behind you. Turn around and walk at her.",
+  "story": "Everybody in the big tree is in bed, and one of them has an eye open. Look at her and she stands there asleep, with one paw in the air. Look away and she isn't there. She has excellent hearing for someone asleep."
+ },
+ {
+  "id": "three_cubs",
+  "stage": "8-9",
+  "rank": 2,
+  "name": "The Three Who Come",
+  "tip": "Tap to call. They run to you, and so do the moths.",
+  "story": "Three small cubs can't find their way home in the dark. They come at a run when Pokey calls, and then sit right down where he was. So do the big moths. He has asked the moths to stop. They came."
+ },
+ {
+  "id": "belly_jaguars",
+  "stage": "9-1",
+  "rank": 3,
+  "name": "The Belly-Up Jaguars",
+  "tip": "Come down on a full belly. That one throws you highest.",
+  "story": "On hot days the jaguars lie on their backs and leave their bellies to the breeze. They don't mind being bounced on. Breathed in, one of them can throw a sloth over a rock. Breathed out, she can't be bothered."
+ },
+ {
+  "id": "branch_with_knees",
+  "stage": "9-3",
+  "rank": 1,
+  "name": "The Branch with Knees",
+  "tip": "Tap to swing under it before an ember rolls by.",
+  "story": "Pokey had been walking on it for a while when it took a step. It's a stick insect, and it is so afraid of fire that it goes stiff. It lives above a river of fire. When Pokey went first, it followed."
+ },
+ {
+  "id": "lamp_thrower",
+  "stage": "9-4",
+  "rank": 1,
+  "name": "The Lamp Thrower",
+  "tip": "Flick up over a low coal. Slide down under a high one.",
+  "story": "Somebody in the dark throws hot coals down the road. They miss Pokey and light the lamps behind him, one after another. It's either terrible aim or the kindest thing that has happened to him all day."
+ },
+ {
+  "id": "hopping_boulder",
+  "stage": "9-5",
+  "rank": 3,
+  "name": "The Hopping Boulder",
+  "tip": "It hops after you. Flick up and land on top of it.",
+  "story": "It's round, it's heavy, and it goes wherever Pokey goes. It turns his black steps red again and seems to think it's helping. By the top of the tower it had sat down beside him. He was too tired to argue."
+ },
+ {
+  "id": "hot_ocelots",
+  "stage": "9-6",
+  "rank": 1,
+  "name": "The Ocelots of the Ash",
+  "tip": "Stand still beside one. He takes the mud and falls asleep.",
+  "story": "The ground in the ash fields is too hot to lie on, and no one there has slept in days. They don't want to eat Pokey. They want his mud. The big ones ask, and the little ones grab."
+ },
+ {
+  "id": "worn_out_one",
+  "stage": "9-6",
+  "rank": 1,
+  "name": "The Worn-Out Little One",
+  "tip": "Too tired to grab. Give his mother the mud. She'll bring it.",
+  "story": "The other little ones pop out of the ash and snatch. This one just lies there and looks. His mother gave him the only coat of mud she had, and sat back down on the hot ground without one."
+ },
+ {
+  "id": "light_behind",
+  "stage": "9-8",
+  "rank": 2,
+  "name": "The Light Behind Him",
+  "tip": "It goes where you went. Stop at a knot, and it waits.",
+  "story": "It goes where Pokey went and hops where he hopped, a moment later. Every lamp he walked past, it lit. He ran from it most of the way up the tower, which is how they both got there."
+ }
+]
