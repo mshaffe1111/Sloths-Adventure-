@@ -89,6 +89,6 @@ export const STRIP_SHA: Readonly<Record<string, string>> = {"w1-far":"38337b0613
   "w8sunset-near":"ca6a2aa39a", "w8sunset-sky":"04e6569028", "w9-far":"0496848230", "w9-mid":"7068478432", "w9-near":"b2acb10f75",
   "w9-sky":"07a23e28d9", "w9ash-far":"082fbc9726", "w9ash-mid":"323a201c1f", "w9ash-near":"d27cb7b390", "w9ash-sky":"56ca153537",
   "w9crust-far":"0c5ae73697", "w9crust-mid":"90e3960f7e", "w9crust-near":"df69249217", "w9crust-sky":"d0c683c40d", "w9dawn-near":"c6c556750e",
-  "w9leaf-far":"af0a6af0b7", "w9leaf-mid":"3ec7d1d974", "w9leaf-near":"5409fed2ba", "w9leaf-sky":"b5cfccfd04", "w9night-far":"b4d868b5a6",
+  "w9leaf-far":"af0a6af0b7", "w9leaf-mid":"3ec7d1d974", "w9leaf-near":"5409fed2ba", "w9leaf-sky":"b5cfccfd04", "w9night-far":"f09572a712",
   "w9night-mid":"78c686ad54", "w9night-near":"22f94c3cd8", "w9night-sky":"5b40569ffb", "w9noon-far":"c733d2f0dd", "w9noon-mid":"53e5302bb3",
   "w9noon-near":"8f8ed7b8d5", "w9noon-sky":"ab03143364", "w9rose-far":"66b63f216b", "w9rose-mid":"f2ba7ba866", "w9rose-sky":"6419304126"};
