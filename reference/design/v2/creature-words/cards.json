@@ -1,5 +1,21 @@
 [
  {
+  "id": "giant_sloth",
+  "stage": "3-3",
+  "rank": 1,
+  "name": "The Giant Sloth",
+  "tip": "Slide along while it walks. Lift your thumb when it stops.",
+  "story": "Its footsteps shake the whole grotto. It is old, gentle and blind, and it was never after anybody. It only stops to listen because it hears something small. It's a sloth. Pokey had no idea they came in that size."
+ },
+ {
+  "id": "pangolin_mum",
+  "stage": "3-9",
+  "rank": 1,
+  "name": "The Pangolin Mom",
+  "tip": "Flick up over her roll. Then bring her baby down to her.",
+  "story": "She rolls up and down her lane in a ball and won't stop for anyone. It isn't temper. Her baby was stuck up on the bank. Once he was beside her she uncurled, and had a good look at who had been jumping over her."
+ },
+ {
   "id": "polite_chairs",
   "stage": "5-2",
   "rank": 1,

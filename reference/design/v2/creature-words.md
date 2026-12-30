@@ -1,4 +1,4 @@
-# The creature book and How to Play: words for Worlds 5 to 9 (W8-PITCH-1, Wed 12-30, for 0.10.31)
+# The creature book and How to Play: words for Worlds 3 and 5 to 9 (W8-PITCH-1, Wed 12-30, for 0.10.31)
 
 For ENG-W6A. To paste from: `creature-words/cards.json` and `creature-words/howto.json` (this page is made from them by `page.py`; `check.py <commit>` counts them). Tips 12 words at most, stories 45, counted by the script; no name is one of the old cards'.
 
@@ -14,6 +14,19 @@ For ENG-W6A. To paste from: `creature-words/cards.json` and `creature-words/howt
 **For the lead:** `creatureLore.ts` says over the old stories "Approved by Matt, 2026-11-01. Change them only with his OK." These are new ones beside them, but he should see them before they ship.
 
 **The How to Play pages are my guess at the list,** by what a thumb learns new in each level; ENG-W6A's list decides. They hold the touch words only (`glyph` is GestureGlyph's). `pad` and `keys` want their own if those still show.
+
+**Added at 12:50 PM on the lead's word** (`more.json`, at the foot of this page): two cards of World 3, two journal lines, two story beats, the card after 4-8, the word for a guardian who was not beaten, and what is no longer true in How to Play. Checked in the code: what a fall costs, how the stars are given, who can't be landed on, that the pangolin and the spider are the ones. **For ENG-W6A:** "Not this one!" opens only when a spider is near, and "Snakes from above" is opened by nothing; the first could open with 3-9, the second could go. Pokey's four new lines stand in lists that say "Change them only with his OK": Matt has to see them.
+
+
+## World 3
+
+**The Giant Sloth** (3-3, `giant_sloth`, choice 1)  
+*Tip:* Slide along while it walks. Lift your thumb when it stops.  
+Its footsteps shake the whole grotto. It is old, gentle and blind, and it was never after anybody. It only stops to listen because it hears something small. It's a sloth. Pokey had no idea they came in that size.
+
+**The Pangolin Mom** (3-9, `pangolin_mum`, choice 1)  
+*Tip:* Flick up over her roll. Then bring her baby down to her.  
+She rolls up and down her lane in a ball and won't stop for anyone. It isn't temper. Her baby was stuck up on the bank. Once he was beside her she uncurled, and had a good look at who had been jumping over her.
 
 
 ## World 5
@@ -240,4 +253,57 @@ Pokey carries one thing in each hand and picks up what he walks over. With both 
 - Tap: **Put down what he picked up last** `tap`
 - Tap at a shape in the dust: **Fit the thing into it** `tap`
 - *Locked page, Dot's hint:* And three things.
+
+
+## Put right (`creature-words/more.json`)
+
+**How to Play, pages that are there already**
+
+**Guardians** (`boss`)  
+Every world ends with a guardian. Some want a fight. Some want something else, and finding out what is the whole trick. They all show you what's coming before it comes.
+- Watch first: **See what it does** (a deep breath, a look, a light on the floor)
+- When it's dizzy, or wide open: **Hit it, if it's that kind of guardian**
+- When hitting does nothing: **Try something kinder**
+- *Dot's hint:* Every world has somebody at the far end.
+
+**Sleeping snakes** (`sleepers`)  
+Some snakes are fast asleep, right in the way. Look up. If a hive hangs over one, knock it down and he'll leave in a hurry. It only gives him a fright.
+- Tap beside the vine the hive hangs on: **Drop it by the snake**
+- No hive? Get beside him and tap: **Punch before he wakes**
+- *Dot's hint:* Shh... zzz...
+
+**Not this one!** (`nostomp`)  
+Most animals can be landed on. Not a rolling pangolin, and not a spider. Go over them, not on them.
+- Flick up as it comes: **Jump right over**
+- *Dot's hint:* Some backs are not for landing on.
+
+**Water** (`water`)  
+Falling into a river costs a heart or a life. Jump from bank to bank, or ride the logs. There is water Pokey can swim in. It's clear to the bottom, and it comes later.
+- Time your jump: **Land on a log** (logs drift, so aim ahead of one)
+- *Dot's hint:* Sloths can swim, but not here.
+
+**Each stage** (at the back)  
+Most stages end at an **exit shrine**. Some ask for something first, like petals to gather: the yellow count at the top right shows how many. A few end by themselves, when what you came for is done. The last stage of every world has a **guardian**.
+
+**Stars for a stage** (at the back)  
+**One star** for finishing. **Two** for keeping at least half your hearts, or beating the clock where there is one. **Three** for losing no life, keeping most of your hearts, and doing it well: being quick, or gathering nearly everything, or something kind that the stage only hints at.
+
+**Pokey's journal** (`STAGE_LINES`)
+
+- 3-3: Something huge was walking over me, so I walked when it walked. It turned out to be a sloth. That explains the pace.
+- 3-9: Everyone was running the other way. Most of them only needed something small. The cub needed somebody to sit with. I'm good at sitting.
+
+**The journal's story beats** (`BEATS`)
+
+- 5:1: Orchids everywhere. Cobwebs too. A table laid for two, and no one at it. I kept walking.
+- 7:1: The stones in here have faces. They open their eyes when you step on them. I said sorry to every one.
+
+**The card after 4-8** (`stageClue.ts`)
+
+- Fruit Skins: A heap of fruit skins where the lookout sat. He wasn't mean. He was hungry.
+
+**Guardians in the creature book**
+
+- In place of "Defeated": **Settled**. True of one who was beaten, and of one who was not.
+- While locked: Guardian of World {n}. Finish the 10th stage to meet it.
 
