@@ -7,11 +7,8 @@ def ringed(T_,M,Bo):
     (tx,ty),(mx,my),(bx,by)=T_,M,Bo
     return [(tx+14,-30),(tx+10,ty),(mx+15,my),(bx+4,by+3),(bx+8,by+22),(bx+30,by+42),(bx+160,by+42),(bx+160,-30)],[(tx+2,ty-14),(tx-8,ty-8),(tx-16,ty+3),(mx-13,my-14),(mx-14,my+4),(mx-9,my+20),(bx-31,by+3),(bx-14,by+11),(bx+3,by+12),(bx+1,by-1),(bx-18,by-1),(mx+3,my+18),(mx-.5,my),(mx+3,my-20),(tx,ty),(tx+12,ty+4),(tx+16,ty-6)]
 def walk(cx,cy,tail,base,*r): h,i=ringed(*r); return dict(k=.74,neck=(cx,cy),head=h,ring=i,tail=tail,base=base)
-def run(cx,cy,vx,low,tail,base,far=0): return dict(k=.86,neck=(cx,cy),head=[(cx-4,cy-60),(cx-8,cy),(cx-2,cy+24),(vx,low),*([(vx,190)] if not far else [(far,low),(far,190)]),(cx+150,190),(cx+150,cy-60)],tail=tail,base=base)
 T=lambda *p:[P0,*p,(-9,260)]
 B={
- 'crouch':('pounce_048',dict(k=1,neck=(238,50),head=[(236,20),(262,16),(330,30),(330,120),(262,104),(238,76),(228,60)],tail=T((100,60),(108,74),(106,92),(97,104),(90,150)),base=(110,80))),
- 'bow':('pounce_044',dict(k=1,neck=(230,80),head=[(234,52),(256,50),(320,70),(320,140),(254,140),(243,124),(232,106),(226,80)],tail=T((108,20),(113,38),(111,54),(98,60),(92,130)),base=(113,46))),
  'stalk':('idle_020',dict(k=.74,neck=(284,60),head=[(330,-30),(327,18),(319,32),(313,60),(313,96),(318,108),(332,118),(357,131),(420,131),(420,-30)],ring=[(300,1),(286,6),(275,13),(266,29),(260,50),(260,66),(264,82),(272,97),(284,107),(306,104),(306,99),(292,91),(284,75),(281,57),(285,38),(293,24),(302,18),(317,30),(329,20),(312,8),(307,0)],tail=T((82,60),(97,66),(110,52),(112,70),(108,92),(84,97),(80,112),(70,132),(60,170)),base=(108,62))),
  'lifts':('hurt_002',dict(k=.74,neck=(262,64),head=[(268,-30),(270,20),(281,40),(296,58),(308,72),(316,92),(420,92),(420,-30)],ring=[(256,27),(244,33),(249,50),(253,66),(262,79),(276,89),(290,88),(300,86),(299,72),(283,71),(271,60),(262,46),(259,32)],tail=T((104,92),(110,96),(105,112),(103,135),(80,160),(60,235)),base=(106,108))),
  'leap':('defeated_006',dict(k=.80,spots=1.0,neck=(280,48),head=[(306,-30),(303,20),(298,45),(302,66),(314,76),(330,84),(420,84),(420,-30)],ring=[(286,5),(276,14),(267,20),(264,36),(262,56),(267,72),(278,85),(290,91),(297,80),(284,70),(276,56),(276,40),(284,24),(298,14)],tail=T((112,58),(121,64),(112,84),(98,99),(76,105),(62,114),(50,122),(-9,122)),base=(112,76))),
@@ -21,13 +18,6 @@ B={
  'walk3':('walk_024',walk(311,69,T((112,40),(118,62),(113,94),(106,112),(101,124),(96,200)),(118,78),(322, 42),(304, 77),(319, 114))),
  'walk4':('walk_030',walk(313,59,T((110,40),(115,62),(107,92),(96,106),(86,120),(80,200)),(114,76),(324, 32),(311, 68),(327, 104))),
  'walk5':('walk_036',walk(311,44,T((100,40),(112,52),(108,74),(98,98),(78,116),(62,124),(54,150),(50,200)),(112,62),(324, 12),(313, 45),(342, 87))),
- 'run0':('gallop11_000',run(331,49,352,78,T((150,24),(153,38),(146,58),(112,64),(72,86),(60,112),(62,180)),(154,46))),
- 'run1':('gallop11_004',run(334,52,350,104,T((132,5),(141,18),(136,38),(110,47),(82,64),(72,95),(66,180)),(142,28),384)),
- 'run2':('gallop11_008',run(310,67,326,98,T((138,5),(147,20),(138,42),(118,50),(108,70),(100,180)),(146,30))),
- 'run3':('gallop11_012',run(288,65,300,92,T((126,25),(134,40),(136,60),(128,72),(120,180)),(136,50))),
- 'run4':('gallop11_016',run(286,59,300,88,T((122,50),(130,64),(131,82),(124,180)),(132,74))),
- 'run5':('gallop11_020',run(307,42,314,68,T((130,55),(139,68),(138,90),(120,102),(108,180)),(140,80))),
- 'run6':('gallop11_024',run(316,48,342,78,T((133,50),(143,64),(138,86),(113,97),(92,120),(84,180)),(144,74))),
  'flat':('defeated_020',dict(k=.78,spots=1.0,neck=(303,48),head=[(332,-30),(324,24),(320,50),(324,72),(336,80),(341,96),(366,98),(372,72),(396,67),(420,66),(420,-30)],ring=[(313,8),(300,18),(294,34),(293,56),(298,74),(312,79),(316,79),(310,64),(308,44),(313,26),(322,18)],tail=[P0,(60,-9),(76,48),(82,68),(56,80),(40,82),(-9,82)],base=(92,62))),
 }
 SIT=[(262,176),(225,205),(190,232),(160,265),(135,305),(118,350),(107,400),(106,430),(113,458),(126,476),(155,493),(163,504),(200,511),(250,513),(285,517),(305,513),(318,511),(334,499),(337,482),(352,504),(360,514),(400,516),(425,512),(435,504),(468,501),(473,488),(464,471),(444,466),(429,450),(419,420),(415,370),(412,330),(411,315),(424,290),(434,260),(435,235),(429,195),(437,160),(447,134),(452,117),(430,100),(385,92),(345,90),(331,99),(318,118),(302,128),(286,134),(274,150)]  # (with his neck)
@@ -89,17 +79,6 @@ def face_parts():
     for n,rx,ry in SOCK: x,y=EYES[n][:2]; keep*=np.clip(np.hypot((X-x)/rx,(Y-y)/ry)-.85,0,1)**.7
     keep*=np.clip(np.hypot((X-350)/24,(Y-108)/20)-.8,0,1); keep=np.clip(keep*1.5,0,.62); c=F_[...,:3]; soft=cv2.GaussianBlur(F_,(0,0),1)[...,:3]; F_[...,:3]=np.minimum(soft*(1+(k-1)*keep)[...,None],F_[...,3:]); F_=shade(edge(F_,trim=.6,soft=2.6),1.14,.8,(30+PAD)*U,(124+PAD)*U)
     return F_,shade(edge(big(pad(col)),trim=.3,ink=1.3,soft=1.6),1.12,.82)
-# the collar as it is worn: smaller than it was cut, close round his neck (the lead, 12-30: it stood off like a lampshade)
-WORN=(.84,.80); RING=[(303,16),(294,26),(287,42),(285,60),(287,78),(293,92),(303,103)]
-def ruff_part():
-    """the fur of his cheek and nape, which lies over the ring's edge: locks that point back, and run out into his face. In the head's own source px"""
-    b=np.zeros(((130+PAD)*U,380*U,4),np.float32); E=np.array([(281+(x-281)*WORN[0],58+(y-58)*WORN[1]) for x,y in RING]); t=np.linspace(0,1,len(E)); n=11; Y,X=np.mgrid[0:b.shape[0],0:b.shape[1]]/U; Y=Y-PAD
-    for grow,which in ((1.15,'ink'),(0,'fur')):
-        for i in list(range(0,n,2))+list(range(1,n,2)):
-            u=i/(n-1); x,y=np.interp(u,t,E[:,0]),np.interp(u,t,E[:,1]); L=11.5+2.5*(i%3); lean=(u-.5)*9; tone=np.array((74,82,120))*(1.1-.32*u); w=5.4
-            q=np.array([(x+15,y-w-grow),(x+2,y-w*.8-grow+lean*.2),(x-L*.62-grow*1.3,y+lean),(x+2,y+w*.8+grow+lean*.2),(x+15,y+w+grow)]); q[:,1]+=PAD
-            m=poly(b.shape,q*U,1.1)/255.; col=INK if which=='ink' else tone; f=np.clip((x+13-X)/9,0,1); m=(m*f*(.8 if which=='ink' else 1))[...,None]; b=np.dstack([np.array(col,np.float32)*m,m*255])+b*(1-m)
-    return b
 def ear_part(back):
     """an ear on its own, its root at (24, 50) source px: fur grows over the root"""
     b=np.zeros((66*U,48*U,4),np.float32); b=ear(b,(24,50-PAD),0,1,back); k=marks(b.shape,k=.55,turn=12 if back else -20,at=(-6,-12)); inside=1 if back else 0
@@ -128,7 +107,7 @@ STONE={'stalk':(266,57),'lifts':(258,64),'leap':(270,60),'flat':(302,58),'walk0'
 def main():
     items=[]; lit=lambda v:(v[0]+2,v[1]+4)
     def put(name,b,k,at,more={}):
-        if name not in ('paw','ruff','tail'): b=rim(b,k); at=lit(at); more={q:lit(v) for q,v in more.items()}
+        if name not in ('paw','tail'): b=rim(b,k); at=lit(at); more={q:lit(v) for q,v in more.items()}
         items.append((name,shrink(b,k),k,at,more))
     for name,(n,q) in B.items():
         b=part(n,q); k=q['k']; ys=np.where(b[...,3].max(1)>120)[0]; g=ys[-1]/U; put(name,b,k,(q['neck'][0]+4,g),{'neck':(q['neck'][0]+4,q['neck'][1]+4),'tail':(q['base'][0]+4,q['base'][1]+4),**({'head':tuple(q['neck'][c_]+4+HEAD_AT.get(name,(0,0,0))[c_]/k for c_ in (0,1)),'stone':(STONE[name][0]+4,STONE[name][1]+4)} if name in STONE else {})})
@@ -139,7 +118,7 @@ def main():
     # (the same with his near front leg away: he washes, and the paw at his mouth is that one. Four legs)
     j1=j.copy(); gone=poly(j1.shape,(np.array([(262,352),(300,338),(349,342),(353,352),(360,392),(369,424),(377,452),(388,472),(400,488),(408,503),(410,522),(352,522),(341,494),(322,446),(300,412)])-off+8)/2,.35)/255.; hid=poly(j1.shape,(np.array([(352,346),(372,352),(388,430),(404,452),(436,456),(449,467),(446,488),(441,509),(404,509),(398,488),(386,472),(375,452),(367,424),(358,392)])-off+8)/2,.8)/255.; own=np.array([(j1[int((y-80+8)/2),int((x+8)/2),:3]) for x,y in ((396,392),(402,408),(398,376))]).mean(0); j1[...,:3]=j1[...,:3]*(1-hid[...,None])+own*hid[...,None]; j1[...,3]=np.maximum(j1[...,3],hid*255)*(1-gone) # (what of the far leg the near paw had hidden)
     b1=shade(edge(big(j1),trim=.3,ink=1.35*1/(s*2),soft=4)); put('sit1',b1,s*2,(f(372,0)[0],ys[-1]/U),m_())
-    F_,C=face_parts(); at=(NECK[0],NECK[1]+PAD); put('face',F_,1,at); put('collar',C,1,at); put('ruff',ruff_part(),1,at); put('ear',ear_part(0),1,(24,50)); put('earBack',ear_part(1),1,(24,50)); put('paw',paw_part(),.74,(22,24)); t_,at_=tail_part(); put('tail',t_,.74,at_)
+    F_,C=face_parts(); at=(NECK[0],NECK[1]+PAD); put('face',F_,1,at); put('ear',ear_part(0),1,(24,50)); put('paw',paw_part(),.74,(22,24)); t_,at_=tail_part(); put('tail',t_,.74,at_)
     # the mushrooms: a cap (its walked-on top the point), and a stalk for the low ones and the tall one (its foot the point); lit and asleep
     for lit in (1,0):
         for nm,w,h,o in (('cap',200,150,'cap'),('stalkLow',156,92,'stalk'),('stalkTall',156,190,'stalk')):
@@ -159,7 +138,7 @@ def main():
         x,y=place[name]; h,w=o.shape[:2]; sh[y:y+h,x:x+w]=o; r=lambda v:round(float(v)/D,1); out[name]={'x':x,'y':y,'w':w,'h':h,'ox':r(at[0]),'oy':r(at[1]),**{q:[r(v[0]-at[0]),r(v[1]-at[1])]+([round(float(np.radians(HEAD_AT.get(name,(0,0,0))[2])),3)] if q=='head' else []) for q,v in more.items()}}
     sh[...,:3]/=np.maximum(sh[...,3:]/255,1e-3); im=Image.fromarray(np.clip(sh,0,255).round().astype(np.uint8)); os.makedirs(R+'src/assets/w3-310',exist_ok=True); im.save(R+'src/assets/w3-310/light-cat.webp',quality=90,method=6); im.save('/tmp/claude-0/s/977303329011/scratchpad/sheet.png') if os.path.isdir('/tmp/claude-0/s/977303329011/scratchpad') else None
     E_={k:[round(v[0]-NECK[0],1),round(v[1]-NECK[1],1),v[2],v[3]] for k,v in EYES.items()}
-    open(R+'src/game/lightCatData.ts','w').write('/** Generated by reference/art/w3-cat/pack.py: the cat of 3-10 in parts, 2 dots a world px. x y w h: dots in the sheet; ox oy: its own point in it (world px): a body, the ground under his neck; face and collar, the middle of the collar; an ear, its root; the paw, the elbow. neck, tail: from that point; head: where the own point of his face goes, and how it is turned (radians); stone: the red one on his collar. The collar is painted on every body */\n'
+    open(R+'src/game/lightCatData.ts','w').write('/** Generated by reference/art/w3-cat/pack.py: the cat of 3-10 in parts, 2 dots a world px. x y w h: dots in the sheet; ox oy: its own point in it (world px): a body, the ground under his neck; face, the middle of his neck; an ear, its root; the paw, the elbow. neck, tail: from that point; head: where the own point of his face goes, and how it is turned (radians); stone: the red one on his collar. The collar is painted on every body */\n'
       f"export const CAT_HALL_URL = new URL('../assets/w3-310/cat-hall.webp', import.meta.url).href;\nexport const LIGHT_CAT_URL = new URL('../assets/w3-310/light-cat.webp', import.meta.url).href;\nexport interface CatPart {{ x: number; y: number; w: number; h: number; ox: number; oy: number; neck?: readonly number[]; tail?: readonly number[]; head?: readonly number[]; stone?: readonly number[] }}\nexport const CAT_PARTS = {json.dumps(out,separators=(', ',': '))} as const satisfies Record<string, CatPart>;\n/** his eyes, from the middle of his collar: x, y, half as wide, half as high */\nexport const CAT_EYES = {json.dumps(E_)} as const;\n")
     # the hall: the Prowler's own lair with its mushrooms asleep, and World 3's rock under the floor. 1800 units wide, the floor 830 under its top
     if '--hall' not in sys.argv: return print(W,H,os.path.getsize(R+'src/assets/w3-310/light-cat.webp')//1024,'KB')
