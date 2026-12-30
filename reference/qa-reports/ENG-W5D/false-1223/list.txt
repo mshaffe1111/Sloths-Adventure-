@@ -1,0 +1,59 @@
+floorsee --false, 12-23, third reading: from both ends, from the air (0.3 and 0.65 of the way), from a vine, and gliding past a skipped foothold (2). It replaces the first two.
+each: (gap's start x, view, share of the crossing, px of true edge, strength, height). Normal only; Easy not read with this one yet
+
+ENG-LIGHT 394ca35032e2b7b0349e94ecbd0491b26e92c92e, 5-5
+5-5-sideways-normal 16 RED [(6360, 0.65, 0.59, 324, 68, 2296), (7080, 0.65, 0.79, 346, 72, 2278), (7930, 0.65, 0.63, 194, 66, 2320), (8380, 2, 0.69, 270, 69, 2328), (11315, 0.3, 0.91, 227, 72, 2004), (12235, 0.65, 0.78, 427, 68, 2142), (13035, 0.3, 0.47, 119, 65, 2129), (13549, 0.3, 0.63, 189, 61, 2127)] LOOK [8965]
+5-5-upright-normal 16 RED [(6360, 0.65, 0.53, 169, 52, 2308), (7930, 0, 0.49, 151, 73, 2140), (11315, 0.3, 0.88, 169, 60, 2029), (12235, 0.65, 0.74, 187, 52, 2147), (13035, 0.3, 0.77, 238, 64, 2118), (13549, 0.3, 0.63, 184, 49, 2168)] LOOK [7080, 9480]
+
+before the cure: 5-5 1a3873977a44647a3e27bda229ec33879168634e, 5-6 2c7cd7ddecc664143a952131fa26879626e768d4, 5-8 6bd22bcf2dfa91b450bd1516d41a34f889abaa10, 5-9 c8b769f1007b5c1823cc0b110e5144c3c118206d
+5-5-sideways-normal 15 RED [(6360, 1, 0.52, 248, 69, 2252), (7080, 0.65, 0.53, 232, 81, 2201), (7930, 0.65, 0.85, 383, 95, 2241), (8380, 2, 0.77, 459, 68, 2274), (8600, 0.65, 0.85, 356, 88, 2328), (8965, 2, 0.89, 292, 110, 2342), (9480, 0, 0.49, 184, 64, 2461), (11315, 0.3, 0.91, 227, 93, 1941), (12235, 0.3, 0.47, 140, 86, 2012), (13035, 0.3, 0.82, 535, 63, 1940), (13549, 0.3, 0.74, 367, 67, 1942), (17693, 0.3, 0.78, 448, 94, 948), (18373, 1, 0.74, 308, 87, 981), (19853, 0.65, 0.87, 351, 110, 938), (20713, 0.65, 0.71, 302, 121, 790)] LOOK []
+5-5-upright-normal 15 RED [(6360, 0.3, 0.52, 168, 77, 2202), (7080, 0.3, 0.57, 186, 72, 2150), (7930, 0.65, 0.74, 231, 71, 2278), (8380, 2, 0.93, 163, 106, 2283), (8600, 0.65, 0.88, 264, 98, 2362), (11315, 0.3, 0.9, 173, 70, 1981), (13035, 0.3, 0.69, 211, 83, 1945), (17693, 0.3, 0.78, 325, 96, 991), (18373, 0.3, 0.59, 154, 75, 983), (20713, 0.3, 0.84, 355, 82, 858)] LOOK [9480, 13549]
+5-6-sideways-normal 9 RED [(10638, 1, 0.85, 211, 91, 1115), (10933, 2, 0.89, 308, 107, 1114), (11283, 0.65, 0.76, 259, 91, 1096), (11523, 0.3, 0.76, 200, 72, 1120), (11908, 2, 0.8, 130, 108, 1118), (16763, 0.3, 0.94, 270, 117, 1122), (17013, 0.3, 0.85, 362, 96, 1106), (17323, 2, 0.8, 378, 95, 1119), (17593, 0, 0.89, 275, 96, 1124)] LOOK []
+5-6-upright-normal 9 RED [(17323, 0.65, 0.52, 141, 63, 1005)] LOOK [10933]
+5-9-sideways-normal 1 RED [(2302, 0.65, 0.57, 140, 74, 2700)] LOOK []
+5-9-upright-normal 1 RED [] LOOK [2302]
+5-8-sideways-normal 46 RED [] LOOK []
+5-8-upright-normal 46 RED [] LOOK []
+
+CURED: ENG-LIGHT d3fd49ac08533d78ceb275bf8f0ecd5e201dcb47 joined in a scratch copy with the builders' newest (5-5 b7d05511162b65437d86fa2b5b311a5ac27969ab, 5-6 14546592a21fdf84f5eeb979f276a1193934370e), Normal
+5-5-sideways-normal 15 RED [] LOOK []
+5-5-upright-normal 15 RED [(6360, 0.3, 0.48, 159, 99, 2096)] LOOK []
+5-6-sideways-normal 9 RED [] LOOK []
+5-6-upright-normal 9 RED [] LOOK []
+(5-5 upright 6360: looked at, flowers over the mist)
+
+CURED, the rest: Easy on 5-5 and 5-6 (joined as above), both settings on 5-8 (ddcdf57c07748e2aff27f88307cd695526991e36) and 5-9 (9015a81c59a008ae0e9a4d1e153a58a7d4f4c826), each joined with the same light cut
+5-8 upright normal 46 gaps that kill, 0 RED
+5-8 sideways normal 46 gaps that kill, 0 RED
+PASS
+5-9 upright normal 2 gaps that kill, 0 RED
+5-9 sideways normal 2 gaps that kill, 0 RED
+PASS
+RED 5-5 upright easy gap 6120 to 6730, floors at 2420 and 2292: false ground at 2354 on 0.48 of it, 145 px unbroken, force 94 (a floor here 171), seen in the air, 0.65 of the way
+known, looked at (flowers over the mist): 5-5 upright easy gap 6360 to 6730, floors at 2146 and 2292: false ground at 2108 on 0.45 of it, 144 px unbroken, force 86 (a floor here 0), seen in the air, 0.3 of the way
+LOOK 5-5 sideways easy gap 6120 to 6730, floors at 2420 and 2292: false ground at 2230 on 0.42 of it, 135 px unbroken, force 98 (a floor here 131), seen in the air, 0.65 of the way
+LOOK 5-5 sideways easy gap 6360 to 6730, floors at 2146 and 2292: false ground at 2082 on 0.42 of it, 130 px unbroken, force 122 (a floor here 150), seen in the air, 0.65 of the way
+RED 5-5 upright easy gap 18373 to 18563, floors at 908 and 948: false ground at 842 on 0.86 of it, 136 px unbroken, force 90 (a floor here 89), seen from its far end
+LOOK 5-5 upright easy gap 19878 to 20093, floors at 914 and 914: a ledge painted over his feet at 812 on 0.71 of it, 128 px unbroken, force 80 (a floor here 117), seen in the air, 0.3 of the way
+5-5 upright easy 16 gaps that kill, 2 RED
+5-5 sideways easy 16 gaps that kill, 0 RED
+RED: 2
+5-6 upright easy 9 gaps that kill, 0 RED
+5-6 sideways easy 9 gaps that kill, 0 RED
+PASS
+5-8 upright easy 28 gaps that kill, 0 RED
+5-8 sideways easy 28 gaps that kill, 0 RED
+PASS
+5-9 upright easy 1 gaps that kill, 0 RED
+5-9 sideways easy 0 gaps that kill, 0 RED
+PASS
+
+THE EVEN, LIGHT SHEET (tool 0ee5a55f7b4b58b8bcab2b70b19e27ef821bcb04), 5-5 b7d05511 with ENG-LIGHT d3fd49ac, Normal; then every level's evenest patches: (how much its colour moves, how light, gap x, view)
+5-5-sideways-normal 66 [(0.5, 168, 6360, 0.3), (0.7, 171, 6360, 0), (2.3, 167, 6360, 0.65), (2.4, 165, 7930, 0.65), (2.9, 164, 11315, 0.3), (3.3, 165, 7930, 1), (3.4, 161, 8380, 0.65), (3.9, 163, 7080, 2), (3.9, 164, 8380, 0.3)]
+5-5-upright-normal 58 [(1.3, 142, 6360, 0.65), (1.8, 140, 7080, 0.65), (1.8, 140, 7080, 2), (2.4, 141, 7080, 0), (3.3, 96, 20713, 0.65), (3.3, 141, 7080, 0.3), (4.2, 97, 20713, 0), (5.0, 129, 13549, 0.3), (5.3, 135, 13035, 0.3)]
+5-6-sideways-normal 40 [(10.7, 119, 16763, 0.3), (11.0, 119, 16763, 0.65), (11.1, 118, 16763, 0), (12.6, 124, 17013, 2), (13.9, 115, 11523, 0.65), (14.1, 115, 11283, 0.65), (14.1, 116, 11523, 0.3), (14.3, 116, 11523, 2), (14.9, 113, 10933, 0.65)]
+5-6-upright-normal 35 [(9.9, 106, 17013, 2), (11.7, 104, 11283, 0.3), (12.0, 103, 10933, 2), (13.1, 104, 11283, 2), (13.6, 101, 11283, 0.65), (13.7, 102, 17013, 0.65), (13.8, 102, 17013, 0.3), (14.7, 101, 10933, 0.3), (14.7, 101, 10933, 0.65)]
+5-8-sideways-normal 202 [(3.1, 78, 17153, 1), (3.7, 91, 21339, 0.65), (3.8, 92, 18123, 1), (3.9, 91, 18633, 1), (4.0, 91, 18123, 0.65), (4.3, 77, 15589, 0.3), (4.5, 76, 16908, 1), (4.5, 90, 15589, 0.65), (4.5, 91, 21339, 2)]
+5-8-upright-normal 149 [(0.6, 74, 15589, 1), (0.8, 74, 15589, 0), (4.3, 67, 20495, 1), (4.4, 72, 13670, 0.3), (4.8, 65, 20495, 0.3), (4.8, 65, 20495, 0.65), (4.8, 66, 20495, 0), (5.1, 67, 21339, 1), (5.1, 72, 13670, 0.65)]
+5-9-sideways-normal 4 [(10.2, 84, 2302, 0.3), (10.7, 81, 2302, 0.65), (10.9, 82, 2302, 1), (19.0, 102, 2302, 0)]
+5-9-upright-normal 3 [(2.8, 78, 2302, 0), (2.9, 78, 2302, 0.3), (3.6, 77, 2302, 0.65)]

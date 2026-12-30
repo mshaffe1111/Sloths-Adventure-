@@ -104,7 +104,7 @@ export class FloorRound implements GuardRound {
     // the coal
     this.t = this.phase === 'flies' && this.rush > 1 ? Math.min(this.flies - FLOOR.fist, this.t + dt * this.rush) : this.t + dt; const m = this.mouth();
     if (this.phase === 'waits') {
-      this.x = m.x; this.y = m.y; if (this.burn) return; if (this.owes) { this.still = 0; return; } /* (first he asks) */ if (this.waitsFor > 0) { if (!this.answered && (tell.told?.('wrist', 2) ?? true)) { this.answered = true; this.waitsFor = Math.min(this.waitsFor, FLOOR.stays); } this.waitsFor -= dt; this.still = 0; this.hold = Math.max(this.hold, 0.2); return; } this.hold -= dt; if (this.hold > 0) return;
+      this.x = m.x; this.y = m.y; if (this.burn) return; if (this.owes) { this.still = 0; return; } /* (first he asks) */ if (this.waitsFor > 0) { if (!this.answered && tell.told('wrist', 2)) { this.answered = true; this.waitsFor = Math.min(this.waitsFor, FLOOR.stays); } this.waitsFor -= dt; this.still = 0; this.hold = Math.max(this.hold, 0.2); return; } this.hold -= dt; if (this.hold > 0) return;
       if (this.still > FLOOR.still && this.show !== 'on') { if (this.still < FLOOR.offers) return; this.gentle = true; this.still = 0; } else if (this.hasty) this.gentle = true; this.hasty = false; this.throws();
     } else if (this.phase === 'tells') { this.x = m.x; this.y = m.y; if (this.t >= FLOOR.tells) { this.phase = 'flies'; this.t = 0; this.early = false; this.rush = 0; this.x0 = m.x; this.y0 = m.y; this.tx = this.stones[this.to].x; this.laughs = 0; this.out.push('comes'); } }
     else if (this.phase === 'flies') {

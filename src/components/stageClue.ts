@@ -116,7 +116,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '9-1': C('Pepper Air', 'The air tastes like pepper. Dot sneezes, and pretends she did not.'),
   '9-2': C('Warm Rock', 'The rock is warm through your paws. Keep moving.'),
   '9-3': C('Embers', 'Embers drift up through the canopy and go out in the leaves.'),
-  '9-4': C('A Doormat', 'A doormat at the edge of the lava. WELCOME, it says, and then, smaller, GO AWAY.'),
+  '9-4': C('A Doormat', 'A doormat at the edge of the lava. WELCOME, it says, and then, smaller, GO AWAY.', { title: 'Seven Lanterns', text: 'Seven lanterns by the road, a flower in each. It flies to whoever lights it.' }),
   '9-5': C('The Mountain Breathes', 'The vents breathe out, and in, and out. The mountain is asleep. Mostly.'),
   '9-6': C('A Lantern Stake', 'An old lantern stake in the ash. The soldiers camped here weeks ago.'),
   '9-7': C('Cooled Steps', 'The lava cooled into steps here, as if it wanted to help.'),

@@ -20,6 +20,8 @@ import { lookHash } from './artRoll.ts';
 import { canvasLost } from './canvasLost.ts';
 import { cropToBox } from './drawThrift.ts';
 import { isLean } from './lean.ts';
+import { COLUMN_SIDE } from './columnSideData.ts';
+import { openRock, type HangSide } from './openRock.ts';
 
 type C = CanvasRenderingContext2D;
 
@@ -46,12 +48,19 @@ export function groundUrl(w: number): string {
 /** start a world's ground sheet loading; true once it is in */
 export function warmGround(w: number): boolean {
   if (!hasGround(w)) return false;
+  const whole = w !== 9 || warmSide() || !openRock(); // (World 9's open rock is not drawn, nor baked, before its sides' columns are in)
   if (!imgs.has(w) && typeof Image !== 'undefined') {
     const im = new Image();
     imgs.set(w, im);
     trackAtlas(im, groundUrl(w), () => { ready.add(w); }, () => { imgs.delete(w); }, () => { imgs.delete(w); ready.delete(w); cleanFills.delete(w); for (const k of [...cleanLips.keys()]) if (k.startsWith(`${w}:`)) cleanLips.delete(k); });
   }
-  return ready.has(w);
+  return whole && ready.has(w);
+}
+/** the columns down the side of World 9's hanging rock (columnSideData.ts), a small sheet of their own; true once they are in, or would not come twice (the stone alone is drawn then) */
+let side: HTMLImageElement | null = null, sideIn = false, sideLost = 0;
+function warmSide(): boolean {
+  if (!side && typeof Image !== 'undefined' && sideLost < 2) { const im = new Image(); side = im; trackAtlas(im, new URL('../assets/ground/w9side.webp', import.meta.url).href, () => { sideIn = true; }, () => { side = null; sideLost++; }, () => { side = null; sideIn = false; }); }
+  return sideIn || sideLost > 1;
 }
 function sheet(w: number): { img: HTMLImageElement; g: GroundSheet } | null {
   if (!warmGround(w)) return null;
@@ -301,6 +310,13 @@ export function shadeSoil(ctx: C, w: number, x0: number, x1: number, top: number
   return true;
 }
 
+/** the columns down the side of a rock that hangs (openRock.ts hangSide; the caller clips to the rock): cut from the ground's own fills */
+export function drawHangSide(ctx: C, w: number, q: HangSide): void {
+  if (w !== 9 || !side || !sideIn) return; const im = side, k = COLUMN_SIDE.scale, W = COLUMN_SIDE.w;
+  ctx.save(); ctx.translate(q.x, 0); ctx.scale(q.d, 1);
+  for (const o of q.pics) if (!offSquare(q.x - W * k, o.y, q.x + W * k, o.y + o.sh * k)) ctx.drawImage(im, o.sx, o.sy, W, o.sh, 0, o.y, W * k, o.sh * k + 0.4);
+  ctx.restore();
+}
 /** the large soft darkening's blobs over x0..x1 by top..bottom (world units), anchored to the world: shadeSoil, and the end pieces and
  *  lips that take the soil's darkening (shadeLip, shadeEnd) */
 function drawBlobs(ctx: C, x0: number, x1: number, top: number, bottom: number) {
@@ -400,8 +416,25 @@ function depthBand(ctx: C, deep: GroundSheet['deep'], x0: number, x1: number, to
   }
 }
 
+/** where nothing grows: the level's hot ground (World 9, heatGround.ts; ART-W6, 12-25). The lip, with its moss and its flowers, is left out there: a piece paints that top itself. Said as a level begins, before its ground is baked */
+let barren: ReadonlyArray<{ x0: number; x1: number; y: number }> = [];
+export const setBarren = (rows: ReadonlyArray<{ x0: number; x1: number; y: number }>): void => { barren = rows; };
+export const isBarren = (x: number, y: number, by = 14): boolean => barren.some((q) => x > q.x0 - by && x < q.x1 + by && Math.abs(q.y - y) < 6);
+/** World 9's flower strips: where nothing stands over the line, in world px along each strip's LIP_W (reference/art/w9-pepper/lipgaps.py; measure again if the strips are painted anew). A strip that ends in the open, or at hot ground, ends its
+ *  flowers in such a gap: cut off where the rock ends, half a flower stood there with a ruler's edge (9-1's crest; ENG-W6LEAF, ART-W6, 12-28) */
+const LIP_GAPS: Readonly<Record<number, ReadonlyArray<ReadonlyArray<readonly [number, number]>>>> = { 9: [
+  [[12, 21], [48, 66], [70, 110], [130, 145], [151, 158], [162, 182], [195, 200], [229, 232], [261, 273], [300, 333], [362, 371], [397, 406], [408, 417], [420, 446], [452, 462], [481, 497], [502, 509], [512, 531], [546, 549], [579, 581], [611, 623], [650, 685]],
+  [[12, 22], [47, 95], [102, 110], [129, 183], [194, 205], [228, 232], [261, 274], [300, 334], [363, 373], [397, 445], [453, 460], [479, 532], [538, 555], [578, 582], [610, 623], [650, 685]],
+  [[12, 22], [47, 91], [103, 112], [130, 182], [192, 200], [230, 233], [268, 272], [302, 333], [361, 372], [397, 441], [453, 462], [479, 532], [543, 550], [579, 582], [618, 622], [651, 685]],
+] };
+/** the next place at x or beyond it (`way` 1: to the right, -1: to the left) where a strip may end its flowers */
+export function lipGap(w: number, x: number, way: 1 | -1): number {
+  const all = LIP_GAPS[w]; if (!all) return x;
+  for (let t = Math.floor(x / LIP_W), n = 0; n < 3; t += way, n++) { const row = all[((t % all.length) + all.length) % all.length], u = x - t * LIP_W, hit = way > 0 ? row.find((q) => q[1] >= u) : [...row].reverse().find((q) => q[0] <= u); if (hit) return t * LIP_W + (way > 0 ? Math.max(u, hit[0]) : Math.min(u, hit[1])); }
+  return x;
+}
 /** the top lip along x0..x1 with Pokey's walking line at y (repeats laid from the world's origin, so touching banks run on as one) */
-export function drawLip(ctx: C, w: number, x0: number, x1: number, y: number, view?: { x0: number; x1: number }): boolean {
+export function drawLip(ctx: C, w: number, x0: number, x1: number, y: number, view?: { x0: number; x1: number }, /** which of its ends lies in the open */ ends?: { left: boolean; right: boolean }): boolean {
   const s = sheet(w);
   if (!s) return false;
   const { img, g } = s;
@@ -412,6 +445,13 @@ export function drawLip(ctx: C, w: number, x0: number, x1: number, y: number, vi
   const a = Math.max(x0, view ? view.x0 - LIP_W : -Infinity), b = Math.min(x1, view ? view.x1 + LIP_W : Infinity);
   const top = y - f.surf * h;
   if (offSquare(a, top, b, top + h)) return true;
+  const dry = barren.length ? barren.filter((q) => Math.abs(q.y - y) < 6 && q.x1 > a - LIP_W && q.x0 < b + LIP_W).sort((q, r) => q.x0 - r.x0) : barren;
+  const cut = dry.length > 0 || !!ends?.left || !!ends?.right;
+  if (cut) {
+    // (its ground from end to end, its flowers from gap to gap: lipGap)
+    ctx.save(); ctx.beginPath(); const line = y - 9, lay = (p: number, q: number, l: boolean, r: boolean) => { if (q <= p) return; ctx.rect(p, line, q - p, top + h + 4 - line); const m = l ? lipGap(w, p, 1) : p, n = r ? lipGap(w, q, -1) : q; if (n > m) ctx.rect(m, top - 4, n - m, line - top + 4); };
+    let from = ends?.left ? x0 : a - LIP_W, open = !!ends?.left; for (const q of dry) { lay(from, q.x0 + 6, open, true); if (q.x1 - 6 > from) { from = q.x1 - 6; open = true; } } lay(from, ends?.right ? x1 : b + LIP_W, open, !!ends?.right); ctx.clip();
+  }
   for (let x = Math.floor(a / LIP_W) * LIP_W; x < b; x += LIP_W) {
     if (offSquare(x, top, x + LIP_W + 0.6, top + h)) continue;
     const l = ls[((Math.round(x / LIP_W) % ls.length) + ls.length) % ls.length];
@@ -422,6 +462,7 @@ export function drawLip(ctx: C, w: number, x0: number, x1: number, y: number, vi
     const [src, bx, by] = lipTile(w, l, img);
     ctx.drawImage(src, sx - l.x + bx, sy - l.y + by, sw, sh, x, top + (sy - l.y) * k, LIP_W + 0.6, sh * k);
   }
+  if (cut) ctx.restore();
   return true;
 }
 

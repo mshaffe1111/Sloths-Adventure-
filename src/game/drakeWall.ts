@@ -45,7 +45,7 @@ export const STILL = {
   stands: 14,
 } as const;
 export interface WallRow { /** the wall's middle, the floor both stand on, the floor's edge before the lava, and where he plays (world x) */ x: number; floor: number; edge: number; plays: number }
-export type WallEvent = 'glows' | 'comes' | 'lands' | 'hop' | 'tap' | 'high' | 'out' | 'thunk' | 'peep' | 'eyes' | 'gone' | 'dark' | 'offers' | 'burnt' | 'spikes' | 'no' | 'hops' | 'stands' | 'tells' | 'splash' | 'laughs' | 'spills' | 'loose' | 'gift' | 'leaps' | 'ducks' | 'copies' | 'boom' | 'pat' | 'clonk' | 'nudge' | 'tock' | 'proud' | EndEvent;
+export type WallEvent = 'glows' | 'comes' | 'lands' | 'hop' | 'tap' | 'high' | 'out' | 'thunk' | 'peep' | 'eyes' | 'gone' | 'dark' | 'offers' | 'burnt' | 'spikes' | 'no' | 'hops' | 'stands' | 'tells' | 'splash' | 'laughs' | 'spills' | 'loose' | 'gift' | 'leaps' | 'ducks' | 'copies' | 'boom' | 'pat' | 'clonk' | 'nudge' | 'tock' | 'pleased' | EndEvent;
 /** (and what is heard of the end: drakeEnd.ts) */ export type EndEvent = 'white' | 'hiss' | 'breath' | 'pff' | 'sets' | 'spark' | 'foot' | 'leans' | 'rolls' | 'back' | 'sings' | 'nose' | 'cup' | 'has';
 /** a stone that is out: it flies off behind the wall */
 export interface Loose { x: number; y: number; vx: number; vy: number; a: number; va: number; t: number }
@@ -172,7 +172,8 @@ export class WallRound implements GuardRound {
   /** not played: the wall comes to rest; and when it is won he comes up by himself, and stays */
   rests(dt: number, h: GuardHim) { this.out.length = 0; this.swings = h.swings ?? 0; this.was = h.thumb; this.down = -1; this.blow = 0; const won = this.dropped >= this.need; this.falls(dt); if (won) { const d = (this.done += dt * (this.known ? 1.45 : 1)), W = WALL; this.glow = 0; this.laughs = Math.max(0, this.laughs - dt); this.eyes = d < W.ducks0 ? 0 : d < W.stops - 0.35 ? 0.86 - 0.34 * Math.max(0, Math.sin((d - W.ducks0) * 10.4)) : Math.min(1, this.eyes + dt * 2); this.rise = Math.max(0, Math.min(1, (d - W.stands) / W.up)); } else this.eyes = Math.max(0, this.eyes - dt / STILL.gone); if (this.burn) { this.burn.t += dt; if (this.burn.t >= WALL.hop) this.burn = null; } }
   places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean {
-    const b = this.burn, R = this.row; if (!b) { const x = R.edge - WALL.back; if (this.stale && (p.x - x) * this.stale > 0) { p.x = x; p.vx = 0; } return false; } const u = Math.min(1, b.t / WALL.hop), x1 = R.edge - WALL.back;
+    // (nobody gets past his wall, however far he leaps or strikes: he comes down in the lava before it, and hops out)
+    const b = this.burn, R = this.row, wall = R.x - WALL.w / 2 - 16; if (!b && p.x > wall) { p.x = wall; p.vx = Math.min(0, p.vx); } if (!b) { const x = R.edge - WALL.back; if (this.stale && (p.x - x) * this.stale > 0) { p.x = x; p.vx = 0; } return false; } const u = Math.min(1, b.t / WALL.hop), x1 = R.edge - WALL.back;
     p.x = b.x0 + (x1 - b.x0) * u; p.y = Math.min(R.floor - (u > 0.98 ? 1 : 0), b.y0 + (R.floor - b.y0) * u) - 4 * WALL.hopUp * u * (1 - u); p.vx = 0; p.vy = 0; p.grounded = false; return true;
   }
 }

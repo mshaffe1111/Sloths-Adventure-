@@ -17,7 +17,7 @@ export type Deed = 'hop' | 'duck' | 'tap' | 'turn' | 'run';
 export const TURN = {
   /** he does it so long after Pokey (s) */ copies: 0.6,
   /** how long each takes him (s): of that he is up, or down, in the middle */ lasts: { hop: 0.8, duck: 0.9, tap: 0.45, turn: 0.7, run: 0.9 } as Readonly<Record<Deed, number>>,
-  /** he is proud of it for so long (s) */ proud: 1.7,
+  /** he is proud of it for so long (s) */ pleased: 1.7,
   /** he thinks, and then he shows (s); shows it again after so long (s) */ thinks: 1.7, again: 3.6,
   /** the coal's three hops: how high (px), how long each (s); the pause before, and before another try (s); so early or late is at once (s) */
   hops: [70, 125, 190], each: [0.62, 0.78, 0.95], before: 1.3, retry: 2, near: { normal: 0.3, easy: 0.4 },
@@ -30,7 +30,7 @@ export const TURN = {
 export type TurnPart = 'mine' | 'his' | 'ours' | 'done';
 
 export class TurnRound implements GuardRound {
-  part: TurnPart = 'mine'; t = 0; idle = 0; /** what Pokey did for "mine" */ did: Deed | null = null; /** he does this now: so long (s), so big (a very small one: less) */ now: { deed: Deed; t: number; size: number; shows: boolean; wrong?: boolean } | null = null; laughs = 0; /** he got it wrong, and is proud (s) */ proud = 0; /** since the last stone: so long (s); he did something; not what was asked, so often */ since = 0; private tried = false; private off = 0; /** he shakes his head (s) */ no = 0; private from = 0;
+  part: TurnPart = 'mine'; t = 0; idle = 0; /** what Pokey did for "mine" */ did: Deed | null = null; /** he does this now: so long (s), so big (a very small one: less) */ now: { deed: Deed; t: number; size: number; shows: boolean; wrong?: boolean } | null = null; laughs = 0; /** he got it wrong, and is proud (s) */ pleased = 0; /** since the last stone: so long (s); he did something; not what was asked, so often */ since = 0; private tried = false; private off = 0; /** he shakes his head (s) */ no = 0; private from = 0;
   /** the coal: where it is, how high over the ground */ x: number; up = 0; hopping = -1; ht = 0; misses = 0; /** it goes through the wall (s; <0: no) */ through = -1; nudged = false; firm = 0; count = 0;
   private line: Array<{ deed: Deed; at: number }> = []; private hold: number = TURN.before; private swings = -1; private was = { air: false, duck: false, face: 0, run: 0, x: 0 }; private small = false; private leant = false; private struck: number | null = null;
   constructor(readonly one: WallRound, readonly need: number, readonly easy: boolean, /** so many stones stand as it begins */ readonly stands: number) { this.x = one.row.edge - TURN.lies; this.scene = new EndScene(one); }
@@ -39,7 +39,7 @@ export class TurnRound implements GuardRound {
   /** the one he shows in "his" */ get shows(): Deed { return this.did === 'duck' ? 'hop' : 'duck'; }
   /** the top of the third hop is so far off (s): under 0 it is past; the hand's */ get beat(): number { if (this.part !== 'ours' || this.hopping < 0) return 9; let s = -this.ht; for (let k = this.hopping; k < 3; k++) s += k < 2 ? TURN.each[k] : TURN.each[2] / 2; return s; }
   /** they have missed it twice: he looks at Pokey, and waits */ get waits(): boolean { return this.part === 'ours' && this.misses >= TURN.waits; }
-  again() { this.one.sets(this.stands); Object.assign(this, { part: 'mine', t: 0, idle: 0, did: null, now: null, up: 0, hopping: -1, ht: 0, misses: 0, proud: 0, since: 0, tried: false, off: 0, no: 0, through: -1, nudged: false, firm: 1, count: 0, line: [], hold: TURN.before, small: false, leant: false, struck: null, x: this.one.row.edge - TURN.lies }); }
+  again() { this.one.sets(this.stands); Object.assign(this, { part: 'mine', t: 0, idle: 0, did: null, now: null, up: 0, hopping: -1, ht: 0, misses: 0, pleased: 0, since: 0, tried: false, off: 0, no: 0, through: -1, nudged: false, firm: 1, count: 0, line: [], hold: TURN.before, small: false, leant: false, struck: null, x: this.one.row.edge - TURN.lies }); }
   given() { while (this.count < this.need) this.stone(); this.part = 'done'; }
   private stone(tell?: GuardTell) { this.count++; this.since = 0; this.tried = false; this.off = 0; this.one.tops(); this.out.push('out'); tell?.got(1); }
   private does(deed: Deed, size = 1, shows = false, wrong = false) { this.now = { deed, t: 0, size, shows, wrong }; this.out.push(deed === 'hop' ? 'leaps' : deed === 'duck' ? 'ducks' : 'copies'); }
@@ -72,7 +72,7 @@ export class TurnRound implements GuardRound {
   private after(tell: GuardTell) { if (this.count >= this.need) this.next('done', tell); else { this.next(this.part === 'mine' ? 'his' : 'ours', tell); if (this.part === 'his') this.hold = TURN.thinks; } }
   /** his deed at its middle: he comes down, or his chin is on the wall */
   private lands(q: { deed: Deed; size: number; shows: boolean; wrong?: boolean }, tell: GuardTell) {
-    if (q.deed === 'hop') this.out.push(q.size > 0.5 ? 'boom' : 'pat'); else if (q.deed === 'duck') this.out.push('clonk'); if (q.wrong) { this.proud = TURN.proud; this.out.push('proud'); this.stone(tell); this.after(tell); this.hold += TURN.proud; return; } if (q.shows || q.size < 0.5 || (q.deed !== 'hop' && q.deed !== 'duck' && q.deed !== 'tap')) return; if (q.deed === 'tap' && this.part === 'mine') this.out.push('clonk');
+    if (q.deed === 'hop') this.out.push(q.size > 0.5 ? 'boom' : 'pat'); else if (q.deed === 'duck') this.out.push('clonk'); if (q.wrong) { this.pleased = TURN.pleased; this.out.push('pleased'); this.stone(tell); this.after(tell); this.hold += TURN.pleased; return; } if (q.shows || q.size < 0.5 || (q.deed !== 'hop' && q.deed !== 'duck' && q.deed !== 'tap')) return; if (q.deed === 'tap' && this.part === 'mine') this.out.push('clonk');
     if (this.part === 'mine') { this.did = q.deed; this.stone(tell); this.laughs = 1; this.after(tell); }
     else if (this.part === 'his') { this.laughs = 0.9; this.hold = this.t + 1.3; }
   }
@@ -90,7 +90,7 @@ export class TurnRound implements GuardRound {
     const near = this.easy ? TURN.near.easy : TURN.near.normal, b = this.beat; if (Math.abs(b) <= near) { this.struck = b; if (b <= 0) this.tock(); }
   }
   private tock() { this.from = this.up; this.through = 0; this.hopping = -1; this.struck = null; this.out.push('tock'); }
-  private lives(dt: number) { this.firm = Math.min(1, this.firm + dt / 0.9); this.laughs = Math.max(0, this.laughs - dt); this.proud = Math.max(0, this.proud - dt); this.no = Math.max(0, this.no - dt); }
+  private lives(dt: number) { this.firm = Math.min(1, this.firm + dt / 0.9); this.laughs = Math.max(0, this.laughs - dt); this.pleased = Math.max(0, this.pleased - dt); this.no = Math.max(0, this.no - dt); }
   /** how high it is as it goes through (px) */ get flew(): number { return this.from; }
   rests(dt: number, h: GuardHim) { if (this.scene.on) { this.out.length = 0; this.out.push(...this.scene.out); this.scene.out.length = 0; if (this.scene.over) { this.one.settles(dt); this.scene.lives(dt); } return; } this.out.length = 0; if (this.one.stones.length > this.stands) this.one.sets(this.stands); this.one.settles(dt); this.lives(dt); this.deeds(h, dt); if (this.now && (this.now.t += dt) >= TURN.lasts[this.now.deed]) this.now = null; }
   /** the lava before the wall is still there: here he stops, and that is all */
