@@ -27,7 +27,7 @@ export const RISE = {
   wakes: 0.5, comes: 0.95, lands: 1.4, sleeps: 1.9, /* (then the two of them have 2.5 s for themselves; the lead, 12-29) */ beside: 40, back: 24,
   /** ... then the lava goes down, and the whole way he came is there, black */
   opens: 4.4, look: 7.5, /** ... the taller the way, the longer it takes: so fast it goes down at the most (px/s), and then the picture stands (s) */ down: 1150, stands: 1.6, /** ... sideways it may stand up to here (css px): between the hearts and the progress card, under neither */ brow: 14, /** sideways the view moves in for one wall, this far at most (times the usual); so much air over a wall's top step (px), upright and sideways (there the room the frame leaves over it holds his head) */
-  close: 0.62, air: 84, airWide: 81, /** ... and it stands in the middle, under the progress card (it reaches 68 css px down), not under the corners' hearts */ band: 72, /** upright: the wall's lowest step (and 44 px) so far down the picture: the lava's line stands at about four fifths of it (the lead, 12-29); and in the last picture the foot of it all */ foot: 0.76, ends: 0.78, endsWide: 0.88,
+  close: 0.62, air: 84, airWide: 81, /** ... and it stands in the middle, under the progress card (it reaches 68 css px down), not under the corners' hearts */ band: 72, /** ... the same card, as a share of the view's height, sideways and upright */ card: 0.18, cardUp: 0.155, /** upright: the wall's lowest step (and 44 px) so far down the picture: the lava's line stands at about four fifths of it (the lead, 12-29); and in the last picture the foot of it all */ foot: 0.76, ends: 0.78, endsWide: 0.88,
 } as const;
 const moved = (r: FlipRow, x: number, y: number): FlipRow => ({ ...r, steps: r.steps.map((q) => ({ x: q.x + x, y: q.y + y })), foot: { x: r.foot.x + x, y: r.foot.y + y }, bed: r.bed + y, ...(r.out ? { out: { x: r.out.x + x, y: r.out.y + y } } : {}), ...(r.show ? { show: { x: r.show.x + x, y: r.show.y + y } } : {}) });
 const ease = (u: number) => u * u * (3 - 2 * u);
@@ -206,6 +206,11 @@ export class FlipPiece implements StagePiece {
     for (const w of this.walls) for (const q of w.row.steps) { b.x0 = Math.min(b.x0, q.x - side); b.x1 = Math.max(b.x1, q.x + side); }
     // (its foot goes down with the lava: the way comes out of it wall by wall, and the picture is never more lava than way)
     b.y1 = Math.min(b.y1, this.lava);
+    // (the view opens slower than the lava falls: till it has caught up, his head decides where it stands, not the way's foot. And
+    //  his head goes under the hearts and the progress card (`RISE.card`), not behind them; sideways till the tower stands at the left of the card)
+    const v = host.view, wide = v.w > v.h, past = wide ? ease(Math.max(0, Math.min(1, (0.36 - (o.x + 60 - v.x) / v.w) / 0.08))) : 0, card = wide ? RISE.card : RISE.cardUp;
+    if (wide) b.y0 -= 0.06 * (b.y1 - b.y0);
+    b.foot = Math.max(b.foot!, (b.y1 - (o.y - 96 - (0.05 + (card - 0.05) * (1 - past)) * v.h)) / v.h);
     // (and his roads beside it, those that are out of the lava, as far as this screen shows at that height; the tower and the two on it always whole: at first it swung to where the roads would be, and cut him off. DIRECT-62, 12-30)
     const far = ((b.y1 - b.y0) * 1.16 * host.view.w) / host.view.h - 2 * GIANT_FRAME.padX, out = this.roads.flatMap((q) => (q ? q.row.plates.filter((a) => a.y < this.lava) : [])), x0 = Math.min(b.x0, ...out.map((a) => a.x - side)), x1 = Math.max(b.x1, ...out.map((a) => a.x + side));
     if (x1 - x0 <= far) { b.x0 = x0; b.x1 = x1; } else b.x1 = Math.max(b.x1, Math.min(x1, b.x0 + far));

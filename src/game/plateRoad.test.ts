@@ -3,7 +3,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { BOULDER, FLIP } from './flipStep.ts';
+import { BOULDER, FLIP, OUT } from './flipStep.ts';
 import { PLATE, PlateRoad, roadFaults, type RoadRow } from './plateRoad.ts';
 import { LEVEL_95, level95Layout, tower95 } from './direct/level95.ts';
 import type { Platform } from './types.ts';
@@ -207,6 +207,18 @@ test('A LOST LIFE, and all of them: he is at the wall he was at, never at the fi
     f.wall.flick(0.66, -0.75); for (let i = 0; i < 12; i++) r.frame({}); const at = f.wall.at; assert.notEqual(at, f.wall.row.start);
     e.respawnAtCheckpoint('hurt', true, true, 'loss'); for (let i = 0; i < 30; i++) r.frame({});
     assert.deepEqual([f.k, f.on, f.wall.at], [to, true, f.wall.row.start]); assert.ok(Math.abs(r.p.y - f.wall.y) < 2 && Math.abs(r.p.x - f.wall.x) < 2, 'and he stands there');
+  });
+});
+
+test('THE LOOK BACK at the end: from his last hop to the last picture he and the lump beside him are whole in it, every step, upright and sideways, and never behind the progress card; and its foot is the whole way he came', () => {
+  DIRECT_LEVELS[LEVEL_95] = { id: LEVEL_95, layouts: [{ normal: level95Layout('normal'), easy: level95Layout('easy') }] };
+  for (const [w, h] of [[390, 844], [844, 390]]) withFixtureConfig(threadFixtureLevel(LEVEL_95), () => {
+    const r = new RealPlay(LEVEL_95, 1), e = r.e as unknown as { pieces: Array<{ kind: string }>; pieceHost: Parameters<FlipPiece['restored']>[0]; canvas: { getBoundingClientRect: () => object }; resizeCanvas(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }, f = e.pieces.find((q) => q.kind === 'flip') as unknown as FlipPiece, T = tower95('normal'); e.canvas.getBoundingClientRect = () => ({ width: w, height: h, left: 0, top: 0 }); e.resizeCanvas();
+    f.restored(e.pieceHost, [8]); const l = T.rows[8].road!.lift!; Object.assign(r.p, { x: l.x + 120, y: l.floor - 1, vx: 0, vy: 0 }); for (let i = 0; i < 20; i++) r.frame({}); Object.assign(r.p, { x: l.x, y: l.floor - 1 }); for (let i = 0; i < 150; i++) r.frame({}); assert.ok(f.on && f.k === 8);
+    const q = f.wall, o = q.row.out!; Object.assign(q, { at: OUT, x: o.x, y: o.y }); Object.assign(q.it!, { phase: 'cold', at: 1, t: 0, x: q.row.steps[1].x, y: q.row.steps[1].y }); for (const s of q.steps) s.red = false;
+    let n = 0, least = Infinity; for (; n < 900 && !f.ends(); n++) { r.frame({}); const c = e.camera; if (f.over < 1.9) continue; const z = w / c.viewportWidth, sx = (o.x - c.x) * z;
+      least = Math.min(least, (c.y + c.viewportHeight - o.y - 40) * z, sx - 50 * z, w - sx - 76 * z, (o.y - 70 - c.y) * z - (w < h ? 116 : sx + 76 * z > 335 && sx - 50 * z < 510 ? 66 : 0)); }
+    assert.ok(f.ends() && n > 200, `${n}`); assert.ok(least >= 0, `${w} wide: ${least.toFixed(0)} px out of the picture or behind the card`); assert.ok(e.camera.y + e.camera.viewportHeight > T.rows[0].foot.y, 'down to the first step');
   });
 });
 
