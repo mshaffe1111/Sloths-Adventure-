@@ -34,19 +34,19 @@ test('her shadow stands still for 1.2 s before she is there (1.8 on Easy); who s
   }
 });
 test('her very first dive is at nobody: beside him, and who only stands there is not touched', () => { for (const s of BOTH) { const t = toy(s); t.run(12, {}, () => t.S.log.includes('wake')); assert.ok(Math.abs(t.S.winds[0].x - t.p.x) > 180); assert.equal(t.q.g.count[0].misses, 0); } });
-test('the wind takes only an open leaf, and takes it over her back with room to spare; the first two blow longer', () => {
+test('the wind takes only an open leaf, and takes it over her back with room to spare; every one of them blows equally long', () => {
   for (const s of BOTH) {
-    const t = toy(s); wake(t); const w = t.S.winds[0], x = w.x; assert.ok(w.lasts >= t.S.n.wind * 1.5); t.run(2, t.to(x), () => Math.abs(t.p.x - x) < 20); let top = 0; t.sim.frame({ press: true, jump: true }); t.run(0.9, {}, () => { top = Math.max(top, t.feet()); return false; }); assert.ok(top < 130, `without the leaf ${top}`);
+    const t = toy(s); wake(t); const w = t.S.winds[0], x = w.x; assert.equal(w.lasts, t.S.n.wind); t.run(2, t.to(x), () => Math.abs(t.p.x - x) < 20); let top = 0; t.sim.frame({ press: true, jump: true }); t.run(0.9, {}, () => { top = Math.max(top, t.feet()); return false; }); assert.ok(top < 130, `without the leaf ${top}`);
     const u = toy(s); wake(u); const y = u.S.winds[0].x; u.run(2, u.to(y), () => Math.abs(u.p.x - y) < 20); u.sim.frame({ press: true, jump: true }); let high = 0; u.run(3, { jump: true }, () => { high = Math.max(high, u.feet()); return false; }); assert.ok(high > u.S.h + SKY.over - 25, `${s}: ${high.toFixed(0)} over her ${u.S.h.toFixed(0)}`);
   }
 });
 test('HE SEES IT ON HER that he is higher: she looks up, stops where she is, and does nothing', () => {
   const t = toy(); t.run(1.2); t.p.x = t.S.x - 160; for (let i = 0; i < 40; i++) { t.p.y = F - t.S.h - 90; t.p.vy = 0; t.p.grounded = false; t.sim.frame({ jump: true }); } assert.ok(t.S.above && t.S.over > 0.95); const x = t.S.x; for (let i = 0; i < 90; i++) { t.p.y = F - t.S.h - 90; t.p.vy = 0; t.p.grounded = false; t.sim.frame({ jump: true }); assert.equal(t.S.mode, 'glides'); } assert.ok(Math.abs(t.S.x - x) < 2);
 });
-test('FROM THE SECOND LANDING ON she comes twice in a row, on Normal: 0.9 s after the first, on where he stood then, and both shadows are seen 0.9 s or longer; on Easy once', () => {
+test('FROM THE SECOND LANDING ON she comes twice in a row, on Normal: a second after the first, on where he stood then, and both shadows are seen a second or longer; on Easy once', () => {
   for (const s of BOTH) {
     const t = toy(s); marked(t); t.S.storeys = t.S.landed = 1; t.S.winds.length = 0; const x = t.S.mark!.x, to = x < 450 ? x + 150 : x - 150; t.run(3, t.to(to), () => t.S.mode !== 'marks' && t.S.mode !== 'dives'); assert.equal(t.S.mode, s === 'easy' ? 'pulls' : 'turns'); if (s === 'easy') continue;
-    assert.ok(t.S.mark!.fixed && Math.abs(t.S.mark!.x - t.p.x) < 12); const at = t.S.mark!.x, secs = t.run(3, t.to(at + (at < 450 ? 160 : -160)), () => t.S.mode === 'pulls'); assert.ok(secs >= 0.86 && secs < 1.05, `${secs}`); assert.equal(t.q.g.count[0].misses, 0, 'who steps on is not hit'); assert.equal(t.S.winds.length, 1);
+    assert.ok(t.S.mark!.fixed && Math.abs(t.S.mark!.x - t.p.x) < 12); const at = t.S.mark!.x, secs = t.run(3, t.to(at + (at < 450 ? 160 : -160)), () => t.S.mode === 'pulls'); assert.ok(secs >= 0.98 && secs < 1.15, `${secs}`); assert.equal(t.q.g.count[0].misses, 0, 'who steps on is not hit'); assert.equal(t.S.winds.length, 1);
     const u = toy(s); marked(u); u.S.storeys = u.S.landed = 1; const y = u.S.mark!.x; u.run(3, u.to(y < 450 ? y + 150 : y - 150), () => u.S.mode === 'turns'); u.run(3, {}, () => u.S.mode === 'pulls'); assert.equal(u.q.g.count[0].misses, 1, 'who stands there is');
   }
 });
@@ -94,4 +94,7 @@ test('THE WIND IS DRAWN TO ITS END, whatever the clock says: slices join, none i
   const h = 440, near = [0, 1e-13, -1e-13, 1e-9, -1e-9, 0.005, -0.005, 0.3]; for (let i = 0; i <= 44; i++) for (const e of near) for (const [a, b] of [[700, 708], [708, 1100], [760, 1100], [200, 1100]]) {
     const all = slices(a, b, a + i * 10 + e, h); assert.ok(all.length > 0 && all.length <= 4, `${all.length}`); let y = a; for (const [at, d, from] of all) { assert.ok(Math.abs(at - y) < 1e-9 && d >= 0.0099 && from >= 0 && from + d <= h + 0.011); y += d; } assert.ok(Math.abs(y - b) <= 0.011, `${y} ${b}`);
   }
+});
+test('NO HIDDEN HELP: her winds blow the same time from the first to the fifth, for who was hit and for who was not', () => {
+  for (const s of BOTH) for (const hit of [false, true]) { const t = toy(s), all: number[] = []; let seen = 0; t.run(90, () => { const m = t.S.mark; if (t.S.winds.length && t.S.log.filter((q) => q === 'wake').length > seen) { seen++; all.push(t.S.winds.at(-1)!.lasts); } t.p.hp = 5; if (hit || !m || Math.abs(m.x - t.p.x) > 120) return {}; return m.x < 450 ? { right: true } : { left: true }; }, () => all.length >= 5); assert.equal(all.length, 5, `${s} ${hit} ${all}`); assert.deepEqual([...new Set(all)], [t.S.n.wind]); }
 });

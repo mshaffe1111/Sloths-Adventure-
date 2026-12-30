@@ -13,8 +13,17 @@ let pic: HTMLImageElement | null = null;
 export function herPic(): HTMLImageElement | null { if (!pic && typeof Image !== 'undefined') { pic = new Image(); pic.src = URL_HER; } return pic?.complete && pic.naturalWidth ? pic : null; }
 /** one piece, its pivot at the origin */
 const put = (c: G, im: HTMLImageElement, n: keyof typeof HER, k: number) => { const p = HER[n]; c.drawImage(im, p.x, p.y, p.w, p.h, -p.ax * k, -p.ay * k, p.w * k, p.h * k); };
+const OWN = {};
 const ease = (u: number) => { const k = Math.max(0, Math.min(1, u)); return k * k * (3 - 2 * k); };
 
+/** how bright the stone on her collar is, 0..1: it burns all through the fight; down on the ground, freed, it goes out; and in the last picture it is there again, faintly (the lead, 12-30: the collar itself stays on, World 10 shows how they fall) */
+export const collarLight = (S: Pick<Sky, 'mode' | 't'>): number => (S.mode !== 'down' ? 1 : Math.max(1 - ease((S.t - 1.2) / 0.9), 0.38 * ease((S.t - PACT) / 1.4)));
+/** so long after the egg is caught the light is back (s) */
+export const PACT = 8.6;
+function stone(c: G, on: number) {
+  c.save(); c.translate((150 - 133) * K * 2, (257 - 219) * K * 2); c.globalAlpha = 0.85 * on; c.beginPath(); c.arc(0, 0, 17, 0, 7); fillAt(c, glow(c, 2, 0.05, [[0, 'rgba(255,96,84,1)'], [0.35, 'rgba(255,72,72,.5)'], [1, 'rgba(255,60,70,0)']]), 0, 0, 17); c.globalAlpha = 1;
+  const m = (a: number, b: number) => Math.round(a + (b - a) * on); c.fillStyle = `rgb(${m(74, 255)},${m(64, 104)},${m(80, 82)})`; c.strokeStyle = INK; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, -7); c.lineTo(5.2, 0); c.lineTo(0, 7); c.lineTo(-5.2, 0); c.closePath(); c.fill(); c.stroke(); c.fillStyle = `rgba(255,255,255,${(0.25 + 0.45 * on).toFixed(2)})`; c.beginPath(); c.arc(-1.4, -2.2, 1.3, 0, 7); c.fill(); c.restore();
+}
 /** what she does just now: her wings (0 level, + down, - up), how stiff, her body's tilt, her head's, her face */
 export interface Pose { near: number; far: number; /** how wide they are held (1: as cut) */ wide: number; tilt: number; head: number; crest: number; /** 0 as painted, 1 wide open */ eye: number; /** half shut, 0..1 */ lid: number; blush: number; shut: boolean; /** her head turned right round, 0..1 */ round: number; /** where she looks (px) */ look: { x: number; y: number } }
 export function poseOf(S: Sky, t: number): Pose {
@@ -40,7 +49,7 @@ export function drawHer(c: G, S: Sky, t: number) {
   // (sitting: her feet are under her)
   if (S.mode === 'down') { c.beginPath(); c.rect(-400, -400, 800, 400 + S.h + 3); c.clip(); }
   const wing = (n: 'wing' | 'far', x: number, y: number, a: number, s: 1 | -1) => { c.save(); c.translate(x, y); c.scale(P.wide, 1); c.rotate(-s * (0.73 + a * 0.85)); put(c, im, n, K); c.restore(); };
-  c.rotate(P.tilt); wing('far', 12, 7, P.far, -1); put(c, im, 'body', K);
+  c.rotate(P.tilt); wing('far', 12, 7, P.far, -1); put(c, im, 'body', K); stone(c, collarLight(S));
   // (her head about its own middle: only so does it turn round on her neck; and then it is before her wing)
   const near = () => wing('wing', -2, 11, P.near, 1); if (P.round > 0.4) near();
   c.save(); c.translate(24 - 10 * P.round, 23 - 9 * P.round); c.rotate(P.head); const f = 1 - 2 * P.round, mid = 17; c.translate(mid, 0); c.scale(Math.abs(f) < 0.14 ? 0.14 : f, 1); c.translate(-mid, 0);
@@ -54,12 +63,12 @@ export function drawEgg(c: G, x: number, y: number, a: number, out = 0, t = 0) {
 }
 /** her nest, about the middle of its rim; what lies in it is drawn between the two halves */
 export function drawNest(c: G, x: number, y: number, a: number, inside: () => void) { const im = herPic(); if (!im) return; c.save(); c.translate(x, y); c.rotate(a); c.imageSmoothingQuality = 'high'; put(c, im, 'nest', 0.43); inside(); put(c, im, 'rim', 0.43); c.restore(); }
-const OWN = {}, glow = (c: G, k: number, from: number, stops: ReadonlyArray<readonly [number, string]>) => keptGradient(OWN, k, () => { const g = c.createRadialGradient(0, 0, from, 0, 0, 1); for (const [u, col] of stops) g.addColorStop(u, col); return g; });
+const glow = (c: G, k: number, from: number, stops: ReadonlyArray<readonly [number, string]>) => keptGradient(OWN, k, () => { const g = c.createRadialGradient(0, 0, from, 0, 0, 1); for (const [u, col] of stops) g.addColorStop(u, col); return g; });
 function face(c: G, P: Pose) {
   const x = 36, y = -4; if (P.eye > 0.02) {
     const k = P.eye, rx = 5 + 5.5 * k, ry = 5 + 7 * k; c.save(); c.globalAlpha = Math.min(1, k * 2);
     // (the frown goes: feathers over it)
-    c.beginPath(); c.arc(x - 3, y - 3, 19, 0, 7); fillAt(c, glow(c, 0, 0.42, [[0, '#c3c7d1'], [0.55, 'rgba(195,199,209,.95)'], [1, 'rgba(195,199,209,0)']]), x - 3, y - 3, 19);
+    c.save(); c.beginPath(); c.moveTo(-2, 24); c.lineTo(-2, -15); c.quadraticCurveTo(12, -22, 26, -17.5); c.quadraticCurveTo(40, -13, 49, -6.5); c.lineTo(46, 10); c.lineTo(20, 24); c.closePath(); c.clip(); c.beginPath(); c.arc(x - 4, y, 18, 0, 7); fillAt(c, glow(c, 0, 0.42, [[0, '#c3c7d1'], [0.6, 'rgba(195,199,209,.95)'], [1, 'rgba(195,199,209,0)']]), x - 4, y, 18); c.restore(); /* (never over the edge of her head: enlarged, it shone out into the sky) */
     c.lineWidth = 1.8; c.strokeStyle = INK; c.fillStyle = '#fffaf0'; c.beginPath(); c.ellipse(x, y - 2, rx, ry, 0, 0, 7); c.fill(); c.save(); c.clip();
     const ix = x + P.look.x * 0.9, iy = y - 2 + P.look.y; c.fillStyle = '#d98f1f'; c.beginPath(); c.arc(ix, iy, 6.4 - 1.2 * P.crest, 0, 7); c.fill(); c.fillStyle = '#f2b843'; c.beginPath(); c.arc(ix, iy + 1.4, 4.2 - 0.8 * P.crest, 0, 7); c.fill(); c.fillStyle = INK; c.beginPath(); c.arc(ix, iy, 3.2 - P.crest, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(ix + 1.8, iy - 2, 1.5, 0, 7); c.fill();
     if (P.lid > 0) { const h = ry * 2 * P.lid; c.fillStyle = '#b3b8c4'; c.fillRect(x - rx - 2, y - 2 - ry - 2, rx * 2 + 4, h + 2); c.beginPath(); c.moveTo(x - rx, y - 2 - ry + h); c.lineTo(x + rx, y - 2 - ry + h); c.stroke(); }
