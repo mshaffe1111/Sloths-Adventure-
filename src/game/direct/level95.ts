@@ -11,7 +11,7 @@
 import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import { FLIP, type FlipRow } from '../flipStep.ts';
 import type { PlateSpot, RoadRow } from '../plateRoad.ts';
-import { lastWall95, wall95, wallOf, WALLS95, SLANT_95 } from './lavaHarness.ts';
+import { lastWall95, wall95, wallOf, WALLS95, SLANT_95, LETS_95, COSTS_95 } from './lavaHarness.ts';
 
 export const LEVEL_95 = '9-56';
 /** the same in its paint */
@@ -63,9 +63,9 @@ export function tower95(s: Setting): Tower95 {
   paths.push([{ x0: 0, x1: 640, y: F }, ...on(a0.plates), { x0: i0, x1: i0 + 190, y: F - 40 }, ...on(b0.plates), { x0: end0, x1: X + 210, y: F }]);
   const road0: RoadRow = { free: true, lava: F + 150, x0: 0, x1: end0 + 20, plates: [{ x: 420, y: F - FLIP.thin }, ...a0.plates, ...b0.plates] };
   over([a0.plates[0], a0.plates[2], b0.plates[1], b0.plates[2]]); lie(i0, i0 + 190, F - 40, 1);
-  const w1 = { ...wallOf(WALLS95.three, X - 2 * FLIP.dx, F), bed: F, slant: SLANT_95, road: road0 };
+  const w1 = { ...wallOf(WALLS95.three, X - 2 * FLIP.dx, F), bed: F, slant: SLANT_95, lets: LETS_95, road: road0 };
   rows.push(w1);
-  const w2 = wall95('five'); rows.push(w2);
+  const w2 = { ...wall95('five'), costs: COSTS_95 }; rows.push(w2);
   // (a wall over a wall stands as pieces/flipPiece.ts sets it: RISE.clear over the last one's top)
   const wp = wall95('peak'); rows.push(wp);
   let y = F + top(w1) - 205 - low(w2) + top(w2) - 205 - low(wp) + top(wp);

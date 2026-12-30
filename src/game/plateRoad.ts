@@ -34,7 +34,7 @@ export interface RoadRow { from?: { x: number; floor: number }; lift?: { x: numb
   free?: true;
   /** the plates among the stage's platforms (direct/lay.ts) */
   ids?: number[] }
-export type RoadSay = 'black' | 'red' | 'tick' | 'sink' | 'itBlack' | 'itRed' | 'hops' | 'fell' | 'leap' | 'comes' | 'cold' | 'wakes' | 'caught';
+export type RoadSay = 'warns' | 'black' | 'red' | 'tick' | 'sink' | 'itBlack' | 'itRed' | 'hops' | 'fell' | 'leap' | 'comes' | 'cold' | 'wakes' | 'caught';
 interface Him { x: number; y: number; vy: number; grounded: boolean }
 
 export class PlateRoad {
@@ -82,6 +82,8 @@ export class PlateRoad {
   /** the way the lizard hops now */
   get way(): 1 | -1 { const r = this.row.lizard!, k = r.takes[this.went], b = k === undefined ? r.home : this.row.plates[k]; return b.x < this.lizard!.x0 ? -1 : 1; }
   get hold(): number { return this.easy ? FLIP.hold.easy : FLIP.hold.normal; }
+  /** the plate of its road he comes to next on his way home (null: he is past the last) */
+  ahead(x: number): FlipPlace | null { const by = this.row.chase?.by; if (!by) return null; const P = this.row.plates, way = Math.sign(P[by[0]].x - P[by[by.length - 1]].x); const q = by.map((k) => P[k]).filter((a) => (a.x - x) * way > FLIP.w / 2); return q.length ? q.reduce((a, b) => (Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a)) : null; }
   /** a life lost: the road as it was; once he has been at the turn, only the way back: the plates of the way out as he left them, all there, and the lizard at home, for nobody waits for him back there (ENG-W9FIRE's thumb stood 200 s) */
   again(tiles: ReadonlyArray<Platform | undefined>) {
     const l = this.row.lizard, old = this.steps; this.steps = this.fresh(); this.lizard = this.sits(); this.starts();
@@ -110,6 +112,7 @@ export class PlateRoad {
       const was = s.heat, q = tiles[k];
       if (s.step(dt, k === i, this.hold)) { this.says.push('sink'); if (q) q.broken = true; }
       else if (q && q.broken && s.there && !this.hidden(k)) q.broken = false;
+      else if (s.heat >= this.hold - FLIP.warns && was < this.hold - FLIP.warns) this.says.push('warns');
       else if (s.heat > 0 && Math.floor((s.heat / this.hold) ** 1.5 * 6) !== Math.floor((was / this.hold) ** 1.5 * 6)) this.says.push('tick');
     });
     this.stepLizard(dt, p);

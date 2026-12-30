@@ -16,7 +16,7 @@ import { vibrate } from '../haptics.ts';
 import { trackAtlas } from '../atlasLoader.ts';
 import { inCrust, paintBoulder, paintDrop, paintHaze95, paintLava95, paintLedge, paintLift, paintNub, paintPost, paintStep95, paintTurn, paintTwo, wearCrust } from '../crustPaint.ts';
 import { drawHeroNo, loadHeroNo } from '../heroNo.ts';
-import { flipNext, BOULDER, FLIP, FlickPair, FlickThumb, FlipStep, FlipWall, FOOT, LIZARD, OUT, type BoulderRun, type FlipPlace, type FlipRow, type FlipSay, type LizardRun, SLANT } from '../flipStep.ts';
+import { flipNext, BOULDER, FLIP, FlickPair, FlickThumb, FlipStep, FlipWall, sagOf, warned, FOOT, LIZARD, OUT, type BoulderRun, type FlipPlace, type FlipRow, type FlipSay, type LizardRun, SLANT } from '../flipStep.ts';
 
 export const RISE = {
   /** the lift to the next wall (s), and a step of it comes up in so long, so long after the one before, from so deep (px) */
@@ -104,11 +104,12 @@ export class FlipPiece implements StagePiece {
     for (const s of says) { this.log.push({ t: host.t, wall: this.k, what: s, at: w.at }); this.say(s, host); }
     if (w.row.slant && w.downFor > SLANT.first) host.tip?.('flips:slant', w.row.slant, 5, { teach: true });
     if (w.row.slant && w.downFor > SLANT.again) host.tip?.('flips:slant2', w.row.slant, 6, { must: true });
+    if (w.row.costs && w.still && !w.whole) this.aids(host, 'flips:costs', w.row.costs);
     if (w.hung > BOULDER.word && w.row.hung) this.aids(host, 'flips:hung', w.row.hung);
     const tell = w.row.tell;
     if (!tell || w.tries < tell.after || (w.knows && !tell.still) || w.whole) this.dot = null; else if (!this.dot) { this.dot = tell.say; this.aids(host, tell.still ? 'flips:lead' : 'flips:back', tell.say); }
     const N = w.nope, n = N && w.still ? this.tries(N) : null; this.no = N && n && N.t >= FLIP.nope.tries ? { u: (N.t - FLIP.nope.tries) / FLIP.nope.shakes, f: N.f } : null;
-    if (n) this.put(host, w.x + n.x, w.y - n.y, n.y === 0, 0, n.y ? -120 : 0); else this.put(host, w.x, w.y, w.still, w.hop ? (w.hop.x1 - w.hop.x0) / w.hop.T : 0, w.fall ? w.fall.v : w.hop ? (w.hop.t < w.hop.T / 2 ? -200 : 200) : 0);
+    if (n) this.put(host, w.x + n.x, w.y - n.y, n.y === 0, 0, n.y ? -120 : 0); else this.put(host, w.x, w.y + (w.still && w.at >= 0 && !w.whole ? sagOf(w.steps[w.at], w.hold) : 0), w.still, w.hop ? (w.hop.x1 - w.hop.x0) / w.hop.T : 0, w.fall ? w.fall.v : w.hop ? (w.hop.t < w.hop.T / 2 ? -200 : 200) : 0);
     if (says.includes('off')) { this.give(host); p.vx = w.facing * 200; return; }
     if (w.at === OUT && w.still) { this.over = 0; host.show(); return; }
     if (w.whole && w.still) this.next(host);
@@ -128,11 +129,13 @@ export class FlipPiece implements StagePiece {
     // (the boulder on his road is in the picture with him: an upright phone shows little more than one plate ahead)
     if (r.it && r.it.phase !== 'away' && Math.abs(r.it.x - p.x) < 620) {
       const b = this.box, wide = host.view.w > host.view.h; b.close = b.band = b.foot = undefined; b.wide = undefined;
-      b.x0 = Math.min(p.x, r.it.x) - 62; b.x1 = Math.max(p.x, r.it.x) + 62; b.y0 = Math.min(p.y, r.row.plates[r.it.at].y) - (wide ? 150 : 260); b.y1 = Math.max(p.y, r.row.plates[r.it.at].y) + 60; host.frame(b); host.focus(b);
+      // (and the plate he hops to next: it lay outside, and he stood at the picture's edge. DIRECT-62, 12-30)
+      const next = r.ahead(p.x), nx = next === null ? p.x : next.x;
+      b.x0 = Math.min(p.x, r.it.x, nx) - 62; b.x1 = Math.max(p.x, r.it.x, nx) + 62; b.y0 = Math.min(p.y, r.row.plates[r.it.at].y) - (wide ? 150 : 260); b.y1 = Math.max(p.y, r.row.plates[r.it.at].y) + 60; host.frame(b); host.focus(b);
     }
     for (const s of r.says.splice(0)) if (s !== 'fell' && s !== 'caught') this.say(s === 'hops' ? 'hop' : s, host);
     const l = this.walk ? r.row.lift : undefined;
-    if (!l || !p.grounded || Math.abs(p.x - l.x) > FLIP.w / 2 - 14 || Math.abs(p.y - l.floor) > 6) return false;
+    if (!l || !p.grounded || Math.abs(p.x - l.x) > FLIP.w / 2 + 6 /* (half on it is on it: DIRECT-62 stood there and nothing went) */ || Math.abs(p.y - l.floor) > 6) return false;
     // (the step at its end lifts him to the wall it stands under)
     const n = this.rows[k], S = n.steps[n.start!];
     this.on = true; host.thumbs?.(this.thumb); this.walls.push(new FlipWall(n, this.easy)); this.up.push(-RISE.lift * 0.45);
@@ -172,7 +175,7 @@ export class FlipPiece implements StagePiece {
     host.show(); sound.playCrumble();
   }
   /** A WORD FOR WHO IS STUCK at this wall, once at each: help, that goes past the time between two lines; a plain tip is never said on Normal (ENG-W6MUD, 12-30) */
-  private readonly helped = new Set<string>();
+  private readonly helped = new Set<string>(); private sunk = false;
   private aids(host: PieceHost, key: string, text: string) { const k = `${key}:${this.k}`; if (this.helped.has(k)) return; this.helped.add(k); host.help?.(text, { key: k, now: true }); }
   /** Easy: a whole wall gives a heart back */
   private heart(host: PieceHost) { const p = host.player; if (p.hp < p.maxHp) { p.hp++; sound.playHeartPickup(); } }
@@ -261,6 +264,9 @@ export class FlipPiece implements StagePiece {
     else if (s === 'shows') sound.playWhoosh();
     else if (s === 'cold' || s === 'shown') { sound.playStoneMoves(0.3); host.shake(0.1); vibrate(30); }
     else if (s === 'wakes') sound.playStoneHears();
+    else if (s === 'warns') { sound.playCrumble(); vibrate(15); if (this.rows[0].lets && !this.helped.has('lets')) { this.helped.add('lets'); host.help?.(this.rows[0].lets, { key: 'flips:lets', now: true }); } }
+    // (THE FIRST ONE THAT LETS GO UNDER HIM costs nothing, wherever it is: there he learns that it does; the lead, 12-30)
+    else if (s === 'burn' && !this.sunk) { this.sunk = true; host.shake(0.25); }
     else if (s === 'burn' || s === 'caught') { this.hurt = !this.wall.spared; host.shake(0.25); }
     else if (s === 'whole') { sound.playCheckpoint(); host.shake(0.12); vibrate(40); host.moment?.(`flips:${this.k + 1}`); }
     else if (s === 'up') { sound.playCheckpoint(); vibrate(40); }
@@ -368,21 +374,21 @@ const away = (v: PieceHost['view']): number => Math.max(1, Math.max(v.w, v.h) / 
 function post(ctx: CanvasRenderingContext2D, x: number, y0: number, y1: number, k = 1) { if (inCrust()) { paintPost(ctx, x, y0, y1, k); return; } ctx.fillStyle = LOOK.black; ctx.fillRect(x - 16, y0, 32, y1 - y0); }
 /** one step: its top's middle at (x, y) */
 function drawFlip(ctx: CanvasRenderingContext2D, x: number, y: number, s: { red: boolean; heat: number; gone: number; since: number; hard?: boolean; holds?: boolean }, hold: number, t: number, whole: boolean, a: number) {
-  const W = FLIP.w, half = W / 2, gone = !Number.isNaN(s.gone), hot = Math.min(1, s.heat / hold);
+  const W = FLIP.w, half = W / 2, gone = !Number.isNaN(s.gone), hot = Math.min(1, s.heat / hold), warn = warned(s, hold);
   const sinks = gone ? Math.min(1, s.gone / FLIP.sink) : 0, back = gone ? Math.max(0, (s.gone - FLIP.back + 0.2) / 0.2) : 1;
   const turn = Math.min(1, s.since / 0.16), was = ctx.globalAlpha;
   ctx.save();
   ctx.globalAlpha = was * a * (gone ? Math.max(1 - sinks, back) : 1);
   // (it gives a little under who lands)
-  ctx.translate(x + (hot > 0.35 ? Math.sin(t * 46) * hot * 2.2 : 0), y + sinks * (1 - back) * 46 + (turn < 1 ? Math.sin(turn * Math.PI) * 7 : 0));
-  if (inCrust()) { paintStep95(ctx, x, y, s.red, hot, s.since, t, (whole || s.hard) && !farView.on ? Math.min(1, s.since / 0.7) : 0, !!(s.hard || s.holds)); ctx.restore(); return; }
+  ctx.translate(x + (warn > 0 ? Math.sin(t * 60) * (2 + 2.6 * warn) : 0), y + sinks * (1 - back) * 46 + (turn < 1 ? Math.sin(turn * Math.PI) * 7 : 0));
+  if (inCrust()) { paintStep95(ctx, x, y, s.red, hot, s.since, t, (whole || s.hard) && !farView.on ? Math.min(1, s.since / 0.7) : 0, !!(s.hard || s.holds), warn); ctx.restore(); return; }
   ctx.lineWidth = 3;
   ctx.lineJoin = 'round';
   // (a foot under it: it holds him, whatever its color)
   if (s.hard || s.holds) { ctx.fillStyle = LOOK.black; ctx.strokeStyle = LOOK.line; ctx.beginPath(); ctx.moveTo(-half + 10, FLIP.thin - 4); ctx.lineTo(-13, FLIP.thin + 22); ctx.lineTo(13, FLIP.thin + 22); ctx.lineTo(half - 10, FLIP.thin - 4); ctx.closePath(); ctx.fill(); ctx.stroke(); }
   if (s.red) {
     // (soft: it bulges and breathes; under him it sags in the middle, and drips)
-    const sag = hot * 13, b = 3 + Math.sin(t * 3) * 1.6;
+    const sag = hot * 5 + warn * 7, b = 3 + Math.sin(t * 3) * 1.6;
     ctx.beginPath();
     ctx.moveTo(-half, 3);
     ctx.quadraticCurveTo(-half * 0.5, -b, 0, sag);
