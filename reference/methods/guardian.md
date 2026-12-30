@@ -38,8 +38,18 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 | `drifts`; `won` and the card in the game (`GuardCard.tsx`, `GUARD.card`) | cast, row | DIRECT-64 | the country goes by; his own line over the last picture |
 | `FocusBox.holds` | `look` | DIRECT-64 | with still 'both': no flight moves the view |
 | `mouth().mid` | cast | ENG-W6LIGHTS | the bubble beside its tail |
+| `wants(g)` | cast | ENG-W6BASKET | what Dot's card must leave to be seen: one place that stands still (his face and what the round is played on). A box that moves makes the card run |
+| `dotOut()` | round | ENG-W6BASKET | the round draws Dot itself: no second one beside him |
+| `GUARD.reads.flies` | frame, for all | ENG-W6BASKET | a word of Dot's stands 1.4 s longer: she flies up with her card first. No turn waits for it |
 | hands: `pull`, `ducks`, `holds` | `GuardDoes`, guardianPlay, guardplay.mjs | ENG-W6BASKET, ENG-W5F, ENG-W5G | |
 
 **His line is said once** (DIRECT-64, the lead 12-29): a row with `won` has it on the card; storyBosses.ts then says `won: ''`, and the talk after it has his name alone. `guardianFaults` says so where it is forgotten.
 
 **THE COLLAR STAYS ON** (the lead, 12-30): a guardian who is freed keeps his collar. It never falls, cracks or opens: World 10 shows how all of them do, and that must stay the first time. Where a cast paints its glow: it goes out as he is freed, and comes back faintly in the last picture.
+
+## What only the real level showed in 5-10 (ENG-W89, 12-30; the toy's page was green in all of it)
+Play the real level by touch before you send a hash: `RECORD=1 BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir <folder>`, then `node tools/testlink/guardplay.mjs 5-10 <pictures> real=<folder> who=child,sloppy,blind stills=1.5` (realgame.mjs: from the title, by Play). It prints every word of Dot's that stood on the screen and how long: under 1.5 s nobody has read it.
+- Dot's card lay over the guardian's face: `wants`. One of her words stood 0.4 s: `flies`. A Dot in the picture and the game's own beside him: `dotOut`.
+- The lights at the top ran under the lives (thirteen of them: pageWindows.css fits them now). The line at the end lay across the lives: `mouth()` in part 'over' says where his head is, nothing higher.
+- A face with gradients made anew each frame: `DRAWCHECK_SCENARIOS=<id> node tools/perf/drawcheck.mjs` (one minute) said 8, two are allowed; gradCache.ts keeps them.
+- His face on the story card has a place of its own in storyFaces.ts GUARDIAN_HEAD: measure it on the new picture, or a scene crops him.

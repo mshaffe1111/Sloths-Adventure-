@@ -51,6 +51,7 @@ const play = async (name, way) => {
   const leaf = async (d) => { if (held === d) return; if (held === null) { await steer(0); await wait(20); await send('touchStart', A.x - 90, A.y); if (P.slips) { const a = rnd() * 2 * Math.PI, far = P.slips * rnd(); await send('touchMove', A.x - 90 + Math.cos(a) * far, A.y + Math.sin(a) * far); await wait(15); } } for (const u of [0.25, 0.5, 0.75, 1]) await send('touchMove', A.x - 90 + d * 72 * u, A.y - 80 * u); held = d; };
   const t0 = Date.now(); let now = { goes: 0 }, due = [], was = '', acted = -9, blindAt = 1.5, k = 0, q = null, home = false;
   while (Date.now() - t0 < most * 1000) {
+    if (real && !(await page.evaluate(() => !!window.__toy.engine()))) { /* (the real game takes the level away when his lives are gone) */ if (q) q.part = 'his lives are gone'; break; }
     q = await page.evaluate(look); if (q.part === 'over') { home = true; break; }
     if (P.blind) { await steer(1); if (q.run > blindAt) { blindAt = q.run + 1.5 + 2.5 * rnd(); await (rnd() < 0.7 ? tap() : flick()); } }
     else {
