@@ -89,7 +89,7 @@ export function two(/** a room of the whole level: he comes in from the left */ 
       things: [{ kind: 'sock', x: 480, floor: LOFT }, { kind: 'stick', x: 570, floor: LOFT }, { kind: 'lid', x: 706, floor: LOFT }],
       shapes: [{ kind: 'sock', x: G.shape, floor: F }, { kind: 'lid', x: G.hole, floor: LEDGE }],
       doors: [{ x: G.door, top: F - 150, floor: F, by: [0] }, { x: G.last, top: LEDGE - 108, floor: LEDGE, by: [1] }, ...(inIt ? [{ x: 3360, top: LEDGE - 150, floor: LEDGE, by: [], behind: true as const }] : [])],
-      /* (upright what he has to choose for lies two pictures away) */ look: { x0: 420, x1: 862, floor: LOFT, to: [G.step + 60, LEDGE] },
+      /* (upright what he has to choose for lies two pictures away: the ledge with its rope, and always one of the coals) */ look: { x0: 420, x1: 862, floor: LOFT, to: [G.step + 165, LEDGE] },
       hints: [{ x0: 410, x1: 862, floor: LOFT, hands: 'free', after: 0.5, text: "You've only got two hands! Which two?" }], loose: [{ x0: 760, x1: 862, floor: LOFT }], hot: { x0: G.hot, x1: G.cool, floor: F }, ropes: [{ x: G.step - 16, top: LEDGE, bottom: F }], coals: [{ from: 1, to: G.step - 34, every: 1.5, v: 230 }],
       ...(inIt ? { hooks: { x: 3290, at: [3190, 3250] as const, floor: LEDGE } } : {}), map,
     },
