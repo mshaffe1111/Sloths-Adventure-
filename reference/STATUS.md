@@ -25,6 +25,14 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**3:51 PM, Wed 12-30, lane look.**
+- **0.10.30:** run 52804814550 still 20 of 20 queued (since 12:41 PM).
+- **THE JOIN:** ENG-W5H joins the last four on b31401713a: 9-6 e8c43f72c0fc7b912b2f3fbdd7bbac1c794e2697, 9-9 0792e6440a2356d0007d65b0fd3f1178b9b133bd, 9-7 e151b034c47c8fb752634b0bcc561e65128edde7 (ten flags in the order he meets them), 1-9 on Easy and the riddle list. Then FROZEN, then the eight parts at once (all machines ready).
+  - MY PLAYS, all four levels PLAYED by a child's or a sloppy thumb and IN: 9-5 210 / 253 / 145 s; 9-6 new 230 / 228 / 235 s, hearts 2 / 1 / 2, no hole; 9-7 sloppy 210 s; 9-9 201 / 207 s, no heart. On the frozen hash only 9-7 once more (flags, camera).
+- **3-10 cat:** ART-W6's twelve new bodies seen, YES (ed9ff3ab77, washing 758d016ebc, story face 1e1c6c3c4d). Open: strips of a run and a strike; DIRECT-62's NO for two things (round three can begin with him out of the picture; the story head, done); the child's hand in round two sideways.
+- **Story heads:** Snake King, Queen, Sovereign have torn edges in the live game: ART-W6 mends them, $0, release after World 9's end; the Drake's with 9-10.
+- **After the hash:** tree 28 of 9-7 is ready at ENG-STEPFOOT.
+
 **3:20 PM, Wed 12-30, lane look.**
 - **0.10.30:** run 52804814550 still 20 of 20 queued. REL-52's own list 737 of 1,501, 0 red, about 6:45 PM.
 - **THE JOIN is not frozen yet, about 4:00 PM.** Newest b31401713afeb360b277c2d9f70b7599474b6ed0 (t-eng-w5h). REL-52's camera find is cured at the piece (0a58a76833: 108 of 108 the same, 316 of 316 other live runs the same); pictures of 9-1 to 9-4 and 9-8 on both heads: as passed.
