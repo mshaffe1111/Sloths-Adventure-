@@ -37,3 +37,51 @@ Every room has its own color, and I always knew that something new begins. Holes
 Not a stranger: I knew the gray version of 12-26, but not these rooms. A small program played the hands and hopped blindly at walls, so the time of the first play (nine and a half minutes) says little.
 On Normal, knowing the way but with three detours, it took five minutes. In the real game I was put at the gate and the door, not walked there. After the door had puzzled me I read `visit.ts`. Clock stepped by me: no speed, no sound, no phone. Five hearts the
 whole way in all three. No page errors. The cold play upright was meant to be Normal; the menu button is a switch and my program had it on Easy, so Normal is the play that was not cold.
+
+---
+
+# The four things again, in the real game (b4e5985ac, Wed 12-30, 2:02 to 2:12 PM ET)
+
+**The last door: cured. The words at the gates: cured, with two silent spots. The hole with his back to it: cured. THE ROPE: ONLY HALF CURED, and that is the one thing left.**
+
+Upright, Easy, one play, walked from the title screen (Continue, Stage 9-9) to "Stage cleared!". Five hearts, no page errors. Pictures: `real.jpg`.
+
+## 1. Every shut gate: what she says, and when
+First I pushed and hopped (8 to 12 s), then stood still. Seconds since I reached the gate. **Never again a word about hopping.**
+
+| gate | in my hands | she says |
+|---|---|---|
+| 1, lid hole | sock, lid | 6.4 "Each hole wants its own thing." 16.8 "The lid fits here. Tap!" |
+| 2, sock hole | stick, sock | 17.9 "The sock fits here. Tap!" |
+| 3, lid hole | stick, lid | 13.2 "The lid fits here. Tap!" |
+| under the rope, no stick | nothing | 17.3 "What if you lift the lid?" (very good) |
+| 4, lid hole | the wrong thing, the stick | 15.7 "The lid is missing here." |
+| 5, two holes | lid | 12.9 "The lid fits here. Tap!" |
+| **5, lid in, stick missing** | nothing | **nothing, 30 s and again 68 s** |
+| **hot ground after gate 5, no sock** | nothing | **nothing, 18 s and again 45 s** |
+| 6, two holes, stick in | lid | 13.1 "The lid fits here. Tap!" |
+| 7, three holes | lid, sock | 2.5 "The lid fits here. Tap!" |
+| **7, lid in, two missing** | sock | **nothing, 30 s** |
+
+So: **once one thing is in, she never speaks at that gate again.** That is just where one wonders "and now?". "The stick is missing here." would do.
+In the first room Flicker's chat ("What do I do?", "Glow quietly.") comes between the two helpful words; it is funny, but the help comes 5 s later for it.
+
+## 2. The rope, sock and stick in his hands
+- **Hopping with a run-up (from 13250, 13290, 13330, 13360): up, 4 of 4, nothing dropped.** That is new and good.
+- **Hopping from the wall: he takes the rope and throws one thing down, 5 of 5, and 23 of 24 when I tried every length of flick from 0.07 to 0.37 s.** Whoever runs right ends up
+  pressed against the wall at x 13421, and the rope hangs at 13424. For the rule that is "right under the rope", so a wish. For the thumb it is the ordinary place to
+  hop from. Before the rope hung, the same hop from there took him up.
+- With a stick in his hands, let only a thumb held up be the wish, not the place he hops from. (Not tried. The law of no dead ends has to agree.)
+
+## 3. The last door
+- I did nothing: after 3.9 s Dot says **"Give the sheet back first. Then knock."**, for 15 s. After that, nothing until 45 s. Enough.
+- **One tap: the sheet goes back, he knocks, the door opens.** "Touch the door!" now stands on the open door, readable.
+- **New: the sock is gone.** For all 45 s I did not see it, and then it is in his hand. In `visit.ts` line 103: it hops to the door to bump, is then to the right of him, and "behind him" now
+  means 58 px further right, inside the door. It should always stay on his left. Pity, because it is the best one in the level.
+
+## 4. The hole with his back to it
+Sock taken out from 4690 facing left and from 4781 facing right (both failed before). From 78 px he no longer reaches it and lays the stick down; that's fine.
+
+## Limits
+Not cold: fourth play. A small program played the hands. The save was made by me (all stages before 9-9 done), so the lessons for beginners did not come. Clock stepped by me: no speed, no sound, no phone.
+The time on the card (15:53) is mostly me standing still. Sideways and Normal not played on this version.
