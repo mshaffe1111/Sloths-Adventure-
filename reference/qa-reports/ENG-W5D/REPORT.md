@@ -489,3 +489,86 @@ With the hand put in (2 to 5) the times are asked for the first time by these te
 **Draw check** of 9-8 on 349bf723c90c10de9f1987433f47fc94fb769009, with the new painting: PASS both ways up. Screens painted a frame 4.70 upright, 3.43 sideways (limit 7.5); pictures drawn 354 upright, 259 sideways (limit 400: upright is the nearest to its limit).
 
 **The engine's vine change** (3d10761480: between two vines the nearer one; within about 24 px of alike, the one he pushes to or faces; it was whichever was laid first) is NOT yet played in 1-4, 1-10, 3-7 and 10-2.
+
+
+## 12-28: 9-8, the list's reds cured, and it is longer (written 1:45 PM ET)
+Level d94d12a7be121016fcfc496f5604b18275d14023, main 0.10.29 in it. Pictures and plays: w98-1228/.
+
+**The vines (red 1).** 11 of 13 came up through a thin lid over the opening. The lids are gone: each ledge begins 26 px beside its vine, and he is swung in onto it. The vines hang where they hung.
+What that did, found by playing:
+- In the dead end he hopped short of the shelf and fell a storey. There is a low step before the opening now, and the shelf hangs straight over it. (First it hung beside the vine: a flick up took hold of the vine instead.)
+- A low step was 44 px high, and the engine takes only 48 and more for a wall: he walked into its stone, in the round room since the day it was laid. Both are 50 now.
+
+**The two minutes (reds 2 to 5).** 9-8 has its hand in tools/inspect/wayHands.ts. Measured for the first time, the quick player needed **117 s**: too short by the rule of 120. So the level has more in it, nothing to wait for:
+- the shaft has five lamps, not three;
+- the run has six storeys, not four, in two runs of three with a gate and a knot between. Six in one go was tried first: one catch near the top cost a child all of it.
+- Now: quick 124 s, typical 128 s (normal and easy; 125 asked of the typical one).
+
+**The words (6, 7, 8).** The goal card is asked for by name. The dropped thread: the test sees that it lies on his way from the start to the first knot. World 9's own kind is "what follows him": it counts where he can come to a knot of it, and it does not count with no lamp to light, no knot, or out of his reach (tested, both settings).
+
+**By touch on the built painted page, both ways up at once:**
+| hand | upright | sideways | catches |
+|---|---|---|---|
+| late 7, normal | 2:26 | 2:26 | 0, 0 |
+| child 3, normal | 2:33 | 2:38 | 0, 1 |
+| child 2, easy | 2:36 | 2:35 | 0, 0 |
+| small 2, normal | 2:56 | 2:57 | 2, 2 |
+| small 5, easy | 2:46 | 2:38 | 1, 0 |
+
+The six catches: three at the ring in the room with two lamps, two in the round room, one on the first floor.
+A play with pictures looked at whole, both ways up: dust, flowers, thorns are there.
+
+**Draw check** PASS both ways up: 4.87 and 3.47 screens a frame (limit 7.5), 360 and 275 pictures drawn (limit 400).
+
+**Not done:** no real thumb on a real phone; the sounds not listened to; the whole list not run on this one.
+
+
+## 12-28: the vine change in the four live levels, by touch (written 2:06 PM ET)
+Before = c730e43e0400bff73a5c5ecae9d3c4092b49e033, now = d94d12a7be121016fcfc496f5604b18275d14023. He is stood between two vines and a real finger flicks up; facing left and right, upright and sideways; every step written down (vines-1228/plays.txt, 80 flicks: 40 before, 40 now).
+| level | before | now |
+|---|---|---|
+| 1-4, x 448, facing left | the vine at 490, behind his back | the vine at 410, before him |
+| 1-4, x 256, facing right | the vine at 214, behind his back | the vine at 294, before him |
+| 1-4, facing the other way | the one he faces | the same |
+| 1-10 | the vine at 780 | the same. The level's edge holds him at x 774, and the other one (720) is out of his reach from there |
+| 3-7, x 506 and 536 | the vine at 500, after a small hop off the top of the one that ends there | the same vine, at once |
+| 3-7, x 542 | the vine at 584, after such a hop | the same vine, at once when he faces it |
+| 10-2, x 512 to 545 | the vine at 540, after such a hop | the same vine, at once at x 525 and 545 (at 525 when he faces it) |
+
+So he takes another vine in one live level, 1-4, and there it is the one he faces. In its live stage there are 42 such pairs, all of vines 80 px apart, so the two played stand for all; and nowhere does he take one that is behind him and farther off.
+My table of 12-27 was wrong for 1-10, 3-7 and 10-2: it read the stage as the generator lists it, and there he was at the top of a vine or could not stand.
+
+
+## 12-28, afternoon: the lead's two finds in 9-8, and how fast he answers a thumb (written 3:38 PM ET)
+**No way back up.** A storey became his as he stood on its floor, but what follows him sets out from its knot. Who fell before he had come by the knot was alone below: at the seesaw under the window and at the buds. Now the storey he falls to is his again, with its knot. Tested: below every knot, at every hole he can come to, both settings.
+**The shaft, nine catches.** He lit all the lamps and then fell the whole way down: over the end of a side vine he was thrown off into the air, and out of the middle one he could land on the wrong side of the hole. Now a vine that ends in the air ends the climb (Vine.ends, an engine rule), the middle one swings him out to the right onto a step, and every vine ends 14 px under its ledge, so a flick for a hop never takes hold of it again.
+**No more than about three at one place without help, at every knot:** from the third catch it comes later and half as fast, and what he has lit stays lit, till he ties the next knot. (It was five knots' only, and once.)
+**With uneven lag** (0 to 0.2 s, and about every 5 s the page stands still for up to 0.45 s; w9play LAG=100 STALLS=5), late hand, seeds 5 to 8, both ways up: before these cures 3 of 8 at the door within 250 s; now 8 of 8, in 167 to 225 s, none caught in the shaft; at one knot three catches at most, but for one 4 and one 5. That was on b41ed6938947e0d4028537e6eff3551ba558a399; on 375473a036e2293431de88738f3eb975ca976677 the child 8 and the late 5: 192 to 214 s, three at most. Without lag late 7 and child 3: 2:25 and 2:32, no catch.
+**The picture sideways** lost the light for 1.5 s where he stands at the last gate and it is still under him on the seesaw. The view holds both now: out of the picture 0.6% of the time (was 2.1%), 14 steps at most (was 44).
+
+**How fast he answers** (built page, real touches, 20 strokes a row, uneven: length, slant, tremble, a moment's rest first; w98-1228b/thumb-times.txt, scripts-1228/react98.cjs.txt). One step is 33 ms.
+| stroke | from the stroke's beginning till he moves, median | of that the game's own part, once the thumb has gone far enough | lost, upright and sideways |
+|---|---|---|---|
+| swipe, he runs, 0.12-0.2 s | 83, 116 ms | 16 ms | 0, 0 of 20 |
+| slow swipe, he runs, 0.35-0.6 s | 216, 215 | 16 | 0, 0 |
+| flick up, he jumps, 0.12-0.2 s | 114, 114 | 14 to 19 | 0, 0 |
+| sloppy, up, he jumps, 0.12-0.35 s | 178, 155 | 46, 18 | 0, 0 |
+| resting thumb pulls: he runs / he jumps | 17, 16 / 20, 34 | 16 / 20 | 0, 0 / 0, 0 |
+| flick up, he takes the vine, 0.12-0.2 s | 86, 112 | 17 | **5, 4** |
+| sloppy, he takes the vine | 150, 184 | 14, 34 | **5, 4** |
+| slow swipe up, he takes the vine | 316, 316 | 67, 51 | **10, 8** |
+| resting thumb pulls up, he takes the vine | 18, 21 | 15 | **5**, 0 |
+| flick up and over, he lets go | 118, 153 | 50, 84 | **6, 5** |
+| sloppy, he lets go | 280, 282 | 117 | **5, 3** |
+| slow swipe up and over, he lets go | 383, 355 | 117 | 0, 0 |
+| resting thumb pulls up and over, he lets go | 67, 69 | 45, 52 | **9, 11** |
+| flick straight to the side on a vine | none | none | 20, 20: so by the rule, a sideways stroke never lets go |
+| he runs, the second thumb flicks up, 0.12-0.35 s (12 strokes) | 129, 119 | 34, 19 | **9, 6** |
+| he runs, the second thumb rests, then pulls up (12) | 51, 51 | 17 | 0, 0 |
+
+What is lost, each traced step by step. All of it is in the shared controls, none of it is 9-8's own:
+1. **A resting thumb pulled up and over does not let go of a vine**: the quick stroke is timed from when the finger came down, its rest counted in (touchGestures.ts vineFlickMs, 480 ms). The same hole as in 9-1. It should be timed from where the thumb last lay still.
+2. **A flick beside a vine is a hop, not a grab**, when he stands 8 px or more to one side of it and the flick leans 20 degrees or more the other way (engine.ts aimedAway). Meant for a leap away from a tree; at 10 to 20 px he stands in front of the vine to any eye.
+3. **A slow swipe up at a vine's foot does nothing** under about 0.25 px a ms: on the ground a slow rise is no jump, and nothing asks whether a vine is there.
+4. **The second thumb's slow flick is no jump** under about 0.35 px a ms, where the first thumb's is one from 0.25.
+Not measured: a real thumb on a real phone.

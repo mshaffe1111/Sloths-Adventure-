@@ -98,7 +98,7 @@ interface WorldWay {
   each?: true;
 }
 
-const dot = (at: WayAt, text: string): StageWay => ({ at, who: 'Dot', text });
+const dot = (at: WayAt | WayBox, text: string): StageWay => ({ at, who: 'Dot', text });
 const pokey = (at: WayAt, text: string): StageWay => ({ at, who: 'Pokey', text });
 const petal = (at: WayAt | WayBox, text: string): StageWay => ({ at, who: 'Petal', text });
 const flicker = (at: WayAt, text: string): StageWay => ({ at, who: 'Flicker', text });
@@ -299,8 +299,10 @@ export const WAYSIDE: Record<number, WorldWay> = {
   // 2 Rising Heat · 3 Ember Canopy · 4 The Drake's Doorstep · 5 Vent Riding · 6 Ash Fields · 7 Lava Steps · 8 Pell's Thread · 9 The Drake's Hoard
   9: {
     stages: {
-      2: dot('start', 'It\'s hot. I\'m a small bird in a large oven. Somebody should write that down.'),
-      3: pokey('half', 'It\'s so hot Dot has stopped glowing and started sweating. I didn\'t know birds could do that.'),
+      // (on the balcony of the climb's rest, both settings, out of the heat: directLevel92.test.ts holds the balcony there)
+      2: { at: { x0: 300, x1: 656, y0: 4415, y1: 4505 }, who: 'Dot', text: 'I\'m a small bird. That was a large oven. Write that down.' },
+      // (9-3 is hand-made, direct/level93.ts: said on the ground after his first ride on her)
+      3: dot({ x0: 7446, x1: 7772, y0: 760, y1: 760 }, 'That branch blinked. I\'m a bird. I know branches.'),
       // (4: none. 9-4 is hand-made, direct/level94.ts: nobody there says "Visitor" now, and Dot speaks only to who is lost, WORDS_94)
       // (she mothers him, and catches herself: the confession at the foot of the mountain explains it)
       5: dot('start', 'Leaf up, I didn\'t raise you to wobble. I didn\'t raise you.'),

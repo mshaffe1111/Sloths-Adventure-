@@ -85,7 +85,7 @@ test('with the breath switched off the hand does the very same', () => {
 });
 
 test('he stands where he was: it lands on him, he rolls over and is up in 0.7 s, and it costs him nothing', () => {
-  const { r, p, H, it } = open(), hearts = r.p.hp;
+  const { r, p, H, it } = open(), hearts = p.hp; r.safe = false; p.invincibleTimer = 0; // (off the headless play's shield, or no hit counts)
   run(r, 5); r.frame(HOP); while (!it.count.copied) r.frame();
   assert.equal(it.count.oofs, 1);
   const swings = (r.e as unknown as { swingId: number }).swingId;
@@ -97,7 +97,7 @@ test('he stands where he was: it lands on him, he rolls over and is up in 0.7 s,
   r.frame({ left: true, ...HOP }); run(r, 34, { left: true }); assert.equal(it.count.hops, 2);
   run(r, 12, { right: true });
   run(r, 4, { left: true }); const y = p.x; run(r, 6, { left: true }); assert.ok(p.x < y - 20, 'and is his own again');
-  assert.equal(r.p.hp, hearts);
+  assert.deepEqual([p.hp, r.died], [hearts, false]);
   assert.ok(H.told.some((q) => q.what === 'Oof!'));
 });
 

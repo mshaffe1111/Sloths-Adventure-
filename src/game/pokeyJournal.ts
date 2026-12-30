@@ -139,8 +139,8 @@ export const STAGE_LINES: Record<string, string> = {
   '8-10': "The Monarch says the night is hers. I've been up through most of it lately. We came to an arrangement.",
   // World 9 · Volcanic Jungle
   '9-1': 'The air tastes like pepper out here. I sneezed twice and kept going. Sneezing is the fastest thing I do.',
-  '9-2': 'Climbed the warm ledges up the volcano. Warm is the polite word. The rocks were not being polite.',
-  '9-3': "Swung over rock that glowed from underneath. I've never been so keen to get to the next vine.",
+  '9-2': 'Climbed a tower by breaking its ceilings. Every hole let the heat up after me. Somebody up there keeps one window open.',
+  '9-3': 'Ran along branches that burn from the inside. The longest one had legs, and a face. She let me walk over her anyway.',
   '9-4': 'Somebody threw hot coals at me until every lamp was lit. The mat says WELCOME. It also says GO AWAY.',
   '9-5': 'Opened my leaf over the vents and the hot air carried me up. Nice to be carried, for once.',
   '9-6': 'Cleared the hunters off the ash fields. Everything here is gray, including them, and eventually me.',

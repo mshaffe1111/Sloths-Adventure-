@@ -144,7 +144,7 @@ const LEAF = ['green_A01_3', 'green_A02_3'] as const;
 export function paintVine(g: G, v: View, x: number, top: number, bottom: number, /** how much the wind moves its leaves at this height, now */ sways: (y: number) => number = () => 0): void {
   if (x < v.x - 40 || x > v.x + v.w + 40 || top > v.y + v.h + 20 || bottom < v.y - 20) return; const p = THINGS.part('vine'); if (!p) return; const k = p.c.height / p.h, a = Math.max(top, v.y - 4), b = Math.min(bottom, v.y + v.h + 4);
   for (let y = top + Math.floor((a - top) / p.h) * p.h; y < b; y += p.h) { const u0 = Math.max(y, a), u1 = Math.min(y + p.h, b); g.drawImage(p.c, 0, (u0 - y) * k, p.c.width, (u1 - u0) * k, x + p.x, u0, p.w, u1 - u0 + 0.5); }
-  for (let y = top + 12, i = 0; y < bottom - 8; y += 25, i++) { if (y < v.y - 30 || y > v.y + v.h + 30) continue; const s = i % 2 ? 1 : -1; drawLeafPiece(g, LEAF[i % 2], x + s * 12, y, 25 - (i % 3) * 2, 0, { rot: -s * (0.7 + (i % 3) * 0.12) + sways(y) }); }
+  for (let y = top + 12, i = 0; y < bottom - 8; y += 31, i++) { if (y < v.y - 30 || y > v.y + v.h + 30) continue; const s = i % 2 ? 1 : -1; drawLeafPiece(g, LEAF[i % 2], x + s * 12, y, 25 - (i % 3) * 2, 0, { rot: -s * (0.7 + (i % 3) * 0.12) + sways(y) }); }
 }
 /** light on stone: added, so that the blocks are seen in it */
 export function onStone(g: G, make: () => void): void { const was = g.globalCompositeOperation; g.globalCompositeOperation = 'lighter'; make(); g.globalCompositeOperation = was; }

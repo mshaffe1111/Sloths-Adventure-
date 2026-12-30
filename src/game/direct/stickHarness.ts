@@ -5,7 +5,7 @@
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { pepperLayout } from './level91.ts';
-export { PEPPER, pepperLayout } from './level91.ts';
+export { PEPPER, pepperLayout, pepperPaintLayout } from './level91.ts';
 
 export const BOUNCE_TOY = '9-91';
 /** the same in its paint (ART-W6; pepperPaintLayout): a number of its own, so the gray one stays gray */
@@ -23,6 +23,3 @@ export function bounceToyLayout(_s: Setting): DirectLayout {
     }],
   };
 }
-
-/** ... and in World 9's paint: the pink dawn, its black columns, ART-W6's stick, trees and hot plates (w9Paint.ts) */
-export const pepperPaintLayout = (s: Setting): DirectLayout => { const { gray: _gray, ...l } = pepperLayout(s); return { ...l, lean: true as const }; };
