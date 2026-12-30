@@ -50,7 +50,7 @@ import { skillGuaranteedAt, skillHeldAt } from './skills.ts';
 import { PICKUP_APART, swingLandings, validateStage } from './levelCheck.ts';
 import { LEVEL_ATTEMPTS } from './levelSeeds.ts';
 import { bossMaxHp, newBrain } from './bossAI.ts';
-import { bossDefForLevel } from './bossDefs.ts';
+import { bossDefFor } from './bossDefs.ts';
 import { PILLAR } from './sovereignFight.ts';
 import { addJumpTrails } from './jumpTrails.ts';
 import { fixPickups } from './flowerReach.ts';
@@ -2953,7 +2953,7 @@ function buildAscent(gen: Gen): GeneratedStage {
 function buildBoss(gen: Gen): GeneratedStage {
   const cfg = gen.cfg;
   const world = WORLDS_DATA[cfg.worldIndex - 1] || WORLDS_DATA[0];
-  const def = bossDefForLevel(cfg);
+  const def = bossDefFor(cfg.worldIndex);
   const floor = 560;
   // the fenced arena: wide enough to dodge in, small enough that a phone screen can show the whole fight
   const left = 760;

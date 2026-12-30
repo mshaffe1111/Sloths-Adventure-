@@ -295,7 +295,7 @@ import { queenTeaTableX } from './lairQueen.ts';
 import { drawLairBack, drawLairFront, drawLairObjects, drawLairWorld, lairOwnsScene } from './lairArt.ts';
 import { EASY_OPEN_MUL, bodyHurts, hazardBox, interruptBoss, stepBoss, stepHazards, vulnerability, weakOpen, weakRect } from './bossAI.ts';
 import type { BossCtx, BossDef, BossHazard } from './bossAI.ts';
-import { bossDefForLevel } from './bossDefs.ts';
+import { bossDefFor } from './bossDefs.ts';
 import { hitLabel, hitsLeft } from './bossHits.ts';
 import { drawBossOverDark, drawGroundCues } from './bossCues.ts';
 import { prowlerGlow } from './lairProwler.ts';
@@ -1167,7 +1167,7 @@ export class GameEngine {
     waterHushed: (x) => !!e.openW?.hushed(x), // (ENG-W6A)
     waterShiver: (x, k) => e.openW?.shiver(x, k),
     did: (what) => e.waterDid(what), // (ENG-W6BASKET)
-    says: (text, who) => e.saysAs(text, who), // (ENG-W6BASKET)
+    says: (text, who, help) => e.saysAs(text, who, help), // (ENG-W6BASKET)
     dangers: (out) => { e.w5?.guideDangers(out, e.player); piecesGuideDangers(e.pieces, out); }, // (ENG-W6MUD)
     // [ENG-W6TIDE]
     had: (name) => e.moments.includes(name),
@@ -1755,7 +1755,7 @@ export class GameEngine {
     this.boss = this.currentStage.boss;
     this.fightWon = false;
     this.arenaHazards.clear();
-    if (this.boss) this.bossDef = bossDefForLevel(config);
+    if (this.boss) this.bossDef = bossDefFor(config.worldIndex);
     this.skyPillars = this.bossDef?.pillars && this.currentStage.arena ? makePillars(this.currentStage.arena.left) : null;
     setSovereignPillars(this.skyPillars);
     // Easy (difficulty.ts): a guardian takes about two thirds as many hits, each hit worth the same, and warns a little longer (tellMul)
@@ -5533,7 +5533,7 @@ export class GameEngine {
       }
     }
     // every guardian winds up with its own sound (SN-4: it was a jaguar's growl for all but Venom Fang; polish-sfx's recordings)
-    if (br.state === 'tell' && prevState !== 'tell') sound.playBossTell(this.currentStage.config.secret ? 11 : this.currentStage.config.worldIndex);
+    if (br.state === 'tell' && prevState !== 'tell') sound.playBossTell(this.currentStage.config.worldIndex);
     if (br.state === 'act' && prevState !== 'act') {
       if (br.move === 'screech') sound.playEagleScreech();
       else sound.playWhoosh();
@@ -5629,7 +5629,7 @@ export class GameEngine {
       sound.playBossVictory();
       this.camera.trauma = end ? 0.3 : 0.9;
       // (it said "VICTORY! MEECA IS SAVED!" after every guardian, World 1 on: the story only frees her at the top of the mountain)
-      const won = this.currentStage.config.secret ? 'Thornbark is free.' : end ? 'Victory!' : this.currentStage.config.worldIndex === 10 ? 'The General is down.' : 'The way north is open.';
+      const won = end ? 'Victory!' : this.currentStage.config.worldIndex === 10 ? 'The General is down.' : 'The way north is open.';
       this.addFloatingText(won, b.x, b.y - 70, '#ec4899');
       if (!end) this.spawnDebrisBurst(b.x, b.y, '#dc2626');
       this.bossShove = 0;
@@ -10871,12 +10871,6 @@ export class GameEngine {
     const lairView = { x: this.camera.x, y: this.camera.y, vw: this.camera.viewportWidth, vh: this.camera.viewportHeight };
     if (lair && this.currentStage.arena) drawLairBack(ctx, lair, lairView, this.currentStage.arena, this.gameTime, this.boss?.x ?? this.currentStage.arena.right, this.boss?.phase ?? 1);
 
-    // the secret Hollow is a dusk of purple thorn-light
-    if (this.currentStage.config.secret) {
-      ctx.fillStyle = 'rgba(46, 16, 101, 0.5)';
-      ctx.fillRect(0, 0, this.camera.viewportWidth, this.camera.viewportHeight);
-    }
-
     profMark(ctx, 'bg');
     // 2. Render In-World Game Elements with Camera Transform
     ctx.save();
@@ -13808,7 +13802,7 @@ export class GameEngine {
   }
 
   /** a piece's own line from its row, by a speaker who stands in the stage (stagePiece.types.ts says; ENG-W6BASKET) */
-  saysAs(text: string, who: SayWho) { this.sayLaid(text, TIP_SAY_S, who); }
+  saysAs(text: string, who: SayWho, help?: true) { if (help) this.guide(text, TIP_SAY_S, { who, laid: true, lost: { key: `engine:${text}` } }); else this.sayLaid(text, TIP_SAY_S, who); }
   /**
    * A line in the stage's own words that its data lays at a place (a says row, StageHint.story; a piece's own line from its row, a
    * wrong or rude fern's `say`): said as the level's story line by its speaker, so her queue shows it on every help setting with the

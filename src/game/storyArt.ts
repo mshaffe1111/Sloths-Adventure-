@@ -11,7 +11,8 @@ import { drawHeroSloth, drawGirlfriendDaisy } from './vectorArt.ts';
 import { MEECA, warmStoryMeeca } from './jennifurSprite.ts';
 import { releaseHd } from './storyHd.ts';
 import { actorDx, footing, followScroll, GROUNDED, groundOf, shadowFor, showActor, type StoryCharacter } from './storyActors.ts';
-import { thornbarkSprite } from './thornbarkSprite.ts';
+import { boundThornbark, thornbarkReady } from './thornbarkArt.ts';
+import { freedThornbark, warmFreedThornbark } from './thornbarkSprite.ts';
 import { drawMilo } from './miloVariants.ts';
 import type { StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
 import { drawGiant, giantK } from './storyGiant.ts';
@@ -671,6 +672,7 @@ export function warmStoryCast() {
   warmStoryMeeca();
   warmStoryDot();
   warmCels();
+  warmFreedThornbark(); thornbarkReady();
 }
 
 /** a plate fills the picture (cover), the painting's own floor under the actors; until it has loaded the picture is a dark ground, never another world's scenery */
@@ -975,9 +977,10 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
       // the corrupted guardian; once freed he is the gentle Jungle Guardian again
       if (face === -1) ctx.scale(-1, 1);
       ctx.save();
-      ctx.scale(s * 0.62, s * 0.62);
-      // the painted sloth warlord: roaring while the thorns have him, resting on his club once he is free
-      const shown = thornbarkSprite.still(ctx, a.beaten ? 'rest' : a.angry ? 'roar' : 'march1');
+      // (a great old sloth: he sits, and is taller than Pokey all the same)
+      const big = 0.82; ctx.scale(s * big, s * big);
+      // (bound: the thorns speak out of him, `angry`, or he does himself; and once he is free the same, his eyes shut, a sprig on his head: the lead, 12-26 and 12-29. As he sits in his level, so nothing jumps from the scene to it)
+      const shown = a.beaten ? freedThornbark(ctx) : boundThornbark(ctx, !!a.angry);
       ctx.restore();
       if (!shown) {
         ctx.scale(s * 1.3, s * 1.3);

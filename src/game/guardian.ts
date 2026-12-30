@@ -122,6 +122,8 @@ export interface GuardRound {
   readonly brief?: number;
   /** (ENG-W5F) the last round's own end, which he plays himself: the row's `end` waits for it */
   readonly scene?: GuardScene;
+  /** its help line would be wrong this moment (S-1: "Run in!" while there is no way in): it waits till this is false (W8-PITCH-2) */
+  readonly helpWaits?: boolean;
 }
 /** (ENG-W5F) nothing can be lost in it. `silent`: nobody speaks, and nobody is about to. `open`: his thumb is his */
 export interface GuardScene { readonly over: boolean; readonly open: boolean; step(dt: number, him: GuardHim, cue: (name: string) => void, silent: boolean): void }
@@ -223,6 +225,7 @@ export class Guardian {
     const A = GUARD.help.again, H = this.helps; if (this.idle < GUARD.away) H.t += dt;
     if (this.row.helpAgain && H.n > 0 && H.n < A.times && (this.tries - H.tries >= A.misses || H.t >= A.secs)) for (const w of this.row.words) if (w.when === 'help' && (w.round ?? this.i) === this.i) this.said.delete(w.text);
     if (this.tries < GUARD.help.misses && this.stuck < GUARD.help.secs && !(this.row.helpAgain && H.n)) return;
+    if (this.round.helpWaits) return;
     const n = this.waiting.length; this.speak('help'); if (this.waiting.length > n) { H.n++; H.t = 0; H.tries = this.tries; }
   }
   /** each once, never two at a time, none that nobody can read */
@@ -246,6 +249,8 @@ export interface GuardianCast {
   mouth(g: Guardian): { x: number; y: number; head?: { x0: number; x1: number; y: number }; /** (ENG-W6LIGHTS) the middle of the bubble, where it must not stand over its own tail: what lies beside him stays to be seen. Unset: x */ mid?: number };
   /** what the view keeps in, each step; null: the level's own view */
   look?(g: Guardian, him: { x: number; y: number }, view: { readonly w: number; readonly h: number }): import('./stagePiece.types.ts').FocusBox | null;
+  /** he only winds up, or shows what is coming, and nothing he does can cost a heart yet. Every guardian of a level says it, and guardianAll.test.ts holds him to it: nobody is hurt in a wind-up, nor by touching him */
+  winds?(g: Guardian): boolean;
   /** (ENG-W6BASKET) every step BEFORE the rule, with the engine's own things in its hand: a floor that lets him through at a pull */
   steps?(dt: number, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
   /** (W8-PITCH-2, ENG-W5F) every step AFTER the rule, in every part of it: what it does to him or to the floors by its own hand, the picture's own life, what is heard in between */
