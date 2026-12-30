@@ -43,7 +43,14 @@ export function spiral(k: Knot): Pt[] {
 const viewOf = (k: Knot): KnotView => ({ pts: spiral(k), hole: k.row.hole, coil: k.coil, head: k.mode === 'rears' ? 'rears' : k.mode === 'strikes' ? 'strikes' : k.mode === 'gk' || k.mode === 'tied' ? 'gk' : 'calm', since: k.since, at: k.mode === 'rears' || k.mode === 'strikes' ? k.aim : k.leads ? k.dotAt() : k.leash.end, ...(k.dot >= 0 ? { dot: [k.dotAt(), k.dotAt(Math.min(1, k.dot + 0.02))] as [Pt, Pt] } : {}) });
 
 /** the room holds him at its two ends (px from its edge) */
-const keeps = (p: { x: number }, r: { x0: number; x1: number }) => { p.x = Math.max(r.x0 + 19, Math.min(r.x1 - 19, p.x)); };
+/** a room holds him once he is in it: he walks into it from the one before */
+const inside = new WeakMap<object, unknown>(), keeps = (p: { x: number }, r: { x0: number; x1: number }) => { if (p.x >= r.x0 + 19) inside.set(p, r); p.x = Math.max(inside.get(p) === r ? r.x0 + 19 : -Infinity, Math.min(r.x1 - 19, p.x)); };
+/** HE PULLS HIMSELF IN, as a tape measure does, between two trees: so much of him is back in his hollow (0..1) */
+export function pulled(v: KnotView, u: number): KnotView {
+  let all = 0; for (let i = 1; i < v.pts.length; i++) all += Math.hypot(v.pts[i].x - v.pts[i - 1].x, v.pts[i].y - v.pts[i - 1].y); let left = all * (1 - smooth(u)); const pts: Pt[] = [v.pts[0]];
+  for (let i = 1; i < v.pts.length && left > 0; i++) { const a = v.pts[i - 1], b = v.pts[i], d = Math.hypot(b.x - a.x, b.y - a.y); pts.push(d <= left ? b : mix(a, b, left / d)); left -= d; } if (pts.length < 2) pts.push({ x: v.hole.x + 1, y: v.hole.y });
+  return { pts, hole: v.hole, coil: Math.min(1000, v.coil + 900 * u), head: 'sorry', since: v.since, at: { x: v.hole.x + 2000, y: v.hole.y } };
+}
 /** ONE: so often round, and he is too short. Each time round is one; the last is his when he hangs */
 export class RoundHim implements KnotRound {
   K: Knot; noise: string[] = []; private told = 0;
@@ -63,7 +70,7 @@ export class RoundHim implements KnotRound {
 /** TWO: once round the low bough, and up him to the high one */
 export class UpHim implements KnotRound {
   K: Knot; noise: string[] = []; part: 'winds' | 'bears' | 'over' | 'there' | 'gk' = 'winds'; t = 0; private on = false; private up = 0; private feet: Pt = { x: 0, y: 0 }; private trod = 0; private him: Pt; /** the way up him: the edge of the high bough, along the low one, the ground where his chin lies */ readonly way: readonly [Pt, Pt, Pt, Pt];
-  constructor(readonly row: UpRow, readonly easy: boolean) { const [l, h] = row.boughs; this.K = this.fresh(); this.him = { x: row.start, y: row.floor - MID }; this.way = [{ x: h.x1 - 6, y: h.y }, { x: l.x0 + 34, y: l.y }, { x: l.x1 - 6, y: l.y }, { x: l.x1 + 120, y: row.floor }]; }
+  constructor(readonly row: UpRow, readonly easy: boolean) { const [l, h] = row.boughs; this.K = this.fresh(); this.him = { x: row.start, y: row.floor - MID }; this.way = [{ x: h.x1 - 6, y: h.y }, { x: l.x0 + 34, y: l.y }, { x: l.x1 - 6, y: l.y }, { x: l.x1 + 112, y: row.floor }]; }
   /** where the way up begins (x) */
   get foot() { return this.way[3].x; }
   private fresh() { return new Knot(this.row, this.easy, { x: this.row.start, y: this.row.floor - MID }); }
@@ -101,7 +108,7 @@ export class UpHim implements KnotRound {
   places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean {
     if (this.part === 'winds' && this.up > RISE.upstairs && p.y < this.row.boughs[1].y + 3) { p.vx = RISE.out; p.x += RISE.out / 30; }
     keeps(p, this.row); const w = this.way, x = p.x, was = this.feet, s = this.bears(x), can = this.part !== 'winds' && (this.part !== 'bears' || this.t > RISE.settles) && x > w[0].x - 26 && x < w[3].x;
-    this.on = can && p.vy >= 0 && (this.on ? p.y >= s - 16 && p.y < s + 60 : was.y <= this.bears(was.x) + (x < w[2].x && p.vx < 0 ? 20 : 3) && p.y >= s); /* (on the low bough, going left: up on to him wherever he begins to rise) */ if (this.on) { p.y = s; p.vy = 0; p.grounded = true; } this.feet = { x, y: p.y }; return false;
+    this.on = can && p.vy >= 0 && (this.on ? p.y >= s - 16 && p.y < s + 60 : was.y <= this.bears(was.x) + (p.vx < 0 ? (x < w[2].x ? 20 : was.y < this.row.floor - 30 ? 26 : 3) : 3) && p.y >= s); /* (on the low bough or on the stump, going left: up on to him wherever he begins to rise) */ if (this.on) { p.y = s; p.vy = 0; p.grounded = true; } this.feet = { x, y: p.y }; return false;
   }
   get view(): KnotView {
     const v = viewOf(this.K); if (this.part === 'winds') return v;

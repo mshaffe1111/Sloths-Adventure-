@@ -13,7 +13,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     name: 'Emerald Canopy',
     subtitle: 'The sun-dappled upper treetops where the adventure begins',
     theme: 'emerald_canopy',
-    lair: { goalWords: 'tie him in a\u00a0knot', description: 'Tie him in a knot.' }, // (ENG-W6LIGHTS)
+    lair: { goalWords: 'tie him in a\u00a0knot', description: 'Tie him in a knot.', untimed: true }, // (ENG-W6LIGHTS; no clock, as 2-10, 3-10 and 8-10: the lead, 12-30)
     bossName: 'Venom Fang',
     bossTitle: 'Emerald Boa Monarch',
     bossQuote: 'Ssloth. What are you doing on my branch?',

@@ -39,7 +39,7 @@ test('the level the map opens is his grove, on both settings: nobody to strike, 
     assert.equal(st.boss ?? null, null); assert.equal(st.arena ?? null, null); assert.equal(st.enemies.length, 0);
     assert.ok(!builtStageKeys(st).some((k) => /lair|boss/.test(k)));
   }
-  assert.equal(l.objectiveType, 'boss_lair', "he is still World 1's guardian: its medal, its stars and World 2 hang on that");
+  assert.equal(l.objectiveType, 'boss_lair', "he is still World 1's guardian: its medal, its stars and World 2 hang on that"); assert.equal(l.untimed, true); assert.equal(l.timeLimit, 0);
   assert.equal(BOSS_DEFS[1], undefined, 'the old fight is gone'); assert.deepEqual(guardianFaults(KNOT_GUARD, BOSS_STORIES[1]), []);
   assert.equal(storyBefore(l, { firstStage: false, worldSeen: true }), 'boss_intro', 'he does speak first');
   const said = [stageDescription(l, 'normal'), goalInfo(l).line, bossSpeaker(l).line, BOSS_TIPS[1], BOSS_STORIES[1].tip, CREATURE_LORE.guardian_1, ...[...BOSS_STORIES[1].intro, ...BOSS_STORIES[1].defeat].map((q) => q.text), bossPanels(1, 'defeat', 'Venom Fang')[0].chapter ?? '', ...sceneList().filter((q) => q.id === 'beaten1').flatMap((q) => [q.title, q.hint])];
@@ -54,13 +54,13 @@ test('won, the save opens World 2', () => {
 test('in the real game his line stands on the card over the last picture, big, his name under it, and only then is the level won, once, three stars with every heart', () => {
   const { r, e, q } = open(), stars: number[] = []; e.callbacks.onVictory = (n) => { stars.push(n); }; let cards = 0;
   // (the three rounds are knotRounds.test.ts's: here each is given as won, by its own doors)
-  for (let i = 0; i < 30 * 95; i++) { if (q.g.part === 'plays') q.g.have = q.g.need; r.frame({}); const c = q.endCard(); if (c && !e.fightWon) { cards++; if (cards > 1) assert.equal(heartRow.away, true, 'the hearts make room for it'); assert.deepEqual([c.big, c.small], ['SAME TIME TOMORROW?', 'Venom Fang']); } }
+  for (let i = 0; i < 30 * 95; i++) { if (q.g.part === 'plays') q.g.have = q.g.need; r.frame(q.g.part === 'walks' ? { right: true } : {}); const c = q.endCard(); if (c && !e.fightWon) { cards++; if (cards > 1) assert.equal(heartRow.away, true, 'the hearts make room for it'); assert.deepEqual([c.big, c.small], ['SAME TIME TOMORROW?', 'Venom Fang']); } }
   assert.ok(e.fightWon, `${q.g.part} ${q.g.i}`); assert.ok(cards > 60, `${cards} frames of the card`); assert.deepEqual(stars, [3]);
 });
 
 test('HIS COLLAR STAYS ON: the light of its stone burns all the while, goes out as he is scratched, and in the last picture it is back, faintly', () => {
   const { r, e, q } = open(), at: Record<string, number[]> = {}; const R = () => q.g.round as ThroughHim;
-  for (let i = 0; i < 30 * 95 && !e.fightWon; i++) { if (q.g.part === 'plays') { if (q.g.i === 2) R().given(); q.g.have = q.g.need; } r.frame({}); if (q.g.i === 2 && (q.g.part === 'end' || q.g.part === 'over')) (at[R().act] ??= []).push(R().view.pact ?? 1); }
+  for (let i = 0; i < 30 * 95 && !e.fightWon; i++) { if (q.g.part === 'plays') { if (q.g.i === 2) R().given(); q.g.have = q.g.need; } r.frame(q.g.part === 'walks' ? { right: true } : {}); if (q.g.i === 2 && (q.g.part === 'end' || q.g.part === 'over')) (at[R().act] ??= []).push(R().view.pact ?? 1); }
   assert.ok(at.falls.every((v) => v === 1) && at.itches.every((v) => v === 1)); assert.equal(at.scratched.at(-1), 0); assert.equal(at.lifts[0], 0); assert.ok(Math.abs(at.lifts.at(-1)! - PACT.faint) < 1e-9, `${at.lifts.at(-1)}`);
 });
 
