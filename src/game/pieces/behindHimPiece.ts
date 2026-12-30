@@ -11,6 +11,7 @@ import { inThread, mends, onStone, paintFlame, paintFloors, paintGate, paintPlan
 import { marks, moonAt, paintBeside, paintHours, paintWind, type Mark } from '../threadClimb.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
+import { ROOF_HEAD } from '../roofHold.ts';
 import { ThreadCloth } from './threadCloth.ts';
 import { drawSight, SIGHT } from './threadSights.ts';
 
@@ -136,7 +137,7 @@ export class BehindHimPiece implements StagePiece {
       else if (e.what === 'stays') { const z = it.it!; Object.assign(this.friend, { x: z.x, y: z.y - BEHIND.up, from: z.x, high: z.y - BEHIND.up, side: z.x < p.x ? -1 : 1 }); sound.playPuzzle('hum'); }
       else if (e.what === 'wick') { this.swing[e.lantern] = 1; sound.playPuzzle('pop'); }
       else if (e.what === 'thuds') sound.playKnock();
-      else if (e.what === 'throws') { this.seats(host, false); host.toss?.(Math.sqrt(2 * PHYS.gravUp * it.boards[e.board].row.throws)); this.thrown = 0.5; host.shake(0.12); sound.playPuzzle('snap'); }
+      else if (e.what === 'throws') { this.seats(host, false); host.toss?.(Math.sqrt(2 * PHYS.gravUp * Math.min(it.boards[e.board].row.throws, this.room(host)))); this.thrown = 0.5; host.shake(0.12); sound.playPuzzle('snap'); }
       else if (e.what === 'dark') sound.playPuzzle('drop');
       else if (e.what === 'zing') {
         this.burn = BEHIND.burnt;
@@ -158,6 +159,8 @@ export class BehindHimPiece implements StagePiece {
     this.look(host);
     if (it.it && !it.stays && !it.rests && !it.held && !it.soft && Math.floor(it.t * 20) !== Math.floor((it.t - dt) * 20)) this.spray(it.it.x, it.it.y - BEHIND.up, 60);
   }
+  /** so far up it is clear over him, up to the stone (px): a seesaw's other end lies under a ledge, and threw him against it; from there he only flies up under it, and comes down where he was (the lead, 12-30) */
+  private room(host: PieceHost): number { const p = host.player; let up = Infinity; for (const q of host.platforms) if (q.roof && !q.broken && q.y + q.height <= p.y - ROOF_HEAD && p.x + 20 > q.x && p.x - 20 < q.x + q.width) up = Math.min(up, p.y - ROOF_HEAD - (q.y + q.height) - 6); return Math.max(0, up); }
   private spray(x: number, y: number, v: number) { const s = this.seed++, r = (k: number) => { const q = Math.sin(s * 91.7 + k * 13.1) * 43758.5; return q - Math.floor(q); }; this.bits.push({ x, y, vx: (r(1) - 0.5) * 2 * v, vy: -r(2) * v, t: 0.25 + r(3) * 0.3 }); }
 
   /** its seesaws' ends lie where they lie, and whoever stands on one goes with it; its buds are open while they burn */

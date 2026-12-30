@@ -592,6 +592,18 @@ test('WHO HOPS UNDER A DEAD LANTERN IS TOLD WHERE IT BEGINS (READ-2 and the lead
   assert.equal(told((_k, x) => (x < 345 ? { right: true } : {}), 20).at, -1, 'who comes by the knot');
 });
 
+test('NOBODY IS THROWN AGAINST STONE (the lead, 12-30): from a seesaw\'s left end he flies up a storey; from its right one, a ledge over it, he flies up under the ledge, never into it, and comes down on his feet', () => {
+  for (const way of ['throw', 'all'] as const) for (const side of [-1, 1] as const) for (const pad of [{}, { left: true }, { right: true }]) {
+    const { r, q } = open(way, 'normal'), k = way === 'throw' ? 0 : 1, b = q.it.boards[k], s0 = b.seat(side), P = (r.e as unknown as { currentStage: { platforms: Array<{ roof?: true; x: number; y: number; width: number; height: number }> } }).currentStage.platforms.filter((z) => z.roof);
+    b.tilt = side; r.stand(s0.x, b.seat(side).y); q.it.back(); r.frame({}); const y0 = r.p.y; let top = y0, hits = 0;
+    // (what comes down on the other end, as it does in play)
+    const own = q.it.step.bind(q.it); let thrown = false; q.it.step = (dt, him) => { const out = own(dt, him); if (!thrown) { thrown = true; out.push({ what: 'throws', board: k }); } return out.filter((e) => e.what !== 'zing'); };
+    for (let i = 0; i < 90 && (i < 6 || !r.p.grounded); i++) { const vy = r.p.vy; r.frame(pad); top = Math.min(top, r.p.y); if (vy < -60 && r.p.vy >= 0 && P.some((z) => Math.abs(r.p.y - 89 - (z.y + z.height)) < 3 && Math.abs(r.p.x - z.x - z.width / 2) < z.width / 2 + 19)) hits++; }
+    assert.ok(r.p.grounded, `${way} ${side}: he stands again`); assert.equal(hits, 0, `${way}, ${side < 0 ? 'left' : 'right'} end, ${JSON.stringify(pad)}: his head against the stone`);
+    if (side < 0 && !('right' in pad)) assert.ok(y0 - top > 340, `up a storey: ${(y0 - top).toFixed(0)}`); if (side > 0) assert.ok(y0 - top > 120, `he flies all the same: ${(y0 - top).toFixed(0)}`);
+  }
+});
+
 test('THE WHOLE PAN COUNTS (READ-2 and the lead, 12-29: he stood on its rim in plain sight, and was not thrown): wherever his feet stand on an end of a seesaw he is on it, and on the floor beside it he is not', () => {
   for (const way of ['throw', 'all'] as const) { const { r, q } = open(way, 'normal'); q.it.boards.forEach((b, k) => { if (Math.abs(b.row.floor - q.it.home.floor) > 4) return; let on = 0;
     for (const side of [-1, 1] as const) for (let off = -76; off <= 76; off += 4) {
