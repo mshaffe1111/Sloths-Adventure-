@@ -8,10 +8,11 @@ Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper a
 - **9-9:** in paint `7f55ae9cc2` (joined by ENG-W6MUD), lamps hung up `7ae7ccd737a281b36d052e799a7faa29520ab67b` on their 6138b09cbf. Page `TOY=w99p`, toy 9-87. Makers `reference/art/w9-hoard/`, in this order into one folder: things.py, room.py, his.py, wall.py, floor.py, pack.py. Code: hoardPaint.ts, layer 'wall'. My full test run was cut (I deleted its folder): 3,701 tests, three red, all explained; theirs counts.
 - **9-10:** his pile and the lava `796d479052f4c9fed6e03fedde8efdc642c032c3` on ENG-W5F's eb8c536551. Makers `reference/art/w9-drake/`: stack.py, lava.py, pack.py. Code: drakeHoardPaint.ts. Not checked: a whole fight, draw check. The Drake himself is ENG-W5F's.
 - **9-7:** long sleepers `a3d36546e89413c9a94f0879aff1695942439799` on ENG-STEPFOOT's c0d69f0c78 (long.py after ../w9-coat/cats.py, then pack.py). In code still, if wanted: the sleeper's paw on the trunk, the grunt's strokes, Dot's green strand.
-- **9-6:** `fc252fa2af05ce7b2adac5f76c8521d167eff6db` joined; ENG-W9HEAT changed drawHotW9 and paintSleeper (a91a0f7c9b): I have NOT looked at both yet. The cut flowers they check themselves.
+- **9-6:** `fc252fa2af05ce7b2adac5f76c8521d167eff6db` joined; ENG-W9HEAT's drawHotW9 and paintSleeper looked at on dff16e61e2 (1:59 PM): both good, told them. The cut flowers they check themselves.
 - **9-5:** joined; its sky is `w9crust`, 9-2 keeps `w9noon`.
 - **Old skies cured, `reference/art/w9-night/`:** w9night-far `b9a9cfaad5702ac894107fafe3e988d61a449a1d` (sent to REL-52 for the release of 12-30), w9-far `915ca02f3e4cc77e6aa5f166daab8cc5bb509fb5` (on 570ba05d3f, no hurry).
-- **3-10 needs nothing from me.** For bosses: guardiansfree.webp.
+- **3-10, the cat's collar (1:59 PM):** `0ec04c54d45ce931ac4a0c757aea8c8ccdaf6fe5` on ENG-W6HERD's 2e15e14ba2 (lightCatArt.ts only: a neck, the ring round it under his head, table WORN per pose, his fur over its edge). 73 tests 0 red, draw check PASS, built page both ways up; not played start to end. Pictures reference/art/w3-cat-collar/. For bosses: guardiansfree.webp.
+- **Then rest** (the lead): nothing open here until the lead writes.
 - **Paid for:** never delete a tree before its tests have ended (twice now: g97, g99n); look with `pgrep -fa <tree>` first. A list is only through when "# tests" stands there.
 
 ## 9-6 and 9-7 in paint (Tue 12-29, 11:46 AM ET)
