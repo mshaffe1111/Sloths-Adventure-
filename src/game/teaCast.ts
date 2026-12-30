@@ -137,6 +137,8 @@ export const SEATS = { off: 112, /** and pushed nearer */ pushed: 92, seat: 30, 
 export class Sits implements GuardRound {
   t = 0; /** since the round had him, the opening and the end too (s) */ up = 0; side: -1 | 0 | 1 = 0; x = 0; k: 'stands' | 'walks' | 'turns' | 'sits' = 'stands'; s = 0; by = 0; dot = 0; private at = 0; private from = 0; private to = 0; private moved = false; private idle = 0;
   constructor(readonly easy: boolean) {}
+  /** (she sits on his chair already: in the real 5-10 there were two of her, 12-30) */
+  dotOut() { return this.dot > 0; }
   again() { this.t = this.up = this.s = this.by = this.dot = this.at = this.idle = 0; this.side = 0; this.k = 'stands'; this.from = this.to = 0; this.moved = false; }
   /** the wooden one is let down on the side he is not */
   private set(h: { x: number }) { if (this.side) return; this.side = h.x < CX ? 1 : -1; this.x = this.from = this.to = CX + this.side * SEATS.off; }
@@ -201,7 +203,7 @@ function last(c: C2, layer: PieceLayer, host: PieceHost, g: Guardian, z: Sits) {
   const wide = v.w > v.h, H = hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70, t }, over = g.part === 'end' || g.part === 'over', e = into(g); H.x = CX; H.y += (F - 176 - H.y) * Math.min(1, (t - H.t) * 2.5); H.t = t; hangs.set(g, H);
   const need = g.needs[1], pours = over && e > 5.8 && e < 7.8, mine = z.x < CX ? CX - 34 : CX + 34, his = z.x < CX ? CX + 34 : CX - 34, top = v.y - 60, a = soft((z.up - 1) / 0.8), drop = soft((z.t - SEATS.lands + SEATS.drops) / SEATS.drops), down = (u: number) => -(1 - u) * (F - top), D = duster(z), face = faceOf(g), px = mine - z.faces * 50;
   // (at the last her shelves go up on their threads: her line stands there now)
-  c.save(); c.translate(0, -230 * soft((e - 8.3) / 1.2)); shelves(c, need, wide, top, () => true); c.restore(); drawQueen(c, H.x, H.y, face === 'polite' ? { x: z.landed ? z.x : z.tall, y: F } : { x: host.player.x, y: host.player.y - 50 }, t, top, pours ? [[px, LAST.tea - 62]] : a >= 1 && D.on ? [[D.x, D.y - 20]] : [], face, glowOf(g, t));
+  c.save(); c.translate(0, -300 * soft((e - 8.3) / 1.2)); shelves(c, need, wide, top, () => true); c.restore(); drawQueen(c, H.x, H.y, face === 'polite' ? { x: z.landed ? z.x : z.tall, y: F } : { x: host.player.x, y: host.player.y - 50 }, t, top, pours ? [[px, LAST.tea - 62]] : a >= 1 && D.on ? [[D.x, D.y - 20]] : [], face, glowOf(g, t));
   TEA.tops.forEach((y, i) => { const u = soft((z.up - (2 - i) * 0.2) / LAST.goes); if (u < 1) { c.save(); c.translate(0, -(y - top + 80) * u); drawTable(c, TEA.left, TEA.right, y, i === 0, [], t); c.restore(); } });
   // (first the small table and the tall chair; then, after her word, the one for him)
   if (a > 0) {
@@ -242,13 +244,20 @@ export const shelf = (n: number, need: number, wide: boolean): { x: number; y: n
 /** how high her face is: always over the top table, never behind it (only her arm with the pot goes down) */
 export const faceY = (wide: boolean, table: 0 | 1 | 2 | null): number => TEA.tops[2] - (wide ? 46 : 68) + (table === null ? 0 : (2 - table) * 4);
 const H0 = (g: Guardian): { x: number; y: number } => hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70 };
+/** what is left of it: the cup itself, in five pieces that jump apart and lie down (white teeth on a brown patch looked like a trap, in the real 5-10, 12-30) */
+function shards(c: C2, k: Cup) {
+  for (let i = 0; i < 5; i++) {
+    const a = -2.6 + i * 0.52, u = Math.min(1, k.t * 2.4), x = k.x + Math.cos(a) * 46 * u, y = F - 2 - 60 * u * (1 - u) + (i % 2) * 3; c.save(); c.translate(x, y); c.rotate((i - 2) * 0.9 * u + (i - 2) * 0.12);
+    c.beginPath(); c.moveTo(0, -11); for (const q of [-0.1, 0.24, 0.5, 0.76, 1.1]) { const b = (i + q) * 1.257 - 1.57; c.lineTo(Math.cos(b) * (q === 0.5 ? 26 : 34), -11 + Math.sin(b) * (q === 0.24 ? 20 : 30)); } c.closePath(); c.clip(); cup(c, 0, 0, 1, 0, 0, kindOf(k)); c.restore();
+  }
+}
 /** the pot, and every cup: before him, for where she pours he stood in front of a new one and hid it (DIRECT-65, 12-29) */
 function poured(c: C2, t: number, r: Pours, need: number, wide: boolean) {
     const at = r.at, from = at ? (at.way > 0 ? TEA.left : TEA.right) - at.way * 14 : 0, tip = at ? Math.min(1, Math.max(0, at.t - 0.35) / 0.3) : 0, place = (n: number) => shelf(n, need, wide);
     if (at) { const top = TEA.tops[at.p.table]; if (tip >= 1) stream(c, from + at.way * 20, top - 48, at.x, top - 12); drawHand(c, from, top - 66, from < CX ? -1 : 1); pot(c, from, top - 58, at.way, tip); }
     for (const k of r.cups) {
       if (k.phase === 'caught') { const u = Math.min(1, k.t / CUP.flies), P = place(Math.min(need - 1, k.n)); if (u < 1) cup(c, k.x + (P.x - k.x) * u, k.y + (P.y - k.y) * u - 70 * Math.sin(Math.PI * u), 1); }
-      else if (k.phase === 'broken') { if (k.t < CUP.hot) { c.globalAlpha = 1 - k.t / CUP.hot; c.fillStyle = '#a5602f'; c.beginPath(); c.ellipse(k.x, F, 34, 6, 0, 0, 7); c.fill(); c.fillStyle = '#fffaf0'; c.strokeStyle = INK; c.lineWidth = 2; for (let i = 0; i < 5; i++) { const a = -0.4 - i * 0.58, d = 16 + 60 * k.t; c.save(); c.translate(k.x + Math.cos(a) * d, F - 8 + Math.sin(a) * d * 0.7 + 60 * k.t * k.t); c.rotate(i + k.t * 6); c.beginPath(); c.moveTo(-6, 5); c.lineTo(0, -7); c.lineTo(7, 4); c.closePath(); c.fill(); c.stroke(); c.restore(); } c.globalAlpha = 1; } }
+      else if (k.phase === 'broken') { if (k.t < CUP.hot) { c.globalAlpha = 1 - k.t / CUP.hot; c.fillStyle = '#a5602f'; c.beginPath(); c.ellipse(k.x, F, 34, 6, 0, 0, 7); c.fill(); shards(c, k); c.globalAlpha = 1; } }
       else if (k.phase === 'teeters') cup(c, k.x + k.way * 6, k.y, 1, k.way * (0.22 + 0.2 * Math.sin(k.t * 20)), t, kindOf(k));
       else if (k.phase === 'falls') cup(c, k.x, k.y, 1, k.way * (0.5 + k.t * 5), 0, kindOf(k)); else { if (quick(k) && k.phase === 'slides') { c.strokeStyle = 'rgba(255,251,232,.7)'; c.lineWidth = 3; for (const [d, l] of [[-8, 26], [-20, 38]] as const) { c.beginPath(); c.moveTo(k.x - k.way * 24, k.y + d); c.lineTo(k.x - k.way * (24 + l), k.y + d); c.stroke(); } } cup(c, k.x, k.y, 1, 0, t, kindOf(k)); }
     }
@@ -261,9 +270,11 @@ function fit(host: PieceHost, g: Guardian) {
 }
 export const HOSTESS: GuardianCast = {
   rounds: (row, easy) => { warmDot(); loadTeaArt(); return row.rounds.map((_, i) => (i === 2 ? new Sits(easy) : new Pours((easy ? POURS.easy : POURS.normal)[i], easy, i > 0))); },
-  mouth: (g) => { const H = hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70 }; /* (over: the card stands over all of it, the cups on the shelf too) */ if (g.part === 'over') return { x: H.x, y: SHELF - 44, head: { x0: H.x - 74, x1: H.x + 74, y: SHELF - 44 } }; return { x: H.x, y: H.y - 108, /* (beside her, and high: under it lies the end she pours at) */ head: { x0: H.x - 74, x1: H.x + 74, y: H.y - (seated(g) ? 20 : 78) } }; },
+  mouth: (g) => { const H = hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70 }; /* (over: her shelves have gone up, so the card stands over her back, under the hearts and the lives: it lay across them in the real 5-10, 12-30) */ if (g.part === 'over') return { x: H.x, y: H.y - 100, head: { x0: H.x - 74, x1: H.x + 74, y: H.y - 100 } }; return { x: H.x, y: H.y - 108, /* (beside her, and high: under it lies the end she pours at) */ head: { x0: H.x - 74, x1: H.x + 74, y: H.y - (seated(g) ? 20 : 78) } }; },
   // (sideways as near as it goes: the box is what `near` can hold, bossCamera.ts nearHolds; under the hearts there is still room for her, the shelves and him on the top table)
   look: (_g, _p, v) => (v.w > v.h ? { x0: TEA.x0, x1: TEA.x1, y0: F - 218, y1: F + 14, near: true, still: 'both', rate: 3 } : /* (the frame keeps 40 px more round its box, bossCamera.ts: so all of the room is just in) */ { x0: TEA.x0 + 38, x1: TEA.x1 - 38, y0: SHELF - 34, y1: F + 40, wide: 1.9, still: 'both', foot: 0.66, rate: 3 }),
+  // (her face, and every cup that is on its way: Dot's card lay over both)
+  wants(g) { const H = H0(g), r = g.round, B = [{ x0: H.x - 78, x1: H.x + 78, y0: H.y - 60, y1: H.y + 40 }]; if (r instanceof Pours) for (const k of r.open) B.push({ x0: k.x - 30, x1: k.x + 30, y0: k.y - 44, y1: k.y + 6 }); return B; },
   tugs: true, unstruck: true,
   // (round two, on Normal: a heart lies on the lowest table, on his way; it is for who has lost one)
   // (a pull down lets him through the table he stands on; the lowest too, on to the floor)

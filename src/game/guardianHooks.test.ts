@@ -10,6 +10,7 @@ import { GUARDIAN_TOY, guardianLayout, WATCHMAN_ROW } from './direct/guardianHar
 import type { DirectLayout, Setting } from './direct/lay.ts';
 import { GUARD, Guardian, GUARDIANS, type GuardDoes, type GuardEvent, type GuardHim, type GuardianCast, type GuardianRow, type GuardRound, type GuardTell } from './guardian.ts';
 import { guardianPlay, guardianToy } from './guardianPlay.ts';
+import { emptyGuideView } from './dotGuideView.ts';
 import { GameEngine } from './engine.ts';
 import { InputEngine, TUG } from './inputEngine.ts';
 import { bubble } from './pieces/guardianPiece.ts';
@@ -98,4 +99,8 @@ test('the hand can pull down (ENG-W6BASKET), duck (ENG-W5F), and keep its thumb 
   const pads = (d: GuardDoes) => { const all: Pad[] = [], t = real({ knows: (_g, h) => (h.grounded || !d.holds ? d : {}) }); guardianPlay(GUARDIAN_TOY, t.lay, 'normal', { late: 0.1 }, { most: 5, watch: (_s, _q, p) => void all.push(p) }); return all; };
   const pulls = pads({ pull: true }).filter((p) => p.down).length; assert.ok(pulls > 5 && pulls < 20, `${pulls}`); assert.ok(pads({ ducks: true }).filter((p) => p.down).length > 100); const longest = (l: Pad[]) => { let m = 0, n = 0; for (const p of l) m = Math.max(m, (n = p.jump ? n + 1 : 0)); return m; }; assert.ok(longest(pads({ jump: true, holds: true })) > longest(pads({ jump: true })) + 5);
 });
-test('WHO ASKS FOR NOTHING HAS NOTHING: the watchman, his rounds and his row use none of it', () => { const t = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'); for (const k of ['steps', 'runs', 'tugs', 'unstruck', 'fists', 'drifts'] as const) assert.equal(GRAY[k], undefined, k); for (const r of t.q.g.rounds) for (const k of ['brief', 'scene', 'lifts', 'tapBegins', 'tapUndone'] as const) assert.equal((r as GuardRound)[k], undefined, k); assert.equal(GUARD.help.again.times, 3); assert.equal(t.q.wantsTugs, false); assert.equal(t.q.drifts(), 0); });
+test('GuardRound.dotOut (ENG-W6BASKET): a round that draws Dot itself has her alone, and every other leaves her by him', () => { const t = real({}, [{ dotOut: () => true }]), v = (q: ReturnType<typeof real>) => { q.plays(); q.sim.frame({}); return (q.sim.e as unknown as { guideView(o: unknown): { dotOut?: boolean } }).guideView(emptyGuideView()).dotOut; }; assert.equal(v(t), true); assert.equal(v(real()), false); });
+test('GuardianCast.wants (ENG-W6BASKET): Dot\'s card is told what it must leave to be seen, and nothing by who does not say', () => {
+  const B = { x0: 1, x1: 2, y0: 3, y1: 4 }, told = (t: ReturnType<typeof real>) => { const out: Array<typeof B> = []; t.q.guideWants(out); return out; }; assert.deepEqual(told(real({ wants: () => [B] })), [B]); assert.deepEqual(told(real()), []);
+});
+test('WHO ASKS FOR NOTHING HAS NOTHING: the watchman, his rounds and his row use none of it', () => { const t = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'); for (const k of ['steps', 'runs', 'tugs', 'unstruck', 'fists', 'drifts', 'wants'] as const) assert.equal(GRAY[k], undefined, k); for (const r of t.q.g.rounds) for (const k of ['brief', 'scene', 'lifts', 'tapBegins', 'tapUndone'] as const) assert.equal((r as GuardRound)[k], undefined, k); assert.equal(GUARD.help.again.times, 3); assert.equal(t.q.wantsTugs, false); assert.equal(t.q.drifts(), 0); });

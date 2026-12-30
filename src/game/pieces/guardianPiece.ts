@@ -71,6 +71,10 @@ export class GuardianPiece implements StagePiece {
   holdsHim() { return (this.g.part === 'end' && !(this.g.round.scene && !this.g.round.scene.over && this.g.round.scene.open)) || this.stands !== null || !!this.g.round.holds || this.fresh.holds(); }
   /** where his head is now (the end card keeps clear of it) */
   get mouth() { return this.cast.mouth(this.g); }
+  /** (ENG-W6BASKET: GuardRound.dotOut) */
+  dotOut() { return !!this.g.round.dotOut?.(); }
+  /** (ENG-W6BASKET: GuardianCast.wants) */
+  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { const w = this.cast.wants?.(this.g); if (w) out.push(...w); }
   /** (ENG-W6BASKET: GuardianCast.tugs) */
   get wantsTugs() { return !!this.cast.tugs; }
   /** (ENG-W5G: a round that makes its own wind) */

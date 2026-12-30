@@ -104,10 +104,10 @@ export const BOSS_STORIES: Record<number, BossStory> = {
   },
   5: {
     intro: [
-      { speaker: 'Tarantula Queen', text: 'Welcome, darling. Do stay awhile. Everyone does. Eventually.' },
+      { speaker: 'Tarantula Queen', text: 'Welcome, darling. Do stay awhile. Everyone does. Eventually.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I can\'t stay. My friend\'s in a tower.' },
       { speaker: 'Dot', text: 'There\'s a doily, Pokey. Nothing good has ever had a doily.' },
-      { speaker: 'Tarantula Queen', text: 'The eagle sent word a sloth was coming, so I set the table. A week ago. I thought, he\'ll be along any minute, darling. And then I thought, no. No, he won\'t.', boss: 'calm' },
+      { speaker: 'Tarantula Queen', text: 'The eagle sent word a sloth was coming, so I set the table. A week ago. I thought, he\'ll be along any minute, darling. And then I thought, no. No, he won\'t.' }, // (her best manners: not one has come)
       { speaker: 'Pokey', text: 'Sorry I\'m late.', sting: 'laugh' },
     ],
     defeat: [
