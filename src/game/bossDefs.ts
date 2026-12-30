@@ -1894,7 +1894,7 @@ export const bossDefFor = (world: number): BossDef => BOSS_DEFS[world] ?? VENOM;
 /** one line of advice per boss, shown before the fight */
 export const BOSS_TIPS: Record<number, string> = {
   1: 'Venom Fang sweeps his head along the floor. When he rears back and the floor flashes, get off the ground. Then punch his head while he is dazed.',
-  2: 'He cannot bite his own back. Get on it.',
+  2: 'Get on his back. Mind his mouth.',
   3: 'The Shadow Prowler vanishes and reappears behind you. Watch for the fade, then turn and strike.',
   4: 'The Sky Sovereign is a giant of the air. Stand by a rock pillar, step off the red mark, and her dive slams into the rock. Then hit her head, or float down onto her back. Get behind a rock when she screeches.',
   5: 'The Tarantula Queen is a giant of the hollow. Jump her venom jet and step out of the web and cocoon marks. Then hit whatever glows: abdomen, fangs, eyes, or chest.',

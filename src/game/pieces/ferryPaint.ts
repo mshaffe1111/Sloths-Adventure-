@@ -22,6 +22,7 @@ export interface CrocusPose {
   /** his head turned back, 0 to 1; how far the jaws stand open; how much it shakes */ face: number; jaws: number; shake: number;
   /** his eye: to Pokey (world px), wide for a fright, shut */ look: number; mood: 'sees' | 'wide' | 'shut';
   /** his crown: on him; how high it hops over his brow, and how it turns there */ crowned: boolean; hop: number; spin: number;
+  /** his head in a bow: up, minus; down, plus (radians) */ nod?: number;
   /** he has rolled over, 0 to 1 */ over: number; /** his feet, how far they are swung now (radians) */ paddles: number;
   /** the line his tail lies along, from its end to its root, world px */ tail: ReadonlyArray<readonly [number, number]>;
 }
@@ -68,7 +69,12 @@ export function drawCrocus(c: G, p: CrocusPose): boolean {
   if (back) {
     c.save(); c.translate(206, 44); c.scale(0.55 + 0.45 * turn, 1); c.translate(-206, -44); c.translate(0, -lifts * 0.55); A.put(c, 'neck', 0, 0); c.restore();
     c.translate(222, 10 - lifts); c.rotate(-0.6 * p.angle + p.shake); c.scale(turn, 1); c.translate(-222, -10); const j = p.jaws, n = j < 0.12 ? 'shut' : j < 0.4 ? 'ajar' : j < 0.72 ? 'mid' : 'wide'; A.put(c, `back-${n}`, 0, 0); if (n === 'shut') crown(BROW.back); eye(c, EYES[n][0], EYES[n][1], p, -1);
-  } else { c.translate(212, 30); c.scale(turn, 1); c.rotate(p.shake); c.translate(-212, -30); A.put(c, 'head', 0, 0); crown(BROW.fore); eye(c, FORE[0], FORE[1], p, 1); }
+  } else {
+    c.translate(212, 30); c.scale(turn, 1); c.translate(-212, -30); const nod = p.nod ?? 0, half = (over: boolean) => { c.beginPath(); if (over) c.rect(150, -160, 260, 253); else c.rect(150, 88, 260, 120); c.clip(); };
+    // (in a bow his head goes by itself: the foot under the chin is in the same picture, and stays where it is)
+    if (nod) { c.save(); half(false); A.put(c, 'head', 0, 0); c.restore(); }
+    c.translate(212, 44); c.rotate(p.shake + nod); c.translate(-212, -44); if (nod) { c.save(); half(true); } A.put(c, 'head', 0, 0); if (nod) c.restore(); crown([BROW.fore[0], BROW.fore[1], BROW.fore[2] + 0.5 * nod]); eye(c, FORE[0], FORE[1], p, 1);
+  }
   c.restore(); return true;
 }
 export function drawCrown(c: G, x: number, y: number, turn: number): void { c.save(); c.translate(x, y); c.rotate(turn); CROCUS_ART.put(c, 'crown', 0, 0); c.restore(); }
