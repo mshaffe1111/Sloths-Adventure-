@@ -73,7 +73,7 @@ GUARDIANS.thornbark = THORNBARK_CAST;
 export function thornbarkLayout(_s: Setting): DirectLayout {
   const R = HEDGE_ROW, [w, h] = R.bite, block = (x0: number, x1: number, y: number, thin?: number, kit?: true): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}), ...(kit ? { kit } : {}) });
   return {
-    width: WALL + 400, height: 2100, spawn: { x: L + 48, floor: F }, exit: { x: WALL + 380, floor: F },
+    width: WALL + 400, height: 2100, spawn: { x: L + 48, floor: F }, exit: { x: WALL + 380, floor: F }, /* (upright a brown shade of leaves and haze lay over it all, over "Run." too: SCOUT-W7) */ bareAir: true,
     beats: [{
       name: 'one bite at a time', x0: 0, x1: WALL + 400, guardian: THORNBARK_ROW,
       floors: [

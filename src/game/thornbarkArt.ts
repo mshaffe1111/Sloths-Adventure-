@@ -60,8 +60,10 @@ const star = (c: Ctx, x: number, y: number, r: number) => { c.beginPath(); for (
 function roots(c: Ctx, H: ThornbarkRoom, t: number) {
   const [x0, x1] = H.row.hedge.roots, y = H.row.hedge.floor, w = x1 - x0, it = H.it, m = H.round === 1 ? H.way : it, call = H.round < 2 && H.came < 0 && !H.fallen ? (m.mood === 'red' ? Math.min(1, m.t / 0.2) : m.mood === 'out' ? 1 : 0) : 0;
   c.save(); c.translate(x1 + 14 - FR.roots.w * 1.02, y + 4); put(c, 'roots', 1.02, 1.02); c.restore();
-  if (call) { const k = call * (0.8 + 0.2 * Math.sin(t * 9)); glow(c, x0 + w * 0.5, y - 50, 150, C.warm, 0.85 * k, y); }
+  if (call) { const k = call * (0.8 + 0.2 * Math.sin(t * 9)); const L = safeLight(H); c.save(); c.translate((L.x0 + L.x1) / 2, 0); c.scale((L.x1 - L.x0) / 2 / 150, 1); glow(c, 0, y - 50, 150, C.warm, 0.95 * k, y); c.restore(); }
 }
+/** WHERE THE LIGHT AT THE ROOTS LIES (px): it promises safety, so it ends where his claws do, and whoever stands in it whole is never struck (SCOUT-W7, the lead, 12-29) */
+export const safeLight = (H: Pick<ThornbarkRoom, 'row'>): { x0: number; x1: number } => ({ x0: H.row.hedge.roots[0] - 8, x1: H.row.hedge.roots[1] });
 /** a soft round light; nothing of it under `floor` */
 function glow(c: Ctx, x: number, y: number, r: number, rgb: string, k: number, floor = Infinity) { if (k <= 0.01) return; const g = c.createRadialGradient(x, y, r * 0.05, x, y, r); g.addColorStop(0, `rgba(${rgb}, ${k.toFixed(3)})`); g.addColorStop(0.55, `rgba(${rgb}, ${(k * 0.45).toFixed(3)})`); g.addColorStop(1, `rgba(${rgb}, 0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, Math.min(r * 2, floor - y + r)); }
 /** Thornbark: a great old sloth who sits, thorns round him till they let go of him. Asleep while they have him; awake he looks at Pokey */

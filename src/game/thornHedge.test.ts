@@ -11,7 +11,7 @@ import { HEDGE, ThornHedge } from './thornHedge.ts';
 import { LASH, ThornLash } from './thornLash.ts';
 import { WAY, ThornWay } from './thornWay.ts';
 import { ROOM } from './thornbarkRoom.ts';
-import { armEnds, SHADOW_RUNS } from './thornbarkArt.ts';
+import { armEnds, safeLight, SHADOW_RUNS } from './thornbarkArt.ts';
 
 const DT = 1 / 30, HALF = 22, HIGH = 48, V = 285 * DT;
 const at = (h: ThornHedge, y = R.floor) => Math.min(h.stop(y, HALF), R.x + R.deep * R.bite[0]);
@@ -167,11 +167,19 @@ test('the stump: Dot says it only to who does not bite; and what is on the glass
   const a = stump(); for (let i = 0; i < 60 && a.H.lash.mood === 'last'; i++) a.t.sim.frame(i % 8 === 0 ? { punch: true } : {}); assert.equal(a.H.lash.mood, 'paw'); assert.ok(!says(a.t, line));
   const b = stump(); run(b.t, 2); assert.ok(says(b.t, line)); assert.equal(b.t.q.g.word?.word.text, line); for (let i = 0; i < 60 && b.H.lash.mood === 'last'; i++) b.t.sim.frame(i % 8 === 0 ? { punch: true } : {}); b.t.sim.frame({}); b.t.sim.frame({}); assert.notEqual(b.t.q.g.word?.word.text, line); run(b.t, 0.5); assert.equal(b.t.q.g.word?.word.text, 'One is left. In my paw.');
 });
+test('THE LIGHT IS TRUE (SCOUT-W7, the lead, 12-29): px by px through light and shadow, rounds one and two, both settings: whoever stands in it whole is never struck, nobody is struck whom the claws do not touch, and they stop where the shadow does', () => {
+  const SEEN = 19, light = safeLight({ row: THORNBARK_ROOM });
+  for (const easy of [false, true]) for (const deep of [1, 2, 3, 5, 0]) for (let x = R.roots[0] + 12; x < R.x + 30; x++) {
+    const w = deep ? new ThornHedge(R, easy) : new ThornWay(R, easy); if (deep) { (w as ThornHedge).depth[0] = (w as ThornHedge).depth[1] = deep; (w as ThornHedge).bites = deep * 2; } (w as unknown as { mood: string }).mood = 'red'; (w as unknown as { hole: number[] }).hole ??= [0, 1]; if (deep) (w as unknown as { hole: number[] }).hole = [0, 1];
+    let hit = false, tip = Infinity, at = 0; for (let i = 0; i < 30 * 5 && !hit && w.mood !== 'back'; i++) { w.step(DT); const a = w.arm(); if (a) tip = Math.min(tip, a.x0); if (w.strikes(x, R.floor, ROOM.touch, ROOM.high)) { hit = true; at = a!.x0; } }
+    const say = `${deep ? `round one, ${deep} deep` : 'round two'}${easy ? ', Easy' : ''}, at ${x}`; if (x + SEEN <= light.x1) assert.ok(!hit, `${say}: struck in the light`); if (hit) assert.ok(at < x + SEEN - 4, `${say}: struck, the claws only at ${at.toFixed(0)}`); if (!hit) assert.ok(Math.abs(tip - w.sweep().x0) < 0.5 && tip >= x + ROOM.touch - 0.5, `${say}: not struck by claws at ${tip.toFixed(0)}, their shadow ends at ${w.sweep().x0.toFixed(0)}`);
+  }
+});
 test('ONE TOUCH, ONE BITE: a finger that slips as it lands and lifts bites once, not twice (the round knows it itself: guardianPiece thumbs leaves it alone)', () => {
   const t = there(), H = roomIn(t), f = finger(t); t.glass(false); run(t, 0.3); const n = H.it.bites; t.glass(true); f.down(); t.sim.frame({}); f.slides(); for (let i = 0; i < 4; i++) t.sim.frame({}); t.glass(false); for (let i = 0; i < 24; i++) t.sim.frame({}); assert.equal(H.it.bites - n, 1);
 });
 test('who only holds right in round two hears what to do again, and not only once (GuardianRow.helpAgain; the lead, 12-29)', () => {
-  const t = there(1), line = 'Right behind his arm! Run in!'; let times = 0, was = false; for (let i = 0; i < 30 * 45; i++) { t.glass(true); t.sim.p.hp = 5; t.sim.frame({ right: true }); const now = t.q.g.word?.word.text === line; if (now && !was) times++; was = now; } assert.ok(times >= 2 && times <= 3, `${times} times`);
+  const t = there(1), line = 'Right behind his arm! Run in!'; let times = 0, was = false; for (let i = 0; i < 30 * 45; i++) { t.glass(true); t.sim.p.hp = 5; t.sim.frame({ right: true }); const now = t.q.g.word?.word.text === line; if (now && !was) { times++; const w = roomIn(t).way; assert.ok(w.way || w.mood === 'red' || w.mood === 'out', `said while ${w.mood}: there is no way in`); } was = now; } assert.ok(times >= 2 && times <= 3, `${times} times`);
 });
 test('DIRECT-65: the hole is deeper than his bite reaches, and he taps where he stood: he takes the step himself', () => {
   const t = there(), H = roomIn(t); t.glass(true); H.it.depth[0] = H.it.depth[1] = 3; t.sim.p.x = R.x - 28; t.sim.p.facing = 1; const n = H.it.bites; for (let i = 0; i < 30; i++) t.sim.frame(i % 10 === 0 ? { punch: true } : {}); assert.ok(H.it.bites > n, `still at ${t.sim.p.x.toFixed(0)}`);

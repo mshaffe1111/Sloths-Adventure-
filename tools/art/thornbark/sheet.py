@@ -58,7 +58,7 @@ def warm(i): a = i.split()[3]; o = ImageEnhance.Brightness(ImageEnhance.Color(i.
 def out(n): i = Image.open(O + n + '.png').convert('RGBA'); return ImageOps.mirror(i)
 # he looks to the left in the game: every picture of him is turned here once; the ground is at y 594, his seat at x 372 of the turned one
 P = {n: (out(f).crop((52, 104, 588, 604)), 372 - 52, 594 - 104) for n, f in (('sleeps', 'asleep'), ('sleepsArm', 'asleep-armless'), ('wakes', 'awake'), ('wakesArm', 'awake-armless'), ('gladArm', 'content-armless'))}
-arm = out('arm-claws'); paw = out('paw'); P['arm'] = (arm, arm.width - 40, arm.height // 2); P['paw'] = (paw, paw.width - 40, paw.height // 2 + 5)
+arm = out('arm-claws'); arm = arm.crop((arm.split()[3].point(lambda v: 255 if v > 120 else 0).getbbox()[0], 0, arm.width, arm.height)); paw = out('paw'); P['arm'] = (arm, arm.width - 40, arm.height // 2); P['paw'] = (paw, paw.width - 40, paw.height // 2 + 5)
 g, dd, sd, m = hedge(False), hedge(True), hedge(False, True), heap(); P['shade'] = (sd, L, T + H); P['hedge'] = (g, L, T + H); P['dead'] = (dd, L, T + H); P['heap'] = (m, m.width // 2, m.height - 6)
 r = warm(ours('hide-root-arch').crop((172, 0, 345, 180))); P['roots'] = (r, 0, r.height - 4)
 at, place = {}, [('sleeps', 0, 0), ('sleepsArm', 540, 0), ('wakes', 1080, 0), ('wakesArm', 0, 504), ('gladArm', 540, 504), ('arm', 1080, 504), ('paw', 1080, 680), ('hedge', 1630, 0), ('dead', 1630, 0), ('heap', 0, 0), ('roots', 0, 0)]

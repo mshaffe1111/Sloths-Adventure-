@@ -108,6 +108,8 @@ export interface GuardRound {
   turn?(): 1 | -1 | null;
   /** his thumb does nothing now */
   readonly holds?: boolean;
+  /** its help line would be wrong this moment (S-1: "Run in!" while there is no way in): it waits till this is false (W8-PITCH-2) */
+  readonly helpWaits?: boolean;
 }
 export type GuardPart = 'waits' | 'walks' | 'opens' | 'plays' | 'seam' | 'end' | 'over';
 export type GuardEvent = { what: 'round'; i: number; how: 'set' | 'stays' | 'walks' | 'back' } | { what: 'begins' | 'got' | 'given' | 'won' | 'end' | 'wins' } | { what: 'miss'; x: number; cost: 'heart' | 'free' } | { what: 'moment'; name: string } | { what: 'word'; word: GuardWord };
@@ -201,7 +203,7 @@ export class Guardian {
   private helped(dt: number) {
     const A = GUARD.help.again, H = this.helps; if (this.idle < GUARD.away) H.t += dt;
     if (this.row.helpAgain && H.n > 0 && H.n < A.times && (this.tries - H.tries >= A.misses || H.t >= A.secs)) for (const w of this.row.words) if (w.when === 'help' && (w.round ?? this.i) === this.i) this.said.delete(w.text);
-    if (this.tries < GUARD.help.misses && this.stuck < GUARD.help.secs && !(this.row.helpAgain && H.n)) return;
+    if (this.tries < GUARD.help.misses && this.stuck < GUARD.help.secs && !(this.row.helpAgain && H.n)) return; if (this.round.helpWaits) return;
     const n = this.waiting.length; this.speak('help'); if (this.waiting.length > n) { H.n++; H.t = 0; H.tries = this.tries; }
   }
   /** each once, never two at a time, none that nobody can read */
