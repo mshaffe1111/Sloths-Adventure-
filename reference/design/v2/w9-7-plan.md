@@ -1,6 +1,6 @@
 # 9-7 VENT RIDING, the real level: the plan (ENG-STEPFOOT, Fri 12-25, for the lead)
 
-**Built whole in gray, Sat 12-26** (the page's switch, "The whole level"): 28 trees and three walks. What is laid is in `src/game/direct/bentTreeHarness.ts` (`lowerTrees`, `upperTrees`), what it measured in `reference/qa-reports/ENG-STEPFOOT/bent-tree/REPORT.md`. The tree numbers and the seconds below are the first plan's.
+**Built whole in gray, Sat 12-26** (the page's switch, "The whole level"): 29 trees (since 12-29) and three walks. What is laid is in `src/game/direct/bentTreeHarness.ts` (`lowerTrees`, `upperTrees`), what it measured in `reference/qa-reports/ENG-STEPFOOT/bent-tree/REPORT.md`. The tree numbers and the seconds below are the first plan's.
 
 **In one line:** up a sleeping mountain from tree to tree, one breath at a time. **The rule that never changes: how far it is bent is how far he flies.** Only WHEN to let go changes.
 
