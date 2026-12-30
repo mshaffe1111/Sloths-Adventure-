@@ -246,12 +246,10 @@ export class FlipPiece implements StagePiece {
     for (const q of r.out ? [...r.steps, r.foot, r.out] : [...r.steps, r.foot]) { b.x0 = Math.min(b.x0, q.x - side); b.x1 = Math.max(b.x1, q.x + side); b.y0 = Math.min(b.y0, q.y - air); b.y1 = Math.max(b.y1, q.y + 44); }
     // (on the boulder at the top he stands higher still)
     if (r === this.wall.row && this.wall.still) b.y0 = Math.min(b.y0, this.wall.y - air);
-    // (what hangs over him, waiting for his step, is in the picture whole. Sideways it hung off its top, or behind the progress card: that goes all but away for it, `mustSee`)
-    const hangs = r === this.wall.row ? this.wall.above : []; for (const q of hangs) b.y0 = Math.min(b.y0, r.steps[q.at].y - BOULDER.hangs - 2 * BOULDER.r - 8);
     if (r.show) { b.x1 = Math.max(b.x1, r.show.x + side); b.y0 = Math.min(b.y0, r.show.y - (wide ? 22 : 60)); }
     if (y !== Infinity) { b.y0 = Math.min(b.y0, y - 84); b.y1 = Math.max(b.y1, y + 40); b.x0 = Math.min(b.x0, host.player.x - side); b.x1 = Math.max(b.x1, host.player.x + side); }
     // (sideways the wall's height is the picture's: he is not to be tiny in it)
-    b.close = wide ? RISE.close : undefined; b.band = wide ? (hangs.length ? RISE.brow : RISE.band) : undefined;
+    b.close = wide ? RISE.close : undefined; b.band = wide ? RISE.band : undefined;
     // (upright the wall stands low in the picture: under it is only lava; the lead, 12-29)
     b.foot = wide ? undefined : RISE.foot;
     host.frame(b); host.focus(b);

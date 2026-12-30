@@ -8,13 +8,13 @@ import { hudGeo, hudMode, hudSafeRect } from '../components/hud/hudLayout.ts';
 import { setDifficulty } from './difficulty.ts';
 import { tower95 } from './direct/level95.ts';
 import { GameEngine } from './engine.ts';
-import { BOULDER, boulderNext, FLIP, type BoulderRun } from './flipStep.ts';
+import { BOULDER, boulderNext, FLIP, flipNext, type BoulderRun } from './flipStep.ts';
 import type { FlipPiece } from './pieces/flipPiece.ts';
 import { DT, RealPlay } from './realPlay.ts';
 
 type Box = { x0: number; y0: number; x1: number; y1: number };
 interface Eng { player: { x: number; y: number; hp: number; maxHp: number; vx: number; vy: number; grounded: boolean; invincibleTimer: number }; pieces: Array<{ kind: string }>; pieceHost: never; camera: { x: number; y: number; viewportWidth: number }; viewCssW: number; viewCssH: number; introT: number; lives: number; applyZoom(): void; updateCamera(): void; loseLife(r: string): void; down: unknown; callbacks: { onVictory(): void } }
-const PHONES = [[390, 844], [844, 390], [800, 360]] as const, SETS = ['normal', 'easy'] as const, NOTCH = 47, HUD_Y = 50;
+const PHONES = [[390, 844], [844, 390], [800, 360], [932, 430]] as const, SETS = ['normal', 'easy'] as const, NOTCH = 47, HUD_Y = 50;
 const open = (s: 'normal' | 'easy', W: number, H: number) => {
   setDifficulty(s); const r = new RealPlay('9-5', 1), e = r.e as unknown as Eng, f = e.pieces.find((q) => q.kind === 'flip') as unknown as FlipPiece, own = GameEngine.prototype as unknown as Pick<Eng, 'updateCamera' | 'loseLife'>;
   e.updateCamera = own.updateCamera.bind(e); Object.assign(e, { viewCssW: W, viewCssH: H, introT: 99 }); e.applyZoom();
@@ -74,7 +74,7 @@ for (const s of SETS) for (const [W, H] of PHONES.slice(0, 2)) test(`${s}, ${W} 
       const seen = () => { assert.ok(w.it && w.it.phase === 'sits' && w.it.at === to, `wall ${k + 1}, with ${hp - 1} left: who took it is gone`); assert.deepEqual(p.hidden(w.it.x, w.it.y), [], `wall ${k + 1}`); }; seen();
       if (hp === 1) { let n = 0; while (e.down && n < 90) { r.frame({}); if (e.down) { n++; seen(); assert.ok(Math.hypot(e.player.x - w.it!.x, e.player.y - w.it!.y) < FLIP.w, 'and he under it'); } } assert.ok(n > 15, `${n} frames of it`); assert.equal(e.lives, lives - 1); last++; }
       else { for (let i = 0; i < 24; i++) { r.frame({}); seen(); } for (let i = 0; i < 30; i++) r.frame({}); more++; }
-      assert.ok(f.wall.still && f.wall.at === f.wall.row.start, 'and he stands at its foot again'); done = true; throw new Error('seen');
+      assert.ok(f.wall.still && f.wall.at === f.wall.row.start, 'and he stands at its foot again'); { const v = f.wall, S0 = v.place(v.row.start!), S1 = v.place(flipNext(v.row, v.row.start!).find((i) => i >= 0)!); v.flick(S1.x - S0.x, S1.y - S0.y); assert.ok(v.hop, 'and a flick goes'); } done = true; throw new Error('seen');
     }); } catch (x) { if ((x as Error).message !== 'seen') throw x; }
     assert.ok(done);
   }
