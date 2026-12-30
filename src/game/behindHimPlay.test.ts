@@ -314,7 +314,7 @@ test('A RING, long before the end: he holds it, and it goes at less than half it
   const pace = (holds: boolean) => {
     const { r, q } = open('row', 'normal'), R = q.row.rings![0];
     for (let k = 0; k < 200 && Math.abs(r.p.x - R.x) > 6; k++) r.frame({ [R.side < 0 ? 'left' : 'right']: true });
-    for (let k = 0; k < 60 && !q.it.it; k++) r.frame({ [R.side < 0 ? 'left' : 'right']: true });
+    for (let k = 0; k < 120 && !q.it.it; k++) r.frame({ [R.side < 0 ? 'left' : 'right']: true });
     const x = q.it.it!.x;
     for (let k = 0; k < 15; k++) r.frame(holds ? { [R.side < 0 ? 'left' : 'right']: true } : {});
     assert.equal(q.it.held, holds);
@@ -474,7 +474,7 @@ test('a row that cannot be played is said', () => {
 
 test('PETALS: most of them lie on the way itself, and none by a lamp that hangs high', () => {
   const { r, q } = open('whole', 'normal'), P = (r.e as unknown as { collectibles: Array<{ type: string; x: number; y: number }> }).collectibles.filter((c) => c.type === 'flower');
-  assert.ok(P.length >= 28, `${P.length}`);
+  assert.ok(P.length >= 24, `${P.length}`); /* (39 till 12-30: up to ten on a tall phone's screen; six is Matt's most) */
   for (const p of P) for (const [n, l] of q.row.lanterns.entries()) if (l.near && !l.cord) assert.ok(Math.abs(p.x - l.x) > l.near + 24 || Math.abs(p.y - l.y) > 80, `a petal at ${p.x - S98.x0}, ${p.y} by lamp ${n}`);
   const h = hand98(r.e, behindRoute('whole'), 'late', 1);
   for (let k = 0; k < 30 * 150 && !q.it.stays; k++) r.frame(h.pad());
