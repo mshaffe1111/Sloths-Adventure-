@@ -2960,6 +2960,8 @@ export class GameEngine {
     }
     // (the carrier's sideways speed this step: a log that wrapped from one end of its river to the other carried nothing, as above)
     this.carryVx = under && !under.moves && !under.relaid && underX !== undefined && dt > 0 && Math.abs(under.x - underX) <= under.width * 2 ? (under.x - underX) / dt : 0;
+    // (World 5's tray on a rail runs later in the step: what it carried him by in the last one)
+    if (!this.carryVx && p.grounded && this.w5?.railVx) this.carryVx = this.w5.railVx;
     // (a pickup riding a carrier goes where it went this step: a petal on a log, ridePickups.ts)
     this.riders = ridersOf(this.collectibles, this.platforms, this.riders);
     if (this.riders.list.length) stepRiders(this.riders);

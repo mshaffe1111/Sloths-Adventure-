@@ -13,6 +13,7 @@ import { RealPlay } from './realPlay.ts';
 import { RIDE } from './ride.ts';
 import { driftCycle, driftX, LOG_DROP, LOG_HEIGHT, type DriftInfo } from './river.ts';
 import type { Platform } from './types.ts';
+import { TROLLEY, type Trolley, type TrolleyState } from './w5Kit.ts';
 
 const BANK = 580;
 const bank = (id: number, x: number, w: number): Platform => ({ id, x, y: BANK, width: w, height: 90, type: 'solid', style: 'log' });
@@ -63,4 +64,28 @@ test('still ground carries nothing: the same hop off a bank lands where it took 
   for (let i = 0; i < 4; i++) sim.frame({ jump: true });
   for (let i = 0; i < 60 && !sim.p.grounded; i++) sim.frame({});
   assert.ok(Math.abs(sim.p.x - x0) <= 2, `moved ${(sim.p.x - x0).toFixed(1)} px`);
+});
+
+/** World 5's trolleys, met where the levels lay them (5-1's and 5-7's on the ground, 5-6's on a rail over the water): stood at `at` px of its tray, so many hops straight up; is he on it, and how far from where he stood */
+function hopOnTray(id: string, n: number, at: number, hops: number): { on: boolean; off: number; ran: number; speeds: number[] } {
+  const sim = new RealPlay(id, 1), v = () => (sim.e as unknown as { w5: { trolleyView: ReadonlyArray<{ tr: Trolley; st: TrolleyState }> } }).w5.trolleyView[n], tr = v().tr, top = tr.y - TROLLEY.h;
+  sim.stand(tr.x0 - 60, tr.y); for (let f = 0; f < 420 && v().st.phase === 'home'; f++) sim.frame({});
+  if (tr.rail) { sim.stand(tr.rail.x0 - 40, tr.y); sim.frame({}); }
+  sim.stand(v().st.x + at, top); for (let f = 0; f < 300 && (tr.rail ? v().st.x < tr.rail.x0 + 60 : f < 45); f++) sim.frame({});
+  const here = () => sim.p.grounded && Math.abs(sim.p.y - top) < 20; assert.ok(here(), `${id}: he stands on it`);
+  const from = sim.p.x - v().st.x, x0 = v().st.x, speeds: number[] = []; let on = true;
+  for (let h = 0; h < hops && on; h++) {
+    for (let f = 0; f < 40; f++) { const x = v().st.x; sim.frame({ press: f === 0, jump: f < 9 }); if (f > 2 && f < 12) speeds.push(Math.round((v().st.x - x) * 30)); if (f > 4 && (sim.p.grounded || sim.p.y > tr.y + 30)) break; }
+    on = here(); for (let f = 0; f < 3 && on; f++) sim.frame({});
+  }
+  return { on, off: sim.p.x - v().st.x - from, ran: v().st.x - x0, speeds };
+}
+test("5-6's trays on their rails keep the rule too: hop after hop he comes down on the tray, wherever he stands on it; planted: with RIDE.keep at 0 the second hop is in the water", () => {
+  for (const n of [0, 1]) {
+    for (const at of [10, 45, 85]) for (const hops of [1, 5]) { const r = hopOnTray('5-6', n, at, hops); assert.ok(r.on && Math.abs(r.off) <= 4 * hops, `ride ${n + 1}, from ${at}, ${hops}: ${r.on ? 'on it' : 'off'}, ${r.off.toFixed(0)} px`); assert.ok(r.ran > 40 * hops, `it runs on under him: ${r.ran.toFixed(0)}`); }
+    (RIDE.keep as { x: number }).x = 0; try { assert.ok(!hopOnTray('5-6', n, 45, 2).on); } finally { (RIDE.keep as { x: number }).x = 1; }
+  }
+});
+test('a plain trolley waits while he is in the air: he comes down to the pixel where he stood, and takes no speed along', () => {
+  for (const [id, m] of [['5-1', 4], ['5-7', 2]] as const) for (let n = 0; n < m; n++) for (const at of [10, 45, 85]) { const r = hopOnTray(id, n, at, 3); assert.ok(r.on && Math.abs(r.off) < 0.01, `${id}, ${n + 1}, from ${at}: ${r.on}, ${r.off}`); assert.ok(r.speeds.every((q) => q === 0), 'it waits'); }
 });
