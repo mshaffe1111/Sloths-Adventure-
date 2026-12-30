@@ -158,11 +158,20 @@ export function paceFaultsOf(runs: readonly Pace[], setting: 'normal' | 'easy'):
   const t = runs.map((q) => q.time).sort((a, b) => a - b), n = t.length, mid = (t[(n - 1) >> 1] + t[n >> 1]) / 2, k = Math.max(1, Math.round(n / 4)), fast = t.slice(0, k).reduce((a, b) => a + b, 0) / k;
   return [...(mid < PACE.least ? [`${mid.toFixed(1)} s for a quick player, the middle of ${n} runs: ${PACE.least} or more`] : []), ...(fast < PACE.least ? [`${fast.toFixed(1)} s for the fastest quarter of ${n} runs: ${PACE.least} or more`] : []), ...other];
 }
+/**
+ * A REST THAT IS MEANT (the lead's word, 2:25 PM 12-30). STAGE-RULES, "Dead time": "No quiet stretch over about 4 s (deliberate rest before a set piece aside)"; the test knew only the first half of that rule. One row, by the
+ * level, its two x's and the most it may last (s), with its reason: the stretch lies whole between the x's and is no longer than that, or it is red like any other. It still counts for the share of a level that may be quiet.
+ * No level gets a row without the lead's word (handMadePace.test.ts asks for exactly these)
+ */
+export interface Rest { x0: number; x1: number; s: number; why: string }
+export const RESTS: Readonly<Record<string, Rest>> = {
+  '9-9': { x0: 14590, x1: 16120, s: 6, why: 'from the last of the three holes, the hardest gate of the level, through the room of the one who lives there (a twig under a glass, a table laid for two, the sock that gets down and comes along) to the page under the door: the quiet before the knock' },
+};
 /** what is wrong, in words */
-export function paceFaults(q: Pace, setting: 'normal' | 'easy', /** a guardian, by its kind: none of them was ever held to two minutes, a fight is as long as it is and is not padded (the lead, 12-24). Nothing to do for 4 s is as bad there as anywhere */ guardian = false): string[] {
+export function paceFaults(q: Pace, setting: 'normal' | 'easy', /** a guardian, by its kind: none of them was ever held to two minutes, a fight is as long as it is and is not padded (the lead, 12-24). Nothing to do for 4 s is as bad there as anywhere */ guardian = false, /** a rest that is meant (RESTS) */ rest?: Rest): string[] {
   if (q.end !== 'shrine' || q.rescues) return [`the quick player's run ends ${q.end}${q.rescues ? `, lifted on ${q.rescues} times` : ''}: nothing can be read off it`];
   const idle = q.quiet.reduce((a, k) => a + (k.s > PACE.gap[setting] ? k.s : 0), 0);
-  return [...(q.time < PACE.least && !guardian ? [`${q.time.toFixed(0)} s for a quick player: ${PACE.least} or more`] : []), ...q.quiet.filter((k) => k.s > PACE.quiet).map((k) => `nothing to do for ${k.s} s, from x ${k.x0} to ${k.x1} at y ${k.y} (${k.t0} s in): ${PACE.quiet} at the most`),
+  return [...(q.time < PACE.least && !guardian ? [`${q.time.toFixed(0)} s for a quick player: ${PACE.least} or more`] : []), ...q.quiet.filter((k) => k.s > PACE.quiet && !(rest && k.x0 >= rest.x0 && k.x1 <= rest.x1 && k.s <= rest.s)).map((k) => `nothing to do for ${k.s} s, from x ${k.x0} to ${k.x1} at y ${k.y} (${k.t0} s in): ${PACE.quiet} at the most`),
     ...(idle > PACE.share * q.time ? [`${idle.toFixed(0)} of its ${q.time.toFixed(0)} s with nothing to do: a fifth at the most`] : [])];
 }
 
@@ -174,7 +183,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(`${arg('--stage')} ${s}: ${runs.map((q) => q.time.toFixed(1)).join(' ')} s\n  ${bad.length ? `RED: ${bad.join('\n       ')}` : 'whole'}`);
   }
   else for (const s of (arg('--setting') ? [arg('--setting')] : ['normal', 'easy']) as Array<'normal' | 'easy'>) {
-    const q = paceOf(arg('--stage')!, s, Number(arg('--seed') ?? 1)), bad = paceFaults(q, s, generateAllLevels().find((l) => l.id === arg('--stage'))?.objectiveType === 'boss_lair');
+    const q = paceOf(arg('--stage')!, s, Number(arg('--seed') ?? 1)), bad = paceFaults(q, s, generateAllLevels().find((l) => l.id === arg('--stage'))?.objectiveType === 'boss_lair', RESTS[arg('--stage')!]);
     console.log(`${arg('--stage')} ${s}: ${q.end}, ${q.time.toFixed(0)} s, lifted on ${q.rescues}x; quiet: ${q.quiet.slice(0, 5).map((k) => `${k.s} s at x ${k.x0}-${k.x1}`).join(', ')}\n  ${bad.length ? `RED: ${bad.join('\n       ')}` : 'whole'}`);
   }
 }

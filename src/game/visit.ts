@@ -51,6 +51,8 @@ export class Visit {
   private butts = 0;
   /** a breath, and he knocks by himself (s left), or -1 */
   auto = -1;
+  /** when he last got the page (s of its own clock) */
+  took = -9;
   /** since he stands before the door and does nothing (s); what has been said */
   private stood = 0; private had: boolean | null = null;
   private readonly told = new Set<'gives' | 'now'>();
@@ -79,7 +81,7 @@ export class Visit {
     if (this.page === 'out') { const u = Math.min(1, this.pageT / V.slides); this.pageX = D - 12 - (V.lies - 12) * (1 - (1 - u) * (1 - u)); if (u >= 1) this.page = 'lies'; }
     const d = Math.abs(him.x - this.pageX);
     if (d > V.away) this.free = true;
-    if (this.page === 'lies' && this.free && here && d < V.takes) { this.page = 'held'; out.push('takes'); }
+    if (this.page === 'lies' && this.free && here && d < V.takes) { this.page = 'held'; this.took = this.t; out.push('takes'); }
     if (this.page === 'in') this.pageX = Math.min(D + 30, this.pageX + 260 * dt);
     // A BREATH, AND HE KNOCKS (he has gone up to it meanwhile: pieces/visitPiece.ts)
     if (this.auto >= 0) { if (!this.near(him)) this.auto = -1; else if ((this.auto -= dt) < 0) { if (D - him.x > V.knocks + 16) this.auto = 0; else { this.auto = -1; this.knocked = 0; this.count.knocks++; out.push('knocks'); } } }
@@ -100,7 +102,7 @@ export class Visit {
     this.waits = empty ? this.waits + dt : 0;
     G.looks = Math.max(0, G.looks - dt);
     // (it asks: up to the door beside him, a soft bump, and it looks at him)
-    const asks = this.waits > V.asks && (this.waits - V.asks) % V.again < 1.1, goal = asks && !this.butts ? D - 24 : him.x - V.behind * (him.x > G.x ? 1 : -1), far = goal - G.x;
+    const asks = this.waits > V.asks && (this.waits - V.asks) % V.again < 1.1, /* (before the door always on his near side: on the far one it stood in the wall, 45 s out of sight; SCOUT-W7) */ goal = asks && !this.butts ? D - 24 : him.x - V.behind * (him.x > G.x || D - him.x < 200 ? 1 : -1), far = goal - G.x;
     if (!asks) this.butts = 0;
     if (G.up > 0 || G.v > 0) { G.v -= V.g * dt; G.up = Math.max(0, G.up + G.v * dt); if (Math.abs(far) > 6) G.x += Math.sign(far) * Math.min(Math.abs(far), V.runs * dt); if (G.up <= 0) G.v = 0; }
     else if (Math.abs(far) > (asks && !this.butts ? 6 : 26)) { G.face = far > 0 ? 1 : -1; G.v = V.hop; out.push('hops'); }

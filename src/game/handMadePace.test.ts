@@ -18,7 +18,7 @@ import { generateAllLevels } from './worldsData.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { withFixtureConfig } from './realPlay.ts';
 import { TIDE_TOYS } from './direct/tideHarness.ts';
-import { PACE, paceFaults, paceFaultsOf, paceOf, quietOf, RUNS, timeOf, Watch, watched, type Pace } from '../../tools/inspect/wayPace.ts';
+import { RESTS, PACE, paceFaults, paceFaultsOf, paceOf, quietOf, RUNS, timeOf, Watch, watched, type Pace } from '../../tools/inspect/wayPace.ts';
 import { RIDDLE_QUICK, RIDDLES } from '../../tools/inspect/riddles.ts';
 import { WAY_HANDS } from '../../tools/inspect/wayHands.ts';
 
@@ -39,7 +39,13 @@ test('planted: riddles: one typical run under two minutes is red, and one that n
 for (const l of MINE) for (const s of SETTINGS) test(`${l.id} ${s}: ${guardian(l) ? 'a guardian, as long as it is' : l.id in RIDDLES ? 'a level of riddles, its two minutes asked above' : 'two minutes or more for the quick player'}, and never over 4 s with nothing to do`, () => {
   // (from World 7 on a level a bot plays is read over several seeds: no single lucky one decides, the lead 12-24)
   if (l.worldIndex >= 7 && !WAY_HANDS[l.id] && !guardian(l)) assert.deepEqual(paceFaultsOf(Array.from({ length: RUNS }, (_, k) => paceOf(l.id, s, k + 1)), s), []);
-  else assert.deepEqual(paceFaults(paceOf(l.id, s), s, guardian(l) || l.id in RIDDLES), []);
+  else assert.deepEqual(paceFaults(paceOf(l.id, s), s, guardian(l) || l.id in RIDDLES, RESTS[l.id]), []);
+});
+test('A REST THAT IS MEANT, one row by the lead\'s word: it spares that one stretch, between its two x\'s and no longer than it says; a longer one, one that begins before it or goes on after it, any other in the same level, and a second row are red', () => {
+  assert.deepEqual(Object.entries(RESTS).map(([id, r]) => [id, r.x0, r.x1, r.s]), [['9-9', 14590, 16120, 6]], 'no level gets a row without the lead\'s word'); const r = RESTS['9-9']; assert.ok(r.why.length > 60, 'the row says why');
+  const f = (x0: number, x1: number, s: number, rest = true) => paceFaults({ bot: 'x', end: 'shrine', rescues: 0, time: 130, quiet: [{ x0, x1, y: 0, t0: 1, s }] }, 'normal', false, rest ? r : undefined).length;
+  assert.deepEqual([f(14594, 16113, 5.8), f(14594, 16113, 6)], [0, 0]); assert.deepEqual([f(14594, 16113, 6.1), f(14500, 16113, 5.8), f(14594, 16200, 5.8), f(7694, 8950, 5.2), f(14594, 16113, 5.8, false)], [1, 1, 1, 1, 1]);
+  assert.equal(PACE.quiet, 4);
 });
 
 test('planted: several runs: one lucky long one saves nothing, one short one alone costs nothing, and an empty stretch in any of them is named', () => {
