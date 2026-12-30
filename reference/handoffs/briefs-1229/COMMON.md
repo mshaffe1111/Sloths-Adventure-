@@ -23,5 +23,8 @@ Read the clock with `date` (New York time). Say CHECKED or NOT CHECKED for every
 8. **Joins.** Each hook of yours in a shared file has one test that turns red when that line is dead.
 9. **World 9:** whoever he grows fond of, the level answers, without a word; never a thing he can lose.
 10. Nothing gray or with stand-ins goes on Matt's pages without the lead's word. No drawn thumbs, rings or arrows. Dot: 8 words at most.
+11. **Sent is not heard** (9-9, 12-30). A hint sent as a tip is dropped on Normal, though a test sees it go out. Prove every hint on the screen of the real game, on Normal.
+12. **No hidden help** (9-5, 12-30). A time that changes with each loss reads as chance. The same thing always holds the same time, warns 1.0 s before, and help is something he can see.
+13. **The real game, not only the toy page** (9-7, 12-30: the page alone drew the words that teach the pull).
 
 **To the lead:** the hash, what is CHECKED, what is open, your time for the next step. Short. A hash is "for playing" only when its own tests are green.

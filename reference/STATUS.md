@@ -25,6 +25,15 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**2:46 PM, Wed 12-30, lane look.**
+- **0.10.30:** run 52804814550 still 20 of 20 queued. PUBLISHING needs GitHub too (website and APK), so nothing goes live while it stands. REL-52's own list: 629 of 1,501, 0 red, through about 7 PM. ONE OR TWO releases: decided by which is ready when GitHub comes back; 0.10.30 is not held back.
+- **THE JOIN (0.10.31), ENG-W5H:** 8e1bfb9bec5dafb5acc922ed4037cb5323f9fbef: 9-5 new (2.2 s always, 1.0 s of shiver, first free), 9-6 4294f3d5f2, 9-7 816db29db4, 9-9 b7a42592a4, book a59cb6dbcb. OPEN: toy pages do not build (vite.testlink.config.ts broken in the join); ENG-W9HEAT's ground cure 7c90fc19641c22533defec2181194e0cba75f7e4 goes on top (REL-52's cold read found the hole); are 9-5's hints HEARD on Normal; REL-52 measures engine.ts's camera on 9-2, 9-3, 9-4; the start screen's error (5-M's list) opened once more on the built game.
+- **THE FULL LIST IN EIGHT PARTS:** reference/handoffs/briefs-1230/SPLIT.md + split8.py (REL-52; fingerprint checked). Once my plays and DIRECT-62 say yes: 1 ENG-STEPFOOT, 2 ENG-W9HEAT, 3 ENG-W6A, 4 ENG-W6MUD, 5 ENG-W5T, 6 DIRECT-61, 7 ENG-W5JOIN, 8 ENG-W5H. About 40 minutes.
+- **Creature book:** 51 creatures; six World 9 cards made; Matt has all 34 stories, no answer yet.
+- **9-10 Drake:** PLAYED 5633571ec8d77a67723539030579d5c93ba635f7: IN as a fight, uneven (upright 0 hearts lost, sideways 4): evened, then into the real 9-10, about 6 PM.
+- **Ending cards:** all seven done, ea83d454bd8831978b9b05ebc740b79186fbea73, in ENG-W6HERD's 957c74e800. **3-10:** five reds cured, all checks again, about 3:35 PM.
+- **Release after next:** ef0ca0f37717cf2898d2e7f8a2242333c6bc29e7 (Flicker heard in 10-3 and 10-6, World 7's line to the narrator).
+
 **2:18 PM, Wed 12-30, lane look.**
 - **0.10.30:** GitHub's run 52804814550 still queued, 20 of 20. REL-52's own list goes on.
 - **9-5:** bcb113026fe0a9d8359e9f4204225caa5e33109b. My hands: child 179 s/1 heart, 186 s/2, late 166 s/1. DIRECT-62 in the real game: NO, ten hearts: slabs let go under a standing Pokey with no warning. ORDERED: 1 s of shiver, the same time every time, Dot once, the first one free, walls 4, 7 and 8. This one decides whether tonight holds.
