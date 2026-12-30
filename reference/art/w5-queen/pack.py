@@ -7,23 +7,17 @@ def add(n,b,at,k,u=U,wide=1):
     PARTS[n]=(q[y0:y1,x0:x1],at[0]*k*wide-x0/D,at[1]*k-y0/D)
 def wear(b,rim=0,ink=0): return b
 add('head',HEAD,(40,38),K); add('dome',ABD,(50,24),1.75); add('legA',LEG_A,(62,45),1.5); add('legB',LEG_B,(91,42),1.42)
-HAND=piece('wave',[(186,36),(180,28),(183,8),(188,3),(206,-2),(220,2),(220,24),(208,31),(198,40)]); add('hand',HAND,(191,33),1.18)
-# the General's iron round her neck: thin, dull, a stud here and there (the lead, 12-29)
-def ring(w,h,t,Z=8):
-    y,x=np.mgrid[0:int((h+8)*Z),0:int((w+8)*Z)].astype(np.float32)/Z; cx,cy=w/2+4,h/2+4; g=np.hypot((x-cx)/(w/2),(y-cy)/(h/2)); d=t/2-np.abs(g-1+t/2/min(w,h)*2)*min(w,h)/2; aa=lambda v:np.clip(v*Z+.5,0,1); a=np.arctan2((y-cy)/(h/2),(x-cx)/(w/2)); b=np.zeros(x.shape+(4,),np.float32)
-    b=over(b,(30,26,34),aa(d+1.3)); sh=.62+.38*np.clip(-np.sin(a)*.8+(.5-g+1)*2,-.6,1); c=np.array((112,110,124),np.float32)*sh[...,None]; m=aa(d)[...,None]; b=np.dstack([c*m,m*255])+b*(1-m)
-    for i in range(14):
-        q=i*2*np.pi/14+.22; px,py=cx+np.cos(q)*(w/2-t*.42),cy+np.sin(q)*(h/2-t*.42); e=1.7-np.hypot(x-px,y-py); b=over(b,(36,32,40),aa(e+.7)); b=over(b,(150,148,160),aa(e)); b=over(b,(206,204,214),aa(.6-np.hypot(x-px+.5,y-py+.5)))
-    return b,(cx,cy)
-b,c=ring(146,112,7); add('collar',b,c,1,8)
+from coat import coat
+HAND=coat(piece('wave',[(186,36),(180,28),(183,8),(188,3),(206,-2),(220,2),(220,24),(208,31),(198,40)]),lambda x,y:((x-190)*1.,-(y-36)*1.),n=30,long=2.6,wide=.3,seed=12,blur=.7,ink=.9,calm=lambda x,y:.6); add('hand',HAND,(191,33),1.18)
+# her throat and the General's iron on it: the cat's band, once for all who wear it (the lead, 12-30: one General, one collar; coat.py)
+from coat import neck
+b,c=neck(None); add('collar',b,c,1,8)
 add('cup',CUP,(61,80),46/122,1); q=CUP.copy(); blue=np.clip((q[...,2]-q[...,0])/40,0,1)[...,None]; q[...,:3]=q[...,:3]*(1-blue)+q[...,[2,1,0]]*np.array((1.1,.42,.42))*blue
 Y=np.mgrid[0:82,0:122][0]; band=((Y>26)&(Y<44))[...,None]*(q[...,3:]/255)*np.clip((q[...,:3].min(-1,keepdims=True)-150)/50,0,1); q[...,:3]=q[...,:3]*(1-.72*band)+np.array((214,66,70),np.float32)*.72*band; add('quick',np.clip(q,0,255),(61,80),43/122,1,.86)
 MUGP=P(1832,1535,146,110); add('great',MUGP,(73,107),64/146,1)
 add('pot',POT,(89,70),50/178,1)
 add('armchair',ARMCHAIR,(109,232),88/218,1); f=ARMCHAIR.copy(); yy,xx=np.mgrid[0:236,0:218]; m=np.clip((yy-(150-.0*xx))/5,0,1)[...,None]; add('armchairFront',f*m,(109,232),88/218,1)
-tc=tall_chair(); hh,ww=tc.shape[:2]
-for X0_,X1_ in((.795,.835),(.475,.5)): # (its hind feet, lost in the painting's mist)
-    q=poly((hh*4,ww*4),[(ww*(X0_-.05),hh*.86),(ww*(X0_+.045),hh*.86),(ww*(X1_+.035),hh*.985),(ww*(X1_-.02),hh*.99)],4); q=cv2.resize(q,(ww,hh),interpolation=cv2.INTER_AREA)/255.; tc=over(tc,(48,40,46),cv2.dilate(q,np.ones((5,5)))*(np.mgrid[0:hh,0:ww][0]>hh*.86)); tc=over(tc,(104,92,98),q)
+tc=tall_chair()
 add('tall',tc,(tc.shape[1]*.42,tc.shape[0]-3),86/tc.shape[1],1)
 # her tables: World 5's own round board, its lace at both ends, its bare rim between
 TT=pm(load('w5tree/w5-tabletop.webp')); add('lace',TT[:186],(224,16),90/448,1,1.0)

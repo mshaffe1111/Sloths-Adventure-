@@ -15,7 +15,14 @@ def tall_chair():
     may=[(150,60),(170,22),(208,14),(262,18),(298,56),(316,110),(316,300),(300,430),(318,606),(262,606),(250,500),(110,520),(70,590),(70,606),(16,606),(16,400),(60,370),(122,370),(130,200),(130,90)]
     sure=[(176,70),(214,50),(262,66),(284,120),(280,250),(268,400),(240,420),(60,420),(40,404),(130,386),(150,300),(150,130)]
     cv2.fillPoly(m,[np.int32(may)],cv2.GC_PR_FGD); cv2.fillPoly(m,[np.int32(sure)],cv2.GC_FGD); cv2.grabCut(im,m,None,np.zeros((1,65)),np.zeros((1,65)),6,cv2.GC_INIT_WITH_MASK)
-    k=((m==1)|(m==3)).astype(np.uint8); k=cv2.morphologyEx(k,cv2.MORPH_OPEN,np.ones((3,3),np.uint8)); n,lb,st,_=cv2.connectedComponentsWithStats(k); k=(lb==1+int(np.argmax(st[1:,4]))).astype(np.uint8)*255; k=cv2.erode(k,np.ones((3,3),np.uint8)); a[...,3]=cv2.GaussianBlur(k,(0,0),1); yy,xx=np.where(k>0); return pm(a[yy.min():yy.max()+1,xx.min():xx.max()+1])
+    k=((m==1)|(m==3)).astype(np.uint8); k=cv2.morphologyEx(k,cv2.MORPH_OPEN,np.ones((3,3),np.uint8)); n,lb,st,_=cv2.connectedComponentsWithStats(k); k=(lb==1+int(np.argmax(st[1:,4]))).astype(np.uint8)*255; k=cv2.erode(k,np.ones((3,3),np.uint8)); a[...,3]=cv2.GaussianBlur(k,(0,0),1); yy,xx=np.where(k>0); a=a[yy.min():yy.max()+1,xx.min():xx.max()+1]
+    # (ART-W6, 12-30: her tablecloth's lace, the table's foot and scraps of the garden go from it; one leg was painted whole, and it lends itself to the others, whose feet were lost in the mist)
+    k=1/2.107; q=lambda *p: poly(a.shape,[(x*k,y*k) for x,y in p])/255.; own=q((20,862),(90,870),(84,905),(78,940),(82,1000),(78,1060),(60,1100),(-4,1100),(-4,1040),(40,1040),(40,985),(16,930),(10,890)); leg=a.copy(); leg[...,3]*=own
+    for z in (q((225,560),(277,560),(262,690),(258,728),(225,728)),q((-6,915),(21,915),(21,975),(-6,975)),q((83,896),(205,920),(205,990),(81,990)),q((527,690),(550,690),(550,800),(524,815)),q((318,70),(338,98),(332,124),(318,112)),q((232,917),(275,921),(520,868),(560,860),(560,1110),(232,1110))): a[...,3]*=1-z
+    a=np.pad(a,((0,24),(0,0),(0,0))); leg=pm(np.pad(leg,((0,24),(0,0),(0,0)))); a=pm(a); top=np.array((52,866))*k; o=np.zeros_like(a)
+    for (x,y),wide,tall,dim in (((332,890),-.72,.80,.62),((482,846),-1.0,.97,.9),((272,906),.95,1.04,1.0)): # (the far one, the right one, the near corner)
+        M=np.float32([[wide,0,x*k-wide*top[0]],[0,tall,y*k-tall*top[1]]]); l=np.clip(cv2.warpAffine(leg,M,(a.shape[1],a.shape[0]),flags=cv2.INTER_CUBIC),0,255); l[...,:3]*=dim; o=l+o*(1-l[...,3:]/255)
+    return np.clip(a+o*(1-a[...,3:]/255),0,255).astype(np.float32)
 class Scene(Page):
     def __init__(s,x0,y0,w,h,Z): super().__init__(int(w),int(h),Z); s.x0,s.y0=x0,y0
     def lay(s,b,at,to,*a,**k): super().lay(b,at,(to[0]-s.x0,to[1]-s.y0),*a,**k)
