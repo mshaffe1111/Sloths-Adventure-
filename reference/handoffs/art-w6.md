@@ -13,7 +13,8 @@ Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper a
 - **Old skies cured, `reference/art/w9-night/`:** w9night-far `b9a9cfaad5702ac894107fafe3e988d61a449a1d` (sent to REL-52 for the release of 12-30), w9-far `915ca02f3e4cc77e6aa5f166daab8cc5bb509fb5` (on 570ba05d3f, no hurry).
 - **3-10, the cat's collar (1:59 PM):** `0ec04c54d45ce931ac4a0c757aea8c8ccdaf6fe5` on ENG-W6HERD's 2e15e14ba2 (lightCatArt.ts only: a neck, the ring round it under his head, table WORN per pose, his fur over its edge). 73 tests 0 red, draw check PASS, built page both ways up; not played start to end. Pictures reference/art/w3-cat-collar/. For bosses: guardiansfree.webp.
 - **The ending's card of the cat (2:11 PM):** `05da180e7390cd3ea78ea66e31a043360b06fc65` on ENG-W6HERD's 0c100042db (cat; and Pokey's face, which he had not; without it 91aa93f34a). Maker `reference/art/w3-cat-card/`.
-- **Waits for the lead's word:** the Golem's card (`stone-golem.webp`): old cat twice, wrong guardians, five trolls. Proposed: the ruins and the Golem stay, ours from guardiansfree.webp and the new cat; first look through the other 14 cards.
+- **The Golem's card (2:20 PM):** `125bebd40745fe81447193cdd2757687e694b2fe` on 55f250b7e4 (holds the cat's card too). Maker `reference/art/ending-cards/council.py`; the ground is the story's own plate `ruins`. Goes in the release after World 9's end.
+- **Waits for the lead's word:** five more ending cards show a wrong figure (`reference/art/ending-cards/sheet.png`): squirrels (a human girl), flicker (a fairy), pell (a human baby), magma-drake (old, headless), crocus-rex (no crown, riders). Paint none before it. guardiansfree.webp is mostly the OLD set: do not use it unchecked.
 - **Paid for:** never delete a tree before its tests have ended (twice now: g97, g99n); look with `pgrep -fa <tree>` first. A list is only through when "# tests" stands there.
 
 ## 9-6 and 9-7 in paint (Tue 12-29, 11:46 AM ET)
