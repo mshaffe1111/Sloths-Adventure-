@@ -13,6 +13,8 @@ import { comesHome, deadEnds, GONE, HAND, IN, placeOf, settled, wayOut, type Hoa
 
 export type ThingKind = 'lid' | 'stick' | 'sock';
 export interface HoardRow {
+  /** what stands or hangs at the wall behind it all and tells of him, each once in the level (hoardPaint.ts); nothing to do with it */
+  his?: ReadonlyArray<{ n: 'bed' | 'cooled' | 'drawing'; x: number; y: number }>;
   things: ReadonlyArray<{ kind: ThingKind; x: number; floor: number; /** it is in this shape as he comes (x and floor are the shape's); lost, it is there again */ in?: number }>;
   /** `catches`: its thing, let go over a shaft so near it (px), falls into it by itself */
   shapes: ReadonlyArray<{ kind: ThingKind; x: number; floor: number; catches?: number }>;
