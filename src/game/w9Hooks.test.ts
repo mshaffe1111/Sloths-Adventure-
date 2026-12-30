@@ -145,7 +145,7 @@ test("World 9's drawing hooks are code, not comment: the sky's soft light, its v
     './scenery.ts': [/const soft = softLight\(\); if \(soft\) return soft;/, /part === "far" && vh > vw \? uprightFar\(\) : null/, /yo \* 0\.3 \+ sunkBy\("far"\) \* vh/, /yo \* 0\.8 \+ sunkBy\("mid"\) \* vh/, /yo \+ sunkBy\("near"\) \* vh/, /if \(!hour \|\| hour\.deep \|\| y >=/, /hour\.deep \?\? hour\.gray\[2\]/],
     './paintedBackdrops.ts': [/if \(!own && REST_OF\[stem\]\) return urlFor\(REST_OF\[stem\], part\);/],
     './protoArt.ts': [/if \(openRock\(\) && !slim\) \{/, /if \(openRock\(\) && !slim && p\.height >= HANGS && open\.left && open\.right\) \{/, /openRock\(\) && !open\.bare \? \{ left: !!open\.left, right: !!open\.right \}/, /for \(const q of outline\.sides\) drawHangSide\(ctx, w, q\);/, /if \(outline\.stone\) inkColumns\(ctx, outline\.stone\);/],
-    './terrain.ts': [/if \(isBarren\(px, p\.y\)\) return;/], './groundPaint.ts': [/const cut = dry\.length > 0 \|\| !!ends\?\.left \|\| !!ends\?\.right;/, /const whole = w !== 9 \|\| warmSide\(\) \|\| !openRock\(\);/],
+    './terrain.ts': [/if \(isBarren\(px, p\.y\)\) return;/], './groundPaint.ts': [/const cut = dry\.length > 0 \|\| !!ends\?\.left \|\| !!ends\?\.right;/, /if \(w === 9\) warmSide\(\);/, /return groundSheetIn\(w\);/, /ready\.has\(w\) && \(w !== 9 \|\| !openRock\(\) \|\| sideIn \|\| sideLost > 1\)/],
     './envKit.ts': [/\(name === "steamvent" \|\| name === "obsidian"\) && ground/],
   };
   for (const [f, all] of Object.entries(WANT)) { const c = code(f); for (const re of all) assert.match(c, re, f); }
