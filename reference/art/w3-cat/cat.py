@@ -97,7 +97,7 @@ def ear(b,at,turn,tall=1,back=0,wide=1):
         nonlocal b; m=poly(b.shape,np.array(put(q))*U,soft)/255.*al
         if cut is not None: m=m*cut
         m=m[...,None]; b=np.dstack([np.array(rgb,np.float32)*m,m*255])+b*(1-m)
-    E=curve(EAR); fill(E,INK); fill(sc(E,.87,0,-.6),(74,82,122)); I=poly(b.shape,np.array(put(sc(E,.86,0,-.6)))*U)/255.
+    E=curve(EAR); fill(E,INK); fill(sc(E,.915,0,-.5),(74,82,122)); I=poly(b.shape,np.array(put(sc(E,.9,0,-.5)))*U)/255.
     if back: fill(sc(E,.3,1,-19),(136,146,186),9,I,.8)
     else:
         fill(sc(E,.62,1.5,-1.5),(40,40,66),3,I); fill(sc(E,.52,2,-1),(128,98,128),7,I,.95); fill([(-9,8),(-5,-13),(-2.5,-2),(0,-16),(2,-2),(6,-11),(8,8)],(92,101,143),2,I)
