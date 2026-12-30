@@ -22,6 +22,7 @@ export const COMES = {
   /** nose to nose (px), and so near he stays as he follows; so fast (px/s) */ nose: 66, near: 74, fast: { normal: 235, easy: 200 },
   /** looked at for so long he is known, on Normal (s); then as ever: rears, strikes, is back */ knows: 3.4, bite: 34, /** through himself by so much: gk (px) */ through: 62, gk: 1.5, /** he shakes himself out of the first one (s) */ slips: 0.7, /** run through in vain: his tongue is out so long (s) */ tongue: 1.2,
 } as const;
+/** the knot's line, a trefoil: how much of it, from its top on (radians) */ const TIE = { from: 0.35, to: 5.35 } as const;
 /** the end, once he is lifted: Pokey is under and past him, and turns round; and goes (s) */
 export const LEAVES = { turns: 1.7, goes: 4.3 } as const;
 /** what there is of him to be seen, this moment */
@@ -172,8 +173,9 @@ export class ThroughHim implements KnotRound {
   get pact(): number { return this.act === 'scratched' ? Math.max(0, 1 - Math.max(0, this.s - 0.3) / 0.8) : this.act === 'lifts' ? PACT.faint * Math.max(0, Math.min(1, (this.s - PACT.back) / 1.4)) : 1; }
   /** the knot across the way: tight; and lifted */
   private gate(): KnotView {
-    const R = this.row, F = R.floor, g = R.gate, fall = this.act === '' ? 0 : this.act === 'falls' ? Math.min(1, (this.s / 0.35) ** 2) : 1, lift = this.act === 'lifts' ? smooth(this.s / 1) : 0, itch = this.act === 'itches' ? Math.sin(this.s * 26) * 4 * (0.5 + 0.5 * Math.sin(this.s * 3)) : 0, cy = F - 74 - 190 * (1 - fall) - 150 * lift, pts: Pt[] = [R.hole, { x: R.bough.x0 - 6, y: R.bough.y - KNOT.off }, { x: R.bough.x1 + 13, y: R.bough.y - KNOT.off }];
-    for (let i = 0; i <= 44; i++) { const a = 0.5 + (i / 44) * 2 * Math.PI * 0.94, W = 52 + 30 * lift; pts.push({ x: g + itch + W * Math.sin(2 * a), y: cy + (56 - 26 * lift) * Math.sin(3 * a + 0.4) }); }
+    const R = this.row, F = R.floor, g = R.gate, fall = this.act === '' ? 0 : this.act === 'falls' ? Math.min(1, (this.s / 0.35) ** 2) : 1, lift = this.act === 'lifts' ? smooth(this.s / 1) : 0, itch = this.act === 'itches' ? Math.sin(this.s * 26) * 4 * (0.5 + 0.5 * Math.sin(this.s * 3)) : 0, cy = F - 74 - 118 * (1 - fall) - 112 * lift, pts: Pt[] = [R.hole, { x: R.bough.x0 - 6, y: R.bough.y - KNOT.off }, { x: R.bough.x1 + 13, y: R.bough.y - KNOT.off }];
+    // (a pretzel: three crossings, wide apart, so that one sees at once what he has done. He comes over its top, and his neck out of it on the left)
+    for (let i = 0; i <= 48; i++) { const a = Math.PI + TIE.from + (i / 48) * (TIE.to - TIE.from), W = 27 + 5 * lift, H = 25 - 7 * lift; pts.push({ x: g + itch + W * (Math.sin(a) + 2 * Math.sin(2 * a)), y: cy + H * (Math.cos(a) - 2 * Math.cos(2 * a)) }); }
     const bows = this.act === 'scratched' ? smooth(this.s / 0.5) : this.act === 'lifts' ? 1 : 0, head: Pt = { x: g - 62 - 6 * lift + itch, y: cy - 14 - 16 * bows * (1 - lift) + 48 * lift }; pts.push(head);
     return { pts, hole: R.hole, coil: 0, head: this.act === 'itches' ? 'itches' : this.act === 'lifts' && this.s > LEAVES.turns ? 'looks' : this.act === 'scratched' || this.act === 'lifts' ? 'bliss' : 'gk', since: this.s, at: this.him, weave: true, pact: this.pact, asks: this.act === 'itches' && this.s > 1.1 };
   }

@@ -40,9 +40,9 @@ test('each reason asks for the sheet, and a stage with none does not', () => {
   for (const more of [{ boss: {} }, { config: { worldIndex: 10 } }, { hands: {} }, { zones: [{ kind: 'geyser' }] }, { zones: [{ kind: 'bolt' }] }, { kit: kit('bell') }, { kit: kit('teapot') }]) assert.ok(drawsBossPieces({ ...st, ...more } as typeof st), JSON.stringify(more));
 });
 
-test('the game as it is: a guardian the engine fights asks for both sheets; 4-3, 6-2, 7-10 and 8-10, whose guardian is a painting of its own, for neither', () => {
+test('the game as it is: a guardian the engine fights asks for both sheets; 1-10, 4-3, 6-2, 7-10 and 8-10, whose guardian is a painting of its own, for neither', () => {
   for (const l of generateAllLevels().filter((c) => c.objectiveType === 'boss_lair' || c.id === '4-3' || c.id === '6-2')) {
-    const keys = builtStageKeys(generateStage(l) as unknown as Parameters<typeof builtStageKeys>[0]), lair = l.objectiveType === 'boss_lair' && l.id !== '7-10' && l.id !== '8-10';
+    const keys = builtStageKeys(generateStage(l) as unknown as Parameters<typeof builtStageKeys>[0]), lair = l.objectiveType === 'boss_lair' && l.id !== '1-10' && l.id !== '7-10' && l.id !== '8-10';
     assert.deepEqual([keys.includes('boss-fx'), keys.includes('boss-atk')], [lair, lair], l.id);
   }
 });

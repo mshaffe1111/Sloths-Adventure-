@@ -34,8 +34,8 @@ function hose(c: C2, line: readonly Pt[], o: { neck?: boolean; from?: number; wi
   const path = (a: number, z: number, over: number, dy: number) => { c.beginPath(); c.moveTo(bits[a].x, bits[a].y + dy); for (let q = a; q < z; q++) { const b = bits[q], on = b.len + (q === z - 1 ? over : 0); c.lineTo(b.x + Math.cos(b.r) * on, b.y + Math.sin(b.r) * on + dy); } };
   const from = o.from ?? 0, starts: number[] = []; { let x = from; for (const b of bits) { starts.push(x); x += b.len; } }
   /** one length of him, from bit i to bit k: its shade, its outline, his own green (in the hardest bends the skin leaves a gap), his skin */
-  const lay = (i: number, k: number, last: boolean) => {
-    let n = 0; for (let q = i; q < k; q++) n += bits[q].len; if (n > 24) { path(i, k, 0, 5); c.strokeStyle = 'rgba(18, 16, 24, .34)'; c.lineWidth = bits[(i + k) >> 1].w + 3; c.stroke(); }
+  const lay = (i: number, k: number, last: boolean, /** laid once more, over himself: its own shade would lie across him */ more = false) => {
+    let n = 0; for (let q = i; q < k; q++) n += bits[q].len; if (n > 24 && !more) { path(i, k, 0, 5); c.strokeStyle = 'rgba(18, 16, 24, .34)'; c.lineWidth = bits[(i + k) >> 1].w + 3; c.stroke(); }
     for (let a = i; a < k; ) { let z = a; while (z < k && Math.abs(bits[z].w - bits[a].w) < 1.2) z++; const w = (bits[a].w + bits[z - 1].w) / 2; path(a, z, last && z === k ? 0 : 1.6, 0); c.lineWidth = w; c.strokeStyle = LINE; c.stroke(); c.lineWidth = w - 4.4; c.strokeStyle = GREEN; c.stroke(); a = z; }
     for (let q = i; q < k; q++) {
       // (level, he shows his belly below; hanging, none of it)
@@ -46,7 +46,7 @@ function hose(c: C2, line: readonly Pt[], o: { neck?: boolean; from?: number; wi
   // (in lengths of a hand's breadth; his neck is one, however it widens, and a ring is one)
   for (let i = 0; i < bits.length; ) { let k = i, n = 0, left = 0; for (let q = i; q < bits.length; q++) left += bits[q].len; while (k < bits.length && (o.ring || n < 110 || left - n < 90)) n += bits[k++].len; lay(i, k, k === bits.length); i = k; }
   // (the knot: by turns over and under. What came later lies on top as it is; where the earlier one should be over, that bit of it is laid once more)
-  if (o.weave) for (const [a] of crossings(bits).filter(([, , over]) => over)) { let i = a, k = a + 1, n = bits[a].len; while (n < 40 && (i > 0 || k < bits.length)) { if (i > 0) n += bits[--i].len; if (k < bits.length) n += bits[k++].len; } lay(i, k, false); }
+  if (o.weave) for (const [a, b] of crossings(bits).filter(([, , over]) => over)) { let i = a, k = a + 1, n = bits[a].len; const over = (bits[b].w + 8) / Math.max(0.45, Math.abs(Math.sin(bits[a].r - bits[b].r))); while (n < over && (i > 0 || k < bits.length)) { if (i > 0) n += bits[--i].len; if (k < bits.length) n += bits[k++].len; } lay(i, k, false, true); }
 }
 /** where he crosses himself: the earlier bit, the later one, and whether the earlier is to be over: along him it goes over, under, over */
 export function crossings(bits: ReadonlyArray<{ x: number; y: number; r: number; len: number }>): Array<[number, number, boolean]> {
@@ -104,7 +104,9 @@ export function paintLoop(c: C2, v: KnotView, near: boolean): boolean {
 export function paintTies(c: C2, v: KnotView): boolean { if (!ready || !sheet) return false; for (let i = 0; i < (v.ties ?? 0); i++) { c.save(); hose(c, ring(v.pts[1].x + 60 + 46 * i, v.pts[1].y - 6, 19, 14, 0, 2 * Math.PI, 22), { wide: 26, ring: true }); c.restore(); } return true; }
 /** what of him is still in his hollow: lengths of him, one on the other */
 export function paintCoil(c: C2, v: KnotView): boolean {
-  if (!ready || !sheet) return false; const h = v.hole, rings = Math.min(4.6, v.coil / 260); /* (the pile stays in his hollow, and shrinks as he comes out) */ c.save(); for (let i = 0; i < rings; i++) { c.globalAlpha = Math.min(1, rings - i); hose(c, ring(h.x + 12, h.y + 34 - i * 15, 38 - i * 2, 9, Math.PI, 0, 7), { from: i * 47, wide: 22, ring: true }); } c.restore(); return true;
+  if (!ready || !sheet) return false; const h = v.hole, rings = Math.min(3.4, v.coil / 300); /* (the pile stays in his hollow, and shrinks as he comes out; its rim hides where each length goes round behind) */
+  c.save(); c.beginPath(); c.ellipse(h.x + 4, h.y + 3, 45, 50, 0, 0, 7); c.clip(); for (let i = Math.ceil(rings) - 1; i >= 0; i--) { c.globalAlpha = Math.min(1, rings - i); hose(c, ring(h.x + 4 + (i % 2 ? 3 : -2), h.y + 27 - i * 14, 58, 11, Math.PI, 0, 9), { from: i * 47, wide: 23, ring: true }); }
+  c.globalAlpha = 1; const g = c.createLinearGradient(0, h.y - 34, 0, h.y + 40); g.addColorStop(0, 'rgba(30, 21, 16, .85)'); g.addColorStop(1, 'rgba(30, 21, 16, 0)'); c.fillStyle = g; c.fillRect(h.x - 50, h.y - 50, 108, 104); c.restore(); return true;
 }
 
 /** HIS HOME: World 1's trunk with the mossy hollow, grown as high as the picture; and the stumps */

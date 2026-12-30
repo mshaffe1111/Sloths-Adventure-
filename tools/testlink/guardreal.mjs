@@ -1,16 +1,17 @@
 /**
  * A GUARDIAN IN THE REAL GAME, FROM THE MAP TO THE GOAL CARD, BY TOUCH (ENG-W6LIGHTS 12-30; guardplay.mjs is the same hands on his toy page):
- *   node tools/testlink/guardreal.mjs <dist> <level, 1-10> <out dir> [who=ordinary,quick,child,blind] [ways=upright,sideways] [easy] [stills=<seconds>] [secs=240] [size=390x844]
+ *   node tools/testlink/guardreal.mjs <dist> <level, 1-10> <out dir> [who=ordinary,quick,child,lost,blind] [ways=upright,sideways] [easy] [stills=<seconds>] [secs=240] [size=390x844]
  * First: BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir <dist>. A save with everything before the level done; then the map, his stage, Play, his card, his talk, the level, the talk after it, the goal card; nothing is set
  * from outside. In the level a person's late fingers do what the guardian's own cast says one does who knows it (GuardianCast.knows).
  * SENT IS NOT HEARD: every line Dot is given to say in it is looked for ON THE SCREEN, letters that can be read. One that was sent and never stood there is a fault.
+ *   lost: for the first 30 s of each round he only goes to and fro; so every help line comes, and is looked for.
  * One line a play: home or not, how long, hearts, misses; what was said and what was not seen; how long the whole of it took. Exit 1 on a fault.
  */
 import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const [dist, id, out] = process.argv.slice(2), arg = (k, d) => process.argv.find((q) => q.startsWith(`${k}=`))?.slice(k.length + 1) ?? d, easy = process.argv.includes('easy'), BASE = '/Sloths-Adventure-/';
 if (!dist || !id || !out || !fs.existsSync(path.join(dist, 'index.html'))) { console.error('guardreal.mjs <dist> <level> <out dir> [who=] [ways=] [easy] [stills=] [secs=] [size=]: the build first'); process.exit(2); }
-const PEOPLE = { quick: { late: 0.12 }, ordinary: { late: 0.3, wobble: 0.08 }, child: { late: 0.5, wobble: 0.15, wrong: 0.25, twice: 0.22 }, blind: { blind: true } };
+const PEOPLE = { quick: { late: 0.12 }, ordinary: { late: 0.3, wobble: 0.08 }, child: { late: 0.5, wobble: 0.15, wrong: 0.25, twice: 0.22 }, lost: { late: 0.3, wobble: 0.08, lost: 30 }, blind: { blind: true } };
 fs.mkdirSync(out, { recursive: true }); const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.webm': 'video/webm' };
 const srv = http.createServer((q, r) => { const rel = decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(BASE, '') || 'index.html', f = path.join(dist, rel); if (/^(sw|registerSW|workbox)/.test(rel) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise((r) => srv.listen(0, '127.0.0.1', r)); const url = `http://127.0.0.1:${srv.address().port}${BASE}`, [short, long] = arg('size', '390x844').split('x').map(Number), every = Number(arg('stills', '0')), most = Number(arg('secs', '240')), wait = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
@@ -37,11 +38,12 @@ const play = async (name, way) => {
   const send = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(x), y: Math.round(y) }] }), L = { x: width * 0.28, y: height * 0.78 }, A = { x: width * 0.7, y: height * 0.72 }; let down = 0;
   const steer = async (d) => { if (d === down) return; if (down) await send('touchEnd'); down = d; if (d) { await send('touchStart', L.x, L.y); await send('touchMove', L.x + d * 24, L.y); await send('touchMove', L.x + d * 52, L.y); } };
   const flick = async () => { await steer(0); await send('touchStart', A.x, A.y); for (const u of [22, 52, 88]) { await wait(12); await send('touchMove', A.x, A.y - u); } await wait(70); await send('touchEnd'); };
-  const t1 = Date.now(); let now = { goes: 0 }, due = [], was = '', acted = -9, k = 0, q = null, r = null, home = false, blindAt = 1.5, from = null, least = 999;
+  const t1 = Date.now(); let now = { goes: 0 }, due = [], was = '', acted = -9, k = 0, q = null, r = null, home = false, blindAt = 1.5; const seenAt = []; let from = null, least = 999;
   while (lives && Date.now() - t1 < most * 1000) {
     r = await page.evaluate(look); if (!r) { home = q?.part === 'over'; break; } q = r; from ??= q.t; if (q.part === 'plays') least = Math.min(least, q.px); if (every && Date.now() - t1 > k * every * 1000) { k++; await shot(`r${q.i + 1}-${q.part}`); }
     if (q.part === 'over') { home = true; await steer(0); if (q.card) { await wait(900); await shot('card'); } break; }
     if (P.blind) { await steer(1); if (q.t - from > blindAt) { blindAt = q.t - from + 1.5 + 2.5 * rnd(); await flick(); } }
+    else if (P.lost && q.part === 'plays' && (seenAt[q.i] ??= q.t) > q.t - P.lost) { await steer(Math.floor(q.t / 1.1) % 2 ? 1 : -1); }
     else {
       const want = `${q.goes} ${q.jump}`; if (want !== was) { was = want; due.push({ at: q.t + Math.max(0.05, P.late + (P.wobble ?? 0) * (rnd() + rnd() - 1) * 2) + (rnd() < (P.wrong ?? 0) ? 0.7 : 0), d: { goes: q.goes, jump: q.jump } }); } while (due.length && due[0].at <= q.t) now = due.shift().d;
       await steer(now.goes && q.goes && now.goes !== q.goes ? 0 : now.goes); if (now.jump && q.jump && !q.up && q.t - acted > 0.9) { acted = q.t; await flick(); if (P.twice) { await wait(P.twice * 1000); await flick(); } }

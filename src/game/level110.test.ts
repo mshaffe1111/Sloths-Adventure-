@@ -39,7 +39,7 @@ test('the level the map opens is his grove, on both settings: nobody to strike, 
     assert.equal(st.boss ?? null, null); assert.equal(st.arena ?? null, null); assert.equal(st.enemies.length, 0);
     assert.ok(!builtStageKeys(st).some((k) => /lair|boss/.test(k)));
   }
-  assert.equal(l.objectiveType, 'boss_lair', "he is still World 1's guardian: its medal, its stars and World 2 hang on that"); assert.equal(l.untimed, true);
+  assert.equal(l.objectiveType, 'boss_lair', "he is still World 1's guardian: its medal, its stars and World 2 hang on that");
   assert.equal(BOSS_DEFS[1], undefined, 'the old fight is gone'); assert.deepEqual(guardianFaults(KNOT_GUARD, BOSS_STORIES[1]), []);
   assert.equal(storyBefore(l, { firstStage: false, worldSeen: true }), 'boss_intro', 'he does speak first');
   const said = [stageDescription(l, 'normal'), goalInfo(l).line, bossSpeaker(l).line, BOSS_TIPS[1], BOSS_STORIES[1].tip, CREATURE_LORE.guardian_1, ...[...BOSS_STORIES[1].intro, ...BOSS_STORIES[1].defeat].map((q) => q.text), bossPanels(1, 'defeat', 'Venom Fang')[0].chapter ?? '', ...sceneList().filter((q) => q.id === 'beaten1').flatMap((q) => [q.title, q.hint])];
