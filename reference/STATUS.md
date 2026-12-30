@@ -25,6 +25,15 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**4:56 PM, Wed 12-30, lane look.**
+- **0.10.30 (55f250b7e4): GitHub moves since 4:33 PM**, 21 green, 16 running, no red at 4:54. End about 5:25; then the PR at once, from REL-52's finished file (sum compared). REL-52's own list: 1,149 of 1,501, 0 red, stopped as GitHub began.
+- **0.10.31 frozen anew: 9ad51c7c1053e167b6798b744375772b9276d3f8** (one line against 2346e69546: 1-9 on Easy asked 12 petals, 21 again; and three times in papers). Parts on 2346e69546: 0 (cured red), 2 (193) and 8 (191) GREEN; 1, 3 to 7 running. REL-52 runs the 134 files that feel the difference. Cameras 424 of 424 the same, lock right, 1-9 Normal the same.
+  - My plays on the frozen tree: 9-7 190 / 181 s, 9-5 166 s: IN. All four IN.
+- **Matt told 4:55 PM:** both hold for tonight; the second about 7:00 if the first is merged about 5:30, and it needs his "push" (which is also his OK on the 34 stories and Pokey's lines: name them).
+- **9-10 (6144769c7d):** played: too long (ordinary 156 / 161 s, sloppy over 240); DIRECT-63 cold: YES after three cures (grey square, card over his face, third arm). All with ENG-W5F.
+- **3-10:** run, strike, head, collar YES; bb54f71890 checking, to play about 5:35. ART-W6 looks at the other new guardians' frames now. The live Queen's white paper mended: 6919e0b241390e8d555bbf13738204889b600b1e (release after).
+- **After:** ENG-W9HEAT 9-1's edge (5:45), 9-5's lump (7:00), on 9ad51c7c10.
+
 **4:22 PM, Wed 12-30, lane look.**
 - **0.10.31 FROZEN: 2346e69546f095562a689fca6599565505df59c7** (t-eng-w5h), plan e8c819510ada, 1,514 test files + 28 jobs. Nine parts running since 4:20 PM (0 REL-52, 1 ENG-STEPFOOT, 2 ENG-W9HEAT, 3 ENG-W6A, 4 ENG-W6MUD, 5 ENG-W5T, 6 DIRECT-61, 7 ENG-W5JOIN, 8 ENG-W5H), about 40 min. REL-52's compare checks (cameras, lock, thumbs, 1-9 Normal, old save) until about 6:45 PM. My plays of 9-7 and 9-5 on it: running.
 - **0.10.30 (55f250b7e4):** GitHub still queued. REL-52's own list 792 of 1,501, 0 red; yesterday's candidate 0d6040a496 whole: 1,501, 0 red (REPORTED).
