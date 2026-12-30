@@ -25,6 +25,12 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**12:14 PM, Wed 12-30. NEW DAY. The weekly limit stopped the lead and every lane at 1:27 PM Tue; 0.10.30 did not go out. Live is still 0.10.29 (main 4b212821e6), no PR open.**
+- **0.10.30 FIRST:** 9-1, 9-2, 9-3, 9-4 (b73fdb4b3c), 9-8 (55663c2aac) PLAYED by the lead and IN from READ-1 and READ-2. Joined: 8ae0a606290f475dd62581fcb722000a8146cb34 (w9cand3.bundle on release-0.10.20). GO to REL-52 at 12:15 PM; only 9-4's cut off leaf in the sky (ART-W6, w9night-far.webp) may still go in, until 12:45 PM. Then GitHub's full run, then the lead opens the PR.
+- **0.10.31, the end of World 9:** 9-5 19781856f0 (lead plays now, DIRECT-62 cold on Easy), 9-6 1fc00d8769 or e4e2986f48 (DIRECT-53 cold on Easy), 9-7 6bda16160b (SCOUT-W7 whole), 9-9 96ca05ee59 (paint next).
+- **Paused until 0.10.30's PR is open:** all guardians. One base for them: 9a57f04fa103c1a3512a30b1d0489d13491b4075 (ENG-W6HERD). Rulings still to send: 5-10's collar must NOT fall in World 5 (World 10 pays it off): its glow goes out at "...Oh." and comes back faintly in the last picture; 1-10's word list (goal "Tie him in a knot", end card "SAME TIME TOMORROW?"). Touch for the whole game: ENG-W5D after 0.10.30.
+- After release list, new: 9-8's thought only "The knot first."; "My stair" upright takes the late hand 52 s; its seesaw's right end throws him against a ledge.
+
 **12:57 PM, Tue 12-29, lane look. RELEASE 0.10.30 (Matt told: merge ready between 3 and 4 PM; go-ahead to open it: his words 12-28 8:14 PM):**
 - **In REL-52's base** 46369233ec5c1efc61d3322c26970296a3832097: 9-1 5f5e9ef73b, 9-3 e58e285898, 9-2 (c413d8ff20, b93b5bb073). **Candidate** with all five: 0d6040a4960e774390030ec05a52199804da4655 (bundle w9base/w9cand.bundle on release-0.10.20). Whole list, 1,501 files, runs on it since 12:44 PM.
 - **PLAYED by me** (CHECKED): 9-2 b93b5bb073 child upright, slow sideways; 9-8 eb4f67f034 child 166/174 s, late 149/154, Easy 155/157; 9-4 a161d29530 child 141, Matt's thumb 145, late 154 s (no heart lost), all-wrong hand 194 s. Now on the JOINED tree: 9-3, 9-2 Easy, then 9-1 (toy page lacked the fossil sheet; REL-52 proves the real game has it).
