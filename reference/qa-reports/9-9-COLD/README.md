@@ -85,3 +85,19 @@ Sock taken out from 4690 facing left and from 4781 facing right (both failed bef
 ## Limits
 Not cold: fourth play. A small program played the hands. The save was made by me (all stages before 9-9 done), so the lessons for beginners did not come. Clock stepped by me: no speed, no sound, no phone.
 The time on the card (15:53) is mostly me standing still. Sideways and Normal not played on this version.
+
+---
+
+# The last three, sideways, Normal, real game (b7a42592a, Wed 12-30, 2:45 to 2:48 PM ET). **YES, ALL THREE ARE CURED.**
+
+b7a42592a contains the lead's 2cab90b24 and one commit about the pace test.
+
+1. **The rope from the wall (x 13421).** Sock and stick, flicks of 66, 132, 199, 266, 366, 499 and 666 ms, three each: **21 of 21 up, nothing dropped** (before: 23 of 24 dropped one).
+   Sock and lid: up to 499 ms he hops and keeps both; at 666 and 966 ms he takes the rope and throws one thing down, which is what a held thumb asks for.
+2. **The double gate, lid in, stick missing, 63 s:** "Each hole wants its own thing." 4.4 s; **"The stick is missing here." 14.7, 34.8 and 58.9 s.** The hot ground behind it without the sock:
+   **"Too hot! Only the sock gets over." after 2.9 s.**
+3. **The last door, 40 s of nothing:** words after 3.8 s; **the sock stands on his left the whole time and bumps every 2.5 s or so**; one tap, the sheet goes back, he knocks, the door opens, "Stage cleared!".
+
+Small: at the double gate "Too hot! Only the sock gets over." comes once (24.5 s) while the gate is still shut and he can't get to the hot ground.
+
+Limits: put at the start of rooms 5 and 7 and before the last door, not walked from the title; a small program played the hands; no speed, sound or phone. No page errors.

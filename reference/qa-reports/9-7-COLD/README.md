@@ -51,3 +51,26 @@ down to tea at a chair far too big for him. I was sorry the last tree was the la
 ## Limits
 Not quite a stranger: I knew the gray sketch of this level. A small program played the hands; how clumsy it is, is my guess. It read the wind from the game's state
 when it "waited". Clock stepped by me: no judgment of speed. No sound, no phone, no Easy. I have not read ENG-STEPFOOT's report or the code.
+
+---
+
+# Trees 25 and 28 again (8778cbc80, real game, Normal, Wed 12-30, 2:14 to 2:45 PM ET)
+
+**Tree 25: CURED. Tree 28: the words are right now, but following them still takes three tries.** Each trial climbed up from the start.
+
+**Tree 25, the tea table: 9 of 9 pulls throw him.** Upright: pull 0, 0.4, 0.9, 1.1, 1.3 s after he lands; sideways: 0.6, 1.2, 1.5, 2.0 s. If he is already on his way to the chair (he sits down after 1.2 to 1.3 s), he is
+back on the tree 0.4 s after I pull, and flies. No pull is lost any more.
+
+**Tree 28, the second cat.** "Softly... and wait for the wind." stands there after 0.3 s, before any pull. Three different players, three tries each:
+soft and waiting for the wind; softer still; and one who pulls hard at once. The first two did what the words say.
+
+Why: the right pull is a narrow band. Let go at strong wind (0.92 to 0.98):
+
+| pull (of a full one) | 0.40 | 0.45 | 0.50 | 0.55 | 0.60 | 0.65 | 0.75 |
+|---|---|---|---|---|---|---|---|
+| | too short | too short | **there** | **there** | cat wakes, holds | holds | holds |
+
+At 0.50 it worked in both trials. So "softly" means half, not less, and not 0.6. Whoever is gentle falls short; whoever adds a little wakes the cat. On the third try he gets there anyway (bent deeper than my hand pulled: I take it the level helps).
+Two ways out (not tried): let 0.40 and 0.45 get there too, with the wind; or show the white Pokey's pull after the first miss, as at tree 5. Not a reason to hold the level back.
+
+The haze I did not look at this time. Limits: a small program played the hands and read the wind from the game's state; no speed, sound or phone; one trial per pull except 0.50.
