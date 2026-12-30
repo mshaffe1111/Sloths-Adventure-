@@ -16,7 +16,7 @@ import { vibrate } from '../haptics.ts';
 import { trackAtlas } from '../atlasLoader.ts';
 import { inCrust, paintBoulder, paintDrop, paintHaze95, paintLava95, paintLedge, paintLift, paintNub, paintPost, paintStep95, paintTurn, paintTwo, wearCrust } from '../crustPaint.ts';
 import { drawHeroNo, loadHeroNo } from '../heroNo.ts';
-import { BOULDER, FLIP, FlickPair, FlickThumb, FlipStep, FlipWall, FOOT, LIZARD, OUT, type BoulderRun, type FlipPlace, type FlipRow, type FlipSay, type LizardRun, SLANT } from '../flipStep.ts';
+import { flipNext, BOULDER, FLIP, FlickPair, FlickThumb, FlipStep, FlipWall, FOOT, LIZARD, OUT, type BoulderRun, type FlipPlace, type FlipRow, type FlipSay, type LizardRun, SLANT } from '../flipStep.ts';
 
 export const RISE = {
   /** the lift to the next wall (s), and a step of it comes up in so long, so long after the one before, from so deep (px) */
@@ -102,11 +102,11 @@ export class FlipPiece implements StagePiece {
     if (w.still !== this.stood) { this.stood = w.still; this.press = w.still ? 1 : -0.6; }
     const says = w.says.splice(0);
     for (const s of says) { this.log.push({ t: host.t, wall: this.k, what: s, at: w.at }); this.say(s, host); }
-    if (w.row.slant && w.downFor > SLANT.first) host.tip?.('flips:slant', w.row.slant, 5);
-    if (w.row.slant && w.downFor > SLANT.again) host.tip?.('flips:slant2', w.row.slant, 6);
+    if (w.row.slant && w.downFor > SLANT.first) host.tip?.('flips:slant', w.row.slant, 5, { teach: true });
+    if (w.row.slant && w.downFor > SLANT.again) host.tip?.('flips:slant2', w.row.slant, 6, { must: true });
     if (w.hung > BOULDER.word && w.row.hung) host.tip?.('flips:hung', w.row.hung, 5);
     const tell = w.row.tell;
-    if (!tell || w.tries < tell.after || (w.knows && !tell.still) || w.whole) this.dot = null; else if (!this.dot) { this.dot = tell.say; host.tip?.(tell.still ? 'flips:lead' : 'flips:back', tell.say, 6); }
+    if (!tell || w.tries < tell.after || (w.knows && !tell.still) || w.whole) this.dot = null; else if (!this.dot) { this.dot = tell.say; host.tip?.(tell.still ? 'flips:lead' : 'flips:back', tell.say, 6, tell.still ? { must: true } : undefined); }
     const N = w.nope, n = N && w.still ? this.tries(N) : null; this.no = N && n && N.t >= FLIP.nope.tries ? { u: (N.t - FLIP.nope.tries) / FLIP.nope.shakes, f: N.f } : null;
     if (n) this.put(host, w.x + n.x, w.y - n.y, n.y === 0, 0, n.y ? -120 : 0); else this.put(host, w.x, w.y, w.still, w.hop ? (w.hop.x1 - w.hop.x0) / w.hop.T : 0, w.fall ? w.fall.v : w.hop ? (w.hop.t < w.hop.T / 2 ? -200 : 200) : 0);
     if (says.includes('off')) { this.give(host); p.vx = w.facing * 200; return; }
@@ -262,11 +262,12 @@ export class FlipPiece implements StagePiece {
     else if (s === 'whole') { sound.playCheckpoint(); host.shake(0.12); vibrate(40); host.moment?.(`flips:${this.k + 1}`); }
     else if (s === 'up') { sound.playCheckpoint(); vibrate(40); }
   }
-  /** the boulder, where it is and where it would come down: Dot's card keeps off both */
+  /** the boulder, where it is and where it would come down: Dot's card keeps off both; and, while she speaks of a step slantwise below him, off that step */
   guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
     if (!Number.isNaN(this.over)) return;
     const R = BOULDER.r + 6, box = (x: number, y: number) => out.push({ x0: x - R, x1: x + R, y0: y - 2 * R, y1: y }), w = this.wall, r = this.road;
     if (this.on) for (const q of [w.it, w.mate]) if (q && ['drop', 'sits', 'leap'].includes(q.phase)) { box(q.x, q.y); const to = w.row.steps[q.phase === 'sits' ? w.aimOf(q) : q.to]; box(to.x, to.y); }
+    if (this.on && w.downFor > 0) for (const i of flipNext(w.row, w.at)) if (i >= 0 && w.steps[i].red) { const s = w.place(i); out.push({ x0: s.x - FLIP.w / 2, x1: s.x + FLIP.w / 2, y0: s.y - 70, y1: s.y + 40 }); }
     if (r?.it && ['drop', 'sits', 'leap'].includes(r.it.phase)) { box(r.it.x, r.it.y); const to = r.row.plates[r.it.phase === 'leap' ? r.it.to : r.aimOf(r.it)]; box(to.x, to.y); }
   }
   hurts(host: PieceHost): PieceHurt | null { if (!this.hurt) return null; this.hurt = false; return { amount: 1, fromX: host.player.x, hold: true }; }

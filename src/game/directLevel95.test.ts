@@ -14,6 +14,9 @@ import { DOT_LINES } from './dotLinesData.ts';
 import { FIND_BY_ID } from './finds.ts';
 import { validateStage } from './levelCheck.ts';
 import type { FlipPiece } from './pieces/flipPiece.ts';
+import { GuideQueue, TIPS_GAP_MS } from './dotGuide.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { forgetSent } from './tipMemory.ts';
 import { DT, levelConfig, RealPlay } from './realPlay.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
 import { generateStage } from './stageGenerator.ts';
@@ -51,6 +54,19 @@ test("World 9's stopwatch lies out at the end of the first road, past the way up
     let k = 0; for (; k < 30 * 8 && !it().collected; k++) r.frame({ down: true }); assert.ok(it().collected, `${s}: crouched there ${(k / 30).toFixed(1)} s, at ${r.p.x.toFixed(0)}`);
   }
   setDifficulty('normal');
+});
+test("a flick goes down too: Dot's word for it gets through her own queue on Tips, right after the opening line (30 s lie between two plain ones), on every help setting the second time; and her card keeps off the step she speaks of", () => {
+  for (const s of SETS) {
+    forgetSent(); const { r, f } = open(s), Q = new GuideQueue(true, TIPS_GAP_MS), T = tower95(s), up: string[] = [], slant = SLANT_95 as string, lines: Array<ReturnType<typeof engineGuideLine>> = [], cb = (r.e as unknown as { callbacks: { onGuide?: (t: string, secs: number, gone?: boolean, o?: object) => void } }).callbacks; let ms = 3000;
+    cb.onGuide = (t, _s, gone, o) => { if (gone) return; const l = engineGuideLine(t, ID, o ?? {}); if (t === SLANT_95) lines.push(l); if (l) Q.push(l, ms); };
+    const go = (n: number, inp = {}) => { for (let k = 0; k < n; k++) { r.frame(inp); ms += DT * 1000; const c = Q.tick(ms, { danger: false, moveCount: () => 0 }); if (c && up[up.length - 1] !== c.line.text) up.push(c.line.text); } };
+    for (let k = 0; k < 90 && r.p.x < 460; k++) go(1, { right: true }); go(60); assert.equal(up.join(), WORDS_95.tip, s);
+    const l = T.rows[0].road?.lift ?? { x: T.rows[0].foot.x, floor: T.rows[0].foot.y }; Object.assign(r.p, { x: l.x + 120, y: l.floor - 1, vx: 0, vy: 0 }); go(10); Object.assign(r.p, { x: l.x, y: l.floor - 1 }); go(60); assert.ok(f.on && f.k === 0);
+    const w = f.wall, at = (i: number) => { w.at = i; const q = w.place(i); w.x = q.x; w.y = q.y; }; at(2); w.steps.forEach((q, i) => { q.red = i === 1; }); assert.ok(!up.includes(slant)); go(150); assert.ok(up.includes(slant), `${s}: ${up.join(' | ')}`);
+    const D: Array<{ x0: number; y0: number; x1: number; y1: number }> = [], q = w.place(1); f.guideDangers(D); assert.ok(D.some((b) => b.x0 < q.x - 30 && b.x1 > q.x + 30 && b.y0 < q.y - 40 && b.y1 > q.y), 'the red step kept clear');
+    go(90); assert.equal(lines.length, 2, 'and again'); assert.deepEqual(lines.map((q) => q?.kind), ['teach', 'must']); assert.ok(engineGuideLine(SLANT_95, ID, { warn: true, dot: false } as never), 'with Dot off too');
+  }
+  setDifficulty('normal'); forgetSent();
 });
 test('both lines the road says are heard in the game, each where it belongs: Dot as he walks up to the first plate, Flicker as he rests on the last road, and neither before', () => {
   for (const s of SETS) {
