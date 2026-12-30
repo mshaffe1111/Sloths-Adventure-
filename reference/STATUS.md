@@ -25,6 +25,19 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**6:02 PM, Wed 12-30, lane look.**
+- **0.10.30: PR 107 still open**, mergeable, clean; waits for Matt. After it: deploy, APK in the chat, test link; REL-52 pushes f0f7c66c3f to release-0.10.20.
+- **0.10.31: GREEN.** Run 52848805617, 37 of 37, ended 5:54 PM, on f0f7c66c3fc2e5a3fc9520f8bba84c5425e1c4d8. Matt was sent the 34 stories and Pokey's eight lines as a file and **asked for his "push" at 5:55 PM** (open question). REL-52's PR file read, sum f85986b4...; two places open in it (0.10.30's merge commit; the story line).
+- **0.10.32 (ENG-W6MUD):** walk of 115fcd68cc ends about 6:45 PM. Coming: 8-10's guard b7c6dd7d36f7d6d7349a9796f62c15bdd097290d; ENG-W6LEAF items 1 to 3 about 7 PM (3.98 MB less); 9-5's lump and lava 6ecca627be602def75f416f41319d68a096f3666 (t-eng-w7face; the lead plays it now: child upright home in 182 s, 1 heart); REL-52 deals the test files by measured time (candidate.yml, deploy.yml; named in the PR); ENG-STEPFOOT the late pictures, cause and a test over all 102 levels, about 8 PM.
+- **Touch, ENG-W5D:** measured on the live game: a quick pull DOWN does nothing at all (duck and not-duck in the same breath). Matt told. Order: duck, let-gos, turn; the duck as a small hash of its own about 9 PM if it stands. Run-up and braking stay; the tap stays on lifting.
+- **Guardians:**
+  - 3-10 c7fb3927c287078063fc294f6043c0d206ec6bd4: played, YES, the blind thumb never home; DIRECT-63 reads it cold now.
+  - 2-10 96d6dc61bd + 338fd92ac238af4c75d1552dfd89ae0c344cdd8e: DIRECT-63 cold YES after two cures (the mouth stood open 0.07 to 2.4 s; round two's help first); next commit about 7:00 PM.
+  - 1-10 b1335be501: played, 78 to 101 s, fight YES; round two upright costs an ordinary hand 3 hearts, end title hard to read; ART-W6's collar and neck 3181207f4aa72c30fe10e45258b2e7443671757c; DIRECT-65 plays it.
+  - 9-10 b0557a20f909424796a43563f4cb05d6d466aea5: next on the lead's table.
+  - 4-10 collar 0a5c01db14cf458d755c1949cc7c06138ae310d6, hash 7:30 PM; 5-10 collar 6423528e69, chair 85425ebd4ceae644d6565d530fcc8dd0a722032c, hash 7:15 PM; S-1 its one commit about 6:15 PM, arm 6:45.
+  - 6-10 waits for Matt's yes or no.
+
 **5:30 PM, Wed 12-30, lane look.**
 - **0.10.30: PR 107 OPEN since 5:26 PM** (run 52804814550 green, 37 of 37, on 55f250b7e4; file sum right). Matt told, with the link and "Create a merge commit". A watcher waits for his merge (script mw.sh). After it: deploy, APK in the chat with the version in its name, test link; then REL-52 pushes f0f7c66c3f to release-0.10.20.
 - **0.10.31 frozen: f0f7c66c3fc2e5a3fc9520f8bba84c5425e1c4d8**; run 52848805617: 16 green, 19 running, 2 waiting, no red. Its own list WHOLE: 1,542 of 1,542, 12,151 tests, 2 reds explained (papers cured; buildcheck was the machine: processor time 55.6 / 56.3 ms); REL-52's 134 files on 9ad51c7c10: 134, 0 red. File ready but for the run, my last 9-9 play on 9ad51c7c10 (running after the eagle) and the merge commit. Needs Matt's "push" = also his OK on the 34 stories and Pokey's lines. After midnight: the date first.
