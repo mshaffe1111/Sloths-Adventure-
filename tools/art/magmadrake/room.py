@@ -15,6 +15,13 @@ P['beam0'] = beam((385, 5, 587, 84), 216); P['beam1'] = beam((853, 5, 1103, 82),
 P['slab'] = gr.crop((2, 784, 334, 854))
 # THE SAME STONE IN ITS TWO STATES (never alike): red all over, its own light and dark kept; and the light that lies round it, which follows its ragged edge
 sl = np.array(P['slab']).astype(float); lum = (sl[..., :3] @ [0.3, 0.59, 0.11]) / 255; k = np.clip((lum - 0.08) / 0.4, 0, 1)[..., None]; red = np.concatenate([(1 - k) * np.array([150, 24, 20]) + k * np.array([255, 112, 72]), sl[..., 3:]], 2); ink = (lum < 0.07) & (sl[..., 3] > 120); red[ink, :3] = [58, 10, 14]; P['red'] = Image.fromarray(red.astype('uint8'))
+cl = np.array(P['slab']).astype(float); k2 = np.clip((lum - 0.06) / 0.42, 0, 1)[..., None]; cool = np.concatenate([(1 - k2) * np.array([44, 62, 84]) + k2 * np.array([176, 204, 216]), cl[..., 3:]], 2); cool[ink, :3] = [20, 26, 38]; C = Image.new('RGBA', (332, 131), (0, 0, 0, 0)); C.paste(Image.fromarray(cool.astype('uint8')).resize((332, 95), Image.LANCZOS), (0, 36)) # (as high as the black one is drawn: they lie alike in the lava)
+for bx, x, y in (((116, 739, 173, 775), 4, 16), ((262, 749, 323, 775), 58, 22), ((9, 743, 60, 775), 226, 18), ((116, 739, 173, 775), 270, 14)): t = np.array(gr.crop(bx)).astype(float); t[..., :3] = np.clip(t[..., :3] * 1.45 + 8, 0, 255); t = Image.fromarray(t.astype('uint8')); C.alpha_composite(t, (x, y + (36 - t.height)))
+P['cool'] = C
+# STEAM: the first world's painted puff of dust, its tail and its grains off, pale and cold; its own light and dark kept
+from PIL import ImageFilter
+pf = im('src/assets/w1-matt/w1m-dust-puff.webp').crop((0, 0, 114, 108)); pf = pf.filter(ImageFilter.MedianFilter(9)); pa = np.array(pf).astype(float); pl = (pa[..., :3] @ [0.3, 0.59, 0.11]) / 255; on = pa[..., 3] > 60; lo, hi = np.percentile(pl[on], 4), np.percentile(pl[on], 96); pk = np.clip((pl - lo) / (hi - lo), 0, 1)[..., None]; fade = np.clip((108 - np.arange(108)) / 26, 0, 1)[:, None]
+stm = np.concatenate([(1 - pk) * np.array([142, 156, 178]) + pk * np.array([240, 244, 250]), np.clip(pa[..., 3] * 1.5, 0, 255)[..., None] * fade[..., None]], 2); P['steam'] = Image.fromarray(stm.astype('uint8')).resize((171, 162), Image.LANCZOS)
 big = Image.new('L', (372, 110), 0); big.paste(P['slab'].split()[3], (20, 20)); from PIL import ImageFilter, ImageChops
 rimm = big.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(2)); soft = big.filter(ImageFilter.MaxFilter(17)).filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * 0.75)); al = ImageChops.lighter(rimm, soft); gold = Image.new('RGBA', big.size, (255, 222, 130, 0)); gold.putalpha(al); P['gold'] = gold
 P['lava'] = gr.crop((0, 0, 480, 260))

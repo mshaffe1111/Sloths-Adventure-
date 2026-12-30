@@ -30,6 +30,7 @@ export const TURN = {
 export type TurnPart = 'mine' | 'his' | 'ours' | 'done';
 
 export class TurnRound implements GuardRound {
+  readonly hurries = 0.4;
   part: TurnPart = 'mine'; t = 0; idle = 0; /** what Pokey did for "mine" */ did: Deed | null = null; /** he does this now: so long (s), so big (a very small one: less) */ now: { deed: Deed; t: number; size: number; shows: boolean; wrong?: boolean } | null = null; laughs = 0; /** he got it wrong, and is proud (s) */ pleased = 0; /** since the last stone: so long (s); he did something; not what was asked, so often */ since = 0; private tried = false; private off = 0; /** he shakes his head (s) */ no = 0; private from = 0;
   /** the coal: where it is, how high over the ground */ x: number; up = 0; hopping = -1; ht = 0; misses = 0; /** it goes through the wall (s; <0: no) */ through = -1; nudged = false; firm = 0; count = 0;
   private line: Array<{ deed: Deed; at: number }> = []; private hold: number = TURN.before; private swings = -1; private was = { air: false, duck: false, face: 0, run: 0, x: 0 }; private small = false; private leant = false; private struck: number | null = null;

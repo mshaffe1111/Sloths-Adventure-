@@ -80,3 +80,13 @@ All three rounds, and doing nothing, on the guardians' frame. Page: `python3 too
 
 ## Not there
 The scene before.
+
+## Wed 12-30, the lead's five points after he played 5633571ec8 (this replaces what stands above about "Two hearts gone in it")
+- **Round one asks something.** A coal beside him that he lets lie 1.4 s swells for 1 s, shivers, bursts, and singes who is within 96 px. The first is free, the next a heart, Easy none. As it swells it follows him no more: stepping aside is right too. Who stands still is shy with him: nothing bursts. At the first swell Dot: "Tap it back!"
+- **The lava round, after the second heart:** the middle stone is cool, and one sees it: pale blue, grass on it, cold air. No coal and no sparks make it red, and who stands on it has the next coal there. Dot: "The middle one stays cool!" (MY WORDS, to be approved.) The hidden times (red held longer) are out.
+- A late hand is learnt by 0.05 s a coal (was 0.07).
+- **Hearts, 60 plays each, Normal, whole fight:** ordinary 0; the frame's child 0.73, 98 % at most 3; the same child 0.08 s later 1.08, 98 %; 0.18 s later 1.57, 97 %. Nobody is out of lives. Round one costs none of them a heart: they hit in time.
+- **No white picture.** Painted steam (the first world's dust puff, made pale; $0) wells out of the pot over him, 1.5 s. A pale light over the whole picture once: at most 0.4, 0.28 s.
+- **A tap hurries each line** in the turns after a round and in the end (frame: `GuardRound.hurries`, unset for all others). Who taps: the end in 35 s; who does not: about 51.
+- "5.4 s with nothing moving": the turn after round one. He has stood up ("Oh.") and Pokey says "It starts with \"I am to burn you.\" You did that part." Nobody is asked for anything. After "Do something. I am not looking." Dot speaks at once.
+- `coal-cool-steam.webp`: these moments, upright.
