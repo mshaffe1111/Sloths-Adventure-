@@ -27,7 +27,7 @@ test('9-1: nothing grows on hot ground or in the basin; on the next level everyt
 });
 test('World 9\'s hand-made rock is open rock, from the first bake on; a rolled level of it, and the next world, are not', () => {
   for (const id of ['9-1', '9-3', '9-4']) { new RealPlay(id, 1); assert.equal(openRock(), true, id); }
-  new RealPlay('9-6', 1); assert.equal(openRock(), false, '9-6'); new RealPlay('9-1', 1); new RealPlay('10-1', 1); assert.equal(openRock(), false, '10-1');
+  new RealPlay('9-9', 1); assert.equal(openRock(), false, '9-9'); new RealPlay('9-1', 1); new RealPlay('10-1', 1); assert.equal(openRock(), false, '10-1');
 });
 
 /** 9-1 at its first flag, and its stick */

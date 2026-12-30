@@ -451,7 +451,7 @@ export function drawLip(ctx: C, w: number, x0: number, x1: number, y: number, vi
   const cut = dry.length > 0 || !!ends?.left || !!ends?.right;
   if (cut) {
     // (its ground from end to end, its flowers from gap to gap: lipGap)
-    ctx.save(); ctx.beginPath(); const line = y - 9, lay = (p: number, q: number, l: boolean, r: boolean) => { if (q <= p) return; ctx.rect(p, line, q - p, top + h + 4 - line); const m = l ? lipGap(w, p, 1) : p, n = r ? lipGap(w, q, -1) : q; if (n > m) ctx.rect(m, top - 4, n - m, line - top + 4); };
+    ctx.save(); ctx.beginPath(); const line = y + 1, lay = (p: number, q: number, l: boolean, r: boolean) => { if (q <= p) return; ctx.rect(p, line, q - p, top + h + 4 - line); const m = l ? lipGap(w, p, 1) : p, n = r ? lipGap(w, q, -1) : q; if (n > m) ctx.rect(m, top - 4, n - m, line - top + 4); }; /* (from the ground itself: from 9 px over it the foot of a bloom that hangs low stood at the end as a red square, DIRECT-53, 12-30) */
     let from = ends?.left ? x0 : a - LIP_W, open = !!ends?.left; for (const q of dry) { lay(from, q.x0 + 6, open, true); if (q.x1 - 6 > from) { from = q.x1 - 6; open = true; } } lay(from, ends?.right ? x1 : b + LIP_W, open, !!ends?.right); ctx.clip();
   }
   for (let x = Math.floor(a / LIP_W) * LIP_W; x < b; x += LIP_W) {
