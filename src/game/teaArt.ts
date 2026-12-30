@@ -39,7 +39,7 @@ const dot = (c: C, col: string, x: number, y: number, rx: number, ry = rx) => { 
 function face(c: C, f: Face, lx: number, ly: number, t: number) {
   const glad = f === 'glad' || f === 'true', wide = f === 'brave' || f === 'oh' ? 1.16 : 1, blink = f !== 'true' && f !== 'oh' && t % 4.3 < 0.13; c.lineCap = 'round'; c.lineJoin = 'round';
   // (her cheeks)
-  for (const m of [-1, 1]) { const a = glad ? 0.55 : f === 'polite' ? 0.08 : 0.22; for (const [r, k] of [[9, 0.35], [6.6, 0.45], [4.2, 0.5]] as const) { c.globalAlpha = a * k; dot(c, '#d66056', m * 20, 5, r, r * 0.62); } } c.globalAlpha = 1;
+  for (const m of [-1, 1]) { const a = glad ? 0.55 : f === 'polite' ? 0.08 : 0.22; c.save(); c.translate(m * 20, 5); c.scale(1, 0.62); const g = c.createRadialGradient(0, 0, 1, 0, 0, 10); g.addColorStop(0, `rgba(214,96,86,${a})`); g.addColorStop(0.5, `rgba(214,96,86,${a * 0.6})`); g.addColorStop(1, 'rgba(214,96,86,0)'); c.fillStyle = g; c.fillRect(-10, -10, 20, 20); c.restore(); }
   // (three small pairs, beads)
   for (const [ex, ey, r] of BEADS) for (const m of [-1, 1]) {
     const x = m * ex; c.strokeStyle = INK; if (f === 'true' || blink) { c.lineWidth = 1.1; c.beginPath(); c.arc(x, ey + r * 0.6, r * 0.9, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); continue; }
@@ -68,8 +68,8 @@ function face(c: C, f: Face, lx: number, ly: number, t: number) {
 }
 /** from her shoulder to her hand: a leg of hers, drawn as long as it must be, with its own soft bend (its foot lies there from where it joins her, px) */
 const REACH = { x: -84, y: 87 } as const, SPAN = Math.hypot(REACH.x, REACH.y), LIES = Math.atan2(REACH.y, REACH.x);
-/** THE HOSTESS, the middle of her face at (x, y), on her thread from `top`. `looks`: what her eyes are on; `arms`: where her hands are; `collar`: the General's iron is still on her */
-export function drawQueen(c: C, x: number, y: number, looks: { x: number; y: number }, t: number, top: number, arms: ReadonlyArray<readonly [number, number]>, f: Face, collar: boolean) {
+/** THE HOSTESS, the middle of her face at (x, y), on her thread from `top`. `looks`: what her eyes are on; `arms`: where her hands are; `glow`: how much the General's iron glows on her, 0 to 1; it never comes off (World 10 shows how: the lead, 12-30) */
+export function drawQueen(c: C, x: number, y: number, looks: { x: number; y: number }, t: number, top: number, arms: ReadonlyArray<readonly [number, number]>, f: Face, glow: number) {
   const soft = f === 'glad' || f === 'true', droop = f === 'polite' ? 0.16 : f === 'brave' ? 0.07 : soft ? -0.1 : 0, still = f === 'brave' || f === 'oh' || f === 'polite'; x += soft ? 3.5 * Math.sin(t * 3) : 0; const breath = 1 + 0.008 * Math.sin(t * 2.1);
   thread(c, x, top, y - 82); const w = (k: number) => (still ? 0.012 : 0.045) * Math.sin(t * 1.5 + k);
   // (three pairs of legs, the far one in the shade; in front of them her back; and her arms behind her head)
@@ -78,16 +78,12 @@ export function drawQueen(c: C, x: number, y: number, looks: { x: number; y: num
   for (const m of [-1, 1]) { leg('legA', m, 46, -24, -0.24 - droop + w(2 + m)); leg('legB', m, 38, -6, -0.35 - droop * 0.6 + w(4 + m)); }
   c.save(); c.translate(x, y - 46); part(c, 'dome', 1, breath); c.restore();
   for (const [ax, ay] of arms) { const m = ax < x ? -1 : 1, sx = x + m * 42, sy = y - 20, dx = -Math.abs(ax + m * 4 - sx), dy = ay - 2 - sy, l = Math.hypot(dx, dy); c.save(); c.translate(sx, sy); if (m > 0) c.scale(-1, 1); c.rotate(Math.atan2(dy, dx)); c.scale(l / SPAN, 0.95); c.rotate(-LIES); part(c, 'legA'); c.restore(); }
-  if (collar) { c.save(); c.translate(x, y + 14); part(c, 'collar', 0.72, 0.68); c.restore(); } // (round her neck: under her chin one sees it)
+  // (round her neck: under her chin one sees it)
+  c.save(); c.translate(x, y + 14); part(c, 'collar', 0.72, 0.68); if (glow > 0.01) { c.lineCap = 'round'; for (const [w, q] of [[13, 0.12], [7, 0.2], [2, 0.5]] as const) { c.strokeStyle = `rgba(176,34,28,${(q * glow).toFixed(3)})`; c.lineWidth = w; c.beginPath(); c.ellipse(0, 0, 50, 35.5, 0, 0.1 * Math.PI, 0.9 * Math.PI); c.stroke(); } } c.restore();
   c.save(); c.translate(x, y); part(c, 'head'); c.scale(K, K); face(c, f, Math.max(-1, Math.min(1, (looks.x - x) / 150)), Math.max(-1, Math.min(1, (looks.y - y) / 110)), t); c.restore();
 }
 /** her hand behind what it holds */
 export const drawHand = (c: C, x: number, y: number, m: number) => put(c, 'hand', x - m * 7, y - 9, m, 0.95, m * 1.5);
-/** the collar, off: `u` 0 to 1 it falls, 1 to 2 it rolls under the table and lies (the lead, 12-29: no word about it, nobody picks it up) */
-export function drawCollarOff(c: C, x: number, y: number, floor: number, u: number, way: number) {
-  if (u < 1) { const k = u * u; c.save(); c.translate(x, y + 14 + (floor - 23 - y) * k); c.rotate(way * 0.5 * u); part(c, 'collar', 0.72 - 0.28 * u, 0.68 - 0.51 * u); c.restore(); return; }
-  const r = Math.min(1, u - 1), e = 1 - (1 - r) * (1 - r); put(c, 'collarLies', x + way * 34 * e, floor - 7 + (r < 1 ? -5 * Math.abs(Math.sin(r * 9)) * (1 - r) : 0), 1, 1, way * 0.22 * (1 - e) * Math.sin(r * 14));
-}
 export function thread(c: C, x: number, y0: number, y1: number) { c.strokeStyle = 'rgba(250,246,255,.9)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1); c.stroke(); }
 /** a soft shadow, painted once and then only laid down (PERFORMANCE-RULES §8) */
 let SHADE: HTMLCanvasElement | null = null;

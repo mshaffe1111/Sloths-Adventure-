@@ -15,9 +15,10 @@ def ring(w,h,t,Z=8):
     for i in range(14):
         q=i*2*np.pi/14+.22; px,py=cx+np.cos(q)*(w/2-t*.42),cy+np.sin(q)*(h/2-t*.42); e=1.7-np.hypot(x-px,y-py); b=over(b,(36,32,40),aa(e+.7)); b=over(b,(150,148,160),aa(e)); b=over(b,(206,204,214),aa(.6-np.hypot(x-px+.5,y-py+.5)))
     return b,(cx,cy)
-b,c=ring(146,112,7); add('collar',b,c,1,8); b,c=ring(60,17,4.2); add('collarLies',b,c,1,8)
+b,c=ring(146,112,7); add('collar',b,c,1,8)
 add('cup',CUP,(61,80),46/122,1); q=CUP.copy(); blue=np.clip((q[...,2]-q[...,0])/40,0,1)[...,None]; q[...,:3]=q[...,:3]*(1-blue)+q[...,[2,1,0]]*np.array((1.1,.42,.42))*blue
 Y=np.mgrid[0:82,0:122][0]; band=((Y>26)&(Y<44))[...,None]*(q[...,3:]/255)*np.clip((q[...,:3].min(-1,keepdims=True)-150)/50,0,1); q[...,:3]=q[...,:3]*(1-.72*band)+np.array((214,66,70),np.float32)*.72*band; add('quick',np.clip(q,0,255),(61,80),43/122,1,.86)
+MUGP=P(1832,1535,146,110); add('great',MUGP,(73,107),64/146,1)
 add('pot',POT,(89,70),50/178,1)
 add('armchair',ARMCHAIR,(109,232),88/218,1); f=ARMCHAIR.copy(); yy,xx=np.mgrid[0:236,0:218]; m=np.clip((yy-(150-.0*xx))/5,0,1)[...,None]; add('armchairFront',f*m,(109,232),88/218,1)
 tc=tall_chair(); hh,ww=tc.shape[:2]
