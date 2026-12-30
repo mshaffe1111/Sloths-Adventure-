@@ -15,6 +15,8 @@ export interface TapCoalRow {
   n: number; beside: number;
   /** the lamp's bowl: where the last one stays; none: it is never the last (a toy that goes on) */
   lamp?: { x: number; up: number };
+  /** [ENG-W5F] it never comes down, nor lies, further on than this (world x): lava beyond (drakeWall.ts) */
+  ends?: number;
   /** a small spark hops out of the lamp when it burns and comes with him, to the mat here (littleSpark.ts) */
   mat?: number;
   /** the first coal he ever taps: it rolls right up to his foot and lies there, he looks down at it; and Dot says this if he has not hit it for so long: TAP.told (eight words at most) */
@@ -92,7 +94,7 @@ function comes(c: Coal, r: TapCoalRow, x: number, easy: boolean) {
   const off = c.lies ? TAP.beside[(c.taps - (r.n - r.beside)) % TAP.beside.length] : TAP.short;
   c.x = r.from.x; c.y = r.floor - r.from.up;
   // (the first finds him still running up to the place: it comes down ahead of the place, not behind him)
-  const him = c.taps ? x : Math.max(x, r.x - 40), end = r.lamp ? r.lamp.x - TAP.post : Infinity, to = him + off > end ? Math.min(him - Math.abs(off), end) : him + off;
+  const him = c.taps ? x : Math.max(x, r.x - 40), end = r.lamp ? r.lamp.x - TAP.post : r.ends ?? Infinity, to = him + off > end ? Math.min(him - Math.abs(off), end) : him + off;
   c.side = to < him ? -1 : 1;
   const T = c.sulks ? TAP.come * TAP.gentle : TAP.come * paceOf(c.run, easy) * (easy ? 1.08 : 1);
   fly(c, to, r.floor - TAP.r, c.sulks ? TAP.arch * 0.5 : TAP.arch + TAP.archMore * c.loft, T);
@@ -172,7 +174,7 @@ export function stepCoal(c: Coal, r: TapCoalRow, dt: number, him: { x: number; y
 /** the next hop: toward his arm's length on its own side of him, or on the spot. One that lies beside him stays there, a while */
 function hopOn(c: Coal, r: TapCoalRow, x: number, easy: boolean) {
   const first = !!r.tells && !c.taps, [h, T0] = c.hop < TAP.hops.length ? TAP.hops[c.hop] : first ? [TAP.stirs, TAP.spot[1]] as const : TAP.spot, stay = c.lies && c.hop < TAP.hops.length + 8, T = T0 * (c.hop < TAP.hops.length ? paceOf(c.run, easy) : 1);
-  const off = first ? TAP.foot : TAP.stand, end = r.lamp ? r.lamp.x - TAP.post : Infinity;
+  const off = first ? TAP.foot : TAP.stand, end = r.lamp ? r.lamp.x - TAP.post : r.ends ?? Infinity;
   // (he stands at the post: then on this side of him, and never beyond it)
   if (!stay) c.side = c.x < x || x + off > end ? -1 : 1;
   const want = stay ? c.x : Math.min(end, x + c.side * off), left = Math.max(1, TAP.hops.length - 1 - c.hop), most = TAP.follow * T, go = (want - c.x) / (c.hop < TAP.hops.length ? left : 1);

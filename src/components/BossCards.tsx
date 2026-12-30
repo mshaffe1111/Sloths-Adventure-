@@ -30,7 +30,6 @@ export const BOSS_DOT_LINE: Record<number, string> = {
   5: 'Jump the venom, then hit what glows.',
   6: 'Low sweep, jump. High swipe, duck.',
   8: 'Shut your eyes when I say, Pokey.', // (the lead, 12-26)
-  9: 'Fire comes at chest height. Duck or jump!',
   10: 'The last giant. Hit whatever glows!',
   11: 'He copies you. Wait for the red glow.',
 };
