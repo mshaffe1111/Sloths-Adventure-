@@ -5,6 +5,8 @@
  * between; Easy never harder than Normal.
  * Planted faults: reference/qa-reports/BUILD-19/planted-faults.py (each one turns a named test here red).
  */
+import { setDifficulty } from '../../difficulty.ts';
+import { RealPlay } from '../../realPlay.ts';
 import { easyStage } from '../../easyMode.ts';
 import { generateStage } from '../../stageGenerator.ts';
 import '../../headlessDom.ts';
@@ -127,6 +129,10 @@ test("1-9's boas: the designed eleven on both settings, the second on the stair 
 test("1-9 on Easy as it is played: ten boas; Normal has its eleven", () => {
   const boas = (d: 'normal' | 'easy') => { const g = generateStage(cfg, d); return (d === 'easy' ? easyStage(g) : g).enemies.filter((e) => e.type === 'boa').length; };
   assert.deepEqual([boas('normal'), boas('easy')], [11, 10]);
+});
+test("1-9 on Easy still asks for 21 petals as it is played, though a boa is gone: its goal counts petals, never animals (it asked for 12 for an afternoon, 12-30; REL-52 saw it)", () => {
+  setDifficulty('easy');
+  try { const st = (new RealPlay('1-9', 1) as unknown as { stage: { config: { targetCount: number }; enemies: unknown[] } }).stage; assert.deepEqual([st.config.targetCount, st.enemies.length], [21, 12]); } finally { setDifficulty('normal'); }
 });
 test("beat 2: the freeze boa a root step below the bough he stands on, inside its engage from the step's edge, so a rear can't reach him there", () => {
   for (const d of BOTH) for (const seed of SEEDS) {

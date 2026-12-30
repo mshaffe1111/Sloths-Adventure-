@@ -68,7 +68,7 @@ The lead's and SCOUT-W7's wishes. Picture: `last-look.jpg`, in DIRECT-58's own l
 
 37 tests green before the petals (friends, 7-4's level, heads), 26 after them (friends, level). Draw check and lock NOT RUN on it.
 
-## Painted (7320ec7a3e16759f01838ff9f846b78b05c49e52, on t-direct-58's 7600ca10d; 8:31 PM)
+## Painted (7320ec7a3e16759f01838ff9f846b78b05c49e52, on t-direct-58's 7600ca10d; 8:27 PM)
 ART-W6's carved friends and green vine, ENG-W6BASKET's painted heads (d77d36dc9), one picture for all. Picture: `painted.jpg`; the level's floors are still gray.
 - The round one's arm round its friend's shoulders, asleep: kept, in ART-W6's parts.
 - If the picture does not come: plain shapes, palms and vine; he can still climb out (looked at with the picture blocked).

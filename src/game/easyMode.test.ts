@@ -9,6 +9,7 @@ import { buildProtoStage, HAND_STAGES } from './protoStage.ts';
 import { buildW2Stage, W2_STAGES } from './w2Stages.ts';
 import { costsHere, easyStage, handTakesHearts } from './easyMode.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
+import { goalCountsPetals, goalHave } from './goals.ts';
 import { DOT_STAGE_ID, MEECA_STAGE_ID } from './extraStages.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
@@ -76,7 +77,9 @@ test('easy: fewer animals, a goal that still can be met, and a heart at every fl
     after += e.enemies.length;
     for (const t of new Set(n.enemies.map((x) => x.type))) assert.ok(e.enemies.some((x) => x.type === t), `${cfg.id}: keeps a ${t}`);
     if (cfg.objectiveType === 'purge' || cfg.objectiveType === 'gauntlet') {
-      assert.ok(e.config.targetCount <= e.enemies.length && e.config.targetCount <= cfg.targetCount, `${cfg.id}: goal ${e.config.targetCount} of ${e.enemies.length}`);
+      // (1-9 is a fight by name, and its goal is petals: what it counts is what has to be there, goals.ts)
+      const there = goalCountsPetals(cfg) ? goalHave(e)! : e.enemies.length;
+      assert.ok(e.config.targetCount <= there && e.config.targetCount <= cfg.targetCount, `${cfg.id}: goal ${e.config.targetCount} of ${there}`);
     }
     const heartAt = (cp: { x: number; y: number }) => e.collectibles.some((c) => (c.type === 'heart' || c.type === 'super_heart') && Math.abs(c.x - cp.x) < 260 && Math.abs(c.y - cp.y) < 260);
     // (H1, hearts follow risk (Matt 11-05, "a heart only after real risk"; the lead 11-06: gen2 only; the lead 11-12, P12S: by the rule,

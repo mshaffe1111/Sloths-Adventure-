@@ -1,4 +1,4 @@
-# 9-7 Vent Riding in its place in the game (ENG-STEPFOOT, Wed 12-30, 2:05 PM)
+# 9-7 Vent Riding in its place in the game (ENG-STEPFOOT, Wed 12-30, 2:02 PM)
 
 `8778cbc803e02e95d7e98addff99b8f9684210f8`, on ENG-W5H's one join 570ba05d3f, with ART-W6's long sleepers (a3d36546e8) in it. In the game it is stage 9-7 (`window.__play('9-7')` in the dev build); the toy page is still there (`python3 tools/testlink/build.py --toy bentp`).
 Pictures: game-*.jpg the REAL game (before the slope of the lower mountain was set back); upright.jpg, sideways.jpg, win-*.jpg the toy page on this state.
