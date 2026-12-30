@@ -123,7 +123,7 @@ export class Ferry {
       if (this.t > (d > 0 ? F.air : 0.9)) { if (this.round === 1 && this.n >= this.need) this.go('done'); else this.go('calm'); }
     } else if (this.mode === 'bite' || this.mode === 'dunk') { to = this.dir * 6 * D * Math.max(0, 1 - this.t * 2); if (this.t > 1.5) this.go('calm'); }
     else if (this.mode === 'gape') {
-      const long = !this.count.throws.length && !this.vain && !this.n ? F.waits1 : this.eased ? F.gape.easy : F.gape[set], [a, b] = F.near[set]; if (on) this.hard = Math.max(this.hard, Math.max(0, Math.min(1, (s - a) / (b - a)))); to = lever * 3 * D - 5 * D * Math.min(1, this.t) * (0.4 + 0.6 * this.hard);
+      const long = this.breath, [a, b] = F.near[set]; if (on) this.hard = Math.max(this.hard, Math.max(0, Math.min(1, (s - a) / (b - a)))); to = lever * 3 * D - 5 * D * Math.min(1, this.t) * (0.4 + 0.6 * this.hard);
       // (nobody came near: he yawns, and shuts it again. It snapped, and threw who stood on his tail, as Dot says, on to his nose: DIRECT-53)
       if (this.t > long && this.hard < this.great) { this.vain++; this.again = true; this.yawned = 0.6; this.go('calm'); out.push('yawn'); }
       else if (this.t > long) { this.go('slam'); this.since = 0; out.push('slam'); this.turn += 1.6 + 2.6 * this.hard; this.flown = this.thrown = false;
@@ -146,6 +146,10 @@ export class Ferry {
   /** where one steps on: in the picture before Pokey, never on his spot or behind him */
   private place(s: number) { const F = FERRY; return s + F.before < F.neck - 20 ? Math.max(F.root + 30, s + F.before) : s - F.before; }
   /** how much he runs about, over the last seconds (px/s) */ private busy = 0; private lastS = 0; private no = 0; private from = 0; /** he tips him more gently now */ gentle = false;
+  /** round two: how long the jaws stand open before he bites (s); the first bite waits for Pokey */
+  private get breath(): number { const F = FERRY; return !this.count.throws.length && !this.vain && !this.n ? F.waits1 : this.eased ? F.gape.easy : F.gape[this.set]; }
+  /** he only winds up, and nothing he does can cost a heart yet: he shows which way he will tip, or draws breath with his jaws open (to a tenth of a second before the bite) */
+  get winds(): boolean { return this.mode === 'tell' ? this.t < FERRY.tells[this.set] - 0.1 : this.mode === 'gape' && this.t < this.breath - 0.1; }
   /** he lies level enough to swim */
   get lies(): boolean { return Math.abs(this.angle) < FERRY.level[this.set]; }
   /** round three, a step: who is on, where they wander, how it lies; the angle it goes to */

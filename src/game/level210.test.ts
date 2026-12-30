@@ -14,6 +14,7 @@ import { CREATURE_LORE } from './creatureLore.ts';
 import { FERRY_GUARDIAN } from './direct/level210.ts';
 import { GameEngine } from './engine.ts';
 import { guardianFaults } from './guardian.ts';
+import { validateStage } from './levelCheck.ts';
 import type { FerryPiece } from './pieces/ferryPiece.ts';
 import { RealPlay } from './realPlay.ts';
 import { sceneList, unlockedScenes } from './sceneList.ts';
@@ -69,4 +70,8 @@ test('on the drawn buttons, upright, his feet stand over the top of Kick in ever
       }
     }
   } finally { setControlStyle('screen'); }
+});
+test('THE LEVEL CHECK knows who carries him over: the far bank is reached on his back, and without him it is not (ENG-W6MUD, 12-30)', () => {
+  const l = LVL(); assert.equal(stageDescription(l, 'normal'), 'Ride him across the river.');
+  for (const s of ['normal', 'easy'] as const) { const st = generateStage(l, s); assert.deepEqual(validateStage(st).errors, [], s); assert.ok(validateStage({ ...st, ferry: undefined }).errors.some((e) => /^exit platform \d+ is not reachable$/.test(e)), `${s}: no back, no way over`); }
 });

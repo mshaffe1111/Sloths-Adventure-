@@ -12,6 +12,7 @@ import { dugView, dugWalls } from './dugView.ts';
 import { faceView } from './faceView.ts';
 import { stickView } from './stickInsect.ts'; // (ENG-W9FIRE)
 import { floorOf, mothRides } from './mothReach.ts'; // (ENG-W5F)
+import { FERRY } from './ferry.ts'; // (DIRECT-64)
 import { riseRides } from './riseReach.ts'; // (ENG-W5G)
 import { swoopView } from './swoopView.ts'; // (ENG-SWIM)
 import { troopView } from './troopView.ts'; // (ENG-W5E)
@@ -1556,6 +1557,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     if (stage.moths) for (const r of mothRides(stage.moths, stage.greatMoth)) { const a = floorOf(ground, r.from), b = floorOf(ground, r.to); if (a && b) link(pid(a), pid(b)); }
     // (his head and the heat, 9-2: riseReach.ts; ENG-W5G)
     if (stage.rises) for (const [a, b] of riseRides(stage.rises, ground)) link(`p${a}`, `p${b}`);
+    // (the back that swims him over, 2-10: ferry.ts. Who comes onto it is carried to the far bank, and only there: the floor past his tip, over the water; DIRECT-64)
+    if (stage.ferry) { const back = plats.find((p) => p.id === stage.ferry!.id), far = plats.find((p) => p.x > stage.ferry!.row.x + FERRY.tip && p.y < stage.ferry!.row.water && stage.exitTotemX >= p.x && stage.exitTotemX <= p.x + p.width); if (back && far) link(pid(back), pid(far)); }
     // (the moth who carries him home, 8-9: woodVoice.ts `lift`. She comes to his call, sits down beside him and flies him to where she sleeps: from every floor she hears him on and has room on; ENG-W6BASKET)
     for (const m of stage.woodVoice?.moths ?? []) if (m.lift) { const to = plats.find((p) => Math.abs(p.y - m.floor) < 2 && p.x <= m.x && p.x + p.width >= m.x); if (to) for (const p of plats) if (p !== to && p.y > m.floor && p.width >= 2 * WOOD.moth.beside && Math.hypot(Math.max(p.x + WOOD.moth.beside, Math.min(p.x + p.width - WOOD.moth.beside, m.x)) - m.x, p.y - m.floor) < WOOD.hears.him - 40) link(pid(p), pid(to)); }
     // (ENG-W6CLAW: the marked roots' undersides, clawReach.ts: rolled to, caught, let go of)

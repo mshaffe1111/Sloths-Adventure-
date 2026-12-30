@@ -34,8 +34,8 @@ test('the map and the start card ask what the level asks, and nobody is told to 
   const l = LVL();
   assert.equal(stageDescription(l, 'normal'), 'Find out what the big one wants.');
   assert.equal(goalInfo(l).line, 'This stage: Find out what the big one wants');
-  // (every guardian who is fought says what it said, and has no card; 8-10's own words: level810.test.ts)
-  for (const q of generateAllLevels().filter((k) => k.objectiveType === 'boss_lair' && k.worldIndex !== 7 && k.worldIndex !== 8)) { assert.match(q.description, /^Face .*hit back\.$/); assert.equal(goalInfo(q).line, ''); }
+  // (every guardian who is fought says what it said, and has no card; 2-10's and 8-10's own words: level210.test.ts, level810.test.ts)
+  for (const q of generateAllLevels().filter((k) => k.objectiveType === 'boss_lair' && ![2, 7, 8].includes(k.worldIndex))) { assert.match(q.description, /^Face .*hit back\.$/); assert.equal(goalInfo(q).line, ''); }
 });
 
 test('no scene and no card before it: the level opens on him, asleep; every other guardian still speaks first', () => {
