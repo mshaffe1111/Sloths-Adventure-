@@ -1,0 +1,25 @@
+# 9-10 read cold (DIRECT-63, Wed 12-30)
+
+Build: t-eng-w5f 6144769c7d2c24503c544291ce00fafe16fbaec3, the shipped build, Normal, phone sizes 390x844 and 844x390.
+Played in turns with keys; not with a thumb, not on a real phone, no sound heard. I read nothing about him before the first two runs.
+
+| run | way in | save | time | stars | hits |
+|---|---|---|---|---|---|
+| 1 upright | World Map, Play | finished levels, Dot remembers nothing | 2:59 | 2 | 2 |
+| 2 sideways | Continue | the same | 3:00 | 3 | 1 |
+| 3 sideways | Continue | the same, with Dot's lessons learned | 3:38 | not noted | 2 |
+
+No page errors in any run.
+
+**May it go out: yes, once these three are cured.**
+
+1. `1-grey-square.jpg`: as the lava closes, a flat grey square lies over the rock for about 0.6 s (all three runs), and the lava is rock in one frame. `src/game/drakeWallArt.ts:155` `cools()` fills with `G.lava` '#8e8e98' (line 12), the drawing-board colour.
+2. `2-card-on-his-face.jpg`: sideways, Pokey's "It starts with..." lies across his face for about 3.5 s, as he shows it for the first time (both sideways runs).
+3. `3-third-arm.jpg`: he drinks with a third arm, from under his chin and across the lava crack, while his own two stand beside it. It is the last picture, under WELCOME. The cup is another cup in his hand than in Pokey's.
+
+Next, not needed for the release:
+
+4. `4-hit-it-and-red.jpg`: he heads the ball back, and the sparks redden my own plate although I hit it in time. It cost me a heart in both sideways runs, the first time I met it. It is meant (`drakeFloor.ts` `struck()`); I would make the first one free.
+5. `6-late-ow-new-phone.jpg`: when Dot remembers nothing (runs 1 and 2; a save loaded on a new phone, `saveFile.ts:67`, by reading), her beginner tips fill the queue: "Ow!" comes 10 s late as he first hops with me, "Hop! He'll copy you." comes in the ending, "You sound terrible" answers "That is my pot.", and "It says for visitors. So sit down." is never shown. In run 3 all of these were right. The fight hands the words on at `pieces/guardianPiece.ts:58`; behind that nothing drops them for being late.
+6. `5-talk-picture.jpg`: in the talk he is a grey figure smaller than Pokey, right after filling half the cave.
+7. After "Now me. Is this anything?" he ducks and waits; I stood 8 s and nobody helped. Any move is accepted.
