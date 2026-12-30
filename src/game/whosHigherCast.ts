@@ -7,6 +7,7 @@ import { SKY, Sky, SkyRound } from './whosHigher.ts';
 import { drawSky } from './whosHigherArt.ts';
 import { drawEgg, drawHer } from './whosHigherHer.ts';
 
+const heard = new WeakMap<Sky, number>(), air = () => sound.playWhoosh(), SOUNDS: Record<string, () => void> = { marks: () => sound.playEagleScreech(), twice: air, wake: air, lane0: air, lane1: air, lane2: air, shrug: air, chime: () => sound.playWindChime(), rolls: () => sound.playKnock() };
 const skyOf = (g: { rounds: readonly unknown[] }) => (g.rounds[0] as SkyRound).S;
 const EAGLE_CAST: GuardianCast = {
   rounds: (row, easy) => { const two = row.rounds[1], S = new Sky(EAGLE_SKY, easy ? SKY.easy : SKY.normal, easy, (easy ? two.easyNeed : undefined) ?? two.need ?? row.need); return [0, 1, 2].map((i) => new SkyRound(i, S)); },
@@ -25,6 +26,10 @@ const EAGLE_CAST: GuardianCast = {
   },
   // (the egg comes: his arms go up by themselves)
   hero(c, host, g) { const S = skyOf(g); if (!S.hands) return false; return drawHeroSprite(c, { ...host.player, vx: 0, vy: 60, grounded: false }, host.t); },
+  // (what she does is heard as it begins: her cry as her shadow comes for him, the chime before its wind, the air as she comes down and as it blows. The log of the rule says when)
+  runs(host, g) {
+    const S = skyOf(g), from = heard.get(S) ?? S.log.length; heard.set(S, S.log.length); for (const what of S.log.slice(from)) SOUNDS[what]?.(); void host;
+  },
   hears(e, host, g) { const S = skyOf(g); if (e.what === 'got') { sound.playStar(g.have); host.shake(0.12); } else if (e.what === 'miss') { sound.playLand(0.6); host.shake(0.25); } else if (e.what === 'won') sound.playRoadStep(12); else if (e.what === 'moment' && e.name === 'crack') sound.playKnock(); else if (e.what === 'moment' && e.name === 'hatch') sound.playStar(2); void S; },
   knows(g, h): GuardDoes {
     const S = skyOf(g), R = S.R, feet = R.floor - h.y, to = (x: number, by = 10): GuardDoes => (Math.abs(x - h.x) < by ? {} : { goes: x > h.x ? 1 : -1 });

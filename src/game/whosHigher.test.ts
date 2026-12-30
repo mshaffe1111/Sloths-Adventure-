@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { EAGLE_ROW, EAGLE_SKY, EAGLE_TOY, eagleLayout } from './direct/eagleHarness.ts';
 import { guardianFaults } from './guardian.ts';
+import { sound } from './audio.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy } from './guardianPlay.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { SKY, type Sky, type SkyRound } from './whosHigher.ts';
@@ -104,4 +105,16 @@ test('WHAT SHE COSTS (the lead, 12-30): an ordinary hand about one heart, a chil
 });
 test('SHE AIMS WHERE HE IS GOING: who runs on runs into the second shadow, seen a whole second; who stops or turns is not touched', () => {
   for (const stops of [false, true]) { const t = toy(); marked(t); t.S.storeys = t.S.landed = 1; t.S.winds.length = 0; t.p.hp = 5; const right = t.S.mark!.x < 450; t.p.x = t.S.mark!.x = right ? 100 : 800; /* (a long way to run) */ const run: Pad = right ? { right: true } : { left: true }; t.run(3, run, () => t.S.mode === 'turns'); const m = t.S.mark!.x; const aims = Math.max(EAGLE_SKY.x0 + 80, Math.min(EAGLE_SKY.x1 - 80, t.p.x + (right ? 228 : -228))); assert.ok(Math.abs(m - aims) < 30 && Math.abs(m - t.p.x) > 60, `${m} ${t.p.x}`); t.run(3, () => (stops ? {} : Math.abs(t.p.x - m) > 30 ? run : {}), () => t.S.mode === 'pulls' || t.S.mode === 'glides'); assert.equal(t.q.g.count[0].misses, stops ? 0 : 1, `${stops}`); }
+});
+test('IT IS HEARD AS WELL AS SEEN: her cry as her shadow comes for him, a second or more before she is there; the chime a second before its wind', () => {
+  const was = { cry: sound.playEagleScreech, chime: sound.playWindChime }, at: Record<string, number[]> = { cry: [], chime: [] }; let c = 0; sound.playEagleScreech = () => { at.cry.push(c); }; sound.playWindChime = () => { at.chime.push(c); };
+  try {
+    const t = toy(); const clock = (till: () => boolean) => t.run(20, () => { c += DT; return {}; }, till); clock(() => t.S.mode === 'dives'); assert.equal(at.cry.length, 1); assert.ok(c - at.cry[0] >= 1, `${c - at.cry[0]}`);
+    const u = toy('normal', 1); c = 0; u.run(20, () => { c += DT; return {}; }, () => u.S.log.some((q) => q.startsWith('lane'))); assert.equal(at.chime.length, 1); assert.ok(c - at.chime[0] >= 1, `${c - at.chime[0]}`);
+  } finally { sound.playEagleScreech = was.cry; sound.playWindChime = was.chime; }
+});
+test('HELP HE CAN SEE (rule 12): after two winds he did not come up on she is tired, says she is not, hovers a storey lower on one spot between two lanes, and never covers either wind; he sits on her, and she is herself again', () => {
+  for (const s of BOTH) { let c = 0; const t = toy(s, 1), away = (): Pad => { c += DT; t.p.hp = 5; const m = t.S.mark; return !m || Math.abs(m.x - t.p.x) > 130 ? (c % 3 < 1.5 ? { right: true } : { left: true }) : m.x < 450 ? { right: true } : { left: true }; }; /* (up and down he walks, and does not dare) */ t.run(60, away, () => t.S.tired); assert.ok(t.S.tired, s); t.run(2.5, away); assert.ok(t.q.g.hasSaid('I am not tired. I am hovering.')); assert.ok(EAGLE_SKY.lanes.some((x) => Math.abs(Math.abs(t.S.x - x) - 140) < 4), `${t.S.x}`); assert.ok(t.S.h < SKY.flies[1] - SKY.storey[1] * t.S.storeys - 20);
+    let covered = 0; t.p.hp = 5; t.run(14, {}, () => { for (const w of t.S.winds) if (w.t < w.lasts && t.S.covers(w.x)) covered++; return false; }); assert.equal(covered, 0); assert.ok(!t.S.log.slice(t.S.log.indexOf('tired')).includes('marks'), 'she comes down for nobody');
+    Object.assign(t.p, { x: t.S.x, y: F - t.S.h - 60, vx: 0, vy: 60, grounded: false }); t.run(2, { jump: true }, () => !!t.S.rider); assert.ok(t.S.rider && !t.S.tired); }
 });

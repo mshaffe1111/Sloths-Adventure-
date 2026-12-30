@@ -40,6 +40,7 @@ export function poseOf(S: Sky, t: number): Pose {
   else if (m === 'marks' || m === 'turns') { both(beat(13, 0.2, -0.5)); P.tilt = 0.16; P.head = 0.28; }
   else if (m === 'pulls') { both(beat(16, 0.45, -0.1)); P.tilt = -0.14; }
   else if (m === 'down') { const k = ease(S.t * 0.7); P.near = P.far = 0.45 * k + (1 - k) * beat(14, 0.4); P.near = 0.3 * k + (1 - k) * P.near; P.wide = 0.8 - 0.22 * k; P.tilt = -0.1 * k; P.head = 0.1 - 0.14 * k; P.crest = 0.85; P.eye = 1; P.lid = 0.34; P.shut = S.t > 2.2; P.blush = 0.55; P.look = { x: 4, y: 3 }; }
+  else if (S.tired) { both(beat(15, 0.5, 0.05)); P.tilt = -0.16; P.head = 0.2 + 0.05 * Math.sin(t * 6); P.crest = 0.75; P.eye = 1; P.lid = 0.45 + 0.1 * Math.sin(t * 6); P.look = { x: 2, y: 4 }; }
   else if (covers) { both(beat(9, 0.05, -0.02)); P.wide = 0.95; }
   if (S.round === 2 && m !== 'down') { P.eye = 1; P.look = { x: 5, y: S.egg.mode === 'nest' || S.egg.mode === 'rolls' ? -5 : 3 }; P.crest = 0; }
   return P;
