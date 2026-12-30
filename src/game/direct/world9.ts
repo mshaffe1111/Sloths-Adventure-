@@ -16,7 +16,7 @@ import { LEVEL_95_REAL } from './level95.ts'; // (ENG-W5H)
 
 // (9-6's import)
 
-// (9-7's import)
+import { LEVEL_97 } from './level97.ts'; // (ENG-STEPFOOT)
 
 import { LEVEL_98 } from './level98.ts';
 
@@ -38,7 +38,7 @@ export const WORLD_9: readonly DirectLevel[] = [
 
   // (9-6: LEVEL_96, here)
 
-  // (9-7: LEVEL_97, here)
+  LEVEL_97,
 
   LEVEL_98,
 

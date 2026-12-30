@@ -60,7 +60,7 @@ const W8_MAP: ReadonlyArray<import('./types.ts').MapWord> = [
 ];
 
 /** ... and World 9's, for the levels laid by hand so far, by stage */
-const W9_MAP: Readonly<Record<number, import('./types.ts').MapWord>> = { 1: { word: 'Pepper Air', icon: 'shake' }, 2: { word: 'Hole by hole', icon: 'ascent' }, 3: { word: 'Over or under', icon: 'leaf' }, 4: { word: 'Lamplight', icon: 'sparkle' }, 5: { word: 'Red and black', icon: 'paw' }, 8: { word: 'Loose thread', icon: 'liana' } };
+const W9_MAP: Readonly<Record<number, import('./types.ts').MapWord>> = { 1: { word: 'Pepper Air', icon: 'shake' }, 2: { word: 'Hole by hole', icon: 'ascent' }, 3: { word: 'Over or under', icon: 'leaf' }, 4: { word: 'Lamplight', icon: 'sparkle' }, 5: { word: 'Red and black', icon: 'paw' }, 7: { word: 'Bent trees', icon: 'glide' }, 8: { word: 'Loose thread', icon: 'liana' } };
 
 /** stages 1-9 of each world (the tenth is the guardian's lair) */
 export const STAGE_PLAN: Record<number, StageSpec[]> = {
@@ -236,7 +236,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     // (9-5 and 9-7 changed places: the lead, 12-23. 9-5 is a direct level (direct/level95.ts): he turns a tower black, step by step, and it ends by itself beside who came after him)
     { ...S('sprint', 'Lava Steps', 'Red turns black, black turns red. Climb the tower over the lava.'), travel: 'up', end: 'turn the tower\u00a0black', untimed: true, asides: false },
     S('purge', 'Ash Fields', 'Clear the hunters off the ash fields.'),
-    S('sprint', 'Vent Riding', 'Open your leaf over the vents and ride the hot air.'),
+    // (9-7 is a direct level (direct/level97.ts): trees throw him up a mountain that is asleep, and it ends by itself in the mountain's last mouth. No clock: its lesson is to wait. Its words the lead's, 12-29)
+    { ...S('sprint', 'Vent Riding', 'Bend the tree. Wait for the mountain to breathe. Let go.'), end: 'fly up, tree by\u00a0tree', untimed: true, travel: 'right', asides: false },
     { ...S('sprint', "Pell's Thread", 'One loose thread goes into the old tower. Follow it up.'), travel: 'up', end: 'follow the thread\u00a0up' },
     S('gauntlet', "The Drake's Hoard", "Fight through the Drake's hoard and reach the shrine."),
   ] as StageSpec[]).map((q, i): StageSpec => ({ ...q, ...(W9_MAP[i + 1] ? { map: W9_MAP[i + 1] } : {}) })),

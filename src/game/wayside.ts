@@ -306,8 +306,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
       // (4: none. 9-4 is hand-made, direct/level94.ts: nobody there says "Visitor" now, and Dot speaks only to who is lost, WORDS_94)
       // (5: none. 9-5 is hand-made, direct/level95.ts, and says its own lines itself)
       6: dot('half', 'I\'m not touching the pouch. Look. Hands off. Wings off. I\'m a bird.'),
-      // (she mothers him, and catches herself: the confession at the foot of the mountain explains it)
-      7: dot('start', 'Sit straight. I didn\'t raise you to slouch. I didn\'t raise you.'),
+      // (7: none. 9-7 is hand-made, direct/level97.ts, and says its own lines itself: Dot's "Sit straight" too)
       // (8, Pell's Thread: nobody says a word in it, direct/level98.ts)
       9: talk(
         dot('start', 'Plan for the Drake: you say something dry, I panic, he gets confused. It\'s worked eight times.'),
