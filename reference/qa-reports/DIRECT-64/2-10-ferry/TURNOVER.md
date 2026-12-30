@@ -1,6 +1,16 @@
-# 2-10 THE FERRY: turnover for the join (DIRECT-64)
+# 2-10 THE FERRY: turnover (DIRECT-64)
 
-Written 11:56 AM ET, Tue 12-29. Read NOTES.md first. He lives in a toy (id 2-70) so far; 2-10 itself still has its old fight.
+Written 5:00 PM ET, Wed 12-30. IT IS THE REAL 2-10 NOW (direct/level210.ts), on the one guardians' base 20061a4507. The toy pages w210 and w210p still show the same layout alone.
+
+## What went out with the old fight
+bossDefs 2 (CROC), bossBot's hand for it, lairCroc.ts, lairCrocObjects.ts, three lair pictures, the flood with its piranhas (bossArt.ts), three props of the effects sheet (their pixels still lie in boss-fx.webp), the float line, his lists in ten tests.
+Kept on purpose: crocSprite.ts, croc-anim.webp, croc-atlas.webp. The story scenes and the map's crest draw him from them.
+Rules those tests held moved to a guardian who is still fought (the crash into the wall: the General; a body that never hurts, the closing flicker: 3-10; the taps in the entrance: 5-10).
+
+## What only the real game showed
+1. The level's walls close at the exit, and it stood beside the start: Pokey was held fast. It stands at the far end now (test).
+2. The frame keeps every line down but its own words. Six of Dot's hints went past it: the toy page showed them, the game never did. They are words of the row now, called by name (`FerryRule.cues`), and level210.test.ts forbids the old way.
+3. ENG-W6HERD's 3-10 came into my branch with an older base and is out again here. When 3-10 is joined, look that its own files are there: git may take this branch's "gone" for the newer word.
 
 ## Files of his own
 | File | What |
@@ -8,7 +18,8 @@ Written 11:56 AM ET, Tue 12-29. Read NOTES.md first. He lives in a toy (id 2-70)
 | src/game/ferry.ts, ferry.test.ts | the rule, 35 tests |
 | src/game/pieces/ferryPiece.ts | the guardians' frame's piece with his back under it |
 | src/game/pieces/ferryPaint.ts | draws him |
-| src/game/direct/ferryHarness.ts | his row, all his words, the layout; `ferryPainted` puts it in paint |
+| src/game/direct/level210.ts, level210.test.ts | the level: his row, all his words, the layout; 6 tests of the real one |
+| src/game/direct/ferryHarness.ts | the toy's id |
 | src/toy/FerryToyApp.tsx, FerryPaintToyApp.tsx | the pages w210, w210p |
 | src/assets/w2-ferry/crocus.webp, .json | 0.47 MB, one sheet, 2040 x 1525 |
 | reference/art/w2-ferry/ | how it was carved: `python3 sheet.py` makes the sheet again |
@@ -25,24 +36,19 @@ Written 11:56 AM ET, Tue 12-29. Read NOTES.md first. He lives in a toy (id 2-70)
 | setDowns.test.ts, pieceSounds.test.ts | one entry each | themselves |
 | tools/testlink/vite.testlink.config.ts, toyblank.json | w210, w210p | the toy build |
 
-## To do at the join
-1. The real 2-10: its beat gets `ferry: ferryPainted(...)`, its old arena goes ("new replaces old").
-2. storyBosses.ts, Crocus Rex: `won: 'UPSIDE DOWN'`, and his tip ("Hit his head when the jaws close") must go: nobody hits him now. His defeat text fits as it is.
-3. The guardians' base came by cherry-pick (f295376f7e4dde74a6edec4847cf6a547b04fd51), not by merge.
-4. levels.test whole, drawcheck, clipcheck with him in the list.
-
 ## All his words, in order
 | When | Who | Words |
 |---|---|---|
 | one opens | Dot | Get on his back! He can't bite there! |
 | first bite | he | Ptoo! All fur. |
 | help | Dot | When he tips, run up to his tail! |
+| halfway up while he tips | Dot | Higher! Right up to his tail! |
 | won | he | Hmpf. Then we go where it is deep. |
 | two opens | Dot | His bite can throw you to the vine! |
 | then | he | Come closer. I can hardly see you. |
 | first bite | he | Ptoo! Still fur. |
 | after a bite | Dot | Be on his tail when he bites! |
-| 12 s without a lamp | Dot | Lure him! Then back to his tail! |
+| 16 s without a lamp, and no help said | Dot | Lure him! Then back to his tail! |
 | help | Dot | Go close! When he gapes, run back! |
 | won | he | My jaw is tired. Is that the village? |
 | three opens | Dot | They're coming along! Keep him level! |

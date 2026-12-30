@@ -1,8 +1,20 @@
-# 2-10 THE FERRY, whole, in gray and in paint (DIRECT-64)
+# 2-10 THE FERRY (DIRECT-64)
 
-Written 12:44 PM ET, Tue 12-29. `python3 tools/testlink/build.py --toy w210p` (paint) or `w210` (gray); rounds and Easy in the menu. What the rounds are: THREE-ROUNDS.md (before the strangers played; the changes are below).
-Pictures from the running page: 6-painted-upright.jpg, 7-painted-sideways.jpg. 1-upright.jpg and 2-sideways.jpg are the gray of 10:45 AM.
-Files: `src/game/ferry.ts` (rule), `src/game/pieces/ferryPiece.ts` (carries him), `src/game/pieces/ferryPaint.ts` (draws him), `src/game/direct/ferryHarness.ts` (his words), `src/game/ferry.test.ts` (35), `reference/art/w2-ferry/` (how he was carved, $0).
+Written 5:00 PM ET, Wed 12-30: THE REAL LEVEL. Pictures from the built game: 10-real-upright.jpg (map, his card, four of Dot's lines, the end, the goal card), 11-real-sideways.jpg. 6 and 7 are the toy page of 12-29.
+
+## Played on the built game, from the map, by touches
+| Hand | Upright | Sideways |
+|---|---|---|
+| ordinary, Normal | home, 105 s, 5 hearts, on to the goal card | home, 102 s, 5 hearts |
+| child, Normal | home, 104 s, 5 hearts | home, 129 s, 4 hearts |
+| Easy | sloppy hand: home, 84 s, 5 hearts | child: home, 105 s, 5 hearts |
+| blind thumb, Normal | out of lives in round one | out of lives in round one |
+
+Seconds are the level's own clock. Each hand was played once.
+Every one of Dot's eleven lines was read off the real level's screen on Normal, each by a hand that does what the line is for.
+clipcheck.mjs, the finished save both ways up: PASS.
+drawcheck.mjs on 2-10, both ways up: PASS (3.7 screens of 7.5, 88 pictures of 400, no gradient).
+His frames looked at three times enlarged: two red petals on his flank, a white smear under the crown and some specks painted out. He wears no collar in any of them, so none falls and none glows.
 
 ## What three testers changed
 | Who | What they met | Now |
