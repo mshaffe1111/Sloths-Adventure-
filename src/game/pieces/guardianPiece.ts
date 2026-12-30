@@ -35,7 +35,7 @@ export class GuardianPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const g = this.g;
     if (this.stands !== null && !this.done && (this.stands -= dt) <= 0) this.wins(host);
-    this.thumbs(host); host.clear?.(); heartRow.keepAway(!g.hearts); this.cast.steps?.(dt, host, g);
+    this.thumbs(host); host.clear?.(); heartRow.keepAway(!g.hearts || this.stands !== null) /* (nor under the card: sideways his line stood over them, 1-10, 12-30) */; this.cast.steps?.(dt, host, g);
     this.does(g.step(dt, this.him(host), introCardUp()), host);
     this.cast.runs?.(host, g, dt);
     const turn = g.round.turn?.(); if (turn) { host.player.facing = turn; this.faced = turn; this.turned = true; }
@@ -78,6 +78,8 @@ export class GuardianPiece implements StagePiece {
   get wantsTugs() { return !!this.cast.tugs; }
   /** (ENG-W5G: a round that makes its own wind) */
   lifts(x: number, y: number) { return this.g.round.lifts?.(x, y) ?? false; }
+  /** (ENG-W6LIGHTS: GuardianCast.dotOut) */
+  dotOut(): boolean { return this.cast.dotOut?.(this.g) ?? false; }
   /** (DIRECT-64: GuardianCast.drifts) */
   drifts(): number { return this.cast.drifts?.(this.g) ?? 0; }
   /** (W8-PITCH-2: the finger comes down; and it was a flick after all) */

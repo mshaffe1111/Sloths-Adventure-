@@ -10,6 +10,8 @@ export const VENOM_SMALL_URL = new URL('../assets/enemies/venom-small.webp', imp
 export type VenomPose = keyof typeof VENOM_SMALL;
 /** story card units to a picture px (bossArt.ts drawPaintedCardBoss): 320 scene units high at scale 1, as he sits */
 const K = 320 / VENOM_SMALL.calm.h / (3 * 0.62 * 1.3);
+/** he lies long: so much smaller, or his chin is on Pokey's foot and his other end out of the picture */
+const TIED = 0.76;
 let img: HTMLImageElement | null = null, ready = false;
 /** asked for, and there */
 export function loadVenomSmall(): boolean {
@@ -18,5 +20,5 @@ export function loadVenomSmall(): boolean {
 }
 /** him, the ground he lies on at the origin, looking right; false while he loads */
 export function drawVenomSmall(ctx: CanvasRenderingContext2D, pose: VenomPose): boolean {
-  if (!loadVenomSmall() || !img) return false; const p = VENOM_SMALL[pose]; drawSheet(ctx, img, p.x, p.y, p.w, p.h, (-p.w / 2) * K, (-p.h + 6) * K, p.w * K, p.h * K); return true;
+  if (!loadVenomSmall() || !img) return false; const p = VENOM_SMALL[pose], k = pose === 'tied' ? K * TIED : K; drawSheet(ctx, img, p.x, p.y, p.w, p.h, (-p.w / 2) * k, (-p.h + 6) * k, p.w * k, p.h * k); return true;
 }

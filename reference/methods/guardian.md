@@ -38,6 +38,7 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 | `drifts`; `won` and the card in the game (`GuardCard.tsx`, `GUARD.card`) | cast, row | DIRECT-64 | the country goes by; his own line over the last picture |
 | `FocusBox.holds` | `look` | DIRECT-64 | with still 'both': no flight moves the view |
 | `mouth().mid` | cast | ENG-W6LIGHTS | the bubble beside its tail |
+| `dotOut` | cast | ENG-W6LIGHTS | Dot flies in your own picture: the other one stays away |
 | hands: `pull`, `ducks`, `holds` | `GuardDoes`, guardianPlay, guardplay.mjs | ENG-W6BASKET, ENG-W5F, ENG-W5G | |
 
 **His line is said once** (DIRECT-64, the lead 12-29): a row with `won` has it on the card; storyBosses.ts then says `won: ''`, and the talk after it has his name alone. `guardianFaults` says so where it is forgotten.
@@ -45,3 +46,5 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 **THE COLLAR STAYS ON** (the lead, 12-30): a guardian who is freed keeps his collar. It never falls, cracks or opens: World 10 shows how all of them do, and that must stay the first time. Where a cast paints its glow: it goes out as he is freed, and comes back faintly in the last picture.
 
 **One thumb first:** people steer, lift, flick, and steer again 0.3 s later; a player with two thumbs hid four lost hearts in 1-10 (12-29). Play your page with guardplay before you believe any other hand, and let a step up forgive that wait.
+
+**The real game** (1-10, 12-30): `node tools/testlink/guardreal.mjs <dist> <level> <out>` plays yours from the map to the goal card and says which of Dot's lines never stood on the screen. Her lines wait to be read, and need a breath between two: for a moment of 2 s none comes in time. Take each down as he has done it (`host.passTip`), and show the short ones: let her fly the way.

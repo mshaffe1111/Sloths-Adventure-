@@ -49,6 +49,9 @@ const CARD_POSES: Record<number, [string, string, string]> = {
   10: ['idle', 'roar', 'fallen'],
 };
 
+/** the guardians a story card shows after their level as they are, not dizzy: nobody beats Venom Fang (he ties himself), and the General's fall is no joke */
+export const NOT_DIZZY: ReadonlySet<number> = new Set([1, 10]);
+
 /** draws the painted version of a boss for a story card (feet at the origin, facing right); false if this world has none or it is still loading */
 export function drawPaintedCardBoss(ctx: CanvasRenderingContext2D, world: number, angry: boolean, beaten: boolean): boolean {
   if (world === 1) return drawVenomSmall(ctx, beaten ? 'tied' : angry ? 'angry' : 'calm');

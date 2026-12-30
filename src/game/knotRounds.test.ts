@@ -84,3 +84,18 @@ test('the bubble stands with its middle where it is told to, its tail at his mou
 test('his sheet is whole: every piece lies on it (the collar fell off its foot once, 12-29)', async () => {
   const { KNOT_SHEET } = await import('./knotSheet.ts'), fs = await import('node:fs'), b = fs.readFileSync(new URL('../assets/enemies/knot.webp', import.meta.url)), at = b.indexOf('VP8X'); assert.ok(at > 0); const w = 1 + b.readUIntLE(at + 12, 3), h = 1 + b.readUIntLE(at + 15, 3); for (const [n, p] of Object.entries(KNOT_SHEET)) assert.ok(p.x + p.w <= w && p.y + p.h <= h, `${n} is off the sheet of ${w}x${h}`);
 });
+test('DOT\'S LINES never outstay their moment: each is taken down as he has done it or as she says the next, so none waits behind a stale one (in the real game "He\'s a bridge!" stood when he had long been up, 12-30)', () => {
+  for (const h of [GUARD_HANDS.child, GUARD_HANDS.ordinary]) {
+    const up: string[] = []; let sent = 0, on = false; const parts: Record<string, string[]> = { 'He\'s a bridge! Walk up him!': ['bears'], 'Stand still. He\'ll come and look.': ['home'] };
+    const r = guardianPlay(LEASH_TOY, leashLayout, 'normal', { ...h, seed: 3 }, { most: 200, watch: (sim, q) => {
+      const H = (sim.e as unknown as { pieceHost: { says?: (t: string, w: string) => void; passTip?: (t: string) => void } }).pieceHost; if (!on) { on = true; H.says = (t) => { up.push(t); sent++; }; H.passTip = (t) => { const i = up.indexOf(t); if (i >= 0) up.splice(i, 1); }; return; }
+      assert.ok(up.length <= 1, up.join(' | ')); const want = parts[up[0]]; if (want) assert.ok(want.includes((q.g.round as unknown as { part: string }).part), up[0]); if (q.g.part !== 'plays') assert.deepEqual(up, []); } });
+    assert.ok(r.won && sent >= 1, `${sent}`);
+  }
+});
+test('TWO, WITHOUT A WORD: Dot flies up along him when nobody goes up, again and again; and the moment his head comes over the edge she flies down along him, and waits at his chin', () => {
+  const T = guardianToy(LEASH_TOY, leashLayout, 'normal'), h = (T.sim.e as unknown as { pieceHost: Parameters<typeof T.q.resume>[0] }).pieceHost; T.q.resume(h, [1]); for (let i = 0; i < 40; i++) T.sim.frame({}); const U = T.q.g.round as UpHim;
+  const fly = (part: UpHim['part'], secs: number) => { U.part = part; const xs: number[] = []; for (let i = 0; i <= secs * 30; i++) { U.t = i / 30; const d = U.leads; assert.equal(T.q.dotOut(), !!d, 'one Dot, not two'); if (d) { xs.push(d[0].x); assert.ok(Math.abs(d[0].y - (U.bears(d[0].x) - 46)) < 1e-9, 'over him all the way'); } } return xs; };
+  const up = fly('bears', 6.4), more = fly('bears', 12); assert.ok(up.length > 25 && up[0] > up.at(-1)! + 250, 'up'); assert.ok(more.length > up.length * 1.5, 'and again'); assert.deepEqual(fly('bears', 4.9), []);
+  const down = [...fly('over', 0.9), ...fly('there', 1)]; assert.ok(down[0] < UP_ROW.boughs[1].x1 && down.at(-1)! > UP_ROW.boughs[0].x1 + 60, 'down'); for (let i = 1; i < down.length; i++) assert.ok(down[i] >= down[i - 1] - 1e-9);
+});

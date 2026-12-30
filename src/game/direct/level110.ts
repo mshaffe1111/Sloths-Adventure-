@@ -7,7 +7,7 @@
  */
 import { sound } from '../audio.ts';
 import { warmDot } from '../dotSprite.ts';
-import { GUARDIANS, type GuardDoes, type GuardianCast, type GuardianRow } from '../guardian.ts';
+import { GUARDIANS, type GuardDoes, type Guardian, type GuardianCast, type GuardianRow } from '../guardian.ts';
 import { knotFaults, type KnotRow } from '../knot.ts';
 import { drawAsk, drawBody, drawHead, drawHole, drawLoop, drawMarks, drawWood } from '../knotArt.ts';
 import { warmGrove, warmKnot } from '../knotPaint.ts';
@@ -28,7 +28,7 @@ export const KNOT_GUARD: GuardianRow = {
   rounds: [{ start: KNOT_ROW.start, floor: F, room: seen(0), need: 3, easyNeed: 2 }, { start: UP_ROW.start, floor: F, room: seen(1) }, { start: THROUGH_ROW.start, floor: F, room: seen(2), need: 2, easyNeed: 1 }],
   words: [
     { when: 'opens', round: 0, text: 'Little branch. I will ssqueeze you.' }, { when: 'help', round: 0, who: 'Dot', text: 'Go round the log! He\'s only so long!' }, { when: 'free', round: 0, text: 'That was a warning.' }, { when: 'won', round: 0, text: 'I sstopped because I wanted to.' },
-    { when: 'opens', round: 1, text: 'I live upstairs. You can\'t.' }, { when: 'cue', cue: 'out', round: 1, text: 'Out! Thiss iss my bedroom!' }, { when: 'cue', cue: 'up', round: 1, who: 'Dot', text: 'He\'s a bridge! Walk up him!' }, { when: 'help', round: 1, who: 'Dot', text: 'Once round him, then up!' }, { when: 'cue', cue: 'there', round: 1, who: 'Dot', text: 'Down again! Run!' }, { when: 'cue', cue: 'here', round: 1, text: '…Downstairs is nice too.' }, { when: 'cue', cue: 'tickles', round: 1, text: 'Sstop! It tickles!' },
+    { when: 'opens', round: 1, text: 'I live upstairs. You can\'t.' }, { when: 'cue', cue: 'out', round: 1, text: 'Out! Thiss iss my bedroom!' }, { when: 'cue', cue: 'up', round: 1, who: 'Dot', text: 'He\'s a bridge! Walk up him!' }, { when: 'help', round: 1, who: 'Dot', text: 'Once round him, then up!' }, { when: 'cue', cue: 'here', round: 1, text: '…Downstairs is nice too.' }, { when: 'cue', cue: 'tickles', round: 1, text: 'Sstop! It tickles!' },
     { when: 'opens', round: 2, text: 'I know this game. I stay here.' }, { when: 'cue', cue: 'vain', round: 2, text: 'Ha! I wasn\'t even looking!' }, { when: 'cue', cue: 'still', round: 2, who: 'Dot', text: 'Stand still. He\'ll come and look.' }, { when: 'cue', cue: 'nose', round: 2, text: 'A branch. With a nose?' }, { when: 'cue', cue: 'once', round: 2, text: 'That was only a loop.' }, { when: 'help', round: 2, who: 'Dot', text: 'Now go through his loop!' },
     { when: 'given', text: 'Oh. That was my own fault.' }, { when: 'cue', cue: 'knot', round: 2, text: 'If anyone asks, I tied myself in this knot on purpose.' }, { when: 'end', at: 2.6, text: 'Don\'t look at the collar. It itches…' }, { when: 'end', at: 6, text: 'You asked. Nobody asks.' }, { when: 'end', at: 8.8, text: 'Little branch? Ssame time tomorrow?' },
   ],
@@ -37,6 +37,11 @@ export const KNOT_GUARD: GuardianRow = {
 const now = (g: { round: unknown }) => g.round as KnotRound;
 /** what is to be heard of it */
 const NOISE: Record<string, () => void> = { turn: () => sound.playPuzzle('lift'), rears: () => sound.playWhoosh(), strikes: () => sound.playKnock(), gk: () => sound.playLog(), taut: () => sound.playKnock(), out: () => sound.playWhoosh(), vain: () => sound.playWhoosh(), back: () => sound.playWhoosh(), step: () => sound.playRoadStep(0), shies: () => sound.playWhoosh(), nose: () => sound.playRoadStep(4), falls: () => sound.playLand(1), scratched: () => sound.playRoadStep(7), lifts: () => sound.playExitChime() };
+const partOf = (g: { round: unknown }) => (g.round as { part?: string }).part;
+/** a line of hers is for these parts of the round; the help line, for the part it is said in */
+const UNTIL: Record<string, readonly string[]> = { up: ['bears'], still: ['home'] };
+/** the line of Dot's that stands now, and when it has done its work */
+const told = new WeakMap<object, { text: string; i: number; done: (g: Guardian) => boolean }>();
 export const KNOT_CAST: GuardianCast = {
   rounds: (_row, easy) => { warmDot(); warmKnot(); warmGrove(); return [new RoundHim(KNOT_ROW, easy), new UpHim(UP_ROW, easy), new ThroughHim(THROUGH_ROW, easy)]; },
   // (round three: the loop, and then the knot, are what one looks at: his words stand on the side where they are not)
@@ -51,7 +56,13 @@ export const KNOT_CAST: GuardianCast = {
     if (layer === 'back') { drawHole(c, v, F, host.view.y); } else if (layer === 'world') { drawWood(c, boughs, stumps, F, true); drawBody(c, v, host.t); drawLoop(c, v, false); /* (Pokey is before him, always to be seen) */ drawHead(c, v, host.t); }
     else if (layer === 'front') { drawLoop(c, v, true); if (v.asks) drawAsk(c, host.player.x, host.player.y - 104, v.since); drawMarks(c, v, host.t, !!g.word && (g.word.word.who ?? 'guardian') === 'guardian'); }
   },
-  hears(e, _host, g) { if (e.what === 'moment') (now(g) as ThroughHim).comes(e.name); else if (e.what === 'got') sound.playRoadStep(g.have > 1 ? 7 : 4); },
+  dotOut: (g) => !!now(g).view.dot,
+  // (DOT'S LINES WAIT TO BE READ, and one whose moment is past kept the next one waiting till it was too late: "He's a bridge!" when he had long been up, 12-30. So each comes down as he has done it, or as she says the next)
+  runs(host, g) { const L = told.get(g); if (L && (g.part !== 'plays' || g.i !== L.i || L.done(g))) { told.delete(g); host.passTip?.(L.text); } },
+  hears(e, host, g) {
+    if (e.what === 'word' && e.word.who === 'Dot') { const was = told.get(g); if (was) host.passTip?.(was.text); const have = g.have, parts = UNTIL[e.word.cue ?? ''] ?? [partOf(g) ?? '']; told.set(g, { text: e.word.text, i: g.i, done: g.i === 0 ? (q) => q.have > have : (q) => !parts.includes(partOf(q) ?? '') || (q.round instanceof UpHim && q.round.part === 'bears' && !!q.round.leads) /* (she flies the way now: one Dot, not two) */ }); }
+    if (e.what === 'moment') (now(g) as ThroughHim).comes(e.name); else if (e.what === 'got') sound.playRoadStep(g.have > 1 ? 7 : 4);
+  },
   /** who knows it (on the stump he finds his feet before he hops the other way): round and round by the stump; round once and up; still, and then through */
   knows(g, h): GuardDoes {
     if (g.part !== 'plays') return {}; const r = g.round;

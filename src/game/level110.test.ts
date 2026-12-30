@@ -8,12 +8,14 @@ import { BOSS_DOT_LINE, bossSpeaker } from '../components/BossCards.tsx';
 import { CRESTS } from '../components/icons/crests.ts';
 import { storyBefore } from '../components/screenFlow.ts';
 import { goalInfo } from '../components/hud/goalInfo.ts';
+import { NOT_DIZZY } from './bossArt.ts';
 import { BOSS_DEFS, BOSS_TIPS } from './bossDefs.ts';
 import { setControlStyle } from './controlPrefs.ts';
 import { CREATURE_LORE } from './creatureLore.ts';
 import { KNOT_GUARD } from './direct/level110.ts';
 import { GameEngine } from './engine.ts';
 import { guardianFaults } from './guardian.ts';
+import { heartRow } from './heartRow.ts';
 import { PACT, type ThroughHim } from './knotRounds.ts';
 import type { GuardianPiece } from './pieces/guardianPiece.ts';
 import { RealPlay } from './realPlay.ts';
@@ -52,7 +54,7 @@ test('won, the save opens World 2', () => {
 test('in the real game his line stands on the card over the last picture, big, his name under it, and only then is the level won, once, three stars with every heart', () => {
   const { r, e, q } = open(), stars: number[] = []; e.callbacks.onVictory = (n) => { stars.push(n); }; let cards = 0;
   // (the three rounds are knotRounds.test.ts's: here each is given as won, by its own doors)
-  for (let i = 0; i < 30 * 95; i++) { if (q.g.part === 'plays') q.g.have = q.g.need; r.frame({}); const c = q.endCard(); if (c && !e.fightWon) { cards++; assert.deepEqual([c.big, c.small], ['SAME TIME TOMORROW?', 'Venom Fang']); } }
+  for (let i = 0; i < 30 * 95; i++) { if (q.g.part === 'plays') q.g.have = q.g.need; r.frame({}); const c = q.endCard(); if (c && !e.fightWon) { cards++; if (cards > 1) assert.equal(heartRow.away, true, 'the hearts make room for it'); assert.deepEqual([c.big, c.small], ['SAME TIME TOMORROW?', 'Venom Fang']); } }
   assert.ok(e.fightWon, `${q.g.part} ${q.g.i}`); assert.ok(cards > 60, `${cards} frames of the card`); assert.deepEqual(stars, [3]);
 });
 
@@ -79,6 +81,7 @@ test('on the drawn buttons, upright, his feet stand over the top of Kick in ever
 type Cast = { kind?: string; world?: number; beaten?: boolean };
 test('he is there before and after, tied only after; nobody tells of him that he lost', () => {
   for (const kind of ['intro', 'defeat'] as const) { const P = bossPanels(1, kind, 'Venom Fang'); assert.ok(P.length > 1); for (const p of P) { const h = (p.scene as { actors: Cast[] }).actors.filter((a) => a.kind === 'boss' && a.world === 1); assert.equal(h.length, 1, p.text); assert.equal(!!h[0].beaten, kind === 'defeat', p.text); } }
+  assert.ok(NOT_DIZZY.has(1), 'no sparks over him: nobody struck him');
   assert.equal(BOSS_STORIES[1].defeat.filter((q) => q.speaker === 'Venom Fang').every((q) => q.text.split(' ').length <= 13), true);
 });
 test('his pictures lie inside their sheet, his crest is his own face, and the old sheets are in no build', () => {
