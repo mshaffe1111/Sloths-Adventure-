@@ -77,6 +77,7 @@ export class WallRound implements GuardRound {
   /** may he be hit now, as he stands (the hand) */
   get his(): boolean { return this.dark === 0 && inReach(this.coal, this.last); }
   get holds() { return !!this.burn; }
+  /** nothing here can cost a heart this moment: no coal swells, and he is not at the lava's brink */ get winds(): boolean { return this.swells <= 0 && !this.burn && this.last.x < this.row.edge - 30; }
   /** hopped out of the lava: the push that walked him in takes him no further than where he stands, till his thumb asks anew. His fist is his all the while */ private stale: -1 | 0 | 1 = 0;
 
   /** (round two has the wall from here, drakeFloor.ts) so many stand; so many out; it moves */

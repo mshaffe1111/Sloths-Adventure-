@@ -57,6 +57,7 @@ export class FloorRound implements GuardRound {
   /** the stone it goes to, from the first light on */ get lit(): number | null { return this.phase === 'tells' || this.phase === 'flies' || this.phase === 'back' ? this.to : null; }
   /** and where he must be (the very first one asks nothing) */ get aims(): number | null { return this.show === 'on' ? null : this.lit; }
   get holds() { return !!this.burn; }
+  /** nothing here can cost a heart this moment: he stands on no red stone, and hops to none */ get winds(): boolean { return !this.burn && !this.stones[this.at].hot && !(this.hop && this.stones[this.hop.to].hot); }
   private there(i: number) { const q = this.stones[i]; return !!q && Number.isNaN(q.gone); }
   private hops(d: -1 | 1) { const to = this.at + d; if (this.hop || this.burn) return; if (!this.there(to)) { this.no = 0.35; this.out.push('no'); return; } this.hop = { x0: this.last.x, y0: this.last.y, to, t: 0 }; this.out.push('hops'); }
   private mouth() { const R = this.one.row; return { x: R.x - 62, y: R.floor - this.one.top - 26 }; }

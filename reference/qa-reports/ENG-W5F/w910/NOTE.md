@@ -101,3 +101,11 @@ The scene before.
 - By real touch, a child, the lava round, seven chances each way: upright 0 1 1 0 0 1 2 hearts, sideways 2 1 2 0 0 1 0. guardplay draws its chances from the screen's width, so one play each way compares luck.
 - NOT CHECKED: a person, a phone, sound by ear, drawcheck, clipcheck, paintcheck, a save from an older version on a real page.
 - Mugs lie in his room (lair-drake-calm); Pokey's journal for 9-9 says "not one teacup". Not solved.
+
+## Wed 12-30, evening: the lead's 4:39 list, DIRECT-63's cold read (COLD-910), W8-PITCH-2's 8185aa6ae1, and `winds`
+- Shorter: the lava round has 7 stones (his laugh shakes two off the wall), shorter waits, a shorter turn and end. By touch (guardplay): ordinary 129 / 127 s, child 175 / 145, sloppy 144 / 145. guardplay can duck now; before, it stood in round three till a stone fell by itself.
+- HOT COALS, round one, Normal: from his third on they swell as they come and burst 0.48 s after they land; first free, second a heart, then none any more. That heart counts for the cool stone. 60 plays each: ordinary 0.37 hearts, child 1.43 / 1.73 / 2.18 (0, 0.08, 0.18 s later), 97 to 100 % at most 3.
+- A thumb that only pushes on has no coal at all in the lava round: 0 of 40 blind thumbs are through.
+- The lava crusts over (cools()); he sits up with the cup (drake-cup.webp), and Pokey's cup is cut from the same picture; the first coal he heads back reddens nothing; Dot after 4 s of "Now me."
+- For every guardian (guardianPiece.ts): no card on his face (guideDangers), a word still waiting after 3 s is dropped (`says(text, who, help, waitMs)`).
+- `winds` for ENG-W6HERD's guardianAll.test.ts: 9-10 passes all four, with one change to the test (guardianAll-9-10.patch): nobody can stand against a guardian behind lava, so "as near as he is let" counts too. Theirs to accept.

@@ -1,0 +1,14 @@
+--- a/src/game/guardianAll.test.ts
++++ b/src/game/guardianAll.test.ts
+@@ -28,9 +28,9 @@
+ const thumb = (sim: RealPlay) => { (sim.e as unknown as { input: { touchesDown: number } }).input.touchesDown = 1; }, hostOf = (sim: RealPlay) => (sim.e as unknown as { pieceHost: PieceHost }).pieceHost;
+ /** a hand that walks up to him and stays against him, whatever he does, so long (s): each heart lost, whether the frame had said a miss in that step, and whether he only wound up in the step before */
+ const against = (T: { sim: RealPlay; q: GuardianPiece }, round: number, secs: number, /** to and fro before him, never still */ paces = false) => {
+-  const { sim, q } = T, g = q.g, cast = GUARDIANS[g.row.cast], out: Array<{ t: number; miss: boolean; wound: boolean }> = []; let touched = 0, n = 0, wound = false, seen = 0, hp = sim.p.hp, late = 0, struck = false; if (round) q.resume(hostOf(sim), [round]);
++  const { sim, q } = T, g = q.g, cast = GUARDIANS[g.row.cast], out: Array<{ t: number; miss: boolean; wound: boolean }> = []; let lastX = NaN, touched = 0, n = 0, wound = false, seen = 0, hp = sim.p.hp, late = 0, struck = false; if (round) q.resume(hostOf(sim), [round]);
+   for (let i = 0; i < secs * 30 && g.i === round && g.part !== 'over'; i++) {
+-    const h = cast.mouth(g).head, x = h ? (h.x0 + h.x1) / 2 : cast.mouth(g).x, gap = x - sim.p.x, pad: Pad = Math.abs(gap) < (paces ? 80 : 24) ? (!paces ? {} : Math.floor(i / 12) % 2 ? { right: true } : { left: true }) : gap > 0 ? { right: true } : { left: true }; if (g.part === 'plays') { n++; if (Math.abs(gap) < 90) touched++; }
++    const h = cast.mouth(g).head, x = h ? (h.x0 + h.x1) / 2 : cast.mouth(g).x, gap = x - sim.p.x, pad: Pad = Math.abs(gap) < (paces ? 80 : 24) ? (!paces ? {} : Math.floor(i / 12) % 2 ? { right: true } : { left: true }) : gap > 0 ? { right: true } : { left: true }; if (g.part === 'plays') { n++; if (Math.abs(gap) < 90 || (Math.abs(gap) >= (paces ? 80 : 24) && Math.abs(sim.p.x - lastX) < 1)) touched++; } /* (or as near as he is let: the Drake of 9-10 sits behind lava; ENG-W5F) */ lastX = sim.p.x;
+     wound = !!cast.winds?.(g); thumb(sim); sim.frame(pad); const log = (q as unknown as { log: Array<{ e: { what: string; cost?: string } }> }).log, miss = log.slice(seen).some((q) => q.e.what === 'miss' && q.e.cost === 'heart'); seen = log.length; if (miss) { late = 3; struck = wound; } // (the heart goes a step or two after he said it)
+     if (sim.p.hp < hp) out.push({ t: i / 30, miss: late > 0, wound: late > 0 && struck }); late--; hp = sim.p.hp; if (sim.p.hp < 3) sim.p.hp = hp = 5;
+   }
