@@ -216,7 +216,7 @@ export const BOSS_STORIES: Record<number, BossStory> = {
   },
 };
 
-const BOSS_MOODS: Record<number, SceneMood> = { 3: 'night', 6: 'dusk', 8: 'night', 9: 'dusk', 10: 'storm' };
+const BOSS_MOODS: Record<number, SceneMood> = { 3: 'glow', 6: 'dusk', 8: 'night', 9: 'dusk', 10: 'storm' };
 /** Dot travels with Pokey in every world except the ones where she has gone to find a way in (6 and 7) and the last, where she is lost in the thorns */
 const DOT_WITH = new Set([1, 2, 3, 4, 5, 8, 9]);
 /** Flicker is with him from the mangrove on (he arrives as Dot leaves, halfway through World 6) */
@@ -246,8 +246,9 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
     const angry = kind === 'intro' && bossTalks && line.boss !== 'calm' || line.boss === 'angry';
     const pokey = line.pokey ?? (line.speaker === 'Pokey' ? (kind === 'defeat' ? 'happy' : 'talk') : 'idle');
     const dot = (DOT_WITH.has(world) ? ' D@.44^.38*.85' : '') + (FLICKER_WITH.has(world) ? ' FL@.325^.44*.8>' : '');
+    // (the cat of 3-10: smaller, so that all of him is in an upright picture and Dot is over neither; after his level as he is, catSmall.ts)
     // (the Monarch: before 8-10 he has only ever seen her shadow; after it nobody was beaten, she stands there as she is)
-    const boss = world === 8 ? `B8${kind === 'intro' ? '~' : ''}@.6*.8<` : `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;
+    const boss = world === 8 ? `B8${kind === 'intro' ? '~' : ''}@.6*.8<` : world === 3 ? `B3${kind === 'defeat' ? '#' : ''}@.66*.72<` : `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;
     // (nobody has broken the Golem: after his fight he sits there, big and whole, behind Pokey, and looks at who speaks; 7-10, DIRECT-65)
     const giant = world === 7 && kind === 'defeat' ? `GI:${!bossTalks ? 'listens' : line.cue === 'reveal' ? 'shows' : line.boss === 'calm' ? 'happy' : 'talks'}@.54 ` : '';
     const b: Beat = { s: line.speaker, t: line.text, c: giant ? `${giant}P:${pokey}@.23 FL@.4^.5*.8>` : `P:${pokey}@.24${dot} ${boss}` };

@@ -73,7 +73,7 @@ const spec = (name: string, url: string, atlas: { w: number; h: number }, frames
 export const CRESTS: Record<string, CrestSpec> = {
   '1': spec(GUARDIANS[0], u.venom, VENOM_ATLAS_SIZE, VENOM_FRAMES, 'idle', 0.5, 0.5, 124),
   '2': spec(GUARDIANS[1], u.croc, CROC_ATLAS_SIZE, CROC_FRAMES, 'roar', 0.8, 0.4, 122),
-  '3': spec(GUARDIANS[2], u.prowler, CAT_SMALL, { face: CAT_SMALL.face }, 'face', 0.56, 0.5, 236),
+  '3': spec(GUARDIANS[2], u.prowler, CAT_SMALL, { face: CAT_SMALL.face }, 'face', 0.62, 0.5, 236),
   '4': spec(GUARDIANS[3], u.sovereign, SOVEREIGN_ATLAS_SIZE, SOVEREIGN_FRAMES, 'idle', 0.68, 0.33, 88),
   '5': spec(GUARDIANS[4], u.queen, QUEEN_ATLAS_SIZE, QUEEN_FRAMES, 'idle2', 0.5, 0.45, 120),
   '6': spec(GUARDIANS[5], u.reaver, REAVER_ATLAS_SIZE, REAVER_FRAMES, 'idle', 0.55, 0.2, 100),

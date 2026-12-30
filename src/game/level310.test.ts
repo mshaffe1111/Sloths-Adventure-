@@ -75,10 +75,10 @@ test('he is there before and after, and he is never dizzy: after his level he is
   for (const kind of ['intro', 'defeat'] as const) { const P = bossPanels(3, kind, 'Shadow Prowler'); assert.ok(P.length > 1); for (const p of P) { const h = his(p); assert.equal(h.length, 1, p.text); assert.ok(!h[0].angry, p.text); assert.equal(!!h[0].beaten, kind === 'defeat', p.text); } }
   const art = readFileSync(new URL('./storyArt.ts', import.meta.url), 'utf8'); assert.equal(art.match(/a\.beaten && !NOT_DIZZY\.has\(a\.world \?\? 1\)/g)?.length, 2, 'the tilt and the stars both ask');
 });
-test('no scene before his talk shows more of him than his shadow', () => {
+test('no scene before his talk shows more of him than his shadow, and that only where the words say that two eyes open in the dark', () => {
   const cx = { bossName: () => 'x', finds: [], thornHeart: false } as unknown as Parameters<typeof scenePanels>[1]; let met = false, seen = 0;
-  for (const s of sceneList()) { if (s.id === 'boss3' || s.id === 'beaten3') { met = true; break; } for (const p of scenePanels(s, cx)) for (const h of his(p)) { seen++; assert.equal(h.silhouette, true, `${s.id}: ${p.text}`); } }
-  assert.ok(met); assert.ok(seen >= 3, `${seen}`);
+  for (const s of sceneList()) { if (s.id === 'boss3' || s.id === 'beaten3') { met = true; break; } for (const p of scenePanels(s, cx)) for (const h of his(p)) { seen++; assert.equal(h.silhouette, true, `${s.id}: ${p.text}`); assert.match(p.text, /two eyes/); } }
+  assert.ok(met); assert.equal(seen, 1);
 });
 test('his pictures lie inside their sheet, his crest is his own face, and the old sheets are in no build', () => {
   assert.ok(existsSync(fileURLToPath(CAT_SMALL_URL))); for (const k of ['sits', 'horn', 'after', 'face'] as const) assert.ok(M[k].x + M[k].w <= M.w && M[k].y + M[k].h <= M.h, k); for (const k of ['sits', 'horn', 'after'] as const) assert.ok(M[k].h - M[k].footY <= 8, k);

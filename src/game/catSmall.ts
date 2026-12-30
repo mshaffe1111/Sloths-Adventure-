@@ -8,8 +8,8 @@ import { drawSheet } from './sheetBake.ts';
 export const CAT_SMALL_URL = new URL('../assets/w3-310/cat-small.webp', import.meta.url).href;
 /** the sheet, and in it (px) each picture and the point between his feet; `face`: his head, for the round window beside his name */
 export const CAT_SMALL = {
-  w: 1553, h: 366,
-  sits: { x: 0, y: 0, w: 496, h: 346, footX: 274, footY: 341 }, horn: { x: 500, y: 0, w: 552, h: 285, footX: 320, footY: 280 }, after: { x: 1056, y: 0, w: 497, h: 366, footX: 271, footY: 361 },
+  w: 1633, h: 366,
+  sits: { x: 0, y: 0, w: 496, h: 346, footX: 274, footY: 341 }, horn: { x: 540, y: 0, w: 552, h: 285, footX: 320, footY: 280 }, after: { x: 1136, y: 0, w: 497, h: 366, footX: 271, footY: 361 },
   face: { x: 262, y: 0, w: 234, h: 240 },
 } as const;
 /** story card units to a picture px (bossArt.ts drawPaintedCardBoss): 300 scene units high at scale 1, sitting */

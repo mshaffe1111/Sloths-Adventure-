@@ -10,6 +10,7 @@ for i, n in enumerate(names):
             r, g, b, a = d[x, y]
             if a < 128 and r < 40 and g < 40 and b < 60: d[x, y] = (0, 0, 0, 0)
     b = q.getbbox(); q = q.crop(b); out.append(q); P[n] = [0, 0, q.width, q.height, FX - b[0], FY - b[1]]
-w = sum(q.width + 4 for q in out) - 4; h = max(q.height for q in out); s = Image.new('RGBA', (w, h)); x = 0
-for n, q in zip(names, out): s.paste(q, (x, 0)); P[n][0] = x; x += q.width + 4
+GAP = 44  # (the round window beside his name looks a little past his nose)
+w = sum(q.width + GAP for q in out) - GAP; h = max(q.height for q in out); s = Image.new('RGBA', (w, h)); x = 0
+for n, q in zip(names, out): s.paste(q, (x, 0)); P[n][0] = x; x += q.width + GAP
 s.save('src/assets/w3-310/cat-small.webp', quality=88, method=6, alpha_quality=92); print(s.size, P)
