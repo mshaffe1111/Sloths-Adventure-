@@ -113,6 +113,8 @@ function eye(c: C, near: boolean, rx: number, ry: number, lx: number, ly: number
 /** what has to go over softly from one pose to the next: his head and his ears */
 interface Eased { /** where the light is when he has it (px in the world) */ mouth: { x: number; y: number }; t: number; y: number; x: number; turn: number; e: Ears; body: Part; since: number; mode: string }
 const EASED = new WeakMap<CatHall, Eased>();
+/** his collar on his neck, from the middle of the back of his head: where, how turned, how wide his neck is there, how far it goes back and forward, where the stone sits, where the fur over it begins */
+const WORN = { sit: { x: 2, y: 38, a: -1.18, wide: 50, from: 7, to: 24, bow: 16, fur: 3 }, goes: { x: -8, y: 10, a: -0.3, wide: 58, from: 5, to: 24, bow: 16, fur: 2 }, flat: { x: -6, y: 8, a: -0.2, wide: 52, from: 5, to: 24, bow: 16, fur: 2 }, air: { x: -8, y: 6, a: -0.2, wide: 56, from: 5, to: 24, bow: 16, fur: 2 } } as const;
 /** his neck is so far before his middle, on every body: his face stays where it was */
 const AT = 17;
 /** `P`: another pose than the one his rule asks for, and `ears`: how he holds them (his story pictures, reference/art/w3-cat/small.html) */
@@ -142,12 +144,18 @@ export function drawCat(c: C, H: CatHall, t: number, P: Pose = poseOf(H, t), ear
   }, up = !air && (P.paw >= 0.3 || (flat && P.paw >= 0.1)); if (up && P.lick === undefined) arm();
   // HIS HEAD: the ears, the face, the eyes, the collar
   const ears = E.e, ear = (x: number, y: number, a: number, tall: number, wide: number, back: boolean) => { c.save(); c.translate(x, y); c.rotate((a * Math.PI) / 180); part(c, back ? 'earBack' : 'ear', wide, tall); c.restore(); }, flick = H.mode === 'sits' && t % 3.4 < 0.16 ? 14 * Math.sin(((t % 3.4) / 0.16) * Math.PI) : 0;
+  // HIS COLLAR: it goes round his neck, not round his head: small, under his jaw and his nape, and his head lies over it (the lead, 12-30). How it lies goes with how his neck stands: up as he sits, forward as he walks
+  // (it stays on him: only its light goes out as he is himself again, and in the last picture it is back, faintly. The lead, 12-30: how the collars fall is World 10's to show)
+  { const W = WORN[B.b === 'sit' ? 'sit' : flat ? 'flat' : air ? 'air' : 'goes'], nx = AT + W.x, ny = E.y + W.y; c.save(); c.translate(nx, ny); c.rotate(W.a + E.turn * 0.5);
+    // (the neck in it: his fur, from the shoulders up to under his head)
+    c.beginPath(); c.moveTo(-W.from, 0); c.lineTo(W.to, 0); c.lineCap = 'butt'; c.strokeStyle = K.ink; c.lineWidth = W.wide + 1; c.stroke(); c.strokeStyle = K.furLow; c.lineWidth = W.wide - 3; c.stroke(); c.save(); c.translate(0, -W.wide * 0.16); c.strokeStyle = K.fur; c.lineWidth = W.wide * 0.6; c.stroke(); c.restore(); c.lineCap = 'round';
+    part(c, 'collar', 0.8, (W.wide + 9) / 118); const pact = P.pact ?? collarLight(H); c.translate(-W.bow, 0); glow(c, 0, 0, 22, 0.75 * pact, RED); c.fillStyle = `rgb(${Math.round(70 + 185 * pact)},${Math.round(62 + 42 * pact)},${Math.round(78 + 4 * pact)})`; c.strokeStyle = K.ink; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, -6.5); c.lineTo(4.6, 0); c.lineTo(0, 6.5); c.lineTo(-4.6, 0); c.closePath(); c.fill(); c.stroke(); c.restore(); }
   c.save(); c.translate(AT, E.y); c.rotate(E.turn);
   ear(76, -4, ears.f, ears.ft, 0.82, ears.back > 0 && ears.f > 40); part(c, 'face');
+  // (the fur under his jaw and his nape lies over the collar's edge: there only)
+  { const W = WORN[B.b === 'sit' ? 'sit' : flat ? 'flat' : air ? 'air' : 'goes']; c.save(); c.rotate(-E.turn); c.translate(W.x, W.y); c.rotate(W.a + E.turn * 0.5); c.translate(W.fur, 0); /* (two rows, the under one the other way up and longer: locks, no even teeth) */ c.save(); c.translate(1.5, 1); part(c, 'ruff', 0.74, -(W.wide - 14) / 83); c.restore(); part(c, 'ruff', 0.52, (W.wide - 5) / 83); c.restore(); }
   const lx = calm ? 0 : dx / off, ly = calm ? 0 : dy / off, open = 1 - (P.shut ?? 0);
   for (const near of [false, true]) { const [x, y, rx, ry] = CAT_EYES[near ? 'near' : 'far']; c.save(); c.translate(x, y); eye(c, near, rx, ry, lx, ly, P.peeks && near ? 0.9 : H.smug ? 0.45 : open, P.wide); c.restore(); }
-  // (it stays on him: only its light goes out as he is himself again, and in the last picture it is back, faintly. The lead, 12-30: how the collars fall is World 10's to show)
-  part(c, 'collar', 0.84, 0.8); part(c, 'ruff'); const pact = P.pact ?? collarLight(H); c.save(); c.translate(-0.5, 4); glow(c, -8, -27, 25, 0.75 * pact, RED); c.fillStyle = `rgb(${Math.round(70 + 185 * pact)},${Math.round(62 + 42 * pact)},${Math.round(78 + 4 * pact)})`; c.strokeStyle = K.ink; c.lineWidth = 1.8; c.beginPath(); c.moveTo(-8, -34); c.lineTo(-3.4, -27); c.lineTo(-8, -20); c.lineTo(-12.6, -27); c.closePath(); c.fill(); c.stroke(); c.restore();
   ear(41, -12, ears.n - flick, ears.nt, 1, ears.back > 0 && ears.n < -30);
   if (P.lick !== undefined) { c.fillStyle = '#d98f97'; c.strokeStyle = K.ink; c.lineWidth = 1.6; c.beginPath(); c.ellipse(74, 60 + 2 * P.lick, 4.6, 5.5 + 2.5 * P.lick, 0, 0, 7); c.fill(); c.stroke(); }
   c.restore();
