@@ -40,6 +40,7 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 | `mouth().mid` | cast | ENG-W6LIGHTS | the bubble beside its tail |
 | `wants(g)` | cast | ENG-W6BASKET | what Dot's card must leave to be seen: one place that stands still (his face and what the round is played on). A box that moves makes the card run |
 | `dotOut()` | round | ENG-W6BASKET | the round draws Dot itself: no second one beside him |
+| round row `opens`; word `after` | row | ENG-W6BASKET | a round that takes longer to begin, the first time; a word only for who gave the round that cue before |
 | `GUARD.reads.flies` | frame, for all | ENG-W6BASKET | a word of Dot's stands 1.4 s longer: she flies up with her card first. No turn waits for it |
 | hands: `pull`, `ducks`, `holds` | `GuardDoes`, guardianPlay, guardplay.mjs | ENG-W6BASKET, ENG-W5F, ENG-W5G | |
 
