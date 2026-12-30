@@ -23,6 +23,7 @@ import { scenePanels, sceneList, unlockedScenes } from './sceneList.ts';
 import { generateStage } from './stageGenerator.ts';
 import { builtStageKeys } from './stageManifest.ts';
 import { BOSS_STORIES, bossPanels } from './storyBosses.ts';
+import { anyCakeEaten, recordCake } from './w5Kit.ts';
 import { generateAllLevels, stageDescription } from './worldsData.ts';
 
 const LVL = () => generateAllLevels().find((l) => l.id === '5-10')!;
@@ -57,6 +58,15 @@ test('in the real game her card stands over the last picture, ANOTHER CUP? and h
   assert.ok(e.fightWon, `${g.part} ${g.i}`); assert.ok(cards > 60, `${cards} frames of the card`);
   const seen: number[] = []; const f = new RealPlay('5-10', 1), h = f.e as unknown as { pieces: Array<{ kind: string }>; callbacks: { onVictory(s: number): void } }, u = h.pieces.find((k) => k.kind === 'guardian') as unknown as GuardianPiece; h.callbacks.onVictory = (n) => { seen.push(n); };
   for (let i = 0; i < 30 * 95; i++) { if (u.g.part === 'plays') u.g.have = u.g.need; f.frame({}); } assert.deepEqual(seen, [3], 'won once, three stars with every heart');
+});
+
+test('the cup she pours him at the end is hers to give: the medal for a World 5 without a crumb is still his', () => {
+  const G = globalThis as unknown as { localStorage?: unknown }, was = Object.getOwnPropertyDescriptor(G, 'localStorage'), m = new Map<string, string>(); Object.defineProperty(G, 'localStorage', { configurable: true, value: { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) } });
+  try {
+    recordCake('5-1'); assert.equal(anyCakeEaten(), true, 'the record is kept here'); m.clear();
+    const r = new RealPlay('5-10', 1), e = r.e as unknown as { pieces: Array<{ kind: string }>; fightWon: boolean }, g = (e.pieces.find((k) => k.kind === 'guardian') as unknown as GuardianPiece).g; for (let i = 0; i < 30 * 95 && !e.fightWon; i++) { if (g.part === 'plays') g.have = g.need; r.frame({}); }
+    assert.ok(e.fightWon); assert.equal(anyCakeEaten(), false);
+  } finally { if (was) Object.defineProperty(G, 'localStorage', was); else delete G.localStorage; }
 });
 
 test('on the drawn buttons, upright, his feet stand over the top of Kick, on every size of phone', () => {
