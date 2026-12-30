@@ -56,6 +56,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     for (const end = Date.now() + 420000; ; await page.waitForTimeout(12)) {
       q = await S();
       if (q.x > q.exit - 45) break;
+      { const w = q.t - (q.when.at(-1) ?? t0); if (w > 9) await once(`quiet-${q.when.length}-${Math.floor(w / 3) * 3}s-${on}`); }
       { const k = q.floors.findIndex((f) => Math.abs(f.y - q.y) < 4 && q.x >= f.x0 && q.x <= f.x1) + 1; if (q.g && k > (ways.at(-1)?.[1] ?? 0)) ways.push([q.t, k]); }
       if (Date.now() > end) throw new Error(`420 s and still at ${Math.round(q.x)}, ${Math.round(q.y)}`);
       if (q.hp < hp) lost += hp - q.hp; hp = q.hp;
@@ -84,7 +85,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].filter(([n]) =
     if (who === 'blind') throw new Error('a blind thumb is at the door');
     await shot('door');
     // (the holes: so long nothing happened to anybody, and in which place; and each place that took long)
-    { const w = [t0, ...q.when, q.t], where = (t) => ways.findLast(([a]) => a <= t)?.[1] ?? 0; const holes = w.slice(1).map((t, i) => [t - w[i], w[i]]).filter(([d]) => d > 12).map(([d, a]) => `${d.toFixed(0)} s in ${where(a)} from ${(a - t0).toFixed(0)}`), long = ways.map(([a, k], i) => [(ways[i + 1]?.[0] ?? q.t) - a, k]).filter(([d]) => d > 30).map(([d, k]) => `${k}: ${d.toFixed(0)} s`); console.log(`  holes over 12 s: ${holes.join(', ') || 'none'}; places over 30 s: ${long.join(', ') || 'none'}`); }
+    { const w = [t0, ...q.when, q.t], where = (t) => ways.findLast(([a]) => a <= t)?.[1] ?? 0; const holes = w.slice(1).map((t, i) => [t - w[i], w[i]]).filter(([d]) => d > 12).map(([d, a]) => `${d.toFixed(0)} s in ${where(a)} from ${(a - t0).toFixed(0)}`), long = ways.map(([a, k], i) => [(ways[i + 1]?.[0] ?? q.t) - a, k]).filter(([d]) => d > 30).map(([d, k]) => `${k}: ${d.toFixed(0)} s`); fs.writeFileSync(path.join(out, `${name}-log.json`), JSON.stringify({ ways: ways.map(([a, k]) => [+(a - t0).toFixed(1), k]), log: q.log.map((x, i) => [+(q.when[i] - t0).toFixed(1), x]) })); console.log(`  holes over 12 s: ${holes.join(', ') || 'none'}; places over 30 s: ${long.join(', ') || 'none'}`); }
     console.log(`${name}, ${q.easy ? 'Easy' : 'Normal'}, "${who}"${lag ? `, ${lag} s late` : ''}${sloppy ? ', sloppy' : ''}: to the door in ${(q.t - t0).toFixed(0)} s; hearts lost ${lost}, coats ${q.log.filter((w) => w === 'mud').length}, taken ${q.log.filter((w) => w === 'takes').length}`);
   } catch (e) { bad++; console.log(`FAIL ${name}: ${e.message}`); await shot('fail'); }
   if (errs.length) { bad++; console.log(`${name}: page errors: ${errs.slice(0, 3).join(' | ')}`); }
