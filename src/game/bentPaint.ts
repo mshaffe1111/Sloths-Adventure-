@@ -85,9 +85,14 @@ export function paintSpurs(g: G, v: { x: number; y: number; w: number; h: number
     }
   } g.restore();
 }
-/** who sleeps here: 9-6's family in his coats, from `x0` to `x1`, the back `h` over `y`, where he stands. A long one's two ends keep their shape, the middle is drawn out */
+/** who sleeps here: 9-6's family in his coats, from `x0` to `x1`, the back `h` over `y`, where he stands. At full length (long.py) each is painted by itself, by the lengths the level has; a short one is rolled together */
+const LONG = [['long-190', 190, 84], ['long-225', 225, 78], ['long-326', 326, 87]] as const;
 export function paintSleeper(g: G, x0: number, x1: number, y: number, h: number, t: number, press = 0): void {
   const w = x1 - x0, [sx, sy, sw, sh, ax, ay] = BENT_PAINT.asleep, D = BENT_DOTS, ky = h / 98, side = 78, kx = Math.min(1.15, Math.max(0.62, h / 74)), ends = Math.min(w / 2, 52 * kx), from = ax - 88, to = ax + 88, hk = Math.min(1.02, Math.max(0.5, h / 80)), br = 0.6 * Math.sin(t * 1.4 + x0);
+  if (w > 120) {   // (the pillow, 144 by 38, has the longest one's proportions)
+    const [n, W, H] = w < 170 ? LONG[2] : LONG.reduce((a, b) => (Math.abs(b[1] - w) < Math.abs(a[1] - w) ? b : a)); drawShadeW9(g, (x0 + x1) / 2, y, w * 1.14, 0); g.save(); g.translate(x0, y); stamp(g, n, 0, 0, w / W, h / H);
+    g.translate(w - 31 * hk, -41 * hk + 3 * press + br); g.rotate(0.03 + 0.02 * Math.sin(t * 0.9)); stamp(g, 'head', 0, 0, hk); g.restore(); return;
+  }
   drawShadeW9(g, (x0 + x1) / 2, y, w * 1.14, 0); g.save(); g.translate(x0, y);
   const cut = (u0: number, u1: number, X0: number, X1: number) => g.drawImage(im!, sx + u0 * D, sy, (u1 - u0) * D, sh, X0, -ay * ky, X1 - X0, (sh / D) * ky), e = ends / kx;
   // (the tail and the haunch; the back; the shoulder)
