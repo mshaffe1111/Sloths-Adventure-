@@ -25,6 +25,12 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**12:45 PM, Wed 12-30, lane look.**
+- **0.10.30:** frozen head 55f250b7e4dc2527f7b3e3e6a57b8fae771c1c79 (release-0.10.20), GitHub's full run 52804814550, queued since 12:41 PM (20 jobs, none started at 12:45). Text: reference/qa-reports/REL-52/next/PR-0.10.30-DRAFT.md. Green = the lead opens the PR at once (not a draft), "Create a merge commit".
+- **0.10.31, World 9's end.** ONE JOIN for all: 570ba05d3fd35f728eb1c7201bca4d310feb25f4 (ENG-W5H; 9-5's sky is w9crust). 9-5 PLAYED, IN (child upright 241 s, late sideways 156 s), DIRECT-62 yes; cures: flag on the first road, slantwise word by Dot, the end's first second, no heart lost to the first road's lava. 9-6 e4e2986f48 PLAYED (child 301 s = too long, two holes of 32 s; "hops" upright 151 s), DIRECT-53 yes; cures: the sleeper in the wrong place, ground missing in the first picture, jagged hot strips, cut flowers. 9-7 a3d457fd6b PLAYED (child 183 and 202 s), SCOUT-W7 yes; newest on the join, suite running. 9-9 painted 7f55ae9cc2, real place 398d6d2ff2, ENG-W6MUD joins them.
+- **NEW, Matt 12:33 PM:** creature book, How to Play, journal, menus brought up to date. ENG-W6A builds (26 cards for Worlds 5 to 9, sorted by world; 8 new How to Play pages, 6 put right; stale journal lines 3-3, 3-9; a test), W8-PITCH-1 writes (t-w8-pitch-1 reference/design/v2/creature-words.md). Matt is shown the pages before they ship. In 0.10.31.
+- **Asked Matt at 12:35 PM:** may World 6's boss be built (he spears his own lunch)? No answer yet.
+
 **12:14 PM, Wed 12-30. NEW DAY. The weekly limit stopped the lead and every lane at 1:27 PM Tue; 0.10.30 did not go out. Live is still 0.10.29 (main 4b212821e6), no PR open.**
 - **0.10.30 FIRST:** 9-1, 9-2, 9-3, 9-4 (b73fdb4b3c), 9-8 (55663c2aac) PLAYED by the lead and IN from READ-1 and READ-2. Joined: 8ae0a606290f475dd62581fcb722000a8146cb34 (w9cand3.bundle on release-0.10.20). GO to REL-52 at 12:15 PM; only 9-4's cut off leaf in the sky (ART-W6, w9night-far.webp) may still go in, until 12:45 PM. Then GitHub's full run, then the lead opens the PR.
 - **0.10.31, the end of World 9:** 9-5 19781856f0 (lead plays now, DIRECT-62 cold on Easy), 9-6 1fc00d8769 or e4e2986f48 (DIRECT-53 cold on Easy), 9-7 6bda16160b (SCOUT-W7 whole), 9-9 96ca05ee59 (paint next).
