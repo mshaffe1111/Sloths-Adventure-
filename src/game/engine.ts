@@ -13846,7 +13846,7 @@ export class GameEngine {
     // (Dot is away on this level: only its own lines, by their speakers, and the locked exit's; ENG-W6LIGHTS)
     // (nothing is said over the whole climb: ENG-W6STROKE)
     if (this.stroke && this.stroke.back >= 0) return;
-    if (this.ownWords && !ownSaid(o)) return; // (ENG-W6MUD: ownWords.ts)
+    if (this.ownWords && !ownSaid(o, text)) return; // (ENG-W6MUD: ownWords.ts)
     if (dotOffBy(this.currentStage, this.player.x) && !o?.lock && !(o?.who && o.who !== 'Dot')) return;
     // (the recorder's `dot` moment is logged when she has shown it, takeShown)
     // (the tips just marked sent are kept on the phone once this line has been shown: tipMemory.ts)

@@ -76,10 +76,19 @@ test('its sheets are asked for before it starts: its world\'s kit, and every ani
 });
 
 /** a climbing vine whose top is in a bough or on its face: he climbs into the wood (gen2/pipeline.ts clearClimbs keeps rolled ones clear) */
+/**
+ * A WAY THROUGH THE WOOD THAT IS MEANT (9-9; twoHands.ts HoardRow `loose`, `ropes`; ENG-W6MUD, 12-30): loose boards over a shaft, with gaps between them, that give as he steps on them, and the lip his rolled rope is let down
+ * over. The level says so by its own row, at that very place; the floor there is no thicker than a board; and the climb ends exactly at its top, where he steps out on it. A thicker one, one no row names, a climb that ends in it: a fault
+ */
+const BOARD = 16;
+function wayThrough(st: GeneratedStage, v: GeneratedStage['vines'][number], p: { x: number; y: number; width: number; height: number }): boolean {
+  if (p.height > BOARD || Math.abs(v.topY - p.y) > 1) return false;
+  return !!st.hoards?.some((h) => h.ropes?.includes(v.id) || h.row.loose?.some((q) => q.floor === p.y && v.x > q.x0 && v.x < q.x1));
+}
 function boughFaults(st: GeneratedStage): string[] {
   const near = CLIMB_CLEAR / 2;
   return st.vines.filter((v) => v.vineType === 'tree_climb').flatMap((v) => {
-    const p = st.platforms.find((q) => q.type === 'solid' && !q.broken && v.x >= q.x - near && v.x <= q.x + q.width + near && v.topY >= q.y - 2 && v.topY < q.y + q.height);
+    const p = st.platforms.find((q) => q.type === 'solid' && !q.broken && v.x >= q.x - near && v.x <= q.x + q.width + near && v.topY >= q.y - 2 && v.topY < q.y + q.height && !wayThrough(st, v, q));
     return p ? [`the vine at ${Math.round(v.x)} tops out in the bough ${Math.round(p.x)}-${Math.round(p.x + p.width)}`] : [];
   });
 }
@@ -98,6 +107,10 @@ test('planted: an animal and a gust at the start, an animal cut and a floor wide
   assert.equal(goalFaults({ ...st, exitTotemX: 1e6, config: { ...st.config, objectiveType: 'gauntlet', targetCount: st.enemies.length } }).length, 1);
   const wood = st.platforms.find((p) => p.type === 'solid')!, vine = (dx: number) => boughFaults({ ...st, platforms: [wood], vines: [{ id: 1, x: wood.x - dx, topY: wood.y + 1, bottomY: wood.y + 300, vineType: 'tree_climb' } as never] }).length;
   assert.deepEqual([vine(-20), vine(CLIMB_CLEAR)], [1, 0]);
+  // (loose boards: only the thin floor the level's own row names, only to its top)
+  const hoard = built(LEVELS.find((l) => built(l, 'normal').hoards?.some((h) => h.row.loose))!, 'normal'), row = hoard.hoards!.find((h) => h.row.loose)!.row.loose![0], x = (row.x0 + row.x1) / 2;
+  const boards = (height: number, dy = 0, rows = hoard.hoards) => boughFaults({ ...hoard, hoards: rows, platforms: [{ ...wood, x: row.x0, y: row.floor, width: row.x1 - row.x0, height }], vines: [{ id: 999, x, topY: row.floor + dy, bottomY: row.floor + 300, vineType: 'tree_climb' } as never] }).length;
+  assert.deepEqual([boards(14), boards(40), boards(14, 6), boards(14, 0, [])], [0, 1, 1, 1]);
   const kind = animalsOf(withFoe).find((e) => SHEETED.has(e))!;
   assert.deepEqual(sheetFaults(withFoe, [kind], sheetsOf(withFoe).filter((k) => !k.endsWith(`:${kind}`))), [`${kind} has no sheet`]);
 });
