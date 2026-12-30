@@ -9,6 +9,7 @@ import { STAGE_CLUES } from '../components/stageClue.ts';
 import { setDifficulty } from './difficulty.ts';
 import { LEVEL_97, TREE_WORDS, WORDS_97 } from './direct/level97.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
+import { onATree } from './bentTreeView.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { validateStage } from './levelCheck.ts';
 import { levelConfig, RealPlay } from './realPlay.ts';
@@ -53,4 +54,9 @@ test("what she says of the trees is said in the GAME, by her, not only on the to
   put(0); assert.equal(heard('Pull back... and let go!'), 1, r.said.map((q) => q.text).join(' | ')); pull(52); assert.ok(R.indexOf(P.at!) === 1, `on tree ${R.indexOf(P.at!) + 1}`); for (let k = 0; k < 5; k++) r.frame({}); assert.ok(r.passed.some((q) => q.text === 'Pull back... and let go!'), 'done, and gone');
   put(1); pull(30); pull(30); for (let k = 0; k < 5; k++) r.frame({}); assert.equal(heard('A little further back...'), 1, r.said.map((q) => q.text).join(' | '));
   put(R.map((q) => !!q.bed).lastIndexOf(true)); assert.equal(heard('Softly... and wait for the wind.'), 1);
+});
+test('every petal at a tree is his who sits in it, by the rule the reach test asks; one moved off its leaves is not, nor one at a tree nobody is thrown to', () => {
+  const st = generateStage(levelConfig(ID), 'normal'), rows = st.bentTrees!, own = st.collectibles.filter((q) => q.type === 'flower' && q.own); assert.ok(own.length >= 24, `${own.length}`);
+  for (const c of own) { assert.ok(onATree(rows, c), `${c.x}, ${c.y}`); assert.ok(!onATree(rows, { x: c.x + 50, y: c.y }) && !onATree(rows, { x: c.x, y: c.y - 40 }), 'moved off'); }
+  const i = rows.findIndex((r) => own.some((c) => Math.abs(c.x - r.x) < 40 && r.floor - c.y > 200 && r.floor - c.y < 230) && rows.indexOf(r) > 2), c = own.find((q) => Math.abs(q.x - rows[i].x) < 40 && rows[i].floor - q.y < 230 && rows[i].floor > q.y)!; assert.ok(!onATree(rows.map((r, k) => (k === i - 1 ? { ...r, far: 60 } : r)), c), 'the tree before it throws nobody there');
 });
