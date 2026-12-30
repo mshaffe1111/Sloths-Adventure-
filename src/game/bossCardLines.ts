@@ -9,7 +9,7 @@ import { dotPresent } from './wayside.ts';
 /** by world (11: Thornbark's secret Hollow) */
 export const BOSS_CARD_TEXT: Readonly<Record<number, string>> = {
   1: 'When the floor flashes, get off it!',
-  2: 'He rolls hard. Hit him while he is dizzy.',
+  2: "He can't bite his own back, Pokey.",
   3: 'He fades away. Turn and find him!',
   4: 'Stay close to the rocks, Pokey.',
   5: 'Jump the venom, then hit what glows.',

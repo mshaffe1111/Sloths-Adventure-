@@ -38,6 +38,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     subtitle: 'Shimmering turquoise streams and slippery river boulders',
     theme: 'sunlit_river',
     bossName: 'Crocus Rex',
+    lair: { goalWords: 'ride him across the\u00a0river', description: 'Ride him across the river.', untimed: true },
     bossTitle: 'River Terror',
     bossQuote: 'The toll is one traveler. Today, my friend, you are it.',
     ambientType: 'river_flow',

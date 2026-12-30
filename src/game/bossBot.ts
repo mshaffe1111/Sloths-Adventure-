@@ -464,60 +464,6 @@ export const venomTactic: Tactic = (bot) => {
 };
 
 /**
- * Crocus Rex: keep a middle distance on the floor. Jump the tail whip, get up onto a high boardwalk from a roll, jump the mud waves, step
- * off a geyser mark, and keep out of the flood. In an opening, go and hit the glowing head.
- */
-export const crocTactic: Tactic = (bot) => {
-  const a = bot.sim.arena;
-  const b = bot.sim.boss;
-  const p = bot.p;
-  const bl = bot.belief;
-  const flood = b.phase >= 3 ? 215 : 0;
-  const safeX = (x: number) => Math.max(a.left + flood + 20, Math.min(a.right - flood - 20, x));
-  // a shock wave coming along the floor: hop it
-  for (const h of bot.sim.e.hazards) {
-    if (h.kind !== 'shock' || h.warn > 0) continue;
-    const toward = Math.sign(p.x - h.x) === Math.sign(h.vx);
-    const eta = Math.abs(p.x - h.x) / Math.max(1, Math.abs(h.vx));
-    if (toward && eta < 0.32 && eta > 0.05 && !bot.on) return { kind: 'hop', dbl: false };
-  }
-  // a geyser marked under him: step off it
-  for (const h of bot.sim.e.hazards) {
-    if (h.kind === 'column' && h.warn > 0 && Math.abs(h.x - p.x) < 60 && !bot.on) {
-      return { kind: 'stand', x: safeX(p.x + (p.x < h.x ? -110 : 110)), ledge: null };
-    }
-  }
-  if (believesOpen(bot)) {
-    // the head is low enough in a stun to punch from the boardwalk by the fence
-    return { kind: 'hit', spot: bot.sim.spot! };
-  }
-  if ((bl.state === 'tell' || bl.state === 'act') && bl.move === 'deathRoll') {
-    // up onto the nearest high boardwalk
-    // (the one on his way, by the wall he will crash into: the opening is there)
-    const high = bot.ledges.map((l) => bot.live(l)).filter((l) => a.floor - l.y > 160);
-    const ahead = high.filter((l) => Math.sign((l.x0 + l.x1) / 2 - b.x) === b.facing);
-    const best = (ahead.length ? ahead : high).sort((l1, l2) => Math.abs((l1.x0 + l1.x1) / 2 - p.x) - Math.abs((l2.x0 + l2.x1) / 2 - p.x))[0];
-    return { kind: 'stand', x: (best.x0 + best.x1) / 2, ledge: best };
-  }
-  if (bl.state === 'tell' && bl.move === 'tailWhip') {
-    // out of its reach, or over it
-    const dist = Math.abs(p.x - b.x);
-    const tLeft = b.telegraphTimer;
-    const out = safeX(b.x + Math.sign(p.x - b.x || 1) * 470);
-    // too close to the fence to back off: jump it
-    if (Math.abs(out - b.x) < 440 && dist < 440 && tLeft < 0.12) return { kind: 'hop', dbl: true };
-    return { kind: 'stand', x: out, ledge: null };
-  }
-  if (bl.state === 'act' && bl.move === 'tailWhip' && !p.grounded) return { kind: 'hop', dbl: true };
-  // otherwise: on the floor, a little out of the tail's reach
-  if (bot.on && bot.sim.boss.ai!.state === 'act') return { kind: 'stand', x: p.x, ledge: bot.on };
-  const side = p.x < b.x ? -1 : 1;
-  let x = safeX(b.x + side * 330);
-  if (Math.abs(x - b.x) < 300) x = safeX(b.x - side * 330);
-  return { kind: 'stand', x, ledge: null };
-};
-
-/**
  * Shadow Prowler: stand with a moon pool at his back (the shadow step then comes out in the light), run from a pounce, back off a claw
  * combo, get up on the high shelf from a dash. In an opening, go for the glow.
  */
@@ -570,6 +516,6 @@ export const prowlerTactic: Tactic = (bot) => {
   return { kind: 'stand', x, ledge: null };
 };
 
-export const TACTICS: Record<string, Tactic> = { '1-10': venomTactic, '2-10': crocTactic, '3-10': prowlerTactic };
+export const TACTICS: Record<string, Tactic> = { '1-10': venomTactic, '3-10': prowlerTactic };
 
 export { DT };
