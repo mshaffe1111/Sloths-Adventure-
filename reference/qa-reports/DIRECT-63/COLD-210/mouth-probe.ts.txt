@@ -1,0 +1,13 @@
+import './headlessDom.ts';
+import { FERRY_LAID } from './direct/ferryHarness.ts';
+import { Ferry } from './ferry.ts';
+// stand far; at time `go` walk 260 px/s to `near`, stay `stay` s after the jaws are wide, run back 260 px/s; what comes of it
+const run = (easy: boolean, go: number, near: number, stay: number, vain: number) => {
+  const f = new Ferry(FERRY_LAID, 2, easy); let s = -130, t = 0, wide = NaN, phase = 0, bite = NaN, ev = ''; const v = 260, dt = 1 / 30; const log: string[] = [];
+  for (; t < go + 9; t += dt) {
+    if (phase === 0 && t >= go) phase = 1; if (phase === 1) { s = Math.min(near, s + v * dt); if (Number.isNaN(wide) && f.jaws >= 0.7) wide = t; if (!Number.isNaN(wide) && t > wide + stay) phase = 2; } else if (phase === 2) s = Math.max(-130, s - v * dt);
+    const was = f.mode; for (const e of f.step(dt, { x: FERRY_LAID.x + s, on: true } as never)) if (t >= go && !ev && ['slam', 'yawn'].includes(e)) { ev = e; bite = t; log.push(e); } else if (t >= go && !ev) log.push(e); if (f.mode !== was && t >= go && !ev) log.push(f.mode); if (ev && f.thrown) { log.push('THROWN'); break; } if (ev && t > bite + 0.3) break;
+  }
+  return `${easy ? 'easy  ' : 'normal'} go ${go.toFixed(1)} near ${near} stays ${stay}: wide after ${(wide - go).toFixed(2)} s, then ${ev || 'nothing'} ${(bite - wide).toFixed(2)} s later  [${[...new Set(log)].join(' ')}]`;
+};
+for (const easy of [false, true]) { for (const go of [2, 5, 6, 7, 8, 9, 10, 11, 12]) console.log(run(easy, go, 60, 0.4, 0)); for (const near of [-40, -20, 0, 20, 40]) console.log(run(easy, 3, near, 0.4, 0)); for (const stay of [0, 0.3, 1, 2, 3]) console.log(run(easy, 3, 60, stay, 0)); }
