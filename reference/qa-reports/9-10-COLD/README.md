@@ -193,7 +193,7 @@ The same measurement, same patch of stone, upright, average brightness of 255:
 
 **Limits:** not cold; a small program played the hands; no speed, no sound, no phone. Whether one can stand on a stone that comes back red I did not try.
 
-## The stones in front of the new lava (5633571ec), Wed 12-30, 2:50 to 3:20 PM ET
+## The stones in front of the new lava (5633571ec), Wed 12-30, 2:48 to 2:55 PM ET
 
 **STILL READABLE, YES. Red is better than ever. GOLD HAS LOST: it now lies in front of yellow.** Picture: `stones3.jpg` (nothing; lit; red; sunk).
 
