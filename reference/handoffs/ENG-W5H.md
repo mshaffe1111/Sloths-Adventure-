@@ -1,9 +1,10 @@
-# ENG-W5H: turnover (Wed 12-30)
+# ENG-W5H: turnover (Wed 12-30, evening)
 
-**State:** 9-5 Lava Steps is joined onto the frozen 0.10.30 and has the cures of the lead's and DIRECT-62's plays. Its own lists in `stageFiles.json` are recorded.
+**State:** the one join for 0.10.31 (9-5, 9-6, 9-7, 9-9, the creature book) is frozen: 2346e69546f095562a689fca6599565505df59c7, plan id e8c819510ada of split8.py. 9-5 has the yes of DIRECT-62 and of the lead.
 **Read first:** `reference/qa-reports/ENG-W5H/9-5/REPORT.md`, its top part.
-**Next step:** the lead's word "played" on the last hash of t-eng-w5h, then that hash to REL-52. If the full test list shows a red (my last message says how far it got), it comes first.
-**Open:** a phone.
+**Next step:** part 8 of the full list is mine (my last message to the lead and REL-52 says how it went). A red goes to whoever owns the piece; nothing goes into the hash without the lead's word.
+**Joining lanes:** take a lane's own hash, never a "Carries ..." commit (it deletes others' files). `stageFiles.json` whole from the frozen head, then `recordfiles.mjs --only` the new levels; `stripink.mjs`; then `python3 tools/testlink/build.py --toy` for every level's page before a hash is named.
+**Open:** a phone; the after-list in the report.
 
 ---
 
