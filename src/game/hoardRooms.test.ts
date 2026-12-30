@@ -212,3 +212,13 @@ test('HEARD, NOT ONLY LAID (ENG-W5H, 9-5): every line of the level comes out of 
   const lid = says('pipe', 'normal', (o) => { o.r.stand(o.X + 300, F); o.wait(20); }); assert.ok(lid.includes('What if you lift the lid?'), JSON.stringify(lid));
   const stick = (set: Setting) => says('one', set, (o) => { o.hold(1); o.r.stand(o.X + S99.one.step - 90, F); o.wait(13); }); assert.ok(stick('easy').includes('Flick up, with the stick!')); assert.ok(!stick('normal').includes('Flick up, with the stick!'), 'only on Easy');
 });
+
+test('WHO COMES BACK TO A ROOM FINDS IT WHOLE (the lead, 12-30): after closing the game he stands at its flag, every thing in its first place, and gets out from there; all seven rooms, late, sloppy and wild, on both settings, and nothing in them costs him a heart, a fall or a step back', async () => {
+  const { HOARD_PLAYS, hoardCosts } = await import('./direct/hoardCosts.ts'), { RealPlay } = await import('./realPlay.ts'), { setDifficulty } = await import('./difficulty.ts');
+  try {
+    for (const set of ['normal', 'easy'] as const) { setDifficulty(set); assert.equal(new RealPlay('9-9', 1).stage.checkpoints!.length, 6); for (let k = -1; k < 6; k++) for (const play of HOARD_PLAYS) assert.deepEqual(hoardCosts(new RealPlay('9-9', 1), k, play), [], set); }
+    // (planted: the stick of the second room gone from its place)
+    setDifficulty('normal'); const r = new RealPlay('9-9', 1), q = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'twoHands') as unknown as HoardsPiece; r.frame({});
+    q.rooms[1].it.things[1].x += 50; assert.match(hoardCosts(r, 0, HOARD_PLAYS[0]).join('; '), /the stick of room 2 is not where it was laid/);
+  } finally { setDifficulty('normal'); }
+});

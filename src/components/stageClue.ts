@@ -121,7 +121,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '9-6': C('A Lantern Stake', 'An old lantern stake in the ash. The soldiers camped here weeks ago.'),
   '9-7': C('Cooled Steps', 'The lava cooled into steps here, as if it wanted to help.'),
   '9-8': C('Too Much Thread', 'Pell\'s thread runs off toward the fortress. He bought a great deal of it.'),
-  '9-9': C('One Teacup', 'A single teacup on a rock, freshly dusted. Somebody has been tidying.'),
+  '9-9': C('One Sock', 'One very large sock, folded. Somebody started to tidy, and gave up.'),
   '9-10': C('Two Cups', 'The Drake asks you to bring tea next time. Two cups.'),
   // ── World 10 · Stormy Highlands
   '10-1': C('The Netting', 'The iron thorns hum in the wind, from the ground up into the clouds.'),
