@@ -117,12 +117,14 @@ export class BentTreePiece implements StagePiece {
   says: string | false = false;
   private up: { text: string; at: BentTreeRow | null; since: number } | null = null;
   private readonly told = new Map<string, { n: number; since: number }>();
-  private speaks(t: number) {
+  private speaks(t: number, host: PieceHost) {
     const want = this.line;
+    // (in the game her own bubble says it, not the toy page's line: what he has to know, till his first good throw and at the bed that wants the wind, on every setting; the cures as help. And it goes as he has done it)
+    if (!want && this.spoke) { host.passTip?.(this.spoke); this.spoke = ''; }
     if (this.up && t - this.up.since > SAYS.stays) this.up = null;
     if (want && (!this.up || this.up.text !== want || this.up.at !== this.at)) {
       const key = `${this.at ? this.rows.indexOf(this.at) : -1} ${want}`, was = this.told.get(key);
-      if (!was || (was.n < SAYS.times && t - was.since >= SAYS.apart)) { this.told.set(key, { n: (was?.n ?? 0) + 1, since: t }); this.up = { text: want, at: this.at, since: t }; }
+      if (!was || (was.n < SAYS.times && t - was.since >= SAYS.apart)) { this.told.set(key, { n: (was?.n ?? 0) + 1, since: t }); this.up = { text: want, at: this.at, since: t }; if (this.spoke && this.spoke !== want) host.passTip?.(this.spoke); this.spoke = want; if (!this.made || this.firstBed) host.say?.(want); else host.help?.(want, { key: `trees:${key}:${was?.n ?? 0}`, about: 'trees', now: true }); }
     }
     this.says = !!want && this.up?.text === want && this.up.at === this.at && want;
   }
@@ -152,6 +154,9 @@ export class BentTreePiece implements StagePiece {
   /** off an edge with the thumb still down: set back, he stands till it is lifted (freshThumb.ts) */
   private readonly oldThumb: FreshThumb;
   private held = 0;
+  /** the line that is up in her own bubble (the game's); and whether the one about his thumb is */
+  private spoke = '';
+  private lifting = false;
   holdsHim(): boolean { return this.oldThumb.holds(); }
   constructor(readonly rows: readonly BentTreeRow[], host: PieceHost, /** the petals at the trees' leaves: drawn here */ private readonly mine: readonly Collectible[] = [], private readonly mini = 1) { this.oldThumb = new FreshThumb(host); }
 
@@ -260,8 +265,8 @@ export class BentTreePiece implements StagePiece {
     this.fresh = Math.min(1, this.fresh + dt * 3);
     if (this.turns && (this.turns.t += dt) >= AGAIN.fades) { this.zero = this.turns.zero; this.fresh = 1 - 3 * (this.turns.at - host.t); this.turns = null; }
     this.leads(dt, host);
-    this.speaks(host.t);
-    this.held = this.oldThumb.holds() ? this.held + dt : 0; if (this.held > 1.2) this.says = LIFT_LINE;
+    this.speaks(host.t, host);
+    this.held = this.oldThumb.holds() ? this.held + dt : 0; if (this.held > 1.2) { if (!this.lifting) host.say?.(LIFT_LINE); this.lifting = true; this.says = LIFT_LINE; } else if (this.lifting) { this.lifting = false; host.passTip?.(LIFT_LINE); }
     if (this.at?.breath && this.at.breath !== this.ways) {
       // (another way of breathing: it sets in with a breath in, so there is time to pull before the first one out)
       const w = this.at.breath, was = this.ways; this.ways = w;
