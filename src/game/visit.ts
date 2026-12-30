@@ -100,7 +100,7 @@ export class Visit {
     this.waits = empty ? this.waits + dt : 0;
     G.looks = Math.max(0, G.looks - dt);
     // (it asks: up to the door beside him, a soft bump, and it looks at him)
-    const asks = this.waits > V.asks && (this.waits - V.asks) % V.again < 1.1, goal = asks && !this.butts ? D - 24 : him.x - V.behind * (him.x > G.x ? 1 : -1), far = goal - G.x;
+    const asks = this.waits > V.asks && (this.waits - V.asks) % V.again < 1.1, /* (before the door always on his near side: on the far one it stood in the wall, 45 s out of sight; SCOUT-W7) */ goal = asks && !this.butts ? D - 24 : him.x - V.behind * (him.x > G.x || D - him.x < 200 ? 1 : -1), far = goal - G.x;
     if (!asks) this.butts = 0;
     if (G.up > 0 || G.v > 0) { G.v -= V.g * dt; G.up = Math.max(0, G.up + G.v * dt); if (Math.abs(far) > 6) G.x += Math.sign(far) * Math.min(Math.abs(far), V.runs * dt); if (G.up <= 0) G.v = 0; }
     else if (Math.abs(far) > (asks && !this.butts ? 6 : 26)) { G.face = far > 0 ? 1 : -1; G.v = V.hop; out.push('hops'); }

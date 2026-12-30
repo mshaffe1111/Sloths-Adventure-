@@ -32,7 +32,8 @@ test('THE ONE IN THE SOCK gets down once he is past, comes along, and at the doo
   const p = play(); p.walk(600, 880); assert.equal(is(p.v), 'wall');
   p.walk(880, 1930); p.at(him(1930), 1); assert.ok(is(p.v) === 'comes' && Math.abs(p.v.guest.x - 1930) < 110, `${p.v.guest.x}`);
   assert.equal(p.v.page, 'held'); p.at(him(1930), 9); assert.ok(p.v.count.butts >= 3 && p.v.opened === 0, `${p.v.count.butts}, with the page in his hand too (SCOUT-W7 always had it, and never saw this), and that opens nothing`);
-  p.tap(him(1930)); p.at(him(1930), 5); assert.equal(is(p.v), 'hand');
+for (let k = 0; k < 45 * 30; k++) { p.at(him(1930)); assert.ok(p.v.guest.x < ROW.door.x - 14, `45 s before the door it is never in the wall: ${p.v.guest.x.toFixed(0)}`); } assert.ok(p.v.guest.x < 1930 + 40);
+    p.tap(him(1930)); p.at(him(1930), 5); assert.equal(is(p.v), 'hand');
 });
 test('WHO STANDS THERE AND DOES NOTHING is told: 4 s with the page in his hand, 3 s with none, each once; who taps in time hears nothing', () => {
   const p = play(); p.walk(600, 1930); const at = p.all.length; p.at(him(1930), VISIT.gives - 0.3); assert.ok(!p.all.includes('gives')); p.at(him(1930), 0.6); assert.ok(p.all.slice(at).includes('gives') && !p.all.includes('now')); p.at(him(1930), 57);
