@@ -146,7 +146,7 @@ export function drawCat(c: C, H: CatHall, t: number) {
   const lx = calm ? 0 : dx / off, ly = calm ? 0 : dy / off, open = 1 - (P.shut ?? 0);
   for (const near of [false, true]) { const [x, y, rx, ry] = CAT_EYES[near ? 'near' : 'far']; c.save(); c.translate(x, y); eye(c, near, rx, ry, lx, ly, P.peeks && near ? 0.9 : H.smug ? 0.45 : open, P.wide); c.restore(); }
   // (it stays on him: only its light goes out as he is himself again, and in the last picture it is back, faintly. The lead, 12-30: how the collars fall is World 10's to show)
-  part(c, 'collar'); const pact = collarLight(H); glow(c, -8, -27, 25, 0.75 * pact, RED); c.fillStyle = `rgb(${Math.round(70 + 185 * pact)},${Math.round(62 + 42 * pact)},${Math.round(78 + 4 * pact)})`; c.strokeStyle = K.ink; c.lineWidth = 1.8; c.beginPath(); c.moveTo(-8, -34); c.lineTo(-3.4, -27); c.lineTo(-8, -20); c.lineTo(-12.6, -27); c.closePath(); c.fill(); c.stroke();
+  part(c, 'collar', 0.84, 0.8); part(c, 'ruff'); const pact = collarLight(H); c.save(); c.translate(-0.5, 4); glow(c, -8, -27, 25, 0.75 * pact, RED); c.fillStyle = `rgb(${Math.round(70 + 185 * pact)},${Math.round(62 + 42 * pact)},${Math.round(78 + 4 * pact)})`; c.strokeStyle = K.ink; c.lineWidth = 1.8; c.beginPath(); c.moveTo(-8, -34); c.lineTo(-3.4, -27); c.lineTo(-8, -20); c.lineTo(-12.6, -27); c.closePath(); c.fill(); c.stroke(); c.restore();
   ear(41, -12, ears.n - flick, ears.nt, 1, ears.back > 0 && ears.n < -30);
   if (P.lick !== undefined) { c.fillStyle = '#d98f97'; c.strokeStyle = K.ink; c.lineWidth = 1.6; c.beginPath(); c.ellipse(74, 60 + 2 * P.lick, 4.6, 5.5 + 2.5 * P.lick, 0, 0, 7); c.fill(); c.stroke(); }
   c.restore();

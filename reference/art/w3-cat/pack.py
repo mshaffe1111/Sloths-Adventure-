@@ -49,13 +49,24 @@ def face_parts():
     m=poly(a.shape,ring)/255.; col=a.copy(); col[...,3]*=m
     # his neck goes on under it
     skin=a.copy(); w_=((m<.02)&(a[...,3]>240)&(xx<318)&(xx>296)&(a[...,:3].max(-1)>40)).astype(np.float32); f=np.dstack([cv2.GaussianBlur(a[...,c]*w_,(0,0),16) for c in range(3)])/np.maximum(cv2.GaussianBlur(w_,(0,0),16),1e-5)[...,None]
-    neck=poly(a.shape,curve([(312,18),(296,20),(281,30),(273,48),(273,70),(284,90),(304,102),(318,100),(320,60)]))/255.; g=np.maximum(m,((a[...,:3].max(-1)<34)&(xx<296)).astype(np.float32)); g=np.maximum(cv2.GaussianBlur(g.astype(np.float32),(0,0),1.2),np.clip((305-xx)/5,0,1))[...,None]; skin[...,:3]=skin[...,:3]*(1-g)+f*g; skin[...,3]=np.where(xx<306,neck*255,skin[...,3]); skin[...,3]*=1-poly(a.shape,[(298,-20),(298,13),(312,17),(324,23),(331,26),(334,-20)])/255.
+    neck=poly(a.shape,curve([(316,19),(302,23),(288,31),(279,42),(275,57),(277,72),(285,85),(299,96),(316,101),(322,60)]))/255.; g=np.maximum(m,((a[...,:3].max(-1)<34)&(xx<296)).astype(np.float32)); g=np.maximum(cv2.GaussianBlur(g.astype(np.float32),(0,0),1.2),np.clip((305-xx)/5,0,1))[...,None]; skin[...,:3]=skin[...,:3]*(1-g)+f*g; skin[...,3]=np.where(xx<306,neck*255,skin[...,3]); skin[...,3]*=1-poly(a.shape,[(298,-20),(298,13),(312,17),(324,23),(331,26),(334,-20)])/255.
     pad=lambda q:np.pad(q,((PAD,0),(0,0),(0,0))); F_=big(pad(skin))
     # (rosettes, faint, on his brow, his cheek and his neck; none on his nose and round his eyes)
     k=marks(F_.shape,k=.8,turn=28,at=(150,-60)); Y,X=np.mgrid[0:F_.shape[0],0:F_.shape[1]]/U; Y=Y-PAD; keep=np.ones_like(X)
     for n,rx,ry in SOCK: x,y=EYES[n][:2]; keep*=np.clip(np.hypot((X-x)/rx,(Y-y)/ry)-.85,0,1)**.7
     keep*=np.clip((X-298)/12,0,1); keep*=np.clip(np.hypot((X-350)/24,(Y-108)/20)-.8,0,1); keep=np.clip(keep*1.5,0,.95); c=F_[...,:3]; soft=cv2.GaussianBlur(F_,(0,0),1)[...,:3]; F_[...,:3]=np.minimum(soft*(1+(k-1)*keep)[...,None],F_[...,3:]); F_=shade(edge(F_,trim=.6,soft=2.6),1.14,.8,(30+PAD)*U,(124+PAD)*U)
     return F_,shade(edge(big(pad(col)),trim=.3,ink=1.3,soft=1.6),1.12,.82)
+# the collar as it is worn: smaller than it was cut, close round his neck (the lead, 12-30: it stood off like a lampshade)
+WORN=(.84,.80); RING=[(303,16),(294,26),(287,42),(285,60),(287,78),(293,92),(303,103)]
+def ruff_part():
+    """the fur of his cheek and nape, which lies over the ring's edge: locks that point back, and run out into his face. In the head's own source px"""
+    b=np.zeros(((130+PAD)*U,380*U,4),np.float32); E=np.array([(281+(x-281)*WORN[0],58+(y-58)*WORN[1]) for x,y in RING]); t=np.linspace(0,1,len(E)); n=11; Y,X=np.mgrid[0:b.shape[0],0:b.shape[1]]/U; Y=Y-PAD
+    for grow,which in ((1.15,'ink'),(0,'fur')):
+        for i in list(range(0,n,2))+list(range(1,n,2)):
+            u=i/(n-1); x,y=np.interp(u,t,E[:,0]),np.interp(u,t,E[:,1]); L=11.5+2.5*(i%3); lean=(u-.5)*9; tone=np.array((74,82,120))*(1.1-.32*u); w=5.4
+            q=np.array([(x+15,y-w-grow),(x+2,y-w*.8-grow+lean*.2),(x-L*.62-grow*1.3,y+lean),(x+2,y+w*.8+grow+lean*.2),(x+15,y+w+grow)]); q[:,1]+=PAD
+            m=poly(b.shape,q*U,1.1)/255.; col=INK if which=='ink' else tone; f=np.clip((x+13-X)/9,0,1); m=(m*f*(.8 if which=='ink' else 1))[...,None]; b=np.dstack([np.array(col,np.float32)*m,m*255])+b*(1-m)
+    return b
 def ear_part(back):
     """an ear on its own, its root at (24, 50) source px: fur grows over the root"""
     b=np.zeros((66*U,48*U,4),np.float32); b=ear(b,(24,50-PAD),0,1,back); k=marks(b.shape,box=(140,16,250,88),k=.55,turn=12 if back else -20,at=(-6,-12)); inside=1 if back else 0
@@ -81,7 +92,7 @@ def rim(b,k,wide=2.1,p=4):
 def main():
     items=[]; lit=lambda v:(v[0]+2,v[1]+4)
     def put(name,b,k,at,more={}):
-        if name!='paw': b=rim(b,k); at=lit(at); more={q:lit(v) for q,v in more.items()}
+        if name not in ('paw','ruff'): b=rim(b,k); at=lit(at); more={q:lit(v) for q,v in more.items()}
         items.append((name,shrink(b,k),k,at,more))
     for name,(n,q) in B.items():
         b=part(n,q); k=q['k']; ys=np.where(b[...,3].max(1)>120)[0]; g=ys[-1]/U; put(name,b,k,(q['neck'][0]+4,g),{'neck':(q['neck'][0]+4,q['neck'][1]+4),'tail':(q['base'][0]+4,q['base'][1]+4)})
@@ -89,7 +100,7 @@ def main():
     j=np.asarray(Image.open(R+'src/assets/w6to10/props/guardiansfree.webp').convert('RGBA').crop((0,120,522,534))).astype(np.float32).copy(); off=np.array([0,120]); m=poly(j.shape,np.array(SIT)-off)/255.; hole=poly(j.shape,np.array([(310,430),(296,446),(284,458),(312,465),(330,476),(342,476),(336,462),(322,446)])-off)/255.; j[...,3]=m*(1-hole)*255
     bad=(j[...,:3].min(-1)>135)&(np.mgrid[0:j.shape[0],0:j.shape[1]][0]<340); j[...,:3]=cv2.inpaint(np.clip(j[...,:3],0,255).astype(np.uint8),nd.binary_dilation(bad,iterations=2).astype(np.uint8)*255,4,cv2.INPAINT_TELEA)
     j=cv2.resize(np.pad(j,((8,8),(8,8),(0,0))),None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); s=.29; b=shade(edge(big(fur(j,gain=1.34,mix=.72,to=(74,82,118))),trim=.3,ink=1.35*1/(s*2),soft=4)); ys=np.where(b[...,3].max(1)>120)[0]; f=lambda x,y:((x+8)/2,(y-120+8)/2); put('sit',b,s*2,(f(372,0)[0],ys[-1]/U),{'neck':f(372,166),'tail':f(118,455)})
-    F_,C=face_parts(); at=(NECK[0],NECK[1]+PAD); put('face',F_,1,at); put('collar',C,1,at); put('ear',ear_part(0),1,(24,50)); put('earBack',ear_part(1),1,(24,50)); put('paw',paw_part(),.72,(6,38))
+    F_,C=face_parts(); at=(NECK[0],NECK[1]+PAD); put('face',F_,1,at); put('collar',C,1,at); put('ruff',ruff_part(),1,at); put('ear',ear_part(0),1,(24,50)); put('earBack',ear_part(1),1,(24,50)); put('paw',paw_part(),.72,(6,38))
     # the mushrooms: a cap (its walked-on top the point), and a stalk for the low ones and the tall one (its foot the point); lit and asleep
     for lit in (1,0):
         for nm,w,h,o in (('cap',200,150,'cap'),('stalkLow',156,92,'stalk'),('stalkTall',156,190,'stalk')):
