@@ -117,7 +117,7 @@ export class TwoHandsPiece implements StagePiece {
     for (let k = 0; k < this.glow.length; k++) this.glow[k] = Math.max(0, this.glow[k] - dt * 1.4);
     { const h = this.row.hot, x = host.player.x; if (h) this.it.hotSide = this.tools.side || (x < (h.x0 + h.x1) / 2 ? -1 : 1); }
     for (const e of this.it.step(dt, this.him(host))) this.tell(e);
-    this.hints(dt, host); this.sights(dt, host);
+    this.wishes(dt, host); this.hints(dt, host); this.gates(dt, host); this.sights(dt, host);
     this.creak(dt, host);
     this.work(dt, host);
     const p = host.player, B = this.row.sees;
@@ -155,6 +155,23 @@ export class TwoHandsPiece implements StagePiece {
       this.puzzled[k] = t + dt; if (t + dt >= h.after) { this.told.push({ t: this.it.t, what: 'hint', n: k }); host.help?.(h.text, { key: `hoard:${h.text}`, about: `hoard:${h.text}`, now: true }); }
     });
   }
+  /** AT A SHUT GATE, among its holes: what they want; and then which thing is missing, by its name (the lead, 12-30: a shut gate said nothing, or "Flick up"). A thing that goes in begins it anew */
+  private readonly gateT: Array<{ t: number; n: number; named: boolean }> = [];
+  private gates(dt: number, host: PieceHost) {
+    const R = this.row, p = host.player;
+    R.doors.forEach((d, k) => {
+      if (d.behind || !d.by.length) return;
+      const g = (this.gateT[k] ??= { t: 0, n: 0, named: false }), miss = d.by.filter((n) => this.it.filled(n) < 0), about = `gate:${Math.round(d.x)}`;
+      if (!miss.length || this.it.open(k)) { if (g.t >= HANDS2.gate) host.helped?.(about); g.t = 0; g.n = d.by.length; return; }
+      const got = d.by.length - miss.length; if (got !== g.n) { if (g.t >= HANDS2.gate) host.helped?.(about); g.n = got; g.t = 0; }
+      if (p.x > d.x || p.x < Math.min(...d.by.map((n) => R.shapes[n].x).filter((x) => x > d.x - 460), d.x) - 90 || p.y > d.floor + 6 || p.y < d.floor - 200 || p.climbing) return;
+      const was = g.t; g.t += dt;
+      if (was < HANDS2.gate && g.t >= HANDS2.gate && !this.shared.holes) { this.shared.holes = true; host.help?.(GATE_SAYS, { key: `${about}:holes`, about, now: true }); }
+      if (g.t >= HANDS2.gate + HANDS2.name && !g.named) { g.named = true; host.help?.(gateNames(miss.map((n) => R.shapes[n].kind), this.it.held.map((i) => this.it.things[i].kind)), { key: `${about}:name`, about, now: true }); }
+    });
+  }
+  /** what is said once in the whole level, whichever room (HoardsPiece) */
+  shared: { holes: boolean } = { holes: false };
   /** they give as he steps on them, one after the other, and tip for what falls through */
   private creak(dt: number, host: PieceHost) {
     if (!this.planks.length) return;
@@ -200,8 +217,16 @@ export class TwoHandsPiece implements StagePiece {
   /** (a thing in his hand, or one he could take out: a tap that slid as it landed is a tap) */
   tapSlides(host: PieceHost) { const k = this.it.near(this.him(host)); return this.it.held.length > 0 || (k >= 0 && this.it.filled(k) >= 0); }
   noLeaf() { return this.tools.noLeaf; }
-  /** (on his stick, his thumb left up, he goes by a rope and does not take it: with a thing in each hand one would fall. From the ground, up at a rope is up the rope, as ever) */
-  carries() { return this.tools.bounce > 0 || this.tools.aims; }
+  /** (on his stick, his thumb left up, he goes by a rope and does not take it: with a thing in each hand one would fall. From the ground, up at a rope is up the rope, as ever.
+   *  And with both hands full the rope he let down is taken only by a wish: a hop from right under it, or his thumb held up beside it. SCOUT-W7, 12-30: every hop beside it cost him a thing, six in 14 s) */
+  carries(host?: PieceHost) {
+    if (this.tools.bounce > 0 || this.tools.aims) return true;
+    const p = host?.player; if (!p || p.climbing || this.it.held.length < 2) return false;
+    return !!this.row.ropes?.some((r) => Math.abs(p.x - r.x) < 80) && !this.row.ropes.some((r) => (Math.abs(r.x - p.x) < 80 && (Math.abs(this.offAt - r.x) <= (this.it.held.some((i) => this.it.things[i].kind === 'stick') ? HANDS2.under1 : HANDS2.under2) || this.upT >= HANDS2.wish)));
+  }
+  /** where he last left the ground; how long his thumb has been held up beside a rope (s) */
+  private offAt = 0; private upT = 0;
+  private wishes(dt: number, host: PieceHost) { const p = host.player; if (p.grounded) this.offAt = p.x; this.upT = host.upHeld && this.row.ropes?.some((r) => Math.abs(p.x - r.x) < 40) ? this.upT + dt : 0; }
   stops() { return this.limp0; }
   /** (sat down on the hot floor, or trotting back: his thumb does nothing, no hop either) */
   holdsHim() { return this.tools.sits > 0 || this.tools.trots; }
@@ -321,6 +346,12 @@ export class TwoHandsPiece implements StagePiece {
   }
 }
 /** SEVERAL HOARDS IN ONE LEVEL, one after the other (HoardRow.from): each its own things and its own hands. He is in the last one he has come to, and only that one hears his tap and holds the view */
+export const GATE_SAYS = 'Each hole wants its own thing.';
+/** what is missing at a gate, by name; and one he has in his hand: that it goes in there */
+export const gateNames = (miss: readonly ThingKind[], held: readonly ThingKind[]): string => {
+  const has = miss.find((k) => held.includes(k)); if (has) return `The ${has} fits here. Tap!`;
+  const names = miss.map((k, i) => `${i ? 'the' : 'The'} ${k}`); return `${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)} are` : `${names[0]} is`} missing here.`;
+};
 export class HoardsPiece implements StagePiece {
   readonly kind = 'twoHands';
   readonly layers: readonly PieceLayer[] = ['wall', 'world', 'front'];
@@ -331,6 +362,7 @@ export class HoardsPiece implements StagePiece {
   private come = -1; private vy = 0;
   constructor(readonly rooms: readonly TwoHandsPiece[], /** where the last room begins that has none (visitPiece.ts), or 0 */ private readonly after = 0) {
     // THERE IS ONLY ONE SOCK (the lead, 12-29: never two in one picture). It is not in a room he has not come to: it hops after him. From its third on its eyes are seen: somebody lives in it
+    const shared = { holes: false }; for (const q of rooms) q.shared = shared;
     let n = 0; for (const q of rooms) { const i = q.row.things.findIndex((t) => t.kind === 'sock'); if (i >= 0) { q.eyes = ++n > 2; if (n > 1) Object.assign(q.it.things[i], { is: 'comes', free: false }); } }
   }
   /** as he comes into a room with a place for it: from the hook behind him, or wherever the last one is, or in at the picture's edge */
@@ -364,7 +396,9 @@ export class HoardsPiece implements StagePiece {
   tapSlides(host: PieceHost) { return this.now.tapSlides(host); }
   rock(host: PieceHost) { for (const q of this.rooms) q.rock(host); }
   noLeaf() { return this.rooms.some((q) => q.noLeaf()); }
-  carries() { return this.now.carries(); }
+  carries(host?: PieceHost) { return this.now.carries(host); }
+  /** the general words ("Flick up to hop up or over.", "Too tall for one jump!", "Reach the shrine") are false at every gate of it: what is said in this level are its own (StagePiece.ownWords; SCOUT-W7, the lead, 12-30) */
+  readonly ownWords = true;
   stops() { return this.rooms.some((q) => q.stops()); }
   holdsHim() { return this.rooms.some((q) => q.holdsHim()); }
   respawn() { this.rooms.forEach((q) => q.respawn()); }

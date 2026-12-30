@@ -165,7 +165,7 @@ test('A TAP IS TAUGHT WHERE IT IS FIRST WORTH SOMETHING: both hands full and the
   const b = open('one'); b.hold(0); b.r.stand(b.X + S99.one.lid - 30, L); b.wait(4); assert.equal(said(b), 0, 'he has a hand free: nothing to say');
   const c = open('two'); c.r.stand(c.X + 430, S99.loft); c.wait(1); assert.equal(said(c), 1); c.wait(3, { right: true }); assert.ok(c.it.held.length === 2 && said(c) === 1);
 });
-test('BOXES: from everywhere about them, looking either way, a tap takes out only what he looks at, from 60 px and no less on both sides; and gives only to one in reach, the one he looks at first', () => {
+test('BOXES: from everywhere about them, looking either way, a tap takes out what is within 60 px on both sides, whichever way he looks (the lead, 12-30: SCOUT-W7 tapped with his back to it, got nothing, and thought the sock gone for good); of two in reach the one he looks at first', () => {
   let outs = 0;
   for (const way of ['shaft', 'three', 'boards', 'two'] as const) {
     const row = level99('normal').beats[NAMES.indexOf(way)].hoard!, all = row.shapes.map((s) => row.things.findIndex((t) => t.kind === s.kind));
@@ -173,9 +173,9 @@ test('BOXES: from everywhere about them, looking either way, a tap takes out onl
     for (const s of row.shapes) for (let d = -130; d <= 130; d += 5) for (const facing of [1, -1] as const) {
       const it = new TwoHands(row, () => s.floor), him = { x: s.x + d, y: s.floor, facing, climbing: false };
       row.shapes.forEach((q, n) => Object.assign(it.things[all[n]], { is: 'in', shape: n, x: q.x, y: q.floor, free: false, t: -1 }));
-      const e = it.tap(him)?.find((q) => q.what === 'out'), at = `${way} ${s.kind} ${d} ${facing}`, to = -d * facing;
-      if (e && 'thing' in e) { outs++; const q = row.shapes[all.indexOf(e.thing)], w = (q.x - him.x) * facing; assert.ok(w >= -34 && w <= 60, `${at}: out of one ${w.toFixed(0)} px before him`); }
-      if (to >= 0 && Math.abs(d) <= 60) assert.ok(e && 'thing' in e && all[row.shapes.indexOf(s)] === e.thing, `${at}: nothing came out of it`);
+      const e = it.tap(him)?.find((q) => q.what === 'out'), at = `${way} ${s.kind} ${d} ${facing}`;
+      if (e && 'thing' in e) { outs++; const q = row.shapes[all.indexOf(e.thing)], w = Math.abs(q.x - him.x); assert.ok(w <= 60, `${at}: out of one ${w.toFixed(0)} px off`); }
+      if (Math.abs(d) <= 60) assert.ok(e && 'thing' in e && all[row.shapes.indexOf(s)] === e.thing, `${at}: nothing came out of it`);
     }
   }
   assert.ok(outs > 100);
@@ -247,6 +247,23 @@ test('... AND ON NORMAL TOO, before any chat (the lead, 12-30): each hint goes o
   const line = engineGuideLine(text, '9-9', { dot: true, ms: 6000, ...(g as object) })!, plain = engineGuideLine(text, '9-9', { dot: true, ms: 6000 })!;
   assert.deepEqual((['teach', 'reminders', 'quiet'] as const).map((h) => helpAllows(line, h, new Set())), [true, true, false]); assert.equal(helpAllows(plain, 'reminders', new Set()), false, 'as a tip it was never said there');
   o.hold(0); o.hold(1); o.wait(0.5); assert.ok(sent.some(([, q]) => q?.closes === `hoard:${text}`), 'both hands full: it is over');
+});
+test("SCOUT-W7'S OWN WAY, 12-30: with his back to the sock's hole, 51 px on one side and 38 on the other, a tap takes it out", () => {
+  for (const set of ['normal', 'easy'] as const) for (const [off, left] of [[-51, true], [38, false]] as const) {
+    const { r, it, X, wait } = open('two', set), k = S99.two.shape, sock = it.things.findIndex((t) => t.kind === 'sock'); Object.assign(it.things[sock], { is: 'in', shape: 0, x: X + k, y: F, free: false, t: -1 });
+    r.stand(X + k + off, F); wait(0.2); r.p.facing = left ? -1 : 1; r.frame({ punch: true }); wait(0.2); assert.ok(it.held.includes(sock), `${set}: from ${off}`);
+  }
+});
+test('A ROPE HE HAS LET DOWN never takes a thing out of his full hands as he goes by: hops beside it, on the stick and off it, to and fro, 14 s; right under it a flick is a wish, and so is a thumb held up beside it; with a hand free it is taken as ever', () => {
+  for (const way of ['three', 'one', 'pipe', 'two'] as const) for (const set of ['normal', 'easy'] as const) {
+    const go = () => { const o = open(way, set), rope = o.room.row.ropes![0], v = o.r.stage.vines.find((q) => Math.abs(q.x - rope.x) < 2)!; o.it.made |= 1; v.off = false; return { ...o, rope }; };
+    const sock = (o: { it: { things: ReadonlyArray<{ kind: string }> } }, kind: string) => o.it.things.findIndex((t) => t.kind === kind);
+    for (const off of [-60, -45, -32]) { const o = go(), two = way === 'pipe' ? ['lid', 'stick'] : ['sock', 'stick']; for (const q of two) o.hold(sock(o, q));
+      o.r.stand(o.rope.x + off, F); let n = 0; for (let k = 0; k < 30 * 14; k++) { o.r.frame({ press: k % 40 === 5, jump: k % 40 >= 5 && k % 40 < 12 }); if (o.it.count.thrown > n) n = o.it.count.thrown; if (o.r.p.grounded && Math.abs(o.r.p.x - (o.rope.x + off)) > 12) o.r.stand(o.rope.x + off, F); }
+      assert.equal(n, 0, `${way} ${set}: from ${off} px beside it he lost ${n}`); }
+    const u = go(); for (const q of way === 'pipe' ? ['lid', 'stick'] : ['sock', 'lid']) u.hold(sock(u, q)); u.r.stand(u.rope.x - 4, F); u.wait(0.2); u.r.frame({ press: true, jump: true }); for (let k = 0; k < 24; k++) u.r.frame({ jump: true }); assert.ok(u.r.p.climbing, `${way} ${set}: right under it`);
+    const f = go(); f.hold(sock(f, 'lid')); f.r.stand(f.rope.x - 34, F); f.wait(0.2); f.r.frame({ press: true, jump: true }); for (let k = 0; k < 14 && !f.r.p.climbing; k++) f.r.frame({ jump: true }); assert.ok(f.r.p.climbing, `${way} ${set}: a hand free, beside it`);
+  }
 });
 test('WHO COMES BACK TO A ROOM FINDS IT WHOLE (the lead, 12-30): after closing the game he stands at its flag, every thing in its first place, and gets out from there; all seven rooms, late, sloppy and wild, on both settings, and nothing in them costs him a heart, a fall or a step back', async () => {
   const { HOARD_PLAYS, hoardCosts } = await import('./direct/hoardCosts.ts'), { RealPlay } = await import('./realPlay.ts'), { setDifficulty } = await import('./difficulty.ts');

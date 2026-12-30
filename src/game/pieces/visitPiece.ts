@@ -6,7 +6,7 @@ import { FONT_UI } from '../fonts.ts';
 import { sound } from '../audio.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
-import { Visit, VISIT, type VisitEvent, type VisitRow } from '../visit.ts';
+import { Visit, VISIT, VISIT_SAYS, type VisitEvent, type VisitRow } from '../visit.ts';
 import { drawThing } from './twoHandsPiece.ts';
 import { hoardPainted, paintDoor99, paintEyes99, paintLampLight, paintOuter, paintOutside, paintRoom99, paintRoomBeam, paintSpill } from '../hoardPaint.ts'; // (ART-W6: in paint)
 
@@ -38,10 +38,20 @@ export class VisitPiece implements StagePiece {
     this.ev.length = 0;
   }
   tapSlides(host: PieceHost) { return this.it.taps(this.him(host)); }
+  /** (going up to the door for his knock: his thumb does nothing for that breath) */
+  holdsHim() { return this.it.auto >= 0; }
+  /** the way out does not call him ("Touch the door!") while it is shut: the word stood behind the door's wall, a yellow T at its edge (SCOUT-W7) */
+  exitWaits() { return this.it.opened < 1; }
+  /** the general words are false in this level: what is said in it are its own (StagePiece.ownWords) */
+  readonly ownWords = true;
   tap(host: PieceHost): boolean { const mine = this.it.tap(this.him(host), this.ev); this.hear(); return mine; }
   step(dt: number, host: PieceHost) {
     const it = this.it, D = this.row.door, was = it.opened;
     it.step(dt, this.him(host), this.ev);
+    if (it.auto >= 0) { const p = host.player, far = D.x - p.x - VISIT.knocks; p.facing = 1; p.vx = far > 4 ? Math.min(210, 60 + far * 4) : 0; }
+    if (this.ev.includes('knocks')) { host.fist?.(); for (const k of ['gives', 'now'] as const) host.helped?.(`visit:${k}`); }
+    if (this.ev.includes('in')) host.helped?.('visit:gives');
+    for (const k of ['gives', 'now'] as const) if (this.ev.includes(k)) host.help?.(VISIT_SAYS[k], { key: `visit:${k}`, about: `visit:${k}`, now: true });
     if (this.ev.includes('speech')) host.shake(0.35);
     this.hear();
     this.jolt = Math.max(0, this.jolt - dt); if (this.fallT >= 0) this.fallT += dt;
