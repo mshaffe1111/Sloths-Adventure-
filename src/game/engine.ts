@@ -150,7 +150,7 @@ import { swimHeadY } from './heroSwim.ts';
 import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
 import { DUG, dugCatch, dugGrab, dugStep, dugTurnTo, holdsOn, roofLeadsUp, type DugHall, type DugHold } from './dugHall.ts'; // (ENG-W6LIGHTS)
 import { oneScreenView } from './oneScreen.ts'; // (ENG-W6LIGHTS)
-import { newPullDuck, stepPull } from './pullThumb.ts'; // [ENG-W9FIRE]
+import { newPullDuck, PULL, stepPull } from './pullThumb.ts'; // [ENG-W9FIRE]
 import { CLAW, clawCatch, clawSpan, clawStep, clawTap, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
 import type { DreamPiece } from './pieces/dreamPiece.ts'; // (DIRECT-65)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
@@ -1548,6 +1548,31 @@ export class GameEngine {
   private pulled = false;
   /** [ENG-W9FIRE] he is down because a thumb pulled (pullThumb.ts) */
   private readonly pullDuck = newPullDuck();
+  /** (ENG-W5D) ... or, where there is nothing to duck on (in the air, on a rope or a branch, in water), told `down` so much longer (s) */
+  private pullFree = 0;
+  /** the way he was sent as the pull came (0: he stood) */
+  private pullSteer = 0;
+  /**
+   * A PULL DOWN IS AS QUICK AS A FLICK UP, everywhere but on what he climbs, where every pull answers already (READ-2, 12-28: on the ground, a rope, a branch and in the air half of them did nothing). What it
+   * says is the `down` all else reads: a rope lets go, a branch lets him under or off, he dives, he creeps. On the ground he is down PULL.least at the least. A lamp road (quickDown) asks for even less of it
+   */
+  private stepPulled(dt: number) {
+    const p = this.player, I = this.input, ready = this.inputGrace <= 0 && !this.isGameOver && !p.climbing && !p.isVineSwinging, free = !!p.hanging || !!p.swim;
+    const quick = this.pieces.some((q) => q.quickDown?.()), lamp = quick && ready && !free, plain = !quick && ready && p.netId === undefined && !p.dugHold;
+    const took = I.takePull?.(), pull = took === 'home' ? lamp && this.pieces.some((q) => q.wantsDuck?.(this.pieceHost)) : !!took;
+    I.pulls = lamp; I.downs = plain;
+    // (a thumb that landed, settled, and now runs him meant the run: he is up again at once. One that ran him all along while the other pulled is another matter)
+    const steer = I.state.left ? -1 : I.state.right ? 1 : 0; if (pull) this.pullSteer = steer; const sets = plain && steer !== 0 && this.pullSteer === 0 && !pull; if (steer) this.pullSteer = steer;
+    const hop = !!I.state.jumpPressed, held = !!I.pullHeld?.();
+    const ducks = stepPull(this.pullDuck, dt, { pull: (lamp || (plain && !free)) && pull, hop: !(lamp || (plain && !free)) || hop || sets, grounded: p.grounded, held, comes: this.pieces.some((q) => q.ducksHim?.()) });
+    if (ducks) p.ducking = true;
+    this.pullFree = !plain || hop || sets || p.grounded ? 0 : pull ? (p.hanging ? PULL.plain.hangs : PULL.plain.free) : Math.max(0, this.pullFree - dt);
+    // (in the air and in water as long as his finger lies there; off a rope it has said all it had to say)
+    if (this.pullFree > 0 && held && !p.hanging && this.pullFree < dt * 1.5) this.pullFree = dt * 2;
+    // (on a marked root down held for CLAW.press takes him under: a quick pull stays a duck there, as a quick duck always did)
+    const brief = this.standingOnId !== null && this.clawRoots.some((r) => isTop(r, this.standingOnId!)) && !held && this.pullDuck.t > CLAW.press / 2;
+    I.pullDown?.(plain && ((ducks && !brief) || this.pullFree > 0));
+  }
   /** off a climb's top to its one ledge (vaultDir): the bare side, while what his thumb kept from the climb is no push that way: a side held
    *  since before the top (`held`) does not steer him, in the air or on the ledge, until it is let go or pressed anew, and a lean is no run
    *  (InputEngine.onBareTop). Anything else he does ends it: a jump, a climb, a vine, a hit, a respawn, a door (offTopStep). ENG-VAULT */
@@ -2869,10 +2894,8 @@ export class GameEngine {
     if (this.quietPlaces) this.stepQuietPlace(dt);
     this.stepHeard();
     this.stepWords();
+    this.stepPulled(dt); // (before anything flies: a pull counts from this very step on)
     if (this.pieces.length) {
-      // [ENG-W9FIRE] (before anything flies: a pull counts from this very step on)
-      { const ask = this.pieces.some((q) => q.quickDown?.()) /* (the one condition: take it away, and down is as quick everywhere he stands or falls) */, on = ask && !p.climbing && !p.isVineSwinging && !p.hanging && !p.swim && this.inputGrace <= 0, took = this.input.takePull?.(), pull = took === 'home' ? this.pieces.some((q) => q.wantsDuck?.(this.pieceHost)) : !!took; this.input.pulls = on;
-        if (stepPull(this.pullDuck, dt, { pull: on && pull, hop: !on || !!this.input.state.jumpPressed, grounded: p.grounded, held: !!this.input.pullHeld?.(), comes: this.pieces.some((q) => q.ducksHim?.()) })) p.ducking = true; }
       stepPieces(this.pieces, dt, this.pieceHost);
       this.handsFull = this.pieces.some((q) => q.inHands?.()); // (ENG-W6LEAF)
       this.input.branchHot = !!this.input.branchSide && this.pieces.some((q) => q.comesAt?.(this.pieceHost)); this.input.branchComes = this.input.branchHot || (!!this.input.branchSide && this.pieces.some((q) => q.comesAt?.(this.pieceHost, 3))); this.input.duckComes = this.pieces.some((q) => q.wantsDuck?.(this.pieceHost)); // [ENG-W9FIRE]
