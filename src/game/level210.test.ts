@@ -42,7 +42,7 @@ test('the level the map opens is his back in the river, on both settings: no gua
 test('his row has no fault, his line is said once, and every word of Dot\'s is one of the row: said past the frame it is never on the screen (12-30: six of them were not)', () => {
   assert.deepEqual(guardianFaults(FERRY_GUARDIAN, BOSS_STORIES[2]), []); assert.doesNotMatch(readFileSync(new URL('./pieces/ferryPiece.ts', import.meta.url), 'utf8'), /host\.says/);
   // (a name the piece calls is a word of the row, and none waits for a name nobody calls)
-  const called = new Set([...readFileSync(new URL('./pieces/ferryPiece.ts', import.meta.url), 'utf8').matchAll(/cues\.push\('(\w+)'\)/g)].map((m) => m[1])), rows = FERRY_GUARDIAN.words.filter((w) => w.when === 'cue').map((w) => w.cue!); assert.deepEqual([...called].sort(), [...rows].sort()); assert.equal(rows.length, 5);
+  const called = new Set([...readFileSync(new URL('./pieces/ferryPiece.ts', import.meta.url), 'utf8').matchAll(/cues\.push\('(\w+)'\)/g)].map((m) => m[1])), rows = FERRY_GUARDIAN.words.filter((w) => w.when === 'cue').map((w) => w.cue!); assert.deepEqual([...called].sort(), [...rows].sort()); assert.equal(rows.length, 6);
   assert.ok(readdirSync(new URL('./direct/', import.meta.url)).includes('level210.ts'));
 });
 

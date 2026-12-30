@@ -50,6 +50,9 @@ export function tailLine(x: number, y: number, angle: number, lies: (x: number) 
   const cat = (u: number): [number, number] => { const q = Math.min(C.length - 2, Math.floor(u * (C.length - 1))), v = u * (C.length - 1) - q, p = (i: number) => C[Math.max(0, Math.min(C.length - 1, i))], f = (d: 0 | 1) => 0.5 * (2 * p(q)[d] + (p(q + 1)[d] - p(q - 1)[d]) * v + (2 * p(q - 1)[d] - 5 * p(q)[d] + 4 * p(q + 1)[d] - p(q + 2)[d]) * v * v + (3 * p(q)[d] - p(q - 1)[d] - 3 * p(q + 1)[d] + p(q + 2)[d]) * v * v * v); return [f(0), f(1)]; };
   for (let i = 0; i <= N; i++) { const u = i / N, fx = from + (x - from) * u, fy = lies(fx), [cx, cy] = cat(u), wx = x + cx * ca - cy * sa, wy = y + cx * sa + cy * ca; out.push([fx + (wx - fx) * stood, fy + (wy - fy) * stood]); } return out;
 }
+/** how far under the line of his back his belly lies, s px from his middle, once he has rolled over (measured on the picture `over`): Pokey stands on it, he floated a hand's breadth above (DIRECT-63) */
+const BELLY = [[-215, 21], [-155, 19], [-110, 12], [-60, 14], [0, 14], [70, 11], [100, 20], [130, 28], [175, 39]] as const;
+export function bellyAt(s: number): number { const B = BELLY, i = Math.max(0, Math.min(B.length - 2, B.findIndex((q) => q[0] > s) - 1)), k = Math.max(0, Math.min(1, (s - B[i][0]) / (B[i + 1][0] - B[i][0]))); return s >= B[B.length - 1][0] ? B[B.length - 1][1] : B[i][1] + (B[i + 1][1] - B[i][1]) * k; }
 export function drawCrocus(c: G, p: CrocusPose): boolean {
   if (!CROCUS_ART.load()) return false; const A = CROCUS_ART, F = FERRY;
   /* (halfway round he is under: he goes in, and comes up grinning, and is never seen flat in the air, DIRECT-53) */ const dips = 70 * Math.sin(Math.PI * p.over); if (p.over >= 0.5) { c.save(); c.translate(p.x, p.y + dips); c.rotate(p.angle); shine(c, 205, 14, 215, 135, 0.55 * (2 * p.over - 1)); c.scale(1, 0.4 + 1.2 * (p.over - 0.5)); A.put(c, 'over', 0, 0); c.restore(); return true; }
