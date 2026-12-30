@@ -176,7 +176,7 @@ const GLOW_AWAKE_AGE = 60;
 import { drawLadder, drawLily, drawLogComing, drawRiverFoam, drawRiverLog, drawRiverTailEnd, TAIL_END, drawReedClump, drawRiverWater, drawSafeRiverOver, safeLogLine, riverWaterOutline, drawW2Cage, drawW2Decor, drawW2Lift, riverArtReady, RIVER_UNDER_BANK, w2Sheet, deepFillFoot, riverPaintFoot } from './riverArt.ts';
 import type { RiverZone } from './river.ts';
 import { rideHidden, ridersOf, stepRiders, type Riders } from './ridePickups.ts';
-import { RIDE } from './ride.ts';
+import { RIDE, railLaunch } from './ride.ts';
 import { FloodClock, floodDeep } from './flood.ts';
 import { driftCycle, driftProgress, driftX, floodLevel, lianasOver, logClock, logKnocks, LOG_DROP, DRIFT_CATCH, onRiver, riverAt, type DriftInfo } from './river.ts';
 import { GLOW_SHOWN, letGoLands, letGoTable, type LetGoTable } from './letGoCue.ts';
@@ -2959,8 +2959,6 @@ export class GameEngine {
     }
     // (the carrier's sideways speed this step: a log that wrapped from one end of its river to the other carried nothing, as above)
     this.carryVx = under && !under.moves && !under.relaid && underX !== undefined && dt > 0 && Math.abs(under.x - underX) <= under.width * 2 ? (under.x - underX) / dt : 0;
-    // (World 5's tray on a rail runs later in the step: what it carried him by in the last one)
-    if (!this.carryVx && p.grounded && this.w5?.railVx) this.carryVx = this.w5.railVx;
     // (a pickup riding a carrier goes where it went this step: a petal on a log, ridePickups.ts)
     this.riders = ridersOf(this.collectibles, this.platforms, this.riders);
     if (this.riders.list.length) stepRiders(this.riders);
@@ -10631,6 +10629,8 @@ export class GameEngine {
     // (the one carry rule, ride.ts RIDE.keep: a jump off anything that carries him keeps its sideways speed, so a hop off a drifting log
     // flies on with the log, never dropped dead behind it; still ground carries nothing. Taken once, at the take-off)
     if (p.grounded && this.carryVx) p.vx += this.carryVx * RIDE.keep.x;
+    // (World 5's tray on a rail runs later in the step, so it says itself how fast. It is the way over, not a run-up: what it gives is the least he goes by, never added to his run, or a leap off its front passes the whole ride)
+    else if (p.grounded && this.w5?.railVx) p.vx = railLaunch(p.vx, this.w5.railVx * RIDE.keep.x);
     if (p.grounded) this.lipY = p.y;
     this.lipJumpY = this.lipY;
     p.grounded = false;
@@ -13587,7 +13587,7 @@ export class GameEngine {
       },
       passTip: (text) => this.callbacks.onGuide?.(text, 0, true),
       // ENG-W5G: hot tea. (It falls on him from above: caught in the air he does not go up from it, or the knock is a third jump, and a ride is passed without its trolley. ENG-STEPFOOT)
-      hurt: () => { const falls = p.grounded ? null : Math.max(0, p.vy); this.damagePlayer(1, undefined, false, 'tea'); if (falls !== null) p.vy = Math.max(p.vy, falls); },
+      hurt: () => { const falls = p.grounded ? null : Math.max(0, p.vy); this.damagePlayer(1, undefined, false, 'tea'); if (falls !== null) p.vy = Math.max(p.vy, falls); /* (on the tray he rides on, or over it, he comes down on the tray) */ if (this.w5?.railVx) p.vx = this.w5.railVx; },
       float: (text, x, y, color, life) => this.addFloatingText(text, x, y, color, life),
       rescue: () => {
         p.crittersRescued++;
