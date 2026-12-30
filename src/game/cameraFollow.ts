@@ -428,6 +428,8 @@ export interface Box {
   wide?: number;
   /** how fast it opens and closes for it (FocusBox.rate) */
   rate?: number;
+  /** this far up or down a frame at the most, for it (FocusBox.step) */
+  step?: number;
 }
 
 /** what to show of a landing at (x, y): the first of the ledge past it, and the space over it he comes down through. (Upright the

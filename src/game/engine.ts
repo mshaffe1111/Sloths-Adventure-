@@ -1107,7 +1107,7 @@ export class GameEngine {
       e.camFocus = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
     },
     frame: (b) => {
-      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.close ? { close: b.close } : {}), ...(b.far ? { far: true as const } : {}), ...(b.band ? { band: b.band } : {}), ...(b.still ? { still: b.still } : {}), ...(b.rate ? { rate: b.rate } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
+      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.close ? { close: b.close } : {}), ...(b.far ? { far: true as const } : {}), ...(b.band ? { band: b.band } : {}), ...(b.still ? { still: b.still } : {}), ...(b.rate ? { rate: b.rate } : {}), ...(b.step ? { step: b.step } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
     },
     clear: () => {
       e.camClear = true;
@@ -9309,7 +9309,7 @@ export class GameEngine {
     // (and rising past a plain jump's height, toward the same hold, but never more than CAM_RISE_STEP a frame: the eased view trailed a
     // bounce by 50 px and more, and a hold applied at once moved the view 44-72 px in one frame, a snap (the Critic, INT-1-1); the old
     // worst step was 10.8. It acts only once he is a jump's rise over the height he left, where refY is that height)
-    else if (lift) this.camera.y = Math.max(Math.min(this.camera.y, underHud(refY, band)), y0 - CAM_RISE_STEP);
+    else if (lift) this.camera.y = Math.max(Math.min(this.camera.y, underHud(refY, band)), y0 - (this.camFrame?.step ?? CAM_RISE_STEP));
     // (and back down after it the same way: the eased return from a lifted view stepped 15 px a frame)
     if (lift) this.camLifted = true;
     else if (this.camLifted) {
@@ -9320,10 +9320,10 @@ export class GameEngine {
     // never at his cost: all of him stays in the clear view, so a let-go's fall is followed at once)
     if (fb) this.camFocused = true;
     if (this.camFocused) {
-      const held = opens ? this.camera.y : Math.max(y0 - CAM_RISE_STEP, Math.min(y0 + CAM_RISE_STEP, this.camera.y));
+      const held = opens ? this.camera.y : Math.max(y0 - (this.camFrame?.step ?? CAM_RISE_STEP), Math.min(y0 + (this.camFrame?.step ?? CAM_RISE_STEP), this.camera.y));
       const me = focusHero(p.x, p.y);
       // (a view that stands still by its own box, sideways too: he has only to be whole in it)
-      this.camera.y = Math.max(me.y1 - vh * AHEAD.heroPad.b, Math.min(me.y0 - (this.camFrame?.still === 'both' ? 0 : band), held));
+      this.camera.y = Math.max(me.y1 - vh * (this.camFrame?.still === 'both' ? 1 : AHEAD.heroPad.b), Math.min(me.y0 - (this.camFrame?.still === 'both' ? 0 : band), held));
       if (!fb && Math.abs(this.camera.y - this.camera.targetY) < 1) this.camFocused = false;
     }
 

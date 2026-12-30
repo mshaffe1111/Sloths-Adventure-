@@ -474,7 +474,7 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
    *  on a floor, the clock's warn and active inside its period */
   spores?: Array<{ x0: number; x1: number; floor: number; period: number; warn: number; active: number; offset?: number }>;
   /** petals in a row on a floor: the first one's x, how many, how far apart */
-  petals?: Array<Spot & { n: number; apart?: number }>;
+  petals?: Array<Spot & { n: number; apart?: number; /** its piece draws it (types.ts Collectible.own) */ own?: true }>;
   /** STAND-TO-FIND (World 5, ENG-W5A; w5Kit.ts FindStump, w5Play.ts): a bare stump with a sparkle on a floor at x; stand still against it
    *  about a second and its hidden petal pops out. Bark only: never laid over soft ground (stumpFaults). A secret, never the way on */
   stumps?: Array<Spot & { id?: string }>;
@@ -639,6 +639,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   roofLeaves?: RoofLeafRow[];
   /** HIS TWO HANDS (hands.ts, ENG-W6LEAF): a wall he goes up by both thumbs, each one of his hands; one a stage */
   hands?: StageHands;
+  /** TREES HE BENDS AND IS THROWN BY (bentTree.ts, ENG-STEPFOOT) */
+  bentTrees?: import('../bentTree.ts').BentTreeRow[];
   inDark?: InDark[];
   // [ENG-W6HERD: neighbours.ts; run by pieces/neighboursPiece.ts]
   /** THE NEIGHBOURS: a manatee, her calf, turtles, a heron, caimans in this level's open water, whose backs he stands on: still, there and back, or a
@@ -1871,7 +1873,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     for (const h of b.hollows ?? []) hollowRows.push({ ...h, beat: b.name });
     for (const [k, dx, dy] of b.troop?.petals ?? []) { const m = b.troop!.monkeys[k]; pick({ type: 'flower', botanicalVariant: 'hibiscus', thrown: true, x: Math.round(m.x + dx), y: Math.round(m.y + dy) }); } // (8-3: on the way of a good throw)
-    for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP });
+    for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP, ...(p.own ? { own: true as const } : {}) });
     for (const r of b.trolleys ?? []) {
       const tr: Trolley = { x0: r.x0, x1: r.x1, y: r.floor, home: r.home ? (r.home === 'left' ? -1 : 1) : L.spawn.x <= r.x0 ? 1 : -1, ...(r.start !== undefined ? { start: r.start } : {}), ...(r.id ? { id: r.id } : {}), ...(r.rail ? { rail: { x0: 0, x1: 0, plank: 0, ...(r.rail === 'only' ? { only: true as const } : {}) } } : {}) };
       const hx = trolleyHomeX(tr);
@@ -2139,7 +2141,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (the night tree ends it as he sleeps in the last of its trees; one that begins again never does. ENG-W6LIGHTS)
   let lastTree = nightTree; while (lastTree?.next) lastTree = lastTree.next;
   if (swoop?.hill && !swoop.foot && !L.endsSelf) throw new Error(`direct level ${config.id}: a flight with a hill behind its last bed ends its level by itself: endsSelf`); // (ENG-SWIM)
-  if (L.endsSelf && !L.sleepwalk && !golemBrows.length && !lastDoors && !flips.some((q) => q.short !== undefined) /* (ENG-W5H) */ && !L.greatMoth && !swoop?.hill && !homeRoads.length && !(lastTree && !lastTree.row.again)) throw new Error(`direct level ${config.id}: it ends by itself, and nothing in it does`);
+  if (L.endsSelf && !L.sleepwalk && !golemBrows.length && !lastDoors && !flips.some((q) => q.short !== undefined) /* (ENG-W5H) */ && !L.greatMoth && !swoop?.hill && !homeRoads.length && !(lastTree && !lastTree.row.again) && !L.beats.some((q) => q.bentTrees?.some((t) => t.goal || t.mouth)) /* (ENG-STEPFOOT) */) throw new Error(`direct level ${config.id}: it ends by itself, and nothing in it does`);
   // (a level that ends by itself has no shrine: nothing to reach, and nobody tells him to)
   const overIt = slabOver(L.beats.flatMap((b) => b.words ?? []), L.exit); // (ENG-W7DIG)
   if (!L.endsSelf) pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP, ...(great ? { own: true as const } : {}), ...(overIt === undefined ? {} : { under: overIt }) });
@@ -2669,6 +2671,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(swoop ? { quietDoor: true as const, noDoorCall: true as const } : {}), // (ENG-SWIM: nobody says a word at its door, and the door does not call)
     ...(L.beats.some((b) => b.hands) ? { hands: L.beats.find((b) => b.hands)!.hands } : {}), ...(roofs.length ? { roofLeaves: roofs } : {}), ...(inDark.length ? { inDark } : {}), // (ENG-W6LEAF)
     ...(L.stroke ? { stroke: L.stroke } : {}), // (ENG-W6STROKE)
+    ...(L.beats.some((b) => b.bentTrees?.length) ? { bentTrees: L.beats.flatMap((b) => b.bentTrees ?? []) } : {}), // (ENG-STEPFOOT)
     ...(L.beats.some((b) => b.troop) ? { troop: { ...(L.beats.some((b) => b.troop?.level) ? { level: true as const } : {}), monkeys: L.beats.flatMap((b) => b.troop?.monkeys ?? []), words: L.beats.flatMap((b) => b.troop?.words ?? []), ...(L.beats.some((b) => b.troop?.help) ? { help: L.beats.find((b) => b.troop?.help)!.troop!.help } : {}), rests: L.beats.flatMap((b) => b.troop?.rests ?? []), ...(L.beats.some((b) => b.troop?.hearts) ? { hearts: true as const } : {}), ...(L.beats.some((b) => b.troop?.shade) ? { shade: L.beats.find((b) => b.troop?.shade)!.troop!.shade } : {}), ...(L.beats.some((b) => b.troop?.trunks) ? { trunks: L.beats.flatMap((b) => b.troop?.trunks ?? []) } : {}) } } : {}), ...(L.beats.some((b) => b.smallest) ? { smallest: L.beats.find((b) => b.smallest)!.smallest } : {}), ...(L.beats.some((b) => b.babies) ? { babies: L.beats.find((b) => b.babies)!.babies } : {}), // (ENG-W5E)
     ...(neighbours ? { neighbours } : {}), // (ENG-W6HERD)
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]

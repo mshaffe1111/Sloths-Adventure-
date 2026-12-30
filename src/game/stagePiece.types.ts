@@ -281,6 +281,8 @@ export interface FocusBox {
   band?: number;
   /** (ENG-W6HERD) `frame` only: how fast the view opens and closes for it (1/s; unset: bossCamera.ts GIANT_FRAME's) */
   rate?: number;
+  /** (ENG-STEPFOOT) `frame` only: the view may go this far up or down in one frame for it (px; unset: engine.ts CAM_RISE_STEP), where he himself goes up far faster than a jump */
+  step?: number;
 }
 
 /**

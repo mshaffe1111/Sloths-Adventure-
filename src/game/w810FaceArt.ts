@@ -92,3 +92,9 @@ export function drawW8Stones(ctx: CanvasRenderingContext2D, x: number, y: number
   ctx.restore();
   return true;
 }
+/** one of World 9's glowing pieces for a rock that a piece paints itself (9-7's mountain, bentPaint.ts): number `n`, its top's middle at x, y */
+export function drawVein(ctx: CanvasRenderingContext2D, n: number, x: number, y: number, flip: boolean) {
+  const frames = FACE810_FRAMES[9], live = frames.filter((_, i) => i !== BONES), f = live[n % live.length];
+  if (!w810FaceReady()) return;
+  ctx.save(); ctx.translate(x, y); if (flip) ctx.scale(-1, 1); ctx.drawImage(img!, f.x, f.y, f.w, f.h, -FACE_W / 2, 0, FACE_W, (FACE_W * f.h) / f.w); ctx.restore();
+}

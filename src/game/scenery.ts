@@ -1925,7 +1925,7 @@ export const TRAVEL: Travel = { far: 0.05, mid: 0.2, near: 0.42 };
 let travel: Travel = TRAVEL;
 export function setBackdropTravel(t: Travel | null | undefined): void { travel = t ?? TRAVEL; }
 /** where the far strip was last drawn (view px): what a piece lays over it stands on its horizon (swoopSky.ts) */
-export const farAt = { top: 0, dh: 0 };
+export const farAt = { top: 0, dh: 0, /** its first copy's left edge, and how wide one is (bentTreePiece.ts: the far mountain smokes) */ x: 0, pitch: 0 };
 
 /** a painted strip, repeated across the view at its own parallax and placed by STRIP_FIT. The strip files are made seamless
  * (scripts/strip-seamless.py: the right edge crossfaded into the left), so every copy is drawn the same way round: no mirrored
@@ -1940,6 +1940,7 @@ function drawStrip(ctx: CanvasRenderingContext2D, img: Layer, part: keyof typeof
   const ih = layerH(img);
   const pitch = tileW(img) * s * STRIP_FIT[part].k;
   const up = part === 'far' && vh > vw ? uprightFar() : null; if (up) { camX = camX * up.far + up.from * pitch; par = 1; }
+  if (part === 'far') { farAt.pitch = pitch; farAt.x = -((camX * par) % pitch); if (farAt.x > 0) farAt.x -= pitch; }
   const k = devScale(ctx);
   const top = snapDev(pl.top, k);
   if (stripMode === 'plan' && !(img instanceof HTMLImageElement)) return;
