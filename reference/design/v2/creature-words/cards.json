@@ -229,6 +229,33 @@
   "wanted": true
  },
  {
+  "id": "long_sleepers",
+  "stage": "9-7",
+  "rank": 1,
+  "wanted": true,
+  "name": "The Long Sleepers",
+  "tip": "Flick up and walk over them. They sigh, and sleep on.",
+  "story": "The ocelots of the ash got their mud at last, lay down in it, and have been asleep ever since. They stretch out so far that Pokey crosses them like a bridge, from tail to ears. One of them sighed."
+ },
+ {
+  "id": "smoke_one",
+  "stage": "9-7",
+  "rank": 1,
+  "wanted": true,
+  "name": "The One Made of Smoke",
+  "tip": "Missed a few times? Watch how it pulls, and do the same.",
+  "story": "Somebody made of smoke keeps turning up ahead of Pokey, about his size, with the same long arms. It flies the hard ones first, so he can see how it's done. Later it sat at a table for two, and gave him its chair."
+ },
+ {
+  "id": "hopping_sock",
+  "stage": "9-9",
+  "rank": 1,
+  "wanted": true,
+  "name": "The Sock That Hops",
+  "tip": "Take it along for the hot floor. It always hops back.",
+  "story": "It lay in the first room, one large sock, and it was in every room after that. By the third it had eyes. At the last door it looked up at Pokey, who has hands, and it went in holding one of them."
+ },
+ {
   "id": "lamp_thrower",
   "stage": "9-4",
   "rank": 1,

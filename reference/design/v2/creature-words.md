@@ -139,6 +139,18 @@ Hot air comes up through every hole here, and this ocelot thinks that's the best
 *Tip:* Tap to swing under it before an ember rolls by.  
 Pokey had been walking on it for a while when it took a step. It's a stick insect, and it is so afraid of fire that it goes stiff. When he went first, it followed.
 
+**The Long Sleepers** (9-7, `long_sleepers`, ON THE LIST)  
+*Tip:* Flick up and walk over them. They sigh, and sleep on.  
+The ocelots of the ash got their mud at last, lay down in it, and have been asleep ever since. They stretch out so far that Pokey crosses them like a bridge, from tail to ears. One of them sighed.
+
+**The One Made of Smoke** (9-7, `smoke_one`, ON THE LIST)  
+*Tip:* Missed a few times? Watch how it pulls, and do the same.  
+Somebody made of smoke keeps turning up ahead of Pokey, about his size, with the same long arms. It flies the hard ones first, so he can see how it's done. Later it sat at a table for two, and gave him its chair.
+
+**The Sock That Hops** (9-9, `hopping_sock`, ON THE LIST)  
+*Tip:* Take it along for the hot floor. It always hops back.  
+It lay in the first room, one large sock, and it was in every room after that. By the third it had eyes. At the last door it looked up at Pokey, who has hands, and it went in holding one of them.
+
 **The Lamp Thrower** (9-4, `lamp_thrower`, spare)  
 *Tip:* Flick up over a low coal. Slide down under a high one.  
 Somebody in the dark throws hot coals down the road. They miss Pokey and light the lamps behind him, one after another. It's either terrible aim or the kindest thing that has happened to him all day.
