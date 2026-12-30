@@ -1,4 +1,4 @@
-/** NOTHING IN 9-5 COSTS A HEART THAT WAS NOT IN THE PICTURE (the lead, 12-30; flipPiece.ts frame, mustSee, FlipWall.why, PlateRoad.took): on every wall and on the lump's road, both settings, upright and sideways, for every
+/** WHAT COSTS A HEART IN 9-5 IS IN THE PICTURE, BEFORE AND AFTER: the lump, and the lava (the lead, 12-30; flipPiece.ts frame, mustSee, FlipWall.why, PlateRoad.took): on every wall and on the lump's road, both settings, upright and sideways, for every
  *  step it can leap from onto the one he stands on: it is whole in the picture and not under the hearts, all the way; so it is while it hangs over him; and when it has taken a heart, his last one too, it is still there to be seen */
 import './headlessDom.ts';
 import test from 'node:test';
@@ -86,4 +86,33 @@ for (const s of SETS) for (const [W, H] of PHONES.slice(0, 2)) test(`${s}, ${W} 
   R.it = { at: by[0], to: by[1], phase: 'leap', t: 0, x: P[by[0]].x, y: P[by[0]].y }; r.safe = false; e.loseLife = p.own.loseLife.bind(e); e.player.invincibleTimer = 0; e.player.hp = 1;
   for (let i = 0; i < 20 && !e.down; i++) r.frame({}); assert.ok(e.down, 'the road: his last heart'); assert.ok(R.took && R.took.at === by[1]); assert.deepEqual(p.hidden(R.took.x, R.took.y), []);
   for (let i = 0; i < 60; i++) r.frame({}); assert.ok(!e.down && !R.took, 'and it is gone when he is back'); setDifficulty('normal');
+});
+
+for (const s of SETS) for (const [W, H] of PHONES.slice(0, 2)) test(`${s}, ${W} by ${H}: whom the lava has taken is seen in it, his last heart too, on every wall over it and on the roads; then he is thrown back, and this wall begins anew`, { timeout: 240_000 }, () => {
+  /** he, lying: is he whole in the picture? */
+  const inside = (e: Eng) => { const c = e.camera, z = W / c.viewportWidth, x = (e.player.x - c.x) * z, y = (e.player.y - c.y) * z; assert.ok(x > 30 && x < W - 30 && y > 60 && y < H, `he lies at ${x.toFixed(0)}, ${y.toFixed(0)}`); };
+  const rows = tower95(s).rows; let seen = 0;
+  for (let only = 0; only < 9; only++) for (const hp of [3, 1]) {
+    if (!rows[only].lava) continue; const p = open(s, W, H), { r, e, f } = p; let done = false, won = false, seed = 5; e.callbacks.onVictory = () => { won = true; }; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647), hand = hand95(e as never, f, p.T, 'sure', rnd);
+    for (let t = 0; t < 420 && !won && !done; t += DT) {
+      if (f.on && f.k === only && !(f as unknown as { lift: unknown }).lift && f.wall.still) {
+        const w = f.wall; for (let i = 0; i < 40; i++) r.frame({}); w.it = w.mate = null; w.tries = 5; (f as unknown as { sunk: boolean }).sunk = true; f.log.length = 0; r.safe = false; e.loseLife = p.own.loseLife.bind(e); e.player.invincibleTimer = 0; e.player.hp = hp; w.fall = { v: 0, y: w.row.bed, to: null };
+        for (let i = 0; i < 40 && e.player.hp === hp; i++) r.frame({}); assert.equal(e.player.hp, hp - 1, `wall ${only + 1}: a heart`); assert.equal(!!e.down, hp === 1);
+        const there = () => { assert.ok(w.why?.burnt && Math.abs(e.player.y - w.row.bed) < 12, `wall ${only + 1}: he lies ${(w.row.bed - e.player.y).toFixed(0)} px over the lava that took him`); inside(e); }; there();
+        if (hp === 1) { let n = 0; while (e.down && n < 90) { r.frame({}); if (e.down) { n++; there(); } } assert.ok(n > 15, `${n} frames of it`); }
+        for (let i = 0; i < 24; i++) r.frame({}); assert.ok(w.still && w.at === w.row.start && !w.why, 'and he stands at its foot again'); const S = w.place(w.row.start!); assert.ok(Math.hypot(e.player.x - S.x, e.player.y - S.y) < 3); done = true; seen++; break;
+      }
+      const m = hand.next(t); if (f.on) { r.frame({}); if (f.on && m.flick) f.wall.flick(...m.flick); } else r.frame(m.pad ?? {});
+    }
+    assert.ok(done, `wall ${only + 1}`);
+  }
+  assert.ok(seen >= 12, `${seen} looks`);
+  // the roads (Normal: on Easy they cost nothing)
+  if (s === 'normal') rows.forEach((row, k) => {
+    if (!row.road || row.road.free || k === 0 || !row.road.plates.length) return; const p = open(s, W, H), { r, e, f } = p; f.restored(e.pieceHost, [k]); const R = f.roads[k]!, q = R.row.plates[0];
+    for (let i = 0; i < 30; i++) { Object.assign(e.player, { x: q.x, y: q.y, vx: 0, vy: 0 }); r.frame({}); } assert.ok(R.last); r.safe = false; e.loseLife = p.own.loseLife.bind(e); e.player.invincibleTimer = 0; e.player.hp = 1;
+    Object.assign(e.player, { x: q.x + FLIP.w, y: R.row.lava - 40, vx: 0, vy: 300, grounded: false }); for (let i = 0; i < 40 && !e.down; i++) r.frame({}); assert.ok(e.down, `the road to wall ${k + 1}: his last heart`);
+    for (let i = 0; i < 12; i++) { assert.ok(Math.abs(e.player.y - R.row.lava) < 40, `the road to wall ${k + 1}, ${i}: he lies ${(R.row.lava - e.player.y).toFixed(0)} px over the lava`); inside(e); r.frame({}); } seen++;
+  });
+  assert.ok(s === 'easy' || seen >= 14, `${seen} with the roads`); setDifficulty('normal');
 });

@@ -123,7 +123,7 @@ export class FlipPiece implements StagePiece {
     const tiles = this.tiles[k];
     if (this.fell) { this.fell = false; r.took = null; const b = r.back(tiles); host.setBack(b.x, b.y, 'loss', !this.easy && !r.row.free); return false; }
     this.stone.since += dt;
-    if (r.step(dt, p, host.standingOnId, tiles, host.platforms)) { this.fell = true; if (!this.easy && !r.row.free) this.hurt = true; host.shake(0.25); }
+    if (r.step(dt, p, host.standingOnId, tiles, host.platforms)) { this.fell = true; if (!r.took) { p.y = Math.min(p.y, r.row.lava); p.vy = 0; } /* (he lies ON the lava that took him, not under it, out of sight) */ if (!this.easy && !r.row.free) this.hurt = true; host.shake(0.25); }
     // (thrown up off its back he has his second jump again, as off any back he lands on)
     if (r.thrown) { host.toss?.(PLATE.throws, host.steer ? undefined : 0 /* (no thumb pushes him: he goes straight up, and comes down where he was; SCOUT-W7 drifted into the lava) */); p.jumpsLeft = Math.max(1, p.jumpsLeft); }
     // (the boulder on his road is in the picture with him: an upright phone shows little more than one plate ahead)

@@ -47,7 +47,7 @@ export const BOULDER = { beat: { normal: 1, easy: 1.35 }, /** HELP: a far step n
 /** he stands where only a step below him is red: Dot says how to go down after so long, and again after so long (s) */
 export const SLANT = { first: 0.3, again: 6 } as const;
 /** the boulder has come down on him, whether that costs him a heart or not (who took it is still there to be seen, the last heart too; the lead, 12-30): he is thrown back to his first step in so long, this high; and all is as it is for so long (s, px) */
-export const WHY = { back: 0.45, over: 70, s: 1.3, /** it has come down ON him: so much higher (px: he lies there, flat), till he is off, and then down onto the step in so long (s) */ on: 30, down: 0.2 } as const;
+export const WHY = { back: 0.45, over: 70, s: 1.3, /** it has come down ON him: so much higher (px: he lies there, flat), till he is off, and then down onto the step in so long (s) */ on: 30, down: 0.2, /** the lava has taken him: he is seen in it, thrown back the same way, and the wall begins anew after so long (s) */ burnt: 0.6 } as const;
 /** the lizard: its hop to the boulder's back and home (s), how high over the straight way (px), and how long it stands on it (s) */
 export const LIZARD = { hop: 0.42, over: 46, on: 0.8, /** ... it leaps so long after the boulder has come down (s) */ after: 0.35, /** and the boulder is cold for so long (s) */ cold: 1.25 } as const;
 
@@ -192,8 +192,8 @@ export class FlipWall {
   private due = false;
   /** he tries a hop he cannot make: since when, and which way */
   nope: { t: number; x: number; y: number; f: 1 | -1 } | null = null;
-  /** it has just come down on him: since when, and from where he was thrown */
-  why: { t: number; x: number; y: number } | null = null;
+  /** it has just come down on him, or he has gone into the lava: since when, and from where he was thrown */
+  why: { t: number; x: number; y: number; /** the lava did */ burnt?: true } | null = null;
   /** this loss costs him no heart (asked as it is said) */
   get spared(): boolean { return this.tries <= (this.row.free ?? 0); }
   /** he has hopped at this try */
@@ -418,7 +418,7 @@ export class FlipWall {
       const y = this.why, q = this.place(this.row.start ?? FOOT), u = Math.min(1, (y.t += dt) / WHY.back); for (const s of this.steps) s.since += dt;
       this.x = y.x + (q.x - y.x) * u; this.y = y.y + (q.y - y.y) * u - WHY.over * 4 * u * (1 - u);
       for (const it of [this.it, this.mate]) if (it?.look && it.phase === 'sits') it.y = this.row.steps[it.at].y - WHY.on * Math.max(0, 1 - y.t / WHY.down);
-      if (y.t >= WHY.s) { if (this.it) this.it.look = undefined; this.again(); }
+      if (y.t >= (y.burnt ? WHY.burnt : WHY.s)) { if (this.it) this.it.look = undefined; this.again(); }
       return;
     }
     this.downFor = this.row.slant && this.below ? this.downFor + dt : 0;
@@ -453,7 +453,7 @@ export class FlipWall {
       f.v += FLIP.g * dt;
       this.y = Math.min(f.y, this.y + f.v * dt);
       if (this.y < f.y) return;
-      if (f.to !== null) this.land(f.to); else { this.fall = null; this.says.push('burn'); this.tries++; this.burned++; this.again(); }
+      if (f.to !== null) this.land(f.to); else { this.fall = null; this.says.push('burn'); this.tries++; this.burned++; const s = this.steps[this.row.start ?? -1]; if (s) s.gone = NaN; this.next = this.nope = null; this.why = { t: 0, x: this.x, y: this.y, burnt: true }; }
     }
   }
   /** it goes under him: he drops to the step right below, or to the ground, or into the lava */
