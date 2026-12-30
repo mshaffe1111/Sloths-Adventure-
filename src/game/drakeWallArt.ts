@@ -3,6 +3,7 @@ import { FLOOR, type FloorRound } from './drakeFloor.ts';
 import { TURN, type TurnRound } from './drakeTurn.ts';
 import { drakeBody, drakeHead, drakeArm, drakeBack, drakeHolds, drakePeek, fire, lair, lava, loadDrake, rock, room, type DrakePose } from './drakePaint.ts';
 import { END, type EndScene } from './drakeEnd.ts';
+import { hoardLava, hoardThing } from './drakeHoardPaint.ts'; // (ART-W6: the pile, the lava, its shores)
 import { STILL, WALL, type WallRound } from './drakeWall.ts';
 import { coalUp, TAP } from './tapCoal.ts';
 
@@ -39,7 +40,7 @@ function him(c: C2, q: WallRound, L: WallLook, t: number) {
   for (const d of [-1, 1]) { const X = x + d * 15, Y = top + 24; if (shut) { c.beginPath(); c.moveTo(X - 10, Y); c.quadraticCurveTo(X, Y + (q.laughs > 0 ? -12 : 7), X + 10, Y); c.stroke(); continue; } c.fillStyle = G.eye; c.beginPath(); c.arc(X, Y, R, 0, 7); c.fill(); c.stroke(); c.fillStyle = INK; c.beginPath(); c.arc(X + (caught ? (after ? 6 : low ? -1.5 : L.looks * 5.5) : L.looks * 5.5), Y + (caught ? (after ? 1 : low ? 7 : 0) : 4), caught ? 4 : 6.2, 0, 7); c.fill(); }
 }
 function smoke(c: C2, x: number, y: number, t: number) { for (let i = 0; i < 3; i++) { const u = (t * 0.28 + i / 3) % 1; c.strokeStyle = `rgba(235, 235, 240, ${(0.5 * Math.sin(Math.PI * u)).toFixed(2)})`; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); const X = x + 10 * Math.sin(t + i * 2) * u, Y = y - 80 * u; c.moveTo(X, Y); c.quadraticCurveTo(X + 11, Y - 10, X, Y - 19); c.quadraticCurveTo(X - 10, Y - 28, X, Y - 36); c.stroke(); } }
-function stone(c: C2, x: number, y: number, k: number, a = 0) { if (room(c, (['beam0', 'beam1', 'beam2', 'beam3'] as const)[(k * 7) % 4], x, y, WALL.w + 4, WALL.h + 3, a)) return; c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = G.stone[(k * 7) % 4]; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.roundRect(-WALL.w / 2 + 2, -WALL.h / 2 + 1, WALL.w - 4, WALL.h - 2, 7); c.fill(); c.stroke(); c.restore(); }
+function stone(c: C2, x: number, y: number, k: number, a = 0) { if (hoardThing(c, k, x, y, a) || room(c, (['beam0', 'beam1', 'beam2', 'beam3'] as const)[(k * 7) % 4], x, y, WALL.w + 4, WALL.h + 3, a)) return; c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = G.stone[(k * 7) % 4]; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.roundRect(-WALL.w / 2 + 2, -WALL.h / 2 + 1, WALL.w - 4, WALL.h - 2, 7); c.fill(); c.stroke(); c.restore(); }
 
 /** behind all of it: his room; and the toy's gray blocks as World 9's rock. `x0`: where Pokey's floor begins */
 export function drawRoom(c: C2, q: WallRound, v: { x: number; y: number; w: number; h: number }) { lair(c, v, q.row.floor); }
@@ -48,7 +49,7 @@ export function drawRock(c: C2, q: WallRound, v: { x: number; y: number; w: numb
 export function drawWall(c: C2, q: WallRound, L: WallLook, t: number, f?: FloorRound | TurnRound) {
   const R = q.row, F = R.floor, far = R.x - WALL.w / 2 - 2, turn = f && 'part' in f ? f : undefined, floor = f && !('part' in f) ? f : undefined; if (floor && floor.spill > 0) spilt(c, floor, t); if (turn && turn.firm < 1) cools(c, turn, t); const S = turn?.scene.on ? turn.scene : undefined, dx = -(S?.come ?? 0); const pose = S ? poseEnd(S, L) : turn ? poseOf(turn, L) : floor ? poseOver(floor, L) : undefined, lift = pose?.lift ?? 0;
   // (lava, gray as all is: light, and it moves. His floor's edge is before it)
-  const hot = lava(c, R.edge, far, F + 9, 460, t); if (!hot) { c.fillStyle = G.lava; c.fillRect(R.edge, F + 12, far - R.edge, 300); } c.strokeStyle = hot ? 'rgba(0, 0, 0, 0)' : '#f0f0f4'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); for (let x = R.edge + 5; x < far - 3; x += 4) { const y = F + 13 + 3.5 * Math.sin(x * 0.2 + t * 3); if (x === R.edge + 5) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke();
+  const hot = hoardLava(c, R.edge, far, F + 9, 460, F, t, floor && floor.spill > 0 ? 'right' : 'both') || lava(c, R.edge, far, F + 9, 460, t); if (!hot) { c.fillStyle = G.lava; c.fillRect(R.edge, F + 12, far - R.edge, 300); } c.strokeStyle = hot ? 'rgba(0, 0, 0, 0)' : '#f0f0f4'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); for (let x = R.edge + 5; x < far - 3; x += 4) { const y = F + 13 + 3.5 * Math.sin(x * 0.2 + t * 3); if (x === R.edge + 5) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke();
   if (S && S.black > 0) { c.globalAlpha = S.black; if (!room(c, 'slab', (R.edge + far) / 2, F + 9, far - R.edge + 34, 26)) { c.fillStyle = '#33333b'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.roundRect(R.edge - 2, F, far - R.edge + 4, 20, 5); c.fill(); c.stroke(); } c.globalAlpha = 1; }
   c.save(); c.translate(dx, 0);
   // (his back behind the wall, lower than it, and he thinks that is enough: sideways one sees there is a whole dragon there)
@@ -70,13 +71,13 @@ export function drawCoal(c: C2, q: WallRound, L: WallLook, t: number) {
     const V = Math.hypot(L.vx, L.vy), a = V > 40 ? Math.atan2(-L.vy, -L.vx) : -Math.PI / 2, long = TAP.r * (1.2 + Math.min(1.5, V / 280)) * (lies ? 0.75 : 1) * live; if (long > 2 && !fire(c, 0, 0, a + 0.12 * Math.sin(t * 19), long * 1.7, TAP.r * 2.1 * Math.min(1, live + 0.2), t)) { c.save(); c.rotate(a + 0.12 * Math.sin(t * 19)); c.fillStyle = '#ffcf8a'; c.beginPath(); c.moveTo(0, -TAP.r * 0.85); c.quadraticCurveTo(long * 0.7, -TAP.r * 0.7, TAP.r * 0.5 + long, 0); c.quadraticCurveTo(long * 0.7, TAP.r * 0.7, 0, TAP.r * 0.85); c.fill(); c.restore(); }
     c.scale(2 - L.squash, L.squash); c.rotate(o.x / (TAP.r * 2.4)); if (room(c, 'coal0', 0, 0, TAP.r * 2.25)) { if (live < 1) ash(c, 1 - live); } else { c.fillStyle = G.rock; c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); for (let i = 0; i < 9; i++) { const A = (i / 9) * Math.PI * 2, d = TAP.r * (i % 2 ? 0.92 : 1.05); if (i) c.lineTo(Math.cos(A) * d, Math.sin(A) * d); else c.moveTo(d, 0); } c.closePath(); c.fill(); c.stroke(); if (live > 0) { c.globalAlpha = live; c.strokeStyle = '#ffb454'; c.lineWidth = 3.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(-12, -3); c.lineTo(-3, 2); c.lineTo(1, -7); c.lineTo(10, -5); c.moveTo(-3, 2); c.lineTo(3, 11); c.stroke(); c.globalAlpha = 1; } } c.restore();
   }
-  for (const s of q.loose) { c.globalAlpha = Math.min(1, (2.4 - s.t) * 2); stone(c, s.x, s.y, 3, s.a); c.globalAlpha = 1; }
+  for (const s of q.loose) { c.globalAlpha = Math.min(1, (2.4 - s.t) * 2); stone(c, s.x, s.y, s.k ?? 3, s.a); c.globalAlpha = 1; }
   flying(c, L);
 }
 
 /** the lava over his floor, and three stones in it: black holds, red (light, cracked, it shakes under him) does not; the one it will come down on is lit */
 function spilt(c: C2, f: FloorRound, t: number) {
-  const R = f.one.row, F = R.floor, x0 = f.stones[0].x - FLOOR.w / 2 - 14, k = f.spill; const wet = lava(c, x0, R.edge + 1, F + 9 + 60 * (1 - k), 460, t); if (!wet) { c.fillStyle = '#25252c'; c.fillRect(x0, F - 7, R.edge - x0, 20); c.fillStyle = G.lava; c.fillRect(x0, F + 12 + 60 * (1 - k), R.edge - x0 + 1, 330); }
+  const R = f.one.row, F = R.floor, x0 = f.stones[0].x - FLOOR.w / 2 - 14, k = f.spill; const wet = hoardLava(c, x0, R.edge + 1, F + 9 + 60 * (1 - k), 460, F, t, 'left') || lava(c, x0, R.edge + 1, F + 9 + 60 * (1 - k), 460, t); if (!wet) { c.fillStyle = '#25252c'; c.fillRect(x0, F - 7, R.edge - x0, 20); c.fillStyle = G.lava; c.fillRect(x0, F + 12 + 60 * (1 - k), R.edge - x0 + 1, 330); }
   c.strokeStyle = wet ? 'rgba(0, 0, 0, 0)' : '#f0f0f4'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); for (let x = x0 + 4; x < R.edge; x += 4) { const y = F + 13 + 60 * (1 - k) + 3.5 * Math.sin(x * 0.2 + t * 3); if (x === x0 + 4) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke();
   f.stones.forEach((q, i) => {
     const on = f.at === i && !f.hop, sunk = Number.isNaN(q.gone) ? 0 : Math.min(1, q.gone / FLOOR.sinks) * (q.gone > FLOOR.back - 0.4 ? (FLOOR.back - q.gone) / 0.4 : 1), red = q.hot > 0, shake = red && on ? 2.2 * Math.sin(t * 60) * Math.min(1, q.hot) : 0, y = F + 46 * sunk + (on ? 2 : 0), dead = f.no > 0 && on ? 3 * Math.sin(f.no * 50) : 0;
@@ -147,13 +148,13 @@ function cools(c: C2, f: TurnRound, t: number) { const R = f.one.row, x0 = R.edg
 export function drawOurs(c: C2, f: TurnRound, L: WallLook, t: number) {
   const R = f.one.row, F = R.floor, u = f.through >= 0 ? f.through / 0.42 : 0, x = f.x + (R.x + 60 - f.x) * u - (f.nudged && f.part !== 'ours' ? 34 : 0), y = F - TAP.r - (f.through >= 0 ? f.flew + (22 - f.flew) * u * u : f.up), big = f.part === 'ours' && f.hopping === 2 ? 1 : 0;
   if (f.part !== 'done') { c.fillStyle = 'rgba(16, 16, 22, .4)'; c.beginPath(); c.ellipse(x, F + 3, TAP.r * (1.2 - f.up / 320), 5, 0, 0, 7); c.fill(); glow(c, x, y, 46 + 30 * big + 5 * Math.sin(t * 7), 1); c.save(); c.translate(x, y); if (!fire(c, 0, 0, -Math.PI / 2 + 0.1 * Math.sin(t * 17), TAP.r * (2.3 + 0.9 * big), TAP.r * 2.1, t)) { c.fillStyle = '#ffcf8a'; c.beginPath(); c.moveTo(-TAP.r * 0.85, 0); c.quadraticCurveTo(-TAP.r * 0.7, -TAP.r * 1.2, 3 * Math.sin(t * 17), -TAP.r * (1.9 + 0.5 * big)); c.quadraticCurveTo(TAP.r * 0.7, -TAP.r * 1.2, TAP.r * 0.85, 0); c.fill(); } lump(c); c.restore(); }
-  for (const s of f.one.loose) { c.globalAlpha = Math.min(1, (2.4 - s.t) * 2); stone(c, s.x, s.y, 3, s.a); c.globalAlpha = 1; } flying(c, L);
+  for (const s of f.one.loose) { c.globalAlpha = Math.min(1, (2.4 - s.t) * 2); stone(c, s.x, s.y, s.k ?? 3, s.a); c.globalAlpha = 1; } flying(c, L);
 }
 /** before him: the coal of round two, and where it will come down */
 export function drawFlight(c: C2, f: FloorRound, L: WallLook, t: number) {
   const R = f.one.row, F = R.floor, on = f.phase === 'flies' || f.phase === 'home' || f.phase === 'back'; if (f.asking) { const p = poseOver(f, L), hx = R.x - 14 * p.head - 58, hy = F - Math.max(f.one.top, 40) - 40 * p.head + 12; glow(c, hx, hy, 34, 0.8); c.save(); c.translate(hx, hy); lump(c); c.restore(); } if (f.phase === 'flies') { const u = Math.min(1, f.t / f.flies); c.fillStyle = 'rgba(16, 16, 22, .42)'; c.beginPath(); c.ellipse(f.stones[f.to].x, F + 4, 10 + 14 * u, 3 + 4 * u, 0, 0, 7); c.fill(); }
   if (on) { glow(c, f.x, f.y, f.close ? 104 : f.his ? 70 : 48, 1); c.save(); c.translate(f.x, f.y); const V = Math.hypot(L.vx, L.vy), a = V > 40 ? Math.atan2(-L.vy, -L.vx) : -Math.PI / 2, long = TAP.r * (1.2 + Math.min(1.5, V / 280)); if (!fire(c, 0, 0, a + 0.12 * Math.sin(t * 19), long * 1.7, TAP.r * 2.1, t)) { c.save(); c.rotate(a + 0.12 * Math.sin(t * 19)); c.fillStyle = '#ffcf8a'; c.beginPath(); c.moveTo(0, -TAP.r * 0.85); c.quadraticCurveTo(long * 0.7, -TAP.r * 0.7, TAP.r * 0.5 + long, 0); c.quadraticCurveTo(long * 0.7, TAP.r * 0.7, 0, TAP.r * 0.85); c.fill(); c.restore(); } c.rotate(t * 5); lump(c); c.restore(); }
-  for (const s of f.one.loose) { c.globalAlpha = Math.min(1, (2.4 - s.t) * 2); stone(c, s.x, s.y, 3, s.a); c.globalAlpha = 1; } flying(c, L);
+  for (const s of f.one.loose) { c.globalAlpha = Math.min(1, (2.4 - s.t) * 2); stone(c, s.x, s.y, s.k ?? 3, s.a); c.globalAlpha = 1; } flying(c, L);
 }
 /** the light goes out of it: so far (0..1) */
 function ash(c: C2, k: number) { c.globalAlpha *= 0.72 * k; c.fillStyle = '#26242c'; c.beginPath(); c.arc(0, 0, TAP.r * 0.98, 0, 7); c.fill(); c.globalAlpha = 1; }

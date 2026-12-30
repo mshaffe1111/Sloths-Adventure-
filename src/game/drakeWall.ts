@@ -48,7 +48,7 @@ export interface WallRow { /** the wall's middle, the floor both stand on, the f
 export type WallEvent = 'glows' | 'comes' | 'lands' | 'hop' | 'tap' | 'high' | 'out' | 'thunk' | 'peep' | 'eyes' | 'gone' | 'dark' | 'offers' | 'burnt' | 'spikes' | 'no' | 'hops' | 'stands' | 'tells' | 'splash' | 'laughs' | 'spills' | 'loose' | 'gift' | 'leaps' | 'ducks' | 'copies' | 'boom' | 'pat' | 'clonk' | 'nudge' | 'tock' | 'pleased' | EndEvent;
 /** (and what is heard of the end: drakeEnd.ts) */ export type EndEvent = 'white' | 'hiss' | 'breath' | 'pff' | 'sets' | 'spark' | 'foot' | 'leans' | 'rolls' | 'back' | 'sings' | 'nose' | 'cup' | 'has';
 /** a stone that is out: it flies off behind the wall */
-export interface Loose { x: number; y: number; vx: number; vy: number; a: number; va: number; t: number }
+export interface Loose { /** which of the pile it is (the picture's own) */ k?: number; x: number; y: number; vx: number; vy: number; a: number; va: number; t: number }
 
 export class WallRound implements GuardRound {
   readonly court: TapCoalRow; coal: Coal;
@@ -83,10 +83,10 @@ export class WallRound implements GuardRound {
   takes(n: number) { this.knock(n); }
   settles(dt: number) { this.falls(dt); }
   /** the top one falls off, forward or back by turns */
-  tops() { const q = this.stones.pop(); if (!q) return; const d = this.stones.length % 2 ? 1 : -1; this.loose.push({ x: this.row.x, y: this.row.floor - q.up - WALL.h / 2, vx: d > 0 ? 260 : -120, vy: -260, a: 0, va: d * 5, t: 0 }); }
+  tops() { const q = this.stones.pop(); if (!q) return; const d = this.stones.length % 2 ? 1 : -1; this.loose.push({ x: this.row.x, y: this.row.floor - q.up - WALL.h / 2, vx: d > 0 ? 260 : -120, vy: -260, a: 0, va: d * 5, t: 0, k: q.k }); }
   /** `n` stones out at the bottom, the rest comes down */
   private knock(n: number) {
-    const F = this.row.floor; for (let i = 0; i < n && this.stones.length > 1; i++) { const q = this.stones.shift()!; this.loose.push({ x: this.row.x, y: F - q.up - WALL.h / 2, vx: 620 - 90 * i, vy: -250 - 150 * i, a: 0, va: 9 + 5 * i, t: 0 }); this.dropped++; }
+    const F = this.row.floor; for (let i = 0; i < n && this.stones.length > 1; i++) { const q = this.stones.shift()!; this.loose.push({ x: this.row.x, y: F - q.up - WALL.h / 2, vx: 620 - 90 * i, vy: -250 - 150 * i, a: 0, va: 9 + 5 * i, t: 0, k: q.k }); this.dropped++; }
     this.stones.forEach((q, i) => { q.wait = Math.max(q.wait, i * WALL.zip); }); this.hangs = WALL.hangs[Math.min(n, 2) - 1]; this.top += WALL.starts; this.drops++; this.sinks = n; this.out.push('out');
   }
   private falls(dt: number) {

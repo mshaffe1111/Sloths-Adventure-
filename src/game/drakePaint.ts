@@ -50,7 +50,7 @@ export function drakeArm(c: C2, x: number, y: number, long: number, a: number) {
 export const GROUND_SHEET = new URL('../assets/ground/w9.webp', import.meta.url).href; let im3: HTMLImageElement | null = null, there3 = false;
 export function rock(c: C2, x0: number, y0: number, x1: number, y1: number, edge: 'top' | null = 'top'): boolean {
   if (!im3 && typeof Image !== 'undefined') { const g = (im3 = new Image()); trackAtlas(g, GROUND_SHEET, () => { there3 = g.naturalWidth > 100; }, () => { im3 = null; }, () => { im3 = null; there3 = false; }); } if (!there3 || !im3) return false;
-  const W = 683; c.save(); c.beginPath(); c.rect(x0, y0, x1 - x0, y1 - y0); c.clip(); for (let x = Math.floor(x0 / W) * W; x < x1; x += W) for (let y = Math.floor(y0 / W) * W; y < y1; y += W) c.drawImage(im3, 0, 0, 2048, 2048, x, y, W + 0.7, W + 0.7);
+  const W = 683; c.save(); c.beginPath(); c.rect(x0, y0, x1 - x0, y1 - y0); c.clip(); for (let x = Math.floor(x0 / W) * W; x < x1; x += W) for (let y = y0; y < y1; y += W) /* (from the floor down: the sheet's own seam lies out of sight) */ c.drawImage(im3, 0, 0, 2048, 2048, x, y, W + 0.7, W + 0.7);
   // (dark in its depth, as the lava is; and World 9's edge of pale ash along the top)
   const g = c.createLinearGradient(0, y0 + 60, 0, y0 + 420); g.addColorStop(0, 'rgba(20, 16, 24, .25)'); g.addColorStop(1, 'rgba(20, 16, 24, .92)'); c.fillStyle = g; c.fillRect(x0, y0, x1 - x0, y1 - y0); const q = edge === 'top' && loadRoom() ? bits.get('rim') : undefined; if (q) for (let x = Math.floor(x0 / 160) * 160; x < x1; x += 160) c.drawImage(q, x, y0 - 1.5, 160.4, 20); c.restore(); return true;
 }
