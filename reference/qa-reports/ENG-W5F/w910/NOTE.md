@@ -90,3 +90,14 @@ The scene before.
 - **A tap hurries each line** in the turns after a round and in the end (frame: `GuardRound.hurries`, unset for all others). Who taps: the end in 35 s; who does not: about 51.
 - "5.4 s with nothing moving": the turn after round one. He has stood up ("Oh.") and Pokey says "It starts with \"I am to burn you.\" You did that part." Nobody is asked for anything. After "Do something. I am not looking." Dot speaks at once.
 - `coal-cool-steam.webp`: these moments, upright.
+
+## Wed 12-30, afternoon: 9-10 IN THE GAME (direct/level910.ts, drakeCast.ts; LEVEL_910 in world9.ts)
+- The map opens his hall. Title, card, three rounds, the end, WELCOME, the talk, the memory after it: walked in the real build, both ways up (each round given as won), no page errors. `real-upright.webp`, `real-sideways.webp` (coal, cool stone and steam from the toy page, the same drawing).
+- **Mine, to be approved.** (1) NO TALK BEFORE IT, as in 7-10: his first line is "There is nobody here." All he used to say there he says in the level. (2) "Will you come back? After. Bring tea. Two cups." / "Maybe. If you tidy." / "Go. Now. Before I say something nice." have gone from the level's end into the talk after it: he has his cup, and asks for the second. The end is about 10 s shorter: 41 s for who does nothing but the hop, under 30 for who taps. (3) The map's words: "Pay the Drake a visit." (4) Journal, lore and clue stay as they were.
+- The level ends by itself, with no shrine (`endsSelf`, ENG-W6HERD's way).
+- One Drake everywhere: the last chapter's (drakeSmall.ts): crest, line-up, arrival's shadow, journal card, the talk after (with his cup, no dizzy stars). The old sheet and its data are under reference/art/w9-drake/src.
+- Out: his old fight, lair, sprite, vector picture, tip and card line. Tests that only knew his fight went with it (four in giantBoss, one in drawCountsLair); rules of all fights ask the General now; the lists of who is fought or speaks first are without him. The croc's frame `jawbite`, which nobody ever drew, was hidden by the Drake's frame of the same name: its entry is out.
+- The golden stone against yellow lava (SCOUT-W7): the lava's top is duller in round two, and it is one picture from shore to wall. Lit against dark, same patch: 1.47 times (was 1.3).
+- By real touch, a child, the lava round, seven chances each way: upright 0 1 1 0 0 1 2 hearts, sideways 2 1 2 0 0 1 0. guardplay draws its chances from the screen's width, so one play each way compares luck.
+- NOT CHECKED: a person, a phone, sound by ear, drawcheck, clipcheck, paintcheck, a save from an older version on a real page.
+- Mugs lie in his room (lair-drake-calm); Pokey's journal for 9-9 says "not one teacup". Not solved.

@@ -44,7 +44,7 @@ export const STILL = {
   /** slower than this he stands (px/s) */
   stands: 14,
 } as const;
-export interface WallRow { /** the wall's middle, the floor both stand on, the floor's edge before the lava, and where he plays (world x) */ x: number; floor: number; edge: number; plays: number }
+export interface WallRow { /** the wall's middle, the floor both stand on, the floor's edge before the lava, where he plays, and where the hall begins for Pokey (world x) */ x: number; floor: number; edge: number; plays: number; from: number }
 export type WallEvent = 'glows' | 'comes' | 'lands' | 'hop' | 'tap' | 'high' | 'out' | 'thunk' | 'peep' | 'eyes' | 'gone' | 'dark' | 'offers' | 'burnt' | 'spikes' | 'no' | 'hops' | 'stands' | 'tells' | 'splash' | 'laughs' | 'spills' | 'loose' | 'gift' | 'leaps' | 'ducks' | 'copies' | 'boom' | 'pat' | 'clonk' | 'nudge' | 'tock' | 'pleased' | EndEvent;
 /** (and what is heard of the end: drakeEnd.ts) */ export type EndEvent = 'white' | 'hiss' | 'breath' | 'pff' | 'sets' | 'spark' | 'foot' | 'leans' | 'rolls' | 'back' | 'sings' | 'nose' | 'cup' | 'has' | 'swells' | 'bursts' | 'cools';
 /** a stone that is out: it flies off behind the wall */

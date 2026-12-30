@@ -18,7 +18,7 @@ export const END = {
   /** the spark goes to the pot, looks back, lies down (s) */ spark: 1.4, back: 0.7,
   /** the last hop (s, px); nobody hops for so long: Dot leans on him */ hop: 0.5, up: 74, leans: 6, sits: 0.8, /** the cold coal: he pushes it, and it rolls (s); there it lies before Pokey (px); it goes back (s); he waits so long */ rolls: 1.5, lies: 44, goes: 0.7, waits: 7, /** Pokey holds it up; he nods; it goes over (s); and he has it: so long to look at (s) */ holds: 0.6, nods: 0.8, gives: 0.8, has: 3,
 } as const;
-export type EndPart = 'steps' | 'white' | 'hiss' | 'ring' | 'quiet' | 'near' | 'hops' | 'sits' | 'ball' | 'bye' | 'gift';
+export type EndPart = 'steps' | 'white' | 'hiss' | 'ring' | 'quiet' | 'near' | 'hops' | 'sits' | 'ball' | 'gift';
 
 export class EndScene implements GuardScene {
   on = false; over = false; part: EndPart = 'steps'; t = 0; readonly out: WallEvent[] = [];
@@ -57,13 +57,12 @@ export class EndScene implements GuardScene {
       const asks = this.open && (tap || h.pushes > 0 || (!h.grounded && h.vy < 0)), leans = this.t > END.leans && silent; if (asks || leans) { this.to('hops'); this.hop = { x0: this.x, to: E - END.to, t: 0, up: leans ? 26 : END.up }; this.out.push(leans ? 'leans' : 'hops'); }
     } else if (this.part === 'hops') { if (!this.hop) this.to('sits'); }
     else if (this.part === 'sits') { this.sits = Math.min(1, this.sits + dt / END.sits); if (this.t > 1.1) this.to('ball'); }
-    else if (this.part === 'bye') { if (this.t > 0.4) says('bye'); if (told()) this.to('gift'); }
     else if (this.part === 'gift') {
       if (this.t > 0.5) { if (this.cup === 0) this.out.push('cup'); this.cup = Math.min(1, this.cup + dt / END.holds); } if (this.cup >= 1 && this.t > 1.5) says('forme');
       if (this.nods < 0 && told()) this.nods = 0; else if (this.nods >= 0 && this.nods < END.nods) { const was = this.nods; this.nods += dt; if (Math.floor(was / 0.4) !== Math.floor(this.nods / 0.4)) this.out.push('pat'); }
       else if (this.nods >= END.nods) { this.gave = Math.min(1, this.gave + dt / END.gives); if (this.gave >= 1) { if (this.has === 0) this.out.push('has'); this.has += dt; if (this.has >= END.has || (press && this.has > 0.6)) this.over = true; } }
-    } else if (!this.home) { if (this.t > 0.6) { if (this.ball < 0) { this.ball = 0; this.out.push('rolls'); } this.ball = Math.min(1, this.ball + dt / END.rolls); } if (this.ball > 0.75 && tap) { this.home = true; this.t = 0; this.out.push('back'); } else if (this.t > END.waits) this.to('bye'); }
-    else { this.ball = Math.max(0, this.ball - dt / END.goes); if (this.ball <= 0 && this.laughs <= 0) { if (this.lifted) this.to('bye'); else { this.lifted = true; this.laughs = END.laughs; this.out.push('laughs'); } } }
+    } else if (!this.home) { if (this.t > 0.6) { if (this.ball < 0) { this.ball = 0; this.out.push('rolls'); } this.ball = Math.min(1, this.ball + dt / END.rolls); } if (this.ball > 0.75 && tap) { this.home = true; this.t = 0; this.out.push('back'); } else if (this.t > END.waits) this.to('gift'); }
+    else { this.ball = Math.max(0, this.ball - dt / END.goes); if (this.ball <= 0 && this.laughs <= 0) { if (this.lifted) this.to('gift'); else { this.lifted = true; this.laughs = END.laughs; this.out.push('laughs'); } } }
     this.lives(dt);
   }
   /** what goes on when all has been done */

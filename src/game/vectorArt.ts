@@ -729,47 +729,6 @@ export function drawBossEntity(
       ctx.fillRect(22, -12 + breath + (angry ? -8 : 0), 16, 4);
       break;
     }
-    case 9: {
-      // Magma Drake: fiery wyrm with horns and little wings
-      const hornsDeco = (c: CanvasRenderingContext2D) => {
-        c.save();
-        c.filter = 'none';
-        c.fillStyle = '#ffe9b0';
-        [[-2, -11, -8, -25], [8, -12, 12, -26]].forEach(([x1, y1, x2, y2]) => {
-          c.beginPath();
-          c.moveTo(x1 - 3, y1);
-          c.quadraticCurveTo(x1, y1 - 6, x2, y2);
-          c.quadraticCurveTo(x1 + 4, y1 - 4, x1 + 3, y1);
-          c.fill();
-        });
-        c.restore();
-      };
-      tint('hue-rotate(-105deg) saturate(1.3) brightness(1.05)');
-      ctx.save();
-      ctx.translate(0, 2);
-      ctx.scale(1.35, 1.35);
-      drawTreeSnake(ctx, { ...fake, rigScale: 2.025, headDeco: hornsDeco }, time);
-      ctx.restore();
-      untint();
-      // wings
-      const wf = Math.sin(time * 6) * 6;
-      ctx.fillStyle = '#b8381a';
-      ctx.beginPath();
-      ctx.moveTo(6, -22);
-      ctx.quadraticCurveTo(-18, -44 - wf, -26, -20);
-      ctx.quadraticCurveTo(-10, -26, -2, -14);
-      ctx.fill();
-      if (angry) {
-        const f = ctx.createRadialGradient(54, -28, 2, 54, -28, 22);
-        f.addColorStop(0, 'rgba(255, 240, 150, 0.95)');
-        f.addColorStop(1, 'rgba(255, 90, 20, 0)');
-        ctx.fillStyle = f;
-        ctx.beginPath();
-        ctx.arc(54, -28, 22, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      break;
-    }
     default: {
       // Fortress General Iron-Claw: armoured gorilla
       const FUR = '#566073';

@@ -26,7 +26,7 @@ import { SOVEREIGN_FRAMES } from '../../../src/game/sovereignAtlasData.ts';
 import { QUEEN_FRAMES } from '../../../src/game/queenAtlasData.ts';
 import { REAVER_FRAMES } from '../../../src/game/reaverAtlasData.ts';
 import { MONARCH_SMALL } from '../../../src/game/monarchSmall.ts';
-import { DRAKE_FRAMES } from '../../../src/game/drakeAtlasData.ts';
+import { DRAKE_SMALL } from '../../../src/game/drakeSmall.ts';
 import { IRONCLAW_FRAMES } from '../../../src/game/ironclawAtlasData.ts';
 import { W3_FRAMES } from '../../../src/game/w3PropsData.ts';
 
@@ -68,7 +68,8 @@ export const PICKS: Record<string, Pick> = {
   guardian_7: { sheet: 'w7/golem-small.webp', frames: { sits: { x: 0, y: 0, w: 742, h: 734 } }, pick: 'sits' },
   // (the Monarch of 8-10: monarchSmall.ts)
   guardian_8: { sheet: 'w8/monarch-small.webp', frames: { her: { x: 0, y: 0, w: MONARCH_SMALL.her.w, h: MONARCH_SMALL.her.h } }, pick: 'her' },
-  guardian_9: { sheet: E('drake-atlas.webp'), frames: DRAKE_FRAMES, pick: 'idle' },
+  // (the Drake of 9-10 as he sits: drakeSmall.ts)
+  guardian_9: { sheet: 'story/drake/drake-sit.webp', frames: { sits: { x: 0, y: 0, w: DRAKE_SMALL.sits.w, h: DRAKE_SMALL.sits.h } }, pick: 'sits' },
   guardian_10: { sheet: E('ironclaw-atlas.webp'), frames: IRONCLAW_FRAMES, pick: 'idle' },
 };
 
