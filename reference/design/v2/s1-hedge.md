@@ -8,6 +8,8 @@
 - **What holds him and comes for Pokey is painted** (ART-W6's look, 12-30): our own hanging thorn, pulled straight, three wound to a rope (`sheet.py` `strand`, `rope`), laid along the line in slices (`thornbarkArt.ts vine`). His smile no longer runs up into his eye; the thorns in a hole are none like the next.
 - **The arm he lays down for Pokey is ART-W6's** (`reach.py`, needs scipy; `sheet.py` runs it): 14 pictures from tucked to lifted, his shoulder the same point in each, the claws apart, for they go before Pokey (`thornbarkArt.ts palm`, `paw`, `fingers`).
 - **A careless hand pays** (the lead asked, 12-30: three sloppy plays without one hit). His eyes are red 1.3 s in round one (and longer by the way home), 1.4 s in two and three, the same every time; Easy as before. In the rule, eight tries each on Normal: who watches him loses nothing; a child about one heart, in round two; who runs 1.1 s late four, in round two; all of them win. A test holds the two ends. Whoever never runs does not get through on Normal.
+- **What it draws:** at most about 290 pictures a frame, in round three with two thorns out (the limit is 400, `tools/perf/limits.json`; the draw check itself does not know secret stages).
+- **"Run." has no paper, on purpose:** it is a breath, there the moment his eyes go red, and gone with them; his sentences have paper.
 - **All hearts lost** (played in the real game): a life goes, the round begins again with five hearts.
 - **He says when he only winds up** (`THORNBARK_CAST.winds`): a heart goes only while his arm or the thorn is out.
 - **No collar on him:** he is the one who would not kneel; the thorns are what holds him.

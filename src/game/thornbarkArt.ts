@@ -16,7 +16,7 @@ import { REACH, HEDGE_FRAMES as FR } from './thornhedgeFrames.ts';
 type Ctx = CanvasRenderingContext2D;
 const C = { leaf: '#5b6c40', dark: '#38482f', rim: '#0f120f', tip: '#f6eecb', bark: '#8a5a38', bark2: '#2a1a12', ring: '#c08a58', ink: '#120f11', fur: '#6a5b50', red: '#ff4a32', claw: '#dcc8a2', warm: '255, 206, 120' };
 /** the sheet, world px for each of its own, and where his far shoulder is, from the middle of his seat on the ground */
-const SHEET = new URL('../assets/bosses/thornhedge.webp', import.meta.url).href, K = 1 / 1.75, SHOULDER = { x: -56, y: -142 }, /** the picture of `REACH` with his hand on the floor */ DOWN = 5;
+const SHEET = new URL('../assets/bosses/thornhedge.webp', import.meta.url).href, K = 1 / 1.75, SHOULDER = { x: -56, y: -142 }, /** the picture of `REACH` with his hand on the floor */ DOWN = 5, /** so much of the arm's picture is claws (its px) */ OFF = 88;
 let pic: HTMLImageElement | null = null, asked = false;
 export function thornbarkReady(): boolean {
   if (!asked && typeof Image !== 'undefined') { asked = true; const im = new Image(); trackAtlas(im, SHEET, () => { pic = im; }, () => { asked = false; }, () => { pic = null; asked = false; }); }
@@ -190,7 +190,7 @@ function arm(c: Ctx, H: ThornbarkRoom, a: Arm) {
 // ROUND THREE
 /** a thorn branch from here to there, painted (sheet.py `rope`, `strand`: slices of it laid along the line): `w` thick, thinner to its far end when that is `free` */
 function vine(c: Ctx, pts: ReadonlyArray<readonly [number, number]>, w: number, free = false, both = false) {
-  const thick = w > 11, q = thick ? FR.rope : FR.strand, k = thick ? w / 38 : w / 17, step = Math.max(4, w * 0.36), P: Pt[] = [], n = pts.length - 1; if (n < 1) return;
+  const thick = w > 11, q = thick ? FR.rope : FR.strand, k = thick ? w / 38 : w / 17, step = Math.max(6, w * 0.6), P: Pt[] = [], n = pts.length - 1; if (n < 1) return;
   for (let i = 0; i < n; i++) { const a = pts[Math.max(0, i - 1)], b = pts[i], d = pts[i + 1], e = pts[Math.min(n, i + 2)], m = Math.max(1, Math.round(Math.hypot(d[0] - b[0], d[1] - b[1]) / step)); for (let j = 0; j < m; j++) { const u = j / m, f = (z: 0 | 1) => 0.5 * (2 * b[z] + (d[z] - a[z]) * u + (2 * a[z] - 5 * b[z] + 4 * d[z] - e[z]) * u * u + (3 * b[z] - a[z] - 3 * d[z] + e[z]) * u ** 3); P.push([f(0), f(1)]); } } P.push([pts[n][0], pts[n][1]]);
   // (a very thick one is three of them wound round each other, each as it is painted)
   if (w > 20) { const every = 7, L = P.filter((_, i) => i % every === 0 || i === P.length - 1); for (const o of [0, 2.1, 4.2]) vine(c, L.map(([x, y], i) => { const [a, b] = L[Math.max(0, i - 1)], [d, e] = L[Math.min(L.length - 1, i + 1)], l = Math.hypot(d - a, e - b) || 1, q = Math.sin(i * 1.15 + o) * w * 0.3; return [x - ((e - b) / l) * q, y + ((d - a) / l) * q] as Pt; }), w * 0.52, free, both); return; }
@@ -225,7 +225,9 @@ function lash(c: Ctx, H: ThornbarkRoom, t: number) {
 }
 /** his arm comes down between them: from his shoulder to his hand on the floor. No thorns on it now */
 function shield(c: Ctx, H: ThornbarkRoom, k: number, at: number, hand = false) {
-  const F = H.row.hedge.floor, sx = H.row.sits + SHOULDER.x, sy = F + SHOULDER.y, dx = at - 22 - sx, dy = F - 8 - sy, G = FR.arm, down = Math.atan2(-dy, -dx), turn = down + 1.15 * (1 - k); c.save(); c.translate(sx, sy); c.rotate(turn); put(c, 'arm', Math.hypot(dx, dy) / G.ax, K, hand ? 0.42 : 1); c.restore();
+  const F = H.row.hedge.floor, sx = H.row.sits + SHOULDER.x, sy = F + SHOULDER.y, dx = at - 22 - sx, dy = F - 8 - sy, G = FR.arm, down = Math.atan2(-dy, -dx), turn = down + 1.15 * (1 - k), kx = Math.hypot(dx, dy) / G.ax, part = hand ? G.w * 0.42 : G.w; c.save(); c.translate(sx, sy); c.rotate(turn);
+  // (without the claws of that picture, which are for the hole in the hedge: here it has those of the hand that holds Pokey, bent to the floor)
+  c.drawImage(pic!, G.x + OFF, G.y, part - OFF, G.h, (OFF - G.ax) * kx, -G.ay * K, (part - OFF) * kx, G.h * K); if (hand) { c.translate((OFF + 50 - G.ax) * kx, -3); c.scale(1, -1); put(c, 'claws0'); } c.restore();
 }
 /** ROUND TWO: the root at the end of the way: thick, old, pale where he has bitten it, and it glows while the way is open */
 function root(c: Ctx, H: ThornbarkRoom, t: number) {
