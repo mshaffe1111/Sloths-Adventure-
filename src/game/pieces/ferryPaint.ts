@@ -6,6 +6,7 @@
 import AT from '../../assets/w2-ferry/crocus.json' with { type: 'json' };
 import { PartSheet, type Part } from '../partSheet.ts';
 import { FERRY } from '../ferry.ts';
+import { drawFx } from '../bossFx.ts';
 import { glowPic } from '../glow.ts';
 import { stamp } from '../openWaterArt.ts';
 
@@ -74,6 +75,10 @@ export function drawCrown(c: G, x: number, y: number, turn: number): void { c.sa
 /** THE FOAM where he lies in the water: from x0 to x1 along `level`, small and never the same, more of it the more he rocks */
 export function foam(c: G, x0: number, x1: number, level: (x: number) => number, t: number, rocks: number): void {
   c.save(); c.fillStyle = '#eef8f4'; const n = Math.round((x1 - x0) / 17); for (let i = 0; i <= n; i++) { const u = i / n, x = x0 + (x1 - x0) * u + 5 * Math.sin(t * 1.3 + i * 2.1), k = 0.55 + 0.45 * Math.sin(t * 2.2 + i * 1.7), end = u < 0.06 || u > 0.94 ? 1.5 : 1; c.globalAlpha = 0.5 + 0.35 * k; c.beginPath(); c.ellipse(x, level(x) + 1.5, (7 + 4 * k) * end * (1 + rocks), (2.2 + 1.2 * k) * end * (1 + rocks), 0, 0, 7); c.fill(); } c.restore();
+}
+/** WATER THROWN UP at x, `u` from 0 (it breaks) to 1 (it is down again), so much of it (0 to 1): the game's own painted splash, it rises and falls. It was nine white dots, side by side on the water, and read as a ruler laid under his chin (the lead, 12-30) */
+export function spray(c: G, x: number, water: number, u: number, much = 1): void {
+  if (u <= 0 || u >= 1) return; const up = Math.sin(Math.PI * Math.pow(u, 0.6)), wide = (120 + 90 * u) * (0.55 + 0.45 * much); drawFx(c, 'splash', x, water + 10, wide, { ay: 1, h: wide * Math.max(0.1, 0.85 * up), alpha: Math.min(1, (1 - u) * 3), cut: true });
 }
 /** the bough: the river's own long log, end to end across the picture; it goes by with the liana (`at`: a point of it, world px) */
 export function drawBough(c: G, x0: number, x1: number, y: number, at: number): boolean {

@@ -106,6 +106,21 @@ if __name__=='__main__':
         warm=np.clip((r-g-6)/14,0,1)*np.clip((mx-90)/40,0,1)*(1-np.clip((np.minimum(r,b)-150)/40,0,1)); warm=cv2.GaussianBlur(warm.astype(np.float32),(0,0),1.0)[...,None]; q[...,:3]=q[...,:3]*(1-warm)+q[...,:3]*np.array((.80,.80,.72),np.float32)*warm
         PARTS['over']=(Image.fromarray(np.clip(q,0,255).astype(np.uint8)),ax,ay)
     same()
+    def foot():
+        """his front foot under the chin was a flat black wedge, like a second jaw (the lead, 12-30): his own scales over it, light from above, his line round it, three claws"""
+        im,ax,ay=PARTS['head']; q=np.asarray(im).astype(np.float32).copy(); H_,W_=q.shape[:2]; al=q[...,3]>128; Y,X=np.mgrid[0:H_,0:W_].astype(np.float32)
+        B=np.asarray(PARTS['body'][0]).astype(np.float32); plate=B[66:150,300:640,:3]; k=1.15; ph,pw=plate.shape[:2]; t=math.radians(20); u=((X-60)*math.cos(t)+(Y-240)*math.sin(t))/k; v=(-(X-60)*math.sin(t)+(Y-240)*math.cos(t))/k+20
+        fold=lambda z,n: np.abs((z%(2*n-2))-(n-1)); tex=cv2.remap(plate,fold(u,pw).astype(np.float32),fold(v,ph).astype(np.float32),cv2.INTER_LINEAR)
+        w=np.clip((Y-212)/26,0,1)*al; top=np.where(al&(Y>232-np.clip(72-X,0,72)*.2),1,0); depth=np.cumsum(top,0).astype(np.float32); lit=np.clip(1.34-depth/62,.62,1.34)[...,None]; tex=np.clip(tex*lit,0,255)
+        q[...,:3]=q[...,:3]*(1-w[...,None])+tex*w[...,None]
+        d=cv2.distanceTransform((q[...,3]>128).astype(np.uint8),cv2.DIST_L2,5); o=np.clip((3.6-d)/1.4,0,1)*np.clip((Y-228)/8,0,1)*np.clip((X-40)/14,0,1); q[...,:3]=q[...,:3]*(1-o[...,None])+np.array((18,20,16),np.float32)*o[...,None]
+        out=Image.fromarray(np.clip(q,0,255).astype(np.uint8)); big=out.resize((W_*4,H_*4),Image.LANCZOS); g=ImageDraw.Draw(big)
+        for x0,y0,x1,y1 in FOOT_TOES: g.line([(x0*4,y0*4),(x1*4,y1*4)],fill=(18,20,16,255),width=9)
+        for x0,y0,r,a_ in FOOT_CLAWS:
+            c_,s_=math.cos(math.radians(a_)),math.sin(math.radians(a_)); P=[(-4,-r*.5),(r*1.7,r*.25),(-4,r*.6)]; P=[((x0+a*c_-b*s_)*4,(y0+a*s_+b*c_)*4) for a,b in P]; g.polygon(P,fill=(176,170,142,255)); g.line(P+[P[0]],fill=(18,20,16,255),width=8,joint='curve')
+        PARTS['head']=(big.resize((W_,H_),Image.LANCZOS),ax,ay)
+    FOOT_TOES=[(176,279,206,290),(170,296,196,306)]; FOOT_CLAWS=[(212,291,7,20),(205,303,7,28),(188,314,7,36)]
+    foot()
     for n in ('over','body','back-wide','back-mid','back-ajar','back-shut','head','neck','tail','pawF','pawB'):
         im,ax,ay=PARTS[n]; q=np.asarray(im).copy(); lb,nn=nd.label(q[...,3]>8); z=np.bincount(lb.ravel()); k=np.isin(lb,[i for i in range(1,nn+1) if z[i]<140]); q[k]=0; PARTS[n]=(Image.fromarray(q),ax,ay)
     # the sheet
