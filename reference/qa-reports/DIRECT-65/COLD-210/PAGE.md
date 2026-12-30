@@ -38,4 +38,5 @@ He is the one I would show first. Riding a huge crocodile, thrown up to a vine b
 - The clock stood still between my moves: times are playing time, without thinking time.
 - Once, in the scene before the fight, another picture (Pokey and Dot at the river) lay over the upper half for one frame. It did not come again in a second try; it may be my way of taking pictures.
 - "Flick up to hop up or over." came in the middle of the fight; that may be my made-up save, I do not count it.
+- The lead named a newer build, ee1007ddaf6487558dcffa8981761641d7ed7224, while I was playing; I read that too late and did not play it. By its changes it only keeps Dot's cards off the crocodile's face, so points 1 to 7 stand. In my build her card did lie over his head in round two, sideways (68 s).
 - NOT CHECKED: sound, a real phone, running out of hearts, falling into the water on purpose, Easy sideways.
