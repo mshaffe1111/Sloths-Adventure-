@@ -1,0 +1,48 @@
+/** 9-7, Vent Riding, IN ITS PLACE IN THE GAME (direct/level97.ts, direct/world9.ts; ENG-STEPFOOT): the painted level under its own number, played to its end; its card, its words, its sky, its pictures. How it plays: bentTree.test.ts */
+import './headlessDom.ts';
+import fs from 'node:fs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { handRun } from '../../tools/inspect/wayHands.ts';
+import { goalInfo } from '../components/hud/goalInfo.ts';
+import { STAGE_CLUES } from '../components/stageClue.ts';
+import { setDifficulty } from './difficulty.ts';
+import { LEVEL_97, TREE_WORDS, WORDS_97 } from './direct/level97.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { DOT_LINES } from './dotLinesData.ts';
+import { validateStage } from './levelCheck.ts';
+import { levelConfig, RealPlay } from './realPlay.ts';
+import { stageBackdropStem } from './stageBackdrops.ts';
+import { generateStage } from './stageGenerator.ts';
+import type { BentTreePiece } from './pieces/bentTreePiece.ts';
+
+const ID = '9-7', SETS = ['normal', 'easy'] as const;
+for (const s of SETS) test(`${s}: the game lays the painted level, whole, nothing gray and nobody of the old one; the level check has nothing against it; two hands play it to its end and no heart is lost`, { timeout: 180_000 }, () => {
+  assert.equal(DIRECT_LEVELS[ID], LEVEL_97); setDifficulty(s); const st = generateStage(levelConfig(ID), s);
+  assert.deepEqual([st.gray, st.enemies.length, st.vines.length, st.bentTrees!.length], [undefined, 0, 0, 29]); assert.deepEqual(validateStage(st).errors, []);
+  assert.ok(!st.collectibles.some((q) => q.type === 'exit_totem' && !st.endsSelf)); assert.ok(st.collectibles.filter((q) => q.type === 'flower').length >= 29);
+  for (const w of ['quick', 'typical'] as const) { const q = handRun(ID, s, w); assert.ok(q.out, `${w}: ${q.at}`); assert.equal(q.hearts, 0, w); }
+  setDifficulty('normal');
+});
+test('its card, its goal, its map word, its sky, its clue; no clock', () => {
+  const c = levelConfig(ID); assert.deepEqual([c.name, c.description, c.timeLimit, c.travel], [WORDS_97.name, WORDS_97.description, 0, 'right']); assert.equal(goalInfo(c).line.replace('\u00a0', ' '), `This stage: ${WORDS_97.end}`);
+  assert.deepEqual(c.map, { word: 'Bent trees', icon: 'glide' }); assert.equal(stageBackdropStem(ID), 'w9dusk'); assert.equal(STAGE_CLUES[ID].title, 'The Mountain Breathes');
+});
+test('every line of the level stands in her list, and none that nobody says; what she says of the trees is eight words at the most', () => {
+  assert.deepEqual(DOT_LINES.filter((q) => q[1] === ID).map((q) => q[4]).sort(), [WORDS_97.dot, WORDS_97.flicker, ...TREE_WORDS].sort());
+  const code = fs.readFileSync(new URL('./pieces/bentTreePiece.ts', import.meta.url), 'utf8').match(/get line\(\)[\s\S]*?\n {2}}\n/)![0]; assert.deepEqual([...new Set([...code.matchAll(/'([A-Z][^']+[!.])'/g)].map((q) => q[1]))].sort(), [...TREE_WORDS].sort());
+  for (const w of TREE_WORDS) assert.ok(w.split(' ').length <= 8, w);
+});
+test('both lines of the way are heard in the game, each where it belongs: Dot before the first sleeper, Flicker on the back of the second; neither while he only stands there, and she is done before he is at the tree', () => {
+  for (const s of SETS) {
+    setDifficulty(s); const r = new RealPlay(ID, 1), P = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'bentTree') as unknown as BentTreePiece, first = P.rows[0];
+    for (let k = 0; k < 60; k++) r.frame({}); assert.ok(!r.said.some((q) => q.text === WORDS_97.dot || q.text === WORDS_97.flicker), 'not while he only stands there');
+    let x = 0, hop = -99, n = 0; for (; n < 30 * 25 && P.state !== 'on'; n++) { const stuck = Math.abs(r.p.x - x) < 1; x = r.p.x; if (stuck && r.p.grounded && n - hop > 14) hop = n; r.frame({ right: true, press: n === hop, jump: n - hop < 9 }); }
+    const at = (t: string) => r.said.find((q) => q.text === t); assert.ok(at(WORDS_97.dot) && at(WORDS_97.flicker), `${s}: ${r.said.map((q) => `${q.text} @${Math.round(q.x)}`).join(' | ')}`);
+    assert.ok(at(WORDS_97.dot)!.x < 540, `${at(WORDS_97.dot)!.x}`); assert.ok(at(WORDS_97.flicker)!.x > 940 && at(WORDS_97.flicker)!.x < 1410, `${at(WORDS_97.flicker)!.x}`); assert.equal(P.at, first);
+  }
+  setDifficulty('normal');
+});
+test('every picture of its own is on the list the level waits for, on both settings', () => {
+  const L = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }; for (const at of [0, 1]) { const has = L.levels[ID][at].map((i) => L.files[i]); for (const f of ['w9/w9-bent.webp', 'w9/ground-ash.webp', 'backdrops/w9dusk-far.webp', 'characters/dot-atlas.webp']) assert.ok(has.includes(f), `${f}, ${at ? 'Easy' : 'Normal'}`); }
+});

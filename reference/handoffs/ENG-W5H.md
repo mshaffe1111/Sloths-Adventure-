@@ -1,0 +1,57 @@
+# ENG-W5H: turnover (Tue 12-29)
+
+**State:** 9-5 Lava Steps stands in its place in World 9 (direct/world9.ts), with its words, find, sky and list of pictures. 9-5 and 9-7 have changed places (one commit, 712dbd822e649eb065f66a15a82909a83aa76ca3); 9-7 is ENG-STEPFOOT's from there.
+**Read first:** `reference/qa-reports/ENG-W5H/9-5/REPORT.md` (the way up, the counts, what I don't trust).
+**Open:** the lead's own play; ENG-W9FIRE's count on the long road; the full test list on the last hash (the report or my last message says how it went); a phone.
+
+**Where:** level `src/game/direct/level95.ts`, its walls `direct/lavaHarness.ts`; walls' rule `flipStep.ts`, roads `plateRoad.ts`, piece `pieces/flipPiece.ts`, paint `crustPaint.ts` (ART-W6); the level check's view of it `flipsView.ts`.
+**Tests:** `directLevel95.test.ts` (its place, words, find, lines heard, pictures waited for), `plateRoad.test.ts` (roads, net, flags, petals, whole plays), `flipStep.test.ts` (walls).
+**Play it:** no screen `npx tsx tools/engine/play95.ts 100 all [easy]`; by touch `node tools/testlink/w95whole.mjs <out> --who child|finger|late|sure [--easy] [--only upright]`.
+
+---
+
+# Before it (Sat 12-26)
+
+
+**State:** 9-5 stands whole and plays: seven walls, four roads, both settings, gray (`9-56`) and paint (`9-57`); page `--toy w95l`. Last hash of the game's own files: 721638025d7d08d6110c8c9539cf4f8a0bb95017 (what comes after it is notes and one tool's print).
+**No new work until the lead writes "go on".** The order then (lead, 12-26, after READ-2's read, t-read-2 8c13052d16):
+1. Lava puts him back everywhere: DONE. 2. No petal, no lizard's look, no road leads to a dead end: DONE. 3. A lean and a flick together are one hop, a flat flick is never lost: DONE.
+4. The second road to a third; 5. wall five's rule shown on two plates first; 6. why the last wall costs hearts sideways: NOT in the game. Half done in `reference/qa-reports/ENG-W5H/9-5/next-step.patch`.
+
+**Next step:** `git apply reference/qa-reports/ENG-W5H/9-5/next-step.patch`. In it, untested as a whole: the road cut from 14 plates to 5; a small wall `shown` before `lead`; the road's boulder is tired after it has had him 3 times and sleeps; help at the last wall after the first miss; a late thumb for the model hands (`play95.ts 300 child --late 2`). TWO THINGS DO NOT WORK YET:
+- The level does not lay: flipFaults refuses `shown`, because he has no way of flicks to the boulder's own step (B at the right). It is meant so: only the boulder goes there. Allow it in flipFaults for a step only the boulder reaches, or lay B where he can come.
+- The search says he can get stuck in `shown` (109 states): find out from which, before it goes in.
+Then DIRECT-54 reads it fresh; READ-2 leaps off at the right again.
+
+**Open, and what I don't trust**
+- The boulder on the road (third road's way home) never gets easier; one play by touch fell 13 times there. The cure is in the patch.
+- Model hands press without delay. With 1 to 3 steps of delay many did not get home at all. "All home" (600 of 600 and more) is true of quick hands only.
+- The last wall sideways cost ART-W6's play three hearts: not looked at.
+- The full test list was stopped before its end, in World 3's rolled stages: 4481 passed; artUse red was mine, cured and green; R-165.312 is a TODO on main. It began before most of this afternoon's changes. After them I ran flipStep and plateRoad only.
+- Not run on the last hash: drawcheck (it passed at 3 PM, before the cliffs and ART-W6's last paint), a phone. "Harder than World 8" is the lead's question.
+- REPORT.md's tables are from before the cliffs, the shorter gaps and the cut road.
+- Level `src/game/direct/level95.ts`; roads `src/game/plateRoad.ts`; piece `src/game/pieces/flipPiece.ts`; tests `src/game/plateRoad.test.ts`, `flipStep.test.ts`.
+- Played whole: with no screen `npx tsx tools/engine/play95.ts 300 child [easy]` (a second a play); by touches `node tools/testlink/w95whole.mjs <out> [--child] [--easy]`. One hand for both: `tools/engine/hand95.ts`.
+- One play in 300 found the real faults (he beside the boulder on one plate). Run hundreds, and trace each that does not come home.
+
+# Before it: the sketch (Fri 12-25, 5:41 PM ET)
+
+**State:** 9-5 Lava Steps in gray is done and proven: **3b4a96d06c0de37e3c25c3313de4a6e4f1251b51** on t-eng-w5h (base main f4ea3b3b5). The lead takes it, or 6d8215301 (the last one SCOUT-W7 has played, YES), for Matt's page tonight.
+**In paint too:** ART-W6's 4ffacfb83 and 7bcfe09aa are joined on this branch (their page is `--toy w95p`, stage 9-97; my 9-95 stays gray). A step that holds him has its foot when it is red too. Play it: `w95play.mjs <out> --toy w95p`. Not run on the paint: drawcheck, a phone. Seen: a thin upright seam in the lava, sideways, about every 507 px (told ART-W6).
+**Next step:** the lead reads `reference/design/v2/w9-5-plan.md` (five questions at its foot). Then lay the real 9-5 in gray on World 9's ground.
+
+## Where things are
+- The sketch, all numbers, what I don't trust: `reference/qa-reports/ENG-W5H/9-5/REPORT.md`. Build: `python3 tools/testlink/build.py --toy w95`. Play it by touch: `node tools/testlink/w95play.mjs <out> --thumb good|late|child|never [--easy] [--only upright|sideways] [--shots]`; two at a time at most, more starve the browser. All thumbs take about 7 minutes.
+- Rule `src/game/flipStep.ts`, piece `src/game/pieces/flipPiece.ts`, walls `src/game/direct/lavaHarness.ts`, proofs `src/game/flipStep.test.ts`.
+- Tools: `tools/engine/flipwall.mjs` (SCOUT-W7's, one boulder), `flipwall2.mjs` (two), `flipkids.ts` (model hands).
+- Engine, small: `FocusBox.close` and `band` (bossCamera.ts, engine.ts, stagePiece.types.ts, cameraFollow.ts). Nobody else asks for them.
+
+## Open
+- Not seen by SCOUT-W7: wall 5's two steps with a foot (3b4a96d06). Not played by them: sideways, Easy.
+- ART-W6 paints the six walls; told on 12-25 what moved up to 3b4a96d06, the foot too. Asked of them: a pose for the head shake.
+- SCOUT-W7 would bring the stone after the 2nd miss; the lead ruled the 3rd and 5th. Counted: REPORT.md.
+
+## Worth knowing
+- One play of a model hand is luck: compare settings over thousands (flipkids' way), never by one run on the page.
+- Any change to a wall or a time goes through the test's search first: from every coloring, stuck 0.
+- World 5's part of this lane is closed; its reports stand in `reference/qa-reports/ENG-W5H/`.
