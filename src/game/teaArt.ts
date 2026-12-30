@@ -79,13 +79,19 @@ export function drawQueen(c: C, x: number, y: number, looks: { x: number; y: num
   for (const m of [-1, 1]) { leg('legA', m, 46, -24, -0.24 - droop + w(2 + m)); leg('legB', m, 38, -6, -0.35 - droop * 0.6 + w(4 + m)); }
   c.save(); c.translate(x, y - 46); part(c, 'dome', 1, breath); c.restore();
   for (const [ax, ay] of arms) { const m = ax < x ? -1 : 1, sx = x + m * 42, sy = y - 20, dx = -Math.abs(ax + m * 4 - sx), dy = ay - 2 - sy, l = Math.hypot(dx, dy); c.save(); c.translate(sx, sy); if (m > 0) c.scale(-1, 1); c.rotate(Math.atan2(dy, dx)); c.scale(l / SPAN, 0.95); c.rotate(-LIES); part(c, 'legA'); c.restore(); }
-  // (round her neck, close under her chin: it hung there like a hoop, with the room showing between it and her, ART-W6 12-30)
-  c.save(); c.translate(x, y + 7); part(c, 'collar', 0.72, 0.68); if (glow > 0.01) { c.lineCap = 'round'; for (const [w, q] of [[13, 0.12], [7, 0.2], [2, 0.5]] as const) { c.strokeStyle = `rgba(176,34,28,${(q * glow).toFixed(3)})`; c.lineWidth = w; c.beginPath(); c.ellipse(0, 0, 50, 35.5, 0, 0.1 * Math.PI, 0.9 * Math.PI); c.stroke(); } } c.restore();
+  // (her throat under her chin, and round it the General's iron: one band for all who wear it, painted in reference/art/w5-queen/coat.py; the red stone in front lives, as the cat's: lightCatArt.ts)
+  c.save(); c.translate(x, y); part(c, 'collar'); c.translate(0, 49.5); ruby(c, 24, 0.75 * glow); c.fillStyle = `rgb(${Math.round(70 + 185 * glow)},${Math.round(62 + 42 * glow)},${Math.round(78 + 4 * glow)})`; c.strokeStyle = INK; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, -6.5); c.lineTo(4.6, 0); c.lineTo(0, 6.5); c.lineTo(-4.6, 0); c.closePath(); c.fill(); c.stroke(); c.restore();
   c.save(); c.translate(x, y); part(c, 'head'); c.scale(K, K); face(c, f, Math.max(-1, Math.min(1, (looks.x - x) / 150)), Math.max(-1, Math.min(1, (looks.y - y) / 110)), t); c.restore();
 }
 /** her hand behind what it holds */
 export const drawHand = (c: C, x: number, y: number, m: number) => put(c, 'hand', x - m * 7, y - 9, m, 0.95, m * 1.5);
 export function thread(c: C, x: number, y0: number, y1: number) { c.strokeStyle = 'rgba(250,246,255,.9)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1); c.stroke(); }
+/** the red light round the stone on her collar, painted once */
+let RUBY: HTMLCanvasElement | null = null;
+function ruby(c: C, r: number, a: number) {
+  if (typeof document === 'undefined' || a <= 0.01) return; if (!RUBY) { RUBY = document.createElement('canvas'); RUBY.width = RUBY.height = 64; const q = RUBY.getContext('2d'); if (!q) return; const g = q.createRadialGradient(32, 32, 1, 32, 32, 32); g.addColorStop(0, 'rgba(255,72,56,1)'); g.addColorStop(0.3, 'rgba(255,72,56,.52)'); g.addColorStop(0.65, 'rgba(255,72,56,.14)'); g.addColorStop(1, 'rgba(255,72,56,0)'); q.fillStyle = g; q.fillRect(0, 0, 64, 64); }
+  const was = c.globalAlpha; c.globalAlpha = was * Math.min(1, a); c.drawImage(RUBY, -r, -r, 2 * r, 2 * r); c.globalAlpha = was;
+}
 /** a soft shadow, painted once and then only laid down (PERFORMANCE-RULES §8) */
 let SHADE: HTMLCanvasElement | null = null;
 export function shade(c: C, x: number, y: number, r: number, a: number, flat = 0.75) {

@@ -1,6 +1,8 @@
 """THE QUEEN OF 5-10, carved from her own calm pictures (queen-collar-off.webp: the lace on her head, her fur, her hand), $0 (ENG-W89; the road is ENG-W6HERD's cat, w3-cat/cat.py).
 Her head is one half, mirrored, so she faces us; her old eyes and mouth are taken out and painted anew for each feeling (teaHarness.ts Face)."""
 import os,sys; import numpy as np,cv2; from PIL import Image
+from scipy import ndimage as nd
+from coat import coat,along,lace
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../'); SHEET=Image.open(R+'src/assets/w6to10/gemini/queen-collar-off.webp').convert('RGBA')
 AT={'stand':(0,0,235,125),'look-back':(1140,0,220,151),'wave':(474,0,220,150)}
 def cut(n): x,y,w,h=AT[n]; return np.asarray(SHEET.crop((x,y,x+w,y+h))).astype(np.float32)
@@ -30,7 +32,11 @@ def head():
     h=a[:64,HX:HX+40]; h=np.concatenate([h[:,::-1],h],1); b=big(light(h)); y,x=np.mgrid[0:b.shape[0],0:b.shape[1]].astype(np.float32)/U; e=(1-np.hypot((x-40)/37.2,(y-33.5)/27.6))*27.6; m=np.clip(e*U*.5+.5,0,1); m=np.where(y<24,1,m)[...,None]; b=b*m
     shade=1-.34*np.clip((y-48)/14,0,1)*np.clip(1-e/9,0,1); b[...,:3]*=shade[...,None]
     n=np.clip((y-18)/5,0,1); return edge(b,trim=.9,ink=1.15,soft=3,only=np.maximum(n,.55)) # (its middle: 40)
-HEAD=head(); HW,HH=80,64
+CLOTH=np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../src/assets/w5tree/w5-tabletop.webp')).convert('RGBA')).astype(np.float32)
+def dressed():
+    b=head(); y=np.mgrid[0:b.shape[0],0:b.shape[1]][0]/U; pale=np.clip((b[...,:3].min(-1)-105)/30,0,1)*(y<27); pale=np.maximum(cv2.dilate(pale.astype(np.float32),np.ones((25,25))),(y<23)*1.)
+    b=coat(b,lambda x,y:((x-40)*1.0,(y-20)*.9+6),long=5.0,seed=3,skip=pale,blur=2.2,ink=1.0,wide=.44,calm=lambda x,y:.62); return lace(b,CLOTH)
+HEAD=dressed(); HW,HH=80,64
 def over(b,rgb,m): m=np.clip(m,0,1)[...,None]; return np.dstack([np.array(rgb,np.float32)*m,m*255])+b*(1-m)
 def face(mood,look=(0,0)):
     """her face on her head. look: where to, -1 to 1 each way"""
@@ -81,11 +87,13 @@ def face(mood,look=(0,0)):
 def dome():
     """her back, seen from the front: one half and its mirror"""
     a=cut('stand'); a[...,3]*=poly(a.shape,[(30,46),(28,24),(42,6),(64,-2),(88,-2),(88,60),(60,60)])/255.; h=a[:50,30:80]; h[36:,:,:3]=h[35:36,:,:3]*.9; h[36:,8:,3]=255; h=np.concatenate([h,h[:,::-1]],1); b=big(light(h,1.22)); y,x=np.mgrid[0:b.shape[0],0:b.shape[1]].astype(np.float32)/U; e=(1-np.hypot((x-50)/45,(y-25)/27))*27; b=b*np.where(y<24,1,np.clip(e*U*.5+.5,0,1))[...,None]; b[...,:3]*=(1-.3*np.clip((y-24)/14,0,1))[...,None]; return edge(b,trim=.8,ink=1,soft=2)
-ABD=dome()
-LEG_A=piece('stand',[(66,38),(66,50),(43,63),(35,74),(30,92),(24,101),(12,109),(-2,108),(-2,98),(13,91),(17,70),(27,55),(45,43)])
-LEG_B=piece('stand',[(100,36),(97,47),(85,61),(77,73),(75,99),(67,114),(56,121),(48,117),(57,96),(57,76),(63,61),(73,44),(86,34)])
-LEG_C=piece('wave',[(100,66),(106,60),(118,61),(123,72),(124,100),(125,122),(128,142),(124,152),(113,152),(108,140),(108,122),(104,98)])
-ARM=piece('wave',[(172,65),(166,64),(164,58),(168,47),(184,33),(183,8),(188,3),(206,-2),(220,2),(220,24),(208,31),(196,42),(182,55)])
+def tidy(b): # (threads of the old cut, thinner than a hair of hers)
+    m=nd.binary_opening(np.pad(b[...,3]>127,30),np.hypot(*np.mgrid[-9:10,-9:10])<=9)[30:-30,30:-30]; return b*np.clip(cv2.GaussianBlur(nd.binary_dilation(m,iterations=3).astype(np.float32),(0,0),1.5),0,1)[...,None]
+ABD=coat(tidy(dome()),lambda x,y:((x-50)*1.1,(y-44)),long=6.6,wide=.5,seed=5,blur=2.0)
+LEG_A=coat(piece('stand',[(66,38),(66,50),(43,63),(35,74),(30,92),(24,101),(12,109),(-2,108),(-2,98),(13,91),(17,70),(27,55),(45,43)]),along([(66,44),(43,56),(30,70),(22,92),(10,103),(-4,105)]),long=4.8,wide=.46,seed=7,blur=1.2)
+LEG_B=coat(piece('stand',[(100,36),(97,47),(85,61),(77,73),(75,99),(67,114),(56,121),(48,117),(57,96),(57,76),(63,61),(73,44),(86,34)]),along([(94,38),(78,55),(66,72),(65,98),(53,120)]),long=4.8,wide=.46,seed=8,blur=1.2)
+LEG_C=coat(piece('wave',[(100,66),(106,60),(118,61),(123,72),(124,100),(125,122),(128,142),(124,152),(113,152),(108,140),(108,122),(104,98)]),along([(110,60),(113,98),(118,150)]),long=4.8,wide=.46,seed=9,blur=1.2)
+ARM=coat(piece('wave',[(172,65),(166,64),(164,58),(168,47),(184,33),(183,8),(188,3),(206,-2),(220,2),(220,24),(208,31),(196,42),(182,55)]),along([(168,64),(176,46),(194,28),(204,0)]),long=4.4,wide=.46,seed=10,blur=1.2)
 class Page:
     """a picture, Z dots a unit"""
     def __init__(s,w,h,Z=3,back=None): s.Z,s.w,s.h=Z,w,h; s.a=np.zeros((h*Z,w*Z,4),np.float32) if back is None else back
