@@ -131,7 +131,7 @@ test('he stands still on every storey: a breath, and he is at the last knot agai
   for (const [way, at] of [['turn', S98.turn], ['hop', S98.hop], ['cords', S98.cords], ['row', S98.row], ['throw', S98.throw], ['shaft', S98.shaft], ['slide', S98.slide], ['round', S98.round], ['under', S98.under], ['stair', S98.stair], ['run', S98.run], ['all', S98.all]] as const) {
     const { r, q } = open(way, 'normal'), K = { ...q.it.home }, hearts = heartsOf(r);
     assert.equal(K.floor, at);
-    for (let k = 0; k < 9; k++) r.frame({ [way === 'all' || way === 'run' || way === 'shaft' || way === 'round' /* (at their right the way he came up by lies open) */ ? 'left' : 'right']: true });
+    for (let k = 0; k < 9; k++) r.frame({ [way === 'all' || way === 'shaft' || way === 'round' /* (at their right the way he came up by lies open) */ || way === 'stair' || way === 'throw' /* (... and here its first bud hangs, or a step stands) */ ? 'left' : 'right']: true });
     let n = 0;
     for (; n < 90 && !q.it.count.zings; n++) r.frame({});
     // (beside a knot that teaches him it is out in time too, and sits before him: it does him nothing till he runs into it)
@@ -424,16 +424,25 @@ test('HE STANDS ON A SEESAW, IT COMES DOWN ON THE OTHER END: up he goes, higher 
 });
 
 test('AN OPEN FLOWER SHELTERS HIM, for two and a half seconds: he stands on it, and leaps from it, and what follows him does him nothing; if he stays, or stands beside it, it has him', () => {
-  const lie = (x: number, y: number, lit: boolean, hop: boolean, secs = 2) => { const { r, q } = open('stair', 'normal'), low = q.row.lanterns[by('low')[0]]; for (let k = 0; k < 40; k++) r.frame({ right: true }); for (let k = 0; k < 90 && !q.it.it; k++) r.frame({}); for (let k = 0; k < 20; k++) r.frame({}); const z0 = q.it.count.zings;
+  const lie = (x: number, y: number, lit: boolean, hop: boolean, secs = 2) => { const { r, q } = open('stair', 'normal'), low = q.row.lanterns[by('low')[0]]; for (let k = 0; k < 40; k++) r.frame({ right: true }); for (let k = 0; k < 90 && !q.it.it; k++) r.frame({}); for (let k = 0; k < 5; k++) r.frame({}); const z0 = q.it.count.zings;
     if (lit) { q.it.lit[by('low')[0]] = 6; for (let k = 0; k < 2; k++) { q.it.lit[by('low')[0]] = 6; r.frame({}); } }
     r.stand(low.x + x, low.y + y); for (let k = 0; k < 30 * secs && q.it.count.zings === z0; k++) { if (lit) q.it.lit[by('low')[0]] = 6; r.frame(hop && k === 45 ? { press: true, jump: true } : hop && k > 45 ? { jump: true } : {}); } return q.it.count.zings - z0; };
-  assert.equal(lie(0, 0, true, false), 0, 'on it'); assert.equal(lie(0, 0, true, true), 0, 'and as he leaps'); assert.equal(lie(-90, 96, true, false), 1, 'beside it, on the floor'); assert.equal(lie(0, 0, true, false, 8), 1, 'it is no place to stay');
+  assert.equal(lie(0, 0, true, false), 0, 'on it'); assert.equal(lie(0, 0, true, true), 0, 'and as he leaps'); assert.equal(lie(70, 96, true, false), 1, 'beside it, on the floor'); assert.equal(lie(0, 0, true, false, 8), 1, 'it is no place to stay');
 });
 
 test('A GATE BEHIND HIM asks nothing of him: he is through it and at the next knot, stands beside it, shut, and it does not call the lanterns below', () => {
   const { r, q } = open('all', 'normal'), g = q.row.gates[11]; r.stand(g.x - 28, g.floor);
   for (let k = 0; k < 30 * 8; k++) { if (k % 15 === 0) q.it.back(); r.frame({}); }
   assert.equal(q.told.filter((e) => e.what === 'asks').length, 0);
+});
+
+test('UP THROUGH AN OPEN FLOWER its petals are between him and what stands on them: he hops up from under it, lands on it, and nothing has him (the lead, 12-30: a late hand was caught so 24 times on end)', () => {
+  const up = () => { const { r, q } = open('stair', 'normal'), n = by('low')[0], low = q.row.lanterns[n]; for (let k = 0; k < 40; k++) r.frame({ right: true }); for (let k = 0; k < 90 && !q.it.it; k++) r.frame({}); for (let k = 0; k < 5; k++) r.frame({});
+    const own = q.it.step.bind(q.it); r.stand(low.x, S98.stair); const z0 = q.it.count.zings; let on = false;
+    // (it stands on the flower the whole time, as it does where he has stood on it)
+    q.it.step = (dt, him) => { q.it.lit[n] = 6; const w = q.it as unknown as { path: { at(t: number): object | null } }, was = w.path.at.bind(w.path); w.path.at = (t) => ({ ...was(t), x: low.x, y: low.y, air: false }); const out = own(dt, him); w.path.at = was; return out; };
+    for (let k = 0; k < 75 && q.it.count.zings === z0 && !on; k++) { r.frame({ jump: k > 1 && k < 40, press: k === 2 || k === 12 }); on = r.p.grounded && Math.abs(r.p.y - low.y) < 4; } return { zings: q.it.count.zings - z0, on }; };
+  assert.deepEqual(up(), { zings: 0, on: true });
 });
 
 test('THE BUDS: shut, there is no way up; open, there is', () => {

@@ -4,10 +4,11 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LEVEL_98, level98, route98, S98, TOP } from './direct/level98.ts';
+import { KNOT_CLEAR, LEVEL_98, level98, route98, S98, TOP } from './direct/level98.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { setDifficulty } from './difficulty.ts';
+import { PER_SCREEN } from './petals.ts';
 import { RealPlay } from './realPlay.ts';
 import { CLIMB_CLEAR } from './vineTop.ts';
 import { DOES_SAYS, HOLD_SAYS, KNOT_SAYS, type BehindHimPiece } from './pieces/behindHimPiece.ts';
@@ -47,4 +48,16 @@ test('nobody says a word in it but his own three: one in its first room, one in 
 
 test('IN ITS PAINT it wears nothing of the gray look: the flat drawing under it is gone, in the game and on the toy page', () => {
   for (const s of ['normal', 'easy'] as const) { assert.equal(LEVEL_98.layouts[0][s].gray, undefined); assert.ok(level98(s).gray, 'the gray one is gray'); }
+});
+
+test('no knot lies by the hole a vine comes up through, nor by its floor\'s end: put back to it, a late finger does not drop him a storey (the lead, 12-30)', () => {
+  const b = LEVEL_98.layouts[0].normal.beats[0]; for (const k of b.behind!.knots) { const on = b.floors!.filter((f) => Math.abs(f.y - k.floor) < 1 && k.x > f.x0 && k.x < f.x1); assert.equal(on.length > 0, true, `a floor under the knot at ${k.floor}`);
+    // (a floor's end with a step or a wall on it is none he runs off)
+    for (const f of on) for (const x of [f.x0, f.x1]) if (x > S98.x0 + 2 && x < S98.x0 + 498 && !b.floors!.some((g) => g !== f && g.x0 <= x + 1 && g.x1 >= x - 1 && g.y <= k.floor && g.y + (g.thin ?? 400) >= k.floor - 1)) assert.ok(Math.abs(k.x - x) >= KNOT_CLEAR, `the knot at ${k.x - S98.x0}, storey ${k.floor}: ${Math.abs(k.x - x)} px from the edge at ${x - S98.x0}`); }
+});
+
+test('the tallest phone shows seven of its storeys at once: at most six petals there too (the lead, 12-30: it showed ten)', () => {
+  for (const s of ['normal', 'easy'] as const) { const P = LEVEL_98.layouts[0][s].beats[0].petals!.flatMap((q) => Array.from({ length: q.n }, (_, i) => ({ x: q.x + i * (q.apart ?? 170), y: q.floor }))).filter((q) => q.x > S98.x0 - 60);
+    // (390 by 844 shows 1212 px of it, 360 by 800 and 412 by 915 1245)
+    for (const q of P) { const n = P.filter((z) => z.y >= q.y && z.y < q.y + 1245).length; assert.ok(n <= PER_SCREEN, `${s}: ${n} petals from ${q.y} down`); } assert.ok(P.length >= 20, `${P.length} of them`); }
 });
