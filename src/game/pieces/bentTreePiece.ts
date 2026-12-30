@@ -629,6 +629,10 @@ export class BentTreePiece implements StagePiece {
     return mid && { ...mid, k: r.old ? Math.min(mid.k, OLD.gives + OLD.adds * 0.94) : r.breath ? Math.min(mid.k, 0.94 + BREATH.adds) : Math.min(mid.k, 1) };
   }
   ends() { return this.state === 'done'; }
+  /** the look back over the day is his alone: the flag's CHECKPOINT! waits till the view is back, and is dropped if he has flown on by then */
+  hasTheWord() { return this.state === 'cough' || this.far_ > 0.02 || (!!this.at?.day && this.state === 'on' && this.gaze < GAZE.s); }
+  /** the game's general words are not true here ("Fall, and you start again here": a fall costs one throw): what is said in it are its own (ownWords.ts, ENG-W6MUD; the lead, 12-30) */
+  readonly ownWords = true;
   respawn(host: PieceHost) { if (this.state !== 'off') this.shut(host); }
 
   /** the tree; `wind`: the breath on it: its leaves stream the way it goes, and past the thumb's own bend the trunk strains */
