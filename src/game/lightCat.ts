@@ -20,6 +20,7 @@ export const CAT = {
   /** the throw: across, up, and what pulls it down (px/s, px/s²); from his hands so high (px); and how it runs out */
   throw: { vx: 440, vy: 540, g: 1500, from: 48, bounce: 0.34, keeps: 0.5, rolls: 700, home: 0.75 },
   /** while he runs with the light, the cat's patience runs out only so fast */ onHisWay: 0.35,
+  /** no sleeping mushroom so near him (px: none in the picture, upright) for so long (s): Dot says which way; in round three he washed so often, and nobody threw: she says that one may */ far: { sees: 230, secs: 9, washes: 2 },
   /** so near his landing is on Pokey (px) */ lands: 78, /** so near he takes the light up again (px) */ takes: 26,
   /** a mushroom: half its cap, half its stem, and so near its middle he stands under it (px) */ cap: { half: 78, stem: 14, under: 55 },
   /** round one, pounce by pounce: too proud for it, for so long (s). Never the same wait twice */ aloof: [0, 3, 0, 1.8, 1] as readonly number[],
@@ -98,7 +99,7 @@ export class CatHall {
   private find(p: GuardHim, d: 1 | -1, up: number): { i: number; far: number; vy: number } | null {
     const T = CAT.throw, x = p.x + d * 18; let best = Infinity, got: { i: number; far: number; vy: number } | null = null;
     // (a little of the aiming is done for him; more on Easy; and after two that went beside the same one, nearly all of it. The tall one, after two that never got up there: this one does, from the ground too)
-    this.R.caps.forEach((c, i) => { const vy = this.tries[i] >= 2 ? Math.max(T.vy, Math.sqrt(2 * T.g * Math.max(0, c.high + 30 - T.from - up))) : T.vy, far = CatHall.reach(c.high, up, vy); if (!this.wants(i) || (c.x - p.x) * d < -CAT.cap.half || Number.isNaN(far)) return; const off = Math.abs(c.x - x - d * far); if (off < CAT.cap.half + this.aims(i) && off < best) { best = off; got = { i, far, vy }; } });
+    this.R.caps.forEach((c, i) => { const vy = this.tries[i] >= 2 ? Math.max(T.vy, Math.sqrt(2 * T.g * Math.max(0, c.high + 30 - T.from - up))) : T.vy, far = CatHall.reach(c.high, up, vy); if (!this.wants(i) || (c.x - p.x) * d < -CAT.cap.half || Number.isNaN(far)) return; /* (his own table, from right under it or anywhere nearer than a throw goes: it is not a matter of where. It flew past to the wall, and Dot said to throw; DIRECT-62, 12-30) */ const off = this.round === 2 && Math.abs(c.x - p.x) < far ? 0 : Math.abs(c.x - x - d * far); if (off < CAT.cap.half + this.aims(i) && off < best) { best = off; got = { i, far, vy }; } });
     return got;
   }
   throws(p: GuardHim) {
@@ -236,8 +237,16 @@ export class CatRound implements GuardRound {
   turn(): 1 | -1 | null { const d = this.H.turns; this.H.turns = null; return d; }
   tap() { this.asked = true; this.H.tapped = true; }
   given() { this.H.gives(); }
+  /** round two, s since one more was lit, with no sleeping one near him: which way the next is. And round three: so often he washed, and nobody threw */
+  private lost = 0; private idles = 0; private shut = false; private had = 0;
+  private hints(dt: number, him: GuardHim, tell: GuardTell) {
+    const H = this.H; if (this.i === 1) {
+      let near = Infinity, side = 0, lit = 0; H.R.caps.forEach((c, k) => { if (H.lit[k]) lit++; if (H.wants(k) && Math.abs(c.x - him.x) < near) { near = Math.abs(c.x - him.x); side = Math.sign(c.x - him.x); } });
+      if (lit !== this.had) { this.had = lit; this.lost = 0; } this.lost = near < CAT.far.sees || !side ? 0 : this.lost + dt; if (this.lost > CAT.far.secs) { this.lost = 0; tell.cue(side < 0 ? 'left' : 'right'); }
+    } else if (this.i === 2) { const now = H.gone && H.bead.mode === 'held'; if (this.shut && !now) { if (H.bead.mode === 'held') this.idles++; else this.idles = 0; if (this.idles >= CAT.far.washes) { this.idles = 0; tell.help(); } } this.shut = now; }
+  }
   private enters() { if (this.begun) return; this.begun = true; this.H.sets(this.i, this.i > 0 && this.H.pounces === 0 && !this.H.lit[0]); }
-  step(dt: number, him: GuardHim, tell: GuardTell) { this.enters(); this.played = true; if (this.asked) { this.asked = false; this.H.throws(him); } this.H.step(dt, him, tell); }
+  step(dt: number, him: GuardHim, tell: GuardTell) { this.enters(); this.played = true; if (this.asked) { this.asked = false; this.H.throws(him); } this.H.step(dt, him, tell); this.hints(dt, him, tell); }
   /** he has the light in his mouth, or it is on its way home: no other round begins in that */
   get goesOn() { const b = this.H.bead.mode; return this.H.mode === 'leaps' || b === 'under' || b === 'mouth' || b === 'home' || b === 'last'; }
   rests(dt: number, him: GuardHim) { this.enters(); this.H.won = this.played; this.asked = false; this.H.step(dt, him, null); }

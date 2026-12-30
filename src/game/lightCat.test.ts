@@ -130,3 +130,25 @@ test('a window glows only for a mushroom that will count', () => { const t = toy
 test('HIS COLLAR STAYS ON: its light burns in the fight, goes out as he is himself again, and is back, faintly, in the last picture (the lead, 12-30)', () => {
   const at = (mode: 'sits' | 'flat', t: number) => collarLight({ mode, t }); assert.equal(at('sits', 3), 1); assert.equal(at('flat', CAT.pat), 1); assert.equal(at('flat', CAT.pat + 2), 0); const last = at('flat', CAT_ROW.end.lasts); assert.ok(last > 0.2 && last < 0.5, `${last}`);
 });
+
+// ── DIRECT-62's third play and the lead, 12-30 ──
+const said = (t: ReturnType<typeof toy>, cue: string) => (t.q as unknown as { log: Array<{ e: { what: string; word?: { cue?: string; when?: string; text: string } } }> }).log.filter((l) => l.e.what === 'word' && (l.e.word!.cue === cue || l.e.word!.when === cue)).map((l) => l.e.word!.text);
+test('HIS TABLE CATCHES IT from wherever he throws before it, from right under it too: it never flies past to the wall', () => {
+  const R = CAT_HALL, g = R.caps[R.caps.length - 1].x;
+  for (const x of [g - 420, g - 300, g - 200, g - 120, g - 60, g - 10, g + 40]) { const t = toy('normal', 2); holds(t, x, 1); Object.assign(t.H, { mode: 'washes', t: 0, x: R.guards }); while (!t.H.gone) t.run(1 / 30); t.sim.frame({ punch: true }); for (let i = 0; i < 90 && t.H.bead.on === null; i++) t.run(1 / 30); assert.equal(t.H.bead.on, R.caps.length - 1, `from ${x - g} px beside it: ${JSON.stringify(t.H.bead)} ${t.H.mode}`); }
+});
+test('Dot in round two says which: a purple one; and where there is none in the picture, on which side, in eight words at the most', () => {
+  for (const w of CAT_ROW.words) if (w.who === 'Dot') assert.ok(w.text.split(' ').length <= 8, w.text);
+  assert.match(CAT_ROW.words.find((w) => w.when === 'help' && w.round === 1)!.text, /purple/);
+  for (const [lit, x, cue] of [[[true, true, true, false, false, false], 250, 'right'], [[false, false, true, true, true, false], 1300, 'left']] as const) {
+    const t = toy('normal', 1); t.H.lit = [...lit]; for (let i = 0; i < 30 * 30 && !said(t, cue).length; i++) { Object.assign(t.sim.p, { x }); t.H.held = 0; t.run(1 / 30); } assert.equal(said(t, cue).length, 1, cue); assert.equal(said(t, cue === 'left' ? 'right' : 'left').length, 0);
+  }
+  // (one stands beside him: nothing of a side is said)
+  const t = toy('normal', 1); for (let i = 0; i < 30 * 25; i++) { Object.assign(t.sim.p, { x: 470 }); t.H.held = 0; t.run(1 / 30); } assert.equal(said(t, 'left').length + said(t, 'right').length, 0);
+});
+test('who stands before his paws in round three and does nothing: after his second wash Dot says what may be done, well before half a minute', () => {
+  const t = toy('normal', 2); t.run(1); Object.assign(t.sim.p, { x: CAT_HALL.guards - 110 }); let at = 0; for (let i = 0; i < 30 * 30 && !at; i++) { t.run(1 / 30); if (said(t, 'help').length) at = i / 30; } assert.ok(at > 4 && at < 20, `${at}`);
+});
+test('HE FALLS ASLEEP IN THE PICTURE, all of him and what he pats, upright and sideways, wherever it was thrown from', () => {
+  for (const v of [{ w: 523, h: 1130 }, { w: 1100, h: 508 }]) for (const x of [700, 1100, 1300, 1500, 1700]) { const t = toy('normal', 2); holds(t, x, 1); t.H.lit = t.H.lit.map(() => true); Object.assign(t.H, { spots: 3, mode: 'flat', t: 4, x: 1460, d: -1, h: 0 }); const b = CAT_CAST.look!(t.q.g, t.sim.p, v)!; assert.ok(b.x0 <= 1460 - 230 && b.x1 >= 1460 + 150 && b.x1 - b.x0 <= Math.max(523, 900), `${v.w} ${x}: ${b.x0} to ${b.x1}`); if (v.w === 523) assert.ok(b.x1 - b.x0 <= 523); }
+});

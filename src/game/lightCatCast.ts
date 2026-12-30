@@ -21,6 +21,8 @@ export const CAT_CAST: GuardianCast = {
     // (round three opens on the two of them, him and the one he guards; with Pokey, if he is near enough)
     const opens = g.i === 2 && !H.spots && !H.bats && H.bead.mode !== 'flies' && (g.part === 'opens' || (g.part === 'plays' && g.t < 1.7)), great = H.R.caps[H.last].x + 105;
     if (opens) { const x0 = Math.min(H.x - 60, ...(great - p.x + 40 <= most ? [p.x - 40] : [])); return { x0, x1: great, y0: H.R.floor - (up ? 330 : 190), y1: H.R.floor + (up ? 50 : 10), wide: up ? 1.39 : 1.52, foot: 0.74, rate: 2.5, near: true }; }
+    // (he has it, and drops off: he is the picture, all of him and what he pats, wherever it was thrown from; Pokey too, if he is near enough. DIRECT-62, 12-30)
+    if (H.mode === 'flat' || (H.done && (g.part === 'end' || g.part === 'over'))) { let x0 = H.x - 235, x1 = H.x + 165; if (p.x < x0 && x1 - p.x + 40 <= most) x0 = p.x - 40; if (p.x > x1 && p.x + 40 - x0 <= most) x1 = p.x + 40; return { x0: Math.max(H.R.x0, x0), x1: Math.min(H.R.x1, x1), y0: H.R.floor - (up ? 330 : H.h + 170), y1: H.R.floor + (up ? 50 : 10), wide: up ? 1.39 : 1.52, foot: 0.74, rate: 2.5, near: true }; }
     // (his face before the rest of him: under his paw there is nothing, and that has to be seen)
     if (H.mode === 'leaps' || H.mode === 'wiggles' || H.mode === 'aloof') add(H.to - 30, H.to + 30 + 50 * H.d); if (b.mode !== 'under' && b.h > -50) add(b.x - 24, b.x + 24); add(Math.min(H.x, head), Math.max(H.x, head)); add(Math.min(H.x - 110 * H.d, head), Math.max(H.x - 110 * H.d, head));
     const high = Math.max(...H.R.caps.map((c, k) => (H.wants(k) && Math.abs(c.x - p.x) < 520 ? c.high + 36 : 0)), H.h + 100, 170);
