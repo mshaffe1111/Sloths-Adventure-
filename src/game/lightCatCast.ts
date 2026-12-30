@@ -60,7 +60,7 @@ export const CAT_CAST: GuardianCast = {
       return acts(clear(d) ? { punch: true } : { goes: -d as 1 | -1 }); }
     const k = i === 2 ? H.last : ([1, 2, 0, 3, 4].find((q) => !H.lit[q]) ?? 0), high = R.caps[k].high, tall = high > 140, reach = CatHall.reach(high, tall ? 95 : 0) + 18, cap = R.caps[k].x, right = i === 2 || cap - reach > R.x0 + 30, x = right ? cap - reach : cap + reach, d = right ? 1 : -1;
     // (whichever side of it he is, looking at it and as far as a throw goes: he throws. He walked to and fro for one spot, 12-30)
-    if (!tall && i === 1 && !busy) { const gap = cap - h.x, off = Math.abs(gap), wide = CAT.cap.half + H.aims(k) - 30; if (Math.sign(gap) === h.facing && off < reach + wide && (H.tries[k] > 0 || off > reach - wide)) return { punch: true }; }
+    if (!tall && i === 1 && !busy) { const gap = cap - h.x, off = Math.abs(gap), wide = CAT.cap.half + H.aims(k) - 30; if (Math.sign(gap) === h.facing && off < reach + wide && (H.tries[k] > 0 || off > reach - wide || /* (he does not look for the very spot for ever: a slow hand ran past it to and fro, the light in his hands, 45 s long, and that is what the cat leapt at) */ H.held > 1.4)) return { punch: true }; }
     if (Math.abs(x - h.x) > (Math.abs(h.vx) > 30 && h.facing !== d ? 40 : CAT.cap.half + H.aims(k) - 25)) return { goes: x > h.x ? 1 : -1 }; if (h.facing !== d) return { goes: /* (room to turn round in) */ i === 2 && h.x > x - 60 ? -1 : d }; if (busy || (i === 2 && !H.gone)) return {}; if (tall) return h.grounded ? { jump: true } : { punch: true }; return { punch: true };
   },
 };
