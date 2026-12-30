@@ -102,15 +102,19 @@ function neck(ctx: CanvasRenderingContext2D, raw: Array<[number, number]>, cap: 
       const [bx, by] = pts[i];
       const len = Math.hypot(bx - ax, by - ay);
       if (len < 0.01) continue;
+      const [cx, cy] = pts[Math.min(pts.length - 1, i + 1)];
+      const way = Math.atan2(by - ay, bx - ax);
+      const turn = i + 1 < pts.length ? Math.abs(Math.atan2(Math.sin(Math.atan2(cy - by, cx - bx) - way), Math.cos(Math.atan2(cy - by, cx - bx) - way))) : 0;
+      const over = 2 + Math.min(1, turn) * th * 0.5;
       ctx.save();
       ctx.translate(ax, ay);
-      ctx.rotate(Math.atan2(by - ay, bx - ax));
+      ctx.rotate(way);
       let done = 0;
       while (done < len - 0.001) {
         const at = (u + done) % tileLen;
         const part = Math.min(len - done, tileLen - at);
-        // (a hair of overlap into the next slice, so the outside of a bend shows no gap)
-        ctx.drawImage(im, at / k, 0, part / k, im.naturalHeight, done, -th / 2, part + 2, th);
+        // (overlap into the next slice, as much as the bend opens on its outside, so that it shows no gap)
+        ctx.drawImage(im, at / k, 0, part / k, im.naturalHeight, done, -th / 2, part + over, th);
         done += part;
       }
       ctx.restore();
@@ -196,7 +200,7 @@ const STILL_K = (VENOM_FRAMES.idle.w * 0.95) / (VENOM2_FRAMES.coil_calm.w * K);
 
 function stillSpine(coil: CoilPose, head: HeadPose): { pts: Array<[number, number]>; jx: number; jy: number } {
   const c = coilCut(coil);
-  const jx = coil === 'slump' ? c.x + 40 : c.x + 10;
+  const jx = coil === 'slump' ? c.x + 44 : c.x + 10;
   const jy = coil === 'slump' ? c.y - 30 : -262;
   const f = VENOM2_FRAMES['head_' + head];
   const dx = f.dx ?? 0.35;
