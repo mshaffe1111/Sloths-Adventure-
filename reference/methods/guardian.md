@@ -31,6 +31,7 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 | Hook | Where | Whose | What for |
 |---|---|---|---|
 | `helpAgain`, `runs`, a push is no tap | row, cast, piece | ENG-W6HERD, W8-PITCH-2 | Dot's help again; every step AFTER the rule: `runs(host, g, dt)` |
+| `winds(g)` | cast | ENG-W6HERD | **every guardian of a level has to say it:** he only winds up, nothing he does can cost a heart yet. `guardianAll.test.ts` finds every level by its row and holds him to it |
 | `steps`, `tugs`, `unstruck` | cast | ENG-W6BASKET | every step BEFORE the rule: `steps(dt, host, g)`; a pull down (`PieceHost.tug`); a miss that throws nobody |
 | `hush`, `tapBegins`, `tapUndone` | tell, round | W8-PITCH-2 | end what is said; bite as the finger comes down |
 | `help`, `cue(name, now)`, `told`, round `seam`, `brief`, `scene`, `fists`, `swings`/`blow`/`ducks` | tell, row, round, cast, him | ENG-W5F | help now; a word this moment; is it said; a turn of its own length; a short one for who knows it; an end he plays; his fist is his |

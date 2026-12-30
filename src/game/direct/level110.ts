@@ -71,7 +71,7 @@ export const KNOT_CAST: GuardianCast = {
     if (e.what === 'round' && e.how === 'walks') sound.playWhoosh(); if (e.what === 'moment') (now(g) as ThroughHim).comes(e.name); else if (e.what === 'got') sound.playRoadStep(g.have > 1 ? 7 : 4);
   },
   /** (a heart goes only as he strikes: guardianAll.test.ts) */
-  winds: (g) => { const r = now(g), k = r instanceof ThroughHim ? r.part : (r as RoundHim | UpHim).K.mode; return !(k === 'strikes' || (r instanceof UpHim && r.part === 'there')); },
+  winds: (g) => { const r = now(g), k = r instanceof ThroughHim ? r.part : (r as RoundHim | UpHim).K.mode; return k === 'rears'; },
   /** who knows it (on the stump he finds his feet before he hops the other way): round and round by the stump; round once and up; still, and then through */
   knows(g, h): GuardDoes {
     if (g.part === 'walks') return { goes: 1 }; if (g.part !== 'plays') return {}; const r = g.round;
