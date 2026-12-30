@@ -59,13 +59,18 @@ under.alpha_composite(fill(s, smooth([(140, 224), (165, 221), (196, 225), (226, 
 under.alpha_composite(fill(s, smooth([(146, 221), (170, 220), (198, 224), (226, 229)]) + [(200, 230), (170, 227), (150, 228)], (122, 129, 141, 255)))
 for p in ([(150, 233), (158, 238), (168, 238)], [(176, 232), (186, 236), (196, 235)], [(204, 233), (212, 237), (222, 236)]): under.alpha_composite(stroke(s, p, 1.1))
 under.alpha_composite(body); body = under; body.alpha_composite(stroke(s, back, 2.6)); body.alpha_composite(stroke(s, [(106, 250), (109, 268), (116, 284), (126, 294), (140, 297.5)], 2.2))
-# THE COLLAR, as the cat of 3-10 has it: a band of iron round her neck, thorns on it, over the dark ruff (its stone is drawn in the game: it goes out, and it comes back). It is on her in the paint: it never falls
-A1, B1 = [(130, 219), (125, 236), (125, 256), (130, 277), (139, 299)], [(146, 216), (141, 236), (141, 256), (146, 277), (154, 299)]
-for x, y, u, v in [(133, 220, 131, 208), (143, 218, 144, 206), (142, 296, 141, 308), (151, 296, 154, 307)]: body.alpha_composite(fill(s, [(x - 3.4, y), (u, v), (x + 3.4, y)], (150, 154, 164, 255))); body.alpha_composite(stroke(s, [(x - 3.4, y), (u, v), (x + 3.4, y)], 1.7))
-band = smooth(A1) + smooth(B1)[::-1]; body.alpha_composite(fill(s, band, (92, 95, 106, 255))); body.alpha_composite(fill(s, smooth(A1) + smooth([(x + 6, y) for x, y in A1])[::-1], (132, 136, 148, 255))); body.alpha_composite(fill(s, [(x - 4.5, y) for x, y in smooth(B1)] + smooth(B1)[::-1], (66, 68, 80, 255)))
-for p in (A1, B1): body.alpha_composite(stroke(s, p, 2.6))
-body.alpha_composite(stroke(s, [(130, 219), (138, 215.5), (146, 216)], 2.4)); body.alpha_composite(stroke(s, [(139, 299), (147, 301), (154, 299)], 2.4))
-for x, y in [(135, 229), (133, 242), (138, 275), (144, 289)]: body.alpha_composite(layer(s, lambda d: (d.ellipse([(x - 2.9) * SS, (y - 2.9) * SS, (x + 2.9) * SS, (y + 2.9) * SS], fill=INK), d.ellipse([(x - 1.9) * SS, (y - 2) * SS, (x + 1.7) * SS, (y + 1.6) * SS], fill=(186, 190, 200, 255)))))
+# THE COLLAR: the General's one iron, the same for all who wear it (tools/art/iron/band.py, ART-W6): a closed grey band round her neck, round studs, no spike; it ends where she ends. Its stone is drawn in the game: it goes out, and it comes back. The band is on her in the paint: it never falls
+import sys; sys.path.insert(0, R + '/tools/art/iron')
+import numpy as np
+from band import band
+from scipy import ndimage as nd
+# (her throat before it, feathers as her head has them: it was one dark lump)
+throat = [(141, 219), (126, 226), (113, 238), (108, 252), (111, 268), (118, 283), (127, 291.5), (138, 295.5)]
+body.alpha_composite(fill(s, smooth(throat), (150, 155, 166, 255))); body.alpha_composite(fill(s, smooth([(111, 262), (117, 280), (128, 291), (146, 296)]) + [(146, 284), (130, 280), (120, 268)], (112, 118, 131, 255)))
+for p in ([(119, 262), (123, 268), (124, 275)], [(127, 272), (130, 279), (130, 286)], [(116, 246), (119, 252), (119, 258)], [(126, 254), (129, 260), (129, 267)]): body.alpha_composite(stroke(s, p, 1.3, (70, 76, 90, 255)))
+body.alpha_composite(stroke(s, throat, 2.4))
+a_ = np.asarray(body).astype(np.float32); skin = nd.distance_transform_edt(np.pad(a_[..., 3] > 128, 1))[1:-1, 1:-1]; b_, FRONT = band(a_, [(141, 208), (134.5, 226), (132.5, 246), (135, 268), (141.5, 287), (149, 304)], 14.5, K, within=np.clip(skin - 2.2, 0, 1)); body = Image.fromarray(b_.round().astype(np.uint8), 'RGBA')
+print('the front middle of the band, where the stone sits (frame px):', [round(v, 1) for v in FRONT])
 # her head, off the pull-up; its crest apart from it, so that it can lie down
 CREST = [(200, 160), (268, 160), (263, 207), (254, 208), (246, 210), (236, 210), (229, 212), (221, 216), (205, 216)]
 HD = [(216, 172), (262, 172), (263, 202), (310, 215), (310, 262), (262, 250), (246, 252), (234, 252), (229, 243), (229, 232), (224, 222), (229, 218), (220, 205)]

@@ -8,8 +8,8 @@ import { drawSheet } from './sheetBake.ts';
 export const EAGLE_SMALL_URL = new URL('../assets/w4-410/her-small.webp', import.meta.url).href;
 /** the sheet, and in it (px) each picture and the ground under the middle of her; `face`: her head, for the round window */
 export const EAGLE_SMALL = {
-  w: 2282, h: 465,
-  flies: { x: 0, y: 0, w: 799, h: 421, footX: 388, footY: 537 }, angry: { x: 829, y: 0, w: 770, h: 465, footX: 352, footY: 612 }, sits: { x: 1629, y: 0, w: 653, h: 191, footX: 335, footY: 184 },
+  w: 2352, h: 465,
+  flies: { x: 0, y: 0, w: 799, h: 421, footX: 388, footY: 537 }, angry: { x: 829, y: 0, w: 770, h: 465, footX: 352, footY: 612 }, sits: { x: 1629, y: 0, w: 723, h: 209, footX: 354, footY: 184 },
   face: { x: 380, y: 105, w: 220, h: 220 },
 } as const;
 /** story card units to a picture px (bossArt.ts drawPaintedCardBoss): 470 scene units from wing to wing at scale 1 */
