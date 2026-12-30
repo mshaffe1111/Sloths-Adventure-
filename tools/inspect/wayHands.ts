@@ -42,6 +42,7 @@ import { playPepper } from '../difficulty/pepperHand.ts';
 import { playThread } from '../difficulty/threadHand.ts';
 import { playFlip } from '../difficulty/flipHand.ts';
 import { playTrees } from '../difficulty/bentHand.ts';
+import { playHoard } from '../difficulty/hoardHand.ts'; // (ENG-W6MUD)
 
 export type Pace2 = 'quick' | 'typical';
 /** he is at the door, or where he was when he stopped */
@@ -77,6 +78,7 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '8-8': playTree, // (ENG-W6LIGHTS's hand)
   '9-7': playTrees, // (ENG-STEPFOOT's hand)
   '9-8': playThread, // (ENG-W5D's hand)
+  '9-9': playHoard, // (ENG-W6MUD's hand)
   '8-9': playWood, // (ENG-W6BASKET's hand)
   '9-6': playAsh, // (ENG-W9HEAT's hand: whom to give his coat to no bot knows)
   // (her three rounds, by the hands of the Monarch's own tests: monarchPlays.ts. A bot walks, and nobody walks to her: she carries him from wood to wood)
