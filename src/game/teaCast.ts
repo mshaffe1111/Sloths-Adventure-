@@ -308,6 +308,8 @@ export const HOSTESS: GuardianCast = {
     return [{ x0: TEA.left - 34, x1: TEA.right + 34, y0: top, y1: TEA.tops[0] + 12 }, ...(wide ? [box(all.filter((q) => q.x < CX)), box(all.filter((q) => q.x > CX))] : [box(all)])];
   },
   tugs: true, unstruck: true,
+  /** (a cup can cost a heart from the moment it stands on the edge; till then nothing here can) */
+  winds: (g) => !(g.part === 'plays' && g.round instanceof Pours && g.round.cups.some((k) => !k.p.lost && (k.phase === 'teeters' || k.phase === 'falls'))),
   // (round two, on Normal: a heart lies on the lowest table, on his way; it is for who has lost one)
   // (a pull down lets him through the table he stands on; the lowest too, on to the floor)
   steps(dt, host, g) {
