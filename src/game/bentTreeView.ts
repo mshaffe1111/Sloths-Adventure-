@@ -3,7 +3,7 @@
  * THROWN here by its own rules, with the most a thumb and the breath can give on that tree, and only what comes down on the next ledge is laid as a way he can count on. A ledge too far has none, and the check says so as it
  * does of any gap. What it does not judge: how hard it is, and that no hand is ever left on a tree (bentTree.test.ts NO DEAD ENDS).
  */
-import { BENT, BREATH, CROWN, OLD, PINNED, bendFor, landsAt, throwOf, type BentTreeRow } from './bentTree.ts';
+import { BENT, BREATH, CROWN, OLD, PINNED, bendFor, landsAt, throwOf, tipAt, type BentTreeRow } from './bentTree.ts';
 import type { Platform, Vine } from './types.ts';
 
 /** the furthest this tree can be bent toward a place on that side: his thumb, the breath if it is felt there, its own crook */
@@ -38,4 +38,8 @@ export function bentTreeView<S extends { collectibles?: ReadonlyArray<{ x: numbe
   // (what hangs at a tree's leaves is his who sits in them: it counts from the tree's foot, so it is his where that ledge is reached, and nowhere else)
   const hangs = (c: { x: number; y: number }) => rows.find((r) => Math.hypot(c.x - r.x, c.y - r.floor + BENT.tall + 40) < 70), collectibles = stage.collectibles?.map((c) => { const r = hangs(c); return r ? { ...c, y: r.floor - 60 } : c; });
   return { ...stage, ...(collectibles ? { collectibles } : {}), platforms: [...stage.platforms, ...steps], vines: [...(stage.vines ?? []), ...ropes] };
+}
+/** a petal at a tree's leaves is his who sits in them (flowerReach.test.ts): the game picks up what lies within 34 px of 20 over his feet, and his feet are on the tip as nobody pulls and no breath is on it. Only where a throw brings him to that tree */
+export function onATree(rows: readonly BentTreeRow[], c: { x: number; y: number }): boolean {
+  return rows.some((r, i) => { const t = tipAt({ k: Math.abs(r.lean ?? 0), side: (r.lean ?? 0) < 0 ? -1 : 1 }); return Math.hypot(c.x - r.x - t.x, c.y - r.floor - t.y + 20) < 34 && (i === 0 || !!thrownTo(rows, i - 1)); });
 }

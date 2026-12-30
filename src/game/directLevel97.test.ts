@@ -9,6 +9,8 @@ import { STAGE_CLUES } from '../components/stageClue.ts';
 import { setDifficulty } from './difficulty.ts';
 import { LEVEL_97, TREE_WORDS, WORDS_97 } from './direct/level97.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
+import { outAt } from './bentPaint.ts';
+import { onATree } from './bentTreeView.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { validateStage } from './levelCheck.ts';
 import { levelConfig, RealPlay } from './realPlay.ts';
@@ -45,4 +47,21 @@ test('both lines of the way are heard in the game, each where it belongs: Dot be
 });
 test('every picture of its own is on the list the level waits for, on both settings', () => {
   const L = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }; for (const at of [0, 1]) { const has = L.levels[ID][at].map((i) => L.files[i]); for (const f of ['w9/w9-bent.webp', 'w9/ground-ash.webp', 'backdrops/w9dusk-far.webp', 'pickups/petal.webp'] /* (Dot's own picture is there since the title: she speaks in every level) */) assert.ok(has.includes(f), `${f}, ${at ? 'Easy' : 'Normal'}`); }
+});
+test("what she says of the trees is said in the GAME, by her, not only on the toy's page: the pull as he sits in the first tree, the cure after two misses, both things at the bed that wants the wind with his first look at it; and it goes as he has done it", () => {
+  setDifficulty('normal'); const r = new RealPlay(ID, 1), P = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'bentTree') as unknown as BentTreePiece, R = P.rows, heard = (t: string) => r.said.filter((q) => q.text === t).length;
+  const put = (i: number) => { P.respawn((r.e as unknown as { pieceHost: never }).pieceHost); Object.assign(r.p, { x: R[i].x, y: R[i].floor, vx: 0, vy: 0, grounded: true }); for (let k = 0; k < 60 && !(P.at === R[i] && P.state === 'on'); k++) r.frame({}); for (let k = 0; k < 5; k++) r.frame({}); };
+  let id = 1; const pull = (px: number) => { const n = P.shots.length; P.thumb.down(++id, 300, 300, 0); P.thumb.move(id, 300 - px, 300); r.frame({}); P.thumb.up(id, 900); for (let k = 0; k < 120 && P.shots.length === n; k++) r.frame({}); for (let k = 0; k < 40 && P.state !== 'on'; k++) r.frame({}); };
+  put(0); assert.equal(heard('Pull back... and let go!'), 1, r.said.map((q) => q.text).join(' | ')); pull(52); assert.ok(R.indexOf(P.at!) === 1, `on tree ${R.indexOf(P.at!) + 1}`); for (let k = 0; k < 5; k++) r.frame({}); assert.ok(r.passed.some((q) => q.text === 'Pull back... and let go!'), 'done, and gone');
+  put(1); pull(30); pull(30); for (let k = 0; k < 5; k++) r.frame({}); assert.equal(heard('A little further back...'), 1, r.said.map((q) => q.text).join(' | '));
+  put(R.map((q) => !!q.bed).lastIndexOf(true)); assert.equal(heard('Softly... and wait for the wind.'), 1);
+});
+test('every petal at a tree is his who sits in it, by the rule the reach test asks; one moved off its leaves is not, nor one at a tree nobody is thrown to', () => {
+  const st = generateStage(levelConfig(ID), 'normal'), rows = st.bentTrees!, own = st.collectibles.filter((q) => q.type === 'flower' && q.own); assert.ok(own.length >= 24, `${own.length}`);
+  for (const c of own) { assert.ok(onATree(rows, c), `${c.x}, ${c.y}`); assert.ok(!onATree(rows, { x: c.x + 50, y: c.y }) && !onATree(rows, { x: c.x, y: c.y - 40 }), 'moved off'); }
+  const i = rows.findIndex((r) => own.some((c) => Math.abs(c.x - r.x) < 40 && r.floor - c.y > 200 && r.floor - c.y < 230) && rows.indexOf(r) > 2), c = own.find((q) => Math.abs(q.x - rows[i].x) < 40 && rows[i].floor - q.y < 230 && rows[i].floor > q.y)!; assert.ok(!onATree(rows.map((r, k) => (k === i - 1 ? { ...r, far: 60 } : r)), c), 'the tree before it throws nobody there');
+});
+test("no rock of the lower mountain stands behind the last walk's table or the trees after it", () => {
+  const rows = generateStage(levelConfig(ID), 'normal').bentTrees!, m = rows.find((r) => r.mouth?.cough)!.mouth!, i = rows.findIndex((r) => r.still);
+  for (const r of rows.slice(i)) { const dy = r.floor - m.y; if (dy > -4700) assert.ok(m.x + outAt(dy) > r.x + 800, `tree ${rows.indexOf(r) + 1}: the rock begins ${Math.round(m.x + outAt(dy) - r.x)} px on`); }
 });

@@ -54,9 +54,9 @@ export const paintBit = (g: G, i: number): void => stamp(g, i % 3 ? 'leaf' : 'dr
 /** the mountain's face, from its hole's middle: at each height how far out the rock stands (the gray one's own line, read off once, broken into columns' steps) */
 const curve = (() => {
   const L: Array<[number, number]> = [], q = (ax: number, ay: number, cx: number, cy: number, ex: number, ey: number) => { for (let i = L.length ? 1 : 0; i <= 40; i++) { const u = i / 40; L.push([(1 - u) ** 2 * ax + 2 * u * (1 - u) * cx + u * u * ex, (1 - u) ** 2 * ay + 2 * u * (1 - u) * cy + u * u * ey]); } };
-  q(3400, -4700, 60, -1700, 24, -900); q(24, -900, -6, -560, -34, -330); q(-34, -330, -92, -60, -52, 150); q(-52, 150, -34, 270, 30, 380); q(30, 380, 130, 900, 330, 2600); return L;
+  q(5900, -4700, 60, -1700, 24, -900); /* (so far back up there that it never stands behind the third walk's table, which looked as if a stair of rock went on from it) */ q(24, -900, -6, -560, -34, -330); q(-34, -330, -92, -60, -52, 150); q(-52, 150, -34, 270, 30, 380); q(30, 380, 130, 900, 330, 2600); return L;
 })();
-const outAt = (y: number): number => { let i = 1; while (i < curve.length - 1 && curve[i][1] < y) i++; const [ax, ay] = curve[i - 1], [bx, by] = curve[i]; return ax + ((bx - ax) * (y - ay)) / (by - ay || 1); };
+export const outAt = (y: number): number => { let i = 1; while (i < curve.length - 1 && curve[i][1] < y) i++; const [ax, ay] = curve[i - 1], [bx, by] = curve[i]; return ax + ((bx - ax) * (y - ay)) / (by - ay || 1); };
 /** [from, to, how far out] of each column that shows at the side */
 const steps = (() => { const S: Array<readonly [number, number, number]> = []; for (let y = -4700, n = 0; y < 2600; n++) { const r = Math.abs(Math.sin(n * 91.7 + 3) * 9301.7) % 1, h = 40 + 62 * r, s = Math.abs(Math.sin(n * 47.3) * 7177.3) % 1; S.push([y, Math.min(2600, y + h), outAt(y + h / 2) + (s - 0.5) * 22]); y += h; } return S; })();
 export interface Holes { /** the hole's half width and height now */ rx: number; ry: number; /** the smaller one, over it: where, and how far open (0..1.5) */ small?: { x: number; y: number; open: number }; /** the lump: where, and how it wobbles */ lump?: { x: number; y: number; q: number } }
@@ -85,9 +85,14 @@ export function paintSpurs(g: G, v: { x: number; y: number; w: number; h: number
     }
   } g.restore();
 }
-/** who sleeps here: 9-6's family in his coats, from `x0` to `x1`, the back `h` over `y`, where he stands. A long one's two ends keep their shape, the middle is drawn out */
+/** who sleeps here: 9-6's family in his coats, from `x0` to `x1`, the back `h` over `y`, where he stands. At full length (long.py) each is painted by itself, by the lengths the level has; a short one is rolled together */
+const LONG = [['long-190', 190, 84], ['long-225', 225, 78], ['long-326', 326, 87]] as const;
 export function paintSleeper(g: G, x0: number, x1: number, y: number, h: number, t: number, press = 0): void {
   const w = x1 - x0, [sx, sy, sw, sh, ax, ay] = BENT_PAINT.asleep, D = BENT_DOTS, ky = h / 98, side = 78, kx = Math.min(1.15, Math.max(0.62, h / 74)), ends = Math.min(w / 2, 52 * kx), from = ax - 88, to = ax + 88, hk = Math.min(1.02, Math.max(0.5, h / 80)), br = 0.6 * Math.sin(t * 1.4 + x0);
+  if (w > 120) {   // (the pillow, 144 by 38, has the longest one's proportions)
+    const [n, W, H] = w < 170 ? LONG[2] : LONG.reduce((a, b) => (Math.abs(b[1] - w) < Math.abs(a[1] - w) ? b : a)); drawShadeW9(g, (x0 + x1) / 2, y, w * 1.14, 0); g.save(); g.translate(x0, y); stamp(g, n, 0, 0, w / W, h / H);
+    g.translate(w - 31 * hk, -41 * hk + 3 * press + br); g.rotate(0.03 + 0.02 * Math.sin(t * 0.9)); stamp(g, 'head', 0, 0, hk); g.restore(); return;
+  }
   drawShadeW9(g, (x0 + x1) / 2, y, w * 1.14, 0); g.save(); g.translate(x0, y);
   const cut = (u0: number, u1: number, X0: number, X1: number) => g.drawImage(im!, sx + u0 * D, sy, (u1 - u0) * D, sh, X0, -ay * ky, X1 - X0, (sh / D) * ky), e = ends / kx;
   // (the tail and the haunch; the back; the shoulder)
