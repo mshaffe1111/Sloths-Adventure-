@@ -5,7 +5,9 @@ Branch `t-eng-w7face`, hash: see the last section. To play: `python3 tools/testl
 **Wet mud is a coat. The little ones grab it, the big ones ask for it, and to stay beside somebody with it IS giving. Who has it sleeps, and is a step.**
 
 ## What I do not trust, worst first
-@WORST@
+1. The ordinary hand needs 3:09 to 3:19 on the page; the lead's mark is about 2:40. A child on Easy needs 4:09 and 4:21, a little over the 4:00. Nobody waits in it: it is mud fetched a second time.
+2. Upright, when the mum calls, half of her is in the picture while he is about 330 px off; further than 385 px she is out of it.
+3. Nobody has heard the call, and nobody has played it on a real phone.
 
 ## The lead's six orders of 12:31 PM
 | # | order | how it is now | how it is checked |
@@ -50,7 +52,17 @@ Branch `t-eng-w7face`, hash: see the last section. To play: `python3 tools/testl
 Normal: with the coat a bump costs the coat; without it a bump or a burn costs a heart. Easy: no hearts are lost. Two hearts lie on the way (place 7 and place 12). The flags give none back.
 
 ## Finger on the page, 390x844 and 844x390
-@PLAYS@
+On 1fc00d8769 (Tue 12-29), every hand both ways up. After it only the cloud at the door was drawn behind the frame (e4e2986f48).
+| hand | upright | sideways | hearts lost |
+|---|---|---|---|
+| sure | 125 s | 127 s | 0 and 0 |
+| ordinary, 0.10 s late | 189 s | 193 s | 0 and 0 |
+| ordinary, sloppy | 190 s | 199 s | 0 and 0 |
+| impatient, sloppy | 159 s | 174 s | 0 and 0 |
+| child, first | 233 s | 231 s | 0 and 0 |
+| child, second | 228 s | 240 s | 2 and 3 |
+| blind | stuck at 2231 of 15530 after 90 s | the same | 0 and 0 |
+| child, sloppy, on Easy | 249 s | 261 s | 0 and 0 |
 
 ## Where the ordinary hand's time goes (0.10 s late, mean of six plays without a page: 187 s; the sure hand 120 s)
 | place | sure | ordinary | more |
