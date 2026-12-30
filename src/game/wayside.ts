@@ -113,7 +113,6 @@ const talk = (first: StageWay, ...more: [WayWho, string][]): StageWay => ({ ...f
 const hDot = (text: string, from?: number, to?: number): HurtWay => ({ who: 'Dot', text, from, to });
 const hPokey = (text: string, from?: number, to?: number): HurtWay => ({ who: 'Pokey', text, from, to });
 const hPetal = (text: string, from?: number, to?: number): HurtWay => ({ who: 'Petal', text, from, to });
-const hFlicker = (text: string, from?: number, to?: number): HurtWay => ({ who: 'Flicker', text, from, to });
 
 export const WAYSIDE: Record<number, WorldWay> = {
   // ── ACT I · THE TRAIL: Dot is chatty, two days late, and sure she is fast ──
@@ -269,7 +268,8 @@ export const WAYSIDE: Record<number, WorldWay> = {
       hPetal('He tells the ruins "I\'m fine." Nobody argues. Flicker blinks.'),
       hPetal('A stone face watched him fall. It has seen slower.'),
       hPokey('Don\'t tell Dot. She\'d have so much to say about it. Tell her anyway.'),
-      hFlicker('Dot would know what to say. I don\'t. Are you all right?'),
+      // (it was Flicker's, "I don't. Are you all right?", the one aside after a fall in 7-2 and 7-6, and never said: he is in no picture of World 7. The narrator's now; the lead, 12-30)
+      hPetal('Dot would know what to say. The ruins don\'t. He gets up.'),
     ],
   },
 

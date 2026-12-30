@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
 import { speakerOn, SPEAKER_KIND } from './speaker.ts';
-import { flickerSpeaks, stageLine } from './wayside.ts';
+import { flickerSpeaks, hurtLine, stageLine, WAYSIDE } from './wayside.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { setDifficulty } from './difficulty.ts';
 type E = { viewCssW: number; viewCssH: number; applyZoom(): void; updateCamera?: unknown; pieces: Array<{ kind: string }>; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number }; guideView(o: object): { w5?: never[]; dotAway?: boolean } };
@@ -25,4 +25,9 @@ test('every line and every answer of Flicker\'s along the way, all ten worlds: h
     for (const id of ['10-2', '10-4', '10-7', '7-1', '1-2']) assert.equal((new RealPlay(id, 1).e as unknown as E).pieces.some((q) => q.kind === 'fireflies'), false, id);
     assert.ok(!DIRECT_LEVELS['10-3'] && !DIRECT_LEVELS['10-6'], 'rolled still: laid by hand they seat him themselves, or here');
   } finally { setDifficulty('normal'); }
+});
+
+test('AN ASIDE AFTER A FALL is never given to somebody who has to stand in the picture: it may come on any stage of its world, and unsaid it takes the place of one that would be heard; 7-2 and 7-6 have a word again, 12 at most', () => {
+  for (const [w, W] of Object.entries(WAYSIDE)) for (const h of W.hurt) assert.ok(!SPEAKER_KIND[h.who], `World ${w}: ${h.who}: "${h.text}"`);
+  for (const m of [2, 6]) { const l = hurtLine(7, m)!; assert.equal(l.who, 'Petal'); assert.match(l.text, /^Dot would know what to say\./); assert.ok(l.text.split(' ').length <= 12, l.text); }
 });
