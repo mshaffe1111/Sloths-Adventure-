@@ -24,6 +24,8 @@ import { heroStill } from '../heroSprite.ts';
 import { dayBox, drawDay } from '../bentDayLook.ts';
 import { AGAIN, helpsFrom, roundOf, BENT, HELP, BREATH, COUGH, CROWN, OLD, PINNED, ROUGH, ROUGH_ROUND, ROW, ROW_ROUND, BREATH_ROUND, SOFT, bendFor, breathAt, kindAt, roughAt, rowAt, landsAt, pullOf, PullThumb, throwOf, tipAt, withBreath, type Bend, type BentTreeRow } from '../bentTree.ts';
 
+/** while he is inside the rock, in the dark and in the light, his place is so far beside it (px): he is drawn where he is, and Flicker does not float before his face */
+const ASIDE = 92;
 const NEAR = 26, /** a miss is looked at this long (s) */ LOOK = 0.45, /** and he is gone in the mist after this */ SUNK = 0.12, /** he is lost this far under his tree (px) */ UNDER = 250;
 /** the hop to the tree (s, px); the one of smoke: after so many misses, its flight again every so often (s) */
 const HOP = { s: 0.32, up: 46 } as const, SMOKE = { after: 3, every: 2.2, /** his pull goes back this long, and is held at the least so long (s) */ pulls: 0.7, holds: 0.5 } as const;
@@ -332,7 +334,7 @@ export class BentTreePiece implements StagePiece {
     }
     if (this.state === 'inside') {
       // (dark; and further in, a light)
-      Object.assign(p, { x: r.mouth!.x + 14, y: r.mouth!.y + 34, vx: 0, vy: 0, grounded: true });
+      Object.assign(p, { x: r.mouth!.x + 14 - ASIDE, y: r.mouth!.y + 34, vx: 0, vy: 0, grounded: true, facing: 1 });
       if (this.t > WIN.light && this.t - dt <= WIN.light) { sound.playVictory(); vibrate([20, 60, 20, 60, 60]); }
       if (this.t > WIN.done) this.state = 'done';
       return;
@@ -490,7 +492,7 @@ export class BentTreePiece implements StagePiece {
     const t = this.t - COUGH.dark, k = this.lump();
     if (this.out < 0) {
       const x = m.x + 14 + (c.x - m.x - 14) * k, y = m.y + 30 + (c.y + 20 - m.y) * k;
-      Object.assign(p, { x, y, vx: 0, vy: 0, grounded: true, facing: -1 });
+      Object.assign(p, { x: x - ASIDE, y, vx: 0, vy: 0, grounded: true, facing: 1 }); // (his place, not his eyes: Flicker, who floats by him, waits outside)
       host.frame({ x0: x - (tall ? 330 : 600), x1: x + 150, y0: y - 330, y1: y + 210 });
       const h = Math.min(COUGH.hcks, Math.floor(t / (COUGH.tickle / COUGH.hcks)) + 1);
       if (t >= 0 && h > this.hcks) { this.hcks = h; sound.playMountainCough(0); host.shake(0.16); vibrate(30); }
@@ -527,7 +529,7 @@ export class BentTreePiece implements StagePiece {
     if (this.state === 'lost' && this.t > SUNK) return true;
     if (this.state !== 'cough') return false;
     const p = host.player, t = this.t, blink = (t * 1.7) % 1 < 0.12 ? 0.12 : 1, eyes = (big: number) => { ctx.fillStyle = '#ffffff'; for (const d of [-1, 1]) { ctx.beginPath(); ctx.ellipse(d * 9, 0, 6 * big, 7 * big * blink, 0, 0, 7); ctx.fill(); } ctx.fillStyle = '#26262b'; for (const d of [-1, 1]) { ctx.beginPath(); ctx.arc(d * 9 - 1, 0, 2.6 * blink, 0, 7); ctx.fill(); } };
-    ctx.save(); ctx.translate(p.x, p.y - 44);
+    ctx.save(); ctx.translate(p.x + (this.out < 0 ? ASIDE : 0), p.y - 44);
     if (this.out < 0) { if (this.lump() < 0.05) { if (bentPainted()) paintEyes(ctx, blink < 1, 1.1); else eyes(1.15); } ctx.restore(); return true; }
     // (he comes by quite near to whoever is looking)
     const near = 1 + 1.1 * Math.sin(Math.PI * Math.min(1, this.out / COUGH.flies)); ctx.scale(near, near);
