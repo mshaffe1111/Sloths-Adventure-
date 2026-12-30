@@ -17,6 +17,7 @@ export const FLOOR = {
   /** how wide a stone is, and from middle to middle (px) */ w: 76, apart: 100,
   /** the light on the stone it will come down on, and his look (s); the flight; from so long before it lands a blow counts (till he has met his first one: from earlier); and a blow is alive so long */
   tells: 0.55, normal: { flies: 1.1, open: 0.55, first: 0.72 }, easy: { flies: 1.4, open: 0.9, first: 0.9 }, alive: 0.12, /** (and as it touches the stone it is not too late yet) */ grace: 0.1, /** each one that lands on him teaches the round his hand: from then on a blow counts from so much earlier (s), up to this */ learns: 0.05, most: 0.9, /** hit so late, or later (s before it lands): two stones; he holds his breath from so long before */ near: 0.2, breath: 0.55, /** a blow that counts while it is still far off: it comes to his fist, which is out so long (s); so long before it would land it is there */ rush: 0.1, fist: 0.26, /** (the first of all goes elsewhere if he hops to where it is going, till so long before it lands) */ turns: 0.4,
+  /** Normal: he learns to throw as well: from his so-manieth coal on each one, and each one he gets back, is quicker (s); not once the middle stone is cool */ quick: { from: 4, flies: 0.8, back: 0.8 },
   /** how high over the straight line it flies (px) */ arch: 120, home: 0.46,
   /** a hop from stone to stone (s, px) */ hop: 0.34, up: 58,
   /** a thumb that pushes while the coal comes down on him: a blow that slid, unless it lasts so long (s): then he does want to go */ slid: 0.25, short: 0.42,
@@ -45,7 +46,7 @@ export class FloorRound implements GuardRound {
   /** at so many stones he asks what glows there: not into his first return */ private get asks() { return this.easy ? 2 : 4; }
   get N() { return this.easy ? FLOOR.easy : FLOOR.normal; }
   get red() { return  !this.easy && this.served > 3 ? FLOOR.later : FLOOR.holds; }
-  get flies() { return this.gentle ? FLOOR.gentle : this.N.flies; }
+  get flies() { const q = FLOOR.quick; return this.gentle ? FLOOR.gentle : this.easy || this.served < q.from || this.cost >= FLOOR.mercy ? this.N.flies : this.rally ? q.back : q.flies; }
   get out() { return this.one.out; }
   again() { this.one.sets(this.stands); for (const q of this.stones) { q.hot = 0; q.gone = NaN; } Object.assign(this, { at: 1, phase: 'waits', t: 0, hold: 1.4, spill: 1, head: 1, laughs: 0, gentle: false, still: 0, hits: 0, hop: null, burn: null, no: 0, blow: 0, show: this.show === 'on' ? 'on' : null, hasty: false, away: 0, rally: 0, gets: 0, served: 0, single: false, talk: -1, waitsFor: 0, sorry: 0, owes: false, kept: false, rush: 0, down: -1, push: 0, fired: false, pushT: 0 }); }
   given() { while (this.hits < this.need) { this.hits++; this.one.takes(1); } this.phase = 'waits'; this.hold = 9; this.show = null; }

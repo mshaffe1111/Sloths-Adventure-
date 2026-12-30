@@ -224,3 +224,10 @@ test('WHO TAPS hurries every line of the end, and is through it in 35 s; a thumb
   for (const s of BOTH) { const taps = ends(s, (e, k, glass) => { glass(k % 24 < 3 && e.part !== 'white'); return plays(e, k); }), lies = ends(s, (e, k, glass) => { glass(k > 3); return plays(e, k); }), none = ends(s, plays);
     assert.ok(taps.t <= 35, `${s}: ${taps.t.toFixed(1)} s`); assert.ok(Math.abs(lies.t - none.t) < 1.5, `${s}: ${lies.t.toFixed(1)} ${none.t.toFixed(1)}`); assert.deepEqual([...taps.said], [...none.said]); assert.ok(taps.e.has > 0.6 && none.t < 54, `${none.t.toFixed(1)} s`); }
 });
+
+test('HE LEARNS TO THROW: from his third coal on they are quicker, on Normal; never less than 1.1 s from the light on the stone to the coal on it; not on Easy, not once the middle stone is cool', () => {
+  for (const s of BOTH) { const T = two(s), f = T.f; let lit = -1, was = '', least = 9, quick = 0, n = 0; for (let k = 0; k < 30 * 80 && T.q.g.i === 1 && T.q.g.part === 'plays'; k++) { T.frame(f.his && f.t > f.flies - 0.3 ? { punch: true } : f.aims !== null && f.aims !== f.at && !f.hop && k % 2 ? { [f.aims > f.at ? 'right' : 'left']: true } : {});
+      if ((f.phase === 'tells' || f.phase === 'back') && was !== f.phase) lit = T.sim.t; if (f.phase === 'flies' && was !== 'flies' && !f.gentle) { n++; least = Math.min(least, T.sim.t - lit + f.flies); if (f.flies < f.N.flies) quick++; } was = f.phase; }
+    assert.ok(n > 3); assert.ok(least >= 1.1, `${s}: ${least.toFixed(2)} s`); assert.equal(quick > 0, s === 'normal', `${s}: ${quick} of ${n}`); }
+  const Q = two(), g = Q.f as unknown as { served: number; cost: number; flies: number; N: { flies: number } }; g.served = 5; assert.ok(g.flies < g.N.flies); g.cost = FLOOR.mercy; assert.equal(g.flies, g.N.flies);
+});
