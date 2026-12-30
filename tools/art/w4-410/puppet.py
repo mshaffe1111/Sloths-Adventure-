@@ -2,7 +2,7 @@
 python3 tools/art/w4-410/puppet.py            -> src/assets/w4-410/her.webp + src/game/whosHigherSheet.ts (pieces and their pivots)
 What lay under a wing or the head is painted in here with her own colours: her back, her neck, the top of her head."""
 import os
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')); A = R + '/src/assets/w4-46/'
 K = 2   # the pieces are kept at twice the frames' size, sharpened: enlarged by the phone they went soft
 SS = 4  # masks and strokes are drawn so much larger
@@ -102,10 +102,11 @@ CH = [(128, 100), (150, 95), (180, 80), (215, 84), (240, 96), (249, 112), (253, 
 chick = whole(px(F, CH)); edge = Image.new('RGBA', F.size, (0, 0, 0, 0)); ImageDraw.Draw(edge).line([(249, 112), (254, 126), (258, 142), (261, 158), (259, 178), (254, 192)], fill=INK, width=3, joint='curve'); chick.alpha_composite(edge)
 RIM = [(82, 205), (84, 190), (90, 205), (108, 216), (140, 229), (166, 236), (200, 236), (240, 231), (280, 228), (310, 218), (340, 206), (362, 186), (366, 178), (372, 200), (378, 166), (386, 152), (395, 162)]
 front = whole(px(F, [(0, 130), (30, 130), (60, 172), (70, 182), (84, 188)] + RIM + [(418, 110), (424, 145), (460, 165), (460, 235), (400, 262), (388, 270), (372, 288), (346, 303), (318, 312), (290, 320), (240, 324), (190, 323), (150, 320), (118, 311), (98, 299), (76, 284), (58, 270), (30, 284), (0, 268)]))
-back_ = px(F, [(60, 175), (100, 140), (140, 145), (139, 178), (112, 205), (118, 217), (84, 205)]); hollow = Image.new('RGBA', F.size, (0, 0, 0, 0)); d = ImageDraw.Draw(hollow); d.ellipse((84, 158, 392, 260), fill=(64, 48, 42, 255), outline=INK, width=3)
-for i in range(26): u = i / 25; x = 92 + 292 * u; y = 209 - 50 * math.sin(math.pi * u) ** 0.5; d.line([(x, y + 5), (x + 26 * (0.5 - u) + 9, y + 26)], fill=(96, 74, 58, 255), width=3)
-for i in range(30): u = i / 29; x = 88 + 300 * u; y = 209 - 51 * math.sin(math.pi * u) ** 0.5; d.line([(x - 13, y + (3 if i % 3 else -5)), (x + 15, y - (2 if i % 2 else -4))], fill=INK, width=8); d.line([(x - 12, y + (3 if i % 3 else -5)), (x + 14, y - (2 if i % 2 else -4))], fill=[(140, 112, 78, 255), (168, 148, 96, 255), (118, 90, 68, 255)][i % 3], width=4)
-hollow.alpha_composite(back_); nest = hollow
+# (the far rim is the near one's own twigs: turned over, lower, and in its shade. Short strokes of code beside a painted nest looked like what they were, ART-W6 12-30)
+back_ = px(F, [(60, 178), (76, 166), (92, 157), (108, 151), (134, 149), (134, 184), (112, 205), (118, 217), (84, 205)]); fade = Image.new('L', (F.width, 1)); [fade.putpixel((x, 0), max(0, min(255, int((134 - x) * 255 / 22)))) for x in range(F.width)]; back_.putalpha(ImageChops.multiply(back_.getchannel('A'), fade.resize(F.size))); hollow = Image.new('RGBA', F.size, (0, 0, 0, 0)); d = ImageDraw.Draw(hollow); d.ellipse((86, 160, 390, 262), fill=(64, 48, 42, 255))
+for i in range(26): u = i / 25; x = 92 + 292 * u; y = 209 - 40 * math.sin(math.pi * u) ** 0.5; d.line([(x, y + 5), (x + 26 * (0.5 - u) + 9, y + 26)], fill=(80, 61, 50, 255), width=3)
+twigs = px(front, [(76, 180), (392, 160), (392, 262), (372, 288), (346, 303), (318, 312), (290, 320), (240, 326), (190, 325), (150, 322), (118, 313), (98, 301), (80, 286)]); tb = twigs.getbbox(); arch = ImageOps.flip(twigs.crop(tb)); arch = arch.resize((300, int(arch.height * 0.42)), Image.LANCZOS); al = arch.getchannel('A'); arch = ImageEnhance.Brightness(arch.convert('RGB')).enhance(0.66).convert('RGBA'); arch.putalpha(al)
+hollow.alpha_composite(arch, (86, 146)); hollow.alpha_composite(back_); nest = hollow
 # name, picture, its pivot (frame px, before it is turned to the right), turned
 PIECES = [('wing', wing, (152, 236), True, W), ('far', far, (152, 236), False, 0), ('body', body, (150, 219), True, W), ('head', head, (232, 232), False, 0), ('shut', shut, (232, 232), False, 0), ('crest', crest, (234, 208), False, 0), ('egg', egg, (48, 59), False, 0), ('shell', shell, (48, 59), False, 0), ('cap', cap, (48, 59), False, 0), ('chick', chick, (101, 105), False, 0), ('nest', nest, (118, 106), False, 0), ('rim', front, (118, 106), False, 0)]
 def pack(pieces, width=1024):

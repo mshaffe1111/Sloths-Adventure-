@@ -24,8 +24,12 @@ def clean(m):
     return m
 wall = load('w4-49/spire-wall').resize((359, 720), Image.LANCZOS); shade = Image.new('RGB', wall.size, (150, 158, 196)); dark = ImageChops.multiply(wall.convert('RGB'), shade).convert('RGBA')
 PROPS = load('props/w4-props'); LEDGE = load('w4-49/her-ledge')
+def slab():
+    """her ledge's last two stones, with the first one's own round end and a line about it (cut at the joint it had a bare straight edge, ART-W6 12-30)"""
+    m = LEDGE.crop((704, 130, 1077, 390)); e = [(47, 72), (39, 73), (31, 75.5), (23, 80), (14, 86), (8.5, 91), (6.5, 95), (6.5, 128), (8, 132), (12, 135), (21, 137), (40, 139.5)]; k = Image.new('L', (m.width * 4, m.height * 4), 0); ImageDraw.Draw(k).polygon([(x * 4, y * 4) for x, y in e + [(60, 260), (373, 260), (373, 0), (60, 0), (60, 72)]], fill=255); m.putalpha(ImageChops.multiply(m.getchannel('A'), k.resize(m.size, Image.LANCZOS)))
+    k = Image.new('RGBA', (m.width * 4, m.height * 4), (34, 24, 26, 0)); ImageDraw.Draw(k).line([(x * 4, y * 4) for x, y in e], fill=(34, 24, 26, 255), width=9, joint='curve'); m.alpha_composite(k.resize(m.size, Image.LANCZOS)); return tidy(m)
 def tidy(m): b = m.getbbox(); return m.crop(b)
-PIECES = [('sky', sky), ('wall', dark), ('lip', load('w4-49/ledge-lip-mid')), ('slab', tidy(LEDGE.crop((712, 130, 1077, 390)))), ('wake', fades(clean(load('w4-46/wake-tile')), 0.2)), ('crown', fades(load('w4-46/wake-crown'), 0.2, 0.5, 0.3)), ('still', tidy(PROPS.crop((1285, 0, 1429, 206)))), ('swing', tidy(PROPS.crop((1433, 0, 1578, 204))))]
+PIECES = [('sky', sky), ('wall', dark), ('lip', load('w4-49/ledge-lip-mid')), ('slab', slab()), ('wake', fades(clean(load('w4-46/wake-tile')), 0.2)), ('crown', fades(load('w4-46/wake-crown'), 0.2, 0.5, 0.3)), ('still', tidy(PROPS.crop((1285, 0, 1429, 206)))), ('swing', tidy(PROPS.crop((1433, 0, 1578, 204))))]
 if __name__ == '__main__':
     W = 1412; x = y = row = 0; at = {}
     for n, m in PIECES:

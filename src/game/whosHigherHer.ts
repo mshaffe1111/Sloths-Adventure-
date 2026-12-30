@@ -25,9 +25,9 @@ function stone(c: G, on: number) {
   const m = (a: number, b: number) => Math.round(a + (b - a) * on); c.fillStyle = `rgb(${m(74, 255)},${m(64, 104)},${m(80, 82)})`; c.strokeStyle = INK; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, -7); c.lineTo(5.2, 0); c.lineTo(0, 7); c.lineTo(-5.2, 0); c.closePath(); c.fill(); c.stroke(); c.fillStyle = `rgba(255,255,255,${(0.25 + 0.45 * on).toFixed(2)})`; c.beginPath(); c.arc(-1.4, -2.2, 1.3, 0, 7); c.fill(); c.restore();
 }
 /** what she does just now: her wings (0 level, + down, - up), how stiff, her body's tilt, her head's, her face */
-export interface Pose { near: number; far: number; /** how wide they are held (1: as cut) */ wide: number; tilt: number; head: number; crest: number; /** 0 as painted, 1 wide open */ eye: number; /** half shut, 0..1 */ lid: number; blush: number; shut: boolean; /** her head turned right round, 0..1 */ round: number; /** where she looks (px) */ look: { x: number; y: number } }
+export interface Pose { near: number; far: number; /** how wide they are held (1: as cut) */ wide: number; /** how much of their height is left: on the ground they lie on it, feathers and all (cut off at the stone they ended in one straight line, ART-W6 12-30) */ flat: number; tilt: number; head: number; crest: number; /** 0 as painted, 1 wide open */ eye: number; /** half shut, 0..1 */ lid: number; blush: number; shut: boolean; /** her head turned right round, 0..1 */ round: number; /** where she looks (px) */ look: { x: number; y: number } }
 export function poseOf(S: Sky, t: number): Pose {
-  const r = S.rider, m = S.mode, up = r ? 1 : S.over, beat = (hz: number, by: number, at = 0) => at + by * Math.sin(t * hz), P: Pose = { near: beat(4.2, 0.2), far: beat(4.2, 0.2), wide: 0.8, tilt: 0, head: -0.42 * up, crest: up, eye: ease(up * 1.6 - 0.3), lid: 0, blush: ease(up * 2 - 1), shut: false, round: 0, look: { x: -3 * up, y: -4 * up } };
+  const r = S.rider, m = S.mode, up = r ? 1 : S.over, beat = (hz: number, by: number, at = 0) => at + by * Math.sin(t * hz), P: Pose = { near: beat(4.2, 0.2), far: beat(4.2, 0.2), wide: 0.8, flat: 1, tilt: 0, head: -0.42 * up, crest: up, eye: ease(up * 1.6 - 0.3), lid: 0, blush: ease(up * 2 - 1), shut: false, round: 0, look: { x: -3 * up, y: -4 * up } };
   const covers = !r && (S.winds.some((w) => w.t < w.lasts && S.covers(w.x)) || (!!S.rings && [S.rings.lane, S.rings.other].some((k) => k >= 0 && S.covers(S.R.lanes[k]))));
   const both = (v: number) => { P.near = P.far = v; };
   if (r) {
@@ -39,7 +39,7 @@ export function poseOf(S: Sky, t: number): Pose {
   } else if (m === 'dives') { both(-1.02); P.tilt = 0.62 * ease(S.t * 6); P.head = 0.1; }
   else if (m === 'marks' || m === 'turns') { both(beat(13, 0.2, -0.5)); P.tilt = 0.16; P.head = 0.28; }
   else if (m === 'pulls') { both(beat(16, 0.45, -0.1)); P.tilt = -0.14; }
-  else if (m === 'down') { const k = ease(S.t * 0.7); P.near = P.far = 0.45 * k + (1 - k) * beat(14, 0.4); P.near = 0.3 * k + (1 - k) * P.near; P.wide = 0.8 - 0.22 * k; P.tilt = -0.1 * k; P.head = 0.1 - 0.14 * k; P.crest = 0.85; P.eye = 1; P.lid = 0.34; P.shut = S.t > 2.2; P.blush = 0.55; P.look = { x: 4, y: 3 }; }
+  else if (m === 'down') { const k = ease(S.t * 0.7); P.far = 0.74 * k + (1 - k) * beat(14, 0.4); P.near = 0.42 * k + (1 - k) * beat(14, 0.4); P.wide = 0.8 - 0.06 * k; P.flat = 1 - 0.4 * k; P.tilt = -0.1 * k; P.head = 0.1 - 0.14 * k; P.crest = 0.85; P.eye = 1; P.lid = 0.34; P.shut = S.t > 2.2; P.blush = 0.55; P.look = { x: 4, y: 3 }; }
   else if (S.tired) { both(beat(15, 0.5, 0.05)); P.tilt = -0.16; P.head = 0.2 + 0.05 * Math.sin(t * 6); P.crest = 0.75; P.eye = 1; P.lid = 0.45 + 0.1 * Math.sin(t * 6); P.look = { x: 2, y: 4 }; }
   else if (covers) { both(beat(9, 0.05, -0.02)); P.wide = 0.95; }
   if (S.round === 2 && m !== 'down') { P.eye = 1; P.look = { x: 5, y: S.egg.mode === 'nest' || S.egg.mode === 'rolls' ? -5 : 3 }; P.crest = 0; }
@@ -47,10 +47,10 @@ export function poseOf(S: Sky, t: number): Pose {
 }
 export function drawHer(c: G, S: Sky, t: number) {
   const im = herPic(); if (!im) return; const P = poseOf(S, t); c.save(); c.translate(S.x, S.R.floor - S.h); c.rotate(S.tilt); c.scale(S.d, 1); c.imageSmoothingQuality = 'high';
+  const wing = (n: 'wing' | 'far', x: number, y: number, a: number, s: 1 | -1) => { c.save(); c.translate(x, y); c.scale(P.wide, P.flat); c.rotate(-s * (0.73 + a * 0.85)); put(c, im, n, K); c.restore(); };
   // (sitting: her feet are under her)
-  if (S.mode === 'down') { c.beginPath(); c.rect(-400, -400, 800, 400 + S.h + 3); c.clip(); }
-  const wing = (n: 'wing' | 'far', x: number, y: number, a: number, s: 1 | -1) => { c.save(); c.translate(x, y); c.scale(P.wide, 1); c.rotate(-s * (0.73 + a * 0.85)); put(c, im, n, K); c.restore(); };
-  c.rotate(P.tilt); wing('far', 12, 7, P.far, -1); put(c, im, 'body', K); stone(c, collarLight(S));
+  const body = () => { if (S.mode !== 'down') { put(c, im, 'body', K); return; } c.save(); c.rotate(-P.tilt); c.beginPath(); c.rect(-400, -400, 800, 400 + S.h + 1); c.clip(); c.rotate(P.tilt); put(c, im, 'body', K); c.restore(); };
+  c.rotate(P.tilt); wing('far', 12, 7, P.far, -1); body(); stone(c, collarLight(S));
   // (her head about its own middle: only so does it turn round on her neck; and then it is before her wing)
   const near = () => wing('wing', -2, 11, P.near, 1); if (P.round > 0.4) near();
   c.save(); c.translate(24 - 10 * P.round, 23 - 9 * P.round); c.rotate(P.head); const f = 1 - 2 * P.round, mid = 17; c.translate(mid, 0); c.scale(Math.abs(f) < 0.14 ? 0.14 : f, 1); c.translate(-mid, 0);
