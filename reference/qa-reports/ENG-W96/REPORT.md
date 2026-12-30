@@ -5,9 +5,10 @@ Branch `t-eng-w7face`, hash: see the last section. To play: `python3 tools/testl
 **Wet mud is a coat. The little ones grab it, the big ones ask for it, and to stay beside somebody with it IS giving. Who has it sleeps, and is a step.**
 
 ## What I do not trust, worst first
-1. The ordinary hand needs 3:09 to 3:19 on the page; the lead's mark is about 2:40. A child on Easy needs 4:09 and 4:21, a little over the 4:00. Nobody waits in it: it is mud fetched a second time.
-2. Upright, when the mum calls, half of her is in the picture while he is about 330 px off; further than 385 px she is out of it.
-3. Nobody has heard the call, and nobody has played it on a real phone.
+1. The lead's mark for the sloppy child, under 4:00, is met in four of eight plays; the others are 4 to 14 s over. The longest quiet is 15.5 s, half a second over the mark. Places 10 and 14 take longest.
+2. A child on Easy needed 3:52 and 4:03 before the last changes; not played on the page since.
+3. Nobody has heard the call or the sniff, and nobody has played it on a real phone.
+4. A big sleeper's back throws him a little higher than the ground does (22% faster). No picture shows it.
 
 ## The lead's six orders of 12:31 PM
 | # | order | how it is now | how it is checked |
@@ -24,6 +25,7 @@ Branch `t-eng-w7face`, hash: see the last section. To play: `python3 tools/testl
 | what | how it is now | how it is checked |
 |---|---|---|
 | the ground was missing in the first pictures, in the real game too | 9-6's own ground picture comes last, and the squares painted before it counted as done: one was redone a frame. Now all in view are painted in the first frame after it is in (protoArt.ts, for every level) | groundSeams.test.ts, red without it (5 of 8 squares); the real game, 4x slower, pictures 0.3 s late, the ground 4 s late: whole from the first frame, both ways up |
+| the ledge missed from a sleeper's back, 13 to 33 s in one place | a slow swipe hops lower: every big sleeper lies 106 high (it was 98), the pile's top one 104 (96), as high as one hop still reaches; a hop off a big one goes a little higher | tests: one hop gets on to each; no ledge without a sleeper; the slow swipe; the plays |
 | a cat asleep in the wrong place helps nobody | he sniffs, his head comes up, one eye opens; after 5 s of waiting Dot says "He would wake for mud."; after 9 s he goes to the wall by himself | test: a thumb that stops too early on purpose, both settings, who then fetches mud and who only stands there; pictures |
 | narrow hot strips pressed into teeth | cut out of the pattern where two columns meet best, never pressed under 0.74 | test over every strip; pictures of every edge, upright |
 | flowers cut off straight | the base's cure (lipGap) holds for the ash ground | pictures of every edge, upright |
@@ -63,6 +65,14 @@ Branch `t-eng-w7face`, hash: see the last section. To play: `python3 tools/testl
 Normal: with the coat a bump costs the coat; without it a bump or a burn costs a heart. Easy: no hearts are lost. Two hearts lie on the way (place 7 and place 12). The flags give none back.
 
 ## Finger on the page, 390x844 and 844x390
+Wednesday, dff16e61e2, the sloppy child on Normal (the lead's four seeds; theirs was 301 s with seed 5):
+| seed | upright | sideways | hearts lost | longest quiet |
+|---|---|---|---|---|
+| 5 | 231 s | 254 s | 2 and 4 | 10.7 and 12.5 s |
+| 2 | 237 s | 226 s | 3 and 4 | 12.1 and 9.2 s |
+| 3 | 244 s | 253 s | 3 and 1 | 8.7 and 15.5 s |
+| 11 | 237 s | 250 s | 3 and 3 | 9.3 and 9.6 s |
+
 On 1fc00d8769 (Tue 12-29), every hand both ways up. After it only the cloud at the door was drawn behind the frame (e4e2986f48).
 | hand | upright | sideways | hearts lost |
 |---|---|---|---|
