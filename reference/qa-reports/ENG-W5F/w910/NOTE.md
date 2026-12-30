@@ -56,7 +56,10 @@ All three rounds, and doing nothing, on the guardians' frame. Page: `python3 too
 ## The paint, begun ($0)
 - He is carved from his own story pictures (`src/assets/story/drake/drake-sit`, `drake-bowed`) by `tools/art/magmadrake/parts.py` into one sheet of 68 KB, `drake-parts.webp`: head, jaw, neck, body sitting, body bowed, a paw. `src/game/drakePaint.ts` hangs them on the gray sketch's poses; without the sheet the gray is drawn. His eyes are drawn by code, for they look at somebody. `paint-1.webp`, from the built page.
 - His room, wall, stones, lava, coal, pot and cup: what World 9 and the story had painted, gathered by `tools/art/magmadrake/room.py` into `drake-room.webp` (57 KB); behind it `lair-drake-calm.webp`, dimmed; ground `ground/w9.webp`. `paint-2.webp`, `paint-3.webp`.
-- The stone a coal will land on glows in its cracks and steams, brighter to the end; no signs. A second mouth with its corner up for the laugh and the cup.
+- **Lit and red are never alike** (both judges, 12-29 and 12-30): where a coal will land the stone stays black in a pool of warm light, smaller and brighter till it is there; the red one is red all over, brighter till it goes, and sags. Between the stones only lava. `paint-4.webp`.
+- Sideways his hall goes on to the left (volcano, gold), three black pillars say how far Pokey can go; the floor has World 9's edge of pale ash; rock and lava are dark in their depth. The square ring is soft smoke.
+- He has hurt Pokey: 1.3 s of wide eyes, nothing flies, nothing is asked. "Is it for me?" comes in every play (a test with five hands: for a while who never hopped did not hear it), and the coal he kept in his mouth goes to Pokey's own stone.
+- A second mouth with its corner up for the laugh and the cup.
 - Not good yet: his spikes do not hang when he is wet, Pokey has no nod, the far eye of his bowed head sits high.
 
 ## Hooks in the frame

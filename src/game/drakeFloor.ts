@@ -25,7 +25,7 @@ export const FLOOR = {
   /** till the next one: after a hit, after one that landed (s) */ after: 1.25, landed: 1.5, /** the first */ first: 2.6, /** after the very first one: till it has sunk and is back */ seen: 1.9,
   /** he gets so many back, coal by coal; it flies to his nose so long (s) */ returns: { normal: [0, 1, 2, 2, 3], easy: [0, 1] }, nose: 0.46, /** so many hearts gone in it, and he is gentler */ mercy: 2, /** and red holds him so long (s) */ kind: 1.5,
   /** so many beside him that he did not go to: the next one comes to him; not to a push held on for so long (s): that one asks for a way, and knows nothing */ comes: 2, held: 3,
-  /** he has asked "Is it for me?", and keeps the next coal in his mouth till Pokey has said "No.", and so long more; never longer than (s) */ asks: 11, stays: 1,
+  /** he has asked "Is it for me?", and keeps the next coal in his mouth till Pokey has said "No.", and so long more; never longer than (s) */ asks: 11, /** he has hurt Pokey: so long he is sorry (s) */ sorry: 1.3, stays: 1,
   /** nothing done for so long: he does nothing either; then a gentle one, so slow (s) */ still: 2.5, offers: 5.5, gentle: 1.9,
   /** where it goes, hit by hit: 0 his own stone, 1 the one beside him */ goes: { normal: [0, 0, 1, 0, 1, 1, 0, 1, 0], easy: [0, 0, 1, 1] },
 } as const;
@@ -46,7 +46,7 @@ export class FloorRound implements GuardRound {
   get red() { return this.cost >= FLOOR.mercy ? FLOOR.kind : !this.easy && this.served > 3 ? FLOOR.later : FLOOR.holds; }
   get flies() { return this.gentle ? FLOOR.gentle : this.N.flies; }
   get out() { return this.one.out; }
-  again() { this.one.sets(this.stands); for (const q of this.stones) { q.hot = 0; q.gone = NaN; } Object.assign(this, { at: 1, phase: 'waits', t: 0, hold: 1.4, spill: 1, head: 1, laughs: 0, gentle: false, still: 0, hits: 0, hop: null, burn: null, no: 0, blow: 0, show: this.show === 'on' ? 'on' : null, hasty: false, away: 0, rally: 0, gets: 0, served: 0, single: false, talk: -1, waitsFor: 0, rush: 0, down: -1, push: 0, fired: false, pushT: 0 }); }
+  again() { this.one.sets(this.stands); for (const q of this.stones) { q.hot = 0; q.gone = NaN; } Object.assign(this, { at: 1, phase: 'waits', t: 0, hold: 1.4, spill: 1, head: 1, laughs: 0, gentle: false, still: 0, hits: 0, hop: null, burn: null, no: 0, blow: 0, show: this.show === 'on' ? 'on' : null, hasty: false, away: 0, rally: 0, gets: 0, served: 0, single: false, talk: -1, waitsFor: 0, sorry: 0, owes: false, kept: false, rush: 0, down: -1, push: 0, fired: false, pushT: 0 }); }
   given() { while (this.hits < this.need) { this.hits++; this.one.takes(1); } this.phase = 'waits'; this.hold = 9; this.show = null; }
   /** it comes down on the stone he is on */ get here(): boolean { return this.phase === 'flies' && this.to === this.at && !this.hop && !this.burn; }
   /** and a blow has it now */ get his(): boolean { return this.here && !this.rush && this.show !== 'on' && (this.gentle || this.t >= this.flies - Math.min(FLOOR.most, (this.hits ? this.N.open : this.N.first) + this.landed * FLOOR.learns)); }
@@ -59,15 +59,15 @@ export class FloorRound implements GuardRound {
   private hops(d: -1 | 1) { const to = this.at + d; if (this.hop || this.burn) return; if (!this.there(to)) { this.no = 0.35; this.out.push('no'); return; } this.hop = { x0: this.last.x, y0: this.last.y, to, t: 0 }; this.out.push('hops'); }
   private mouth() { const R = this.one.row; return { x: R.x - 62, y: R.floor - this.one.top - 26 }; }
   private throws() {
-    const plan = this.easy ? FLOOR.goes.easy : FLOOR.goes.normal, beside = this.show === 'on' || !this.gentle && (this.away < FLOOR.comes || (this.push !== 0 && this.pushT > FLOOR.held)) && plan[Math.min(this.hits, plan.length - 1)] === 1; this.to = this.at;
+    const plan = this.easy ? FLOOR.goes.easy : FLOOR.goes.normal, beside = this.show === 'on' || !this.gentle && !this.kept && (this.away < FLOOR.comes || (this.push !== 0 && this.pushT > FLOOR.held)) && plan[Math.min(this.hits, plan.length - 1)] === 1; this.to = this.at;
     if (beside) { const k = this.beside(); if (k !== null) this.to = k; else { this.phase = 'waits'; this.hold = 0.4; return; } }
-    const G = this.easy ? FLOOR.returns.easy : FLOOR.returns.normal; this.rally = 0; this.gets = this.show === 'on' || this.gentle || this.single ? 0 : Math.min(this.cost >= FLOOR.mercy ? 1 : 9, G[Math.min(this.served, G.length - 1)]); if (this.show !== 'on' && !this.gentle) this.served++; this.single = false;
+    const G = this.easy ? FLOOR.returns.easy : FLOOR.returns.normal; this.kept = false; this.rally = 0; this.gets = this.show === 'on' || this.gentle || this.single ? 0 : Math.min(this.cost >= FLOOR.mercy ? 1 : 9, G[Math.min(this.served, G.length - 1)]); if (this.show !== 'on' && !this.gentle) this.served++; this.single = false;
     this.phase = 'tells'; this.t = 0; this.out.push('tells');
   }
   /** the stone beside him that it can go to: one that is there, and black; by turns */
   private beside(): number | null { const can = ([this.side, -this.side] as const).map((d) => this.at + d).filter((i) => this.there(i) && !this.stones[i].hot); if (!can.length) return null; this.side = -Math.sign(can[0] - this.at) as 1 | -1; return can[0]; }
   /** the rally is over: so many stones are his */
-  private falls(n: number, tell: GuardTell) { const k = Math.min(n, this.need - this.hits), was = this.hits; this.best = Math.max(this.best, this.rally); if (this.rally >= 3) tell.cue('again'); this.rally = 0; this.takes = k; if (k <= 0) return; this.hits += k; this.away = 0; this.one.takes(k); tell.got(k); if (was < this.asks && this.hits >= this.asks) { tell.cue('wrist'); this.talk = 0; this.waitsFor = FLOOR.asks; this.answered = false; } }
+  private falls(n: number, tell: GuardTell) { const k = Math.min(n, this.need - this.hits), was = this.hits; this.best = Math.max(this.best, this.rally); if (this.rally >= 3) tell.cue('again'); this.rally = 0; this.takes = k; if (k <= 0) return; this.hits += k; this.away = 0; this.one.takes(k); tell.got(k); if (was < this.asks && this.hits >= this.asks) this.owes = true; }
   /** Pokey has hit it: back to his nose, or into the wall */
   private struck() {
     this.rally++; this.gentle = false; if (this.gets > 0 && (this.learnt === 0 || (!this.easy && this.rally === 1 && !this.landed))) { this.learnt = 1; this.dared = false; } /* (the first one he gets back, however close: everybody is to see it) */ this.out.push(this.dared ? 'high' : 'tap'); this.x0 = this.x; this.y0 = this.y; this.t = 0; const to = this.dared || this.gets <= 0 || this.hits + this.rally >= this.need ? null : this.beside();
@@ -75,8 +75,9 @@ export class FloorRound implements GuardRound {
   }
   /** his stone goes under, and he hops out to a black one */
   private sinks(i: number) { this.burn = { x0: this.stones[i].x, to: [1, 0, 2].find((k) => k !== i && this.there(k) && !this.stones[k].hot) ?? [1, 0, 2].find((k) => k !== i)!, t: 0 }; }
+  /** he has hurt Pokey, and is sorry: so long yet (s). Nothing flies, nothing is asked */ sorry = 0; private owes = false; /** the coal he kept in his mouth goes to Pokey's own stone */ private kept = false;
   /** what it cost him, in hearts, in this round: two gone, and he is gentler: one return at the most, no sparks, and red holds longer */
-  cost = 0; private costs(x: number, tell: GuardTell) { if (tell.missed(x) === 'heart') this.cost++; }
+  cost = 0; private costs(x: number, tell: GuardTell) { const c = tell.missed(x); if (c === 'heart') this.cost++; if (c !== 'nothing') { this.sorry = FLOOR.sorry; this.hold = Math.max(this.hold, FLOOR.sorry + 0.4); this.laughs = 0; } }
   private lands(tell: GuardTell) {
     const q = this.stones[this.to], him = this.to === this.at && !this.hop && !this.burn; this.phase = 'waits'; this.hold = FLOOR.landed; this.t = 0; this.out.push('splash');
     if (this.gentle) { this.gentle = false; return; } q.hot = 0.001; q.spark = false; if (this.show === 'on') { this.show = this.to as 0 | 1 | 2; this.hold = FLOOR.seen; if (this.still > FLOOR.still) this.still = FLOOR.offers; /* (who only watched has a gentle one to begin with) */ return; } if (this.rally) this.falls(this.rally, tell); if (him) { this.single = true; this.landed++; this.hasty = this.early; } else { this.whiffs++; this.away++; }
@@ -89,7 +90,7 @@ export class FloorRound implements GuardRound {
     if (h.pushes !== this.push) { this.push = h.pushes; this.pushT = 0; this.fired = false; } else this.pushT += dt;
     if (kick && !this.here) { blow = false; this.hops(kick); }
     if (this.push && !this.fired && (!this.here || this.pushT > FLOOR.slid)) { this.fired = true; if (!this.hop) this.hops(this.push); }
-    this.still = blow || h.pushes || !h.grounded || this.burn ? 0 : this.still + dt; this.blow = blow ? FLOOR.alive : Math.max(0, this.blow - dt); this.idle = blow || h.pushes ? 0 : this.idle + dt; if (this.idle > 10) tell.help(); if (this.talk >= 0) this.talk += dt; if (this.away >= FLOOR.comes) this.lost = true; if (this.lost && (this.talk < 0 || this.talk > 6)) tell.cue('light');
+    this.still = blow || h.pushes || !h.grounded || this.burn ? 0 : this.still + dt; this.blow = blow ? FLOOR.alive : Math.max(0, this.blow - dt); this.idle = blow || h.pushes ? 0 : this.idle + dt; if (this.idle > 10) tell.help(); this.sorry = Math.max(0, this.sorry - dt); if (this.owes && this.phase === 'waits' && !this.burn && !this.hop && !this.stones[this.at].hot && this.sorry <= 0) { this.owes = false; this.kept = true; tell.cue('wrist'); this.talk = 0; this.waitsFor = FLOOR.asks; this.answered = false; } if (this.talk >= 0) this.talk += dt; if (this.away >= FLOOR.comes) this.lost = true; if (this.lost && (this.talk < 0 || this.talk > 6)) tell.cue('light');
     if (this.hop) { this.hop.t += dt; if (this.hop.t >= FLOOR.hop) { this.at = this.hop.to; this.hop = null; this.out.push('stands'); } }
     // the stones: red holds him a second
     this.stones.forEach((q, i) => {
@@ -103,7 +104,7 @@ export class FloorRound implements GuardRound {
     // the coal
     this.t = this.phase === 'flies' && this.rush > 1 ? Math.min(this.flies - FLOOR.fist, this.t + dt * this.rush) : this.t + dt; const m = this.mouth();
     if (this.phase === 'waits') {
-      this.x = m.x; this.y = m.y; if (this.burn) return; if (this.waitsFor > 0) { if (!this.answered && (tell.told?.('wrist', 2) ?? true)) { this.answered = true; this.waitsFor = Math.min(this.waitsFor, FLOOR.stays); } this.waitsFor -= dt; this.still = 0; this.hold = Math.max(this.hold, 0.2); return; } this.hold -= dt; if (this.hold > 0) return;
+      this.x = m.x; this.y = m.y; if (this.burn) return; if (this.owes) { this.still = 0; return; } /* (first he asks) */ if (this.waitsFor > 0) { if (!this.answered && (tell.told?.('wrist', 2) ?? true)) { this.answered = true; this.waitsFor = Math.min(this.waitsFor, FLOOR.stays); } this.waitsFor -= dt; this.still = 0; this.hold = Math.max(this.hold, 0.2); return; } this.hold -= dt; if (this.hold > 0) return;
       if (this.still > FLOOR.still && this.show !== 'on') { if (this.still < FLOOR.offers) return; this.gentle = true; this.still = 0; } else if (this.hasty) this.gentle = true; this.hasty = false; this.throws();
     } else if (this.phase === 'tells') { this.x = m.x; this.y = m.y; if (this.t >= FLOOR.tells) { this.phase = 'flies'; this.t = 0; this.early = false; this.rush = 0; this.x0 = m.x; this.y0 = m.y; this.tx = this.stones[this.to].x; this.laughs = 0; this.out.push('comes'); } }
     else if (this.phase === 'flies') {

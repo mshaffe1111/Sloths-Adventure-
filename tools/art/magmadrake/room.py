@@ -18,6 +18,11 @@ for k, b in enumerate(((136, 252, 364, 369), (648, 252, 876, 369))): P[f'fire{k}
 P['flame'] = em.crop((923, 33, 987, 158))
 pot = hard(im(A + 'tea-pottin.webp'), 40); P['pot'] = pot.crop(pot.getbbox()).resize((210, 132), Image.LANCZOS)
 c = im(A + 'tea-cup0.webp'); m = Image.new('L', c.size, 0); ImageDraw.Draw(m).polygon([(34, 0), (206, 0), (206, 22), (240, 22), (240, 74), (200, 84), (182, 90), (162, 103), (164, 116), (78, 116), (80, 103), (58, 90), (40, 74), (34, 40)], fill=255); m = m.resize(c.size); o = c.copy(); o.putalpha(Image.fromarray(np.minimum(np.array(c.split()[3]), np.array(m)))); o = o.crop(o.getbbox()); P['cup'] = o.resize((o.width * 2 // 3, o.height * 2 // 3), Image.LANCZOS)
+# THE FLOOR'S EDGE of World 9, pale ash (ENG-W5H's ground-ash): two pieces without a flower, and both again the other way round. And the black pillars where his hall ends for Pokey
+ash = im(next(p for p in (f'{D}/w9-ash.webp', f'{D}/ground-ash.webp') if os.path.exists(p))); a1, a2 = ash.crop((1101, 2094, 1247, 2152)), ash.crop((1447, 2094, 1541, 2152)); rim = Image.new('RGBA', (480, 60), (0, 0, 0, 0)); x = 0
+for q in (a1, a2, a1.transpose(Image.FLIP_LEFT_RIGHT), a2.transpose(Image.FLIP_LEFT_RIGHT)): rim.paste(q, (x, 2)); x += q.width
+ImageDraw.Draw(rim).line([(0, 3), (480, 3)], fill=(58, 50, 50, 255), width=3); P['rim'] = rim
+kit = im('src/assets/kits/w9.webp'); P['pillar'] = kit.crop((1325, 0, 1446, 354)).resize((90, 263), Image.LANCZOS)
 at, x, y, h = {}, 2, 2, 0
 for n in P:
     if x + P[n].width > 1000: x, y, h = 2, y + h + 4, 0
