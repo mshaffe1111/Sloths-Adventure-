@@ -7,7 +7,7 @@ import { bentPainted, paintSmoke, paintSmokeThing } from './bentPaint.ts'; // (A
 type C = CanvasRenderingContext2D;
 const ease = (u: number) => { const k = Math.max(0, Math.min(1, u)); return k * k * (3 - 2 * k); };
 /** when (s from his coming): it is there; it looks round; it gets up; the cup */
-export const TEA = { comes: 0.3, looks: 0.35, rises: 0.6, stands: 1.05, cup: 1.1, done: 1.5, blown: 1.3, /** he climbs down to the chair he is given (SEAT: that chair, from the table's middle; its seat's height); and it has him for this long at the least */ sits: 1.25, stays: 0.9, /** up on his tree again, and nobody touches a thing, this long after: down once more */ asks: 2.7 } as const;
+export const TEA = { comes: 0.3, looks: 0.35, rises: 0.6, stands: 1.05, cup: 1.1, done: 1.5, blown: 1.3, /** he climbs down to the chair he is given (SEAT: that chair, from the table's middle; its seat's height); and it has him for this long at the least */ sits: 1.25, /** ... but only once nothing has touched the glass for this long */ free: 0.5, stays: 0.9, /** up on his tree again, and nobody touches a thing, this long after: down once more */ asks: 2.7 } as const;
 export const SEAT = { x: -104, up: 40 } as const;
 /** `x`, `y`: the floor under the table's middle; `t`: since he came; `gone`: since the breath came back (minus: not yet) */
 export function drawSmokeTable(c: C, x: number, y: number, t: number, gone: number, /** the one of smoke is on its way here still: its chair is empty */ empty = false, /** since he sat down on the small chair: then it takes the big one (minus: he has not) */ seat = -1): void {

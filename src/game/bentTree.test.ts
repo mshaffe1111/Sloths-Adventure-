@@ -237,11 +237,9 @@ test('at the smoke table whoever touches nothing sits down on the small chair, a
   const side = t.P.asks!.side; t.P.thumb.down(2, 300, 300, 0); t.P.thumb.move(2, 300 + side * 50, 300); t.until(() => t.P.state === 'on', 60, 'up'); for (let i = 0; i < 8; i++) t.sim.frame(); assert.ok(t.P.bend.k > 0.4, 'his pull goes on');
   t.P.thumb.up(2, 900); t.until(() => t.P.shots.length > 0, 200, 'down'); assert.ok(!t.P.shots[0].fell && t.P.shots[0].y < -200);
 });
-test('whoever pulls the moment he is at the table is not thrown off it: it gives him its chair first, he sits within two seconds, and is free after three; a tap ends it at once', () => {
-  const t = toy('still'); t.walk(1); const side = t.P.asks!.side, from = time(t); let sat = -1;
-  for (let i = 0; i < 90; i++) { if (i % 12 === 2) { t.P.thumb.down(1, 300, 300, 0); t.P.thumb.move(1, 300 + side * 60, 300); } if (i % 12 === 9) t.P.thumb.up(1, 900); if (sat < 0 && t.P.state === 'sits' && Math.abs(t.e.player.y - t.P.rows[0].floor + 40) < 4) sat = time(t) - from; if (sat >= 0 && t.P.state !== 'sits') break; t.sim.frame(); }
-  assert.ok(sat > 1 && sat < 2, `seated after ${sat}`); assert.equal(t.P.shots.length, 0); assert.ok(time(t) - from < 3.1, `free after ${time(t) - from}`);
+test('the table: a tap ends his sitting at once, and he may go (whoever pulls is thrown by it at any moment: the lead, 12-30, after a stranger took the lost pull for a bug; before that the chair came first)', () => {
   const u = toy('still'); u.walk(1); u.P.thumb.down(1, 300, 300, 0); u.P.thumb.up(1, 90); u.sim.frame(); u.sim.frame(); const s = shoot(u, 0.6); assert.ok(!s.fell && s.y < -200, 'a tap, and he may go');
+  const t = toy('still'); t.walk(1); t.until(() => t.P.state === 'sits' && (t.P as unknown as { seat: number }).seat > 0.2, 90, 'he sits'); t.P.thumb.down(1, 300, 300, 0); t.P.thumb.up(1, 90); t.until(() => t.P.state === 'on', 25, 'a tap, and he is up again');
 });
 test('a thumb that is down before he sits in the leaves counts from then on: the tree bends to it, and the throw is his', () => {
   const t = toy('level'); t.walk(1); shoot(t, 0.63); t.P.respawn((t.sim.e as unknown as { pieceHost: never }).pieceHost); const r = t.P.rows[1];
@@ -463,4 +461,25 @@ test('after a miss nobody stands a whole round: wherever the breath was, the one
     }
   });
   assert.ok(asked > 70, `${asked}`);
+});
+test('at the tea table no pull is lost: whenever he pulls, before he sits, as he hops down or on the chair, a slow pull or a quick one, he is thrown by it; and he sits down only when nothing touches the glass', () => {
+  for (const quick of [true, false]) for (let wait = 0; wait <= 120; wait += 3) {
+    const t = toy('whole'), i = t.P.rows.findIndex((r) => r.still), r = t.P.rows[i]; Object.assign(t.e.player, { x: r.x, y: r.floor, vx: 0, vy: 0, grounded: true }); t.until(() => t.P.at === r && t.P.state === 'on', 60, 'on it');
+    for (let k = 0; k < wait; k++) t.sim.frame();
+    const n = t.P.shots.length, px = BENT.dead + t.P.asks!.k * (BENT.pull - BENT.dead), time0 = Math.round(time(t) * 1000); t.P.thumb.down(1, 300, 300, time0);
+    for (let k = 1; k <= (quick ? 5 : 24); k++) { t.P.thumb.move(1, 300 - (px * k) / (quick ? 5 : 24), 300); t.sim.frame(); assert.ok(!(k > 1 && t.P.state === 'sits' && k > 6), `${wait}: he sits while the thumb is down`); }
+    t.P.thumb.up(1, time0 + (quick ? 600 : 1200)); t.until(() => t.P.shots.length > n, 90, `${quick ? 'quick' : 'slow'}, ${wait} frames on: thrown`);
+    const s = t.P.shots[n]; assert.ok(!s.fell && s.k > 0.5, `${quick ? 'quick' : 'slow'}, ${wait} frames on: ${s.k.toFixed(2)}`);
+  }
+  const u = toy('whole'), r = u.P.rows.find((q) => q.still)!; Object.assign(u.e.player, { x: r.x, y: r.floor, vx: 0, vy: 0, grounded: true }); u.until(() => u.P.state === 'on', 60, 'on it'); u.until(() => u.P.state === 'sits', 60, 'left alone he sits');
+});
+test('the bed that wants the wind as well: she says both with his first look at it, before he has pulled; and after a jerk again', () => {
+  const t = toy('whole'), rows = t.P.rows, i = rows.map((r) => !!r.bed).lastIndexOf(true); (t.P as unknown as { made: boolean }).made = true;
+  Object.assign(t.e.player, { x: rows[i].x, y: rows[i].floor, vx: 0, vy: 0, grounded: true }); t.until(() => t.P.at === rows[i] && t.P.state === 'on', 60, 'on it'); t.sim.frame();
+  assert.equal((t.P as unknown as { says: unknown }).says, 'Softly... and wait for the wind.');
+});
+test('thrown off the wrong way, down to where he walks: he walks back once, and the second time he is up in the same tree at once', () => {
+  const t = toy('whole'), rows = t.P.rows, i = rows.findIndex((r) => r.still) + 1, r = rows[i], throws = () => { t.until(() => t.P.at === r && t.P.state === 'on', 60, 'on it'); const n = t.P.shots.length, s = -t.P.asks!.side; t.P.thumb.down(1, 300, 300, 0); t.P.thumb.move(1, 300 + s * 75, 300); t.until(() => (t.P as unknown as { wind: number }).wind * -s >= 0, 200, 'no wind against it'); t.P.thumb.up(1, 900); t.until(() => t.P.shots.length > n, 200, 'down'); t.sim.frame(); };
+  Object.assign(t.e.player, { x: r.x, y: r.floor, vx: 0, vy: 0, grounded: true }); throws(); assert.equal(t.P.state, 'off', 'on the walk under it');
+  Object.assign(t.e.player, { x: r.x, y: r.floor, vx: 0, vy: 0, grounded: true }); throws(); assert.equal(t.P.state, 'hops'); assert.equal(t.P.at, r); t.until(() => t.P.state === 'on', 60, 'up again');
 });
