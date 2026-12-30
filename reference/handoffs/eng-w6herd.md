@@ -32,5 +32,5 @@ All on `t-eng-w6herd`, on main 0.10.29 (4b212821e).
 - In the story: `catSmall.ts` (sits, horn, after; his eyes alone in the arrival). Made by `reference/art/w3-cat/small.html`, `small.cjs`, `small.py`; after that `tools/art/journal/pack.py`.
 - The collar on its own neck is ART-W6's (`lightCatArt.ts` WORN).
 - The words have the lead's yes (12-30); the story text on his creature card goes to Matt with the pictures.
-- Open: the ending's card `story/cards/shadow-prowler.webp` still has the old head: ART-W6 has it. The word "Settled" under him in the creature book: SETTLED in `journal.ts` on ENG-W6A's branch.
+- The ending's card is ART-W6's (reference/art/w3-cat-card/). Open: The word "Settled" under him in the creature book: SETTLED in `journal.ts` on ENG-W6A's branch.
 - Learned: never move a folder's files while tests run in it, not even to a newer hash (I lost a run so); say no time that was not read from the clock.
