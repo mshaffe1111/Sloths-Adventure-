@@ -68,3 +68,5 @@ Round two alone, child, 16 seeds: middle 28 s, worst 44.
 - Ending (15-ending.jpg): the wave rolls on and is gone, the roll throws Pokey up, he comes down on the belly and stands on it.
 - 14-head-turned-over-tried.jpg: his head turned over too, tried and left: the grin becomes a sulk, the eye lies in the water, the crown has nowhere to sit.
 - Dot's cards (16-dots-cards.jpg, 6:27 PM ET): none lies on his face, wherever it is turned (the first one did, sideways). By touch on the real page each stands 2.1 to 2.6 s; none is wiped. "Stand where nobody else stands!" was seen in an Easy play, its time not measured.
+- After the lead's play (6:47 PM ET; 17-splash-and-foot.jpg): the row of white dots at the wave was the splash's first moment, nine drawn dots side by side; it is the game's own painted splash now. His front foot under the chin has his scales, light from above and claws.
+- guardreal.mjs (ENG-W6LIGHTS, b1335be501) on ee1007ddaf, Normal, both ways up: ordinary 96 and 98 s, lost 158 and 164 s, all to the goal card, every line of Dot's seen (4 of 4, 9 of 9).

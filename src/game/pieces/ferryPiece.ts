@@ -11,7 +11,7 @@ import { GUARDIANS, type Guardian, type GuardDoes, type GuardHim, type GuardianC
 import { Ferry, FERRY, type FerryEvent, type FerryRound, type FerryRow, type Guest } from '../ferry.ts';
 import { GuardianPiece } from './guardianPiece.ts';
 import { sound } from '../audio.ts';
-import { bellyAt, CROCUS_ART, drawBough, drawDeep, drawDepth, drawCrocus, drawCrown, drawFish, drawGuest, drawPads, foam, tailLine } from './ferryPaint.ts';
+import { bellyAt, CROCUS_ART, drawBough, drawDeep, drawDepth, drawCrocus, drawCrown, drawFish, drawGuest, drawPads, foam, spray, tailLine } from './ferryPaint.ts';
 
 export interface FerryLaid { row: FerryRow; /** the floor's id */ id: number }
 /** THE RIVER GOES BY between two rounds: so far (px), so fast (px/s), and so it sets off (px/s²) */
@@ -226,7 +226,7 @@ export class FerryPiece extends GuardianPiece {
   }
   /** the water flung up, and in round three what passes by: reeds, and at last the far bank */
   private river(c: C, host: PieceHost): void {
-    const f = this.f, R = f.row, F = FERRY, v = host.view; c.globalAlpha = 0.9; if (this.drops > 0) { c.fillStyle = '#eef2f4'; const x = f.dir < 0 && f.mode === 'dunk' ? R.x + F.rest : R.x + F.neck + 60, u = 1 - this.drops; for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(x + (i - 4) * 26 * (0.5 + u), R.water - Math.sin(Math.PI * Math.min(1, u * 1.1)) * (50 + 34 * ((i * 7) % 4)), 6, 0, 7); c.fill(); } }
+    const f = this.f, R = f.row, F = FERRY, v = host.view; c.globalAlpha = 0.9; if (this.drops > 0) spray(c, f.dir < 0 && f.mode === 'dunk' ? R.x + F.rest : R.x + F.neck + 60, R.water, 1 - this.drops);
     if (this.gone < 1) return; if (this.painted) { c.globalAlpha = 1; drawPads(c, v.x, v.x + v.w, (x) => R.water + 4 * Math.sin(x * 0.03 + host.t * 1.6), this.ran, host.t, [R.x + (f.round === 3 ? F.tip - 40 + (1 - f.far) * 1500 : 1e6), 1e9]); return; } c.strokeStyle = '#6a746f'; c.lineWidth = 5; c.lineCap = 'round'; const step = 260, at = -(this.ran % step); for (let x = Math.floor(v.x / step) * step + at; x < v.x + v.w + step; x += step) for (const d of [0, 14, 30]) { c.beginPath(); c.moveTo(x + d, R.water + 70); c.lineTo(x + d + 5, R.water + 14 - d); c.stroke(); }
     if (f.round !== 3) return; const bank = R.x + F.tip - 14 + (1 - f.far) * 1500; if (bank < v.x + v.w) { c.globalAlpha = 1; c.fillStyle = '#6f6d78'; c.fillRect(bank, R.y - 6, v.x + v.w - bank + 4, 700); c.fillStyle = '#8b8994'; c.fillRect(bank, R.y - 6, v.x + v.w - bank + 4, 7); }
   }

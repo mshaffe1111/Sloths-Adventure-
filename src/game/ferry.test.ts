@@ -183,3 +183,6 @@ test('THE ENDING: a wave on its way rolls on and is gone, and Pokey stands on hi
 test('NO CARD LIES ON HIS FACE: the page is told where it is in every step he plays, turned back or before him (12-30: the first card of all lay over the snapping mouth, sideways)', () => {
   for (const r of [1, 2, 3] as const) { let n = 0, back = 0; play('normal', r === 2 ? TWO(false) : RUNS, 25, r, (T, f) => { const out: Array<{ x0: number; y0: number; x1: number; y1: number }> = []; (T.q as unknown as FerryPiece).guideDangers(out); const x = FERRY_LAID.x + (f.turned ? 160 : 260), y = FERRY_LAID.y; n++; if (f.turned) back++; assert.ok(out.some((b) => b.x0 < x && b.x1 > x && b.y0 < y && b.y1 > y), `round ${r}, ${f.mode}`); }); assert.ok(n > 100 && (r === 3 || back > 30), `${r}: ${n}, ${back}`); }
 });
+test('THE SPLASH IS THE PAINTED ONE, and no drops are drawn in a row on the water: they read as a ruler under his chin (the lead, 12-30)', () => {
+  const read = (f: string) => readFileSync(new URL(f, import.meta.url), 'utf8'), river = read('./pieces/ferryPiece.ts').split('private river(')[1].split('private guest(')[0]; assert.match(river, /spray\(c,/); assert.doesNotMatch(river, /c\.arc\(/); assert.match(read('./pieces/ferryPaint.ts').split('export function spray(')[1].split('export function')[0], /drawFx\(c, 'splash'/);
+});
