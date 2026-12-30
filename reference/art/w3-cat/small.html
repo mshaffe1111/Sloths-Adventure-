@@ -1,0 +1,9 @@
+<!doctype html><!-- THE CAT OF 3-10 AS THE STORY SHOWS HIM (src/game/catSmall.ts; ENG-W6HERD, 12-30): his own parts, put together by the level's own drawing. small.cjs takes the picture -->
+<body style="margin:0;background:transparent"><canvas id=c></canvas><script type=module>
+import { CAT, CatHall } from '/src/game/lightCat.ts'; import { drawCat, loadCatArt, poseOf } from '/src/game/lightCatArt.ts'; import { CAT_HALL } from '/src/game/direct/level310.ts';
+// (how he sits, before; how the horn finds him, low and hot; how he did none of it, after)
+const L = [['sits', {}, {}, 'up', 1.01], ['puzzled', { t: 0.3 }, { wide: 0, shut: 0.34, tail: 0.95, paw: 0, ask: false }, 'flat', 1.01], ['aloof', { t: 1.2 }, { tail: 0.5, pact: 0.2 }, 'one', 1.01]];
+const Z = 2, W = 460, HH = 300, FX = 230, cv = document.getElementById('c'); cv.width = W * L.length * Z; cv.height = HH * Z; const c = cv.getContext('2d');
+const go = () => { if (!loadCatArt()) return setTimeout(go, 100); L.forEach(([m, o, p, ears, t], i) => { const H = new CatHall(CAT_HALL, CAT.normal, false); H.round = 1; H.up = 1; Object.assign(H, { mode: m, t: 0.6, x: 0, d: 1, secs: 1.2 }, o); H.R = { ...H.R, floor: 0 }; H.bead.mode = 'rests'; H.eyes = { x: 420, h: 75 };
+  c.save(); c.scale(Z, Z); c.translate(i * W + FX, HH - 14); drawCat(c, H, t, { ...poseOf(H, t), ...p }, ears); c.restore(); }); document.title = 'done'; }; go();
+</script>

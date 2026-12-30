@@ -2,7 +2,7 @@
  * The ten guardians and the secret one: what they say before the fight (every attempt, so it stays short) and after it. One with an empty
  * `intro` says nothing: his level opens on him (bossSpeaksFirst).
  * Each guardian wears an iron collar with thorns on the inside, the Iron Pact, and each one is a prisoner of a promise that was made in grief.
- * They are fought hard and forgiven: the more of them Pokey beats, the more he learns about who put the collars on and why.
+ * They are met, or fought hard, and forgiven: the more of them Pokey gets past, the more he learns about who put the collars on and why.
  */
 import { chapter, type Beat } from './storyDsl.ts';
 import type { SceneMood, StoryCue, StoryPanel, StorySting } from './story.ts';
@@ -71,17 +71,22 @@ export const BOSS_STORIES: Record<number, BossStory> = {
   3: {
     intro: [
       { speaker: 'Shadow Prowler', text: 'Word came down the river that the snake lost to a sloth. I did not believe it. I still do not.', boss: 'calm' },
-      { speaker: 'Shadow Prowler', text: 'You will not hit what you cannot find, little sloth. I am the dark between the threads. I try to be.' },
+      { speaker: 'Shadow Prowler', text: 'You will not see me coming, little sloth. I am the dark between the threads. I try to be.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I can wait.' },
       { speaker: 'Shadow Prowler', text: 'Everyone says that. Then they hurry. Everyone hurries. Not one has lasted me past the second hour.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I never learned how to hurry.', pokey: 'determined' },
     ],
     defeat: [
-      { speaker: 'Shadow Prowler', text: 'Two hours, and you did not look at the sky once. I got tired first. That has never happened to me.' },
-      { speaker: 'Pokey', text: 'Two hours? Try two days on a vine sometime.', sting: 'laugh' },
+      { speaker: 'Shadow Prowler', text: 'That was not a game. I was resting. I do my resting very fast.', boss: 'calm' },
+      { speaker: 'Pokey', text: 'You purred.', sting: 'laugh' },
+      { speaker: 'Shadow Prowler', text: 'That was the cave.', boss: 'calm' },
+      { speaker: 'Shadow Prowler', text: 'My collar has gone quiet. It is never quiet for long. So listen.', boss: 'calm', cue: 'tender', intensity: 0.3 },
       { speaker: 'Shadow Prowler', text: 'Meeca went north, toward the clouds. The thorns on our necks are called the Iron Pact. Ask the others how it began. I am not permitted to say.', boss: 'calm', cue: 'reveal', intensity: 0.35 },
     ],
-    tip: 'Shadow Prowler slips into the dark and comes out behind you. Keep a moon pool at your back, and hit him where he glows.',
+    // (nobody beats him: his own line stands on the card at the end of the level, direct/level310.ts)
+    won: '',
+    scene: { title: 'Only Resting', hint: 'Meet the guardian of World 3.' },
+    tip: 'He guards the dark. He cannot leave a light alone.',
   },
   4: {
     intro: [

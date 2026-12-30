@@ -1,9 +1,9 @@
 """THE CAT OF 3-10, carved from the Shadow Prowler's own fight frames, $0 (ENG-W6HERD; big() after DIRECT-64's and ART-W6's). One head, on its collar, for every body; its eyes are taken out and painted anew, for they live."""
 import json,os,sys; import numpy as np,cv2; from scipy import ndimage as nd; from PIL import Image
-R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../'); L=open(R+'src/game/prowlerAnimData.ts').read().split('\n'); _d=json.JSONDecoder()
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../'); L=open(R+'reference/art/w3-cat/src/prowlerAnimData.ts').read().split('\n'); _d=json.JSONDecoder()
 def _get(n):
     l=[l for l in L if l.startswith('export const '+n)][0]; return _d.raw_decode(l[l.index('= {')+2:])[0]
-CLIPS=_get('PROWLER_CLIPS'); FR=_get('PROWLER_ANIM_FRAMES'); SHEET=Image.open(R+'src/assets/enemies/prowler-anim.webp').convert('RGBA')
+CLIPS=_get('PROWLER_CLIPS'); FR=_get('PROWLER_ANIM_FRAMES'); SHEET=Image.open(R+'reference/art/w3-cat/src/prowler-anim.webp').convert('RGBA')
 def cut(n): f=FR[n]; return SHEET.crop((f['x'],f['y'],f['x']+f['w'],f['y']+f['h']))
 U=6  # dots a source px
 def big(a):

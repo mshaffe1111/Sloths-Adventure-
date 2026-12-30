@@ -59,7 +59,7 @@ export function drawBead(c: C, H: CatHall, t: number, which: 'both' | 'shine' | 
   c.fillStyle = 'rgba(255,240,178,.5)'; const q = r * (1.9 + 0.2 * Math.sin(t * 7)); c.beginPath(); for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4, R = k % 2 ? r * 0.95 : q; c.lineTo(bx + Math.cos(a) * R, y + Math.sin(a) * R); } c.closePath(); c.fill();
   c.fillStyle = K.warm; c.strokeStyle = '#d99a33'; c.lineWidth = 1.8; c.beginPath(); c.arc(bx, y, r, 0, 7); c.fill(); c.stroke(); c.fillStyle = K.heart; c.beginPath(); c.arc(bx, y, r * 0.66, 0, 7); c.fill();
 }
-export interface Pose { /** his shoulders and his hips over the floor (px) */ front: number; back: number; /** how long he is */ long: number; /** his hips to the side: the wiggle */ sway: number; head: number; /** his pupils, 0 slits to 1 all black */ wide: number; shut?: number; ears: number; tail: number; paw: number; lick?: number; at?: number; ask?: boolean; walk?: number; you?: boolean; /** one eye open: he is only washing, you see */ peeks?: boolean; /** he looks the other way */ aloof?: boolean }
+export interface Pose { /** the light of his collar, where it is not his rule's to say */ pact?: number; /** his shoulders and his hips over the floor (px) */ front: number; back: number; /** how long he is */ long: number; /** his hips to the side: the wiggle */ sway: number; head: number; /** his pupils, 0 slits to 1 all black */ wide: number; shut?: number; ears: number; tail: number; paw: number; lick?: number; at?: number; ask?: boolean; walk?: number; you?: boolean; /** one eye open: he is only washing, you see */ peeks?: boolean; /** he looks the other way */ aloof?: boolean }
 /** what he is doing now, as a pose */
 export function poseOf(H: CatHall, t: number): Pose {
   const p: Pose = { front: 58, back: 60, long: 128, sway: 0, head: 0, wide: 0.35, ears: 0, tail: 0.25 * Math.sin(t * 1.6), paw: 0 }, T = H.t;
@@ -115,12 +115,13 @@ interface Eased { /** where the light is when he has it (px in the world) */ mou
 const EASED = new WeakMap<CatHall, Eased>();
 /** his neck is so far before his middle, on every body: his face stays where it was */
 const AT = 17;
-export function drawCat(c: C, H: CatHall, t: number) {
-  if (!loadCatArt()) return; const P = poseOf(H, t), F = H.R.floor, B = bodyOf(H, P), b: CatPart = CAT_PARTS[B.b], T = H.t, air = H.mode === 'leaps' || H.mode === 'down', flat = H.mode === 'flat';
+/** `P`: another pose than the one his rule asks for, and `ears`: how he holds them (his story pictures, reference/art/w3-cat/small.html) */
+export function drawCat(c: C, H: CatHall, t: number, P: Pose = poseOf(H, t), ears0?: keyof typeof EARS) {
+  if (!loadCatArt()) return; const F = H.R.floor, B = bodyOf(H, P), b: CatPart = CAT_PARTS[B.b], T = H.t, air = H.mode === 'leaps' || H.mode === 'down', flat = H.mode === 'flat';
   // his shadow, on what is under him
   c.fillStyle = 'rgba(6,8,20,.42)'; c.beginPath(); c.ellipse(H.x - H.d * 14, F - (H.onto !== null && !air ? H.h : 0) - 1, flat ? 120 : 84, 8, 0, 0, 7); c.fill();
   c.save(); c.translate(H.x, F - H.h); c.scale(H.d, 1); c.lineJoin = c.lineCap = 'round'; if (H.mode === 'leaps') { c.translate(0, -50); c.rotate((P.at! - 0.45) * 0.9); c.translate(0, 50); }
-  const want = earsOf(H, P); let E = EASED.get(H); const n = b.neck!, by = n[1] + B.dy + (P.lick ? 2 * P.lick : 0) + (H.mode === 'washes' && H.spots === 2 && !H.sees ? 14 + 3 * Math.sin(T * 2) : 0), dt = E ? t - E.t : 9;
+  const want = ears0 ? EARS[ears0] : earsOf(H, P); let E = EASED.get(H); const n = b.neck!, by = n[1] + B.dy + (P.lick ? 2 * P.lick : 0) + (H.mode === 'washes' && H.spots === 2 && !H.sees ? 14 + 3 * Math.sin(T * 2) : 0), dt = E ? t - E.t : 9;
   // (his chin never in the floor)
   const y1 = air ? by : Math.min(by, -66), eyesAt = { x: H.x + H.d * (AT + 62), y: F - H.h + y1 + 22 }, dx = (H.eyes.x - eyesAt.x) * H.d, dy = F - H.eyes.h - eyesAt.y, off = Math.hypot(dx, dy) || 1, calm = P.you || P.aloof || (P.shut ?? 0) > 0.6, turn1 = B.turn + (calm ? 0 : Math.max(-0.2, Math.min(0.2, Math.atan2(dy, Math.max(40, dx)) * 0.28))) + (P.ask ? 0.2 * Math.sin(T * 3) : 0);
   if (!E || dt > 0.4 || dt < 0) { E = { mouth: { x: 0, y: 0 }, t, x: 0, y: y1, turn: turn1, e: { ...want }, body: B.b, since: t, mode: H.mode }; EASED.set(H, E); } else { const k = Math.min(1, dt * 16), g = Math.min(1, dt * 12); E.t = t; E.y += (y1 - E.y) * k; E.turn += (turn1 - E.turn) * k; for (const q of ['n', 'nt', 'f', 'ft'] as const) E.e[q] += (want[q] - E.e[q]) * g; E.e.back = want.back; if (H.mode !== E.mode) { E.mode = H.mode; E.since = t; } }
@@ -146,7 +147,7 @@ export function drawCat(c: C, H: CatHall, t: number) {
   const lx = calm ? 0 : dx / off, ly = calm ? 0 : dy / off, open = 1 - (P.shut ?? 0);
   for (const near of [false, true]) { const [x, y, rx, ry] = CAT_EYES[near ? 'near' : 'far']; c.save(); c.translate(x, y); eye(c, near, rx, ry, lx, ly, P.peeks && near ? 0.9 : H.smug ? 0.45 : open, P.wide); c.restore(); }
   // (it stays on him: only its light goes out as he is himself again, and in the last picture it is back, faintly. The lead, 12-30: how the collars fall is World 10's to show)
-  part(c, 'collar', 0.84, 0.8); part(c, 'ruff'); const pact = collarLight(H); c.save(); c.translate(-0.5, 4); glow(c, -8, -27, 25, 0.75 * pact, RED); c.fillStyle = `rgb(${Math.round(70 + 185 * pact)},${Math.round(62 + 42 * pact)},${Math.round(78 + 4 * pact)})`; c.strokeStyle = K.ink; c.lineWidth = 1.8; c.beginPath(); c.moveTo(-8, -34); c.lineTo(-3.4, -27); c.lineTo(-8, -20); c.lineTo(-12.6, -27); c.closePath(); c.fill(); c.stroke(); c.restore();
+  part(c, 'collar', 0.84, 0.8); part(c, 'ruff'); const pact = P.pact ?? collarLight(H); c.save(); c.translate(-0.5, 4); glow(c, -8, -27, 25, 0.75 * pact, RED); c.fillStyle = `rgb(${Math.round(70 + 185 * pact)},${Math.round(62 + 42 * pact)},${Math.round(78 + 4 * pact)})`; c.strokeStyle = K.ink; c.lineWidth = 1.8; c.beginPath(); c.moveTo(-8, -34); c.lineTo(-3.4, -27); c.lineTo(-8, -20); c.lineTo(-12.6, -27); c.closePath(); c.fill(); c.stroke(); c.restore();
   ear(41, -12, ears.n - flick, ears.nt, 1, ears.back > 0 && ears.n < -30);
   if (P.lick !== undefined) { c.fillStyle = '#d98f97'; c.strokeStyle = K.ink; c.lineWidth = 1.6; c.beginPath(); c.ellipse(74, 60 + 2 * P.lick, 4.6, 5.5 + 2.5 * P.lick, 0, 0, 7); c.fill(); c.stroke(); }
   c.restore();

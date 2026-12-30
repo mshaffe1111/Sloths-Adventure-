@@ -195,7 +195,6 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["hint.3-8.thorns", "3-8", "stage hint", "info", "Thorn vines hang between the lianas. Swing past without touching the thorns", null, null, null, "thorn vine"],
   ["hint.3-9.shiny", "3-9", "stage hint", "info", "Something shiny, far out from the top of that tree...", "Something shiny out there... too far, for now.", null, null, "golden seed"],
   ["hint.3-9.two", "3-9", "stage hint", "info", "Two prowlers! Keep one in front of you", null, null, null, "prowlers"],
-  ["boss.prowler.pounce", "3-10", "boss", "info", "He crouches and marks a spot, then pounces on it. Get out of the ring!", "He'll pounce on the ring. Get out!", null, null, "landing ring"],
   ["hint.3-9.ring", "3-9", "stage hint", "lock", "The ring! They will come out of the dark. Drive them all off to open the way", null, null, null, null],
   ["lock.ring.prowlers", "3-9", "guide", "lock", "Prowlers out of the dark! Drive them all off to open the way", "Prowlers! Drive them all off to open the way.", null, null, "thorn gate"],
   ["eng.vine.hit.ground", "3-5", "guide", "help", "Ouch! When a vine opens an eye, stand still, or duck", "Ouch! Lift your thumb when its eye opens.", null, "lift", "thorn vine"],

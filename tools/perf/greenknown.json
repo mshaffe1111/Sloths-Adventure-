@@ -36,7 +36,6 @@
   "src/assets/w3-37/tunnel-wall.webp": {"blocks": 10, "paint": "mossy grass"},
   "public/pwa-192x192.png": {"blocks": 9, "paint": "the leaves behind Pokey"},
   "public/apple-touch-icon.png": {"blocks": 8, "paint": "the leaves behind Pokey"},
-  "src/assets/enemies/prowler-anim.webp": {"blocks": 8, "paint": "its green eyes"},
   "src/assets/w3-36/rock-face.webp": {"blocks": 7, "paint": "a mossy stone"},
   "src/assets/w1-19/w1-roost.webp": {"blocks": 6, "paint": "a leaf"},
   "src/assets/story/cards/stone-golem.webp": {"blocks": 6, "paint": "misty jungle"},

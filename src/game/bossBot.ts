@@ -11,7 +11,6 @@
 import { BossPlay, DT } from './bossPlay.ts';
 import type { Pad } from './bossPlay.ts';
 import type { Platform } from './types.ts';
-import { PROWLER_POOLS, POOL_HALF } from './prowlerPools.ts';
 
 export interface Rect {
   x: number;
@@ -517,59 +516,6 @@ export const crocTactic: Tactic = (bot) => {
   return { kind: 'stand', x, ledge: null };
 };
 
-/**
- * Shadow Prowler: stand with a moon pool at his back (the shadow step then comes out in the light), run from a pounce, back off a claw
- * combo, get up on the high shelf from a dash. In an opening, go for the glow.
- */
-export const prowlerTactic: Tactic = (bot) => {
-  const a = bot.sim.arena;
-  const b = bot.sim.boss;
-  const p = bot.p;
-  const bl = bot.belief;
-  const br = b.ai!;
-  for (const h of bot.sim.e.hazards) {
-    if (h.kind !== 'shock' || h.warn > 0) continue;
-    const toward = Math.sign(p.x - h.x) === Math.sign(h.vx);
-    const eta = Math.abs(p.x - h.x) / Math.max(1, Math.abs(h.vx));
-    if (toward && eta < 0.32 && eta > 0.05 && !bot.on) return { kind: 'hop', dbl: false };
-  }
-  if (believesOpen(bot)) return { kind: 'hit', spot: bot.sim.spot! };
-  if ((bl.state === 'tell' || bl.state === 'act') && bl.move === 'streak') {
-    // up on the nearest shelf (or, already in the air, over him)
-    if (bot.on) return { kind: 'stand', x: p.x, ledge: bot.on };
-    const near = bot.ledges.map((l) => bot.live(l)).sort((l1, l2) => Math.abs((l1.x0 + l1.x1) / 2 - p.x) - Math.abs((l2.x0 + l2.x1) / 2 - p.x))[0];
-    return { kind: 'stand', x: Math.max(near.x0 + 30, Math.min(near.x1 - 30, p.x)), ledge: near };
-  }
-  if ((bl.state === 'tell' || bl.state === 'act') && bl.move === 'pounce' && br.move === 'pounce' && (br.state === 'tell' || br.state === 'act')) {
-    // out of the ring he will land on (it is marked from the start of the crouch)
-    const aim = br.d.aim ?? p.x;
-    const away = p.x < b.x ? -1 : 1;
-    let x = aim + away * 340;
-    if (x < a.left + 30 || x > a.right - 30) x = aim - away * 340;
-    return { kind: 'stand', x, ledge: null };
-  }
-  if (bl.state === 'tell' && bl.move === 'clawCombo') {
-    const away = p.x < b.x ? -1 : 1;
-    return { kind: 'stand', x: Math.max(a.left + 20, Math.min(a.right - 20, b.x + away * 520)), ledge: null };
-  }
-  if (bl.state === 'act' && bl.move === 'clawCombo') {
-    const away = p.x < b.x ? -1 : 1;
-    return { kind: 'stand', x: Math.max(a.left + 20, Math.min(a.right - 20, b.x + away * 540)), ledge: null };
-  }
-  if ((bl.state === 'tell' || bl.state === 'act') && bl.move === 'shadowStep' && br.state === 'act' && !br.d.crashed) {
-    // he came out of the dark beside him: jump the slash
-    return { kind: 'hop', dbl: true };
-  }
-  if (bot.on && br.state === 'act') return { kind: 'stand', x: p.x, ledge: bot.on };
-  // otherwise: on the floor with a moon pool behind him, on the side away from the boss
-  const side = b.x > p.x ? -1 : 1;
-  const spots = PROWLER_POOLS.map((dx) => a.left + dx - side * 215).filter((x) => x > a.left + 30 && x < a.right - 30);
-  let x = spots.sort((u, v) => Math.abs(u - p.x) - Math.abs(v - p.x))[0] ?? p.x;
-  if (Math.abs(x - b.x) < 260) x = spots.find((s) => Math.abs(s - b.x) >= 260) ?? x;
-  void POOL_HALF;
-  return { kind: 'stand', x, ledge: null };
-};
-
-export const TACTICS: Record<string, Tactic> = { '1-10': venomTactic, '2-10': crocTactic, '3-10': prowlerTactic };
+export const TACTICS: Record<string, Tactic> = { '1-10': venomTactic, '2-10': crocTactic };
 
 export { DT };

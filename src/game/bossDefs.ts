@@ -23,7 +23,6 @@ import {
   makeHazard,
 } from './bossAI.ts';
 import type { BossCtx, BossDef, MoveDef } from './bossAI.ts';
-import { inMoonPool } from './prowlerPools.ts';
 import { GUST, PILLAR, SCREECH, pillarFor, rockShower, slamPillar, slamSide, standing } from './sovereignFight.ts';
 import type { SkyPillar } from './sovereignFight.ts';
 import { screechBeak } from './sovereignSprite.ts';
@@ -147,16 +146,6 @@ const impact = (b: BossEntity, c: BossCtx, shake: number, color: string) => {
   c.thud(true);
   c.debris(b.x, c.arena.floor - 8, color);
 };
-
-/**
- * The Shadow Prowler's pounce: the crouch and the leap (s), how high it arcs (kept under the boss bar on a phone held sideways), the
- * ring marking the landing (half-width), and the share of the leap after which he hurts: only coming down, onto the ring, so the ring
- * is the whole of the danger (QA gate: hits 40 px outside it, from his body on the way and the ripples at once)
- */
-/** how high the Prowler's dash hurts: flat out he is this low, so a jump (even a single one, at its top) clears him (QA gate) */
-export const DASH_HIGH = 70;
-
-export const POUNCE = { tell: 0.75, act: 1.0, height: 140, ring: 270, strikeFrom: 0.75 };
 
 // ───────────────────────────── 1. Venom Fang: emerald boa ─────────────────────────────
 
@@ -403,215 +392,6 @@ const CROC: BossDef = {
         });
       },
     },
-  },
-};
-
-// ───────────────────────────── 3. Shadow Prowler: night jaguar ─────────────────────────────
-
-/**
- * The painted jaguar drawn 2.8 times its old size is 2.18 world units to a painted pixel, so every box below was measured off the frames:
- * dx is forward of the body's middle (negative = behind it) and dy is the height above the floor.
- */
-/** the fights in which the moonlight hint has been said (once a fight; a retry makes a new boss) */
-const prowlerHinted = new WeakSet<object>();
-
-const PROWLER: BossDef = {
-  world: 3,
-  name: 'Shadow Prowler',
-  // a giant: long and low, so he is not reached by climbing but by being in the right place when a spot lights up
-  scale: 2.8,
-  w: 390,
-  h: 170,
-  artDy: 0,
-  speed: [70, 100, 138],
-  prefer: 420,
-  gap: [1.3, 0.95, 0.7],
-  chain: 0.45,
-  color: '#c084fc',
-  color2: '#3b0764',
-  // fourteen hits, two hit points a hit
-  hp: 28,
-  hits: 14,
-  // an opening after a move takes a jab, a cross and a hook (two segments), then he pulls back; a stun in the moonlight is not capped
-  openCap: 4,
-  openCue: true,
-  // (QA gate: a heart lost on a low ledge over his head while he faded, and one tapping beside him as a move began) his body never
-  // hurts by touch: only his strikes do, each after its wind-up
-  // the floor a little lower on the screen, so the top of a pounce stays under the boss bar on a phone held sideways (QA gate)
-  floorAt: 0.84,
-  // (QA gate: on a fresh phone Dot said nothing all fight) the first-time tips
-  guide: {
-    start: 'He hides in the dark. Stand by a moon pool, dodge, and hit him where he glows!',
-    3: 'The glowcaps are out! Watch for his eyes and the rings on the floor.',
-  },
-  bodyGrace: 99,
-  // He has no one weak point. Where it opens depends on what he has just done, and the glow shows where: the glowing eyes after a shadow
-  // step (he is right at you), the throat after the claw combo, the arched back after a pounce (jump onto it), the tail after the dash
-  // (it swings round toward you), and the belly when he is stunned. The ember while he is covered sits on the head
-  weak: { dx: 133, dy: 92, w: 130, h: 100 },
-  weakByMove: {
-    shadowStep: { dx: 133, dy: 92, w: 130, h: 100 },
-    clawCombo: { dx: 45, dy: 50, w: 140, h: 100 },
-    pounce: { dx: -9, dy: 148, w: 170, h: 90 },
-    streak: { dx: -190, dy: 52, w: 130, h: 100 },
-  },
-  weakStun: { dx: 46, dy: 70, w: 190, h: 130 },
-  aimText: 'TOO TOUGH! HIT THE GLOW',
-  arenaW: 1500,
-  lair: 'prowler',
-  entrance: { eye: [150, 255, 225], dark: [1, 8, 10] },
-  // the Glowcap Sinkhole: low stone shelves at each side and a high one in the middle, and a hanging liana between the middle and the right
-  perches: [
-    { dx: 170, up: 115, w: 250 },
-    { dx: 520, up: 195, w: 230 },
-    { dx: 1100, up: 115, w: 230 },
-  ],
-  vines: [{ dx: 900, top: 340, bottom: 110 }],
-  // at 35% the glowcaps go dark: only the moon pools still shine
-  onPhase: (phase, _b, c) => {
-    if (phase !== 3) return;
-    // (between the fighters, not by the left fence where it hugged the screen's edge)
-    c.text('THE GLOWCAPS GO DARK!', (c.px + _b.x) / 2, c.arena.floor - 250, '#7dffe0');
-    c.shake(0.5);
-  },
-  moves: {
-    // a quick crouch, then a long pounce to where you were standing. From the second phase the landing sends a wave along the floor
-    // (2026-10-26, QA: a double jump on the spot was hit, and standing still was not. He picks his spot as the crouch BEGINS, a moonlit
-    // ring marks it (bossCues.ts), and he lands on it: getting out of the ring is the dodge, and there is time for it after a 0.8 s
-    // reaction. Jumping straight up into a leaping cat still meets him: bossTells.test.ts)
-    pounce: (() => {
-      const m = leapMove({
-        // (0.55 until QA: in the dark a pounce took two hearts unseen; the crouch now lasts long enough to read)
-        tell: POUNCE.tell,
-        act: POUNCE.act,
-        // (the openings are timed to be reached from outside the ring: bossFair.test.ts)
-        rec: 3.6,
-        height: POUNCE.height,
-        min: 260,
-        // (no floor ripples any more: QA gate, they crossed a hero running back in for the opening, which must be safe)
-        onLand: (b, c) => impact(b, c, 0.55, '#7c3aed'),
-      });
-      const leap = m.onAct!;
-      const fly = m.tick!;
-      m.tick = (b, c, dt, t) => {
-        fly(b, c, dt, t);
-        const br = b.ai!;
-        // landed: already turned away from you (the recovery keeps it so)
-        if (t >= POUNCE.act - 1e-6) b.facing = c.px >= b.x ? -1 : 1;
-        if (t < POUNCE.act * POUNCE.strikeFrom) {
-          br.hurt = [];
-          return;
-        }
-        // nothing outside the ring ever hurts: what hurts is cut to the ring, less Pokey's half-width and a margin (QA gate: a heart
-        // lost just past the ring's edge)
-        const lo = br.d.aim - POUNCE.ring + 35;
-        const hi = br.d.aim + POUNCE.ring - 35;
-        br.hurt = br.hurt
-          .map((h) => ({ ...h, x: Math.max(lo, h.x), w: Math.min(hi, h.x + h.w) - Math.max(lo, h.x) }))
-          .filter((h) => h.w > 0);
-      };
-      // he lands, then turns his back on you, his arched back the glowing spot (QA gate: he faced Pokey with the spot behind him)
-      m.recFaceAway = true;
-      m.softBody = true;
-      m.onTell = (b, c) => {
-        // never so near a fence that a hero there cannot get out of it: at a fence he is left just outside the ring (QA gate: a ring
-        // came down on Steph at the left tree, and running left only met the wall)
-        const keep = POUNCE.ring + 40;
-        b.ai!.d.aim = Math.max(c.arena.left + keep, Math.min(c.arena.right - keep, c.px));
-      };
-      m.onAct = (b, c) => {
-        leap(b, c);
-        const br = b.ai!;
-        br.d.x1 = br.d.aim ?? br.d.x1;
-        b.facing = br.d.x1 >= b.x ? 1 : -1;
-      };
-      m.guide = 'He crouches and marks a spot, then pounces on it. Get out of the ring!';
-      return m;
-    })(),
-    // vanishes and comes out right behind you for a slash. He comes out behind you, so with a moon pool at your back the light will
-    // not let him appear: he is caught, stunned and wide open
-    shadowStep: {
-      // (0.55 until the QA gate: every attack winds up for at least 0.6 s)
-      tell: 0.7,
-      act: 0.3,
-      // (2.5 until the QA gate: from a low shelf over him, by touch, the first hit came at up to 2.56 s)
-      rec: 3.2,
-      pose: 'fade',
-      softBody: true,
-      guide: 'He fades away to come out behind you. With a moon pool at your back, the light catches him!',
-      crashText: 'CAUGHT IN THE MOON!',
-      stunAfter: () => 3.0,
-      // the first time, say what the light is for
-      onTell: (b, c) => {
-        if (prowlerHinted.has(b)) return;
-        prowlerHinted.add(b);
-        c.text('MOONLIGHT BLOCKS HIS STEP!', c.px, c.arena.floor - 250, '#bfeaff');
-      },
-      tellTick: (b) => {
-        const br = b.ai!;
-        br.alpha = Math.max(0.08, 1 - (br.t / 0.7) * 0.95);
-      },
-      onAct: (b, c) => {
-        const br = b.ai!;
-        const half = b.width / 2;
-        // behind the player, on the side away from where it was, close enough that the slash reaches
-        let side = c.px >= b.x ? 1 : -1;
-        const spot = (sd: number) => Math.max(c.arena.left + half, Math.min(c.arena.right - half, c.px + sd * (half + 20)));
-        // against a wall the clamp would drop him on the hero: use the open side instead
-        if (Math.abs(spot(side) - c.px) < half) side = -side;
-        b.x = spot(side);
-        b.facing = b.x > c.px ? -1 : 1;
-        br.alpha = 1;
-        c.debris(b.x, c.arena.floor - 20, '#7c3aed');
-        if (inMoonPool(b.x, c.arena.left)) {
-          br.d.crashed = 1;
-          c.shake(0.6);
-        }
-      },
-      tick: (b, c) => {
-        // the slash lands a beat after he appears (0.14 s), so there is time to react to where he came out
-        if (!b.ai!.d.crashed && b.ai!.t >= 0.14 && b.ai!.t < 0.3) b.ai!.hurt = [frontBox(b, c, 190, 150, 6)];
-      },
-    },
-    // three slashes while stepping forward (four in the last phase)
-    clawCombo: {
-      tell: 0.7,
-      act: 1.0,
-      // the last slash overreaches and he stumbles on after you, throat open
-      // (2.5 until the QA gate: by touch the first hit came at up to 2.43 s)
-      rec: 3.1,
-      recStep: { speed: 260, stop: 150 },
-      max: 330,
-      pose: 'bite',
-      softBody: true,
-      tick: (b, c, dt, t) => {
-        const br = b.ai!;
-        b.x += b.facing * 80 * dt;
-        const windows: Array<[number, number]> = b.phase >= 3 ? [[0.08, 0.22], [0.3, 0.44], [0.52, 0.66], [0.74, 0.9]] : [[0.1, 0.28], [0.4, 0.58], [0.7, 0.88]];
-        if (windows.some(([a, z]) => t >= a && t <= z)) br.hurt = [frontBox(b, c, 190, 150, 6)];
-      },
-    },
-    // a lightning dash from one end of the arena to the other, low enough to jump
-    streak: (() => {
-      // (tell 0.65 until the QA gate: the rear-up read as too quick; and his body no longer hurts over the low box below)
-      const m = chargeMove({ tell: 0.8, maxT: 1.2, rec: 2.7, speed: 800, phase: 2, min: 300 });
-      m.softBody = true;
-      m.guide = 'He rears up to dash along the floor! Double jump over him as he comes, or get up on a shelf.';
-      const base = m.tick!;
-      m.tick = (b, c, dt, t) => {
-        base(b, c, dt, t);
-        // he is flat out, so the box that hurts is lower than his resting height: under the low shelves, and under a jump
-        // (108 and his full length until the QA gate: a double jump over him still cost a heart; now a double jump as he comes
-        // clears him, Dot says so the first time, and the floor streak shows his path: bossTells.test.ts)
-        b.ai!.hurt = [{ x: b.x - b.width / 2 + 60, y: c.arena.floor - DASH_HIGH, w: b.width - 120, h: DASH_HIGH }];
-      };
-      // he skids to a stop facing the fence he ran at, so the tail he is weak at swings out toward the middle, where you are
-      // (2026-10-26, QA: a hero who jumped the dash stood at his head, the tail out of reach) he turns his back on you, wherever you are
-      m.recFaceAway = true;
-      // and he backs off the fence toward you, tail lashing, so a dash that ended far away still brings the tail to you
-      m.recStep = { speed: 340, stop: 260 };
-      return m;
-    })(),
   },
 };
 
@@ -2010,11 +1790,10 @@ const THORNBARK: BossDef = {
 export const BOSS_DEFS: Record<number, BossDef> = {
   1: VENOM,
   2: CROC,
-  3: PROWLER,
   4: SOVEREIGN,
   5: QUEEN,
   6: REAVER,
-  // (none for 7 and none for 8: nobody strikes the Golem or the Monarch, their levels are direct/level710.ts and level810.ts)
+  // (none for 3, 7 and 8: nobody strikes the Prowler, the Golem or the Monarch, their levels are direct/level310.ts, level710.ts and level810.ts)
   9: DRAKE,
   10: GENERAL,
 };
@@ -2025,7 +1804,7 @@ export const bossDefFor = (world: number): BossDef => BOSS_DEFS[world] ?? VENOM;
 export const BOSS_TIPS: Record<number, string> = {
   1: 'Venom Fang sweeps his head along the floor. When he rears back and the floor flashes, get off the ground. Then punch his head while he is dazed.',
   2: 'Crocus Rex rolls the length of the arena and crashes into the wall. Jump the tail sweep and hit him while he is dizzy.',
-  3: 'The Shadow Prowler vanishes and reappears behind you. Watch for the fade, then turn and strike.',
+  3: 'He guards the dark. He cannot leave a light alone.',
   4: 'The Sky Sovereign is a giant of the air. Stand by a rock pillar, step off the red mark, and her dive slams into the rock. Then hit her head, or float down onto her back. Get behind a rock when she screeches.',
   5: 'The Tarantula Queen is a giant of the hollow. Jump her venom jet and step out of the web and cocoon marks. Then hit whatever glows: abdomen, fangs, eyes, or chest.',
   6: 'The Marsh Reaver is a giant of the blackwater. Jump his low spear sweep and the mud waves, duck the high swipe, then hit whatever glows: back, neck, head, or flank.',
