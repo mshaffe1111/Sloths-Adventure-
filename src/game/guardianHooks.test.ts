@@ -4,6 +4,7 @@
  */
 import './headlessDom.ts';
 import assert from 'node:assert/strict';
+import { engineGuideLine } from './dotLines.ts';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { GUARDIAN_TOY, guardianLayout, WATCHMAN_ROW } from './direct/guardianHarness.ts';
@@ -99,3 +100,14 @@ test('the hand can pull down (ENG-W6BASKET), duck (ENG-W5F), and keep its thumb 
   const pulls = pads({ pull: true }).filter((p) => p.down).length; assert.ok(pulls > 5 && pulls < 20, `${pulls}`); assert.ok(pads({ ducks: true }).filter((p) => p.down).length > 100); const longest = (l: Pad[]) => { let m = 0, n = 0; for (const p of l) m = Math.max(m, (n = p.jump ? n + 1 : 0)); return m; }; assert.ok(longest(pads({ jump: true, holds: true })) > longest(pads({ jump: true })) + 5);
 });
 test('WHO ASKS FOR NOTHING HAS NOTHING: the watchman, his rounds and his row use none of it', () => { const t = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'); for (const k of ['steps', 'runs', 'tugs', 'unstruck', 'fists', 'drifts'] as const) assert.equal(GRAY[k], undefined, k); for (const r of t.q.g.rounds) for (const k of ['brief', 'scene', 'lifts', 'tapBegins', 'tapUndone'] as const) assert.equal((r as GuardRound)[k], undefined, k); assert.equal(GUARD.help.again.times, 3); assert.equal(t.q.wantsTugs, false); assert.equal(t.q.drifts(), 0); });
+test("what Pokey says of its own goes from the page's queue as it goes from here: cut short, it is not kept for the next help's place (S-1, W8-PITCH-2, 12-30)", () => {
+  const t = real(), log: string[] = [], h = t.e.pieceHost as unknown as { says?: (s: string, w: string) => void; passTip?: (s: string) => void }; Object.assign(h, { says: (s: string) => void log.push(`+${s}`), passTip: (s: string) => void log.push(`-${s}`) });
+  (t.q.g.row as { words: GuardianRow['words'] }).words = [{ when: 'cue', cue: 'one', who: 'Pokey', text: 'One long thought of his own, all of it.' }, { when: 'cue', cue: 'two', who: 'Pokey', text: 'Two.' }]; t.plays(); const cue = (c: string) => { t.R[0].does = (g) => g.cue(c); t.sim.frame({}); }, run = (s: number) => { for (let i = 0; i < s * 30; i++) t.sim.frame({}); };
+  cue('one'); run(0.5); assert.deepEqual(log, ['+One long thought of his own, all of it.']); (t.q.g as unknown as { goes(i: number, how: string): void }).goes(1, 'stays'); run(0.2); assert.deepEqual(log.slice(1), ['-One long thought of his own, all of it.']);
+  for (let i = 0; i < 400 && t.q.g.part !== 'plays'; i++) t.sim.frame({}); t.R[1].does = (g) => g.cue('two'); run(6); assert.deepEqual(log.slice(2), ['+Two.', '-Two.']);
+});
+test("a guardian's help by Dot or Pokey goes to the page as help: asked for again it is no repeat there; any other word of theirs is (W8-PITCH-2, 12-30: the second and third time were never seen)", () => {
+  const t = real(), sent: unknown[][] = [], h = t.e.pieceHost as unknown as { says?: (...a: unknown[]) => void }; h.says = (...a) => void sent.push(a);
+  (t.q.g.row as { words: GuardianRow['words'] }).words = [{ when: 'help', who: 'Pokey', text: 'Like so.' }, { when: 'cue', cue: 'one', who: 'Pokey', text: 'Hm.' }]; t.plays(); t.R[0].does = (g) => { g.help(); g.cue('one'); }; for (let i = 0; i < 200; i++) t.sim.frame({}); assert.deepEqual(sent, [['Like so.', 'Pokey', true], ['Hm.', 'Pokey']]);
+  const o = { who: 'Pokey' as const, laid: true, dot: false }; assert.equal(engineGuideLine('Like so.', 'S-1', { ...o, lost: { key: 'engine:Like so.' } })?.failed, true); assert.equal(engineGuideLine('Hm.', 'S-1', o)?.failed, undefined);
+});
