@@ -273,8 +273,8 @@ export const HOSTESS: GuardianCast = {
   mouth: (g) => { const H = hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70 }; /* (over: her shelves have gone up, so the card stands over her back, under the hearts and the lives: it lay across them in the real 5-10, 12-30) */ if (g.part === 'over') return { x: H.x, y: H.y - 100, head: { x0: H.x - 74, x1: H.x + 74, y: H.y - 100 } }; return { x: H.x, y: H.y - 108, /* (beside her, and high: under it lies the end she pours at) */ head: { x0: H.x - 74, x1: H.x + 74, y: H.y - (seated(g) ? 20 : 78) } }; },
   // (sideways as near as it goes: the box is what `near` can hold, bossCamera.ts nearHolds; under the hearts there is still room for her, the shelves and him on the top table)
   look: (_g, _p, v) => (v.w > v.h ? { x0: TEA.x0, x1: TEA.x1, y0: F - 218, y1: F + 14, near: true, still: 'both', rate: 3 } : /* (the frame keeps 40 px more round its box, bossCamera.ts: so all of the room is just in) */ { x0: TEA.x0 + 38, x1: TEA.x1 - 38, y0: SHELF - 34, y1: F + 40, wide: 1.9, still: 'both', foot: 0.66, rate: 3 }),
-  // (her face, and every cup that is on its way: Dot's card lay over both)
-  wants(g) { const H = H0(g), r = g.round, B = [{ x0: H.x - 78, x1: H.x + 78, y0: H.y - 60, y1: H.y + 40 }]; if (r instanceof Pours) for (const k of r.open) B.push({ x0: k.x - 30, x1: k.x + 30, y0: k.y - 44, y1: k.y + 6 }); return B; },
+  // (her face, and all of her tables: one place that stands still, so a card finds room beside it at once and never has to move. It lay over her face, and ran from the cups; the real 5-10, 12-30)
+  wants(g) { const H = H0(g), top = H.y - 60; return g.round instanceof Pours ? [{ x0: TEA.left - 34, x1: TEA.right + 34, y0: top, y1: TEA.tops[0] + 12 }] : [{ x0: H.x - 78, x1: H.x + 78, y0: top, y1: H.y + 40 }]; },
   tugs: true, unstruck: true,
   // (round two, on Normal: a heart lies on the lowest table, on his way; it is for who has lost one)
   // (a pull down lets him through the table he stands on; the lowest too, on to the floor)
