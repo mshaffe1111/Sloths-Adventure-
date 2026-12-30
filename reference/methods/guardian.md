@@ -41,6 +41,8 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 | `wants(g)` | cast | ENG-W6BASKET | what Dot's card must leave to be seen: one place that stands still (his face and what the round is played on). A box that moves makes the card run |
 | `dotOut()` | round | ENG-W6BASKET | the round draws Dot itself: no second one beside him |
 | round row `opens`; word `after` | row | ENG-W6BASKET | a round that takes longer to begin, the first time; a word only for who gave the round that cue before |
+| row `mercies: 'hers'` | row | ENG-W6BASKET | the cast alone decides which miss costs a heart, and shows it (5-10: a cup that breaks costs one; one that costs nothing is caught by her leg). The frame adds no safe time of its own |
+| `mouth().off` | cast | ENG-W6BASKET | sideways the bubble goes to the other side of the head from here (away from where she pours); unset: away from Pokey |
 | `GUARD.reads.flies` | frame, for all | ENG-W6BASKET | a word of Dot's stands 1.4 s longer: she flies up with her card first. No turn waits for it |
 | hands: `pull`, `ducks`, `holds` | `GuardDoes`, guardianPlay, guardplay.mjs | ENG-W6BASKET, ENG-W5F, ENG-W5G | |
 
@@ -55,4 +57,7 @@ Play the real level by touch before you send a hash: `RECORD=1 BASE_PATH=/Sloths
 - Dot's card lay over the guardian's face: `wants`. One of her words stood 0.4 s: `flies`. A Dot in the picture and the game's own beside him: `dotOut`.
 - The lights at the top ran under the lives (thirteen of them: pageWindows.css fits them now). The line at the end lay across the lives: `mouth()` in part 'over' says where his head is, nothing higher.
 - A face with gradients made anew each frame: `DRAWCHECK_SCENARIOS=<id> node tools/perf/drawcheck.mjs` (one minute) said 8, two are allowed; gradCache.ts keeps them.
+- A heart that breaks one time and not the next looks like chance. Say the rule in one line a child can guess, and let the picture show it each time.
+- A thing that is lit must be true over its whole width: he stood on the lit lace and the cup fell beside him. Test every place on it, not the middle.
+- Hearts are counted, not felt: 200 plays a hand without a screen, each also 0.2 s and 0.3 s later than he is. Then by touch, on a quiet machine: with the test suite running beside it the same hand lost 15 cups instead of 5.
 - His face on the story card has a place of its own in storyFaces.ts GUARDIAN_HEAD: measure it on the new picture, or a scene crops him.
