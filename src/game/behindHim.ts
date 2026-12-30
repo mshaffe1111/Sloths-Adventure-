@@ -59,7 +59,7 @@ export const BEHIND = {
   kind: 0.5, meek: 0.4,
   /** AFTER A CATCH IT DOES NOT COME OUT WHILE HE IS STILL BY THE KNOT, whichever it is (the lead, 12-28: it had him again before he was off the spot, up to eight times on end); he stands there all the same, so long, and it does (s) */ stands: 2.4,
   /** IT DOES HIM NOTHING AS IT COMES OUT, so long (s): it may have to come though he is right there (`rest`), and he runs 28 px in a tenth of a second */ fresh: 0.6, /** ... nor as it gets up from where it sat, so long (s): he runs to hop over it as it sits there, and it ran at him in that very step (the lead, 12-29: seen 0.9 s before it can touch him) */ rises: 0.9,
-  /** ... and after a catch not before he has been off the knot so long (s): from there he gets away, whatever he does first (the lead's law, 12-28) */ safe: 2.6, /** an open flower shelters him so long (s) */ flower: 2.5, /** a leap from it is as safe so long (s) */ leap: 0.7, /** ... and he comes up through one from below, so long (s) */ through: 0.3,
+  /** ... and after a catch not before he has been off the knot so long (s): from there he gets away, whatever he does first (the lead's law, 12-28) */ safe: 2.6, /** an open flower shelters him so long (s) */ flower: 2.5, /** a leap from it is as safe so long (s) */ leap: 0.7, /** ... and as he comes up through one from below, till he stands, and so long after he has left it (s) */ through: 0.15,
   /** (at any other knot:) once it has had him on this storey it stays so long by the lamp that opens his gate, twice so long from the second time on (s): the way is open, and he has time to see it */
   looks: 0.8,
   /** after so many catches from one knot a lamp that rides on its storey rides home, and stays there */
@@ -225,6 +225,8 @@ export class Behind {
   private budT = 0;
   private budOn = 0;
   private budK = -1;
+  /** the open flower he comes up through in this hop */
+  private rose = -1;
   /** the open flower that shelters him now, and how much of its shelter is left (1..0): its petals stand up round him, and what follows him stops at them (seen, not known: the lead, 12-28) */
   get flower(): { k: number; left: number } | null { return this.budK >= 0 && this.budOn > 0 && this.budOn < BEHIND.flower && this.budT > 0 ? { k: this.budK, left: 1 - this.budOn / BEHIND.flower } : null; }
   /** it does him nothing yet: it has only just come out, or he has just been put back (it is small and pale so long) */
@@ -414,8 +416,12 @@ export class Behind {
     if (him.grounded) {
       this.budK = R.lanterns.findIndex((l, k) => l.bud && this.lit[k] > 0 && Math.abs(him.x - l.x) < l.bud / 2 + 14 && Math.abs(him.y - l.y) < 6); const on = this.budK >= 0;
       this.budOn = on ? this.budOn + dt : 0; this.budT = on && this.budOn < B.flower ? B.leap : 0;
+      this.rose = -1;
+    } else {
       // (and up through one from below: its petals are between him and what stands on them, till he has landed. He hopped into it out of plain sight, again and again, a hand 0.23 s late 24 times on end; the lead, 12-30)
-    } else this.budT = R.lanterns.some((l, k) => l.bud && this.lit[k] > 0 && Math.abs(him.x - l.x) < l.bud / 2 + 14 && him.y > l.y + 2 && him.y < l.y + 100) ? Math.max(this.budT, B.through) : Math.max(0, this.budT - dt);
+      const k = R.lanterns.findIndex((l, n) => l.bud && this.lit[n] > 0 && Math.abs(him.x - l.x) < l.bud / 2 + 14 && (this.rose === n ? him.y > l.y - 170 : him.y > l.y + 2) && him.y < l.y + 100);
+      this.rose = k; this.budT = k >= 0 ? Math.max(this.budT, B.through) : Math.max(0, this.budT - dt);
+    }
     // HE RESTS ON A KNOT, any knot: nothing has him there. A breath it waits; then it goes his way to its end and lies down before him. It lay still as long as he stood there, and a gate he waits at may be
     // that near a knot: the light lay for good under the lantern it was to light (the lead, 12-28: four minutes)
     { const z = this.it; if (z && Math.hypot(z.x - this.lay.x, z.y - this.lay.y) <= 1) this.lay.t += dt; else this.lay = { x: z?.x ?? NaN, y: z?.y ?? NaN, t: 0 }; }
