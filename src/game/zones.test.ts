@@ -154,7 +154,7 @@ const NIGHT_ROWS: Readonly<Record<string, { kind: string; /** the row's name in 
   // (8-5: from where he takes her feet to where she lets him down, ride after ride, as the level check goes: mothReach.ts; ENG-W5F)
   moths: { kind: 'moth rides', at: (r: readonly MothRow[]) => mothRides(r).map((q) => ({ x0: Math.min(q.from.x, q.to.x), x1: Math.max(q.from.x, q.to.x), top: Math.min(q.from.y, q.to.y), bottom: Math.max(q.from.y, q.to.y) })) },
 };
-/** World 9's own, by its row in the BUILT stage (the lead's ruling, 12-28): 9-1's hot ground, 9-2's rising heat, 9-3's burning branches, 9-4's lamp road, 9-5's flipping steps, 9-7's bent trees, 9-8's own: somebody follows him, from knot to knot. Each level laid by hand after them adds its own here */
+/** World 9's own, by its row in the BUILT stage (the lead's ruling, 12-28): 9-1's hot ground, 9-2's rising heat, 9-3's burning branches, 9-4's lamp road, 9-5's flipping steps, 9-7's bent trees, 9-8's own: somebody follows him, from knot to knot, 9-9's hot floors. Each level laid by hand after them adds its own here */
 const FIRE_ROWS: typeof NIGHT_ROWS = {
   hotGround: { kind: 'hot ground', laid: 'hot', at: (r: ReadonlyArray<{ x0: number; x1: number; y: number }>) => r.map((q) => ({ x0: q.x0, x1: q.x1, top: q.y, bottom: q.y })) },
   rises: { kind: 'rising heat', at: (r: ReadonlyArray<{ row: RiseRow }>) => r.flatMap(({ row }) => { const ys = riseYs(row); return row.floors.flatMap((q, i) => (/[^p]/.test(q.cells) ? [{ x0: row.x, x1: row.x + q.cells.length * RISE.w, top: ys[i + 1], bottom: ys[i] }] : [])); }) }, // (9-2: every storey whose roof he can break)
@@ -167,6 +167,8 @@ const FIRE_ROWS: typeof NIGHT_ROWS = {
   bentTrees: { kind: 'bent trees', at: (r: ReadonlyArray<{ x: number; floor: number }>) => r.map((q) => ({ x0: q.x - 30, x1: q.x + 30, top: q.floor, bottom: q.floor })) },
   // (9-8: at every knot the thread is tied to him, and there what follows him sets out; only where there is a lantern for it to light)
   behind: { kind: 'who follows him', at: ({ row }: { row: BehindRow }) => (row.lanterns.length ? row.knots.map((q) => ({ x0: q.x - 30, x1: q.x + 30, top: q.floor, bottom: q.floor })) : []) },
+  // (9-9: the floors only the sock gets him over, ENG-W6MUD)
+  hoards: { kind: 'hot floor', at: (r: ReadonlyArray<{ row: { hot?: { x0: number; x1: number; floor: number } } }>) => r.flatMap(({ row }) => (row.hot ? [{ x0: row.hot.x0, x1: row.hot.x1, top: row.hot.floor, bottom: row.hot.floor }] : [])) },
 };
 const nightLaid = (s: object, rows = NIGHT_ROWS): Array<Place & { kind: string }> => Object.entries(rows).flatMap(([row, q]) => { const v = (s as Record<string, unknown>)[row]; return v ? q.at(v as never).map((k) => ({ ...k, kind: q.kind })) : []; });
 /** the pieces of `kind` (DIRECT_PIECE_ROWS) in the BUILT stage, by its list of the row's name */
@@ -515,6 +517,7 @@ test("World 9's own counts where he can come to it, and nothing else does: every
     '9-5': { row: 'flips', none: () => [], away: (w: Array<{ road?: { plates: Array<{ y: number }> } }>) => w.map((q) => (q.road ? { ...q, road: { ...q.road, plates: q.road.plates.map((p) => ({ ...p, y: p.y - up })) } } : q)) },
     '9-7': { row: 'bentTrees', none: () => [], away: (w: Array<{ floor: number }>) => w.map((q) => ({ ...q, floor: q.floor - up })) },
     '9-8': { row: 'behind', none: (w: { row: { knots: unknown[] } }) => ({ ...w, row: { ...w.row, knots: [] } }), away: (w: { row: { knots: Array<{ floor: number }> } }) => ({ ...w, row: { ...w.row, knots: w.row.knots.map((q) => ({ ...q, floor: q.floor - up })) } }) },
+    '9-9': { row: 'hoards', none: (w: Array<{ row: object }>) => w.map((q) => ({ ...q, row: { ...q.row, hot: undefined } })), away: (w: Array<{ row: { hot?: { floor: number } } }>) => w.map((q) => ({ ...q, row: { ...q.row, hot: q.row.hot && { ...q.row.hot, floor: q.row.hot.floor - up } } })) },
   };
   const mine = levels.filter((q) => q.worldIndex === 9 && DIRECT_LEVELS[q.id] && !['ascent', 'boss_lair'].includes(q.objectiveType) && !q.secret); assert.deepEqual(mine.map((l) => l.id), Object.keys(OWN), 'every such level is asked by name');
   for (const l of mine) for (const d of ['normal', 'easy'] as const) {

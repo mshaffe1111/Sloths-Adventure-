@@ -2795,6 +2795,7 @@ export class GameEngine {
     if (p.swim?.open) this.input.inCover = true;
     // (ENG-W7HEAD: and riding, leaning with one thumb, a slide down of the other ducks him)
     for (const q of this.pieces) if (q.ducks?.()) this.input.inCover = true;
+    this.input.tapSlides = this.pieces.some((q) => q.tapSlides?.(this.pieceHost)); // (ENG-W6MUD)
     { const s = this.input.state, on = s.jumpPressed || s.kickPressed, way = (s.kickPressed && s.kickDir) || s.jumpLean || s.jumpSlant || (s.left ? -1 : s.right ? 1 : 0) || p.facing; this.flicked = on && !this.flickWas ? (way < 0 ? -1 : 1) : 0; this.flickWas = on; this.input.readFlicks = this.pieces.some((q) => q.wantsFlicks); const f = this.input.flicks; if (f && f.n !== this.flickSeen) { this.flickSeen = f.n; this.pulled = !!f.down; this.flicked = f.down ? 0 : f.way || ((s.left ? -1 : s.right ? 1 : p.facing) < 0 ? -1 : 1); } else this.pulled = false; } // (ENG-W6BASKET)
     for (const q of this.pieces) if (q.stops?.()) this.inputGrace = Math.max(this.inputGrace, 0.05); // (ENG-W7SENTRY)
     // on a trunk, a liana or a rope nothing carries him: what he does when he lets go is his own

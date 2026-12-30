@@ -316,6 +316,8 @@ export interface StagePiece {
   readonly layers: readonly PieceLayer[];
   /** (ENG-W7HEAD) he may duck now with one thumb while the other steers (as in cover, or in open water) */
   ducks?(): boolean;
+  /** (ENG-W6MUD) a tap is worth something to him now (he puts down, fits in, knocks): one that slid as it landed counts too (touchGestures.ts slidTap) */
+  tapSlides?(host: PieceHost): boolean;
   /** he ducks now by himself, thumb or none (7-4's first hanging club: so he has seen how) */
   ducksHim?(): boolean;
   /** [ENG-W9FIRE] he stands before a step of this piece's: a tap here is a hop */

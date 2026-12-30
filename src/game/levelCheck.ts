@@ -99,6 +99,7 @@ import { SLOT, STEP_WALK, THIN_STEP, walkUnder } from './walkBand.ts';
 import { asIfThere } from './comesAndGoes.ts'; // (ENG-W5H)
 import { hallView } from './hallView.ts';
 import { behindView } from './behindView.ts'; // (ENG-W5D)
+import { hoardView } from './hoardView.ts'; // (ENG-W6MUD)
 import { flipsView } from './flipsView.ts'; // (ENG-W5H)
 import { climbView, throwReach } from './climbView.ts'; // (ENG-W6LEAF)
 import { WOOD } from './woodVoice.ts';
@@ -842,6 +843,7 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
   stage = asIfThere(stage);
   stage = climbView(stage); // (ENG-W6LEAF: the stones that climb with him, and the noses that sneeze: climbView.ts)
   stage = behindView(stage); // (ENG-W5D: the seesaws that throw him and the buds that open, behindView.ts)
+  stage = hoardView(stage); // (ENG-W6MUD: the doors his things open and the ropes he lets down, hoardView.ts)
   stage = flipsView(stage); // (ENG-W5H: the walls that carry him from road to road, flipsView.ts)
   stage = sleeperView(stage); // (ENG-W6HERD: the rooms of the stones that sleep, played through as they are laid: sleeperView.ts)
   if (stage.rollers?.length) { const whole = sleeperWalls(stage); if (whole.length) opts = { ...opts, whole: [...(opts.whole ?? []), ...whole] }; }
