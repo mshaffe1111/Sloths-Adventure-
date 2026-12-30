@@ -34,7 +34,7 @@ Everyone in this tree was on the way somewhere. Then they saw a cup of tea and a
 ## World 6
 
 **Somebody Hungry** (6-2, `somebody_hungry`, choice 1)  
-*Tip:* Hang under a root, thumb off, or tap fruit down to him.  
+*Tip:* Knock fruit in, or roll under a root and lift your thumb.  
 Somebody strolls along under the gray water, in step with whoever is above it. Fruit makes him stop, and then burp. He pokes at feet with a spear, misses by an inch and says excuse me. Pokey thinks that's worse.
 
 **The Yawning Manatee** (6-3, `yawning_manatee`, choice 1)  
