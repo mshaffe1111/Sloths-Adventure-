@@ -268,7 +268,7 @@ export class FlipPiece implements StagePiece {
     // (THE FIRST ONE THAT LETS GO UNDER HIM costs nothing, wherever it is: there he learns that it does; the lead, 12-30)
     else if (s === 'burn' && !this.sunk) { this.sunk = true; host.shake(0.25); }
     else if (s === 'burn' || s === 'caught') { this.hurt = !this.wall.spared; host.shake(0.25); }
-    else if (s === 'whole') { sound.playCheckpoint(); host.shake(0.12); vibrate(40); host.moment?.(`flips:${this.k + 1}`); }
+    else if (s === 'whole') { if (this.wall.row.slant) host.passTip?.(this.wall.row.slant); /* (he has done it: her words go, they lay over his face on the next wall. DIRECT-62, 12-30) */ sound.playCheckpoint(); host.shake(0.12); vibrate(40); host.moment?.(`flips:${this.k + 1}`); }
     else if (s === 'up') { sound.playCheckpoint(); vibrate(40); }
   }
   /** the boulder, where it is and where it would come down: Dot's card keeps off both; and, while she speaks of a step slantwise below him, off that step */
