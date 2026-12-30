@@ -697,6 +697,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.9-5", "9-5", "wayside", "story", "Leaf up, I didn't raise you to wobble. I didn't raise you.", "Leaf up, I didn't raise you to wobble. I didn't raise you.", null, null, null],
   ["say.9-6.mud", "9-6", "stage hint", "help", "They don't want you. They want your mud!", "They don't want you. They want your mud!", null, null, null],
   ["say.9-6.stays", "9-6", "stage hint", "help", "Stay beside him. He'll take it.", "Stay beside him. He'll take it.", null, null, null],
+  ["say.9-6.wakes", "9-6", "stage hint", "help", "He would wake for mud.", "He would wake for mud.", null, null, null],
   ["say.9-6.asleep", "9-6", "stage hint", "story", "Everyone's asleep. Everyone looks happy. What was in that mud?", "Everyone's asleep. Everyone looks happy. What was in that mud?", null, null, null],
   ["way.9-6", "9-6", "wayside", "story", "I'm not touching the pouch. Look. Hands off. Wings off. I'm a bird.", "Not touching the pouch. Look. Hands off. Wings off. I'm a bird.", null, null, null],
   ["way.9-7", "9-7", "wayside", "story", "It's boiling out, and I'd still wear Meeca's scarf. All of it. Right now.", "It's boiling, and I'd still wear Meeca's scarf. All of it.", null, null, null],

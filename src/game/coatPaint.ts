@@ -80,7 +80,7 @@ export function paintHunter(g: G, row: HunterRow, h: HunterRun, t: number, wall:
     return;
   }
   if (row.tail) paintTail(g, row.tail, y, h.x, Math.min(1, h.t / HELP.tail));
-  const bed = bedOf(row, h); paintSleeper(g, h.x, y - bed.lift, who, t, row.left, bed, !!row.tail);
+  const bed = bedOf(row, h); paintSleeper(g, h.x, y - bed.lift, who, t, row.left, bed, !!row.tail, h.nosed);
 }
 /** on his feet; `k`: the step */
 function walk(g: G, who: Who, x: number, y: number, d: number, k: number, coat: boolean, face: Name, bob: number): void { cat(g, who, x, y, d, { body: `${coat ? 'trot' : 'walk'}${k}` as Name, face: coat ? 'head-hood' : face, at: [52, -84 + bob + 1.6 * Math.cos((k / 6) * Math.PI * 4)] }); }
@@ -93,11 +93,15 @@ function points(g: G, x: number, y: number, d: number, below: boolean, over: boo
   cat(g, 'big', x, y, d, { body: 'bare', face: 'head-wants', at: [14, -80 + nod(t, 0)], turn: below ? 0.10 : 0 });
 }
 /** who sleeps in a coat: the top of his back is where Pokey stands, so only his face and his sides breathe */
-export function paintSleeper(g: G, x: number, y: number, who: Who, t: number, left = false, W: { w: number; h: number; lift?: number } = HUNTER[who], /** his tail hangs over the edge (paintTail): no second one */ alone = false): void {
+export function paintSleeper(g: G, x: number, y: number, who: Who, t: number, left = false, W: { w: number; h: number; lift?: number } = HUNTER[who], /** his tail hangs over the edge (paintTail): no second one */ alone = false, /** he smells mud: so long now (s; 0: not) */ nosed = 0): void {
   const d = left ? -1 : 1, ball = W.h > W.w * 0.7, br = 1 + 0.012 * Math.sin(t * 1.9), hk = who === 'big' ? 1.04 : 0.68;
   if (!W.lift) drawShadeW9(g, x, y, W.w * 1.22, 0);
   g.save(); g.translate(x, y); g.scale(d, 1); g.save(); g.scale((W.w / (ball ? 104 : 172)) * br, W.h / (ball ? 96 : 98)); stamp(g, ball ? 'ball' : alone ? 'alone' : 'asleep', 0, 0); g.restore();
-  g.translate(W.w * (ball ? 0.2 : 0.325), -Math.max(W.h * 0.35, 33 * hk) + 0.8 * Math.sin(t * 1.9)); g.rotate(ball ? 0.12 : 0.04); g.scale(hk, hk); stamp(g, 'head-hood', 0, 0); g.restore();
+  // (he smells mud: his head comes up, his nose goes twice, and one eye opens for a moment: the lead, 12-30)
+  const c = nosed > 0 ? nosed % COAT.nose.every : 9, up = c < 1.7 ? Math.min(1, c / 0.25, (1.7 - c) / 0.25) : 0, eye = c > 0.35 && c < 1.5 ? Math.min(1, (c - 0.35) / 0.12, (1.5 - c) / 0.12) : 0;
+  g.translate(W.w * (ball ? 0.2 : 0.325), -Math.max(W.h * 0.35, 33 * hk) + 0.8 * Math.sin(t * 1.9) - up * (7 + 2.5 * Math.sin(c * 22))); g.rotate((ball ? 0.12 : 0.04) - 0.07 * up); g.scale(hk, hk); stamp(g, 'head-hood', 0, 0);
+  if (eye > 0) { g.beginPath(); g.ellipse(-9.6, -3.9, 11.3, 13 * eye, 0, 0, Math.PI * 2); g.clip(); stamp(g, 'head-wants', -0.7, 0.55); }
+  g.restore();
 }
 /** her long ringed tail, over the edge and down before the wall: `u` of it is out */
 function paintTail(g: G, l: { x: number; bottom: number }, y: number, from: number, u: number): void {

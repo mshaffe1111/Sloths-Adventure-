@@ -54,7 +54,7 @@ export interface Laid96 { /** in the order he climbs them */ floors: Array<{ x0:
 /** its words (W8-PITCH-1, the lead's yes, 12-29: reference/design/v2/w9-words.md on t-w8-pitch-1). Dot: the first time a coat is taken; and to who stands by the first big one in his coat and gives nothing. Flicker looks back at the sleepers */
 export const WORDS_96 = {
   name: 'Ash Fields', description: 'The ground is hot, and so are they. Bring everybody some mud.', end: 'cool everybody\u00a0down',
-  mud: "They don't want you. They want your mud!", stays: "Stay beside him. He'll take it.", asleep: "Everyone's asleep. Everyone looks happy. What was in that mud?",
+  mud: "They don't want you. They want your mud!", stays: "Stay beside him. He'll take it.", wakes: 'He would wake for mud.', asleep: "Everyone's asleep. Everyone looks happy. What was in that mud?",
 } as const;
 /** what stands in the real level and not in its gray toy: the words, Flicker, and Dot's envelope on the shelf with the petals */
 function own96(L: Laid96): Partial<Beat> {
@@ -64,6 +64,8 @@ function own96(L: Laid96): Partial<Beat> {
     says: [
       { x: 0, text: WORDS_96.mud, teach: true, on: COAT_MOMENTS.takes },
       { x: first.x1 - 330, beforeX: first.x1, text: WORDS_96.stays, teach: true, on: COAT_MOMENTS.mud, after: 7, unless: COAT_MOMENTS.takes },
+      // (somebody sleeps where no step is wanted, and Pokey waits at the wall, or by him: DIRECT-53, the lead, 12-30)
+      { x: 0, text: WORDS_96.wakes, teach: true, on: COAT_MOMENTS.nosed, unless: COAT_MOMENTS.wakes },
       { x: five.x0 + 60, text: WORDS_96.asleep, story: 'Flicker', passX: five.x0 + 700 },
     ],
   };

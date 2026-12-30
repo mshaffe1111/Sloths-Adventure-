@@ -46,6 +46,8 @@ export class CoatPiece implements StagePiece {
       else if (e.what === 'pops') sound.playWhoosh();
       else if (e.what === 'given') { sound.playSplash(2); sound.playStoneSighs(1); host.moment?.(COAT_MOMENTS.takes); this.aside = { from: p.x, to: L.hunters[e.who].gives! + COAT.aside.small, t: 0, held: !this.seen }; this.seen = true; }
       else if (e.what === 'takes') { sound.playHiss(1); host.moment?.(COAT_MOMENTS.takes); const h = L.hunters[e.who]; this.aside = { from: p.x, to: h.tail ? p.x : this.liesAt(e.who) + COAT.aside[h.who], t: 0, held: !this.seen }; this.seen = true; }
+      else if (e.what === 'nosed') host.moment?.(COAT_MOMENTS.nosed);
+      else if (e.what === 'wakes') host.moment?.(COAT_MOMENTS.wakes);
       else if (e.what === 'lies') sound.playStoneSighs(0.8);
       else if (e.what === 'lifts') sound.playWhoosh();
       else if (e.what === 'gives') sound.playSplash(2);
@@ -53,6 +55,7 @@ export class CoatPiece implements StagePiece {
       // (a fright, back to where he came from, and bare a heart: with the coat it had cost the coat. Easy: the fright alone. Ghosts 'n Goblins; the lead, 12-29)
       else if (e.what === 'bump') { const back = Math.abs(p.vx) > 40 ? -Math.sign(p.vx) : p.x < r.hunters[e.who].x ? -1 : 1; if (host.easy) { sound.playLand(0.8); host.toss?.(300, back * 400); } else { this.bump = { amount: 1, fromX: p.x - back * 20 }; this.flung = back; } }
     }
+    for (const h of r.hunters) if (h.nosed > 0 && (h.nosed % COAT.nose.every) < dt) sound.playSniff();
     this.stepAside(dt, host);
     // (nor is he warmed while he is made to stand there)
     // (nor in the moment after a coat is gone, or a bump: one mistake, one price)
@@ -98,6 +101,8 @@ export class CoatPiece implements StagePiece {
     for (let k = 0; k < this.laid.hunters.length; k++) { const h = this.laid.hunters[k], up = p.y - h.y; if (!h.shown || this.run.hunters[k].phase !== 'shy' || up < 60 || up > 320 || Math.abs(p.x - h.x) > COAT.shown) continue; BOX.x0 = Math.min(h.x - 25, p.x - 12); BOX.x1 = Math.max(h.x + 25, p.x + 12); BOX.y0 = h.y - 150; BOX.y1 = Math.max(p.y, h.y) + 30; host.frame(BOX); return; }
     // (who would lift him is in it too as he goes off: upright he had run out of her sight)
     if (!this.run.on) for (let k = 0; k < this.laid.hunters.length; k++) { const h = this.run.hunters[k], y = this.laid.hunters[k].y; if (!this.waits(k, p) || Math.abs(p.x - h.x) > COAT.calls.seen) continue; BOX.x0 = Math.min(h.x - 30, p.x - 16); BOX.x1 = Math.max(h.x + 30, p.x + 16); if (host.t - this.called < COAT.calls.looks) { if (h.x > p.x) BOX.x1 = h.x + COAT.calls.whole; else BOX.x0 = h.x - COAT.calls.whole; } BOX.y0 = y - 190; BOX.y1 = y + 40; host.frame(BOX); return; }
+    // (who sleeps in the wrong place and smells mud: as far as an upright picture goes)
+    const n = this.run.hunters.findIndex((h) => h.nosed > 0 && Math.abs(h.x - p.x) < COAT.calls.seen); if (n >= 0) { const x = this.run.hunters[n].x, y = this.laid.hunters[n].y; BOX.x0 = Math.min(x - 60, p.x - 16); BOX.x1 = Math.max(x + 30, p.x + 16); BOX.y0 = y - 150; BOX.y1 = y + 40; host.frame(BOX); return; }
     const i = this.run.hunters.findIndex((h) => h.phase === 'begs' && h.first); if (i < 0) return;
     const h = this.run.hunters[i], y = this.laid.hunters[i].y; if (Math.abs(p.x - h.x) > COAT.begs.seen) return;
     BOX.x0 = Math.min(h.x, p.x) - 44; BOX.x1 = Math.max(h.x, p.x) + 30; BOX.y0 = y - 190; BOX.y1 = y + 40;
