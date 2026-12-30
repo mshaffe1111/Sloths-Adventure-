@@ -13,6 +13,14 @@ Cards: all whose painted picture is good go in (the lead); ON THE LIST were aske
 
 **For ENG-W6A:** "Not this one!" opens only when a spider or ant is near, so clearing 3-9 could open it too; "Snakes from above" is opened by nothing and could go. A line without a glyph is a lifted thumb: there is no picture for that yet.
 
+## Looked at on the built game (t-eng-w6a 9117ba4572, 12-30, 1:50 PM)
+Every stage set as cleared; 45 cards opened one by one and 12 pages of How to Play, upright (390 x 844) and sideways (844 x 390). **The pictures fit the words, all of them.** Nothing runs out of its box upright. (`cards.mjs`, `howto.mjs`)
+1. **Sideways Dot's tip is cut off on every card,** the old ones too: only the tops of its letters show at the lower edge (`cut-off.webp`). The picture is a strip over the text, and the text has no room. Sideways the picture belongs on the left and the words on the right.
+2. **How to Play upright shows one line and hides the rest,** with about 170 px of empty screen under the card (`cut-off.webp`, right). Nothing says that one can scroll. The card may be as tall as the screen allows.
+3. **"Coming up in World 2" stands on an OPEN page** ("Water"; "Not this one!": "Coming up on your travels"). Both are open because he has been there: "Learned in World 2", "Learned in World 3". Old words, not new ones.
+4. **DOT SAYS SOMETHING UNTRUE IN 4-4, in the released game:** "Soldiers' ropes! Grab on. Tap once to let go." ENG-W6A tried it: a tap does nothing there. The engine says so itself (engine.ts, at the soldiers' line: "only a jump or Down lets go, 4-4"). **New: "Soldiers' ropes! Grab on. Flick up to let go."** (`say.4-4.ropes`)
+ENG-W6A's three changes to my words are right, and stay.
+
 
 ## World 3
 
@@ -124,7 +132,7 @@ Everybody in the big tree is in bed, and one of them has an eye open. Look at he
 ## World 9
 
 **The Ocelot Who Likes It Warm** (9-2, `warm_ocelot`, ON THE LIST)  
-*Tip:* He's stuck in the hole. Tap him, and he pops out.  
+*Tip:* He's stuck in the hole. Stand on him, and he pops out.  
 Hot air comes up through every hole here, and this ocelot thinks that's the best thing about the place. He floats up on it, round as a pillow, and gets stuck. He's cross until he pops out, and then he waves.
 
 **The Branch with Knees** (9-3, `branch_with_knees`, ON THE LIST)  
@@ -167,8 +175,8 @@ Some things only happen for a sloth who waits. Glowworms light up, and curled fe
 **Chimes, then wind** (4-4, `chimes`, ON THE LIST)  
 The chimes ring before a gust comes, and they swing the way it will blow.
 - Lift your thumb on a rope: **Hold tight till it's over**
-- Tap when they swing your way: **Let go of the rope and ride it** `tap`
-- Flick up with the wind behind you: **Open the leaf and go far** `up`
+- Flick up when they swing your way: **Let go of the rope and ride it** `up`
+- Flick up with the wind behind you, and hold: **Open the leaf and go far** `up`
 - *Locked page, Dot's hint:* Something rings before it blows.
 
 **Don't sit** (5-1, `sit`, ON THE LIST)  
@@ -324,7 +332,7 @@ Most stages end at an **exit shrine**. Some ask for something first, like petals
 **Pokey's journal** (`STAGE_LINES`)
 
 - 3-3: Something huge was walking over me, so I walked when it walked. It turned out to be a sloth. That explains the pace.
-- 3-9: Everyone was running the other way. Most of them only needed something small. The cub needed somebody to sit with. I'm good at sitting.
+- 3-9: Everyone was running the other way. Most only needed something small. The cub needed somebody to sit with. I'm good at sitting.
 
 **The journal's story beats** (`BEATS`)
 

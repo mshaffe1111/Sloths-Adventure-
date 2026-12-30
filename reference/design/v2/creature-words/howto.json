@@ -29,13 +29,13 @@
     "what": "Hold tight till it's over"
    },
    {
-    "glyph": "tap",
-    "how": "Tap when they swing your way",
+    "glyph": "up",
+    "how": "Flick up when they swing your way",
     "what": "Let go of the rope and ride it"
    },
    {
     "glyph": "up",
-    "how": "Flick up with the wind behind you",
+    "how": "Flick up with the wind behind you, and hold",
     "what": "Open the leaf and go far"
    }
   ],
