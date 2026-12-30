@@ -44,7 +44,7 @@ function makeCtx(px: number, rnd = seeded(7)) {
 const noEv = { land: () => {} };
 
 /** the worlds whose guardian is fought: every one but the seventh and the eighth, whom nobody strikes (direct/level710.ts, golemFight.test.ts; direct/level810.ts, monarch.test.ts) */
-const FOUGHT = [1, 2, 3, 4, 5, 6, 9, 10];
+const FOUGHT = [1, 2, 3, 5, 6, 9, 10]; // (nor the fourth: direct/level410.ts, whosHigher.test.ts)
 
 test('there is a boss definition for every world where one is fought, each with moves that make sense', () => {
   assert.deepEqual(Object.keys(BOSS_DEFS).map(Number).sort((a, b) => a - b), FOUGHT);

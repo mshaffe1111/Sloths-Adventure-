@@ -56,7 +56,6 @@ test('the Drake bar: one segment per hit, two hit points a hit, and it fits its 
 });
 
 import { SAFE } from './physics.ts';
-import { PILLAR } from './sovereignFight.ts';
 
 test('every ledge of the Drake lair can be reached from the floor or from a ledge before it', () => {
   const spans = (drake.perches ?? []).map((p) => ({ x0: p.dx - (p.moving?.range ?? 0), x1: p.dx + p.w + (p.moving?.range ?? 0), up: p.up }));
@@ -406,80 +405,6 @@ test('the glowcaps go dark at 35%, and only then', () => {
   assert.equal(texts.length, 0);
   prowler.onPhase!(3, mk('idle'), ctx);
   assert.equal(texts.length, 1);
-});
-
-// ───────────────────────────── Sky Sovereign (world 4): the fifth giant ─────────────────────────────
-const sov = bossDefFor(4);
-const sb = (state: 'idle' | 'rec' | 'stun' | 'act', move?: string, facing: 1 | -1 = 1): BossEntity => {
-  const b = { ...mk(state, facing), x: 1500, width: sov.w, height: sov.h } as BossEntity;
-  if (move) b.ai!.move = move;
-  // in the opening she hangs a little above the floor
-  b.ai!.air = state === 'stun' ? 0 : (sov.hover ?? 0) * 0.35;
-  return b;
-};
-
-test('the Sky Sovereign is a giant with a sixteen-hit bar, her own lair and room to fly', () => {
-  assert.ok((sov.scale ?? 1) >= 2.2 && sov.w >= 240);
-  assert.equal(sov.hits, 16);
-  assert.equal(sov.hp, (sov.hits ?? 0) * 2);
-  assert.ok(sov.lair === 'sovereign' && sov.entrance && sov.aimText);
-  assert.equal(lairOwnsScene('sovereign'), true);
-  const stage = generateStage(generateAllLevels().find((l) => l.id === '4-10')!);
-  const a = stage.arena!;
-  assert.ok(a.right - a.left >= sov.w + 700);
-  assert.equal(stage.boss!.maxHp, sov.hp);
-  assert.ok(stage.boss!.x + sov.w / 2 <= a.right, 'she starts inside the fence');
-  assert.equal(validateStage(stage).ok, true);
-});
-
-test('the Sovereign is weak somewhere different after each move, and each spot can be reached', () => {
-  const spots: Record<string, { x: number; y: number; w: number; h: number }> = {};
-  for (const m of ['featherVolley', 'skySweep', 'snatch', 'talonRake', 'wingGust']) {
-    const r = weakRect(sb('rec', m), sov, floor)!;
-    assert.ok(r, m);
-    spots[m] = r;
-    assert.ok(floor - (r.y + r.h) <= DOUBLE_RISE, `${m}: bottom of the spot is within a double jump of the floor`);
-    assert.ok(floor - r.y > 0, `${m}: the spot is above the floor`);
-  }
-  const keys = Object.keys(spots).map((m) => `${Math.round(spots[m].x)}/${Math.round(spots[m].y)}`);
-  assert.equal(new Set(keys).size, keys.length, 'no two moves open the same spot');
-  // the back (after the snatch) is behind her middle, the head (after the beak lunge) is in front
-  assert.ok(spots.snatch.x + spots.snatch.w / 2 < 1500 && spots.talonRake.x + spots.talonRake.w / 2 > 1500);
-  // after a crash she is on the floor with her head within reach; a move with no entry falls back to the default
-  const stun = weakRect(sb('stun', 'diveBomb'), sov, floor)!;
-  assert.equal(Math.round(stun.x + stun.w / 2), 1500 + sov.weakStun!.dx);
-  const def = weakRect(sb('rec', undefined), sov, floor)!;
-  assert.equal(Math.round(def.x + def.w / 2), 1500 + sov.weak!.dx);
-  const left = weakRect(sb('rec', 'talonRake', -1), sov, floor)!;
-  assert.ok(left.x + left.w / 2 < 1500);
-});
-
-test('the Aerie: every ledge and rock top can be reached, there is a rope, and the storm breaks at the last phase only', () => {
-  const ps = sov.perches ?? [];
-  assert.ok(sov.pillars, 'the rock pillars are its other perches');
-  // the rock tops first (a double jump from the floor), then the high ledge from a rock
-  const spans = [
-    ...PILLAR.at.map((dx) => ({ x0: dx - PILLAR.w / 2, x1: dx + PILLAR.w / 2, up: PILLAR.h })),
-    ...ps.map((p) => ({ x0: p.dx - (p.moving?.range ?? 0), x1: p.dx + p.w + (p.moving?.range ?? 0), up: p.up })),
-  ];
-  const reached = [{ x0: -1e9, x1: 1e9, up: 0 }];
-  for (const sp of spans) {
-    const ok = reached.some((r) => {
-      const rise = sp.up - r.up;
-      const gap = Math.max(0, sp.x0 - r.x1, r.x0 - sp.x1);
-      return (rise <= SAFE.rise1 && gap <= SAFE.gap1) || (rise <= SAFE.rise2 && gap <= SAFE.gap2 * 0.7);
-    });
-    assert.ok(ok, `ledge at ${sp.x0}-${sp.x1}, ${sp.up} up, cannot be reached`);
-    reached.push(sp);
-  }
-  assert.ok((sov.vines ?? []).length >= 1);
-  const made: { look?: string }[] = [];
-  const ctx = { arena: { left: 1000, right: 2500, floor }, hazards: made, text: () => {}, shake: () => {} } as unknown as import('./bossAI.ts').BossCtx;
-  sov.onPhase!(2, sb('idle'), ctx);
-  assert.equal(made.length, 0);
-  sov.onPhase!(3, sb('idle'), ctx);
-  assert.equal(made.length, 2);
-  assert.ok(made.every((h) => h.look === 'storm'));
 });
 
 // ───────────────────────────── Tarantula Queen (world 5): the sixth giant ─────────────────────────────

@@ -5,7 +5,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOp
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')); A = R + '/src/assets/'
 load = lambda n: Image.open(A + n + '.webp').convert('RGBA')
 # the sky: no wood, no bridge, and not her other nest: that spire stays out of the picture on the right
-p = load('lairs/lair-sov-calm').convert('RGB').crop((560, 0, 1330, 628)); p = p.resize((1000, 816), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.1))
+p = Image.open(R + '/reference/art/w4-eagle/src/lair-sov-calm.webp').convert('RGB').crop((560, 0, 1330, 628)); p = p.resize((1000, 816), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.1))
 cool = ImageOps.colorize(ImageEnhance.Contrast(p.convert('L')).enhance(1.08), (72, 78, 128), (244, 240, 246), (156, 162, 204), 0, 235, 120); sky = Image.blend(cool, p, 0.2)
 haze = Image.new('L', (1, 816)); [haze.putpixel((0, y), int(150 * max(0, (y - 420) / 396) ** 1.3)) for y in range(816)]; sky.paste(Image.new('RGB', sky.size, (214, 216, 234)), (0, 0), haze.resize(sky.size)); sky = sky.convert('RGBA')
 def fades(m, x, top=0, foot=0):
