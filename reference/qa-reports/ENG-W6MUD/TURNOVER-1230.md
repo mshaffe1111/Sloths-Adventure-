@@ -26,7 +26,7 @@
 | Share | By | Asked | Green | Red |
 |---|---|---|---|---|
 | 1 | ENG-W9HEAT | 220 | 218 | 2 |
-| 2 | DIRECT-64 | 223 | @@2@@ |
+| 2 | DIRECT-64 | 223 | 218 | 5 |
 | 3 | DIRECT-63 | 222 | @@3@@ |
 | 4 | ENG-W5T | 222 | 219 | 3 |
 | 5 | ENG-W5H | 222 | 217 | 5 |
@@ -61,7 +61,7 @@
 | 5 | oldKitsGone | same | 1-10's cracking perch went with the fight | the test is out |
 | 6 | gen2/hurtFloor | same | engine.ts names thorns 21 times, no longer 23 | cured, green |
 | 7 | guardianFair (5-10) | same | round three: one step near the chair silenced Dot's help | ENG-W6BASKET's `61d6c9e958`, green |
-| 8 | toyNumbers | same | the Drake's toy page and the Bent Tree's both 9-81 | the Drake's is 9-83, green |
+| 8 | toyNumbers, w5Joined | same | the Drake's toy page and the Bent Tree's both 9-81 | the Drake's is 9-83, green |
 | 9 | **levelHolds, 1st test** | both | 1-10 still asks for the golden snake's pictures and 5-10 for the spider's, and neither lays one: memory for nothing | **RED.** ENG-W6LIGHTS' cure for the morning: `8311ba41d47177ec4ffb34e3bd9a988ab6844973` (a guardian on a level laid by hand calls no minions). It meets my line for 1-10 in stageSheets.test.ts: take theirs, it is the stricter one |
 | 10 | **levelHolds, 3rd test** | both | the test reads World 5's own data (`proto.w5`), and 5-10 has none; it stops there, so nothing after 5-10 was asked | **RED**, the test's to mend |
 | 11 | **openRock** | both | 9-10 fetches the hanging rock's side too; right only if such a rock hangs there. If yes, its name goes into the test, on ENG-W5F's word | **RED** |
@@ -70,10 +70,12 @@
 | 14 | tools/validate/world1, 5 tests | `8ea1227d21`; the same five on 0.10.25 (DIRECT-63) | old, not from this join; no workflow runs it | **RED**, not a gate |
 | 15 | **storageKeys** (ENG-W5H) | both; green on 0.10.31 | notThere.ts's two keys, `sloth_card_from` and `sloth_card_back`, are on no list; they came with the title card that renews itself (`4b10047851`) | **RED**, ENG-W6LEAF says what they are and lists them |
 | 16 | **entranceTap**, 4 tests | both | it plays 5-10's old fight, which is gone; it needs one that still stands (6-10 or 10-10) | **RED**, the test's to mend |
+| 17 | **ringKillsCounted**, 2nd test | both | it opens 2-10 as an arena, which it is no longer | **RED**; cured in DIRECT-64's `846b27cb3a` (it asks 6-10) |
+| 18 | tools/validate/validate, tests 40 to 43 | both; the same four on `f0f7c66c3f`, 0.10.31's candidate (DIRECT-64) | old, not from this join | **RED**, not looked into |
 
 @@more reds@@
 
-On 3: ENG-W6LEAF will look tomorrow whether 2-10 really draws a piece of World 1's sheet (DIRECT-64 says yes, the liana of round two); if not, the 14.6 MB can go again.
+On 3: 2-10 does draw World 1's liana (DIRECT-64: protoArt.ts drawSwingLianaArt borrows it for Worlds 2 and 9, because World 2's own rope read as a noose). The sheet stays on its list.
 
 ## Still to run (nothing of this has run on the closed hash unless it says so above)
 - **Clip check**: on no joined hash at all.
@@ -90,7 +92,7 @@ On 3: ENG-W6LEAF will look tomorrow whether 2-10 really draws a piece of World 1
 3. `1a4ed7d18ccc9c796fe98a85ec7d18356c546ee1` (W8-PITCH-2): a medal won in S-1 was missing on the sideways end card, "Secret stage" on the Game Over card, and the clip check opens S-1 and every guardian's talk.
 4. The let-gos, `0068348159d8fb2c3f6eec0d1e1a3503c673b55b` (ENG-W5D), only after the lead's thumb. Then touchStrokes, climbPush, quickDuck.
 
-**Waiting for the lead's word:** `b822584fae0d1169d447f31d1d2cf12c1bb0b81a` (1-10's four pictures; it stands on `8311ba41d4`, so take both: together they cure red 9; ENG-W6LIGHTS looks at the end card and the album first), `cd66466a1dce35f0e7c6b743fe144d2ccacda588` (ENG-W6LEAF: the next level no longer unpacks a finished story's pictures), 1-10's cone on a poor line (ENG-STEPFOOT). The short lines of 9-10 (ENG-W5F, @@9-10 hash@@) and 5-10.
+**Waiting for the lead's word:** `846b27cb3ae311f82a76e6a070f0867f86be5ad3` (2-10, DIRECT-64, its parent is the closed hash: the passengers are ashore before he rolls over, "To the other end!" goes when it is no longer true, and red 17; no draw check on it yet), `b822584fae0d1169d447f31d1d2cf12c1bb0b81a` (1-10's four pictures; it stands on `8311ba41d4`, so take both: together they cure red 9; ENG-W6LIGHTS looks at the end card and the album first), `cd66466a1dce35f0e7c6b743fe144d2ccacda588` (ENG-W6LEAF: the next level no longer unpacks a finished story's pictures), 1-10's cone on a poor line (ENG-STEPFOOT). The short lines of 9-10 (ENG-W5F, @@9-10 hash@@) and 5-10.
 
 **Then the join's own steps:**
 5. What's New; REL-52's two commits (tests dealt by time, draw check in halves; one clash, reference/methods/gates.md: both paragraphs stay). **Loading, part B (ENG-STEPFOOT) does NOT go into 0.10.32**: take nothing after `30a811268b` from t-eng-stepfoot.
