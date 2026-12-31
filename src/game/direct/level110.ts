@@ -55,6 +55,7 @@ const UNTIL: Record<string, readonly string[]> = { up: ['bears'], still: ['home'
 /** how far he has come to the next tree, and how long no further */ const ways = new WeakMap<object, { i: number; x: number; t: number }>(), IDLES = 4;
 const told = new WeakMap<object, { t: number; on: boolean; text: string; i: number; done: (g: Guardian) => boolean }>();
 export const KNOT_CAST: GuardianCast = {
+  /** (his hollow is on the left in all three rooms, and up there Pokey goes: "Walk up him!" stood in his way, 12-31) */ corner: 'right',
   rounds: (_row, easy) => { warmDot(); warmKnot(); warmGrove(); const felt = new Felt(); return [new RoundHim(KNOT_ROW, easy, felt), new UpHim(UP_ROW, easy, felt), new ThroughHim(THROUGH_ROW, easy, felt)]; },
   /** a tap is a blow: he answers it, once (knotRounds.ts Felt) */ fists: true,
   // (round three: the loop, and then the knot, are what one looks at: his words stand on the side where they are not)
