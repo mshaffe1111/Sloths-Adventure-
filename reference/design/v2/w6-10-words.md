@@ -29,13 +29,10 @@ For ENG-W6BASKET, by moment. To paste from: `w6-10-words/words.json`. Plan: `w6-
 | the second time | `cue jack 2` | Reaver | **Could you hold it still, please?** | 2.8 s |
 | Pokey falls in, he lifts him out | `cue lunch` | Reaver | **Up you go. YOU are not lunch.** | 2.6 s |
 | help | `help` | Flicker | **He jumps at you. Stand over the fruit.** | 3.1 s |
-| help, once the fruit hangs in the middle (after jack 2) | `help`, `after` jack 2 | Flicker | **Higher. Climb up on the top branch.** | 2.9 s |
 | Easy, a round given him | `given` | Reaver | **I will get that one myself, then.** | 2.8 s |
 | END, he hangs on it, 0.4 s | `end 0.4` | Reaver | **...Got it.** | 2.2 s |
 | in his chair, 5.6 s | `end 5.6` | Reaver | **There is only the one chair.** | 2.5 s |
 | right after it | `end 8.6` | Pokey | **That's all right. I hang.** | 2.4 s |
-
-**Two things for the frame (`guardian.ts helpNow`):** it takes the help lines by turns and does not look at `after`. So (a) who gets nowhere BEFORE jack 2 hears the first line once and then nothing, for the second one's turn has come and it may not be said yet; (b) after jack 2 the first line can come again before the second. It should choose only among lines that may be said, and the one with the latest `after` first. **And Flicker waits** (the lead, 12-31): never up together with a line of the Reaver's, and not right on top of "Now the main course..." and "And the other foot."
 
 - **Kept from ENG-W6BASKET's drafts, because they are right:** "Mm. Feet.", "Excuse me.", "Mine.", "You did not see that.", "...Got it.", "There is only the one chair.", LUNCH IS SERVED.
 - **"And the other foot."** needs its two spears: on Easy there is one, and it is never said. Right so.
@@ -88,9 +85,12 @@ Lines 6 and 7 are built and stay. Line 8 is the built one, Matt's own, whole (th
 - **In the creature book** he becomes "Settled". The story there is an old one of Matt's: "Change them only with his OK."
 - **The journal** is the line of `guardian-journal.md`, now read against the toy: true, word for word.
 
-## Seen in the toy with these words in it (my own copy, scripted hands)
-**CHECKED:** ordinary and sloppy hand upright, the whole meal: every line is said, one at a time, in this order; Flicker's and Pokey's stand at the foot of the picture and can be read. The types are clean. **NOT CHECKED:** "Mine." and the first two help lines (nobody needed them), the line for Easy, the new help line for the top branch, any of it with a child or on a phone, the two talks on their screens.
-1. **"You did not see that." comes one leap too late** when Pokey has just been lifted out of the water: it waits behind "Up you go...", and by then he has hit the fruit. It is for that very moment: `cuts: true`, or not at all.
-2. **NOT A WORD, BUT IT MAKES A WORD UNTRUE. The third leap.** The jackfruit hangs in the middle, and only the top branch counts (`perch - 20`). Whoever stays on a lower one is hit, even with the fruit right under his feet, while Flicker says "Stand over the fruit". *Logged, eight plays more (ordinary and child, upright and sideways, two each):* **30 hearts were lost, all 30 in the third course, all with the fruit in the middle, all from a lower branch.** In 12 of the 30 Pokey was over the fruit as the Reaver took aim (less than 64 px from its middle); in 18 he stood further to the side. The ordinary hand was home four times of four (72, 72, 72 and 101 s, the last with one heart); the child once of four (98 s), and three times not after 147 s. **Cure: whoever has the fruit under his feet has him, on whichever branch.** That mends 12 of the 30. For the others Flicker's second line, "Higher. Climb up on the top branch.", which with that cure becomes "Come to the middle. Stand over the fruit."
-3. **SIDEWAYS HE WALKS OUT OF THE PICTURE.** All hearts gone, he is set down on the bank, goes to the right and is out of the view; it does not follow him, and nobody fetches him. One play stood like that for over a minute (child, sideways). The banks need an end at the picture's edge.
-
+## Seen in the toy, a2c80fb81b (the words are in; my own copy, scripted hands)
+Ten plays: ordinary and sloppy one each, child two, upright and sideways, and on Easy one who holds right and taps at random. **All ten got home.** The child four times of four (70, 71, 82, 89 s, three or four hearts left); on 207042a5f4 it was once of four, and all 30 hearts I logged there went at the last fruit, which only the top branch reached. That branch is gone, any place over the fruit counts, and with it Flicker's line about it went out.
+**CHECKED:** every line of the level has been said, one at a time, and seen, "Mine.", all three help lines and Easy's too. Flicker never came together with the two foot lines. **NOT CHECKED:** the two talks (the toy has no screen for them), "Up you go. YOU are not lunch." in this version (nobody fell in), a child, a phone, any sound.
+**Still open:**
+1. **The last stab looks as if he spears Pokey.** Who stands on the left half of the fruit has the point right before his face, and the spear is beside the fruit, not in it. "...Got it." lies on fruit and Flicker. The point belongs IN the fruit, Pokey hops aside, the word stands under the Reaver's chin.
+2. **In the last picture the fruit hides half his face,** just as he says "There is only the one chair."
+3. **Pokey's "That's all right. I hang."** stands at the foot of the picture, far from him, and he stands. ENG-W6BASKET lets him hang; the bubble belongs by him, as Flicker's is.
+4. **While the jackfruit is up out of reach, Flicker sits where it will come down.** Who follows him is stabbed there: all four hearts the child lost in the third course. Flicker should go up with it and come down with it.
+5. **Between two courses, a thumb held on walks him out over the land:** the Reaver's word is cut off at the edge, then the picture is empty for a moment.

@@ -119,14 +119,6 @@
    "t": "He jumps at you. Stand over the fruit."
   },
   {
-   "m": "help, once the fruit hangs in the middle (after jack 2)",
-   "when": "help",
-   "after": "jack 2",
-   "round": 2,
-   "who": "F",
-   "t": "Higher. Climb up on the top branch."
-  },
-  {
    "m": "Easy, a round given him",
    "when": "given",
    "who": "R",
