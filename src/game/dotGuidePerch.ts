@@ -670,6 +670,15 @@ export const PUNCH_REACH = 90;
 export function onFaces(v: GuideView, x: number, y: number, m = 4): boolean {
   return !!v.faces?.some((b) => x + DOT_HALF.w + m > toScreenX(v, b.x0) && x - DOT_HALF.w - m < toScreenX(v, b.x1) && y + DOT_HALF.h + m > toScreenY(v, b.y0) && y - DOT_HALF.h - m < toScreenY(v, b.y1));
 }
+/** a guardian's face and his open words on the screen, a little room round them */
+export const faceRects = (v: GuideView, m = 6): Rect[] => (v.faces ?? []).map((b) => ({ x0: toScreenX(v, b.x0) - m, y0: toScreenY(v, b.y0) - m, x1: toScreenX(v, b.x1) + m, y1: toScreenY(v, b.y1) + m }));
+/** her card has a fixed corner (GuideView.corner), and there it is: at the top, where he seldom flies, at that side as far as what the page itself hangs there lets it (the hearts, the lives, the menu): sideways beside
+ *  them, upright, where it is nearly as wide as the screen, under them; and she just under its inner end */
+export function guardianCorner(v: GuideView, w: number, h: number, safe: SafeArea): { bub: BubblePlace; dot: { x: number; y: number } } {
+  const r = safe.rect, left = v.corner === 'left', port = v.cssH > v.cssW, never = [...(safe.never ?? [])].sort((a, b) => (port ? a.y1 - b.y1 : left ? a.x1 - b.x1 : b.x0 - a.x0)); let x = left ? r.x0 : r.x1 - w, y = r.y0;
+  for (const k of never) if (overlap({ x0: x, y0: y - BUBBLE_TAG_H, x1: x + w, y1: y + h }, k) > 0) { if (port) y = k.y1 + BUBBLE_TAG_H + 6; else x = left ? Math.min(r.x1 - w, k.x1 + 8) : Math.max(r.x0, k.x0 - 8 - w); }
+  const at = left ? w - 30 : 18; return { bub: { x, y, tail: 'b', at, cost: 0 }, dot: { x: x + at + 8, y: y + h + 34 } };
+}
 /** the place itself, or, when it is on one, the nearest that is on none and not on Pokey; none at all: as it is */
 function offFaces(v: GuideView, at: { x: number; y: number }): { x: number; y: number } {
   if (!onFaces(v, at.x, at.y)) return at;

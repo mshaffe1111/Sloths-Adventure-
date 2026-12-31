@@ -435,6 +435,8 @@ export interface StagePiece {
   mustSee?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** (ENG-W6BASKET) where Dot hovers while her card is up (world px); undefined: beside him, as everywhere */
   guideStand?(): { x: number; y: number } | undefined;
+  /** Dot's card stands in a fixed corner of the screen (GuardianCast.corner) */
+  guideCorner?(): 'left' | 'right' | undefined;
   /** (ENG-W6BASKET) whose face, and whose open words, Dot herself keeps off (world px boxes; GuideView.faces) */
   guideFaces?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** the boxes (world px) of what this piece has LIVE now that may cost him, and its warning (GuideView.dangers): no card is put on one, and one that comes

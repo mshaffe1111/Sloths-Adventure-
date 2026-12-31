@@ -9867,7 +9867,7 @@ export class GameEngine {
     keep.length = 0;
     if (this.pieces.length) piecesGuideWants(this.pieces, keep);
     this.mustSee.length = 0; for (const q of this.pieces) q.mustSee?.(this.mustSee); out.mustSee = this.mustSee;
-    out.stand = undefined; this.faces.length = 0; for (const q of this.pieces) { out.stand ??= q.guideStand?.(); q.guideFaces?.(this.faces); } out.faces = this.faces;
+    out.stand = undefined; out.corner = undefined; this.faces.length = 0; for (const q of this.pieces) { out.stand ??= q.guideStand?.(); out.corner ??= q.guideCorner?.(); q.guideFaces?.(this.faces); } out.faces = this.faces;
     this.w5?.feast?.guideWants(this.player, keep); // (ENG-W5D: the jellies he is coming down on)
     if (shelter || keep.length) {
       for (const b of wantsOut) keep.push(b);

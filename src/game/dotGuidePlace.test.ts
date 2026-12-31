@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { emptyGuideView, type GuideView } from './dotGuideView.ts';
 import { MoveWatch } from './dotGuideWatch.ts';
 import { GUIDE, GuideQueue, type GuideLine, type MoveId } from './dotGuide.ts';
-import { BUBBLE_TAG_H, PUNCH_REACH, cornerBubble, fallbackSafeArea, hoverSpot, landingRects, perchPoseFor, placeBubble, pokeyRect, popupRects, weakSpotRect, type Rect } from './dotGuidePerch.ts';
+import { BUBBLE_TAG_H, PUNCH_REACH, cornerBubble, fallbackSafeArea, guardianCorner, hoverSpot, landingRects, perchPoseFor, placeBubble, pokeyRect, popupRects, weakSpotRect, type Rect } from './dotGuidePerch.ts';
 import { SKIP_ARM_MS, dotHelp, helpAllows, markSkipOffered, offersSkip, skipOffered, skipTapCounts, skipTips } from './dotGuideHelp.ts';
 import { gestureMove } from './dotLines.ts';
 
@@ -214,6 +214,16 @@ test('in a boss fight her bubble sits in a corner band away from the boss, off P
       assert.ok(!overlaps({ x0: c2.bub.x, y0: c2.bub.y, x1: c2.bub.x + 240, y1: c2.bub.y + 64 }, ws), 'off the weak spot and its NOW!');
       for (const k of safe.keepOut) assert.ok(!overlaps({ x0: c2.bub.x, y0: c2.bub.y, x1: c2.bub.x + 240, y1: c2.bub.y + 64 }, k), 'out of the thumb zone');
     }
+  }
+});
+
+test("a guardian who asks for a corner (4-10, GuideView.corner): her card stands at that side at the top, clear of the hearts, the lives and the menu, both ways up, wherever Pokey and he are; she is under it, on the screen", () => {
+  for (const [w, h] of [[390, 844], [412, 915], [844, 390], [640, 320]] as const) for (const side of ['left', 'right'] as const) for (const cw of [180, 243, 300]) {
+    const v = view(w, h, w * 0.3), safe = fallbackSafeArea(w, h), never = [{ x0: 20, y0: 41, x1: 104, y1: 92 }, { x0: w - 81, y0: 41, x1: w - 2, y1: 103 }]; v.corner = side;
+    const at = () => guardianCorner(v, cw, 64, { ...safe, never }), c = at(), box = { x0: c.bub.x, y0: c.bub.y - BUBBLE_TAG_H, x1: c.bub.x + cw, y1: c.bub.y + 64 };
+    assert.ok(never.every((k) => !overlaps(box, k)), `${w}x${h} ${side} ${cw}: off what the page hangs there`); assert.ok(box.x0 >= 0 && box.x1 <= w && box.y1 < h * 0.45, `${w}x${h} ${side} ${cw}: on the screen, at its top (${JSON.stringify(box)})`);
+    assert.ok(side === 'left' ? box.x0 < w * 0.3 : box.x1 > w * 0.7, `${w}x${h} ${side} ${cw}: at its side`); assert.ok(c.dot.x > 0 && c.dot.x < w && c.dot.y > box.y1 && c.dot.y < h * 0.6);
+    v.px = w * 0.8; v.py = h * 0.4; v.facing = -1; v.faces = [{ x0: 0, x1: w, y0: 0, y1: h }]; assert.deepEqual(at(), c, 'the same place, whoever is where');
   }
 });
 

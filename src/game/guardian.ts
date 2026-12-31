@@ -278,6 +278,8 @@ export interface GuardianCast {
   wants?(g: Guardian): ReadonlyArray<{ x0: number; x1: number; y0: number; y1: number }>;
   /** (ENG-W6BASKET) where Dot hovers while her card is up (world px), for who asks for the whole room by `wants`: beside Pokey there is no place then, and she hung on the Queen's brow. Unset: beside him */
   stand?(g: Guardian): { x: number; y: number };
+  /** Dot's card has a fixed place at the top of the screen, on this side, both ways up, as in the old fights: he goes through the whole picture, and it was moved from place to place while one read it (4-10, 12-31). It stays there; it turns faint while his face or Pokey is behind it */
+  corner?: 'left' | 'right';
   /** he only winds up, or shows what is coming, and nothing he does can cost a heart yet. Every guardian of a level says it, and guardianAll.test.ts holds him to it: nobody is hurt in a wind-up, nor by touching him */
   winds?(g: Guardian): boolean;
   /** nobody gets to him: he sits behind lava, or water. Said only of one it is true of: guardianAll.test.ts asks another whether he can be stood against, and this one whether he really cannot */
