@@ -199,3 +199,6 @@ test('NO CARD LIES ON HIS FACE: the page is told where it is in every step he pl
 test('THE SPLASH IS THE PAINTED ONE, and no drops are drawn in a row on the water: they read as a ruler under his chin (the lead, 12-30)', () => {
   const read = (f: string) => readFileSync(new URL(f, import.meta.url), 'utf8'), river = read('./pieces/ferryPiece.ts').split('private river(')[1].split('private guest(')[0]; assert.match(river, /spray\(c,/); assert.doesNotMatch(river, /c\.arc\(/); assert.match(read('./pieces/ferryPaint.ts').split('export function spray(')[1].split('export function')[0], /drawFx\(c, 'splash'/);
 });
+test('NO COLOUR RUN IS MADE ANEW IN A FRAME: his picture makes one, once, and the deep water one, once (the draw check on 93f573491e, ENG-W5H: 3.25 a frame, limit 2)', () => {
+  const src = readFileSync(new URL('./pieces/ferryPaint.ts', import.meta.url), 'utf8') + readFileSync(new URL('./pieces/ferryPiece.ts', import.meta.url), 'utf8'); assert.equal(src.match(/create(Linear|Radial)Gradient\(/g)?.length, 2); assert.match(src, /belowIt \?\?= shade\(c\)/); assert.match(src, /if \(!dim\) \{[^\n]*createLinearGradient/);
+});

@@ -80,3 +80,4 @@ Round two alone, child, 16 seeds: middle 28 s, worst 44.
 - The words: "Get on his back! Mind his mouth!" in the fight, on the board and in the tips; the scene after: he wears his crown.
 - ART-W6's 298bd13793 is in. The old crocodile is out of the game (crocSprite.ts); his frames lie in reference/art/w2-ferry/from, where the makers read them.
 - Hands (rule and hands, no page), hearts lost, eight plays each, Normal: ordinary 0, child 0.1, slow child 0.1, careless 0.1. guardreal, "lost" (to and fro for 30 s in each round): 0 and 1 upright, 2 and 2 sideways.
+- Draw check (8:23 PM ET): ENG-W5H saw 3.25 gradients a frame sideways in round three on 93f573491e. One of them was mine, made anew in every frame (the shade under his belly): made once now. Two runs here and two with the new frame a873cebeaa in it: PASS, 0.00; counted frame by frame while he loses four hearts: none.
