@@ -27,6 +27,7 @@ import { liftY, pickFloor } from './lift.ts';
 import { StuckWatch, stuckLine } from './stuckHelper.ts';
 import { ownSaid } from './ownWords.ts'; // (ENG-W6MUD)
 import { cardNow, guideCard, takeGuideShown } from './guideShown.ts';
+import { SaidAgain } from './saidAgain.ts';
 import { W5_STEP_HELP, W5_STEP_HELP_KEYS, W5_STEP_HELP_PAD } from './w5Lines.ts';
 import { KICK_NEAR_PX, refinedControls } from './refinedControls.ts';
 import { breathFrom, heroFeet, heroLeft, heroMid, heroRight } from './heroPoint.ts';
@@ -632,8 +633,9 @@ const WARN_LINE = { warn: true } as const;
  *  at once, whatever its words, R-165.241), or a stage's own story moment said by the speaker its data names (`who`: a race's end,
  *  sayRaceEnd; dotLines.ts engineGuideLine makes it a story line, on the story switch like the wayside's beats) */
 export interface GuideOpts { /** on a level of rooms it belongs to none: a door does not take it away (ENG-W5H: a rule for every room after it) */ stays?: true; teach?: true; lock?: true; who?: SayWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** (ENG-W5F) a laid line's own GuideLine.waitMs */ waitMs?: number; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine; /** the wants (ids) the line is about: done when one is calmed (GuideLine.about) */ about?: readonly string[]; /** this want (id) is calmed: every line about it is done at once, and this line (when it has words) is said at once (GuideQueue.closeAbout) */ closes?: string; /** the thing the line teaches (StageHint.thing, a kit's tip: a dotTips.ts FIRST_OF thing): Tips says a thing once per save, whichever line comes first (dotLines.ts engineGuideLine) */ thing?: string; /** ENG-CARDLIFE job 4: the gust lane (zone index) the line is about: a lane's chime tip going up drops its gust line waiting (GuideLine.gustLane) */ gustLane?: number; /** the moment of play the line waited on, and where that was (GuideLine.moment) */ moment?: LineMoment; /** a lesson's thing (GuideLine.place) */ place?: LessonPlace; /** the room the line is said for (GuideLine.room; set by `guide` where the level has rooms) */ room?: number; /** he is through this room's door: its lines are over (GuideQueue.leaveRoom) */ leaves?: number }
+const NO_ABOUT: readonly string[] = [];
 /** a lost rung as the guide gets it (lostWatch.ts LostRung): the queue's key, and where she flies to at rung 2 */
-export interface LostLine { key: string; at?: { x: number; y: number }; /** before any aside (StagePiece host.help `now`) */ now?: true; /** ... and `sits` */ sits?: true }
+export interface LostLine { key: string; at?: { x: number; y: number }; /** before any aside (StagePiece host.help `now`) */ now?: true; /** ... and `sits` */ sits?: true; /** ... and `way` */ way?: true; /** ... and `pace` */ pace?: number; /** it is said again, by the engine's own rule (saidAgain.ts) */ again?: true }
 
 /** Dot carrying the light (dotLamp.ts) over his front shoulder, where a find's words rise (ENG-36Z: 36L's lamp over 36F's words): the box
  *  (half width and half height, screen px) of her sprite and her glowworm's glow that no floating word is drawn on (drawPopups lifts it
@@ -1129,7 +1131,7 @@ export class GameEngine {
       markTipHeard(id, key);
       e.guide(text, seconds);
     },
-    passTip: (text) => e.callbacks.onGuide?.(text, 0, true),
+    passTip: (text) => e.lineOver(text),
     hush: () => e.clearGuide(), // (ENG-W6STROKE)
     moment: (name, on = true) => {
       const i = e.moments.indexOf(name);
@@ -1140,9 +1142,9 @@ export class GameEngine {
     // [/ENG-W5F]
     // (Dot's help when he is lost, lostWatch.ts: struggle help in its own key; at rung 2 she flies toward the place)
     fist: () => e.input.triggerTouchPunch?.(), // (ENG-W6MUD)
-    help: (text, o) => e.guide(text, TIP_SAY_S, { lost: { key: o.key, ...(o.at ? { at: { ...o.at } } : {}), ...(o.now ? { now: true as const } : {}), ...(o.sits ? { sits: true as const } : {}) }, ...(o.about ? { about: [o.about] } : {}) }),
+    help: (text, o) => e.guide(text, TIP_SAY_S, { lost: { key: o.key, ...(o.at ? { at: { ...o.at } } : {}), ...(o.now ? { now: true as const } : {}), ...(o.sits ? { sits: true as const } : {}), ...(o.way ? { way: true as const } : {}), ...(o.pace ? { pace: o.pace } : {}) }, ...(o.about ? { about: [o.about] } : {}) }),
     get card() { return cardNow(); }, // (ENG-W5T)
-    helped: (about) => e.callbacks.onGuide?.('', 0, undefined, { closes: about }),
+    helped: (about) => e.helpDone(about),
     shake: (n) => {
       e.camera.trauma = Math.min(1, e.camera.trauma + n);
     },
@@ -2320,7 +2322,7 @@ export class GameEngine {
   private readonly oldThumb = new FreshThumb((() => { const e = this; return { get t() { return e.gameTime; }, glass: () => e.glass() }; })());
   /** he has just been set down, and why: every road there calls this (setDowns.test.ts lists them) */
   private setDownThumb(as: SetDown) {
-    if (this.lift.on) this.callbacks.onGuide?.(LIFT_LINE, 0, true);
+    if (this.lift.on) this.lineOver(LIFT_LINE);
     this.lift.clear();
     if (as === 'way') { this.oldThumb.forget(); return; }
     this.oldThumb.setBack();
@@ -2890,6 +2892,7 @@ export class GameEngine {
     this.stepPulled(dt); // (before anything flies: a pull counts from this very step on)
     if (this.pieces.length) {
       stepPieces(this.pieces, dt, this.pieceHost);
+      this.sayAgain(dt);
       this.handsFull = this.pieces.some((q) => q.inHands?.()); // (ENG-W6LEAF)
       this.input.branchHot = !!this.input.branchSide && this.pieces.some((q) => q.comesAt?.(this.pieceHost)); this.input.branchComes = this.input.branchHot || (!!this.input.branchSide && this.pieces.some((q) => q.comesAt?.(this.pieceHost, 3))); this.input.duckComes = this.pieces.some((q) => q.wantsDuck?.(this.pieceHost)); // [ENG-W9FIRE]
       // (ENG-SWIM: he shakes himself dry: a moment a line may wait on, Dot's, who is beside him)
@@ -3210,7 +3213,7 @@ export class GameEngine {
     // (and who goes on holding it is told: liftAgain.ts)
     const lift = this.lift.step(dt, old, this.player);
     if (lift === 'says') this.guide(LIFT_LINE, 6, { stays: true, ...(dotOffBy(this.currentStage, this.player.x) ? { who: 'Pokey' as const } : {}) });
-    else if (lift === 'over') this.callbacks.onGuide?.(LIFT_LINE, 0, true);
+    else if (lift === 'over') this.lineOver(LIFT_LINE);
 
     // --- Camera Trauma Shake Decay ---
     this.camera.trauma = Math.max(0, this.camera.trauma - dt * 2.2);
@@ -4536,7 +4539,7 @@ export class GameEngine {
         if (p.x < pt.x || !p.grounded) continue;
         this.passTips.splice(i, 1);
         if (this.stageHint?.text === pt.text) this.stageHint = null;
-        this.callbacks.onGuide?.(pt.text, 0, true);
+        this.lineOver(pt.text);
       }
     }
     // the hand-built stage's one-time hints (protoStage.ts)
@@ -4599,7 +4602,7 @@ export class GameEngine {
       if (this.waitSaid.length) this.waitSaid = this.waitSaid.filter((w) => {
         if (!this.moments.includes(w.unless)) return true;
         if (this.stageHint?.text === w.text) this.stageHint = null;
-        this.callbacks.onGuide?.(w.text, 0, true);
+        this.lineOver(w.text);
         return false;
       });
       // a move tip about one spot goes once he is on the ground past it, done or not (StageHint.passX); a tower's, past its band
@@ -4609,7 +4612,7 @@ export class GameEngine {
         if (!past || (!p.grounded && !p.swim?.open)) continue;
         this.passTips.splice(i, 1);
         if (this.stageHint?.text === pt.text) this.stageHint = null;
-        this.callbacks.onGuide?.(pt.text, 0, true);
+        this.lineOver(pt.text);
       }
     }
 
@@ -4860,7 +4863,7 @@ export class GameEngine {
         if (!isExitUnlocked && !bud) continue;
         this.lockSaid.delete(text);
         if (this.stageHint?.text === text) this.stageHint = null;
-        this.callbacks.onGuide?.(text, 0, true);
+        this.lineOver(text);
       }
     }
 
@@ -6192,7 +6195,7 @@ export class GameEngine {
         // (calmed: every line about it, up or waiting, is done at once, and its calmed line is said at once, while it is in view;
         //  a want with no calmed line still closes its lines: GuideQueue.closeAbout. ENG-CAM39)
         if (say?.calmed) this.sayLaid(say.calmed, 4, 'Dot', { closes: run.row.id });
-        else this.callbacks.onGuide?.('', 0, undefined, { closes: run.row.id });
+        else this.helpDone(run.row.id);
         if (!this.moments.includes(`want:${run.row.kind}`)) this.moments.push(`want:${run.row.kind}`);
         recorder.event('calmed', run.row.kind);
       }
@@ -7821,7 +7824,7 @@ export class GameEngine {
   /** the rung's line in her bubble: a stuck helper's line still waiting gives way (one help line at a time), then the ladder's own way */
   private rungSay(text: string, piece: RungPiece) {
     const vert = this.mode.travel === 'up' || this.mode.travel === 'down';
-    for (const st of this.stuckSent) this.callbacks.onGuide?.(st.text, 0, true);
+    for (const st of this.stuckSent) this.lineOver(st.text);
     this.stuckSent = [];
     rungSaid(text);
     this.helpSay(text, 6, { past: (at) => reached(this.mode, vert ? at.y : at.x, piece.past), unseen: () => {
@@ -7933,7 +7936,7 @@ export class GameEngine {
   private helpLineDown() {
     const h = this.helpLine;
     if (!h) return;
-    this.callbacks.onGuide?.(h.text, 0, true);
+    this.lineOver(h.text);
     this.helpLine = null;
     // (on Quiet she shows no help line, by his own choice: its mark stays, or it would be sent again at every put-back, never seen)
     if (!h.shown && dotHelp() !== 'quiet') h.unseen?.();
@@ -10278,7 +10281,7 @@ export class GameEngine {
       h.done = true;
       if (!h.shown) { h.shown = true; continue; }
       if (this.stageHint?.text === h.text) this.stageHint = null;
-      this.callbacks.onGuide?.(h.text, 0, true);
+      this.lineOver(h.text);
     }
   }
 
@@ -13090,7 +13093,7 @@ export class GameEngine {
       // (its moment has passed: the line goes, up or waiting, as a passed stage tip does (DotGuide.tsx passedLine); ENG-SLITCUE)
       unsay: (text) => {
         if (this.stageHint?.text === text) this.stageHint = null;
-        this.callbacks.onGuide?.(text, 0, true);
+        this.lineOver(text);
       },
       // (a find a patience spot carries, kept as Dot reads its words off the leaf: keepFindSilently)
       keep: (fid) => this.keepFindSilently(fid),
@@ -13167,7 +13170,7 @@ export class GameEngine {
         this.guide(tipText(text), seconds);
       },
       float: (text, x, y, color) => this.addFloatingText(text, x, y, color),
-      passTip: (text) => this.callbacks.onGuide?.(text, 0, true),
+      passTip: (text) => this.lineOver(text),
       freeCage: (c) => this.freeCritter(c),
       // (a want's trader tapped with nothing to give: the want's wrong try, as a blow on a body is (castBlow); any other trader's id is
       //  no want's and is never read)
@@ -13438,7 +13441,7 @@ export class GameEngine {
       clearTipIf: (text) => {
         if (this.stageHint?.text === text) this.clearGuide();
       },
-      passTip: (text) => this.callbacks.onGuide?.(text, 0, true),
+      passTip: (text) => this.lineOver(text),
       // ENG-W5G: hot tea. (It falls on him from above: caught in the air he does not go up from it, or the knock is a third jump, and a ride is passed without its trolley. ENG-STEPFOOT)
       hurt: () => { const falls = p.grounded ? null : Math.max(0, p.vy); this.damagePlayer(1, undefined, false, 'tea'); if (falls !== null) p.vy = Math.max(p.vy, falls); /* (on the tray he rides on, or over it, he comes down on the tray) */ if (this.w5?.railVx) p.vx = this.w5.railVx; },
       float: (text, x, y, color, life) => this.addFloatingText(text, x, y, color, life),
@@ -13704,8 +13707,23 @@ export class GameEngine {
     this.guideN++;
     // (on a level made of rooms it belongs to one, and goes with it; the locked exit's never does)
     const room = o?.lock || o?.stays ? undefined : this.w5?.rooms?.lineRoom(o?.place) ?? undefined;
+    if (o?.closes) this.again.closes(o.closes);
+    if (o?.lost && !o.lost.again) this.again.told(text, o, o.about ?? NO_ABOUT, !!o.lost.way, o.lost.pace ?? 0, this.player.x, this.player.y);
     this.callbacks.onGuide?.(text, seconds, undefined, room === undefined ? o : { ...o, room });
   }
+
+  /** WHO STANDS THERE AND DOES NOTHING HEARS HIS HELP AGAIN (saidAgain.ts): one rule for everything that helps; not in a guardian's fight, whose frame has its own help */
+  private readonly again = new SaidAgain<GuideOpts>();
+  private sayAgain(dt: number) {
+    const p = this.player, l = this.again.step(dt, p.x, p.y, this.glass().on, this.looksAway || cardNow() !== null);
+    if (l && !this.metByGuardian) this.guide(l.text, TIP_SAY_S, { ...l.o, lost: { ...l.o.lost!, key: `${l.o.lost!.key}:again:${l.n}`, sits: true, again: true } });
+  }
+  /** something else has the picture: a room looked over, an entrance, a scripted moment */
+  private get looksAway(): boolean { return !!this.kit?.panning || !!this.entrance || !!this.arriving || this.gameTime < this.revealUntil; }
+  /** these words' moment has passed: off the screen, up or waiting, and not said again */
+  private lineOver(text: string) { this.again.over(text); this.callbacks.onGuide?.(text, 0, true); }
+  /** what these lines are about is done */
+  private helpDone(about: string) { this.again.closes(about); this.callbacks.onGuide?.('', 0, undefined, { closes: about }); }
 
   /**
    * A pacer race's END (pacer.ts Pacer.ends, from the stage's brief): the step he reaches the dock, won (before the pacer) or lost (it
@@ -13731,6 +13749,7 @@ export class GameEngine {
   private clearGuide() {
     this.stageHint = null;
     this.bossGuideUp = false;
+    this.again.over();
     this.callbacks.onGuide?.('', 0);
   }
 

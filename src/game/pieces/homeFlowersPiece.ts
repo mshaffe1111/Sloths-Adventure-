@@ -337,7 +337,7 @@ export class HomeFlowersPiece implements StagePiece {
     if (!this.kept && this.at > 0 && s.phase === 'out' && p.grounded) { const i = this.row.flowers.findIndex((f) => f.cold && this.onRoad(this.row, f) && (p.x - f.x) * dirOf(this.row) > PASSED); if (i >= 0) this.keeps(host, i); }
     if (this.at > 0 && c === 'gate') host.moment?.(GATE_AGAIN);
     const l = this.lost.step(dt, this, p, this.easy, this.deeds, s.lift >= 0 || this.looking > 0 || this.waits > 0);
-    if (l) host.help?.(l.text, { key: l.key, ...(l.at ? { at: l.at } : {}) });
+    if (l) host.help?.(l.text, { key: l.key, way: true, ...(l.at ? { at: l.at } : {}) });
   }
   private putBack(host: PieceHost) { const b = backTo(this.row, this.run); host.setBack(b.x, b.floor, 'loss'); this.fresh.setBack(); }
   respawn() { this.wet.t = NaN; this.runs[this.at] = newHome(this.row); }
