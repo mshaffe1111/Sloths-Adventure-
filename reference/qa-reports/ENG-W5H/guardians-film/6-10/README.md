@@ -4,6 +4,6 @@ On ENG-W6BASKET's f87c09b478. Given on Easy to one who never touches, both ways 
 
 **He is lovely, his face is always seen, his words lie on nobody.** The four jumps of 12:40 PM are cured, seen step by step (`step-by-step.webp`): the fruits fall one after the other with a splash; in round three he comes down, looks, and goes up for the jackfruit himself; the spear fades into his hand; he holds the fruit till he sits. The played end runs without a jump too.
 
-**One left, small** (`the-spear-0.2s.webp`): round three as it is given while he leaps at the right: from 0.20 to 0.23 s his spear is in the other hand, on the other side of him, in one step.
+The last one, the spear that changed hands in one step at 0.2 s of the given end, is cured in 3696f9ca7f and seen both ways up (`the-spear-0.2s.webp`): it fades out of the one hand, he slides over, it fades into the other. His own tests and my two questions on that hash: 33 of 33. **Nothing I found in him is open.**
 
 Not looked at: Normal, a tap, a real phone, sound.
