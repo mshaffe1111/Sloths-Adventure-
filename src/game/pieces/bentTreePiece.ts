@@ -34,6 +34,9 @@ const HOP = { s: 0.32, up: 46 } as const, SMOKE = { after: 3, every: 2.2, /** hi
 /** let go with next to nothing left of it: this much of a bend is no throw; up so far (px), and back, in so long (s) */
 const HOPS = { under: 0.3, up: 42, s: 0.5 } as const;
 const SAYS = { stays: 6, apart: 20, times: 3 } as const;
+/** the pull; and every second time in other words: who did not understand it does not by hearing the same again */
+const PULL = 'Pull back... and let go!';
+export const SLIDE = 'Slide your thumb back. Then lift it.';
 /** the last mouth (s): dark; a light, and he is in it, his arms up; and it is over, and stays so */
 const WIN = { light: 0.7, up: 1.1, done: 3 } as const;
 const GAZE = { s: 3.4, rate: 2.6 } as const;
@@ -115,20 +118,25 @@ export class BentTreePiece implements StagePiece {
   private gave = 0;
   /** the side his thumb pulled to (the wind may have bent it to the other) */
   private gaveTo: -1 | 1 = -1;
-  /** WHAT IS UP NOW of it: never the same words over and over. Six seconds; again when twenty have gone by; three times at one tree, and no more (the lead, 12-29) */
+  /** WHAT IS UP NOW of it: never the same words over and over. Six seconds; again when twenty have gone by; three times at one tree, and no more, for who throws and misses (the lead, 12-29: the tree is kinder to
+   *  him by then). WHO ONLY SITS THERE is told again every twenty seconds, as long as he sits: after three he heard nothing for four minutes, and nothing else could help him off that tree (the lead, 12-31) */
   says: string | false = false;
-  private up: { text: string; at: BentTreeRow | null; since: number } | null = null;
+  private up: { text: string; base: string; at: BentTreeRow | null; since: number } | null = null;
+  /** so long he has sat on this tree and let nothing go (s) */
+  private sat = 0;
+  private get sits() { return this.sat >= SAYS.apart; }
   private readonly told = new Map<string, { n: number; since: number }>();
-  private speaks(t: number, host: PieceHost) {
+  private speaks(dt: number, t: number, host: PieceHost) {
+    this.sat = this.state === 'on' ? this.sat + dt : 0;
     const want = this.line;
     // (in the game her own bubble says it, not the toy page's line: what he has to know, till his first good throw and at the bed that wants the wind, on every setting; the cures as help. And it goes as he has done it)
     if (!want && this.spoke) { host.passTip?.(this.spoke); this.spoke = ''; }
     if (this.up && t - this.up.since > SAYS.stays) this.up = null;
-    if (want && (!this.up || this.up.text !== want || this.up.at !== this.at)) {
-      const key = `${this.at ? this.rows.indexOf(this.at) : -1} ${want}`, was = this.told.get(key);
-      if (!was || (was.n < SAYS.times && t - was.since >= SAYS.apart)) { this.told.set(key, { n: (was?.n ?? 0) + 1, since: t }); this.up = { text: want, at: this.at, since: t }; if (this.spoke && this.spoke !== want) host.passTip?.(this.spoke); this.spoke = want; if (!this.made || this.firstBed) host.say?.(want); else host.help?.(want, { key: `trees:${key}:${was?.n ?? 0}`, about: 'trees', now: true }); }
+    if (want && (!this.up || this.up.base !== want || this.up.at !== this.at)) {
+      const key = `${this.at ? this.rows.indexOf(this.at) : -1} ${want}`, was = this.told.get(key), n = was?.n ?? 0, text = want === PULL && n % 2 ? SLIDE : want;
+      if (!was || ((n < SAYS.times || this.sits) && t - was.since >= SAYS.apart)) { this.told.set(key, { n: n + 1, since: t }); this.up = { text, base: want, at: this.at, since: t }; if (this.spoke && this.spoke !== text) host.passTip?.(this.spoke); this.spoke = text; if ((!this.made || this.firstBed) && !this.sits) host.say?.(text); else host.help?.(text, { key: `trees:${key}:${n}`, about: 'trees', now: true, ...(this.sits ? { sits: true as const } : {}) }); }
     }
-    this.says = !!want && this.up?.text === want && this.up.at === this.at && want;
+    this.says = !!want && this.up?.base === want && this.up.at === this.at && this.up.text;
   }
   /** what Dot says of it, or nothing: the pull; the breath, once two misses in a row were its; an old tree's, its own way round (words are drafts) */
   /** no thumb alone bends this one far enough */
@@ -140,7 +148,9 @@ export class BentTreePiece implements StagePiece {
     // (never the opposite of the cure: who let go too soon hears of the breath, who flew over it that it is near)
     const r = this.at, why = r && !r.still ? this.why.get(r) : undefined;
     if (this.firstBed || (why === 'soft' && r!.bed && this.windy)) return 'Softly... and wait for the wind.';
-    return why === 'moment' ? (r!.bed ? 'Hold it softly... then it breathes.' : r!.old || r!.breath === 'rough' || r!.breath === 'row' ? 'Hold on tight... then it breathes.' : 'Wait... it breathes.') : why === 'short' && this.made ? (this.windy ? (r!.bed ? 'Softly... and wait for the wind.' : 'Further back... and wait for it.') : 'A little further back...') : why === 'far' ? 'Not so far...' : why === 'soft' ? 'Softly... somebody is asleep.' : 'Pull back... and let go!';
+    return why === 'moment' ? (r!.bed ? 'Hold it softly... then it breathes.' : r!.old || r!.breath === 'rough' || r!.breath === 'row' ? 'Hold on tight... then it breathes.' : 'Wait... it breathes.') : why === 'short' && this.made ? (this.windy ? (r!.bed ? 'Softly... and wait for the wind.' : 'Further back... and wait for it.') : 'A little further back...') : why === 'far' ? 'Not so far...' : why === 'soft' ? 'Softly... somebody is asleep.'
+      // (he has flown before, and sits here and does nothing: what this tree wants, never the plain pull where that would fail him)
+      : this.made && r?.bed ? (this.windy ? 'Softly... and wait for the wind.' : 'Softly... somebody is asleep.') : this.made && r?.old ? 'Hold on tight... then it breathes.' : this.made && this.windy ? 'Further back... and wait for it.' : PULL;
   }
   /** Dot's line is wanted: till his first good throw, and again once he has missed twice in a row; never over the one of smoke or the look over the day */
   get tells() {
@@ -150,7 +160,7 @@ export class BentTreePiece implements StagePiece {
     if (this.firstBed) return true;
     // (on foot, and the tree not near: nothing to pull yet)
     if (this.state === 'off' && this.afar) return false;
-    return !this.smoke && !(this.at?.day && this.gaze < GAZE.s) && (this.made ? this.misses >= 2 : true) && this.state !== 'gulp' && this.state !== 'cough' && this.state !== 'pinned' && this.state !== 'inside' && this.state !== 'done';
+    return !this.smoke && !(this.at?.day && this.gaze < GAZE.s) && (this.made ? this.misses >= 2 || this.sits : true) && this.state !== 'gulp' && this.state !== 'cough' && this.state !== 'pinned' && this.state !== 'inside' && this.state !== 'done';
   }
   private afar = true;
   /** off an edge with the thumb still down: set back, he stands till it is lifted (freshThumb.ts) */
@@ -267,7 +277,7 @@ export class BentTreePiece implements StagePiece {
     this.fresh = Math.min(1, this.fresh + dt * 3);
     if (this.turns && (this.turns.t += dt) >= AGAIN.fades) { this.zero = this.turns.zero; this.fresh = 1 - 3 * (this.turns.at - host.t); this.turns = null; }
     this.leads(dt, host);
-    this.speaks(host.t, host);
+    this.speaks(dt, host.t, host);
     this.held = this.oldThumb.holds() ? this.held + dt : 0; if (this.held > 1.2) { if (!this.lifting) host.say?.(LIFT_LINE); this.lifting = true; this.says = LIFT_LINE; } else if (this.lifting) { this.lifting = false; host.passTip?.(LIFT_LINE); }
     if (this.at?.breath && this.at.breath !== this.ways) {
       // (another way of breathing: it sets in with a breath in, so there is time to pull before the first one out)

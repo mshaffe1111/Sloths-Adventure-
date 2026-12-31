@@ -10,7 +10,7 @@ import { LIFT_LINE } from './liftAgain.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { BENT_ROW as T, BENT_TOY, bentLevelTrees, bentToyLayout } from './direct/bentTreeHarness.ts';
 import type { Setting } from './direct/lay.ts';
-import type { BentTreePiece } from './pieces/bentTreePiece.ts';
+import { SLIDE, type BentTreePiece } from './pieces/bentTreePiece.ts';
 
 const row: BentTreeRow = { x: 0, floor: 0, far: T.far };
 const lands = (dx: number, dy: number) => { const t = throwOf(row, pullOf(dx, dy, 1)!); return landsAt(t.vx, t.up, BENT.tall)!; };
@@ -374,10 +374,23 @@ test('nothing of any of these stages goes over the top of its world: the view st
     if (r.mouth?.cough) assert.ok(r.mouth.cough.y > 700, `${way}: the smaller hole at ${r.mouth.cough.y}`);
   }
 });
-test('Dot does not say it over and over: the same words six seconds, twenty apart, three times at one tree', () => {
-  const t = toy('level'); t.walk(1); const ups: number[] = []; let was: string | false = false;
-  for (let i = 0; i < 120 * 30; i++) { t.sim.frame(); const now = t.P.says; if (now && now !== was) ups.push(time(t)); was = now; }
-  assert.equal(ups.length, 3); assert.ok(ups[1] - ups[0] >= 20 && ups[2] - ups[1] >= 20, ups.join(' '));
+test('WHO SITS THERE AND NEVER PULLS is helped as long as he sits: six seconds each, twenty apart, every second time in other words (the lead, 12-31: three times, and then nothing for four minutes)', () => {
+  const t = toy('level'); t.walk(1); const ups: Array<{ t: number; w: string }> = []; let was: string | false = false, up = 0;
+  for (let i = 0; i < 240 * 30; i++) { t.sim.frame(); const now = t.P.says; if (now && now !== was) ups.push({ t: time(t), w: now }); was = now; if (now) up++; }
+  assert.ok(ups.length >= 11 && ups.length <= 12, `${ups.length}`); for (let i = 1; i < ups.length; i++) { const d = ups[i].t - ups[i - 1].t; assert.ok(d >= 20 && d < 21, `${d}`); assert.notEqual(ups[i].w, ups[i - 1].w); }
+  assert.deepEqual([...new Set(ups.map((q) => q.w))].sort(), ['Pull back... and let go!', SLIDE]); assert.ok(up / 30 / ups.length < 6.2, 'and between them it is quiet');
+});
+test('who flies well and then sits on a later tree and does nothing is helped too, after twenty seconds and not before, by what THAT tree wants', () => {
+  for (const [i, want] of [[2, /^(Pull back|Slide)/], [OLDEST, /Hold on tight/]] as const) {
+    const t = toy('level'); put(t, i); (t.P as unknown as { made: boolean }).made = true; const ups: Array<{ t: number; w: string }> = [], from = time(t); let was: string | false = false;
+    for (let k = 0; k < 90 * 30; k++) { t.sim.frame(); const now = t.P.says; if (now && now !== was) ups.push({ t: time(t) - from, w: now }); was = now; }
+    assert.ok(ups.length >= 3 && ups[0].t >= 19 && ups[0].t < 22, `${i}: ${JSON.stringify(ups)}`); for (const u of ups) assert.match(u.w, want, `tree ${i}`);
+  }
+});
+test('who throws and misses hears the same words three times at one tree and no more: the tree is kinder to him by then', () => {
+  const t = toy('level'); put(t, LONE); (t.P as unknown as { made: boolean }).made = true; (t.P as unknown as { helped: () => boolean }).helped = () => false; const look = (s: number) => { for (let k = 0; k < s * 30; k++) t.sim.frame(); };
+  for (let i = 0; i < 14; i++) { t.until(() => t.P.state === 'on', 200, 'on'); if (t.P.at !== t.P.rows[LONE]) put(t, LONE); look(8); shoot(t, 0.3); }
+  const n = [...(t.P as unknown as { told: Map<string, { n: number }> }).told.values()].map((q) => q.n); assert.ok(Math.max(...n) === 3, n.join());
 });
 test('off the edge of a walk with the thumb held down he is set back once, well in from the edge, and stands there till it is lifted: one fall, not one after the other; and after 1.2 s Dot says what to do', () => {
   const t = toy('whole'), p = t.e.player as unknown as { x: number; y: number; vx: number; vy: number; grounded: boolean }, W = t.P.rows.find((q) => q.land?.guide)!.land!, h = (t.sim.e as unknown as { pieceHost: { glass?: () => unknown } }).pieceHost, end = W.x - 100, r = { floor: W.floor };
