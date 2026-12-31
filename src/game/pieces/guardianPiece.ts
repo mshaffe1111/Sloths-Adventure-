@@ -37,6 +37,7 @@ export class GuardianPiece implements StagePiece {
     const g = this.g;
     if (this.stands !== null && !this.done && (this.stands -= dt) <= 0) this.wins(host);
     this.thumbs(host); host.clear?.(); heartRow.keepAway(!g.hearts || this.stands !== null) /* (nor under the card: sideways his line stood over them, 1-10, 12-30) */; this.cast.steps?.(dt, host, g);
+    { const v = host.view, m = this.mouth, h = m.head, x = h ? (h.x0 + h.x1) / 2 : m.x, y = h?.y ?? m.y; g.sight = x > v.x && x < v.x + v.w && y > v.y && y < v.y + v.h; } /* (Guardian.sight) */
     this.does(g.step(dt, this.him(host), introCardUp()), host);
     this.cast.runs?.(host, g, dt);
     const turn = g.round.turn?.(); if (turn) { host.player.facing = turn; this.faced = turn; this.turned = true; }
@@ -98,7 +99,7 @@ export class GuardianPiece implements StagePiece {
   tapBegins() { if (this.g.part === 'plays') this.g.round.tapBegins?.(); }
   tapUndone() { this.g.round.tapUndone?.(); }
   /** nobody is struck here */
-  takesTap() { this.touch = null; if (this.g.part === 'plays') this.g.round.tap?.(); }
+  takesTap() { this.touch = null; if (this.g.part === 'plays' && (this.g.round.tap ? this.g.round.tap() === false : true)) this.g.inVain(); }
   /** A SLOPPY THUMB: a touch that slipped too far to be a tap and not far enough to be anything else came to nothing (18 to 40 px, swept on the glass 12-29). Lifted within TOUCH, and he has gone no step and
    *  not hopped for it, nor turned round by it: it was meant as a tap. One that lies there longer is a thumb at rest, and does nothing */
   private touch: { t: number; x: number; faces: number; came: boolean } | null = null; private wasOn = false;

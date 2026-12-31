@@ -1,0 +1,23 @@
+# ver31.py <tree root> <YYYY-MM-DD> <two|one>: the next release's version and What's New. 'two': 0.10.31 after 0.10.30 is out; 'one': all nine levels in one, still 0.10.30, its entry replaced. The words wait for the lead's yes
+import sys
+S=sys.argv[1].rstrip('/')+'/'; DAY=sys.argv[2]; HOW=sys.argv[3]
+W={'two':('0.10.31','Full hands',["Four more new stages in World 9! 9-5, 9-6, 9-7 and 9-9 are all new.",
+ "9-5: red turns black, black turns red. Up the tower, over the lava!",
+ "9-6: hot ground, hot animals, and one coat of mud. Everybody gets some!",
+ "9-7: the tree bends, the mountain breathes out... and I fly!",
+ "9-9: two hands, three things, and a door that wants all three.",
+ "My creature book knows 34 new faces, and How to Play has eight new pages."]),
+'one':('0.10.30','Hot feet',["Nine new stages in World 9! All the way to the Drake's door.",
+ "9-1: I bounce on my stick from shade to shade. 9-3: over the fire, or under it?",
+ "9-5: red turns black, black turns red. 9-6: hot animals, and one coat of mud!",
+ "9-7: the tree bends, the mountain breathes out... and I fly!",
+ "9-8: somebody does just what I did... 9-9: two hands, three things!",
+ "My creature book knows 34 new faces, and How to Play has eight new pages.",
+ "I don't slip into the side of a rock any more when I land on its edge."])}
+V,TITLE,L=W[HOW]; assert all(len(x)<=90 for x in L),[len(x) for x in L]; q=lambda x:"'"+x.replace("'","\\'")+"'"
+p=S+'src/game/whatsNew.ts'; s=open(p,encoding='utf8').read(); k="export const WHATS_NEW: Release[] = [\n"; assert s.count(k)==1
+e=f"  {{\n    version: '{V}',\n    date: '{DAY}',\n    title: {q(TITLE)},\n    items: [\n"+''.join(f"      {q(x)},\n" for x in L)+"    ],\n  },\n"
+i=s.index(k)+len(k)
+if HOW=='one': j=s.index("  },\n",i)+5; assert "'0.10.30'" in s[i:j]; s=s[:i]+e+s[j:]
+else: assert "'0.10.31'" not in s; s=s[:i]+e+s[i:]; g=S+'package.json'; t=open(g).read(); assert t.count('"version": "0.10.30"')==1; open(g,'w').write(t.replace('"version": "0.10.30"','"version": "0.10.31"'))
+open(p,'w',encoding='utf8').write(s); print(V,TITLE,[len(x) for x in L])

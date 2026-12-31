@@ -15,7 +15,7 @@ import { bellyAt, CROCUS_ART, drawBough, drawDeep, drawDepth, drawCrocus, drawCr
 
 export interface FerryLaid { row: FerryRow; /** the floor's id */ id: number }
 /** THE RIVER GOES BY between two rounds: so far (px), so fast (px/s), and so it sets off (px/s²) */
-export const GOES = { by: 1400, /** and the village behind so much further: then no bright flower of the bank stands alone over his back in round two (a newcomer took it for a sign, DIRECT-65) */ drifts: 1.5, fast: 640, sets: 700, /** he hangs on the liana so long, and is let down: caught, and as the round is over (s) */ hangs: 1.8, over: 0.7 } as const;
+export const GOES = { by: 1400, /** and the village behind so much further: then no bright flower of the bank stands alone over his back in round two (a newcomer took it for a sign, DIRECT-65) */ drifts: 1.5, fast: 640, sets: 700, /** he hangs on the liana so long, and is let down: caught, and as the round is over (s) */ hangs: 1.8, over: 0.7, /** her help waits while he is doing it, but not longer than so after the last word was over, so that nobody hears nothing for 20 s (s) */ quiet: 14 } as const;
 /** in round three so much of the water before his jaws is in the picture (px), upright too: the wave comes from there */
 const AHEAD = 110;
 /** what "To the other end!" is about, by name, so that it can be taken back */
@@ -37,9 +37,11 @@ export class FerryRule implements GuardRound {
     else if (this.easy && (e === 'dunk' || e === 'oh')) this.bad.push(this.row.x + FERRY.rest);
   }
   /** (Dot's words for what has just happened: the row's own, by name. Said past the frame they were never on the screen: it keeps every other line down while he plays, 12-30) */ readonly cues: string[] = [];
-  step(_dt: number, _him: GuardHim, tell: GuardTell) { for (const c of this.cues.splice(0)) tell.cue(c); for (; this.got > 0; this.got--) tell.got(); for (const x of this.bad.splice(0)) tell.missed(x); }
+  step(dt: number, _him: GuardHim, tell: GuardTell) { this.quiet = this.speaks ? 0 : this.quiet + dt; for (const c of this.cues.splice(0)) tell.cue(c); for (; this.got > 0; this.got--) tell.got(); for (const x of this.bad.splice(0)) tell.missed(x); }
   again() { this.f = new Ferry(this.row, this.n, this.easy, this.need); this.got = 0; this.bad = []; this.missed = false; }
   given() { this.f.give(); }
+  /** a word is up (the piece says so); and so long none was (s) */ speaks = false; private quiet = 0;
+  /** nobody is told to do what he is doing, nor what is as good as done; nor does it wait behind another word, till it is no longer true */ get helpWaits(): boolean { return this.speaks || (this.quiet < GOES.quiet && (this.f.doing || this.hangs)) || (this.f.nearly && (this.quiet < GOES.quiet || this.f.gaining)); }
   /** a lamp is dark or lit, never half (the lead, 12-29): half lit it sent READ-2 looking for its other half */
   readonly glows = 0;
 }
@@ -79,7 +81,7 @@ const crown = (c: C) => { c.fillStyle = '#d9d2b0'; c.beginPath(); c.moveTo(-20, 
 export class FerryPiece extends GuardianPiece {
   readonly helps = true as const;
   readonly said: Array<{ t: number; round: number; what: FerryEvent | 'splash'; s: number; a: number }> = [];
-  private toss: { in: number; up: number; vx: number } | null = null; /** thrown, he flies where he was thrown: a thumb held towards the teeth flew him straight back into them */ private flies: { vx: number; t: number } | null = null; private push = 0; private was = NaN; /** how far the tail stands up, 0 to 1 */ private stood = 0; private inside = false; /** how far his head is turned back, 0 to 1 */ private face = 0; /** water flung up, 1 to 0 */ private drops = 0; private shown = false; private shake = 0; /** his crown hops: he saw him as near as can be (1 to 0) */ private hop = 0; /** round two, till the first lamp (s) */ private dark = 0; /** since her last word (s), and the bites she knows of */ /** round one: so long he stands halfway up (s), and how often she has said it */ private half = 0; private halfAt = 0; private lowest = -999;
+  private toss: { in: number; up: number; vx: number } | null = null; /** thrown, he flies where he was thrown: a thumb held towards the teeth flew him straight back into them */ private flies: { vx: number; t: number } | null = null; private push = 0; private was = NaN; /** how far the tail stands up, 0 to 1 */ private stood = 0; private inside = false; /** how far his head is turned back, 0 to 1 */ private face = 0; /** water flung up, 1 to 0 */ private drops = 0; private shown = false; private warned = false; private shake = 0; /** his crown hops: he saw him as near as can be (1 to 0) */ private hop = 0; /** round two, till the first lamp (s) */ private dark = 0; /** since her last word (s), and the bites she knows of */ /** round one: so long he stands halfway up (s), and how often she has said it */ private half = 0; private halfAt = 0; private lowest = -999;
   private thumb = { way: 0 as -1 | 0 | 1, for: 0 }; private hung = 0; /** the river runs past him (px), and how fast now (px/s) */ private ran = 0; private runs = 0; /** the fish: how frightened (1 to 0), and how far they have fled (px) */ private fright = 0; private fled = 0; /** how far he has swum from the bank (px), and how fast he goes */ private gone = 0; private speed = 0; private seen: Ferry; private readonly bank: Platform | undefined; /** in paint the far bank is a piece of ground like the first */ private readonly shore: Platform | undefined; private readonly bankX: number; private readonly vineX: number; private readonly vineY: number; private fetched = false;
   constructor(readonly laid: FerryLaid, host: PieceHost, room: (r: NonNullable<GeneratedStage['room']>) => void, private readonly liana: Vine) {
     const row = laid.row; GUARDIANS.ferryman = { ...FERRYMAN, rounds: (g, easy) => ([1, 2, 3] as const).map((n) => new FerryRule(row, n, easy, (easy ? g.easyNeed : undefined) ?? g.need)) };
@@ -105,7 +107,7 @@ export class FerryPiece extends GuardianPiece {
     const f = this.f, g = this.g, R = f.row, F = FERRY, p = host.player, fl = this.floor(host);
     const on = host.standingOnId === fl.id && p.grounded, before = f.surface(p.x), lands = on && Number.isFinite(this.was) ? this.was : 0, hangs = p.isVineSwinging || p.climbing; this.was = on ? NaN : Math.max(0, p.vy); this.rule.hangs = hangs;
     const way = host.steer ?? 0; this.thumb = way === this.thumb.way ? { way, for: this.thumb.for + dt } : { way, for: 0 };
-    for (const e of f.step(dt, { x: p.x, on, lands, hangs, thumb: this.thumb })) { this.rule.tells(e); this.does2(e, host); }
+    this.rule.speaks = !!g.word; f.hushed = g.word?.word.who === 'Dot' && (g.i === 2 || g.word.word.when === 'help'); for (const e of f.step(dt, { x: p.x, on, lands, hangs, thumb: this.thumb })) { this.rule.tells(e); this.does2(e, host); }
     // (out on the river nothing of it begins before the frame says so)
     if (f.round > 1 && g.part === 'opens') f.t = 0;
     // (who only hangs there is let down again)
@@ -135,6 +137,8 @@ export class FerryPiece extends GuardianPiece {
     if (!on && !hangs && p.y > Math.max(R.water, y) + 46 && p.x > R.x + F.bank - this.gone) { sound.playSplash(); this.say('splash', host); this.rule.tells('splash'); const back = this.gone < 1 ? { x: R.x + F.bank - 60, y: R.bank } : { x: R.x - 60, y: f.surface(R.x - 60) }; host.setBack(back.x, back.y, 'loss'); }
     // (upright his teeth are out of the picture from the bank: once, the picture goes over to them and comes back; any press ends it)
     const v = host.view; if (!this.shown && f.mode === 'bank' && f.round === 1 && f.time > 0.9) { this.shown = true; if (v.x + v.w < R.x + F.tip - 40) host.travel?.({ path: [[R.x + F.neck - 40, v.y + v.h / 2]], go: 0.8, hold: 1, back: 0.6, runs: true }); }
+    // ("Mind his mouth!" is said of what can be seen: on his back, with his teeth in the picture. It came with her first word, and upright there was only his tail, 12-31)
+    if (!this.warned && f.round === 1 && g.part === 'plays' && on && f.mode !== 'bank' && v.x + v.w > R.x + F.tip - 40) { this.warned = true; this.rule.cues.push('mouth'); }
     // (Dot, twice at the most: after so long without a lamp)
     // (halfway up while he tips it is safe, and nothing comes of it: Dot says where to, twice at the most, DIRECT-53)
     if (f.mode === 'tell' && f.t <= dt * 1.5) this.lowest = -999; this.lowest = Math.max(this.lowest, f.s(p.x)); const halfway = g.i === 0 && g.part === 'plays' && f.mode === 'tip' && f.dir > 0 && on && f.t > 1.4, up = f.s(p.x); if (!halfway || up < this.halfAt - 25) { this.half = 0; this.halfAt = up; } else this.half += dt; /* (he gets no further up, to and fro as he may: who still runs up needs no word, and it came when the round was won) */ /* (and only to him who has run up past the middle, and not far enough: it came to one who had not moved, and to one who had only come back from his mouth, DIRECT-65) */ if (this.half > 1.3 && this.lowest - this.halfAt > 45 && this.halfAt < -25 && this.halfAt > F.rest + 25) this.rule.cues.push('higher');

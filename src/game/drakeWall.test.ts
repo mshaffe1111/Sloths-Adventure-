@@ -310,3 +310,12 @@ test('DOT CAN BE READ (ENG-W6LIGHTS, 12-30, the real page): what she says in the
     const U = three(s); U.until(() => U.q.g.part === 'plays', 4); assert.ok(free(U.q.g, U.f.x, F - 200)); assert.ok(free(U.q.g, U.f.x, F - 20));
   }
 });
+test('THE COLD COAL GOES BACK FROM HIS FIST (ENG-W5H, 12-31): tapped, it is at his fist within 0.1 s, never lying under his arm; it flies over the pot and lies down before the Drake', () => {
+  for (const s of BOTH) {
+    const way: Array<{ x: number; up: number; ball: number }> = []; let him = 0, tapped = false;
+    const q = ends(s, (e) => { if (e.home) { him = e.x; way.push({ x: e.ballX, up: e.ballUp, ball: e.ball }); } if (e.part === 'near' && e.open) return { press: true, jump: true }; if (e.part === 'ball' && e.ball >= 1 && !tapped) { tapped = true; return { punch: true }; } return {}; });
+    const at = way.findIndex((w) => w.up >= END.bat.up - 0.01), pot = DRAKE_WALL.edge - END.pot, h = way[at]; assert.ok(at >= 0 && at <= 4, `${s}: at his fist ${at} frames after`); assert.ok(Math.abs(h.x - him - FLOOR.fist.x) <= 10 && Math.abs(h.up + 17 - FLOOR.fist.y) <= 6, `${s}: ${h.x - him} before him, ${h.up + 17} high`);
+    for (let k = 1; k < way.length; k++) assert.ok(Math.abs(way[k].x - way[k - 1].x) < 24 && Math.abs(way[k].up - way[k - 1].up) < 24, `${s}: a jump at ${k}`);
+    const over = way.filter((w) => Math.abs(w.x - pot) < 14 && w.ball < 1 && w.ball > 0); assert.ok(over.length && over.every((w) => w.up > 45), `${s}: over the pot at ${over.map((w) => Math.round(w.up))}`); const end = way.at(-1)!; assert.equal(end.up, 0); assert.ok(end.x > pot + 20); assert.equal(q.e.home, true);
+  }
+});

@@ -70,7 +70,7 @@ import type { StageStats } from './badges.ts';
 import { loadCosmetic } from './badgeStore.ts';
 import { setHeroCoat, setJarHero } from './heroSprite.ts';
 import { generateStage, GeneratedStage } from './stageGenerator.ts';
-import { coachTaught, coachWanted, firstJumpSpot, TouchCoach, type CoachStep } from './touchCoach.ts';
+import { coachSpot, coachTaught, coachWanted, TouchCoach, type CoachStep } from './touchCoach.ts';
 import { controlStyle, padSide } from './controlPrefs.ts';
 import { padAside, padClear } from './padControl.ts';
 import { LESSON_IDS, ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonMoment, lessonsSeen, lessonStale, markLessonSeen, pickLesson, setLessonLookTip, type LessonId } from './lessons.ts';
@@ -170,6 +170,8 @@ import { stageClock, type StageClock } from './clock.ts';
 import { moveRide } from './ridePlay.ts';
 /** how far inside a bank's end the water drawn over him stays (its painted face leans up to about this far) */
 const ZONE_INSET = 14;
+/** he stands before a vine when he is no further beside it than half his width (px): the touch of a lean is no leap away from it there (ENG-W5D, 12-28) */
+const BEFORE_VINE = 22;
 /** a glowworm laid awake (the cave mouth's) is drawn as one awake this long (s): past its first wave, hanging lit */
 const GLOW_AWAKE_AGE = 60;
 import { drawLadder, drawLily, drawLogComing, drawRiverFoam, drawRiverLog, drawRiverTailEnd, TAIL_END, drawReedClump, drawRiverWater, drawSafeRiverOver, safeLogLine, riverWaterOutline, drawW2Cage, drawW2Decor, drawW2Lift, riverArtReady, RIVER_UNDER_BANK, w2Sheet, deepFillFoot, riverPaintFoot } from './riverArt.ts';
@@ -2210,7 +2212,7 @@ export class GameEngine {
       // (taught once its jump line has been shown, the DOT-1 rule: dotSay.ts keep; or here, once he has made the jump. Not at the start:
       // a first 1-1 left in its first seconds was never coached, audit C-07)
       this.coach = new TouchCoach(controlStyle(), (st) => this.callbacks.onCoach?.(st), coachTaught);
-      this.coach.setCourse(this.player.x, firstJumpSpot(this.platforms, this.player.x, this.player.y));
+      this.coach.setCourse(this.player.x, coachSpot(this.platforms, this.currentStage.rivers, this.player.x, this.player.y));
       // the coach is already teaching the jump over the first gap, so the gap card would only say it twice: not this run
       this.lessonSeen = lessonsSeen();
       this.lessonSeen.add('gap');
@@ -2793,7 +2795,10 @@ export class GameEngine {
       this.input.onRope = !!p.hanging && !ownRoof;
       this.input.onNet = p.netId !== undefined;
       this.input.onDug = !!p.dugHold;
-      this.input.onField = p.climbing && !!this.hands && !!feelOf(this.hands.a).again; // (ENG-W5D; only where a push held goes on: 1-4's field stays as it is)
+      { const v = this.nearTreeVine; this.input.atVine = !!v && p.grounded && !p.climbing && !v.straight && p.y > v.topY + 14 && Math.abs(v.x - p.x) < BEFORE_VINE; } // (ENG-W5D)
+      // (ENG-W5D) told for each side: where a push held goes on (9-8) both; elsewhere (1-4) only one that has a vine in reach. Without one a calm push is as it always was, and leaves him on his vine (the lead, 12-29)
+      this.input.steps++; // (ENG-W5D: this step hears what is held)
+      { const h = p.climbing ? this.hands : null, /* (where he can climb out over the top a side pressed takes him out: there a push is read as it always was, on 9-8 a calm one too, and one that lifts at once is none, or it starts him out and drops him; the lead, 12-31) */ out = !!h && [h.a, h.b].some((v) => !!v && !v.ends && p.y <= v.topY + 16 && !this.field?.blocksTop(v)), on = (d: -1 | 1) => !!h && (!!feelOf(h.a).again || (!out && !!stepHands(h, d, p.y, this.vines))); this.input.fieldTop = out; this.input.onField = on(-1) ? (on(1) ? 'both' : 'left') : on(1) ? 'right' : null; }
     }
     // (in a spire door's mouth Up goes in, never jumps: the vine rule, spire/spireDoor.ts; read by the touch layer, the keys and the stick)
     if (this.spire?.doors?.length) {
@@ -3304,7 +3309,9 @@ export class GameEngine {
       const st = this.input.state;
       const steer = st.left ? -1 : st.right ? 1 : 0;
       const lean = this.upIntent > 0 ? (st.jumpLean ?? 0) : 0;
-      const aimedAway = toward !== 0 && (lean === -toward || steer === -toward);
+      // (he stands before it, to any eye: a flick that leans away a little is a thumb's, and one that leans well over is a leap; READ-2 and the lead, 12-28: one flick in seven at a vine's foot was a hop)
+      const before = p.grounded && Math.abs(nearTreeVine.x - p.x) < BEFORE_VINE && !st.jumpSlant;
+      const aimedAway = toward !== 0 && ((lean === -toward && !before) || steer === -toward);
       const movingToward = toward !== 0 && p.vx * toward > 20;
       wantGrab = p.grounded ? !aimedAway : movingToward || !aimedAway;
       // (one beside a place he jumps about in: only straight up, READ-1 on 7-4)
@@ -9614,7 +9621,7 @@ export class GameEngine {
         markLessonSeen(d);
       }
     }
-    if (this.lessonWaiting && (seen.has(this.lessonWaiting.id) || lessonStale(this.lessonWaiting.id, state) || this.gameTime - this.lessonWaiting.at > 8)) this.lessonWaiting = null;
+    if (this.lessonWaiting && (seen.has(this.lessonWaiting.id) || lessonStale(this.lessonWaiting.id, state) || this.gameTime - this.lessonWaiting.at > 8 || /* (the hop's: its place lies behind him, he has hopped it; ENG-W6HERD) */ (this.lessonWaiting.id === 'gap' && this.lessonWaiting.x !== undefined && (st.config.travel === 'left' ? p.x < this.lessonWaiting.x : p.x > this.lessonWaiting.x)))) this.lessonWaiting = null;
     const cam = this.camera;
     const picked = pickLesson(
       {
