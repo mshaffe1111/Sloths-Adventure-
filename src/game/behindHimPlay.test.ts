@@ -370,7 +370,7 @@ test('THE LAST ROOM costs him nothing: who flees twice is told, once, and is thr
       if (flees > 0) { flees--; r.frame({ left: true }); } else r.frame(h.pad());
     }
     assert.ok(end.won, set); assert.equal(q.it.count.zings, 0); assert.equal(lets, 2);
-    assert.deepEqual(said, ['Hold on. Let it come.']);
+    assert.deepEqual(said, ['Keep pushing. It comes to you.']);
     assert.ok(told > 0 && (through - told) / 30 < 15, `${set}: through ${((through - told) / 30).toFixed(1)} s after`);
   }
 });
@@ -603,7 +603,7 @@ test('WHO HOPS UNDER A DEAD LANTERN IS TOLD WHERE IT BEGINS (READ-2 and the lead
 
 test('THE FIRST SEESAW LETS A SLOW THUMB THROUGH (the lead, 12-30: one of twelve never came up): thrown, he has time to steer before he falls back past the ledge; the end he steps on is down before what follows him comes; and twelve slow hands, a quarter of a second late and unevenly, all get up there, nine of ten in a minute', () => {
   // (he is thrown from the end's middle, and pushes right only so long after)
-  const lands = (after: number) => { const { r, q } = open('throw', 'normal'), b = q.it.boards[0]; b.tilt = -1; r.stand(b.seat(-1).x, b.seat(-1).y); q.it.back(); r.frame({}); const own = q.it.step.bind(q.it); let thrown = false;
+  const lands = (after: number) => { const { r, q } = open('throw', 'normal'), b = q.it.boards[0]; q.it.back(); b.tilt = -1; r.stand(b.seat(-1).x, b.seat(-1).y); r.frame({}); const own = q.it.step.bind(q.it); let thrown = false;
     q.it.step = (dt, him) => { const out = own(dt, him).filter((e) => e.what !== 'zing'); if (!thrown) { thrown = true; out.push({ what: 'throws', board: 0 }); } return out; };
     for (let k = 0; k < 60; k++) { r.frame(k > 30 * after ? { right: true } : {}); if (k > 6 && r.p.grounded) break; } return r.p.grounded && r.p.y <= S98.rest; };
   for (const after of [0, 0.3, 0.6, 0.75]) assert.ok(lands(after), `he pushes right ${after} s after the throw, and falls back`);
@@ -632,10 +632,27 @@ test('THROWN UP BY A SEESAW HE IS WHOLE IN THE PICTURE, sideways too (12-30: ove
   }
 });
 
+test('THE ROOM BEGINS AGAIN, AND THE SEESAW WITH IT (DIRECT-63, 12-30: the right end was up, and the hop that was right threw nobody): caught, he finds it as it lay the first time, before he can be there', () => {
+  for (const way of ['throw', 'all'] as const) { const { r, q } = open(way, 'normal'), k = way === 'throw' ? 0 : 1, b = q.it.boards[k], first = b.tilt;
+    for (let i = 0; i < 10; i++) r.frame({}); r.stand(b.seat(-1).x, b.seat(-1).y); for (let i = 0; i < 20; i++) r.frame({}); assert.equal(b.tilt, -1, 'he holds the left end down');
+    const n = q.it.count.zings; for (let i = 0; i < 30 * 12 && q.it.count.zings === n; i++) r.frame(r.p.x > b.seat(-1).x + 6 ? { left: true } : {}); assert.equal(q.it.count.zings, n + 1);
+    for (let i = 0; i < 90 && Math.abs(r.p.x - q.it.home.x) > 4; i++) r.frame({}); for (let i = 0; i < 8; i++) r.frame({}); assert.equal(b.tilt, first, `${way}: it lies as he left it`); }
+});
+
+test('HIS THOUGHT GOES AGAIN (DIRECT-63, 12-30: 14 s over the block he is to climb): four seconds, or as he is up on the block; the words of the last room keep off what comes to him, and off the ring', () => {
+  const shown = (pad: (k: number, up: boolean) => object) => { const { r, q } = open('whole', 'normal'), cb = (r.e as unknown as { callbacks: { onGuide?: (t: string, s: number, passed?: boolean) => void } }).callbacks; let at = -1, gone = -1, k = 0; /* (`passed`: the page takes that very line down, up or waiting; an empty line takes nothing down there) */ cb.onGuide = (t, _s, passed) => { if (t !== 'It does what I did.') return; if (passed) { if (at >= 0 && gone < 0) gone = k; } else if (at < 0) at = k; };
+    const h = hand98(r.e, behindRoute('whole'), 'late', 1); for (; k < 30 * 40 && gone < 0; k++) { if (at < 0) r.frame(h.pad()); else r.frame(pad(k - at, false)); if (at >= 0 && pad.length === 1) { q.it.back(); r.stand(q.row.knots[0].x, q.row.knots[0].floor); } if (at >= 0 && pad.length === 2 && k - at === 10) r.stand(q.row.knots[0].x + 40, q.row.knots[0].floor - 96); if (at >= 0 && pad.length === 2 && k - at > 10) { r.p.y = q.row.knots[0].floor - 96; r.p.grounded = true; } }
+    assert.ok(at >= 0 && gone > at, 'said, and gone'); return (gone - at) / 30; };
+  const stays = shown((_k) => ({})), climbs = shown((_k, _up) => ({})); assert.ok(stays > 3.8 && stays < 4.3, `he stands there: ${stays.toFixed(1)} s`); assert.ok(climbs > 1.4 && climbs < 2, `up on the block: ${climbs.toFixed(1)} s`);
+  const { r, q } = open('last', 'normal'), boxes = () => { const out: Array<{ x0: number; y0: number; x1: number; y1: number }> = []; q.guideDangers(out); return out; }; for (let k = 0; k < 90 && !q.it.it; k++) r.frame({});
+  const h = hand98(r.e, behindRoute('last'), 'never', 1), l = q.row.rings!.find((z) => z.last)!; let n = 0; for (let k = 0; k < 600 && !q.it.stays; k++) { r.frame(h.pad()); const it = q.it.it, b = boxes(); if (!it || q.it.stays) continue; n++; const has = (x: number, y: number) => b.some((z) => x > z.x0 && x < z.x1 && y > z.y0 && y < z.y1); assert.ok(has(it.x, it.y - BEHIND.up) && has(l.x + l.side * BEHIND.ring.on, l.floor - BEHIND.ring.up), 'what comes and the ring'); }
+  assert.ok(n > 20 && q.it.stays); assert.equal(boxes().length, 0, 'and then nothing is kept clear');
+});
+
 test('NOBODY IS THROWN AGAINST STONE (the lead, 12-30): from a seesaw\'s left end he flies up a storey; from its right one, a ledge over it, he flies up under the ledge, never into it, and comes down on his feet', () => {
   for (const way of ['throw', 'all'] as const) for (const side of [-1, 1] as const) for (const pad of [{}, { left: true }, { right: true }]) {
     const { r, q } = open(way, 'normal'), k = way === 'throw' ? 0 : 1, b = q.it.boards[k], s0 = b.seat(side), P = (r.e as unknown as { currentStage: { platforms: Array<{ roof?: true; x: number; y: number; width: number; height: number }> } }).currentStage.platforms.filter((z) => z.roof);
-    b.tilt = side; r.stand(s0.x, b.seat(side).y); q.it.back(); r.frame({}); const y0 = r.p.y; let top = y0, hits = 0;
+    q.it.back(); b.tilt = side; r.stand(s0.x, b.seat(side).y); r.frame({}); const y0 = r.p.y; let top = y0, hits = 0;
     // (what comes down on the other end, as it does in play)
     const own = q.it.step.bind(q.it); let thrown = false; q.it.step = (dt, him) => { const out = own(dt, him); if (!thrown) { thrown = true; out.push({ what: 'throws', board: k }); } return out.filter((e) => e.what !== 'zing'); };
     for (let i = 0; i < 90 && (i < 6 || !r.p.grounded); i++) { const vy = r.p.vy; r.frame(pad); top = Math.min(top, r.p.y); if (vy < -60 && r.p.vy >= 0 && P.some((z) => Math.abs(r.p.y - 89 - (z.y + z.height)) < 3 && Math.abs(r.p.x - z.x - z.width / 2) < z.width / 2 + 19)) hits++; }

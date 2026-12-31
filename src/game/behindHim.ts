@@ -120,6 +120,8 @@ export class Seesaw {
   private pace: number = BEHIND.tips;
   private was: -1 | 0 | 1 = 0;
   constructor(readonly row: NonNullable<BehindRow['boards']>[number]) {}
+  /** the room begins again: it tips back to how it lay the first time (its right end down), or the hop that was right throws nobody (DIRECT-63, 12-30) */
+  lies() { this.to = 1; this.pace = BEHIND.tips; this.was = 0; }
   /** where an end is: its middle, its top */
   seat(side: -1 | 1): { x: number; y: number } { const B = BEHIND, R = this.row; return { x: R.x + side * R.half, y: R.floor - B.low - (B.high - B.low) * (1 - side * this.tilt) / 2 }; }
   /** the end somebody stands on (his feet at x, y), as it is now or as it once was */
@@ -286,7 +288,7 @@ export class Behind {
   /** so much later than a breath it sets out (s); less than none: closer behind him (a longer start after a catch was tried: where he comes back by the knot it met him there, 12-28) */
   private get least() { return -(this.home?.nearer ?? 0); }
   /** the thread is burnt back: nothing is out, nothing burns, and he is at the knot */
-  back() { this.has = false; this.stillT = 0; this.lampAt = NaN; this.afar = false; this.since = null; this.it = null; this.rests = false; this.row.lanterns.forEach((_, k) => { if (!this.spared(k) || !this.lit[k]) this.lit[k] = 0; }); this.by.fill(false); this.near.fill(false); this.flames.forEach((f, k) => { if (!this.spared(k)) f.length = 0; }); this.bit = []; this.held = false; this.ring = -1; this.shyT = -1; this.roseAt = -Infinity; this.kept = 0; this.sits = false; this.grows = 0; this.leadT = 0; this.loops.forEach((q) => { q.length = 0; }); this.looped.fill(-9); this.look = 0; this.inT = 0; this.closes = false; this.more = this.least; this.path = new HisPath(this.keeps); }
+  back() { for (const b of this.boards) if (b.row.floor === this.home?.floor) b.lies(); this.has = false; this.stillT = 0; this.lampAt = NaN; this.afar = false; this.since = null; this.it = null; this.rests = false; this.row.lanterns.forEach((_, k) => { if (!this.spared(k) || !this.lit[k]) this.lit[k] = 0; }); this.by.fill(false); this.near.fill(false); this.flames.forEach((f, k) => { if (!this.spared(k)) f.length = 0; }); this.bit = []; this.held = false; this.ring = -1; this.shyT = -1; this.roseAt = -Infinity; this.kept = 0; this.sits = false; this.grows = 0; this.leadT = 0; this.loops.forEach((q) => { q.length = 0; }); this.looped.fill(-9); this.look = 0; this.inT = 0; this.closes = false; this.more = this.least; this.path = new HisPath(this.keeps); }
 
   /** he touches a lantern before he has the thread: it answers, dully, and the light goes at once from it to the knot */
   private early(him: BehindHim, out: BehindEvent[]) {
@@ -406,6 +408,8 @@ export class Behind {
     const K = this.home, stands = him.grounded && Math.abs(him.x - this.lastX) < 0.5;
     this.lastX = him.x;
     if (this.since === null) {
+      // (he is at the knot, and the seesaw goes on moving)
+      this.boards.forEach((b) => b.step(dt, him.grounded ? b.on(him.x, him.y) : 0, 0));
       if (this.afar) { if (near(K)) { this.afar = false; this.guide = null; } else { this.early(him, out); this.call(dt, him, out); } return out; }
       if (Math.hypot(him.x - K.x, him.y - K.floor) <= B.lets) return out;
       this.since = this.way + dt; this.offT = 0;
