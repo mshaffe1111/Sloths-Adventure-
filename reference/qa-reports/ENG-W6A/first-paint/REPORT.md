@@ -41,7 +41,7 @@ Untraced, tap to card gone, seconds. "Today": the middle of six runs, three befo
 | 9-3 | 5.8 (5.4, 6.1) | 4.8 | 5.3 | **3.4** |
 | 1-10 | 5.0 (4.3, 5.2) | 2.8 | 4.2 | **2.3** |
 
-Longest single freeze, today and with all: 1-1 2.5 to 1.0; 1-6 2.3 to 1.4; 5-7 2.5 to 1.3; 9-3 1.6 to 0.7; 1-10 1.5 to 0.6.
+Longest single freeze, today (two batches) and with all: 1-1 1.9 and 2.5, then 1.0; 1-6 2.2 and 2.3, then 1.4; 5-7 2.3 and 2.5, then 1.3; 9-3 1.5 and 1.6, then 0.7; 1-10 1.4 and 1.5, then 0.6.
 
 - **CUT 1: a sheet is unpacked once, away from the main thread, and drawn from that copy.** In the two loaders, for every level. Saves 1.0 to 2.3 s.
 - **CUT 2: no raw forest in the frames under the title card.** They are drawn only to find out what else is needed; the strips come in cut, as they do now. Saves 0.2 to 1.6 s (1-6's 0.2 is within the scatter).
