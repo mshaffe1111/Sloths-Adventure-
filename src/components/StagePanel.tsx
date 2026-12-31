@@ -12,7 +12,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { StagePanelView } from '../game/engine.ts';
 import { directedScene, directScene } from '../game/storyDirect.ts';
-import { drawStoryScene, preloadScenePlates, releaseStoryArt, SCENE_H, warmStoryCast, warmThornbark } from '../game/storyArt.ts';
+import { warmThornbark } from '../game/thornbarkSprite.ts';
+import { drawStoryScene, preloadScenePlates, releaseStoryArt, SCENE_H, warmStoryCast } from '../game/storyArt.ts';
 import { withWorldPlate } from '../game/plateData.ts';
 import { typeSchedule } from '../game/storyTyping.ts';
 import { typeMs } from '../audio/voiceLine.ts';

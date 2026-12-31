@@ -793,7 +793,7 @@ export default function App() {
   // words and things on that chip, for a still of the widest case; `more` what the level itself says: its deed, `less`)
   if (import.meta.env.DEV && typeof window !== 'undefined') {
     (window as unknown as { __win?: (id: string, stars: number, medals?: string[], found?: StageStats['found'], more?: Partial<StageStats>) => void }).__win = (id: string, stars: number, medals?: string[], found?: StageStats['found'], more?: Partial<StageStats>) => {
-      const lvl = allLevels.find((l) => l.id === id);
+      const lvl = id === THORNBARK_LEVEL.id ? THORNBARK_LEVEL : allLevels.find((l) => l.id === id);
       if (!lvl) return;
       setActiveLevel(lvl);
       setStarsEarned(stars);

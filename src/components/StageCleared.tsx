@@ -247,8 +247,8 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
                 <img className="clr-mini" src={THORNBARK_FREE} width={129} height={130} draggable={false} alt="Thornbark sits there, free of his thorns" />
               </div>
             )}
-            {/* the medals this run earned, under the stars (UI-9; sideways, beside them, where there is no height to spare) */}
-            {!short && medalRow.length > 0 && <Medals medals={medalRow} on={medalsIn} size={38} />}
+            {/* the medals this run earned, under the stars (UI-9; sideways, beside them, where there is no height to spare; the secret stage has no stars, and until 12-30 its medal was on no card held sideways) */}
+            {(!short || secret) && medalRow.length > 0 && <Medals medals={medalRow} on={medalsIn} size={short ? 30 : 38} />}
           </div>
 
           {!secret && (

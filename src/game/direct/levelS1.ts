@@ -32,7 +32,7 @@ export const THORNBARK_CAST: GuardianCast = {
   mouth: () => ({ x: SITS - 34, y: F - 304, head: { x0: SITS - 84, x1: SITS + 68, y: F - 240 } }),
   // (upright from the roots to his back, his face whole; sideways the hedge from top to bottom)
   look: (g, _p, v) => (v.h > v.w ? { x0: L + 22, x1: SITS + 118, y0: F - 500, y1: F + 24, foot: 0.77, wide: 1.4, rate: 4 } : { x0: L, x1: SITS + 90, y0: F - (g.i < 2 ? 486 : 340), y1: F + /* (under the floor room for what Dot says: it lay over the bite, DIRECT-65) */ 84, wide: 1.12, rate: g.i < 2 ? 4 : 1.6, ...{ foot: g.i < 2 ? 0.92 : 0.8, still: 'both' as const } }),
-  draw(c, layer, host, g) { const H = roomOf(g); if (layer === 'world') drawBack(c, H, host); else if (layer === 'front') drawFront(c, H, host); },
+  draw(c, layer, host, g) { const H = roomOf(g); H.speaks = !!g.word && (g.word.word.who ?? 'guardian') === 'guardian'; if (layer === 'world') drawBack(c, H, host); else if (layer === 'front') drawFront(c, H, host); },
   hero: (c, host, g) => drawPokey(c, roomOf(g), host),
   hears(e, _host, g) { if (e.what === 'end') roomOf(g).begin(); },
   runs(host, g, dt) {

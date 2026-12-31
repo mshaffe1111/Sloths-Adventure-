@@ -139,6 +139,13 @@ test('THE END ANSWERS: he climbs into the paw, it closes round him, he hums, and
 test('struck, he is carried to the old roots, tumbling, and is safe there; the first time it costs nothing', () => {
   const t = there(), H = roomIn(t); let c = 0; for (let i = 0; i < 30 * 8 && !H.carry; i++) t.sim.frame(i % 9 ? { right: true } : { right: true, punch: true }); assert.ok(H.carry); while (H.carry && c++ < 30) t.sim.frame({ right: true }); assert.ok(c >= 8 && c <= 16); assert.ok(t.sim.p.x < R.roots[1] - 10, `at ${t.sim.p.x}`); assert.equal(t.sim.p.hp, 5); assert.equal(t.q.g.count[0].misses, 1);
 });
+test('GIVEN IS NOT A JUMP (ENG-W5H, 12-30): the hole grows open and the green turns to straw in about a quarter of a second, in both rounds; a bite of his own is there at once', () => {
+  for (const i of [0, 1]) {
+    const t = there(i), H = roomIn(t); run(t, 0.3); H.gives(); let was = H.shown[0], dry = H.dry, most = 0, turn = 0, n = 0; while ((H.shown[0] < R.deep || (i === 1 && H.dry < 0.89)) && n++ < 60) { t.sim.frame({}); most = Math.max(most, H.shown[0] - was); turn = Math.max(turn, H.dry - dry); was = H.shown[0]; dry = H.dry; }
+    assert.ok(n >= 6 && n <= 10, `round ${i}: ${n} frames`); assert.ok(most <= R.deep / 6, `round ${i}: ${most} of ${R.deep} in one frame`); assert.ok(turn < 0.2, `round ${i}: ${turn}`);
+  }
+  const t = there(), H = roomIn(t); t.sim.p.x = R.x - HALF; H.it.depth.fill(1, 0, 2); t.sim.frame({}); assert.equal(H.shown[0], 1);
+});
 test('through: he looks at Pokey, and for a second and a half nothing else happens', () => {
   const t = there(), H = roomIn(t); H.gives(); let s = 0; while (!H.log.some((q) => q.what === 'grows shut') && s < 5) { t.sim.frame({}); s += DT; } assert.ok(s >= 1.5 && s < 2.2, `${s}`); run(t, 1.6); assert.ok(H.it.done); assert.ok(H.it.depth.every((d) => d === 0)); assert.ok(t.sim.p.x <= R.x - HALF + 2, 'and it has put him out');
 });

@@ -4,7 +4,7 @@
  * `S.h` is the height of her back; everything below is in the world's px about the middle of it, facing right, and turned by `S.d`.
  */
 import { fillAt, keptGradient } from './artKit.ts';
-import type { Sky } from './whosHigher.ts';
+import { SKY, type Sky } from './whosHigher.ts';
 import { HER } from './whosHigherSheet.ts';
 
 type G = CanvasRenderingContext2D;
@@ -45,6 +45,8 @@ export function poseOf(S: Sky, t: number): Pose {
   else if (m === 'waits') { const k = ease(S.t * 2); both(0.1 + 0.05 * Math.sin(t * 9)); P.flat = 0.58; P.wide = 0.92; P.tilt = -0.07 * k; P.head = 0.16; P.crest = 0; }
   else if (m === 'skims') { both(0.16 + 0.06 * Math.sin(t * 22)); P.flat = 0.52; P.wide = 1; P.tilt = 0.05; P.head = 0.05; P.crest = 0.45; }
   else if (m === 'baulks') { const k = ease(S.t * 6), e = Math.max(0, 1 - S.t); both(-0.75 * k + beat(24, 0.22 * e)); P.flat = 0.8; P.tilt = -0.3 * k; P.head = -0.2; P.eye = 1; P.look = { x: 5, y: 2 }; P.blush = 0.5; P.crest = -0.25 * k; }
+  // (his head comes up under her again, and she remembers it: all of her shrinks up and away, and she looks where he is)
+  else if (S.flinch) { const u = SKY.flinches.lasts - S.flinch.t, k = ease(u * 9) * (1 - ease((u - 1) * 2)); both(-0.7 * k + beat(26, 0.24)); P.flat = 1 - 0.15 * k; P.tilt = -0.34 * k; P.head = -0.24 * k; P.eye = 1; P.look = { x: 5, y: 7 }; P.blush = 0.6; P.crest = 1; }
   else if (S.tired) { both(beat(15, 0.5, 0.05)); P.tilt = -0.16; P.head = 0.2 + 0.05 * Math.sin(t * 6); P.crest = 0.75; P.eye = 1; P.lid = 0.45 + 0.1 * Math.sin(t * 6); P.look = { x: 2, y: 4 }; }
   else if (covers) { both(beat(9, 0.05, -0.02)); P.wide = 0.95; }
   if (S.round === 2 && m !== 'down') { P.eye = 1; P.look = { x: 5, y: S.egg.mode === 'nest' || S.egg.mode === 'rolls' || S.egg.mode === 'dances' ? -5 : 3 }; P.crest = 0; }
@@ -54,7 +56,7 @@ export function drawHer(c: G, S: Sky, t: number) {
   const im = herPic(); if (!im) return; const P = poseOf(S, t); c.save(); c.translate(S.x, S.R.floor - S.h); c.rotate(S.tilt); c.scale(S.d, 1); c.imageSmoothingQuality = 'high';
   const wing = (n: 'wing' | 'far', x: number, y: number, a: number, s: 1 | -1) => { c.save(); c.translate(x, y); c.scale(P.wide, P.flat); c.rotate(-s * (0.73 + a * 0.85)); put(c, im, n, K); c.restore(); };
   // (sitting: her feet are under her)
-  const body = () => { if (S.mode !== 'down' && !S.low) { put(c, im, 'body', K); return; } c.save(); c.rotate(-P.tilt); c.beginPath(); c.rect(-400, -400, 800, 400 + S.h + 1); c.clip(); c.rotate(P.tilt); put(c, im, 'body', K); c.restore(); };
+  const body = () => { if (S.mode !== 'down' && !S.low && !S.gave) { put(c, im, 'body', K); return; } c.save(); c.rotate(-P.tilt); c.beginPath(); c.rect(-400, -400, 800, 400 + S.h + 1); c.clip(); c.rotate(P.tilt); put(c, im, 'body', K); c.restore(); };
   c.rotate(P.tilt); wing('far', 12, 7, P.far, -1); body(); stone(c, collarLight(S));
   // (her head about its own middle: only so does it turn round on her neck; and then it is before her wing)
   const near = () => wing('wing', -2, 11, P.near, 1); if (P.round > 0.4) near();

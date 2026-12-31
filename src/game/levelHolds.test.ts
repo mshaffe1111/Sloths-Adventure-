@@ -60,7 +60,7 @@ test('World 5: the soldier and the firefly are asked for by the levels that show
       releaseWorldArt();
       asked.length = 0;
       setDifficulty(d);
-      const sim = new RealPlay(id, 1), w = (sim.stage as unknown as { proto: { w5: W5Extras } }).proto.w5;
+      const sim = new RealPlay(id, 1), w = (sim.stage as unknown as { proto: { w5?: W5Extras } }).proto.w5 ?? ({} as W5Extras); // (a guardian's level lays nothing of World 5's own, so it shows neither and may ask for neither: 5-10)
       for (let i = 0; i < 30; i++) sim.frame();
       assert.ok(asked.length > 3, `${id}: the engine asks for its pictures here`);
       for (const [n, shows] of Object.entries(SHOWS)) if (asked.some((u) => u.includes(n)) !== shows(w)) wrong.push(`${id} ${d}: ${n} is ${shows(w) ? 'shown and not asked for' : 'asked for and never shown'}`);

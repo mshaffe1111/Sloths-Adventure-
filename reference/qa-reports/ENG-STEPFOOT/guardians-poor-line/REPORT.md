@@ -1,6 +1,6 @@
 # The snake is there when the card goes (ENG-STEPFOOT, Thu 12-31)
 
-On ad3754b181. The line in the films: 1.6 Mbit/s, 300 ms, processor 4 times slower, first visit. No phone.
+Measured on ad3754b181; joined on ENG-W6MUD's work base 4d89dd9898, where ENG-W6LIGHTS' rule for the old snakes (8311ba41d4) and W8-PITCH-2's for Thornbark's sheets stand in place of mine (2 and 3 below). The line in the films: 1.6 Mbit/s, 300 ms, processor 4 times slower, first visit. No phone.
 
 **Why 1-10's snake was a gray cone.** His sheet is 120 KB and was asked for 37 to 41 s after the tap. Before him came 10 MB of the story's portraits (the recorder clicks through the story before the fight, and took its pages for the level's), and beside him the gold snakes of the OLD fight, 1.5 MB that nothing in 1-10 draws. Whether he was there as the card went was luck: 6.3 s late on 12-30, there by a hair in two films of 12-31.
 
@@ -21,5 +21,5 @@ On ad3754b181. The line in the films: 1.6 Mbit/s, 300 ms, processor 4 times slow
 
 3-10, 4-10 and S-1 need nothing more. The last films were made before S-1's list was recorded for the last time.
 
-**Found, not touched**
-- **The Jumping Spider's card can no longer be earned, and so neither can the medal for the whole creature book.** Spiders came only in the old fight of 5-10; no level lays one (all 102 built and counted). journalMet.test.ts does not see it, because the old row `5: ['spider']` in BOSS_MINIONS still says that a guardian calls them. Who has met one keeps the card. The cure the code provides: 'spider' on the GONE list (journalMet.ts) and the row out, which also saves 5-10 0.57 MB. The lead decides.
+**Found, and cured with it**
+- **The Jumping Spider's card could no longer be earned, and so neither could the medal for the whole creature book (Naturalist).** Spiders came only in the old fight of 5-10; no level lays one. journalMet.test.ts did not see it, because a leftover row in BOSS_MINIONS still said that a guardian calls them. Cured by the lead's word: 'spider' is on the GONE list, the rows of the two old fights are out. Who has met one keeps the card; nobody else is shown it. The medal asks for 50 creatures now (51 before); the number is counted, and stands in one place, the medal's own line. The golden snake's card can still be earned: 1-3 and 1-5 lay them.
