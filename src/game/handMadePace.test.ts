@@ -20,7 +20,7 @@ import { withFixtureConfig } from './realPlay.ts';
 import { TIDE_TOYS } from './direct/tideHarness.ts';
 import { RESTS, PACE, paceFaults, paceFaultsOf, paceOf, quietOf, RUNS, timeOf, Watch, watched, type Pace } from '../../tools/inspect/wayPace.ts';
 import { RIDDLE_QUICK, RIDDLES } from '../../tools/inspect/riddles.ts';
-import { WAY_HANDS } from '../../tools/inspect/wayHands.ts';
+import { GUARDED, WAY_HANDS } from '../../tools/inspect/wayHands.ts';
 
 const ALL = generateAllLevels().filter((l) => !l.secret), MINE = ALL.filter((l) => l.worldIndex >= 6 && DIRECT_LEVELS[l.id]), SETTINGS = ['normal', 'easy'] as const;
 /** (a guardian's fight was never held to two minutes, in no world: nobody is made to fight on for the clock's sake) */
@@ -47,6 +47,10 @@ test('A REST THAT IS MEANT, one row by the lead\'s word: it spares that one stre
   assert.deepEqual([f(14594, 16113, 5.8), f(14594, 16113, 6)], [0, 0]); assert.deepEqual([f(14594, 16113, 6.1), f(14500, 16113, 5.8), f(14594, 16200, 5.8), f(7694, 8950, 5.2), f(14594, 16113, 5.8, false)], [1, 1, 1, 1, 1]);
   assert.equal(PACE.quiet, 4);
 });
+
+// THE GUARDIANS OF THE WORLDS BEFORE (the lead, 12-30): the same 4 s for each of them, in the real level by the hand that knows him; the clock asks nothing of a fight
+for (const l of ALL.filter((q) => q.worldIndex < 6 && GUARDED.includes(q.id))) for (const s of SETTINGS) test(`${l.id} ${s}: a guardian, as long as it is, and never over 4 s with nothing to do`, () => { assert.deepEqual(paceFaults(paceOf(l.id, s), s, true), []); });
+test('no guardian laid by hand goes unasked: each has a hand that plays him, the shared one or his own', () => { assert.deepEqual(ALL.filter((l) => guardian(l) && DIRECT_LEVELS[l.id] && !WAY_HANDS[l.id]).map((l) => l.id), []); });
 
 test('planted: several runs: one lucky long one saves nothing, one short one alone costs nothing, and an empty stretch in any of them is named', () => {
   const run = (time: number, more: Partial<Pace> = {}): Pace => ({ bot: 'expert', end: 'shrine', rescues: 0, time, quiet: [], ...more }), of = (...t: number[]) => paceFaultsOf(t.map((q) => run(q)), 'normal');
