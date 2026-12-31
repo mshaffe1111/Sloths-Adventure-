@@ -63,9 +63,12 @@ function play75(s: Setting, w: Pace2, seed: number): Played {
 /** a guardian of the shared frame (guardian.ts) by the shared hand that plays them all, who does what his cast says one does who knows it (ENG-W5F), in the real level (handRun puts it in its place: no toy is asked for) */
 const guard = (s: Setting, w: Pace2, seed: number): Played => { const q = guardianPlay('', null as never, s, { ...GUARD_HANDS[w === 'quick' ? 'knows it' : 'ordinary'], seed }, { most: 420 }); return { out: q.won, at: `round ${q.q.g.i + 1}, ${q.q.g.part}, ${q.q.g.have} of ${q.q.g.need}` }; };
 /** EVERY LEVEL WITH ONE, in every world, found by his piece: a new one is asked the day it is laid, and nobody writes him on a list (ENG-W5H) */
-export const GUARDED: readonly string[] = generateAllLevels().filter((l) => !l.secret && l.objectiveType === 'boss_lair' && DIRECT_LEVELS[l.id] && (new RealPlay(l.id, 1).e as unknown as { pieces?: ReadonlyArray<{ kind: string }> }).pieces?.some((q) => q.kind === 'guardian')).map((l) => l.id);
-export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, seed: number) => Played>> = {
-  ...Object.fromEntries(GUARDED.map((id) => [id, guard])),
+const levels = generateAllLevels(), known = new Map<string, boolean>();
+/** (one level is built to look at him, and only when it is asked for: all of them at the import asked for World 7's pictures in every other level's picture check, waitedFor.ts; ENG-W6MUD) */
+const guarded = (id: string): boolean => { if (!known.has(id)) { const l = levels.find((q) => q.id === id); known.set(id, !!l && !l.secret && l.objectiveType === 'boss_lair' && !!DIRECT_LEVELS[id] && !!(new RealPlay(id, 1).e as unknown as { pieces?: ReadonlyArray<{ kind: string }> }).pieces?.some((q) => q.kind === 'guardian')); } return known.get(id)!; };
+export const guardedLevels = (): readonly string[] => levels.map((l) => l.id).filter(guarded);
+type Hand = (setting: Setting, w: Pace2, seed: number) => Played;
+const OWN: Readonly<Record<string, Hand>> = {
   '7-1': (s, w, n) => { const q = playRoad(s, who(w), n); return { out: q.done, at: q.at }; },
   '7-2': (s, w, n) => { const q = play72(s, who(w), n); return { out: q.done, at: q.at }; },
   '7-4': (s, w, n) => ride74(s, w === 'quick' ? 'sure' : 'late', true, n),
@@ -96,6 +99,11 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '9-5': playFlip, // (ENG-W5H's hand)
   '9-2': (s, w, n) => play92(s, w === 'quick' ? 'sure' : 'child', n), // (ENG-W5G's hand)
 };
+/** the level's own hand, or the shared one where a guardian stands */
+export const WAY_HANDS: Readonly<Record<string, Hand>> = new Proxy(OWN, {
+  get: (o, k) => o[k as string] ?? (typeof k === 'string' && guarded(k) ? guard : undefined), has: (o, k) => k in o || (typeof k === 'string' && guarded(k)),
+  ownKeys: (o) => [...new Set([...Object.keys(o), ...guardedLevels()])], getOwnPropertyDescriptor: (o, k) => { const value: Hand | undefined = (o as Readonly<Record<string, Hand | undefined>>)[k as string] ?? (typeof k === 'string' && guarded(k) ? guard : undefined); return value && { value, enumerable: true, configurable: true }; },
+});
 /** the hand's run: at the door or not, the hearts it cost, and the level in play */
 export interface HandRun extends Played { hearts: number; seconds: number }
 export function handRun(stage: string, setting: Setting, w: Pace2, seed = 1, onFrame?: (sim: RealPlay) => void): HandRun {

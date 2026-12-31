@@ -46,7 +46,7 @@ for (const id of ['1-10']) {
           assert.ok(beats[i] - beats[i - 1] <= IDLE_MAX, `${id} ${view}: ${(beats[i] - beats[i - 1]).toFixed(1)} s with no attack and no opening (from ${beats[i - 1].toFixed(1)} s)`);
         }
         // every heart lost came from an attack he wound up for at least 0.6 s, and never while he was open (QA gate: "unwarned hits?").
-        // touch while he winds up: his body never hurts, as in 1-10.)
+        // (His body never hurts by touch, a wind-up least of all: QA's 2up4 log.)
         for (const h of sim.e.bossHurtLog as Array<{ t: number; by: string; state: string; move: string | null }>) {
           assert.notEqual(h.by, 'body', `${id} ${view}: hurt by touching his body at ${h.t.toFixed(1)} s (${h.state} ${h.move})`);
           if (!h.by.startsWith('hazard')) assert.notEqual(h.state, 'tell', `${id} ${view}: hurt during a wind-up at ${h.t.toFixed(1)} s (${h.by} ${h.move})`);
