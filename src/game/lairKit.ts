@@ -56,6 +56,14 @@ export function unitLine(ctx: CanvasRenderingContext2D, stops: readonly (readonl
 const TURN_EPS = 0.0019;
 
 /**
+ * The calm look, made with its rage beside it: both while the level's title still covers the lair. (Made as they were first wanted, 10-10's round three asked for 17 to 24 of them in the one frame its light turned: 12-31.)
+ */
+function calm(owner: object, key: number, make: (rage: 0 | 1) => CanvasGradient): CanvasGradient {
+  keptGradient(owner, key * 2 + 1, () => make(1));
+  return make(0);
+}
+
+/**
  * Fill with a lair's gradient while the lair turns from its calm look (k = 0) to its rage (k = 1). Both looks are made once and kept
  * (`make(0)`, `make(1)`, under `key` of `owner`), and part way the rage is laid over the calm at `k`: the colours that blending each
  * stop by `k` gave, with no gradient made on any frame of the turn. This one fills a box with gradients made where the box stands.
@@ -63,7 +71,7 @@ const TURN_EPS = 0.0019;
 export function fillTurnRect(ctx: CanvasRenderingContext2D, owner: object, key: number, k: number, make: (rage: 0 | 1) => CanvasGradient, x: number, y: number, w: number, h: number) {
   const part = k > TURN_EPS && k < 1 - TURN_EPS;
   if (part || k <= TURN_EPS) {
-    ctx.fillStyle = keptGradient(owner, key * 2, () => make(0));
+    ctx.fillStyle = keptGradient(owner, key * 2, () => calm(owner, key, make));
     ctx.fillRect(x, y, w, h);
     if (!part) return;
   }
@@ -105,7 +113,7 @@ export function fillTurnBand(ctx: CanvasRenderingContext2D, owner: object, key: 
 export function fillTurn(ctx: CanvasRenderingContext2D, owner: object, key: number, k: number, make: (rage: 0 | 1) => CanvasGradient, x0: number, y0: number, x1: number, y1: number) {
   const part = k > TURN_EPS && k < 1 - TURN_EPS;
   if (part || k <= TURN_EPS) {
-    fillAlong(ctx, keptGradient(owner, key * 2, () => make(0)), x0, y0, x1, y1);
+    fillAlong(ctx, keptGradient(owner, key * 2, () => calm(owner, key, make)), x0, y0, x1, y1);
     if (!part) return;
   }
   const was = ctx.globalAlpha;
