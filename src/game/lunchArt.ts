@@ -35,11 +35,11 @@ export function drawVine(c: G, x0: number, y0: number, x1: number, y1: number, p
 export const CHAIR = 28;
 /** his table on its raft, a white cloth, a plate, and one chair (he sits at x + 28: CHAIR). `front`: the table and the raft alone, before him as he sits */
 export function drawTable(c: G, x: number, y: number, t: number, front: boolean): void {
-  const b = y + 2 * Math.sin(t * 1.4); if (!front) lunchPic(c, 'chair', x + CHAIR, b - 112, 1);
+  const b = y + 2 * Math.sin(t * 1.4); if (!front) lunchPic(c, 'chair', x + CHAIR, b - 149, 1.22); /* (its back stands over his ears as he sits: there is only the one) */
   lunchPic(c, 'table', x + 10, b - 46, 1); lunchPic(c, 'raft', x + 8, b - 5, 1); lunchPic(c, 'plate', x - 56, b - 47, 1);
 }
 /** and his two paws on his cloth, a fork in one and a knife in the other, over all that stands there */
-export function drawFists(c: G, x: number, y: number, t: number): void { lunchPic(c, 'fists', x, y + 2 * Math.sin(t * 1.4) - 170, SITS); }
+export function drawFists(c: G, x: number, y: number, t: number): void { lunchPic(c, 'fists', x, y + 2 * Math.sin(t * 1.4) - 151, SITS); }
 export type Look = 'up' | 'aims' | 'put' | 'glad';
 /** the spear's line stands so far from the middle of his head (his units: his head is 200 wide) */
 const LINE = 118;
@@ -47,14 +47,14 @@ const LINE = 118;
 const GRAY = 0.52, NOON = 0.57; export const BESIDE = LINE * GRAY, NOON_BESIDE = LINE * NOON;
 const FACE = { up: 'head-up', aims: 'head-aim', put: 'head-put', glad: 'head-glad' } as const;
 /** so far down (0..1) he lets go and sits; his size in his chair */
-export const LANDS = 0.93; const SITS = 0.6;
+export const LANDS = 0.93; const SITS = 0.52;
 /** he blinks now and then, but never as he aims */
 const faceOf = (look: Look, t: number): LunchPic => (look === 'up' && t % 3.7 < 0.13 ? 'head-blink' : FACE[look]);
 /** himself, out of the water so far: the rest of him through it, solid, down to his feet; a napkin round his neck, his arm up with the spear, its point `spear` px over the water. `kicks`: he hangs on it by both paws, and `spear` is where it goes into the fruit */
 export function drawReaver(c: G, x: number, y: number, out: number, o: { t: number; faces: 1 | -1; spear: number; looks: Look; kicks: boolean; sits: number; /** so much bigger than he is drawn here */ k: number; /** his body is on this side of the spear */ side: 1 | -1 }): void {
   if (!lunchIn()) return; const u = NOON * o.k, cy = y - out + 18 * o.k, face = faceOf(o.looks, o.t);
   if (o.kicks || o.sits > 0) {
-    if (o.sits > LANDS) { const h = y - 114; c.save(); c.beginPath(); c.rect(x - 130, y - 280, 260, 244); c.clip(); lunchPic(c, 'sit', x, h, SITS); c.restore(); lunchPic(c, 'napkin', x, h, SITS); lunchPic(c, face, x, h + 1.4 * Math.sin(o.t * 7), SITS); return; }
+    if (o.sits > LANDS) { const h = y - 106; c.save(); c.beginPath(); c.rect(x - 130, y - 280, 260, 244); c.clip(); lunchPic(c, 'sit', x, h, SITS); c.restore(); lunchPic(c, 'napkin', x, h, SITS); lunchPic(c, face, x, h + 1.4 * Math.sin(o.t * 7), SITS); return; }
     // (he hangs by both paws, his feet kicking; what of him is under the water one sees through it; and as he comes down his feet go behind his table)
     const swing = 0.06 * Math.sin(o.t * 4.6) * (1 - o.sits), top = cy - 212 * u, legs = Math.sin(o.t * 9.2) > 0 ? 'hang-0' : 'hang-1', him = (from: number, to: number, wet: boolean) => {
       c.save(); c.beginPath(); c.rect(x - 260, from, 520, to - from); c.clip(); c.translate(x, top); c.rotate(swing); c.translate(-x, -top); if (wet) wetFeet(c, legs, x, cy, u); else { if (o.spear > 0) stuck(c, x, y - o.spear, cy - 146 * u, u); lunchPic(c, legs, x, cy, u); } c.restore(); };
