@@ -139,6 +139,7 @@ import '../teaCast.ts'; // (ENG-W89: 5-10's cast)
 import '../whosHigherCast.ts'; // (ENG-W5G: 4-10's cast)
 import '../lightCatCast.ts'; // (ENG-W6HERD: 3-10's cast)
 import '../drakeCast.ts'; // (ENG-W5F: 9-10's cast)
+import '../lunchCast.ts'; // (ENG-W6BASKET: 6-10's cast)
 import { AFAR_PIECE } from './afarPiece.ts'; // (DIRECT-64)
 import { PICTURE_PIECE } from './picturePiece.ts';
 import { TAP_COAL_PIECE } from './tapCoalPiece.ts'; // (ENG-W9FIRE)

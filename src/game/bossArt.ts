@@ -10,7 +10,7 @@ import { openLeft, opensSoon, weakOpen, weakRect } from './bossAI.ts';
 import { drawBossEntity } from './vectorArt.ts';
 import { withHurtFlash } from './hurtFlash.ts';
 import type { PaintedBoss } from './paintedBoss.ts';
-import { reaverSprite } from './reaverSprite.ts';
+import { drawReaverSmall } from './reaverSmall.ts';
 import { drawEagleSmall } from './whosHigherSmall.ts';
 import { drawDrakeSmall } from './drakeSmall.ts'; // (ENG-W5F)
 import { ironclawSprite } from './ironclawSprite.ts';
@@ -32,22 +32,22 @@ import { cachedLinearGradient, cachedRadialGradient } from './gradCache.ts';
 const AURA_GLOW = [[0, '#fecaca'], [0.55, '#ef4444'], [1, 'rgba(239,68,68,0)']] as const;
 const OPEN_GLOW = [[0, 'rgba(255,255,255,0.95)'], [0.35, 'rgba(253,224,71,0.7)'], [1, 'rgba(251,146,60,0)']] as const;
 
-/** the bosses that have a painted version (none for 1, 2, 3, 4, 5, 7, 8 and 9: nobody fights the Snake King, Crocus Rex, the Prowler, the Sky Sovereign, the Queen, the Golem, the Monarch and the Drake; each has a small picture of its own) */
-const PAINTED: Record<number, PaintedBoss> = { 6: reaverSprite, 10: ironclawSprite };
+/** the bosses that have a painted version (the General alone: nobody fights the Snake King, Crocus Rex, the Prowler, the Sky Sovereign, the Queen, the Reaver, the Golem, the Monarch and the Drake; each has a small picture of its own) */
+const PAINTED: Record<number, PaintedBoss> = { 10: ironclawSprite };
 
 /** the poses the painted bosses strike on the story cards: calm, angry (while it speaks its threat) and beaten */
 const CARD_POSES: Record<number, [string, string, string]> = {
-  6: ['idle', 'roar', 'deadheap'],
   10: ['idle', 'roar', 'fallen'],
 };
 
 /** the guardians a story card shows after their level as they are, not dizzy: nobody beats these (`beaten` is how each is after it), and the General's fall is no joke */
-export const NOT_DIZZY: ReadonlySet<number> = new Set([1, 2, 3, 4, 5, 9, 10]);
+export const NOT_DIZZY: ReadonlySet<number> = new Set([1, 2, 3, 4, 5, 6, 9, 10]);
 
 
 /** draws the painted version of a boss for a story card (feet at the origin, facing right); false if this world has none or it is still loading */
 export function drawPaintedCardBoss(ctx: CanvasRenderingContext2D, world: number, angry: boolean, beaten: boolean): boolean {
   if (world === 5) return drawQueenSmall(ctx, beaten ? 'after' : angry ? 'polite' : 'calm');
+  if (world === 6) return drawReaverSmall(ctx, beaten ? 'after' : angry ? 'peeps' : 'stands');
   if (world === 1) return drawVenomSmall(ctx, beaten ? 'tied' : angry ? 'angry' : 'calm');
   if (world === 2) return drawCrocusSmall(ctx, beaten ? 'laughs' : angry ? 'loud' : 'calm');
   if (world === 4) return drawEagleSmall(ctx, beaten ? 'sits' : angry ? 'angry' : 'flies');

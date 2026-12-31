@@ -11,15 +11,11 @@
  */
 import type { BossEntity } from './types.ts';
 import {
-  aimed,
   arc,
-  beam,
   bolt,
   column,
   dropAt,
   floorWave,
-  headWave,
-  lob,
   makeHazard,
 } from './bossAI.ts';
 import type { BossCtx, BossDef, MoveDef } from './bossAI.ts';
@@ -35,11 +31,6 @@ const frontBox = (b: BossEntity, c: BossCtx, reach: number, top: number, bottom:
   return { x: x0, y: c.arena.floor - top, w: reach, h: top - bottom };
 };
 
-/** a box on both sides of the boss, low or high */
-const bothSides = (b: BossEntity, c: BossCtx, reach: number, top: number, bottom: number) => [
-  { x: b.x + b.width / 2 - 10, y: c.arena.floor - top, w: reach, h: top - bottom },
-  { x: b.x - b.width / 2 + 10 - reach, y: c.arena.floor - top, w: reach, h: top - bottom },
-];
 
 /** keep a warning marker sliding toward the player for the first part of the windup, then lock it */
 function trackMark(b: BossEntity, c: BossCtx, id: number, dt: number, until: number, speed = 260, offset = 0) {
@@ -93,196 +84,11 @@ function chargeMove(o: { tell: number; maxT: number; rec: number; speed: number;
   };
 }
 
-/** a leap that lands where the player was when it began */
-function leapMove(o: {
-  tell: number;
-  act: number;
-  rec: number;
-  height: number;
-  min?: number;
-  max?: number;
-  phase?: number;
-  weight?: number;
-  onLand: (b: BossEntity, c: BossCtx) => void;
-}): MoveDef {
-  return {
-    tell: o.tell,
-    act: o.act,
-    rec: o.rec,
-    min: o.min,
-    max: o.max,
-    phase: o.phase,
-    weight: o.weight,
-    pose: 'leap',
-    onAct: (b, c) => {
-      const br = b.ai!;
-      const half = b.width / 2;
-      br.d.x0 = b.x;
-      br.d.x1 = Math.max(c.arena.left + half, Math.min(c.arena.right - half, c.px));
-      b.facing = br.d.x1 >= b.x ? 1 : -1;
-    },
-    tick: (b, c, dt, t) => {
-      const br = b.ai!;
-      const u = Math.min(1, t / o.act);
-      const e = u * u * (3 - 2 * u);
-      b.x = br.d.x0 + (br.d.x1 - br.d.x0) * e;
-      br.air = arc(u) * o.height;
-      br.hurt = [bodyBox(b)];
-      if (u >= 1 && !br.d.landed) {
-        br.d.landed = 1;
-        br.air = 0;
-        o.onLand(b, c);
-      }
-    },
-  };
-}
 
 const impact = (b: BossEntity, c: BossCtx, shake: number, color: string) => {
   c.shake(shake);
   c.thud(true);
   c.debris(b.x, c.arena.floor - 8, color);
-};
-
-// ───────────────────────────── 6. Marsh Reaver: the spear-wielding giant otter ─────────────────────────────
-
-/**
- * The painted otter drawn 1.9 times his old size is 2.28 world units to a painted pixel, so he stands about 240 tall. Weak spots are
- * measured off the frame he holds in each opening: dx is forward of the body's middle (negative is behind him) and dy the height above
- * his feet at the middle of the spot.
- */
-const REAVER: BossDef = {
-  world: 6,
-  name: 'Marsh Reaver',
-  // a giant of the blackwater: he stands head and shoulders over the dock, with a spear as long as a boat
-  scale: 1.9,
-  w: 200,
-  h: 236,
-  artDy: 0,
-  speed: [52, 72, 100],
-  prefer: 330,
-  gap: [1.4, 1.05, 0.8],
-  chain: 0.3,
-  color: '#7dd3fc',
-  color2: '#0c4a6e',
-  // twenty hits, two hit points a hit
-  hp: 40,
-  hits: 20,
-  // A different part of him opens after each move, and the glow shows which: the hump of his back after the vault, the neck after the
-  // thrust, the head down by the mud after the sling, the head thrown back after the war cry, the flank after the low sweep and the face
-  // after the high swipe. The ember while he is covered sits on the chest
-  weak: { dx: 0, dy: 150, w: 130, h: 120 },
-  weakByMove: {
-    vaultSmash: { dx: -64, dy: 93, w: 140, h: 110 },
-    spearThrust: { dx: -34, dy: 119, w: 120, h: 110 },
-    mudSling: { dx: -30, dy: 89, w: 120, h: 100 },
-    warCry: { dx: -36, dy: 172, w: 120, h: 110 },
-    spearSweep: { dx: -82, dy: 64, w: 140, h: 100 },
-    spearSwipe: { dx: 40, dy: 152, w: 120, h: 110 },
-  },
-  weakStun: { dx: 17, dy: 178, w: 120, h: 110 },
-  aimText: 'TOO TOUGH! HIT THE GLOW',
-  arenaW: 1600,
-  lair: 'reaver',
-  entrance: { eye: [255, 196, 96], dark: [4, 8, 8] },
-  // the Blackwater Roost: a low raft at each end, a crate that swings across the middle, a higher raft between it and the right, and a rope
-  perches: [
-    { dx: 150, up: 100, w: 240 },
-    { dx: 560, up: 190, w: 230, moving: { range: 90, speed: 0.85 } },
-    { dx: 960, up: 130, w: 220 },
-  ],
-  vines: [{ dx: 1260, top: 360, bottom: 110 }],
-  // at 35% the war-horns sound: two of his raiders swim in from either end of the dock
-  onPhase: (phase, _b, c) => {
-    if (phase !== 3) return;
-    for (const x of [c.arena.left + 150, c.arena.right - 150]) c.spawnMinion('tayra', x, c.arena.floor - 20);
-    c.text('THE WAR-HORNS SOUND!', c.arena.left + 330, c.arena.floor - 330, '#fdba74');
-    c.shake(0.55);
-  },
-  moves: {
-    // a vault and an overhead smash: waves of mud both ways. Long recovery
-    vaultSmash: leapMove({
-      tell: 0.9,
-      act: 0.95,
-      rec: 1.6,
-      height: 260,
-      onLand: (b, c) => {
-        impact(b, c, 0.85, '#365314');
-        for (const d of [-1, 1] as const) floorWave(c, b.x + d * (b.width / 2), d, 330, '#4d7c0f', '#1a2e05', true).look = 'mud';
-      },
-    }),
-    // a long spear thrust at chest height: duck under it or jump it
-    spearThrust: {
-      tell: 0.65,
-      act: 0.4,
-      rec: 1.1,
-      max: 440,
-      pose: 'lunge',
-      onAct: (b, c) => {
-        const h = beam(c, b, 340, 80, 56, 0, 0.32, '#e0f2fe', '#0c4a6e');
-        h.look = 'jab';
-      },
-    },
-    // three slung clods of swamp that land as slowing puddles
-    mudSling: {
-      tell: 0.7,
-      act: 0.3,
-      rec: 1.3,
-      min: 180,
-      pose: 'spit',
-      onAct: (b, c) => {
-        for (const off of [-170, 0, 170]) {
-          const h = lob(c, b.x + b.facing * 70, c.arena.floor - 120, c.px + off, 0.85, { kind: 'glob', onLand: 'puddle', color: '#65a30d', color2: '#1a2e05', w: 40, h: 40 });
-          h.look = 'mud';
-        }
-      },
-    },
-    // the spear along the planks: a low sweep forward, then he spins and sweeps back. Jump both
-    spearSweep: {
-      tell: 0.7,
-      act: 1.0,
-      rec: 1.4,
-      max: 420,
-      pose: 'lunge',
-      onAct: (b, c) => {
-        beam(c, b, 300, 22, 36, 0, 0.35, '#e0f2fe', '#0c4a6e').look = 'jab';
-      },
-      tick: (b, c, _dt, t) => {
-        const br = b.ai!;
-        if (t > 0.5 && !br.d.back) {
-          br.d.back = 1;
-          b.facing = b.facing > 0 ? -1 : 1;
-          c.shake(0.2);
-          beam(c, b, 300, 22, 36, 0, 0.35, '#e0f2fe', '#0c4a6e').look = 'jab';
-        }
-      },
-    },
-    // a high slash across the shoulders: stay low and keep off the rafts
-    spearSwipe: {
-      tell: 0.75,
-      act: 0.45,
-      rec: 1.2,
-      phase: 2,
-      max: 380,
-      pose: 'lunge',
-      onAct: (b, c) => {
-        const h = beam(c, b, 300, 175, 110, 0, 0.35, '#e0f2fe', '#0c4a6e');
-        h.look = 'jab';
-        c.shake(0.25);
-      },
-    },
-    // a war cry: ripples at head height both ways
-    warCry: {
-      tell: 0.8,
-      act: 0.12,
-      rec: 1.3,
-      phase: 3,
-      pose: 'roar',
-      onAct: (b, c) => {
-        c.shake(0.45);
-        for (const d of [-1, 1] as const) headWave(c, b.x + d * (b.width / 2), d, 300, '#bae6fd', '#0369a1');
-      },
-    },
-  },
 };
 
 // ───────────────────────────── 10. General Iron-Claw ─────────────────────────────
@@ -503,9 +309,8 @@ const GENERAL: BossDef = {
 };
 
 export const BOSS_DEFS: Record<number, BossDef> = {
-  6: REAVER,
   10: GENERAL,
-  // (none for 1, 2, 3, 4, 5, 7, 8 and 9: nobody strikes the Snake King, Crocus Rex, the Prowler, the Sky Sovereign, the Queen, the Golem, the Monarch and the Drake, their levels are direct/level<world>10.ts)
+  // (none for 1 to 9: nobody strikes the Snake King, Crocus Rex, the Prowler, the Sky Sovereign, the Queen, the Marsh Reaver, the Golem, the Monarch and the Drake, their levels are direct/level<world>10.ts)
 };
 
 export const bossDefFor = (world: number): BossDef => BOSS_DEFS[world] ?? GENERAL; // (World 10's is the one fight that stays)
@@ -517,7 +322,7 @@ export const BOSS_TIPS: Record<number, string> = {
   3: 'He guards the dark. He cannot leave a light alone.',
   4: 'The Sky Sovereign looks down on everybody. Step out of her shadow, ride the wind she leaves up on your open leaf, and come down on her back. She has never had anybody above her.',
   5: 'Be where the cup is going.',
-  6: 'The Marsh Reaver is a giant of the blackwater. Jump his low spear sweep and the mud waves, duck the high swipe, then hit whatever glows: back, neck, head, or flank.',
+  6: 'He pokes up at your feet. Keep a fruit in between.',
   7: 'He does what you did, only later. Do it, and be gone.',
   8: 'Three nights, three pages. She only wants to stay awake.',
   9: 'Send them back. Let the last one come.',

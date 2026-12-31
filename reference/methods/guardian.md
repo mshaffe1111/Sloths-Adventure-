@@ -101,4 +101,5 @@ Play the real level by touch before you send a hash: `RECORD=1 BASE_PATH=/Sloths
 - A heart that breaks one time and not the next looks like chance. Say the rule in one line a child can guess, and let the picture show it each time.
 - A thing that is lit must be true over its whole width: he stood on the lit lace and the cup fell beside him. Test every place on it, not the middle.
 - Hearts are counted, not felt: 200 plays a hand without a screen, each also 0.2 s and 0.3 s later than he is. Then by touch, on a quiet machine: with the test suite running beside it the same hand lost 15 cups instead of 5.
+- `notYet` silences Dot's help for as long as it is true. Say it only of what he is doing now (he stands by it), never of where he has just been: who ran to and fro past the bench had 80 s without a word. After ANY change to help, words or a round's end run guardianFair and handMadePace again, on the very hash you send.
 - His face on the story card has a place of its own in storyFaces.ts GUARDIAN_HEAD: measure it on the new picture, or a scene crops him.

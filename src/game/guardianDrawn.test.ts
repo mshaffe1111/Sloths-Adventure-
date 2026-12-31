@@ -15,9 +15,8 @@ import { RealPlay } from './realPlay.ts';
 import { THORNBARK_LEVEL } from './secret.ts';
 import { generateAllLevels } from './worldsData.ts';
 
-/** bosses who are not in the draw check's list yet. 6-10's old fight can be played there, and is over one limit in its third phase, `shrunkOver2_5x` (32) with 42 upright and 43 sideways: the lair's small glows, lairKit.ts
- *  stamp. It is not mended, for his new fight takes its place (the lead, 12-31); that one goes into limits.json and he goes off this list. NEVER ADD ONE */
-const OWED = ['6-10'];
+/** bosses who are not in the draw check's list yet: none any more (6-10 was the last, his old fight one limit over; his new one is in the list). NEVER ADD ONE */
+const OWED: readonly string[] = [];
 
 interface Boss { id: string; /** the cast of his piece; undefined: he has none */ cast?: string }
 /** (S-1, the secret one, is in no world's list) */
@@ -35,7 +34,7 @@ const missed = (bosses: readonly Boss[], scenarios: readonly string[], owed: rea
 ];
 const scenarios = (JSON.parse(fs.readFileSync('tools/perf/limits.json', 'utf8')) as { scenarios: string[] }).scenarios;
 
-test('every guardian in the game is in the list of the draw check, and no boss is out of its sight but the one named here', () => {
+test('every guardian in the game is in the list of the draw check, and no boss is out of its sight without a name', () => {
   assert.equal(BOSSES.length, 11, `the tenth of ten worlds, and S-1: ${BOSSES.map((b) => b.id).join(' ')}`);
   assert.deepEqual(missed(BOSSES, scenarios, OWED), []);
 });

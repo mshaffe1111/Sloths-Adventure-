@@ -24,7 +24,6 @@ import { tallStrips } from './storyTall.ts';
 import { drawThreads } from './storyThreads.ts';
 import { drawCastleBackdrop, FORTRESS_CASTLE } from './castleSprites.ts';
 import { drawDotStoryFrame, poseFrame, warmStoryDot } from './dotSprite.ts';
-import { leaveStoryGuardians, warmStoryGuardians } from './storyGuard.ts';
 import { FLICKER_CLIPS } from './flickerClips.ts';
 import { FLICKER_ANIM_FPS, FLICKER_ANIM_H, FLICKER_ANIM_UP } from './flickerAnimData.ts';
 import { SOLDIER_CLIPS } from './soldierClips.ts';
@@ -644,7 +643,6 @@ export function releaseStoryArt() {
   releasePlates();
   releaseLivePlates();
   releaseHd();
-  leaveStoryGuardians();
   releaseCels();
   for (const im of [...photoImgs.values(), ...[...cardImgs.values()].map((c) => c.im)]) stopLoad(im);
   photoImgs.clear();
@@ -653,7 +651,6 @@ export function releaseStoryArt() {
 
 /** a story is opening: start fetching its cast's paintings (Pokey, Meeca and Dot's story pages, the story cels) */
 export function warmStoryCast() {
-  warmStoryGuardians();
   warmStoryHero();
   warmStoryMeeca();
   warmStoryDot();
