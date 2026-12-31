@@ -375,6 +375,8 @@
     "src/game/logHandover.test.ts": 15,
     "src/game/offWay.test.ts": 15,
     "src/game/pitPocket.test.ts": 15,
-    "tools/inspect/routeHumps.test.ts": 15
+    "tools/inspect/routeHumps.test.ts": 15,
+    "tools/validate/wayFaults.test.ts": 89,
+    "tools/validate/world1.test.ts": 17
   }
 }

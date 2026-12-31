@@ -35,6 +35,8 @@ const LISTS = [
   { file: 'src/game/heroBody.known.json', ids: (j) => j.known.map((k) => k.sheet) },
   // (ENG-SLOT: the live walk-under slots the day levelCheck's rule landed; walkUnderSlot.test.ts fails one that is gone, still listed)
   { file: 'src/game/walkUnderSlot.known.json', ids: (j) => j.known.map((k) => k.id) },
+  // (ENG-W5T 12-31: found ways that go down through a floor, tools/validate/wayFaults.test.ts; one id per fault, so a raised number is an added id; and the levels not read)
+  { file: 'tools/validate/wayFaults.known.json', ids: (j) => [...j.known.flatMap((k) => Array.from({ length: k.count }, (_, i) => `${k.id}#${i + 1}`)), ...j.notRead.map((q) => `not read|${q.level}`)] },
   { file: 'src/game/artUse.allow.json', ids: (j) => (Array.isArray(j) ? j : Object.keys(j)).map((x) => (typeof x === 'string' ? x : x.id ?? JSON.stringify(x))) },
 ];
 
