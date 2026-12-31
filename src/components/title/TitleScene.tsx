@@ -1,5 +1,6 @@
 import { dropWhenHeld, lineTaken } from '../../audio/line.ts';
 import React, { useEffect, useRef } from 'react';
+import { holdSheet } from '../../game/heldSheet.ts';
 import { LEAVES_URL, warmLeaves } from '../../game/leafSprites.ts';
 import { LEAF_FRAMES } from '../../game/leafAtlasData.ts';
 import { drawPaintedLeaf } from '../../game/leafSprites.ts';
@@ -358,13 +359,9 @@ interface LiveCast {
 type Pic = HTMLImageElement | ImageBitmap;
 function loadSheet(url: string, done: (pic: Pic | null) => void) {
   // (a level opens while it is still coming: the line is the level's, audio/line.ts)
-  let isIn = () => {};
-  const pic = loadImage(url, (im) => {
-    isIn();
-    if (!im || typeof createImageBitmap !== 'function') return done(im);
-    createImageBitmap(im).then(done, () => done(im));
-  });
-  isIn = dropWhenHeld(() => { if (!pic.complete) pic.src = ''; });
+  // (made from its file, away from the main thread, heldSheet.ts: made from an <img> it was unpacked on it, and a moment's sheet did so after his tap, 0.6 s of the start)
+  const stop = new AbortController(), isIn = dropWhenHeld(() => stop.abort());
+  holdSheet(url, (s) => { isIn(); done(s); }, () => { isIn(); done(null); }, stop.signal);
 }
 let pokey: LiveCast | null = null;
 let meeca: LiveCast | null = null;
