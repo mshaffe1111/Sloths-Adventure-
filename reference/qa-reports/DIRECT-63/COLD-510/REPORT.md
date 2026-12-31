@@ -44,3 +44,24 @@ What is left, the weightiest first:
 
 The lead's question, does she ask enough of one in World 5: a child yes, a practised hand not quite. Round one forgave me 1.5 to 3 s of lateness. Two places made me hurry: the pair with the slow one poured first and the quick one under it (the 7th and 8th cup), and the three at the end. And whoever plays well never meets her chair: none came to me upright until I stood still on purpose, though it is the joke of the level.
 **One more demand, there: once in round two, about the 5th cup, the chair comes for one who waits RIGHTLY for the slow cup.** Hop out, be back before it is at the edge. Today `teaCast.ts:73` forbids it (`this.waits(h)` sets the count to 0). It needs no new picture and no new word, asks one hop at the right moment, and can cost one cup at most. Not tried, only thought: their toy must say whether a child has the time (the slow one is about 5 s on its way).
+
+## Third look, Wed 12-30: t-eng-w6basket b65ed987372d7e5fa9a739d9e87c69d4884cf40b
+
+**May she go out: yes.** Nothing below holds her back.
+
+The shipped build, from the map. Upright Normal to the card, played by me: 1:41, 0 hits. Sideways Normal to "Another cup?": the first catch with me standing still, then the small script that follows the lit lace (clumsy: one heart lost), round three standing still first, then I sat him down. Easy sideways 11 s of play: one caught, one let fall, the chair, off the table's end. After that a second play upright, careless on purpose, for the mug. No page errors. Keys in turns; no thumb, no real phone, no sound. I know the level by now, so this is not cold. NOT seen: rounds two and three on Easy, a lost life.
+
+The one demand more, `11-look3-the-chair-asks.jpg` (the fifth cup of round two):
+- FELT: yes. I stood rightly at the slow cup's end, and the chair came past the cup, straight at me. For the first time she wanted something of me while I did everything right.
+- CLEAR: yes, without a word. I let it have me on purpose: "There.", she lifts the cup over my head, it goes on to the edge; I hop out towards the lace, catch it, "So soon?".
+- FUN: yes, the best moment of the round, and the joke is in it now for one who plays well too. It cost me nothing although I sat for about 1.8 s. The script's hand only hopped away from the chair, and caught the cup as well.
+
+Asked:
+- The mug through heads: no more. `12-look3-from-the-floor-it-is-his.jpg`: standing on the floor beside the lowest table he has it as it comes to him, and it flies to the shelf as the great mug. The red ones stay red.
+- Dot on her face or words: not while she speaks for the game, neither way up. Once she flies across it: 1 below.
+- The first card: no jump. It fades in and slides about 30 px into its place within about 0.15 s (looked at every 1/30 s, sideways on Easy; every 0.1 s on Normal, both ways up), and then stands still.
+- Easy: the first cup missed is saved by her now.
+
+Left, small:
+1. `13-look3-dot-across-her-face.jpg`: round three, for one who does not sit: Dot's own flight to the bench ("I'll go first.") goes over the Queen's lace and one eye, about 0.6 s. `teaCast.ts:294`: she comes from 160 px on the other side and 130 px up, so across the face. From her own side, or from below, it would not.
+2. `14-look3-the-card-changes-sides.jpg`: sideways "That one is only wood." stands on the right, and after 2 s the same card goes and comes again on the left, just as "...Oh." begins on the right. Seen once, only for one who waited for Dot to sit first. I have not traced the cause.
