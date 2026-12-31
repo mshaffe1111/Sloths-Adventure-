@@ -36,7 +36,7 @@ export const STILL = {
   /** up: first only the tops of them, a moment there, then all of him that dares (s, s, s) */
   peeps: 0.55, waits: 0.35, rises: 0.7, /** the share of the way that is only a peep */ peep: 0.5,
   /** gone (s). Scared off by a step, not by a coal that hit: after so long of standing still he is there again, that much quicker, and no coal comes till then; nobody stands still for so long: the coal after all (s) */
-  gone: 0.08, again: 1.2, bolder: 0.5, gives: 4, /** he has done nothing for so long: Dot says what to do (s) */ dot: 10,
+  gone: 0.08, again: 1.2, bolder: 0.5, gives: 4, /** he has done nothing for so long: Dot says what to do (s) */ dot: 10, /** scared off so often with no coal in between: Dot says that he is shy; and so often, and he throws the next one all the same */ tells: 2, dares: 3,
   /** how high they stand over the wall (px) */
   up: 52,
   /** they have looked at him for so long: the coal that lies there goes out, so fast; and when it has been out for so long he rolls him a new one, gently (s) */
@@ -69,11 +69,11 @@ export class WallRound implements GuardRound {
   constructor(readonly row: WallRow, readonly need: number, readonly easy: boolean, /** so many stand as it begins */ readonly stands: number = WALL.stones) {
     this.court = { x: row.plays, floor: row.floor, from: { x: row.x, up: 0 }, n: 999, beside: 0, ends: row.edge - 26 }; this.coal = newCoal(this.court); this.builds();
   }
-  private builds() { this.stones = Array.from({ length: this.stands }, (_, i) => ({ up: i * WALL.h, v: 0, wait: 0, k: i })); this.top = this.high; this.loose = []; }
+  private builds() { this.stones = Array.from({ length: this.stands }, (_, i) => ({ up: i * WALL.h, v: 0, wait: 0, k: i })); this.top = this.high; this.loose = []; this.most = Infinity; }
   /** how high the wall is now, where its last stone is */
   get high(): number { const q = this.stones.at(-1); return q ? q.up + WALL.h : 0; }
   again() { this.builds(); this.coal = newCoal(this.court); this.hangs = 0; this.eyes = 0; this.still = 0; this.lies = 0; this.dark = 0; this.offered = false; this.ripe = 0; this.hot = this.set = this.paid = false; this.hotly = 0; this.hold = 0.5; this.glow = 0; this.dropped = 0; this.sinks = 0; this.burn = null; this.blow = 0; this.down = -1; this.done = 0; this.stale = 0; this.looked = 0; this.lull = this.lulled = this.shy = this.wide = this.loose1 = this.gift = false; this.returns = 0; this.rise = 0; this.laughs = 0; }
-  given() { while (this.dropped < this.need) this.knock(1); }
+  given() { this.knock(this.need - this.dropped); this.most = 2 * WALL.h + WALL.starts; } /* (in one blow: one after the other in one step they flew off as if glued. And he shows no more of his neck than after a double one, or it is a pillar) */ private most = Infinity;
   get glows() { return this.air && this.coal.phase !== 'spot' && inReach(this.coal, this.last) ? 2 : 0; }
   private last = { x: 0, y: 0, facing: 1, grounded: true };
   /** may he be hit now, as he stands (the hand) */
@@ -91,7 +91,7 @@ export class WallRound implements GuardRound {
   /** `n` stones out at the bottom, the rest comes down */
   private knock(n: number) {
     const F = this.row.floor; for (let i = 0; i < n && this.stones.length > 1; i++) { const q = this.stones.shift()!; this.loose.push({ x: this.row.x, y: F - q.up - WALL.h / 2, vx: 620 - 90 * i, vy: -250 - 150 * i, a: 0, va: 9 + 5 * i, t: 0, k: q.k }); this.dropped++; }
-    this.stones.forEach((q, i) => { q.wait = Math.max(q.wait, i * WALL.zip); }); this.hangs = WALL.hangs[Math.min(n, 2) - 1]; this.top += WALL.starts; this.drops++; this.sinks = n; this.out.push('out');
+    this.stones.forEach((q, i) => { q.wait = Math.max(q.wait, i * WALL.zip); }); this.hangs = WALL.hangs[Math.min(n, 2) - 1]; this.top += WALL.starts; this.drops++; this.sinks = Math.min(n, 3); this.out.push('out');
   }
   private falls(dt: number) {
     let thunk = false;
@@ -105,13 +105,13 @@ export class WallRound implements GuardRound {
     if (this.hangs > 0) { this.hangs -= dt; if (this.hangs <= 0) this.out.push('spikes'); } else { const to = this.high; this.top = this.top > to ? Math.max(to, this.top - (Math.max(30, this.top - to) * dt) / WALL.ducks) : to; }
   }
   /** what of him is over the wall now (px): the hang, or the two eyes */
-  get shows(): number { return this.top - this.high + STILL.up * this.eyes; }
+  get shows(): number { return Math.min(this.most, this.top - this.high + STILL.up * this.eyes); }
   private nothing(dt: number, h: GuardHim, moved: boolean, tapped: boolean, /** a tap, and the coal is hit by it */ hits: boolean) {
     const c = this.coal, was = this.eyes, S = STILL, spot = c.phase === 'spot'; this.still = moved ? 0 : this.still + dt; if (moved) this.looked = 0; this.lies = spot && !moved ? this.lies + dt : 0;
     // (his look ends as one moves, taps or has his coal. After a scare he waits: only a tap, or nobody ever standing still, brings the next one before he has looked again)
     if (this.lull && (this.offered || (this.shy ? tapped || this.still0 > S.gives : moved && this.still0 > 0.3 && !was))) { this.lull = false; this.shy = false; this.hold = Math.max(this.hold, 0.6); }
     this.still0 = this.lull && (!this.shy || !this.eyes) ? this.still0 + dt : 0; if (hits) this.shy = false;
-    if (moved) { if (was > 0) { this.eyes = Math.max(0, was - dt / S.gone); if (was > 0.15 && !this.fled) { this.fled = true; this.out.push('gone'); if (!hits) { this.shy = true; this.still0 = 0; } } } else this.fled = false; if (this.dark > 0) { this.dark = 0; this.offered = false; this.leaves(0.35); if (this.shy) this.lull = true; } if (!spot) this.offered = false; return; }
+    if (moved) { if (was > 0) { this.eyes = Math.max(0, was - dt / S.gone); if (was > 0.15 && !this.fled) { this.fled = true; this.out.push('gone'); if (!hits) { this.shy = true; this.still0 = 0; this.scares++; } } } else this.fled = false; if (this.dark > 0) { this.dark = 0; this.offered = false; this.leaves(0.35); if (this.shy) this.lull = true; } if (!spot) this.offered = false; return; }
     if (this.fled) { this.eyes = Math.max(0, was - dt / S.gone); if (!this.eyes) this.fled = false; return; }
     const quick = this.shy ? S.bolder : 1;
     if (this.hot) return; /* (a hot one is on its way: he waits for that) */
@@ -135,7 +135,9 @@ export class WallRound implements GuardRound {
     // (it was going out as he hit it: it burns again)
     if (this.dark > 0 && this.dark < 1 && this.blow > 0 && this.near(c)) this.dark = 0;
     if (this.stale && h.pushes !== this.stale) this.stale = 0;
-    this.speech(dt, blow); this.falls(dt); this.laughs = Math.max(0, this.laughs - dt); if (this.still > STILL.dot) tell.help();
+    this.speech(dt, blow); this.falls(dt); this.laughs = Math.max(0, this.laughs - dt); if (this.still > STILL.dot && !this.helpWaits) tell.help();
+    // (scared off again and again with no coal in between: Dot says why; and once more, and he dares all the same. Who took a small step every three seconds had none for fifty: DIRECT-65, 12-30)
+    if (this.scares >= STILL.tells && c.phase === 'away') { tell.cue('shy'); if (this.scares >= STILL.dares && this.lull) { this.lull = this.shy = false; this.hold = Math.max(this.hold, 0.6); } }
     if (this.speaks) this.still = 0; this.nothing(dt, h, this.speaks || blow || (!this.stale && (h.pushes !== 0 || Math.abs(h.vx) > STILL.stands)) || !h.grounded || !!this.burn, blow, blow && this.near(c));
     this.ripens(dt, h, tell);
     // (lava: he hops out of it by himself)
@@ -153,13 +155,14 @@ export class WallRound implements GuardRound {
       if (e === 'tap') { this.blow = 0; this.two = this.air && !this.wide; this.trial = this.wide = false; c.run = Math.min(c.run, 2); this.offered = false; this.out.push(this.two ? 'high' : 'tap'); if (this.nosy) { this.hangs = 1.5; this.top += 44; this.drops++; } }
       else if (e === 'home') { this.returns++; const gift = this.gift; this.gift = false; if (this.returns < 4) tell.cue(['', 'tidy', 'speech', 'place'][this.returns]); if (gift) this.laughs = 1.2;
         if (this.dropped >= WALL.slips && !this.loose1) { if (this.nosy) { tell.cue('ow', true); this.loose1 = true; this.laughs = 1.1; this.hangs = 0.7; this.out.push('nose', 'loose'); this.leaves(WALL.soon + WALL.tells + 0.1); continue; } this.loose1 = true; this.hangs = 0.42; this.top += 34; this.drops++; this.out.push('loose'); this.leaves(WALL.soon + WALL.tells); continue; } this.loose1 = false; const k = Math.min(this.two ? 2 : 1, this.need - this.dropped); this.knock(k); tell.got(k); this.leaves(WALL.answers + WALL.hangs[Math.min(k, 2) - 1] + WALL.tells); if (!this.lulled && this.dropped >= WALL.lull && this.dropped < this.need) { this.lulled = this.lull = true; } }
-      else if (e === 'comes') { this.wide = false; this.hot = !this.easy && !this.paid && !this.offered && !this.gift && !this.speaks && !this.nosy && this.returns >= WALL.hot.from; this.hotly = this.lay = 0; this.set = false; this.out.push('comes'); if (this.hot) this.out.push('swells'); if (this.offered) tell.cue('hello'); } else if (e === 'lands' || e === 'hop') { if (e === 'lands') this.landed = 0; this.out.push(e); }
+      else if (e === 'comes') { this.scares = 0; this.wide = false; this.hot = !this.easy && !this.paid && !this.offered && !this.gift && !this.speaks && !this.nosy && this.returns >= WALL.hot.from; this.hotly = this.lay = 0; this.set = false; this.out.push('comes'); if (this.hot) this.out.push('swells'); if (this.offered) tell.cue('hello'); } else if (e === 'lands' || e === 'hop') { if (e === 'lands') this.landed = 0; this.out.push(e); }
     }
   }
   /** as it came down the two were looking at each other; and it pushed: then it was a step, to see what he does, and no tap that slid */ private watched = false; private pushed = false;
   /** the coal was his as his thumb came down */ private meant = false; /** and that was a tap that slid: it counts from where he stood as he put it down */ private slipped = false;
   private near(c: Coal): boolean { return inReach(c, this.last) || (this.slipped && (c.phase === 'hops' || c.phase === 'spot')); }
-  /** a step has scared him off: he is up again the sooner */ shy = false;
+  /** a step has scared him off: he is up again the sooner */ shy = false; /** so often since the last coal came */ private scares = 0;
+  /** "Tap it back!" is true only while there is one to tap */ get helpWaits(): boolean { return !(['come', 'hops', 'spot'] as string[]).includes(this.coal.phase) || this.dark > 0; }
   /** he has stopped to look; and he does so once */ lull = false; private lulled = false;
   /** a tap that has hit nothing yet; one hit nothing since this coal set out: who hammers has one stone, never two */ private trial = false; private wide = false;
   /** s since it came down */ private landed = 0;

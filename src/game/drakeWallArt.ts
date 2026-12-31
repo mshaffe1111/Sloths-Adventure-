@@ -18,6 +18,8 @@ export class WallLook {
   bits: Bit[] = []; ring = { t: 9, x: 0, y: 0, big: false }; squash = 1; shiver = 0; private k = 0; private was = { x: 0, y: 0 }; vx = 0; vy = 0; looks = 0; blink = 1.6;
   burst(x: number, y: number, n: number, v: number, hot: boolean) { for (let i = 0; i < n && this.bits.length < 70; i++) { const a = (i / n) * Math.PI * 2 + (this.k++ % 7), s = v * (0.5 + ((i * 7 + this.k * 3) % 10) / 13); this.bits.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s * (hot ? 1 : 0.3) - v * 0.35, t: 0, T: 0.35 + (i % 4) * 0.08, r: (hot ? 3 : 6) + (i % 3), hot }); } }
   gape = 0; private over = false;
+  /** how far the petal is lit: out while he is in the air, strikes, walks or turns round (it would hang in the air beside him), and up again as he stands */ petal = 0; private faced = 0;
+  wears(dt: number, stands: boolean, f: number) { if (f !== this.faced || !stands) { this.faced = f; this.petal = -0.28; } this.petal = Math.min(1, this.petal + dt * (this.petal < 0 ? 1 : 5)); }
   private mouthTurn(dt: number, f: TurnRound) { const e = f.scene, a = e.on ? e.laughs : f.laughs, say = a > 0 ? 0.55 + 0.45 * Math.sin(a * 22) : e.on ? (e.ring && e.ring.t < 0.25 ? 0.35 : 0) : f.now?.deed === 'hop' && f.now.size > 0.5 ? 0.7 : 0; this.gape += (say - this.gape) * Math.min(1, dt * 16); }
   step(dt: number, q: WallRound, him: number, f?: FloorRound | TurnRound) {
     if (f && 'part' in f) { this.mouthTurn(dt, f); f = undefined; this.over = true; } else this.over = false;
@@ -177,6 +179,11 @@ export function drawFlight(c: C2, f: FloorRound, L: WallLook, t: number) {
   const R = f.one.row, F = R.floor, on = f.phase === 'flies' || f.phase === 'home' || f.phase === 'back'; if (f.asking) { const p = poseOver(f, L), hx = R.x - 14 * p.head - 58, hy = F - Math.max(f.one.top, 40) - 40 * p.head + 12; glow(c, hx, hy, 34, 0.8); c.save(); c.translate(hx, hy); lump(c); c.restore(); } if (f.phase === 'flies') { const u = Math.min(1, f.t / f.flies); c.fillStyle = 'rgba(16, 16, 22, .42)'; c.beginPath(); c.ellipse(f.stones[f.to].x, F + 4, 10 + 14 * u, 3 + 4 * u, 0, 0, 7); c.fill(); }
   if (on) { glow(c, f.x, f.y, f.close ? 104 : f.his ? 70 : 48, 1); c.save(); c.translate(f.x, f.y); const V = Math.hypot(L.vx, L.vy), a = V > 40 ? Math.atan2(-L.vy, -L.vx) : -Math.PI / 2, long = TAP.r * (1.2 + Math.min(1.5, V / 280)); if (!fire(c, 0, 0, a + 0.12 * Math.sin(t * 19), long * 1.7, TAP.r * 2.1, t)) { c.save(); c.rotate(a + 0.12 * Math.sin(t * 19)); c.fillStyle = '#ffcf8a'; c.beginPath(); c.moveTo(0, -TAP.r * 0.85); c.quadraticCurveTo(long * 0.7, -TAP.r * 0.7, TAP.r * 0.5 + long, 0); c.quadraticCurveTo(long * 0.7, TAP.r * 0.7, 0, TAP.r * 0.85); c.fill(); c.restore(); } c.rotate(t * 5); lump(c); c.restore(); }
   for (const s of f.one.loose) { c.globalAlpha = Math.min(1, (2.4 - s.t) * 2); stone(c, s.x, s.y, s.k ?? 3, s.a); c.globalAlpha = 1; } flying(c, L);
+}
+/** the petal tied in at his wrist, on the side he looks to: rose, and it breathes. `x`, `y`: his feet, standing */
+export function drawPetal(c: C2, x: number, y: number, f: number, k: number, t: number) {
+  if (k <= 0) return; const X = x + 27 * f, Y = y - 26, b = 0.82 + 0.18 * Math.sin(t * 4); for (const [r, a] of [[25, 0.16], [16, 0.24], [9, 0.42]] as const) { c.fillStyle = `rgba(255, 150, 190, ${(a * k * b).toFixed(3)})`; c.beginPath(); c.arc(X, Y, r * (0.9 + 0.1 * b), 0, 7); c.fill(); }
+  c.save(); c.globalAlpha *= k; c.translate(X, Y); c.rotate(0.5 * f); c.fillStyle = '#ffd3e2'; c.strokeStyle = '#c9648c'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, 5.5); c.quadraticCurveTo(-5.5, 0, 0, -6); c.quadraticCurveTo(5.5, 0, 0, 5.5); c.fill(); c.stroke(); c.restore();
 }
 /** the light goes out of it: so far (0..1) */
 function ash(c: C2, k: number) { c.globalAlpha *= 0.72 * k; c.fillStyle = '#26242c'; c.beginPath(); c.arc(0, 0, TAP.r * 0.98, 0, 7); c.fill(); c.globalAlpha = 1; }

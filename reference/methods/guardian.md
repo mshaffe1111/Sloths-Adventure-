@@ -21,7 +21,7 @@ The frame is `src/game/guardian.ts`; its header says what it does and why. The g
 
 7-10 and 8-10 keep their own frames and are not on this one.
 
-**The help line again** (`GuardianRow.helpAgain: true`; the lead for S-1, 12-29): while he still does not do it, after three more misses or 20 s without getting on, three times at most a round. Unset: once a round, as before.
+**The help line again** (the lead, 12-30): in every row, on both settings: while he gets nothing, after three more misses or 17 s, a thumb on the glass or none, without end; two `help` lines of one round take turns; it stops the moment he gets one. `GuardianRow.helpAgain` asks for nothing any more. **Easy gives the round** after 6 misses or 60 s without getting on, a thumb on the glass or none (`GUARD.gives`); on Normal the round waits, and nobody is punished for standing. `guardianFair.test.ts` asks both of every guardian.
 **A short push is no tap** (12-29): a touch that turns him round was for turning; it throws, taps or answers nothing.
 **Every step** (`GuardianCast.runs(host, g, dt)`, as W8-PITCH-2 named it, 12-29): for what only the host can do, and for what is heard between the events (the cat's landing, his purr).
 
