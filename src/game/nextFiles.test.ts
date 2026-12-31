@@ -72,10 +72,15 @@ test('no level on the recorded list names a file past its end: two lists merged 
   const Q = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }, past = (levels: Record<string, number[][]>) => Object.entries(levels).filter(([, v]) => v.flat().some((i) => !Q.files[i])).map(([k]) => k);
   assert.deepEqual(past(Q.levels), []); assert.equal(new Set(Q.files).size, Q.files.length); assert.deepEqual(past({ ...Q.levels, '5-M': [[Q.files.length], [], []] }), ['5-M'], 'and it would see one');
 });
+test('WHO HE CAME FOR BEFORE WHAT IS TOLD AFTER (the lead, 12-31): no guardian\'s level opens with the story\'s own pages; 10 MB of them stood before 1-10\'s snake, who was a gray cone for 6 s on a slow line; they come while he plays', () => {
+  const Q = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }, page = (i: number) => /^story\/(hd|plates)\/|^characters\/(cels-\d|crier-under)/.test(Q.files[i]), his = Object.keys(Q.levels).filter((id) => /-10$|^S-1$/.test(id)); assert.equal(his.length, 11);
+  for (const id of his) assert.deepEqual([...Q.levels[id][0], ...Q.levels[id][1]].filter(page).map((i) => Q.files[i]), [], `${id}: node tools/perf/recordfiles.mjs <dist> --only ${id}`);
+  assert.ok(his.filter((id) => Q.levels[id][2].some(page)).length >= 8, 'and they are not lost: the story after him has them');
+});
 test('the recorded list: every level of the game, and every file of it is there', () => {
   const Q = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> };
   // (each opens with Pokey's movements, a forest and at least 50 files: the first recording was made with the game's getting ready switched off and held half of it)
-  const ids = [...Array.from({ length: 100 }, (_, i) => `${Math.floor(i / 10) + 1}-${(i % 10) + 1}`), '4-D', '5-M'];
+  const ids = [...Array.from({ length: 100 }, (_, i) => `${Math.floor(i / 10) + 1}-${(i % 10) + 1}`), '4-D', '5-M', 'S-1'];
   for (const id of ids) for (const set of [0, 1]) { const f = (Q.levels[id]?.[set] ?? []).map((i) => Q.files[i]); assert.ok(f.length >= 50 && (id === '4-D' || f.includes('hero/clips/move-run.webp')) && (/-10$/.test(id) || f.some((n) => n.startsWith('backdrops/'))), `${id} opens with ${f.length} files: tools/perf/recordfiles.mjs`); }
   const gone = Q.files.filter((f) => !fs.existsSync(new URL(`../assets/${f}`, import.meta.url))); assert.deepEqual(gone, [], 'renamed or gone: record again (tools/perf/recordfiles.mjs)');
 });
