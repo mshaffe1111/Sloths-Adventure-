@@ -25,6 +25,20 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**5:34 PM, Thu 12-31, lane look.**
+- **0.10.32 IS MERGED (5:09 PM, Matt 5:08: "Lets merge now"): PR #109, main f0edb06f0fec355dbd51215cd0b58bdf18b86f6b.** APK sloths-adventure-0.10.32-77.apk
+  checked (216,912,076 bytes, sha256 d0e0a6e7bb...) and sent to him 5:16; his test link is on it (version 1798755295-43d1, 9-3 won by touch 147 s).
+  Website: publish run 53046238742 going, about 5:55.
+- **0.10.33:** last frozen hash 89d4e7a24617995d375ce4b36c3fb37480e33c52 (the spark in; buildcheck and lock green). REL-52's head on it
+  b835634e8c89f193b847a1f38ccfa2766ab7cad6, dated December 31 (a line in src/index.css: the style search read the 2 MB of seed lists, 85 s to the
+  first page; the drawing check in three parts, 45 jobs). Full run from about 6:00, must start before 7:30. CHECKED by me on 89d4e7a246: 2-10
+  ordinary upright 101 s/5, 3-10 child sideways 141 s/4.
+- **0.10.34, ENG-W6MUD joins** (trial 02702f6335): ENG-STEPFOOT fe01e9fdeb, ENG-W5D 397c3ccdbb, W8-PITCH-2 0cc0667458 in; ENG-W5H's head 6:30,
+  ENG-W6LEAF 6:15, ENG-W5T 7:00; the otter 46d4347592 only on Matt's yes (his whole suite 12,213 green; ENG-W6BASKET times ten plays).
+- **10-10, seen by me today, old and live:** white paper left round the General (ART-W6 cleans, $0, 7:30); nobody has shown that he can be won by an
+  ordinary player (ENG-W5G, first word 6:15); in the story he wears a coat, in the fight he does not (ART-W6: one picture by 8:00, then Matt).
+  World 10 stays as it is otherwise (Matt 12-26).
+
 **4:54 PM, Thu 12-31, lane look.** Matt has not answered yet: push for 0.10.32; the otter (6-10).
 - **0.10.33:** the whole list ran on 41abfe22f9 in seven shares, 1,568 files, no new red (two old red files outside CI: tools/validate/validate and
   world1). Hit spark written, its draw checks run (about 5:10), last hash about 5:30, then REL-52. The helps in 9-5 and 9-7 looked at, right.
