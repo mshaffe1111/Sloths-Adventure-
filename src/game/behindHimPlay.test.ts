@@ -619,14 +619,16 @@ test('THE FIRST SEESAW LETS A SLOW THUMB THROUGH (the lead, 12-30: one of twelve
   T.sort((a, b) => a - b); assert.ok(T[10] <= 60, `nine of ten in ${T[10].toFixed(0)} s; ${T.map((t) => t.toFixed(0)).join(' ')}`);
 });
 
-test('THROWN UP BY A SEESAW HE IS WHOLE IN THE PICTURE, sideways too (12-30: over its top edge by half of him): at every step of his way up and down, and the ledge he steers for is in it before he is as high', () => {
-  for (const [W, H] of [[844, 390], [390, 844]]) for (const way of ['throw', 'all'] as const) {
+test('THROWN UP BY A SEESAW HE IS WHOLE IN THE PICTURE, sideways too (12-30: over its top edge by half of him): at every step of his way up and down, and the ledge he steers for is in it before he is as high; and the view never starts or stops at once', () => {
+  for (const [W, H] of [[844, 390], [390, 844]]) for (const way of ['throw', 'all'] as const) for (const right of [false, true]) {
     const { r, q } = open(way, 'normal'), k = way === 'throw' ? 0 : 1, b = q.it.boards[k], e = r.e as unknown as { camera: { y: number; viewportHeight: number }; viewCssW: number; viewCssH: number; introT: number; applyZoom(): void; updateCamera(): void };
     e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(): void }).updateCamera.bind(e); e.viewCssW = W; e.viewCssH = H; e.introT = 99; e.applyZoom();
     b.tilt = -1; r.stand(b.seat(-1).x, b.seat(-1).y); const own = q.it.step.bind(q.it); let n = 0; q.it.step = (dt, him) => { const out = own(dt, him).filter((z) => z.what !== 'zing'); if (++n === 40) out.push({ what: 'throws', board: k }); return out; };
-    for (let i = 0; i < 39; i++) r.frame({}); let over = 0, seen = way !== 'throw', y0 = r.p.y, top = y0;
-    for (let i = 0; i < 60; i++) { r.frame({}); top = Math.min(top, r.p.y); over = Math.max(over, e.camera.y - (r.p.y - 89), r.p.y - e.camera.y - e.camera.viewportHeight); if (!seen && r.p.y > S98.rest) seen = e.camera.y < S98.rest - 20; }
-    assert.ok(y0 - top > 340 && over <= 0, `${way}, ${W} by ${H}: ${over.toFixed(0)} px of him over the edge of the picture`); assert.ok(seen, 'he comes up to the ledge and has not seen it');
+    for (let i = 0; i < 39; i++) r.frame({}); let over = 0, seen = way !== 'throw', y0 = r.p.y, top = y0, was = 0, jerk = 0;
+    for (let i = 0; i < 75; i++) { const c0 = e.camera.y; r.frame({ right: right && i > 14 }); const v = c0 - e.camera.y; jerk = Math.max(jerk, Math.abs(v - was)); was = v; top = Math.min(top, r.p.y); over = Math.max(over, e.camera.y - (r.p.y - 89), r.p.y - e.camera.y - e.camera.viewportHeight); if (!seen && r.p.y > S98.rest) seen = e.camera.y < S98.rest - 20; }
+    assert.ok(y0 - top > 340 && over <= 0, `${way}, ${W} by ${H}: ${over.toFixed(0)} px of him over the edge of the picture`);
+    // (sideways the view goes up 44 px a step: it gets there and leaves it again bit by bit, up, down and as he lands; the lead, 12-30: from 0 to 20 in one step)
+    if (W > H) assert.ok(jerk <= 10, `${way}, ${right ? 'to the ledge' : 'back down'}: the view goes ${jerk.toFixed(0)} px faster or slower from one step to the next`); assert.ok(seen, 'he comes up to the ledge and has not seen it');
   }
 });
 
