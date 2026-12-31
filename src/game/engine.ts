@@ -6,7 +6,6 @@ import { buzz } from './haptics.ts';
 import { nativeApp } from './appShell.ts';
 import { clearFlag, flagFor, saveFlag, type HeldRun } from './flagResume.ts';
 import { SlowWatch } from './slowTip.ts';
-import { drawW7Chairs } from './w7ChairsArt.ts';
 import { drawW8Decor, type W8DecorSet } from './w8DecorArt.ts';
 import { drawSentrySprite } from './sentrySprite.ts';
 import { lastSheet } from './atlasLoader.ts';
@@ -27,6 +26,7 @@ import { recorder } from './playRecorder.ts';
 import { dotLogId } from './recorderLabels.ts';
 import { liftY, pickFloor } from './lift.ts';
 import { StuckWatch, stuckLine } from './stuckHelper.ts';
+import { ownSaid } from './ownWords.ts'; // (ENG-W6MUD)
 import { cardNow, guideCard, takeGuideShown } from './guideShown.ts';
 import { W5_STEP_HELP, W5_STEP_HELP_KEYS, W5_STEP_HELP_PAD } from './w5Lines.ts';
 import { KICK_NEAR_PX, refinedControls } from './refinedControls.ts';
@@ -176,7 +176,7 @@ const GLOW_AWAKE_AGE = 60;
 import { drawLadder, drawLily, drawLogComing, drawRiverFoam, drawRiverLog, drawRiverTailEnd, TAIL_END, drawReedClump, drawRiverWater, drawSafeRiverOver, safeLogLine, riverWaterOutline, drawW2Cage, drawW2Decor, drawW2Lift, riverArtReady, RIVER_UNDER_BANK, w2Sheet, deepFillFoot, riverPaintFoot } from './riverArt.ts';
 import type { RiverZone } from './river.ts';
 import { rideHidden, ridersOf, stepRiders, type Riders } from './ridePickups.ts';
-import { RIDE } from './ride.ts';
+import { RIDE, railLaunch } from './ride.ts';
 import { FloodClock, floodDeep } from './flood.ts';
 import { driftCycle, driftProgress, driftX, floodLevel, lianasOver, logClock, logKnocks, LOG_DROP, DRIFT_CATCH, onRiver, riverAt, type DriftInfo } from './river.ts';
 import { GLOW_SHOWN, letGoLands, letGoTable, type LetGoTable } from './letGoCue.ts';
@@ -236,7 +236,7 @@ import { SILK } from './w5Pads.ts'; // (ENG-W5E)
 import { newQuiet, stepQuiet, type QuietState } from './quietPlace.ts';
 import { DotRun } from './dotFlightRun.ts';
 import { SlideRun } from './w7SlideRun.ts';
-import { hillsFoot, isOpenRock, LAND_FEET, landUpAt, openRock, setOpenRock } from './openRock.ts'; // (ENG-W6LEAF)
+import { hillsFoot, isOpenRock, LAND_FEET, landUpAt, openRock, setOpenRock, setRockSides } from './openRock.ts'; // (ENG-W6LEAF)
 import { isLean, leanFilter, setLean } from './lean.ts'; // (ENG-LIGHT)
 import { setClearNight } from './clearNight.ts'; // [ENG-W5F]
 import { MeecaPlay, MEECA_REACH, type MeecaControls } from './meecaPlay.ts';
@@ -299,6 +299,7 @@ import { bossDefFor } from './bossDefs.ts';
 import { hitLabel, hitsLeft } from './bossHits.ts';
 import { drawBossOverDark, drawGroundCues } from './bossCues.ts';
 import { prowlerGlow } from './lairProwler.ts';
+import { FAR_FROM, farView } from './farView.ts';
 import { baseScale, bossViewWidth, bossViewX, frameWide as frameWideOf, frameWideEase, GIANT_FRAME, keepInView, nearLimits } from './bossCamera.ts';
 import { fadeShove, gustPush, makePillars, PILLAR, screechShove, type SkyPillar } from './sovereignFight.ts';
 import { CHIME_POSTS, chimeAngle, drawBackCue, drawChimePost, drawScreechCue, setSovereignPillars } from './sovereignArt.ts';
@@ -309,7 +310,7 @@ import { releaseDecorPics } from './envKit.ts';
 import { trunkHides } from './greatTreeArt.ts'; // ENG-W5G
 import { setBackdropHidden, type Hidden } from './backdropOpen.ts';
 import { backdropBox } from './backdrop.ts';
-import { bushHeight, groundGoes, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setGroundSeen, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, hidesFloors, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setGroundSlopes, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
+import { bushHeight, groundGoes, drawBranchArt, drawBushArt, drawEarthWall, earthWallCovers, setGroundSeen, setLianaTops, drawCurtainArt, drawHollowArt, drawProtoScene, hangsInColumns, hidesFloors, drawSeedArt, groundCoverTop, hasKit, releaseGroundChunks, paintedKitEnabled, setDecoTrunks, setDepthView, setGroundPaint, setGroundSlopes, setKitWorld, setOpenWaterBanks, setRockLooks, setGroundLook, setBoughJoins, paintedPlatforms, protoArtReady, type ProtoSceneState , setGroundStacks, riverLid, riverUnderside, drawKitColumn, setClimbFeet, stackViewFloor } from './protoArt.ts';
 import { dressFeet } from './columnDress.ts';
 import { setGrows } from './grows.ts';
 import { drawPorchPosts, porchPosts, type PorchPost } from './porchPosts.ts';
@@ -1108,7 +1109,7 @@ export class GameEngine {
       e.camFocus = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
     },
     frame: (b) => {
-      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.still ? { still: b.still } : {}), ...(b.rate ? { rate: b.rate } : {}), ...(b.near ? { near: b.near } : {}), ...(b.holds ? { holds: b.holds } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
+      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.wide ? { wide: b.wide } : {}), ...(b.still ? { still: b.still } : {}), ...(b.rate ? { rate: b.rate } : {}), ...(b.close ? { close: b.close } : {}), ...(b.far ? { far: true as const } : {}), ...(b.band ? { band: b.band } : {}), ...(b.step ? { step: b.step } : {}), ...(b.low ? { low: true as const } : {}), ...(b.near ? { near: b.near } : {}), ...(b.holds ? { holds: b.holds } : {}) }; // (ENG-W6HERD: `foot`, `rate`)
     },
     clear: () => {
       e.camClear = true;
@@ -1151,6 +1152,7 @@ export class GameEngine {
     savePlace: (x, y, how) => e.savePlace(x, y, how),
     // [/ENG-W5F]
     // (Dot's help when he is lost, lostWatch.ts: struggle help in its own key; at rung 2 she flies toward the place)
+    fist: () => e.input.triggerTouchPunch?.(), // (ENG-W6MUD)
     help: (text, o) => e.guide(text, TIP_SAY_S, { lost: { key: o.key, ...(o.at ? { at: { ...o.at } } : {}), ...(o.now ? { now: true as const } : {}) }, ...(o.about ? { about: [o.about] } : {}) }),
     get card() { return cardNow(); }, // (ENG-W5T)
     helped: (about) => e.callbacks.onGuide?.('', 0, undefined, { closes: about }),
@@ -1197,6 +1199,7 @@ export class GameEngine {
     neighbourAt: (id) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.where(id) ?? null,
     herdGap: (k) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.gapAt(k) ?? null,
     get swings() { return e.swingId; },
+    get upPush() { return e.input.state.up; }, // (ENG-W6MUD)
     get upHeld() { return e.input.state.jumpHeld; }, // (ENG-W5D; `flick` on this branch: 0.10.29 has a flick of its own, with its way)
     get turning() { const q = e.input; return !!e.player.clawSafe || (!!q.branchSide && (!!q.branchTurns?.() || (q.state.punchPressed && !q.state.punchHold))); }, // [ENG-W9FIRE]
     get pressing() { return !!e.input.branchSide && !!e.input.branchPress?.(); }, // [ENG-W9FIRE]
@@ -1917,6 +1920,7 @@ export class GameEngine {
     setGroundLook(this.currentStage.groundLook);
     // (and whether its banks stand in open water: a narrow one is a pillar there, protoArt.ts pillarHold)
     setOpenWaterBanks(!!this.currentStage.openWater?.length || !!this.currentStage.sleepwalk?.ground?.water?.length, this.currentStage.platforms); // (a sleepwalk's pond too: ENG-W6HERD)
+    setRockSides(hangsInColumns(this.platforms)); // (World 9: its columns' picture is fetched only where they are seen)
     // (a level whose hour turns as he goes: what is baked stands in its own place's, hourRow.ts, ENG-LIGHT)
     const hours = this.currentStage.hours, out = this.currentStage.hourOut, own = stageBackdropStem(config.id);
     this.hourSt = this.outSt = null;
@@ -2797,6 +2801,7 @@ export class GameEngine {
     if (p.swim?.open) this.input.inCover = true;
     // (ENG-W7HEAD: and riding, leaning with one thumb, a slide down of the other ducks him)
     for (const q of this.pieces) if (q.ducks?.()) this.input.inCover = true;
+    this.input.tapSlides = this.pieces.some((q) => q.tapSlides?.(this.pieceHost)); // (ENG-W6MUD)
     { const s = this.input.state, on = s.jumpPressed || s.kickPressed, way = (s.kickPressed && s.kickDir) || s.jumpLean || s.jumpSlant || (s.left ? -1 : s.right ? 1 : 0) || p.facing; this.flicked = on && !this.flickWas ? (way < 0 ? -1 : 1) : 0; this.flickWas = on; this.input.readFlicks = this.pieces.some((q) => q.wantsFlicks); this.input.readTugs = this.pieces.some((q) => q.wantsTugs); this.tugged = this.input.tugs !== undefined && this.input.tugs !== this.tugsSeen; this.tugsSeen = this.input.tugs; const f = this.input.flicks; if (f && f.n !== this.flickSeen) { this.flickSeen = f.n; this.pulled = !!f.down; this.flicked = f.down ? 0 : f.way || ((s.left ? -1 : s.right ? 1 : p.facing) < 0 ? -1 : 1); } else this.pulled = false; } // (ENG-W6BASKET)
     for (const q of this.pieces) if (q.stops?.()) this.inputGrace = Math.max(this.inputGrace, 0.05); // (ENG-W7SENTRY)
     // on a trunk, a liana or a rope nothing carries him: what he does when he lets go is his own
@@ -3221,7 +3226,7 @@ export class GameEngine {
     // their own (physics.ts), and a neighbour's swing can come within reach of him; it used to be taken for his own (the first match in
     // the list), which threw him across to its swing
     const own = p.isVineSwinging ? this.vines.find((v) => v.id === p.swingVineId) : undefined;
-    const carried = this.pieces.some((q) => q.carries?.()); // (ENG-W7HEAD)
+    const carried = this.pieces.some((q) => q.carries?.(this.pieceHost)); // (ENG-W7HEAD)
     let vineBest = Infinity;
     const vineSide = this.input.state.left ? -1 : this.input.state.right ? 1 : Math.sign(this.input.state.jumpLean ?? 0) || p.facing;
     for (const v of own ? [own] : this.vines) {
@@ -8902,6 +8907,8 @@ export class GameEngine {
   private readonly guideWants: Box[] = [];
   /** whom he must see through the HUD (StagePiece.mustSee), refilled in place */
   private readonly mustSee: Box[] = [];
+  /** a guardian's face and words, that Dot keeps off (StagePiece.guideFaces), refilled in place */
+  private readonly faces: Box[] = [];
   /** the guide's keep-outs when a shelter joins the wants' (guideView), refilled in place */
   private readonly guideKeep: Box[] = [];
   /** (GuideView.dangers, filled in place) */
@@ -8912,14 +8919,17 @@ export class GameEngine {
   /** a mist's look: where it last aimed the view, and how much it holds it now (eased out as it ends: MIST_LOOK.out) */
   private mistAim: { x: number; y: number } | null = null;
   private mistU = 0;
+  /** a guardian's room stands in its frame from its first picture, across, down and in width: S-1 upright opened on half a screen of rock and glid to its place for a second (ENG-W6MUD, the lead, 12-30) */
+  private get guardOpens(): boolean { return !!this.currentStage.guardian && this.gameTime < 0.3; }
   /** the framed view, eased: wider while a piece asks for a box the usual view cannot hold, back to the usual view when none does */
   private frameWideStep(dt: number) {
     const fb = this.camFrame ?? this.lookFrame, was = this.frameWide;
+    farView.on = was > FAR_FROM && !!this.camFrame?.far; // (ENG-W5H: from so far off the small things are drawn small, farView.ts)
     if (!fb && was === 1) return;
     const upright = this.viewCssH > this.viewCssW;
     // (the USUAL view's size and band: what it shows at wide 1; the view now is `was` times that)
-    const want = fb ? frameWideOf((this.camera.viewportWidth - Math.abs(this.camFree.side)) / was, this.camera.viewportHeight / was, (upright ? HUD_BAND.port : HUD_BAND.land) / this.zoom / was, Math.min(FRAME_FOOT, this.camFree.foot), fb, fb.near && !upright ? nearLimits(this.zoom * was, this.viewCssH) : undefined) : 1; // (ENG-W6HERD: near)
-    this.frameWide = frameWideEase(was, want, dt, fb?.rate);
+    const want = fb ? frameWideOf((this.camera.viewportWidth - Math.abs(this.camFree.side)) / was, this.camera.viewportHeight / was, (fb.band ?? (upright ? HUD_BAND.port : HUD_BAND.land)) / this.zoom / was, Math.min(FRAME_FOOT, this.camFree.foot), fb, fb.near && !upright ? nearLimits(this.zoom * was, this.viewCssH) : undefined) : 1; // (ENG-W6HERD: near)
+    this.frameWide = this.guardOpens && fb ? want : frameWideEase(was, want, dt, fb?.rate);
     if (this.frameWide === was) return;
     // (the view opens about him: where he is on the screen holds as it widens, as the swing's does)
     const p = this.player, sx = p.x - this.camera.x, sy = p.y - this.camera.y;
@@ -8984,7 +8994,7 @@ export class GameEngine {
   private camFree = { foot: AHEAD.heroPad.b as number, side: 0 };
   private camFreeStep(dt: number) {
     const on = this.camClear && !this.currentStage.arena && controlStyle() === 'pad', f = this.camFree;
-    this.camClearK = Math.max(0, Math.min(1, this.camClearK + (on ? dt : -dt) / CLEAR_S));
+    this.camClearK = on && this.guardOpens ? 1 : Math.max(0, Math.min(1, this.camClearK + (on ? dt : -dt) / CLEAR_S));
     const k = this.camClearK * this.camClearK * (3 - 2 * this.camClearK), upright = this.viewCssH > this.viewCssW;
     f.foot = AHEAD.heroPad.b + (upright ? (padClear(this.viewCssH) - AHEAD.heroPad.b) * k : 0);
     f.side = upright || k === 0 ? 0 : ((padSide() === 'left' ? 1 : -1) * k * padAside(this.viewCssH)) / this.zoom;
@@ -9223,7 +9233,7 @@ export class GameEngine {
     if (floorY !== null) this.camera.targetY = Math.min(this.camera.targetY, Math.max(floorY - vh, p.y - vh * STACK_FEET_MAX));
     // his head stays under the HUD along the top, whatever the view wanted (cameraFollow.ts HUD_BAND): measured from the ground he
     // stands on (in the air, the height the camera keeps level with), so a hop does not drag the view up after him
-    const band = (this.viewCssH > this.viewCssW ? HUD_BAND.port : HUD_BAND.land) / this.zoom;
+    const band = (this.camFrame?.band ?? (this.viewCssH > this.viewCssW ? HUD_BAND.port : HUD_BAND.land)) / this.zoom;
     // (in the air: up to a plain jump's rise over that height, the view stays where it is (a hop never drags it); past it (a mushroom's
     // bounce, a double) the height it keeps him under the HUD by comes up at three times his own climb, and is his own height from one and
     // a half jumps' rise up (a bounce tops out higher, about 180): bouncing up beside 1-1's high seed-perch log his hands and the petals
@@ -9276,7 +9286,7 @@ export class GameEngine {
 
     // Smooth damp camera
     // (a room with its own light opens on what its piece shows, there from its first frame: 7-10 began on a dark floor and the giant's chin and glid up for a second, DIRECT-65)
-    const opens = !!this.currentStage.ownLight && !!fb && this.gameTime < 0.3;
+    const opens = (!!this.currentStage.ownLight || this.guardOpens) && !!fb && this.gameTime < 0.3;
     const smoothFactor = opens ? 1 : Math.min(1, dt * RUN.follow);
     const y0 = this.camera.y, x0c = this.camera.x;
     this.camera.x += (this.camera.targetX - this.camera.x) * smoothFactor;
@@ -9300,7 +9310,7 @@ export class GameEngine {
     if (this.camFrame && this.viewCssH > this.viewCssW) this.camFramedX = true;
     if (this.camFramedX) {
       const own = Number.isFinite(this.camHeroXWas) ? p.x - this.camHeroXWas : 0;
-      const held = Math.abs(own) > 60 ? this.camera.x : Math.max(x0c + own - CAM_RISE_STEP, Math.min(x0c + own + CAM_RISE_STEP, this.camera.x));
+      const held = Math.abs(own) > 60 || this.guardOpens ? this.camera.x : Math.max(x0c + own - CAM_RISE_STEP, Math.min(x0c + own + CAM_RISE_STEP, this.camera.x));
       this.camera.x = keepHeroX(held, p.x, vw);
       if (!this.camFrame && Math.abs(this.camera.x - this.camera.targetX) < 1) this.camFramedX = false;
     }
@@ -9310,7 +9320,7 @@ export class GameEngine {
     // (and rising past a plain jump's height, toward the same hold, but never more than CAM_RISE_STEP a frame: the eased view trailed a
     // bounce by 50 px and more, and a hold applied at once moved the view 44-72 px in one frame, a snap (the Critic, INT-1-1); the old
     // worst step was 10.8. It acts only once he is a jump's rise over the height he left, where refY is that height)
-    else if (lift && !this.camFrame?.holds) this.camera.y = Math.max(Math.min(this.camera.y, underHud(refY, band)), y0 - CAM_RISE_STEP);
+    else if (lift && !this.camFrame?.holds) this.camera.y = Math.max(Math.min(this.camera.y, underHud(refY, band)), y0 - (this.camFrame?.step ?? CAM_RISE_STEP));
     // (and back down after it the same way: the eased return from a lifted view stepped 15 px a frame)
     if (lift) this.camLifted = true;
     else if (this.camLifted) {
@@ -9321,10 +9331,10 @@ export class GameEngine {
     // never at his cost: all of him stays in the clear view, so a let-go's fall is followed at once)
     if (fb) this.camFocused = true;
     if (this.camFocused) {
-      const held = opens ? this.camera.y : Math.max(y0 - CAM_RISE_STEP, Math.min(y0 + CAM_RISE_STEP, this.camera.y));
+      const held = opens ? this.camera.y : Math.max(y0 - (this.camFrame?.step ?? CAM_RISE_STEP), Math.min(y0 + (this.camFrame?.step ?? CAM_RISE_STEP), this.camera.y));
       const me = focusHero(p.x, p.y);
-      // (a view that stands still by its own box, sideways too: he has only to be whole in it)
-      this.camera.y = Math.max(me.y1 - vh * AHEAD.heroPad.b, Math.min(me.y0 - (this.camFrame?.still === 'both' ? 0 : band), held));
+      // (a view that stands still by its own box, sideways too: he has only to be whole in it; at its foot too, where the box says `low`)
+      this.camera.y = Math.max(me.y1 - vh * (this.camFrame?.low ? 1 : AHEAD.heroPad.b), Math.min(me.y0 - (this.camFrame?.still === 'both' ? 0 : band), held));
       if (!fb && Math.abs(this.camera.y - this.camera.targetY) < 1) this.camFocused = false;
     }
 
@@ -9886,6 +9896,7 @@ export class GameEngine {
     out.dotOut = !!this.w4?.dotOut() || !!this.w5?.rude?.dotOut() || this.pieces.some((q) => q.dotOut?.()); // (ENG-W5G: or at a ribbon; ENG-W6BASKET: or in a basket with him; ENG-W6LIGHTS: or over his bed)
     out.dotAway = dotOffBy(this.currentStage, p.x);
     out.slide = !!this.slideRun?.sliding;
+    out.ownWords = this.ownWords;
     out.lostWatch = !!this.currentStage.lostPlaces?.length || this.pieces.some((q) => q.helps);
     out.stageId = cfg.id;
     out.travel = this.mode.travel;
@@ -9954,6 +9965,7 @@ export class GameEngine {
     keep.length = 0;
     if (this.pieces.length) piecesGuideWants(this.pieces, keep);
     this.mustSee.length = 0; for (const q of this.pieces) q.mustSee?.(this.mustSee); out.mustSee = this.mustSee;
+    out.stand = undefined; this.faces.length = 0; for (const q of this.pieces) { out.stand ??= q.guideStand?.(); q.guideFaces?.(this.faces); } out.faces = this.faces;
     this.w5?.feast?.guideWants(this.player, keep); // (ENG-W5D: the jellies he is coming down on)
     if (shelter || keep.length) {
       for (const b of wantsOut) keep.push(b);
@@ -10626,6 +10638,8 @@ export class GameEngine {
     // (the one carry rule, ride.ts RIDE.keep: a jump off anything that carries him keeps its sideways speed, so a hop off a drifting log
     // flies on with the log, never dropped dead behind it; still ground carries nothing. Taken once, at the take-off)
     if (p.grounded && this.carryVx) p.vx += this.carryVx * RIDE.keep.x;
+    // (World 5's tray on a rail runs later in the step, so it says itself how fast. It is the way over, not a run-up: what it gives is the least he goes by, never added to his run, or a leap off its front passes the whole ride)
+    else if (p.grounded && this.w5?.railVx) p.vx = railLaunch(p.vx, this.w5.railVx * RIDE.keep.x);
     if (p.grounded) this.lipY = p.y;
     this.lipJumpY = this.lipY;
     p.grounded = false;
@@ -10992,9 +11006,6 @@ export class GameEngine {
       drawLogComing(ctx, ex, d.baseY + LOG_DROP - 10, 1 - (d.width - travelled) / lead, this.gameTime);
     }
     this.drawRivers(ctx, world, true);
-    // 7-3's ring of stone chairs, behind the courtyard's floor (w7ChairsArt.ts)
-    const w7chairs = (this.proto?.gen2 as { w7?: { chairs?: Array<{ x: number; b: number }> } } | undefined)?.w7?.chairs;
-    if (w7chairs) drawW7Chairs(ctx, w7chairs, this.camera.x, this.camera.x + this.camera.viewportWidth);
     // World 8's set dressing, behind the boughs (w8DecorArt.ts: the generator's scenery and decor, the buttress corners at the banks' ends)
     const w8set = (this.proto?.gen2 as { w8?: W8DecorSet } | undefined)?.w8;
     if (w8set) drawW8Decor(ctx, w8set, this.platforms, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
@@ -12332,7 +12343,8 @@ export class GameEngine {
     // one small number per pickup, the combo's bonus inside it (AN-3: no names or words over every flower)
     const comboBonus = !row && this.comboCount > 1 ? this.comboCount * 50 : 0;
     this.runScore += comboBonus;
-    this.addFloatingText(`+${100 + comboBonus}`, x, y - 20, comboBonus ? '#facc15' : pColor);
+    // (over his head, never across his face: picked at his chest it stood there; the lead, 12-29)
+    this.addFloatingText(`+${100 + comboBonus}`, x, Math.abs(x - this.player.x) < 60 ? Math.min(y - 20, this.player.y - 104) : y - 20, comboBonus ? '#facc15' : pColor);
   }
 
   /**
@@ -13582,7 +13594,8 @@ export class GameEngine {
         if (this.stageHint?.text === text) this.clearGuide();
       },
       passTip: (text) => this.callbacks.onGuide?.(text, 0, true),
-      hurt: () => this.damagePlayer(1, undefined, false, 'tea'), // ENG-W5G: hot tea
+      // ENG-W5G: hot tea. (It falls on him from above: caught in the air he does not go up from it, or the knock is a third jump, and a ride is passed without its trolley. ENG-STEPFOOT)
+      hurt: () => { const falls = p.grounded ? null : Math.max(0, p.vy); this.damagePlayer(1, undefined, false, 'tea'); if (falls !== null) p.vy = Math.max(p.vy, falls); /* (on the tray he rides on, or over it, he comes down on the tray) */ if (this.w5?.railVx) p.vx = this.w5.railVx; },
       float: (text, x, y, color, life) => this.addFloatingText(text, x, y, color, life),
       rescue: () => {
         p.crittersRescued++;
@@ -13835,10 +13848,12 @@ export class GameEngine {
   private readonly voices: GuideW5[] = [];
 
   /** a guiding line: kept as the stage hint (one at a time), and handed to the app for Dot to say */
+  private get ownWords(): boolean { return this.pieces.some((q) => q.ownWords); }
   private guide(text: string, seconds: number, o?: GuideOpts) {
     // (Dot is away on this level: only its own lines, by their speakers, and the locked exit's; ENG-W6LIGHTS)
     // (nothing is said over the whole climb: ENG-W6STROKE)
     if (this.stroke && this.stroke.back >= 0) return;
+    if (this.ownWords && !ownSaid(o, text)) return; // (ENG-W6MUD: ownWords.ts)
     if (dotOffBy(this.currentStage, this.player.x) && !o?.lock && !(o?.who && o.who !== 'Dot')) return;
     // (the recorder's `dot` moment is logged when she has shown it, takeShown)
     // (the tips just marked sent are kept on the phone once this line has been shown: tipMemory.ts)

@@ -23,7 +23,7 @@ const at = (r: ClawRoot, n: number): number => { const s = Math.sin((r.x0 * 0.37
 const bend = (r: ClawRoot, t: number): number => Math.sin(t * Math.PI * (1.3 + at(r, 1)) + at(r, 2) * 6) * 3;
 
 const partsOf = new WeakMap<HTMLCanvasElement, readonly InkPart[] | null>();
-type Pic = { cv: HTMLCanvasElement; x: number; y: number; w: number; h: number };
+export type Pic = { cv: HTMLCanvasElement; x: number; y: number; w: number; h: number };
 type P = readonly [number, number];
 /** where a picture drawn round x 0 stands (px of the world) */
 let standsAt: number | null = null;
@@ -211,6 +211,12 @@ function paint(r: ClawRoot): Pic {
       c.lineCap = 'butt';
     }
   }, SHARP, 'mark');
+}
+
+/** the root alone, for a picture that is no stage (How to Play): painted once, then stamped */
+export function drawClawRoot(ctx: CanvasRenderingContext2D, r: ClawRoot, had: { pic?: Pic }): void {
+  if (!had.pic || canvasLost(had.pic.cv, 'clawRoot')) had.pic = paint(r);
+  ctx.drawImage(had.pic.cv, had.pic.x, had.pic.y, had.pic.w, had.pic.h);
 }
 
 /** the tree itself, a step darker than the root he takes: never the lightest wood */

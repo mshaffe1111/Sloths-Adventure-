@@ -12,6 +12,7 @@ import { calm, isStill, newStill, stepStill, type StillSetting } from '../stilln
 import { LIGHT, lightNow, type WaterLight } from '../waterLight.ts';
 import { BACK_MOST, ballOf, brushes, BUG, bumped, comesTo, type Bunch, FLOAT, FIREFLIES_MOMENTS, homeAt, LANTERN, lightNamed, nightNow, NIGHT, SETTLE, standOf, type FirefliesLaid, type Guide, type Lantern, RUSH } from '../fireflies.ts';
 import { drawFlicker, stampBug, warmFireflies } from '../firefliesArt.ts';
+import { flickerSpeaks } from '../wayside.ts'; // (ENG-W6MUD)
 
 export interface BunchNow {
   row: Bunch;
@@ -507,4 +508,10 @@ export class FirefliesPiece implements StagePiece {
   }
 }
 
-export const FIREFLIES_PIECE: PieceKind = { id: 'fireflies', start: (stage, host) => (stage.fireflies?.length ? new FirefliesPiece(stage, host.easy) : null) };
+/** the stage's own rows; or, on one that lays none and has a line of Flicker's, he alone, on the strap (wayside.ts flickerSpeaks; never on a toy, which only borrows a stage's config) */
+const seated = (stage: GeneratedStage): GeneratedStage | null => {
+  if (stage.fireflies?.length) return stage;
+  const { id, worldIndex: w, miniIndex: m } = stage.config;
+  return id === `${w}-${m}` && flickerSpeaks(w, m) ? { ...stage, fireflies: [{ x0: 0, x1: Math.max(...stage.platforms.map((p) => p.x + p.width)) }] } : null;
+};
+export const FIREFLIES_PIECE: PieceKind = { id: 'fireflies', start: (stage, host) => { const s = seated(stage); return s && new FirefliesPiece(s, host.easy); } };

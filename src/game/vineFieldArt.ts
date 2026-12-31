@@ -224,6 +224,8 @@ export function drawPod(ctx: CanvasRenderingContext2D, p: PodColumn, s: PodState
   // (a pod with no vine is a DRIP, World 3's drop on a stage beat (barRows.ts 'drips'): its own painted pictures, dripArt.ts)
   if (p.vine === undefined) return drawDrip(ctx, p, s, t);
   const r = POD_DRAW;
+  // (all it will be is asked for with its first look: the fall, the burst and the fluff came in as they happened, a second after he stood in 1-4)
+  for (const q of [PIECES.podFall, PIECES.burst, PIECES.fluff]) pic(q);
   // (its bottom hangs at the column's top, where the fall starts: podfall.ts rockAt's y is the pod's bottom)
   const hangY = p.top - r * 1.9;
   if (s.phase === 'idle') {

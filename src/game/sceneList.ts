@@ -112,7 +112,7 @@ export function scenePanels(e: SceneEntry, c: SceneContext): StoryPanel[] {
     case 'prologue':
       return INTRO_PANELS;
     case 'ending':
-      return finalePanels(c.finds);
+      return finalePanels(c.finds, c.thornHeart);
     case 'after':
       return endTagPanels(c.finds, c.thornHeart);
     case 'thorn_in':

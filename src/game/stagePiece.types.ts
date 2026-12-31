@@ -122,6 +122,8 @@ export interface PieceHost {
    * time), said on Help and Tips, never on Quiet. `key` is the rung's own (said once); `at` is where she flies to (world px), a little way
    * toward the place. SENT HERE IT IS HELP, whatever the key's name (GuideLine.help). Unset on a host that has no guide (a test's)
    */
+  /** (ENG-W6MUD) his arm goes out, as at a tap of his own (9-9: he knocks) */
+  fist?(): void;
   help?(text: string, o: { key: string; at?: { x: number; y: number }; /** what it is about, by any name: `helped` takes it back */ about?: string; /** before any aside: it does not wait out the time between two lines, and a story card that has been read makes way (a child stuck at the first new thing) */ now?: true }): void;
   /** he has got there: the help about this is done, on the screen or still waiting its turn (late is worse than lost; DIRECT-65). Unset: no guide */
   helped?(about: string): void;
@@ -247,6 +249,8 @@ export interface PieceHost {
   readonly swings?: number;
   /** (ENG-W5D) he flicked up, and his thumb is still there (a jump held) */
   readonly upHeld?: boolean;
+  /** (ENG-W6MUD) his thumb is slid up and held there: up a vine, no hop */
+  readonly upPush?: boolean;
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   /** (ENG-W5T) Dot's card that stands now, or is on its way (guideShown.ts): what says "I'll wait!" is waited for */
@@ -276,11 +280,21 @@ export interface FocusBox {
   holds?: true;
   /** (ENG-W6BASKET) `frame` only: the view may open this wide for it (times the usual), where the plain cap (bossCamera.ts GIANT_FRAME.max) would cut off the place he has to reach */
   wide?: number;
+  /** (ENG-W5H) `frame` only: the view may move IN this far for it (times the usual, under 1): a small place where he would be tiny sideways */
+  close?: number;
+  /** (ENG-W5H) `frame` only: what it shows is far off: once the view is open past farView.ts FAR_FROM, plants and lights are drawn small. The last picture of a level; no piece that is played in it */
+  far?: true;
+  /** (ENG-W5H) `frame` only: the box keeps this far under the screen's top (css px), where the usual band (cameraFollow.ts HUD_BAND) is the corners' and it stands in the middle; his head keeps under it as under the usual one */
+  band?: number;
   /** (ENG-W6HERD) `frame` only, SIDEWAYS: not only wider but nearer, too: the nearest view that holds this box, Pokey 60 px or taller on the glass, and no nearer than the paint is sharp (bossCamera.ts NEAR). `wide` says
    *  nothing then. On an 844 x 390 phone it holds a box up to about 1020 by 265 (nearHolds). Upright as ever */
   near?: true;
   /** (ENG-W6HERD) `frame` only: how fast the view opens and closes for it (1/s; unset: bossCamera.ts GIANT_FRAME's) */
   rate?: number;
+  /** (ENG-STEPFOOT) `frame` only: the view may go this far up or down in one frame for it (px; unset: engine.ts CAM_RISE_STEP), where he himself goes up far faster than a jump */
+  step?: number;
+  /** (ENG-STEPFOOT) `frame` only, with `still` 'both': he may go down to the very foot of the picture, where he is else kept above the clear view's foot (cameraFollow.ts AHEAD.heroPad): a tree bent down there must not push the view after him */
+  low?: true;
 }
 
 /**
@@ -317,6 +331,8 @@ export interface StagePiece {
   readonly layers: readonly PieceLayer[];
   /** (ENG-W7HEAD) he may duck now with one thumb while the other steers (as in cover, or in open water) */
   ducks?(): boolean;
+  /** (ENG-W6MUD) a tap is worth something to him now (he puts down, fits in, knocks): one that slid as it landed counts too (touchGestures.ts slidTap) */
+  tapSlides?(host: PieceHost): boolean;
   /** he ducks now by himself, thumb or none (7-4's first hanging club: so he has seen how) */
   ducksHim?(): boolean;
   /** [ENG-W9FIRE] he stands before a step of this piece's: a tap here is a hop */
@@ -332,7 +348,7 @@ export interface StagePiece {
   /** [ENG-W9FIRE] a pull down is as quick here as a flick up (pullThumb.ts) */
   quickDown?(): boolean;
   /** (ENG-W7HEAD) he rides on it, or is in a hop that ends on it again: no vine he passes is taken */
-  carries?(): boolean;
+  carries?(host?: PieceHost): boolean;
   /** (ENG-W9HEAT) the share (0..1) of his pace this piece leaves him while his feet are on the ground; his jump and his way through the air are his own (pieces/heatPiece.ts) */
   footPace?(): number;
   /** (ENG-W7SENTRY) a short moment of this piece's: his thumb does nothing while it lasts, and he stands (they hold the door for him, and he looks back) */
@@ -417,6 +433,10 @@ export interface StagePiece {
   guideWants?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** the boxes (world px) of whom he must SEE now, wherever they are: the goal's sign, where it hangs over one, goes all but away till it is past (hud/seeThrough.ts; the hearts, the lives and the Menu stay). ENG-W6LIGHTS */
   mustSee?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
+  /** (ENG-W6BASKET) where Dot hovers while her card is up (world px); undefined: beside him, as everywhere */
+  guideStand?(): { x: number; y: number } | undefined;
+  /** (ENG-W6BASKET) whose face, and whose open words, Dot herself keeps off (world px boxes; GuideView.faces) */
+  guideFaces?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** the boxes (world px) of what this piece has LIVE now that may cost him, and its warning (GuideView.dangers): no card is put on one, and one that comes
    *  under a card moves it (rings on the water and what comes up in them, pieces/ringsPiece.ts, ENG-W6A) */
   /**
@@ -468,6 +488,8 @@ export interface StagePiece {
   exitHolds?(): boolean;
   /** the open door does not call him yet ("Touch the door!"): somebody he brings is still on the way; or the piece says it itself (sanctuaryDoor.ts drawDoorCall) */
   exitWaits?(): boolean;
+  /** (ENG-W6MUD) in its level only the level's own words are said: none of the game's general lines (first lessons, the stuck helpers, the goal), whatever part of the code says them. Help and stories go out as ever (ownWords.ts) */
+  readonly ownWords?: true;
   /**
    * its exit moment PLACES him this step (a played ending: 4-7's last lip, pieces/edgeExitPiece.ts), after the engine's own step: true while
    * it does. While any piece carries him no life is lost and no fall sets him back (the engine, carryPieces)

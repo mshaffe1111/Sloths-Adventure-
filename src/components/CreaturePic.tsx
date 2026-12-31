@@ -1,11 +1,11 @@
 import React from 'react';
 import { CREATURE_ART } from '../game/creatureArt.ts';
 
-/** one painted creature, cropped from its sheet to fit the box; a dark silhouette when `locked` */
+/** one painted creature, cropped from its sheet to fit the box, but never pulled larger than its paint (a small one stands small: the lead, 12-30); a dark silhouette when `locked` */
 export const CreaturePic: React.FC<{ id: string; w: number; h: number; locked?: boolean }> = ({ id, w, h, locked }) => {
   const a = CREATURE_ART[id];
   if (!a) return null;
-  const k = Math.min(w / a.frame.w, h / a.frame.h);
+  const k = Math.min(w / a.frame.w, h / a.frame.h, 1);
   return (
     <div
       aria-hidden

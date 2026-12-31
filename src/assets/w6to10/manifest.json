@@ -223,12 +223,8 @@
   "gemini/general-armour-off.webp": 62920,
   "gemini/w10c-set-dressing.json": 726,
   "gemini/w10c-set-dressing.webp": 64336,
-  "gemini/w6a-puzzle.json": 861,
-  "gemini/w6a-puzzle.webp": 56162,
   "gemini/w6b-water-room-take2.json": 738,
   "gemini/w6b-water-room-take2.webp": 46414,
-  "gemini/w7a-puzzle-take2.json": 626,
-  "gemini/w7a-puzzle-take2.webp": 58298,
   "gemini/w8a-puzzle.json": 861,
   "gemini/w8a-puzzle.webp": 43208,
   "gemini/w9a-puzzle.json": 862,
@@ -245,8 +241,6 @@
   "props-made/w6c.webp": 97308,
   "props-made/w6d.json": 1026,
   "props-made/w6d.webp": 102128,
-  "props-made/w7-plates.json": 589,
-  "props-made/w7-plates.webp": 13890,
   "props-made/w7b.json": 1047,
   "props-made/w7b.webp": 82106,
   "props-made/w7c.json": 1044,
@@ -364,50 +358,6 @@
     },
     "pairs": []
    },
-   "w6a-puzzle": {
-    "data": "gemini/w6a-puzzle.json",
-    "sheet": "gemini/w6a-puzzle.webp",
-    "frames": {
-     "lever-up": [
-      179,
-      225
-     ],
-     "lever-down": [
-      179,
-      225
-     ],
-     "plate-up": [
-      281,
-      108
-     ],
-     "plate-down": [
-      281,
-      108
-     ],
-     "door-closed": [
-      256,
-      235
-     ],
-     "door-open": [
-      256,
-      235
-     ]
-    },
-    "pairs": [
-     [
-      "lever-up",
-      "lever-down"
-     ],
-     [
-      "plate-up",
-      "plate-down"
-     ],
-     [
-      "door-closed",
-      "door-open"
-     ]
-    ]
-   },
    "w6b-water-room-take2": {
     "data": "gemini/w6b-water-room-take2.json",
     "sheet": "gemini/w6b-water-room-take2.webp",
@@ -438,38 +388,6 @@
      ]
     },
     "pairs": []
-   },
-   "w7a-puzzle-take2": {
-    "data": "gemini/w7a-puzzle-take2.json",
-    "sheet": "gemini/w7a-puzzle-take2.webp",
-    "frames": {
-     "lever-up": [
-      245,
-      204
-     ],
-     "lever-down": [
-      245,
-      204
-     ],
-     "door-closed": [
-      274,
-      277
-     ],
-     "door-open": [
-      274,
-      277
-     ]
-    },
-    "pairs": [
-     [
-      "lever-up",
-      "lever-down"
-     ],
-     [
-      "door-closed",
-      "door-open"
-     ]
-    ]
    },
    "w8a-puzzle": {
     "data": "gemini/w8a-puzzle.json",
@@ -777,27 +695,6 @@
      ]
     },
     "pairs": []
-   },
-   "w7-plates": {
-    "title": "World 7 pressure plate",
-    "data": "props-made/w7-plates.json",
-    "sheet": "props-made/w7-plates.webp",
-    "frames": {
-     "plate-up": [
-      352,
-      86
-     ],
-     "plate-down": [
-      352,
-      86
-     ]
-    },
-    "pairs": [
-     [
-      "plate-up",
-      "plate-down"
-     ]
-    ]
    },
    "w7b": {
     "title": "World 7 platforms and blocks",

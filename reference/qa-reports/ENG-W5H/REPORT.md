@@ -1,7 +1,7 @@
 # ENG-W5H: the breathing valley (5-8) and the one-screen rooms (5-9)
 
-**State:** built, head `85fb4c2d72cd28392973dbd7435df4511e6ca0d5` on `t-eng-w5h` (base `8b4c8a2d0`, t-eng-w5base). ENG-W5JOIN has it for J5; J3 holds 384cf5b1a.
-**Next step (whoever picks this up):** 1. THE BAR's last line, if it still says running. 2. After J5, look at a step's post over a stack of rooms (5-9's stairwell): it must end on the first floor under it. 3. Play 5-5's two full leaps with the bots (its pots were not in this tree). 4. The difficulty meter's timed steps (dropped for 12-22 by the lead).
+**State:** built, code head `0d04ee2524e60765a12611fd5071048b0265729b` (on ENG-W5T's bf47a6e1a and 05a89b775, merged here); before it 05a89b775 and 676cbf9f6 on `t-eng-w5h` (base `8b4c8a2d0`, t-eng-w5base). ENG-W5JOIN has it for J5; J3 holds 384cf5b1a.
+**Next step (whoever picks this up):** 1. After J5, the one-room and whole-level bars of 5-9 again: at 8f69a9746 most bots turn back for good at room 5's table (Found, not mine). 2. After J5, look at a step's post over a stack of rooms (5-9's stairwell): it must end on the first floor under it. 3. 5-97 kid Normal seed 9: the bot, ENG-BOTS2's to commit (Found, not mine). 4. The difficulty meter's timed steps (dropped for 12-22 by the lead).
 
 ## For the level builder
 
@@ -72,9 +72,27 @@ The waits are worked out at the slow hop only.
 | shipped stages: 8 of 102 (1-2, 2-5, 3-4, 4-2, 4-7, 5-5, 6-3, 8-2), every bot, seed 1 | just before 240988ed9 was committed, against the base | 72 runs, byte for byte the same |
 | drawcheck again after the posts: 5-55, 5-56, 5-58 | 85fb4c2d7 | PASS (logs/drawcheck-posts.txt) |
 | own tests after the posts: w5Moon, w5Rooms | 85fb4c2d7 | 38 of 38 |
-| touched tests, 380 files, one process each | 0a85191f1 | RUNNING at 12:03 PM ET: 367 done, 2 red (sfxGame and zones 7, both red on the base: below) |
+| touched tests, 380 files, one process each | 0a85191f1 | all 380 done: 3388 pass, 3 fail (sfxGame, zones 7, padRide 27: all red on the base, below) |
+| the leap against ENG-W5E's webs, on the join 262b76e18: w5ebar 5-70 to 5-74, seed 1 (5-73: 1-2) | 222501501 | 54 runs, output the same byte for byte as the join without the leap; 1 bad in both (5-73 child Normal seed 1) (logs/leap-and-web.txt) |
+| the join's own bar, seed 1 | 222501501 on 262b76e18 | 9 runs, bad 0 (was 9 bad with 240988ed9) |
+| the leap toys again, seeds 1-12; leap.test, moonRow, w5Moon, w5Rooms; generalitycheck | 222501501 | 540 runs, none rescued; 8 of 8, 8 of 8, 38 of 38; PASS |
+| 5-9 as at 8ffc061e9, seeds 1-3 | 222501501 merged on it | 27 of 27, line for line as before |
+| 5-5 at deed61a4e, every bot, seeds 1-2 | 222501501 merged on it | 18 runs, 1 bad (kid Normal 1: a rescue), the same with 85fb4c2d7. Child and adult with the leap off: 2 of 8 bad; on: 0 of 8 |
+| EVERY World 5 toy bar, seed 1, every bot, both settings | f83e307ea on 173290e33 | 19 parts, bad 0 in every one; 5-52's ribbons were 9 bad of 9 (logs/leap-all-bars.txt) |
+| 5-5 (a6534219a's level file), seeds 1-2; 5-9 (8ffc061e9's), seeds 1-3 | f83e307ea on 173290e33 | 18 of 18 and 27 of 27, no rescue |
+| leap.test, rudeRow, moonRow, w5Rooms; the leap toys seeds 1-3; tsc, generalitycheck | f83e307ea on 173290e33 | all pass; 135 runs, none rescued; PASS |
+| every World 5 toy bar, seeds 1-2; the ribbons, seeds 1-12 | 676cbf9f6 on f80e45f5d | bad 0 in every one (logs/leap-all-bars-2.txt) |
+| the posts in their place's light: stills of the real 5-8, both ways up (pics-posts/) | 05a89b775 on t-direct-58 32f0215b3 | looked at: the posts sit with the moonlit trunks, their tops the lighter; the walk-on steps too, more softly |
+| w5Moon, w5Rooms, lightRow; tsc, generalitycheck; 5-55 and 5-57 seed 1 | 05a89b775 | 98 of 98; PASS; 18 runs bad 0 |
+| drawcheck, the real 5-8 | 05a89b775 on t-direct-58 32f0215b3 | PASS (logs/drawcheck-5-8-posts-in-light.txt) |
+| ENG-W5T's petal sweep on 5-8 (t-direct-58 f7c547520 with it on): he sits, wiggles free, thumb still | 0d04ee252 | 524 sits, none dropped (8 before) |
+| 5-8, every bot, seeds 1-2, the same tree | 0d04ee252 | 18 runs home, 1 rescue (kid Easy 1, the same without it: DIRECT-58's x 13220) |
+| w5Moon, w5Rooms, lightRow, softPop, moonRow; w5h toys seeds 1-2 | 0d04ee252 | all pass; 90 runs bad 0 |
+| every other World 5 toy bar, seeds 3-12 | 676cbf9f6 | bad 0 in every one (logs/leap-bars-seeds-3-12.txt) |
+| 5-97, seeds 1-12 | 676cbf9f6 | 108 runs, 1 bad: kid Normal seed 9, the same with the leap off |
+| fallPrice, rudeRow; leap.test; 5-5 seed 1; 5-9 (8ffc061e9's) seeds 1-2 | 676cbf9f6 | 62 of 62; 8 of 8; 9 of 9; 18 of 18 |
 
-The lock and drawcheck were not run again after 68c87905e: what came after touches no shipped stage's layout (the lock) and only the steps' posts (drawcheck, run again on the three toys that show them). The way out by the top was seen in stills only.
+The touched tests were not run again after 0a85191f1: what came after in the shared tools works only on hand-laid World 5 levels. The lock and drawcheck were not run again after 68c87905e: what came after touches no shipped stage's layout (the lock) and only the steps' posts (drawcheck, run again on the three toys that show them). The way out by the top was seen in stills only.
 Not run here, for the join: the gen2 bot files (columnDressLay, darkBots, lureBots, moonBots, mossLay, pacerLay, rootBots, sporeBots, teachSpoken, worlds/w3Teach32).
 
 Older, on earlier heads, not re-run: crowd cost at CPU x6, just before fa628f0f8: ratio 1.006 upright, 1.108 sideways (limit 1.2); from a miss to moving again 0.10 s; tries at most 17,405 bytes a room.
@@ -88,12 +106,18 @@ Older, on earlier heads, not re-run: crowd cost at CPU x6, just before fa628f0f8
 - `src/audio/sfxGame.test.ts` is red on the base too ("the puzzle event 'roll' has no sound of its own") and green on live main: it came with ENG-W5B's trolley; ENG-W5T has the cure (the lead, 12-22).
 
 - `src/game/zones.test.ts` test 7 ("4-7: its layout declares no zone") is red on the base and green on live main: it came with the World 5 base. Told to the lead and ENG-W5JOIN 12:03 PM ET.
+- `tools/inspect/padRide.test.ts` test 27 (the breath toy, FIX-284) is red on the base too.
+- 5-9 at 8f69a9746 (DIRECT-59): seeds 1-3, 22 of 27 runs never get out of room 5, 3 more get home only after a rescue, 2 are clean. Room 5 is stuck the same at 0dc5f7365, before my leap went in (adult, seed 2). The cloth skill (rudeBot.ts) goes by the shrine's side, not the room's way, so he turns back at the table: DIRECT-59 knew it and ran with a stand-in. ENG-BOTS2's 1-way-on.patch, laid on it by hand, did not cure it.
+- 5-9 room 5: "there is no over", but a plain hop to the left goes over the table, through the 44 px between it and the cupboard (he is 48 tall). `thin: 220` or more closes it (tried 200, 204, 210: open; 220, 240: shut).
+- 5-97, kid Normal seed 9: one rescue, with the leap on or off. THE BOT, not the toy or the engine: ENG-BOTS2's learnWidth (firsttimer.ts) takes one weak tap at a 60 px gap as "60 px needs a double", and the double then flies over the next 120 px shelf. Learning only from gaps of half a single's reach or more cures it (5-97 seeds 1-12 bad 0, botsWideGaps 5 of 5); sent to ENG-BOTS2, not committed here.
 
 ## Learned
+- A skill the bots learn for one level is tried with the other lanes' pieces before it is pushed: my leap flew over ENG-W5E's shut leaf webs, and only the join saw it. Then I cured only the webs and it failed on the ribbons an hour later: cure the whole kind (what may he NOT fly past?), and run every lane's bar.
+- And on more than one seed: seed 1 was clean everywhere, seed 2 was not (5-97: a full leap off a low table over a 60 px gap).
 - Test the thing the player sees, not the call that should cause it. The quiet's first test saw that a "clear" was sent; Dot's queue ignored it for a story card. (To the lead as fixed, then found by me and corrected the same hour.)
 - Look at the bottom of a still, not only at the hero: my posts faded out in mid-air through three sets of stills, and ENG-W5JOIN saw it.
 - Seed 1 is not a bar: 5-59 was clean on seed 1 and had 4 bad runs in seeds 1-12.
 - A bot's route that says "failed" looks like a hard level. Check the trace before the layout.
 
 ## Hours
-Start 9:26 AM ET. This page brought up to date 12:03 PM ET.
+Start 9:26 AM ET. This page brought up to date 2:39 PM ET.

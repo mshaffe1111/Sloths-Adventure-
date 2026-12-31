@@ -24,7 +24,8 @@ test('three hands ask the rule for the way and go it: both doors, all three tool
     let k = 0;
     for (; k < 30 * 90 && !end.won; k++) { const p = h.pad(); r.frame({ left: p.left, right: p.right, up: p.up, down: p.down, punch: p.tap, press: p.press, jump: p.jump }); }
     const T = q.tools.count;
-    assert.ok(T.hops > 5 && T.bounces >= 3 && T.clangs > 0, JSON.stringify(T));
+    // (one flick, one bounce, and he is up: the stick is 9-1's, the lead's ruling of 12-30 after ENG-W5T's play; before that it took three, his thumb left up)
+    assert.ok(T.hops > 5 && T.bounces >= 1 && T.clangs > 0, JSON.stringify(T));
     assert.ok(end.won, `${who} ${seed}: at '${h.last}', ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}; ${JSON.stringify(q.it.count)}`);
   }
 });
@@ -153,7 +154,8 @@ test('THE WHOLE OF IT: three hands, from the porch to the knock; at every board 
     const { r, end, q, v } = whole(), h = hand99(r.e, null, who, seed), hp = r.p.hp; let k = 0, most = 0;
     for (; k < 30 * 240 && !end.won; k++) { const p = h.pad(); r.frame({ left: p.left, right: p.right, up: p.up, down: p.down, punch: p.tap, press: p.press, jump: p.jump }); most = Math.max(most, q.rooms.reduce((n, x) => n + x.it.held.length, 0)); }
     assert.ok(end.won, `${who} ${seed}: at '${h.last}', ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}`);
-    assert.ok(k / 30 > 95 && k / 30 < 190, `${who} ${seed}: ${(k / 30).toFixed(0)} s`);
+    // (the rule of a stage: 2:00 the floor, 4:00 the slow hand's top, the sure and the late one 165 s at most. 95 to 190 s was the gray's of five rooms; the lead, 12-29 10:49 AM)
+    assert.ok(k / 30 >= 120 && k / 30 <= (who === 'child' ? 240 : 165), `${who} ${seed}: ${(k / 30).toFixed(0)} s`);
     assert.equal(most, 2, 'two hands, never three');
     assert.equal(r.p.hp, hp); assert.equal(v.it.guest.is, 'hand'); assert.equal(v.it.count.knocks, 1);
   }
