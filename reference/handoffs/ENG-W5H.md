@@ -1,4 +1,15 @@
-# ENG-W5H: turnover (Wed 12-30, evening)
+# ENG-W5H: turnover (Wed 12-30, night)
+
+**State:** helper for the seven guardians of the shared frame, release 0.10.32. The join is ENG-W6MUD's (t-eng-w6mud), 8ea1227d21 when I last ran on it. My own commits in it: the frame, guardianFair.test.ts, the pace list, Dot's card.
+**Read first:** `reference/qa-reports/ENG-W5H/guardians-film/README.md`: which guardian and round is clean, which has a fault, what nobody has looked at.
+**Next step:** the film of all seven once more on the joined build (tools beside the page: `node given.mjs <tree> <stage> <out>`, `taps.mjs`, `fine.mjs` step by step), and `jumps.ts.txt` as a test in src/game.
+**After the release (the lead):** who taps three times in 5 s where nothing answers hears it ONCE from Dot, "No fists, Pokey. Not with this one.", in the frame, for every guardian without a deed by a tap.
+**Not mine to take:** 578efc0741 (5-10's runner): ENG-W6BASKET's own 61d6c9e958 goes in instead.
+**This branch:** f0f7c66c3f is the frozen 0.10.31 and must stay in its history. Commits called "Carries <hash>" hold no files of their own: take the hash, never them.
+
+---
+
+# Before it (Wed 12-30, evening)
 
 **State:** the one join for 0.10.31 (9-5, 9-6, 9-7, 9-9, the creature book) is frozen: 2346e69546f095562a689fca6599565505df59c7, plan id e8c819510ada of split8.py. 9-5 has the yes of DIRECT-62 and of the lead.
 **Read first:** `reference/qa-reports/ENG-W5H/9-5/REPORT.md`, its top part.

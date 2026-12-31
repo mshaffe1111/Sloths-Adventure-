@@ -1,0 +1,81 @@
+/**
+ * EVERY GUARDIAN IS FAIR (ENG-W5H, for the lead, 12-30): what the old fights' own tests promised (bossFair, bossReach) and nothing held any more. Asked of every level with a guardian of the shared frame
+ * (guardian.ts), in the REAL level, on the real engine with its own camera, upright and sideways:
+ *   1. IN THE PICTURE   what announces a blow, and what one needs to get out of its way, are to be seen;
+ *   2. A LATE HAND      0.23 s late, wins, both settings: every round played, none given;
+ *   3. THE WARNING      0.6 s or more, SEEN, before each single heart, in every round (or the round says that it costs none, and then it never does);
+ *   4. BOTH ENDS        from either end of the room every round can still be won;
+ *   5. NEVER FOR EVER   hands that do not play (he stands, he stands at a wall, he runs to and fro, he only taps): never 20 s without a warning, a strike or a word of Dot's (or Pokey's
+ *                       own, where he is alone); and on Easy the round is given at last. On Normal it waits, and nobody is punished for standing (the lead, 12-30, after two endless rounds a cold reader found).
+ * A level is found by its piece; nobody writes it on a list. But each cast says here (SIGNS) what its sign is, and where: `winds` says only that nothing costs a heart yet, and for some that is nearly always.
+ * A red here is the guardian's to cure, never this file's.   npx tsx --test src/game/guardianFair.test.ts   (FAIR=1-10,3-10: these alone; SAY=1: the numbers)
+ */
+import './headlessDom.ts';
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { setDifficulty } from './difficulty.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { GameEngine } from './engine.ts';
+import { GUARDIANS, type Guardian } from './guardian.ts';
+import { guardianPlay } from './guardianPlay.ts';
+import type { GuardianPiece } from './pieces/guardianPiece.ts';
+import { type Pad, RealPlay } from './realPlay.ts';
+import { THORNBARK_LEVEL } from './secret.ts';
+import type { PieceHost } from './stagePiece.types.ts';
+import { generateAllLevels } from './worldsData.ts';
+
+interface Box { x0: number; x1: number; y0: number; y1: number }
+/** one thing that is announced now: which one, where it is to be seen, and what else one must see to answer it */
+interface Sign { key: string; at: Box; needs?: Box; /** where it will strike, for the hand that runs into it. Unset: the middle of `at` */ hits?: number; /** false: it is on its way from far out, and need not be in the picture yet. What is seen of it counts */ due?: false }
+interface Signs { of(g: Guardian, him: { x: number; y: number }): Sign[]; /** the rounds that cost no heart, whatever he does (0 first) */ costless?: readonly number[] }
+// (what the rounds are made of, as far as it is read here; no import: a base without one of them asks the others all the same)
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type R = any;
+const about = (x: number, y: number, w: number, h: number): Box => ({ x0: x - w, x1: x + w, y0: y - h, y1: y + h });
+const headOf = (g: Guardian): Box => { const m = GUARDIANS[g.row.cast].mouth(g), h = m.head; return h ? { x0: h.x0, x1: h.x1, y0: h.y - 30, y1: h.y + 30 } : about(m.x, m.y + 30, 40, 30); };
+/** 2-10: so far before his middle the wave's crest lifts him most (FERRY.lifts, px) */
+const JAWS = 215;
+const SIGNS: Record<string, Signs> = {
+  // 1-10: his head is up and back
+  knot: { of: (g) => { const v = (g.round as R).view; return v.head === 'rears' ? [{ key: 'rears', at: headOf(g) }] : []; } },
+  // 2-10: the end that will go down, then the slope itself; the breath before the great bite; the wave on its way; his chin before he bows. What one needs: the back he runs up
+  ferryman: { of: (g) => { const f = (g.round as R).f, F = f.row, back = { x0: F.x - 150, x1: F.x + 40, y0: F.y - 40, y1: F.y + 20 }; /* (his chin is up, and he bows) */ if (f.bow) return [{ key: 'bow', at: headOf(g), needs: back }]; /* (the wave comes from far out: it has to be in the picture from 1.5 s before it lifts his jaws, at 130 px a second; of it, its foot, 68 px before its crest) */ if (f.wave !== null) return f.wave < JAWS - 60 ? [] : [{ key: 'wave', at: about(F.x + f.wave - 68, F.water - 10, 20, 12), needs: back, hits: F.x + 60, ...(f.wave > JAWS + 195 ? { due: false as const } : {}) }]; return f.mode === 'tell' || f.mode === 'tip' ? [{ key: 'tip', at: headOf(g), needs: back }] : f.mode === 'gape' || f.mode === 'slam' ? [{ key: 'gape', at: headOf(g), needs: back }] : []; } },
+  // 3-10: he wiggles; and where he comes down. In round three he leaps at the light alone
+  lightCat: { costless: [2], of: (g, him) => { const H = (g.round as R).H; return H.mode === 'wiggles' || H.mode === 'leaps' ? [{ key: 'wiggles', at: about(H.x + H.d * 40, H.R.floor - H.h - 70, 60, 50), hits: H.to, /* (only for whom it can still hit: he runs 300 px in a second) */ ...(Math.abs(H.to - him.x) < 300 ? { needs: about(H.to, H.R.floor - 10, 30, 10) } : {}) }] : []; } },
+  // 4-10: her shadow on the floor, each one its own; and she herself, low, before she skims. With the egg nothing costs a heart
+  eagle: { costless: [2], of: (g) => { const S = (g.rounds[0] as R).S, m = S.mark; if ((S.mode === 'marks' || S.mode === 'turns' || S.mode === 'dives') && m) return [{ key: `mark ${S.dives} ${S.more}`, at: about(m.x, S.R.floor - 8, 40, 8) }]; return S.mode === 'lows' || S.mode === 'waits' || S.mode === 'skims' ? [{ key: 'low', at: about(S.x, S.R.floor - S.h - 20, 60, 30) }] : []; } },
+  // 5-10: every cup on its way. In the last round she sits down with him
+  hostess: { costless: [2], of: (g) => ((g.round as R).cups ?? []).filter((c: R) => !c.p.lost && (c.phase === 'slides' || c.phase === 'teeters' || c.phase === 'falls')).map((c: R) => ({ key: `cup ${c.p.table} ${c.way} ${(c.id ??= ++cups)}`, at: about(c.x, c.y - 20, 18, 18) })) },
+  // 9-10: the lava's brink, always there; a coal that swells; a stone that is red. The last round costs none
+  magmaDrake: { costless: [2], of: (g) => {
+    if (g.i > 1) return []; const W = g.rounds[0] as R, F = W.row.floor, out: Sign[] = [];
+    if (g.i === 0) { out.push({ key: 'lava', at: about(W.row.edge + 30, F + 10, 26, 10) }); if (W.swells > 0) out.push({ key: 'coal', at: about(W.coal.x, F - 20, 20, 20) }); return out; }
+    (g.rounds[1] as R).stones.forEach((q: R, i: number) => { if (q.hot > 0) out.push({ key: `stone ${i}`, at: about(q.x, F, 30, 8) }); }); return out;
+  } },
+  // S-1: the thorns turn red where the arm will come; the light along the floor, and in a pair the second. What one needs then: where his arm comes down
+  thornbark: { of: (g) => { const H = (g.rounds[0] as R).H; if (g.i < 2) { const m = g.i ? H.way : H.it; if (m.mood !== 'red' && m.mood !== 'out') return []; const s = m.sweep(); return [{ key: 'red', at: { x0: s.x1 - 60, x1: s.x1, y0: s.y0, y1: s.y1 } }]; } const l = H.lash, at = about((l.row.from + l.at) / 2, l.row.floor - 20, 50, 20), needs = about(l.at, l.row.floor - 30, 30, 30); return l.mood === 'red' || l.mood === 'out' ? [{ key: 'light', at, needs }] : l.two === 'light' ? [{ key: 'second', at, needs }] : []; } },
+};
+let cups = 0;
+
+const play = (id: string) => (id === THORNBARK_LEVEL.id ? new RealPlay(id, 1, THORNBARK_LEVEL) : new RealPlay(id, 1));
+const ONLY = process.env.FAIR?.split(',');
+const IDS = [...generateAllLevels(), THORNBARK_LEVEL].filter((l) => (l === THORNBARK_LEVEL || DIRECT_LEVELS[l.id]) && (play(l.id).e as R).pieces?.some((k: R) => k.kind === 'guardian')).map((l) => l.id).filter((id) => !ONLY || ONLY.includes(id));
+const VIEWS = { upright: [390, 844], sideways: [844, 390] } as const;
+type View = keyof typeof VIEWS;
+/** the real level at the start of a round, with the game's own camera on a phone held so */
+function real(id: string, round = 0, view: View = 'sideways') {
+  const sim = play(id), e = sim.e as R, q = e.pieces.find((k: R) => k.kind === 'guardian') as GuardianPiece; sim.safe = false; sim.p.invincibleTimer = 0;
+  e.updateCamera = (GameEngine.prototype as R).updateCamera.bind(e); Object.assign(e, { viewCssW: VIEWS[view][0], viewCssH: VIEWS[view][1], introT: 99 }); e.applyZoom();
+  if (round) q.resume(e.pieceHost as PieceHost, [round]);
+  return { sim, q, glass: (on: boolean) => { e.input.touchesDown = on ? 1 : 0; } };
+}
+type Game = ReturnType<typeof real>;
+type Set2 = 'normal' | 'easy';
+/** `fn` on this setting. (setDifficulty: the engine asks the player's choice as it is made. withSetting alone turns the swing's dial, and the level stays on Normal: this test said "both settings" of Normal twice, 12-30) */
+const on = (set: Set2, id: string, fn: () => void) => { setDifficulty(set); try { assert.equal(real(id).q.g.easy, set === 'easy', `${id}: it is not played on ${set}`); fn(); } finally { setDifficulty('normal'); } };
+import { GUARD_HANDS } from './guardianPlay.ts';
+const SEEN: string[] = [];
+const look = (id: string, how: string) => { let was: { x: number; y: number; part: string; i: number } | null = null; return (_s: unknown, q: GuardianPiece) => { const g = q.g, m = GUARDIANS[g.row.cast].mouth(g), h = m.head, x = h ? (h.x0 + h.x1) / 2 : m.x, y = h ? h.y : m.y; if (was && Math.hypot(x - was.x, y - was.y) > 55) SEEN.push(`${id} ${how}: ${was.i + 1} ${was.part} -> ${g.i + 1} ${g.part}: ${(x - was.x).toFixed(0)}, ${(y - was.y).toFixed(0)}`); was = { x, y, part: g.part, i: g.i }; }; };
+for (const id of IDS) test(id, () => { on('normal', id, () => { guardianPlay(id, null as never, 'normal', GUARD_HANDS['knows it'], { on: real(id) as never, most: 300, watch: look(id, 'played') }); });
+  on('easy', id, () => { const G = real(id); const w = look(id, 'given'); for (let k = 0; k < 30 * 320 && G.q.g.part !== 'over'; k++) { G.sim.frame(G.q.g.part === 'walks' || G.q.g.part === 'waits' ? { right: true } : {}); if (G.sim.p.hp < 3) G.sim.p.hp = 5; w(0, G.q); } }); });
+test('said', () => { const n = new Map<string, number>(); for (const s of SEEN) n.set(s, (n.get(s) ?? 0) + 1); for (const [s, k] of n) console.log(`${s}${k > 1 ? ` (${k} times)` : ''}`); });
