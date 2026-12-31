@@ -21,7 +21,7 @@ import { searchYield } from './yield.ts';
 import { asPlayedBreaches, listJudge } from './listRules.ts';
 import { hasSeedList, listVersion, loadSeedList, packPlan, provenList, provenPlan, seedListError, provenSeeds, QUIET_MAX, seedListBreaches, SEED_LIST_MIN, stageParts } from '../../src/game/gen2/seedList.ts';
 import { PROVEN_INDEX } from '../../src/game/gen2/provenIndex.ts';
-import { loadInventory } from '../../src/game/art/inventory.ts';
+import { loadInventory } from '../../src/game/art/catalogFiles.ts';
 import { fillSlots, listFile, variantIndex, writeSeedList, type ProvenCandidate } from './seedlistFile.ts';
 import { firstRunVerdicts } from '../../src/game/gen2/verdicts.ts';
 import type { FirstRunLayout } from '../../src/game/gen2/verdicts.types.ts';

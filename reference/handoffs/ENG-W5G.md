@@ -1,11 +1,10 @@
-# ENG-W5G, turnover note (Mon 12-28)
+# ENG-W5G, turnover note (Wed 12-30)
 
 **Where it stands:** 9-2 is in its real place on this branch, painted, with its words, its note and its own test (`src/game/directLevel92.test.ts`). **Read `reference/qa-reports/ENG-W92/OPEN.md` first.** REL-52 joins it to World 9's one tree (release-0.10.20); my World 9 lines have the shape of theirs (W9_MAP, FIRE_ROWS, OWN).
 
-**Stopped for the night, 12-28 (the lead's word), NOT final.** The game code is that of 38ca086272; after it only the hand (risePilot.mjs) and notes changed.
-- Ended green on it: riseHeat, riseRooms, directLevel92, petals, safeStart, easyMode, handMadePace, artUse, stageBackdrops, dressUse, nextFiles, zones, levels, wayside (3 files), ciTests; tsc; every hand without a page and by finger.
-- NOT run on it: the lock and the draw check (both last passed on 6f9d9c12c4, before the cures of the evening), stageQuality (stopped half way), w8Says, castEngine, helpVoice, mapWord, the rest of the whole list, `--toy w92p`.
-- **First step next time:** `npx tsx tools/engine/lockall.ts --layouts 4` against main 4b212821e6 (all stages but 9-2), then `PERF_BOOT=/tools/engine/riseBoot.ts PERF_SPOT_AT=$(npx tsx tools/engine/riseBoot.ts) DRAWCHECK_SCENARIOS=9-2 node tools/perf/drawcheck.mjs`, then the tests named above, then one final hash to the lead, who passes it on to REL-52.
+**9-2 is final: 78528b7a22 and two commits on it, c413d8ff20 and b93b5bb073** (12-29): the hop loop of floor 23 and the ring in the room of the jaws. Lock 99 of 99, draw check, tsc, its own tests are green; the whole list runs on REL-52's joined tree. After the release: the solid roof beside the cat (y 7135) gives a knock and dust when he butts it, no word (the lead). World 3's w3Tower and w3TowerDark never finished here.
+
+**4-10, WHO'S HIGHER?** is the real 4-10 on this branch since 12-30, painted, on the one guardians' base 20061a4507: read `reference/qa-reports/ENG-W410/OPEN.md`. The lead played it on 12-30 and said yes; after DIRECT-65's cold read six points more (round two's end, what rings blows, the egg twice, words off her back, the chick after it: OPEN.md). Her collar is ART-W6's one iron band (0a5c01db14); `puppet.py` needs scipy since then; after it `npx tsx tools/art/w4-410/small.mts` (the story's pictures, she on her stone) and `tools/art/journal/pack.py`. ENG-W6MUD joins it from ONE commit on the base (its hash: the lead's and ENG-W6MUD's messages of 12-30; it is merged into this branch). On the join: `NOT_DIZZY` in bossArt.ts is {4, 10} here and {3, 10} there, both belong in it.
 
 **Start here**
 - `reference/qa-reports/ENG-W92/LEVEL.md`: the level, the seconds, what I do not trust. `WISHES.md`: for ART-W6 (1, 2, 3 may start; the lamp waits). Pictures in `level/`.

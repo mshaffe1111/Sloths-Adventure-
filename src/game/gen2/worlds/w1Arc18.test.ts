@@ -22,7 +22,7 @@ import { PAGES } from '../../movesJournal.ts';
 import { addFinds } from '../../stageGenerator.ts';
 import { w1Finish } from './w1.ts';
 import { HEARTS_18, LINES_18, MISSION_18, PALMS_18, PALM_APART_18, ROLL_18, TRUNKS_18, STAGE_18, WAY_18, type InvDress } from './w1Arc18.ts';
-import { loadInventory } from '../../art/inventory.ts';
+import { loadInventory } from '../../art/catalogFiles.ts';
 import { invDressSize } from '../../art/invDress.ts';
 import { W1_TIP } from './w1Cast.ts';
 import { rollTeaches, type RollSpec } from '../../rolling.ts';

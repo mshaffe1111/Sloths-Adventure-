@@ -15,7 +15,7 @@ export type CrossPart = keyof typeof AT;
 const CELL = 50, U = 1 / CELL;
 const PARTS = AT as unknown as Record<CrossPart, readonly number[]>;
 let im: HTMLImageElement | null = null, there = false;
-const cuts = new Map<CrossPart, HTMLCanvasElement>(), floors = new Map<object, HTMLCanvasElement>();
+const cuts = new Map<CrossPart, HTMLCanvasElement>(), floors = new Map<object, HTMLCanvasElement>(), lows = new Map<CrossPart, HTMLCanvasElement>();
 type G = CanvasRenderingContext2D;
 /** asked by every draw too: whatever let it go, it comes back. Each part is cut out once: the big sheet is never read in a frame */
 export function loadCross(): boolean {
@@ -24,7 +24,7 @@ export function loadCross(): boolean {
   trackAtlas(img, CROSS_URL, () => {
     for (const n of Object.keys(PARTS) as CrossPart[]) { const p = PARTS[n], c = document.createElement('canvas'); c.width = p[2]; c.height = p[3]; c.getContext('2d')?.drawImage(img, p[0], p[1], p[2], p[3], 0, 0, p[2], p[3]); cuts.set(n, c); }
     there = true;
-  }, () => { im = null; }, () => { im = null; there = false; cuts.clear(); floors.clear(); });
+  }, () => { im = null; }, () => { im = null; there = false; cuts.clear(); floors.clear(); lows.clear(); });
   return there;
 }
 /** part `n` with its (0, 0) at x, y (squares); `flip`: the other way round, about that point; `s`: so much bigger; `a`: so solid */
@@ -85,6 +85,21 @@ export function putHim(g: G, x: number, y: number, left: boolean, hop: boolean, 
 }
 export const footOf = (who: Walker): CrossPart => `foot_${who}`;
 export const legOf = (who: Walker): CrossPart => `leg_${who}`;
+/** the leg of a row that walks right under the chairs: it is gone in the air before their row begins (squares over its middle: whole up to here, gone there), so nothing cuts it and it hides no chair */
+export const LOW = { whole: 0.24, gone: 0.5 } as const;
+export function putLowLeg(g: G, who: Walker, x: number, y: number, flip: boolean, a: number) {
+  const n = legOf(who), p = PARTS[n], src = cuts.get(n); if (!src) return;
+  let c = lows.get(n);
+  if (!c) {
+    c = document.createElement('canvas'); c.width = p[2]; c.height = p[3]; const q = c.getContext('2d'); if (!q) return;
+    q.drawImage(src, 0, 0); q.globalCompositeOperation = 'destination-out';
+    // (once, a line of px at a time)
+    for (let r = 0; r < p[3]; r++) { const up = -(p[5] + (r + 0.5) * (p[7] / p[3])) * U, u = Math.max(0, Math.min(1, (up - LOW.whole) / (LOW.gone - LOW.whole))); if (u > 0) { q.globalAlpha = u * u * (3 - 2 * u); q.fillRect(0, r, p[2], 1); } }
+    lows.set(n, c);
+  }
+  const was = g.globalAlpha, w = p[6] * U, h = p[7] * U; g.globalAlpha = was * a;
+  g.save(); g.translate(x, y); if (flip) g.scale(-1, 1); g.drawImage(c, p[4] * U, p[5] * U, w, h); g.restore(); g.globalAlpha = was;
+}
 /** the slabs of a row, each string of them one raft: its seams, its dark front. The picture is four long: of any other string its first squares and its last */
 export function drawRaft(g: G, q: CrossGame, l: LaneNow, off: number) {
   const c = cuts.get('raft'), p = PARTS.raft; if (!c) return;

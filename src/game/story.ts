@@ -104,6 +104,8 @@ export interface StoryScene {
   /** world id 1..10 whose backdrop to use */
   world: number;
   mood: SceneMood;
+  /** the light of the hour is not laid over it: everybody keeps his own colours, as in his level (the picture behind and the music go by `mood` as ever) */
+  clear?: true;
   actors: SceneActor[];
   /** where the light on the figures comes from, a direction (x, y) out of the picture toward it: upper left (-0.7, -0.7) when unset (or the plate's own) */
   light?: [number, number];

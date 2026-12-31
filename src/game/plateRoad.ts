@@ -9,7 +9,7 @@
  *   Each miss counts as the boulder's own catch does for its HELP: slower beats, then it waits till he has stood, then it sleeps.
  * Pure but for the platforms the engine gave it; run by pieces/flipPiece.ts, laid by direct/lay.ts Beat.flips (a wall's `road` is the way to it).
  */
-import { BOULDER, FLIP, FlipStep, LIZARD, slowed, type BoulderRun, type FlipPlace, type LizardRun } from './flipStep.ts';
+import { BOULDER, FLIP, FlipStep, LIZARD, slowed, WHY, type BoulderRun, type FlipPlace, type LizardRun } from './flipStep.ts';
 import type { Platform } from './types.ts';
 
 export const PLATE = {
@@ -59,6 +59,8 @@ export class PlateRoad {
   missed = 0; netted = NaN; private stood = 0; private waited = 0;
   /** he has been at the road's turn: from then on a life lost begins there (its flag), and the way out stays as it is */
   turned = false;
+  /** the boulder as it came down on him, till he is back: who took his heart is still there to be seen */
+  took: BoulderRun | null = null;
   /** landings, and falls, for the tests */
   landed = 0; fell = 0;
   constructor(readonly row: RoadRow, readonly easy: boolean) { this.steps = this.fresh(); this.lizard = this.sits(); this.starts(); }
@@ -91,7 +93,7 @@ export class PlateRoad {
       const back = new Set([...(this.row.chase?.by ?? []), ...(this.row.net?.plates ?? []), ...(this.row.net?.on ?? [])]); old.forEach((s, k) => { if (!back.has(k)) this.steps[k].red = s.red; });
       this.went = l.takes.length + 1; this.lizard = { phase: 'home', t: 0, x: l.home.x, y: l.home.y, x0: l.home.x, y0: l.home.y };
     }
-    this.netted = NaN; this.on = -1; this.last = null; for (const q of tiles) if (q) q.broken = false; }
+    this.netted = NaN; this.on = -1; this.last = this.took = null; for (const q of tiles) if (q) q.broken = false; }
   /** one step; `standing`: the platform he stands on. True as the lava has him */
   step(dt: number, p: Him, standing: number, tiles: ReadonlyArray<Platform | undefined>, floors: readonly Platform[]): boolean {
     const i = p.grounded ? tiles.findIndex((q) => q && q.id === standing) : -1;
@@ -116,7 +118,7 @@ export class PlateRoad {
       else if (s.heat > 0 && Math.floor((s.heat / this.hold) ** 1.5 * 6) !== Math.floor((was / this.hold) ** 1.5 * 6)) this.says.push('tick');
     });
     this.stepLizard(dt, p);
-    if (this.stepIt(dt, p, tiles)) { this.last = this.row.chase!.home; this.fell++; this.had++; this.says.push('caught'); this.starts(); return true; }
+    if (this.stepIt(dt, p, tiles)) { this.last = this.row.chase!.home; this.fell++; this.had++; this.says.push('caught'); this.took = this.it && { ...this.it, y: this.it.y - WHY.on, look: { x: p.x, y: p.y - 40 } }; this.starts(); return true; }
     // (wherever he goes in, beyond the road's ends too, and though there is ground under the lava: READ-2 leapt off its far end and walked on along the bottom)
     if (p.y < this.row.lava + PLATE.under || !this.last) return false;
     this.fell++; this.says.push('fell');

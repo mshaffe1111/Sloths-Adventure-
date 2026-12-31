@@ -9,6 +9,9 @@ Last proven: 2026-11-01, kaizen-gates (built clipcheck, playerText.test, knownch
 - Member branches that touch game code (Matt, 11-14): tsc, the full unit tests, and the checks for what they touched (their stages' seed
   lists, bots, locks; drawcheck/clipcheck/kbdcheck only if drawing, screens or the survey page changed; buildcheck only if the build path
   or a stage's build changed). Every gate runs once on the integration head before Matt sees anything; CI runs all before main.
+- **Every look at a picture runs at 412x915 AND at 390x844, both at full sharpness (deviceScaleFactor 2 or more), and sideways** (the lead, 2026-12-31).
+  The story stood 15 to 45 px short at the top of 217 pictures at 412x915, a dark band on most big phones, for weeks: at 390x844, or at sharpness 1 or
+  1.5, it is not there. clipcheck walks 412x915 at sharpness 1: it judges the words and the buttons, not the pictures.
 - When a defect escapes (CONTINUOUS-IMPROVEMENT.md): the countermeasure is a new check here (L3), built with "Adding a new check" below.
 
 ## The gates (what each catches, how long, where)
@@ -37,7 +40,13 @@ Last proven: 2026-11-01, kaizen-gates (built clipcheck, playerText.test, knownch
 | 8f | `npx tsx tools/engine/slotcheck.ts [--layouts 16]` | a WALK-UNDER SLOT (ENG-SLOT, levelCheck.ts walkUnderSlots): a solid shelf under WALL_H (50) whose bottom is level with a floor running into its side, nothing holding him (no floor within 60 px past the joint, no wall at his height there): he walks under it and falls (3-7's roof walk, 12 slots). the generator never judges slots (its rolls pass `slots: false`); a FINISHED stage's own test refuses an unlisted one (validateStage's default), and this gate catches a slot in a live roll: it builds every live stage, layouts 1-16, both settings, and FAILS on a NEW slot or a listed one gone (`src/game/walkUnderSlot.known.json`, the live day-one slots, shrink-only; walkUnderSlot.test.ts checks layouts 1-2). A line reads: stage, joint x, the way he walks, the floor, the shelf, its depth, the builds. Fix the level (a shelf 50 deep, a floor under it), never by listing | about 9 min / `slotcheck` CI job |
 | 9 | `node tools/perf/buildcheck.mjs` (`BUILDCHECK_STAGE=1-6,3-1` a few; `BUILDCHECK_SLOW=20` its own proof) | the stage-start build too slow for a phone: every stage with a proven list built as Play does, in the shipped form of the code, Chromium at CPU x4, Normal and Easy, the FIRST build in a fresh browser and the 29 after it; each build counts with its middle time over 5 fresh browsers, over 11 when it lands between 120 and 180 ms; any over 150 ms (2026-12-30: 38-114 ms the first, 1-1 to 3-1). Usual cause: stale kept plans (8a), or the generator no longer compiled as it loads (`tools/perf/compileahead.mjs`; chunkcheck holds that line in the shipped files) | about 3 min here / `rolled` CI job |
 
-In CI (`.github/workflows/deploy.yml`): the test shards and `gates.yml` (artcheck, the build and chunkcheck, knowncheck and clipcheck on one runner; drawcheck on its own runner) run side by side. `publish` needs all of them, so a failing gate blocks the live site.
+**LOOK AT THE SECOND TRY** (12-31): from a level's second start on, its goal stood on a small board made for a number, and 87 of 103 goals in words ran off it, live, for months. Every walk and every player-tester had looked at a FIRST start. Whatever shows only the second time (a retry, a return, a card seen before, a level played again) is a screen of its own: start it twice and look.
+
+**A NEW CHECK IS SEEN TO FAIL FIRST** (12-31): the first look for the strip over the story's paintings asked for "nearly black" and passed 114 looks on a tree that had it 17 times in 20; one kind of it was paler than the painting. Run a new check on the build that HAS the fault before it is trusted. The look that sees it is `tools/perf/storytop.mjs` (20 s; `--all` for all 219 pictures, 6 minutes); the clip check runs it beside its walks.
+
+**clipcheck says `NOT LOOKED AT`** (12-30): a walk broke off or a screen did not open, and what lay there nobody saw. It fails, and says nothing about the known list: never take an entry off it for that. Read `WALKS THAT BROKE OFF` for the reason. `STOPPED FROM OUTSIDE` is a time limit round the command (`timeout 900 node ...`): it needs 500 s on a free machine and 1,333 s at a load of 18, so give it 40 minutes or none. Before, it threw away what the broken walks had found and called every known place "stale".
+
+In CI (`.github/workflows/deploy.yml`): the test shards (twelve, dealt by measured time, the heaviest file first: `tools/engine/testshards.ts`; every file in exactly one, a new one without a time too; new times go into `tools/engine/test.seconds.json` from the `seconds` lines of a run's log; proof: `bash tools/team/shardproof.sh`) and `gates.yml` (artcheck, the build and chunkcheck, knowncheck and clipcheck on one runner; drawcheck in two parts, `--part i/2`, each on its own runner: `tools/perf/drawparts.mjs`) run side by side. `publish` needs all of them, so a failing gate blocks the live site.
 
 ## Reading a breach
 - **clipcheck**: each line is `✗ <kind> <selector> "<text>" (<detail>)`, then where it was seen: `<screen> @ <up|side>/<fresh|old|done>`.
@@ -137,6 +146,12 @@ Every gate in the table, in order. Run the full unit suite in the background (it
     This narrows the runner spread from ~2.9x (raw 175-507) to ~1.5x (scaled 260-387) across the CPU types seen; it is NOT
     machine-independent (AMD EPYC CI runner: ref 43.0 ms, 26% off REF.ms, not adjusted). It prints CPU, reference, raw and scaled, so CI
     collects the pairs for a reference with the builder's memory profile. The bar (scaled p90 500, max 1500) and the planted slowdown are unchanged.
+
+- 2026-12-31 (W8-PITCH-2): **a frame is timed WHOLE, with the browser's own drawing in it.** `performance.now()` round the game's code misses the drawing the browser saves up and does after it, and sometimes does
+  early, inside our code (one `restore` of 50 ms). By that clock 10-10's gold ring cost 61 ms against 15 without it; the whole frame was 92 ms against 90. Two cures were built on it, for nothing. Take a trace
+  (`browser.startTracing`, category `devtools.timeline`), read `ProxyMain::BeginMainFrame`, and compare WITH, WITHOUT and CURED by turns in one play (`reference/qa-reports/after-0.10.32/whole-frame.mjs` and `.py`).
+- 2026-12-31 (W8-PITCH-2): RealPlay's hand cannot be hurt (`safe`) until a test says so: "no heart is lost" passed twice on S-1 and had looked at nothing. Set `safe = false` and `invincibleTimer = 0`, and show in the same test
+  that this hand can lose one.
 
 ## Tried and didn't work
 - Hard-coding unsafe-inset bands and ignoring CSS: headless Chrome's `env(safe-area-inset-*)` is 0, so the game placed things in the bands and every screen "failed". Chrome's CDP `Emulation.setSafeAreaInsetsOverride` (Chromium 153 here) makes `env()` real; use it.

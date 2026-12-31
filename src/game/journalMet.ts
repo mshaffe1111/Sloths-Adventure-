@@ -63,7 +63,7 @@ export const PREDATOR_ALSO_IN: Partial<Record<string, readonly string[]>> = { ea
  * the predators no stage lays and no guardian calls in any more (journalMet.test.ts holds this list to the built stages). Whoever has met one keeps the card; nobody else is shown a card that cannot be opened, and the
  * Naturalist medal does not ask for it
  */
-export const GONE: readonly string[] = [];
+export const GONE: readonly string[] = ['spider']; // (spiders came only in the old fight of 5-10, which went with 0.10.32)
 
 interface Cleared {
   id: string;

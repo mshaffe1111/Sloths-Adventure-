@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PAINTED_NAMES } from './icons/PaintedIcon.tsx';
-import { STAGE_TYPES } from './icons/stageTypes.ts';
+import { STAGE_TYPES, stageWord } from './icons/stageTypes.ts';
 import { DIRECT_LEVELS } from '../game/direct/registry.ts';
 import { generateAllLevels } from '../game/worldsData.ts';
 
@@ -30,7 +30,8 @@ test('World 9 the same: every level laid by hand has its own word, no other has 
 test('every other world says the word of its kind, and the map asks the stage first, in all three places', () => {
   for (const l of levels) if (l.worldIndex !== 8 && l.worldIndex !== 9) assert.equal(l.map, undefined, l.id);
   assert.equal(STAGE_TYPES.sprint.label, 'Sprint');
-  const src = readFileSync(new URL('./WorldMap.tsx', import.meta.url), 'utf8'); assert.equal(src.match(/map\?\.word \?\?/g)?.length, 2); assert.equal(src.match(/map\?\.icon as PaintedName \| undefined\) \?\?/g)?.length, 1); assert.equal(src.match(/stageTypeInfo\([^)]*\)\.label/g)?.length, 1);
+  const src = readFileSync(new URL('./WorldMap.tsx', import.meta.url), 'utf8'); assert.equal(src.match(/stageWord\(/g)?.length, 2); assert.doesNotMatch(src, /\.label\b/); assert.equal(src.match(/map\?\.icon as PaintedName \| undefined\) \?\?/g)?.length, 1);
+  for (const l of levels) assert.equal(stageWord(l), l.map?.word ?? (l.id === '10-10' ? 'Boss' : STAGE_TYPES[l.objectiveType].label), l.id);
 });
 /** the card of the map as it is drawn with `id` picked, every level done in 80 s */
 function card(id: string): string {
@@ -42,5 +43,5 @@ function card(id: string): string {
 test('the card itself: a level without a clock (stagePlan.ts untimed) names no best time, 8-7 among them; one with a clock does; each says its own word', () => {
   const quiet = levels.filter((l) => l.untimed); assert.ok(quiet.some((l) => l.id === '8-7') && quiet.every((l) => l.timeLimit === 0));
   for (const l of quiet) { const c = card(l.id); assert.ok(!/Best/.test(c) && /100 pts/.test(c), `${l.id}: ${c}`); assert.ok(c.includes(l.map!.word), `${l.id}: ${c}`); }
-  for (const id of ['7-1', '7-8', '1-10']) assert.match(card(id), /Best 1:20/, id);
+  for (const id of ['7-1', '7-8', '4-2']) assert.match(card(id), /Best 1:20/, id); // (1-10 stood here, and 4-10 after it: no guardian shows a clock. "All guardians alike: 1-10 loses clock and best time on the map as 2-10, 3-10 and 8-10 do; a best time already saved stays in the save, untouched, only not shown", the lead, 12-30)
 });

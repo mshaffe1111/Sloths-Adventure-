@@ -9,6 +9,7 @@
  * (components/CoachOverlay.tsx).
  */
 import type { ControlStyle } from './controlPrefs.ts';
+import { hopAhead, type HopFloor, type HopWater } from './hopAhead.ts';
 import { markLessonSeen } from './lessons.ts';
 import { ctestEnabled, isCtestStage } from './playRecorder.ts';
 
@@ -18,12 +19,15 @@ export type CoachStep = 'run' | 'jump' | 'nice' | null;
 export const COACH = {
   /** a moment to take in the scene before the first hint */
   startDelay: 1.1,
-  /** px of running that count as having learned to run */
-  runDone: 150,
-  /** show the jump hint this far before the first thing that needs a jump */
-  jumpLead: 300,
+  /** px of running that count as having learned to run (150 till 12-31: in a third of 1-1's layouts the first step stands 500 px from the start, and his next word came after it) */
+  runDone: 60,
+  /** ask for the jump this far before the first thing that needs one: Dot takes a second to fly in with it, and he runs 285 px in that; so it stands there a good second before he does (300 till 12-31: she came as he stood at it) */
+  jumpLead: 580,
   /** if the stage offers nothing to jump for this far, ask for a jump anyway */
   jumpFallback: 900,
+  /** so far on he looks for the first place that needs it (px); and one that only looks like it will do if the true one follows so soon (px) */
+  looks: 4000,
+  soon: 340,
   /** how long the well done stays */
   niceFor: 2.2,
   /** a rise (a ledge to hop up onto) counts as something to jump for when it is this tall … */
@@ -115,6 +119,15 @@ export function firstJumpSpot(plats: readonly CoachPlatform[], startX: number, g
     if (best !== null && p.x > best + 400) break;
   }
   return best;
+}
+
+/**
+ * The coach's place: the first one that looks like a jump, if the way on needs the hop there or soon after it (a dip he walks down into and has to hop out of); else the first that does need it. He said "jump" at a rise
+ * she simply walks up, 400 to 900 px before the first true one, on 5 of 1-1's 161 layouts on Normal and 6 on Easy (the lead, 12-31: the first thing a new child is told is true where it stands).
+ */
+export function coachSpot(plats: readonly (CoachPlatform & HopFloor)[], waters: readonly HopWater[] | undefined, startX: number, groundY: number): number | null {
+  const looks = firstJumpSpot(plats, startX, groundY), needs = hopAhead(plats, waters, startX, groundY, COACH.looks);
+  return needs === undefined || (looks !== null && needs - looks <= COACH.soon && looks <= needs + COACH.gapMin) ? looks : needs;
 }
 
 export class TouchCoach {

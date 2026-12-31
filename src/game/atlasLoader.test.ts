@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { trackAtlas, enterWorld, releaseWorldArt, heldSheets, pendingSheets, putOff, stopLoad, whenSheetsReady } from './atlasLoader.ts';
+import { trackAtlas, enterWorld, releaseWorldArt, heldSheets, pendingSheets, putOff, sheetReady, stopLoad, unwarmedSheets, whenSheetsReady } from './atlasLoader.ts';
 
 /** just enough of an <img> for trackAtlas: it sets the handlers and the src */
 const fakeImage = () => ({ onload: null as null | (() => void), onerror: null as null | (() => void), src: '' }) as unknown as HTMLImageElement;
@@ -44,6 +44,20 @@ test('a picture nobody wants any more stops coming, is waited for no longer, and
   const isIn = Object.assign(fakeImage(), { complete: true, src: 'x.webp' });
   stopLoad(isIn); stopLoad(null);
   assert.equal((isIn as unknown as { src: string }).src, 'x.webp');
+});
+
+test('a story that closes: its cast stays as files, for the next story, and no later level draws it to warm it; one asked for again is a new sheet (ENG-W6LEAF)', async () => {
+  releaseWorldArt();
+  const cast = Object.assign(fakeImage(), { complete: true, src: '' }), calls: string[] = [];
+  trackAtlas(cast, 'cast.webp', () => { calls.push('ready'); }, () => { calls.push('fail'); }); cast.onload!.call(cast, {} as Event);
+  assert.deepEqual(calls, ['ready']); assert.ok(unwarmedSheets().includes('cast.webp'));
+  stopLoad(cast); assert.ok(!unwarmedSheets().includes('cast.webp'), 'the next level would draw it once: unpacked for nothing'); assert.ok(sheetReady('cast.webp'), 'the file stays: on a poor line Pokey was missing from the next scene for 6 s without it');
+  // still being unpacked when the story closes: whoever waited goes on, and its module is not told afterwards that it is there
+  let unpacked = () => {}; const slow = Object.assign(fakeImage(), { complete: true, decode: () => new Promise<void>((r) => { unpacked = r; }) }), late: string[] = [];
+  trackAtlas(slow, 'cast.webp', () => { late.push('ready'); }, () => { late.push('fail'); }); slow.onload!.call(slow, {} as Event); stopLoad(slow); const waited = whenSheetsReady(['cast.webp'], 5000); unpacked(); assert.equal(await waited, 1);
+  assert.equal(late.length, 0); assert.ok(!unwarmedSheets().includes('cast.webp'));
+  // asked for again (a level that draws it itself, or the next story): new, told, and warmed as any other
+  const next = Object.assign(fakeImage(), { complete: true }); trackAtlas(next, 'cast.webp', () => { late.push('the next one'); }, () => {}); next.onload!.call(next, {} as Event); assert.deepEqual(late, ['the next one']); assert.ok(unwarmedSheets().includes('cast.webp')); stopLoad(next);
 });
 
 test('PUT OFF: a sheet still on its way that a level can do without stops, nobody waits for it, and its module asks again at its next draw; one that is in, or is wanted, stays', () => {

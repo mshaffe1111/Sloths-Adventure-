@@ -147,3 +147,5 @@ export interface Pad {
 
 /** the pad now: whether it holds him, and its tell */
 export const padNow = (pad: PadState, b: Beat): BrickNow => brickNow('gone', beatAt(b, pad.stood - b.offset));
+/** ... and off a ride that is itself the way over (World 5's tray on a rail): his own speed along it or the ride's, whichever is more, never both; running against it, less by it */
+export const railLaunch = (own: number, ride: number): number => { if (!ride) return own; const d = Math.sign(ride), along = own * d; return along < 0 ? own + ride : d * Math.max(along, Math.abs(ride)); };

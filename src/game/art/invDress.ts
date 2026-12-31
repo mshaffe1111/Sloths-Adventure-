@@ -17,7 +17,7 @@
  */
 import { trackAtlas } from '../atlasLoader.ts';
 import { drawSheet } from '../sheetBake.ts';
-import { loadInventory, usable, type ArtRow, type Inventory } from './inventory.ts';
+import { Inventory, usable, type ArtRow, type InventoryFile } from './inventory.ts';
 import { invDressFolders, invDressUrl } from './invDressArt.ts';
 
 /** one inventory piece set in a stage as dressing (world data: proto.invDress, written by a stage's finish) */
@@ -117,8 +117,24 @@ function resolve(id: string, inv: Inventory, world: number): void {
 }
 
 /**
+ * The art lists the game takes along: only those of a world whose levels lay dressing from the catalog (catalogFiles.test.ts builds every
+ * level and fails, by name, on one that lays a piece from a list that is not here). Each is its own file, opened by that level alone.
+ */
+export const DRESS_LISTS: Readonly<Record<number, () => Promise<{ default: unknown }>>> = { 1: () => import('./inventory/w1.json') };
+const opened = new Map<number, Promise<Inventory>>();
+function dressList(world: number): Promise<Inventory> {
+  let p = opened.get(world);
+  if (!p) {
+    const open = DRESS_LISTS[world];
+    if (!open) return Promise.reject(new Error(`the game takes no art list of World ${world} along (DRESS_LISTS)`));
+    opened.set(world, p = open().then((m) => new Inventory((m.default ?? m) as InventoryFile)));
+  }
+  return p;
+}
+
+/**
  * The stage's rows resolved against its world's inventory, each picture asked for (stageReady.ts calls it before the first frame, so
- * the pictures load under the title card). Never throws: a world with no inventory file draws no dressing.
+ * the pictures load under the title card). Never throws: a world whose list the game does not take along draws no dressing.
  */
 export async function readyInvDress(rows: readonly InvDress[] | undefined, world: number): Promise<void> {
   if (!rows?.length) return;
@@ -129,7 +145,7 @@ export async function readyInvDress(rows: readonly InvDress[] | undefined, world
   if (!want.length) return;
   for (const id of want) pieces.set(id, 'asking');
   try {
-    const inv = await loadInventory(world);
+    const inv = await dressList(world);
     for (const id of want) if (pieces.get(id) === 'asking') resolve(id, inv, world);
   } catch {
     for (const id of want) if (pieces.get(id) === 'asking') pieces.delete(id);

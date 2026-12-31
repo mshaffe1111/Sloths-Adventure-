@@ -22,10 +22,9 @@ import { drawLivePosts } from './livePostArt.ts';
 import { drawHurtBeds } from './hurtBeds.ts';
 import { drawHollowLog } from './w1NewArt.ts';
 import { drawCutArt } from './w1CutArt.ts';
-import { drawCrumbleTile } from './crumbleArt.ts';
 import { SHOWS_BREAK, breaks, drawCrumbs, dryBough } from './dryBough.ts';
 import { shakeOffset as breakShake } from './spanArt.ts';
-import { drawW7SwingLiana, drawW7TempleWall, groundUnder, HIGH_LEDGE, highLedge, meetsHigher, standLine } from './w7TempleArt.ts';
+import { drawW7TempleWall, groundUnder, HIGH_LEDGE, highLedge, meetsHigher, standLine } from './w7TempleArt.ts';
 import { drawW7Face } from './w7FaceArt.ts';
 import { drawW810Face } from './w810FaceArt.ts';
 import { shakeOffset } from './spanArt.ts';
@@ -36,6 +35,7 @@ import { sheetEpoch, trackAtlas } from './atlasLoader.ts';
 import { sheetAddress, skinOn } from './sheetSkin.ts';
 import { PROTO_FRAMES, type ProtoFrame } from './protoAtlasData.ts';
 import { KIT_FRAMES } from './kitAtlasData.ts';
+import { leansOnFirst, SWING_LIANA_FROM_W1 } from './firstKit.ts'; // (ENG-W6LEAF)
 import { frameFoot } from './art/inventory.ts';
 import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
@@ -48,8 +48,6 @@ import { isLean } from './lean.ts'; // (ENG-LIGHT)
 import { standOff } from './restView.ts'; // (ENG-LIGHT)
 import { unwalled } from './courtWall.ts';
 import { css, hourAtPlace, hourId, hourNear, layHour, skyHour, skyHourKey, type SkyHour } from './skyHours.ts'; // (ENG-W6A)
-import { drawW8Fungus } from './w8FungusArt.ts';
-import { drawRoostBough } from './batArt.ts';
 import { ceilingsFor, ceilingsOver, ceilingsOverSpan, clipAbove, clipAboveLines, drawUnderside, underCeiling, underReach, viewFloor, type Ceiling, type StackZone, type UpperWater } from './groundStack.ts';
 import { riverPaintFoot } from './riverArt.ts';
 
@@ -370,7 +368,7 @@ export const boughLook = () => groundLook === 'bough';
  *  with soil beside the bark, the lead's (j): one material), never a piece with its own look or its own rule */
 export function boughPiece(p: Platform): boolean {
   return p.type === 'solid' && !p.chase && !p.push && !p.art && !p.hollow && !p.lily && !p.drift && !p.lift && !p.ride && p.height >= 40
-    && p.crumbleAfter === undefined && p.creak === undefined && p.regrowAt === undefined && p.pillar === undefined && p.style !== 'log' && p.style !== 'branch';
+    && p.crumbleAfter === undefined && p.creak === undefined && p.regrowAt === undefined && p.style !== 'log' && p.style !== 'branch';
 }
 /** the sheet at its own size: `rows` variants stacked, each `w` x `h`, any one following any other (they share one join, cut.py); the
  *  walkable moss line (`top`, px down a row) and the bark's thickness under it at the joins (`body`; each swells a little between them) */
@@ -650,15 +648,22 @@ export function drawChaseBroken(ctx: CanvasRenderingContext2D, right: boolean, x
   return true;
 }
 
-/** start loading the kit sheets a stage in world `w` draws (World 1's, and the world's own), before the stage starts */
+/** start loading the kit sheets a stage in world `w` draws (the world's own, and World 1's where it leans on it: firstKit.ts), before the stage starts */
 export function warmKit(w: number) {
-  load(1);
+  if (leansOnFirst(w)) load(1);
   if (w !== 1 && hasKit(w)) load(w);
 }
 export function protoArtReady() {
-  load(1);
+  const first = leansOnFirst(kitWorld);
+  if (first) load(1);
   if (kitWorld !== 1) load(kitWorld);
-  return ready.has(1) && (kitWorld === 1 || ready.has(kitWorld));
+  return (!first || ready.has(1)) && (kitWorld === 1 || ready.has(kitWorld));
+}
+/** World 1's sheet, for one of the few pictures only it has (firstKit.ts); asked for by who draws one, and by the level that holds one before it opens */
+export const warmFirstKit = (): void => load(1);
+export function firstKitReady(): boolean {
+  load(1);
+  return ready.has(1);
 }
 
 type Name = keyof typeof PROTO_FRAMES;
@@ -764,8 +769,6 @@ let lianaTops = true;
 export function setLianaTops(on: boolean) {
   lianaTops = on;
 }
-/** worlds whose own painted liana is not a single hanging vine to swing on (see drawSwingLianaArt) */
-const SWING_LIANA_FROM_W1 = new Set([2, 9]);
 /**
  * A painted liana that ends in a LOOP hangs with a LOOSE END instead (the lead, 12-23: no rope or liana in a children's game ends in a loop; ENG-W6STROKE):
  * its head (down to `head`, a share of the painting's height), one half turn of its two strands (`turn` tall) laid `n` times, the last `end` of them drawn
@@ -819,11 +822,10 @@ const LIANA_THICK = 15;
  */
 export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number; topY: number; bottomY: number; id: number }, ang: number): boolean {
   if (!protoArtReady()) return false;
-  // (World 7: a stone lintel with its own knotted liana, not the leafy clump: w7TempleArt.ts)
-  if (kitWorld === 7 && drawW7SwingLiana(ctx, v, ang)) return true;
   // World 2's painted rope (a coil at the top and a loop at the bottom) read as a noose, and World 9's is a swing seat on two ropes:
   // those worlds swing on World 1's jungle liana instead
   const borrow = SWING_LIANA_FROM_W1.has(kitWorld);
+  if (borrow && !firstKitReady()) return false;
   const at = borrow ? { img: imgs.get(1)!, f: PROTO_FRAMES.liana } : frameOf('liana');
   const own = !borrow && kitWorld !== 1 && !!KIT_FRAMES[kitWorld]?.liana && at.img === imgs.get(kitWorld);
   const fit = (own ? LIANA_FIT[kitWorld] : LIANA_FIT[1]) ?? LIANA_DEFAULT;
@@ -880,7 +882,7 @@ const CLIMB_LEAVES: ReadonlyArray<readonly [string, number, number, number, numb
 
 /** the hollow log, with a puff of dust while it is moving */
 export function drawLogArt(ctx: CanvasRenderingContext2D, p: Platform, moving: boolean): boolean {
-  if (!protoArtReady()) return false;
+  if (!protoArtReady() || !firstKitReady()) return false;
   // the painted log sits a little proud of its box: the moss and the twig stick up above the top
   const f = frameOf('log').f;
   const w = p.width * 1.08;
@@ -957,7 +959,7 @@ export function drawSeedArt(ctx: CanvasRenderingContext2D, c: Collectible, t: nu
   //  the warm glow under it is the golden seed's own)
   const own = stageLooks(world, mini).find;
   if (own && !pickupReady(own)) return false;
-  if (!own && !protoArtReady()) return false;
+  if (!own && (!protoArtReady() || !firstKitReady())) return false;
   const bob = Math.sin(t * 2.2 + c.bobPhase) * 4;
   if (own) {
     ctx.save();
@@ -993,7 +995,7 @@ export function drawSeedArt(ctx: CanvasRenderingContext2D, c: Collectible, t: nu
 
 /** the leaf curtain over the nook: thick, then parted as Pokey comes close (a crossfade) */
 export function drawCurtainArt(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, near: number): boolean {
-  if (!protoArtReady()) return false;
+  if (!protoArtReady() || !firstKitReady()) return false;
   ctx.save();
   ctx.globalAlpha = 1 - near;
   blit(ctx, 'curtain', x, y, w, h);
@@ -1452,6 +1454,8 @@ export function warmEnds(platforms: readonly Platform[]) {
   }
 }
 
+/** does one of the stage's rocks hang so that its side is seen in columns (openRock.ts hangSide)? Asked once, as a stage starts */
+export const hangsInColumns = (platforms: readonly Platform[]): boolean => { if (!openRock()) return false; const B = groundBanks(platforms); return B.some((p) => { if (p.height < HANGS) return false; const how = bankOpen(p, B); return !!how && !!soilOutline(kitWorld, p, how.open, p.y + p.height + 2000).sides; }); };
 /**
  * The outline drawBankArt cuts a bank's soil to, as one closed path (its top under the lip, each side, its bottom), and the soil's x range.
  * The soil runs down to `viewBottom` (out of sight), or, with `open.underside`, stops at the bank's own bottom: there the sides stop where
@@ -3530,7 +3534,6 @@ export function drawProtoScene(
   const tops = vines.filter((v) => v.vineType === 'tree_climb' && !v.rope && !v.pair && !v.field);
   for (const p of platforms) {
     if (!vis(p) || !perchable(p) || p.planks || p.hung === 'board') continue; // (a plank walk and a hung board are their piece's to draw: pieces/plankPiece.ts)
-    // (World 8's fungus steps and knot perches: the painted brackets, w8FungusArt.ts)
     // (World 3's glowing grotto caps on the shelf hops, their stalks grown down to whatever is under them: w3CapsArt.ts)
     if (p.style === 'fungus_shelf' && kitWorld === 3) {
       const sx = capBox(p).stalkX;
@@ -3538,8 +3541,6 @@ export function drawProtoScene(
       for (const q of platforms) if (q !== p && !q.broken && q.y > p.y + 20 && q.x <= sx && q.x + q.width >= sx && (floor === undefined || q.y < floor)) floor = q.y;
       if (drawW3Cap(ctx, p, floor)) continue;
     }
-    if (p.style === 'fungus_shelf' && drawW8Fungus(ctx, p)) continue;
-    if (p.style === 'roost_branch' && drawRoostBough(ctx, p)) continue;
     // (a creaky limb at a trunk's top keeps its own notched look: drawn as a perch it read as a sound branch, gen2/creak.ts; perchOver)
     const trunk = tops.find((v) => perchOver(v, p));
     // (World 5's climb is its own great trunk with a liana all the way up: the borrowed perch laid its pole's body over the top half, a pale patch with
@@ -3547,11 +3548,6 @@ export function drawProtoScene(
     if (trunk && kitWorld !== 5) {
       drawPerchArt(ctx, trunk.x, p.y, p.x + p.width, p.x, p, trunk.bottomY ?? trunk.topY + 300);
       continue;
-    }
-    // (World 7's crumbling tiles: Matt's painted crumble frames, crumbleArt.ts; their falling pieces are zoneArt's drawCrumbleTiles)
-    if (p.crumbleAfter !== undefined && !p.broken) {
-      const [dx, dy] = shakeOffset(p, t);
-      if (drawCrumbleTile(ctx, p, t, dx, dy)) continue;
     }
     if (p.type === 'fragile') {
       if (p.broken) {

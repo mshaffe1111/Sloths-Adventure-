@@ -25,7 +25,8 @@ export function ciTestArgs(root = ROOT): string[] {
   const out: string[] = [];
   for (const f of readdirSync(dir).filter((n) => /\.ya?ml$/.test(n))) {
     for (const line of readFileSync(path.join(dir, f), 'utf8').split('\n')) {
-      const m = /tsx --test\s+(.*)$/.exec(line.replace(/\s+#.*$/, ''));
+      // (REL-52 12-30: or a part of them, dealt by time: tools/engine/testshards.ts --run i/n <files>)
+      const m = /tsx (?:--test|tools\/engine\/testshards\.ts --run \$\{\{ matrix\.shard \}\}\/\d+)\s+(.*)$/.exec(line.replace(/\s+#.*$/, ''));
       if (m) out.push(...m[1].split(/\s+/).filter((a) => a && !a.startsWith('-') && !a.includes('=')));
     }
   }

@@ -28,7 +28,7 @@ import { PIECE_KINDS } from './pieces/index.ts';
 import { FROG_FIXTURE_ID, FROG_TOY, frogToyLayout, threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { generateStage } from './stageGenerator.ts';
 import { generateAllLevels } from './worldsData.ts';
-import { loadInventory } from './art/inventory.ts';
+import { loadInventory } from './art/catalogFiles.ts';
 import { firstTimer, FT_ADULT, FT_KID } from '../../tools/inspect/firsttimer.ts';
 
 const DT = 1 / 30;

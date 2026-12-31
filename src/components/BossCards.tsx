@@ -14,6 +14,7 @@ import { readStageResult } from '../game/stageBest.ts';
 import { realStageIds } from '../game/worldsData.ts';
 import { useBack } from './nav/useBack.ts';
 import { fetchTitle } from './title/TitleScene.tsx';
+import { stageTitle } from '../game/extraStages.ts';
 
 /** keyboard shortcut hints only make sense when there is a keyboard (not on a touch-only phone) */
 const COARSE = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
@@ -23,16 +24,15 @@ const COARSE = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer:
  * guide, not a narrator). Key: the world, 11 for Thornbark.
  */
 export const BOSS_DOT_LINE: Record<number, string> = {
-  1: 'When the floor flashes, get off it!',
-  2: 'He rolls hard. Hit him while he is dizzy.',
-  3: 'He fades away. Turn and find him!',
-  4: 'Stay close to the rocks, Pokey.',
-  5: 'Jump the venom, then hit what glows.',
+  1: 'He follows you everywhere. Everywhere!',
+  2: 'Get on his back, Pokey! Mind his mouth!',
+  3: 'What does he keep looking at, Pokey?', // (ENG-W6HERD, 12-30)
+  4: 'Her own wind can lift you, Pokey.',
+  5: 'Is that her best china, Pokey?', // (ENG-W89, 12-30)
   6: 'Low sweep, jump. High swipe, duck.',
   8: 'Shut your eyes when I say, Pokey.', // (the lead, 12-26)
-  9: 'Fire comes at chest height. Duck or jump!',
   10: 'The last giant. Hit whatever glows!',
-  11: 'He copies you. Wait for the red glow.',
+  11: 'His eyes go red? Back to the old roots.',
 };
 
 /**
@@ -42,7 +42,7 @@ export const BOSS_DOT_LINE: Record<number, string> = {
 export const BOSS_POKEY_LINE: Record<number, string> = {
   6: 'Low sweep, I jump. High swipe, I duck.',
   10: 'My last giant. Hit whatever glows!',
-  11: 'He copies me. Wait for the red glow.',
+  11: 'His eyes go red? Back to the old roots.',
 };
 
 /** who speaks on a guardian's card, and the line: Dot where she is with Pokey, Pokey himself where she is not (UI-16) */
@@ -93,7 +93,7 @@ export const BossIntroCard: React.FC<{ levelConfig: LevelConfig; onGo: () => voi
         </div>
         <div className="clr-main">
           <div className="clr-stage">
-            {levelConfig.secret ? 'Secret stage' : `Stage ${levelConfig.id}`}
+            {levelConfig.secret ? 'Secret stage' : stageTitle(levelConfig.id)}
           </div>
           <h3 className="boss-card-name">{levelConfig.name}</h3>
           <div className="boss-card-dot">

@@ -195,8 +195,8 @@ export function monarchThree(h: RoundHand, setting: 'normal' | 'easy' = 'normal'
 
 /** THE WHOLE LEVEL, her three rounds one after the other in their own place, from its start till it is won (tools/inspect/wayHands.ts asks how long it takes and whether he ever stands about): the hands above, each in the round he is
  *  in. The quick one knows the fight; the ordinary one is 0.3 s late, gives or takes, and begins its hops up to 25 px off. */
-export function monarchLevel(setting: 'normal' | 'easy', w: 'quick' | 'typical', seed = 1) {
-  const sim = monarchToy(setting).sim, N = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'monarch') as unknown as MonarchNights, E = sim.e as unknown as { exitOn: boolean; fightWon?: boolean; input: { touchesDown: number; thumbsDown?: () => number } }, round = (): number => N.round;
+export function monarchLevel(setting: 'normal' | 'easy', w: 'quick' | 'typical', seed = 1, /** the level, begun already (the draw check's page) */ own?: RealPlay) {
+  const sim = own ?? monarchToy(setting).sim, N = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'monarch') as unknown as MonarchNights, E = sim.e as unknown as { exitOn: boolean; fightWon?: boolean; input: { touchesDown: number; thumbsDown?: () => number } }, round = (): number => N.round;
   // (played by the real touch, a thumb that only lies there is told by its count: which fingers are at rest is read off the phone's own clock, restingFinger.ts, and none is under this one)
   if (E.input.thumbsDown) E.input.thumbsDown = () => E.input.touchesDown;
   if (round() !== 0) throw new Error('the whole level, not a round of it');

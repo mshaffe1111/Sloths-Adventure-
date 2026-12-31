@@ -8,8 +8,6 @@ import { figure, finishBy, keptOf, layNoting, layWith, listen, listsLaid, reachF
 import { listStamped, listVersion, loadSeedList, plantGenStamp, provenList } from './seedList.ts';
 import { setLayoutVariant } from '../stageGenerator.ts';
 import { playStage } from '../playStage.ts';
-import { GEN2_STAGES } from './game.ts';
-import { PROVEN_INDEX } from './provenIndex.ts';
 import { generateAllLevels } from '../worldsData.ts';
 import { keptSeed, partsApart, stampBreach } from '../../../tools/engine/keptCheck.ts';
 import { genBundle, genStamp } from '../../../tools/engine/genStamp.mjs';
@@ -106,10 +104,6 @@ test('the stamp: a word in a comment moves nothing, a number does; a stale or mi
   assert.equal(listVersion({ ...L, stamp: 'x', kept: [] }), listVersion(L), 'the list\'s version names its layouts, not its stamp');
 });
 
-test('what the stamp leaves out (genStamp.mjs) holds no listed stage: Worlds 6-8\'s rolls and the hand-made levels', () => {
-  assert.deepEqual(Object.keys(PROVEN_INDEX).filter((id) => GEN2_STAGES[id]), []);
-});
-
 test('an answer nobody can keep: the plan is not kept, and the stage is as ever', () => {
   let f: unknown = 'none';
   const deaf = listen({ built: () => {}, finished: (x) => { f = x; } });
@@ -129,6 +123,8 @@ test('the stamp holds every step from a plan to the stage the engine gets, and m
   //  kit and finish, the finish, the petals, the finds, the goals, Easy's hand)
   for (const f of ['buildPlayStage', 'buildRolledOn', 'layStage', 'checkAndRepair', 'validateStageOn', 'pressWindow', 'towerCatches', 'awakeLights', 'layChaseStage', 'w1Finish', 'w2Finish', 'finish14', 'finish29', 'playFinish', 'finishGen2', 'finishStage', 'addFinds', 'petalPass', 'withGoals', 'easyStageOn', 'easyHoldSoften'])
     assert.ok(new RegExp(`function ${f}\\b`).test(b), `${f} is not in the stamp`);
+  // (gen2/game.ts too, whose table the finish and Easy's hand ask: a stage put back in it moves the stamp)
+  assert.match(b, /GEN2_STAGES=\{\}/);
   // (and what must not be: a proven list, which carries the stamp, and any hand-made level)
   assert.ok(!/"plans":|WORDS_9[0-9]/.test(b));
 });

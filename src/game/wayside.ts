@@ -113,7 +113,6 @@ const talk = (first: StageWay, ...more: [WayWho, string][]): StageWay => ({ ...f
 const hDot = (text: string, from?: number, to?: number): HurtWay => ({ who: 'Dot', text, from, to });
 const hPokey = (text: string, from?: number, to?: number): HurtWay => ({ who: 'Pokey', text, from, to });
 const hPetal = (text: string, from?: number, to?: number): HurtWay => ({ who: 'Petal', text, from, to });
-const hFlicker = (text: string, from?: number, to?: number): HurtWay => ({ who: 'Flicker', text, from, to });
 
 export const WAYSIDE: Record<number, WorldWay> = {
   // ── ACT I · THE TRAIL: Dot is chatty, two days late, and sure she is fast ──
@@ -269,7 +268,8 @@ export const WAYSIDE: Record<number, WorldWay> = {
       hPetal('He tells the ruins "I\'m fine." Nobody argues. Flicker blinks.'),
       hPetal('A stone face watched him fall. It has seen slower.'),
       hPokey('Don\'t tell Dot. She\'d have so much to say about it. Tell her anyway.'),
-      hFlicker('Dot would know what to say. I don\'t. Are you all right?'),
+      // (it was Flicker's, "I don't. Are you all right?", the one aside after a fall in 7-2 and 7-6, and never said: he is in no picture of World 7. The narrator's now; the lead, 12-30)
+      hPetal('Dot would know what to say. The ruins don\'t. He gets up.'),
     ],
   },
 
@@ -479,6 +479,11 @@ export interface WayProbe {
 
 /** which line (if any) is due right now. A fall is answered first; the scripted line waits its turn. */
 /** a line Dot says, or answers in, where she is away */
+/**
+ * FLICKER HAS A WORD ON THIS STAGE (its own line, or an answer in its talk): then he has to be there, for who is not in the picture is not heard (speaker.ts). A level laid by hand seats him itself (a beat's `fireflies` row);
+ * for one that is rolled pieces/firefliesPiece.ts asks here and seats him on Pokey's strap: 10-3's "Hold on. I'm keeping my light up" and two of 10-6's three lines had never been said (ENG-W6MUD, 12-30)
+ */
+export const flickerSpeaks = (world: number, mini: number): boolean => { const s = stageLine(world, mini); return !!s && [s, ...(s.more ?? [])].some((l) => l.who === 'Flicker'); };
 const hers = (p: WayProbe, l: WayLine & { more?: readonly WayLine[] }): boolean => !!p.dotAway && (l.who === 'Dot' || !!l.more?.some((m) => m.who === 'Dot'));
 export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: WayLine[] } } | null {
   // the fern's hint comes first, at the very start, and only while the fern is still waiting to be found

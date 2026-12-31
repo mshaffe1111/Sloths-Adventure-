@@ -1,21 +1,19 @@
 /**
- * w7TempleArt — World 7's old temple stone and its lianas, from the Hugging Face set (lead review 2026-10-29, src/assets/w7):
+ * w7TempleArt — World 7's old temple stone, from the Hugging Face set (lead review 2026-10-29, src/assets/w7):
  *   temple-run.webp     the temple wall as one wide built wall (2048 x 1024, its courses level all the way across), in three variants
  *                       sharing their edges, made on Hugging Face from the kit's own strips (the lead's round-5 review: strips butted
  *                       side by side showed hard joins however they were cross-faded). It faces every high ledge (a run of banks
  *                       standing HIGH_LEDGE px or more over the floor beside it), repeating left to right on the world's grid and hung
  *                       from its run's top, so a run is one wall; it ends a little under the floor beside it, fading into the soil.
- *   vine-anchors.webp   four stone lintels each with a knotted liana (300 x 220: ax, ay where the liana leaves the frame), each with its
- *                       own liana as a repeating run (liana-a1..a4), and six spare brown runs (liana-1..6). A swinging liana hangs from a
- *                       lintel on its own run, in place of the leafy clump; the spare runs are not drawn (brown vines beside a way up read as ways up too: the lead, 12-24).
- * Pictures only: nothing here is solid. Every draw returns false (or does nothing) until both sheets have loaded.
+ * (Four stone lintels, each with a knotted swinging liana, went on 12-29: World 7's hand-made levels have climbing ones only.)
+ * Pictures only: nothing here is solid. Every draw returns false (or does nothing) until the sheet has loaded.
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { drawSoil, type DepthAt } from './groundPaint.ts';
 import type { Platform } from './types.ts';
 
-export const W7_TEMPLE_URLS = [new URL('../assets/w7/temple-run.webp', import.meta.url).href, new URL('../assets/w7/vine-anchors.webp', import.meta.url).href] as const;
-type F = { x: number; y: number; w: number; h: number; ax?: number; ay?: number };
+export const W7_TEMPLE_URLS = [new URL('../assets/w7/temple-run.webp', import.meta.url).href] as const;
+type F = { x: number; y: number; w: number; h: number };
 /**
  * temple-run.webp (hfb-w7wallrun, tools/art/hfbatch/make_wallrun.py): the temple wall as one wide built wall, RUN_W x RUN_H, its
  * courses level all the way across, in three variants that share their left and right edges, so any of them repeats next to any other
@@ -24,22 +22,12 @@ type F = { x: number; y: number; w: number; h: number; ax?: number; ay?: number 
 const RUN: readonly F[] = [{x: 0, y: 0, w: 2048, h: 1024}, {x: 0, y: 1024, w: 2048, h: 1024}];
 const RUN_W = 2048;
 const RUN_H = 1024;
-/** vine-anchors.json: each lintel and its own liana run */
-const ANCHORS: ReadonlyArray<{ a: F; run: F }> = [
-  { a: { x: 0, y: 0, w: 300, h: 220, ax: 251.3, ay: 220 }, run: { x: 304, y: 0, w: 68, h: 42, ax: 33.9 } },
-  { a: { x: 376, y: 0, w: 300, h: 220, ax: 105.6, ay: 220 }, run: { x: 680, y: 0, w: 71, h: 37, ax: 35.5 } },
-  { a: { x: 755, y: 0, w: 300, h: 220, ax: 256.5, ay: 220 }, run: { x: 1059, y: 0, w: 71, h: 50, ax: 35.3 } },
-  { a: { x: 1134, y: 0, w: 300, h: 220, ax: 90.8, ay: 220 }, run: { x: 1438, y: 0, w: 64, h: 43, ax: 32.2 } },
-];
 /** a bank this much over the floor beside it is a high ledge, faced with temple wall */
 export const HIGH_LEDGE = 90;
 /** how far under a bank's top its wall starts (under the painted top band) */
 const WALL_TOP = 30;
-/** a swinging liana's lintel and run drawn at this scale (its rope about 17 px across, near the kit's 15) */
-const ANCHOR_K = 0.72;
-
-const imgs: Array<HTMLImageElement | null> = [null, null];
-const ready = [false, false];
+const imgs: Array<HTMLImageElement | null> = [null];
+const ready = [false];
 function load(i: number) {
   if (imgs[i] || typeof Image === 'undefined') return;
   const im = new Image();
@@ -59,11 +47,10 @@ function load(i: number) {
     },
   );
 }
-/** whether both sheets have loaded (starts the loads) */
+/** whether the sheet has loaded (starts the load) */
 export function w7TempleReady(): boolean {
   load(0);
-  load(1);
-  return ready[0] && ready[1];
+  return ready[0];
 }
 
 const hash01 = (x: number, salt: number): number => {
@@ -265,29 +252,3 @@ export function drawW7TempleWall(
   ctx.restore();
   return true;
 }
-
-/**
- * A swinging liana hung from a stone lintel: the lintel fixed at its top (the liana leaves it at (x, topY)), the anchor's own liana run
- * repeated down the vine's length, turned with the vine by `ang`. False until the sheets have loaded.
- */
-export function drawW7SwingLiana(ctx: CanvasRenderingContext2D, v: { x: number; topY: number; bottomY: number; id: number }, ang: number): boolean {
-  if (!w7TempleReady()) return false;
-  const img = imgs[1]!;
-  const { a, run } = ANCHORS[Math.abs(v.id) % ANCHORS.length];
-  const len = v.bottomY - v.topY;
-  const rw = run.w * ANCHOR_K;
-  const rh = run.h * ANCHOR_K;
-  ctx.save();
-  ctx.translate(v.x, v.topY);
-  ctx.rotate(-ang);
-  ctx.beginPath();
-  ctx.rect(-rw, -4, rw * 2, len + 4);
-  ctx.clip();
-  // (each repeat overlaps the next by a pixel so no seam shows)
-  for (let y = -4; y < len; y += rh - 1) ctx.drawImage(img, run.x, run.y, run.w, run.h, -run.ax! * ANCHOR_K, y, rw, rh);
-  ctx.restore();
-  // the lintel over the top, not turning: its knot hides where the run starts
-  ctx.drawImage(img, a.x, a.y, a.w, a.h, v.x - a.ax! * ANCHOR_K, v.topY - a.ay! * ANCHOR_K + 6, a.w * ANCHOR_K, a.h * ANCHOR_K);
-  return true;
-}
-

@@ -10,10 +10,15 @@ import { generateAllLevels } from '../../src/game/worldsData.ts';
 import { generateStage, setLayoutVariant } from '../../src/game/stageGenerator.ts';
 import { easyStage } from '../../src/game/easyMode.ts';
 import { withGoals } from '../../src/game/goals.ts';
+import { SECRET_LEVELS } from '../../src/game/direct/registry.ts';
+import { THORNBARK_LEVEL } from '../../src/game/secret.ts';
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
 const N = Number(arg('--layouts') ?? 16);
 const only = arg('--stages')?.split(',');
-const levels = generateAllLevels().filter((c) => !c.secret && (!only || only.includes(c.id)));
+// (the secret stages stand outside the ten worlds' list: the lock never asked S-1 until 12-31. One that is built and not named here is an error, not a hole)
+const SECRET = [THORNBARK_LEVEL];
+for (const id of Object.keys(SECRET_LEVELS)) if (!SECRET.some((c) => c.id === id)) throw new Error(`${id}: a secret stage the lock does not know (tools/engine/lockall.ts)`);
+const levels = [...generateAllLevels().filter((c) => !c.secret), ...SECRET].filter((c) => !only || only.includes(c.id));
 /** a built stage's gen2 without the verdicts' two fields (verdicts, drops): what the lock compares (the report names a stage that gained them) */
 const stripVerdicts = (g: unknown) => { if (!g || typeof g !== 'object') return g; const { verdicts: _v, drops: _d, ...rest } = g as Record<string, unknown>; return rest; };
 const h = (x: unknown) => createHash('sha256').update(JSON.stringify(x) ?? 'undefined').digest('hex').slice(0, 12);
@@ -42,14 +47,18 @@ const chk = arg('--check');
 if (chk) {
   const was: Record<string, Record<string, string>> = JSON.parse(fs.readFileSync(chk, 'utf8'));
   const intended = new Set((arg('--intended') ?? '').split(',').filter(Boolean));
-  const byStage: Record<string, Set<string>> = {};
+  const byStage: Record<string, Set<string>> = {}, fresh = new Set<string>();
+  const gone = only ? [] : [...new Set(Object.keys(was).filter((k) => !out[k]).map((k) => k.split(' ')[0]))];
   for (const [k, parts] of Object.entries(out)) {
-    const w = was[k]; if (!w) continue;
+    const w = was[k]; if (!w) { fresh.add(k.split(' ')[0]); continue; }
     const diff = [...new Set([...Object.keys(parts), ...Object.keys(w)])].filter((p) => parts[p] !== w[p]);
     if (diff.length) for (const p of diff) (byStage[k.split(' ')[0]] ??= new Set()).add(p);
   }
-  const bad = Object.keys(byStage).filter((s) => !intended.has(s));
-  console.log(`\nlock: ${levels.length - Object.keys(byStage).length}/${levels.length} stages unchanged`);
+  // (a stage the lock does not hold, or holds and nobody builds now, was passed over in silence and counted as unchanged)
+  const bad = [...new Set([...Object.keys(byStage), ...fresh, ...gone])].filter((s) => !intended.has(s));
+  console.log(`\nlock: ${levels.filter((c) => !byStage[c.id] && !fresh.has(c.id)).length}/${levels.length} stages unchanged`);
+  if (fresh.size) console.log(`lock: not in the lock, so not compared: ${[...fresh].join(', ')}`);
+  if (gone.length) console.log(`lock: in the lock, but not built now: ${gone.join(', ')}`);
   console.log(`lock: gen2 gained verdicts and drops (not hashed): ${[...gained].join(', ') || 'none'}`);
   for (const [s, ps] of Object.entries(byStage)) console.log(`  ${s}${intended.has(s) ? ' (intended)' : ''}: ${[...ps].join(', ')}`);
   if (bad.length) process.exit(1);
