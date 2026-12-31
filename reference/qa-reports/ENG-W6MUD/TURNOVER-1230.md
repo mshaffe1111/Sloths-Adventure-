@@ -39,7 +39,7 @@
 5. guard-1..3.webp packed anew by ENG-W6LEAF.
 
 ## Small things seen, not cured
-- 1-10 still fetches the golden snake's four pictures (enemies/goldsnake-*.webp); I believe nobody draws them there. ENG-W6LIGHTS has it.
+- 1-10 still fetches the golden snake's four pictures (enemies/goldsnake-*.webp); I believe nobody draws them there. ENG-W6LIGHTS has it. With it, stageSheets.test.ts should name the creature sheets 1-10 really holds: my line there leaves out every `foe:` sheet, so one asked for in vain is not seen (ENG-W5T's reading).
 - 6-10 and 10-10, the two old fights that are left: standing against him in a wind-up costs a heart (spearThrust, clawCombo). As live today.
 - tools/art/storyart/cards.py still names venom-atlas.webp, which is gone from the game; the old ending cards cannot be drawn anew with it. The new ones have their own scripts (ART-W6, a38b3ef87b).
 - In World 8's scene after 8-10, upright, Flicker is hard to see beside the Monarch's wing.
