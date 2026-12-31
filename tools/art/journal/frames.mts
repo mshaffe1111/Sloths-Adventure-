@@ -27,7 +27,7 @@ import { QUEEN_SMALL } from '../../../src/game/queenSmall.ts';
 import { REAVER_FRAMES } from '../../../src/game/reaverAtlasData.ts';
 import { MONARCH_SMALL } from '../../../src/game/monarchSmall.ts';
 import { DRAKE_SMALL } from '../../../src/game/drakeSmall.ts';
-import { IRONCLAW_FRAMES } from '../../../src/game/ironclawAtlasData.ts';
+import { CELS } from '../../../src/game/storyCelData.ts';
 import { W3_FRAMES } from '../../../src/game/w3PropsData.ts';
 import { NEIGHBOUR_FRAMES } from '../../../src/game/neighboursAtlasData.ts';
 import { imageSize } from './size.mts';
@@ -93,7 +93,8 @@ export const PICKS: Record<string, Pick> = {
   guardian_8: { sheet: 'w8/monarch-small.webp', frames: { her: { x: 0, y: 0, w: MONARCH_SMALL.her.w, h: MONARCH_SMALL.her.h } }, pick: 'her' },
   // (the Drake of 9-10 as he sits: drakeSmall.ts)
   guardian_9: { sheet: 'story/drake/drake-sit.webp', frames: { sits: { x: 0, y: 0, w: DRAKE_SMALL.sits.w, h: DRAKE_SMALL.sits.h } }, pick: 'sits' },
-  guardian_10: { sheet: E('ironclaw-atlas.webp'), frames: IRONCLAW_FRAMES, pick: 'idle' },
+  // (the General as the story and the ending have him, in his green coat; the old fight's frame stood here, club and feet cut off, with the white of its paper left between his legs)
+  guardian_10: { sheet: 'characters/cels-3.webp', frames: { idle: { x: CELS['gn.card_idle'].x, y: CELS['gn.card_idle'].y, w: CELS['gn.card_idle'].w, h: CELS['gn.card_idle'].h } }, pick: 'idle' },
   // (Thornbark of S-1, free: the picture on his crest, crests.ts)
   thornbark: { sheet: 'bosses/thornbark-free.webp', frames: { sits: { x: 0, y: 0, w: 516, h: 520 } }, pick: 'sits' },
 };
