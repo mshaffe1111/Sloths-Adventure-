@@ -26,7 +26,8 @@ const BASE = Object.fromEntries(Object.entries(JSON.parse(readFileSync(new URL('
 
 const STATS: StageStats = {
   win: true, stars: 2, livesLost: 0, heartsLost: 1, floraTotal: 12, floraCollected: 9, timeSec: 151, timeLimit: 300, maxStompChain: 0, maxCombo: 0,
-  stomps: 0, kills: {}, seen: [], id: '3-93',
+  // (a foe he met and let be: only then does the card count foes, stageSummary.ts foesMet)
+  stomps: 0, kills: {}, seen: ['snake'], id: '3-93',
 };
 /** the repo's place on this machine (the painted pictures' urls carry it): written ROOT/ so the markup compares on any machine */
 const ROOT = new URL('../..', import.meta.url).href;
