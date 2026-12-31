@@ -194,6 +194,8 @@ export class Sits implements GuardRound {
   get landed() { return this.t >= this.lands; }
   get faces(): 1 | -1 { return this.x < CX ? 1 : -1; }
   get holds() { return this.k !== 'stands'; }
+  /** (he stands by it, or is on his way into it: no help for him any more. "That one is only wood." came up as he sat down, and her "...Oh." waited two seconds for it) */
+  get notYet() { return this.k !== 'stands' || this.by > 0; }
   given() { if (this.k === 'stands') { this.k = 'sits'; this.s = 0; } }
   rests(dt: number, h: GuardHim) { this.set(h); this.up += dt; this.s += dt; }
   step(dt: number, h: GuardHim, tell: GuardTell) {
@@ -214,7 +216,7 @@ export class Sits implements GuardRound {
     if (T >= S.nearer && this.to === this.from && Math.abs(h.x - this.x) > 95) { this.to = CX + this.side * S.pushed; tell.cue('nearer'); }
     if (this.to !== this.from) { const u = Math.max(0, Math.min(1, (T - S.nearer) / 1.1)); this.x = this.from + (this.to - this.from) * u * u * (3 - 2 * u); }
     if (T >= S.dot) { if (!this.dot) tell.cue('first'); this.dot += dt; }
-    if (this.by >= S.sits) { this.k = 'turns'; this.s = 0; } else if (h.grounded && ((T >= S.self && this.idle > 3) || (this.easy && T >= S.easySelf))) { this.k = 'walks'; this.s = 0; }
+    if (this.by >= S.sits) { this.k = 'turns'; this.s = 0; tell.hush('help'); } else if (h.grounded && ((T >= S.self && this.idle > 3) || (this.easy && T >= S.easySelf))) { this.k = 'walks'; this.s = 0; tell.hush('help'); }
   }
   places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean; facing?: number }) {
     if (this.k === 'stands') return false; if (this.k === 'walks') { const d = Math.sign(this.x - p.x); p.x += d * Math.min(SEATS.walks / 30, Math.abs(this.x - p.x)); p.vx = d * SEATS.walks; p.vy = 0; p.facing = d || 1; return true; }
@@ -291,7 +293,7 @@ function last(c: C2, layer: PieceLayer, host: PieceHost, g: Guardian, z: Sits) {
   }
   if (drop > 0) { c.save(); c.translate(0, down(drop)); if (drop < 1) thread(c, z.x, top - down(drop), F - 76); else shade(c, z.x, F, 40, 0.6, 0.2); put(c, 'seat', z.x, F + 1, z.faces); c.restore(); }
   if (pours) { const u = Math.min(1, (e - 5.8) / 0.5); if (u >= 1) stream(c, px + z.faces * 26, LAST.tea - 50, mine, LAST.tea - 14); drawHand(c, px, LAST.tea - 66, px < CX ? -1 : 1); pot(c, px, LAST.tea - 58, z.faces, u); }
-  if (z.dot > 0) { const u = soft(z.dot / 1.1), x = z.x - z.faces * 24, y = F - 108; drawDotFrame(c, u < 1 ? flyFrame(t) : 'perch', x + (1 - u) * z.faces * 160, y - (1 - u) * 130, 0.5, z.faces); }
+  if (z.dot > 0) { const u = soft(z.dot / 1.1), x = z.x - z.faces * 24, y = F - 108; drawDotFrame(c, u < 1 ? flyFrame(t) : 'perch', /* (from her own side: from the other she flew over the Queen's lace and one eye, DIRECT-63 12-30) */ x - (1 - u) * z.faces * 170, y - (1 - u) * 90, 0.5, z.faces); }
 }
 function stream(c: C2, x0: number, y0: number, x1: number, y1: number) { for (const [w, q] of [[6, '#5c2c1c'], [3.4, G.tea]] as const) { c.strokeStyle = q; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(x1, y0 + 2, x1, y1); c.stroke(); } }
 /** he does not get up: a napkin round his neck, and then she pours a cup right over his head. Where her arm is in it */

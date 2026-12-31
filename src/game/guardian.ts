@@ -97,7 +97,7 @@ export interface GuardTell {
   /** (ENG-W5F) the round itself sees that he does not know what to do: its help line, now (said once; `again`: once more, he still does not) */
   help(again?: true): void;
   /** (W8-PITCH-2) what is being said is over, and what waits to be: something else begins */
-  hush(): void;
+  hush(only?: 'help'): void;
 }
 /** ONE ROUND'S RULE: all a builder writes of it */
 export interface GuardRound {
@@ -175,7 +175,7 @@ export class Guardian {
     cue: (name, now) => { this.cued.add(name); const n = this.waiting.length; this.speak('cue', (w) => w.cue === name); if (now && this.waiting.length > n) { this.waiting = this.waiting.splice(n); this.word = null; this.gap = 0; } },
     told: (name, n = 1) => { const w = this.row.words.filter((q) => q.when === 'cue' && q.cue === name && (q.round ?? this.i) === this.i)[n - 1]; return !w || this.heard.has(w.text); },
     help: (again) => { if (again || !this.helps.n) this.helpNow(); },
-    hush: () => { this.waiting = []; this.word = null; },
+    hush: (only) => { this.waiting = only ? this.waiting.filter((w) => w.word.when !== only) : []; if (!only || this.word?.word.when === only) this.word = null; },
   };
   private missed(x: number, soft = false): 'heart' | 'free' | 'nothing' {
     const own = this.row.mercies === 'hers'; if (this.part !== 'plays' || (this.safe > 0 && !own)) return 'nothing';

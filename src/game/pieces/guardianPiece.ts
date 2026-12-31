@@ -82,7 +82,7 @@ export class GuardianPiece implements StagePiece {
   /** (ENG-W6BASKET: GuardianCast.wants) */
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { this.guideFaces(out); const w = this.cast.wants?.(this.g); if (w) out.push(...w); }
   /** HIS FACE AND HIS OPEN WORDS, of every guardian by itself (the lead, 12-30): no card of Dot's lies on them, and she does not hover there. (She hung on the Queen's brow, and before the Cat's words for 1.5 s) */
-  guideFaces(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { if (this.g.part === 'waits' || this.g.part === 'over') return; const h = this.mouth.head, up = h && Math.max(44, (h.x1 - h.x0) * 0.55); /* (`y` is its middle: as high over it as he is wide to a side, brow and all) */ if (h) out.push({ x0: h.x0, x1: h.x1, y0: h.y - up!, y1: h.y + 40 }); if (this.g.word && this.lies) out.push(this.lies); }
+  guideFaces(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { if (this.g.part === 'waits' || this.g.part === 'over') return; const h = this.mouth.head, up = h && Math.max(44, (h.x1 - h.x0) * 0.55); /* (`y` is its middle: as high over it as he is wide to a side, brow and all) */ if (h) out.push({ x0: h.x0, x1: h.x1, y0: h.y - up!, y1: h.y + 40 }); if (this.g.word && this.g.word.t > 0.35 && this.lies) out.push(this.lies); /* (as he begins, a card of hers that is over fades where it stands: it went and came again on his other side) */ }
   /** where his words stood in the last picture (world px) */ private lies: { x0: number; x1: number; y0: number; y1: number } | null = null;
   /** (ENG-W6BASKET: GuardianCast.tugs) */
   get wantsTugs() { return !!this.cast.tugs; }

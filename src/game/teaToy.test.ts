@@ -222,3 +222,6 @@ test('THE ONE DEMAND (the lead, 12-30): once in round two, on Normal, about the 
   for (const late of [0.1, 0.5, 1, 1.8]) { const r = run('normal', late); assert.deepEqual([r.came, r.fate, r.hp], [1, 'caught', 5], `${late} s: ${JSON.stringify(r)}`); assert.ok(r.seen > 1); }
   const sits = run('normal', null); assert.deepEqual([sits.came, sits.fate, sits.hp, sits.through], [1, 'saved', 5, false], JSON.stringify(sits)); assert.equal(run('easy', null).came, 0);
 });
+test('who is sitting down is helped no more: "That one is only wood." came up as he sat, and her "...Oh." waited two seconds for it (DIRECT-63, 12-30)', () => {
+  for (let at = 17; at < 40; at += 0.7) { const q = last('normal'); let sat = -1, oh = -1; for (let i = 0; i < 30 * 60 && oh < 0; i++) { const z = q.z(), t = i / 30, on = t >= at && z.landed && Math.abs(z.x - q.p.x) > 20; if (z.k === 'stands') q.f(on ? { [z.x > q.p.x ? 'right' : 'left']: true } : {}); else { if (sat < 0) sat = t; q.f(); } const w = q.q.g.word; if (sat >= 0 && w && w.t < 0.05) assert.notEqual(w.word.when, 'help', `${at}`); if (w?.word.text === '...Oh.') oh = t; } /* (one other sentence of Dot's may end first: 'I'll go first.' is up for 3.6 s) */ assert.ok(oh > 0 && oh - sat < 4.6, `he sat at ${sat.toFixed(1)}, she says it at ${oh.toFixed(1)}`); }
+});
