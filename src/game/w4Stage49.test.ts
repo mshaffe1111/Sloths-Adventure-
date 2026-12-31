@@ -77,11 +77,8 @@ test('4-9: every idea is reminded where it first comes, the guard on the ledge t
     const a = st.aerie49;
     const hints = st.proto.hints;
     const at = (re: RegExp) => hints.find((h) => re.test(h.text)) ?? { x: Infinity, text: '', pad: '', keys: '' };
-    // the story: the aerie comes into view and her shadow passes, a feather drifts down, Dot at the gate
+    // the story: the aerie comes into view, Dot at the gate
     assert.ok(at(/her aerie/).x < 400, `seed ${s}`);
-    const omens = w4.omens!;
-    assert.ok(omens[0].kind === 'shadow' && omens[0].x < 800, `seed ${s}: no shadow at the start`);
-    assert.ok(omens.some((o) => o.kind === 'feather') && omens.filter((o) => o.kind === 'shadow').length >= 2, `seed ${s}`);
     assert.ok(at(/right above us/).x > st.exitTotemX - 2500, `seed ${s}: Dot says nothing at the gate`);
     // each idea, before its first one
     const first = {

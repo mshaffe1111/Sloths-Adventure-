@@ -2985,7 +2985,7 @@ function buildBoss(gen: Gen): GeneratedStage {
       } else if (pc.moving) {
         const base = left + pc.dx;
         gen.plat({ x: base, y, width: pc.w, height: 26, type: 'moving', moveRange: pc.moving.range, moveSpeed: pc.moving.speed, baseX: base, swayOffset: 0}, 'ledge');
-      } else gen.plat({ x: left + pc.dx, y, width: pc.w, height: 26, type: 'solid', ...(pc.crack ? { crackFrom: pc.crack } : {})}, 'ledge');
+      } else gen.plat({ x: left + pc.dx, y, width: pc.w, height: 26, type: 'solid' }, 'ledge');
     }
     // a climbing vine down the inside face of the wall trunk (the wall's own vine is just out of reach behind the fence)
     for (const dx of def.climbs ?? []) {
