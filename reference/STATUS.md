@@ -25,6 +25,17 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**9:35 AM, Thu 12-31, lane look.** Matt 8:58: "Lets get started and make some real progress today". Three aims: 0.10.31 out, 0.10.32 (seven new guardian fights) ready for him today, a trial of 6-10.
+- **0.10.31:** head 8780c02344, GitHub 37 of 37 green (CHECKED). PR text ready. WAITS FOR HIS WORD "push" (asked 9:07). 0.10.32's GitHub run needs the release branch, so it needs this merged first.
+- **0.10.32, morning hash 8ec77efbb1** (ENG-W6MUD): build, pictures list, art, known, generality, buildcheck pass; lock 94 of 102 the same as 0.10.31, eight moved, all wanted (REPORTED). Draw check: all seven guardians through once (REPORTED, REL-52).
+- **CHECKED by me:** 4-10 lost, both ways up: home 204 and 178 s, two and three hearts, no endless throw. 2-10's end: passengers ashore, he rolls over, right; two of Dot's lines stand 1.4 to 2.3 s (DIRECT-64). The General's steel and card, both versions side by side: right.
+- **My YES for the next hash:** 896ae1fbc2, aaf87bae7a (W8-PITCH-2), ece967d8de, c036765b13 (ART-W6). Not 0079f614de.
+- **Found today:** 3-10: who always runs to the cat ends in a corner and the round cannot be won (ENG-W6HERD, ~11:30); 5-10 one silence of 22 s (ENG-W6BASKET, ~11:30); both join WITH 269ace1554, the stubborn hands. Every story scene fetched Thornbark (17.8 MB for nothing): W8-PITCH-2, one line; the picture lists must NOT be recorded before it is in.
+- **Let-gos NOT in:** my own thumb on 1-4: calm push 0 of 5 to 5 of 7, but twice off the vine, short push 0 of 10 (reference/qa-reports/LEAD-1231). ENG-W5D finds out whether script or game.
+- **Still to come for the final hash (~1 PM):** 1-10's gray cone (ENG-STEPFOOT), its lines and golden snake (ENG-W6LIGHTS), 4-10 round two (ENG-W5G, 11:30), memory (ENG-W6LEAF, noon), clip check (W8-PITCH-2), the last look (ART-W6, 11), last film (ENG-W5H).
+- **6-10:** three courses play by touch both ways up (207042a5f4, toy only, REPORTED; I play it now); words W8-PITCH-1, art ART-W6 after 11. Nothing goes in before Matt has seen pictures.
+- **Next release:** the 'gap' lesson in 1-1 (harmless: reference/qa-reports/gap-lesson/REPORT.md on t-eng-w6herd).
+
 **10:32 PM, Wed 12-30, lane look.** THE DAY IS CLOSED (Matt, 9:37 PM). START HERE TOMORROW.
 **0.10.30 IS OUT** in all three places: website live 10:20 PM (gh-pages "Publish 0086639", CHECKED), APK in the chat, test link updated (artifact 6f9a6a43,
 version 1798685067-c74d; I played 9-3 on that build to its door first, 147 s, five hearts).
