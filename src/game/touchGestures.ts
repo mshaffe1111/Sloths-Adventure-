@@ -310,6 +310,9 @@ export const TUNING = {
   trunkSideSpeed: 0.3,
   /** … or a push as far as it takes to walk (moveDead) that has gone on this long (ms): a climbing stroke often begins with a hook to the side, and is up or down by then (sidePush) */
   sideMs: 80,
+  /** … and one that lifts before it has: between vines side by side it is the push all the same if it went so far (px), twice as far across as up or down; it is said to the game for so long (ms), and at least till the second step after (liftPush) */
+  pushLiftPx: 24,
+  pushSaidMs: 40,
   /** … and, while he climbs, one that went this far across in its last moments (px in 150 ms): a thumb held up or down leans slowly, one that pushes goes */
   sideGoPx: 12,
   /** a thumb that landed so lately (ms) and goes to the side means it (between vines side by side) */
@@ -329,7 +332,7 @@ export const SENSITIVITY = { min: 0.75, max: 1.35 };
 const DISTANCES = [
   'moveDead', 'reanchor', 'jumpDy', 'duckDy', 'flickPx', 'dragPx', 'tapPx', 'holdPx', 'jabCancelPx', 'nudgeTapPx', 'edgeMovePx', 'slideUpPx',
   'airUpPx', 'airJumpDy', 'pumpDown', 'pumpUp', 'vineClimbedPx', 'vineFlickRise', 'vineFlickFar', 'laidPx', 'footPx', 'earlyDragPx', 'liftFlickPx', 'tapRisePx', 'groundJumpPx',
-  'trunkSidePx', 'sideGoPx', 'overPx', 'ownPx', 'takePx', 'takeFromPx', 'takeDuckPx', 'restPx',
+  'trunkSidePx', 'sideGoPx', 'pushLiftPx', 'overPx', 'ownPx', 'takePx', 'takeFromPx', 'takeDuckPx', 'restPx',
 ] as const;
 const AT_ONE = Object.fromEntries(DISTANCES.map((k) => [k, TUNING[k]])) as Record<(typeof DISTANCES)[number], number>;
 let sensitivityNow = 1;
@@ -716,6 +719,7 @@ export class TouchGestures {
     const o = this.owner();
     if (o) { this.owned.add(id); o.down(id, x, y, t); return; }
     if (this.fingers.has(id)) return;
+    this.pushOver();
     this.takesHold();
     if (this.fingers.size) this.roseFirst();
     const f: Finger = { id, role: 'pending', x0: x, y0: y, x, y, t0: t, lx: x, ly: y, ax: x, ay: y, consumed: false, jumped: false, ducked: false, hist: [{ t, y, x }], trail: [{ t, x, y }], tapT0: t, pk: y, tr: y, early: false, megaDone: false, lowY: y, lowX: x, riseT0: NaN, sx: 0, airDown: this.canAir(), trX: x, jx: x, fe: NaN, upTo: NaN, ox: NaN, drag: 0, bx: x, tx: x, tv: 0, lvT: NaN, lvX: x, px: x, py: y, rx: x, ry: y, sideT: NaN, deep: Math.min(x, this.width() - x) };
@@ -883,6 +887,17 @@ export class TouchGestures {
     f.x = x;
     f.y = y;
     this.fingers.delete(id);
+    const push = this.liftPush(f);
+    if (push) {
+      this.setDir(push);
+      this.pushEnds = t + TUNING.pushSaidMs;
+      this.pushSteps = 0;
+      this.lastMoverUp = t;
+      this.lastMoverUpX = f.x;
+      this.lastMoverUpY = f.y;
+      this.next(t);
+      return;
+    }
     if (f.role === 'mover') {
       // a last look: a flick whose rise ended as it lifted (BEFORE the release below, so the jump it presses is released too)
       if (!f.jumped && !f.ducked) this.moverFlickOnLift(f, t);
@@ -1114,6 +1129,7 @@ export class TouchGestures {
   tick(t: number) {
     this.now = t;
     if (!this.env?.calm?.()) this.says(this.bt.tick(t, this.side())); // [ENG-W9FIRE]
+    if (t >= this.pushEnds && ++this.pushSteps >= 2) this.pushOver();
     this.takesHold();
     const o = this.owner();
     if (o?.wantsOld && this.fingers.size) { const lie = [...this.fingers.values()]; this.fingers.clear(); this.restate(); for (const f of lie) { this.owned.add(f.id); o.down(f.id, f.x, f.y, t, true); } }
@@ -1377,6 +1393,18 @@ export class TouchGestures {
     const { mx, my } = this.recent(f);
     return Math.abs(mx) >= TUNING.sideGoPx && Math.abs(mx) >= 2 * Math.abs(my);
   }
+  /** a push to the side that lifts as soon as it is made, between vines side by side and towards one (ENG-W5D; the lead's own thumb on 1-4, 12-31: 60 px in a tenth of a second was a push or nothing, as the page's clock
+   *  fell, and 32 px in two tenths never one). Which way, if this was one. One that has pushed already in this touch, climbed, or lay there first is none; one said only just now is said on, or no step of the game would hear it */
+  private liftPush(f: Finger): 'left' | 'right' | null {
+    if ((f.role !== 'mover' && f.role !== 'pending') || this.mover() || this.climbDir !== 0 || (this.dirAt >= f.t0 && (this.heldDir === 'none' || this.now - this.dirAt >= TUNING.pushSaidMs)) || f.jumped || f.flew || f.ducked || f.megaDone || f.flickClimb || this.now - f.t0 >= TUNING.freshMs) return null;
+    const on = this.vine() ? this.env?.onField?.() : null, dx = f.x - f.x0, way = dx > 0 ? 'right' : 'left';
+    if (this.heldDir !== 'none' && this.heldDir !== way) return null;
+    return on && (on === 'both' || on === way) && Math.abs(dx) >= TUNING.pushLiftPx && Math.abs(dx) >= 2 * Math.abs(f.y - f.y0) ? way : null;
+  }
+  /** till when that push is said, and how many steps it has been */
+  private pushEnds = NaN;
+  private pushSteps = 0;
+  private pushOver() { if (Number.isNaN(this.pushEnds)) return; this.pushEnds = NaN; if (!this.mover()) this.setDir('none'); }
   private rests(f: Finger) { f.rx = f.x; f.ry = f.y; f.sideT = NaN; }
   /** he holds a wall he dug, and ONLY there is a push told so: on a tree, a vine or a liana a resting thumb that rolls 18 px must not drop him (READ-1 on 5-2 and 1-5; the lead, 12-24), they keep trunkSide's distances */
   private still(): boolean {
