@@ -72,6 +72,7 @@ The lists:
 - `tools/perf/limits.json` (`art.knownOver4096`, `blends.allowlist`).
 - `src/game/artUse.allow.json`.
 - `tools/engine/generality.known.json` (`file`, `kind`, `code`, `count`, `why`, `owner`): one entry per literal's code in a file, counted; knowncheck sees each counted occurrence as its own id.
+- `tools/validate/wayFaults.known.json` (`id` level, setting and kind, `count`): the ways the way-finder finds that go down through a floor, each level's exact number; `tools/validate/wayFaults.test.ts` fails on one more and on one fewer until the number is taken down. A level laid anew may move its own number: up is the way-finder's fault too, and goes to its owner, never into the list.
 
 When you fix a known defect, delete its entry in the same commit, or the gate fails.
 
