@@ -25,6 +25,13 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**6:43 PM, Thu 12-31: MATT LETS US RUN LATE (6:37 PM): "Let's do that. Let's just go. And around midnight, when it's done, it'll be the new year with the full game being completed."**
+- **0.10.34 with the otter is to be READY FOR HIS MERGE AROUND MIDNIGHT.** Offered and accepted: "keep the team running late tonight to get the otter release ready"; the PR waits for him, open (not a draft), if he sleeps. HE merges.
+  Clock: list closes 7:45; joined tree on 0.10.33's last head 8:15; whole list shared out, all checks side by side, done 9:45; the lead plays it; REL-52's papers, full run from ~10:15 (never before the pages build of 0.10.33 is done); ready 11:15 to midnight.
+  What's New: "Lunch is served", January 1, 2027, words with REL-52.
+- **0.10.33's run 53052354583: ONE RED, "gates / gates", the keyboard check's first page timed out (48 s on GitHub against 30).** REL-52 opens the first page ahead with its time printed and looks for the cause; new head and new run before 7:00, end about 7:45. Then "push" to Matt.
+- 0.10.34's join: 55dd6b32047781915f81bb40437c4b2eaa4445cd (6-10 f4e23c18a0 in it, longer warnings) + ART-W6's cards fc30486dde (yes). The lead plays the child on f4e23c18a0 now.
+
 **6:07 PM, Thu 12-31, lane look.**
 - **0.10.32's website: every check green, gh-pages says "Publish f0edb06" (6:03 PM); its last step, "pages build and deployment" 53052563131, WAITS for a GitHub machine**
   because 0.10.33's run holds all 20. Not live yet; Matt told so. LESSON for REL-52: a candidate is pushed when the pages build is done, not when the publish job starts.
