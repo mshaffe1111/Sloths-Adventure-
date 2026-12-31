@@ -47,7 +47,7 @@ export const BOULDER = { beat: { normal: 1, easy: 1.35 }, /** HELP: a far step n
 /** he stands where only a step below him is red: Dot says how to go down after so long, and again after so long (s) */
 export const SLANT = { first: 0.3, again: 6 } as const;
 /** WHO GETS NOWHERE AT A WALL is helped again so often (s), as long as he gets nowhere (the lead, 12-31, as in the guardians' rooms: each word came once at a wall, and then nothing for good); and what he hears who has not hopped at all for so long */
-export const STUCK = { every: 20, hops: 'Flick up and across. He hops up!' } as const;
+export const STUCK = { every: 20, hops: 'Flick up and across. He hops up!', /** and by turns with it (the lead, 12-31: word for word the same, it nags) */ steps: 'One flick, one step. Up and across!' } as const;
 /** the boulder has come down on him, whether that costs him a heart or not (who took it is still there to be seen, the last heart too; the lead, 12-30): he is thrown back to his first step in so long, this high; and all is as it is for so long (s, px) */
 export const WHY = { back: 0.45, over: 70, s: 1.3, /** it has come down ON him: so much higher (px: he lies there, flat), till he is off, and then down onto the step in so long (s) */ on: 30, down: 0.2, /** the lava has taken him: he is seen in it, thrown back the same way, and the wall begins anew after so long (s) */ burnt: 0.6 } as const;
 /** the lizard: its hop to the boulder's back and home (s), how high over the straight way (px), and how long it stands on it (s) */
