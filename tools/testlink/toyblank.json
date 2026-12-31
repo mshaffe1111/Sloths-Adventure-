@@ -491,6 +491,16 @@
     "flora/plants-atlas.webp"
    ]
   },
+  "tea": {
+   "the engine asks for it on every stage; her parlour has none of it": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "proto/props-atlas.webp"
+   ],
+   "the toy stands in World 8's place, and her parlour covers it": [
+    "kits/w8.webp"
+   ]
+  },
   "guardian": {
    "the engine asks for it on every stage; a gray toy has none of it": [
     "flora/flowers-atlas.webp",

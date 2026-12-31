@@ -23,7 +23,7 @@ export const PageWindows: React.FC<{ count: PageCount }> = ({ count: { rounds, r
 );
 /** (ENG-W6HERD) the same with nothing in them, for any guardian (guardian.ts): one round light for each thing to get, lit once he has it */
 const PlainWindows: React.FC<PageCount> = ({ rounds, round, need, needs = Array.from({ length: rounds }, () => need), read, glows }) => (
-  <div className="page-windows plain" role="img" aria-label={`${needs.slice(0, round).reduce((a, b) => a + b, 0) + read} of ${needs.reduce((a, b) => a + b, 0)}`}>
+  <div className="page-windows plain" style={{ '--of': needs.reduce((a, n, r) => a + n * (r === round ? 0.72 : 0.42), 0), '--gaps': needs.reduce((a, n, r) => a + (n - 1) * (r === round ? 3 : 2), (rounds - 1) * 9) } as React.CSSProperties} role="img" aria-label={`${needs.slice(0, round).reduce((a, b) => a + b, 0) + read} of ${needs.reduce((a, b) => a + b, 0)}`}>
     {Array.from({ length: rounds }, (_, r) => (
       <span key={r} className={r === round ? 'now' : ''}>
         {Array.from({ length: needs[r] }, (_, i) => { const has = r < round || (r === round && i < read); return <i key={i} className={has ? 'read' : r === round && i < read + glows ? 'glow' : ''} />; })}

@@ -83,12 +83,11 @@
     ]
   },
   "art": {
-    "why": "PERFORMANCE-RULES \u00a78.2: no image over 4096 px on a side. These 13 clip sheets were already over it on 2026-10-30 (sheetBake/creatureAnim bake them smaller once at stage start, but the full sheet is still decoded and uploaded once); they are debts to split, and a new one fails the check.",
+    "why": "PERFORMANCE-RULES \u00a78.2: no image over 4096 px on a side. These 12 clip sheets were already over it on 2026-10-30 (sheetBake/creatureAnim bake them smaller once at stage start, but the full sheet is still decoded and uploaded once); they are debts to split, and a new one fails the check.",
     "knownOver4096": [
       "src/assets/enemies/dangler-anim.webp",
       "src/assets/enemies/dozer-anim.webp",
       "src/assets/enemies/mantis-anim.webp",
-      "src/assets/enemies/queen-anim.webp",
       "src/assets/enemies/seamstress-anim.webp",
       "src/assets/enemies/soldier-anim.webp",
       "src/assets/w6to10/bosses/drake-anim.webp",

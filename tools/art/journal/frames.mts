@@ -23,7 +23,7 @@ import { VENOM_FRAMES } from '../../../src/game/venomAtlasData.ts';
 import { CROC_ANIM_FRAMES, CROC_CLIPS } from '../../../src/game/crocAnimData.ts';
 import { PROWLER_ANIM_FRAMES, PROWLER_CLIPS } from '../../../src/game/prowlerAnimData.ts';
 import { SOVEREIGN_FRAMES } from '../../../src/game/sovereignAtlasData.ts';
-import { QUEEN_FRAMES } from '../../../src/game/queenAtlasData.ts';
+import { QUEEN_SMALL } from '../../../src/game/queenSmall.ts';
 import { REAVER_FRAMES } from '../../../src/game/reaverAtlasData.ts';
 import { MONARCH_SMALL } from '../../../src/game/monarchSmall.ts';
 import { DRAKE_FRAMES } from '../../../src/game/drakeAtlasData.ts';
@@ -62,7 +62,8 @@ export const PICKS: Record<string, Pick> = {
   guardian_2: { sheet: E('croc-anim.webp'), frames: CROC_ANIM_FRAMES, seqs: CROC_CLIPS, pick: ['roar', 0.3] },
   guardian_3: { sheet: E('prowler-anim.webp'), frames: PROWLER_ANIM_FRAMES, seqs: PROWLER_CLIPS, pick: ['idle', 0.5] },
   guardian_4: { sheet: E('sovereign-atlas.webp'), frames: SOVEREIGN_FRAMES, pick: 'idle' },
-  guardian_5: { sheet: E('queen-atlas.webp'), frames: QUEEN_FRAMES, pick: 'idle' },
+  // (the hostess of 5-10 as the story shows her: queenSmall.ts)
+  guardian_5: { sheet: 'w5-510/queen-small.webp', frames: { calm: { x: QUEEN_SMALL.calm.x, y: QUEEN_SMALL.calm.y, w: QUEEN_SMALL.calm.w, h: QUEEN_SMALL.calm.h } }, pick: 'calm' },
   guardian_6: { sheet: E('reaver-atlas.webp'), frames: REAVER_FRAMES, pick: 'idle' },
   // (the Golem as he sits in 7-10: golemSmall.ts)
   guardian_7: { sheet: 'w7/golem-small.webp', frames: { sits: { x: 0, y: 0, w: 742, h: 734 } }, pick: 'sits' },

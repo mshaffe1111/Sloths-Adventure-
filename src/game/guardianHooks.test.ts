@@ -11,6 +11,7 @@ import { GUARDIAN_TOY, guardianLayout, WATCHMAN_ROW } from './direct/guardianHar
 import type { DirectLayout, Setting } from './direct/lay.ts';
 import { GUARD, Guardian, GUARDIANS, type GuardDoes, type GuardEvent, type GuardHim, type GuardianCast, type GuardianRow, type GuardRound, type GuardTell } from './guardian.ts';
 import { guardianPlay, guardianToy } from './guardianPlay.ts';
+import { emptyGuideView } from './dotGuideView.ts';
 import { GameEngine } from './engine.ts';
 import { InputEngine, TUG } from './inputEngine.ts';
 import { bubble } from './pieces/guardianPiece.ts';
@@ -99,7 +100,34 @@ test('the hand can pull down (ENG-W6BASKET), duck (ENG-W5F), and keep its thumb 
   const pads = (d: GuardDoes) => { const all: Pad[] = [], t = real({ knows: (_g, h) => (h.grounded || !d.holds ? d : {}) }); guardianPlay(GUARDIAN_TOY, t.lay, 'normal', { late: 0.1 }, { most: 5, watch: (_s, _q, p) => void all.push(p) }); return all; };
   const pulls = pads({ pull: true }).filter((p) => p.down).length; assert.ok(pulls > 5 && pulls < 20, `${pulls}`); assert.ok(pads({ ducks: true }).filter((p) => p.down).length > 100); const longest = (l: Pad[]) => { let m = 0, n = 0; for (const p of l) m = Math.max(m, (n = p.jump ? n + 1 : 0)); return m; }; assert.ok(longest(pads({ jump: true, holds: true })) > longest(pads({ jump: true })) + 5);
 });
-test('WHO ASKS FOR NOTHING HAS NOTHING: the watchman, his rounds and his row use none of it', () => { const t = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'); for (const k of ['steps', 'runs', 'tugs', 'unstruck', 'fists', 'drifts'] as const) assert.equal(GRAY[k], undefined, k); for (const r of t.q.g.rounds) for (const k of ['brief', 'scene', 'lifts', 'tapBegins', 'tapUndone'] as const) assert.equal((r as GuardRound)[k], undefined, k); assert.equal(GUARD.help.again.secs, 17); assert.equal(t.q.wantsTugs, false); assert.equal(t.q.drifts(), 0); });
+test('GuardRound.dotOut (ENG-W6BASKET): a round that draws Dot itself has her alone, and every other leaves her by him', () => { const t = real({}, [{ dotOut: () => true }]), v = (q: ReturnType<typeof real>) => { q.plays(); q.sim.frame({}); return (q.sim.e as unknown as { guideView(o: unknown): { dotOut?: boolean } }).guideView(emptyGuideView()).dotOut; }; assert.equal(v(t), true); assert.equal(v(real()), false); });
+test('GuardianCast.wants (ENG-W6BASKET): Dot\'s card is told what it must leave to be seen, and nothing by who does not say', () => {
+  const B = { x0: 1, x1: 2, y0: 3, y1: 4 }, told = (t: ReturnType<typeof real>) => { const out: Array<typeof B> = []; t.q.guideWants(out); return out; }; assert.deepEqual(told(real({ wants: () => [B] })), [B]); assert.deepEqual(told(real()), []);
+});
+test('a word of Dot\'s stands longer by her flight, his own does not, and no turn between two rounds waits for it (ENG-W6BASKET: in the real 5-10 one of hers stood 0.4 s)', () => {
+  const words = (who?: 'Dot'): GuardianRow['words'] => [{ when: 'cue', cue: 'x', text: 'The quick one first!', ...(who ? { who } : {}) }], stands = (who?: 'Dot') => { const q = pure({ words: words(who) }, [{}]); q.run(3); q.R[0].does = (t) => t.cue('x'); let s = 0; for (let i = 0; i < 300; i++) { q.run(1 / 30); if (q.g.word) s += 1 / 30; } return s; };
+  assert.ok(Math.abs(stands('Dot') - stands() - GUARD.reads.flies) < 0.08, `${stands('Dot')} ${stands()}`);
+  const turn = (who?: 'Dot') => { const q = pure({ words: words(who) }, [{}]); q.run(3); q.R[0].does = (t) => { t.cue('x'); t.got(9); }; let s = 0; while (q.g.i === 0 && s < 20) { q.run(1 / 30); s += 1 / 30; } return s; }; assert.ok(Math.abs(turn('Dot') - turn()) < 0.08, `${turn('Dot')} ${turn()}`);
+});
+test('GuardRoundRow.opens (ENG-W6BASKET): a round may take longer to begin, the first time; after a lost life it does not', () => {
+  const begins = (g: Guardian) => { let s = 0; while (g.part !== 'plays' && s < 9) { g.step(1 / 30, HIM); s += 1 / 30; } return s; }, long = pure({ rounds: WATCHMAN_ROW.rounds.map((r, i) => (i ? r : { ...r, opens: 3 })) }), a = begins(long.g), b = begins(pure().g); assert.ok(Math.abs(a - b - (3 - GUARD.opens)) < 0.08, `${a} ${b}`); long.g.life(); assert.ok(Math.abs(begins(long.g) - GUARD.opens) < 0.08);
+});
+test('GuardWord.after (ENG-W6BASKET): said only if the round has given that cue before, which needs no words of its own', () => {
+  const words: GuardianRow['words'] = [{ when: 'cue', cue: 'x', after: 'y', text: 'only then' }], no = pure({ words }, [{}]), yes = pure({ words }, [{}]); for (const q of [no, yes]) q.run(3); no.says((t) => t.cue('x')); yes.says((t) => t.cue('y')); yes.says((t) => t.cue('x')); no.run(0.2); yes.run(0.2); assert.equal(no.up(), null); assert.equal(yes.up(), 'only then');
+});
+test('beside his head a bubble keeps its side as long as its line is up, and the next one asks again (ENG-W6BASKET: it jumped to and fro in the real 5-10)', () => {
+  const c = { save() {}, restore() {}, beginPath() {}, fill() {}, stroke() {}, roundRect() {}, translate() {}, scale() {}, moveTo() {}, lineTo() {}, closePath() {}, fillText() {}, measureText: (t: string) => ({ width: t.length * 9 }), canvas: { clientWidth: 844 } } as unknown as CanvasRenderingContext2D, v = { x: 0, y: 0, w: 844, h: 390, zoom: 1 } as never, m = { x: 422, y: 70, head: { x0: 350, x1: 494, y: 90 } }, keeps = { side: 0 };
+  const at = (him: number, k = keeps) => Math.sign(((q) => (q!.x0 + q!.x1) / 2)(bubble(c, 'Everybody at once.', m, v, 1, him, k)) - 422); assert.equal(at(200), 1); assert.equal(at(700), 1, 'it stays'); assert.equal(at(700, { side: 0 }), -1, 'the next line'); assert.match(readFileSync(new URL('./pieces/guardianPiece.ts', import.meta.url), 'utf8'), /host\.player\.x, this\.beside\)/);
+});
+test('GuideView.met (ENG-W6BASKET): in a guardian\'s level the page\'s own help for a second death, for to and fro and for kicks in the air keeps quiet; everywhere else it is as it was', () => {
+  const met = (e: unknown) => (e as { guideView(o: unknown): { met?: boolean } }).guideView(emptyGuideView()).met; const t = real(); t.plays(); assert.equal(met(t.sim.e), true); assert.equal(met(new RealPlay('5-2', 1).e), false);
+  const page = readFileSync(new URL('../components/dot/DotGuide.tsx', import.meta.url), 'utf8'); for (const w of ['v\\.met \\? null : run\\.struggle\\.death', 'v\\.met \\? null : run\\.struggle\\.kick', 'v\\.met \\? null : run\\.struggle\\.step']) assert.match(page, new RegExp(w));
+});
+test("GuardianRow.mercies 'hers' (ENG-W6BASKET): every miss costs a heart but the one the cast itself gives away; unset, the frame's own mercies are as they were", () => {
+  const cost = (row: Partial<GuardianRow>) => { const q = pure(row), out: string[] = []; q.run(3); for (const soft of [false, false, true, false, false, false]) { q.says((t) => t.missed(0, soft)); const m = q.all.filter((e) => e.what === 'miss').at(-1) as { cost: string }; out.push(m.cost); q.run(1.5); } return out; };
+  assert.deepEqual(cost({ mercies: 'hers' }), ['heart', 'heart', 'free', 'heart', 'heart', 'heart']); assert.deepEqual(cost({}), ['free', 'heart', 'free', 'heart', 'free', 'heart']);
+});
+test('WHO ASKS FOR NOTHING HAS NOTHING: the watchman, his rounds and his row use none of it', () => { const t = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'); for (const k of ['steps', 'runs', 'tugs', 'unstruck', 'fists', 'drifts', 'wants'] as const) assert.equal(GRAY[k], undefined, k); for (const r of t.q.g.rounds) for (const k of ['brief', 'scene', 'lifts', 'tapBegins', 'tapUndone'] as const) assert.equal((r as GuardRound)[k], undefined, k); assert.equal(GUARD.help.again.secs, 17); assert.equal(t.q.wantsTugs, false); assert.equal(t.q.drifts(), 0); });
 test("what Pokey says of its own goes from the page's queue as it goes from here: cut short, it is not kept for the next help's place (S-1, W8-PITCH-2, 12-30)", () => {
   const t = real(), log: string[] = [], h = t.e.pieceHost as unknown as { says?: (s: string, w: string) => void; passTip?: (s: string) => void }; Object.assign(h, { says: (s: string) => void log.push(`+${s}`), passTip: (s: string) => void log.push(`-${s}`) });
   (t.q.g.row as { words: GuardianRow['words'] }).words = [{ when: 'cue', cue: 'one', who: 'Pokey', text: 'One long thought of his own, all of it.' }, { when: 'cue', cue: 'two', who: 'Pokey', text: 'Two.' }]; t.plays(); const cue = (c: string) => { t.R[0].does = (g) => g.cue(c); t.sim.frame({}); }, run = (s: number) => { for (let i = 0; i < s * 30; i++) t.sim.frame({}); };
