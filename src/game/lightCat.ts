@@ -18,7 +18,7 @@ import type { GuardHim, GuardRound, GuardTell } from './guardian.ts';
 
 export const CAT = {
   /** the throw: across, up, and what pulls it down (px/s, px/s²); from his hands so high (px); and how it runs out */
-  throw: { vx: 440, vy: 540, g: 1500, from: 48, bounce: 0.34, keeps: 0.5, rolls: 700, home: 0.75 },
+  throw: { vx: 440, vy: 540, g: 1500, from: 48, /** and there his paws have it, before his chest (px) */ paws: [14, 43] as readonly [number, number], bounce: 0.34, keeps: 0.5, rolls: 700, home: 0.75 },
   /** while he runs with the light, the cat's patience runs out only so fast */ onHisWay: 0.35,
   /** no sleeping mushroom so near him (px: none in the picture, upright) for so long (s): Dot says which way; in round three he washed so often, and nobody threw: she says that one may */ far: { sees: 230, secs: 9, washes: 2, /** round three: further from him than this he is not in the picture with Pokey: he does not wash, and Dot sends him there; and so long he is looked at, once he sits (s) */ apart: 420, shown: 1.1 },
   /** so near his landing is on Pokey (px) */ lands: 78, /** so near he takes the light up again (px) */ takes: 26,
@@ -105,7 +105,7 @@ export class CatHall {
   /** what is still dark is out of reach from the ground */
   get tallOnly() { return !this.R.caps.some((c, k) => this.wants(k) && !Number.isNaN(CatHall.reach(c.high))); }
   /** where his hand has it, wherever he is: up on a mushroom, at the top of a hop. (The picture asks again, for he has moved since: lightCatArt.ts drawBead) */
-  inHand(p: { x: number; y: number; facing: number }) { return { x: p.x + p.facing * 20, h: CAT.throw.from + Math.max(0, this.R.floor - p.y) + (this.mode === 'bats' ? 12 * Math.abs(Math.sin((this.t / 0.45) * Math.PI * 2)) : 0) }; }
+  inHand(p: { x: number; y: number; facing: number }) { return { x: p.x + p.facing * CAT.throw.paws[0], h: CAT.throw.paws[1] + Math.max(0, this.R.floor - p.y) + (this.mode === 'bats' ? 12 * Math.abs(Math.sin((this.t / 0.45) * Math.PI * 2)) : 0) }; }
   /** the dark one he stands under */
   private over(x: number): number | null { const i = this.R.caps.findIndex((c, k) => this.wants(k) && Math.abs(c.x - x) < CAT.cap.under); return i < 0 ? null : i; }
   /** he washes, or nods, and nothing more will open his eyes for a while: who knows him waits for that */
@@ -178,7 +178,7 @@ export class CatHall {
     // (where it lies it is the cat's, till it rolls home: whoever fetched it back each time had a cat who began again each time, and no round ever ended)
     else if (b.mode === 'rests') { b.t += dt; if (Math.abs(p.x - b.x) < C.takes && b.h < 20) tell?.cue('soft'); }
     else if (b.mode === 'mouth') { b.x = this.x + this.d * 92; b.h = this.h + (this.mode === 'runs' ? 50 : 30); }
-    else if (b.mode === 'home') { b.t += dt; const u = Math.min(1, b.t / C.throw.home), e = u * u * (3 - 2 * u); b.x = b.from + (p.x - b.from) * e; const up = Math.max(0, R.floor - p.y) * u * u; b.h = Math.max(10, b.vy * (1 - u) + 10 * u + 26 * Math.abs(Math.sin(u * 9)) * (1 - u) + up + (C.throw.from - 10) * Math.max(0, u * 5 - 4)); if (u >= 1) { b.mode = 'held'; this.held = 0; this.log.push('home'); tell?.cue('home'); } }
+    else if (b.mode === 'home') { b.t += dt; const u = Math.min(1, b.t / C.throw.home), e = u * u * (3 - 2 * u); b.x = b.from + (p.x - b.from) * e; const up = Math.max(0, R.floor - p.y) * u * u; b.h = Math.max(10, b.vy * (1 - u) + 10 * u + 26 * Math.abs(Math.sin(u * 9)) * (1 - u) + up + (C.throw.paws[1] - 10) * Math.max(0, u * 5 - 4)); if (u >= 1) { b.mode = 'held'; this.held = 0; this.log.push('home'); tell?.cue('home'); } }
     // HIM
     const looks = b.mode === 'under' ? { x: this.x + this.d * 60, h: 0 } : { x: b.x, h: b.h }; this.eyes.x += (looks.x - this.eyes.x) * Math.min(1, dt * 14); this.eyes.h += (looks.h - this.eyes.h) * Math.min(1, dt * 14);
     const face = (x: number) => { if (Math.abs(x - this.x) > 24) this.d = x < this.x ? -1 : 1; };

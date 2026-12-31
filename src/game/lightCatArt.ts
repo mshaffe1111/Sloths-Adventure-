@@ -3,6 +3,8 @@
  * frame, so that one head looks, listens and nods on every body. HIS EYES ARE PAINTED HERE, for they live: they hang on the light. The tail is a stroke with a will of its own. Every layer in the world's px.
  */
 import { trackAtlas } from './atlasLoader.ts';
+import { jarFrame, jarHeroImage, JAR_AT, POKEY_JAR_FRAMES } from './jarHero.ts';
+import { setJarHero } from './heroSprite.ts';
 import { airs, CAT, type CatHall } from './lightCat.ts';
 import { CAT_EYES, CAT_HALL_URL, CAT_PARTS, LIGHT_CAT_URL, type CatPart } from './lightCatData.ts';
 
@@ -49,15 +51,30 @@ function cap(c: C, x: number, F: number, up: number, lit: boolean, press: number
   c.save(); c.translate(x, F - h); part(c, lit ? 'capLit' : 'capDark', s, sy); c.restore();
   if (spots !== undefined && e > 0.5) SPOTS.forEach(([a, b, r], i) => { const awake = lit || spots > i, X = x + a * 100 * s, Y = F - h + b; if (awake) glow(c, X, Y, 95 * breath, 0.75, GOLD); c.fillStyle = awake ? '#fff3c4' : '#7a83ab'; c.beginPath(); c.ellipse(X, Y, r * e, r * 0.62 * e, 0, 0, 7); c.fill(); });
 }
-/** `part`: its shine lies behind Pokey, and it itself before him */
-export function drawBead(c: C, H: CatHall, t: number, which: 'both' | 'shine' | 'bead' = 'both', /** he has it in his hand: he, as he is drawn */ him?: { x: number; y: number; facing: number }) {
-  const held = H.bead.mode === 'held' && him, b = held ? { ...H.bead, ...H.inHand(him) } : H.bead, bites = b.mode === 'mouth' ? EASED.get(H)?.mouth : undefined; if (b.mode === 'under' || b.h < 0) return; const bx = bites?.x ?? b.x, y = bites?.y ?? H.R.floor - b.h, out = H.mode === 'flat' ? Math.max(0, 1 - Math.max(0, H.t - CAT.pat) * 5) : 1, last = b.mode === 'last'; if (out <= 0) return;
-  if (which !== 'bead') { const beat = 1 + 0.05 * Math.sin(t * 6); glow(c, bx, y, (last ? 62 : 165) * beat, 0.6 * out, LEAF); glow(c, bx, y, (last ? 34 : 74) * beat, 0.95 * out, GOLD); } if (which === 'shine') return;
+/** the light itself */
+function light(c: C, H: CatHall, t: number, bx: number, y: number, out: number, last: boolean) {
+  const b = H.bead;
   const r = (last ? 5.5 : 10.5) * (0.6 + 0.4 * out);
   // (sparks that come after it, and a small cross of light)
   c.fillStyle = '#ffeca0'; for (let k = 0; k < 4; k++) { const a = t * (1.3 + 0.2 * k) + k * 1.7, f = b.mode === 'flies' ? 1 : 0, X = bx - (f * b.vx * (0.035 + 0.035 * k)) + Math.cos(a) * r * 2.2, Y = y + f * b.vy * 0.02 * k + Math.sin(a * 1.3) * r * 1.9; c.beginPath(); c.arc(X, Y, 1.4 + 0.8 * Math.abs(Math.sin(a * 2)), 0, 7); c.fill(); }
   c.fillStyle = 'rgba(255,240,178,.5)'; const q = r * (1.9 + 0.2 * Math.sin(t * 7)); c.beginPath(); for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4, R = k % 2 ? r * 0.95 : q; c.lineTo(bx + Math.cos(a) * R, y + Math.sin(a) * R); } c.closePath(); c.fill();
   c.fillStyle = K.warm; c.strokeStyle = '#d99a33'; c.lineWidth = 1.8; c.beginPath(); c.arc(bx, y, r, 0, 7); c.fill(); c.stroke(); c.fillStyle = K.heart; c.beginPath(); c.arc(bx, y, r * 0.66, 0, 7); c.fill();
+}
+/** THE LIGHT IN HIS PAWS: Pokey as he carries a small light in both arms (jarHero.ts, 8-3's), standing, running, up and down; the light is painted where the jar is, on him, so that it turns and squeezes as he does. Where he is drawn otherwise (hurt), `drawBead` has it before his chest */
+let onHim = false, whose: CatHall | null = null, when = 0;
+const LENT = {
+  img: null as unknown as HTMLImageElement,
+  frame: (n: string) => jarFrame(n) ?? (/hurt|punch|kick|guard|mega/.test(n) ? undefined : (POKEY_JAR_FRAMES.hold as ReturnType<typeof jarFrame>)),
+  over: (c: C, f: { x: number }, dx: number, dy: number, k: number) => { for (const n in POKEY_JAR_FRAMES) if (POKEY_JAR_FRAMES[n].x === f.x && whose) { onHim = true; c.save(); c.translate(dx + JAR_AT[n][0] * k, dy + JAR_AT[n][1] * k); /* (he is squeezed as he lands and leaps; the light stays round) */ const m = c.getTransform?.(), a = m && Math.hypot(m.a, m.b), b = m && Math.hypot(m.c, m.d); if (a && b) c.scale(Math.sqrt(b / a), Math.sqrt(a / b)); light(c, whose, when, 0, 0, 1, false); c.restore(); return; } },
+};
+export function carries(H: CatHall, t: number): void {
+  onHim = false; const img = jarHeroImage(); if (H.bead.mode !== 'held' || !img) { setJarHero(null); return; } whose = H; when = t; LENT.img = img; setJarHero(LENT);
+}
+/** `part`: its shine lies behind Pokey, and it itself before him */
+export function drawBead(c: C, H: CatHall, t: number, which: 'both' | 'shine' | 'bead' = 'both', /** he has it in his hand: he, as he is drawn */ him?: { x: number; y: number; facing: number }) {
+  const held = H.bead.mode === 'held' && him, b = held ? { ...H.bead, ...H.inHand(him) } : H.bead, bites = b.mode === 'mouth' ? EASED.get(H)?.mouth : undefined; if (b.mode === 'under' || b.h < 0) return; const bx = bites?.x ?? b.x, y = bites?.y ?? H.R.floor - b.h, out = H.mode === 'flat' ? Math.max(0, 1 - Math.max(0, H.t - CAT.pat) * 5) : 1, last = b.mode === 'last'; if (out <= 0) return;
+  if (which !== 'bead') { const beat = 1 + 0.05 * Math.sin(t * 6); glow(c, bx, y, (last ? 62 : 165) * beat, 0.6 * out, LEAF); glow(c, bx, y, (last ? 34 : 74) * beat, 0.95 * out, GOLD); } if (which === 'shine') return;
+  if (which === 'bead' && held && onHim) return; light(c, H, t, bx, y, out, last);
 }
 export interface Pose { /** the light of his collar, where it is not his rule's to say */ pact?: number; /** his shoulders and his hips over the floor (px) */ front: number; back: number; /** how long he is */ long: number; /** his hips to the side: the wiggle */ sway: number; head: number; /** his pupils, 0 slits to 1 all black */ wide: number; shut?: number; ears: number; tail: number; paw: number; lick?: number; at?: number; ask?: boolean; walk?: number; you?: boolean; /** one eye open: he is only washing, you see */ peeks?: boolean; /** he looks the other way */ aloof?: boolean }
 /** what he is doing now, as a pose */

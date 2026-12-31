@@ -6,7 +6,7 @@ import { sound } from './audio.ts';
 import { GUARDIANS, type GuardDoes, type GuardianCast, type GuardianRow } from './guardian.ts';
 import { drawHeroSprite } from './heroSprite.ts';
 import { CAT, CatHall, CatRound, type CatRow } from './lightCat.ts';
-import { drawBead, drawCat, drawHall, drawMarks } from './lightCatArt.ts';
+import { carries, drawBead, drawCat, drawHall, drawMarks } from './lightCatArt.ts';
 
 /** his row, and the hall he guards */
 export interface CatGuardianRow extends GuardianRow { hall: CatRow }
@@ -46,7 +46,7 @@ export const CAT_CAST: GuardianCast = {
   },
   draw(c, layer, host, g) {
     const H = hallOf(g), over = H.mode === 'leaps' || H.flat < 1.2;
-    if (layer === 'world') { drawHall(c, H, host.view, host.t); drawBead(c, H, host.t, 'shine', host.player); if (!over) drawCat(c, H, host.t); if (H.bead.mode !== 'held') drawBead(c, H, host.t, 'bead'); }
+    if (layer === 'world') { carries(H, host.t); drawHall(c, H, host.view, host.t); drawBead(c, H, host.t, 'shine', host.player); if (!over) drawCat(c, H, host.t); if (H.bead.mode !== 'held') drawBead(c, H, host.t, 'bead'); }
     else if (layer === 'front') { if (over) drawCat(c, H, host.t); if (H.bead.mode === 'held') drawBead(c, H, host.t, 'bead', host.player); /* (one thing over his head at a time) */ if (!g.word) drawMarks(c, H); }
   },
   // (under his paw: flat as a leaf, and then himself again)
