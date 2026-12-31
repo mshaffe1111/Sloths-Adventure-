@@ -10,6 +10,7 @@ import { recorder } from './playRecorder.ts';
 import { RealPlay } from './realPlay.ts';
 import { generateStage, type GeneratedStage } from './stageGenerator.ts';
 import type { PieceHost, PieceKind } from './stagePiece.types.ts';
+import { everyLevel } from './everyLevel.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { PIECE_KINDS } from './pieces/index.ts';
 
@@ -22,7 +23,7 @@ export function forNothing(kinds: readonly PieceKind[], stages: ReadonlyArray<re
 }
 const host = (new RealPlay('1-1', 1).e as unknown as { pieceHost: PieceHost }).pieceHost;
 test('no piece asks for a picture at the start of a level it is not in: every level of the game', () => {
-  const all = generateAllLevels().filter((l) => !l.secret).map((l) => [l.id, generateStage({ ...l, unlocked: true })] as const); assert.ok(all.length >= 100, `${all.length} levels`);
+  const all = everyLevel().map((l) => [l.id, generateStage({ ...l, unlocked: true })] as const); assert.ok(all.length >= 101 && all.some(([id]) => id === 'S-1'), `${all.length} levels`);
   assert.deepEqual(forNothing(PIECE_KINDS, all, host), []);
 });
 test('planted: a kind that asks first and looks after is seen', () => {

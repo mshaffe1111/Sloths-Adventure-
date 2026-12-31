@@ -11,7 +11,7 @@ import { GUARDIAN_TOY, guardianLayout } from './direct/guardianHarness.ts';
 import { GameEngine } from './engine.ts';
 import { Ferry, FERRY, ferryFaults } from './ferry.ts';
 import { bellyAt } from './pieces/ferryPaint.ts';
-import { GOES, type FerryPiece } from './pieces/ferryPiece.ts';
+import { GOES, guestOut, type FerryPiece } from './pieces/ferryPiece.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 
 plantConfig(threadFixtureLevel(FERRY_TOY));
@@ -212,4 +212,39 @@ test('TWO NEVER SPEAK ON TOP OF EACH OTHER: the same word is drawn once, another
   const T = guardianToy(FERRY_TOY, () => ferryPainted(ferryLayout()), 'normal'), pc = T.q as unknown as { talk: Array<{ x: number; y: number; w: number; h: number; text: string }>; bubble(...a: unknown[]): void }, host = (T.sim.e as unknown as { pieceHost: PieceHost }).pieceHost; T.q.resume(host, [2]); for (let i = 0; i < 40; i++) T.sim.frame({});
   const c = new Proxy({} as Record<string, unknown>, { get: (o, k) => (k in o ? o[k as string] : () => ({ width: 10 })), set: (o, k, v) => { o[k as string] = v; return true; } }), at = FERRY_LAID.x + 60, y = FERRY_LAID.y, g = (said: number) => ({ s: 60, v: 0, swims: 0, said, grips: 0, stops: 0, comes: 0 });
   pc.talk.length = 0; pc.bubble(c, host, g(0), 0, 0, at, 8, y); pc.bubble(c, host, g(0), 0, 1, at + 12, 8, y); assert.equal(pc.talk.length, 1, 'Oh. on Oh.'); pc.bubble(c, host, g(9), 1, 1, at + 12, 8, y); assert.equal(pc.talk.length, 2); const [a, b] = pc.talk; assert.ok(b.y <= a.y - a.h, `${a.y} ${b.y}`);
+});
+test('THE END, THE THREE WHO CAME ALONG: ashore, or in the air, or on his belly; never on nothing while he is under; and all ashore before the crown is on him (ENG-W5H, 12-30: two of them stood in the air for a second)', () => {
+  for (const from of [-185, -100, 0, 60, 150]) for (const i of [0, 1, 2]) { const f = new Ferry(FERRY_LAID, 3); f.give(); let was = -999, air = 0; for (let n = 0; n < 30 * 5; n++) { f.step(1 / 30, { x: FERRY_LAID.x, on: true }); const q = guestOut(f, from, i); assert.ok(q.s >= was - 1e-6); was = q.s; if (q.air) air++; if (f.t > 1.5 && f.t < 2 && q.s <= FERRY.tip - 14) assert.ok(q.air, `${from}, ${i}: on nothing at ${f.t.toFixed(2)}`); if (f.t > 2.15 && q.s < FERRY.neck) assert.ok(Math.abs(q.y - f.surface(FERRY_LAID.x + q.s) - bellyAt(q.s)) < 1, `${from}, ${i}: over his belly at ${f.t.toFixed(2)}`); if (f.t > 2.9) assert.ok(q.s > FERRY.tip, `${from}, ${i}: still on him at ${f.t.toFixed(2)}`); } }
+});
+test('"TO THE OTHER END!" IS TAKEN BACK as soon as he lies level, and when it is done (12-30: her card stood on through the whole end)', () => {
+  const T = guardianToy(FERRY_TOY, ferryLayout, 'normal'), host = (T.sim.e as unknown as { pieceHost: PieceHost }).pieceHost, log: string[] = []; Object.assign(host, { help: (text: string) => log.push(text), helped: (about: string) => log.push(`back ${about}`) }); T.q.resume(host, [2]); const f = (T.q as unknown as FerryPiece).f, p = T.sim.p;
+  const walk = (to: number, secs: number, till: () => boolean) => { for (let i = 0; i < secs * 30 && !till(); i++) { const s = f.s(p.x); T.glass(true); T.sim.frame(Math.abs(s - to) < 14 ? {} : s < to ? { right: true } : { left: true }); p.hp = 5; } };
+  walk(165, 60, () => log.includes('To the other end!')); assert.ok(log.includes('To the other end!'), 'she never flew'); const at = log.length; f.give(); for (let i = 0; i < 45; i++) T.sim.frame({}); assert.equal(log[at], 'back ferry:end'); assert.equal(log.filter((q) => q.startsWith('back')).length, 1 + log.slice(0, at).filter((q) => q.startsWith('back')).length);
+});
+test('WHAT DOT SAYS ON THE RIVER IS READ TO ITS END: no wave and no bow begins while she speaks, and nobody is told to do what he is doing (the lead, 12-31: "Stand where nobody else stands!" stood 1.6 s in a child\'s play of the real game, his bow cut it off; and "He bows!" came late after it, 1.4 to 2.3 s)', () => {
+  const short: string[] = [], told = new Map<string, number>(); let helped = 0;
+  for (const set of ['normal', 'easy'] as const) for (let k = 0; k < 24; k++) {
+    // (hands that come late, and now and then go the wrong way: a child's)
+    let was: { word: { text: string; who?: string; when: string }; t: number } | null = null, hearts = 0, n = 0, goes: -1 | 0 | 1 = 0; let x = 7 + 13 * k; const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647;
+    play(set, (f, s) => { if (n++ % (10 + (k % 5) * 3) === 0) { const w = f.guests.reduce((q, z) => q + (z.swims > 0 ? 0 : FERRY.each[set] * z.s), 0), at = Math.max(-185, Math.min(160, -w - 185 * (f.heave(0.35) + f.bowing(0.9)))); goes = rnd() < (k % 4) * 0.12 ? (rnd() < 0.5 ? -1 : 1) : Math.abs(s - at) < 20 ? 0 : s < at ? 1 : -1; } return goes; }, 110, 3, (T, f) => {
+      const g = T.q.g, W = g.word, life = g.count[2].lives; if (W?.word.when === 'help' && W.t < 0.05 && life === hearts) helped++;
+      if (was && was.word !== W?.word && was.word.who === 'Dot' && life === hearts && g.part === 'plays') { told.set(was.word.text, (told.get(was.word.text) ?? 0) + 1); if (was.t < 3.1) short.push(`${set} ${k}: ${was.word.text} ${was.t.toFixed(1)}`); }
+      hearts = life; was = W ? { word: W.word, t: W.t } : null;
+    });
+  }
+  assert.deepEqual(short, []); assert.ok(helped > 5, `${helped}`); assert.ok([...told.keys()].some((q) => /^He bows/.test(q)) && [...told.keys()].some((q) => /^Stand where/.test(q)), [...told].join(' | '));
+});
+test('AND IN ROUNDS ONE AND TWO: her help waits while he runs up, or while the jaws are open, and he neither tips nor gapes till it is read (12-31: "Go close! When he gapes, run back!" stood 1.3 s in the real game)', () => {
+  const short: string[] = []; let helped = 0; for (const r of [1, 2] as const) for (const set of ['normal', 'easy'] as const) for (let k = 0; k < 40; k++) {
+    let was: { word: { text: string; who?: string; when: string }; t: number } | null = null, n = 0, goes: -1 | 0 | 1 = 0; let x = 7 + 13 * k; const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647;
+    play(set, (f, s) => { if (n++ % (10 + (k % 5) * 3) === 0) { const at = r === 1 ? (f.mode === 'tip' ? (f.dir > 0 ? -170 : 150) : -10) : f.mode === 'gape' ? (f.saw < 0 ? 120 : -150) : f.mode === 'slam' ? s : 60; goes = rnd() < 0.2 + (k % 4) * 0.12 ? (rnd() < 0.5 ? -1 : 1) : Math.abs(s - at) < 20 ? 0 : s < at ? 1 : -1; } return goes; }, 110, r, (T) => {
+      const g = T.q.g, W = g.word; if (was && was.word !== W?.word && was.word.when === 'help' && g.i === r - 1 && !g.count[r - 1].lives) { helped++; if (was.t < 3.4) short.push(`${r} ${set} ${k}: ${was.word.text} ${was.t.toFixed(1)}`); } was = W ? { word: W.word, t: W.t } : null;
+    });
+  }
+  assert.deepEqual(short, []); assert.ok(helped > 8, `${helped}`);
+});
+test('"MIND HIS MOUTH!" IS SAID OF WHAT IS IN THE PICTURE: once, on his back, with his teeth to be seen; on the bank she only calls him over (W8-PITCH-2 by the lead, 12-31: upright she said it of a tail)', () => {
+  const MOUTH = 'Mind his mouth!';
+  const T = guardianToy(FERRY_TOY, ferryLayout, 'normal'); for (let i = 0; i < 30 * 16; i++) { T.glass(true); T.sim.frame({}); } assert.ok(T.q.g.hasSaid('Come on, Pokey! Walk on to his back!')); assert.equal((T.q as unknown as FerryPiece).f.mode, 'bank'); assert.equal(T.q.g.hasSaid(MOUTH), false, 'on the bank');
+  for (const set of ['normal', 'easy'] as const) { let up = 0, was = false, cam = false; const r = play(set, RUNS, 25, 1, (Q, f) => { if (!cam) { cam = true; const e = Q.sim.e as unknown as { updateCamera(d: number): void; applyZoom(): void }; e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(d: number): void }).updateCamera.bind(e); Object.assign(e, { viewCssW: 390, viewCssH: 844, introT: 99 }); e.applyZoom(); } const is = Q.q.g.word?.word.text === MOUTH, v = (Q.sim.e as unknown as { pieceHost: PieceHost }).pieceHost.view; if (is && !was) { up++; assert.notEqual(f.mode, 'bank'); assert.ok(v.x + v.w > FERRY_LAID.x + FERRY.tip - 40, `${v.x + v.w}`); } was = is; }); assert.ok(r.T.q.g.hasSaid(MOUTH), set); assert.equal(up, 1); }
 });

@@ -19,7 +19,6 @@
  *   w2-props      a river (World 2's logs and pads, wherever a river runs)
  *   bad-water     Worlds 6-10's dirty water, when the stage has water
  *   bounce        the bounce mushrooms
- *   crumble-tile  the painted crumbling tiles, when it has any
  *   first-kit     World 1's sheet, for the few pictures only it has (firstKit.ts); Worlds 1 and 5 ask for it anyway
  *   dry-bough     the dry, cracked bough (dryBough.ts), when it has a bough that breaks in a world that borrows World 1's painted log
  *   crumble       World 7's set (stageSheets.ts), every World 7 stage but the lair
@@ -152,7 +151,6 @@ export function builtStageKeys(st: BuiltStage): string[] {
   if (st.rivers?.length) out.add('w2-props');
   if (w >= 6 && (st.waterY !== undefined || !!st.rivers?.length)) out.add('bad-water');
   if (st.platforms.some((p) => p.type === 'bouncy')) out.add('bounce');
-  if (st.platforms.some((p) => p.crumbleAfter !== undefined)) out.add('crumble-tile');
   if (SHOWS_BREAK.has(w) && !KIT_FRAMES[w]?.branchCreak && st.platforms.some(breaks)) out.add('dry-bough');
   // (a laid chase draws its sections off the long-branch sheet, which loaded on the first section drawn: flat brown bars for the first
   // frames a chase came on screen, B2 11-14)

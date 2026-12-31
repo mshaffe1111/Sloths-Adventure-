@@ -6,7 +6,6 @@ import { checkForUpdate, markUpdateAvailable } from './game/updates.ts';
 import { armFullscreen } from './game/fullscreen.ts';
 import { browserStore } from './game/saveFile.ts';
 import { moveStoredStoryFlags } from './game/storyFlags.ts';
-import './game/wayOut.ts'; // (for the build alone: pictures a page of the last version may still ask for)
 
 // a game saved by 0.9.6 or before keeps its story flags in the old shape: move them once, before anything reads them (storyFlags.ts)
 try {

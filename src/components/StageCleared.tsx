@@ -10,7 +10,7 @@ import { clueHeading, getStageClue } from './stageClue.ts';
 import type { StageStats } from '../game/badges.ts';
 import { ClrChips, ClrRibbon, useShortScreen, type ChipSpec } from './ClrParts.tsx';
 import { thingUrl } from '../game/thingArt.ts';
-import { floraChip, praiseFor, showsScore, totalKills } from './stageSummary.ts';
+import { floraChip, foesMet, praiseFor, showsScore } from './stageSummary.ts';
 import { ModeChip } from './ModeChip.tsx';
 import { stageMark, stageTitle } from '../game/extraStages.ts';
 import { confettiPieces, type ConfettiPiece } from './fx/confetti.ts';
@@ -188,7 +188,7 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
   }
   // [ENG-W5F] (a level with golden orchid posts: how many he carries home for her; never a meter in play)
   if (stats?.orchids) extra.push({ label: 'Orchids', value: `${stats.orchids.got}/${stats.orchids.of}`, colour: stats.orchids.got >= stats.orchids.of ? '#fde68a' : undefined });
-  if (stats) extra.push({ label: 'Foes', value: String(totalKills(stats)) });
+  const foes = foesMet(stats); if (foes !== null) extra.push({ label: 'Foes', value: String(foes) });
   // hits are the hearts knocked off him; a fall into a pit or the water costs a life with no hit, so lives lost get their own chip
   // ("Hits taken 0" after three falls read as a lie, 2026-10-25), and the green "clean run" colour only shows when neither happened
   if (stats) extra.push({ label: 'Hits taken', value: String(stats.heartsLost), colour: stats.heartsLost === 0 && stats.livesLost === 0 ? '#6ee7b7' : undefined });
@@ -247,8 +247,8 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
                 <img className="clr-mini" src={THORNBARK_FREE} width={129} height={130} draggable={false} alt="Thornbark sits there, free of his thorns" />
               </div>
             )}
-            {/* the medals this run earned, under the stars (UI-9; sideways, beside them, where there is no height to spare) */}
-            {!short && medalRow.length > 0 && <Medals medals={medalRow} on={medalsIn} size={38} />}
+            {/* the medals this run earned, under the stars (UI-9; sideways, beside them, where there is no height to spare; the secret stage has no stars, and until 12-30 its medal was on no card held sideways) */}
+            {(!short || secret) && medalRow.length > 0 && <Medals medals={medalRow} on={medalsIn} size={short ? 30 : 38} />}
           </div>
 
           {!secret && (
@@ -268,7 +268,7 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
               ] : []),
             ];
             // on a phone held sideways everything goes in one row to save height; upright, two rows of three (UI-1)
-            if (upright) return <ClrChips chips={uprightChips([...main, ...extra])} cols={3} />;
+            if (upright) { const up = uprightChips([...main, ...extra]); /* (four of them: two and two, no box alone in its row) */ return <ClrChips chips={up} cols={up.filter((c) => !c.icons?.length).length === 4 ? 2 : 3} />; }
             return short ? <ClrChips chips={[...main, ...extra].map(shortLabel)} small /> : (
               <>
                 <ClrChips chips={main} />

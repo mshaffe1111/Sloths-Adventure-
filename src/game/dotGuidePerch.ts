@@ -670,6 +670,35 @@ export const PUNCH_REACH = 90;
 export function onFaces(v: GuideView, x: number, y: number, m = 4): boolean {
   return !!v.faces?.some((b) => x + DOT_HALF.w + m > toScreenX(v, b.x0) && x - DOT_HALF.w - m < toScreenX(v, b.x1) && y + DOT_HALF.h + m > toScreenY(v, b.y0) && y - DOT_HALF.h - m < toScreenY(v, b.y1));
 }
+/** a guardian's face and his open words on the screen, a little room round them */
+export const faceRects = (v: GuideView, m = 6): Rect[] => (v.faces ?? []).map((b) => ({ x0: toScreenX(v, b.x0) - m, y0: toScreenY(v, b.y0) - m, x1: toScreenX(v, b.x1) + m, y1: toScreenY(v, b.y1) + m }));
+/**
+ * HER CARD WHERE A GUARDIAN IS MET (the lead, 12-31): it chooses its place once, for all the time of its line. At the top of the screen, at one side, at the other or between, clear of what the page itself hangs there (the hearts,
+ * the lives, the menu): sideways beside them, upright, where a card is nearly as wide as the screen, under them; or a little lower; upright also in the ground under his feet. It takes the one that lies least on his face, his open words, what the
+ * guardian wants seen (his cast's `wants`) and Pokey's way from side to side; of two as good, the farther from his face, or the side the guardian himself names (GuideView.corner). `from`: it gives way to a face, once: any place but that.
+ */
+export function guardianCorner(v: GuideView, w: number, h: number, safe: SafeArea, from?: { x: number; y: number }): { bub: BubblePlace; dot: { x: number; y: number }; clear: boolean } {
+  const r = safe.rect, port = v.cssH > v.cssW, never = safe.never ?? [], tag = BUBBLE_TAG_H, box = (x: number, y: number): Rect => ({ x0: x, y0: y - tag, x1: x + w, y1: y + h });
+  const faces = faceRects(v, 24), f = v.faces?.[0], fx = f ? toScreenX(v, (f.x0 + f.x1) / 2) : v.cssW / 2, fy = f ? toScreenY(v, (f.y0 + f.y1) / 2) : 0, lane = guardianLane(v), him = pokeyRect(v, 12), wants = wantBoxes(v, v.wants, 0, []);
+  const at: Array<{ x: number; y: number; side: 'left' | 'mid' | 'right'; /** it is taken only when the ones over it are not free */ less?: number; low?: true }> = [];
+  for (const side of ['left', 'right', 'mid'] as const) {
+    const x0 = side === 'left' ? r.x0 : side === 'right' ? r.x1 - w : (r.x0 + r.x1 - w) / 2; let x = x0, under = r.y0;
+    for (const k of [...never].sort((a, b) => (side === 'right' ? b.x0 - a.x0 : a.x1 - b.x1))) if (overlap(box(x, r.y0), k) > 0) x = side === 'right' ? Math.max(r.x0, k.x0 - 8 - w) : Math.min(r.x1 - w, k.x1 + 8);
+    for (const k of [...never].sort((a, b) => a.y1 - b.y1)) if (overlap(box(x0, under), k) > 0) under = k.y1 + tag + 6;
+    if (port) at.push({ x: x0, y: under, side }, { x: x0, y: under + h + tag + 90, side, less: 300 }, { x: x0, y: Math.min(r.y1 - h, lane.y1 + tag + 12), side, less: 900, low: true }); else at.push({ x, y: r.y0, side }, { x: x0, y: under > r.y0 ? under : r.y0 + h + tag + 30, side, less: 500 });
+  }
+  let best = at[0], cost = Infinity, clear = false;
+  for (const q of at) {
+    if (from && Math.abs(q.x - from.x) < w / 2 && Math.abs(q.y - from.y) < h) continue;
+    // (how much of the card lies on a thing, 0 to 1; on his face or on Pokey not even a corner of it, while there is another place)
+    const b = box(q.x, q.y), on = (ks: readonly Rect[]) => ks.reduce((n, k) => n + overlap(b, k), 0) / (w * (h + tag)), face = on(faces), me = on([him]);
+    const c = (q.less ?? 0) + (on(never) > 0 ? 1e6 : 0) + (face > 0 ? 1500 + 4000 * face : 0) + (me > 0 ? 1500 + 4000 * me : 0) + 700 * on(wants) + 600 * on(safe.keepOut) + 400 * on([lane]) - 0.6 * Math.hypot(q.x + w / 2 - fx, q.y + h / 2 - fy) + (q.side === 'mid' ? 60 : 0) + (v.corner && q.side !== v.corner ? 400 : 0);
+    if (c < cost) { cost = c; best = q; clear = !faceRects(v, 0).some((k) => overlap(b, k) > 0); }
+  }
+  const dx = best.x + w / 2 < v.cssW / 2 ? w - 30 : 18; return { bub: { x: best.x, y: best.y, tail: best.low ? 't' : 'b', at: dx, cost: 0 }, dot: { x: best.x + dx + 8, y: best.low ? best.y - tag - 24 : best.y + h + 34 }, clear };
+}
+/** where Pokey comes in a guardian's room, from side to side: the ground he runs on and one hop over it */
+export function guardianLane(v: GuideView): Rect { const r = pokeyRect(v, 0), hop = JUMP_RISE_1 * v.zoom; return { x0: 0, y0: r.y0 - (v.grounded ? hop : 0), x1: v.cssW, y1: r.y1 + (v.grounded ? 8 : hop) }; }
 /** the place itself, or, when it is on one, the nearest that is on none and not on Pokey; none at all: as it is */
 function offFaces(v: GuideView, at: { x: number; y: number }): { x: number; y: number } {
   if (!onFaces(v, at.x, at.y)) return at;

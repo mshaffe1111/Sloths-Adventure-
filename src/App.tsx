@@ -793,7 +793,7 @@ export default function App() {
   // words and things on that chip, for a still of the widest case; `more` what the level itself says: its deed, `less`)
   if (import.meta.env.DEV && typeof window !== 'undefined') {
     (window as unknown as { __win?: (id: string, stars: number, medals?: string[], found?: StageStats['found'], more?: Partial<StageStats>) => void }).__win = (id: string, stars: number, medals?: string[], found?: StageStats['found'], more?: Partial<StageStats>) => {
-      const lvl = allLevels.find((l) => l.id === id);
+      const lvl = id === THORNBARK_LEVEL.id ? THORNBARK_LEVEL : allLevels.find((l) => l.id === id);
       if (!lvl) return;
       setActiveLevel(lvl);
       setStarsEarned(stars);
@@ -1470,8 +1470,8 @@ export default function App() {
         <StoryPlayer
           key={`replay${replay.i}${replay.queue[replay.i].id}`}
           panels={scenePanels(replay.queue[replay.i], { finds: foundIds, thornHeart, bossName: (w) => (WORLDS_DATA[w - 1] || WORLDS_DATA[0]).bossName })}
-          finishLabel={replay.i + 1 < replay.queue.length ? 'Next scene' : 'Back'}
-          skipLabel={replay.queue.length > 1 ? 'Skip scene' : 'Back'}
+          finishLabel={replay.i + 1 < replay.queue.length ? 'Next scene' : 'Done'}
+          skipLabel={replay.queue.length > 1 ? 'Skip scene' : 'Close'}
           onFinish={() => {
             const e = replay.queue[replay.i];
             if (e.memory) markMemorySeen(e.memory);
@@ -1489,8 +1489,8 @@ export default function App() {
         <StoryPlayer
           key={memoryPlay.id}
           panels={MEMORIES[memoryPlay.id].panels}
-          finishLabel="Back"
-          skipLabel={MEMORIES[memoryPlay.id].kind === 'memory' ? 'Skip memory' : 'Skip scene'}
+          finishLabel={memoryPlay.back === 'victory' ? 'Onward' : 'Done'} /* (it said "Back", beside the button that turns a page back) */
+          skipLabel={memoryPlay.back === 'satchel' ? 'Close' : MEMORIES[memoryPlay.id].kind === 'memory' ? 'Skip memory' : 'Skip scene'}
           onFinish={() => {
             markMemorySeen(memoryPlay.id);
             const back = memoryPlay.back;

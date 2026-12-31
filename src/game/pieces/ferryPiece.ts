@@ -15,9 +15,11 @@ import { bellyAt, CROCUS_ART, drawBough, drawDeep, drawDepth, drawCrocus, drawCr
 
 export interface FerryLaid { row: FerryRow; /** the floor's id */ id: number }
 /** THE RIVER GOES BY between two rounds: so far (px), so fast (px/s), and so it sets off (px/s²) */
-export const GOES = { by: 1400, /** and the village behind so much further: then no bright flower of the bank stands alone over his back in round two (a newcomer took it for a sign, DIRECT-65) */ drifts: 1.5, fast: 640, sets: 700, /** he hangs on the liana so long, and is let down: caught, and as the round is over (s) */ hangs: 1.8, over: 0.7 } as const;
+export const GOES = { by: 1400, /** and the village behind so much further: then no bright flower of the bank stands alone over his back in round two (a newcomer took it for a sign, DIRECT-65) */ drifts: 1.5, fast: 640, sets: 700, /** he hangs on the liana so long, and is let down: caught, and as the round is over (s) */ hangs: 1.8, over: 0.7, /** her help waits while he is doing it, but not longer than so after the last word was over, so that nobody hears nothing for 20 s (s) */ quiet: 14 } as const;
 /** in round three so much of the water before his jaws is in the picture (px), upright too: the wave comes from there */
 const AHEAD = 110;
+/** what "To the other end!" is about, by name, so that it can be taken back */
+const ABOUT_END = 'ferry:end';
 /** his hands reach so far over his feet as he hops, and a little more (px) */
 const HANDS = 128;
 /** THE CROWN, at the end (s): it bobs up beside him so far from his middle (px); Pokey goes for it, so fast (px/s), carries it over his head, and it sits on what is uppermost of him: his chin */
@@ -35,9 +37,11 @@ export class FerryRule implements GuardRound {
     else if (this.easy && (e === 'dunk' || e === 'oh')) this.bad.push(this.row.x + FERRY.rest);
   }
   /** (Dot's words for what has just happened: the row's own, by name. Said past the frame they were never on the screen: it keeps every other line down while he plays, 12-30) */ readonly cues: string[] = [];
-  step(_dt: number, _him: GuardHim, tell: GuardTell) { for (const c of this.cues.splice(0)) tell.cue(c); for (; this.got > 0; this.got--) tell.got(); for (const x of this.bad.splice(0)) tell.missed(x); }
+  step(dt: number, _him: GuardHim, tell: GuardTell) { this.quiet = this.speaks ? 0 : this.quiet + dt; for (const c of this.cues.splice(0)) tell.cue(c); for (; this.got > 0; this.got--) tell.got(); for (const x of this.bad.splice(0)) tell.missed(x); }
   again() { this.f = new Ferry(this.row, this.n, this.easy, this.need); this.got = 0; this.bad = []; this.missed = false; }
   given() { this.f.give(); }
+  /** a word is up (the piece says so); and so long none was (s) */ speaks = false; private quiet = 0;
+  /** nobody is told to do what he is doing, nor what is as good as done; nor does it wait behind another word, till it is no longer true */ get helpWaits(): boolean { return this.speaks || (this.quiet < GOES.quiet && (this.f.doing || this.hangs)) || (this.f.nearly && (this.quiet < GOES.quiet || this.f.gaining)); }
   /** a lamp is dark or lit, never half (the lead, 12-29): half lit it sent READ-2 looking for its other half */
   readonly glows = 0;
 }
@@ -77,7 +81,7 @@ const crown = (c: C) => { c.fillStyle = '#d9d2b0'; c.beginPath(); c.moveTo(-20, 
 export class FerryPiece extends GuardianPiece {
   readonly helps = true as const;
   readonly said: Array<{ t: number; round: number; what: FerryEvent | 'splash'; s: number; a: number }> = [];
-  private toss: { in: number; up: number; vx: number } | null = null; /** thrown, he flies where he was thrown: a thumb held towards the teeth flew him straight back into them */ private flies: { vx: number; t: number } | null = null; private push = 0; private was = NaN; /** how far the tail stands up, 0 to 1 */ private stood = 0; private inside = false; /** how far his head is turned back, 0 to 1 */ private face = 0; /** water flung up, 1 to 0 */ private drops = 0; private shown = false; private shake = 0; /** his crown hops: he saw him as near as can be (1 to 0) */ private hop = 0; /** round two, till the first lamp (s) */ private dark = 0; /** since her last word (s), and the bites she knows of */ /** round one: so long he stands halfway up (s), and how often she has said it */ private half = 0; private halfAt = 0; private lowest = -999;
+  private toss: { in: number; up: number; vx: number } | null = null; /** thrown, he flies where he was thrown: a thumb held towards the teeth flew him straight back into them */ private flies: { vx: number; t: number } | null = null; private push = 0; private was = NaN; /** how far the tail stands up, 0 to 1 */ private stood = 0; private inside = false; /** how far his head is turned back, 0 to 1 */ private face = 0; /** water flung up, 1 to 0 */ private drops = 0; private shown = false; private warned = false; private shake = 0; /** his crown hops: he saw him as near as can be (1 to 0) */ private hop = 0; /** round two, till the first lamp (s) */ private dark = 0; /** since her last word (s), and the bites she knows of */ /** round one: so long he stands halfway up (s), and how often she has said it */ private half = 0; private halfAt = 0; private lowest = -999;
   private thumb = { way: 0 as -1 | 0 | 1, for: 0 }; private hung = 0; /** the river runs past him (px), and how fast now (px/s) */ private ran = 0; private runs = 0; /** the fish: how frightened (1 to 0), and how far they have fled (px) */ private fright = 0; private fled = 0; /** how far he has swum from the bank (px), and how fast he goes */ private gone = 0; private speed = 0; private seen: Ferry; private readonly bank: Platform | undefined; /** in paint the far bank is a piece of ground like the first */ private readonly shore: Platform | undefined; private readonly bankX: number; private readonly vineX: number; private readonly vineY: number; private fetched = false;
   constructor(readonly laid: FerryLaid, host: PieceHost, room: (r: NonNullable<GeneratedStage['room']>) => void, private readonly liana: Vine) {
     const row = laid.row; GUARDIANS.ferryman = { ...FERRYMAN, rounds: (g, easy) => ([1, 2, 3] as const).map((n) => new FerryRule(row, n, easy, (easy ? g.easyNeed : undefined) ?? g.need)) };
@@ -103,7 +107,7 @@ export class FerryPiece extends GuardianPiece {
     const f = this.f, g = this.g, R = f.row, F = FERRY, p = host.player, fl = this.floor(host);
     const on = host.standingOnId === fl.id && p.grounded, before = f.surface(p.x), lands = on && Number.isFinite(this.was) ? this.was : 0, hangs = p.isVineSwinging || p.climbing; this.was = on ? NaN : Math.max(0, p.vy); this.rule.hangs = hangs;
     const way = host.steer ?? 0; this.thumb = way === this.thumb.way ? { way, for: this.thumb.for + dt } : { way, for: 0 };
-    for (const e of f.step(dt, { x: p.x, on, lands, hangs, thumb: this.thumb })) { this.rule.tells(e); this.does2(e, host); }
+    this.rule.speaks = !!g.word; f.hushed = g.word?.word.who === 'Dot' && (g.i === 2 || g.word.word.when === 'help'); for (const e of f.step(dt, { x: p.x, on, lands, hangs, thumb: this.thumb })) { this.rule.tells(e); this.does2(e, host); }
     // (out on the river nothing of it begins before the frame says so)
     if (f.round > 1 && g.part === 'opens') f.t = 0;
     // (who only hangs there is let down again)
@@ -133,6 +137,8 @@ export class FerryPiece extends GuardianPiece {
     if (!on && !hangs && p.y > Math.max(R.water, y) + 46 && p.x > R.x + F.bank - this.gone) { sound.playSplash(); this.say('splash', host); this.rule.tells('splash'); const back = this.gone < 1 ? { x: R.x + F.bank - 60, y: R.bank } : { x: R.x - 60, y: f.surface(R.x - 60) }; host.setBack(back.x, back.y, 'loss'); }
     // (upright his teeth are out of the picture from the bank: once, the picture goes over to them and comes back; any press ends it)
     const v = host.view; if (!this.shown && f.mode === 'bank' && f.round === 1 && f.time > 0.9) { this.shown = true; if (v.x + v.w < R.x + F.tip - 40) host.travel?.({ path: [[R.x + F.neck - 40, v.y + v.h / 2]], go: 0.8, hold: 1, back: 0.6, runs: true }); }
+    // ("Mind his mouth!" is said of what can be seen: on his back, with his teeth in the picture. It came with her first word, and upright there was only his tail, 12-31)
+    if (!this.warned && f.round === 1 && g.part === 'plays' && on && f.mode !== 'bank' && v.x + v.w > R.x + F.tip - 40) { this.warned = true; this.rule.cues.push('mouth'); }
     // (Dot, twice at the most: after so long without a lamp)
     // (halfway up while he tips it is safe, and nothing comes of it: Dot says where to, twice at the most, DIRECT-53)
     if (f.mode === 'tell' && f.t <= dt * 1.5) this.lowest = -999; this.lowest = Math.max(this.lowest, f.s(p.x)); const halfway = g.i === 0 && g.part === 'plays' && f.mode === 'tip' && f.dir > 0 && on && f.t > 1.4, up = f.s(p.x); if (!halfway || up < this.halfAt - 25) { this.half = 0; this.halfAt = up; } else this.half += dt; /* (he gets no further up, to and fro as he may: who still runs up needs no word, and it came when the round was won) */ /* (and only to him who has run up past the middle, and not far enough: it came to one who had not moved, and to one who had only come back from his mouth, DIRECT-65) */ if (this.half > 1.3 && this.lowest - this.halfAt > 45 && this.halfAt < -25 && this.halfAt > F.rest + 25) this.rule.cues.push('higher');
@@ -142,11 +148,14 @@ export class FerryPiece extends GuardianPiece {
     this.other(dt, host); this.fetches(dt, host); this.frame(dt, this.here(host)); if (g.have !== had || g.part !== 'plays') this.dark = 0;
   }
   /** ROUND THREE, EVERY TIME they all lie at one end again, from the second "Oh." on: Dot flies to the empty end (DIRECT-65: a newcomer stood 40 s in it, and nobody said a word) */
-  private flew = 0; private tipped = 0; private ohs = 0; private calls = 0;
+  private flew = 0; /** her card is up, or on its way; so long he has lain level (s) */ private points = false; private evens = 0; private tipped = 0; private ohs = 0; private calls = 0;
   private other(dt: number, host: PieceHost) {
-    const f = this.f, g = this.g; this.flew = Math.max(0, this.flew - dt); if (g.i !== 2 || g.part !== 'plays') { this.tipped = this.ohs = this.flew = 0; return; }
+    const f = this.f, g = this.g; this.flew = Math.max(0, this.flew - dt);
+    // (he lies level again, or it is done: her words are taken back at once. They stood on through the whole end, 12-30)
+    this.evens = f.lies ? this.evens + dt : 0; if (this.points && (g.i !== 2 || g.part !== 'plays' || this.evens > 0.7)) { this.points = false; this.flew = 0; host.helped?.(ABOUT_END); }
+    if (g.i !== 2 || g.part !== 'plays') { this.tipped = this.ohs = this.flew = 0; return; }
     this.tipped = f.lies || f.bow || f.wave !== null ? 0 : this.tipped + dt; const oh = f.count.ohs > this.ohs; this.ohs = f.count.ohs; if (this.flew > 0 || f.count.ohs < 2 || g.word || !(oh || this.tipped > 5)) return;
-    this.flew = 7; this.tipped = 0; const s = f.angle > 0 ? -150 : 120; host.help?.('To the other end!', { key: `ferry:other:${++this.calls}`, at: { x: f.row.x + s, y: f.row.y - 70 }, now: true });
+    this.flew = 7; this.tipped = 0; const s = f.angle > 0 ? -150 : 120; host.help?.('To the other end!', { key: `ferry:other:${++this.calls}`, at: { x: f.row.x + s, y: f.row.y - 70 }, about: ABOUT_END, now: true }); this.points = true;
   }
   /** THE FRAME'S HOST, with two things of this piece's own: a word of the row that means a place is said by Dot THERE ("Lure him!": close to his nose; she hovered over a flower of the bank, and a newcomer stood on that, DIRECT-65); and while she flies to the empty end the frame keeps no line down */
   private hostHere: PieceHost | null = null;
@@ -250,7 +259,7 @@ export class FerryPiece extends GuardianPiece {
   /** one from the village, in gray: a round body, a hat, eyes that notice nothing */
   private guest(c: C, host: PieceHost, g: Guest, i: number): void {
     const f = this.f, R = f.row, F = FERRY, swims = g.swims > 0, k = swims ? 1 - g.swims / F.floats : 0, from = g.s > 0 ? F.neck + 30 : F.root - 10; let x = R.x + g.s, y = f.surface(x);
-    if (swims) { x = R.x + from + (F.root - 40 - from) * k; y = R.water + 26; } if (f.mode === 'done') { x += Math.max(0, f.t - 0.3 - i * 0.25) * 260; x = Math.min(x, R.x + F.tip + 94 + (2 - i) * 42); y = x > R.x + F.tip - 14 ? R.y - 6 : f.surface(Math.min(x, R.x + F.neck)); }
+    if (swims) { x = R.x + from + (F.root - 40 - from) * k; y = R.water + 26; } if (f.mode === 'done') { const out = guestOut(f, g.s, i); x = R.x + out.s; y = out.y; }
     const hop = Math.max(0, (g.comes - (F.hat - 0.5)) / 0.5), hat = g.comes > 0 && g.comes < F.hat - 0.5 ? Math.sin((Math.PI * g.comes) / (F.hat - 0.5)) : 0, waves = f.mode === 'done' && x >= R.x + F.tip + 93; if (hop > 0) y += hop * (R.water + 20 - y) - 90 * Math.sin(Math.PI * hop);
     const look = waves ? -1 : g.comes > 0 ? Math.sign(host.player.x - x) || 1 : f.side; c.save(); c.translate(x, y); const tilt = swims ? 0.12 * Math.sin(this.ran * 0.1 + i) : f.angle * 0.5; if (this.painted) { const bob = Math.abs(g.v) > 8 && !swims ? -2.5 * Math.abs(Math.sin(host.t * 9 + i)) : 0; drawGuest(c, i, 0, bob - 7 * hat, tilt, look < 0 ? -1 : 1, Math.abs(g.v) > 8 && Math.sin(host.t * 9 + i) > 0, hat > 0 || (!!f.bow && f.bow.t < f.bow.chin) || (waves && Math.sin(host.t * 7 + i * 2) > 0)); this.bubble(c, host, g, hat, i, x, 8, y); c.restore(); return; }
     c.rotate(tilt); c.strokeStyle = '#4b4b55'; c.lineWidth = 3; c.fillStyle = ['#a9a4b4', '#bdb7a4', '#9fb0b3'][i % 3]; c.beginPath(); c.ellipse(0, -25, 17, 25, 0, 0, 7); c.fill(); c.stroke();
@@ -264,5 +273,10 @@ export class FerryPiece extends GuardianPiece {
     const b = this.f.bow, calls = !!b && b.t < 1.5, text = this.f.mode === 'done' ? '' : calls && g.swims <= 0 && (this.f.count.bows > 1 || b.again) ? (i ? '' : 'The king!') : g.said < 1.4 ? 'Oh.' : hat > 0 ? ['Hello.', 'Room?', 'Morning.'][i % 3] : ''; if (!text) return; const v = host.view, px = v.w / (c.canvas?.clientWidth || v.w), s = 17 * px, w = text.length * s * 0.27 + 12 * px, h = 34 * px, P = host.player, near = Math.max(v.x + w + 6 * px, Math.min(v.x + v.w - w - 6 * px, x)), low = -86 - up, /* (never over Pokey's face: beside him it goes up, DIRECT-65) */ over = Math.abs(near - P.x) < w + 34 && at + low > P.y - 96 && at + low - h < P.y - 14, X = near - x, hw = w, over1 = over ? P.y - 98 - at : low, clash = (q: { x: number; y: number; w: number; h: number; text: string }) => Math.abs(q.x - near) < q.w + hw + 4 && Math.abs(q.y - (over1 + at)) < q.h + 4, hit = this.talk.find(clash); /* (two never speak on top of each other: the same word is said once, another stands above the first, DIRECT-65) */ if (hit && hit.text === text) return; const y = hit ? hit.y - hit.h - 6 * px - at : over1; this.talk.push({ x: near, y: y + at, w: hw, h, text });
     c.fillStyle = '#fffbe8'; c.strokeStyle = '#26262b'; c.lineWidth = 2 * px; c.beginPath(); c.roundRect(X - w, y - h, 2 * w, h, 10 * px); c.fill(); c.stroke(); c.fillStyle = '#26262b'; c.font = `700 ${s.toFixed(1)}px 'Outfit', sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, X, y - h / 2 + px); c.textBaseline = 'alphabetic';
   }
+}
+/** HOW THE THREE GO ASHORE as it is done: over his head and on to the bank; and whoever is still on him as he rolls over goes up with it, as Pokey does, and comes down on his belly. They stood on nothing for a second while he went under (ENG-W5H, 12-30). `s` from his middle, `y` the world's */
+export function guestOut(f: Ferry, from: number, i: number): { s: number; y: number; air: boolean } {
+  const F = FERRY, s = Math.min(from + Math.max(0, f.t - 0.25 - i * 0.15) * 340, F.tip + 94 + (2 - i) * 42), ashore = s > F.tip - 14, u = (f.t - 1.42) / 0.68, on = Math.min(s, F.neck), rolled = Math.max(0, Math.min(1, (f.t - 1.5) / 0.5));
+  if (ashore) return { s, y: f.row.y - 6, air: false }; const y = f.surface(f.row.x + on) + rolled * bellyAt(on); return u > 0 && u < 1 ? { s, y: y - 105 * Math.sin(Math.PI * u), air: true } : { s, y, air: false };
 }
 export const FERRY_PIECE: PieceKind = { id: 'ferry', start: (stage, host) => (stage.ferry ? new FerryPiece(stage.ferry, host, (r) => { stage.room = r; }, stage.vines.find((v) => v.vineType !== 'tree_climb')!) : null) };

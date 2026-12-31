@@ -28,7 +28,8 @@ test('Worlds 6 to 8: a level asks for the puzzle kit, the ruin tile and the dirt
   for (const l of generateAllLevels().filter((q) => q.worldIndex >= 6 && q.worldIndex <= 8)) for (const s of ['normal', 'easy'] as const) {
     const st = generateStage({ ...l, unlocked: true }, s), keys = [...stageSheets(l, on), ...builtStageKeys(st)], at = `${l.id} ${s}`; n++;
     assert.equal(keys.includes('kit-pieces'), drawsPuzzleKit(st), at);
-    assert.equal(keys.includes('crumble-tile'), st.platforms.some((p) => p.crumbleAfter !== undefined), at);
+    // (World 7's crumbling ruin tile went with its picture: a level that wants one again has to bring its own)
+    assert.ok(!st.platforms.some((p) => p.crumbleAfter !== undefined), at);
     // (6-8's rising tide is that water, and no field of the built level says so)
     assert.equal(keys.includes('bad-water'), l.id === '6-8' || st.waterY !== undefined || !!st.rivers?.length, at);
     if (l.worldIndex === 7) assert.ok(!(st.vines ?? []).some((v) => v.vineType === 'swing_liana'), `${at}: a swinging liana hangs from World 7's kit now; its stone lintels are gone: look at it`);

@@ -8,7 +8,7 @@ import { END } from './drakeEnd.ts';
 import { FLOOR, FloorRound } from './drakeFloor.ts';
 import { TURN, TurnRound, type Deed } from './drakeTurn.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy, type GuardHand } from './guardianPlay.ts';
-import { guardianFaults } from './guardian.ts';
+import { GUARDIANS, guardianFaults } from './guardian.ts';
 import type { Pad } from './realPlay.ts';
 import { TouchGestures } from './touchGestures.ts';
 
@@ -299,4 +299,23 @@ test('OURS, BOTH HIT IT: early, late, or he has waited for Pokey: as the fist is
 
 test('"Hop! He\'ll copy you." is for who has done nothing yet: said to him, soon; never to who has hopped already', () => {
   for (const s of BOTH) for (const does of [false, true]) { const T = three(s), said: string[] = []; T.until(() => T.q.g.part === 'plays', 4); if (does) T.deed('hop'); const t0 = T.sim.t; let at = -1; for (let k = 0; k < 30 * 10; k++) { T.frame(); const w = T.q.g.word?.word.text ?? ''; if (w && said.at(-1) !== w) said.push(w); if (at < 0 && w === 'Hop! He\'ll copy you.') at = T.sim.t - t0; } if (does) assert.equal(at, -1, said.join(' | ')); else assert.ok(at > 2 && at < 4, `${at}`); }
+});
+
+test('DOT CAN BE READ (ENG-W6LIGHTS, 12-30, the real page): what she says in the lava round is said while he stands, never while the lava has him; and no card may lie on the stones, on the coal\'s way down to them, or on round three\'s coal as it hops', () => {
+  for (const s of BOTH) {
+    const T = two(s), f = T.f; let was = '', cool = false; const wrong: string[] = []; for (let k = 0; k < 30 * 70 && T.q.g.i === 1 && T.q.g.part === 'plays'; k++) { if (T.p.hp <= 1) T.p.hp = 5; T.frame(Math.floor(k / 33) % 2 ? { right: true } : { left: true }); const w = T.q.g.word?.word; if (w && w.text !== was && w.who === 'Dot') { if (f.burn && (w.text === 'The middle one stays cool!' || w.text === 'Hop to the light!')) wrong.push(w.text); cool ||= w.text === 'The middle one stays cool!'; } was = w?.text ?? ''; }
+    assert.deepEqual(wrong, [], s); if (s === 'normal') assert.ok(cool, 'two hearts gone, and Dot never says that the middle one stays cool');
+    const free = (g: Parameters<NonNullable<typeof cast.wants>>[0], x: number, y: number) => cast.wants!(g).some((r) => x > r.x0 && x < r.x1 && y > r.y0 && y < r.y1), cast = GUARDIANS.magmaDrake, F = DRAKE_WALL.floor;
+    const Q = two(s); Q.until(() => Q.q.g.part === 'plays', 4); for (const z of Q.f.stones) for (const up of [-10, 20, 110]) assert.ok(free(Q.q.g, z.x, F - up), `${s}: stone at ${z.x}, ${up} up`);
+    const U = three(s); U.until(() => U.q.g.part === 'plays', 4); assert.ok(free(U.q.g, U.f.x, F - 200)); assert.ok(free(U.q.g, U.f.x, F - 20));
+  }
+});
+test('THE COLD COAL GOES BACK FROM HIS FIST (ENG-W5H, 12-31): tapped, it is at his fist within 0.1 s, never lying under his arm; it flies over the pot and lies down before the Drake', () => {
+  for (const s of BOTH) {
+    const way: Array<{ x: number; up: number; ball: number }> = []; let him = 0, tapped = false;
+    const q = ends(s, (e) => { if (e.home) { him = e.x; way.push({ x: e.ballX, up: e.ballUp, ball: e.ball }); } if (e.part === 'near' && e.open) return { press: true, jump: true }; if (e.part === 'ball' && e.ball >= 1 && !tapped) { tapped = true; return { punch: true }; } return {}; });
+    const at = way.findIndex((w) => w.up >= END.bat.up - 0.01), pot = DRAKE_WALL.edge - END.pot, h = way[at]; assert.ok(at >= 0 && at <= 4, `${s}: at his fist ${at} frames after`); assert.ok(Math.abs(h.x - him - FLOOR.fist.x) <= 10 && Math.abs(h.up + 17 - FLOOR.fist.y) <= 6, `${s}: ${h.x - him} before him, ${h.up + 17} high`);
+    for (let k = 1; k < way.length; k++) assert.ok(Math.abs(way[k].x - way[k - 1].x) < 24 && Math.abs(way[k].up - way[k - 1].up) < 24, `${s}: a jump at ${k}`);
+    const over = way.filter((w) => Math.abs(w.x - pot) < 14 && w.ball < 1 && w.ball > 0); assert.ok(over.length && over.every((w) => w.up > 45), `${s}: over the pot at ${over.map((w) => Math.round(w.up))}`); const end = way.at(-1)!; assert.equal(end.up, 0); assert.ok(end.x > pot + 20); assert.equal(q.e.home, true);
+  }
 });

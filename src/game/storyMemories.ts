@@ -70,7 +70,7 @@ export const HORN = chapter({ name: 'WORLD 3 · THE HORN', w: 3, m: 'glow', cue:
   N('The Prowler\'s claws came down on the ledge. He fought them every inch of the way, and he wasn\'t strong enough.', 'P:urgent@.26 D@.52^.4 B3!@.77*.8<', { cue: 'chase', i: 0.8, p: { fx: [{ at: 0.9, kind: 'shake', amount: 10, dur: 0.8 }, { at: 1.3, kind: 'dust', x: 0.5, y: 0.7 }] } }),
   PROWLER('Forgive me, little one. Forgive me.', '=', { i: 0.7 }),
   N('The ledge went the way a dropped plate goes. Dot screamed Pokey\'s name the whole way down. Pokey didn\'t say anything at all.', 'D@.5^.4', { cue: 'hush', sting: 'cliffhanger', p: { particles: 'none', fx: [{ at: 0.1, kind: 'flash', dur: 0.5 }] } }),
-]);
+]).map((p) => (p.scene.mood === 'glow' ? { ...p, scene: { ...p.scene, clear: true as const } } : p)); // (till the horn sounds the cat is as blue as in his level and the scene before this one: story.ts StoryScene.clear. After it the dark is meant)
 
 // ═════════════════════════════════ World 4 · where the saying comes from ═════════════════════════════════
 
