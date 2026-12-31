@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { AGAIN, SaidAgain } from './saidAgain.ts';
 import { guideCard } from './guideShown.ts';
-import { GuideQueue, TIPS_GAP_MS } from './dotGuide.ts';
+import { AGAIN_UP, FADE_K, GuideQueue, TIPS_GAP_MS, wordCount } from './dotGuide.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { forgetSent } from './tipMemory.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -54,6 +54,13 @@ function stands(id: string, at: [number, number] | null, secs: number, each?: (t
 for (const [id, x, y, set] of [['8-2', 2700, 3828], ['9-3', 5657, 760], ['9-3', 1077, 760, 'easy'], ['9-4', 3480, 1060], ['8-1', 13554, 2800, 'easy']] as const) test(`${id} ${set ?? 'normal'}: who stands at the first thing Dot helps with sees her words again, never more than 25 s apart, as long as he stands`, () => {
   const { seen } = stands(id, [x, y], 110, undefined, set); assert.ok(seen.length >= 3, `seen at ${seen.map(Math.round)}`);
   seen.concat(110).reduce((a, b) => { assert.ok(b - a < 25, `${Math.round(b - a)} s of nothing after ${Math.round(a)} s`); return b; });
+});
+test('on the phone, untapped: said again it is up as long as it needs to be read, 2.5 s at the least and 6 at the most, and goes by itself; the first time it stays its three times', () => {
+  for (const text of ['Hop!', 'One flick, one step. Up and across!', 'Stay on the leaf till it shakes, then jump off it, up and to the right, as far as you can.']) for (const sits of [false, true]) {
+    const Q = new GuideQueue(true, TIPS_GAP_MS); Q.fadeK = FADE_K; Q.tapHint = true; Q.push(engineGuideLine(text, '9-5', { lost: { key: 'k', ...(sits ? { sits: true } : {}) } })!, 3000); let up = 0; for (let ms = 3000; ms < 63_000; ms += 1000 / 30) { const c = Q.tick(ms, { danger: false, moveCount: () => 0 }); if (c) { up += 1000 / 30; assert.equal(!!c.hint, !sits, 'a card that goes by itself does not say that she waits for a tap'); } }
+    if (sits) assert.ok(Math.abs(up - Math.min(AGAIN_UP.most, Math.max(AGAIN_UP.least, 1500 + 500 * wordCount(text)))) < 100, `${text}: ${up}`); else assert.ok(up > 11_000, `${text}: ${up}`);
+  }
+  assert.deepEqual(AGAIN_UP, { least: 2500, most: 6000 });
 });
 test('a card up holds it back, and it comes after', () => {
   try { const { asked } = stands('9-3', [5657, 760], 60, (t) => guideCard(t > 15 && t < 40 ? { n: 1, text: 'a card', waits: true, lies: true } : null)); assert.ok(asked.length > 0 && asked[0] > 40 + AGAIN.rests - 0.2 && asked[0] < 45, `asked at ${asked}`); } finally { guideCard(null); }
