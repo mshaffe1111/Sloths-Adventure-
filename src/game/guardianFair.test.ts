@@ -7,6 +7,9 @@
  *   4. BOTH ENDS        from either end of the room every round can still be won;
  *   5. NEVER FOR EVER   hands that do not play (he stands, he stands at a wall, he runs to and fro, he only taps): never 20 s without a warning, a strike or a word of Dot's (or Pokey's
  *                       own, where he is alone); and on Easy the round is given at last. On Normal it waits, and nobody is punished for standing (the lead, 12-30, after two endless rounds a cold reader found).
+ *   6. A STUBBORN HAND  (the lead, 12-31, after ENG-W5G's find in 4-10: all the hands above know the rule, and none did one thing for ever) always to him, always away, to and fro, up held, down held, hop after hop; from
+ *                       the first, or after he has played it well for some seconds: he never hangs in the air, is never thrown up again and again, waits no 20 s for a word, each heart is announced; on Easy every round is
+ *                       over; on Normal it ends or he loses his hearts, and where neither comes (it waits) a late hand still wins from right there.
  * A level is found by its piece; nobody writes it on a list. But each cast says here (SIGNS) what its sign is, and where: `winds` says only that nothing costs a heart yet, and for some that is nearly always.
  * A red here is the guardian's to cure, never this file's.   npx tsx --test src/game/guardianFair.test.ts   (FAIR=1-10,3-10: these alone; SAY=1: the numbers)
  */
@@ -95,10 +98,10 @@ interface Told { hand: string; t: number; round: number; /** s it had been seen;
 interface Read { /** steps with a sign up, and of those with it in the picture; the same for what one needs */ signs: number; shown: number; needs: number; needsShown: number; him: number; steps: number; hearts: Told[]; reached: boolean }
 /** one round, so long (s), by one hand: what was announced, whether it was in the picture, and how long before each heart */
 function watch(id: string, round: number, view: View, hand: string, secs = 45, spoil?: (T: Game) => void, /** (the plant: so much of each sign's beginning counts as not seen, s) */ hides = 0): Read {
-  const T = real(id, round, view), { sim, q } = T, g = q.g, S = SIGNS[g.row.cast], out: Read = { signs: 0, shown: 0, needs: 0, needsShown: 0, him: 0, steps: 0, hearts: [], reached: false }; spoil?.(T);
+  const T = real(id, round, view), { sim, q } = T, g = q.g, S = SIGNS[g.row.cast], out: Read = { signs: 0, shown: 0, needs: 0, needsShown: 0, him: 0, steps: 0, hearts: [], reached: false }; spoil?.(T); const own = HANDS[hand] ?? STUBBORN[hand]();
   const up = new Map<string, { from: number; seen: number; last: number; x: number }>(); let n = 0, heard = q.log.length;
   for (let i = 0; i < 30 * (secs + 60) && n < 30 * secs && g.i === round && g.part !== 'end' && g.part !== 'over'; i++) {
-    T.glass(true); sim.frame(g.part === 'walks' || g.part === 'waits' ? { right: true } : HANDS[hand](T, n)); if (sim.p.hp < 3) sim.p.hp = 5; if (g.part !== 'plays' || g.i !== round) { heard = q.log.length; continue; } n++; out.reached = true;
+    T.glass(true); sim.frame(g.part === 'walks' || g.part === 'waits' ? { right: true } : own(T, n)); if (sim.p.hp < 3) sim.p.hp = 5; if (g.part !== 'plays' || g.i !== round) { heard = q.log.length; continue; } n++; out.reached = true;
     const now = n / 30, signs = S.of(g, sim.p); out.steps++; if (seenIn(sim, about(sim.p.x, sim.p.y - 25, 12, 25))) out.him++;
     // (each heart by itself: the sign that stood nearest to where it came from, and is not long gone)
     for (const l of q.log.slice(heard)) if (l.e.what === 'miss' && l.e.cost === 'heart') { const x = l.e.x, was = [...up].filter(([, u]) => now - u.last < 1).sort((a, b) => Math.abs(a[1].x - x) - Math.abs(b[1].x - x))[0]; out.hearts.push({ hand, t: now, round, seen: was ? was[1].seen : -1, key: was?.[0] ?? 'nothing' }); }
@@ -179,6 +182,45 @@ for (const id of IDS) if (SIGNS[real(id).q.g.row.cast]) for (const set of ['norm
   assert.deepEqual([0, 1, 2].flatMap((round) => (['upright', 'sideways'] as const).flatMap((view) => endless(id, round, view, set))), []);
 }));
 
+/** one thing, and never another */
+const toHim = (T: Game): Pad => { const m = T.q.mouth, x = m.head ? (m.head.x0 + m.head.x1) / 2 : m.x; return x >= T.sim.p.x ? { right: true } : { left: true }; }, away = (T: Game): Pad => (toHim(T).right ? { left: true } : { right: true });
+const upHeld = (i: number): Pad => ({ up: true, jump: true, ...(i ? {} : { press: true }) }), hops = (i: number): Pad => (i % 14 ? (i % 14 < 5 ? { jump: true, up: true } : {}) : { press: true, jump: true, up: true });
+const STUBBORN: Record<string, () => Hand> = {
+  'always to him': () => toHim, 'always away': () => away,
+  'to and fro, fast': () => (_T, i) => (i % 24 < 12 ? { right: true } : { left: true }), 'to and fro, wide': () => (_T, i) => (i % 180 < 90 ? { right: true } : { left: true }),
+  'up held': () => (_T, i) => upHeld(i), 'up held, to him': () => (T, i) => ({ ...toHim(T), ...upHeld(i) }), 'up held, away': () => (T, i) => ({ ...away(T), ...upHeld(i) }),
+  'down held': () => () => ({ down: true }), 'down held, to him': () => (T) => ({ ...toHim(T), down: true }),
+  'hop after hop': () => (_T, i) => hops(i), 'hop after hop, to him': () => (T, i) => ({ ...toHim(T), ...hops(i) }), 'hop after hop, away': () => (T, i) => ({ ...away(T), ...hops(i) }),
+};
+/** `flies`: so long without a floor or a bounce he hangs (s; measured on all seven: 5.8 at the most, on 4-10's winds). `throws`: so often thrown up in 10 s, by no press of his, it is a loop (9 at the most, in 2-10's jaws; 4-10's loop 28) */
+const DULL = { after: [0, 3, 7], flies: 8, throws: 14, turn: 20, /** (an end that is played, 9-10's: it waits for him, and then goes on by itself) */ scene: 60, normal: 60 };
+/** what is wrong with a round, and with the turn after it, for who does one thing for ever, having played it well for `after` s */
+function stubborn(id: string, round: number, hand: string, after: number, set: Set2, spoil?: (T: Game, i: number) => void): string[] {
+  const T = real(id, round), { sim, q } = T, g = q.g, p = sim.p, S = SIGNS[g.row.cast], H = STUBBORN[hand](), where = `${id} ${set} round ${round + 1}, ${hand}${after ? `, after ${after} s well played` : ''}`, out: string[] = [], thrown: number[] = [];
+  let k = 0, plays = 0, press = -99, fly = 0, flew = 0, last = 0, empty = 0, heard = 0, part = '', since = 0, end = '', n = 0, ends = 0; let up = new Set<string>();
+  for (; n < 30 * (ENDS + 60) && plays < 30 * (set === 'easy' ? ENDS : DULL.normal); n++) {
+    if (g.part !== part) { part = g.part; since = n; } const on = g.part === 'plays', goes = g.part === 'walks' || g.part === 'waits', well = plays < after * 30; if (on) plays++;
+    const pad: Pad = goes ? { right: true } : well ? (on ? knows(T, plays) : {}) : H(T, k++), was = p.vy, y = p.y; if (pad.press) press = n; T.glass(true); sim.frame(pad); spoil?.(T, n);
+    if (!Number.isFinite(p.x + p.y)) return [`${where}: he is nowhere after ${(n / 30).toFixed(1)} s`];
+    // (a floor, a bounce, or he stands on something that does not say so)
+    fly = p.grounded || (was >= 0 && p.vy < 0) || (Math.abs(p.y - y) < 0.01 && Math.abs(was) > 1) ? 0 : fly + 1; if (on && !well) { flew = Math.max(flew, fly); if (p.vy < -50 && p.vy - was < -120 && n - press > 8) thrown.push(n / 30); }
+    const signs = new Set(S.of(g, p).map((s) => s.key)); let came = !on || [...signs].some((s) => !up.has(s)); up = signs; for (const l of q.log.slice(heard)) came ||= l.e.what === 'miss' || l.e.what === 'got' || l.e.what === 'begins' || (l.e.what === 'word' && (l.e.word.who ?? 'guardian') !== 'guardian'); heard = q.log.length; if (came) last = n; else empty = Math.max(empty, n - last);
+    if (!on && !goes && g.part !== 'over' && (n - since) / 30 > (g.part === 'end' && g.rounds[g.i].scene ? DULL.scene : DULL.turn)) return [`${where}: '${g.part}' has not gone on for ${((n - since) / 30).toFixed(0)} s`]; if (g.part === 'end') ends = (n - since) / 30;
+    if (sim.died || p.hp <= 0 || g.count[round].lives) { end = 'hearts'; break; } if (g.part === 'over' || (g.i > round && (on || goes))) { end = g.count[round].given ? 'given' : 'won'; break; }
+  }
+  const most = Math.max(0, ...thrown.map((a) => thrown.filter((b) => b >= a && b < a + 10).length)); let then = '';
+  if (flew / 30 > DULL.flies) out.push(`${where}: he hangs in the air, ${(flew / 30).toFixed(0)} s without a floor`); if (most > DULL.throws) out.push(`${where}: thrown up ${most} times in 10 s, from ${thrown[0].toFixed(0)} s in`); if (empty / 30 > EMPTY) out.push(`${where}: ${(empty / 30).toFixed(0)} s without a warning, a strike or a word of Dot's`);
+  if (!end && set === 'easy') out.push(`${where}: not over after ${ENDS} s, and never will be`); if (end === 'given' && set === 'normal') out.push(`${where}: given, on Normal`);
+  if (!end && set === 'normal') { p.hp = 5; for (let i = 0; i < 30; i++) { T.glass(false); sim.frame({}); spoil?.(T, n + i); } p.hp = 5; const had = g.count[round].given, f = sim.frame.bind(sim); if (spoil) sim.frame = ((a: Pad) => { f(a); spoil(T, n++); }) as typeof sim.frame; if (g.i === round && g.part === 'plays') { const r = guardianPlay(id, null as never, 'normal', { late: LATE, wobble: 0.04, seed: 1 }, { from: round, one: true, most: 120, on: T }); then = `, then won in ${r.t.toFixed(0)} s`; if (!r.won || sim.died || had) out.push(`${where}: and then a late hand cannot win it any more: ${sim.died ? 'a life lost' : `${g.have} of ${g.need} after ${r.t.toFixed(0)} s, at x ${Math.round(p.x)}`}`); } }
+  SAY(`${where}: ${end || 'waits'} after ${(n / 30).toFixed(0)} s${then}; in the air ${(flew / 30).toFixed(1)} s, thrown ${most} times in 10 s, empty ${(empty / 30).toFixed(0)} s${ends ? `, the end ${ends.toFixed(0)} s` : ''}`); return out;
+}
+for (const id of IDS) if (SIGNS[real(id).q.g.row.cast]) for (const set of ['normal', 'easy'] as const) test(`${id} ${set}: A STUBBORN HAND never hangs, never loops, and the round ends, is lost by hearts that were announced, or can still be won`, () => on(set, id, () => {
+  const all = [0, 1, 2].flatMap((round) => Object.keys(STUBBORN).flatMap((hand) => DULL.after.flatMap((after) => stubborn(id, round, hand, after, set))));
+  // (the setting has no hand in what is announced: asked once)
+  if (set === 'normal') for (const round of [0, 1, 2]) for (const view of ['upright', 'sideways'] as const) for (const hand of Object.keys(STUBBORN)) for (const h of watch(id, round, view, hand).hearts) if (h.seen < WARNED) all.push(`${id} round ${round + 1} ${view}, ${hand}, at ${h.t.toFixed(1)} s: a heart ${h.seen < 0 ? 'that nothing announced' : `after ${h.seen.toFixed(2)} s of warning (${h.key})`}`);
+  assert.deepEqual(all, []);
+}));
+
 // ── PLANTS: each question, asked of a guardian with that very fault, is red (the first one on the base) ──
 const [ONE] = IDS;
 test('PLANT 1: a picture that wanders off from him is found, by his sign and by Pokey', () => {
@@ -201,3 +243,9 @@ test('PLANT 4: who cannot get away from an end of the room is named, with the en
 test('PLANT 5: a round in which nothing happens and nobody helps is named twice: nothing for 20 s, and on Easy never over', () => on('easy', ONE, () => {
   const r = endless(ONE, 0, 'sideways', 'easy', (G) => { (G.q.g.rounds[0] as R).step = () => {}; const g = G.q.g as R; g.helped = () => {}; Object.defineProperty(g, 'stuck', { get: () => 0, set: () => {} }); }); assert.ok(r.some((f) => /, stands, no thumb: 2\d\d s, from \d+ s in, without a warning/.test(f)) && r.some((f) => /not over after 240 s/.test(f)), r.join('\n') || 'nothing was found');
 }));
+test('PLANT 6: who is thrown up without end, who hangs in the air, and who is held fast where no late hand can win it, are each named', () => {
+  const ask = (hand: string, spoil: (T: Game, i: number) => void) => on('normal', ONE, () => { said = stubborn(ONE, 0, hand, 0, 'normal', spoil); }); let said: string[] = [], x = NaN, y = NaN;
+  ask('always away', ({ sim }, i) => { sim.p.hp = 5; if (i % 11 === 0) { sim.p.vy = -300; sim.p.grounded = false; } }); assert.ok(said.some((f) => /thrown up \d\d times in 10 s/.test(f)), said.join('\n') || 'nothing was found');
+  ask('down held', ({ sim, q }) => { if (q.g.part !== 'plays') return; sim.p.hp = 5; if (Number.isNaN(y)) y = sim.p.y - 60; sim.p.y = y; sim.p.vy = 0; sim.p.grounded = false; }); assert.ok(said.some((f) => /he hangs in the air/.test(f)), said.join('\n') || 'nothing was found');
+  ask('down held', ({ sim }) => { sim.p.hp = 5; if (Number.isNaN(x)) x = sim.p.x; sim.p.x = x; }); assert.ok(said.some((f) => /a late hand cannot win it any more/.test(f)), said.join('\n') || 'nothing was found');
+});
