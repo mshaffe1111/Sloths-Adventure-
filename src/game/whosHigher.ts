@@ -23,14 +23,17 @@ export const SKY = {
   /** how high she flies in each round, before he has been on her (px) */ flies: [226, 242, 250],
   normal: { rests: 1.5, tell: 1.02, locks: 0.55, /** (every wind she leaves blows the same time: the first ones blew longer, and after a hit longer again, and nobody could see why. The lead's rule 12, 12-30) */ wind: 4.2, chime: 1.1, blows: 4.6, roams: 28, under: 72, falls: 5.4, reach: 0 },
   easy: { rests: 2, tell: 1.8, locks: 0.8, wind: 5.2, chime: 1.5, blows: 5.2, roams: 22, under: 84, falls: 6.6, reach: 26 },
-  /** from the second landing on she comes twice in a row, on Normal: the second one so long after the first, his shadow under him from the moment the first has struck (s): a whole second (rule 12). After the second landing twice more. She aims where he is going: who runs on runs into it, who stops or turns does not (s of his way, px at the most) */ again: 1.12, /** so many more of them in one rush, at the most, and never more than he has been on her */ rush: [2, 2, 0], /** the first of them all is seen longer: he does not know yet that there is a second (the lead, 12-30) */ firstAgain: 1.42, leads: { by: 0.8, most: 230 },
+  /** from the second landing on she comes twice in a row, on Normal: the second one so long after the first, his shadow under him from the moment the first has struck (s): a whole second (rule 12). After the second landing twice more. She aims where he is going: who runs on runs into it, who stops or turns does not (s of his way, px at the most) */ again: 1.2, /** so many more of them in one rush, at the most, and never more than he has been on her */ rush: [1, 1, 0], /** the first of them all is seen longer: he does not know yet that there is a second (the lead, 12-30) */ firstAgain: 1.42, leads: { by: 0.8, most: 230 },
+  /** SHE COMES IN LOW (the lead, 12-30): once after each of his first two landings of round two she skims along the floor, wings out. Aside is no use then: he has to be higher than she is. Her back is so high (px); she comes down to her place in so long, so far from him, and is seen there so long, the first time longer (s, px, s); so fast (px/s).
+   *  Coming down on her he is caught so far to both sides of her middle, from so low on; and she has him only as the middle of her goes by, and he is no higher than that (px). The first time she stops short before who has not hopped, so far from him, ruffled for so long (px, s) */
+  low: { h: 54, comes: 0.8, off: 430, waits: { normal: 1.1, easy: 1.7, first: 1.5 }, speed: { normal: 540, easy: 400 }, catches: 24, over: 14, /** she has him only once her middle is so far past him: who is late by a hair is still over her (px) */ past: 54, /** the second time she turns at the wall and comes back, so often */ back: 1, stops: 108, ruffled: 0.7 },
   /** in round two: who stands still under her so long (s), and not at the chime that rings, has her shadow on him */ idle: 4, /** and never before she has been up there so long (s): she has just said that she stays */ stays: 6.2,
   /** after so many winds he did not come up on, in round two, she is tired: `tired` */ lower: 2,
-  /** the egg: round the edge of the nest first (s), and then down: from so high; it sways so far (px) */ egg: { rolls: 2, /** she comes so far under it (px): what she says there stood before the egg, upright */ below: 165, /** it comes down so far from where he stands, at the least; so far, if there is room (px) */ least: 95, off: 185, /** and so far from the middle of him it touches his hands */ hands: 150, sways: 90, catches: 52, /** THE WINDS HAVE IT FIRST (the lead, 12-30: that joins round two to round three): so often it is carried on to the next lane, and once less after each egg he missed: help one sees; out of the nest into the first of them (s); how high it dances there (px); so long in each before the next chime rings; and over to the next, so far over that (s, px) */ carries: 2, drops: 0.9, dances: 292, waits: 1.3, over: 1.7, leaps: 46 },
+  /** the egg: round the edge of the nest first (s), and then down: from so high; it sways so far (px) */ egg: { rolls: 2, /** she comes so far under it (px): what she says there stood before the egg, upright */ below: 165, /** it comes down so far from where he stands, at the least; so far, if there is room (px) */ least: 95, off: 185, /** and so far from the middle of him it touches his hands */ hands: 150, sways: 90, catches: 52, /** THE WINDS HAVE IT FIRST (the lead, 12-30: that joins round two to round three): so often it is carried on to the next lane, and once less after each egg he missed: help one sees; out of the nest into the first of them (s); how high it dances there (px); so long in each before the next chime rings; and over to the next, so far over that (s, px) */ carries: 2, drops: 0.9, dances: 292, waits: 1, over: 1.5, leaps: 46 },
 } as const;
 export type SkyNum = (typeof SKY)['normal' | 'easy'];
 export interface SkyRow { x0: number; x1: number; floor: number; /** the middles of the three lanes */ lanes: readonly [number, number, number]; /** where the nest is, over the floor */ nest: { x: number; h: number } }
-export type SkyMode = 'glides' | 'marks' | 'dives' | 'turns' | 'pulls' | 'ridden' | 'catches' | 'down';
+export type SkyMode = 'glides' | 'marks' | 'dives' | 'turns' | 'pulls' | 'ridden' | 'catches' | 'down' | 'lows' | 'waits' | 'skims' | 'baulks';
 export interface Wind { x: number; t: number; lasts: number; top: number; /** the lane it is, or -1: what she left */ lane: number; /** it has waited so long for him who was on his way up in it (s) */ held: number }
 
 /** the sky as it is, one for all three rounds: her, the winds, the egg */
@@ -44,13 +47,14 @@ export class Sky {
   get tilt() { const r = this.rider; return r?.how === 'slides' && r.t > 0.4 ? -this.d * SKY.tilts * Math.min(1, (r.t - 0.4) * 3) : 0; }
   /** he sits on her, since (s), and where on her */ rider: { t: number; dx: number; /** what she does about it */ how: 'sinks' | 'bucks' | 'asks' | 'slides' | 'stares' } | null = null; landed = 0; /** he has come up under her: so long no wind has him (s) */ bumped = 0; knocked = false; /** his thumb has pushed him out of a wind so long (s), and which way */ out = { t: 0, d: 0 }; private inWind = 0; /** a wind has carried him, and he has not been on the ground since */ private aloft = false; /** the wind he hangs in: it does not go out under him before he is higher than she is */ private his: Wind | null = null; /** this round has gone on so long (s) */ private age = 0; /** her second dive of a rush, so long after the first */ private after = SKY.again as number; private rushed = false; private idle = 0; /** he reaches for the egg */ hands = false; private lostEggs = 0; thrown = 0; misses = 0; private wasUp = false; shy = 0; /** strikes after the first, so far */ private more = 0;
   egg: { mode: 'nest' | 'rolls' | 'dances' | 'falls' | 'his' | 'hers'; t: number; x: number; h: number; /** where it comes down */ to: number; /** the wind that has it, how often it has been carried on, and where it came from, in so long (s) */ lane: number; carried: number; fromX: number; fromH: number; takes: number } = { mode: 'nest', t: 0, x: 0, h: 0, to: 300, lane: 2, carried: 0, fromX: 0, fromH: 0, takes: 1 };
+  /** her low flight: the side she comes from, where she begins and ends, whether it is the first of all, and whether he has been passed */ low: { s: 1 | -1; from: number; to: number; soft: boolean; by: boolean; /** she still turns so often */ back: number; hit?: boolean } | null = null; private lowKnown = false; /** after so many landings she has flown it (this round) */ private flown = 0; /** tipped off, he has not been on the ground yet */ private owes = false;
   readonly log: string[] = [];
   constructor(readonly R: SkyRow, readonly n: SkyNum, readonly easy: boolean, /** so many landings end round two */ private readonly need: number) { this.place = R.x1 - 210; this.x = this.place; this.h = SKY.flies[0]; }
   get mid() { return (this.R.x0 + this.R.x1) / 2; }
   /** how high she means to be */
   get flies() { return SKY.flies[this.round] - SKY.storey[this.round] * this.storeys; }
   sets(i: number) {
-    this.round = i; this.storeys = 0; this.mark = null; this.winds.length = 0; this.rings = null; this.rider = null; this.pause = 0; this.misses = 0; this.shy = 0; this.more = 0; this.idle = 0; this.hands = false; this.bumped = 0; this.both = false; this.last = -1; this.angry = false; this.rang = false; this.his = null; this.aloft = false; this.age = 0; this.to('glides');
+    this.round = i; this.storeys = 0; this.mark = null; this.winds.length = 0; this.rings = null; this.rider = null; this.pause = 0; this.misses = 0; this.shy = 0; this.more = 0; this.idle = 0; this.hands = false; this.bumped = 0; this.both = false; this.last = -1; this.angry = false; this.rang = false; this.his = null; this.aloft = false; this.age = 0; this.low = null; this.flown = 0; this.owes = false; this.to('glides');
     const R = this.R; this.egg = { mode: 'nest', t: 0, x: R.nest.x, h: R.nest.h, to: 300, lane: 2, carried: 0, fromX: R.nest.x, fromH: R.nest.h, takes: 1 }; if (i === 0) { this.dives = 0; this.landed = 0; } else { this.dives = Math.max(1, this.dives); this.landed = Math.max(2, this.landed); }
   }
   private to(m: SkyMode) { this.mode = m; this.t = 0; this.from = { x: this.x, h: this.h }; }
@@ -68,7 +72,8 @@ export class Sky {
   /** does he come down on her in this step */
   private lands(p: GuardHim): boolean {
     const feet = this.R.floor - p.y, was = this.feet; this.feet = feet;
-    if (p.grounded || this.mode === 'dives' || this.mode === 'turns' || this.mode === 'pulls' /* (she came up from under him, and he had her without having done a thing) */ || this.mode === 'ridden') return false;
+    if (this.mode === 'skims' || this.mode === 'baulks') return !p.grounded && p.vy > 0 && feet > SKY.low.over && feet <= this.h + 12 && Math.abs(p.x - this.x) < SKY.low.catches;
+    if (p.grounded || this.mode === 'lows' || this.mode === 'waits' || this.mode === 'dives' || this.mode === 'turns' || this.mode === 'pulls' /* (she came up from under him, and he had her without having done a thing) */ || this.mode === 'ridden') return false;
     return p.vy > 0 && was >= this.h - 4 && feet <= this.h + 6 && feet > this.h - 40 && Math.abs(p.x - this.x) < SKY.back + this.n.reach + 12;
   }
   step(dt: number, p: GuardHim, tell: GuardTell | null) {
@@ -78,8 +83,9 @@ export class Sky {
     // (EVERY LANDING HAS ITS OWN ANSWER: excuse me; she bucks; she holds stiff as a branch and asks whether she looks like one; she tips and he slides down her back to the tail; and the last of round two: her head goes right round, and she looks at him, and says nothing)
     const on = !!tell && this.lands(p);
     // (too soon after she has tipped him off: she shrugs, and he is off again. He slid down behind her, and nobody said a thing)
-    if (on && (this.shy > 0 || this.round === 2 /* (nobody sits on her now: the egg is what he is here for) */)) { this.thrown = 1; this.feet = 0; this.log.push('shrug'); tell!.cue('shrug'); return; }
-    if (tell && on) { this.storeys++; this.landed++; this.misses = 0; this.rang = false; const how = this.round === 0 ? (this.storeys === 1 ? 'sinks' : 'bucks') : this.storeys >= this.need ? 'stares' : this.storeys === 1 ? 'asks' : 'slides'; this.rider = { t: 0, dx: Math.max(-50, Math.min(50, p.x - this.x)), how }; this.mark = null; this.to('ridden'); this.d = this.side = this.x < this.mid ? 1 : -1; /* (toward the middle: there is room before her for what she says) */ this.lost = 0; this.idle = 0; this.log.push('ridden', how); if (how === 'stares') tell.hush(); /* (she says nothing: nor does anybody else) */ tell.cue(how); tell.got(); return; }
+    if (p.grounded && !this.thrown) this.owes = false;
+    if (on && (this.shy > 0 || this.owes /* (first he has to be down on the ground: he bounced on her back till it counted again, and never met what she does after a landing, 12-30) */ || this.round === 2 /* (nobody sits on her now: the egg is what he is here for) */)) { this.thrown = 1; this.feet = 0; this.log.push('shrug'); tell!.cue('shrug'); return; }
+    if (tell && on) { this.storeys++; this.landed++; this.misses = 0; this.rang = false; const how = this.round === 0 ? (this.storeys === 1 ? 'sinks' : 'bucks') : this.storeys >= this.need ? 'stares' : this.storeys === 1 ? 'asks' : 'slides'; this.rider = { t: 0, dx: Math.max(-50, Math.min(50, p.x - this.x)), how }; this.mark = null; this.to('ridden'); this.d = this.side = this.x < this.mid ? 1 : -1; /* (toward the middle: there is room before her for what she says) */ this.lost = 0; this.idle = 0; this.log.push('ridden', how); if (how === 'stares') tell.hush(); /* (she says nothing: nor does anybody else) */ if (this.low && how !== 'stares') tell.cue('over'); else tell.cue(how); this.low = null; tell.got(); return; }
     // (from below: he knocks his head on her)
     this.bumped = Math.max(0, this.bumped - dt); if (tell && this.mode === 'glides' && this.bumped <= 0 && this.shy <= 0 /* (not as he falls through her, tipped off a moment ago) */ && !p.grounded && p.vy < 0 && feet < this.h - 24 && feet + SKY.tall > this.h - SKY.belly && Math.abs(p.x - this.x) < SKY.body) { this.bumped = SKY.knocks.off; this.knocked = true; this.log.push('bump'); tell.cue('bump'); }
     // (his thumb wants out of the wind)
@@ -105,14 +111,31 @@ export class Sky {
       if (u >= 1) { this.more = 0; this.dives++; this.lost++; this.blow(m.x, -1, N.wind ); this.place = this.aside(m.x); this.mark = null; this.to('pulls'); tell?.cue('wake'); }
     } else if (this.mode === 'turns') {
       const u = Math.min(1, this.t / (this.after - SKY.dive)), m = this.mark!, k = 1 - (1 - u) * (1 - u); this.x = this.from.x + (m.x - this.from.x) * k; this.h = this.from.h + (this.flies + 30 - this.from.h) * k; this.d = m.x < this.from.x ? -1 : 1; if (u >= 1) this.to('dives');
-    } else if (this.mode === 'pulls') {
+    } else if (this.mode === 'lows') {
+      const L = this.low!, u = Math.min(1, this.t / SKY.low.comes), k = u * u * (3 - 2 * u); this.d = L.from < this.from.x ? -1 : 1; if (u > 0.6) this.d = -L.s as 1 | -1; this.x = this.from.x + (L.from - this.from.x) * k; this.h = this.from.h + (SKY.low.h - this.from.h) * k; if (u >= 1) this.to('waits');
+    } else if (this.mode === 'waits') {
+      const L = this.low!, W = SKY.low.waits; this.d = -L.s as 1 | -1; if (this.t >= (L.soft ? W.first : this.easy ? W.easy : W.normal)) { this.to('skims'); this.log.push('skims'); }
+    } else if (this.mode === 'skims') {
+      const L = this.low!, gap = (this.x - p.x) * L.s; this.x -= L.s * (this.easy ? SKY.low.speed.easy : SKY.low.speed.normal) * dt; const now = (this.x - p.x) * L.s;
+      // (the first time she stops before who still stands there: he sees what it is, and it has cost him nothing)
+      if (L.soft && p.grounded && now > 0 && now < SKY.low.stops) { this.to('baulks'); this.log.push('baulks'); return; }
+      if (!p.grounded && feet > SKY.low.over && Math.abs(now) < SKY.low.past) L.by = true; /* (he is over her) */ const ends = (this.x - L.to) * L.s <= 0; if (!L.by && ((gap > -SKY.low.past && now <= -SKY.low.past) || (ends && now < 90 && p.grounded)) /* (nor is he safe in the corner) */) { L.by = true; if (tell && !L.soft && !this.aloft) { tell.missed(this.x); L.hit = true; L.back = 0; /* (whom she has hit she leaves for that rush) */ } }
+      if (ends) { if (L.back-- > 0) { Object.assign(L, { s: -L.s, from: this.x, to: L.s > 0 ? R.x1 - 95 : R.x0 + 95, by: false }); this.to('waits'); this.log.push('back'); } else this.rises(); }
+    } else if (this.mode === 'baulks') { if (this.t >= SKY.low.ruffled) this.rises(); }
+    else if (this.mode === 'pulls') {
       const u = Math.min(1, this.t / SKY.pull), k = 1 - (1 - u) * (1 - u); this.d = this.place < this.from.x ? -1 : 1; this.x = this.from.x + (this.place - this.from.x) * k; this.h = this.from.h + (this.flies - this.from.h) * k; if (u >= 1) this.to('glides');
     }
   }
+  /** down at one side of him, the one with more room, and never farther than one sees upright */
+  private goesLow(p: GuardHim, tell: GuardTell) {
+    const R = this.R, s = R.x1 - p.x > p.x - R.x0 ? 1 : -1, lo = R.x0 + 70, hi = R.x1 - 70; this.flown = this.storeys; this.low = { s, from: Math.max(lo, Math.min(hi, p.x + s * SKY.low.off)), to: s > 0 ? lo + 25 : hi - 25, soft: !this.lowKnown, by: false, back: this.lowKnown && !this.easy ? SKY.low.back : 0 }; this.lowKnown = true; this.angry = false; this.rings = null; this.mark = null; this.to('lows'); this.log.push('lows'); tell.cue('low');
+  }
+  /** and up again to her place */
+  private rises() { this.angry = !this.low?.hit; /* (and then her shadow is after him, as after every landing; not after whom she has just hit) */ this.low = null; this.place = this.aside(this.x); this.to('pulls'); }
   private ridden(dt: number) {
     const r = this.rider!; r.t += dt; const long = r.how === 'stares' ? SKY.stares : SKY.rides, u = Math.min(1, r.t / long), k = u * u * (3 - 2 * u); this.h = this.from.h + (this.flies - this.from.h) * k; const shakes = r.how === 'stares' || r.how === 'asks' ? 0 : Math.sin(r.t * 9) * 24 * dt; this.x += shakes;
     if (r.how === 'bucks') this.h += Math.abs(Math.sin(r.t * 10)) * 20 * (1 - u); if (r.how === 'slides' && r.t > 0.5) r.dx += (-this.d * SKY.tail - r.dx) * Math.min(1, dt * 2.6); else r.dx += (-this.d * SKY.behind - r.dx) * Math.min(1, dt * 5);
-    if (r.t >= long + 0.35) { this.rider = null; this.thrown = 1; this.feet = 0; this.shy = SKY.tips.shy; this.angry = this.round === 1 && this.storeys < this.need; /* (off to the other side, away from him) */ this.place = this.x < this.mid ? this.R.x0 + 180 : this.R.x1 - 180; this.to('glides'); }
+    if (r.t >= long + 0.35) { this.rider = null; this.thrown = 1; this.feet = 0; this.shy = SKY.tips.shy; this.owes = true; this.angry = this.round === 1 && this.storeys < this.need; /* (off to the other side, away from him) */ this.place = this.x < this.mid ? this.R.x0 + 180 : this.R.x1 - 180; this.to('glides'); }
   }
   /** round two is no place to rest: who stands still down there, and not where it rings, is what she comes for */
   private stands(dt: number, p: GuardHim, tell: GuardTell | null) {
@@ -131,10 +154,11 @@ export class Sky {
     const reach = (R.x1 - R.x0) / 2 - SKY.wing - 30, at = this.tired ? this.spot : this.mid + Math.sin(this.t * (this.easy ? 0.42 : 0.55)) * reach; if (!this.above) { this.d = this.tired ? (p.x < this.x ? -1 : 1) : Math.cos(this.t * (this.easy ? 0.42 : 0.55)) < 0 ? -1 : 1; this.x += Math.max(-170 * dt, Math.min(170 * dt, at - this.x)); }
     if (!tell) return;
     // (tipped off: now she wants him. Her shadow first, as always)
+    if (this.angry && !this.rings && this.flown < this.storeys) { if (p.grounded && !this.above && this.shy <= 0.6 && !this.winds.some((w) => w.t < w.lasts)) this.goesLow(p, tell); return; }
     if (this.angry && !this.rings) { if (p.grounded && !this.above && this.shy <= 0.6) { this.angry = false; this.mark = { x: p.x, fixed: false }; this.to('marks'); this.log.push('marks', 'angry'); } return; }
     if (this.rings) { this.rings.t += dt; if (this.rings.t >= N.chime) { const k = this.rings.lane; this.blow(R.lanes[k], k, N.blows); const o = this.rings.other; if (o >= 0) this.blow(R.lanes[o], o, N.blows); this.last = k; this.rings = null; this.pause = 0; this.rang = true; } return; }
     const left = Math.max(0, ...this.winds.map((w) => w.lasts - w.t - (w.lane < 0 ? N.chime : 0))); /* (over the end of the one she has left the next one rings already) */ if (left > 0.4) return; if (this.rang) { this.rang = false; this.misses++; if (this.misses === SKY.lower) { tell.cue('tired'); this.log.push('tired'); } } /* (it has blown, and he is not on her: another one missed) */
-    this.pause += dt; if (this.pause > 0.5) { this.rings = this.next(); this.log.push('chime'); }
+    this.pause += dt; if (this.pause > 0.3) { this.rings = this.next(); this.log.push('chime'); }
   }
   /** the next lane: beside where she will be as he comes out over it, never under her; and from his first landing on a second one with it, the one she hangs over: she spreads her wings on it, and that is to be seen */
   private next(): { lane: number; other: number; t: number } {
