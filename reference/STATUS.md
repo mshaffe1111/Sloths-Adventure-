@@ -25,6 +25,17 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**9:44 PM, Wed 12-30, lane look.** MATT MERGED PR 107 at 9:34 PM: main 0086639ac0a55f69699938d1d214acb3de90a13c = 0.10.30. APK v0.10.30-75 checked
+(sha256 2370dbd9...) and sent in the chat. Website's publish run 52887328904 still going (script pub30.sh watches). Test link: built from main, being played.
+MATT, 9:37 PM: "Find a good place to stop for tonight, and we'll pick up and maybe finish tomorrow." All lanes told: finish, push, turnover, stop by 10:45.
+THE PLACE: one closed hash with all seven guardians (ENG-W6MUD; 8ea1227d21 at 9:26 PM + small YES commits: 439964f609, 61d6c9e958, 05873436b2,
+e47dc3160b, 98688b6660, 36eb78116f, 1-10's given round if ready) and the long list on it to its end; reds written down.
+TOMORROW, in this order: (1) Matt's "push" for 0.10.31: head = f0f7c66c3f + the date (REL-52 8780c02344, pushed after the publish run, GitHub's 37 overnight);
+PR file with REL-52. (2) 0.10.32: ART-W6's whole last look, my plays from the map of 1-10, 3-10, 9-10, 4-10, What's New, REL-52's five commits, full run.
+(3) loading (ENG-STEPFOOT B), memory (ENG-W6LEAF), let-gos (ENG-W5D): in only if proven. (4) start freezes (ENG-W6A).
+OPEN WITH MATT: push 0.10.31 (stories in it), 6-10's plan, Pokey A or B, REL-52's own branch t-rel-52 (five commits exist only on its machine).
+After 0.10.32 only 6-10 is an old fight.
+
 **9:15 PM, Wed 12-30, lane look.** CHECKED by the lead: PR 107 (0.10.30) open, clean, not merged. 1-10 on 308c7bb2f1 played twice
 (ordinary sideways 77 s, child upright 86 s, five hearts each): YES, pictures sent to Matt. ALL SEVEN GUARDIANS HAVE THE LEAD'S YES.
 Duck: running thumb on open ground, 50 px: 11 of 14; two misses took 354 and 355 ms (limit about 0.17 px/ms), one untimed: stays, no cure.
