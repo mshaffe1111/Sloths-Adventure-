@@ -17,6 +17,8 @@ import { BACK_MOST, directedView, FACE_TIMES, faceBoxes, holdFaces, inView, isFr
 /** css px: the screen, the top of the words' name tag, and the two buttons (left, right, top, bottom) */
 const SCREENS = {
   'upright 390x844': { w: 390, h: 844, words: 574, buttons: [[12, 243, 17, 68], [250, 378, 10, 56]] },
+  // (the shape of most big phones; every look runs on it too: reference/methods/gates.md, 12-31)
+  'upright 412x915': { w: 412, h: 915, words: 645, buttons: [[12, 243, 17, 68], [272, 400, 10, 56]] },
   'sideways 844x390': { w: 844, h: 390, words: 246, buttons: [[20, 320, 17, 50], [696, 824, 10, 56]] },
   'sideways 667x375': { w: 667, h: 375, words: 234, buttons: [[20, 320, 17, 50], [519, 647, 10, 56]] },
   'tablet 1024x768': { w: 1024, h: 768, words: 597, buttons: [[20, 320, 17, 50], [876, 1004, 10, 56]] },
@@ -48,7 +50,7 @@ function cut(scene: StoryScene, on: ReturnType<typeof onScreen>, plan: Plan | nu
 const finds = [...FINDS.map((f) => f.id), BONUS_FIND.id];
 const SCENES: Array<{ id: string; panels: StoryPanel[] }> = sceneList().map((e) => ({ id: e.id, panels: scenePanels(e, { finds, thornHeart: true, bossName: (w) => WORLDS_DATA[w - 1].bossName }) }));
 
-test('every picture of every scene: every face whole, over the words and clear of the buttons, on four screens at both sharpnesses', (t) => {
+test('every picture of every scene: every face whole, over the words and clear of the buttons, on five screens at both sharpnesses', (t) => {
   let pictures = 0, before = 0, back = 0;
   const bad: string[] = [];
   for (const { id, panels } of SCENES) {
