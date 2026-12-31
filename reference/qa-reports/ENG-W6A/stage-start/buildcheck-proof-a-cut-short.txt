@@ -1,0 +1,6 @@
+a slow 0 old normal 126 easy 71 
+a slow 0 old normal 145 easy 117 
+buildcheck: could not run: page.goto: Target page, context or browser has been closed
+Call log:
+[2m  - navigating to "http://127.0.0.1:34481/tools/perf/buildtime.html?stage=1-1", waiting until "load"[22m
+

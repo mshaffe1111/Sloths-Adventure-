@@ -157,6 +157,7 @@ export interface GuideLine {
    *   - waiting, it is dropped once he is past the place (`pastX`; the ladders and pieces take theirs down themselves).
    */
   failed?: true;
+  /** he is still at the very same place and gets nowhere, and nothing else there helps him: said again however often it was said there (HELP_MAX; the lead, 12-31) */ sits?: true;
   /** one of the control test's lines (dotLines.ts): the test itself, said whatever the help setting has heard before */
   ctest?: boolean;
   /** where it came from: an engine line can be taken down by the engine ("the moment has passed") */
@@ -582,6 +583,8 @@ export class GuideQueue {
   private capped = new Set<string>();
   /** the line on screen was taken down by its sender before its minimum time: it goes when that is up */
   private clearCur = false;
+  /** the line that stepped out of a reveal's way last (stepAside) */
+  private steppedOut: string | null = null;
   /** what happened on the last calls (the view and the tests read it) */
   events: GuideEvent[] = [];
   /** how many reading times a card left unread stays (FADE_K on the phone; 1: a reader who taps each card once read) */
@@ -884,7 +887,7 @@ export class GuideQueue {
   clear(match: (l: GuideLine) => boolean, now: number, at = false): void {
     this.waiting = this.waiting.filter((w) => !match(w.line));
     if (this.cur && match(this.cur.line)) {
-      if (!at && now - this.cur.startedAt < GUIDE.minShowMs) {
+      if (!at && this.cur.line.key !== this.steppedOut && now - this.cur.startedAt < GUIDE.minShowMs) {
         this.clearCur = true;
         return;
       }
@@ -895,6 +898,20 @@ export class GuideQueue {
     }
   }
 
+  /**
+   * A reveal begins with this line up: it steps out of the way and comes back after (not one he has read and left, Showing.away; nor one whose moment has passed already, clear(): cut short by a guardian's own word it came back when nobody was left to take it down, and stood 14 to 16 s, once through the whole end of 4-10, ENG-W5G). Has it been up its minimum time, and its moment passes now, it goes at once: it counted as a new
+   * line, stood there 1.5 s more, and the next one came 2 s late and was read for 1.3 s (a guardian's room: Dot's time is over and the reveal begins in one step; 1-10 on the real page, 12-30, ENG-W6LIGHTS)
+   */
+  stepAside(now: number): void {
+    const cur = this.cur;
+    if (!cur) return;
+    const seen = now - cur.startedAt >= GUIDE.minShowMs;
+    const over = !!cur.away || this.clearCur;
+    this.clear((q) => q.key === cur.line.key, now, true);
+    if (over) return;
+    this.push(cur.line, now);
+    if (seen) this.steppedOut = cur.line.key;
+  }
   /** (WayPlace) he has left the place this line belongs to: it goes, up or waiting. True when it had not been read whole (it may be said again) */
   leave(key: string, now: number): boolean {
     const unread = this.unread(key, now);
@@ -1142,7 +1159,7 @@ export class GuideQueue {
       if (general(w.line) && env.behind?.(w.line)) return false;
       if (this.calm && !isUrgent(w.line)) {
         const h = this.heard.get(norm(w.line.text));
-        if (h && w.line.help && !w.back && h.px.filter(([x, y]) => Math.abs(x - (env.px ?? 0)) <= LATE.px && Math.abs(y - (env.py ?? 0)) <= LATE.px).length >= HELP_MAX) return false;
+        if (h && w.line.help && !w.line.sits && !w.back && h.px.filter(([x, y]) => Math.abs(x - (env.px ?? 0)) <= LATE.px && Math.abs(y - (env.py ?? 0)) <= LATE.px).length >= HELP_MAX) return false;
         // (HELP is no reminder: who misses the same thing again further on is told again, and she flies there with the same words the second time. Whoever sends it counts his misses; HELP_AGAIN_MS apart, `best`)
         // (a card cut short mid-read is the same saying, being finished: not a repeat; nor a first-time lesson a level's line came in over,
         //  said once more, unless its move has been done since)

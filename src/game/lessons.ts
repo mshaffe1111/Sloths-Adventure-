@@ -11,6 +11,7 @@ import type { GlyphKind } from '../components/GestureGlyph.tsx';
 import { ctestEnabled } from './playRecorder.ts';
 import type { GuideLine, TopicId } from './dotGuide.ts';
 import { dotLine, gestureMove, targetTopic } from './dotLines.ts';
+import { hopAhead } from './hopAhead.ts';
 import { waterNear } from './river.ts';
 import { wayDownTrunk } from './vinePair.ts';
 import { PHYS } from './physics.ts';
@@ -329,7 +330,7 @@ export interface LessonScene {
   enemies: { type: string; x: number; y: number; defeated: boolean; stompable?: boolean; kitWant?: string }[];
   collectibles: { type: string; x: number; y: number; collected: boolean; hidden?: boolean; touched?: boolean }[];
   vines: { x: number; topY: number; bottomY: number; vineType?: string }[];
-  platforms: { x: number; y: number; width: number; type: string; broken?: boolean }[];
+  platforms: { x: number; y: number; width: number; height?: number; type: string; broken?: boolean }[];
   /** the flags; `reached` once he has run past one (the checkpoint card comes on the flag, not on the way to it) */
   checkpoints: { x: number; y: number; reached?: boolean }[];
   /** the rivers, with their surfaces: the water lesson comes at water on his storey (river.ts waterNear), never at a pond's window a
@@ -498,15 +499,10 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
   { const sv = want('swing') ? s.vines.find((v) => v.vineType !== 'tree_climb' && near(v.x, Math.max(v.topY, Math.min(v.bottomY + SWING_SPAN.below, s.py)), NEAR.thing + SWING_SPAN.grabX)) : undefined;
     if (sv) return pin('swing', sv.x); }
   if (want('gap')) {
-    const ps = s.platforms.filter((p) => !p.broken && p.type !== 'drift' && Math.abs(p.y - s.py) <= 120 && p.x + p.width >= s.px - 60).sort((a, b) => a.x - b.x);
-    for (let i = 0; i + 1 < ps.length; i++) {
-      const edge = ps[i].x + ps[i].width;
-      // (not a gap a swinging vine hangs over: that one is crossed on the vine, and its lesson is the swing's)
-      if (s.vines.some((v) => v.vineType !== 'tree_climb' && v.x > edge && v.x < ps[i + 1].x)) continue;
-      // (not at a puzzle room's pieces: a jump's lesson there points at the answer)
-      if ((s.rooms ?? []).some((r) => edge >= r.x0 - 40 && edge <= r.x1 + 40)) continue;
-      if (ps[i + 1].x - edge > 60 && edge >= s.px && edge - s.px <= NEAR.thing && onScreen(edge, s.py)) return pin('gap', edge);
-    }
+    // (only where the way on needs the hop: he walks on in thought, and something stops him or drops him, hopAhead.ts. The room between two low rocks was taken for a gap though the ground ran through below; the lead, 12-31)
+    const edge = hopAhead(s.platforms, s.rivers, s.px, s.py, NEAR.thing, s.travel === 'left' ? -1 : 1);
+    // (not a gap a swinging vine hangs over: that one is crossed on the vine, and its lesson is the swing's; nor at a puzzle room's pieces: a jump's lesson there points at the answer)
+    if (edge !== undefined && onScreen(edge, s.py) && !s.vines.some((v) => v.vineType !== 'tree_climb' && Math.abs(v.x - edge) <= NEAR.thing && (s.travel === 'left' ? v.x < edge : v.x > edge)) && !(s.rooms ?? []).some((r) => edge >= r.x0 - 40 && edge <= r.x1 + 40)) return pin('gap', edge);
   }
   // (a trunk whose top is a floor, on the floor he stands on: the way on can be down it, and a top flush with the floor reads as a stump;
   // the climb down, said once at the first one. R-165.662: 3-1's tower turns at its walls by trunks, 2 to 8 of them a roll)

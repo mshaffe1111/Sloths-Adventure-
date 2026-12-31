@@ -2,8 +2,9 @@
  * The art inventory: every art piece in the master catalog (reference/art/CATALOG-MASTER.csv), as the engine reads it.
  *
  * inventory/w1.json .. w10.json (the level art that fits each world; a piece is in every world it fits) and inventory/cast.json
- * (characters, enemies, pickups, UI, backdrops) are written by `python3 tools/art/catalog_master.py --emit`, never hand-edited. Each is
- * its own lazy chunk (a dynamic import, never in the main JS): a stage build loads only its world's, `loadInventory(world)`.
+ * (characters, enemies, pickups, UI, backdrops) are written by `python3 tools/art/catalog_master.py --emit`, never hand-edited. The game
+ * takes along only the lists a level reads while it is played (invDress.ts DRESS_LISTS); tools and tests open any of them with
+ * catalogFiles.ts `loadInventory(world)`, which no game file may import (catalogFiles.test.ts): a phone would fetch every list there is.
  *
  * Matt, 11-11: made things (sawn, carved, built) are never World 1 art; `byWorld(1, ...)` leaves them out unless `includeMade`.
  */
@@ -175,26 +176,4 @@ export function frameFoot(file: string, frame: string): FrameFoot | null {
   if (!r || r.walk_y === null || r.walk_x0 === null || r.walk_x1 === null || !(r.walk_x1 > r.walk_x0)) return null;
   const meets = (r as unknown as { meets?: string | null }).meets === 'front' ? 'front' : 'behind';
   return { y: r.walk_y, x0: r.walk_x0, x1: r.walk_x1, maxH: r.pokey_scale !== null ? r.pokey_scale * FEET.pokey_units : null, meets };
-}
-
-// one loader a file, spelled out so the bundler gives each its own chunk and nothing else is pulled in
-const FILES: Record<InventoryName, () => Promise<{ default: unknown }>> = {
-  w1: () => import('./inventory/w1.json'), w2: () => import('./inventory/w2.json'), w3: () => import('./inventory/w3.json'),
-  w4: () => import('./inventory/w4.json'), w5: () => import('./inventory/w5.json'), w6: () => import('./inventory/w6.json'),
-  w7: () => import('./inventory/w7.json'), w8: () => import('./inventory/w8.json'), w9: () => import('./inventory/w9.json'),
-  w10: () => import('./inventory/w10.json'), cast: () => import('./inventory/cast.json'),
-};
-const loading = new Map<InventoryName, Promise<Inventory>>();
-
-/** One world's level art (1-10), or 'cast' (characters, enemies, pickups, UI, backdrops); each loaded once, on first call. */
-export function loadInventory(which: number | 'cast'): Promise<Inventory> {
-  const name: InventoryName = which === 'cast' ? 'cast' : `w${which}`;
-  const load = FILES[name];
-  if (!load) return Promise.reject(new Error(`no inventory file for ${String(which)}`));
-  let p = loading.get(name);
-  if (!p) {
-    p = load().then((m) => new Inventory((m.default ?? m) as InventoryFile));
-    loading.set(name, p);
-  }
-  return p;
 }

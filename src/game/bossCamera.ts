@@ -2,6 +2,7 @@
  * How wide a view a boss fight opens to (engine.ts bossFrame turns it into the zoom): just far enough that both fighters fit, within
  * limits that keep Pokey a readable size. Pure, so the tests can check what a phone screen shows of a fight.
  */
+import { PORTRAIT_VIEW_W } from './cameraFollow.ts';
 
 /** the share of the screen's height the bar at the top covers (the boss bar and the hearts) */
 export const HUD_SHARE = 0.19;
@@ -90,11 +91,22 @@ export const GIANT_FRAME = {
   rateIn: 1.4,
 } as const;
 
-export function frameWide(usualVw: number, usualVh: number, band: number, footShare: number, box: { x0: number; x1: number; y0: number; y1: number; wide?: number; close?: number }): number {
+/**
+ * NEARER, SIDEWAYS (ENG-W6HERD, the lead 12-29: in a wide empty hall Pokey stood 46 px high, for a frame could only open). A box that asks for it (FocusBox.near) gets the nearest view that holds it: no nearer than an
+ * upright phone shows the same paint (so it stays sharp), and never so wide that he is smaller than NEAR.px on the glass: what does not fit then is the room's box asking for too much (nearHolds says how much it may).
+ * `usual`: css px a unit in the usual view; `short`: the glass's shorter side (css px). As shares of the usual view, for frameWide
+ */
+export const NEAR = { px: 60, /** he stands so high (units) */ pokey: 79 } as const;
+export const nearLimits = (usual: number, short: number): { least: number; most: number } => { const least = Math.min(1, usual / (short / PORTRAIT_VIEW_W)); return { least, most: Math.max(least, (usual * NEAR.pokey) / NEAR.px) }; };
+/** the biggest box `near` can hold on this glass (units), `band` the HUD's css px */
+export const nearHolds = (w: number, h: number, band: number, footShare: number): { w: number; h: number } => { const k = NEAR.px / NEAR.pokey; return { w: w / k - 2 * GIANT_FRAME.padX - 8, h: (h * footShare - band) / k - 2 * GIANT_FRAME.padY }; };
+
+export function frameWide(usualVw: number, usualVh: number, band: number, footShare: number, box: { x0: number; x1: number; y0: number; y1: number; wide?: number; close?: number }, near?: { least: number; most: number }): number {
   // (a hair over the pad the view is then placed with, keepInView: a box that only just fits is still placed)
   const across = (box.x1 - box.x0 + 2 * GIANT_FRAME.padX + 8) / usualVw;
   // (the clear height: from under the HUD band to the foot line; the band is css px, so it grows with the view)
   const tall = (box.y1 - box.y0 + 2 * GIANT_FRAME.padY) / (usualVh * footShare - band);
+  if (near) return Math.max(near.least, Math.min(near.most, Math.max(across, tall)));
   return Math.max(box.close ?? 1, Math.min(box.wide ?? GIANT_FRAME.max, Math.max(across, tall)));
 }
 

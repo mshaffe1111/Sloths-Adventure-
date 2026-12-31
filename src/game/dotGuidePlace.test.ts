@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { emptyGuideView, type GuideView } from './dotGuideView.ts';
 import { MoveWatch } from './dotGuideWatch.ts';
 import { GUIDE, GuideQueue, type GuideLine, type MoveId } from './dotGuide.ts';
-import { BUBBLE_TAG_H, PUNCH_REACH, cornerBubble, fallbackSafeArea, hoverSpot, landingRects, perchPoseFor, placeBubble, pokeyRect, popupRects, weakSpotRect, type Rect } from './dotGuidePerch.ts';
+import { BUBBLE_TAG_H, PUNCH_REACH, cornerBubble, faceRects, fallbackSafeArea, guardianCorner, hidesFace, hoverSpot, landingRects, perchPoseFor, placeBubble, pokeyRect, popupRects, weakSpotRect, type Rect } from './dotGuidePerch.ts';
 import { SKIP_ARM_MS, dotHelp, helpAllows, markSkipOffered, offersSkip, skipOffered, skipTapCounts, skipTips } from './dotGuideHelp.ts';
 import { gestureMove } from './dotLines.ts';
 
@@ -214,6 +214,29 @@ test('in a boss fight her bubble sits in a corner band away from the boss, off P
       assert.ok(!overlaps({ x0: c2.bub.x, y0: c2.bub.y, x1: c2.bub.x + 240, y1: c2.bub.y + 64 }, ws), 'off the weak spot and its NOW!');
       for (const k of safe.keepOut) assert.ok(!overlaps({ x0: c2.bub.x, y0: c2.bub.y, x1: c2.bub.x + 240, y1: c2.bub.y + 64 }, k), 'out of the thumb zone');
     }
+  }
+});
+
+/** the hearts and lives, and the menu, as the page hangs them */
+const hung = (w: number) => [{ x0: 20, y0: 41, x1: 104, y1: 92 }, { x0: w - 81, y0: 41, x1: w - 2, y1: 103 }];
+const cardBox = (c: { bub: { x: number; y: number } }, cw: number, ch = 64): Rect => ({ x0: c.bub.x, y0: c.bub.y - BUBBLE_TAG_H, x1: c.bub.x + cw, y1: c.bub.y + ch });
+test('WHERE A GUARDIAN IS MET her card has one place for its line (the lead, 12-31): on the screen, clear of the hearts, the lives and the menu, off his face, his words and Pokey, both ways up, wherever those are; she by it, on the screen', () => {
+  for (const [w, h] of [[390, 844], [412, 915], [844, 390], [640, 320]] as const) for (const cw of [180, 243, 300]) for (const at of [0.15, 0.35, 0.5, 0.65, 0.85]) for (const high of [0.2, 0.35, 0.5]) for (const him of [0.2, 0.5, 0.8]) {
+    const v = view(w, h, w * him), safe = { ...fallbackSafeArea(w, h), never: hung(w) }, tell = `${w}x${h} card ${cw} face ${at},${high} Pokey ${him}`; v.met = true; v.faces = [{ x0: w * at - 40, x1: w * at + 40, y0: h * high - 30, y1: h * high + 30 }];
+    if (w === 640 && cw > 243) continue; /* (a card half as wide as the smallest screen held sideways: with his face high and Pokey in the middle no place is free of both) */
+    const c = guardianCorner(v, cw, 64, safe), b = cardBox(c, cw); assert.ok(b.x0 >= 0 && b.x1 <= w && b.y0 >= 0 && b.y1 <= h, `${tell}: on the screen`); assert.ok(hung(w).every((k) => !overlaps(b, k)), `${tell}: off what the page hangs there`);
+    assert.ok(!overlaps(b, pokeyRect(v, 0)), `${tell}: off him`); assert.ok(!overlaps(b, faceRects(v, 0)[0]), `${tell}: off his face`); assert.ok(c.clear); assert.ok(c.dot.x > 0 && c.dot.x < w && c.dot.y > 0 && c.dot.y < h, `${tell}: she is on the screen`);
+  }
+});
+test('... and the air over his brow under its edge is no face hidden (4-10, 12-31: it gave way to her, 396 px, with her face free); a quarter of it is, and so is the edge of his open words', () => {
+  const v = view(844, 390, 400); v.met = true; const card = [112, 50, 250, 48] as const; v.faces = [{ x0: 191, x1: 258, y0: 90, y1: 157 }]; assert.ok(!hidesFace(v, ...card)); v.faces = [{ x0: 191, x1: 258, y0: 75, y1: 142 }]; assert.ok(hidesFace(v, ...card));
+  v.faces = [{ x0: 600, x1: 660, y0: 90, y1: 157 }, { x0: 200, x1: 300, y0: 88, y1: 128 }]; assert.ok(hidesFace(v, ...card)); v.faces = [v.faces[0]]; assert.ok(!hidesFace(v, ...card));
+});
+test('... and when his face comes to stay under it, it goes to another place once, clear of the face; and the side a guardian names (4-10) is taken while it is free', () => {
+  for (const [w, h] of [[390, 844], [844, 390]] as const) for (const cw of [180, 243]) {
+    const v = view(w, h, w * 0.5), safe = { ...fallbackSafeArea(w, h), never: hung(w) }; v.met = true; v.faces = [{ x0: w * 0.6, x1: w * 0.7, y0: h * 0.45, y1: h * 0.55 }]; const a = guardianCorner(v, cw, 64, safe), was = cardBox(a, cw);
+    v.faces = [{ x0: was.x0 + cw / 2 - 40, x1: was.x0 + cw / 2 + 40, y0: was.y0, y1: was.y1 }]; const b = guardianCorner(v, cw, 64, safe, a.bub); assert.ok(b.clear && !overlaps(cardBox(b, cw), faceRects(v, 0)[0]), `${w}x${h} ${cw}`); assert.ok(Math.hypot(b.bub.x - a.bub.x, b.bub.y - a.bub.y) > 60);
+    v.faces = [{ x0: w * 0.45, x1: w * 0.55, y0: h * 0.5, y1: h * 0.6 }]; for (const side of ['left', 'right'] as const) { v.corner = side; const q = cardBox(guardianCorner(v, cw, 64, safe), cw); assert.ok(side === 'left' ? q.x0 < w * 0.3 : q.x1 > w * 0.7, `${w}x${h} ${side}`); }
   }
 });
 

@@ -179,6 +179,8 @@ export async function readyBuiltStage(
   if (!live()) settleDecorBakes();
   // (and the stage's pieces theirs: open water's gray with its trees, StagePiece.settle; then the hour's scratch is let go, skyHours.ts)
   if (!live()) { engine.settlePieces?.(); hourDone(); }
+  // (what a piece asked for only now is waited for as the rest was: 7-8's evening light came onto its stones after the card had gone; ENG-STEPFOOT)
+  await picturesIn(frame, live);
   while (!live() && engine.settleNext?.()) await sleep(0);
   if (!live()) warmEnds(stage.platforms as readonly Platform[]);
   if (!live() && (stage.vines as ReadonlyArray<{ vineType?: string }> | undefined)?.some((v) => v.vineType === 'swing_liana')) warmLooseEnd(); // (ENG-W6STROKE)

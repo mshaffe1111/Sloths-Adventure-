@@ -9,8 +9,9 @@
 import { lineAhead, lineHeld } from '../audio/line.ts';
 import { putOff } from './atlasLoader.ts';
 import { difficulty } from './difficulty.ts';
+import { didNotCome } from './notThere.ts'; // (ENG-W6LEAF)
 
-/** for each level: what it needs to open on Normal, the same on Easy, and what it asks for once he stands in it (recordfiles.mjs) */
+/** for each level: what it needs to open on Normal, the same on Easy, and what it asks for once he stands in it (recordfiles.mjs); of all these, what is on the screen while he only stands there, and what comes onto it further along, the nearest first (tools/perf/wholeLevel.ts) */
 interface Lists { files: string[]; levels: Record<string, number[][]>; /** each file's size (KB), and what it is worth (fileRank.ts) */ kb?: number[]; rank?: number[] }
 /** so many at a time while nobody plays (a browser opens six to one address; two are left for what is asked for meanwhile) */
 const MANY = 4;
@@ -51,11 +52,26 @@ function placeOf(L: Lists, i: number, world: string): number {
   if (u.n <= 2) return Math.max(0, u.n - 1) * 0.1;
   return kb <= SMALL ? 0.2 : (u.world === world ? 0.3 : 0.6) + 0.29 * Math.min(1, (u.n * kb) / 40000);
 }
-/** a level's files in the order they are wanted: what it opens with on this setting, the floor first and the far strips last (fileRank.ts); three of his clips and its music; what it asks for later; what he does when nothing happens */
+/** THE FIRST VIEW COMES FIRST (the lead, 12-30: on a poor line 7-8's stone guard stood before him as a gray box for 25 s and more, and a guardian's fight had no guardian for 40, behind portraits of the story after it). By what the level
+ *  was SEEN to draw (tools/perf/wholeLevel.ts), then by worth: 0 the floor, seen or not (nothing painted is drawn before its sheets are in), and what he meets in the first view; 1 its forest; 2 his own poses, and what is small; 3 the pieces further along, the nearest first; 4 the scenery there and his
+ *  walk; 5 what no walk has seen (what a fight shows late, what another layout holds); 6 scenery of that kind. The story's portraits, which no walk has seen, are not among what it opens with at all (inOrder). A list without those groups goes by worth alone, as before */
+function turnOf(L: Lists, id: string): (i: number) => number {
+  const g = L.levels[id] ?? []; if (!g[3]?.length) return () => 0;
+  const first = new Set(g[3]), met = new Map((g[4] ?? []).map((i, k) => [i, k / 1000]));
+  return (i) => {
+    const r = L.rank?.[i] ?? 0, kb = L.kb?.[i] ?? 99, wood = r >= SCENERY && r < AFTER;
+    if (r === 0 || first.has(i)) return wood ? 1 : 0;
+    if (r < 1 || (r === 1 && kb <= SMALL)) return 2;
+    const k = met.get(i); if (k !== undefined) return (wood ? 4 : 3) + k;
+    return wood ? 6 : 5;
+  };
+}
+/** a level's files in the order they are wanted: what it opens with on this setting, the first view's before all else (turnOf), the floor first and the far strips last (fileRank.ts); three of his clips and its music; what it asks for later; what he does when nothing happens */
 export function inOrder(L: Lists, id: string, set: 'normal' | 'easy' = difficulty()): string[][] {
   const g = (L.levels[id] ?? []).map((q) => q.map((i) => L.files[i]).filter(Boolean)), open = g[set === 'easy' ? 1 : 0] ?? [], other = [...(g[2] ?? []), ...(g[set === 'easy' ? 0 : 1] ?? [])].filter((f, i, all) => !open.includes(f) && all.indexOf(f) === i);
-  const rank = new Map(L.files.map((f, i) => [f, (L.rank?.[i] ?? 0) + placeOf(L, i, id.split('-')[0])])), first = open.filter((f) => !music(f) && !idle(f) && !soon(f)), all = [...open, ...other];
-  return [first.map((f, i) => [f, i] as const).sort(([f, i], [q, k]) => rank.get(f)! - rank.get(q)! || i - k).map(([f]) => f), [...all.filter(soon).sort((f, q) => soonAt(f) - soonAt(q)), ...all.filter(music)], other.filter((f) => !music(f) && !idle(f) && !soon(f)), all.filter(idle)];
+  const when = turnOf(L, id), rank = new Map(L.files.map((f, i) => [f, when(i) * 1e4 + (L.rank?.[i] ?? 0) + placeOf(L, i, id.split('-')[0])])), play = (f: string) => !music(f) && !idle(f) && !soon(f), drawn = new Set([...(L.levels[id]?.[3] ?? []), ...(L.levels[id]?.[4] ?? [])].map((i) => L.files[i])), story = new Set(L.files.filter((f, i) => (L.rank?.[i] ?? 0) >= AFTER && !drawn.has(f)));
+  const first = open.filter((f) => play(f) && !story.has(f)), all = [...open, ...other];
+  return [first.map((f, i) => [f, i] as const).sort(([f, i], [q, k]) => rank.get(f)! - rank.get(q)! || i - k).map(([f]) => f), [...all.filter(soon).sort((f, q) => soonAt(f) - soonAt(q)), ...all.filter(music)], [...other.filter((f) => play(f) && !story.has(f)), ...all.filter((f) => play(f) && story.has(f))], all.filter(idle)];
 }
 
 /** the files that are in (or on their way) this session, by name */
@@ -81,13 +97,18 @@ function one(f: string): Promise<void> {
       const r = await fetch(`${base()}assets/${f}`, { signal: stop.signal });
       heard = Date.now();
       // (read to its end, or the browser keeps nothing of it; and let go piece by piece: as a blob each stayed in memory till the page next tidied up)
-      if (!r.ok) asked.delete(f);
+      if (!r.ok) { asked.delete(f); void didNotCome(new URL(`${base()}assets/${f}`, location.href).href, r.status); } // (ENG-W6LEAF)
       else if (r.body) { const q = r.body.getReader(); while (!(await q.read()).done) heard = Date.now(); } else await r.blob();
     } catch { asked.delete(f); } finally { going.delete(f); }
   })();
   if (asked.has(f)) going.set(f, { stop, on });
   return on;
 }
+/** what a level's first view draws, by name (tools/perf/wholeLevel.ts), and the floor */
+const viewOf = (L: Lists | null, id: string): Set<string> => { const g = L?.levels[id]; return new Set(g?.[3]?.length ? [...g[3], ...g.slice(0, 2).flat().filter((i) => L!.rank?.[i] === 0)].map((i) => L!.files[i]) : []); };
+/** `f` is not of the first view, and something that is, is on its way: `f` waits. Four that share a poor line all come at its last moment (5-10's queen, first in the row, was in 55 s after the tap) */
+const holdsBack = (f: string, view: ReadonlySet<string>): boolean => view.size > 0 && !view.has(f) && [...going.keys()].some((q) => view.has(q));
+const nextIn = (): Promise<void> => Promise.race([...going.values()].map((q) => q.on));
 /** the offline store answers for this page: everything is on the phone */
 const stored = () => typeof navigator !== 'undefined' && !!navigator.serviceWorker?.controller;
 const saves = () => !!(navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData;
@@ -106,7 +127,7 @@ export function fetchNext(id: string): Promise<boolean> {
   job.on = (async () => {
     const L = await load();
     if (mine !== turn) return false;
-    const [open, ...rest] = L?.levels[id] ? inOrder(L, id) : [[]], get = (p: string[]) => Promise.all(Array.from({ length: MANY }, async () => { while (p.length && mine === turn) await one(p.shift()!); }));
+    const [open, ...rest] = L?.levels[id] ? inOrder(L, id) : [[]], view = viewOf(L, id), get = (p: string[]) => Promise.all(Array.from({ length: MANY }, async () => { while (p.length && mine === turn) if (holdsBack(p[0], view)) await nextIn(); else await one(p.shift()!); }));
     await get(open);
     if (mine !== turn) return false;
     void (async () => { for (const p of rest) await get(p); if (mine === turn) { lineAhead(false); store('go'); } })();
@@ -123,32 +144,36 @@ export function leaveLine(want: ReadonlySet<string> = new Set()): number {
   if (!stored()) void (async () => { do { store('hold'); await sleep(1500); } while (lineHeld() && mine === turn); if (mine === turn) store('go'); })();
   return mine;
 }
+/** something of the first view is still on its way as the time is up: so long more (ms), for that alone (the lead, 12-30: the card "may hold longer for the first view"). With the level's other pictures asked for beside it, 5-7's soldier
+ *  came 19 s after he stood; alone on the line he needed 6 s more */
+const LONGER = 8000;
 /** a line on which no byte has come for so long (ms) is left to the level's own wait (pictureHold.ts) */
 const DEAD = 12000;
 /**
- * HE HAS TAPPED `id`. Under its title card what it opens with comes in first, in the order of its worth, as plain files; only then is the level built, and finds them here. For `ms` at the most: what has not come by then the level asks
+ * HE HAS TAPPED `id`. Under its title card what it opens with comes in first, in the order of its worth, as plain files; only then is the level built, and finds them here. For `ms` at the most, and so much as LONGER more while something of the first view is still on its way: what has not come by then the level asks
  * for itself, and the card's own limit goes on counting (App.tsx takes this wait off it). At once when nothing is missing, or there is no list. `live` false: another start has taken its place
  */
 export async function openFirst(id: string, ms: number, live: () => boolean): Promise<void> {
   if (stored()) { leaveLine(); return; }
   const until = Date.now() + ms, L = await Promise.race([load(), sleep(3000).then(() => null)]);
   if (!live()) return;
-  const list = L?.levels[id] ? inOrder(L, id)[0] : [], mine = leaveLine(new Set(list));
+  const list = L?.levels[id] ? inOrder(L, id)[0] : [], view = viewOf(L, id), mine = leaveLine(new Set(list));
   if (L?.kb && list.length) { const at = new Map(L.files.map((f, i) => [f, L.kb![i] ?? 0])); opens = list.map((f) => [f, at.get(f) ?? 0]); }
   // (what the screen before it still wants of the scenery steps back)
   const worth = new Map(L?.files.map((f, i) => [f, L.rank?.[i] ?? 0])), sizes = new Map(L?.files.map((f, i) => [f, L.kb?.[i] ?? 0])), name = (u: string) => u.slice(u.lastIndexOf('/') + 1);
   if (list.length) putOff((u) => (worth.get(name(u)) ?? 0) >= SCENERY);
   heard = Date.now();
-  const on = () => live() && mine === turn && Date.now() < until && Date.now() - heard < DEAD, todo = list.filter((f) => !asked.has(f) || going.has(f));
+  const todo = list.filter((f) => !asked.has(f) || going.has(f)), short = () => (going.size > 0 && [...going.keys()].some((f) => view.has(f))) || (todo.length > 0 && view.has(todo[0]));
+  const on = () => live() && mine === turn && Date.now() < until + (short() ? LONGER : 0) && Date.now() - heard < DEAD;
   await Promise.race([
     // (two big ones at a time while it is the floor: a big piece that shares the line with three others comes at the last moment, 4-9's wall did)
-    Promise.all(Array.from({ length: MANY }, async (_, k) => { while (todo.length && on()) if (k > 1 && (worth.get(todo[0]) ?? 0) < FLOOR && (sizes.get(todo[0]) ?? 99) > SMALL) await sleep(100); else await one(todo.shift()!); })),
+    Promise.all(Array.from({ length: MANY }, async (_, k) => { while (todo.length && on()) if (k > 1 && (worth.get(todo[0]) ?? 0) < FLOOR && (sizes.get(todo[0]) ?? 99) > SMALL) await sleep(100); else if (holdsBack(todo[0], view)) await nextIn(); else if (Date.now() >= until && !view.has(todo[0])) return; else await one(todo.shift()!); })),
     (async () => { while (on()) await sleep(100); })(),
   ]);
-  // (some of it is still on its way: a browser lets only so many pictures be asked for at once, and one that is HERE waits its turn behind those that are not: 4-9's walls did. So what he stands on and what hurts is opened now, before
+  // (some of it is still on its way: a browser lets only so many pictures be asked for at once, and one that is HERE waits its turn behind those that are not: 4-9's walls did. So the first view, what he stands on and what hurts is opened now, before
   //  the level asks for the rest; held, the level's own ask finds it at once)
   if (!live() || mine !== turn || typeof Image === 'undefined' || !list.some((f) => !asked.has(f) || going.has(f))) return;
-  held = list.filter((f) => worth.get(f)! < SCENERY && asked.has(f) && !going.has(f)).map((f) => { const im = new Image(); im.src = `${base()}assets/${f}`; return im; });
+  held = list.filter((f) => (worth.get(f)! < SCENERY || view.has(f)) && asked.has(f) && !going.has(f)).map((f) => { const im = new Image(); im.src = `${base()}assets/${f}`; return im; });
   for (const end = Date.now() + 1500; live() && Date.now() < end && held.some((im) => !im.complete);) await sleep(30);
   setTimeout(() => { if (mine === turn) held = []; }, 20000);
 }
@@ -158,6 +183,8 @@ let held: HTMLImageElement[] = [];
 const FLOOR = 2;
 /** from this worth on a picture is scenery: the card's limit may cost it */
 const SCENERY = 3;
+/** of this worth: the story's own pictures, which a level draws only if it was seen to (sleepingPokey.ts); else they come after all it opens with, and no card waits for them */
+const AFTER = 6;
 /**
  * While he plays `here`: once its own files are in, the `next` level's, one at a time, each only while it is `calm()`. Off when the phone asks to save data. What this gives back stops it (the level ends; what is on its way comes in)
  */

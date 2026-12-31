@@ -247,7 +247,7 @@ test("the ground's own picture comes last: the very next frame has every square 
 
 // (REL-52's read of the cure above, 12-30: World 9's open rock waits for a second picture, its sides' columns, and what was painted between the two was taken for ground)
 test("World 9's open rock waits for two pictures: whichever comes last, and when the second will not come at all, no square painted before that counts, and the next frame has the soil of all of them", async () => {
-  const { recs, ctx2d, restore } = stubArt(); const { setLean } = await import('./lean.ts'), { setOpenRock } = await import('./openRock.ts');
+  const { recs, ctx2d, restore } = stubArt(); const { setLean } = await import('./lean.ts'), { setOpenRock, setRockSides } = await import('./openRock.ts');
   const G = globalThis as unknown as Record<string, unknown>, Stub = G.Image as new () => { onload: (() => void) | null; onerror?: (() => void) | null }, held = new Map<string, { onload: (() => void) | null; onerror?: (() => void) | null }>(), wasTimer = globalThis.setTimeout;
   // (the two pictures come when they are told to; every other one at once)
   G.Image = class extends Stub { set src(u: string) { const n = u.split('/').pop()!; if (u.includes('/ground/w9')) held.set(n, this); else wasTimer(() => this.onload?.(), 0); } };
@@ -257,7 +257,7 @@ test("World 9's open rock waits for two pictures: whichever comes last, and when
   try {
     const { drawProtoScene, protoArtReady, releaseGroundChunks, setKitWorld } = await import('./protoArt.ts'), { groundSheetIn, groundUrl, warmGround } = await import('./groundPaint.ts'), { releaseSheets } = await import('./atlasLoader.ts');
     const side = new URL('../assets/ground/w9side.webp', import.meta.url).href, fill = GROUND_FRAMES[9].fills;
-    setKitWorld(9); setOpenRock(true); setLean(true); for (let i = 0; i < 20 && !protoArtReady(); i++) await soon();
+    setKitWorld(9); setOpenRock(true); setRockSides(true); setLean(true); for (let i = 0; i < 20 && !protoArtReady(); i++) await soon();
     const plats = [P(10000, 10700, 1400, { height: 600 }), P(10700, 11400, 1450, { height: 600 })], main = ctx2d('main', { width: 1100, height: 540 }) as unknown as CanvasRenderingContext2D; main.setTransform(2, 0, 0, 2, -10240 * 2, -1280 * 2);
     const view = { x0: 10240, x1: 11263, y0: 1280, y1: 1791 }, st = { brokeAt: new Map(), movedAt: new Map() }; let ground: unknown = null;
     const frame = () => { recs.length = 0; drawProtoScene(main, plats, [], [], 0, view, st); return new Set(recs.filter((r) => r.into !== 'main' && r.a.length === 8 && ((r.src === ground && fill.some((f) => r.a[0] >= f.x && r.a[0] < f.x + f.w && r.a[1] >= f.y && r.a[1] < f.y + f.h)) || isCleanCopy(r.src))).map((r) => r.into)).size; };

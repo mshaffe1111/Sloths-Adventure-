@@ -118,7 +118,7 @@ let applying: Promise<void> | null = null;
  * is the service worker let go, so the reload comes straight from the server; even then the cached files are kept for it to reuse.
  * Progress lives in the browser's storage and is not touched.
  */
-export function applyUpdate(): Promise<void> {
+export function applyUpdate(/** how long the new build's worker is waited for (ms) */ wait = 15 * 1000): Promise<void> {
   // App.tsx asks again every couple of seconds while it waits for a calm moment: one swap at a time
   if (applying) return applying;
   applying = (async () => {
@@ -128,7 +128,7 @@ export function applyUpdate(): Promise<void> {
     } catch {
       /* ignore */
     }
-    const ready = await newWorkerInCharge(15 * 1000);
+    const ready = await newWorkerInCharge(wait);
     if (!ready && triedJustNow && navigator.onLine !== false) {
       try {
         const regs = (await navigator.serviceWorker?.getRegistrations?.()) ?? [];

@@ -47,7 +47,8 @@ import { LEVEL_ATTEMPTS } from '../../src/game/levelSeeds.ts';
 import { builtOnGen2, generateStage } from '../../src/game/stageGenerator.ts';
 import { stageSheets } from '../../src/game/stageSheets.ts';
 import { drawsCapsSheet, stageDrawKeys } from '../../src/game/stageDrawKeys.ts';
-import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
+import { DIRECT_LEVELS, SECRET_LEVELS } from '../../src/game/direct/registry.ts';
+import { THORNBARK_LEVEL } from '../../src/game/secret.ts';
 import { buildStage, SETTINGS } from './libstage.ts';
 import { partIndexes, planBreaches, unitLine } from './listParts.ts';
 
@@ -77,7 +78,8 @@ export interface RegistryInputs {
 }
 
 const readJson = (rel: string) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
-const levels = () => generateAllLevels();
+/** (the secret stages too: secret.ts, W8-PITCH-2) */
+const levels = () => [...generateAllLevels(), THORNBARK_LEVEL], HAND_MADE = { ...DIRECT_LEVELS, ...SECRET_LEVELS };
 const SHEETS_ON = { hand: true, paint: true, ctest: false } as const;
 
 /** the sheet keys the stage's first three listed seeds (else seeds 1-3) draw on either setting that stageSheets does not preload */
@@ -93,7 +95,7 @@ export async function realSheetMisses(id: string, preload: (cfg: Parameters<type
   const listed = provenSeeds(id);
   // (its first 3 listed seeds; with no list, the first 3 of seeds 1-24 that build on both settings: a roll that throws checks nothing)
   // (a hand-made level is the same stage on every build: built once a setting, as the game builds it, generateStage: direct/registry.ts)
-  const direct = !!DIRECT_LEVELS[id];
+  const direct = !!HAND_MADE[id];
   const tries = direct ? [1] : listed.length ? listed.slice(0, 3) : Array.from({ length: 24 }, (_, i) => i + 1);
   const want = new Set(preload(cfg));
   const out = new Set<string>();
@@ -129,7 +131,7 @@ export function realInputs(): RegistryInputs {
     judged: JUDGED,
     flown: FLOWN_ARCS,
     sheetMisses: (id) => realSheetMisses(id),
-    direct: Object.keys(DIRECT_LEVELS),
+    direct: Object.keys(HAND_MADE),
     gatesYml: fs.readFileSync(path.join(root, '.github/workflows/gates.yml'), 'utf8'),
   };
 }

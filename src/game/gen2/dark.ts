@@ -16,6 +16,7 @@
  * darkFlags names one where standing still lights no glow within DARK_FLAG_LIT s, or none over his first landing.
  * No stage, seed or x lives here: every fact is the laid stage's.
  */
+import { figure } from './kept.ts';
 import { inLampFull, lampPlace, lampShape } from '../dotLamp.ts';
 import type { Zone } from '../zones.ts';
 import { SKY, type GlowSky } from '../glowSky.ts';
@@ -79,6 +80,7 @@ function capAt(out: StageSink, x: number, y: number) {
   for (let i = 0; i < out.zones.length; i++) {
     const z = out.zones[i];
     if (!GLOW_DARKS.has(z) || c.x < z.x0 || c.x > z.x1 || c.y < z.top || c.y > z.bottom) continue;
+    forget(z);
     out.zones[i] = glowBox(out, { x0: z.x0, x1: z.x1, top: z.top, bottom: z.bottom, baseY: z.baseY });
   }
   skyOn(out);
@@ -373,6 +375,11 @@ const GLOW_DARKS = new WeakSet<Zone>();
 /** do two dark boxes touch or overlap? */
 const touches = (p: Box, q: Box) => p.x0 <= q.x1 && q.x0 <= p.x1 && p.top <= q.bottom && q.top <= p.bottom;
 type Box = { x0: number; x1: number; top: number; bottom: number; baseY: number };
+/** a glow dark's lights as a proven plan keeps them (glowBox) */
+interface GlowLaid { l: number[][]; c: number[]; n: number }
+const LAID = new WeakMap<Zone, GlowLaid>();
+/** a dark laid again over a union: nobody meets its first lights, so nothing of them is kept */
+function forget(z: Zone) { const q = LAID.get(z); if (q) { q.l = []; q.c = []; } }
 /** R-165.603: a dark laid in bricks (each section its own darkEnds) whose boxes touch or overlap is ONE dark: the glow darks already laid
  *  that the new box touches (and those they touch) are taken out and the dark is laid again over the boxes' union, so a later brick's
  *  first piece is no cave mouth (entryPieces reads the one box) and every rim in it has its light */
@@ -385,6 +392,7 @@ function layGlow(out: StageSink, a: { x: number; y: number }, b: { x: number; y:
       const q = out.zones[i];
       if (!GLOW_DARKS.has(q) || !touches(box, q)) continue;
       out.zones.splice(i, 1);
+      forget(q);
       Object.assign(box, { x0: Math.min(box.x0, q.x0), x1: Math.max(box.x1, q.x1), top: Math.min(box.top, q.top), bottom: Math.max(box.bottom, q.bottom), baseY: Math.max(box.baseY, q.baseY) });
       grew = true;
     }
@@ -419,27 +427,46 @@ function glowBox(out: StageSink, box: Box): Zone {
   // (a spore puff in the dark is the light of the shelf it stands on: it glows over its warning and its cloud, a clocked light (ADR-004),
   //  and the landing it lights takes no glowworm: the drop is made on the puff's light, 3-1.md 'A drop on a puff's light')
   const puffs = out.zones.filter((q) => q.kind === 'spore' && q.x1 >= z.x0 && q.x0 <= z.x1 && q.baseY >= z.top && q.baseY <= z.bottom);
-  for (const r of darkRims({ platforms: out.platforms, zones: [probe] })) {
-    // (over the landing, but never deeper under the rim than a stop on it reaches (GLOW_REACH.down): a wall-side rim's long drop keeps
-    //  its light where its stop wakes it, still over the landing. A HOP rim gets a second light over its step-off landing: a player can
-    //  step off instead of hopping, or turn back there, and that edge is lit too (the lead's ruling, 11-25); it hangs over where he
-    //  touches down, so it reaches the edges he comes down by)
-    const step = r.drop ? null : dropLanding(out.platforms, r.piece, r.dir, z, 0);
-    for (const land of step ? [r.land, step] : [r.land]) {
-      const puff = puffAt(puffs, land.x, land.y);
-      if (puff) {
-        const pl = puffLight(puff, land.x, DARK_ZONE.lightUp, DARK_GLOW.light);
-        if (!z.lights!.some((l) => l.clock && Math.hypot(l.x - pl.x, l.y - pl.y) < 1)) z.lights!.push(pl);
-        continue;
+  const caps = z.lights!.length;
+  // (a proven plan keeps them, kept.ts: each light laid here, its spot, whether it is awake and, for a puff's, which puff; the caps that
+  //  are awake; and the next glowworm's number)
+  const laid = figure((): GlowLaid => {
+    const by = layLights();
+    const awake = awakeLights(out.platforms, z);
+    return { l: z.lights!.slice(caps).map((l) => [l.x, l.y, awake.has(l) ? 1 : 0, ...(by.has(l) ? by.get(l)! : [])]), c: z.lights!.slice(0, caps).flatMap((l, i) => (awake.has(l) ? [i] : [])), n: id };
+  });
+  function layLights(): Map<Light, [number, number]> {
+    const by = new Map<Light, [number, number]>();
+    for (const r of darkRims({ platforms: out.platforms, zones: [probe] })) {
+      // (over the landing, but never deeper under the rim than a stop on it reaches (GLOW_REACH.down): a wall-side rim's long drop keeps
+      //  its light where its stop wakes it, still over the landing. A HOP rim gets a second light over its step-off landing: a player can
+      //  step off instead of hopping, or turn back there, and that edge is lit too (the lead's ruling, 11-25); it hangs over where he
+      //  touches down, so it reaches the edges he comes down by)
+      const step = r.drop ? null : dropLanding(out.platforms, r.piece, r.dir, z, 0);
+      for (const land of step ? [r.land, step] : [r.land]) {
+        const puff = puffAt(puffs, land.x, land.y);
+        if (puff) {
+          const pl = puffLight(puff, land.x, DARK_ZONE.lightUp, DARK_GLOW.light);
+          if (!z.lights!.some((l) => l.clock && Math.hypot(l.x - pl.x, l.y - pl.y) < 1)) { z.lights!.push(pl); by.set(pl, [puffs.indexOf(puff), land.x]); }
+          continue;
+        }
+        const at = { x: land.x, y: Math.min(land.y - DARK_ZONE.lightUp, r.y + GLOW_REACH.down) };
+        if (z.lights!.some((l) => Math.hypot(l.x - at.x, l.y - at.y) < 70)) continue;
+        z.lights!.push({ x: at.x, y: at.y, r: DARK_GLOW.light, sleep: true, id: id++ });
       }
-      const at = { x: land.x, y: Math.min(land.y - DARK_ZONE.lightUp, r.y + GLOW_REACH.down) };
-      if (z.lights!.some((l) => Math.hypot(l.x - at.x, l.y - at.y) < 70)) continue;
-      z.lights!.push({ x: at.x, y: at.y, r: DARK_GLOW.light, sleep: true, id: id++ });
     }
+    return by;
+  }
+  LAID.set(z, laid);
+  id = laid.n;
+  // (the lights as kept, where they were not laid just now)
+  if (z.lights!.length === caps) {
+    let g = id - laid.l.filter((l) => l.length < 4).length;
+    for (const [x, y, , puff, at] of laid.l) z.lights!.push(puff === undefined ? { x, y, r: DARK_GLOW.light, sleep: true, id: g++ } : puffLight(puffs[puff], at, DARK_ZONE.lightUp, DARK_GLOW.light));
   }
   // (the cave mouth is lit, and every landing a run off a rim with no stop comes down too near: awakeLights; every other light sleeps)
-  const awake = awakeLights(out.platforms, z);
-  for (const l of z.lights!) if (awake.has(l)) l.sleep = false;
+  laid.c.forEach((k) => { z.lights![k].sleep = false; });
+  laid.l.forEach(([, , awake], k) => { if (awake) z.lights![caps + k].sleep = false; });
   out.extras[GLOW_ID] = id;
   z.lights!.sort((p, q) => p.y - q.y || p.x - q.x);
   return z;

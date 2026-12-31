@@ -9,8 +9,8 @@ from PIL import Image
 from scipy import ndimage
 R = Path(__file__).resolve().parents[3]
 OUT = R / 'reference/prop-sheets/qa-notes/croc-defeat/starts'
-fr = json.loads(re.search(r'CROC_ANIM_FRAMES: Record<string, BossFrameRect> = (\{.*?\});', (R / 'src/game/crocAnimData.ts').read_text()).group(1))
-sheet = Image.open(R / 'src/assets/enemies/croc-anim.webp').convert('RGBA')
+fr = json.loads(re.search(r'CROC_ANIM_FRAMES: Record<string, BossFrameRect> = (\{.*?\});', (R / 'reference/art/w2-ferry/from/crocAnimData.ts').read_text()).group(1))
+sheet = Image.open(R / 'reference/art/w2-ferry/from/croc-anim.webp').convert('RGBA')
 MAG = (255, 0, 255)
 OLIVE = np.array([86, 92, 60], np.float32)
 

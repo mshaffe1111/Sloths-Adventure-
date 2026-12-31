@@ -9,11 +9,11 @@ import { generateStage } from './stageGenerator.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { validateStage } from './levelCheck.ts';
 
-const drake = bossDefFor(9);
+const giant = bossDefFor(10); // (a giant for the rules of all: the Drake was it, till nobody fought him; ENG-W5F, 12-30)
 const floor = 560;
 const mk = (state: 'idle' | 'tell' | 'act' | 'rec' | 'stun' | 'roar' | 'dying', facing: 1 | -1 = 1): BossEntity => {
   const b = {
-    id: 1, type: 'boss', x: 1500, y: floor - drake.h / 2, vx: 0, vy: 0, width: drake.w, height: drake.h, hp: 48, maxHp: 48,
+    id: 1, type: 'boss', x: 1500, y: floor - giant.h / 2, vx: 0, vy: 0, width: giant.w, height: giant.h, hp: 48, maxHp: 48,
     facing, patrolMinX: 0, patrolMaxX: 0, attackCooldown: 0, telegraphTimer: 0, isAttacking: false,
     animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0, phase: 1, phaseMax: 3,
     specialAttackTimer: 0, shieldActive: false, dialogueIntro: '', ai: newBrain(),
@@ -28,67 +28,14 @@ test('the weak point is open only in the opening after a move, or while stunned'
 });
 
 test('the weak point sits on the head side and follows the way the boss faces', () => {
-  const r = weakRect(mk('rec', 1), drake, floor)!;
-  const l = weakRect(mk('rec', -1), drake, floor)!;
+  const r = weakRect(mk('rec', 1), giant, floor)!;
+  const l = weakRect(mk('rec', -1), giant, floor)!;
   assert.ok(r.x + r.w / 2 > 1500 && l.x + l.w / 2 < 1500);
-  assert.equal(weakRect(mk('rec'), { ...drake, weak: undefined, weakByMove: undefined, weakStun: undefined }, floor), null, 'a boss without a weak point can be hit anywhere');
-});
-
-test('the Drake is a giant whose head can be reached with a double jump from the floor', () => {
-  assert.ok((drake.scale ?? 1) >= 3 && drake.w >= 400);
-  const r = weakRect(mk('rec'), drake, floor)!;
-  const bottomAboveFloor = floor - (r.y + r.h);
-  assert.ok(bottomAboveFloor <= DOUBLE_RISE, `head bottom ${bottomAboveFloor} vs double jump ${DOUBLE_RISE}`);
-  assert.ok(bottomAboveFloor > 60, 'it is high enough that a ledge helps');
-  // the head is inside the body box, so a strike that lands on it also counts as touching the boss
-  const bodyTop = floor - drake.h;
-  assert.ok(r.y >= bodyTop - 20);
-});
-
-test('the Drake bar: one segment per hit, two hit points a hit, and it fits its arena', () => {
-  assert.equal(drake.hp, (drake.hits ?? 0) * 2);
-  const stage = generateStage(generateAllLevels().find((l) => l.id === '9-10')!);
-  const a = stage.arena!;
-  assert.ok(a.right - a.left >= drake.w + 700, 'room to run around a giant');
-  assert.equal(stage.boss!.maxHp, drake.hp);
-  assert.ok(stage.boss!.x + drake.w / 2 <= a.right, 'it starts inside the fence');
-  assert.equal(validateStage(stage).ok, true);
+  assert.equal(weakRect(mk('rec'), { ...giant, weak: undefined, weakByMove: undefined, weakStun: undefined }, floor), null, 'a boss without a weak point can be hit anywhere');
 });
 
 import { SAFE } from './physics.ts';
-import { PILLAR } from './sovereignFight.ts';
 
-test('every ledge of the Drake lair can be reached from the floor or from a ledge before it', () => {
-  const spans = (drake.perches ?? []).map((p) => ({ x0: p.dx - (p.moving?.range ?? 0), x1: p.dx + p.w + (p.moving?.range ?? 0), up: p.up }));
-  assert.ok(spans.length >= 4, 'several ledges, not one perch');
-  const reached = [{ x0: -1e9, x1: 1e9, up: 0 }];
-  for (const s of spans) {
-    const ok = reached.some((r) => {
-      const rise = s.up - r.up;
-      const gap = Math.max(0, s.x0 - r.x1, r.x0 - s.x1);
-      return (rise <= SAFE.rise1 && gap <= SAFE.gap1) || (rise <= SAFE.rise2 && gap <= SAFE.gap2 * 0.7);
-    });
-    assert.ok(ok, `ledge at ${s.x0}-${s.x1}, ${s.up} up, cannot be reached`);
-    reached.push(s);
-  }
-  // the highest ledge puts a hero's feet near the head, so the weak point is reachable from it with one jump to spare
-  const top = Math.max(...spans.map((s) => s.up));
-  const head = drake.weak!;
-  assert.ok(top >= head.dy - head.h / 2, 'the high perch reaches the head');
-});
-
-test('the lair floods at 35%: two warned lava strips that grow from the fences', () => {
-  const b = mk('idle');
-  const hazards: import('./bossAI.ts').BossHazard[] = [];
-  const texts: string[] = [];
-  const ctx = { arena: { left: 760, right: 2160, floor: 560 }, hazards, text: (m: string) => texts.push(m), shake: () => {} } as unknown as import('./bossAI.ts').BossCtx;
-  drake.onPhase!(2, b, ctx);
-  assert.equal(hazards.length, 0, 'nothing happens at 70%');
-  drake.onPhase!(3, b, ctx);
-  assert.equal(hazards.length, 2);
-  assert.ok(hazards.every((h) => h.kind === 'strip' && h.warn > 1 && (h.growTo ?? 0) >= 150));
-  assert.deepEqual(hazards.map((h) => h.dir).sort(), [-1, 1]);
-});
 
 import { makeHazard, stepHazards } from './bossAI.ts';
 
@@ -103,7 +50,7 @@ test('a lava strip waits for its warning, then grows from the fence and stays', 
   assert.equal(list.length, 1, 'and it stays');
 });
 
-import { ENTRANCE_LONG, ENTRANCE_SHORT, NAME_MARGIN, TEA_POUR, entranceBeat, fitName, takeEntranceLength } from './bossEntrance.ts';
+import { ENTRANCE_LONG, ENTRANCE_SHORT, NAME_MARGIN, entranceBeat, fitName, takeEntranceLength } from './bossEntrance.ts';
 
 test('the entrance goes dark, opens eyes, reveals, roars once, then names the boss', () => {
   const at = (u: number) => entranceBeat(u * ENTRANCE_LONG, ENTRANCE_LONG);
@@ -117,17 +64,6 @@ test('the entrance goes dark, opens eyes, reveals, roars once, then names the bo
   const end = entranceBeat(ENTRANCE_LONG, ENTRANCE_LONG);
   assert.equal(end.bars, 0);
   assert.equal(end.dark, 0);
-});
-
-test('a tea entrance (the Queen) is lit by the pour: she is shown and the dark lifts by half, the roar and the name as usual', () => {
-  const at = (u: number) => entranceBeat(u * ENTRANCE_LONG, ENTRANCE_LONG, true);
-  const pour = (TEA_POUR[0] + TEA_POUR[1]) / 2;
-  assert.equal(at(TEA_POUR[0] + 0.02).reveal, 1, 'shown from the start of the pour');
-  assert.ok(at(pour).dark < 0.4, 'the cup and the pot can be seen');
-  assert.ok(at(0.27).eyes > 0.5 && at(0.27).reveal === 0, 'the eyes still open first');
-  assert.equal(at(0.66).roaring, true);
-  assert.ok(at(0.9).nameIn === 0 && at(0.9).nameAlpha > 0.9);
-  assert.ok(bossDefFor(5).entrance?.tea, 'the Tarantula Queen takes her tea');
 });
 
 test('a boss name card fits the view, side margins kept: long names go on two lines upright, nothing runs edge to edge', () => {
@@ -151,416 +87,16 @@ test('the first meeting is long, a retry is short', () => {
   assert.ok(ENTRANCE_LONG >= 4.5 && ENTRANCE_SHORT <= 2);
 });
 
-// ───────────── Venom Fang (world 1): the gentlest boss (rebuilt 2026-10-24) ─────────────
-const venom = bossDefFor(1);
-import { VF, lungeReach, venomHurt, venomWeak } from './venomFang.ts';
-import { playerHurtRect } from './fight.ts';
-
-const venomStage = () => generateStage(generateAllLevels().find((l) => l.id === '1-10')!);
-const venomAt = (stage: ReturnType<typeof venomStage>, state: 'idle' | 'tell' | 'act' | 'rec', t: number) => {
-  const b = { ...stage.boss!, ai: { ...newBrain(), state, move: 'sweep', t, d: { reach: lungeReach(-1, stage.arena!.left, stage.arena!.right) } } } as BossEntity;
-  return b;
-};
-
-test('Venom Fang is the gentlest boss: one move to learn, six hits, two an opening', () => {
-  assert.equal(venom.hits, 6);
-  assert.equal(venom.hp, 12);
-  assert.equal(venom.openCap, 4, 'each opening takes two full hits, then he pulls back');
-  const p1 = Object.keys(venom.moves).filter((n) => (venom.moves[n].phase ?? 1) <= 1);
-  assert.deepEqual(p1, ['sweep'], 'phase 1 has the sweep and nothing else');
-  assert.ok(venom.moves.sweep.tell >= 1.0, 'a long warning');
-  assert.ok(venom.moves.sweep.rec >= 2.4, 'a long opening');
-  assert.ok(venom.lair === 'venom' && venom.entrance);
-  const stage = venomStage();
-  assert.equal(stage.boss!.maxHp, venom.hp);
-  assert.equal(validateStage(stage).ok, true);
-});
-
-test('his lunge sweeps the whole floor: standing anywhere on it is hit', () => {
-  const stage = venomStage();
-  const a = stage.arena!;
-  for (let x = a.left + 14; x <= stage.boss!.x - 200; x += 20) {
-    const me = playerHurtRect({ x, y: a.floor });
-    let hit = false;
-    for (let t = 0; t <= VF.act; t += 1 / 60) {
-      for (const r of venomHurt(venomAt(stage, 'act', t), a.floor, 0)) {
-        if (me.x < r.x + r.w && me.x + me.w > r.x && me.y < r.y + r.h && me.y + me.h > r.y) hit = true;
-      }
-    }
-    assert.ok(hit, `standing at ${x - a.left} from the fence is hit`);
-  }
-});
-
-test('every way off the floor clears the lunge: the stump, the liana, the vine up the wall', () => {
-  const stage = venomStage();
-  const a = stage.arena!;
-  const top = Math.min(...[0.3, 0.6, 0.9].flatMap((u) => venomHurt(venomAt(stage, 'act', VF.act * u), a.floor, 0).map((r) => r.y)));
-  const stump = stage.platforms.find((p) => p.crackFrom === 3)!;
-  assert.ok(stump && stump.y < top - 5, 'feet on the stump are above everything that hurts');
-  const liana = stage.vines.find((v) => v.vineType === 'swing_liana')!;
-  assert.ok(liana.bottomY < top - 20, 'hanging from the liana\'s end clears it');
-  const climb = stage.vines.find((v) => v.vineType === 'tree_climb' && v.x > a.left && v.x < a.left + 60)!;
-  assert.ok(climb, 'a vine to climb inside the fence');
-  assert.ok(climb.topY < top - 150, 'and it goes well above');
-  // the stump is a double jump up, the liana's end within a jump and a reach
-  assert.ok(a.floor - stump.y <= DOUBLE_RISE - 20);
-});
-
-test('the punch target is his dazed head on the floor, open only after the lunge', () => {
-  const stage = venomStage();
-  const a = stage.arena!;
-  const rec = venomAt(stage, 'rec', 0.5);
-  const r = venomWeak(rec, a.floor)!;
-  assert.ok(r.y + r.h >= a.floor - 2 && r.y >= a.floor - 110, 'at Pokey\'s height');
-  assert.ok(r.x < a.left + 120, 'at the far end, where the head landed');
-  assert.equal(weakOpen(rec, venom), true);
-  assert.equal(weakOpen(venomAt(stage, 'idle', 3), venom), false);
-  const call = { ...rec, ai: { ...rec.ai!, move: 'call' } } as BossEntity;
-  assert.equal(weakOpen(call, venom), false, 'calling the snakes leaves no opening');
-});
-
-test('each phase adds one World 1 move: little snakes, then the stump cracks; a heart each time', () => {
-  const drops: number[] = [];
-  const hearts: number[] = [];
-  const cracks: number[] = [];
-  const ctx = {
-    arena: { left: 760, right: 2060, floor: 560 }, hazards: [], text: () => {}, shake: () => {},
-    dropMinion: (_k: string, x: number) => drops.push(x), dropHeart: (x: number) => hearts.push(x), crackPerches: (p: number) => cracks.push(p),
-  } as unknown as import('./bossAI.ts').BossCtx;
-  venom.onPhase!(2, mk('idle'), ctx);
-  assert.equal(drops.length, 2);
-  assert.deepEqual(cracks, []);
-  venom.onPhase!(3, mk('idle'), ctx);
-  assert.equal(drops.length, 2, 'no more snakes from the phase change itself');
-  assert.deepEqual(cracks, [3]);
-  assert.equal(hearts.length, 2);
-  assert.ok(venom.moves.call.phase === 2 && venom.moves.call.when!(mk('idle'), { minionsAlive: 1 } as never) === false, 'he calls more only when the last are gone');
-});
-
-
-// no two lairs share a layout: the ledges of every giant differ from the others'
 test('every giant boss has its own layout', () => {
   const sig = (w: number) => JSON.stringify((bossDefFor(w).perches ?? []).map((p) => [Math.round(p.dx / 100), Math.round(p.up / 50), p.kind ?? (p.moving ? 'm' : 's')]));
-  const giants = [1, 2, 3, 9].filter((w) => bossDefFor(w).perches?.length);
+  const giants = [6, 10].filter((w) => bossDefFor(w).perches?.length);
   assert.equal(new Set(giants.map(sig)).size, giants.length);
 });
 
 import { lairOwnsScene } from './lairArt.ts';
 
-test('a lair that owns its scene is never drawn on top of the world backdrop', () => {
-  assert.equal(lairOwnsScene('venom'), true);
-  assert.equal(venom.lair && lairOwnsScene(venom.lair), true);
-});
-
-// ───────────────────────────── Crocus Rex (world 2): the third giant ─────────────────────────────
-const croc = bossDefFor(2);
-
-test('Crocus Rex is a giant with a twelve-hit bar, a low weak point and his own lair', () => {
-  assert.ok((croc.scale ?? 1) >= 2.4 && croc.w >= 380);
-  assert.equal(croc.hits, 12);
-  assert.equal(croc.hp, 24);
-  assert.ok(croc.lair === 'croc' && croc.entrance && croc.aimText);
-  const r = weakRect({ ...mk('rec'), x: 1500, width: croc.w, height: croc.h } as BossEntity, croc, floor)!;
-  assert.ok(floor - (r.y + r.h) <= DOUBLE_RISE, 'the head can be reached from the floor');
-  // the stunned pose has its own weak point, lower (the head hangs almost to the mud in the stagger)
-  const s = weakRect({ ...mk('stun'), x: 1500, width: croc.w, height: croc.h } as BossEntity, croc, floor)!;
-  assert.ok(s.y > r.y + 60);
-  const stage = generateStage(generateAllLevels().find((l) => l.id === '2-10')!);
-  const a = stage.arena!;
-  assert.ok(a.right - a.left >= croc.w + 700, 'room to run around a giant');
-  assert.equal(stage.boss!.maxHp, croc.hp);
-  assert.equal(validateStage(stage).ok, true);
-});
-
-test('every ledge of the Mire can be reached, from the floor or from one before it, and one of them moves', () => {
-  const ps = croc.perches ?? [];
-  assert.ok(ps.some((p) => p.moving), 'a log swings through the middle');
-  const spans = ps.map((p) => ({ x0: p.dx - (p.moving?.range ?? 0), x1: p.dx + p.w + (p.moving?.range ?? 0), up: p.up }));
-  const reached = [{ x0: -1e9, x1: 1e9, up: 0 }];
-  for (const s of spans) {
-    const ok = reached.some((r) => {
-      const rise = s.up - r.up;
-      const gap = Math.max(0, s.x0 - r.x1, r.x0 - s.x1);
-      return (rise <= SAFE.rise1 && gap <= SAFE.gap1) || (rise <= SAFE.rise2 && gap <= SAFE.gap2 * 0.7);
-    });
-    assert.ok(ok, `ledge at ${s.x0}-${s.x1}, ${s.up} up, cannot be reached`);
-    reached.push(s);
-  }
-  assert.ok((croc.vines ?? []).length >= 1, 'a rope swing');
-});
-
-test('the river floods at 35%: two warned strips with the flood look', () => {
-  const hazards: import('./bossAI.ts').BossHazard[] = [];
-  const ctx = { arena: { left: 760, right: 2160, floor: 560 }, hazards, text: () => {}, shake: () => {} } as unknown as import('./bossAI.ts').BossCtx;
-  croc.onPhase!(2, mk('idle'), ctx);
-  assert.equal(hazards.length, 0);
-  croc.onPhase!(3, mk('idle'), ctx);
-  assert.equal(hazards.length, 2);
-  assert.ok(hazards.every((h) => h.kind === 'strip' && h.look === 'flood' && h.warn > 1));
-});
-
-test('every giant lair owns its scene', () => {
-  for (const w of [1, 2]) assert.equal(lairOwnsScene(bossDefFor(w).lair!), true);
-});
-
-// ───────────────────────────── Shadow Prowler (world 3): the fourth giant ─────────────────────────────
-import { inMoonPool, PROWLER_POOLS, POOL_HALF } from './prowlerPools.ts';
-
-const prowler = bossDefFor(3);
-const pb = (state: 'idle' | 'rec' | 'stun' | 'act', move?: string, facing: 1 | -1 = 1): BossEntity => {
-  const b = { ...mk(state, facing), x: 1500, width: prowler.w, height: prowler.h } as BossEntity;
-  if (move) b.ai!.move = move;
-  return b;
-};
-
-test('the Shadow Prowler is a giant with a fourteen-hit bar, his own lair and room to run', () => {
-  assert.ok((prowler.scale ?? 1) >= 2.4 && prowler.w >= 380);
-  assert.equal(prowler.hits, 14);
-  assert.equal(prowler.hp, (prowler.hits ?? 0) * 2);
-  assert.ok(prowler.lair === 'prowler' && prowler.entrance && prowler.aimText);
-  assert.equal(lairOwnsScene('prowler'), true);
-  const stage = generateStage(generateAllLevels().find((l) => l.id === '3-10')!);
-  const a = stage.arena!;
-  assert.ok(a.right - a.left >= prowler.w + 700);
-  assert.equal(stage.boss!.maxHp, prowler.hp);
-  assert.ok(stage.boss!.x + prowler.w / 2 <= a.right, 'it starts inside the fence');
-  assert.equal(validateStage(stage).ok, true);
-});
-
-test('the Prowler is weak in a different place after each move, and every one can be reached', () => {
-  const spots: Record<string, { x: number; y: number; w: number; h: number }> = {};
-  for (const m of ['shadowStep', 'clawCombo', 'pounce', 'streak']) {
-    const r = weakRect(pb('rec', m), prowler, floor)!;
-    assert.ok(r, m);
-    spots[m] = r;
-    assert.ok(floor - (r.y + r.h) <= DOUBLE_RISE, `${m}: bottom of the spot is within a double jump of the floor`);
-    assert.ok(floor - r.y > 0, `${m}: the spot is above the floor`);
-  }
-  const keys = Object.keys(spots).map((m) => `${Math.round(spots[m].x)}/${Math.round(spots[m].y)}`);
-  assert.equal(new Set(keys).size, keys.length, 'no two moves open the same spot');
-  // the dash leaves the tail toward you: the spot is behind his middle; the others are forward
-  assert.ok(spots.streak.x + spots.streak.w / 2 < 1500 && spots.shadowStep.x + spots.shadowStep.w / 2 > 1500);
-  // stunned he shows his belly, and a move that has no entry falls back to the default
-  const st = weakRect(pb('rec', undefined), prowler, floor)!;
-  const def = prowler.weak!;
-  assert.equal(Math.round(st.x + st.w / 2), 1500 + def.dx);
-  const stun = weakRect({ ...pb('stun', 'pounce') } as BossEntity, prowler, floor)!;
-  assert.equal(Math.round(stun.x + stun.w / 2), 1500 + prowler.weakStun!.dx);
-  // it follows the way he faces
-  const left = weakRect(pb('rec', 'clawCombo', -1), prowler, floor)!;
-  assert.ok(left.x + left.w / 2 < 1500);
-});
-
-test('the Prowler lair: every ledge can be reached, from the floor or one before it, and there is a rope', () => {
-  const ps = prowler.perches ?? [];
-  assert.ok(ps.length >= 3);
-  const spans = ps.map((p) => ({ x0: p.dx - (p.moving?.range ?? 0), x1: p.dx + p.w + (p.moving?.range ?? 0), up: p.up }));
-  const reached = [{ x0: -1e9, x1: 1e9, up: 0 }];
-  for (const sp of spans) {
-    const ok = reached.some((r) => {
-      const rise = sp.up - r.up;
-      const gap = Math.max(0, sp.x0 - r.x1, r.x0 - sp.x1);
-      return (rise <= SAFE.rise1 && gap <= SAFE.gap1) || (rise <= SAFE.rise2 && gap <= SAFE.gap2 * 0.7);
-    });
-    assert.ok(ok, `ledge at ${sp.x0}-${sp.x1}, ${sp.up} up, cannot be reached`);
-    reached.push(sp);
-  }
-  assert.ok((prowler.vines ?? []).length >= 1);
-});
-
-test('the moon pools sit inside the arena and are wide enough to stand in', () => {
-  for (const dx of PROWLER_POOLS) {
-    assert.ok(dx - POOL_HALF > 0 && dx + POOL_HALF < (prowler.arenaW ?? 0));
-    assert.equal(inMoonPool(1000 + dx, 1000), true);
-    assert.equal(inMoonPool(1000 + dx + POOL_HALF + 1, 1000) && inMoonPool(1000 + dx - POOL_HALF - 1, 1000), false);
-  }
-  assert.equal(inMoonPool(1000 + 750, 1000), false, 'the middle of the arena is in shadow');
-});
-
-test('a shadow step that comes out in a moon pool is caught and stunned; one in the dark is not', () => {
-  const left = 1000;
-  const half = prowler.w / 2;
-  const run = (px: number) => {
-    const b = pb('act', 'shadowStep');
-    b.ai!.d = {};
-    const ctx = { px, arena: { left, right: left + (prowler.arenaW ?? 1500), floor }, debris: () => {}, shake: () => {}, text: () => {}, hazards: [] } as unknown as import('./bossAI.ts').BossCtx;
-    prowler.moves.shadowStep.onAct!(b, ctx);
-    return b;
-  };
-  // he comes out one stride behind the hero, so with the far pool at the hero's back he is put right in the light
-  const caught = run(left + PROWLER_POOLS[1] - (half + 20));
-  assert.ok(inMoonPool(caught.x, left));
-  assert.ok(caught.ai!.d.crashed, 'caught by the light');
-  assert.equal(prowler.moves.shadowStep.stunAfter!(caught), 3.0); // (2.1 until the fairness pass: bossFair.test.ts)
-  assert.ok(half > 0);
-  // the hero in the shadows in the middle: he comes out in the dark and is not caught
-  const free = run(left + 750);
-  assert.equal(inMoonPool(free.x, left), false);
-  assert.ok(!free.ai!.d.crashed);
-});
-
-test('the glowcaps go dark at 35%, and only then', () => {
-  const texts: string[] = [];
-  const ctx = { arena: { left: 760, right: 2260, floor: 560 }, text: (t: string) => texts.push(t), shake: () => {} } as unknown as import('./bossAI.ts').BossCtx;
-  prowler.onPhase!(2, mk('idle'), ctx);
-  assert.equal(texts.length, 0);
-  prowler.onPhase!(3, mk('idle'), ctx);
-  assert.equal(texts.length, 1);
-});
-
-// ───────────────────────────── Sky Sovereign (world 4): the fifth giant ─────────────────────────────
-const sov = bossDefFor(4);
-const sb = (state: 'idle' | 'rec' | 'stun' | 'act', move?: string, facing: 1 | -1 = 1): BossEntity => {
-  const b = { ...mk(state, facing), x: 1500, width: sov.w, height: sov.h } as BossEntity;
-  if (move) b.ai!.move = move;
-  // in the opening she hangs a little above the floor
-  b.ai!.air = state === 'stun' ? 0 : (sov.hover ?? 0) * 0.35;
-  return b;
-};
-
-test('the Sky Sovereign is a giant with a sixteen-hit bar, her own lair and room to fly', () => {
-  assert.ok((sov.scale ?? 1) >= 2.2 && sov.w >= 240);
-  assert.equal(sov.hits, 16);
-  assert.equal(sov.hp, (sov.hits ?? 0) * 2);
-  assert.ok(sov.lair === 'sovereign' && sov.entrance && sov.aimText);
-  assert.equal(lairOwnsScene('sovereign'), true);
-  const stage = generateStage(generateAllLevels().find((l) => l.id === '4-10')!);
-  const a = stage.arena!;
-  assert.ok(a.right - a.left >= sov.w + 700);
-  assert.equal(stage.boss!.maxHp, sov.hp);
-  assert.ok(stage.boss!.x + sov.w / 2 <= a.right, 'she starts inside the fence');
-  assert.equal(validateStage(stage).ok, true);
-});
-
-test('the Sovereign is weak somewhere different after each move, and each spot can be reached', () => {
-  const spots: Record<string, { x: number; y: number; w: number; h: number }> = {};
-  for (const m of ['featherVolley', 'skySweep', 'snatch', 'talonRake', 'wingGust']) {
-    const r = weakRect(sb('rec', m), sov, floor)!;
-    assert.ok(r, m);
-    spots[m] = r;
-    assert.ok(floor - (r.y + r.h) <= DOUBLE_RISE, `${m}: bottom of the spot is within a double jump of the floor`);
-    assert.ok(floor - r.y > 0, `${m}: the spot is above the floor`);
-  }
-  const keys = Object.keys(spots).map((m) => `${Math.round(spots[m].x)}/${Math.round(spots[m].y)}`);
-  assert.equal(new Set(keys).size, keys.length, 'no two moves open the same spot');
-  // the back (after the snatch) is behind her middle, the head (after the beak lunge) is in front
-  assert.ok(spots.snatch.x + spots.snatch.w / 2 < 1500 && spots.talonRake.x + spots.talonRake.w / 2 > 1500);
-  // after a crash she is on the floor with her head within reach; a move with no entry falls back to the default
-  const stun = weakRect(sb('stun', 'diveBomb'), sov, floor)!;
-  assert.equal(Math.round(stun.x + stun.w / 2), 1500 + sov.weakStun!.dx);
-  const def = weakRect(sb('rec', undefined), sov, floor)!;
-  assert.equal(Math.round(def.x + def.w / 2), 1500 + sov.weak!.dx);
-  const left = weakRect(sb('rec', 'talonRake', -1), sov, floor)!;
-  assert.ok(left.x + left.w / 2 < 1500);
-});
-
-test('the Aerie: every ledge and rock top can be reached, there is a rope, and the storm breaks at the last phase only', () => {
-  const ps = sov.perches ?? [];
-  assert.ok(sov.pillars, 'the rock pillars are its other perches');
-  // the rock tops first (a double jump from the floor), then the high ledge from a rock
-  const spans = [
-    ...PILLAR.at.map((dx) => ({ x0: dx - PILLAR.w / 2, x1: dx + PILLAR.w / 2, up: PILLAR.h })),
-    ...ps.map((p) => ({ x0: p.dx - (p.moving?.range ?? 0), x1: p.dx + p.w + (p.moving?.range ?? 0), up: p.up })),
-  ];
-  const reached = [{ x0: -1e9, x1: 1e9, up: 0 }];
-  for (const sp of spans) {
-    const ok = reached.some((r) => {
-      const rise = sp.up - r.up;
-      const gap = Math.max(0, sp.x0 - r.x1, r.x0 - sp.x1);
-      return (rise <= SAFE.rise1 && gap <= SAFE.gap1) || (rise <= SAFE.rise2 && gap <= SAFE.gap2 * 0.7);
-    });
-    assert.ok(ok, `ledge at ${sp.x0}-${sp.x1}, ${sp.up} up, cannot be reached`);
-    reached.push(sp);
-  }
-  assert.ok((sov.vines ?? []).length >= 1);
-  const made: { look?: string }[] = [];
-  const ctx = { arena: { left: 1000, right: 2500, floor }, hazards: made, text: () => {}, shake: () => {} } as unknown as import('./bossAI.ts').BossCtx;
-  sov.onPhase!(2, sb('idle'), ctx);
-  assert.equal(made.length, 0);
-  sov.onPhase!(3, sb('idle'), ctx);
-  assert.equal(made.length, 2);
-  assert.ok(made.every((h) => h.look === 'storm'));
-});
-
-// ───────────────────────────── Tarantula Queen (world 5): the sixth giant ─────────────────────────────
-const queen = bossDefFor(5);
-const qb = (state: 'idle' | 'rec' | 'stun' | 'act', move?: string, facing: 1 | -1 = 1): BossEntity => {
-  const b = { ...mk(state, facing), x: 1500, width: queen.w, height: queen.h } as BossEntity;
-  if (move) b.ai!.move = move;
-  b.ai!.air = 0;
-  return b;
-};
-
-test('the Tarantula Queen is a giant with an eighteen-hit bar, her own lair and room to move', () => {
-  assert.ok((queen.scale ?? 1) >= 2.1 && queen.w >= 300);
-  assert.equal(queen.hits, 18);
-  assert.equal(queen.hp, (queen.hits ?? 0) * 2);
-  assert.ok(queen.lair === 'queen' && queen.entrance && queen.aimText);
-  assert.equal(lairOwnsScene('queen'), true);
-  const stage = generateStage(generateAllLevels().find((l) => l.id === '5-10')!);
-  const a = stage.arena!;
-  assert.ok(a.right - a.left >= queen.w + 700);
-  assert.equal(stage.boss!.maxHp, queen.hp);
-  assert.ok(stage.boss!.x + queen.w / 2 <= a.right, 'she starts inside the fence');
-  assert.equal(validateStage(stage).ok, true);
-});
-
-test('the Queen is weak somewhere different after each move, and every spot can be reached', () => {
-  const moves = ['webShot', 'callBrood', 'pounceBite', 'legStomp', 'venomBlast', 'webCurtain', 'cocoonDrop'];
-  const spots: Record<string, { x: number; y: number; w: number; h: number }> = {};
-  for (const m of moves) {
-    assert.ok(queen.moves[m], `${m} is a move`);
-    const r = weakRect(qb('rec', m), queen, floor)!;
-    assert.ok(r, m);
-    spots[m] = r;
-    assert.ok(floor - (r.y + r.h) <= DOUBLE_RISE, `${m}: bottom of the spot is within a double jump of the floor`);
-    assert.ok(floor - r.y > 0, `${m}: the spot is above the floor`);
-  }
-  const keys = Object.keys(spots).map((m) => `${Math.round(spots[m].x)}/${Math.round(spots[m].y)}`);
-  assert.equal(new Set(keys).size, keys.length, 'no two moves open the same spot');
-  // the rear (after the stomp and the web shot) is behind her middle; the fangs and eyes are in front
-  assert.ok(spots.legStomp.x + spots.legStomp.w / 2 < 1500 && spots.webShot.x + spots.webShot.w / 2 < 1500);
-  assert.ok(spots.pounceBite.x + spots.pounceBite.w / 2 > 1500 && spots.venomBlast.x + spots.venomBlast.w / 2 > 1500);
-  const stun = weakRect(qb('stun', 'pounceBite'), queen, floor)!;
-  assert.equal(Math.round(stun.x + stun.w / 2), 1500 + queen.weakStun!.dx);
-  const def = weakRect(qb('rec', undefined), queen, floor)!;
-  assert.equal(Math.round(def.x + def.w / 2), 1500 + queen.weak!.dx);
-  const left = weakRect(qb('rec', 'pounceBite', -1), queen, floor)!;
-  assert.ok(left.x + left.w / 2 < 1500);
-});
-
-test('the Silk Hollow: every ledge can be reached, there is a rope, and the brood hatches at the last phase only', () => {
-  const ps = queen.perches ?? [];
-  assert.ok(ps.length >= 3);
-  const spans = ps.map((p) => ({ x0: p.dx - (p.moving?.range ?? 0), x1: p.dx + p.w + (p.moving?.range ?? 0), up: p.up }));
-  const reached = [{ x0: -1e9, x1: 1e9, up: 0 }];
-  for (const sp of spans) {
-    const ok = reached.some((r) => {
-      const rise = sp.up - r.up;
-      const gap = Math.max(0, sp.x0 - r.x1, r.x0 - sp.x1);
-      return (rise <= SAFE.rise1 && gap <= SAFE.gap1) || (rise <= SAFE.rise2 && gap <= SAFE.gap2 * 0.7);
-    });
-    assert.ok(ok, `ledge at ${sp.x0}-${sp.x1}, ${sp.up} up, cannot be reached`);
-    reached.push(sp);
-  }
-  assert.ok((queen.vines ?? []).length >= 1);
-  const spawned: [string, number][] = [];
-  const ctx = {
-    arena: { left: 1000, right: 2600, floor }, hazards: [], text: () => {}, shake: () => {},
-    spawnMinion: (k: string, x: number) => spawned.push([k, x]),
-  } as unknown as import('./bossAI.ts').BossCtx;
-  queen.onPhase!(2, qb('idle'), ctx);
-  assert.equal(spawned.length, 0);
-  queen.onPhase!(3, qb('idle'), ctx);
-  assert.equal(spawned.length, 2);
-  assert.ok(spawned.every(([k, x]) => k === 'spider' && x > 1000 && x < 2600));
-});
-
-test('the Queen only starts her phase-gated moves when she has the health for them', () => {
-  assert.equal(queen.moves.venomBlast.phase, 2);
-  assert.equal(queen.moves.webCurtain.phase, 2);
-  assert.equal(queen.moves.cocoonDrop.phase, 3);
-  assert.ok(!queen.moves.webShot.phase && !queen.moves.legStomp.phase);
+test('every lair owns its scene: it is never drawn on top of the world backdrop', () => {
+  for (const w of [5, 6, 10]) { const lair = bossDefFor(w).lair; assert.ok(lair && lairOwnsScene(lair), `${w}: ${lair}`); }
 });
 
 // ───────────────────────────── Marsh Reaver (world 6): the seventh giant ─────────────────────────────

@@ -14,6 +14,7 @@
  * The result is a GeneratedStage (what the engine already plays) with the hand-built stages' proto extras, and `gen2` (what was built).
  * Same seed, same stage; Easy and Normal share the seed AND the section sequence (Normal picks, Easy lays the same picks by its rules).
  */
+import { doKept, figure, keptOf, layNoting, layWith, listening, listsLaid } from './kept.ts';
 import { worldVerdictLines } from './worldVerdicts.ts';
 import { layMoon, moveMoon, oneBeam } from '../moon.ts';
 import { layPacer } from './pacerLay.ts';
@@ -136,7 +137,7 @@ export function rngFor(seed: number, ...salts: number[]): Rng {
 export const roll = (rng: Rng, r: Range): number => (typeof r === 'number' ? r : r[0] + (r[1] - r[0]) * rng());
 const mid = (r: Range): number => (typeof r === 'number' ? r : (r[0] + r[1]) / 2);
 const R = Math.round;
-/** a crumbling ruin tile's thickness: the painted slab's (crumbleArt.ts draws it 46 px deep, its hanging moss not solid), so nothing
+/** a crumbling ruin tile's thickness: the painted slab's of the old kit (46 px deep, its hanging moss not solid), so nothing
  *  stands in the air under it or clips through it */
 const CRUMBLE_H = 40;
 /** a wall-less hurt bed's bare shelf either side, px (R-165.604 box 4): about half Pokey's drawn 89.1 (heroSprite.ts), a ledge end he reads
@@ -1598,7 +1599,7 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
       const zLiana = Z?.hang?.kind === 'liana' ? Z : undefined;
       const need = LIANA.window[budget.difficulty];
       const vineOf = (p: { x: number; y: number; h: number }, sw: LianaSwing, id: number): Vine => ({ id, x: p.x, topY: p.y, bottomY: p.y + p.h, swaySpeed: 1.1, swayPhase: 0, vineType: 'swing_liana', isSwingingVine: true, swingAmp: sw.amp, swingPeriod: sw.period, ...(sw.grip ? { grip: sw.grip } : {}) });
-      const fits = (dx: number): { ampA: number; ampB: number; win: number } | null => {
+      const fits = (dx: number): { ampA: number; ampB: number; win: number } | null => figure(() => {
         const ampA = chainAmp(dx, A.h, sA.amp), ampB = chainAmp(dx, h, swing.amp);
         if (ampA < VINE.amp / 2 || ampB < VINE.amp / 2 || Math.abs(top - A.y) >= CHAIN.dTop) return null;
         const swA = { ...sA, amp: ampA }, swB = { ...swing, amp: ampB }, Bp = { x: A.x + dx, y: top, h };
@@ -1618,7 +1619,7 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
           if (chainLines(vZ, vA2, dblOK) < 6) return null;
         }
         return { ampA, ampB, win };
-      };
+      });
       let lo = -1, hi = -1;
       for (let dx = 160; dx < CHAIN.dx; dx += 20) {
         if (fits(dx)) {
@@ -1685,7 +1686,7 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
       let dy = dy0;
       for (const d of [...new Set([0, -40, 40, -80, 80, -120, -160].map((o) => dy0 + o).concat([dy0 / 2, -120, -80, -40, 0]))]) {
         for (const extra of [0, 100, 200, 400]) {
-          band = lianaBand({ x: a.x, y: a.y, w: a.w }, { x: lv.x, topY: lv.y, bottomY: lv.y + lv.h }, lv.hang.swing!, d, w + extra + padW, need, minFor(d), budget.difficulty, dblOK, held);
+          band = figure(() => lianaBand({ x: a.x, y: a.y, w: a.w }, { x: lv.x, topY: lv.y, bottomY: lv.y + lv.h }, lv.hang!.swing!, d, w + extra + padW, need, minFor(d), budget.difficulty, dblOK, held));
           if (band) {
             dy = d;
             w += extra;
@@ -1699,7 +1700,7 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
       y = a.y + dy;
       // (a dialled perch's window is its far end's (SWING_SEEN): recorded at the whole px the piece is laid at)
       const at = lv.hang.swing!.grip || held ? { x: R(x), y: R(y), w: R(w + padW) } : { x, y, w };
-      lv.hang.window = lianaRelease({ x: lv.x, topY: lv.y, bottomY: lv.y + lv.h }, lv.hang.swing!, at, budget.difficulty, held);
+      lv.hang.window = figure(() => lianaRelease({ x: lv.x, topY: lv.y, bottomY: lv.y + lv.h }, lv.hang!.swing!, at, budget.difficulty, held));
       lv.hang.gap = [a.x + a.w, x];
       // (`hurt`, ENG-S5: Normal's gap is a hollow with the world's hurt floor, no steps out; Easy keeps the soft pit and its stair back)
       const hurt = !!pl.hurt && !pl.water && budget.difficulty !== 'easy';
@@ -2817,7 +2818,10 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
     // (going down, the column's turn vines and the storeys each joins: the catch each hands on is kept by the tower's invariant, tower.ts
     //  downInvariant, ENG-CATCH-c)
     const T = turns.slice(mark.t).map((t) => ({ id: t.vine.id, from: t.from, to: t.to }));
-    for (const c of towerCatches(flow as 'up' | 'down', P, V, floorY, TW, Gp, (q) => storeyOf.get(q.id) ?? 0, (q) => sealedIds.has(q.id), keepOut, T, budget.difficulty)) {
+    // (a proven plan keeps them, half of a down tower's lay, as rows of numbers: x, y, w, level, then the pieces one is merged into; kept.ts)
+    const rows = figure(() => towerCatches(flow as 'up' | 'down', P, V, floorY, TW, Gp, (q) => storeyOf.get(q.id) ?? 0, (q) => sealedIds.has(q.id), keepOut, T, budget.difficulty).map((c) => [c.x, c.y, c.w, c.level, ...(c.into ?? [])]));
+    for (const [x, y, w, level, ...into] of rows) {
+      const c = { x, y, w, level, into };
       storeyNow = c.level;
       const cx = c.x + fx;
       // (a catch merged with the stage's own pieces at its height (tower.ts mergeSeams, ENG-CATCH-m): the first grows to the catch, one
@@ -4921,6 +4925,29 @@ export function checkAndRepair(b: Built, budget: StageBudget, repairs: Repair[],
   return { ok: false, reroll: true };
 }
 
+/** the swing figures of a plan's lay, while the list's writer builds it (checkReplay hands them on with the rest) */
+const NOTED = new WeakMap<object, unknown[]>();
+/** a proven plan's lay: from the swing figures it keeps; noting them, when the list's writer asks what to keep; or as ever */
+function layReplay(R: NonNullable<BuildRequest['replay']>, lay: () => Built): Built {
+  if (R.kept) return layWith(R.kept.t ?? [], lay);
+  if (!listening()) return lay();
+  const at: unknown[] = [];
+  NOTED.set(R, at);
+  return layNoting(at, lay);
+}
+
+/**
+ * The check of a plan laid once, with its repair: a proven plan's own (`R`, no air judged) or the one Easy takes from Normal's build. A plan
+ * that carries what the check did to it (`kept`, kept.ts) has it done again and is not checked again.
+ */
+function checkReplay(b: Built, budget: StageBudget, repairs: Repair[], R: BuildRequest['replay']): Verdict {
+  if (R?.kept) { doKept(R.kept, b.stage); return { ok: true }; }
+  const heard = R && listening(), was = heard && listsLaid(b.stage);
+  const v = checkAndRepair(b, budget, repairs, new Set(), true, !R);
+  if (heard && was) { const k = v.ok ? keptOf(was, b.stage) : null, t = NOTED.get(R); heard.built(k && t?.length ? { ...k, t } : k); }
+  return v;
+}
+
 /**
  * Build one stage: passes 1-6, the repair loop and the length loop. Easy first lays Normal's plan (the section sequence), so the
  * two difficulties are the same stage under different rules. Deterministic: the same request gives the same stage.
@@ -5286,6 +5313,9 @@ function buildGen2StageOn(req: BuildRequest): Gen2Stage {
   // the flags are judged by the same rule as every rolled stage's; a lay that cannot run is refused by name, chaseLay.ts)
   // (and its rolling nuts and fruit once the chase is laid, before the verdicts, so the ground a by-ground lay clears is the ground judged)
   const chased = layChaseStage(st, (uid) => PIECES_OF.get(st)?.get(uid) ?? [], req.kit, req.difficulty === 'easy');
+  // (a proven plan under the generator's own stamp: judged when its list was written and by CI since, with every rule below; none of them
+  // changes the stage. gen2/seedList.ts GEN_STAMP)
+  if (req.replay?.proven && !st.gen2.errors?.length && !chased.length) { st.gen2.errors = []; return st; }
   applyVerdicts(st, req);
   st.gen2.errors = rollErrors(st.gen2);
   st.gen2.errors.push(...chased);
@@ -5368,14 +5398,16 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
     let b: Built;
     try {
       b = R
-        ? assemble(req, budget, graph, R.seed, { plan: R.plan }, new Map(R.foes))
+        ? layReplay(R, () => assemble(req, budget, graph, R.seed, { plan: R.plan }, new Map(R.foes)))
         : assemble(req, budget, graph, n!.gen2.seed, { plan: n!.gen2.plan }, keptFoes(n!));
     } catch (e) {
       if (e instanceof TowerRefusal) throw new Error(`gen2 ${req.config.id} (easy): Normal's plan refused on Easy: ${e.message}`);
       throw e;
     }
-    const v = checkAndRepair(b, budget, repairs, new Set(), true, !R);
+    const v = checkReplay(b, budget, repairs, R);
     const st = b.stage;
+    // (kept: judged when its list was written, its running time with the rest, a number only the judges read)
+    if (R?.kept) { st.gen2.rerolls = R.rerolls; return st; }
     const fast = gen2Model(st, MODEL_FAST);
     st.gen2.modelled = { typical: Math.round(gen2Model(st, MODEL_TYPICAL) * 10) / 10, fast: Math.round(fast * 10) / 10 };
     st.gen2.rerolls = n ? n.gen2.rerolls : R!.rerolls;
@@ -5392,10 +5424,12 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
   // (a proven plan replayed, gen2/seedList.ts: the search's own final lay, one lay and its check, as the search's last step ran them)
   if (req.replay) {
     const repairs: Repair[] = [];
-    const b = assemble(req, budget, graph, req.replay.seed, { plan: req.replay.plan, recent: req.recent, usedVersions: req.usedVersions });
-    const v = checkAndRepair(b, budget, repairs, new Set(), true, false);
+    const R = req.replay;
+    const b = layReplay(R, () => assemble(req, budget, graph, R.seed, { plan: R.plan, recent: req.recent, usedVersions: req.usedVersions }));
+    const v = checkReplay(b, budget, repairs, req.replay);
     const st = b.stage;
     st.gen2.rerolls = req.replay.rerolls;
+    if (R.kept) return st;
     st.gen2.repairs = repairs;
     st.gen2.modelled = { typical: Math.round(gen2Model(st, MODEL_TYPICAL) * 10) / 10, fast: Math.round(gen2Model(st, MODEL_FAST) * 10) / 10 };
     if (!v.ok) st.gen2.errors = [`a replayed plan failed its check${v.why ? `: ${v.why}` : ''} (the seed list is stale: tools/engine/seedlist.ts)`, ...checkStage(st, budget).errors];

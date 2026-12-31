@@ -931,3 +931,14 @@ test("a story line a thing's lesson cut comes back owing the next one only the r
   assert.ok(cut[cut.length - 1][1] - 15.4 < 3, `the answer up at ${cut[cut.length - 1][1]} s, sent at 15.4: ${JSON.stringify(cut)}`);
   assert.deepEqual(run(null).map((u) => u[0]), ['ask', 'answer']);
 });
+
+test('cut short by a guardian\'s own word (ENG-W5G, 12-30): an aside steps out of the way and comes back, but not one whose moment is over: it stood 14 s through the end of 4-10, and nobody took it down', () => {
+  for (const passed of [false, true]) for (const cut of [600, 2400]) {
+    const q = new GuideQueue(true, TIPS_GAP_MS); q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true; q.push(line('engine:egg', 'story', 'The egg falls! Stand under it!', { laid: true, failed: true }), 0); let up = 0;
+    for (let t = 0; t < 40000; t += 33) {
+      const c = q.tick(t, env()); if (c && !c.onScreen && t - c.startedAt >= 300) q.onScreen(t); if (c && t > cut + 1600) up += 33;
+      if (t >= cut && t - 33 < cut) { if (passed) q.clear((l) => l.key === 'engine:egg', t); q.stepAside(t); }
+    }
+    if (passed) assert.equal(up, 0, `cut at ${cut}: gone for good`); else assert.ok(up > 2000, `cut at ${cut}: back to be read, ${up}`);
+  }
+});

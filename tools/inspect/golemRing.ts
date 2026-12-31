@@ -171,15 +171,15 @@ export function saidPlay(name: string, setting: 'normal' | 'easy', seed: number,
   return { home: f.part === 'end', t: it.t - t0, game: 0, hearts: S.count.hearts, free: S.count.free, oofs: it.count.oofs, lives, before: null, tries: [...S.tries], hops, told: G.told.filter((q) => q.t >= t0).map((q) => `${(q.t - t0).toFixed(1)} ${q.what}`).join(', ') };
 }
 /** ALL THREE ROUNDS IN ONE GO, from the sleeping giant to the end (ENG-BOTS2, for the pace test): the hand of each round goes on from where the last one left him */
-export function fightPlay(name: 'knows it' | 'ordinary' | 'child', setting: 'normal' | 'easy', seed: number): { home: boolean; at: string } {
-  const r = mortal(setting), G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, end = (at: string, home = false) => ({ home, at: `${at} (x ${Math.round(r.p.x)}, y ${Math.round(r.p.y)}, ${G.fight.part})` });
+export function fightPlay(name: 'knows it' | 'ordinary' | 'child', setting: 'normal' | 'easy', seed: number, /** the level, begun already (the draw check's page) */ own?: RealPlay): { home: boolean; at: string } {
+  const r = own ?? mortal(setting), G = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, end = (at: string, home = false) => ({ home, at: `${at} (x ${Math.round(r.p.x)}, y ${Math.round(r.p.y)}, ${G.fight.part})` });
   if (!ringPlay(name, setting, seed, 150, r).home) return end('round one');
   if (!holesPlay(name, setting, seed, 120, r).home) return end('round two');
   if (!saidPlay(name, setting, seed, 150, r).home) return end('round three');
   return end('the end', true);
 }
 
-if (process.argv[1]?.endsWith('golemRing.ts')) {
+if (typeof process !== 'undefined' && process.argv[1]?.endsWith('golemRing.ts')) { // (the draw check's page loads this file too, bossHands.ts)
   const a = process.argv.slice(2);
   if (a[0] === '--trace') console.log(ringPlay(a[1], a[2] as 'normal', Number(a[3])));
   else if (a[0] === '--trace2') console.log(holesPlay(a[1], a[2] as 'normal', Number(a[3])));

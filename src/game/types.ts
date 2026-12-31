@@ -427,8 +427,6 @@ export interface Platform {
   /** draw only: the painted bough cut at these world x (a neighbour's end a hop away: their painted ends overlapped) */
   drawX0?: number;
   drawX1?: number;
-  /** a boss ledge that starts cracking (becomes fragile) from this phase of the fight */
-  crackFrom?: number;
   broken?: boolean;
   /** a stone that leaves by itself: it goes when he has trodden on it or his friend lets go, and waits again within his reach wherever he comes down (climbStones.ts, twoWays.ts); 'home': it goes too, but only ever comes back where it was (a fork's wrong one): no hold to count on. Set only in the
    *  level check's view of a stage (climbView.ts, waysCheck.ts), for its walk-under rule */
@@ -489,8 +487,6 @@ export interface Platform {
   /** a piece's own block that IS the level's ground (the feast's tablecloth and cake, w5Feast.ts): a fall may set him back on it (fallPrice.ts), though a
    *  piece draws it (`art` 'kit') */
   ground?: true;
-  /** one of the Sky Sovereign's rock pillars in 4-10 (sovereignFight.ts): its index. It is a wall with a top to stand on; it cracks, and broken it is a stump */
-  pillar?: number;
   /** a knot of wood standing at the end of a high branch (4-6; a mailbox post on 2-6's porches): a little wall, so he cannot walk off it
    *  into a very long fall */
   lip?: boolean;

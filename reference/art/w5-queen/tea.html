@@ -1,0 +1,12 @@
+<!doctype html><!-- THE HOSTESS AT TEA AT FOUR, weeks after the collars fell (src/game/storySmall.ts; ART-W6, 12-30): her own parts, put together by the level's own drawing, but where it lays her iron and its stone her bare throat goes (src/throat.png: tea.py throat). tea.cjs takes the picture -->
+<body style="margin:0;background:transparent"><canvas id=c></canvas><script type=module>
+import { drawHand, drawQueen, loadTeaArt, put } from '/src/game/teaArt.ts'; import { TEA_PARTS } from '/src/game/teaArtData.ts';
+// (she pours; she has her cup; she waves)
+const L = [['glad', [null, 'pot'], [[-46, 58], [78, 6]], [130, 60]], ['true', [null, 'cup'], [[-46, 58], [76, 32]], [120, 30]], ['true', [null, null], [[-92, -34], [46, 58]], [-150, -20]]];
+const Z = 4, W = 400, HH = 340, FX = 200, FY = 180, cv = document.getElementById('c'); cv.width = W * L.length * Z; cv.height = HH * Z; const c = cv.getContext('2d'), bare = new Image(); bare.src = '/reference/art/w5-queen/src/throat.png';
+const draw = c.drawImage.bind(c), fill = c.fill.bind(c), stroke = c.stroke.bind(c), back = c.restore.bind(c); let iron = false;
+c.drawImage = (im, ...a) => { if (iron || im instanceof HTMLCanvasElement) return; if (a[0] === TEA_PARTS.collar.x && a[1] === TEA_PARTS.collar.y && im.src.includes('queen')) { iron = true; draw(bare, -75, -10, 150, 84); return; } draw(im, ...a); };
+c.fill = (...a) => { if (!iron) fill(...a); }; c.stroke = (...a) => { if (!iron) stroke(...a); }; c.restore = () => { iron = false; back(); };
+const go = () => { if (!loadTeaArt() || !bare.complete) return setTimeout(go, 100); L.forEach(([f, has, arms, eyes], i) => { c.save(); c.scale(Z, Z); c.translate(i * W + FX, FY);
+  drawQueen(c, 0, 0, { x: eyes[0], y: eyes[1] }, 1, -82, arms, f, 0); has.forEach((n, k) => { const [x, y] = arms[k], m = x < 0 ? -1 : 1; if (n === 'pot') { c.save(); c.translate(x + m * 24, y + 10); c.rotate(m * 0.34); put(c, n, m * 6, 8, m, 1); c.restore(); } else if (n) put(c, n, x + m * 17, y, m, 1); drawHand(c, x, y, m); }); c.restore(); }); document.title = 'done'; }; go();
+</script>
