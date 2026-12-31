@@ -7,6 +7,9 @@ Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper a
 ## The seven guardians outside their levels (12-30, 8:32 PM): `reference/art/guardian-eye/table-seven.md`
 - The nine words `24c2c6ad231a0861448dae2d22cc3232dcfb21d3`; 2-10 on his back `41501cdd466dc8975e0b4b4950f481168aada3b9`; 4-10's chick to be read on a phone `9a0f999a54b120975a969de0b231bf21bf00677c` (on 6faa15b2f6); S-1's cleared card `1d3b1f5ca3d5212bacc6309b0d164836b91acdf2` (on 4ef4d5b97a). ENG-W6MUD joins.
 - The lead said yes to all four. The two cleared-card lines and World 6's scene title: `eb1f9451d050e9fe1d93bbae66c14b0a2fd25274` (on 24c2c6ad23).
+- The green button and "Dot's stage", "Meeca's stage": `aef573984344b575ea24f97edb143fbd58c9c64c` (on eb1f9451d0; NOT its first try 29949d994c). ENG-W6MUD has it, the lead said yes.
+- Looked at on ef298c9747 + aef5739843 (9:04 PM): 9-10's and S-1's scenes in the running story, both ways up (running-9-10-S-1.jpg); pause, map, journal, the two medals sideways (lettered-stages-sideways.jpg). Tools: reference/art/looks/story-running.mjs, lettered-stages.mjs (they import from places.mjs's seed; vite on 5611).
+- What's New for the guardians' release: the final text went to REL-52; when it is laid in, look at its line breaks at 320 wide.
 - Open: when joined, each guardian's map line and creature tip ("then hit back", "while he is dizzy" may stand nowhere), one small sheet of the ending's row of guardians from the running story, and every scene opened once, both ways up; the spear at Pokey's cheek (6-10) waits for Matt.
 
 ## World 9, where every picture stands (Wed 12-30, 1:44 PM)
