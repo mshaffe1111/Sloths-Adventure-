@@ -32,7 +32,7 @@ import { photoUrl } from './photos.ts';
 import { PHOTO, photoFit, photoInk } from './photoFit.ts';
 import { plateImage, preloadPlates, releasePlates } from './plates.ts';
 import { drawLivePlate, preloadLivePlates, releaseLivePlates } from './livePlates.ts';
-import { CEL_HD, CEL_K, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
+import { CEL_HD, CEL_K, CEL_SITS, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
 import { clearOfBox } from './storyFrame.ts';
 import { floorOf, PLATE_BASE, planPicture, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
 import { GROUND_LINE, groundImage } from './storyGround.ts';
@@ -930,7 +930,9 @@ function drawCelActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h
   // (the frame's own size, in px of the old sheets: the page holds it CEL_HD times bigger, grown by m)
   const ow = (c.w - 2 * c.m) / CEL_HD;
   const oh = (c.h - 2 * c.m) / CEL_HD;
-  if (c.c !== 'raw' && !bust) drawContactShadow(ctx, x, groundY, ow * k * 0.6, oh * k, Math.max(0, groundY - feetY));
+  const sits = CEL_SITS[pose.frame];
+  if (sits) drawContactShadow(ctx, x + (sits.x - 0.5) * ow * k * (c.f !== 0 && c.f !== face ? -1 : 1), groundY - sits.up * oh * k, ow * k * sits.w, oh * k, Math.max(0, groundY - feetY));
+  else if (c.c !== 'raw' && !bust) drawContactShadow(ctx, x, groundY, ow * k * 0.6, oh * k, Math.max(0, groundY - feetY));
   ctx.save();
   ctx.translate(x, feetY);
   ctx.rotate(pose.rot * face);
