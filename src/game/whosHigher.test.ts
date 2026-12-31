@@ -202,3 +202,18 @@ test('SIDEWAYS HER WORDS NEVER LIE WHERE HE COMES DOWN (the lead, 12-30): not on
   // (and as she gives in and comes down beside him: every step of it, from the first word to the last)
   const t = toy('easy', 1); let seen = 0; t.run(80, {}, () => { cast.look!(t.q.g, t.p, v); const w = t.q.g.word; if (w && w.word.who !== 'Dot') { const b = bubble(ctx, w.word.text, cast.mouth(t.q.g), v as PieceHost['view'], 1, t.p.x)!; if (t.q.g.count[1].given) seen++; assert.ok(b.y1 < F + 12 && b.y0 > v.y, `${w.word.text} ${t.S.mode} ${t.S.h.toFixed(0)}: ${(b.y0 - F).toFixed(0)}..${(b.y1 - F).toFixed(0)}`); } return t.q.g.i === 2; }); assert.ok(seen > 40, `${seen}`);
 });
+test('HER WORDS STAND STILL (ENG-W5H, 12-30): sideways a line keeps the side of her it opened on, wherever she flies and whoever comes there; and what she says as she gives in stands where she will lie from its first letter, both ways up', () => {
+  const cast = GUARDIANS.eagle, pen = (w: number) => new Proxy({ canvas: { clientWidth: w }, measureText: (q: string) => ({ width: q.length * 11 }) } as Record<string, unknown>, { get: (o, k) => (k in o ? o[k as string] : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D;
+  for (const way of ['sideways', 'upright'] as const) for (const hand of ['stands', 'ordinary', 'child'] as const) for (const s of BOTH) {
+    const up = way === 'upright', v = (up ? { x: 100, y: F - 700, w: 620, h: 1340, zoom: 1 } : { x: -70, y: F - 440, w: 1040, h: 480, zoom: 1 }) as PieceHost['view'], c = pen(up ? 390 : 844); let trail = "", word: object | null = null, side = 0, x = NaN, y = NaN, given = 0, lines = 0;
+    const looks = (g: Parameters<NonNullable<typeof cast.look>>[0], p: { x: number; y: number }, S: Sky) => {
+      cast.look!(g, p, v); const w = g.word; if (!w || (w.word.who ?? 'guardian') !== 'guardian' || w.word.when === 'end') { word = null; return; } if (w !== word) { word = w; side = 0; x = NaN; lines++; trail = ""; }
+      const b = bubble(c, w.word.text, cast.mouth(g), v, 1, p.x)!, mid = (b.x0 + b.x1) / 2, who = `${way} ${hand} ${s}: ${w.word.text} ${w.t.toFixed(2)}`;
+      if (w.word.when === 'given' && g.i === 1) { given++; if (!Number.isNaN(x)) assert.ok(Math.hypot(mid - x, b.y0 - y) < 2, `${who} jumps`); x = mid; y = b.y0; }
+      else if (!up && !S.rider && S.shy <= 0 && S.mode !== 'down') { const now = Math.sign(mid - S.x); assert.ok(!side || now === side, `${who}: the other side, ${mid.toFixed(0)} of ${S.x.toFixed(0)}, him ${p.x.toFixed(0)}, ${S.mode}; before: ${trail}`); side = now; trail = `${trail.slice(-160)} [${w.t.toFixed(1)} ${mid.toFixed(0)}/${S.x.toFixed(0)} ${S.mode} him ${p.x.toFixed(0)}]`; }
+    };
+    if (hand === 'stands') { const t = toy(s, 1); t.run(s === 'easy' ? 60 : 30, {}, () => { looks(t.q.g, t.p, t.S); return t.q.g.i === 2; }); if (s === 'easy') assert.ok(given > 40, `${given}`); }
+    else for (let seed = 1; seed <= 3; seed++) guardianPlay(EAGLE_TOY, eagleLayout, s, { ...GUARD_HANDS[hand], seed }, { watch: (sim, q) => looks(q.g, sim.p, (q.g.rounds[0] as SkyRound).S) });
+    assert.ok(lines > 1);
+  }
+});
