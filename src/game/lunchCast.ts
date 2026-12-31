@@ -133,7 +133,7 @@ export class Pokes implements GuardRound {
     if (!this.out && p.y > POOL.y + 6 && Math.abs(p.x - this.mid) < POOL.half) { const X = p.x - this.mid, r = [...this.c.roots].sort((a, b) => Math.abs((a.a + a.b) / 2 - X) - Math.abs((b.a + b.b) / 2 - X))[0]; this.out = { t: 0, x0: p.x, x1: this.mid + Math.max(r.a + 22, Math.min(r.b - 22, X)), up: r.up }; this.wet++; this.fell = p.x; }
     const o = this.out; if (!o) return false; o.t += 1 / 30; const u = Math.min(1, o.t / LUNCH.out), y1 = POOL.y - o.up; p.x = o.x0 + (o.x1 - o.x0) * u; p.y = POOL.y + 6 + (y1 - POOL.y - 6) * u - 90 * Math.sin(Math.PI * u); p.vx = 0; p.vy = 0; p.grounded = u >= 1; if (u >= 1) { p.y = y1; this.out = null; this.spared = p.x; } return true;
   }
-  private fell = NaN;
+  private fell = NaN; /** he has just gone in, and it is not counted yet */ get wets() { return !Number.isNaN(this.fell); }
   rests(dt: number) { this.clock += dt; this.t += dt; this.v *= 0.9; }
   given() { for (const f of this.fruits) f.is = 'his'; this.on = null; }
 }
@@ -228,10 +228,11 @@ function drawNoonCourse(c: CanvasRenderingContext2D, layer: string, host: PieceH
 const SHOWN = 210;
 export const DINER: GuardianCast = {
   rounds: (row, easy) => { warmV(); warmRings(['spear']); warmFireflies(); warmRoof([]); warmFood(); return row.rounds.map((_, i) => (COURSES[i].noon ? new Leaps(COURSES[i], easy) : new Pokes(COURSES[i], easy))); },
-  outOfReach: true, fists: true,
+  fists: true,
   // (upright the banks are out of the picture: he stays on the roots, and turned while on a bank he is set on the root by it)
   steps(_dt, host, g) { const v = host.view, p = host.player, R = g.round as Pokes | Leaps, X = p.x - R.mid, s = X < 0 ? -1 : 1, most = 186; /* (sideways the banks are in the picture, and end where it ends: a child walked off out of it and stood there for a minute, W8-PITCH-1 12-31) */ if (v.w > v.h && !(R instanceof Leaps)) { const end = Math.min(340, v.w / 2 - 30); if (Math.abs(X) > end) { p.x = R.mid + s * end; if (Math.sign(p.vx) === s) p.vx = 0; } return; } if (Math.abs(X) <= most) return; p.x = R.mid + s * most; if (Math.abs(p.vx) > 0 && Math.sign(p.vx) === s) p.vx = 0; const r = s < 0 ? R.c.roots[0] : R.c.roots.at(-1)!; if (!p.hanging && !R.c.long && p.grounded && p.y > POOL.y - r.up) { p.y = POOL.y - r.up; p.vy = 0; } },
-  winds: (g) => { const r = g.round; return !(r instanceof Pokes || r instanceof Leaps) || r.top <= 0; },
+  /** (a fall into the gray costs a heart too, and that is no matter of the spear) */
+  winds: (g) => { const r = g.round; return !(r instanceof Pokes || r instanceof Leaps) || (r.top <= 0 && !(r instanceof Pokes && r.wets)); },
   mouth: (g) => { if (g.round instanceof Leaps) { const H = figure(g), end = g.part === 'end' || g.part === 'over', x = H.x + (end ? 0 : NOON_BESIDE * K_UP(wideNow) * g.round.lean), hd = { x0: x - 70, x1: x + 70, y: POOL.y - H.out - 16 }; /* (at the end he is up at the bough, where Pokey is: his words stand under his chin, and once he sits under his table) */ return end && g.part !== 'over' ? { x, y: H.sits > 0.9 ? POOL.y + 12 : POOL.y - H.out + 74 * K_UP(wideNow), under: true, head: hd } : { x, y: POOL.y - H.out - 60, head: hd }; } const r = g.round as Pokes; const hx = (r.does === 'strolls' ? r.x : r.px) + BESIDE * (wideNow ? 1.2 : 1.85) * r.lean; return { x: hx, y: POOL.y + (wideNow ? 116 : 186), under: true, head: { x0: hx - (wideNow ? 74 : 104), x1: hx + (wideNow ? 74 : 104), y: POOL.y + (wideNow ? 62 : 90) } }; },
   look: (g, _p, v) => { const R = g.round as Pokes | Leaps, m = R.mid, wide = v.w > v.h; if (R instanceof Leaps) return { x0: m - (wide ? 330 : SHOWN - 40), x1: m + (wide ? 330 : SHOWN - 40), y0: POOL.y - BOUGH - 118, y1: POOL.y + (wide ? 36 : 130), wide: 1.7, close: 0.5, still: 'both', holds: true, ...(wide ? { near: true as const, foot: 0.96 } : { foot: 0.76 }), rate: 3 }; const top = POOL.y - (R.c.long ? R.c.long.up + 60 : 186 + (wide ? 118 : 150)); return { x0: m - (wide ? 330 : SHOWN - 40), x1: m + (wide ? 330 : SHOWN - 40), y0: top, y1: POOL.y + (wide ? 96 : 150), wide: 1.7, close: 0.5, still: 'both', holds: true, ...(wide ? { near: true as const, foot: 0.93 } : { foot: 0.72 }), rate: 3 }; },
   // (his bubble over the bough he hangs from: it lay over his paws, and they are the joke; W8-PITCH-1, 12-31)
