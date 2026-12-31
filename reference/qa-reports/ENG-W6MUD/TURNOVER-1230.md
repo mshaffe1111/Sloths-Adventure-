@@ -30,9 +30,9 @@
 @@OPEN@@
 
 ## Order for the morning
-0. **First commit on top: the let-gos**, ENG-W5D's `0068348159d8fb2c3f6eec0d1e1a3503c673b55b` (one commit on the duck; the lead: green, but not for tonight). `git cherry-pick`, then touchStrokes, climbPush and quickDuck.
+0. **On top of the closed hash, in this order (the lead, 9:51 PM):** (a) W8-PITCH-2's `1a4ed7d18ccc9c796fe98a85ec7d18356c546ee1`, the lead's yes: a medal won in S-1 was missing on the sideways end card, "Secret stage" on the Game Over card, and the clip check opens S-1 and every guardian's talk. (b) the let-gos, ENG-W5D's `0068348159d8fb2c3f6eec0d1e1a3503c673b55b`, one commit on the duck, AFTER the lead's own thumb has tried them; `git cherry-pick`, then touchStrokes, climbPush, quickDuck. (c) the short lines of 4-10, 9-10 and 5-10 (ENG-W6LIGHTS found them).
 1. The touched tests that did not finish tonight, on the closed hash.
-2. What the lead has set for tomorrow, each a small commit on the closed hash: the short lines of 4-10, 9-10 and 5-10 (ENG-W6LIGHTS found them); loading, part B (ENG-STEPFOOT); a finished story lets go of its pictures (ENG-W6LEAF); What's New; REL-52's two commits (tests dealt by time, draw check in halves; one clash, reference/methods/gates.md: both paragraphs stay).
+2. What the lead has set for tomorrow, after those: loading, part B (ENG-STEPFOOT); a finished story lets go of its pictures (ENG-W6LEAF); What's New; REL-52's two commits (tests dealt by time, draw check in halves; one clash, reference/methods/gates.md: both paragraphs stay).
 3. Record the picture lists anew: `npx tsx tools/perf/wholeLevel.ts --write` (all levels, about ten minutes), then ENG-W6LEAF's `lists.py` (2-10 keeps World 1's sheet: `--sheet-stays-in 2-1,2-4,2-8,2-9,2-10`), then `node tools/perf/filelist.mjs <RECORD build> --write` and look at what is new in it.
 4. The whole test list once on the new hash (the seven shares are in join-0.10.32/walk-all-seven; new files must be dealt in), lock, then every gate. **The clip check first**, alone on a machine, 40 minutes.
 5. guard-1..3.webp packed anew by ENG-W6LEAF.
