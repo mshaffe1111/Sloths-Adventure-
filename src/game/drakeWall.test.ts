@@ -319,3 +319,10 @@ test('THE COLD COAL GOES BACK FROM HIS FIST (ENG-W5H, 12-31): tapped, it is at h
     const over = way.filter((w) => Math.abs(w.x - pot) < 14 && w.ball < 1 && w.ball > 0); assert.ok(over.length && over.every((w) => w.up > 45), `${s}: over the pot at ${over.map((w) => Math.round(w.up))}`); const end = way.at(-1)!; assert.equal(end.up, 0); assert.ok(end.x > pot + 20); assert.equal(q.e.home, true);
   }
 });
+
+test('a round one that is given: the coal that is still there drops, goes out and is no more before the Drake stands up; it is never hit any more, costs nothing and wins nothing; and a round played again has its coal as ever (ENG-W5H\'s jump test, 12-31)', () => {
+  const T = toy('easy'), g = T.q.g; T.until(() => g.part === 'plays' && T.w.coal.phase === 'come' && T.w.coal.y < DRAKE_WALL.floor - 60, 12); const up = DRAKE_WALL.floor - T.w.coal.y; assert.ok(up > 60); (g as unknown as { stuck: number }).stuck = 1e6; T.until(() => g.part === 'seam', 1); const hp = T.p.hp; let low = false, before = -1, last = 0;
+  for (let k = 0; k < 30 * 3 && g.i === 0; k++) { T.frame(k % 8 === 0 ? { punch: true } : {}); low ||= Math.abs(DRAKE_WALL.floor - T.w.coal.y - 17) < 1.5; assert.ok(T.w.fades - last < 0.12, 'bit by bit'); last = Math.max(0, T.w.fades); if (before < 0 && T.w.coal.phase === 'away') before = T.w.rise; }
+  assert.ok(low, 'it comes down'); assert.equal(before, 0, 'gone before he is up'); assert.equal(T.p.hp, hp); assert.equal(g.count[0].given, true);
+  const Q = toy('easy'); Q.w.fades = 1; Q.w.again(); assert.equal(Q.w.fades, 0);
+});
