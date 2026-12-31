@@ -25,6 +25,15 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**8:44 PM, Wed 12-30, lane look.**
+- PR 107 (0.10.30) open, green, waits for Matt. 0.10.31 frozen f0f7c66c3f, green; waits for that merge and his "push". Open with Matt too: 6-10's idea yes/no; Pokey A (round, my pick, stays by default) or B.
+- 0.10.32 JOINED (ENG-W6MUD): **60dade7475a670ce58fb1d95bc9475b46dc297cd** = everything of the 8:11 block + S-1 + 9-10 (342480ba7a) + 9-8 c871d3d7cf + menu words 24c2c6ad23 + S-1's cleared card + guardians' shared lines laid in by hand. TWO OF SEVEN GUARDIANS IN. Next: duck 5ffe30826b with 50b7e0401b (old kits out, 0.94 MB), then 5-10.
+- PLAYED BY ME, YES: 9-10 (128 / 147 s), 5-10 b65ed98737 (86 s five hearts, child upright 124 s two hearts; small commit ~9:05), 4-10 87727207cd (83 s five hearts, child upright 142 s three hearts; two small ones coming), S-1, 2-10 (last hash 3c548fae00: two short plays queued). 3-10: NEW hash 9564562094 (his arm moves when he throws now), my three plays run. 1-10: lines stood too short to read; new commit on the joined frame, ~9:15, then my plays.
+- 5-6: DIRECT-62's YES stands again (both the tray and the ledge as in the live game; the fault was the test hand: COMMON.md 14). 9-5's open roads are played anew on f0f7c66c3f tonight, because 0.10.31 carries them.
+- ENG-W5H films every guardian's rounds as given on Easy, and each tap (does the arm go out?), 7-10, 8-10, 10-10 too.
+- Pictures with Matt: Drake 6:19, S-1 6:56, crocodile 8:00, Pokey A/B 8:22, Spider Queen 8:34. To come: eagle, cat, snake.
+- ART-W6: scene titles + two trail lines, then the last look on the joined game. ENG-W6A: start freezes, the 150 ms cure for 1-6, 3-1, 2-9.
+
 **8:11 PM, Wed 12-30, lane look.**
 - PR 107 (0.10.30) still open, green, waits for Matt. 0.10.31 frozen f0f7c66c3f, green; waits for that merge and his "push".
 - 0.10.32 JOINED (ENG-W6MUD): 85b5d53f171be90b63b4d6b4878e74480d9d4e25 = bundle 2 + guardians' base + frame a873cebeaa + 9-8 63028e708d. Second walk (546 files) runs, ~8:50. No guardian in yet; S-1 first. The whole list is walked once more when all are in (the duck changes engine.ts).
