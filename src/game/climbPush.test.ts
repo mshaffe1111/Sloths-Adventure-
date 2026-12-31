@@ -7,7 +7,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { TouchRig, stroke } from './touchRig.ts';
+import { TouchRig, stroke, type TouchEv } from './touchRig.ts';
 import { PadInput } from './padControl.ts';
 import { withFixtureConfig } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
@@ -180,6 +180,22 @@ test('ON 1-4\'S VINES SIDE BY SIDE TOO, but only towards a vine (the lead, 12-29
   }
   assert.deepEqual(out, []);
   const r = HOLDS['a vine'].make(390); HOLDS['a vine'].ready!(r); r.run(200); assert.equal(r.input.onField, null, 'on a vine by itself');
+}));
+test('BETWEEN VINES SIDE BY SIDE A PUSH THAT LIFTS AT ONCE counts too (the lead\'s own thumb on 1-4, 12-31: 60 px in 0.1 s did nothing most times, 32 px in 0.2 s never): however short its time and however seldom the page hears of it he takes the next vine, once; a tap that slides, a stroke that climbs and a push where no vine hangs do nothing new', () => all(() => {
+  const bad: string[] = [];
+  for (const w of [390, 844]) for (const every of [11, 25, 45]) for (const [at, d, next] of [[0, 1, true], [0, -1, true], [1, 1, false], [2, -1, false], [1, -1, true]] as const) for (const [px, up, ms, yes] of [[60, 0, 60, true], [60, 0, 100, true], [60, 10, 130, true], [32, 0, 100, true], [32, 0, 200, true], [45, 15, 160, true], [16, 0, 60, false], [18, 4, 90, false], [28, 28, 120, false], [15, 60, 150, false]] as const) for (const x0 of [0.25, 0.7]) {
+    const r = HOLDS['two vines'].make(w); r.r.climb(r.r.vines[at], 2400); r.clear(); r.run(700); const x = r.p.x, a = w * x0, e: TouchEv[] = [{ t: 0, k: 'd', id: 1, x: a, y: 500 }]; for (let t = every; t < ms + every; t += every) { const u = Math.min(1, t / ms); e.push({ t: Math.min(t, ms), k: 'm', id: 1, x: a + d * px * u, y: 500 - up * u }); } e.push({ t: ms + 6, k: 'u', id: 1, x: a + d * px, y: 500 - up }); r.push(e); r.run(900);
+    const went = Math.abs(r.p.x - x), far = 28, want = yes && next; if (!r.p.climbing || (want ? Math.abs(went - far) > 2 || (r.p.x - x) * d < 0 : went > 2)) bad.push(`${w}: vine ${at}, ${px * d} px (${up} up) in ${ms} ms, every ${every}, from ${x0}: ${r.p.climbing ? `goes ${Math.round(r.p.x - x)}` : 'off'}`);
+  }
+  assert.deepEqual(bad.slice(0, 12), [], `${bad.length}`);
+}));
+test('AT THE TOP OF VINES SIDE BY SIDE, where a side pressed takes him out over it, a push is read as it always was: a short or a calm one, lifted at once or held, never starts him out and drops him (12-31)', () => all(() => {
+  const bad: string[] = [];
+  for (const w of [390, 844]) for (const at of [0, 1, 2]) for (const d of [1, -1] as const) for (const [px, ms, hold] of [[32, 200, 0], [32, 200, 300], [60, 300, 0], [60, 300, 300]] as const) {
+    const r = HOLDS['two vines'].make(w); r.r.climb(r.r.vines[at], 904); r.clear(); r.run(500); const x = r.p.x, y = r.p.y; assert.ok(r.p.climbing); thumb(r, 'touch', [[ms, px * d, 0]], hold); r.run(1200);
+    if (!r.p.climbing || Math.abs(r.p.x - x) > 2 || Math.abs(r.p.y - y) > 2) bad.push(`${w}: vine ${at}, ${px * d} px in ${ms} ms, held ${hold}: ${r.p.climbing ? 'climbs' : 'off'} ${Math.round(r.p.x - x)}, ${Math.round(r.p.y - y)}`);
+  }
+  assert.deepEqual(bad, []);
 }));
 test('AND AT THE EDGE, WITH NO VINE THAT WAY, a full quick push lets go as it always did: once it has been held a third of a second. Let go sooner he stays on his vine; a flick up and over leaves it at once (the lead, 12-31)', () => all(() => {
   const bad: string[] = [];
