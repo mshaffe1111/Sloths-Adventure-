@@ -223,13 +223,9 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   if (((built && !direct && (w === 1 || w === 2 || w === 5)) || (w >= 8 && !direct)) && cfg.objectiveType !== 'boss_lair') out.push('dress');
   // (Worlds 8-10: the pieces set into their banks' faces, w810FaceArt.ts)
   if (w >= 8 && cfg.objectiveType !== 'boss_lair' && !darkSkin(cfg.id)) out.push('faces810');
-  // (World 8's fungus steps and knot perches: 8-2's and 8-5's steps, 8-3's perches)
-  if (w === 8 && isGen2Stage(cfg) && ['8-2', '8-3', '8-5'].includes(cfg.id)) out.push('w8-fungus');
   // (World 3's built stages that draw them: its glowing caps over the shelf hops and the climb-down trunk tops of a down tower,
   //  w3CapsArt.ts; W3_CAP_STAGES)
   if (built && W3_CAP_STAGES.has(cfg.id)) out.push('w3-caps');
-  // (World 8's generated stages: their set dressing, w8DecorArt.ts)
-  if (w === 8 && isGen2Stage(cfg)) out.push('w8-decor');
   if (built && W4_FALL_STAGES.has(cfg.id)) out.push('w4-falls');
   // (the mixer's stages: World 1's painted drops, which they mark (w1Pits.ts); a spec that asks for dressing (1-1's squirrels) also World
   // 1's new pieces, w1NewArt.ts: the sheet is 1996x925, about 7 MB decoded, so only where laid; a spec with water (1-5's creek, profile
