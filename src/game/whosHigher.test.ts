@@ -251,3 +251,13 @@ test('WHOM THE WIND HAS CAUGHT IT CARRIES (12-31): who runs into it and hops, hi
     const u = toy(s); u.run(1.2); u.S.winds.length = 0; u.S.winds.push({ x: 450, t: 0, lasts: 5, top: 330, lane: -1, held: 0 }); Object.assign(u.p, { x: 450 - d * 190, y: F, vx: 0, vy: 0, grounded: true }); u.run(2.2, on); assert.ok((u.p.x - 450) * d > SKY.lane, 'who runs through it on his feet is through');
   }
 });
+test("HIS LAST WORD LIES ON NOBODY (ENG-W5H's film, 12-31: \"I'm not your mama. ...Am I?\" on her face for 2.4 s, upright): not on her, not on the chick, not on him, wherever he stands, both ways up", () => {
+  const cast = GUARDIANS.eagle, pen = (w: number, h: number) => new Proxy({ canvas: { clientWidth: w, clientHeight: h }, measureText: (q: string) => ({ width: q.length * 9 * (w > 500 ? 1.39 : 580 / w) }) } as Record<string, unknown>, { get: (o, k) => (k in o ? o[k as string] : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D;
+  for (const [w, h] of [[390, 844], [360, 740], [844, 390]]) for (let x = 70; x <= 830; x += 20) {
+    const t = toy('easy', 2), S = t.S, up = h > w; t.run(1); t.p.x = x; S.lies(); S.x = x + (x > S.mid ? -190 : 190); S.d = S.x < x ? 1 : -1; S.h = SKY.sits; S.egg.x = x; S.egg.h = 78; t.q.g.part = 'end'; t.q.g.t = 7; t.q.g.word = { word: { when: 'end', text: "I'm not your mama. ...Am I?" }, left: 2, t: 1, secs: 3 };
+    // (the picture as the engine sets it: what is asked for, in its own shape, and upright 30 px into the level's walls at the most, as on the page)
+    const v0 = { x: 0, y: 0, w: up ? 580 : 1170, h: up ? 1255 : 540, zoom: 1 }, b = cast.look!(t.q.g, t.p, v0)!, vw = v0.w, vx = up ? Math.max(-30, Math.min(930 - vw, (b.x0 + b.x1 - vw) / 2)) : 450 - vw / 2, v = { ...v0, x: vx, y: F + 60 - v0.h } as PieceHost['view'];
+    const q = bubble(pen(w, h), "I'm not your mama. ...Am I?", cast.mouth(t.q.g), v, 1, x)!, on = (x0: number, x1: number, y0: number, y1: number) => q.x0 < x1 && q.x1 > x0 && q.y0 < y1 && q.y1 > y0, who = `${w} x ${h} at ${x}: ${q.x0.toFixed(0)}..${q.x1.toFixed(0)}, ${(q.y0 - F).toFixed(0)}..${(q.y1 - F).toFixed(0)}`;
+    assert.ok(!on(S.x - 100, S.x + 100, F - 74, F), `her: ${who}`); assert.ok(!on(x - 22, x + 22, F - 150, F - 82), `the chick: ${who}`); assert.ok(!on(x - 18, x + 18, F - 80, F), `him: ${who}`);
+  }
+});
