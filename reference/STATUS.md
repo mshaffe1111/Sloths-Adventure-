@@ -25,6 +25,15 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**9:15 PM, Wed 12-30, lane look.** CHECKED by the lead: PR 107 (0.10.30) open, clean, not merged. 1-10 on 308c7bb2f1 played twice
+(ordinary sideways 77 s, child upright 86 s, five hearts each): YES, pictures sent to Matt. ALL SEVEN GUARDIANS HAVE THE LEAD'S YES.
+Duck: running thumb on open ground, 50 px: 11 of 14; two misses took 354 and 355 ms (limit about 0.17 px/ms), one untimed: stays, no cure.
+ART-W6's sheets of 9-10 and S-1 (story, pause, map, journal, medals): good. REPORTED: 2-10 joined (f42c686425), 4-10 joined (6a46454aeb).
+OPEN before the long walk: 1-10 and 5-10 to join, 5-10's small commit, 3-10 mercies, 9-10 round two's fist + drakeWall:241, 4-10's bubble,
+Dot's card in one cure (79fbe4e822), S-1's first frame (d1dd132e8a), pause tabs at 568x320, guardians on limits.json + REL-52's test,
+level against scene: is each guardian the same animal (ART-W6). By 9:50 let-gos, by 10:30 loading + memory, else the release after.
+2-10 keeps the frame's mercies. After the release: a word of Dot's for who taps in vain (2-10, 4-10, 5-10, 8-10); 10-10's light at round three.
+
 **8:44 PM, Wed 12-30, lane look.**
 - PR 107 (0.10.30) open, green, waits for Matt. 0.10.31 frozen f0f7c66c3f, green; waits for that merge and his "push". Open with Matt too: 6-10's idea yes/no; Pokey A (round, my pick, stays by default) or B.
 - 0.10.32 JOINED (ENG-W6MUD): **60dade7475a670ce58fb1d95bc9475b46dc297cd** = everything of the 8:11 block + S-1 + 9-10 (342480ba7a) + 9-8 c871d3d7cf + menu words 24c2c6ad23 + S-1's cleared card + guardians' shared lines laid in by hand. TWO OF SEVEN GUARDIANS IN. Next: duck 5ffe30826b with 50b7e0401b (old kits out, 0.94 MB), then 5-10.
