@@ -216,7 +216,8 @@ function drawNoonCourse(c: CanvasRenderingContext2D, layer: string, host: PieceH
   if (layer === 'back') { drawNoon(c, r.mid, POOL.y - 620, POOL.bed, g.part === 'opens' ? Math.min(1, g.t / 1.2) : 1, r.mid - 760, r.mid + 760); { const w = host.view; drawWarmth(c, w.x - 20, w.y - 20, w.w + 40, w.h + 40, g.part === 'opens' ? Math.min(1, g.t / 1.2) : 1); } for (const p of planks) drawRopes(c, p.x0, p.x1, p.y, v.y - 10); drawVine(c, r.mid, POOL.y - TIED, jx, jy - 60, planks); drawStump(c, r.mid, POOL.y + 2, POOL.bed); drawTable(c, r.mid, POOL.y, t, false); return; }
   if (layer === 'world') { if (d < 0.6) drawFood(c, 'jack', jx, jy, { hangs: true }); return; }
   if (layer !== 'front') return;
-  const point = r.does === 'leaps' && !end ? r.top : 0;
+  // (he looks: the spear is up beside his ear already, its point no higher than that; it goes nowhere yet)
+  const point = end ? 0 : r.does === 'leaps' ? r.top : r.does === 'looks' ? H.out + 24 * K_UP(v.w > v.h) : 0;
   const K = 1 + (K_UP(v.w > v.h) - 1) * (1 - d); drawReaver(c, H.x + (end ? 0 : NOON_BESIDE * K * r.lean), POOL.y, H.out, { k: K, side: end || r.lean > 0 ? 1 : -1, t, faces: end ? 1 : r.faces, spear: end ? (d < 0.72 ? J.up - 46 : 0) : point, looks: end ? 'glad' : r.does === 'flat' ? 'put' : r.does === 'looks' && r.locked ? 'aims' : 'up', kicks: H.kicks && end, sits: d });
   if (end && d > 0.5) drawTable(c, r.mid, POOL.y, t, true); if (d >= 0.6) drawFood(c, 'jack', jx, jy, { hangs: true }); if (end && d > LANDS) drawFists(c, H.x, POOL.y, t);
   if (r.does === 'leaps' && r.t < 0.45 && !end) drawSplash(c, r.x, POOL.y, r.t / 0.45);

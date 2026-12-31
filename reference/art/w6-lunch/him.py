@@ -24,7 +24,7 @@ def brow(o, d, y_in, y_out, up=0.):
     m = o.mask(curve([(d * 9, y_in + 3), (d * 13, y_in - 5), (d * 34, y_out - 6 - up), (d * 57, y_out - 1), (d * 62, y_out + 6), (d * 36, y_out + 3 - up * .7), (d * 15, y_in + 7)])); shadow(o, m, 0, 3, 2.5, .5); c, q = tone(o, dome(o, m, 7, 7, .8), (50, 39, 39)); img, e = tufts(o, c, m, lambda x, y: math.atan2(-.35 if up else -.1, d), 41 + d, 170, long=11, wide=2.5, order=lambda x, y: np.abs(x), over=2); o.over(lerp(c, img, .75), np.maximum(e, m))
 LOCKS = [(d * x, y, a if d > 0 else math.pi - a, l) for d in (-1, 1) for x, y, a, l in ((88, 34, .62, 25), (78, 48, .95, 24))] + [(-7, -55, -1.95, 19), (1, -56, -1.5, 23), (9, -55, -1.05, 18)]  # (the few that stand off him: his jowls, his crown)
 def head(o, face):
-    """face: up (hungry), aim (his right eye, ours left, shut), put (got a fruit, not a foot), glad (chewing), blink"""
+    """face: up (hungry), aim (his right eye, ours left, shut), put (got a fruit, not a foot), glad (chewing), blink; calm and watch (his small pictures: he looks at who stands at the right)"""
     ears(o); puff = 1. if face == 'glad' else 0.
     h = o.mask(curve([(0, -62), (36, -60), (66, -47), (86, -22), (95, 6), (97 + 5 * puff, 28), (87 + 5 * puff, 49), (62, 63), (30, 69), (0, 70), (-30, 69), (-62, 63), (-87, 49), (-97, 28), (-95, 6), (-86, -22), (-66, -47), (-36, -60)]))
     b = o.bump; H = dome(o, h, 44, 66, 5) + 13 * b(0, 26, 62, 34) + 8 * (b(33, -34, 30, 13) + b(-33, -34, 30, 13)) - 9 * (b(34, -12, 25, 19) + b(-34, -12, 25, 19)) + 8 * (b(74, 30, 24, 26) + b(-74, 30, 24, 26)) + 8 * puff * b(76, 30, 24, 22)
@@ -39,6 +39,8 @@ def head(o, face):
     elif face == 'aim': eye(o, 1, .9, (-4, -5), .3, .14); eye(o, -1, 0, (0, 0), 0); brow(o, 1, -30, -41, 3); brow(o, -1, -26, -31)
     elif face == 'put': [eye(o, d, .9, (3, -1), .5, .0) for d in (-1, 1)]; [brow(o, d, -31, -30, -1) for d in (-1, 1)]
     elif face == 'glad': [eye(o, d, 0, (0, 0), 0, happy=True) for d in (-1, 1)]; [brow(o, d, -41, -40, 4) for d in (-1, 1)]
+    elif face == 'calm': [eye(o, d, .9, (3, 0), .36, .03) for d in (-1, 1)]; [brow(o, d, -36, -37, 3) for d in (-1, 1)]
+    elif face == 'watch': [eye(o, d, 1, (7, 2), .12) for d in (-1, 1)]; [brow(o, d, -36, -40, 4) for d in (-1, 1)]
     else: [eye(o, d, 0, (0, 0), 0) for d in (-1, 1)]; [brow(o, d, -36, -38, 3) for d in (-1, 1)]
     # his chin, his mouth, the two pads and the nose
     ch = o.mask(oval(0, 53, 21, 12)); shadow(o, ch, 0, 2, 2, .3)
@@ -84,7 +86,7 @@ def torso(o, legs):
     if legs:  # (his tail behind him, thick at the root)
         t = [(20, 396), (62, 440), (104, 480), (150, 500), (196, 488), (226, 456)] if legs == 1 else [(14, 392), (40, 446), (52, 500), (86, 544), (134, 556), (176, 536)] if legs == 2 else [(-14, 392), (-22, 448), (-6, 504), (34, 540), (84, 540), (122, 512)]
         m, P = limb(o, t, [96, 78, 60, 44, 28, 9]); pelt(o, m, dome(o, m, 20, 30, 3), FUR, along(P), 81, 1500, long=12, wide=2.8, over=0, rough=.11, spread=.1, dark=.8, lite=1.16, order=lambda x, y: -(x + y))
-    m = o.mask(both([(0, 14), (50, 22), (74, 54), (86, 98), (88, 150), (92, 210), (98, 280), (97, 340), (80, 396), (44, 424), (0, 430)]) if legs else both([(0, 14), (50, 22), (74, 54), (86, 98), (88, 150), (92, 210), (98, 280), (96, 350), (90, 420), (86, 470), (0, 480)])); shadow(o, m, 0, 3, 3, .3); H = dome(o, m, 74, 86, 6) + 10 * o.bump(0, 250, 66, 90) + 7 * o.bump(0, 120, 50, 46)
+    m = o.mask(both([(0, 14), (50, 22), (74, 54), (86, 98), (88, 150), (92, 210), (98, 280), (97, 340), (80, 396), (44, 424), (0, 430)]) if legs else both([(0, 14), (50, 22), (74, 54), (86, 98), (85, 150), (88, 205), (101, 268), (112, 326), (106, 380), (78, 430), (0, 452)])); shadow(o, m, 0, 3, 3, .3); H = dome(o, m, 74, 86, 6) + 10 * o.bump(0, 250, 66, 90) + 7 * o.bump(0, 120, 50, 46)
     bel = blur(o.mask(both([(0, 40), (34, 60), (46, 110), (44, 170), (54, 240), (56, 310), (40, 372), (0, 388)])), 7); pelt(o, m, H, FUR, lambda x, y: math.atan2(1, x * (.004 if y < 200 else .001)), 83, int(m.sum() / S / S / 4.4), long=13, wide=3, over=0, rough=.11, spread=.1, dark=.8, lite=1.16, extra=lambda c, q: lerp(c, tone(o, H, (128, 108, 94))[0], (bel * .6)[..., None]) * (1 - .5 * np.exp(-(np.hypot(o.gx / 92, (o.gy - 52) / 58)) ** 4))[..., None] * (1.06 - .22 * smooth(120, 400, o.gy))[..., None])
     if legs == 1: [leg(o, d, (d * 66, 420), (d * 52, 488), 0, 85 + d) for d in (-1, 1)]
     elif legs: k = 1 if legs == 2 else -1; leg(o, k, (k * 82, 424), (k * 96, 484), -k * .5, 86); leg(o, -k, (-k * 92, 392), (-k * 116, 436), k * 1.05, 84)
@@ -124,7 +126,7 @@ def fists(o):
 HEAD = (-122, -84, 244, 168)
 def go(out, name):
     if name.startswith('head-'): o = Sheet(*HEAD, 5); head(o, name[5:])
-    elif name == 'body-gray': o = Sheet(-130, 10, 260, 400, 5); torso(o, 0); belly_arm(o); fade(o, 210, 402)
+    elif name == 'body-gray': o = Sheet(-130, 10, 260, 400, 5); torso(o, 0); belly_arm(o); fade(o, 186, 372)
     elif name == 'body-noon': o = Sheet(-130, 10, 366, 526, 5); torso(o, 1); belly_arm(o)
     elif name in ('hang-0', 'hang-1'): o = Sheet(-176, -216, 366, 792, 5); hang(o, int(name[-1]))
     elif name == 'sit': o = Sheet(-142, 10, 284, 250, 5); sit(o)

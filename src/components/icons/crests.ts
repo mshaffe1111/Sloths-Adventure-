@@ -11,7 +11,7 @@ import { IRONCLAW_ATLAS_SIZE, IRONCLAW_FRAMES } from '../../game/ironclawAtlasDa
 import { MONARCH_SMALL, MONARCH_SMALL_URL } from '../../game/monarchSmall.ts';
 import { CAT_SMALL, CAT_SMALL_URL } from '../../game/catSmall.ts';
 import { QUEEN_SMALL, QUEEN_SMALL_URL } from '../../game/queenSmall.ts';
-import { REAVER_ATLAS_SIZE, REAVER_FRAMES } from '../../game/reaverAtlasData.ts';
+import { REAVER_SMALL, REAVER_SMALL_URL } from '../../game/reaverSmall.ts';
 import { EAGLE_SMALL, EAGLE_SMALL_URL } from '../../game/whosHigherSmall.ts';
 import { VENOM_SMALL, VENOM_SMALL_SIZE } from '../../game/venomSmallSheet.ts';
 import { MEECA_ATLAS_SIZE, MEECA_FRAMES } from '../../game/meecaStandardData.ts';
@@ -45,7 +45,7 @@ const u = {
   prowler: CAT_SMALL_URL,
   sovereign: EAGLE_SMALL_URL,
   queen: QUEEN_SMALL_URL,
-  reaver: new URL('../../assets/enemies/reaver-atlas.webp', import.meta.url).href,
+  reaver: REAVER_SMALL_URL,
   golem: new URL('../../assets/w7/golem-crest.webp', import.meta.url).href,
   monarch: MONARCH_SMALL_URL,
   drake: DRAKE_SITS_URL,
@@ -75,7 +75,7 @@ export const CRESTS: Record<string, CrestSpec> = {
   '3': spec(GUARDIANS[2], u.prowler, CAT_SMALL, { face: CAT_SMALL.face }, 'face', 0.62, 0.5, 236),
   '4': spec(GUARDIANS[3], u.sovereign, EAGLE_SMALL, { face: EAGLE_SMALL.face }, 'face', 0.52, 0.52, 216),
   '5': spec(GUARDIANS[4], u.queen, QUEEN_SMALL, { face: QUEEN_SMALL.face }, 'face', 0.5, 0.5, 290),
-  '6': spec(GUARDIANS[5], u.reaver, REAVER_ATLAS_SIZE, REAVER_FRAMES, 'idle', 0.55, 0.2, 100),
+  '6': spec(GUARDIANS[5], u.reaver, REAVER_SMALL, { face: REAVER_SMALL.face }, 'face', 0.5, 0.52, 200),
   '7': spec(GUARDIANS[6], u.golem, { w: 260, h: 296 }, { face: { x: 0, y: 0, w: 260, h: 296 } }, 'face', 0.5, 0.52, 236),
   '8': spec(GUARDIANS[7], u.monarch, MONARCH_SMALL, { sign: MONARCH_SMALL.sign }, 'sign', 0.5, 0.5, 236),
   '9': spec(GUARDIANS[8], u.drake, DRAKE_SMALL.sits, { face: DRAKE_SMALL.face }, 'face', 0.5, 0.36, 236),
