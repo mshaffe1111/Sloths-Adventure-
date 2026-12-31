@@ -89,111 +89,14 @@ test('the first meeting is long, a retry is short', () => {
 
 test('every giant boss has its own layout', () => {
   const sig = (w: number) => JSON.stringify((bossDefFor(w).perches ?? []).map((p) => [Math.round(p.dx / 100), Math.round(p.up / 50), p.kind ?? (p.moving ? 'm' : 's')]));
-  const giants = [6, 10].filter((w) => bossDefFor(w).perches?.length);
+  const giants = [10].filter((w) => bossDefFor(w).perches?.length);
   assert.equal(new Set(giants.map(sig)).size, giants.length);
 });
 
 import { lairOwnsScene } from './lairArt.ts';
 
 test('every lair owns its scene: it is never drawn on top of the world backdrop', () => {
-  for (const w of [5, 6, 10]) { const lair = bossDefFor(w).lair; assert.ok(lair && lairOwnsScene(lair), `${w}: ${lair}`); }
-});
-
-// ───────────────────────────── Marsh Reaver (world 6): the seventh giant ─────────────────────────────
-const reaver = bossDefFor(6);
-const rb = (state: 'idle' | 'rec' | 'stun' | 'act', move?: string, facing: 1 | -1 = 1): BossEntity => {
-  const b = { ...mk(state, facing), x: 1500, width: reaver.w, height: reaver.h } as BossEntity;
-  if (move) b.ai!.move = move;
-  b.ai!.air = 0;
-  return b;
-};
-
-test('the Marsh Reaver is a giant with a twenty-hit bar, his own lair and room to move', () => {
-  assert.ok((reaver.scale ?? 1) >= 1.8 && reaver.w >= 190);
-  assert.equal(reaver.hits, 20);
-  assert.equal(reaver.hp, (reaver.hits ?? 0) * 2);
-  assert.ok(reaver.lair === 'reaver' && reaver.entrance && reaver.aimText);
-  assert.equal(lairOwnsScene('reaver'), true);
-  const stage = generateStage(generateAllLevels().find((l) => l.id === '6-10')!);
-  const a = stage.arena!;
-  assert.ok(a.right - a.left >= reaver.w + 700);
-  assert.equal(stage.boss!.maxHp, reaver.hp);
-  assert.ok(stage.boss!.x + reaver.w / 2 <= a.right, 'he starts inside the fence');
-  assert.equal(validateStage(stage).ok, true);
-});
-
-test('the Reaver is weak somewhere different after each move, and every spot can be reached', () => {
-  const moves = ['vaultSmash', 'spearThrust', 'mudSling', 'warCry', 'spearSweep', 'spearSwipe'];
-  const spots: Record<string, { x: number; y: number; w: number; h: number }> = {};
-  for (const m of moves) {
-    assert.ok(reaver.moves[m], `${m} is a move`);
-    const r = weakRect(rb('rec', m), reaver, floor)!;
-    assert.ok(r, m);
-    spots[m] = r;
-    assert.ok(floor - (r.y + r.h) <= DOUBLE_RISE, `${m}: bottom of the spot is within a double jump of the floor`);
-    assert.ok(floor - r.y > 0, `${m}: the spot is above the floor`);
-  }
-  const keys = Object.keys(spots).map((m) => `${Math.round(spots[m].x)}/${Math.round(spots[m].y)}`);
-  assert.equal(new Set(keys).size, keys.length, 'no two moves open the same spot');
-  // the back is behind his middle, the face after the swipe is in front of it
-  assert.ok(spots.vaultSmash.x + spots.vaultSmash.w / 2 < 1500 && spots.spearSweep.x + spots.spearSweep.w / 2 < 1500);
-  assert.ok(spots.spearSwipe.x + spots.spearSwipe.w / 2 > 1500);
-  const stun = weakRect(rb('stun', 'vaultSmash'), reaver, floor)!;
-  assert.equal(Math.round(stun.x + stun.w / 2), 1500 + reaver.weakStun!.dx);
-  const def = weakRect(rb('rec', undefined), reaver, floor)!;
-  assert.equal(Math.round(def.x + def.w / 2), 1500 + reaver.weak!.dx);
-  const left = weakRect(rb('rec', 'spearSwipe', -1), reaver, floor)!;
-  assert.ok(left.x + left.w / 2 < 1500);
-});
-
-test('the Blackwater Roost: every ledge can be reached, there is a rope, and the raiders come at the last phase only', () => {
-  const ps = reaver.perches ?? [];
-  assert.ok(ps.length >= 3);
-  const spans = ps.map((p) => ({ x0: p.dx - (p.moving?.range ?? 0), x1: p.dx + p.w + (p.moving?.range ?? 0), up: p.up }));
-  const reached = [{ x0: -1e9, x1: 1e9, up: 0 }];
-  for (const sp of spans) {
-    const ok = reached.some((r) => {
-      const rise = sp.up - r.up;
-      const gap = Math.max(0, sp.x0 - r.x1, r.x0 - sp.x1);
-      return (rise <= SAFE.rise1 && gap <= SAFE.gap1) || (rise <= SAFE.rise2 && gap <= SAFE.gap2 * 0.7);
-    });
-    assert.ok(ok, `ledge at ${sp.x0}-${sp.x1}, ${sp.up} up, cannot be reached`);
-    reached.push(sp);
-  }
-  assert.ok((reaver.vines ?? []).length >= 1);
-  const spawned: [string, number][] = [];
-  const ctx = {
-    arena: { left: 1000, right: 2600, floor }, hazards: [], text: () => {}, shake: () => {},
-    spawnMinion: (k: string, x: number) => spawned.push([k, x]),
-  } as unknown as import('./bossAI.ts').BossCtx;
-  reaver.onPhase!(2, rb('idle'), ctx);
-  assert.equal(spawned.length, 0);
-  reaver.onPhase!(3, rb('idle'), ctx);
-  assert.equal(spawned.length, 2);
-  assert.ok(spawned.every(([k, x]) => k === 'tayra' && x > 1000 && x < 2600));
-});
-
-test('the Reaver sweeps low, swipes high and only uses the phase-gated moves when he has the health for them', () => {
-  assert.equal(reaver.moves.spearSwipe.phase, 2);
-  assert.equal(reaver.moves.warCry.phase, 3);
-  assert.ok(!reaver.moves.spearSweep.phase);
-  // the sweep is a low band a hero can jump (it ends under 60 above the floor) and the swipe a high band a hero on the floor stands below
-  const made: { y: number; h: number }[] = [];
-  const ctx = { arena: { left: 1000, right: 2600, floor }, hazards: made, shake: () => {}, px: 1100, py: floor } as unknown as import('./bossAI.ts').BossCtx;
-  const b = rb('act', 'spearSweep');
-  reaver.moves.spearSweep.onAct!(b, ctx);
-  const low = made[0];
-  assert.ok(floor - (low.y - low.h / 2) <= 60, 'the sweep band stays under 60 above the floor');
-  made.length = 0;
-  reaver.moves.spearSwipe.onAct!(rb('act', 'spearSwipe'), ctx);
-  const high = made[0];
-  assert.ok(floor - (high.y + high.h / 2) >= 100, 'the swipe band starts over 100 above the floor');
-  // and the sweep comes back the other way
-  b.ai!.d = {};
-  const facing = b.facing;
-  reaver.moves.spearSweep.tick!(b, ctx, 1 / 60, 0.6);
-  assert.equal(b.facing, -facing);
-  assert.equal(made.length, 2);
+  for (const w of [10]) { const lair = bossDefFor(w).lair; assert.ok(lair && lairOwnsScene(lair), `${w}: ${lair}`); }
 });
 
 // ───────────────────────────── General Iron-Claw (world 10): the tenth and last giant ─────────────────────────────

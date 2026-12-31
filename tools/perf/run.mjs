@@ -247,7 +247,7 @@ async function playOne(browser, scen, orient) {
       S.pin = null; if (e.quality !== q) { e.quality = q; e.resizeCanvas(); }
       S.hand = () => {
         t += 1 / 30; p.hp = p.maxHp || 5; if (e.lives < 5) e.lives = 9; inp.touchesDown = 1; if (g.part !== 'plays') { if (dir) inp.triggerTouchMove('none'); dir = 0; return; }
-        const d = G.cast.knows(g, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: true, pushes: 0 }), to = d.goes || 0;
+        const d = G.cast.knows(g, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: true, pushes: 0, hangs: !!p.hanging, still: p.clawStill ?? 0 }), to = d.goes || 0;
         if (to !== dir) { inp.triggerTouchMove(to > 0 ? 'right' : to < 0 ? 'left' : 'none'); dir = to; }
         if (d.punch && t - hit > 0.5) { hit = t; inp.triggerTouchPunch(); }
         if (d.jump && p.grounded && t - up > 0.5) { up = t; inp.triggerTouchUp(0, d.holds ? 900 : 200); }

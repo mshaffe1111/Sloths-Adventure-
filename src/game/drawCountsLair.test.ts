@@ -117,7 +117,7 @@ function lairFrame(ctx: CanvasRenderingContext2D, sim: BossPlay, at: number, zoo
   drawLairFront(ctx, lair, v, time);
   ctx.restore();
 }
-const LAIRS = ['6-10', '10-10'];
+const LAIRS = ['10-10'];
 
 for (const id of LAIRS) {
   test(`${id}: a warm lair makes no gradient and sets no shadowBlur, wherever the camera is, however it zooms, in either look`, () => withPage(() => {
@@ -201,7 +201,7 @@ test('a boss winding up, his open weak point and his columns of fire and light: 
 const gradsOf = (paints: Paint[]) => new Set(paints.map((p) => p.style).filter((q): q is Grad => typeof q === 'object' && q !== null && Array.isArray((q as Grad).stops)));
 
 // (the looks that are the same in both)
-for (const [id, same] of [['6-10', 0], ['10-10', 0]] as const) {
+for (const [id, same] of [['10-10', 0]] as const) {
   test(`${id}: the rage is painted with its own looks and none of the calm's; a new try brings the calm's back`, () => withPage(() => {
     const sim = new BossPlay(id);
     const { ctx, paints } = recorder();
@@ -220,7 +220,7 @@ for (const [id, same] of [['6-10', 0], ['10-10', 0]] as const) {
   }));
 }
 
-for (const [id, h] of [['6-10', 22], ['10-10', 26]] as const) {
+for (const [id, h] of [['10-10', 26]] as const) {
   test(`${id}: every board keeps its own shade, the same one wherever the camera stands`, () => withPage(() => {
     const sim = new BossPlay(id);
     const { ctx, paints } = recorder();
@@ -361,7 +361,7 @@ test('a new stage gives back the memory of every glow picture the last one made'
 
 test('an entrance: no shadowBlur on the game\'s canvas, its eyes made once a step, its name\'s glow once a line; a new name lets the last one\'s go', () => withPage((made) => {
   const r = recorder();
-  const view = { vw: 900, vh: 416, eyeX: 450, eyeY: 200, name: 'Marsh Reaver', color: '#84cc16', eyeRgb: [190, 242, 100] as [number, number, number] };
+  const view = { vw: 900, vh: 416, eyeX: 450, eyeY: 200, name: 'General Iron-Claw', color: '#84cc16', eyeRgb: [190, 242, 100] as [number, number, number] };
   const play = (v: typeof view, from = 0) => { for (let f = from; f <= 150; f++) drawEntrance(r.ctx, v, entranceBeat(f / 30, 5), 20 + f / 30); };
   play(view);
   assert.equal(r.n.shadows || 0, 0, `${r.n.shadows} shadowBlurs over the entrance`);
