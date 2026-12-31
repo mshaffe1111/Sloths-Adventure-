@@ -35,7 +35,11 @@ test('he is free: the level ends by itself, once, with points for it and for eve
 test('his line is said once: on the card over the last picture; the talk after it has his name alone', () => { assert.equal(THORNBARK_ROW.won, 'FREE AT LAST'); assert.equal(thornbarkPanels('defeat')[0].chapter, 'THORNBARK'); });
 test('SENT IS NOT HEARD (the lead, 12-30): Dot is away through World 7 and the game says no line of hers then; every line of help in here is Pokey\'s own, and the real game does say it', () => {
   const dot = dotPresent(THORNBARK_LEVEL.worldIndex, THORNBARK_LEVEL.miniIndex); assert.equal(dot, false); let n = 0;
-  for (const w of THORNBARK_ROW.words) if (w.who) { n++; assert.equal(w.who, 'Pokey', w.text); assert.equal(engineGuideLine(w.text, 'S-1', { who: w.who as 'Pokey', laid: true, dot })?.text, w.text); } assert.equal(n, 9);
+  for (const w of THORNBARK_ROW.words) if (w.who) { n++; assert.equal(w.who, 'Pokey', w.text); assert.equal(engineGuideLine(w.text, 'S-1', { who: w.who as 'Pokey', laid: true, dot })?.text, w.text); } assert.equal(n, 10);
+});
+test('WHO NEVER LEFT THE ROOTS (12-30): nobody touches, and the help says where to go as well, not only to go back; and again', () => {
+  const { r, q } = play(), heard: string[] = []; let was: unknown = null; for (let i = 0; i < 30 * 95; i++) { r.frame({}); const w = q.g.word; if (w && w !== was && w.word.when === 'help') heard.push(w.word.text); was = w; }
+  assert.deepEqual(heard.slice(0, 4), ['Red eyes? Back to the roots!', 'No red eyes? To the hedge!', 'Red eyes? Back to the roots!', 'No red eyes? To the hedge!']); assert.equal(r.p.hp, r.p.maxHp);
 });
 test('nobody tells of a fight any more: the goal, the card, the tip, the journal; and his last words before it still lead into it', () => {
   assert.equal(THORNBARK_LEVEL.goalWords, 'Nibble a way through to him');
