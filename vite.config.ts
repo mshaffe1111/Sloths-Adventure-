@@ -10,6 +10,8 @@ import { chunkOf } from './tools/perf/chunkplan.mjs';
 import { stageFiles, swLine } from './tools/perf/stagefilesplugin.ts';
 // @ts-ignore (a plain .mjs tool: the generator's stamp, gen2/seedList.ts GEN_STAMP)
 import { genStamp } from './tools/engine/genStamp.mjs';
+// @ts-ignore (a plain .mjs tool, shared with chunkcheck.mjs and buildcheck.mjs)
+import { compileAhead } from './tools/perf/compileahead.mjs';
 
 // the time of the latest commit, shown on the start screen so you can tell which version a device has. The deploy checks out the commit,
 // so git has it; GAME_BUILD_TIME overrides it (the preview build has no git folder); the build time is the last resort.
@@ -56,6 +58,7 @@ export default defineConfig(() => {
       },
       !store && stageFiles(), !store && swLine(), // (the Android app has every file with it: nothing to fetch ahead)
       tailwindcss(),
+      compileAhead(), // (the generator's files are compiled as they load: a rolled stage's first build)
       !store && VitePWA({
         registerType: 'autoUpdate',
         // the painted sprite sheets are cached with the app, so they load instantly and work offline
