@@ -57,6 +57,7 @@ import { inAppOf } from './game/deviceInfo.ts';
 import { markSlowTipShown, slowTipShown, slowTipText } from './game/slowTip.ts';
 import { BadgeToast } from './components/BadgeToast.tsx';
 import { applyUpdate, autoUpdateAllowed } from './game/updates.ts';
+import { backTo, cardUp } from './game/notThere.ts'; // (ENG-W6LEAF)
 import { ControlTestDone, ControlTestGate, RecordingBadge, ctestLevelFor } from './components/ControlTestGate.tsx';
 import { KIT_STAGE_ID, kitStageConfig, setKitStart } from './game/kitStage.ts';
 import { FEEL_PAIR_ID, feelPairConfig } from './game/feelPairStage.ts';
@@ -589,6 +590,13 @@ export default function App() {
       launchEngine(fixture);
       return;
     }
+    // (the page has just renewed itself from a level's title card: straight back to that level, notThere.ts, ENG-W6LEAF)
+    const back = backTo(), on = back ? allLevels.find((l) => l.id === back) : undefined;
+    if (on) {
+      setActiveLevel(on);
+      launchEngine(on);
+      return;
+    }
     if (params.get('autostart') === '1') {
       // ?level=5-10 jumps straight to that stage (handy for checking a boss)
       const wanted = params.get('level');
@@ -906,6 +914,8 @@ export default function App() {
     // (every picture asked for from here until the stage opens is waited for: pictureHold.ts)
     // (and until they are in, the phone's line is theirs: the level's music comes after them, audio/line.ts; what is fetched ahead stops. What it opens with is fetched first, the floor before the forest, and only then is it built: nextFiles.ts)
     const unwatch = watchPictures();
+    // (and a picture that is not on the server any more: the page is of an older version and renews itself, once, or the picture is given up: notThere.ts, ENG-W6LEAF)
+    cardUp(lvl.id, inPlay, () => { launchSeq.current++; }); // (its end is the watch's: pictureHold.ts)
     whenPicturesIn(holdLine());
     stopAhead.current?.(); stopAhead.current = null;
     const waited = cardWaits(), first = openFirst(lvl.id, PICTURES_MS - 8000, () => seq === launchSeq.current).then(() => waited(performance.now() - launchAt));

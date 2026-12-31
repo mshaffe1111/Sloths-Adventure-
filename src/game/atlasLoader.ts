@@ -1,3 +1,4 @@
+import { didNotCome } from './notThere.ts'; // (ENG-W6LEAF)
 import { perfNote } from './perfLog.ts';
 import { recorder } from './playRecorder.ts';
 
@@ -44,6 +45,7 @@ export function trackAtlas(img: HTMLImageElement, url: string, onReady: () => vo
     dropSheet(url, sheet);
     if (entry?.gone) return;
     fails.set(url, (fails.get(url) ?? 0) + 1);
+    void didNotCome(url); // (is it not there at all, or is the line poor? notThere.ts, ENG-W6LEAF)
     if (recorder.on) recorder.blank(name, 'fail');
     setTimeout(onFail, 4000);
   };
