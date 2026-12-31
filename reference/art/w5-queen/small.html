@@ -1,0 +1,9 @@
+<!doctype html><!-- THE HOSTESS OF 5-10 AS THE STORY SHOWS HER (src/game/queenSmall.ts; ENG-W89, 12-30): her own parts, put together by the level's own drawing. small.cjs takes the picture -->
+<body style="margin:0;background:transparent"><canvas id=c></canvas><script type=module>
+import { drawHand, drawQueen, loadTeaArt, put } from '/src/game/teaArt.ts';
+// (before: her pot in one hand, a cup in the other, her iron dull and red; her best manners; after: her true smile, a cup, her iron nearly out)
+const L = [['calm', 0.4, ['pot', 'cup'], [[-66, 38], [70, 40]], [150, 30]], ['polite', 0.7, [null, null], [[-20, 50], [20, 50]], [150, 10]], ['true', 0.12, ['pot', 'cup'], [[-66, 38], [70, 40]], [150, 20]]];
+const Z = 3, W = 380, HH = 330, FX = 190, FY = 190, cv = document.getElementById('c'); cv.width = W * L.length * Z; cv.height = HH * Z; const c = cv.getContext('2d');
+const go = () => { if (!loadTeaArt()) return setTimeout(go, 100); L.forEach(([f, glow, has, arms, eyes], i) => { c.save(); c.scale(Z, Z); c.translate(i * W + FX, FY);
+  drawQueen(c, 0, 0, { x: eyes[0], y: eyes[1] }, 1, -82, arms, f, glow); has.forEach((n, k) => { const [x, y] = arms[k], m = x < 0 ? -1 : 1; if (n) put(c, n, x + m * (n === 'pot' ? 30 : 17), y + (n === 'pot' ? 16 : 0), m, 1); drawHand(c, x, y, m); }); c.restore(); }); document.title = 'done'; }; go();
+</script>

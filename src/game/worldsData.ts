@@ -110,6 +110,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     subtitle: 'A paradise of giant hibiscus flowers and sweet nectar pods',
     theme: 'orchid_sanctuary',
     bossName: 'Tarantula Queen',
+    lair: { goalWords: 'save her best\u00a0china', description: 'Save her best china.', untimed: true }, // (ENG-W89)
     bossTitle: 'Jeweled Web Spinner',
     bossQuote: 'Do stay awhile, darling. Everyone does. Eventually.',
     ambientType: 'tropical_birds',

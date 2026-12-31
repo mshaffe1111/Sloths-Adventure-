@@ -140,6 +140,7 @@ test('the end card stands in the upper third and never over whoever\'s head is u
     const head = { x0: x * w - 55, x1: x * w + 55, y0: y }, c = endCardAt(w, h, head); assert.ok(c.top < h / 3 && c.top >= 0); assert.ok(w - c.left - c.right >= 250, `room for the words: ${w} ${x} ${y} ${JSON.stringify(c)}`);
     if (w > h && y < 114) assert.ok(c.left >= head.x1 || w - c.right <= head.x0, `${w} ${x} ${y} ${JSON.stringify(c)}`);
   }
+  for (const x0 of [150, 480, 640]) { const c = endCardAt(844, 390, { x0, x1: x0 + 110, y0: 90 }); assert.ok(c.top >= 42, `over the hearts: ${c.top}`); assert.ok(c.left >= 100, 'over the lives'); }
   assert.equal(endCardAt(844, 390, null).align, 'center');
 });
 test('THE HELP LINE COMES AGAIN in every row, on both settings, as long as he gets nothing: after three more misses or 17 s, a thumb on the glass or none, without end; by turns where the round has two; and it stops the moment he does it (the lead, 12-30: before, three times at the most and only for a row that asked, and nothing at all for who had no thumb there)', () => {
