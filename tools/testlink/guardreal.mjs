@@ -35,7 +35,7 @@ const look = () => {
     /* (gone for a moment and there again; and how far her card has gone from where one began to read it) */ if (o.out !== undefined && e.gameTime - o.out < 1.5) o.blinks = (o.blinks ?? 0) + 1; o.out = undefined; if (bub) { o.place ??= [bub.left + bub.width / 2, bub.top + bub.height / 2]; o.moved = Math.max(o.moved ?? 0, Math.round(Math.hypot(bub.left + bub.width / 2 - o.place[0], bub.top + bub.height / 2 - o.place[1]))); }
     if (o.most < 0 || e.gameTime - o.at > 0.5) o.from = e.gameTime; o.at = e.gameTime; o.most = Math.max(o.most, o.at - o.from); }
   }; let at = -1; const beat = () => { if (e.gameTime - at >= (e.gameTime - (W.sent.at(-1)?.t ?? -9) < 7 ? 0.03 : 0.1) || e.gameTime < at) { at = e.gameTime; W.reads(); } requestAnimationFrame(beat); }; beat(); }
-  const d = q.cast.knows(g, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: true, pushes: 0 });
+  const d = q.cast.knows(g, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: true, pushes: 0, hangs: !!p.hanging, still: p.clawStill ?? 0 });
   return { t: e.gameTime, part: g.part, i: g.i, hp: p.hp, does: { ...d }, up: !p.grounded, card: !!q.endCard(), misses: g.count.map((c) => c.misses).join('/'), given: g.count.filter((c) => c.given).length, sent: W.sent, px: Math.round((79 * innerWidth) / e.camera.viewportWidth) };
 };
 const play = async (name, way) => {

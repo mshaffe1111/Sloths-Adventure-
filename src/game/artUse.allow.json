@@ -210,12 +210,6 @@
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
-  "id": "src/game/reaverAtlasData.ts#ultprep",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
   "id": "src/game/tayraAtlasData.ts#dead_back",
   "owner": "lead (creature placement)",
   "world": "creatures",

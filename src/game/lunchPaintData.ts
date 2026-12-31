@@ -1,0 +1,27 @@
+// made by reference/art/w6-lunch/pack.py (ART-W6): where 6-10's pictures lie on their two sheets; u, v: a picture's corner in its own units, q: pictures to a unit
+export type LunchPic = 'body-gray' | 'arm-up' | 'arm-low' | 'head-put' | 'head-blink' | 'head-up' | 'head-aim' | 'head-glad' | 'hang-0' | 'hang-1' | 'body-noon' | 'root' | 'spear' | 'sit' | 'chair' | 'fists' | 'napkin' | 'papaya' | 'table' | 'fig' | 'guava' | 'raft' | 'plate';
+export const LUNCH_PICS: Record<LunchPic, { s: 'him' | 'noon'; x: number; y: number; w: number; h: number; u: number; v: number; q: number }> = {
+  'body-gray': { s: 'him', x: 2, y: 2, w: 486, h: 695, u: -113, v: 12.5, q: 2 },
+  'arm-up': { s: 'him', x: 492, y: 2, w: 260, h: 578, u: -166, v: -77, q: 2 },
+  'arm-low': { s: 'him', x: 756, y: 2, w: 200, h: 460, u: -140, v: 66, q: 2 },
+  'head-put': { s: 'him', x: 960, y: 2, w: 469, h: 305, u: -117, v: -81.5, q: 2 },
+  'head-blink': { s: 'him', x: 960, y: 311, w: 468, h: 305, u: -117, v: -81.5, q: 2 },
+  'head-up': { s: 'him', x: 2, y: 701, w: 468, h: 301, u: -117, v: -79, q: 2 },
+  'head-aim': { s: 'him', x: 474, y: 701, w: 469, h: 301, u: -117, v: -79, q: 2 },
+  'head-glad': { s: 'him', x: 947, y: 701, w: 469, h: 301, u: -117, v: -79, q: 2 },
+  'hang-0': { s: 'noon', x: 2, y: 2, w: 526, h: 1098, u: -169.33, v: -158.67, q: 1.5 },
+  'hang-1': { s: 'noon', x: 532, y: 2, w: 492, h: 1084, u: -158, v: -158.67, q: 1.5 },
+  'body-noon': { s: 'noon', x: 1028, y: 2, w: 518, h: 783, u: -114, v: 12, q: 1.5 },
+  'root': { s: 'noon', x: 1550, y: 2, w: 468, h: 716, u: -115.5, v: -4, q: 2 },
+  'spear': { s: 'noon', x: 2, y: 1104, w: 73, h: 713, u: -17, v: 0.5, q: 2 },
+  'sit': { s: 'noon', x: 1550, y: 722, w: 426, h: 372, u: -142, v: 12, q: 1.5 },
+  'chair': { s: 'noon', x: 1028, y: 789, w: 216, h: 260, u: -54, v: -8, q: 2 },
+  'fists': { s: 'noon', x: 79, y: 1104, w: 318, h: 203, u: -106, v: 110.67, q: 1.5 },
+  'napkin': { s: 'noon', x: 1248, y: 789, w: 235, h: 172, u: -78, v: 43.33, q: 1.5 },
+  'papaya': { s: 'noon', x: 79, y: 1311, w: 94, h: 142, u: -23.5, v: -36.5, q: 2 },
+  'table': { s: 'noon', x: 401, y: 1104, w: 408, h: 126, u: -102, v: -7, q: 2 },
+  'fig': { s: 'noon', x: 177, y: 1311, w: 70, h: 103, u: -17.5, v: -26.5, q: 2 },
+  'guava': { s: 'noon', x: 251, y: 1311, w: 77, h: 91, u: -19, v: -23.5, q: 2 },
+  'raft': { s: 'noon', x: 813, y: 1104, w: 519, h: 82, u: -130.5, v: -4, q: 2 },
+  'plate': { s: 'noon', x: 1248, y: 965, w: 161, h: 42, u: -40, v: -8, q: 2 },
+};
