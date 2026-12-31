@@ -1,8 +1,8 @@
 # 0.10.34: the rows (joiner: ENG-W6MUD)
 
-From the lead's list of Thu 12-31, 5:18 PM ET. The list closes at 8:00 PM; the joined tree by 9:00 PM. **Base: REL-52's head of 0.10.33, b835634e8c89f193b847a1f38ccfa2766ab7cad6; a new one comes before 7:00 PM (the keyboard check's first page), maybe with row 7 in it: then all moves onto that.**
+From the lead's list of Thu 12-31, 5:18 PM ET. THE LIST CLOSES AT 7:45 PM, the frozen hash at 8:15 PM, all checks by 9:45 PM: ready for Matt's merge around midnight (PLAN.md). **Base: REL-52's head of 0.10.33, b835634e8c89f193b847a1f38ccfa2766ab7cad6; a new one comes before 7:00 PM (the keyboard check's first page), maybe with row 7 in it: then all moves onto that.**
 
-**The join now: b4678bddf88319649b1d2f19a1f63ad22f92ab24** (6-10 on top of a6f7deb83241871dfa84d20cf83ac6d4df116c6a, which is rows 1 to 4, 6 to 10 and 12 on that base; line for line what was tried on 89d4e7a246, and row 7). One more clash on the way: the list of test times, REL-52's numbers with ENG-W5T's two new lines.
+**The join now: afd1d99a6a72de1c11714e6dba653586840e2158** (6-10 on top of a6f7deb83241871dfa84d20cf83ac6d4df116c6a, which is rows 1 to 4, 6 to 10 and 12 on that base; line for line what was tried on 89d4e7a246, and row 7). One more clash on the way: the list of test times, REL-52's numbers with ENG-W5T's two new lines.
 
 | # | Who | Hash | What | State |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@ From the lead's list of Thu 12-31, 5:18 PM ET. The list closes at 8:00 PM; the j
 | 2 | ENG-W5D | 397c3ccdbb928d3236279d54c7e2f2f273d2ab0e | small nudges on a slow phone | tried, fits |
 | 3 | W8-PITCH-2 | 0cc0667458ebada9f380174e3a286e83ee6834e3 | a capital on the goal board of a second try | tried, fits |
 | 4 | ENG-W5H | bf5f992778e3cf62528a883a7c604af9fd89b919 | the guardians' jumps, seven cures in ONE head, with ENG-W5F's 3f1357c3c5 | tried, no clash; its tests run on the join now; gen2 comes with the whole list |
-| 5 | ENG-W6LEAF | comes about 6:15 | the old builders of Worlds 1, 3 and 4 out | then node tools/joinlists.mjs |
+| 5 | ENG-W6LEAF | | the old builders of Worlds 1, 3 and 4 out | NOT in this release (they and the lead, 6:45 PM) |
 | 6 | ENG-W5T | 6af1f723eb2affe8e8f7b14b935959c4af6404cf and fa8730d75ca92f30803f603aa2b92741a30f8500, not the branch | the two old red test files made true and into CI; CI's left-out list is empty | tried; one clash in knowncheck.mjs, both new lists kept (ENG-W5H's and theirs) |
 | 7 | ENG-W6MUD | 11f3812def4a69438ce0d294e2c8b64e3f9d7661 | reference/ out of the search for style names | IN, beside REL-52's line, with a test beside theirs; measured, see below |
 | 8 | ART-W6 | a447abba45c65e8bef1e4c2252a57cda526e7751 | the white paper off the General's 40 poses, his medal, the little eagles, the jaguar, the lava lizard | tried, no clash; six pictures; 10-10's draw check PASS both ways up; 106 test files that read the pictures: none red but the two row 6 cures; asks for the paint check |
@@ -20,6 +20,7 @@ From the lead's list of Thu 12-31, 5:18 PM ET. The list closes at 8:00 PM; the j
 | 11 | ENG-W6A | comes about 7:30 | the first frame's cut | |
 | last | ENG-W6BASKET, with ENG-W5H | f4e23c18a05d1de95dd8056f7c6b3743014ce49e (362c5ca3c770168ec3f52177c575b06fe99dd589 and one small commit) | 6-10, the otter | IN on Matt's yes (the lead, 12-31, 6:27 PM); no clash, no file shared with another row; TWO commits, last, so that it can come out by itself: the second one is the two longer warnings and "Got it."; then its own list, recordfiles --only 6-10 |
 | 13 | ART-W6 | fc30486ddedc5a6e5bb27e1869c44556e248df00 | the satchel cards cut again, the eagle and the butler whole; closes ART-W6 for good | IN, no clash, on 6-10's card picture: if 6-10 ever comes out, this one comes out with it and is cut again |
+| 14 | ENG-W6MUD | afd1d99a6a72de1c11714e6dba653586840e2158 | bossHands.test: 6-10 is no longer fought by the old hand; each of the ten tenth levels is played by exactly one hand | IN on the lead's yes; shown to fail on none and on two |
 
 ## Tried before the base was here
 Tried head of 1, 2, 3 on 89d4e7a246: 02702f63359701ec50900cb53173554fc49f7003 (types clean; its 236 touched test files run to the end, none red).
