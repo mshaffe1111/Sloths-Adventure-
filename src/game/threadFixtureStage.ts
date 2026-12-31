@@ -12,8 +12,11 @@
  */
 import { MOTH_PAINT_TOY, mothPaintLayout } from './direct/mothHarness.ts'; // (ART-W6)
 import { MONARCH_THREE, MONARCH_TOY, MONARCH_TWO, monarchLayout, monarchPainted, monarchThreeLayout, monarchTwoLayout } from './direct/monarchHarness.ts'; // (DIRECT-65)
+import { TEA_TOY, teaLayout } from './direct/teaHarness.ts'; // (ENG-W89)
+import { LEASH_TOY, leashToyLayout } from './direct/leashHarness.ts'; // (ENG-W6LIGHTS)
 import { DRAKE_TOY, drakeLayout } from './direct/drakeHarness.ts'; // (ENG-W5F)
 import { GUARDIAN_TOY, GUARDIAN_WAY, guardianLayout, guardianWayLayout } from './direct/guardianHarness.ts'; // (ENG-W6HERD)
+import { EAGLE_TOY, eagleLayout } from './direct/eagleHarness.ts'; // (ENG-W5G)
 import { CAT_TOY, catLayout } from './direct/catHarness.ts'; // (ENG-W6HERD)
 import { HEDGE_TOY, thornbarkLayout } from './direct/thornHedgeHarness.ts'; // (W8-PITCH-2)
 import { DREAM_TOY, dreamLayout } from './direct/dreamHarness.ts';
@@ -168,6 +171,7 @@ import { LEVEL_94, LEVEL_94_PAINT, level94Layout, level94PaintLayout, WORDS_94 }
 import { COAL_TOY, COAL_WORDS, coalToyLayout } from './direct/coalHarness.ts'; // (ENG-W9FIRE)
 import { CEILING_TOY, CEILING_WORDS, ceilingToyLayout } from './direct/ceilingHarness.ts'; // (ENG-W6LIGHTS)
 import { HOME_TOY, HOME_WORDS, homeFlowersToyLayout } from './direct/homeFlowersHarness.ts'; // (DIRECT-68)
+import { FERRY_TOY, FERRY_WORDS, ferryLayout } from './direct/ferryHarness.ts'; // (DIRECT-64)
 import { SUN_PAINT_TOY, SUN_TOY, SUN_WORDS, sunPaintLayout, sunToyLayout } from './direct/sunHarness.ts'; // (ENG-W5T)
 import { SWOOP_BREATH_TOY, SWOOP_LAND_TOY, SWOOP_LEVEL_TOY, SWOOP_ON_TOY, SWOOP_PAINT_TOY, SWOOP_SIX_TOY, SWOOP_TOY, SWOOP_TURNS_TOY, SWOOP_WORDS, swoopToyLayout } from './direct/swoopHarness.ts'; // (ENG-SWIM)
 import { NIGHT_TREE_TOY, NIGHT_TREE_WORDS, nightTreeToyLayout } from './direct/nightTreeHarness.ts'; // (ENG-W6LIGHTS)
@@ -512,6 +516,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   coal: { id: COAL_TOY, layout: coalToyLayout, from: '9-4', cfg: { asides: false, miniIndex: 4, objectiveType: 'sprint', ...COAL_WORDS }, qa: true }, // (ENG-W9FIRE)
   ceiling: { id: CEILING_TOY, layout: ceilingToyLayout, from: '7-2', cfg: { asides: false, miniIndex: 2, objectiveType: 'sprint', ...CEILING_WORDS }, qa: true }, // (ENG-W6LIGHTS)
   'home-flowers': { id: HOME_TOY, layout: homeFlowersToyLayout, from: '8-8', cfg: { asides: false, miniIndex: 4, objectiveType: 'sprint', travel: 'stay', ...HOME_WORDS }, qa: true }, // (DIRECT-68)
+  ferry: { id: FERRY_TOY, layout: ferryLayout, from: '2-9', cfg: { asides: false, miniIndex: 9, objectiveType: 'sprint', travel: 'stay', ...FERRY_WORDS }, qa: true }, // (DIRECT-64)
   sun: { id: SUN_TOY, layout: sunToyLayout, from: '8-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SUN_WORDS }, qa: true }, // (ENG-W5T)
   'sun-paint': { id: SUN_PAINT_TOY, layout: sunPaintLayout, from: '8-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SUN_WORDS }, qa: true }, // (ENG-W5T)
   swoop: { id: SWOOP_TOY, layout: (s) => swoopToyLayout(s), from: '8-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...SWOOP_WORDS }, qa: true }, // (ENG-SWIM)
@@ -648,7 +653,10 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   woodlast: { id: WOOD_LAST_TOY, layout: woodLastLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   dream: { id: DREAM_TOY, layout: (s) => dreamLayout(s), from: '8-2', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } }, // (DIRECT-59: 8-2 in gray)
+  tea: { id: TEA_TOY, layout: teaLayout, from: '8-10', cfg: { asides: false } }, // (ENG-W89: 5-10 in gray, her three tables)
+  leash: { id: LEASH_TOY, layout: leashToyLayout, from: '1-2', cfg: { asides: false, miniIndex: 8, objectiveType: 'sprint', targetCount: 0, travel: 'stay', name: 'The Knot', description: 'He is only so long.' } }, // (ENG-W6LIGHTS)
   guardian: { id: GUARDIAN_TOY, layout: guardianLayout, from: '8-10', cfg: { asides: false } }, // (ENG-W6HERD: the guardians' base, a gray watchman)
+  eagle: { id: EAGLE_TOY, layout: eagleLayout, from: '4-9', cfg: { asides: false } }, // (ENG-W5G: 4-10 anew)
   cat: { id: CAT_TOY, layout: catLayout, from: '8-10', cfg: { asides: false } }, // (ENG-W6HERD: 3-10 anew)
   drake: { id: DRAKE_TOY, layout: drakeLayout, from: '8-10', cfg: { asides: false } }, // (ENG-W5F: 9-10 anew, gray)
   thorns: { id: HEDGE_TOY, layout: thornbarkLayout, from: '7-10', cfg: { asides: false } }, // (W8-PITCH-2: S-1 anew, in paint)

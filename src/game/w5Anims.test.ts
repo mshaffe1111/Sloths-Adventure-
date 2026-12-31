@@ -1,6 +1,6 @@
 /**
  * World 5's creature sheets, made ready before World 5 is built (2026-10-26) and not used by any stage yet: the jumping spider's clips
- * (spider-anim.webp), the Tarantula Queen's boss clips (queen-anim.webp), Meeca carving her warnings (meeca-carve.webp), the pose
+ * (spider-anim.webp), Meeca carving her warnings (meeca-carve.webp), the pose
  * sheets of the five new creature models, and Meeca's stage: Lieutenant Pell (pell-anim.webp), the General's soldiers
  * (soldier-anim.webp) and the blanket (meeca-blanket.webp). Each sheet's frames lie inside it, it stays under the asset limit, and the clip sheets load
  * through the shared creature loader.
@@ -12,8 +12,6 @@ import { fileURLToPath } from 'node:url';
 import type { AnimFrame } from './creatureAnim.ts';
 import { makeCreatureAnim } from './creatureAnim.ts';
 import { SPIDER_ANIM, SPIDER_ANIM_SIZE, SPIDER_ANIM_UP, SPIDER_ANIM_URL, SPIDER_SEQ } from './spiderAnimData.ts';
-import { QUEEN_ANIM, QUEEN_ANIM_SIZE, QUEEN_ANIM_UP, QUEEN_ANIM_URL, QUEEN_LOOPS, QUEEN_MOVES, QUEEN_ONCE, QUEEN_SEQ, queenFps } from './queenAnimData.ts';
-import { QUEEN_FRAMES } from './queenAtlasData.ts';
 import { MEECA_CARVE_FPS, MEECA_CARVE_FRAMES, MEECA_CARVE_SEQ, MEECA_CARVE_SIZE, MEECA_CARVE_URL } from './meecaCarveData.ts';
 import { MEECA_FRAMES, MEECA_STAND_H } from './meecaStandardData.ts';
 import { BUTLER_ATLAS_SIZE, BUTLER_ATLAS_URL, BUTLER_FRAMES } from './butlerAtlasData.ts';
@@ -73,22 +71,6 @@ test('the spider sheet loads through the shared creature loader (no stage uses i
     const f = SPIDER_ANIM[n];
     assert.ok(Math.abs(f.ax / SPIDER_ANIM_UP - 64) < 6 && Math.abs(f.ay / SPIDER_ANIM_UP - 80) < 6, `${n} anchored like walk_0`);
   }
-});
-
-test('the Tarantula Queen sheet: every move a fair boss fight needs, each attack with a readable tell of at least 0.6 s', () => {
-  const want = ['idle', 'skitter', 'hurt', 'stunned', 'defeat', 'sit', 'pour', ...Object.values(QUEEN_MOVES).flatMap((m) => Object.values(m))];
-  checkSheet('queen', QUEEN_ANIM_URL, QUEEN_ANIM_SIZE, QUEEN_ANIM, QUEEN_SEQ, want);
-  for (const [move, m] of Object.entries(QUEEN_MOVES)) {
-    const secs = QUEEN_SEQ[m.tell].length / queenFps(m.tell);
-    assert.ok(secs >= 0.6, `${move}: its tell plays ${secs.toFixed(2)} s`);
-  }
-  for (const s of [...QUEEN_LOOPS, ...QUEEN_ONCE]) assert.ok(QUEEN_SEQ[s].length >= 6, `${s} is a real animation`);
-  // drawn at her boss scale like the old painted frames: the clips are QUEEN_ANIM_UP times their size, on the same ground line
-  const idle = QUEEN_ANIM[QUEEN_SEQ.idle[0]];
-  assert.ok(Math.abs(idle.ay / QUEEN_ANIM_UP - QUEEN_FRAMES.idle.ay) < 8, 'her idle stands where the old idle stood');
-  assert.ok(Math.abs(idle.w / QUEEN_ANIM_UP - QUEEN_FRAMES.idle.w) < 30, "and is the old idle's size");
-  const anim = makeCreatureAnim(QUEEN_ANIM_URL, QUEEN_ANIM, QUEEN_SEQ, QUEEN_ANIM_UP);
-  assert.equal(anim.at('slamTell', 1), QUEEN_SEQ.slamTell[QUEEN_SEQ.slamTell.length - 1], 'a tell holds its last frame');
 });
 
 test("Meeca carving on the trunk: a loop at her standard sheet's size", () => {

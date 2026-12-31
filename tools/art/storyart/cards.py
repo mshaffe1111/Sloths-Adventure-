@@ -179,18 +179,19 @@ def place(cv, im, cx, height, flip=False, foot=GROUND, y=None, crop_top=0.0):
 
 DRK = 'reference/art/w9-drake/src/'  # (his old frames, of the fight that is gone: ENG-W5F)
 E = 'src/assets/enemies/'
+QUEEN = 'reference/art/w5-queen/src/'  # (her old frames: the hostess of 5-10 took their place in the game)
 PROWL = 'reference/art/w3-cat/src/'  # (his old frames: the cat of 3-10 is carved from them)
 # card: world, [figure (a function giving the picture), x share, height share, flip], the scene in words (the GPU prompt)
 CARDS = {
     'venom-fang': (1, [(lambda: sprite(E + 'venom-atlas.webp', 'venomAtlasData.ts', 'n_idle'), .58, .44, True), (lambda: hd('pokey', 'talk_a'), .4, .46, False)],
                    'a big green snake with a small gold crown resting in a loose coil by a mossy branch, looking pleased but pretending not to be, a young sloth with a satchel standing politely beside him asking first, a warm friendly visit in the rainforest'),
-    'crocus-rex': (2, [(lambda: sprite(E + 'croc-atlas.webp', 'crocAtlasData.ts', 'idle'), .5, .26, False, .9), (lambda: squirrel('kids'), .5, .16, False, .74)],
+    'crocus-rex': (2, [(lambda: sprite('reference/art/w2-ferry/from/croc-atlas.webp', '../../reference/art/w2-ferry/from/crocAtlasData.ts', 'idle'), .5, .26, False, .9), (lambda: squirrel('kids'), .5, .16, False, .74)],
                    'a big crocodile with a crooked little crown swimming gently across the calm river like a ferry, three small passengers riding on his back, the tree village on the far bank, sunny'),
     'shadow-prowler': (3, [(lambda: sprite(PROWL + 'prowler-atlas.webp', '../../' + PROWL + 'prowlerAtlasData.ts', 'curl'), .57, .32, True), (lambda: hd('pokey', 'slump'), .42, .32, False)],
                        'a black panther lying quietly on a mossy rock ledge in a glowworm cave in the evening, a young sloth sitting beside him, neither of them talking, both looking out, peaceful'),
     'sky-sovereign': (4, [(lambda: sprite(E + 'sovereign-atlas.webp', 'sovereignAtlasData.ts', 'glide'), .48, .26, False, .5), (lambda: sprite(E + 'sovereign-atlas.webp', 'sovereignAtlasData.ts', 'glide'), .66, .13, False, .36), (lambda: sprite(E + 'sovereign-atlas.webp', 'sovereignAtlasData.ts', 'glide'), .33, .12, False, .32)],
                       'a great harpy eagle flying free on the wind over the misty valley and waterfalls, two young grown eaglets flying with her, the wind blowing where it likes'),
-    'tarantula-queen': (5, [(lambda: sprite(E + 'queen-atlas.webp', 'queenAtlasData.ts', 'idle2'), .66, .34, False), (lambda: hd('pokey', 'idle'), .3, .36, False), (lambda: tea_table(), .47, .18, False)],
+    'tarantula-queen': (5, [(lambda: sprite(QUEEN + 'queen-atlas.webp', '../../' + QUEEN + 'queenAtlasData.ts', 'idle2'), .66, .34, False), (lambda: hd('pokey', 'idle'), .3, .36, False), (lambda: tea_table(), .47, .18, False)],
                         'a big friendly tarantula queen with a tiny crown at a little round table set for tea among the pink orchids, a china teapot and cups, a young sloth guest sitting with her finishing his cup'),
     'marsh-reaver': (6, [(lambda: sprite(E + 'reaver-atlas.webp', 'reaverAtlasData.ts', 'idle'), .52, .42, False)],
                      'a big marsh creature sitting on a mangrove root by a path at noon eating his lunch from a leaf, half of it left beside him, fireflies, clean still water'),
@@ -217,7 +218,7 @@ CARDS = {
 
 
 CARDS.update({
-    'crocus-rex': (2, [(lambda: sprite(E + 'croc-atlas.webp', 'crocAtlasData.ts', 'idle'), .5, .26, False, .9), (lambda: cel('mb.idle'), .4, .2, False, .79),
+    'crocus-rex': (2, [(lambda: sprite('reference/art/w2-ferry/from/croc-atlas.webp', '../../reference/art/w2-ferry/from/crocAtlasData.ts', 'idle'), .5, .26, False, .9), (lambda: cel('mb.idle'), .4, .2, False, .79),
                        (lambda: cel('po.carry_stand'), .5, .22, False, .79), (lambda: cel('tc.hat_stand'), .6, .22, False, .79)],
                    'a big crocodile with a crooked little crown swimming gently across the calm blue river like a ferry, three small villagers clearly riding on his back, a little sloth, a sloth mail carrier and an old marmoset, the tree village on the far bank, sunny'),
     'magma-drake': (9, [(lambda: sprite(DRK + 'drake-atlas.webp', '../../' + DRK + 'drakeAtlasData.ts', 'idle'), .64, .42, True), (lambda: cel('db.side_by_side'), .36, .44, False), (lambda: cups(), .5, .2, False, .99)],
@@ -232,7 +233,7 @@ CARDS.update({
     'pell': ('cookhouse', [(lambda: sign(crooked=True, letters=True), .5, .3, False, .34), (lambda: cel('lp.sew_table'), .5, .48, False),
                            (lambda: sprite(E + 'guard-atlas.webp', 'guardAtlasData.ts', 'sit1'), .23, .26, False), (lambda: squirrel('laughing'), .78, .24, False)],
              'a sloth lieutenant in his own little tailor shop sewing at the counter, a crooked wooden shop sign hanging askew above him, customers waiting happily, warm daylight, a busy friendly shop'),
-    'stone-golem': ('ruins', [(lambda: sprite(E + 'queen-atlas.webp', 'queenAtlasData.ts', 'idle2'), .22, .13, False, .7), (lambda: sprite(DRK + 'drake-atlas.webp', '../../' + DRK + 'drakeAtlasData.ts', 'idle'), .35, .14, False, .68),
+    'stone-golem': ('ruins', [(lambda: sprite(QUEEN + 'queen-atlas.webp', '../../' + QUEEN + 'queenAtlasData.ts', 'idle2'), .22, .13, False, .7), (lambda: sprite(DRK + 'drake-atlas.webp', '../../' + DRK + 'drakeAtlasData.ts', 'idle'), .35, .14, False, .68),
                               (lambda: sprite(PROWL + 'prowler-atlas.webp', '../../' + PROWL + 'prowlerAtlasData.ts', 'curl'), .65, .11, True, .68), (lambda: sprite(E + 'venom-atlas.webp', 'venomAtlasData.ts', 'n_idle'), .78, .14, True, .7),
                               (lambda: sprite(E + 'golem-atlas.webp', 'golemAtlasData.ts', 'idle'), .5, .36, False)],
                     'a mossy stone golem speaking slowly at a council in the ancient ruins, the other forest guardians sitting on the stone chairs around him listening patiently, a tarantula queen, a red dragon, a black panther and a green snake with a crown, sun through the trees'),

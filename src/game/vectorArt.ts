@@ -527,15 +527,6 @@ export function drawBossEntity(
   const untint = () => ctx.restore();
 
   switch (worldId) {
-    case 1: {
-      // Venom Fang: emerald boa monarch
-      ctx.save();
-      ctx.translate(0, 2);
-      ctx.scale(1.35, 1.35);
-      drawTreeSnake(ctx, { ...fake, rigScale: 2.025, headDeco: crownOf(1, -14, 0.9) }, time);
-      ctx.restore();
-      break;
-    }
     case 2: {
       // Crocus Rex: river crocodile king
       ctx.save();
@@ -617,16 +608,6 @@ export function drawBossEntity(
       ctx.scale(1.4, 1.4);
       ctx.translate(-2, 8);
       drawHarpyEagle(ctx, { ...fake, rigScale: 2.1, swoopPhase: angry ? 'swoop' : 'patrol', headDeco: crownOf(10, -46, 0.9) }, time);
-      ctx.restore();
-      break;
-    }
-    case 5: {
-      // Tarantula Queen
-      ctx.save();
-      ctx.scale(2.0, 2.0);
-      ctx.translate(0, -2);
-      drawHazardEntity(ctx, { ...fake, rigScale: 3, type: 'spider', noThread: true } as Enemy, time);
-      drawCrown(ctx, 0, -22, 0.8);
       ctx.restore();
       break;
     }

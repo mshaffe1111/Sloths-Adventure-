@@ -12,9 +12,8 @@ import { drawHeroSloth, drawGirlfriendDaisy } from './vectorArt.ts';
 import { MEECA, warmStoryMeeca } from './jennifurSprite.ts';
 import { releaseHd } from './storyHd.ts';
 import { actorDx, footing, followScroll, GROUNDED, groundOf, shadowFor, showActor, type StoryCharacter } from './storyActors.ts';
-import { boundThornbark, thornbarkReady } from './thornbarkArt.ts';
-import { freedThornbark, warmFreedThornbark } from './thornbarkSprite.ts';
-import { drawMilo } from './miloVariants.ts';
+import { boundThornbark } from './thornbarkArt.ts';
+import { comesIn, freedThornbark } from './thornbarkSprite.ts';
 import type { StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
 import { drawGiant, giantK } from './storyGiant.ts';
 import { drawStatue, statueK } from './storyStatue.ts';
@@ -46,20 +45,6 @@ export const SCENE_W = 960;
 export const SCENE_H = 540;
 /** a plate's scene part (its bottom) as a share of its width: the old 1024 x 572 plates */
 export { PLATE_BASE };
-
-
-function makePlayer(pose: SceneActor['pose'], facing: 1 | -1): PlayerState {
-  return {
-    x: 0, y: 0, vx: 0, vy: 0, width: 44, height: 48, facing, grounded: true, climbing: false,
-    ducking: pose === 'duck', punching: pose === 'punch', punchTimer: pose === 'punch' ? 0.1 : 0,
-    punchType: 'normal', kicking: false, kickTimer: 0, attackType: pose === 'punch' ? 'punch' : 'none',
-    jumpsLeft: 2, isDoubleJumping: false, somersaultAngle: 0, megaCharge: 0, hp: 5, maxHp: 5,
-    fruitsCollected: 0, relicsFound: 0, crittersRescued: 0, enemiesDefeated: 0, invincibleTimer: 0,
-    walkCycle: 0, squashX: 1, squashY: 1, targetScaleX: 1, targetScaleY: 1,
-  };
-}
-
-
 
 let silCanvas: HTMLCanvasElement | null = null;
 /** Draw something as a flat dark silhouette (works regardless of nested ctx.filter calls). */
@@ -416,7 +401,7 @@ function drawFigures(ctx: CanvasRenderingContext2D, scene: StoryScene, draw: (c:
   const cv = ctx.canvas as HTMLCanvasElement;
   const fig = (figCanvas = layer(figCanvas, cv.width, cv.height));
   const rim = (rimCanvas = layer(rimCanvas, cv.width, cv.height));
-  const L = LIGHT[scene.mood] ?? LIGHT.day;
+  const L = LIGHT[scene.clear ? 'day' : scene.mood] ?? LIGHT.day;
   shadowRgb = L.shade;
   const g = fig?.getContext('2d');
   const r = rim?.getContext('2d');
@@ -673,7 +658,6 @@ export function warmStoryCast() {
   warmStoryMeeca();
   warmStoryDot();
   warmCels();
-  warmFreedThornbark(); thornbarkReady();
 }
 
 /** a plate fills the picture (cover), the painting's own floor under the actors; until it has loaded the picture is a dark ground, never another world's scenery */
@@ -983,13 +967,8 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
       // (a great old sloth: he sits, and is taller than Pokey all the same)
       const big = 0.82; ctx.scale(s * big, s * big);
       // (bound: the thorns speak out of him, `angry`, or he does himself; and once he is free the same, his eyes shut, a sprig on his head: the lead, 12-26 and 12-29. As he sits in his level, so nothing jumps from the scene to it)
-      const shown = a.beaten ? freedThornbark(ctx) : boundThornbark(ctx, !!a.angry);
+      const k = comesIn(!!a.beaten, performance.now()); if (k > 0) { ctx.globalAlpha *= k; if (a.beaten) freedThornbark(ctx); else boundThornbark(ctx, !!a.angry); }
       ctx.restore();
-      if (!shown) {
-        ctx.scale(s * 1.3, s * 1.3);
-        const p = makePlayer(a.angry ? 'punch' : 'idle', 1);
-        drawMilo(ctx, a.beaten ? 5 : 7, p, t);
-      }
       break;
     }
     case 'boss': {
@@ -1446,7 +1425,7 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   ctx.save();
   ctx.translate(0, -top);
   drawParticles(ctx, scene.particles, w, vh, t);
-  drawMood(ctx, scene.mood, w, vh, t, (!!scene.plate && isPlate(scene.plate) && scene.mood === 'storm') || (!scene.plate && scene.mood === 'night' && vh > w * 1.3), lift * vh + 4);
+  if (!scene.clear) drawMood(ctx, scene.mood, w, vh, t, (!!scene.plate && isPlate(scene.plate) && scene.mood === 'storm') || (!scene.plate && scene.mood === 'night' && vh > w * 1.3), lift * vh + 4);
   if (!plated) withBakeScale(STORY_BAKE, () => renderOverlay(ctx, scene.world, camX, w, vh * (1 + lift) + 4, t, true, true, true, false));
   ctx.restore();
   ctx.restore();
@@ -1455,7 +1434,7 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   if (scene.memory) drawMemoryWash(ctx, w, vh, t);
   if (scene.photo) drawPhotoCard(ctx, scene.photo, w, vh, t, plan.o.free?.bottom);
   if (scene.card) drawEndCard(ctx, scene.card, w, vh, feetMax, t);
-  paintFinish(ctx, w, vh, scene.mood);
+  paintFinish(ctx, w, vh, scene.clear ? 'day' : scene.mood);
   // cinematic vignette (baked once per size: PERFORMANCE-RULES §2.3)
   const vgn = vignetteFor(w, vh);
   if (vgn) ctx.drawImage(vgn, 0, 0, w, vh);

@@ -67,7 +67,7 @@ export const STAGE_LINES: Record<string, string> = {
   '2-7': 'Took the post up the mill-race, came down the weir, and raced the mailman home. The URGENT one stayed in his bag.',
   '2-8': "The water rose the moment I stepped in. Little ones out first. Then I remembered I don't swim.",
   '2-9': "The whole court danced to the king's drum. I danced too, on the beat, mostly. Then I rang his bell.",
-  '2-10': 'Told the king his crown suited him. It did. Then I put him upside down in his own mud.',
+  '2-10': 'Told the king his crown suited him. It did. Then I put him upside down in his own river.',
   // World 3 · Mossy Grotto
   '3-1': "Followed the glowworm light down into the grotto. I'm dim, but I'm steady. It was enough today.",
   '3-2': 'Ocelots never look up, so I went along the ceiling. Finally, a puzzle made for me.',
@@ -90,7 +90,7 @@ export const STAGE_LINES: Record<string, string> = {
   '4-7': "Slid down the whole mountain on wet moss. The quickest I've ever been anywhere was down.",
   '4-8': 'Five floors of lookouts. The last one dropped its horn into the mist.',
   '4-9': "Round and round her spire, all the way up. I only looked down once.",
-  '4-10': "Put the Sky Sovereign on the ground. She is never on the ground. Dot is telling everybody.",
+  '4-10': "Stood on the Sky Sovereign. Said excuse me. In the end she came down by herself, for an egg. Dot is telling everybody.",
   // World 5 · Orchid Sanctuary
   '5-M': "Meeca's night, not mine. She learned every rule here the hard way, then carved them on the trees for me.",
   '5-1': "Everything here is soft, and I'm not to sit on any of it. Typical.",
@@ -102,7 +102,7 @@ export const STAGE_LINES: Record<string, string> = {
   '5-7': "They all sat down for just a minute. There's moss on them. I went up on my toes. I did not sit.",
   '5-8': "She told me not to stop, and it was the only place she did.",
   '5-9': "I was asked to sit eleven times. I counted, so I wouldn't.",
-  '5-10': "Fifty years of her webs, and I walked straight through them. I still didn't eat the cake.",
+  '5-10': "I caught her cups. Then I sat down. I would like that written down.",
   // World 6 · Deep Mangrove
   '6-1': "A lunch bell, and I wasn't the lunch. I swam where it was clear and hopped where it wasn't.",
   '6-2': 'Somebody in the water was hungrier than me. I gave him my fruit. He said excuse me.',

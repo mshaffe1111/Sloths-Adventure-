@@ -4,6 +4,8 @@
  * An id that is not listed gets exactly the stage it got before (registry.test.ts). The next direct level is one more line.
  */
 import { layDirect, withPatience, withRooms, withToyW4, withW4Extras, type DirectLevel, type Setting } from './lay.ts';
+import { LEVEL_210 } from './level210.ts'; // (DIRECT-64)
+import { LEVEL_110 } from './level110.ts';
 import { LEVEL_32 } from './level32.ts';
 import { LEVEL_33 } from './level33.ts';
 import { LEVEL_34 } from './level34.ts';
@@ -23,6 +25,7 @@ import { LEVEL_47 } from './level47.ts';
 import { LEVEL_48 } from './level48.ts';
 import { LEVEL_56 } from './level56.ts';
 import { LEVEL_49 } from './level49.ts';
+import { LEVEL_410 } from './level410.ts'; // (ENG-W5G)
 import { LEVEL_51 } from './level51.ts';
 import { LEVEL_52 } from './level52.ts';
 import { LEVEL_53 } from './level53.ts';
@@ -31,6 +34,7 @@ import { LEVEL_55 } from './level55.ts';
 import { LEVEL_57 } from './level57.ts';
 import { LEVEL_58 } from './level58.ts';
 import { LEVEL_59 } from './level59.ts';
+import { LEVEL_510 } from './level510.ts';
 import { LEVEL_61 } from './level61.ts';
 import { LEVEL_62 } from './level62.ts';
 import { LEVEL_63 } from './level63.ts';
@@ -49,6 +53,8 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { LevelConfig } from '../types.ts';
 
 export const DIRECT_LEVELS: Record<string, DirectLevel> = {
+  [LEVEL_210.id]: LEVEL_210,
+  [LEVEL_110.id]: LEVEL_110,
   [LEVEL_32.id]: LEVEL_32,
   [LEVEL_33.id]: LEVEL_33,
   [LEVEL_34.id]: LEVEL_34,
@@ -67,6 +73,7 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
   [LEVEL_47.id]: LEVEL_47,
   [LEVEL_48.id]: LEVEL_48,
   [LEVEL_49.id]: LEVEL_49,
+  [LEVEL_410.id]: LEVEL_410,
   [LEVEL_51.id]: LEVEL_51,
   [LEVEL_52.id]: LEVEL_52,
   [LEVEL_53.id]: LEVEL_53,
@@ -76,6 +83,7 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
   [LEVEL_57.id]: LEVEL_57,
   [LEVEL_58.id]: LEVEL_58,
   [LEVEL_59.id]: LEVEL_59,
+  [LEVEL_510.id]: LEVEL_510,
   [LEVEL_61.id]: LEVEL_61,
   [LEVEL_62.id]: LEVEL_62,
   [LEVEL_63.id]: LEVEL_63,

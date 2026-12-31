@@ -43,8 +43,8 @@ function makeCtx(px: number, rnd = seeded(7)) {
 
 const noEv = { land: () => {} };
 
-/** the worlds whose guardian is fought: every one but the third, the seventh, the eighth and the ninth, whom nobody strikes (their own tests: lightCat.test.ts, golemFight.test.ts, level810.test.ts, level910.test.ts) */
-const FOUGHT = [1, 2, 4, 5, 6, 10];
+/** the worlds whose guardian is fought: every one but the first, the second, the third, the fourth, the fifth, the seventh, the eighth and the ninth, whom nobody strikes (their own tests: level110.test.ts, level210.test.ts, level310.test.ts, level410.test.ts, level510.test.ts, golemFight.test.ts, level810.test.ts, level910.test.ts) */
+const FOUGHT = [6, 10]; // (nor the fourth: direct/level410.ts, whosHigher.test.ts)
 
 test('there is a boss definition for every world where one is fought, each with moves that make sense', () => {
   assert.deepEqual(Object.keys(BOSS_DEFS).map(Number).sort((a, b) => a - b), FOUGHT);
@@ -150,23 +150,23 @@ test('dropping hp across a threshold makes the boss roar and enter the next phas
   assert.equal(b.phase, 3);
 });
 
-test('the croc crashes into the wall at the end of its death roll and is left stunned', () => {
-  const b = makeBoss(2);
-  const def = bossDefFor(2);
+test('the General crashes into the wall at the end of his charge and is left stunned', () => {
+  const b = makeBoss(10);
+  const def = bossDefFor(10);
   const { ctx } = makeCtx(900);
   b.ai!.state = 'idle';
   b.ai!.idle = 0;
   b.ai!.d = {};
   // force the move
   b.ai!.state = 'tell';
-  b.ai!.move = 'deathRoll';
+  b.ai!.move = 'ironCharge';
   b.ai!.t = 0;
   let stunned = false;
   for (let i = 0; i < 60 * 6 && !stunned; i++) {
     stepBoss(b, def, ctx, 1 / 60);
     if ((b.ai!.state as string) === 'stun') stunned = true;
   }
-  assert.ok(stunned, 'the roll ends in a stun');
+  assert.ok(stunned, 'the charge ends in a stun');
   assert.ok(b.x <= ARENA.left + b.width / 2 + 3 || b.x >= ARENA.right - b.width / 2 - 3, 'against a wall');
   assert.ok(b.ai!.hold >= 1.5);
 });

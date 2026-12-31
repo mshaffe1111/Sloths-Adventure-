@@ -72,7 +72,7 @@ const hardAt = (st: Gen2Stage) => (st.gen2.nodes ?? []).filter((q) => HARD_JOBS.
  */
 export function breakable(p: Platform): boolean {
   return p.type === 'solid' && p.width > 0 && !p.lift && !p.ride && p.crumbleAfter === undefined && p.creak === undefined && p.regrowAt === undefined
-    && !p.push && !p.crown && !p.chaseTip && p.pillar === undefined && !p.hollow && !p.lily && !p.drift && (p.art === undefined || p.art === 'kit');
+    && !p.push && !p.crown && !p.chaseTip && !p.hollow && !p.lily && !p.drift && (p.art === undefined || p.art === 'kit');
 }
 
 /** cut one piece into branch sections about `tile` wide, left to right; the first keeps the piece itself (its id and every reference) */

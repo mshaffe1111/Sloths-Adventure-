@@ -45,9 +45,9 @@ test('a boss lair asks for its guardian and Meeca; World 6 on, water asks for th
   const had = 'location' in g;
   g.location ??= { search: '' };
   try {
-    const lair = generateStage(levels.find((l) => l.id === '4-10')!, 'normal');
+    const lair = generateStage(levels.find((l) => l.id === '6-10')!, 'normal');
     const keys = builtStageKeys(lair);
-    assert.ok(keys.includes('boss:4'));
+    assert.ok(keys.includes('boss:6')); // (6-10: a guardian who is still fought; who is met has a picture of his own, 4-10 and the others)
     const fake = { config: { worldIndex: 8, id: '8-2' }, platforms: [], enemies: [], waterY: 700 };
     assert.ok(builtStageKeys(fake).includes('bad-water'));
     assert.ok(!builtStageKeys({ ...fake, config: { worldIndex: 2, id: '2-2' } }).includes('bad-water'));

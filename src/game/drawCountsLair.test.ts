@@ -10,7 +10,6 @@ import { drawLairBack, drawLairFront, drawLairObjects, drawLairWorld, lairOwnsSc
 import { drawEntrance, entranceBeat } from './bossEntrance.ts';
 import { drawCrown, drawFrond, fillAlong, fillAt, tone } from './artKit.ts';
 import { breath, fillTurn, fillTurnBox, glowLine, glowOf, unitLine, vignette } from './lairKit.ts';
-import { drawBackCue, drawSkyPillar, setSovereignPillars } from './sovereignArt.ts';
 import { renderWorldObjects } from './terrain.ts';
 import { drawBossFighter, drawHazards } from './bossArt.ts';
 import { getSceneSeed, setSceneSeed } from './sceneSeed.ts';
@@ -118,7 +117,7 @@ function lairFrame(ctx: CanvasRenderingContext2D, sim: BossPlay, at: number, zoo
   drawLairFront(ctx, lair, v, time);
   ctx.restore();
 }
-const LAIRS = ['1-10', '2-10', '4-10', '5-10', '6-10', '10-10'];
+const LAIRS = ['6-10', '10-10'];
 
 for (const id of LAIRS) {
   test(`${id}: a warm lair makes no gradient and sets no shadowBlur, wherever the camera is, however it zooms, in either look`, () => withPage(() => {
@@ -201,8 +200,8 @@ test('a boss winding up, his open weak point and his columns of fire and light: 
 /** the gradients a frame was painted with */
 const gradsOf = (paints: Paint[]) => new Set(paints.map((p) => p.style).filter((q): q is Grad => typeof q === 'object' && q !== null && Array.isArray((q as Grad).stops)));
 
-// (the looks that are the same in both: 5-10's silk mat and its sling)
-for (const [id, same] of [['5-10', 2], ['6-10', 0], ['10-10', 0]] as const) {
+// (the looks that are the same in both)
+for (const [id, same] of [['6-10', 0], ['10-10', 0]] as const) {
   test(`${id}: the rage is painted with its own looks and none of the calm's; a new try brings the calm's back`, () => withPage(() => {
     const sim = new BossPlay(id);
     const { ctx, paints } = recorder();
@@ -358,27 +357,6 @@ test('a new stage gives back the memory of every glow picture the last one made'
   assert.equal(made.filter((c) => c.width > 0).length, 0, 'all given back');
   glowLine(r.ctx, 0, 400, 10, 3, '#0a0b0c', 10);
   assert.equal(made.length, kept + 1, 'and made again when asked for');
-}));
-
-test('4-10: an aimed rock and the cue over her back set no shadowBlur on the screen, and pulse by the draw\'s alpha', () => withPage((made) => {
-  const sim = new BossPlay('4-10');
-  const r = recorder();
-  const rock = sim.e.platforms.find((p: { pillar?: number }) => p.pillar !== undefined);
-  assert.ok(rock, 'a rock');
-  const live = sim.e.skyPillars;
-  live[rock.pillar].aimed = true;
-  setSovereignPillars(live);
-  const b = { ...sim.boss, ai: { ...sim.boss.ai!, state: 'stun', t: 1, hold: 3, air: 0 } } as never;
-  const alphas = new Set<number>();
-  for (let f = 0; f < 40; f++) {
-    r.paints.length = 0;
-    drawSkyPillar(r.ctx, rock, 50 + f / 30, 0);
-    drawBackCue(r.ctx, b, sim.def.stompSpot!, sim.arena.floor, 50 + f / 30);
-    for (const p of r.paints) if (p.op === 'drawImage') alphas.add(p.alpha);
-  }
-  assert.equal(r.n.shadows || 0, 0);
-  assert.ok(alphas.size > 10, `${alphas.size} strengths of glow`);
-  assert.ok(made.length >= 3 && made.length <= 4, `${made.length} pictures: the rock's, the ring's and the chevron's`);
 }));
 
 test('an entrance: no shadowBlur on the game\'s canvas, its eyes made once a step, its name\'s glow once a line; a new name lets the last one\'s go', () => withPage((made) => {

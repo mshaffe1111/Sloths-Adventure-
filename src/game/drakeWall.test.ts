@@ -8,7 +8,7 @@ import { END } from './drakeEnd.ts';
 import { FLOOR, FloorRound } from './drakeFloor.ts';
 import { TURN, TurnRound, type Deed } from './drakeTurn.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy, type GuardHand } from './guardianPlay.ts';
-import { guardianFaults } from './guardian.ts';
+import { GUARDIANS, guardianFaults } from './guardian.ts';
 import type { Pad } from './realPlay.ts';
 import { TouchGestures } from './touchGestures.ts';
 
@@ -274,3 +274,39 @@ test('HE IS SHY (DIRECT-65, 12-30): who takes a small step every three seconds i
   }
 });
 test('"It glows." is true: the petal at his wrist does, from his question to the end of his answer, and at no other time', () => { for (const s of BOTH) { const T = two(s), f = T.f; let said = false, lit = 0, other = 0; for (let k = 0; k < 30 * 90 && !(said && !f.asking) && T.q.g.i === 1; k++) { T.frame(f.his && f.t > f.flies - 0.4 ? { punch: true } : f.aims !== null && f.aims !== f.at && !f.hop && k % 2 ? { [f.aims > f.at ? 'right' : 'left']: true } : {}); const w = T.q.g.word; if (w?.word.text.endsWith('Is it for me?') && w.t > 0.5) { said = true; if (f.asking) lit = Math.max(lit, f.glows); } if (!f.asking) other = Math.max(other, f.glows); } assert.ok(said); assert.equal(lit, 1, s); assert.equal(other, 0, s); } });
+
+test('ROUND TWO, HIS FIST MEETS THE COAL (ENG-W5H, 12-30: it burst over his head by itself): struck, it is before his fist, wherever it was as he hit, within 0.1 s, his arm still out; and he has turned to it as the blow begins, not in the middle of it', () => {
+  for (const s of BOTH) for (const late of [0.05, 0.3, 0.5]) {
+    const T = two(s), f = T.f; let hit = -1, n = 0, faced = 0;
+    for (let k = 0; k < 30 * 60 && T.q.g.i === 1 && T.q.g.part === 'plays' && n < 6; k++) {
+      if (f.his && f.t > f.flies - late && hit < 0) { T.p.facing = -1; hit = T.sim.t; T.frame({ punch: true }); }
+      else T.frame(f.aims !== null && f.aims !== f.at && !f.hop && hit < 0 && k % 2 ? { [f.aims > f.at ? 'right' : 'left']: true } : {});
+      const out = f.out as readonly string[]; if (out.includes('meets')) { assert.equal(T.p.facing, 1, `${s} ${late}: he looks away as he strikes`); faced++; }
+      if (out.includes('tap') || out.includes('high')) { n++; const dx = f.x - T.p.x, dy = T.p.y - f.y; assert.ok(Math.abs(dx - 70) < 14 && Math.abs(dy - 50) < 18, `${s} ${late}: struck ${dx.toFixed(0)} before him, ${dy.toFixed(0)} up`); assert.ok(T.sim.t - hit < 0.17, `${(T.sim.t - hit).toFixed(2)} s after the tap`); assert.equal(T.p.facing, 1); hit = -1; }
+      if (hit > 0 && T.sim.t - hit > 1) hit = -1;
+    }
+    assert.ok(n >= 3 && faced >= 3, `${s} ${late}: ${n} hits`);
+  }
+});
+
+test('OURS, BOTH HIT IT: early, late, or he has waited for Pokey: as the fist is out the coal is between the two, before it and at its height, the Drake strikes in the same moment, and it goes through', () => {
+  for (const s of BOTH) for (const [how, b] of [['early', 0.2], ['late', -0.15], ['waits', 0]] as const) {
+    const T = three(s), f = T.f as unknown as TurnRound & Record<string, unknown>; T.until(() => T.q.g.part === 'plays', 4); Object.assign(f, { count: f.need - 1, did: 'hop', part: 'ours', t: 0, hold: 0.4, hopping: -1, now: null, line: [], misses: how === 'waits' ? TURN.waits : 0 }); T.q.g.have = f.need - 1;
+    if (how === 'waits') T.until(() => false, 1.2); else T.until(() => f.hopping === 2 && f.beat < b, 6); let met = -1; T.frame({ punch: true }); const t0 = T.sim.t; for (let k = 0; k < 12 && met < 0; k++) { if ((f.out as readonly string[]).includes('tock')) met = T.sim.t - t0; else T.frame(); }
+    assert.ok(met >= 0 && met < 0.18, `${s} ${how}: ${met.toFixed(2)} s`); assert.ok(Math.abs(f.x - T.p.x - TURN.meets.x) < 6, `${s} ${how}: ${(f.x - T.p.x).toFixed(0)} px before him`); assert.ok(Math.abs(f.up - TURN.meets.up) < 4, `${f.up.toFixed(0)} up`); assert.equal(f.now?.deed, 'tap'); assert.ok(f.now!.up < 50); T.until(() => T.q.g.have >= T.q.g.need, 2); assert.ok(T.q.g.have >= T.q.g.need, `${s} ${how}`);
+  }
+});
+
+test('"Hop! He\'ll copy you." is for who has done nothing yet: said to him, soon; never to who has hopped already', () => {
+  for (const s of BOTH) for (const does of [false, true]) { const T = three(s), said: string[] = []; T.until(() => T.q.g.part === 'plays', 4); if (does) T.deed('hop'); const t0 = T.sim.t; let at = -1; for (let k = 0; k < 30 * 10; k++) { T.frame(); const w = T.q.g.word?.word.text ?? ''; if (w && said.at(-1) !== w) said.push(w); if (at < 0 && w === 'Hop! He\'ll copy you.') at = T.sim.t - t0; } if (does) assert.equal(at, -1, said.join(' | ')); else assert.ok(at > 2 && at < 4, `${at}`); }
+});
+
+test('DOT CAN BE READ (ENG-W6LIGHTS, 12-30, the real page): what she says in the lava round is said while he stands, never while the lava has him; and no card may lie on the stones, on the coal\'s way down to them, or on round three\'s coal as it hops', () => {
+  for (const s of BOTH) {
+    const T = two(s), f = T.f; let was = '', cool = false; const wrong: string[] = []; for (let k = 0; k < 30 * 70 && T.q.g.i === 1 && T.q.g.part === 'plays'; k++) { if (T.p.hp <= 1) T.p.hp = 5; T.frame(Math.floor(k / 33) % 2 ? { right: true } : { left: true }); const w = T.q.g.word?.word; if (w && w.text !== was && w.who === 'Dot') { if (f.burn && (w.text === 'The middle one stays cool!' || w.text === 'Hop to the light!')) wrong.push(w.text); cool ||= w.text === 'The middle one stays cool!'; } was = w?.text ?? ''; }
+    assert.deepEqual(wrong, [], s); if (s === 'normal') assert.ok(cool, 'two hearts gone, and Dot never says that the middle one stays cool');
+    const free = (g: Parameters<NonNullable<typeof cast.wants>>[0], x: number, y: number) => cast.wants!(g).some((r) => x > r.x0 && x < r.x1 && y > r.y0 && y < r.y1), cast = GUARDIANS.magmaDrake, F = DRAKE_WALL.floor;
+    const Q = two(s); Q.until(() => Q.q.g.part === 'plays', 4); for (const z of Q.f.stones) for (const up of [-10, 20, 110]) assert.ok(free(Q.q.g, z.x, F - up), `${s}: stone at ${z.x}, ${up} up`);
+    const U = three(s); U.until(() => U.q.g.part === 'plays', 4); assert.ok(free(U.q.g, U.f.x, F - 200)); assert.ok(free(U.q.g, U.f.x, F - 20));
+  }
+});

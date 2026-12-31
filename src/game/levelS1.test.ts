@@ -17,6 +17,8 @@ import { stageBackdropStem } from './stageBackdrops.ts';
 import { thornbarkPanels } from './storyBosses.ts';
 import type { GuardianPiece } from './pieces/guardianPiece.ts';
 import { GUARDIANS } from './guardian.ts';
+import { saysRun } from './thornbarkArt.ts';
+import type { ThornbarkRoom } from './thornbarkRoom.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 
 const play = (variant = 1) => { const r = new RealPlay('S-1', variant, THORNBARK_LEVEL); return { r, q: (r.e as unknown as { pieces: GuardianPiece[] }).pieces.find((k) => k.kind === 'guardian')!, e: r.e as unknown as { runScore: number; fightWon: boolean; boss: unknown } }; };
@@ -35,7 +37,20 @@ test('he is free: the level ends by itself, once, with points for it and for eve
 test('his line is said once: on the card over the last picture; the talk after it has his name alone', () => { assert.equal(THORNBARK_ROW.won, 'FREE AT LAST'); assert.equal(thornbarkPanels('defeat')[0].chapter, 'THORNBARK'); });
 test('SENT IS NOT HEARD (the lead, 12-30): Dot is away through World 7 and the game says no line of hers then; every line of help in here is Pokey\'s own, and the real game does say it', () => {
   const dot = dotPresent(THORNBARK_LEVEL.worldIndex, THORNBARK_LEVEL.miniIndex); assert.equal(dot, false); let n = 0;
-  for (const w of THORNBARK_ROW.words) if (w.who) { n++; assert.equal(w.who, 'Pokey', w.text); assert.equal(engineGuideLine(w.text, 'S-1', { who: w.who as 'Pokey', laid: true, dot })?.text, w.text); } assert.equal(n, 9);
+  for (const w of THORNBARK_ROW.words) if (w.who) { n++; assert.equal(w.who, 'Pokey', w.text); assert.equal(engineGuideLine(w.text, 'S-1', { who: w.who as 'Pokey', laid: true, dot })?.text, w.text); } assert.equal(n, 10);
+});
+test('WHO NEVER LEFT THE ROOTS (12-30): nobody touches, and the help says where to go as well, not only to go back; and again', () => {
+  const { r, q } = play(), heard: string[] = []; let was: unknown = null; for (let i = 0; i < 30 * 95; i++) { r.frame({}); const w = q.g.word; if (w && w !== was && w.word.when === 'help') heard.push(w.word.text); was = w; }
+  assert.deepEqual(heard.slice(0, 4), ['Red eyes? Back to the roots!', 'No red eyes? To the hedge!', 'Red eyes? Back to the roots!', 'No red eyes? To the hedge!']); assert.equal(r.p.hp, r.p.maxHp);
+});
+test('"Run." is never drawn over another line of his (ENG-W5H, 12-30); and it is drawn each time his eyes go red', () => {
+  for (const d of ['normal', 'easy'] as const) {
+    setDifficulty(d); const { r, q } = play(), g = q.g as unknown as { goes(i: number, how: string): void }, cast = (q as unknown as { cast: { draw(c: unknown, l: string, h: unknown, g: unknown): void } }).cast, host = (r.e as unknown as { pieceHost: PieceHost }).pieceHost;
+    const c = new Proxy({}, { get: () => () => ({ width: 10, addColorStop() {} }), set: () => true }), H = (q.g.rounds[0] as unknown as { H: ThornbarkRoom }).H;
+    for (let i = 0; i < 200; i++) r.frame({}); g.goes(1, 'set'); let runs = 0, both = 0, up = 0; for (let i = 0; i < 30 * 14; i++) { r.frame({}); cast.draw(c, 'world', host, q.g); const has = saysRun(H); const his = !!q.g.word && (q.g.word.word.who ?? 'guardian') === 'guardian'; if (has) runs++; if (his) up++; if (has && his) both++; }
+    assert.ok(up > 30, `${d}: his line was up ${up} frames`); assert.ok(runs > 15, `${d}: "Run." ${runs} frames`); assert.equal(both, 0, d);
+  }
+  setDifficulty('normal');
 });
 test('nobody tells of a fight any more: the goal, the card, the tip, the journal; and his last words before it still lead into it', () => {
   assert.equal(THORNBARK_LEVEL.goalWords, 'Nibble a way through to him');

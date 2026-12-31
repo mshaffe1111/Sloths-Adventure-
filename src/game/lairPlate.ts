@@ -1,7 +1,7 @@
 /**
  * A painted lair plate behind a boss fight: a calm painting and its phase-3 (rage) twin, cross-faded by how far the lair has turned.
  * The plate is pinned to the arena (its painted floor line sits on the arena floor) and drifts a little against the camera so it reads
- * as far away. Past its edges the painting carries on as its own mirror image, so a tall phone or a wide screen never sees a hard end. Used by the Moonlit Mire (Crocus Rex), the Cloud Aerie (Sky Sovereign) and the Silk Hollow (Tarantula Queen).
+ * as far away. Past its edges the painting carries on as its own mirror image, so a tall phone or a wide screen never sees a hard end. Used by the Cloud Aerie (Sky Sovereign) and the Silk Hollow (Tarantula Queen).
  *
  * A foreground strip (painted, keyed) can go over the fight in screen space: its top band hangs from the top of the view and its bottom
  * band stands along the bottom edge.

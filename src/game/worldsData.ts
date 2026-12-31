@@ -13,6 +13,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     name: 'Emerald Canopy',
     subtitle: 'The sun-dappled upper treetops where the adventure begins',
     theme: 'emerald_canopy',
+    lair: { goalWords: 'tie him in a\u00a0knot', description: 'Tie him in a knot.', untimed: true }, // (ENG-W6LIGHTS; no clock, as 2-10, 3-10 and 8-10: the lead, 12-30)
     bossName: 'Venom Fang',
     bossTitle: 'Emerald Boa Monarch',
     bossQuote: 'Ssloth. What are you doing on my branch?',
@@ -38,6 +39,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     subtitle: 'Shimmering turquoise streams and slippery river boulders',
     theme: 'sunlit_river',
     bossName: 'Crocus Rex',
+    lair: { goalWords: 'ride him across the\u00a0river', description: 'Ride him across the river.', untimed: true },
     bossTitle: 'River Terror',
     bossQuote: 'The toll is one traveler. Today, my friend, you are it.',
     ambientType: 'river_flow',
@@ -89,6 +91,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     bossName: 'Sky Sovereign',
     bossTitle: 'Harpy Eagle Matriarch',
     bossQuote: 'State your business, sloth, and keep it short. I was mid-dive.',
+    lair: { goalWords: 'get above the\u00a0eagle', description: 'Get above the eagle.', untimed: true }, // (ENG-W5G)
     ambientType: 'waterfall',
     palette: {
       skyTop: '#0284c7',
@@ -111,6 +114,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     subtitle: 'A paradise of giant hibiscus flowers and sweet nectar pods',
     theme: 'orchid_sanctuary',
     bossName: 'Tarantula Queen',
+    lair: { goalWords: 'save her best\u00a0china', description: 'Save her best china.', untimed: true }, // (ENG-W89)
     bossTitle: 'Jeweled Web Spinner',
     bossQuote: 'Do stay awhile, darling. Everyone does. Eventually.',
     ambientType: 'tropical_birds',

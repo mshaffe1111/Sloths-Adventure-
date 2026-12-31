@@ -30,7 +30,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '1-7': C('A Very Good Bush', 'The bush Dot hid in. It still has a small, worried dent in it.'),
   '1-8': C('Squirrel Tracks', 'Tiny tracks run beside yours. The squirrels have been checking on you.'),
   '1-9': C('Coiled Branches', 'The branches ahead are wrapped in coils. The snake is close.'),
-  '1-10': C('An Itchy Collar', 'Venom Fang scratches at his collar and pretends he is not watching you go.'),
+  '1-10': C('An Itchy Collar', 'Venom Fang is working at his knot and pretends he is not watching you go. The collar itches.'),
   // ── World 2 · Sunlit Riverbank
   '2-1': C('PLEASE BE PATIENT', 'Every door in the bank village has the same sign. You like it here already.'),
   '2-2': C('A Bare Stem', 'A flower stem with no petals left on it. She used them all on the crown.'),
@@ -66,7 +66,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '4-7': C('A Green Belly', 'Moss stains all down your front. The mountain came with you to the very edge.'),
   '4-8': C('Fruit Skins', 'A heap of fruit skins where the lookout sat. He wasn\'t mean. He was hungry.'),
   '4-9': C('Talon Gouges', 'Fresh talon marks on the rock. The Sovereign lands here.'),
-  '4-10': C('On the Ground', 'The Sky Sovereign stands on the ground and looks at it as if it might bite.'),
+  '4-10': C('On the Ground', 'The Sky Sovereign lies on the ground with one wing round her chick. Only for today, she says.'),
   // ── World 5 · Orchid Sanctuary: her five warnings, cut with a hairpin as she ran
   '5-1': C('A Carving', 'Cut into the bark, shaky and quick: POKEY. DON\'T SIT. M.'),
   '5-2': C('A Napkin', 'Folded into a tiny sloth. Somebody practiced.'),

@@ -19,7 +19,7 @@ export const THORNBARK_ROW: GuardianRow = {
   cast: 'thornbark', name: 'Thornbark', won: 'FREE AT LAST', need: 1, seam: { secs: 3.2 }, helpAgain: true,
   rounds: [{ start: L + 48, floor: F }, { start: L + 48, floor: F, comes: 'stays', need: 3 }, { start: SITS - 150, floor: F, faces: -1, comes: 'stays', need: 8 }],
   /* (all of them Pokey's own thoughts: Dot is away through World 7, and the real game says no line of hers while she is, dotLines.ts engineGuideLine; on the toy's page alone they were heard. 12-30) */ words: [
-    { when: 'opens', round: 0, who: 'Pokey', text: "I'll nibble. Then back to the roots!" }, { when: 'free', round: 0, text: 'That was not me.' }, { when: 'help', round: 0, who: 'Pokey', text: 'Red eyes? Back to the roots!' }, { when: 'cue', cue: 'hedge', round: 0, who: 'Pokey', text: 'That hedge looks tasty. One nibble?' },
+    { when: 'opens', round: 0, who: 'Pokey', text: "I'll nibble. Then back to the roots!" }, { when: 'free', round: 0, text: 'That was not me.' }, { when: 'help', round: 0, who: 'Pokey', text: 'Red eyes? Back to the roots!' }, /* (by turns: who never left the roots has to hear where to go, not only to go back) */ { when: 'help', round: 0, who: 'Pokey', text: 'No red eyes? To the hedge!' }, { when: 'cue', cue: 'hedge', round: 0, who: 'Pokey', text: 'That hedge looks tasty. One nibble?' },
     { when: 'opens', round: 1, text: 'It grows back. Follow my arm in.' }, { when: 'help', round: 1, who: 'Pokey', text: 'Right behind his arm: in I go!' }, { when: 'cue', cue: 'root', round: 1, who: 'Pokey', text: "I'll bite the root!" },
     { when: 'opens', round: 2, text: 'They want you now. Get behind me.' }, { when: 'cue', cue: 'stuck', round: 2, who: 'Pokey', text: "It's stuck! Now I bite!" }, { when: 'cue', cue: 'last', round: 2, who: 'Pokey', text: "The last bit! I'll eat it up!" }, { when: 'help', round: 2, who: 'Pokey', text: 'Behind his arm! Then I bite!' },
     { when: 'cue', cue: 'paw', round: 2, text: 'One is left. In my paw.' }, { when: 'cue', cue: 'pull', round: 2, who: 'Pokey', text: "I'll pull it out!" },
@@ -32,7 +32,7 @@ export const THORNBARK_CAST: GuardianCast = {
   mouth: () => ({ x: SITS - 34, y: F - 304, head: { x0: SITS - 84, x1: SITS + 68, y: F - 240 } }),
   // (upright from the roots to his back, his face whole; sideways the hedge from top to bottom)
   look: (g, _p, v) => (v.h > v.w ? { x0: L + 22, x1: SITS + 118, y0: F - 500, y1: F + 24, foot: 0.77, wide: 1.4, rate: 4 } : { x0: L, x1: SITS + 90, y0: F - (g.i < 2 ? 486 : 340), y1: F + /* (under the floor room for what Dot says: it lay over the bite, DIRECT-65) */ 84, wide: 1.12, rate: g.i < 2 ? 4 : 1.6, ...{ foot: g.i < 2 ? 0.92 : 0.8, still: 'both' as const } }),
-  draw(c, layer, host, g) { const H = roomOf(g); if (layer === 'world') drawBack(c, H, host); else if (layer === 'front') drawFront(c, H, host); },
+  draw(c, layer, host, g) { const H = roomOf(g); H.speaks = !!g.word && (g.word.word.who ?? 'guardian') === 'guardian'; if (layer === 'world') drawBack(c, H, host); else if (layer === 'front') drawFront(c, H, host); },
   hero: (c, host, g) => drawPokey(c, roomOf(g), host),
   hears(e, _host, g) { if (e.what === 'end') roomOf(g).begin(); },
   runs(host, g, dt) {
@@ -57,6 +57,8 @@ export const THORNBARK_CAST: GuardianCast = {
       default:
     }
   },
+  /** the thorns are between them, and in round three the paw he holds out: nobody gets nearer than 107 px (ENG-W5H measured it) */
+  outOfReach: true,
   /** nothing but his arm as it is out, or the thorn as it comes, costs a heart; all before it only tells */
   winds(g) { const H = roomOf(g), l = H.lash; return g.i === 0 ? H.it.mood !== 'out' : g.i === 1 ? H.way.mood !== 'out' : l.mood !== 'out' && l.two !== 'light'; },
   /** WHO KNOWS IT, and keeps to the low hole */

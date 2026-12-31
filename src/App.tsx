@@ -32,7 +32,6 @@ import { letTitleGo } from './components/title/TitleScene.tsx';
 import { StoryPlayer } from './game/../components/StoryPlayer.tsx';
 import { INTRO_PANELS, WORLD_GATE, WORLD_MID, WORLD_STORIES, bossPanels, bossSpeaksFirst, thornbarkPanels } from './game/story.ts';
 import { MEMORIES, endTagPanels, finalePanels, loadMemories, nextAfterBoss, saveMemories, withMemory, type MemoryId } from './game/storyChapters.ts';
-import { victoryPanels } from './game/victoryScenes.ts';
 import { WORLDS_DATA } from './game/worldsData.ts';
 import { StatusModals } from './game/../components/StatusModals.tsx';
 import { BossIntroCard } from './components/BossCards.tsx';
@@ -68,7 +67,7 @@ import { threadFixtureConfig, threadFixtureFor } from './game/threadFixtureStage
 import { FeelPairClock } from './components/FeelPairClock.tsx';
 import { ctestEnabled, isCtestStage, markCtestPlayed, recorder } from './game/playRecorder.ts';
 import { guardBack } from './game/backGuard.ts';
-import { DOT_STAGE_ID, MEECA_STAGE_ID, newStagesOn } from './game/extraStages.ts';
+import { DOT_STAGE_ID, MEECA_STAGE_ID, newStagesOn, stageTitle } from './game/extraStages.ts';
 import { midSceneAfter } from './game/midScene.ts';
 import { preloadStage, readyToStart } from './game/stagePreload.ts';
 import { READY_MS, readyBuiltStage } from './game/stageReady.ts';
@@ -205,7 +204,7 @@ export default function App() {
     const w = WORLDS_DATA[resumeLevel.worldIndex - 1] || WORLDS_DATA[0];
     return {
       where: `World ${w.id} · ${w.name}`,
-      stage: `Stage ${resumeLevel.id}`,
+      stage: stageTitle(resumeLevel.id),
       stars: allLevels.reduce((a, l) => a + (l.stars || 0), 0),
       cleared,
     };
@@ -794,7 +793,7 @@ export default function App() {
   // words and things on that chip, for a still of the widest case; `more` what the level itself says: its deed, `less`)
   if (import.meta.env.DEV && typeof window !== 'undefined') {
     (window as unknown as { __win?: (id: string, stars: number, medals?: string[], found?: StageStats['found'], more?: Partial<StageStats>) => void }).__win = (id: string, stars: number, medals?: string[], found?: StageStats['found'], more?: Partial<StageStats>) => {
-      const lvl = allLevels.find((l) => l.id === id);
+      const lvl = id === THORNBARK_LEVEL.id ? THORNBARK_LEVEL : allLevels.find((l) => l.id === id);
       if (!lvl) return;
       setActiveLevel(lvl);
       setStarsEarned(stars);
@@ -1275,7 +1274,7 @@ export default function App() {
       <ScreenVeil
         screen={screen}
         stage={{
-          kicker: activeLevel.secret ? 'Secret stage' : `World ${activeLevel.worldIndex} · Stage ${activeLevel.id}`,
+          kicker: activeLevel.secret ? 'Secret stage' : `World ${activeLevel.worldIndex} · ${stageTitle(activeLevel.id)}`,
           name: activeLevel.name,
         }}
       />
@@ -1445,8 +1444,7 @@ export default function App() {
           panels={
             activeLevel.secret
               ? thornbarkPanels('defeat')
-              : victoryPanels(activeLevel.worldIndex, (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName) ??
-                bossPanels(activeLevel.worldIndex, 'defeat', (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName)
+              : bossPanels(activeLevel.worldIndex, 'defeat', (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName)
           }
           finishLabel="Onward"
           onFinish={() => {

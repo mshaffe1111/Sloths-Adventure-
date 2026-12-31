@@ -1270,11 +1270,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       run.wasInRoom = inRoom;
       // (a reveal begins with a story aside up: it steps out of the way, and comes back after)
       // (one he has read and left, Showing.away, does not)
-      if (v.reveal && !run.wasReveal && run.queue.cur?.line.kind === 'story') {
-        const { line: l, away } = run.queue.cur;
-        run.queue.clear((q) => q.key === l.key, run.clock, true);
-        if (!away) run.queue.push(l, run.clock);
-      }
+      if (v.reveal && !run.wasReveal && run.queue.cur?.line.kind === 'story') run.queue.stepAside(run.clock);
       run.wasReveal = v.reveal;
       run.engineNow = latest.current.engine;
       run.lastEnv = { played: v.t * 1000, danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, offFeet: !v.onFeet, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px, py: run.view.py, eyes: needsEyes(run.view),

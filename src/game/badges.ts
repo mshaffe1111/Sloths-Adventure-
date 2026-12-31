@@ -427,11 +427,11 @@ export const BADGES: BadgeDef[] = [
     (c) => JOURNAL_CARDS.every((id) => cardMet(id, c.store.seen, c.levels)),
     { progress: (c) => count(JOURNAL_CARDS.filter((id) => cardMet(id, c.store.seen, c.levels)).length, JOURNAL_CARDS.length) }),
   one('thorn_finder', 'Thorn Finder', 'silver', 'key', 'key', 'Find the secret gate', (c) => c.gateFound),
-  one('not_one_scratch', 'Not One Scratch', 'silver', 'bird', 'hummingbird', "Fly Dot through the General's netting (4-D) without a single scratch",
+  one('not_one_scratch', 'Not One Scratch', 'silver', 'bird', 'hummingbird', "Fly Dot through the General's netting without a single scratch",
     (c) => won(c) && c.stage!.id === '4-D' && c.stage!.scratches === 0),
   // (the stage was rebuilt as five puzzle rooms, 2026-10-28: nobody catches her until the end, so the medal is for working them out
   // alone; its id stays, so a medal already won stays won)
-  one('unseen_carver', 'Her Own Way', 'silver', 'carving', 'stealth', "Carve all five of Meeca's warnings (5-M) without asking Flicker for a hint",
+  one('unseen_carver', 'Her Own Way', 'silver', 'carving', 'stealth', "Carve all five of Meeca's warnings without asking Flicker for a hint",
     (c) => won(c) && c.stage!.id === '5-M' && c.stage!.hints === 0),
   one('quiet_wings', 'Quiet Wings', 'silver', 'moon', 'hummingbird', "Clear all ten stages of a world with Dot's help set to Quiet",
     (c) => quietWorld(c.store), { progress: (c) => count(quietBest(c.store), 10) }),
@@ -442,9 +442,9 @@ export const BADGES: BadgeDef[] = [
   one('untouched_guardian', 'Untouched Guardian', 'gold', 'shield', 'boss', 'Get past a world\'s guardian without losing a heart',
     (c) => won(c) && isGuardianStage(c.stage!.id) && noHit(c.stage!)),
   one('thorn_heart', 'Heart of Thorns', 'gold', 'thornheart', 'thornHeart', 'Free Thornbark and earn the Thorn Heart', (c) => c.thornHeart),
-  // World 5: "Nobody has ever not eaten the cake." Beat the Tarantula Queen with no cake sniffed and no cup drunk in the whole world: a stage he slipped on is
+  // World 5: "Nobody has ever not eaten the cake." Win the Tarantula Queen over (5-10) with no cake sniffed and no cup drunk on the way in the whole world (the cup she pours him at the end is hers to give, and does not count): a stage he slipped on is
   // made good by clearing it again without (w5Kit.ts recordCake, forgetCakes)
-  one('not_one_crumb', 'Not One Crumb', 'gold', 'cake', 'shield', 'Beat the Tarantula Queen with no cake sniffed and no cup of tea drunk in all of World 5',
+  one('not_one_crumb', 'Not One Crumb', 'gold', 'cake', 'shield', 'Come to the Tarantula Queen\'s table with no cake sniffed and no cup of tea drunk in all of World 5, and win her over',
     (c) => won(c) && c.stage!.id === '5-10' && c.cakeFree === true, { redo: (c) => c.cakeStages ?? [] }),
   one('jungle_hero', 'Jungle Hero', 'gold', 'trophy', 'trophy', 'Defeat General Iron-Claw and finish the game on Normal', finishedNormal),
 

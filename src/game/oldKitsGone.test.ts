@@ -7,6 +7,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RealPlay } from './realPlay.ts';
 import { generateAllLevels } from './worldsData.ts';
@@ -40,16 +41,6 @@ test('to say which world it is loads no water; who draws it has the right sheet,
   for (const [k, sheet] of [[9, 'w9-water'], [6, 'w6-water'], [9, 'w9-water']] as const) { w.setBadWaterWorld(k); w.badWaterReady(); await settle(); assert.ok(w.badWaterReady()); assert.match(w.currentBadWaterUrl(), new RegExp(sheet)); }
   assert.equal(asked.filter((u) => u.includes('water')).length, 2, 'each once'); globalThis.Image = was;
 });
-test('1-10: the middle perch cracks in the last phase of the fight, and what falls of it is drawn from the ruin tile\'s sheet, which is in the game', async () => {
-  const sim = new RealPlay('1-10', 1), e = sim.e as unknown as { gameTime: number; player: { x: number; y: number; vx: number; vy: number; invuln: number }; platforms: Array<{ x: number; y: number; width: number; crackFrom?: number; crumbleAfter?: number; broken?: boolean; type: string }>; bossContext(): { crackPerches(p: number): void } }; sim.frame({});
-  const all = e.platforms.filter((p) => p.crackFrom !== undefined), perch = all[0]; assert.equal(all.length, 1); assert.equal(perch.crumbleAfter, undefined);
-  e.bossContext().crackPerches(2); assert.equal(perch.type, 'solid'); e.bossContext().crackPerches(3); assert.equal(perch.type, 'fragile'); assert.ok(perch.crumbleAfter! > 0);
-  const { CRUMBLE_ART_URL, crumbleArtReady } = await import('./crumbleArt.ts'), { drawCrumbleTiles } = await import('./zoneArt.ts'); assert.ok(fs.statSync(fileURLToPath(CRUMBLE_ART_URL)).size > 20000);
-  loads(); crumbleArtReady(); await settle();
-  // (he stands on it till it goes)
-  let n = 0; for (; n < 400 && !perch.broken; n++) { if (n % 100 === 0) Object.assign(e.player, { x: perch.x + perch.width / 2, y: perch.y - 6, vx: 0, vy: 0 }); e.player.invuln = 5; sim.frame({}); } assert.ok(perch.broken, `still whole after ${n} frames`);
-  const { ctx, drawn } = canvas(); drawCrumbleTiles(ctx, [perch] as never, { x: perch.x - 400, y: perch.y - 400, w: 800, h: 800 }, e.gameTime + 0.1); assert.ok(drawn.length > 0 && drawn.every((u) => u === CRUMBLE_ART_URL), drawn.join()); globalThis.Image = was;
-});
 test('the journal\'s page of the swing, opened after a level of World 7: a painted liana, of a sheet that is in the game', async () => {
   const { setKitWorld, protoArtReady } = await import('./protoArt.ts'), { drawScene } = await import('./journalScenes.ts');
   for (const w of [7, 6, 1]) { loads(); setKitWorld(w); protoArtReady(); await settle(); protoArtReady(); await settle(); const { ctx, drawn } = canvas(); drawScene(ctx, 'swing', 0.4, 0.4);
@@ -57,3 +48,12 @@ test('the journal\'s page of the swing, opened after a level of World 7: a paint
     if (w === 7) assert.ok(files.some((u) => /kits\/w7\.webp|props-atlas/.test(u)), `World ${w}: ${files.join()}`); }
   globalThis.Image = was;
 });
+test('no game file reaches the old kits of Worlds 6 to 8 or their rolls: only gen2/oldKits.ts opens them, and only tests, tools and toys open that', () => {
+  const root = fileURLToPath(new URL('..', import.meta.url)), seen = new Set<string>(), hit: string[] = [];
+  const resolve = (from: string, to: string) => { const at = path.resolve(path.dirname(from), to); return [at, `${at}.ts`, `${at}.tsx`].find((q) => fs.existsSync(q) && fs.statSync(q).isFile()); };
+  const walk = (f: string) => { if (seen.has(f) || !/\.tsx?$/.test(f)) return; seen.add(f); const t = fs.readFileSync(f, 'utf8');
+    for (const m of t.matchAll(/^(?:import|export)\s(?!type\b)[^;]*?from\s+'(\.[^']+)'|^import\s+'(\.[^']+)'|\bimport\(\s*'(\.[^']+)'/gm)) { const to = resolve(f, m[1] ?? m[2] ?? m[3]); if (!to) continue;
+      if (/gen2\/(oldKits|seeds)\.ts$|gen2\/worlds\/w[678][A-Za-z]*\.ts$|rolledSample\.ts$/.test(to)) hit.push(`${path.relative(root, f)} -> ${path.relative(root, to)}`); else walk(to); } };
+  walk(path.join(root, 'main.tsx')); assert.ok(seen.size > 400, `${seen.size} files walked`); assert.deepEqual(hit, []);
+});
+
