@@ -404,6 +404,8 @@ export interface GestureEnv {
   atVine?(): boolean;
   /** he climbs one of several vines side by side: a plain push takes the next in his other hand, so there too it is told by its way (sidePush); only a quick one was, and of a child's calm pushes six in ten did nothing (ENG-W5D, 12-29) */
   onField?(): 'left' | 'right' | 'both' | null;
+  /** he hangs at the top of those vines, where a side pressed takes him out over it: no push that lifts at once (liftPush) */
+  fieldTop?(): boolean;
   /** how many steps the game has taken: what is said between two of them and taken back is never heard (liftPush) */
   steps?(): number;
   /** who owns the thumbs now (thumbs.ts), or null: while somebody does, every finger is its and nothing here is said */
@@ -1406,7 +1408,7 @@ export class TouchGestures {
    *  fell, and 32 px in two tenths never one). Which way, if this was one. One that has pushed already in this touch, climbed, or lay there first is none; one said only just now is said on, or no step of the game would hear it */
   private liftPush(f: Finger): 'left' | 'right' | null {
     if ((f.role !== 'mover' && f.role !== 'pending') || this.mover() || this.climbDir !== 0 || (this.dirAt >= f.t0 && (this.heldDir === 'none' || this.now - this.dirAt >= TUNING.pushSaidMs)) || f.jumped || f.flew || f.ducked || f.megaDone || f.flickClimb || this.now - f.t0 >= TUNING.freshMs) return null;
-    const on = this.vine() ? this.env?.onField?.() : null, dx = f.x - f.x0, way = dx > 0 ? 'right' : 'left';
+    const on = this.vine() && !this.env?.fieldTop?.() ? this.env?.onField?.() : null, dx = f.x - f.x0, way = dx > 0 ? 'right' : 'left';
     if (this.heldDir !== 'none' && this.heldDir !== way) return null;
     return on && (on === 'both' || on === way) && Math.abs(dx) >= TUNING.pushLiftPx && Math.abs(dx) >= 2 * Math.abs(f.y - f.y0) ? way : null;
   }
