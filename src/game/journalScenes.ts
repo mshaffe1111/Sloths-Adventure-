@@ -1,7 +1,7 @@
 /**
  * journalScenes — the little looping scenes on the pages of Pokey's Journal (movesJournal.ts), drawn with the game's own pieces: the
  * real Pokey (drawHeroDemo, his own animation memory), the painted World 1 kit, the creatures' sprites, the pick-ups, the glide leaf
- * and, for the boss page, Venom Fang's rig doing his sweep.
+ * and, for the boss page, Crocus Rex and his tail (the first guardian who is fought; Venom Fang is not, 1-10).
  *
  * A scene is drawn in game units: a view 300 wide and 187.5 high (the demo box is 16:10), the floor at y = 160, so Pokey is the size he
  * is in a stage relative to everything around him. The component (JournalDemo.tsx) scales it to the box.
@@ -17,7 +17,7 @@ import { drawBoaSprite } from './boaSprite.ts';
 import { drawBoa } from './predators.ts';
 import { drawGlideLeaf } from './glide.ts';
 import { drawGlideSprite } from './leafSprites.ts';
-import { venomRig } from './venomRig.ts';
+import { crocSprite } from './crocSprite.ts';
 import { newBrain } from './bossAI.ts';
 import { FONT_UI } from './fonts.ts';
 import { withHurtFlash, withWash } from './hurtFlash.ts';
@@ -218,44 +218,34 @@ export function drawScene(ctx: CanvasRenderingContext2D, id: DemoId, t: number, 
     }
     case 'boss': {
       ground(ctx);
-      // Venom Fang's real sweep, at half size: rear back, sweep the floor, dazed; Pokey waits on the stump, then drops down and punches
-      const K = 0.42;
-      const st = t < 1.2 ? 'tell' : t < 1.95 ? 'act' : t < 4.2 ? 'rec' : 'idle';
-      const bt = st === 'tell' ? t : st === 'act' ? t - 1.2 : st === 'rec' ? t - 1.95 : t - 4.2;
-      const brain = { ...newBrain(), state: st, move: 'sweep', t: bt, d: { reach: 92 / K } } as BossEntity['ai'];
+      // Crocus Rex's real tail, at a third of his size: wound up, it sweeps the floor; Pokey hops it, and while the jaws hang open he hits
+      const K = 0.36;
+      const st = t < 1 ? 'tell' : t < 1.4 ? 'act' : t < 4.2 ? 'rec' : 'idle';
+      const bt = st === 'tell' ? t * 0.7 : st === 'act' ? t - 1 : st === 'rec' ? t - 1.4 : t - 4.2;
+      const brain = { ...newBrain(), state: st, move: 'tailWhip', t: bt } as BossEntity['ai'];
       const hitAt = [2.55, 3.15];
       const flash = hitAt.some((h) => t > h + 0.1 && t < h + 0.26) ? 0.15 : 0;
-      const b = { id: 1, type: 'boss', x: 330 / K, y: 0, width: 250, height: 150, facing: -1, phase: 1, hitFlashTimer: flash, ai: brain } as unknown as BossEntity;
-      drawKitPiece(ctx, 'stump', 6, FLOOR - 46, 52, 52);
+      const b = { id: 1, type: 'boss', x: 210 / K, y: 0, width: 250, height: 150, facing: -1, phase: 1, hitFlashTimer: flash, ai: brain } as unknown as BossEntity;
       ctx.save();
       ctx.scale(K, K);
-      venomRig.draw(ctx, b, {} as never, now, FLOOR / K);
+      crocSprite.draw(ctx, b, {} as never, now, FLOOR / K);
       ctx.restore();
       let over: Partial<PlayerState> = { facing: 1 };
-      let x = 32;
-      let y = FLOOR - 44;
-      if (t < 0.45) {
-        y = FLOOR;
-        x = lerp(90, 72, t / 0.45);
-        over = { facing: -1 };
-      } else if (t < 0.85) {
-        const s = (t - 0.45) / 0.4;
-        x = lerp(72, 32, s);
-        y = lerp(FLOOR, FLOOR - 44, s) - arc(s, 30);
-        over = { grounded: false, vy: s < 0.5 ? -400 : 400, facing: -1 };
-      } else if (t > 2.0 && t < 2.35) {
-        const s = (t - 2.0) / 0.35;
-        x = lerp(32, 66, s);
-        y = lerp(FLOOR - 44, FLOOR, s) - arc(s, 16);
-        over = { grounded: false, vy: s < 0.4 ? -300 : 400, facing: 1 };
+      let x = 40;
+      let y = FLOOR;
+      if (t > 0.9 && t < 1.55) {
+        const s = (t - 0.9) / 0.65;
+        y = FLOOR - arc(s, 46);
+        over = { grounded: false, vy: s < 0.5 ? -400 : 400, facing: 1 };
+      } else if (t > 1.9 && t < 2.35) {
+        x = lerp(40, 66, (t - 1.9) / 0.45);
+        over = { ...run(t, 9), vx: 150, facing: 1 };
       } else if (t >= 2.35 && t < 4.2) {
         x = 66;
-        y = FLOOR;
         over = { facing: 1, ...swingAt(t, hitAt[0], 'hook', 0.36), ...swingAt(t, hitAt[1], 'kick', 0.36) };
       } else if (t >= 4.2) {
-        x = lerp(66, 90, clamp01((t - 4.2) / 0.6));
-        y = FLOOR;
-        over = { ...run(t, 5), vx: 80, facing: 1 };
+        x = lerp(66, 40, clamp01((t - 4.2) / 0.6));
+        over = { ...run(t, 5), vx: -80, facing: -1 };
       }
       hitAt.forEach((h) => bang(ctx, 92, FLOOR - 16, (t - h - 0.1) / 0.3));
       pokey(ctx, now, x, y, over);

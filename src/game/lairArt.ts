@@ -10,8 +10,6 @@
  *   front  screen space, last (vignette and the cave ceiling)
  */
 
-import { drawVenomBack, drawVenomFront, drawVenomWorld } from './lairVenom.ts';
-import { drawVenomObjects } from './lairVenomObjects.ts';
 import { drawQueenBack, drawQueenFront, drawQueenWorld } from './lairQueen.ts';
 import { drawQueenObjects } from './lairQueenObjects.ts';
 import { drawReaverBack, drawReaverFront, drawReaverWorld } from './lairReaver.ts';
@@ -20,22 +18,19 @@ import { drawWarcampBack, drawWarcampFront, drawWarcampWorld } from './lairWarca
 import { drawWarcampObjects } from './lairWarcampObjects.ts';
 import type { Platform, TreeStructure, Vine } from './types.ts';
 
-export type LairKind = 'venom' | 'queen' | 'reaver' | 'warcamp';
+export type LairKind = 'queen' | 'reaver' | 'warcamp';
 
 /**
  * A lair that owns its scene paints the entire backdrop itself (no world parallax underneath) and draws the trees, vines and ledges
  * in its own style (drawLairObjects), so nothing in the room looks like the stage before it. Every one of them owns its scene.
  */
 export function lairOwnsScene(kind: LairKind): boolean {
-  return kind === 'venom' || kind === 'queen' || kind === 'reaver' || kind === 'warcamp';
+  return kind === 'queen' || kind === 'reaver' || kind === 'warcamp';
 }
 
 /** the trees, vines and ledges of a lair that owns its scene, in its own style */
 export function drawLairObjects(ctx: CanvasRenderingContext2D, kind: LairKind, platforms: Platform[], vines: Vine[], trees: TreeStructure[], cam: { x: number; y: number; viewportWidth: number; viewportHeight: number }, time: number) {
-  if (kind === 'venom') drawVenomObjects(ctx, platforms, vines, trees, cam, time);
-  
-  
-  else if (kind === 'queen') drawQueenObjects(ctx, platforms, vines, trees, cam, time);
+  if (kind === 'queen') drawQueenObjects(ctx, platforms, vines, trees, cam, time);
   else if (kind === 'reaver') drawReaverObjects(ctx, platforms, vines, trees, cam, time);
   else if (kind === 'warcamp') drawWarcampObjects(ctx, platforms, vines, trees, cam, time);
 }
@@ -60,7 +55,7 @@ export function drawLairBack(ctx: CanvasRenderingContext2D, kind: LairKind, v: L
   if (kind === 'queen') return drawQueenBack(ctx, v, a, time, bossX, phase);
   if (kind === 'reaver') return drawReaverBack(ctx, v, a, time, bossX, phase);
   if (kind === 'warcamp') return drawWarcampBack(ctx, v, a, time, bossX, phase);
-  if (kind === 'venom') return drawVenomBack(ctx, v, a, time, bossX);
+  
   
 }
 
@@ -70,7 +65,7 @@ export function drawLairWorld(ctx: CanvasRenderingContext2D, kind: LairKind, a: 
   if (kind === 'queen') return drawQueenWorld(ctx, a, view, time);
   if (kind === 'reaver') return drawReaverWorld(ctx, a, view, time);
   if (kind === 'warcamp') return drawWarcampWorld(ctx, a, view, time);
-  if (kind === 'venom') return drawVenomWorld(ctx, a, view, time);
+  
   
 }
 
@@ -80,6 +75,6 @@ export function drawLairFront(ctx: CanvasRenderingContext2D, kind: LairKind, v: 
   if (kind === 'queen') return drawQueenFront(ctx, v, time);
   if (kind === 'reaver') return drawReaverFront(ctx, v, time);
   if (kind === 'warcamp') return drawWarcampFront(ctx, v, time);
-  if (kind === 'venom') return drawVenomFront(ctx, v, time);
+  
   
 }

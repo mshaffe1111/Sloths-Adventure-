@@ -15,19 +15,6 @@ import { GameEngine } from './engine.ts';
 import { InputEngine, pressKeep } from './inputEngine.ts';
 import { levelConfig } from './saveEngineHarness.ts';
 
-test("(a) a guardian fight begun on Easy keeps Easy's longer openings when the menu is switched to Normal", () => {
-  // (the closing flicker of the weak point went with the two fights that had it, 2-10 and 3-10; what holds in the guardians' own levels: guardianKeepsSetting.test.ts)
-  setDifficulty('easy');
-  try {
-    const e = new RealPlay('1-10', 1).e;
-    switchDifficulty('normal');
-    assert.ok((e.bossDef as BossDef)?.openCue, '1-10: openings that are longer on Easy');
-    assert.equal(e.openMul, EASY_OPEN_MUL, 'the run keeps the Easy openings after the switch');
-  } finally {
-    setDifficulty('normal');
-  }
-});
-
 test("(b) the jump buffer is the run's, set by the engine as it builds the stage", () => {
   const cbs = { onProgressUpdate() {}, onVictory() {}, onDefeat() {} };
   setDifficulty('easy');

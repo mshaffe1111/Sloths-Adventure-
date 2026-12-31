@@ -275,6 +275,8 @@ export interface GuardianCast {
   readonly fists?: true;
   /** (DIRECT-64) THE COUNTRY GOES BY while he is carried: so far till now (px of the world); the painted backdrop drifts by it, slowly behind, faster near. It stands while he does. Unset: never */
   drifts?(g: Guardian): number;
+  /** (ENG-W6LIGHTS) Dot is out in the picture now, drawn by the cast: no second one hovers by him (StagePiece.dotOut) */
+  dotOut?(g: Guardian): boolean;
   /** he is drawn by it now, and not as ever */
   hero?(c: CanvasRenderingContext2D, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): boolean;
   /** THE HAND'S: what somebody does who knows the round, this moment (guardianPlay.ts makes a person of it) */

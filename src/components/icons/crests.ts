@@ -13,7 +13,7 @@ import { CAT_SMALL, CAT_SMALL_URL } from '../../game/catSmall.ts';
 import { QUEEN_ATLAS_SIZE, QUEEN_FRAMES } from '../../game/queenAtlasData.ts';
 import { REAVER_ATLAS_SIZE, REAVER_FRAMES } from '../../game/reaverAtlasData.ts';
 import { EAGLE_SMALL, EAGLE_SMALL_URL } from '../../game/whosHigherSmall.ts';
-import { VENOM_ATLAS_SIZE, VENOM_FRAMES } from '../../game/venomAtlasData.ts';
+import { VENOM_SMALL, VENOM_SMALL_SIZE } from '../../game/venomSmallSheet.ts';
 import { MEECA_ATLAS_SIZE, MEECA_FRAMES } from '../../game/meecaStandardData.ts';
 import { BIRD_ATLAS_SIZE, BIRD_FRAMES } from '../../game/birdAtlasData.ts';
 
@@ -40,7 +40,7 @@ export interface CrestSpec {
 export type CrestKey = number | 'thornbark' | 'meeca' | 'dot';
 
 const u = {
-  venom: new URL('../../assets/enemies/venom-atlas.webp', import.meta.url).href,
+  venom: new URL('../../assets/enemies/venom-small.webp', import.meta.url).href,
   croc: CROCUS_SMALL_URL,
   prowler: CAT_SMALL_URL,
   sovereign: EAGLE_SMALL_URL,
@@ -70,7 +70,7 @@ const spec = (name: string, url: string, atlas: { w: number; h: number }, frames
 /** (7: his great face as he looks at Pokey, laid together by golemStone.ts out of ART-W6's carving and kept small; DIRECT-65; 8: her shadow before the moon, for nobody has seen her face before 8-10: monarchSmall.ts; DIRECT-62)
  *  worlds 1 to 10 in order, then the secret guardian. Windows were framed by eye on the painted frames (see the crest sheet in the UI report). */
 export const CRESTS: Record<string, CrestSpec> = {
-  '1': spec(GUARDIANS[0], u.venom, VENOM_ATLAS_SIZE, VENOM_FRAMES, 'idle', 0.5, 0.5, 124),
+  '1': spec(GUARDIANS[0], u.venom, VENOM_SMALL_SIZE, VENOM_SMALL, 'calm', 0.64, 0.19, 172),
   '2': spec(GUARDIANS[1], u.croc, CROCUS_SMALL, { face: CROCUS_SMALL.face }, 'face', 0.47, 0.5, 196),
   '3': spec(GUARDIANS[2], u.prowler, CAT_SMALL, { face: CAT_SMALL.face }, 'face', 0.62, 0.5, 236),
   '4': spec(GUARDIANS[3], u.sovereign, EAGLE_SMALL, { face: EAGLE_SMALL.face }, 'face', 0.52, 0.52, 216),
