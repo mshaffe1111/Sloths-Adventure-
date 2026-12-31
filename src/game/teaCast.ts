@@ -84,7 +84,7 @@ export class Pours implements GuardRound {
     else if (c.k === 'comes') {
       if (c.asks) { const u = Math.min(1, c.t / CHAIR.runs); c.x = c.from + (h.x - c.way * CHAIR.near - c.from) * u * (2 - u); if (!h.grounded || !this.waits(h)) { c.k = 'goes'; c.t = 0; } else if (c.t >= ASKS.has) { c.k = 'has'; c.t = 0; c.x = c.at = h.x; this.touched = false; tell.cue('there'); } }
       else if (!due(0)) { c.k = 'goes'; c.t = 0; } else { const u = Math.min(1, c.t / CHAIR.runs), to = h.x - c.way * CHAIR.near; c.x = c.from + (to - c.from) * u * (2 - u); if (due(1)) { c.k = 'has'; c.t = 0; c.x = h.x; this.touched = false; this.sat++; tell.cue('there'); } }
-    } else if (c.k === 'has') { if (c.asks) c.x = Math.max(TEA.left + 20, Math.min(TEA.right - 20, c.at! - c.way * Math.min(ASKS.far, ASKS.draws * c.t))); if (this.sat > 1 && !c.asks && Math.floor(c.t / CHAIR.calls) > Math.floor((c.t - dt) / CHAIR.calls)) tell.cue('comfy'); if (this.touched || ((this.sat === 1 || c.asks) && c.t >= CHAIR.lets)) { const he = this.touched; c.k = 'goes'; c.t = 0; this.lets = true; this.still = this.camps = 0; if (he) tell.cue('soon'); /* (not when it let him go) */ } }
+    } else if (c.k === 'has') { if (c.asks) c.x = Math.max(TEA.left + 20, Math.min(TEA.right - 20, c.at! - c.way * Math.min(ASKS.far, ASKS.draws * c.t))); if (this.sat > 1 && !c.asks && Math.floor(c.t / CHAIR.calls) > Math.floor((c.t - dt) / CHAIR.calls)) tell.cue('comfy'); if (this.touched || ((this.sat === 1 || c.asks) && c.t >= CHAIR.lets)) { const he = this.touched; c.k = 'goes'; c.t = 0; this.lets = true; this.still = this.camps = 0; if (he) tell.cue('soon', true); /* (not when it let him go) */ } }
     else if (c.t > CHAIR.goes) this.chair = null;
     this.touched = false;
   }
