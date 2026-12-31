@@ -72,6 +72,8 @@ export function loadPokey(): boolean { if (!im5 && typeof Image !== 'undefined')
 export function pokey(c: C2, name: 'cheer_c' | 'look_a' | 'look_down' | 'talk_a', x: number, y: number): boolean { if (!loadPokey() || !im5) return false; const f = STORY_FRAMES[name]; c.drawImage(im5, f.x, f.y, f.w, f.h, x - f.ax * HK, y - f.ay * HK, f.w * HK, f.h * HK); return true; }
 /** the ground of World 9 over a block of the toy's gray, and its edge */
 export const GROUND_SHEET = new URL('../assets/ground/w9.webp', import.meta.url).href; let im3: HTMLImageElement | null = null, there3 = false;
+/** World 9's edge of pale ash alone, along the top of what stands from x0 to x1 */
+export function rim(c: C2, x0: number, x1: number, y: number): void { const q = loadRoom() ? bits.get('rim') : undefined; if (!q || x1 - x0 < 1) return; c.save(); c.beginPath(); c.rect(x0, y - 4, x1 - x0, 26); c.clip(); for (let x = Math.floor(x0 / 160) * 160; x < x1; x += 160) c.drawImage(q, x, y - 1.5, 160.4, 20); c.restore(); }
 export function rock(c: C2, x0: number, y0: number, x1: number, y1: number, edge: 'top' | null = 'top'): boolean {
   if (!im3 && typeof Image !== 'undefined') { const g = (im3 = new Image()); trackAtlas(g, GROUND_SHEET, () => { there3 = g.naturalWidth > 100; }, () => { im3 = null; }, () => { im3 = null; there3 = false; }); } if (!there3 || !im3) return false;
   const W = 683; c.save(); c.beginPath(); c.rect(x0, y0, x1 - x0, y1 - y0); c.clip(); for (let x = Math.floor(x0 / W) * W; x < x1; x += W) for (let y = y0; y < y1; y += W) /* (from the floor down: the sheet's own seam lies out of sight) */ c.drawImage(im3, 0, 0, 2048, 2048, x, y, W + 0.7, W + 0.7);
