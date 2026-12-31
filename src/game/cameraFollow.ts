@@ -424,6 +424,8 @@ export interface Box {
   /** this far under the screen's top, css px (FocusBox.band) */
   band?: number;
   still?: true | 'both';
+  /** (with 'both') no flight moves it (FocusBox.holds) */
+  holds?: true;
   /** the view may open this wide for it (stagePiece.types.ts FocusBox.wide) */
   wide?: number;
   /** how fast it opens and closes for it (FocusBox.rate) */
@@ -432,6 +434,8 @@ export interface Box {
   step?: number;
   /** he may go down to the picture's very foot in it (FocusBox.low) */
   low?: true;
+  /** sideways it may come nearer for it, too (FocusBox.near; ENG-W6HERD) */
+  near?: true;
 }
 
 /** what to show of a landing at (x, y): the first of the ledge past it, and the space over it he comes down through. (Upright the

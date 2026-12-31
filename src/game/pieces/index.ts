@@ -133,6 +133,7 @@ import { MOTH_QUIET_PIECE } from './mothQuietPiece.ts'; // [ENG-W5F]
 import { HALL_PIECE } from './hallPiece.ts';
 import { DREAM_PIECE } from './dreamPiece.ts';
 import { MONARCH_PIECE } from './monarchNights.ts'; // (DIRECT-65)
+import { GUARDIAN_PIECE } from './guardianPiece.ts'; // (ENG-W6HERD)
 import { AFAR_PIECE } from './afarPiece.ts'; // (DIRECT-64)
 import { PICTURE_PIECE } from './picturePiece.ts';
 import { TAP_COAL_PIECE } from './tapCoalPiece.ts'; // (ENG-W9FIRE)
@@ -153,6 +154,7 @@ PIECE_KINDS.push(STROKE_PIECE); // (ENG-W6STROKE)
 PIECE_KINDS.push(HULL_PIECE, BOARDS_PIECE, TROUGH_PIECE, LOOK_ALONG_PIECE, TURN_PIECE, TANK_PIECE, TIDE_PIECE); // [ENG-W6TIDE] (after the open water, which the tide moves)
 PIECE_KINDS.push(FOOTPRINTS_PIECE, MUD_PIECE, DOT_PLACE_PIECE, JACKFRUIT_PIECE, BELL_PIECE); // (ENG-W6MUD: Dot after what he digs and what is a danger this step)
 PIECE_KINDS.unshift(GRAY_PIECE, AFAR_PIECE); // (a gray toy's backdrop lies under every other piece: ENG-W7FACE)
+PIECE_KINDS.push(GUARDIAN_PIECE); // (ENG-W6HERD)
 PIECE_KINDS.push(HALL_PIECE); // (DIRECT-59: 7-9's halls, over the gray)
 PIECE_KINDS.push(BENT_TREE_PIECE); // (ENG-STEPFOOT)
 PIECE_KINDS.push(SUN_PIECE, DREAM_PIECE, MONARCH_PIECE); // (8-1; 8-2; 8-10's toy)
