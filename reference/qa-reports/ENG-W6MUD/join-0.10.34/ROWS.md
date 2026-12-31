@@ -1,6 +1,8 @@
 # 0.10.34: the rows (joiner: ENG-W6MUD)
 
-From the lead's list of Thu 12-31, 5:18 PM ET. The list closes at 8:00 PM; the joined tree by 9:00 PM. **Base: REL-52's final head of 0.10.33** (about 6:00 PM); until it comes the rows are tried on 89d4e7a246.
+From the lead's list of Thu 12-31, 5:18 PM ET. The list closes at 8:00 PM; the joined tree by 9:00 PM. **Base: REL-52's final head of 0.10.33, b835634e8c89f193b847a1f38ccfa2766ab7cad6.**
+
+**The join now: 11f3812def4a69438ce0d294e2c8b64e3f9d7661** (rows 1 to 4, 6 to 9 and 12 on that base; line for line what was tried on 89d4e7a246, and row 7). One more clash on the way: the list of test times, REL-52's numbers with ENG-W5T's two new lines.
 
 | # | Who | Hash | What | State |
 |---|---|---|---|---|
@@ -10,14 +12,15 @@ From the lead's list of Thu 12-31, 5:18 PM ET. The list closes at 8:00 PM; the j
 | 4 | ENG-W5H | bf5f992778e3cf62528a883a7c604af9fd89b919 | the guardians' jumps, seven cures in ONE head, with ENG-W5F's 3f1357c3c5 | tried, no clash; its tests run on the join now; gen2 comes with the whole list |
 | 5 | ENG-W6LEAF | comes about 6:15 | the old builders of Worlds 1, 3 and 4 out | then node tools/joinlists.mjs |
 | 6 | ENG-W5T | 6af1f723eb2affe8e8f7b14b935959c4af6404cf and fa8730d75ca92f30803f603aa2b92741a30f8500, not the branch | the two old red test files made true and into CI; CI's left-out list is empty | tried; one clash in knowncheck.mjs, both new lists kept (ENG-W5H's and theirs) |
-| 7 | ENG-W6MUD | | reference/ out of the search for style names | measured, see below; laid on REL-52's head, beside their line |
-| 8 | ART-W6 | a447abba45c65e8bef1e4c2252a57cda526e7751 | the white paper off the General's 40 poses, his medal, the little eagles, the jaguar, the lava lizard | tried, no clash; six pictures; asks for the paint check and 10-10's draw check |
+| 7 | ENG-W6MUD | 11f3812def4a69438ce0d294e2c8b64e3f9d7661 | reference/ out of the search for style names | IN, beside REL-52's line, with a test beside theirs; measured, see below |
+| 8 | ART-W6 | a447abba45c65e8bef1e4c2252a57cda526e7751 | the white paper off the General's 40 poses, his medal, the little eagles, the jaguar, the lava lizard | tried, no clash; six pictures; 10-10's draw check PASS both ways up; 106 test files that read the pictures: none red but the two row 6 cures; asks for the paint check |
 | 9 | ART-W6 | c6accbd0e0af4ddaee916a6f455e51e404cfbd7e | the little eagles' heads whole, a second commit on row 8 | tried, no clash; one picture |
 | 12 | ART-W6 | eb69c5c7f66ac4bbb404ba2363847115dfd6b6bc | the butler of 5-6 and 5-9, a third commit; ART-W6 is closed with it | tried, no clash; one picture |
 | 10 | ENG-W5T | comes about 7:30 | 5-3's biscuit with a bite and a crack; the meter that says "not read" | |
 | 11 | ENG-W6A | comes about 7:30 | the first frame's cut | |
 | last | ENG-W6BASKET, with ENG-W5H's jumps for it | 362c5ca3c770168ec3f52177c575b06fe99dd589 (ENG-W5H), nothing older | 6-10 | ONLY on Matt's yes; laid LAST, by itself; its own list: recordfiles --only 6-10 |
 
+## Tried before the base was here
 Tried head of 1, 2, 3 on 89d4e7a246: 02702f63359701ec50900cb53173554fc49f7003 (types clean; its 236 touched test files run to the end, none red).
 Tried head of 1, 2, 3, 4 and 8 on 89d4e7a246: 39d1ff5b9f26dab01fbcc690b208864aceb5abdd (its tests run now).
 With row 6 on top: 9e343d999625cbaebdd4d23d3a13aae5471128bc; with rows 9 and 12: 574882ca51c082c6563a5e85e66616806b14bcda; with row 1's second commit: 9b305919d70c5fcd7e8f6f4d3b15790a4ff89919.
