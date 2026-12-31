@@ -26,5 +26,8 @@ Read the clock with `date` (New York time). Say CHECKED or NOT CHECKED for every
 11. **Sent is not heard** (9-9, 12-30). A hint sent as a tip is dropped on Normal, though a test sees it go out. Prove every hint on the screen of the real game, on Normal.
 12. **No hidden help** (9-5, 12-30). A time that changes with each loss reads as chance. The same thing always holds the same time, warns 1.0 s before, and help is something he can see.
 13. **The real game, not only the toy page** (9-7, 12-30: the page alone drew the words that teach the pull).
+14. **Two thumbs in a script** (5-6, 12-30). Playwright's `touchEnd` names the fingers that LEAVE. A hand that gives it the ones that stay lifts the wrong thumb,
+   and the second hop never comes: two levels were judged on it. Listen once to the touches the page receives before you trust a hand of your own.
+15. **Readable, not sent** (1-10, 12-30). Each line of Dot's stands whole on the screen for 2.5 s, unless he has done what it asks. Measure it on the page.
 
 **To the lead:** the hash, what is CHECKED, what is open, your time for the next step. Short. A hash is "for playing" only when its own tests are green.
