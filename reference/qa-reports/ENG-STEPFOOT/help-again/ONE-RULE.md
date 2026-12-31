@@ -35,3 +35,13 @@ One test asks for something else now, by the ruling: directLevel84 wanted who st
 
 CHECKED: 740 neighbour files, 7443 tests: 737 green at once; the three red ones were 9-9's gates and 8-4's (both above) and one that reads a story file my slim worktree had not got. All three green on the final code, and with them the 52 files the last edits touch (688 tests). tsc, build, chunkcheck, artcheck, knowncheck, generality.
 NOT RUN: thirteen long files among the neighbours (behindHimPlay, easyMode, fallEnds, dark, darkBots, darkBotsLip, w3Noise, handMadePace, heldBots, levels, w1Overhang, w5RealReachEasy, zones), the ten waitedForW files, the full list, a phone. The films are from before the last edits (the pace, the thumb): nothing on the screen changed after them.
+
+## The second commit (the lead, 12-31, 4:37 PM)
+
+- A repeat is up as long as its words need, 2.5 s at the least and 6 at the most, and goes by itself; then she is away till the 20 s are round.
+- 9-5 says it in two ways by turns: "Flick up and across. He hops up!" / "One flick, one step. Up and across!"
+- 9-7: from its second time on the card goes by itself, for who throws and misses too.
+- Seen on the first film: 9-7's second card still said "Tap here when you've read it. I'll wait!" and left four seconds later. A card that goes by itself does not say so any more; the hint comes on the next card that does wait.
+
+Filmed on the running game, first visit: 9-5 upright (up at 21, 41, 61, 81 s, each for 4 to 5 s, the two ways by turns) and 9-7 sideways (21, 41, 61 s, 3.5 to 4.5 s each), looked at.
+CHECKED: clipcheck PASS (30 known) on the FIRST commit's build; for the second: the 65 files that read Dot's lines (845 tests), the 68 that use her queue, the walls or the trees (782), tsc, build. NOT RUN on the second: clipcheck, the other neighbours.
