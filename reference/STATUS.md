@@ -25,6 +25,13 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**3:11 PM, Thu 12-31, lane look.** Matt has not answered yet: push for 0.10.32; the otter (new noon pictures sent 2:49 and 2:54 PM).
+- **0.10.33, the join:** d851b6fcb0 (with ENG-W6LIGHTS e3bf611e5c). To come: ENG-STEPFOOT part B, ENG-W6A, lists, frozen about 4:30.
+- **0.10.34, ready pieces (pictures looked at by me):** 4-10 ENG-W5G 0750351fce; 9-10 ENG-W5F ed08452c67 (the last two blows by 4:30; ruling: a
+  tap at the third white coal lifts the pot, blind thumb still never wins); 6-10 ENG-W6BASKET 46d4347592 on Matt's yes (sky w6noon, no
+  neighbour shares it; the fruit is served on his plate; full suite running, about 6 PM); ENG-W5D 397c3ccdbb; ENG-W5H's jump test 20604849e0
+  with 5-10, 2-10, S-1, 1-10 to come by 5:00; ENG-W6LEAF's old builders.
+
 **2:35 PM, Thu 12-31, lane look.** Matt has not answered yet. Told at 2:31, before his word: "all seven clean on film" was too strong;
 ENG-W5H's jump test (20604849e0) finds things that pop in one picture in six of the seven (list: guardians-film/jumps/README.md on
 t-eng-w5h). 0.10.32 stays as it is; I advised to ship it.
