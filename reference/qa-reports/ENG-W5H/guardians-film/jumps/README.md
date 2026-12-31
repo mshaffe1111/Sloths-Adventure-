@@ -1,4 +1,18 @@
-# What the jump test finds in the seven that go out (ENG-W5H, Thu 12-31, 2:25 PM ET). Nothing is cured
+# CURED (Thu 12-31, 4:05 PM ET), for the release after 0.10.32
+The seven are off the list; on it stand only 6-10's two lines, which ENG-W6BASKET has cured in 53ac237f5b (reported by them, not looked at by me). Pictures of the real game: `cured/`.
+
+| Guardian | Hash | What one sees now |
+|---|---|---|
+| 5-10 | 5bfc9d9ade | her arm comes from among her legs in 0.2 s with the pot, and goes back there; at the end she takes the pot off the table, pours, puts it back; who is given the last round early walks to his chair as it comes down |
+| 2-10 | 382cbf0403 | the bough has two ends and goes by with the liana; the lily pads come with the river; a fish comes out of the bank's shade; the crown is lifted on to Pokey's head in 0.3 s |
+| S-1 | 975414d464 | a given hole opens in height too, the heap by the roots grows, its thorns stand up one after the other |
+| 1-10 | 8bdb307f9b | the near half of his ring hangs there before Pokey arrives |
+| 4-10 | 0750351fce (ENG-W5G) | wind and shadow die away, the chimes come up out of the floor, she turns with a stroke. Filmed by me both ways up: clean |
+| 9-10 | ed08452c67 (ENG-W5F) | the floor cracks and sinks, and closes the same way. Filmed by me both ways up: clean. Still there, asked of nobody: in round one given his head goes from full face to side face in one picture |
+
+All of them together, tried by me: d739edc3b3 on 371e64e0cf, the jump test 12 of 12.
+
+# As it was found (Thu 12-31, 2:25 PM ET, on 98ec656143)
 
 `src/game/guardianJumps.test.ts` on 98ec656143 (hash 20604849e0). Every round left alone, given and won, upright and sideways. The stills here are two pictures of the real game, one thirtieth of a second apart, on Easy.
 
