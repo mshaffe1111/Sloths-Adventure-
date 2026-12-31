@@ -115,6 +115,8 @@ export interface GuideFeed {
   warn?: true;
   /** `who`'s line is one the stage's data lays at a place (engine.ts GuideOpts `laid`, StageHint.story): it is seen, GuideLine.laid */
   laid?: true;
+  /** (ENG-W5F) how long it may wait its turn (engine.ts GuideOpts `waitMs`), GuideLine.waitMs */
+  waitMs?: number;
   /** where the thing the line is about stands (engine.ts GuideOpts `pastX`): once it is behind him the tip is old news, GuideLine.pastX */
   pastX?: number;
   /** Dot's help when he is lost (engine.ts GuideOpts `lost`; lostWatch.ts): its key, and where she flies at rung 2 */
@@ -135,7 +137,7 @@ export interface GuideFeed {
   room?: number;
   /** he is through this room's door (engine.ts GuideOpts `leaves`): GuideQueue.leaveRoom */
   leaves?: number;
-  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: SayWho; warn?: true; laid?: true; pastX?: number; lost?: LostLine; about?: readonly string[]; closes?: string; thing?: string; gustLane?: number; moment?: LineMoment; place?: LessonPlace; room?: number; leaves?: number }>;
+  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: SayWho; warn?: true; laid?: true; pastX?: number; lost?: LostLine; about?: readonly string[]; closes?: string; thing?: string; gustLane?: number; moment?: LineMoment; place?: LessonPlace; room?: number; leaves?: number; waitMs?: number }>;
 }
 /** a first-time lesson from the engine (App.tsx onLesson), numbered so each is said once, as the engine's lines are */
 export interface LessonFeed {
@@ -473,7 +475,7 @@ export class GuideRun {
    * A line from the engine, in its old words: what it is comes from those words (a warning, the locked exit, a tip and the move that
    * closes it), and what is said is Matt's approved line for it (dotLines.ts). A cut line is not said.
    */
-  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: SayWho, warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine, about?: readonly string[], closes?: string, thing?: string, gustLane?: number, moment?: LineMoment, place?: LessonPlace, room?: number): void {
+  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: SayWho, warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine, about?: readonly string[], closes?: string, thing?: string, gustLane?: number, moment?: LineMoment, place?: LessonPlace, room?: number, waitMs?: number): void {
     // (a level that says only its own words: engine.ts guide holds the rest back, and so does this, whoever sends it: ENG-W6MUD, ownWords.ts)
     if (this.view.ownWords && text !== LIFT_LINE && !(teach || lock || who || warn || laid || lost || closes)) return;
     // (put back, and he holds his old push for nothing: liftAgain.ts. On every setting)
@@ -486,7 +488,7 @@ export class GuideRun {
       return;
     }
     const v = this.view;
-    const l0 = engineGuideLine(text, this.stageId, { boss: v.boss, flight: v.flight, dot: this.dot, ms, teach, lock, who, warn, laid, pastX, lost, thing, gustLane });
+    const l0 = engineGuideLine(text, this.stageId, { boss: v.boss, flight: v.flight, dot: this.dot, ms, teach, lock, who, warn, laid, waitMs, pastX, lost, thing, gustLane });
     // (a want calmed: its lines are done, and its calmed line is said at once if her settings say it, GuideQueue.closeAbout)
     if (closes) {
       this.dotSay.storyOn = this.storyOn;
@@ -735,7 +737,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       else if (!g.text && g.closes) run.queue.closeAbout(g.closes, null, run.clock);
       // (in a boss fight every line of hers belongs to an attack: its end takes it down)
       else if (!g.text) run.queue.clear((l) => l.source === 'engine' && (l.kind === 'danger' || run.view.boss), run.clock);
-      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid, g.pastX, g.lost, g.about, g.closes, g.thing, g.gustLane, g.moment, g.place, g.room);
+      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid, g.pastX, g.lost, g.about, g.closes, g.thing, g.gustLane, g.moment, g.place, g.room, g.waitMs);
     }
     run.lastGuide = guide.n;
   }, [guide?.n]); // eslint-disable-line react-hooks/exhaustive-deps

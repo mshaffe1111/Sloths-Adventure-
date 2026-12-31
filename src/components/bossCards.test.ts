@@ -10,9 +10,9 @@ import { THORNBARK_LEVEL as THORNBARK } from '../game/secret.ts';
 const words = (s: string) => s.trim().split(/\s+/).length;
 
 test('UI-16: every guardian card checks dotPresent: Dot speaks where she is with Pokey, Pokey himself where she is away', () => {
-  // (a guardian who says nothing first has no card: his level opens on him, 7-10)
+  // (a guardian who says nothing first has no card: his level opens on him, 7-10 and 9-10)
   const lairs = generateAllLevels().filter((l) => l.objectiveType === 'boss_lair' && bossSpeaksFirst(l));
-  assert.equal(lairs.length, 9);
+  assert.equal(lairs.length, 8);
   for (const l of [...lairs, THORNBARK]) {
     const s = bossSpeaker(l);
     const here = dotPresent(l.worldIndex, l.miniIndex);
@@ -34,3 +34,4 @@ test('World 7 has no card and no line for one: nobody is told to jump a hammer',
   assert.equal(bossSpeaksFirst(w7), false);
   assert.equal(BOSS_POKEY_LINE[7] ?? BOSS_DOT_LINE[7], undefined);
 });
+test('nor has World 9 (ENG-W5F): its level opens on "There is nobody here."', () => { assert.equal(bossSpeaksFirst(generateAllLevels().find((l) => l.worldIndex === 9 && l.objectiveType === 'boss_lair')!), false); assert.equal(BOSS_POKEY_LINE[9] ?? BOSS_DOT_LINE[9], undefined); });

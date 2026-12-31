@@ -177,22 +177,18 @@ export const BOSS_STORIES: Record<number, BossStory> = {
     scene: { title: 'How the Dream Ends', hint: 'Meet the guardian of World 8.' },
     tip: 'Three nights, three pages. She only wants to stay awake.',
   },
+  // (9-10: nobody beats him. He hides behind all he owns, and his first line there is "There is nobody here.": so nobody talks before it, and what he used to say here he says in the level itself (direct/level910.ts).
+  //  After it he has his cup, and asks. The words are the game's own; ENG-W5F, 12-30)
   9: {
-    intro: [
-      { speaker: 'Magma Drake', text: 'You came. Eight of them said you would, and I did not tidy. I am to burn you. There is a speech that goes with it. I have lost my place.', boss: 'calm' },
-      { speaker: 'Pokey', text: 'It starts with "I am to burn you." You did that part.', sting: 'laugh' },
-      { speaker: 'Magma Drake', text: 'Don\'t be... What is that? On your wrist. It glows. Is it for me?', boss: 'calm' },
-      { speaker: 'Pokey', text: 'No.' },
-      { speaker: 'Magma Drake', text: 'No. Of course not. Then we will see what it can do.' },
-    ],
+    intro: [],
     defeat: [
-      { speaker: 'Magma Drake', text: 'My fire. A hundred years I kept that going, and the first visitor puts it out.' },
-      { speaker: 'Pokey', text: 'You sound terrible. Have some water. Actually, don\'t.' },
       { speaker: 'Magma Drake', text: 'Will you come back? After. Bring tea. Two cups.', boss: 'calm', cue: 'tender', intensity: 0.4 },
       { speaker: 'Pokey', text: 'Maybe. If you tidy.', sting: 'laugh' },
       { speaker: 'Magma Drake', text: 'Go. Now. Before I say something nice.', boss: 'calm' },
     ],
-    tip: 'The Drake breathes fire along the ground. Jump the flame, then punch when he rears back.',
+    won: '',
+    scene: { title: 'For Visitors', hint: 'Meet the guardian of World 9.' },
+    tip: 'Send them back. Let the last one come.',
   },
   10: {
     intro: [
@@ -248,10 +244,10 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
     const bossTalks = line.speaker === bossSpeaker;
     const angry = kind === 'intro' && bossTalks && line.boss !== 'calm' || line.boss === 'angry';
     const pokey = line.pokey ?? (line.speaker === 'Pokey' ? (kind === 'defeat' ? 'happy' : 'talk') : 'idle');
-    const dot = (DOT_WITH.has(world) ? ' D@.44^.38*.85' : '') + (FLICKER_WITH.has(world) ? ' FL@.325^.44*.8>' : '');
+    const dot = (DOT_WITH.has(world) ? ' D@.44^.38*.85' : '') + (FLICKER_WITH.has(world) ? (world === 9 ? ' FL@.43^.57*.8>' /* (not before Pokey's mouth, upright: ENG-W5F) */ : ' FL@.325^.44*.8>') : '');
     // (the cat of 3-10: smaller, so that all of him is in an upright picture and Dot is over neither; after his level as he is, catSmall.ts)
     // (the Monarch: before 8-10 he has only ever seen her shadow; after it nobody was beaten, she stands there as she is)
-    const boss = world === 8 ? `B8${kind === 'intro' ? '~' : ''}@.6*.8<` : world === 3 ? `B3${kind === 'defeat' ? '#' : ''}@.66*.72<` : `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;
+    const boss = world === 8 ? `B8${kind === 'intro' ? '~' : ''}@.6*.8<` : /* (the Drake with his cup: smaller, all of him in an upright picture; ENG-W5F) */ world === 9 ? `B9${kind === 'defeat' ? '#' : ''}@.66*.78<` : world === 3 ? `B3${kind === 'defeat' ? '#' : ''}@.66*.72<` : `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;
     // (nobody has broken the Golem: after his fight he sits there, big and whole, behind Pokey, and looks at who speaks; 7-10, DIRECT-65)
     const giant = world === 7 && kind === 'defeat' ? `GI:${!bossTalks ? 'listens' : line.cue === 'reveal' ? 'shows' : line.boss === 'calm' ? 'happy' : 'talks'}@.54 ` : '';
     const b: Beat = { s: line.speaker, t: line.text, c: giant ? `${giant}P:${pokey}@.23 FL@.4^.5*.8>` : `P:${pokey}@.24${dot} ${boss}` };

@@ -15,6 +15,8 @@ type Ctx = CanvasRenderingContext2D;
 /** a touch this short was a tap, wherever it slipped (s) */
 const TOUCH = 0.48;
 
+/** (ENG-W5F; the lead, 12-30) a word of the fight still waiting for its turn on the screen after so long (ms) is old news: dropped, for every guardian */
+const LATE = 3000;
 export class GuardianPiece implements StagePiece {
   readonly kind = 'guardian';
   readonly layers: readonly PieceLayer[] = ['back', 'world', 'front', 'glow'];
@@ -59,7 +61,7 @@ export class GuardianPiece implements StagePiece {
         // (the thumb that was down as the rule turned is the old rule's: he stands till a new one comes. On the way to it he walks on: it is his own way)
         if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();
       } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: this.cast.unstruck ? 'stands' : true }; }
-      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.asideOver(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey', ...(e.word.when === 'help' ? [true as const] : [])); }
+      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.asideOver(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey', e.word.when === 'help' ? true : undefined, LATE); }
       else if (e.what === 'wins' && !this.done) { if (this.row.won) this.stands = GUARD.card; else this.wins(host); }
       this.cast.hears?.(e, host, g);
     }
@@ -76,6 +78,8 @@ export class GuardianPiece implements StagePiece {
   /** (the engine takes no life while a piece holds him. So as a heart goes, and with none left, no round has him, whatever it says: in 8-10, 12-26, his last one was gone and he played on with none) */
   places(host: PieceHost): boolean { const p = host.player; return !this.hurt && p.hp > 0 && !!this.g.round.places?.(p); }
   holdsHim() { return (this.g.part === 'end' && !(this.g.round.scene && !this.g.round.scene.over && this.g.round.scene.open)) || this.stands !== null || !!this.g.round.holds || this.fresh.holds(); }
+  /** (ENG-W5F) no card of Dot's or Pokey's lies over his face (DIRECT-63, 12-30: 9-10 sideways, the first time he shows it) */
+  guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { if (this.g.part === 'waits' || this.g.part === 'over') return; const h = this.mouth.head; if (h) out.push({ x0: h.x0, x1: h.x1, y0: h.y - 44, y1: h.y + 40 }); }
   /** where his head is now (the end card keeps clear of it) */
   get mouth() { return this.cast.mouth(this.g); }
   /** (ENG-W6BASKET: GuardianCast.wants) */

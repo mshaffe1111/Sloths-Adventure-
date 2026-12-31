@@ -147,7 +147,7 @@ export const STAGE_LINES: Record<string, string> = {
   '9-7': 'Flew up a snoring mountain, tree by tree. Somebody in the smoke flew it first. Arms too long. So are mine.',
   '9-8': "Followed Pell's thread up a tower. Something small did everything I did, a breath behind me. Good company.",
   '9-9': 'Put everything back where it goes. A table for two, and not one teacup. Then I knocked. Somebody large dropped some paper.',
-  '9-10': 'He lost his place in his own speech. I helped him find it. Then I put his fire out.',
+  '9-10': 'He lost his place in his own speech, so I helped. Then I put his fire out. He has mugs. Not one teacup.',
   // World 10 · Stormy Highlands Fortress
   '10-1': 'The door in the netting was exactly my width. Somebody measured me. I went through it anyway.',
   '10-2': "I didn't count the steps on the way up. Somebody at the top already is.",

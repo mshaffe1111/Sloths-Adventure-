@@ -111,7 +111,7 @@ test("what Pokey says of its own goes from the page's queue as it goes from here
 });
 test("a guardian's help by Dot or Pokey goes to the page as help: asked for again it is no repeat there; any other word of theirs is (W8-PITCH-2, 12-30: the second and third time were never seen)", () => {
   const t = real(), sent: unknown[][] = [], h = t.e.pieceHost as unknown as { says?: (...a: unknown[]) => void }; h.says = (...a) => void sent.push(a);
-  (t.q.g.row as { words: GuardianRow['words'] }).words = [{ when: 'help', who: 'Pokey', text: 'Like so.' }, { when: 'cue', cue: 'one', who: 'Pokey', text: 'Hm.' }]; t.plays(); t.R[0].does = (g) => { g.help(); g.cue('one'); }; for (let i = 0; i < 200; i++) t.sim.frame({}); assert.deepEqual(sent, [['Like so.', 'Pokey', true], ['Hm.', 'Pokey']]);
+  (t.q.g.row as { words: GuardianRow['words'] }).words = [{ when: 'help', who: 'Pokey', text: 'Like so.' }, { when: 'cue', cue: 'one', who: 'Pokey', text: 'Hm.' }]; t.plays(); t.R[0].does = (g) => { g.help(); g.cue('one'); }; for (let i = 0; i < 200; i++) t.sim.frame({}); assert.deepEqual(sent, [['Like so.', 'Pokey', true, 3000], ['Hm.', 'Pokey', undefined, 3000]]); /* (and each waits its turn three seconds at the most: ENG-W5F) */
   const o = { who: 'Pokey' as const, laid: true, dot: false }; assert.equal(engineGuideLine('Like so.', 'S-1', { ...o, lost: { key: 'engine:Like so.' } })?.failed, true); assert.equal(engineGuideLine('Hm.', 'S-1', o)?.failed, undefined);
 });
 /** a file that speaks to the page itself, notes left out */
