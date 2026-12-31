@@ -21,7 +21,35 @@
 4. Out with the last of their fights: bossFair, bossReach, bossBot, and what bossTells, modeKeptByRun and oldKitsGone asked the old fights only.
 
 ## What ran, on which hash
-@@RAN@@
+**The whole test list, once, on `8ea1227d217d995872b4ca76834b8c0e63612378`** (all seven guardians; 1553 files in seven shares, each file on its own):
+
+| Share | By | Asked | Green | Red |
+|---|---|---|---|---|
+| 1 | ENG-W9HEAT | 220 | 218 | 2 |
+| 2 | DIRECT-64 | 223 | @@2@@ |
+| 3 | DIRECT-63 | 222 | @@3@@ |
+| 4 | ENG-W5T | 222 | 219 | 3 |
+| 5 | ENG-W5H | 222 | 217 | 5 |
+| 6 | ENG-W5F | 222 | 221 | 1 |
+| 7, files 1 to 122 | ENG-W6LIGHTS | 122 | @@7a@@ |
+| 7, files 123 to 222 | ENG-W6MUD | 100 | @@7b@@ |
+
+**On the closed hash `ad3754b181`**, only what the last commits touch:
+- ENG-W6MUD: 86 files, 85 green; the 86th (art/inventory) lacked a reference file in my slim tree and is green on a full one (ENG-W5T).
+- ENG-W5T: 47 files, all green. ENG-W9HEAT: 19 files, all green. ENG-W5H: guardianFair, guardianAll, guardian and guardianHooks, 114 of 114 tests, all seven guardians. (The three runs overlap.)
+- The six files named red below, each run there.
+
+**Gates**
+| Gate | Hash | Result |
+|---|---|---|
+| paint check, all three parts | `8ea1227d21` | PASS |
+| lock against 0.10.31 | `8ea1227d21` | 94 of 102 levels the same to the last number; moved: the six guardians on the map, 9-7 (its trees), 9-8 |
+| build with RECORD=1, chunk check, picture list | `61d70bd9b8`, six commits before the closed hash | PASS (the picture list after its torn line was mended) |
+| types | `ad3754b181` | clean |
+| art, known, generality | `8ea1227d21` | PASS |
+| draw check | S-1, 3-10, 9-10 on `d9bbeae7ad` (REL-52); each other guardian by its builder on its own tree | PASS, but NOT on this join |
+| 9-10 and 3-10 from the title by a touch hand | `d9bbeae7ad`, both ways up | home, four and five hearts, the scenes after them looked at |
+
 
 ## The reds, and their first causes
 | # | Test | Red on | First cause | State on `ad3754b181` |
@@ -40,13 +68,20 @@
 | 12 | **lessonsWait** | both | a guardian's room asks for quiet by rule, also where no lesson would have spoken (1-10); the test wants the asking to do something. ENG-W6LIGHTS asked every level: in none of the six guardians' rooms on the map does the engine's first lesson speak, with the line or without; ENG-W6HERD saw one cut in on 3-10's real page. So where it came from is still to find, before rule or test is changed: ENG-W6HERD, then the lead | **RED** |
 | 13 | **mapWord** (components) | both | its example of a level WITH a clock is 4-10, and no guardian shows a clock or best time any more, by the lead's rule. The card is right, the example is old: name a level that is no guardian | **RED**, one word in the test |
 | 14 | tools/validate/world1, 5 tests | `8ea1227d21`; the same five on 0.10.25 (DIRECT-63) | old, not from this join; no workflow runs it | **RED**, not a gate |
+| 15 | **storageKeys** (ENG-W5H) | both; green on 0.10.31 | notThere.ts's two keys, `sloth_card_from` and `sloth_card_back`, are on no list; they came with the title card that renews itself (`4b10047851`) | **RED**, ENG-W6LEAF says what they are and lists them |
+| 16 | **entranceTap**, 4 tests | both | it plays 5-10's old fight, which is gone; it needs one that still stands (6-10 or 10-10) | **RED**, the test's to mend |
 
 @@more reds@@
 
 On 3: ENG-W6LEAF will look tomorrow whether 2-10 really draws a piece of World 1's sheet (DIRECT-64 says yes, the liana of round two); if not, the 14.6 MB can go again.
 
 ## Still to run (nothing of this has run on the closed hash unless it says so above)
-@@OPEN@@
+- **Clip check**: on no joined hash at all.
+- **Draw check** of the whole list and of all seven guardians on the join.
+- `recordfiles.mjs`, every level's pictures replayed on the page: started and stopped by me, no result.
+- buildcheck, kbdcheck, roadmapcheck, timecheck: last on bundle 2 (`08f04e7590`), before the guardians. art, known, generality: again on the final hash.
+- The whole test list on whatever hash ships; tonight's list is older than the last cures.
+- 1-10, 2-10, 4-10, 5-10 and S-1 from the title in the JOINED build. Their builders and the lead played them on their own hashes; the lead plays 1-10, 3-10 and 9-10 on the closed one.
 
 ## Order for the morning
 **The lead's order (10:10 PM), each on top of `ad3754b181`:**
