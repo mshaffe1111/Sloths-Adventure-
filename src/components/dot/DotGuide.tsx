@@ -29,6 +29,7 @@ import {
   bubbleMaxW,
   BUBBLE_TAG_H,
   choosePerch,
+  comesFromLeft,
   lostPointHolds,
   noRoomPoints,
   dangerRects,
@@ -37,6 +38,7 @@ import {
   guideSafeVersion,
   hoverOrder,
   hoverSpot,
+  onFaces,
   landingRects,
   grownRects,
   lawRects,
@@ -1172,7 +1174,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       }
       // fly in from where she is, or from the top corner behind him
       if (run.state === 'away' || run.dsx < -50) {
-        run.fromX = v.facing > 0 ? -30 : v.cssW + 30;
+        run.fromX = comesFromLeft(v) ? -30 : v.cssW + 30;
         run.fromY = safeNow().rect.y0 - 10;
       } else {
         run.fromX = run.dsx;
@@ -1400,7 +1402,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         }
       } else if (run.state === 'leaving') {
         const u = Math.min(1, (now - run.flyT0) / FLY_MS);
-        const ex = v.facing > 0 ? -60 : v.cssW + 60;
+        const ex = comesFromLeft(v) ? -60 : v.cssW + 60;
         run.dsx = run.fromX + (ex - run.fromX) * u;
         run.dsy = run.fromY - 140 * u * u;
         overHim(ex, 0);
@@ -1433,7 +1435,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         // he has come under her, or he is at the way out: she moves aside, beside him (dotGuidePerch.ts besideSpot, ENG-W5T). From her
         // perch too, when he stands on it; her card stays where it is
         const out = v.door !== undefined;
-        if (p.mode === 'perch' && !v.flight && dotOnHim(v, spot.x, spot.y - 22, out ? 6 : 0)) {
+        if (p.mode === 'perch' && !v.flight && (dotOnHim(v, spot.x, spot.y - 22, out ? 6 : 0) || onFaces(v, spot.x, spot.y - 22))) {
           p.mode = 'hover';
           p.noPerch = true;
           p.sx = spot.x;
@@ -1442,6 +1444,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         }
         if (p.mode === 'hover' && (!(p.point || p.lit) || out) && !v.flight) {
           if (out || dotOnHim(v, p.sx, p.sy)) run.aside = true;
+          // (or a guardian's face, or his words, have come under her)
+          if (onFaces(v, p.sx, p.sy)) run.aside = true;
           if (run.aside) {
             const card = cur && p.bub ? { x0: run.lastBx, y0: run.lastBy - BUBBLE_TAG_H, x1: run.lastBx + run.bw, y1: run.lastBy + run.bh } : null;
             const to = besideSpot(v, p.sx, p.sy, card);

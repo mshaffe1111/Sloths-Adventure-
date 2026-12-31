@@ -173,6 +173,10 @@ export interface GuideView {
   dangers: readonly { x0: number; x1: number; y0: number; y1: number }[];
   /** 3-4's hum: the light he makes, which Dot keeps to (dotLight.ts; filled in place by the engine; `on` false on every other stage) */
   light?: DotLight;
+  /** (ENG-W6BASKET) her own place while a card is up, in a room that is wanted whole (StagePiece.guideStand; world px): she stays there, and comes and goes on that side. Unset: beside him */
+  stand?: { x: number; y: number };
+  /** (ENG-W6BASKET; the lead 12-30, for every guardian by itself) a guardian's face, and his words while they are up (StagePiece.guideFaces; world px): she never hovers on one, and goes off one that comes under her. Unset or empty elsewhere */
+  faces?: readonly { x0: number; x1: number; y0: number; y1: number }[];
   /** (ENG-W5T) he has reached the way out: its middle (world x). Dot is beside him, on his free side of it (dotGuidePerch.ts besideSpot) */
   door?: number;
   /** a story panel is holding play (stagePanel.ts, StagePanel.tsx): her tips WAIT while it is up, and a card up when it comes steps aside
