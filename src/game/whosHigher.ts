@@ -58,10 +58,10 @@ export class Sky {
   private speaks(dt: number, tell: GuardTell) {
     for (const d of this.due) d.t += dt;
     /* (each only as long as it is true: she is low; there is a wind to hold the thumb up in) */ this.due = this.due.filter((d) => d.t < 7 && (d.cue === 'holds' ? this.winds.some((w) => w.lasts - w.t > 1.6) : this.tired));
-    const d = this.due[0]; if (!d || this.comes || this.quiet < (d.cue === 'tired' ? 0.2 : 1.2)) return; this.due.shift(); if (d.cue !== 'tired') this.quiet = 0; tell.cue(d.cue);
+    const d = this.due[0]; if (!d || this.comes || (this.aloft && d.cue !== 'tired') /* (he is on his way up: he does it already) */ || this.quiet < (d.cue === 'tired' ? 0.2 : 1.2)) return; this.due.shift(); if (d.cue !== 'tired') this.quiet = 0; tell.cue(d.cue);
   }
-  /** no time for Dot's help: her shadow is out for him, or another line is up, was just now, or comes first */
-  get full() { return this.comes || this.due.length > 0 || this.quiet < 4; }
+  /** no time for Dot's help: her shadow is out for him, he is in a wind already, or another line is up, was just now, or comes first */
+  get full() { return this.comes || this.aloft || this.due.length > 0 || this.quiet < 4; }
   /** where she lies down beside him as she gives in, and which way she looks there: at him. Settled once */
   landing(px: number): { x: number; d: 1 | -1 } { return (this.lands0 ??= { x: px + (px > this.mid ? -230 : 230), d: px > this.mid ? 1 : -1 }); }
   private lands0: { x: number; d: 1 | -1 } | null = null;
