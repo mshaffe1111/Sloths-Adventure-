@@ -7,7 +7,7 @@
 2. **4-10, rounds two and three open** (`4-10-upright-2-opens-0.jpg`, `-3-`): wind gone, chimes there, and she faces the other way, all in one picture; in round three she lies on the floor and in the next picture she flies.
 3. **5-10, the end** (`5-10-upright-3-end-5.83.jpg`): the teapot goes from the table to an arm that was not there, over Pokey, and back two seconds later. In round one her arm with the pot is out, and gone, at once.
 4. **5-10, round three, given early** (`5-10-upright-3-end-0-given-early.jpg`): Pokey is 180 px farther, sitting. Seen when the frame gives it 4 s in; whoever is left alone for the whole time sits already.
-5. **2-10**: the trunk over his back is there, and gone, at once (`2-10-upright-1-seam-1.37.jpg`); his crown goes 136 px to Pokey's head in one picture; lily pads lie there at once.
+5. **2-10**: the trunk over his back is there, and gone, at once (`2-10-upright-1-seam-1.37.jpg`); his crown goes 136 px to Pokey's head in one picture (in numbers; on film I have it before and after, not the step itself); lily pads lie there at once.
 6. **S-1**: a dark piece of the hedge at its foot, 130 px high, there and gone at once; small thorns at Pokey's feet.
 7. **1-10**: a coil of him, some 110 px, as round three opens. Read in numbers only.
 - **3-10: none** that is not a light. His body is painted by strokes; of him the test knows where his head is.
