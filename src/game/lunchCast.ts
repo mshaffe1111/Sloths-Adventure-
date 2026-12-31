@@ -57,7 +57,7 @@ export const LUNCH = {
   /** out of the water and on to a root (s) */
   out: 0.6,
   /** cross: the second spear's rings begin so long after the first is gone (s) */
-  crossRings: 0.95, again: 0.25, /** and before he begins anew (s) */ cross: 0.3,
+  crossRings: 1.2, again: 0.25, /** and before he begins anew (s) */ cross: 0.3,
   /** a tap by a fruit: it swings so long (s); and he says whose it is, at the most so often (s) */
   swings: 1.4, mine: 5,
   /** so many hearts at one place, and no more; and so many in one course, whatever its places */
@@ -150,7 +150,7 @@ export class Pokes implements GuardRound {
 }
 
 export const LEAP = {
-  /** he looks where Pokey is, and goes down till the water is at his nose (s): there he goes, and nowhere else */ looks: { normal: 1.2, easy: 2 }, /** and so long before he goes one eye shuts: THERE it is, wherever Pokey goes now (s) */ locks: { normal: 0.6, easy: 1.1 }, /** up, there, down (s) */ up: 0.3, hangs: 0.4, down: 0.4, /** flat on the water, and he looks who saw it (s); before he looks again */ flat: 0.9, rest: { normal: 0.4, easy: 1.1 },
+  /** he looks where Pokey is, and goes down till the water is at his nose (s): there he goes, and nowhere else */ looks: { normal: 1.2, easy: 2 }, /** and so long before he goes one eye shuts: THERE it is, wherever Pokey goes now (s; 0.6 was too short for a child, who needs half a second and at times twice that: 7 of 11 blows were these, 12-31) */ locks: { normal: 0.85, easy: 1.1 }, /** up, there, down (s) */ up: 0.3, hangs: 0.4, down: 0.4, /** flat on the water, and he looks who saw it (s); before he looks again */ flat: 0.9, rest: { normal: 0.4, easy: 1.1 },
   /** so near the jackfruit's middle Pokey is over it (px); so wide he comes (px, a side); his point over the place he looked at (px) */ over: 64, half: 30, past: 46, /** the jackfruit swings over to the next bough (s) */ swings: 0.9, /** how far he stands out of the water: at rest, and gone down (px) */ out: 92, low: 58,
   /** the spear comes into his hand, and goes, in (s) */ arms: 0.16, /** a round that was given him: he comes down, looks, and goes up for it (s) */ himself: [0.4, 0.9, 0.3],
   /** Pokey lets himself down from the bough (s) */ lowers: 0.4, /** he leaps at Pokey so often, and no more, before the jackfruit comes down again */ most: 2,
