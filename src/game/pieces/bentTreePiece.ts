@@ -134,7 +134,7 @@ export class BentTreePiece implements StagePiece {
     if (this.up && t - this.up.since > SAYS.stays) this.up = null;
     if (want && (!this.up || this.up.base !== want || this.up.at !== this.at)) {
       const key = `${this.at ? this.rows.indexOf(this.at) : -1} ${want}`, was = this.told.get(key), n = was?.n ?? 0, text = want === PULL && n % 2 ? SLIDE : want;
-      if (!was || ((n < SAYS.times || this.sits) && t - was.since >= SAYS.apart)) { this.told.set(key, { n: n + 1, since: t }); this.up = { text, base: want, at: this.at, since: t }; if (this.spoke && this.spoke !== text) host.passTip?.(this.spoke); this.spoke = text; if ((!this.made || this.firstBed) && !this.sits) host.say?.(text); else host.help?.(text, { key: `trees:${key}:${n}`, about: 'trees', now: true, ...(this.sits ? { sits: true as const } : {}) }); }
+      if (!was || ((n < SAYS.times || this.sits) && t - was.since >= SAYS.apart)) { this.told.set(key, { n: n + 1, since: t }); this.up = { text, base: want, at: this.at, since: t }; if (this.spoke && this.spoke !== text) host.passTip?.(this.spoke); this.spoke = text; const again = this.sits || n > 0; /* (from its second time on it goes by itself: the lead, 12-31) */ if ((!this.made || this.firstBed) && !again) host.say?.(text); else host.help?.(text, { key: `trees:${key}:${n}`, about: 'trees', now: true, ...(again ? { sits: true as const } : {}) }); }
     }
     this.says = !!want && this.up?.base === want && this.up.at === this.at && this.up.text;
   }
