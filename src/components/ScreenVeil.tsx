@@ -36,7 +36,9 @@ export const ScreenVeil: React.FC<{ screen: GameScreen; stage: { kicker: string;
     else if (screen !== 'playing') setVeilShut(false);
   }, [screen]);
 
-  React.useEffect(() => {
+  // (before the new screen is painted once: with every picture already in, a level's engine was built in the gap after that first paint, and its bare ground stood there for a tenth of a second before the cover came: S-1 in the
+  //  shipping build, frame by frame, W8-PITCH-2, 12-30)
+  React.useLayoutEffect(() => {
     const from = prev.current;
     prev.current = screen;
     if (from === screen) return;
