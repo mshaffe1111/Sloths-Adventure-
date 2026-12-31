@@ -1,7 +1,8 @@
-# Turnover: W8-PITCH-2 (S-1, Thornbark's Hollow; the clip check), 12-31, 1:22 PM ET
+# Turnover: W8-PITCH-2 (S-1, Thornbark's Hollow; the clip check), 12-31, 4:12 PM ET
 
 - **0.10.32:** head 69fbfced414adccf4d256406b2069d8d7bcefa19 on release-0.10.20 (REL-52; nobody pushes there). All of mine that has the lead's yes is in it.
 - **The lock of 0.10.32, with S-1:** `tools/engine/lockall-main-0.10.32.json` (1a70613df9 on t-w8-pitch-2), recorded on that head: 3296 builds of 103 levels. Against 0.10.30: 13 levels changed, S-1 new.
+- **The release after 0.10.32:** frozen at 41abfe22f996fc77fbaf585d2ef00b8af358d383 (t-eng-w6mud), all of mine in it. The WHOLE clip check on it: PASS, 30 known, 950 s. S-1 played whole on it, upright (child, Easy, 114 s) and sideways (quick, Normal, 78 s).
 - **Clip check:** whole on 13bddd02fc, PASS; short looks on ff10a71fee and on the head (settings, About with What's New, talks), PASS. It needs a BUILD for its first address: on a dev server the About page has a builder's Play button, the check presses it, and the pop-ups after it are reported as not opened (12-31, my mistake).
 - **S-1 played whole on ff10a71fee:** child Easy upright 2:13, 5 of 5; ordinary Normal sideways 1:49, 5 of 5; child Normal upright 2:18, 4 of 5.
 - **For the release after:** e450cdf1fd on 4b188f305d, taken by the lead (satchel scene's "Close", 10-10's light made at the start, story tops, the lock of 0.10.32, 9-10's cold coal). The full set and the clip check have not run on it.
