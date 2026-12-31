@@ -56,7 +56,7 @@ export function drawHer(c: G, S: Sky, t: number) {
   const im = herPic(); if (!im) return; const P = poseOf(S, t); c.save(); c.translate(S.x, S.R.floor - S.h); c.rotate(S.tilt); c.scale(S.d, 1); c.imageSmoothingQuality = 'high';
   const wing = (n: 'wing' | 'far', x: number, y: number, a: number, s: 1 | -1) => { c.save(); c.translate(x, y); c.scale(P.wide, P.flat); c.rotate(-s * (0.73 + a * 0.85)); put(c, im, n, K); c.restore(); };
   // (sitting: her feet are under her)
-  const body = () => { if (S.mode !== 'down' && !S.low) { put(c, im, 'body', K); return; } c.save(); c.rotate(-P.tilt); c.beginPath(); c.rect(-400, -400, 800, 400 + S.h + 1); c.clip(); c.rotate(P.tilt); put(c, im, 'body', K); c.restore(); };
+  const body = () => { if (S.mode !== 'down' && !S.low && !S.gave) { put(c, im, 'body', K); return; } c.save(); c.rotate(-P.tilt); c.beginPath(); c.rect(-400, -400, 800, 400 + S.h + 1); c.clip(); c.rotate(P.tilt); put(c, im, 'body', K); c.restore(); };
   c.rotate(P.tilt); wing('far', 12, 7, P.far, -1); body(); stone(c, collarLight(S));
   // (her head about its own middle: only so does it turn round on her neck; and then it is before her wing)
   const near = () => wing('wing', -2, 11, P.near, 1); if (P.round > 0.4) near();

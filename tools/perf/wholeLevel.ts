@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { every, readLists, rolled, type Lists } from './anyLayout.ts';
+import { every, readLists, rolled, worldOf, type Lists } from './anyLayout.ts';
 
 const TOOL = fileURLToPath(new URL('../inspect/waitedFor.ts', import.meta.url)), ROOT = fileURLToPath(new URL('../../', import.meta.url)), LIST = new URL('../../src/game/stageFiles.json', import.meta.url);
 /** a smaller picture is written into the code by the build (vite's assetsInlineLimit): it is no file, and on no list */
@@ -35,7 +35,7 @@ export function unlisted(L: Lists, q: Pick<Walked, 'id' | 'setting' | 'late'>): 
 }
 /** the tests of one world's levels (src/game/waitedForW<n>.test.ts), two at a time */
 export async function askWorld(world: number): Promise<void> {
-  const { test } = await import('node:test'), ids = every().filter((id) => +id.split('-')[0] === world), L = readLists();
+  const { test } = await import('node:test'), ids = every().filter((id) => worldOf(id) === world), L = readLists();
   for (const id of ids) test(`${id}: what it opens with is in when the title card goes, and what it asks for further along is on its list; both settings`, { timeout: 600_000 }, async () => {
     for (const q of await Promise.all((['normal', 'easy'] as const).map((s) => walkLevel(id, s)))) {
       assert.deepEqual([q.bad, q.threw], [0, ''], `${id} (${q.setting}): a frame could not be drawn, so nothing was asked of it`);

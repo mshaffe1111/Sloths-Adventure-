@@ -13,8 +13,7 @@ import { MEECA, warmStoryMeeca } from './jennifurSprite.ts';
 import { releaseHd } from './storyHd.ts';
 import { actorDx, footing, followScroll, GROUNDED, groundOf, shadowFor, showActor, type StoryCharacter } from './storyActors.ts';
 import { boundThornbark } from './thornbarkArt.ts';
-import { freedThornbark } from './thornbarkSprite.ts';
-import { drawMilo } from './miloVariants.ts';
+import { comesIn, freedThornbark } from './thornbarkSprite.ts';
 import type { StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
 import { drawGiant, giantK } from './storyGiant.ts';
 import { drawStatue, statueK } from './storyStatue.ts';
@@ -36,7 +35,7 @@ import { plateImage, preloadPlates, releasePlates } from './plates.ts';
 import { drawLivePlate, preloadLivePlates, releaseLivePlates } from './livePlates.ts';
 import { CEL_HD, CEL_K, CEL_SITS, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
 import { clearOfBox } from './storyFrame.ts';
-import { floorOf, PLATE_BASE, planPicture, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
+import { floorOf, PLATE_BASE, planPicture, plateBare, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
 import { GROUND_LINE, groundImage } from './storyGround.ts';
 import { isPlate, PLATES } from './plateData.ts';
 import { FONT_READ } from './fonts.ts';
@@ -46,20 +45,6 @@ export const SCENE_W = 960;
 export const SCENE_H = 540;
 /** a plate's scene part (its bottom) as a share of its width: the old 1024 x 572 plates */
 export { PLATE_BASE };
-
-
-function makePlayer(pose: SceneActor['pose'], facing: 1 | -1): PlayerState {
-  return {
-    x: 0, y: 0, vx: 0, vy: 0, width: 44, height: 48, facing, grounded: true, climbing: false,
-    ducking: pose === 'duck', punching: pose === 'punch', punchTimer: pose === 'punch' ? 0.1 : 0,
-    punchType: 'normal', kicking: false, kickTimer: 0, attackType: pose === 'punch' ? 'punch' : 'none',
-    jumpsLeft: 2, isDoubleJumping: false, somersaultAngle: 0, megaCharge: 0, hp: 5, maxHp: 5,
-    fruitsCollected: 0, relicsFound: 0, crittersRescued: 0, enemiesDefeated: 0, invincibleTimer: 0,
-    walkCycle: 0, squashX: 1, squashY: 1, targetScaleX: 1, targetScaleY: 1,
-  };
-}
-
-
 
 let silCanvas: HTMLCanvasElement | null = null;
 /** Draw something as a flat dark silhouette (works regardless of nested ctx.filter calls). */
@@ -709,8 +694,14 @@ function drawPlate(ctx: CanvasRenderingContext2D, key: string, w: number, h: num
   const oy = -ext * s;
   plateMap = { ox, iw, bh: bh * s };
   ctx.drawImage(im, ox, oy, iw, im.naturalHeight * s);
-  // the parts of the painting that move (livePlates.ts, test): fire, fireflies, rain, mist (painted over the scene part)
-  drawLivePlate(ctx, key, ox, 0, (s * im.naturalWidth) / 1024, t);
+  // (a tall sharp phone, 412 by 915 or 430 by 932, sees 15 to 45 px further up than the painting goes, and a dark band stood there: the painting's top part is
+  //  drawn once more, taller by just that much. Nothing is in it twice, as it was mirrored: a second tower, a tuft over the tree; and whoever moves or
+  //  stands in it is further down. The camera and the faces stay where they are; ART-W6 12-31)
+  const bare = plateBare(ctx, oy, top);
+  const part = Math.min(4 * bare, -0.9 * oy), bend = bare > 0 ? { at: oy + part, k: (part + bare + 1) / part } : undefined;
+  if (bend) ctx.drawImage(im, 0, 0, im.naturalWidth, part / s, ox, oy - bare - 1, iw, part * bend.k);
+  // the parts of the painting that move (livePlates.ts, test): fire, fireflies, rain, mist, the clouds of a storm (painted over it, and taller where it is)
+  drawLivePlate(ctx, key, ox, 0, (s * im.naturalWidth) / 1024, t, bend);
 }
 
 /** the look of a memory: colour drained and warmed, the edges melting into old paper, a faint projector flicker */
@@ -982,13 +973,8 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
       // (a great old sloth: he sits, and is taller than Pokey all the same)
       const big = 0.82; ctx.scale(s * big, s * big);
       // (bound: the thorns speak out of him, `angry`, or he does himself; and once he is free the same, his eyes shut, a sprig on his head: the lead, 12-26 and 12-29. As he sits in his level, so nothing jumps from the scene to it)
-      const shown = a.beaten ? freedThornbark(ctx) : boundThornbark(ctx, !!a.angry);
+      const k = comesIn(!!a.beaten, performance.now()); if (k > 0) { ctx.globalAlpha *= k; if (a.beaten) freedThornbark(ctx); else boundThornbark(ctx, !!a.angry); }
       ctx.restore();
-      if (!shown) {
-        ctx.scale(s * 1.3, s * 1.3);
-        const p = makePlayer(a.angry ? 'punch' : 'idle', 1);
-        drawMilo(ctx, a.beaten ? 5 : 7, p, t);
-      }
       break;
     }
     case 'boss': {

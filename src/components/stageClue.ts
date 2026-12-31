@@ -53,7 +53,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '3-7': C('The Humming Dark', 'Something past the dead end is humming. Dead ends do not hum.'),
   '3-8': C('Something Still', 'The dark ahead is very still. It is being still on purpose.'),
   '3-9': C('Claw Marks', 'Long claw marks on the rock, too high up to be friendly.'),
-  '3-10': C('Sorry', 'The Prowler watches you from his ledge. He looks sorry about something.'),
+  '3-10': C('Sorry', 'The Prowler watches you go. He looks sorry about something.'),
   // ── World 4 · Mist Cascades
   '4-1': C('A Clean Break', 'The ledge was cut, not cracked. Somebody wanted it to fall.'),
   '4-2': C('A Long Feather', 'A feather as long as your arm, drifting down out of the mist.'),

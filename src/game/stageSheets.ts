@@ -164,8 +164,8 @@ export function genFoes(world: number): string[] {
   return [...out];
 }
 
-/** the minions a world's boss calls into its lair mid-fight (bossDefs.ts spawnMinion / dropMinion) */
-export const BOSS_MINIONS: Record<number, readonly string[]> = { 1: ['goldsnake'], 5: ['spider'], 10: ['ocelot'] };
+/** the minions a world's boss calls into its lair mid-fight (bossDefs.ts spawnMinion / dropMinion): the one old fight that stands. A row for one that is gone keeps a creature's card and the journal's medal alive on paper (5-10's spider: journalMet.test.ts) */
+export const BOSS_MINIONS: Record<number, readonly string[]> = { 10: ['ocelot'] };
 
 /** World 4's stages with waterfalls (w4Play.ts: the painted waterfall set, w4FallsArt.ts) */
 export const W4_FALL_STAGES: ReadonlySet<string> = new Set(['4-8', '4-9']);

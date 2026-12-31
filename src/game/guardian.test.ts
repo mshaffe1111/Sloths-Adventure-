@@ -155,7 +155,8 @@ test('THE HELP LINE COMES AGAIN in every row, on both settings, as long as he ge
   const e = pure({}, true); e.run(GUARD.gives.secs - 1, false, OFF); assert.equal(said(e), 3);
   // (who gets one in between has done it: from then the clock begins anew, and a line on its way is not said)
   const d = pure(); d.run(1 + GUARD.help.secs - 3); d.got(); d.run(GUARD.help.secs - 1); assert.equal(said(d), 0); d.run(3); assert.equal(said(d), 1);
-  const up = pure(); up.run(1 + GUARD.help.secs + 1); assert.equal(up.g.word?.word.when, 'help'); up.got(); up.run(GUARD.reads.least); assert.notEqual(up.g.word?.word.when, 'help', 'she stops as he does it');
+  const up = pure({ words: pure().g.row.words.map((w) => (w.when === 'help' ? { ...w, who: 'Dot', text: 'Go round the log! He\'s only so long!' } : w)) }); up.run(1 + GUARD.help.secs + 1); assert.equal(up.g.word?.word.when, 'help'); const age = up.g.word!.t; up.got(); const R = GUARD.reads.flies + GUARD.reads.hers - age; assert.ok(up.g.word!.left > 0.4 && up.g.word!.secs > GUARD.reads.flies + GUARD.reads.hers + 0.4, 'a line that would stand longer');
+  up.run(R - 0.2); assert.equal(up.g.word?.word.when, 'help', 'she has flown up with it, and he has had 2.5 s to read it (the lead, 12-30)'); up.run(0.3); assert.notEqual(up.g.word?.word.when, 'help', 'and then she stops, as he has done it');
   // (two lines of one round: by turns)
   const two = pure({ words: [...pure().g.row.words, { when: 'help', round: 0, who: 'Dot', text: 'Or like this!' }] }); two.run(80); const L = all(two); assert.ok(L.length >= 4 && L.every((x, i) => i < 2 || x === L[i - 2]) && L[0] !== L[1], L.join(' | '));
   // (a lost life, who had missed so often: said again at once, and then by the clock)

@@ -46,7 +46,7 @@ const play = async (name, way) => {
   const t0 = Date.now(); let blindAt = 1.5, k = 0, q = null, home = false;
   while (Date.now() - t0 < most * 1000) {
     q = await page.evaluate(look); if (q.part === 'over') { home = true; break; }
-    if (idle && q.i + 1 >= idle) await hand.off();
+    if (idle && q.i + 1 >= idle && q.part !== 'walks') await hand.off(); /* (to where that round is he still walks) */
     else if (P.blind) { await hand.steer(1); if (q.run > blindAt) { blindAt = q.run + 1.5 + 2.5 * rnd(); await (rnd() < 0.7 ? hand.tap() : hand.flick()); } }
     else if (await hand.knows(q)) { await wait(12); continue; }
     if (every && Date.now() - t0 > k * every * 1000) await page.screenshot({ path: path.join(out, `${name}-${way}${easy ? '-easy' : ''}-${String(k++).padStart(3, '0')}.jpg`), type: 'jpeg', quality: 82 });

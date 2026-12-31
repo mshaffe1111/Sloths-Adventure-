@@ -22,7 +22,7 @@
  * Dot's first tip with its Skip button over 1-3, and the testers' link (?ctest=1): its front page, the "I'm
  * done" badge, the end questions and the sent screen, with a planted 26 px button that must be caught every run. Every scroll box on a screen is also judged scrolled to the bottom.
  * On the old save every level's end card (and at a second phone size each way up), on the finished one every guardian's ending, page by page: the levels, and what each can put on its card, are read out of the game
- * (clipseed.ts), so a new level or a new world is asked with no word added here; on the finished one also the talk and the card before each guardian and every level's title card, the secret stage with them (12-30), and every guardian's room in play (12-31); a planted long clue and a planted screenful of words must be caught every run (12-27, REL-52).
+ * (clipseed.ts), so a new level or a new world is asked with no word added here; on the finished one also the talk and the card before each guardian and every level's title card, the secret stage with them (12-30), every guardian's room in play and every goal on the board of a second try (12-31); beside the walks, the top of the story's paintings (storytop.mjs); a planted long clue and a planted screenful of words must be caught every run (12-27, REL-52).
  * Phone insets are set through Chrome's own safe-area override (upright: 48 px top, 24 px bottom; sideways: 48 px each side, 21 px
  * bottom), so env(safe-area-inset-*) in the CSS gets real numbers.
  *
@@ -38,6 +38,7 @@
  * entry that no longer shows up fails the check until it is deleted, and knowncheck.mjs fails when one is added. A contact sheet of every
  * screen with a breach (outlined red, numbered) is written to <out>/contact.jpg.
  */
+import { devServer as storyServer, storyTop } from './storytop.mjs';
 import { verdictOf } from './clipverdict.mjs';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -1064,6 +1065,48 @@ async function walk(browser, base, save, size, devBase, kept) {
     if (!caught) missed.push("guardians' rooms: the planted small button was NOT caught: this step is broken");
   });
 
+  // THE GOAL BOARD OF A SECOND TRY (12-31, W8-PITCH-2): from the second start of a level on, a small board stands there for a second. It was made for a number, "0/13", and 89 of 103 goals are words: they ran off its wood, 7-10's off the
+  // screen, for months, and no walk ever started a level twice. Two levels are really started twice, a guardian's and another; while the board stands, every level's words of that kind are put on it and measured
+  // against the wood in one breath. At the walk's size and on the smallest phone.
+  if (save === 'done' && devBase) await tryStep("every goal on the board of a second try", async () => {
+    const small = size.id === 'up' ? { viewport: { width: 320, height: 568 }, insets: { top: 0, bottom: 0, left: 0, right: 0 } } : { viewport: { width: 568, height: 320 }, insets: { top: 0, bottom: 0, left: 0, right: 0 } };
+    // (play takes the whole screen, and a fullscreen window has no other size: out of it first, as after a real clear)
+    const out1 = async () => { await page.evaluate(() => document.fullscreenElement && document.exitFullscreen().catch(() => {})); await until('out of fullscreen', () => !document.fullscreenElement); };
+    for (const now of [size, small]) {
+      await out1(); await page.setViewportSize(now.viewport); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: now.insets });
+      await page.goto(`${devBase}/?lessons=off`);
+      await until('the game loaded (window.__play, __win)', () => typeof window.__play === 'function' && typeof window.__win === 'function');
+      let asked = 0, planted = 0;
+      for (const boss of [true, false]) {
+        const L = IDS.levels.filter((l) => l.goal && l.boss === boss), id = L.reduce((a, b) => (b.goal.length > a.goal.length ? b : a)).id;
+        for (const n of [1, 2]) {
+          await page.evaluate((id) => window.__play(id), id);
+          await until(`${id} up, start ${n}`, (id) => { const g = window.__engine, e = typeof g === 'function' ? g() : g; return e?.currentStage?.config.id === id && e.gameTime > 0.1; }, id, 2);
+          if (n === 1) { await running(); await page.evaluate(() => window.__win('1-1', 3)); await until('the card', () => !!document.querySelector('.clr-card')); }
+        }
+        // (measured in the very frame the board stands still in the page: a slow machine cannot miss it)
+        const r = await page.evaluate((goals) => new Promise((done) => {
+          let left = 1200;
+          const look = () => {
+            const c = document.querySelector('.vh-card.quick:not(.shrink)'), t = c?.querySelector('.vh-card-big');
+            if (!t || c.getAnimations().some((a) => a.playState === 'running') || document.querySelector('.sv-iris:not(.open)')) return --left ? requestAnimationFrame(look) : done(null);
+            const was = t.textContent, k = c.getBoundingClientRect(), g = document.createRange();
+            const off = (w) => { t.textContent = w; g.selectNodeContents(t); const q = g.getBoundingClientRect(), x = k.width * 0.08, y = k.height * 0.12; return Math.round(Math.max(k.left + x - q.left, q.right - k.right + x, k.top + y - q.top, q.bottom - k.bottom + y, -q.left, q.right - innerWidth)); };
+            const bad = goals.map(({ id, goal }) => [id, goal, off(goal)]).filter(([, , o]) => o > 0), plant = off('much too long '.repeat(12)) > 0; t.textContent = was; done({ bad, plant });
+          };
+          look();
+        }), L);
+        if (!r) throw new Error(`the board of ${id}'s second start never stood`);
+        if (SHOTS) await page.screenshot({ path: path.join(out, 'shots', `board-${now.viewport.width}-${id}.png`) });
+        asked += L.length; if (r.plant) planted++;
+        for (const [i, goal, o] of r.bad) missed.push(`goal board, second try, ${now.viewport.width}x${now.viewport.height}: ${i}: "${goal}" is ${o} px off the wood`);
+      }
+      console.log(`  goal boards of a second try (${save} ${now.viewport.width}x${now.viewport.height}): ${asked} goals in words; planted long one: ${planted === 2 ? 'caught' : 'NOT caught'}`);
+      if (planted !== 2) missed.push('goal boards: the planted long goal was NOT caught: this step is broken');
+    }
+    await out1(); await page.setViewportSize(size.viewport); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: size.insets });
+  });
+
   // EVERY LEVEL'S TITLE CARD (12-30, W8-PITCH-2: none was ever judged): the card a level gets ready behind. The secret stage's own is opened for real and held (its "the stage is live" is kept from it: the card opens on that,
   // or after 20 s), judged and shot; then every level's two lines (App.tsx, the names out of the game) are put on that same card and asked in one breath, so it cannot open under them however slow the machine is.
   if (save === 'done' && devBase) await tryStep("every level's title card", async () => {
@@ -1169,7 +1212,13 @@ try {
   // warm vite's dependency pass once, so six pages don't race it
   { const p = await browser.newPage(); await p.goto(`${server.url}/?lessons=off`); await p.locator('.ttl-play').waitFor({ timeout: 90000 }).catch(() => {}); await p.close(); }
   const jobs = SAVES.flatMap((s) => SIZES.map((z) => [s, z])).filter(([s, z]) => !process.env.CLIPCHECK_WALKS || process.env.CLIPCHECK_WALKS.split(',').includes(`${s}:${z.id}`));
+  // (and beside the walks, the tops of the story's paintings at sharpness 2, 412x915 and 390x844: storytop.mjs, off a dev server of its own; asked with every whole run, or by CLIPCHECK_STEPS="story tops")
+  const tops = !ONLY && (STEPS.length ? STEPS.some((w) => 'story tops'.includes(w)) : !process.env.CLIPCHECK_WALKS) ? (async () => {
+    const s = await storyServer(); try { const r = await storyTop({ url: s.url, out: path.join(out, 'shots') }); console.log(`  story tops: ${r.paintings} paintings, ${r.looks} looks, ${r.bad.length} with a straight edge; planted strip: ${r.planted ? 'caught' : 'NOT caught'}`);
+      return [...r.bad.map((q) => `story tops: ${q}`), ...(r.planted && r.looks ? [] : ['story tops: the planted strip was NOT caught: this look is broken']), ...r.errs.map((e) => `story tops: ${e}`)]; } finally { s.stop(); }
+  })().catch((e) => [`story tops: ${e.message.split('\n')[0]}`]) : Promise.resolve([]);
   results = await Promise.all(jobs.map(([s, z]) => { const kept = { errors: [], found: [], missed: [] }; return walk(browser, server.url, s, z, devServer.url, kept).catch((e) => ({ tag: `${s} ${z.id}`, ...kept, broke: `${e.message.split('\n')[0]} (after ${Math.round((Date.now() - t0) / 1000)} s)` })); }));
+  results.push({ tag: 'story', found: [], missed: await tops, errors: [] });
 } finally {
   await browser.close();
   server.stop();
