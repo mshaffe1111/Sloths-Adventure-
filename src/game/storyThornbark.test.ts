@@ -28,3 +28,6 @@ test('he is not there yet: nothing is drawn for him, no other creature; and stor
   for (const beaten of [false, true]) assert.equal(comesIn(beaten, 1000), 0);
   const src = readFileSync(new URL('./storyArt.ts', import.meta.url), 'utf8'), his = src.slice(src.indexOf("case 'thornbark'"), src.indexOf('break;', src.indexOf("case 'thornbark'"))); assert.match(his, /comesIn\(!!a\.beaten/); assert.doesNotMatch(src, /drawMilo/);
 });
+test('a picture IN a stage that shows him asks for him too, as the story does (ENG-STEPFOOT)', () => {
+  for (const [f, who] of [['StoryPlayer', 'ahead'], ['StagePanel', 'view.lines']]) assert.ok(readFileSync(new URL(`../components/${f}.tsx`, import.meta.url), 'utf8').includes(`warmThornbark(${who})`), f);
+});
