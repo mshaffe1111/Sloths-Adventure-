@@ -37,7 +37,9 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 - **THE GENERAL (10-10), ENG-W5G's first word:** he can be hit only on the gold ring, 65 to 123 px up, so it takes a JUMP, and nowhere is that said. Who only punches: 0 hits, "HIT THE GLOW" 239 times. Whole word 7:15.
   His coat's picture is in front of Matt (6:06 PM; ART-W6 c038625e93, 2 to 3 hours, $0, four new poses $1.30). NOT built: World 10 stays as it is until he says otherwise.
 - After the release: ART-W6's short list of 20 sheets (`reference/art/general-paper/SHORT-LIST.md` on t-art-w6), the see-through white of Pokey's eye in hero-vine, thin lines in Pokey's bandages and Dot's wings in the story.
-- Open with Matt: the otter (asked again 6:06 PM).
+- **MATT SAID YES TO THE OTTER (6:27 PM, "Yes" to "Do you like the otter in 6-10 enough to put him in the game?"): 6-10 is in 0.10.34**, held open for him until 8:30 PM. One small commit still comes
+  (ENG-W6BASKET ~7:15): seven real child plays kept 2 hearts in the middle and lost one life, so his eye shuts 0.25 s sooner in course three and the rings of course two last 0.25 s longer; no mercy added, 78 s kept.
+- **0.10.32 IS LIVE on the website since 6:16 PM** (pages build 53052563131 success, 912 files, none missing); Matt told 6:18.
 
 **5:34 PM, Thu 12-31, lane look.**
 - **0.10.32 IS MERGED (5:09 PM, Matt 5:08: "Lets merge now"): PR #109, main f0edb06f0fec355dbd51215cd0b58bdf18b86f6b.** APK sloths-adventure-0.10.32-77.apk
