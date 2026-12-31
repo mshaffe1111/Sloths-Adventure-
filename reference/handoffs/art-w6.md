@@ -111,6 +111,7 @@ Never use b7b2880cef (the crocodile made from the old sheet: it brings the Queen
 **d, the white specks round the Reaver: DONE** (7:24 PM), `de6ff19720ff164708e3041e6889479d16f81026` on my de19a77ae5 (reference/art/guardian-heads/reaver.py, after solid.py): spear new, scraps gone, eyes shut where he lies. Upright, in the talk before 6-10, the spear's point touches Pokey's cheek: left, his new level brings a new Reaver if Matt says yes. Next: when all guardians are joined, one small sheet of the ending's row from the running story; then every scene once.
 **To look at when it comes:** W8-PITCH-2's S-1 with the arm in, and the mossy stone behind him where the bone was.
 Never `git fetch origin` without a branch name here: it takes everything, 5 GB, and fills the disk.
+**1-10 tied in the story and his satchel card: DONE** (7:35 PM), `04d76a34132e3ae0f0f0218010c91976b48a639b` on ENG-W6LIGHTS' fd88bb4bcc (reference/art/w1-knot/tied.mjs; guardian-eye/snake-knot-scenes.jpg).
 One iron for all: tools/art/iron/band.py (the stone is drawn by each level).
 
 ---
