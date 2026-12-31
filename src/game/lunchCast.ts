@@ -153,6 +153,7 @@ export const LEAP = {
   /** he looks where Pokey is, and goes down till the water is at his nose (s): there he goes, and nowhere else */ looks: { normal: 1.2, easy: 2 }, /** and so long before he goes one eye shuts: THERE it is, wherever Pokey goes now (s) */ locks: { normal: 0.6, easy: 1.1 }, /** up, there, down (s) */ up: 0.3, hangs: 0.4, down: 0.4, /** flat on the water, and he looks who saw it (s); before he looks again */ flat: 0.9, rest: { normal: 0.4, easy: 1.1 },
   /** so near the jackfruit's middle Pokey is over it (px); so wide he comes (px, a side); his point over the place he looked at (px) */ over: 64, half: 30, past: 46, /** the jackfruit swings over to the next bough (s) */ swings: 0.9, /** how far he stands out of the water: at rest, and gone down (px) */ out: 92, low: 58,
   /** the spear comes into his hand, and goes, in (s) */ arms: 0.16, /** a round that was given him: he comes down, looks, and goes up for it (s) */ himself: [0.4, 0.9, 0.3],
+  /** Pokey lets himself down from the bough (s) */ lowers: 0.4,
   /** the last picture: he hangs there; the vine lets him down into his chair (s) */ kicks: 2.2, lets: 3, /** Pokey goes aside; and hangs there (s) */ goes: 0.12, chair: 8.2,
 } as const;
 /** THE THIRD COURSE: he can be seen, and he sees. He looks at the place, goes down, and leaps THERE. If the jackfruit is in the way, he has that. Twice it holds, and swings to the next bough; the third time he hangs on it */
@@ -276,7 +277,7 @@ function drawNoonCourse(c: CanvasRenderingContext2D, layer: string, host: PieceH
   // (he looks: the spear is up beside his ear already, its point no higher than that; it goes nowhere yet)
   /* (nor lower than that as he goes up and comes down: his fist held a shaft without a point for a moment) */ const ear = H.out + 24 * K_UP(v.w > v.h), point = end || r.armed <= 0 ? 0 : r.does === 'leaps' ? Math.max(r.top, ear) : ear;
   const K = 1 + (K_UP(v.w > v.h) - 1) * (1 - d); drawReaver(c, H.x + (end ? 0 : NOON_BESIDE * K * r.lean), POOL.y, H.out, { k: K, side: end || r.lean > 0 ? 1 : -1, t, faces: end ? 1 : r.faces, spear: end ? (d <= LANDS ? J.up - 46 : 0) : point, armed: end ? 1 : r.armed, looks: end ? 'glad' : r.does === 'flat' ? 'put' : r.does === 'looks' && r.locked ? 'aims' : 'up', kicks: H.kicks && end, sits: d });
-  if (end && d > 0.5) drawTable(c, r.mid, POOL.y, t, true); if (d >= 0.6) drawFood(c, 'jack', jx, jy, { hangs: true }); if (end && d > LANDS) drawFists(c, H.x, POOL.y, t);
+  if (end && d > 0.42) { /* (he sinks behind it: it comes before him from its foot up) */ c.save(); c.beginPath(); c.rect(r.mid - 200, POOL.y + 40 - 190 * Math.min(1, (d - 0.42) / 0.18), 400, 400); c.clip(); drawTable(c, r.mid, POOL.y, t, true); c.restore(); } if (d >= 0.6) drawFood(c, 'jack', jx, jy, { hangs: true }); if (end && d > LANDS) drawFists(c, H.x, POOL.y, t);
   if (r.does === 'leaps' && r.t < 0.45 && !end) drawSplash(c, r.x, POOL.y, r.t / 0.45);
   if (r.does === 'flat' && r.t < 0.6 && !end) drawAfter(c, r.x, POOL.y, r.t / 0.6, 60);
   flicker(c, t);
@@ -343,7 +344,7 @@ export const DINER: GuardianCast = {
     const on = r.c.roots.find((q) => X > q.a - 14 && X < q.b + 14), end = on ? (goes > 0 ? on.b - X : X - on.a) : 99; return end < 26 ? { goes, jump: true } : { goes };
   },
   /** (hanging still as the spear comes up, his toes are up: theV.ts) */
-  hero(c, host, g) { const r = g.round, p = host.player; if (r instanceof Leaps && r.hangs) return drawRopePose(c, 'f1', p.x, POOL.y - BOUGH + 26, 0.06 * Math.sin(host.t * 2.2)); return r instanceof Pokes && !!p.hanging && r.does === 'pokes' && (p.clawStill ?? 0) >= TOES.still && Math.abs(r.px - p.x) < 60 && drawRopeTuck(c, p, host.t, 1); },
+  hero(c, host, g) { const r = g.round, p = host.player; if (r instanceof Leaps && r.hangs) { /* (his hands up, and he lets himself down past the bough till he hangs from it: he stood on it, and in the next picture he hung) */ const u = Math.min(1, (r.last - LEAP.chair) / LEAP.lowers), k = u * u * (3 - 2 * u); return drawRopePose(c, 'f1', p.x, POOL.y - BOUGH + 26 - 104 * (1 - k), 0.06 * k * Math.sin(host.t * 2.2)); } return r instanceof Pokes && !!p.hanging && r.does === 'pokes' && (p.clawStill ?? 0) >= TOES.still && Math.abs(r.px - p.x) < 60 && drawRopeTuck(c, p, host.t, 1); },
 };
 const heard = new WeakMap<Guardian, string>(), seen = new WeakMap<Guardian, { phase: RingsPhase; does: Does }>();
 GUARDIANS.diner = DINER;

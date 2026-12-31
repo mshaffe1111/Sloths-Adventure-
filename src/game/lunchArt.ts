@@ -58,7 +58,7 @@ export function drawReaver(c: G, x: number, y: number, out: number, o: { t: numb
     // (he hangs by both paws, his feet kicking; what of him is under the water one sees through it; and as he comes down his feet go behind his table)
     const swing = 0.06 * Math.sin(o.t * 4.6) * (1 - o.sits), top = cy - 212 * u, legs = Math.sin(o.t * 9.2) > 0 ? 'hang-0' : 'hang-1', him = (from: number, to: number, wet: boolean) => {
       c.save(); c.beginPath(); c.rect(x - 260, from, 520, to - from); c.clip(); c.translate(x, top); c.rotate(swing); c.translate(-x, -top); if (wet) wetFeet(c, legs, x, cy, u); else { if (o.spear > 0) stuck(c, x, y - o.spear, cy - 146 * u, u); lunchPic(c, legs, x, cy, u); } c.restore(); };
-    him(y - 900, o.sits > 0.3 ? y - 36 : y, false); if (o.sits <= 0.3) him(y, y + 344, true);
+    /* (what of him is under the water goes behind his table as he comes down: it was gone from one picture to the next) */ const goes = Math.max(0, Math.min(1, (o.sits - 0.12) / 0.36)), was = c.globalAlpha; him(y - 900, y - 36 * goes, false); if (goes < 1) { c.globalAlpha = was * (1 - goes); him(y, y + 344, true); c.globalAlpha = was; }
     c.save(); c.translate(x, top); c.rotate(swing); c.translate(-x, -top); lunchPic(c, 'napkin', x, cy, u); lunchPic(c, face, x, cy, u); c.restore(); return;
   }
   const a = o.spear > 0 ? o.armed : 0, arm = a > 0.5 ? 'arm-up' : 'arm-low', low = under(arm), sway = 0.02 * Math.sin(o.t * 1.7);
