@@ -52,12 +52,18 @@ export function poseOf(S: Sky, t: number): Pose {
   if (S.round === 2 && m !== 'down') { P.eye = 1; P.look = { x: 5, y: S.egg.mode === 'nest' || S.egg.mode === 'rolls' || S.egg.mode === 'dances' ? -5 : 3 }; P.crest = 0; }
   return P;
 }
+/** between two poses */
+const between = (a: Pose, b: Pose, u: number): Pose => { const m = (x: number, y: number) => x + (y - x) * u; return { near: m(a.near, b.near), far: m(a.far, b.far), wide: m(a.wide, b.wide), flat: m(a.flat, b.flat), tilt: m(a.tilt, b.tilt), head: m(a.head, b.head), crest: m(a.crest, b.crest), eye: m(a.eye, b.eye), lid: m(a.lid, b.lid), blush: m(a.blush, b.blush), shut: u < 0.5 ? a.shut : b.shut, round: m(a.round, b.round), look: { x: m(a.look.x, b.look.x), y: m(a.look.y, b.look.y) } }; };
+/** how she was in the last picture of a round: out of that she turns and gets up as the next one opens */
+const last = new WeakMap<Sky, { P: Pose; d: number; lay: boolean }>();
 export function drawHer(c: G, S: Sky, t: number) {
-  const im = herPic(); if (!im) return; const P = poseOf(S, t); c.save(); c.translate(S.x, S.R.floor - S.h); c.rotate(S.tilt); c.scale(S.d, 1); c.imageSmoothingQuality = 'high';
+  const im = herPic(); if (!im) return; const now = poseOf(S, t), was = last.get(S), O = SKY.opens, long = was?.lay ? O.gets : O.turns, u = was && S.opened < long ? S.opened / long : 1; let P = now, side: number = S.d;
+  if (was && u < 1) { P = between(was.P, now, ease(u)); /* (a stroke of both wings lifts and turns her) */ const beats = Math.sin(u * Math.PI) * -0.55; P.near += beats; P.far += beats; if (was.d !== S.d) { const f = Math.cos(Math.max(0, Math.min(1, (S.opened - long / 2) / 0.17 + 0.5)) * Math.PI); /* (quick, at the top of the stroke, and never a thin strip) */ side = was.d * (Math.abs(f) < 0.55 ? (f < 0 ? -0.55 : 0.55) : f); } } else last.set(S, { P: now, d: S.d, lay: S.mode === 'down' });
+  const rises = u < 1 && !!was?.lay; c.save(); c.translate(S.x, S.R.floor - S.h); c.rotate(S.tilt); c.scale(side, 1); c.imageSmoothingQuality = 'high';
   const wing = (n: 'wing' | 'far', x: number, y: number, a: number, s: 1 | -1) => { c.save(); c.translate(x, y); c.scale(P.wide, P.flat); c.rotate(-s * (0.73 + a * 0.85)); put(c, im, n, K); c.restore(); };
   // (sitting: her feet are under her)
-  const body = () => { if (S.mode !== 'down' && !S.low && !S.gave) { put(c, im, 'body', K); return; } c.save(); c.rotate(-P.tilt); c.beginPath(); c.rect(-400, -400, 800, 400 + S.h + 1); c.clip(); c.rotate(P.tilt); put(c, im, 'body', K); c.restore(); };
-  c.rotate(P.tilt); wing('far', 12, 7, P.far, -1); body(); stone(c, collarLight(S));
+  const body = () => { if (S.mode !== 'down' && !S.low && !S.gave && !rises) { put(c, im, 'body', K); return; } c.save(); c.rotate(-P.tilt); c.beginPath(); c.rect(-400, -400, 800, 400 + S.h + 1); c.clip(); c.rotate(P.tilt); put(c, im, 'body', K); c.restore(); };
+  c.rotate(P.tilt); wing('far', 12, 7, P.far, -1); body(); stone(c, S.gave || S.round < 2 ? 1 : collarLight(S)); /* (she only rests there as she gives a round: it burns on) */
   // (her head about its own middle: only so does it turn round on her neck; and then it is before her wing)
   const near = () => wing('wing', -2, 11, P.near, 1); if (P.round > 0.4) near();
   c.save(); c.translate(24 - 10 * P.round, 23 - 9 * P.round); c.rotate(P.head); const f = 1 - 2 * P.round, mid = 17; c.translate(mid, 0); c.scale(Math.abs(f) < 0.6 ? (f < 0 ? -0.6 : 0.6) : f, 1) /* (never a thin strip: it jumps over to the other side in one step) */; c.translate(-mid, 0);
