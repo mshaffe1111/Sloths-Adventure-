@@ -7,7 +7,7 @@ import { SKY, Sky, SkyRound } from './whosHigher.ts';
 import { drawLoose, drawSky } from './whosHigherArt.ts';
 import { drawEgg, drawHer } from './whosHigherHer.ts';
 
-const heard = new WeakMap<Sky, number>(), air = () => sound.playWhoosh(), SOUNDS: Record<string, () => void> = { marks: () => sound.playEagleScreech(), twice: air, wake: air, lane0: air, lane1: air, lane2: air, shrug: air, chime: () => sound.playWindChime(), rolls: () => sound.playKnock(), lows: () => sound.playEagleScreech(), skims: air, baulks: air };
+const heard = new WeakMap<Sky, number>(), air = () => sound.playWhoosh(), SOUNDS: Record<string, () => void> = { marks: () => sound.playEagleScreech(), twice: air, wake: air, lane0: air, lane1: air, lane2: air, shrug: air, flinch: air, chime: () => sound.playWindChime(), rolls: () => sound.playKnock(), lows: () => sound.playEagleScreech(), skims: air, baulks: air };
 /** a hand hops as she is so near (px) */ const NEAR = 200;
 /** how the glass is held, and where he is: as `look` last saw it */ const seen = new WeakMap<Sky, { up: boolean; x: number; h: number; /** how wide the view is (px) */ w: number }>();
 /** where a line of hers stands by her, chosen as it opens */ const kept = new WeakMap<Sky, { of: object; side: number; by: number }>();
