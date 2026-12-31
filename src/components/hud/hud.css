@@ -173,6 +173,11 @@ html[data-picture-open] .vh-left > *, html[data-picture-open] .vh-centre, html[d
 .vh-card.painted.quick { width: var(--pw) !important; min-width: 0; padding: 0 0 2px; flex-direction: row; justify-content: center; }
 .vh-card.painted.quick .vh-card-big { color: #FFF3D6; -webkit-text-stroke: 4px #3a2414; paint-order: stroke fill; text-shadow: 0 2px 0 rgba(30, 15, 5, .45); }
 .vh-short .vh-card.painted.quick .vh-card-big { font-size: 19px; }
+/* (a goal in words on the retry's plate: two lines inside its wood, about x 9-91%) */
+.vh-card.quick.says { max-width: 270px; }
+.vh-card.painted.quick.says .vh-card-row { max-width: 82%; gap: 8px; }
+.vh-card.painted.quick.says .vh-card-big { flex: 0 1 auto; min-width: 0; font-size: 18px; line-height: 1.15; text-align: center; text-wrap: balance; }
+.vh-short .vh-card.painted.quick.says .vh-card-big { font-size: 16.5px; }
 
 /* a boss fight: the bar hangs top centre in the world's colour; the hearts stay in their corner */
 .vh-boss { position: fixed; z-index: 35; }
