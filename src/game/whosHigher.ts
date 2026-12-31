@@ -51,6 +51,8 @@ export class Sky {
   readonly log: string[] = [];
   constructor(readonly R: SkyRow, readonly n: SkyNum, readonly easy: boolean, /** so many landings end round two */ private readonly need: number) { this.place = R.x1 - 210; this.x = this.place; this.h = SKY.flies[0]; }
   get mid() { return (this.R.x0 + this.R.x1) / 2; }
+  /** her shadow is out for him, or will be at once */
+  get comes() { return this.angry || !!this.mark || !!this.low; }
   /** how high she means to be */
   get flies() { return SKY.flies[this.round] - SKY.storey[this.round] * this.storeys; }
   sets(i: number) {
@@ -234,7 +236,7 @@ export class SkyRound implements GuardRound {
   lifts(x: number, y: number) { return this.S.lifts(x, this.S.R.floor - y); }
   get goesOn() { return !!this.S.rider; }
   /** (the shared base of 12-30 and later) her shadow is out: no time to be told of chimes */
-  get helpWaits() { const S = this.S; return !!S.mark || !!S.low; }
+  get helpWaits() { const S = this.S; return S.comes; }
   get glows() { return this.S.above ? 1 : 0; }
   /** on her back he sits still, and goes where she goes; then he is tipped off, up and to the side with more room */
   places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean {
