@@ -367,7 +367,7 @@ const W8_MID = chapter({ name: MID[8], w: 8, m: 'night', cue: 'tender', i: 0.3, 
 
 const W9 = chapter({ name: C9, w: 9, m: 'dusk', cue: 'comedy', i: 0.4, base: { particles: 'embers' } }, [
   N('The Volcanic Jungle glowed from underneath. The air tasted like pepper. Up ahead, a voice the size of a hill was clearing its throat.',
-    'P:idle@.3 D@.62^.4 B9~@.88< FL@.385^.44*.8>', { p: pan(1.05, 0.5, 0.35, 1.3, 0.5, 0.6, 8) }),
+    'P:idle@.3 D@.55^.29 B9~@.88< FL@.385^.44*.8>', { p: pan(1.05, 0.5, 0.35, 1.3, 0.5, 0.6, 8) }),
   N('A voice boomed, "A visitor!" There was a pause. Then, much smaller, it said, "Intruder."', '=', { sting: 'laugh' }),
   D('"It\'s cold. I\'m fine. He sent up another blanket. Please don\'t tell him I said thank you." That\'s the last one I\'m reading out loud. The rest are the other kind. They\'re yours.',
     '=', { cue: 'tender', i: 0.4 }),

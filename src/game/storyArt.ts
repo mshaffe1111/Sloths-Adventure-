@@ -1,6 +1,6 @@
 import type { PlayerState } from './types.ts';
 import { stopLoad } from './atlasLoader.ts';
-import { drawPaintedCardBoss, drawPaintedBossFrame } from './bossArt.ts';
+import { drawPaintedCardBoss, drawPaintedBossFrame, NOT_DIZZY } from './bossArt.ts';
 import { drawGolemEyes } from './golemSmall.ts';
 import { drawMonarchEyes } from './monarchSmall.ts';
 import { POKEY, drawPokeyFace, VISEMES, warmStoryHero } from './heroStory.ts';
@@ -32,7 +32,7 @@ import { photoUrl } from './photos.ts';
 import { PHOTO, photoFit, photoInk } from './photoFit.ts';
 import { plateImage, preloadPlates, releasePlates } from './plates.ts';
 import { drawLivePlate, preloadLivePlates, releaseLivePlates } from './livePlates.ts';
-import { CEL_HD, CEL_K, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
+import { CEL_HD, CEL_K, CEL_SITS, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
 import { clearOfBox } from './storyFrame.ts';
 import { floorOf, PLATE_BASE, planPicture, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
 import { GROUND_LINE, groundImage } from './storyGround.ts';
@@ -930,7 +930,9 @@ function drawCelActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h
   // (the frame's own size, in px of the old sheets: the page holds it CEL_HD times bigger, grown by m)
   const ow = (c.w - 2 * c.m) / CEL_HD;
   const oh = (c.h - 2 * c.m) / CEL_HD;
-  if (c.c !== 'raw' && !bust) drawContactShadow(ctx, x, groundY, ow * k * 0.6, oh * k, Math.max(0, groundY - feetY));
+  const sits = CEL_SITS[pose.frame];
+  if (sits) drawContactShadow(ctx, x + (sits.x - 0.5) * ow * k * (c.f !== 0 && c.f !== face ? -1 : 1), groundY - sits.up * oh * k, ow * k * sits.w, oh * k, Math.max(0, groundY - feetY));
+  else if (c.c !== 'raw' && !bust) drawContactShadow(ctx, x, groundY, ow * k * 0.6, oh * k, Math.max(0, groundY - feetY));
   ctx.save();
   ctx.translate(x, feetY);
   ctx.rotate(pose.rot * face);
@@ -989,7 +991,7 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
     case 'boss': {
       ctx.scale(s * 0.62, s * 0.62);
       if (face === -1) ctx.scale(-1, 1);
-      if (a.beaten && a.world !== 10) {
+      if (a.beaten && !NOT_DIZZY.has(a.world ?? 1)) {
         ctx.rotate(-0.1);
         ctx.globalAlpha = 0.92;
       }
@@ -1021,9 +1023,9 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
         paintedCard(ctx);
         ctx.restore();
       }
-      if (a.beaten && a.world !== 10) {
+      if (a.beaten && !NOT_DIZZY.has(a.world ?? 1)) {
         ctx.globalAlpha = 1;
-        // two dizzy sparkles over the beaten guardian (not over the General: his fall in the courtyard is no joke): drawn four-point stars, gold with a darker rim
+        // two dizzy sparkles over the beaten guardian (not over the General: his fall in the courtyard is no joke; nor over who was never beaten): drawn four-point stars, gold with a darker rim
         for (const [sx, sy, sr] of [[-10, -105 + Math.sin(t * 3) * 3, 11], [24, -92 + Math.cos(t * 3) * 3, 9]] as const) {
           ctx.beginPath();
           for (let k = 0; k < 8; k++) {

@@ -225,6 +225,7 @@ export const WORLDS_DATA: WorldInfo[] = [
       fogColor: 'rgba(254, 215, 170, 0.25)',
       waterColor: '#ea580c',
     },
+    lair: { goalWords: 'pay the Drake a\u00a0visit', description: 'Pay the Drake a visit.', untimed: true }, // (ENG-W5F)
   },
   {
     id: 10,

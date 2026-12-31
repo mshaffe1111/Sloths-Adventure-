@@ -7,6 +7,7 @@ import { PACE, Watch } from '../../tools/inspect/wayPace.ts';
 import { WAY_HANDS } from '../../tools/inspect/wayHands.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { BED } from './homeFlowers.ts';
+import { GUARDIANS } from './guardian.ts';
 
 const HIM = { x: 1000, y: 600, vx: 0, grounded: true }, GATE = 77;
 const now = (q: object, dir = 0, on = -1): Stir => stirs([q as { kind: string }], HIM, dir, on, (id) => (id === GATE ? 1400 : undefined));
@@ -91,4 +92,13 @@ test('the Monarch (8-10): her feathers, his eyes shut and her one breath ask som
   assert.deepEqual([say(she('comes')), say(she('reads')), say(she('carries')), say(she('stands')), say(she('won')), say(she('waits', {}, { now: { brings: 1 } }))], ['watch', 'watch', 'watch', 'watch', 'watch', 'watch']);
   assert.deepEqual([say(she('waits')), say(she('leaves')), say(she('hangs')), say(she('hangs', { off: 6, out: true })), say(she('waits', { off: 9 }))], [null, null, null, null, null], 'planted: her pauses; he looks at her and does nothing; he sleeps on though her page is out; he sleeps while she waits');
   assert.deepEqual([closing([she('won')]), closing([she('won', {}, { round: 2 })]), closing([she('reads', {}, { round: 2 })])], [false, true, false], 'only the last round won is the end');
+});
+
+test('a guardian of the shared frame (guardian.ts): what his cast says one does who knows the round is the deed; while it says nothing, and between the rounds, he watches (4 s at the most); his end is no play', () => {
+  let does: object = {}; GUARDIANS.testOnly = { knows: () => does } as never; const g = (part: string) => ({ kind: 'guardian', g: { part, row: { cast: 'testOnly' } } });
+  try {
+    for (const d of [{ punch: true }, { goes: -1 }, { jump: true }, { ducks: true }, { pull: true }, { off: true }]) { does = d; assert.equal(now(g('plays')), 'deed', JSON.stringify(d)); assert.equal(now(g('seam')), 'watch'); }
+    for (const d of [{}, { goes: 0 }]) { does = d; assert.equal(now(g('plays')), 'watch'); } assert.equal(now(g('over')), null);
+    assert.deepEqual(['plays', 'seam', 'end', 'over'].map((p) => closing([g(p)])), [false, false, true, true]);
+  } finally { delete GUARDIANS.testOnly; }
 });
