@@ -10,6 +10,7 @@ Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper a
 - The green button and "Dot's stage", "Meeca's stage": `aef573984344b575ea24f97edb143fbd58c9c64c` (on eb1f9451d0; NOT its first try 29949d994c). ENG-W6MUD has it, the lead said yes.
 - Looked at on ef298c9747 + aef5739843 (9:04 PM): 9-10's and S-1's scenes in the running story, both ways up (running-9-10-S-1.jpg); pause, map, journal, the two medals sideways (lettered-stages-sideways.jpg). Tools: reference/art/looks/story-running.mjs, lettered-stages.mjs (they import from places.mjs's seed; vite on 5611).
 - What's New for the guardians' release: the final text went to REL-52; when it is laid in, look at its line breaks at 320 wide.
+- **On d9bbeae7ad, two in a row (9:24 PM):** the pause menu on small phones sideways `e47dc3160b9ecb2dc13dcc97205b70b348bde901` (pause-small-sideways.jpg); each guardian in his own colours in his scene `98688b666021cfb86bb9f4b1728506d24f94760d` (same-animal-seven.jpg: all seven are the same animal as in their level). Tools: looks/guardian-ends.sh (a level's last picture, played), guardian-scenes.sh.
 - Open: when joined, each guardian's map line and creature tip ("then hit back", "while he is dizzy" may stand nowhere), one small sheet of the ending's row of guardians from the running story, and every scene opened once, both ways up; the spear at Pokey's cheek (6-10) waits for Matt.
 
 ## World 9, where every picture stands (Wed 12-30, 1:44 PM)
