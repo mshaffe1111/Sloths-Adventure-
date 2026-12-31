@@ -263,7 +263,7 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
     const boss = world === 8 ? `B8${kind === 'intro' ? '~' : ''}@.6*.8<` : /* (the Drake with his cup: smaller, all of him in an upright picture; ENG-W5F) */ world === 3 ? `B3${kind === 'defeat' ? '#' : ''}@.66*.72<` : world === 9 ? `B9${kind === 'defeat' ? '#' : ''}@.66*.78<` : `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;
     // (nobody has broken the Golem: after his fight he sits there, big and whole, behind Pokey, and looks at who speaks; 7-10, DIRECT-65)
     const giant = world === 7 && kind === 'defeat' ? `GI:${!bossTalks ? 'listens' : line.cue === 'reveal' ? 'shows' : line.boss === 'calm' ? 'happy' : 'talks'}@.54 ` : '';
-    const b: Beat = { s: line.speaker, t: line.text, c: giant ? `${giant}P:${pokey}@.23 FL@.4^.5*.8>` : `P:${pokey}@.24${dot} ${boss}` };
+    const b: Beat = { s: line.speaker, t: line.text, c: giant ? `${giant}P:${pokey}@.23 FL@.4^.5*.8>` : /* (after the General Pokey stands before the ruins he lies in: upright they lay over Pokey's face; ART-W6) */ world === 10 && kind === 'defeat' ? `${boss} P:${pokey}@.24${dot}` : `P:${pokey}@.24${dot} ${boss}` };
     if (line.cue) b.cue = line.cue;
     if (line.intensity !== undefined) b.i = line.intensity;
     if (line.sting) b.sting = line.sting;
