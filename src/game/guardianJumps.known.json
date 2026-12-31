@@ -1,7 +1,6 @@
 {
  "_note": "Jumps guardianJumps.test.ts found on 12-31 and nobody has cured yet: a body or a thing that is there, or gone, or elsewhere from one picture to the next. Shrink-only: tools/perf/knowncheck.mjs fails on an added entry, guardianJumps.test.ts fails on one that is cured and still listed. What is MEANT stands in the test, with its reason. Owner: the lead.",
  "known": [
-  {"id": "1-10", "round": 3, "part": "opens", "from": 0, "to": 0, "kind": "NEW", "img": "knot.webp", "what": "(played) a coil of him, some 110 px of it, is there at once as the third round opens. Read in numbers, not looked at on film", "at": [[3162, 917]]},
   {"id": "4-10", "round": 2, "part": "opens", "from": 0, "to": 0, "kind": "GONE", "img": "hall.webp", "what": "the wind is gone at once, in full light", "at": [[332, 880], [480, 859]]},
   {"id": "4-10", "round": 2, "part": "opens", "from": 0, "to": 0, "kind": "NEW", "img": "hall.webp", "what": "the chimes stand there at once, in full light (and she has turned round in the same picture)", "at": [[200, 1040], [450, 1036], [739, 1053]]},
   {"id": "4-10", "round": 2, "part": "seam", "from": 0.05, "to": 0.15, "kind": "GONE", "img": "hall.webp", "what": "round two’s wind is gone at once", "at": [[450, 780]]},
