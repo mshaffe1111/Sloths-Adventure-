@@ -151,7 +151,7 @@ export class Sky {
   /** where he comes up in this lane's wind: beside her ledge, not in it */
   private comesUp(k: number) { return Math.min(this.R.lanes[k], this.R.nest.x - SKY.ledge.half - 26); }
   private lanes(dt: number, p: GuardHim, tell: GuardTell | null) {
-    if (this.gave) { this.h += (SKY.sits - this.h) * Math.min(1, dt * 2.4); this.d = p.x < this.x ? -1 : 1; if (this.h < SKY.sits + 6) this.to('down'); return; }
+    if (this.gave) { /* (down beside him, not on him) */ this.x += (p.x + (p.x > this.mid ? -230 : 230) - this.x) * Math.min(1, dt * 2.4); this.h += (SKY.sits - this.h) * Math.min(1, dt * 2.4); this.d = p.x < this.x ? -1 : 1; if (this.h < SKY.sits + 6) this.to('down'); return; }
     const N = this.n, R = this.R, low = this.tired ? SKY.storey[1] + (this.easy ? SKY.sinks * (this.misses - SKY.lower) : 0) : 0, to = low ? Math.max(SKY.lowest, this.flies - low) : this.flies; this.h += (to - this.h) * Math.min(1, dt * 1.6);
     const reach = (R.x1 - R.x0) / 2 - SKY.wing - 30, at = this.tired ? this.spot : this.mid + Math.sin(this.t * (this.easy ? 0.42 : 0.55)) * reach; if (!this.above) { this.d = this.tired ? (p.x < this.x ? -1 : 1) : Math.cos(this.t * (this.easy ? 0.42 : 0.55)) < 0 ? -1 : 1; this.x += Math.max(-170 * dt, Math.min(170 * dt, at - this.x)); }
     if (!tell) return;

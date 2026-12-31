@@ -179,7 +179,7 @@ test('WHO ONLY STANDS (the lead, 12-30, after the cold read): every round has an
     const asks = [0, ...q.asks.filter(([, k]) => /^Dot|^marks|^lows|^falls|^brings/.test(k)).map(([c]) => c), q.c]; for (let k = 1; k < asks.length; k++) assert.ok(asks[k] - asks[k - 1] < 20, `${who}: nothing from ${asks[k - 1].toFixed(1)} to ${asks[k].toFixed(1)}`);
     if (i === 1) { const at = q.asks.find(([, k]) => k === 'tired')![0], dot = q.asks.find(([c, k]) => c > at && k.startsWith('Dot'))![0]; assert.ok(dot - at < 12, `${who}: Dot after ${(dot - at).toFixed(1)}`); }
     if (i === 1 && s === 'normal') { const a = q.asks.map(([, k]) => k), r = a.indexOf('rested'); assert.ok(r > 0 && a.indexOf('marks', r) - r < 4 && a.slice(a.indexOf('tired'), r).every((k) => k !== 'marks'), 'she rests, and then she comes'); assert.ok(a.indexOf('Dot: Thumb up in the wind, and hold!') > r); }
-    if (i === 1 && s === 'easy') { assert.ok(q.t.q.g.count[1].given); q.t.run(2); assert.ok(q.t.S.h < SKY.sits + 8, `down she comes: ${q.t.S.h}`); assert.ok(q.t.q.g.hasSaid('There. I was landing anyway.')); }
+    if (i === 1 && s === 'easy') { assert.ok(q.t.q.g.count[1].given); q.t.run(2); assert.ok(q.t.S.h < SKY.sits + 8, `down she comes: ${q.t.S.h}`); assert.ok(Math.abs(q.t.S.x - q.t.p.x) > 170, 'beside him'); assert.ok(q.t.q.g.hasSaid('There. I was landing anyway.')); }
     if (i === 2) { assert.equal(q.t.S.egg.mode, 'his'); assert.ok(q.t.q.g.hasSaid('Here. Like this. Carefully.')); assert.equal(q.asks.filter(([, k]) => k === 'falls').length, SKY.sets); }
   }
 });
