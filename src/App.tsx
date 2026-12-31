@@ -1506,7 +1506,7 @@ export default function App() {
       {/* The ending: it carries a line for every keepsake the player found */}
       {screen === 'ending_story' && (
         <StoryPlayer
-          panels={finalePanels(foundIds)}
+          panels={finalePanels(foundIds, thornHeart)}
           finishLabel="The End" finishIcon="heart"
           onFinish={() => setScreen(endTagPanels(foundIds, thornHeart).length ? 'ending_tag' : 'story_ending')}
         />
