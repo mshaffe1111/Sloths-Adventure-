@@ -10,7 +10,7 @@ import { lessonDotLine, lessonOfLine, lessonSaidBy, goalNear, goalTooNear, lesso
 import { DotSay } from '../../game/dotSay.ts';
 import { PUZZLE_STEPS, laidAhead, laidSoon } from '../../game/dotTips.ts';
 import { dotLine, dotText, engineGuideLine, passedKeys, swapLine } from '../../game/dotLines.ts';
-import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx, wholeHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type LessonPlace, type LineMoment, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
+import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx, wholeHoldPx, noteSaid, roomMaySay, readMs, stepsAside, storyWaits, wordCount, type GuideLine, type LessonPlace, type LineMoment, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
 import { breathFellAt } from '../../game/breathAim.ts';
 import { ownLineOf } from '../../game/ownWords.ts'; // (ENG-W6MUD)
 import { MoveWatch, StruggleWatch, deathCause, ropeLine, waterWarned, inDanger, needsEyes, type StruggleHelp } from '../../game/dotGuideWatch.ts';
@@ -1270,11 +1270,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       run.wasInRoom = inRoom;
       // (a reveal begins with a story aside up: it steps out of the way, and comes back after)
       // (one he has read and left, Showing.away, does not)
-      if (v.reveal && !run.wasReveal && run.queue.cur?.line.kind === 'story') {
-        const { line: l, away } = run.queue.cur;
-        run.queue.clear((q) => q.key === l.key, run.clock, true);
-        if (!away) run.queue.push(l, run.clock);
-      }
+      if (v.reveal && !run.wasReveal) stepsAside(run.queue, run.clock);
       run.wasReveal = v.reveal;
       run.engineNow = latest.current.engine;
       run.lastEnv = { played: v.t * 1000, danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, offFeet: !v.onFeet, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px, py: run.view.py, eyes: needsEyes(run.view),
