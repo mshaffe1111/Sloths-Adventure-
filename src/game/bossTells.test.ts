@@ -1,15 +1,10 @@
 /**
- * Every attack is seen coming (2026-10-26, QA play of 1-10): Venom Fang's lunge has a rear-back of at least 0.6 s with a hiss,
- * and Dot's tip for it comes well before the first one.
- * The idle gap and the on-screen wind-ups are checked in the real fights in bossFair.test.ts.
+ * What a hit on a guardian who is still fought says (6-10, 10-10). The old fights' other promises went with them (0.10.32): that every blow is seen coming, that a body hurts nobody and Dot's first word
+ * stands long enough are asked of each guardian now by guardianAll.test.ts and guardianFair.test.ts.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { BossPlay } from './bossPlay.ts';
 import { hitLabel, hitsLeft } from './bossHits.ts';
-import { bodyHurts } from './bossAI.ts';
-import type { BossEntity } from './types.ts';
 
 test('the hit pop says what came off the bar: half a hit, one, or two', () => {
   // Venom: 12 hit points, 6 segments (2 a segment). A jab (1) from full takes half, the next one a whole segment
@@ -21,69 +16,4 @@ test('the hit pop says what came off the bar: half a hit, one, or two', () => {
   // a hook on a stunned boss (3) can take two at once: it says so
   assert.equal(hitsLeft(3, 12, 6) - hitsLeft(0, 12, 6), 2);
   assert.equal(hitLabel(2, 0, true, 100), '2 hits');
-});
-
-test("6-10 on a fresh phone: Dot's first-time tips are said (the opening, and each move the first time), and the new look keeps them", async () => {
-  const { swapLine } = await import('./dotLines.ts');
-  const sim = new BossPlay('6-10');
-  sim.skipEntrance();
-  // every move once
-  const seen = new Set<string>();
-  for (let i = 0; i < 30 * 120 && seen.size < Object.keys(sim.def.moves).length; i++) {
-    sim.frame(i % 40 < 20 ? { left: true } : { right: true });
-    if (sim.boss.ai!.state === 'tell' && sim.boss.ai!.move) seen.add(sim.boss.ai!.move);
-    if (i === 30 * 20) sim.boss.hp = Math.floor(sim.boss.maxHp * 0.6);
-  }
-  const said = sim.guides.map((g) => g.text);
-  const want = [sim.def.guide!.start!, ...Object.entries(sim.def.moves).filter(([k, m]) => m.guide && seen.has(k)).map(([, m]) => m.guide!)];
-  assert.ok(want.length >= 2, `tips to check: ${want.length}`);
-  for (const w of want) {
-    assert.ok(said.includes(w), `never said: "${w}"`);
-    // the new look says Matt's words for a line, or the line itself; it never cuts a boss tip
-    const sw = swapLine(w, '6-10');
-    assert.ok(!sw || sw.text, `the new look cuts "${w}"`);
-  }
-});
-
-test("2-10: a move's first wind-up, when Dot names it, runs long enough to read her line before it strikes", () => {
-  const sim = new BossPlay('2-10');
-  sim.skipEntrance();
-  const moves = { ...sim.def.moves };
-  for (const k of Object.keys(sim.def.moves)) if (k !== 'tailWhip') delete (sim.def.moves as Record<string, unknown>)[k];
-  try {
-    for (let i = 0; i < 30 * 30 && sim.tells.length < 3; i++) sim.frame(i % 60 < 30 ? { left: true } : { right: true });
-    const [first, second] = sim.tells;
-    assert.ok(first.dur >= 1.5, `the first tail winds up for ${first.dur.toFixed(2)} s`);
-    assert.ok(Math.abs(second.dur - sim.def.moves.tailWhip.tell) < 0.1, `later ones for ${second.dur.toFixed(2)} s`);
-    const tip = sim.guides.find((g) => /^Tail!/.test(g.text))!;
-    assert.ok(tip && tip.t <= first.t0 + 0.05, 'the tip comes as the wind-up begins');
-  } finally {
-    Object.assign(sim.def.moves, moves);
-  }
-});
-
-test('3-10: Pokey standing against him through his wind-ups is never hurt before a move begins', () => {
-  const sim = new BossPlay('3-10');
-  sim.skipEntrance();
-  const log = (sim.e as unknown as { bossHurtLog: Array<{ by: string; state: string; move: string | null }> }).bossHurtLog;
-  let tells = 0;
-  let was = '';
-  for (let i = 0; i < 30 * 60; i++) {
-    // glued to his side, with no safe time after a hit (so every touch that would hurt is logged)
-    const b = sim.boss;
-    sim.p.x = b.x - b.width / 2 + 10;
-    sim.p.y = sim.arena.floor - sim.p.height;
-    sim.p.vx = 0;
-    sim.p.invincibleTimer = 0;
-    sim.p.hp = sim.p.maxHp;
-    sim.frame();
-    const st = sim.boss.ai?.state ?? '';
-    if (st === 'tell' && was !== 'tell') tells++;
-    was = st;
-  }
-  assert.ok(tells >= 5, `only ${tells} wind-ups in a minute`);
-  assert.deepEqual(log.filter((h) => h.state === 'tell' && !h.by.startsWith('hazard')), [], 'hurt during a wind-up');
-  assert.ok(!log.some((h) => h.by === 'body'), 'hurt by touching his body');
-  // (and the moves themselves still land: the test would pass for a boss that never hurt)
-  assert.ok(log.some((h) => h.state === 'act'), 'never hurt by a move either');
 });
