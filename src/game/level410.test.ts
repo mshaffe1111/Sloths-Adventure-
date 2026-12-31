@@ -49,7 +49,7 @@ test('in the real engine it opens in round one, and she speaks', () => {
   assert.equal(q.length, 1); for (let i = 0; i < 90; i++) r.frame({}); assert.equal(q[0].g.i, 0); assert.ok(q[0].g.hasSaid('Nothing climbs my cliffs.'));
 });
 test('THE END TITLE KEEPS OFF THE NEST (the lead, 12-30): with no word up, what the card has to stand clear of is the nest, and sideways it stands left of it', () => {
-  const r = new RealPlay('4-10', 1), q = (r.e as unknown as { pieces: GuardianPiece[] }).pieces.find((k) => k.kind === 'guardian')!; q.g.word = null; const h = q.mouth.head!, n = EAGLE_SKY.nest;
+  const r = new RealPlay('4-10', 1), q = (r.e as unknown as { pieces: GuardianPiece[] }).pieces.find((k) => k.kind === 'guardian')!; q.g.word = null; const n = EAGLE_SKY.nest, her = q.mouth.head!; assert.ok(her.x1 - her.x0 < 100 && her.y > EAGLE_SKY.floor - 330 && her.x0 > 40, 'in the fight it is her own face, and no wider: Dot keeps off it'); q.g.part = 'over'; /* (the card stands only then: GuardianPiece.stands) */ const h = q.mouth.head!;
   assert.ok(h.x0 <= n.x - 90 && h.x1 >= n.x + 74, 'the whole of it, twigs and slab'); const at = endCardAt(844, 390, { x0: h.x0 * 0.86, x1: h.x1 * 0.86, y0: 40 }); assert.ok(844 - at.right <= h.x0 * 0.86);
 });
 test('THE COLLAR (the lead, 12-30): its stone burns all through the fight, goes out on the ground, and is back, faintly, in the last picture; it never falls, for it is in the paint', () => {
