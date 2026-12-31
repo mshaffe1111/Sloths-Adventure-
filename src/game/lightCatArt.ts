@@ -50,8 +50,8 @@ function cap(c: C, x: number, F: number, up: number, lit: boolean, press: number
   if (spots !== undefined && e > 0.5) SPOTS.forEach(([a, b, r], i) => { const awake = lit || spots > i, X = x + a * 100 * s, Y = F - h + b; if (awake) glow(c, X, Y, 95 * breath, 0.75, GOLD); c.fillStyle = awake ? '#fff3c4' : '#7a83ab'; c.beginPath(); c.ellipse(X, Y, r * e, r * 0.62 * e, 0, 0, 7); c.fill(); });
 }
 /** `part`: its shine lies behind Pokey, and it itself before him */
-export function drawBead(c: C, H: CatHall, t: number, which: 'both' | 'shine' | 'bead' = 'both') {
-  const b = H.bead, bites = b.mode === 'mouth' ? EASED.get(H)?.mouth : undefined; if (b.mode === 'under' || b.h < 0) return; const bx = bites?.x ?? b.x, y = bites?.y ?? H.R.floor - b.h, out = H.mode === 'flat' ? Math.max(0, 1 - Math.max(0, H.t - CAT.pat) * 5) : 1, last = b.mode === 'last'; if (out <= 0) return;
+export function drawBead(c: C, H: CatHall, t: number, which: 'both' | 'shine' | 'bead' = 'both', /** he has it in his hand: he, as he is drawn */ him?: { x: number; y: number; facing: number }) {
+  const held = H.bead.mode === 'held' && him, b = held ? { ...H.bead, ...H.inHand(him) } : H.bead, bites = b.mode === 'mouth' ? EASED.get(H)?.mouth : undefined; if (b.mode === 'under' || b.h < 0) return; const bx = bites?.x ?? b.x, y = bites?.y ?? H.R.floor - b.h, out = H.mode === 'flat' ? Math.max(0, 1 - Math.max(0, H.t - CAT.pat) * 5) : 1, last = b.mode === 'last'; if (out <= 0) return;
   if (which !== 'bead') { const beat = 1 + 0.05 * Math.sin(t * 6); glow(c, bx, y, (last ? 62 : 165) * beat, 0.6 * out, LEAF); glow(c, bx, y, (last ? 34 : 74) * beat, 0.95 * out, GOLD); } if (which === 'shine') return;
   const r = (last ? 5.5 : 10.5) * (0.6 + 0.4 * out);
   // (sparks that come after it, and a small cross of light)

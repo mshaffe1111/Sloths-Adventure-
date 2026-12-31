@@ -33,6 +33,8 @@ export interface GuardWord {
   /** the round it belongs to (0 first); unset: every one, but said once */
   round?: number;
   at?: number;
+  /** (3-10, 12-30) a cue that may be said again, each time it is asked for, and is seen on the page each time (as a help is) */
+  again?: true;
   /** unset: the guardian himself */
   who?: GuardSpeaker;
 }
@@ -86,10 +88,10 @@ export interface GuardTell {
   cue(name: string, /** (ENG-W5F) this very moment: what is being said breaks off (a row says it of one word: GuardWord.cuts) */ now?: boolean): void;
   /** (ENG-W5F) the n-th of those words has been begun: for a round that waits for an answer */
   told(name: string, n?: number): boolean;
-  /** (ENG-W5F) the round itself sees that he does not know what to do: its help line, now (said once) */
-  help(): void;
-  /** (W8-PITCH-2) what is being said is over, and what waits to be: something else begins */
-  hush(): void;
+  /** (ENG-W5F) the round itself sees that he does not know what to do: its help line, now (said once; `again`: once more, he still does not) */
+  help(again?: true): void;
+  /** (W8-PITCH-2) what is being said is over, and what waits to be: something else begins. `help`: only a help line, for it is wrong from now on */
+  hush(only?: 'help'): void;
 }
 /** ONE ROUND'S RULE: all a builder writes of it */
 export interface GuardRound {
@@ -164,8 +166,8 @@ export class Guardian {
     missed: (x, soft) => this.missed(x, soft),
     cue: (name, now) => { const n = this.waiting.length; this.speak('cue', (w) => w.cue === name); if (now && this.waiting.length > n) { this.waiting = this.waiting.splice(n); this.word = null; this.gap = 0; } },
     told: (name, n = 1) => { const w = this.row.words.filter((q) => q.when === 'cue' && q.cue === name && (q.round ?? this.i) === this.i)[n - 1]; return !w || this.heard.has(w.text); },
-    help: () => this.speak('help'),
-    hush: () => { this.waiting = []; this.word = null; },
+    help: (again) => { if (again) for (const w of this.row.words) if (w.when === 'help' && (w.round ?? this.i) === this.i && !this.isUp(w)) this.said.delete(w.text); const n = this.waiting.length; this.speak('help'); if (this.waiting.length > n) { this.helps.n++; this.helps.t = 0; this.helps.tries = this.tries; } },
+    hush: (only) => { this.waiting = only ? this.waiting.filter((w) => w.word.when !== only) : []; if (!only || this.word?.word.when === only) this.word = null; },
   };
   private missed(x: number, soft = false): 'heart' | 'free' | 'nothing' {
     if (this.part !== 'plays' || this.safe > 0) return 'nothing';
@@ -190,8 +192,10 @@ export class Guardian {
   /** a play cut off goes on in this round. False: there is none such */
   resume(i: number): GuardEvent[] | null { if (!(i > 0 && i < this.rounds.length)) return null; for (const w of this.row.words) if ((w.round ?? 9) < i) this.said.add(w.text); this.goes(i, 'set'); return this.take(); }
   private take() { const o = this.out; this.out = []; return o; }
+  /** it is being said, or about to be */
+  private isUp(w: GuardWord) { return this.word?.word === w || this.waiting.some((q) => q.word === w); }
   private speak(when: GuardWord['when'], pick?: (w: GuardWord) => boolean) {
-    for (const w of this.row.words) if (w.when === when && (w.round ?? this.i) === this.i && !this.said.has(w.text) && (!pick || pick(w))) { this.said.add(w.text); if (w.cuts) { this.word = null; this.gap = 0; this.waiting = []; } this.waiting.push({ word: w, t: 0 }); }
+    for (const w of this.row.words) if (w.when === when && (w.round ?? this.i) === this.i && (!this.said.has(w.text) || (w.again && !this.isUp(w))) && (!pick || pick(w))) { this.said.add(w.text); if (w.cuts) { this.word = null; this.gap = 0; this.waiting = []; } this.waiting.push({ word: w, t: 0 }); }
   }
   /** `up`: the level's own card stands before the picture */
   step(dt: number, him: GuardHim, up = false): GuardEvent[] {

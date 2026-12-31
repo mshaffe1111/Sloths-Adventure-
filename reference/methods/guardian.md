@@ -36,6 +36,7 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 | `GUARD.reads.flies` | base | ENG-W89 | a word of Dot's stands so much longer, for she flies up with it first |
 | `winds(g)` | cast | ENG-W6HERD | **every guardian of a level has to say it:** he only winds up, nothing he does can cost a heart yet. `guardianAll.test.ts` finds every level by its row and holds him to it |
 | `outOfReach` | cast | ENG-W5F, ENG-W6HERD | nobody gets to him (lava, water): the test then lets the hand stand as near as it is let, and is red if he is reached after all |
+| word `again`, `tell.help(true)`, `tell.hush('help')` | row, tell | ENG-W6HERD | a line that may be said more than once and is seen each time; the help once more; and off with a help line that is wrong from now on |
 | `notYet` | round | ENG-W6HERD | true while the round cannot yet be played (he is out of the picture): Dot's help waits, and the time without getting on is not counted |
 | `steps`, `tugs`, `unstruck` | cast | ENG-W6BASKET | every step BEFORE the rule: `steps(dt, host, g)`; a pull down (`PieceHost.tug`); a miss that throws nobody |
 | `hush`, `tapBegins`, `tapUndone` | tell, round | W8-PITCH-2 | end what is said; bite as the finger comes down |

@@ -46,8 +46,8 @@ export const CAT_CAST: GuardianCast = {
   },
   draw(c, layer, host, g) {
     const H = hallOf(g), over = H.mode === 'leaps' || H.flat < 1.2;
-    if (layer === 'world') { drawHall(c, H, host.view, host.t); drawBead(c, H, host.t, 'shine'); if (!over) drawCat(c, H, host.t); if (H.bead.mode !== 'held') drawBead(c, H, host.t, 'bead'); }
-    else if (layer === 'front') { if (over) drawCat(c, H, host.t); if (H.bead.mode === 'held') drawBead(c, H, host.t, 'bead'); /* (one thing over his head at a time) */ if (!g.word) drawMarks(c, H); }
+    if (layer === 'world') { drawHall(c, H, host.view, host.t); drawBead(c, H, host.t, 'shine', host.player); if (!over) drawCat(c, H, host.t); if (H.bead.mode !== 'held') drawBead(c, H, host.t, 'bead'); }
+    else if (layer === 'front') { if (over) drawCat(c, H, host.t); if (H.bead.mode === 'held') drawBead(c, H, host.t, 'bead', host.player); /* (one thing over his head at a time) */ if (!g.word) drawMarks(c, H); }
   },
   // (under his paw: flat as a leaf, and then himself again)
   hero(c, host, g) { const f = hallOf(g).flat; if (f > 0.75) return false; const p = host.player, k = f < 0.55 ? 0.36 : 0.36 + 0.64 * ((f - 0.55) / 0.2); c.save(); c.translate(p.x, p.y); c.scale(1 + 0.45 * (1 - k), k); c.translate(-p.x, -p.y); const did = drawHeroSprite(c, { ...p, vx: 0, vy: 0 }, host.t); c.restore(); return did; },
