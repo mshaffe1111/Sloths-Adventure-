@@ -116,7 +116,7 @@ export class LampRoadPiece implements StagePiece {
   /** ONE FROM BEHIND HAS HAD HIM (ROAD.backs) */
   private fromBehind(n: { s: LampStand; r: StandRun; i: number }, q: Fire, host: PieceHost) {
     const B = ROAD.backs, k = ++n.r.backs; if (n.s.behind === undefined || k < B.hits) return;
-    if (n.s.warns && k % B.hits === 0 && k / B.hits <= B.says) { this.say('warns', () => host.help?.(n.s.warns!, { key: `road:behind:${n.i}:${k}`, now: true })); this.log.push({ t: host.t, what: 'told', stand: n.i }); }
+    if (n.s.warns && k % B.hits === 0 && k / B.hits <= B.says) { this.say('warns', () => host.help?.(n.s.warns!, { key: `road:behind:${n.i}:${k}`, about: 'road', now: true })); this.log.push({ t: host.t, what: 'told', stand: n.i }); }
     const l = n.s.lamps.map((l, i) => ({ l, i })).filter((a) => !!a.l.by && n.r.lit[a.i] < 0 && a.l.x > host.player.x).sort((a, b) => a.l.x - b.l.x)[0]; if (!l || (host.easy && n.r.byHelp)) return; /* (on Easy the other help lights a lamp as well: never two in a row, or the room plays itself) */
     const f = this.fires.send({ kind: q.spec.kind, y: q.spec.y, side: 1, from: q.x, to: l.l.x + 60, speed: ROAD.speed * B.on, leaps: true }, host); f.phase = 'fly'; f.t = 0; this.goesOn.add(f);
   }
@@ -141,7 +141,7 @@ export class LampRoadPiece implements StagePiece {
       this.fires.sparks.burst(l.x, q.y, 9, 150);
       this.say('lamp', () => sound.playRoadStep(NOTES[(lit - 1) % NOTES.length]));
       this.log.push({ t: host.t, what: 'lamp', stand: n.i });
-      host.moment?.(ROAD_MOMENTS.lamp);
+      host.moment?.(ROAD_MOMENTS.lamp); host.helped?.('road');
       if (l.petal) { this.petals.push({ x: l.x, y: n.s.floor - l.up - 10, t: -ROAD.burns }); n.r.next = Math.max(n.r.next, this.t + ROAD.climb); this.log.push({ t: host.t, what: 'petal', stand: n.i }); host.moment?.(ROAD_MOMENTS.petal); }
       break;
     }
@@ -192,7 +192,7 @@ export class LampRoadPiece implements StagePiece {
       const s = n.s, cold = s.lamps.filter((l, k) => !l.petal && n.r.lit[k] < 0), sure = this.fires.list.filter((q) => q.past && cold.some((l) => q.x > l.x && catches(l, s.floor, q.spec))).length;
       // (a wick that hangs high: the next one waits till this one has shown him that it goes by under it. Else it is on its way at his legs while he gets up on the stone)
       const high = !!s.rounds || cold.some((l) => l.wick > 0), flying = this.fires.list.filter((q) => high || !q.past).length + (sure >= cold.length ? 1 : 0), had = n.r.acts.length, queued = n.r.queue.length, asked = n.r.asked, throws = stepStand(n.s, n.r, this.t, flying, act, host.easy);
-      if (!this.told.has(n.i) && lostAt(n.s, n.r)) { this.told.add(n.i); this.say('told', () => host.help?.(n.s.tells!, { key: `road:tells:${n.i}`, now: true })); this.log.push({ t: host.t, what: 'told', stand: n.i }); }
+      if (!this.told.has(n.i) && lostAt(n.s, n.r)) { this.told.add(n.i); this.say('told', () => host.help?.(n.s.tells!, { key: `road:tells:${n.i}`, about: 'road', now: true })); this.log.push({ t: host.t, what: 'told', stand: n.i }); }
       if (n.r.asked > asked) { this.say('asks', () => sound.playRoadStep(n.r.asked % 2 ? 12 : 3)); this.log.push({ t: host.t, what: 'asks', stand: n.i }); }
       // (the light has seen him: a note, high for a hop, low for a duck)
       if (n.r.acts.length > had) { const hop = n.r.acts.at(-1)!.kind === 'low'; this.say('copies', () => sound.playRoadStep(hop ? 12 : 3)); }
