@@ -36,6 +36,7 @@ Whoever sat on her has her after him: once, and on Normal once more, aimed where
 - What a frame takes from you it may use twice: `mouth().head` places her words AND says where her face is. A box made wide for the first told Dot a face as wide as her wings.
 - Play on the joined tree before you call it done: the card that stayed 14 s was in neither half alone.
 - A hand that knows the rule never tries the silly thing again and again. Constant hands do (always to her, always to the wind, to and fro, leaf held): ask how long each is in the air and how long it gets nowhere. A child is one of them.
+- Count who SEES a help before you propose it. My drift for who came down beside her was for everybody: being tipped off counted as well. And ask of every miss how it ended, step by step: what looked like "beside her" was, more than half the time, a thumb that still pushed and carried him out of the wind.
 
 ## Open
 1. A hop that clears her 0.3 s early or late (the lead's rule, for a child) is one the code's ordinary hand nearly never misses: what she costs a person is to be read off persons.
