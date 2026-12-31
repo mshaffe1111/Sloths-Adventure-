@@ -32,7 +32,7 @@ export class GuardianPiece implements StagePiece {
    
     if (row.rounds[0].room) room(row.rounds[0].room);
   }
-  private him(host: PieceHost): GuardHim { const p = host.player, G = host.glass?.(), old = this.fresh.holds(); return { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: !!G?.on, pushes: old ? 0 : G?.pushes ?? 0, swings: host.swings ?? 0, blow: p.attackMove, ducks: p.ducking }; }
+  private him(host: PieceHost): GuardHim { const p = host.player, G = host.glass?.(), old = this.fresh.holds(); return { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: !!G?.on, pushes: old ? 0 : G?.pushes ?? 0, swings: host.swings ?? 0, blow: p.attackMove, ducks: p.ducking, hangs: !!p.hanging, still: p.clawStill ?? 0 }; }
   step(dt: number, host: PieceHost) {
     const g = this.g;
     if (this.stands !== null && !this.done && (this.stands -= dt) <= 0) this.wins(host);
@@ -55,7 +55,7 @@ export class GuardianPiece implements StagePiece {
       this.log.push({ t: host.t, e });
       if (e.what === 'round') {
         const R = g.at; if (e.how === 'walks') continue; if (R.room) this.room(R.room);
-        if (e.how === 'set') host.setDown?.(R.start, R.floor, R.faces ?? 1);
+        if (e.how === 'set') { p.hanging = false; /* (ENG-W6BASKET: hanging, he was not set down at all) */ host.setDown?.(R.start, R.floor, R.faces ?? 1); }
         host.flagAt?.(R.start, R.floor); if (g.i > 0 && e.how !== 'back') host.keep?.(R.start, R.floor, [g.i]);
         // (the thumb that was down as the rule turned is the old rule's: he stands till a new one comes. On the way to it he walks on: it is his own way)
         if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();

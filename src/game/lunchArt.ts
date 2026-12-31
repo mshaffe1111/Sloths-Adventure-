@@ -16,9 +16,9 @@ function pic(what: Food): HTMLCanvasElement | null {
   shape(g, what, f.w, f.h); g.strokeStyle = INK; g.lineWidth = 2.4; g.lineJoin = 'round'; g.stroke(); g.fillStyle = '#5b7a3a'; g.beginPath(); g.ellipse(f.w / 2, 6, 7, 3.4, 0, 0, 7); g.fill(); g.lineWidth = 1.6; g.stroke(); baked.set(what, c); return c;
 }
 /** a fruit, its middle at (x, y); `vine`: it hangs from there. One that is gone leaves its stalk */
-export function drawFood(c: G, what: Food, x: number, y: number, o: { vine?: number; hangs?: boolean; k?: number } = {}): void {
+export function drawFood(c: G, what: Food, x: number, y: number, o: { vine?: number; /** and there it is tied (x) */ from?: number; hangs?: boolean; k?: number } = {}): void {
   const f = FOOD[what], k = o.k ?? 1, top = y - (f.h * k) / 2;
-  if (o.vine !== undefined) { c.lineCap = 'round'; for (const [s, w] of [[INK, 6], ['#6c8f45', 3]] as const) { c.strokeStyle = s; c.lineWidth = w; c.beginPath(); c.moveTo(x, o.vine); c.lineTo(x, o.hangs ? top + 6 : top - 4); c.stroke(); } }
+  if (o.vine !== undefined) { c.lineCap = 'round'; for (const [s, w] of [[INK, 6], ['#6c8f45', 3]] as const) { c.strokeStyle = s; c.lineWidth = w; c.beginPath(); c.moveTo(o.from ?? x, o.vine); c.lineTo(o.hangs ? x : o.from ?? x, o.hangs ? top + 6 : Math.min(top - 4, o.vine + 26)); c.stroke(); } }
   if (!o.hangs) return; const q = pic(what); if (q) c.drawImage(q, x - (f.w * k) / 2, top, f.w * k, f.h * k);
 }
 /** THE BAR: his spear lying down, its point to the right, and on it what he has, the first at the point; what is wanted yet are small notches, a gap from course to course */

@@ -85,7 +85,7 @@ export interface GuardianRow {
 export const guardCard = (r: Pick<GuardianRow, 'name' | 'won'>): string => `${r.won ?? 'GOOD NIGHT'} · ${r.name.toUpperCase()}`;
 
 /** what a round may know of him this step */
-export interface GuardHim { x: number; y: number; vx: number; vy: number; grounded: boolean; facing: number; /** a thumb is on the glass, and pushes that way */ thumb: boolean; pushes: -1 | 0 | 1; /** (ENG-W5F) his blows so far, and which one is going on, for a cast with `fists` */ swings?: number; blow?: string; /** (ENG-W5F) he ducks */ ducks?: boolean }
+export interface GuardHim { x: number; y: number; vx: number; vy: number; grounded: boolean; facing: number; /** a thumb is on the glass, and pushes that way */ thumb: boolean; pushes: -1 | 0 | 1; /** (ENG-W5F) his blows so far, and which one is going on, for a cast with `fists` */ swings?: number; blow?: string; /** (ENG-W5F) he ducks */ ducks?: boolean; /** (ENG-W6BASKET) he hangs by his hands; and for so long he has hung still (s) */ hangs?: boolean; still?: number }
 export interface GuardTell {
   /** he has one more (or so many) */
   got(n?: number): void;

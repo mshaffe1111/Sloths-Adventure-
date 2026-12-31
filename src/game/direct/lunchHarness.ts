@@ -3,26 +3,31 @@
  * A toy HARNESS (generalitycheck.ts exempts *Harness.ts). The words are drafts.
  */
 import type { GuardianRow } from '../guardian.ts';
-import { POOL, ROOTS } from '../lunchCast.ts';
+import { COURSES, POOL } from '../lunchCast.ts';
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 export * from '../lunchCast.ts';
 export const REAVER_TOY = '6-88';
 
-const bank = POOL.y - POOL.bank, start = { start: POOL.x + ROOTS[0].a + 26, floor: POOL.y - ROOTS[0].up, room: { x0: POOL.x - 760, x1: POOL.x + 760 } };
+const bank = POOL.y - POOL.bank, C = COURSES, at = (i: number, x: number, up: number) => ({ start: C[i].x + x, floor: POOL.y - up, room: { x0: C[i].x - 700, x1: C[i].x + 700 } });
 export const REAVER_ROW: GuardianRow = {
-  cast: 'diner', name: 'Marsh Reaver', need: 3, easyNeed: 3, rounds: [{ ...start }, { ...start, comes: 'stays' }, { ...start, comes: 'stays' }], seam: { secs: 1.8 }, windows: false,
+  cast: 'diner', name: 'Marsh Reaver', need: 3, easyNeed: 3, rounds: [at(0, -174, 128), { ...at(1, 0, 60), comes: 'set' }, { ...at(2, -174, 128), comes: 'set' }], seam: { secs: 2.4, dark: true }, windows: false,
   words: [
-    { when: 'opens', round: 0, text: 'Mm. Feet.' }, { when: 'cue', cue: 'excuse', round: 0, text: 'Excuse me.' }, { when: 'cue', cue: 'ate 1', round: 0, text: 'Oh! Fig. More, please.' }, { when: 'help', round: 0, who: 'Flicker', text: 'Stand over a fruit! He stabs up!' }, { when: 'free', round: 0, who: 'Flicker', text: 'No fruit there. Find another one!' },
-    { when: 'won', round: 0, text: 'Excuse me. That was the soup.' }, { when: 'opens', round: 1, text: 'Next course.' }, { when: 'help', round: 1, who: 'Flicker', text: 'Over a fruit! Then he gets that.' }, { when: 'given', text: 'I will have that one, then.' },
+    { when: 'opens', round: 0, text: 'Mm. Feet.' }, { when: 'cue', cue: 'excuse', round: 0, text: 'Excuse me.' }, { when: 'cue', cue: 'ate 1', round: 0, text: '...Oh. Fig.' }, { when: 'help', round: 0, who: 'Flicker', text: 'Stand over a fruit! He stabs up!' },
+    { when: 'cue', cue: 'mine', text: 'Mine.', again: true }, { when: 'won', round: 0, text: 'That was the soup.' },
+    { when: 'opens', round: 1, text: 'More water. More lunch.' }, { when: 'cue', cue: 'again', round: 1, text: 'And the feet, please.' }, { when: 'help', round: 1, who: 'Flicker', text: 'Up! Hang over a fruit. Hold still!' }, { when: 'won', round: 1, text: 'Hrmph. Heavy.' }, { when: 'given', text: 'I will have that one, then.' },
     { when: 'opens', round: 2, text: 'And one more.' }, { when: 'help', round: 2, who: 'Flicker', text: 'Fruit first. Then feet.' }, { when: 'end', at: 0.4, text: 'Hrmph. Good.' },
   ],
   end: { moments: [], lasts: 4 }, won: 'STILL HUNGRY',
 };
 const block = (x0: number, x1: number, y: number, thick: number): Floor => ({ x0, x1, y, thick }) as Floor;
 export function reaverLayout(_s: Setting): DirectLayout {
-  const W = 2 * POOL.x, x0 = POOL.x - POOL.half, x1 = POOL.x + POOL.half;
+  const W = C[2].x + 800, edges = [0, ...C.flatMap((c) => [c.x - POOL.half, c.x + POOL.half]), W];
   return {
-    width: W, height: POOL.bed + 300, spawn: { x: start.start, floor: start.floor }, endsSelf: true, exit: { x: W - 60, floor: bank }, dotAway: true,
-    beats: [{ name: 'his pool', x0: 0, x1: W, floors: [block(0, x0, bank, 620), block(x1, W, bank, 620)], water: [{ kind: 'gray', x0, x1, y: POOL.y, bed: POOL.bed, roots: ROOTS.map((r) => ({ x0: POOL.x + r.a, x1: POOL.x + r.b, up: r.up })) }], guardian: REAVER_ROW }],
+    width: W, height: POOL.bed + 500, spawn: { x: REAVER_ROW.rounds[0].start, floor: REAVER_ROW.rounds[0].floor }, endsSelf: true, exit: { x: W - 60, floor: bank }, dotAway: true,
+    beats: [{
+      name: 'his pool', x0: 0, x1: W, floors: [0, 2, 4, 6].map((i) => block(edges[i], edges[i + 1], bank, 820)), guardian: REAVER_ROW,
+      water: C.map((c) => ({ kind: 'gray' as const, x0: c.x - POOL.half, x1: c.x + POOL.half, y: POOL.y, bed: POOL.bed, roots: c.roots.map((r) => ({ x0: c.x + r.a, x1: c.x + r.b, up: r.up })) })),
+      clawRoots: C.flatMap((c) => (c.long ? [{ x0: c.x + c.long.a, x1: c.x + c.long.b, y: POOL.y - c.long.up - 38, catch: true as const, roll: true as const, from: 'both' as const }] : [])),
+    }],
   };
 }
