@@ -18,7 +18,7 @@ On ENG-W6MUD's 39afc934b0, for the release after 0.10.32. The line in all films:
 
 **Who runs at once** (right and hopping from the first moment; all seconds by which a picture came later than he did): 5-7 26.8 without, 4.5 with. 6-9 0 and 0.
 
-**A good line** (no limit; the middle of three each): the card's change with B -0.50 s (10-10) to +0.06 (9-6) in nine levels; 7-8 +0.32, measured again: SEVEN8.
+**A good line** (no limit; the middle of three each): the card's change with B -0.50 s (10-10) to +0.06 (9-6) in nine levels; 7-8 +0.32, and in six more tries each +0.07 (3.04 to 3.11 s).
 
 ## Since last night
 - **Hidden dependencies are in the lists**: a first view that waits for a sheet which is never drawn itself. The search found them in 15 levels (3-1, 3-5, 3-8, 4-8, 5-7, 7-2, 7-3, 7-4, 7-6, 7-7, 7-8, 8-2, 8-5, 8-6, 8-10).
@@ -26,7 +26,7 @@ On ENG-W6MUD's 39afc934b0, for the release after 0.10.32. The line in all films:
 - **3-3 on Easy**: its frogs are not in the view with the first files alone, and no single file is the reason. Not in the lists, not looked into; the search costs its test two minutes.
 - S-1 is recorded like the rest.
 
-CHECKED: all ten world tests on both settings (with the new questions: is all of the first view fetched first, does it wait for anything else), LATER
+CHECKED: all ten world tests on both settings (with the new questions: is all of the first view fetched first, does it wait for anything else), 378 neighbours on 848e30ad20 (stageQuality and those after it in the row were still running as this was written), tsc, generality, knowncheck, artcheck, chunkcheck, filelist.
 NOT RUN: the full list, a phone.
 
 Still open: a guardian's last round is walked by a random thumb only, not by the hand that wins (the lead, 12-30).

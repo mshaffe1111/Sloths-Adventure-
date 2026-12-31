@@ -1,0 +1,13 @@
+5-7 dist-z tap to standing 45.0 got to x 2994.0 from 617.0
+   enemies/soldier-anim.webp: he is there at 2.5 s, it is in at 20.9 s: 18.4 s late
+   backdrops/w5high2-sky.webp: he is there at 11.8 s, it is in at 19.6 s: 7.8 s late
+   backdrops/w5night-mid.webp: he is there at 11.8 s, it is in at 12.1 s: 0.3 s late
+   backdrops/w5night-near.webp: he is there at 11.8 s, it is in at 12.1 s: 0.3 s late
+   late in all 26.8 s
+5-7 dist-y tap to standing 43.2 got to x 2874.0 from 617.0
+   backdrops/w5high2-sky.webp: he is there at 12.1 s, it is in at 16.6 s: 4.5 s late
+   late in all 4.5 s
+6-9 dist-z tap to standing 45.8 got to x 3598.0 from 297.0
+   late in all 0 s
+6-9 dist-y tap to standing 43.4 got to x 3391.0 from 297.0
+   late in all 0 s
