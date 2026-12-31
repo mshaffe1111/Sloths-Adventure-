@@ -330,3 +330,16 @@ test("PREDATOR READ on a real stage: on 1-9, every awake boa of its cast is a 'p
   for (const c of reads) assert.ok(Math.abs(c.bits - creatureBits(freezeWindow(BOA, 'normal')!)) < 1e-9, c.note);
   assert.ok(!r.challenges.some((c) => c.kind === 'creature' && /boa/i.test(c.note)), 'a boa priced as a plain creature');
 });
+
+// ---- NOT READ, never 0 (ENG-W5T, 12-31; the lead) ----
+import { NotRead } from './score.ts';
+test('a level without a way, and one with nothing on its way that the meter knows, is NOT READ: never a 0, which reads as the easiest of all', () => {
+  const ask = (id: string, s: 'normal' | 'easy') => { try { return scoreStage(id, s, 1, new Map()).raw; } catch (e) { if (e instanceof NotRead) return e; throw e; } };
+  for (const s of ['normal', 'easy'] as const) {
+    for (const [id, why] of [['4-3', /no way found/], ['4-9', /no way found/], ['5-6', /no way found/], ['8-4', /nothing on it that it can price/]] as const) {
+      const r = ask(id, s); assert.ok(r instanceof NotRead, `${id} ${s}: ${r}`); assert.match(r.message, why); assert.match(r.message, new RegExp(`^not read: ${id} ${s} seed 1: `));
+      assert.ok(r.pieces.some((q) => q.startsWith('platform:')), 'and what it is made of is still said');
+    }
+    const one = ask('1-2', s); assert.ok(typeof one === 'number' && one > 0, `1-2 ${s}: ${one}`);
+  }
+});
