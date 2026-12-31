@@ -214,6 +214,8 @@ export const BOSS_STORIES: Record<number, BossStory> = {
   },
 };
 
+/** the guardians one has just met in their own colours: the wash made the Drake brown and the blue cat gray (the lead, 12-30: a child must see it is the same one) */
+const CLEAR = new Set([3, 9]);
 const BOSS_MOODS: Record<number, SceneMood> = { 3: 'glow', 6: 'dusk', 8: 'night', 9: 'dusk', 10: 'storm' };
 /** Dot travels with Pokey in every world except the ones where she has gone to find a way in (6 and 7) and the last, where she is lost in the thorns */
 const DOT_WITH = new Set([1, 2, 3, 4, 5, 8, 9]);
@@ -262,7 +264,7 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
       name: [kind === 'intro' ? 'BOSS' : story.won ?? 'VICTORY', bossName.toUpperCase()].filter(Boolean).join(' · '),
       w: world,
       m: BOSS_MOODS[world] ?? 'day',
-      base: { particles: world === 9 ? 'embers' : world === 10 ? 'rain' : 'sparkles' },
+      base: { particles: world === 9 ? 'embers' : world === 10 ? 'rain' : 'sparkles', ...(CLEAR.has(world) && { clear: true as const }) },
     },
     beats,
   );
@@ -293,7 +295,7 @@ export function thornbarkPanels(kind: 'intro' | 'defeat'): StoryPanel[] {
     return b;
   });
   return chapter(
-    { name: /* (freed, his line has just stood on the card over the last picture: here his name alone) */ kind === 'intro' ? 'THE HOLLOW · THORNBARK' : 'THORNBARK', w: 7, m: 'night', base: { particles: 'sparkles' } },
+    { name: /* (freed, his line has just stood on the card over the last picture: here his name alone) */ kind === 'intro' ? 'THE HOLLOW · THORNBARK' : 'THORNBARK', w: 7, m: 'night', base: { particles: 'sparkles', clear: true /* (his level is in broad daylight, and he is brown there) */ } },
     beats,
   );
 }
