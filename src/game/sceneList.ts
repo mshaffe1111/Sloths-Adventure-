@@ -9,7 +9,6 @@
 import { INTRO_PANELS } from './storyIntro.ts';
 import { WORLD_GATE, WORLD_MID, WORLD_STORIES } from './storyWorlds.ts';
 import { BOSS_STORIES, bossPanels, bossSpeaksFirst, thornbarkPanels } from './storyBosses.ts';
-import { victoryPanels } from './victoryScenes.ts';
 import { AFTER_BOSS, MEMORIES, type MemoryId } from './storyChapters.ts';
 import { endTagPanels, finalePanels } from './storyFinale.ts';
 import { GUARDIANS, WORLD_NAMES } from './badges.ts';
@@ -130,7 +129,7 @@ export function scenePanels(e: SceneEntry, c: SceneContext): StoryPanel[] {
     case 'boss':
       return bossPanels(w, 'intro', c.bossName(w), false);
     case 'beaten':
-      return victoryPanels(w, c.bossName(w)) ?? bossPanels(w, 'defeat', c.bossName(w));
+      return bossPanels(w, 'defeat', c.bossName(w));
     default:
       return [];
   }
@@ -148,7 +147,7 @@ export const KIND_LABEL: Record<SceneKind, string> = {
   mid: 'A note from Meeca',
   gate: 'Before the guardian',
   boss: 'The guardian appears',
-  beaten: 'Victory',
+  beaten: 'Afterwards',
   memory: 'Flashback',
   tower: 'The Tower',
   turn: 'Story',

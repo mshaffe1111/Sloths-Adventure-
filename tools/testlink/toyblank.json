@@ -505,6 +505,61 @@
    "the gray toy stands in World 8's place: its bough kit is drawn flat instead (pieces/grayPiece.ts)": [
     "kits/w8.webp"
    ]
+  },
+  "w910": {
+   "the gray toy stands in World 8's place: its wood, ground, plants and kit are drawn flat instead (pieces/grayPiece.ts)": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "kits/w8.webp",
+    "proto/props-atlas.webp"
+   ]
+  },
+  "cat": {
+   "the engine asks for it on every stage; a gray toy has none of it": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "proto/props-atlas.webp"
+   ],
+   "the gray toy stands in World 8's place: its bough kit is drawn flat instead (pieces/grayPiece.ts)": [
+    "kits/w8.webp"
+   ]
+  },
+  "eagle": {
+   "the engine asks for it on every stage; this toy brings its own hall": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "proto/props-atlas.webp"
+   ],
+   "it stands in World 4's place: its bough kit is not laid here (whosHigherArt.ts paints the floor)": [
+    "kits/w4.webp",
+    "kits/w8.webp"
+   ]
+  },
+  "w210": {
+   "the gray toy stands in World 2's place: its wood, ground, bough kit and props are drawn flat instead (pieces/grayPiece.ts)": [
+    "backdrops/w2-far.webp",
+    "backdrops/w2-mid.webp",
+    "backdrops/w2-near.webp",
+    "backdrops/w2-sky.webp",
+    "ground/w2.webp",
+    "kits/w2.webp",
+    "props/w2-props.webp"
+   ],
+   "the engine asks for it on every stage; a gray toy has none of it": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "proto/props-atlas.webp"
+   ]
+  },
+  "tea": {
+   "the engine asks for it on every stage; her parlour has none of it": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "proto/props-atlas.webp"
+   ],
+   "the toy stands in World 8's place, and her parlour covers it": [
+    "kits/w8.webp"
+   ]
   }
  }
 }

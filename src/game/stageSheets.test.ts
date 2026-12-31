@@ -31,7 +31,7 @@ test('4-2 gets World 4 ready: both kit sheets, the World 4 props, nothing else',
 });
 
 test('every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the direct level, direct/level33.ts) its painted walking giant (giantArt.ts: its body, legs, prints, ring and wall) and its painted threads (humArt.ts) and no creature sheet: its frogs are drawn in code', () => {
-  for (let m = 1; m <= 9; m++) {
+  for (let m = 1; m <= 10; m++) {
     const s = stageSheets(lvl(`3-${m}`), on);
     assert.deepEqual(s.slice(0, 2), ['kit:3', 'w3-props'], `3-${m}`);
   }
@@ -56,9 +56,13 @@ test("Dot's flight gets her own sheets only (it draws no platforms)", () => {
 });
 
 test('a boss lair and a generated stage get only what they draw', () => {
-  // a boss lair draws no painted platforms and is not hand-built: its boss's minions (3-10's Prowler calls none) and Dot's perch
-  assert.deepEqual(stageSheets(lvl('3-10'), on), ['perch', ...everyStage(3)]);
-  assert.deepEqual(stageSheets(lvl('1-10'), on), ['foe:goldsnake', 'perch', ...everyStage(1)]);
+  // a boss lair draws no painted platforms and is not hand-built: its boss's minions and Dot's perch
+  // (ENG-W6HERD 12-30: 3-10 stood here, the old Prowler's lair. It is a level laid by hand now, direct/level310.ts, so it is held to the World 3 stages' list above; and every lair that is left is held to this one)
+  const lairs = levels.filter((l) => l.objectiveType === 'boss_lair' && !DIRECT_LEVELS[l.id] && !HAND_STAGES[l.id] && !isGen2Stage(l));
+  assert.ok(lairs.length, 'no old lair is left: this half of the test holds nothing');
+  for (const l of lairs) assert.deepEqual(stageSheets(l, on).filter((k) => !k.startsWith('foe:')), ['perch', ...everyStage(l.worldIndex)], l.id);
+  // (1-10 is a level laid by hand now, direct/level110.ts, and draws World 1's ground: its kit with the rest; ENG-W6MUD)
+  assert.deepEqual(stageSheets(lvl('1-10'), on).filter((k) => !k.startsWith('foe:')), ['kit:1', 'perch', ...everyStage(1)]);
   // a generated stage: the kit when painting is on, and every creature its world's generator can place (rolled with the stage)
   // (found by property, not by id: the first stage of a later world the old generator still rolls whole, with its world's own water; none left
   //  THROWS. It was World 5's until 5-6 and 5-8 became direct levels, 12-22: Worlds 8 to 10 now, their painted animals and bad water with it)

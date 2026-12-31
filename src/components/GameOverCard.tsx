@@ -7,6 +7,7 @@ import { HeroPose } from './HeroPose.tsx';
 import { ClrChips, ClrRibbon, type ChipSpec } from './ClrParts.tsx';
 import { floraChip, showsScore, totalKills, tuckeredLine } from './stageSummary.ts';
 import { shouldOfferHelp } from '../game/assist.ts';
+import { stageTitle } from '../game/extraStages.ts';
 
 /** how long the card takes no taps after it opens (AN-1) */
 export const TAP_GUARD_MS = 500;
@@ -68,7 +69,7 @@ export const GameOverCard: React.FC<GameOverCardProps> = ({ levelConfig, score, 
         </div>
 
         <div className="clr-main">
-          <div className="clr-stage">{levelConfig.secret ? 'Secret stage' : `Stage ${levelConfig.id}`} &middot; {levelConfig.name}</div>
+          <div className="clr-stage">{stageTitle(levelConfig.id)} &middot; {levelConfig.name}</div>
 
           <div className="clr-praise lost">
             <b>Out of lives</b>

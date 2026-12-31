@@ -65,7 +65,6 @@ export const W4_FRAMES = {
   ribbonLog: { x: 1608, y: 516, w: 227, h: 168 },
   rock: { x: 824, y: 1038, w: 138, h: 138 },
   rockMoss: { x: 428, y: 880, w: 166, h: 153 },
-  rockPillar: { x: 482, y: 0, w: 116, h: 361 },
   shardA: { x: 1569, y: 1322, w: 52, h: 64 },
   shardB: { x: 1625, y: 1322, w: 42, h: 58 },
   shardC: { x: 1709, y: 1322, w: 47, h: 48 },

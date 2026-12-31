@@ -1,5 +1,5 @@
 /**
- * ONLY WORLDS 1 AND 5 NEED WORLD 1'S SHEET (the lead, 12-29; firstKit.ts; ENG-W6LEAF): 14.6 MB of picture memory in all but four of the other levels. A level that does hold one of its few pictures asks for it before it opens; the journal's
+ * ONLY WORLDS 1 AND 5 NEED WORLD 1'S SHEET (the lead, 12-29; firstKit.ts; ENG-W6LEAF): 14.6 MB of picture memory in all but five of the other levels. A level that does hold one of its few pictures asks for it before it opens; the journal's
  * log asks when its page is drawn; and nothing in the ground, the climbs or the boughs of those worlds reaches for it
  */
 import './headlessDom.ts';
@@ -15,10 +15,10 @@ const asked = [] as string[], was = globalThis.Image, first = /props-atlas/;
 class Loads { onload: null | (() => void) = null; onerror: null | (() => void) = null; complete = true; width = 2048; height = 2048; naturalWidth = 2048; naturalHeight = 2048; url = ''; decode() { return Promise.resolve(); } get src() { return this.url; } set src(v: string) { this.url = v; asked.push(v); queueMicrotask(() => this.onload?.()); } }
 const canvas = () => { const drawn: string[] = []; const ctx = new Proxy({} as Record<string, unknown>, { get: (o, k) => (k in o ? o[k as string] : k === 'drawImage' ? (im: { src?: string }) => { drawn.push(im?.src ?? 'baked'); } : k === 'canvas' ? { width: 800, height: 600 } : k === 'getTransform' ? () => ({ a: 1, d: 1, e: 0, f: 0 }) : k === 'measureText' ? () => ({ width: 10 }) : /^create/.test(String(k)) ? () => ({ addColorStop() {} }) : () => undefined), set: (o, k, v) => { o[k as string] = v; return true; } }); return { ctx: ctx as unknown as CanvasRenderingContext2D, drawn }; };
 const settle = () => new Promise((r) => setTimeout(r, 5)), on = { hand: true, paint: true }, DONE = [2, 3, 4, 6, 7, 8, 9, 10];
-/** the levels after World 1 (and out of World 5) that hold one of its pictures: World 2's swinging lianas, and 2-8's golden seed */
-const HOLD = ['2-1', '2-4', '2-8', '2-9'];
+/** the levels after World 1 (and out of World 5) that hold one of its pictures: World 2's swinging lianas (2-10's in round two), and 2-8's golden seed */
+const HOLD = ['2-1', '2-4', '2-8', '2-9', '2-10'];
 
-test('a level asks for World 1\'s sheet only if it holds one of its pictures, on both settings: four of them do', () => {
+test('a level asks for World 1\'s sheet only if it holds one of its pictures, on both settings: five of them do', () => {
   assert.deepEqual(DONE.filter(leansOnFirst), []); assert.ok(leansOnFirst(1) && leansOnFirst(5));
   const found = new Set<string>(); let n = 0;
   for (const l of generateAllLevels().filter((q) => DONE.includes(q.worldIndex))) for (const s of ['normal', 'easy'] as const) { n++;

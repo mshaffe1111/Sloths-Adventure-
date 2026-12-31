@@ -355,6 +355,7 @@ class SoundEngine {
   playThornCreak() { this.c.fx('thornCreak'); }
   /** one soft beat of very large wings, somewhere below (8-6's second shadow; ENG-SWIM) */
   playSheBeats() { this.c.fx('sheBeats'); }
+  playCatPurr(loud = 0.8) { this.c.fx('catPurr', Math.round(loud * 9)); }
   playSleepersBreathe() { this.c.fx('sleepersBreathe'); }
   stoneSays(say: 'ha' | 'wakes' | 'no' | 'stirs' | 'home', beat = 0) { if (say === 'wakes') this.c.fx('giantBreath'); this.c.stoneSays(say, beat); }
   /** a teapot's lid tapping and its whistle rising before it pours (`step` 0..7: pieces/darePiece.ts) [ENG-W5F] */

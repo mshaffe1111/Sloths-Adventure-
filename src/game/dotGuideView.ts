@@ -141,6 +141,9 @@ export interface GuideView {
   lostWatch?: boolean;
   /** only the level's own words are said (ownWords.ts; ENG-W6MUD) */
   ownWords?: boolean;
+  /** (ENG-W6BASKET) he is met by a guardian (guardian.ts), whose rounds have help of their own: the page's own for a second death in one spot, for going to and fro and for kicks in the air keeps quiet
+   *  ("That spot again. Slow down and look first." stood 11 s over 5-10, 12-30) */
+  met?: boolean;
   levelH: number;
   enemies: readonly GuideEnemy[];
   platforms: readonly GuidePlatform[];

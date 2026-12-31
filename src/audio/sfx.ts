@@ -419,6 +419,13 @@ export const SFX: Record<string, Fx> = {
     const t = core.ctx.currentTime, d = out(core, 0.8);
     for (const [at, f0, f1, peak] of [[0, 760, 340, 0.085], [0.12, 1180, 560, 0.04]] as const) noise(core, { t: t + at, type: 'bandpass', f0, f1, q: 1, peak, attack: 0.55, dec: 1.35, dst: d, pink: true });
   },
+  /** [ENG-W6HERD] a very big cat who would never admit it purrs (lightCat.ts): a stroke in, and a longer, lower one out, both rattling some 25 times a second. `arg` its loudness, 1 to 9. Its weight is over 500 Hz, where a phone has a voice */
+  catPurr(core, _k, arg = 7) {
+    const t = core.ctx.currentTime, v = Math.max(1, Math.min(9, arg)) / 9, d = out(core, 0.75); d.gain.value *= 0.46 * v ** 1.3;
+    throat(core, d, { t, len: 0.72, f0: 74, f1: 82, mouth: [[600, 4, 1], [1080, 5, 0.6], [1900, 5, 0.18]], peak: 0.7, attack: 0.16, rattle: 27 });
+    throat(core, d, { t: t + 0.82, len: 1, f0: 70, f1: 60, mouth: [[520, 4, 1], [920, 5, 0.65], [1650, 5, 0.16]], peak: 0.9, attack: 0.14, rattle: 24 });
+    noise(core, { t: t + 0.82, type: 'bandpass', f0: 1500, f1: 900, q: 1, peak: 0.05, attack: 0.2, dec: 0.7, dst: d, pink: true });
+  },
   /** [ENG-W6HERD] one word out of a very great stone (pieces/rollerPiece.ts, the arms): far down, it swells, opens and is shut off */
   stoneWord(core) {
     const t = core.ctx.currentTime, d = out(core, 0.85);

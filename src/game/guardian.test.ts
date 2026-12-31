@@ -105,6 +105,8 @@ test('the windows beside his hearts, and the card', () => {
 test('his words are never over his face: over his head, or beside it on the side where Pokey is not', () => {
   const c = new Proxy({ canvas: { clientWidth: 844 }, measureText: (s: string) => ({ width: s.length * 11 }) } as Record<string, unknown>, { get: (o, k) => o[k as string] ?? (() => {}), set: () => true }) as unknown as CanvasRenderingContext2D, head = { x0: 334, x1: 466, y: 200 }, v = (w: number, h: number) => ({ x: 0, y: 0, w, h, zoom: 1 });
   for (const him of [100, 700]) { const b = bubble(c, 'I saw that. Stand still when I look.', { x: 400, y: 90, head }, v(844, 390), 1, him)!; assert.ok(b.x1 < head.x0 || b.x0 > head.x1); assert.equal(b.x0 > head.x1, him < 400); assert.ok(b.x0 >= 0 && b.x1 <= 844); }
+  // (sideways, at the left end: never under the lives' badge, nor at the right under the menu; from low down it may go to the edge. "Th... woke up. Not me.", DIRECT-63, 12-30)
+  for (const y of [70, 120, 160]) for (const x of [20, 125, 780, 830]) { const b = bubble(c, 'That one woke up. Not me.', { x, y, head: { x0: x - 50, x1: x + 50, y: y + 60 } }, v(844, 390), 1, 400)!; assert.ok(b.x0 >= 116 || b.y0 >= 96, `${x} ${y}: ${b.x0} ${b.y0}`); assert.ok(b.x1 <= 844 && b.y0 >= 56); }
   const up = bubble(c, 'I saw that. Stand still when I look.', { x: 400, y: 400, head: { ...head, y: 480 } }, v(844, 1800), 1, 100)!; assert.ok(up.y1 < 400);
 });
 test('a row\'s faults are found, each of them; the two of the toy have none', () => {
@@ -129,7 +131,7 @@ test('a sloppy thumb: a short touch that came to nothing is a tap; one that rest
 });
 test('MY HOOKS IN SHARED FILES, each alive: the level carries the row, the piece is started, the toys have their addresses, the plain windows are drawn', async () => {
   const T = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'); assert.equal((T.sim.stage as { guardian?: GuardianRow }).guardian?.cast, 'watchman'); assert.ok(T.q);
-  const { toyNumbers } = await import('./threadFixtureStage.ts'); for (const k of [GUARDIAN_TOY, GUARDIAN_WAY]) assert.ok(toyNumbers().includes(k), k);
+  const { toyNumbers } = await import('./threadFixtureStage.ts'); for (const k of [GUARDIAN_TOY, GUARDIAN_WAY, '8-76']) assert.ok(toyNumbers().includes(k), k);
   registerHooks({ load: (url, ctx, next) => (url.endsWith('.css') ? { format: 'module', source: '', shortCircuit: true } : next(url, ctx)) });
   const { PageWindows } = await import('../components/PageWindows.tsx'), { renderToStaticMarkup } = await import('react-dom/server'), { createElement } = await import('react'), count = { rounds: 3, round: 1, need: 3, read: 1, glows: 1 };
   const plain = renderToStaticMarkup(createElement(PageWindows, { count: { ...count, plain: true, needs: [5, 4, 3] } })), hers = renderToStaticMarkup(createElement(PageWindows, { count })), n = (h: string, w: RegExp) => (h.match(w) ?? []).length;

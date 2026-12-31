@@ -4,18 +4,18 @@
  * second half, all of World 7 and World 10 (wayside.ts dotPresent), so those cards are Pokey's own thought, never Dot's.
  * BossCards.tsx takes its line from here once polish-c and polish-dot meet.
  */
+import { BOSS_STORIES } from './storyBosses.ts';
 import { dotPresent } from './wayside.ts';
 
 /** by world (11: Thornbark's secret Hollow) */
 export const BOSS_CARD_TEXT: Readonly<Record<number, string>> = {
   1: 'When the floor flashes, get off it!',
-  2: 'He rolls hard. Hit him while he is dizzy.',
+  2: 'Get on his back, Pokey! Mind his mouth!',
   3: 'He fades away. Turn and find him!',
-  4: 'Stay close to the rocks, Pokey.',
+  4: 'Her own wind can lift you, Pokey.',
   5: 'Jump the venom, then hit what glows.',
   6: 'Low sweep, jump. High swipe, duck.',
   8: 'Low rings, jump. High rings, stay down.',
-  9: 'Fire comes at chest height. Duck or jump!',
   10: 'The last giant. Hit whatever glows!',
   11: 'His eyes go red? Back to the old roots.',
 };
@@ -26,3 +26,6 @@ export function bossCardLine(world: number, secret = false): { who: 'Dot' | 'Pok
   const text = BOSS_CARD_TEXT[key] ?? 'Watch for the red glow.';
   return { who: secret || dotPresent(world, 10) ? 'Dot' : 'Pokey', text };
 }
+
+/** Dot's tip on a guardian's card in the satchel: the one from the talk before his level, or, where that is over twelve words, her line on his card */
+export const guardianTip = (world: number): string => { const t = BOSS_STORIES[world].tip ?? ''; return t && t.split(/\s+/).length <= 12 ? t : BOSS_CARD_TEXT[world] ?? t; };

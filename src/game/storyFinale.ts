@@ -29,7 +29,8 @@ const MONARCH = say('Night-Wing Monarch');
 
 /** the guardians on the fortress walls in full colour: a cast string (Thornbark listens from his hollow, far away) */
 const wallX = (w: number) => 0.07 + (w - 1) * 0.0905;
-const WALL = Array.from({ length: 10 }, (_, i) => `B${i + 1}@${wallX(i + 1).toFixed(3)}^.74*.34${i + 1 > 5 ? '<' : '>'}`).join(' ');
+/** (who is drawn before whom, so that every face is free, upright too, where they stand close: her wing lay over the cat's just as he spoke, the Monarch's over the Golem's, and the cat before the crown Crocus says he has kept. The eagle flies, so a little higher) */
+const WALL = [1, 4, 3, 2, 5, 6, 8, 7, 9, 10].map((n) => `B${n}@${wallX(n).toFixed(3)}^${n === 4 ? '.7' : '.74'}*.34${n > 5 ? '<' : '>'}`).join(' ');
 /** a beat that leaves the painted room and plays on the stage's own scenery */
 const OUT = { plate: undefined as string | undefined };
 const zoomOn = (x: number) => ({ ...OUT, zoom: 2.4, focusX: x, focusY: 0.66 });
@@ -38,12 +39,12 @@ const zoomOn = (x: number) => ({ ...OUT, zoom: 2.4, focusX: x, focusY: 0.66 });
  * Drake sitting across from him, stiff and formal (and Dot over the heap, about the sock) */
 /** (framed wide enough that the sitting Drake's head stays in the picture sideways) */
 const CAVE = { plate: 'drake-cave', zoom: 1.12, focusX: 0.58 };
-const DRAKE_CAVE = 'P:happy@.44*.95 TS:pot@.54 DR:sit@.76*.7<';
-const DRAKE_CAVE_DOT = 'P:happy@.44*.95 TS:pot@.54 DR:sit@.76*.7< D:puzzled@.3^.5';
+const DRAKE_CAVE = 'P:happy@.38*.95 TS:pot@.49 DR:sit@.76*.7<';
+const DRAKE_CAVE_DOT = 'P:happy@.38*.95 TS:pot@.49 DR:sit@.76*.7< D:puzzled@.26^.4';
 /** embarrassed about the cosy */
-const DRAKE_COSY = 'P:happy@.44*.95 TS:pot@.54 DR:bowed@.76*.85< D@.3^.5';
+const DRAKE_COSY = 'P:happy@.38*.95 TS:pot@.49 DR:bowed@.76*.85< D@.26^.41';
 /** the tea poured: Pokey's cup by him, the Drake's in both claws */
-const DRAKE_TEA = 'P:happy@.44*.95 TS:cup0@.53 DR:cup@.76*.85<';
+const DRAKE_TEA = 'P:happy@.38*.95 TS:cup0@.475 DR:cup@.76*.85<';
 /** at the tea table: Pokey, Meeca, Dot, and the General in the chair at the head of the table, the one the Queen dusted every morning */
 const TEA = 'P:happy@.2*.9 M:happy@.42*.9 GV:sit@.72*1.12 D@.5^.5*.9';
 /** the same table a minute earlier: the General has his cup and is looking at that chair */
