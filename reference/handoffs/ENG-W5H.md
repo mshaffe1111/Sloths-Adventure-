@@ -1,11 +1,13 @@
-# ENG-W5H: turnover (Thu 12-31, morning)
+# ENG-W5H: turnover (Thu 12-31, 2:25 PM ET)
+
+**The jump test is made:** 20604849e0 on 98ec656143 (`src/game/guardianJumps.test.ts`, `seenThings.ts`, the list `guardianJumps.known.json`, one line in knowncheck.mjs). Red on 6-10's 41986cc68c, green on 3696f9ca7f. What it finds in the seven going out: `reference/qa-reports/ENG-W5H/guardians-film/jumps/README.md`. NOTHING of it is cured: the lead says what is, and who. Who cures one takes its line off the list. My "all seven clean" below was true round his head only.
 
 **State:** done for release 0.10.32. Its final hash is ENG-W6MUD's ff10a71fee: guardianFair 55 of 55, guardianStubborn 15 of 15, all seven guardians filmed on it and clean. All I made is in it: the frame, guardianFair.test.ts, guardianStubborn.test.ts, their shared guardianAsk.ts, the pace list, Dot's card.
 **The stubborn hand (the lead, 12-31):** twelve hands that do one thing for ever, from the first or after 3 or 7 s well played. It found 4-10's loop, 3-10's corner and silences, 5-10's 22 s; all cured and in. A new guardian is found by itself; his cast needs its line in SIGNS (guardianAsk.ts).
 **Read first:** `reference/qa-reports/ENG-W5H/guardians-film/README.md`.
 **6-10, for the release after 0.10.32:** ENG-W6BASKET's 3696f9ca7f, clean on film given and played, both ways up (`guardians-film/6-10/README.md`), guardianFair and guardianStubborn green. My 2e26dda96a and 2682245e03 are in it: his sign, guardianAll on the real Easy (in 0.10.32 it plays Normal twice; run by hand on ff10a71fee it is green), standing signs that excuse nothing.
 **Next step:** on the next join: guardianFair, guardianStubborn, guardianAll, then the film (tools beside the page).
-**After the release (the lead):** who taps three times in 5 s where nothing answers hears it ONCE from Dot, "No fists, Pokey. Not with this one.", in the frame, for every guardian without a deed by a tap. Then `jumps.ts.txt` (beside the page) as a test in src/game. 9-5's two small finds stand in the note below.
+**After the release (the lead):** who taps three times in 5 s where nothing answers hears it ONCE from Dot, "No fists, Pokey. Not with this one.", in the frame, for every guardian without a deed by a tap. 9-5's two small finds stand in the note below.
 
 ---
 

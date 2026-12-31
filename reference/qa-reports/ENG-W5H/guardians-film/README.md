@@ -6,7 +6,9 @@ The real game, a phone's page (390 x 844 and 844 x 390), stills off its own canv
 
 **On what:** `given/` and 2-10's close-up: the final hash ff10a71fee966fa3038bb75f27b50b06541d968b. `taps/`: 8ec77efbb1 (3-10 with its cure). 9-10's whole end: 0605fabef0.
 
-## Given on Easy, both ways up: all 42 sheets looked at, all seven guardians CLEAN
+**CORRECTED Thu 12-31, 2:25 PM ET: "all seven CLEAN" below was too much said.** It is true of what I looked at: his head and what is round it, still by still. The jump test (`src/game/guardianJumps.test.ts`, 20604849e0) lays the whole picture beside the one before it and finds jumps in six of the seven, and one more in 6-10, that I had not seen or not named: `jumps/README.md`.
+
+## Given on Easy, both ways up: all 42 sheets looked at, all seven guardians CLEAN round his head
 | Guardian | How the rounds end for who never touches | Cured since the first film, and seen cured on the final hash |
 |---|---|---|
 | 1-10 | 1 and 3 by themselves, 2 given | round two's jump of 600 px |
