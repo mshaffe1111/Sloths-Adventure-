@@ -25,6 +25,16 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**3:45 PM, Thu 12-31, lane look.** Matt has not answered yet: push for 0.10.32; the otter (6-10).
+- **0.10.33 IS FROZEN: 41abfe22f996fc77fbaf585d2ef00b8af358d383** (t-eng-w6mud), with ENG-STEPFOOT's part B 848e30ad20 and ENG-W6A 784a445f0d last.
+  Seven shares of the whole list run through about 4:35 (ENG-W6MUD, ENG-W9HEAT, ENG-W5T, ENG-W5F, DIRECT-61, 62, 63); I play 1-10, 3-10, 5-10,
+  4-10, 9-10, then 1-4 and 5-7. REL-52 prepares version, What's New, dealing, PR text on their own branch; the full run on GitHub starts only
+  when 0.10.32 is on main.
+- **0.10.34, ready pieces:** 4-10 ENG-W5G 0750351fce; 9-10 ENG-W5F 3f1357c3c5; 6-10 46d4347592 (my three plays CHECKED: child 81 s/3, hitter
+  82 s/3, lost 148 s/1, no life lost; on Matt's yes); ENG-W5D 397c3ccdbb. In work: ENG-W5H (5-10, 2-10, S-1, 1-10 jumps), ENG-STEPFOOT
+  (a help line comes back every 20 s for who stands still, 40 s for who is lost: seven levels fell silent; then cheaper world tests),
+  ENG-W6LEAF's old builders on the frozen tree.
+
 **3:11 PM, Thu 12-31, lane look.** Matt has not answered yet: push for 0.10.32; the otter (new noon pictures sent 2:49 and 2:54 PM).
 - **0.10.33, the join:** d851b6fcb0 (with ENG-W6LIGHTS e3bf611e5c). To come: ENG-STEPFOOT part B, ENG-W6A, lists, frozen about 4:30.
 - **0.10.34, ready pieces (pictures looked at by me):** 4-10 ENG-W5G 0750351fce; 9-10 ENG-W5F ed08452c67 (the last two blows by 4:30; ruling: a
