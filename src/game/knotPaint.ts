@@ -93,7 +93,7 @@ function necked(v: KnotView, q: Pose, t: number): Pt[] {
   const w = v.pts, all = smoothed([...w.slice(0, -1), q.at], (i) => (v.bears && i < 5 ? TAUT : ROUND)), line = alive(all, t, v.head === 'gk' || v.head === 'looks' || v.head === 'bliss' ? 5 : 3.4, v.bears ? w[3].x + 1 : -Infinity);
   // (the last of it is his neck's)
   let cut = 0; const shorter = (need: number) => { while (line.length > 3 && cut < need) { const a = line[line.length - 2], b = line[line.length - 1]; cut += Math.hypot(b.x - a.x, b.y - a.y); line.pop(); } }, comes = () => { const s = line.at(-1)!, b = line[line.length - 2], m = Math.max(0.1, Math.hypot(s.x - b.x, s.y - b.y)); return { x: (s.x - b.x) / m, y: (s.y - b.y) / m }; };
-  shorter(84); let e = comes(); const on = line.at(-1)!, back = e.x * q.way.x + e.y * q.way.y < -0.2 || (q.at.x - on.x) * q.way.x + (q.at.y - on.y) * q.way.y < 0; if (back) { shorter(v.weave ? 96 : 150); e = comes(); } const s = line.at(-1)!;
+  shorter(84); let e = comes(); const on = line.at(-1)!, back = !v.darts && (e.x * q.way.x + e.y * q.way.y < -0.2 || (q.at.x - on.x) * q.way.x + (q.at.y - on.y) * q.way.y < 0); if (back) { shorter(v.weave ? 96 : 150); e = comes(); } const s = line.at(-1)!;
   // (he has to turn round: he swings out and comes back under his head in arcs)
   if (back) { const bow = bowed(s, e, q.at, q.way, q.f); if (bow) { line.push(...bow); return line; } }
   const d = Math.hypot(q.at.x - s.x, q.at.y - s.y), H = Math.min(back ? 90 : 46, d * (back ? 0.52 : 0.42));
