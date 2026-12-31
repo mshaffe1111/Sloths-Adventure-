@@ -4,7 +4,7 @@ From the lead's list of Thu 12-31, 5:18 PM ET. The list closes at 8:00 PM; the j
 
 | # | Who | Hash | What | State |
 |---|---|---|---|---|
-| 1 | ENG-STEPFOOT | fe01e9fdebfd96750b388cf13ba43df5063b8d19 | Dot's help comes back, by one rule | tried, fits; their clip check still runs; 9-5's second line comes on top |
+| 1 | ENG-STEPFOOT | 30c1d034c7066e6af99f6fe795ccd56728efeebd (its first commit fe01e9fdebfd96750b388cf13ba43df5063b8d19) | Dot's help comes back, by one rule; said again it goes by itself; 9-5 by turns in two ways | tried, no clash; the clip check was made on the first commit only, so a whole one belongs to the joined tree; their cheaper world tests only if here by 8:00 PM |
 | 2 | ENG-W5D | 397c3ccdbb928d3236279d54c7e2f2f273d2ab0e | small nudges on a slow phone | tried, fits |
 | 3 | W8-PITCH-2 | 0cc0667458ebada9f380174e3a286e83ee6834e3 | a capital on the goal board of a second try | tried, fits |
 | 4 | ENG-W5H | bf5f992778e3cf62528a883a7c604af9fd89b919 | the guardians' jumps, seven cures in ONE head, with ENG-W5F's 3f1357c3c5 | tried, no clash; its tests run on the join now; gen2 comes with the whole list |
@@ -20,7 +20,7 @@ From the lead's list of Thu 12-31, 5:18 PM ET. The list closes at 8:00 PM; the j
 
 Tried head of 1, 2, 3 on 89d4e7a246: 02702f63359701ec50900cb53173554fc49f7003 (types clean; its 236 touched test files run to the end, none red).
 Tried head of 1, 2, 3, 4 and 8 on 89d4e7a246: 39d1ff5b9f26dab01fbcc690b208864aceb5abdd (its tests run now).
-With row 6 on top: 9e343d999625cbaebdd4d23d3a13aae5471128bc; with rows 9 and 12: 574882ca51c082c6563a5e85e66616806b14bcda.
+With row 6 on top: 9e343d999625cbaebdd4d23d3a13aae5471128bc; with rows 9 and 12: 574882ca51c082c6563a5e85e66616806b14bcda; with row 1's second commit: 9b305919d70c5fcd7e8f6f4d3b15790a4ff89919.
 Row 4's 50 guardian test files run on the join: none red. Row 6's 8 (types clean, known lists PASS): none red.
 
 ## Row 7, what leaves the players' style sheet
