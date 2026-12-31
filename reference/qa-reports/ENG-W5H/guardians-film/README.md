@@ -14,10 +14,16 @@ The real game, a phone's page (390 x 844 and 844 x 390), stills off its own canv
 | 3-10 | clean: she stays where she sits, the mushrooms grow | clean | clean |
 | 4-10 | clean | clean: her words no longer lie over her face | ends by itself. **Small, upright:** Pokey's "I'm not your mama. ...Am I?" lies over the eagle for 2.4 s |
 | 5-10 | **Fault:** as the next round opens, his armchair, bib, teapot and cup are gone from one picture to the next (`close/`) | **the same** | clean, ends by itself |
-| 9-10 | clean | clean | clean, ends by itself (39 to 54 s for who never strikes; filmed: the first 13) |
+| 9-10 | clean | clean | clean, ends by itself. The whole end filmed too, a still every half second (`close/9-10-end-*`): below |
 | S-1 | **Small:** the hole in the thorns is there from one picture to the next; "Run." over the line that still fades | **Small:** the hole again, and the wall turns straw in one step | clean |
 
 The owners know: ENG-W5G (4-10), ENG-W6BASKET (5-10), W8-PITCH-2 (S-1).
+
+## 9-10's whole end, on 0605fabef0
+44.6 s for who never touches, 36 s for who strikes when his thumb means something, 33 s for who strikes all the time; up to 54 s for who does one stubborn thing. Never more than 2.1 s in which nothing new happens and no word is up (4.5 s while a white coal he sent back comes again).
+Steps, the white coal into the pot, steam, the square ring, "That was a practice one.", Pokey's "You sound terrible. Have some water. Actually, don't.", the laugh, "My fire...", the spark over to the pot, "And the first visitor puts it out.", "That is my pot.", Pokey's "It says for visitors. So sit down.", he sits, the pot sings (every 0.7 s to the end), the cold coal rolls over, the cup, "Is it for me?", and he drinks.
+The longest without a word: 8 s, from Pokey sitting down to "Is it for me?" (29.4 to 37.8), for who does not send the coal back; the pot sings in it. The longest without a sound of its own: 7 s (7.4 to 14.3), with two lines to read in it. Pokey's two lines are on his card at the top, which the canvas films do not show: `close/9-10-end-whole-page`.
+Small, as ENG-W5F says: his fist goes a hand's breadth over the cold coal he sends back.
 
 ## By a tap, both ways up
 | Guardian | What a tap does |
@@ -29,7 +35,6 @@ The owners know: ENG-W5G (4-10), ENG-W6BASKET (5-10), W8-PITCH-2 (S-1).
 
 ## Nobody has looked at yet
 - NORMAL. Everything given here is Easy. A real phone.
-- 9-10's end after its thirteenth second. The two spots ENG-W5F calls rough in 9-10: the strike a hand's breadth over the cold coal at the end; the tap before he takes the pot.
 
 ## For the method
 A jump from one picture to the next stands in no test, and in a play nobody notices it. `tools/jumps.ts.txt` finds the coarse ones without a screen: it says each time a guardian's head goes more than 55 px in one step as the fight turns. A head that turns round shows up too, so it wants the eye after it. It does not see things that vanish (5-10's armchair): only the film does.
