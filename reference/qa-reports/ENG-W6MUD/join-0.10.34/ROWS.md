@@ -2,7 +2,7 @@
 
 From the lead's list of Thu 12-31, 5:18 PM ET. The list closes at 8:00 PM; the joined tree by 9:00 PM. **Base: REL-52's head of 0.10.33, b835634e8c89f193b847a1f38ccfa2766ab7cad6; a new one comes before 7:00 PM (the keyboard check's first page), maybe with row 7 in it: then all moves onto that.**
 
-**The join now: 55dd6b32047781915f81bb40437c4b2eaa4445cd** (6-10 on top of a6f7deb83241871dfa84d20cf83ac6d4df116c6a, which is rows 1 to 4, 6 to 10 and 12 on that base; line for line what was tried on 89d4e7a246, and row 7). One more clash on the way: the list of test times, REL-52's numbers with ENG-W5T's two new lines.
+**The join now: b4678bddf88319649b1d2f19a1f63ad22f92ab24** (6-10 on top of a6f7deb83241871dfa84d20cf83ac6d4df116c6a, which is rows 1 to 4, 6 to 10 and 12 on that base; line for line what was tried on 89d4e7a246, and row 7). One more clash on the way: the list of test times, REL-52's numbers with ENG-W5T's two new lines.
 
 | # | Who | Hash | What | State |
 |---|---|---|---|---|
@@ -19,6 +19,7 @@ From the lead's list of Thu 12-31, 5:18 PM ET. The list closes at 8:00 PM; the j
 | 10 | ENG-W5T | 9a4563696e06bdcb7b03504b6c417cb8f7035442, its three commits after row 6 | 5-3's biscuit with a bite and a crack, 4-1's and 4-3's breaking ledge a crack; the meter says "not read", never 0 | IN, no clash; engine.ts untouched |
 | 11 | ENG-W6A | comes about 7:30 | the first frame's cut | |
 | last | ENG-W6BASKET, with ENG-W5H | f4e23c18a05d1de95dd8056f7c6b3743014ce49e (362c5ca3c770168ec3f52177c575b06fe99dd589 and one small commit) | 6-10, the otter | IN on Matt's yes (the lead, 12-31, 6:27 PM); no clash, no file shared with another row; TWO commits, last, so that it can come out by itself: the second one is the two longer warnings and "Got it."; then its own list, recordfiles --only 6-10 |
+| 13 | ART-W6 | fc30486ddedc5a6e5bb27e1869c44556e248df00 | the satchel cards cut again, the eagle and the butler whole; closes ART-W6 for good | IN, no clash, on 6-10's card picture: if 6-10 ever comes out, this one comes out with it and is cut again |
 
 ## Tried before the base was here
 Tried head of 1, 2, 3 on 89d4e7a246: 02702f63359701ec50900cb53173554fc49f7003 (types clean; its 236 touched test files run to the end, none red).
