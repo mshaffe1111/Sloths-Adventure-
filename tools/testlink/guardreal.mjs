@@ -45,7 +45,7 @@ const play = async (name, way) => {
   while (lives && Date.now() - t1 < most * 1000) {
     r = await page.evaluate(look); if (!r) { home = q?.part === 'over'; break; } q = r; from ??= q.t; if (q.part === 'plays') least = Math.min(least, q.px); if (every && Date.now() - t1 > k * every * 1000) { k++; await shot(`r${q.i + 1}-${q.part}`); }
     if (q.part === 'over') { home = true; await hand.off(); if (q.card) { await wait(900); await shot('card'); } break; }
-    if (idle && q.i + 1 >= idle) await hand.off();
+    if (idle && q.i + 1 >= idle && q.part !== 'walks') await hand.off(); /* (to where that round is he still walks) */
     else if (P.blind) { await hand.steer(1); if (q.t - from > blindAt) { blindAt = q.t - from + 1.5 + 2.5 * rnd(); await hand.flick(); } }
     else if (P.hits && q.i === 0 && q.part === 'plays' && (seenAt[0] ??= q.t) > q.t - P.hits) { await hand.steer(-1); await wait(90); await hand.steer(0); await wait(120); await hand.tap(); await wait(250); if (every) await shot('hits'); await wait(500); }
     else if (P.lost && q.part === 'plays' && (seenAt[q.i] ??= q.t) > q.t - P.lost) { await hand.steer(Math.floor(q.t / 1.1) % 2 ? 1 : -1); }
