@@ -333,7 +333,7 @@ export const WORLD_CLOSE: Record<number, string> = {
   2: "A whole village that tells people to wait, and I couldn't stay. Meeca would have liked them.",
   3: "The Prowler said sorry before the ledge went. He meant it. I'm keeping that.",
   4: 'Nothing climbs out of that gorge, they said. Somebody should tell the gorge.',
-  5: 'The loveliest place on the road, and I never sat down once. Meeca carved me the rules. I kept every one.',
+  5: 'The loveliest place on the road, and I sat down only once. I was asked. Meeca would let me have that one.',
   6: "The water was flat, the lunch was strict, and the satchel's lighter by one hummingbird.",
   7: 'A quiet place, with ten chairs and one more. I know whose the eleventh is now.',
   8: "One more guardian, then him. I counted on my claws. I didn't need many.",

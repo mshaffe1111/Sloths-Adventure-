@@ -4,6 +4,7 @@
  * second half, all of World 7 and World 10 (wayside.ts dotPresent), so those cards are Pokey's own thought, never Dot's.
  * BossCards.tsx takes its line from here once polish-c and polish-dot meet.
  */
+import { BOSS_STORIES } from './storyBosses.ts';
 import { dotPresent } from './wayside.ts';
 
 /** by world (11: Thornbark's secret Hollow) */
@@ -26,3 +27,6 @@ export function bossCardLine(world: number, secret = false): { who: 'Dot' | 'Pok
   const text = BOSS_CARD_TEXT[key] ?? 'Watch for the red glow.';
   return { who: secret || dotPresent(world, 10) ? 'Dot' : 'Pokey', text };
 }
+
+/** Dot's tip on a guardian's card in the satchel: the one from the talk before his level, or, where that is over twelve words, her line on his card */
+export const guardianTip = (world: number): string => { const t = BOSS_STORIES[world].tip ?? ''; return t && t.split(/\s+/).length <= 12 ? t : BOSS_CARD_TEXT[world] ?? t; };

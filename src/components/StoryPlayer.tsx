@@ -69,7 +69,8 @@ function lyrics(text: string): React.ReactNode {
 /** "WORLD 3 · MOSSY GROTTO" -> the small line and the big line of the title card */
 function splitChapter(chapter: string): { kicker: string; title: string } {
   const i = chapter.indexOf(' · ');
-  if (i > 0) return { kicker: chapter.slice(0, i), title: chapter.slice(i + 3) };
+  // (whoever waits at a world's end is its guardian; only the General is a boss: the lead, 12-30. The chapter's own word stays, the music goes by it: audio/scenes.ts)
+  if (i > 0) { const kicker = chapter.slice(0, i), title = chapter.slice(i + 3); return { kicker: kicker === 'BOSS' && title !== 'GENERAL IRON-CLAW' ? 'GUARDIAN' : kicker, title }; }
   return { kicker: 'CHAPTER', title: chapter };
 }
 /** the letters of a title's longest word: it sets how big the title may be, for a word is never broken ("The Photograph" was cut at both edges on a 390 px screen; READ-1, 12-23) */

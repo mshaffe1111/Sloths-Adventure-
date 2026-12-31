@@ -148,7 +148,7 @@ export const KIND_LABEL: Record<SceneKind, string> = {
   mid: 'A note from Meeca',
   gate: 'Before the guardian',
   boss: 'The guardian appears',
-  beaten: 'Victory',
+  beaten: 'Afterwards',
   memory: 'Flashback',
   tower: 'The Tower',
   turn: 'Story',
