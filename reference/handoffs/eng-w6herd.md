@@ -54,3 +54,9 @@ All on `t-eng-w6herd`, on main 0.10.29 (4b212821e).
 - A MISS COSTS A HEART (the lead's yes, 12-30): `mercies: 'hers'` in his row, `CAT.dear` [2, 1, 0] round by round, so who only runs after the light keeps two and gets home; `CAT.warns`: no second one until Dot's "Let him chase it! Not you!" was read. On the real page: `words.mjs <out> up chase` tells how long it stood between two hearts (3.1 s). Easy costs none, as before.
 - 3-10 on the joined frame of 0.10.32: merge 8d4953b576 and what comes after it on `t-eng-w6herd`.
 - 90e75b332a (a round given on Easy goes over softly) has the lead's yes for the morning of 12-31, on top of the closed ad3754b181; ENG-W6MUD takes it. The toy page builds here again only once main's 0086639ac is in this branch.
+
+## Thu 12-31
+- e8c01b0ab7 has the lead's yes, for the noon round of 0.10.32 (ENG-W6MUD joins it): nobody hears nothing for more than 15 s (`CAT.mute`, `CatHall.quiet`), he waits with his leap till Dot's help is read (`CAT.hears`), his post turns to the side with room. Asked by ENG-W5H's stubborn hands (guardianFair.test.ts, 269ace1554).
+- Play him in the REAL game with `tools/testlink/guardreal.mjs` (ENG-W6LIGHTS): the toy page does not see a line of Dot's that is cut off. About five minutes a play; four side by side go well.
+- The first lesson that cut in on 12-30 was `gap`: the chooser takes the room between two low steps for a gap though the floor runs through. Counted for all levels: `reference/qa-reports/gap-lesson/REPORT.md`. The lead: 1-1's lesson is the first thing of the next release, this count is its start.
+- A test hand that cannot be hurt (RealPlay `safe`) never hears a lesson that waits for a safe moment: `sim.safe = false; sim.p.invincibleTimer = 0`.
