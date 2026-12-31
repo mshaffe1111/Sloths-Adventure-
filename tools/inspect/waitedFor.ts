@@ -71,7 +71,7 @@ function surface(canvas: object): unknown {
     save: () => { kept.push(m); }, restore: () => { m = kept.pop() ?? m; }, translate: (x: number, y: number) => by([1, 0, 0, 1, x, y]), scale: (x: number, y: number) => by([x, 0, 0, y, 0, 0]), rotate: (t: number) => by([Math.cos(t), Math.sin(t), -Math.sin(t), Math.cos(t), 0, 0]), transform: (...q: Mat) => by(q),
     createLinearGradient: () => grad, createRadialGradient: () => grad, createConicGradient: () => grad,
     createPattern: (im: unknown) => { note(im); return carry({ setTransform() { /* */ } }, im); }, getImageData: (_x: number, _y: number, w: number, h: number) => carry(pixels(w, h), canvas), putImageData: (d: unknown) => paint(canvas, d), createImageData: (w: number, h: number) => pixels(w, h),
-    drawImage: (im: unknown) => { note(im); paint(canvas, im); },
+    drawImage: (im: unknown) => { note(im); const how = String(own.get('globalCompositeOperation')); if (!how.startsWith('destination-in') && how !== 'destination-out') paint(canvas, im); }, // (what only masks shows nothing of itself: World 6's hour is laid through one scratch canvas, and every square of ground seemed to have the kit in it)
     clearRect: (x: number, y: number, w: number, h: number) => { const c = canvas as { width: number; height: number }; if (x <= 0 && y <= 0 && w >= c.width && h >= c.height) madeOf.delete(canvas); }, isPointInPath: () => false, getLineDash: () => [], getContextAttributes: () => ({}),
   };
   const nop = () => undefined;
@@ -83,7 +83,9 @@ class Canvas {}
 g.Path2D ??= class { constructor() { return new Proxy(this, { get: (t, k) => (k in t ? (t as never)[k] : () => undefined) }); } };
 g.DOMMatrix ??= class { a = 1; b = 0; c = 0; d = 1; e = 0; f = 0; constructor() { return new Proxy(this, { get: (t, k) => (k in t ? (t as never)[k] : function self() { return this; }), set: (t, k, v) => ((t as never as Record<PropertyKey, unknown>)[k] = v, true) }); } };
 g.HTMLCanvasElement = Canvas; g.ImageBitmap = class { /* */ };
-const canvasOf = () => { const c: Record<string, unknown> = Object.assign(new Canvas(), { width: 300, height: 150, style: {}, addEventListener() { /* */ }, removeEventListener() { /* */ }, getBoundingClientRect: () => ({ width: 390, height: 844, left: 0, top: 0 }), toDataURL: () => '' }) as Record<string, unknown>; const x = surface(c); c.getContext = () => x; return c; };
+/** a canvas whose size is set is empty, as in a browser: the ground's squares are used again and again, and one kept what it had held before (ENG-STEPFOOT, 12-31) */
+const wipes = (c: Record<string, unknown>) => { for (const k of ['width', 'height']) { let v = c[k]; Object.defineProperty(c, k, { get: () => v, set: (n) => { v = n; madeOf.delete(c); }, enumerable: true, configurable: true }); } };
+const canvasOf = () => { const c: Record<string, unknown> = Object.assign(new Canvas(), { width: 300, height: 150, style: {}, addEventListener() { /* */ }, removeEventListener() { /* */ }, getBoundingClientRect: () => ({ width: 390, height: 844, left: 0, top: 0 }), toDataURL: () => '' }) as Record<string, unknown>; wipes(c); const x = surface(c); c.getContext = () => x; return c; };
 (g.document as Record<string, unknown>).createElement = (k: string) => (k === 'canvas' ? canvasOf() : { style: {}, getContext: () => null });
 g.OffscreenCanvas = class { constructor(w: number, h: number) { return Object.assign(canvasOf(), { width: w, height: h, convertToBlob: async () => ({}), transferToImageBitmap() { return carry({ width: w, height: h, close() { /* */ } }, this); } }) as never; } };
 g.__headlessCtx = surface((screen = { width: 390, height: 844 }));
