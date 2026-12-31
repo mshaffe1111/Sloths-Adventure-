@@ -2,7 +2,7 @@
 
 From the lead's list of Thu 12-31, 5:18 PM ET. The list closes at 8:00 PM; the joined tree by 9:00 PM. **Base: REL-52's final head of 0.10.33, b835634e8c89f193b847a1f38ccfa2766ab7cad6.**
 
-**The join now: a89899861f67eda01856c51dc90c598fb13a4354** (6-10 on top of 11f3812def4a69438ce0d294e2c8b64e3f9d7661, which is rows 1 to 4, 6 to 9 and 12 on that base; line for line what was tried on 89d4e7a246, and row 7). One more clash on the way: the list of test times, REL-52's numbers with ENG-W5T's two new lines.
+**The join now: 7a2368d736af90c4018b2c61a2c705d50f45aaf0** (6-10 on top of a6f7deb83241871dfa84d20cf83ac6d4df116c6a, which is rows 1 to 4, 6 to 10 and 12 on that base; line for line what was tried on 89d4e7a246, and row 7). One more clash on the way: the list of test times, REL-52's numbers with ENG-W5T's two new lines.
 
 | # | Who | Hash | What | State |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@ From the lead's list of Thu 12-31, 5:18 PM ET. The list closes at 8:00 PM; the j
 | 8 | ART-W6 | a447abba45c65e8bef1e4c2252a57cda526e7751 | the white paper off the General's 40 poses, his medal, the little eagles, the jaguar, the lava lizard | tried, no clash; six pictures; 10-10's draw check PASS both ways up; 106 test files that read the pictures: none red but the two row 6 cures; asks for the paint check |
 | 9 | ART-W6 | c6accbd0e0af4ddaee916a6f455e51e404cfbd7e | the little eagles' heads whole, a second commit on row 8 | tried, no clash; one picture |
 | 12 | ART-W6 | eb69c5c7f66ac4bbb404ba2363847115dfd6b6bc | the butler of 5-6 and 5-9, a third commit; ART-W6 is closed with it | tried, no clash; one picture |
-| 10 | ENG-W5T | comes about 7:30 | 5-3's biscuit with a bite and a crack; the meter that says "not read" | |
+| 10 | ENG-W5T | 9a4563696e06bdcb7b03504b6c417cb8f7035442, its three commits after row 6 | 5-3's biscuit with a bite and a crack, 4-1's and 4-3's breaking ledge a crack; the meter says "not read", never 0 | IN, no clash; engine.ts untouched |
 | 11 | ENG-W6A | comes about 7:30 | the first frame's cut | |
 | last | ENG-W6BASKET, with ENG-W5H | 362c5ca3c770168ec3f52177c575b06fe99dd589 | 6-10, the otter | IN on Matt's yes (the lead, 12-31, 6:27 PM); no clash, no file shared with another row; ONE commit, last, so that it can come out by itself; a small one follows through ENG-W5H before 8:30 PM; then its own list, recordfiles --only 6-10 |
 
