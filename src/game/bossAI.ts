@@ -174,8 +174,6 @@ export interface BossCtx {
   text: (msg: string, x: number, y: number, color: string) => void;
   /** an animal falls into the fight from the canopy (lands a moment later, where it is drawn falling) */
   dropMinion?: (kind: 'snake', x: number) => void;
-  /** the ledges marked `crack` start crumbling under a hero who stays on them */
-  crackPerches?: (phase: number) => void;
   /** a heart falls in at x (for a hero who has been hurt) */
   dropHeart?: (x: number) => void;
   /** every warning lasts this many times as long (Easy: difficulty.ts); 1 when unset */
@@ -283,11 +281,9 @@ export interface BossDef {
   /** the fenced arena is this wide (the usual 1,080 is too small for a giant) */
   arenaW?: number;
   /** this boss's own ledges (the usual three branches are the same everywhere): x from the left fence, height above the floor */
-  perches?: Array<{ dx: number; up: number; w: number; moving?: { range: number; speed: number }; /** a bounce mushroom (70 wide; `up` is its top) */ kind?: 'bouncy'; /** from this phase on it cracks under a hero who stays on it */ crack?: number; /** no heart is put on it */ noHeart?: boolean }>;
+  perches?: Array<{ dx: number; up: number; w: number; moving?: { range: number; speed: number }; /** a bounce mushroom (70 wide; `up` is its top) */ kind?: 'bouncy'; /** no heart is put on it */ noHeart?: boolean }>;
   /** climbing vines down the inside of the wall (x from the left fence): a way off the floor */
   climbs?: number[];
-  /** Dot's line when Pokey first stands on one of its cracking ledges (said then, not when they start to crack) */
-  crackTip?: string;
   /** upright, keep this stretch of the arena in view (x from the left fence): where its attacks are dodged from */
   frameRefuges?: [number, number];
   /** its body is a wall Pokey cannot pass (a heap against a fence: behind it no attack could reach him) */

@@ -30,7 +30,6 @@ test('a built stage asks for every creature it holds, its boss, Meeca, its river
         // (and only those: a stage with no bounce mushroom does not load their sheet)
         if (!st.platforms.some((p) => p.type === 'bouncy') && keys.has('bounce')) misses.push(`${l.id}: bounce for nothing`);
         // (the crumbling tiles' sheet: a stage with one has it before its first frame, one without never loads it)
-        if (st.platforms.some((p) => p.crumbleAfter !== undefined) !== keys.has('crumble-tile')) misses.push(`${l.id}: crumble-tile`);
       }
     }
   } finally {

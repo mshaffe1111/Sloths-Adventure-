@@ -109,7 +109,6 @@ import { deepTone, drawGapMist, dropFloor, dropMist, dropSpans, gapLight, hazeBa
 import { polishEnabled, polishTier, setPolishTier, pskip, rigFor, drawGroundShadow, topRun, drawBackGlow, drawLit, drawBloom, type Rig } from './polish.ts';
 import { setSceneSeed, rollSceneSeed, getSceneSeed } from './sceneSeed.ts';
 import { drawEagleSprite } from './eagleSprite.ts';
-import { sovereignSprite } from './sovereignSprite.ts';
 import { drawDozeZ } from './batArt.ts';
 /**
  * World 8's dark (the Twilight Treetops at night): a violet ink a little lighter than the default, so the painted soil and bark under the
@@ -250,7 +249,7 @@ import { drawW4Bush } from './w4Art.ts';
 import { setRestView } from './restView.ts'; // (ENG-LIGHT)
 import { camAnchor, newRideCam, RIDE_CAM, rideLanding, rideStep, rideView, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, roomXRange, ROOM_SEE, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, HERO_KEEP, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
-import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawCrumbleTiles, drawDarkness, VEIL_SHADE_EDGE } from './zoneArt.ts';
+import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawDarkness, VEIL_SHADE_EDGE } from './zoneArt.ts';
 import {
   drawHeroSloth,
   drawTreeSnake,
@@ -4104,7 +4103,6 @@ export class GameEngine {
             // Floor.crumbleAfter, laid as Platform.hold, direct/lay.ts)
             plat.fragileTimer = plat.crumbleAfter ?? plat.creak ?? plat.hold ?? CRUMBLE_HOLD;
             // a boss's cracking ledge: Dot says so the first time he stands on one
-            if (plat.crackFrom !== undefined && this.bossDef?.crackTip) this.bossCtx?.guide?.('crack', this.bossDef.crackTip);
             if (plat.crumbleAfter !== undefined && !this.zoneHinted.crumble) {
               this.zoneHinted.crumble = true;
               // (the crumble is taught by its lesson, in Dot's bubble)
@@ -5295,14 +5293,6 @@ export class GameEngine {
           this.bossGuideUp = true;
           this.bossGuideIn = this.boss?.ai?.state ?? '';
           return true;
-        },
-        crackPerches: (phase) => {
-          for (const pl of this.platforms) {
-            if (pl.crackFrom === undefined || pl.crackFrom > phase || pl.type === 'fragile') continue;
-            pl.type = 'fragile';
-            pl.crumbleAfter = 2.0;
-            this.spawnDebrisBurst(pl.x + pl.width / 2, pl.y + 4, '#a16207');
-          }
         },
       };
     }
@@ -11015,7 +11005,6 @@ export class GameEngine {
     for (const h of this.proto?.hollows ?? []) {
       if (this.onScreen(h.x, h.y, 260)) drawHollowArt(ctx, h.x, h.y, Math.hypot(this.player.x - h.x, this.player.y - 30 - h.y) < 230);
     }
-    drawCrumbleTiles(ctx, this.platforms, { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, this.gameTime);
     drawZoneBases(ctx, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, this.gameTime);
     if (lair && this.currentStage.arena) drawLairWorld(ctx, lair, this.currentStage.arena, lairView, this.gameTime);
 
@@ -12831,26 +12820,8 @@ export class GameEngine {
     ctx.translate(e.x, e.y);
     ctx.scale(scale, scale);
     ctx.translate(-e.x, -e.y);
-    if (!(this.currentStage.config.worldIndex === 4 && this.drawSovereignWatch(ctx, e)) && !drawEagleSprite(ctx, e, this.gameTime)) drawHarpyEagle(ctx, e, this.gameTime);
+    if (!drawEagleSprite(ctx, e, this.gameTime)) drawHarpyEagle(ctx, e, this.gameTime);
     ctx.restore();
-  }
-
-  /**
-   * World 4's watcher is the Sky Sovereign herself, in her painted boss frames (sovereignSprite.ts): beating her wings while she
-   * circles far off, screaming with her wings up at the edge of the view, gliding wide over the cliffs, plunging when she has seen him.
-   * False until her atlas has loaded (the eagle stands in).
-   */
-  private drawSovereignWatch(ctx: CanvasRenderingContext2D, e: Enemy): boolean {
-    const flap = ['down', 'glide', 'up', 'glide'][Math.floor(this.gameTime * 6.5) % 4];
-    const name = e.swoopPhase === 'telegraph' ? 'alert' : e.swoopPhase === 'swoop' ? (e.isAttacking ? 'talon' : 'diveplunge') : this.watch.phase === 'pass' ? 'glide' : flap;
-    // (she flies a little lower than the eagle, below the stage card in landscape, and comes down to him when she dives)
-    const low = 50 * (e.swoopPhase === 'swoop' ? 1 - Math.min(1, this.watch.diveT / WATCH.dive) : 1);
-    ctx.save();
-    ctx.translate(e.x, e.y + 36 + low);
-    ctx.scale(e.facing < 0 ? -1 : 1, 1);
-    const ok = sovereignSprite.still(ctx, name);
-    ctx.restore();
-    return ok;
   }
 
   /** the eagle's shadow on the ground under x (the surface nearest below the middle of the view) */

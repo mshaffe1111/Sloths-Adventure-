@@ -29,8 +29,7 @@
  *                  stage that lays a water wheel (and the wheel's dev fixture)
  *   w6-wheels      World 6's painted sluice wheels (w6WheelArt.ts), for a gen2 stage whose required room has a lever with its own `looks`
  *   sentry         World 7's Stone Sentry (sentrySprite.ts), for 7-5 Stone Sentries
- *   crumble        World 7's bank-face dressing (w7FaceArt.ts) and temple walls (w7TempleArt.ts), every World 7 stage but the guardian's lair. (Its crumbling tile's
- *                  sheet is asked for by who lays one: stageManifest.ts 'crumble-tile')
+ *   crumble        World 7's bank-face dressing (w7FaceArt.ts) and temple walls (w7TempleArt.ts), every World 7 stage but the guardian's lair
  *   swim           the calm water Pokey swims in and his swim sheets (calmWaterArt.ts, heroSwim.ts), for a stage with calm water
  *   anim:<name>    a clip sheet on its own (Meeca's stage: Pell and the soldiers)
  *   props2         World 1's second sheet (bushes, trunk hollows: protoArt.ts PROTO2_URL), for the stages that have them (STAGE_DRAWS)
