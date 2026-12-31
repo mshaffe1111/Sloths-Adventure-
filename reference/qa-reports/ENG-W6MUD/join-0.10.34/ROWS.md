@@ -2,7 +2,7 @@
 
 From the lead's list of Thu 12-31, 5:18 PM ET. The list closes at 8:00 PM; the joined tree by 9:00 PM. **Base: REL-52's final head of 0.10.33, b835634e8c89f193b847a1f38ccfa2766ab7cad6.**
 
-**The join now: 11f3812def4a69438ce0d294e2c8b64e3f9d7661** (rows 1 to 4, 6 to 9 and 12 on that base; line for line what was tried on 89d4e7a246, and row 7). One more clash on the way: the list of test times, REL-52's numbers with ENG-W5T's two new lines.
+**The join now: a89899861f67eda01856c51dc90c598fb13a4354** (6-10 on top of 11f3812def4a69438ce0d294e2c8b64e3f9d7661, which is rows 1 to 4, 6 to 9 and 12 on that base; line for line what was tried on 89d4e7a246, and row 7). One more clash on the way: the list of test times, REL-52's numbers with ENG-W5T's two new lines.
 
 | # | Who | Hash | What | State |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@ From the lead's list of Thu 12-31, 5:18 PM ET. The list closes at 8:00 PM; the j
 | 12 | ART-W6 | eb69c5c7f66ac4bbb404ba2363847115dfd6b6bc | the butler of 5-6 and 5-9, a third commit; ART-W6 is closed with it | tried, no clash; one picture |
 | 10 | ENG-W5T | comes about 7:30 | 5-3's biscuit with a bite and a crack; the meter that says "not read" | |
 | 11 | ENG-W6A | comes about 7:30 | the first frame's cut | |
-| last | ENG-W6BASKET, with ENG-W5H's jumps for it | 362c5ca3c770168ec3f52177c575b06fe99dd589 (ENG-W5H), nothing older | 6-10 | ONLY on Matt's yes; laid LAST, by itself; its own list: recordfiles --only 6-10 |
+| last | ENG-W6BASKET, with ENG-W5H | 362c5ca3c770168ec3f52177c575b06fe99dd589 | 6-10, the otter | IN on Matt's yes (the lead, 12-31, 6:27 PM); no clash, no file shared with another row; ONE commit, last, so that it can come out by itself; a small one follows through ENG-W5H before 8:30 PM; then its own list, recordfiles --only 6-10 |
 
 ## Tried before the base was here
 Tried head of 1, 2, 3 on 89d4e7a246: 02702f63359701ec50900cb53173554fc49f7003 (types clean; its 236 touched test files run to the end, none red).
@@ -30,3 +30,7 @@ Row 4's 50 guardian test files run on the join: none red. Row 6's 8 (types clean
 Same full tree, both with REL-52's line: 228,495 B before, 226,933 B after. 20 rules go, none is added, all of them single utility names that stand only in our reports:
 top-3, top-10, top-15, right-11, right-37, isolate, hidden!, table-row, h-1500, w-20, zoom-1, gap-0, gap-280, truncate, p-49, text-[11px], ring-1, ring-5, grayscale, invert.
 Looked for each in src, index.html and public (tests left out): 0 uses. Class names put together from pieces: only mp-, vh- and the like, our own names, none of these.
+
+## To be asked once on the joined tree because of 6-10 (the lead, 12-31)
+His cards, journal, album, medal and map lines; S-1's opening (all guardians found); limits.json's line for him in the draw check; What's New gets him first (the lead and REL-52 write it).
+The list of guardians' jumps not cured yet is empty with 6-10 in.
