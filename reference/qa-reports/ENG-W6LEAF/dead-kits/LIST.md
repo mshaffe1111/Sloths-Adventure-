@@ -178,3 +178,15 @@ How: the levels by the thumbs of the test players and the levels' own hands, rec
 - **From ENG-W5G, 12-30:** `enemies/sovereign-atlas.webp`; no World 4 level draws it since 4-10 is "Who's Higher?". Still named by `sovereignSprite.ts`, `engine.ts` drawSovereignWatch, `w4Play.ts` drawSovereignPass (laid only by the old `w4Stage49.ts`), `diveRow.test.ts`, the cast's art list. Also `stompSpot`, `stunCap`, `frameAir`, `groundAt` in `bossAI.ts` and `engine.ts`, and her pieces on `boss-fx.webp`; whether another guardian's old fight uses one is open.
 - **`w7/crumble.webp` and the breaking shelf's code:** go when the new 1-10 (The Knot) is in, if nobody else lays such a tile by then (the lead, 12-29).
 
+
+## J. World 1's sheet out of Worlds 2, 3, 4, 9 and 10 (f3724bc4f8)
+14.6 MB less of the phone's memory in 47 more levels; the download is the same (the picture stays, for Worlds 1 and 5). It stays in 2-1, 2-4 and 2-9 (World 1's liana) and in 2-8 (the golden seed). A guardian's lair never asks for it. If a new guardian draws a piece of it, `recordfiles.mjs --check` names that level.
+
+## K. A picture that is not there any more (0f00cfd34b, on ENG-STEPFOOT's 30a811268b)
+After a release an open page asks for pictures the server no longer has. `notThere.ts`: if a level's card waits on such a picture, the page fetches itself anew once and opens that level. Played on built pages: 7-1 to 7-2 about 5 s after the tap, before that over 25 s. Not tried on a real phone or on iOS.
+
+## L. The old kits of Worlds 6 to 8 and World 8's old dressing out of the game (50b7e0401b, on f3724bc4f8)
+- **Measured, two builds:** 218,905 KiB before, 217,990 KiB after: **0.94 MB less** (1,519 files, now 1,508). 345 KB of it is script, 570 KB the nine pictures.
+- The kits live on for the tests only (`gen2/oldKits.ts`); a test walks the game's imports and is red if one comes back. A1 of this list is done for the phone; the small test kit of F would save a phone nothing more.
+- `worldIndex === 8` stood 3 times in the engine, now once (the darkness).
+- **Joined once with K, as a trial:** only `stageFiles.json` clashes. Take K's side, then run `lists.py`: no level then names a picture that is gone. tsc, 188 of 188 tests, the file list and the lists of 8-2, 8-9, 7-2 and 3-9 pass on that tree.
