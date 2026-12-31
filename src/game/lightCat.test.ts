@@ -6,7 +6,7 @@ import { CAT_CAST, CAT_HALL, CAT_ROW, CAT_TOY, catLayout } from './direct/catHar
 import { guardianFaults, type GuardHim } from './guardian.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy } from './guardianPlay.ts';
 import { CAT, CatHall, type CatRound } from './lightCat.ts';
-import { collarLight, drawBead, poseOf, wiggleOf } from './lightCatArt.ts';
+import { collarLight, drawBead, offHand, poseOf, reaches, wiggleOf } from './lightCatArt.ts';
 import { JAR_AT, POKEY_JAR_FRAMES } from './jarHero.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 
@@ -241,4 +241,11 @@ test('ROUND THREE NEVER BEGINS WITH HIM OUT OF THE PICTURE (DIRECT-62, 12-30: th
 test("Dot's card is told his face, on whichever side of him it is, and the light; the light under his paw is nobody's to see (12-30: her card lay over his face, sideways)", () => {
   const t = toy(), H = t.H, G = t.q.g, wants = () => CAT_CAST.wants!(G); Object.assign(H, { mode: 'runs', x: 700, h: 0, d: 1 }); Object.assign(H.bead, { mode: 'rests', x: 300, h: 10 });
   const [face, light] = wants(); assert.ok(face.x0 >= 700 && face.x1 > 800); assert.ok(light.x0 < 300 && light.x1 > 300); H.d = -1; assert.ok(wants()[0].x1 <= 700); H.bead.mode = 'under'; assert.equal(wants().length, 1);
+});
+test('HE THROWS WITH HIS ARM: it goes out as he lets go, the light leaves from the open paw and not from his nose, and it comes back; who turns or runs off has it at once (12-30: it leapt from his face, both arms hanging)', () => {
+  for (const d of [1, -1] as const) { const t = toy(); holds(t, 600, d); assert.equal(reaches(t.H, t.sim.p), null); t.sim.frame({ punch: true }); for (let i = 0; i < 12 && t.H.bead.mode === 'held'; i++) t.sim.frame({}); assert.equal(t.H.bead.mode, 'flies'); assert.equal(reaches(t.H, t.sim.p), 'out'); const b = offHand(t.H); assert.ok((b.x - t.sim.p.x) * d > 36, `${(b.x - t.sim.p.x) * d}`); assert.equal(reaches(t.H, { vx: 0, facing: -d }), null);
+    const how: string[] = []; for (let i = 0; i < 12; i++) { const far = Math.abs(offHand(t.H).x - t.H.bead.x); assert.ok(t.H.threw < CAT.throw.leaves.within || far === 0, `${far}`); how.push(reaches(t.H, t.sim.p) ?? '-'); if (t.H.threw > 0.1 && t.H.threw < 0.2) assert.equal(reaches(t.H, { vx: 200 * d, facing: d }), null); t.sim.frame({}); }
+    assert.match(how.join(' '), /^(out ){4,6}(back ){2,4}(- ?)+$/); }
+  // (who only bumps it with his foot has not thrown it)
+  const u = toy(); for (let i = 0; i < 90 && u.H.bead.mode === 'lies'; i++) { u.glass(true); u.sim.frame({ right: true }); } assert.equal(u.H.bead.mode, 'flies'); assert.equal(reaches(u.H, u.sim.p), null);
 });

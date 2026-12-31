@@ -5,6 +5,7 @@
 import { trackAtlas } from './atlasLoader.ts';
 import { jarFrame, jarHeroImage, JAR_AT, POKEY_JAR_FRAMES } from './jarHero.ts';
 import { setJarHero } from './heroSprite.ts';
+import { standardAtlas, stdFrame } from './heroStandard.ts';
 import { airs, CAT, type CatHall } from './lightCat.ts';
 import { CAT_EYES, CAT_HALL_URL, CAT_PARTS, LIGHT_CAT_URL, type CatPart } from './lightCatData.ts';
 
@@ -67,12 +68,20 @@ const LENT = {
   frame: (n: string) => jarFrame(n) ?? (/hurt|punch|kick|guard|mega/.test(n) ? undefined : (POKEY_JAR_FRAMES.hold as ReturnType<typeof jarFrame>)),
   over: (c: C, f: { x: number }, dx: number, dy: number, k: number) => { for (const n in POKEY_JAR_FRAMES) if (POKEY_JAR_FRAMES[n].x === f.x && whose) { onHim = true; c.save(); c.translate(dx + JAR_AT[n][0] * k, dy + JAR_AT[n][1] * k); /* (he is squeezed as he lands and leaps; the light stays round) */ const m = c.getTransform?.(), a = m && Math.hypot(m.a, m.b), b = m && Math.hypot(m.c, m.d); if (a && b) c.scale(Math.sqrt(b / a), Math.sqrt(a / b)); light(c, whose, when, 0, 0, 1, false, true); c.restore(); return; } },
 };
-export function carries(H: CatHall, t: number): void {
+/** HE THROWS IT: his arm goes out after it, the paw open, and comes back (his own painted reach, on the ground and in the air). Till 12-30 it left from his nose, and both arms hung down */
+let armOut = false; const arm = (n: string) => stdFrame(/^(launch|rise|apex|fall|air)/.test(n) ? (armOut ? 'air_punch_1' : 'air_punch_2') : /^(idle|blink|walk|run|land|recover|turn|skid|punch)/.test(n) ? (armOut ? 'punch_3' : 'punch_1') : '');
+const REACH = { img: null as unknown as HTMLImageElement, frame: arm };
+/** he turned, or ran off: he has other things to do with his arms */
+export const reaches = (H: CatHall, him: { vx: number; facing: number }): 'out' | 'back' | null => { const L = CAT.throw.leaves, T = H.threw; return H.bead.mode === 'held' || T >= L.back || (him.facing < 0 ? -1 : 1) !== H.way || (T > 0.1 && Math.abs(him.vx) > 60) ? null : T < L.out ? 'out' : 'back'; };
+export function carries(H: CatHall, t: number, him: { vx: number; facing: number }): void {
+  const r = reaches(H, him), own = r && standardAtlas(); if (own) { armOut = r === 'out'; REACH.img = own; onHim = false; setJarHero(REACH); return; }
   onHim = false; const img = jarHeroImage(); if (H.bead.mode !== 'held' || !img) { setJarHero(null); return; } whose = H; when = t; LENT.img = img; setJarHero(LENT);
 }
+/** in the first moment of its flight it is seen on its way out of his paw; where it flies is its rule's */
+export function offHand(H: CatHall): CatHall['bead'] { const b = H.bead, T = CAT.throw, u = H.threw / T.leaves.within; if (b.mode !== 'flies' || u >= 1) return b; return { ...b, x: b.x + H.way * (T.leaves.paw[0] - 18) * (1 - u), h: b.h + (T.leaves.paw[1] - T.from) * (1 - u) }; }
 /** `part`: its shine lies behind Pokey, and it itself before him */
 export function drawBead(c: C, H: CatHall, t: number, which: 'both' | 'shine' | 'bead' = 'both', /** he has it in his hand: he, as he is drawn */ him?: { x: number; y: number; facing: number }) {
-  const held = H.bead.mode === 'held' && him, b = held ? { ...H.bead, ...H.inHand(him) } : H.bead, bites = b.mode === 'mouth' ? EASED.get(H)?.mouth : undefined; if (b.mode === 'under' || b.h < 0) return; const bx = bites?.x ?? b.x, y = bites?.y ?? H.R.floor - b.h, out = H.mode === 'flat' ? Math.max(0, 1 - Math.max(0, H.t - CAT.pat) * 5) : 1, last = b.mode === 'last'; if (out <= 0) return;
+  const held = H.bead.mode === 'held' && him, b = held ? { ...H.bead, ...H.inHand(him) } : offHand(H), bites = b.mode === 'mouth' ? EASED.get(H)?.mouth : undefined; if (b.mode === 'under' || b.h < 0) return; const bx = bites?.x ?? b.x, y = bites?.y ?? H.R.floor - b.h, out = H.mode === 'flat' ? Math.max(0, 1 - Math.max(0, H.t - CAT.pat) * 5) : 1, last = b.mode === 'last'; if (out <= 0) return;
   if (which !== 'bead') { const beat = 1 + 0.05 * Math.sin(t * 6); glow(c, bx, y, (last ? 62 : 165) * beat, 0.6 * out, LEAF); glow(c, bx, y, (last ? 34 : 74) * beat, 0.95 * out, GOLD); } if (which === 'shine') return;
   if (which === 'bead' && held && onHim) return; light(c, H, t, bx, y, out, last);
 }
