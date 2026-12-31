@@ -1,14 +1,14 @@
 // made by reference/art/w6-lunch/pack.py (ART-W6): where 6-10's pictures lie on their two sheets; u, v: a picture's corner in its own units, q: pictures to a unit
 export type LunchPic = 'body-gray' | 'arm-up' | 'arm-low' | 'head-put' | 'head-blink' | 'head-up' | 'head-aim' | 'head-glad' | 'hang-0' | 'hang-1' | 'body-noon' | 'root' | 'spear' | 'sit' | 'chair' | 'fists' | 'napkin' | 'papaya' | 'table' | 'fig' | 'guava' | 'raft' | 'plate';
 export const LUNCH_PICS: Record<LunchPic, { s: 'him' | 'noon'; x: number; y: number; w: number; h: number; u: number; v: number; q: number }> = {
-  'body-gray': { s: 'him', x: 2, y: 2, w: 464, h: 766, u: -102, v: 12.5, q: 2 },
-  'arm-up': { s: 'him', x: 470, y: 2, w: 260, h: 578, u: -166, v: -77, q: 2 },
-  'arm-low': { s: 'him', x: 734, y: 2, w: 200, h: 460, u: -140, v: 66, q: 2 },
-  'head-put': { s: 'him', x: 938, y: 2, w: 469, h: 305, u: -117, v: -81.5, q: 2 },
-  'head-blink': { s: 'him', x: 938, y: 311, w: 468, h: 305, u: -117, v: -81.5, q: 2 },
-  'head-up': { s: 'him', x: 2, y: 772, w: 468, h: 301, u: -117, v: -79, q: 2 },
-  'head-aim': { s: 'him', x: 474, y: 772, w: 469, h: 301, u: -117, v: -79, q: 2 },
-  'head-glad': { s: 'him', x: 947, y: 772, w: 469, h: 301, u: -117, v: -79, q: 2 },
+  'body-gray': { s: 'him', x: 2, y: 2, w: 486, h: 695, u: -113, v: 12.5, q: 2 },
+  'arm-up': { s: 'him', x: 492, y: 2, w: 260, h: 578, u: -166, v: -77, q: 2 },
+  'arm-low': { s: 'him', x: 756, y: 2, w: 200, h: 460, u: -140, v: 66, q: 2 },
+  'head-put': { s: 'him', x: 960, y: 2, w: 469, h: 305, u: -117, v: -81.5, q: 2 },
+  'head-blink': { s: 'him', x: 960, y: 311, w: 468, h: 305, u: -117, v: -81.5, q: 2 },
+  'head-up': { s: 'him', x: 2, y: 701, w: 468, h: 301, u: -117, v: -79, q: 2 },
+  'head-aim': { s: 'him', x: 474, y: 701, w: 469, h: 301, u: -117, v: -79, q: 2 },
+  'head-glad': { s: 'him', x: 947, y: 701, w: 469, h: 301, u: -117, v: -79, q: 2 },
   'hang-0': { s: 'noon', x: 2, y: 2, w: 526, h: 1098, u: -169.33, v: -158.67, q: 1.5 },
   'hang-1': { s: 'noon', x: 532, y: 2, w: 492, h: 1084, u: -158, v: -158.67, q: 1.5 },
   'body-noon': { s: 'noon', x: 1028, y: 2, w: 518, h: 783, u: -114, v: 12, q: 1.5 },
