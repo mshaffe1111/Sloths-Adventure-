@@ -11,12 +11,10 @@
  * the white water and mist where it lands.
  */
 import { drawDotFrame, flyFrame } from './dotSprite.ts';
-import { sovereignSprite } from './sovereignSprite.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
 import { drawSpireFern } from './spire/spireFern.ts';
 import { FROND_DECK, bakeW4Bent, drawW4, drawW4Bent, drawW4Cut, w4ArtReady, w4Height, type W4Piece } from './w4Art.ts';
 import { drawFallBodies, drawFallFoot, drawFallLips, drawFallsBit } from './w4FallsArt.ts';
-import { drawFx } from './bossFx.ts';
 import { drawLogArt } from './protoArt.ts';
 import { COLLAR_AT, drawCollar } from './collarArt.ts';
 import { drawKeepHorn, drawKeepPose, isKeepPose, keepPoseSize, type KeepPose } from './keepArt.ts';
@@ -54,18 +52,6 @@ export interface Updraft {
   top: number;
   bottom: number;
 }
-
-/**
- * a sign of the Sky Sovereign overhead (4-9, the climb to her aerie), played once when he first passes x: she glides high across the
- * view while her shadow races along the ledge at y, or one of her feathers drifts down from above him to settle on that ledge
- */
-export interface Omen {
-  x: number;
-  y: number;
-  kind: 'shadow' | 'feather';
-}
-/** an omen's length (s): the shadow's pass, and the feather's drift down (it lies on the ledge a while after) */
-export const OMEN = { shadow: 3.2, feather: 6, rest: 8 } as const;
 
 /** a painted World 4 piece standing in the scene, behind Pokey (a channel along a shelf, a cave): bottom middle at (x, b), `w` wide */
 export interface W4Decor {
@@ -110,8 +96,6 @@ export interface W4Extras {
   /** 4-3: what Dot says as the first boulder stops its fall, in place of the plain line (its dry steps are each a double jump up) */
   dryTip?: string;
   decor?: W4Decor[];
-  /** 4-9: the Sovereign overhead (her shadow, a feather) */
-  omens?: Omen[];
   /**
    * 4-6: the forest floor (its height) and the trunk by the start that climbs back up from it (x): back on the floor after a fall,
    * far from that trunk, Dot says which way the climb starts again (and a trail of petals on the floor leads there)
@@ -351,9 +335,8 @@ export class W4Play {
   private view = { x0: -Infinity, x1: Infinity };
   /** the first boulder's line (dryTip) has been said */
   private dryTold = false;
-  /** 4-9: the guards that have been blown off their ledges while he was close (each counts once), and when each omen began */
+  /** 4-9: the guards that have been blown off their ledges while he was close (each counts once) */
   private blownOff = new Set<number>();
-  private omenAt: number[];
   /** each fall: the side he is on (-1 left, 1 right), kept while he is in its water: the side he came in from, that it throws him out of */
   private fallSide: Array<-1 | 1>;
   private splashAt = -9;
@@ -382,7 +365,6 @@ export class W4Play {
     this.monkeys = (w4.monkeys ?? []).map((m) => newCapuchin(m));
     this.fruit = (w4.fruit ?? []).map((f) => ({ state: 'hang', x: f.x, y: f.y, vy: 0, at: 0 }));
     this.chimeRang = (w4.chimes ?? []).map(() => -9);
-    this.omenAt = (w4.omens ?? []).map(() => NaN);
     // a frond's bridge is not there until it unrolls
     for (const s of w4.patience ?? []) {
       const pl = s.kind === 'frond' ? platforms.find((q) => q.id === s.platformId) : undefined;
@@ -854,12 +836,6 @@ export class W4Play {
         knocked = true;
       }
     }
-    // the Sovereign overhead (4-9): each omen plays once, the first time he passes it
-    (w4.omens ?? []).forEach((o, i) => {
-      if (!Number.isNaN(this.omenAt[i]) || p.x < o.x) return;
-      this.omenAt[i] = h.t;
-      if (o.kind === 'shadow') h.sfx('cry');
-    });
     return { speed, knocked };
   }
 
@@ -979,12 +955,6 @@ export class W4Play {
       ctx.globalAlpha = q.alpha;
       drawHorn(ctx, q.x, q.y, 24, q.rot, f.dir);
       ctx.restore();
-    });
-    (w4.omens ?? []).forEach((o, i) => {
-      const since = t - this.omenAt[i];
-      if (!(since >= 0)) return;
-      if (o.kind === 'shadow' && since < OMEN.shadow) drawSovereignPass(ctx, view, o, since / OMEN.shadow);
-      else if (o.kind === 'feather' && since < OMEN.feather + OMEN.rest) drawFeather(ctx, o, since);
     });
     // the mist bank over everything in it (ledges and trunks alike), behind Pokey so he can always be seen in it
     if (view.y0 !== undefined && view.y1 !== undefined) this.drawMistBank(ctx, t, { x0: view.x0, x1: view.x1, y0: view.y0, y1: view.y1 });
@@ -2616,64 +2586,6 @@ function drawBlownOff(ctx: CanvasRenderingContext2D, m: Capuchin, s: CapState) {
   ctx.arc(m.x + 6, y - 36, 10, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
-}
-
-/**
- * 4-9: the Sovereign passing high overhead: she glides across the top of the view (her painted glide frame, small with the height;
- * a dark silhouette until her atlas has loaded), and her shadow sweeps along the ledge he stands on, under her
- */
-function drawSovereignPass(ctx: CanvasRenderingContext2D, view: { x0: number; x1: number; y0?: number; y1?: number }, o: Omen, u: number) {
-  const span = view.x1 - view.x0;
-  const x = view.x0 - 220 + (span + 440) * u;
-  const y0 = view.y0 ?? o.y - 400, y1 = view.y1 ?? o.y + 100;
-  // (below the stage card and the hearts; held upright, below Dot's line at the top of the screen too)
-  const tall = y1 - y0 > span;
-  const y = y0 + (tall ? (y1 - y0) * 0.4 : Math.max(130, (y1 - y0) * 0.3)) + Math.sin(u * Math.PI) * 16;
-  const fade = Math.min(1, Math.sin(Math.PI * u) * 2.5);
-  if (fade <= 0.01) return;
-  // her shadow on the ledge: a long soft dark shape racing ahead of where he stands (the soft shadow sprite: no hard oval edge)
-  drawSoftShadow(ctx, x, o.y - 3, 380, 56, 0.6 * fade);
-  drawSoftShadow(ctx, x, o.y - 3, 250, 34, 0.75 * fade);
-  // her, gliding
-  const size = Math.max(0.42, Math.min(0.6, span / 1500));
-  ctx.save();
-  ctx.globalAlpha = 0.92 * fade;
-  ctx.translate(x, y);
-  ctx.scale(size, size);
-  const ok = sovereignSprite.still(ctx, 'glide');
-  ctx.restore();
-  if (ok) return;
-  ctx.save();
-  ctx.globalAlpha = 0.8 * fade;
-  ctx.fillStyle = '#1c1917';
-  ctx.translate(x, y);
-  ctx.beginPath();
-  ctx.ellipse(0, 0, 40, 11, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.ellipse(40, -4, 12, 9, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(-14, -4);
-  ctx.quadraticCurveTo(-40, -50, -110, -60);
-  ctx.quadraticCurveTo(-60, -20, -26, 4);
-  ctx.moveTo(14, -4);
-  ctx.quadraticCurveTo(30, -50, 90, -66);
-  ctx.quadraticCurveTo(50, -22, 20, 4);
-  ctx.fill();
-  ctx.restore();
-}
-
-/** 4-9: one of the Sovereign's feathers (the painted feather, bossFx.ts), drifting down from high above him, rocking as it falls, and
- *  lying on the ledge a while */
-function drawFeather(ctx: CanvasRenderingContext2D, o: Omen, since: number) {
-  const u = Math.min(1, since / OMEN.feather);
-  const fall = 520;
-  const y = o.y - 14 - fall * (1 - u);
-  const x = o.x + 120 + Math.sin(since * 1.7) * 46 * (1 - u) - 60 * u;
-  const rot = u < 1 ? Math.sin(since * 1.7 + 0.6) * 0.7 : 1.45;
-  const a = since > OMEN.feather + OMEN.rest - 1 ? Math.max(0, OMEN.feather + OMEN.rest - since) : 1;
-  drawFx(ctx, 'feather', x, y, 30, { rot, alpha: a, ay: 0.5 });
 }
 
 

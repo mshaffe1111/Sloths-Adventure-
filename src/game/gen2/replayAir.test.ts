@@ -51,13 +51,17 @@ test('unasked means asked: the check by default links what it links with the air
   assert.ok(links(false) > links(), `the option does nothing here: ${links(false)} links without the air test, ${links()} with it`);
 });
 
-test('nobody else passes it: two replay calls in pipeline.ts, and no `air: false` in any file of the game or the tools that runs the check', () => {
+test('nobody else passes it: the one replay check in pipeline.ts, asked by its two replays alone, and no `air: false` in any file of the game or the tools that runs the check', () => {
   const src = fs.readFileSync(new URL('./pipeline.ts', import.meta.url), 'utf8');
   const calls = [...src.matchAll(/checkAndRepair\((.*)\);/g)].map((m) => m[1]).filter((a) => !a.startsWith('b: Built'));
   const air = calls.filter((a) => a.split(',').length > 5);
-  assert.deepEqual(air, ['b, budget, repairs, new Set(), true, !R', 'b, budget, repairs, new Set(), true, false']);
+  // (one call, in checkReplay, whose R is the proven plan it checks; without one, Easy on Normal's fresh build, the air test is asked)
+  assert.deepEqual(air, ['b, budget, repairs, new Set(), true, !R']);
+  assert.match(src, /function checkReplay\(b: Built, budget: StageBudget, repairs: Repair\[\], R: BuildRequest\['replay'\]\): Verdict \{\n(?:(?!\n\}).*\n){1,4}?\s+const v = checkAndRepair\(/, 'the call stands in checkReplay');
+  const asked = [...src.matchAll(/checkReplay\((.*)\);/g)].map((m) => m[1]);
+  assert.deepEqual(asked, ['b, budget, repairs, R', 'b, budget, repairs, req.replay'], 'who checks a replay: Easy from its plan, and the replay branch');
   assert.match(src, /const R = req\.replay\?\.foes \? req\.replay : undefined;/, 'R is the replay, and only that');
-  assert.match(src, /if \(req\.replay\) \{\n(?:.*\n){2}\s+const v = checkAndRepair\(b, budget, repairs, new Set\(\), true, false\);/, 'the second call stands in the replay branch');
+  assert.match(src, /if \(req\.replay\) \{\n(?:.*\n){3}\s+const v = checkReplay\(b, budget, repairs, req\.replay\);/, 'the second stands in the replay branch');
   const root = new URL('../../../', import.meta.url);
   for (const dir of ['src', 'tools']) for (const f of fs.readdirSync(new URL(dir, root), { recursive: true }) as string[]) {
     if (!/\.(ts|tsx|mjs)$/.test(f) || /\.test\.ts$/.test(f)) continue;

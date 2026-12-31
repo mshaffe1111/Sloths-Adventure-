@@ -6,10 +6,11 @@
  *   DRAWCHECK_VERBOSE=1 node tools/perf/drawcheck.mjs   (also prints every worst-spot number, to set the limits)
  *   DRAWCHECK_RESULTS=/tmp/drawcheck-xxxx node tools/perf/drawcheck.mjs   (judges a run's saved results again, in seconds)
  *   DRAWCHECK_SCENARIOS=3-2 node tools/perf/drawcheck.mjs   (one stage alone, the same limits)
+ *   node tools/perf/drawcheck.mjs --part 1/2   (one of the parts gates.yml runs side by side: drawparts.mjs; exit 2 on what is no part)
  *   PERF_LAYOUT=5 DRAWCHECK_SCENARIOS=3-1-sky node tools/perf/drawcheck.mjs   (a listed stage's 5th proven layout: run.mjs; the gate plays its own)
  *
  * A GUARDIAN'S LEVEL (W8-PITCH-2, 12-30) is played round by round by the hand that knows him (GuardianCast.knows), and counted twice a second: its name in limits.json `scenarios` is enough. Till then the check held
- * Pokey in the air before round one, and was green for every boss because it never saw one. A boss with no guardian piece (7-10, 8-10 and the old fights) is an error, never a pass: nobody here can play him.
+ * Pokey in the air before round one, and was green for every boss because it never saw one. A boss of another make (7-10, 8-10 and the old fights) is played by tools/perf/bossHands.ts (ENG-W6LEAF, 12-31); one it does not know is an error, never a pass.
  *
  * It plays a small fixed set (the control test mix 14 and five stages) at q0, upright and sideways, 4 spots each, through the perf
  * harness (run.mjs: its own vite on a free port in this repo, every Canvas 2D call counted per call site by instrument.js), and judges
@@ -21,12 +22,15 @@ import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { drawPart } from './drawparts.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
 const L = JSON.parse(fs.readFileSync(path.join(here, 'limits.json'), 'utf8'));
 // (DRAWCHECK_SCENARIOS=3-2[,..]: these stages alone, on the same limits: a level's own check while it is built. Unset: the gate's list)
-const SCENARIOS = process.env.DRAWCHECK_SCENARIOS ? process.env.DRAWCHECK_SCENARIOS.split(',') : L.scenarios;
+const LIST = process.env.DRAWCHECK_SCENARIOS ? process.env.DRAWCHECK_SCENARIOS.split(',') : L.scenarios;
+const args = process.argv.slice(2), PART = args[0] === '--part' ? args[1] ?? '' : null; if (args.length && (PART === null || args.length > 2)) { console.error(`draw check: "${args.join(' ')}"? Only --part i/k`); process.exit(2); }
+const SCENARIOS = PART === null ? LIST : (() => { try { return drawPart(LIST, PART); } catch (e) { console.error(`draw check: ${e.message}`); process.exit(2); } })();
 // (DRAWCHECK_RESULTS=<dir>: judge an earlier run's results again, e.g. after changing limits.json, without playing)
 const again = process.env.DRAWCHECK_RESULTS;
 const out = again || fs.mkdtempSync(path.join(os.tmpdir(), 'drawcheck-'));
@@ -47,7 +51,7 @@ async function play(orient) {
 }
 
 const t0 = Date.now();
-console.log(`draw check: ${SCENARIOS.join(', ')} at q0, upright and sideways, ${L.spots} spots each${process.env.PERF_LAYOUT ? `, listed layout ${process.env.PERF_LAYOUT}` : ''}`);
+console.log(`draw check${PART ? `, part ${PART}, ${SCENARIOS.length} of ${LIST.length}` : ''}: ${SCENARIOS.join(', ')} at q0, upright and sideways, ${L.spots} spots each${process.env.PERF_LAYOUT ? `, listed layout ${process.env.PERF_LAYOUT}` : ''}`);
 if (!again) await Promise.all([play('port'), play('land')]);
 
 // ---- judge ---------------------------------------------------------------------------------------------------------------------

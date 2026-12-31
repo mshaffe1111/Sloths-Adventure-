@@ -38,15 +38,18 @@ test('no first-time lesson is said where its level asks for a quiet moment, on a
   for (const s of SETTINGS) {
     setDifficulty(s);
     try {
-      const rooms: string[] = [];
+      let planted = 0;
       for (const l of WAITS) {
         const id = l.id, sim = play(l), rows = sim.stage.lessonsWait!, by = l.secret ? 30 : 90; // (S-1's shrine would be told of at 690 to 820 alone, half of it under the hedge: 90 px steps pass it by)
         assert.deepEqual(rows.flatMap((q) => said(sim, q.x0, q.x1, by)), [], `${id} ${s}`);
         const open = play(l); (open.stage as { lessonsWait?: unknown }).lessonsWait = undefined;
-        const would = rows.flatMap((q) => said(open, q.x0, q.x1, by)).length > 0; if (OWN.includes(id)) assert.ok(would, `${id} ${s}: nothing would be said there anyway: the word does nothing`); else if (l.secret) assert.ok(!would, `${id} ${s}: a secret level teaches no first-time lesson, quiet or not (engine.ts lessonTick)`); else if (would) rooms.push(id);
+        const would = rows.flatMap((q) => said(open, q.x0, q.x1, by)).length > 0; if (OWN.includes(id)) assert.ok(would, `${id} ${s}: nothing would be said there anyway: the word does nothing`); else if (l.secret) assert.ok(!would, `${id} ${s}: a secret level teaches no first-time lesson, quiet or not (engine.ts lessonTick)`);
       }
-      // (a room that has it from the frame need not have a lesson to keep quiet; but some have, or the frame's line does nothing: 1-10 and 3-10, the lesson of the hop, 12-31)
-      assert.ok(rooms.length > 0, `${s}: no guardian's room would say one anyway`);
+      // (a room that has it from the frame need not have a lesson to keep quiet: 1-10's and 3-10's was the hop's, said where there was nothing to hop, and it is not picked there any more, hopAhead.ts. So a rock is set down in
+      //  each guardian's room, a true thing to hop: it is said of it, and with the quiet it is not; or the frame's line does nothing)
+      for (const l of WAITS.filter((q) => !OWN.includes(q.id))) { const id = l.id, heard = [false, true].map((quiet) => { const sim = play(l), q = sim.stage.lessonsWait![0], f = sim.platforms.filter((p) => p.type === 'solid' && !p.broken && p.width > 500 && p.x < q.x1 && p.x + p.width > q.x0).sort((a, b) => b.width - a.width)[0]; if (!quiet) (sim.stage as { lessonsWait?: unknown }).lessonsWait = undefined;
+        if (f) { const x = Math.max(f.x, q.x0) + 330; (sim.e as unknown as { platforms: object[] }).platforms.push({ id: 987654, x, y: f.y - 60, width: 90, height: 60, type: 'solid' }); return said(sim, x - 200, x - 30).filter((w) => w.startsWith('gap ')).length > 0; } return null; }); assert.notEqual(heard[1], true, `${id} ${s}: a rock to hop in his room, and the quiet does not hold its lesson`); if (heard[0]) planted++; }
+      assert.ok(planted >= 3, `${s}: without the quiet the rock is spoken of in ${planted} of the rooms only`);
     } finally { setDifficulty('normal'); }
   }
 });

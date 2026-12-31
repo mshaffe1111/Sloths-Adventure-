@@ -13,6 +13,9 @@ export function dropWhenHeld(drop: () => void): () => void {
 }
 /** the next level's files are being fetched ahead (nextFiles.ts): the title's extras wait */
 export const lineAhead = (on?: boolean): boolean => (on === undefined ? ahead : (ahead = on));
+/** the line is a level's: its files are fetched ahead, or he has tapped and they come in under the card, where the title goes on standing (its next forest and two of the pair's moments, 1.8 MB, were asked for a second after the
+ *  tap, and 7-8's stone guard shared the line with them: ENG-STEPFOOT, 12-30) */
+export const lineTaken = (): boolean => ahead || lineHeld();
 
 /** the pictures of a level that opens are on their way: what this gives back lets the line go (once; a second call does nothing) */
 export function holdLine(ms = 60000): () => void {

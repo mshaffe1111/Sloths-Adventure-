@@ -7,7 +7,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { TouchRig, stroke } from './touchRig.ts';
+import { TouchRig, stroke, type TouchEv } from './touchRig.ts';
 import { PadInput } from './padControl.ts';
 import { withFixtureConfig } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
@@ -170,8 +170,58 @@ test('BETWEEN VINES SIDE BY SIDE WHERE A PUSH HELD GOES ON (9-8) a calm push is 
   } }
   assert.deepEqual(bad, []);
 }));
-test('and nowhere else: on 1-4\'s vines side by side a thumb is read as ever (REL-52, 12-29)', () => all(() => {
-  for (const [what, want] of [['two vines', false], ['two vines, a push held goes on', true], ['a vine', false]] as const) { const H = HOLDS[what], r = H.make(390); H.ready!(r); r.run(200); assert.ok(r.p.climbing, what); assert.equal(r.input.onField, want, what); }
+test('ON 1-4\'S VINES SIDE BY SIDE TOO, but only towards a vine (the lead, 12-29 and 12-30): a calm or a short push takes him to the next one; towards a side where none hangs he stays on his', () => all(() => {
+  const three = HOLDS['two vines'], out: string[] = [];
+  for (const w of [390, 844]) for (const at of [0, 1, 2]) for (const d of [1, -1] as const) for (const [px, ms] of [[30, 200], [60, 300]] as const) {
+    const r = three.make(w); r.r.climb(r.r.vines[at], 2400); r.clear(); r.run(200); const x = r.p.x, next = r.r.vines.some((v) => (v.x - r.r.vines[at].x) * d > 0 && (v.x - r.r.vines[at].x) * d <= 90);
+    assert.equal(r.input.onField === 'both' || r.input.onField === (d > 0 ? 'right' : 'left'), next, `vine ${at}, ${d}`);
+    thumb(r, 'touch', [[ms, px * d, 0]], 500, () => {}); const went = (r.p.x - x) * d > 20;
+    if (!r.p.climbing || went !== next) out.push(`${w}: vine ${at}, ${px * d} px in ${ms} ms: ${r.p.climbing ? (went ? 'went' : 'stayed') : 'fell'}, a vine there: ${next}`);
+  }
+  assert.deepEqual(out, []);
+  const r = HOLDS['a vine'].make(390); HOLDS['a vine'].ready!(r); r.run(200); assert.equal(r.input.onField, null, 'on a vine by itself');
+}));
+test('BETWEEN VINES SIDE BY SIDE A PUSH THAT LIFTS AT ONCE counts too (the lead\'s own thumb on 1-4, 12-31: 60 px in 0.1 s did nothing most times, 32 px in 0.2 s never): however short its time and however seldom the page hears of it he takes the next vine, once; a tap that slides, a stroke that climbs and a push where no vine hangs do nothing new', () => all(() => {
+  const bad: string[] = [];
+  for (const w of [390, 844]) for (const every of [11, 25, 45]) for (const [at, d, next] of [[0, 1, true], [0, -1, true], [1, 1, false], [2, -1, false], [1, -1, true]] as const) for (const [px, up, ms, yes] of [[60, 0, 60, true], [60, 0, 100, true], [60, 10, 130, true], [32, 0, 100, true], [32, 0, 200, true], [45, 15, 160, true], [16, 0, 60, false], [18, 4, 90, false], [28, 28, 120, false], [15, 60, 150, false]] as const) for (const x0 of [0.25, 0.7]) {
+    const r = HOLDS['two vines'].make(w); r.r.climb(r.r.vines[at], 2400); r.clear(); r.run(700); const x = r.p.x, a = w * x0, e: TouchEv[] = [{ t: 0, k: 'd', id: 1, x: a, y: 500 }]; for (let t = every; t < ms + every; t += every) { const u = Math.min(1, t / ms); e.push({ t: Math.min(t, ms), k: 'm', id: 1, x: a + d * px * u, y: 500 - up * u }); } e.push({ t: ms + 6, k: 'u', id: 1, x: a + d * px, y: 500 - up }); r.push(e); r.run(900);
+    const went = Math.abs(r.p.x - x), far = 28, want = yes && next; if (!r.p.climbing || (want ? Math.abs(went - far) > 2 || (r.p.x - x) * d < 0 : went > 2)) bad.push(`${w}: vine ${at}, ${px * d} px (${up} up) in ${ms} ms, every ${every}, from ${x0}: ${r.p.climbing ? `goes ${Math.round(r.p.x - x)}` : 'off'}`);
+  }
+  assert.deepEqual(bad.slice(0, 12), [], `${bad.length}`);
+}));
+test('ON A SLOW PHONE TOO a push between vines is heard: the game steps only every 70 to 120 ms, and the touches of that time come all at once (the lead on 1-4 and ENG-W5D on 9-8, 12-31: one calm push in 24 was said and taken back before any step)', () => all(() => {
+  const bad: string[] = []; let n = 0;
+  for (const what of ['two vines', 'two vines, a push held goes on']) for (const w of [390, 844]) for (const [px, ms] of [[60, 300], [60, 200], [60, 150], [60, 100], [32, 200]] as const) for (const d of [1, -1] as const) for (let k = 0; k < 12; k++) {
+    const r = HOLDS[what].make(w); r.r.climb(r.r.vines[0], 2400); r.clear(); r.run(400 + k * 11); let q = k * 7 + 3; r.slow = () => { q = (q * 37 + 11) % 51; return 70 + q; }; r.run(300); const x = r.p.x, a = w * 0.6 - (d * px) / 2, e: TouchEv[] = [{ t: 0, k: 'd', id: 1, x: a, y: 500 }];
+    for (let t = 12; t < ms + 12; t += 12) e.push({ t: Math.min(t, ms), k: 'm', id: 1, x: a + d * px * Math.min(1, t / ms), y: 500 }); e.push({ t: ms + 4, k: 'u', id: 1, x: a + d * px, y: 500 }); r.push(e); r.run(1300); r.slow = null; n++;
+    if (!r.p.climbing || Math.abs((r.p.x - x) * d - 28) > 2) bad.push(`${what}, ${w}: ${px * d} px in ${ms} ms, ${k}: ${r.p.climbing ? `goes ${Math.round(r.p.x - x)}` : 'off'} (${r.words().filter((z) => z.startsWith('move')).join(' ')})`);
+  }
+  assert.deepEqual(bad.slice(0, 8), [], `${bad.length} of ${n}`);
+}));
+test('AT THE TOP OF VINES SIDE BY SIDE, where a side pressed takes him out over it, a push is read as it always was: a short or a calm one, lifted at once or held, never starts him out and drops him (12-31)', () => all(() => {
+  const bad: string[] = [];
+  for (const w of [390, 844]) for (const at of [0, 1, 2]) for (const d of [1, -1] as const) for (const [px, ms, hold] of [[32, 200, 0], [32, 200, 300], [60, 300, 0], [60, 300, 300]] as const) {
+    const r = HOLDS['two vines'].make(w); r.r.climb(r.r.vines[at], 904); r.clear(); r.run(500); const x = r.p.x, y = r.p.y; assert.ok(r.p.climbing); thumb(r, 'touch', [[ms, px * d, 0]], hold); r.run(1200);
+    if (!r.p.climbing || Math.abs(r.p.x - x) > 2 || Math.abs(r.p.y - y) > 2) bad.push(`${w}: vine ${at}, ${px * d} px in ${ms} ms, held ${hold}: ${r.p.climbing ? 'climbs' : 'off'} ${Math.round(r.p.x - x)}, ${Math.round(r.p.y - y)}`);
+  }
+  assert.deepEqual(bad, []);
+}));
+test('... but WHERE A PUSH HELD GOES ON (9-8) a calm push at the top takes him out over it, as it did there before; only one that lifts at once does not start him out (12-31)', () => all(() => {
+  const bad: string[] = [];
+  for (const w of [390, 844]) for (const [at, d] of [[0, 1], [0, -1], [1, -1], [2, 1]] as const) for (const [px, ms, hold, out] of [[60, 300, 300, true], [60, 200, 200, true], [32, 100, 0, false], [32, 60, 0, false]] as const) {
+    const r = HOLDS['two vines, a push held goes on'].make(w); r.r.climb(r.r.vines[at], 904); r.clear(); r.run(500); assert.ok(r.p.climbing); let off = false; thumb(r, 'touch', [[ms, px * d, 0]], hold, () => { off ||= !r.p.climbing; }); r.run(1200, () => { off ||= !r.p.climbing; });
+    if (off !== out) bad.push(`${w}: vine ${at}, ${px * d} px in ${ms} ms, held ${hold}: ${off ? 'off' : 'stays'}`);
+  }
+  assert.deepEqual(bad, []);
+}));
+test('AND AT THE EDGE, WITH NO VINE THAT WAY, a full quick push lets go as it always did: once it has been held a third of a second. Let go sooner he stays on his vine; a flick up and over leaves it at once (the lead, 12-31)', () => all(() => {
+  const bad: string[] = [];
+  for (const w of [390, 844]) for (const [at, d] of [[1, 1], [2, -1]] as const) for (const [name, pts, hold, off] of [['full push, let go after 0.2 s', [[100, 60, 0]], 200, false], ['full push, held 0.5 s', [[100, 60, 0]], 500, true], ['calm push, held 0.9 s', [[300, 60, 0]], 900, false], ['flick up and over', [[100, 45, -45]], 10, true]] as Array<[string, Array<[number, number, number]>, number, boolean]>) {
+    const r = HOLDS['two vines'].make(w); r.r.climb(r.r.vines[at], 2400); r.clear(); r.run(700); let left = false;
+    thumb(r, 'touch', pts.map(([t, x, y]): [number, number, number] => [t, x * d, y]), hold, () => { left ||= !r.p.climbing; }); r.run(200, () => { left ||= !r.p.climbing; });
+    if (left !== off) bad.push(`${w}: vine ${at}, ${name}: ${left ? 'lets go' : 'stays'}`);
+  }
+  assert.deepEqual(bad, []);
 }));
 test('the page asks the game all that the rig asks it, so what is tested here is what a thumb meets', () => {
   const read = (f: string) => readFileSync(new URL(f, import.meta.url), 'utf8'), asks = [...read('./touchRig.ts').matchAll(/(\w+): \(\) => !?inp\.\w+/g)].map((m) => m[1]);
