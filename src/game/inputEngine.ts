@@ -93,8 +93,16 @@ export class InputEngine {
   public pullHeld: (() => boolean) | null = null;
   /** ... one is on its way down that may yet be a pull */
   public pullBegins: (() => boolean) | null = null;
-  public triggerPull(home = false) { if (!this.pulls) return; this.fresh(); this.pullAsk = home ? 'home' : 'pull'; }
   /** `home`: it may only be a thumb that comes back from its own flick up */
+  public triggerPull(home = false) { if (!this.pulls && !this.downs) return; this.fresh(); this.pullAsk = home ? 'home' : 'pull'; }
+  /** (ENG-W5D) ... or as quick as one anywhere else: everywhere but on what he climbs */
+  public downs = false;
+  /** a thumb has pulled: `down` is held for him till the engine says so no more, whatever the finger does (the finger's own slide down is kept apart: touchDuck) */
+  private pulledDown = false;
+  private touchDuck = false;
+  public pullDown(on: boolean) {
+    if (on) { this.pulledDown = this.state.down = true; } else if (this.pulledDown) { this.pulledDown = false; if (!this.touchDuck) this.state.down = false; }
+  }
   public takePull(): false | 'pull' | 'home' { const q = this.pullAsk; this.pullAsk = false; return q; }
   public triggerBranch(way: BranchWay) {
     if (!this.branchSide) return;
@@ -420,7 +428,7 @@ export class InputEngine {
     this.state.left = false;
     this.state.right = false;
     this.state.up = false;
-    this.state.down = false;
+    this.state.down = this.pulledDown = this.touchDuck = this.downs = false;
     this.state.jumpPressed = false;
     this.state.jumpLean = 0;
     this.state.jumpSlant = 0;
@@ -537,7 +545,8 @@ export class InputEngine {
    */
   public triggerTouchDuck(ducking: boolean) {
     this.fresh();
-    this.state.down = ducking;
+    this.touchDuck = ducking;
+    this.state.down = ducking || this.pulledDown;
   }
 
   /**
