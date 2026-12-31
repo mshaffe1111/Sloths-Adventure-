@@ -66,23 +66,28 @@ def limb(o, pts, wide):
 def along(P):
     """fur that lies along a limb"""
     g = np.gradient(P, axis=0); a = np.arctan2(g[:, 1], g[:, 0]); return lambda x, y: a[int(np.argmin((P[:, 0] - x) ** 2 + (P[:, 1] - y) ** 2))]
-def arm(o, pts, wide, seed=61, line=3.): m, P = limb(o, pts, wide); w = wide[0]; far = smooth(w * .7, w * 1.5, np.hypot(o.gx - pts[0][0], o.gy - pts[0][1])); shadow(o, m * far, 0, 5, 4, .45); e = pelt(o, m, dome(o, m, 17, 22, 2), FUR, along(P), seed, int(m.sum() / S / S / 4.2), long=11, wide=2.7, over=0, rough=.11, spread=.12, dark=.8, lite=1.16, line=line, melt=(*pts[0], w * .8), order=lambda x, y: np.argmin((P[:, 0][None] - np.asarray(x)[:, None]) ** 2 + (P[:, 1][None] - np.asarray(y)[:, None]) ** 2, 1) * -1.); return m
+def arm(o, pts, wide, seed=61, line=3.): m, P = limb(o, pts, wide); w = wide[0]; m = smooth(.4, .6, blur(cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (12 * S + 1, 12 * S + 1))), 1.6)) if w > 80 else m; far = smooth(w * .7, w * 1.5, np.hypot(o.gx - pts[0][0], o.gy - pts[0][1])); shadow(o, m * far, 0, 5, 4, .45); e = pelt(o, m, dome(o, m, 17, 22, 2), FUR, along(P), seed, int(m.sum() / S / S / 4.2), long=11, wide=2.7, over=0, rough=.11, spread=.12, dark=.8, lite=1.16, line=line, melt=(*pts[0], w * .8), order=lambda x, y: np.argmin((P[:, 0][None] - np.asarray(x)[:, None]) ** 2 + (P[:, 1][None] - np.asarray(y)[:, None]) ** 2, 1) * -1.); return m
 def digits(o, tips, wide, seed=71, claw=1.):
     """the fingers of a paw, each from where it grows to its end; a short blunt claw on it"""
     for j, (a, b) in enumerate(tips):
         a, b = np.array(a, float), np.array(b, float); m, P = limb(o, [a, (a + b) / 2, b], [wide * 1.05, wide * 1.1, wide * .9]); shadow(o, m, 0, 2.4, 1.6, .5); pelt(o, m, dome(o, m, 8, 8, 1.2), tuple(c * 1.06 for c in FUR), along(P), seed + j, int(m.sum() / S / S / 4), long=6, wide=2, over=0, rough=.08, dark=.85, line=2.5); g = (b - a) / np.hypot(*(b - a))
         if claw: n = np.array((-g[1], g[0])); c = b + g * wide * .28; k = o.mask(curve([c - n * wide * .2, c + g * wide * .5 * claw, c + n * wide * .2, c - g * wide * .16])); paint(o, k, (206, 192, 170)); rim(o, k, 1.6)
+def leg(o, d, knee, ankle, toe, seed):
+    """a hind leg on the side d: thigh, shin, and a webbed foot that points the way `toe` says (an angle, 0 = down)"""
+    ax, ay = ankle; ca, sa = math.cos(toe), math.sin(toe); T = lambda pts: [(ax + (x * d) * ca - y * sa, ay + (x * d) * sa + y * ca) for x, y in pts]
+    f = o.mask(curve(T([(-12, -14), (10, -10), (40, 14), (46, 30), (26, 34), (8, 38), (-12, 34), (-20, 12)]))); shadow(o, f, 0, 3, 3, .4); c, _ = tone(o, dome(o, f, 11, 14, 1.6), (58, 46, 45)); o.over(c, f); rim(o, f, 3.)
+    for x1, y1 in ((-4, 28), (14, 29), (32, 23)): (a, b), (q, w), (u, v) = T([(-4, 2), (-4 + (x1 + 4) * .5, 8), (x1, y1)]); line(o, f'M{a} {b} Q{q} {w} {u} {v}', 2.2, (30, 25, 27), .8)
+    for x1, y1 in ((-6, 36), (16, 37), (38, 31)): (u, v), = T([(x1, y1)]); k = o.mask(oval(u, v, 3.6, 5.4, toe - d * .5)); paint(o, k, (206, 192, 170)); rim(o, k, 1.6)
+    arm(o, [(d * 36, 318), (d * 52, 376), knee, ((knee[0] + ax) / 2, (knee[1] + ay) / 2), ankle], [84, 94, 84, 56, 40], seed)
 def torso(o, legs):
+    """legs: 0 none (it goes down into the dark), 1 he stands, 2 and 3 he kicks"""
     if legs:  # (his tail behind him, thick at the root)
-        m, P = limb(o, [(20, 396), (62, 440), (104, 480), (150, 500), (196, 488), (226, 456)], [96, 78, 60, 44, 28, 9]); pelt(o, m, dome(o, m, 20, 30, 3), FUR, along(P), 81, 1500, long=12, wide=2.8, over=0, rough=.11, spread=.1, dark=.8, lite=1.16, order=lambda x, y: -x)
+        t = [(20, 396), (62, 440), (104, 480), (150, 500), (196, 488), (226, 456)] if legs == 1 else [(14, 392), (40, 446), (52, 500), (86, 544), (134, 556), (176, 536)] if legs == 2 else [(-14, 392), (-22, 448), (-6, 504), (34, 540), (84, 540), (122, 512)]
+        m, P = limb(o, t, [96, 78, 60, 44, 28, 9]); pelt(o, m, dome(o, m, 20, 30, 3), FUR, along(P), 81, 1500, long=12, wide=2.8, over=0, rough=.11, spread=.1, dark=.8, lite=1.16, order=lambda x, y: -(x + y))
     m = o.mask(both([(0, 14), (50, 22), (74, 54), (86, 98), (88, 150), (92, 210), (98, 280), (97, 340), (80, 396), (44, 424), (0, 430)]) if legs else both([(0, 14), (50, 22), (74, 54), (86, 98), (88, 150), (92, 210), (98, 280), (96, 350), (90, 420), (86, 470), (0, 480)])); shadow(o, m, 0, 3, 3, .3); H = dome(o, m, 74, 86, 6) + 10 * o.bump(0, 250, 66, 90) + 7 * o.bump(0, 120, 50, 46)
     bel = blur(o.mask(both([(0, 40), (34, 60), (46, 110), (44, 170), (54, 240), (56, 310), (40, 372), (0, 388)])), 7); pelt(o, m, H, FUR, lambda x, y: math.atan2(1, x * (.004 if y < 200 else .001)), 83, int(m.sum() / S / S / 4.4), long=13, wide=3, over=0, rough=.11, spread=.1, dark=.8, lite=1.16, extra=lambda c, q: lerp(c, tone(o, H, (128, 108, 94))[0], (bel * .6)[..., None]) * (1 - .5 * np.exp(-(np.hypot(o.gx / 92, (o.gy - 52) / 58)) ** 4))[..., None] * (1.06 - .22 * smooth(120, 400, o.gy))[..., None])
-    if legs:
-        for d in (-1, 1):
-            f = o.mask(curve([(d * 40, 474), (d * 62, 478), (d * 92, 502), (d * 98, 518), (d * 78, 522), (d * 60, 526), (d * 40, 522), (d * 32, 500)])); shadow(o, f, 0, 3, 3, .4); hh = dome(o, f, 11, 14, 1.6); c, _ = tone(o, hh, (58, 46, 45)); o.over(c, f); rim(o, f, 3.)
-            for x1, y1 in ((48, 516), (66, 517), (84, 511)): line_ = f'M{d * 48} 490 Q{d * (48 + (x1 - 48) * .5)} {496} {d * x1} {y1}'; line(o, line_, 2.2, (30, 25, 27), .8)
-            for x1, y1 in ((46, 524), (68, 525), (90, 519)): k = o.mask(oval(d * x1, y1, 3.6, 5.4, -d * .5)); paint(o, k, (206, 192, 170)); rim(o, k, 1.6)
-            arm(o, [(d * 36, 318), (d * 52, 376), (d * 66, 420), (d * 54, 462), (d * 52, 488)], [84, 94, 84, 52, 40], 85 + d)
+    if legs == 1: [leg(o, d, (d * 66, 420), (d * 52, 488), 0, 85 + d) for d in (-1, 1)]
+    elif legs: k = 1 if legs == 2 else -1; leg(o, k, (k * 82, 424), (k * 96, 484), -k * .5, 86); leg(o, -k, (-k * 92, 392), (-k * 116, 436), k * 1.05, 84)
 def belly_arm(o):
     """the arm at our right: a paw on his empty belly"""
     arm(o, [(30, 74), (66, 88), (104, 146), (92, 200), (48, 216)], [60, 54, 48, 42, 34]); p = o.mask(oval(38, 217, 21, 17, .1)); pelt(o, p, dome(o, p, 12, 14, 1.5), FUR, lambda x, y: math.pi - .1, 67, 260, long=7, wide=2.3, over=0, rough=.1, dark=.82, line=2.8); digits(o, [((30, 207), (9, 202)), ((28, 215), (4, 214)), ((29, 224), (7, 227)), ((34, 231), (16, 238))], 11)
@@ -95,13 +100,38 @@ def spear_arm(o):
 def low_arm(o):
     """the same arm at rest, at his side"""
     arm(o, [(-30, 74), (-68, 90), (-108, 150), (-112, 206), (-98, 246)], [60, 52, 46, 40, 32], 65); p = o.mask(oval(-97, 256, 17, 19)); pelt(o, p, dome(o, p, 12, 14, 1.5), FUR, lambda x, y: 1.5, 69, 260, long=7, wide=2.3, over=0, rough=.1, dark=.82, line=2.8); digits(o, [((-108, 262), (-113, 280)), ((-100, 266), (-102, 286)), ((-92, 265), (-90, 284)), ((-85, 259), (-79, 274))], 10.5, 75, .8)
+def napkin(o):
+    """white, tied behind his neck, a corner down his chest; a red line round it, like his cloth's"""
+    m = o.mask(curve([(-70, 46), (-40, 58), (0, 64), (40, 58), (70, 46), (64, 74), (40, 104), (16, 134), (0, 146), (-16, 134), (-40, 104), (-64, 74)])); shadow(o, m, 0, 5, 4, .5); f = 5 * np.cos((o.gx + (o.gy - 60) * .1) / 9.5) * smooth(150, 60, o.gy) + 4 * o.bump(0, 100, 26, 40); c, _ = tone(o, f + dome(o, m, 5, 7, .8), (236, 230, 216), amb=.44, dark=(.62, .64, .72), hi=1.08); o.over(c, m); ins = nd.distance_transform_edt(m > .5) / S; paint(o, m * smooth(1.7, .8, np.abs(ins - 9)) * smooth(74, 84, o.gy + np.abs(o.gx) * .3), (190, 74, 68), .8); rim(o, m, 3)
+def hang(o, i):
+    """the spear stands in what is over him and he hangs on it: both paws up on the shaft, his feet kicking. His head goes over this, his paws are over his head"""
+    torso(o, 2 + i); shaft(o, 0, -156, -66)
+    for d in (-1, 1): arm(o, [(d * 30, 92), (d * 66, 92), (d * 126, 22), (d * 106, -66), (d * 30, -124 - 16 * d)], [60, 56, 48, 42, 32], 63 + d)
+    for d, y in ((-1, -108), (1, -140)):
+        p = o.mask(oval(d * 14, y, 19, 17)); shadow(o, p, 0, 2, 2, .4); pelt(o, p, dome(o, p, 11, 13, 1.4), FUR, lambda x, y: math.pi / 2 - d * 1.4, 68 + d, 260, long=7, wide=2.3, over=0, rough=.1, dark=.82, line=2.8); digits(o, [((d * 15, y + a), (-d * 11, y + a * 1.05)) for a in (-11.5, -3.8, 4, 11.5)], 10, 73 + d, .7)
+def sit(o):
+    """at his table, from the waist up: elbows out, very straight. The table stands before him; `fists` lie on it"""
+    torso(o, 0)
+    for d in (-1, 1): arm(o, [(d * 30, 74), (d * 66, 88), (d * 112, 142), (d * 104, 196), (d * 74, 224)], [60, 54, 46, 42, 36], 63 + d)
+def fists(o):
+    """on the white cloth: a fork in the one, a knife in the other, both upright. He is very hungry and very polite"""
+    for d in (-1, 1):
+        x = d * 74; m = o.mask([[(x - 3.2, 172), (x + 3.2, 172), (x + 3.6, 250), (x - 3.6, 250)]]); c, _ = tone(o, dome(o, m, 4, 4, .5), (150, 104, 68)); o.over(c, m); rim(o, m, 2.4)
+        if d < 0: b = np.maximum(o.mask(curve([(x - 13, 146), (x - 11, 164), (x - 4, 174), (x + 4, 174), (x + 11, 164), (x + 13, 146), (x + 8.5, 146), (x + 7, 158), (x - 7, 158), (x - 8.5, 146)])), np.maximum.reduce([o.mask([[(x + k - 2.3, 128), (x + k + 2.3, 128), (x + k + 2.4, 164), (x + k - 2.4, 164)]]) for k in (-10.6, 0, 10.6)]))
+        else: b = o.mask(curve([(x - 6, 174), (x - 7, 140), (x - 3, 118), (x + 5, 112), (x + 8, 132), (x + 7, 174)]))
+        shadow(o, b, 1, 2, 1.6, .4); c, _ = tone(o, dome(o, b, 4, 4.4, .6), (190, 202, 208), dark=(.5, .54, .6), hi=1.3); o.over(c, b); rim(o, b, 2.5)
+        p = o.mask(oval(x + d * 3, 214, 24, 20)); shadow(o, p, 0, 5, 3, .45); pelt(o, p, dome(o, p, 14, 17, 1.5), FUR, lambda x, y: math.pi / 2, 88 + d, 420, long=7, wide=2.3, over=0, rough=.1, dark=.82, line=2.8); digits(o, [((x + d * 13, 202 + a), (x - d * 13, 202 + a)) for a in (0, 9, 18, 26.5)], 11, 91 + d, 0)
 HEAD = (-122, -84, 244, 168)
 def go(out, name):
     if name.startswith('head-'): o = Sheet(*HEAD, 5); head(o, name[5:])
-    elif name == 'body-gray': o = Sheet(-130, 10, 260, 400, 5); torso(o, False); belly_arm(o); fade(o, 210, 402)
-    elif name == 'body-noon': o = Sheet(-130, 10, 366, 526, 5); torso(o, True); belly_arm(o)
+    elif name == 'body-gray': o = Sheet(-130, 10, 260, 400, 5); torso(o, 0); belly_arm(o); fade(o, 210, 402)
+    elif name == 'body-noon': o = Sheet(-130, 10, 366, 526, 5); torso(o, 1); belly_arm(o)
+    elif name in ('hang-0', 'hang-1'): o = Sheet(-176, -216, 366, 792, 5); hang(o, int(name[-1]))
+    elif name == 'sit': o = Sheet(-142, 10, 284, 250, 5); sit(o)
+    elif name == 'fists': o = Sheet(-108, 104, 216, 142, 5); fists(o)
+    elif name == 'napkin': o = Sheet(-80, 38, 160, 120, 5); napkin(o)
     elif name == 'arm-up': o = Sheet(-166, -80, 130, 292, 5); spear_arm(o)
     elif name == 'arm-low': o = Sheet(-140, 66, 100, 230, 5); low_arm(o)
     o.save(f'{out}/{name}.png')
 if __name__ == '__main__':
-    for n in sys.argv[2:] or ['head-' + f for f in ('up', 'aim', 'put', 'glad', 'blink')] + ['body-gray', 'body-noon', 'arm-up', 'arm-low']: go(sys.argv[1], n)
+    for n in sys.argv[2:] or ['head-' + f for f in ('up', 'aim', 'put', 'glad', 'blink')] + ['body-gray', 'body-noon', 'arm-up', 'arm-low', 'hang-0', 'hang-1', 'sit', 'fists', 'napkin']: go(sys.argv[1], n)
