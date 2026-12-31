@@ -130,7 +130,7 @@ test('she never comes in low while a wind blows, nor on Easy at any price: there
   for (let seed = 1; seed <= 6; seed++) { const r = guardianPlay(EAGLE_TOY, eagleLayout, 'easy', { ...GUARD_HANDS.child, seed }), S = (r.q.g.rounds[0] as SkyRound).S; assert.ok(S.log.filter((q) => q === 'lows').length <= 1); assert.equal(r.rounds.reduce((a, q) => a + q.hearts, 0), 0); }
 });
 test('TIPPED OFF HE HAS TO BE ON THE GROUND FIRST: bouncing on her back counts for nothing, however long', () => {
-  const t = toy('normal', 1); t.run(1.2); Object.assign(t.p, { x: t.S.x, y: F - t.S.h - 60, vy: 50, vx: 0, grounded: false }); t.run(1.5, { jump: true }, () => !!t.S.rider); assert.equal(t.q.g.have, 1); t.run(3, {}, () => !t.S.rider); for (let i = 0; i < 12; i++) { Object.assign(t.p, { x: t.S.x, y: F - t.S.h - 30, vy: 90, vx: 0, grounded: false }); t.run(0.4, { jump: true }); } assert.equal(t.q.g.have, 1); assert.ok(t.S.log.includes('shrug'));
+  const t = toy('normal', 1); t.run(1.2); Object.assign(t.p, { x: t.S.x, y: F - t.S.h - 60, vy: 50, vx: 0, grounded: false }); t.run(1.5, { jump: true }, () => !!t.S.rider); assert.equal(t.q.g.have, 1); t.run(3, {}, () => !t.S.rider); for (let i = 0; i < 12; i++) { Object.assign(t.p, { x: t.S.x, y: F - t.S.h - 30, vy: 90, vx: 0, grounded: false }); t.run(0.2, { jump: true }); assert.ok(!t.p.grounded, 'he has not been down'); } assert.equal(t.q.g.have, 1); assert.equal(t.S.log.filter((k) => k === 'shrug').length, 1, 'she says so once, and then he falls past her');
 });
 test('THE EGG never falls on a head that only stands there: 90 px beside it or more, from every place; and whatever of him it touches has it', () => {
   for (const s of BOTH) for (let x = 60; x <= 840; x += 60) { const t = toy(s, 2); t.run(1); t.p.x = x; t.run(20, {}, () => t.S.egg.mode === 'falls'); assert.ok(Math.abs(t.S.egg.to - t.p.x) >= 90, `${x}: ${t.S.egg.to}`); }
@@ -144,10 +144,10 @@ test('THE WIND IS DRAWN TO ITS END, whatever the clock says: slices join, none i
 test('NO HIDDEN HELP: her winds blow the same time from the first to the fifth, for who was hit and for who was not', () => {
   for (const s of BOTH) for (const hit of [false, true]) { const t = toy(s), all: number[] = []; let seen = 0; t.run(90, () => { const m = t.S.mark; if (t.S.winds.length && t.S.log.filter((q) => q === 'wake').length > seen) { seen++; all.push(t.S.winds.at(-1)!.lasts); } t.p.hp = 5; if (hit || !m || Math.abs(m.x - t.p.x) > 120) return {}; return m.x < 450 ? { right: true } : { left: true }; }, () => all.length >= 5); assert.equal(all.length, 5, `${s} ${hit} ${all}`); assert.deepEqual([...new Set(all)], [t.S.n.wind]); }
 });
-test('WHAT SHE COSTS (the lead, 12-30): who does not heed her shadow loses a heart or more in every play, a child one or two, nobody of the three more than three; and whom she has hit she does not strike again in the same rush', () => {
+test('WHAT SHE COSTS (the lead, 12-30): who does not heed her shadow loses a heart or more in every play, a child one or two; more than three nobody but two children of sixty (their ruling of 8:20 PM), and never five; and whom she has hit she does not strike again in the same rush', () => {
   // (an ordinary hand had to lose half a heart at the least here. What it lost were strikes on his open leaf in a wind, and those the lead has forbidden the same day: the code's ordinary hand knows the rule from the first second and heeds every shadow)
   const hearts = (w: Parameters<typeof guardianPlay>[3], n = 12) => Array.from({ length: n }, (_, i) => guardianPlay(EAGLE_TOY, eagleLayout, 'normal', { ...w, seed: 13 + i * 13 }).rounds.reduce((a, q) => a + q.hearts, 0)), mean = (q: number[]) => q.reduce((a, b) => a + b) / q.length;
-  const o = hearts(GUARD_HANDS.ordinary, 30) /* (one play in six or so: twelve are too few to see it) */, c = hearts(GUARD_HANDS.child), deaf = [0, 1].map((i) => { const t = toy('normal', i); if (i) t.S.storeys = 1; t.run(30, {}, () => t.p.hp < 5); return 5 - t.p.hp; }); /* (he stands there and looks at nothing, in round one and in round two) */ assert.ok(mean(o) > 0 && mean(o) <= 1.4, `the ordinary hand loses something: ${o}`); assert.ok(mean(c) >= 1 && mean(c) <= 2, `child ${c}`); assert.ok(Math.max(...o, ...c) <= 3, `${o} ${c}`); assert.ok(Math.min(...deaf) >= 1, `who does not heed it ${deaf}`);
+  const o = hearts(GUARD_HANDS.ordinary, 30) /* (one play in six or so: twelve are too few to see it) */, c = hearts(GUARD_HANDS.child, 60), deaf = [0, 1].map((i) => { const t = toy('normal', i); if (i) t.S.storeys = 1; t.run(30, {}, () => t.p.hp < 5); return 5 - t.p.hp; }); /* (he stands there and looks at nothing, in round one and in round two) */ assert.ok(mean(o) > 0 && mean(o) <= 1.4, `the ordinary hand loses something: ${o}`); assert.ok(mean(c) >= 1 && mean(c) <= 2, `child ${c}`); assert.ok(Math.max(...o) <= 3 && Math.max(...c) <= 4 && c.filter((n) => n > 3).length <= 2, `${o} ${c}`); assert.ok(Math.min(...deaf) >= 1, `who does not heed it ${deaf}`);
   const t = toy('normal', 1); t.S.storeys = 1; t.S.landed = 3; t.run(12, {}, () => t.S.mode === 'marks'); t.run(8, {}, () => t.S.mode === 'pulls'); assert.equal(t.q.g.count[1].hearts, 1);
 });
 test('SHE AIMS WHERE HE IS GOING: who runs on runs into the second shadow, seen a whole second; who stops or turns is not touched', () => {
@@ -215,5 +215,12 @@ test('HER WORDS STAND STILL (ENG-W5H, 12-30): sideways a line keeps the side of 
     if (hand === 'stands') { const t = toy(s, 1); t.run(s === 'easy' ? 60 : 30, {}, () => { looks(t.q.g, t.p, t.S); return t.q.g.i === 2; }); if (s === 'easy') assert.ok(given > 40, `${given}`); }
     else for (let seed = 1; seed <= 3; seed++) guardianPlay(EAGLE_TOY, eagleLayout, s, { ...GUARD_HANDS[hand], seed }, { watch: (sim, q) => looks(q.g, sim.p, (q.g.rounds[0] as SkyRound).S) });
     assert.ok(lines > 1);
+  }
+});
+test('WHO KEEPS STEERING BACK ON TO HER COMES DOWN ALL THE SAME (12-30: thrown off every 0.35 s for 190 s, on the page): she shrugs once, and he falls past her; on both settings, in every round, from every side', () => {
+  for (const s of BOTH) for (const i of [0, 1, 2]) for (const dx of [-60, 0, 60]) {
+    const t = toy(s, i); t.run(i === 2 ? 5 : 1.4); Object.assign(t.p, { x: t.S.x + dx, y: F - t.S.h - 60, vy: 50, vx: 0, grounded: false }); const after = (): Pad => ({ jump: true, ...(Math.abs(t.S.x - t.p.x) < 10 ? {} : t.S.x > t.p.x ? { right: true } : { left: true }) });
+    if (i < 2) { t.run(2, after, () => !!t.S.rider); assert.ok(t.S.rider, `${s} ${i} ${dx}: on her`); t.run(5, after, () => !t.S.rider); }
+    const n = t.S.log.length, secs = t.run(12, after, () => t.p.grounded && !t.S.rider); assert.ok(secs < 6, `${s} round ${i + 1} ${dx}: down after ${secs.toFixed(1)} s`); assert.ok(t.S.log.slice(n).filter((k) => k === 'shrug').length <= 1);
   }
 });

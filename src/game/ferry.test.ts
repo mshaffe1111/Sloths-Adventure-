@@ -11,7 +11,7 @@ import { GUARDIAN_TOY, guardianLayout } from './direct/guardianHarness.ts';
 import { GameEngine } from './engine.ts';
 import { Ferry, FERRY, ferryFaults } from './ferry.ts';
 import { bellyAt } from './pieces/ferryPaint.ts';
-import { GOES, type FerryPiece } from './pieces/ferryPiece.ts';
+import { GOES, guestOut, type FerryPiece } from './pieces/ferryPiece.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 
 plantConfig(threadFixtureLevel(FERRY_TOY));
@@ -212,4 +212,12 @@ test('TWO NEVER SPEAK ON TOP OF EACH OTHER: the same word is drawn once, another
   const T = guardianToy(FERRY_TOY, () => ferryPainted(ferryLayout()), 'normal'), pc = T.q as unknown as { talk: Array<{ x: number; y: number; w: number; h: number; text: string }>; bubble(...a: unknown[]): void }, host = (T.sim.e as unknown as { pieceHost: PieceHost }).pieceHost; T.q.resume(host, [2]); for (let i = 0; i < 40; i++) T.sim.frame({});
   const c = new Proxy({} as Record<string, unknown>, { get: (o, k) => (k in o ? o[k as string] : () => ({ width: 10 })), set: (o, k, v) => { o[k as string] = v; return true; } }), at = FERRY_LAID.x + 60, y = FERRY_LAID.y, g = (said: number) => ({ s: 60, v: 0, swims: 0, said, grips: 0, stops: 0, comes: 0 });
   pc.talk.length = 0; pc.bubble(c, host, g(0), 0, 0, at, 8, y); pc.bubble(c, host, g(0), 0, 1, at + 12, 8, y); assert.equal(pc.talk.length, 1, 'Oh. on Oh.'); pc.bubble(c, host, g(9), 1, 1, at + 12, 8, y); assert.equal(pc.talk.length, 2); const [a, b] = pc.talk; assert.ok(b.y <= a.y - a.h, `${a.y} ${b.y}`);
+});
+test('THE END, THE THREE WHO CAME ALONG: ashore, or in the air, or on his belly; never on nothing while he is under; and all ashore before the crown is on him (ENG-W5H, 12-30: two of them stood in the air for a second)', () => {
+  for (const from of [-185, -100, 0, 60, 150]) for (const i of [0, 1, 2]) { const f = new Ferry(FERRY_LAID, 3); f.give(); let was = -999, air = 0; for (let n = 0; n < 30 * 5; n++) { f.step(1 / 30, { x: FERRY_LAID.x, on: true }); const q = guestOut(f, from, i); assert.ok(q.s >= was - 1e-6); was = q.s; if (q.air) air++; if (f.t > 1.5 && f.t < 2 && q.s <= FERRY.tip - 14) assert.ok(q.air, `${from}, ${i}: on nothing at ${f.t.toFixed(2)}`); if (f.t > 2.15 && q.s < FERRY.neck) assert.ok(Math.abs(q.y - f.surface(FERRY_LAID.x + q.s) - bellyAt(q.s)) < 1, `${from}, ${i}: over his belly at ${f.t.toFixed(2)}`); if (f.t > 2.9) assert.ok(q.s > FERRY.tip, `${from}, ${i}: still on him at ${f.t.toFixed(2)}`); } }
+});
+test('"TO THE OTHER END!" IS TAKEN BACK as soon as he lies level, and when it is done (12-30: her card stood on through the whole end)', () => {
+  const T = guardianToy(FERRY_TOY, ferryLayout, 'normal'), host = (T.sim.e as unknown as { pieceHost: PieceHost }).pieceHost, log: string[] = []; Object.assign(host, { help: (text: string) => log.push(text), helped: (about: string) => log.push(`back ${about}`) }); T.q.resume(host, [2]); const f = (T.q as unknown as FerryPiece).f, p = T.sim.p;
+  const walk = (to: number, secs: number, till: () => boolean) => { for (let i = 0; i < secs * 30 && !till(); i++) { const s = f.s(p.x); T.glass(true); T.sim.frame(Math.abs(s - to) < 14 ? {} : s < to ? { right: true } : { left: true }); p.hp = 5; } };
+  walk(165, 60, () => log.includes('To the other end!')); assert.ok(log.includes('To the other end!'), 'she never flew'); const at = log.length; f.give(); for (let i = 0; i < 45; i++) T.sim.frame({}); assert.equal(log[at], 'back ferry:end'); assert.equal(log.filter((q) => q.startsWith('back')).length, 1 + log.slice(0, at).filter((q) => q.startsWith('back')).length);
 });

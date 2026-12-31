@@ -133,3 +133,10 @@ The scene before.
 - Round three, "Both of us. Now.": the same, 100 px of air, found by looking at it too. The coal drops between them, his fist on one side, the Drake's nose on the other, in one moment (`meets`, drakeTurn.ts). fist-meets.webp: rows 1 to 4 round two, 5 to 7 early, late, and when the Drake waits.
 - "Hop! He'll copy you." is said only to who has done nothing yet. In the join (Dot's words stand 1.4 s longer) it held up the Drake's own line, and "NOW ME" was red at 7.4 s: the test was right and is as it was.
 - Rough, and left: at the end he strikes a hand's breadth over the cold coal that he sends back; and in the scene of the white coal his tap strikes the air before he takes the pot.
+- The lead's yes to efeae74db9, 9:19 PM. AFTER THE RELEASE, not before (the lead): the blow over the cold coal at the very end, and the tap into the air in the scene of the white coal.
+
+## Wed 12-30, 9:45 to 10:40 PM: Dot's lines on the real page (ENG-W6LIGHTS' guardreal.mjs), on the closed join ad3754b181
+- "Hop to the light!" stood whole for 0.2 s, "The middle one stays cool!" for 2.0 s, played by who is lost for 30 s of each round. 1. The cast did not say what must stay free: her card went down among the stones and had to make way for the coal. It says `wants` now (drakeCast.ts). 2. The second was said while the lava had him, when her card cannot come. It waits till he stands (drakeFloor.ts).
+- Seven plays in the real game after it, fresh phone, each to the goal card. On the last code three: lost sideways and upright, shortest line 2.8 and 2.9 s; a child on Easy, no line of hers needed.
+- Left: sideways "Hit it before it lands!" once changed its place after 0.3 s, then stood its whole time.
+- stageFiles.json, 9-10 alone recorded anew: ground/w9side.webp and props/w9-water.webp were on its list for nothing (no rock hangs there with its side seen: rockSides() is false). openRock.test.ts is green again, unchanged.

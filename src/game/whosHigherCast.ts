@@ -45,8 +45,8 @@ const EAGLE_CAST: GuardianCast = {
   // (the egg comes: his arms go up by themselves)
   hero(c, host, g) { const S = skyOf(g); if (!S.hands) return false; return drawHeroSprite(c, { ...host.player, vx: 0, vy: 60, grounded: false }, host.t); },
   // (what she does is heard as it begins: her cry as her shadow comes for him, the chime before its wind, the air as she comes down and as it blows. The log of the rule says when)
-  runs(host, g) {
-    const S = skyOf(g), from = heard.get(S) ?? S.log.length; heard.set(S, S.log.length); for (const what of S.log.slice(from)) SOUNDS[what]?.(); void host;
+  runs(host, g, dt) {
+    const S = skyOf(g); S.quiet = g.word?.word.who === 'Dot' ? 0 : S.quiet + dt; const from = heard.get(S) ?? S.log.length; heard.set(S, S.log.length); for (const what of S.log.slice(from)) SOUNDS[what]?.(); void host;
   },
   hears(e, host, g) { const S = skyOf(g); if (e.what === 'got') { sound.playStar(g.have); host.shake(0.12); } else if (e.what === 'miss' && !S.soft) { sound.playLand(0.6); host.shake(0.25); } else if (e.what === 'won') sound.playRoadStep(12); else if (e.what === 'moment' && e.name === 'crack') sound.playKnock(); else if (e.what === 'moment' && e.name === 'hatch') sound.playStar(2); void S; },
   knows(g, h): GuardDoes {
