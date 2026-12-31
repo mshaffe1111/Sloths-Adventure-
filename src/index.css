@@ -1997,3 +1997,5 @@
   .ct-pick:nth-child(6) { grid-column: 2 / span 2; }
   .ct-pick-pic { aspect-ratio: 880 / 425; }
 }
+/* (How to Play on the narrowest phones: "Page 8 of 8" lay under the X; ART-W6) */
+@media (max-width: 350px) { .jr-head { gap: 6px; } .jr-head .jr-back { padding-left: 8px; padding-right: 8px; font-size: 13px; } .jr-head .ui-kicker { display: none; } .jr-head .ui-h2 { font-size: 13px; padding-left: .9em; padding-right: .7em; } }
