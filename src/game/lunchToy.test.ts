@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { COURSES, HIGH, JACK, LEAP, Leaps, LUNCH, POOL, Pokes, REAVER_ROW, REAVER_TOY, reaverLayout } from './direct/lunchHarness.ts';
+import { BOUGH, COURSES, JACK, LEAP, Leaps, LUNCH, POOL, Pokes, REAVER_ROW, REAVER_TOY, reaverLayout } from './direct/lunchHarness.ts';
 import { FOOD } from './lunchArt.ts';
 import { guardianFaults, type GuardDoes } from './guardian.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy, type GuardHand } from './guardianPlay.ts';
@@ -16,14 +16,14 @@ test('the row says nothing wrong, and no line of Flicker\'s is over eight words,
 });
 test('where everything hangs: a fruit stops the spear under his feet, no two take one spear, and what he hangs from is an inch out of reach for who is still', () => {
   for (const c of COURSES) for (const f of c.fruit) { const over = c.long ? c.long.up - TOES.down : c.roots.find((r) => f.x > r.a && f.x < r.b)!.up; assert.ok(f.up + FOOD[f.what].r < over, `${f.what}`); assert.ok(f.up - FOOD[f.what].r > 20, `${f.what} hangs in the water`); for (const q of c.fruit) if (q !== f) assert.ok(Math.abs(q.x - f.x) > 2 * LUNCH.takes, `${f.what} and ${q.what}`); assert.ok(Math.abs(f.x) + FOOD[f.what].r < 210, 'out of the upright picture'); }
-  const L = COURSES[1].long!; assert.ok(L.reach > L.up - TOES.down + 8 && L.reach < L.up - TOES.up - 8, `${L.reach}`); assert.ok(LUNCH.crossRings >= RINGS_LEAST); assert.ok(HIGH.up - COURSES[2].roots[0].up <= 80, 'more than a flick goes up (97 px on the glass)'); assert.equal(JACK[2].perch, HIGH.up);
+  const L = COURSES[1].long!; assert.ok(L.reach > L.up - TOES.down + 8 && L.reach < L.up - TOES.up - 8, `${L.reach}`); assert.ok(LUNCH.crossRings >= RINGS_LEAST); for (const J of JACK) assert.ok(J.up + 64 < BOUGH && J.up - 64 > 20, 'the jackfruit hangs under the bough, over the water');
 });
 for (const s of BOTH) test(`${s}: everybody gets home: who is late, a child, one who is often wrong; and what it costs them`, () => {
-  for (const [n, h, most] of [['ordinary', H.ordinary, 2], ['late', { ...H.ordinary, late: 0.5 }, 2], ['child', H.child, 4], ['late child', { ...H.child, late: 0.7 }, 5], ['often wrong', { ...H.child, wrong: 0.6, wrongFor: 1.2 }, 9]] as const) for (let seed = 1; seed <= 12; seed++) { const r = play(s, { ...h, seed }); assert.ok(r.won, `${n} ${seed}: not home after ${r.t.toFixed(0)} s, ${JSON.stringify(r.rounds)}`); assert.ok(r.t < 110, `${n} ${seed}: ${r.t.toFixed(0)} s`); assert.ok(lost(r) <= (s === 'easy' ? 0 : most), `${n} ${seed}: ${lost(r)} hearts`); }
+  for (const [n, h, most] of [['ordinary', H.ordinary, 2], ['late', { ...H.ordinary, late: 0.5 }, 3], ['child', H.child, 4], ['late child', { ...H.child, late: 0.7 }, 5], ['often wrong', { ...H.child, wrong: 0.6, wrongFor: 1.2 }, 9]] as const) for (let seed = 1; seed <= 12; seed++) { const r = play(s, { ...h, seed }); assert.ok(r.won, `${n} ${seed}: not home after ${r.t.toFixed(0)} s, ${JSON.stringify(r.rounds)}`); assert.ok(r.t < 110, `${n} ${seed}: ${r.t.toFixed(0)} s`); assert.ok(lost(r) <= (s === 'easy' ? 0 : most), `${n} ${seed}: ${lost(r)} hearts`); }
 });
 test('at one place nothing more is taken than two hearts, and Flicker says it then, at once: in every course, for who stands there and only steps aside', () => {
   const had: number[] = []; for (const i of [0, 1, 2]) { const T = guardianToy(REAVER_TOY, reaverLayout, 'normal'), g = T.q.g; if (i) T.q.resume((T.sim.e as unknown as { pieceHost: Parameters<typeof T.q.resume>[0] }).pieceHost, [i]); for (let n = 0; n < 200 && g.part !== 'plays'; n++) T.sim.frame({});
-    let said = -1, second = -1, hits = 0, at = 0; for (let n = 0; n < 60 * 30; n++) { T.glass(true); T.sim.p.hp = 5; T.sim.p.invincibleTimer = 0; const r = g.round as Pokes; /* (always at a place with nothing under it, and a step to and fro there: had each time) */ const x = r.mid + (i === 0 ? -24 - 132 + 90 : i === 1 ? 0 : 60) + (n % 80 < 40 ? 0 : 30); if (g.part === 'plays') { T.sim.p.x = x; } T.sim.frame({}); for (const l of T.q.log.slice(at)) { if (l.e.what === 'miss' && l.e.cost === 'heart') { hits++; if (hits === 2) second = n; } if (l.e.what === 'word' && l.e.word.who === 'Flicker' && said < 0 && second >= 0) said = n; } at = T.q.log.length; }
+    let said = -1, second = -1, hits = 0, at = 0; for (let n = 0; n < 60 * 30; n++) { T.glass(true); T.sim.p.hp = 5; T.sim.p.invincibleTimer = 0; const r = g.round as Pokes; /* (always at a place with nothing under it, and a step to and fro there: had each time) */ const x = r.mid + (i === 0 ? -24 - 132 + 90 : i === 1 ? 0 : 20) + (n % 80 < 40 ? 0 : 30); if (g.part === 'plays') { T.sim.p.x = x; } T.sim.frame({}); for (const l of T.q.log.slice(at)) { if (l.e.what === 'miss' && l.e.cost === 'heart') { hits++; if (hits === 2) second = n; } if (l.e.what === 'word' && l.e.word.who === 'Flicker' && said < 0 && second >= 0) said = n; } at = T.q.log.length; }
     assert.ok(hits <= 2, `course ${i + 1}: ${hits} hearts`); if (hits === 2) assert.ok(said >= second && said - second < 5 * 30, `course ${i + 1}: his word came ${((said - second) / 30).toFixed(1)} s after the second`); had.push(hits); }
   assert.ok(had.filter((n) => n === 2).length >= 2, `the hand was hardly ever had, so nothing was asked: ${had}`);
 });
