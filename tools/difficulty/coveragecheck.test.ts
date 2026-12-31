@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { judge, unionOf, fieldUnionOf, beatFamiliesOf, resolves, vocabulary, TABLE_FILE, KNOWN_FILE, type Table } from './coveragecheck.ts';
-import { scoreStage, unpriced, UnpricedPiece, COVERAGE_KNOWN, piecesUsed, type CoverageKnown } from './score.ts';
+import { scoreStage, unpriced, NotRead, UnpricedPiece, COVERAGE_KNOWN, piecesUsed, type CoverageKnown } from './score.ts';
 import { RealPlay } from '../../src/game/realPlay.ts';
 import { setDifficulty } from '../../src/game/difficulty.ts';
 import { gatesOpened } from '../../src/game/vineField.ts';
@@ -80,7 +80,7 @@ test('the meter refuses a piece it has no channel for: unpriced throws, a known 
 //  itself reads a stage's pieces (score.ts scoreStage's build and route, beats.ts, piecesUsed), with no channel in the table and not on
 //  coverage.known.json)
 const refusalOf = (id: string): UnpricedPiece | null => {
-  try { scoreStage(id, 'normal', 1, new Map()); return null; } catch (e) { if (e instanceof UnpricedPiece) return e; throw e; }
+  try { scoreStage(id, 'normal', 1, new Map()); return null; } catch (e) { if (e instanceof UnpricedPiece) return e; if (e instanceof NotRead) return null; /* (no number, and no piece refused: a guardian's level, 1-10) */ throw e; }
 };
 /** what a stage lays, as the meter reads its pieces: scoreStage's own build, targets and route (score.ts), its beats, piecesUsed; no price */
 function laidPieces(id: string): string[] {
