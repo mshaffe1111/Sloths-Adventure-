@@ -5,8 +5,8 @@
  *   2. A LATE HAND      0.23 s late, wins, both settings: every round played, none given;
  *   3. THE WARNING      0.6 s or more, SEEN, before each single heart, in every round (or the round says that it costs none, and then it never does);
  *   4. BOTH ENDS        from either end of the room every round can still be won;
- *   5. NEVER FOR EVER   hands that do not play (he stands, he stands at a wall, he runs to and fro, he only taps): never 20 s without a warning, a strike or a word of Dot's; and no round goes round and round
- *                       without counting: on Easy it is given at last, on Normal his hearts run out or it is won (the lead, 12-30, after two endless rounds a cold reader found).
+ *   5. NEVER FOR EVER   hands that do not play (he stands, he stands at a wall, he runs to and fro, he only taps): never 20 s without a warning, a strike or a word of Dot's (or Pokey's
+ *                       own, where he is alone); and on Easy the round is given at last. On Normal it waits, and nobody is punished for standing (the lead, 12-30, after two endless rounds a cold reader found).
  * A level is found by its piece; nobody writes it on a list. But each cast says here (SIGNS) what its sign is, and where: `winds` says only that nothing costs a heart yet, and for some that is nearly always.
  * A red here is the guardian's to cure, never this file's.   npx tsx --test src/game/guardianFair.test.ts   (FAIR=1-10,3-10: these alone; SAY=1: the numbers)
  */
@@ -166,16 +166,16 @@ function idles(id: string, round: number, view: View, hand: string, spoil?: (T: 
   for (let i = 0; i < 30 * (ENDS + 60) && n < 30 * ENDS; i++) {
     const plays = g.part === 'plays'; T.glass(plays ? H.thumb(n) : true); sim.frame(plays ? H.pad(T, n) : g.part === 'walks' || g.part === 'waits' ? { right: true } : {}); if (g.i !== round || g.part === 'seam' || g.part === 'end' || g.part === 'over') { out.end = g.count[round].given ? 'given' : 'won'; break; } if (sim.died || sim.p.hp <= 0 || g.count[round].lives) { out.end = 'hearts'; break; } if (!plays) { heard = q.log.length; last = n / 30; continue; } n++;
     const now = n / 30, signs = new Set(S.of(g, sim.p).map((s) => s.key)); let came = [...signs].some((k) => !up.has(k)); up = signs;
-    for (const l of q.log.slice(heard)) came ||= l.e.what === 'miss' || l.e.what === 'got' || l.e.what === 'begins' || (l.e.what === 'word' && l.e.word.who === 'Dot'); heard = q.log.length; if (now - last > out.empty) { out.empty = now - last; out.from = last; } if (came) last = now;
+    for (const l of q.log.slice(heard)) came ||= l.e.what === 'miss' || l.e.what === 'got' || l.e.what === 'begins' || (l.e.what === 'word' && (l.e.word.who ?? 'guardian') !== 'guardian'); heard = q.log.length; if (now - last > out.empty) { out.empty = now - last; out.from = last; } if (came) last = now;
   }
   out.t = n / 30; out.have = g.have; return out;
 }
 /** what is wrong with one round for who does not play */
 function endless(id: string, round: number, view: View, set: Set2, spoil?: (T: Game) => void): string[] {
   return Object.keys(IDLES).flatMap((h) => { const q = idles(id, round, view, h, spoil), where = `${id} ${set} round ${round + 1} ${view}, ${h}`; SAY(`${where}: ${q.end ?? 'NEVER OVER'} after ${q.t.toFixed(0)} s, longest empty ${q.empty.toFixed(1)} s`);
-    return [...(q.empty > EMPTY ? [`${where}: ${q.empty.toFixed(0)} s, from ${q.from.toFixed(0)} s in, without a warning, a strike or a word of Dot's`] : []), ...(q.end === null ? [`${where}: not over after ${ENDS} s, and never will be`] : [])]; });
+    return [...(q.empty > EMPTY ? [`${where}: ${q.empty.toFixed(0)} s, from ${q.from.toFixed(0)} s in, without a warning, a strike or a word of Dot's`] : []), ...(q.end === null && set === 'easy' ? [`${where}: not over after ${ENDS} s, and never will be`] : []), ...(q.end === 'given' && set === 'normal' ? [`${where}: given, on Normal`] : [])]; });
 }
-for (const id of IDS) if (SIGNS[real(id).q.g.row.cast]) for (const set of ['normal', 'easy'] as const) test(`${id} ${set}: NEVER FOR EVER: who does not play is told, warned or struck every 20 s, and every round is over at last`, () => on(set, id, () => {
+for (const id of IDS) if (SIGNS[real(id).q.g.row.cast]) for (const set of ['normal', 'easy'] as const) test(`${id} ${set}: NEVER FOR EVER: who does not play is told, warned or struck every 20 s, and on Easy every round is over at last`, () => on(set, id, () => {
   assert.deepEqual([0, 1, 2].flatMap((round) => (['upright', 'sideways'] as const).flatMap((view) => endless(id, round, view, set))), []);
 }));
 
@@ -198,6 +198,6 @@ test('PLANT 3: a heart that nothing announced, and one announced for 0.3 s alone
 test('PLANT 4: who cannot get away from an end of the room is named, with the end', () => {
   const r = fromEnd(ONE, 0, 'right', (T) => { const f = T.sim.frame.bind(T.sim), p = T.sim.p, x = p.x; T.sim.frame = (() => { f({}); p.x = x; }) as typeof T.sim.frame; }); assert.match(String(r), /round 1, from the right end/);
 });
-test('PLANT 5: a round in which nothing happens is named twice: nothing for 20 s, and never over', () => on('normal', ONE, () => {
-  const r = endless(ONE, 0, 'sideways', 'normal', (G) => { (G.q.g.rounds[0] as R).step = () => {}; }); assert.ok(r.some((f) => /, stands, no thumb: 2\d\d s, from \d+ s in, without a warning/.test(f)) && r.some((f) => /not over after 240 s/.test(f)), r.join('\n') || 'nothing was found');
+test('PLANT 5: a round in which nothing happens and nobody helps is named twice: nothing for 20 s, and on Easy never over', () => on('easy', ONE, () => {
+  const r = endless(ONE, 0, 'sideways', 'easy', (G) => { (G.q.g.rounds[0] as R).step = () => {}; const g = G.q.g as R; g.helped = () => {}; Object.defineProperty(g, 'stuck', { get: () => 0, set: () => {} }); }); assert.ok(r.some((f) => /, stands, no thumb: 2\d\d s, from \d+ s in, without a warning/.test(f)) && r.some((f) => /not over after 240 s/.test(f)), r.join('\n') || 'nothing was found');
 }));
