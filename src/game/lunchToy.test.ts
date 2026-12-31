@@ -47,3 +47,8 @@ test('Flicker says the same again no sooner than nine seconds after when somebod
   let t = 0, last = -99, least = 99, n = 0, was: unknown = null; const r = play('normal', { late: 0.3, wobble: 0.08, lost: 30, seed: 1 }, { watch: (_s: unknown, q: { g: { i: number; word: { word: { who?: string } } | null } }) => { t += 1 / 30; const w = q.g.word; if (w && w !== was && w.word.who === 'Flicker' && q.g.i === 1) { if (n++) least = Math.min(least, t - last); last = t; } was = w; } });
   assert.ok(r.won && n >= 2, `${n}`); assert.ok(least > 5, `${least.toFixed(1)} s`);
 });
+test('course two: who runs off the small root as it opens loses nothing (its first moments are free), and from the bank a flick leads back to the long root with dry feet, from both sides (ENG-W5H\'s hands, 12-31)', () => {
+  const set = (x?: number) => { const T = guardianToy(REAVER_TOY, reaverLayout, 'normal'), e = T.sim.e as unknown as { viewCssW: number; viewCssH: number; applyZoom?: () => void; pieceHost: never }; Object.assign(e, { viewCssW: 844, viewCssH: 390 }); e.applyZoom?.(); T.q.resume(e.pieceHost, [1]); if (x !== undefined) { for (let i = 0; i < 200 && T.q.g.part !== 'plays'; i++) T.sim.frame({}); T.sim.stand(COURSES[1].x + x, POOL.y - POOL.bank); } return T; };
+  for (const way of ['left', 'right'] as const) { const T = set(); let falls = 0; for (let i = 0; i < 30 * 3 && !falls; i++) { T.glass(true); T.sim.frame({ [way]: true }); falls = T.q.g.count[1].misses; } assert.equal(falls, 1, way); assert.equal(T.q.g.count[1].hearts, 0, way); }
+  for (const x of [-330, -290, 290, 330]) { const r = play('normal', { late: 0.5, seed: 1 }, { on: set(x), from: 1, one: true, most: 60 }); assert.ok(r.won, `${x}`); assert.equal(r.rounds[1].misses, 0, `${x}`); }
+});

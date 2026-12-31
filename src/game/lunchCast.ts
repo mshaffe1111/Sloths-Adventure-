@@ -38,6 +38,8 @@ export interface Course {
   noon?: true;
 }
 export const LUNCH = {
+  /** so long into a course a fall costs nothing yet (s) */
+  begins: 1.5,
   /** he strolls after Pokey, and runs in (px/s); how he gathers speed (px/s²); from this near he pokes (px) */
   speed: 190, hurry: 330, acc: 900, at: 14,
   /** before the first poke of a round (s), and between two (Normal, Easy) */
@@ -88,7 +90,7 @@ export class Pokes implements GuardRound {
   readonly mid: number;
   constructor(readonly c: Course, readonly easy: boolean) { this.mid = this.x = c.x; this.times = { ...pokeTimes(easy), ...(c.twice && !easy ? { rings: LUNCH.crossRings } : {}) }; this.fruits = this.lay(); }
   private lay(): Fruit[] { return this.c.fruit.map((f) => ({ ...f, x: f.x + this.c.x, is: 'hangs' as const, t: 0, swung: 9 })); }
-  again() { this.fruits = this.lay(); this.on = null; this.does = 'strolls'; this.t = 0; this.since = -1; this.phase = 'quiet'; this.top = 0; this.rest = LUNCH.first; this.spared = NaN; this.second = false; this.out = null; }
+  again() { this.fruits = this.lay(); this.on = null; this.does = 'strolls'; this.t = 0; this.since = -1; this.phase = 'quiet'; this.top = 0; this.rest = LUNCH.first; this.spared = NaN; this.second = false; this.out = null; this.played = 0; }
   /** is Pokey over his water, on a root or under one */
   over(h: GuardHim) { return (h.grounded || !!h.hangs) && Math.abs(h.x - this.mid) < POOL.half - 4 && h.y < POOL.y; }
   /** the fruit the spear would go through at x */
@@ -97,7 +99,8 @@ export class Pokes implements GuardRound {
     const far = to - this.x, want = Math.sign(far) * Math.min(max, Math.sqrt(2 * LUNCH.acc * Math.max(0, Math.abs(far) - 2))), dv = LUNCH.acc * 1.6 * dt; this.v += Math.max(-dv, Math.min(dv, want - this.v)); if (Math.abs(this.v) > 12) this.dir = this.v > 0 ? 1 : -1; this.x = Math.max(this.mid - POOL.half + 16, Math.min(this.mid + POOL.half - 16, this.x + this.v * dt));
   }
   step(dt: number, h: GuardHim, tell: GuardTell) {
-    if (!Number.isNaN(this.fell)) { /* (the first course is kind: he fished himself out, and that was all. In the second a fall is a heart as the spear is, and is counted with it: two at one place, Flicker at once, and from then on nothing till he has got one. It was counted alone, and who only paced on the small root lost two lives there; the lead, 12-31) */ if (tell.missed(this.fell, !this.c.long || this.kind) === 'heart') this.paid++; if (this.c.long) this.lost(h, tell); tell.cue('fell'); this.fell = NaN; }
+    /* (who ran off the small root while the course opened, or in its first moments, has done nothing wrong yet; ENG-W5H's hands, 12-31) */ this.played += dt; const early = this.played < LUNCH.begins;
+    if (!Number.isNaN(this.fell)) { /* (the first course is kind: he fished himself out, and that was all. In the second a fall is a heart as the spear is, and is counted with it: two at one place, Flicker at once, and from then on nothing till he has got one. It was counted alone, and who only paced on the small root lost two lives there; the lead, 12-31) */ if (tell.missed(this.fell, !this.c.long || early || this.kind) === 'heart') this.paid++; if (this.c.long && !early) this.lost(h, tell); tell.cue('fell'); this.fell = NaN; }
     this.clock += dt; this.t += dt; this.sulks -= dt; if (this.asks && !this.helpWaits) { this.asks = false; tell.help(true); } { /* (under one who creeps from side to side the spear goes along, and he with it, to the other side of it: he stood half out of the picture. But for the last half second before it comes he stays where he is: it is his arm that holds it) */ const at = (this.does === 'strolls' ? this.x : this.px) - this.mid, to = this.does === 'munches' || (this.does === 'pokes' && this.since > this.times.rings - 0.55) ? this.side : Math.abs(at) < 12 ? this.side : at > 0 ? -1 : 1; this.side = to; this.lean += Math.max(-dt * 4, Math.min(dt * 4, to - this.lean)); } for (const f of this.fruits) f.swung += dt; this.taps(h, tell); const E = Math.max(this.mid - POOL.half + 16, Math.min(this.mid + POOL.half - 16, h.x));
     if (Math.abs(h.x - this.spared) > MOVED || (!h.grounded && !h.hangs && h.vy < 0)) this.spared = NaN;
     if (this.does === 'munches') { this.v *= 0.8; if (this.t >= LUNCH.munch) { const f = this.on!; f.is = 'his'; this.ate = f.what; this.on = null; this.does = 'strolls'; this.t = 0; this.rest = LUNCH.pause[this.easy ? 'easy' : 'normal']; this.here = 0; tell.got(); tell.cue(`ate ${this.fruits.filter((q) => q.is === 'his').length}`); } return; }
@@ -110,7 +113,7 @@ export class Pokes implements GuardRound {
   /** the fruit he would rather have: the one Pokey is over, or nearly */
   private near(h: GuardHim) { return this.fruits.find((f) => f.is === 'hangs' && (this.c.long ? Math.abs(f.x - h.x) < LUNCH.wants : this.c.roots.some((r) => [f.x, h.x].every((x) => x - this.mid > r.a - 12 && x - this.mid < r.b + 12)))); }
   /** so many times had since he got one: from the second on nothing more is taken, Flicker says it at once, and the fruit itself shows where */
-  here = 0; /** and so many hearts this course has had of him */ paid = 0; private get kind() { return this.here >= LUNCH.most || this.paid >= LUNCH.all; }
+  here = 0; /** and so many hearts this course has had of him; and it has gone on for so long (s) */ paid = 0; private played = 0; private get kind() { return this.here >= LUNCH.most || this.paid >= LUNCH.all; }
   private lost(h: GuardHim, tell: GuardTell) { this.here++; const f = nextFruit(this, h.x); if (f) f.swung = 0; if (this.here >= LUNCH.most && this.clock - this.asked > LUNCH.asks) { this.asks = true; this.asked = this.clock; } }
   /** his help was said last at (whoever asked for it: the frame has its own count) */ asked = -99; helped() { if (!this.asks) this.asked = this.clock; }
   /** Flicker never comes right on top of what HE has just said of feet (the lead, 12-31): so long since he began to (s); and his help is asked for, and comes then */
@@ -295,7 +298,9 @@ export const DINER: GuardianCast = {
     const rung = r.does === 'pokes' ? r.at(r.px) ?? r.on : r.on, left = r.fruits.filter((f) => f.is === 'hangs' && f !== rung), f = left.sort((a, b) => Math.abs(a.x - h.x) - Math.abs(b.x - h.x))[0] ?? rung; if (!f) return {};
     const d = f.x - h.x, X = h.x - r.mid, goes = d > 0 ? 1 : -1;
     // (under the long root: up from the stub, and along it between two spears; he creeps on into the rings, as one does who wants to get on, and hangs still in time)
-    if (r.c.long) { if (h.hangs) return Math.abs(d) < 10 || (r.does === 'pokes' && Math.abs(r.px - h.x) < 90 && (r.phase !== 'rings' || r.u > 0.45)) ? {} : { goes }; return h.grounded && h.y < POOL.y - r.c.long.up ? { ducks: true } : { jump: true }; }
+    if (r.c.long) { if (h.hangs) return Math.abs(d) < 10 || (r.does === 'pokes' && Math.abs(r.px - h.x) < 90 && (r.phase !== 'rings' || r.u > 0.45)) ? {} : { goes }; if (h.grounded && h.y < POOL.y - r.c.long.up) return { ducks: true };
+      // (on the bank: to its end, and a flick over to the long root)
+      const side = X < 0 ? -1 : 1, back = (side < 0 ? 1 : -1) as 1 | -1; if (Math.abs(X) > POOL.half - 40) return { goes: back, ...(h.grounded && Math.abs(X) < POOL.half + 30 ? { jump: true } : {}) }; return h.grounded ? { jump: true } : Math.abs(X) > 60 ? { goes: back, jump: true } : { jump: true }; }
     if (Math.abs(d) < 14) return {}; if (!h.grounded) return { goes };
     // (a hop at the end of what he stands on)
     const on = r.c.roots.find((q) => X > q.a - 14 && X < q.b + 14), end = on ? (goes > 0 ? on.b - X : X - on.a) : 99; return end < 26 ? { goes, jump: true } : { goes };
