@@ -13,10 +13,5 @@
   {"id": "9-10", "round": 2, "part": "opens", "from": 0, "to": 0, "kind": "NEW", "img": "drake-room.webp", "what": "and the three stones lie in it", "at": [[783, 650]]},
   {"id": "9-10", "round": 2, "part": "opens", "from": 0.2, "to": 0.35, "kind": "GONE", "img": "drake-room.webp", "what": "the rest of the crust is gone at once", "at": [[790, 650]]},
   {"id": "9-10", "round": 3, "part": "opens", "from": 0, "to": 0, "kind": "NEW", "img": "drake-room.webp", "what": "the coal lies there at once", "at": [[826, 643]]},
-  {"id": "9-10", "round": 3, "part": "opens", "from": 0, "to": 0.75, "kind": "NEW", "img": "w9-drake.webp", "what": "the lava between the stones is walled off at once: pillars of rock stand in it", "at": [[790, 790], [910, 790], [790, 660], [910, 660]]},
-  {"id": "S-1", "round": 1, "part": "seam", "from": 0, "to": 0, "kind": "NEW", "img": "thornhedge.webp", "what": "a dark piece of the hedge, 130 px high, is at its foot at once", "at": [[610, 1210]]},
-  {"id": "S-1", "round": 1, "part": "seam", "from": 2.7, "to": 2.85, "kind": "GONE", "img": "thornhedge.webp", "what": "and it is gone at once", "at": [[600, 1210]]},
-  {"id": "S-1", "round": 2, "part": "seam", "from": 0, "to": 0, "kind": "NEW", "img": "thornhedge.webp", "what": "the dark piece again", "at": [[615, 1206]]},
-  {"id": "S-1", "round": 2, "part": "opens", "from": 0, "to": 0, "kind": "NEW", "img": "thornhedge.webp", "what": "a low thorn bush is behind Pokey at once", "at": [[450, 1220]]},
-  {"id": "S-1", "round": 2, "part": "seam", "from": 1.65, "to": 1.9, "kind": "NEW", "img": "thornhedge.webp", "what": "small thorn tufts at Pokey’s feet, and by the hedge, are there at once", "at": [[471, 1249]]}
+  {"id": "9-10", "round": 3, "part": "opens", "from": 0, "to": 0.75, "kind": "NEW", "img": "w9-drake.webp", "what": "the lava between the stones is walled off at once: pillars of rock stand in it", "at": [[790, 790], [910, 790], [790, 660], [910, 660]]}
 ]}
