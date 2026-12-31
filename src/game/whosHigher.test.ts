@@ -217,3 +217,10 @@ test('HER WORDS STAND STILL (ENG-W5H, 12-30): sideways a line keeps the side of 
     assert.ok(lines > 1);
   }
 });
+test('WHO KEEPS STEERING BACK ON TO HER COMES DOWN ALL THE SAME (12-30: thrown off every 0.35 s for 190 s, on the page): she shrugs once, and he falls past her; on both settings, in every round, from every side', () => {
+  for (const s of BOTH) for (const i of [0, 1, 2]) for (const dx of [-60, 0, 60]) {
+    const t = toy(s, i); t.run(i === 2 ? 5 : 1.4); Object.assign(t.p, { x: t.S.x + dx, y: F - t.S.h - 60, vy: 50, vx: 0, grounded: false }); const after = (): Pad => ({ jump: true, ...(Math.abs(t.S.x - t.p.x) < 10 ? {} : t.S.x > t.p.x ? { right: true } : { left: true }) });
+    if (i < 2) { t.run(2, after, () => !!t.S.rider); assert.ok(t.S.rider, `${s} ${i} ${dx}: on her`); t.run(5, after, () => !t.S.rider); }
+    const n = t.S.log.length, secs = t.run(12, after, () => t.p.grounded && !t.S.rider); assert.ok(secs < 6, `${s} round ${i + 1} ${dx}: down after ${secs.toFixed(1)} s`); assert.ok(t.S.log.slice(n).filter((k) => k === 'shrug').length <= 1);
+  }
+});
