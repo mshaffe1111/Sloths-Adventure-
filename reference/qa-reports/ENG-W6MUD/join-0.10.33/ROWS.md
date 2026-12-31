@@ -6,12 +6,16 @@ Base: 69fbfced414adccf4d256406b2069d8d7bcefa19 (0.10.32 with REL-52's layer; gre
 
 Still to come tonight, in this order: ENG-W6A's row (d6a71f7787 laid anew by them on d851b6fcb0); ENG-STEPFOOT's part B 848e30ad20 on top (tried, fits, its ten world tests green); node tools/joinlists.mjs; the quick gates; FROZEN, about 4:30. Then: the hash to the lead, REL-52, W8-PITCH-2, ENG-W6LEAF and the six with shares 2 to 7.
 
-## For the release AFTER tonight's (the lead, 2:40 PM: "take none of them now, whatever hash reaches you")
+## For the release AFTER tonight's (only when the lead asks for it)
+
+Base: tonight's last frozen hash.
 
 | Who | Hash | What |
 |---|---|---|
-| ENG-W5F | ed08452c67723ee3213795eb61ee01d791148f6a, then 3f1357c3c559360286adc8733c8ac0aa2466435d | 9-10, the jump cure |
-| ENG-W5G, ENG-W5H | come | the jump cures |
+| ENG-W5H | d739edc3b3201a6be7fdf1642d6c6853b1b6aca0 (on 371e64e0cf) | the jump test and all jump cures in one: 5-10, 2-10, S-1, 1-10, with ENG-W5G's 4-10 (0750351fce) and ENG-W5F's 9-10 (ed08452c67). Take it INSTEAD of the single ones |
+| ENG-W5F | 3f1357c3c559360286adc8733c8ac0aa2466435d, on ed08452c67 | 9-10, the second commit: NOT named by ENG-W5H, so look whether it is in d739edc3b3 |
 | ENG-W5D | 397c3ccdbb | vines |
-| ENG-W6LEAF | on the frozen tree of tonight | the old builders of Worlds 1 to 4 out, 200 KB |
-| ENG-W6BASKET | 41986cc68c so far | 6-10: new sky, new pictures, for Matt first |
+| ENG-W6LEAF | on tonight's frozen tree | the old builders of Worlds 1 to 4 out, 200 KB; then node tools/joinlists.mjs |
+| ENG-W6BASKET | 53ac237f5b so far | 6-10: new sky, new pictures, for Matt first. With it its two lines leave guardianJumps.known.json |
+| ENG-STEPFOOT | | a cheaper way for the ten world tests |
+| | | small: 7-7's goal words begin without a capital on the second-try board (W8-PITCH-2) |
