@@ -105,7 +105,9 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
   const tiny = short && typeof window !== 'undefined' && window.innerHeight <= 350;
   // painted (painted.tsx): the wood-and-parchment card at its own shape, its words on the parchment (about x 13-86%, y 19-85%); the
   // one-second retry version on the goal plate. The drawn stand-in until the sheet has loaded.
-  const pw = art ? Math.min(lane.w, quick ? (tiny ? 124 : 150) : port ? 300 : short ? (tiny ? (window.innerHeight <= 300 ? 210 : 240) : 280) : 330) : 0;
+  // (the retry's plate was made for a number; a goal in words, every guardian's, ran off it and off the screen: 7-10, 12-31. Words have a wider one, two lines, and not the little door beside them)
+  const count = info.kind === 'count', says = quick && !count;
+  const pw = art ? Math.min(lane.w, says ? (tiny ? 210 : short ? 224 : 250) : quick ? (tiny ? 124 : 150) : port ? 300 : short ? (tiny ? (window.innerHeight <= 300 ? 210 : 240) : 280) : 330) : 0;
   const ph = art ? Math.round((pw * (quick ? 210 : 667)) / (quick ? 540 : 900)) : 0;
   const w = art ? pw : Math.min(lane.w, port ? 340 : short ? 300 : 360);
   const x = lane.x + (lane.w - w) / 2;
@@ -122,18 +124,17 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
     style.opacity = 0;
   }
   const icon = short ? 34 : 42;
-  const count = info.kind === 'count';
   const words = info.line.replace(/^This stage:\s*/, '');
   // (the first stage after a switch from Easy to Normal says the help fades out, in place of the goal's small line: LV-7)
   const ease = easeInLine(stageId);
 
   return (
-    <div ref={ref} className={`vh-card ${quick ? 'quick' : ''} ${phase}${art ? ' painted' : ''}`} style={style} role="status" aria-live="polite" aria-label={info.line} data-hud-keepout="">
+    <div ref={ref} className={`vh-card ${quick ? 'quick' : ''}${says ? ' says' : ''} ${phase}${art ? ' painted' : ''}`} style={style} role="status" aria-live="polite" aria-label={info.line} data-hud-keepout="">
       <span className="vh-card-thread l" aria-hidden="true" style={thread} />
       <span className="vh-card-thread r" aria-hidden="true" style={thread} />
       {quick ? (
         <div className="vh-card-row">
-          {info.kind !== 'boss' && <GoalPic icon={info.icon} size={icon - 6} />}
+          {count && <GoalPic icon={info.icon} size={icon - 6} />}
           <span className="vh-card-big">{count ? `0/${target}` : words}</span>
         </div>
       ) : (

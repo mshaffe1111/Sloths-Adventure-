@@ -164,8 +164,8 @@ export function genFoes(world: number): string[] {
   return [...out];
 }
 
-/** the minions a world's boss calls into its lair mid-fight (bossDefs.ts spawnMinion / dropMinion) */
-export const BOSS_MINIONS: Record<number, readonly string[]> = { 1: ['goldsnake'], 5: ['spider'], 6: ['tayra'], 10: ['ocelot'] };
+/** the minions a world's boss calls into its lair mid-fight (bossDefs.ts spawnMinion / dropMinion): the two old fights that stand. A row for one that is gone keeps a creature's card and the journal's medal alive on paper (5-10's spider: journalMet.test.ts) */
+export const BOSS_MINIONS: Record<number, readonly string[]> = { 6: ['tayra'], 10: ['ocelot'] };
 
 /** World 4's stages with waterfalls (w4Play.ts: the painted waterfall set, w4FallsArt.ts) */
 export const W4_FALL_STAGES: ReadonlySet<string> = new Set(['4-8', '4-9']);
@@ -236,7 +236,8 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   if (spec?.dress) out.push('w1-new');
   if (spec?.profile.water) out.push('creek:1', 'w2-props');
   // the creatures it can draw, and their sheets (see foe: above)
-  if (cfg.objectiveType === 'boss_lair') for (const f of BOSS_MINIONS[w] ?? []) out.push(`foe:${f}`);
+  // (a guardian who is met calls nobody: 1-10 still fetched the golden snakes of the old fight, four pictures; ENG-W6LIGHTS)
+  if (cfg.objectiveType === 'boss_lair') { if (!direct) for (const f of BOSS_MINIONS[w] ?? []) out.push(`foe:${f}`); }
   else if (!built) for (const f of genFoes(w)) out.push(`foe:${f}`);
   // (World 6 on gen2 on: a stage's animals, the eagle and the bushes change from roll to roll, so it asks for the world's whole set:
   // the old generator's, and every animal the gen2 world's manifest can lay, World 7's frog among them)

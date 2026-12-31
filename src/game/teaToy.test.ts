@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CHAIR, CUP, faceOf, faceY, glowOf, MUG, SPANS, POURS, Pours, SEATS, shelf, Sits, TEA, TEA_ROW, TEA_TOY, teaLayout } from './direct/teaHarness.ts';
 import { readFileSync } from 'node:fs';
-import { ASKS, CX, footOf, HOSTESS, LACE } from './teaCast.ts';
+import { ASKS, CX, footOf, HOSTESS, LACE, leaves } from './teaCast.ts';
 import { anyCakeEaten } from './w5Kit.ts';
 import type { StageStats } from './badges.ts';
 import { GUARDIANS, guardianFaults, type GuardDoes } from './guardian.ts';
@@ -227,6 +227,11 @@ test('who is sitting down is helped no more: "That one is only wood." came up as
 });
 test('the round given to who sits in her chair: her pour over him goes on and pauses as ever, it does not stand still in the air (ENG-W5H, 12-30)', () => {
   const q = free('easy', 1), z = q.r(); q.sim.stand(CX, TEA.tops[1]); for (let i = 0; i < 30 * 30 && !(z.holds && z.chair!.t > CHAIR.pours + 0.7); i++) q.f(); assert.ok(z.holds); q.q.g.have = q.q.g.need; const was = z.chair!.t; let n = 0; while (q.q.g.round === z && n < 90) { q.f(); n++; } assert.ok(n > 20, `${n}`); assert.ok(z.chair && Math.abs(z.chair.t - was - n / 30) < 0.12, `${z.chair?.t} ${was} ${n}`);
+});
+test('what he sat in goes softly: a round given to who sits in her chair, and the next one begun, it fades where it stood and never goes from one picture to the next (ENG-W5H\'s film, 12-31); out of it by a tap it slides as ever, and only napkin, pot and cup fade', () => {
+  for (const i of [0, 1]) { const q = free('easy', i), z = q.r(); q.sim.stand(CX, TEA.tops[1]); let t = 0; const f = () => { q.f(); t += 1 / 30; return leaves(q.q.g, t); }; for (let n = 0; n < 30 * 30 && !(z.holds && z.chair!.t > CHAIR.pours + 0.7); n++) assert.equal(f(), null); const x = z.chair!.x; q.q.g.have = q.q.g.need; let L = f(); for (let n = 0; n < 200 && q.q.g.round === z; n++) L = f();
+    assert.ok(q.q.g.round !== z); const seen: number[] = []; while (L && seen.length < 40) { assert.deepEqual([L.S.x, L.slides], [x, false]); seen.push(L.a); L = f(); } assert.ok(seen.length >= 10 && seen.length <= 14, `${seen.length}`); assert.ok(seen.every((a, k) => a > 0 && a <= 1 && (k === 0 ? a > 0.9 : a < seen[k - 1])), seen.map((a) => a.toFixed(2)).join(' ')); }
+  const q = free('easy', 1), z = q.r(); q.sim.stand(CX, TEA.tops[1]); let t = 0; const f = (d = {}) => { q.f(d); t += 1 / 30; return leaves(q.q.g, t); }; for (let n = 0; n < 30 * 30 && !z.holds; n++) f(); assert.ok(z.holds); let L = null; for (let n = 0; n < 20 && !L; n++) L = f({ jump: true }); assert.ok(L?.slides && L.a > 0.9);
 });
 test('round three, to and fro past the bench and never still: Dot has a word for him every 20 s at the latest, on both settings (guardianFair.test.ts found 80 s of nothing, 12-30)', () => {
   for (const s of BOTH) for (const half of [20, 34, 50]) { const q = last(s); let quiet = 0, worst = 0, up: unknown = null; for (let i = 0; i < 30 * 110 && q.z().k === 'stands' && q.q.g.part !== 'end'; i++) { q.f(Math.floor(i / half) % 2 ? { left: true } : { right: true }); const w = q.q.g.word; quiet = w && w !== up ? 0 : quiet + 1 / 30; up = w; worst = Math.max(worst, quiet); } assert.ok(worst <= 20.5, `${s}, turning every ${(half / 30).toFixed(1)} s: ${worst.toFixed(1)} s without a word`); }

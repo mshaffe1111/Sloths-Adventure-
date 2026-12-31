@@ -9,13 +9,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { every, readLists } from '../../tools/perf/anyLayout.ts';
+import { every, readLists, worldOf } from '../../tools/perf/anyLayout.ts';
 import { FIRST, unlisted, walkLevel } from '../../tools/perf/wholeLevel.ts';
 
 test('every level of the game is asked, each in its world\'s file', () => {
   const files = readdirSync(new URL('./', import.meta.url)).filter((f) => /^waitedForW\d+\.test\.ts$/.test(f)), worlds = files.map((f) => +/W(\d+)/.exec(f)![1]);
   for (const f of files) assert.match(readFileSync(new URL(`./${f}`, import.meta.url), 'utf8'), new RegExp(`askWorld\\(${/W(\d+)/.exec(f)![1]}\\)`), f);
-  assert.deepEqual([...new Set(every().map((id) => +id.split('-')[0]))].filter((w) => !worlds.includes(w)), []); assert.ok(every().length >= 100);
+  assert.deepEqual([...new Set(every().map(worldOf))].filter((w) => !worlds.includes(w)), []); assert.ok(every().length >= 100);
 });
 test('and it can say no: a sheet the card is not told of is named, with the place where he meets it; one that no list has is named; one of the first view is told from one further along', async () => {
   const q = await walkLevel('9-4', 'normal', 1, { UNASK: 'w9/w9-ember.webp' }); // (its coals: none of them is on the screen it opens on)
