@@ -4,6 +4,10 @@
 Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper as ONE commit on their newest hash; my branch only carries it (take the hash, never the carrier).
 
 
+## The seven guardians outside their levels (12-30, 8:32 PM): `reference/art/guardian-eye/table-seven.md`
+- The nine words `24c2c6ad231a0861448dae2d22cc3232dcfb21d3`; 2-10 on his back `41501cdd466dc8975e0b4b4950f481168aada3b9`; 4-10's chick to be read on a phone `9a0f999a54b120975a969de0b231bf21bf00677c` (on 6faa15b2f6); S-1's cleared card `1d3b1f5ca3d5212bacc6309b0d164836b91acdf2` (on 4ef4d5b97a). ENG-W6MUD joins.
+- Open: two lines on the cleared cards of 1-10 and 4-10 (the lead's words); when joined, one small sheet of the ending's row of guardians from the running story, and every scene opened once, both ways up; the spear at Pokey's cheek (6-10) waits for Matt.
+
 ## World 9, where every picture stands (Wed 12-30, 1:44 PM)
 - **9-9:** in paint `7f55ae9cc2` (joined by ENG-W6MUD), lamps hung up `7ae7ccd737a281b36d052e799a7faa29520ab67b` on their 6138b09cbf. Page `TOY=w99p`, toy 9-87. Makers `reference/art/w9-hoard/`, in this order into one folder: things.py, room.py, his.py, wall.py, floor.py, pack.py. Code: hoardPaint.ts, layer 'wall'. My full test run was cut (I deleted its folder): 3,701 tests, three red, all explained; theirs counts.
 - **9-10:** his pile and the lava `796d479052f4c9fed6e03fedde8efdc642c032c3` on ENG-W5F's eb8c536551. Makers `reference/art/w9-drake/`: stack.py, lava.py, pack.py. Code: drakeHoardPaint.ts. Not checked: a whole fight, draw check. The Drake himself is ENG-W5F's.

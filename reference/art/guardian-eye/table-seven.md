@@ -24,5 +24,14 @@ Hashes: 1-10 fd88bb4bcc, 2-10 93f573491e, 3-10 b80532d7d6, 4-10 cb9509d95d, 5-10
 8. New from me, to be read: Thornbark's story ("Thornbark would not kneel when the Pact came, so the thorns came to teach him how. He sat still for so long that the roots grew over his feet. He is a sloth. That part, he was good at.") and his line ("The guardian nobody told you about.").
 9. 2-10, the scene after: he says "Upside down!" and lies on his belly. I can lay him on his back for that one line, from the level's own paint.
 
+**The nine: the lead said yes to all, built in `24c2c6ad231a0861448dae2d22cc3232dcfb21d3` (words) and `41501cdd466dc8975e0b4b4950f481168aada3b9` (2-10 on his back).** The menus with the new words: words-menus.jpg, 320 to 915 wide.
+
+## Two lines on the cleared card that no longer fit (I had written "fits" before the new scenes were made; the lead decides)
+- 1-10, "An Itchy Collar": "Venom Fang scratches at his collar and pretends he is not watching you go." He sits tied in his knot now. -> "Venom Fang is working at his knot and pretends he is not watching you go. The collar itches."
+- 4-10, "On the Ground": "The Sky Sovereign stands on the ground and looks at it as if it might bite." She lies there with one wing round her chick. -> "The Sky Sovereign lies on the ground with one wing round her chick. Only for today, she says."
+
+## S-1's cleared card (looked at, 8:30 PM)
+Words right ("He is free!", the Thorn Heart). Upright it had no picture: **made** `1d3b1f5ca3d5212bacc6309b0d164836b91acdf2`, S-1-cleared-card.jpg.
+
 ## Not looked at
-Sideways (only the scenes, Thornbark's card and his journal page); the guardian's own end card in the level; S-1's cleared card; What's New is written at the release.
+The guardian's own end card in the level; the ending's row of guardians with everybody new (after the join). What's New is the lead's, with REL-52.
