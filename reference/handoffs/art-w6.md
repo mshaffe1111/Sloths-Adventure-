@@ -4,6 +4,15 @@
 Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper as ONE commit on their newest hash; my branch only carries it (take the hash, never the carrier).
 
 
+## CUT-OUTS, for 0.10.34 (Thu 12-31, 6:02 PM): `reference/art/general-paper/LIST.md`
+Three in a row on ENG-W6MUD's 89d4e7a246, all taken by the lead: `a447abba45c65e8bef1e4c2252a57cda526e7751` (the General without paper; eagle, harpy, jaguar, lava lizard), `c6accbd0e0af4ddaee916a6f455e51e404cfbd7e` (the eagles' heads), `eb69c5c7f66ac4bbb404ba2363847115dfd6b6bc` (the butler, his see-through paint).
+- Tools in tools/art/cutout/ (in the commits, not on this branch's own tree): `paper_off.py` (white paper left on), `holes.py` (holes eaten into light paint), `solid.py` (paint made see-through), `list.py` (asks every picture); the .txt beside each holds the arguments used. Look at every result on magenta AND green AND in the game: a tool cannot tell a web from a hole.
+- Walkers: looks/general.mjs, beside-enemy.mjs, butler.mjs (`<port> <tree> <tag>`).
+- Not run on the three: the build, the draw check, the whole test list.
+- **To do, Fri 1-1:** contact sheets of the 187 marked but not looked at, 20 to 30 a page; say how many are real.
+- **The release after:** the thin see-through lines in Pokey's bandages (cels-2, -4, -5, -6, story/hd/pokey-2) and Dot's wings (story/hd/dot-0); never the sheet he is played with. When 6-10's cards are in: the eagle's and the butler's satchel cards cut again (journal-cards.webp). props/w2-props: its boulder holes, in the game first.
+- **The General in his coat, a LOOK for Matt, nothing in the game:** `reference/art/general-coat/` (THE-LOOK.jpg, POSES.md, the trial and its `parts.py`). Waits for Matt.
+
 ## THE LAST LOOK, closed (Thu 12-31, 10:46 AM): `reference/art/last-look-1231/VERDICT.md`
 **The row that belongs to it**, each on the one before, all on ENG-W6MUD's 31ef2695bc; the top is `0a8b5678acb22618d7869a19f802659cb3bade6a` (the ending's whole moon), under it `275689b462` (moving parts of a painting are drawn taller with it), `44f5cf098f`, `2aa0384220`, `b6d64a5e63`, `b2d92f3de7`, `d336a5ebaa`, `7ed4596416`, `c53927e9c9`, `7cc6c9e37c`, `1dd7a74f71`, `20fe8896b5`. NEVER `316a67bd82` nor `29949d994c`.
 - **Paid for:** looks ran at 390x844 or half sharpness; a dark band stood over 217 pictures on a taller, sharper phone. From now on every look is 412x915 at sharpness 2 AND 390x844 (gates.md). `reference/art/looks/story-step.py` asks for a straight step over the whole width, whatever its colour (my first test asked for black and was blind to a pale one: W8-PITCH-2 found that).
