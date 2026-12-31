@@ -1,0 +1,21 @@
+# 0.10.34: the rows (joiner: ENG-W6MUD)
+
+From the lead's list of Thu 12-31, 5:18 PM ET. The joined tree by 9:00 PM. **Base: REL-52's final head of 0.10.33** (about 6:00 PM); until it comes the rows are tried on 89d4e7a246.
+
+| # | Who | Hash | What | State |
+|---|---|---|---|---|
+| 1 | ENG-STEPFOOT | fe01e9fdebfd96750b388cf13ba43df5063b8d19 | Dot's help comes back, by one rule | tried, fits; their clip check still runs; 9-5's second line comes on top |
+| 2 | ENG-W5D | 397c3ccdbb928d3236279d54c7e2f2f273d2ab0e | small nudges on a slow phone | tried, fits |
+| 3 | W8-PITCH-2 | 0cc0667458ebada9f380174e3a286e83ee6834e3 | a capital on the goal board of a second try | tried, fits |
+| 4 | ENG-W5H | comes about 6:30 | the guardians' jumps, ONE head, with ENG-W5F's 3f1357c3c5 | |
+| 5 | ENG-W6LEAF | comes about 6:15 | the old builders of Worlds 1, 3 and 4 out | then node tools/joinlists.mjs |
+| 6 | ENG-W5T | comes about 7:00 | old tests made true, and into CI | |
+| 7 | ENG-W6MUD | | reference/ out of the search for style names | measured, see below; laid on REL-52's head, beside their line |
+| 8 | ENG-W6BASKET | 46d4347592a899d6bdbd13d535fa0aa97bd858be | 6-10 | ONLY on Matt's yes; laid LAST, by itself; its own list: recordfiles --only 6-10 |
+
+Tried head of 1, 2, 3 on 89d4e7a246: 02702f63359701ec50900cb53173554fc49f7003 (types clean, its 236 touched test files run).
+
+## Row 7, what leaves the players' style sheet
+Same full tree, both with REL-52's line: 228,495 B before, 226,933 B after. 20 rules go, none is added, all of them single utility names that stand only in our reports:
+top-3, top-10, top-15, right-11, right-37, isolate, hidden!, table-row, h-1500, w-20, zoom-1, gap-0, gap-280, truncate, p-49, text-[11px], ring-1, ring-5, grayscale, invert.
+Looked for each in src, index.html and public (tests left out): 0 uses. Class names put together from pieces: only mp-, vh- and the like, our own names, none of these.
