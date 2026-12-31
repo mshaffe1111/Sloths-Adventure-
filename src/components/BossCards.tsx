@@ -14,6 +14,7 @@ import { readStageResult } from '../game/stageBest.ts';
 import { realStageIds } from '../game/worldsData.ts';
 import { useBack } from './nav/useBack.ts';
 import { fetchTitle } from './title/TitleScene.tsx';
+import { stageTitle } from '../game/extraStages.ts';
 
 /** keyboard shortcut hints only make sense when there is a keyboard (not on a touch-only phone) */
 const COARSE = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
@@ -93,7 +94,7 @@ export const BossIntroCard: React.FC<{ levelConfig: LevelConfig; onGo: () => voi
         </div>
         <div className="clr-main">
           <div className="clr-stage">
-            {levelConfig.secret ? 'Secret stage' : `Stage ${levelConfig.id}`}
+            {levelConfig.secret ? 'Secret stage' : stageTitle(levelConfig.id)}
           </div>
           <h3 className="boss-card-name">{levelConfig.name}</h3>
           <div className="boss-card-dot">

@@ -11,6 +11,7 @@ import type { LevelConfig } from '../game/types.ts';
 import type { SkillId } from '../game/skills.ts';
 import { UpdateRow } from './UpdateControls.tsx';
 import { ConfirmDialog } from './nav/Nav.tsx';
+import { stageTitle } from '../game/extraStages.ts';
 
 interface PauseMenuProps {
   levelConfig: LevelConfig;
@@ -178,7 +179,7 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ levelConfig, isMuted, onTo
       <MenuFrame
         label="Paused"
         title="Paused"
-        sub={`${levelConfig.secret ? 'Secret stage' : `Stage ${levelConfig.id}`} · ${levelConfig.name}`}
+        sub={`${levelConfig.secret ? 'Secret stage' : stageTitle(levelConfig.id)} · ${levelConfig.name}`}
         subChip={<ModeChip />}
         notice={<UpdateRow />}
         onClose={onResume}

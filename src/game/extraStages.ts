@@ -79,6 +79,16 @@ export function meecaStageConfig(): LevelConfig {
   };
 }
 
+/**
+ * What a player reads for a stage. A lettered stage (4-D, 5-M) is named for whose it is, as the map shows it by its icon: nobody can read
+ * a bare "5-M" (the lead, 12-30). The ids stay as they are, in the save and in the code; every word on the screen comes from here.
+ */
+const WHOSE: Readonly<Record<string, string>> = { [DOT_STAGE_ID]: "Dot's stage", [MEECA_STAGE_ID]: "Meeca's stage", 'S-1': 'Secret stage' };
+/** "Stage 2-1", "Meeca's stage" */
+export const stageTitle = (id: string): string => WHOSE[id] ?? `Stage ${id}`;
+/** what stands before a stage's name in a list: "2-1 ", or nothing for a lettered one (its name says it) */
+export const stageMark = (id: string): string => (WHOSE[id] ? '' : `${id} `);
+
 /** the extra stages, each with the id of the stage it follows */
 export const EXTRA_STAGES: Array<{ after: string; config: () => LevelConfig }> = [
   { after: '4-5', config: dotStageConfig },
