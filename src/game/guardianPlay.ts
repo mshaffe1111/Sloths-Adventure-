@@ -19,6 +19,8 @@ export interface GuardHand {
   rests?: true;
   /** he does this and nothing else: who never understands it */
   only?: GuardDoes;
+  /** (ENG-W6BASKET) for his first so many seconds of every round he only goes to and fro, 1.1 s each way, and then he does what is right (guardhands.mjs `lost`) */
+  lost?: number;
 }
 /** three people, for every guardian's numbers to be measured by the same (ASSUMED, as 8-10's: nobody has measured a hand on these) */
 export const GUARD_HANDS: Record<'knows it' | 'ordinary' | 'child', GuardHand> = {
@@ -39,7 +41,7 @@ export function guardianPlay(id: string, lay: (s: Setting) => DirectLayout, sett
   const key = (d: GuardDoes) => `${d.goes ?? 0}${+!!d.off}${+!!d.punch}${+!!d.pull}${+!!d.ducks}${+!!d.holds}`, line: Array<{ at: number; d: GuardDoes }> = [];
   let now: GuardDoes = {}, was = '', hit = -9, pulled = -9, hop = 0, hold = 0, keeps = 0, again = -1; const words: string[] = [];
   let t = 0; for (; t < (o.most ?? 240) && g.part !== 'over' && !(o.one && (g.i !== from || g.part === 'end' || g.part === 'seam')); t += 1 / 30) {
-    const him: GuardHim = { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: true, pushes: 0, hangs: !!p.hanging, still: p.clawStill ?? 0 }, d = h.only ?? cast.knows(g, him), k = key(d);
+    const him: GuardHim = { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: true, pushes: 0, hangs: !!p.hanging, still: p.clawStill ?? 0 }, lost = !!h.lost && g.part === 'plays' && g.count[g.i].t < h.lost, d = h.only ?? (lost ? { goes: Math.floor(t / 1.1) % 2 ? 1 as const : -1 as const } : cast.knows(g, him)), k = key(d);
     // (what is right has turned: he does it, late; now and then he has not seen it, and later still)
     if (k !== was) { was = k; const at = t + Math.max(0.05, h.late + (h.wobble ?? 0) * (rnd() + rnd() - 1) * 2) + (rnd() < (h.wrong ?? 0) ? h.wrongFor ?? 0.6 : 0); while (line.length && line.at(-1)!.at >= at) line.pop(); line.push({ at, d }); }
     while (line.length && line[0].at <= t) now = line.shift()!.d;

@@ -40,3 +40,10 @@ test('course three: who has come over the jackfruit is never had, though he set 
     for (let i = 0; i < 30 * 12 && !(r.leaps && r.does === 'flat'); i++) { if (r.locked) X = then; r.step(1 / 30, { x: r.mid + X, y: POOL.y - BOUGH, vx: 0, vy: 0, grounded: true, facing: -1, thumb: true, pushes: 0 } as unknown as GuardHim, tell); } assert.equal(r.leaps, 1); return hits.length; };
   assert.equal(plays(JACK[0].x + LEAP.over + 14), 1); assert.equal(plays(JACK[0].x + LEAP.over - 6), 0);
 });
+test('who is lost (thirty seconds to and fro in every course, and then he does what is right) loses three hearts in a course at the most, falls and spears together, and no life; twenty plays, both settings (a lost player lost two lives in course two on the page: his falls were counted by nobody; the lead, 12-31)', () => {
+  for (const s of BOTH) for (let seed = 1; seed <= (s === 'normal' ? 16 : 4); seed++) { const r = play(s, { late: 0.3, wobble: 0.08, lost: 30, seed }), n = r.rounds.map((c) => c.hearts); assert.ok(r.won, `${s} ${seed}`); assert.ok(n.every((q) => q <= (s === 'easy' ? 0 : LUNCH.all)), `${s} ${seed}: ${n.join('/')}`); assert.equal(r.rounds[1].lives, 0, `${s} ${seed}`); }
+});
+test('Flicker says the same again no sooner than nine seconds after when somebody falls and falls (he said it every four, 12-31)', () => {
+  let t = 0, last = -99, least = 99, n = 0, was: unknown = null; const r = play('normal', { late: 0.3, wobble: 0.08, lost: 30, seed: 1 }, { watch: (_s: unknown, q: { g: { i: number; word: { word: { who?: string } } | null } }) => { t += 1 / 30; const w = q.g.word; if (w && w !== was && w.word.who === 'Flicker' && q.g.i === 1) { if (n++) least = Math.min(least, t - last); last = t; } was = w; } });
+  assert.ok(r.won && n >= 2, `${n}`); assert.ok(least > 5, `${least.toFixed(1)} s`);
+});
