@@ -21,6 +21,9 @@ import { KitPiece } from './icons/index.tsx';
 import type { BadgeDef } from '../game/badges.ts';
 import './hud/cleared.css';
 
+/** the old sloth as the scene before this card shows him (thornbarkSprite.ts) */
+const THORNBARK_FREE = new URL('../assets/bosses/thornbark-free.webp', import.meta.url).href;
+
 /** keyboard shortcut hints only make sense when there is a keyboard (not on a touch-only phone) */
 const COARSE = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
 
@@ -234,6 +237,13 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
                 })}
               </div>
               {short && medalRow.length > 0 && <Medals medals={medalRow} on={medalsIn} size={30} />}
+              </div>
+            )}
+            {/* (S-1 has no stars. Upright its card had no picture at all: there Pokey cheers beside the old sloth he has freed) */}
+            {secret && upright && (
+              <div className="clr-starrow clr-freed">
+                <HeroPose frame={pose} height={96} maxWidth={84} className={`clr-pose clr-mini s${starsEarned}`} label={poseLabel} />
+                <img className="clr-mini" src={THORNBARK_FREE} width={129} height={130} draggable={false} alt="Thornbark sits there, free of his thorns" />
               </div>
             )}
             {/* the medals this run earned, under the stars (UI-9; sideways, beside them, where there is no height to spare) */}
