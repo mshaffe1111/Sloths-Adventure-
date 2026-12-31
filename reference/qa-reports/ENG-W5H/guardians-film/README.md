@@ -1,35 +1,35 @@
-# The seven guardians on film (ENG-W5H, Wed 12-30, evening)
+# The seven guardians on film (ENG-W5H, Thu 12-31, morning; it replaces the film of 12-30)
 
 The real game, a phone's page (390 x 844 and 844 x 390), stills off its own canvas, three times enlarged. The sheets here are made smaller.
-- `given/`: each round on EASY to one who never touches the glass: 0.3 s before the game gives it, every 0.1 s for two seconds, then every 0.4 s to eight. Three stills only: the round ends by itself before anybody has to give it.
-- `taps/`: what Pokey does by a tap, eleven stills at 30 a second, one row a tap. `close/`: three faults, close. `tools/`: how they were made.
+- `given/`: each round on EASY to one who never touches the glass, both ways up: 0.3 s before the game gives it (or before it ends by itself), every 0.1 s for two seconds, then every 0.4 s to eight, the last round to thirteen.
+- `taps/`: what Pokey does by a tap, eleven stills at 30 a second, one row a tap. `close/`: one fault, step by step. `tools/`: how they were made.
 
-**On what:** mostly each guardian's own last hash with the shared frame, not one build. 1-10's round two is on the join of all seven (8ea1227d21 with dc15aec470), and so are the two close-ups of 3-10 and 4-10. **The last film of all seven on the one joined build is NOT done.**
+**On what:** the morning hash 8ec77efbb1. 3-10 is that hash with its cure e8c01b0ab7; 4-10's rounds two and three are the later 0605fabef0. What is joined after 0605fabef0 is on none of them.
 
-## Given on Easy
+## Given on Easy, both ways up, all 42 sheets looked at
 | Guardian | Round 1 | Round 2 | Round 3 and the end |
 |---|---|---|---|
-| 1-10 | clean, ends by itself | cured tonight (dc15aec470: he jumped 600 px in one step), filmed again: clean | ends by itself, 3 stills. Its new last movement (dc15aec470): NOT LOOKED AT |
-| 2-10 | clean | ends by itself, 3 stills | **FAULT:** he sinks, and his two passengers stand in the air, 1.6 to 1.9 s (DIRECT-64). The played end had it too. Their cure 846b27cb3a, on ad3754b181, waits for the lead; not filmed again, no draw check yet |
-| 3-10 | **FAULT:** as round two opens the cat is 208 px further on in one step, and two big mushrooms stand there from nothing (ENG-W6HERD). Not when it is played. Their cure 90e75b332a came at 10:05 PM: they filmed it, I have not looked, and it is not in ad3754b181 as far as I know | clean | clean |
-| 4-10 | clean | small fault: her bubble no longer runs, but lies over her own face for 0.3 s (ENG-W5G) | ends by itself, 3 stills |
-| 5-10 | clean | cured tonight (439964f609: the tea stood still in the air), filmed again: clean | ends by itself, 3 stills |
-| 9-10 | clean | clean | ends by itself, 3 stills |
-| S-1 | small: the hole in the thorns is there from one picture to the next; "Run." over the line that still fades (W8-PITCH-2) | small: the hole again, and the wall turns straw in one step | clean |
+| 1-10 | clean, ends by itself | clean | clean, ends by itself |
+| 2-10 | clean | clean, ends by itself | clean: his passengers are ashore before he sinks |
+| 3-10 | clean: she stays where she sits, the mushrooms grow | clean | clean |
+| 4-10 | clean | clean: her words no longer lie over her face | ends by itself. **Small, upright:** Pokey's "I'm not your mama. ...Am I?" lies over the eagle for 2.4 s |
+| 5-10 | **Fault:** as the next round opens, his armchair, bib, teapot and cup are gone from one picture to the next (`close/`) | **the same** | clean, ends by itself |
+| 9-10 | clean | clean | clean, ends by itself (39 to 54 s for who never strikes; filmed: the first 13) |
+| S-1 | **Small:** the hole in the thorns is there from one picture to the next; "Run." over the line that still fades | **Small:** the hole again, and the wall turns straw in one step | clean |
 
-## By a tap (sideways; 9-10's round two upright too)
+The owners know: ENG-W5G (4-10), ENG-W6BASKET (5-10), W8-PITCH-2 (S-1).
+
+## By a tap, both ways up
 | Guardian | What a tap does |
 |---|---|
-| 1-10, 3-10, S-1 | the arm goes out, the thing leaves from the paw: right |
-| 9-10 | cured tonight (efeae74db9): the coal comes down onto his fist, rounds two and three. One tap of ten with no coal there strikes the air |
-| 2-10, 4-10, 5-10, 8-10 | nothing answers a tap (the lead: stays so for this release; after it Dot says it once) |
-| 7-10, 10-10 | the arm goes out (round one alone was filmed) |
+| 3-10, S-1 | the arm goes out, the thing leaves from the paw: right, every round |
+| 9-10 | the coal comes down onto his fist: right, every round |
+| 1-10 | rounds two and three: the arm goes out, or on his back he kicks. No round asks for it, and in round one there was no time to try |
+| 2-10, 4-10, 5-10, 7-10, 8-10, 10-10 | not filmed again, the sheets are of 12-30, sideways. 7-10 and 10-10: the arm goes out. The others: nothing answers a tap there (the lead: stays so for this release) |
 
 ## Nobody has looked at yet
-- All seven on the joined build, given and by a tap, both ways up.
-- The ends that come by themselves (1-10, 4-10, 5-10, 9-10), at 0.1 s.
-- The taps upright, but for 9-10's round two. The two spots ENG-W5F calls rough in 9-10: the strike a hand's breadth over the cold coal at the end; the tap before he takes the pot.
-- NORMAL. Everything here is Easy. A real phone.
+- NORMAL. Everything given here is Easy. A real phone.
+- 9-10's end after its thirteenth second. The two spots ENG-W5F calls rough in 9-10: the strike a hand's breadth over the cold coal at the end; the tap before he takes the pot.
 
 ## For the method
-A jump from one picture to the next stands in no test, and in a play nobody notices it. `tools/jumps.ts.txt` finds the coarse ones without a screen: it says each time a guardian's head goes more than 55 px in one step as the fight turns. It found 3-10's by itself. A head that turns round shows up too, so it wants the eye after it.
+A jump from one picture to the next stands in no test, and in a play nobody notices it. `tools/jumps.ts.txt` finds the coarse ones without a screen: it says each time a guardian's head goes more than 55 px in one step as the fight turns. A head that turns round shows up too, so it wants the eye after it. It does not see things that vanish (5-10's armchair): only the film does.

@@ -15,10 +15,10 @@ try { for (const way of ways) for (const round of rounds) {
   const easy = await page.evaluate(({ round, CROP }) => {
     const e = window.__perf.engine(), G = e.pieces.find((k) => k.kind === 'guardian'), g = G.g, F = (window.__film = { shots: [], at: NaN, done: false, last: -9, how: '' }); if (round > 1) G.resume(e.pieceHost, [round - 1]); const own = Object.getPrototypeOf(e).render, i = round - 1;
     e.render = function () {
-      const t = this.gameTime, given = g.count[i].given; if (given && Number.isNaN(F.at)) F.at = t; if (g.i > i + 0 && !given) { F.done = true; F.how = 'over without being given'; }
+      const t = this.gameTime; F.played ||= g.i === i && g.part === 'plays'; const own2 = F.played && !g.count[i].given && (g.i !== i || g.part !== 'plays'), given = g.count[i].given || own2 || F.by; if (own2 && !F.by) { F.by = true; F.how = 'ENDS BY ITSELF'; } if (given && Number.isNaN(F.at)) F.at = t;
       const since = t - F.at, gap = !given ? 0.1 : since < 2 ? 0.1 : 0.4; const near = given || g.stuck > 57 || g.tries > 3; if (!near && t - (F.drawn ?? -9) < 0.5) return; F.drawn = t; own.call(this); if (F.done || t - F.last < gap - 0.02) return; F.last = t;
       const c = this.canvas, cam = this.camera, k = c.width / cam.viewportWidth, m = G.mouth, h = m.head, x = ((h ? (h.x0 + h.x1) / 2 : m.x) - cam.x) * k, y = ((h ? h.y : m.y) - cam.y) * k, s = CROP * (c.width / innerWidth), q = document.createElement('canvas'); q.width = q.height = Math.round(CROP * 3);
-      const x0 = Math.max(0, Math.min(c.width - s, x - s / 2)), y0 = Math.max(0, Math.min(c.height - s, y - s * 0.4)); q.getContext('2d').drawImage(c, x0, y0, s, s, 0, 0, q.width, q.height); F.shots.push({ t, q, part: g.part, i: g.i }); if (!given) { while (F.shots.length > 3) F.shots.shift(); } else if (since > 8) F.done = true;
+      const x0 = Math.max(0, Math.min(c.width - s, x - s / 2)), y0 = Math.max(0, Math.min(c.height - s, y - s * 0.4)); q.getContext('2d').drawImage(c, x0, y0, s, s, 0, 0, q.width, q.height); F.shots.push({ t, q, part: g.part, i: g.i }); if (!given) { while (F.shots.length > 3) F.shots.shift(); } else if (since > (round === 3 ? 13 : 8)) F.done = true;
     }; return g.easy;
   }, { round, CROP });
   let k = 0; for (; k < 260 && !(await page.evaluate(() => window.__film.done)); k++) { await page.clock.runFor(500); if (k % 6 === 0) await sleep(30); }

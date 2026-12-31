@@ -1,4 +1,14 @@
-# ENG-W5H: turnover (Wed 12-30, night)
+# ENG-W5H: turnover (Thu 12-31, morning)
+
+**State:** helper for the seven guardians of the shared frame, release 0.10.32. The join is ENG-W6MUD's (t-eng-w6mud); my last look at it was 0605fabef0. All I made is in it: the frame, guardianFair.test.ts, guardianStubborn.test.ts, their shared guardianAsk.ts, the pace list, Dot's card.
+**The stubborn hand (the lead, 12-31):** twelve hands that do one thing for ever, from the first or after 3 or 7 s well played. It found 4-10's loop, 3-10's corner and silences, 5-10's 22 s; all cured and in. A new guardian is found by itself; his cast needs its line in SIGNS (guardianAsk.ts).
+**Read first:** `reference/qa-reports/ENG-W5H/guardians-film/README.md`: every guardian and round, given and by a tap; three small faults open, their owners know.
+**Next step:** when the last hash closes: guardianFair and guardianStubborn on it, and the film again of whoever changed after 0605fabef0 (5-10's armchair, S-1's hole).
+**After the release (the lead):** who taps three times in 5 s where nothing answers hears it ONCE from Dot, "No fists, Pokey. Not with this one.", in the frame, for every guardian without a deed by a tap. Then `jumps.ts.txt` (beside the page) as a test in src/game. 9-5's two small finds stand in the note below.
+
+---
+
+# Before it (Wed 12-30, night)
 
 **State:** helper for the seven guardians of the shared frame, release 0.10.32. The join is ENG-W6MUD's (t-eng-w6mud), closed for tonight at ad3754b181. guardianFair, guardianAll, guardian and guardianHooks on it: 114 of 114. My own commits in it: the frame, guardianFair.test.ts, the pace list, Dot's card.
 **Read first:** `reference/qa-reports/ENG-W5H/guardians-film/README.md`: which guardian and round is clean, which has a fault, what nobody has looked at.
