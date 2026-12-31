@@ -34,11 +34,11 @@ test("(a) the weak point's closing flicker follows the opening the run is played
   setDifficulty('easy');
   try {
     // an Easy-built guardian fight, with the menu then switched to Normal mid-stage
-    const r = new RealPlay('2-10', 1);
+    const r = new RealPlay('3-10', 1);
     const e = r.e;
     switchDifficulty('normal');
     const def = e.bossDef as BossDef;
-    assert.ok(def?.openCue && !def.weakAt, '2-10: an opening with a closing flicker');
+    assert.ok(def?.openCue && !def.weakAt, '3-10: an opening with a closing flicker');
     const [move, m] = Object.entries(def.moves).find(([, mv]) => mv.rec >= 0.4)!;
     const floor = e.currentStage.arena.floor as number;
     // 0.45 s of the opening left at the plain length (flickering), 0.45 + 0.25 x rec at Easy's (not yet)

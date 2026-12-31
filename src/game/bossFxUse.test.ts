@@ -14,7 +14,7 @@ import { generateStage } from './stageGenerator.ts';
 const here = path.dirname(fileURLToPath(import.meta.url));
 /** the files that draw off the big sheet, each with what makes a stage ask for it (stageManifest.ts drawsBossPieces) */
 const COVERED: Record<string, string> = {
-  'bossArt.ts': 'boss', 'bossCues.ts': 'boss', 'venomRig.ts': 'boss', 'sovereignArt.ts': 'boss', 'lairCroc.ts': 'boss', 'lairSovereign.ts': 'boss',
+  'bossArt.ts': 'boss', 'bossCues.ts': 'boss', 'venomRig.ts': 'boss', 'sovereignArt.ts': 'boss', 'lairSovereign.ts': 'boss',
   'scenery.ts': 'world 10', 'pieces/handsPiece.ts': 'hands', 'zoneArt.ts': 'zones', 'puzzlePlay.ts': 'kit',
 };
 const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : /\.ts$/.test(e.name) && !/\.test\.ts$|Data\.ts$/.test(e.name) ? [path.join(d, e.name)] : []));
@@ -40,9 +40,9 @@ test('each reason asks for the sheet, and a stage with none does not', () => {
   for (const more of [{ boss: {} }, { config: { worldIndex: 10 } }, { hands: {} }, { zones: [{ kind: 'geyser' }] }, { zones: [{ kind: 'bolt' }] }, { kit: kit('bell') }, { kit: kit('teapot') }]) assert.ok(drawsBossPieces({ ...st, ...more } as typeof st), JSON.stringify(more));
 });
 
-test('the game as it is: a guardian the engine fights asks for both sheets; 4-3, 6-2, 7-10, 8-10 and 9-10, whose guardian is a painting of its own, for neither', () => {
+test('the game as it is: a guardian the engine fights asks for both sheets; 2-10, 4-3, 6-2, 7-10, 8-10 and 9-10, whose guardian is a painting of its own, for neither', () => {
   for (const l of generateAllLevels().filter((c) => c.objectiveType === 'boss_lair' || c.id === '4-3' || c.id === '6-2')) {
-    const keys = builtStageKeys(generateStage(l) as unknown as Parameters<typeof builtStageKeys>[0]), lair = l.objectiveType === 'boss_lair' && l.id !== '7-10' && l.id !== '8-10' && l.id !== '9-10';
+    const keys = builtStageKeys(generateStage(l) as unknown as Parameters<typeof builtStageKeys>[0]), lair = l.objectiveType === 'boss_lair' && l.id !== '2-10' && l.id !== '7-10' && l.id !== '8-10' && l.id !== '9-10';
     assert.deepEqual([keys.includes('boss-fx'), keys.includes('boss-atk')], [lair, lair], l.id);
   }
 });

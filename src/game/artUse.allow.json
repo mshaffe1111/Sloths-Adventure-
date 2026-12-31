@@ -114,36 +114,6 @@
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
-  "id": "src/game/crocAtlasData.ts#jawsnap",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/crocAtlasData.ts#clawswipe",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/crocAtlasData.ts#tailbite",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/crocAtlasData.ts#rampage",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/crocAtlasData.ts#eruptslam",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
   "id": "src/game/dotPropsData.ts#panelTorn",
   "owner": "story owner / lead",
   "world": "story/characters",

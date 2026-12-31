@@ -6,6 +6,22 @@
   ]
  },
  "toys": {
+  "w210": {
+   "the gray toy stands in World 2's place: its wood, ground, bough kit and props are drawn flat instead (pieces/grayPiece.ts)": [
+    "backdrops/w2-far.webp",
+    "backdrops/w2-mid.webp",
+    "backdrops/w2-near.webp",
+    "backdrops/w2-sky.webp",
+    "ground/w2.webp",
+    "kits/w2.webp",
+    "props/w2-props.webp"
+   ],
+   "the engine asks for it on every stage; a gray toy has none of it": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "proto/props-atlas.webp"
+   ]
+  },
   "w96": {
    "the gray toy stands in World 9's place: its thin shelves and its gate are drawn flat instead (pieces/grayPiece.ts)": [
     "kits/w9.webp",
