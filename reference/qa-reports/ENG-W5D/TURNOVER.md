@@ -1,10 +1,11 @@
 # ENG-W5D: turnover, Thursday 12/31, 2:25 PM ET
 
-**Newest, for the release after 0.10.32: `397c3ccdbb928d3236279d54c7e2f2f273d2ab0e`, one commit on `57bf351650`: on a slow phone a short nudge is a step too.** (`src/game/slowPhone.test.ts`, `inputEngine.ts` sideOwed; scripts in `slow-phone/`)
+**Newest, for the release after 0.10.32: `397c3ccdbb928d3236279d54c7e2f2f273d2ab0e`, one commit on `57bf351650`: on a slow phone a short nudge is a step too.** Taken by the lead at 2:29 PM; it stays on this branch until tonight's tree is frozen, then the lead gives it to ENG-W6MUD. (`src/game/slowPhone.test.ts`, `inputEngine.ts` sideOwed; scripts in `slow-phone/`)
 - Measured first: only the run gets lost; flicks, pulls and taps have buffers. Of 200, never heard, at 15 and 8 pictures a second: nudge of 17 to 26 px 126 and 168, of 27 to 40 px 32 and 114 (in the air much the same). Now 0.
 - A small quick nudge is a tap as well, so he punches. Unheard, he punches the way he already faced: at 8 pictures a second 158 of 200 to the right after a nudge to the left; now 0.
 - The side stands for one step, not for the up to three of a late picture; only where pictures come later than 45 ms; not on a climb, rope, swing or net. At an edge: 0 of 1,132 walk off where a quick phone's would not (566 with the side held for the whole picture).
-- Quick phone: 800 runs on 100 levels the same to the pixel. By the lead's order it stays as it is; there too a small quick nudge is often unheard (rig 46 of 200; page 40 of 40 at 22 px in 0.06 s) and the punch goes the way he faces. OPEN for the lead.
+- Quick phone: 800 runs on 100 levels the same to the pixel. By the lead's order it stays as it is; there too a small quick nudge is often unheard (rig 46 of 200; page 40 of 40 at 22 px in 0.06 s) and the punch goes the way he faces.
+  **DECIDED by the lead, 12-31, 2:29 PM: leave the quick phone's small slid tap.** A real thumb drifts as it taps, and a drift the wrong way would turn him from the one he hits. Which way is right can only be read from real thumbs: it waits for the recorded touches (the lead asks Matt after today's releases). To look at then: taps that slid 17 to 26 px in under 0.16 s, the way of the drift against the way he faced, and where the one he hit stood. The numbers to hold it against: rig 46 of 200 unheard, 64 of 200 punches against a nudge to the left; page 40 of 40 and 40 of 40 (22 px in 0.06 s). The cure, if it is wanted: `unheard()` in inputEngine.ts without its lateness condition.
 - Page slowed six times, 1-4: 22 px nudge unheard 34 to 0 of 40, 34 px 4 to 0 of 40.
 - 145 touch files, 2,053 tests, 0 fail; lock 103 of 103; tsc; generality. Not run: whole list, draw check (nothing that draws has changed), a real slow phone.
 
