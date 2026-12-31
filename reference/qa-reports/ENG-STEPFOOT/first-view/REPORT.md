@@ -1,8 +1,39 @@
-# What stands before him comes first on a poor line (part B; ENG-STEPFOOT, Wed 12-30, turnover at the close of the day)
+# What stands before him comes first on a poor line (part B; ENG-STEPFOOT, Wed 12-30 and Thu 12-31)
 
-NOT READY TO JOIN: the lists are not recorded to the end (see Open 1). Everything lies on the joined tree 8ea1227d21.
+On ENG-W6MUD's 39afc934b0, for the release after 0.10.32. The line in all films: 1.6 Mbit/s, 300 ms, processor 4 times slower, first visit, straight in by Continue. No phone.
 
-The line in all films: 1.6 Mbit/s, 300 ms, processor 4 times slower, first visit, straight in by Continue. One film each; no phone.
+## The films of 12-31, one each, on one machine in one afternoon
+
+| level | card without B, s | with B | late without B | late with B |
+|---|---|---|---|---|
+| 5-7 | 45.3 | 47.3 | the soldier 18 s | nothing |
+| 8-6 | 53.3 | 51.7 | nothing | nothing |
+| 6-7 | 46.0 | 44.3 | nothing | nothing |
+| 6-9 | 47.6 | 42.9 | Flicker 2 s | nothing |
+| 7-8 | 44.4 | 39.5 | nothing | nothing |
+| 10-10 | 50.8 | 41.3 | nothing | nothing |
+| 3-10, 4-10 | | 39.3, 35.8 | | nothing |
+
+(The machine was slower than on 12-30: only these are comparable with each other.) The heaviest first view is 5-7's, 4.7 MB: in 30 s after the tap.
+
+**Who runs at once** (right and hopping from the first moment; all seconds by which a picture came later than he did): 5-7 26.8 without, 4.5 with. 6-9 0 and 0.
+
+**A good line** (no limit; the middle of three each): the card's change with B -0.50 s (10-10) to +0.06 (9-6) in nine levels; 7-8 +0.32, measured again: SEVEN8.
+
+## Since last night
+- **Hidden dependencies are in the lists**: a first view that waits for a sheet which is never drawn itself. The search found them in 15 levels (3-1, 3-5, 3-8, 4-8, 5-7, 7-2, 7-3, 7-4, 7-6, 7-7, 7-8, 8-2, 8-5, 8-6, 8-10).
+- **6-7 and 6-9 wait for nothing**: the walk had it wrong twice. A canvas whose size is set is empty; what only masks (destination-in) leaves nothing of itself.
+- **3-3 on Easy**: its frogs are not in the view with the first files alone, and no single file is the reason. Not in the lists, not looked into; the search costs its test two minutes.
+- S-1 is recorded like the rest.
+
+CHECKED: all ten world tests on both settings (with the new questions: is all of the first view fetched first, does it wait for anything else), LATER
+NOT RUN: the full list, a phone.
+
+Still open: a guardian's last round is walked by a random thumb only, not by the hand that wins (the lead, 12-30).
+
+---
+
+# The first evening (12-30), as it was written then
 
 ## Done
 - **The walk says what reaches the SCREEN** while he only stands there, and how far along everything else first does (tools/inspect/waitedFor.ts `seen`). Two more groups on each level's list, `first` and `met`. No hand-kept list.
