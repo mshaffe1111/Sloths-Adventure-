@@ -25,6 +25,17 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**4:17 PM, Thu 12-31, lane look.** Matt has not answered yet: push for 0.10.32; the otter (6-10).
+- **0.10.33, frozen 41abfe22f9, takes ONE commit more:** ENG-W6LEAF's hit spark (draw check red at 10-10 sideways, 2.25 gradients a frame
+  against 2; painted once, stamped), about 4:50; then the last hash from ENG-W6MUD. CHECKED by me on 41abfe22f9: 1-10 child 79 s/4, 3-10 lost
+  169 s/4, 5-10 ordinary 91 s/5, 4-10 lost 191 s/2, 9-10 ordinary 134 s/4; 1-4's vines 72 of 72; 9-3 four plays by touch home. REPORTED:
+  whole clip check PASS (W8-PITCH-2), S-1 whole twice, quick gates PASS, seven shares no red so far, keyboard check to be asked again alone.
+  REL-52: seed list jobs dealt anew (44 jobs, about 45 to 50 minutes), December 31 if the run starts before 7:30 PM, else January 1.
+  W8-PITCH-2 looks at the helps that come back in 9-5 and 9-7 by 5:30.
+- **0.10.34:** ENG-W5H joins the guardians' jump cures into one head (d739edc3b3 + ENG-W5F 3f1357c3c5; four looked at by me, right) by 6:30;
+  ENG-STEPFOOT's help rule by 5:15; ENG-W6LEAF's old builders by 6:00; ENG-W5D 397c3ccdbb; W8-PITCH-2's capital on the goal board; the
+  otter 46d4347592 on Matt's yes.
+
 **3:45 PM, Thu 12-31, lane look.** Matt has not answered yet: push for 0.10.32; the otter (6-10).
 - **0.10.33 IS FROZEN: 41abfe22f996fc77fbaf585d2ef00b8af358d383** (t-eng-w6mud), with ENG-STEPFOOT's part B 848e30ad20 and ENG-W6A 784a445f0d last.
   Seven shares of the whole list run through about 4:35 (ENG-W6MUD, ENG-W9HEAT, ENG-W5T, ENG-W5F, DIRECT-61, 62, 63); I play 1-10, 3-10, 5-10,
