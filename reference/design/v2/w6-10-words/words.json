@@ -154,11 +154,7 @@
   ],
   [
    "R",
-   "The sloth. My otters said you were coming. Slowly."
-  ],
-  [
-   "R",
-   "I thought you would be taller."
+   "The sloth. I thought you would be taller."
   ],
   [
    "P",
@@ -166,25 +162,13 @@
   ],
   [
    "R",
-   "Then hold still, please. I have not eaten yet."
-  ],
-  [
-   "F",
-   "I think he means you."
+   "Hold still, please. I have not eaten yet."
   ]
  ],
  "after": [
   [
    "R",
-   "You came at LUNCH. Nobody comes at lunch."
-  ],
-  [
-   "P",
-   "The note said not to."
-  ],
-  [
-   "R",
-   "I always eat alone."
+   "Nobody comes at lunch. I always eat alone."
   ],
   [
    "P",

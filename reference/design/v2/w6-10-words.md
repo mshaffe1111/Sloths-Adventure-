@@ -39,30 +39,26 @@ For ENG-W6BASKET, by moment. To paste from: `w6-10-words/words.json`. Plan: `w6-
 - **"Oh. Is that dessert?"** hangs on the cue `sees` (he looks at the jackfruit because Pokey stands over it). It is in the toy already and had no word.
 - **Pokey's answer at the end** wants 2.2 s more: `lasts` 11.6 instead of 9.4. Its joke needs the quiet after "chair."
 
-## The talk before
+## The talk before (5 lines, the most the standing test allows: it comes again at every try)
 
 1. **Reaver:** Who is walking over my water? It is NOON. It is LUNCH.
 2. **Pokey:** I know what time it is. I'm not waiting.
-3. **Reaver:** The sloth. My otters said you were coming. Slowly.
-4. **Reaver:** I thought you would be taller.
-5. **Pokey:** I'm taller upside down.
-6. **Reaver:** Then hold still, please. I have not eaten yet.
-7. **Flicker:** I think he means you.
+3. **Reaver:** The sloth. I thought you would be taller.
+4. **Pokey:** I'm taller upside down.
+5. **Reaver:** Hold still, please. I have not eaten yet.
 
-No portrait of him: eyes in the dark, rings, a voice (as in the plan). Lines 2 and 5 are built and stay; 4 is built, shortened.
+Lines 2 and 4 are built and stay. "I'm taller upside down" must stay: at the end he hangs beside the chair, and it is true. No portrait of him: eyes in the dark, rings, a voice (as in the plan).
 
-## The talk after
+## The talk after (6 lines)
 
-1. **Reaver:** You came at LUNCH. Nobody comes at lunch.
-2. **Pokey:** The note said not to.
-3. **Reaver:** I always eat alone.
-4. **Pokey:** Is it nicer?
-5. **Reaver:** It is quieter.
-6. **Pokey:** Your lunch is getting cold.
-7. **Reaver:** It is cold now. Hrmph. Go.
-8. **Narrator:** When Pokey looked back, the Reaver had left half his lunch on a root, facing the path. He was pretending he hadn't.
+1. **Reaver:** Nobody comes at lunch. I always eat alone.
+2. **Pokey:** Is it nicer?
+3. **Reaver:** It is quieter. *(the tender cue belongs here)*
+4. **Pokey:** Your lunch is getting cold.
+5. **Reaver:** It is cold now. Hrmph. Go.
+6. **Narrator:** When Pokey looked back, the Reaver had left half his lunch on a root, facing the path. He was pretending he hadn't.
 
-Lines 6 and 7 are built and stay. Line 8 is the built one, Matt's own, whole (the lead, 12-31: his words stand over the twelve).
+Lines 4 and 5 are built and stay. Line 6 is the built one, Matt's own, whole (the lead, 12-31: his words stand over the twelve). "The note said not to" went out: the journal says it.
 
 **Out, because it is no longer true:** "You waded in at LUNCH and won. Lunch has never lost. The runners are going to sing about this." and the tip "smashes the ground ... punch him while he recovers".
 
@@ -96,3 +92,7 @@ Ten plays: ordinary and sloppy one each, child two, upright and sideways, and on
 5. **Between two courses, a thumb held on walks him out over the land:** the Reaver's word is cut off at the edge, then the picture is empty for a moment.
 
 **And the next one, 47768bf1fd:** six plays more (child and impatient, both ways; the child on Easy, both ways), all home, 67 to 77 s, three hearts or more left. **3 is half done, and it is the best picture of the fight:** he lets himself down and hangs under the bough, beside the one chair. Only his words still stand at the foot. Upright it is worst: the whole pool lies between them and him. **1, 2 and 4 are as they were.** To 2: the fruit now also stands BETWEEN the two. On the Reaver's other side, or lower on the plate, they could look at each other. To 4: the child lost its two hearts in the third course upright and sideways to a leap at him while the fruit was up. 5 I did not try again.
+
+**And 6-10 in the whole game, 7038f8db7a, with these shorter talks in my own copy** (the story test 25 of 25): from the map to the goal card upright (the child, home in 91 s, one heart left), sideways as far as the talk after it. On the toy four plays more, all home, 67 to 90 s. **1, 2, 3 and 4 above are mended:** the spear is in the fruit, the two see each other, his words stand by him, Flicker goes up with the fruit. Both talks read well on their screens and fit, both ways.
+**What is wrong there is the picture, not the words:** in the talk after it the Reaver of the old fight lies knocked out on the ground, while he says "It is quieter." and "Go." Nobody beat him. He should sit in his one chair, napkin on, the lunch before him, and Pokey hang beside him. In the talk before it he stands on land with a raised spear at dusk; it is noon, and he is in the water. The round picture on the card is the old one too.
+**Small:** Pokey's bubble at "I hang." lies over his paws, and the paws are the joke. Above the bough, or beside him.
