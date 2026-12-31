@@ -1,10 +1,10 @@
 # Turnover, the join of 0.10.32 (ENG-W6MUD, Wed 12-30)
 
-**In one line:** of 1553 test files 1531 are green, 20 were red and 2 did not finish. Eleven of the reds are cured in the closed hash (rows 1 to 8), seven files brought by the join are still red there (rows 9 to 13 and 15 to 17), two are old (14, 18). Of the seven, ringKillsCounted, openRock and levelHolds have their cures waiting; lessonsWait and storageKeys have an owner; mapWord and entranceTap are small mends in the tests themselves.
+**In one line:** of 1553 test files 1532 are green and 21 were red. Eleven of the reds are cured in the closed hash (rows 1 to 8), eight files brought by the join are still red there (rows 9 to 13, 15 to 17 and 19), two are old (14, 18). Of the eight, ringKillsCounted, openRock, levelHolds and fallEnds have their cures waiting; lessonsWait and storageKeys have an owner; mapWord and entranceTap are small mends in the tests themselves.
 
 **THE CLOSED HASH: `ad3754b181ea4c7da954730bd126c7cccb21a892`** (reachable from t-eng-w6mud; take the hash, never the branch tip). All seven guardians are in. It stands on 0.10.31's candidate `f0f7c66c3f`.
 
-**It must not ship as it is**: 4-10 can throw him off the eagle without end (first commit in the morning cures it), seven test files are red, the whole test list ran on `8ea1227d21`, fourteen small commits older, and several gates have not run on either (see "Still to run").
+**It must not ship as it is**: 4-10 can throw him off the eagle without end (first commit in the morning cures it), eight test files are red, the whole test list ran on `8ea1227d21`, fourteen small commits older, and several gates have not run on either (see "Still to run").
 
 ## What is in
 - Bundle 1 and bundle 2 (reported before: `b48aa25244`, `5ea09f536f`), 9-8 with its three cures (`c871d3d7cf`).
@@ -31,9 +31,9 @@
 | 4 | ENG-W5T | 222 | 219 | 3 |
 | 5 | ENG-W5H | 222 | 217 | 5 |
 | 6 | ENG-W5F | 222 | 221 | 1 |
-| 7, files 1 to 122 | ENG-W6LIGHTS | 122 | 120 | 0, and 2 not finished: fallEnds (cut off at 25 minutes, nothing red by then), gen2/worlds/w3TowerDark |
+| 7, files 1 to 122 | ENG-W6LIGHTS | 122 | 121 (w3TowerDark took 27 minutes) | 1: fallEnds, which never ended |
 | 7, files 123 to 222 | ENG-W6MUD | 100 | 99 | 1 |
-| **All** | | **1553** | **1531** | **20**, and 2 not finished |
+| **All** | | **1553** | **1532** | **21** |
 
 **On the closed hash `ad3754b181`**, only what the last commits touch:
 - ENG-W6MUD: 86 files, 85 green; the 86th (art/inventory) lacked a reference file in my slim tree and is green on a full one (ENG-W5T).
@@ -73,11 +73,11 @@
 | 16 | **entranceTap**, 4 tests | both | it plays 5-10's old fight, which is gone: the joins moved it on to 5-10 while that one still stood; it needs one that still stands (6-10 or 10-10) | **RED**, the test's to mend |
 | 17 | **ringKillsCounted**, 2nd test | both | it opens 2-10 as an arena, which it is no longer | **RED**; cured in DIRECT-64's `846b27cb3a` (it asks 6-10) |
 | 18 | tools/validate/validate, tests 40 to 43 | both; the same four on `f0f7c66c3f`, 0.10.31's candidate (DIRECT-64) | old, not from this join | **RED**, not looked into; the lead knows it as the old red outside CI |
+| 19 | **fallEnds**, "a guardian's shut room" | both; it never ended | the test's fault, nothing hangs in the game: 1-10's room has no walls, so it counted from minus infinity | cure ready, `48d8ac878be5257ad8bd9c1720489c3b0defd736` (ENG-W6MUD, one line on the closed hash); the whole file with it: 8 of 8 tests green in 4 min 40 s |
 
 On 3: 2-10 does draw World 1's liana (DIRECT-64: protoArt.ts drawSwingLianaArt borrows it for Worlds 2 and 9, because World 2's own rope read as a noose). The sheet stays on its list.
 
 ## Still to run (nothing of this has run on the closed hash unless it says so above)
-- fallEnds and gen2/worlds/w3TowerDark: still running with ENG-W6LIGHTS when this page closed; they send the end.
 - **Clip check**: on no joined hash at all.
 - **Draw check** of the whole list and of all seven guardians on the join.
 - `recordfiles.mjs`, every level's pictures replayed on the page: started and stopped by me, no result.
@@ -95,7 +95,7 @@ On 3: 2-10 does draw World 1's liana (DIRECT-64: protoArt.ts drawSwingLianaArt b
 6. `5a3b6183084f4ec2a2435f0c513c9258bd7a3de2` (ENG-W6BASKET, red 10, one line in a test; the lead's yes, 10:59 PM, by their word: "together with `8311ba41d4`"), so with ENG-W6LIGHTS' `8311ba41d47177ec4ffb34e3bd9a988ab6844973` (red 9). Then levelHolds and stageSheets once. `b822584fae`, which stands on it, still waits (below).
 7. The let-gos, `0068348159d8fb2c3f6eec0d1e1a3503c673b55b` (ENG-W5D), only after the lead's thumb. Then touchStrokes, climbPush, quickDuck.
 
-**Waiting for the lead's word:** `b822584fae0d1169d447f31d1d2cf12c1bb0b81a` (1-10's four pictures; it stands on `8311ba41d4`, so take both: together they cure red 9; ENG-W6LIGHTS looks at the end card and the album first), `cd66466a1dce35f0e7c6b743fe144d2ccacda588` (ENG-W6LEAF: the next level no longer unpacks a finished story's pictures), 1-10's cone on a poor line (ENG-STEPFOOT). The short lines of 5-10: no commit yet.
+**Waiting for the lead's word:** `48d8ac878be5257ad8bd9c1720489c3b0defd736` (red 19; without it the whole list never ends, on GitHub too), `b822584fae0d1169d447f31d1d2cf12c1bb0b81a` (1-10's four pictures; it stands on `8311ba41d4`, so take both: together they cure red 9; ENG-W6LIGHTS looks at the end card and the album first), `cd66466a1dce35f0e7c6b743fe144d2ccacda588` (ENG-W6LEAF: the next level no longer unpacks a finished story's pictures), 1-10's cone on a poor line (ENG-STEPFOOT). The short lines of 5-10: no commit yet.
 
 **Then the join's own steps:**
 8. What's New; REL-52's two commits (tests dealt by time, draw check in halves; one clash, reference/methods/gates.md: both paragraphs stay). **Loading, part B (ENG-STEPFOOT) does NOT go into 0.10.32**: take nothing after `30a811268b` from t-eng-stepfoot.
