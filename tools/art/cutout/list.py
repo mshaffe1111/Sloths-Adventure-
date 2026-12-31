@@ -17,8 +17,8 @@ def ask(p):
     return p.replace('src/assets/', ''), P, H, nh
 if __name__ == '__main__':
     src = ''.join(open(os.path.join(d, n), errors='ignore').read() for d, _, f in os.walk('src') for n in f if n.endswith(('.ts', '.tsx', '.css')) and '.test.' not in n)
-    F = [p for p in glob.glob('src/assets/**/*.webp', recursive=True) if os.path.basename(p) in src]; least = int(sys.argv[1]) if len(sys.argv) > 1 else 40
+    F = glob.glob('src/assets/**/*.webp', recursive=True); named = lambda p: '' if os.path.basename(p) in src else '   (by no name of its own in the code)'; least = int(sys.argv[1]) if len(sys.argv) > 1 else 40
     with Pool(4) as W: R = [r for r in W.imap_unordered(ask, F, chunksize=3) if r]
-    print(len(F), 'pictures named,', len(R), 'cut-outs'); print('holes  px | paper px | picture')
+    print(len(F), 'pictures,', len(R), 'cut-outs'); print('holes  px | paper px | picture')
     for p, P, H, n in sorted(R, key=lambda r: (-r[2], -r[1])):
-        if H >= least or P >= least: print(f'{n:5d} {H:6d} | {P:7d} | {p}')
+        if H >= least or P >= least: print(f'{n:5d} {H:6d} | {P:7d} | {p}{named(p)}')
