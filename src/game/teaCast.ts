@@ -137,7 +137,7 @@ export class Pours implements GuardRound {
   }
   /** (for the sound of it) */
   slipped = false;
-  rests(dt: number) { this.glad = Math.max(0, this.glad - dt); this.hurt = Math.max(0, this.hurt - dt); if (this.chair && this.chair.k !== 'has') this.chair = null; for (const c of this.cups) if (c.phase === 'caught' || c.phase === 'broken' || c.phase === 'saved') c.t += dt; else if (c.phase === 'tips' && !c.p.lost) { c.phase = 'broken'; c.t = 9; } this.cups = this.cups.filter((c) => c.t < 2); }
+  rests(dt: number) { this.glad = Math.max(0, this.glad - dt); this.hurt = Math.max(0, this.hurt - dt); if (this.chair && this.chair.k !== 'has') this.chair = null; else if (this.chair) this.chair.t += dt; /* (her tea over him stood still in the air through a whole seam, ENG-W5H 12-30) */ for (const c of this.cups) if (c.phase === 'caught' || c.phase === 'broken' || c.phase === 'saved') c.t += dt; else if (c.phase === 'tips' && !c.p.lost) { c.phase = 'broken'; c.t = 9; } this.cups = this.cups.filter((c) => c.t < 2); }
   step(dt: number, h: GuardHim, tell: GuardTell) {
     if (this.shows !== null && ((this.shows += dt) > SHOWS.each * 2 || this.pulled)) this.shows = null;
     this.t += dt; if (this.holds) this.still += dt; else if (h.thumb || !h.grounded || this.waits(h) || this.above(h) || !this.k) this.still = 0; else this.still += dt; if (this.still > CUP.says) tell.cue('stays'); this.chairStep(dt, h, tell); this.glad = Math.max(0, this.glad - dt); this.hurt = Math.max(0, this.hurt - dt);
