@@ -22,7 +22,7 @@
  * Dot's first tip with its Skip button over 1-3, and the testers' link (?ctest=1): its front page, the "I'm
  * done" badge, the end questions and the sent screen, with a planted 26 px button that must be caught every run. Every scroll box on a screen is also judged scrolled to the bottom.
  * On the old save every level's end card (and at a second phone size each way up), on the finished one every guardian's ending, page by page: the levels, and what each can put on its card, are read out of the game
- * (clipseed.ts), so a new level or a new world is asked with no word added here; on the finished one also the talk and the card before each guardian and every level's title card, the secret stage with them (12-30), every guardian's room in play and every goal on the board of a second try (12-31); a planted long clue and a planted screenful of words must be caught every run (12-27, REL-52).
+ * (clipseed.ts), so a new level or a new world is asked with no word added here; on the finished one also the talk and the card before each guardian and every level's title card, the secret stage with them (12-30), every guardian's room in play and every goal on the board of a second try (12-31); beside the walks, the top of the story's paintings (storytop.mjs); a planted long clue and a planted screenful of words must be caught every run (12-27, REL-52).
  * Phone insets are set through Chrome's own safe-area override (upright: 48 px top, 24 px bottom; sideways: 48 px each side, 21 px
  * bottom), so env(safe-area-inset-*) in the CSS gets real numbers.
  *
@@ -38,6 +38,7 @@
  * entry that no longer shows up fails the check until it is deleted, and knowncheck.mjs fails when one is added. A contact sheet of every
  * screen with a breach (outlined red, numbered) is written to <out>/contact.jpg.
  */
+import { devServer as storyServer, storyTop } from './storytop.mjs';
 import { verdictOf } from './clipverdict.mjs';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -1211,7 +1212,13 @@ try {
   // warm vite's dependency pass once, so six pages don't race it
   { const p = await browser.newPage(); await p.goto(`${server.url}/?lessons=off`); await p.locator('.ttl-play').waitFor({ timeout: 90000 }).catch(() => {}); await p.close(); }
   const jobs = SAVES.flatMap((s) => SIZES.map((z) => [s, z])).filter(([s, z]) => !process.env.CLIPCHECK_WALKS || process.env.CLIPCHECK_WALKS.split(',').includes(`${s}:${z.id}`));
+  // (and beside the walks, the tops of the story's paintings at sharpness 2, 412x915 and 390x844: storytop.mjs, off a dev server of its own; asked with every whole run, or by CLIPCHECK_STEPS="story tops")
+  const tops = !ONLY && (STEPS.length ? STEPS.some((w) => 'story tops'.includes(w)) : !process.env.CLIPCHECK_WALKS) ? (async () => {
+    const s = await storyServer(); try { const r = await storyTop({ url: s.url, out: path.join(out, 'shots') }); console.log(`  story tops: ${r.paintings} paintings, ${r.looks} looks, ${r.bad.length} with a straight edge; planted strip: ${r.planted ? 'caught' : 'NOT caught'}`);
+      return [...r.bad.map((q) => `story tops: ${q}`), ...(r.planted && r.looks ? [] : ['story tops: the planted strip was NOT caught: this look is broken']), ...r.errs.map((e) => `story tops: ${e}`)]; } finally { s.stop(); }
+  })().catch((e) => [`story tops: ${e.message.split('\n')[0]}`]) : Promise.resolve([]);
   results = await Promise.all(jobs.map(([s, z]) => { const kept = { errors: [], found: [], missed: [] }; return walk(browser, server.url, s, z, devServer.url, kept).catch((e) => ({ tag: `${s} ${z.id}`, ...kept, broke: `${e.message.split('\n')[0]} (after ${Math.round((Date.now() - t0) / 1000)} s)` })); }));
+  results.push({ tag: 'story', found: [], missed: await tops, errors: [] });
 } finally {
   await browser.close();
   server.stop();
