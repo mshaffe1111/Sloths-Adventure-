@@ -31,3 +31,17 @@ Normal. Upright to the card (3:22, no hit; about 40 s of it doing nothing or wai
 4. `6-end-of-round-two-upright.jpg`: he stays in the picture, gives the light back, says "This one I guard." and walks to it, and the picture goes with him for about 2 s.
 5. WHO DOES NOTHING: he pushes the light over himself (about 7 s after his first words end the light is in Pokey's hand), Dot says "He's a cat. Throw it!". WHO ONLY HOLDS IT: he pounces on it twice (one ring, then a free hit), Dot says "Tap to throw. Far away from you!" and "Go past him! Then throw!", and then he sits, and nothing more is said or done: 80 s watched, 45 of them standing still and 35 walking to and fro before him. On Normal nothing is given either.
 6. "Throw it on a purple one!" came once while the light was in HIS mouth.
+
+## Third look, Wed 12-30: t-eng-w6herd b80532d7d62f76f34aa40749748181f8befde787
+
+Normal, both ways up, round one to the second mushroom of round two; only the three points of the second look. Keys, in turns; no thumb, no sound. No page errors. Not seen again: the rest of round two, round three, Easy.
+
+**May he go out: yes. All three are cured.**
+- `7-look3-the-light-is-in-his-hand.jpg`: in a hop, and standing on a mushroom, upright and sideways; it leaves his hand up there when he throws (the throw lit the next one).
+- One who only holds it: Dot speaks again and again, in turns: "Tap to throw. Far away from you!", "Go past him! Then throw!" about every 15 s in round one; "The purple one, on the right!", "Throw it on a purple one!" about every 10 s in round two.
+- While the light is in HIS mouth she says "Get it back! Go to him!"; "Throw it on a purple one!" came only with the light in Pokey's hand.
+
+Seen on the way, none of it holds him back:
+1. `9-look3-over-and-under-his-words.jpg`: upright Dot flies in front of his words ("I was aiming for ... light.") for about 1.5 s; sideways, at the left end, the lives badge lies on his words ("Th... woke up. Not me."). Dot hung over the Queen's brow in 5-10 the same day: she knows of no guardian's face or bubble.
+2. `8-look3-past-him-and-it-does-not-count.jpg`: Dot says "Go past him! Then throw!"; one runs past him while he sits on the light, throws away from him, and it is "Mine. Obviously." I did so in both runs, it is the first thing one tries. `lightCat.ts:84` forgets his post while he is `puzzled`, so passing him then is no passing. It costs one or two throws; after two he lets one go.
+3. The buds of round one look like little stools with a flat top, and he falls through them (`lightCatCast.ts:36`, on purpose). From round two on every open mushroom bears him.

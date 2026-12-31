@@ -22,7 +22,7 @@ No page errors.
 
 ## Second look, Wed 12-30: t-eng-w6basket ef12ef96ebfbe8dc60735450ebbe36f86c99aea1
 
-The shipped build, from the map. Upright Normal to the card, as well as I could: 2:08 (13 s of it in her chair on purpose), 0 hits, 30,000 points. Sideways Normal, careless on purpose, then a small script that follows the lit lace clumsily: three hearts gone in round one, one life lost in round two, 5 of 11 the second time; stopped there. Easy sideways: half a minute, one caught, one let fall, the chair. No page error in any of the three. In turns with keys; no thumb, no real phone, no sound. NOT seen: round three sideways, round two on Easy.
+The shipped build, from the map. Upright Normal to the card, as well as I could: 2:08 (13 s of it in her chair on purpose), 0 hits, 30,000 points. Sideways Normal, careless on purpose, then a small script that follows the lit lace clumsily: four hearts gone by the end of round one, one life lost in round two, 5 of 11 the second time; stopped there. Easy sideways: half a minute, one caught, one let fall, the chair. No page error in any of the three. In turns with keys; no thumb, no real phone, no sound. NOT seen: round three sideways, round two on Easy.
 
 **May she go out: yes, once 1 is cured. She is better in every point than this morning.**
 
