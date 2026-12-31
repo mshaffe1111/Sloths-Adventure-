@@ -152,6 +152,7 @@ export const WATCHMAN: GuardianCast = {
   hears(e, host, g) {
     if (e.what === 'got') sound.playRoadStep([0, 4, 7][Math.min(2, g.have - 1)] ?? 0); else if (e.what === 'miss') { sound.playStoneSigh(); host.shake(0.15); } else if (e.what === 'won') sound.playRoadStep(12); else if (e.what === 'moment' && e.name === 'sleeps') sound.playStoneSigh();
   },
+  winds: (g) => { const r = g.round; return r instanceof Looks ? r.phase === 'stirs' : r instanceof Listens ? r.phase === 'rises' : false; },
   knows(g: Guardian, h: GuardHim): GuardDoes {
     const r = g.round, to = (x: number | null): GuardDoes => (x === null || Math.abs(x - h.x) < 8 ? {} : { goes: x > h.x ? 1 : -1 });
     if (g.part === 'walks') return { goes: 1 };

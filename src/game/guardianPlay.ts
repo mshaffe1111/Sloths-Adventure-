@@ -31,10 +31,10 @@ export function guardianToy(id: string, lay: (s: Setting) => DirectLayout, setti
   return { sim, q, glass: (on: boolean) => { (sim.e as unknown as { input: { touchesDown: number } }).input.touchesDown = on ? 1 : 0; } };
 }
 /** plays till it is over, or (`one`) till the round he begins in is won, or `most` s are gone */
-export function guardianPlay(id: string, lay: (s: Setting) => DirectLayout, setting: Setting, h: GuardHand, o: { from?: number; one?: boolean; most?: number; watch?: (sim: RealPlay, q: GuardianPiece, pad: Pad) => void } = {}): GuardRun {
-  const { sim, q, glass } = guardianToy(id, lay, setting), g = q.g, p = sim.p, cast = GUARDIANS[g.row.cast], from = o.from ?? 0;
+export function guardianPlay(id: string, lay: (s: Setting) => DirectLayout, setting: Setting, h: GuardHand, o: { from?: number; one?: boolean; most?: number; watch?: (sim: RealPlay, q: GuardianPiece, pad: Pad) => void; /** (ENG-W5H) not a toy of its own but this one, as it stands: the real level */ on?: ReturnType<typeof guardianToy> } = {}): GuardRun {
+  const { sim, q, glass } = o.on ?? guardianToy(id, lay, setting), g = q.g, p = sim.p, cast = GUARDIANS[g.row.cast], from = o.from ?? 0;
   if (!cast.knows) throw new Error(`the cast '${g.row.cast}' does not say what one does who knows it (GuardianCast.knows)`);
-  if (from) q.resume((sim.e as unknown as { pieceHost: Parameters<GuardianPiece['resume']>[0] }).pieceHost, [from]);
+  if (from && !o.on) q.resume((sim.e as unknown as { pieceHost: Parameters<GuardianPiece['resume']>[0] }).pieceHost, [from]);
   let s = (h.seed ?? 1) * 7919; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; rnd();
   const key = (d: GuardDoes) => `${d.goes ?? 0}${+!!d.off}${+!!d.punch}${+!!d.pull}${+!!d.ducks}${+!!d.holds}`, line: Array<{ at: number; d: GuardDoes }> = [];
   let now: GuardDoes = {}, was = '', hit = -9, pulled = -9, hop = 0, hold = 0, keeps = 0, again = -1; const words: string[] = [];

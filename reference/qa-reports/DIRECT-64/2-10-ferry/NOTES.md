@@ -1,8 +1,21 @@
-# 2-10 THE FERRY, whole, in gray and in paint (DIRECT-64)
+# 2-10 THE FERRY (DIRECT-64)
 
-Written 12:44 PM ET, Tue 12-29. `python3 tools/testlink/build.py --toy w210p` (paint) or `w210` (gray); rounds and Easy in the menu. What the rounds are: THREE-ROUNDS.md (before the strangers played; the changes are below).
-Pictures from the running page: 6-painted-upright.jpg, 7-painted-sideways.jpg. 1-upright.jpg and 2-sideways.jpg are the gray of 10:45 AM.
-Files: `src/game/ferry.ts` (rule), `src/game/pieces/ferryPiece.ts` (carries him), `src/game/pieces/ferryPaint.ts` (draws him), `src/game/direct/ferryHarness.ts` (his words), `src/game/ferry.test.ts` (35), `reference/art/w2-ferry/` (how he was carved, $0).
+Written 5:47 PM ET, Wed 12-30: THE REAL LEVEL. Pictures from the built game: 10-real-upright.jpg (map, his card, four of Dot's lines, the end, the goal card), 11-real-sideways.jpg. 6 and 7 are the toy page of 12-29.
+
+## Played on the built game, from the map, by touches
+| Hand | Upright | Sideways |
+|---|---|---|
+| ordinary, Normal | home, 105 s, 5 hearts, on to the goal card | home, 102 s, 5 hearts |
+| child, Normal | home, 104 s, 5 hearts | home, 129 s, 4 hearts |
+| Easy | sloppy hand: home, 84 s, 5 hearts | child: home, 105 s, 5 hearts |
+| blind thumb, Normal | out of lives in round one | out of lives in round one |
+
+Seconds are the level's own clock. Each hand was played once.
+Every one of Dot's eleven lines was read off the real level's screen on Normal, each by a hand that does what the line is for.
+clipcheck.mjs, the finished save both ways up: PASS.
+drawcheck.mjs on 2-10, both ways up: PASS (3.7 screens of 7.5, 88 pictures of 400, no gradient).
+12-him-three-times.jpg: him enlarged, after the lead's word on the last picture and ART-W6's list (12-30): on his back he has the fight's olive, scales and black line, his far fist is out, the crown sits crooked on his skull; the shut jaw, the breast, the back of the crown and the bend of the tail join. Played again after it: ordinary upright 99 s with five hearts, child sideways 144 s with two, both home.
+His frames looked at three times enlarged: two red petals on his flank, a white smear under the crown and some specks painted out. He wears no collar in any of them, so none falls and none glows.
 
 ## What three testers changed
 | Who | What they met | Now |
@@ -25,14 +38,48 @@ Files: `src/game/ferry.ts` (rule), `src/game/pieces/ferryPiece.ts` (carries him)
 | upright half a screen of flat water | nearer in rounds one and two (660 px of world across); his feet paddle; on the bed a throne, a jetty, a bell, a mailbox, weeds, and an otter that swims by. The hard lines where the painting ended under water are gone |
 | nobody loses a heart | round two bites who still stands in the drawn mouth (34 px from the middle on; 1.9 s of breath before it); round three's second missed wave costs a heart. First miss of a round free. Easy: none |
 
+## What DIRECT-53 met, playing cold (YES, it may go out)
+| Point | Now |
+|---|---|
+| on his tail as Dot asks, and thrown forward | a bite throws everyone on the tail end up to the liana (test: over 100 bites, whole tail, both settings); where nobody came near he only yawns |
+| Dot's hints in the wrong order | "Lure him! Then back to his tail!" first; nobody is sent to the teeth without being told to run |
+| round one, halfway up, four seconds of nothing | Dot: "Higher! Right up to his tail!" |
+| "They go one way" came after the first wave | said as the first passenger is on, and the wave comes a second later |
+| squashed flat in the roll | he goes under and comes up grinning |
+| flat brown bank under the high flight | the view no longer climbs with a flight; my earlier test of this ran no camera and proved nothing, the new one runs the game's own on three phone sizes |
+
 ## Measured
 By touch on the painted page, a scripted thumb 0.3 s late: round three upright 50 s, sideways 55 s, one heart lost in each (it does not go to meet the waves).
 guardplay.mjs (ENG-W6HERD's): blind thumb on Normal, both ways up, 330 s: not home. Child on Easy: upright home in 93 s, sideways 88 s, five hearts, no miss.
 Headless, Normal, whole: ordinary hand 96 to 103 s, no heart; child 100 to 108 s, none or one; careless (0.8 s late, often wrong) 117 to 141 s, one to three misses in round two, none to two hearts. Easy: no heart for any of them.
 Round two alone, child, 16 seeds: middle 28 s, worst 44.
-**What a frame costs** (my own count on the painted page; the limits in brackets): at most 109 pictures (400), 3.5 screens of paint (7.5), 164 fills and strokes (1800). Gradients: 1.74 on the average in the first moment at the bank (2), then none.
+(The numbers from here on are of 12:44 PM, before DIRECT-53's points.) **What a frame costs** (my own count on the painted page; the limits in brackets): at most 109 pictures (400), 3.5 screens of paint (7.5), 164 fills and strokes (1800). Gradients: 1.74 on the average in the first moment at the bank (2), then none.
 
 ## Worst first
 1. No stranger has played this hash; the wider bite of round two is new.
 2. The fish are faint: shapes of the game's own open water.
 3. NOT CHECKED: a real phone, sound by ear, drawcheck itself.
+
+## After the cold read (DIRECT-63) and the lead's decisions, 6:13 PM ET, Wed 12-30
+
+- His wide mouth is a sign: from the moment he sees Pokey near it stands open 2.0 s on Normal, 2.4 s on Easy, always, and then he bites. Half open means nothing yet. Test: over 1000 ways of walking in. Why 2.0 and not 1.6: eight plays each in round two (rule and hands, no page), hearts lost on the average by a hand that goes on 0.35 s after the mouth is wide: child 1.6 at 1.6 s, 0.5 at 2.0 s; slow child 4.4 and 1.25; careless 12.4 and 0.25.
+- Round two: "Lure him! Then back to his tail!" first (after 6 s or the first bite), the vine line after it.
+- Round one: who lets go at the tail waits there for the tip, and it counts; then the tail puts him back to the middle. A thumb held against the tail still wins nothing.
+- Ending (15-ending.jpg): the wave rolls on and is gone, the roll throws Pokey up, he comes down on the belly and stands on it.
+- 14-head-turned-over-tried.jpg: his head turned over too, tried and left: the grin becomes a sulk, the eye lies in the water, the crown has nowhere to sit.
+- Dot's cards (16-dots-cards.jpg, 6:27 PM ET): none lies on his face, wherever it is turned (the first one did, sideways). By touch on the real page each stands 2.1 to 2.6 s; none is wiped. "Stand where nobody else stands!" was seen in an Easy play, its time not measured.
+- After the lead's play (6:47 PM ET; 17-splash-and-foot.jpg): the row of white dots at the wave was the splash's first moment, nine drawn dots side by side; it is the game's own painted splash now. His front foot under the chin has his scales, light from above and claws.
+- guardreal.mjs (ENG-W6LIGHTS, b1335be501) on ee1007ddaf, Normal, both ways up: ordinary 96 and 98 s, lost 158 and 164 s, all to the goal card, every line of Dot's seen (4 of 4, 9 of 9).
+
+## He bows, and DIRECT-65's cold read, 7:45 PM ET, Wed 12-30 (18-round-three.jpg, 19-he-bows.jpg)
+
+- HE BOWS: wave, bow, wave, bow; the way takes 30 s level (was 24). His chin is up 2.6 s before the first bow, 1.6 s (Easy 2.1) before the others. The first costs no heart, whoever slid is caught at his crown, and it is done over once; the second gets one wet. The passengers go to the front and none is lost by it.
+- Round three cannot stick: who moves gets on, slowly even tipped. Who stands still or only holds his thumb gets no dot on Normal; after 6 s the next wave or bow comes: from full hearts a life is gone after 62 to 78 s, wherever he stands. From the second "Oh." on Dot flies to the empty end every time ("To the other end!").
+- His mouth is shut until it means the bite. Dot hovers by his nose as she says "Lure him!". On Easy he bites for who stands still at his tail as well, after 20 s without a lamp.
+- "Higher!" only to him who has run and not far enough. "Oh." never over Pokey's face. No bright flower stands alone over his back in round two.
+- The words: "Get on his back! Mind his mouth!" in the fight, on the board and in the tips; the scene after: he wears his crown.
+- ART-W6's 298bd13793 is in. The old crocodile is out of the game (crocSprite.ts); his frames lie in reference/art/w2-ferry/from, where the makers read them.
+- Hands (rule and hands, no page), hearts lost, eight plays each, Normal: ordinary 0, child 0.1, slow child 0.1, careless 0.1. guardreal, "lost" (to and fro for 30 s in each round): 0 and 1 upright, 2 and 2 sideways.
+- Draw check (8:23 PM ET): ENG-W5H saw 3.25 gradients a frame sideways in round three on 93f573491e. One of them was mine, made anew in every frame (the shade under his belly): made once now. Two runs here and two with the new frame a873cebeaa in it: PASS, 0.00; counted frame by frame while he loses four hearts: none.
+- DIRECT-65's second look (8:38 PM ET): the first bow one meets is the kind one (2.6 s, never a heart), also when who stands still calls it out; "Higher!" only to who has run up past the middle; two passengers never speak on top of each other (20-two-speak.jpg); ART-W6's 41501cdd46, four feet in the air (21-on-his-back-in-the-story.jpg). Who only stands loses a life after 72 to 78 s now.
+- The far bank (8:58 PM ET, ENG-W5H's find): only painted flowers and plants grow on the two banks now (`grows`). Counted frame by frame from the start of round three to the shore: nine colour runs in one frame before, none now; draw check three times PASS, 0.00 (22-far-bank-before-and-now.jpg: above before, below now, right upright).

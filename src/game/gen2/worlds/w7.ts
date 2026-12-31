@@ -191,7 +191,7 @@ export interface W7Extras {
   mood: W7Mood;
   scenery?: Array<{ n: string; x: number; b: number; w: number; flip?: boolean }>;
   decor?: Array<{ n: string; x: number; b: number; w: number; flip?: boolean }>;
-  /** 7-3's ring of ten stone chairs and a plain eleventh, centred at x on the ground b (drawn by w7ChairsArt.ts) */
+  /** 7-3's ring of ten stone chairs and a plain eleventh, centred at x on the ground b (the old roller's; nothing draws it: 7-3 has its own chairs) */
   chairs?: Array<{ x: number; b: number; w: number }>;
 }
 

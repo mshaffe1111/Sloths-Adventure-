@@ -43,8 +43,8 @@ function makeCtx(px: number, rnd = seeded(7)) {
 
 const noEv = { land: () => {} };
 
-/** the worlds whose guardian is fought: every one but the seventh and the eighth, whom nobody strikes (direct/level710.ts, golemFight.test.ts; direct/level810.ts, monarch.test.ts) */
-const FOUGHT = [1, 2, 3, 5, 6, 9, 10]; // (nor the fourth: direct/level410.ts, whosHigher.test.ts)
+/** the worlds whose guardian is fought: every one but the first, the second, the third, the fourth, the fifth, the seventh, the eighth and the ninth, whom nobody strikes (their own tests: level110.test.ts, level210.test.ts, level310.test.ts, level410.test.ts, level510.test.ts, golemFight.test.ts, level810.test.ts, level910.test.ts) */
+const FOUGHT = [6, 10]; // (nor the fourth: direct/level410.ts, whosHigher.test.ts)
 
 test('there is a boss definition for every world where one is fought, each with moves that make sense', () => {
   assert.deepEqual(Object.keys(BOSS_DEFS).map(Number).sort((a, b) => a - b), FOUGHT);
@@ -150,23 +150,23 @@ test('dropping hp across a threshold makes the boss roar and enter the next phas
   assert.equal(b.phase, 3);
 });
 
-test('the croc crashes into the wall at the end of its death roll and is left stunned', () => {
-  const b = makeBoss(2);
-  const def = bossDefFor(2);
+test('the General crashes into the wall at the end of his charge and is left stunned', () => {
+  const b = makeBoss(10);
+  const def = bossDefFor(10);
   const { ctx } = makeCtx(900);
   b.ai!.state = 'idle';
   b.ai!.idle = 0;
   b.ai!.d = {};
   // force the move
   b.ai!.state = 'tell';
-  b.ai!.move = 'deathRoll';
+  b.ai!.move = 'ironCharge';
   b.ai!.t = 0;
   let stunned = false;
   for (let i = 0; i < 60 * 6 && !stunned; i++) {
     stepBoss(b, def, ctx, 1 / 60);
     if ((b.ai!.state as string) === 'stun') stunned = true;
   }
-  assert.ok(stunned, 'the roll ends in a stun');
+  assert.ok(stunned, 'the charge ends in a stun');
   assert.ok(b.x <= ARENA.left + b.width / 2 + 3 || b.x >= ARENA.right - b.width / 2 - 3, 'against a wall');
   assert.ok(b.ai!.hold >= 1.5);
 });
@@ -238,7 +238,6 @@ test('hazards that leave the arena or run out are removed', () => {
 // The secret boss
 // ---------------------------------------------------------------------------
 
-import { THORNBARK_DEF, bossDefForLevel } from './bossDefs.ts';
 import { THORNBARK_LEVEL, SECRET_GATE_LEVEL, maxHearts } from './secret.ts';
 import { generateStage } from './stageGenerator.ts';
 import { validateStage } from './levelCheck.ts';
@@ -246,22 +245,9 @@ import { generateAllLevels } from './worldsData.ts';
 
 const getLevelConfig = (id: string) => generateAllLevels().find((l) => l.id === id)!;
 
-test('Thornbark has his own tougher move set, and the secret level picks him', () => {
-  assert.equal(bossDefForLevel(THORNBARK_LEVEL), THORNBARK_DEF);
-  assert.notEqual(bossDefForLevel(getLevelConfig('7-10')), THORNBARK_DEF);
-  const names = Object.keys(THORNBARK_DEF.moves);
-  assert.ok(names.length >= 6);
-  for (const n of names) assert.ok(THORNBARK_DEF.moves[n].tell >= 0.45, `${n} warns first`);
-  for (const phase of [1, 2, 3]) assert.ok(names.some((n) => (THORNBARK_DEF.moves[n].phase ?? 1) <= phase && THORNBARK_DEF.moves[n].min === undefined));
-  assert.ok((THORNBARK_DEF.hp ?? 0) > bossMaxHp(10));
-});
-
-test('the secret level builds an arena fight with Thornbark and no Daisy', () => {
-  const stage = generateStage(THORNBARK_LEVEL);
-  assert.ok(stage.boss);
-  assert.equal(stage.boss!.maxHp, THORNBARK_DEF.hp);
-  assert.ok(stage.arena);
-  assert.equal(stage.daisyX, undefined);
+test('the secret level is his room on the guardians\' base, on both settings: no boss with hearts, no arena, no Daisy; and his old fight is gone', () => {
+  for (const d of ['normal', 'easy'] as const) { const stage = generateStage(THORNBARK_LEVEL, d); assert.ok(!stage.boss); assert.ok(!stage.arena); assert.equal(stage.daisyX, undefined); assert.equal(stage.guardian?.cast, 'thornbark');  const c = validateStage(stage); assert.ok(c.ok, c.errors.join('; ')); }
+  assert.ok(!Object.values(BOSS_DEFS).some((q) => q.name === 'Thornbark'));
 });
 
 test('stage 7-7 hides a reachable Thorn Gate on both settings, and no other stage does', () => {

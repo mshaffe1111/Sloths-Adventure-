@@ -30,14 +30,14 @@ def shroom(w,h,lit,only=None):
     if only=='cap': im[:]=0
     if only!='stalk': over(im,cp); ink(im,pts,1.7*Z,True)
     im=cv2.resize(np.dstack([im[...,:3]*im[...,3:]/255,im[...,3]]),(W*2//Z,H*2//Z),interpolation=cv2.INTER_AREA); im[...,:3]/=np.maximum(im[...,3:]/255,1e-3)
-    if not lit: l=im[...,:3]; g=l@np.array([.25,.45,.3]); g=np.where(g>120,120+(g-120)*.35,g); im[...,:3]=g[...,None]*np.array([.66,.72,.98])*.8+7
+    if not lit: l=im[...,:3]; g=l@np.array([.25,.45,.3]); g=np.where(g>150,150+(g-150)*.75,g); im[...,:3]=g[...,None]*np.array([.80,.72,1.08])*.86+np.array([12,9,20])
     return Image.fromarray(np.clip(im,0,255).astype(np.uint8))
 def glow(c,x,y,r,rgb,k):
     w,h=c.size; yy,xx=np.mgrid[0:h,0:w]; d=np.clip(1-np.hypot(xx-x,yy-y)/r,0,1)**1.7*k; a=np.asarray(c).astype(np.float32).copy(); a[...,:3]=255-(255-a[...,:3])*(1-d[...,None]*np.array(rgb,np.float32)/255); return Image.fromarray(np.clip(a,0,255).astype(np.uint8))
 def hall(w,h,ground,x0=0,dark=.55,lip=True):
     """w by h units, 2 dots a unit; the floor at `ground`. The lair's own floor line lies on ours, its own mushrooms are asleep (only what he may follow may glow), and under it World 3's rock with its moss"""
     l=load('lairs/prowler-lair.webp').convert('RGB'); F=.815; k=max(w*2/l.width,ground*2/(F*l.height)); l=l.resize((round(l.width*k),round(l.height*k)),1); y0=round(l.height*F)-ground*2; x0=min(round(x0*(l.width-w*2)),l.width-w*2)
-    b=np.asarray(l.crop((x0,y0,x0+w*2,y0+h*2))).astype(np.float32); m=b.max(-1,keepdims=True); sat=(m-b.min(-1,keepdims=True))/np.maximum(m,1); q=np.clip((sat-.18)/.3,0,1)*np.clip((m-60)/60,0,1); g=b.mean(-1,keepdims=True); b=b*(1-q*.8)+(g*.62*np.array([.8,.95,1.25]))*q*.8; b=b*(1-dark)+np.array([24,30,62])*dark
+    b=np.asarray(l.crop((x0,y0,x0+w*2,y0+h*2))).astype(np.float32); m=b.max(-1,keepdims=True); sat=(m-b.min(-1,keepdims=True))/np.maximum(m,1); q=np.clip((sat-.18)/.3,0,1)*np.clip((m-60)/60,0,1); g=b.mean(-1,keepdims=True); b=b*(1-q*.93)+(g*.46*np.array([.82,.95,1.15]))*q*.93; b=b*(1-dark)+np.array([24,30,62])*dark
     r=np.asarray(load('ground/w3.webp').convert('RGB').crop((0,0,2048,2000))).astype(np.float32); H=(h-ground)*2; r=np.tile(r,(1,3,1))[:H,300:300+w*2]; d=np.linspace(.62,.22,H)[:,None,None]; b[ground*2:]=(r*.75+r.mean(-1,keepdims=True)*.25)*d*np.array([.72,.86,1.12]); b[ground*2:ground*2+26]*=np.linspace(.55,1,26)[:,None,None]
     c=Image.fromarray(np.clip(b,0,255).astype(np.uint8)).convert('RGBA')
     if not lip: return c

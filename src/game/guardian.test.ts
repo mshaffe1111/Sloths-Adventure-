@@ -73,7 +73,7 @@ test('nothing begins under the start card, and it does not wait for ever', () =>
 });
 test('Easy: so many misses, or so long without getting on, and the round ends in his favour; Normal never gives', () => {
   const q = pure({}, true); q.run(2); for (let i = 0; i < GUARD.gives.misses; i++) { assert.equal(q.miss(), 'free'); q.run(GUARD.safe); } assert.ok(q.g.count[0].given && q.R[0].gave === 1); assert.ok(q.all.some((e) => e.what === 'given')); q.run(6); assert.equal(q.g.i, 1);
-  const slow = pure({}, true); slow.run(GUARD.gives.secs + 2); assert.ok(slow.g.count[0].given); const gone = pure({}, true); gone.run(GUARD.gives.secs + 30, false, { ...HIM, thumb: false }); assert.ok(!gone.g.count[0].given, 'a phone that lies on the table wins nothing');
+  const slow = pure({}, true); slow.run(GUARD.gives.secs + 2); assert.ok(slow.g.count[0].given); /* (the lead, 12-30: who only watches has no thumb on the glass, and is there all the same. Till then "a phone that lies on the table wins nothing", and 4-10's round two went on for ever) */ const gone = pure({}, true); gone.run(GUARD.gives.secs + 2, false, { ...HIM, thumb: false }); assert.ok(gone.g.count[0].given, 'no thumb on the glass'); const lies = pure(); lies.run(400, false, { ...HIM, thumb: false }); assert.ok(!lies.g.count[0].given && lies.g.i === 0, 'on Normal the round waits');
   const n = pure(); n.run(2); for (let i = 0; i < 9; i++) { n.miss(); n.run(GUARD.safe); } assert.ok(!n.g.count[0].given); const no = pure({ gives: false }, true); no.run(2); for (let i = 0; i < 9; i++) { no.miss(); no.run(GUARD.safe); } assert.ok(!no.g.count[0].given);
   // (and in the engine: who never understands it, and only ever runs to and fro, is home on Easy)
   const T = guardianToy(GUARDIAN_TOY, guardianLayout, 'easy'); let i = 0; for (; i < 30 * 150 && T.q.g.part !== 'over'; i++) { T.glass(true); T.sim.frame(Math.floor(i / 16) % 2 ? { right: true } : { left: true }); } assert.equal(T.q.g.part, 'over', JSON.stringify(T.q.g.count)); assert.ok(T.q.g.count.some((c) => c.given));
@@ -105,6 +105,8 @@ test('the windows beside his hearts, and the card', () => {
 test('his words are never over his face: over his head, or beside it on the side where Pokey is not', () => {
   const c = new Proxy({ canvas: { clientWidth: 844 }, measureText: (s: string) => ({ width: s.length * 11 }) } as Record<string, unknown>, { get: (o, k) => o[k as string] ?? (() => {}), set: () => true }) as unknown as CanvasRenderingContext2D, head = { x0: 334, x1: 466, y: 200 }, v = (w: number, h: number) => ({ x: 0, y: 0, w, h, zoom: 1 });
   for (const him of [100, 700]) { const b = bubble(c, 'I saw that. Stand still when I look.', { x: 400, y: 90, head }, v(844, 390), 1, him)!; assert.ok(b.x1 < head.x0 || b.x0 > head.x1); assert.equal(b.x0 > head.x1, him < 400); assert.ok(b.x0 >= 0 && b.x1 <= 844); }
+  // (sideways, at the left end: never under the lives' badge, nor at the right under the menu; from low down it may go to the edge. "Th... woke up. Not me.", DIRECT-63, 12-30)
+  for (const y of [70, 120, 160]) for (const x of [20, 125, 780, 830]) { const b = bubble(c, 'That one woke up. Not me.', { x, y, head: { x0: x - 50, x1: x + 50, y: y + 60 } }, v(844, 390), 1, 400)!; assert.ok(b.x0 >= 116 || b.y0 >= 96, `${x} ${y}: ${b.x0} ${b.y0}`); assert.ok(b.x1 <= 844 && b.y0 >= 56); }
   const up = bubble(c, 'I saw that. Stand still when I look.', { x: 400, y: 400, head: { ...head, y: 480 } }, v(844, 1800), 1, 100)!; assert.ok(up.y1 < 400);
 });
 test('a row\'s faults are found, each of them; the two of the toy have none', () => {
@@ -129,7 +131,7 @@ test('a sloppy thumb: a short touch that came to nothing is a tap; one that rest
 });
 test('MY HOOKS IN SHARED FILES, each alive: the level carries the row, the piece is started, the toys have their addresses, the plain windows are drawn', async () => {
   const T = guardianToy(GUARDIAN_TOY, guardianLayout, 'normal'); assert.equal((T.sim.stage as { guardian?: GuardianRow }).guardian?.cast, 'watchman'); assert.ok(T.q);
-  const { toyNumbers } = await import('./threadFixtureStage.ts'); for (const k of [GUARDIAN_TOY, GUARDIAN_WAY]) assert.ok(toyNumbers().includes(k), k);
+  const { toyNumbers } = await import('./threadFixtureStage.ts'); for (const k of [GUARDIAN_TOY, GUARDIAN_WAY, '8-76']) assert.ok(toyNumbers().includes(k), k);
   registerHooks({ load: (url, ctx, next) => (url.endsWith('.css') ? { format: 'module', source: '', shortCircuit: true } : next(url, ctx)) });
   const { PageWindows } = await import('../components/PageWindows.tsx'), { renderToStaticMarkup } = await import('react-dom/server'), { createElement } = await import('react'), count = { rounds: 3, round: 1, need: 3, read: 1, glows: 1 };
   const plain = renderToStaticMarkup(createElement(PageWindows, { count: { ...count, plain: true, needs: [5, 4, 3] } })), hers = renderToStaticMarkup(createElement(PageWindows, { count })), n = (h: string, w: RegExp) => (h.match(w) ?? []).length;
@@ -140,17 +142,24 @@ test('the end card stands in the upper third and never over whoever\'s head is u
     const head = { x0: x * w - 55, x1: x * w + 55, y0: y }, c = endCardAt(w, h, head); assert.ok(c.top < h / 3 && c.top >= 0); assert.ok(w - c.left - c.right >= 250, `room for the words: ${w} ${x} ${y} ${JSON.stringify(c)}`);
     if (w > h && y < 114) assert.ok(c.left >= head.x1 || w - c.right <= head.x0, `${w} ${x} ${y} ${JSON.stringify(c)}`);
   }
+  for (const x0 of [150, 480, 640]) { const c = endCardAt(844, 390, { x0, x1: x0 + 110, y0: 90 }); assert.ok(c.top >= 42, `over the hearts: ${c.top}`); assert.ok(c.left >= 100, 'over the lives'); }
   assert.equal(endCardAt(844, 390, null).align, 'center');
 });
-test('the help line comes again while he still does not do it, for a row that asks: after three more misses or 20 s, three times at the most a round; and for no other row (the lead for S-1, 12-29)', () => {
-  const said = (q: ReturnType<typeof pure>) => q.all.filter((e) => e.what === 'word' && e.word.when === 'help').length, misses = (q: ReturnType<typeof pure>, n: number) => { for (let i = 0; i < n; i++) { q.miss(); q.run(GUARD.safe); } q.run(6); };
-  const q = pure({ helpAgain: true }); q.run(2); misses(q, 3); assert.equal(said(q), 1); misses(q, 2); assert.equal(said(q), 1); misses(q, 1); assert.equal(said(q), 2); for (let i = 0; i < 4; i++) misses(q, 3); q.run(60); assert.equal(said(q), GUARD.help.again.times);
-  // (his last heart, too: three in all)
-  q.g.life(); q.run(30); assert.equal(said(q), 3);
-  // (nothing done at all but standing there, a thumb down: by the clock. And who gets one in between has done it)
-  const c = pure({ helpAgain: true }); c.run(1 + GUARD.help.secs + 3); assert.equal(said(c), 1); c.run(GUARD.help.again.secs); assert.equal(said(c), 2); const d = pure({ helpAgain: true }); d.run(1 + GUARD.help.secs + 1); d.run(14); d.got(); d.run(14); assert.equal(said(d), 1);
-  // (a new round has its own three)
-  const o = pure(); o.run(2); for (let i = 0; i < 4; i++) misses(o, 3); o.run(60); assert.equal(said(o), 1);
+test('THE HELP LINE COMES AGAIN in every row, on both settings, as long as he gets nothing: after three more misses or 17 s, a thumb on the glass or none, without end; by turns where the round has two; and it stops the moment he does it (the lead, 12-30: before, three times at the most and only for a row that asked, and nothing at all for who had no thumb there)', () => {
+  type Q = ReturnType<typeof pure>; const all = (q: Q) => q.all.flatMap((e) => (e.what === 'word' && e.word.when === 'help' ? [e.word.text] : [])), said = (q: Q) => all(q).length, misses = (q: Q, n: number) => { for (let i = 0; i < n; i++) { q.miss(); q.run(GUARD.safe); } }, OFF = { ...HIM, thumb: false };
+  // (by misses)
+  const q = pure(); q.run(2); misses(q, 3); q.run(6); assert.equal(said(q), 1); misses(q, 2); assert.equal(said(q), 1); misses(q, 1); q.run(6); assert.equal(said(q), 2);
+  // (by the clock, and never 20 s without it: for four minutes, with a thumb and without)
+  for (const him of [HIM, OFF]) { const c = pure(); let last = 0, gap = 0, t = 0; for (; t < 240; t += 0.1) { const n = said(c); c.run(0.1, false, him); if (said(c) > n) { gap = Math.max(gap, t - last); last = t; } } gap = Math.max(gap, t - last); assert.ok(gap < 20, `${gap.toFixed(1)} s without it, thumb ${him.thumb}`); assert.ok(said(c) >= 12, `${said(c)}`); }
+  // (Easy too, till it is given)
+  const e = pure({}, true); e.run(GUARD.gives.secs - 1, false, OFF); assert.equal(said(e), 3);
+  // (who gets one in between has done it: from then the clock begins anew, and a line on its way is not said)
+  const d = pure(); d.run(1 + GUARD.help.secs - 3); d.got(); d.run(GUARD.help.secs - 1); assert.equal(said(d), 0); d.run(3); assert.equal(said(d), 1);
+  const up = pure(); up.run(1 + GUARD.help.secs + 1); assert.equal(up.g.word?.word.when, 'help'); up.got(); up.run(GUARD.reads.least); assert.notEqual(up.g.word?.word.when, 'help', 'she stops as he does it');
+  // (two lines of one round: by turns)
+  const two = pure({ words: [...pure().g.row.words, { when: 'help', round: 0, who: 'Dot', text: 'Or like this!' }] }); two.run(80); const L = all(two); assert.ok(L.length >= 4 && L.every((x, i) => i < 2 || x === L[i - 2]) && L[0] !== L[1], L.join(' | '));
+  // (a lost life, who had missed so often: said again at once, and then by the clock)
+  const l = pure(); l.run(2); misses(l, 3); l.run(6); assert.equal(said(l), 1); l.g.life(); l.run(4); assert.equal(said(l), 2); l.run(GUARD.help.again.secs + 1); assert.equal(said(l), 3);
 });
 test('ONE CARD FOR ALL GUARDIANS IN THE GAME: who has a line of his own has it over the last picture for GUARD.card, clear of his head, nobody says a word, he is held; and only then is the level won. Who has none is won at once and shows nothing, nor does any other piece (the lead, 12-29)', async () => {
   const run = (won?: string) => {

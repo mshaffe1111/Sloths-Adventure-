@@ -1,3 +1,4 @@
+import { farView } from './farView.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
 import { drawSanctuaryDoor } from './sanctuaryDoor.ts';
 import type { PlayerState, Enemy, BossEntity, Collectible } from './types.ts';
@@ -526,15 +527,6 @@ export function drawBossEntity(
   const untint = () => ctx.restore();
 
   switch (worldId) {
-    case 1: {
-      // Venom Fang: emerald boa monarch
-      ctx.save();
-      ctx.translate(0, 2);
-      ctx.scale(1.35, 1.35);
-      drawTreeSnake(ctx, { ...fake, rigScale: 2.025, headDeco: crownOf(1, -14, 0.9) }, time);
-      ctx.restore();
-      break;
-    }
     case 2: {
       // Crocus Rex: river crocodile king
       ctx.save();
@@ -610,39 +602,12 @@ export function drawBossEntity(
       ctx.restore();
       break;
     }
-    case 3: {
-      // Shadow Prowler: night jaguar
-      tint('brightness(0.5) saturate(1.3) hue-rotate(250deg)');
-      ctx.save();
-      ctx.scale(1.35, 1.35);
-      ctx.translate(-4, 2);
-      drawOcelot(ctx, { ...fake, rigScale: 2.025 }, time);
-      ctx.restore();
-      untint();
-      // glowing eyes overlay
-      ctx.fillStyle = 'rgba(255, 90, 255, 0.9)';
-      ctx.beginPath();
-      ctx.arc(14, -36, 2.6, 0, Math.PI * 2);
-      ctx.arc(34, -36, 2.4, 0, Math.PI * 2);
-      ctx.fill();
-      break;
-    }
     case 4: {
       // Sky Sovereign: harpy eagle matriarch
       ctx.save();
       ctx.scale(1.4, 1.4);
       ctx.translate(-2, 8);
       drawHarpyEagle(ctx, { ...fake, rigScale: 2.1, swoopPhase: angry ? 'swoop' : 'patrol', headDeco: crownOf(10, -46, 0.9) }, time);
-      ctx.restore();
-      break;
-    }
-    case 5: {
-      // Tarantula Queen
-      ctx.save();
-      ctx.scale(2.0, 2.0);
-      ctx.translate(0, -2);
-      drawHazardEntity(ctx, { ...fake, rigScale: 3, type: 'spider', noThread: true } as Enemy, time);
-      drawCrown(ctx, 0, -22, 0.8);
       ctx.restore();
       break;
     }
@@ -727,47 +692,6 @@ export function drawBossEntity(
       softBlob(ctx, 30, -4 + breath + (angry ? -8 : 0), 14, 15, -0.1, ST);
       ctx.fillStyle = '#e8a31a';
       ctx.fillRect(22, -12 + breath + (angry ? -8 : 0), 16, 4);
-      break;
-    }
-    case 9: {
-      // Magma Drake: fiery wyrm with horns and little wings
-      const hornsDeco = (c: CanvasRenderingContext2D) => {
-        c.save();
-        c.filter = 'none';
-        c.fillStyle = '#ffe9b0';
-        [[-2, -11, -8, -25], [8, -12, 12, -26]].forEach(([x1, y1, x2, y2]) => {
-          c.beginPath();
-          c.moveTo(x1 - 3, y1);
-          c.quadraticCurveTo(x1, y1 - 6, x2, y2);
-          c.quadraticCurveTo(x1 + 4, y1 - 4, x1 + 3, y1);
-          c.fill();
-        });
-        c.restore();
-      };
-      tint('hue-rotate(-105deg) saturate(1.3) brightness(1.05)');
-      ctx.save();
-      ctx.translate(0, 2);
-      ctx.scale(1.35, 1.35);
-      drawTreeSnake(ctx, { ...fake, rigScale: 2.025, headDeco: hornsDeco }, time);
-      ctx.restore();
-      untint();
-      // wings
-      const wf = Math.sin(time * 6) * 6;
-      ctx.fillStyle = '#b8381a';
-      ctx.beginPath();
-      ctx.moveTo(6, -22);
-      ctx.quadraticCurveTo(-18, -44 - wf, -26, -20);
-      ctx.quadraticCurveTo(-10, -26, -2, -14);
-      ctx.fill();
-      if (angry) {
-        const f = ctx.createRadialGradient(54, -28, 2, 54, -28, 22);
-        f.addColorStop(0, 'rgba(255, 240, 150, 0.95)');
-        f.addColorStop(1, 'rgba(255, 90, 20, 0)');
-        ctx.fillStyle = f;
-        ctx.beginPath();
-        ctx.arc(54, -28, 22, 0, Math.PI * 2);
-        ctx.fill();
-      }
       break;
     }
     default: {
@@ -1088,7 +1012,7 @@ export function drawCollectible(
     case 'flower':
     case 'fruit': {
       // a glowing bloom; the species rotates through the collection so no two pickups in a row look alike
-      fillGlow(ctx, 'bloom', 0, 0, 2, 24, [[0, 'rgba(255, 236, 170, 0.6)'], [1, 'rgba(255, 236, 170, 0)']]);
+      if (!farView.on) fillGlow(ctx, 'bloom', 0, 0, 2, 24, [[0, 'rgba(255, 236, 170, 0.6)'], [1, 'rgba(255, 236, 170, 0)']]);
       // the painted flower when it is on and loaded (the vector bloom below is the fallback and the classic look)
       // World 1's harvests gather Meeca's petals (stagePlan.ts)
       // (a stage's own petal where its plan row has one, StageSpec.looks: 1-5's folded petals)

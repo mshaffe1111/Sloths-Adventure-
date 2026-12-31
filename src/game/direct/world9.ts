@@ -12,17 +12,17 @@ import { LEVEL_92 } from './level92.ts'; // (ENG-W5G)
 import { LEVEL_93_REAL } from './level93.ts'; // (ENG-W9FIRE)
 import { LEVEL_94_REAL } from './level94.ts'; // (ENG-W9FIRE)
 
-// (9-5's import)
+import { LEVEL_95_REAL } from './level95.ts'; // (ENG-W5H)
 
-// (9-6's import)
+import { LEVEL_96 } from './level96.ts'; // (ENG-W9HEAT)
 
-// (9-7's import)
+import { LEVEL_97 } from './level97.ts'; // (ENG-STEPFOOT)
 
 import { LEVEL_98 } from './level98.ts';
 
-// (9-9's import)
+import { LEVEL_99 } from './level99Paint.ts'; // (ENG-W6MUD)
 
-// (9-10's import)
+import { LEVEL_910 } from './level910.ts'; // (ENG-W5F)
 
 export const WORLD_9: readonly DirectLevel[] = [
   LEVEL_91,
@@ -34,16 +34,16 @@ export const WORLD_9: readonly DirectLevel[] = [
 
   LEVEL_94_REAL,
 
-  // (9-5: LEVEL_95, here)
+  LEVEL_95_REAL,
 
-  // (9-6: LEVEL_96, here)
+  LEVEL_96,
 
-  // (9-7: LEVEL_97, here)
+  LEVEL_97,
 
   LEVEL_98,
 
-  // (9-9: LEVEL_99, here)
+  LEVEL_99,
 
-  // (9-10: LEVEL_910, here)
+  LEVEL_910,
 
 ];

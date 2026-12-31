@@ -9,7 +9,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { Inventory, LEVEL_LAYERS, loadInventory, type ArtRow, type InventoryFile } from './inventory.ts';
+import { Inventory, LEVEL_LAYERS, type ArtRow, type InventoryFile } from './inventory.ts';
+import { loadInventory } from './catalogFiles.ts';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const NAMES = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'w9', 'w10', 'cast'];

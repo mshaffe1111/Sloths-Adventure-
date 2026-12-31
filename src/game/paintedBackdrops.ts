@@ -65,7 +65,7 @@ const PARTS: Part[] = ['far', 'mid', 'near', 'sky', 'midup'];
 export const TREES_OF: Partial<Record<string, string>> = { w5high1: 'w5twi1', w5high2: 'w5night', w5tea: 'w5dusk2', w8first: 'w8night', w8deep: 'w6night', w8rise: 'w8night' };
 
 /** (ENG-W6LEAF) a set with one strip of its own and the rest of another's: World 9's dawn, ash and night for the levels laid new. Their middle strip's rock and trees are whole to their tops: in w9dawn's, w9ash's and w9night's they fade out (those stay, shipped levels show them). tools/art/w9/wholetops.py */
-export const REST_OF: Partial<Record<string, string>> = { w9rose: 'w9dawn', w9ash2: 'w9ash', w9night2: 'w9night' };
+export const REST_OF: Partial<Record<string, string>> = { w9rose: 'w9dawn', w9field: 'w9ash', w9dusk: 'w9ash', w9ash2: 'w9ash', w9night2: 'w9night' };
 
 /** one place, later (hourRow.ts): the trees and near bank of `trees`, under the far strip and sky of `sky` */
 export const lateStem = (trees: string, sky: string): string => `${trees}>${sky}`;
@@ -106,7 +106,8 @@ function worldOf(stem: string): number {
  */
 export function setBackdropStage(stageId: string | null): void {
   stage = stageId;
-  const world = Number(/^(\d+)-/.exec(stageId ?? '')?.[1] ?? 0);
+  // (a secret stage has no world in its number: the world of its own sky, S-1)
+  const world = Number(/^(\d+)-/.exec(stageId ?? '')?.[1] ?? 0) || worldOf((stageId && openingStem(stageId)) || '');
   if (!world) return;
   const stem = backdropStem(world, stageId);
   onlyStage(stem);

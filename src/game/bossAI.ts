@@ -299,15 +299,9 @@ export interface BossDef {
   /** this boss has its own lair look (see lairArt.ts) */
   lair?: LairKind;
   /** the entrance's eye glow and the colour of its dark (the Drake's are orange and near-black red) */
-  /**
-   * `tea`: the long entrance is the boss's tea (the Tarantula Queen): she is lit early at her lair's painted tea table, pours, rises,
-   * roars, and skitters back to where the fight starts
-   */
-  entrance?: { eye: [number, number, number]; dark: [number, number, number]; tea?: boolean };
+  entrance?: { eye: [number, number, number]; dark: [number, number, number] };
   /** a change in the lair when the boss enters a new phase (rising lava, a flood, ...) */
   onPhase?: (phase: number, b: BossEntity, c: BossCtx) => void;
-  /** drawn as a fighter (the evil sloth) instead of one of the animal rigs */
-  puppet?: 'thornbark';
   /** the weak point worked out from the pose (a head that travels far from the body), instead of the fixed boxes above */
   weakAt?: (b: BossEntity, floor: number) => { x: number; y: number; w: number; h: number } | null;
   /** how far into a wind-up the body starts to hurt (default 0.3 s): a hero beside it when it begins has this long to step clear */

@@ -234,6 +234,8 @@ export interface PlayerState {
 }
 
 export interface Enemy {
+  /** not there on Easy: its section says so (gen2 Socket.easy `out`; easyMode.ts takes it out) */
+  outOnEasy?: true;
   id: number;
   type: EnemyType;
   x: number;

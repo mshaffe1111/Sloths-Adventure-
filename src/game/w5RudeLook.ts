@@ -265,10 +265,11 @@ function sleeper(ctx: CanvasRenderingContext2D, u: number): boolean {
   SOLDIER_CLIPS.ready();
   const ok = SOLDIER_CLIPS.draw(ctx, SLEEP_FRAME, SLEEP_K);
   ctx.restore();
-  // (the chair's front again, over his lap: he sits IN it)
+  // (the chair's front again, over his lap: he sits IN it. His coat goes down round into the seat and behind the near arm: cut straight across it showed as a ruled line, in the book's big picture most of all; 12-30)
   ctx.save();
   ctx.beginPath();
-  ctx.rect(-60, -43, 120, 60);
+  ctx.moveTo(-60, -43); ctx.lineTo(-20, -43); ctx.quadraticCurveTo(-13, -33, 3.5, -34); ctx.lineTo(3.5, -42); ctx.quadraticCurveTo(8, -48, 20, -49); ctx.lineTo(60, -52); ctx.lineTo(60, 17); ctx.lineTo(-60, 17);
+  ctx.closePath();
   ctx.clip();
   drawW5(ctx, 'armchairLilac', 0, 2, 96);
   ctx.restore();

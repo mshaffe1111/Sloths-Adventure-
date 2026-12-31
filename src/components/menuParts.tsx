@@ -188,7 +188,7 @@ export const HapticsToggle: React.FC = () => {
           {on ? 'On' : 'Off'}
         </button>
       </div>
-      <small className="pm-polish-note">{canBuzz() ? 'A buzz when Pokey is hurt, lands hard, a boss slams, at a flag and at the shrine.' : 'This browser cannot buzz the phone (iPhones never do).'}</small>
+      <small className="pm-polish-note">{canBuzz() ? 'A buzz when Pokey is hurt, lands hard, a guardian slams, at a flag and at the shrine.' : 'This browser cannot buzz the phone (iPhones never do).'}</small>
     </div>
   );
 };

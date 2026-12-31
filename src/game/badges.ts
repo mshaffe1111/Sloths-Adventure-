@@ -12,7 +12,7 @@
  * (stars, cleared stages, finds) are re-derived from the records each time, and a medal once earned stays earned.
  */
 import { FINDS, allFound } from './finds.ts';
-import { cardMet, ROAD_IDS, roadCardsIn } from './journalMet.ts';
+import { GONE, cardMet, ROAD_IDS, roadCardsIn } from './journalMet.ts';
 
 export type Tier = 'bronze' | 'silver' | 'gold' | 'platinum';
 export const TIERS: Tier[] = ['platinum', 'gold', 'silver', 'bronze'];
@@ -23,8 +23,8 @@ export const TIER_NAME: Record<Tier, string> = { bronze: 'Bronze', silver: 'Silv
 /** the predators a player can meet, in journal order (the poison frog's card retired with the last stage that laid one, World 7's old rolled ones: the lead, 12-24; journalMet.test.ts) */
 export const PREDATORS = ['snake', 'tayra', 'ocelot', 'jaguar', 'boa', 'eagle', 'spider', 'caiman', 'turtle', 'harpy'] as const;
 export type PredatorId = (typeof PREDATORS)[number];
-/** the journal's creature cards the Naturalist medal counts: the ten predators and the seven met on the road (journalMet.ts) */
-export const JOURNAL_CARDS: readonly string[] = [...PREDATORS, ...ROAD_IDS];
+/** the journal's creature cards the Naturalist medal counts: the predators there still are and everybody met on the road (journalMet.ts) */
+export const JOURNAL_CARDS: readonly string[] = [...PREDATORS.filter((id) => !GONE.includes(id)), ...ROAD_IDS];
 
 /** the ten worlds' names, as worldsData.ts has them (kept here so this file stays light; badges.test.ts checks they match) */
 export const WORLD_NAMES = [
@@ -359,10 +359,10 @@ export const BADGES: BadgeDef[] = [
     ['silver', 18000, 'Play for 5 hours'],
     ['gold', 72000, 'Play for 20 hours'],
   ], (c) => c.store.counters.playSec, { unit: 'h' }),
-  ...tiered('guardians', 'Guardian Breaker', 'crown', 'crown', [
-    ['bronze', 1, 'Beat a world guardian'],
-    ['silver', 5, 'Beat 5 world guardians'],
-    ['gold', 10, 'Beat all 10 world guardians'],
+  ...tiered('guardians', 'Guardian Friend', 'crown', 'crown', [
+    ['bronze', 1, 'Get past a world\'s guardian'],
+    ['silver', 5, 'Get past 5 guardians'],
+    ['gold', 10, 'Get past all 10 guardians'],
   ], (c) => guardiansBeaten(c.levels)),
   ...tiered('finds', 'Keepsake Hunter', 'locket', 'key', [
     ['bronze', 3, "Find 3 of Meeca's notes, albums and keepsakes"],
@@ -427,11 +427,11 @@ export const BADGES: BadgeDef[] = [
     (c) => JOURNAL_CARDS.every((id) => cardMet(id, c.store.seen, c.levels)),
     { progress: (c) => count(JOURNAL_CARDS.filter((id) => cardMet(id, c.store.seen, c.levels)).length, JOURNAL_CARDS.length) }),
   one('thorn_finder', 'Thorn Finder', 'silver', 'key', 'key', 'Find the secret gate', (c) => c.gateFound),
-  one('not_one_scratch', 'Not One Scratch', 'silver', 'bird', 'hummingbird', "Fly Dot through the General's netting (4-D) without a single scratch",
+  one('not_one_scratch', 'Not One Scratch', 'silver', 'bird', 'hummingbird', "Fly Dot through the General's netting without a single scratch",
     (c) => won(c) && c.stage!.id === '4-D' && c.stage!.scratches === 0),
   // (the stage was rebuilt as five puzzle rooms, 2026-10-28: nobody catches her until the end, so the medal is for working them out
   // alone; its id stays, so a medal already won stays won)
-  one('unseen_carver', 'Her Own Way', 'silver', 'carving', 'stealth', "Carve all five of Meeca's warnings (5-M) without asking Flicker for a hint",
+  one('unseen_carver', 'Her Own Way', 'silver', 'carving', 'stealth', "Carve all five of Meeca's warnings without asking Flicker for a hint",
     (c) => won(c) && c.stage!.id === '5-M' && c.stage!.hints === 0),
   one('quiet_wings', 'Quiet Wings', 'silver', 'moon', 'hummingbird', "Clear all ten stages of a world with Dot's help set to Quiet",
     (c) => quietWorld(c.store), { progress: (c) => count(quietBest(c.store), 10) }),
@@ -439,12 +439,12 @@ export const BADGES: BadgeDef[] = [
     (c) => bossDone(c.levels, 10) || c.store.counters.finished > 0),
 
   // ── gold: the big ones ──
-  one('untouched_guardian', 'Untouched Guardian', 'gold', 'shield', 'boss', 'Beat a world guardian without taking a hit',
+  one('untouched_guardian', 'Untouched Guardian', 'gold', 'shield', 'boss', 'Get past a world\'s guardian without losing a heart',
     (c) => won(c) && isGuardianStage(c.stage!.id) && noHit(c.stage!)),
   one('thorn_heart', 'Heart of Thorns', 'gold', 'thornheart', 'thornHeart', 'Free Thornbark and earn the Thorn Heart', (c) => c.thornHeart),
-  // World 5: "Nobody has ever not eaten the cake." Beat the Tarantula Queen with no cake sniffed and no cup drunk in the whole world: a stage he slipped on is
+  // World 5: "Nobody has ever not eaten the cake." Win the Tarantula Queen over (5-10) with no cake sniffed and no cup drunk on the way in the whole world (the cup she pours him at the end is hers to give, and does not count): a stage he slipped on is
   // made good by clearing it again without (w5Kit.ts recordCake, forgetCakes)
-  one('not_one_crumb', 'Not One Crumb', 'gold', 'cake', 'shield', 'Beat the Tarantula Queen with no cake sniffed and no cup of tea drunk in all of World 5',
+  one('not_one_crumb', 'Not One Crumb', 'gold', 'cake', 'shield', 'Come to the Tarantula Queen\'s table with no cake sniffed and no cup of tea drunk in all of World 5, and win her over',
     (c) => won(c) && c.stage!.id === '5-10' && c.cakeFree === true, { redo: (c) => c.cakeStages ?? [] }),
   one('jungle_hero', 'Jungle Hero', 'gold', 'trophy', 'trophy', 'Defeat General Iron-Claw and finish the game on Normal', finishedNormal),
 

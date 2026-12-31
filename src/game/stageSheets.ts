@@ -29,10 +29,8 @@
  *                  stage that lays a water wheel (and the wheel's dev fixture)
  *   w6-wheels      World 6's painted sluice wheels (w6WheelArt.ts), for a gen2 stage whose required room has a lever with its own `looks`
  *   sentry         World 7's Stone Sentry (sentrySprite.ts), for 7-5 Stone Sentries
- *   chairs         7-3 Ten Chairs' ring of stone chairs (w7ChairsArt.ts)
- *   crumble        World 7's painted crumbling tiles (crumbleArt.ts), bank-face dressing (w7FaceArt.ts), temple walls and lianas (w7TempleArt.ts) and puzzle pieces
- *                  (w7PuzzleArt.ts), every World 7 stage but the
- *                  guardian's lair
+ *   crumble        World 7's bank-face dressing (w7FaceArt.ts) and temple walls (w7TempleArt.ts), every World 7 stage but the guardian's lair. (Its crumbling tile's
+ *                  sheet is asked for by who lays one: stageManifest.ts 'crumble-tile')
  *   swim           the calm water Pokey swims in and his swim sheets (calmWaterArt.ts, heroSwim.ts), for a stage with calm water
  *   anim:<name>    a clip sheet on its own (Meeca's stage: Pell and the soldiers)
  *   props2         World 1's second sheet (bushes, trunk hollows: protoArt.ts PROTO2_URL), for the stages that have them (STAGE_DRAWS)
@@ -61,7 +59,7 @@
  * stage on rolls 1-3 and fails when a sheet it draws is not in its list.) The engine still asks for the built stage's own creatures
  * as it starts (sheetWarm.ts warmStageSheets), for a roll that holds something these lists did not foresee.
  */
-import { hasSkin } from './sheetSkin.ts';
+import { darkSkin } from './sheetSkin.ts';
 import { DRESS_NEW_URLS } from './dressNewData.ts';
 import { HAND_STAGES } from './protoStage.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
@@ -75,10 +73,8 @@ import { CHASE_FIXTURE_ID } from './chaseFixtureStage.ts';
 import { WHEEL_FIXTURE_IDS } from './wheelFixtureStage.ts';
 import { gen2Creatures, gen2Rafts, gen2Water, GEN2_STAGES, isGen2Stage, laysRafts } from './gen2/game.ts';
 import { listedStage } from './gen2/listed.ts';
-import { W6_ROOM_STAGES } from './gen2/worlds/w6.ts';
-import { W6_SWIM_STAGES } from './gen2/worlds/w6Rooms.ts';
-import { W8_ROOM_STAGES } from './gen2/worlds/w8Rooms.ts';
 import { specFor } from './mixer/stages.ts';
+import { leansOnFirst } from './firstKit.ts';
 import type { LevelConfig } from './types.ts';
 import type { Difficulty } from './difficulty.ts';
 import type { WorldKit } from './gen2/types.ts';
@@ -171,10 +167,6 @@ export function genFoes(world: number): string[] {
 /** the minions a world's boss calls into its lair mid-fight (bossDefs.ts spawnMinion / dropMinion) */
 export const BOSS_MINIONS: Record<number, readonly string[]> = { 1: ['goldsnake'], 5: ['spider'], 6: ['tayra'], 10: ['ocelot'] };
 
-/** the gen2 stages that hold puzzle rooms (6-3, 6-6 and 6-7's rooms; 8-1,
- *  8-2 and 8-5's) */
-const GEN2_ROOMS: ReadonlySet<string> = new Set<string>([...W6_ROOM_STAGES, ...W8_ROOM_STAGES]);
-
 /** World 4's stages with waterfalls (w4Play.ts: the painted waterfall set, w4FallsArt.ts) */
 export const W4_FALL_STAGES: ReadonlySet<string> = new Set(['4-8', '4-9']);
 /** World 3's stages that draw from its caps sheet (w3CapsArt.ts: a glowing cap over a 'fungus_shelf' piece, the snapped trunk top where a
@@ -221,7 +213,7 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   const out: string[] = [];
   // (as engine.ts decides paintKit: a hand-built stage always, any other with a kit of its own when painting is on, never a boss lair)
   if (built || (hasKit && sw.paint && cfg.objectiveType !== 'boss_lair')) {
-    out.push('kit:1');
+    if (leansOnFirst(w)) out.push('kit:1'); // (else only a level that holds one of its few pictures: stageManifest.ts 'first-kit', ENG-W6LEAF)
     if (w !== 1 && hasKit) out.push(`kit:${w}`);
     // (and the sheets its painted rocks are cut from beyond the kit: World 2's river stones, rockLooks.ts)
     if (rockSheetUrls(w).length) out.push(`rocks:${w}`);
@@ -230,14 +222,10 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   // (Worlds 1, 2 and 5 on their built stages, and Worlds 8-10 on every stage: the dressing sets' sheet, artDress.ts dressSets)
   if (((built && !direct && (w === 1 || w === 2 || w === 5)) || (w >= 8 && !direct)) && cfg.objectiveType !== 'boss_lair') out.push('dress');
   // (Worlds 8-10: the pieces set into their banks' faces, w810FaceArt.ts)
-  if (w >= 8 && cfg.objectiveType !== 'boss_lair' && !hasSkin(cfg.id)) out.push('faces810');
-  // (World 8's fungus steps and knot perches: 8-2's and 8-5's steps, 8-3's perches)
-  if (w === 8 && isGen2Stage(cfg) && ['8-2', '8-3', '8-5'].includes(cfg.id)) out.push('w8-fungus');
+  if (w >= 8 && cfg.objectiveType !== 'boss_lair' && !darkSkin(cfg.id)) out.push('faces810');
   // (World 3's built stages that draw them: its glowing caps over the shelf hops and the climb-down trunk tops of a down tower,
   //  w3CapsArt.ts; W3_CAP_STAGES)
   if (built && W3_CAP_STAGES.has(cfg.id)) out.push('w3-caps');
-  // (World 8's generated stages: their set dressing, w8DecorArt.ts)
-  if (w === 8 && isGen2Stage(cfg)) out.push('w8-decor');
   if (built && W4_FALL_STAGES.has(cfg.id)) out.push('w4-falls');
   // (the mixer's stages: World 1's painted drops, which they mark (w1Pits.ts); a spec that asks for dressing (1-1's squirrels) also World
   // 1's new pieces, w1NewArt.ts: the sheet is 1996x925, about 7 MB decoded, so only where laid; a spec with water (1-5's creek, profile
@@ -264,12 +252,12 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   // (and a gen2 or LISTED stage that lays a river of rafts: World 2's painted raft is the kit's, riverArt.ts drawRiverLog, R-165.288;
   // a listed stage (2-4) is rolled from its stageTable kit, which GEN2_STAGES does not hold: BUILD-24c found 2-4 asking for no raft sheet)
   const rafts = isGen2Stage(cfg) ? gen2Rafts(cfg.id) : listed && laysRafts(listedStage(cfg.id)!.kit);
-  if (built && (W2_PUZZLES.has(cfg.id) || W1_ROOMS.has(cfg.id) || GEN2_ROOMS.has(cfg.id) || rafts)) out.push('kit-pieces');
+  if (built && (W2_PUZZLES.has(cfg.id) || W1_ROOMS.has(cfg.id) || rafts)) out.push('kit-pieces');
   // (and every other stage of Worlds 1-3 and 5, whose floors run over water: its first water has the sign, waterTeach.ts, LV-8)
   if (isGen2Stage(cfg) ? gen2Water(cfg.id) : cfg.objectiveType !== 'boss_lair' && [1, 2, 3, 5].includes(w)) out.push('water-signs');
   // (World 6 on: its creeks and its tide are the dirty, fast water; Worlds 9-10's every stage, whose pits are their own painted water;
   // World 8 on gen2 is treetops with no water at all, soft falls)
-  if ((isGen2Stage(cfg) && w >= 6 && (w !== 8 || gen2Water(cfg.id))) || (w >= 8 && !(w === 8 && isGen2Stage(cfg)) && cfg.objectiveType !== 'boss_lair')) out.push('bad-water');
+  if ((isGen2Stage(cfg) && w >= 6 && (w !== 8 || gen2Water(cfg.id))) || (w >= 9 && cfg.objectiveType !== 'boss_lair')) out.push('bad-water');
   if (w === 7 && cfg.objectiveType !== 'boss_lair' && !cfg.secret) out.push('crumble');
   // 6-8 Stilt Climb: its rising tide is the painted dirty water, and its ledges and shelves are World 6's pieces (w6StiltArt.ts)
   if (built && cfg.id === '6-8') out.push('bad-water', 'w6-stilt');
@@ -282,7 +270,7 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   // row, once listed, asking for no wheel sheet, so its painted noria would pop in on the first frames)
   if (isGen2Stage(cfg) ? laysWheel(GEN2_STAGES[cfg.id].kit) : listed && laysWheel(listedStage(cfg.id)!.kit)) out.push('w2-wheel');
   // (and the calm, clean water he swims in, with his swim sheets: swim.ts)
-  if (isGen2Stage(cfg) && W6_SWIM_STAGES.includes(cfg.id)) out.push('swim');
+  if (isGen2Stage(cfg)) out.push(...(GEN2_STAGES[cfg.id].sheets ?? []));
   // (hf-props, 2026-10-31: Worlds 1-7 on every stage but a lair or a secret: the world's new dressing sheet, and on an old-generator
   // stage of World 1, 2 or 5 the first dressing sheet too, artDress.ts dressSets)
   if (w <= 7 && DRESS_NEW_URLS[w] !== undefined && cfg.objectiveType !== 'boss_lair' && !cfg.secret) {

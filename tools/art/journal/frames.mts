@@ -19,24 +19,31 @@ import { BUTLER_FRAMES } from '../../../src/game/butlerAtlasData.ts';
 import { SEAMSTRESS_FRAMES } from '../../../src/game/seamstressAtlasData.ts';
 import { PELL_ANIM, PELL_SEQ } from '../../../src/game/pellAnimData.ts';
 import { SOLDIER_ANIM, SOLDIER_SEQ } from '../../../src/game/soldierAnimData.ts';
-import { VENOM_FRAMES } from '../../../src/game/venomAtlasData.ts';
-import { CROC_ANIM_FRAMES, CROC_CLIPS } from '../../../src/game/crocAnimData.ts';
-import { PROWLER_ANIM_FRAMES, PROWLER_CLIPS } from '../../../src/game/prowlerAnimData.ts';
+import { VENOM_SMALL } from '../../../src/game/venomSmallSheet.ts';
+import { CROCUS_SMALL } from '../../../src/game/crocusSmall.ts';
+import { CAT_SMALL } from '../../../src/game/catSmall.ts';
 import { EAGLE_SMALL } from '../../../src/game/whosHigherSmall.ts';
-import { QUEEN_FRAMES } from '../../../src/game/queenAtlasData.ts';
+import { QUEEN_SMALL } from '../../../src/game/queenSmall.ts';
 import { REAVER_FRAMES } from '../../../src/game/reaverAtlasData.ts';
 import { MONARCH_SMALL } from '../../../src/game/monarchSmall.ts';
-import { DRAKE_FRAMES } from '../../../src/game/drakeAtlasData.ts';
+import { DRAKE_SMALL } from '../../../src/game/drakeSmall.ts';
 import { IRONCLAW_FRAMES } from '../../../src/game/ironclawAtlasData.ts';
 import { W3_FRAMES } from '../../../src/game/w3PropsData.ts';
+import { NEIGHBOUR_FRAMES } from '../../../src/game/neighboursAtlasData.ts';
+import { imageSize } from './size.mts';
+import DOZER from '../../../src/assets/w8/dozer.json' with { type: 'json' };
 
 type R = { x: number; y: number; w: number; h: number };
 type Frames = Record<string, R>;
 type Seqs = Record<string, readonly string[]>;
 /** a sheet (under src/assets), its frames, its sequences (clip sheets), the frame picked (or [sequence, 0..1]), and whether to mirror it */
-interface Pick { sheet: string; frames: Frames; seqs?: Seqs; pick: string | [string, number]; flip?: boolean }
+interface Pick { sheet: string; frames: Frames; seqs?: Seqs; pick: string | [string, number]; flip?: boolean; /** the studio drew it larger than its paint is: the paint's own size, as a share of the drawing's (the card then never pulls it past that) */ own?: number }
 
 const E = (n: string) => `enemies/${n}`;
+/** a file that is one picture */
+const whole = (sheet: string): Pick => ({ sheet, frames: { all: { x: 0, y: 0, ...imageSize(`src/assets/${sheet}`) } }, pick: 'all' });
+/** drawn by the studio (tools/art/journal/studio.mjs) */
+const DRAWN = ['polite_chairs', 'cake_beetles', 'minute_sitters', 'somebody_hungry', 'fishing_heron', 'climbing_stones', 'sneezing_face', 'stone_sentry', 'laughing_stone', 'rolling_heads', 'dream_tapir', 'night_catchers', 'offended_moth', 'seven_sleepwalkers', 'the_pretender', 'three_cubs', 'belly_jaguars', 'branch_with_knees', 'lamp_thrower', 'light_behind', 'stone_friends', 'warm_ocelot', 'hopping_boulder', 'hot_ocelots', 'worn_out_one', 'long_sleepers', 'smoke_one', 'hopping_sock'] as const;
 export const PICKS: Record<string, Pick> = {
   // the predators (ids as the engine marks them met: badges.ts PREDATORS)
   snake: { sheet: E('goldsnake-anim.webp'), frames: GOLDSNAKE_ANIM, seqs: GOLDSNAKE_SEQ, pick: ['rear', 0.5] },
@@ -57,20 +64,38 @@ export const PICKS: Record<string, Pick> = {
   seamstress: { sheet: E('seamstress-poses.webp'), frames: SEAMSTRESS_FRAMES, pick: 'idle' },
   pell: { sheet: E('pell-anim.webp'), frames: PELL_ANIM, seqs: PELL_SEQ, pick: ['idle', 0.3] },
   soldier: { sheet: E('soldier-anim.webp'), frames: SOLDIER_ANIM, seqs: SOLDIER_SEQ, pick: ['idle_a', 0.3] },
+  // (Worlds 3 to 9, 12-30: whoever is one picture in the game; the others the game puts together from parts, so the studio draws them with the game's own drawing: studio.ts)
+  giant_sloth: whole('w3-33/giant-lie.webp'),
+  pangolin_mum: whole('w3-39/mum-stand.webp'),
+  yawning_manatee: { sheet: 'w6/neighbours.webp', frames: NEIGHBOUR_FRAMES as unknown as Frames, pick: 'manatee-wide' },
+  otter_lookouts: { sheet: 'w6/basket-otters.webp', frames: { looks: { x: 256, y: 0, w: 256, h: 256 } }, pick: 'looks' },
+  cross_crab: { sheet: 'w6/mud-crab.webp', frames: { snaps: { x: 176 * 8, y: 0, w: 176, h: 150 } }, pick: 'snaps' },
+  the_dozer: { sheet: 'w8/dozer.webp', frames: { asleep: { x: DOZER.asleep[0], y: DOZER.asleep[1], w: DOZER.asleep[2], h: DOZER.asleep[3] } }, pick: 'asleep' },
+  ...Object.fromEntries(DRAWN.map((id) => [id, whole(`../../tools/art/journal/drawn/${id}.png`)])),
+  cake_beetles: { ...whole('../../tools/art/journal/drawn/cake_beetles.png'), own: 119 / 360 }, // (puzzleAtlasData.ts b15)
+  somebody_hungry: { ...whole('../../tools/art/journal/drawn/somebody_hungry.png'), own: 2 / 3 }, // (theVArt.ts: made at 2 px a game px, drawn here at 3)
+  hopping_sock: { ...whole('../../tools/art/journal/drawn/hopping_sock.png'), own: 0.75 }, // (hoardPaintData.ts: 2.25 dots a game px, drawn here at 3)
   // the guardians, by world, as the fights draw them (bossArt.ts PAINTED)
-  guardian_1: { sheet: E('venom-atlas.webp'), frames: VENOM_FRAMES, pick: 'idle' },
-  guardian_2: { sheet: E('croc-anim.webp'), frames: CROC_ANIM_FRAMES, seqs: CROC_CLIPS, pick: ['roar', 0.3] },
-  guardian_3: { sheet: E('prowler-anim.webp'), frames: PROWLER_ANIM_FRAMES, seqs: PROWLER_CLIPS, pick: ['idle', 0.5] },
+  // (Venom Fang on his coils as the story shows him: venomSmall.ts)
+  guardian_1: { sheet: E('venom-small.webp'), frames: VENOM_SMALL, pick: 'calm' },
+  // (as the story shows him: crocusSmall.ts)
+  guardian_2: { sheet: 'w2-ferry/crocus-small.webp', frames: { calm: { x: CROCUS_SMALL.calm.x, y: CROCUS_SMALL.calm.y, w: CROCUS_SMALL.calm.w, h: CROCUS_SMALL.calm.h } }, pick: 'calm' },
+  // (the cat of 3-10 as he sits: catSmall.ts)
+  guardian_3: { sheet: 'w3-310/cat-small.webp', frames: { sits: { x: CAT_SMALL.sits.x, y: CAT_SMALL.sits.y, w: CAT_SMALL.sits.w, h: CAT_SMALL.sits.h } }, pick: 'sits' },
   // (the eagle of 4-10 on her wings: whosHigherSmall.ts)
   guardian_4: { sheet: 'w4-410/her-small.webp', frames: { flies: { x: EAGLE_SMALL.flies.x, y: EAGLE_SMALL.flies.y, w: EAGLE_SMALL.flies.w, h: EAGLE_SMALL.flies.h } }, pick: 'flies' },
-  guardian_5: { sheet: E('queen-atlas.webp'), frames: QUEEN_FRAMES, pick: 'idle' },
+  // (the hostess of 5-10 as the story shows her: queenSmall.ts)
+  guardian_5: { sheet: 'w5-510/queen-small.webp', frames: { calm: { x: QUEEN_SMALL.calm.x, y: QUEEN_SMALL.calm.y, w: QUEEN_SMALL.calm.w, h: QUEEN_SMALL.calm.h } }, pick: 'calm' },
   guardian_6: { sheet: E('reaver-atlas.webp'), frames: REAVER_FRAMES, pick: 'idle' },
   // (the Golem as he sits in 7-10: golemSmall.ts)
   guardian_7: { sheet: 'w7/golem-small.webp', frames: { sits: { x: 0, y: 0, w: 742, h: 734 } }, pick: 'sits' },
   // (the Monarch of 8-10: monarchSmall.ts)
   guardian_8: { sheet: 'w8/monarch-small.webp', frames: { her: { x: 0, y: 0, w: MONARCH_SMALL.her.w, h: MONARCH_SMALL.her.h } }, pick: 'her' },
-  guardian_9: { sheet: E('drake-atlas.webp'), frames: DRAKE_FRAMES, pick: 'idle' },
+  // (the Drake of 9-10 as he sits: drakeSmall.ts)
+  guardian_9: { sheet: 'story/drake/drake-sit.webp', frames: { sits: { x: 0, y: 0, w: DRAKE_SMALL.sits.w, h: DRAKE_SMALL.sits.h } }, pick: 'sits' },
   guardian_10: { sheet: E('ironclaw-atlas.webp'), frames: IRONCLAW_FRAMES, pick: 'idle' },
+  // (Thornbark of S-1, free: the picture on his crest, crests.ts)
+  thornbark: { sheet: 'bosses/thornbark-free.webp', frames: { sits: { x: 0, y: 0, w: 516, h: 520 } }, pick: 'sits' },
 };
 
 const nameOf = (p: Pick): string => {
@@ -81,7 +106,7 @@ const nameOf = (p: Pick): string => {
 };
 
 const all = process.argv.includes('--all');
-const out: Array<{ id: string; sheet: string; frame: string; rect: R; flip: boolean }> = [];
+const out: Array<{ id: string; sheet: string; frame: string; rect: R; flip: boolean; own?: number }> = [];
 for (const [id, p] of Object.entries(PICKS)) {
   if (all) {
     const names = typeof p.pick === 'string' ? Object.keys(p.frames) : Object.values(p.seqs!).map((s) => s[Math.floor(s.length / 2)]);
@@ -90,7 +115,7 @@ for (const [id, p] of Object.entries(PICKS)) {
     const n = nameOf(p);
     const r = p.frames[n];
     if (!r) throw new Error(`${id}: no frame ${n}`);
-    out.push({ id, sheet: p.sheet, frame: n, rect: { x: r.x, y: r.y, w: r.w, h: r.h }, flip: !!p.flip });
+    out.push({ id, sheet: p.sheet, frame: n, rect: { x: r.x, y: r.y, w: r.w, h: r.h }, flip: !!p.flip, own: p.own });
   }
 }
 console.log(JSON.stringify(out));

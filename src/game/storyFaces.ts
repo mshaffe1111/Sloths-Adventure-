@@ -40,9 +40,10 @@ type B4 = readonly [x0: number, x1: number, y0: number, y1: number];
 const GUARDIAN_HEAD: Readonly<Record<number, readonly [B4, B4, B4]>> = {
   1: [[5, 152, -298, -195], [5, 152, -298, -195], [330, 452, -108, 2]],
   2: [[95, 240, -140, -18], [62, 208, -166, -14], [62, 200, -84, 20]],
-  3: [[70, 168, -88, 42], [-42, 82, -192, -78], [48, 140, -98, -8]],
+  3: [[5, 158, -330, -135], [39, 200, -176, -13], [3, 165, -307, -119]], // (the cat, catSmall.ts: he sits, the horn has him, after)
   4: [[-20, 95, -126, -26], [-4, 102, -157, -60], [40, 172, -74, 26]],
-  5: [[8, 104, -100, 10], [-22, 102, -162, -58], [26, 152, -72, 44]],
+  // (queenSmall.ts: her lace to her chin)
+  5: [[-71, 71, -180, -66], [-71, 71, -180, -66], [-71, 71, -180, -66]],
   6: [[-44, 54, -268, -180], [-27, 82, -254, -160], [116, 228, -95, 12]],
   7: [[-100, 100, -318, -108], [-100, 100, -318, -108], [-100, 100, -318, -108]],
   8: [[-17, 88, -68, 12], [-27, 54, -130, -56], [8, 100, -46, 40]],
@@ -59,7 +60,8 @@ const SLOTH_HEAD: Readonly<Record<string, B4>> = {
 };
 /** a guardian's own frames (SceneActor.seq) that show it down */
 const FALLEN = /^(dead|defeat|deadheap|deadcollapse|petrified|fallen)/;
-const THORN_HEAD = { angry: [-44, 55, -212, -105], calm: [24, 110, -175, -95], beaten: [-26, 90, -199, -101] } as const;
+/** Thornbark's head: he sits, bound or free, and it is where it was (thornbarkArt.ts boundThornbark, thornbarkSprite.ts freedThornbark). And as far back as his back goes: upright the picture cut him in half */
+const THORN_HEAD = [-96, 116, -304, -218] as const;
 
 const boxed = (x: number, y: number, k: number, face: 1 | -1, b: B4): Box => ({ x0: x + (face === 1 ? b[0] : -b[1]) * k, x1: x + (face === 1 ? b[1] : -b[0]) * k, y0: y + b[2] * k, y1: y + b[3] * k });
 
@@ -96,7 +98,7 @@ function faceOf(a: SceneActor, t: number, w: number, h: number, ground: number, 
     case 'soldier':
       return { who: ['Soldier'], ...boxed(x, y, SLOTH_H * s, face, [-0.27, 0.27, -1.03, -0.58]) };
     case 'thornbark':
-      return { who: ['Thornbark'], ...boxed(x, y, s, face, a.beaten ? THORN_HEAD.beaten : a.angry ? THORN_HEAD.angry : THORN_HEAD.calm) };
+      return { who: ['Thornbark'], ...boxed(x, y, s, face, THORN_HEAD) };
     case 'giant':
       return { who: ['Stone Idol Golem'], ...boxed(a.x * w - scroll, ground * h + SINK, giantK(w) * s, 1, GIANT.face) };
     case 'ten':

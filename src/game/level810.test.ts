@@ -164,3 +164,11 @@ test('no clock behind her, as on 8-1 to 8-9: none for the level, none on the map
   assert.equal(LVL().untimed, true); assert.equal(LVL().timeLimit, 0); assert.ok(generateAllLevels().filter((l) => l.worldIndex === 8).every((l) => l.untimed && l.timeLimit === 0), 'all of World 8');
   for (const [hp, want] of [[5, 3], [3, 2]] as const) { const o = open('normal', new RealPlay('8-10', 1)); let stars = 0; (o.sim.e as unknown as { callbacks: { onVictory: (n: number) => void } }).callbacks.onVictory = (n) => { stars = n; }; for (let i = 0; i < 30 * 200; i++) o.sim.frame({}); wins(o); wins(o); o.p.hp = Math.round((hp / 5) * o.p.maxHp); wins(o); for (let i = 0; i < 30 * 40 && !stars; i++) o.sim.frame({}); assert.equal(stars, want, `${hp} of 5 hearts`); }
 });
+test('round one, up on the upper bough, where nobody can stand yet and no place of hers is over him: his thumb off, nothing breaks, she keeps coming, stays off him and takes no heart; down on the lower one again, she hangs herself up as ever', () => {
+  const sim = new RealPlay('8-10', 1), q = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'monarch') as unknown as MonarchNights, R = q.m.row, up = R.boughs.find((b) => b.row === 1)!, low = R.boughs.find((b) => b.row === 0 && b.x1 - b.x0 > 700)!, x = (low.x0 + low.x1) / 2;
+  sim.safe = false; for (let i = 0; i < 40; i++) sim.frame({}); const hp = sim.p.hp;
+  assert.equal(q.m.take({ x, y: up.y, grounded: true } as Parameters<typeof q.m.take>[0]), null);
+  sim.stand(x, up.y); for (let i = 0; i < 30 * 30; i++) sim.frame({});
+  assert.equal(q.m.mode, 'comes'); assert.ok(Math.hypot(q.m.x - sim.p.x, q.m.y - sim.p.y + 45) <= 110, 'she is near'); assert.equal(sim.p.hp, hp);
+  sim.stand(x, low.y); for (let i = 0; i < 30 * 6 && q.m.mode === 'comes'; i++) sim.frame({}); assert.ok(q.m.perch && ['settles', 'hangs'].includes(q.m.mode), q.m.mode); assert.equal(sim.p.hp, hp);
+});

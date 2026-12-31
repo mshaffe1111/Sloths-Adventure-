@@ -3,6 +3,7 @@ import React from 'react';
 import { GameEngine } from '../game/engine.ts';
 import { InputEngine } from '../game/inputEngine.ts';
 import { ControlSwitch } from '../components/ControlSwitch.tsx';
+import { GuardCard } from '../components/GuardCard.tsx';
 import { PageWindows } from '../components/PageWindows.tsx';
 import { startLoaded } from '../components/screenFlow.ts';
 import { bootDone } from '../game/boot.ts';
@@ -11,7 +12,7 @@ import { DIRECT_LEVELS } from '../game/direct/registry.ts';
 import { FERRY_TOY, ferryLayout, ferryPainted } from '../game/direct/ferryHarness.ts';
 import { heartRow } from '../game/heartRow.ts';
 import type { FerryPiece } from '../game/pieces/ferryPiece.ts';
-import type { PageCount, PieceHost } from '../game/stagePiece.types.ts';
+import type { PageCount, PieceCard, PieceHost } from '../game/stagePiece.types.ts';
 import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
 import { pendingSheets, whenSheetsReady } from '../game/atlasLoader.ts';
@@ -25,15 +26,15 @@ type Inside = { pieces: Array<{ kind: string }>; pieceHost: PieceHost };
 const pieceOf = (e: GameEngine | null) => (e as unknown as Inside | null)?.pieces?.find((q) => q.kind === 'guardian') as unknown as FerryPiece | undefined;
 export default function App({ painted = false }: { painted?: boolean }) {
   const canvas = React.useRef<HTMLCanvasElement>(null), [input] = React.useState(() => new InputEngine()), engine = React.useRef<GameEngine | null>(null), now = React.useRef<Now>({ s: 'normal', r: 0 });
-  const [at, setAt] = React.useState(now.current), [open, setOpen] = React.useState(false), [hp, setHp] = React.useState(5), [done, setDone] = React.useState(false), [count, setCount] = React.useState<PageCount | null>(null), [away, setAway] = React.useState(false), [line, setLine] = React.useState<string | null>(null), [says, setSays] = React.useState<string | null>(null), gone = React.useRef(0), [muted, setMuted] = React.useState(sound.isMuted);
+  const [at, setAt] = React.useState(now.current), [open, setOpen] = React.useState(false), [hp, setHp] = React.useState(5), [done, setDone] = React.useState(false), [count, setCount] = React.useState<PageCount | null>(null), [card, setCard] = React.useState<PieceCard | null>(null), [away, setAway] = React.useState(false), [line, setLine] = React.useState<string | null>(null), [says, setSays] = React.useState<string | null>(null), gone = React.useRef(0), [muted, setMuted] = React.useState(sound.isMuted);
   /** (the game's own clock: a line stays as long as the game goes, not the wall: DIRECT-68 held the game still, and Dot's words were gone) */
   const clock = () => (engine.current as unknown as Inside | null)?.pieceHost?.t ?? 0;
   const start = React.useCallback((to: Partial<Now> = {}) => {
     if (!canvas.current) return;
-    lay(painted); engine.current?.stop(); now.current = { ...now.current, r: 0, ...to }; const { s, r } = now.current; setAt(now.current); setOpen(false); setDone(false); setLine(null); setSays(null); gone.current = 0; setDifficulty(s); setHp(5); input.clearAll();
+    lay(painted); engine.current?.stop(); now.current = { ...now.current, r: 0, ...to }; const { s, r } = now.current; setAt(now.current); setOpen(false); setDone(false); setCard(null); setLine(null); setSays(null); gone.current = 0; setDifficulty(s); setHp(5); input.clearAll();
     // (his last heart: the engine puts him back at the round's flag by itself; out of lives, the page begins this round again)
     const none = () => {}, again = () => start({ r: pieceOf(engine.current)?.g.i ?? 0 });
-    const e = new GameEngine(canvas.current, { ...threadFixtureLevel(FERRY_TOY), unlocked: true }, input, { onProgressUpdate: (_a: number, _b: number, _c: number, h: number) => setHp(h), onDefeat: again, onGameOver: again, onGuide: (text: string, secs: number) => { if (text) { setSays(text); gone.current = clock() + Math.max(2.4, secs || 0); } }, onFatal: none, onWindows: (w: PageCount | null) => setCount(w && { ...w }), onVictory: () => setDone(true) } as unknown as ConstructorParameters<typeof GameEngine>[3]);
+    const e = new GameEngine(canvas.current, { ...threadFixtureLevel(FERRY_TOY), unlocked: true }, input, { onProgressUpdate: (_a: number, _b: number, _c: number, h: number) => setHp(h), onDefeat: again, onGameOver: again, onGuide: (text: string, secs: number) => { if (text) { setSays(text); gone.current = clock() + Math.max(2.4, secs || 0); } }, onFatal: none, onWindows: (w: PageCount | null) => setCount(w && { ...w }), onCard: (v: PieceCard | null) => setCard((was) => v ?? was), onVictory: () => setDone(true) } as unknown as ConstructorParameters<typeof GameEngine>[3]);
     engine.current = e; if (r) pieceOf(e)!.resume((e as unknown as Inside).pieceHost, [r]);
     // (nothing opens before its painting is there: as the game's title card waits, stageReady.ts: every sheet that was asked for, and the backdrop)
     const stem = painted ? stageBackdropStem(FERRY_TOY) ?? 'w2' : null; void Promise.race([Promise.all([whenSheetsReady(pendingSheets(), 25000), stem ? setsReady([stem]) : null]), new Promise((ok) => setTimeout(ok, 25000))]).then(() => { if (engine.current === e) { e.settlePieces(); startLoaded(e, false); } });
@@ -44,7 +45,7 @@ export default function App({ painted = false }: { painted?: boolean }) {
     look(); (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current, start };
     return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
   }, [start]);
-  const toggle = () => { if (open) engine.current?.resume(); else engine.current?.pause(); setOpen(!open); }, row = pieceOf(engine.current)?.row;
+  const toggle = () => { if (open) engine.current?.resume(); else engine.current?.pause(); setOpen(!open); };
   return (
     <div className="mt">
       <canvas ref={canvas} className="mt-canvas" />
@@ -59,7 +60,7 @@ export default function App({ painted = false }: { painted?: boolean }) {
         <div className="mt-row">{(['normal', 'easy'] as const).map((s) => <button type="button" key={s} className={at.s === s ? 'on' : ''} onClick={() => start({ s })}>{s === 'easy' ? 'Easy' : 'Normal'}</button>)}</div>
         <button type="button" onClick={() => { sound.toggleMute(); setMuted(sound.isMuted); }}>{muted ? 'Sound is off' : 'Sound is on'}</button>
       </div>}
-      {done && row && <div className="mt-end"><b>{row.won}</b><span>{row.name}</span></div>}
+      {card && <GuardCard card={card} />}
       {done && <div className="mt-over"><button type="button" className="mt-again" aria-label="Play again" onClick={() => start()}><svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true"><path d="M46 22 A19 19 0 1 0 49 34" fill="none" stroke="#26262b" strokeWidth="6" strokeLinecap="round" /><path d="M34 22 L48 23 L48 9 Z" fill="#26262b" /></svg></button></div>}
       <style>{CSS}</style>
     </div>
@@ -80,8 +81,5 @@ const CSS = `
 .mt-over { position: absolute; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + min(14px, 3vh)); pointer-events: none; } /* (at the bottom, clear of the two sleepers) */
 .mt .mt-again { pointer-events: auto; width: 88px; height: 88px; border-radius: 48px; display: grid; place-items: center; background: #fffbe8; }
 .mt-line { position: absolute; z-index: 75; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); max-width: min(88vw, 420px); padding: 10px 16px; border-radius: 12px; background: #fffbe8; border: 2px solid #26262b; pointer-events: none; text-align: center; font-size: 17px; }
-.mt-end { position: absolute; z-index: 75; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 11vh); display: grid; justify-items: center; gap: 2px; text-align: center; color: #fffbe8; line-height: 1.05; font-weight: 800; text-shadow: 0 2px 0 #26262b, 0 0 8px rgba(38,38,43,.55); pointer-events: none; }
-.mt-end b { font-size: clamp(38px, 11.5vw, 54px); font-weight: 800; }
-.mt-end span { font-size: 21px; font-weight: 700; }
-@media (orientation: landscape) { .mt-line { bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); padding: 6px 14px; } .mt-end { top: calc(env(safe-area-inset-top, 0px) + 8px); } .mt-over { justify-content: flex-end; padding-right: 24px; } }
+@media (orientation: landscape) { .mt-line { bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); padding: 6px 14px; } .mt-over { justify-content: flex-end; padding-right: 24px; } }
 `;

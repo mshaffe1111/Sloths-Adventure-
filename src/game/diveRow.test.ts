@@ -32,7 +32,7 @@ import {
 import type { Pad } from './realPlay.ts';
 import { readFileSync } from 'node:fs';
 import { DIVE_ART, DIVE_INV, diveArtUrls, type DivePic } from './diveArt.ts';
-import { loadInventory } from './art/inventory.ts';
+import { loadInventory } from './art/catalogFiles.ts';
 import { builtStageKeys, type BuiltStage } from './stageManifest.ts';
 import { plainUrls } from './plainSheets.ts';
 

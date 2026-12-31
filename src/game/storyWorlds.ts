@@ -148,11 +148,11 @@ const W3 = chapter({ name: C3, w: 3, m: 'night', cue: 'dread', i: 0.25, base: { 
   N('Pokey stopped to listen to the glowworms, and the glowworms noticed. One at a time, over his head, they turned up, until he stood in a warm yellow light that hadn\'t been there a minute before.', 'P:happy@.3 D@.62^.4', { cue: 'bloom', i: 0.4 }),
   N('Between the stalactites hung the old thorn vines that Meeca\'s grandma always said were asleep. One of them moved.', 'P:idle@.3 D@.62^.4', { cue: 'dread', i: 0.3 }),
   N('On the floor, in the mud, were footprints. Each one was as wide as Pokey was tall. They went once around the two of them, in a perfect circle, and stopped.',
-    'P:worried@.3 D@.62^.4 B3~@.88<', { cue: 'dread', i: 0.4, p: { particles: 'none' } }),
+    'P:worried@.3 D@.62^.4', { cue: 'dread', i: 0.4, p: { particles: 'none' } }),
   D('I\'m looking at them with my eyes closed.', '='),
-  P('That doesn\'t make them smaller.', 'P:talk@.3 D@.62^.4 B3~@.88<', { sting: 'laugh' }),
+  P('That doesn\'t make them smaller.', 'P:talk@.3 D@.62^.4', { sting: 'laugh' }),
   N('Far back in the dark, two eyes opened, and didn\'t blink. Whatever it was, it could stand perfectly still, too.',
-    'P:worried@.3 D@.62^.4 B3~@.9<', { cue: 'dread', i: 0.4 }),
+    'P:worried@.3 D@.62^.4 B3~@.84*.74<', { cue: 'dread', i: 0.4 }),
 ]);
 
 const W3_MID = chapter({ name: MID[3], w: 3, m: 'night', cue: 'comedy', i: 0.35, base: { particles: 'sparkles' } }, [
@@ -367,7 +367,7 @@ const W8_MID = chapter({ name: MID[8], w: 8, m: 'night', cue: 'tender', i: 0.3, 
 
 const W9 = chapter({ name: C9, w: 9, m: 'dusk', cue: 'comedy', i: 0.4, base: { particles: 'embers' } }, [
   N('The Volcanic Jungle glowed from underneath. The air tasted like pepper. Up ahead, a voice the size of a hill was clearing its throat.',
-    'P:idle@.3 D@.62^.4 B9~@.88< FL@.385^.44*.8>', { p: pan(1.05, 0.5, 0.35, 1.3, 0.5, 0.6, 8) }),
+    'P:idle@.3 D@.55^.29 B9~@.88< FL@.385^.44*.8>', { p: pan(1.05, 0.5, 0.35, 1.3, 0.5, 0.6, 8) }),
   N('A voice boomed, "A visitor!" There was a pause. Then, much smaller, it said, "Intruder."', '=', { sting: 'laugh' }),
   D('"It\'s cold. I\'m fine. He sent up another blanket. Please don\'t tell him I said thank you." That\'s the last one I\'m reading out loud. The rest are the other kind. They\'re yours.',
     '=', { cue: 'tender', i: 0.4 }),

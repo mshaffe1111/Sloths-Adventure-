@@ -11,17 +11,23 @@ import { inThread, mends, onStone, paintFlame, paintFloors, paintGate, paintPlan
 import { marks, moonAt, paintBeside, paintHours, paintWind, type Mark } from '../threadClimb.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
+import { ROOF_HEAD } from '../roofHold.ts';
 import { ThreadCloth } from './threadCloth.ts';
 import { drawSight, SIGHT } from './threadSights.ts';
 
 /** he says it to himself (Dot is away all through this level, and the engine lets none of hers through) in the last room, when he has let go again and again (dotLinesData.ts say.9-8.hold) */
-export const HOLD_SAYS = 'Hold on. Let it come.';
+export const HOLD_SAYS = 'Keep pushing. It comes to you.';
 /** and what he thinks in the first room, the moment it first hops where he hopped (the lead, 12-28: it stood on the test page only) */
 export const DOES_SAYS = 'It does what I did.';
-/** ... and on a storey he goes about on without having come by its knot: nothing follows him there, and its lantern stays dark (the lead, 12-29) */
-export const KNOT_SAYS = 'The knot first, then the lantern.';
+/** ... and on a storey he goes about on without having come by its knot: nothing follows him there. (Not "then the lantern": not every storey has one, and by the buds the one in sight hung on the storey below; the lead, 12-30) */
+export const KNOT_SAYS = 'The knot first.';
 /** a shut gate he stands at calls its dark lamps every so often (s) */
 const ASKS = 5;
+/** his thought in the first room stands so long, and this long at the least (s) */
+const THINKS = { stands: 4, least: 1.5 } as const;
+/** thrown by a seesaw, sideways: the view gains so much a step on the step before as he flies, and so much once he stands, and is never faster (px); how far over where he turns it looks, clear of the cards along the top (px); so far
+ *  under that he has missed the ledge, and so far under him the view then looks (px); so many steps after he stands it is the usual one again */
+const THROWN = { gains: 8, eases: 3, most: 44, over: 255, missed: 160, under: 125, home: 30 } as const;
 const C = { stone: '#8b8b98', dark: '#2a2a31', edge: '#c3c3cf', thread: '#e9e4d6', iron: '#17171c', cold: '#4b4b56', warm: '#ffcf7a', hot: '#fff6dc' };
 /**
  * HE HOLDS ON, in his own sheet's pose (climb_6: one foot braced, both paws before him, the one over the other). Where the middle between his paws is in it, from his feet, facing right, and how
@@ -63,6 +69,13 @@ export class BehindHimPiece implements StagePiece {
   private seed = 1;
   /** a seesaw has thrown him: so long no end holds him (s) */
   private thrown = 0;
+  /** since when his thought of the first room stands (s; NaN: it does not) */
+  private thinks = NaN;
+  /** he flies up from a seesaw: how high his feet come (NaN: he does not) */
+  private peak = NaN;
+  /** ... since how many steps he stands again; and where the view's top was a step ago */
+  private stood = 0;
+  private viewY = NaN;
   /** what sits before him has stirred (s left) */
   private stirT = 0;
   /** he has thought of it: it does what he did */
@@ -122,7 +135,7 @@ export class BehindHimPiece implements StagePiece {
       else if (e.what === 'comes') sound.playPuzzle(it.soft ? 'hum' : 'pop');
       else if (e.what === 'tells') host.says?.(HOLD_SAYS, 'Pokey');
       else if (e.what === 'wonders') host.says?.(KNOT_SAYS, 'Pokey');
-      else if (e.what === 'hops') { sound.playStep(); if (!this.thought && it.knot === 0) { this.thought = true; host.says?.(DOES_SAYS, 'Pokey'); } }
+      else if (e.what === 'hops') { sound.playStep(); if (!this.thought && it.knot === 0) { this.thought = true; this.thinks = 0; host.says?.(DOES_SAYS, 'Pokey'); } }
       else if (e.what === 'passes') { this.swing[e.lantern] = 1; if (it.lit[e.lantern] <= 0) sound.playPuzzle('press'); }
       // (it answers, but it was too soon, or he has no thread: stone on iron, and a wisp)
       else if (e.what === 'dull') { this.swing[e.lantern] = 0.7; sound.playStoneClick(); const l = this.hung(e.lantern); this.wisps.push({ x: l.x, y: l.y - 8, t: 0.9 }); }
@@ -136,10 +149,10 @@ export class BehindHimPiece implements StagePiece {
       else if (e.what === 'stays') { const z = it.it!; Object.assign(this.friend, { x: z.x, y: z.y - BEHIND.up, from: z.x, high: z.y - BEHIND.up, side: z.x < p.x ? -1 : 1 }); sound.playPuzzle('hum'); }
       else if (e.what === 'wick') { this.swing[e.lantern] = 1; sound.playPuzzle('pop'); }
       else if (e.what === 'thuds') sound.playKnock();
-      else if (e.what === 'throws') { this.seats(host, false); host.toss?.(Math.sqrt(2 * PHYS.gravUp * it.boards[e.board].row.throws)); this.thrown = 0.5; host.shake(0.12); sound.playPuzzle('snap'); }
+      else if (e.what === 'throws') { this.seats(host, false); const up = Math.min(it.boards[e.board].row.throws, this.room(host)); host.toss?.(Math.sqrt(2 * PHYS.gravUp * up)); this.peak = p.y - up; this.thrown = 0.5; host.shake(0.12); sound.playPuzzle('snap'); }
       else if (e.what === 'dark') sound.playPuzzle('drop');
       else if (e.what === 'zing') {
-        this.burn = BEHIND.burnt;
+        this.burn = BEHIND.burnt; this.peak = NaN;
         for (let k = 0; k < 14; k++) this.spray(e.x, e.y, 190);
         host.shake(0.18);
         sound.playPuzzle('snap');
@@ -150,6 +163,8 @@ export class BehindHimPiece implements StagePiece {
     // (at once as he leaves the knot it kindles there, and throws sparks till it is out: it is coming)
     if (it.coming > 0 && !it.rests && Math.floor(it.t * 7) !== Math.floor((it.t - dt) * 7)) this.spray(it.home.x, it.home.floor - BEHIND.up, 40 + 50 * it.coming);
     this.thrown = Math.max(0, this.thrown - dt);
+    // (his thought goes after a few seconds, or as he is up on the block he is to climb next: it stood over that block for 14 s, DIRECT-63, 12-30)
+    if (this.thinks >= 0) { this.thinks += dt; if (this.thinks > THINKS.stands || (this.thinks > THINKS.least && (p.climbing || (p.grounded && p.y < this.row.knots[0].floor - 30)))) { this.thinks = NaN; host.passTip?.(DOES_SAYS); } }
     this.seats(host, this.thrown <= 0);
     if (this.winds >= 0 && this.winds < WINDS) { this.winds += dt; p.vx = 0; }
     if (it.stays) { this.comes(dt, host); this.cloth?.step(dt, host, it.came, this.friend); }
@@ -158,6 +173,8 @@ export class BehindHimPiece implements StagePiece {
     this.look(host);
     if (it.it && !it.stays && !it.rests && !it.held && !it.soft && Math.floor(it.t * 20) !== Math.floor((it.t - dt) * 20)) this.spray(it.it.x, it.it.y - BEHIND.up, 60);
   }
+  /** so far up it is clear over him, up to the stone (px): a seesaw's other end lies under a ledge, and threw him against it; from there he only flies up under it, and comes down where he was (the lead, 12-30) */
+  private room(host: PieceHost): number { const p = host.player; let up = Infinity; for (const q of host.platforms) if (q.roof && !q.broken && q.y + q.height <= p.y - ROOF_HEAD && p.x + 20 > q.x && p.x - 20 < q.x + q.width) up = Math.min(up, p.y - ROOF_HEAD - (q.y + q.height) - 6); return Math.max(0, up); }
   private spray(x: number, y: number, v: number) { const s = this.seed++, r = (k: number) => { const q = Math.sin(s * 91.7 + k * 13.1) * 43758.5; return q - Math.floor(q); }; this.bits.push({ x, y, vx: (r(1) - 0.5) * 2 * v, vy: -r(2) * v, t: 0.25 + r(3) * 0.3 }); }
 
   /** its seesaws' ends lie where they lie, and whoever stands on one goes with it; its buds are open while they burn */
@@ -256,11 +273,26 @@ export class BehindHimPiece implements StagePiece {
     if (way) host.frame({ x0: p.x - 60, x1: p.x + 60, y0: way.floor - 260, y1: way.floor + 20, foot: 0.8, rate: 1.2 });
     return !!way;
   }
+  /** sideways a seesaw throws him higher than the view follows a hop. It goes ahead of him to where he turns (he is whole in the picture all the way, and sees the ledge he steers for), after him if he misses it, and
+   *  home once he stands. It never starts at once: so much faster a step than the step before, and no more (THROWN; the lead, 12-30: it was 0 to 20 in one step) */
+  private follows(host: PieceHost): boolean {
+    const p = host.player, v = host.view, was = this.viewY, T = THROWN; this.viewY = v.y;
+    if (!Number.isFinite(this.peak)) return false;
+    const stands = (p.grounded && this.thrown < 0.4) || p.climbing;
+    this.stood = stands ? this.stood + 1 : 0;
+    if (v.w <= v.h || this.stood > T.home) { this.peak = NaN; return false; }
+    const step = Math.min(T.most, (Number.isFinite(was) ? Math.abs(v.y - was) : 0) + (stands ? T.eases : T.gains)), x = { x0: p.x - 60, x1: p.x + 60, step };
+    if (stands) host.frame({ ...x, y0: p.y - 95, y1: p.y + 20 });
+    else if (p.vy > 0 && p.y > this.peak + T.missed) host.frame({ ...x, y0: p.y - 95, y1: p.y + T.under, low: true });
+    else host.frame({ ...x, y0: this.peak - T.over, y1: this.peak + 60, band: 1 });
+    return true;
+  }
   /** sideways a lamp may hang over the picture while he waits at its gate, and what is to light it may be under it still (thrown up by a seesaw, he is there first: the lead, 12-28): then the view holds them all */
   private look(host: PieceHost) {
     const p = host.player, v = host.view;
     if (this.outlook(host)) return;
-    if (v.w <= v.h || !p.grounded) return;
+    if (this.follows(host)) return;
+    if (!p.grounded) return;
     this.row.gates.forEach((g, k) => {
       if (g.out || this.up[k] > 0.9 || Math.abs(p.x - g.x) > 110 || Math.abs(p.y - g.floor) > 12) return;
       let y0 = p.y - 100, x0 = Math.min(p.x, g.x) - 40, x1 = Math.max(p.x, g.x) + 40;
@@ -269,7 +301,13 @@ export class BehindHimPiece implements StagePiece {
       if (y0 < p.y - 230 || under) host.frame({ x0, x1, y0, y1: Math.max(p.y + 24, under), wide: 1.32 });
     });
   }
-  respawn() { this.burn = 0; if (!this.it.stays) this.it.back(); }
+  /** in the last room no words lie on what they are about: what comes, all its way to him, and the ring he pushes (DIRECT-63, 12-30: "Hold on" lay on it for 4 s, and nobody saw that it did not come) */
+  guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
+    const it = this.it, l = it.soft && !it.stays ? this.row.rings?.find((q) => q.last) : undefined; if (!l) return;
+    const K = it.home, ring = l.x + l.side * BEHIND.ring.on;
+    out.push({ x0: Math.min(K.x, ring) - 40, y0: l.floor - BEHIND.ring.up - 40, x1: Math.max(K.x, ring) + 40, y1: l.floor + 8 });
+  }
+  respawn() { this.burn = 0; this.peak = NaN; if (!this.it.stays) this.it.back(); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     ctx.save();

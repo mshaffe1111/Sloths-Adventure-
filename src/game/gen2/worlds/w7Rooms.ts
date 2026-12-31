@@ -2,7 +2,7 @@
  * gen2/worlds/w7Rooms — World 7's puzzle-room sections (DESIGN.md B9; STAGE-RULES §3), built from the puzzle kit as it is (puzzleKit.ts:
  * no new piece). Dot is gone in World 7, so every room line is Pokey's own thought (STAGE-RULES §1).
  *
- *   w7r-room-seal    7-3 "Ten Chairs". A sealed stone door with a pressure plate before it (Matt's World 7 plate, w7-plates). Pokey's
+ *   w7r-room-seal    7-3 "Ten Chairs". A sealed stone door with a pressure plate before it (the kit's plate). Pokey's
  *                    weight alone is not enough (3 against the plate's 4), and one fallen stone from the pile is not either (2): two
  *                    stones on the plate open it. Easy (1-2 steps): one stone opens it (the plate needs 2). The door's wall is out of a
  *                    double jump's reach.
@@ -11,8 +11,7 @@
  *
  * None has an enemy socket, none is mirrored (a room reads left to right), each is once a stage and only in its own stage (W7R_STAGE),
  * and neither can be walked past unsolved (the door's wall is the kit's: KIT's gate wall over the door, out of a double jump).
- * What the kit has no art for yet (reported): the stone door (the kit's gate is drawn as its root door; Matt's w7a-puzzle-take2 door and
- * lever, and w7-plates' plate, are cut and waiting to be wired into puzzleArt.ts).
+ * The door is drawn as the kit's root door: no level is laid from these rooms any more.
  */
 import type { Difficulty, LocalRoomSpec, SectionPiece, SectionTemplate, WorldKit } from '../types.ts';
 

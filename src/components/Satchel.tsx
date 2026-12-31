@@ -8,7 +8,7 @@ import type { MemoryId } from '../game/storyChapters.ts';
 import type { LevelConfig } from '../game/types.ts';
 import type { SceneEntry } from '../game/sceneList.ts';
 import type { PlayRecord } from '../game/playRecords.ts';
-import { GUARDIAN_ENTRIES, PREDATOR_ENTRIES, PREDATOR_ORDER, ROAD_ENTRIES, predatorMet, roadMet } from '../game/journal.ts';
+import { GUARDIAN_ENTRIES, PREDATOR_ENTRIES, PREDATOR_ORDER, ROAD_ENTRIES, THORNBARK_ENTRY, predatorMet, roadMet } from '../game/journal.ts';
 import { WORLD_STORIES } from '../game/storyWorlds.ts';
 import type { EntryNames } from '../game/pokeyJournal.ts';
 import { THORNBARK_LEVEL } from '../game/secret.ts';
@@ -100,6 +100,7 @@ export const Satchel: React.FC<Props> = (p) => {
       ...PREDATOR_ORDER.filter((id) => PREDATOR_ENTRIES[id].first === w && predatorMet(id, store.seen, levels)).map((id) => ({ id, name: PREDATOR_ENTRIES[id].name })),
       ...ROAD_ENTRIES.filter((r) => r.first === w && roadMet(r, levels, store.seen)).map((r) => ({ id: r.id, name: r.name })),
       ...GUARDIAN_ENTRIES.filter((g) => g.world === w && levels.some((l) => l.worldIndex === w && l.miniIndex === 10 && l.completed)).map((g) => ({ id: g.art, name: g.name })),
+      ...(thornHeart && w === THORNBARK_ENTRY.world ? [{ id: THORNBARK_ENTRY.art, name: THORNBARK_ENTRY.name }] : []),
     ];
     const mine = FINDS.filter((f) => f.world === w);
     const have = mine.filter((f) => finds.includes(f.id));
@@ -140,7 +141,7 @@ export const Satchel: React.FC<Props> = (p) => {
         {tab === 'trophies' && <TrophiesTab ctx={ctx} choice={p.choice} onChoice={p.onChoice} />}
         {tab === 'journal' && <JournalBook stages={journalStages} records={p.records} names={names} extra={extra} />}
         {tab === 'scenes' && <ScenesTab progress={progress} onPlay={p.onPlayScenes} />}
-        {tab === 'creatures' && <CreaturesTab store={store} levels={levels} />}
+        {tab === 'creatures' && <CreaturesTab store={store} levels={levels} thornHeart={thornHeart} />}
       </div>
     </div>
   );

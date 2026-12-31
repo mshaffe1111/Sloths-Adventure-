@@ -32,7 +32,6 @@ import { letTitleGo } from './components/title/TitleScene.tsx';
 import { StoryPlayer } from './game/../components/StoryPlayer.tsx';
 import { INTRO_PANELS, WORLD_GATE, WORLD_MID, WORLD_STORIES, bossPanels, bossSpeaksFirst, thornbarkPanels } from './game/story.ts';
 import { MEMORIES, endTagPanels, finalePanels, loadMemories, nextAfterBoss, saveMemories, withMemory, type MemoryId } from './game/storyChapters.ts';
-import { victoryPanels } from './game/victoryScenes.ts';
 import { WORLDS_DATA } from './game/worldsData.ts';
 import { StatusModals } from './game/../components/StatusModals.tsx';
 import { BossIntroCard } from './components/BossCards.tsx';
@@ -57,6 +56,7 @@ import { inAppOf } from './game/deviceInfo.ts';
 import { markSlowTipShown, slowTipShown, slowTipText } from './game/slowTip.ts';
 import { BadgeToast } from './components/BadgeToast.tsx';
 import { applyUpdate, autoUpdateAllowed } from './game/updates.ts';
+import { backTo, cardUp } from './game/notThere.ts'; // (ENG-W6LEAF)
 import { ControlTestDone, ControlTestGate, RecordingBadge, ctestLevelFor } from './components/ControlTestGate.tsx';
 import { KIT_STAGE_ID, kitStageConfig, setKitStart } from './game/kitStage.ts';
 import { FEEL_PAIR_ID, feelPairConfig } from './game/feelPairStage.ts';
@@ -67,7 +67,7 @@ import { threadFixtureConfig, threadFixtureFor } from './game/threadFixtureStage
 import { FeelPairClock } from './components/FeelPairClock.tsx';
 import { ctestEnabled, isCtestStage, markCtestPlayed, recorder } from './game/playRecorder.ts';
 import { guardBack } from './game/backGuard.ts';
-import { DOT_STAGE_ID, MEECA_STAGE_ID, newStagesOn } from './game/extraStages.ts';
+import { DOT_STAGE_ID, MEECA_STAGE_ID, newStagesOn, stageTitle } from './game/extraStages.ts';
 import { midSceneAfter } from './game/midScene.ts';
 import { preloadStage, readyToStart } from './game/stagePreload.ts';
 import { READY_MS, readyBuiltStage } from './game/stageReady.ts';
@@ -204,7 +204,7 @@ export default function App() {
     const w = WORLDS_DATA[resumeLevel.worldIndex - 1] || WORLDS_DATA[0];
     return {
       where: `World ${w.id} · ${w.name}`,
-      stage: `Stage ${resumeLevel.id}`,
+      stage: stageTitle(resumeLevel.id),
       stars: allLevels.reduce((a, l) => a + (l.stars || 0), 0),
       cleared,
     };
@@ -589,6 +589,13 @@ export default function App() {
       launchEngine(fixture);
       return;
     }
+    // (the page has just renewed itself from a level's title card: straight back to that level, notThere.ts, ENG-W6LEAF)
+    const back = backTo(), on = back ? allLevels.find((l) => l.id === back) : undefined;
+    if (on) {
+      setActiveLevel(on);
+      launchEngine(on);
+      return;
+    }
     if (params.get('autostart') === '1') {
       // ?level=5-10 jumps straight to that stage (handy for checking a boss)
       const wanted = params.get('level');
@@ -906,6 +913,8 @@ export default function App() {
     // (every picture asked for from here until the stage opens is waited for: pictureHold.ts)
     // (and until they are in, the phone's line is theirs: the level's music comes after them, audio/line.ts; what is fetched ahead stops. What it opens with is fetched first, the floor before the forest, and only then is it built: nextFiles.ts)
     const unwatch = watchPictures();
+    // (and a picture that is not on the server any more: the page is of an older version and renews itself, once, or the picture is given up: notThere.ts, ENG-W6LEAF)
+    cardUp(lvl.id, inPlay, () => { launchSeq.current++; }); // (its end is the watch's: pictureHold.ts)
     whenPicturesIn(holdLine());
     stopAhead.current?.(); stopAhead.current = null;
     const waited = cardWaits(), first = openFirst(lvl.id, PICTURES_MS - 8000, () => seq === launchSeq.current).then(() => waited(performance.now() - launchAt));
@@ -943,7 +952,7 @@ export default function App() {
           // (the last few ride along: two lines in one frame are both said, DotGuide.tsx GuideFeed)
           onGuide: (text, seconds, passed, o) =>
             setGuideLine((g) => {
-              const line = { text, ms: seconds * 1000, n: (g?.n ?? 0) + 1, ...(passed ? { passed } : {}), ...(o?.teach ? { teach: true as const } : {}), ...(o?.gustLane !== undefined ? { gustLane: o.gustLane } : {}), ...(o?.lock ? { lock: true as const } : {}), ...(o?.who ? { who: o.who } : {}), ...(o?.warn ? { warn: true as const } : {}), ...(o?.laid ? { laid: true as const } : {}), ...(o?.pastX !== undefined ? { pastX: o.pastX } : {}), ...(o?.lost ? { lost: o.lost } : {}), ...(o?.about?.length ? { about: o.about } : {}), ...(o?.closes ? { closes: o.closes } : {}), ...(o?.thing ? { thing: o.thing } : {}), ...(o?.moment ? { moment: o.moment } : {}), ...(o?.place ? { place: o.place } : {}), ...(o?.room !== undefined ? { room: o.room } : {}), ...(o?.leaves !== undefined ? { leaves: o.leaves } : {}) };
+              const line = { text, ms: seconds * 1000, n: (g?.n ?? 0) + 1, ...(passed ? { passed } : {}), ...(o?.teach ? { teach: true as const } : {}), ...(o?.gustLane !== undefined ? { gustLane: o.gustLane } : {}), ...(o?.lock ? { lock: true as const } : {}), ...(o?.who ? { who: o.who } : {}), ...(o?.warn ? { warn: true as const } : {}), ...(o?.laid ? { laid: true as const } : {}), ...(o?.waitMs ? { waitMs: o.waitMs } : {}), ...(o?.pastX !== undefined ? { pastX: o.pastX } : {}), ...(o?.lost ? { lost: o.lost } : {}), ...(o?.about?.length ? { about: o.about } : {}), ...(o?.closes ? { closes: o.closes } : {}), ...(o?.thing ? { thing: o.thing } : {}), ...(o?.moment ? { moment: o.moment } : {}), ...(o?.place ? { place: o.place } : {}), ...(o?.room !== undefined ? { room: o.room } : {}), ...(o?.leaves !== undefined ? { leaves: o.leaves } : {}) };
               return { ...line, recent: [...(g?.recent ?? []).slice(-5), line] };
             }),
           onStageStats: (s) => {
@@ -1265,7 +1274,7 @@ export default function App() {
       <ScreenVeil
         screen={screen}
         stage={{
-          kicker: activeLevel.secret ? 'Secret stage' : `World ${activeLevel.worldIndex} · Stage ${activeLevel.id}`,
+          kicker: activeLevel.secret ? 'Secret stage' : `World ${activeLevel.worldIndex} · ${stageTitle(activeLevel.id)}`,
           name: activeLevel.name,
         }}
       />
@@ -1435,8 +1444,7 @@ export default function App() {
           panels={
             activeLevel.secret
               ? thornbarkPanels('defeat')
-              : victoryPanels(activeLevel.worldIndex, (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName) ??
-                bossPanels(activeLevel.worldIndex, 'defeat', (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName)
+              : bossPanels(activeLevel.worldIndex, 'defeat', (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName)
           }
           finishLabel="Onward"
           onFinish={() => {
@@ -1506,7 +1514,7 @@ export default function App() {
       {/* The ending: it carries a line for every keepsake the player found */}
       {screen === 'ending_story' && (
         <StoryPlayer
-          panels={finalePanels(foundIds)}
+          panels={finalePanels(foundIds, thornHeart)}
           finishLabel="The End" finishIcon="heart"
           onFinish={() => setScreen(endTagPanels(foundIds, thornHeart).length ? 'ending_tag' : 'story_ending')}
         />
