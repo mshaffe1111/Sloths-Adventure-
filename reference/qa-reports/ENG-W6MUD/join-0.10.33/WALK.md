@@ -30,3 +30,7 @@
 - The store build (its test skips itself without one), roadmapcheck, timecheck, the keyboard check, the paint check: with REL-52.
 - The draw check of 6-10: its old fight is owed, a new one takes its place.
 - w1Arc19 test 11 (TODO, R-165.312), chaseBots' old TODO. A real phone.
+
+## Afterwards (5:16 PM)
+THE LAST FROZEN HASH is 89d4e7a24617995d375ce4b36c3fb37480e33c52 = the tree above and the hit spark (ENG-W6LEAF), nothing else. On it: types, build, chunks, file list, art, known, green, generality, joinlists; buildcheck alone PASS; lock 103 of 103 as in 0.10.32; draw check of 10-10 three times and every other guardian but 6-10, 4-1 and 2-6 once, 28 of 28 PASS; 139 test files that read the engine or the particles, green. The whole list and the clip check ran one commit earlier.
+On 41abfe22f9 by REL-52: roadmapcheck, timecheck, store build with its test 5 of 5, paint check in three parts, 35 new and changed test files, all PASS. THE KEYBOARD CHECK WAS RED: the search for style names read the 18 seed lists (2 MB of numbers), and the development page took 85 s to open. Cured by REL-52 with one line in src/index.css, as the first commit of their layer, once the lead has said yes; same style sheet to the byte.
