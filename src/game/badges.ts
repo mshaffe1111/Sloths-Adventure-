@@ -427,11 +427,11 @@ export const BADGES: BadgeDef[] = [
     (c) => JOURNAL_CARDS.every((id) => cardMet(id, c.store.seen, c.levels)),
     { progress: (c) => count(JOURNAL_CARDS.filter((id) => cardMet(id, c.store.seen, c.levels)).length, JOURNAL_CARDS.length) }),
   one('thorn_finder', 'Thorn Finder', 'silver', 'key', 'key', 'Find the secret gate', (c) => c.gateFound),
-  one('not_one_scratch', 'Not One Scratch', 'silver', 'bird', 'hummingbird', "Fly Dot through the General's netting (4-D) without a single scratch",
+  one('not_one_scratch', 'Not One Scratch', 'silver', 'bird', 'hummingbird', "Fly Dot through the General's netting without a single scratch",
     (c) => won(c) && c.stage!.id === '4-D' && c.stage!.scratches === 0),
   // (the stage was rebuilt as five puzzle rooms, 2026-10-28: nobody catches her until the end, so the medal is for working them out
   // alone; its id stays, so a medal already won stays won)
-  one('unseen_carver', 'Her Own Way', 'silver', 'carving', 'stealth', "Carve all five of Meeca's warnings (5-M) without asking Flicker for a hint",
+  one('unseen_carver', 'Her Own Way', 'silver', 'carving', 'stealth', "Carve all five of Meeca's warnings without asking Flicker for a hint",
     (c) => won(c) && c.stage!.id === '5-M' && c.stage!.hints === 0),
   one('quiet_wings', 'Quiet Wings', 'silver', 'moon', 'hummingbird', "Clear all ten stages of a world with Dot's help set to Quiet",
     (c) => quietWorld(c.store), { progress: (c) => count(quietBest(c.store), 10) }),
