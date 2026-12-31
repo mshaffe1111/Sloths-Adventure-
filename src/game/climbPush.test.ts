@@ -197,6 +197,14 @@ test('AT THE TOP OF VINES SIDE BY SIDE, where a side pressed takes him out over 
   }
   assert.deepEqual(bad, []);
 }));
+test('... but WHERE A PUSH HELD GOES ON (9-8) a calm push at the top takes him out over it, as it did there before; only one that lifts at once does not start him out (12-31)', () => all(() => {
+  const bad: string[] = [];
+  for (const w of [390, 844]) for (const [at, d] of [[0, 1], [0, -1], [1, -1], [2, 1]] as const) for (const [px, ms, hold, out] of [[60, 300, 300, true], [60, 200, 200, true], [32, 100, 0, false], [32, 60, 0, false]] as const) {
+    const r = HOLDS['two vines, a push held goes on'].make(w); r.r.climb(r.r.vines[at], 904); r.clear(); r.run(500); assert.ok(r.p.climbing); let off = false; thumb(r, 'touch', [[ms, px * d, 0]], hold, () => { off ||= !r.p.climbing; }); r.run(1200, () => { off ||= !r.p.climbing; });
+    if (off !== out) bad.push(`${w}: vine ${at}, ${px * d} px in ${ms} ms, held ${hold}: ${off ? 'off' : 'stays'}`);
+  }
+  assert.deepEqual(bad, []);
+}));
 test('AND AT THE EDGE, WITH NO VINE THAT WAY, a full quick push lets go as it always did: once it has been held a third of a second. Let go sooner he stays on his vine; a flick up and over leaves it at once (the lead, 12-31)', () => all(() => {
   const bad: string[] = [];
   for (const w of [390, 844]) for (const [at, d] of [[1, 1], [2, -1]] as const) for (const [name, pts, hold, off] of [['full push, let go after 0.2 s', [[100, 60, 0]], 200, false], ['full push, held 0.5 s', [[100, 60, 0]], 500, true], ['calm push, held 0.9 s', [[300, 60, 0]], 900, false], ['flick up and over', [[100, 45, -45]], 10, true]] as Array<[string, Array<[number, number, number]>, number, boolean]>) {

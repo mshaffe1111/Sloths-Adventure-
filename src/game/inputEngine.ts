@@ -74,6 +74,8 @@ export class InputEngine {
   public atVine = false;
   /** he climbs one of several vines side by side, and there is one to push him to on this side (vineField.ts; touchGestures.ts onField) */
   public onField: 'left' | 'right' | 'both' | null = null;
+  /** ... and he hangs at their top, where a side pressed takes him out over it (touchGestures.ts fieldTop) */
+  public fieldTop = false;
   /** how many steps the game has taken, each of which has read what is held (touchGestures.ts steps) */
   public steps = 0;
   /** the engine says he stands inside a bush (or fern) a watcher's stretch hides him in: there a slide down hides him even mid-run */
