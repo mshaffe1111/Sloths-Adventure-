@@ -32,6 +32,9 @@ Whoever sat on her has her after him: once, and on Normal once more, aimed where
 - What sits on the ground is laid on it, never cut off at it.
 - A hand that knows everything dithers where she covers the lane he chose: help has to make the world stand still, not only easier.
 
+- What a frame takes from you it may use twice: `mouth().head` places her words AND says where her face is. A box made wide for the first told Dot a face as wide as her wings.
+- Play on the joined tree before you call it done: the card that stayed 14 s was in neither half alone.
+
 ## Open
 1. A hop that clears her 0.3 s early or late (the lead's rule, for a child) is one the code's ordinary hand nearly never misses: what she costs a person is to be read off persons.
 2. No child has played it, and no phone has shown it. She is cut from 360 px frames: a little soft on a very sharp one.
