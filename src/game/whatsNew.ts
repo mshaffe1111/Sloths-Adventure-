@@ -20,6 +20,21 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.32',
+    date: '2026-12-31',
+    title: 'No punches needed',
+    items: [
+      'Six guardians, six new ways past them: 1-10, 2-10, 3-10, 4-10, 5-10 and 9-10!',
+      '1-10: a very long snake chases me. Round and round and... oh. A knot!',
+      '2-10: a crocodile king bites everything but his own back. Guess where I\'m standing!',
+      '3-10: a big scary cat. But he IS a cat, and I have a little light.',
+      '4-10: excuse me, may I stand on your back? And whose egg is this?',
+      '5-10: tea with a spider. The cups come faster and faster. Catch!',
+      '9-10: the Drake throws hot coals. Nobody ever knocked one BACK before.',
+      'I duck right away now. And somebody is waiting in a very hidden place!',
+    ],
+  },
+  {
     version: '0.10.31',
     date: '2026-12-31',
     title: 'Full hands',
