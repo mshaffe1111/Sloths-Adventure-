@@ -72,6 +72,6 @@
     {"id": "storyTipScan", "run": "npx tsx tools/engine/storyTipScan.ts --check", "minutes": 0.3},
     {"id": "teachFirstScan", "run": "npx tsx tools/engine/teachFirstScan.ts --check --seeds 20", "minutes": 4.1},
     {"id": "registrycheck", "run": "npx tsx tools/engine/registrycheck.ts", "minutes": 3.1},
-    {"id": "buildcheck", "run": "npm install --no-save --no-audit --no-fund --legacy-peer-deps playwright@1.63.0 && npx playwright install --with-deps chromium && node tools/perf/buildcheck.mjs", "minutes": 0.5}
+    {"id": "buildcheck", "run": "npm install --no-save --no-audit --no-fund --legacy-peer-deps playwright@1.63.0 && npx playwright install --with-deps chromium && node tools/perf/buildcheck.mjs", "minutes": 3.5}
   ]
 }

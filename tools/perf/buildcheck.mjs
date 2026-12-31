@@ -1,60 +1,93 @@
 /**
- * The build-time check (PERFORMANCE-RULES §1, the lead 11-06): a rolled stage is built on the main thread when Play starts, so its build
- * is judged as a phone feels it. Chromium with the CPU slowed 4x (CDP Emulation.setCPUThrottlingRate), 1-1 (or BUILDCHECK_STAGE, any listed
- * stage, on its own kit) built on N of its proven seeds,
- * Normal and Easy (one build a play: Play draws a proven seed and replays its plan, gen2/seedList.ts buildPlayStage); FAIL when the p95 of
- * either is over the budget.
- *   node tools/perf/buildcheck.mjs              (about 2-4 minutes; exit 1 over budget)
+ * The build-time check (PERFORMANCE-RULES §1, the lead 11-06; every stage and the first build, 12-30): a rolled stage is built on the main
+ * thread as Play starts, so its build is judged as a phone feels it: Chromium with the CPU slowed 4x (CDP Emulation.setCPUThrottlingRate),
+ * every stage with a proven list, on its own kit, N of its proven seeds, Normal and Easy (one build a play: Play draws a proven seed and
+ * lays its plan, gen2/seedList.ts buildPlayStage).
+ *
+ * The code is the shipped form of it: built and made small as the game's is, its generator compiled as it loads (compileahead.mjs).
+ *
+ * THE FIRST BUILD COUNTS: it is the one a player meets after Continue, the code still cold (until 12-30 it was the check's warm-up, over 400 ms,
+ * and only 1-1 was judged, while 1-6 stood still 11 s). So each setting gets a browser of its own, and the clock runs from its first build.
+ * IT JUDGES THE CODE, NOT THE MACHINE: the same builds are timed in PAGES fresh browsers and each build counts with its middle time: a hiccup
+ * hits one browser, what makes the code slower hits them all. A setting that comes out over is timed in PAGES + 1 more, and the middle of them
+ * all judges (never the better half). FAIL when any build's middle time is over the budget.
+ *   node tools/perf/buildcheck.mjs              (exit 1 over budget, 2 when it could not run)
  *   BUILDCHECK_BUDGET=<ms> BUILDCHECK_N=<n>      (the budget, 150 ms; the builds a setting, 30)
- *   BUILDCHECK_STAGE=1-4                         (another listed stage, ENG-26h: a tower's walk-off judge is paid at load)
+ *   BUILDCHECK_PAGES=<n>                         (the fresh browsers a setting, 5; an odd number)
+ *   BUILDCHECK_STAGE=1-4,2-1                     (these stages only)
+ *   BUILDCHECK_SLOW=<percent>                    (every build made this much slower by a busy wait: the proof that the check turns red)
  */
-import { spawn } from 'node:child_process';
-import net from 'node:net';
+import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { build } from 'vite';
+import { genStamp } from '../engine/genStamp.mjs';
+import { compileAhead } from './compileahead.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
 const { chromium } = createRequire(import.meta.url)('playwright');
 const BUDGET = Number(process.env.BUILDCHECK_BUDGET ?? 150);
 const N = Number(process.env.BUILDCHECK_N ?? 30);
-const STAGE = process.env.BUILDCHECK_STAGE ?? '1-1';
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const port = await new Promise((res) => { const s = net.createServer(); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => res(p)); }); });
-const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
-let out = '';
-vite.stdout.on('data', (d) => (out += d));
-vite.stderr.on('data', (d) => (out += d));
-const stop = () => { try { process.kill(-vite.pid); } catch { /* gone */ } };
+const PAGES = Number(process.env.BUILDCHECK_PAGES ?? 5);
+const SLOW = Number(process.env.BUILDCHECK_SLOW ?? 0);
+if (!(PAGES >= 1 && PAGES % 2 === 1)) { console.error(`buildcheck: BUILDCHECK_PAGES is ${PAGES}: an odd number, so there is a middle one`); process.exit(2); }
+// (the page as the game ships its code: built, small, with the line that has the generator compiled as it loads; every browser gets the same files)
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'buildcheck-'));
+const TYPES = { html: 'text/html', js: 'text/javascript' };
+const srv = http.createServer((q, r) => {
+  const f = path.join(dir, decodeURIComponent(new URL(q.url, 'http://x').pathname));
+  if (!f.startsWith(dir) || !fs.existsSync(f)) { r.writeHead(404); return void r.end(); }
+  r.writeHead(200, { 'content-type': TYPES[f.split('.').pop()] ?? 'application/octet-stream' });
+  fs.createReadStream(f).pipe(r);
+});
 let code = 0;
 try {
-  for (let i = 0; i < 120 && !/Local:|ready in/.test(out); i++) await sleep(500);
-  if (!/Local:|ready in/.test(out)) throw new Error('vite did not start: ' + out);
-  const browser = await chromium.launch();
-  const page = await browser.newPage();
-  await page.goto(`http://127.0.0.1:${port}/tools/perf/buildtime.html?stage=${encodeURIComponent(STAGE)}`);
-  await page.waitForFunction(() => document.getElementById('s')?.textContent === 'ready', null, { timeout: 120000 });
-  // (one build warm before the clock: the modules' first run, as a phone's first Play after the map would have)
-  await page.evaluate(() => window.buildTimes(1, 'normal'));
-  const cdp = await page.context().newCDPSession(page);
-  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  const p95 = (xs) => { const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.ceil(0.95 * s.length) - 1)]; };
-  const lines = [];
-  let over = false;
-  for (const d of ['normal', 'easy']) {
-    const ms = await page.evaluate(([n, d]) => window.buildTimes(n, d), [N, d]);
-    const s = [...ms].sort((a, b) => a - b), p = p95(ms);
-    if (p > BUDGET) over = true;
-    lines.push(`  ${d}: p50 ${s[Math.floor(s.length / 2)].toFixed(0)} ms, p95 ${p.toFixed(0)} ms, max ${s[s.length - 1].toFixed(0)} ms (${N} builds, CPU x4)${p > BUDGET ? `  OVER ${BUDGET} ms` : ''}`);
+  await build({ configFile: false, root, base: '/', logLevel: 'error', define: { __GEN_STAMP__: JSON.stringify(genStamp()) }, plugins: [compileAhead()], build: { outDir: dir, emptyOutDir: true, copyPublicDir: false, chunkSizeWarningLimit: 1e6, rollupOptions: { input: path.join(root, 'tools/perf/buildtime.html') } } });
+  const port = await new Promise((res) => srv.listen(0, '127.0.0.1', () => res(srv.address().port)));
+  /** a fresh browser on a stage's page, slowed; `f` asks it, and it is closed */
+  const fresh = async (stage, f) => {
+    // (a whole new browser each time: a second page of the same one would start with the first one's compiled code)
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await page.goto(`http://127.0.0.1:${port}/tools/perf/buildtime.html?stage=${encodeURIComponent(stage)}`);
+      await page.waitForFunction(() => document.getElementById('s')?.textContent !== 'loading', null, { timeout: 120000 });
+      const said = await page.evaluate(() => document.getElementById('s').textContent);
+      if (said !== 'ready') throw new Error(`${stage}: ${said}`);
+      const cdp = await page.context().newCDPSession(page);
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+      return await f(page);
+    } finally {
+      await browser.close();
+    }
+  };
+  const middle = (xs) => [...xs].sort((a, b) => a - b)[xs.length >> 1];
+  const all = await fresh('1-1', (p) => p.evaluate(() => window.listedStages)), stages = process.env.BUILDCHECK_STAGE?.split(',') ?? all;
+  const none = stages.filter((s) => !all.includes(s));
+  if (none.length || !stages.length) throw new Error(`no proven list: ${none.join(', ') || 'none asked'}`);
+  const over = [], t0 = Date.now();
+  for (const stage of stages) for (const d of ['normal', 'easy']) {
+    const runs = [];
+    const time = async (more) => { for (let k = 0; k < more; k++) runs.push(await fresh(stage, (p) => p.evaluate(([n, d, slow]) => window.buildTimes(n, d, slow), [N, d, SLOW]))); };
+    const eachNow = () => Array.from({ length: N }, (_, i) => middle(runs.map((r) => r[i])));
+    await time(PAGES);
+    // (over: a disturbance that lasted a few browsers, or the code? As many again and one, and the middle of them ALL judges)
+    if (eachNow().some((ms) => ms > BUDGET)) await time(PAGES + 1);
+    const each = eachNow(), later = Math.max(0, ...each.slice(1)), bad = each.some((ms) => ms > BUDGET);
+    if (bad) over.push(`${stage} ${d}`);
+    console.log(`${bad ? '✗' : '✓'} ${stage} ${d}: the first build ${Math.ceil(each[0])} ms (${runs.map((r) => r[0].toFixed(0)).join(' ')}), the slowest of the ${N - 1} after it ${later.toFixed(0)}${bad ? `  OVER ${BUDGET} ms` : ''}`);
   }
-  await browser.close();
-  console.log(`buildcheck (${STAGE}, budget p95 <= ${BUDGET} ms at CPU x4): ${over ? 'FAIL' : 'PASS'}\n${lines.join('\n')}`);
-  code = over ? 1 : 0;
+  console.log(`buildcheck (${stages.length} stages, both settings, ${N} builds, each its middle time over ${PAGES} fresh browsers, CPU x4; budget ${BUDGET} ms${SLOW ? `; PLANTED ${SLOW}% slower` : ''}): ${over.length ? `FAIL: ${over.join(', ')}` : 'PASS'} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+  code = over.length ? 1 : 0;
 } catch (e) {
-  console.error('buildcheck: could not run:', e.message);
+  console.error('buildcheck: FAIL:', e.message);
   code = 2;
 } finally {
-  stop();
+  srv.close();
+  fs.rmSync(dir, { recursive: true, force: true });
 }
 process.exit(code);
