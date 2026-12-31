@@ -13,8 +13,7 @@ import { MEECA, warmStoryMeeca } from './jennifurSprite.ts';
 import { releaseHd } from './storyHd.ts';
 import { actorDx, footing, followScroll, GROUNDED, groundOf, shadowFor, showActor, type StoryCharacter } from './storyActors.ts';
 import { boundThornbark } from './thornbarkArt.ts';
-import { freedThornbark } from './thornbarkSprite.ts';
-import { drawMilo } from './miloVariants.ts';
+import { comesIn, freedThornbark } from './thornbarkSprite.ts';
 import type { StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
 import { drawGiant, giantK } from './storyGiant.ts';
 import { drawStatue, statueK } from './storyStatue.ts';
@@ -46,20 +45,6 @@ export const SCENE_W = 960;
 export const SCENE_H = 540;
 /** a plate's scene part (its bottom) as a share of its width: the old 1024 x 572 plates */
 export { PLATE_BASE };
-
-
-function makePlayer(pose: SceneActor['pose'], facing: 1 | -1): PlayerState {
-  return {
-    x: 0, y: 0, vx: 0, vy: 0, width: 44, height: 48, facing, grounded: true, climbing: false,
-    ducking: pose === 'duck', punching: pose === 'punch', punchTimer: pose === 'punch' ? 0.1 : 0,
-    punchType: 'normal', kicking: false, kickTimer: 0, attackType: pose === 'punch' ? 'punch' : 'none',
-    jumpsLeft: 2, isDoubleJumping: false, somersaultAngle: 0, megaCharge: 0, hp: 5, maxHp: 5,
-    fruitsCollected: 0, relicsFound: 0, crittersRescued: 0, enemiesDefeated: 0, invincibleTimer: 0,
-    walkCycle: 0, squashX: 1, squashY: 1, targetScaleX: 1, targetScaleY: 1,
-  };
-}
-
-
 
 let silCanvas: HTMLCanvasElement | null = null;
 /** Draw something as a flat dark silhouette (works regardless of nested ctx.filter calls). */
@@ -982,13 +967,8 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
       // (a great old sloth: he sits, and is taller than Pokey all the same)
       const big = 0.82; ctx.scale(s * big, s * big);
       // (bound: the thorns speak out of him, `angry`, or he does himself; and once he is free the same, his eyes shut, a sprig on his head: the lead, 12-26 and 12-29. As he sits in his level, so nothing jumps from the scene to it)
-      const shown = a.beaten ? freedThornbark(ctx) : boundThornbark(ctx, !!a.angry);
+      const k = comesIn(!!a.beaten, performance.now()); if (k > 0) { ctx.globalAlpha *= k; if (a.beaten) freedThornbark(ctx); else boundThornbark(ctx, !!a.angry); }
       ctx.restore();
-      if (!shown) {
-        ctx.scale(s * 1.3, s * 1.3);
-        const p = makePlayer(a.angry ? 'punch' : 'idle', 1);
-        drawMilo(ctx, a.beaten ? 5 : 7, p, t);
-      }
       break;
     }
     case 'boss': {

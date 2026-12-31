@@ -91,15 +91,21 @@ function him(c: Ctx, H: ThornbarkRoom, red: number, host: PieceHost) {
   if (saysRun(H)) says(c, 'Run.', x - 30, y - 322, 30);
 }
 /** what holds him: two of the thorns, across him */
-const bonds = (c: Ctx) => { vine(c, bent([-74, -6], [6, -178], [118, -60], 16), 14, true, true); vine(c, bent([-66, -128], [26, -74], [96, -176], 16), 13, true, true); };
+const bonds = (c: Ctx, off?: { im: HTMLImageElement; x: number; y: number }) => { vine(c, bent([-74, -6], [6, -178], [118, -60], 16), 14, true, true, off); vine(c, bent([-66, -128], [26, -74], [96, -176], 16), 13, true, true, off); };
 const redEye = (c: Ctx, red: number) => { const ex = -88, ey = -242.6; glow(c, ex, ey, 17, '255, 70, 44', 0.7 * red); c.globalAlpha = red; c.fillStyle = C.red; oval(c, ex, ey, 6.4, 4.4, 0.35); c.fill(); c.fillStyle = '#ffe0b0'; oval(c, ex - 1, ey, 2.4, 1.9, 0.35); c.fill(); };
 const iris = (c: Ctx, x: number, y: number) => { c.fillStyle = '#34281a'; oval(c, x, y, 5.2, 5.1); c.fill(); c.fillStyle = '#8a7440'; oval(c, x, y + 0.4, 4.3, 4.2); c.fill(); c.fillStyle = C.ink; oval(c, x, y + 0.2, 2.7, 2.9); c.fill(); c.fillStyle = '#fffdf4'; oval(c, x - 1.3, y - 1.3, 1.3, 1.2); c.fill(); };
-/** THE SCENE BEFORE HIS LEVEL (storyArt.ts): the same old sloth in the same thorns, sitting with his feet at 0, 0 and looking right; the thorns speak out of him (red), or he does. False: his sheet is not in yet */
+/** his two sitting pictures and the vine round him alone, for the story (tools/art/thornbark/bound.py, cut from the sheet above): it does not wait for his whole level */
+const BOUND = new URL('../assets/bosses/thornbark-bound.webp', import.meta.url).href; let bound: HTMLImageElement | null = null, boundAsked = false;
+export function boundReady(): boolean {
+  if (!boundAsked && typeof Image !== 'undefined') { boundAsked = true; const im = new Image(); trackAtlas(im, BOUND, () => { bound = im; }, () => { boundAsked = false; }, () => { bound = null; boundAsked = false; }); }
+  return !!bound;
+}
+/** THE SCENE BEFORE HIS LEVEL (storyArt.ts): the same old sloth in the same thorns, sitting with his feet at 0, 0 and looking right; the thorns speak out of him (red), or he does. False: his picture is not in yet */
 export function boundThornbark(c: Ctx, thorns: boolean): boolean {
-  if (!thornbarkReady()) return false; const k = 0.25 / K; c.save(); c.scale(-k, k); c.translate(21, 0); put(c, thorns ? 'sleeps' : 'wakes'); if (!thorns) iris(c, -95.4, -228);
+  if (!boundReady()) return false; const k = 0.25 / K, F = FR.sleeps, sits = () => c.drawImage(bound!, thorns ? 0 : F.w + 2, 0, F.w, F.h, -F.ax * K, -F.ay * K, F.w * K, F.h * K); c.save(); c.scale(-k, k); c.translate(21, 0); sits(); if (!thorns) iris(c, -95.4, -228);
   // (the story's veil lies over him: a little lighter than he is painted, as he is when he is free)
-  c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= 0.4; put(c, thorns ? 'sleeps' : 'wakes'); c.restore(); if (!thorns) iris(c, -95.4, -228);
-  c.save(); if (thorns) redEye(c, 1); c.restore(); bonds(c); c.restore(); return true;
+  c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= 0.4; sits(); c.restore(); if (!thorns) iris(c, -95.4, -228);
+  c.save(); if (thorns) redEye(c, 1); c.restore(); bonds(c, { im: bound!, x: 0, y: F.h + 2 }); c.restore(); return true;
 }
 /** a line of points bent from a to c past b */
 const bent = (a: readonly [number, number], b: readonly [number, number], e: readonly [number, number], n = 12) => Array.from({ length: n + 1 }, (_, i) => { const u = i / n, v = 1 - u; return [v * v * a[0] + 2 * u * v * b[0] + u * u * e[0], v * v * a[1] + 2 * u * v * b[1] + u * u * e[1]] as [number, number]; });
@@ -199,15 +205,15 @@ function arm(c: Ctx, H: ThornbarkRoom, a: Arm) {
 }
 // ROUND THREE
 /** a thorn branch from here to there, painted (sheet.py `rope`, `strand`: slices of it laid along the line): `w` thick, thinner to its far end when that is `free` */
-function vine(c: Ctx, pts: ReadonlyArray<readonly [number, number]>, w: number, free = false, both = false) {
-  const thick = w > 11, q = thick ? FR.rope : FR.strand, k = thick ? w / 38 : w / 17, step = Math.max(6, w * 0.6), P: Pt[] = [], n = pts.length - 1; if (n < 1) return;
+function vine(c: Ctx, pts: ReadonlyArray<readonly [number, number]>, w: number, free = false, both = false, /** off another picture that holds the rope, there (the story's) */ off?: { im: HTMLImageElement; x: number; y: number }) {
+  const thick = w > 11, q = off ? { ...FR.rope, x: off.x, y: off.y } : thick ? FR.rope : FR.strand, k = thick ? w / 38 : w / 17, step = Math.max(6, w * 0.6), P: Pt[] = [], n = pts.length - 1; if (n < 1) return;
   for (let i = 0; i < n; i++) { const a = pts[Math.max(0, i - 1)], b = pts[i], d = pts[i + 1], e = pts[Math.min(n, i + 2)], m = Math.max(1, Math.round(Math.hypot(d[0] - b[0], d[1] - b[1]) / step)); for (let j = 0; j < m; j++) { const u = j / m, f = (z: 0 | 1) => 0.5 * (2 * b[z] + (d[z] - a[z]) * u + (2 * a[z] - 5 * b[z] + 4 * d[z] - e[z]) * u * u + (3 * b[z] - a[z] - 3 * d[z] + e[z]) * u ** 3); P.push([f(0), f(1)]); } } P.push([pts[n][0], pts[n][1]]);
   // (a very thick one is three of them wound round each other, each as it is painted)
   if (w > 20) { const every = 7, L = P.filter((_, i) => i % every === 0 || i === P.length - 1); for (const o of [0, 2.1, 4.2]) vine(c, L.map(([x, y], i) => { const [a, b] = L[Math.max(0, i - 1)], [d, e] = L[Math.min(L.length - 1, i + 1)], l = Math.hypot(d - a, e - b) || 1, q = Math.sin(i * 1.15 + o) * w * 0.3; return [x - ((e - b) / l) * q, y + ((d - a) / l) * q] as Pt; }), w * 0.52, free, both); return; }
   let run = 0; const N = P.length - 1, rest = P.map(() => 0); for (let i = N - 1; i >= 0; i--) rest[i] = rest[i + 1] + Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]);
   for (let i = 0; i < N; i++) {
     const [x, y] = P[i], [u, v] = P[i + 1], l = Math.hypot(u - x, v - y), thin = free ? Math.min(1, 0.3 + (both ? Math.min(rest[i], rest[0] - rest[i]) : rest[i]) / (w * 3.4)) : 1, sw = Math.min(q.w - 2, (l + 1.6) / k), sx = (run / k) % (q.w - sw); run += l;
-    c.save(); c.translate(x, y); c.rotate(Math.atan2(v - y, u - x)); c.drawImage(pic!, q.x + sx, q.y, sw, q.h, -0.8, -q.ay * k * thin, l + 1.6, q.h * k * thin); c.restore();
+    c.save(); c.translate(x, y); c.rotate(Math.atan2(v - y, u - x)); c.drawImage(off?.im ?? pic!, q.x + sx, q.y, sw, q.h, -0.8, -q.ay * k * thin, l + 1.6, q.h * k * thin); c.restore();
   }
   if (free) for (const [[x, y], [u, v]] of both ? [[P[N], P[N - 1]], [P[0], P[1]]] : [[P[N], P[N - 1]]]) spike(c, x, y, Math.atan2(y - v, x - u), 10 + w * 0.5, Math.max(2.4, w * 0.18));
 }
