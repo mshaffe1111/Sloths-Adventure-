@@ -310,9 +310,8 @@ export const TUNING = {
   trunkSideSpeed: 0.3,
   /** … or a push as far as it takes to walk (moveDead) that has gone on this long (ms): a climbing stroke often begins with a hook to the side, and is up or down by then (sidePush) */
   sideMs: 80,
-  /** … and one that lifts before it has: between vines side by side it is the push all the same if it went so far (px), twice as far across as up or down; it is said till a step of the game has heard it, so long at the most (ms); one said less than `pushSaidMs` before the lift may not have been heard yet (liftPush) */
+  /** … and one that lifts before it has: between vines side by side it is the push all the same if it went so far (px), twice as far across as up or down; it is said till a step of the game has heard it, so long at the most (ms); one said before the lift counts here too if no step has come since (liftPush) */
   pushLiftPx: 24,
-  pushSaidMs: 40,
   pushWaitMs: 400,
   /** … and, while he climbs, one that went this far across in its last moments (px in 150 ms): a thumb held up or down leans slowly, one that pushes goes */
   sideGoPx: 12,
@@ -525,6 +524,8 @@ export class TouchGestures {
   private heldDir: 'left' | 'right' | 'none' = 'none';
   /** (ENG-W6MUD) since when (ms) */
   private dirAt = -Infinity;
+  /** ... and after which step of the game (steps): on a slow phone a push can be said and over with none between, however long it lasted by the clock */
+  private dirStep = 0;
 
   private sink: GestureSink;
   private width: () => number;
@@ -1407,7 +1408,7 @@ export class TouchGestures {
   /** a push to the side that lifts as soon as it is made, between vines side by side and towards one (ENG-W5D; the lead's own thumb on 1-4, 12-31: 60 px in a tenth of a second was a push or nothing, as the page's clock
    *  fell, and 32 px in two tenths never one). Which way, if this was one. One that has pushed already in this touch, climbed, or lay there first is none; one said only just now is said on, or no step of the game would hear it */
   private liftPush(f: Finger): 'left' | 'right' | null {
-    if ((f.role !== 'mover' && f.role !== 'pending') || this.mover() || this.climbDir !== 0 || (this.dirAt >= f.t0 && (this.heldDir === 'none' || this.now - this.dirAt >= TUNING.pushSaidMs)) || f.jumped || f.flew || f.ducked || f.megaDone || f.flickClimb || this.now - f.t0 >= TUNING.freshMs) return null;
+    if ((f.role !== 'mover' && f.role !== 'pending') || this.mover() || this.climbDir !== 0 || (this.dirAt >= f.t0 && (this.heldDir === 'none' || (this.env?.steps?.() ?? 0) > this.dirStep)) || f.jumped || f.flew || f.ducked || f.megaDone || f.flickClimb || this.now - f.t0 >= TUNING.freshMs) return null;
     const on = this.vine() && !this.env?.fieldTop?.() ? this.env?.onField?.() : null, dx = f.x - f.x0, way = dx > 0 ? 'right' : 'left';
     if (this.heldDir !== 'none' && this.heldDir !== way) return null;
     return on && (on === 'both' || on === way) && Math.abs(dx) >= TUNING.pushLiftPx && Math.abs(dx) >= 2 * Math.abs(f.y - f.y0) ? way : null;
@@ -1428,7 +1429,7 @@ export class TouchGestures {
 
   private setDir(d: 'left' | 'right' | 'none') {
     if (d === this.heldDir) return;
-    this.heldDir = d; this.dirAt = this.now; // (ENG-W6MUD)
+    this.heldDir = d; this.dirAt = this.now; /* (ENG-W6MUD) */ this.dirStep = this.env?.steps?.() ?? 0;
     this.sink.move(d);
   }
 
