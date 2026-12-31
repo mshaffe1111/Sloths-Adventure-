@@ -8,6 +8,6 @@ const s=(t,x,y)=>d.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touc
 for(const [n,x0,run] of [['right',W*.72,0],['left',W*.28,0],['right-while-left-runs',W*.75,1],['the-running-thumb',W*.3,2]])for(const [px,ms,hold] of [[50,90,0],[50,90,400],[50,200,0]]){let y0=H*.55,x=x0,pts=[];const T2=(type,arr)=>d.send('Input.dispatchTouchEvent',{type,touchPoints:arr});
 let r=null;if(run){r={x:W*.2,y:H*.7,id:1};await T2('touchStart',[r]);for(let i=1;i<=6;i++){r.x+=8;await T2('touchMove',[r]);await p.waitForTimeout(16);}await p.waitForTimeout(350);}
 const a=await st();const t0=a.t;let f=run===2?r:{x,y:y0,id:2};const list=()=>run===1?[r,f]:[f];if(run!==2)await T2('touchStart',list());const yy=f.y;const k=5;for(let i=1;i<=k;i++){f.y=yy+px*i/k;await T2('touchMove',list());await p.waitForTimeout(ms/k);}
-if(!hold){if(run===1)await T2('touchEnd',[r]);else await T2('touchEnd',[]);}let seen=null;for(let i=0;i<14;i++){const z=await st();if(z.crouch.ducking){seen=(z.t-t0).toFixed(2);break;}await p.waitForTimeout(25);}
+if(!hold){if(run===1)await T2('touchEnd',[f]);else await T2('touchEnd',[]);}let seen=null;for(let i=0;i<14;i++){const z=await st();if(z.crouch.ducking){seen=(z.t-t0).toFixed(2);break;}await p.waitForTimeout(25);}
 if(hold===0&&px===50&&ms===90)await p.screenshot({path:`${out}/${w}-${n}.jpg`,type:'jpeg',quality:80});await T2('touchEnd',[]).catch(()=>{});console.log(w.padEnd(4),n.padEnd(22),ms+'ms',hold?'held  ':'lifted',seen?'DUCKS after '+seen+' s':'nothing');await p.waitForTimeout(1500);}
 await c.close();}await b.close();srv.close();})();
