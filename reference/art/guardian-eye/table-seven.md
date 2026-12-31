@@ -26,12 +26,15 @@ Hashes: 1-10 fd88bb4bcc, 2-10 93f573491e, 3-10 b80532d7d6, 4-10 cb9509d95d, 5-10
 
 **The nine: the lead said yes to all, built in `24c2c6ad231a0861448dae2d22cc3232dcfb21d3` (words) and `41501cdd466dc8975e0b4b4950f481168aada3b9` (2-10 on his back).** The menus with the new words: words-menus.jpg, 320 to 915 wide.
 
-## Two lines on the cleared card that no longer fit (I had written "fits" before the new scenes were made; the lead decides)
+## Two lines on the cleared card that no longer fitted (the lead: yes, both; built in `eb1f9451d050e9fe1d93bbae66c14b0a2fd25274`, with World 6's scene title "Half a Lunch")
 - 1-10, "An Itchy Collar": "Venom Fang scratches at his collar and pretends he is not watching you go." He sits tied in his knot now. -> "Venom Fang is working at his knot and pretends he is not watching you go. The collar itches."
 - 4-10, "On the Ground": "The Sky Sovereign stands on the ground and looks at it as if it might bite." She lies there with one wing round her chick. -> "The Sky Sovereign lies on the ground with one wing round her chick. Only for today, she says."
 
 ## S-1's cleared card (looked at, 8:30 PM)
 Words right ("He is free!", the Thorn Heart). Upright it had no picture: **made** `1d3b1f5ca3d5212bacc6309b0d164836b91acdf2`, S-1-cleared-card.jpg.
+
+## The scenes' titles in the satchel, as each level gives them
+The Knot, The Ferry, Only Resting, Who's Higher?, Table for Two, Half a Lunch (new), The Thousand-Year Itch, How the Dream Ends, For Visitors, General Iron-Claw Falls (as it is), Thornbark Freed. "... Falls" and the old tips on words-menus.jpg come from its base, which had none of the new levels.
 
 ## Not looked at
 The guardian's own end card in the level; the ending's row of guardians with everybody new (after the join). What's New is the lead's, with REL-52.
