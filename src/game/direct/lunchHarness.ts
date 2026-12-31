@@ -10,7 +10,7 @@ export const REAVER_TOY = '6-88';
 
 const bank = POOL.y - POOL.bank, C = COURSES, at = (i: number, x: number, up: number) => ({ start: C[i].x + x, floor: POOL.y - up, room: { x0: C[i].x - 700, x1: C[i].x + 700 } });
 export const REAVER_ROW: GuardianRow = {
-  cast: 'diner', name: 'Marsh Reaver', need: 3, easyNeed: 3, rounds: [at(0, -174, 128), { ...at(1, 0, 60), comes: 'set' }, { ...at(2, 130, 172), comes: 'set', faces: -1, opens: 3.4 }], seam: { secs: 2.4, dark: true }, windows: false,
+  cast: 'diner', name: 'Marsh Reaver', need: 3, easyNeed: 3, rounds: [at(0, -174, 128), { ...at(1, 0, 60), comes: 'set' }, { ...at(2, 130, 172), comes: 'set', faces: -1, opens: 3.4 }], seam: { secs: 2.4, dark: true }, windows: false, firstFree: false,
   words: [
     { when: 'opens', round: 0, text: 'Mm. Feet.' }, { when: 'cue', cue: 'excuse', round: 0, text: 'Excuse me.' }, { when: 'cue', cue: 'ate 1', round: 0, text: '...Oh. Fig.' }, { when: 'help', round: 0, who: 'Flicker', text: 'Stand over a fruit! He stabs up!' },
     { when: 'cue', cue: 'mine', text: 'Mine.', again: true }, { when: 'won', round: 0, text: 'That was the soup.' },

@@ -33,7 +33,11 @@ export function drawKebab(c: G, x: number, y: number, long: number, px: number, 
   let n = 0; needs.forEach((q, i) => { for (let k = 0; k < q; k++, n++) { const at = x1 - 12 * px - step * (n + 0.5 + 0.8 * i); if (n < on.length) { const f = FOOD[on[n]], s = (26 * px) / f.h * (on[n] === 'papaya' ? 1.15 : on[n] === 'jack' ? 1.7 : 1); drawFood(c, on[n], at, y, { hangs: true, k: s }); } else { c.fillStyle = INK; c.beginPath(); c.arc(at, y, 2.6 * px, 0, 7); c.fill(); } } }); c.restore();
 }
 /** a long vine from where it is tied to what hangs on it */
-export function drawVine(c: G, x0: number, y0: number, x1: number, y1: number): void { c.lineCap = 'round'; for (const [s, w] of [[INK, 9], ['#6c8f45', 5]] as const) { c.strokeStyle = s; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + 14, x1, y1); c.stroke(); } }
+export function drawVine(c: G, x0: number, y0: number, x1: number, y1: number, planks: ReadonlyArray<{ x0: number; x1: number; y: number }> = []): void {
+  // (behind the planks: left out where one is before it)
+  const cuts: number[] = [y0]; for (const p of [...planks].sort((a, b) => a.y - b.y)) { const x = x0 + ((x1 - x0) * (p.y + 16 - y0)) / (y1 - y0); if (p.y > y0 && p.y < y1 && x > p.x0 && x < p.x1) cuts.push(p.y + 2, Math.min(y1, p.y + 34)); } cuts.push(y1); c.lineCap = 'butt';
+  for (const [s, w] of [[INK, 9], ['#6c8f45', 5]] as const) { c.strokeStyle = s; c.lineWidth = w; c.beginPath(); for (let i = 0; i + 1 < cuts.length; i += 2) { const at = (y: number) => x0 + ((x1 - x0) * (y - y0)) / (y1 - y0); c.moveTo(at(cuts[i]), cuts[i]); c.lineTo(at(cuts[i + 1]), cuts[i + 1]); } c.stroke(); }
+}
 /** STAND-IN (ART-W6 paints it): his table on its raft, a white cloth, a plate, and one chair. `front`: the table alone, before him as he sits */
 export function drawTable(c: G, x: number, y: number, t: number, front: boolean): void {
   const b = y + 2 * Math.sin(t * 1.4); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 2.6; const box = (a: number, u: number, w: number, h: number, f: string, r = 4) => { c.fillStyle = f; c.beginPath(); c.roundRect(a, u, w, h, r); c.fill(); c.stroke(); };
@@ -50,3 +54,30 @@ export function drawReaver(c: G, x: number, y: number, out: number, o: { t: numb
   c.translate(x, 0); c.scale(1.25, 1.25); drawLurk(c, 27, (head - 30) / 1.25, -1, 1, 0, o.t, o.looks > 0); c.scale(0.8, 0.8); c.translate(-x, 0);
   c.fillStyle = '#fbf7ea'; c.strokeStyle = INK; c.lineWidth = 2.4; c.beginPath(); c.moveTo(x - 34, head + 52); c.quadraticCurveTo(x, head + 66, x + 34, head + 52); c.lineTo(x, head + 104); c.closePath(); c.fill(); c.stroke(); c.restore();
 }
+
+export type Look = 'up' | 'aims' | 'put' | 'glad';
+const OPEN = 0, SHUT = 1.06; /** (theVArt.ts drawLurk blinks by its clock: here the face is chosen) */
+let long: HTMLCanvasElement | null = null;
+/** STAND-IN (ART-W6 paints it): his long body going down into the dark, once baked */
+function body(): HTMLCanvasElement | null {
+  if (long || typeof document === 'undefined') return long; const c = document.createElement('canvas'), w = 190, h = 300; c.width = w * 2; c.height = h * 2; const g = c.getContext('2d'); if (!g) return null; g.scale(2, 2);
+  const f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, 'rgba(50, 44, 46, 0.9)'); f.addColorStop(0.35, 'rgba(46, 43, 47, 0.8)'); f.addColorStop(0.95, 'rgba(48, 54, 60, 0)'); g.fillStyle = f; g.beginPath(); g.moveTo(66, 0); g.bezierCurveTo(8, 22, 14, 120, 52, 188); g.bezierCurveTo(78, 236, 74, 268, 40, 298); g.lineTo(84, 298); g.bezierCurveTo(128, 262, 122, 226, 140, 186); g.bezierCurveTo(176, 118, 182, 22, 124, 0); g.closePath(); g.fill();
+  const b = g.createRadialGradient(95, 80, 8, 95, 80, 78); b.addColorStop(0, 'rgba(128, 112, 108, 0.42)'); b.addColorStop(1, 'rgba(128, 112, 108, 0)'); g.fillStyle = b; g.fillRect(17, 0, 156, 170); return (long = c);
+}
+/** himself under the gray, so big (`k`), the spear's line at x, his head on the side `side` of it: his painted face (theVArt.ts) and all of him under it. `deep`: so far under the skin of it (px) */
+export function drawHim(c: G, x: number, y: number, side: 1 | -1, there: number, o: { k: number; look: Look; arm: boolean; deep: number; t: number }): void {
+  if (there <= 0) return; const b = body(), k = o.k, was = c.globalAlpha, hx = 33 * side; c.save(); c.translate(x, y + o.deep); c.scale(k, k); c.globalAlpha = was * there; if (b) c.drawImage(b, hx - 80 + 2 * Math.sin(o.t * 1.7), 44, 160, 300); c.globalAlpha = was;
+  const f = (n: number, top: number, sulks = false) => drawLurk(c, 0, 0, side, there, top, n, sulks);
+  if (o.look === 'put') f(OPEN, 0, true); else if (o.look === 'glad') f(SHUT, 0); else if (o.arm) f(OPEN, 9); else f(OPEN, 0);
+  // (one eye shut as he aims: that half of his face from the picture with both shut)
+  if (o.look === 'aims' && !o.arm) { c.beginPath(); c.rect(hx + (side > 0 ? 0 : -60), 14, 60, 44); c.clip(); f(SHUT, 0); }
+  c.restore();
+}
+/** bubbles in a row, up the line where the spear will come (0..1) */
+export function drawRow(c: G, x: number, y: number, u: number): void { c.strokeStyle = 'rgba(243, 248, 246, 0.95)'; c.lineWidth = 2.4; for (let i = 0; i < 6; i++) { const v = u * 1.5 - i * 0.12; if (v <= 0 || v > 1) continue; c.beginPath(); c.arc(x + (i % 2 ? 3 : -3), y + 120 * (1 - v), 4 + 3 * v, 0, 7); c.stroke(); } }
+/** two ropes from a plank's ends up out of the picture */
+export function drawRopes(c: G, x0: number, x1: number, y: number, top: number): void { for (const x of [x0 + 16, x1 - 16]) for (const [s, w] of [[INK, 6], ['#a98a5c', 3.2]] as const) { c.strokeStyle = s; c.lineWidth = w; c.beginPath(); c.moveTo(x, top); c.lineTo(x, y + 4); c.stroke(); } }
+/** STAND-IN (ART-W6 paints it): the old root his raft lies on, from the bed */
+export function drawStump(c: G, x: number, y: number, bed: number): void { c.fillStyle = '#3d5048'; c.strokeStyle = INK; c.lineWidth = 3; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x - 70, y); c.bezierCurveTo(x - 48, y + 90, x - 56, y + 200, x - 120, bed); c.lineTo(x + 124, bed); c.bezierCurveTo(x + 52, y + 200, x + 46, y + 90, x + 70, y); c.closePath(); c.globalAlpha = 0.85; c.fill(); c.globalAlpha = 0.5; c.stroke(); c.globalAlpha = 1; }
+/** the water thrown up as the spear or he himself comes out of it, `u` through (0..1): a crown of drops, white */
+export function drawSplash(c: G, x: number, y: number, u: number): void { const was = c.globalAlpha; c.globalAlpha = was * (1 - u * u); c.fillStyle = '#f3f8f6'; c.strokeStyle = 'rgba(38, 38, 43, 0.55)'; c.lineWidth = 1.4; for (let i = 0; i < 9; i++) { const a = (i - 4) / 4, h = (70 - 26 * Math.abs(a)) * 4 * u * (1 - u * 0.62), r = 7 - 4 * u; c.beginPath(); c.ellipse(x + a * (22 + 44 * u), y - h, r * 0.75, r * 1.25, a * 0.6, 0, 7); c.fill(); c.stroke(); } c.globalAlpha = was; }

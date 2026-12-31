@@ -60,7 +60,7 @@ export class GuardianPiece implements StagePiece {
         // (the thumb that was down as the rule turned is the old rule's: he stands till a new one comes. On the way to it he walks on: it is his own way)
         if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();
       } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: this.cast.unstruck ? 'stands' : true }; }
-      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.asideOver(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey' | 'Flicker', e.word.when === 'help' || e.word.again ? true : undefined, LATE); }
+      else if (e.what === 'word' && e.word.who === 'Flicker' && this.cast.flicker) this.asideOver(host); /* (he says it himself, in the picture) */ else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.asideOver(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey' | 'Flicker', e.word.when === 'help' || e.word.again ? true : undefined, LATE); }
       else if (e.what === 'wins' && !this.done) { if (this.row.won) this.stands = GUARD.card; else this.wins(host); }
       this.cast.hears?.(e, host, g);
     }
@@ -123,7 +123,7 @@ export class GuardianPiece implements StagePiece {
     // (the engine's 'glow' begins at the view's corner; for a cast every layer is the world's)
     const g = this.g, v = host.view, glow = layer === 'glow'; c.save(); if (glow) c.translate(-v.x, -v.y);
     c.save(); this.cast.draw(c, layer, host, g); c.restore();
-    const W = glow ? g.word : null; if (W && (W.word.who ?? 'guardian') === 'guardian') { if (this.beside.word !== W || this.beside.wide !== v.w > v.h) this.beside = { word: W, wide: v.w > v.h, side: 0 }; this.lies = bubble(c, W.word.text, this.cast.mouth(g), v, Math.min(1, W.t * 7, W.left * 7), host.player.x, this.beside); } else if (glow) this.lies = null;
+    const W = glow ? g.word : null; if (W && (W.word.who ?? 'guardian') === 'guardian') { if (this.beside.word !== W || this.beside.wide !== v.w > v.h) this.beside = { word: W, wide: v.w > v.h, side: 0 }; this.lies = bubble(c, W.word.text, this.cast.mouth(g), v, Math.min(1, W.t * 7, W.left * 7), host.player.x, this.beside); } else if (glow && W?.word.who === 'Flicker' && this.cast.flicker) { if (this.beside.word !== W || this.beside.wide !== v.w > v.h) this.beside = { word: W, wide: v.w > v.h, side: 0 }; const f = this.cast.flicker(g); this.lies = bubble(c, W.word.text, { x: f.x, y: f.y - 22, head: { x0: f.x - 26, x1: f.x + 26, y: f.y } }, v, Math.min(1, W.t * 7, W.left * 7), host.player.x, this.beside); } else if (glow) this.lies = null;
     if (glow && g.dims > 0) { c.fillStyle = `rgba(20, 20, 36, ${g.dims.toFixed(3)})`; c.fillRect(v.x - 40, v.y - 40, v.w + 80, v.h + 80); }
     c.restore();
   }
