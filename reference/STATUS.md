@@ -25,6 +25,28 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**10:32 PM, Wed 12-30, lane look.** THE DAY IS CLOSED (Matt, 9:37 PM). START HERE TOMORROW.
+**0.10.30 IS OUT** in all three places: website live 10:20 PM (gh-pages "Publish 0086639", CHECKED), APK in the chat, test link updated (artifact 6f9a6a43,
+version 1798685067-c74d; I played 9-3 on that build to its door first, 147 s, five hearts).
+**0.10.31** waits for Matt's "push": head 8780c023446374840c58f2f5d58d9e104c985cd2 on release-0.10.20 (f0f7c66c3f + the date 12-31), GitHub's run 52893274947,
+end about 11:20 PM, REL-52 sends one line. PR text with REL-52 (new head and run in it). Sent later than 12-31: the date changes again. 9-5 stands: YES
+(DIRECT-62, 3e663b357a: no flag over 20.4 s; twice in 204 crossings 26 to 30 s and a heart; Easy and a real phone not played).
+**0.10.32**: CLOSED HASH ad3754b181ea4c7da954730bd126c7cccb21a892, all seven guardians. The page: reference/qa-reports/ENG-W6MUD/TURNOVER-1230.md on
+t-eng-w6mud (reds with causes, what has not run, order). Whole list on 8ea1227d21: 1,553 files, 1,531 green, 20 red, 2 unfinished; on the closed hash seven
+files are still red (levelHolds, openRock, lessonsWait, mapWord, storageKeys, entranceTap, ringKillsCounted). It must not ship as it is.
+CHECKED by me on the closed hash, from the map, fresh phone, Normal: 1-10 child upright 80 s, 5 hearts, "Go round the log!" only 2.0 s; 3-10 ordinary upright
+106 s, 5; 9-10 child sideways 156 s, 3; 4-10 child sideways 184 s, 3, ten misses in round two; 5-10 ordinary sideways 89 s, 5, "Catch it!" only 1.6 s.
+ON TOP, my yes, in this order: bb25e11a6e (4-10: thrown off without end; MUST, and I play that case), 90e75b332a (3-10), 846b27cb3a (2-10's end; I play it),
+1a4ed7d18c (S-1's medal sideways), let-gos 0068348159 after my thumb on 1-4.
+WAITING FOR MY WORD: b822584fae (1-10's four pictures; end card and album first), cd66466a1d (memory, a third less in the guardians' rooms; draw check on the
+join first), 1-10's gray cone for 6 s on a poor line (ENG-STEPFOOT, first job, a MUST), 4-10's round two easier (ENG-W5G proposes; then hearts bar back to
+"never over three"), the short lines 1-10, 5-10, 9-10.
+THEN: What's New, REL-52's five commits, lists recorded, whole list, lock, clip check first of the gates, draw check, ART-W6's last look (closes Matt's 12:33 PM
+request), my plays from the map, PR on his "push".
+AFTER 0.10.32: ENG-W6A bc6d2896de (freeze after Continue 11.5 s to 2.2 s; buildcheck: 120 to 180 ms always timed in 11 browsers), ENG-STEPFOOT's B b0924467f3.
+OPEN WITH MATT: push 0.10.31; 6-10's plan; Pokey A or B; REL-52's branch t-rel-52.
+All lanes stopped, all pushed except REL-52's five commits (only on its machine). ENG-W6LIGHTS lets two long files end by themselves.
+
 **9:44 PM, Wed 12-30, lane look.** MATT MERGED PR 107 at 9:34 PM: main 0086639ac0a55f69699938d1d214acb3de90a13c = 0.10.30. APK v0.10.30-75 checked
 (sha256 2370dbd9...) and sent in the chat. Website's publish run 52887328904 still going (script pub30.sh watches). Test link: built from main, being played.
 MATT, 9:37 PM: "Find a good place to stop for tonight, and we'll pick up and maybe finish tomorrow." All lanes told: finish, push, turnover, stop by 10:45.
