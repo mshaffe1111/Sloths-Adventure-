@@ -673,7 +673,10 @@ export function warmStoryCast() {
   warmStoryMeeca();
   warmStoryDot();
   warmCels();
-  warmFreedThornbark(); thornbarkReady();
+}
+/** Thornbark's two sheets, bound and free, for a story he is in: 0.5 MB that every story of the game fetched, before the guardian it told of (ENG-STEPFOOT, 12-31) */
+export function warmThornbark(panels: ReadonlyArray<{ scene: { actors: ReadonlyArray<{ kind: string }> } }>): void {
+  if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'thornbark'))) { warmFreedThornbark(); thornbarkReady(); }
 }
 
 /** a plate fills the picture (cover), the painting's own floor under the actors; until it has loaded the picture is a dark ground, never another world's scenery */
