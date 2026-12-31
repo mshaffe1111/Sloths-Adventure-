@@ -4,6 +4,7 @@
  */
 import { sound } from './audio.ts';
 import { GUARDIANS, type GuardDoes, type GuardianCast, type GuardianRow } from './guardian.ts';
+import type { PieceHost } from './stagePiece.types.ts';
 import { drawHeroSprite } from './heroSprite.ts';
 import { CAT, CatHall, CatRound, type CatRow } from './lightCat.ts';
 import { carries, drawBead, drawCat, drawHall, drawMarks } from './lightCatArt.ts';
@@ -12,6 +13,8 @@ import { carries, drawBead, drawCat, drawHall, drawMarks } from './lightCatArt.t
 export interface CatGuardianRow extends GuardianRow { hall: CatRow }
 const HEARD = new WeakMap<CatHall, { n: number; purrs: number }>();
 const hallOf = (g: { rounds: readonly unknown[] }) => (g.rounds[0] as CatRound).H;
+/** the floors of his mushrooms (level310.ts lays them; here they grow with them) */
+const CAPS = new WeakMap<object, PieceHost['platforms'][number][]>();
 export const CAT_CAST: GuardianCast = {
   rounds: (row, easy) => { const H = new CatHall((row as CatGuardianRow).hall, easy ? CAT.easy : CAT.normal, easy); return [0, 1, 2].map((i) => new CatRound(i, H)); },
   mouth: (g) => { const H = hallOf(g), x = H.x + H.d * 80, flat = H.mode === 'flat', y = H.R.floor - H.h - (flat ? 122 : H.mode === 'sits' || H.mode === 'washes' || H.mode === 'aloof' || H.smug ? 178 : 150); return { x, y, head: { x0: x - 50, x1: x + 50, y: y + 72 } }; },
@@ -32,8 +35,11 @@ export const CAT_CAST: GuardianCast = {
     const high = Math.max(...H.R.caps.map((c, k) => (H.wants(k) && Math.abs(c.x - p.x) < 520 ? c.high + 36 : 0)), H.h + 100, 170);
     return { x0: Math.max(H.R.x0, xs[0]), x1: Math.min(H.R.x1, xs[1]), y0: H.R.floor - (up ? 330 : high), y1: H.R.floor + (up ? 50 : 10), wide: up ? 1.39 : 1.52, foot: 0.74, rate: 2.5, near: true };
   },
-  // (a mushroom that is not up yet, or the great one still a bud, bears nobody)
-  steps(_dt, host, g) { const H = hallOf(g), R = H.R; R.caps.forEach((c, k) => { for (const q of host.platforms) if (q.y === R.floor - c.high && q.x < c.x && q.x + q.width > c.x) q.broken = !H.open(k); }); },
+  // (WHAT LOOKS LIKE A STEP IS A STEP: a bud holds him as a stool does, and one that opens lifts him up with it)
+  steps(_dt, host, g) {
+    const H = hallOf(g), R = H.R, p = host.player; let L = CAPS.get(H); if (!L || !host.platforms.includes(L[0])) CAPS.set(H, (L = R.caps.map((c) => host.platforms.find((q) => q.height < 30 && q.x < c.x && q.x + q.width > c.x && q.y < R.floor - 20)!)));
+    L.forEach((q, k) => { if (!q) return; const s = H.shape(k), y = R.floor - s.high, half = s.half * 0.9; if (p.grounded && Math.abs(p.y - q.y) < 2 && p.x > q.x - 6 && p.x < q.x + q.width + 6 && y !== q.y) p.y = y; q.y = y; q.x = R.caps[k].x - half; q.width = 2 * half; });
+  },
   // (four soft feet come down on the ground, or on a cap; and, nobody asked him to, he purrs. All of it sounds we own but the purr)
   runs(host, g) {
     const H = hallOf(g), p = host.player;

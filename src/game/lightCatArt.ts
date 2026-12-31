@@ -39,24 +39,24 @@ export function drawHall(c: C, H: CatHall, v: { x: number; y: number; w: number;
   c.fillStyle = K.back; c.fillRect(x0, y0, w, h); const im = PIC.hall.im;
   if (im && PIC.hall.ready) { const k = im.width / HALL.w, a = Math.max(0, x0), b = Math.min(HALL.w, x0 + w), p = Math.max(top, y0), q = Math.min(top + HALL.h, y0 + h); if (b > a && q > p) c.drawImage(im, a * k, (p - top) * k, (b - a) * k, (q - p) * k, a, p, b - a, q - p); }
   if (dark > 0) { c.fillStyle = `rgba(12,14,34,${dark.toFixed(2)})`; c.fillRect(x0, y0, w, h); }
-  H.R.caps.forEach((q, i) => { if (q.x > x0 - 320 && q.x < x0 + w + 320) cap(c, q.x, F, i === H.last ? H.grown : H.up, H.lit[i], H.onto === i && H.h > 0 && H.mode === 'puzzled' ? Math.max(0, 1 - H.t * 2.5) : 0, t, q.high, q.spots ? H.spots : undefined); });
+  H.R.caps.forEach((q, i) => { if (q.x > x0 - 320 && q.x < x0 + w + 320) { const press = H.onto === i && H.h > 0 && H.mode === 'puzzled' ? Math.max(0, 1 - H.t * 2.5) : 0; cap(c, q.x, F, H.shape(i, press), H.lit[i], press, t, q.high, q.spots ? H.spots : undefined); } });
   const L: CatPart = CAT_PARTS.lip, wide = L.w / 2; for (let x = Math.floor(x0 / wide) * wide; x < x0 + w; x += wide) { c.save(); c.translate(x, F); part(c, 'lip'); c.restore(); }
 }
 /** a mushroom: asleep in round one, a bud; then up; and lit. `press`: he has just come down on it. So far under its top its stalk begins (px, for a cap 156 wide) */
 const NECK = 44, SPOTS = [[-0.5, 17, 9], [0.04, 11, 10], [0.52, 16, 9]] as const;
-function cap(c: C, x: number, F: number, up: number, lit: boolean, press: number, t: number, high: number, spots?: number) {
-  const e = up * up * (3 - 2 * up), bud = 34 / high, h = high * (bud + (1 - bud) * e) * (1 - 0.16 * press), s = ((CAT.cap.half * (spots === undefined ? 1 : 1.28)) / 100) * (0.27 + 0.73 * e) * (1 + 0.1 * press), sy = s * (1.5 - 0.5 * e) * (1 - 0.12 * press), tall = high > 140, H0 = tall ? 190 : 92, breath = 1 + 0.03 * Math.sin(t * 2 + x);
+function cap(c: C, x: number, F: number, now: ReturnType<CatHall['shape']>, lit: boolean, press: number, t: number, high: number, spots?: number) {
+  const e = now.e, h = now.high, s = now.half / 100, sy = s * (1.5 - 0.5 * e) * (1 - 0.12 * press), tall = high > 140, H0 = tall ? 190 : 92, breath = 1 + 0.03 * Math.sin(t * 2 + x);
   if (lit) { glow(c, x, F - h + 14, 235 * breath, 0.42, TEAL); glow(c, x, F - h + 10, 120 * breath, 0.5, TEAL); }
   c.save(); c.translate(x, F + 3); part(c, tall ? (lit ? 'stalkTallLit' : 'stalkTallDark') : lit ? 'stalkLowLit' : 'stalkLowDark', s / 0.78, Math.max(0.12, (h - NECK * (sy / 0.78)) / (H0 - NECK))); c.restore();
   c.save(); c.translate(x, F - h); part(c, lit ? 'capLit' : 'capDark', s, sy); c.restore();
   if (spots !== undefined && e > 0.5) SPOTS.forEach(([a, b, r], i) => { const awake = lit || spots > i, X = x + a * 100 * s, Y = F - h + b; if (awake) glow(c, X, Y, 95 * breath, 0.75, GOLD); c.fillStyle = awake ? '#fff3c4' : '#7a83ab'; c.beginPath(); c.ellipse(X, Y, r * e, r * 0.62 * e, 0, 0, 7); c.fill(); });
 }
 /** the light itself */
-function light(c: C, H: CatHall, t: number, bx: number, y: number, out: number, last: boolean) {
+function light(c: C, H: CatHall, t: number, bx: number, y: number, out: number, last: boolean, /** in his paws, he looking right: the sparks rise before him, never over his face (the lead, 12-30) */ paws = false) {
   const b = H.bead;
   const r = (last ? 5.5 : 10.5) * (0.6 + 0.4 * out);
   // (sparks that come after it, and a small cross of light)
-  c.fillStyle = '#ffeca0'; for (let k = 0; k < 4; k++) { const a = t * (1.3 + 0.2 * k) + k * 1.7, f = b.mode === 'flies' ? 1 : 0, X = bx - (f * b.vx * (0.035 + 0.035 * k)) + Math.cos(a) * r * 2.2, Y = y + f * b.vy * 0.02 * k + Math.sin(a * 1.3) * r * 1.9; c.beginPath(); c.arc(X, Y, 1.4 + 0.8 * Math.abs(Math.sin(a * 2)), 0, 7); c.fill(); }
+  c.fillStyle = '#ffeca0'; if (paws) for (let k = 0; k < 4; k++) { const u = (t * (0.5 + 0.08 * k) + k * 0.27) % 1; c.beginPath(); c.arc(bx + r * (1.25 + 0.35 * k * (0.5 + 0.5 * u)) + 1.5 * Math.sin(t * 3 + k), y + r * (0.7 - 3 * u), (1.4 + 0.6 * (k % 2)) * Math.sin(Math.PI * u), 0, 7); c.fill(); } else for (let k = 0; k < 4; k++) { const a = t * (1.3 + 0.2 * k) + k * 1.7, f = b.mode === 'flies' ? 1 : 0, X = bx - (f * b.vx * (0.035 + 0.035 * k)) + Math.cos(a) * r * 2.2, Y = y + f * b.vy * 0.02 * k + Math.sin(a * 1.3) * r * 1.9; c.beginPath(); c.arc(X, Y, 1.4 + 0.8 * Math.abs(Math.sin(a * 2)), 0, 7); c.fill(); }
   c.fillStyle = 'rgba(255,240,178,.5)'; const q = r * (1.9 + 0.2 * Math.sin(t * 7)); c.beginPath(); for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4, R = k % 2 ? r * 0.95 : q; c.lineTo(bx + Math.cos(a) * R, y + Math.sin(a) * R); } c.closePath(); c.fill();
   c.fillStyle = K.warm; c.strokeStyle = '#d99a33'; c.lineWidth = 1.8; c.beginPath(); c.arc(bx, y, r, 0, 7); c.fill(); c.stroke(); c.fillStyle = K.heart; c.beginPath(); c.arc(bx, y, r * 0.66, 0, 7); c.fill();
 }
@@ -65,7 +65,7 @@ let onHim = false, whose: CatHall | null = null, when = 0;
 const LENT = {
   img: null as unknown as HTMLImageElement,
   frame: (n: string) => jarFrame(n) ?? (/hurt|punch|kick|guard|mega/.test(n) ? undefined : (POKEY_JAR_FRAMES.hold as ReturnType<typeof jarFrame>)),
-  over: (c: C, f: { x: number }, dx: number, dy: number, k: number) => { for (const n in POKEY_JAR_FRAMES) if (POKEY_JAR_FRAMES[n].x === f.x && whose) { onHim = true; c.save(); c.translate(dx + JAR_AT[n][0] * k, dy + JAR_AT[n][1] * k); /* (he is squeezed as he lands and leaps; the light stays round) */ const m = c.getTransform?.(), a = m && Math.hypot(m.a, m.b), b = m && Math.hypot(m.c, m.d); if (a && b) c.scale(Math.sqrt(b / a), Math.sqrt(a / b)); light(c, whose, when, 0, 0, 1, false); c.restore(); return; } },
+  over: (c: C, f: { x: number }, dx: number, dy: number, k: number) => { for (const n in POKEY_JAR_FRAMES) if (POKEY_JAR_FRAMES[n].x === f.x && whose) { onHim = true; c.save(); c.translate(dx + JAR_AT[n][0] * k, dy + JAR_AT[n][1] * k); /* (he is squeezed as he lands and leaps; the light stays round) */ const m = c.getTransform?.(), a = m && Math.hypot(m.a, m.b), b = m && Math.hypot(m.c, m.d); if (a && b) c.scale(Math.sqrt(b / a), Math.sqrt(a / b)); light(c, whose, when, 0, 0, 1, false, true); c.restore(); return; } },
 };
 export function carries(H: CatHall, t: number): void {
   onHim = false; const img = jarHeroImage(); if (H.bead.mode !== 'held' || !img) { setJarHero(null); return; } whose = H; when = t; LENT.img = img; setJarHero(LENT);

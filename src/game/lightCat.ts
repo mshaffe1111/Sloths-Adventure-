@@ -64,7 +64,7 @@ export class CatHall {
   readonly log: string[] = [];
   constructor(readonly R: CatRow, readonly n: Num, readonly easy: boolean) { this.x = R.cat; this.lit = R.caps.map(() => false); this.tries = R.caps.map(() => 0); this.bead = { mode: 'lies', x: R.light, h: 10, vx: 0, vy: 0, t: 0, on: null, from: 0 }; }
   /** as round i begins, or begins again */
-  sets(i: number, back: boolean) { this.shown = 0; this.post = null; this.past = this.ahead = this.fetches = this.nudge = false; this.low = 99; this.dawdle = 0;
+  sets(i: number, back: boolean) { this.shown = 0; this.post = null; this.past = this.crossed = this.fetches = this.nudge = false; this.low = 99; this.dawdle = 0;
     this.round = i; this.won = false; this.gone3 = 0; this.lured = 0; if (!back) this.under = 0; this.held = 0; this.still = 0; this.seen = false; this.meant = null;
     // (from round to round the hall goes on as it is: he may still be up on a mushroom)
     if (back || i === 0) { this.took = i ? 2 * i - 1 : 0; this.off = 0; this.flat = 9; this.to2('sits'); this.h = 0; this.x = i === 2 ? this.R.guards : i === 1 ? this.R.cat : this.R.cat; this.lit = this.R.caps.map((_, k) => i > 1 && k < this.last); this.spots = 0; this.pounces = 0; this.bead.on = null; this.bead.mode = i ? 'held' : 'lies'; this.bead.x = this.R.light; this.bead.h = 10; this.d = -1; this.mine = 0; this.vain = 0; if (i) this.up = 1; this.grown = i === 2 ? 1 : 0; }
@@ -72,18 +72,18 @@ export class CatHall {
   /** round one, and he has seen it come down twice: he goes and sits there */
   get knows() { return this.round === 0 && !this.won && this.pounces >= CAT.waitsThere.from; }
   /** he had to run for this one */ private moved = false;
-  /** HE HOLDS THAT SIDE (round one's last ring): where he posts himself, and to which side of Pokey; whether he stood between Pokey and that side yet; and whether Pokey has gone past him since */
-  private post: number | null = null; side: 1 | -1 = 1; private ahead = false; past = false;
+  /** HE HOLDS THAT SIDE (round one's last ring): where he posts himself, and to which side of Pokey; where the two of them stood a step ago; and whether Pokey has gone past him */
+  private post: number | null = null; side: 1 | -1 = 1; private crossed = false; private stood: { rel: number; p: number; x: number } | null = null; past = false;
   /** he runs to where it lies, to have it */ fetches = false; /** so long in his hands, and not thrown (s); and he is on his way over to nudge it */ private dawdle = 0; private nudge = false;
   /** so long ago a throw went through under one that is too tall for it (s) */ low = 99;
   /** it is his, wherever it comes to rest: he knows the throw, and nobody has got past him. (Two in a row, and he lets one go: nobody is stuck) */
   private get holds() { return this.knows && !this.past && this.mine < CAT.waitsThere.lets; }
   private posts(p: GuardHim) {
-    const R = this.R, C = CAT.waitsThere, room = (d: number) => (d > 0 ? R.x1 - p.x : p.x - R.x0); if (!this.knows) { this.post = null; this.past = this.ahead = false; return; }
-    if (this.mode === 'watches' && !this.fetches && this.post !== null) { /* (who runs after his light runs past him: that is past him too) */ if (this.ahead && (p.x - this.x) * this.side > C.by) this.past = true; return; }
-    if (this.mode !== 'sits' && this.mode !== 'walks') { /* (he has gone to fetch it, or leaps: then it is he who has moved. He posts himself anew) */ if (!this.past && this.mode === 'puzzled') this.post = null; return; }
-    if (this.post === null || (!this.past && Math.abs(p.x - this.x) > CAT.keeps.sees && (p.x - this.x) * this.side < 0)) { const d = this.x > p.x ? 1 : -1; this.side = room(d) > C.room ? d : (-d as 1 | -1); this.post = Math.max(R.x0 + 90, Math.min(R.x1 - 90, p.x + this.side * C.post)); this.ahead = false; }
-    if ((this.x - p.x) * this.side > 40) this.ahead = true; if (this.ahead && (p.x - this.x) * this.side > C.by) this.past = true;
+    const R = this.R, C = CAT.waitsThere, room = (d: number) => (d > 0 ? R.x1 - p.x : p.x - R.x0), rel = Math.sign(p.x - this.x), was = this.stood; this.stood = { rel, p: p.x, x: this.x }; if (!this.knows) { this.post = null; this.past = this.crossed = false; return; }
+    // (from one side of him to the other: past him, wherever he sits or stands, if it is Pokey who went, and not he who came by)
+    if (was && rel && was.rel && rel !== was.rel) this.crossed = Math.abs(p.x - was.p) >= Math.abs(this.x - was.x) && Math.abs(p.x - was.p) < 60 /* (he went, and was not set down there) */; if (this.crossed && Math.abs(p.x - this.x) > C.by) this.past = true; if (this.past) { this.side = rel > 0 ? 1 : -1; return; }
+    if (this.mode !== 'sits' && this.mode !== 'walks') { /* (he has gone to fetch it, or leaps: he posts himself anew after) */ if (this.mode === 'puzzled') { this.post = null; this.side = this.x > p.x ? 1 : -1; } return; }
+    if (this.post === null || (Math.abs(p.x - this.x) > CAT.keeps.sees && (p.x - this.x) * this.side < 0)) { const d = this.x > p.x ? 1 : -1; this.side = room(d) > C.room ? d : (-d as 1 | -1); this.post = Math.max(R.x0 + 90, Math.min(R.x1 - 90, p.x + this.side * C.post)); }
   }
   private to2(m: CatMode) { this.mode = m; this.t = 0; }
   /** the light is in his mouth and he is off, away from him or, with the wall at his nose, right over his head */
@@ -106,6 +106,8 @@ export class CatHall {
   get tallOnly() { return !this.R.caps.some((c, k) => this.wants(k) && !Number.isNaN(CatHall.reach(c.high))); }
   /** where his hand has it, wherever he is: up on a mushroom, at the top of a hop. (The picture asks again, for he has moved since: lightCatArt.ts drawBead) */
   inHand(p: { x: number; y: number; facing: number }) { return { x: p.x + p.facing * CAT.throw.paws[0], h: CAT.throw.paws[1] + Math.max(0, this.R.floor - p.y) + (this.mode === 'bats' ? 12 * Math.abs(Math.sin((this.t / 0.45) * Math.PI * 2)) : 0) }; }
+  /** a mushroom as it is drawn now: so high, half so wide (px), and how far it is open. A bud is a stool, and one that opens lifts who stands on it (lightCatCast.ts steps) */
+  shape(i: number, press = 0) { const c = this.R.caps[i], up = i === this.last ? this.grown : this.up, e = up * up * (3 - 2 * up), bud = 34 / c.high, half = CAT.cap.half * (c.spots === undefined ? 1 : 1.28) * (0.27 + 0.73 * e) * (1 + 0.1 * press); return { e, high: c.high * (bud + (1 - bud) * e) * (1 - 0.16 * press), half }; }
   /** the dark one he stands under */
   private over(x: number): number | null { const i = this.R.caps.findIndex((c, k) => this.wants(k) && Math.abs(c.x - x) < CAT.cap.under); return i < 0 ? null : i; }
   /** he washes, or nods, and nothing more will open his eyes for a while: who knows him waits for that */

@@ -2,6 +2,7 @@
  * pieces/guardianPiece — A GUARDIAN IS MET (guardian.ts; ENG-W6HERD): the frame in the engine. It asks the rounds, and does for all of them what 7-10 and 8-10 each did by hand: his flag and the kept place at a
  * round's start, the last heart that is lost while something holds him, the thumb that was down when the rule turned, the heart row, the windows beside it, the words, the dark, the points at the end.
  */
+import { safeInsets } from '../edgeMarker.ts';
 import { controlStyle } from '../controlPrefs.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { GUARD, Guardian, GUARDIANS, type GuardEvent, type GuardHim, type GuardianCast, type GuardianRow } from '../guardian.ts';
@@ -129,16 +130,18 @@ function lay(c: Ctx, text: string, most: number): Lines {
   return (laid = { key, lines, w: Math.max(...lines.map((l) => c.measureText(l).width)) });
 }
 /** his words over his head, or beside it where there is no room; never under 17 px on the glass, all of them in the picture, clear of the hearts and the windows; opening and shutting as one. `him`: they stand on the other side */
+/** what of the page a word keeps clear of, sideways (css px from the corner): the lives' badge. Over it the hearts, and the menu's leaf at the right, are higher than any word (`high`) */
+const HUD = { lives: { wide: 116, low: 96 } } as const;
 export function bubble(c: Ctx, text: string, m: ReturnType<GuardianCast['mouth']>, v: PieceHost['view'], open: number, him: number): { x0: number; x1: number; y0: number; y1: number } | null {
   if (open <= 0) return null;
-  const px = v.w / (c.canvas?.clientWidth || v.w), s = 17 * px, L = s * 1.26, tail = 12 * px, high = v.y + (v.h > v.w ? 96 : 56) * px, H = m.head;
+  const wide = c.canvas?.clientWidth || v.w, px = v.w / wide, s = 17 * px, L = s * 1.26, tail = 12 * px, ins = safeInsets(wide, c.canvas?.clientHeight || v.h), high = v.y + ((v.h > v.w ? 96 : 56) + ins.top) * px, H = m.head;
   c.save(); c.font = `700 ${s.toFixed(1)}px 'Outfit', sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
   let q = lay(c, text, Math.min(v.w - 40 * px, 16 * s)), h = q.lines.length * L + 14 * px, top = Math.max(high, m.y - tail - h), x = m.x, y = m.y, side = 0;
   if (H && m.y - tail - h < high) {
     side = him < m.x ? 1 : -1; const room = (d: number) => (d > 0 ? v.x + v.w - H.x1 : H.x0 - v.x) - tail - 40 * px; if (room(side) < 7 * s && room(-side) > room(side)) side = -side;
     q = lay(c, text, Math.max(6 * s, Math.min(room(side), 12 * s))); h = q.lines.length * L + 14 * px; x = side > 0 ? H.x1 : H.x0; y = H.y; top = Math.max(high, y - h / 2);
   }
-  const w = q.w / 2 + 14 * px, X = Math.max(v.x + w + 8 * px, Math.min(v.x + v.w - w - 8 * px, side ? x + side * (tail + w) : m.mid ?? x));
+  const w = q.w / 2 + 14 * px, /* (sideways the lives hang at the left, lower than the hearts: "Th... woke up. Not me.", DIRECT-63, 12-30) */ from = (v.w > v.h && top < v.y + (HUD.lives.low + ins.top) * px ? HUD.lives.wide : 8) + ins.left, X = Math.max(v.x + w + from * px, Math.min(v.x + v.w - w - (8 + ins.right) * px, side ? x + side * (tail + w) : m.mid ?? x));
   /* (never a crumb of tiny writing: its letters are their full size from the first moment, it only comes out of the air; the lead 12-29, ENG-W6BASKET) */ c.globalAlpha *= open; const G = 0.92 + 0.08 * open; c.translate(x, y); c.scale(G, G); c.translate(-x, -y); c.fillStyle = '#fffbe8'; c.strokeStyle = '#26262b'; c.lineWidth = 2.5 * px; c.lineJoin = 'round';
   c.beginPath(); c.roundRect(X - w, top, 2 * w, h, 12 * px); c.fill(); c.stroke();
   // (its tail: down to him, or across)
