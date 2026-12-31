@@ -1,8 +1,9 @@
 import type { PlayerState } from './types.ts';
 import { stopLoad } from './atlasLoader.ts';
-import { drawPaintedCardBoss, drawPaintedBossFrame } from './bossArt.ts';
+import { drawPaintedCardBoss, drawPaintedBossFrame, NOT_DIZZY } from './bossArt.ts';
 import { drawGolemEyes } from './golemSmall.ts';
 import { drawMonarchEyes } from './monarchSmall.ts';
+import { drawCatEyes } from './catSmall.ts';
 import { POKEY, drawPokeyFace, VISEMES, warmStoryHero } from './heroStory.ts';
 import { cameraAt, drawFx, flashAt, poseAt, shakeAt } from './storyShots.ts';
 import { devScale, renderScenery, renderOverlay, withBakeScale } from './scenery.ts';
@@ -989,7 +990,7 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
     case 'boss': {
       ctx.scale(s * 0.62, s * 0.62);
       if (face === -1) ctx.scale(-1, 1);
-      if (a.beaten && a.world !== 10) {
+      if (a.beaten && !NOT_DIZZY.has(a.world ?? 1)) {
         ctx.rotate(-0.1);
         ctx.globalAlpha = 0.92;
       }
@@ -1014,6 +1015,8 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
         }, a.world === 7 ? 0.76 : undefined);
         // (the Golem's eyes are open in the dark: a sitting stone's shadow alone is a heap of rock)
         if (a.world === 7) { ctx.save(); ctx.translate(0, 24); ctx.scale(1.3, 1.3); drawGolemEyes(ctx); ctx.restore(); }
+        // (two eyes far back in the dark, and they do not blink: World 3's arrival says so)
+        if (a.world === 3) { ctx.save(); ctx.translate(0, 24); ctx.scale(1.3, 1.3); drawCatEyes(ctx); ctx.restore(); }
         // (and the Monarch is a shadow with golden eyes till he has met her: 8-10)
         if (a.world === 8) { ctx.save(); ctx.translate(0, 24); ctx.scale(1.3, 1.3); drawMonarchEyes(ctx); ctx.restore(); }
       } else {
@@ -1021,9 +1024,9 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
         paintedCard(ctx);
         ctx.restore();
       }
-      if (a.beaten && a.world !== 10) {
+      if (a.beaten && !NOT_DIZZY.has(a.world ?? 1)) {
         ctx.globalAlpha = 1;
-        // two dizzy sparkles over the beaten guardian (not over the General: his fall in the courtyard is no joke): drawn four-point stars, gold with a darker rim
+        // two dizzy sparkles over the beaten guardian (not over the General: his fall in the courtyard is no joke; nor over who was never beaten): drawn four-point stars, gold with a darker rim
         for (const [sx, sy, sr] of [[-10, -105 + Math.sin(t * 3) * 3, 11], [24, -92 + Math.cos(t * 3) * 3, 9]] as const) {
           ctx.beginPath();
           for (let k = 0; k < 8; k++) {

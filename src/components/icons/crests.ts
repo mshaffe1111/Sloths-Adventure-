@@ -9,7 +9,7 @@ import { DRAKE_ATLAS_SIZE, DRAKE_FRAMES } from '../../game/drakeAtlasData.ts';
 import { CROC_ATLAS_SIZE, CROC_FRAMES } from '../../game/crocAtlasData.ts';
 import { IRONCLAW_ATLAS_SIZE, IRONCLAW_FRAMES } from '../../game/ironclawAtlasData.ts';
 import { MONARCH_SMALL, MONARCH_SMALL_URL } from '../../game/monarchSmall.ts';
-import { PROWLER_ATLAS_SIZE, PROWLER_FRAMES } from '../../game/prowlerAtlasData.ts';
+import { CAT_SMALL, CAT_SMALL_URL } from '../../game/catSmall.ts';
 import { QUEEN_ATLAS_SIZE, QUEEN_FRAMES } from '../../game/queenAtlasData.ts';
 import { REAVER_ATLAS_SIZE, REAVER_FRAMES } from '../../game/reaverAtlasData.ts';
 import { SOVEREIGN_ATLAS_SIZE, SOVEREIGN_FRAMES } from '../../game/sovereignAtlasData.ts';
@@ -43,7 +43,7 @@ export type CrestKey = number | 'thornbark' | 'meeca' | 'dot';
 const u = {
   venom: new URL('../../assets/enemies/venom-atlas.webp', import.meta.url).href,
   croc: new URL('../../assets/enemies/croc-atlas.webp', import.meta.url).href,
-  prowler: new URL('../../assets/enemies/prowler-atlas.webp', import.meta.url).href,
+  prowler: CAT_SMALL_URL,
   sovereign: new URL('../../assets/enemies/sovereign-atlas.webp', import.meta.url).href,
   queen: new URL('../../assets/enemies/queen-atlas.webp', import.meta.url).href,
   reaver: new URL('../../assets/enemies/reaver-atlas.webp', import.meta.url).href,
@@ -73,7 +73,7 @@ const spec = (name: string, url: string, atlas: { w: number; h: number }, frames
 export const CRESTS: Record<string, CrestSpec> = {
   '1': spec(GUARDIANS[0], u.venom, VENOM_ATLAS_SIZE, VENOM_FRAMES, 'idle', 0.5, 0.5, 124),
   '2': spec(GUARDIANS[1], u.croc, CROC_ATLAS_SIZE, CROC_FRAMES, 'roar', 0.8, 0.4, 122),
-  '3': spec(GUARDIANS[2], u.prowler, PROWLER_ATLAS_SIZE, PROWLER_FRAMES, 'idle', 0.84, 0.45, 84),
+  '3': spec(GUARDIANS[2], u.prowler, CAT_SMALL, { face: CAT_SMALL.face }, 'face', 0.62, 0.5, 236),
   '4': spec(GUARDIANS[3], u.sovereign, SOVEREIGN_ATLAS_SIZE, SOVEREIGN_FRAMES, 'idle', 0.68, 0.33, 88),
   '5': spec(GUARDIANS[4], u.queen, QUEEN_ATLAS_SIZE, QUEEN_FRAMES, 'idle2', 0.5, 0.45, 120),
   '6': spec(GUARDIANS[5], u.reaver, REAVER_ATLAS_SIZE, REAVER_FRAMES, 'idle', 0.55, 0.2, 100),

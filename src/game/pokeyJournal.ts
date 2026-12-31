@@ -78,7 +78,7 @@ export const STAGE_LINES: Record<string, string> = {
   '3-7': "Past the dead end, something hummed. We went the long way round to find it. The long way is my best way.",
   '3-8': "Threw a glow-bead up and climbed after it, eight times. Dot calls it a trick. I'm just good at waiting.",
   '3-9': "Everyone was running the other way. Most only needed something small. The cub needed somebody to sit with. I'm good at sitting.",
-  '3-10': "Outwaited the Prowler in the dark. Two hours. I've waited longer than that for a vine to end.",
+  '3-10': "The Prowler can't leave a light alone. He says he was only stretching. I said of course you were.",
   // World 4 · Mist Cascades
   '4-1': 'That was never the Prowler. That was the General, using him like a hand. I climbed back up anyway.',
   '4-2': 'Opened a leaf and drifted across the falls. Turns out falling is fine, if you do it slowly.',

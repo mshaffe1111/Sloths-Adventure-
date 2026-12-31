@@ -2,7 +2,7 @@
  * The ten guardians and the secret one: what they say before the fight (every attempt, so it stays short) and after it. One with an empty
  * `intro` says nothing: his level opens on him (bossSpeaksFirst).
  * Each guardian wears an iron collar with thorns on the inside, the Iron Pact, and each one is a prisoner of a promise that was made in grief.
- * They are fought hard and forgiven: the more of them Pokey beats, the more he learns about who put the collars on and why.
+ * They are met, or fought hard, and forgiven: the more of them Pokey gets past, the more he learns about who put the collars on and why.
  */
 import { chapter, type Beat } from './storyDsl.ts';
 import type { SceneMood, StoryCue, StoryPanel, StorySting } from './story.ts';
@@ -24,7 +24,7 @@ export interface BossLine {
 export interface BossStory {
   intro: BossLine[];
   defeat: BossLine[];
-  /** what the card over his talk after the fight says, where nobody was beaten (else VICTORY) */
+  /** what the card over his talk after the fight says, where nobody was beaten (else VICTORY). '': his name alone: his own line stood on the card at the end of the level (GuardCard.tsx; the lead, 12-29) */
   won?: string;
   /** and that scene in the list of scenes, and what opens it (else "<his name> Falls", "Beat the guardian ...") */
   scene?: { title: string; hint: string };
@@ -71,17 +71,22 @@ export const BOSS_STORIES: Record<number, BossStory> = {
   3: {
     intro: [
       { speaker: 'Shadow Prowler', text: 'Word came down the river that the snake lost to a sloth. I did not believe it. I still do not.', boss: 'calm' },
-      { speaker: 'Shadow Prowler', text: 'You will not hit what you cannot find, little sloth. I am the dark between the threads. I try to be.' },
+      { speaker: 'Shadow Prowler', text: 'You will not see me coming, little sloth. I am the dark between the threads. I try to be.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I can wait.' },
       { speaker: 'Shadow Prowler', text: 'Everyone says that. Then they hurry. Everyone hurries. Not one has lasted me past the second hour.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I never learned how to hurry.', pokey: 'determined' },
     ],
     defeat: [
-      { speaker: 'Shadow Prowler', text: 'Two hours, and you did not look at the sky once. I got tired first. That has never happened to me.' },
-      { speaker: 'Pokey', text: 'Two hours? Try two days on a vine sometime.', sting: 'laugh' },
+      { speaker: 'Shadow Prowler', text: 'That was not a game. I was resting. I do my resting very fast.', boss: 'calm' },
+      { speaker: 'Pokey', text: 'You purred.', sting: 'laugh' },
+      { speaker: 'Shadow Prowler', text: 'That was the cave.', boss: 'calm' },
+      { speaker: 'Shadow Prowler', text: 'My collar has gone quiet. It is never quiet for long. So listen.', boss: 'calm', cue: 'tender', intensity: 0.3 },
       { speaker: 'Shadow Prowler', text: 'Meeca went north, toward the clouds. The thorns on our necks are called the Iron Pact. Ask the others how it began. I am not permitted to say.', boss: 'calm', cue: 'reveal', intensity: 0.35 },
     ],
-    tip: 'Shadow Prowler slips into the dark and comes out behind you. Keep a moon pool at your back, and hit him where he glows.',
+    // (nobody beats him: his own line stands on the card at the end of the level, direct/level310.ts)
+    won: '',
+    scene: { title: 'Only Resting', hint: 'Meet the guardian of World 3.' },
+    tip: 'He guards the dark. He cannot leave a light alone.',
   },
   4: {
     intro: [
@@ -211,7 +216,7 @@ export const BOSS_STORIES: Record<number, BossStory> = {
   },
 };
 
-const BOSS_MOODS: Record<number, SceneMood> = { 3: 'night', 6: 'dusk', 8: 'night', 9: 'dusk', 10: 'storm' };
+const BOSS_MOODS: Record<number, SceneMood> = { 3: 'glow', 6: 'dusk', 8: 'night', 9: 'dusk', 10: 'storm' };
 /** Dot travels with Pokey in every world except the ones where she has gone to find a way in (6 and 7) and the last, where she is lost in the thorns */
 const DOT_WITH = new Set([1, 2, 3, 4, 5, 8, 9]);
 /** Flicker is with him from the mangrove on (he arrives as Dot leaves, halfway through World 6) */
@@ -241,8 +246,9 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
     const angry = kind === 'intro' && bossTalks && line.boss !== 'calm' || line.boss === 'angry';
     const pokey = line.pokey ?? (line.speaker === 'Pokey' ? (kind === 'defeat' ? 'happy' : 'talk') : 'idle');
     const dot = (DOT_WITH.has(world) ? ' D@.44^.38*.85' : '') + (FLICKER_WITH.has(world) ? ' FL@.325^.44*.8>' : '');
+    // (the cat of 3-10: smaller, so that all of him is in an upright picture and Dot is over neither; after his level as he is, catSmall.ts)
     // (the Monarch: before 8-10 he has only ever seen her shadow; after it nobody was beaten, she stands there as she is)
-    const boss = world === 8 ? `B8${kind === 'intro' ? '~' : ''}@.6*.8<` : `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;
+    const boss = world === 8 ? `B8${kind === 'intro' ? '~' : ''}@.6*.8<` : world === 3 ? `B3${kind === 'defeat' ? '#' : ''}@.66*.72<` : `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;
     // (nobody has broken the Golem: after his fight he sits there, big and whole, behind Pokey, and looks at who speaks; 7-10, DIRECT-65)
     const giant = world === 7 && kind === 'defeat' ? `GI:${!bossTalks ? 'listens' : line.cue === 'reveal' ? 'shows' : line.boss === 'calm' ? 'happy' : 'talks'}@.54 ` : '';
     const b: Beat = { s: line.speaker, t: line.text, c: giant ? `${giant}P:${pokey}@.23 FL@.4^.5*.8>` : `P:${pokey}@.24${dot} ${boss}` };
@@ -255,7 +261,7 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
   });
   return chapter(
     {
-      name: `${kind === 'intro' ? 'BOSS' : story.won ?? 'VICTORY'} · ${bossName.toUpperCase()}`,
+      name: [kind === 'intro' ? 'BOSS' : story.won ?? 'VICTORY', bossName.toUpperCase()].filter(Boolean).join(' · '),
       w: world,
       m: BOSS_MOODS[world] ?? 'day',
       base: { particles: world === 9 ? 'embers' : world === 10 ? 'rain' : 'sparkles' },
