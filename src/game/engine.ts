@@ -1565,9 +1565,11 @@ export class GameEngine {
     I.pulls = lamp; I.downs = plain;
     // (a thumb that landed, settled, and now runs him meant the run: he is up again at once. One that ran him all along while the other pulled is another matter)
     const steer = I.state.left ? -1 : I.state.right ? 1 : 0; if (pull) this.pullSteer = steer; const sets = plain && steer !== 0 && this.pullSteer === 0 && !pull; if (steer) this.pullSteer = steer;
-    const hop = !!I.state.jumpPressed, held = !!I.pullHeld?.();
+    const hop = !!I.state.jumpPressed, held = !!I.pullHeld?.(), was = this.pullDuck.t >= 0;
     const ducks = stepPull(this.pullDuck, dt, { pull: (lamp || (plain && !free)) && pull, hop: !(lamp || (plain && !free)) || hop || sets, grounded: p.grounded, held, comes: this.pieces.some((q) => q.ducksHim?.()) });
     if (ducks) p.ducking = true;
+    // (the pull took him onto a climb: he hangs there, he is not down)
+    else if (was && (p.climbing || p.isVineSwinging)) p.ducking = false;
     this.pullFree = !plain || hop || sets || p.grounded ? 0 : pull ? (p.hanging ? PULL.plain.hangs : PULL.plain.free) : Math.max(0, this.pullFree - dt);
     // (in the air and in water as long as his finger lies there; off a rope it has said all it had to say)
     if (this.pullFree > 0 && held && !p.hanging && this.pullFree < dt * 1.5) this.pullFree = dt * 2;
