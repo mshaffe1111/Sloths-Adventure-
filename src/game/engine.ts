@@ -8858,7 +8858,9 @@ export class GameEngine {
   private mistAim: { x: number; y: number } | null = null;
   private mistU = 0;
   /** a guardian's room stands in its frame from its first picture, across, down and in width: S-1 upright opened on half a screen of rock and glid to its place for a second (ENG-W6MUD, the lead, 12-30) */
-  private get guardOpens(): boolean { return !!this.currentStage.guardian && this.gameTime < 0.3; }
+  private get guardOpens(): boolean { return this.gameTime < 0.3 && this.metByGuardian; }
+  /** he is met by a guardian of guardian.ts here: asked of the piece, for one may stand inside another thing (2-10's in its ferry, where the stage's own row is empty; ENG-W6MUD) */
+  private get metByGuardian(): boolean { return this.pieces.some((q) => q.kind === 'guardian'); }
   /** the framed view, eased: wider while a piece asks for a box the usual view cannot hold, back to the usual view when none does */
   private frameWideStep(dt: number) {
     const fb = this.camFrame ?? this.lookFrame, was = this.frameWide;
@@ -9834,7 +9836,7 @@ export class GameEngine {
     out.dotOut = !!this.w4?.dotOut() || !!this.w5?.rude?.dotOut() || this.pieces.some((q) => q.dotOut?.()); // (ENG-W5G: or at a ribbon; ENG-W6BASKET: or in a basket with him; ENG-W6LIGHTS: or over his bed)
     out.dotAway = dotOffBy(this.currentStage, p.x);
     out.slide = !!this.slideRun?.sliding;
-    out.met = !!this.currentStage.guardian;
+    out.met = this.metByGuardian;
     out.ownWords = this.ownWords;
     out.lostWatch = !!this.currentStage.lostPlaces?.length || this.pieces.some((q) => q.helps);
     out.stageId = cfg.id;

@@ -2674,7 +2674,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(L.landUp ? { landUp: L.landUp } : {}), // (ENG-W6LEAF)
     ...(L.clearNight ? { clearNight: true as const } : {}), // [ENG-W5F]
     ...(L.doorSays ? { doorSays: L.doorSays } : {}), ...(L.grows ? { grows: L.grows } : {}), // (ENG-W6BASKET)
-    /* (nor in a guardian's room, as in every boss's arena: what is said there is his and Dot's. 3-10's "He's a cat. Throw it!" was cut off by the lesson of the hop, 12-30; ENG-W6HERD) */ ...(L.beats.some((b) => b.lessonsWait || b.guardian) ? { lessonsWait: L.beats.filter((b) => b.lessonsWait || b.guardian).map((b) => ({ x0: b.x0, x1: b.x1 })) } : {}), // (ENG-W6A)
+    /* (nor in a guardian's room, as in every boss's arena: what is said there is his and Dot's. 3-10's "He's a cat. Throw it!" was cut off by the lesson of the hop, 12-30; ENG-W6HERD) */ ...(L.beats.some((b) => b.lessonsWait || b.guardian || b.ferry) ? { lessonsWait: L.beats.filter((b) => b.lessonsWait || b.guardian || b.ferry).map((b) => ({ x0: b.x0, x1: b.x1 })) } : {}), // (ENG-W6A)
     ...(L.shrineQuiet ? { shrineQuiet: true as const } : {}), // (ENG-W6A)
     ...(L.quietDoor || great ? { quietDoor: true as const } : {}),
     ...(L.dotFar?.length ? { dotFar: L.dotFar } : {}),
