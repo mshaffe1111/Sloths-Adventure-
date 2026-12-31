@@ -57,7 +57,24 @@ export function bakeCookie(g: G, w: number, h: number, img: HTMLImageElement, sp
   }
   g.beginPath(); rim(0, 0, Math.PI); g.strokeStyle = 'rgba(255, 222, 160, 0.7)'; g.lineWidth = 1.6; g.stroke();
   body(); g.strokeStyle = OUT; g.lineWidth = 2.2; g.lineJoin = 'round'; g.stroke();
+  // IT WILL NOT LAST, and he sees it before the first step (the lead, 12-31: whole to look at, it broke under him): one crack across it, and somebody has had a bite
+  for (const [col, lw, dx] of [['rgba(255, 232, 184, 0.85)', 1.8, 1.9], ['#4f2a14', 2.4, 0]] as const) {
+    g.beginPath();
+    JAG.forEach((j, i) => g.lineTo(w * COOKIE_CRACK + j + dx, cy - ry + 1 + (i * (D + 2 * ry - 3)) / (JAG.length - 1)));
+    g.strokeStyle = col; g.lineWidth = lw; g.stroke();
+  }
+  // (the bite: a hole in its outline, out of the near lower edge and right through: what is behind it shows. Three round teeth, a narrow dark crumb rim, nothing in it: the lead)
+  const b0 = w * 0.57, b1 = w * 0.87, foot = (x: number) => cy + D + Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2)) * ry, r = (b1 - b0) / 5.2, mid = (b0 + b1) / 2, high = cy + 9;
+  const bite = () => { g.arc(b0 + r, high + 7, r, Math.PI, 1.72 * Math.PI); g.arc(mid, high + 1, r * 1.12, 1.15 * Math.PI, 1.85 * Math.PI); g.arc(b1 - r, high + 7, r, 1.28 * Math.PI, 2 * Math.PI); };
+  g.save();
+  g.globalCompositeOperation = 'destination-out';
+  g.beginPath(); g.moveTo(b0, h + 3); bite(); g.lineTo(b1, h + 3); g.closePath(); g.fill();
+  g.restore();
+  g.lineJoin = 'round'; g.lineCap = 'butt';
+  g.beginPath(); g.moveTo(b0, foot(b0)); bite(); g.lineTo(b1, foot(b1)); g.strokeStyle = '#4a2612'; g.lineWidth = 2.8; g.stroke();
 }
+/** where its crack lies, from its left end (a share of it): its crumbs fall from there */
+export const COOKIE_CRACK = 0.33;
 /** the jagged edge a cookie breaks along: how far over (px) at each step down it, the same for both halves */
 export const JAG: readonly number[] = [0, 5, -4, 3, -5, 4, -2, 1];
 /** a small broken piece of it */

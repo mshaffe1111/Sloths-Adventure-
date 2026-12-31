@@ -171,6 +171,20 @@ function paintShelf(c: CanvasRenderingContext2D, img: HTMLImageElement, g: Groun
   }
 }
 
+/** the crack down through a shelf that breaks, as shares of its depth, how far over (px) at each step: seen before he steps on it (the lead, 12-31: 4-3's looked like the sound rock beside it) */
+const CRACK = [0, 6, -4, 5, -3, 7, 1] as const;
+/** one crack from the grass to the foot, and a short one off it, in the rock's own dark and light */
+function paintCrack(c: CanvasRenderingContext2D, width: number): void {
+  const x = width * 0.56, y0 = 3, y1 = BODY_DEPTH - 2, at = (i: number) => [x + CRACK[i], y0 + (i * (y1 - y0)) / (CRACK.length - 1)] as const;
+  c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+  for (const [col, lw, dx] of [['rgba(150, 200, 208, 0.75)', 2, 2.2], ['#12262f', 3, 0]] as const) {
+    c.beginPath(); CRACK.forEach((_, i) => { const [a, b] = at(i); c.lineTo(a + dx, b); });
+    const [a, b] = at(2); c.moveTo(a + dx, b); c.lineTo(a - 13 + dx, b + 9); c.lineTo(a - 19 + dx, b + 21);
+    c.strokeStyle = col; c.lineWidth = lw; c.stroke();
+  }
+  c.restore();
+}
+
 /**
  * Draw thin shelf `p` from world `world`'s ground sheet (one cached sprite, one drawImage); false when the world does not take it or its
  * sheet is not in yet (the caller draws its own picture). `p.bare` keeps only what lies under the walk line; `drawX0`/`drawX1` cut the
@@ -185,7 +199,7 @@ export function drawLipShelf(ctx: CanvasRenderingContext2D, world: number, p: Pl
   // (the lip's phase from where the piece is laid, not where it is this frame: a moving piece keeps one picture)
   const X0 = Math.round(p.baseX ?? p.x), Y0 = Math.round(p.y);
   const pad = shelfPad(g, p.height);
-  const sp = bakeSprite(`lipShelf:${world}:${p.id}:${width}:${Math.round(p.height)}:${X0}${p.lipOnly ? ':lip' : ''}`, width, p.height, pad, (c) => paintShelf(c, img, g, world, width, X0, Y0, !!p.lipOnly));
+  const sp = bakeSprite(`lipShelf:${world}:${p.id}:${width}:${Math.round(p.height)}:${X0}${p.lipOnly ? ':lip' : ''}${p.type === 'fragile' ? ':crack' : ''}`, width, p.height, pad, (c) => { paintShelf(c, img, g, world, width, X0, Y0, !!p.lipOnly); if (p.type === 'fragile') paintCrack(c, width); });
   const cut = p.bare || p.drawX0 !== undefined || p.drawX1 !== undefined;
   if (cut) {
     const cx0 = p.drawX0 ?? p.x - pad.x, cx1 = p.drawX1 ?? p.x + p.width + pad.x;

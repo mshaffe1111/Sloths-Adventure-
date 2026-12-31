@@ -57,4 +57,15 @@ The share of misses that cost nothing: 1-1 79 to 88 % (nothing may cost a life t
 - 4-3: the meter answers 0 points and says nothing. The level check with its soft-lock search holds that it can be done (directLevel43.test.ts); the testers do reach the end.
 - 4-9: the meter answers 0. directLevel49.test.ts holds each ring's move, its miss and its way on; spireWays.test.ts the ways.
 - 5-6: the meter answers 0. directLevel56.test.ts holds the rides, the gaps and what a miss costs.
-What nobody holds: how hard 4-3, 4-9 and 5-6 are. A 0 there reads like "easy". The meter should say "not read".
+**Since then (12-31, evening): the meter says NOT READ, never 0**, for a level it finds no way through (Normal: 4-3, 4-9, 5-6, 4-D, 6-8, 8-1, 8-3, 8-10, 9-7) and for one with nothing on its way that it can
+price (8-4, 8-7, 8-8, 5-M and the guardians 1-10, 2-10, 3-10, 4-10, 5-10, 6-10, 10-10). Not cured: 4-7, 7-9, 9-3 and 9-10 still read 0, for they hold a few things the meter knows, each worth nothing, and not the
+things that make them hard. 6-7 was not asked (its way takes minutes).
+
+What the testers lose there, five plays each (the testers as they are; all sixty plays reach the shrine, no life lost, nobody set on by hand):
+- 4-3: nothing, child or ordinary, on either setting. Child 304 to 326 s on Normal, ordinary 173 to 178.
+- 4-9: nothing, on either setting. Child 398 to 448 s on Normal, ordinary 225 to 234.
+- 5-6: on Normal the child 1 to 4 hearts (12 in five plays), the ordinary one 1 to 4 (9 in five), to the silk, from x 18600 on; on Easy nothing. Child 292 to 322 s, ordinary 201 to 220.
+
+## Mended the same evening (`TELLING.jpg`)
+5-3's biscuit has a crack, a bite one sees through, and crumbs that fall now and then; 4-3's and 4-1's one breaking ledge a crack, and it stays that ledge under him (it turned into a thin plank).
+Still so: a ledge's two broken halves are that plank as they fall, half a second.
