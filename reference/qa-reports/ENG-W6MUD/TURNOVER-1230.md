@@ -32,7 +32,7 @@
 | 5 | ENG-W5H | 222 | 217 | 5 |
 | 6 | ENG-W5F | 222 | 221 | 1 |
 | 7, files 1 to 122 | ENG-W6LIGHTS | 122 | @@7a@@ |
-| 7, files 123 to 222 | ENG-W6MUD | 100 | @@7b@@ |
+| 7, files 123 to 222 | ENG-W6MUD | 100 | 99 | 1 |
 
 **On the closed hash `ad3754b181`**, only what the last commits touch:
 - ENG-W6MUD: 86 files, 85 green; the 86th (art/inventory) lacked a reference file in my slim tree and is green on a full one (ENG-W5T).
