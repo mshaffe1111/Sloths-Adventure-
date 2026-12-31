@@ -1,0 +1,234 @@
+{
+ "toy": [
+  {
+   "m": "ONE begins",
+   "when": "opens",
+   "round": 0,
+   "who": "R",
+   "t": "Mm. Feet."
+  },
+  {
+   "m": "first rings",
+   "when": "cue excuse",
+   "round": 0,
+   "who": "R",
+   "t": "Excuse me."
+  },
+  {
+   "m": "has the first fruit",
+   "when": "cue ate 1",
+   "round": 0,
+   "who": "R",
+   "t": "That was not a foot. Good, though."
+  },
+  {
+   "m": "Pokey punches a fruit, again every 5 s",
+   "when": "cue mine",
+   "who": "R",
+   "t": "Mine."
+  },
+  {
+   "m": "help",
+   "when": "help",
+   "round": 0,
+   "who": "F",
+   "t": "He pokes straight up. Stand over a fruit."
+  },
+  {
+   "m": "three on the spear",
+   "when": "won",
+   "round": 0,
+   "who": "R",
+   "t": "That was only the soup."
+  },
+  {
+   "m": "TWO begins",
+   "when": "opens",
+   "round": 1,
+   "who": "R",
+   "t": "Now the main course. A foot, please."
+  },
+  {
+   "m": "before the first second spear",
+   "when": "cue again",
+   "round": 1,
+   "who": "R",
+   "t": "And the other foot."
+  },
+  {
+   "m": "help",
+   "when": "help",
+   "round": 1,
+   "who": "F",
+   "t": "Hang up there, over a fruit. Keep still."
+  },
+  {
+   "m": "six on the spear",
+   "when": "won",
+   "round": 1,
+   "who": "R",
+   "t": "Hrmph. This is getting heavy."
+  },
+  {
+   "m": "THREE begins, after the quiet",
+   "when": "opens",
+   "round": 2,
+   "who": "R",
+   "t": "Wait. I know those feet."
+  },
+  {
+   "m": "he looks at the jackfruit, the first time",
+   "when": "cue sees",
+   "round": 2,
+   "who": "R",
+   "t": "Oh. Is that dessert?"
+  },
+  {
+   "m": "he leaps and has nobody",
+   "when": "cue nobody",
+   "round": 2,
+   "who": "R",
+   "t": "You did not see that."
+  },
+  {
+   "m": "it holds and swings away",
+   "when": "cue jack 1",
+   "round": 2,
+   "who": "R",
+   "t": "Come back, dessert."
+  },
+  {
+   "m": "the second time",
+   "when": "cue jack 2",
+   "round": 2,
+   "who": "R",
+   "t": "Could you hold it still, please?"
+  },
+  {
+   "m": "Pokey falls in, he lifts him out",
+   "when": "cue lunch",
+   "round": 2,
+   "who": "R",
+   "t": "Up you go. YOU are not lunch."
+  },
+  {
+   "m": "help",
+   "when": "help",
+   "round": 2,
+   "who": "F",
+   "t": "He jumps at you. Stand over the fruit."
+  },
+  {
+   "m": "help, once the fruit hangs in the middle (after jack 2)",
+   "when": "help",
+   "after": "jack 2",
+   "round": 2,
+   "who": "F",
+   "t": "Higher. Climb up on the top branch."
+  },
+  {
+   "m": "Easy, a round given him",
+   "when": "given",
+   "who": "R",
+   "t": "I will get that one myself, then."
+  },
+  {
+   "m": "END, he hangs on it, 0.4 s",
+   "when": "end 0.4",
+   "who": "R",
+   "t": "...Got it."
+  },
+  {
+   "m": "in his chair, 5.6 s",
+   "when": "end 5.6",
+   "who": "R",
+   "t": "There is only the one chair."
+  },
+  {
+   "m": "right after it",
+   "when": "end 8.6",
+   "who": "P",
+   "t": "That's all right. I hang."
+  }
+ ],
+ "before": [
+  [
+   "R",
+   "Who is walking over my water? It is NOON. It is LUNCH."
+  ],
+  [
+   "P",
+   "I know what time it is. I'm not waiting."
+  ],
+  [
+   "R",
+   "The sloth. My otters said you were coming. Slowly."
+  ],
+  [
+   "R",
+   "I thought you would be taller."
+  ],
+  [
+   "P",
+   "I'm taller upside down."
+  ],
+  [
+   "R",
+   "Then hold still, please. I have not eaten yet."
+  ],
+  [
+   "F",
+   "I think he means you."
+  ]
+ ],
+ "after": [
+  [
+   "R",
+   "You came at LUNCH. Nobody comes at lunch."
+  ],
+  [
+   "P",
+   "The note said not to."
+  ],
+  [
+   "R",
+   "I always eat alone."
+  ],
+  [
+   "P",
+   "Is it nicer?"
+  ],
+  [
+   "R",
+   "It is quieter."
+  ],
+  [
+   "P",
+   "Your lunch is getting cold."
+  ],
+  [
+   "R",
+   "It is cold now. Hrmph. Go."
+  ],
+  [
+   "N",
+   "When Pokey looked back, half the lunch lay on a root."
+  ],
+  [
+   "N",
+   "It was facing the path. The Reaver was pretending it wasn't."
+  ]
+ ],
+ "around": {
+  "goal line": "He wants your feet for lunch. Give him fruit.",
+  "start card": "fill his spear with fruit",
+  "card before it, Pokey's own thought": "He pokes at my feet. So, fruit first.",
+  "tip in the creature book": "He pokes up at your feet. Keep a fruit in between.",
+  "end card": "LUNCH IS SERVED",
+  "scene": "Half a Lunch",
+  "journal": "Met the Reaver at noon, which the note said not to do. He speared his whole lunch trying for my feet. He left me half.",
+  "card after it, title": "The Start of a Chair",
+  "card after it": "Three planks and a hammer lie beside his table. Somebody is making something with four legs.",
+  "creature book story": "The Marsh Reaver eats at noon, alone, at a table with one chair. He says he likes the quiet. Pokey served him three courses without meaning to, and half of the last one was waiting for him on a root."
+ }
+}
