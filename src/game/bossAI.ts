@@ -15,7 +15,6 @@
 import type { BossEntity } from './types.ts';
 import type { Rect } from './fight.ts';
 import type { LairKind } from './lairArt.ts';
-import type { SkyPillar } from './sovereignFight.ts';
 
 // ───────────────────────────── hazards ─────────────────────────────
 
@@ -30,7 +29,6 @@ export type HazardKind =
   | 'bolt' // a fast straight projectile
   | 'web' // projectile that sticks you (slows, no damage)
   | 'strip' // a lair hazard along the floor that grows from an arena edge (rising lava) and stays
-  | 'push' // a shove, not a blow: the Sovereign's screech rolling out (moves) or the gust of her wings (stays); the engine pushes him
   | 'mark'; // a warning marker only (nothing hurts)
 
 export interface BossHazard {
@@ -68,9 +66,6 @@ export interface BossHazard {
   /** a 'strip' grows from `ox` (the arena edge) towards the middle, `dir` says which way, up to `growTo` wide */
   growTo?: number;
   growRate?: number;
-  /** a 'push': where it came from (her beak or her wings), and the hero it has already shoved (a screech shoves once) */
-  src?: number;
-  shoved?: boolean;
   /** drawing seed so two of the same thing do not look identical */
   seed: number;
   /** what it looks like: 'web' | 'lava' | 'rock' | 'spike' | 'fire' | 'feather' | 'spear' | 'club' | 'mud' | 'venom' | '' */
@@ -108,7 +103,7 @@ export function makeHazard(h: Partial<BossHazard> & { kind: HazardKind; x: numbe
 
 /** the box that hurts the player, or null while the hazard is only a warning */
 export function hazardBox(h: BossHazard): Rect | null {
-  if (h.warn > 0 || h.spent || h.kind === 'mark' || h.kind === 'push') return null;
+  if (h.warn > 0 || h.spent || h.kind === 'mark') return null;
   if (h.kind === 'drop' && h.life <= 0) return null;
   return { x: h.x - h.w / 2, y: h.y - h.h / 2, w: h.w, h: h.h };
 }
@@ -185,10 +180,6 @@ export interface BossCtx {
   dropHeart?: (x: number) => void;
   /** every warning lasts this many times as long (Easy: difficulty.ts); 1 when unset */
   tellMul?: number;
-  /** the Sky Sovereign's rock pillars (sovereignFight.ts), when the arena has them */
-  pillars?: SkyPillar[];
-  /** a pillar was slammed (it cracked, or broke): the engine shakes the rock, cracks it or knocks the top off */
-  onPillar?: (p: SkyPillar, broke: boolean, side: -1 | 1) => void;
   /** Dot says this, once per device (the key keeps it from repeating on a replay). True when she says it now */
   guide?: (key: string, line: string) => boolean;
   /** every opening (recovery, stun) lasts this many times as long (Easy); 1 when unset */
@@ -346,8 +337,6 @@ export interface BossDef {
   stunCap?: number;
   /** while it is stunned, landing on this box from above (its back) is a stomp: dx forward of the body's middle, dy above its feet */
   stompSpot?: { dx: number; dy: number; w: number; h: number };
-  /** the arena has the Sky Sovereign's rock pillars (sovereignFight.ts) */
-  pillars?: boolean;
   /** where it starts, px from the left fence (the usual is near the right fence) */
   startDx?: number;
   /** the camera also keeps it in view when it flies high (a sky boss): it pulls back to fit its height */
@@ -751,7 +740,7 @@ export function stepHazards(list: BossHazard[], arena: Arena, dt: number, ev: Ha
         }
         continue;
       }
-    } else if (h.kind === 'shock' || h.kind === 'wave' || h.kind === 'bolt' || h.kind === 'push') {
+    } else if (h.kind === 'shock' || h.kind === 'wave' || h.kind === 'bolt') {
       h.x += h.vx * dt;
       h.y += h.vy * dt;
       if (h.x < arena.left - 80 || h.x > arena.right + 80) h.life = 0;

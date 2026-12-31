@@ -10,7 +10,7 @@ import { BossPlay } from './bossPlay.ts';
 import { hitsLeft } from './bossHits.ts';
 
 // (not 7-10 and 8-10: nobody is struck in them, and they have no bar: golemFight.test.ts, level810.test.ts)
-for (const id of ['1-10', '2-10', '3-10', '4-10', '5-10', '6-10', '9-10', '10-10']) {
+for (const id of ['1-10', '2-10', '3-10', '5-10', '6-10', '9-10', '10-10']) {
   test(`${id} Easy: the bar starts at the number of hits the fight takes, and each full hit takes one segment`, () => {
     const f = new BossPlay(id, true);
     const hits: number = f.e.bossHits;

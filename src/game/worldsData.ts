@@ -88,6 +88,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     bossName: 'Sky Sovereign',
     bossTitle: 'Harpy Eagle Matriarch',
     bossQuote: 'State your business, sloth, and keep it short. I was mid-dive.',
+    lair: { goalWords: 'get above the\u00a0eagle', description: 'Get above the eagle.', untimed: true }, // (ENG-W5G)
     ambientType: 'waterfall',
     palette: {
       skyTop: '#0284c7',
