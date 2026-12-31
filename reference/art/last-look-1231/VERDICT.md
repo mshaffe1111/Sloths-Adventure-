@@ -17,4 +17,4 @@ Matt's request: make sure the journal and all the menus are being updated. **Ans
 - 6-10's scenes show the old angry Reaver with his spear at Pokey's cheek. 6-10 is being made new, his pictures with it.
 - Thin pale rims on a few old story figures (Meeca, Gruntlewick): seen only against a loud colour.
 
-**Not checked by me:** the build, the clip check, the draw check, the whole test list on the joined version; What's New at 320 wide until its new text is in.
+**Not checked by me:** the build, the clip check, the draw check, the whole test list on the joined version. What's New: looked at on 69fbfced41 (0.10.32) at 320x568, 412x915, 568x320 and 844x390: whole, nothing cut.
