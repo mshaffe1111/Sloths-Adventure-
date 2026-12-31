@@ -1,0 +1,8 @@
+# ver32.py <tree root> <YYYY-MM-DD> <words file: title, then a line an item>: 0.10.32's version and What's New (the lead's words, 12-30 8:49 PM; ART-W6 checks each against the game first)
+import sys
+S=sys.argv[1].rstrip('/')+'/'; DAY=sys.argv[2]; T=[x.rstrip('\n') for x in open(sys.argv[3],encoding='utf8') if x.strip()]
+V='0.10.32'; TITLE,L=T[0],T[1:]; assert all(len(x)<=90 for x in L),[len(x) for x in L]; q=lambda x:"'"+x.replace("\\","\\\\").replace("'","\\'")+"'"
+p=S+'src/game/whatsNew.ts'; s=open(p,encoding='utf8').read(); k="export const WHATS_NEW: Release[] = [\n"; assert s.count(k)==1 and f"'{V}'" not in s and s[s.index(k)+len(k):].lstrip().startswith("{\n    version: '0.10.31'"), 'the newest entry must be 0.10.31'
+e=f"  {{\n    version: '{V}',\n    date: '{DAY}',\n    title: {q(TITLE)},\n    items: [\n"+''.join(f"      {q(x)},\n" for x in L)+"    ],\n  },\n"
+i=s.index(k)+len(k); s=s[:i]+e+s[i:]; g=S+'package.json'; t=open(g).read(); assert t.count('"version": "0.10.31"')==1
+open(g,'w').write(t.replace('"version": "0.10.31"',f'"version": "{V}"')); open(p,'w',encoding='utf8').write(s); print(V,TITLE,[len(x) for x in L])

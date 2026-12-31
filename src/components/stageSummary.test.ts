@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { floraChip, praiseFor, showsScore, totalKills, tuckeredLine } from './stageSummary.ts';
+import { floraChip, foesMet, praiseFor, showsScore, totalKills, tuckeredLine } from './stageSummary.ts';
 import type { StageStats } from '../game/badges.ts';
 
 const base: StageStats = {
@@ -27,6 +27,11 @@ test('praise: no flowers in the stage is not "every flower"', () => {
 test('kills add up across types', () => {
   assert.equal(totalKills({ ...base, kills: { snake: 2, eagle: 3 } }), 5);
   assert.equal(totalKills(null), 0);
+});
+
+test('the goal card counts foes only where there was one: beaten, or met and let be; a guardian\'s level says nothing of them', () => {
+  assert.equal(foesMet({ ...base, kills: {}, seen: [] }), null); assert.equal(foesMet(null), null);
+  assert.equal(foesMet({ ...base, kills: {}, seen: ['snake'] }), 0); assert.equal(foesMet({ ...base, kills: { snake: 2 }, seen: ['snake'] }), 2);
 });
 
 test('the game-over line is steady for a stage and varies across stages', () => {

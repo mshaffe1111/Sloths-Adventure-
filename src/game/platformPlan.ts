@@ -157,7 +157,7 @@ function altWeights(world: number, from: ThinLook): Array<[ThinLook, number]> {
 
 /** the whole plan for the thin platforms of one stage */
 function planThin(platforms: readonly Platform[], world: number, out: StagePlan) {
-  // (World 7's crumbling tiles are drawn from Matt's painted crumble frames, crumbleArt.ts, not from the kit's looks: they take no
+  // (the old kit's crumbling tiles were never drawn from the kit's looks: they take no
   // part in the mix; until the frames load they fall back to their base look, the carved ruin)
   const thin = platforms.filter((p) => isThin(p) && p.crumbleAfter === undefined).sort((a, b) => sortX(a) - sortX(b) || a.id - b.id);
   const looks: ThinLook[] = thin.map(baseLook);

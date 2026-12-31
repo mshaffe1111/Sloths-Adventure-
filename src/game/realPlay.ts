@@ -234,6 +234,14 @@ export class RealPlay {
     return got;
   }
 
+  /** AN ENGINE THAT RUNS ALREADY, THE GAME'S OWN PAGE'S, in the hands of the tests (tools/perf/bossHands.ts): nothing of it is built, stubbed out or kept from being hurt; only the controls are this file's */
+  static on(e: Engine): RealPlay {
+    const input = new FakeInput(), r = Object.create(RealPlay.prototype) as RealPlay;
+    Object.assign(r, { e, id: e.currentStage.config.id, seed: 1, input, stage: e.currentStage, died: false, fell: null, said: [], passed: [], safe: false, placed: false, jumpKept: false, real: null, castAtStart: [] });
+    e.input = input;
+    return r;
+  }
+
   private castAtStart: ReadonlyArray<readonly [Record<string, unknown>, Record<string, unknown>]> = [];
 
   /**

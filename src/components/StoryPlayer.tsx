@@ -514,7 +514,7 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
       <div className="sp-top absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-2">
         <span className={`ui-chip transition-opacity duration-300 ${cardUp ? 'opacity-0' : 'opacity-100'}`}>{card.kicker === 'GUARDIAN' ? `GUARDIAN · ${card.title}` : panel.chapter}</span>
         <button type="button" onClick={onFinish} className="ui-chip ui-chip-btn sp-skip">
-          {skipLabel} <TextGlyph name="arrow" size={13} />
+          {skipLabel}{skipLabel !== 'Close' && <> <TextGlyph name="arrow" size={13} /></>}
         </button>
       </div>
 

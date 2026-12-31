@@ -1,14 +1,16 @@
 # Taps in vain at a guardian without fists (ENG-W6HERD, 12-31)
 
-After three taps that nothing answers Dot says once a fight: "No fists, Pokey. Not with this one." (`GUARD.vain`, `guardian.ts`; test `guardianVain.test.ts`.)
-
-- `upright.jpg`, `sideways.jpg`: 2-10, 4-10, 5-10 in the real page, played by touch by one who hits first (`guardreal.mjs who=hitter`). Six plays, six home, her line read in each.
+After three taps that nothing answers Dot says once a fight: "No fists, Pokey. Not with this one." (`GUARD.vain`, `guardian.ts`; test `guardianVain.test.ts`.) At the most once more, if she was cut off before it could be read.
 
 "This one" is said only with the guardian's head in the picture (`Guardian.sight`); till then she keeps it, and as he comes into it any other word goes first: in 2-10 "Mind his mouth!", then hers.
 
+**A fault of the first two versions (23d47f9829, 742209a5d0), cured:** in 5-10 a cup he catches shortens her line to its least time; read a step late that looked cut off, and she said it three times on end. The first test had only a hand that stands still. Counted now through whole fights: seven rooms, four hands (stands still, taps on, hits first and then plays well, sloppy), both ways up, both settings: 112 plays, never more than once (once in 37, not at all in 75: the rooms with fists or a tap of their own among them).
+
+- `upright.jpg`: 2-10, 4-10, 5-10 in the real page with the cure, played by one who hits first. `sideways.jpg`: 5-10 with the cure; 2-10 and 4-10 from the two builds before it.
+
 **Not good yet**
-- 4-10: she waits for the guardian's word and blow, so her line comes some seconds after the third tap (6 at the longest); he may be riding the wind by then.
-- 4-10 sideways: her card lies on the tip of the guardian's wing, and it moved once while it came up. Where the card stands is ENG-W6LIGHTS' work.
-- 4-10: she can come just as he lands on the guardian, and then the guardian's own word cuts her off after 2 s (in three of four plays upright).
-- Who taps three times and then stands still may not hear it in 4-10 round 1 and 5-10 round 2: other words take the 6 s.
-- 8-10 has not got it: that fight is not on this frame, and has words of its own.
+- 4-10: who taps three times and then stands still does not hear it (other words take the 6 s), and mostly not who then plays well at once.
+- 2-10 upright: who never leaves the bank never hears it: the guardian's head never comes into the picture.
+- 4-10: she can come as he lands on the guardian, and "Excuse me." cuts her off after 2 s.
+- 4-10 sideways: her card changed its side once while it stood there (ENG-W6LIGHTS' part).
+- 8-10 has not got it (the lead's word, 12-31): that fight is not on this frame.

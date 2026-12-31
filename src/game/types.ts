@@ -427,8 +427,6 @@ export interface Platform {
   /** draw only: the painted bough cut at these world x (a neighbour's end a hop away: their painted ends overlapped) */
   drawX0?: number;
   drawX1?: number;
-  /** a boss ledge that starts cracking (becomes fragile) from this phase of the fight */
-  crackFrom?: number;
   broken?: boolean;
   /** a stone that leaves by itself: it goes when he has trodden on it or his friend lets go, and waits again within his reach wherever he comes down (climbStones.ts, twoWays.ts); 'home': it goes too, but only ever comes back where it was (a fork's wrong one): no hold to count on. Set only in the
    *  level check's view of a stage (climbView.ts, waysCheck.ts), for its walk-under rule */

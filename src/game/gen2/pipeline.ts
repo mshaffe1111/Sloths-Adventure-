@@ -136,7 +136,7 @@ export function rngFor(seed: number, ...salts: number[]): Rng {
 export const roll = (rng: Rng, r: Range): number => (typeof r === 'number' ? r : r[0] + (r[1] - r[0]) * rng());
 const mid = (r: Range): number => (typeof r === 'number' ? r : (r[0] + r[1]) / 2);
 const R = Math.round;
-/** a crumbling ruin tile's thickness: the painted slab's (crumbleArt.ts draws it 46 px deep, its hanging moss not solid), so nothing
+/** a crumbling ruin tile's thickness: the painted slab's of the old kit (46 px deep, its hanging moss not solid), so nothing
  *  stands in the air under it or clips through it */
 const CRUMBLE_H = 40;
 /** a wall-less hurt bed's bare shelf either side, px (R-165.604 box 4): about half Pokey's drawn 89.1 (heroSprite.ts), a ledge end he reads

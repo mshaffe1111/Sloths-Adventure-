@@ -16,7 +16,7 @@ export const END = {
   /** a thumb that lies still so long is as good as none (s); a tap so late lifts it too; before that, from here on, it is a blow */ still: 0.6, late: 0.5, near: 1.2, lifts: 0.18, /** it has hung there so long (s): the pot goes up by itself, Dot helps */ hangs: 9,
   /** the coal is in the pot, and its light shows, so long before it hisses (s) */ glows: 0.6, /** the steam (s): it wells up out of the pot and over him, and as it lies thickest, all is wet and black. A pale light over the picture only as it hisses: so much at the most, so long (s) (the lead, 12-30: never a white picture); the deepest breath, and the ring; he laughs */ hiss: 1.5, thick: 0.5, pale: 0.4, flash: 0.28, breath: 1.4, laughs: 1,
   /** the spark goes to the pot, looks back, lies down (s) */ spark: 1.4, back: 0.7,
-  /** the last hop (s, px); nobody hops for so long: Dot leans on him */ hop: 0.5, up: 74, leans: 6, sits: 0.8, /** the cold coal: he pushes it, and it rolls (s); there it lies before Pokey (px); it goes back (s); he waits so long */ rolls: 1.1, lies: 44, goes: 0.6, waits: 6, /** Pokey holds it up; he nods; it goes over (s); and he has it: so long to look at (s) */ holds: 0.6, nods: 0.8, gives: 0.7, has: 2,
+  /** the last hop (s, px); nobody hops for so long: Dot leans on him */ hop: 0.5, up: 74, leans: 6, sits: 0.8, /** the cold coal: he pushes it, and it rolls (s); there it lies before Pokey (px); it goes back (s); he waits so long */ rolls: 1.1, lies: 44, goes: 0.6, waits: 6, /** sent back: as Pokey strikes it jumps to his fist, as in round three (px before him, px high, s), and flies home over the pot, so high (px). (It lay there and rolled off under his arm, through the pot: ENG-W5H, 12-31) */ bat: { x: 64, up: 31, s: 0.1 }, sails: 62, /** Pokey holds it up; he nods; it goes over (s); and he has it: so long to look at (s) */ holds: 0.6, nods: 0.8, gives: 0.7, has: 2,
 } as const;
 export type EndPart = 'steps' | 'white' | 'hiss' | 'ring' | 'quiet' | 'near' | 'hops' | 'sits' | 'ball' | 'gift';
 
@@ -24,7 +24,7 @@ export class EndScene implements GuardScene {
   on = false; over = false; part: EndPart = 'steps'; t = 0; readonly out: WallEvent[] = [];
   /** he has come so far over his wall (px), and is so high for it */ step1 = 0; foot = 0; /** wet, his spikes hang (0..1) */ wet = 0; /** he fills his chest (0..1) */ breath = 0; laughs = 0; sits = 0; /** a pale light over the picture (0..END.pale) */ white = 0; /** the steam: so long already (s); -1: none */ steam = -1; /** the ground stays black (0..1) */ black = 0;
   /** the pot over Pokey's head (0..1), or on the ground (0..1) */ lift = 0; down = 0; lit = false; /** the white coal */ coal: { x: number; y: number } | null = null; hits = 0; hangs = false; ring: { x: number; y: number; t: number } | null = null;
-  /** the spark's way to the pot (0..1); it lies there */ spark = 0; lies = 0; /** the pot sings: so long (s) */ sings = 0; /** the cold coal between them: from him (0) to Pokey (1) */ ball = -1; /** Pokey has sent it back */ home = false; /** the cup: out of his pocket (0..1), over to him (0..1); he has it (s); Pokey nods (s; <0: not yet) */ cup = 0; gave = 0; has = 0; nods = -1;
+  /** the spark's way to the pot (0..1); it lies there */ spark = 0; lies = 0; /** the pot sings: so long (s) */ sings = 0; /** the cold coal between them: from him (0) to Pokey (1) */ ball = -1; /** Pokey has sent it back */ home = false; /** since then (s) */ private sent = 0; /** the cup: out of his pocket (0..1), over to him (0..1); he has it (s); Pokey nods (s; <0: not yet) */ cup = 0; gave = 0; has = 0; nods = -1;
   x = 0; private hop: { x0: number; to: number; t: number; up: number } | null = null; private swings = -1; private quiet = 0; private lifted = false; private said = false; private spoke = false; private since = 0; private flew = 0; private thumb = true;
   constructor(readonly one: WallRound) {}
   /** how Pokey stands: under the kettle, with the cup held out, nodding */
@@ -33,7 +33,10 @@ export class EndScene implements GuardScene {
   get lifts() { return this.part === 'steps' ? 34 * Math.sin(Math.PI * Math.max(0, Math.min(1, (this.t - END.looks) / END.steps))) : 0; }
   /** all he has come to Pokey (px) */ get come() { return this.step1 * END.over + this.foot * END.foot; }
   /** his thumb means something: the pot, the last hop */ get open() { return this.part === 'white' || (this.part === 'near' && this.t > 0.6) || this.part === 'ball'; }
-  /** where the cold coal lies */ get ballX() { const a = this.R.x - 56 - this.come, b = this.x + END.lies; return a + (b - a) * (1 - (1 - Math.max(0, this.ball)) ** 2); }
+  /** where the cold coal is: it rolls to him; sent back, it is at his fist first, and then on its way home */
+  get ballX() { const a = this.R.x - 56 - this.come, b = this.x + END.lies, M = END.bat, k = Math.min(1, this.sent / M.s); if (this.home) return this.ball >= 1 ? b + (this.x + M.x - b) * k : a + (this.x + M.x - a) * Math.max(0, this.ball); return a + (b - a) * (1 - (1 - Math.max(0, this.ball)) ** 2); }
+  /** and how high over the ground (px) */
+  get ballUp() { const M = END.bat, u = 1 - Math.max(0, this.ball); return !this.home ? 0 : this.ball >= 1 ? M.up * Math.min(1, this.sent / M.s) : M.up * (1 - u) + 4 * END.sails * u * (1 - u); }
   private mouth() { return { x: this.R.x - 80 - this.come, y: this.R.floor - 62 }; }
   private to(p: EndPart) { this.part = p; this.t = 0; this.said = false; this.spoke = false; this.since = 0; }
   step(dt: number, h: GuardHim, cue: (name: string) => void, silent: boolean) {
@@ -61,7 +64,8 @@ export class EndScene implements GuardScene {
       if (this.t > 0.5) { if (this.cup === 0) this.out.push('cup'); this.cup = Math.min(1, this.cup + dt / END.holds); } if (this.cup >= 1 && this.t > 1.2) says('forme');
       if (this.nods < 0 && told()) this.nods = 0; else if (this.nods >= 0 && this.nods < END.nods) { const was = this.nods; this.nods += dt; if (Math.floor(was / 0.4) !== Math.floor(this.nods / 0.4)) this.out.push('pat'); }
       else if (this.nods >= END.nods) { this.gave = Math.min(1, this.gave + dt / END.gives); if (this.gave >= 1) { if (this.has === 0) this.out.push('has'); this.has += dt; if (this.has >= END.has || (press && this.has > 0.6)) this.over = true; } }
-    } else if (!this.home) { if (this.t > 0.6) { if (this.ball < 0) { this.ball = 0; this.out.push('rolls'); } this.ball = Math.min(1, this.ball + dt / END.rolls); } if (this.ball > 0.75 && tap) { this.home = true; this.t = 0; this.out.push('back'); } else if (this.t > END.waits) this.to('gift'); }
+    } else if (!this.home) { if (this.t > 0.6) { if (this.ball < 0) { this.ball = 0; this.out.push('rolls'); } this.ball = Math.min(1, this.ball + dt / END.rolls); } if (this.ball > 0.75 && tap) { this.home = true; this.ball = 1; this.sent = 0; this.t = 0; } else if (this.t > END.waits) this.to('gift'); }
+    else if (this.sent < END.bat.s) { this.sent += dt; if (this.sent >= END.bat.s) this.out.push('back'); }
     else { this.ball = Math.max(0, this.ball - dt / END.goes); if (this.ball <= 0 && this.laughs <= 0) { if (this.lifted) this.to('gift'); else { this.lifted = true; this.laughs = END.laughs; this.out.push('laughs'); } } }
     this.lives(dt);
   }

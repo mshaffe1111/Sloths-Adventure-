@@ -45,7 +45,7 @@ Last proven: 2026-11-01, kaizen-gates (built clipcheck, playerText.test, knownch
 
 **clipcheck says `NOT LOOKED AT`** (12-30): a walk broke off or a screen did not open, and what lay there nobody saw. It fails, and says nothing about the known list: never take an entry off it for that. Read `WALKS THAT BROKE OFF` for the reason. `STOPPED FROM OUTSIDE` is a time limit round the command (`timeout 900 node ...`): it needs 500 s on a free machine and 1,333 s at a load of 18, so give it 40 minutes or none. Before, it threw away what the broken walks had found and called every known place "stale".
 
-In CI (`.github/workflows/deploy.yml`): the test shards and `gates.yml` (artcheck, the build and chunkcheck, knowncheck and clipcheck on one runner; drawcheck on its own runner) run side by side. `publish` needs all of them, so a failing gate blocks the live site.
+In CI (`.github/workflows/deploy.yml`): the test shards (twelve, dealt by measured time, the heaviest file first: `tools/engine/testshards.ts`; every file in exactly one, a new one without a time too; new times go into `tools/engine/test.seconds.json` from the `seconds` lines of a run's log; proof: `bash tools/team/shardproof.sh`) and `gates.yml` (artcheck, the build and chunkcheck, knowncheck and clipcheck on one runner; drawcheck in two parts, `--part i/2`, each on its own runner: `tools/perf/drawparts.mjs`) run side by side. `publish` needs all of them, so a failing gate blocks the live site.
 
 ## Reading a breach
 - **clipcheck**: each line is `✗ <kind> <selector> "<text>" (<detail>)`, then where it was seen: `<screen> @ <up|side>/<fresh|old|done>`.
@@ -145,6 +145,12 @@ Every gate in the table, in order. Run the full unit suite in the background (it
     This narrows the runner spread from ~2.9x (raw 175-507) to ~1.5x (scaled 260-387) across the CPU types seen; it is NOT
     machine-independent (AMD EPYC CI runner: ref 43.0 ms, 26% off REF.ms, not adjusted). It prints CPU, reference, raw and scaled, so CI
     collects the pairs for a reference with the builder's memory profile. The bar (scaled p90 500, max 1500) and the planted slowdown are unchanged.
+
+- 2026-12-31 (W8-PITCH-2): **a frame is timed WHOLE, with the browser's own drawing in it.** `performance.now()` round the game's code misses the drawing the browser saves up and does after it, and sometimes does
+  early, inside our code (one `restore` of 50 ms). By that clock 10-10's gold ring cost 61 ms against 15 without it; the whole frame was 92 ms against 90. Two cures were built on it, for nothing. Take a trace
+  (`browser.startTracing`, category `devtools.timeline`), read `ProxyMain::BeginMainFrame`, and compare WITH, WITHOUT and CURED by turns in one play (`reference/qa-reports/after-0.10.32/whole-frame.mjs` and `.py`).
+- 2026-12-31 (W8-PITCH-2): RealPlay's hand cannot be hurt (`safe`) until a test says so: "no heart is lost" passed twice on S-1 and had looked at nothing. Set `safe = false` and `invincibleTimer = 0`, and show in the same test
+  that this hand can lose one.
 
 ## Tried and didn't work
 - Hard-coding unsafe-inset bands and ignoring CSS: headless Chrome's `env(safe-area-inset-*)` is 0, so the game placed things in the bands and every screen "failed". Chrome's CDP `Emulation.setSafeAreaInsetsOverride` (Chromium 153 here) makes `env()` real; use it.

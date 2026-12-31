@@ -6,7 +6,7 @@ import { holdLine, lineFree } from './line.ts';
 import { recordingFor, stageOf } from './recordings.ts';
 import { sceneForScreen, sceneForPanel, meecaStageMusic } from './scenes.ts';
 import { CUES } from './score.ts';
-import { generateAllLevels } from '../game/worldsData.ts';
+import { everyLevel } from '../game/everyLevel.ts';
 import MANIFEST from '../assets/music/manifest.json' with { type: 'json' };
 
 const S = (s: Partial<MusicState>): MusicState => ({ ...CALM, ...s });
@@ -71,7 +71,7 @@ test('every piece the game can ask for has a recording (the screens, every stage
   };
   for (const screen of ['title', 'trophy', 'victory', 'game_over', 'story_ending']) want(sceneForScreen(screen, 1, false)?.id);
   for (let w = 1; w <= 10; w++) want(sceneForScreen('world_map', w, false)?.id);
-  for (const l of generateAllLevels()) {
+  for (const l of everyLevel()) {
     for (const salt of [0, 1, 99991, 0x7ffffff]) {
       const s = sceneForScreen('playing', l.worldIndex, l.objectiveType === 'boss_lair', l.id, l.miniIndex, salt, l.objectiveType);
       want(s?.id, s?.seed);

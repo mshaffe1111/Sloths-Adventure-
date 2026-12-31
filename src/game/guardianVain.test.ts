@@ -10,6 +10,7 @@ import { setDifficulty } from './difficulty.ts';
 import { GameEngine } from './engine.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { GUARD, GUARDIANS } from './guardian.ts';
+import { type Game, IDS as ROOMS, knows, on, real, SAY } from './guardianAsk.ts';
 import type { GuardianPiece } from './pieces/guardianPiece.ts';
 import { type Pad, RealPlay } from './realPlay.ts';
 import type { PieceHost } from './stagePiece.types.ts';
@@ -51,4 +52,21 @@ test('she says "this one" of one who can be seen: upright, with his head out of 
       if (tapped === 3 && !before) { unseen++; if (unseen > 8 * 30) out = true; } const w = q.g.word; if (w && w !== was) calls.push(w.word.text); if (w && w !== was && w.word.text === VAIN) { begun = true; if (id === '2-10' && out) assert.ok(calls.some((c) => c.startsWith('Mind')), `${id}: the warning first (${calls.join(' | ')})`); assert.ok(before || seen(), `${id} round ${r + 1}: "this one", and he is not in the picture`); } was = w; }
     if (process.env.SAY) console.log(`# ${id} round ${r + 1}: out of the picture ${(unseen / 30).toFixed(1)} s after the third tap; said ${begun}`); if (out) { kept++; assert.ok(begun, `${id} round ${r + 1}: kept, and then never said`); } }
   assert.ok(kept > 0, 'nobody was ever out of the picture so long: this asked nothing');
+});
+/** four hands, and what each does `n` steps into the play: three taps and then nothing; a tap every 0.8 s, for ever; for so long only taps, and then he plays it well; short touches that slip (the glass alone knows them), with a crumb of a push */
+const FOUR: Record<string, (T: Game, n: number, i: number) => Pad> = {
+  'stands still': (_T, n) => (n % 24 === 0 && n <= 72 ? { punch: true } : {}),
+  'taps on': (_T, n) => (n % 24 === 0 ? { punch: true } : {}),
+  'hits first, then plays well': (T, n, i) => (n < 240 ? (n % 30 === 0 ? { punch: true } : {}) : knows(T, i)),
+  'sloppy': (T, n, i) => { const k = n % 34; T.glass(k < 5 + (n % 3)); return n > 400 && n % 170 > 80 ? knows(T, i) : k === 2 && n % 68 < 34 ? { right: true } : k === 0 && n % 102 === 0 ? { punch: true } : {}; },
+};
+test('ONCE A FIGHT, and at the most once more if she was cut off: counted through the whole fight, in every room of the frame, by four hands, both ways up, on both settings (5-10 said it three times on end to one who hit first and then played well: a cup he catches shortens her line, and that is no cutting off; 12-31)', () => {
+  const heard = new Map<string, number>(), least = GUARD.reads.flies + GUARD.reads.hers - 0.1, deaf = new Set(DEAF.map(([id]) => id));
+  for (const set of ['normal', 'easy'] as const) for (const id of ROOMS) on(set, id, () => { for (const view of ['upright', 'sideways'] as const) for (const [hand, does] of Object.entries(FOUR)) {
+    const T = real(id, 0, view), { sim, q } = T, stood: number[] = []; let n = 0, was: object | null = null;
+    for (let i = 0; i < 100 * 30 && q.g.part !== 'over'; i++) { sim.p.hp = sim.p.maxHp; if (q.g.part === 'plays') n++; sim.frame(n ? does(T, n, i) : {}); const w = q.g.word; if (w?.word.text === VAIN) { if (w !== was) stood.push(0); stood[stood.length - 1] += 1 / 30; } was = w; }
+    const what = `${id} ${set} ${view}, ${hand}: begun ${stood.length} (${stood.map((s) => s.toFixed(1)).join(', ')} s)`; SAY(what); if (stood.length) heard.set(id, (heard.get(id) ?? 0) + 1);
+    assert.ok(stood.length <= 2 && stood.filter((s) => s >= least).length <= 1, what); if (stood.length === 2) assert.ok(stood[0] < least, what); if (!deaf.has(id) && GUARDIANS[q.g.row.cast].fists) assert.equal(stood.length, 0, what);
+  } });
+  for (const id of deaf) assert.ok(heard.has(id), `${id}: not one of the four heard it, so this counted nothing there`);
 });
