@@ -65,7 +65,12 @@ function roots(c: Ctx, H: ThornbarkRoom, t: number) {
 /** WHERE THE LIGHT AT THE ROOTS LIES (px): it promises safety, so it ends where his claws do, and whoever stands in it whole is never struck (SCOUT-W7, the lead, 12-29) */
 export const safeLight = (H: Pick<ThornbarkRoom, 'row'>): { x0: number; x1: number } => ({ x0: H.row.hedge.roots[0] - 8, x1: H.row.hedge.roots[1] });
 /** a soft round light; nothing of it under `floor` */
-function glow(c: Ctx, x: number, y: number, r: number, rgb: string, k: number, floor = Infinity) { if (k <= 0.01) return; const g = c.createRadialGradient(x, y, r * 0.05, x, y, r); g.addColorStop(0, `rgba(${rgb}, ${k.toFixed(3)})`); g.addColorStop(0.55, `rgba(${rgb}, ${(k * 0.45).toFixed(3)})`); g.addColorStop(1, `rgba(${rgb}, 0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, Math.min(r * 2, floor - y + r)); }
+/** (each color painted once, 128 px wide, and stamped: a gradient made anew is one too many a frame, PERFORMANCE-RULES §2.3; the draw check found four in round two, 12-30) */
+const glows = new Map<string, HTMLCanvasElement>();
+function glow(c: Ctx, x: number, y: number, r: number, rgb: string, k: number, floor = Infinity) {
+  if (k <= 0.01) return; let cv = glows.get(rgb); if (!cv) { cv = document.createElement('canvas'); cv.width = cv.height = 128; const q = cv.getContext('2d')!, g = q.createRadialGradient(64, 64, 3.2, 64, 64, 64); g.addColorStop(0, `rgba(${rgb}, 1)`); g.addColorStop(0.55, `rgba(${rgb}, 0.45)`); g.addColorStop(1, `rgba(${rgb}, 0)`); q.fillStyle = g; q.fillRect(0, 0, 128, 128); glows.set(rgb, cv); }
+  const high = Math.min(r * 2, floor - y + r); if (high <= 0) return; const was = c.globalAlpha; c.globalAlpha = was * Math.min(1, k); c.drawImage(cv, 0, 0, 128, (high / (2 * r)) * 128, x - r, y - r, r * 2, high); c.globalAlpha = was;
+}
 /** Thornbark: a great old sloth who sits, thorns round him till they let go of him. Asleep while they have him; awake he looks at Pokey */
 function him(c: Ctx, H: ThornbarkRoom, red: number, host: PieceHost) {
   const y = H.row.hedge.floor, x = H.row.sits, t = host.t, awake = awakeOf(H), p = host.player, out = (H.came < 0 && H.round < 2 && !!(H.round === 0 ? H.it.arm() : H.way.arm())) || (H.round === 2 && H.lash.arm > 0) || H.lash.mood === 'paw' || H.end >= 0;
@@ -167,10 +172,13 @@ function claws(c: Ctx, H: ThornbarkRoom, s: Arm, face: number, k: number, t: num
   for (const [i, x, y0, lay, stand, long] of [[0, R.x + 6, top - 25, 1.75, 3.35, 60], [1, R.x + 9, top, 1.45, 2.95, 66], [2, R.x + 7, s.y1 - 9, -1.75, -2.8, 50]] as const) spike(c, x - 5 * bend, y0, lay + (stand - lay) * bend + Math.sin(t * (30 + i * 5) + i * 2) * (0.05 + 0.13 * k), long * (0.7 + 0.3 * bend), 9);
   if (m > 0) { c.save(); c.beginPath(); c.rect(edge - 90, y - 80, 92, 160); c.clip(); c.translate(edge - out, y); c.drawImage(pic!, G.x, G.y, G.w * part, G.h, 0, -G.ay * ky, G.w * part * K, G.h * ky); c.restore(); }
 }
+/** darkest at its tip: one gradient for each place it comes to (to 4 px), made once */
+const darks = new Map<number, CanvasGradient>();
+function dark(c: Ctx, to: number, from: number): CanvasGradient { const a = Math.round(to / 4), b = Math.round(from / 4), k = a * 4096 + b; let g = darks.get(k); if (!g) { if (darks.size > 200) darks.clear(); g = c.createLinearGradient(a * 4, 0, b * 4, 0); g.addColorStop(0, 'rgba(12, 6, 16, 1)'); g.addColorStop(0.5, 'rgba(12, 6, 16, 0.66)'); g.addColorStop(1, 'rgba(12, 6, 16, 0.125)'); darks.set(k, g); } return g; }
 /** the shadow of a hand and an arm on the floor, its tip at `tip`; `dir` -1: it comes from the right */
 function shadow(c: Ctx, tip: number, from: number, floor: number, e: number, near: number, clock: number, dir: 1 | -1, claws = true) {
   const to = from + (tip - from) * e, q = Math.sin(clock * 46) * 1.6 * near, y = floor + 7, b = -dir * 26; if (Math.abs(to - from) < 30) return;
-  const g = c.createLinearGradient(to, 0, from, 0), a = 0.72 + 0.16 * near; g.addColorStop(0, `rgba(12, 6, 16, ${a.toFixed(3)})`); g.addColorStop(0.5, `rgba(12, 6, 16, ${(a * 0.66).toFixed(3)})`); g.addColorStop(1, 'rgba(12, 6, 16, 0.1)'); c.save(); c.fillStyle = c.strokeStyle = g;
+  c.save(); c.globalAlpha *= 0.72 + 0.16 * near; c.fillStyle = c.strokeStyle = dark(c, to, from);
   if (claws) {
     c.beginPath(); c.moveTo(from, y - 4); c.bezierCurveTo(to + b * 3.4, y - 7, to + b * 2.6, y - 9, to + b * 1.5 + q, y - 8); c.quadraticCurveTo(to + b * 0.95 + q, y - 7, to + b * 0.95 + q, y); c.quadraticCurveTo(to + b * 0.95 + q, y + 7, to + b * 1.5 + q, y + 8); c.bezierCurveTo(to + b * 2.6, y + 9, to + b * 3.4, y + 5, from, y + 6); c.closePath();
     for (const d of [-5.5, 0, 5.5]) { c.moveTo(to + b * 1.1 + q, y + d - 2.8); c.quadraticCurveTo(to + b * 0.4 + q, y + d - 2.4, to + q, y + d * 1.35 + 1.5); c.quadraticCurveTo(to + b * 0.4 + q, y + d + 2.4, to + b * 1.1 + q, y + d + 2.8); c.closePath(); } c.fill();
@@ -217,11 +225,13 @@ function lashTells(c: Ctx, H: ThornbarkRoom, t: number) {
   if (L.arm > 0.9) glow(c, L.at + 62, F - 54, 96, C.warm, 0.8, F);
 }
 function lash(c: Ctx, H: ThornbarkRoom, t: number) {
-  const L = H.lash, from = L.row.from - 24, y = L.row.floor - LASH.high, tip = L.tip; if (L.mood === 'calm' || L.mood === 'red' || L.mood === 'done' || tip < from + 12) return;
+  const L = H.lash, from = L.row.from - 24, y = L.row.floor - LASH.high, tears = L.tears, tip = L.tip - 22 * tears; if (L.mood === 'calm' || L.mood === 'red' || L.mood === 'done' || tip < from + 12) return;
   const pull = L.mood === 'stuck', n = Math.max(3, Math.round((tip - from) / 16)), pts: Array<[number, number]> = [], bitten = L.mood === 'stuck' ? Math.min(2, L.bites) : 0, k2 = L.two === 'there' ? 1 : L.two === 'light' ? Math.max(0, Math.min(1, (L.t2 - L.secondFor) / LASH.out)) : 0;
+  // (it will tear loose: it strains back from his arm, its middle up, and jerks)
+  const lean = (u: number) => tears * (-38 * Math.sin(u * Math.PI) + 3 * Math.sin(t * 60 + u * 9) * Math.sin(u * Math.PI));
   // (the second of a pair, over the first)
-  if (k2 > 0) { const q: Array<[number, number]> = [], m = Math.max(2, Math.round(((tip - from) * k2) / 16)), b = Math.max(0, L.bites - 2); for (let i = 0; i <= m; i++) { const u = i / m; q.push([from + (tip - from) * k2 * u, y - 30 + Math.sin(u * 6 + 2 + t * 24) * 6 * Math.sin(u * Math.PI)]); } vine(c, q, 28 * (1 - 0.22 * b), true); }
-  for (let i = 0; i <= n; i++) { const u = i / n; pts.push([from + (tip - from) * u, y + Math.sin(u * 7 + t * (pull ? 26 : 8)) * (pull ? 7 : 4) * Math.sin(u * Math.PI)]); } vine(c, pts, LASH.thick * (1 - 0.22 * bitten), true);
+  if (k2 > 0) { const q: Array<[number, number]> = [], m = Math.max(2, Math.round(((tip - from) * k2) / 16)), b = Math.max(0, L.bites - 2); for (let i = 0; i <= m; i++) { const u = i / m; q.push([from + (tip - from) * k2 * u, y - 30 + Math.sin(u * 6 + 2 + t * 24) * 6 * Math.sin(u * Math.PI) + lean(u)]); } vine(c, q, 28 * (1 - 0.22 * b), true); }
+  for (let i = 0; i <= n; i++) { const u = i / n; pts.push([from + (tip - from) * u, y + Math.sin(u * 7 + t * (pull ? 26 : 8)) * (pull ? 7 : 4) * Math.sin(u * Math.PI) + lean(u)]); } vine(c, pts, LASH.thick * (1 - 0.22 * bitten), true);
 }
 /** his arm comes down between them: from his shoulder to his hand on the floor. No thorns on it now */
 function shield(c: Ctx, H: ThornbarkRoom, k: number, at: number, hand = false) {

@@ -13,7 +13,7 @@ import { WAY, ThornWay } from './thornWay.ts';
 import { ROOM } from './thornbarkRoom.ts';
 import { armEnds, safeLight, SHADOW_RUNS } from './thornbarkArt.ts';
 
-const DT = 1 / 30, HALF = 22, HIGH = 48, V = 285 * DT;
+const DT = 1 / 30, F0 = THORNBARK_ROOM.lash.floor, HALF = 22, HIGH = 48, V = 285 * DT;
 const at = (h: ThornHedge, y = R.floor) => Math.min(h.stop(y, HALF), R.x + R.deep * R.bite[0]);
 const steps = (h: ThornHedge, s: number) => { for (let t = 0; t < s; t += DT) h.step(DT); };
 /** a hand that bites every `every` s, and goes to the roots as the eyes go red (`late` s after), or never; struck, he is carried there */
@@ -216,4 +216,11 @@ test('a blind thumb never reaches the end on Normal: not past round two nor thre
     for (let n = 0; n < 30 * 90; n++) { if (pull && n % Math.round(pull * 30) === 0) hold = 6; t.glass(true); t.sim.frame({ right: true, ...(n % Math.max(5, Math.round(every * 30)) === 0 ? { punch: true } : {}), ...(hold > 0 ? { jump: true, ...(hold === 6 ? { press: true, up: true } : {}) } : {}) }); hold--; }
     assert.equal(g.i, from, `every ${every} s, a pull every ${pull} s`); assert.equal(g.part, 'plays');
   }
+});
+test('IT CREAKS BEFORE IT TEARS LOOSE (DIRECT-63, 12-30): a whole second, one thorn or a pair, on both settings; and not where it is bitten in time', () => {
+  for (const easy of [false, true]) for (const n of [0, THORNBARK_ROOM.lash.pairs]) { const l = new ThornLash(THORNBARK_ROOM.lash, easy); l.n = n; let creaks = -1, loose = -1, t = 0; for (; t < 20 && loose < 0; t += DT) { const e = l.step(DT); if (e === 'creaks') { assert.equal(creaks, -1); creaks = t; } if (e === 'loose') loose = t; } assert.ok(creaks > 0 && Math.abs(loose - creaks - LASH.creaks) < 0.05, `${easy} ${n}: ${creaks} ${loose}`); }
+  const l = new ThornLash(THORNBARK_ROOM.lash); while (l.mood !== 'stuck') l.step(DT); for (let i = 0; i < LASH.bites; i++) { assert.ok(l.bite(l.at + 30, F0, -1)); for (let k = 0; k < 6; k++) assert.notEqual(l.step(DT), 'creaks'); } for (let k = 0; k < 30; k++) assert.notEqual(l.step(DT), 'creaks');
+});
+test('two of his six hands come down nearer to him, so who stands where he bit last is struck twice, and only the first is free (the lead and DIRECT-63, 12-30)', () => {
+  const h = THORNBARK_ROOM.lash.hands, near = h.filter((x, i) => i > THORNBARK_ROOM.lash.pairs - 1 && x - h[i - 1] > LASH.past); assert.equal(near.length, 2);
 });

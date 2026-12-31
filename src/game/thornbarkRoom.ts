@@ -29,7 +29,7 @@ const WAY_OUT = 0.14;
 const some = (n: number) => { const q = Math.sin(n * 91.7) * 43758.5; return q - Math.floor(q); };
 export interface Bit { x: number; y: number; vx: number; vy: number; t: number; r: number; w: number }
 /** what is to be heard of it: read, and emptied, by `runs` */
-export type Cue = 'bite' | 'no' | 'red' | 'out' | 'thud' | 'heals' | 'opens' | 'snaps' | 'pulls' | 'closes' | 'grows' | 'through' | 'struck' | 'lands' | 'arm' | 'stuck' | 'loose' | 'withers' | 'plop' | 'hum' | 'puff';
+export type Cue = 'creaks' | 'bite' | 'no' | 'red' | 'out' | 'thud' | 'heals' | 'opens' | 'snaps' | 'pulls' | 'closes' | 'grows' | 'through' | 'struck' | 'lands' | 'arm' | 'stuck' | 'loose' | 'withers' | 'plop' | 'hum' | 'puff';
 
 export class ThornbarkRoom {
   readonly it: ThornHedge; readonly way: ThornWay; readonly lash: ThornLash;
@@ -158,7 +158,7 @@ export class ThornbarkRoom {
     const L = this.lash, now = L.step(dt);
     if (now === 'red') this.note('the thorns: red', 'red'); if (now === 'arm') { this.note(`his arm at ${L.at}`, 'arm'); tell.cue('arm'); } if (now === 'out') this.note('the thorn', 'out');
     if (now === 'stuck') { this.note('it hangs in his arm', 'stuck'); if (L.two !== 'there') tell.cue('stuck'); } if (now === 'loose') this.note(L.struck ? 'back with it' : 'it tears loose', 'loose');
-    if (now === 'last') { this.note('only a stump is left', 'stuck'); }
+    if (now === 'creaks') this.note('it creaks: it will tear loose', 'creaks'); if (now === 'last') { this.note('only a stump is left', 'stuck'); }
     // (Dot says it to who does not bite; who does would still have it on the glass when the paw comes down)
     if (L.mood === 'last' && !L.bites && L.t > ROOM.stump && L.t - dt <= ROOM.stump) tell.cue('last'); if (L.mood === 'last' && Math.floor((L.t - dt) / 8) !== Math.floor(L.t / 8)) tell.got(0);
     if (now === 'withers') { this.crumbs((L.row.hands[L.n - 1] ?? L.row.from) - 40, L.row.floor - LASH.high, 12); this.note(`withers: ${L.n}`, 'withers'); tell.got(); }

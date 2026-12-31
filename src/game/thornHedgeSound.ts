@@ -18,3 +18,9 @@ export function crunch(n: number, to?: BaseAudioContext) {
   // (and the tear: low, short, falling)
   const o = ctx.createOscillator(), a = ctx.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(210, t); o.frequency.exponentialRampToValueAtTime(90, t + 0.07); a.gain.setValueAtTime(0.35, t); a.gain.exponentialRampToValueAtTime(0.001, t + 0.09); o.connect(a).connect(out); o.start(t); o.stop(t + 0.1);
 }
+/** the thorn is about to tear loose from his arm: dry wood under strain, a second long, higher as it goes, in little jerks */
+export function creak(to?: BaseAudioContext) {
+  const ctx = to ?? (sound as unknown as { c?: { ctx?: AudioContext | null } }).c?.ctx; if (!ctx || (!to && sound.isMuted)) return;
+  const t = ctx.currentTime + 0.002, o = ctx.createOscillator(), band = ctx.createBiquadFilter(), a = ctx.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(58, t); o.frequency.linearRampToValueAtTime(104, t + 0.95); band.type = 'bandpass'; band.frequency.setValueAtTime(620, t); band.frequency.linearRampToValueAtTime(1050, t + 0.95); band.Q.value = 5;
+  a.gain.setValueAtTime(0.0001, t); for (let i = 0; i < 9; i++) { const at = t + 0.02 + i * 0.105 - 0.004 * i * (i % 3); a.gain.linearRampToValueAtTime(0.16 + 0.012 * i, at + 0.018); a.gain.exponentialRampToValueAtTime(0.012, at + 0.075); } a.gain.linearRampToValueAtTime(0.0001, t + 1); o.connect(band).connect(a).connect(ctx.destination); o.start(t); o.stop(t + 1.02);
+}

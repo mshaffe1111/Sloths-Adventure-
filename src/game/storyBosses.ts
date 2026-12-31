@@ -285,8 +285,7 @@ export function thornbarkPanels(kind: 'intro' | 'defeat'): StoryPanel[] {
     const talks = line.speaker === 'Thornbark';
     const angry = kind === 'intro' && talks && line.boss !== 'calm';
     const pokey = line.speaker === 'Pokey' ? (kind === 'defeat' ? 'happy' : 'talk') : 'idle';
-    const b: Beat = { s: line.speaker, t: line.text, c: `P:${pokey}@.24 T${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<` };
-    if (kind === 'intro' && i === lines.length - 1) b.tip = 'Nibble through the thorns. When his eyes go red, back to the old roots.';
+    const b: Beat = { s: line.speaker, t: line.text, c: `P:${pokey}@.24 T${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.66<` }; // (his whole back in the picture, upright too. And no tip under "Run. Please.": the card right after says it, and Pokey as it begins; DIRECT-63 heard it four times)
     return b;
   });
   return chapter(
