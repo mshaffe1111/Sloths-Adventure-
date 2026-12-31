@@ -1,23 +1,24 @@
-# The seven guardians on film (ENG-W5H, Thu 12-31, morning; it replaces the film of 12-30)
+# The seven guardians on film (ENG-W5H, Thu 12-31, noon; the final hash of 0.10.32; it replaces the films of 12-30 and of the morning)
 
 The real game, a phone's page (390 x 844 and 844 x 390), stills off its own canvas, three times enlarged. The sheets here are made smaller.
 - `given/`: each round on EASY to one who never touches the glass, both ways up: 0.3 s before the game gives it (or before it ends by itself), every 0.1 s for two seconds, then every 0.4 s to eight, the last round to thirteen.
-- `taps/`: what Pokey does by a tap, eleven stills at 30 a second, one row a tap. `close/`: one fault, step by step. `tools/`: how they were made.
+- `taps/`: what Pokey does by a tap, eleven stills at 30 a second, one row a tap. `close/`: 9-10's whole end, and 2-10 while Dot speaks. `tools/`: how they were made.
 
-**On what:** the morning hash 8ec77efbb1. 3-10 is that hash with its cure e8c01b0ab7; 4-10's rounds two and three are the later 0605fabef0. What is joined after 0605fabef0 is on none of them.
+**On what:** `given/` and 2-10's close-up: the final hash ff10a71fee966fa3038bb75f27b50b06541d968b. `taps/`: 8ec77efbb1 (3-10 with its cure). 9-10's whole end: 0605fabef0.
 
-## Given on Easy, both ways up, all 42 sheets looked at
-| Guardian | Round 1 | Round 2 | Round 3 and the end |
-|---|---|---|---|
-| 1-10 | clean, ends by itself | clean | clean, ends by itself |
-| 2-10 | clean | clean, ends by itself | clean: his passengers are ashore before he sinks |
-| 3-10 | clean: she stays where she sits, the mushrooms grow | clean | clean |
-| 4-10 | clean | clean: her words no longer lie over her face | ends by itself. **Small, upright:** Pokey's "I'm not your mama. ...Am I?" lies over the eagle for 2.4 s |
-| 5-10 | **Fault:** as the next round opens, his armchair, bib, teapot and cup are gone from one picture to the next (`close/`) | **the same** | clean, ends by itself |
-| 9-10 | clean | clean | clean, ends by itself. The whole end filmed too, a still every half second (`close/9-10-end-*`): below |
-| S-1 | **Small:** the hole in the thorns is there from one picture to the next; "Run." over the line that still fades | **Small:** the hole again, and the wall turns straw in one step | clean |
+## Given on Easy, both ways up: all 42 sheets looked at, all seven guardians CLEAN
+| Guardian | How the rounds end for who never touches | Cured since the first film, and seen cured on the final hash |
+|---|---|---|
+| 1-10 | 1 and 3 by themselves, 2 given | round two's jump of 600 px |
+| 2-10 | 1 and 3 given, 2 by itself | his passengers stood in the air as he sank |
+| 3-10 | all given | the cat 208 px further on in one step, two mushrooms from nothing |
+| 4-10 | 1 and 2 given, 3 by itself | her words over her own face; Pokey's last words over her |
+| 5-10 | 1 and 2 given, 3 by itself | the tea that stood still; the armchair gone in one step |
+| 9-10 | 1 and 2 given, 3 by itself | the coal that did not meet his fist (taps) |
+| S-1 | all given | the hole in the thorns and the straw in one step; "Run." over the line before |
 
-The owners know: ENG-W5G (4-10), ENG-W6BASKET (5-10), W8-PITCH-2 (S-1).
+2-10 while Dot speaks (`close/`): her card stands 4 s in each round, he waits, and only then opens his jaws.
+On the same hash: guardianFair 55 of 55, guardianStubborn 15 of 15, the longest silence 19 s of 20.
 
 ## 9-10's whole end, on 0605fabef0
 44.6 s for who never touches, 36 s for who strikes when his thumb means something, 33 s for who strikes all the time; up to 54 s for who does one stubborn thing. Never more than 2.1 s in which nothing new happens and no word is up (4.5 s while a white coal he sent back comes again).

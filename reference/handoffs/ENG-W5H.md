@@ -1,9 +1,9 @@
 # ENG-W5H: turnover (Thu 12-31, morning)
 
-**State:** helper for the seven guardians of the shared frame, release 0.10.32. The join is ENG-W6MUD's (t-eng-w6mud); my last look at it was 0605fabef0. All I made is in it: the frame, guardianFair.test.ts, guardianStubborn.test.ts, their shared guardianAsk.ts, the pace list, Dot's card.
+**State:** done for release 0.10.32. Its final hash is ENG-W6MUD's ff10a71fee: guardianFair 55 of 55, guardianStubborn 15 of 15, all seven guardians filmed on it and clean. All I made is in it: the frame, guardianFair.test.ts, guardianStubborn.test.ts, their shared guardianAsk.ts, the pace list, Dot's card.
 **The stubborn hand (the lead, 12-31):** twelve hands that do one thing for ever, from the first or after 3 or 7 s well played. It found 4-10's loop, 3-10's corner and silences, 5-10's 22 s; all cured and in. A new guardian is found by itself; his cast needs its line in SIGNS (guardianAsk.ts).
-**Read first:** `reference/qa-reports/ENG-W5H/guardians-film/README.md`: every guardian and round, given and by a tap; three small faults open, their owners know.
-**Next step:** when the last hash closes: guardianFair and guardianStubborn on it, and the film again of whoever changed after 0605fabef0 (5-10's armchair, S-1's hole).
+**Read first:** `reference/qa-reports/ENG-W5H/guardians-film/README.md`.
+**Next step:** 6-10, for the release after: ENG-W6BASKET sends a hash with `voice(g, who)` in the frame and one more word in guardianAll.test.ts; my yes has three conditions (asked in the step the line begins; the place is in the picture, both ways up; a plant). Run guardianAll, guardianDot, guardianFair and guardianStubborn on it, then film it.
 **After the release (the lead):** who taps three times in 5 s where nothing answers hears it ONCE from Dot, "No fists, Pokey. Not with this one.", in the frame, for every guardian without a deed by a tap. Then `jumps.ts.txt` (beside the page) as a test in src/game. 9-5's two small finds stand in the note below.
 
 ---
