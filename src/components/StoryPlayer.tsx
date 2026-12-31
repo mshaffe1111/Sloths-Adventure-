@@ -13,6 +13,7 @@ import { loadFlour } from '../game/storyFlour.ts';
 import { warmTen } from '../game/storyTen.ts';
 import { loadThreads } from '../game/storyThreads.ts';
 import { loadGolemSmall } from '../game/golemSmall.ts';
+import { warmThornbark } from '../game/thornbarkSprite.ts';
 import { loadQueenSmall } from '../game/queenSmall.ts';
 import { loadEagleSmall } from '../game/whosHigherSmall.ts';
 import { loadCatSmall } from '../game/catSmall.ts';
@@ -123,6 +124,7 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
     // (the Golem as he sits in 7-10: with his level gone, a scene watched again from the satchel has to ask for him)
     if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'giant'))) warmGiant();
     if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'statue'))) warmStatue();
+    warmThornbark(ahead);
     if (panels.some((p) => p.scene.actors.some((a) => a.floury))) loadFlour();
     warmSmall(new Set(panels.flatMap((p) => p.scene.actors.flatMap((a) => a.small ?? []))));
     if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'ten'))) warmTen();
