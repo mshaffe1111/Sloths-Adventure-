@@ -1,17 +1,15 @@
-# ENG-W6A: turnover, Thu 12-31, 12:06 AM ET: the start of the 18 rolled stages
+# ENG-W6A: turnover, Thu 12-31, 4:30 PM ET: the start of the 18 rolled stages, joined for the release after 0.10.32
 
-**State:** done and pushed on t-eng-w6a (game code bc6d2896de, build check d6a71f7787, on f0f7c66c3f; everything [skip ci]). Not joined, no release has it.
-**First build at CPU x4, limit 150 ms (buildcheck, all 18 pass, three whole runs):** 1-6 107-126 ms, 3-1 51-60, 2-9 80-90, the others 38-100.
-**Longest freeze after Continue at CPU x4, three runs:** 1-6 2.2-2.3 s (11.5 before), 2-1 1.9-2.1 (7.5), 1-7 1.8-2.2 (4.4), 3-1 2.6-2.9 (6.5-10.5), 2-9 2.6-3.2 (not measured before). What is left is loading and first painting; a hand-made level (4-1) has it too.
-**The levels:** 7,652 stages (every listed seed, both settings, both ways up) against f0f7c66c3f's own code: 0 different.
+**State:** laid on ENG-W6MUD's join d851b6fcb0: 784a445f0d39d57e5ef0e6dfcadeabc6417811b9. ENG-W6MUD, the joiner, has it in the frozen tree 41abfe22f996fc77fbaf585d2ef00b8af358d383 (mine and ENG-STEPFOOT's part B). The whole list walks on their machines, the long tests in it.
+**The levels:** all 103 the same as d851b6fcb0's own code: the 18 rolled ones on every listed seed, both settings, both ways up (7,652 stages), the other 85 in 680 builds: 0 different.
+**First build at CPU x4, limit 150 ms (buildcheck, on dec53abe8d, the same game code):** slowest 88 ms (1-6 Easy), the rest 30-62.
+**Longest single freeze after Continue at CPU x4, three runs on the built 41abfe22f9:** 1-6 2.0-2.2 s (11.5 before all this), 2-1 1.9 (7.5), 1-7 1.9-2.1 (4.4), 3-1 2.7-3.0 (6.5-10.5), 2-9 1.9-2.7. It is not one wait: two such blocks come close after each other (loading, then the first painting), 3.5 to 4.6 s in all. That is what is left, on hand-made levels too.
+**Tests on 784a445f0d's code:** 1,145 shorter files, all green. One was red and mine: chunkGate.test's made-up build had no generator file, which chunkcheck asks for since 12-30. Mended in 784a445f0d, both faults planted. I had not run the tests of a gate I changed: when a tool changes, grep the tests that START it, not only those that import it.
+**The lists:** `node tools/joinlists.mjs` is the joiner's last step (gates.md 8a); ENG-W6MUD and REL-52 know. It took 5 minutes. The stamp covers gen2/game.ts too since its table is empty.
 
-**Next step**
-1. The 52 long tests (stage-start/long-tests.txt) are done: 52 of 52 green, 12:05 AM, on the game code of bc6d2896de. They run again after the join only where the join touches them.
-2. When the lead says ENG-W6MUD's tree is whole (ef298c9747 at 8:53 PM): lay this on it, then `node tools/joinlists.mjs` (6-7 minutes; the lists are stale after any join, CI is red until then), buildcheck, chunkcheck, the comparison with the tree's own code before the join (stage-start/compare-with-shipping.ts.txt, copied into src/game/).
-3. Then tell ENG-W6MUD and REL-52 in a line that `tools/joinlists.mjs` is the joiner's last step (gates.md 8a). Not told yet. ENG-STEPFOOT knows and adds their list to it.
-4. buildcheck times a setting that lands between 120 and 180 ms in 11 browsers, red or green, and the middle judges (d6a71f7787, the lead's word); tried on 1-6 only, the whole run of all 18 with it comes after the join.
-5. Not run on this hash: the 456 shorter tests since commits G and H (they were green at 0d07836d29 but for replayAir.test, mended; 39 tests on the changed parts are green after), the whole seedlist --check, draw check, clip check, a real phone.
-**For after:** the first painting of a level (about 2 s at x4 on every level) is the biggest wait left. The steadier check's old patch in stage-start/ is overtaken by buildcheck as it is now.
+**Not done here:** the long tests on the joined tree (ENG-W6MUD's run has them), draw check, clip check, a real phone.
+**For after:** the loading and the first painting of a level. Read ENG-STEPFOOT's REPORT.md (t-eng-stepfoot b0924467f3) before touching it.
+**Reports:** stage-start/REPORT.md (what was cut and how it was proved); the comparisons, to copy into src/game/ of both trees: stage-start/compare-with-shipping.ts.txt (the rolled ones), stage-start/compare-every-other-level.ts.txt.
 
 ---
 
