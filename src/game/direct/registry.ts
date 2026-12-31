@@ -43,6 +43,7 @@ import { LEVEL_66 } from './level66.ts';
 import { LEVEL_65 } from './level65.ts';
 import { LEVEL_68 } from './level68.ts';
 import { LEVEL_69 } from './level69.ts';
+import { LEVEL_610 } from './level610.ts';
 import { LEVEL_67 } from './level67.ts';
 import { LEVEL_S1 } from './levelS1.ts';
 import { WORLD_7 } from './world7.ts';
@@ -93,6 +94,7 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
   [LEVEL_68.id]: LEVEL_68,
   [LEVEL_69.id]: LEVEL_69,
   [LEVEL_67.id]: LEVEL_67,
+  [LEVEL_610.id]: LEVEL_610, // (ENG-W6BASKET)
   ...Object.fromEntries(WORLD_7.map((l) => [l.id, l])),
   ...Object.fromEntries(WORLD_9.map((l) => [l.id, l])),
   ...Object.fromEntries(WORLD_8.map((l) => [l.id, l])),

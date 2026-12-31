@@ -39,12 +39,10 @@ const SCENES = {
   settle: { stage: '4-6', setup: `const s = e.proto.w4.patience.find((q) => q.kind === 'mist'); Object.assign(e.player, { x: s.x0 - 120, y: s.y, vx: 0, vy: 0 });` },
   // the Sky Sovereign's fight (4-10): her drop warnings, the stones, her shadow
   boss: { stage: '4-10', setup: ``, wait: 9000 },
-  // the other bosses' attacks (round 3): lava columns (9-10), falling rocks and ground shocks (7-10), thrown clubs (10-10), the mud
-  // shock and spear thrust (6-10), slash waves (8-10). Pokey kept from harm so the fight runs on
+  // the other bosses' attacks (round 3): lava columns (9-10), falling rocks and ground shocks (7-10), thrown clubs (10-10), slash waves (8-10). Pokey kept from harm so the fight runs on
   boss9: { stage: '9-10', setup: HOLD, wait: 9000 },
   boss7: { stage: '7-10', setup: HOLD, wait: 9000 },
   boss10: { stage: '10-10', setup: HOLD, wait: 9000 },
-  boss6: { stage: '6-10', setup: HOLD, wait: 9000 },
   boss8: { stage: '8-10', setup: HOLD, wait: 9000 },
 };
 

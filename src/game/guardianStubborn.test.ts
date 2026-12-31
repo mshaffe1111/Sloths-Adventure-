@@ -22,8 +22,8 @@ function stubborn(id: string, round: number, hand: string, after: number, set: S
     if (g.part !== part) { part = g.part; since = n; } const on = g.part === 'plays', goes = g.part === 'walks' || g.part === 'waits', well = plays < after * 30; if (on) plays++;
     const pad: Pad = goes ? { right: true } : well ? (on ? knows(T, plays) : {}) : H(T, k++), was = p.vy, y = p.y; if (pad.press) press = n; T.glass(true); sim.frame(pad); spoil?.(T, n);
     if (!Number.isFinite(p.x + p.y)) return [`${where}: he is nowhere after ${(n / 30).toFixed(1)} s`];
-    // (a floor, a bounce, or he stands on something that does not say so)
-    fly = p.grounded || (was >= 0 && p.vy < 0) || (Math.abs(p.y - y) < 0.01 && Math.abs(was) > 1) ? 0 : fly + 1; if (on && !well) { flew = Math.max(flew, fly); if (p.vy < -50 && p.vy - was < -120 && n - press > 8) thrown.push(n / 30); }
+    // (a floor, a bounce, he hangs by his own hands, or he stands on something that does not say so)
+    fly = p.grounded || p.hanging || (was >= 0 && p.vy < 0) || (Math.abs(p.y - y) < 0.01 && Math.abs(was) > 1) ? 0 : fly + 1; if (on && !well) { flew = Math.max(flew, fly); if (p.vy < -50 && p.vy - was < -120 && n - press > 8) thrown.push(n / 30); }
     const signs = new Set(S.of(g, p).map((s) => s.key)); let came = !on || [...signs].some((s) => !up.has(s)); up = signs; for (const l of q.log.slice(heard)) came ||= l.e.what === 'miss' || l.e.what === 'got' || l.e.what === 'begins' || (l.e.what === 'word' && (l.e.word.who ?? 'guardian') !== 'guardian'); heard = q.log.length; if (came) last = n; else empty = Math.max(empty, n - last);
     if (!on && !goes && g.part !== 'over' && (n - since) / 30 > (g.part === 'end' && g.rounds[g.i].scene ? DULL.scene : DULL.turn)) return [`${where}: '${g.part}' has not gone on for ${((n - since) / 30).toFixed(0)} s`]; if (g.part === 'end') ends = (n - since) / 30;
     if (sim.died || p.hp <= 0 || g.count[round].lives) { end = 'hearts'; break; } if (g.part === 'over' || (g.i > round && (on || goes))) { end = g.count[round].given ? 'given' : 'won'; break; }

@@ -1,6 +1,3 @@
 {
  "_note": "Jumps guardianJumps.test.ts found on 12-31 and nobody has cured yet: a body or a thing that is there, or gone, or elsewhere from one picture to the next. Shrink-only: tools/perf/knowncheck.mjs fails on an added entry, guardianJumps.test.ts fails on one that is cured and still listed. What is MEANT stands in the test, with its reason. Owner: the lead.",
- "known": [
-  {"id": "6-10", "round": 3, "part": "end", "from": 3.2, "to": 3.4, "kind": "GONE", "img": "lunch-noon.webp", "what": "his whole body under the water is gone at once, while his head and his arms stay (3696f9ca7f)", "at": [[3910, 1060], [3910, 910]]},
-  {"id": "6-10", "round": 3, "part": "end", "from": 8.1, "to": 8.3, "kind": "NEW", "img": "Pokey", "what": "he stands on the bough, and in the next picture he hangs under it", "at": [[4054, 796], [3746, 796]]}
-]}
+ "known": []}
