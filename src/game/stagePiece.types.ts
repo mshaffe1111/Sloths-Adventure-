@@ -417,6 +417,10 @@ export interface StagePiece {
   guideWants?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** the boxes (world px) of whom he must SEE now, wherever they are: the goal's sign, where it hangs over one, goes all but away till it is past (hud/seeThrough.ts; the hearts, the lives and the Menu stay). ENG-W6LIGHTS */
   mustSee?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
+  /** (ENG-W6BASKET) where Dot hovers while her card is up (world px); undefined: beside him, as everywhere */
+  guideStand?(): { x: number; y: number } | undefined;
+  /** (ENG-W6BASKET) whose face, and whose open words, Dot herself keeps off (world px boxes; GuideView.faces) */
+  guideFaces?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** the boxes (world px) of what this piece has LIVE now that may cost him, and its warning (GuideView.dangers): no card is put on one, and one that comes
    *  under a card moves it (rings on the water and what comes up in them, pieces/ringsPiece.ts, ENG-W6A) */
   /**

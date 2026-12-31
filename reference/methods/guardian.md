@@ -37,6 +37,9 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 | `cuts`, `lifts` | word, round | ENG-W5G | a word this moment, said in the row; rising air |
 | `drifts`; `won` and the card in the game (`GuardCard.tsx`, `GUARD.card`) | cast, row | DIRECT-64 | the country goes by; his own line over the last picture |
 | `FocusBox.holds` | `look` | DIRECT-64 | with still 'both': no flight moves the view |
+| `wants(g)` | cast | ENG-W6BASKET | what Dot's card must leave to be seen: one place that stands still (his face and what the round is played on). A box that moves makes the card run |
+| Dot keeps off his face and his open words | frame, for all | ENG-W6BASKET | nothing to do: `mouth().head` says where his face is, the bubble its own box (`guideFaces`); she hovers on neither, and no card lies on them. guardianDot.test.ts plays every guardian for it |
+| `stand(g)` | cast | ENG-W6BASKET | a place of her own for Dot while her card is up, where the whole room is wanted (`wants`) and there is none beside Pokey. She comes and goes on that side |
 | `mouth().mid` | cast | ENG-W6LIGHTS | the bubble beside its tail |
 | hands: `pull`, `ducks`, `holds` | `GuardDoes`, guardianPlay, guardplay.mjs | ENG-W6BASKET, ENG-W5F, ENG-W5G | |
 

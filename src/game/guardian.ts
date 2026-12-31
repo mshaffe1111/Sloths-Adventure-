@@ -257,6 +257,10 @@ export interface GuardianCast {
   mouth(g: Guardian): { x: number; y: number; head?: { x0: number; x1: number; y: number }; /** (ENG-W6LIGHTS) the middle of the bubble, where it must not stand over its own tail: what lies beside him stays to be seen. Unset: x */ mid?: number };
   /** what the view keeps in, each step; null: the level's own view */
   look?(g: Guardian, him: { x: number; y: number }, view: { readonly w: number; readonly h: number }): import('./stagePiece.types.ts').FocusBox | null;
+  /** (ENG-W6BASKET) what Dot's card must leave to be seen (world px): his face, and what the round is about. Unset: her card knows of nothing here, and lay over the Queen's face in the real 5-10, 12-30 */
+  wants?(g: Guardian): ReadonlyArray<{ x0: number; x1: number; y0: number; y1: number }>;
+  /** (ENG-W6BASKET) where Dot hovers while her card is up (world px), for who asks for the whole room by `wants`: beside Pokey there is no place then, and she hung on the Queen's brow. Unset: beside him */
+  stand?(g: Guardian): { x: number; y: number };
   /** (ENG-W6BASKET) every step BEFORE the rule, with the engine's own things in its hand: a floor that lets him through at a pull */
   steps?(dt: number, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
   /** (W8-PITCH-2, ENG-W5F) every step AFTER the rule, in every part of it: what it does to him or to the floors by its own hand, the picture's own life, what is heard in between */
