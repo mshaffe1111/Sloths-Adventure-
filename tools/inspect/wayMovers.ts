@@ -8,6 +8,7 @@
  *   null    nothing. A piece that only stands there, breathes or blinks is nothing
  */
 import { BED, HOME } from '../../src/game/homeFlowers.ts';
+import { GUARDIANS, type Guardian, type GuardHim } from '../../src/game/guardian.ts';
 
 export type Stir = 'deed' | 'watch' | null;
 type Him = { x: number; y: number; vx: number; grounded: boolean };
@@ -105,6 +106,9 @@ const OF: Record<string, (q: never, p: Him, dir: number, on: number) => Stir> = 
     const m = q.m; if (m.mode === 'breath' || ((m.mode === 'comes' || m.mode === 'settles' || m.mode === 'hangs') && !m.out && (m.off > 0 || (m.mode === 'comes' && m.up > 0)))) return 'deed';
     return ['comes', 'reads', 'carries', 'stands', 'won'].includes(m.mode) || typeof (q.now ?? q).brings === 'number' ? 'watch' : null;
   },
+  // a guardian of the shared frame (guardian.ts; ENG-W5F). His cast says at every moment what one does who knows the round (GuardianCast.knows): wants it something of his thumb, that is the deed. Wants it nothing, he watches,
+  // and that counts for 4 s at the most between two deeds, as everywhere; so it is between the rounds
+  guardian: (q: { g: Guardian }, p) => { if (q.g.part !== 'plays') return q.g.part === 'over' ? null : 'watch'; const d = GUARDIANS[q.g.row.cast]?.knows?.(q.g, { vy: 0, facing: 1, thumb: true, pushes: 0, ...p } as GuardHim); return d && (d.goes || d.jump || d.holds || d.punch || d.pull || d.ducks || d.off) ? 'deed' : 'watch'; },
   // a carving, before it begins for him and after it is done
   picture: (q: { run?: unknown }) => (q.run ? 'watch' : null),
 };
@@ -122,6 +126,7 @@ export function stirs(pieces: readonly { kind: string }[], p: Him, dir: number, 
 }
 /** the level is over and shows him its last picture by itself: from here on it is no play (7-9: the brow lies level, and he opens his eyes; 7-10: the giant is won; 8-4: he is home at the gate, it opens, and he looks into the jar; 8-6: he is down on the last bed and gives the leaf away, till he stands at the foot of the wood and walks again; 8-10: she has read the last page of the last round) */
 export const closing = (pieces: readonly { kind: string }[]): boolean => pieces.some((q) => (q.kind === 'hall' && !!(q as unknown as { brow?: { run: { done: unknown } } }).brow?.run.done) || (q.kind === 'copyHand' && (q as unknown as { fight?: { part: string } }).fight?.part === 'end') || (q.kind === 'sleepwalk' && (q as unknown as { run: { done: boolean } }).run.done) || (q.kind === 'homeFlowers' && (q as unknown as { runs: ReadonlyArray<{ phase: string }> }).runs.at(-1)?.phase === 'done')
+  || (q.kind === 'guardian' && ['end', 'over'].includes((q as unknown as { g: { part: string } }).g.part))
   || (q.kind === 'monarch' && ((n: { m: { mode: string }; round?: number; rows?: readonly unknown[] }) => n.m.mode === 'won' && (n.round ?? 0) === (n.rows?.length ?? 1) - 1)(q as never))
   || (q.kind === 'swoop' && ((s: { part: string; home: number }) => s.part === 'lays' || (s.part === 'flies' && !Number.isNaN(s.home)))(q as never)));
 /** the kinds it knows (for its test) */

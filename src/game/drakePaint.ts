@@ -16,10 +16,16 @@ const cuts = new Map<Part, HTMLCanvasElement>(); let im: HTMLImageElement | null
 function throat(k: HTMLCanvasElement) {
   const c = k.getContext('2d'); if (!c) return; const line = () => { c.moveTo(111, 108); c.bezierCurveTo(116, 136, 132, 166, 172, 196); }; c.save(); c.globalCompositeOperation = 'destination-out'; c.beginPath(); line(); c.lineTo(k.width, 196); c.lineTo(k.width, 60); c.lineTo(125, 100); c.closePath(); c.fill(); c.restore();
   c.strokeStyle = INK; c.lineWidth = 4.5; c.lineCap = 'round'; c.beginPath(); line(); c.stroke();
+  // (and his back: cut straight from its last scale to its foot, with no line on it, so his outline went out before the shoulder)
+  c.beginPath(); c.moveTo(35, 140); c.bezierCurveTo(44, 154, 66, 184, 88, 211); c.stroke();
+}
+/** and the same where his body was cut from his neck: from his last spike over the shoulder, and down his chest to the leg */
+function chest(k: HTMLCanvasElement) {
+  const c = k.getContext('2d'); if (!c) return; c.strokeStyle = INK; c.lineWidth = 4.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(561, 57); c.quadraticCurveTo(572, 76, 568, 96); c.moveTo(552, 148); c.bezierCurveTo(551, 168, 554, 190, 572, 204); c.stroke();
 }
 export function loadDrake(): boolean {
   if (im || typeof Image === 'undefined') return there; const img = (im = new Image());
-  trackAtlas(img, DRAKE_SHEET, () => { if (img.naturalWidth < 100) return; for (const n of Object.keys(AT) as Part[]) { const p = AT[n], c = document.createElement('canvas'); c.width = p.w; c.height = p.h; c.getContext('2d')?.drawImage(img, p.x, p.y, p.w, p.h, 0, 0, p.w, p.h); if (n === 'neck') throat(c); cuts.set(n, c); } there = true; }, () => { im = null; }, () => { im = null; there = false; cuts.clear(); });
+  trackAtlas(img, DRAKE_SHEET, () => { if (img.naturalWidth < 100) return; for (const n of Object.keys(AT) as Part[]) { const p = AT[n], c = document.createElement('canvas'); c.width = p.w; c.height = p.h; c.getContext('2d')?.drawImage(img, p.x, p.y, p.w, p.h, 0, 0, p.w, p.h); if (n === 'neck') throat(c); else if (n === 'low') chest(c); cuts.set(n, c); } there = true; }, () => { im = null; }, () => { im = null; there = false; cuts.clear(); });
   return there;
 }
 /** HIS ROOM (tools/art/magmadrake/room.py): what World 9 had painted already, Pokey's pot and the cup */

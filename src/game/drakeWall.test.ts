@@ -246,3 +246,14 @@ test('what flies out of his pile lands on its lowest corner and tips over flat: 
     for (let k = 0; k < 30 * 60 && T.q.g.i === 0; k++) { T.frame(T.w.his ? { punch: true } : {}); look(); }
     assert.ok(n >= 4, `${n} flew`); assert.ok(worst < 0.5, `${s}: ${worst.toFixed(1)} px in the floor`); assert.ok(askew < 0.1, `${s}: ${askew.toFixed(2)}`); assert.ok(near > 200, `${s}: and they still fly out from under him, ${near.toFixed(0)} px`); }
 });
+
+test('"IS IT FOR ME?" is a question, and a tap answers it: Pokey says "No." as his thumb comes down, never before the question has stood 2.4 s, however he hammers; who does not tap says it by himself; and Dot does not tell him to hit anything meanwhile', () => {
+  for (const s of BOTH) for (const [who, taps] of [['waits', 0], ['one tap', 1], ['hammers', 2]] as const) {
+    const T = two(s), f = T.f; let asked = -1, no = -1, his = -1; const dot: string[] = [];
+    for (let k = 0; k < 30 * 90 && his < 0 && T.q.g.i === 1; k++) {
+      const w = T.q.g.word?.word; if (asked < 0 && w?.text.endsWith('Is it for me?')) asked = T.sim.t; if (no < 0 && w?.text === 'No.') no = T.sim.t; if (w?.text === 'No. Of course not.') his = T.sim.t; if (asked > 0 && w?.who === 'Dot') dot.push(w.text);
+      T.frame(asked > 0 ? ((taps === 2 && k % 6 === 0) || (taps === 1 && f.wants) ? { punch: true } : {}) : f.his && f.t > f.flies - 0.4 ? { punch: true } : f.aims !== null && f.aims !== f.at && !f.hop && k % 2 ? { [f.aims > f.at ? 'right' : 'left']: true } : {});
+    }
+    assert.ok(asked > 0 && his > no, `${s} ${who}: asked ${asked}, no ${no}, his ${his}`); const d = no - asked; assert.ok(taps ? d >= 2.35 && d < 3 : d > 3.9 && d < 5, `${s} ${who}: ${d.toFixed(2)} s`); assert.deepEqual(dot, [], `${s} ${who}`);
+  }
+});
