@@ -261,3 +261,10 @@ test("HIS LAST WORD LIES ON NOBODY (ENG-W5H's film, 12-31: \"I'm not your mama. 
     assert.ok(!on(S.x - 100, S.x + 100, F - 74, F), `her: ${who}`); assert.ok(!on(x - 22, x + 22, F - 150, F - 82), `the chick: ${who}`); assert.ok(!on(x - 18, x + 18, F - 80, F), `him: ${who}`);
   }
 });
+test('AS A ROUND OPENS (the lead, 12-31) the last one dies away for the eye alone: its wind lifts nobody, its shadow strikes nobody, the chimes come up out of the floor, and what the round asks begins as ever', () => {
+  for (const s of BOTH) {
+    const t = toy(s); t.run(1.2); t.S.winds.push({ x: t.p.x, t: 0.5, lasts: 5, top: 330, lane: -1, held: 0 }); t.S.mark = { x: t.p.x, fixed: true }; t.S.sets(1); assert.equal(t.S.winds.length, 0); assert.equal(t.S.mark, null); assert.equal(t.S.gone.winds.length, 1); assert.ok(!t.S.lifts(t.p.x, 80) && !t.S.within(t.p.x, 80)); assert.equal(t.S.posts, 0);
+    const p: number[] = []; for (let i = 0; i < 20; i++) { t.S.step(DT, { x: t.p.x, y: F, vx: 0, vy: 0, grounded: true, facing: 1, thumb: false, pushes: 0 } as Parameters<Sky['step']>[1], null); p.push(t.S.posts); } assert.ok(p.every((q, i) => !i || q >= p[i - 1]) && p[4] > 0 && p[4] < 0.5 && p.at(-1) === 1); assert.equal(t.S.gone.left, 0);
+    const u = toy(s, 1); const at = u.run(6, {}, () => !!u.S.rings); assert.ok(at < 1.4, `the first chime as before: ${at.toFixed(2)}`);
+  }
+});
