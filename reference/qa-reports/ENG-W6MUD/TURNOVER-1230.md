@@ -30,6 +30,7 @@
 @@OPEN@@
 
 ## Order for the morning
+00. **A MUST before any release: 4-10** (ENG-W5G, 9:51 PM). Who keeps steering back on to the eagle after a landing is thrown off every 0.35 s without end and never comes down (190 s on the real page). The cure is one commit on `ae728d1411`, own files only, @@4-10 hash@@.
 0. **On top of the closed hash, in this order (the lead, 9:51 PM):** (a) W8-PITCH-2's `1a4ed7d18ccc9c796fe98a85ec7d18356c546ee1`, the lead's yes: a medal won in S-1 was missing on the sideways end card, "Secret stage" on the Game Over card, and the clip check opens S-1 and every guardian's talk. (b) the let-gos, ENG-W5D's `0068348159d8fb2c3f6eec0d1e1a3503c673b55b`, one commit on the duck, AFTER the lead's own thumb has tried them; `git cherry-pick`, then touchStrokes, climbPush, quickDuck. (c) the short lines of 4-10, 9-10 and 5-10 (ENG-W6LIGHTS found them).
 1. The touched tests that did not finish tonight, on the closed hash.
 2. What the lead has set for tomorrow, after those: loading, part B (ENG-STEPFOOT); a finished story lets go of its pictures (ENG-W6LEAF); What's New; REL-52's two commits (tests dealt by time, draw check in halves; one clash, reference/methods/gates.md: both paragraphs stay).
