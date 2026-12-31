@@ -13,7 +13,7 @@ import { GUARDIANS } from './guardian.ts';
 import type { GuardianPiece } from './pieces/guardianPiece.ts';
 import { type Pad, RealPlay } from './realPlay.ts';
 import { THORNBARK_LEVEL } from './secret.ts';
-import { withSetting } from './settingDials.ts';
+import { setDifficulty } from './difficulty.ts';
 import { GUARDIAN_TOY, guardianLayout } from './direct/guardianHarness.ts';
 import { guardianToy } from './guardianPlay.ts';
 import type { PieceHost } from './stagePiece.types.ts';
@@ -28,6 +28,8 @@ const real = (id: string): Toy => {
   const sim = play(id), e = sim.e as unknown as { pieces: Array<{ kind: string }>; callbacks: { onGuide: (text: string, s: number, passed?: boolean, o?: object) => void } }, q = e.pieces.find((k) => k.kind === 'guardian') as unknown as GuardianPiece, said: Toy['said'] = [];
   e.callbacks.onGuide = (text, _s, passed, o) => { if (!passed) said.push({ text, through: !!engineGuideLine(text, id, { dot: true, ...o } as never)?.text }); }; sim.safe = false; sim.p.invincibleTimer = 0; return { sim, q, said };
 };
+/** `fn` on this setting: the engine asks the player's choice as it is made (setDifficulty). withSetting alone turns the swing's dial and leaves the level on Normal: "both settings" was Normal twice here, till 12-30 (ENG-W5H) */
+const onSetting = (s: 'normal' | 'easy', fn: () => void) => { setDifficulty(s); try { fn(); } finally { setDifficulty('normal'); } };
 const thumb = (sim: RealPlay) => { (sim.e as unknown as { input: { touchesDown: number } }).input.touchesDown = 1; }, hostOf = (sim: RealPlay) => (sim.e as unknown as { pieceHost: PieceHost }).pieceHost;
 /** a hand that walks up to him and stays against him, whatever he does, so long (s): each heart lost, whether the frame had said a miss in that step, and whether he only wound up in the step before */
 const against = (T: { sim: RealPlay; q: GuardianPiece }, round: number, secs: number, /** to and fro before him, never still */ paces = false) => {
@@ -44,8 +46,8 @@ test('there is at least one, and each says when he only winds up (GuardianCast.w
   assert.ok(IDS.length > 0, 'no level with a guardian on the base'); for (const id of IDS) { const q = real(id).q; assert.equal(typeof GUARDIANS[q.g.row.cast].winds, 'function', `${id}: his cast does not say when he only winds up. Give it \`winds: (g) => ...\`: true while nothing he does can cost a heart yet`); }
 });
 test('on a fresh phone: what Dot or Pokey says is let through by the page, and who does nothing is helped in every round, on both settings', () => {
-  for (const id of IDS) for (const s of ['normal', 'easy'] as const) withSetting(s, () => { for (const round of [0, 1, 2]) {
-    const { sim, q, said } = real(id), g = q.g; if (round) q.resume(hostOf(sim), [round]); const words: string[] = []; let lost = 0;
+  for (const id of IDS) for (const s of ['normal', 'easy'] as const) onSetting(s, () => { for (const round of [0, 1, 2]) {
+    const { sim, q, said } = real(id), g = q.g; assert.equal(g.easy, s === 'easy', `${id}: it is not played on ${s}`); if (round) q.resume(hostOf(sim), [round]); const words: string[] = []; let lost = 0;
     // (sixty seconds of the round itself: a frame may stand still while he is not where it is played, 2-10's back)
     for (let i = 0, n = 0; i < 30 * 200 && n < 30 * 60 && g.i === round && !words.some((w) => g.row.words.some((r) => r.when === 'help' && r.text === w)); i++) { if (g.part === 'plays') n++; thumb(sim); sim.p.hp = 5; sim.frame({}); const w = g.word?.word; if (w && (w.who ?? 'guardian') !== 'guardian' && !words.includes(w.text)) { words.push(w.text); if (!said.some((q) => q.text === w.text && q.through)) lost++; } }
     assert.equal(lost, 0, `${id} ${s} round ${round + 1}: said, and the page keeps it back: ${words.filter((w) => !said.some((q) => q.text === w && q.through)).join(' | ')}`);
