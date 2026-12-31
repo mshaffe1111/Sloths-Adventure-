@@ -1,0 +1,13 @@
+live = live 0.10.30, 0086639ac0
+side middle, vine that way  calm 60px 0.3s   {"stays":12} 
+side middle, vine that way  short 32px 0.2s  {"stays":12} 
+side middle, vine that way  quick 60px 0.1s  {"stays":11,"the pod struck him":1} 
+side middle, NO vine        calm 60px 0.3s   {"stays":6} 
+side middle, NO vine        short 32px 0.2s  {"stays":6} 
+side middle, NO vine        quick 60px 0.1s  {"stays":6} 
+side top, vine that way     calm 60px 0.3s   {"stays":12} 
+side top, vine that way     short 32px 0.2s  {"stays":12} 
+side top, vine that way     quick 60px 0.1s  {"stays":12} 
+side top, NO vine           calm 60px 0.3s   {"stays":6} 
+side top, NO vine           short 32px 0.2s  {"stays":6} 
+side top, NO vine           quick 60px 0.1s  {"stays":6} 

@@ -1,0 +1,10 @@
+const D = process.env.TREE!, LV = process.env.LV ?? '1-4'; const { TouchRig } = await import(`${D}/src/game/touchRig.ts`);
+const KIND = [['calm 60/300 lifted', 60, 300, 0], ['calm 60/300 held .3', 60, 300, 300], ['short 32/200 lifted', 32, 200, 0], ['short 32/200 held .3', 32, 200, 300], ['quick 60/100 lifted', 60, 100, 0], ['quick 60/100 held .2', 60, 100, 200], ['quick 60/100 held .6', 60, 100, 600]] as const;
+for (const where of ['middle', 'top']) for (const near of [true, false]) for (const [n, px, ms, hold] of KIND) { const c: Record<string, number> = {}; const falls: string[] = [];
+  for (const w of [390, 844]) { const rig: any = new TouchRig(LV, 1, w), vs = rig.r.e.vines.filter((v: any) => v.field && v.vineType === 'tree_climb' && v.bottomY - v.topY > 200);
+    for (const v of vs) for (const d of [1, -1]) { const nb = vs.some((q: any) => (q.x - v.x) * d > 20 && (q.x - v.x) * d < 95 && Math.min(q.bottomY, v.bottomY) - Math.max(q.topY, v.topY) > 120); if (nb !== near) continue;
+      rig.clear(); rig.p.climbing = false; rig.r.e.hands = null; rig.p.invincibleTimer = 99; rig.p.hp = 5; rig.r.climb(v, where === 'top' ? v.topY + 4 : (v.topY + v.bottomY) / 2); rig.run(500); if (!rig.p.climbing) { c['not on'] = (c['not on'] ?? 0) + 1; continue; }
+      const x0 = rig.p.x, y0 = rig.p.y, a = w * 0.55 - d * px / 2, E: any[] = [{ t: 0, k: 'd', id: 1, x: a, y: 500 }]; for (let t = 16; t < ms + 16; t += 16) E.push({ t: Math.min(t, ms), k: 'm', id: 1, x: a + d * px * Math.min(1, t / ms), y: 500 }); E.push({ t: ms + hold + 6, k: 'u', id: 1, x: a + d * px, y: 500 });
+      rig.push(E); rig.run(ms + hold + 1500); const p = rig.p, dy = p.y - y0, k = p.climbing ? (Math.abs(p.x - x0) > 15 ? 'next vine' : 'stays') : dy < 40 && p.grounded ? 'stands on the ledge above' : 'FALLS'; c[k] = (c[k] ?? 0) + 1; if (k === 'FALLS' && falls.length < 3) falls.push(`${v.x},${v.topY} ${d} dy ${Math.round(dy)}`); } }
+  console.log(where.padEnd(7), near ? 'vine that way' : 'NO vine that way', n.padEnd(21), JSON.stringify(c), falls.join('; ')); }
+process.exit(0);

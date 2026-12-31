@@ -1,0 +1,28 @@
+middle  vine that way calm 60/300 lifted    {"stays":140} 
+middle  vine that way calm 60/300 held .3   {"stays":140} 
+middle  vine that way short 32/200 lifted   {"stays":140} 
+middle  vine that way short 32/200 held .3  {"stays":140} 
+middle  vine that way quick 60/100 lifted   {"next vine":140} 
+middle  vine that way quick 60/100 held .2  {"next vine":140} 
+middle  vine that way quick 60/100 held .6  {"next vine":140} 
+middle  NO vine that way calm 60/300 lifted    {"stays":36} 
+middle  NO vine that way calm 60/300 held .3   {"stays":36} 
+middle  NO vine that way short 32/200 lifted   {"stays":36} 
+middle  NO vine that way short 32/200 held .3  {"stays":36} 
+middle  NO vine that way quick 60/100 lifted   {"stays":36} 
+middle  NO vine that way quick 60/100 held .2  {"stays":36} 
+middle  NO vine that way quick 60/100 held .6  {"FALLS":36} 490,9025 1 dy 200; 170,9025 -1 dy 200; 214,8384 -1 dy 180
+top     vine that way calm 60/300 lifted    {"stays":140} 
+top     vine that way calm 60/300 held .3   {"stays":140} 
+top     vine that way short 32/200 lifted   {"stays":140} 
+top     vine that way short 32/200 held .3  {"stays":140} 
+top     vine that way quick 60/100 lifted   {"stands on the ledge above":40,"next vine":100} 
+top     vine that way quick 60/100 held .2  {"stands on the ledge above":40,"next vine":100} 
+top     vine that way quick 60/100 held .6  {"stands on the ledge above":34,"FALLS":6,"next vine":100} 250,9025 -1 dy 400; 294,8384 -1 dy 360; 881,641 1 dy 440
+top     NO vine that way calm 60/300 lifted    {"stays":36} 
+top     NO vine that way calm 60/300 held .3   {"stays":36} 
+top     NO vine that way short 32/200 lifted   {"stays":36} 
+top     NO vine that way short 32/200 held .3  {"stays":36} 
+top     NO vine that way quick 60/100 lifted   {"stands on the ledge above":12,"stays":24} 
+top     NO vine that way quick 60/100 held .2  {"stands on the ledge above":12,"stays":24} 
+top     NO vine that way quick 60/100 held .6  {"stands on the ledge above":10,"FALLS":26} 170,9025 -1 dy 400; 214,8384 -1 dy 360; 920,7743 1 dy 356
