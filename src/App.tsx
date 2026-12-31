@@ -1471,7 +1471,7 @@ export default function App() {
           key={`replay${replay.i}${replay.queue[replay.i].id}`}
           panels={scenePanels(replay.queue[replay.i], { finds: foundIds, thornHeart, bossName: (w) => (WORLDS_DATA[w - 1] || WORLDS_DATA[0]).bossName })}
           finishLabel={replay.i + 1 < replay.queue.length ? 'Next scene' : 'Done'}
-          skipLabel={replay.queue.length > 1 ? 'Skip scene' : 'Back'}
+          skipLabel={replay.queue.length > 1 ? 'Skip scene' : 'Close'}
           onFinish={() => {
             const e = replay.queue[replay.i];
             if (e.memory) markMemorySeen(e.memory);
@@ -1490,7 +1490,7 @@ export default function App() {
           key={memoryPlay.id}
           panels={MEMORIES[memoryPlay.id].panels}
           finishLabel={memoryPlay.back === 'victory' ? 'Onward' : 'Done'} /* (it said "Back", beside the button that turns a page back) */
-          skipLabel={MEMORIES[memoryPlay.id].kind === 'memory' ? 'Skip memory' : 'Skip scene'}
+          skipLabel={memoryPlay.back === 'satchel' ? 'Close' : MEMORIES[memoryPlay.id].kind === 'memory' ? 'Skip memory' : 'Skip scene'}
           onFinish={() => {
             markMemorySeen(memoryPlay.id);
             const back = memoryPlay.back;
