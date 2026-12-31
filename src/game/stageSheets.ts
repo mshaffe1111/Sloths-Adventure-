@@ -164,8 +164,8 @@ export function genFoes(world: number): string[] {
   return [...out];
 }
 
-/** the minions a world's boss calls into its lair mid-fight (bossDefs.ts spawnMinion / dropMinion) */
-export const BOSS_MINIONS: Record<number, readonly string[]> = { 1: ['goldsnake'], 5: ['spider'], 6: ['tayra'], 10: ['ocelot'] };
+/** the minions a world's boss calls into its lair mid-fight (bossDefs.ts spawnMinion / dropMinion). None in World 1 any more: his fight went with its snakes (1-10 is guardian.ts's Knot), and the snakes' 1.5 MB stood before his own sheet on a slow line */
+export const BOSS_MINIONS: Record<number, readonly string[]> = { 5: ['spider'], 6: ['tayra'], 10: ['ocelot'] };
 
 /** World 4's stages with waterfalls (w4Play.ts: the painted waterfall set, w4FallsArt.ts) */
 export const W4_FALL_STAGES: ReadonlySet<string> = new Set(['4-8', '4-9']);

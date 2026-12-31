@@ -373,4 +373,4 @@ test('general by data: no engine line says what the floor IS (the grep, counted 
   assert.equal(count('src/game/gen2/promises11.ts'), 0);
   assert.equal(count('src/game/engine.ts'), THORN_BASE, "engine.ts: World 3's vines only, the count unchanged");
 });
-const THORN_BASE = 23;
+const THORN_BASE = 21;

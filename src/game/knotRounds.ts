@@ -14,7 +14,7 @@ import { Knot, KNOT, type Bough, type KnotRow, type Pt } from './knot.ts';
 /** his middle over his feet (px): that is what is followed */
 export const MID = 40;
 export const RISE = {
-  /** the taut body swings into its place, and bears him from then on (s) */ settles: 0.3, /** he looks up after Pokey, goes over the high bough, and has no more of himself (s) */ over: 0.9, gk: 2.8, /** upstairs he rears so much longer: one has to turn round and run (s); and after a bite he rests (s) */ runs: 0.6, rests: 1, /** ... and by then he has seen where he is tied (s) */ sees: 0.9, /** so long on him, and it tickles (s) */ tickles: 0.5, /** dawdles one on him, he shivers so often, so long (s) */ shivers: 3.2, shiver: 0.45, /** DOT FLIES THE WAY, and says nothing (12-30: "Down again! Run!" could not be read in the 2 s it was for): up along him, when nobody has gone up for so long, and again after so long; and down along him the moment he comes over the edge; so quick each (s) */ leads: { waits: 5, again: 3.6, up: 1.5, down: 1 }, /** upstairs before he is wound: so long, and he puts him out, so fast (s, px/s) */ upstairs: 0.7, out: 330,
+  /** the taut body swings into its place, and bears him from then on (s) */ settles: 0.3, /** given: so long he lies there taut before he goes on (s) */ lies: 0.35, /** he looks up after Pokey, goes over the high bough, and has no more of himself (s) */ over: 0.9, turns: 0.3, gk: 2.8, /** upstairs he rears so much longer: one has to turn round and run (s); and after a bite he rests (s) */ runs: 0.6, rests: 1, /** ... and by then he has seen where he is tied (s) */ sees: 0.9, /** so long on him, and it tickles (s) */ tickles: 0.5, /** dawdles one on him, he shivers so often, so long (s) */ shivers: 3.2, shiver: 0.45, /** DOT FLIES THE WAY, and says nothing (12-30: "Down again! Run!" could not be read in the 2 s it was for): up along him, when nobody has gone up for so long, and again after so long; and down along him the moment he comes over the edge; so quick each (s) */ leads: { waits: 5, again: 3.6, up: 1.5, down: 1 }, /** upstairs before he is wound: so long, and he puts him out, so fast (s, px/s) */ upstairs: 0.7, out: 330,
 } as const;
 export const COMES = {
   /** in so many steps he comes to look, so long from one to the next, each so quick (s) */ steps: { normal: 4, easy: 3 }, each: { normal: 0.75, easy: 0.8 }, quick: 0.28, /** Pokey has to have stood for so long first (s) */ still: 0.35,
@@ -28,7 +28,7 @@ export const RING = { dot: 6, again: 8, flies: 1.7, leads: { normal: 30, easy: 1
 /** the end, once he is lifted: Pokey is under and past him, and turns round; and goes (s) */
 export const LEAVES = { turns: 1.7, goes: 4.3 } as const;
 /** what there is of him to be seen, this moment */
-export interface KnotView { /** how bright the stone on his collar is (0..1). Unset: it burns */ pact?: number; /** his line from the hollow to his head */ pts: Pt[]; hole: Pt; /** left in the hollow (px) */ coil: number; head: 'sorry' | 'bleh' | 'calm' | 'rears' | 'strikes' | 'gk' | 'looks' | 'shy' | 'itches' | 'bliss' | 'winces'; since: number; /** what he looks at */ at: Pt; /** Dot, on her way round, and where she goes */ dot?: [Pt, Pt]; /** his loop, hanging or tight: half as wide, half as high */ loop?: { x: number; y: number; w: number; h: number }; /** he can be walked on */ bears?: boolean; /** so many knots he has in himself on the bough */ ties?: number; /** his nose is at Pokey's: now the hoop is worth something (0..1) */ open?: number; /** Pokey wonders */ asks?: boolean; /** a true knot: he crosses himself by turns over and under */ weave?: boolean }
+export interface KnotView { /** how bright the stone on his collar is (0..1). Unset: it burns */ pact?: number; /** his line from the hollow to his head */ pts: Pt[]; hole: Pt; /** left in the hollow (px) */ coil: number; head: 'sorry' | 'bleh' | 'calm' | 'rears' | 'strikes' | 'gk' | 'looks' | 'shy' | 'itches' | 'bliss' | 'winces'; since: number; /** what he looks at */ at: Pt; /** Dot, on her way round, and where she goes */ dot?: [Pt, Pt]; /** his loop, hanging or tight: half as wide, half as high */ loop?: { x: number; y: number; w: number; h: number }; /** he can be walked on */ bears?: boolean; /** so many knots he has in himself on the bough */ ties?: number; /** his nose is at Pokey's: now the hoop is worth something (0..1) */ open?: number; /** Pokey wonders */ asks?: boolean; /** a true knot: he crosses himself by turns over and under */ weave?: boolean; /** he shoots out the way he looks: no bow in his neck */ darts?: boolean }
 export interface UpRow extends KnotRow { /** boughs: the low one, then the high one */ start: number }
 export interface ThroughRow { x0: number; x1: number; floor: number; bough: Bough; hole: Pt; /** the middle of his loop */ loop: number; /** through it so often */ times: Readonly<Record<'normal' | 'easy', number>>; start: number; /** where the knot falls, across the way */ gate: number }
 export interface KnotRound extends GuardRound { readonly view: KnotView; /** what he feels of a fist */ readonly felt: Felt; /** what was to be heard since the last look */ noise: string[] }
@@ -54,6 +54,27 @@ export class Felt {
   }
   get winces() { return this.since < 0.55; }
 }
+const long = (p: readonly Pt[]) => { let l = 0; for (let i = 1; i < p.length; i++) l += Math.hypot(p[i].x - p[i - 1].x, p[i].y - p[i - 1].y); return l; };
+/** his line in so many equal steps, from the hollow to his head */
+const even = (p: readonly Pt[], n = 40): Pt[] => { const all = long(p), out: Pt[] = [p[0]]; let k = 1, at = 0; for (let j = 1; j < n; j++) { const d = (all * j) / n; let l = Math.hypot(p[k].x - p[k - 1].x, p[k].y - p[k - 1].y); while (k < p.length - 1 && at + l < d) { at += l; k++; l = Math.hypot(p[k].x - p[k - 1].x, p[k].y - p[k - 1].y); } out.push(mix(p[k - 1], p[k], Math.min(1, (d - at) / Math.max(1e-6, l)))); } out.push(p.at(-1)!); return out; };
+/**
+ * HE IS NEVER SOMEWHERE ELSE FROM ONE PICTURE TO THE NEXT (ENG-W5H's film of the given round two, the lead, 12-30: his head jumped 600 px; and 200 in every play as he goes taut, and as the knot is tied). Where his line would
+ * lie elsewhere all at once he glides there, all of him, at a snake's quickest. Only a strike is as quick as it is.
+ */
+export class Glide {
+  private shown: Pt[] | null = null; private from: Pt[] | null = null; private t = 0; private secs = 0; static readonly jump = 45; static readonly speed = 800;
+  /** after each step, with his line as the rule has it */
+  step(dt: number, raw: KnotView) {
+    if (this.from && (this.t += dt) >= this.secs) this.from = null;
+    const was = this.shown, now = this.pts(raw.pts), a = was?.at(-1), b = now.at(-1)!;
+    if (was && a && raw.head !== 'strikes' && (Math.hypot(a.x - b.x, a.y - b.y) > 15 || Math.abs(long(was) - long(now)) > 15)) { const f = even(was), far = (p: Pt[]) => p.reduce((d, q, i) => Math.max(d, Math.hypot(q.x - f[i].x, q.y - f[i].y)), 0); if (far(even(now)) > Glide.jump) { this.from = f; this.t = dt; this.secs = Math.max(0.12, far(even(raw.pts)) / Glide.speed); } }
+    this.shown = this.pts(raw.pts);
+  }
+  get on() { return !!this.from; }
+  reset() { this.shown = this.from = null; }
+  private pts(raw: Pt[]): Pt[] { if (!this.from) return raw; const u = smooth(this.t / this.secs), f = this.from; return even(raw).map((q, i) => mix(f[i], q, u)); }
+  of(raw: KnotView): KnotView { return this.from ? { ...raw, pts: this.pts(raw.pts), weave: false, /* (the painter counts the bends of the taut line: this one has others) */ bears: false } : raw; }
+}
 /** a room holds him once he is in it: he walks into it from the one before */
 const inside = new WeakMap<object, unknown>(), keeps = (p: { x: number }, r: { x0: number; x1: number }) => { if (p.x >= r.x0 + 19) inside.set(p, r); p.x = Math.max(inside.get(p) === r ? r.x0 + 19 : -Infinity, Math.min(r.x1 - 19, p.x)); };
 /** HE PULLS HIMSELF IN, as a tape measure does, between two trees: so much of him is back in his hollow (0..1) */
@@ -64,31 +85,33 @@ export function pulled(v: KnotView, u: number): KnotView {
 }
 /** ONE: so often round, and he is too short. Each time round is one; the last is his when he hangs */
 export class RoundHim implements KnotRound {
-  K: Knot; noise: string[] = []; private told = 0;
+  K: Knot; noise: string[] = []; private told = 0; private readonly glide = new Glide();
   constructor(readonly row: KnotRow & { start: number }, readonly easy: boolean, readonly felt = new Felt()) { this.K = this.fresh(); }
   private fresh() { return new Knot(this.row, this.easy, { x: this.row.start, y: this.row.floor - MID }); }
-  again() { this.K = this.fresh(); this.told = 0; }
+  again() { this.K = this.fresh(); this.told = 0; this.glide.reset(); }
   step(dt: number, him: GuardHim, tell: GuardTell) {
     this.felt.step(dt, him, this.view, tell); this.K.flinch = this.felt.winces; const s = this.K.step(dt, { x: him.x, y: him.y - MID, grounded: him.grounded });
     for (const e of s.out) { this.noise.push(e.what); if (e.what === 'dot') tell.help(); /* (she flies it, and says it as she goes) */ if (e.what === 'turn' && Math.abs(this.K.round) + 0.03 > this.told + 1 && this.told < this.K.turns - 1) { this.told++; tell.got(); } if (e.what === 'gk') tell.cue('gk'); if (e.what === 'tied') tell.got(9); }
-    if (s.bites) tell.missed(this.K.head.x);
+    if (s.bites) tell.missed(this.K.head.x); this.glide.step(dt, viewOf(this.K));
   }
-  given() { this.K.mode = 'tied'; this.K.since = 0; }
+  rests(dt: number) { this.glide.step(dt, viewOf(this.K)); }
+  given() { this.K.mode = 'tied'; this.K.since = 0; this.glide.step(0, viewOf(this.K)); }
   places(p: { x: number }) { keeps(p, this.row); return false; }
-  get view() { return viewOf(this.K); }
+  get view() { return this.glide.of(viewOf(this.K)); }
 }
 
 /** TWO: once round the low bough, and up him to the high one */
 export class UpHim implements KnotRound {
-  K: Knot; noise: string[] = []; part: 'winds' | 'bears' | 'over' | 'there' | 'gk' = 'winds'; t = 0; private on = false; private up = 0; private feet: Pt = { x: 0, y: 0 }; private trod = 0; private him: Pt; /** the way up him: the edge of the high bough, along the low one, the ground where his chin lies */ readonly way: readonly [Pt, Pt, Pt, Pt];
+  K: Knot; noise: string[] = []; part: 'winds' | 'bears' | 'over' | 'there' | 'gk' = 'winds'; t = 0; private on = false; private up = 0; private feet: Pt = { x: 0, y: 0 }; private trod = 0; private him: Pt; private readonly glide = new Glide(); private gave = false; /** the way up him: the edge of the high bough, along the low one, the ground where his chin lies */ readonly way: readonly [Pt, Pt, Pt, Pt];
   constructor(readonly row: UpRow, readonly easy: boolean, readonly felt = new Felt()) { const [l, h] = row.boughs; this.K = this.fresh(); this.him = { x: row.start, y: row.floor - MID }; this.way = [{ x: h.x1 - 6, y: h.y }, { x: l.x0 + 34, y: l.y }, { x: l.x1 - 6, y: l.y }, { x: l.x1 + 112, y: row.floor }]; }
   /** where the way up begins (x) */
   get foot() { return this.way[3].x; }
   private fresh() { return new Knot(this.row, this.easy, { x: this.row.start, y: this.row.floor - MID }); }
-  again() { this.K = this.fresh(); this.up = 0; this.to('winds'); this.on = false; this.trod = 0; }
+  again() { this.K = this.fresh(); this.up = 0; this.to('winds'); this.on = false; this.trod = 0; this.gave = false; this.glide.reset(); }
   private to(p: UpHim['part']) { this.part = p; this.t = 0; }
   /** Dot on the way along him: here, and where she goes; null: not now. Down there she waits for him */
   get leads(): [Pt, Pt] | null {
+    if (this.gave) return null;
     const R = RISE.leads, at = (u: number): Pt => { const [a, , , c] = this.way, x = a.x - 20 + (c.x - 30 - a.x + 20) * Math.max(0, Math.min(1, u)); return { x, y: this.bears(x) - 46 }; };
     if (this.part === 'bears') { const s = (this.t - R.waits) % R.again; if (this.t < R.waits || s > R.up) return null; const u = 1 - s / R.up; return [at(u), at(u - 0.05)]; }
     if (this.part === 'over' || this.part === 'there') { const s = this.t + (this.part === 'there' ? RISE.over : 0), u = smooth((s - 0.15) / R.down); return [at(u), u < 1 ? at(u + 0.05) : { ...at(1), x: 0 }]; }
@@ -96,7 +119,8 @@ export class UpHim implements KnotRound {
   }
   /** how high he bears whoever walks there (y) */
   bears(x: number): number { const [a, m, b, c] = this.way, [p, q] = x < m.x ? [a, m] : x < b.x ? [m, b] : [b, c], u = Math.max(0, Math.min(1, (x - p.x) / (q.x - p.x))); return p.y + (q.y - p.y) * u; }
-  step(dt: number, him: GuardHim, tell: GuardTell) {
+  step(dt: number, him: GuardHim, tell: GuardTell) { this.goes(dt, him, tell); this.glide.step(dt, this.lies); }
+  private goes(dt: number, him: GuardHim, tell: GuardTell) {
     this.t += dt; this.him = { x: him.x, y: him.y - MID }; const h = this.row.boughs[1]; this.felt.step(dt, him, this.view, tell); this.K.flinch = this.felt.winces;
     if (this.part === 'winds') {
       // (two good hops, and one is upstairs without him: that is his bedroom)
@@ -113,8 +137,14 @@ export class UpHim implements KnotRound {
     }
     else { if (this.t > RISE.sees && this.t - dt <= RISE.sees) tell.cue('here'); if (this.t > RISE.gk) tell.got(9); }
   }
-  rests(dt: number) { this.t += dt; }
-  given() { this.K.mode = 'tied'; this.to('gk'); }
+  rests(dt: number) {
+    this.t += dt; if (this.gave) { if (this.part === 'bears' && this.t > RISE.settles + RISE.lies) { this.to('over'); this.noise.push('rears'); } else if (this.part === 'over' && this.t > RISE.over) { this.to('gk'); this.noise.push('gk'); } }
+    this.glide.step(dt, this.lies);
+  }
+  /** it is given him: and he goes there as whoever plays it sees him go: taut, up over the high bough, and out of himself. The next room waits for it, and so do his words */
+  given() { this.gave = true; this.K.mode = 'tied'; if (this.part === 'winds') { this.to('bears'); this.noise.push('taut'); } else if (this.part === 'there') { this.to('gk'); this.noise.push('gk'); } this.glide.step(0, this.lies); }
+  get goesOn() { return this.gave && (this.part !== 'gk' || this.t < RISE.sees); }
+  get blind() { return this.gave && this.part !== 'gk'; }
   /** he bears him: from over him down on to him, and along; a hop lets go */
   places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean {
     if (this.part === 'winds' && this.up > RISE.upstairs && p.y < this.row.boughs[1].y + 3) { p.vx = RISE.out; p.x += RISE.out / 30; }
@@ -122,25 +152,29 @@ export class UpHim implements KnotRound {
     this.on = can && p.vy >= 0 && (this.on ? p.y >= s - 16 && p.y < s + 60 : was.y <= this.bears(was.x) + (p.vx < 0 ? (x < w[2].x ? 20 : was.y < this.row.floor - 30 ? 26 : 3) : 3) && p.y >= s); /* (on the low bough or on the stump, going left: up on to him wherever he begins to rise) */ if (this.on) { p.y = s; p.vy = 0; p.grounded = true; } this.feet = { x, y: p.y }; return false;
   }
   get view(): KnotView {
+    // (given: on his way out he is not caught yet, and his loop is about the low bough only once he has come so far)
+    const v = this.glide.of(this.lies); if (!this.gave || !this.glide.on || this.part !== 'bears') return v; const { loop, ...rest } = v, h = v.pts.at(-1)!, b = v.pts.at(-9) ?? v.pts[0]; return { ...rest, head: 'calm', darts: true, /* (where he is going) */ at: { x: h.x + 6 * Math.max(4, h.x - b.x), y: h.y + 6 * (h.y - b.y) }, ...(loop && v.pts.at(-1)!.x > loop.x + 84 ? { loop } : {}) };
+  }
+  private get lies(): KnotView {
     const v = viewOf(this.K); if (this.part === 'winds') return v;
     // (taut: out of the hollow, over the edge of the high bough, once about the low one, and down to the ground: his chin lies there)
     const [l, h] = this.row.boughs, [a, m, b, c] = this.way, lift = this.part === 'bears' ? 1 - smooth(this.t / RISE.settles) : 0, chin: Pt = { x: c.x + 6, y: c.y - 19 }, shiver = this.part === 'bears' && this.t % RISE.shivers > RISE.shivers - RISE.shiver ? 2.6 * Math.sin(this.t * 60) : 0, sees = this.part === 'gk' && this.t > RISE.sees, up = this.part === 'over' ? smooth(this.t / RISE.over) : this.part === 'gk' || this.part === 'there' ? 1 : 0;
     const pts: Pt[] = [this.row.hole, { x: a.x + 8, y: a.y + 13 + 40 * lift }, { x: m.x, y: m.y + 11 + shiver }, { x: b.x + 4, y: b.y + 11 - shiver }];
     // (and up after him, over the edge of the high one)
-    const top: Pt = { x: h.x1 - 26, y: h.y - 34 }, path = [{ x: c.x - 24, y: c.y - 11 }, { x: c.x + 14, y: c.y - 120 }, { x: b.x + 40, y: l.y - 150 }, { x: h.x1 + 90, y: h.y - 70 }, top];
+    const top: Pt = { x: h.x1 - 26, y: h.y - 34 }, path = [{ x: c.x - 24, y: c.y - 17 }, { x: c.x + 14, y: c.y - 120 }, { x: b.x + 40, y: l.y - 150 }, { x: h.x1 + 90, y: h.y - 70 }, top];
     if (up > 0) { const long = path.slice(1).map((q, i) => Math.hypot(q.x - path[i].x, q.y - path[i].y)); let left = Math.max(0.02, up) * long.reduce((x, y) => x + y, 0); pts.push(path[0]); for (let i = 0; i < long.length && left > 0; i++) { pts.push(mix(path[i], path[i + 1], Math.min(1, left / long[i]))); left -= long[i]; } } else pts.push(mix({ x: b.x + 60, y: b.y + 30 }, chin, 1 - lift));
-    const dot = this.leads; return { ...(dot ? { dot } : {}), pts, hole: v.hole, coil: 0, head: this.part === 'over' ? 'looks' : this.part === 'there' ? 'rears' : sees ? 'sorry' : 'gk', since: this.t, at: this.part === 'bears' ? { x: chin.x + 50, y: chin.y } : { x: top.x - 100, y: top.y }, bears: true, loop: { x: b.x - 26, y: l.y + l.thick / 2 + 2, w: 13, h: l.thick / 2 + 20 } };
+    const dot = this.leads; return { ...(dot ? { dot } : {}), pts, hole: v.hole, coil: 0, head: this.part === 'over' ? 'looks' : this.part === 'there' ? 'rears' : sees ? 'sorry' : 'gk', since: this.t, at: this.part === 'bears' ? { x: chin.x + 50, y: chin.y } : /* (he looks round only once he is up: turned on the ground, his neck went down into it) */ this.part === 'over' && up < RISE.turns ? { x: chin.x + 80, y: chin.y - 160 } : { x: top.x - 100, y: top.y }, bears: true, loop: { x: b.x - 26, y: l.y + l.thick / 2 + 2, w: 13, h: l.thick / 2 + 20 } };
   }
 }
 
 /** the light on his collar is back so long after the knot is lifted (s), so bright */ export const PACT = { back: 3.1, faint: 0.35 } as const;
 /** THREE: he will not follow; he comes to look; and then through himself. And the end */
 export class ThroughHim implements KnotRound {
-  noise: string[] = []; part: 'home' | 'nose' | 'rears' | 'strikes' | 'back' | 'gk' | 'slips' | 'tied' = 'home'; t = 0; private back: Pt = { x: 0, y: 0 }; /** so many steps he has come */ n = 0; private u = 0; private since = 0; private still = 0; private stirred = 0; private alone = 0; private stood = 0; /** Pokey has run through in vain so often; since the last time, and which way (s) */ vain = 0; private swings = 9; private way = 1; /** how far the hoop is open (0..1) */ private open = 0; /** Pokey's side of the loop, as he came to him */ side: 1 | -1 = -1; head: Pt; private aim: Pt = { x: 0, y: 0 }; private him: Pt; /** so often through himself, of so often */ times = 0; readonly need: number; private free = true;
+  private readonly glide = new Glide(); noise: string[] = []; part: 'home' | 'nose' | 'rears' | 'strikes' | 'back' | 'gk' | 'slips' | 'tied' = 'home'; t = 0; private back: Pt = { x: 0, y: 0 }; /** so many steps he has come */ n = 0; private u = 0; private since = 0; private still = 0; private stirred = 0; private alone = 0; private stood = 0; /** Pokey has run through in vain so often; since the last time, and which way (s) */ vain = 0; private swings = 9; private way = 1; /** how far the hoop is open (0..1) */ private open = 0; /** Pokey's side of the loop, as he came to him */ side: 1 | -1 = -1; head: Pt; private aim: Pt = { x: 0, y: 0 }; private him: Pt; /** so often through himself, of so often */ times = 0; readonly need: number; private free = true;
   /** the end: which moment, and since */ act: '' | 'falls' | 'itches' | 'scratched' | 'lifts' = ''; s = 0;
   readonly set: 'normal' | 'easy';
   constructor(readonly row: ThroughRow, readonly easy: boolean, readonly felt = new Felt()) { this.set = easy ? 'easy' : 'normal'; this.need = easy ? row.times.easy : row.times.normal; this.him = { x: row.start, y: row.floor - MID }; this.side = row.start < row.loop ? -1 : 1; this.head = this.home; }
-  again() { this.leads = false; this.fly = -1; this.quiet = this.flown = this.led = 0; this.to('home'); this.n = this.u = this.still = this.alone = this.stood = 0; this.times = 0; this.side = this.row.start < this.row.loop ? -1 : 1; this.head = this.home; }
+  again() { this.glide.reset(); this.leads = false; this.fly = -1; this.quiet = this.flown = this.led = 0; this.to('home'); this.n = this.u = this.still = this.alone = this.stood = 0; this.times = 0; this.side = this.row.start < this.row.loop ? -1 : 1; this.head = this.home; }
   private to(p: ThroughHim['part']) { this.part = p; this.t = 0; }
   private get home(): Pt { return { x: this.row.loop + this.side * 92, y: this.row.bough.y + 66 }; }
   private get steps() { return COMES.steps[this.set]; }
@@ -153,7 +187,8 @@ export class ThroughHim implements KnotRound {
     if (this.fly >= 0) { this.fly = Math.min(1, this.fly + dt / (this.leads ? RING.led : RING.flies)); if (this.fly >= 1 && !this.leads) { this.fly = -1; if (this.flown > 1) tell.help(); } return; }
     if (!waits) return; if (this.quiet > RING.leads[this.set] / (this.led ? 2 : 1) && (this.easy || this.ways === 3)) { this.leads = true; this.led++; this.from = this.side; this.fly = 0; this.to('nose'); this.u = 1; this.noise.push('nose'); } else if (this.quiet > RING.dot + RING.again * this.flown) { this.flown++; this.from = this.sideOf(this.him.x); this.fly = 0; }
   }
-  step(dt: number, him: GuardHim, tell: GuardTell) {
+  step(dt: number, him: GuardHim, tell: GuardTell) { this.goes(dt, him, tell); this.glide.step(dt, this.lies); }
+  private goes(dt: number, him: GuardHim, tell: GuardTell) {
     this.felt.step(dt, him, this.view, tell); this.flies(dt, him, tell); if (!(this.felt.winces && this.part === 'rears')) this.t += dt; const R = this.row, F = R.floor, stirs = Math.abs(him.vx) > 25 || !him.grounded || him.pushes !== 0; const x0 = this.him.x; this.him = { x: him.x, y: him.y - MID }; this.swings += dt; this.open = toward(this.open, this.part === 'nose' ? 1 : 0, dt / 0.3); this.still = stirs ? 0 : this.still + dt; this.stirred = stirs ? this.stirred + dt : 0;
     const face: Pt = { x: him.x - this.sideOf(him.x) * COMES.nose, y: F - 62 };
     if (this.part === 'home') {
@@ -172,25 +207,26 @@ export class ThroughHim implements KnotRound {
       else if (!this.easy && !this.leads && this.stood > COMES.knows) { this.aim = { ...this.him }; this.to('rears'); this.noise.push('rears'); }
     } else if (this.part === 'rears') { if (this.t >= KNOT.rear[this.set]) { this.to('strikes'); this.noise.push('strikes'); if (this.free) { this.free = false; this.aim = mix(this.head, this.aim, 0.35); } } }
     else if (this.part === 'strikes') { if (this.t >= KNOT.out) { if (Math.hypot(this.aim.x - this.him.x, this.aim.y - this.him.y) < COMES.bite) tell.missed(this.head.x); this.to('back'); this.u = 0.6; this.n = 0; this.since = 0; } }
-    else if (this.part === 'back') { if (this.t > KNOT.back) { this.side = this.sideOf(this.head.x); this.to('home'); } }
+    else if (this.part === 'back') { if (this.t > KNOT.back) { this.side = this.sideOf(this.head.x); this.head = this.home; this.to('home'); } }
     else if (this.part === 'gk' && this.t > COMES.gk) {
       // (once through is only a loop, he says, and he shakes it off on to the bough; and falls for it once more, from the other side)
       this.leads = false; this.fly = -1; this.quiet = this.flown = 0;
       if (++this.times < this.need) { tell.got(); tell.cue('once'); this.side = this.sideOf(this.head.x); this.n = this.u = this.since = this.alone = 0; this.back = { ...this.head }; this.to('slips'); this.noise.push('shies'); } else { this.to('tied'); tell.got(9); }
-    } else if (this.part === 'slips' && this.t > COMES.slips) this.to('home');
+    } else if (this.part === 'slips' && this.t > COMES.slips) { this.head = this.home; this.to('home'); }
   }
   /** the hoop swings after who ran through in vain, and less and less */
   private get sway() { const t = this.swings; return t > 1.6 ? 0 : this.way * 17 * Math.sin(t * 7.5) * (1 - t / 1.6); }
   private sideOf(x: number): 1 | -1 { return x < this.row.loop ? -1 : 1; }
-  given() { this.to('tied'); }
+  given() { this.to('tied'); this.glide.step(0, this.lies); }
   /** the end's moments, as the row has them */
   comes(what: string) { this.act = what as ThroughHim['act']; this.s = 0; this.noise.push(what); }
-  rests(dt: number, him: GuardHim) { this.t += dt; this.s += dt; this.him = { x: him.x, y: him.y - MID }; }
+  rests(dt: number, him: GuardHim) { this.t += dt; this.s += dt; this.him = { x: him.x, y: him.y - MID }; this.glide.step(dt, this.lies); }
   /** the end: he steps back before it falls, to it to scratch, and through */
   places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean {
     if (this.part !== 'tied') { keeps(p, this.row); return false; } const g = this.row.gate, x = this.act === 'scratched' ? g - 84 : this.act === 'lifts' ? (this.s < 0.7 ? g - 84 : this.s < LEAVES.goes ? g + 70 : this.row.x1 - 19) : g - 128, was = p.x; p.x = toward(p.x, x, (this.act === 'scratched' ? 120 : 250) / 30); p.y = Math.min(this.row.floor, p.y + 14); p.vx = (p.x - was) * 30; p.vy = 0; p.grounded = true; if (this.looksBack && Math.abs(p.vx) < 1) (p as { facing?: number }).facing = -1; return true;
   }
-  get view(): KnotView {
+  get view(): KnotView { return this.glide.of(this.lies); }
+  private get lies(): KnotView {
     const R = this.row, F = R.floor, b = R.bough, top = b.y - KNOT.off, m: Pt = { x: R.loop, y: F - (F - b.y - 18) / 2 - 2 }, on: Pt[] = [R.hole, { x: b.x0 - 6, y: top }], end = this.part === 'tied', g = end ? 1 : this.part === 'gk' ? smooth(this.t / 0.25) : 0;
     if (end) return this.gate();
     const head = this.part === 'strikes' ? mix(this.head, this.aim, Math.min(1, this.t / KNOT.out)) : this.part === 'back' ? mix(this.aim, this.home, smooth(this.t / KNOT.back)) : this.part === 'slips' ? mix(this.back, this.home, smooth(this.t / COMES.slips)) : this.head, past = (head.x - R.loop) * this.side < 0, neck: Pt[] = past ? [{ x: R.loop + this.side * 40, y: b.y + 76 }, { x: R.loop + this.side * 10, y: F - 74 }, head] : [{ x: R.loop + this.side * 34, y: b.y + 36 }, { x: (R.loop + this.side * 34 + head.x) / 2, y: Math.min(F - 80, (b.y + 36 + head.y) / 2 + 26) }, head];

@@ -94,10 +94,10 @@ const [id, setting = 'normal', roll = '1'] = process.argv.slice(2) as [string, '
 const { setDifficulty } = await import('../../src/game/difficulty.ts'); setDifficulty(setting as never);
 const { RealPlay, levelConfig } = await import('../../src/game/realPlay.ts');
 const { preloadStage } = await import('../../src/game/stagePreload.ts'), { readyBuiltStage } = await import('../../src/game/stageReady.ts'), { headlessCanvas } = await import('../../src/game/headlessDom.ts');
-const cfg = levelConfig(id), canvas = headlessCanvas(), only = !!process.env.ONLY;
+const { THORNBARK_LEVEL } = await import('../../src/game/secret.ts'), cfg = id === THORNBARK_LEVEL.id ? THORNBARK_LEVEL : levelConfig(id), canvas = headlessCanvas(), only = !!process.env.ONLY;
 if (only) { const { readLists } = await import('../perf/anyLayout.ts'), { rankOf } = await import('../../src/game/fileRank.ts'), L = readLists(), q = L.levels[id]; for (const i of q.slice(0, 3).flat()) if (!(q[3] ?? []).includes(i) && rankOf(L.files[i]) > 0) never.add(L.files[i]); for (const f of process.env.ONLY!.split(',')) never.delete(f); }
 where = 'preload'; await preloadStage(cfg, canvas, () => false, 400);
-where = 'built'; const r = new RealPlay(id, +roll), e = r.e as unknown as { canvas: { getBoundingClientRect(): object }; resizeCanvas(): void; render(): void; builtStage(): unknown; platforms: Array<{ x: number; y: number; width: number; type?: string; broken?: boolean }>; lives: number; player: { hp: number } };
+where = 'built'; const r = new RealPlay(id, +roll, cfg), e = r.e as unknown as { canvas: { getBoundingClientRect(): object }; resizeCanvas(): void; render(): void; builtStage(): unknown; platforms: Array<{ x: number; y: number; width: number; type?: string; broken?: boolean }>; lives: number; player: { hp: number } };
 /** a play that is LOOKED at: RealPlay leaves out what only paints, the camera too, for speed. Without it the view stood at the start of the level all the way, and every floor was drawn as seen from there (ENG-STEPFOOT, 12-30) */
 const SEEN = ['updateCamera', 'spawnSparkBurst', 'spawnJumpDust'];
 const looked = (q: { e: unknown }) => { const o = q.e as Record<string, unknown>; for (const m of SEEN) if (Object.hasOwn(o, m) && typeof Object.getPrototypeOf(o)[m] === 'function') delete o[m]; };
@@ -130,8 +130,8 @@ for (const [x, y] of spots) {
 // (and played: thumbs from a seed, a frame in three drawn, for what only comes when he does something; and the level's own played hand where it has one, to its door)
 let z = 7; const dice = () => ((z = (z * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
 where = 'played';
-{ let q = new RealPlay(id, 2), f = q.e as unknown as typeof e, seed = 2; looked(q); turn(f, setting === 'normal'); let pad: Record<string, boolean> = {};
-  for (let i = 0; i < 30 * 60; i++) { if (i % 12 === 0) pad = { right: dice() < 0.7, left: dice() < 0.12, jump: dice() < 0.45, down: dice() < 0.15, attack: dice() < 0.2 }; f.lives = 3; f.player.hp = 5; try { q.frame(pad); } catch (x) { if (!/FELL/.test(String(x)) || ++seed > 12) { threw ||= String(x); break; } /* (a life lost: he starts again) */ q = new RealPlay(id, seed); looked(q); f = q.e as unknown as typeof e; turn(f, setting === 'normal'); continue; } if (i % 3 === 0) { far = away0(q.p); frames++; try { f.render(); } catch (x) { bad++; threw ||= String(x); } } if (i % 90 === 0) await new Promise((ok) => setImmediate(ok)); } }
+{ let q = new RealPlay(id, 2, cfg), f = q.e as unknown as typeof e, seed = 2; looked(q); turn(f, setting === 'normal'); let pad: Record<string, boolean> = {};
+  for (let i = 0; i < 30 * 60; i++) { if (i % 12 === 0) pad = { right: dice() < 0.7, left: dice() < 0.12, jump: dice() < 0.45, down: dice() < 0.15, attack: dice() < 0.2 }; f.lives = 3; f.player.hp = 5; try { q.frame(pad); } catch (x) { if (!/FELL/.test(String(x)) || ++seed > 12) { threw ||= String(x); break; } /* (a life lost: he starts again) */ q = new RealPlay(id, seed, cfg); looked(q); f = q.e as unknown as typeof e; turn(f, setting === 'normal'); continue; } if (i % 3 === 0) { far = away0(q.p); frames++; try { f.render(); } catch (x) { bad++; threw ||= String(x); } } if (i % 90 === 0) await new Promise((ok) => setImmediate(ok)); } }
 const { WAY_HANDS, handRun } = await import('./wayHands.ts');
 where = 'his hand'; let hand = 'none';
 if (WAY_HANDS[id]) { let k = 0; try { const h = handRun(id, setting, 'typical', 1, (sim) => { if (!k) looked(sim); if (k++ % 4 === 0) { far = away0(sim.p); frames++; try { (sim.e as unknown as typeof e).render(); } catch (x) { bad++; threw ||= String(x); } } }); hand = `${h.seconds.toFixed(0)} s`; } catch (x) { hand = String(x); } }

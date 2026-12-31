@@ -226,6 +226,8 @@ export const BOSS_STORIES: Record<number, BossStory> = {
   },
 };
 
+/** the guardians one has just met in their own colours: the wash made the Drake brown and the blue cat gray (the lead, 12-30: a child must see it is the same one) */
+const CLEAR = new Set([3, 9]);
 const BOSS_MOODS: Record<number, SceneMood> = { 3: 'glow', 6: 'dusk', 8: 'night', 9: 'dusk', 10: 'storm' };
 /** Dot travels with Pokey in every world except the ones where she has gone to find a way in (6 and 7) and the last, where she is lost in the thorns */
 const DOT_WITH = new Set([1, 2, 3, 4, 5, 8, 9]);
@@ -255,7 +257,7 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
     const bossTalks = line.speaker === bossSpeaker;
     const angry = kind === 'intro' && bossTalks && line.boss !== 'calm' || line.boss === 'angry';
     const pokey = line.pokey ?? (line.speaker === 'Pokey' ? (kind === 'defeat' ? 'happy' : 'talk') : 'idle');
-    const dot = (DOT_WITH.has(world) ? (world === 4 && kind === 'intro' ? ' D@.4^.25*.85' /* (over the eagle's wing, not behind it, upright: ART-W6) */ : ' D@.44^.38*.85') : '') + (FLICKER_WITH.has(world) ? (world === 9 ? ' FL@.43^.57*.8>' /* (not before Pokey's mouth, upright: ENG-W5F) */ : ' FL@.325^.44*.8>') : '');
+    const dot = (DOT_WITH.has(world) ? (world === 4 && kind === 'intro' ? ' D@.4^.25*.85' /* (over the eagle's wing, not behind it, upright: ART-W6) */ : ' D@.44^.38*.85') : '') + (FLICKER_WITH.has(world) ? ' FL@.43^.57*.8>' /* (not before Pokey's mouth, upright: ENG-W5F for 9-10, the lead for all, 12-30) */ : '');
     // (the cat of 3-10: smaller, so that all of him is in an upright picture and Dot is over neither; after his level as he is, catSmall.ts)
     // (the Monarch: before 8-10 he has only ever seen her shadow; after it nobody was beaten, she stands there as she is)
     const boss = world === 8 ? `B8${kind === 'intro' ? '~' : ''}@.6*.8<` : /* (the Drake with his cup: smaller, all of him in an upright picture; ENG-W5F) */ world === 3 ? `B3${kind === 'defeat' ? '#' : ''}@.66*.72<` : world === 9 ? `B9${kind === 'defeat' ? '#' : ''}@.66*.78<` : `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;
@@ -274,7 +276,7 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
       name: [kind === 'intro' ? 'BOSS' : story.won ?? 'VICTORY', bossName.toUpperCase()].filter(Boolean).join(' · '),
       w: world,
       m: BOSS_MOODS[world] ?? 'day',
-      base: { particles: world === 9 ? 'embers' : world === 10 ? 'rain' : 'sparkles' },
+      base: { particles: world === 9 ? 'embers' : world === 10 ? 'rain' : 'sparkles', ...(CLEAR.has(world) && { clear: true as const }) },
     },
     beats,
   );
@@ -305,7 +307,7 @@ export function thornbarkPanels(kind: 'intro' | 'defeat'): StoryPanel[] {
     return b;
   });
   return chapter(
-    { name: /* (freed, his line has just stood on the card over the last picture: here his name alone) */ kind === 'intro' ? 'THE HOLLOW · THORNBARK' : 'THORNBARK', w: 7, m: 'night', base: { particles: 'sparkles' } },
+    { name: /* (freed, his line has just stood on the card over the last picture: here his name alone) */ kind === 'intro' ? 'THE HOLLOW · THORNBARK' : 'THORNBARK', w: 7, m: 'night', base: { particles: 'sparkles', clear: true /* (his level is in broad daylight, and he is brown there) */ } },
     beats,
   );
 }

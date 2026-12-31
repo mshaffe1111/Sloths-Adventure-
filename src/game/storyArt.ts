@@ -416,7 +416,7 @@ function drawFigures(ctx: CanvasRenderingContext2D, scene: StoryScene, draw: (c:
   const cv = ctx.canvas as HTMLCanvasElement;
   const fig = (figCanvas = layer(figCanvas, cv.width, cv.height));
   const rim = (rimCanvas = layer(rimCanvas, cv.width, cv.height));
-  const L = LIGHT[scene.mood] ?? LIGHT.day;
+  const L = LIGHT[scene.clear ? 'day' : scene.mood] ?? LIGHT.day;
   shadowRgb = L.shade;
   const g = fig?.getContext('2d');
   const r = rim?.getContext('2d');
@@ -673,7 +673,10 @@ export function warmStoryCast() {
   warmStoryMeeca();
   warmStoryDot();
   warmCels();
-  warmFreedThornbark(); thornbarkReady();
+}
+/** Thornbark's two sheets, bound and free, for a story he is in: 0.5 MB that every story of the game fetched, before the guardian it told of (ENG-STEPFOOT, 12-31) */
+export function warmThornbark(panels: ReadonlyArray<{ scene: { actors: ReadonlyArray<{ kind: string }> } }>): void {
+  if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'thornbark'))) { warmFreedThornbark(); thornbarkReady(); }
 }
 
 /** a plate fills the picture (cover), the painting's own floor under the actors; until it has loaded the picture is a dark ground, never another world's scenery */
@@ -1446,7 +1449,7 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   ctx.save();
   ctx.translate(0, -top);
   drawParticles(ctx, scene.particles, w, vh, t);
-  drawMood(ctx, scene.mood, w, vh, t, (!!scene.plate && isPlate(scene.plate) && scene.mood === 'storm') || (!scene.plate && scene.mood === 'night' && vh > w * 1.3), lift * vh + 4);
+  if (!scene.clear) drawMood(ctx, scene.mood, w, vh, t, (!!scene.plate && isPlate(scene.plate) && scene.mood === 'storm') || (!scene.plate && scene.mood === 'night' && vh > w * 1.3), lift * vh + 4);
   if (!plated) withBakeScale(STORY_BAKE, () => renderOverlay(ctx, scene.world, camX, w, vh * (1 + lift) + 4, t, true, true, true, false));
   ctx.restore();
   ctx.restore();
@@ -1455,7 +1458,7 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   if (scene.memory) drawMemoryWash(ctx, w, vh, t);
   if (scene.photo) drawPhotoCard(ctx, scene.photo, w, vh, t, plan.o.free?.bottom);
   if (scene.card) drawEndCard(ctx, scene.card, w, vh, feetMax, t);
-  paintFinish(ctx, w, vh, scene.mood);
+  paintFinish(ctx, w, vh, scene.clear ? 'day' : scene.mood);
   // cinematic vignette (baked once per size: PERFORMANCE-RULES §2.3)
   const vgn = vignetteFor(w, vh);
   if (vgn) ctx.drawImage(vgn, 0, 0, w, vh);
