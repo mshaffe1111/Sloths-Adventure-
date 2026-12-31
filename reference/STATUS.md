@@ -25,6 +25,17 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**4:54 PM, Thu 12-31, lane look.** Matt has not answered yet: push for 0.10.32; the otter (6-10).
+- **0.10.33:** the whole list ran on 41abfe22f9 in seven shares, 1,568 files, no new red (two old red files outside CI: tools/validate/validate and
+  world1). Hit spark written, its draw checks run (about 5:10), last hash about 5:30, then REL-52. The helps in 9-5 and 9-7 looked at, right.
+  Start freeze at 4x slowed: 1-6 11.5 s, now 2.0 to 2.2; 2-1 7.5, now 1.9; 3-1 6.5 to 10.5, now 2.7 to 3.0 (REPORTED, ENG-W6A).
+- **0.10.34:** W8-PITCH-2 0cc0667458 (capital on the goal board, looked at); ENG-STEPFOOT help rule plus 9-5's second line "One flick, one step.
+  Up and across!"; ENG-W6LEAF: World 2's old builder STAYS (2-8 is built by it), Worlds 1, 3 and 4 go out; ENG-W5H's guardians' head by 6:30.
+- **ENG-W6A:** a measured split of loading and first painting by 6:15, two best cuts, nothing changed yet.
+- **ENG-W5T, the two old red files:** 42, 43 and world1 1, 4, 5 (burst rule), 7 anew into CI by 7:00; 40 and 41 (way-finder goes down through a
+  floor in 19 levels, the tool's fault) as named known faults that may only fall. The breaking wood: table by 6:30; their first word on 1-5
+  ("holding right crosses it") was WRONG and is taken back to Matt.
+
 **4:17 PM, Thu 12-31, lane look.** Matt has not answered yet: push for 0.10.32; the otter (6-10).
 - **0.10.33, frozen 41abfe22f9, takes ONE commit more:** ENG-W6LEAF's hit spark (draw check red at 10-10 sideways, 2.25 gradients a frame
   against 2; painted once, stamped), about 4:50; then the last hash from ENG-W6MUD. CHECKED by me on 41abfe22f9: 1-10 child 79 s/4, 3-10 lost
