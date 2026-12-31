@@ -56,7 +56,7 @@ export class GuardianPiece implements StagePiece {
         // (the thumb that was down as the rule turned is the old rule's: he stands till a new one comes. On the way to it he walks on: it is his own way)
         if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();
       } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: this.cast.unstruck ? 'stands' : true }; }
-      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.passes(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey', ...(e.word.when === 'help' ? [true as const] : [])); }
+      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.passes(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey', ...(e.word.when === 'help' || e.word.again ? [true as const] : [])); }
       else if (e.what === 'wins' && !this.done) { if (this.row.won) this.stands = GUARD.card; else this.wins(host); }
       this.cast.hears?.(e, host, g);
     }
@@ -77,8 +77,13 @@ export class GuardianPiece implements StagePiece {
   get mouth() { return this.cast.mouth(this.g); }
   /** (ENG-W6BASKET: GuardRound.dotOut) */
   dotOut() { return !!this.g.round.dotOut?.(); }
+  /** (ENG-W6BASKET: GuardianCast.stand) */
+  guideStand() { return this.cast.stand?.(this.g); }
   /** (ENG-W6BASKET: GuardianCast.wants) */
-  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { const w = this.cast.wants?.(this.g); if (w) out.push(...w); }
+  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { this.guideFaces(out); const w = this.cast.wants?.(this.g); if (w) out.push(...w); }
+  /** HIS FACE AND HIS OPEN WORDS, of every guardian by itself (the lead, 12-30): no card of Dot's lies on them, and she does not hover there. (She hung on the Queen's brow, and before the Cat's words for 1.5 s) */
+  guideFaces(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { if (this.g.part === 'waits' || this.g.part === 'over') return; const h = this.mouth.head; if (h) out.push({ x0: h.x0, x1: h.x1, y0: h.y - 44, y1: h.y + 40 }); if (this.g.word && this.lies) out.push(this.lies); }
+  /** where his words stood in the last picture (world px) */ private lies: { x0: number; x1: number; y0: number; y1: number } | null = null;
   /** (ENG-W6BASKET: GuardianCast.tugs) */
   get wantsTugs() { return !!this.cast.tugs; }
   /** (ENG-W5G: a round that makes its own wind) */
@@ -114,7 +119,7 @@ export class GuardianPiece implements StagePiece {
     // (the engine's 'glow' begins at the view's corner; for a cast every layer is the world's)
     const g = this.g, v = host.view, glow = layer === 'glow'; c.save(); if (glow) c.translate(-v.x, -v.y);
     c.save(); this.cast.draw(c, layer, host, g); c.restore();
-    const W = glow ? g.word : null; if (W && (W.word.who ?? 'guardian') === 'guardian') { if (this.beside.word !== W || this.beside.wide !== v.w > v.h) this.beside = { word: W, wide: v.w > v.h, side: 0 }; bubble(c, W.word.text, this.cast.mouth(g), v, Math.min(1, W.t * 7, W.left * 7), host.player.x, this.beside); }
+    const W = glow ? g.word : null; if (W && (W.word.who ?? 'guardian') === 'guardian') { if (this.beside.word !== W || this.beside.wide !== v.w > v.h) this.beside = { word: W, wide: v.w > v.h, side: 0 }; this.lies = bubble(c, W.word.text, this.cast.mouth(g), v, Math.min(1, W.t * 7, W.left * 7), host.player.x, this.beside); } else if (glow) this.lies = null;
     if (glow && g.dims > 0) { c.fillStyle = `rgba(20, 20, 36, ${g.dims.toFixed(3)})`; c.fillRect(v.x - 40, v.y - 40, v.w + 80, v.h + 80); }
     c.restore();
   }

@@ -42,6 +42,9 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 | `dotOut()` | round | ENG-W6BASKET | the round draws Dot itself: no second one beside him |
 | round row `opens`; word `after` | row | ENG-W6BASKET | a round that takes longer to begin, the first time; a word only for who gave the round that cue before |
 | row `mercies: 'hers'` | row | ENG-W6BASKET | the cast alone decides which miss costs a heart, and shows it (5-10: a cup that breaks costs one; one that costs nothing is caught by her leg). The frame adds no safe time of its own |
+| Dot keeps off his face and his open words | frame, for all | ENG-W6BASKET | nothing to do: `mouth().head` says where his face is, the bubble its own box (`guideFaces`); she hovers on neither, and no card lies on them. guardianDot.test.ts plays every guardian for it |
+| `stand(g)` | cast | ENG-W6BASKET | a place of her own for Dot while her card is up, where the whole room is wanted (`wants`) and there is none beside Pokey. She comes and goes on that side |
+| word `again` | row | ENG-W6HERD | a cue's word that comes again each time |
 | `mouth().off` | cast | ENG-W6BASKET | sideways the bubble goes to the other side of the head from here (away from where she pours); unset: away from Pokey |
 | `GUARD.reads.flies` | frame, for all | ENG-W6BASKET | a word of Dot's stands 1.4 s longer: she flies up with her card first. No turn waits for it |
 | hands: `pull`, `ducks`, `holds` | `GuardDoes`, guardianPlay, guardplay.mjs | ENG-W6BASKET, ENG-W5F, ENG-W5G | |

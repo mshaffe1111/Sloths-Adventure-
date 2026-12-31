@@ -666,7 +666,24 @@ export const PUNCH_REACH = 90;
  * score pop-up ("+100 FLOWER!"): she rises above it (QA, v189: at the first snake in 1-3 she hovered on him, in front of his punch, over
  * the pop-up).
  */
+/** is she, hovering at (x, y), on a guardian's face or his open words (GuideView.faces)? */
+export function onFaces(v: GuideView, x: number, y: number, m = 4): boolean {
+  return !!v.faces?.some((b) => x + DOT_HALF.w + m > toScreenX(v, b.x0) && x - DOT_HALF.w - m < toScreenX(v, b.x1) && y + DOT_HALF.h + m > toScreenY(v, b.y0) && y - DOT_HALF.h - m < toScreenY(v, b.y1));
+}
+/** the place itself, or, when it is on one, the nearest that is on none and not on Pokey; none at all: as it is */
+function offFaces(v: GuideView, at: { x: number; y: number }): { x: number; y: number } {
+  if (!onFaces(v, at.x, at.y)) return at;
+  let best = at, far = Infinity;
+  for (let y = hoverTop(v); y <= v.cssH * 0.72; y += 18) for (let x = 28; x <= v.cssW - 28; x += 18) {
+    const d = Math.hypot(x - at.x, (y - at.y) * 1.2); if (d < far && !onFaces(v, x, y, 8) && !dotOnHim(v, x, y)) { best = { x, y }; far = d; }
+  }
+  return best;
+}
+/** she has a place of her own here (GuideView.stand): on the screen, held in it; and the side she comes and goes on: that one, else behind him */
+const standSpot = (v: GuideView, s: { x: number; y: number }): { x: number; y: number } => ({ x: Math.max(28, Math.min(v.cssW - 28, toScreenX(v, s.x))), y: Math.max(hoverTop(v), Math.min(v.cssH - 40, toScreenY(v, s.y))) });
+export const comesFromLeft = (v: GuideView): boolean => (v.stand ? toScreenX(v, v.stand.x) < v.cssW / 2 : v.facing > 0);
 export function hoverSpot(v: GuideView): { x: number; y: number } {
+  if (v.stand) return offFaces(v, standSpot(v, v.stand));
   const p = pokeyRect(v, 0);
   const cx = (p.x0 + p.x1) / 2;
   const half = (p.x1 - p.x0) / 2;
@@ -703,7 +720,7 @@ export function hoverSpot(v: GuideView): { x: number; y: number } {
     if (!onWant(ox, oy) && !(ox + 26 > ahead.x0 && ox - 26 < ahead.x1 && oy + 20 > no.y0)) return { x: ox, y: oy };
     for (const b of wantRects(v, WANT_SPOT)) if (x + 26 > b.x0 && x - 26 < b.x1 && y + 20 > b.y0 && y - 20 < b.y1) y = Math.max(top, b.y0 - 22);
   }
-  return { x, y };
+  return offFaces(v, { x, y });
 }
 /** half of her as she hovers (px): what of her must keep off him */
 export const DOT_HALF = { w: 26, h: 20 };
@@ -736,7 +753,7 @@ export function besideSpot(v: GuideView, x: number, y: number, card: Rect | null
   const clear = (q: { x: number; y: number }) =>
     q.x >= 28 && q.x <= v.cssW - 28 && !dotOnHim(v, q.x, q.y) && !(card && hit(q, card)) && !wantRects(v, WANT_SPOT).some((b) => hit(q, b)) &&
     !v.popups.some((n) => Math.abs(toScreenX(v, n.x) - q.x) < 70 && Math.abs(toScreenY(v, n.y) - 6 - q.y) < DOT_HALF.h + 10);
-  return list.find(clear) ?? list.find((q) => q.x >= 28 && q.x <= v.cssW - 28 && !dotOnHim(v, q.x, q.y)) ?? home;
+  return list.find(clear) ?? list.find((q) => q.x >= 28 && q.x <= v.cssW - 28 && !dotOnHim(v, q.x, q.y) && !onFaces(v, q.x, q.y)) ?? home;
 }
 /** the highest she hovers (her middle, px): under the HUD's band */
 const hoverTop = (v: GuideView): number => guideSafeArea(v.cssW, v.cssH).rect.y0 + 20;

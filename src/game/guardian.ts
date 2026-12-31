@@ -30,6 +30,8 @@ export interface GuardWord {
   cue?: string;
   /** (ENG-W5G) it is for this very moment: whatever is being said, or waits to be, gives way to it */
   cuts?: true;
+  /** (3-10, 12-30) a cue that may be said again, each time it is asked for, and is seen on the page each time (as a help is) */
+  again?: true;
   /** (ENG-W6BASKET) only if the round has given this cue before (GuardTell.cue; it need not have words of its own) */
   after?: string;
   /** the round it belongs to (0 first); unset: every one, but said once */
@@ -196,8 +198,9 @@ export class Guardian {
   /** a play cut off goes on in this round. False: there is none such */
   resume(i: number): GuardEvent[] | null { if (!(i > 0 && i < this.rounds.length)) return null; for (const w of this.row.words) if ((w.round ?? 9) < i) this.said.add(w.text); this.goes(i, 'set'); return this.take(); }
   private take() { const o = this.out; this.out = []; return o; }
+  private isUp(w: GuardWord) { return this.word?.word === w || this.waiting.some((q) => q.word === w); }
   private speak(when: GuardWord['when'], pick?: (w: GuardWord) => boolean) {
-    for (const w of this.row.words) if (w.when === when && (w.round ?? this.i) === this.i && !this.said.has(w.text) && (!w.after || this.cued.has(w.after)) && (!pick || pick(w))) { this.said.add(w.text); if (w.cuts) { this.word = null; this.gap = 0; this.waiting = []; } this.waiting.push({ word: w, t: 0 }); }
+    for (const w of this.row.words) if (w.when === when && (w.round ?? this.i) === this.i && (!this.said.has(w.text) || (w.again && !this.isUp(w))) && (!w.after || this.cued.has(w.after)) && (!pick || pick(w))) { this.said.add(w.text); if (w.cuts) { this.word = null; this.gap = 0; this.waiting = []; } this.waiting.push({ word: w, t: 0 }); }
   }
   /** `up`: the level's own card stands before the picture */
   step(dt: number, him: GuardHim, up = false): GuardEvent[] {
@@ -259,6 +262,8 @@ export interface GuardianCast {
   look?(g: Guardian, him: { x: number; y: number }, view: { readonly w: number; readonly h: number; /** css px to one of the world's */ readonly zoom?: number }): import('./stagePiece.types.ts').FocusBox | null;
   /** (ENG-W6BASKET) what Dot's card must leave to be seen (world px): his face, and what the round is about. Unset: her card knows of nothing here, and lay over the Queen's face in the real 5-10, 12-30 */
   wants?(g: Guardian): ReadonlyArray<{ x0: number; x1: number; y0: number; y1: number }>;
+  /** (ENG-W6BASKET) where Dot hovers while her card is up (world px), for who asks for the whole room by `wants`: beside Pokey there is no place then, and she hung on the Queen's brow. Unset: beside him */
+  stand?(g: Guardian): { x: number; y: number };
   /** he only winds up, or shows what is coming, and nothing he does can cost a heart yet. Every guardian of a level says it, and guardianAll.test.ts holds him to it: nobody is hurt in a wind-up, nor by touching him */
   winds?(g: Guardian): boolean;
   /** (ENG-W6BASKET) every step BEFORE the rule, with the engine's own things in its hand: a floor that lets him through at a pull */

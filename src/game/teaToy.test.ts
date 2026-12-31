@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CHAIR, CUP, faceOf, faceY, glowOf, MUG, SPANS, POURS, Pours, SEATS, shelf, Sits, TEA, TEA_ROW, TEA_TOY, teaLayout } from './direct/teaHarness.ts';
 import { readFileSync } from 'node:fs';
-import { CX, footOf, HOSTESS, LACE } from './teaCast.ts';
+import { ASKS, CX, footOf, HOSTESS, LACE } from './teaCast.ts';
 import { anyCakeEaten } from './w5Kit.ts';
 import type { StageStats } from './badges.ts';
 import { GUARDIANS, guardianFaults, type GuardDoes } from './guardian.ts';
@@ -50,14 +50,14 @@ for (const s of BOTH) {
     }
   });
 }
-test('WHAT BREAKS COSTS A HEART, always, on Normal (the lead, 12-30: a child must be able to guess the rule); what costs nothing does not break: her leg has it over the floor, and one sees that. The first one lost in a round, one after two broken in a row, one right after another, and whatever falls while he only sits; on Easy they break and none costs', () => {
-  for (const s of BOTH) for (const x of [292, 200]) { const q = free(s), seen: string[] = []; let had = 5; for (let i = 0; i < 30 * 75 && seen.length < 6; i++) { const r = q.r(), was = r.cups.map((c) => [c, c.phase] as const); q.f({ jump: i % 60 === 0 } as object); q.sim.stand(x, F); for (const [c, p] of was) if (p === 'falls' && c.phase !== 'falls') { q.f({}, 3); seen.push(`${c.phase} ${had - q.p.hp}`); if (q.p.hp < 3) q.p.hp = 5; had = q.p.hp; } }
-    assert.deepEqual(seen, s === 'easy' ? Array.from({ length: 6 }, () => 'broken 0') : ['saved 0', 'broken 1', 'broken 1', 'saved 0', 'broken 1', 'broken 1'], `${s} at ${x}`); }
+test('WHAT BREAKS COSTS A HEART, always, on Normal (the lead, 12-30: a child must be able to guess the rule); what costs nothing does not break: her leg has it over the floor, and one sees that. The first one lost in a round, one after two broken in a row, one right after another, and whatever falls while he only sits; on Easy none costs: she has the first one there too, and the others break', () => {
+  /* (near an end: she pours on his side, so none of them comes by him; what touches him is his, from the floor too) */ for (const s of BOTH) for (const x of [130, 460]) { const q = free(s), seen: string[] = []; let had = 5; for (let i = 0; i < 30 * 75 && seen.length < 6; i++) { const r = q.r(), was = r.cups.map((c) => [c, c.phase] as const); q.f({ jump: i % 60 === 0 } as object); q.sim.stand(x, F); for (const [c, p] of was) if (p === 'falls' && c.phase !== 'falls') { q.f({}, 3); seen.push(`${c.phase} ${had - q.p.hp}`); if (q.p.hp < 3) q.p.hp = 5; had = q.p.hp; } }
+    assert.deepEqual(seen, s === 'easy' ? ['saved 0', ...Array.from({ length: 5 }, () => 'broken 0')] : ['saved 0', 'broken 1', 'broken 1', 'saved 0', 'broken 1', 'broken 1'], `${s} at ${x}`); }
   // (three on their way to the floor, and he has let go of everything)
   const q = free('normal'); for (let i = 0; i < 30 * 60 && !q.r().cups.some((c) => c.phase === 'saved'); i++) { q.f({ jump: i % 60 === 0 } as object); q.sim.stand(292, F); } for (let i = 0; i < 30 * 30; i++) q.f(); assert.equal(q.p.hp, 5); assert.ok(q.r().sat > 1);
 });
 test('NO HIDDEN HELP (the lead\'s page, 12-30): after a broken one comes her great mug, alone, till he has one again; it is another thing and one sees it, always as slow and always as long on the edge; and no cup of the others ever changes its time', () => {
-  for (const s of BOTH) { const q = free(s, 1), z = q.r(), T = s === 'easy' ? [CUP.easyTeeters, MUG.easyTeeters, MUG.easy] : [CUP.teeters, MUG.teeters, MUG.v]; let n = 0, mugs = 0; for (let i = 0; i < 30 * 60 && n < 5; i++) { q.f({ jump: i % 60 === 0 } as object); q.sim.stand(292, F); n = z.broke; for (const c of z.cups) { assert.equal(z.teeters(c.p), c.p.great ? T[1] : T[0]); if (c.p.great) { mugs++; assert.equal(c.p.v, T[2]); } else assert.ok(POURS[s][1].includes(c.p)); } if (n > 1 && z.open.length) assert.ok(z.open.length === 1 && z.open[0].p.great); } assert.ok(mugs > 30); }
+  for (const s of BOTH) { const q = free(s, 1), z = q.r(), T = s === 'easy' ? [CUP.easyTeeters, MUG.easyTeeters, MUG.easy] : [CUP.teeters, MUG.teeters, MUG.v]; let n = 0, mugs = 0; for (let i = 0; i < 30 * 60 && n < 5; i++) { q.f({ jump: i % 60 === 0 } as object); q.sim.stand(130, F); n = z.broke; for (const c of z.cups) { assert.equal(z.teeters(c.p), c.p.great ? T[1] : T[0]); if (c.p.great) { mugs++; assert.equal(c.p.v, T[2]); } else assert.ok(POURS[s][1].includes(c.p)); } if (n > 1 && z.open.length) assert.ok(z.open.length === 1 && z.open[0].p.great); } assert.ok(mugs > 30); }
 });
 test('THE HOOK (guardianPiece.ts asks the cast before each step): a pull down lets him through one table and only one, a held one too; without a pull every table holds him; and from the floor there is nothing to fall through', () => {
   assert.ok(GUARDIANS.hostess.steps); const q = free('normal'); for (const [i, y] of [...TEA.tops].reverse().entries()) { q.sim.stand(292, y); q.f({}, 20); assert.equal(q.p.y, y, 'it holds him'); q.f({ down: true }, 25); q.f({}, 12); assert.equal(q.p.y, i < 2 ? TEA.tops[1 - i] : F, `from table ${3 - i}`); }
@@ -83,7 +83,7 @@ for (const s of BOTH) {
     const two = waits(1, TEA.right - 24); assert.ok(two.had && two.seen >= 1.2, `${two.had}, seen ${two.seen.toFixed(2)} s`); assert.equal(waits(1, TEA.right - 24, true).had, false); assert.equal(waits(1, 292).had, false); assert.equal(waits(0, TEA.right - 24).had, false); const W = s === 'easy' ? CHAIR.easyWaits : CHAIR.waits; assert.ok(W[1] - W[0] >= 1.2);
   });
   test(`${s}: who plays is never caught by it: sure, ordinary, late, impatient; a child at most once`, () => {
-    for (const [n, h, most] of [['sure', GUARD_HANDS['knows it'], 0], ['ordinary', GUARD_HANDS.ordinary, 0], ['late', { ...GUARD_HANDS.ordinary, late: 0.47 }, 0], ['impatient', { ...GUARD_HANDS.ordinary, twice: 0.9 }, 0], ['child', GUARD_HANDS.child, 1]] as const) for (const seed of [1, 2, 3]) { let had = 0, was = false; play(s, { ...h, seed }, { from: 1, one: true, watch: (_: unknown, q: { g: { round: unknown } }) => { const now = q.g.round instanceof Pours && q.g.round.holds; if (now && !was) had++; was = now; } }); assert.ok(had <= most, `${n} ${seed}: ${had}`); }
+    for (const [n, h, most] of [['sure', GUARD_HANDS['knows it'], 0], ['ordinary', GUARD_HANDS.ordinary, 0], ['late', { ...GUARD_HANDS.ordinary, late: 0.47 }, 0], ['impatient', { ...GUARD_HANDS.ordinary, twice: 0.9 }, 0], ['child', GUARD_HANDS.child, 1]] as const) for (const seed of [1, 2, 3]) { let had = 0, was = false; play(s, { ...h, seed }, { from: 1, one: true, watch: (_: unknown, q: { g: { round: unknown } }) => { const now = q.g.round instanceof Pours && q.g.round.holds && !q.g.round.chair!.asks; /* (the one that asks for a hop is another: ASKS, below) */ if (now && !was) had++; was = now; } }); assert.ok(had <= most, `${n} ${seed}: ${had}`); }
   });
 }
 // ── round three ──
@@ -196,4 +196,29 @@ test('THE LIT LACE SAYS HERE: a cup on the edge is his from anywhere on that lac
 test('Dot shows the way down to who stands over the table he is wanted on and has never pulled, once one was lost under him; not to who knows it; and "So soon?" is only for who gets up himself', () => {
   const q = free('normal'); let shown = 0; for (let i = 0; i < 30 * 40 && shown < 30; i++) { q.f({ right: i % 40 < 20, left: i % 40 >= 20 } as object); q.sim.stand(292, TEA.tops[2]); const k = q.r().open[0]; if (k?.p.table === 2) { k.phase = 'caught'; k.t = 0; } if (q.r().shows !== null) shown++; } assert.ok(shown >= 30, `${shown}`); assert.equal(q.r().dotOut(), true);
   const r = free('normal', 1); for (let i = 0; i < 30 * 40 && !r.r().sat; i++) r.f(); assert.equal(r.r().sat, 1); for (let i = 0; i < 30 * 16; i++) r.f(); assert.ok(!r.q.g.hasSaid('So soon?'));
+});
+
+// ── DIRECT-63's second look and the lead's list, 12-30, 7:36 PM ──
+/** he stands at x on y, and one cup is put on that table's way, past the half, going to him */
+const comes = (s: 'normal' | 'easy', table: 0 | 1 | 2, x: number, y: number) => { const q = free(s, 1), z = q.r(), way = x > CX ? 1 : -1 as 1 | -1; z.cups = [{ p: { table, v: 90 }, way, x: CX + way * 10, y: TEA.tops[table], vy: 0, phase: 'slides', t: 1, n: 0, up: 0 }]; const c = z.cups[0]; let through = false; for (let i = 0; i < 30 * 7 && c.phase !== 'broken' && c.phase !== 'saved' && c.phase !== 'caught'; i++) { q.sim.stand(x, y); q.sim.frame({}); q.glass(true); z.cups = z.cups.filter((k) => k === c); if (c.phase === 'slides' && Math.abs(c.x - x) < 20 && c.y - c.up > y - 89 && c.y - c.up - 33 < y) through = true; } return { c, through }; };
+test('A CUP THAT TOUCHES HIM IS HIS: from the floor beside the lowest table too, wherever its way goes by him, and none ever slides through him; one on a table over his head is not (DIRECT-63, the lead 12-30)', () => {
+  for (const s of BOTH) for (const x of [TEA.left - 20, TEA.left + 10, TEA.left + 70, 180, 400, TEA.right - 40, TEA.right + 20]) { const { c, through } = comes(s, 0, x, F); assert.equal(c.phase, 'caught', `${s} at ${x}`); assert.ok(!through, `${s} at ${x}: through him`); }
+  const { c } = comes('normal', 2, TEA.right - 40, F); assert.notEqual(c.phase, 'caught');
+  // (and while it is hers it goes over his head there as well)
+  const q = free('normal', 1), z = q.r(); z.cups = [{ p: { table: 0, v: 90 }, way: 1, x: TEA.left + 14, y: TEA.tops[0], vy: 0, phase: 'slides', t: 1, n: 0, up: 0 }]; const k = z.cups[0]; let up = 0; while (k.phase === 'slides' && z.way(k) < CUP.hers) { q.sim.stand(150, F); q.sim.frame({}); q.glass(true); if (Math.abs(k.x - 150) < 24) { up++; assert.ok(k.y - k.up <= F - 89, `at his chest: ${k.up.toFixed(0)}`); } } assert.ok(up > 3);
+});
+test('the great mug and the red cup stay what they are, on their way to the shelf and on it', () => {
+  const kinds = new Set<string>(); play('normal', { ...GUARD_HANDS.child, seed: 4 }, { from: 1, one: true, watch: (_: unknown, q: { g: { round: unknown } }) => { const r = q.g.round; if (r instanceof Pours) { assert.equal(r.kept.length, r.caught); r.kept.forEach((n) => kinds.add(n)); for (const c of r.cups) if (c.phase === 'caught') assert.equal(r.kept[c.n], c.p.great ? 'great' : c.p.v >= 180 ? 'quick' : 'cup'); } } }); assert.ok(kinds.has('quick') && kinds.has('cup'), [...kinds].join());
+});
+test('"Too comfy! Hop out!" again every twelve seconds while he still sits', () => {
+  const q = free('normal', 1); let said = 0, last: unknown = null; q.sim.stand(CX, TEA.tops[1]); q.r().sat = 1; for (let i = 0; i < 30 * 60; i++) { q.f(); const w = q.q.g.word; if (w && w !== last && w.word.text === 'Too comfy! Hop out!') said++; last = w; } assert.ok(said >= 3 && said <= 4, `${said}`); assert.equal(q.p.hp, 5);
+});
+test('THE ONE DEMAND (the lead, 12-30): once in round two, on Normal, about the fifth cup, a chair comes for one who waits rightly for the slow one; out up to 1.8 s after it has him he is there again in time; who never hops loses that one cup, no heart, and it goes over his head, never through him; on Easy it does not come', () => {
+  const run = (s: 'normal' | 'easy', hops: number | null) => { const q = free(s, 1), z = q.r(); z.caught = q.q.g.have = ASKS.from; z.cups = []; let came = 0, had = 0, was = false, cup: Pours['cups'][number] | null = null, fate = '', through = false, seen = 0;
+    for (let i = 0; i < 30 * 16; i++) { const C = z.chair?.asks ? z.chair : null; cup = C?.asks ?? cup; if (C && !was) came++; was = !!C; if (C?.k === 'comes') seen += 1 / 30; if (C?.k === 'has') had += 1 / 30;
+      const out = C?.k === 'has' && hops !== null && had >= hops, k = z.open[0], end = k ? (k.way > 0 ? TEA.right - 30 : TEA.left + 30) : CX; if (out) q.f({ jump: true }, 2); else if (C?.k === 'has') q.f(); else if (!q.p.grounded) q.f(Math.abs(end - q.p.x) < 10 ? {} : { [end > q.p.x ? 'right' : 'left']: true });
+      else if (k && k.p === ASKS.cup && !C && !cup) { q.sim.stand(end, TEA.tops[k.p.table]); q.sim.frame({}); q.glass(true); } else q.f(Math.abs(end - q.p.x) < 10 || (!cup && !k) ? {} : { [end > q.p.x ? 'right' : 'left']: true });
+      if (cup) { if (cup.phase === 'slides' && z.holds && Math.abs(cup.x - q.p.x) < 20 && cup.y - cup.up > q.p.y - 89) through = true; if (['caught', 'saved', 'broken'].includes(cup.phase)) { fate = cup.phase; break; } } } return { came, had, fate, through, seen, hp: q.p.hp }; };
+  for (const late of [0.1, 0.5, 1, 1.8]) { const r = run('normal', late); assert.deepEqual([r.came, r.fate, r.hp], [1, 'caught', 5], `${late} s: ${JSON.stringify(r)}`); assert.ok(r.seen > 1); }
+  const sits = run('normal', null); assert.deepEqual([sits.came, sits.fate, sits.hp, sits.through], [1, 'saved', 5, false], JSON.stringify(sits)); assert.equal(run('easy', null).came, 0);
 });
