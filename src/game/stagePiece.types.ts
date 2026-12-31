@@ -124,7 +124,7 @@ export interface PieceHost {
    */
   /** (ENG-W6MUD) his arm goes out, as at a tap of his own (9-9: he knocks) */
   fist?(): void;
-  help?(text: string, o: { key: string; at?: { x: number; y: number }; /** what it is about, by any name: `helped` takes it back */ about?: string; /** before any aside: it does not wait out the time between two lines, and a story card that has been read makes way (a child stuck at the first new thing) */ now?: true }): void;
+  help?(text: string, o: { key: string; at?: { x: number; y: number }; /** what it is about, by any name: `helped` takes it back */ about?: string; /** before any aside: it does not wait out the time between two lines, and a story card that has been read makes way (a child stuck at the first new thing) */ now?: true; /** he is still at the very same place and gets nowhere, and nothing else there helps him: said again however often it was said there (HELP_MAX; the lead, 12-31) */ sits?: true }): void;
   /** he has got there: the help about this is done, on the screen or still waiting its turn (late is worse than lost; DIRECT-65). Unset: no guide */
   helped?(about: string): void;
   /** [ENG-W9FIRE] a finger lies on the glass whose tap or swipe over or under a branch may yet come */

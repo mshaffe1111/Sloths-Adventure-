@@ -157,6 +157,7 @@ export interface GuideLine {
    *   - waiting, it is dropped once he is past the place (`pastX`; the ladders and pieces take theirs down themselves).
    */
   failed?: true;
+  /** he is still at the very same place and gets nowhere, and nothing else there helps him: said again however often it was said there (HELP_MAX; the lead, 12-31) */ sits?: true;
   /** one of the control test's lines (dotLines.ts): the test itself, said whatever the help setting has heard before */
   ctest?: boolean;
   /** where it came from: an engine line can be taken down by the engine ("the moment has passed") */
@@ -1158,7 +1159,7 @@ export class GuideQueue {
       if (general(w.line) && env.behind?.(w.line)) return false;
       if (this.calm && !isUrgent(w.line)) {
         const h = this.heard.get(norm(w.line.text));
-        if (h && w.line.help && !w.back && h.px.filter(([x, y]) => Math.abs(x - (env.px ?? 0)) <= LATE.px && Math.abs(y - (env.py ?? 0)) <= LATE.px).length >= HELP_MAX) return false;
+        if (h && w.line.help && !w.line.sits && !w.back && h.px.filter(([x, y]) => Math.abs(x - (env.px ?? 0)) <= LATE.px && Math.abs(y - (env.py ?? 0)) <= LATE.px).length >= HELP_MAX) return false;
         // (HELP is no reminder: who misses the same thing again further on is told again, and she flies there with the same words the second time. Whoever sends it counts his misses; HELP_AGAIN_MS apart, `best`)
         // (a card cut short mid-read is the same saying, being finished: not a repeat; nor a first-time lesson a level's line came in over,
         //  said once more, unless its move has been done since)
