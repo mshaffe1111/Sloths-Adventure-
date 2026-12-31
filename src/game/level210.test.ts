@@ -75,3 +75,6 @@ test('THE LEVEL CHECK knows who carries him over: the far bank is reached on his
   const l = LVL(); assert.equal(stageDescription(l, 'normal'), 'Ride him across the river.');
   for (const s of ['normal', 'easy'] as const) { const st = generateStage(l, s); assert.deepEqual(validateStage(st).errors, [], s); assert.ok(validateStage({ ...st, ferry: undefined }).errors.some((e) => /^exit platform \d+ is not reachable$/.test(e)), `${s}: no back, no way over`); }
 });
+test('ONLY WHAT IS PAINTED GROWS ON THE TWO BANKS, on both settings: drawn stones and mushrooms made nine colour runs in the one frame the far bank came into the picture (the draw check, ENG-W5H, 12-30)', () => {
+  for (const s of ['normal', 'easy'] as const) assert.deepEqual(generateStage(LVL(), s).grows, ['pflower', 'pplant'], s);
+});
