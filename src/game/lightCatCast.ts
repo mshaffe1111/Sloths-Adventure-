@@ -42,7 +42,7 @@ export const CAT_CAST: GuardianCast = {
   },
   // (four soft feet come down on the ground, or on a cap; and, nobody asked him to, he purrs. All of it sounds we own but the purr)
   runs(host, g) {
-    const H = hallOf(g), p = host.player;
+    const H = hallOf(g), p = host.player; H.hears = !!g.word && g.word.word.when === 'help' && g.word.t < CAT.hears;
     // (he makes room while the big one is still up there: he stood before that face and hid the last joke of all, 12-30)
     if (H.done && g.part === 'end' && g.t < 6) { const at = H.lying; if (p.x > at - 285 && p.x < at + 100) { p.vx = -260; p.facing = -1; } else if (p.facing < 0 && p.x < at) { p.vx = 0; p.facing = 1; } }
     const was = HEARD.get(H) ?? { n: 0, purrs: 0 }; HEARD.set(H, was); if (H.log.length < was.n) was.n = 0;

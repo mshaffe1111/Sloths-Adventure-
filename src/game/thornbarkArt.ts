@@ -32,6 +32,8 @@ const oval = (c: Ctx, x: number, y: number, a: number, b: number, turn = 0) => {
 
 /** how red his eyes are, 0 to 1 */
 export function redOf(H: ThornbarkRoom): number { const it = H.it; if (H.round === 2 || H.came >= 0) return 0; if (H.round === 1) { const w = H.way; return w.mood === 'red' ? Math.min(1, w.t / 0.25) : w.mood === 'out' ? 1 : w.mood === 'back' ? 1 - Math.min(1, w.t / 0.45) : 0; } return it.mood === 'red' ? Math.min(1, it.t / 0.25) : it.mood === 'out' ? 1 : it.mood === 'back' ? 1 - Math.min(1, it.t / HEDGE.back) : 0; }
+/** "Run." stands over him: his eyes are red, and he is not still saying something else */
+export const saysRun = (H: ThornbarkRoom): boolean => !H.speaks && redOf(H) > 0.4 && (H.round === 0 ? H.it : H.way).mood === 'red';
 /** how wide awake he is, himself: he looks at Pokey as he comes through, all of round three, and at the end */
 export function awakeOf(H: ThornbarkRoom): number { if (H.end >= 0) return 1; if (H.came >= 0) return Math.min(1, H.came / 0.35); return H.round === 2 || H.fallen > 0 ? 1 : 0; }
 
@@ -86,7 +88,7 @@ function him(c: Ctx, H: ThornbarkRoom, red: number, host: PieceHost) {
   if (red > 0) redEye(c, red);
   c.restore();
   const free = H.fallen; if (free < 1) { c.save(); c.globalAlpha = 1 - free; c.translate(x + out0 - 60 * free, y + 30 * free); bonds(c); c.restore(); }
-  if (red > 0.4 && (H.round === 0 ? H.it : H.way).mood === 'red') says(c, 'Run.', x - 30, y - 322, 30);
+  if (saysRun(H)) says(c, 'Run.', x - 30, y - 322, 30);
 }
 /** what holds him: two of the thorns, across him */
 const bonds = (c: Ctx) => { vine(c, bent([-74, -6], [6, -178], [118, -60], 16), 14, true, true); vine(c, bent([-66, -128], [26, -74], [96, -176], 16), 13, true, true); };
@@ -128,7 +130,7 @@ function rim(c: Ctx, p: readonly Pt[]) { c.moveTo(p[0][0], p[0][1]); for (let i 
 /** THE HEDGE. `back`: only what is seen through its holes, its own far side, dark; so it stands on the ground wherever he bites */
 function hedge(c: Ctx, H: ThornbarkRoom, t: number, red: number, back: boolean) {
   const it = H.it, R = H.row.hedge, [w, h] = R.bite, gone = H.fallen; if (gone >= 1) { if (!back) straw(c, H); return; }
-  const O = holes(H); if (back && !O.length) return; const pale = Math.max(H.round === 1 ? 0.3 * H.way.done : 0, gone > 0 ? 0.95 : 0), end = R.x + R.deep * w;
+  const O = holes(H); if (back && !O.length) return; const pale = H.dry, end = R.x + R.deep * w;
   const shake = H.shook > 0 ? Math.sin(t * 70) * 3.5 * H.shook : 0, sway = Math.sin(t * 1.3) * 0.006 + (red ? Math.sin(t * 46) * 0.0035 * red : 0);
   c.save(); if (gone) { c.translate(0, R.floor); c.scale(1, 1 - gone * gone); c.translate(0, -R.floor); if (!back) straw(c, H, gone); }
   c.save(); c.beginPath(); if (!back) c.rect(R.x - 300, R.floor - 700, 900, 760); for (const p of O) rim(c, p); c.clip('evenodd');
@@ -153,8 +155,8 @@ function rustles(c: Ctx, H: ThornbarkRoom, t: number) {
 }
 /** before Pokey, at each foot of a hole on the ground, a few thorns he has left standing: he goes in between them */
 function feet(c: Ctx, H: ThornbarkRoom) {
-  const R = H.row.hedge; if (H.fallen > 0 || H.shown[0] <= 0.3) return; const end = R.x + R.deep * R.bite[0], F = R.floor + 7, at: Array<readonly [number, number]> = [[R.x - 6, 1]]; if (R.x + H.shown[0] * R.bite[0] >= end - 1) at.push([end + 14, -1]);
-  for (const [x, d] of at) { c.fillStyle = C.rim; oval(c, x, F, 21, 8); c.fill(); c.fillStyle = C.dark; oval(c, x, F, 18, 6); c.fill(); for (const [u, a, l] of [[-11, -2.5, 17], [-4, -1.95, 25], [4, -1.35, 20], [11, -0.8, 15]] as const) spike(c, x + u * d, F - 2, d > 0 ? a : -Math.PI - a, l, 4.5); }
+  const R = H.row.hedge; if (H.fallen > 0 || H.shown[0] <= 0.3) return; const end = R.x + R.deep * R.bite[0], F = R.floor + 7, at: Array<readonly [number, number, number]> = [[R.x - 6, 1, Math.min(1, (H.shown[0] - 0.3) / 0.7)]]; if (H.shown[0] > R.deep - 1) at.push([end + 14, -1, H.shown[0] - R.deep + 1]);
+  for (const [x, d, k] of at) { /* (`k`: they come up, and go, with the hole) */ c.fillStyle = C.rim; oval(c, x, F, 21 * k, 8 * k); c.fill(); c.fillStyle = C.dark; oval(c, x, F, 18 * k, 6 * k); c.fill(); for (const [u, a, l] of [[-11, -2.5, 17], [-4, -1.95, 25], [4, -1.35, 20], [11, -0.8, 15]] as const) spike(c, x + u * d * k, F - 2, d > 0 ? a : -Math.PI - a, l * k, 4.5 * k); }
 }
 /** what is left of the hedge: dry stems lying on the floor, a few thorns still on them, and leaves */
 function straw(c: Ctx, H: ThornbarkRoom, k = 1) {

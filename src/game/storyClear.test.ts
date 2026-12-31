@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { bossPanels, thornbarkPanels } from './storyBosses.ts';
+import { HORN } from './storyMemories.ts';
 import { sceneForPanel } from '../audio/scenes.ts';
 
 test('the cat, the Drake and Thornbark keep their own colours, and the hour they had still picks the painting and the music', () => {
@@ -19,4 +20,9 @@ test('the cat, the Drake and Thornbark keep their own colours, and the hour they
 test('a clear scene gets no wash: the light on the figures, the wash and the finish all ask', () => {
   const src = readFileSync(new URL('./storyArt.ts', import.meta.url), 'utf8');
   assert.match(src, /if \(!scene\.clear\) drawMood\(/); assert.match(src, /LIGHT\[scene\.clear \? 'day' : scene\.mood\]/); assert.match(src, /paintFinish\(ctx, w, vh, scene\.clear \? 'day' : scene\.mood\)/);
+});
+
+test('The Horn: the cat is blue till it sounds; the dark after it is meant', () => {
+  const at = HORN.findIndex((p) => p.scene.mood !== 'glow'); assert.ok(at > 4);
+  HORN.forEach((p, i) => assert.equal(!!p.scene.clear, i < at, p.text));
 });
