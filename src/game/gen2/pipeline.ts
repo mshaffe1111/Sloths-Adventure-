@@ -4036,7 +4036,9 @@ export function fillSockets(laid: Laid, budget: StageBudget, kit: WorldKit, seed
         if (ask) { const q = ask.find((x) => x.kind === c!.id); if (q) q.left--; }
         // (nothing stands in a zone: levelCheck)
         if (foeInZone(sink.zones, pf.at, k.piece.y - (c.footY ?? c.h / 2))) continue;
-        const e = makeEnemy(c, pf.at, k.piece.y, pf.patch, sink.nextEnemyId(), easy && (s.easy === 'soften' || s.easy === 'stay'));
+        const e = makeEnemy(c, pf.at, k.piece.y, pf.patch, sink.nextEnemyId(), easy && (s.easy === 'soften' || s.easy === 'stay' || s.easy === 'out'));
+        // (laid as ever, so no layout changes; easyMode.ts takes it out of the finished stage)
+        if (easy && s.easy === 'out') e.outOnEasy = true;
         const fill: FilledSocket = { section: sec.uid, socket: s.id, role: 'enemy', what: c.id, x: pf.at, y: k.y };
         foes.push({ x: pf.at, kind: c.id, e, fill, sec, ...(s.easy === 'stay' ? { stay: true } : {}), ...(s.group ? { group: `${sec.uid}/${s.group}` } : {}) });
       } else if (s.role === 'pickup') {

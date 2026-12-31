@@ -1,3 +1,4 @@
+import { farView } from './farView.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
 import { drawSanctuaryDoor } from './sanctuaryDoor.ts';
 import type { PlayerState, Enemy, BossEntity, Collectible } from './types.ts';
@@ -18,7 +19,6 @@ import { drawHushFern, drawKeepersBell, drawSearchHint, drawSnail } from './find
 import { drawPlainFind } from './plainFindArt.ts'; // (ENG-W6LIGHTS)
 import { drawThingFern } from './w3Art.ts';
 import { leaf } from './rainforest.ts';
-import { drawGiantBat } from './bossBat.ts';
 import { FONT_UI } from './fonts.ts';
 
 export { drawTreeSnake, drawHarpyEagle, drawOcelot, drawHazardEntity };
@@ -730,14 +730,6 @@ export function drawBossEntity(
       ctx.fillRect(22, -12 + breath + (angry ? -8 : 0), 16, 4);
       break;
     }
-    case 8: {
-      // Night-Wing Monarch: a giant fruit bat with a crown
-      ctx.save();
-      ctx.scale(1.25, 1.25);
-      drawGiantBat(ctx, time, angry);
-      ctx.restore();
-      break;
-    }
     case 9: {
       // Magma Drake: fiery wyrm with horns and little wings
       const hornsDeco = (c: CanvasRenderingContext2D) => {
@@ -1097,7 +1089,7 @@ export function drawCollectible(
     case 'flower':
     case 'fruit': {
       // a glowing bloom; the species rotates through the collection so no two pickups in a row look alike
-      fillGlow(ctx, 'bloom', 0, 0, 2, 24, [[0, 'rgba(255, 236, 170, 0.6)'], [1, 'rgba(255, 236, 170, 0)']]);
+      if (!farView.on) fillGlow(ctx, 'bloom', 0, 0, 2, 24, [[0, 'rgba(255, 236, 170, 0.6)'], [1, 'rgba(255, 236, 170, 0)']]);
       // the painted flower when it is on and loaded (the vector bloom below is the fallback and the classic look)
       // World 1's harvests gather Meeca's petals (stagePlan.ts)
       // (a stage's own petal where its plan row has one, StageSpec.looks: 1-5's folded petals)

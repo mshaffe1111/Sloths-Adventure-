@@ -76,7 +76,7 @@ export interface WorldInfo {
   bossTitle: string;
   bossQuote: string;
   /** its guardian's level, where nobody is to be fought: what it asks, on its card and on the map */
-  lair?: { goalWords: string; description: string };
+  lair?: { goalWords: string; description: string; /** no clock behind it either (LevelConfig.untimed) */ untimed?: true };
   ambientType: 'gentle_breeze' | 'river_flow' | 'deep_cave' | 'waterfall' | 'tropical_birds' | 'swamp_croaks' | 'ancient_echo' | 'twilight_crickets' | 'volcanic_hum' | 'thunderstorm';
 }
 
@@ -185,6 +185,8 @@ export interface PlayerState {
   dugHold?: import('./dugHall.ts').DugHold;
   /** going round a marked root (clawRoot.ts): how far through that turn he is, 0..1 (for the drawing only: pieces/clawRootPiece.ts); unset: he is not */
   clawTurn?: number;
+  /** [ENG-W9FIRE] he is going round a branch a tap flips him on: the fire on the side he leaves no longer has him, that on the other only once he is there (Fires, firePiece.ts) */
+  clawSafe?: boolean;
   /** hanging under a marked root (clawRoot.ts): how long he has hung STILL (s), 0 while he creeps; unset: he hangs under none, or is still going round it */
   clawStill?: number;
   /** how far the rope is drawn giving under him at his hands (world units, for the drawing only: ropeArt.ts ropeDip, heroRope.ts) */
@@ -232,6 +234,8 @@ export interface PlayerState {
 }
 
 export interface Enemy {
+  /** not there on Easy: its section says so (gen2 Socket.easy `out`; easyMode.ts takes it out) */
+  outOnEasy?: true;
   id: number;
   type: EnemyType;
   x: number;
@@ -575,6 +579,8 @@ export interface TreeStructure {
 }
 
 export interface Vine {
+  /** it ends in the air, with nothing at its top to land on: the climb stops there, he is never thrown off over it (ENG-W5D) */
+  ends?: true;
   /** [ENG-W6HERD] a leap off it toward a ledge beside him is a step on to that ledge, never a flight over it (vineTop.ts stepOff) */
   step?: boolean;
   /** phased to a runner's arrival (1-8 NEW 4; the `s` letter's dial phase: runner): its swing is eased to meet him at a full run off its
@@ -731,6 +737,8 @@ export interface Collectible {
   hidden?: boolean;
   /** [ENG-W6LIGHTS] a find that lies in plain sight, as itself (plainFindArt.ts), where nobody could crouch: in the water, say. Taken at a touch. With `hidden` too: buried in the rock of a hall till he digs it up (dugHall.ts DugFalls.prize): not drawn, not taken */
   plain?: true;
+  /** [ENG-W5F] a find's word ("FOUND: ...") rises this much higher (px): where he sits in its ferns it stood across him */
+  wordUp?: number;
   /** how far the search has got, 0..1 (hidden finds) */
   search?: number;
   /** a Hush Fern: he is walking by it now, and how many times he has walked past it (Dot's "Hmm, that fern...", DOT-14) */

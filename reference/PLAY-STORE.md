@@ -44,7 +44,7 @@ is what Matt installs for the phone test (§7). The web side was checked here:
 | 1.13 | Release bundle (.aab), signed | **FIXED (needs Matt's secrets)** | When the four secrets in §3 exist, the workflow builds a signed `bundleRelease`. Until then it skips that step, stays green and leaves a note. The keystore is never in the repo: CI writes it from a secret into the runner's temp folder and deletes it afterwards. | Matt (secrets) |
 | 1.14 | Version code / name | **FIXED** | The versionCode is the workflow's run number, which always grows (Play refuses a code it has already seen). The versionName is the tag (`v1.0.0`), or `1.0.<run>` without one. | polish-a2 |
 | 1.15 | Target / min API | **PASS** | Target and compile API 36, Play's rule since 2026-08-31. Min API 24 (Android 7.0). There are no native libraries, so the 64-bit and 16 KB page rules are met. | polish-a2 |
-| 1.16 | Size | **PASS** | The game is 100 MB, mostly WebP and MP3 that are already compressed. Play's limit is 200 MB compressed. Watch it as the Worlds 6-10 art lands. | lead |
+| 1.16 | Size | **PASS** | 0.10.22 is 206 MB, mostly WebP and music that are already compressed. Play's limit is 500 MB for the app (Play Console Help, 12-24; it was 200); over 200 MB a player on mobile data gets a notice. How to make it smaller: reference/qa-reports/REL-52/apk-size/README.md. | lead |
 | 1.17 | Low-end phones (start time, memory) | **TO TEST** | The game has a 3.5 MB script and big sprite sheets, so a phone with 2-3 GB of RAM may reload the WebView. Play Vitals will show this during closed testing. | phone test |
 
 ## 2. No tracking, at all

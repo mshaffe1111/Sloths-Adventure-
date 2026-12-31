@@ -68,6 +68,7 @@ test('what he only waits for counts for 4 s between two deeds, however long it t
 });
 test('the last picture of a level that ends by itself is no play; every hand on the list is for a level laid by hand', () => {
   assert.deepEqual([closing([{ kind: 'hall', brow: { run: { done: 5 } } } as never]), closing([{ kind: 'hall', brow: { run: { done: 0 } } } as never]), closing([{ kind: 'hall' }])], [true, false, false]);
+  assert.deepEqual([closing([{ kind: 'flip', over: 0 } as never]), closing([{ kind: 'flip', over: NaN } as never])], [true, false]);
   for (const id of Object.keys(WAY_HANDS)) assert.ok(DIRECT_LEVELS[id], id);
   assert.ok(KNOWN.length >= 10);
 });
@@ -79,7 +80,25 @@ test('the night tree (8-8): by the three doors an ear going up while he moves, a
   const tree = (calm: number) => ({ kind: 'nightTree', doors: null, tree: { calm } }); assert.deepEqual([walks(tree(-1)), now(tree(-1)), now(tree(0.5))], [null, null, 'watch']);
 });
 
+test('a thing in each hand (9-9): taking one up, laying it down, fitting it in, taking it out, a coal running at him, the page and the knock are deeds; what he waits for is watched; a gate going up by itself, a hook, a hint, a coal that runs away from him, and the last room, however much stands in it, are nothing', () => {
+  const say = (q: object, x = 0): Stir => stirs([q as never], { x, y: 0, vx: 200, grounded: true }, 1, -1, () => undefined);
+  const hoard = (what: string, ago = 0, coals: object[] = [], things: object[] = []) => ({ kind: 'twoHands', now: { told: [{ t: 10 - ago, what }], it: { t: 10, things }, tools: { coals } } });
+  for (const w of ['takes', 'puts', 'throws', 'fits', 'out']) assert.deepEqual([say(hoard(w)), say(hoard(w, 0.5))], ['deed', null], w);
+  for (const w of ['opens', 'shuts', 'hangs', 'hint', 'look', 'lands', 'rope', 'goes', 'peeps']) assert.equal(say(hoard(w)), null, `planted: ${w}`);
+  assert.deepEqual([say(hoard('opens', 0, [{ x: 200, y: 0, vx: -210 }])), say(hoard('opens', 0, [{ x: 200, y: 0, vx: 210 }])), say(hoard('opens', 0, [{ x: 900, y: 0, vx: -210 }])), say(hoard('opens', 9, [], [{ rolls: 9.9, is: 'falls' }])), say(hoard('opens', 9, [], [{ rolls: 9.9, is: 'lies' }]))], ['deed', null, null, 'watch', null]);
+  const door = (q: object) => ({ kind: 'visit', it: { page: 'no', auto: -1, knocked: -1, opened: 0, t: 10, took: -9, ...q } });
+  assert.deepEqual([say(door({})), say(door({ page: 'out' })), say(door({ page: 'held', took: 10 })), say(door({ page: 'held', took: 5 })), say(door({ page: 'in', auto: 0.3 })), say(door({ page: 'in', knocked: 0.05 })), say(door({ page: 'in', knocked: 2 })), say(door({ page: 'in', knocked: 5, opened: 1 }))], [null, 'watch', 'deed', null, 'watch', 'deed', 'watch', null]);
+});
 test('the flight (8-6): from the last bed on he only looks, the leaf given away; in the air, standing on a crown, and on his feet before and after it, nothing of that counts', () => {
   const at = (part: string, home = NaN) => closing([{ kind: 'swoop', part, home } as never]);
   assert.deepEqual([at('walks'), at('takes'), at('flies'), at('flies', 90), at('lays', 90), at('foot', 90)], [false, false, false, true, true, false]);
+});
+
+test('the Monarch (8-10): her feathers, his eyes shut and her one breath ask something of him; her page, her way to him and the way to the next wood are watched; her pauses, and sleeping on for nothing, are nothing', () => {
+  const she = (mode: string, m: { up?: number; off?: number; out?: boolean } = {}, more: object = {}) => ({ kind: 'monarch', m: { mode, up: m.up ?? 0, off: m.off ?? 0, out: !!m.out }, round: 0, rows: [1, 2, 3], now: { brings: null }, ...more });
+  const say = (q: object): Stir => stirs([q as never], { x: 0, y: 0, vx: 0, grounded: true }, 0, -1, () => undefined);
+  assert.deepEqual([say(she('comes', { up: 1 })), say(she('comes', { off: 0.3 })), say(she('settles', { off: 0.6 })), say(she('hangs', { off: 1.2 })), say(she('breath'))], ['deed', 'deed', 'deed', 'deed', 'deed']);
+  assert.deepEqual([say(she('comes')), say(she('reads')), say(she('carries')), say(she('stands')), say(she('won')), say(she('waits', {}, { now: { brings: 1 } }))], ['watch', 'watch', 'watch', 'watch', 'watch', 'watch']);
+  assert.deepEqual([say(she('waits')), say(she('leaves')), say(she('hangs')), say(she('hangs', { off: 6, out: true })), say(she('waits', { off: 9 }))], [null, null, null, null, null], 'planted: her pauses; he looks at her and does nothing; he sleeps on though her page is out; he sleeps while she waits');
+  assert.deepEqual([closing([she('won')]), closing([she('won', {}, { round: 2 })]), closing([she('reads', {}, { round: 2 })])], [false, true, false], 'only the last round won is the end');
 });

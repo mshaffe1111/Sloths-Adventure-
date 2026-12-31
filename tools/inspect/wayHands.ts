@@ -25,14 +25,24 @@ import { ride74 } from '../difficulty/level74Hand.ts';
 import { play76 } from '../difficulty/level76Hand.ts';
 import { playHeavy } from '../difficulty/heavyHand.ts';
 import { playRoad } from '../difficulty/road71Hand.ts';
+import { playMothLevel } from '../difficulty/mothLevelHand.ts'; // (8-5)
 import { dreamWalk } from '../../src/game/dreamPlays.ts';
 import { playCatch } from '../difficulty/catchHand.ts';
 import { playSleep } from '../difficulty/sleepWalkHand.ts';
 import { playTree } from '../difficulty/nightTreeHand.ts';
+import { playWood } from '../difficulty/woodHand.ts';
 import { sunPlay } from './sunGames.ts';
+import { monarchLevel } from '../../src/game/monarchPlays.ts';
 
 import { playGlide } from '../difficulty/glideHand.ts';
 import { playHome } from '../difficulty/homeHand.ts';
+import { playAsh } from '../difficulty/coatHand.ts';
+import { play92 } from '../difficulty/riseHand.ts';
+import { playPepper } from '../difficulty/pepperHand.ts';
+import { playThread } from '../difficulty/threadHand.ts';
+import { playFlip } from '../difficulty/flipHand.ts';
+import { playTrees } from '../difficulty/bentHand.ts';
+import { playHoard } from '../difficulty/hoardHand.ts'; // (ENG-W6MUD)
 
 export type Pace2 = 'quick' | 'typical';
 /** he is at the door, or where he was when he stopped */
@@ -58,6 +68,7 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '7-10': (s, w, n) => { const q = fightPlay(w === 'quick' ? 'knows it' : 'ordinary', s, n); return { out: q.home, at: q.at }; },
   // (ENG-W5T's, sunHand.ts: he reads how near the shadow is at every tree. The sure one sees it 0.2 s late and never stops on a leaf; the ordinary one 0.4 s, and looks 0.3 s on every leaf before he hops on)
   '8-1': (s, w, n) => { const q = w === 'quick' ? sunPlay('level', 6, 'read', n, 420, false, s) : sunPlay('level', 12, 'read', n, 420, false, s, 9); return { out: q.home, at: `tree ${q.P.sun.tree}, x ${Math.round(q.p.x)}, y ${Math.round(q.p.y)}, ${q.falls} falls` }; },
+  '8-5': (s, w, n) => playMothLevel(s, w, n), // (ENG-W5F's hand)
   // (two worlds in one tree, asleep and awake by turns: no bot knows a flower. Quick goes straight on past the find; the ordinary one flicks as people do)
   '8-2': (s, w, n) => { const q = dreamWalk(w === 'quick' ? { late: 0.15, off: 10, seed: n } : { late: 0.35, off: 25, loose: true, fork: 'waits', past: 'high', seed: n }, s, 400, 'level'); return { out: q.won, at: `${q.log.at(-1) ? JSON.stringify(q.log.at(-1)) : 'the start'}, ${q.t.toFixed(0)} s in` }; },
   '8-4': playHome, // (DIRECT-68's hand)
@@ -65,6 +76,17 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   '8-3': playCatch, // (ENG-W5E's hand)
   '8-7': playSleep, // (ENG-W6HERD's hand)
   '8-8': playTree, // (ENG-W6LIGHTS's hand)
+  '9-7': playTrees, // (ENG-STEPFOOT's hand)
+  '9-8': playThread, // (ENG-W5D's hand)
+  '9-9': playHoard, // (ENG-W6MUD's hand)
+  '8-9': playWood, // (ENG-W6BASKET's hand)
+  '9-6': playAsh, // (ENG-W9HEAT's hand: whom to give his coat to no bot knows)
+  // (her three rounds, by the hands of the Monarch's own tests: monarchPlays.ts. A bot walks, and nobody walks to her: she carries him from wood to wood)
+  // (ENG-W6LEAF's: on the stick, belly to belly, a tree where one is wanted, low under the low rocks. The sure one does what it sees 0.13 s late, the ordinary one 0.27 s)
+  '9-1': (s, w) => { const q = playPepper(s, [0, 1, 2], 300, undefined, w === 'quick' ? 4 : 8); return { out: q.won, at: `x ${Math.round(q.sim.p.x)}, y ${Math.round(q.sim.p.y)}` }; },
+  '8-10': (s, w, n) => { const q = monarchLevel(s, w, n); return { out: q.won, at: q.at }; },
+  '9-5': playFlip, // (ENG-W5H's hand)
+  '9-2': (s, w, n) => play92(s, w === 'quick' ? 'sure' : 'child', n), // (ENG-W5G's hand)
 };
 /** the hand's run: at the door or not, the hearts it cost, and the level in play */
 export interface HandRun extends Played { hearts: number; seconds: number }

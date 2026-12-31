@@ -15,6 +15,9 @@ import { builtOnGen2 } from './stageGenerator.ts';
 import { hallRests } from './hallView.ts';
 import { crestsOf, treetopsOf } from './swoop.ts';
 import type { SlideCourse } from './w7Slide.ts';
+import { isTop } from './clawRoot.ts';
+import { onChairToy } from './direct/chairsToy.ts';
+import { threadFixtureLevel, toyLayoutOf, WHOLE_TOYS } from './threadFixtureStage.ts';
 import { PHYS } from './physics.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { RealPlay } from './realPlay.ts';
@@ -78,7 +81,10 @@ test('ascent stages get taller by world', () => {
  * both settings, jumping at every rhythm and turning back, and no drop he can reach, nothing that hurts, nothing that breaks for good. The
  * 2300 does not move, and every other stretch of every stage is held to it. A row whose flags have moved is red too
  */
-const SAFE_STRETCH: ReadonlyArray<{ id: string; x0: number; x1: number }> = [{ id: '5-8', x0: 23637, x1: 27307 }];
+const SAFE_STRETCH: ReadonlyArray<{ id: string; x0: number; x1: number; hoard?: true }> = [{ id: '5-8', x0: 23637, x1: 27307 },
+  // (9-9's four long rooms, 2,810, 3,420, 2,490 and 2,570 px: the lead's ruling, 12-30. A flag in the middle would shut him in: the stage is built again when he comes back after closing the game, so the things lie where they lay at
+  //  first, the sock on the near side of the hot floor and he beyond it. Nothing in them takes a life; this file's last test but one plays each, late, sloppy and wild, on both settings (direct/hoardCosts.ts). One px longer, and it is red)
+  { id: '9-9', x0: 0, x1: 2810, hoard: true }, { id: '9-9', x0: 2810, x1: 6230, hoard: true }, { id: '9-9', x0: 8230, x1: 10720, hoard: true }, { id: '9-9', x0: 12540, x1: 15110, hoard: true }];
 
 /**
  * the flag gaps a player walks (ENG-TESTS): along x from the stage's left edge; or, on a stage whose flags carry `order` (a LOOP,
@@ -199,6 +205,17 @@ test("planted: a flight's places to come back to: two of them 2,300 px apart, a 
   assert.match(flightRests({ ...s, swoop: { ...row, waves: row.waves.map((w, i) => (i === 5 ? { ...w, air: 2400 } : w)) } }).join(), /px between two places to come back to/);
   assert.match(flightRests({ ...s, swoop: { ...row, foot: { ...row.foot!, y: row.foot!.y + 300 } } }).join(), /no floor is there/);
 });
+test('A LEVEL THAT STANDS ONLY ON ITS TOY YET is held to the same: a flag every 2300 px or nearer, both settings, each on a floor of its own and never on a branch; planted: the flags of one stretch taken out are named', () => {
+  assert.ok(Object.keys(WHOLE_TOYS).length >= 1);
+  for (const [id, toy] of Object.entries(WHOLE_TOYS)) {
+    if (DIRECT_LEVELS[id]) { assert.ok(!DIRECT_LEVELS[toy]); continue; } // (in its place: asked there, below)
+    for (const set of ['normal', 'easy'] as const) {
+      const s = onChairToy(toy, toyLayoutOf(toy)!, set, () => generateStage(threadFixtureLevel(toy), set)), cps = [...(s.checkpoints ?? [])].sort((a, b) => a.x - b.x); assert.deepEqual(flagGaps({ ...s, checkpoints: cps }), [], `${id}, ${set}`);
+      for (const c of cps) assert.ok(s.platforms.some((p) => !p.broken && !(s.clawRoots ?? []).some((r) => isTop(r, p.id)) && c.x >= p.x + 20 && c.x <= p.x + p.width - 20 && Math.abs(p.y - c.y) <= 2), `${id}, ${set}: the flag at ${Math.round(c.x)}`);
+      const far = cps.findIndex((c, i) => i > 0 && i < cps.length - 1 && cps[i + 1].x - cps[i - 1].x >= 2300); assert.ok(far > 0); assert.equal(flagGaps({ ...s, checkpoints: cps.filter((_, i) => i !== far) }).length, 1, `${id}: planted`);
+    }
+  }
+});
 test('every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn', () => {
   for (const l of walked) {
     if (l.objectiveType === 'boss_lair' || l.objectiveType === 'ascent') continue;
@@ -271,6 +288,9 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
     // (nor do two worlds on one tree: the mist sets him back on the last floor he stood on, awake or asleep. directLevel82.test.ts lets him go off both ends of every floor and in every gap of either world, in the real
     //  engine, unprotected, both settings, his hearts and lives whole: red where the mist does not catch him. DIRECT-65)
     else if (s.dream && s.waterY === undefined) continue;
+    // (nor do the bent trees: who falls is on his tree again, and off a walk back on it. directLevel97.test.ts drops him off both ends of every ledge and walk and into every gap in the real engine, both settings, still and
+    //  held either way, his hearts and lives whole: red where the catch is out. The lead's ruling, 12-30. ENG-STEPFOOT)
+    else if (s.bentTrees && s.waterY === undefined) continue;
     // (and a level laid by hand whose ground goes from edge to edge with no gap, every floor over a floor below it: the spire's own proof, asked of the built stage. 8-8's three trees)
     else if (DIRECT_LEVELS[l.id] && s.waterY === undefined && !spireFallFaults(s).length) continue;
     else assert.ok(s.waterY !== undefined && s.waterY > s.spawnY, `${l.id} has water below the spawn`);
@@ -391,14 +411,16 @@ test('different variants give different layouts, but boss lairs stay as designed
 
 test('random layouts are not stuck in "safe mode": vine-swing stages really have swing vines', () => {
   const vineLevels = levels.filter((l) => l.objectiveType === 'vine_runner' && l.worldIndex * 10 + l.miniIndex > 40);
-  assert.ok(vineLevels.length > 5);
+  // (by name: 9-3 and 9-4 were two of them till their own hand-made levels stood, World 9, 12-28; a level that comes or goes is written down here)
+  assert.deepEqual(vineLevels.map((l) => l.id), ['4-4', '6-7', '8-3', '8-5', '10-6']);
   let withSwing = 0;
   for (const l of vineLevels.slice(0, 12)) {
     setLayoutVariant(777);
     const stage = generateStage(l);
     // (the old generator's swing chunks, or a gen2 stage's lianas: World 6's swing stages; or a DIRECT level's lianas, its hanging lines:
-    //  4-4 'Both Hands', DIRECT-44, found by the property, never by its id)
-    if ((stage.meta?.chunks ?? []).some((c) => c.startsWith('swing')) || ((isGen2Stage(l) || stage.direct) && stage.vines.some((v) => v.vineType === 'swing_liana'))
+    //  4-4 'Both Hands', DIRECT-44, found by the property, never by its id;
+    //  or a moth's feet, which he hangs from and swings and lets go of: 8-5; ENG-W5F)
+    if (stage.moths?.length || (stage.meta?.chunks ?? []).some((c) => c.startsWith('swing')) || ((isGen2Stage(l) || stage.direct) && stage.vines.some((v) => v.vineType === 'swing_liana'))
       // (or a direct level whose night monkeys swing him from hand to hand and throw him on, troop.ts: their arms are its lianas; the lead's ruling, 12-26)
       || (stage.direct && (stage.troop?.monkeys ?? []).some((m) => !m.sits && !m.asleep && !m.back))) withSwing++;
   }
@@ -409,7 +431,7 @@ test('random layouts are not stuck in "safe mode": vine-swing stages really have
 test('a stretch longer than 2300 px is spared only while nothing on it can put him back: no drop he can reach, nothing that hurts, nothing that breaks for good; planted, one step of the walk gone, RED', async () => {
   // (loaded here, last: the engine's headless page changes what some old stages lay (2-8's flags), and the tests above judge them without it)
   const { CROSSINGS, putBacks } = await import('./direct/crossHarness.ts');
-  for (const q of SAFE_STRETCH) {
+  for (const q of SAFE_STRETCH.filter((k) => !k.hoard)) {
     const xs = (generateStage(levels.find((l) => l.id === q.id)!).checkpoints ?? []).map((c) => c.x);
     assert.ok(xs.includes(q.x0) && xs[xs.indexOf(q.x0) + 1] === q.x1, `${q.id}: its row says flags at ${q.x0} and ${q.x1}, one after the other; they stand at ${xs.slice(-3).join(', ')}`);
     for (const setting of ['normal', 'easy'] as const) assert.deepEqual(putBacks(q.id, setting, q.x0, q.x1, CROSSINGS), [], `${q.id} ${setting}`);
@@ -426,6 +448,24 @@ test('a stretch longer than 2300 px is spared only while nothing on it can put h
   const st = (a: number, b: number) => ({ spawnX: 0, exitTotemX: b + 100, checkpoints: [2000, a, b].map((x) => ({ x, y: 0, reached: false })) }) as unknown as GeneratedStage;
   assert.deepEqual(flagGaps(st(4000, 7000), [{ x0: 4000, x1: 7000 }]), []);
   assert.deepEqual(flagGaps(st(4000, 7001), [{ x0: 4000, x1: 7000 }]), ['flag gap 3001']);
+});
+
+test("9-9's long rooms are spared only while nothing in them can cost him anything: each played from its flag to the next, late, sloppy and wild, on both settings; planted, a hole in the ground, and a room grown longer, RED", async () => {
+  const { HOARD_PLAYS, hoardCosts } = await import('./direct/hoardCosts.ts'), { RealPlay: Play } = await import('./realPlay.ts'), { setDifficulty } = await import('./difficulty.ts'), rows = SAFE_STRETCH.filter((k) => k.hoard);
+  assert.deepEqual(rows.map((q) => q.x1 - q.x0), [2810, 3420, 2490, 2570], 'no longer than they were when they were spared');
+  try {
+    for (const setting of ['normal', 'easy'] as const) for (const q of rows) for (const play of HOARD_PLAYS) {
+      setDifficulty(setting); const r = new Play(q.id, 1), xs = (r.stage.checkpoints ?? []).map((c) => c.x), k = xs.indexOf(q.x1) - 1;
+      assert.ok(k >= -1 && (k < 0 ? 0 : xs[k]) === q.x0, `${q.id}: its row says flags at ${q.x0} and ${q.x1}, one after the other; they stand at ${xs.join(', ')}`);
+      assert.deepEqual(hoardCosts(r, k, play), [], `${q.id} ${setting}`);
+    }
+    // (planted: the ground of the second hall is not there; and a heart gone on the way)
+    setDifficulty('normal');
+    assert.match(hoardCosts(new Play('9-9', 1), 0, HOARD_PLAYS[0], (r) => { const p = r.platforms.filter((k) => k.x > 2810 && k.x < 6230 && k.width > 1500)[0]; p.y += 9000; }).join('; '), /he fell/, 'the proof sees the hole');
+    assert.match(hoardCosts(new Play('9-9', 1), 0, HOARD_PLAYS[0], (r) => { const f = r.frame.bind(r); let n = 0; r.frame = ((q: Parameters<typeof f>[0]) => { const v = f(q); if (++n === 90) r.p.hp -= 1; return v; }) as typeof r.frame; }).join('; '), /he was hurt/, 'the proof sees the heart');
+  } finally { setDifficulty('normal'); }
+  const st = (a: number, b: number) => ({ spawnX: 0, exitTotemX: b + 100, checkpoints: [2000, a, b].map((x) => ({ x, y: 0, reached: false })) }) as unknown as GeneratedStage;
+  assert.deepEqual(flagGaps(st(2810, 6231), rows), ['flag gap 3421']);
 });
 
 test('a hall he digs is left out of the flag gaps only while nothing in it can cost him anything: every such hall of every stage, dug by two hands on both settings, and then wild thumbs from every floor in it (direct/hallCosts.ts; planted red in directLevel76.test.ts)', async () => {

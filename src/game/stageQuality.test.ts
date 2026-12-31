@@ -19,6 +19,7 @@ import { gen2Model } from './gen2/pipeline.ts';
 import { fastFloor, FLOOR_FAST, FLOOR_TYPICAL, MODEL_FAST, MODEL_TYPICAL, modelStage, targetSeconds } from './stageTime.ts';
 import { asPlayed } from './extraStages.ts';
 import { modelPlayed } from './climbTime.ts';
+import { RIDDLE_QUICK, RIDDLES } from '../../tools/inspect/riddles.ts';
 
 const levels = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair');
 const horizontal = levels.filter((l) => l.objectiveType !== 'ascent');
@@ -128,7 +129,7 @@ test('every ordinary stage takes the typical player at least 125 s and the quick
     if (isPlayed(l)) {
       const t = playedSeconds(l.id, 'middle'), f = playedSeconds(l.id, 'expert');
       if (!(t >= FLOOR_TYPICAL)) bad.push(`${l.id} played: typical ${t.toFixed(0)} s`);
-      if (!(f >= FLOOR_FAST)) bad.push(`${l.id} played: fast ${f.toFixed(0)} s`);
+      if (!(f >= (l.id in RIDDLES ? RIDDLE_QUICK /* (a level of riddles: tools/inspect/riddles.ts) */ : FLOOR_FAST))) bad.push(`${l.id} played: fast ${f.toFixed(0)} s`);
       continue;
     }
     for (const v of VARIANTS) {
@@ -560,7 +561,9 @@ test('a row or an arc of flowers is one species', () => {
       taken.set(x.worldIndex, n + 1);
       return n < 7;
     });
-  for (const l of sample) for (const v of VARIANTS.slice(0, 2)) {
+  // (and since 12-30 the third of this file's fixed layouts as well: World 9's levels are being laid by hand too; 9-5 and 9-9 gone, two layouts gave 139, and with 9-6 and 9-7 gone 108. Three give 218 and 170. The same bar, more rows;
+  //  the lead's ruling, 2:12 PM 12-30, as on 12-23 and 12-26. 150 and 3% as they were)
+  for (const l of sample) for (const v of VARIANTS) {
     const s = stage(l, v);
     const fl = s.collectibles.filter((c) => c.type === 'flower' || c.type === 'leaf').sort((a, b) => a.x - b.x);
     for (let i = 1; i < fl.length; i++) {

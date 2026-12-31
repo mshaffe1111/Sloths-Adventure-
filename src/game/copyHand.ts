@@ -4,6 +4,8 @@
  * It walks no nearer to him than ROOM.beside, and steps over him if he is in its way; only a hop and a punch land. The clock is the game's: a pause holds it.
  * Pure of drawing and of sound (pieces/copyHandPiece.ts does both).
  */
+import { HisPath, type Was } from './behindHim.ts';
+
 export const COPY = {
   /** it stops this far beside him (px) */
   beside: 74,
@@ -32,12 +34,12 @@ export interface CopyRow { x0: number; x1: number; floor: number; lies: number; 
 export interface CopyHim { x: number; y: number; facing: 1 | -1; grounded: boolean; climbing: boolean; vy: number; /** how many times he has swung, ever */ swings: number }
 export type Deed = 'hop' | 'punch';
 interface Todo { k: Deed; x: number; y: number; f: 1 | -1; /** done, and due (s) */ t: number; at: number }
-interface Was { t: number; x: number; y: number; f: 1 | -1; air: boolean; climb: boolean }
 export type CopyEvent = { what: 'heard'; k: Deed } | { what: 'landed'; k: Deed; x: number; y: number; f: 1 | -1; hit: boolean; more: boolean } | { what: 'wakes' } | { what: 'itches' } | { what: 'scratches' };
 
 export class CopyHand {
   t = 0;
-  private readonly log: Was[] = [];
+  /** (the path is kept as for whoever comes behind him, behindHim.ts) */
+  private readonly path: HisPath;
   readonly todo: Todo[] = [];
   /** his prints: on the floor from the moment he did it, burnt down as the hand is there */
   readonly prints: Todo[] = [];
@@ -69,10 +71,11 @@ export class CopyHand {
   comesAt(q: { k: Deed; x: number; f: 1 | -1 }) { return this.fists && q.k === 'punch' ? q.x + q.f * COPY.fist : q.x; }
   /** `breath` (s); `ground`: the height of what one stands on at x (px, down); `off`: a hop is remembered where he took off (the sheet's open question), not where he landed */
   constructor(readonly row: CopyRow, readonly breath: number, private readonly ground: (x: number) => number, public off = false) {
+    this.path = new HisPath(breath);
     this.hand = { x: row.lies, y: ground(row.lies), f: -1, up: 0, act: 'lies', k: 0, walk: 0 };
   }
   /** where he was a breath ago */
-  then(): Was { const L = this.log, at = this.t - this.breath + 1e-6; let i = 0; while (i + 1 < L.length && L[i + 1].t <= at) i++; return L[i]; }
+  then(): Was { return this.path.at(this.t - this.breath + 1e-6); }
 
   /** he is thrown on his back, and nothing throws him again till he has stood a moment */
   throws() { this.rolled = COPY.roll; this.safe = COPY.roll + COPY.safe; }
@@ -97,12 +100,11 @@ export class CopyHand {
     // (a hair left over of his roll is no roll: what he does on the frame he is up is his own doing)
     const rolling = this.rolled > 1e-9;
     this.rolled = Math.max(0, this.rolled - dt);
-    this.log.push({ t: this.t, x: him.x, y: him.y, f: him.facing, air: !him.grounded && !him.climbing, climb: him.climbing });
-    while (this.log.length > 2 && this.log[1].t < this.t - this.breath - 0.2) this.log.shift();
+    this.path.add({ t: this.t, x: him.x, y: him.y, f: him.facing, air: !him.grounded && !him.climbing, climb: him.climbing });
     // what he did (thrown on his back is not his doing)
     const flies = !him.grounded && !him.climbing;
     if (flies && !this.air) {
-      this.air = { jumped: him.vy < 0, top: him.y, x: this.log.at(-2)?.x ?? him.x, y: this.log.at(-2)?.y ?? him.y, f: him.facing, mine: !rolling };
+      this.air = { jumped: him.vy < 0, top: him.y, x: this.path.log.at(-2)?.x ?? him.x, y: this.path.log.at(-2)?.y ?? him.y, f: him.facing, mine: !rolling };
       if (this.off && this.air.jumped && this.air.mine) this.remember('hop', this.air.x, this.air.y, this.air.f, out);
     }
     if (this.air) {
@@ -135,7 +137,7 @@ export class CopyHand {
   }
   /** he stands, his thumb off: after a while he scratches his belly. Whatever he does ends it, and what it does a breath later too */
   private idles(him: CopyHim, out: CopyEvent[]) {
-    const was = this.log.at(-2), still = !!was && him.grounded && !him.climbing && this.rolled <= 1e-9 && Math.abs(him.x - was.x) < 0.3;
+    const was = this.path.log.at(-2), still = !!was && him.grounded && !him.climbing && this.rolled <= 1e-9 && Math.abs(him.x - was.x) < 0.3;
     const dt = was ? this.t - was.t : 0;
     if (!still) { this.stood = 0; this.itched = false; if (this.itch && this.itch.to > this.t) this.itch.to = this.t; return; }
     this.stood += dt;

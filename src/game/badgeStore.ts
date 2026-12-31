@@ -21,7 +21,7 @@ export function parseBadgeStore(raw: string | null): BadgeStore {
       v: 1,
       earned: rec(o.earned),
       kills: rec(o.kills),
-      seen: Array.isArray(o.seen) ? o.seen.filter((s: unknown) => typeof s === 'string' && /^[a-z0-9_]{1,40}$/.test(s)).slice(0, 40) : [],
+      seen: Array.isArray(o.seen) ? o.seen.filter((s: unknown) => typeof s === 'string' && /^[a-z0-9_]{1,40}$/.test(s)).slice(0, 200) : [], // (more than there will ever be cards: at 40 the fuller book of 12-30 lost whoever was met last)
       // (counters added later are missing from older saves: they start at zero)
       counters: Object.fromEntries(Object.keys(emptyCounters()).map((k) => [k, num(o.counters?.[k])])) as unknown as BadgeCounters,
       quiet: Array.isArray(o.quiet) ? o.quiet.filter((s: unknown) => typeof s === 'string' && /^\d{1,2}-[0-9A-Z]{1,2}$/.test(s)).slice(0, 200) : [],

@@ -12,7 +12,7 @@
  * (stars, cleared stages, finds) are re-derived from the records each time, and a medal once earned stays earned.
  */
 import { FINDS, allFound } from './finds.ts';
-import { cardMet, ROAD_IDS, roadCardsIn } from './journalMet.ts';
+import { GONE, cardMet, ROAD_IDS, roadCardsIn } from './journalMet.ts';
 
 export type Tier = 'bronze' | 'silver' | 'gold' | 'platinum';
 export const TIERS: Tier[] = ['platinum', 'gold', 'silver', 'bronze'];
@@ -23,8 +23,8 @@ export const TIER_NAME: Record<Tier, string> = { bronze: 'Bronze', silver: 'Silv
 /** the predators a player can meet, in journal order (the poison frog's card retired with the last stage that laid one, World 7's old rolled ones: the lead, 12-24; journalMet.test.ts) */
 export const PREDATORS = ['snake', 'tayra', 'ocelot', 'jaguar', 'boa', 'eagle', 'spider', 'caiman', 'turtle', 'harpy'] as const;
 export type PredatorId = (typeof PREDATORS)[number];
-/** the journal's creature cards the Naturalist medal counts: the ten predators and the seven met on the road (journalMet.ts) */
-export const JOURNAL_CARDS: readonly string[] = [...PREDATORS, ...ROAD_IDS];
+/** the journal's creature cards the Naturalist medal counts: the predators there still are and everybody met on the road (journalMet.ts) */
+export const JOURNAL_CARDS: readonly string[] = [...PREDATORS.filter((id) => !GONE.includes(id)), ...ROAD_IDS];
 
 /** the ten worlds' names, as worldsData.ts has them (kept here so this file stays light; badges.test.ts checks they match) */
 export const WORLD_NAMES = [

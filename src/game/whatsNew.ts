@@ -20,6 +20,53 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.31',
+    date: '2026-12-30',
+    title: 'Full hands',
+    items: [
+      'Four more new stages in World 9! 9-5, 9-6, 9-7 and 9-9 are all new.',
+      '9-5: red turns black, black turns red. Up the tower, over the lava!',
+      '9-6: hot ground, hot animals, and one coat of mud. Everybody gets some!',
+      '9-7: the tree bends, the mountain breathes out... and I fly!',
+      '9-9: two hands, three things, and a door that wants all three.',
+      'My creature book knows 34 new faces, and How to Play has eight new pages.',
+    ],
+  },
+  {
+    version: '0.10.30',
+    date: '2026-12-30',
+    title: 'Hot feet',
+    items: [
+      'Five new stages in World 9! 9-1, 9-2, 9-3, 9-4 and 9-8 are all new.',
+      '9-1: hot, hot, HOT! I bounce on my stick from shade to shade.',
+      '9-2: every hole lets the heat in! 9-3: over the fire, or under it?',
+      '9-4: low one, hop! High one, duck! 9-8: somebody does just what I did...',
+      'I don\'t slip into the side of a rock any more when I land on its edge.',
+    ],
+  },
+  {
+    version: '0.10.29',
+    date: '2026-12-27',
+    title: 'Almost morning',
+    items: [
+      'All of World 8 is new now! And 8-1\'s climbs are kinder on Easy.',
+      '8-5: grab on, push off! A moth carries me from light to light. Sorry! ...SORRY!',
+      '8-9: I call three little cubs home. The moths hear me too! Shh, Dot\'s asleep.',
+      '8-10: the Night-Wing Monarch! It\'s not a fight. She only wants to stay awake.',
+    ],
+  },
+  {
+    version: '0.10.28',
+    date: '2026-12-26',
+    title: 'Up past bedtime',
+    items: [
+      'Five more new stages in World 8! 8-1, 8-2, 8-3, 8-4 and 8-6 are all new.',
+      '8-1: stay in the sun! 8-2: I fall asleep, and wake up somewhere else.',
+      '8-3: the monkeys play catch, and I\'m the ball! 8-4: seven lights want their bed.',
+      '8-6: I let go to fall, and hold on to fly. Shh, everybody is asleep!',
+    ],
+  },
+  {
     version: '0.10.27',
     date: '2026-12-26',
     title: 'Everybody to bed',

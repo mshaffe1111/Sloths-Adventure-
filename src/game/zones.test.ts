@@ -1,6 +1,10 @@
+import { RISE, riseYs, type RiseRow } from './riseHeat.ts'; // (9-2)
+import type { MothRow } from './moth.ts';
+import { mothRides } from './mothReach.ts';
 import { boughY } from './nightTree.ts';
 import type { NightTreeLaid } from './pieces/nightTreePiece.ts';
 import { DREAM, type DreamRow } from './dream.ts';
+import type { BehindRow } from './behindHim.ts';
 import type { HomeRow } from './homeFlowers.ts';
 import type { SunLaid } from './pieces/sunPiece.ts';
 import { SUN } from './sunLeaves.ts';
@@ -138,6 +142,7 @@ const stoneLaid = (s: StoneStage): Array<{ kind: string; x0: number; x1: number;
  */
 type Place = { x0: number; x1: number; top: number; bottom: number };
 const NIGHT_ROWS: Readonly<Record<string, { kind: string; /** the row's name in the layout, where it is another */ laid?: string; at(row: never): Place[] }>> = {
+  woodVoice: { kind: 'great moths', at: (r: { moths: ReadonlyArray<{ x: number; floor: number }> }) => r.moths.map((m) => ({ x0: m.x - 90, x1: m.x + 90, top: m.floor, bottom: m.floor })) }, // (8-9: where each of them sleeps, across his way or theirs)
   sun: { kind: 'sun leaves', at: (r: SunLaid) => r.row.leaves.map((l) => { const w = l.w ?? SUN.wide; return { x0: l.x - w / 2, x1: l.x + w / 2, top: l.y, bottom: l.y }; }) }, // (8-1: the great leaves that are a floor only while the sun is on them)
   dream: { kind: 'dream flowers', laid: 'dreams', at: (r: DreamRow) => r.blooms.map((q) => ({ x0: q.x - DREAM.near, x1: q.x + DREAM.near, top: q.y, bottom: q.y + DREAM.arm + DREAM.above })) }, // (8-2: the flowers he falls asleep on and wakes at: over a bough he hops up from)
   homeFlowers: { kind: 'home flowers', at: (r: readonly HomeRow[]) => r.flatMap((q) => q.flowers.map((f) => ({ x0: f.x - 40, x1: f.x + 40, top: f.floor, bottom: f.floor }))) }, // (8-4: the flowers whose light brings him home)
@@ -146,8 +151,27 @@ const NIGHT_ROWS: Readonly<Record<string, { kind: string; /** the row's name in 
   troop: { kind: 'catch', at: (r: TroopRow) => { const m = r.monkeys; return [{ x0: Math.min(...m.map((q) => q.x)), x1: Math.max(...m.map((q) => q.x)), top: Math.min(...m.map((q) => q.y)) - 260, bottom: Math.max(...m.map((q) => q.y)) + 700 }]; } }, // (8-3: from the first pair of hands to the last)
   // (8-6: over all the air between its first crown and its last bed, a storey over the one to under the other. He crosses it in the air, so it counts where he comes to the ground on both sides of it, and the level check comes to the far side only by flying it: swoopView.ts; ENG-SWIM)
   swoop: { kind: 'flight', at: (r: SwoopRow) => { const c = crestsOf(r), a = c[0], b = c[c.length - 1]; return a && b ? [{ x0: a.x + a.flat[1], x1: b.x - b.flat[0], top: Math.min(a.y, b.y) - 260, bottom: Math.max(a.y, b.y) + 260 }] : []; } },
+  // (8-5: from where he takes her feet to where she lets him down, ride after ride, as the level check goes: mothReach.ts; ENG-W5F)
+  moths: { kind: 'moth rides', at: (r: readonly MothRow[]) => mothRides(r).map((q) => ({ x0: Math.min(q.from.x, q.to.x), x1: Math.max(q.from.x, q.to.x), top: Math.min(q.from.y, q.to.y), bottom: Math.max(q.from.y, q.to.y) })) },
 };
-const nightLaid = (s: object): Array<Place & { kind: string }> => Object.entries(NIGHT_ROWS).flatMap(([row, q]) => { const v = (s as Record<string, unknown>)[row]; return v ? q.at(v as never).map((k) => ({ ...k, kind: q.kind })) : []; });
+/** World 9's own, by its row in the BUILT stage (the lead's ruling, 12-28): 9-1's hot ground, 9-2's rising heat, 9-3's burning branches, 9-4's lamp road, 9-5's flipping steps, 9-7's bent trees, 9-8's own: somebody follows him, from knot to knot, 9-9's hot floors. Each level laid by hand after them adds its own here */
+const FIRE_ROWS: typeof NIGHT_ROWS = {
+  hotGround: { kind: 'hot ground', laid: 'hot', at: (r: ReadonlyArray<{ x0: number; x1: number; y: number }>) => r.map((q) => ({ x0: q.x0, x1: q.x1, top: q.y, bottom: q.y })) },
+  rises: { kind: 'rising heat', at: (r: ReadonlyArray<{ row: RiseRow }>) => r.flatMap(({ row }) => { const ys = riseYs(row); return row.floors.flatMap((q, i) => (/[^p]/.test(q.cells) ? [{ x0: row.x, x1: row.x + q.cells.length * RISE.w, top: ys[i + 1], bottom: ys[i] }] : [])); }) }, // (9-2: every storey whose roof he can break)
+  // (9-3: the branches a tap flips him on, and he comes up on each)
+  clawRoots: { kind: 'burning branch', at: (r: ReadonlyArray<{ x0: number; x1: number; y: number; tap?: unknown }>) => r.filter((q) => q.tap).map((q) => ({ x0: q.x0, x1: q.x1, top: q.y, bottom: q.y })) },
+  lampRoad: { kind: 'lamp road', at: (r: { stands: ReadonlyArray<{ x0: number; edge: number; floor: number }> }) => r.stands.map((q) => ({ x0: q.x0, x1: q.edge, top: q.floor, bottom: q.floor })) },
+  // (9-5: every plate of its roads; a wall is reached only by them)
+  flips: { kind: 'flipping steps', at: (r: ReadonlyArray<{ road?: { plates: ReadonlyArray<{ x: number; y: number }> } }>) => r.flatMap((q) => (q.road?.plates ?? []).map((p) => ({ x0: p.x - 47, x1: p.x + 47, top: p.y, bottom: p.y }))) },
+  coat: { kind: 'hot sleepers', at: (r: { hunters: ReadonlyArray<{ x: number; y: number }> }) => r.hunters.map((q) => ({ x0: q.x - 50, x1: q.x + 50, top: q.y, bottom: q.y })) },
+  // (9-7: every tree that throws him, where it stands)
+  bentTrees: { kind: 'bent trees', at: (r: ReadonlyArray<{ x: number; floor: number }>) => r.map((q) => ({ x0: q.x - 30, x1: q.x + 30, top: q.floor, bottom: q.floor })) },
+  // (9-8: at every knot the thread is tied to him, and there what follows him sets out; only where there is a lantern for it to light)
+  behind: { kind: 'who follows him', at: ({ row }: { row: BehindRow }) => (row.lanterns.length ? row.knots.map((q) => ({ x0: q.x - 30, x1: q.x + 30, top: q.floor, bottom: q.floor })) : []) },
+  // (9-9: the floors only the sock gets him over, ENG-W6MUD)
+  hoards: { kind: 'hot floor', at: (r: ReadonlyArray<{ row: { hot?: { x0: number; x1: number; floor: number } } }>) => r.flatMap(({ row }) => (row.hot ? [{ x0: row.hot.x0, x1: row.hot.x1, top: row.hot.floor, bottom: row.hot.floor }] : [])) },
+};
+const nightLaid = (s: object, rows = NIGHT_ROWS): Array<Place & { kind: string }> => Object.entries(rows).flatMap(([row, q]) => { const v = (s as Record<string, unknown>)[row]; return v ? q.at(v as never).map((k) => ({ ...k, kind: q.kind })) : []; });
 /** the pieces of `kind` (DIRECT_PIECE_ROWS) in the BUILT stage, by its list of the row's name */
 const builtPieces = (s: object, kind?: string): number =>
   Object.entries(DIRECT_PIECE_ROWS).reduce((n, [row, k]) => n + (kind === undefined || k === kind ? ((s as Record<string, unknown[] | undefined>)[row]?.length ?? 0) : 0), 0);
@@ -167,7 +191,7 @@ function handLaid(s: ReturnType<typeof generateStage>, reachableIds = validateSt
   const pieces = Object.entries(DIRECT_PIECE_ROWS).flatMap(([row, kind]) =>
     ((s as unknown as Record<string, Span[] | undefined>)[row] ?? []).filter(on).map((q) => ({ kind, x0: q.x0, x1: q.x1 })));
   const stones = s.config.worldIndex === 7 ? stoneLaid(s as unknown as StoneStage).filter(on).map(({ kind, x0, x1 }) => ({ kind, x0, x1 })) : [];
-  const nights = s.config.worldIndex === 8 ? nightLaid(s).filter(on).map(({ kind, x0, x1 }) => ({ kind, x0, x1 })) : [];
+  const nights = s.config.worldIndex >= 8 && s.config.worldIndex <= 9 ? nightLaid(s, s.config.worldIndex === 9 ? FIRE_ROWS : NIGHT_ROWS).filter(on).map(({ kind, x0, x1 }) => ({ kind, x0, x1 })) : [];
   return [...zones, ...pieces, ...stones, ...nights, ...waterLaid(s).filter(on).map((q) => ({ kind: q.kind, x0: q.x0, x1: q.x1 }))];
 }
 
@@ -195,7 +219,7 @@ const WORLD_KIND: Record<number, string> = { 3: 'spore', 4: 'wind', 5: 'web', 6:
  *  "a spray is World 4's warm air"). A kind not in its world's set does not count (a World 4 level laying only the dark lays none of its
  *  world's thing). World 5's own rows are asked one by one (w5OwnRowsHarness.ts). World 6's
  *  are its waters (waterKinds), World 7's its stone (STONE_ROWS), World 8's its nights (NIGHT_ROWS) or the dark. Worlds 9 and 10 have no hand-made level asked here yet: their old generator's kind (WORLD_KIND) until one is ruled */
-const HAND_KINDS: Readonly<Record<number, readonly string[]>> = { 3: ['dark', 'spore'], 4: ['wind'], 6: ['tide', 'gray'], 7: Object.values(STONE_ROWS), 8: ['dark', ...Object.values(NIGHT_ROWS).map((q) => q.kind)], 9: ['geyser'], 10: ['bolt'] };
+const HAND_KINDS: Readonly<Record<number, readonly string[]>> = { 3: ['dark', 'spore'], 4: ['wind'], 6: ['tide', 'gray'], 7: Object.values(STONE_ROWS), 8: ['dark', ...Object.values(NIGHT_ROWS).map((q) => q.kind)], 9: ['geyser', ...Object.values(FIRE_ROWS).map((q) => q.kind)], 10: ['bolt'] };
 
 test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none', () => {
   const ownKind: string[] = [];
@@ -252,7 +276,7 @@ test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have 
       }
       if (!row) for (const lay of DIRECT_LEVELS[l.id].layouts) for (const b of lay.normal.beats) for (const k of waterKinds(b)) declared.add(k);
       if (!row && l.worldIndex === 7) for (const lay of DIRECT_LEVELS[l.id].layouts) for (const b of lay.normal.beats) for (const [r, k] of Object.entries(STONE_ROWS)) if ((b as unknown as Record<string, unknown[] | undefined>)[r]?.length) declared.add(k);
-      if (!row && l.worldIndex === 8) for (const lay of DIRECT_LEVELS[l.id].layouts) for (const from of [lay.normal, ...lay.normal.beats]) for (const [r, q] of Object.entries(NIGHT_ROWS)) if ((from as unknown as Record<string, unknown>)[q.laid ?? r]) declared.add(q.kind);
+      if (!row && l.worldIndex >= 8) for (const lay of DIRECT_LEVELS[l.id].layouts) for (const from of [lay.normal, ...lay.normal.beats]) for (const [r, q] of Object.entries(l.worldIndex === 9 ? FIRE_ROWS : NIGHT_ROWS)) if ((from as unknown as Record<string, unknown>)[q.laid ?? r]) declared.add(q.kind);
       assert.ok(declared.size > 0, `${l.id}: its ${row ? 'kit' : 'layout'} declares no zone`);
       if (row) assert.ok((s.zones?.length ?? 0) >= zoneRecipes(l.worldIndex, l.miniIndex).length, `${l.id} is missing its zones`);
       const other = (s.zones ?? []).filter((z) => !declared.has(z.kind)).map((z) => z.kind);
@@ -289,6 +313,13 @@ test("World 7's stone counts where he can come to it, and nothing else does: eac
       platforms: [...s.platforms, { ...s.platforms[0], id: -7, y: s.platforms[0].y - up }], cracks: at.cracks?.map((c) => ({ ...c, tile: -7 })), chairWalls: at.chairWalls?.map((c) => ({ ...c, row: { ...c.row, floor: c.row.floor - up } })),
       heads: at.heads?.map((h) => ({ ...h, path: h.path.map((f) => ({ ...f, y: f.y - up })) })), rollers: at.rollers?.map((r) => (r.edges ? { ...r, edges: { ...r.edges, base: r.edges.base - up } } : r)), golemHalls: at.golemHalls?.map((h) => ({ ...h, y: h.y - up })),
     }), [], `${l.id} (${d}): out of his reach`);
+  }
+});
+
+test('9-8: he comes to every knot of it; and with nothing for it to light, it is no thing of its own', () => {
+  for (const d of ['normal', 'easy'] as const) {
+    const s = generateStage(levels.find((l) => l.id === '9-8')!, d), reach = validateStage(s).reachableIds, w = s.behind!, own = (more: object) => handLaid({ ...s, ...more } as typeof s, reach).filter((q) => q.kind === FIRE_ROWS.behind.kind);
+    assert.equal(own({}).length, w.row.knots.length, d); assert.deepEqual(own({ behind: { ...w, row: { ...w.row, lanterns: [] } } }), [], d);
   }
 });
 
@@ -476,8 +507,29 @@ test('a hand-made World 6 level holds the tide or the open gray water, built and
   assert.deepEqual(waterLaid(layDirect(threadFixtureLevel(LOW_TOY), lowToyLayout('normal'), 'normal')).map((q) => q.kind), ['tide']);
 });
 
+test("World 9's own counts where he can come to it, and nothing else does: every hand-made level by its own kind, both settings; that taken out, emptied, or lifted out of his reach, it has none", () => {
+  const up = 30000;
+  /** by level: its row, and the same row with nothing in it, and all of it out of his reach */
+  const OWN: Readonly<Record<string, { row: string; none(w: never): object; away(w: never): object; /** 9-1's kind, which it has as well: taken away first */ too?: 'hotGround' }>> = {
+    '9-1': { row: 'hotGround', none: () => [], away: (w: Array<{ y: number }>) => w.map((q) => ({ ...q, y: q.y - up })) },
+    '9-2': { row: 'rises', none: (w: Array<{ row: RiseRow }>) => w.map((q) => ({ ...q, row: { ...q.row, floors: q.row.floors.map((k) => ({ ...k, cells: 'ppp' })) } })), away: (w: Array<{ row: RiseRow }>) => w.map((q) => ({ ...q, row: { ...q.row, y: q.row.y - up } })) },
+    '9-3': { row: 'clawRoots', none: (w: Array<object>) => w.map((q) => ({ ...q, tap: undefined })), away: (w: Array<{ y: number }>) => w.map((q) => ({ ...q, y: q.y - up })) },
+    '9-4': { row: 'lampRoad', none: (w: { stands: unknown[] }) => ({ ...w, stands: [] }), away: (w: { stands: Array<{ floor: number }> }) => ({ ...w, stands: w.stands.map((q) => ({ ...q, floor: q.floor - up })) }) },
+    '9-5': { row: 'flips', none: () => [], away: (w: Array<{ road?: { plates: Array<{ y: number }> } }>) => w.map((q) => (q.road ? { ...q, road: { ...q.road, plates: q.road.plates.map((p) => ({ ...p, y: p.y - up })) } } : q)) },
+    '9-6': { row: 'coat', too: 'hotGround', none: (w: { hunters: unknown[] }) => ({ ...w, hunters: [] }), away: (w: { hunters: Array<{ y: number }> }) => ({ ...w, hunters: w.hunters.map((q) => ({ ...q, y: q.y - up })) }) },
+    '9-7': { row: 'bentTrees', none: () => [], away: (w: Array<{ floor: number }>) => w.map((q) => ({ ...q, floor: q.floor - up })) },
+    '9-8': { row: 'behind', none: (w: { row: { knots: unknown[] } }) => ({ ...w, row: { ...w.row, knots: [] } }), away: (w: { row: { knots: Array<{ floor: number }> } }) => ({ ...w, row: { ...w.row, knots: w.row.knots.map((q) => ({ ...q, floor: q.floor - up })) } }) },
+    '9-9': { row: 'hoards', none: (w: Array<{ row: object }>) => w.map((q) => ({ ...q, row: { ...q.row, hot: undefined } })), away: (w: Array<{ row: { hot?: { floor: number } } }>) => w.map((q) => ({ ...q, row: { ...q.row, hot: q.row.hot && { ...q.row.hot, floor: q.row.hot.floor - up } } })) },
+  };
+  const mine = levels.filter((q) => q.worldIndex === 9 && DIRECT_LEVELS[q.id] && !['ascent', 'boss_lair'].includes(q.objectiveType) && !q.secret); assert.deepEqual(mine.map((l) => l.id), Object.keys(OWN), 'every such level is asked by name');
+  for (const l of mine) for (const d of ['normal', 'easy'] as const) {
+    const laid = generateStage(l, d), { row, none, away, too } = OWN[l.id], s = too ? { ...laid, [too]: undefined } : laid, reach = validateStage(laid).reachableIds, w = (s as unknown as Record<string, never>)[row], kinds = (more: object) => [...new Set(handLaid({ ...s, ...more } as typeof s, reach).map((q) => q.kind))].filter((k) => HAND_KINDS[9].includes(k));
+    if (too) assert.ok(handLaid(laid, reach).some((q) => q.kind === FIRE_ROWS[too].kind));
+    assert.deepEqual(kinds({}), [FIRE_ROWS[row].kind], `${l.id} (${d})`); assert.deepEqual(kinds({ [row]: undefined }), []); assert.deepEqual(kinds({ [row]: none(w) }), []); assert.deepEqual(kinds({ [row]: away(w) }), []);
+  }
+});
 test("World 8's night counts where he can come to it, and nothing else does: each level laid by hand by its own kind, which nothing but the thing itself in the BUILT stage gives; that taken out, empty, or lifted out of his reach, it has none", () => {
-  const OWN: Readonly<Record<string, string>> = { '8-1': 'sun leaves', '8-2': 'dream flowers', '8-3': 'catch', '8-4': 'home flowers', '8-6': 'flight', '8-7': 'sleepwalkers', '8-8': 'night tree' }, up = 30000;
+  const OWN: Readonly<Record<string, string>> = { '8-1': 'sun leaves', '8-2': 'dream flowers', '8-3': 'catch', '8-4': 'home flowers', '8-5': 'moth rides', '8-6': 'flight', '8-7': 'sleepwalkers', '8-8': 'night tree', '8-9': 'great moths' }, up = 30000;
   const mine = levels.filter((q) => q.worldIndex === 8 && DIRECT_LEVELS[q.id] && !['ascent', 'boss_lair'].includes(q.objectiveType) && !q.secret); assert.deepEqual(mine.map((l) => l.id), Object.keys(OWN), 'every such level is asked by name');
   for (const l of mine) for (const d of ['normal', 'easy'] as const) {
     const s = generateStage(l, d), reach = validateStage(s).reachableIds, kinds = (more: object) => [...new Set(handLaid({ ...s, ...more } as typeof s, reach).map((q) => q.kind))].filter((k) => HAND_KINDS[8].includes(k));
@@ -486,8 +538,11 @@ test("World 8's night counts where he can come to it, and nothing else does: eac
     if (l.id === '8-1') { const w = s.sun!, but = (leaves: typeof w.row.leaves) => kinds({ sun: { ...w, row: { ...w.row, leaves } } }); assert.deepEqual(but([]), [], 'a shadow and no leaf'); assert.deepEqual(but(w.row.leaves.map((q) => ({ ...q, y: q.y - up }))), [], 'out of his reach'); }
     if (l.id === '8-2') { const w = s.dream!; assert.deepEqual(kinds({ dream: { ...w, blooms: [] } }), [], 'two worlds and no flower between them'); assert.deepEqual(kinds({ dream: { ...w, blooms: w.blooms.map((q) => ({ ...q, y: q.y - up })) } }), [], 'out of his reach'); }
     if (l.id === '8-4') { const but = (flowers: (q: HomeRow) => HomeRow['flowers']) => kinds({ homeFlowers: s.homeFlowers!.map((q) => ({ ...q, flowers: flowers(q) })) }); assert.deepEqual(but(() => []), [], 'a road and no flower'); assert.deepEqual(but((q) => q.flowers.map((f) => ({ ...f, floor: f.floor - up }))), [], 'out of his reach'); }
+    if (l.id === '8-5') { const w = s.moths!; assert.deepEqual(kinds({ moths: w.filter((q) => !mothRides([q]).length) }), [], 'she is there and carries him nowhere'); assert.deepEqual(kinds({ moths: w.map((q) => ({ ...q, y: q.y - up, meets: q.meets && { ...q.meets, roof: q.meets.roof - up, top: q.meets.top - up }, lift: undefined, quiet: undefined, lamps: undefined, fly: undefined })) }), [], 'out of his reach'); }
     if (l.id === '8-3') { const w = s.troop!; assert.deepEqual(kinds({ troop: { ...w, monkeys: [] } }), [], 'a night with no monkey in it'); assert.deepEqual(kinds({ troop: { ...w, monkeys: w.monkeys.map((q) => ({ ...q, y: q.y - up })) } }), [], 'out of his reach'); }
     if (l.id === '8-7') { const w = s.sleepwalk!; assert.deepEqual(kinds({ sleepwalk: { ...w, gaps: [] } }), [], 'walkers and no gap to bridge'); assert.deepEqual(kinds({ sleepwalk: { ...w, gaps: w.gaps.map((g) => ({ ...g, y: g.y - up })) } }), [], 'out of his reach'); }
+    if (l.id === '8-9') { const w = s.woodVoice!; assert.deepEqual(kinds({ woodVoice: { ...w, moths: [] } }), [], 'a wood and no moth in it'); assert.deepEqual(kinds({ woodVoice: { ...w, moths: w.moths.map((q) => ({ ...q, floor: q.floor - up })) } }), [], 'out of his reach'); }
     if (l.id === '8-8') { const change = (t: NightTreeLaid, row: (q: NightTreeLaid['row']) => NightTreeLaid['row']): NightTreeLaid => ({ ...t, row: row(t.row), ...(t.next ? { next: change(t.next, row) } : {}) }), w = s.nightTree!; assert.deepEqual(kinds({ nightTree: change(w, (q) => ({ ...q, beasts: [] })) }), [], 'a tree with nobody in it'); assert.deepEqual(kinds({ nightTree: change(w, (q) => ({ ...q, floor: q.floor - up })) }), [], 'out of his reach'); }
   }
 });
+

@@ -59,6 +59,9 @@ const W8_MAP: ReadonlyArray<import('./types.ts').MapWord> = [
   { word: 'Bedtime', icon: 'home' }, { word: 'Lullaby', icon: 'moon' }, { word: 'Quiet walk', icon: 'fern' },
 ];
 
+/** ... and World 9's, for the levels laid by hand so far, by stage */
+const W9_MAP: Readonly<Record<number, import('./types.ts').MapWord>> = { 1: { word: 'Pepper Air', icon: 'shake' }, 2: { word: 'Hole by hole', icon: 'ascent' }, 3: { word: 'Over or under', icon: 'leaf' }, 4: { word: 'Lamplight', icon: 'sparkle' }, 5: { word: 'Red and black', icon: 'paw' }, 6: { word: 'Muddy coat', icon: 'shield' }, 7: { word: 'Bent trees', icon: 'glide' }, 8: { word: 'Loose thread', icon: 'liana' }, 9: { word: 'Full hands', icon: 'key' } };
+
 /** stages 1-9 of each world (the tenth is the guardian's lair) */
 export const STAGE_PLAN: Record<number, StageSpec[]> = {
   // ACT I · THE TRAIL
@@ -211,25 +214,35 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     { ...S('vine_runner', 'Long Swings', 'Let the night monkeys throw you across.'), end: 'let the monkeys throw\u00a0you', untimed: true },
     // (8-4 is a direct level (direct/level84.ts), out and home again; its words and its star the lead's, 12-25)
     { ...S('sprint', 'Lights Out', "A jar of lights, and it's past their bedtime."), travel: 'stay', end: 'take the lights home\u00a0to\u00a0bed', untimed: true },
-    S('vine_runner', 'Next Branch', 'Next branch, then the one after.'),
+    // (direct/level85.ts: one offended moth all through; its third star is the four petals only she brings him to, OneMothPiece.star)
+    { ...S('vine_runner', 'Next Branch', "Grab on to the moth. She won't like it."), end: 'cross by moth', untimed: true },
     { ...S('stealth', 'Glide by Moonlight', "Don't wake anybody."), end: "don't wake anybody", untimed: true }, // (its third star: nobody woken, SwoopPiece.star)
     // (direct/level87.ts: it ends by itself, when Dot is in bed with the seven)
     { ...S('stealth', 'The Tallest Tree', 'Get the little sleepwalkers home to bed.'), travel: 'stay', end: 'get them to\u00a0bed', untimed: true, noTrail: true, asides: false },
     // (8-8 is a direct level, direct/level88.ts: three trees put to bed, and it ends by itself when he sleeps; its third star is for the petals that hop out of the beds)
     { ...S('stealth', 'Light Sleepers', 'The whole tree is up. Put them all to bed.'), untimed: true, travel: 'stay', end: 'put the whole tree to\u00a0bed' },
-    S('gauntlet', "Monarch's Wood", "Fight through the Monarch's wood and reach the shrine."),
+    // (8-9 is a direct level, direct/level89.ts: the shrine opens when all three are home; its third star is for Dot's sleep, WoodVoicePiece.star)
+    { ...S('stealth', "Monarch's Wood", "Through the Monarch's wood. Don't wake Dot."), end: "don't wake\u00a0Dot", untimed: true, travel: 'right', asides: false },
   ] as StageSpec[]).map((q, i): StageSpec => ({ ...q, ...(q.end ? { map: W8_MAP[i] } : {}) })),
-  9: [
-    S('sprint', 'Pepper Air', 'Run through the hot, peppery air of the volcanic jungle.'),
-    S('ascent', 'Rising Heat', 'Climb the warm ledges up the volcano.'),
-    S('vine_runner', 'Ember Canopy', 'Swing over the glowing rock.'),
-    S('stealth', "The Drake's Doorstep", 'First he says, "Visitor." Then he says, "Intruder." Stay out of sight.'),
-    S('sprint', 'Vent Riding', 'Open your leaf over the vents and ride the hot air.'),
-    S('purge', 'Ash Fields', 'Clear the hunters off the ash fields.'),
-    S('ascent', 'Lava Steps', 'Climb the cooled lava steps.'),
-    S('relic_hunt', "Pell's Thread", 'The lieutenant keeps dropping bits of his thread. Find {n} of them.', 4),
-    S('gauntlet', "The Drake's Hoard", "Fight through the Drake's hoard and reach the shrine."),
-  ],
+  9: ([
+    // (a direct level, direct/level91.ts; its words the lead's, 12-28. No clock: one of its lessons is to wait)
+    { ...S('sprint', 'Pepper Air', 'The ground burns. Bounce from shade to shade.'), end: 'bounce to the\u00a0pool', untimed: true, travel: 'right', asides: false },
+    // (9-2 is a direct level (direct/level92.ts): a climb of its own rules, no rolled ascent; the shrine alone opens its exit. Its words the lead's, 12-28, WORDS_92)
+    { ...S('sprint', 'Rising Heat', 'Break the pale floor, climb through. The heat follows up every\u00a0hole.'), travel: 'up', end: 'up, hole by\u00a0hole' },
+    // (9-3 is a direct level (direct/level93.ts): a tap flips him over a branch or under it; two rides on somebody. Its words the lead's, 12-28)
+    { ...S('sprint', 'Ember Canopy', 'The branches glow from inside. Tap over the fire, or under it.'), end: 'over the fire, or under\u00a0it', untimed: true },
+    // (9-4 is a direct level (direct/level94.ts): he makes them throw the fire that lights his way; its third star: a flower out of each of the seven lanterns, LampRoadPiece.star. Its words the lead's, 12-27)
+    { ...S('sprint', "The Drake's Doorstep", 'Low one, hop. High one, duck.'), end: 'light your own way to the\u00a0door', untimed: true },
+    // (9-5 and 9-7 changed places: the lead, 12-23. 9-5 is a direct level (direct/level95.ts): he turns a tower black, step by step, and it ends by itself beside who came after him)
+    { ...S('sprint', 'Lava Steps', 'Red turns black, black turns red. Climb the tower over the lava.'), travel: 'up', end: 'turn the tower\u00a0black', untimed: true, asides: false },
+    // (9-6 is a direct level (direct/level96.ts): whoever has his mud sleeps, and is a step. Its words the writers', 12-29)
+    { ...S('sprint', 'Ash Fields', 'The ground is hot, and so are they. Bring everybody some mud.'), travel: 'right', end: 'cool everybody\u00a0down', untimed: true },
+    // (9-7 is a direct level (direct/level97.ts): trees throw him up a mountain that is asleep, and it ends by itself in the mountain's last mouth. No clock: its lesson is to wait. Its words the lead's, 12-29)
+    { ...S('sprint', 'Vent Riding', 'Bend the tree. Wait for the mountain to breathe. Let go.'), end: 'fly up, tree by\u00a0tree', untimed: true, travel: 'right', asides: false },
+    { ...S('sprint', "Pell's Thread", 'One loose thread goes into the old tower. Follow it up.'), travel: 'up', end: 'follow the thread\u00a0up' },
+    // (9-9 is a direct level (direct/level99.ts): a thing in each hand, and he knocks; no fight, nothing is counted. Its words the lead's, 12-29)
+    { ...S('sprint', "The Drake's Hoard", 'Two hands, three things, and a door that wants all three.'), end: 'find the last\u00a0door', untimed: true },
+  ] as StageSpec[]).map((q, i): StageSpec => ({ ...q, ...(W9_MAP[i + 1] ? { map: W9_MAP[i + 1] } : {}) })),
   10: [
     S('sprint', 'The Door Made for Him', 'Go through the door in the netting. It is exactly your width.'),
     S('ascent', 'The Thousand Steps', 'Climb the thousand steps toward the fortress.'),
@@ -335,7 +348,7 @@ function GOAL_WORDS(world: number, type: string): { verb: string; one: string; m
     return { verb: 'Collect', one, many };
   }
   if (type === 'relic_hunt') {
-    const w = ({ 1: ['mark', 'marks'], 3: ['keepsake', 'keepsakes'], 5: ['message', 'messages'], 9: ['thread', 'threads'] } as Record<number, string[]>)[world] ?? ['relic', 'relics'];
+    const w = ({ 1: ['mark', 'marks'], 3: ['keepsake', 'keepsakes'], 5: ['message', 'messages'] } as Record<number, string[]>)[world] ?? ['relic', 'relics'];
     return { verb: 'Find', one: w[0], many: w[1] };
   }
   // (World 2's purge, 2-5: nobody is hurt in World 2, the snappers are only chased off (the story keeper's conflict 1, KEEPER-25))
@@ -350,7 +363,7 @@ function GOAL_WORDS(world: number, type: string): { verb: string; one: string; m
 /** the word the HUD counts in: what this world's harvest gathers and its searches find */
 export function countWord(world: number, type: string): string {
   if (type === 'harvest') return world === 1 ? 'petals' : world === 8 ? 'night blooms' : 'flowers';
-  if (type === 'relic_hunt') return ({ 1: 'marks', 3: 'keepsakes', 5: 'messages', 9: 'threads' } as Record<number, string>)[world] ?? 'relics';
+  if (type === 'relic_hunt') return ({ 1: 'marks', 3: 'keepsakes', 5: 'messages' } as Record<number, string>)[world] ?? 'relics';
   // (World 2's gauntlet, 2-9, counts its snappers: the story keeper's countWord, lines-2-9.md)
   if ((type === 'purge' || type === 'gauntlet') && PURGE_WORDS[world]) return PURGE_WORDS[world][1];
   if (type === 'purge' || type === 'gauntlet') return 'predators';

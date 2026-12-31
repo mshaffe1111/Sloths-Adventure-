@@ -19,6 +19,8 @@ import { W8_SECTIONS, W8_THEME } from './w8Sections.ts';
 import { W8_BRANCH_SECTIONS } from './w8Branch.ts';
 import { W8_SWING_SECTIONS } from './w8Swing.ts';
 import { W8R_NEW_LINES } from './w8Rooms.ts';
+import { rollAgain } from '../../rolledSample.ts';
+rollAgain(); // (World 8 is laid by hand since 12-26: its old rolls are asked)
 
 const LEVELS = generateAllLevels();
 const cfgOf = (id: string) => ({ ...LEVELS.find((c) => c.id === id)!, unlocked: true });
@@ -115,8 +117,8 @@ test('each stage: the themes its sections use are opened by its gates, it holds 
 });
 
 test('Easy is the same stage as Normal under kinder rules: the same sections, never more animals', () => {
-  // (three the generator still makes: 8-6 and 8-8 are laid by hand since 12-25, direct/world8.ts)
-  for (const id of ['8-1', '8-5', '8-9']) {
+  // (the ones whose brief the kit still fits: 8-6 and 8-8 are laid by hand since 12-25, 8-9 since 12-26, direct/world8.ts)
+  for (const id of ['8-1', '8-5']) {
     for (let seed = 1; seed <= 4; seed++) {
       const n = w8Finish(buildGen2Stage({ config: cfgOf(id), kit: w8GameKit(Number(id.split('-')[1]), 'normal'), seed, difficulty: 'normal' }));
       const e = w8Finish(buildGen2Stage({ config: cfgOf(id), kit: w8GameKit(Number(id.split('-')[1]), 'easy'), seed, difficulty: 'easy' }));

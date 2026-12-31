@@ -1,6 +1,8 @@
+import { GlassWatch } from './stick.ts'; // (ENG-W6LEAF)
 import { KEY_THUMB, type FourWay, type FourWayDir, type ThumbReader } from './thumbs.ts';
 import { vibrate } from './haptics.ts';
 import type { InputState } from './types.ts';
+import type { BranchSide, BranchWay } from './branchThumb.ts'; // [ENG-W9FIRE]
 import { isEasy } from './difficulty.ts';
 import { FORGIVE } from './physics.ts';
 import { parseTouchVector } from './rules.ts';
@@ -21,6 +23,8 @@ export const MIN_TOUCH_JUMP_HOLD_MS = 220;
  */
 export const pressKeep = (easy: boolean): number => (easy ? FORGIVE.easy.buffer : FORGIVE.normal.buffer) + 1 / 30;
 
+/** a flick: so far (px) in the last so many ms before the finger lifts */
+const FLICK = { far: 28, within: 170 } as const;
 const TOUCH_EVENTS = ['touchstart', 'touchmove', 'touchend', 'touchcancel'] as const;
 
 const FOUR_WAYS: readonly FourWayDir[] = ['left', 'right', 'up', 'down'];
@@ -64,10 +68,52 @@ export class InputEngine {
   public onNet = false;
   /** the engine says he holds a wall of a hall he dug (dugHall.ts): there, and on no tree or vine, a short plain push sideways counts */
   public onDug = false;
+  /** he climbs one of several vines side by side (vineField.ts; touchGestures.ts onField) */
+  public onField = false;
   /** the engine says he stands inside a bush (or fern) a watcher's stretch hides him in: there a slide down hides him even mid-run */
   public inCover = false;
+  /** [ENG-W9FIRE] the engine says, every step: he is on a branch a tap flips him on (clawRoot.ts `tap`), on this side or going to it; null: on none. A thumb's word turns it at once, so the next one reads it true */
+  public branchSide: BranchSide | null = null;
+  /** ... and what a thumb has asked there since the engine last looked: over it, or under it; or never mind, he stays on the side he is on */
+  private branchAsk: BranchSide | 'stay' | 'drop' | null = null;
+  /** the engine says, every step: something comes at him on the side he is on */
+  public branchHot = false;
+  /** ... or glows, or comes, and will be at him in a while: a press now is about that one */
+  public branchComes = false;
+  /** where a pull ducks him: a high one is on its way to him */
+  public duckComes = false;
+  /** the recogniser: a finger lies on the glass whose tap or swipe may yet come */
+  public pressing: (() => boolean) | null = null;
+  /** [ENG-W9FIRE] the engine says, every step: he is where a pull down is as quick as a flick up (pullThumb.ts) */
+  public pulls = false;
+  private pullAsk: false | 'pull' | 'home' = false;
+  /** the recogniser: a finger lies where it pulled him down to */
+  public pullHeld: (() => boolean) | null = null;
+  /** ... one is on its way down that may yet be a pull */
+  public pullBegins: (() => boolean) | null = null;
+  public triggerPull(home = false) { if (!this.pulls) return; this.fresh(); this.pullAsk = home ? 'home' : 'pull'; }
+  /** `home`: it may only be a thumb that comes back from its own flick up */
+  public takePull(): false | 'pull' | 'home' { const q = this.pullAsk; this.pullAsk = false; return q; }
+  public triggerBranch(way: BranchWay) {
+    if (!this.branchSide) return;
+    this.fresh();
+    const other: BranchSide = this.branchSide === 'top' ? 'under' : 'top', want: BranchSide = way === 'over' ? 'top' : way === 'under' ? 'under' : other;
+    if (way === 'drop') { this.branchAsk = 'drop'; return; }
+    this.branchAsk = way === 'back' ? 'stay' : want;
+    this.branchSide = want;
+  }
+  /** the engine takes it, once */
+  public takeBranch(): BranchSide | 'stay' | 'drop' | null { const q = this.branchAsk; this.branchAsk = null; return q; }
+  /** ... has a thumb asked him to turn, and the engine has not looked yet? (what steps before he does, a fire, counts it as begun) */
+  public branchTurns(): boolean { return this.branchAsk !== null && this.branchAsk !== 'stay' && this.branchAsk !== 'drop'; }
+  /** a press is on its way: a finger that may yet be one, or one the engine has not taken */
+  public branchPress(): boolean { return this.branchAsk !== null || !!this.pressing?.(); }
+  /** (ENG-W6MUD) a tap is worth something to him here (StagePiece.tapSlides; touchGestures.ts slidTap) */
+  public tapSlides = false;
   /** the engine says, every frame: a mega punch can start (it is not cooling down), so a held thumb only announces one that will happen */
   public megaReady = true;
+  /** (ENG-W6LEAF) the glass watched, nothing taken from it: a thumb on it, a thumb pulled down (stick.ts) */
+  public readonly glass = new GlassWatch();
   /** who owns the thumbs (thumbs.ts), or null: the touch layer gives every finger to it and says nothing itself */
   public thumbs: ThumbReader | null = null;
   /** a mode takes both thumbs, or gives them back (null). Whatever was held goes with it; the same owner again changes nothing */
@@ -183,9 +229,21 @@ export class InputEngine {
 
   /** how many fingers are on the glass (the browser's own count, from every touch event) */
   public touchesDown = 0;
+  /** the flicks so far, read from the fingers themselves: a quick stroke that ends in the lift, whichever thumb it is and whatever the other one does. `way`: the side it went to, 0 straight up or down; `down` (PieceHost.flick, pull; ENG-W6BASKET) */
+  public flicks: { n: number; way: -1 | 0 | 1; down?: boolean } = { n: 0, way: 0 };
+  /** (only where something of the stage asks for them: StagePiece.wantsFlicks) */
+  public readFlicks = false;
+  private trails = new Map<number, Array<{ t: number; x: number; y: number }>>();
   private countTouches = (e: TouchEvent) => {
     this.touchesDown = e.touches?.length ?? 0;
     this.resting.see(Array.from(e.touches ?? []), performance.now(), window.innerWidth);
+    if (!this.readFlicks) { if (this.trails.size) this.trails.clear(); return; }
+    const t = e.timeStamp; for (const f of Array.from(e.changedTouches ?? [])) {
+      if (e.type === 'touchcancel') { this.trails.delete(f.identifier); continue; }
+      const was = e.type === 'touchstart' ? [] : (this.trails.get(f.identifier) ?? []), trail = [...was.filter((q) => t - q.t < FLICK.within), { t, x: f.clientX, y: f.clientY }];
+      if (e.type !== 'touchend') { this.trails.set(f.identifier, trail); continue; }
+      this.trails.delete(f.identifier); const dx = f.clientX - trail[0].x, dy = f.clientY - trail[0].y; if (Math.hypot(dx, dy) >= FLICK.far) this.flicks = { n: this.flicks.n + 1, way: Math.abs(dx) > Math.abs(dy) * 0.36 ? (dx < 0 ? -1 : 1) : 0, down: dy > Math.abs(dx) };
+    }
   };
   private readonly resting = new RestingFingers();
   /** how many of them count: not the one that only holds the phone, or was forgotten there (restingFinger.ts; DIRECT-65) */
@@ -342,6 +400,7 @@ export class InputEngine {
     this.state.touchHold = false;
     this.onSwing = false;
     this.inCover = false;
+    this.tapSlides = false;
     this.state.left = false;
     this.state.right = false;
     this.state.up = false;
@@ -353,6 +412,9 @@ export class InputEngine {
     this.state.punchPressed = false;
     this.state.punchCancel = false;
     this.state.punchHold = 0;
+    this.branchSide = null;
+    this.branchAsk = null;
+    this.pulls = this.pullAsk = false;
     this.state.kickPressed = false;
     this.state.kickDir = 0;
     this.state.megaPunchPressed = false;

@@ -19,9 +19,12 @@ export class LiftAgain {
   /** where he stands while it is said */
   private at: { x: number; y: number } | null = null;
   get on(): boolean { return this.at !== null; }
-  /** once a step, `old`: his push is an old one and does nothing. 'says': now it is said; 'over': he has moved */
+  /**
+   * once a step, `old`: his push is an old one and does nothing. 'says': now it is said; 'over': he has moved. (Thrown up where he stands, his push as old as ever, he has not: at 9-4's first flag a coal
+   * that only bumps him took her words down and had them said again every 1.4 s; REL-52, 12-28)
+   */
   step(dt: number, old: boolean, p: { x: number; y: number }): 'says' | 'over' | null {
-    if (this.at) return Math.hypot(p.x - this.at.x, p.y - this.at.y) > LIFT.moved ? (this.clear(), 'over') : null;
+    if (this.at) return Math.abs(p.x - this.at.x) > LIFT.moved || (!old && Math.abs(p.y - this.at.y) > LIFT.moved) ? (this.clear(), 'over') : null;
     if (!old) { if (this.held > 0) this.knows = true; this.held = 0; return null; }
     this.held += dt;
     if (this.knows || this.held < LIFT.after) return null;

@@ -2,6 +2,7 @@
  * swoopTops — THE TREETOPS IN PAINT (8-6; ENG-SWIM's hook, ART-W6's crowns): whole crowns of our own painted trees by moonlight (reference/art/w8-treetops/crowns.py on t-art-w6), stacked down any hill as a wood
  * stands on a slope, each lower one pale before the dark foot of the one over it. Laid once by its line and baked into the wave's picture (swoopArt.ts bake), never drawn crown by crown while he flies.
  */
+import { devicePx } from './frameCopy.ts';
 import AT from '../assets/w8/crowns.json' with { type: 'json' };
 import { trackAtlas } from './atlasLoader.ts';
 import type { Treetops, Wood } from './swoop.ts';
@@ -128,7 +129,7 @@ export function layRim(g: CanvasRenderingContext2D, x0: number, x1: number, y: (
 }
 /** one crown by itself, the middle of its top at (x, y) */
 export function layCrown(g: CanvasRenderingContext2D, kind: string, x: number, y: number, k: number, night: number, flip = false): void {
-  const [, , w, h] = box(kind), W = (w / HI) * k; g.save(); g.translate(x, y); if (flip) g.scale(-1, 1); g.imageSmoothingQuality = 'high'; /* (small, out of a big picture: through the plain filter its edge stood jagged, ENG-LIGHT) */ g.drawImage(cut(kind, night), -W / 2, 0, W, (h / HI) * k); g.restore();
+  const [, , w, h] = box(kind), W = (w / HI) * k; g.save(); g.translate(x, y); if (flip) g.scale(-1, 1); if (W * devicePx(g) < w / 2) g.imageSmoothingQuality = 'high'; /* (small, out of a big picture: through the plain filter its edge stood jagged. Nearer its own size nobody sees it, and a canopy of them through the finest is 4 ms a frame: ENG-LIGHT) */ g.drawImage(cut(kind, night), -W / 2, 0, W, (h / HI) * k); g.restore();
 }
 
 interface Hill { x: number; y: number; flat: readonly [number, number] }

@@ -53,6 +53,8 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
         punchCancel: () => { recorder.intent('punchCancel'); inputEngine.triggerTouchPunchCancel(); marks.current.takeBack('punch'); },
         kick: (dir) => { recorder.intent('kick', dir ?? 0); inputEngine.triggerTouchKick(dir ?? 0); },
         mega: () => { recorder.intent('mega'); inputEngine.triggerTouchMega(); },
+        branch: (way) => { recorder.intent('branch', way); inputEngine.triggerBranch(way); }, // [ENG-W9FIRE]
+        pull: (home) => { recorder.intent('pull'); inputEngine.triggerPull(home); }, // [ENG-W9FIRE]
         climb: (d) => { recorder.intent('climb', d); inputEngine.triggerTouchClimb(d); },
         feedback: (kind, x, y) => {
           if (x !== undefined && y !== undefined) marks.current.add(kind, x, y, performance.now());
@@ -62,7 +64,7 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
       },
       () => window.innerWidth,
       // jump help (game/jumpHelp.ts): the recogniser asks whether it is on, and whether he is in the air with a second jump to spare
-      { steerHand, assist: () => jumpHelp() !== 'off', air: () => inputEngine.airJumpReady, megaReady: () => inputEngine.megaReady, refined: refinedControls, kickNear: () => inputEngine.kickNear, thumbs: () => inputEngine.thumbs, onVine: () => inputEngine.onVine, onSwing: () => inputEngine.onSwing, onRope: () => inputEngine.onRope, onNet: () => inputEngine.onNet, onDug: () => inputEngine.onDug, inCover: () => inputEngine.inCover },
+      { branch: () => inputEngine.branchSide /* [ENG-W9FIRE] */, pulls: () => inputEngine.pulls /* [ENG-W9FIRE] */, calm: () => !inputEngine.branchHot, comes: () => inputEngine.branchComes, ducks: () => inputEngine.duckComes, steerHand, assist: () => jumpHelp() !== 'off', air: () => inputEngine.airJumpReady, megaReady: () => inputEngine.megaReady, refined: refinedControls, kickNear: () => inputEngine.kickNear, thumbs: () => inputEngine.thumbs, onVine: () => inputEngine.onVine, onSwing: () => inputEngine.onSwing, onRope: () => inputEngine.onRope, onNet: () => inputEngine.onNet, onDug: () => inputEngine.onDug, onField: () => inputEngine.onField, inCover: () => inputEngine.inCover, tapSlides: () => inputEngine.tapSlides },
     );
   }
   const G = gestures.current;
@@ -115,11 +117,13 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
     inputEngine.onBareTop = (bare) => G.bareTop(bare);
     // (which finger steers and where: a put-back's old thumb is told from a new push, freshThumb.ts)
     inputEngine.steerFinger = () => G.steerFinger();
+    inputEngine.pressing = () => G.presses(performance.now()); inputEngine.pullHeld = () => G.pullHeld(); inputEngine.pullBegins = () => G.pullBegins(performance.now()); // [ENG-W9FIRE]
     return () => {
       inputEngine.onFocusLost = null;
       inputEngine.onCleared = null;
       inputEngine.onBareTop = null;
       inputEngine.steerFinger = null;
+      inputEngine.pressing = inputEngine.pullHeld = inputEngine.pullBegins = null;
     };
   }, [G, inputEngine]);
 
@@ -147,11 +151,13 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
   const fingerDown = (id: number, x: number, y: number, now: number, r = 0) => {
     recorder.touch('d', id, x, y, now, r);
     G.down(id, x, y, now);
+    inputEngine.glass.down(id, x, y, now); // (ENG-W6LEAF: stick.ts)
     trace.current.down(id, x, y);
     still.current.set(id, { x, y, t: now });
   };
   const fingerMove = (id: number, x: number, y: number, now: number) => {
     recorder.touch('m', id, x, y, now);
+    inputEngine.glass.move(id, x, y, now); // (ENG-W6LEAF)
     const sf = still.current.get(id);
     if (sf && Math.hypot(x - sf.x, y - sf.y) > STILL_PX) still.current.delete(id);
     if (inputEngine.carveSpot) {
@@ -168,12 +174,14 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
   };
   const fingerCancel = (id: number, now: number) => {
     recorder.touch('c', id, 0, 0, now);
+    inputEngine.glass.up(id); // (ENG-W6LEAF)
     G.cancelFinger(id, now);
     trace.current.up(id);
     still.current.delete(id);
   };
   const fingerUp = (id: number, x: number, y: number, now: number) => {
     recorder.touch('u', id, x, y, now);
+    inputEngine.glass.up(id); // (ENG-W6LEAF)
     if (!trace.current.circling(id)) G.up(id, x, y, now);
     // (a short tap that stayed put, at the trunk: a try at the carving that carved nothing)
     const sf = still.current.get(id);
@@ -200,6 +208,7 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
     const now = stamp(e);
     // (a finger whose lift was never reported is let go: it must not hold the steering, CT-16)
     G.keepOnly(Array.from(e.touches, (t) => t.identifier), now);
+    inputEngine.glass.keepOnly(Array.from(e.touches, (t) => t.identifier)); // (ENG-W6LEAF)
     cardTrail.keepOnly(Array.from(e.touches, (t) => t.identifier));
     for (let i = 0; i < e.changedTouches.length; i++) {
       const t = e.changedTouches[i];

@@ -19,6 +19,8 @@ import { GEN2_STAGES } from './game.ts';
 import { GEN2_SEEDS } from './seeds.ts';
 import { W8_GAME_STAGES } from './worlds/w8Game.ts';
 import { checkW8Roll, type Played } from './w8Harness.ts';
+import { rollAgain } from '../rolledSample.ts';
+rollAgain(); // (World 8 is laid by hand since 12-26: its old rolls are asked)
 
 const levels = generateAllLevels();
 const lv = (id: string): LevelConfig => ({ ...levels.find((l) => l.id === id)!, unlocked: true });

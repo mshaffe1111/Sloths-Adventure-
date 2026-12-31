@@ -105,7 +105,7 @@ export function withRun(prev: PlayRecord | null, s: StageStats, extra: { finds: 
     };
     if (kt) r.first.kt = kt;
     if (s.difficulty === 'easy') r.first.e = 1;
-    const free = num((s.falls ?? 0) - s.heartsLost, 999); if (free) r.first.ff = free;
+    const free = num((s.falls ?? 0) - s.heartsLost - s.livesLost, 999); if (free) r.first.ff = free;
   }
   return r;
 }

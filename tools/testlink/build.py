@@ -187,12 +187,16 @@ def build_toy(toy: str, here: Path = HERE, first: str = '') -> int:
     bad = room_problems(dist)
     for b in bad:
         print(f'toy {toy}: FAIL: {b}')
+    # (the built page itself, opened and walked through both ways up: no picture it asks for may be missing without a word, toyblank.mjs)
+    if subprocess.run(['node', 'tools/testlink/toyblank.mjs', str(dist), toy], cwd=REPO).returncode:
+        bad = [*bad, 'pictures']
     size = sum(p.stat().st_size for p in dist.rglob('*') if p.is_file()) / 1e6
     # (a picture the toy draws and the list leaves out is one empty pixel, and nothing says so: 8-6's leaf, 12-24. The page is opened and looked at)
-    if subprocess.run(['node', 'tools/testlink/blanks.mjs', str(dist)], cwd=REPO).returncode:
-        print(f'toy {toy}: FAIL: it draws pictures that are not in it (above)')
-        return 1
+    if subprocess.run(['node', 'tools/testlink/blanks.mjs', str(dist), toy], cwd=REPO).returncode:
+        bad = [*bad, 'pictures drawn']
     print(f'toy {toy}: {count_files(dist)} files, {size:.0f} MB, largest {largest_mb(dist):.1f} MB -> {dist}/index.html (built only: not put anywhere)')
+    # (the last word is the verdict: a FAIL further up was read past twice, 12-27 and 12-28)
+    print(f'toy {toy}: RED, not to be handed on: see each FAIL above' if bad else f'toy {toy}: GREEN')
     return 1 if bad else 0
 
 

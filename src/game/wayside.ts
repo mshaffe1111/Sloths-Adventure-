@@ -98,7 +98,7 @@ interface WorldWay {
   each?: true;
 }
 
-const dot = (at: WayAt, text: string): StageWay => ({ at, who: 'Dot', text });
+const dot = (at: WayAt | WayBox, text: string): StageWay => ({ at, who: 'Dot', text });
 const pokey = (at: WayAt, text: string): StageWay => ({ at, who: 'Pokey', text });
 const petal = (at: WayAt | WayBox, text: string): StageWay => ({ at, who: 'Petal', text });
 const flicker = (at: WayAt, text: string): StageWay => ({ at, who: 'Flicker', text });
@@ -287,8 +287,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
       6: dot('start', 'Shh. They\'re all asleep. I won\'t say another word till the ground.'),
       // (7: none. 8-7 is hand-made, direct/level87.ts: there he goes down as it begins, Dot is awake beside him, and she says there what helps)
       // (8: none. 8-8 is hand-made, direct/level88.ts, and says its own lines itself, where they belong)
-      // (the story's plant; it stood on 8-8 till that level was laid by hand, and goes on to 8-5 with its new level: the lead, 12-26)
-      9: dot('near', 'Those hunters left a net behind, tied shut with a bow. A bow, Pokey. With loops.'),
+      // (the story's plant, the hunters' net tied shut with a bow, is said on 8-5, where it hangs: pieces/mothQuietPiece.ts NET_SAYS; the lead, 12-26)
     },
     hurt: [
       hDot('Ow. Oh, that was you. I\'m so used to it being me.', 1, 5),
@@ -297,17 +296,19 @@ export const WAYSIDE: Record<number, WorldWay> = {
     ],
   },
   // heat, a staircase of a volcano, and a lieutenant who keeps dropping his thread
-  // 2 Rising Heat · 3 Ember Canopy · 4 The Drake's Doorstep · 5 Vent Riding · 6 Ash Fields · 7 Lava Steps · 8 Pell's Thread · 9 The Drake's Hoard
+  // 2 Rising Heat · 3 Ember Canopy · 4 The Drake's Doorstep · 5 Lava Steps · 6 Ash Fields · 7 Vent Riding · 8 Pell's Thread · 9 The Drake's Hoard
   9: {
     stages: {
-      2: dot('start', 'It\'s hot. I\'m a small bird in a large oven. Somebody should write that down.'),
-      3: pokey('half', 'It\'s so hot Dot has stopped glowing and started sweating. I didn\'t know birds could do that.'),
-      4: dot('start', 'When he says "Visitor," don\'t answer. When he says "Intruder," really don\'t answer.'),
-      // (she mothers him, and catches herself: the confession at the foot of the mountain explains it)
-      5: dot('start', 'Leaf up, I didn\'t raise you to wobble. I didn\'t raise you.'),
-      6: dot('half', 'I\'m not touching the pouch. Look. Hands off. Wings off. I\'m a bird.'),
-      7: pokey('half', 'It\'s boiling out, and I\'d still wear Meeca\'s scarf. All of it. Right now.'),
-      8: dot('half', 'More thread. Either the lieutenant is very careless, or he wants us to find him.'),
+      // (on the balcony of the climb's rest, both settings, out of the heat: directLevel92.test.ts holds the balcony there)
+      2: { at: { x0: 300, x1: 656, y0: 4415, y1: 4505 }, who: 'Dot', text: 'I\'m a small bird. That was a large oven. Write that down.' },
+      // (9-3 is hand-made, direct/level93.ts: said on the ground after his first ride on her)
+      3: dot({ x0: 7446, x1: 7772, y0: 760, y1: 760 }, 'That branch blinked. I\'m a bird. I know branches.'),
+      // (4: none. 9-4 is hand-made, direct/level94.ts: nobody there says "Visitor" now, and Dot speaks only to who is lost, WORDS_94)
+      // (5: none. 9-5 is hand-made, direct/level95.ts, and says its own lines itself)
+      // (on the last floor but one, before anybody is near: half way it hid the cat on his shelf, DIRECT-53, 12-30; mudCoat.test.ts holds the place there)
+      6: dot({ x0: 14070, x1: 14280, y0: 818, y1: 818 }, 'I\'m not touching the pouch. Look. Hands off. Wings off. I\'m a bird.'),
+      // (7: none. 9-7 is hand-made, direct/level97.ts, and says its own lines itself: Dot's "Sit straight" too)
+      // (8, Pell's Thread: nobody says a word in it, direct/level98.ts)
       9: talk(
         dot('start', 'Plan for the Drake: you say something dry, I panic, he gets confused. It\'s worked eight times.'),
         ['Flicker', 'What do I do?'],

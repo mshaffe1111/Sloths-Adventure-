@@ -10,6 +10,10 @@
 import { mudDug } from './softMud.ts'; // (ENG-W6MUD)
 import { dugView, dugWalls } from './dugView.ts';
 import { faceView } from './faceView.ts';
+import { stickView } from './stickInsect.ts'; // (ENG-W9FIRE)
+import { floorOf, mothRides } from './mothReach.ts'; // (ENG-W5F)
+import { bentTreeView } from './bentTreeView.ts'; // (ENG-STEPFOOT)
+import { riseRides } from './riseReach.ts'; // (ENG-W5G)
 import { swoopView } from './swoopView.ts'; // (ENG-SWIM)
 import { troopView } from './troopView.ts'; // (ENG-W5E)
 import { tideCheck } from './tideCheck.ts';
@@ -94,7 +98,13 @@ import SLOT_KNOWN_JSON from './walkUnderSlot.known.json' with { type: 'json' };
 import { SLOT, STEP_WALK, THIN_STEP, walkUnder } from './walkBand.ts';
 import { asIfThere } from './comesAndGoes.ts'; // (ENG-W5H)
 import { hallView } from './hallView.ts';
+import { behindView } from './behindView.ts'; // (ENG-W5D)
+import { hoardView } from './hoardView.ts'; // (ENG-W6MUD)
+import { flipsView } from './flipsView.ts'; // (ENG-W5H)
 import { climbView, throwReach } from './climbView.ts'; // (ENG-W6LEAF)
+import { WOOD } from './woodVoice.ts';
+import { coatView } from './coatView.ts'; // (ENG-W9HEAT)
+import { stickLinks, stickTakes } from './stickReach.ts'; // (ENG-W6LEAF)
 import { sleeperView, sleeperWalls } from './sleeperView.ts'; // (ENG-W6HERD)
 import { wallOpeners, type Opener } from './wallOpeners.ts'; // (ENG-W6HERD)
 
@@ -832,11 +842,17 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
   if (stage.dream) return dreamCheck(stage, opts, validateStage, (a, b) => jumpOK(a, b).ok, (st) => walkUnderSlotsAll(st).filter((q) => !SLOT_KNOWN.has(q.id)));
   // (steps and pads that come and go are a way on, and only those: comesAndGoes.ts, ENG-W5H)
   stage = asIfThere(stage);
+  stage = coatView(stage); // (ENG-W9HEAT: who sleeps in his coat is a step, where he will lie: coatView.ts)
   stage = climbView(stage); // (ENG-W6LEAF: the stones that climb with him, and the noses that sneeze: climbView.ts)
+  stage = behindView(stage); // (ENG-W5D: the seesaws that throw him and the buds that open, behindView.ts)
+  stage = hoardView(stage); // (ENG-W6MUD: the doors his things open and the ropes he lets down, hoardView.ts)
+  stage = flipsView(stage); // (ENG-W5H: the walls that carry him from road to road, flipsView.ts)
   stage = sleeperView(stage); // (ENG-W6HERD: the rooms of the stones that sleep, played through as they are laid: sleeperView.ts)
   if (stage.rollers?.length) { const whole = sleeperWalls(stage); if (whole.length) opts = { ...opts, whole: [...(opts.whole ?? []), ...whole] }; }
   stage = swimView(neighbourView(driftView(stage))); // (ENG-SWIM: clear water is a floor to him, openWater.ts; ENG-W6HERD: and the backs that carry him, neighbours.ts; ENG-W6BASKET: and the raft that drifts)
   stage = swoopView(stage); // (ENG-SWIM: a flight, flown: swoopView.ts)
+  stage = bentTreeView(stage as never) as never; // (ENG-STEPFOOT: trees that throw him, thrown: bentTreeView.ts)
+  stage = stickView(stage); // (ENG-W9FIRE: a branch that is somebody and walks, with him on it: stickInsect.ts)
   stage = troopView(stage); // (ENG-W5E: thrown from hands to hands: troopView.ts)
   stage = chairView(stage as never) as never; // (ENG-W6LIGHTS: the chairs of a wall, out, chairWall.ts)
   stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
@@ -897,6 +913,8 @@ export interface WalkUnderSlot { id: string; text: string; /** the floor he walk
 /** every walk-under slot on a stage, known ones included (walkUnderSlot.known.json lists the live ones found the day the rule landed) */
 export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
   // (a hand-made level: every step up onto a thin floor he cannot walk, this rule's among them; THIN_STEP.fromWorld: its scope)
+  // (a level of rounds has no road for a fall to cost: dreamCheck.ts asks what each fall costs, off every floor's end, roundFalls.ts. ENG-W6MUD, the lead 12-26)
+  if (stage.monarch) return [];
   if (stage.direct && stage.config.worldIndex >= THIN_STEP.fromWorld) return thinSteps(stage);
   const out: WalkUnderSlot[] = [];
   // (ground he walks on as it stands: a solid floor, or a fragile one before it goes; a moving, drifting or bouncing piece is no place to
@@ -1540,6 +1558,14 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
 
     // (the throw off a leaf that folds, 8-1: sunLeaves.ts; ENG-W5T)
     if (stage.sun) { const { row, ids } = stage.sun; for (const q of sunThrows(row)) { const to = plats.find((p) => Math.abs(p.y - q.y) < 2 && p.x <= q.x && p.x + p.width >= q.x); if (to) link(`p${ids[q.from]}`, pid(to)); } }
+    // (the stick he bounces on, who lies there and the trees he grows: stickReach.ts; ENG-W6LEAF)
+    if (stage.stick) for (const [a, b] of stickLinks(stage, plats, isEasy())) link(pid(a), pid(b));
+    // (in the feet of the offended moth, 8-5: mothReach.ts; ENG-W5F)
+    if (stage.moths) for (const r of mothRides(stage.moths, stage.greatMoth)) { const a = floorOf(ground, r.from), b = floorOf(ground, r.to); if (a && b) link(pid(a), pid(b)); }
+    // (his head and the heat, 9-2: riseReach.ts; ENG-W5G)
+    if (stage.rises) for (const [a, b] of riseRides(stage.rises, ground)) link(`p${a}`, `p${b}`);
+    // (the moth who carries him home, 8-9: woodVoice.ts `lift`. She comes to his call, sits down beside him and flies him to where she sleeps: from every floor she hears him on and has room on; ENG-W6BASKET)
+    for (const m of stage.woodVoice?.moths ?? []) if (m.lift) { const to = plats.find((p) => Math.abs(p.y - m.floor) < 2 && p.x <= m.x && p.x + p.width >= m.x); if (to) for (const p of plats) if (p !== to && p.y > m.floor && p.width >= 2 * WOOD.moth.beside && Math.hypot(Math.max(p.x + WOOD.moth.beside, Math.min(p.x + p.width - WOOD.moth.beside, m.x)) - m.x, p.y - m.floor) < WOOD.hears.him - 40) link(pid(p), pid(to)); }
     // (ENG-W6CLAW: the marked roots' undersides, clawReach.ts: rolled to, caught, let go of)
     if (stage.clawRoots?.length) for (const [a, b] of clawLinks(stage.clawRoots, ground, allowGlide, allowDouble)) link(a, b);
 
@@ -1740,6 +1766,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       if (mossPickup(m, x, y)) return true;
     }
     for (const n of heldNets) if (netTouches(n, x, y)) return true;
+    if (stage.stick && stickTakes(stage, x, y, isEasy())) return true;
     // up the warm air he rode
     for (let i = 0; i < drafts.length; i++) {
       const u = drafts[i];
