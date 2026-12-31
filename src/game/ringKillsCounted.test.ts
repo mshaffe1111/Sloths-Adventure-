@@ -53,9 +53,9 @@ test("the ring's animals he beats are in the stage's count of predators beaten (
 }));
 
 test("a guardian's summoned animals are still not predators beaten (the rule the ring was caught by)", () => {
-  const r = new RealPlay('1-10', 1);
+  const r = new RealPlay('2-10', 1);
   const e = r.e;
-  assert.ok(e.currentStage.arena, '1-10 is fought in an arena');
+  assert.ok(e.currentStage.arena, '2-10 is fought in an arena');
   e.spawnMinion('snake', e.currentStage.arena.left + 200, 0);
   const minions = (e.enemies as Enemy[]).filter((x) => x.minion);
   assert.equal(minions.length, 1, 'the guardian summoned one');

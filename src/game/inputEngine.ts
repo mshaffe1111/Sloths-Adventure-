@@ -25,6 +25,8 @@ export const pressKeep = (easy: boolean): number => (easy ? FORGIVE.easy.buffer 
 
 /** a flick: so far (px) in the last so many ms before the finger lifts */
 const FLICK = { far: 28, within: 170 } as const;
+/** a TUG: a finger comes down, and within so many ms goes so far (px) straight down, twice as far as sideways; in the left half, where a thumb lands to steer and slips, further. A finger that has been there longer never tugs, however it slides (ENG-W89) */
+export const TUG = { within: 450, far: 30, left: 52, straight: 1.7 } as const;
 const TOUCH_EVENTS = ['touchstart', 'touchmove', 'touchend', 'touchcancel'] as const;
 
 const FOUR_WAYS: readonly FourWayDir[] = ['left', 'right', 'up', 'down'];
@@ -91,8 +93,16 @@ export class InputEngine {
   public pullHeld: (() => boolean) | null = null;
   /** ... one is on its way down that may yet be a pull */
   public pullBegins: (() => boolean) | null = null;
-  public triggerPull(home = false) { if (!this.pulls) return; this.fresh(); this.pullAsk = home ? 'home' : 'pull'; }
   /** `home`: it may only be a thumb that comes back from its own flick up */
+  public triggerPull(home = false) { if (!this.pulls && !this.downs) return; this.fresh(); this.pullAsk = home ? 'home' : 'pull'; }
+  /** (ENG-W5D) ... or as quick as one anywhere else: everywhere but on what he climbs */
+  public downs = false;
+  /** a thumb has pulled: `down` is held for him till the engine says so no more, whatever the finger does (the finger's own slide down is kept apart: touchDuck) */
+  private pulledDown = false;
+  private touchDuck = false;
+  public pullDown(on: boolean) {
+    if (on) { this.pulledDown = this.state.down = true; } else if (this.pulledDown) { this.pulledDown = false; if (!this.touchDuck) this.state.down = false; }
+  }
   public takePull(): false | 'pull' | 'home' { const q = this.pullAsk; this.pullAsk = false; return q; }
   public triggerBranch(way: BranchWay) {
     if (!this.branchSide) return;
@@ -234,7 +244,21 @@ export class InputEngine {
   /** (only where something of the stage asks for them: StagePiece.wantsFlicks) */
   public readFlicks = false;
   private trails = new Map<number, Array<{ t: number; x: number; y: number }>>();
+  /** the tugs so far, each told as it is far enough, not at the lift (PieceHost.tug) */
+  public tugs = 0;
+  /** (only where something of the stage asks for them: StagePiece.wantsTugs) */
+  public readTugs = false;
+  private born = new Map<number, { t: number; x: number; y: number }>();
+  private seeTugs(e: TouchEvent) {
+    for (const f of Array.from(e.changedTouches ?? [])) {
+      if (e.type === 'touchstart') { this.born.set(f.identifier, { t: e.timeStamp, x: f.clientX, y: f.clientY }); continue; }
+      const b = this.born.get(f.identifier); if (!b) continue; const dy = f.clientY - b.y;
+      if (e.type !== 'touchcancel' && e.timeStamp - b.t <= TUG.within && dy >= (b.x < window.innerWidth / 2 ? TUG.left : TUG.far) && dy >= Math.abs(f.clientX - b.x) * TUG.straight) { this.tugs++; this.born.delete(f.identifier); }
+      else if (e.type === 'touchend' || e.type === 'touchcancel') this.born.delete(f.identifier);
+    }
+  }
   private countTouches = (e: TouchEvent) => {
+    if (this.readTugs) this.seeTugs(e); else if (this.born.size) this.born.clear();
     this.touchesDown = e.touches?.length ?? 0;
     this.resting.see(Array.from(e.touches ?? []), performance.now(), window.innerWidth);
     if (!this.readFlicks) { if (this.trails.size) this.trails.clear(); return; }
@@ -404,7 +428,7 @@ export class InputEngine {
     this.state.left = false;
     this.state.right = false;
     this.state.up = false;
-    this.state.down = false;
+    this.state.down = this.pulledDown = this.touchDuck = this.downs = false;
     this.state.jumpPressed = false;
     this.state.jumpLean = 0;
     this.state.jumpSlant = 0;
@@ -521,7 +545,8 @@ export class InputEngine {
    */
   public triggerTouchDuck(ducking: boolean) {
     this.fresh();
-    this.state.down = ducking;
+    this.touchDuck = ducking;
+    this.state.down = ducking || this.pulledDown;
   }
 
   /**

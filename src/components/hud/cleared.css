@@ -54,6 +54,9 @@
 /* upright (UI-1): Pokey, 96 px, beside his stars */
 .clr-starrow { display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
 .clr-starrow .clr-mini { flex: none; margin-bottom: -2px; }
+/* (S-1's card upright: he looks at Pokey; on a low phone he stays out, for the buttons would go under the edge) */
+.clr-freed img { transform: scaleX(-1); }
+@media (max-height: 700px) { .clr-freed { display: none; } }
 @media (max-width: 640px) and (min-height: 521px) { .clr-won .clr-chip span { letter-spacing: 0.3px; white-space: nowrap; } }
 @media (max-height: 520px) { .clr-chips.sm .clr-chip span { white-space: nowrap; letter-spacing: 0.4px; } }
 
@@ -214,3 +217,9 @@
 .clr-hum-p.pale { color: rgba(74, 52, 30, 0.62); background: rgba(120, 96, 64, 0.1); border: 2px solid rgba(120, 96, 64, 0.32); }
 .clr-hum-p.pale::before { background: rgba(120, 96, 64, 0.38); }
 @media (max-height: 520px) { .clr-hum { gap: 6px; } .clr-hum-p { font-size: 14px; line-height: 17px; padding: 2px 10px 2px 8px; } }
+
+/* (the green button's words: one line, short on the narrowest phones) */
+.clr-next { white-space: nowrap; }
+.clr-next.short { display: none; }
+@media (max-width: 350px), (max-width: 839px) and (max-height: 520px) { .clr-next { display: none; } .clr-next.short { display: inline; } }
+@media (max-width: 600px) and (max-height: 400px) { .clr-next.short { font-size: 13.5px; } .clr-sec .clr-btn2 > :first-child { display: none; } }

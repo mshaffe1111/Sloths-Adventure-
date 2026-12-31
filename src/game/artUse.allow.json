@@ -114,45 +114,9 @@
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
-  "id": "src/game/crocAtlasData.ts#jawsnap",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/crocAtlasData.ts#clawswipe",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/crocAtlasData.ts#tailbite",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/crocAtlasData.ts#rampage",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/crocAtlasData.ts#eruptslam",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
   "id": "src/game/dotPropsData.ts#panelTorn",
   "owner": "story owner / lead",
   "world": "story/characters",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/drakeAtlasData.ts#jawsnap",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
@@ -267,102 +231,6 @@
   "id": "src/game/turtleAtlasData.ts#scurry",
   "owner": "lead (creature placement)",
   "world": "creatures",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/venomAtlasData.ts#tailslam",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/venomAtlasData.ts#seismic",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/venomAtlasData.ts#n_rear",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/venomAtlasData.ts#n_strike",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/venomAtlasData.ts#n_bite",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/venomAtlasData.ts#n_lunge",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/venomAtlasData.ts#n_lunge2",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/venomAtlasData.ts#n_tail",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/venomAtlasData.ts#n_tail3",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/venomAtlasData.ts#n_coil",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/venomAtlasData.ts#n_ring",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/venomAtlasData.ts#n_ball",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/venomAtlasData.ts#n_flat",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/venomAtlasData.ts#n_glide",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/venomAtlasData.ts#n_wave",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/venomAtlasData.ts#n_wave2",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
@@ -865,30 +733,6 @@
  },
  {
   "id": "src/assets/w6to10/slide/pokey-slide-back.json#slideB",
-  "owner": "lead (shared art)",
-  "world": "shared",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/assets/w7/vine-anchors.json#liana-a1",
-  "owner": "lead (shared art)",
-  "world": "shared",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/assets/w7/vine-anchors.json#liana-a2",
-  "owner": "lead (shared art)",
-  "world": "shared",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/assets/w7/vine-anchors.json#liana-a3",
-  "owner": "lead (shared art)",
-  "world": "shared",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/assets/w7/vine-anchors.json#liana-a4",
   "owner": "lead (shared art)",
   "world": "shared",
   "why": "unused on 2026-10-31 (start of the gate)"

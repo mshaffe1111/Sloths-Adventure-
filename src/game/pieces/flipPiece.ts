@@ -121,9 +121,9 @@ export class FlipPiece implements StagePiece {
     if (!r) return false;
     if (!this.tiles[k]?.every((q) => q && host.platforms.includes(q))) this.tiles[k] = (r.row.ids ?? []).map((id) => host.platforms.find((q) => q.id === id));
     const tiles = this.tiles[k];
-    if (this.fell) { this.fell = false; const b = r.back(tiles); host.setBack(b.x, b.y, 'loss', !this.easy && !r.row.free); return false; }
+    if (this.fell) { this.fell = false; r.took = null; const b = r.back(tiles); host.setBack(b.x, b.y, 'loss', !this.easy && !r.row.free); return false; }
     this.stone.since += dt;
-    if (r.step(dt, p, host.standingOnId, tiles, host.platforms)) { this.fell = true; if (!this.easy && !r.row.free) this.hurt = true; host.shake(0.25); }
+    if (r.step(dt, p, host.standingOnId, tiles, host.platforms)) { this.fell = true; if (!r.took) { p.y = Math.min(p.y, r.row.lava); p.vy = 0; } /* (he lies ON the lava that took him, not under it, out of sight) */ if (!this.easy && !r.row.free) this.hurt = true; host.shake(0.25); }
     // (thrown up off its back he has his second jump again, as off any back he lands on)
     if (r.thrown) { host.toss?.(PLATE.throws, host.steer ? undefined : 0 /* (no thumb pushes him: he goes straight up, and comes down where he was; SCOUT-W7 drifted into the lava) */); p.jumpsLeft = Math.max(1, p.jumpsLeft); }
     // (the boulder on his road is in the picture with him: an upright phone shows little more than one plate ahead)
@@ -279,6 +279,8 @@ export class FlipPiece implements StagePiece {
     if (this.on && w.downFor > 0) for (const i of flipNext(w.row, w.at)) if (i >= 0 && w.steps[i].red) { const s = w.place(i); out.push({ x0: s.x - FLIP.w / 2, x1: s.x + FLIP.w / 2, y0: s.y - 70, y1: s.y + 40 }); }
     if (r?.it && ['drop', 'sits', 'leap'].includes(r.it.phase)) { box(r.it.x, r.it.y); const to = r.row.plates[r.it.phase === 'leap' ? r.it.to : r.aimOf(r.it)]; box(to.x, to.y); }
   }
+  /** what hangs over him: the progress card never hides it */
+  mustSee(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void { if (this.on && Number.isNaN(this.over)) for (const q of this.wall.above) { const s = this.wall.row.steps[q.at], R = BOULDER.r + 8; out.push({ x0: s.x - R, x1: s.x + R, y0: s.y - BOULDER.hangs - 2 * R, y1: s.y - BOULDER.hangs }); } }
   hurts(host: PieceHost): PieceHurt | null { if (!this.hurt) return null; this.hurt = false; return { amount: 1, fromX: host.player.x, hold: true }; }
   /** A RUN THE PHONE CUT OFF goes on at a flag, and every flag stands on a road: the wall that road goes to; those before it are done */
   forFlag(): number[] { const k = this.walk ? this.k + 1 : this.k; return [k, this.roads[k]?.turned ? 1 : 0]; }
@@ -336,7 +338,7 @@ export class FlipPiece implements StagePiece {
       if (q.lift && !lifting && sees(q.lift.x, q.lift.floor)) { if (inCrust()) paintLift(ctx, q.lift.x, q.lift.floor, t, true); else drawFlip(ctx, q.lift.x, q.lift.floor, this.stone, r.hold, t, true, 1); }
       if (up && q.lift && !lifting) { const s = up.row.steps[up.row.start!]; post(ctx, s.x, Math.max(s.y + 10, v.y - 60), Math.min(this.under(s.x, s.y, host), v.y + v.h + 60), away(v)); }
       if (q.from && k <= this.k + (this.walk || !this.lift ? 1 : 0) && (k <= this.k || this.walk)) { if (k) post(ctx, q.from.x, Math.max(q.from.floor + 10, v.y - 60), Math.min(this.under(q.from.x, q.from.floor, host), v.y + v.h + 60), away(v)); if (sees(q.from.x, q.from.floor)) drawFlip(ctx, q.from.x, q.from.floor, this.stone, r.hold, t, true, 1); }
-      if (r.it && r.it.phase !== 'away') drawBoulder(ctx, r, q.plates, r.it, t);
+      const it = r.took ?? r.it; if (it && it.phase !== 'away') drawBoulder(ctx, r, q.plates, it, t);
       if (r.lizard && sees(r.lizard.x, r.lizard.y)) drawLizard(ctx, r.lizard, host.player.x, t, r.way);
     });
   }

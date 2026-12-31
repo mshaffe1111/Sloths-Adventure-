@@ -18,7 +18,7 @@ import { EYES, POSE_LID, eyeDrawn, eyeShow, eyeStep, lidAt, newEyeRun, poseOf, t
 import type { EyesPiece } from './pieces/eyesPiece.ts';
 import { PIECE_KINDS } from './pieces/index.ts';
 import type { Zone } from './zones.ts';
-import { loadInventory } from './art/inventory.ts';
+import { loadInventory } from './art/catalogFiles.ts';
 import { w3Height } from './w3Art.ts';
 import { THREAD_FIXTURE_ID, TOY_X, TOY_Y, threadFixtureLevel, threadToyLayout } from './threadFixtureStage.ts';
 import { firstTimer, FT_ADULT } from '../../tools/inspect/firsttimer.ts';

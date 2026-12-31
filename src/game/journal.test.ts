@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GUARDIANS, PREDATORS } from './badges.ts';
-import { GUARDIAN_ENTRIES, PREDATOR_ENTRIES, PREDATOR_ORDER, ROAD_ENTRIES, predatorMet, roadMet } from './journal.ts';
+import { GUARDIAN_ENTRIES, PREDATOR_ENTRIES, PREDATOR_ORDER, ROAD_ENTRIES, THORNBARK_ENTRY, predatorMet, roadMet } from './journal.ts';
 import { CREATURE_ART } from './creatureArt.ts';
 import { JOURNAL_CARDS, JOURNAL_CARDS_SIZE } from './journalCardsData.ts';
 
@@ -16,7 +16,7 @@ test('every saved predator id has one card, in journey order, and the count is a
 });
 
 test('every card has its painted picture, inside the sheet', () => {
-  const ids = [...PREDATORS, ...ROAD_ENTRIES.map((r) => r.id), ...GUARDIAN_ENTRIES.map((g) => g.art)];
+  const ids = [...PREDATORS, ...ROAD_ENTRIES.map((r) => r.id), ...GUARDIAN_ENTRIES.map((g) => g.art), THORNBARK_ENTRY.art];
   for (const id of ids) {
     const a = CREATURE_ART[id];
     assert.ok(a, `${id} has no picture`);

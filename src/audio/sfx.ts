@@ -397,6 +397,17 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t, type: 'lowpass', f0: 1100, f1: 260, q: 0.7, peak: 0.34, attack: 0.012, dec: 0.2, dst: d, pink: true });
     noise(core, { t: t + 0.05, type: 'bandpass', f0: 2300, f1: 1300, q: 0.8, peak: 0.2, attack: 0.06, dec: 0.45, dst: d, pink: true });
   },
+  /** [W8-PITCH-2] Pokey bites into a hedge of thorns (S-1): three small dry cracks and a dull tear, no two alike, over before the next */
+  nibble(core, _k, n = 0) {
+    const t = core.ctx.currentTime, d = out(core, 0.8), k = 1 + 0.09 * Math.sin(n * 2.4);
+    for (const [at, peak, f, dec] of [[0, 0.5, 2300 * k, 0.03], [0.026, 0.3, 3100 * k, 0.022], [0.05 + 0.006 * (n % 3), 0.4, 1750 * k, 0.04]] as const) noise(core, { t: t + at, type: 'bandpass', f0: f, q: 1.1, peak, dec, dst: d });
+    tone(core, { t, type: 'triangle', f0: 210, f1: 90, sweep: 0.07, dec: 0.08, peak: 0.16, dst: d });
+  },
+  /** [W8-PITCH-2] a thick thorn is about to tear loose (S-1): dry wood under strain, a second long, in little jerks, higher as it goes */
+  thornCreak(core) {
+    const t = core.ctx.currentTime, d = out(core, 0.8);
+    for (let i = 0; i < 9; i++) { const at = t + 0.02 + i * 0.105 - 0.004 * i * (i % 3), u = i / 8, f = 620 + 430 * u; noise(core, { t: at, type: 'bandpass', f0: f, f1: f * 1.12, q: 7, peak: 0.5 + 0.12 * u, attack: 0.012, dec: 0.06, dst: d }); tone(core, { t: at, type: 'triangle', f0: f * 0.5, f1: f * 0.56, attack: 0.012, dec: 0.05, peak: 0.05 + 0.02 * u, dst: d }); }
+  },
   /** [ENG-SWIM] one slow beat of very large wings a way off (8-6's second shadow): a soft push of air down, and a smaller one as they come up. Nothing in it is a knock: he may just think he heard it */
   sheBeats(core) {
     const t = core.ctx.currentTime, d = out(core, 1.1);
@@ -407,6 +418,13 @@ export const SFX: Record<string, Fx> = {
   sleepersBreathe(core) {
     const t = core.ctx.currentTime, d = out(core, 0.8);
     for (const [at, f0, f1, peak] of [[0, 760, 340, 0.085], [0.12, 1180, 560, 0.04]] as const) noise(core, { t: t + at, type: 'bandpass', f0, f1, q: 1, peak, attack: 0.55, dec: 1.35, dst: d, pink: true });
+  },
+  /** [ENG-W6HERD] a very big cat who would never admit it purrs (lightCat.ts): a stroke in, and a longer, lower one out, both rattling some 25 times a second. `arg` its loudness, 1 to 9. Its weight is over 500 Hz, where a phone has a voice */
+  catPurr(core, _k, arg = 7) {
+    const t = core.ctx.currentTime, v = Math.max(1, Math.min(9, arg)) / 9, d = out(core, 0.75); d.gain.value *= 0.46 * v ** 1.3;
+    throat(core, d, { t, len: 0.72, f0: 74, f1: 82, mouth: [[600, 4, 1], [1080, 5, 0.6], [1900, 5, 0.18]], peak: 0.7, attack: 0.16, rattle: 27 });
+    throat(core, d, { t: t + 0.82, len: 1, f0: 70, f1: 60, mouth: [[520, 4, 1], [920, 5, 0.65], [1650, 5, 0.16]], peak: 0.9, attack: 0.14, rattle: 24 });
+    noise(core, { t: t + 0.82, type: 'bandpass', f0: 1500, f1: 900, q: 1, peak: 0.05, attack: 0.2, dec: 0.7, dst: d, pink: true });
   },
   /** [ENG-W6HERD] one word out of a very great stone (pieces/rollerPiece.ts, the arms): far down, it swells, opens and is shut off */
   stoneWord(core) {

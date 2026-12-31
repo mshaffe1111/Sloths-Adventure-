@@ -78,6 +78,11 @@ export const CEL_CAST: Record<string, CelCast> = {
   TS: { prefix: 'ts', name: 'the tea set (the good china: pot, cups, cup0, cup1; his own tin: mug, pottin)', x: 0.5, face: 1, rest: 'pot', who: [] },
 };
 
+/** who SITS with his tail curled in front of him: where his feet are in the frame (shares of it, `up` from its bottom edge, where the tail is) and how wide he sits: his shadow lies there, not under the tail alone */
+export const CEL_SITS: Record<string, { x: number; up: number; w: number }> = {
+  'dr.sit': { x: 0.63, up: 0.1, w: 0.62 }, 'dr.cup': { x: 0.6, up: 0.085, w: 0.56 }, 'dr.bowed': { x: 0.62, up: 0.05, w: 0.6 },
+};
+
 export function isCelCode(code: string): boolean {
   return Object.prototype.hasOwnProperty.call(CEL_CAST, code);
 }

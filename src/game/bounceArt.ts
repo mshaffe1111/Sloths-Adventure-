@@ -10,7 +10,6 @@ import { trackAtlas } from './atlasLoader.ts';
 import { BOUNCE_FRAMES, BOUNCE_URL, type BounceFrame } from './bounceAtlasData.ts';
 import type { Platform } from './types.ts';
 import { viewRect, type ViewRect } from './artKit.ts';
-import { drawW8BounceLeaf, w8LeafBox } from './w8DecorArt.ts';
 
 
 /** the view, kept for the stalk's cull */
@@ -81,10 +80,6 @@ export function capBox(p: Platform, world: number): CapBox {
  */
 export function bounceAuraBox(p: Platform, world: number): CapBox | null {
   if (p.art === 'kit') return null; // ENG-W5C: a cushion paints itself (w5ChairsLook.ts)
-  if (world === 8 && p.id % 2 === 1) {
-    const leaf = w8LeafBox(p);
-    if (leaf) return leaf;
-  }
   return warmBounce() ? capBox(p, world) : null;
 }
 
@@ -100,9 +95,7 @@ export function drawBounce(ctx: CanvasRenderingContext2D, p: Platform, world: nu
   const sp = BOUNCE_FRAMES[`cap-w${world}`] ? `w${world}` : 'w1';
   const cf = BOUNCE_FRAMES[`cap-${sp}`];
   const sf = BOUNCE_FRAMES[`stalk-${sp}`];
-  // (World 8: every other moon flower is the bouncy leaf of Matt's w8b sheet, w8DecorArt.ts)
-  const leaf = world === 8 && p.id % 2 === 1 && drawW8BounceLeaf(ctx, p, time, part, bottomY);
-  if (!leaf && cf && sf && warmBounce()) {
+  if (cf && sf && warmBounce()) {
     const k = (p.width * (cf.span ?? 1.1)) / (cf.w * (cf.cw ?? 1));
     const cw = cf.w * k, ch = cf.h * k;
     const x0 = cxp - (cf.cx ?? 0.5) * cw;

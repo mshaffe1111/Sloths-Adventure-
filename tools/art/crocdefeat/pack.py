@@ -1,6 +1,6 @@
 """Put the picked defeat still into croc-anim.webp in place of the frame every defeat card draws (defeated_024): keyed off magenta,
 scaled to fit that frame's box, its feet on the box's floor (the frame's anchor), so no code changes.
-  python3 -I tools/art/crocdefeat/pack.py <take> [out.webp]   (default: src/assets/enemies/croc-anim.webp in place)"""
+  python3 -I tools/art/crocdefeat/pack.py <take> [out.webp]   (default: reference/art/w2-ferry/from/croc-anim.webp in place)"""
 import json, re, sys
 from pathlib import Path
 import numpy as np
@@ -9,10 +9,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cut import key
 R = Path(__file__).resolve().parents[3]
 take = sys.argv[1]
-out = Path(sys.argv[2]) if len(sys.argv) > 2 else R / 'src/assets/enemies/croc-anim.webp'
-fr = json.loads(re.search(r'CROC_ANIM_FRAMES: Record<string, BossFrameRect> = (\{.*?\});', (R / 'src/game/crocAnimData.ts').read_text()).group(1))
+out = Path(sys.argv[2]) if len(sys.argv) > 2 else R / 'reference/art/w2-ferry/from/croc-anim.webp'
+fr = json.loads(re.search(r'CROC_ANIM_FRAMES: Record<string, BossFrameRect> = (\{.*?\});', (R / 'reference/art/w2-ferry/from/crocAnimData.ts').read_text()).group(1))
 f = fr['defeated_024']
-sheet = Image.open(R / 'src/assets/enemies/croc-anim.webp').convert('RGBA')
+sheet = Image.open(R / 'reference/art/w2-ferry/from/croc-anim.webp').convert('RGBA')
 art = key(take)                                   # body, crown and mud, trimmed
 # the magenta spill left the mud under him (and his tail tip) pinkish red: repaint those pixels as brown mud at the same lightness,
 # everywhere but the crown (the right end of the picture, past his snout)

@@ -29,6 +29,7 @@ import {
   bubbleMaxW,
   BUBBLE_TAG_H,
   choosePerch,
+  comesFromLeft,
   lostPointHolds,
   noRoomPoints,
   dangerRects,
@@ -37,6 +38,7 @@ import {
   guideSafeVersion,
   hoverOrder,
   hoverSpot,
+  onFaces,
   landingRects,
   grownRects,
   lawRects,
@@ -1172,7 +1174,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       }
       // fly in from where she is, or from the top corner behind him
       if (run.state === 'away' || run.dsx < -50) {
-        run.fromX = v.facing > 0 ? -30 : v.cssW + 30;
+        run.fromX = comesFromLeft(v) ? -30 : v.cssW + 30;
         run.fromY = safeNow().rect.y0 - 10;
       } else {
         run.fromX = run.dsx;
@@ -1268,11 +1270,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       run.wasInRoom = inRoom;
       // (a reveal begins with a story aside up: it steps out of the way, and comes back after)
       // (one he has read and left, Showing.away, does not)
-      if (v.reveal && !run.wasReveal && run.queue.cur?.line.kind === 'story') {
-        const { line: l, away } = run.queue.cur;
-        run.queue.clear((q) => q.key === l.key, run.clock, true);
-        if (!away) run.queue.push(l, run.clock);
-      }
+      if (v.reveal && !run.wasReveal && run.queue.cur?.line.kind === 'story') run.queue.stepAside(run.clock);
       run.wasReveal = v.reveal;
       run.engineNow = latest.current.engine;
       run.lastEnv = { played: v.t * 1000, danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, offFeet: !v.onFeet, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px, py: run.view.py, eyes: needsEyes(run.view),
@@ -1400,7 +1398,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         }
       } else if (run.state === 'leaving') {
         const u = Math.min(1, (now - run.flyT0) / FLY_MS);
-        const ex = v.facing > 0 ? -60 : v.cssW + 60;
+        const ex = comesFromLeft(v) ? -60 : v.cssW + 60;
         run.dsx = run.fromX + (ex - run.fromX) * u;
         run.dsy = run.fromY - 140 * u * u;
         overHim(ex, 0);
@@ -1433,7 +1431,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         // he has come under her, or he is at the way out: she moves aside, beside him (dotGuidePerch.ts besideSpot, ENG-W5T). From her
         // perch too, when he stands on it; her card stays where it is
         const out = v.door !== undefined;
-        if (p.mode === 'perch' && !v.flight && dotOnHim(v, spot.x, spot.y - 22, out ? 6 : 0)) {
+        if (p.mode === 'perch' && !v.flight && (dotOnHim(v, spot.x, spot.y - 22, out ? 6 : 0) || onFaces(v, spot.x, spot.y - 22))) {
           p.mode = 'hover';
           p.noPerch = true;
           p.sx = spot.x;
@@ -1442,6 +1440,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         }
         if (p.mode === 'hover' && (!(p.point || p.lit) || out) && !v.flight) {
           if (out || dotOnHim(v, p.sx, p.sy)) run.aside = true;
+          // (or a guardian's face, or his words, have come under her)
+          if (onFaces(v, p.sx, p.sy)) run.aside = true;
           if (run.aside) {
             const card = cur && p.bub ? { x0: run.lastBx, y0: run.lastBy - BUBBLE_TAG_H, x1: run.lastBx + run.bw, y1: run.lastBy + run.bh } : null;
             const to = besideSpot(v, p.sx, p.sy, card);
@@ -1843,7 +1843,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           const fell = run.alive.y > v.levelH - 140 || (run.alive.falling && !run.alive.foe);
           const pond = v.lostTo === 'water' ? breathFellAt(v.platforms, run.alive.x) ?? undefined : undefined;
           const own = run.alive.held === 'rope' ? ropeLine(v) : undefined;
-          const h = run.struggle.death(run.alive.x, run.alive.y, deathCause(v, run.alive, fell), run.help === 'teach', pond, own && engineGuideLine(own.text, run.stageId, { dot: true, teach: own.teach })?.text);
+          const h = v.met ? null : run.struggle.death(run.alive.x, run.alive.y, deathCause(v, run.alive, fell), run.help === 'teach', pond, own && engineGuideLine(own.text, run.stageId, { dot: true, teach: own.teach })?.text);
           // (two deaths at a puzzle are its two failed tries: the puzzle's own next step, not the death help)
           const atPuzzle = !!run.puzzle && Math.abs(run.alive.x - run.puzzle.x) < PUZZLE_NEAR;
           if (h && !(atPuzzle && run.puzzleHelp())) run.sayHelp(h, h.cause === 'fall' || h.cause === 'gapWide' ? 'gap' : h.cause === 'foe' ? 'foe' : h.cause === 'pushLog' || h.cause === 'water' ? 'log' : h.cause === 'crumble' ? 'crumble' : undefined, run.alive.x);
@@ -1851,7 +1851,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         }
         const k = run.moves.kicked;
         if (k) {
-          const h = run.struggle.kick(k.near);
+          const h = v.met ? null : run.struggle.kick(k.near);
           if (h) run.sayHelp(h, 'controls');
         }
         const jr = run.moves.count('jump') + run.moves.count('run') + run.moves.count('grab');
@@ -1864,7 +1864,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         // (not in 1-1 while its help ladder is on: the ladder is the one place that decides help there, helpLadder.ts; "This way,
         // Pokey!" came 2.5 s after the steps grew, before her step line, the Critic's delta 2)
         // (nor where the stage's lost watch helps, lostWatch.ts: on a loop going back is the way, and Dot names the places there)
-        const s = v.kit.length || helpLadderOn() || v.lostWatch ? null : run.struggle.step(dt, v.px, v.py, v.flags, v.swinging);
+        const s = v.kit.length || helpLadderOn() || v.lostWatch || v.met ? null : run.struggle.step(dt, v.px, v.py, v.flags, v.swinging);
         if (s && !run.puzzleHelp()) {
           // (she flies to the way on: the next trunk, vine or ledge ahead; with none in view she says nothing, no promise of an arrow)
           const tp: TopicId | undefined = findTarget('trunk', v) ? 'trunk' : findTarget('vine', v) ? 'vine' : findTarget('ledge', v) ? 'ledge' : undefined;

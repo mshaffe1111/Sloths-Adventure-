@@ -106,7 +106,8 @@ function worldOf(stem: string): number {
  */
 export function setBackdropStage(stageId: string | null): void {
   stage = stageId;
-  const world = Number(/^(\d+)-/.exec(stageId ?? '')?.[1] ?? 0);
+  // (a secret stage has no world in its number: the world of its own sky, S-1)
+  const world = Number(/^(\d+)-/.exec(stageId ?? '')?.[1] ?? 0) || worldOf((stageId && openingStem(stageId)) || '');
   if (!world) return;
   const stem = backdropStem(world, stageId);
   onlyStage(stem);

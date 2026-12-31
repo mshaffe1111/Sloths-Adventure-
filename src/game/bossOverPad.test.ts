@@ -11,7 +11,7 @@ import { setDifficulty } from './difficulty.ts';
 import { padClear } from './padControl.ts';
 
 const DICE = { seed: 7 };
-const /** (the arenas; 7-10 and 8-10 are rooms of their own and clear the buttons by their own sums: golemFight.test.ts, level810.test.ts) */ BOSSES = Array.from({ length: 10 }, (_, k) => `${k + 1}-10`).filter((id) => id !== '7-10' && id !== '8-10'), SIZES = [[320, 568], [360, 640], [375, 667], [390, 844], [412, 915]] as const, STEP = 20; // (the last, px a frame: engine.ts CAM_RISE_STEP is 11, the view's own ease goes on from there; with no buttons drawn it steps up to 55 as he leaves 4-10)
+const /** (the arenas; 1-10, 2-10, 3-10, 4-10, 5-10, 7-10, 8-10 and 9-10 are no arenas and clear the buttons by their own sums: level110.test.ts, level210.test.ts, level310.test.ts, level410.test.ts, level510.test.ts, golemFight.test.ts, level810.test.ts, level910.test.ts) */ BOSSES = Array.from({ length: 10 }, (_, k) => `${k + 1}-10`).filter((id) => id !== '1-10' && id !== '2-10' && id !== '3-10' && id !== '4-10' && id !== '5-10' && id !== '7-10' && id !== '8-10' && id !== '9-10'), SIZES = [[320, 568], [360, 640], [375, 667], [390, 844], [412, 915]] as const, STEP = 20; // (the last, px a frame: engine.ts CAM_RISE_STEP is 11, the view's own ease goes on from there; with no buttons drawn it steps up to 55 as he leaves 4-10)
 interface Cam { camera: { x: number; y: number; viewportHeight: number }; zoom: number; viewCssW: number; viewCssH: number; applyZoom(): void; updateCamera(dt: number): void; bossFrame(dt: number): void; introT: number; currentStage: { arena?: { left: number; right: number; floor: number }; config: { levelHeight: number } } }
 /** the fight's view after `s` seconds, he at `at` of the way across: the floor's height on the screen (css px), and every step of it */
 function view(id: string, w: number, h: number, pad: boolean, at = 0.3, s = 6) {
@@ -52,7 +52,7 @@ test('sideways the buttons change nothing; upright with none drawn the floor sta
 
 // (over and above what the view's own zoom changes its height by)
 test('the view never snaps: not as he comes into the arena, nor as he leaves it, nor as the buttons are put away in the middle of a fight', () => {
-  for (const id of ['1-10', '4-10', '6-10']) {
+  for (const id of ['6-10']) {
     const v = view(id, 320, 568, true), { r, a } = v, from = v.ys.length - 1;
     const least = (say: string) => { for (let k = from + 1; k < v.ys.length; k++) assert.ok(Math.abs(v.ys[k] - v.ys[k - 1]) <= STEP + Math.abs(v.hs[k] - v.hs[k - 1]), `${id}, ${say}: ${(v.ys[k] - v.ys[k - 1]).toFixed(1)} px in one frame`); };
     setControlStyle('screen'); v.go(60); least('put away'); const low = v.floorAt();
