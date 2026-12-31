@@ -520,6 +520,12 @@ export const TAP_HINT = "Tap here when you've read it. I'll wait!";
 export function hushAll(queue: GuideQueue, v: { hushAll?: boolean }, now: number): void {
   if (v.hushAll) queue.clear(() => true, now, true);
 }
+/** a reveal begins (GuideView.reveal: a story moment, a guardian who speaks) with a story aside up: it steps out of the way, and comes back after. Not one he has read and left (Showing.away), and not one whose moment has passed already
+ *  (GuideQueue.clear): cut short by a guardian's own word it came back when nobody was left to take it down, and stood 14 to 16 s, once through the whole end of 4-10 (ENG-W5G, 12-30) */
+export function stepsAside(queue: GuideQueue, now: number): void {
+  const c = queue.cur; if (c?.line.kind !== 'story') return;
+  const over = !!c.away || queue.leaves; queue.clear((q) => q.key === c.line.key, now, true); if (!over) queue.push(c.line, now);
+}
 
 
 /** a room's line may not go up now: he is in another room, or at this one's door (GuideLine.room) */
@@ -582,6 +588,8 @@ export class GuideQueue {
   private capped = new Set<string>();
   /** the line on screen was taken down by its sender before its minimum time: it goes when that is up */
   private clearCur = false;
+  /** the line up is told that its moment has passed: it goes as soon as it has had its minimum time */
+  get leaves(): boolean { return this.clearCur; }
   /** what happened on the last calls (the view and the tests read it) */
   events: GuideEvent[] = [];
   /** how many reading times a card left unread stays (FADE_K on the phone; 1: a reader who taps each card once read) */
