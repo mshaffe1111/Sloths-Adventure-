@@ -25,6 +25,14 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**7:39 PM, Wed 12-30, lane look.**
+- PR 107 (0.10.30) open, clean, waits for Matt's merge. 0.10.31 = the hash f0f7c66c3f (never the tip of t-eng-w5h, which moves on); waits for the merge and his "push".
+- **Guardians, played by the lead by touch:** S-1 YES (second commit 561eb819c1 in the queue: child + sloppy sideways, child upright). 1-10 d3e2db5f52 YES (four plays, 68 to 102 s, five hearts; DIRECT-65 YES); one small commit follows (first wince, Dot's word after round one, the hand in level110.ts, ART-W6's knot 04d76a3413). 4-10 cb9509d95d YES (131 / 144 / 112 s, 1 / 3 / 0 hearts); DIRECT-65's cold read ~8:10. 3-10 b80532d7d6 playing now; the light goes from before his mouth into his paw (small commit). 5-10 ef12ef96eb: DIRECT-63 YES after one cure (mug through his head on the floor); seven points + one demand more in round two, new hash 8:45. 9-10 b197234e5d: last checks run, I play after their word. 2-10: new hash ~8:45.
+- guardianFair.test.ts (e752b5190e) on all seven: a late hand (0.23 s) wins every real level, both settings; no warning under 0.9 s. Draw check that sees guardians: 4e554f2c35; ENG-W5H runs it on five.
+- 0.10.32: bundle 2 08f04e7590 155 of 155 test files green, gates running; **conditions:** 5d3e25d4de (four pictures an old open page still asks for), duck only when it works on the real page. The title card learns to renew itself once when a picture is gone from the server (ENG-W6LEAF after ENG-STEPFOOT).
+- Matt's wish of noon (journal and menus): ART-W6 opens every menu page for the seven guardians in the running game; first find: 1-10's satchel card and "Met here" were the old snake, mended.
+- One boss-play queue: `$S/queue.txt` + `$S/queue.sh` (add lines, plays one at a time).
+
 **7:07 PM, Wed 12-30, lane look.**
 - PR 107 (0.10.30) open, green, waits for Matt's merge. 0.10.31 frozen f0f7c66c3f, waits for the merge and his "push". 6-10 waits for his yes/no.
 - 0.10.32 (ENG-W6MUD): bundle 1 b48aa25244, 383 of 383 files green; never out without bundle 2 (5-6's ride could be leapt over). Bundle 2 begun 08f04e7590 (story commits, tray cure 85a2fc54da). Gates on it run while guardians come.
