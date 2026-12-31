@@ -1,5 +1,7 @@
 # 9-5 on Normal, upright, with a clumsy hand (DIRECT-62, Wed 12-30, 2:12 PM ET)
 
+> **CORRECTION, Wed 12-30 evening:** my test hand was faulty whenever both thumbs were in use (the steering thumb was lifted in mid-leap, no second hop). The hearts lost on the roads are withdrawn; the walls and the verdict stand. See `../ledge-5-6/REPORT.md`.
+
 Built from `bcb113026fe0a9d8359e9f4204225caa5e33109b` (t-eng-w5h). The toy page shows no hearts, so I played **the real 9-5** on that tree's development page (fresh save, Normal). Nothing in the game changed.
 **Not cold any more:** I know the level from Easy, and used the ways I had found there. Two plays: the first I gave up at 2 min 50 s, because my hand jumped badly by the milliseconds; for the second the hand could read Pokey's position and hearts from the running game, and where to go I still chose from the picture. The clumsy hand (random pushes) played the first wall in play one, and began the third and the seventh in play two; the rest was my own careful hand. Times are play time, without my thinking.
 

@@ -1,5 +1,7 @@
 # 9-5 again: is it fair now? (DIRECT-62, Wed 12-30, 2:46 PM ET)
 
+> **CORRECTION, Wed 12-30 evening:** my test hand was faulty whenever both thumbs were in use (the steering thumb was lifted in mid-leap, no second hop). The four hearts lost on the roads are withdrawn; the walls and the verdict stand. See `../ledge-5-6/REPORT.md`.
+
 The real 9-5 on the development page, `8e1bfb9bec5dafb5acc922ed4037cb5323f9fbef` (t-eng-w5h), Normal, sideways, fresh save, start to look back, 5 min 46 s of play time. Nothing in the game changed.
 
 ## IS IT FAIR NOW: yes. MAY IT GO OUT: yes

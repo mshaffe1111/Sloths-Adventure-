@@ -1,5 +1,7 @@
 # 9-5, whole, Easy, sideways, as a stranger (DIRECT-62, Wed 12-30, 12:34 PM ET)
 
+> **CORRECTION, Wed 12-30 evening:** my test hand was faulty whenever both thumbs were in use (the steering thumb was lifted in mid-leap, no second hop). My falls on the roads between the walls are withdrawn; the walls were played with one thumb and stand. See `../ledge-5-6/REPORT.md`.
+
 Toy page `--toy w95l` built from `19781856f01a3c0ae769a32c1cae0a05b5021082` (t-eng-w5h). No code, notes or messages about the level read before. A hand by pictures; the page's clock stands still while I look, so **every time below is play time without my thinking**. Played whole once, from start to end picture. Then the first wall once more as a clumsy child (random pushes). Nothing in the game changed.
 
 ## MAY IT GO OUT: yes

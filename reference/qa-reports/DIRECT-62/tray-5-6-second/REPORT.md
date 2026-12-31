@@ -1,5 +1,7 @@
 # 5-6, the tray rides again, and the whole level once (DIRECT-62, Wed 12-30, 7:59 PM ET)
 
+> **CORRECTION, Wed 12-30 evening:** my test hand was faulty whenever both thumbs were in use (the steering thumb was lifted in mid-leap, no second hop). The leaps were repeated: new and live are the same, the YES stands. "28 leaps, two got up" and the "tight" 150 px steps are WITHDRAWN. See `../ledge-5-6/REPORT.md`.
+
 New: `85a2fc54dadd61c0a9b0b00064c41a08632cfdf8` (t-eng-stepfoot). Live: `4b212821e69bde67614bc859b47349aa5072edbd`. The real game on the development page, the same touches in both. My hand reads Pokey's place, the tray's and the hearts from the running game. Nothing in the game changed.
 
 ## The hole is closed. MAY IT GO OUT: yes

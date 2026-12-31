@@ -1,5 +1,7 @@
 # 5-6, the two tray rides: new beside live (DIRECT-62, Wed 12-30, 6:40 PM ET)
 
+> **CORRECTION, Wed 12-30 evening:** my test hand was faulty whenever both thumbs were in use (the steering thumb was lifted in mid-leap, no second hop). The distances of the leaps off the front here are those of an unmeant leaf leap; that the new one was faster than the live one stands. See `../ledge-5-6/REPORT.md`.
+
 New: `a3a2ed2f99380daf6e7eaebd7380213e4163097d` (t-eng-stepfoot). Live: `4b212821e69bde67614bc859b47349aa5072edbd` (main). The real game on the development page, the same touches in both. I had never seen 5-6 before. No code read; my hand read Pokey's, the tray's and the hearts' numbers from the running game. Nothing in the game changed.
 
 **I did not play 5-6 whole.** I set Pokey by hand at the flag before each ride, and for most tries straight onto the tray.
