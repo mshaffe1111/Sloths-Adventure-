@@ -9,8 +9,8 @@
  * THE FIRST BUILD COUNTS: it is the one a player meets after Continue, the code still cold (until 12-30 it was the check's warm-up, over 400 ms,
  * and only 1-1 was judged, while 1-6 stood still 11 s). So each setting gets a browser of its own, and the clock runs from its first build.
  * IT JUDGES THE CODE, NOT THE MACHINE: the same builds are timed in PAGES fresh browsers and each build counts with its middle time: a hiccup
- * hits one browser, what makes the code slower hits them all. A setting that comes out over is timed in PAGES + 1 more, and the middle of them
- * all judges (never the better half). FAIL when any build's middle time is over the budget.
+ * hits one browser, what makes the code slower hits them all. A setting that comes out near the limit, red or green (120 to 180 ms),
+ * is timed in PAGES + 1 more, and the middle of them all judges. FAIL when any build's middle time is over the budget.
  *   node tools/perf/buildcheck.mjs              (exit 1 over budget, 2 when it could not run)
  *   BUILDCHECK_BUDGET=<ms> BUILDCHECK_N=<n>      (the budget, 150 ms; the builds a setting, 30)
  *   BUILDCHECK_PAGES=<n>                         (the fresh browsers a setting, 5; an odd number)
@@ -34,6 +34,8 @@ const BUDGET = Number(process.env.BUILDCHECK_BUDGET ?? 150);
 const N = Number(process.env.BUILDCHECK_N ?? 30);
 const PAGES = Number(process.env.BUILDCHECK_PAGES ?? 5);
 const SLOW = Number(process.env.BUILDCHECK_SLOW ?? 0);
+/** how near the limit a setting is timed in more browsers, red or green (120 to 180 ms) */
+const NEAR = [0.8, 1.2];
 if (!(PAGES >= 1 && PAGES % 2 === 1)) { console.error(`buildcheck: BUILDCHECK_PAGES is ${PAGES}: an odd number, so there is a middle one`); process.exit(2); }
 // (the page as the game ships its code: built, small, with the line that has the generator compiled as it loads; every browser gets the same files)
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'buildcheck-'));
@@ -75,8 +77,10 @@ try {
     const time = async (more) => { for (let k = 0; k < more; k++) runs.push(await fresh(stage, (p) => p.evaluate(([n, d, slow]) => window.buildTimes(n, d, slow), [N, d, SLOW]))); };
     const eachNow = () => Array.from({ length: N }, (_, i) => middle(runs.map((r) => r[i])));
     await time(PAGES);
-    // (over: a disturbance that lasted a few browsers, or the code? As many again and one, and the middle of them ALL judges)
-    if (eachNow().some((ms) => ms > BUDGET)) await time(PAGES + 1);
+    // (near the limit, on either side of it: as many again and one, and the middle of them ALL judges. Even-handed, the lead 12-30: more
+    //  browsers for a red alone would only ever help it to green)
+    const worst = Math.max(...eachNow());
+    if (worst >= NEAR[0] * BUDGET && worst <= NEAR[1] * BUDGET) await time(PAGES + 1);
     const each = eachNow(), later = Math.max(0, ...each.slice(1)), bad = each.some((ms) => ms > BUDGET);
     if (bad) over.push(`${stage} ${d}`);
     console.log(`${bad ? '✗' : '✓'} ${stage} ${d}: the first build ${Math.ceil(each[0])} ms (${runs.map((r) => r[0].toFixed(0)).join(' ')}), the slowest of the ${N - 1} after it ${later.toFixed(0)}${bad ? `  OVER ${BUDGET} ms` : ''}`);
