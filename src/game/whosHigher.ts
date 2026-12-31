@@ -51,12 +51,20 @@ export class Sky {
   readonly log: string[] = [];
   constructor(readonly R: SkyRow, readonly n: SkyNum, readonly easy: boolean, /** so many landings end round two */ private readonly need: number) { this.place = R.x1 - 210; this.x = this.place; this.h = SKY.flies[0]; }
   get mid() { return (this.R.x0 + this.R.x1) / 2; }
+  /** where she lies down beside him as she gives in, and which way she looks there: at him. Settled once */
+  landing(px: number): { x: number; d: 1 | -1 } { return (this.lands0 ??= { x: px + (px > this.mid ? -230 : 230), d: px > this.mid ? 1 : -1 }); }
+  private lands0: { x: number; d: 1 | -1 } | null = null;
+  /** where she will be in the next three seconds, as far as she knows it herself (px) */
+  get goals(): number[] {
+    const up = this.mark && this.mode !== 'glides' ? this.aside(this.mark.x) : this.mode === 'glides' && this.round > 0 ? this.x : this.place; if (this.round !== 1 || this.tired) return [up, ...(this.tired ? [this.spot] : [])];
+    const t = this.mode === 'glides' ? this.t : 0, reach = (this.R.x1 - this.R.x0) / 2 - SKY.wing - 30; return [up, ...[1, 2, 3].map((s) => this.mid + Math.sin((t + s) * (this.easy ? 0.42 : 0.55)) * reach)];
+  }
   /** her shadow is out for him, or will be at once */
   get comes() { return this.angry || !!this.mark || !!this.low; }
   /** how high she means to be */
   get flies() { return SKY.flies[this.round] - SKY.storey[this.round] * this.storeys; }
   sets(i: number) {
-    this.round = i; this.storeys = 0; this.mark = null; this.winds.length = 0; this.rings = null; this.rider = null; this.pause = 0; this.misses = 0; this.shy = 0; this.more = 0; this.idle = 0; this.hands = false; this.bumped = 0; this.both = false; this.last = -1; this.angry = false; this.rang = false; this.his = null; this.aloft = false; this.age = 0; this.low = null; this.flown = 0; this.owes = false; this.gave = false; this.to('glides');
+    this.round = i; this.storeys = 0; this.mark = null; this.winds.length = 0; this.rings = null; this.rider = null; this.pause = 0; this.misses = 0; this.shy = 0; this.more = 0; this.idle = 0; this.hands = false; this.bumped = 0; this.both = false; this.last = -1; this.angry = false; this.rang = false; this.his = null; this.aloft = false; this.age = 0; this.low = null; this.flown = 0; this.owes = false; this.gave = false; this.lands0 = null; this.to('glides');
     const R = this.R; this.egg = { mode: 'nest', t: 0, x: R.nest.x, h: R.nest.h, to: 300, lane: 2, carried: 0, fromX: R.nest.x, fromH: R.nest.h, takes: 1 }; if (i === 0) { this.dives = 0; this.landed = 0; } else { this.dives = Math.max(1, this.dives); this.landed = Math.max(2, this.landed); }
   }
   private to(m: SkyMode) { this.mode = m; this.t = 0; this.from = { x: this.x, h: this.h }; }
@@ -153,7 +161,7 @@ export class Sky {
   /** where he comes up in this lane's wind: beside her ledge, not in it */
   private comesUp(k: number) { return Math.min(this.R.lanes[k], this.R.nest.x - SKY.ledge.half - 26); }
   private lanes(dt: number, p: GuardHim, tell: GuardTell | null) {
-    if (this.gave) { /* (down beside him, not on him) */ this.x += (p.x + (p.x > this.mid ? -230 : 230) - this.x) * Math.min(1, dt * 2.4); this.h += (SKY.sits - this.h) * Math.min(1, dt * 2.4); this.d = p.x < this.x ? -1 : 1; if (this.h < SKY.sits + 6) this.to('down'); return; }
+    if (this.gave) { /* (down beside him, not on him) */ this.x += (this.landing(p.x).x - this.x) * Math.min(1, dt * 2.4); this.h += (SKY.sits - this.h) * Math.min(1, dt * 2.4); this.d = p.x < this.x ? -1 : 1; if (this.h < SKY.sits + 6) this.to('down'); return; }
     const N = this.n, R = this.R, low = this.tired ? SKY.storey[1] + (this.easy ? SKY.sinks * (this.misses - SKY.lower) : 0) : 0, to = low ? Math.max(SKY.lowest, this.flies - low) : this.flies; this.h += (to - this.h) * Math.min(1, dt * 1.6);
     const reach = (R.x1 - R.x0) / 2 - SKY.wing - 30, at = this.tired ? this.spot : this.mid + Math.sin(this.t * (this.easy ? 0.42 : 0.55)) * reach; if (!this.above) { this.d = this.tired ? (p.x < this.x ? -1 : 1) : Math.cos(this.t * (this.easy ? 0.42 : 0.55)) < 0 ? -1 : 1; this.x += Math.max(-170 * dt, Math.min(170 * dt, at - this.x)); }
     if (!tell) return;
