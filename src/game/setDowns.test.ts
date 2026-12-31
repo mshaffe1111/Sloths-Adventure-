@@ -30,6 +30,7 @@ const SAYS: ReadonlyArray<readonly [file: string, call: string, n: number, who: 
   ['pieces/basketPiece.ts', "setBack(at.x, at.y, 'loss', !this.easy)", 1, 'an otter caught him: back in his basket'],
   ['pieces/basketPiece.ts', "setBack(x, floorUnder(host.platforms, x, p.y - 160, 400)?.y ?? p.y, 'loss', !this.easy)", 1, 'caught, and he never had a basket: a little way back'],
   ['pieces/behindHimPiece.ts', "setBack(K.x, K.floor, 'loss')", 1, 'what followed him has him: the thread is burnt back to his last knot, and he with it'],
+  ['pieces/flipPiece.ts', "setBack(b.x, b.y, 'loss', !this.easy && !r.row.free)", 1, '9-5: the lava, or the lump on the long road: back on the plate or rock that held him last'],
   ['pieces/gaitPiece.ts', "setBack(r.knock.to.x, r.knock.to.y, 'loss')", 1, 'a great foot came down on him'],
   ['pieces/hallPiece.ts', "setBack(x, y, 'way')", 1, 'HE WALKED THROUGH A DOOR, into the next hall or the last room'],
   ['pieces/hallPiece.ts', "setBack(r.x + by.x, r.y + s.g * HALL.floor, 'loss')", 1, 'he fell into the dark under the lowest floor'],

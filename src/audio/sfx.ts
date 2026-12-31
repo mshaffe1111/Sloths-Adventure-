@@ -397,6 +397,17 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t, type: 'lowpass', f0: 1100, f1: 260, q: 0.7, peak: 0.34, attack: 0.012, dec: 0.2, dst: d, pink: true });
     noise(core, { t: t + 0.05, type: 'bandpass', f0: 2300, f1: 1300, q: 0.8, peak: 0.2, attack: 0.06, dec: 0.45, dst: d, pink: true });
   },
+  /** [W8-PITCH-2] Pokey bites into a hedge of thorns (S-1): three small dry cracks and a dull tear, no two alike, over before the next */
+  nibble(core, _k, n = 0) {
+    const t = core.ctx.currentTime, d = out(core, 0.8), k = 1 + 0.09 * Math.sin(n * 2.4);
+    for (const [at, peak, f, dec] of [[0, 0.5, 2300 * k, 0.03], [0.026, 0.3, 3100 * k, 0.022], [0.05 + 0.006 * (n % 3), 0.4, 1750 * k, 0.04]] as const) noise(core, { t: t + at, type: 'bandpass', f0: f, q: 1.1, peak, dec, dst: d });
+    tone(core, { t, type: 'triangle', f0: 210, f1: 90, sweep: 0.07, dec: 0.08, peak: 0.16, dst: d });
+  },
+  /** [W8-PITCH-2] a thick thorn is about to tear loose (S-1): dry wood under strain, a second long, in little jerks, higher as it goes */
+  thornCreak(core) {
+    const t = core.ctx.currentTime, d = out(core, 0.8);
+    for (let i = 0; i < 9; i++) { const at = t + 0.02 + i * 0.105 - 0.004 * i * (i % 3), u = i / 8, f = 620 + 430 * u; noise(core, { t: at, type: 'bandpass', f0: f, f1: f * 1.12, q: 7, peak: 0.5 + 0.12 * u, attack: 0.012, dec: 0.06, dst: d }); tone(core, { t: at, type: 'triangle', f0: f * 0.5, f1: f * 0.56, attack: 0.012, dec: 0.05, peak: 0.05 + 0.02 * u, dst: d }); }
+  },
   /** [ENG-SWIM] one slow beat of very large wings a way off (8-6's second shadow): a soft push of air down, and a smaller one as they come up. Nothing in it is a knock: he may just think he heard it */
   sheBeats(core) {
     const t = core.ctx.currentTime, d = out(core, 1.1);
@@ -442,6 +453,40 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t, type: 'bandpass', f0: 700 * f, f1: 980 * f, q: 1.6, peak: 0.14, attack: 0.3, dec: 0.5, dst: d, pink: true });
     noise(core, { t: t + 1.1, type: 'bandpass', f0: 1250 * f, f1: 560 * f, q: 1.1, peak: 0.24, attack: 0.18, dec: 0.75, dst: d, pink: true });
     if (two) tone(core, { t: t + 1.2, f0: 1480, f1: 1050, sweep: 0.6, attack: 0.12, dec: 0.5, peak: 0.05, dst: d });
+  },
+  /** [ENG-STEPFOOT] something tickles in a mountain's throat (pieces/bentTreePiece.ts). `arg` 0: "hck", a short catch, shut at both ends; 1: the cough, "HAAA", with the air and the soot after it */
+  mountainCough(core, _k, arg = 0) {
+    const t = core.ctx.currentTime, d = out(core, arg ? 0.75 : 0.5);
+    if (!arg) {
+      noise(core, { t, type: 'bandpass', f0: 1500, f1: 620, q: 1.6, peak: 0.5, attack: 0.004, dec: 0.07, dst: d });
+      throat(core, d, { t: t + 0.03, len: 0.15, f0: 150, f1: 235, mouth: [[520, 5, 1], [1150, 6, 0.7]], peak: 0.6, attack: 0.02 });
+      return;
+    }
+    noise(core, { t, type: 'bandpass', f0: 2100, f1: 420, q: 0.7, peak: 0.6, attack: 0.012, dec: 0.75, dst: d, pink: true });
+    throat(core, d, { t, len: 0.7, f0: 190, f1: 74, mouth: [[760, 4, 1], [1240, 5, 0.8], [2500, 5, 0.25]], peak: 0.75, attack: 0.03, rattle: 33 });
+    tone(core, { t, f0: 92, f1: 38, sweep: 0.4, attack: 0.005, dec: 0.6, peak: 0.45, dst: d });
+    noise(core, { t: t + 0.5, type: 'bandpass', f0: 900, f1: 260, q: 0.8, peak: 0.16, attack: 0.3, dec: 1.4, dst: d, pink: true });
+  },
+  /** [ENG-STEPFOOT] the wind leans on a tree: its wood gives, a slow creak that climbs (pieces/bentTreePiece.ts) */
+  treeCreak(core) {
+    const t = core.ctx.currentTime, d = out(core, 0.4);
+    throat(core, d, { t, len: 0.55, f0: 118, f1: 190, mouth: [[640, 9, 0.9], [1320, 10, 0.6], [2300, 8, 0.2]], peak: 0.3, attack: 0.08, rattle: 26 });
+  },
+  /** [ENG-STEPFOOT] a whole mountain asleep, one half of a breath, `arg` 0 out, 1 in, 2 a short one out, half a second and faint (pieces/bentTreePiece.ts, whose clock it is): deep and slow. In, a rattle that climbs; out, a long breath that
+   *  falls with a flutter in it. Each is loudest at its middle, as the wind it makes is. Its weight is over 400 Hz too, where a phone has a voice */
+  mountainSnore(core, _k, kind = 0) {
+    // (3 and 4: out and in from far off, heard at its foot before anybody has felt it)
+    const c = core.ctx, t = c.currentTime, arg = kind % 3, d = out(core, kind > 2 ? 0.2 : 0.7), secs = arg === 2 ? 0.55 : 1.6, swell = c.createGain(), hump = new Float32Array(new ArrayBuffer(33 * 4));
+    // (the wind's own shape, bentTree.ts breathAt: the ear knows its height, eyes shut)
+    for (let i = 0; i < 33; i++) hump[i] = FLOOR + (arg === 1 ? 0.42 : arg === 2 ? 0.8 : 1.15) * Math.sin((Math.PI * i) / 32) ** 1.6;
+    swell.gain.setValueCurveAtTime(hump, t, secs); swell.connect(d);
+    if (arg === 1) {
+      throat(core, swell, { t, len: secs, f0: 58, f1: 82, mouth: [[430, 4, 1], [820, 5, 0.75], [1500, 6, 0.25]], peak: 0.5, attack: 0.1, rattle: 15 });
+      noise(core, { t, type: 'bandpass', f0: 380, f1: 820, q: 1.3, peak: 0.24, attack: 0.8, dec: 3, dst: swell, pink: true });
+      return;
+    }
+    noise(core, { t, type: 'bandpass', f0: 900, f1: 300, q: 0.9, peak: 0.34, attack: arg ? 0.2 : 0.8, dec: 3, dst: swell, pink: true });
+    throat(core, swell, { t, len: secs, f0: 70, f1: 46, mouth: [[380, 4, 1], [700, 5, 0.5]], peak: 0.14, attack: 0.1, rattle: 9 });
   },
   /** [ENG-W9HEAT] steam (pieces/heatPiece.ts). `arg` 0: one hot foot comes down, a very small "tss"; 1: something cool has him at last, a long "pssshh" that falls and thins out. Its weight is at 3 to
    *  6 kHz, clear of his footsteps and the music's tune */

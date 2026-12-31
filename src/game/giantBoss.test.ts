@@ -9,11 +9,11 @@ import { generateStage } from './stageGenerator.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { validateStage } from './levelCheck.ts';
 
-const drake = bossDefFor(9);
+const giant = bossDefFor(10); // (a giant for the rules of all: the Drake was it, till nobody fought him; ENG-W5F, 12-30)
 const floor = 560;
 const mk = (state: 'idle' | 'tell' | 'act' | 'rec' | 'stun' | 'roar' | 'dying', facing: 1 | -1 = 1): BossEntity => {
   const b = {
-    id: 1, type: 'boss', x: 1500, y: floor - drake.h / 2, vx: 0, vy: 0, width: drake.w, height: drake.h, hp: 48, maxHp: 48,
+    id: 1, type: 'boss', x: 1500, y: floor - giant.h / 2, vx: 0, vy: 0, width: giant.w, height: giant.h, hp: 48, maxHp: 48,
     facing, patrolMinX: 0, patrolMaxX: 0, attackCooldown: 0, telegraphTimer: 0, isAttacking: false,
     animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0, phase: 1, phaseMax: 3,
     specialAttackTimer: 0, shieldActive: false, dialogueIntro: '', ai: newBrain(),
@@ -28,68 +28,14 @@ test('the weak point is open only in the opening after a move, or while stunned'
 });
 
 test('the weak point sits on the head side and follows the way the boss faces', () => {
-  const r = weakRect(mk('rec', 1), drake, floor)!;
-  const l = weakRect(mk('rec', -1), drake, floor)!;
+  const r = weakRect(mk('rec', 1), giant, floor)!;
+  const l = weakRect(mk('rec', -1), giant, floor)!;
   assert.ok(r.x + r.w / 2 > 1500 && l.x + l.w / 2 < 1500);
-  assert.equal(weakRect(mk('rec'), { ...drake, weak: undefined, weakByMove: undefined, weakStun: undefined }, floor), null, 'a boss without a weak point can be hit anywhere');
-});
-
-test('the Drake is a giant whose head can be reached with a double jump from the floor', () => {
-  assert.ok((drake.scale ?? 1) >= 3 && drake.w >= 400);
-  const r = weakRect(mk('rec'), drake, floor)!;
-  const bottomAboveFloor = floor - (r.y + r.h);
-  assert.ok(bottomAboveFloor <= DOUBLE_RISE, `head bottom ${bottomAboveFloor} vs double jump ${DOUBLE_RISE}`);
-  assert.ok(bottomAboveFloor > 60, 'it is high enough that a ledge helps');
-  // the head is inside the body box, so a strike that lands on it also counts as touching the boss
-  const bodyTop = floor - drake.h;
-  assert.ok(r.y >= bodyTop - 20);
-});
-
-test('the Drake bar: one segment per hit, two hit points a hit, and it fits its arena', () => {
-  assert.equal(drake.hp, (drake.hits ?? 0) * 2);
-  const stage = generateStage(generateAllLevels().find((l) => l.id === '9-10')!);
-  const a = stage.arena!;
-  assert.ok(a.right - a.left >= drake.w + 700, 'room to run around a giant');
-  assert.equal(stage.boss!.maxHp, drake.hp);
-  assert.ok(stage.boss!.x + drake.w / 2 <= a.right, 'it starts inside the fence');
-  assert.equal(validateStage(stage).ok, true);
+  assert.equal(weakRect(mk('rec'), { ...giant, weak: undefined, weakByMove: undefined, weakStun: undefined }, floor), null, 'a boss without a weak point can be hit anywhere');
 });
 
 import { SAFE } from './physics.ts';
 import { PILLAR } from './sovereignFight.ts';
-
-test('every ledge of the Drake lair can be reached from the floor or from a ledge before it', () => {
-  const spans = (drake.perches ?? []).map((p) => ({ x0: p.dx - (p.moving?.range ?? 0), x1: p.dx + p.w + (p.moving?.range ?? 0), up: p.up }));
-  assert.ok(spans.length >= 4, 'several ledges, not one perch');
-  const reached = [{ x0: -1e9, x1: 1e9, up: 0 }];
-  for (const s of spans) {
-    const ok = reached.some((r) => {
-      const rise = s.up - r.up;
-      const gap = Math.max(0, s.x0 - r.x1, r.x0 - s.x1);
-      return (rise <= SAFE.rise1 && gap <= SAFE.gap1) || (rise <= SAFE.rise2 && gap <= SAFE.gap2 * 0.7);
-    });
-    assert.ok(ok, `ledge at ${s.x0}-${s.x1}, ${s.up} up, cannot be reached`);
-    reached.push(s);
-  }
-  // the highest ledge puts a hero's feet near the head, so the weak point is reachable from it with one jump to spare
-  const top = Math.max(...spans.map((s) => s.up));
-  const head = drake.weak!;
-  assert.ok(top >= head.dy - head.h / 2, 'the high perch reaches the head');
-});
-
-test('the lair floods at 35%: two warned lava strips that grow from the fences', () => {
-  const b = mk('idle');
-  const hazards: import('./bossAI.ts').BossHazard[] = [];
-  const texts: string[] = [];
-  const ctx = { arena: { left: 760, right: 2160, floor: 560 }, hazards, text: (m: string) => texts.push(m), shake: () => {} } as unknown as import('./bossAI.ts').BossCtx;
-  drake.onPhase!(2, b, ctx);
-  assert.equal(hazards.length, 0, 'nothing happens at 70%');
-  drake.onPhase!(3, b, ctx);
-  assert.equal(hazards.length, 2);
-  assert.ok(hazards.every((h) => h.kind === 'strip' && h.warn > 1 && (h.growTo ?? 0) >= 150));
-  assert.deepEqual(hazards.map((h) => h.dir).sort(), [-1, 1]);
-});
-
 import { makeHazard, stepHazards } from './bossAI.ts';
 
 test('a lava strip waits for its warning, then grows from the fence and stays', () => {
@@ -241,7 +187,7 @@ test('each phase adds one World 1 move: little snakes, then the stump cracks; a 
 // no two lairs share a layout: the ledges of every giant differ from the others'
 test('every giant boss has its own layout', () => {
   const sig = (w: number) => JSON.stringify((bossDefFor(w).perches ?? []).map((p) => [Math.round(p.dx / 100), Math.round(p.up / 50), p.kind ?? (p.moving ? 'm' : 's')]));
-  const giants = [1, 2, 4, 9].filter((w) => bossDefFor(w).perches?.length);
+  const giants = [1, 2, 4, 5, 6, 10].filter((w) => bossDefFor(w).perches?.length);
   assert.equal(new Set(giants.map(sig)).size, giants.length);
 });
 

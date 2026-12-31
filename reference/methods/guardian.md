@@ -21,7 +21,7 @@ The frame is `src/game/guardian.ts`; its header says what it does and why. The g
 
 7-10 and 8-10 keep their own frames and are not on this one.
 
-**The help line again** (`GuardianRow.helpAgain: true`; the lead for S-1, 12-29): while he still does not do it, after three more misses or 20 s without getting on, three times at most a round. Unset: once a round, as before.
+**The help line again** (the lead, 12-30): in every row, on both settings: while he gets nothing, after three more misses or 17 s, a thumb on the glass or none, without end; two `help` lines of one round take turns; it stops the moment he gets one. `GuardianRow.helpAgain` asks for nothing any more. **Easy gives the round** after 6 misses or 60 s without getting on, a thumb on the glass or none (`GUARD.gives`); on Normal the round waits, and nobody is punished for standing. `guardianFair.test.ts` asks both of every guardian.
 **A short push is no tap** (12-29): a touch that turns him round was for turning; it throws, taps or answers nothing.
 **Every step** (`GuardianCast.runs(host, g, dt)`, as W8-PITCH-2 named it, 12-29): for what only the host can do, and for what is heard between the events (the cat's landing, his purr).
 
@@ -44,10 +44,16 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 | `cuts`, `lifts` | word, round | ENG-W5G | a word this moment, said in the row; rising air |
 | `drifts`; `won` and the card in the game (`GuardCard.tsx`, `GUARD.card`) | cast, row | DIRECT-64 | the country goes by; his own line over the last picture |
 | `FocusBox.holds` | `look` | DIRECT-64 | with still 'both': no flight moves the view |
+| `wants(g)` | cast | ENG-W6BASKET | what Dot's card must leave to be seen: one place that stands still (his face and what the round is played on). A box that moves makes the card run |
+| Dot keeps off his face and his open words | frame, for all | ENG-W6BASKET | nothing to do: `mouth().head` says where his face is, the bubble its own box (`guideFaces`); she hovers on neither, and no card lies on them. guardianDot.test.ts plays every guardian for it |
+| `stand(g)` | cast | ENG-W6BASKET | a place of her own for Dot while her card is up, where the whole room is wanted (`wants`) and there is none beside Pokey. She comes and goes on that side |
 | `mouth().mid` | cast | ENG-W6LIGHTS | the bubble beside its tail |
 | hands: `pull`, `ducks`, `holds` | `GuardDoes`, guardianPlay, guardplay.mjs | ENG-W6BASKET, ENG-W5F, ENG-W5G | |
 
 **His line is said once** (DIRECT-64, the lead 12-29): a row with `won` has it on the card; storyBosses.ts then says `won: ''`, and the talk after it has his name alone. `guardianFaults` says so where it is forgotten.
+
+**WHAT DOT AND POKEY SAY IS READ OFF THE REAL SCREEN** (W8-PITCH-2, S-1, 12-30; three faults the toy page cannot show). (1) A thought cut short by a turn or a lost life is taken off the page too (`GuardianPiece.asideOver`); it used to come out in the next help's place. (2) A word with `when: 'help'` goes to the page as help, so the second and third asking are seen (`says(text, who, true)`); they were dropped as said before. Nobody has to do anything for (1) and (2). (3) Dot is away through World 7: there the real game says no line of hers, so a guardian's help there has `who: 'Pokey'`.
+**WHAT DOT AND POKEY SAY IS READ OFF THE REAL SCREEN** (W8-PITCH-2, S-1, 12-30; three faults the toy page cannot show). (1) A thought cut short by a turn or a lost life is taken off the page too (`GuardianPiece.passes`); it used to come out in the next help's place. (2) A word with `when: 'help'` goes to the page as help, so the second and third asking are seen (`says(text, who, true)`); they were dropped as said before. Nobody has to do anything for (1) and (2). (3) Dot is away through World 7: there the real game says no line of hers, so a guardian's help there has `who: 'Pokey'`.
 
 **THE COLLAR STAYS ON** (the lead, 12-30): a guardian who is freed keeps his collar. It never falls, cracks or opens: World 10 shows how all of them do, and that must stay the first time. Where a cast paints its glow: it goes out as he is freed, and comes back faintly in the last picture.
 

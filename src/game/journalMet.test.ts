@@ -3,7 +3,7 @@
 // and the eaglets' card retired whole: REL-48, 12-19)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PREDATOR_ALSO_IN, ROAD_STAGES } from './journalMet.ts';
+import { GONE, PREDATOR_ALSO_IN, ROAD_STAGES } from './journalMet.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage } from './stageGenerator.ts';
 import { levelConfig } from './realPlay.ts';
@@ -32,6 +32,9 @@ test("every animal's card can be earned: a stage lays it, a guardian calls it in
   for (const l of generateAllLevels()) for (const e of generateStage(l).enemies) met(e.type, l.worldIndex);
   for (const [w, kinds] of Object.entries(BOSS_MINIONS)) for (const k of kinds) met(k, Number(w));
   for (const [k, stages] of Object.entries(PREDATOR_ALSO_IN)) for (const s of stages!) met(k, Number(s.split('-')[0]));
-  assert.deepEqual(PREDATORS.map((k) => [k, PREDATOR_ENTRIES[k].first]), PREDATORS.map((k) => [k, first.get(k)]));
+  // (one that is laid nowhere any more belongs on the GONE list: its card stays with whoever met it, and the medal does not ask for it)
+  assert.deepEqual([...GONE].sort(), PREDATORS.filter((k) => !first.has(k)).sort());
+  const still = PREDATORS.filter((k) => first.has(k));
+  assert.deepEqual(still.map((k) => [k, PREDATOR_ENTRIES[k].first]), still.map((k) => [k, first.get(k)]));
   assert.ok(!PREDATORS.includes('frog' as never) && !('frog' in JOURNAL_CARDS), 'and the frog has none');
 });

@@ -266,7 +266,7 @@ const GATES_DAY = chapter({ name: 'WORLD 9 · THE OPEN GATES', w: 10, m: 'storm'
     withFalls: 'Come up, sloth. The General has counted every step you took, and every fall. {N} of them. There are a thousand more. The General is not tired. The General is never tired.',
   }),
   D('He counted your steps, Pokey. That\'s... I don\'t know what that is. That\'s a hobby. That\'s a very concerning hobby.', `P:worried@.3 D@.6^.4 FL@.385^.44*.8> ${GATE_WALL}`, { cue: 'comedy', i: 0.4, p: GATE_VIEW }),
-  N('Pokey looked up the thousand steps. Then he looked at the petal on his wrist, which had begun, faintly, to glow.', `P:determined@.3 FL@.385^.44*.8> ${GATE_WALL}`, { cue: 'resolve', i: 0.5, sting: 'cliffhanger', p: { ...GATE_VIEW, fx: [{ at: 0.8, kind: 'glints', x: 0.3, y: 0.8 }] } }),
+  N('Pokey looked up the thousand steps. Then he looked at the petal on his wrist. It was glowing brighter now.', `P:determined@.3 FL@.385^.44*.8> ${GATE_WALL}`, { cue: 'resolve', i: 0.5, sting: 'cliffhanger', p: { ...GATE_VIEW, fx: [{ at: 0.8, kind: 'glints', x: 0.3, y: 0.8 }] } }),
 ]);
 
 export const GATES: StoryPanel[] = [...NIGHT, ...GATES_DAY];

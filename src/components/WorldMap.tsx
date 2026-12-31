@@ -15,7 +15,7 @@ import { HeroPose } from './HeroPose.tsx';
 import { KitPiece } from './icons/index.tsx';
 import { PaintedIcon, paint, type PaintedName } from './icons/PaintedIcon.tsx';
 import { Crest } from './icons/Crest.tsx';
-import { stageTypeInfo } from './icons/stageTypes.ts';
+import { stageTypeInfo, stageWord } from './icons/stageTypes.ts';
 import { MEECA_STAGE_ID } from '../game/extraStages.ts';
 import { TRAILS, TRAILS_SIZE } from '../game/trailsData.ts';
 import { trailStamps, type TrailStamp } from './mapTrail.ts';
@@ -198,7 +198,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
   };
   const pickWorld = (id: number) => {
     if (!worldUnlocked(id)) {
-      setLockedMsg(`Beat World ${id - 1}'s boss to open World ${id}`);
+      setLockedMsg(`Finish World ${id - 1} to open World ${id}`);
       return;
     }
     setActiveWorldId(id);
@@ -206,6 +206,11 @@ export const WorldMap: React.FC<WorldMapProps> = ({
   };
   const cleared = worldLevels.filter((l) => l.completed).length;
   const worldStars = worldLevels.reduce((a, l) => a + (l.stars || 0), 0);
+  const hollow = secretFound && onPlaySecret ? (
+    <button type="button" className="st-btn wm-secret" onClick={onPlaySecret}>
+      <PaintedIcon name="leaf" size={22} /> Thornbark's Hollow
+    </button>
+  ) : null;
 
   return (
     <div className="wm fixed inset-0 z-40 bg-[#10241a] flex flex-col select-none font-game text-white overflow-hidden">
@@ -272,7 +277,6 @@ export const WorldMap: React.FC<WorldMapProps> = ({
           const open = lvl.unlocked || firstOf(lvl);
           const size = isBoss ? bossSize : nodeSize;
           const sel = lvl.id === picked?.id;
-          const type = stageTypeInfo(lvl.objectiveType);
           const isNext = i === nextIdx;
           // Pokey stands on the node's top edge; near the top of the trail he is drawn a little smaller so he never rides up under the title
           const pokeyH = Math.round(Math.max(nodes.wide && box.h < 130 ? 36 : 44, Math.min(70, p.y - size / 2 + 6)));
@@ -289,7 +293,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                 className={`map-node ${open ? (lvl.completed ? 'done' : 'ready') : 'locked'} ${isBoss ? 'boss' : ''} ${sel ? 'sel' : ''} ${isNext ? 'next' : ''}`}
                 data-type={lvl.objectiveType}
                 style={{ left: p.x - size / 2, top: p.y - size / 2, width: size, height: size, ['--i' as string]: i }}
-                aria-label={`Stage ${lvl.id}: ${lvl.name}, ${lvl.map?.word ?? type.label}${lvl.completed ? `, ${lvl.stars} stars` : open ? '' : ', locked'}`}
+                aria-label={`Stage ${lvl.id}: ${lvl.name}, ${stageWord(lvl)}${lvl.completed ? `, ${lvl.stars} stars` : open ? '' : ', locked'}`}
               >
                 {isBoss ? (
                   <Crest world={lvl.worldIndex} size={size} locked={!open} className="map-crest" />
@@ -326,7 +330,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
               <div className="wm-card-k">
                 {picked.miniIndex !== 10 && <PaintedIcon name={(picked.map?.icon as PaintedName | undefined) ?? paint(stageTypeInfo(picked.objectiveType).icon)} size={20} />}
                 <span>
-                  Stage {picked.id} &middot; {picked.map?.word ?? stageTypeInfo(picked.objectiveType).label}
+                  Stage {picked.id} &middot; {stageWord(picked)}
                 </span>
               </div>
               <div className="wm-card-name">{picked.name}</div>
@@ -371,6 +375,8 @@ export const WorldMap: React.FC<WorldMapProps> = ({
 
       {worldsOpen && (
         <Popup title="Worlds" label="Choose a world" onClose={() => setWorldsOpen(false)} wide kicker={`${totalStars} of ${allStars} stars in all`}>
+          {/* (found and not yet free: over the worlds, where it is seen at once; upright it lay under the list's edge. After that at its foot: W8-PITCH-2, 12-30) */}
+          {!thornHeart && hollow}
           <div className="wm-worlds">
             {WORLDS_DATA.map((w) => {
               const open = worldUnlocked(w.id);
@@ -392,7 +398,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                   <span className="wm-world-t">
                     <small>World {w.id}</small>
                     <b>{w.name}</b>
-                    <i>{open ? (done >= all ? 'All cleared!' : `${done} of ${all} cleared`) : `Beat World ${w.id - 1}'s boss`}</i>
+                    <i>{open ? (done >= all ? 'All cleared!' : `${done} of ${all} cleared`) : `Finish World ${w.id - 1} first`}</i>
                   </span>
                   {!open && <PaintedIcon name="lock" size={24} />}
                   {open && done >= all && <PaintedIcon name="crown" size={24} />}
@@ -400,11 +406,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
               );
             })}
           </div>
-          {secretFound && onPlaySecret && (
-            <button type="button" className="st-btn wm-secret" onClick={onPlaySecret}>
-              <PaintedIcon name="leaf" size={22} /> Thornbark's Hollow
-            </button>
-          )}
+          {thornHeart && hollow}
         </Popup>
       )}
       {howOpen && <HowToPlay onClose={() => setHowOpen(false)} />}

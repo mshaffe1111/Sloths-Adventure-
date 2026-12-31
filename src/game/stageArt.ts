@@ -10,6 +10,7 @@
  * stage (stageSheets.ts 'stage-art', 'gate:<w>', 'pit-water:<w>'). Every draw returns false until its sheet is in.
  * Code adds only small touches: a soft glow behind what is lit, a pulse, the pennant's flutter and a short bounce when it is reached.
  */
+import { farView } from './farView.ts';
 import { layHour, skyHour, skyHourKey } from './skyHours.ts'; // (ENG-W6A)
 import { trackAtlas } from './atlasLoader.ts';
 import { skinGate } from './sheetSkin.ts';
@@ -171,7 +172,7 @@ export function drawCheckpointArt(ctx: CanvasRenderingContext2D, x: number, grou
   ctx.drawImage(src, ox, oy, poleW * b, sh, left, top, poleW * k, f.h * k);
   // the pennant in slices: lit it flutters, unlit it only stirs
   const amp = reached ? 3.2 : 0.9;
-  const sl = 8;
+  const sl = farView.on ? 64 : 8;
   for (let sx = poleW; sx < f.w; sx += sl) {
     const w = Math.min(sl, f.w - sx);
     const u = (sx - poleW) / (f.w - poleW);

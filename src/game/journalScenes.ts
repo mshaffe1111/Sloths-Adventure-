@@ -6,32 +6,25 @@
  * A scene is drawn in game units: a view 300 wide and 187.5 high (the demo box is 16:10), the floor at y = 160, so Pokey is the size he
  * is in a stage relative to everything around him. The component (JournalDemo.tsx) scales it to the box.
  */
-import type { Collectible, Enemy, Platform, PlayerState } from './types.ts';
+import type { Enemy, Platform, PlayerState } from './types.ts';
 import type { BossEntity } from './types.ts';
 import type { DemoId } from './movesJournal.ts';
-import { demoPlayer } from './miloVariants.ts';
-import { drawHeroDemo } from './heroSprite.ts';
-import { drawBankArt, drawBranchArt, drawBushArt, drawKitPiece, drawLogArt, drawSwingLianaArt } from './protoArt.ts';
+import { drawBranchArt, drawBushArt, drawKitPiece, drawLogArt, drawSwingLianaArt, firstKitReady, paintedKitEnabled } from './protoArt.ts';
 import { VINE_HANG } from './heroVine.ts';
 import { drawRopeAlong } from './ropeArt.ts';
 import { HANG_DROP } from './rope.ts';
-import { drawGoldSnake } from './goldSnake.ts';
-import { drawSnakeSprite } from './snakeSprite.ts';
-import { drawTreeSnake, drawHarpyEagle, drawHazardEntity } from './creatures.ts';
-import { drawEagleSprite } from './eagleSprite.ts';
-import { drawSpiderSprite } from './spiderSprite.ts';
 import { drawBoaSprite } from './boaSprite.ts';
 import { drawBoa } from './predators.ts';
-import { drawCollectible } from './vectorArt.ts';
 import { drawGlideLeaf } from './glide.ts';
 import { drawGlideSprite } from './leafSprites.ts';
 import { venomRig } from './venomRig.ts';
 import { newBrain } from './bossAI.ts';
-import { trackAtlas } from './atlasLoader.ts';
 import { FONT_UI } from './fonts.ts';
 import { withHurtFlash, withWash } from './hurtFlash.ts';
 import { MOSS_TINT } from './sweepPose.ts';
 import { gateArtReady, stageArtReady } from './stageArt.ts';
+import { FLOOR, SCENE_H, SCENE_W, TAU, arc, backdrop, bang, clamp01, eagle, foe, ground, item, lerp, loadBackdrop, pit, pokey, run, snake, sparkle, swingAt, tapRing, vyOf } from './journalStage.ts';
+import { ROAD_LEN, drawRoadScene, isRoadScene, warmRoadScenes } from './journalRoadScenes.ts';
 
 /**
  * Start loading the painted sheets the scenes draw from (the journal opens: HowToPlay.tsx): the backdrop, World 1's exit gate and the
@@ -41,184 +34,34 @@ export function warmJournalArt(): void {
   stageArtReady();
   gateArtReady(1);
   loadBackdrop();
+  warmRoadScenes();
 }
 
-export const SCENE_W = 300;
-export const SCENE_H = 187.5;
-const FLOOR = 160;
-const TAU = Math.PI * 2;
+export { SCENE_H, SCENE_W };
 
 /** how long each scene runs before it starts again (s) */
 export const SCENE_LEN: Record<DemoId, number> = {
   run: 3, jump: 2.6, double: 3, duck: 3.2, gap: 2.8, glide: 3.6,
-  punch: 2.4, kick: 2.4, mega: 3, stomp: 2.8, nostomp: 2.4, bird: 3.2, big: 3, boss: 5.2,
+  punch: 2.4, kick: 2.4, mega: 3, stomp: 2.8, bird: 3.2, big: 3, boss: 5.2,
   climb: 3.2, swing: 3.2, bounce: 2.2, shimmy: 3.6,
-  hide: 4.2, sleepers: 3.4,
-  water: 3.2, crumble: 3.2, moving: 4, collapse: 3, drops: 3.4,
+  hide: 4.2,
+  water: 3.2, crumble: 3.2, moving: 4, collapse: 3,
   shrine: 3, goals: 3.6, heart: 2.6, power: 2.8, flag: 3, cage: 3.2, finds: 3, ferns: 3.6,
+  ...ROAD_LEN,
 };
-
-// ───────────── the backdrop ─────────────
-
-const BG_URL = new URL('../assets/backdrops/w1c-mid.webp', import.meta.url).href;
-let bg: HTMLImageElement | null = null;
-let bgReady = false;
-function loadBackdrop() {
-  if (!bg && typeof Image !== 'undefined') {
-    bg = new Image();
-    trackAtlas(bg, BG_URL, () => { bgReady = true; }, () => { bg = null; });
-  }
-}
-function backdrop(ctx: CanvasRenderingContext2D) {
-  loadBackdrop();
-  const g = ctx.createLinearGradient(0, 0, 0, SCENE_H);
-  g.addColorStop(0, '#2f5a3a');
-  g.addColorStop(1, '#173323');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, SCENE_W, SCENE_H);
-  const soft = softBackdrop();
-  if (soft) ctx.drawImage(soft, 0, 0, SCENE_W, SCENE_H);
-}
-
-/** a slice of the World 1 canopy painting, softened and dimmed so its trunks stay behind the action (made once, then reused) */
-let softBg: HTMLCanvasElement | null = null;
-function softBackdrop(): HTMLCanvasElement | null {
-  if (softBg) return softBg;
-  if (!bg || !bgReady || typeof document === 'undefined') return null;
-  const c = document.createElement('canvas');
-  c.width = 600;
-  c.height = 375;
-  const x = c.getContext('2d');
-  if (!x) return null;
-  const iw = bg.naturalWidth;
-  const ih = bg.naturalHeight;
-  x.filter = 'blur(3px) saturate(0.85)';
-  x.drawImage(bg, iw * 0.3, ih * 0.18, iw * 0.42, ih * 0.62, -8, -8, c.width + 16, c.height + 16);
-  x.filter = 'none';
-  x.fillStyle = 'rgba(10, 30, 18, 0.34)';
-  x.fillRect(0, 0, c.width, c.height);
-  softBg = c;
-  return c;
-}
-
-/** the ground, from x0 to x1 (painted moss bank, or a plain earth band until the kit loads) */
-function ground(ctx: CanvasRenderingContext2D, x0 = -10, x1 = SCENE_W + 10) {
-  ctx.fillStyle = '#3a2a17';
-  ctx.fillRect(x0, FLOOR, x1 - x0, SCENE_H - FLOOR);
-  const p = { id: 0, x: x0, y: FLOOR, width: x1 - x0, height: 60, type: 'solid' } as Platform;
-  if (!drawBankArt(ctx, p, { left: x0 > 0, right: x1 < SCENE_W }, true, SCENE_H)) {
-    ctx.fillStyle = '#6aa338';
-    ctx.fillRect(x0, FLOOR - 4, x1 - x0, 8);
-  }
-}
-
-function pit(ctx: CanvasRenderingContext2D, x0: number, x1: number) {
-  const g = ctx.createLinearGradient(0, FLOOR, 0, SCENE_H);
-  g.addColorStop(0, '#0e1d12');
-  g.addColorStop(1, '#050c07');
-  ctx.fillStyle = g;
-  ctx.fillRect(x0, FLOOR - 2, x1 - x0, SCENE_H - FLOOR + 2);
-}
-
-// ───────────── the actors ─────────────
-
-/** Pokey with his feet at (x, y) */
-function pokey(ctx: CanvasRenderingContext2D, now: number, x: number, y: number, over: Partial<PlayerState> = {}) {
-  const p = demoPlayer({ x, y, ...over });
-  drawHeroDemo(ctx, p, now);
-}
-
-let eid = 1;
-function foe(type: string, x: number, feet: number, w: number, h: number, over: Partial<Enemy> = {}): Enemy {
-  return {
-    id: eid++, type, x, y: feet - h / 2, vx: 0, vy: 0, width: w, height: h, hp: 1, maxHp: 1, facing: -1, patrolMinX: x - 40, patrolMaxX: x + 40,
-    attackCooldown: 1, telegraphTimer: 0, isAttacking: false, animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0, ...over,
-  } as Enemy;
-}
-function snake(ctx: CanvasRenderingContext2D, now: number, e: Enemy) {
-  e.animTimer = now;
-  if (!drawGoldSnake(ctx, e, now) && !drawSnakeSprite(ctx, e, now)) drawTreeSnake(ctx, e, now);
-}
-function eagle(ctx: CanvasRenderingContext2D, now: number, e: Enemy) {
-  e.animTimer = now;
-  if (!drawEagleSprite(ctx, e, now)) drawHarpyEagle(ctx, e, now);
-}
-
-function item(ctx: CanvasRenderingContext2D, now: number, type: Collectible['type'], x: number, y: number, over: Partial<Collectible> = {}) {
-  drawCollectible(ctx, { id: 1, type, x, y, collected: false, bobPhase: 0, ...over } as Collectible, now, 1, 1);
-}
-
-/** a puff of sparkles at (x, y), for u in 0..1 */
-function sparkle(ctx: CanvasRenderingContext2D, x: number, y: number, u: number, color = '#fde68a') {
-  if (u <= 0 || u >= 1) return;
-  ctx.save();
-  ctx.globalAlpha = 1 - u;
-  ctx.fillStyle = color;
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * TAU;
-    const r = 6 + u * 22;
-    ctx.beginPath();
-    ctx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, 2.4 * (1 - u) + 0.8, 0, TAU);
-    ctx.fill();
-  }
-  ctx.restore();
-}
-
-/** a white star where a blow lands, for u in 0..1 */
-function bang(ctx: CanvasRenderingContext2D, x: number, y: number, u: number) {
-  if (u <= 0 || u >= 1) return;
-  ctx.save();
-  ctx.globalAlpha = 1 - u;
-  ctx.fillStyle = '#fff7d6';
-  ctx.translate(x, y);
-  ctx.scale(0.6 + u * 0.8, 0.6 + u * 0.8);
-  ctx.beginPath();
-  for (let i = 0; i < 10; i++) {
-    const r = i % 2 ? 4 : 11;
-    const a = (i / 10) * TAU;
-    if (i) ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-    else ctx.moveTo(r, 0);
-  }
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-}
-
-/** a thumb ripple: where the tap goes */
-function tapRing(ctx: CanvasRenderingContext2D, x: number, y: number, u: number) {
-  if (u <= 0 || u >= 1) return;
-  ctx.save();
-  ctx.globalAlpha = 1 - u;
-  ctx.strokeStyle = '#7ee2a8';
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.arc(x, y, 6 + u * 18, 0, TAU);
-  ctx.stroke();
-  ctx.restore();
-}
-
-// ───────────── motion helpers ─────────────
-
-const clamp01 = (u: number) => Math.max(0, Math.min(1, u));
-const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
-/** a jump arc's height (0 at the ends, `h` at the top) for s in 0..1 */
-const arc = (s: number, h: number) => 4 * h * clamp01(s) * (1 - clamp01(s));
-/** the jump's vertical speed sign, for the pose (rising: negative) */
-const vyOf = (s: number) => (s < 0.5 ? -400 : 400);
-const run = (t: number, speed = 9) => ({ vx: 285, walkCycle: t * speed });
-/** an attack pose for `dur` seconds from `at` */
-function swingAt(t: number, at: number, move: 'jab' | 'cross' | 'hook' | 'kick' | 'mega', dur = 0.32): Partial<PlayerState> {
-  const u = (t - at) / dur;
-  if (u < 0 || u > 1) return {};
-  const kick = move === 'kick';
-  return { punching: !kick, kicking: kick, punchTimer: dur * (1 - u), kickTimer: dur * (1 - u), attackType: kick ? 'kick' : move === 'mega' ? 'mega' : 'punch', attackMove: move, attackU: u };
-}
 
 // ───────────── the scenes ─────────────
 
 /** draw scene `id` at loop time t (s), with `now` the clock the sprites animate by */
 export function drawScene(ctx: CanvasRenderingContext2D, id: DemoId, t: number, now: number) {
   backdrop(ctx);
+  if (isRoadScene(id)) {
+    drawRoadScene(ctx, id, t, now);
+    return;
+  }
+  // (the two pages with a log: after a level of a world that does without World 1's sheet it is asked for only here, and a plain brown bar lay there for a fifth of a second. The wood alone till it is in,
+  //  2 s at the most: firstKit.ts, ENG-W6LEAF)
+  if ((id === 'water' || id === 'moving') && now < 2 && paintedKitEnabled() && !firstKitReady()) return;
   switch (id) {
     case 'run': {
       ground(ctx);
@@ -303,30 +146,26 @@ export function drawScene(ctx: CanvasRenderingContext2D, id: DemoId, t: number, 
     case 'punch':
     case 'kick':
     case 'mega':
-    case 'nostomp':
     case 'big': {
       ground(ctx);
       const big = id === 'big';
-      const ex = id === 'nostomp' ? 168 : big ? 196 : 216;
-      const hits = id === 'punch' ? [0.35, 0.95, 1.55] : id === 'kick' ? [0.5, 1.5] : id === 'mega' ? [1.55] : id === 'big' ? [0.4, 1.2, 2.0] : [0.6];
+      const ex = big ? 196 : 216;
+      const hits = id === 'punch' ? [0.35, 0.95, 1.55] : id === 'kick' ? [0.5, 1.5] : id === 'mega' ? [1.55] : [0.4, 1.2, 2.0];
       const moves: Array<'jab' | 'cross' | 'hook' | 'kick' | 'mega'> =
-        id === 'punch' ? ['jab', 'cross', 'hook'] : id === 'kick' ? ['kick', 'kick'] : id === 'mega' ? ['mega'] : id === 'big' ? ['kick', 'hook', 'kick'] : ['jab'];
+        id === 'punch' ? ['jab', 'cross', 'hook'] : id === 'kick' ? ['kick', 'kick'] : id === 'mega' ? ['mega'] : ['kick', 'hook', 'kick'];
       let over: Partial<PlayerState> = { facing: 1 };
       hits.forEach((h, i) => (over = { ...over, ...swingAt(t, h, moves[i], id === 'mega' ? 0.42 : 0.32) }));
       if (id === 'mega' && t > 0.2 && t < 1.55) over = { ...over, megaCharge: clamp01((t - 0.2) / 1.2) };
       const lastHit = hits.filter((h) => t >= h + 0.12).pop();
       const flash = lastHit !== undefined && t - (lastHit + 0.12) < 0.14 ? 0.12 : 0;
-      const ko = id === 'mega' || id === 'nostomp' ? (t > hits[hits.length - 1] + 0.12 ? t - hits[hits.length - 1] - 0.12 : -1) : -1;
+      const ko = id === 'mega' ? (t > hits[hits.length - 1] + 0.12 ? t - hits[hits.length - 1] - 0.12 : -1) : -1;
       const enemyX = ex + (ko > 0 ? ko * 160 : 0);
       if (ko < 0 || ko < 0.8) {
         ctx.save();
         if (ko > 0) ctx.globalAlpha = Math.max(0, 1 - ko / 0.8);
         // (the white flash on each hit, as in play: hurtFlash.ts)
         withHurtFlash(ctx, flash > 0, enemyX - 90, FLOOR - 110, 180, 130, (ctx) => {
-          if (id === 'nostomp') {
-            const e = foe('spider', enemyX, FLOOR, 34, 22, { hitFlashTimer: flash, facing: -1 });
-            if (!drawSpiderSprite(ctx, e, now, 140)) drawHazardEntity(ctx, e, now);
-          } else if (big) {
+          if (big) {
             const e = foe('boa', enemyX, FLOOR, 58, 26, { hp: 3, maxHp: 3, hitFlashTimer: flash, facing: -1 });
             if (!drawBoaSprite(ctx, e, now)) drawBoa(ctx, e, now);
           } else snake(ctx, now, foe('snake', enemyX, FLOOR, 38, 22, { hitFlashTimer: flash }));
@@ -543,33 +382,6 @@ export function drawScene(ctx: CanvasRenderingContext2D, id: DemoId, t: number, 
       }
       break;
     }
-    case 'sleepers': {
-      ground(ctx);
-      const sx = 228;
-      const hit = 2.15;
-      const x = t < 1.8 ? lerp(30, 152, t / 1.8) : 152;
-      const over: Partial<PlayerState> = t < 1.8 ? { ...run(t, 5), vx: 100 } : { facing: 1, ...swingAt(t, hit, 'hook', 0.36) };
-      const ko = t - hit - 0.12;
-      if (ko < 0.8) {
-        ctx.save();
-        if (ko > 0) ctx.globalAlpha = Math.max(0, 1 - ko / 0.8);
-        snake(ctx, now, foe('snake', sx + Math.max(0, ko) * 120, FLOOR, 38, 22, { asleep: ko < 0, state: ko < 0 ? 'sleep' : undefined, hitFlashTimer: ko > 0 && ko < 0.15 ? 0.1 : 0 } as Partial<Enemy>));
-        ctx.restore();
-      }
-      if (ko < 0) {
-        ctx.save();
-        ctx.fillStyle = '#e8f5ff';
-        ctx.font = `700 12px ${FONT_UI}`;
-        const z = (now * 0.8) % 1;
-        ctx.globalAlpha = 1 - z;
-        ctx.fillText('z', sx + 12 + z * 10, FLOOR - 26 - z * 18);
-        ctx.fillText('Z', sx + 20 + z * 14, FLOOR - 40 - z * 20);
-        ctx.restore();
-      }
-      bang(ctx, sx - 14, FLOOR - 14, (t - hit - 0.1) / 0.3);
-      pokey(ctx, now, x, FLOOR, over);
-      break;
-    }
     case 'water': {
       ground(ctx, -10, 90);
       ground(ctx, 220, SCENE_W + 10);
@@ -654,29 +466,6 @@ export function drawScene(ctx: CanvasRenderingContext2D, id: DemoId, t: number, 
         drawBranchArt(ctx, { id: 0, x: x0, y: FLOOR, width: seg, height: 20, type: 'solid' } as Platform, behind ? 'snapped' : x0 < 120 ? 'creak' : 'whole', since);
       }
       pokey(ctx, now, 150, FLOOR, run(t, 11));
-      break;
-    }
-    case 'drops': {
-      ground(ctx);
-      const snakes = [
-        { x: 222, at: 0.2, hit: 1.15 },
-        { x: 274, at: 0.55, hit: 2.25 },
-      ];
-      for (const s of snakes) {
-        const fall = clamp01((t - s.at) / 0.55);
-        if (t < s.at) continue;
-        const ko = t - s.hit - 0.12;
-        if (ko > 0.8) continue;
-        const y = FLOOR - 220 * (1 - fall * fall);
-        ctx.save();
-        if (ko > 0) ctx.globalAlpha = Math.max(0, 1 - ko / 0.8);
-        snake(ctx, now, foe('snake', s.x + Math.max(0, ko) * 140, y, 38, 22, { hitFlashTimer: ko > 0 && ko < 0.15 ? 0.1 : 0 }));
-        ctx.restore();
-        bang(ctx, s.x - 30, FLOOR - 14, (t - s.hit - 0.1) / 0.3);
-      }
-      const x = t < 1.3 ? 150 : lerp(150, 200, clamp01((t - 1.3) / 0.5));
-      const over: Partial<PlayerState> = { facing: 1, ...swingAt(t, 1.0, 'jab'), ...swingAt(t, 2.1, 'kick') };
-      pokey(ctx, now, x, FLOOR, t > 1.3 && t < 1.8 ? { ...run(t), vx: 150 } : over);
       break;
     }
     case 'shrine': {

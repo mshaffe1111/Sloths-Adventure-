@@ -5,7 +5,7 @@
  * Pure data, so it can be tested without a browser; the round medallion itself is ./Crest.tsx.
  */
 import { GUARDIANS } from '../../game/badges.ts';
-import { DRAKE_ATLAS_SIZE, DRAKE_FRAMES } from '../../game/drakeAtlasData.ts';
+import { DRAKE_SITS_URL, DRAKE_SMALL } from '../../game/drakeSmall.ts';
 import { CROC_ATLAS_SIZE, CROC_FRAMES } from '../../game/crocAtlasData.ts';
 import { IRONCLAW_ATLAS_SIZE, IRONCLAW_FRAMES } from '../../game/ironclawAtlasData.ts';
 import { MONARCH_SMALL, MONARCH_SMALL_URL } from '../../game/monarchSmall.ts';
@@ -13,7 +13,6 @@ import { CAT_SMALL, CAT_SMALL_URL } from '../../game/catSmall.ts';
 import { QUEEN_ATLAS_SIZE, QUEEN_FRAMES } from '../../game/queenAtlasData.ts';
 import { REAVER_ATLAS_SIZE, REAVER_FRAMES } from '../../game/reaverAtlasData.ts';
 import { SOVEREIGN_ATLAS_SIZE, SOVEREIGN_FRAMES } from '../../game/sovereignAtlasData.ts';
-import { THORNBARK_ATLAS_SIZE, THORNBARK_FRAMES } from '../../game/thornbarkAtlasData.ts';
 import { VENOM_ATLAS_SIZE, VENOM_FRAMES } from '../../game/venomAtlasData.ts';
 import { MEECA_ATLAS_SIZE, MEECA_FRAMES } from '../../game/meecaStandardData.ts';
 import { BIRD_ATLAS_SIZE, BIRD_FRAMES } from '../../game/birdAtlasData.ts';
@@ -49,9 +48,9 @@ const u = {
   reaver: new URL('../../assets/enemies/reaver-atlas.webp', import.meta.url).href,
   golem: new URL('../../assets/w7/golem-crest.webp', import.meta.url).href,
   monarch: MONARCH_SMALL_URL,
-  drake: new URL('../../assets/enemies/drake-atlas.webp', import.meta.url).href,
+  drake: DRAKE_SITS_URL,
   ironclaw: new URL('../../assets/enemies/ironclaw-atlas.webp', import.meta.url).href,
-  thornbark: new URL('../../assets/enemies/thornbark-atlas.webp', import.meta.url).href,
+  thornbark: new URL('../../assets/bosses/thornbark-free.webp', import.meta.url).href,
   meeca: new URL('../../assets/characters/meeca-standard.webp', import.meta.url).href,
   birds: new URL('../../assets/flora/birds-atlas.webp', import.meta.url).href,
 };
@@ -79,9 +78,9 @@ export const CRESTS: Record<string, CrestSpec> = {
   '6': spec(GUARDIANS[5], u.reaver, REAVER_ATLAS_SIZE, REAVER_FRAMES, 'idle', 0.55, 0.2, 100),
   '7': spec(GUARDIANS[6], u.golem, { w: 260, h: 296 }, { face: { x: 0, y: 0, w: 260, h: 296 } }, 'face', 0.5, 0.52, 236),
   '8': spec(GUARDIANS[7], u.monarch, MONARCH_SMALL, { sign: MONARCH_SMALL.sign }, 'sign', 0.5, 0.5, 236),
-  '9': spec(GUARDIANS[8], u.drake, DRAKE_ATLAS_SIZE, DRAKE_FRAMES, 'enrage', 0.82, 0.45, 100),
+  '9': spec(GUARDIANS[8], u.drake, DRAKE_SMALL.sits, { face: DRAKE_SMALL.face }, 'face', 0.5, 0.36, 236),
   '10': spec(GUARDIANS[9], u.ironclaw, IRONCLAW_ATLAS_SIZE, IRONCLAW_FRAMES, 'idle', 0.62, 0.3, 150),
-  thornbark: spec('Thornbark', u.thornbark, THORNBARK_ATLAS_SIZE, THORNBARK_FRAMES, 'idle', 0.74, 0.62, 175),
+  thornbark: spec('Thornbark', u.thornbark, { w: 516, h: 520 }, { sits: { x: 0, y: 0, w: 516, h: 520 } }, 'sits', 0.66, 0.2, 236),
   // the friends: Meeca's face from her standing frame, Dot the painted hummingbird
   meeca: spec('Meeca', u.meeca, MEECA_ATLAS_SIZE, MEECA_FRAMES, 'idle', 0.5, 0.24, 104),
   dot: spec('Dot', u.birds, BIRD_ATLAS_SIZE, BIRD_FRAMES, 'hummer_0', 0.52, 0.5, 100),

@@ -6,6 +6,9 @@ import type { DirectLayout, Setting } from './lay.ts';
 import { H99, HOARD_MAP, level99, two, type Way99 } from './level99.ts';
 export const HOARD_TOY = '9-89';
 export { H99, HOARD_MAP };
+/** 9-9 in its paint (ART-W6): the same rooms, a house: nothing grows in it, nothing hangs or drifts in its air */
+export const HOARD_PAINT_TOY = '9-87';
+export { hoardPaintLayout } from './level99Paint.ts';
 export function hoardLayout(s: Setting, way: Way99 | 'alone' = 'alone'): DirectLayout {
   if (way !== 'alone') return level99(s, way);
   const r = two(false);

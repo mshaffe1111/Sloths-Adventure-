@@ -1323,108 +1323,6 @@ const REAVER: BossDef = {
   },
 };
 
-// ───────────────────────────── 9. Magma Drake ─────────────────────────────
-
-const DRAKE: BossDef = {
-  world: 9,
-  name: 'Magma Drake',
-  // a giant: the painted frames are drawn 3.2 times their old size, so Pokey is a small figure under it
-  scale: 3.2,
-  w: 430,
-  h: 220,
-  artDy: 0,
-  speed: [60, 84, 114],
-  prefer: 520,
-  gap: [1.3, 0.95, 0.7],
-  chain: 0.4,
-  color: '#fb923c',
-  color2: '#7c2d12',
-  // two hit points per hit: a hook or a kick is one segment of the bar, a jab half of one
-  hp: 48,
-  hits: 24,
-  // the head is its one weak point: high up, and open only in the moment after it attacks (or when it is stunned)
-  weak: { dx: 150, dy: 175, w: 120, h: 100 },
-  arenaW: 1400,
-  lair: 'drake',
-  // five ledges, a stair up the left to a high centre perch and a moving one on the right: somewhere to go round the boss
-  perches: [
-    { dx: 70, up: 70, w: 190 },
-    { dx: 330, up: 140, w: 170 },
-    { dx: 640, up: 215, w: 240 },
-    { dx: 990, up: 150, w: 130, moving: { range: 110, speed: 1.0 } },
-    { dx: 1140, up: 90, w: 190 },
-  ],
-  // at 35% the floor by each fence floods with lava, so the ledges and the open middle are the safe ground
-  onPhase: (phase, _b, c) => {
-    if (phase !== 3) return;
-    for (const dir of [1, -1] as const) {
-      const edge = dir > 0 ? c.arena.left : c.arena.right;
-      const h = makeHazard({
-        kind: 'strip', x: edge, y: c.arena.floor - 9, floorY: c.arena.floor, w: 6, h: 18, warn: 1.8, warnMax: 1.8,
-        life: 1e9, maxLife: 1e9, dmg: 1, dir, ox: edge, growTo: 190, growRate: 55, color: '#fb923c', color2: '#b91c1c', look: 'lava',
-      });
-      c.hazards.push(h);
-    }
-    c.text('THE FLOOR IS LAVA!', c.arena.left + 300, c.arena.floor - 280, '#fb923c');
-    c.shake(0.6);
-  },
-  moves: {
-    // a long gout of flame at chest height: duck under it or jump it
-    fireBreath: {
-      tell: 0.9,
-      act: 1.2,
-      rec: 1.5,
-      max: 900,
-      pose: 'spit',
-      onAct: (b, c) => {
-        const h = beam(c, b, 700, 60, 46, 0, 1.1, '#fdba74', '#dc2626');
-        h.look = 'fire';
-      },
-    },
-    // lava geysers burst up on marked spots
-    eruption: {
-      tell: 0.95,
-      act: 0.3,
-      rec: 1.3,
-      pose: 'roar',
-      onTell: (b, c) => {
-        const xs = b.phase >= 2 ? [0, -250, 250, 500] : [0, -260, 260];
-        xs.forEach((off, i) => {
-          const x = Math.max(c.arena.left + 40, Math.min(c.arena.right - 40, c.px + off));
-          const h = column(c, x, 1.0 + i * 0.08, 240, '#fb923c', '#b91c1c', 0.6);
-          h.look = 'lava';
-        });
-      },
-    },
-    // a tail spin at head height on both sides: duck under it or back off
-    wingSweep: {
-      tell: 0.6,
-      act: 0.36,
-      rec: 1.2,
-      max: 460,
-      pose: 'whip',
-      tick: (b, c) => {
-        b.ai!.hurt = [...bothSides(b, c, 180, 80, 36), bodyBox(b)];
-      },
-    },
-    // a huge leap: the landing makes lava waves and leaves a burning patch
-    leapCrush: leapMove({
-      tell: 0.9,
-      act: 0.95,
-      rec: 1.5,
-      height: 300,
-      phase: 2,
-      min: 320,
-      onLand: (b, c) => {
-        impact(b, c, 1.0, '#ea580c');
-        for (const d of [-1, 1] as const) floorWave(c, b.x + d * (b.width / 2), d, 380, '#fb923c', '#b91c1c', true).look = 'lava';
-        const p = makeHazard({ kind: 'puddle', x: b.x, y: c.arena.floor - 7, floorY: c.arena.floor, w: 220, h: 14, life: 3.4, maxLife: 3.4, eff: 'none', dmg: 1, color: '#fb923c', color2: '#b91c1c', look: 'lava' });
-        c.hazards.push(p);
-      },
-    }),
-  },
-};
-
 // ───────────────────────────── 10. General Iron-Claw ─────────────────────────────
 
 /**
@@ -1642,159 +1540,13 @@ const GENERAL: BossDef = {
   },
 };
 
-// ───────────────────────────── Secret: Thornbark, the corrupted guardian ─────────────────────────────
-
-const THORNBARK: BossDef = {
-  world: 7,
-  name: 'Thornbark',
-  w: 84,
-  h: 112,
-  artDy: 0,
-  speed: [84, 112, 150],
-  prefer: 230,
-  gap: [1.0, 0.75, 0.5],
-  chain: 0.45,
-  hp: 150,
-  puppet: 'thornbark',
-  color: '#a78bfa',
-  color2: '#14532d',
-  moves: {
-    // a fan of thorns thrown at where you stand
-    thornVolley: {
-      tell: 0.6,
-      act: 0.7,
-      rec: 1.0,
-      min: 160,
-      pose: 'spit',
-      onAct: (b, c) => {
-        const fire = (n: number, speed: number) => {
-          const ang = Math.atan2(c.py - 34 - (b.y - 6), c.px - b.x);
-          const half = (n - 1) / 2;
-          for (let i = 0; i < n; i++) aimed(c, b.x + b.facing * 30, b.y - 6, ang + (i - half) * 0.2, speed, '#86efac', '#14532d').look = 'thorn';
-        };
-        fire(b.phase >= 2 ? 5 : 3, 340);
-        b.ai!.d.second = b.phase >= 3 ? 1 : 0;
-      },
-      tick: (b, c) => {
-        const br = b.ai!;
-        if (br.d.second && br.t > 0.36 && !br.d.fired2) {
-          br.d.fired2 = 1;
-          const ang = Math.atan2(c.py - 34 - (b.y - 6), c.px - b.x);
-          for (let i = -2; i <= 2; i++) aimed(c, b.x + b.facing * 30, b.y - 6, ang + i * 0.17, 380, '#86efac', '#14532d').look = 'thorn';
-        }
-      },
-    },
-    // a whip of briar vines at chest height: duck under it or jump it
-    briarWhip: {
-      tell: 0.55,
-      act: 0.45,
-      rec: 1.0,
-      max: 300,
-      pose: 'lunge',
-      onAct: (b, c) => {
-        beam(c, b, 360, 50, 40, 0, 0.35, '#86efac', '#14532d').look = 'vine';
-      },
-    },
-    // roots burst up under you
-    rootBurst: {
-      tell: 1.0,
-      act: 0.3,
-      rec: 1.1,
-      pose: 'slam',
-      onTell: (b, c) => {
-        const offs = b.phase >= 3 ? [0, -200, 200] : b.phase === 2 ? [0, 210] : [0];
-        offs.forEach((off, i) => {
-          const x = Math.max(c.arena.left + 30, Math.min(c.arena.right - 30, c.px + off));
-          const h = column(c, x, 1.0 + i * 0.1, 160, '#4ade80', '#14532d', 0.6);
-          h.look = 'thorn';
-          addMark(c, b, h, i);
-        });
-      },
-      tellTick: (b, c, dt) => {
-        trackMark(b, c, b.ai!.d.h0, dt, 0.55);
-      },
-    },
-    // a streak across the arena with claws out
-    shadowDash: chargeMove({ tell: 0.6, maxT: 1.0, rec: 0.9, speed: 720, min: 200 }),
-    // up close: three claw swipes
-    clawFlurry: {
-      tell: 0.45,
-      act: 0.95,
-      rec: 1.0,
-      max: 230,
-      pose: 'bite',
-      tick: (b, c, dt, t) => {
-        const br = b.ai!;
-        b.x += b.facing * 70 * dt;
-        const windows: Array<[number, number]> = [[0.1, 0.28], [0.4, 0.58], [0.7, 0.88]];
-        if (windows.some(([a, z]) => t >= a && t <= z)) br.hurt = [frontBox(b, c, 90, 62, 4)];
-      },
-    },
-    // fades into the thorns and appears behind you with a slash
-    mirrorStep: {
-      tell: 0.55,
-      act: 0.3,
-      rec: 0.8,
-      phase: 2,
-      pose: 'fade',
-      tellTick: (b) => {
-        const br = b.ai!;
-        br.alpha = Math.max(0.08, 1 - (br.t / 0.55) * 0.95);
-      },
-      onAct: (b, c) => {
-        const br = b.ai!;
-        const half = b.width / 2;
-        const side = c.px >= b.x ? 1 : -1;
-        b.x = Math.max(c.arena.left + half, Math.min(c.arena.right - half, c.px + side * 110));
-        b.facing = side > 0 ? -1 : 1;
-        br.alpha = 1;
-        c.debris(b.x, c.arena.floor - 20, '#4ade80');
-      },
-      tick: (b, c) => {
-        if (b.ai!.t < 0.22) b.ai!.hurt = [frontBox(b, c, 96, 58, 4)];
-      },
-    },
-    // a huge leap and a slam: thorn waves along the ground and spikes from the roof
-    thornSlam: leapMove({
-      tell: 0.8,
-      act: 0.8,
-      rec: 1.4,
-      height: 230,
-      phase: 2,
-      min: 150,
-      onLand: (b, c) => {
-        impact(b, c, 0.85, '#166534');
-        for (const d of [-1, 1] as const) floorWave(c, b.x + d * (b.width / 2), d, 340, '#4ade80', '#14532d', true).look = 'thorn';
-        for (const off of [-140, 150]) dropAt(c, Math.max(c.arena.left + 30, Math.min(c.arena.right - 30, c.px + off)), 0.9, 34, '#86efac', '#14532d').look = 'spike';
-      },
-    }),
-    // the whole canopy sheds thorns
-    thornRain: {
-      tell: 1.0,
-      act: 0.3,
-      rec: 1.3,
-      phase: 3,
-      pose: 'roar',
-      onAct: (b, c) => {
-        c.roar();
-        c.shake(0.4);
-        for (let i = 0; i < 7; i++) {
-          const x = Math.max(c.arena.left + 30, Math.min(c.arena.right - 30, c.px + (i - 3) * 130 + (c.rnd() - 0.5) * 50));
-          dropAt(c, x, 0.8 + i * 0.1, 30, '#86efac', '#14532d').look = 'spike';
-        }
-      },
-    },
-  },
-};
-
 export const BOSS_DEFS: Record<number, BossDef> = {
   1: VENOM,
   2: CROC,
   4: SOVEREIGN,
   5: QUEEN,
   6: REAVER,
-  // (none for 3, 7 and 8: nobody strikes the Prowler, the Golem or the Monarch, their levels are direct/level310.ts, level710.ts and level810.ts)
-  9: DRAKE,
+  // (none for 3, 7, 8 and 9: nobody strikes the Prowler, the Golem, the Monarch and the Drake, their levels are direct/level<world>10.ts)
   10: GENERAL,
 };
 
@@ -1810,14 +1562,8 @@ export const BOSS_TIPS: Record<number, string> = {
   6: 'The Marsh Reaver is a giant of the blackwater. Jump his low spear sweep and the mud waves, duck the high swipe, then hit whatever glows: back, neck, head, or flank.',
   7: 'He does what you did, only later. Do it, and be gone.',
   8: 'Three nights, three pages. She only wants to stay awake.',
-  9: 'The Magma Drake breathes fire at chest height, so duck or jump it. Keep off the lava geysers.',
+  9: 'Send them back. Let the last one come.',
   10: 'General Iron-Claw is the last giant. Jump his shocks and clubs, dodge the lightning columns, let him crash into a wall, then hit whatever glows: head, pauldron, mouth, foot, knuckles, cape, or belly.',
 };
 
-/** the secret boss lives outside the ten worlds */
-export const THORNBARK_DEF = THORNBARK;
-
-/** which boss a level has: the secret one, or its world's */
-export const bossDefForLevel = (cfg: { worldIndex: number; secret?: string }): BossDef => (cfg.secret === 'thornbark' ? THORNBARK : bossDefFor(cfg.worldIndex));
-
-BOSS_TIPS[11] = 'Thornbark mirrors your own moves, only meaner. Watch for the red glow, then punish the opening. A hook breaks his attack.';
+BOSS_TIPS[11] = 'Nibble through the thorns. When his eyes go red, back to the old roots.';

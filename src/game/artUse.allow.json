@@ -150,12 +150,6 @@
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
-  "id": "src/game/drakeAtlasData.ts#jawsnap",
-  "owner": "boss art owner / lead",
-  "world": "bosses",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
   "id": "src/game/eagleAtlasData.ts#glide_a",
   "owner": "lead (creature placement)",
   "world": "creatures",
@@ -816,12 +810,6 @@
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
-  "id": "src/assets/w6to10/props-made/w9b.json#hot-platform",
-  "owner": "w9-pieces helper",
-  "world": "W9",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
   "id": "src/assets/w6to10/props-made/w9b.json#scorched-bridge",
   "owner": "w9-pieces helper",
   "world": "W9",
@@ -871,30 +859,6 @@
  },
  {
   "id": "src/assets/w6to10/slide/pokey-slide-back.json#slideB",
-  "owner": "lead (shared art)",
-  "world": "shared",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/assets/w7/vine-anchors.json#liana-a1",
-  "owner": "lead (shared art)",
-  "world": "shared",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/assets/w7/vine-anchors.json#liana-a2",
-  "owner": "lead (shared art)",
-  "world": "shared",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/assets/w7/vine-anchors.json#liana-a3",
-  "owner": "lead (shared art)",
-  "world": "shared",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/assets/w7/vine-anchors.json#liana-a4",
   "owner": "lead (shared art)",
   "world": "shared",
   "why": "unused on 2026-10-31 (start of the gate)"

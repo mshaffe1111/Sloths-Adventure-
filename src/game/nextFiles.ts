@@ -9,6 +9,7 @@
 import { lineAhead, lineHeld } from '../audio/line.ts';
 import { putOff } from './atlasLoader.ts';
 import { difficulty } from './difficulty.ts';
+import { didNotCome } from './notThere.ts'; // (ENG-W6LEAF)
 
 /** for each level: what it needs to open on Normal, the same on Easy, and what it asks for once he stands in it (recordfiles.mjs) */
 interface Lists { files: string[]; levels: Record<string, number[][]>; /** each file's size (KB), and what it is worth (fileRank.ts) */ kb?: number[]; rank?: number[] }
@@ -81,7 +82,7 @@ function one(f: string): Promise<void> {
       const r = await fetch(`${base()}assets/${f}`, { signal: stop.signal });
       heard = Date.now();
       // (read to its end, or the browser keeps nothing of it; and let go piece by piece: as a blob each stayed in memory till the page next tidied up)
-      if (!r.ok) asked.delete(f);
+      if (!r.ok) { asked.delete(f); void didNotCome(new URL(`${base()}assets/${f}`, location.href).href, r.status); } // (ENG-W6LEAF)
       else if (r.body) { const q = r.body.getReader(); while (!(await q.read()).done) heard = Date.now(); } else await r.blob();
     } catch { asked.delete(f); } finally { going.delete(f); }
   })();

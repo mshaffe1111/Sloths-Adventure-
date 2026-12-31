@@ -159,7 +159,7 @@ export class OpenWaterPiece implements StagePiece {
     letMirrorGo();
     // (its roots and the wood it stands dressed in, each cut in the stage's hour as it is first drawn: once here, onto a scrap nobody sees)
     const g = document.createElement('canvas').getContext('2d'), all = { x0: -Infinity, x1: Infinity, y0: -Infinity, y1: Infinity };
-    if (g) this.rows.forEach((r, i) => { drawStiltLedges(g, this.roots[i], all); if (r.dress) drawStiltDecor(g, r.dress, all); });
+    /* (none there, and nothing is asked for: 7-3 fetched six sheets of World 6 for no root) */ if (g) this.rows.forEach((r, i) => { if (this.roots[i]?.length) drawStiltLedges(g, this.roots[i], all); if (r.dress) drawStiltDecor(g, r.dress, all); });
     if (g) { this.drawStilts(g, 'under', all); this.drawStilts(g, 'back', all); }
   }
 

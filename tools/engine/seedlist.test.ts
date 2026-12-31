@@ -196,7 +196,7 @@ test('the list judges each listed seed\'s dressing rows against its world\'s inv
   const { listedStage, playFinish } = await import('../../src/game/gen2/listed.ts');
   const { generateAllLevels } = await import('../../src/game/worldsData.ts');
   const { loadSeedList, provenSeeds } = await import('../../src/game/gen2/seedList.ts');
-  const { loadInventory } = await import('../../src/game/art/inventory.ts');
+  const { loadInventory } = await import('../../src/game/art/catalogFiles.ts');
   const { asPlayedBreaches } = await import('./listRules.ts');
   type St = Parameters<typeof asPlayedBreaches>[3] extends (s: infer S, d: never) => unknown ? S : never;
   const row = listedStage('1-8')!;

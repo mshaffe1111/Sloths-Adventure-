@@ -1,0 +1,16 @@
+// a RUNNING thumb flicks up, bends home as it rises, and stays on the glass: does he run on? and the slide back he means, straight after the rise or a little later: does it turn him?
+const V=process.argv.slice(3),S=process.argv[2];const Gs=await Promise.all(V.map(async v=>(await import(`${S}/${v}/src/game/touchGestures.ts`) as any).TouchGestures));
+let s=11;const rnd=()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;},U=(a:number,b:number)=>a+rnd()*(b-a);
+const play=(G:any,x0:number,d:number,step:number,f:(q:any)=>void)=>{let now=1000,j=0,dir='none',x=x0,y=600;const log:string[]=[];const g=new G({move:(q:any)=>{dir=q;log.push(q);},duck(){},jumpPress:()=>{j++;},jumpRelease(){},punch(){},punchCancel(){},kick(){},mega(){},climb(){},feedback(){}},()=>400,{assist:()=>false,air:()=>j>0,refined:()=>true,kickNear:()=>false,onVine:()=>false,onSwing:()=>false,steerHand:()=>'left'});g.down(1,x,y,now);let c=0;
+ const at=(nx:number,ny:number,dt:number)=>{now+=dt;g.move(1,nx,ny,now);if(++c%Math.max(1,Math.round(30/step))===0)g.tick(now);};
+ f({w(ms:number,trem=0){const bx=x,by=y;for(let k=0;k<ms;k+=step){if(trem&&rnd()<.3)at(bx+U(-trem,trem),by+U(-trem,trem),step);else{now+=step;if(++c%Math.max(1,Math.round(30/step))===0)g.tick(now);}}},path(dx:number,dy:number,ms:number,px:number,py:number){const n=Math.max(2,Math.round(ms/step)),ax=x,ay=y;for(let i=1;i<=n;i++){const u=i/n;x=ax+dx*u**px;y=ay+dy*(1-(1-u)**py);at(x,y,step);}}});
+ return {j,dir,log};};
+const T=1200;console.log('bends home, px | runs on, % :',V.join(' '));
+const tot=V.map(()=>[0,0]);
+for(const [lo,hi] of [[10,20],[20,30],[30,36],[36,45],[45,55],[55,65],[65,80]]){const ok=V.map(()=>0);let n=0;for(let i=0;i<T;i++){const d=rnd()<.5?1:-1,x0=rnd()<.5?U(70,150):U(230,330),step=+(process.env.STEP??0)||(rnd()<.5?8:16),run=U(24,60),pre=U(60,500),h=U(40,90),ms=U(60,190),bend0=U(lo,hi),bend=bend0,px=U(1,3),py=U(1,2),tr=rnd()<.5?0:U(.5,2);if(process.env.STEEP&&bend>h*+process.env.STEEP)continue;const seed=s;n++;
+ Gs.forEach((G,k)=>{s=seed;const r=play(G,x0,d,step,q=>{q.path(d*run,0,60,1,1);q.w(pre,tr);q.path(-d*bend,-h,ms,px,py);q.w(700,tr);});if(r.j===1&&r.dir===(d>0?'right':'left')&&r.log.length===1)ok[k]++;});}
+ ok.forEach((q,k)=>{if(lo>=20){tot[k][0]+=q;tot[k][1]+=n;}});console.log(`${lo}-${hi} | `+ok.map(q=>(q/n*100).toFixed(1)).join('  '));}
+console.log('20-80 together | '+tot.map(q=>(q[0]/q[1]*100).toFixed(1)).join('  '));
+console.log('\nmeant: slides back 70-120 px after the flick, bend 0-15; waits | turns, %');
+for(const [wl,wh] of [[0,0],[16,34],[34,68],[68,150],[150,400]])for(const [ml,mh] of [[34,60],[60,120],[120,200]]){const ok=V.map(()=>0);for(let i=0;i<T;i++){const d=rnd()<.5?1:-1,x0=rnd()<.5?U(70,150):U(230,330),step=+(process.env.STEP??0)||(rnd()<.5?8:16),run=U(24,60),h=U(45,90),ms=U(50,150),bend=U(0,15),w=U(wl,wh),m=U(ml,mh),dist=U(70,120),py=U(1,1.6),tilt=+(process.env.TILT??0)*rnd();const seed=s;Gs.forEach((G,k)=>{s=seed;const r=play(G,x0,d,step,q=>{q.path(d*run,0,60,1,1);q.w(200);q.path(-d*bend,-h,ms,1,py);if(w>8)q.w(w);q.path(-d*dist,-dist*tilt,m,1,1);q.w(600);});if(r.j===1&&r.dir===(d>0?'left':'right'))ok[k]++;});}
+ console.log(`waits ${wl}-${wh}, in ${ml}-${mh} ms | `+ok.map(q=>(q/T*100).toFixed(1)).join('  '));}

@@ -112,7 +112,7 @@ export function scenePanels(e: SceneEntry, c: SceneContext): StoryPanel[] {
     case 'prologue':
       return INTRO_PANELS;
     case 'ending':
-      return finalePanels(c.finds);
+      return finalePanels(c.finds, c.thornHeart);
     case 'after':
       return endTagPanels(c.finds, c.thornHeart);
     case 'thorn_in':
@@ -148,7 +148,7 @@ export const KIND_LABEL: Record<SceneKind, string> = {
   mid: 'A note from Meeca',
   gate: 'Before the guardian',
   boss: 'The guardian appears',
-  beaten: 'Victory',
+  beaten: 'Afterwards',
   memory: 'Flashback',
   tower: 'The Tower',
   turn: 'Story',
