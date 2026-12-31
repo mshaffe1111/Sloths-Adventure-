@@ -181,9 +181,9 @@ export class Pours implements GuardRound {
 }
 
 /** ROUND THREE: her chairs, so long into the round (s) and so far (px). `lands`: the wooden one stands; `hush`: he stands by it, and Dot whispers; `sits`: and then he sits; `says`: Dot says it anyway; `nearer`: she pushes it nearer; `dot`: Dot sits down first; `self`: hands off all the while, his knees give; `easySelf`: on Easy whatever his hands do */
-export const SEATS = { off: 112, /** the tall one stands; she says whose it is once her first word is said, or he goes to it (s); and the wooden one comes down so long after she has begun to say it (s): while she speaks, or he had 4.6 s of nothing to do (ENG-W5H's pace, 12-30) */ tall1: 1.6, tells: 3.4, after: 1.5, /** and pushed nearer */ pushed: 92, seat: 30, drops: 0.7, near: 88, hush: 0.3, sits: 1.6, turns: 0.4, /** all from the moment it stands there */ says: 4.6, nearer: 11.6, dot: 21.6, self: 36.6, easySelf: 46.6, walks: 75, tall: 0.6 } as const;
+export const SEATS = { off: 112, /** the tall one stands; she says whose it is once her first word is said, or he goes to it (s); and the wooden one comes down so long after she has begun to say it (s): while she speaks, or he had 4.6 s of nothing to do (ENG-W5H's pace, 12-30) */ tall1: 1.6, tells: 3.4, after: 1.5, /** and pushed nearer */ pushed: 92, seat: 30, drops: 0.7, near: 88, hush: 0.3, sits: 1.6, turns: 0.4, /** all from the moment it stands there */ says: 4.6, nearer: 11.6, dot: 21.6, self: 36.6, easySelf: 46.6, walks: 75, /** and from the far wall no longer than this (s): with Dot's next word just due it was 22 s without one (ENG-W5H's stubborn hand, 12-31) */ there: 1.8, tall: 0.6 } as const;
 export class Sits implements GuardRound {
-  t = 0; /** since the round had him, the opening and the end too (s) */ up = 0; side: -1 | 0 | 1 = 0; x = 0; k: 'stands' | 'walks' | 'turns' | 'sits' = 'stands'; s = 0; by = 0; dot = 0; /** when the wooden one stands (this.t) */ lands = Infinity; private at = 0; private from = 0; private to = 0; private moved = false; private idle = 0;
+  t = 0; /** since the round had him, the opening and the end too (s) */ up = 0; side: -1 | 0 | 1 = 0; x = 0; k: 'stands' | 'walks' | 'turns' | 'sits' = 'stands'; s = 0; by = 0; dot = 0; /** when the wooden one stands (this.t) */ lands = Infinity; /** how fast his knees take him there (px/s) */ private pace: number = SEATS.walks; private at = 0; private from = 0; private to = 0; private moved = false; private idle = 0;
   constructor(readonly easy: boolean) {}
   /** (she sits on his chair already: in the real 5-10 there were two of her, 12-30) */
   dotOut() { return this.dot > 0; }
@@ -217,10 +217,10 @@ export class Sits implements GuardRound {
     if (T >= S.nearer && this.to === this.from && Math.abs(h.x - this.x) > 95) { this.to = CX + this.side * S.pushed; tell.cue('nearer'); }
     if (this.to !== this.from) { const u = Math.max(0, Math.min(1, (T - S.nearer) / 1.1)); this.x = this.from + (this.to - this.from) * u * u * (3 - 2 * u); }
     if (T >= S.dot) { if (!this.dot) tell.cue('first'); this.dot += dt; }
-    if (this.by >= S.sits) { this.k = 'turns'; this.s = 0; tell.hush('help'); } else if (h.grounded && ((T >= S.self && this.idle > 3) || (this.easy && T >= S.easySelf))) { this.k = 'walks'; this.s = 0; tell.hush('help'); }
+    if (this.by >= S.sits) { this.k = 'turns'; this.s = 0; tell.hush('help'); } else if (h.grounded && ((T >= S.self && this.idle > 3) || (this.easy && T >= S.easySelf))) { this.k = 'walks'; this.s = 0; this.pace = Math.max(S.walks, Math.abs(h.x - this.x) / S.there); tell.hush('help'); }
   }
   places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean; facing?: number }) {
-    if (this.k === 'stands') return false; if (this.k === 'walks') { const d = Math.sign(this.x - p.x); p.x += d * Math.min(SEATS.walks / 30, Math.abs(this.x - p.x)); p.vx = d * SEATS.walks; p.vy = 0; p.facing = d || 1; return true; }
+    if (this.k === 'stands') return false; if (this.k === 'walks') { const d = Math.sign(this.x - p.x); p.x += d * Math.min(this.pace / 30, Math.abs(this.x - p.x)); p.vx = d * this.pace; p.vy = 0; p.facing = d || 1; return true; }
     const u = this.k === 'sits' ? 1 : Math.min(1, this.s / SEATS.turns); p.x += (this.x - p.x) * Math.min(1, u * 0.6 + 0.1); p.y = F - SEATS.seat * u; p.vx = p.vy = 0; p.grounded = true; p.facing = this.faces; return true;
   }
 }
