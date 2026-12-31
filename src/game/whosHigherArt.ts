@@ -41,7 +41,7 @@ export function drawSky(c: G, S: Sky, t: number, view: View) {
   shadow(c, S, F); lowShadow(c, S, F, t);
 }
 /** the egg on its way: before her wings, he has to see it all the time */
-export function drawLoose(c: G, S: Sky) { const E = S.egg; if (S.round === 2 && E.mode !== 'nest' && E.mode !== 'his') drawEgg(c, E.x, S.R.floor - E.h, E.mode === 'falls' ? E.t * 3 : Math.sin(E.t * (E.mode === 'dances' ? 3 : 6)) * 0.5); }
+export function drawLoose(c: G, S: Sky) { const E = S.egg; if (S.round === 2 && E.mode !== 'nest' && E.mode !== 'his') drawEgg(c, E.x, S.R.floor - E.h, E.mode === 'falls' ? E.t * 3 : E.mode === 'sits' || E.mode === 'brings' ? Math.sin(E.t * 4) * 0.08 : Math.sin(E.t * (E.mode === 'dances' ? 3 : 6)) * 0.5); }
 /** she comes in low: her shadow lies along the whole floor she will come over, and gets darker; what she has been over is free again; and the grass flies behind her */
 function lowShadow(c: G, S: Sky, F: number, t: number) {
   const L = S.low; if (!L) return; const k = S.mode === 'lows' ? Math.min(1, S.t / SKY.low.comes) : 1, from = S.mode === 'skims' ? S.x : L.from, a = Math.min(from, L.to) - 60, b = Math.max(from, L.to) + 60, end = S.mode === 'baulks' ? 0 : 1; if (b - a > 130 && end) {

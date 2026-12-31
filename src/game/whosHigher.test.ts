@@ -55,11 +55,14 @@ test('down on her back: it counts, she sinks a storey under him, and tips him of
   const u = toy(); u.run(1.2); Object.assign(u.p, { x: u.S.x, y: F - u.S.h + 60, vy: -400, grounded: false }); u.run(0.2); assert.equal(u.S.rider, null, 'from below she is not to be had');
 });
 test('ROUND TWO: every wind is rung in first, 1.1 s before it blows (1.5 on Easy), and after his first landing two blow at once', () => {
-  for (const s of BOTH) { const t = toy(s, 1); t.run(12, {}, () => !!t.S.rings); const k = t.S.rings!.lane, secs = t.run(3, {}, () => t.S.winds.length > 0); assert.ok(secs >= (s === 'easy' ? 1.4 : 1)); assert.equal(t.S.winds[0].lane, k); assert.equal(t.S.winds[0].x, EAGLE_SKY.lanes[k]); t.S.storeys = 1; t.S.winds.length = 0; t.run(12, {}, () => !!t.S.rings); t.p.x = EAGLE_SKY.lanes[t.S.rings!.lane]; t.run(3, {}, () => t.S.winds.length > 0); assert.equal(t.S.winds.length, 2); assert.equal(t.q.g.count[1].misses, 0); }
+  for (const s of BOTH) { const t = toy(s, 1); t.run(12, {}, () => !!t.S.rings); const k = t.S.rings!.lane, secs = t.run(3, {}, () => t.S.winds.length > 0); assert.ok(secs >= (s === 'easy' ? 1.4 : 1)); assert.equal(t.S.winds[0].lane, k); assert.equal(t.S.winds[0].x, EAGLE_SKY.lanes[k]); t.S.storeys = 1; t.S.winds.length = 0; t.run(12, {}, () => !!t.S.rings); t.p.x = EAGLE_SKY.lanes[t.S.rings!.lane]; t.run(3, {}, () => t.S.winds.length > 0); assert.equal(t.S.winds.length, 2); assert.ok(!t.S.log.includes('marks')); assert.equal(t.p.hp, 5); }
 });
 test('ROUND THREE: the egg rolls round the nest for 2 s first; who is under it has it; who is not loses nothing, she puts it back, and it tips again', () => {
   for (const s of BOTH) {
-    const t = toy(s, 2); t.run(8, {}, () => t.S.egg.mode === 'rolls'); const rolls = t.run(4, {}, () => t.S.egg.mode !== 'rolls'); assert.ok(rolls >= 1.9); t.run(20, {}, () => t.S.egg.mode === 'falls'); const at = t.S.eggAt(1); t.run(9, t.to(at), () => t.S.egg.mode !== 'falls'); assert.equal(t.S.egg.mode, 'his'); assert.equal(t.q.g.part, 'end');
+    const t = toy(s, 2); t.run(8, {}, () => t.S.egg.mode === 'rolls'); const rolls = t.run(4, {}, () => t.S.egg.mode !== 'rolls'); assert.ok(rolls >= 1.9); t.run(20, {}, () => t.S.egg.mode === 'falls'); const at = t.S.eggAt(1); t.run(9, t.to(at), () => t.S.egg.mode !== 'falls');
+    // (Normal: twice in a row. The other side's chime takes it off his head again, and he runs a second time)
+    if (s === 'normal') { assert.equal(t.S.egg.mode, 'sits'); assert.equal(t.q.g.have, 1); const was = t.p.x; t.run(4, {}, () => !!t.S.rings); assert.ok(Math.abs(EAGLE_SKY.lanes[t.S.rings!.lane] - was) > 200, 'over there'); const rang = t.run(3, {}, () => t.S.egg.mode === 'dances'); assert.ok(rang >= 1); assert.equal(t.q.g.have, 1); t.run(9, {}, () => t.S.egg.mode === 'falls'); t.run(9, t.to(t.S.eggAt(1)), () => t.S.egg.mode !== 'falls'); }
+    assert.equal(t.S.egg.mode, 'his'); assert.equal(t.q.g.part, 'end');
     const u = toy(s, 2); u.run(20, {}, () => u.S.egg.mode === 'falls'); u.run(20, u.to(u.S.eggAt(1) > 450 ? 100 : 800), () => u.S.egg.mode === 'hers'); assert.equal(u.S.egg.mode, 'hers'); u.run(6, {}, () => u.S.egg.mode === 'rolls'); assert.equal(u.S.egg.mode, 'rolls'); assert.equal(u.p.hp, 5);
   }
 });
@@ -88,11 +91,11 @@ test('ROUND TWO IS NO PLACE TO REST: 4 s of standing still bring her shadow and 
   for (const s of BOTH) { const t = toy(s, 1); t.run(2); t.S.rings = null; const secs = t.run(9, {}, () => t.S.mode === 'marks'); assert.ok(secs <= SKY.idle + 2.2, `${secs}`); t.run(5, {}, () => t.S.mode === 'pulls'); assert.equal(t.q.g.count[1].misses, 1); }
   const u = toy('normal', 1); u.run(1.2); u.S.winds.length = 0; u.S.winds.push({ x: u.S.x, t: 0, lasts: 5, top: 340, lane: 1, held: 0 }); assert.ok(u.S.topOf(u.S.winds[0]) < u.S.h - 60);
 });
-test('THE WINDS HAVE THE EGG FIRST: out of the nest into one, and on to the next, twice; each chime rings its whole time before its wind has it, the last lane is the one farther from him; every egg he misses is carried once less', () => {
+test('THE WINDS HAVE THE EGG FIRST: out of the nest into one, and on to the next (twice on Easy, once on Normal, where it is to be caught twice); each chime rings its whole time before its wind has it, the last lane is the one farther from him; every egg he misses is carried once less', () => {
   for (const s of BOTH) for (const x of [150, 700]) {
     const t = toy(s, 2), path: number[] = [], rung: number[] = []; t.p.x = x; const secs = t.run(40, () => { t.p.x = x; const E = t.S.egg, R = t.S.rings; if (R && rung.at(-1) !== R.lane) rung.push(R.lane); if (E.mode === 'dances' && path.length === E.carried) { path.push(E.lane); assert.equal(rung.at(-1), E.lane, 'it rang first'); assert.ok(Math.abs(E.fromX - (E.carried ? EAGLE_SKY.lanes[path.at(-2)!] : EAGLE_SKY.nest.x)) < 80); } return {}; }, () => t.S.egg.mode === 'falls');
-    assert.deepEqual(path, [2, 1, x > 450 ? 0 : 2], `${s} ${x}`); assert.ok(secs > 10 && secs < 18, `${secs}`); const chimes = t.S.log.filter((q) => q === 'chime').length; assert.equal(chimes, 3); assert.equal(t.q.g.count[2].misses, 0); assert.ok(t.S.winds.every((w) => w.lasts - w.t <= 0.9), 'its wind runs out');
-    const goes = (n: number) => { t.run(12, () => { t.p.x = t.S.egg.to > 450 ? 80 : 820; return {}; }, () => t.S.egg.mode === 'hers'); t.run(5, {}, () => t.S.egg.mode === 'rolls'); let most = -1; t.run(30, {}, () => { if (t.S.egg.mode === 'dances') most = t.S.egg.carried; return t.S.egg.mode === 'falls'; }); assert.equal(most, n); }; goes(1); goes(-1); assert.ok(t.q.g.hasSaid('You have hands. Use them!'));
+    const e = s === 'easy'; assert.deepEqual(path, e ? [2, 1, x > 450 ? 0 : 2] : [2, 1], `${s} ${x}`); assert.ok(secs > (e ? 10 : 7) && secs < 18, `${secs}`); const chimes = t.S.log.filter((q) => q === 'chime').length; assert.equal(chimes, e ? 3 : 2); assert.equal(t.q.g.count[2].misses, 0); assert.ok(t.S.winds.every((w) => w.lasts - w.t <= 0.9), 'its wind runs out');
+    const goes = (n: number) => { t.run(12, () => { t.p.x = t.S.egg.to > 450 ? 80 : 820; return {}; }, () => t.S.egg.mode === 'hers'); t.run(5, {}, () => t.S.egg.mode === 'rolls'); let most = -1; t.run(30, {}, () => { if (t.S.egg.mode === 'dances') most = t.S.egg.carried; return t.S.egg.mode === 'falls'; }); assert.equal(most, n); }; if (e) goes(1); goes(-1); if (!e) goes(-1); assert.ok(t.q.g.hasSaid('You have hands. Use them!'));
   }
 });
 test('nobody sits on her in round three: she shrugs him off, and it does not count for an egg', () => {
@@ -130,7 +133,7 @@ test('TIPPED OFF HE HAS TO BE ON THE GROUND FIRST: bouncing on her back counts f
 });
 test('THE EGG never falls on a head that only stands there: 90 px beside it or more, from every place; and whatever of him it touches has it', () => {
   for (const s of BOTH) for (let x = 60; x <= 840; x += 60) { const t = toy(s, 2); t.run(1); t.p.x = x; t.run(20, {}, () => t.S.egg.mode === 'falls'); assert.ok(Math.abs(t.S.egg.to - t.p.x) >= 90, `${x}: ${t.S.egg.to}`); }
-  for (const s of BOTH) for (const dx of [-55, 55]) for (const pad of [{}, { press: true, jump: true }] as Pad[]) { const t = toy(s, 2); t.run(20, {}, () => t.S.egg.mode === 'falls'); let first = true; t.run(9, () => { t.p.x = t.S.egg.to + dx; if (t.S.egg.h < 170 && first) { first = false; return pad; } return {}; }, () => t.S.egg.mode !== 'falls'); assert.equal(t.S.egg.mode, 'his', `${s} ${dx}`); }
+  for (const s of BOTH) for (const dx of [-55, 55]) for (const pad of [{}, { press: true, jump: true }] as Pad[]) { const t = toy(s, 2); t.run(20, {}, () => t.S.egg.mode === 'falls'); let first = true; t.run(9, () => { t.p.x = t.S.egg.to + dx; if (t.S.egg.h < 170 && first) { first = false; return pad; } return {}; }, () => t.S.egg.mode !== 'falls'); assert.equal(t.S.egg.mode, s === 'easy' ? 'his' : 'sits', `${s} ${dx}`); }
 });
 test('THE WIND IS DRAWN TO ITS END, whatever the clock says: slices join, none is empty, and there are few of them (a seam on the edge of a slice once stopped the page for good)', () => {
   const h = 440, near = [0, 1e-13, -1e-13, 1e-9, -1e-9, 0.005, -0.005, 0.3]; for (let i = 0; i <= 44; i++) for (const e of near) for (const [a, b] of [[700, 708], [708, 1100], [760, 1100], [200, 1100]]) {
@@ -144,7 +147,7 @@ test('WHAT SHE COSTS (the lead, 12-30): who does not heed her shadow loses a hea
   // (an ordinary hand had to lose half a heart at the least here. What it lost were strikes on his open leaf in a wind, and those the lead has forbidden the same day: the code's ordinary hand knows the rule from the first second and heeds every shadow)
   const hearts = (w: Parameters<typeof guardianPlay>[3], n = 12) => Array.from({ length: n }, (_, i) => guardianPlay(EAGLE_TOY, eagleLayout, 'normal', { ...w, seed: 13 + i * 13 }).rounds.reduce((a, q) => a + q.hearts, 0)), mean = (q: number[]) => q.reduce((a, b) => a + b) / q.length;
   const o = hearts(GUARD_HANDS.ordinary, 30) /* (one play in six or so: twelve are too few to see it) */, c = hearts(GUARD_HANDS.child), deaf = [0, 1].map((i) => { const t = toy('normal', i); if (i) t.S.storeys = 1; t.run(30, {}, () => t.p.hp < 5); return 5 - t.p.hp; }); /* (he stands there and looks at nothing, in round one and in round two) */ assert.ok(mean(o) > 0 && mean(o) <= 1.4, `the ordinary hand loses something: ${o}`); assert.ok(mean(c) >= 1 && mean(c) <= 2, `child ${c}`); assert.ok(Math.max(...o, ...c) <= 3, `${o} ${c}`); assert.ok(Math.min(...deaf) >= 1, `who does not heed it ${deaf}`);
-  const t = toy('normal', 1); t.S.storeys = 1; t.S.landed = 3; t.run(12, {}, () => t.S.mode === 'marks'); t.run(8, {}, () => t.S.mode === 'pulls'); assert.equal(t.q.g.count[1].misses, 1);
+  const t = toy('normal', 1); t.S.storeys = 1; t.S.landed = 3; t.run(12, {}, () => t.S.mode === 'marks'); t.run(8, {}, () => t.S.mode === 'pulls'); assert.equal(t.q.g.count[1].hearts, 1);
 });
 test('SHE AIMS WHERE HE IS GOING: who runs on runs into the second shadow, seen a whole second; who stops or turns is not touched', () => {
   for (const stops of [false, true]) { const t = toy(); marked(t); t.S.storeys = t.S.landed = 1; t.S.winds.length = 0; t.p.hp = 5; const right = t.S.mark!.x < 450; t.p.x = t.S.mark!.x = right ? 100 : 800; /* (a long way to run) */ const run: Pad = right ? { right: true } : { left: true }; t.run(3, run, () => t.S.mode === 'turns'); const m = t.S.mark!.x; const aims = Math.max(EAGLE_SKY.x0 + 80, Math.min(EAGLE_SKY.x1 - 80, t.p.x + (right ? 228 : -228))); assert.ok(Math.abs(m - aims) < 30 && Math.abs(m - t.p.x) > 60, `${m} ${t.p.x}`); t.run(3, () => (stops ? {} : Math.abs(t.p.x - m) > 30 ? run : {}), () => t.S.mode === 'pulls' || t.S.mode === 'glides'); assert.equal(t.q.g.count[0].misses, stops ? 0 : 1, `${stops}`); }
@@ -161,6 +164,31 @@ test('IT IS HEARD AS WELL AS SEEN: her cry as her shadow comes for him, a second
 });
 test('HELP HE CAN SEE (rule 12): after two winds he did not come up on she is tired, says she is not, hovers a storey lower on one spot between two lanes, and never covers either wind; he sits on her, and she is herself again', () => {
   for (const s of BOTH) { let c = 0; const t = toy(s, 1), away = (): Pad => { c += DT; t.p.hp = 5; const m = t.S.mark; return !m || Math.abs(m.x - t.p.x) > 130 ? (c % 3 < 1.5 ? { right: true } : { left: true }) : m.x < 450 ? { right: true } : { left: true }; }; /* (up and down he walks, and does not dare) */ t.run(60, away, () => t.S.tired); assert.ok(t.S.tired, s); t.run(2.5, away); assert.ok(t.q.g.hasSaid('I am not tired. I am hovering.')); assert.ok(EAGLE_SKY.lanes.some((x) => Math.abs(Math.abs(t.S.x - x) - 140) < 4), `${t.S.x}`); assert.ok(t.S.h < SKY.flies[1] - SKY.storey[1] * t.S.storeys - 20);
-    let covered = 0; t.p.hp = 5; t.run(14, {}, () => { for (const w of t.S.winds) if (w.t < w.lasts && t.S.covers(w.x)) covered++; return false; }); assert.equal(covered, 0); assert.ok(!t.S.log.slice(t.S.log.indexOf('tired')).includes('marks'), 'she comes down for nobody');
+    let covered = 0; t.p.hp = 5; t.run(14, {}, () => { for (const w of t.S.winds) if (w.t < w.lasts && t.S.covers(w.x)) covered++; return t.S.misses > SKY.lower; }); assert.equal(covered, 0); assert.ok(!t.S.log.slice(t.S.log.indexOf('tired')).includes('marks'), 'she comes down for nobody');
     Object.assign(t.p, { x: t.S.x, y: F - t.S.h - 60, vx: 0, vy: 60, grounded: false }); t.run(2, { jump: true }, () => !!t.S.rider); assert.ok(t.S.rider && !t.S.tired); }
 });
+/** he stands, and does nothing: what happens, and when (s). `till`: the round is over, or his hearts are */
+const stands = (s: 'normal' | 'easy', i: number, thumb: boolean) => {
+  const t = toy(s, i), asks: Array<[number, string]> = []; let c = 0, n = t.S.log.length, w: unknown = null, over = false;
+  for (; c < 200 && !over; c += DT) { t.glass(thumb); t.sim.frame({}); const g = t.q.g; for (const k of t.S.log.slice(n)) asks.push([c, k]); n = t.S.log.length; if (g.word && g.word !== w) asks.push([c, `${g.word.word.who ?? 'she'}: ${g.word.word.text}`]); w = g.word; over = g.i !== i || g.part === 'seam' || g.part === 'end' || t.p.hp <= 0; }
+  return { t, c, over, asks };
+};
+test('WHO ONLY STANDS (the lead, 12-30, after the cold read): every round has an end for him, on both settings, his thumb on the glass or not; never 20 s without something that asks him or helps him; tired, she has Dot speak again within 12 s', () => {
+  for (const s of BOTH) for (const i of [0, 1, 2]) for (const thumb of [true, false]) {
+    const q = stands(s, i, thumb), who = `${s} round ${i + 1} ${thumb}`; assert.ok(q.over && q.c < 90, `${who}: ${q.c.toFixed(0)} s`); assert.equal(q.t.p.hp > 0, s === 'easy' || i === 2, who);
+    const asks = [0, ...q.asks.filter(([, k]) => /^Dot|^marks|^lows|^falls|^brings/.test(k)).map(([c]) => c), q.c]; for (let k = 1; k < asks.length; k++) assert.ok(asks[k] - asks[k - 1] < 20, `${who}: nothing from ${asks[k - 1].toFixed(1)} to ${asks[k].toFixed(1)}`);
+    if (i === 1) { const at = q.asks.find(([, k]) => k === 'tired')![0], dot = q.asks.find(([c, k]) => c > at && k.startsWith('Dot'))![0]; assert.ok(dot - at < 12, `${who}: Dot after ${(dot - at).toFixed(1)}`); }
+    if (i === 1 && s === 'normal') { const a = q.asks.map(([, k]) => k), r = a.indexOf('rested'); assert.ok(r > 0 && a.indexOf('marks', r) - r < 4 && a.slice(a.indexOf('tired'), r).every((k) => k !== 'marks'), 'she rests, and then she comes'); assert.ok(a.indexOf('Dot: Thumb up in the wind, and hold!') > r); }
+    if (i === 1 && s === 'easy') { assert.ok(q.t.q.g.count[1].given); q.t.run(2); assert.ok(q.t.S.h < SKY.sits + 8, `down she comes: ${q.t.S.h}`); assert.ok(q.t.q.g.hasSaid('There. I was landing anyway.')); }
+    if (i === 2) { assert.equal(q.t.S.egg.mode, 'his'); assert.ok(q.t.q.g.hasSaid('Here. Like this. Carefully.')); assert.equal(q.asks.filter(([, k]) => k === 'falls').length, SKY.sets); }
+  }
+});
+test('EASY: with every wind he misses she sinks, till a hop from beside her is nearly enough', () => {
+  const t = toy('easy', 1), high: number[] = []; t.run(60, () => { const m = t.S.mark; if (t.S.misses > high.length) high.push(t.S.h); return m && Math.abs(m.x - t.p.x) < 130 ? (m.x < 450 ? { right: true } : { left: true }) : {}; }, () => t.q.g.part === 'seam');
+  assert.ok(high.length >= 5, `${high}`); for (let k = 3; k < 5; k++) assert.ok(high[k] < high[k - 1] - 15, `${high.map((h) => h.toFixed(0))}`);
+});
+test('WHAT RINGS, BLOWS (the lead, 12-30): no chime of round two is without its wind, whoever stands, walks or sits on her; she waits for it, and comes after it', () => {
+  for (const s of BOTH) for (let seed = 1; seed <= 12; seed++) for (const hand of ['ordinary', 'child'] as const) { let S!: Sky; guardianPlay(EAGLE_TOY, eagleLayout, s, { ...GUARD_HANDS[hand], seed }, { from: 1, one: true, most: 60, watch: (_q, p) => { S = (p.g.rounds[0] as SkyRound).S; } }); whole(S.log, `${s} ${hand} ${seed}`); }
+  for (const s of BOTH) whole(stands(s, 1, true).t.S.log, s);
+});
+function whole(log: readonly string[], who: string) { let rings = false; for (const k of log) { if (k === 'chime') { assert.ok(!rings, who); rings = true; } else if (k.startsWith('lane')) rings = false; else if (rings) assert.ok(k !== 'marks' && k !== 'lows', `${who}: she came before the wind that rang`); } }
