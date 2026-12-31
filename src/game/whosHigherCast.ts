@@ -1,25 +1,26 @@
 /** whosHigherCast — how the Sky Sovereign plays on the guardians' frame (4-10; whosHigher.ts, whosHigherHer.ts, whosHigherArt.ts; the row direct/level410.ts; ENG-W5G). pieces/index.ts brings it in */
 import { sound } from './audio.ts';
-import { AM_I, EAGLE_SKY, EXCUSE, HATCH, MAMA } from './direct/level410.ts';
+import { AGAIN, AM_I, EAGLE_SKY, EXCUSE, HATCH, MAMA } from './direct/level410.ts';
 import { GUARDIANS, type GuardDoes, type GuardianCast } from './guardian.ts';
 import { drawHeroSprite } from './heroSprite.ts';
 import { SKY, Sky, SkyRound } from './whosHigher.ts';
 import { drawLoose, drawSky } from './whosHigherArt.ts';
 import { drawEgg, drawHer } from './whosHigherHer.ts';
 
-const heard = new WeakMap<Sky, number>(), air = () => sound.playWhoosh(), SOUNDS: Record<string, () => void> = { marks: () => sound.playEagleScreech(), twice: air, wake: air, lane0: air, lane1: air, lane2: air, shrug: air, chime: () => sound.playWindChime(), rolls: () => sound.playKnock() };
+const heard = new WeakMap<Sky, number>(), air = () => sound.playWhoosh(), SOUNDS: Record<string, () => void> = { marks: () => sound.playEagleScreech(), twice: air, wake: air, lane0: air, lane1: air, lane2: air, shrug: air, chime: () => sound.playWindChime(), rolls: () => sound.playKnock(), lows: () => sound.playEagleScreech(), skims: air, baulks: air };
+/** a hand hops as she is so near (px) */ const NEAR = 200;
 const skyOf = (g: { rounds: readonly unknown[] }) => (g.rounds[0] as SkyRound).S;
 const EAGLE_CAST: GuardianCast = {
   rounds: (row, easy) => { const two = row.rounds[1], S = new Sky(EAGLE_SKY, easy ? SKY.easy : SKY.normal, easy, (easy ? two.easyNeed : undefined) ?? two.need ?? row.need); return [0, 1, 2].map((i) => new SkyRound(i, S)); },
   // (the chick's one word hangs at the egg: it is on his head)
   // (with no word up it is asked for by the end title alone, which keeps clear of what it is given: there it is the nest, she lies on the ground. The lead, 12-30: no word stands on the nest)
-  mouth: (g) => { const S = skyOf(g); if (!g.word) return { x: S.R.nest.x, y: S.R.floor - S.R.nest.h - 40, head: { x0: S.R.nest.x - 104, x1: S.R.nest.x + 88, y: S.R.floor - S.R.nest.h } }; if (g.word?.word.text === MAMA) return { x: S.egg.x, y: S.R.floor - S.egg.h - 72, head: { x0: S.egg.x - 28, x1: S.egg.x + 28, y: S.R.floor - S.egg.h - 30 } }; if (g.word?.word.text === EXCUSE) { const r = S.rider, x = r ? S.x + r.dx : S.x - S.side * SKY.behind, y = S.R.floor - S.h - SKY.tall - 6; return { x, y, head: { x0: x - 30, x1: x + 30, y: y + 40 } }; }
+  mouth: (g) => { const S = skyOf(g); if (!g.word) return { x: S.R.nest.x, y: S.R.floor - S.R.nest.h - 40, head: { x0: S.R.nest.x - 104, x1: S.R.nest.x + 88, y: S.R.floor - S.R.nest.h } }; if (g.word?.word.text === MAMA) return { x: S.egg.x, y: S.R.floor - S.egg.h - 72, head: { x0: S.egg.x - 28, x1: S.egg.x + 28, y: S.R.floor - S.egg.h - 30 } }; if (g.word?.word.text === EXCUSE || g.word?.word.text === AGAIN) { const r = S.rider, x = r ? S.x + r.dx : S.x - S.side * SKY.behind, y = S.R.floor - S.h - SKY.tall - 6; return { x, y, head: { x0: x - 30, x1: x + 30, y: y + 40 } }; }
     /* (beside him, on the side away from her: over him is the egg) */ if (g.word?.word.text === AM_I) { const x = S.egg.x, from = S.x > x ? 0 : 1; return { x: x + from, y: -1e5, head: { x0: x - 20, x1: x + 20, y: S.R.floor - 62 } }; }
     const sat = S.rider || S.shy > 0, x = S.x + (sat ? S.side * 128 : S.d * (S.mode === 'down' ? -10 : 60)), y = S.R.floor - S.h - (sat ? 14 : 34); /* (with him on her back her words stand well before her beak: never over him, and Dot, who hovers at his shoulder, is not on them) */ const mid = S.mode === 'down' ? S.x - S.d * 95 : sat ? S.x + S.side * (175 + 5 * (g.word?.word.text.length ?? 0)) : undefined; return { x, y, ...(mid === undefined ? {} : { mid }), head: { x0: x - 44, x1: x + 44, y: y + 40 } }; },
   // (him, her, and the wind she has left: from the floor to over the highest he can come. The whole height all the time, so nothing jumps)
   look(g, p, v) {
     const S = skyOf(g), up = v.h > v.w, most = up ? 480 : 900, far = up ? 620 : 900, xs = [p.x - 40, p.x + 40], add = (a0: number, a1: number, m = most) => { const a = Math.min(xs[0], a0), z = Math.max(xs[1], a1); if (z - a <= m) { xs[0] = a; xs[1] = z; } };
-    if (S.round === 2 && S.egg.mode !== 'his') add(S.egg.x - 40, S.egg.x + 40, far); /* (she herself, always: as wide as it takes) */ if (S.round < 2 || S.egg.mode === 'his') add(S.x - 90, S.x + 90, far); else add(S.x - 90, S.x + 90); if (S.egg.mode === 'his') { const s = S.x > p.x ? -1 : 1; for (const x of [S.x - s * 130, p.x + s * 298]) add(Math.min(p.x, x), Math.max(p.x, x), far); } /* (all of her, and room beside him, away from her, for what he says */ if (S.rider) add(Math.min(S.x, S.x + S.d * 280), Math.max(S.x, S.x + S.d * 280)); /* (he is on her: the two of them and what she says, nothing else) */ const two = !!S.rider || S.shy > 0.7; if (S.mark) add(S.mark.x - 80, S.mark.x + 80); if (!two) for (const w of S.winds) add(w.x - 70, w.x + 70); if (S.rings && !two) add(EAGLE_SKY.lanes[S.rings.lane] - 70, EAGLE_SKY.lanes[S.rings.lane] + 70, far);
+    if (S.round === 2 && S.egg.mode !== 'his') add(S.egg.x - 40, S.egg.x + 40, far); /* (she herself, always: as wide as it takes) */ if (S.round < 2 || S.egg.mode === 'his') add(S.x - 90, S.x + 90, far); else add(S.x - 90, S.x + 90); if (S.egg.mode === 'his') { const s = S.x > p.x ? -1 : 1; for (const x of [S.x - s * 100, p.x + s * 254]) add(Math.min(p.x, x), Math.max(p.x, x), far); } /* (all of her, and room beside him, away from her, for what he says */ if (S.rider) add(Math.min(S.x, S.x + S.d * 280), Math.max(S.x, S.x + S.d * 280)); /* (he is on her: the two of them and what she says, nothing else) */ const two = !!S.rider || S.shy > 0.7; if (S.mark) add(S.mark.x - 80, S.mark.x + 80); if (!two) for (const w of S.winds) add(w.x - 70, w.x + 70); if (S.rings && !two) add(EAGLE_SKY.lanes[S.rings.lane] - 70, EAGLE_SKY.lanes[S.rings.lane] + 70, far);
     const high = S.round === 2 ? EAGLE_SKY.nest.h + 50 : SKY.flies[S.round] + SKY.over + 95; return { x0: xs[0], x1: xs[1], y0: S.R.floor - high, y1: S.R.floor + 30, wide: 1.6, foot: up ? 0.72 : 0.92, still: 'both', rate: S.rider ? 4 : 2.5, ...(up ? {} : { near: true as const }) };
   },
   draw(c, layer, host, g) {
@@ -40,10 +41,12 @@ const EAGLE_CAST: GuardianCast = {
     if (g.i === 2) return S.egg.mode === 'falls' ? to(S.eggAt(1), 14) : S.rings ? to(R.lanes[S.rings.lane], 30) : S.egg.mode === 'dances' ? to(R.lanes[S.egg.lane], 30) : {};
     // (her shadow: out of it, to where there is more room)
     if (S.mark && h.grounded && Math.abs(h.x - S.mark.x) < 120) return { goes: S.mark.x < R.x0 + 200 ? 1 : S.mark.x > R.x1 - 200 ? -1 : h.x < S.mark.x ? -1 : 1 };
+    // (she comes in low: he waits for her, and hops as she is near)
+    if (S.mode === 'lows' || S.mode === 'waits') return {}; if (S.mode === 'skims' && S.low && h.grounded) { const away = (S.x - h.x) * S.low.s; return away > 0 && away < NEAR ? { jump: true } : {}; }
     const live = S.winds.filter((w) => w.lasts - w.t > 1.2 && !S.covers(w.x)).sort((a, b) => Math.abs(a.x - h.x) - Math.abs(b.x - h.x))[0], here = S.winds.find((w) => w.t < w.lasts && Math.abs(w.x - h.x) < SKY.lane);
     if (!h.grounded && S.mark && feet < 260 && Math.abs(h.x - S.mark.x) < 130) return { goes: S.mark.x < R.x0 + 200 ? 1 : S.mark.x > R.x1 - 200 ? -1 : h.x < S.mark.x ? -1 : 1, holds: true };
     if (!h.grounded) { if (feet > S.h + 70 || (feet > S.h + 25 && h.vy > 0)) return { ...to(S.x, 18), holds: true }; if (here) return { holds: true }; return { ...(live ? to(live.x, 20) : {}), holds: true }; }
-    if (live) return Math.abs(live.x - h.x) < 70 ? { jump: true, holds: true } : to(live.x);
+    if (live) return Math.abs(live.x - h.x) < 92 /* (he is in it) */ ? { jump: true, holds: true } : to(live.x);
     if (S.rings) return to(R.lanes[S.rings.lane], 30);
     return {};
   },
@@ -51,7 +54,7 @@ const EAGLE_CAST: GuardianCast = {
 // (for the guardians' shared base, a8d858c830, whose cast has these two; the older one takes no notice.
 //  winds: her shadow is out, and nothing can cost a heart before she comes down. wants: what Dot's card leaves to be seen: her face, and the egg on its way)
 Object.assign(EAGLE_CAST, {
-  winds: (g: Parameters<GuardianCast['mouth']>[0]) => { const m = skyOf(g).mode; return m === 'marks' || m === 'turns'; },
+  winds: (g: Parameters<GuardianCast['mouth']>[0]) => { const m = skyOf(g).mode; return m === 'marks' || m === 'turns' || m === 'lows' || m === 'waits' || m === 'baulks'; },
   wants: (g: Parameters<GuardianCast['mouth']>[0]) => { const S = skyOf(g), F = S.R.floor, E = S.egg, box = (x: number, h: number, w: number, tall: number) => ({ x0: x - w, x1: x + w, y0: F - h - tall, y1: F - h + tall }); return [box(S.x + S.d * 48, S.h - 24, 44, 36), ...(S.round === 2 && E.mode !== 'nest' ? [box(E.x, E.h, 36, 40)] : [])]; },
 });
 GUARDIANS.eagle = EAGLE_CAST;

@@ -38,10 +38,17 @@ export function drawSky(c: G, S: Sky, t: number, view: View) {
   tiles(c, im, 'wall', 359, 720, v.x, F + 30, v.x + v.w, v.y + v.h, v, 90, F + 30); wash(c, 1, v.x, F + 30, v.w, Math.max(0, v.y + v.h - F - 30), 0, F + 30, 0, F + 300);
   tiles(c, im, 'lip', 240, 46, v.x, F - 6, v.x + v.w, F + 40, v, 0, F - 6);
   const quiet = S.mode === 'down' ? Math.max(0, 1 - S.t) : 1; /* (at the end nothing stands behind the two of them) */ if (S.round > 0 && quiet > 0) S.R.lanes.forEach((x, k) => chime(c, im, x, F, S.rings && (S.rings.lane === k || S.rings.other === k) ? S.rings.t : -1, t, quiet));
-  shadow(c, S, F);
+  shadow(c, S, F); lowShadow(c, S, F, t);
 }
 /** the egg on its way: before her wings, he has to see it all the time */
 export function drawLoose(c: G, S: Sky) { const E = S.egg; if (S.round === 2 && E.mode !== 'nest' && E.mode !== 'his') drawEgg(c, E.x, S.R.floor - E.h, E.mode === 'falls' ? E.t * 3 : Math.sin(E.t * (E.mode === 'dances' ? 3 : 6)) * 0.5); }
+/** she comes in low: her shadow lies along the whole floor she will come over, and gets darker; what she has been over is free again; and the grass flies behind her */
+function lowShadow(c: G, S: Sky, F: number, t: number) {
+  const L = S.low; if (!L) return; const k = S.mode === 'lows' ? Math.min(1, S.t / SKY.low.comes) : 1, from = S.mode === 'skims' ? S.x : L.from, a = Math.min(from, L.to) - 60, b = Math.max(from, L.to) + 60, end = S.mode === 'baulks' ? 0 : 1; if (b - a > 130 && end) {
+    c.save(); c.globalAlpha = 0.24 + 0.36 * k; c.fillStyle = '#0e1022'; c.beginPath(); c.moveTo(a, F + 4); c.quadraticCurveTo((a + b) / 2, F - 14, b, F + 4); c.quadraticCurveTo((a + b) / 2, F + 34, a, F + 4); c.fill(); c.restore();
+  }
+  if (S.mode !== 'skims' && S.mode !== 'baulks') return; const n = S.mode === 'skims' ? 9 : 5; c.save(); c.lineCap = 'round'; for (let i = 0; i < n; i++) { const u = (t * 2.6 + i / n) % 1, x = S.x + L.s * (30 + 130 * u), y = F - 4 - Math.sin(u * Math.PI) * (16 + ((i * 7) % 5) * 5); c.globalAlpha = 0.9 * (1 - u); c.strokeStyle = i % 3 ? '#8fb24a' : '#5f8436'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, y); c.lineTo(x + L.s * 7, y - 5 + ((i * 3) % 7)); c.stroke(); } c.restore();
+}
 /** her shadow, wings and all: it follows him, pale and wide; then it stops, small and dark, and gets bigger as she comes */
 function shadow(c: G, S: Sky, F: number) {
   const m = S.mark; if (!m) return; const N = S.n, u = m.fixed ? 1 : Math.min(1, S.t / N.locks), near = S.mode === 'dives' ? 1 : m.fixed ? Math.max(0, Math.min(1, (S.t - N.locks) / N.tell)) : 0, k = (m.fixed ? 0.92 + 0.16 * near : 1.25 - 0.33 * u) * SKY.shadow, snap = m.fixed && S.mode === 'marks' ? Math.max(0, 1 - (S.t - N.locks) * 5) : 0;
