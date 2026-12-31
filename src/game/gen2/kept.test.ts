@@ -128,3 +128,8 @@ test('the stamp holds every step from a plan to the stage the engine gets, and m
   // (and what must not be: a proven list, which carries the stamp, and any hand-made level)
   assert.ok(!/"plans":|WORDS_9[0-9]/.test(b));
 });
+
+test('the lists are data: the search for class names leaves them out (src/index.css); it took over a minute on them, at every build and on the first page of every dev server, and the keyboard check gave up (12-31)', () => {
+  assert.match(fs.readFileSync(new URL('../../index.css', import.meta.url), 'utf8'), /^@source not "\.\/game\/gen2\/proven";$/m);
+  assert.ok(fs.existsSync(new URL('./proven/', import.meta.url)), 'and that is where they lie');
+});
