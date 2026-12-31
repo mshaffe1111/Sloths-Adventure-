@@ -1,6 +1,6 @@
 # 0.10.34: the rows (joiner: ENG-W6MUD)
 
-From the lead's list of Thu 12-31, 5:18 PM ET. The joined tree by 9:00 PM. **Base: REL-52's final head of 0.10.33** (about 6:00 PM); until it comes the rows are tried on 89d4e7a246.
+From the lead's list of Thu 12-31, 5:18 PM ET. The list closes at 8:00 PM; the joined tree by 9:00 PM. **Base: REL-52's final head of 0.10.33** (about 6:00 PM); until it comes the rows are tried on 89d4e7a246.
 
 | # | Who | Hash | What | State |
 |---|---|---|---|---|
@@ -9,15 +9,17 @@ From the lead's list of Thu 12-31, 5:18 PM ET. The joined tree by 9:00 PM. **Bas
 | 3 | W8-PITCH-2 | 0cc0667458ebada9f380174e3a286e83ee6834e3 | a capital on the goal board of a second try | tried, fits |
 | 4 | ENG-W5H | bf5f992778e3cf62528a883a7c604af9fd89b919 | the guardians' jumps, seven cures in ONE head, with ENG-W5F's 3f1357c3c5 | tried, no clash; its tests run on the join now; gen2 comes with the whole list |
 | 5 | ENG-W6LEAF | comes about 6:15 | the old builders of Worlds 1, 3 and 4 out | then node tools/joinlists.mjs |
-| 6 | ENG-W5T | comes about 7:00 | old tests made true, and into CI | |
+| 6 | ENG-W5T | 6af1f723eb2affe8e8f7b14b935959c4af6404cf and fa8730d75ca92f30803f603aa2b92741a30f8500, not the branch | the two old red test files made true and into CI; CI's left-out list is empty | tried; one clash in knowncheck.mjs, both new lists kept (ENG-W5H's and theirs) |
 | 7 | ENG-W6MUD | | reference/ out of the search for style names | measured, see below; laid on REL-52's head, beside their line |
 | 8 | ART-W6 | a447abba45c65e8bef1e4c2252a57cda526e7751 | the white paper off the General's 40 poses, his medal, the little eagles, the jaguar, the lava lizard | tried, no clash; six pictures; asks for the paint check and 10-10's draw check |
 | 9 | ART-W6 | comes about 7:30 | the eagles' heads, a second commit on row 8 | |
 | 10 | ENG-W5T | comes about 7:30 | 5-3's biscuit with a bite and a crack; the meter that says "not read" | |
+| 11 | ENG-W6A | comes about 7:30 | the first frame's cut | |
 | last | ENG-W6BASKET, with ENG-W5H's jumps for it | f95ab1deac, a newer one about 6:45 | 6-10 | ONLY on Matt's yes; laid LAST, by itself; its own list: recordfiles --only 6-10 |
 
 Tried head of 1, 2, 3 on 89d4e7a246: 02702f63359701ec50900cb53173554fc49f7003 (types clean; its 236 touched test files run to the end, none red).
 Tried head of 1, 2, 3, 4 and 8 on 89d4e7a246: 39d1ff5b9f26dab01fbcc690b208864aceb5abdd (its tests run now).
+With row 6 on top: 9e343d999625cbaebdd4d23d3a13aae5471128bc.
 
 ## Row 7, what leaves the players' style sheet
 Same full tree, both with REL-52's line: 228,495 B before, 226,933 B after. 20 rules go, none is added, all of them single utility names that stand only in our reports:
