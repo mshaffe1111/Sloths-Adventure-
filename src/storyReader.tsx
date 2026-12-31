@@ -8,7 +8,6 @@ import './index.css';
 import { StoryPlayer } from './components/StoryPlayer.tsx';
 import { INTRO_PANELS, WORLD_STORIES, WORLD_MID, WORLD_GATE, bossPanels, thornbarkPanels, ENDING_PANELS, type StoryPanel } from './game/story.ts';
 import { AFTER_BOSS, MEMORIES, endTagPanels, finalePanels } from './game/storyChapters.ts';
-import { victoryPanels } from './game/victoryScenes.ts';
 import { WORLDS_DATA } from './game/worldsData.ts';
 import { FINDS, BONUS_FIND } from './game/finds.ts';
 import { FONT_READ } from './game/fonts.ts';
@@ -30,7 +29,7 @@ function build(): Piece[] {
     }
     if (WORLD_GATE[w]) out.push({ id: `g${w}`, group: g, title: 'At the gate', panels: WORLD_GATE[w] });
     if (bossPanels(w, 'intro', info.bossName).length) out.push({ id: `b${w}`, group: g, title: `${info.bossName}, before the fight`, panels: bossPanels(w, 'intro', info.bossName) });
-    out.push({ id: `d${w}`, group: g, title: `${info.bossName}, after the fight`, panels: victoryPanels(w, info.bossName) ?? bossPanels(w, 'defeat', info.bossName) });
+    out.push({ id: `d${w}`, group: g, title: `${info.bossName}, after the fight`, panels: bossPanels(w, 'defeat', info.bossName) });
     for (const id of AFTER_BOSS[w] ?? []) out.push({ id: `mem-${id}`, group: g, title: MEMORIES[id].title + (MEMORIES[id].kind === 'memory' ? ' (a memory)' : ''), panels: MEMORIES[id].panels });
   }
   const everything = [...FINDS.map((f) => f.id), BONUS_FIND.id];

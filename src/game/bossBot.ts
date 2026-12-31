@@ -442,28 +442,6 @@ const believesOpen = (bot: BossBot) => (bot.belief.state === 'rec' || bot.belief
 // ───────────────────────────── the tactics ─────────────────────────────
 
 /**
- * Venom Fang: stand by the stump; when he rears back get onto it (the wall vine in the last phase, when the stump cracks), and when his
- * dazed head is down, drop and punch it. Little snakes are punched when they come close.
- */
-export const venomTactic: Tactic = (bot) => {
-  const a = bot.sim.arena;
-  const stump = bot.ledgeAt(330);
-  const b = bot.sim.boss;
-  const phase3 = b.phase >= 3;
-  const vineX = a.left + 20;
-  const bl = bot.belief;
-  if ((bl.state === 'tell' || bl.state === 'act') && bl.move === 'sweep') {
-    if (phase3 || bot.p.climbing) return { kind: 'climb', x: vineX, y: a.floor - 260 };
-    return { kind: 'stand', x: (stump.x0 + stump.x1) / 2, ledge: stump };
-  }
-  if (believesOpen(bot)) return { kind: 'hit', spot: bot.sim.spot! };
-  const m = nearMinion(bot);
-  if (m && !bot.p.climbing) return { kind: 'hit', spot: m };
-  if (bot.p.climbing && bot.sim.boss.ai!.state !== 'rec') return { kind: 'climb', x: vineX, y: a.floor - 260 };
-  return phase3 ? { kind: 'stand', x: vineX + 60, ledge: null } : { kind: 'stand', x: (stump.x0 + stump.x1) / 2, ledge: null };
-};
-
-/**
  * Crocus Rex: keep a middle distance on the floor. Jump the tail whip, get up onto a high boardwalk from a roll, jump the mud waves, step
  * off a geyser mark, and keep out of the flood. In an opening, go and hit the glowing head.
  */
@@ -570,6 +548,6 @@ export const prowlerTactic: Tactic = (bot) => {
   return { kind: 'stand', x, ledge: null };
 };
 
-export const TACTICS: Record<string, Tactic> = { '1-10': venomTactic, '2-10': crocTactic, '3-10': prowlerTactic };
+export const TACTICS: Record<string, Tactic> = { '2-10': crocTactic, '3-10': prowlerTactic };
 
 export { DT };

@@ -32,7 +32,6 @@ import { letTitleGo } from './components/title/TitleScene.tsx';
 import { StoryPlayer } from './game/../components/StoryPlayer.tsx';
 import { INTRO_PANELS, WORLD_GATE, WORLD_MID, WORLD_STORIES, bossPanels, bossSpeaksFirst, thornbarkPanels } from './game/story.ts';
 import { MEMORIES, endTagPanels, finalePanels, loadMemories, nextAfterBoss, saveMemories, withMemory, type MemoryId } from './game/storyChapters.ts';
-import { victoryPanels } from './game/victoryScenes.ts';
 import { WORLDS_DATA } from './game/worldsData.ts';
 import { StatusModals } from './game/../components/StatusModals.tsx';
 import { BossIntroCard } from './components/BossCards.tsx';
@@ -1435,8 +1434,7 @@ export default function App() {
           panels={
             activeLevel.secret
               ? thornbarkPanels('defeat')
-              : victoryPanels(activeLevel.worldIndex, (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName) ??
-                bossPanels(activeLevel.worldIndex, 'defeat', (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName)
+              : bossPanels(activeLevel.worldIndex, 'defeat', (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName)
           }
           finishLabel="Onward"
           onFinish={() => {

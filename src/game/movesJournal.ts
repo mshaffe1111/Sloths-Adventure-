@@ -191,9 +191,9 @@ export const PAGES: JournalPage[] = [
     ...fromLesson('tough'),
   },
   {
-    id: 'boss', chapter: 'fighting', title: 'Boss fights', demo: 'boss', pose: 'punch', open: { tip: [['1-10', 'boss:start']], cleared: ['1-10'] },
-    where: 'At the end of World 1', riddle: 'Every world has a ruler.',
-    intro: 'Every world ends with a boss. It always warns you before it attacks: get out of the way, then hit it while it is open.',
+    id: 'boss', chapter: 'fighting', title: 'Boss fights', demo: 'boss', pose: 'punch', open: { tip: [['2-10', 'boss:start']], cleared: ['2-10'] },
+    where: 'At the end of World 2', riddle: 'Some rulers will not talk first.',
+    intro: 'Some guardians fight. Each one always warns you before it attacks: get out of the way, then hit it while it is open.',
     lines: same([
       { how: 'Watch for the warning', what: 'Get out of the way', sub: 'a flash, a rear back, a line on the floor' },
       { how: 'When it is dazed or its weak spot glows', what: 'Hit it' },

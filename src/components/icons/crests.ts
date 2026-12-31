@@ -14,7 +14,7 @@ import { QUEEN_ATLAS_SIZE, QUEEN_FRAMES } from '../../game/queenAtlasData.ts';
 import { REAVER_ATLAS_SIZE, REAVER_FRAMES } from '../../game/reaverAtlasData.ts';
 import { SOVEREIGN_ATLAS_SIZE, SOVEREIGN_FRAMES } from '../../game/sovereignAtlasData.ts';
 import { THORNBARK_ATLAS_SIZE, THORNBARK_FRAMES } from '../../game/thornbarkAtlasData.ts';
-import { VENOM_ATLAS_SIZE, VENOM_FRAMES } from '../../game/venomAtlasData.ts';
+import { VENOM_SMALL, VENOM_SMALL_SIZE } from '../../game/venomSmallSheet.ts';
 import { MEECA_ATLAS_SIZE, MEECA_FRAMES } from '../../game/meecaStandardData.ts';
 import { BIRD_ATLAS_SIZE, BIRD_FRAMES } from '../../game/birdAtlasData.ts';
 
@@ -41,7 +41,7 @@ export interface CrestSpec {
 export type CrestKey = number | 'thornbark' | 'meeca' | 'dot';
 
 const u = {
-  venom: new URL('../../assets/enemies/venom-atlas.webp', import.meta.url).href,
+  venom: new URL('../../assets/enemies/venom-small.webp', import.meta.url).href,
   croc: new URL('../../assets/enemies/croc-atlas.webp', import.meta.url).href,
   prowler: new URL('../../assets/enemies/prowler-atlas.webp', import.meta.url).href,
   sovereign: new URL('../../assets/enemies/sovereign-atlas.webp', import.meta.url).href,
@@ -71,7 +71,7 @@ const spec = (name: string, url: string, atlas: { w: number; h: number }, frames
 /** (7: his great face as he looks at Pokey, laid together by golemStone.ts out of ART-W6's carving and kept small; DIRECT-65; 8: her shadow before the moon, for nobody has seen her face before 8-10: monarchSmall.ts; DIRECT-62)
  *  worlds 1 to 10 in order, then the secret guardian. Windows were framed by eye on the painted frames (see the crest sheet in the UI report). */
 export const CRESTS: Record<string, CrestSpec> = {
-  '1': spec(GUARDIANS[0], u.venom, VENOM_ATLAS_SIZE, VENOM_FRAMES, 'idle', 0.5, 0.5, 124),
+  '1': spec(GUARDIANS[0], u.venom, VENOM_SMALL_SIZE, VENOM_SMALL, 'calm', 0.64, 0.19, 172),
   '2': spec(GUARDIANS[1], u.croc, CROC_ATLAS_SIZE, CROC_FRAMES, 'roar', 0.8, 0.4, 122),
   '3': spec(GUARDIANS[2], u.prowler, PROWLER_ATLAS_SIZE, PROWLER_FRAMES, 'idle', 0.84, 0.45, 84),
   '4': spec(GUARDIANS[3], u.sovereign, SOVEREIGN_ATLAS_SIZE, SOVEREIGN_FRAMES, 'idle', 0.68, 0.33, 88),
