@@ -65,8 +65,8 @@ import {
   popupRects,
   weakSpotRect,
   cornerBubble,
-  faceRects,
   guardianCorner,
+  hidesFace,
   pokeyRect,
   type BubblePlace,
   type Perch,
@@ -243,8 +243,9 @@ interface Plan {
   gave?: boolean;
   /** so long (ms) somebody has been behind it */
   hides?: number;
-  /** the screen's width as its place was chosen (css px) */
+  /** the screen's width as its place was chosen (css px), and when the phone was turned while it was up */
   wide?: number;
+  turned?: number;
   /** (Dot's lost help only, lostPointHolds) she hovers by the place the line points at (no perch by it): she IS the pointer, so she stays there for the card (her spot is
    *  screen px, held inside the safe rect) and does not fly back beside him after the settle (sideways the 22%-of-the-screen pull always undid it: ENG-37B, 3-7's lost help) */
   point?: boolean;
@@ -1125,9 +1126,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     };
 
     /** a boss fight: the corner band (and her spot beside it) */
-    const placeCorner = (p: Plan) => {
+    const placeCorner = (p: Plan, again = false) => {
       // (where a guardian is met: once for each line. Her card is up before she is, and as she came down by it another place was chosen, right across the screen; only a phone that is turned asks again)
-      if (v.met && p.bub && p.wide === v.cssW) return;
+      if (v.met && p.bub && p.wide === v.cssW && !again) return;
       p.wide = v.cssW;
       hardNow();
       const c = v.met ? guardianCorner(v, run.bw, run.bh, safeNow()) : cornerBubble(v, run.bw, run.bh, safeNow(), run.hard);
@@ -1401,7 +1402,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       if (away && cur && run.plan && run.plan.mode !== 'pokey' && !(v.met && run.plan.mode === 'corner')) startLine(cur);
       const p = run.plan;
       // (where a guardian is met her card stays where it is, for all the time of its line: guardianCorner)
-      const stays = p?.mode === 'corner' && !!v.met;
+      // (and Pokey's own thoughts there: S-1, where she is away, has nothing else, and they went to and fro as hers did, up to 428 px; 12-31)
+      const stays = !!v.met && !v.flight && !!p && (p.mode === 'corner' || (p.mode === 'pokey' && !p.by));
       // (she stays on her perch a little longer when another line is waiting: not away and back again, DOT-17)
       if (!lit && !cur && run.state === 'there' && run.clock - run.endedAt > (run.queue.size > 0 ? LINGER_MS : LEAVE_AFTER_MS)) {
         run.state = 'leaving';
@@ -1474,7 +1476,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           p.sy = spot.y - 22;
           if (p.bub) p.bub = { ...p.bub, x: run.lastBx, y: run.lastBy };
         }
-        if ((p.mode === 'hover' || stays) && (!(p.point || p.lit) || out) && !v.flight) {
+        if ((p.mode === 'hover' || (stays && p.mode === 'corner')) && (!(p.point || p.lit) || out) && !v.flight) {
           if (out || dotOnHim(v, p.sx, p.sy)) run.aside = true;
           // (or a guardian's face, or his words, have come under her)
           if (onFaces(v, p.sx, p.sy)) run.aside = true;
@@ -1652,7 +1654,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
 
       // the bubble: placed once she has landed, beside her
       const bub = bubRef.current;
-      if (p?.mode === 'corner' && cur && !p.bub && run.measuredN === cur.n) placeCorner(p);
+      if ((p?.mode === 'corner' || (p && stays)) && cur && !p.bub && run.measuredN === cur.n) placeCorner(p);
       const there = run.state === 'there' || ((p?.mode === 'pokey' || p?.mode === 'corner') && !!cur) || (run.state === 'flying' && !!p?.follow);
       if (p?.mode === 'pokey' && cur && !p.bub && run.measuredN === cur.n && v.flight) {
         p.bub = { x: Math.max(16, (v.cssW - run.bw) / 2), y: p.sy, tail: 'b', at: 0 };
@@ -1663,7 +1665,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const r = pokeyRect(v, 0);
         return b.x < r.x1 && b.x + run.bw > r.x0 && b.y - BUBBLE_TAG_H < r.y1 && b.y + run.bh > r.y0;
       };
-      if (p?.mode === 'pokey' && p.bub && !v.flight && (p.bubHeld !== held || (held && onHim(p.bub) && now - (p.bubAt ?? 0) > 700))) {
+      if (p?.mode === 'pokey' && !stays && p.bub && !v.flight && (p.bubHeld !== held || (held && onHim(p.bub) && now - (p.bubAt ?? 0) > 700))) {
         const r = pokeyRect(v, 0);
         p.sx = p.by ? toScreenX(v, p.by.x) : (r.x0 + r.x1) / 2;
         p.sy = p.by ? toScreenY(v, p.by.y) : r.y0 + 10;
@@ -1703,12 +1705,20 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const keeps = cardKeeps(v, run.keeps);
         if (stays) {
           keeps.length = 0;
-          if (p.wide !== v.cssW) placeCorner(p);
+          // (the phone turned: at once, and again when the page has laid its own things anew)
+          if (p.wide !== v.cssW) {
+            p.turned = run.clock;
+            placeCorner(p);
+          } else if (p.turned !== undefined && run.clock - p.turned > 300) {
+            p.turned = undefined;
+            placeCorner(p, true);
+          }
           // (it gives way to his face, or his open words, once: when they have come to stay under it, and are not only passing; and it glides. After that it turns faint while they are there)
-          p.faced = boxOn(faceRects(v, 0), run.lastBx, run.lastBy, run.bw, run.bh) && run.trailN === cur.n ? (p.faced ?? 0) + dt : 0;
+          p.faced = hidesFace(v, run.lastBx, run.lastBy, run.bw, run.bh) && run.trailN === cur.n ? (p.faced ?? 0) + dt : 0;
           if (!p.gave && p.faced > FACED_MS) {
             const to = guardianCorner(v, run.bw, run.bh, safeNow(), p.bub);
             p.gave = true;
+            p.hides = 0;
             if (to.clear) p.bub = to.bub;
           }
         }
@@ -1771,7 +1781,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         bub.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;
         // (nowhere on the screen was clear of him: faint till it is off him, never a card between him and where he comes down; ENG-W6BASKET)
         // (where it stays, a guardian's room: his face too; and only for one who stays there, not for one who passes: that was a blink in the reading)
-        const hides = cardHidesHim(v, bx, by, run.bw, run.bh) || (stays && boxOn(faceRects(v, 0), bx, by, run.bw, run.bh));
+        const hides = cardHidesHim(v, bx, by, run.bw, run.bh) || (stays && hidesFace(v, bx, by, run.bw, run.bh));
         p.hides = hides ? (p.hides ?? 0) + dt : 0;
         bub.classList.toggle('faint', hides && (!stays || p.hides > FAINT_MS));
         run.lastBx = bx;

@@ -672,6 +672,11 @@ export function onFaces(v: GuideView, x: number, y: number, m = 4): boolean {
 }
 /** a guardian's face and his open words on the screen, a little room round them */
 export const faceRects = (v: GuideView, m = 6): Rect[] => (v.faces ?? []).map((b) => ({ x0: toScreenX(v, b.x0) - m, y0: toScreenY(v, b.y0) - m, x1: toScreenX(v, b.x1) + m, y1: toScreenY(v, b.y1) + m }));
+/** does a card there hide his face, or his open words? Of his face (GuideView.faces has it first) a quarter of its box, for that has air over the brow and beside it: 4-10's card gave way to her, right across the screen, while it
+ *  lay over 6 to 15 of a hundred parts of it, feathers and sky, and her face was free (12-31). Of his words no more than an edge */
+export function hidesFace(v: GuideView, x: number, y: number, w: number, h: number): boolean {
+  return faceRects(v, 0).some((k, i) => overlap({ x0: x, y0: y - BUBBLE_TAG_H, x1: x + w, y1: y + h }, k) > (i ? 0.04 : 0.25) * (k.x1 - k.x0) * (k.y1 - k.y0));
+}
 /**
  * HER CARD WHERE A GUARDIAN IS MET (the lead, 12-31): it chooses its place once, for all the time of its line. At the top of the screen, at one side, at the other or between, clear of what the page itself hangs there (the hearts,
  * the lives, the menu): sideways beside them, upright, where a card is nearly as wide as the screen, under them; or a little lower; upright also in the ground under his feet. It takes the one that lies least on his face, his open words, what the
@@ -693,7 +698,7 @@ export function guardianCorner(v: GuideView, w: number, h: number, safe: SafeAre
     // (how much of the card lies on a thing, 0 to 1; on his face or on Pokey not even a corner of it, while there is another place)
     const b = box(q.x, q.y), on = (ks: readonly Rect[]) => ks.reduce((n, k) => n + overlap(b, k), 0) / (w * (h + tag)), face = on(faces), me = on([him]);
     const c = (q.less ?? 0) + (on(never) > 0 ? 1e6 : 0) + (face > 0 ? 1500 + 4000 * face : 0) + (me > 0 ? 1500 + 4000 * me : 0) + 700 * on(wants) + 600 * on(safe.keepOut) + 400 * on([lane]) - 0.6 * Math.hypot(q.x + w / 2 - fx, q.y + h / 2 - fy) + (q.side === 'mid' ? 60 : 0) + (v.corner && q.side !== v.corner ? 400 : 0);
-    if (c < cost) { cost = c; best = q; clear = !faceRects(v, 0).some((k) => overlap(b, k) > 0); }
+    if (c < cost) { cost = c; best = q; clear = !hidesFace(v, q.x, q.y, w, h); }
   }
   const dx = best.x + w / 2 < v.cssW / 2 ? w - 30 : 18; return { bub: { x: best.x, y: best.y, tail: best.low ? 't' : 'b', at: dx, cost: 0 }, dot: { x: best.x + dx + 8, y: best.low ? best.y - tag - 24 : best.y + h + 34 }, clear };
 }

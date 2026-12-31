@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { emptyGuideView, type GuideView } from './dotGuideView.ts';
 import { MoveWatch } from './dotGuideWatch.ts';
 import { GUIDE, GuideQueue, type GuideLine, type MoveId } from './dotGuide.ts';
-import { BUBBLE_TAG_H, PUNCH_REACH, cornerBubble, faceRects, fallbackSafeArea, guardianCorner, hoverSpot, landingRects, perchPoseFor, placeBubble, pokeyRect, popupRects, weakSpotRect, type Rect } from './dotGuidePerch.ts';
+import { BUBBLE_TAG_H, PUNCH_REACH, cornerBubble, faceRects, fallbackSafeArea, guardianCorner, hidesFace, hoverSpot, landingRects, perchPoseFor, placeBubble, pokeyRect, popupRects, weakSpotRect, type Rect } from './dotGuidePerch.ts';
 import { SKIP_ARM_MS, dotHelp, helpAllows, markSkipOffered, offersSkip, skipOffered, skipTapCounts, skipTips } from './dotGuideHelp.ts';
 import { gestureMove } from './dotLines.ts';
 
@@ -227,6 +227,10 @@ test('WHERE A GUARDIAN IS MET her card has one place for its line (the lead, 12-
     const c = guardianCorner(v, cw, 64, safe), b = cardBox(c, cw); assert.ok(b.x0 >= 0 && b.x1 <= w && b.y0 >= 0 && b.y1 <= h, `${tell}: on the screen`); assert.ok(hung(w).every((k) => !overlaps(b, k)), `${tell}: off what the page hangs there`);
     assert.ok(!overlaps(b, pokeyRect(v, 0)), `${tell}: off him`); assert.ok(!overlaps(b, faceRects(v, 0)[0]), `${tell}: off his face`); assert.ok(c.clear); assert.ok(c.dot.x > 0 && c.dot.x < w && c.dot.y > 0 && c.dot.y < h, `${tell}: she is on the screen`);
   }
+});
+test('... and the air over his brow under its edge is no face hidden (4-10, 12-31: it gave way to her, 396 px, with her face free); a quarter of it is, and so is the edge of his open words', () => {
+  const v = view(844, 390, 400); v.met = true; const card = [112, 50, 250, 48] as const; v.faces = [{ x0: 191, x1: 258, y0: 90, y1: 157 }]; assert.ok(!hidesFace(v, ...card)); v.faces = [{ x0: 191, x1: 258, y0: 75, y1: 142 }]; assert.ok(hidesFace(v, ...card));
+  v.faces = [{ x0: 600, x1: 660, y0: 90, y1: 157 }, { x0: 200, x1: 300, y0: 88, y1: 128 }]; assert.ok(hidesFace(v, ...card)); v.faces = [v.faces[0]]; assert.ok(!hidesFace(v, ...card));
 });
 test('... and when his face comes to stay under it, it goes to another place once, clear of the face; and the side a guardian names (4-10) is taken while it is free', () => {
   for (const [w, h] of [[390, 844], [844, 390]] as const) for (const cw of [180, 243]) {
