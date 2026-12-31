@@ -7,6 +7,7 @@ import './headlessDom.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { setDifficulty } from './difficulty.ts';
+import { GameEngine } from './engine.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { GUARD, GUARDIANS } from './guardian.ts';
 import type { GuardianPiece } from './pieces/guardianPiece.ts';
@@ -16,9 +17,11 @@ import { generateAllLevels } from './worldsData.ts';
 
 const IDS = generateAllLevels().filter((l) => l.objectiveType === 'boss_lair' && DIRECT_LEVELS[l.id] && (new RealPlay(l.id, 1).e as unknown as { pieces: Array<{ kind: string }> }).pieces.some((k) => k.kind === 'guardian')).map((l) => l.id), VAIN = 'No fists, Pokey. Not with this one.';
 interface Heard { t: number; text: string; who: string; i: number; stood: number; waits: boolean }
+/** the view goes with him, as on a phone (the harness leaves the camera out) */
+const phone = (sim: RealPlay, width = 844, height = 390) => { const e = sim.e as unknown as { updateCamera: unknown; canvas: { getBoundingClientRect: unknown }; resizeCanvas(): void }; e.canvas.getBoundingClientRect = () => ({ width, height, left: 0, top: 0 }); e.updateCamera = (GameEngine.prototype as unknown as { updateCamera: (dt: number) => void }).updateCamera.bind(sim.e); e.resizeCanvas(); return sim; };
 /** a hand that stands and taps `n` times, `every` s apart, from the moment round `round` plays (`at`: s into it) */
 function taps(id: string, round: number, n: number, every: number, secs: number, pad: (q: GuardianPiece, i: number) => Pad = () => ({}), at = 0.5) {
-  const sim = new RealPlay(id, 1), q = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'guardian') as unknown as GuardianPiece, g = q.g, host = (sim.e as unknown as { pieceHost: PieceHost }).pieceHost, heard: Heard[] = [], input = (sim.e as unknown as { input: { touchesDown: number } }).input;
+  const sim = phone(new RealPlay(id, 1)), q = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((k) => k.kind === 'guardian') as unknown as GuardianPiece, g = q.g, host = (sim.e as unknown as { pieceHost: PieceHost }).pieceHost, heard: Heard[] = [], input = (sim.e as unknown as { input: { touchesDown: number } }).input;
   sim.safe = false; sim.p.invincibleTimer = 0; if (round) q.resume(host, [round]); let done = 0, into = -1, was: object | null = null;
   for (let i = 0; i < secs * 30 && g.i === round; i++) { if (g.part === 'plays') into += 1; const now = into >= 0 && done < n && into / 30 >= at + done * every; if (now) done++; sim.p.hp = sim.p.maxHp; const k = { ...pad(q, i), ...(now ? { punch: true } : {}) }; input.touchesDown = now || k.left || k.right ? 1 : 0; const waits = !!g.round.helpWaits; sim.frame(k);
     const w = g.word; if (w && w !== was) { heard.push({ t: i / 30, text: w.word.text, who: w.word.who ?? 'guardian', i: g.i, stood: 0, waits: waits && !!g.round.helpWaits }); } if (w) heard[heard.length - 1].stood += 1 / 30; was = w; }
@@ -39,4 +42,13 @@ test('5-10: a tap that gets him up out of a chair is none of the three; one that
   const T = taps('5-10', 0, 0, 1, 6), round = T.q.g.rounds[0] as unknown as { chair: unknown; tap(): boolean };
   const was = round.chair; round.chair = { k: 'has', x: 0, y: 0 }; assert.equal(round.tap(), true, 'held by a chair: the tap gets him out'); round.chair = null; assert.equal(round.tap(), false, 'no chair: nothing comes of it'); round.chair = was;
   for (const [does, want] of [[true, 0], [undefined, 0], [false, 1]] as const) { const U = taps('5-10', 0, 0, 1, 6), r = U.q.g.rounds[0] as unknown as { tap(): boolean | undefined }; r.tap = () => does; for (let i = 0; i < 6; i++) U.q.takesTap(); let n = 0, was: object | null = null; for (let i = 0; i < 25 * 30; i++) { U.sim.p.hp = U.sim.p.maxHp; U.sim.frame({}); const w = U.q.g.word; if (w && w !== was && w.word.text === VAIN) n++; was = w; } assert.equal(n > 0 ? 1 : 0, want, `a tap that answers ${does}`); }
+});
+test('she says "this one" of one who can be seen: upright, with his head out of the picture, she keeps it; the three taps stay counted, however long; and says it as he comes into it', () => {
+  let kept = 0;
+  for (const [id, r] of DEAF) { const sim = phone(new RealPlay(id, 1), 390, 844), e = sim.e as unknown as { pieces: Array<{ kind: string }>; pieceHost: PieceHost }, q = e.pieces.find((k) => k.kind === 'guardian') as unknown as GuardianPiece; if (r) q.resume(e.pieceHost, [r]); sim.safe = false; sim.p.invincibleTimer = 0; sim.frame({}); assert.ok(e.pieceHost.view.h > e.pieceHost.view.w, "upright");
+    const seen = () => { const v = e.pieceHost.view, m = q.mouth, h = m.head, x = h ? (h.x0 + h.x1) / 2 : m.x, y = h?.y ?? m.y; return x > v.x && x < v.x + v.w && y > v.y && y < v.y + v.h; }; const calls: string[] = []; let tapped = 0, unseen = 0, on = 0, out = false, begun = false, was: object | null = null;
+    for (let i = 0; i < 60 * 30 && q.g.i === r && !begun; i++) { sim.p.hp = sim.p.maxHp; const now = q.g.part === 'plays' && tapped < 3 && i > 150 && i % 24 === 0; /* (the view may go over to him first, and a press only ends that: 2-10) */ if (now) tapped++; /* (three taps on the spot; then he waits there long, and then he goes to him) */ const before = seen(), goes = tapped === 3 && unseen > 12 * 30 && (!before || ++on < 20); /* (on to his back) */ sim.frame({ ...(now ? { punch: true } : {}), ...(goes ? { right: true } : {}) });
+      if (tapped === 3 && !before) { unseen++; if (unseen > 8 * 30) out = true; } const w = q.g.word; if (w && w !== was) calls.push(w.word.text); if (w && w !== was && w.word.text === VAIN) { begun = true; if (id === '2-10' && out) assert.ok(calls.some((c) => c.startsWith('Mind')), `${id}: the warning first (${calls.join(' | ')})`); assert.ok(before || seen(), `${id} round ${r + 1}: "this one", and he is not in the picture`); } was = w; }
+    if (process.env.SAY) console.log(`# ${id} round ${r + 1}: out of the picture ${(unseen / 30).toFixed(1)} s after the third tap; said ${begun}`); if (out) { kept++; assert.ok(begun, `${id} round ${r + 1}: kept, and then never said`); } }
+  assert.ok(kept > 0, 'nobody was ever out of the picture so long: this asked nothing');
 });

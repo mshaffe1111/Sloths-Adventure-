@@ -18,7 +18,7 @@ export const GUARD = {
   /** the help line: after so many misses in this round, or so long without getting on (s) */ help: { misses: 3, secs: 17, /** and again, in every row and on both settings, as long as he gets nothing (the lead, 12-30): after so many more misses, or so long since. 17 s, the first too: a word of his own may be up and she waits for its end, and he has to have her before 20 s of nothing */ again: { misses: 3, secs: 17 } },
   /** on Easy the round is given him: so many misses, or so long without getting on (s). His hand on the glass or not: a child who only watches has none there, and that round went on for ever (4-10 by a cold reader, 12-30) */ gives: { misses: 6, secs: 60 }, /** no touch for so long, and nobody is playing (s) */ away: 8,
   /** a word stays: so long, and so long for each letter (s); and so long between two */ reads: { least: 2.2, whole: 1, letter: 0.055, gap: 0.35, /** and a word of Dot's so much longer: she flies up with her card first, and finds a free place for it (in the real 5-10 "The quick one first!" stood there 0.4 s, 12-30) */ flies: 1.4, /** and there each of hers stands so long at the least, before what he does may take it down (the lead, 12-30: a child needs 2.5) */ hers: 2.5 }, /** a word that could not be said for so long is not said (s) */ stale: 5,
-  /** WHO TAPS IN VAIN (the lead, 12-31): at one without fists the third tap that nothing answers, each no longer after the last than `within` (s), brings Dot, once a fight. She waits her turn as with a help line, `waits` at the longest (s): later it is no answer any more, and he has to tap again */ vain: { taps: 3, within: 5, waits: 6, text: 'No fists, Pokey. Not with this one.' },
+  /** WHO TAPS IN VAIN (the lead, 12-31): at one without fists the third tap that nothing answers, each no longer after the last than `within` (s), brings Dot, once a fight. She waits her turn as with a help line, `waits` at the longest (s): later it is no answer any more, and he has to tap again */ vain: { taps: 3, within: 5, waits: 6, /** as he comes into the picture any other word has so long to be first (s): in 2-10 "Mind his mouth!" came after it, with his jaws open already */ lets: 1.5, text: 'No fists, Pokey. Not with this one.' },
   /** the card over the last picture, so long (s) */ card: 3, /** what it is worth: won, and for each heart left; without hearts as if he had them all */ worth: { won: 20000, heart: 2000, all: 5 },
 } as const;
 
@@ -250,11 +250,12 @@ export class Guardian {
   }
   /** a tap that nothing answered (guardianPiece.ts): at a guardian without fists. The third in a row, and Dot says so, once in the fight (GUARD.vain) */
   inVain() { const V = this.vain; if (this.part !== 'plays' || V.said) return; V.n = V.since <= GUARD.vain.within ? V.n + 1 : 1; V.since = 0; if (V.n >= GUARD.vain.taps) V.due = GUARD.vain.waits; }
-  private readonly vain = { n: 0, since: Infinity, due: 0, said: false, /** as she says it: so long already (s) */ up: null as number | null };
+  /** his head is in the picture (guardianPiece.ts, every step): "this one" is said of one who can be seen, and is kept till then (the lead, 12-31) */ sight = true;
+  private readonly vain = { n: 0, since: Infinity, due: 0, lets: 0, kept: false, said: false, /** as she says it: so long already (s) */ up: null as number | null };
   /** ... as soon as it is her turn: nobody speaks or is about to, and nothing of his is on its way (a help line would wait there too) */
   private vainly(dt: number) {
     const V = this.vain; V.since += dt; if (V.up !== null) { if (this.word?.word.text === GUARD.vain.text) V.up = this.word.t; else if (!this.waiting.some((w) => w.word.text === GUARD.vain.text)) { /* (a word for that very moment cut her off, and nobody had read her: once more) */ if (V.up < GUARD.reads.flies + GUARD.reads.hers) { V.said = false; V.due = GUARD.vain.waits; } V.up = null; } }
-    if (V.due <= 0) return; V.due -= dt; if (this.word || this.waiting.length || this.gap > 0 || this.round.helpWaits || this.round.blind) return;
+    if (V.due <= 0) return; if (!this.sight) { V.kept = true; V.lets = GUARD.vain.lets; return; } /* (kept once, it is kept till it is said: a help of hers and a tip of his took all its time, 2-10) */ if (!V.kept) V.due -= dt; if ((V.lets -= dt) > 0) return; if (this.word || this.waiting.length || this.gap > 0 || this.round.helpWaits || this.round.blind) return;
     V.due = 0; V.said = true; V.up = 0; this.waiting.push({ word: { when: 'help', who: 'Dot', text: GUARD.vain.text }, t: 0 }); this.helps.t = 0;
   }
   /** the round's help line, or where it has more than one the next of them by turns. Never while one is up */
