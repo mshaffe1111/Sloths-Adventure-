@@ -37,9 +37,9 @@ test('SENT IS NOT HEARD (the lead, 12-30): Dot is away through World 7 and the g
   const dot = dotPresent(THORNBARK_LEVEL.worldIndex, THORNBARK_LEVEL.miniIndex); assert.equal(dot, false); let n = 0;
   for (const w of THORNBARK_ROW.words) if (w.who) { n++; assert.equal(w.who, 'Pokey', w.text); assert.equal(engineGuideLine(w.text, 'S-1', { who: w.who as 'Pokey', laid: true, dot })?.text, w.text); } assert.equal(n, 9);
 });
-test('nobody tells of a fight any more: the goal, the card, both tips, the journal; and his last words before it still lead into it', () => {
+test('nobody tells of a fight any more: the goal, the card, the tip, the journal; and his last words before it still lead into it', () => {
   assert.equal(THORNBARK_LEVEL.goalWords, 'Nibble a way through to him');
-  const tip = 'Nibble through the thorns. When his eyes go red, back to the old roots.', intro = thornbarkPanels('intro'); assert.equal(BOSS_TIPS[11], tip); assert.equal(intro.at(-1)!.text, 'I cannot hold them much longer. Run. Please.'); assert.ok(JSON.stringify(intro.at(-1)).includes(tip));
+  const tip = 'Nibble through the thorns. When his eyes go red, back to the old roots.', intro = thornbarkPanels('intro'); assert.equal(BOSS_TIPS[11], tip); assert.equal(intro.at(-1)!.text, 'I cannot hold them much longer. Run. Please.'); assert.ok(!JSON.stringify(intro).includes('Nibble'), 'the card right after says it, not the talk (12-30: it was told four times)');
   assert.equal(BOSS_CARD_TEXT[11], 'His eyes go red? Back to the old roots.'); assert.match(readFileSync(new URL('./pokeyJournal.ts', import.meta.url), 'utf8'), /'S-1': 'Ate my way through a hedge of thorns\./);
 });
 test('NOBODY IS HURT IN A WIND-UP (ENG-W6HERD\'s guardianAll.test.ts asks it of the hundred levels, not of a secret one): a heart goes only while his arm or the thorn is out, and only at a miss', () => {

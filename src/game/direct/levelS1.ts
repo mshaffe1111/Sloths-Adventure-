@@ -8,14 +8,14 @@ import { GUARDIANS, type Guardian, type GuardDoes, type GuardianCast, type Guard
 import { drawBack, drawFront, drawPokey, thornbarkReady } from '../thornbarkArt.ts';
 import { ROOM, ThornbarkRoom, ThornbarkRound, type ThornbarkRow } from '../thornbarkRoom.ts';
 import type { HedgeRow } from '../thornHedge.ts';
-import { crunch } from '../thornHedgeSound.ts';
+import { creak, crunch } from '../thornHedgeSound.ts';
 import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 
 const F = 1250, L = 400;
 export const HEDGE_ROW: HedgeRow = { x: L + 218, floor: F, bite: [22, 44], deep: 7, high: 11, roots: [L, L + 96] };
 /** he sits behind it, this far over; the room's right wall */
 export const SITS = L + 474, WALL = L + 640;
-export const THORNBARK_ROOM: ThornbarkRow = { hedge: HEDGE_ROW, sits: SITS, lash: { from: L + 104, to: SITS - 96, floor: F, hands: [L + 262, L + 214, L + 164, L + 246, L + 190, L + 164], pairs: 3 } };
+export const THORNBARK_ROOM: ThornbarkRow = { hedge: HEDGE_ROW, sits: SITS, lash: { from: L + 104, to: SITS - 96, floor: F, hands: [L + 262, L + 214, L + 164, L + 246, L + 166, L + 250], pairs: 3 } };
 export const THORNBARK_ROW: GuardianRow = {
   cast: 'thornbark', name: 'Thornbark', won: 'FREE AT LAST', need: 1, seam: { secs: 3.2 }, helpAgain: true,
   rounds: [{ start: L + 48, floor: F }, { start: L + 48, floor: F, comes: 'stays', need: 3 }, { start: SITS - 150, floor: F, faces: -1, comes: 'stays', need: 8 }],
@@ -45,6 +45,7 @@ export const THORNBARK_CAST: GuardianCast = {
       case 'out': case 'loose': sound.playWhoosh(); break;
       case 'thud': case 'arm': host.shake(0.3); sound.playGiantFist(); break;
       case 'closes': case 'stuck': case 'heals': sound.playVineGrab(); break;
+      case 'creaks': creak(); break;
       case 'opens': sound.playThorns(); break;
       case 'snaps': crunch(H.log.length); sound.playRoadStep([0, 4, 7][Math.min(2, H.way.done - 1)]); host.shake(0.25); break;
       case 'pulls': sound.playVineGrab(); break;

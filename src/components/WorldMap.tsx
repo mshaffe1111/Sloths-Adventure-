@@ -206,6 +206,11 @@ export const WorldMap: React.FC<WorldMapProps> = ({
   };
   const cleared = worldLevels.filter((l) => l.completed).length;
   const worldStars = worldLevels.reduce((a, l) => a + (l.stars || 0), 0);
+  const hollow = secretFound && onPlaySecret ? (
+    <button type="button" className="st-btn wm-secret" onClick={onPlaySecret}>
+      <PaintedIcon name="leaf" size={22} /> Thornbark's Hollow
+    </button>
+  ) : null;
 
   return (
     <div className="wm fixed inset-0 z-40 bg-[#10241a] flex flex-col select-none font-game text-white overflow-hidden">
@@ -371,6 +376,8 @@ export const WorldMap: React.FC<WorldMapProps> = ({
 
       {worldsOpen && (
         <Popup title="Worlds" label="Choose a world" onClose={() => setWorldsOpen(false)} wide kicker={`${totalStars} of ${allStars} stars in all`}>
+          {/* (found and not yet free: over the worlds, where it is seen at once; upright it lay under the list's edge. After that at its foot: W8-PITCH-2, 12-30) */}
+          {!thornHeart && hollow}
           <div className="wm-worlds">
             {WORLDS_DATA.map((w) => {
               const open = worldUnlocked(w.id);
@@ -400,11 +407,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
               );
             })}
           </div>
-          {secretFound && onPlaySecret && (
-            <button type="button" className="st-btn wm-secret" onClick={onPlaySecret}>
-              <PaintedIcon name="leaf" size={22} /> Thornbark's Hollow
-            </button>
-          )}
+          {thornHeart && hollow}
         </Popup>
       )}
       {howOpen && <HowToPlay onClose={() => setHowOpen(false)} />}
