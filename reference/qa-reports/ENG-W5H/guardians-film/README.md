@@ -11,7 +11,7 @@ The real game, a phone's page (390 x 844 and 844 x 390), stills off its own canv
 |---|---|---|---|
 | 1-10 | clean, ends by itself | cured tonight (dc15aec470: he jumped 600 px in one step), filmed again: clean | ends by itself, 3 stills. Its new last movement (dc15aec470): NOT LOOKED AT |
 | 2-10 | clean | ends by itself, 3 stills | **FAULT:** he sinks, and his two passengers stand in the air, 1.6 to 1.9 s (DIRECT-64) |
-| 3-10 | **FAULT:** as round two opens the cat is 208 px further on in one step, and two big mushrooms stand there from nothing (ENG-W6HERD). Not when it is played | clean | clean |
+| 3-10 | **FAULT:** as round two opens the cat is 208 px further on in one step, and two big mushrooms stand there from nothing (ENG-W6HERD). Not when it is played. Their cure 90e75b332a came at 10:05 PM: they filmed it, I have not looked, and it is not in ad3754b181 as far as I know | clean | clean |
 | 4-10 | clean | small fault: her bubble no longer runs, but lies over her own face for 0.3 s (ENG-W5G) | ends by itself, 3 stills |
 | 5-10 | clean | cured tonight (439964f609: the tea stood still in the air), filmed again: clean | ends by itself, 3 stills |
 | 9-10 | clean | clean | ends by itself, 3 stills |
