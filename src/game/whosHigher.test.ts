@@ -3,9 +3,10 @@ import './headlessDom.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { EAGLE_ROW, EAGLE_SKY, EAGLE_TOY, eagleLayout } from './direct/eagleHarness.ts';
-import { guardianFaults } from './guardian.ts';
+import { guardianFaults, GUARDIANS } from './guardian.ts';
 import { sound } from './audio.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy } from './guardianPlay.ts';
+import { bubble } from './pieces/guardianPiece.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { SKY, type Sky, type SkyRound } from './whosHigher.ts';
 import { slices } from './whosHigherArt.ts';
@@ -61,7 +62,7 @@ test('ROUND THREE: the egg rolls round the nest for 2 s first; who is under it h
   for (const s of BOTH) {
     const t = toy(s, 2); t.run(8, {}, () => t.S.egg.mode === 'rolls'); const rolls = t.run(4, {}, () => t.S.egg.mode !== 'rolls'); assert.ok(rolls >= 1.9); t.run(20, {}, () => t.S.egg.mode === 'falls'); const at = t.S.eggAt(1); t.run(9, t.to(at), () => t.S.egg.mode !== 'falls');
     // (Normal: twice in a row. The other side's chime takes it off his head again, and he runs a second time)
-    if (s === 'normal') { assert.equal(t.S.egg.mode, 'sits'); assert.equal(t.q.g.have, 1); const was = t.p.x; t.run(4, {}, () => !!t.S.rings); assert.ok(Math.abs(EAGLE_SKY.lanes[t.S.rings!.lane] - was) > 200, 'over there'); const rang = t.run(3, {}, () => t.S.egg.mode === 'dances'); assert.ok(rang >= 1); assert.equal(t.q.g.have, 1); t.run(9, {}, () => t.S.egg.mode === 'falls'); t.run(9, t.to(t.S.eggAt(1)), () => t.S.egg.mode !== 'falls'); }
+    if (s === 'normal') { assert.equal(t.S.egg.mode, 'sits'); assert.equal(t.q.g.have, 1); const was = t.p.x; t.run(4, {}, () => !!t.S.rings); assert.ok(Math.abs(EAGLE_SKY.lanes[t.S.rings!.lane] - was) > 200, 'over there'); const rang = t.run(3, {}, () => t.S.egg.mode === 'dances'); assert.ok(rang >= 1); assert.equal(t.q.g.have, 1); t.run(9, {}, () => t.S.egg.mode !== 'dances'); assert.equal(t.S.egg.mode, 'falls', 'it goes over there, and is not caught again as it leaves his head'); assert.equal(t.q.g.have, 1); assert.ok(Math.abs(t.S.egg.fromX - was) > 200); t.run(9, t.to(t.S.eggAt(1)), () => t.S.egg.mode !== 'falls'); }
     assert.equal(t.S.egg.mode, 'his'); assert.equal(t.q.g.part, 'end');
     const u = toy(s, 2); u.run(20, {}, () => u.S.egg.mode === 'falls'); u.run(20, u.to(u.S.eggAt(1) > 450 ? 100 : 800), () => u.S.egg.mode === 'hers'); assert.equal(u.S.egg.mode, 'hers'); u.run(6, {}, () => u.S.egg.mode === 'rolls'); assert.equal(u.S.egg.mode, 'rolls'); assert.equal(u.p.hp, 5);
   }
@@ -192,3 +193,10 @@ test('WHAT RINGS, BLOWS (the lead, 12-30): no chime of round two is without its 
   for (const s of BOTH) whole(stands(s, 1, true).t.S.log, s);
 });
 function whole(log: readonly string[], who: string) { let rings = false; for (const k of log) { if (k === 'chime') { assert.ok(!rings, who); rings = true; } else if (k.startsWith('lane')) rings = false; else if (rings) assert.ok(k !== 'marks' && k !== 'lows', `${who}: she came before the wind that rang`); } }
+test('SIDEWAYS HER WORDS NEVER LIE WHERE HE COMES DOWN (the lead, 12-30): not on her back, nor on the way to it, nor on him, wherever she flies and whichever way she looks', () => {
+  const v = { x: 0, y: F - 440, w: 1040, h: 480, zoom: 1 }, c = { canvas: { clientWidth: 844 }, measureText: (q: string) => ({ width: q.length * 11 }) } as Record<string, unknown>; const ctx = new Proxy(c, { get: (o, k) => (k in o ? o[k as string] : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D;
+  const cast = GUARDIANS.eagle; for (const text of ['You are standing where I land.', 'Then I stay up here. Forever.', 'I am not tired. I am hovering.']) for (const d of [1, -1] as const) for (let x = 190; x <= 710; x += 40) for (const [off, up] of [[0, 90], [-80, 60], [80, 60], [-250, 0], [250, 0], [0, -200]]) {
+    const t = toy('normal', 1), S = t.S, px = Math.max(62, Math.min(838, x + off)); S.x = x; S.h = 230; S.d = d; Object.assign(t.p, { x: px, y: F - Math.max(0, S.h + up) }); t.q.g.word = { word: { when: 'cue', text }, left: 2, t: 1, secs: 3 }; cast.look!(t.q.g, t.p, v);
+    const b = bubble(ctx, text, cast.mouth(t.q.g), v as PieceHost['view'], 1, t.p.x)!, hits = (x0: number, x1: number, y0: number, y1: number) => b.x0 < x1 && b.x1 > x0 && b.y0 < y1 && b.y1 > y0, who = `${text} ${d} ${x} ${off} ${up}: ${b.x0.toFixed(0)}..${b.x1.toFixed(0)}`; assert.ok(!hits(x - 90, x + 90, F - S.h - 90, F - S.h + 4), `her back: ${who}`); assert.ok(!hits(px - 26, px + 26, t.p.y - 86, t.p.y), `him: ${who}`);
+  }
+});

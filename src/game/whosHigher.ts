@@ -166,7 +166,7 @@ export class Sky {
   private goneBy(p: GuardHim, tell: GuardTell) {
     const n = ++this.misses; this.soft = true; tell.missed(p.x, true);
     if (n === SKY.lower) { tell.cue('tired'); this.log.push('tired'); } else if (n === SKY.lower + 1) tell.cue('lower'); else if (n === SKY.rested && this.easy) tell.cue('holds'); /* (on Normal as her next wind stands there: while her shadow is on him it would be bad advice) */
-    if (!this.easy && n >= SKY.rested) { this.misses = 0; this.angry = true; this.flown = this.storeys; this.thumbs = true; this.log.push('rested'); }
+    if (!this.easy && n >= SKY.rested) { this.misses = 1; /* (one more, and she is tired again: she was already) */ this.angry = true; this.flown = this.storeys; this.thumbs = true; this.log.push('rested'); }
   }
   /** the next lane: beside where she will be as he comes out over it, never under her; and from his first landing on a second one with it, the one she hangs over: she spreads her wings on it, and that is to be seen */
   private next(): { lane: number; other: number; t: number } {
@@ -215,7 +215,7 @@ export class Sky {
   private get fallsFor() { return (this.n.falls * this.egg.fromH) / this.R.nest.h; }
   /** whatever of him it touches has it, on the ground or in a hop; and he puts his hands up by himself */
   private catches(p: GuardHim, tell: GuardTell | null): boolean {
-    const E = this.egg, feet = this.R.floor - p.y; this.hands = Math.abs(p.x - E.x) < SKY.egg.hands && E.h < feet + 260; if (!tell || Math.abs(p.x - E.x) >= this.n.under || E.h - 27 >= feet + SKY.tall + 14 || E.h + 27 <= feet) return false;
+    const E = this.egg, feet = this.R.floor - p.y; if (E.had && E.mode === 'dances' && E.t < E.takes) { this.hands = false; return false; } /* (the wind is just taking it off his head: still in his hands it counted a second time at once) */ this.hands = Math.abs(p.x - E.x) < SKY.egg.hands && E.h < feet + 260; if (!tell || Math.abs(p.x - E.x) >= this.n.under || E.h - 27 >= feet + SKY.tall + 14 || E.h + 27 <= feet) return false;
     for (const w of this.winds) w.lasts = Math.min(w.lasts, w.t + 0.9); this.rings = null; this.log.push('caught'); if (!this.easy && !this.egg.had) { Object.assign(this.egg, { mode: 'sits', t: 0, had: true }); this.hands = false; } else this.lies(); tell.got(); return true;
   }
   /** the egg is on his head, and she comes down to it */
@@ -233,6 +233,8 @@ export class SkyRound implements GuardRound {
   given() { const S = this.S; if (this.i === 2) S.lies(); else { S.storeys++; if (this.i === 1) S.gave = true; } }
   lifts(x: number, y: number) { return this.S.lifts(x, this.S.R.floor - y); }
   get goesOn() { return !!this.S.rider; }
+  /** (the shared base of 12-30 and later) her shadow is out: no time to be told of chimes */
+  get helpWaits() { const S = this.S; return !!S.mark || !!S.low; }
   get glows() { return this.S.above ? 1 : 0; }
   /** on her back he sits still, and goes where she goes; then he is tipped off, up and to the side with more room */
   places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean {
