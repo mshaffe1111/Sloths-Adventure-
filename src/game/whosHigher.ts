@@ -54,7 +54,7 @@ export class Sky {
   /** so long nothing of Dot's has been up (s; the cast says it: 0 while a line of hers stands) */ quiet = 9;
   /** what waits to be said till Dot is through: two lines of hers within a breath, and the second was gone before it could be read, or never came (ENG-W6LIGHTS on the page, 12-30) */
   private due: Array<{ cue: string; t: number }> = [];
-  private says(cue: string) { this.due.push({ cue, t: 0 }); }
+  private later(cue: string) { this.due.push({ cue, t: 0 }); }
   private speaks(dt: number, tell: GuardTell) {
     for (const d of this.due) d.t += dt;
     /* (each only as long as it is true: she is low; there is a wind to hold the thumb up in) */ this.due = this.due.filter((d) => d.t < 7 && (d.cue === 'holds' ? this.winds.some((w) => w.lasts - w.t > 1.6) : this.tired));
@@ -130,7 +130,7 @@ export class Sky {
       if (tell && u > 0.75 && Math.abs(p.x - m.x) < SKY.shadow - 6 && feet < this.h + 60 && !this.aloft /* (who hangs on his leaf in a wind cannot get out of her way: she goes by him, however low he is) */) { if (tell.missed(m.x) !== 'nothing') { this.more = 9; /* (she has him: that rush is over) */ if (!this.taught) { this.taught = true; tell.cue('taught'); } } }
       // (and at once another one, where he is going: what he has to stay out of is seen the whole of that time)
       if (u >= 1 && !this.easy && !this.aloft && feet < SKY.hop /* (not at one who hangs on his leaf: he cannot turn in time) */ && this.more < Math.min(SKY.rush[this.round], this.landed)) { this.more++; this.log.push('twice'); this.after = this.rushed ? SKY.again : SKY.firstAgain; this.rushed = true; this.mark = { x: Math.max(R.x0 + 80, Math.min(R.x1 - 80, p.x + Math.max(-SKY.leads.most, Math.min(SKY.leads.most, p.vx * SKY.leads.by)))), fixed: true }; this.to('turns'); return; }
-      if (u >= 1) { this.more = 0; this.dives++; this.lost++; this.blow(m.x, -1, N.wind ); this.place = this.aside(m.x); this.mark = null; this.to('pulls'); tell?.cue('wake'); if (this.thumbs) { this.thumbs = false; this.says('holds'); } }
+      if (u >= 1) { this.more = 0; this.dives++; this.lost++; this.blow(m.x, -1, N.wind ); this.place = this.aside(m.x); this.mark = null; this.to('pulls'); tell?.cue('wake'); if (this.thumbs) { this.thumbs = false; this.later('holds'); } }
     } else if (this.mode === 'turns') {
       const u = Math.min(1, this.t / (this.after - SKY.dive)), m = this.mark!, k = 1 - (1 - u) * (1 - u); this.x = this.from.x + (m.x - this.from.x) * k; this.h = this.from.h + (this.flies + 30 - this.from.h) * k; this.d = m.x < this.from.x ? -1 : 1; if (u >= 1) this.to('dives');
     } else if (this.mode === 'lows') {
@@ -187,7 +187,7 @@ export class Sky {
   /** it has blown, and he is not on her: that counts, whatever he did (one who only stood had nothing counted, and it hung for ever: 118 s to 256 s, 12-30). Two of them, and she is tired */
   private goneBy(p: GuardHim, tell: GuardTell) {
     const n = ++this.misses; this.soft = true; tell.missed(p.x, true);
-    if (n === SKY.lower) { this.says('tired'); this.log.push('tired'); } else if (n === SKY.lower + 1) this.says('lower'); else if (n === SKY.rested && this.easy) this.says('holds'); /* (on Normal as her next wind stands there: while her shadow is on him it would be bad advice) */
+    if (n === SKY.lower) { this.later('tired'); this.log.push('tired'); } else if (n === SKY.lower + 1) this.later('lower'); else if (n === SKY.rested && this.easy) this.later('holds'); /* (on Normal as her next wind stands there: while her shadow is on him it would be bad advice) */
     if (!this.easy && n >= SKY.rested) { this.misses = 1; /* (one more, and she is tired again: she was already) */ this.angry = true; this.flown = this.storeys; this.thumbs = true; this.log.push('rested'); }
   }
   /** the next lane: beside where she will be as he comes out over it, never under her; and from his first landing on a second one with it, the one she hangs over: she spreads her wings on it, and that is to be seen */
