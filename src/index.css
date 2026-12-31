@@ -1650,6 +1650,9 @@
 .map-title.long > span { white-space: normal; overflow: visible; text-overflow: clip; text-align: center; line-height: 1.1; }
 /* the in-game card's option tabs: the title Settings' chips, a touch of room under them */
 .pm-tabs { margin-bottom: 8px; }
+/* (a small phone sideways: the tab's picture over its word, small: beside it the three ran into each other and "Trophies" was cut; and the five tiles
+   stand three across, as six do: five across were so narrow that "Restart" and "Satchel" were cut) */
+@media (max-width: 800px) and (max-height: 400px) { .pm-tabs .st-tab { flex-direction: column; gap: 0; padding: 2px 0; } .pm-tabs .st-tab .ic { width: 20px !important; height: 20px !important; } .pm-tabs .st-tab span:last-child { font-size: 12px; } .pm-main .pm-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .pm-side .pm-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 
 /* ───────── the satchel leaf on the start screen (2026-11-01): four leaves share the row; the painted satchel stands proud of its leaf ───────── */
