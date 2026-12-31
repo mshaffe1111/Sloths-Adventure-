@@ -89,7 +89,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '6-7': C('The Wheel', 'Behind you the big wheel is still turning. Nobody asked it to stop.'),
   '6-8': C('Ink', 'Black footprints lead up to the door. They are yours.'),
   '6-9': C('Ripples', 'Ripples cross the gray, all of them coming from one place.'),
-  '6-10': C('Half a Lunch', 'Half of the Reaver\'s lunch sits on a root, facing the path.'),
+  '6-10': C('The Start of a Chair', 'Three planks and a hammer lie beside his table. Somebody is making something with four legs.'),
   // ── World 7 · Ancient Ruins (Dot is gone; Flicker is the light)
   '7-1': C('Heavy Footprints', 'The temple floor is scuffed by something heavy that walks very slowly.'),
   '7-2': C('Three Stones', 'They are back in the wall. One of them is looking after you.'),
