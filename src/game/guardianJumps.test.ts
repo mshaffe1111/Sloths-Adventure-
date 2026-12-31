@@ -3,7 +3,7 @@
  * (seenThings.ts) and laid beside the one before it. No body and no thing of more than about 50 × 50 px may be gone from one picture to the next, or be there, or stand more than 60 px farther; and his head, where his
  * words hang, not more than 190 px (a turn). The film found them one by one: 1-10's head 600 px on, 3-10's cat 208, 5-10's armchair, 6-10's fruit and jackfruit gone as a round ended.
  * Under the dark between two rounds everything may change. What else is meant stands in MEANT, by name and with its reason. What was found and is not cured yet stands in guardianJumps.known.json: that list only shrinks.
- * It does not see: how a body changes in its place (another pose, eyes, colour), what is painted by strokes alone and by no picture (3-10's cat: of him it knows where his head is), light laid on as light, and Dot (she changes hands with the page).
+ * It does not see: how a body changes in its place (another pose, eyes, colour), what is painted by strokes alone and by no picture (3-10's cat: of him it knows where his head is), light laid on as light, and Dot (she changes hands with the page). And it does not know what lies covered: what nobody could see, for something stands over it, is named all the same (ENG-W5F).
  * One of them alone: FAIR=5-10 (guardianAsk.ts); SAY=1 prints all it sees.
  */
 import { jumps, HERO, surface, type Jump, type Thing } from './seenThings.ts';
