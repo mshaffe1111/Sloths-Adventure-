@@ -217,8 +217,16 @@ export const TUNING = {
   vineFlickMs: 480,
   /** … rising at least this far (px) … */
   vineFlickRise: 30,
+  /** … and, more up than across, this far in all (px): a child climbs with short quick strokes that lean 20 to 30 degrees, and slipped (REL-52 and the lead, 12-28) */
+  vineFlickFar: 48,
   /** … at no less than this speed over the whole touch (px per ms) */
   vineFlickSpeed: 0.4,
+  /** a finger lies still while it stays within this (px) for so long (ms); a thumb trembles a px or two as it lies (the lead, 12-28: a resting thumb pulled up and over let go of a vine one time in two) */
+  laidPx: 5,
+  laidMs: 90,
+  /** a slow rise takes hold of the vine he stands before if it went so far (px) in its last duckTrailMs, and slideUpPx in all; for so long (ms) the reader waits for the game to have him on it */
+  footPx: 12,
+  takesMs: 200,
   /** a second jump that has just fired locks the next for this long (the engine needs a frame to know it was used) */
   airLockMs: 160,
   /**
@@ -233,6 +241,8 @@ export const TUNING = {
    * speed (px per ms) or more, that goes up at least this far for each px across (0.6: up to about 59 degrees over), within this long
    */
   riseSpeed: 0.35,
+  /** … or, risen as far as jumpDy, at this speed over its last moments: any thumb's */
+  slowRise: 0.15,
   riseSlant: 0.6,
   riseMs: 220,
   /** with nothing to kick, a quick flick that rises at least this far for each px across is a jump (0.4: up to about 68 degrees over) */
@@ -318,7 +328,7 @@ export const TUNING = {
 export const SENSITIVITY = { min: 0.75, max: 1.35 };
 const DISTANCES = [
   'moveDead', 'reanchor', 'jumpDy', 'duckDy', 'flickPx', 'dragPx', 'tapPx', 'holdPx', 'jabCancelPx', 'nudgeTapPx', 'edgeMovePx', 'slideUpPx',
-  'airUpPx', 'airJumpDy', 'pumpDown', 'pumpUp', 'vineClimbedPx', 'vineFlickRise', 'earlyDragPx', 'liftFlickPx', 'tapRisePx', 'groundJumpPx',
+  'airUpPx', 'airJumpDy', 'pumpDown', 'pumpUp', 'vineClimbedPx', 'vineFlickRise', 'vineFlickFar', 'laidPx', 'footPx', 'earlyDragPx', 'liftFlickPx', 'tapRisePx', 'groundJumpPx',
   'trunkSidePx', 'sideGoPx', 'overPx', 'ownPx', 'takePx', 'takeFromPx', 'takeDuckPx', 'restPx',
 ] as const;
 const AT_ONE = Object.fromEntries(DISTANCES.map((k) => [k, TUNING[k]])) as Record<(typeof DISTANCES)[number], number>;
@@ -383,8 +393,13 @@ export interface GestureEnv {
   downs?(): boolean;
   /** he holds a wall of a hall he dug (dugHall.ts): the way on lies round its foot and along its roof as often as up it, so a plain push sideways counts (sidePush) */
   onDug?(): boolean;
+  /**
+   * he stands on the ground before a vine he could climb, no further beside it than half his width. A stroke that goes more up than across is no run there, and one that rises too slowly for a flick takes hold and
+   * climbs (READ-2 and the lead, 12-28: a slow swipe up at a vine's foot did nothing, and a slanted flick was read as a step away from it)
+   */
+  atVine?(): boolean;
   /** he climbs one of several vines side by side: a plain push takes the next in his other hand, so there too it is told by its way (sidePush); only a quick one was, and of a child's calm pushes six in ten did nothing (ENG-W5D, 12-29) */
-  onField?(): boolean;
+  onField?(): 'left' | 'right' | 'both' | null;
   /** who owns the thumbs now (thumbs.ts), or null: while somebody does, every finger is its and nothing here is said */
   thumbs?(): ThumbReader | null;
   /**
@@ -400,6 +415,8 @@ export interface GestureEnv {
 type Role = 'mover' | 'pending' | 'action' | 'ignored';
 
 interface Finger {
+  /** on a vine: its flick was one in all but its length, then (vineFlick) */
+  shortAt?: number;
   /** since when it has steered him, this touch */
   ran?: number;
   id: number;
@@ -457,6 +474,9 @@ interface Finger {
   /** its flick is over: till it has rested once, its arc is that flick's, and no push */
   arc?: boolean;
   /** where it last rested, or its climb began or ended: on a climb a push sideways is told by its way from there (sidePush) */
+  /** (ENG-W5D) where and when it last LAY STILL (`laidPx` in `laidMs`), and all its sideways travel by then: a quick stroke is timed from there, not from when the thumb was put down */
+  lx: number;
+  ly: number;
   rx: number;
   ry: number;
   /** since when it has been a push from there (NaN: it is none) */
@@ -515,6 +535,12 @@ export class TouchGestures {
   private vine(): boolean {
     return !!this.env?.refined?.() && !!this.env.onVine?.();
   }
+  /** refined controls are on and he stands before a vine (GestureEnv.atVine) */
+  private before(): boolean {
+    return !!this.env?.refined?.() && !!this.env.atVine?.();
+  }
+  /** a slow rise took hold of the vine he stands before: when (it holds till the engine has him on it) */
+  private takesAt = -1e9;
   /** refined controls are on and he holds a climbable net */
   private net(): boolean {
     return !!this.env?.refined?.() && !!this.env.onNet?.();
@@ -692,7 +718,7 @@ export class TouchGestures {
     if (this.fingers.has(id)) return;
     this.takesHold();
     if (this.fingers.size) this.roseFirst();
-    const f: Finger = { id, role: 'pending', x0: x, y0: y, x, y, t0: t, ax: x, ay: y, consumed: false, jumped: false, ducked: false, hist: [{ t, y, x }], trail: [{ t, x, y }], tapT0: t, pk: y, tr: y, early: false, megaDone: false, lowY: y, lowX: x, riseT0: NaN, sx: 0, airDown: this.canAir(), trX: x, jx: x, fe: NaN, upTo: NaN, ox: NaN, drag: 0, bx: x, tx: x, tv: 0, lvT: NaN, lvX: x, px: x, py: y, rx: x, ry: y, sideT: NaN, deep: Math.min(x, this.width() - x) };
+    const f: Finger = { id, role: 'pending', x0: x, y0: y, x, y, t0: t, lx: x, ly: y, ax: x, ay: y, consumed: false, jumped: false, ducked: false, hist: [{ t, y, x }], trail: [{ t, x, y }], tapT0: t, pk: y, tr: y, early: false, megaDone: false, lowY: y, lowX: x, riseT0: NaN, sx: 0, airDown: this.canAir(), trX: x, jx: x, fe: NaN, upTo: NaN, ox: NaN, drag: 0, bx: x, tx: x, tv: 0, lvT: NaN, lvX: x, px: x, py: y, rx: x, ry: y, sideT: NaN, deep: Math.min(x, this.width() - x) };
     // at a side edge: nothing until it moves (CT-16)
     if (x < TUNING.edgePx || x > this.width() - TUNING.edgePx) {
       f.role = 'ignored';
@@ -782,6 +808,8 @@ export class TouchGestures {
       f.lowX = x;
       f.riseT0 = NaN;
     }
+    // (nothing reported so long: it lay where it was. A browser keeps a finger's first 15 px to itself, and then hands them over in one)
+    if (t - lastT >= TUNING.laidMs) { f.lx = f.x; f.ly = f.y; }
     f.sx += Math.abs(x - f.x);
     f.x = x;
     f.y = y;
@@ -790,6 +818,7 @@ export class TouchGestures {
     const b4 = f.trail[f.trail.length - 1];
     if (f.jumped && t > b4.t && t - f.fe < TUNING.overMs && (b4.y - y) / (t - b4.t) >= TUNING.riseSpeed) { f.fe = t; f.ox = NaN; }
     f.trail.push({ t, x, y });
+    if (this.liesNow(f)) { f.lx = x; f.ly = y; }
     if (f.role === 'mover' && f.jumped && !f.curl && t > b4.t && t - f.fe < TUNING.creepMs) this.bendsHome(f, b4, t);
     while (f.trail.length > 2 && t - f.trail[0].t > TUNING.duckTrailMs) f.trail.shift();
     f.deep = Math.max(f.deep, Math.min(x, this.width() - x));
@@ -953,7 +982,7 @@ export class TouchGestures {
         f.sx <= Math.abs(dx) * 1.3 && Math.hypot(dx, rise) / el >= TUNING.vineFlickSpeed &&
         // (and under 45 degrees over, where climbing strokes lean, the same test as a flick while the finger is down: a short climbing stroke
         // that lifted is a climb, CT-3)
-        (Math.abs(dx) >= rise || this.vineLeans(dx, rise, Math.hypot(dx, rise) / el, rise / el))
+        (Math.abs(dx) >= rise || (this.vineLeans(dx, rise, Math.hypot(dx, rise) / el, rise / el) && this.wentFar(f, Math.hypot(dx, rise))))
       ) {
         this.setClimb(0);
         this.fireJump(f, false, this.leanOf(dx, rise));
@@ -1353,7 +1382,9 @@ export class TouchGestures {
   private still(): boolean {
     if (!this.vine()) return false; if (this.env?.onDug?.()) return true;
     // (and between vines side by side, of a thumb that has just landed: it pushes. One that lies there and rolls does not mean the next vine)
-    const m = this.env?.onField?.() ? this.mover() : undefined; return !!m && (this.heldDir !== 'none' || this.now - m.t0 < TUNING.freshMs);
+    const on = this.env?.onField?.(), m = on ? this.mover() : undefined, to = m ? m.x - (Number.isNaN(m.rx) ? m.x0 : m.rx) : 0;
+    // (towards a side with no vine it is read as on any trunk)
+    return !!m && (on === 'both' || !to || on === (to > 0 ? 'right' : 'left')) && (this.heldDir !== 'none' || this.now - m.t0 < TUNING.freshMs);
   }
 
   private setDir(d: 'left' | 'right' | 'none') {
@@ -1410,6 +1441,17 @@ export class TouchGestures {
       else dx = this.settles(f, dx);
     }
     if (f.curl) f.curl = this.curls(f, this.now);
+    // (before a vine: more up than across is no run; and a slow rise climbs)
+    const foot = this.heldDir === 'none' && !this.vine() && !this.duckOn && this.before() ? this.rises(f) : 0;
+    if (foot) dx = Math.max(-TUNING.moveDead, Math.min(TUNING.moveDead, dx));
+    // (a quick one is the flick it always was: a hop, and into the vine)
+    if (foot === 2 && !f.jumped && this.riseFrom(f).speed < TUNING.riseSpeed) {
+      this.takesAt = this.now;
+      f.ax = f.x;
+      f.ay = f.y + TUNING.slideUpPx;
+      this.setClimb(-1);
+      return;
+    }
     if (f.curl) this.setDir('none');
     else if (this.heldDir === 'none' && this.lies(f)) f.waited = true; // (ENG-W6MUD)
     else if (this.heldDir === 'none') this.setDir(dx > TUNING.moveDead ? 'right' : dx < -TUNING.moveDead ? 'left' : 'none');
@@ -1422,6 +1464,7 @@ export class TouchGestures {
       this.vineSteer(f);
       return;
     }
+    if (this.climbDir !== 0 && this.now - this.takesAt < TUNING.takesMs) return; // (he takes hold: the game has him on it a step from now)
     if (this.climbDir !== 0) this.setClimb(0); // off the vine now (at the top, or let go): the climb is over
     // vertical: the anchor drifts after the finger so a slow slide down or up never piles up into a jump or duck
     let dy = f.y - f.ay;
@@ -1482,7 +1525,7 @@ export class TouchGestures {
     const q = this.riseFrom(f);
     const pulls = this.duckOn && !!this.env?.pulls?.(); // [ENG-W9FIRE] (up from a duck as quick as down)
     const quick = !f.jumped && (!this.duckOn || pulls) && q.rise >= (air ? jdy : this.jumpPx()) && q.speed >= this.upSpeed() && q.rise >= Math.abs(q.across) * TUNING.riseSlant && ropeUp;
-    if (dyJ < -jdy && !f.jumped && (vUp >= 0.15 || dyJ < -jdy * 2) && ropeUp) {
+    if (dyJ < -jdy && !f.jumped && (vUp >= TUNING.slowRise || dyJ < -jdy * 2) && ropeUp) {
       // (with the lean of its rise, as the quick flick below: a hop off a rope or a let-go goes the way it leaned, CT-21)
       this.fireJump(f, air, q.rise > 0 ? this.leanOf(q.across, q.rise) : 0);
     } else if (quick) {
@@ -1514,6 +1557,13 @@ export class TouchGestures {
         f.tr = f.y;
       } else if (f.y > f.tr) f.tr = f.y;
     }
+  }
+  /** its stroke since it last lay still goes more up than across (1), and has risen far enough, on and on, to be meant (2): a thumb that creeps as it rests does neither */
+  private rises(f: Finger): 0 | 1 | 2 {
+    const rise = f.ly - f.y, over = Math.abs(f.x - f.lx), t0 = f.trail[0];
+    if (rise < 6 || rise < over) return 0;
+    // (well over, it is a leap from there: slantDeg)
+    return rise >= TUNING.slideUpPx && rise * Math.tan((TUNING.slantDeg * Math.PI) / 180) > over && t0.y - f.y >= TUNING.footPx ? 2 : 1;
   }
   private duckOn = false;
   private wasStill = false;
@@ -1606,6 +1656,16 @@ export class TouchGestures {
     return d < TUNING.restPx;
   }
 
+  /** it has lain within laidPx for the last laidMs, however it trembled */
+  private liesNow(f: Finger): boolean {
+    const tr = f.trail;
+    for (let k = tr.length - 1; k >= 0; k--) {
+      if (Math.abs(tr[k].x - f.x) > TUNING.laidPx || Math.abs(tr[k].y - f.y) > TUNING.laidPx) return false;
+      if (this.now - tr[k].t >= TUNING.laidMs) return true;
+    }
+    return false;
+  }
+
   /** the touch was quick and rose: not a tap (CT-9: an 18 px flick used to punch) */
   private flickedUp(f: Finger): boolean {
     let peak = 0;
@@ -1620,6 +1680,11 @@ export class TouchGestures {
     return peak >= TUNING.tapPeakSpeed && f.y0 - minY >= TUNING.tapRisePx;
   }
 
+  /** (of a longer touch the last quick bit may be shorter.) Refused for that alone, it is asked again a moment on: shortAt */
+  private wentFar(f: Finger, stroke: number): boolean {
+    if (Math.max(stroke, Math.hypot(f.x - f.x0, f.y - f.y0)) >= TUNING.vineFlickFar) return true;
+    f.shortAt = this.now; return false;
+  }
   /** a flick off a vine that went `across` while rising `rise`, `speed` px per ms along its path, leans far enough over to let go (CT-3's buckets) */
   private vineLeans(across: number, rise: number, speed: number, riseSpeed = Infinity): boolean {
     if (speed < TUNING.vineLeapSpeed || riseSpeed < TUNING.vineLeapRiseSpeed) return false;
@@ -1631,6 +1696,11 @@ export class TouchGestures {
    */
   private vineFlick(f: Finger): { rise: number; mx: number } | null {
     const tr = f.trail;
+    // (a flick over in all but its length a moment ago: now it is long enough, and leans still)
+    if (f.shortAt !== undefined && this.now - f.shortAt <= TUNING.vineFreshMs) {
+      const rise = f.y0 - f.y, mx = f.x - f.x0;
+      if (Math.hypot(mx, rise) >= TUNING.vineFlickFar && Math.abs(mx) >= rise * Math.tan((TUNING.vineLeapDeg * Math.PI) / 180)) return { rise, mx };
+    }
     // (all the sideways travel of its last ~150 ms against all its rise then: a stroke pumping the swing that bows up at its end is no flick,
     // however a piece of it reads; the old rule's guard)
     const rc = this.recent(f);
@@ -1641,7 +1711,7 @@ export class TouchGestures {
       const rise = tr[i].y - f.y;
       const mx = f.x - tr[i].x;
       const ms = Math.max(1, this.now - tr[i].t);
-      if (rise > TUNING.jumpDy && this.vineLeans(mx, rise, Math.hypot(mx, rise) / ms, rise / ms) && sx <= rise * TUNING.vineLeapMaxSlant && !this.climbedBefore(f, tr[i].t)) {
+      if (rise > TUNING.jumpDy && this.vineLeans(mx, rise, Math.hypot(mx, rise) / ms, rise / ms) && sx <= rise * TUNING.vineLeapMaxSlant && !this.climbedBefore(f, tr[i].t) && this.wentFar(f, Math.hypot(mx, rise))) {
         return { rise, mx };
       }
     }
@@ -1756,7 +1826,9 @@ export class TouchGestures {
     // (and a lone one, that nobody can tell yet from one about to steer: it does both. It was waited for, and one that went over at once ran and never jumped, READ-1; clearly up only: a slanted one is `due`. With something near enough to kick nothing is: a kick's stroke rises too, as it begins)
     if (!lifting && !this.env?.air() && !this.vine() && !this.rope()) {
       const q = this.riseFrom(f), lone = f.role === 'pending' && !this.mover();
-      const up = q.rise >= this.jumpPx() && q.speed >= this.upSpeed(), over = Math.abs(q.across);
+      // (the other thumb of one that steers: as high, and as slow, as that one's own flick may be; steer's jumpDy. READ-2 and the lead, 12-28: it was asked for twice the haste, and four flicks in ten were lost)
+      const high = !lone && q.rise >= TUNING.jumpDy && this.recent(f).my / this.recent(f).ms <= -TUNING.slowRise;
+      const up = high || (q.rise >= this.jumpPx() && q.speed >= this.upSpeed()), over = Math.abs(q.across);
       if (up && q.rise >= over * (lone ? TUNING.loneSlant : TUNING.riseSlant)) {
         this.fireJump(f, false, this.leanOf(q.across, q.rise));
         return true;
