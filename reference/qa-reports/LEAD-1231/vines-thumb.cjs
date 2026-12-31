@@ -1,0 +1,17 @@
+// my own thumb on 1-4's vines, real page: node vt.cjs <dist> <out>
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');const [dir,out]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});
+const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2','.mp3':'audio/mpeg','.json':'application/json'};
+(async()=>{const srv=http.createServer((q,r)=>{const f=path.join(dir,decodeURIComponent(q.url.split('?')[0]).replace(/^\/Sloths-Adventure-/,'').replace(/^\/?$/,'/index.html'));if(!fs.existsSync(f)){r.writeHead(404);r.end();return;}r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);});await new Promise(r=>srv.listen(0,r));
+const b=await chromium.launch({args:['--enable-unsafe-swiftshader']});for(const [W,H,w] of [[390,844,'up'],[844,390,'side']]){const c=await b.newContext({viewport:{width:W,height:H},isMobile:true,hasTouch:true}),p=await c.newPage(),d=await c.newCDPSession(p);
+await p.addInitScript(()=>{window.__e=()=>{for(const c of document.querySelectorAll('canvas')){const k=Object.keys(c).find(q=>q.startsWith('__reactFiber'));for(let f=c[k];f;f=f.return)for(let h=f.memoizedState;h&&typeof h==='object'&&'next' in h;h=h.next){const e=h.memoizedState?.current;if(e&&e.currentStage&&e.callbacks)return e;}}return null;};});
+await p.goto(`http://127.0.0.1:${srv.address().port}/Sloths-Adventure-/index.html?autostart=1&level=1-4&lessons=off`);await p.waitForFunction(()=>window.__e()?.player?.grounded,null,{timeout:60000});await p.waitForTimeout(3500);
+const vs=await p.evaluate(()=>{const e=window.__e();const L=e.stage?.vines??e.currentStage?.vines??e.vines??[];return L.map((v,i)=>({i,x:Math.round(v.x),top:Math.round(v.topY),bot:Math.round(v.bottomY??v.botY??(v.topY+(v.length??0))),field:v.field})).slice(0,60);});
+if(w==='up')console.log(JSON.stringify(vs).slice(0,900));
+const st=()=>p.evaluate(()=>{const e=window.__e(),q=e.player;return{x:Math.round(q.x+q.width/2),y:Math.round(q.y),c:!!q.climbing,g:!!q.grounded}});
+const te=(type,x,y)=>d.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
+const stroke=async(dx,dy,ms,hold=0)=>{const x=W*.6-dx/2,y=H*.6-dy/2,k=Math.max(3,Math.round(ms/25));await te('touchStart',x,y);for(let i=1;i<=k;i++){await te('touchMove',x+dx*i/k,y+dy*i/k);await p.waitForTimeout(ms/k);}if(hold)await p.waitForTimeout(hold);await te('touchEnd');};
+const F=vs.filter(v=>v.field);const pairs=[];for(const a of F)for(const q of F)if(a.i!==q.i&&q.x>a.x&&q.x-a.x<100&&Math.abs(q.top-a.top)<120)pairs.push([a,q]);
+if(!pairs.length){console.log(w,'no pairs',F.length);continue;}
+const put=async(v)=>{await p.evaluate(v=>{const e=window.__e(),q=e.player;q.x=v.x-q.width/2;q.y=(v.top+v.bot)/2;q.vx=0;q.vy=0;q.grounded=false;},v);await stroke(0,-70,140,350);await p.waitForTimeout(300);return st();};
+for(const [n,dx,ms] of [['calm push 60px 0.3s',60,300],['short push 32px 0.2s',32,200],['quick push 60px 0.1s',60,100]]){const r=[];for(let i=0;i<6;i++){const [a,q]=pairs[i%Math.min(pairs.length,6)];const s0=await put(a);if(!s0.c){r.push('not on');continue;}await stroke(dx,0,ms);await p.waitForTimeout(700);const s1=await st();r.push((s1.c?'':'OFF ')+(s1.x-s0.x));if(i===0)await p.screenshot({path:`${out}/${w}-${ms}.jpg`,type:'jpeg',quality:80});}console.log(w.padEnd(4),n,r.join(', '));}
+await c.close();}await b.close();srv.close();})();

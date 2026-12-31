@@ -1,0 +1,17 @@
+== distv0
+up   calm push 60px 0.3s 0, 0, 0, 0, not on, OFF -12
+up   short push 32px 0.2s not on, 0, 0, 0, not on, not on
+up   quick push 60px 0.1s 0, 40, not on, 0, 0, 0
+side calm push 60px 0.3s 0, 0, 0, 0, not on, 0
+side short push 32px 0.2s 0, 0, 0, 0, not on, 0
+side quick push 60px 0.1s 0, 36, 0, 0, not on, OFF -90
+== distv1
+up   calm push 60px 0.3s 40, OFF 94, 40, not on, 40, not on
+up   short push 32px 0.2s 0, 0, 0, 0, not on, OFF 6
+up   quick push 60px 0.1s 0, 0, 0, 0, not on, 0
+side calm push 60px 0.3s 40, not on, 40, not on, OFF -20, not on
+side short push 32px 0.2s 0, 0, 0, 0, not on, OFF -6
+side quick push 60px 0.1s not on, 0, 0, 0, not on, not on
+ALL DONE
+
+[exited with code 0]
