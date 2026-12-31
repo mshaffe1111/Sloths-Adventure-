@@ -236,7 +236,8 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   if (spec?.dress) out.push('w1-new');
   if (spec?.profile.water) out.push('creek:1', 'w2-props');
   // the creatures it can draw, and their sheets (see foe: above)
-  if (cfg.objectiveType === 'boss_lair') for (const f of BOSS_MINIONS[w] ?? []) out.push(`foe:${f}`);
+  // (a guardian who is met calls nobody: 1-10 still fetched the golden snakes of the old fight, four pictures; ENG-W6LIGHTS)
+  if (cfg.objectiveType === 'boss_lair') { if (!direct) for (const f of BOSS_MINIONS[w] ?? []) out.push(`foe:${f}`); }
   else if (!built) for (const f of genFoes(w)) out.push(`foe:${f}`);
   // (World 6 on gen2 on: a stage's animals, the eagle and the bushes change from roll to roll, so it asks for the world's whole set:
   // the old generator's, and every animal the gen2 world's manifest can lay, World 7's frog among them)
