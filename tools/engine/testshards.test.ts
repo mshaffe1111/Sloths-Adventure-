@@ -36,11 +36,12 @@ test('a new file without a time is in exactly one part, the lightest one when it
   const k = parts.findIndex((p) => p.includes(NEW)), before = parts.map((p) => partSeconds(p.filter((f) => (times[f] ?? UNTIMED) > UNTIMED || (!(times[f] > 0) && f < NEW)), times)); assert.equal(before[k], Math.min(...before));
   for (const t of [{}, { [W.files[0]]: -5, [W.files[1]]: Number.NaN, [W.files[2]]: 1e9, 'src/game/gone.test.ts': 900 }] as Array<Record<string, number>>) { const p = deal(files, W.n, t); assert.deepEqual(dealBreaches(p, files), []); assert.ok(!p.flat().includes('src/game/gone.test.ts')); }
 });
-test('the parts are alike in work: none is over the middle by more than a tenth, but for one very long file', () => {
-  const s = deal(W.files, W.n, times).map((p) => partSeconds(p, times)), mean = s.reduce((a, b) => a + b, 0) / s.length, long = Math.max(...W.files.map((f) => times[f] ?? UNTIMED));
-  assert.ok(Math.max(...s) <= Math.max(1.1 * mean, long), `${s.map((q) => Math.round(q / 60)).join(', ')} minutes`);
-  // (by name, as it was: the worst part has half as much again)
-  const old = Array.from({ length: W.n }, (_, i) => partSeconds([...W.files].sort().filter((_, j) => j % W.n === i), times)); assert.ok(Math.max(...old) > 1.4 * mean, 'and the measure can tell');
+test('the parts are alike in work: none is over the middle by more than a tenth, but for one very long file; planted: two parts in one', () => {
+  const long = Math.max(...W.files.map((f) => times[f] ?? UNTIMED)), parts = deal(W.files, W.n, times), say = (p: string[][]) => p.map((q) => Math.round(partSeconds(q, times) / 60)).join(', ');
+  const alike = (p: string[][]) => { const s = p.map((q) => partSeconds(q, times)); return Math.max(...s) <= Math.max((1.1 * s.reduce((a, b) => a + b, 0)) / s.length, long); };
+  assert.ok(alike(parts), `${say(parts)} minutes`);
+  // (the plant is made of the dealing itself. It was "by name, as it was, is worse", and that hangs on what the files are called: red on 0.10.32's joined tree with nothing wrong)
+  const [a, b, ...rest] = parts; assert.ok(!alike([[...a, ...b], [], ...rest]), 'and the measure can tell');
 });
 test('a part runs its heaviest file first, and every file even after a red one', async () => {
   const p = deal(W.files, W.n, times)[2], w = p.map((f) => times[f] ?? UNTIMED); assert.deepEqual(w, [...w].sort((a, b) => b - a));
