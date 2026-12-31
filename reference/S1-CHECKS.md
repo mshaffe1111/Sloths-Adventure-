@@ -6,8 +6,7 @@ Whatever loops over the hundred levels never asks it. Found by reading each file
 ## 1. Checks (tools)
 | Check | S-1 today |
 |---|---|
-| draw check, paintcheck, registrycheck, clipcheck | in |
-| `tools/engine/lockall.ts` (the lock) | out: add `THORNBARK_LEVEL`, record a new lock on the joined tree when all seven are in |
+| draw check, paintcheck, registrycheck, clipcheck, the lock (`tools/engine/lockall.ts`) | in |
 | `tools/perf/recordfiles.mjs`, `anyLayout.ts`, `filelist.mjs` and `src/game/stageFiles.json` | out: no list of files, see 3 |
 | `tools/perf/netsizes.ts`, `slotcheck`, `coveragecheck` | does not apply: no net, no rolled layout, no world's price |
 
