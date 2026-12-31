@@ -16,6 +16,7 @@ export interface ThornbarkRow { hedge: HedgeRow; lash: LashRow; /** his middle (
 export const ROOM = {
   half: 22, high: 48, /** ... and so far from his middle a claw or a thorn must reach to have touched him: less than he is seen to be wide, so nobody is struck whom they do not touch in the picture (px; SCOUT-W7, the lead, 12-29) */ touch: 12,
   /** he is through: Thornbark looks at him so long, before anything else happens (s) */ looks: 1.7,
+  /** the heap by the roots: whole in so long (s) */ heaps: 1.2,
   /** the hedge falls to straw, and the thorns stand up over the old roots (s) */ falls: 1.1,
   /** the arm, or a thorn, carries him off: so long (s), and so high an arc (px) */ carries: 0.42, arc: 46,
   /** the last thorn: his arm comes down so long (s); he looks at Pokey, then at the thorn, and again after so long; Dot says it after so long; Pokey holds on to it so long, then it comes out */ paw: { down: 0.9, looks: 6, dot: 12, /** a thumb that never stops pulls it after so long (s) */ gives: 6, holds: 0.7, /** a pull from farther off than this counts only once he has spoken (s), and the thumb that was still biting has rested (s) */ near: 90, speaks: 2.8, rests: 0.3 },
@@ -45,10 +46,10 @@ export class ThornbarkRoom {
   /** the hedge shaking (0..1), and where */
   shook = 0; at = { x: 0, y: 0 };
   /** how deep each row is seen to be */
-  readonly shown: number[];
+  readonly shown: number[]; /** ... and how much of its height each row's hole has by now (0..1): a given one opens from its middle, and what closes goes into it */ readonly tall: number[];
   /** the hedge falls to straw, 0 standing to 1 gone; the thorns over the roots, 0 to 1 */
   fallen = 0; risen = 0;
-  /** how far the green has gone to straw as it is seen (0..1): it turns, it does not jump */ dry = 0; /** this round was given him: what opens then grows open, and nobody has bitten it (ENG-W5H's film, 12-30: the whole hole was there from one picture to the next) */ private gave = false;
+  /** how far the green has gone to straw as it is seen (0..1): it turns, it does not jump */ dry = 0; /** what lies bitten off by the roots, as it is seen (0..1): it grows */ heaped = 0; /** this round was given him: what opens then grows open, and nobody has bitten it (ENG-W5H's film, 12-30: the whole hole was there from one picture to the next) */ private gave = false;
   /** he is saying something: then he does not say "Run." over it (levelS1.ts) */ speaks = false;
   /** it carries him: since when (s), from where, to where */
   carry: { t: number; x: number; y: number; to: number } | null = null;
@@ -58,7 +59,7 @@ export class ThornbarkRoom {
   private quiet = 0;
   private asked = 0; private early = false; /** the finger slid as it landed: if he jumps now it was a flick, and the bite never was; else it was a tap that slipped (s left to know) */ private slid = 0; private kept = 0;
   /** the touch that is on the glass: how long (s), and whether it was a tap or a hop by now. A short one that was neither has slipped as it landed: a bite too */ private touch = -1; private tapped = false; private hopped = false; private tops: Array<readonly [Platform, number, number]> | null = null; private grown = false;
-  constructor(readonly row: ThornbarkRow, readonly easy: boolean) { this.it = new ThornHedge(row.hedge, easy); this.way = new ThornWay(row.hedge, easy); this.lash = new ThornLash(row.lash, easy); this.shown = this.it.depth.map(() => 0); }
+  constructor(readonly row: ThornbarkRow, readonly easy: boolean) { this.it = new ThornHedge(row.hedge, easy); this.way = new ThornWay(row.hedge, easy); this.lash = new ThornLash(row.lash, easy); this.shown = this.it.depth.map(() => 0); this.tall = this.it.depth.map(() => 0); }
   note(what: string, cue?: Cue) { this.log.push({ t: +this.t.toFixed(2), what }); if (cue) this.cues.push(cue); }
 
   /** a round has him, from the one before or by itself */
@@ -111,6 +112,7 @@ export class ThornbarkRoom {
     const R = this.row, it = this.it, L = this.lash; this.t += dt; this.bit += dt; this.no += dt; this.hurt += dt; this.shook = Math.max(0, this.shook - dt * 4); this.asked = Math.max(0, this.asked - dt);
     for (const b of this.bits) { b.t += dt; b.vy += 900 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.w += b.vx * dt * 0.05; } this.bits = this.bits.filter((b) => b.t < 0.8); for (const n of this.notes) n.t += dt;
     const dry = this.fallen > 0 ? 0.95 : this.round === 1 ? 0.3 * this.way.done : 0; this.dry = Math.min(dry, this.dry + (0.95 * dt) / ROOM.grows);
+    this.heaped = Math.min(this.round === 0 ? Math.min(1, this.it.bites / 14) : 1, this.heaped + dt / ROOM.heaps);
     if (this.fallen > 0) { this.fallen = Math.min(1, this.fallen + dt / ROOM.falls); this.risen = Math.min(1, this.risen + dt / ROOM.falls); }
     if (this.carry && (this.carry.t += dt) > ROOM.carries) { this.carry = null; this.cues.push('lands'); }
     if (this.end >= 0) { this.ends(dt); return; }
@@ -224,7 +226,7 @@ export class ThornbarkRoom {
   /** what stands stops him; a bite takes him a step in; the tops of what is left under a high hole hold him */
   runs(host: PieceHost, dt: number) {
     const p = host.player, it = this.it, R = this.row.hedge;
-    for (let r = 0; r < this.shown.length; r++) { const d = this.round === 1 ? this.way.depth(r) : it.depth[r]; this.shown[r] = d > this.shown[r] ? (this.gave ? Math.min(d, this.shown[r] + (dt * R.deep) / ROOM.grows) : d) : Math.max(d, this.shown[r] - dt / (this.round === 1 ? 0.07 : 0.14)); }
+    for (let r = 0; r < this.shown.length; r++) { const d = this.round === 1 ? this.way.depth(r) : it.depth[r]; this.shown[r] = d > this.shown[r] ? (this.gave ? Math.min(d, this.shown[r] + (dt * R.deep) / ROOM.grows) : d) : Math.max(d, this.shown[r] - dt / (this.round === 1 ? 0.07 : 0.14)); this.tall[r] = d <= 0 ? Math.min(this.tall[r], this.shown[r] / 0.9) : this.gave ? Math.min(1, this.tall[r] + dt / ROOM.grows) : 1; }
     if (!this.tops) this.tops = host.platforms.filter((q) => q.art === 'kit' && q.x >= R.x - 1 && q.x < R.x + R.deep * R.bite[0] && q.y < R.floor - 1).map((q) => [q as Platform, Math.round((R.floor - q.y) / R.bite[1]), Math.round((q.x - R.x) / R.bite[0])] as const);
     for (const [q, r, c] of this.tops) q.broken = this.round > 0 || !(it.depth[r] > c && it.depth[r - 1] <= c);
     const G = host.glass?.(); if (G?.on) { if (this.touch < 0) { this.touch = 0; this.tapped = this.hopped = false; } this.touch += dt; if (!p.grounded) this.hopped = true; }
