@@ -1,4 +1,4 @@
-import { dropWhenHeld, lineAhead } from '../../audio/line.ts';
+import { dropWhenHeld, lineTaken } from '../../audio/line.ts';
 import React, { useEffect, useRef } from 'react';
 import { LEAVES_URL, warmLeaves } from '../../game/leafSprites.ts';
 import { LEAF_FRAMES } from '../../game/leafAtlasData.ts';
@@ -377,7 +377,7 @@ function ensure(live: LiveCast, sheet: string): boolean {
   if (have) return true;
   if (have === null) return false;
   const src = live.cast.sheets[sheet];
-  if (typeof src !== 'string' || (sheet !== live.cast.idle && lineAhead())) return false; // (the next level's files first, on a slow line: they stand idle meanwhile)
+  if (typeof src !== 'string' || (sheet !== live.cast.idle && lineTaken())) return false; // (the next level's files first, on a slow line: they stand idle meanwhile)
   live.pics[sheet] = null;
   loadSheet(src, (im) => {
     if (live.pics[sheet] === null) live.pics[sheet] = im ?? undefined;
@@ -402,7 +402,7 @@ function pairFrame(t: number): { pic: Pic; f: ClipFrame } | null {
     pairPic = undefined;
     return null;
   }
-  if (pairPic === undefined && !lineAhead()) {
+  if (pairPic === undefined && !lineTaken()) {
     pairPic = null;
     loadSheet(PAIR_LAUGH.url, (im) => {
       if (pairPic === null) pairPic = im ?? undefined;
@@ -636,10 +636,10 @@ export const TitleScene = React.forwardRef<
       const idx = list.length > 1 ? Math.floor(arr / hold) % list.length : 0;
       const into = list.length > 1 ? arr - Math.floor(arr / hold) * hold : arr;
       // (while the next level's files are on their way this world stays, audio/line.ts: the next one's strips are 0.8 MB)
-      const cur = cache.has(list[idx]) || !lineAhead() ? get(list[idx]) : first;
+      const cur = cache.has(list[idx]) || !lineTaken() ? get(list[idx]) : first;
       const nextN = list[(idx + 1) % list.length];
       if (list.length > 1) {
-        if (!lineAhead()) get(nextN);
+        if (!lineTaken()) get(nextN);
         for (const k of [...cache.keys()]) if (k !== list[0] && k !== list[idx] && k !== nextN && k !== list[(idx - 1 + list.length) % list.length]) cache.delete(k);
       }
       const prevW = list.length > 1 && arr > hold && into < FADE ? cache.get(list[(idx - 1 + list.length) % list.length]) : undefined;
