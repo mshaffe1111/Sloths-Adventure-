@@ -25,6 +25,20 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**6:07 PM, Thu 12-31, lane look.**
+- **0.10.32's website: every check green, gh-pages says "Publish f0edb06" (6:03 PM); its last step, "pages build and deployment" 53052563131, WAITS for a GitHub machine**
+  because 0.10.33's run holds all 20. Not live yet; Matt told so. LESSON for REL-52: a candidate is pushed when the pages build is done, not when the publish job starts.
+- **0.10.33: full run 53052354583 started 6:01 PM on b835634e8c89f193b847a1f38ccfa2766ab7cad6** (45 jobs, end about 6:50). Then the PR text from REL-52, then "push" to Matt.
+- **0.10.34, list closes 8:00 PM, ENG-W6MUD joins** (trial 9e343d999625cbaebdd4d23d3a13aae5471128bc, no clash left): STEPFOOT 30c1d034c7066e6af99f6fe795ccd56728efeebd (instead of fe01e9fdeb;
+  clip check to be run on the join), W5D 397c3ccdbb, W8-PITCH-2 0cc0667458, W5H's guardians bf5f992778, W5T's tests 6af1f723eb + fa8730d75c (CI's left-out list is EMPTY), ART-W6 a447abba45, c6accbd0e0, eb69c5c7f6
+  (General, eagles, butler; all looked at by the lead). Still to come: W5T's crack in 5-3/4-3 (bite cut out of the outline or left out) and the meter, W6A's cut 2, W6LEAF's old builders, STEPFOOT's cheaper world tests.
+- **6-10, only on Matt's yes: 362c5ca3c770168ec3f52177c575b06fe99dd589** (ENG-W5H, holds W6BASKET's 5695b1a34f: fourth jackfruit place, 78 s ordinary, 82 child). CHECKED sideways ordinary: home in 78 s, 5 hearts; upright child running.
+  Small, after its suite: "...Got it." begins with dots.
+- **THE GENERAL (10-10), ENG-W5G's first word:** he can be hit only on the gold ring, 65 to 123 px up, so it takes a JUMP, and nowhere is that said. Who only punches: 0 hits, "HIT THE GLOW" 239 times. Whole word 7:15.
+  His coat's picture is in front of Matt (6:06 PM; ART-W6 c038625e93, 2 to 3 hours, $0, four new poses $1.30). NOT built: World 10 stays as it is until he says otherwise.
+- After the release: ART-W6's short list of 20 sheets (`reference/art/general-paper/SHORT-LIST.md` on t-art-w6), the see-through white of Pokey's eye in hero-vine, thin lines in Pokey's bandages and Dot's wings in the story.
+- Open with Matt: the otter (asked again 6:06 PM).
+
 **5:34 PM, Thu 12-31, lane look.**
 - **0.10.32 IS MERGED (5:09 PM, Matt 5:08: "Lets merge now"): PR #109, main f0edb06f0fec355dbd51215cd0b58bdf18b86f6b.** APK sloths-adventure-0.10.32-77.apk
   checked (216,912,076 bytes, sha256 d0e0a6e7bb...) and sent to him 5:16; his test link is on it (version 1798755295-43d1, 9-3 won by touch 147 s).
