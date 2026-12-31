@@ -55,7 +55,7 @@ On 3: ENG-W6LEAF will look tomorrow whether 2-10 really draws a piece of World 1
 3. `1a4ed7d18ccc9c796fe98a85ec7d18356c546ee1` (W8-PITCH-2): a medal won in S-1 was missing on the sideways end card, "Secret stage" on the Game Over card, and the clip check opens S-1 and every guardian's talk.
 4. The let-gos, `0068348159d8fb2c3f6eec0d1e1a3503c673b55b` (ENG-W5D), only after the lead's thumb. Then touchStrokes, climbPush, quickDuck.
 
-**Waiting for the lead's word:** `b822584fae` (1-10's four pictures), `cd66466a1dce35f0e7c6b743fe144d2ccacda588` (ENG-W6LEAF: the next level no longer unpacks a finished story's pictures), 1-10's cone on a poor line (ENG-STEPFOOT). Also ready, a cure for red 9: ENG-W6LIGHTS' `8311ba41d4`. Look first whether `b822584fae` and `8311ba41d4` are the same cure. The short lines of 9-10 (ENG-W5F, @@9-10 hash@@) and 5-10.
+**Waiting for the lead's word:** `b822584fae0d1169d447f31d1d2cf12c1bb0b81a` (1-10's four pictures; it stands on `8311ba41d4`, so take both: together they cure red 9; ENG-W6LIGHTS looks at the end card and the album first), `cd66466a1dce35f0e7c6b743fe144d2ccacda588` (ENG-W6LEAF: the next level no longer unpacks a finished story's pictures), 1-10's cone on a poor line (ENG-STEPFOOT). The short lines of 9-10 (ENG-W5F, @@9-10 hash@@) and 5-10.
 
 **Then the join's own steps:**
 5. What's New; REL-52's two commits (tests dealt by time, draw check in halves; one clash, reference/methods/gates.md: both paragraphs stay). **Loading, part B (ENG-STEPFOOT) does NOT go into 0.10.32**: take nothing after `30a811268b` from t-eng-stepfoot.
