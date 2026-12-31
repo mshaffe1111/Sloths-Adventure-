@@ -68,7 +68,7 @@ export const GameOverCard: React.FC<GameOverCardProps> = ({ levelConfig, score, 
         </div>
 
         <div className="clr-main">
-          <div className="clr-stage">Stage {levelConfig.id} &middot; {levelConfig.name}</div>
+          <div className="clr-stage">{levelConfig.secret ? 'Secret stage' : `Stage ${levelConfig.id}`} &middot; {levelConfig.name}</div>
 
           <div className="clr-praise lost">
             <b>Out of lives</b>
