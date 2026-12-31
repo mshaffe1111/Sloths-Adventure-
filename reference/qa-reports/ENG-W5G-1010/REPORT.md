@@ -31,10 +31,17 @@ Two of the seven ordinary plays (113 and 228 s) were trial films; their logs wer
 | ordinary, 18 | 67 and 94 s | 115 s, 3 lives, 1 continue |
 | child on Easy, 18 as it is | 343 and 489 s | 222 s, 8 lives, 2 continues |
 | child on Easy, 13 | 214 and 185 s | 179 s, 6 lives, 2 continues |
-| child on Easy, 18, `openCue` on | being played at 6:55 PM | 116 s, 3 lives, 1 continue |
+| child on Easy, 18, `openCue` on | 135, 176 and 182 s; 5, 7, 5 lives; 1, 2, 1 continues | 116 s, 3 lives, 1 continue |
 | child on Easy, 13, `openCue` on | not played | 97 s, 3 lives, 1 continue |
 
-`openCue` is a switch the engine already has (bossAI.ts): a chime and "NOW!" as the ring opens, a flicker before it closes, and ON EASY EVERY RING 1.25 TIMES AS LONG. No boss sets it any more, so on Easy the General's rings are no longer than on Normal. It was set from outside in a scratch run only.
+`openCue` is a switch the engine already has (bossAI.ts): a chime and "NOW!" as the ring opens, a flicker before it closes, and ON EASY EVERY RING 1.25 TIMES AS LONG. No boss sets it any more, so on Easy the General's rings are no longer than on Normal. It was set from outside in a scratch run only, with the longer rings checked (his roar's ring 1.63 s instead of 1.30). A first try had the chime but not the longer rings; those plays are not counted.
+What else the switch would touch (tests, the draw check, Normal's look) is NOT CHECKED.
+
+## The cure, in words
+1. The blow that does nothing, by what is so at that moment. The ring is there: "JUMP AT THE GLOW!" It is not: "WAIT FOR THE GLOW!" Today it says "HIT THE GLOW" two times out of three while there is no glow (808 of 1192, bare engine, punches only). In the gold of his other words, not gray.
+2. The first time at once, then not again for 4 s: he opens about every 4 s, so once a turn. The spark and the clang stay on every blow.
+3. His card: "My last giant. Jump and hit whatever glows!" Fits at 320 upright, three lines.
+4. For the child on Easy: `openCue` on for him.
 
 ## Of the openings that brought nothing (ordinary 223 openings, child 325, the 18- and 13-hit plays among them)
 | | ordinary | child |
