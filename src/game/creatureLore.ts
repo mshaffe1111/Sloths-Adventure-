@@ -70,6 +70,7 @@ export const CREATURE_LORE: Record<string, string> = {
   guardian_8: 'The Night-Wing Monarch stays up every night to write down what everybody dreams. Nobody ever asked what she dreams. She has not slept in years, so she could not say.',
   guardian_9: 'The Magma Drake lives at the top of the volcano and is very bad at visitors. He has not had one in a hundred years and has forgotten how. He tries.',
   guardian_10: 'General Iron-Claw holds the Highland Fortress and every collar in the jungle. He was Meeca\'s grandfather once, before he was the General. He still keeps a chair.',
+  thornbark: 'Thornbark would not kneel when the Pact came, so the thorns came to teach him how. He sat still for so long that the roots grew over his feet. He is a sloth. That part, he was good at.',
 };
 
 export const loreFor = (id: string): string => CREATURE_LORE[id] ?? '';
