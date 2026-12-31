@@ -21,7 +21,7 @@ export interface Release {
 export const WHATS_NEW: Release[] = [
   {
     version: '0.10.31',
-    date: '2026-12-30',
+    date: '2026-12-31',
     title: 'Full hands',
     items: [
       'Four more new stages in World 9! 9-5, 9-6, 9-7 and 9-9 are all new.',
