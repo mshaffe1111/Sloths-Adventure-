@@ -1,4 +1,26 @@
-# ENG-W5D: turnover, Wednesday 12/30, 9:48 PM ET
+# ENG-W5D: turnover, Thursday 12/31, 11:25 AM ET
+
+**The let-gos have moved on: `f25e169d63c4217fe8b28f6e47b86a278a5f67d5`** (four commits on the duck `5ffe30826b`; it replaces `0068348159` in everything below). Not in 0.10.32; first thing of the release after it (the lead, 12-31). Scripts and tables: `vines-1231/`.
+
+What the lead's own thumb found on 1-4, and what became of it:
+- A push that lifts at once (60 px in 0.1 s, 32 px in 0.2 s) did nothing, on live too. Now it takes the next vine: 24 px or more, twice as far across as up or down, only towards a side where a vine hangs, only of a thumb down less than 0.7 s.
+- At a vine's top, where a side pressed takes him out over it, a push is read exactly as on live: a short one would have started him out and dropped him (seen in the simulator, 20 of 140, before it was cured).
+- The page's safety net at the last lift took the push back before the game heard it. It now stays said until one step of the game has, and the rig (`touchRig.ts`) runs the same net as the page.
+- At an edge with no vine that way a quick full push lets go once it is held 0.35 s; that is live's rule, now tested.
+- What knocks him off at x 294 on 1-4 is a falling seed pod, one of the level's own pieces, on live as well.
+
+Green on f25e169d63: 115 touch files, 1,516 tests, 0 fail; lock 102 of 102; draw check PASS; generality.
+- Page 1-4, the lead's strokes, live 0.10.30 against new, a vine that way, middle, upright and sideways: 0 of 72 moved, now 64 of 72; the other 8 the pod struck. No vine that way, and at the top: he stays, 0 off.
+- Page 4-9, 6-8, 8-4, both ways up: every push as on live (single vines only there). At a vine's foot: slow swipe 19 to 72 of 72, sloppy flick 36 to 72 of 72, quick flick 72 and 72.
+- Simulator, 1,200 short leaning strokes of a child, the same ones: 24 that fell on live climb now; the 1,175 others climb exactly as far.
+
+NOT CHECKED: the recorded touches on this state (the lead decides whether the sheet is read again); the whole test list; 9-8 on the page.
+
+---
+
+(Below: Wednesday's turnover, for the duck and the rest.)
+
+## ENG-W5D: turnover, Wednesday 12/30, 9:48 PM ET
 
 Branch `t-eng-w5d`. 9-8 is finished and in 0.10.31. What is open is the quicker touch for the whole game. Take the hashes below, not the branch's tip: the tip also holds older touch work and carrier merges.
 

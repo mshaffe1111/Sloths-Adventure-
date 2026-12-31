@@ -1,0 +1,78 @@
+== 4-9 upright
+   calm push 60 px in 0.3 s, lifted               stays 12
+   calm push 60 px in 0.3 s, held 0.3 s           stays 12
+   short push 32 px in 0.2 s, lifted              stays 12
+   short push 32 px in 0.2 s, held 0.3 s          stays 12
+   full push 60 px in 0.1 s, lifted               stays 12
+   full push 60 px in 0.1 s, held 0.5 s           lets go 12
+   flick up and over, 64 px leaning 45, 0.1 s     lets go 12
+ * a child climbs: 34 px leaning 35, 0.12 s       climbs 8, stays 4   ->   climbs 7, stays 5
+ * climbs: 70 px leaning 12, 0.3 s                climbs 9, climbs out over the top 3   ->   climbs 5, climbs out over the top 7
+ * foot: slow swipe 70 px leaning 20, 0.45 s      hops 9, nothing 1, takes the vine 2   ->   takes the vine 12
+ * foot: sloppy flick 60 px leaning 33, 0.25 s    hops 6, takes the vine 6   ->   takes the vine 12
+   foot: quick flick 60 px in 0.09 s              takes the vine 12
+== 4-9 sideways
+   calm push 60 px in 0.3 s, lifted               stays 12
+   calm push 60 px in 0.3 s, held 0.3 s           stays 12
+   short push 32 px in 0.2 s, lifted              stays 12
+   short push 32 px in 0.2 s, held 0.3 s          stays 12
+   full push 60 px in 0.1 s, lifted               stays 12
+   full push 60 px in 0.1 s, held 0.5 s           lets go 12
+   flick up and over, 64 px leaning 45, 0.1 s     lets go 12
+ * a child climbs: 34 px leaning 35, 0.12 s       climbs 7, stays 5   ->   climbs 5, stays 7
+ * climbs: 70 px leaning 12, 0.3 s                climbs 7, climbs out over the top 5   ->   climbs 10, climbs out over the top 2
+ * foot: slow swipe 70 px leaning 20, 0.45 s      hops 3, nothing 7, takes the vine 2   ->   takes the vine 12
+ * foot: sloppy flick 60 px leaning 33, 0.25 s    hops 6, takes the vine 6   ->   takes the vine 12
+   foot: quick flick 60 px in 0.09 s              takes the vine 12
+== 6-8 upright
+   calm push 60 px in 0.3 s, lifted               stays 12
+   calm push 60 px in 0.3 s, held 0.3 s           stays 12
+   short push 32 px in 0.2 s, lifted              stays 12
+   short push 32 px in 0.2 s, held 0.3 s          stays 12
+   full push 60 px in 0.1 s, lifted               stays 12
+   full push 60 px in 0.1 s, held 0.5 s           lets go 12
+   flick up and over, 64 px leaning 45, 0.1 s     lets go 12
+   a child climbs: 34 px leaning 35, 0.12 s       climbs 3, stays 9
+   climbs: 70 px leaning 12, 0.3 s                climbs 12
+ * foot: slow swipe 70 px leaning 20, 0.45 s      hops 2, nothing 7, takes the vine 3   ->   takes the vine 12
+ * foot: sloppy flick 60 px leaning 33, 0.25 s    hops 6, takes the vine 6   ->   takes the vine 12
+   foot: quick flick 60 px in 0.09 s              takes the vine 12
+== 6-8 sideways
+   calm push 60 px in 0.3 s, lifted               stays 12
+   calm push 60 px in 0.3 s, held 0.3 s           stays 12
+   short push 32 px in 0.2 s, lifted              stays 12
+   short push 32 px in 0.2 s, held 0.3 s          stays 12
+   full push 60 px in 0.1 s, lifted               stays 12
+   full push 60 px in 0.1 s, held 0.5 s           lets go 12
+   flick up and over, 64 px leaning 45, 0.1 s     lets go 12
+ * a child climbs: 34 px leaning 35, 0.12 s       climbs 12   ->   climbs 4, stays 8
+   climbs: 70 px leaning 12, 0.3 s                climbs 12
+ * foot: slow swipe 70 px leaning 20, 0.45 s      nothing 9, takes the vine 3   ->   takes the vine 12
+ * foot: sloppy flick 60 px leaning 33, 0.25 s    hops 6, takes the vine 6   ->   takes the vine 12
+   foot: quick flick 60 px in 0.09 s              takes the vine 12
+== 8-4 upright
+   calm push 60 px in 0.3 s, lifted               stays 12
+   calm push 60 px in 0.3 s, held 0.3 s           stays 12
+   short push 32 px in 0.2 s, lifted              stays 12
+   short push 32 px in 0.2 s, held 0.3 s          stays 12
+   full push 60 px in 0.1 s, lifted               stays 12
+   full push 60 px in 0.1 s, held 0.5 s           lets go 12
+   flick up and over, 64 px leaning 45, 0.1 s     lets go 12
+ * a child climbs: 34 px leaning 35, 0.12 s       climbs 7, stays 5   ->   climbs 5, stays 7
+   climbs: 70 px leaning 12, 0.3 s                climbs 12
+ * foot: slow swipe 70 px leaning 20, 0.45 s      nothing 7, takes the vine 5   ->   takes the vine 12
+ * foot: sloppy flick 60 px leaning 33, 0.25 s    hops 6, takes the vine 6   ->   takes the vine 12
+   foot: quick flick 60 px in 0.09 s              takes the vine 12
+== 8-4 sideways
+   calm push 60 px in 0.3 s, lifted               stays 12
+   calm push 60 px in 0.3 s, held 0.3 s           stays 12
+   short push 32 px in 0.2 s, lifted              stays 12
+   short push 32 px in 0.2 s, held 0.3 s          stays 12
+   full push 60 px in 0.1 s, lifted               stays 12
+   full push 60 px in 0.1 s, held 0.5 s           lets go 12
+   flick up and over, 64 px leaning 45, 0.1 s     lets go 12
+ * a child climbs: 34 px leaning 35, 0.12 s       climbs 7, stays 5   ->   climbs 9, stays 3
+   climbs: 70 px leaning 12, 0.3 s                climbs 12
+ * foot: slow swipe 70 px leaning 20, 0.45 s      hops 1, nothing 7, takes the vine 4   ->   takes the vine 12
+ * foot: sloppy flick 60 px leaning 33, 0.25 s    hops 6, takes the vine 6   ->   takes the vine 12
+   foot: quick flick 60 px in 0.09 s              takes the vine 12
