@@ -9,12 +9,11 @@ Take the hashes, never this branch's tip. Branch: `t-eng-w6lights`.
 
 ## Open, in this order
 1. **Clip check on the joined tree** (ENG-W6MUD: first on the list, nothing beside it, about 20 minutes): `node tools/perf/clipcheck.mjs`.
-2. **1-10 fetches the golden snake's four pictures** (`enemies/goldsnake-*.webp`), which nobody seems to draw there (ENG-W6MUD). Look who asks for them, then record the files again: `node tools/perf/recordfiles.mjs <dist> --only 1-10`.
+2. **A line of Dot's on 1-10 is short after all** (the lead's play, child, upright, fresh, on `ad3754b181`): "Go round the log! He's only so long!" stood 2.0 s. FIRST, with the next one. In my own plays every line stood 3 s and more.
+   **lessonsWait.test.ts is red** on "1-10 normal: the word does nothing", and it is not 1-10's alone: in 1-10, 2-10, 3-10, 4-10, 5-10 and 9-10 the engine's first lessons say nothing in the room, with ENG-W6HERD's line in lay.ts or without; the test stops at the first. ENG-W6HERD saw the lesson of the hop on 3-10's page: find where it comes from. (I had told the lead a first lesson cut Dot's line on 1-10. There is no proof of that.)
+   **The golden snake:** `b822584fae0d1169d447f31d1d2cf12c1bb0b81a` (on `8ea1227d21`, two commits): 1-10 fetches the old fight's four pictures no longer. One expectation in stageSheets.test.ts changed. The lead's yes waits till somebody has looked at 1-10's end card and at the album on the page.
 3. **guardreal.mjs gets what teaplay and guardplay had** (ENG-W6BASKET): the line "Dot on his face or words" (`piece.guideFaces()` against `.dg-dot.on .dg-spr.main` and `.dg-bub`; as in their `4eb7312a5b`), to begin in round N (`piece.resume(e.pieceHost, [n])`), no touch at all, one flick only after so long, to and fro in round N, and the hand `impatient`. Then teaplay.mjs can go.
-4. **Lines of Dot's under 2.5 s, and one hard round** (one play each on the join `79fbe4e822`, a fresh phone, Normal, by touch; the builders have them, the lead: tomorrow's list):
-   - 4-10: "She is low now! Up her wind!" sent and never on the screen (child, sideways); "Thumb up in the wind, and hold!" 2.2 s (lost, upright). **Round two is hard for a small hand:** child and lost each missed ten times and kept 2 hearts of 5; the ordinary hand missed four times.
-   - 9-10: "Hop to the light!" 0.2 s (lost, upright).
-   - 5-10: "Catch it! That's her best china!" 1.7 s: ENG-W6BASKET says he has caught it by then, the allowed case (2.9 and 3.2 s for a hand that does not catch it).
+4. **The short lines of the others:** 4-10 is cured by ENG-W5G (`bb25e11a6eafc50204276f1b77a95cbb11fa7386`; the lost hand also found a dead loop there); 9-10 is ENG-W5F's, who found two causes and builds; 5-10's is the allowed case (he has caught it by then). guardreal calls such a line BAD: it could learn from the cast that it was done.
 5. **A faster film of a given round:** `watch=` with a script that keeps every picture found all of tonight's faults in it. Mine: `knot/film-given.js` (it shortens round two's wait; play with `easy idle=2`).
 
 ## Not checked by me
@@ -24,3 +23,6 @@ Sound; a real phone; a person. 1-10's newest commit on the joined tree (its own 
 - A line that was sent has not been read. Measure how long it stands whole.
 - Look at EVERY picture of a change, not at one in ten: the curl in his neck lasted one picture, the jump none.
 - Two builders cured one fault at the same hour. Ask first who has it.
+
+## The long list on the join (`8ea1227d217d995872b4ca76834b8c0e63612378`), share 7, files 1 to 122, at 10:27 PM
+120 green, no red, 2 open: `fallEnds.test.ts` ran out of my 25 minutes at 9-5 with nothing red and runs again without a limit; `gen2/worlds/w3TowerDark.test.ts` still runs. Files 123 to 222 are ENG-W6MUD's. Red on that tree without a change of mine: levelHolds, "World 5: the soldier and the firefly" (a World 5 level without its own `w5`, by the look of it 5-10).
