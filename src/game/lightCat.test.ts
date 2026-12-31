@@ -3,7 +3,7 @@ import './headlessDom.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CAT_CAST, CAT_HALL, CAT_ROW, CAT_TOY, catLayout } from './direct/catHarness.ts';
-import { guardianFaults, type GuardHim } from './guardian.ts';
+import { GUARD, guardianFaults, type GuardHim } from './guardian.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy } from './guardianPlay.ts';
 import { CAT, CatHall, type CatRound } from './lightCat.ts';
 import { collarLight, drawBead, offHand, poseOf, reaches, wiggleOf } from './lightCatArt.ts';
@@ -59,10 +59,10 @@ test('the wiggle: small, then faster and wider, and still for a blink before he 
 });
 
 /** plays by a pad made anew each step, till it is over or he is down */
-const hand = (s: 'normal' | 'easy', most: number, pad: (H: CatHall, p: { x: number }, i: number, said: (n: string) => boolean) => Parameters<T['sim']['frame']>[0], from = 0) => { const t = toy(s, from); let i = 0; const said = (n: string) => t.q.log.some((l) => l.e.what === 'word' && l.e.word.when === 'help' && l.e.word.round === +n); for (; i < 30 * most && t.q.g.part !== 'over' && !t.sim.died; i++) { const k = pad(t.H, t.sim.p, i, said)!; t.glass(!!(k.left || k.right || k.jump)); t.sim.frame(k); } return { over: t.q.g.part === 'over', died: t.sim.died, t: i / 30, g: t.q.g, H: t.H }; };
+const hand = (s: 'normal' | 'easy', most: number, pad: (H: CatHall, p: { x: number }, i: number, said: (n: string) => boolean) => Parameters<T['sim']['frame']>[0], from = 0) => { const t = toy(s, from); let i = 0; const said = (n: string) => t.q.log.some((l) => l.e.what === 'word' && l.e.word.when === 'help' && l.e.word.round === +n); for (; i < 30 * most && t.q.g.part !== 'over' && !t.sim.died; i++) { const k = pad(t.H, t.sim.p, i, said)!; t.glass(!!(k.left || k.right || k.jump)); t.sim.frame(k); } return { over: t.q.g.part === 'over', died: t.sim.died, t: i / 30, g: t.q.g, H: t.H, hp: t.sim.p.hp }; };
 const to = (x: number, p: { x: number }, near = 30) => (Math.abs(x - p.x) < near ? {} : x > p.x ? { right: true } : { left: true });
 test('a child who always runs after the light is slower, never killed, and gets home on Normal (the lead, 12-29)', () => {
-  for (const s of ['normal', 'easy'] as const) for (const beat of [30, 41]) { const r = hand(s, 300, (H, p, i, said) => (H.bead.mode !== 'held' ? to(H.bead.x, p) : H.round === 2 && said('2') ? (Math.abs(p.x - 1300) < 150 ? (H.gone && i % 8 === 0 ? { punch: true } : {}) : to(1300, p)) : i % beat === 0 ? { punch: true } : {})); assert.ok(r.over && !r.died, `${s} ${beat} ${r.t} ${JSON.stringify(r.g.count)}`); assert.ok(r.g.count.every((c) => c.hearts <= 1)); assert.ok(r.g.count[0].t < 60, `${r.g.count[0].t}`); }
+  for (const s of ['normal', 'easy'] as const) for (const beat of [30, 41]) { const r = hand(s, 300, (H, p, i, said) => (H.bead.mode !== 'held' ? to(H.bead.x, p) : H.round === 2 && said('2') ? (Math.abs(p.x - 1300) < 150 ? (H.gone && i % 8 === 0 ? { punch: true } : {}) : to(1300, p)) : i % beat === 0 ? { punch: true } : {})); assert.ok(r.over && !r.died, `${s} ${beat} ${r.t} ${JSON.stringify(r.g.count)}`); /* (a miss costs a heart since 12-30, the lead's yes: two at the most in round one, one in round two, none in the last; and two are always left) */ assert.ok(r.g.count.every((c, i) => c.hearts <= (s === 'easy' ? 0 : CAT.dear[i])), JSON.stringify(r.g.count)); assert.ok(r.H.log.length && r.hp >= (s === 'easy' ? 5 : 2), `${r.hp}`); assert.ok(r.g.count[0].t < 60, `${r.g.count[0].t}`); }
 });
 test('the blind thumb never reaches the end on Normal: right held, a tap or a flick every 1.5 to 4 s; nor who only holds, only taps, or does nothing', () => {
   for (const kind of ['taps', 'flicks and taps', 'holds', 'nothing', 'taps on the spot']) for (let seed = 1; seed <= 3; seed++) { let s = seed * 7919, next = 45, k = 0; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, r = hand('normal', 270, () => { const base = kind === 'nothing' || kind === 'taps on the spot' ? {} : { right: true }; if (kind === 'holds' || kind === 'nothing' || --next > 0) return base; next = 45 + Math.floor(75 * rnd()); return kind === 'flicks and taps' && k++ % 2 ? { ...base, press: true, jump: true, up: true } : { ...base, punch: true }; }); assert.ok(!r.over, `${kind} ${seed}`); assert.ok(!r.died); }
@@ -248,4 +248,14 @@ test('HE THROWS WITH HIS ARM: it goes out as he lets go, the light leaves from t
     assert.match(how.join(' '), /^(out ){4,6}(back ){2,4}(- ?)+$/); }
   // (who only bumps it with his foot has not thrown it)
   const u = toy(); for (let i = 0; i < 90 && u.H.bead.mode === 'lies'; i++) { u.glass(true); u.sim.frame({ right: true }); } assert.equal(u.H.bead.mode, 'flies'); assert.equal(reaches(u.H, u.sim.p), null);
+});
+test('A MISS COSTS A HEART, AND DOT IS READ BEFORE THE SECOND ONE DOES (the lead, 12-30): who runs after the light hears it at once, and until her words stood 2.5 s, whole, no other heart goes; five is never all of them', () => {
+  const costs = CAT.dear.reduce<number>((a, b) => a + b, 0); assert.ok(costs <= 3 && CAT.dear[2] === 0 && CAT.warns >= GUARD.reads.flies + 2.5, `${costs} ${CAT.warns}`);
+  let least = 99, second = 0; for (let beat = 24; beat <= 44; beat += 4) { let whole = -1; const t = toy(); let n = 0; for (let i = 0; i < 30 * 200 && t.q.g.i === 0; i++) { const H = t.H, p = t.sim.p, k = H.bead.mode !== 'held' ? to(H.bead.x, p) : i % beat === 0 ? { punch: true } : {}; t.glass(!!('left' in k || 'right' in k)); t.sim.frame(k); const w = t.q.g.word; if (whole >= 0 && w && /^Let him chase it/.test(w.word.text) && w.t > GUARD.reads.flies) whole += 1 / 30;
+      for (; n < t.q.log.length; n++) { const e = t.q.log[n].e; if (e.what !== 'miss' || e.cost !== 'heart') continue; if (whole >= 0) { least = Math.min(least, whole); second++; } whole = whole < 0 ? 0 : whole; } }
+    assert.ok(whole > 2.4, `${beat}: she was up for ${whole}`); assert.ok(t.q.g.count[0].hearts <= CAT.dear[0]); }
+  assert.ok(second > 0, 'no second one ever'); assert.ok(least >= 2.4, `${least}`);
+  // (hit again at once, she still telling him: for nothing, and it is none of the two)
+  const t = toy(); holds(t, 600, 1); const falls = () => { t.H.bead.mode = 'rests'; t.H.bead.x = t.sim.p.x; t.H.to = t.sim.p.x; t.H.onto = null; (t.H as unknown as { lands(p: unknown, tell: unknown): void }).lands(t.sim.p, (t.q.g as unknown as { tell: unknown }).tell); }; const hp = () => t.q.g.count[0].hearts;
+  falls(); assert.equal(hp(), 1); t.run(1); falls(); assert.equal(hp(), 1); assert.equal(t.H.under, 1); t.run(CAT.warns); falls(); assert.equal(hp(), 2); falls(); t.run(9); falls(); assert.equal(hp(), 2);
 });

@@ -37,7 +37,7 @@ export const CAT = {
   /** the light lies there untouched so long, and he sends it over (s) */ waits: 6,
   /** under a dark mushroom with the light in his hands, for so long, he is what the cat leaps at (s) */ lure: 1.2, /** and in round three only who has gone so far for it since the last spot (px): the great one grew over his head and the cat won it for him, three times, while nobody touched the glass (DIRECT-62, 12-29) */ comes: 90,
   /** he has not moved and not tapped for so long: nobody plays (s). Longer than the longest wait for one pounce */ idle: 8,
-  /** so often under his paw in one round, and from then on it costs nothing */ knows: 2,
+  /** so often under his paw in one round, and from then on it costs nothing */ knows: 2, /** and so many of them cost him a heart, round by round (GuardianRow.mercies 'hers'; the lead, 12-30): three in all, so that who does nothing but run after the light has two left, and gets home; the last round, where he leaps at the light alone, costs none */ dear: [2, 1, 0], /** But after the first Dot says what to do, and until she has been read, so long (s: she flies in 1.4 s, and stands 2.5 s and more), no second one costs him */ warns: 4.2,
   /** lying flat, his paw comes down on the last of it (s); and he purrs, from so long after it on, a breath every so often */ pat: 2.7, /** the light on his collar is back in the last picture from then on (s), so bright */ collar: { back: 8.2, faint: 0.35 }, purrs: { from: 2.2, each: 2 },
   normal: { wiggle: 1.35, first: 1.7, under: 0.5, puzzled: 1.1, /** the light rolls home so long (s); with it in his mouth he runs so far from Pokey, both in the picture (px) */ home: 0.75, far: 400, slower: 0.35, /** he looks at who holds the light, after so long; and for so long (s) */ holds: 4.5, eyes: 2, washes: 1.8, looks: 0.75, still: 0.7, aim: 70, helped: 160 },
   /* (never over 4 s with nothing to do, on Easy too, where he wiggles longer: the light is home sooner, and he runs less far with it; ENG-W5H's test, 12-30) */ easy: { wiggle: 2, first: 2.2, under: 0.35, puzzled: 0.95, home: 0.6, far: 330, slower: 0.35, holds: 7, eyes: 2.4, washes: 2.8, looks: 0.5, still: 0.5, aim: 110, helped: 300 },
@@ -56,7 +56,7 @@ export class CatHall {
   mode: CatMode = 'sits'; t = 0; x: number; h = 0; d: 1 | -1 = -1; readonly bead: Bead; lit: boolean[]; /** the great one's spots that are awake */ spots = 0; /** how far the mushrooms are up (0..1): from round two on; and the great one, from round three on */ up = 0; grown = 0; round = 0;
   /** where he will land */ to = 0; /** and on which mushroom */ onto: number | null = null; from = { x: 0, h: 0 }; long = 1; secs = 1.2; pounces = 0;
   /** what he looks at (px) */ eyes = { x: 0, h: 0 }; /** he has him under his paw, since (s) */ flat = 9; /** he threw, since (s), and that way */ threw = 9; way: 1 | -1 = 1; /** Pokey holds the light, since; is calm, since: he stands, and no thumb taps (s) */ held = 0; still = 0; tries: number[]; thrown = 0; /** the nearest dark one that way, whether the throw gets there or not */ aimed: number | null = null; /** the throw went to that one */ meant: number | null = null; private seen = false; /** he has batted it back; and so often for this spot */ bats = 0; vain = 0; /** the round is won, and it is not yet the next */ won = false; /** he has it in his mouth: so many times yet he runs off with it */ off = 0; /** ... and has taken it so often, this play */ took = 0;
-  /** Pokey under his paw, this round */ under = 0;
+  /** Pokey under his paw, this round */ under = 0; /** since the first of them (s) */ warned = 0;
   /** he has done nothing at all, so long (s): who only stands there gets nowhere by it */ idle = 0; /** so many spots the great one has to wake in this play */ spotsNeed = 3;
   /** he stands under a dark mushroom, so long (s) */ lured = 0; /** he has gone so far since the last spot woke, or the round began (px) */ gone3 = 0;
   /** he has turned round for this throw: so he looks now (guardianPiece.ts takes it) */ turns: 1 | -1 | null = null;
@@ -163,7 +163,7 @@ export class CatHall {
   }
   /** one step of all that is there. `plays`: it is a round's time (else nobody is pounced on) */
   step(dt: number, p: GuardHim, tell: GuardTell | null) {
-    const b = this.bead, n = this.n, R = this.R, C = CAT; this.t += dt; this.flat += dt; this.threw += dt; this.gone3 += Math.min(30, Math.abs(p.x - this.px)); this.px = p.x; if (this.round > 0) this.up = Math.min(1, this.up + dt / 0.9); if (this.round > 1) this.grown = Math.min(1, this.grown + dt / 0.9);
+    const b = this.bead, n = this.n, R = this.R, C = CAT; this.t += dt; this.flat += dt; this.threw += dt; this.warned += dt; this.gone3 += Math.min(30, Math.abs(p.x - this.px)); this.px = p.x; if (this.round > 0) this.up = Math.min(1, this.up + dt / 0.9); if (this.round > 1) this.grown = Math.min(1, this.grown + dt / 0.9);
     const moves = Math.abs(p.vx) > 25 || !p.grounded; this.lured = this.over(p.x) !== null ? this.lured + dt : 0; this.idle = moves || this.tapped ? 0 : this.idle + dt; this.still = moves || this.tapped ? 0 : this.still + dt; this.tapped = false;
     if (tell && b.mode === 'held' && !(this.round === 2 && this.apart)) {
       // (who only holds it, and holds it: she says it again and again, and he comes over now and then. 80 s of nothing: DIRECT-63, 12-30)
@@ -178,7 +178,7 @@ export class CatHall {
     else if (b.mode === 'held') { Object.assign(b, this.inHand(p)); /* (who is on his way to where he wants to throw from does not dawdle) */ this.held += Math.abs(p.vx) > 60 && this.round < 2 ? dt * C.onHisWay : dt; }
     else if (b.mode === 'flies') { const was = this.low; this.flies(dt); if (this.low < was && this.low === 0) tell?.cue('tall'); }
     // (where it lies it is the cat's, till it rolls home: whoever fetched it back each time had a cat who began again each time, and no round ever ended)
-    else if (b.mode === 'rests') { b.t += dt; if (Math.abs(p.x - b.x) < C.takes && b.h < 20) tell?.cue('soft'); }
+    else if (b.mode === 'rests') { b.t += dt; if (Math.abs(p.x - b.x) < C.takes && b.h < 20 && !tell?.told('soft')) tell?.cue('soft'); }
     else if (b.mode === 'mouth') { b.x = this.x + this.d * 92; b.h = this.h + (this.mode === 'runs' ? 50 : 30); }
     else if (b.mode === 'home') { b.t += dt; const u = Math.min(1, b.t / n.home), e = u * u * (3 - 2 * u); b.x = b.from + (p.x - b.from) * e; const up = Math.max(0, R.floor - p.y) * u * u; b.h = Math.max(10, b.vy * (1 - u) + 10 * u + 26 * Math.abs(Math.sin(u * 9)) * (1 - u) + up + (C.throw.paws[1] - 10) * Math.max(0, u * 5 - 4)); if (u >= 1) { b.mode = 'held'; this.held = 0; this.log.push('home'); tell?.cue('home'); } }
     // HIM
@@ -249,8 +249,9 @@ export class CatHall {
     // (the very first, before he has thrown it once: nothing can go. Under the paw he may be)
     if (hit) {
       this.flat = 0; if (this.thrown || this.pounces > 1) {
-        const soft = ++this.under > CAT.knows; tell?.missed(this.x, soft); if (soft) tell?.cue('soft'); this.beside(); this.log.push(soft ? 'soft' : 'claws');
-        const counts = soft && this.idle < CAT.idle;
+        /* (she is still telling him: this one is for nothing, and is none of the two) */ const early = this.under === 1 && this.warned < CAT.warns; if (!early) this.under++; const knows = this.under > CAT.knows, soft = early || this.under > CAT.dear[this.round]; tell?.missed(this.x, soft);
+        if (this.under === 1 && !early) { this.warned = 0; tell?.hush(); /* (up already, from a moment ago: from its beginning) */ tell?.cue('soft', true); } else if (knows) tell?.cue('soft'); else if (!soft) tell?.cue('aims'); this.beside(); this.log.push(soft ? 'soft' : 'claws');
+        const counts = knows && this.idle < CAT.idle;
         // (round two: off him, and with that same bound up on to the next dark one. Slower than a throw, but on it goes)
         if (counts && this.round === 1) { let k: number | null = null; this.R.caps.forEach((c, i) => { if (this.wants(i) && (k === null || Math.abs(c.x - this.x) < Math.abs(this.R.caps[k].x - this.x))) k = i; }); if (k !== null) { b.mode = 'under'; this.onto = k; this.to = this.R.caps[k].x; this.d = this.to < this.x ? -1 : 1; this.from = { x: this.x, h: 0 }; this.long = CAT.leap.least + Math.abs(this.to - this.x) * CAT.leap.per; this.to2('leaps'); this.log.push('bounds on'); } return; }
         if (!counts || this.round !== 0) return;
