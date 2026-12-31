@@ -601,7 +601,8 @@ export class GuideQueue {
    * warning is about this moment: it keeps its reading time.
    */
   holdFor(s: Showing): number {
-    const k = s.line.kind === 'danger' ? 1 : this.fadeK;
+    // (help said again to who stands there: he has had it its 3x once; now its reading time and away, or it stood there 16 s of every 20: saidAgain.ts)
+    const k = s.line.kind === 'danger' || s.line.sits ? 1 : this.fadeK;
     return Math.max(readMs(s.hint ? `${s.line.text} ${s.hint}` : s.line.text) * k, s.line.ms ?? 0);
   }
   /**
@@ -1072,7 +1073,7 @@ export class GuideQueue {
     this.starts = [...this.starts.filter((t) => now - t < BUSY_WINDOW_MS), now];
     this.goneSince = -1;
     const k = norm(line.text);
-    this.heard.set(k, { n: (this.heard.get(k)?.n ?? 0) + 1, base, at: now, px: [...(this.heard.get(k)?.px ?? []), ...(line.help ? [[this.lastEnv?.px ?? 0, this.lastEnv?.py ?? 0] as [number, number]] : [])] });
+    this.heard.set(k, { n: (this.heard.get(k)?.n ?? 0) + 1, base, at: now, px: [...(this.heard.get(k)?.px ?? []), ...(line.help && !line.sits ? [[this.lastEnv?.px ?? 0, this.lastEnv?.py ?? 0] as [number, number]] : [])] });
     this.saidAt.set(line.key, now);
     if (!this.firstAt.has(line.key) && this.lastEnv?.px !== undefined) this.firstAt.set(line.key, this.lastEnv.px);
     this.history = [line, ...this.history.filter((h) => h.key !== line.key)].slice(0, GUIDE.historyN);

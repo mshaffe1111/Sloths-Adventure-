@@ -25,12 +25,12 @@ import { RealPlay } from './realPlay.ts';
 import { waterOf, type HomeFlowersPiece } from './pieces/homeFlowersPiece.ts';
 
 const SETTINGS = ['normal', 'easy'] as const;
-type Inside = { pieces: Array<{ kind: string }>; platforms: Array<{ type: string; x: number; y: number; width: number; height: number }>; currentStage: { homeFlowers?: unknown; fallPrice?: unknown }; guide(text: string, s?: number, o?: { lost?: { key: string } }): void };
+type Inside = { pieces: Array<{ kind: string }>; platforms: Array<{ type: string; x: number; y: number; width: number; height: number }>; currentStage: { homeFlowers?: unknown; fallPrice?: unknown }; guide(text: string, s?: number, o?: { lost?: { key: string; again?: true } }): void };
 /** she speaks of being lost on every setting of hers but Quiet */
 test('her lines for who is lost pass her own setting', () => { for (const say of Object.values(HOME_SAYS)) assert.ok(helpAllows(engineGuideLine(say, '8-4', { lost: { key: 'struggle:lost:x:1' } } as never)!, 'reminders', new Set()), say); });
 function play(setting: 'normal' | 'easy') {
-  setDifficulty(setting); const rp = new RealPlay('8-4', 1); rp.safe = false; rp.useRealInput(); const e = rp.e as unknown as Inside, said: Array<{ t: string; lost: boolean }> = [], was = e.guide.bind(e);
-  e.guide = (t, s, o) => { said.push({ t, lost: !!o?.lost }); was(t, s, o); }; for (let i = 0; i < 20; i++) rp.frame({});
+  setDifficulty(setting); const rp = new RealPlay('8-4', 1); rp.safe = false; rp.useRealInput(); const e = rp.e as unknown as Inside, said: Array<{ t: string; lost: boolean; again: boolean }> = [], was = e.guide.bind(e);
+  e.guide = (t, s, o) => { said.push({ t, lost: !!o?.lost, again: !!o?.lost?.again }); was(t, s, o); }; for (let i = 0; i < 20; i++) rp.frame({});
   return { rp, e, said, pc: e.pieces.find((q) => q.kind === 'homeFlowers') as unknown as HomeFlowersPiece };
 }
 
@@ -71,7 +71,7 @@ test('EVERY FALL ENDS IN THE WATER: dropped into every gap of both roads, out an
 });
 
 /** he goes home from the crown on the flowers, never flicking, never hurrying */
-test('A WHOLE WAY HOME, and Dot says nothing about being lost; he who stands still on it is told what to do, once, and once more', () => {
+test('A WHOLE WAY HOME, and Dot says nothing about being lost; he who stands still on it is told what to do, once, and once more, and then every forty seconds (the lead, 12-31: one rule, saidAgain.ts)', () => {
   for (const setting of SETTINGS) {
     const { rp, e, said, pc } = play(setting), r = pc.rows[1], s = pc.runs[1], d = -dirOf(r); pc.runs[0].phase = 'done'; pc.at = 1; s.phase = 'out'; rp.p.x = r.bed.x; rp.p.y = r.bed.floor; said.length = 0;
     const solids = e.platforms.filter((q) => q.type === 'solid'); let jump = 0, t = 0, home = 0;
@@ -85,7 +85,7 @@ test('A WHOLE WAY HOME, and Dot says nothing about being lost; he who stands sti
   const { rp, said, pc } = play('normal'), r = pc.rows[1], s = pc.runs[1]; pc.runs[0].phase = 'done'; pc.at = 1; s.phase = 'home'; s.awake = 0; rp.p.x = r.quiet!.x; rp.p.y = r.quiet!.floor; said.length = 0;
   for (let i = 0; i < 80 * 30; i++) rp.frame({});
   // (at the quiet place: the next one is far on. It was "Stand in a flower." here till 12-26, and there is none to stand in)
-  assert.deepEqual(said.filter((q) => q.lost).map((q) => q.t), [HOME_SAYS.next, HOME_SAYS.next]);
+  assert.deepEqual(said.filter((q) => q.lost).map((q) => [q.t, q.again]), [[HOME_SAYS.next, false], [HOME_SAYS.next, false], [HOME_SAYS.next, true]]);
 });
 
 test('lost elsewhere: each place has its own line, and to have done something starts the clock anew', () => {

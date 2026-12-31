@@ -24,7 +24,7 @@ class LostPiece implements StagePiece {
     const r = this.watch.step(dt, p.x, p.y, ground);
     if (!r) return;
     this.said.push(r);
-    host.help?.(r.text, { key: r.key, ...(r.at ? { at: r.at } : {}) });
+    host.help?.(r.text, { key: r.key, way: true, ...(r.at ? { at: r.at } : {}) });
   }
 }
 
