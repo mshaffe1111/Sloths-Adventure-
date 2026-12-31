@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BOUGH, COURSES, JACK, LEAP, Leaps, LUNCH, POOL, Pokes, REAVER_ROW, REAVER_TOY, reaverLayout } from './direct/lunchHarness.ts';
 import { FOOD } from './lunchArt.ts';
-import { guardianFaults, type GuardDoes } from './guardian.ts';
+import { guardianFaults, type GuardDoes, type GuardHim, type GuardTell } from './guardian.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy, type GuardHand } from './guardianPlay.ts';
 import { RINGS_LEAST } from './ringsUp.ts';
 import { TOES } from './theV.ts';
@@ -34,4 +34,9 @@ test('hanging still, or standing over a fruit, never costs one; and who does not
 test('fallen into the clear water he is set on the bough, and stays there (a swimmer still, the water had him back again and again)', () => {
   const T = guardianToy(REAVER_TOY, reaverLayout, 'normal'), g = T.q.g, p = T.sim.p; T.q.resume((T.sim.e as unknown as { pieceHost: Parameters<typeof T.q.resume>[0] }).pieceHost, [2]); for (let n = 0; n < 300 && g.part !== 'plays'; n++) T.sim.frame({}); const r = g.round as Leaps; assert.ok(r instanceof Leaps);
   p.x = r.mid + 100; p.y = POOL.y + 10; p.vy = 100; p.grounded = false; for (let n = 0; n < 40; n++) T.sim.frame({}); assert.equal(r.wet, 1); assert.ok(Math.abs(p.y - (POOL.y - COURSES[2].roots[0].up)) < 3, `${POOL.y - p.y}`); assert.equal(g.count[2].hearts, 0, 'it cost a heart'); assert.ok(LEAP.looks.normal > 0.8);
+});
+test('course three: who has come over the jackfruit is never had, though he set out for the place beside it; who stays beside it is (W8-PITCH-1 saw a child hit with the fruit under him, 12-31)', () => {
+  const plays = (then: number) => { const r = new Leaps(COURSES[2], false), hits: number[] = [], tell = { missed: (x: number) => { hits.push(x); return 'heart' }, got() {}, cue: () => true, help() {} } as unknown as GuardTell; let X = JACK[0].x + LEAP.over + 14;
+    for (let i = 0; i < 30 * 12 && !(r.leaps && r.does === 'flat'); i++) { if (r.locked) X = then; r.step(1 / 30, { x: r.mid + X, y: POOL.y - BOUGH, vx: 0, vy: 0, grounded: true, facing: -1, thumb: true, pushes: 0 } as unknown as GuardHim, tell); } assert.equal(r.leaps, 1); return hits.length; };
+  assert.equal(plays(JACK[0].x + LEAP.over + 14), 1); assert.equal(plays(JACK[0].x + LEAP.over - 6), 0);
 });
