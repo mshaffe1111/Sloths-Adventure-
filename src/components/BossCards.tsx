@@ -32,7 +32,7 @@ export const BOSS_DOT_LINE: Record<number, string> = {
   8: 'Shut your eyes when I say, Pokey.', // (the lead, 12-26)
   9: 'Fire comes at chest height. Duck or jump!',
   10: 'The last giant. Hit whatever glows!',
-  11: 'He copies you. Wait for the red glow.',
+  11: 'His eyes go red? Back to the old roots.',
 };
 
 /**
@@ -42,7 +42,7 @@ export const BOSS_DOT_LINE: Record<number, string> = {
 export const BOSS_POKEY_LINE: Record<number, string> = {
   6: 'Low sweep, I jump. High swipe, I duck.',
   10: 'My last giant. Hit whatever glows!',
-  11: 'He copies me. Wait for the red glow.',
+  11: 'His eyes go red? Back to the old roots.',
 };
 
 /** who speaks on a guardian's card, and the line: Dot where she is with Pokey, Pokey himself where she is not (UI-16) */
