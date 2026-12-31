@@ -40,6 +40,8 @@ export class FerryRule implements GuardRound {
   step(_dt: number, _him: GuardHim, tell: GuardTell) { for (const c of this.cues.splice(0)) tell.cue(c); for (; this.got > 0; this.got--) tell.got(); for (const x of this.bad.splice(0)) tell.missed(x); }
   again() { this.f = new Ferry(this.row, this.n, this.easy, this.need); this.got = 0; this.bad = []; this.missed = false; }
   given() { this.f.give(); }
+  /** a word is up (the piece says so) */ speaks = false;
+  /** nobody is told to do what he is doing, nor what is as good as done; nor does it wait behind another word, till it is no longer true */ get helpWaits(): boolean { return this.f.doing || this.f.nearly || this.hangs || this.speaks; }
   /** a lamp is dark or lit, never half (the lead, 12-29): half lit it sent READ-2 looking for its other half */
   readonly glows = 0;
 }
@@ -105,7 +107,7 @@ export class FerryPiece extends GuardianPiece {
     const f = this.f, g = this.g, R = f.row, F = FERRY, p = host.player, fl = this.floor(host);
     const on = host.standingOnId === fl.id && p.grounded, before = f.surface(p.x), lands = on && Number.isFinite(this.was) ? this.was : 0, hangs = p.isVineSwinging || p.climbing; this.was = on ? NaN : Math.max(0, p.vy); this.rule.hangs = hangs;
     const way = host.steer ?? 0; this.thumb = way === this.thumb.way ? { way, for: this.thumb.for + dt } : { way, for: 0 };
-    for (const e of f.step(dt, { x: p.x, on, lands, hangs, thumb: this.thumb })) { this.rule.tells(e); this.does2(e, host); }
+    this.rule.speaks = !!g.word; f.hushed = g.i === 2 && g.word?.word.who === 'Dot'; for (const e of f.step(dt, { x: p.x, on, lands, hangs, thumb: this.thumb })) { this.rule.tells(e); this.does2(e, host); }
     // (out on the river nothing of it begins before the frame says so)
     if (f.round > 1 && g.part === 'opens') f.t = 0;
     // (who only hangs there is let down again)

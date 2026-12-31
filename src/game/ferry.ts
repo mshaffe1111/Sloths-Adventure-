@@ -163,11 +163,19 @@ export class Ferry {
   private get breath(): number { const F = FERRY; return !this.count.throws.length && !this.vain && !this.n ? F.waits1 : F.gape[this.set]; }
   /** he only winds up, and nothing he does can cost a heart yet: he shows which way he will tip, or draws breath with his jaws open (to a tenth of a second before the bite) */
   get winds(): boolean { return this.bow ? this.bow.t < this.bow.chin - 0.1 : this.mode === 'tell' ? this.t < FERRY.tells[this.set] - 0.1 : this.mode === 'gape' && this.saw < FERRY.wide[this.set] - 0.1; }
+  /** round three: Dot is saying something. No wave and no bow of his begins till she has said it: his bow cut her help off, and her word for the bow then came late and stood 1.4 s (a child's plays of the real game, 12-31) */ hushed = false;
+  /** what she would help him to is being done this very moment: round one, he tips him; round two, he has lured him, and the jaws are open or shutting; round three, he lies level and swims */
+  get doing(): boolean {
+    if (this.round === 1) return this.dir > 0 && (this.mode === 'tell' || this.mode === 'tip'); if (this.round === 2) return (this.mode === 'gape' && this.saw >= 0) || this.mode === 'slam';
+    return this.mode === 'swims' && this.lies && (this.easy || this.still <= FERRY.still) && this.guests.length > 0 && this.guests.every((g) => g.swims <= 0);
+  }
+  /** round three: a part of the way is done within the time it takes to read a word; done, it ends her help */
+  get nearly(): boolean { return this.round === 3 && (this.n + 1) / this.need - this.far < 3.2 / FERRY.swims; }
   /** he lies level enough to swim */
   get lies(): boolean { return Math.abs(this.angle) < FERRY.level[this.set]; }
   /** HE BOWS, a step. The first costs nothing: who slid is caught at his crown, and he clears his throat once more. The second gets one wet */
   private bows(dt: number, s: number, on: boolean, out: FerryEvent[]) {
-    const F = FERRY, G = this.guests, b = this.bow; if (!b) { const n = this.count.bows; if (this.redo && this.rest <= 0) { this.redo = false; this.bow = { t: 0, chin: F.chin[this.set], slid: false, again: true }; out.push('calls'); return; } if (this.wave === null && this.rest <= 0 && n < F.bows.length && this.far >= F.bows[n] && this.far < 1 && G.length && G.every((g) => g.comes <= 0)) { this.bow = { t: 0, chin: n ? F.chin[this.set] : F.chin.first, slid: false, again: false }; this.extra = false; this.count.bows++; out.push('calls'); } return; }
+    const F = FERRY, G = this.guests, b = this.bow; if (!b) { const n = this.count.bows; if (this.hushed) return; if (this.redo && this.rest <= 0) { this.redo = false; this.bow = { t: 0, chin: F.chin[this.set], slid: false, again: true }; out.push('calls'); return; } if (this.wave === null && this.rest <= 0 && n < F.bows.length && this.far >= F.bows[n] && this.far < 1 && G.length && G.every((g) => g.comes <= 0)) { this.bow = { t: 0, chin: n ? F.chin[this.set] : F.chin.first, slid: false, again: false }; this.extra = false; this.count.bows++; out.push('calls'); } return; }
     if (b.t < b.chin && b.t + dt >= b.chin) out.push('bows'); b.t += dt; const first = this.count.bows === 1 && !this.extra;
     if (!b.slid && on && b.t > b.chin + 0.3 && b.t < b.chin + F.down && this.angle > F.wets && s > 0) { b.slid = true; this.count.slid++; out.push(first ? 'slid' : 'wet'); }
     if (b.t > b.chin + F.down) { this.rest = this.extra ? F.waits3 : F.breath; if (!this.extra) this.still = 0; this.bow = null; this.redo = first && b.slid && !b.again; }
@@ -185,7 +193,7 @@ export class Ferry {
     // (they come to see what he is looking at: so he cannot stand at one end for ever, nor hold his thumb there)
     const end = s > F.out ? 1 : s < -F.out ? -1 : 0; this.stood = end && end === this.end ? this.stood + dt : 0; this.end = end; if (this.stood > F.curious && end && this.side !== end && this.wave === null && !this.bow) { this.side = end; G.forEach((g, i) => { g.stops = F.stops + i * F.after; }); out.push('looks'); }
     this.rest = Math.max(0, this.rest - dt);
-    if (this.wave === null) { if (!this.bow && !this.redo && this.rest <= 0 && this.count.waves < F.waves.length && (this.far >= F.waves[this.count.waves] || (!this.count.waves && this.t > F.greets + F.first)) && G.length) { this.wave = F.from; this.count.waves++; this.wetted = this.extra = false; out.push('wave'); }
+    if (this.wave === null) { if (this.hushed) { /* (she speaks) */ } else if (!this.bow && !this.redo && this.rest <= 0 && this.count.waves < F.waves.length && (this.far >= F.waves[this.count.waves] || (!this.count.waves && this.t > F.greets + F.first)) && G.length) { this.wave = F.from; this.count.waves++; this.wetted = this.extra = false; out.push('wave'); }
       else if (stands && this.count.waves && !(this.far >= (F.bows[this.count.bows] ?? 9)) && !this.bow && !this.redo && this.rest <= 0 && G.length && G.every((g) => g.comes <= 0)) { this.extra = true; if (s > F.out) { /* (the first bow one meets is the kind one, whatever called it out: the long chin, and never a heart; DIRECT-65) */ const kind = !this.count.bows; if (kind) { this.count.bows++; this.extra = false; } this.bow = { t: 0, chin: kind ? F.chin.first : F.chin[this.set], slid: false, again: !kind }; out.push('calls'); } else { this.wave = F.near3; this.wetted = false; out.push('wave'); } } }
     else { this.wave -= this.pace * dt; if (on && !this.wetted && this.wave > 60 && this.heave() < -0.6 * F.heave[this.set] && this.angle < -F.wets && s < F.out) { this.wetted = true; if (this.count.wets < F.wet || this.extra) { this.count.wets++; out.push('wet'); } } if (this.wave < -F.lifts - 2 * F.broad) { this.wave = null; this.rest = this.extra ? F.waits3 : F.breath; if (!this.extra) this.still = 0; } }
     this.bows(dt, s, on, out); const down = !!this.bow; /* (as his chin goes up they hurry to the front, to be seen with the king: whoever runs to the tail at once tips nobody into the water) */
