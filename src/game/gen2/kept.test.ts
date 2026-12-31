@@ -133,3 +133,7 @@ test('the lists are data: the search for class names leaves them out (src/index.
   assert.match(fs.readFileSync(new URL('../../index.css', import.meta.url), 'utf8'), /^@source not "\.\/game\/gen2\/proven";$/m);
   assert.ok(fs.existsSync(new URL('./proven/', import.meta.url)), 'and that is where they lie');
 });
+test('our reports are no screens: the search for class names leaves reference/ out (src/index.css); 20 rules no screen uses went to every player (12-31)', () => {
+  assert.match(fs.readFileSync(new URL('../../index.css', import.meta.url), 'utf8'), /^@source not "\.\.\/reference";$/m);
+  assert.ok(fs.existsSync(new URL('../../../reference/', import.meta.url)), 'and that is where they lie');
+});
