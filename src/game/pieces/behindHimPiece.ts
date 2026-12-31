@@ -23,6 +23,8 @@ export const DOES_SAYS = 'It does what I did.';
 export const KNOT_SAYS = 'The knot first.';
 /** a shut gate he stands at calls its dark lamps every so often (s) */
 const ASKS = 5;
+/** thrown by a seesaw, the view goes up with him by so much a step at the most (px) */
+const THROWN_STEP = 20;
 const C = { stone: '#8b8b98', dark: '#2a2a31', edge: '#c3c3cf', thread: '#e9e4d6', iron: '#17171c', cold: '#4b4b56', warm: '#ffcf7a', hot: '#fff6dc' };
 /**
  * HE HOLDS ON, in his own sheet's pose (climb_6: one foot braced, both paws before him, the one over the other). Where the middle between his paws is in it, from his feet, facing right, and how
@@ -64,6 +66,8 @@ export class BehindHimPiece implements StagePiece {
   private seed = 1;
   /** a seesaw has thrown him: so long no end holds him (s) */
   private thrown = 0;
+  /** he flies up from a seesaw: how high his feet come (NaN: he does not) */
+  private peak = NaN;
   /** what sits before him has stirred (s left) */
   private stirT = 0;
   /** he has thought of it: it does what he did */
@@ -137,10 +141,10 @@ export class BehindHimPiece implements StagePiece {
       else if (e.what === 'stays') { const z = it.it!; Object.assign(this.friend, { x: z.x, y: z.y - BEHIND.up, from: z.x, high: z.y - BEHIND.up, side: z.x < p.x ? -1 : 1 }); sound.playPuzzle('hum'); }
       else if (e.what === 'wick') { this.swing[e.lantern] = 1; sound.playPuzzle('pop'); }
       else if (e.what === 'thuds') sound.playKnock();
-      else if (e.what === 'throws') { this.seats(host, false); host.toss?.(Math.sqrt(2 * PHYS.gravUp * Math.min(it.boards[e.board].row.throws, this.room(host)))); this.thrown = 0.5; host.shake(0.12); sound.playPuzzle('snap'); }
+      else if (e.what === 'throws') { this.seats(host, false); const up = Math.min(it.boards[e.board].row.throws, this.room(host)); host.toss?.(Math.sqrt(2 * PHYS.gravUp * up)); this.peak = p.y - up; this.thrown = 0.5; host.shake(0.12); sound.playPuzzle('snap'); }
       else if (e.what === 'dark') sound.playPuzzle('drop');
       else if (e.what === 'zing') {
-        this.burn = BEHIND.burnt;
+        this.burn = BEHIND.burnt; this.peak = NaN;
         for (let k = 0; k < 14; k++) this.spray(e.x, e.y, 190);
         host.shake(0.18);
         sound.playPuzzle('snap');
@@ -263,7 +267,11 @@ export class BehindHimPiece implements StagePiece {
   private look(host: PieceHost) {
     const p = host.player, v = host.view;
     if (this.outlook(host)) return;
-    if (v.w <= v.h || !p.grounded) return;
+    if ((p.grounded && this.thrown < 0.4) || p.climbing || (p.vy > 0 && p.y > this.peak + 200)) this.peak = NaN;
+    if (v.w <= v.h) return;
+    // (sideways a seesaw throws him higher than the view follows a hop: it goes ahead of him to where he turns, so his head is never over its top, and he sees the ledge he steers for)
+    if (Number.isFinite(this.peak)) { host.frame({ x0: p.x - 60, x1: p.x + 60, y0: this.peak - 95, y1: this.peak + 60, step: THROWN_STEP }); return; }
+    if (!p.grounded) return;
     this.row.gates.forEach((g, k) => {
       if (g.out || this.up[k] > 0.9 || Math.abs(p.x - g.x) > 110 || Math.abs(p.y - g.floor) > 12) return;
       let y0 = p.y - 100, x0 = Math.min(p.x, g.x) - 40, x1 = Math.max(p.x, g.x) + 40;
@@ -272,7 +280,7 @@ export class BehindHimPiece implements StagePiece {
       if (y0 < p.y - 230 || under) host.frame({ x0, x1, y0, y1: Math.max(p.y + 24, under), wide: 1.32 });
     });
   }
-  respawn() { this.burn = 0; if (!this.it.stays) this.it.back(); }
+  respawn() { this.burn = 0; this.peak = NaN; if (!this.it.stays) this.it.back(); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     ctx.save();
