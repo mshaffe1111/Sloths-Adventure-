@@ -71,7 +71,7 @@ import type { StageStats } from './badges.ts';
 import { loadCosmetic } from './badgeStore.ts';
 import { setHeroCoat, setJarHero } from './heroSprite.ts';
 import { generateStage, GeneratedStage } from './stageGenerator.ts';
-import { coachTaught, coachWanted, firstJumpSpot, TouchCoach, type CoachStep } from './touchCoach.ts';
+import { coachSpot, coachTaught, coachWanted, TouchCoach, type CoachStep } from './touchCoach.ts';
 import { controlStyle, padSide } from './controlPrefs.ts';
 import { padAside, padClear } from './padControl.ts';
 import { LESSON_IDS, ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonMoment, lessonsSeen, lessonStale, markLessonSeen, pickLesson, setLessonLookTip, type LessonId } from './lessons.ts';
@@ -2197,7 +2197,7 @@ export class GameEngine {
       // (taught once its jump line has been shown, the DOT-1 rule: dotSay.ts keep; or here, once he has made the jump. Not at the start:
       // a first 1-1 left in its first seconds was never coached, audit C-07)
       this.coach = new TouchCoach(controlStyle(), (st) => this.callbacks.onCoach?.(st), coachTaught);
-      this.coach.setCourse(this.player.x, firstJumpSpot(this.platforms, this.player.x, this.player.y));
+      this.coach.setCourse(this.player.x, coachSpot(this.platforms, this.currentStage.rivers, this.player.x, this.player.y));
       // the coach is already teaching the jump over the first gap, so the gap card would only say it twice: not this run
       this.lessonSeen = lessonsSeen();
       this.lessonSeen.add('gap');
@@ -9709,7 +9709,7 @@ export class GameEngine {
         markLessonSeen(d);
       }
     }
-    if (this.lessonWaiting && (seen.has(this.lessonWaiting.id) || lessonStale(this.lessonWaiting.id, state) || this.gameTime - this.lessonWaiting.at > 8)) this.lessonWaiting = null;
+    if (this.lessonWaiting && (seen.has(this.lessonWaiting.id) || lessonStale(this.lessonWaiting.id, state) || this.gameTime - this.lessonWaiting.at > 8 || /* (the hop's: its place lies behind him, he has hopped it; ENG-W6HERD) */ (this.lessonWaiting.id === 'gap' && this.lessonWaiting.x !== undefined && (st.config.travel === 'left' ? p.x < this.lessonWaiting.x : p.x > this.lessonWaiting.x)))) this.lessonWaiting = null;
     const cam = this.camera;
     const picked = pickLesson(
       {
