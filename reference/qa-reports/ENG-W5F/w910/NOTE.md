@@ -140,3 +140,8 @@ The scene before.
 - Seven plays in the real game after it, fresh phone, each to the goal card. On the last code three: lost sideways and upright, shortest line 2.8 and 2.9 s; a child on Easy, no line of hers needed.
 - Left: sideways "Hit it before it lands!" once changed its place after 0.3 s, then stood its whole time.
 - stageFiles.json, 9-10 alone recorded anew: ground/w9side.webp and props/w9-water.webp were on its list for nothing (no rock hangs there with its side seen: rockSides() is false). openRock.test.ts is green again, unchanged.
+
+## Thu 12-31, afternoon: nothing of his is there or gone at once (ENG-W5H's guardianJumps.test.ts), for the release after 0.10.32
+- Round two: his floor was all lava in one picture. Now cracks open between the three stones and at the brink, what stands between them melts, the stones go under to their rim: 0.6 s, while Pokey hops to his stone as before. Nothing can hurt him in it. Round three closes the same way back, in its 0.9 s; before, four pillars of rock stood there at once (`parts`, `shifting`, drakeWallArt.ts: one drawing for both).
+- Round three's coal pops out of the last crack before the wall, 0.54 s, and lies where it lay. Round one given: the coal that is still there drops, goes out and fades before he stands up (`goesOut`, drakeWall.ts).
+- No rule, heart or word moved, and no round is longer. The six lines of 9-10 are off guardianJumps.known.json. floor-opens.webp: round two and three upright, the same sideways, the coal that goes out.
