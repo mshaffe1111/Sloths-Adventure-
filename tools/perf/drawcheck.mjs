@@ -6,7 +6,7 @@
  *   DRAWCHECK_VERBOSE=1 node tools/perf/drawcheck.mjs   (also prints every worst-spot number, to set the limits)
  *   DRAWCHECK_RESULTS=/tmp/drawcheck-xxxx node tools/perf/drawcheck.mjs   (judges a run's saved results again, in seconds)
  *   DRAWCHECK_SCENARIOS=3-2 node tools/perf/drawcheck.mjs   (one stage alone, the same limits)
- *   node tools/perf/drawcheck.mjs --part 1/2   (one of the parts gates.yml runs side by side: drawparts.mjs; exit 2 on what is no part)
+ *   node tools/perf/drawcheck.mjs --part 1/3   (one of the parts gates.yml runs side by side: drawparts.mjs; exit 2 on what is no part)
  *   PERF_LAYOUT=5 DRAWCHECK_SCENARIOS=3-1-sky node tools/perf/drawcheck.mjs   (a listed stage's 5th proven layout: run.mjs; the gate plays its own)
  *
  * A GUARDIAN'S LEVEL (W8-PITCH-2, 12-30) is played round by round by the hand that knows him (GuardianCast.knows), and counted twice a second: its name in limits.json `scenarios` is enough. Till then the check held
