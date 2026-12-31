@@ -13,15 +13,15 @@ From the lead's list of Thu 12-31, 5:18 PM ET. The list closes at 8:00 PM; the j
 | 7 | ENG-W6MUD | | reference/ out of the search for style names | measured, see below; laid on REL-52's head, beside their line |
 | 8 | ART-W6 | a447abba45c65e8bef1e4c2252a57cda526e7751 | the white paper off the General's 40 poses, his medal, the little eagles, the jaguar, the lava lizard | tried, no clash; six pictures; asks for the paint check and 10-10's draw check |
 | 9 | ART-W6 | c6accbd0e0af4ddaee916a6f455e51e404cfbd7e | the little eagles' heads whole, a second commit on row 8 | tried, no clash; one picture |
-| 12 | ART-W6 | comes about 7:30 | the butler of 5-6 and 5-9, a third commit | |
+| 12 | ART-W6 | eb69c5c7f66ac4bbb404ba2363847115dfd6b6bc | the butler of 5-6 and 5-9, a third commit; ART-W6 is closed with it | tried, no clash; one picture |
 | 10 | ENG-W5T | comes about 7:30 | 5-3's biscuit with a bite and a crack; the meter that says "not read" | |
 | 11 | ENG-W6A | comes about 7:30 | the first frame's cut | |
-| last | ENG-W6BASKET, with ENG-W5H's jumps for it | 5695b1a34f3046b82048d8bc1b4e9de976c93137, through ENG-W5H | 6-10 | ONLY on Matt's yes; laid LAST, by itself; its own list: recordfiles --only 6-10 |
+| last | ENG-W6BASKET, with ENG-W5H's jumps for it | 362c5ca3c770168ec3f52177c575b06fe99dd589 (ENG-W5H), nothing older | 6-10 | ONLY on Matt's yes; laid LAST, by itself; its own list: recordfiles --only 6-10 |
 
 Tried head of 1, 2, 3 on 89d4e7a246: 02702f63359701ec50900cb53173554fc49f7003 (types clean; its 236 touched test files run to the end, none red).
 Tried head of 1, 2, 3, 4 and 8 on 89d4e7a246: 39d1ff5b9f26dab01fbcc690b208864aceb5abdd (its tests run now).
-With row 6 on top: 9e343d999625cbaebdd4d23d3a13aae5471128bc; with row 9: 1cd2131e1bdbff1c7c274b1d01d546ca44028b4c.
-Row 4's 50 guardian test files run on the join: none red.
+With row 6 on top: 9e343d999625cbaebdd4d23d3a13aae5471128bc; with rows 9 and 12: 574882ca51c082c6563a5e85e66616806b14bcda.
+Row 4's 50 guardian test files run on the join: none red. Row 6's 8 (types clean, known lists PASS): none red.
 
 ## Row 7, what leaves the players' style sheet
 Same full tree, both with REL-52's line: 228,495 B before, 226,933 B after. 20 rules go, none is added, all of them single utility names that stand only in our reports:
