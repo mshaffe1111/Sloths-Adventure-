@@ -120,7 +120,7 @@ export class TouchRig {
   }
 
   /** queue finger events, their times measured from now */
-  /** A SLOW PHONE (ENG-W5D, 12-31): so long from one step of the game to the next (ms), and the touches of that time all handed over together, just before it, with the stamps they had (a busy page does just that) */
+  /** A SLOW PHONE (ENG-W5D, 12-31): so long from one picture of the game to the next (ms), and the touches of that time all handed over together, just before it, with the stamps they had (a busy page does just that) */
   slow: (() => number) | null = null;
   /** the fingers on the glass */
   private readonly glass = new Set<number>();
@@ -170,9 +170,11 @@ export class TouchRig {
         this.nextTick += TICK_MS;
         if (this.g.active) this.g.tick(clock);
       } else {
-        this.nextFrame += this.slow ? this.slow() : FRAME_MS;
+        const gap = this.slow ? this.slow() : FRAME_MS, due = Math.max(1, Math.min(3, Math.floor((gap + 2) / FRAME_MS)));
+        this.nextFrame += gap;
         if (this.frozen) continue;
-        this.r.e.update(DT);
+        // (a late picture catches up in up to three steps, one straight after the other: engine.ts loop)
+        for (let k = 0; k < due; k++) this.r.e.update(DT);
         this.frames++;
         onFrame?.();
       }
