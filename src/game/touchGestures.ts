@@ -310,9 +310,10 @@ export const TUNING = {
   trunkSideSpeed: 0.3,
   /** … or a push as far as it takes to walk (moveDead) that has gone on this long (ms): a climbing stroke often begins with a hook to the side, and is up or down by then (sidePush) */
   sideMs: 80,
-  /** … and one that lifts before it has: between vines side by side it is the push all the same if it went so far (px), twice as far across as up or down; it is said to the game for so long (ms), and at least till the second step after (liftPush) */
+  /** … and one that lifts before it has: between vines side by side it is the push all the same if it went so far (px), twice as far across as up or down; it is said till a step of the game has heard it, so long at the most (ms); one said less than `pushSaidMs` before the lift may not have been heard yet (liftPush) */
   pushLiftPx: 24,
   pushSaidMs: 40,
+  pushWaitMs: 400,
   /** … and, while he climbs, one that went this far across in its last moments (px in 150 ms): a thumb held up or down leans slowly, one that pushes goes */
   sideGoPx: 12,
   /** a thumb that landed so lately (ms) and goes to the side means it (between vines side by side) */
@@ -403,6 +404,8 @@ export interface GestureEnv {
   atVine?(): boolean;
   /** he climbs one of several vines side by side: a plain push takes the next in his other hand, so there too it is told by its way (sidePush); only a quick one was, and of a child's calm pushes six in ten did nothing (ENG-W5D, 12-29) */
   onField?(): 'left' | 'right' | 'both' | null;
+  /** how many steps the game has taken: what is said between two of them and taken back is never heard (liftPush) */
+  steps?(): number;
   /** who owns the thumbs now (thumbs.ts), or null: while somebody does, every finger is its and nothing here is said */
   thumbs?(): ThumbReader | null;
   /**
@@ -890,8 +893,8 @@ export class TouchGestures {
     const push = this.liftPush(f);
     if (push) {
       this.setDir(push);
-      this.pushEnds = t + TUNING.pushSaidMs;
-      this.pushSteps = 0;
+      this.pushEnds = t + TUNING.pushWaitMs;
+      this.pushStep = this.env?.steps?.() ?? 0;
       this.lastMoverUp = t;
       this.lastMoverUpX = f.x;
       this.lastMoverUpY = f.y;
@@ -1109,7 +1112,13 @@ export class TouchGestures {
     if (m && bare && this.heldDir === 'none' && (m.x - m.ax) * bare > 0) m.ax = m.x;
   }
 
+  /** the last finger is up: nothing may stay held. (The page's safety net, and the rig's; a push that has only just been said is left to be heard, and ends by itself) */
+  allUp() {
+    if (!Number.isNaN(this.pushEnds) && !this.fingers.size && !this.owned.size) return;
+    this.cancelAll();
+  }
   cancelAll() {
+    this.pushEnds = NaN;
     for (const id of this.owned) this.owner()?.up(id, this.now);
     this.owned.clear();
     this.flickClimbUntil = NaN;
@@ -1129,7 +1138,7 @@ export class TouchGestures {
   tick(t: number) {
     this.now = t;
     if (!this.env?.calm?.()) this.says(this.bt.tick(t, this.side())); // [ENG-W9FIRE]
-    if (t >= this.pushEnds && ++this.pushSteps >= 2) this.pushOver();
+    if (t >= this.pushEnds || (this.env?.steps?.() ?? 0) > this.pushStep) this.pushOver();
     this.takesHold();
     const o = this.owner();
     if (o?.wantsOld && this.fingers.size) { const lie = [...this.fingers.values()]; this.fingers.clear(); this.restate(); for (const f of lie) { this.owned.add(f.id); o.down(f.id, f.x, f.y, t, true); } }
@@ -1327,7 +1336,7 @@ export class TouchGestures {
   }
 
   get active(): boolean {
-    return this.fingers.size > 0 || this.flickClimbUntil > this.now;
+    return this.fingers.size > 0 || this.flickClimbUntil > this.now || !Number.isNaN(this.pushEnds);
   }
 
   /** where the steering thumb is anchored, and the way it runs him (-1 left, 0 standing, 1 right): the ring on screen (CT-14) */
@@ -1401,9 +1410,9 @@ export class TouchGestures {
     if (this.heldDir !== 'none' && this.heldDir !== way) return null;
     return on && (on === 'both' || on === way) && Math.abs(dx) >= TUNING.pushLiftPx && Math.abs(dx) >= 2 * Math.abs(f.y - f.y0) ? way : null;
   }
-  /** till when that push is said, and how many steps it has been */
+  /** till when that push is said at the most, and the game's step it was said after */
   private pushEnds = NaN;
-  private pushSteps = 0;
+  private pushStep = 0;
   private pushOver() { if (Number.isNaN(this.pushEnds)) return; this.pushEnds = NaN; if (!this.mover()) this.setDir('none'); }
   private rests(f: Finger) { f.rx = f.x; f.ry = f.y; f.sideT = NaN; }
   /** he holds a wall he dug, and ONLY there is a push told so: on a tree, a vine or a liana a resting thumb that rolls 18 px must not drop him (READ-1 on 5-2 and 1-5; the lead, 12-24), they keep trunkSide's distances */

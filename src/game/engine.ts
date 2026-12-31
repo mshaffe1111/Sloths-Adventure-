@@ -2810,6 +2810,7 @@ export class GameEngine {
       this.input.onDug = !!p.dugHold;
       { const v = this.nearTreeVine; this.input.atVine = !!v && p.grounded && !p.climbing && !v.straight && p.y > v.topY + 14 && Math.abs(v.x - p.x) < BEFORE_VINE; } // (ENG-W5D)
       // (ENG-W5D) told for each side: where a push held goes on (9-8) both; elsewhere (1-4) only one that has a vine in reach. Without one a calm push is as it always was, and leaves him on his vine (the lead, 12-29)
+      this.input.steps++; // (ENG-W5D: this step hears what is held)
       { const h = p.climbing ? this.hands : null, /* (where he can climb out over the top a side pressed takes him out: there a push is read as it always was, or a short one starts him out and drops him; the lead, 12-31) */ out = !!h && [h.a, h.b].some((v) => !!v && !v.ends && p.y <= v.topY + 16 && !this.field?.blocksTop(v)), on = (d: -1 | 1) => !!h && !out && (!!feelOf(h.a).again || !!stepHands(h, d, p.y, this.vines)); this.input.onField = on(-1) ? (on(1) ? 'both' : 'left') : on(1) ? 'right' : null; }
     }
     // (in a spire door's mouth Up goes in, never jumps: the vine rule, spire/spireDoor.ts; read by the touch layer, the keys and the stick)
