@@ -12,4 +12,4 @@
 
 **An idea, not begun:** every story fetches and unpacks the whole cast (about 250 MB), also where only Pokey and Dot stand in it. If it asked only for those in its pictures, the scenes would be light too.
 
-**First thing next time:** read the messages, then point 1.
+**First thing next time** (the lead, 12-30, 10 PM: the memory cure "is a candidate for 0.10.32"; "green = in"): read the messages; lay cd66466a1d on the then closed hash (ad3754b181 plus the morning's commits); draw check with it; the stories of 5-10, 6-10 and S-1; look once whether the five red tests are green in ad3754b181, as ENG-W6MUD says. Then points 3 to 5.
