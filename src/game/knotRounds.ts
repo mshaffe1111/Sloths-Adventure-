@@ -46,11 +46,11 @@ const viewOf = (k: Knot): KnotView => ({ pts: spiral(k), hole: k.row.hole, coil:
 /** the room holds him at its two ends (px from its edge) */
 /** HE IS HIT: a child tries it first of all (the lead, 12-30). Once he winces and says a short dry word, the second time he winces; then nothing. It does him no harm, and helps nobody. One for all his rounds */
 export class Felt {
-  private n = -1; hits = 0; private since = 9;
+  private n = -1; hits = 0; private since = 9; private age = 0; private owes = false; /** the frame's own ear, for what is said between the rounds (level110.ts runs) */ tell: GuardTell | null = null;
   step(dt: number, him: GuardHim, v: KnotView, tell: GuardTell) {
-    this.since += dt; const s = him.swings ?? 0; if (this.n < 0 || s < this.n) this.n = s; if (s === this.n) return; this.n = s;
+    this.tell = tell; this.since += dt; this.age += dt; /* (his word cuts in; but not on Dot's first card, his key: that has to be read, 12-30) */ if (this.owes && this.age > 2.4) { this.owes = false; tell.cue('hit'); } const s = him.swings ?? 0; if (this.n < 0 || s < this.n) this.n = s; if (s === this.n) return; this.n = s;
     const x = him.x + him.facing * 34, y = him.y - 44; let near = Infinity; for (let i = 1; i < v.pts.length; i++) { const a = v.pts[i - 1], b = v.pts[i], l = Math.max(1, (b.x - a.x) ** 2 + (b.y - a.y) ** 2), u = Math.max(0, Math.min(1, ((x - a.x) * (b.x - a.x) + (y - a.y) * (b.y - a.y)) / l)); near = Math.min(near, Math.hypot(x - a.x - u * (b.x - a.x), y - a.y - u * (b.y - a.y))); }
-    if (near > 48 || ++this.hits > 2) return; this.since = 0; if (this.hits === 1) tell.cue('hit');
+    const h = v.pts.at(-1)!; /* (his head is as big as it is painted: from where he stops before Pokey the fist is 58 off its middle) */ if ((near > 48 && Math.hypot(x - h.x, y - h.y) > 80) || ++this.hits > 2) return; this.since = 0; if (this.hits === 1) this.owes = true;
   }
   get winces() { return this.since < 0.55; }
 }
@@ -69,7 +69,7 @@ export class RoundHim implements KnotRound {
   private fresh() { return new Knot(this.row, this.easy, { x: this.row.start, y: this.row.floor - MID }); }
   again() { this.K = this.fresh(); this.told = 0; }
   step(dt: number, him: GuardHim, tell: GuardTell) {
-    this.felt.step(dt, him, this.view, tell); const s = this.K.step(dt, { x: him.x, y: him.y - MID, grounded: him.grounded });
+    this.felt.step(dt, him, this.view, tell); this.K.flinch = this.felt.winces; const s = this.K.step(dt, { x: him.x, y: him.y - MID, grounded: him.grounded });
     for (const e of s.out) { this.noise.push(e.what); if (e.what === 'dot') tell.help(); /* (she flies it, and says it as she goes) */ if (e.what === 'turn' && Math.abs(this.K.round) + 0.03 > this.told + 1 && this.told < this.K.turns - 1) { this.told++; tell.got(); } if (e.what === 'gk') tell.cue('gk'); if (e.what === 'tied') tell.got(9); }
     if (s.bites) tell.missed(this.K.head.x);
   }
@@ -97,7 +97,7 @@ export class UpHim implements KnotRound {
   /** how high he bears whoever walks there (y) */
   bears(x: number): number { const [a, m, b, c] = this.way, [p, q] = x < m.x ? [a, m] : x < b.x ? [m, b] : [b, c], u = Math.max(0, Math.min(1, (x - p.x) / (q.x - p.x))); return p.y + (q.y - p.y) * u; }
   step(dt: number, him: GuardHim, tell: GuardTell) {
-    this.t += dt; this.him = { x: him.x, y: him.y - MID }; const h = this.row.boughs[1]; this.felt.step(dt, him, this.view, tell);
+    this.t += dt; this.him = { x: him.x, y: him.y - MID }; const h = this.row.boughs[1]; this.felt.step(dt, him, this.view, tell); this.K.flinch = this.felt.winces;
     if (this.part === 'winds') {
       // (two good hops, and one is upstairs without him: that is his bedroom)
       const there = him.grounded && him.y < h.y + 3 && him.x < h.x1 + 12; if (there) { if (this.up === 0) tell.cue('out'); this.up += dt; if (this.up > RISE.upstairs && this.up - dt <= RISE.upstairs) this.noise.push('out'); } else if (this.up > 0 && him.y > h.y + 60) this.up = 0;
@@ -154,7 +154,7 @@ export class ThroughHim implements KnotRound {
     if (!waits) return; if (this.quiet > RING.leads[this.set] / (this.led ? 2 : 1) && (this.easy || this.ways === 3)) { this.leads = true; this.led++; this.from = this.side; this.fly = 0; this.to('nose'); this.u = 1; this.noise.push('nose'); } else if (this.quiet > RING.dot + RING.again * this.flown) { this.flown++; this.from = this.sideOf(this.him.x); this.fly = 0; }
   }
   step(dt: number, him: GuardHim, tell: GuardTell) {
-    this.felt.step(dt, him, this.view, tell); this.flies(dt, him, tell); this.t += dt; const R = this.row, F = R.floor, stirs = Math.abs(him.vx) > 25 || !him.grounded || him.pushes !== 0; const x0 = this.him.x; this.him = { x: him.x, y: him.y - MID }; this.swings += dt; this.open = toward(this.open, this.part === 'nose' ? 1 : 0, dt / 0.3); this.still = stirs ? 0 : this.still + dt; this.stirred = stirs ? this.stirred + dt : 0;
+    this.felt.step(dt, him, this.view, tell); this.flies(dt, him, tell); if (!(this.felt.winces && this.part === 'rears')) this.t += dt; const R = this.row, F = R.floor, stirs = Math.abs(him.vx) > 25 || !him.grounded || him.pushes !== 0; const x0 = this.him.x; this.him = { x: him.x, y: him.y - MID }; this.swings += dt; this.open = toward(this.open, this.part === 'nose' ? 1 : 0, dt / 0.3); this.still = stirs ? 0 : this.still + dt; this.stirred = stirs ? this.stirred + dt : 0;
     const face: Pt = { x: him.x - this.sideOf(him.x) * COMES.nose, y: F - 62 };
     if (this.part === 'home') {
       // (too soon: the hoop only swings, and he puts out his tongue. He says so once; and then Dot says what will do it)

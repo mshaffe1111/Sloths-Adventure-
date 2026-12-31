@@ -19,7 +19,7 @@ import { BUTLER_FRAMES } from '../../../src/game/butlerAtlasData.ts';
 import { SEAMSTRESS_FRAMES } from '../../../src/game/seamstressAtlasData.ts';
 import { PELL_ANIM, PELL_SEQ } from '../../../src/game/pellAnimData.ts';
 import { SOLDIER_ANIM, SOLDIER_SEQ } from '../../../src/game/soldierAnimData.ts';
-import { VENOM_FRAMES } from '../../../src/game/venomAtlasData.ts';
+import { VENOM_SMALL } from '../../../src/game/venomSmallSheet.ts';
 import { CROC_ANIM_FRAMES, CROC_CLIPS } from '../../../src/game/crocAnimData.ts';
 import { PROWLER_ANIM_FRAMES, PROWLER_CLIPS } from '../../../src/game/prowlerAnimData.ts';
 import { SOVEREIGN_FRAMES } from '../../../src/game/sovereignAtlasData.ts';
@@ -58,7 +58,8 @@ export const PICKS: Record<string, Pick> = {
   pell: { sheet: E('pell-anim.webp'), frames: PELL_ANIM, seqs: PELL_SEQ, pick: ['idle', 0.3] },
   soldier: { sheet: E('soldier-anim.webp'), frames: SOLDIER_ANIM, seqs: SOLDIER_SEQ, pick: ['idle_a', 0.3] },
   // the guardians, by world, as the fights draw them (bossArt.ts PAINTED)
-  guardian_1: { sheet: E('venom-atlas.webp'), frames: VENOM_FRAMES, pick: 'idle' },
+  // (Venom Fang on his coils as the story shows him: venomSmall.ts)
+  guardian_1: { sheet: E('venom-small.webp'), frames: VENOM_SMALL, pick: 'calm' },
   guardian_2: { sheet: E('croc-anim.webp'), frames: CROC_ANIM_FRAMES, seqs: CROC_CLIPS, pick: ['roar', 0.3] },
   guardian_3: { sheet: E('prowler-anim.webp'), frames: PROWLER_ANIM_FRAMES, seqs: PROWLER_CLIPS, pick: ['idle', 0.5] },
   guardian_4: { sheet: E('sovereign-atlas.webp'), frames: SOVEREIGN_FRAMES, pick: 'idle' },

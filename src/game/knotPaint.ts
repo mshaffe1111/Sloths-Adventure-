@@ -110,6 +110,7 @@ function stone(c: C2, q: Pose, pact: number) {
   if (pact > 0.02) { glow ??= shines(); const was = c.globalAlpha; c.globalAlpha = was * pact; c.drawImage(glow, -20, -20, 40, 40); c.globalAlpha = was; }
   c.fillStyle = `rgb(${Math.round(70 + 185 * pact)}, ${Math.round(62 + 42 * pact)}, ${Math.round(78 + 4 * pact)})`; c.strokeStyle = LINE; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, -6.5); c.lineTo(5, 0); c.lineTo(0, 6.5); c.lineTo(-5, 0); c.closePath(); c.fill(); c.stroke(); c.restore();
 }
+/** the shades of his hollow, each made once and moved to where it is wanted (the draw check: two new ones a frame at the most) */ let depth: CanvasGradient | null = null, dusk: CanvasGradient | null = null;
 /** nearer to his hollow than this his head is still in it (units) */ const HOME = { neck: 58 } as const;
 export function paintBody(c: C2, v: KnotView, t: number): boolean {
   if (!ready || !sheet) return false; const q = pose(v, t), h = v.hole, wide = P[q.face].wide! + 1, far = Math.hypot(q.at.x - h.x, q.at.y - h.y);
@@ -120,7 +121,7 @@ export function paintBody(c: C2, v: KnotView, t: number): boolean {
   }
   c.save(); hose(c, necked(v, q, t), { neck: wide, breath: t, weave: !!v.weave });
   // (out of the dark of his hollow)
-  const g = c.createRadialGradient(h.x, h.y, 4, h.x, h.y, 34); g.addColorStop(0, 'rgba(34, 24, 18, 1)'); g.addColorStop(0.45, 'rgba(34, 24, 18, .9)'); g.addColorStop(1, 'rgba(34, 24, 18, 0)'); c.fillStyle = g; c.beginPath(); c.ellipse(h.x - 4, h.y, 26, 34, 0, 0, 7); c.fill(); c.restore(); return true;
+  if (!depth) { depth = c.createRadialGradient(0, 0, 4, 0, 0, 34); depth.addColorStop(0, 'rgba(34, 24, 18, 1)'); depth.addColorStop(0.45, 'rgba(34, 24, 18, .9)'); depth.addColorStop(1, 'rgba(34, 24, 18, 0)'); } c.translate(h.x, h.y); c.fillStyle = depth; c.beginPath(); c.ellipse(-4, 0, 26, 34, 0, 0, 7); c.fill(); c.restore(); return true;
 }
 export function paintHead(c: C2, v: KnotView, t: number): boolean {
   if (!ready || !sheet) return false; const q = pose(v, t), p = P[q.face]; c.save(); c.translate(q.at.x, q.at.y); c.rotate(q.tilt); c.scale(q.f, 1); c.drawImage(sheet, p.x, p.y, p.w, p.h, -p.ax! / KNOT_PX, -p.ay! / KNOT_PX, p.w / KNOT_PX, p.h / KNOT_PX); c.restore(); collar(c, q); stone(c, q, v.pact ?? 1); return true;
@@ -136,7 +137,7 @@ export function paintTies(c: C2, v: KnotView): boolean { if (!ready || !sheet) r
 export function paintCoil(c: C2, v: KnotView): boolean {
   if (!ready || !sheet) return false; const h = v.hole, rings = Math.min(3.4, v.coil / 300); /* (the pile stays in his hollow, and shrinks as he comes out; its rim hides where each length goes round behind) */
   c.save(); c.beginPath(); c.ellipse(h.x + 4, h.y + 3, 45, 50, 0, 0, 7); c.clip(); for (let i = Math.ceil(rings) - 1; i >= 0; i--) { c.globalAlpha = Math.min(1, rings - i); hose(c, ring(h.x + 4 + (i % 2 ? 3 : -2), h.y + 27 - i * 14, 58, 11, Math.PI, 0, 9), { from: i * 47, wide: 23, ring: true }); }
-  c.globalAlpha = 1; const g = c.createLinearGradient(0, h.y - 34, 0, h.y + 40); g.addColorStop(0, 'rgba(30, 21, 16, .85)'); g.addColorStop(1, 'rgba(30, 21, 16, 0)'); c.fillStyle = g; c.fillRect(h.x - 50, h.y - 50, 108, 104); c.restore(); return true;
+  c.globalAlpha = 1; if (!dusk) { dusk = c.createLinearGradient(0, -34, 0, 40); dusk.addColorStop(0, 'rgba(30, 21, 16, .85)'); dusk.addColorStop(1, 'rgba(30, 21, 16, 0)'); } c.translate(h.x, h.y); c.fillStyle = dusk; c.fillRect(-50, -50, 108, 104); c.restore(); return true;
 }
 
 /** HIS HOME: World 1's trunk with the mossy hollow, grown as high as the picture; and the stumps */

@@ -28,9 +28,10 @@ export function drawBody(c: C2, v: KnotView, t = 0) {
 /** Pokey wonders what is the matter with him */
 export function drawAsk(c: C2, x: number, y: number, since: number) { const s = Math.min(1, (since - 1.1) / 0.15); if (s <= 0) return; c.save(); c.font = `800 38px ${FONT_UI}`; c.textAlign = 'center'; c.lineWidth = 7; c.lineJoin = 'round'; c.strokeStyle = '#fffbe8'; c.fillStyle = INK; c.translate(x, y); c.scale(s, s); c.strokeText('?', 0, 0); c.fillText('?', 0, 0); c.restore(); }
 /** his loop hangs across the way as a hoop: the far half behind Pokey, the near half before him */
+/** the light in the open ring, made once */ let light: CanvasGradient | null = null;
 export function drawLoop(c: C2, v: KnotView, near: boolean) {
   // (his nose is at Pokey's: there is light in the hoop, this is the way)
-  if (!near && v.loop && v.open) { const l = v.loop; c.save(); c.translate(l.x, l.y); c.scale(l.w / l.h, 1); const g = c.createRadialGradient(0, 0, 4, 0, 0, l.h); g.addColorStop(0, `rgba(255, 248, 205, ${(0.85 * v.open).toFixed(3)})`); g.addColorStop(1, `rgba(255, 236, 150, ${(0.3 * v.open).toFixed(3)})`); c.fillStyle = g; c.beginPath(); c.arc(0, 0, l.h, 0, 7); c.fill(); c.restore(); }
+  if (!near && v.loop && v.open) { const l = v.loop; c.save(); c.translate(l.x, l.y); c.scale(l.w / 100, l.h / 100); if (!light) { light = c.createRadialGradient(0, 0, 4, 0, 0, 100); light.addColorStop(0, 'rgba(255, 248, 205, .85)'); light.addColorStop(1, 'rgba(255, 236, 150, .3)'); } c.globalAlpha *= v.open; c.fillStyle = light; c.beginPath(); c.arc(0, 0, 100, 0, 7); c.fill(); c.restore(); }
   if (paintLoop(c, v, near)) return; const l = v.loop; if (!l) return; c.save(); length(c, () => { c.beginPath(); c.ellipse(l.x, l.y, l.w, l.h, 0, near ? -Math.PI / 2 : Math.PI / 2, near ? Math.PI / 2 : 1.5 * Math.PI); }, v.head === 'gk'); c.restore(); }
 export function drawHead(c: C2, v: KnotView, t: number) {
   if (paintHead(c, v, t)) return;

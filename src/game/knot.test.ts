@@ -33,6 +33,15 @@ test('WHO STANDS is bitten where he stood, after he has reared, but never by the
   const q = play(false, () => 0, 14); assert.ok(q.bites >= 2 && !q.tied); const r = q.ev.filter((e) => e[0] === 'rears'), s = q.ev.filter((e) => e[0] === 'strikes'); r.slice(0, s.length).forEach((e, i) => assert.ok(s[i][1] - e[1] >= KNOT.rear.normal - 0.04)); assert.equal(q.ev.find((e) => e[0] === 'misses' || e[0] === 'bites')![0], 'misses', 'the first falls short');
   const back = play(false, (t) => (t < 5 ? 0.28 : -0.28), 9); assert.ok(back.n('turn') === 1 && back.n('back') === 1);
 });
+test('HE STRIKES WHERE POKEY STOOD: who stands till he rears, and then goes 150 px, is not bitten, and the strike lands on the old place; who stays there is bitten, by the same strike', () => {
+  for (const easy of [false, true]) for (const way of [-1, 1]) for (const waits of [0.05, 0.3, 0.6]) { const seen = [true, false].map((goes) => {
+    const K = new Knot(ROW, easy, { x: 480, y: 960 }), old = { x: 480, y: 960 }; let x = old.x, n = 0, t = 0, bites = 0, lands: Pt | null = null;
+    for (let f = 0; f < 30 * 20 && !lands; f++) { const was = K.mode, s = K.step(1 / 30, { x, y: 960, grounded: true }); if (s.bites) bites++; if (was !== 'rears' && K.mode === 'rears') { n++; t = 0; } else t += 1 / 30;
+      /* (the first strike of all falls short by itself: the second is the one looked at) */ if (n === 2 && was !== 'strikes' && K.mode === 'strikes') { lands = { ...K.aim }; for (let i = 0; i < 12; i++) if (K.step(1 / 30, { x, y: 960, grounded: true }).bites) bites++; }
+      if (goes && n === 2 && K.mode === 'rears' && t >= waits) x = old.x + way * Math.min(150, Math.abs(x - old.x) + 285 / 30); }
+    assert.ok(lands, 'he never struck'); assert.ok(Math.abs(x - old.x) === (goes ? 150 : 0), `he was ${x - old.x} away`); assert.ok(Math.hypot(lands!.x - old.x, lands!.y - old.y) < 8, `${easy} ${way} ${waits}: he struck ${JSON.stringify(lands)}, Pokey had stood at ${JSON.stringify(old)}`); return bites; });
+    assert.deepEqual(seen, [0, 1], `${easy} ${way} ${waits}: bites for who went, for who stayed`); }
+});
 test('NOBODY IS STUCK: on Easy who only runs to and fro sees Dot go round, and later he goes after her, and it is done', () => {
   // (who only stands, bitten at again and again, is shown the way too: she waited for a step on which he happened to be coming)
   for (const easy of [true, false]) { const s = play(easy, () => 0, 30); const dots = s.ev.filter((e) => e[0] === 'dot').map((e) => e[1]), hurt = s.ev.find((e) => e[0] === 'bites')![1]; assert.ok(dots.length >= 2, `${dots}`); assert.ok(dots[0] < hurt, `first shown at ${dots[0]}, first bitten at ${hurt}: her flight comes before it (the lead, 12-30)`); }

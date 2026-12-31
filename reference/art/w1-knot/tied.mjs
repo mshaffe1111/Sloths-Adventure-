@@ -1,0 +1,18 @@
+// VENOM FANG TIED, for the story after 1-10 (ART-W6, 12-30; $0): his own skin, face and collar (knotPaint.ts, the level's own drawing), laid along one real knot: an overhand one, three crossings, his head out of the top, his tail out behind.
+//   npx vite --port 5611 & node reference/art/w1-knot/tied.mjs 5611   ->  src/story-knot.webp; then make.py (it puts it into venom-small.webp as `tied`)
+// knotPaint.ts is read as it is, and for this one still: a tail that ends in a point, no shade beside him, and each length ends where another lies over it, so that no joint shows.
+import fs from 'node:fs'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url'; const { chromium } = createRequire('/opt/node22/lib/node_modules/')('playwright');
+const here = fileURLToPath(new URL('.', import.meta.url)), root = here + '../../../', tmp = root + 'src/game/knotStill.tmp.ts'; let s = fs.readFileSync(root + 'src/game/knotPaint.ts', 'utf8');
+const set = (a, b) => { if (s.split(a).length !== 2) throw new Error('knotPaint.ts has changed: ' + a); s = s.replace(a, () => b); };
+set('w = o.wide ?? THIN + (FULL - THIN) * Math.sin(Math.PI * Math.min(1, f * 1.04)) ** 0.7;', 'w = (o.wide ?? 36 - 6 * f) * Math.min(1, 0.12 + 0.88 * Math.sin(Math.min(1, at / 190) * Math.PI / 2));');
+set('part = Math.min(len - d, o.neck', 'part = gone < 200 ? Math.min(len - d, 5) : Math.min(len - d, o.neck'); set('if (n > 24 && !more) {', 'if (false) {');
+const i = s.indexOf('  for (let i = 0; i < bits.length; ) { let k = i, n = 0, left = 0;'); s = s.slice(0, i) + "  const lies = (a: number, z: number) => { c.save(); c.globalCompositeOperation = 'source-atop'; path(a, z, 0, 5); c.strokeStyle = 'rgba(14, 20, 20, .42)'; c.lineWidth = bits[(a + z) >> 1].w + 7; c.stroke(); c.restore(); };\n  { const cuts = [...new Set(crossings(bits).map(([a, b, over]) => (over ? b : a)))].sort((m, n) => m - n).concat(bits.length); let i = 0; for (const k of cuts) { lies(i, k); lay(i, k, k === bits.length); i = k; } }" + s.slice(s.indexOf('\n', i));
+set('if (k < bits.length) n += bits[k++].len; } lay(i, k, false, true);', 'if (k < bits.length) n += bits[k++].len; } { let m = 0; while (m < 26 && i > 0) m += bits[--i].len; } lies(i + 2, k - 1); lay(i, k, false, true);');
+fs.writeFileSync(tmp, s); await new Promise((r) => setTimeout(r, 1500));
+const LINE = [[206, -54], [184, -18], [126, -16], ...[[66, -24], [-20, -46], [-66, -92], [-36, -132], [28, -132], [64, -92], [24, -44], [-40, -19], [-92, -46], [-48, -88], [4, -114], [4, -160]].map(([x, y]) => [x * 1.12, y * 1.06]), [-10, -206]], Z = 1.95;
+const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', (e) => console.log(e.message)); await p.goto(`http://127.0.0.1:${process.argv[2]}/`);
+const url = await p.evaluate(async ([LINE, Z]) => {
+  const K = await import('/src/game/knotStill.tmp.ts?t=' + Date.now()); K.warmKnot(); const c = document.createElement('canvas'), W = 460, H = 330; c.width = W * Z * 2; c.height = H * Z * 2; const x = c.getContext('2d'); const v = { pts: LINE.map(([x, y]) => ({ x, y })), hole: { x: -9999, y: 0 }, coil: 0, head: 'looks', since: 1, at: { x: -300, y: -60 }, weave: true, pact: .35 };
+  for (let i = 0; i < 60; i++) { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(-Z * 2, 0, 0, Z * 2, 250 * Z * 2, 310 * Z * 2); if (K.paintBody(x, v, .6) && K.paintHead(x, v, .6)) break; await new Promise((r) => setTimeout(r, 100)); }
+  return c.toDataURL('image/png'); }, [LINE, Z]);
+fs.writeFileSync(here + 'src/story-knot.png', Buffer.from(url.split(',')[1], 'base64')); await b.close(); fs.unlinkSync(tmp);

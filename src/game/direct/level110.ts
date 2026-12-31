@@ -15,7 +15,7 @@ import { Felt, pulled, RoundHim, ThroughHim, UpHim, type KnotRound, type Through
 import type { FocusBox } from '../stagePiece.types.ts';
 import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 
-const F = 1000, WIDE = 620, X = [500, 1700, 2900] as const, W = X[2] + WIDE + 500;
+const F = 1000, WIDE = 620, /* (from tree to tree under 4 s, with nothing to do on the way: handMadePace.test.ts) */ X = [500, 1670, 2790] as const, W = X[2] + WIDE + 500;
 export const KNOT_ROW: KnotRow & { start: number } = { x0: X[0], x1: X[0] + 600, floor: F, start: X[0] + 200, boughs: [{ x0: X[0] + 300, x1: X[0] + 541, y: F - 120, thick: 18 }], stumps: [{ x0: X[0] + 545, x1: X[0] + 600, up: 64, past: true }], hole: { x: X[0] + 26, y: F - 46 }, turns: { normal: 3, easy: 2 } };
 /** (its stump is one he walks past: solid, a hop had to clear it on the way back under him, and one thumb was at it for 30 to 55 s; and broad and low, or who is a third of a second late has walked off it before he hops, 12-30)
  *  the low one to go round, and his own upstairs: no higher than sideways can show with Pokey 50 px (two good hops reach it; who comes so is put out again) */
@@ -30,6 +30,7 @@ export const KNOT_GUARD: GuardianRow = {
     // (his key first, for who skipped the scene: the lead, 12-30)
     { when: 'opens', round: 0, who: 'Dot', text: 'He is only so long. Go round him.' }, { when: 'cue', cue: 'hit', cuts: true, text: 'Do you mind?' }, /* (at once, or it is no answer) */
     { when: 'opens', round: 0, text: 'Little branch. I will ssqueeze you.' }, { when: 'help', round: 0, who: 'Dot', text: 'Go round the log! He\'s only so long!' }, { when: 'free', round: 0, text: 'That was a warning.' }, { when: 'won', round: 0, text: 'I sstopped because I wanted to.' },
+    { when: 'cue', cue: 'on', who: 'Dot', text: 'On to the next tree!' },
     { when: 'opens', round: 1, text: 'I live upstairs. You can\'t.' }, { when: 'cue', cue: 'out', round: 1, text: 'Out! Thiss iss my bedroom!' }, { when: 'cue', cue: 'up', round: 1, who: 'Dot', text: 'He\'s a bridge! Walk up him!' }, { when: 'help', round: 1, who: 'Dot', text: 'Once round him, then up!' }, { when: 'cue', cue: 'here', round: 1, text: '…Downstairs is nice too.' }, { when: 'cue', cue: 'tickles', round: 1, text: 'Sstop! It tickles!' },
     { when: 'opens', round: 2, text: 'I know this game. I stay here.' }, { when: 'cue', cue: 'vain', round: 2, text: 'Ha! I wasn\'t even looking!' }, { when: 'cue', cue: 'still', round: 2, who: 'Dot', text: 'Stand still. He\'ll come and look.' }, { when: 'cue', cue: 'nose', round: 2, text: 'A branch. With a nose?' }, { when: 'cue', cue: 'once', round: 2, text: 'That was only a loop.' }, { when: 'help', round: 2, who: 'Dot', text: 'Now go through his loop!' },
     { when: 'given', text: 'Oh. That was my own fault.' }, { when: 'cue', cue: 'knot', round: 2, text: 'If anyone asks, I tied myself in this knot on purpose.' }, { when: 'end', at: 2.6, text: 'Don\'t look at the collar. It itches…' }, { when: 'end', at: 6, text: 'You asked. Nobody asks.' }, { when: 'end', at: 8.8, text: 'Little branch?' }, /* (Pokey turns round; and what he wants to say stands on the card, once) */
@@ -44,14 +45,15 @@ const NOISE: Record<string, () => void> = { turn: () => sound.playPuzzle('lift')
 /** round the low bough and round again, for one who knows it: under it to the stump at its far end, up, and back over it; on the stump he finds his feet before he hops the other way */
 const laps = (h: GuardHim, row: KnotRow): GuardDoes => {
   const B = row.boughs[0], S = row.stumps![0]; if (h.y < B.y + 6) return { goes: -1 }; if (h.y < F - S.up + 6 && h.x > B.x1 + (S.past ? 0 : 20)) return h.grounded ? { goes: -1, jump: h.vx < 60 } : { goes: h.facing < 0 ? -1 : 1 };
-  if (!h.grounded) return { goes: h.x < B.x0 ? 0 : h.facing < 0 ? -1 : 1 }; if (S.past && (h.x > S.x1 + 8 || (h.x > S.x0 && h.facing < 0))) return { goes: -1, jump: h.x < S.x1 + 70 }; /* (he has run past it: up from the other side) */ return { goes: 1, jump: h.x > S.x0 - 76 };
+  if (!h.grounded) return { goes: h.x < B.x0 ? 0 : h.facing < 0 || (S.past && h.x > S.x1 + 8) ? -1 : 1 }; if (S.past && (h.x > S.x1 + 8 || (h.x > S.x0 && h.facing < 0))) return { goes: -1, jump: h.x < S.x1 + 70 }; /* (he has run past it: up from the other side) */ return { goes: 1, jump: h.x > S.x0 - 76 };
 };
 const partOf = (g: { round: unknown }) => (g.round as { part?: string }).part;
 /** a line of hers is for these parts of the round; the help line, for the part it is said in */
 const UNTIL: Record<string, readonly string[]> = { up: ['bears'], still: ['home'] };
 /** the line of Dot's that stands now, and when it has done its work */
 /** so long it stands at the least, while the round goes on (s) */ const STANDS = 2.5;
-const told = new WeakMap<object, { t: number; text: string; i: number; done: (g: Guardian) => boolean }>();
+/** how far he has come to the next tree, and how long no further */ const ways = new WeakMap<object, { i: number; x: number; t: number }>(), IDLES = 4;
+const told = new WeakMap<object, { t: number; on: boolean; text: string; i: number; done: (g: Guardian) => boolean }>();
 export const KNOT_CAST: GuardianCast = {
   rounds: (_row, easy) => { warmDot(); warmKnot(); warmGrove(); const felt = new Felt(); return [new RoundHim(KNOT_ROW, easy, felt), new UpHim(UP_ROW, easy, felt), new ThroughHim(THROUGH_ROW, easy, felt)]; },
   /** a tap is a blow: he answers it, once (knotRounds.ts Felt) */ fists: true,
@@ -69,9 +71,13 @@ export const KNOT_CAST: GuardianCast = {
   },
   dotOut: (g) => g.part === 'walks' || !!now(g).view.dot,
   // (DOT'S LINES WAIT TO BE READ, and one whose moment is past kept the next one waiting till it was too late: "He's a bridge!" when he had long been up, 12-30. So each comes down as he has done it, or as she says the next)
-  runs(host, g) { const L = told.get(g); if (L && (g.part !== 'plays' || g.i !== L.i || L.done(g)) && (g.part !== 'plays' && g.part !== 'opens' || host.t - L.t > STANDS)) { told.delete(g); host.passTip?.(L.text); } },
+  // (and between two trees she says where to, to who has come no further for 4 s: the lead, 12-30)
+  runs(host, g, dt) {
+    if (g.part === 'walks') { const x = host.player.x, W = ways.get(g) ?? { i: -1, x, t: 0 }; if (W.i !== g.i || x > W.x + 20) Object.assign(W, { i: g.i, x, t: 0 }); else if ((W.t += dt) > IDLES) now(g).felt.tell?.cue('on'); ways.set(g, W); }
+    const L = told.get(g); if (L && (L.on ? g.part !== 'walks' : g.part !== 'plays' || g.i !== L.i || L.done(g)) && (g.part !== 'plays' && g.part !== 'opens' || host.t - L.t > STANDS)) { told.delete(g); host.passTip?.(L.text); }
+  },
   hears(e, host, g) {
-    if (e.what === 'word' && e.word.who === 'Dot') { const was = told.get(g); if (was) host.passTip?.(was.text); const have = g.have, parts = UNTIL[e.word.cue ?? ''] ?? [partOf(g) ?? '']; told.set(g, { t: host.t, text: e.word.text, i: g.i, done: g.i === 0 ? (q) => q.have > have : (q) => !parts.includes(partOf(q) ?? '') || (q.round instanceof UpHim && q.round.part === 'bears' && !!q.round.leads) /* (she flies the way now: one Dot, not two) */ }); }
+    if (e.what === 'word' && e.word.who === 'Dot') { const was = told.get(g); if (was) host.passTip?.(was.text); const have = g.have, parts = UNTIL[e.word.cue ?? ''] ?? [partOf(g) ?? '']; told.set(g, { t: host.t, on: e.word.cue === 'on', text: e.word.text, i: g.i, done: g.i === 0 ? (q) => q.have > have : (q) => !parts.includes(partOf(q) ?? '') || (q.round instanceof UpHim && q.round.part === 'bears' && !!q.round.leads) /* (she flies the way now: one Dot, not two) */ }); }
     if (e.what === 'round' && e.how === 'walks') sound.playWhoosh(); if (e.what === 'moment') (now(g) as ThroughHim).comes(e.name); else if (e.what === 'got') sound.playRoadStep(g.have > 1 ? 7 : 4);
   },
   /** (a heart goes only as he strikes: guardianAll.test.ts) */
@@ -93,6 +99,6 @@ const block = (x0: number, x1: number, y: number, thick: number, kit = false): F
 const shelf = (b: KnotRow['boughs'][0]): Floor => ({ x0: b.x0, x1: b.x1, y: b.y, thin: b.thick, style: 'branch' }) as Floor;
 const wood = (r: { boughs?: KnotRow['boughs']; stumps?: KnotRow['stumps']; bough?: KnotRow['boughs'][0] }) => [...(r.boughs ?? (r.bough ? [r.bough] : [])).map(shelf), ...(r.stumps ?? []).map((s) => (s.past ? ({ x0: s.x0, x1: s.x1, y: F - s.up, thin: 12, kit: true }) as Floor : block(s.x0, s.x1, F - s.up, s.up, true)))];
 const faults = knotFaults(KNOT_ROW); if (faults.length) throw new Error(faults.join('; '));
-export const layout110 = (_s: Setting = 'normal'): DirectLayout => ({ width: W, height: F + 900, spawn: { x: KNOT_ROW.start, floor: F }, exit: { x: W - 20, floor: -900 }, bareAir: true, endsSelf: true, beats: [{ name: 'the knot', x0: 0, x1: W, floors: [{ x0: 0, x1: W, y: F }, ...wood(KNOT_ROW), ...wood(UP_ROW), ...wood(THROUGH_ROW)], guardian: KNOT_GUARD }] });
+export const layout110 = (_s: Setting = 'normal'): DirectLayout => ({ width: W, height: F + 900, spawn: { x: KNOT_ROW.start, floor: F }, exit: { x: W - 120, floor: F } /* (no shrine is laid: it ends with him) */, bareAir: true, endsSelf: true, beats: [{ name: 'the knot', x0: 0, x1: W, floors: [{ x0: 0, x1: W, y: F }, ...wood(KNOT_ROW), ...wood(UP_ROW), ...wood(THROUGH_ROW)], guardian: KNOT_GUARD }] });
 
 export const LEVEL_110: DirectLevel = { id: '1-10', layouts: [{ normal: layout110('normal'), easy: layout110('easy') }] };

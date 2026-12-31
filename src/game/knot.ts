@@ -65,6 +65,7 @@ export function round(at: Pt, to: Pt, boughs: readonly Bough[], off: number): Pt
 export interface Him extends Pt { grounded: boolean }
 export type KnotEvent = { what: 'turn' | 'back' | 'rears' | 'strikes' | 'bites' | 'misses' | 'gk' | 'tied' | 'dot' | 'leads' };
 export class Knot {
+  /** he was hit, and winces: his threat waits for so long, and is then as long as ever */ flinch = false;
   readonly set: 'normal' | 'easy'; readonly leash: Leash; /** so much of him is out (px), of all of him */ out = 0; readonly long: number; t = 0;
   mode: 'follows' | 'rears' | 'strikes' | 'back' | 'gk' | 'tied' = 'follows'; since = 0; private rest = 0.8; aim: Pt = { x: 0, y: 0 }; private strikes = 0; /** how often round (either way), told and best */ round = 0; private told = 0; private best = 0; private slow = 0; private led = 0; /** so often round he has been: that is done, and stays done, though he steps back before the last of it is pulled tight */ private done = false; private least = 0; private most = 0; private on = 0; /** so often Dot has gone round for him, this while */ private shown = 0; private readonly was: number[] = []; private ang: number;
   /** Dot, going round the bough before him: so far round (0..1), or -1; and whether he goes after her */ dot = -1; leads = false; private from = 0;
@@ -87,7 +88,7 @@ export class Knot {
   /** where Dot is, on her way round */
   dotAt(u = this.dot): Pt { const b = this.row.boughs[0], m = this.mid(), a = this.from + u * 2 * Math.PI * Math.sign(this.round || 1); return { x: m.x + Math.cos(a) * ((b.x1 - b.x0) / 2 + 74), y: m.y + Math.sin(a) * 92 }; }
   step(dt: number, him: Him): { out: KnotEvent[]; bites: boolean } {
-    const out: KnotEvent[] = []; this.t += dt; this.since += dt; if (this.mode === 'tied') return { out, bites: false };
+    const out: KnotEvent[] = []; this.t += dt; if (!(this.flinch && this.mode === 'rears')) this.since += dt; if (this.mode === 'tied') return { out, bites: false };
     // (whom he follows: Pokey; or, when nothing comes of it for a long while, Dot once round)
     let who: Pt = him; const lap = this.dot >= 0;
     if (lap) { this.dot += dt / KNOT.lap; if (this.leads) who = this.dotAt(Math.min(1, this.dot)); if (this.dot >= 1) { if (this.leads) { this.slow = 0; this.shown = 0; this.best = Math.abs(this.round); } this.dot = -1; this.leads = false; } }
