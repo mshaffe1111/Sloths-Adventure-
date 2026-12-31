@@ -9,6 +9,7 @@ import { generateAllLevels } from '../../src/game/worldsData.ts';
 import { getStageClue } from '../../src/components/stageClue.ts';
 import { DIRECT_LEVELS, SECRET_LEVELS } from '../../src/game/direct/registry.ts';
 import { THORNBARK_LEVEL } from '../../src/game/secret.ts';
+import { stageTitle } from '../../src/game/extraStages.ts';
 import { bossSpeaksFirst } from '../../src/game/storyBosses.ts';
 import { generateStage, type GeneratedStage } from '../../src/game/stageGenerator.ts';
 
@@ -30,7 +31,7 @@ const levels = [...generateAllLevels(), ...secret].map((l) => {
   const deed = [...deeds].find(([piece]) => st[piece]); if (deed) said.add(deed[0]);
   const three = getStageClue(l.id, 3), two = getStageClue(l.id, 2);
   return {
-    id: l.id, name: l.name, /** what its cards call it */ calls: l.secret ? 'Secret stage' : `Stage ${l.id}`, /** over its name while it gets ready (App.tsx, ScreenVeil) */ kicker: l.secret ? 'Secret stage' : `World ${l.worldIndex} · Stage ${l.id}`,
+    id: l.id, name: l.name, /** what its cards call it */ calls: l.secret ? 'Secret stage' : stageTitle(l.id), /** over its name while it gets ready (App.tsx, ScreenVeil) */ kicker: l.secret ? 'Secret stage' : `World ${l.worldIndex} · ${stageTitle(l.id)}`,
     /** a guardian's */ boss: l.objectiveType === 'boss_lair', /** and there is a talk and his card before it */ speaks: l.objectiveType === 'boss_lair' && bossSpeaksFirst(l), /** it says something else to who has not won every star */ less: three.title !== two.title || three.text !== two.text,
     ...(st.countWords && things.length ? { found: { words: st.countWords.many, got: 1, of: things.length, things: things.map((q, i) => ({ id: q.thing, name: String(q.name ?? q.thing), found: i === 0 })) } } : {}),
     ...(st.dare ? { orchids: { got: 1, of: 4 } } : {}), ...(deed ? { deed: deed[1] } : {}),

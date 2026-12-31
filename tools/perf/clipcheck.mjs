@@ -22,7 +22,7 @@
  * Dot's first tip with its Skip button over 1-3, and the testers' link (?ctest=1): its front page, the "I'm
  * done" badge, the end questions and the sent screen, with a planted 26 px button that must be caught every run. Every scroll box on a screen is also judged scrolled to the bottom.
  * On the old save every level's end card (and at a second phone size each way up), on the finished one every guardian's ending, page by page: the levels, and what each can put on its card, are read out of the game
- * (clipseed.ts), so a new level or a new world is asked with no word added here; on the finished one also the talk and the card before each guardian and every level's title card, the secret stage with them (12-30); a planted long clue and a planted screenful of words must be caught every run (12-27, REL-52).
+ * (clipseed.ts), so a new level or a new world is asked with no word added here; on the finished one also the talk and the card before each guardian and every level's title card, the secret stage with them (12-30), and every guardian's room in play (12-31); a planted long clue and a planted screenful of words must be caught every run (12-27, REL-52).
  * Phone insets are set through Chrome's own safe-area override (upright: 48 px top, 24 px bottom; sideways: 48 px each side, 21 px
  * bottom), so env(safe-area-inset-*) in the CSS gets real numbers.
  *
@@ -1035,6 +1035,33 @@ async function walk(browser, base, save, size, devBase, kept) {
     }
     console.log(`  ${save === 'old' ? `end cards of ${IDS.levels.length} levels` : `talks before and after ${IDS.levels.filter((l) => l.boss).length} guardians, ${seen.join(' ')} pages`} (${save} ${size.id}): ${looked} looked at in ${Math.round((Date.now() - began) / 1000)} s`);
     await page.emulateMedia({ reducedMotion: null });
+  });
+
+  // EVERY GUARDIAN'S ROOM IN PLAY (12-31, W8-PITCH-2; the lead asked for the rooms and no walk had ever opened one): its level begun for real, nobody touching, and for its first 12 s or so what lies over the picture is asked every
+  // half second: the hearts, the menu, the windows of the count, the lines of Pokey and Dot. His own words are painted into the picture (guardianPiece.ts keeps them inside it): those this check cannot see; CLIPCHECK_SHOTS=1 shows them.
+  if (save === 'done' && devBase) await tryStep("every guardian's room", async () => {
+    await page.goto(`${devBase}/?lessons=off`);
+    await seed(page, save);
+    await page.goto(`${devBase}/?lessons=off`);
+    await until('the game loaded (window.__play)', () => typeof window.__play === 'function');
+    const lairs = IDS.levels.filter((l) => l.boss), ask = () => page.evaluate(audit, { minTap: MIN_TAP, insets: size.insets, scope, fit });
+    for (const { id } of lairs) {
+      await page.evaluate((id) => window.__play(id), id);
+      await until(`${id} up`, (id) => { const g = window.__engine, e = typeof g === 'function' ? g() : g; return e?.currentStage?.config.id === id && e.gameTime > 0.2; }, id, 2);
+      await running();
+      for (let k = 0; k < 24; k++) {
+        await frames(30);
+        if (SHOTS && k % 4 === 1) await page.screenshot({ path: path.join(out, 'shots', `room-${size.id}-${id}-${String(k).padStart(2, '0')}.png`) });
+        // (what is found is found again a quarter of a second later, or it was only on its way in)
+        if ((await ask()).length) { await frames(15); if ((await ask()).length) { await judge(`guardian's room: ${id}`); break; } }
+      }
+    }
+    // (planted, every run: a 26 px button in the last room must be caught, or this step sees nothing)
+    await page.evaluate(() => { const b = document.createElement('button'); b.className = 'cc-room-plant'; b.textContent = 'x'; b.style.cssText = 'position:fixed;left:50%;top:50%;width:26px;height:26px;z-index:99999'; document.body.appendChild(b); });
+    const caught = (await ask()).some((x) => /cc-room-plant/.test(x.sel));
+    await page.evaluate(() => document.querySelector('.cc-room-plant').remove());
+    console.log(`  rooms of ${lairs.length} guardians (${save} ${size.id}); planted small button: ${caught ? 'caught' : 'NOT caught'}`);
+    if (!caught) missed.push("guardians' rooms: the planted small button was NOT caught: this step is broken");
   });
 
   // EVERY LEVEL'S TITLE CARD (12-30, W8-PITCH-2: none was ever judged): the card a level gets ready behind. The secret stage's own is opened for real and held (its "the stage is live" is kept from it: the card opens on that,
