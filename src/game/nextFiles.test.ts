@@ -29,8 +29,38 @@ test('and of what he stands on, the level\'s own pieces before the ones many lev
   // (as in 3-4 and 3-6: its own, the small, World 3's sheet though it is the biggest, then another world's; a sheet all worlds share last)
   const R = { files: ['of-all-0.webp', 'rope-1.webp', 'own-2.webp', 'w3-props-3.webp', 'w1-traps-4.webp'], kb: [530, 5, 505, 806, 370], rank: [1, 1, 1, 1, 1], levels: Object.fromEntries(['1-1', '1-2', '1-3', '2-1', '2-2', '3-4', '3-5', '3-6', '4-1'].map((id) => { const g = [...(id === '3-4' ? [2] : []), 0, 1, ...(id[0] === '3' ? [3, 4] : []), ...(id[0] === '1' ? [4] : [])]; return [id, [g, g, []]]; })) };
   assert.deepEqual(inOrder(R, '3-4', 'normal')[0], ['own-2.webp', 'rope-1.webp', 'w3-props-3.webp', 'w1-traps-4.webp', 'of-all-0.webp']);
-  assert.equal(rankOf('story/finds/snail.webp'), 1); assert.equal(rankOf('story/hd/guard-0.webp'), 2);
+  assert.equal(rankOf('story/finds/snail.webp'), 1); assert.equal(rankOf('story/hd/guard-0.webp'), 6, 'the story after the fight');
   assert.equal(rankOf('pickups/petal.webp'), 1); assert.equal(rankOf('w3-36/glowworm.webp'), 1, 'a creature that hangs in his way');
+});
+test('THE FIRST VIEW COMES FIRST (the lead, 12-30): what stands before him, big or not; its forest; his poses and the small; then the nearest; and the story\'s portraits are no part of what a card waits for', () => {
+  const f: Array<[string, number]> = [['ground/w7.webp', 310], ['hero/hero-vine.webp', 96], ['story/hd/guard-0.webp', 507], ['characters/cels-4.webp', 742], ['enemies/eagle-atlas.webp', 294], ['w7/far-room.webp', 400], ['w7/next-room.webp', 400], ['pickups/petal.webp', 5], ['backdrops/w7-far.webp', 100], ['backdrops/w7-hall.webp', 100], ['w6to10/creatures/sentry-anim-0.webp', 825], ['w7/tower.webp', 300], ['hero/clips/move-run.webp', 107], ['props/unseen.webp', 200], ['later/bat.webp', 90]];
+  const at = (n: string) => f.findIndex(([q]) => q.endsWith(`${n}.webp`)), all = f.map((_, i) => i).filter((i) => i !== at('bat')), Q = { files: f.map(([n]) => n), kb: f.map(([, k]) => k), rank: f.map(([n]) => rankOf(n)), levels: { '7-8': [all, all, [at('bat')], ['far', 'sentry-anim-0', 'tower'].map((n) => (n === 'far' ? at('w7-far') : at(n))), ['move-run', 'next-room', 'w7-hall', 'far-room'].map(at)] } };
+  const [open, , later] = inOrder(Q, '7-8', 'normal'), short = (q: string[]) => q.map((n) => n.split('/').pop()!.replace('.webp', ''));
+  assert.deepEqual(short(open), ['w7', 'tower', 'sentry-anim-0', 'w7-far', 'hero-vine', 'petal', 'next-room', 'far-room', 'move-run', 'w7-hall', 'unseen', 'eagle-atlas'], 'the floor always, though no walk saw it');
+  assert.deepEqual(short(later), ['bat', 'guard-0', 'cels-4'], 'fetched while he plays');
+  Q.levels['7-8'][3].push(at('guard-0')); assert.deepEqual(short(inOrder(Q, '7-8', 'normal')[0]).slice(0, 5), ['w7', 'tower', 'sentry-anim-0', 'guard-0', 'w7-far'], 'one that the level itself was seen to draw is his like any other');
+});
+test('NOTHING SHARES THE LINE WITH THE FIRST VIEW: what comes after it waits till it is in, under the card and ahead of the tap; then several at a time again', async () => {
+  const files = ['guard-1.webp', 'floor-2.webp', 'a-3.webp', 'b-4.webp', 'c-5.webp'], Q = { files, kb: [2000, 100, 10, 10, 10], rank: [2, 0, 1, 1, 1], levels: { '7-8': [[2, 3, 0, 4, 1], [2, 3, 0, 4, 1], [], [0, 1], [2, 3, 4]] } };
+  for (const go of [() => openFirst('7-8', 5000, () => true), () => fetchNext('7-8')]) {
+    const log: string[] = []; forget(Q); globalThis.fetch = (async (u: string) => { const f = String(u).split('/').pop()!; log.push(`+${f[0]}`); await sleep(f.startsWith('guard') ? 60 : 10); log.push(`-${f[0]}`); return { ok: true, blob: async () => null }; }) as unknown as typeof fetch;
+    await go(); assert.deepEqual(log.slice(0, 4), ['+f', '+g', '-f', '-g']); assert.deepEqual(log.slice(4, 7), ['+a', '+b', '+c']); leaveLine();
+  }
+});
+test('the time is up and the guard before him is still on his way: the card holds for him alone, asks for nothing else meanwhile, and not for good; for what is further along it does not hold', async () => {
+  const files = ['guard-1.webp', 'far-2.webp', 'far-3.webp'], Q = { files, kb: [2000, 900, 900], rank: [2, 1, 1], levels: { '7-8': [[1, 0, 2], [1, 0, 2], [], [0], [1, 2]] } }, on = (ms: Record<string, number>) => { const log: string[] = []; forget(Q); globalThis.fetch = (async (u: string) => { const f = String(u).split('/').pop()!; log.push(f); await sleep(ms[f[0]]); return { ok: true, blob: async () => null }; }) as unknown as typeof fetch; return log; };
+  let log = on({ g: 260, f: 300 }), t = Date.now(); await openFirst('7-8', 60, () => true); assert.ok(Date.now() - t >= 250 && Date.now() - t < 420, `${Date.now() - t}`); assert.deepEqual(log, ['guard-1.webp']); leaveLine();
+  log = on({ g: 10, f: 500 }); t = Date.now(); await openFirst('7-8', 60, () => true); assert.ok(Date.now() - t < 250); assert.deepEqual(log, files); leaveLine(); await sleep(500);
+  on({ g: 12000, f: 1 }); t = Date.now(); await openFirst('7-8', 60, () => true); const took = Date.now() - t; assert.ok(took > 7900 && took < 8500, `${took}`); leaveLine();
+});
+test('the recorded list says of every level what its first view draws: a place he stands on, no more than a poor line brings under the card, and only what the level fetches', () => {
+  const Q = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }, kb = (i: number) => fs.statSync(new URL(`../assets/${Q.files[i]}`, import.meta.url)).size / 1024;
+  for (const [id, g] of Object.entries(Q.levels)) {
+    assert.equal(g.length, 5, `${id}: npx tsx tools/perf/wholeLevel.ts ${id} --write`); const on = new Set(g.slice(0, 3).flat()); assert.ok(g[3].length > 1 && g[4].length, id); assert.deepEqual([...g[3], ...g[4]].filter((i) => !on.has(i)), [], id); assert.equal(new Set([...g[3], ...g[4]]).size, g[3].length + g[4].length, id);
+    // (1.6 Mbit/s, the lead's poor line, brings 200 KB a second, and the card's first wait is 22 s, and up to 8 s more for this alone: nextFiles.ts openFirst. What the title was still fetching takes about 1 MB of that. The heaviest, 5-7
+    //  with its soldier and its net, 4.7 MB, was in 30 s after the tap: filmed, 12-31)
+    assert.ok(g[3].reduce((a, i) => a + kb(i), 0) < 5000, `${id}: its first view alone is ${g[3].reduce((a, i) => a + kb(i), 0).toFixed(0)} KB`);
+  }
 });
 test('the three clips after the opening: the mega blow, the lean, the rub of his head; the music after them', () => {
   const files = ['stage.bed-1.webm', 'hurt-2.webp', 'push-3.webp', 'move-mega-4.webp', 'floor-5.webp']; assert.deepEqual(inOrder({ files, levels: { '1-1': [[1, 2, 3, 4], [1, 2, 3, 4], [0]] } }, '1-1', 'normal').slice(0, 2), [['floor-5.webp'], ['move-mega-4.webp', 'push-3.webp', 'hurt-2.webp', 'stage.bed-1.webm']]);
