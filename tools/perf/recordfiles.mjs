@@ -1,6 +1,6 @@
 /**
  * WHAT EACH LEVEL ASKS FOR, recorded from the running game (DIRECT-63, 12-24; for src/game/nextFiles.ts): every picture and every sound of its own a level fetches from the tap on Play till 2.5 s after he stands, in the order it
- * asks, on Normal and on Easy, each time with an empty cache. Written by source name to src/game/stageFiles.json: for each level [what it needs to open on Normal, the same on Easy, what it asks for later].
+ * asks, on Normal and on Easy, each time with an empty cache. Written by source name to src/game/stageFiles.json: for each level [what it needs to open on Normal, the same on Easy, what it asks for later]; wholeLevel.ts adds [what is in its first view, what comes into view further along, the nearest first], and the files are fetched in that order (nextFiles.ts).
  *   RECORD=1 BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir <dist>; node tools/perf/recordfiles.mjs <dist> [--only 7-5,1-3] [--check] [--jobs 3]
  *   --check: writes nothing; exit 1 if a level asks for a file its list has not (the list is stale)
  * What a level asks for further along than that is added by wholeLevel.ts, which walks it whole (ENG-STEPFOOT 12-30: seventeen of these lists did not know a bat, a post or a lily).
