@@ -18,7 +18,7 @@ Rules those tests held moved to a guardian who is still fought (the crash into t
 | src/game/ferry.ts, ferry.test.ts | the rule, 47 tests |
 | src/game/pieces/ferryPiece.ts | the guardians' frame's piece with his back under it |
 | src/game/pieces/ferryPaint.ts | draws him |
-| src/game/direct/level210.ts, level210.test.ts | the level: his row, all his words, the layout; 7 tests of the real one |
+| src/game/direct/level210.ts, level210.test.ts | the level: his row, all his words, the layout; 8 tests of the real one |
 | src/game/direct/ferryHarness.ts | the toy's id |
 | src/toy/FerryToyApp.tsx, FerryPaintToyApp.tsx | the pages w210, w210p |
 | src/assets/w2-ferry/crocus.webp, .json | 0.47 MB, one sheet, 2040 x 1525 |
