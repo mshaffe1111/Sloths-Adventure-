@@ -74,6 +74,8 @@ export class InputEngine {
   public atVine = false;
   /** he climbs one of several vines side by side, and there is one to push him to on this side (vineField.ts; touchGestures.ts onField) */
   public onField: 'left' | 'right' | 'both' | null = null;
+  /** how many steps the game has taken, each of which has read what is held (touchGestures.ts steps) */
+  public steps = 0;
   /** the engine says he stands inside a bush (or fern) a watcher's stretch hides him in: there a slide down hides him even mid-run */
   public inCover = false;
   /** [ENG-W9FIRE] the engine says, every step: he is on a branch a tap flips him on (clawRoot.ts `tap`), on this side or going to it; null: on none. A thumb's word turns it at once, so the next one reads it true */
