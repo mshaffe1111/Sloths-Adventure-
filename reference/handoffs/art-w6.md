@@ -112,6 +112,10 @@ Never use b7b2880cef (the crocodile made from the old sheet: it brings the Queen
 **To look at when it comes:** W8-PITCH-2's S-1 with the arm in, and the mossy stone behind him where the bone was.
 Never `git fetch origin` without a branch name here: it takes everything, 5 GB, and fills the disk.
 **1-10 tied in the story and his satchel card: DONE** (7:35 PM), `04d76a34132e3ae0f0f0218010c91976b48a639b` on ENG-W6LIGHTS' fd88bb4bcc (reference/art/w1-knot/tied.mjs; guardian-eye/snake-knot-scenes.jpg).
+**4-10's chick in the scene after her level: DONE** (7:53 PM), `6faa15b2f63f556057b65a05027a4864c1c42e2a` on ENG-W5G's cb9509d95d.
+**Thornbark's satchel card, once he is free: DONE**, `98f2d5885a79398c5c320b724197210dce17e331` on 08f04e7590 (for ENG-W6MUD; the packer needs `node tools/art/journal/studio.mjs` first: it draws 28 of the cards).
+**How to Play, the guardians' page: DONE**, `285d1747570d3a2f268a882d3263fbb1ec172096` on my 04d76a3413 (Pokey walks round the snake till he is tied).
+**The table of the seven guardians outside their levels (the lead, 12-30):** seen in the running game, page by page, with places.mjs (scratch) on each builder's hash.
 One iron for all: tools/art/iron/band.py (the stone is drawn by each level).
 
 ---
