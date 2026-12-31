@@ -15,7 +15,7 @@ import { bellyAt, CROCUS_ART, drawBough, drawDeep, drawDepth, drawCrocus, drawCr
 
 export interface FerryLaid { row: FerryRow; /** the floor's id */ id: number }
 /** THE RIVER GOES BY between two rounds: so far (px), so fast (px/s), and so it sets off (px/s²) */
-export const GOES = { by: 1400, fast: 640, sets: 700, /** he hangs on the liana so long, and is let down: caught, and as the round is over (s) */ hangs: 1.8, over: 0.7 } as const;
+export const GOES = { by: 1400, /** and the village behind so much further: then no bright flower of the bank stands alone over his back in round two (a newcomer took it for a sign, DIRECT-65) */ drifts: 1.5, fast: 640, sets: 700, /** he hangs on the liana so long, and is let down: caught, and as the round is over (s) */ hangs: 1.8, over: 0.7 } as const;
 /** in round three so much of the water before his jaws is in the picture (px), upright too: the wave comes from there */
 const AHEAD = 110;
 /** his hands reach so far over his feet as he hops, and a little more (px) */
@@ -47,6 +47,7 @@ const to = (s: number, at: number): GuardDoes => (Math.abs(s - at) < 14 ? {} : {
 export const FERRYMAN: GuardianCast = {
   rounds: (row, easy) => { throw new Error(`${row.name}, ${easy ? 'easy' : 'normal'}: his rounds need his back (FerryPiece)`); },
   draw() { /* the piece draws him, for he is its floor */ },
+  winds: (g) => of(g).winds,
   mouth(g) {
     const f = of(g), R = f.row, F = FERRY, rolled = g.i === 2 && (g.part === 'end' || g.part === 'over') && g.t > 1.9, x = R.x + F.neck + (f.turned ? 20 : 60), y = R.y + F.neck * Math.sin(f.angle) - (rolled ? 100 : 84);
     return { x, y, head: { x0: R.x + F.neck - 50, x1: R.x + F.tip, y: y + 50 } };
@@ -108,7 +109,7 @@ export class FerryPiece extends GuardianPiece {
     // (who only hangs there is let down again)
     this.hung = hangs ? this.hung + dt : 0; if (this.hung > (g.part === 'plays' ? GOES.hangs : GOES.over)) { this.hung = 0; host.letGo(); }
     // HE SWIMS: from the bank to the liana, from the liana to the village
-    const goal = GOES.by * Math.min(2, g.i + (g.part === 'seam' && !hangs && (g.i > 0 || g.t > 0.6) ? 1 : 0)), left = goal - this.gone; if (left > 0) { this.speed = Math.min(GOES.fast, this.speed + GOES.sets * dt, Math.max(60, Math.sqrt(2 * GOES.sets * left))); const by = Math.min(left, this.speed * dt); this.gone += by; this.ran += by; this.goesBy(); } else this.speed = 0;
+    const goal = GOES.by * Math.min(2, g.i + (g.part === 'seam' && !hangs && (g.i > 0 || g.t > 0.6) ? 1 : 0)), left = goal - this.gone; if (left > 0) { this.speed = Math.min(GOES.fast, this.speed + GOES.sets * dt, Math.max(60, Math.sqrt(2 * GOES.sets * left))); const by = Math.min(left, this.speed * dt); this.gone += by; this.ran += by * GOES.drifts; this.goesBy(); } else this.speed = 0;
     // (it comes down slowly, and never while he hangs on it)
     if (g.i === 1 && f.eased && this.low < 1 && !hangs && this.gone >= GOES.by) { this.low = Math.min(1, this.low + dt / 1.2); this.goesBy(); }
     const shy = g.i === 1 && !f.thrown && !hangs && !p.grounded && Math.abs(p.x - this.liana.x) < 170 ? Math.max(0, this.vineY + FERRY.eases.down * this.low - (p.y + Math.min(0, p.vy) * 0.12 - HANDS)) : 0; if (shy !== this.curls) { this.curls = shy > this.curls ? Math.min(150, shy) : hangs || f.thrown ? 0 : Math.max(shy, this.curls - 160 * dt); this.goesBy(); }
@@ -138,17 +139,21 @@ export class FerryPiece extends GuardianPiece {
     if (f.round === 3 && f.mode === 'done' && f.t > 1.55 && f.t - dt <= 1.55) this.drops = 1; /* (he rolls over: whoever stood on his back goes up with it, and comes down on his belly; he hung in the air) */ if (f.round === 3 && f.mode === 'done' && f.t > 1.42 && f.t - dt <= 1.42 && on) { const s = f.s(p.x); this.fling(Math.max(-60, Math.min(80, s)), 640, 0, s); }
     // (first how: lure him, and back. Then what the liana is for. "Lure him!" came after 16 s, and until then the words sent him into the mouth, DIRECT-63)
     if (g.i === 1 && g.part === 'plays' && !g.have) { this.dark += dt; const n = f.count; if (this.dark > FERRY.dark || (n.bites && f.mode === 'calm')) this.rule.cues.push('lure'); if (this.dark > FERRY.vine) this.rule.cues.push('vine'); if (n.bites > 1 && f.mode === 'calm') this.rule.cues.push('bitten'); } const had = g.have;
-    this.other(dt, host); this.fetches(dt, host); this.frame(dt, this.flew > 0 ? this.open(host) : host); if (g.have !== had || g.part !== 'plays') this.dark = 0;
+    this.other(dt, host); this.fetches(dt, host); this.frame(dt, this.here(host)); if (g.have !== had || g.part !== 'plays') this.dark = 0;
   }
   /** ROUND THREE, EVERY TIME they all lie at one end again, from the second "Oh." on: Dot flies to the empty end (DIRECT-65: a newcomer stood 40 s in it, and nobody said a word) */
-  private flew = 0; private tipped = 0; private ohs = 0; private calls = 0; private hostOpen: PieceHost | null = null;
+  private flew = 0; private tipped = 0; private ohs = 0; private calls = 0;
   private other(dt: number, host: PieceHost) {
     const f = this.f, g = this.g; this.flew = Math.max(0, this.flew - dt); if (g.i !== 2 || g.part !== 'plays') { this.tipped = this.ohs = this.flew = 0; return; }
     this.tipped = f.lies || f.bow || f.wave !== null ? 0 : this.tipped + dt; const oh = f.count.ohs > this.ohs; this.ohs = f.count.ohs; if (this.flew > 0 || f.count.ohs < 2 || g.word || !(oh || this.tipped > 5)) return;
     this.flew = 7; this.tipped = 0; const s = f.angle > 0 ? -150 : 120; host.help?.('To the other end!', { key: `ferry:other:${++this.calls}`, at: { x: f.row.x + s, y: f.row.y - 70 }, now: true });
   }
-  /** (the frame keeps every line but its own down while he plays: for this one it makes way) */
-  private open(host: PieceHost): PieceHost { return (this.hostOpen ??= Object.create(host, { show: { value: () => {} } }) as PieceHost); }
+  /** THE FRAME'S HOST, with two things of this piece's own: a word of the row that means a place is said by Dot THERE ("Lure him!": close to his nose; she hovered over a flower of the bank, and a newcomer stood on that, DIRECT-65); and while she flies to the empty end the frame keeps no line down */
+  private hostHere: PieceHost | null = null;
+  private here(host: PieceHost): PieceHost {
+    if (this.hostHere) return this.hostHere; const { says, show } = host, f = () => this.f, at: Record<string, number> = { lure: 95 }, place = (text: string) => { const w = this.g.row.words.find((q) => q.text === text); return w?.cue ? at[w.cue] : undefined; };
+    return (this.hostHere = Object.create(host, { show: { value: () => { if (this.flew <= 0) show(); } }, says: { value: (text: string, who: 'Dot' | 'Pokey', help?: true) => { const s = place(text); if (s === undefined || !host.help) says?.(text, who, help); else host.help(text, { key: `engine:${text}`, at: { x: f().row.x + s, y: f().row.y - 96 }, now: true }); } } }) as PieceHost);
+  }
   /** a throw that lands him at `to` on the back */
   private fling(to: number, up: number, wait: number, s: number) { const air = up / 1900 + Math.sqrt((up * up) / 1900 / 2500); this.toss = { in: wait, up, vx: (to - s) / air }; }
   private say(what: FerryEvent | 'splash', host: PieceHost) { this.said.push({ t: +host.t.toFixed(2), round: this.f.round, what, s: Math.round(this.f.s(host.player.x)), a: Math.round((this.f.angle * 180) / Math.PI) }); }
@@ -247,15 +252,15 @@ export class FerryPiece extends GuardianPiece {
     const f = this.f, R = f.row, F = FERRY, swims = g.swims > 0, k = swims ? 1 - g.swims / F.floats : 0, from = g.s > 0 ? F.neck + 30 : F.root - 10; let x = R.x + g.s, y = f.surface(x);
     if (swims) { x = R.x + from + (F.root - 40 - from) * k; y = R.water + 26; } if (f.mode === 'done') { x += Math.max(0, f.t - 0.3 - i * 0.25) * 260; x = Math.min(x, R.x + F.tip + 94 + (2 - i) * 42); y = x > R.x + F.tip - 14 ? R.y - 6 : f.surface(Math.min(x, R.x + F.neck)); }
     const hop = Math.max(0, (g.comes - (F.hat - 0.5)) / 0.5), hat = g.comes > 0 && g.comes < F.hat - 0.5 ? Math.sin((Math.PI * g.comes) / (F.hat - 0.5)) : 0, waves = f.mode === 'done' && x >= R.x + F.tip + 93; if (hop > 0) y += hop * (R.water + 20 - y) - 90 * Math.sin(Math.PI * hop);
-    const look = waves ? -1 : g.comes > 0 ? Math.sign(host.player.x - x) || 1 : f.side; c.save(); c.translate(x, y); const tilt = swims ? 0.12 * Math.sin(this.ran * 0.1 + i) : f.angle * 0.5; if (this.painted) { const bob = Math.abs(g.v) > 8 && !swims ? -2.5 * Math.abs(Math.sin(host.t * 9 + i)) : 0; drawGuest(c, i, 0, bob - 7 * hat, tilt, look < 0 ? -1 : 1, Math.abs(g.v) > 8 && Math.sin(host.t * 9 + i) > 0, hat > 0 || (!!f.bow && f.bow.t < f.bow.chin) || (waves && Math.sin(host.t * 7 + i * 2) > 0)); this.bubble(c, host, g, hat, i, x, 8); c.restore(); return; }
+    const look = waves ? -1 : g.comes > 0 ? Math.sign(host.player.x - x) || 1 : f.side; c.save(); c.translate(x, y); const tilt = swims ? 0.12 * Math.sin(this.ran * 0.1 + i) : f.angle * 0.5; if (this.painted) { const bob = Math.abs(g.v) > 8 && !swims ? -2.5 * Math.abs(Math.sin(host.t * 9 + i)) : 0; drawGuest(c, i, 0, bob - 7 * hat, tilt, look < 0 ? -1 : 1, Math.abs(g.v) > 8 && Math.sin(host.t * 9 + i) > 0, hat > 0 || (!!f.bow && f.bow.t < f.bow.chin) || (waves && Math.sin(host.t * 7 + i * 2) > 0)); this.bubble(c, host, g, hat, i, x, 8, y); c.restore(); return; }
     c.rotate(tilt); c.strokeStyle = '#4b4b55'; c.lineWidth = 3; c.fillStyle = ['#a9a4b4', '#bdb7a4', '#9fb0b3'][i % 3]; c.beginPath(); c.ellipse(0, -25, 17, 25, 0, 0, 7); c.fill(); c.stroke();
     if (waves) { c.beginPath(); c.moveTo(-13, -30); const q = 0.5 * Math.sin(host.t * 9 + i * 2); c.lineTo(-24 - 6 * q, -52); c.stroke(); }
     c.save(); c.translate(0, -16 * hat); c.fillStyle = '#5b5866'; c.fillRect(-17, -50, 34, 5); c.fillRect(-10, -63, 20, 14); c.restore(); c.fillStyle = '#ffffff'; for (const d of [-5, 6]) { c.beginPath(); c.arc(d + 3 * look, -34, 4.5, 0, 7); c.fill(); } c.fillStyle = '#26262b'; for (const d of [-5, 6]) { c.beginPath(); c.arc(d + 4.5 * look, -34, 2, 0, 7); c.fill(); }
-    c.rotate(-tilt); this.bubble(c, host, g, hat, i, x, 0); c.restore();
+    c.rotate(-tilt); this.bubble(c, host, g, hat, i, x, 0, y); c.restore();
   }
   /** the few words of one of the three */
-  private bubble(c: C, host: PieceHost, g: Guest, hat: number, i: number, x: number, up: number): void {
-    const b = this.f.bow, calls = !!b && b.t < 1.5, text = this.f.mode === 'done' ? '' : calls && g.swims <= 0 ? (i ? '' : 'The king!') : g.said < 1.4 ? 'Oh.' : hat > 0 ? ['Hello.', 'Room?', 'Morning.'][i % 3] : ''; if (!text) return; const v = host.view, px = v.w / (c.canvas?.clientWidth || v.w), s = 17 * px, w = text.length * s * 0.27 + 12 * px, h = 34 * px, P = host.player, near = Math.max(v.x + w + 6 * px, Math.min(v.x + v.w - w - 6 * px, x)), low = -86 - up, /* (never over Pokey's face: beside him it goes up, DIRECT-65) */ over = Math.abs(near - P.x) < w + 34 && this.f.surface(x) + low > P.y - 92 && this.f.surface(x) + low - h < P.y - 20, X = near - x, y = over ? P.y - 96 - this.f.surface(x) : low;
+  private bubble(c: C, host: PieceHost, g: Guest, hat: number, i: number, x: number, up: number, at: number): void {
+    const b = this.f.bow, calls = !!b && b.t < 1.5, text = this.f.mode === 'done' ? '' : calls && g.swims <= 0 && (this.f.count.bows > 1 || b.again) ? (i ? '' : 'The king!') : g.said < 1.4 ? 'Oh.' : hat > 0 ? ['Hello.', 'Room?', 'Morning.'][i % 3] : ''; if (!text) return; const v = host.view, px = v.w / (c.canvas?.clientWidth || v.w), s = 17 * px, w = text.length * s * 0.27 + 12 * px, h = 34 * px, P = host.player, near = Math.max(v.x + w + 6 * px, Math.min(v.x + v.w - w - 6 * px, x)), low = -86 - up, /* (never over Pokey's face: beside him it goes up, DIRECT-65) */ over = Math.abs(near - P.x) < w + 34 && at + low > P.y - 96 && at + low - h < P.y - 14, X = near - x, y = over ? P.y - 98 - at : low;
     c.fillStyle = '#fffbe8'; c.strokeStyle = '#26262b'; c.lineWidth = 2 * px; c.beginPath(); c.roundRect(X - w, y - h, 2 * w, h, 10 * px); c.fill(); c.stroke(); c.fillStyle = '#26262b'; c.font = `700 ${s.toFixed(1)}px 'Outfit', sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, X, y - h / 2 + px); c.textBaseline = 'alphabetic';
   }
 }

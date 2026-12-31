@@ -182,7 +182,7 @@ E = 'src/assets/enemies/'
 CARDS = {
     'venom-fang': (1, [(lambda: sprite(E + 'venom-atlas.webp', 'venomAtlasData.ts', 'n_idle'), .58, .44, True), (lambda: hd('pokey', 'talk_a'), .4, .46, False)],
                    'a big green snake with a small gold crown resting in a loose coil by a mossy branch, looking pleased but pretending not to be, a young sloth with a satchel standing politely beside him asking first, a warm friendly visit in the rainforest'),
-    'crocus-rex': (2, [(lambda: sprite(E + 'croc-atlas.webp', 'crocAtlasData.ts', 'idle'), .5, .26, False, .9), (lambda: squirrel('kids'), .5, .16, False, .74)],
+    'crocus-rex': (2, [(lambda: sprite('reference/art/w2-ferry/from/croc-atlas.webp', '../../reference/art/w2-ferry/from/crocAtlasData.ts', 'idle'), .5, .26, False, .9), (lambda: squirrel('kids'), .5, .16, False, .74)],
                    'a big crocodile with a crooked little crown swimming gently across the calm river like a ferry, three small passengers riding on his back, the tree village on the far bank, sunny'),
     'shadow-prowler': (3, [(lambda: sprite(E + 'prowler-atlas.webp', 'prowlerAtlasData.ts', 'curl'), .57, .32, True), (lambda: hd('pokey', 'slump'), .42, .32, False)],
                        'a black panther lying quietly on a mossy rock ledge in a glowworm cave in the evening, a young sloth sitting beside him, neither of them talking, both looking out, peaceful'),
@@ -215,7 +215,7 @@ CARDS = {
 
 
 CARDS.update({
-    'crocus-rex': (2, [(lambda: sprite(E + 'croc-atlas.webp', 'crocAtlasData.ts', 'idle'), .5, .26, False, .9), (lambda: cel('mb.idle'), .4, .2, False, .79),
+    'crocus-rex': (2, [(lambda: sprite('reference/art/w2-ferry/from/croc-atlas.webp', '../../reference/art/w2-ferry/from/crocAtlasData.ts', 'idle'), .5, .26, False, .9), (lambda: cel('mb.idle'), .4, .2, False, .79),
                        (lambda: cel('po.carry_stand'), .5, .22, False, .79), (lambda: cel('tc.hat_stand'), .6, .22, False, .79)],
                    'a big crocodile with a crooked little crown swimming gently across the calm blue river like a ferry, three small villagers clearly riding on his back, a little sloth, a sloth mail carrier and an old marmoset, the tree village on the far bank, sunny'),
     'magma-drake': (9, [(lambda: sprite(E + 'drake-atlas.webp', 'drakeAtlasData.ts', 'idle'), .64, .42, True), (lambda: cel('db.side_by_side'), .36, .44, False), (lambda: cups(), .5, .2, False, .99)],

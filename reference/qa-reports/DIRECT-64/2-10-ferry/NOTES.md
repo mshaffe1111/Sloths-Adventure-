@@ -70,3 +70,13 @@ Round two alone, child, 16 seeds: middle 28 s, worst 44.
 - Dot's cards (16-dots-cards.jpg, 6:27 PM ET): none lies on his face, wherever it is turned (the first one did, sideways). By touch on the real page each stands 2.1 to 2.6 s; none is wiped. "Stand where nobody else stands!" was seen in an Easy play, its time not measured.
 - After the lead's play (6:47 PM ET; 17-splash-and-foot.jpg): the row of white dots at the wave was the splash's first moment, nine drawn dots side by side; it is the game's own painted splash now. His front foot under the chin has his scales, light from above and claws.
 - guardreal.mjs (ENG-W6LIGHTS, b1335be501) on ee1007ddaf, Normal, both ways up: ordinary 96 and 98 s, lost 158 and 164 s, all to the goal card, every line of Dot's seen (4 of 4, 9 of 9).
+
+## He bows, and DIRECT-65's cold read, 7:45 PM ET, Wed 12-30 (18-round-three.jpg, 19-he-bows.jpg)
+
+- HE BOWS: wave, bow, wave, bow; the way takes 30 s level (was 24). His chin is up 2.6 s before the first bow, 1.6 s (Easy 2.1) before the others. The first costs no heart, whoever slid is caught at his crown, and it is done over once; the second gets one wet. The passengers go to the front and none is lost by it.
+- Round three cannot stick: who moves gets on, slowly even tipped. Who stands still or only holds his thumb gets no dot on Normal; after 6 s the next wave or bow comes: from full hearts a life is gone after 62 to 78 s, wherever he stands. From the second "Oh." on Dot flies to the empty end every time ("To the other end!").
+- His mouth is shut until it means the bite. Dot hovers by his nose as she says "Lure him!". On Easy he bites for who stands still at his tail as well, after 20 s without a lamp.
+- "Higher!" only to him who has run and not far enough. "Oh." never over Pokey's face. No bright flower stands alone over his back in round two.
+- The words: "Get on his back! Mind his mouth!" in the fight, on the board and in the tips; the scene after: he wears his crown.
+- ART-W6's 298bd13793 is in. The old crocodile is out of the game (crocSprite.ts); his frames lie in reference/art/w2-ferry/from, where the makers read them.
+- Hands (rule and hands, no page), hearts lost, eight plays each, Normal: ordinary 0, child 0.1, slow child 0.1, careless 0.1. guardreal, "lost" (to and fro for 30 s in each round): 0 and 1 upright, 2 and 2 sideways.

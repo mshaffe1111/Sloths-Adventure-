@@ -1,7 +1,7 @@
 import json,sys; import numpy as np; from PIL import Image,ImageDraw
-import os; R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../'); L=open(R+'src/game/crocAnimData.ts').read().split('\n'); d=json.JSONDecoder()
+import os; R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../'); L=open(R+'reference/art/w2-ferry/from/crocAnimData.ts').read().split('\n'); d=json.JSONDecoder()
 get=lambda n:(lambda l:d.raw_decode(l[l.index('= {')+2:])[0])([l for l in L if l.startswith('export const '+n)][0])
-CL=get('CROC_CLIPS'); F=get('CROC_ANIM_FRAMES'); A=Image.open(R+'src/assets/enemies/croc-anim.webp').convert('RGBA')
+CL=get('CROC_CLIPS'); F=get('CROC_ANIM_FRAMES'); A=Image.open(R+'reference/art/w2-ferry/from/croc-anim.webp').convert('RGBA')
 def cut(n): f=F[n]; return A.crop((f['x'],f['y'],f['x']+f['w'],f['y']+f['h']))
 if __name__=='__main__':
     N=['idle_005','idle_019','crawl_006','crawl_010','crawl_013','slamUp','pant','stagger','roll','hurt']; N=[n if n in F else CL[n][len(CL[n])//2] for n in N]

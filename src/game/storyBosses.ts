@@ -62,7 +62,7 @@ export const BOSS_STORIES: Record<number, BossStory> = {
     defeat: [
       { speaker: 'Crocus Rex', text: 'Upside down! I, Crocus Rex, King of the Sunlit Riverbank, upside down in my own river! The village will never let me hear the end of it. They\'ll make a sign!' },
       { speaker: 'Pokey', text: 'They\'re pretty slow. You\'ve got a few years.', sting: 'laugh' },
-      { speaker: 'Crocus Rex', text: 'My crown! It is crooked. ...I like it crooked. Fine. You may have the river. The General need not know. And tell her it was never crooked. Tell her I said so.', boss: 'calm', cue: 'tender', intensity: 0.4 },
+      { speaker: 'Crocus Rex', text: 'My crown! It is crooked... I like it crooked. Fine. You may have the river. The General need not know. And tell her it was never crooked. Tell her I said so.', boss: 'calm', cue: 'tender', intensity: 0.4 },
       { speaker: 'Pokey', text: 'I\'ll tell her.' },
       { speaker: 'Crocus Rex', text: 'Now go. Before I\'m ordered to be unreasonable.', boss: 'calm' },
     ],
