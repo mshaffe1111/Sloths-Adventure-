@@ -25,6 +25,15 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**1:32 PM, Thu 12-31, lane look.** Matt has not answered since 10:57 AM: two questions stand, "push" for 0.10.32 (asked 12:45, 12:55, 1:02) and
+the otter (his yes by about 3:00 PM, or 6-10 goes into the release after this evening's).
+- **0.10.33, the join (ENG-W6MUD):** 3520372cad on 69fbfced41 with W8-PITCH-2 7238e5caa4, ENG-W6HERD 742209a5d0, ENG-W5H 57ba0d774b,
+  ENG-W5D dca4c34c26, ENG-STEPFOOT ee140c329b, ENG-W6LIGHTS 0d101340a2 (Dot's card stands still: sheets looked at), ENG-W6LEAF 80742e1a83.
+  To come: ENG-W5D's one commit (a calm push between two slow steps, 1 of 24 lost; 2:15), ENG-STEPFOOT part B (3:00), ENG-W6A last, lists,
+  frozen about 4:30, then the full run. I play three bosses on the join now.
+- **6-10:** 3696f9ca7f, filmed clean by ENG-W5H, draw check pass, full suite running at ENG-W6BASKET.
+- ENG-W5H writes the check for jumps (on 98ec656143). ENG-W6LEAF: old builders of Worlds 1 to 4 out (200 KB), after the tree is frozen.
+
 **12:53 PM, Thu 12-31. 0.10.32 IS GREEN: 38 of 38 on 69fbfced41 (run 53002542903, CHECKED).** The seven pictures are with Matt since
 12:45 and he is asked for his "push". On it: open the PR from release-0.10.20 to main, not a draft; title and body whole in
 scratchpad/pr32-title.txt and pr32-body.md (REL-52's text, fingerprint d9276da064eb right). What's New says December 31: another day
