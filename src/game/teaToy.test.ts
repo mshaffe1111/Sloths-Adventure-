@@ -228,3 +228,6 @@ test('who is sitting down is helped no more: "That one is only wood." came up as
 test('the round given to who sits in her chair: her pour over him goes on and pauses as ever, it does not stand still in the air (ENG-W5H, 12-30)', () => {
   const q = free('easy', 1), z = q.r(); q.sim.stand(CX, TEA.tops[1]); for (let i = 0; i < 30 * 30 && !(z.holds && z.chair!.t > CHAIR.pours + 0.7); i++) q.f(); assert.ok(z.holds); q.q.g.have = q.q.g.need; const was = z.chair!.t; let n = 0; while (q.q.g.round === z && n < 90) { q.f(); n++; } assert.ok(n > 20, `${n}`); assert.ok(z.chair && Math.abs(z.chair.t - was - n / 30) < 0.12, `${z.chair?.t} ${was} ${n}`);
 });
+test('round three, to and fro past the bench and never still: Dot has a word for him every 20 s at the latest, on both settings (guardianFair.test.ts found 80 s of nothing, 12-30)', () => {
+  for (const s of BOTH) for (const half of [20, 34, 50]) { const q = last(s); let quiet = 0, worst = 0, up: unknown = null; for (let i = 0; i < 30 * 110 && q.z().k === 'stands' && q.q.g.part !== 'end'; i++) { q.f(Math.floor(i / half) % 2 ? { left: true } : { right: true }); const w = q.q.g.word; quiet = w && w !== up ? 0 : quiet + 1 / 30; up = w; worst = Math.max(worst, quiet); } assert.ok(worst <= 20.5, `${s}, turning every ${(half / 30).toFixed(1)} s: ${worst.toFixed(1)} s without a word`); }
+});
