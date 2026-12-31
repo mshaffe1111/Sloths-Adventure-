@@ -23,8 +23,9 @@ export const DOES_SAYS = 'It does what I did.';
 export const KNOT_SAYS = 'The knot first.';
 /** a shut gate he stands at calls its dark lamps every so often (s) */
 const ASKS = 5;
-/** thrown by a seesaw, the view goes up with him by so much a step at the most (px) */
-const THROWN_STEP = 20;
+/** thrown by a seesaw, sideways: the view gains so much a step on the step before as he flies, and so much once he stands, and is never faster (px); how far over where he turns it looks, clear of the cards along the top (px); so far
+ *  under that he has missed the ledge, and so far under him the view then looks (px); so many steps after he stands it is the usual one again */
+const THROWN = { gains: 8, eases: 3, most: 44, over: 255, missed: 160, under: 125, home: 30 } as const;
 const C = { stone: '#8b8b98', dark: '#2a2a31', edge: '#c3c3cf', thread: '#e9e4d6', iron: '#17171c', cold: '#4b4b56', warm: '#ffcf7a', hot: '#fff6dc' };
 /**
  * HE HOLDS ON, in his own sheet's pose (climb_6: one foot braced, both paws before him, the one over the other). Where the middle between his paws is in it, from his feet, facing right, and how
@@ -68,6 +69,9 @@ export class BehindHimPiece implements StagePiece {
   private thrown = 0;
   /** he flies up from a seesaw: how high his feet come (NaN: he does not) */
   private peak = NaN;
+  /** ... since how many steps he stands again; and where the view's top was a step ago */
+  private stood = 0;
+  private viewY = NaN;
   /** what sits before him has stirred (s left) */
   private stirT = 0;
   /** he has thought of it: it does what he did */
@@ -263,14 +267,25 @@ export class BehindHimPiece implements StagePiece {
     if (way) host.frame({ x0: p.x - 60, x1: p.x + 60, y0: way.floor - 260, y1: way.floor + 20, foot: 0.8, rate: 1.2 });
     return !!way;
   }
+  /** sideways a seesaw throws him higher than the view follows a hop. It goes ahead of him to where he turns (he is whole in the picture all the way, and sees the ledge he steers for), after him if he misses it, and
+   *  home once he stands. It never starts at once: so much faster a step than the step before, and no more (THROWN; the lead, 12-30: it was 0 to 20 in one step) */
+  private follows(host: PieceHost): boolean {
+    const p = host.player, v = host.view, was = this.viewY, T = THROWN; this.viewY = v.y;
+    if (!Number.isFinite(this.peak)) return false;
+    const stands = (p.grounded && this.thrown < 0.4) || p.climbing;
+    this.stood = stands ? this.stood + 1 : 0;
+    if (v.w <= v.h || this.stood > T.home) { this.peak = NaN; return false; }
+    const step = Math.min(T.most, (Number.isFinite(was) ? Math.abs(v.y - was) : 0) + (stands ? T.eases : T.gains)), x = { x0: p.x - 60, x1: p.x + 60, step };
+    if (stands) host.frame({ ...x, y0: p.y - 95, y1: p.y + 20 });
+    else if (p.vy > 0 && p.y > this.peak + T.missed) host.frame({ ...x, y0: p.y - 95, y1: p.y + T.under, low: true });
+    else host.frame({ ...x, y0: this.peak - T.over, y1: this.peak + 60, band: 1 });
+    return true;
+  }
   /** sideways a lamp may hang over the picture while he waits at its gate, and what is to light it may be under it still (thrown up by a seesaw, he is there first: the lead, 12-28): then the view holds them all */
   private look(host: PieceHost) {
     const p = host.player, v = host.view;
     if (this.outlook(host)) return;
-    if ((p.grounded && this.thrown < 0.4) || p.climbing || (p.vy > 0 && p.y > this.peak + 200)) this.peak = NaN;
-    if (v.w <= v.h) return;
-    // (sideways a seesaw throws him higher than the view follows a hop: it goes ahead of him to where he turns, so his head is never over its top, and he sees the ledge he steers for)
-    if (Number.isFinite(this.peak)) { host.frame({ x0: p.x - 60, x1: p.x + 60, y0: this.peak - 95, y1: this.peak + 60, step: THROWN_STEP }); return; }
+    if (this.follows(host)) return;
     if (!p.grounded) return;
     this.row.gates.forEach((g, k) => {
       if (g.out || this.up[k] > 0.9 || Math.abs(p.x - g.x) > 110 || Math.abs(p.y - g.floor) > 12) return;
