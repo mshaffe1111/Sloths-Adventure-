@@ -24,6 +24,8 @@ const DEVICE: Record<string, string> = {
   sloth_dot_tapped: "Dot's cards: he has cleared one with a tap on this device, so her first card stops teaching it (dotGuideHelp.ts, R-165.175)",
   sloth_dot_silk: "Dot's flight: the silk found on this device, kept for good (dotFlightRun.ts)",
   sloth_update_applied_at: 'the update check',
+  sloth_card_from: 'the update check: the version this tab renewed itself from under a title card, so that it does so once; gone with the tab (sessionStorage, notThere.ts)',
+  sloth_card_back: 'the update check: the level that renewed tab goes back to, read once and taken away; gone with the tab (sessionStorage, notThere.ts)',
   // testers and debug switches
   sloth_perf: 'debug', sloth_polish: 'debug', sloth_rim: 'debug', sloth_test_unlock: 'testers', sloth_ctest_name: 'testers',
   sloth_qa_tester_id: 'testers', sloth_qa_ctest_stage: "the testers' last stage pick (R-165.343)", sloth_qa_ctest_played: "the testers' finished stages, ticked on the picker",
