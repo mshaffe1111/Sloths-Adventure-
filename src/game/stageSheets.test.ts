@@ -61,7 +61,8 @@ test('a boss lair and a generated stage get only what they draw', () => {
   const lairs = levels.filter((l) => l.objectiveType === 'boss_lair' && !DIRECT_LEVELS[l.id] && !HAND_STAGES[l.id] && !isGen2Stage(l));
   assert.ok(lairs.length, 'no old lair is left: this half of the test holds nothing');
   for (const l of lairs) assert.deepEqual(stageSheets(l, on).filter((k) => !k.startsWith('foe:')), ['perch', ...everyStage(l.worldIndex)], l.id);
-  assert.deepEqual(stageSheets(lvl('1-10'), on), ['foe:goldsnake', 'perch', ...everyStage(1)]);
+  // (ENG-W6LIGHTS 12-30: 1-10 stood here as an old lair, with the golden snakes its boss called. It is a level laid by hand now and its guardian calls nobody: World 1's kit, and no creature at all)
+  assert.deepEqual(stageSheets(lvl('1-10'), on), ['kit:1', 'perch', ...everyStage(1)]);
   // a generated stage: the kit when painting is on, and every creature its world's generator can place (rolled with the stage)
   // (found by property, not by id: the first stage of a later world the old generator still rolls whole, with its world's own water; none left
   //  THROWS. It was World 5's until 5-6 and 5-8 became direct levels, 12-22: Worlds 8 to 10 now, their painted animals and bad water with it)
