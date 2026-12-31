@@ -6,7 +6,6 @@ import { buzz } from './haptics.ts';
 import { nativeApp } from './appShell.ts';
 import { clearFlag, flagFor, saveFlag, type HeldRun } from './flagResume.ts';
 import { SlowWatch } from './slowTip.ts';
-import { drawW8Decor, type W8DecorSet } from './w8DecorArt.ts';
 import { drawSentrySprite } from './sentrySprite.ts';
 import { lastSheet } from './atlasLoader.ts';
 import { skinOn, wearSkin } from './sheetSkin.ts';
@@ -111,7 +110,7 @@ import { polishEnabled, polishTier, setPolishTier, pskip, rigFor, drawGroundShad
 import { setSceneSeed, rollSceneSeed, getSceneSeed } from './sceneSeed.ts';
 import { drawEagleSprite } from './eagleSprite.ts';
 import { sovereignSprite } from './sovereignSprite.ts';
-import { drawBatSweep, drawDozeZ, drawRoost, drawW8Hide } from './batArt.ts';
+import { drawDozeZ } from './batArt.ts';
 /**
  * World 8's dark (the Twilight Treetops at night): a violet ink a little lighter than the default, so the painted soil and bark under the
  * boughs still shows faintly (polish bar item 4: dark, never a flat void); the lantern and the fireflies are still the only real light
@@ -11030,9 +11029,6 @@ export class GameEngine {
       drawLogComing(ctx, ex, d.baseY + LOG_DROP - 10, 1 - (d.width - travelled) / lead, this.gameTime);
     }
     this.drawRivers(ctx, world, true);
-    // World 8's set dressing, behind the boughs (w8DecorArt.ts: the generator's scenery and decor, the buttress corners at the banks' ends)
-    const w8set = (this.proto?.gen2 as { w8?: W8DecorSet } | undefined)?.w8;
-    if (w8set) drawW8Decor(ctx, w8set, this.platforms, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
     setDepthView(this.camera.viewportHeight);
     if (this.w5) this.protoScene.barkAt = (x) => this.w5?.barkAt(x) ?? null; // (ENG-W5E: its climbs' trunks in the evening's light)
     setGroundSeen(this.groundInSight());
@@ -11400,8 +11396,6 @@ export class GameEngine {
     if (this.rings.length) this.drawRings(ctx);
     // (and over him, with the bushes: layer 'front')
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'front', this.pieceHost);
-    // (World 8's bat roosts hang in front of the roost tree's hollows: after the hides)
-    if (this.proto?.watch && this.currentStage.config.worldIndex === 8) this.drawRoosts(ctx);
     if (this.proto?.decor) drawW2Decor(ctx, this.proto.decor, this.camera.x, this.camera.x + this.camera.viewportWidth, this.gameTime, true);
     if (this.proto?.w3decor) drawW3Decor(ctx, this.proto.w3decor, this.camera.x, this.camera.x + this.camera.viewportWidth, this.gameTime, true, (id) => this.glowLit(id), (id) => !!this.platforms.find((pl) => pl.id === id)?.broken);
     if (this.watchShadowAt) this.drawWatchShadow(ctx, this.watchShadowAt.x, this.watchShadowAt.a);
@@ -12976,20 +12970,8 @@ export class GameEngine {
     ctx.translate(e.x, e.y);
     ctx.scale(scale, scale);
     ctx.translate(-e.x, -e.y);
-    const bat = this.currentStage.config.worldIndex === 8 && drawBatSweep(ctx, e.x, e.y, e.facing, this.gameTime);
-    if (!bat && !(this.currentStage.config.worldIndex === 4 && this.drawSovereignWatch(ctx, e)) && !drawEagleSprite(ctx, e, this.gameTime)) drawHarpyEagle(ctx, e, this.gameTime);
+    if (!(this.currentStage.config.worldIndex === 4 && this.drawSovereignWatch(ctx, e)) && !drawEagleSprite(ctx, e, this.gameTime)) drawHarpyEagle(ctx, e, this.gameTime);
     ctx.restore();
-  }
-
-  /**
-   * World 8's bat roosts (batArt.ts): the bats hanging over the start of each watched stretch on screen, still while the roost is calm,
-   * fluttering as it wakes (the watcher's warning) and while it sweeps
-   */
-  private drawRoosts(ctx: CanvasRenderingContext2D) {
-    const roosts = (this.proto?.gen2 as { w8?: { roosts?: Array<{ x: number; y: number }> } } | undefined)?.w8?.roosts ?? [];
-    const w = this.watch;
-    const waking = w.phase === 'warn' ? Math.min(1, w.t / WATCH.warn) : w.phase === 'calm' ? 0 : 1;
-    for (const r of roosts) if (this.onScreen(r.x + 120, r.y - 185, 400)) drawRoost(ctx, r.x, r.y, waking, this.gameTime);
   }
 
   /**
@@ -13774,7 +13756,6 @@ export class GameEngine {
   private drawBushes(ctx: CanvasRenderingContext2D) {
     const p = this.player;
     const bushes = this.proto?.bushes ?? [];
-    const w8Hides = (this.proto?.gen2 as { w8?: { hides?: Array<{ x: number; y: number; look: string }> } } | undefined)?.w8?.hides;
     for (let i = 0; i < bushes.length; i++) {
       const b = bushes[i];
       if (!this.onScreen(b.x + b.w / 2, b.y, 400)) continue;
@@ -13798,9 +13779,6 @@ export class GameEngine {
       }
       // (World 4 has its own painted cover: w4Art.ts)
       if (this.w4 && !b.hanging && b.kind !== 'moss' && b.kind !== 'mossPatch' && b.kind !== 'mossHang' && drawW4Bush(ctx, { ...b, kind: b.kind }, inside, this.bushRustle.get(i) ?? 0, this.gameTime)) continue;
-      // (World 8's roost hides: the tree hollow and the leaf curtain, batArt.ts)
-      const w8look = w8Hides?.find((h) => h.x === b.x && h.y === b.y)?.look;
-      if (w8look && drawW8Hide(ctx, b, w8look, inside)) continue;
       const moss = inside && this.cast ? this.cast.calmNow(this.easy) : 0;
       // (World 1's moss cover, 1-7: the carpet, the mound, hanging moss; w17Art.ts)
       if (b.kind === 'moss' || b.kind === 'mossPatch' || b.kind === 'mossHang') {

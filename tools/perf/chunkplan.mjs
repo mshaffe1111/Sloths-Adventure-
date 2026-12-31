@@ -23,7 +23,6 @@ const posix = (f) => f.split(path.sep).join('/');
 export const LAYERS = [
   // --- plain data: these import nothing, so they sit at the bottom ---
   ['art-urls', /^src\/assets\//],
-  ['rolls', /^src\/game\/gen2\/seeds\.ts$/],
   ['lines', /^src\/game\/(dotLinesData|journalCardsData|endCardsData|creatureLore)\.ts$/],
   ['sheets', /^src\/game\/[A-Za-z0-9_]*(AtlasData|AnimData|ClipsData|Data|Data_[a-z]+)\.ts$/],
   // --- sound ---

@@ -59,7 +59,7 @@ test("the game's own plan: no layer imports the main script or a later layer; th
   assert.deepEqual(breaches(plan, staticImports, order), []);
   for (const f of TOP as string[]) assert.equal(plan.has(f), false, `${f} must stay in the main script`);
   // the split is real: the big pieces are out of the main script, each in its named file
-  assert.equal(plan.get('src/game/gen2/seeds.ts'), 'rolls');
+  assert.equal(plan.has('src/game/gen2/seeds.ts'), false, 'the old kits of Worlds 6 to 8 and their rolls are in no game file (gen2/oldKits.ts)');
   assert.equal(plan.get('src/game/dotLinesData.ts'), 'lines');
   assert.equal(plan.get('src/game/protoStage.ts'), 'oldgen');
   assert.equal(plan.get('src/game/stageGenerator.ts'), 'oldgen');
@@ -70,7 +70,7 @@ test("the game's own plan: no layer imports the main script or a later layer; th
   assert.equal(plan.get('src/game/puzzlePlay.ts'), 'puzzle');
   assert.ok(plan.size > 400, `the plan places ${plan.size} modules`);
   // what vite asks: an absolute id, with or without a ?query; React is 'vendor'; a picture is 'art-urls'; the engine is the main script
-  assert.equal(chunkOf(path.join(ROOT, 'src/game/gen2/seeds.ts') + '?x=1'), 'rolls');
+  assert.equal(chunkOf(path.join(ROOT, 'src/game/dotLinesData.ts') + '?x=1'), 'lines');
   assert.equal(chunkOf(path.join(ROOT, 'node_modules/react-dom/index.js')), 'vendor');
   // a picture goes to the bottom file when a start module imports it, and stays with its late file when only a late module does
   const by = (importer: string) => () => ({ importers: [path.join(ROOT, importer)] });

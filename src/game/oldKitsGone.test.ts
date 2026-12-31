@@ -7,6 +7,7 @@ import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RealPlay } from './realPlay.ts';
 import { generateAllLevels } from './worldsData.ts';
@@ -57,3 +58,12 @@ test('the journal\'s page of the swing, opened after a level of World 7: a paint
     if (w === 7) assert.ok(files.some((u) => /kits\/w7\.webp|props-atlas/.test(u)), `World ${w}: ${files.join()}`); }
   globalThis.Image = was;
 });
+test('no game file reaches the old kits of Worlds 6 to 8 or their rolls: only gen2/oldKits.ts opens them, and only tests, tools and toys open that', () => {
+  const root = fileURLToPath(new URL('..', import.meta.url)), seen = new Set<string>(), hit: string[] = [];
+  const resolve = (from: string, to: string) => { const at = path.resolve(path.dirname(from), to); return [at, `${at}.ts`, `${at}.tsx`].find((q) => fs.existsSync(q) && fs.statSync(q).isFile()); };
+  const walk = (f: string) => { if (seen.has(f) || !/\.tsx?$/.test(f)) return; seen.add(f); const t = fs.readFileSync(f, 'utf8');
+    for (const m of t.matchAll(/^(?:import|export)\s(?!type\b)[^;]*?from\s+'(\.[^']+)'|^import\s+'(\.[^']+)'|\bimport\(\s*'(\.[^']+)'/gm)) { const to = resolve(f, m[1] ?? m[2] ?? m[3]); if (!to) continue;
+      if (/gen2\/(oldKits|seeds)\.ts$|gen2\/worlds\/w[678][A-Za-z]*\.ts$|rolledSample\.ts$/.test(to)) hit.push(`${path.relative(root, f)} -> ${path.relative(root, to)}`); else walk(to); } };
+  walk(path.join(root, 'main.tsx')); assert.ok(seen.size > 400, `${seen.size} files walked`); assert.deepEqual(hit, []);
+});
+

@@ -49,8 +49,6 @@ import { isLean } from './lean.ts'; // (ENG-LIGHT)
 import { standOff } from './restView.ts'; // (ENG-LIGHT)
 import { unwalled } from './courtWall.ts';
 import { css, hourAtPlace, hourId, hourNear, layHour, skyHour, skyHourKey, type SkyHour } from './skyHours.ts'; // (ENG-W6A)
-import { drawW8Fungus } from './w8FungusArt.ts';
-import { drawRoostBough } from './batArt.ts';
 import { ceilingsFor, ceilingsOver, ceilingsOverSpan, clipAbove, clipAboveLines, drawUnderside, underCeiling, underReach, viewFloor, type Ceiling, type StackZone, type UpperWater } from './groundStack.ts';
 import { riverPaintFoot } from './riverArt.ts';
 
@@ -3537,7 +3535,6 @@ export function drawProtoScene(
   const tops = vines.filter((v) => v.vineType === 'tree_climb' && !v.rope && !v.pair && !v.field);
   for (const p of platforms) {
     if (!vis(p) || !perchable(p) || p.planks || p.hung === 'board') continue; // (a plank walk and a hung board are their piece's to draw: pieces/plankPiece.ts)
-    // (World 8's fungus steps and knot perches: the painted brackets, w8FungusArt.ts)
     // (World 3's glowing grotto caps on the shelf hops, their stalks grown down to whatever is under them: w3CapsArt.ts)
     if (p.style === 'fungus_shelf' && kitWorld === 3) {
       const sx = capBox(p).stalkX;
@@ -3545,8 +3542,6 @@ export function drawProtoScene(
       for (const q of platforms) if (q !== p && !q.broken && q.y > p.y + 20 && q.x <= sx && q.x + q.width >= sx && (floor === undefined || q.y < floor)) floor = q.y;
       if (drawW3Cap(ctx, p, floor)) continue;
     }
-    if (p.style === 'fungus_shelf' && drawW8Fungus(ctx, p)) continue;
-    if (p.style === 'roost_branch' && drawRoostBough(ctx, p)) continue;
     // (a creaky limb at a trunk's top keeps its own notched look: drawn as a perch it read as a sound branch, gen2/creak.ts; perchOver)
     const trunk = tops.find((v) => perchOver(v, p));
     // (World 5's climb is its own great trunk with a liana all the way up: the borrowed perch laid its pole's body over the top half, a pale patch with
