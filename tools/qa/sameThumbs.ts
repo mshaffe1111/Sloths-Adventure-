@@ -21,7 +21,7 @@ const LV = Array.from({ length: 10 }, (_, w) => Array.from({ length: 10 }, (_, n
 for (const level of LV) for (const w of [390, 844]) for (let sd = 1; sd <= SEEDS; sd++) { const key = `${level} ${w === 390 ? 'upright' : 'sideways'} ${sd}`;
   // (the bosses roll dice of their own: the same ones for every run)
   { let q = 12345 + sd; Math.random = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }; }
-  try { const rig = new TouchRig(level, 1, w), p = rig.p, e = rig.r.e as unknown as { gameTime: number }; seed(LV.length + sd * 9176 + w + [...level].reduce((a, c) => a * 31 + c.charCodeAt(0), 7)); rig.run(1200); const marks: Array<[number, string, number, number]> = []; let ducks = 0, was = false; const t0 = rig.now;
+  try { const rig = new TouchRig(level, 1, w), p = rig.p, e = rig.r.e as unknown as { gameTime: number }; seed(25 + sd * 9176 + w + [...level].reduce((a, c) => a * 31 + c.charCodeAt(0), 7)); rig.run(1200); const marks: Array<[number, string, number, number]> = []; let ducks = 0, was = false; const t0 = rig.now;
     // (he is kept alive: a run that ends at the third snake says nothing about the other half)
     while (rig.now - t0 < SECS * 1000) { const [name, s] = PULLS && rnd(0, 1) < 0.2 ? P[0] : S[Math.floor(rnd(0, S.length - 0.001))]; let evs = s(w).sort((a, b) => a.t - b.t); if (rnd(0, 1) < 0.5) evs = held(evs); const wait = rnd(60, 500); p.hp = Math.max(p.hp, 5); rig.push(evs); rig.run(evs[evs.length - 1].t + wait, () => { if (p.ducking && !was) ducks++; was = !!p.ducking; }); marks.push([Math.round(rig.now - t0), name, Math.round(p.x), Math.round(p.y)]); }
     out[key] = { x: Math.round(p.x), y: Math.round(p.y), t: +e.gameTime.toFixed(2), ducks, marks }; } catch (q) { out[key] = { error: String(q).slice(0, 160) }; } }

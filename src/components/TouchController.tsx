@@ -143,15 +143,6 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
     };
   }, [G]);
 
-  // EVERY PIXEL OF A FINGER, FROM ITS FIRST ONE (ENG-W5D, 12-30; Matt on 9-3: "it's not reactive enough"): Chrome keeps the first 15 px of a finger to itself, in case it is a tap, unless the page takes the landing for
-  // its own. Of 3,802 recorded first steps half had waited 159 ms and more for the first word of a move at all, and 23 ms for these rules. React's own listener is passive and cannot say so: this one can
-  const pad = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = pad.current, takes = (e: TouchEvent) => { if (e.cancelable) e.preventDefault(); };
-    el?.addEventListener('touchstart', takes, { passive: false });
-    return () => el?.removeEventListener('touchstart', takes);
-  }, []);
-
   // the moment the touch really happened (the browser's own stamp), not the moment this code got to run: a janky frame used to make a
   // quick flick look slow. Falls back to the clock if the stamp is missing or from a different clock (some old browsers use the date).
   const stamp = (e: React.TouchEvent): number => touchTime(e.timeStamp, performance.now());
@@ -254,7 +245,6 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
 
   return (
     <div
-      ref={pad}
       onTouchStart={onStart}
       onTouchMove={onMove}
       onTouchEnd={onEnd}
