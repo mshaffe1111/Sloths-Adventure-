@@ -57,8 +57,9 @@ test('the recorded list says of every level what its first view draws: a place h
   const Q = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }, kb = (i: number) => fs.statSync(new URL(`../assets/${Q.files[i]}`, import.meta.url)).size / 1024;
   for (const [id, g] of Object.entries(Q.levels)) {
     assert.equal(g.length, 5, `${id}: npx tsx tools/perf/wholeLevel.ts ${id} --write`); const on = new Set(g.slice(0, 3).flat()); assert.ok(g[3].length > 1 && g[4].length, id); assert.deepEqual([...g[3], ...g[4]].filter((i) => !on.has(i)), [], id); assert.equal(new Set([...g[3], ...g[4]]).size, g[3].length + g[4].length, id);
-    // (1.6 Mbit/s, the lead's poor line, brings 200 KB a second, and the card's first wait is 22 s: nextFiles.ts openFirst)
-    assert.ok(g[3].reduce((a, i) => a + kb(i), 0) < 4400, `${id}: its first view alone is ${g[3].reduce((a, i) => a + kb(i), 0).toFixed(0)} KB`);
+    // (1.6 Mbit/s, the lead's poor line, brings 200 KB a second, and the card's first wait is 22 s, and up to 8 s more for this alone: nextFiles.ts openFirst. What the title was still fetching takes about 1 MB of that. The heaviest, 5-7
+    //  with its soldier and its net, 4.7 MB, was in 30 s after the tap: filmed, 12-31)
+    assert.ok(g[3].reduce((a, i) => a + kb(i), 0) < 5000, `${id}: its first view alone is ${g[3].reduce((a, i) => a + kb(i), 0).toFixed(0)} KB`);
   }
 });
 test('the three clips after the opening: the mega blow, the lean, the rub of his head; the music after them', () => {
