@@ -1,8 +1,10 @@
-# Turnover: W8-PITCH-2 (S-1, Thornbark's Hollow; the clip check), 12-31, 12:10 PM ET
+# Turnover: W8-PITCH-2 (S-1, Thornbark's Hollow; the clip check), 12-31, 12:55 PM ET
 
 - **0.10.32:** head 69fbfced414adccf4d256406b2069d8d7bcefa19 on release-0.10.20 (REL-52; nobody pushes there). All of mine that has the lead's yes is in it.
 - **The lock of 0.10.32, with S-1:** `tools/engine/lockall-main-0.10.32.json` (1a70613df9 on t-w8-pitch-2), recorded on that head: 3296 builds of 103 levels. Against 0.10.30: 13 levels changed, S-1 new.
 - **Clip check:** whole on 13bddd02fc, PASS; short looks on ff10a71fee and on the head (settings, About with What's New, talks), PASS. It needs a BUILD for its first address: on a dev server the About page has a builder's Play button, the check presses it, and the pop-ups after it are reported as not opened (12-31, my mistake).
 - **S-1 played whole on ff10a71fee:** child Easy upright 2:13, 5 of 5; ordinary Normal sideways 1:49, 5 of 5; child Normal upright 2:18, 4 of 5.
-- **After the release:** bbe9e148b7 (the look at the story's tops asks the finale's castle too; tools only) · 10-10's light at round 3 (17 to 24 gradients in one frame, `lairKit.ts` unitLine) made while the level loads · a scene watched from the satchel still has "Back" at its top right beside the "Back" that turns the page · `reference/S1-CHECKS.md`: the tests marked "first", and a list of files for S-1 · 7-10, 8-10 and 10-10 are in no draw check of CI (`tools/perf/moments.js` counts them by hand) · the three locks of 0.9.4 to 0.9.6 (5.3 MB) can go, if the lead agrees.
+- **For the release after:** e450cdf1fd on 4b188f305d, taken by the lead (satchel scene's "Close", 10-10's light made at the start, story tops, the lock of 0.10.32, 9-10's cold coal). The full set and the clip check have not run on it.
+- **10-10's slow frames:** none; my measure was wrong, nothing changed (`reference/qa-reports/after-0.10.32/10-10-slow-frames.md`). Time whole frames, not the game's own code.
+- **Still open:** `reference/S1-CHECKS.md`: the tests marked "first", and a list of files for S-1 · 7-10, 8-10 and 10-10 are in no draw check of CI; ENG-W6LEAF's ed48101f73 (t-eng-w6leaf) can play 10-10 whole (reported, not checked by me).
 - **To look at S-1:** `npx vite`, then `window.__play('S-1')` in the page; its talks: `window.__story('S-1', 'boss_intro')` and `'boss_defeat'`; the finale: `window.__story('10-10', 'ending_story')`, `?storyAt=N` starts at its Nth picture.
