@@ -69,8 +69,8 @@ function face(c: C, f: Face, lx: number, ly: number, t: number) {
 }
 /** from her shoulder to her hand: a leg of hers, drawn as long as it must be, with its own soft bend (its foot lies there from where it joins her, px) */
 const REACH = { x: -84, y: 87 } as const, SPAN = Math.hypot(REACH.x, REACH.y), LIES = Math.atan2(REACH.y, REACH.x);
-/** THE HOSTESS, the middle of her face at (x, y), on her thread from `top`. `looks`: what her eyes are on; `arms`: where her hands are; `glow`: how much the General's iron glows on her, 0 to 1; it never comes off (World 10 shows how: the lead, 12-30) */
-export function drawQueen(c: C, x: number, y: number, looks: { x: number; y: number }, t: number, top: number, arms: ReadonlyArray<readonly [number, number]>, f: Face, glow: number) {
+/** THE HOSTESS, the middle of her face at (x, y), on her thread from `top`. `looks`: what her eyes are on; `arms`: where her hands are, and how much of each arm one sees; `glow`: how much the General's iron glows on her, 0 to 1; it never comes off (World 10 shows how: the lead, 12-30) */
+export function drawQueen(c: C, x: number, y: number, looks: { x: number; y: number }, t: number, top: number, arms: ReadonlyArray<readonly [number, number, number?]>, f: Face, glow: number) {
   const soft = f === 'glad' || f === 'true', droop = f === 'polite' ? 0.16 : f === 'brave' ? 0.07 : soft ? -0.1 : 0, still = f === 'brave' || f === 'oh' || f === 'polite'; x += soft ? 3.5 * Math.sin(t * 3) : 0; const breath = 1 + 0.008 * Math.sin(t * 2.1);
   thread(c, x, top, y - 82); const w = (k: number) => (still ? 0.012 : 0.045) * Math.sin(t * 1.5 + k);
   // (three pairs of legs, the far one in the shade; in front of them her back; and her arms behind her head)
@@ -78,7 +78,7 @@ export function drawQueen(c: C, x: number, y: number, looks: { x: number; y: num
   for (const m of [-1, 1]) { leg('legA', m, 40, -44, 0.3 - droop + w(m)); } c.save(); c.translate(x, y); shade(c, 0, -30, 108, 0.34); c.restore();
   for (const m of [-1, 1]) { leg('legA', m, 46, -24, -0.24 - droop + w(2 + m)); leg('legB', m, 38, -6, -0.35 - droop * 0.6 + w(4 + m)); }
   c.save(); c.translate(x, y - 46); part(c, 'dome', 1, breath); c.restore();
-  for (const [ax, ay] of arms) { const m = ax < x ? -1 : 1, sx = x + m * 42, sy = y - 20, dx = -Math.abs(ax + m * 4 - sx), dy = ay - 2 - sy, l = Math.hypot(dx, dy); c.save(); c.translate(sx, sy); if (m > 0) c.scale(-1, 1); c.rotate(Math.atan2(dy, dx)); c.scale(l / SPAN, 0.95); c.rotate(-LIES); part(c, 'legA'); c.restore(); }
+  for (const [ax, ay, seen = 1] of arms) { const m = ax < x ? -1 : 1, sx = x + m * 42, sy = y - 20, dx = -Math.abs(ax + m * 4 - sx), dy = ay - 2 - sy, l = Math.hypot(dx, dy); c.save(); c.globalAlpha *= seen; c.translate(sx, sy); if (m > 0) c.scale(-1, 1); c.rotate(Math.atan2(dy, dx)); c.scale(l / SPAN, 0.95); c.rotate(-LIES); part(c, 'legA'); c.restore(); }
   // (her throat under her chin, and round it the General's iron: one band for all who wear it, painted in reference/art/w5-queen/coat.py; the red stone in front lives, as the cat's: lightCatArt.ts)
   c.save(); c.translate(x, y); part(c, 'collar'); c.translate(0, 49.5); ruby(c, 24, 0.75 * glow); c.fillStyle = `rgb(${Math.round(70 + 185 * glow)},${Math.round(62 + 42 * glow)},${Math.round(78 + 4 * glow)})`; c.strokeStyle = INK; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, -6.5); c.lineTo(4.6, 0); c.lineTo(0, 6.5); c.lineTo(-4.6, 0); c.closePath(); c.fill(); c.stroke(); c.restore();
   c.save(); c.translate(x, y); part(c, 'head'); c.scale(K, K); face(c, f, Math.max(-1, Math.min(1, (looks.x - x) / 150)), Math.max(-1, Math.min(1, (looks.y - y) / 110)), t); c.restore();
