@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FADE_K, GUIDE, GuideQueue, TIPS_GAP_MS, classifyLine, readMs, stepsAside, wordCount, type GuideLine, type MoveId } from './dotGuide.ts';
+import { FADE_K, GUIDE, GuideQueue, TIPS_GAP_MS, classifyLine, readMs, wordCount, type GuideLine, type MoveId } from './dotGuide.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { W5_TEACH } from './w5Kit.ts';
 import { StruggleWatch, STRUGGLE, STRUGGLE_LINES, MoveWatch, inDanger } from './dotGuideWatch.ts';
@@ -937,7 +937,7 @@ test('cut short by a guardian\'s own word (ENG-W5G, 12-30): an aside steps out o
     const q = new GuideQueue(true, TIPS_GAP_MS); q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true; q.push(line('engine:egg', 'story', 'The egg falls! Stand under it!', { laid: true, failed: true }), 0); let up = 0;
     for (let t = 0; t < 40000; t += 33) {
       const c = q.tick(t, env()); if (c && !c.onScreen && t - c.startedAt >= 300) q.onScreen(t); if (c && t > cut + 1600) up += 33;
-      if (t >= cut && t - 33 < cut) { if (passed) q.clear((l) => l.key === 'engine:egg', t); stepsAside(q, t); }
+      if (t >= cut && t - 33 < cut) { if (passed) q.clear((l) => l.key === 'engine:egg', t); q.stepAside(t); }
     }
     if (passed) assert.equal(up, 0, `cut at ${cut}: gone for good`); else assert.ok(up > 2000, `cut at ${cut}: back to be read, ${up}`);
   }
