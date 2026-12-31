@@ -12,6 +12,7 @@ import { ClrChips, ClrRibbon, useShortScreen, type ChipSpec } from './ClrParts.t
 import { thingUrl } from '../game/thingArt.ts';
 import { floraChip, praiseFor, showsScore, totalKills } from './stageSummary.ts';
 import { ModeChip } from './ModeChip.tsx';
+import { stageMark, stageTitle } from '../game/extraStages.ts';
 import { confettiPieces, type ConfettiPiece } from './fx/confetti.ts';
 import { COUNT_MS, COUNT_START_MS, countProgress, countValue, medalsAtMs, starTimes } from './fx/countUp.ts';
 import { createCardClock, DONE_MS, type CardClock } from './fx/cardClock.ts';
@@ -217,7 +218,7 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
         <div className="clr-main">
           <div className="flex flex-col items-center gap-1">
             <div className="clr-stage">
-              {secret ? 'Secret stage' : `Stage ${levelConfig.id}`} &middot; {levelConfig.name} <ModeChip />
+              {secret ? 'Secret stage' : stageTitle(levelConfig.id)} &middot; {levelConfig.name} <ModeChip />
             </div>
             {!secret && (
               <div className="clr-starrow">
@@ -292,13 +293,15 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
           )}
 
           <button type="button" className="pm-go" data-start="true" onClick={onNext}>
-            {nextId ? `Next stage ${nextId}` : 'Back to the map'}
+            {/* (one line on every phone, and the number never breaks: the short words stand on the narrowest ones; hud/cleared.css) */}
+            <span className="clr-next">{nextId ? (stageMark(nextId) ? `Next stage ${nextId}` : `Next: ${stageTitle(nextId)}`) : 'Back to the map'}</span>
+            <span className="clr-next short">{nextId ? (stageMark(nextId) ? `Next: ${nextId}` : stageTitle(nextId)) : 'To the map'}</span>
             <TextGlyph name="arrow" size={24} />
           </button>
           {!COARSE && <p className="clr-note">Space or Enter for the next stage</p>}
 
           <div className="clr-sec">
-            <button type="button" className="clr-btn2" onClick={onPrev} disabled={!prevId} aria-label={prevId ? `Play previous stage ${prevId}` : 'No previous stage'}>
+            <button type="button" className="clr-btn2" onClick={onPrev} disabled={!prevId} aria-label={prevId ? `Play the one before: ${stageTitle(prevId)}` : 'No previous stage'}>
               <PaintedIcon name="back" size={22} />
               Previous
             </button>
