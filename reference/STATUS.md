@@ -37,13 +37,13 @@ files are still red (levelHolds, openRock, lessonsWait, mapWord, storageKeys, en
 CHECKED by me on the closed hash, from the map, fresh phone, Normal: 1-10 child upright 80 s, 5 hearts, "Go round the log!" only 2.0 s; 3-10 ordinary upright
 106 s, 5; 9-10 child sideways 156 s, 3; 4-10 child sideways 184 s, 3, ten misses in round two; 5-10 ordinary sideways 89 s, 5, "Catch it!" only 1.6 s.
 ON TOP, my yes, in this order: bb25e11a6e (4-10: thrown off without end; MUST, and I play that case), 90e75b332a (3-10), 846b27cb3a (2-10's end; I play it),
-1a4ed7d18c (S-1's medal sideways), 67f732199e (9-10's two short lines, openRock green again), 5a3b618308 (levelHolds' 5-10 row, test only), let-gos 0068348159 after my thumb on 1-4.
+1a4ed7d18c (S-1's medal sideways), 67f732199e (9-10's two short lines, openRock green again), 5a3b618308 (levelHolds' 5-10 row, test only), 48d8ac878b (fallEnds.test.ts ends again; without it GitHub hangs), let-gos 0068348159 after my thumb on 1-4.
 WAITING FOR MY WORD: b822584fae (1-10's four pictures; end card and album first), cd66466a1d (memory, a third less in the guardians' rooms; draw check on the
 join first), 1-10's gray cone for 6 s on a poor line (ENG-STEPFOOT, first job, a MUST), 4-10's round two easier (ENG-W5G proposes; then hearts bar back to
 "never over three"), 1-10's short line (5-10's is right: it goes as the cup is caught; the tool must learn it).
 THEN: What's New, REL-52's five commits, lists recorded, whole list, lock, clip check first of the gates, draw check, ART-W6's last look (closes Matt's 12:33 PM
 request), my plays from the map, PR on his "push".
-AFTER 0.10.32: ENG-W6A bc6d2896de (freeze after Continue 11.5 s to 2.2 s; buildcheck: 120 to 180 ms always timed in 11 browsers), ENG-STEPFOOT's B b0924467f3.
+AFTER 0.10.32: ENG-W6A bc6d2896de, its 52 long tests green (freeze after Continue 11.5 s to 2.2 s; buildcheck: 120 to 180 ms always timed in 11 browsers), ENG-STEPFOOT's B b0924467f3.
 OPEN WITH MATT: push 0.10.31; 6-10's plan; Pokey A or B; REL-52's branch t-rel-52.
 All lanes stopped, all pushed except REL-52's five commits (only on its machine). ENG-W6LIGHTS lets two long files end by themselves.
 
