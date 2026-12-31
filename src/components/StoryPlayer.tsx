@@ -13,6 +13,7 @@ import { loadFlour } from '../game/storyFlour.ts';
 import { warmTen } from '../game/storyTen.ts';
 import { loadThreads } from '../game/storyThreads.ts';
 import { loadGolemSmall } from '../game/golemSmall.ts';
+import { loadQueenSmall } from '../game/queenSmall.ts';
 import { loadEagleSmall } from '../game/whosHigherSmall.ts';
 import { loadCatSmall } from '../game/catSmall.ts';
 import { loadDrakeSmall } from '../game/drakeSmall.ts'; // (ENG-W5F)
@@ -127,6 +128,7 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
     if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'ten'))) warmTen();
     if (panels.some((p) => p.scene.world === 3 && !withWorldPlate(p.scene, side).plate)) loadThreads();
     if (ahead.some((p) => p.scene.lineup || p.scene.actors.some((a) => a.kind === 'boss' && a.world === 7))) loadGolemSmall();
+    if (ahead.some((p) => p.scene.lineup || p.scene.actors.some((a) => a.kind === 'boss' && a.world === 5))) loadQueenSmall();
     if (ahead.some((p) => p.scene.lineup || p.scene.actors.some((a) => a.kind === 'boss' && a.world === 4))) loadEagleSmall();
     if (ahead.some((p) => p.scene.lineup || p.scene.actors.some((a) => a.kind === 'boss' && a.world === 3))) loadCatSmall();
     if (ahead.some((p) => p.scene.lineup || p.scene.actors.some((a) => a.kind === 'boss' && a.world === 9))) { loadDrakeSmall(); if (ahead.some((p) => p.scene.actors.some((a) => a.kind === 'boss' && a.world === 9 && a.beaten))) loadDrakeSmall('cup'); }

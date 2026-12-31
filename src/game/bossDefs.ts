@@ -143,195 +143,6 @@ const impact = (b: BossEntity, c: BossCtx, shake: number, color: string) => {
   c.debris(b.x, c.arena.floor - 8, color);
 };
 
-// ───────────────────────────── 5. Tarantula Queen ─────────────────────────────
-
-/**
- * The painted queen drawn 2.2 times her old size is 1.98 world units to a painted pixel, so her idle is nearly 400 wide. Weak spots are
- * measured off the frame she holds in each opening: dx is forward of the body's middle (negative is behind her) and dy the height above
- * her feet at the middle of the spot.
- */
-const QUEEN: BossDef = {
-  world: 5,
-  name: 'Tarantula Queen',
-  // a giant of the hollow: low and wide, so the fight is about where her legs and her silk reach
-  scale: 2.2,
-  w: 330,
-  h: 170,
-  artDy: 0,
-  speed: [58, 78, 108],
-  prefer: 340,
-  gap: [1.3, 1.0, 0.75],
-  chain: 0.3,
-  color: '#e5e7eb',
-  color2: '#4b5563',
-  // eighteen hits, two hit points a hit
-  hp: 36,
-  hits: 18,
-  // A different part of her opens after each move, and the glow shows which: the swollen abdomen after a web shot, the egg sac under her
-  // after she calls the brood, the fangs after a pounce, the tip of the abdomen after a stomp, the eyes after the venom blast, the
-  // raised chest after the web curtain and the back of the carapace after the cocoons. The ember while she is covered sits on the back
-  weak: { dx: 10, dy: 112, w: 150, h: 100 },
-  weakByMove: {
-    webShot: { dx: -48, dy: 96, w: 150, h: 110 },
-    callBrood: { dx: 0, dy: 36, w: 180, h: 72 },
-    pounceBite: { dx: 135, dy: 50, w: 130, h: 90 },
-    legStomp: { dx: -85, dy: 76, w: 140, h: 100 },
-    venomBlast: { dx: 56, dy: 78, w: 120, h: 100 },
-    webCurtain: { dx: 72, dy: 126, w: 140, h: 110 },
-    cocoonDrop: { dx: -20, dy: 132, w: 150, h: 100 },
-  },
-  weakStun: { dx: 108, dy: 64, w: 130, h: 100 },
-  aimText: 'TOO TOUGH! HIT THE GLOW',
-  // her body never hurts during a wind-up, only once the move begins (the rule from 1-10 to 3-10; it was 0.3 s into every wind-up)
-  bodyGrace: 99,
-  arenaW: 1600,
-  lair: 'queen',
-  entrance: { eye: [255, 90, 80], dark: [3, 8, 6], tea: true },
-  // the Silk Hollow: a low branch at each end, a sling that drifts across the middle and a silk rope hanging from the roof
-  perches: [
-    { dx: 190, up: 105, w: 250 },
-    { dx: 600, up: 195, w: 230, moving: { range: 100, speed: 0.8 } },
-    { dx: 1150, up: 105, w: 250 },
-  ],
-  vines: [{ dx: 880, top: 350, bottom: 110 }],
-  // at 35% the brood hatches: spiderlings pour out of the egg sacs at both ends
-  onPhase: (phase, _b, c) => {
-    if (phase !== 3) return;
-    const lo = c.arena.left + 60;
-    const hi = c.arena.right - 60;
-    for (const x of [lo + 90, hi - 90]) c.spawnMinion('spider', x, c.arena.floor - 20);
-    c.text('THE BROOD HATCHES!', c.arena.left + 330, c.arena.floor - 300, '#fca5a5');
-    c.shake(0.55);
-  },
-  // (DOT-16: the Queen had no coaching, and the shortest tells of the four: start, phase 2, phase 3, one line a move, 8 words or fewer)
-  guide: {
-    start: 'Hit whatever glows on her, Pokey.',
-    2: 'Faster now. Watch her legs!',
-    3: 'Babies everywhere! Keep moving.',
-  },
-  moves: {
-    // a sticky shot that slows you for a few seconds
-    webShot: {
-      guide: 'Web shot! Slide out of its way.',
-      tell: 0.6,
-      act: 0.25,
-      rec: 1.1,
-      min: 150,
-      pose: 'spit',
-      onAct: (b, c) => {
-        const h = lob(c, b.x + b.facing * 150, c.arena.floor - 100, c.px, 0.7, { kind: 'web', eff: 'slow', dmg: 0, color: '#f8fafc', color2: '#94a3b8', w: 44, h: 44 });
-        h.look = 'web';
-      },
-    },
-    // calls spiderlings down from the roof of the hollow (or spits if the nest is already full)
-    callBrood: {
-      guide: 'Spiderlings! Tap to punch them.',
-      tell: 0.9,
-      act: 0.2,
-      rec: 1.4,
-      pose: 'roar',
-      onAct: (b, c) => {
-        if (c.minionsAlive >= 3) {
-          lob(c, b.x + b.facing * 150, c.arena.floor - 100, c.px, 0.7, { kind: 'web', eff: 'slow', dmg: 0, color: '#f8fafc', color2: '#94a3b8', w: 44, h: 44 }).look = 'web';
-          return;
-        }
-        // never on top of the hero: they drop in front of and behind, a clear 150 px off (a spawn on the hero was an unavoidable hit)
-        let room = 3 - c.minionsAlive;
-        for (const off of [-150, 150, -300, 300]) {
-          if (room <= 0) break;
-          const x = Math.max(c.arena.left + 40, Math.min(c.arena.right - 40, c.px + off));
-          if (Math.abs(x - c.px) < 110) continue;
-          c.spawnMinion('spider', x, c.arena.floor - 20);
-          room--;
-        }
-        c.shake(0.3);
-      },
-    },
-    // springs across the floor and bites where it lands
-    pounceBite: { ...leapMove({
-      tell: 0.55,
-      act: 0.6,
-      rec: 1.1,
-      height: 150,
-      min: 160,
-      max: 560,
-      onLand: (b, c) => {
-        impact(b, c, 0.5, '#9ca3af');
-        b.ai!.d.bite = 1;
-      },
-    }), guide: 'She pounces! Slide back out of reach.' },
-    // rears up and stamps her front legs: a short, low sweep of legs both sides and a wave along the floor each way
-    legStomp: {
-      guide: 'She stomps! Flick up over the wave.',
-      tell: 0.7,
-      act: 0.5,
-      rec: 1.3,
-      max: 330,
-      pose: 'slam',
-      onAct: (b, c) => {
-        impact(b, c, 0.55, '#9ca3af');
-        for (const d of [-1, 1] as const) floorWave(c, b.x + d * (b.width / 2 - 20), d, 300, '#d1d5db', '#4b5563').look = 'silk';
-      },
-      tick: (b, c, dt, t) => {
-        // the legs are only a danger as they come down
-        b.ai!.hurt = t < 0.28 ? [bodyBox(b), ...bothSides(b, c, 130, 80, 0)] : [bodyBox(b)];
-      },
-    },
-    // a jet of venom straight out of her mouth along the floor: a warning band first, then the blast. Jump it
-    venomBlast: {
-      guide: 'Venom on the floor! Flick up over it.',
-      tell: 0.75,
-      act: 0.7,
-      rec: 1.3,
-      phase: 2,
-      min: 120,
-      pose: 'spit',
-      onTell: (b, c) => {
-        const h = beam(c, b, 640, 40, 50, 0.75, 0.7, '#a3e635', '#3f6212');
-        h.look = 'venom';
-        b.ai!.d.h0 = h.id;
-      },
-    },
-    // strands of web rise (marked first) either side of where you stand: a gap in the middle stays open
-    webCurtain: {
-      guide: 'Webs rising! Stay in the gap.',
-      tell: 1.0,
-      act: 0.3,
-      rec: 1.4,
-      phase: 2,
-      pose: 'roar',
-      onAct: (b, c) => {
-        const offs = b.phase >= 3 ? [-380, -230, -90, 90, 230, 380] : [-300, -140, 140, 300];
-        for (const off of offs) {
-          const x = Math.max(c.arena.left + 60, Math.min(c.arena.right - 60, c.px + off));
-          const h = column(c, x, 0.8, 200, '#f8fafc', '#94a3b8', 1.8);
-          h.w = 38;
-          h.look = 'web';
-        }
-        c.shake(0.35);
-      },
-    },
-    // cocoons fall from the roof of the hollow on marked spots, leaving a clear lane around where you stand
-    cocoonDrop: {
-      guide: 'Cocoons falling! Stay in your lane.',
-      tell: 0.9,
-      act: 0.4,
-      rec: 1.3,
-      phase: 3,
-      pose: 'roar',
-      onAct: (b, c) => {
-        const offs = [-330, -180, 190, 340, 520, -520];
-        for (let i = 0; i < offs.length; i++) {
-          const x = Math.max(c.arena.left + 40, Math.min(c.arena.right - 40, c.px + offs[i]));
-          if (Math.abs(x - c.px) < 120) continue;
-          dropAt(c, x, 0.9 + (i % 3) * 0.18, 46, '#e5e7eb', '#6b7280').look = 'cocoon';
-        }
-        c.shake(0.3);
-      },
-    },
-  },
-};
-
 // ───────────────────────────── 6. Marsh Reaver: the spear-wielding giant otter ─────────────────────────────
 
 /**
@@ -692,10 +503,9 @@ const GENERAL: BossDef = {
 };
 
 export const BOSS_DEFS: Record<number, BossDef> = {
-  5: QUEEN,
   6: REAVER,
   10: GENERAL,
-  // (none for 1, 2, 3, 4, 7, 8 and 9: nobody strikes the Snake King, Crocus Rex, the Prowler, the Sky Sovereign, the Golem, the Monarch and the Drake, their levels are direct/level<world>10.ts)
+  // (none for 1, 2, 3, 4, 5, 7, 8 and 9: nobody strikes the Snake King, Crocus Rex, the Prowler, the Sky Sovereign, the Queen, the Golem, the Monarch and the Drake, their levels are direct/level<world>10.ts)
 };
 
 export const bossDefFor = (world: number): BossDef => BOSS_DEFS[world] ?? GENERAL; // (World 10's is the one fight that stays)
@@ -706,7 +516,7 @@ export const BOSS_TIPS: Record<number, string> = {
   2: 'Get on his back. Mind his mouth.',
   3: 'He guards the dark. He cannot leave a light alone.',
   4: 'The Sky Sovereign looks down on everybody. Step out of her shadow, ride the wind she leaves up on your open leaf, and come down on her back. She has never had anybody above her.',
-  5: 'The Tarantula Queen is a giant of the hollow. Jump her venom jet and step out of the web and cocoon marks. Then hit whatever glows: abdomen, fangs, eyes, or chest.',
+  5: 'Be where the cup is going.',
   6: 'The Marsh Reaver is a giant of the blackwater. Jump his low spear sweep and the mud waves, duck the high swipe, then hit whatever glows: back, neck, head, or flank.',
   7: 'He does what you did, only later. Do it, and be gone.',
   8: 'Three nights, three pages. She only wants to stay awake.',

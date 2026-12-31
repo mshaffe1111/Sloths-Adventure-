@@ -135,6 +135,7 @@ import { HALL_PIECE } from './hallPiece.ts';
 import { DREAM_PIECE } from './dreamPiece.ts';
 import { MONARCH_PIECE } from './monarchNights.ts'; // (DIRECT-65)
 import { GUARDIAN_PIECE } from './guardianPiece.ts'; // (ENG-W6HERD)
+import '../teaCast.ts'; // (ENG-W89: 5-10's cast)
 import '../whosHigherCast.ts'; // (ENG-W5G: 4-10's cast)
 import '../lightCatCast.ts'; // (ENG-W6HERD: 3-10's cast)
 import '../drakeCast.ts'; // (ENG-W5F: 9-10's cast)

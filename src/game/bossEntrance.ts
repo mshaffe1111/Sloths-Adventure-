@@ -37,21 +37,13 @@ const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
 const seg = (u: number, a: number, b: number) => clamp01((u - a) / (b - a));
 
-/** when a tea entrance (`tea`) has her poured and risen: the pour fills TEA_POUR, the rise runs to TEA_RISE, then the usual roar at 0.62 */
-export const TEA_POUR: [number, number] = [0.34, 0.54];
-export const TEA_RISE = 0.62;
-
-/**
- * the five beats, as fractions of the whole so the short version is the same shape, just quicker. A tea entrance (`tea`) is lit
- * early: after the eyes the boss is shown at once and the dark lifts by half, so the cup and the pot read while she pours.
- */
-export function entranceBeat(t: number, total: number, tea = false): Beat {
+/** the five beats, as fractions of the whole so the short version is the same shape, just quicker */
+export function entranceBeat(t: number, total: number): Beat {
   const u = clamp01(t / Math.max(0.01, total));
   const bars = Math.min(ease(seg(u, 0, 0.1)), 1 - ease(seg(u, 0.93, 1)));
-  const lift = tea ? 1 - 0.55 * ease(seg(u, 0.28, 0.36)) : 1;
-  const dark = ease(seg(u, 0, 0.18)) * 0.78 * lift * (1 - ease(seg(u, 0.62, 0.78)));
-  const eyes = seg(u, 0.2, 0.3) * (1 - seg(u, tea ? 0.3 : 0.5, tea ? 0.36 : 0.6));
-  const reveal = tea ? ease(seg(u, 0.28, 0.36)) : ease(seg(u, 0.4, 0.62));
+  const dark = ease(seg(u, 0, 0.18)) * 0.78 * (1 - ease(seg(u, 0.62, 0.78)));
+  const eyes = seg(u, 0.2, 0.3) * (1 - seg(u, 0.5, 0.6));
+  const reveal = ease(seg(u, 0.4, 0.62));
   const roaring = u >= 0.62 && u < 0.7;
   const nameIn = 1 - ease(seg(u, 0.78, 0.84));
   const nameAlpha = seg(u, 0.78, 0.8) * (1 - seg(u, 0.93, 1));

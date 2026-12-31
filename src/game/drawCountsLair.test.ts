@@ -117,7 +117,7 @@ function lairFrame(ctx: CanvasRenderingContext2D, sim: BossPlay, at: number, zoo
   drawLairFront(ctx, lair, v, time);
   ctx.restore();
 }
-const LAIRS = ['5-10', '6-10', '10-10'];
+const LAIRS = ['6-10', '10-10'];
 
 for (const id of LAIRS) {
   test(`${id}: a warm lair makes no gradient and sets no shadowBlur, wherever the camera is, however it zooms, in either look`, () => withPage(() => {
@@ -200,8 +200,8 @@ test('a boss winding up, his open weak point and his columns of fire and light: 
 /** the gradients a frame was painted with */
 const gradsOf = (paints: Paint[]) => new Set(paints.map((p) => p.style).filter((q): q is Grad => typeof q === 'object' && q !== null && Array.isArray((q as Grad).stops)));
 
-// (the looks that are the same in both: 5-10's silk mat and its sling)
-for (const [id, same] of [['5-10', 2], ['6-10', 0], ['10-10', 0]] as const) {
+// (the looks that are the same in both)
+for (const [id, same] of [['6-10', 0], ['10-10', 0]] as const) {
   test(`${id}: the rage is painted with its own looks and none of the calm's; a new try brings the calm's back`, () => withPage(() => {
     const sim = new BossPlay(id);
     const { ctx, paints } = recorder();

@@ -23,9 +23,9 @@ test('the hit pop says what came off the bar: half a hit, one, or two', () => {
   assert.equal(hitLabel(2, 0, true, 100), '2 hits');
 });
 
-test("5-10 on a fresh phone: Dot's first-time tips are said (the opening, and each move the first time), and the new look keeps them", async () => {
+test("6-10 on a fresh phone: Dot's first-time tips are said (the opening, and each move the first time), and the new look keeps them", async () => {
   const { swapLine } = await import('./dotLines.ts');
-  const sim = new BossPlay('5-10');
+  const sim = new BossPlay('6-10');
   sim.skipEntrance();
   // every move once
   const seen = new Set<string>();
@@ -40,7 +40,7 @@ test("5-10 on a fresh phone: Dot's first-time tips are said (the opening, and ea
   for (const w of want) {
     assert.ok(said.includes(w), `never said: "${w}"`);
     // the new look says Matt's words for a line, or the line itself; it never cuts a boss tip
-    const sw = swapLine(w, '5-10');
+    const sw = swapLine(w, '6-10');
     assert.ok(!sw || sw.text, `the new look cuts "${w}"`);
   }
 });
@@ -59,22 +59,6 @@ test("2-10: a move's first wind-up, when Dot names it, runs long enough to read 
     assert.ok(tip && tip.t <= first.t0 + 0.05, 'the tip comes as the wind-up begins');
   } finally {
     Object.assign(sim.def.moves, moves);
-  }
-});
-
-test("5-10: the body never hurts by touch while the boss winds up (QA, Matt's 2up4: 4 of 8 hearts in the old 2-10 were touching a boss who wound up)", () => {
-  for (const id of ['5-10']) {
-    const sim = new BossPlay(id);
-    sim.skipEntrance();
-    const b = sim.boss;
-    for (const mv of Object.keys(sim.def.moves)) {
-      for (const t of [0, 0.3, 0.5, 0.9, 2]) {
-        assert.equal(bodyHurts({ ...b, ai: { ...b.ai!, state: 'tell', move: mv, t } } as BossEntity, sim.def), false, `${id} ${mv} tell ${t}`);
-      }
-      for (const state of ['rec', 'idle', 'stun'] as const) {
-        assert.equal(bodyHurts({ ...b, ai: { ...b.ai!, state, move: mv, t: 0.2 } } as BossEntity, sim.def), false, `${id} ${mv} ${state}`);
-      }
-    }
   }
 });
 

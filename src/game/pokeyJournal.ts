@@ -102,7 +102,7 @@ export const STAGE_LINES: Record<string, string> = {
   '5-7': "They all sat down for just a minute. There's moss on them. I went up on my toes. I did not sit.",
   '5-8': "She told me not to stop, and it was the only place she did.",
   '5-9': "I was asked to sit eleven times. I counted, so I wouldn't.",
-  '5-10': "Fifty years of her webs, and I walked straight through them. I still didn't eat the cake.",
+  '5-10': "I caught her cups. Then I sat down. I would like that written down.",
   // World 6 · Deep Mangrove
   '6-1': "A lunch bell, and I wasn't the lunch. I swam where it was clear and hopped where it wasn't.",
   '6-2': 'Somebody in the water was hungrier than me. I gave him my fruit. He said excuse me.',

@@ -50,7 +50,7 @@ test('a lava strip waits for its warning, then grows from the fence and stays', 
   assert.equal(list.length, 1, 'and it stays');
 });
 
-import { ENTRANCE_LONG, ENTRANCE_SHORT, NAME_MARGIN, TEA_POUR, entranceBeat, fitName, takeEntranceLength } from './bossEntrance.ts';
+import { ENTRANCE_LONG, ENTRANCE_SHORT, NAME_MARGIN, entranceBeat, fitName, takeEntranceLength } from './bossEntrance.ts';
 
 test('the entrance goes dark, opens eyes, reveals, roars once, then names the boss', () => {
   const at = (u: number) => entranceBeat(u * ENTRANCE_LONG, ENTRANCE_LONG);
@@ -64,17 +64,6 @@ test('the entrance goes dark, opens eyes, reveals, roars once, then names the bo
   const end = entranceBeat(ENTRANCE_LONG, ENTRANCE_LONG);
   assert.equal(end.bars, 0);
   assert.equal(end.dark, 0);
-});
-
-test('a tea entrance (the Queen) is lit by the pour: she is shown and the dark lifts by half, the roar and the name as usual', () => {
-  const at = (u: number) => entranceBeat(u * ENTRANCE_LONG, ENTRANCE_LONG, true);
-  const pour = (TEA_POUR[0] + TEA_POUR[1]) / 2;
-  assert.equal(at(TEA_POUR[0] + 0.02).reveal, 1, 'shown from the start of the pour');
-  assert.ok(at(pour).dark < 0.4, 'the cup and the pot can be seen');
-  assert.ok(at(0.27).eyes > 0.5 && at(0.27).reveal === 0, 'the eyes still open first');
-  assert.equal(at(0.66).roaring, true);
-  assert.ok(at(0.9).nameIn === 0 && at(0.9).nameAlpha > 0.9);
-  assert.ok(bossDefFor(5).entrance?.tea, 'the Tarantula Queen takes her tea');
 });
 
 test('a boss name card fits the view, side margins kept: long names go on two lines upright, nothing runs edge to edge', () => {
@@ -100,7 +89,7 @@ test('the first meeting is long, a retry is short', () => {
 
 test('every giant boss has its own layout', () => {
   const sig = (w: number) => JSON.stringify((bossDefFor(w).perches ?? []).map((p) => [Math.round(p.dx / 100), Math.round(p.up / 50), p.kind ?? (p.moving ? 'm' : 's')]));
-  const giants = [5, 6, 10].filter((w) => bossDefFor(w).perches?.length);
+  const giants = [6, 10].filter((w) => bossDefFor(w).perches?.length);
   assert.equal(new Set(giants.map(sig)).size, giants.length);
 });
 
@@ -108,87 +97,6 @@ import { lairOwnsScene } from './lairArt.ts';
 
 test('every lair owns its scene: it is never drawn on top of the world backdrop', () => {
   for (const w of [5, 6, 10]) { const lair = bossDefFor(w).lair; assert.ok(lair && lairOwnsScene(lair), `${w}: ${lair}`); }
-});
-
-// ───────────────────────────── Tarantula Queen (world 5): the sixth giant ─────────────────────────────
-const queen = bossDefFor(5);
-const qb = (state: 'idle' | 'rec' | 'stun' | 'act', move?: string, facing: 1 | -1 = 1): BossEntity => {
-  const b = { ...mk(state, facing), x: 1500, width: queen.w, height: queen.h } as BossEntity;
-  if (move) b.ai!.move = move;
-  b.ai!.air = 0;
-  return b;
-};
-
-test('the Tarantula Queen is a giant with an eighteen-hit bar, her own lair and room to move', () => {
-  assert.ok((queen.scale ?? 1) >= 2.1 && queen.w >= 300);
-  assert.equal(queen.hits, 18);
-  assert.equal(queen.hp, (queen.hits ?? 0) * 2);
-  assert.ok(queen.lair === 'queen' && queen.entrance && queen.aimText);
-  assert.equal(lairOwnsScene('queen'), true);
-  const stage = generateStage(generateAllLevels().find((l) => l.id === '5-10')!);
-  const a = stage.arena!;
-  assert.ok(a.right - a.left >= queen.w + 700);
-  assert.equal(stage.boss!.maxHp, queen.hp);
-  assert.ok(stage.boss!.x + queen.w / 2 <= a.right, 'she starts inside the fence');
-  assert.equal(validateStage(stage).ok, true);
-});
-
-test('the Queen is weak somewhere different after each move, and every spot can be reached', () => {
-  const moves = ['webShot', 'callBrood', 'pounceBite', 'legStomp', 'venomBlast', 'webCurtain', 'cocoonDrop'];
-  const spots: Record<string, { x: number; y: number; w: number; h: number }> = {};
-  for (const m of moves) {
-    assert.ok(queen.moves[m], `${m} is a move`);
-    const r = weakRect(qb('rec', m), queen, floor)!;
-    assert.ok(r, m);
-    spots[m] = r;
-    assert.ok(floor - (r.y + r.h) <= DOUBLE_RISE, `${m}: bottom of the spot is within a double jump of the floor`);
-    assert.ok(floor - r.y > 0, `${m}: the spot is above the floor`);
-  }
-  const keys = Object.keys(spots).map((m) => `${Math.round(spots[m].x)}/${Math.round(spots[m].y)}`);
-  assert.equal(new Set(keys).size, keys.length, 'no two moves open the same spot');
-  // the rear (after the stomp and the web shot) is behind her middle; the fangs and eyes are in front
-  assert.ok(spots.legStomp.x + spots.legStomp.w / 2 < 1500 && spots.webShot.x + spots.webShot.w / 2 < 1500);
-  assert.ok(spots.pounceBite.x + spots.pounceBite.w / 2 > 1500 && spots.venomBlast.x + spots.venomBlast.w / 2 > 1500);
-  const stun = weakRect(qb('stun', 'pounceBite'), queen, floor)!;
-  assert.equal(Math.round(stun.x + stun.w / 2), 1500 + queen.weakStun!.dx);
-  const def = weakRect(qb('rec', undefined), queen, floor)!;
-  assert.equal(Math.round(def.x + def.w / 2), 1500 + queen.weak!.dx);
-  const left = weakRect(qb('rec', 'pounceBite', -1), queen, floor)!;
-  assert.ok(left.x + left.w / 2 < 1500);
-});
-
-test('the Silk Hollow: every ledge can be reached, there is a rope, and the brood hatches at the last phase only', () => {
-  const ps = queen.perches ?? [];
-  assert.ok(ps.length >= 3);
-  const spans = ps.map((p) => ({ x0: p.dx - (p.moving?.range ?? 0), x1: p.dx + p.w + (p.moving?.range ?? 0), up: p.up }));
-  const reached = [{ x0: -1e9, x1: 1e9, up: 0 }];
-  for (const sp of spans) {
-    const ok = reached.some((r) => {
-      const rise = sp.up - r.up;
-      const gap = Math.max(0, sp.x0 - r.x1, r.x0 - sp.x1);
-      return (rise <= SAFE.rise1 && gap <= SAFE.gap1) || (rise <= SAFE.rise2 && gap <= SAFE.gap2 * 0.7);
-    });
-    assert.ok(ok, `ledge at ${sp.x0}-${sp.x1}, ${sp.up} up, cannot be reached`);
-    reached.push(sp);
-  }
-  assert.ok((queen.vines ?? []).length >= 1);
-  const spawned: [string, number][] = [];
-  const ctx = {
-    arena: { left: 1000, right: 2600, floor }, hazards: [], text: () => {}, shake: () => {},
-    spawnMinion: (k: string, x: number) => spawned.push([k, x]),
-  } as unknown as import('./bossAI.ts').BossCtx;
-  queen.onPhase!(2, qb('idle'), ctx);
-  assert.equal(spawned.length, 0);
-  queen.onPhase!(3, qb('idle'), ctx);
-  assert.equal(spawned.length, 2);
-  assert.ok(spawned.every(([k, x]) => k === 'spider' && x > 1000 && x < 2600));
-});
-
-test('the Queen only starts her phase-gated moves when she has the health for them', () => {
-  assert.equal(queen.moves.venomBlast.phase, 2);
-  assert.equal(queen.moves.webCurtain.phase, 2);
-  assert.equal(queen.moves.cocoonDrop.phase, 3);
-  assert.ok(!queen.moves.webShot.phase && !queen.moves.legStomp.phase);
 });
 
 // ───────────────────────────── Marsh Reaver (world 6): the seventh giant ─────────────────────────────

@@ -611,16 +611,6 @@ export function drawBossEntity(
       ctx.restore();
       break;
     }
-    case 5: {
-      // Tarantula Queen
-      ctx.save();
-      ctx.scale(2.0, 2.0);
-      ctx.translate(0, -2);
-      drawHazardEntity(ctx, { ...fake, rigScale: 3, type: 'spider', noThread: true } as Enemy, time);
-      drawCrown(ctx, 0, -22, 0.8);
-      ctx.restore();
-      break;
-    }
     case 6: {
       // Bog Behemoth: swamp toad
       tint('hue-rotate(-95deg) saturate(0.85) brightness(0.85)');

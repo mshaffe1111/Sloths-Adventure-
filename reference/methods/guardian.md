@@ -50,6 +50,15 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 | `stand(g)` | cast | ENG-W6BASKET | a place of her own for Dot while her card is up, where the whole room is wanted (`wants`) and there is none beside Pokey. She comes and goes on that side |
 | `mouth().mid` | cast | ENG-W6LIGHTS | the bubble beside its tail |
 | `dotOut` | cast | ENG-W6LIGHTS | Dot flies in your own picture: the other one stays away |
+| `wants(g)` | cast | ENG-W6BASKET | what Dot's card must leave to be seen: one place that stands still (his face and what the round is played on). A box that moves makes the card run |
+| `dotOut()` | round | ENG-W6BASKET | the round draws Dot itself: no second one beside him |
+| round row `opens`; word `after` | row | ENG-W6BASKET | a round that takes longer to begin, the first time; a word only for who gave the round that cue before |
+| row `mercies: 'hers'` | row | ENG-W6BASKET | the cast alone decides which miss costs a heart, and shows it (5-10: a cup that breaks costs one; one that costs nothing is caught by her leg). The frame adds no safe time of its own |
+| Dot keeps off his face and his open words | frame, for all | ENG-W6BASKET | nothing to do: `mouth().head` says where his face is, the bubble its own box (`guideFaces`); she hovers on neither, and no card lies on them. guardianDot.test.ts plays every guardian for it |
+| `stand(g)` | cast | ENG-W6BASKET | a place of her own for Dot while her card is up, where the whole room is wanted (`wants`) and there is none beside Pokey. She comes and goes on that side |
+| word `again` | row | ENG-W6HERD | a cue's word that comes again each time |
+| `mouth().off` | cast | ENG-W6BASKET | sideways the bubble goes to the other side of the head from here (away from where she pours); unset: away from Pokey |
+| `GUARD.reads.flies` | frame, for all | ENG-W6BASKET | a word of Dot's stands 1.4 s longer: she flies up with her card first. No turn waits for it |
 | hands: `pull`, `ducks`, `holds` | `GuardDoes`, guardianPlay, guardplay.mjs | ENG-W6BASKET, ENG-W5F, ENG-W5G | |
 
 **His line is said once** (DIRECT-64, the lead 12-29): a row with `won` has it on the card; storyBosses.ts then says `won: ''`, and the talk after it has his name alone. `guardianFaults` says so where it is forgotten.
@@ -81,3 +90,12 @@ A toy page shows a guardian's words by itself; the real page shows Dot's in her 
 **One thumb first:** people steer, lift, flick, and steer again 0.3 s later; a player with two thumbs hid four lost hearts in 1-10 (12-29). Play your page with guardplay before you believe any other hand, and let a step up forgive that wait.
 
 **The real game** (1-10, 12-30): `node tools/testlink/guardreal.mjs <dist> <level> <out>` plays yours from the map to the goal card and says which of Dot's lines never stood on the screen. Her lines wait to be read, and need a breath between two: for a moment of 2 s none comes in time. Take each down as he has done it (`host.passTip`), and show the short ones: let her fly the way.
+## What only the real level showed in 5-10 (ENG-W89, 12-30; the toy's page was green in all of it)
+Play the real level by touch before you send a hash: `RECORD=1 BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir <folder>`, then `node tools/testlink/guardplay.mjs 5-10 <pictures> real=<folder> who=child,sloppy,blind stills=1.5` (realgame.mjs: from the title, by Play). It prints every word of Dot's that stood on the screen and how long: under 1.5 s nobody has read it.
+- Dot's card lay over the guardian's face: `wants`. One of her words stood 0.4 s: `flies`. A Dot in the picture and the game's own beside him: `dotOut`.
+- The lights at the top ran under the lives (thirteen of them: pageWindows.css fits them now). The line at the end lay across the lives: `mouth()` in part 'over' says where his head is, nothing higher.
+- A face with gradients made anew each frame: `DRAWCHECK_SCENARIOS=<id> node tools/perf/drawcheck.mjs` (one minute) said 8, two are allowed; gradCache.ts keeps them.
+- A heart that breaks one time and not the next looks like chance. Say the rule in one line a child can guess, and let the picture show it each time.
+- A thing that is lit must be true over its whole width: he stood on the lit lace and the cup fell beside him. Test every place on it, not the middle.
+- Hearts are counted, not felt: 200 plays a hand without a screen, each also 0.2 s and 0.3 s later than he is. Then by touch, on a quiet machine: with the test suite running beside it the same hand lost 15 cups instead of 5.
+- His face on the story card has a place of its own in storyFaces.ts GUARDIAN_HEAD: measure it on the new picture, or a scene crops him.

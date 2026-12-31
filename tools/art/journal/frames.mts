@@ -23,7 +23,7 @@ import { VENOM_SMALL } from '../../../src/game/venomSmallSheet.ts';
 import { CROCUS_SMALL } from '../../../src/game/crocusSmall.ts';
 import { CAT_SMALL } from '../../../src/game/catSmall.ts';
 import { EAGLE_SMALL } from '../../../src/game/whosHigherSmall.ts';
-import { QUEEN_FRAMES } from '../../../src/game/queenAtlasData.ts';
+import { QUEEN_SMALL } from '../../../src/game/queenSmall.ts';
 import { REAVER_FRAMES } from '../../../src/game/reaverAtlasData.ts';
 import { MONARCH_SMALL } from '../../../src/game/monarchSmall.ts';
 import { DRAKE_SMALL } from '../../../src/game/drakeSmall.ts';
@@ -84,7 +84,8 @@ export const PICKS: Record<string, Pick> = {
   guardian_3: { sheet: 'w3-310/cat-small.webp', frames: { sits: { x: CAT_SMALL.sits.x, y: CAT_SMALL.sits.y, w: CAT_SMALL.sits.w, h: CAT_SMALL.sits.h } }, pick: 'sits' },
   // (the eagle of 4-10 on her wings: whosHigherSmall.ts)
   guardian_4: { sheet: 'w4-410/her-small.webp', frames: { flies: { x: EAGLE_SMALL.flies.x, y: EAGLE_SMALL.flies.y, w: EAGLE_SMALL.flies.w, h: EAGLE_SMALL.flies.h } }, pick: 'flies' },
-  guardian_5: { sheet: E('queen-atlas.webp'), frames: QUEEN_FRAMES, pick: 'idle' },
+  // (the hostess of 5-10 as the story shows her: queenSmall.ts)
+  guardian_5: { sheet: 'w5-510/queen-small.webp', frames: { calm: { x: QUEEN_SMALL.calm.x, y: QUEEN_SMALL.calm.y, w: QUEEN_SMALL.calm.w, h: QUEEN_SMALL.calm.h } }, pick: 'calm' },
   guardian_6: { sheet: E('reaver-atlas.webp'), frames: REAVER_FRAMES, pick: 'idle' },
   // (the Golem as he sits in 7-10: golemSmall.ts)
   guardian_7: { sheet: 'w7/golem-small.webp', frames: { sits: { x: 0, y: 0, w: 742, h: 734 } }, pick: 'sits' },

@@ -11,8 +11,8 @@ import { SMALL, type Small } from './storySmallWho.ts';
 const SHEET = new URL('../assets/w6to10/gemini/story18-squirrels.webp', import.meta.url).href;
 /** on the squirrels' sheet: box, and the middle of the foot across it (story18-squirrels.json); all face right but the one who hammers */
 const AT = {
-  // (the Queen without her collar, on her own sheet)
-  queen: [0, 0, 235, 125, 118], queenBow: [239, 0, 231, 132, 116], queenWave: [474, 0, 220, 150, 110],
+  // (the Queen of 5-10 weeks after, without her collar, on her own sheet: she has her cup; she pours; she waves. reference/art/w5-queen/tea.py)
+  queen: [650, 0, 644, 398, 321], queenBow: [0, 0, 644, 398, 321], queenWave: [1300, 0, 644, 398, 321],
   shocked: [0, 0, 282, 287, 150], laughing: [286, 0, 265, 291, 150], hammering: [555, 0, 342, 299, 200], kids: [901, 0, 493, 178, 245], sign: [1398, 0, 306, 202, 152],
 } as const;
 /** 5-1's first tree and what Meeca cut in it (meecaLines.ts), as wide as it takes to be read upright */
@@ -20,7 +20,7 @@ const WARNING = ['POKEY.', "DON'T", 'SIT.', 'M.'];
 /** the sign's board on its post: how wide, and how far down from the post's top its own top is */
 const BOARD = { w: 236, down: 26 };
 
-const QUEEN = new URL('../assets/w6to10/gemini/queen-collar-off.webp', import.meta.url).href;
+const QUEEN = new URL('../assets/w5-510/queen-tea.webp', import.meta.url).href;
 type Pic = 'squirrels' | 'snail' | 'queen';
 const sheetOf = (n: Small): Pic => (n === 'snail' ? 'snail' : n.startsWith('queen') ? 'queen' : 'squirrels');
 const pics: Partial<Record<Pic, HTMLImageElement>> = {}, ready = new Set<string>();
