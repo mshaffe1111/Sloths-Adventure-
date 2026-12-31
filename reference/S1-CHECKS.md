@@ -7,7 +7,7 @@ Whatever loops over the hundred levels never asks it. Found by reading each file
 | Check | S-1 today |
 |---|---|
 | draw check, paintcheck, registrycheck, clipcheck, the lock (`tools/engine/lockall.ts`) | in |
-| `tools/perf/recordfiles.mjs`, `anyLayout.ts`, `filelist.mjs` and `src/game/stageFiles.json` | out: no list of files, see 3 |
+| `tools/perf/recordfiles.mjs`, `anyLayout.ts`, `filelist.mjs` and `src/game/stageFiles.json` | in, since 12-31 9:48 AM (f6dfc23fea, the engine line), see 3 |
 | `tools/perf/netsizes.ts`, `slotcheck`, `coveragecheck` | does not apply: no net, no rolled layout, no world's price |
 
 ## 2. Tests in `src`
@@ -24,7 +24,7 @@ Whatever loops over the hundred levels never asks it. Found by reading each file
 | `game/story.test.ts`, `game/playerText.test.ts` | its name and its lines follow the rules for words | next |
 | `game/liftAgain.test.ts` | thumb still held after a loss: said, or not needed | next |
 | `game/goalLine.test.ts`, `game/labelSafe.test.ts` | its goal line reads right; no word runs off the side | next |
-| `game/fxLoad.test.ts` | only once it has a list of files | with 3 |
+| `game/fxLoad.test.ts` | no old boss sheet on its list of files | in |
 
 Already ask S-1: `components/bossCards`, `game/guardianKeepsSetting`, `game/stageSheets`, `game/settingDials`, `game/badges`, `game/bossAI`, `game/pokeyJournal`, `game/levelS1`, `game/thornHedge`.
 The rest do not apply: rolled layouts, pits and flags, petals, climbs, zones, one world's own dressing.
@@ -32,6 +32,16 @@ The rest do not apply: rolled layouts, pits and flags, petals, climbs, zones, on
 The list is there: `src/game/everyLevel.ts`, `everyLevel()` = the hundred and the secret ones. A file that loops over it asks S-1; a second secret stage goes on `SECRETS` there.
 
 ## 3. The list of files
-`src/game/stageFiles.json` says what each level fetches ahead (`nextFiles.ts`). S-1 has no entry, so nothing of it is fetched before it is opened: on a slow line its title card stays up while its pictures come (`pictureHold.ts`).
-Nothing shows half loaded, it only waits longer. Its own two pictures (`bosses/thornbark-free.webp`, `bosses/thornhedge.webp`) stand in `filelist.nolevel.json` among those no level fetches, so the check stays green and does not tell.
-Mend: `every()` in `anyLayout.ts` gives the secret stages too, `recordfiles.mjs` records again, the two pictures leave the no-level list.
+S-1 HAS one in `src/game/stageFiles.json`, and 0.10.32 ships it: the engine line put it there on 12-31 (f6dfc23fea). This page said the opposite till 1:20 PM that day; it was written before and not looked at again.
+Checked on a build of a8c6f58726: the running game asks for nothing that is not on it (Normal and Easy), and every picture the build ships is accounted for. `thornbark-bound.webp` and `thornbark-free.webp` are his stories' and stand rightly among those no level fetches.
+
+What it gives, upright, an empty cache, from the last tap ("Let's go!") to the level (`reference/qa-reports/after-0.10.32/s1-slowline.mjs`):
+
+| Line | He | without the list | with it |
+|---|---|---|---|
+| 1.6 Mbit/s | skips the talk (3 runs each) | 12.1 to 12.2 s | 11.2 to 11.3 s |
+| 1.6 Mbit/s | takes 12 s over the talk (2 runs each) | 8.1 s | 2.3 s |
+| 4 Mbit/s | skips the talk (1 run each) | 4.1 s | 3.5 s |
+| 0.7 Mbit/s, Easy | takes 12 s over the talk (1 run each) | 22.1 s | 16.4 s |
+
+Each time all 54 of its pictures were in as he stood. "Without" is the same build with S-1 taken off the list it is served.
