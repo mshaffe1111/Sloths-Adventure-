@@ -132,4 +132,7 @@ test('the stamp holds every step from a plan to the stage the engine gets, and m
 test('the lists are data: the search for class names leaves them out (src/index.css); it took over a minute on them, at every build and on the first page of every dev server, and the keyboard check gave up (12-31)', () => {
   assert.match(fs.readFileSync(new URL('../../index.css', import.meta.url), 'utf8'), /^@source not "\.\/game\/gen2\/proven";$/m);
   assert.ok(fs.existsSync(new URL('./proven/', import.meta.url)), 'and that is where they lie');
+  // (and so does a build of the game that lies in the tree: in CI the clip check leaves two beside the keyboard check, whose first page took 48 s for it; what git ignores is not searched)
+  const root = new URL('../../../', import.meta.url), read = (f: string) => fs.readFileSync(new URL(f, root), 'utf8'), out = /CLIPCHECK_OUT: ([\w-]+)$/m.exec(read('.github/workflows/gates.yml'))?.[1];
+  assert.ok(out && read('.gitignore').split('\n').includes(`${out}/`), `the clip check's folder in CI, ${out}, is on .gitignore`);
 });
