@@ -8,7 +8,6 @@ import { GUARDIANS, type Guardian, type GuardDoes, type GuardianCast, type Guard
 import { drawBack, drawFront, drawPokey, thornbarkReady } from '../thornbarkArt.ts';
 import { ROOM, ThornbarkRoom, ThornbarkRound, type ThornbarkRow } from '../thornbarkRoom.ts';
 import type { HedgeRow } from '../thornHedge.ts';
-import { creak, crunch } from '../thornHedgeSound.ts';
 import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 
 const F = 1250, L = 400;
@@ -39,20 +38,20 @@ export const THORNBARK_CAST: GuardianCast = {
   runs(host, g, dt) {
     const H = roomOf(g); H.runs(host, dt);
     for (const q of H.cues.splice(0)) switch (q) {
-      case 'bite': crunch(H.log.length); break;
+      case 'bite': sound.playNibble(H.log.length); break;
       case 'no': case 'grows': sound.playThorns(); if (q === 'grows') host.shake(0.3); break;
       case 'red': sound.playBossTell(11); sound.playThorns(); break;
       case 'out': case 'loose': sound.playWhoosh(); break;
       case 'thud': case 'arm': host.shake(0.3); sound.playGiantFist(); break;
       case 'closes': case 'stuck': case 'heals': sound.playVineGrab(); break;
-      case 'creaks': creak(); break;
+      case 'creaks': sound.playThornCreak(); break;
       case 'opens': sound.playThorns(); break;
-      case 'snaps': crunch(H.log.length); sound.playRoadStep([0, 4, 7][Math.min(2, H.way.done - 1)]); host.shake(0.25); break;
+      case 'snaps': sound.playNibble(H.log.length); sound.playRoadStep([0, 4, 7][Math.min(2, H.way.done - 1)]); host.shake(0.25); break;
       case 'pulls': sound.playVineGrab(); break;
       case 'struck': host.shake(0.25); sound.playBounce(); break;
       case 'lands': sound.playLand(0.5); break;
       case 'through': sound.playRoadStep(0); break;
-      case 'withers': crunch(H.log.length); sound.playRoadStep([0, 2, 4, 5, 7, 9, 12, 12][Math.min(7, H.lash.n - 1)]); break;
+      case 'withers': sound.playNibble(H.log.length); sound.playRoadStep([0, 2, 4, 5, 7, 9, 12, 12][Math.min(7, H.lash.n - 1)]); break;
       case 'plop': sound.playBounce(); host.shake(0.15); break;
       case 'hum': sound.playRoadStep([0, 4, 7][H.sings]); break;
       default:

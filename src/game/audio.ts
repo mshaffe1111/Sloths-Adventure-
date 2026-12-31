@@ -349,6 +349,10 @@ class SoundEngine {
   /** a big soft one in her sleep: she sighs, a second long; she turns over and comes down beside him (swoopTurns.ts) [ENG-SWIM] */
   playSheSighs() { this.c.fx('sheSighs'); }
   playSheFlops() { this.c.fx('sheFlops'); }
+  /** Pokey bites into a hedge of thorns, the `n`th time (S-1) [W8-PITCH-2] */
+  playNibble(n: number) { this.c.fx('nibble', n); }
+  /** a thick thorn strains, a second before it tears loose (S-1) [W8-PITCH-2] */
+  playThornCreak() { this.c.fx('thornCreak'); }
   /** one soft beat of very large wings, somewhere below (8-6's second shadow; ENG-SWIM) */
   playSheBeats() { this.c.fx('sheBeats'); }
   playSleepersBreathe() { this.c.fx('sleepersBreathe'); }
