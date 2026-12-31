@@ -11,6 +11,7 @@ export const HOP = {
   /** half as wide as he is, and how tall (px) */ half: 19, tall: 48,
   /** he goes up a face no higher over his feet than this by himself (px): physics.ts forgive.mantle, 26, less what his own weight takes in the step he walks into it; and coming down past an edge, all of the 26 */ steps: 23, lip: 26,
   /** his feet no further over the floor than this: he stands on it (px) */ near: 24,
+  /** and he is helped onto one that is so little over his feet as he comes down (px: physics.ts forgive.landPx) */ helps: 8,
   /** he stands on a floor till his middle is so far past its end (px) */ over: 5,
   /** a floor so far below still counts as one he steps down to (px): further down it is a drop, and that is no way on for a small child */ down: 170,
   /** a gap has a far side: so near at the furthest, no higher than so much and no lower than `down` (px). With none it is the way down a trunk, or the end of the world, and no hop's */ far: 460, up: 130,
@@ -29,7 +30,7 @@ export function hopAhead(floors: readonly HopFloor[], waters: readonly HopWater[
   for (let n = 0; n < 200 + far && at < end; n++) {
     if (F.some((f) => f.springs && at + HOP.half > f.a && at - HOP.half < f.b && f.y >= feet - 40 && f.y <= feet + 8)) return undefined; // (he walks into a springy cap, and it throws him)
     const on = vy === 0 ? under(at, feet) : undefined;
-    if (on) { stood = true; feet = on.y; left = on.b; top = feet; if (on.springs) return undefined; } else { const was = feet; vy += PHYS.gravDown * HOP.dt; feet += vy * HOP.dt; let land: (typeof F)[number] | undefined; for (const f of F) if (f.y >= was - 1 && f.y <= feet && at > f.a - HOP.over && at < f.b + HOP.over && (!land || f.y < land.y)) land = f; if (land) { feet = land.y; vy = 0; if (land.springs) return undefined; if (waters?.some((w) => at * dir > w.x0 && at * dir < w.x1 && w.surfaceY > top - 40 && w.surfaceY < feet - 20)) return gap(); continue; } if (feet > top + HOP.down) return stood ? gap() : undefined; }
+    if (on) { stood = true; feet = on.y; left = on.b; top = feet; if (on.springs) return undefined; } else { const was = feet; vy += PHYS.gravDown * HOP.dt; feet += vy * HOP.dt; let land: (typeof F)[number] | undefined; for (const f of F) if (f.y >= was - HOP.helps && f.y <= feet && at > f.a - HOP.over && at < f.b + HOP.over && (!land || f.y < land.y)) land = f; if (land) { feet = land.y; vy = 0; if (land.springs) return undefined; if (waters?.some((w) => at * dir > w.x0 && at * dir < w.x1 && w.surfaceY > top - 40 && w.surfaceY < feet - 20)) return gap(); continue; } if (feet > top + HOP.down) return stood ? gap() : undefined; }
     const next = at + PHYS.maxRun * HOP.dt; let face: (typeof F)[number] | undefined;
     for (const f of F) if (f.wall && f.a >= at + HOP.half - 2 && f.a < next + HOP.half && blockBeside(feet, HOP.tall, { y: f.y, height: f.h }) && (!face || f.y < face.y)) face = f;
     if (face) { if (feet - face.y > (on ? HOP.steps : HOP.lip)) return feet - face.y <= DOUBLE_RISE ? face.a * dir : undefined; feet = face.y; vy = 0; at = face.a + 1; continue; }
