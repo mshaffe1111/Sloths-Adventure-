@@ -34,7 +34,7 @@ export class GuardianPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const g = this.g;
     if (this.stands !== null && !this.done && (this.stands -= dt) <= 0) this.wins(host);
-    this.thumbs(host); host.clear?.(); heartRow.keepAway(!g.hearts); this.cast.steps?.(dt, host, g);
+    this.thumbs(host); host.clear?.(); heartRow.keepAway(!g.hearts || this.stands !== null) /* (nor under the card: sideways his line stood over them, 1-10, 12-30) */; this.cast.steps?.(dt, host, g);
     this.does(g.step(dt, this.him(host), introCardUp()), host);
     this.cast.runs?.(host, g, dt);
     const turn = g.round.turn?.(); if (turn) { host.player.facing = turn; this.faced = turn; this.turned = true; }
@@ -57,7 +57,7 @@ export class GuardianPiece implements StagePiece {
         // (the thumb that was down as the rule turned is the old rule's: he stands till a new one comes. On the way to it he walks on: it is his own way)
         if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();
       } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: this.cast.unstruck ? 'stands' : true }; }
-      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.asideOver(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey', ...(e.word.when === 'help' || e.word.again ? [true as const] : [])); }
+      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.asideOver(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey', e.word.when === 'help' || e.word.again ? true : undefined, LATE); }
       else if (e.what === 'wins' && !this.done) { if (this.row.won) this.stands = GUARD.card; else this.wins(host); }
       this.cast.hears?.(e, host, g);
     }
@@ -76,8 +76,8 @@ export class GuardianPiece implements StagePiece {
   holdsHim() { return (this.g.part === 'end' && !(this.g.round.scene && !this.g.round.scene.over && this.g.round.scene.open)) || this.stands !== null || !!this.g.round.holds || this.fresh.holds(); }
   /** where his head is now (the end card keeps clear of it) */
   get mouth() { return this.cast.mouth(this.g); }
-  /** (ENG-W6BASKET: GuardRound.dotOut) */
-  dotOut() { return !!this.g.round.dotOut?.(); }
+  /** (ENG-W6BASKET: GuardRound.dotOut; ENG-W6LIGHTS: GuardianCast.dotOut) */
+  dotOut() { return !!this.g.round.dotOut?.() || !!this.cast.dotOut?.(this.g); }
   /** (ENG-W6BASKET: GuardianCast.stand) */
   guideStand() { return this.cast.stand?.(this.g); }
   /** (ENG-W6BASKET: GuardianCast.wants) */
@@ -134,6 +134,8 @@ function lay(c: Ctx, text: string, most: number): Lines {
   let lines = wrap(most); for (let m = most * 0.95; m > most * 0.3; m *= 0.95) { const l = wrap(m); if (l.length > lines.length) break; lines = l; }
   return (laid = { key, lines, w: Math.max(...lines.map((l) => c.measureText(l).width)) });
 }
+/** (ENG-W5F; the lead, 12-30) a word of the fight still waiting for its turn on the screen after so long (ms) is old news: dropped, for every guardian */
+const LATE = 3000;
 /** what of the page a word keeps clear of, sideways (css px from the corner): the lives' badge. Over it the hearts, and the menu's leaf at the right, are higher than any word (`high`; ENG-W6HERD) */
 const HUD = { lives: { wide: 116, low: 96 } } as const;
 /** his words over his head, or beside it where there is no room; never under 17 px on the glass, all of them in the picture, clear of the hearts and the windows; opening and shutting as one. `him`: they stand on the other side */
