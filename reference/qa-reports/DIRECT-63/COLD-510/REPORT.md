@@ -19,3 +19,28 @@ No page errors.
 5. "Not that one, darling. That one is taken." is heard only by who tries the tall chair. Who goes straight to the bench (run 2) hears "It's only a chair, darling." about nothing.
 6. "Catch it! That's her best china!" comes just after the first catch, in both runs; it hides the shelf the cup flies to, and her "Oh, you caught it, darling." waits about 2.5 s behind it.
 7. The first cup is already sliding when the sign goes: one sees it fall, not where it came from.
+
+## Second look, Wed 12-30: t-eng-w6basket ef12ef96ebfbe8dc60735450ebbe36f86c99aea1
+
+The shipped build, from the map. Upright Normal to the card, as well as I could: 2:08 (13 s of it in her chair on purpose), 0 hits, 30,000 points. Sideways Normal, careless on purpose, then a small script that follows the lit lace clumsily: three hearts gone in round one, one life lost in round two, 5 of 11 the second time; stopped there. Easy sideways: half a minute, one caught, one let fall, the chair. No page error in any of the three. In turns with keys; no thumb, no real phone, no sound. NOT seen: round three sideways, round two on Easy.
+
+**May she go out: yes, once 1 is cured. She is better in every point than this morning.**
+
+Old points, all gone:
+- a cup of hers is lifted over his head and set down behind him (`10-look2-over-his-head-good.jpg`, left); no cup went through him while it was hers.
+- the lit lace is true: sideways he had the mug the moment his foot was on its inner rim; standing beside it he had not.
+- "that one is taken": a tall red chair and a bench of bare wood; everybody hears it before the bench comes down.
+- the way down: "Pull down! Drop through!" about 1 s after the pour, and Dot dives through the table twice.
+- words: under the shelf upright, beside her sideways; they do not jump; the shelf is cleared cup by cup; "Pokey. Sit." stands over her (same picture, right).
+- "So soon?" comes at once when he hops out, and not when the first chair lets him go.
+- she is seen pouring the first cup; "Catch it!" comes before the first catch.
+
+What is left, the weightiest first:
+1. `6-look2-mug-through-his-face.jpg`: he stands on the FLOOR at the end of the lowest table; the mug slides through his head, stands 2 s beside his face, falls, and is not his. Twice in the sideways run (115.9 s and 180.0 s of the game; the first time he had it as it fell). Whoever steps over a table's end lands just there; I did, twice. Cause: `teaCast.ts:105`, on the ground he must stand on the cup's own table (`h.y <= TEA.tops[..] + 4`); the lowest is 48 px high, he is 89. Seen here it cost nothing, she saved it (two had broken in a row); otherwise it costs a heart.
+2. `7-look2-dot-on-her-brow.jpg`: Dot hangs half clear in front of the Queen's brow while her card is up, about 5 s, sideways on Normal and on Easy; upright she flies across her eyes at the end of round three. `guardian.ts:261` `wants` keeps her CARD away, not her. I have not traced the place she takes in `DotGuide.tsx`.
+3. `8-look2-cup-changes-in-his-paws.jpg`: the great mug (and the red cup) becomes a small white cup from one frame to the next when he has it. `teaCast.ts:330` draws the caught one without `kindOf(k)`.
+4. `9-look2-easy-breaks-she-smiles.jpg`: on Easy the first cup missed by one who only stands breaks beside her smiling face, no word, and then "Do stay, darling." On Normal she saves that same cup. `teaCast.ts:151` `!this.easy`.
+5. "Too comfy! Hop out!" is said once; he then sat another 34 s and nobody said it again.
+
+The lead's question, does she ask enough of one in World 5: a child yes, a practised hand not quite. Round one forgave me 1.5 to 3 s of lateness. Two places made me hurry: the pair with the slow one poured first and the quick one under it (the 7th and 8th cup), and the three at the end. And whoever plays well never meets her chair: none came to me upright until I stood still on purpose, though it is the joke of the level.
+**One more demand, there: once in round two, about the 5th cup, the chair comes for one who waits RIGHTLY for the slow cup.** Hop out, be back before it is at the edge. Today `teaCast.ts:73` forbids it (`this.waits(h)` sets the count to 0). It needs no new picture and no new word, asks one hop at the right moment, and can cost one cup at most. Not tried, only thought: their toy must say whether a child has the time (the slow one is about 5 s on its way).
