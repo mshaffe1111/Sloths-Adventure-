@@ -359,10 +359,10 @@ export const BADGES: BadgeDef[] = [
     ['silver', 18000, 'Play for 5 hours'],
     ['gold', 72000, 'Play for 20 hours'],
   ], (c) => c.store.counters.playSec, { unit: 'h' }),
-  ...tiered('guardians', 'Guardian Breaker', 'crown', 'crown', [
-    ['bronze', 1, 'Beat a world guardian'],
-    ['silver', 5, 'Beat 5 world guardians'],
-    ['gold', 10, 'Beat all 10 world guardians'],
+  ...tiered('guardians', 'Guardian Friend', 'crown', 'crown', [
+    ['bronze', 1, 'Get past a world\'s guardian'],
+    ['silver', 5, 'Get past 5 guardians'],
+    ['gold', 10, 'Get past all 10 guardians'],
   ], (c) => guardiansBeaten(c.levels)),
   ...tiered('finds', 'Keepsake Hunter', 'locket', 'key', [
     ['bronze', 3, "Find 3 of Meeca's notes, albums and keepsakes"],
@@ -439,7 +439,7 @@ export const BADGES: BadgeDef[] = [
     (c) => bossDone(c.levels, 10) || c.store.counters.finished > 0),
 
   // ── gold: the big ones ──
-  one('untouched_guardian', 'Untouched Guardian', 'gold', 'shield', 'boss', 'Beat a world guardian without taking a hit',
+  one('untouched_guardian', 'Untouched Guardian', 'gold', 'shield', 'boss', 'Get past a world\'s guardian without losing a heart',
     (c) => won(c) && isGuardianStage(c.stage!.id) && noHit(c.stage!)),
   one('thorn_heart', 'Heart of Thorns', 'gold', 'thornheart', 'thornHeart', 'Free Thornbark and earn the Thorn Heart', (c) => c.thornHeart),
   // World 5: "Nobody has ever not eaten the cake." Beat the Tarantula Queen with no cake sniffed and no cup drunk in the whole world: a stage he slipped on is

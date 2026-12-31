@@ -3,6 +3,7 @@ import React, { useRef, useState } from 'react';
 import { WORLD_NAMES, type BadgeStore, type LevelRecord } from '../../game/badges.ts';
 import { GUARDIAN_ENTRIES, PREDATOR_ENTRIES, PREDATOR_ORDER, ROAD_ENTRIES, THORNBARK_ENTRY, predatorMet, roadMet } from '../../game/journal.ts';
 import { GONE } from '../../game/journalMet.ts';
+import { guardianTip } from '../../game/bossCardLines.ts';
 import { loreFor } from '../../game/creatureLore.ts';
 import { CreaturePic } from '../CreaturePic.tsx';
 import { PaintedIcon } from '../icons/PaintedIcon.tsx';
@@ -60,7 +61,7 @@ export const CreaturesTab: React.FC<{ store: BadgeStore; levels: LevelRecord[]; 
   ];
   const guards: Card[] = GUARDIAN_ENTRIES.map((g) => {
     const met = bossDone(g.world);
-    return { id: g.art, art: g.art, name: g.name, tip: `Guardian of World ${g.world}.`, world: g.world, guardian: true, met, foot: met ? <TextGlyph name="check" size={16} label="Settled" /> : <PaintedIcon name="lock" size={16} label="Locked" /> };
+    return { id: g.art, art: g.art, name: g.name, tip: guardianTip(g.world), world: g.world, guardian: true, met, foot: met ? <TextGlyph name="check" size={16} label="Settled" /> : <PaintedIcon name="lock" size={16} label="Locked" /> };
   });
   const T = THORNBARK_ENTRY, hollow: Card[] = thornHeart ? [{ id: T.art, art: T.art, name: T.name, tip: T.tip, world: T.world, met: true, foot: metTick }] : []; // (after World 7's own guardian)
   const worlds = WORLD_NAMES.map((name, i) => {
