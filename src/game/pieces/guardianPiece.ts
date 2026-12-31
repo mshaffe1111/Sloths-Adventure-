@@ -84,6 +84,7 @@ export class GuardianPiece implements StagePiece {
   dotOut() { return !!this.g.round.dotOut?.() || !!this.cast.dotOut?.(this.g); }
   /** (ENG-W6BASKET: GuardianCast.stand) */
   guideStand() { return this.cast.stand?.(this.g); }
+  guideCorner() { return this.cast.corner; }
   /** (ENG-W6BASKET: GuardianCast.wants) */
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { this.guideFaces(out); const w = this.cast.wants?.(this.g); if (w) out.push(...w); }
   /** HIS FACE AND HIS OPEN WORDS, of every guardian by itself (the lead, 12-30): no card of Dot's lies on them, and she does not hover there. (She hung on the Queen's brow, and before the Cat's words for 1.5 s) */
