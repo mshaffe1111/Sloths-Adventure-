@@ -11,7 +11,7 @@ export const WORDS_97 = {
   dot: "Sit straight. I didn't raise you to slouch. I didn't raise you.", flicker: "The mountain snores. I've heard worse. I live with Dot.",
 } as const;
 /** everything Dot says of the trees (bentTreePiece.ts `line`; drafts no more: the lead's yes, 12-29) */
-export const TREE_WORDS = ['Pull back... and let go!', 'A little further back...', 'Further back... and wait for it.', 'Not so far...', 'Wait... it breathes.', 'Hold on tight... then it breathes.', 'Hold it softly... then it breathes.', 'Softly... somebody is asleep.', 'Softly... and wait for the wind.'] as const;
+export const TREE_WORDS = ['Pull back... and let go!', 'Slide your thumb back. Then lift it.', 'A little further back...', 'Further back... and wait for it.', 'Not so far...', 'Wait... it breathes.', 'Hold on tight... then it breathes.', 'Hold it softly... then it breathes.', 'Softly... somebody is asleep.', 'Softly... and wait for the wind.'] as const;
 
 export function level97Layout(s: Setting): DirectLayout {
   const L = bentPaintLayout(s), F = wholeTrees()[0].floor, band: [number, number] = [F - 280, F + 100];

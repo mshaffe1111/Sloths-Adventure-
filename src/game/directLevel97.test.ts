@@ -16,7 +16,10 @@ import { validateStage } from './levelCheck.ts';
 import { levelConfig, RealPlay } from './realPlay.ts';
 import { stageBackdropStem } from './stageBackdrops.ts';
 import { generateStage } from './stageGenerator.ts';
-import type { BentTreePiece } from './pieces/bentTreePiece.ts';
+import { SLIDE, type BentTreePiece } from './pieces/bentTreePiece.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { forgetSent } from './tipMemory.ts';
+import { GuideQueue, TIPS_GAP_MS } from './dotGuide.ts';
 
 const ID = '9-7', SETS = ['normal', 'easy'] as const;
 for (const s of SETS) test(`${s}: the game lays the painted level, whole, nothing gray and nobody of the old one; the level check has nothing against it; two hands play it to its end and no heart is lost`, { timeout: 180_000 }, () => {
@@ -32,7 +35,7 @@ test('its card, its goal, its map word, its sky, its clue; no clock', () => {
 });
 test('every line of the level stands in her list, and none that nobody says; what she says of the trees is eight words at the most', () => {
   assert.deepEqual(DOT_LINES.filter((q) => q[1] === ID).map((q) => q[4]).sort(), [WORDS_97.dot, WORDS_97.flicker, ...TREE_WORDS].sort());
-  const code = fs.readFileSync(new URL('./pieces/bentTreePiece.ts', import.meta.url), 'utf8').match(/get line\(\)[\s\S]*?\n {2}}\n/)![0]; assert.deepEqual([...new Set([...code.matchAll(/'([A-Z][^']+[!.])'/g)].map((q) => q[1]))].sort(), [...TREE_WORDS].sort());
+  const code = fs.readFileSync(new URL('./pieces/bentTreePiece.ts', import.meta.url), 'utf8').match(/get line\(\)[\s\S]*?\n {2}}\n/)![0]; assert.deepEqual([...new Set([...[...code.matchAll(/'([A-Z][^']+[!.])'/g)].map((q) => q[1]), 'Pull back... and let go!', SLIDE])].sort(), [...TREE_WORDS].sort()); // (the pull is PULL there, and SLIDE takes turns with it)
   for (const w of TREE_WORDS) assert.ok(w.split(' ').length <= 8, w);
 });
 test('both lines of the way are heard in the game, each where it belongs: Dot before the first sleeper, Flicker on the back of the second; neither while he only stands there, and she is done before he is at the tree', () => {
@@ -44,6 +47,17 @@ test('both lines of the way are heard in the game, each where it belongs: Dot be
     assert.ok(at(WORDS_97.dot)!.x < 540, `${at(WORDS_97.dot)!.x}`); assert.ok(at(WORDS_97.flicker)!.x > 940 && at(WORDS_97.flicker)!.x < 1410, `${at(WORDS_97.flicker)!.x}`); assert.equal(P.at, first);
   }
   setDifficulty('normal');
+});
+test('ON THE PAGE: four minutes on the first tree and never a pull, and Dot comes back to him every twenty seconds to the end, in two ways of saying it (the lead, 12-31)', () => {
+  for (const s of SETS) {
+    setDifficulty(s); forgetSent(); const r = new RealPlay(ID, 1), P = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'bentTree') as unknown as BentTreePiece, Q = new GuideQueue(true, TIPS_GAP_MS), seen: Array<{ t: number; w: string }> = [], cb = (r.e as unknown as { callbacks: { onGuide?: (t: string, secs: number, gone?: boolean, o?: object) => void } }).callbacks; let ms = 3000, was = '';
+    cb.onGuide = (t, _s, gone, o) => { if (gone) return; const l = engineGuideLine(t, ID, o ?? {}); if (l) Q.push(l, ms); };
+    Object.assign(r.p, { x: P.rows[0].x, y: P.rows[0].floor, vx: 0, vy: 0, grounded: true });
+    for (let k = 0; k < 240 * 30; k++) { r.frame({}); ms += 1000 / 30; const c = Q.tick(ms, { danger: false, moveCount: () => 0 }), w = c?.line.text ?? ''; if (w && w !== was) seen.push({ t: (ms - 3000) / 1000, w }); was = w; }
+    assert.equal(P.at, P.rows[0], 'he sits there'); const his = seen.filter((q) => q.w === 'Pull back... and let go!' || q.w === SLIDE); assert.ok(his.length >= 10, `${s}: ${JSON.stringify(seen)}`);
+    for (let i = 1; i < his.length; i++) assert.ok(his[i].t - his[i - 1].t < 32, `${s}: nothing from ${his[i - 1].t.toFixed(0)} to ${his[i].t.toFixed(0)} s`); assert.ok(240 - his.at(-1)!.t < 32, `${s}: the last at ${his.at(-1)!.t.toFixed(0)} s`); assert.ok(his.some((q) => q.w === SLIDE));
+  }
+  setDifficulty('normal'); forgetSent();
 });
 test('every picture of its own is on the list the level waits for, on both settings', () => {
   const L = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }; for (const at of [0, 1]) { const has = L.levels[ID][at].map((i) => L.files[i]); for (const f of ['w9/w9-bent.webp', 'w9/ground-ash.webp', 'backdrops/w9dusk-far.webp', 'pickups/petal.webp'] /* (Dot's own picture is there since the title: she speaks in every level) */) assert.ok(has.includes(f), `${f}, ${at ? 'Easy' : 'Normal'}`); }
