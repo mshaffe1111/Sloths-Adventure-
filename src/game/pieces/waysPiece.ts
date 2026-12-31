@@ -16,7 +16,8 @@ import { drawSentryMan, sentryLight, warmLights, warmSentries } from '../sentryA
 import { atTop, WAYS, crackHolds, harks, newWays, restWays, shutHolds, inWind, showNow, slotLit, spotNear, stepWays, stoneHolds, windOf, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
 import { drawCollectible, drawHeroSloth } from '../vectorArt.ts';
 import { drawCrack, drawDark, drawEndDoor, drawFloorFace, drawHalo, drawShutter, drawSlot, drawLift, drawSpot, drawStone, drawTower, TOWER_SEES, drawSpray, drawWave, drawWind, painted, pushing } from '../waysArt.ts';
-import { loadTower } from '../towerStone.ts';
+import { loadHall } from '../hallStone.ts';
+import { loadLights, loadTower } from '../towerStone.ts';
 import { loadWalls, towerBeam, towerSight } from '../towerWalls.ts';
 
 /** the picture opens this wide for the tower, times the usual upright one */
@@ -48,8 +49,8 @@ export class WaysPiece implements StagePiece {
   /** how far each of them leans to look: down 1, up -1 */
   private readonly leans: number[] = [];
   readonly rows: readonly WaysLaid[];
-  constructor(laid: readonly WaysLaid[], private readonly out: { x: number; y: number }, private readonly petals: readonly Collectible[] = [], private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }> = [], private readonly at: { worldIndex: number; miniIndex: number } = { worldIndex: 1, miniIndex: 1 }) { const rows = laid.map((r) => (r.asleep === 'unthanked' ? { ...r, asleep: wasThanked() ? undefined : (true as const) } : r)); this.rows = rows; /* (a petal in the dark is drawn by the tower, over its dark, as the engine draws all the others) */ for (const c of petals) if (rows.some((r) => r.dark && c.x > r.dark.x0 && c.x < r.dark.x1 && c.y > r.dark.y0 && c.y < r.dark.y1)) c.own = true; this.runs = rows.map(newWays); this.men = rows.map((r, i) => this.man(r, i)); this.rung = rows.map((r) => r.stones.map(() => NaN)); warmSentries(); loadTower(); loadWalls(); }
-  settle() { warmSentries(); warmLights(); loadTower(); loadWalls(); }
+  constructor(laid: readonly WaysLaid[], private readonly out: { x: number; y: number }, private readonly petals: readonly Collectible[] = [], private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }> = [], private readonly at: { worldIndex: number; miniIndex: number } = { worldIndex: 1, miniIndex: 1 }) { const rows = laid.map((r) => (r.asleep === 'unthanked' ? { ...r, asleep: wasThanked() ? undefined : (true as const) } : r)); this.rows = rows; /* (a petal in the dark is drawn by the tower, over its dark, as the engine draws all the others) */ for (const c of petals) if (rows.some((r) => r.dark && c.x > r.dark.x0 && c.x < r.dark.x1 && c.y > r.dark.y0 && c.y < r.dark.y1)) c.own = true; this.runs = rows.map(newWays); this.men = rows.map((r, i) => this.man(r, i)); this.rung = rows.map((r) => r.stones.map(() => NaN)); warmSentries(); loadHall(); /* (his crown) */ loadTower(); loadLights(); loadWalls(); }
+  settle() { warmSentries(); warmLights(); loadTower(); loadLights(); loadWalls(); }
   private man(_r: WaysLaid, i: number): Man { const s = this.runs[i]; return { row: { x: s.x, floor: s.y, flower: true }, x: s.x, y: s.y, face: s.face, phase: 'awake', t: 0, eyes: 1, moss: 0, down: 0, looksDown: false, goes: false, gone: 0, dust: 0, gift: null, given: false, ...REST }; }
   /** the thick wall, from its outer face to its inner one: what they push at from each side */
   private wall(r: WaysLaid): readonly [number, number] { const w = r.stands.map((q) => q.wall); return [Math.min(...w), Math.max(...w)]; }

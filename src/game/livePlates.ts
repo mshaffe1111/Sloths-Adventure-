@@ -53,11 +53,19 @@ export function liveFrameAt(n: number, fps: number, t: number): { a: number; b: 
   return { a, b: (a + 1) % n, u: f - a };
 }
 
+/** a painting whose top is drawn taller (storyArt.ts drawPlate): over the height `at` everything is `k` times as far from it as it was painted */
+export interface Bend { at: number; k: number }
+/** a rectangle of it (its top, its height) in the pieces it is drawn in: [from, to: shares of its picture; its top; its height] */
+export function bent(y: number, h: number, bend?: Bend): Array<[number, number, number, number]> {
+  if (!bend || y >= bend.at) return [[0, 1, y, h]];
+  const up = Math.min(h, bend.at - y), high: [number, number, number, number] = [0, up / h, bend.at - (bend.at - y) * bend.k, up * bend.k];
+  return up < h ? [high, [up / h, 1, bend.at, h - up]] : [high];
+}
 /**
  * draws the moving parts over a plate that was drawn at (px, py) with scale s (plate pixels to screen). Returns false when the plate has no clip,
  * the switch is off or the sheet is still loading (the still painting alone is then right).
  */
-export function drawLivePlate(ctx: CanvasRenderingContext2D, key: string, px: number, py: number, s: number, t: number): boolean {
+export function drawLivePlate(ctx: CanvasRenderingContext2D, key: string, px: number, py: number, s: number, t: number, bend?: Bend): boolean {
   const L = LIVE_PLATES[key];
   // (a phone the frame governor has stepped down shows the still painting: the moving parts are the first thing to go)
   if (!L || !heroClipsEnabled() || learned.quality > 0) return false;
@@ -72,11 +80,12 @@ export function drawLivePlate(ctx: CanvasRenderingContext2D, key: string, px: nu
   ctx.save();
   ctx.imageSmoothingEnabled = true;
   const [ax, ay] = at(a);
-  ctx.drawImage(im, ax, ay, L.w, L.h, dx, dy, dw, dh);
+  const parts = bent(dy, dh, bend), lay = (x: number, y: number) => { for (const [f, g, v, q] of parts) ctx.drawImage(im, x, y + f * L.h, L.w, (g - f) * L.h, dx, v, dw, q); };
+  lay(ax, ay);
   if (u > 0.02) {
     const [bx, by] = at(b);
     ctx.globalAlpha *= u;
-    ctx.drawImage(im, bx, by, L.w, L.h, dx, dy, dw, dh);
+    lay(bx, by);
   }
   ctx.restore();
   return true;

@@ -1,35 +1,19 @@
 /**
- * batArt — World 8's bat roosts (8-4 Bat Roosts, gen2/worlds/w8.ts 'roost'): the watcher (watcher.ts) of a roost stretch is drawn as
- * fruit bats in place of World 6's eagle, from the fruitbat sheets (fruitbatAnimData.ts):
- *   the roost   3-5 bats hanging under a painted roost branch (props-made/w8roost 'roost-branch') over the start of each watched stretch
- *               (W8Extras.roosts), each on its own clock, some flipped. Calm: hanging still, and a slow "z" drifting up from the roost (a
- *               small code touch: the clip's doze and sleep frames still read as eyes open at game size, the lead's review 2026-10-29,
- *               so the asleep tell is the "z" until Matt's sleeping-bat sheet comes). Waking (the watcher's warning) and sweeping: the
- *               wing flutter (the roost clip's frames 00-04), bat by bat
- *   the sweep   one bat on the flying cycle (fruitbat-fly, drawn at half its size), a faint glow on its eye (a small code touch), flies
- *               the watcher's pass and dives as the eagle did
- *   the hides   the watcher's bushes in World 8's dress: the tree hollow and the leaf curtain (drawW8Hide)
- * Everything draws false while its sheet loads (the eagle stands in for the sweep; the roost is scenery; the bush art for the hides).
+ * batArt — the fruit bats, from two sheets (fruitbatAnimData.ts): the hanging bat (3-9's want and its friends: drawHangBat), the flying one with a faint glow on its eye (friendsArt.ts), and a sleeper's "z". Everything
+ * draws false while its sheet loads. (World 8's old roosts, their painted boughs, the seed pods and the hiding places went with its old generator: ENG-W6LEAF, 12-30)
  */
 import { canvasLost } from './canvasLost.ts';
 import { makeCreatureAnim } from './creatureAnim.ts';
-import { FRUITBAT_ANIM, FRUITBAT_ANIM_UP, FRUITBAT_ANIM_URL, FRUITBAT_FLY, FRUITBAT_FLY_SEQ, FRUITBAT_FLY_URL, FRUITBAT_SEQ, W8C, W8C_URL, W8ROOST, W8ROOST_URL } from './fruitbatAnimData.ts';
-import { W8ROOST_B, W8ROOST_B_URL } from './w8DecorData.ts';
+import { FRUITBAT_ANIM, FRUITBAT_ANIM_UP, FRUITBAT_ANIM_URL, FRUITBAT_FLY, FRUITBAT_FLY_SEQ, FRUITBAT_FLY_URL, FRUITBAT_SEQ } from './fruitbatAnimData.ts';
 
 const ANIM = makeCreatureAnim(FRUITBAT_ANIM_URL, FRUITBAT_ANIM, FRUITBAT_SEQ, FRUITBAT_ANIM_UP);
 const FLY = makeCreatureAnim(FRUITBAT_FLY_URL, FRUITBAT_FLY, FRUITBAT_FLY_SEQ, 1);
-const BRANCH = makeCreatureAnim(W8ROOST_URL, W8ROOST, {}, 1);
-/** the roost sheet's second painting (props-made/w8roost-b): every other roost branch, and the loft's pile and open pod beside the first's */
-const BRANCH_B = makeCreatureAnim(W8ROOST_B_URL, W8ROOST_B, {}, 1);
-const DRESS = makeCreatureAnim(W8C_URL, W8C, {}, 1);
 /** the roost clip's frames: the wings open (flapping in), and hanging still */
 const FLAP = ['roost_00', 'roost_01', 'roost_02', 'roost_03', 'roost_04'];
 const HANG = (FRUITBAT_SEQ.roost ?? []).slice(5);
 /** a hanging bat about 70 px across (the clip frames are ~215 px); the flying one ~150 px wing to wing (its frames ~378 px, drawn 2x) */
 const ROOST_K = 0.33;
 const FLY_K = 0.4;
-/** the roost branch over the stretch's ground, how far apart the bats hang, the branch's width on screen */
-export const ROOST = { up: 185, apart: 72, branch: 340 } as const;
 /** the flying bat's eye in its frame (px from the anchor, before scaling): where the faint glow sits */
 const EYE = { x: 70, y: -22 } as const;
 
@@ -65,43 +49,6 @@ const hash01 = (x: number, salt: number): number => {
   return s - Math.floor(s);
 };
 
-/** start loading the sheets (a World 8 stage with roosts, as it starts) */
-export const warmBats = (): boolean => [ANIM.ready(), FLY.ready(), BRANCH.ready(), BRANCH_B.ready()].every(Boolean);
-
-/**
- * One roost over (x, ground y): `waking` 0 calm .. 1 sweeping (the watcher's phase). False while the sheets load (nothing drawn: the
- * roost is scenery)
- */
-export function drawRoost(ctx: CanvasRenderingContext2D, x: number, groundY: number, waking: number, t: number): boolean {
-  if (!ANIM.ready() || !BRANCH.ready()) return false;
-  const y = groundY - ROOST.up;
-  const n = 3 + Math.floor(hash01(x, 1) * 3);
-  const mid = x + 30 + ((n - 1) * ROOST.apart) / 2;
-  // (the painted branch, its foot (the anchor) at the bats' grip line, wide enough for the roost)
-  ctx.save();
-  ctx.translate(mid, y + 6);
-  if (hash01(x, 2) < 0.5) ctx.scale(-1, 1);
-  // (two branch paintings on each of two sheets: one of the four by place)
-  const sheet = hash01(x, 4) < 0.5 || !BRANCH_B.ready() ? BRANCH : BRANCH_B;
-  sheet.draw(ctx, hash01(x, 3) < 0.5 ? 'roost-branch' : 'roost-branch-b', ROOST.branch / 477);
-  ctx.restore();
-  for (let i = 0; i < n; i++) {
-    const bx = x + 30 + i * ROOST.apart + (hash01(x, 10 + i) - 0.5) * 16;
-    const clock = t + hash01(x, 20 + i) * 7;
-    // (waking: each bat flutters in turn, the first ones first)
-    const flutter = waking > i / (n + 1);
-    const name = flutter ? FLAP[Math.floor(clock * 10) % FLAP.length] : HANG[Math.floor(clock * 4) % HANG.length];
-    ctx.save();
-    ctx.translate(bx, y + 4);
-    if (hash01(x, 30 + i) < 0.4) ctx.scale(-1, 1);
-    ANIM.draw(ctx, name, ROOST_K);
-    ctx.restore();
-  }
-  // (asleep: a slow "z" drifting up from the roost, one at a time, fading out)
-  if (waking <= 0) drawDozeZ(ctx, mid + 20, y - 20, t, hash01(x, 40));
-  return true;
-}
-
 /** a sleeper's tell: a slow "z" drifting up from (x, y), one at a time, fading out (the roost's, 8-1's dozing boa) */
 export function drawDozeZ(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, phase = 0): void {
   // (two z's half a drift apart, so one always reads clearly on a phone: a single fading z was easy to miss in the stills)
@@ -121,55 +68,6 @@ export function drawDozeZ(ctx: CanvasRenderingContext2D, x: number, y: number, t
   ctx.restore();
 }
 
-/** the roost branch's walkable top, as a share of its frame's height (the moss on the log's top: 8-1's roost loft stands on it) */
-const BOUGH_TOP = 0.2;
-/** 8-1's roost loft (w8Rooms.ts loftRoom: a platform of style 'roost_branch'): Matt's painted roost branch as the bough itself, a little
- *  wider than the platform, its mossy top on the platform's top; false while the sheet loads (the kit's branch stands in) */
-export function drawRoostBough(ctx: CanvasRenderingContext2D, p: { x: number; y: number; width: number; id: number }): boolean {
-  if (!BRANCH.ready()) return false;
-  const f = W8ROOST['roost-branch'];
-  const k = (p.width * 1.12) / f.w;
-  ctx.save();
-  ctx.translate(Math.round(p.x + p.width / 2), Math.round(p.y + f.h * k * (1 - BOUGH_TOP)));
-  if (p.id % 2) ctx.scale(-1, 1);
-  (p.id % 3 === 1 && BRANCH_B.ready() ? BRANCH_B : BRANCH).draw(ctx, 'roost-branch', k);
-  ctx.restore();
-  return true;
-}
-
-/** 8-1's loft room's pebbles are World 8's seed pods (the roost sheet): one carried or flying, about 34 px long */
-export function drawSeedPod(ctx: CanvasRenderingContext2D, x: number, y: number, rot: number, scale = 1): boolean {
-  if (!BRANCH.ready()) return false;
-  ctx.save();
-  ctx.translate(x, y + 2);
-  if (rot) ctx.rotate(rot);
-  BRANCH.draw(ctx, 'seed-pod', (34 / 397) * scale);
-  ctx.restore();
-  return true;
-}
-
-/**
- * the pile they come from, its foot on the ground at (x, y): the roost sheet's big seed pile behind, the second painting's small pile in
- * front of it, and a split-open pod leaning at its side (the seeds he throws are what spilled out of it)
- */
-export function drawSeedPile(ctx: CanvasRenderingContext2D, x: number, y: number): boolean {
-  if (!BRANCH.ready()) return false;
-  ctx.save();
-  ctx.translate(x - 22, y + 4);
-  BRANCH.draw(ctx, 'seed-pile', 0.2);
-  ctx.restore();
-  ctx.save();
-  ctx.translate(x + 30, y + 4);
-  ctx.rotate(0.35);
-  BRANCH.draw(ctx, 'seed-pod-open', 0.13);
-  ctx.restore();
-  ctx.save();
-  ctx.translate(x - 40, y + 5);
-  (BRANCH_B.ready() ? BRANCH_B : BRANCH).draw(ctx, 'seed-pile-small', 0.2);
-  ctx.restore();
-  return true;
-}
-
 /** the flying bat at (x, y), facing `dir`; false while its sheet loads (the eagle stands in) */
 export function drawBatSweep(ctx: CanvasRenderingContext2D, x: number, y: number, dir: number, t: number): boolean {
   if (!FLY.ready()) return false;
@@ -184,21 +82,6 @@ export function drawBatSweep(ctx: CanvasRenderingContext2D, x: number, y: number
     ctx.globalCompositeOperation = 'lighter';
     ctx.drawImage(glow, EYE.x * FLY_K - GLOW.r, EYE.y * FLY_K - GLOW.r, GLOW.r * 2, GLOW.r * 2);
   }
-  ctx.restore();
-  return true;
-}
-
-/**
- * A roost stretch's hiding place in World 8's painted dress (w8c 'tree-hollow', 'leaf-curtain'), standing on the bush's ground, as wide
- * as the bush and a little more; see-through while he is inside, so he stays readable. False while the sheet loads (the bush art stands in)
- */
-export function drawW8Hide(ctx: CanvasRenderingContext2D, b: { x: number; w: number; y: number }, look: string, inside: boolean): boolean {
-  const f = W8C[look];
-  if (!f || !DRESS.ready()) return false;
-  ctx.save();
-  ctx.globalAlpha = inside ? 0.6 : 1;
-  ctx.translate(b.x + b.w / 2, b.y + 6);
-  DRESS.draw(ctx, look, (b.w * 1.25) / f.w);
   ctx.restore();
   return true;
 }

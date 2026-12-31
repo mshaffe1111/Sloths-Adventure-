@@ -236,6 +236,26 @@ test("a ride IS the way (the lead, 12-22): with the trolley away, his best doubl
   });
 });
 
+test('... and nobody throws him over it either: unshielded, leaping into the hot tea halfway, at every moment of the butler\'s round, pressing jump once more as it hits him: a heart is gone and he falls; both settings', () => {
+  for (const s of SETTINGS) played(s, () => {
+    let hits = 0;
+    for (const [n, g] of MARKS_56[s].rides.entries()) for (const lip of [0, 12]) for (let k = 12; k <= 52; k += 8) for (const wait of n ? [0, 15, 30, 45, 60, 75, 90] : [0]) for (const more of [false, true]) {
+      const sim = new RealPlay('5-6', 1), body = sim.platforms.find((q) => q.id === (sim.e as unknown as { w5: { trolleyView: ReadonlyArray<{ tr: { body?: number } }> } }).w5.trolleyView[n].tr.body)!;
+      sim.safe = false; sim.stand(g.x0 - 265, g.y); for (let i = 0; i < wait; i++) sim.frame({});
+      const hp = sim.p.hp; let up = -1, hit = -1;
+      for (let f = 0; f < 400; f++) {
+        body.y = -9000; if (up < 0 && sim.p.x >= g.x0 + lip) up = f;
+        const second = up >= 0 && f === up + k, third = more && hit >= 0 && f === hit + 2;
+        sim.frame({ right: true, press: up === f || second || third, jump: up >= 0 && (f < up + k - 2 || f >= up + k) && !(more && f === hit + 1) });
+        if (hit < 0 && sim.p.hp < hp) { hit = f; hits++; }
+        if (up >= 0 && f > up + 4 && sim.p.grounded || sim.p.y > g.y + 60) break;
+      }
+      assert.ok(!(sim.p.x >= g.x1 - 20 && Math.abs(sim.p.y - g.y) < 6), `${s}, ride ${n + 1}: over, from +${lip}, second jump ${k} frames on, after ${wait} frames${hit >= 0 ? `, hit${more ? ' and pressed again' : ''}` : ''}`);
+    }
+    assert.ok(s === 'easy' || hits > 30, `${hits} hits`);
+  });
+});
+
 test('the turn, played as he finds it: he stands by the flower till the butler tips, ducks back under the cloth, and the late pour falls on the flower; as many peeks as it needs, and it stands; not once is he poured on', () => {
   for (const s of SETTINGS) played(s, () => {
     const M = MARKS_56[s], f = M.flowers[0], c = M.cloths.find((q) => q.id === 'flowercloth')!;

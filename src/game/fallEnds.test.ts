@@ -38,7 +38,9 @@ import { hallRests } from './hallView.ts';
 import { stageAt, TIDE, type TideRow } from './tide.ts';
 import type { TideNow } from './pieces/tidePiece.ts';
 
-const PRICED = generateAllLevels().filter((l) => { const s = generateStage(l); return !!s.fallPrice && s.waterY === undefined && !hallRests(s) /* (the Golem's halls put him back by themselves, each to its own start: hall.test.ts "every fall ends") */; }).map((l) => l.id);
+/** a guardian's shut room (5-10): one ground from end to end of it, and nothing is ever under that: there is no fall in it to ask about. Held to it by a test of its own, below */
+const shutRoom = (s: ReturnType<typeof generateStage>) => !!s.guardian && !!s.endsSelf && s.platforms.some((p) => p.x <= 0 && p.x + p.width >= Math.max(...s.platforms.map((q) => q.x + q.width)));
+const PRICED = generateAllLevels().filter((l) => { const s = generateStage(l); return !!s.fallPrice && s.waterY === undefined && !shutRoom(s) && !hallRests(s) /* (the Golem's halls put him back by themselves, each to its own start: hall.test.ts "every fall ends") */; }).map((l) => l.id);
 const HOLE = 120;
 /** a wall he cannot jump (px: 5-9's own, its lowest) */
 const WALL = 220;
@@ -317,6 +319,13 @@ test('every level whose drops have a price and that has no water: a fall ends, a
   assert.deepEqual(bad, []);
 });
 
+test('a guardian\'s shut room has no fall in it: wherever he is let go, up to its walls, both ways up, he is on its ground or on a floor of it soon, and no life and no heart is gone', () => {
+  const shut = generateAllLevels().filter((l) => shutRoom(generateStage(l))).map((l) => l.id); assert.ok(shut.length > 0, 'one at least');
+  for (const id of shut) for (const [w, h] of [[390, 844], [844, 390]]) { const sim = new RealPlay(id, 1), e = sim.e as unknown as { viewCssW: number; viewCssH: number; applyZoom(): void; lives: number }; Object.assign(e, { viewCssW: w, viewCssH: h }); e.applyZoom(); sim.frame({});
+    const walls = sim.platforms.filter((p) => !p.broken && p.height > 400 && p.y < 200), /* (1-10 has no walls: there the level's own ends; without them this counted from minus infinity and never ended) */ x0 = Math.max(0, ...walls.filter((p) => p.x <= 0).map((p) => p.x + p.width)), x1 = Math.min(Math.max(...sim.platforms.map((p) => p.x + p.width)), ...walls.filter((p) => p.x > 0).map((p) => p.x)), ground = Math.max(...sim.platforms.map((p) => p.y)), hp = sim.p.hp, lives = e.lives;
+    for (let x = x0 + 20; x <= x1 - 20; x += 24) { sim.fly(x, 260, 0, 60, 0); let on = -1; for (let i = 0; i < 90 && on < 0; i++) { sim.frame({}); if (sim.p.grounded) on = sim.p.y; } assert.ok(on > 0 && on <= ground + 1, `${id} ${w} x ${h}, let go at ${x.toFixed(0)}: he is at ${sim.p.x.toFixed(0)}, ${sim.p.y.toFixed(0)}`); assert.equal(e.lives, lives); assert.equal(sim.p.hp, hp); }
+  }
+});
 test('planted: the put-back taken out of the engine: a hole he never comes back from is caught', () => {
   for (const id of PRICED) if (fallFaults(id, 'no put-back').some((f) => /the hole at/.test(f))) return;
   assert.fail('no level went red');

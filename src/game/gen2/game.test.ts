@@ -167,7 +167,7 @@ test("a World 6 gen2 stage loads World 6's kit, the kit pieces for its room, and
   const on = { hand: true, paint: true, ctest: false };
   for (const id of Object.keys(GEN2_STAGES).filter((k) => k.startsWith('6-'))) {
     const sheets = stageSheets(lv(id), on);
-    assert.deepEqual(sheets.slice(0, 2), ['kit:1', 'kit:6'], id);
+    assert.deepEqual(sheets.slice(0, 1), ['kit:6'], id);
     assert.equal(sheets.includes('kit-pieces'), (W6_ROOM_STAGES as readonly string[]).includes(id), `${id}: the kit pieces exactly when it has a room`);
     // (the water signs and the dirty, fast water have sheets of their own: stageSheets.ts water-signs, bad-water)
     assert.equal(sheets.includes('water-signs'), gen2Water(id), `${id}: the water signs exactly when it has water`);
@@ -180,7 +180,7 @@ test("a World 7 gen2 stage loads World 7's kit, the kit pieces for its room, and
   const on = { hand: true, paint: true, ctest: false };
   for (const id of Object.keys(GEN2_STAGES).filter((k) => k.startsWith('7-'))) {
     const sheets = stageSheets(lv(id), on);
-    assert.deepEqual(sheets.slice(0, 2), ['kit:1', 'kit:7'], id);
+    assert.deepEqual(sheets.slice(0, 1), ['kit:7'], id);
     assert.equal(sheets.includes('kit-pieces'), (W7_ROOM_STAGES as readonly string[]).includes(id), `${id}: the kit pieces exactly when it has a room`);
     assert.equal(sheets.includes('water-signs'), gen2Water(id), `${id}: the water signs exactly when it has water`);
     assert.equal(sheets.includes('bad-water'), gen2Water(id), `${id}: the dirty water exactly when it has water`);
@@ -192,7 +192,7 @@ test("a World 8 gen2 stage loads World 8's kit, the world's animals, and the kit
   const on = { hand: true, paint: true, ctest: false };
   for (const id of Object.keys(GEN2_STAGES).filter((k) => k.startsWith('8-'))) {
     const sheets = stageSheets(lv(id), on);
-    assert.deepEqual(sheets.slice(0, 2), ['kit:1', 'kit:8'], id);
+    assert.deepEqual(sheets.slice(0, 1), ['kit:8'], id);
     assert.equal(sheets.includes('kit-pieces'), (W8_ROOM_STAGES as readonly string[]).includes(id), `${id}: the kit pieces exactly when it has a room`);
     assert.ok(!sheets.includes('water-signs') && !sheets.includes('bad-water') && !gen2Water(id), `${id}: no water in the treetops`);
     for (const f of ['ocelot', 'jaguar', 'boa', 'tayra', 'harpy']) assert.ok(sheets.includes(`foe:${f}`), `${id}: foe:${f}`);

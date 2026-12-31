@@ -201,8 +201,6 @@
   "bosses/thornbark-anim-1.webp": 2532590,
   "bosses/thornbark-anim-2.webp": 2269086,
   "bosses/thornbark-anim-3.webp": 155088,
-  "lairs/lair-queen-calm.webp": 120398,
-  "lairs/lair-queen-rage.webp": 118032,
   "lairs/lair-reaver-calm.webp": 134506,
   "lairs/lair-reaver-rage.webp": 126344,
   "lairs/lair-golem-calm.webp": 106418,
@@ -211,7 +209,6 @@
   "lairs/lair-drake-rage.webp": 142300,
   "lairs/lair-general-calm.webp": 121420,
   "lairs/lair-general-rage.webp": 127378,
-  "lairs/lairplates-queen.webp": 1054552,
   "lairs/lairplates-reaver.webp": 1072270,
   "lairs/lairplates-golem.webp": 808046,
   "lairs/lairplates-drake.webp": 1215156,
@@ -223,14 +220,8 @@
   "gemini/general-armour-off.webp": 62920,
   "gemini/w10c-set-dressing.json": 726,
   "gemini/w10c-set-dressing.webp": 64336,
-  "gemini/w6a-puzzle.json": 861,
-  "gemini/w6a-puzzle.webp": 56162,
   "gemini/w6b-water-room-take2.json": 738,
   "gemini/w6b-water-room-take2.webp": 46414,
-  "gemini/w7a-puzzle-take2.json": 626,
-  "gemini/w7a-puzzle-take2.webp": 58298,
-  "gemini/w8a-puzzle.json": 861,
-  "gemini/w8a-puzzle.webp": 43208,
   "gemini/w9a-puzzle.json": 862,
   "gemini/w9a-puzzle.webp": 37366,
   "props-made/w10a.json": 1195,
@@ -239,22 +230,14 @@
   "props-made/w10b.webp": 58288,
   "props-made/w5a.json": 1006,
   "props-made/w5a.webp": 137004,
-  "props-made/w5b.json": 1164,
-  "props-made/w5b.webp": 102348,
   "props-made/w6c.json": 1061,
   "props-made/w6c.webp": 97308,
   "props-made/w6d.json": 1026,
   "props-made/w6d.webp": 102128,
-  "props-made/w7-plates.json": 589,
-  "props-made/w7-plates.webp": 13890,
   "props-made/w7b.json": 1047,
   "props-made/w7b.webp": 82106,
   "props-made/w7c.json": 1044,
   "props-made/w7c.webp": 134412,
-  "props-made/w8b.json": 1066,
-  "props-made/w8b.webp": 73232,
-  "props-made/w8c.json": 1064,
-  "props-made/w8c.webp": 134918,
   "props-made/w9b.json": 1061,
   "props-made/w9b.webp": 78124,
   "props-made/w9c.json": 1043,
@@ -277,10 +260,6 @@
   "props-made/w7c-b.webp": 137304,
   "props-made/w7var.json": 1029,
   "props-made/w7var.webp": 102004,
-  "props-made/w8c-b.json": 1069,
-  "props-made/w8c-b.webp": 88900,
-  "props-made/w8var.json": 1030,
-  "props-made/w8var.webp": 70630,
   "props-made/w9c-b.json": 1048,
   "props-made/w9c-b.webp": 86510,
   "props-made/w9var.json": 1028,
@@ -364,50 +343,6 @@
     },
     "pairs": []
    },
-   "w6a-puzzle": {
-    "data": "gemini/w6a-puzzle.json",
-    "sheet": "gemini/w6a-puzzle.webp",
-    "frames": {
-     "lever-up": [
-      179,
-      225
-     ],
-     "lever-down": [
-      179,
-      225
-     ],
-     "plate-up": [
-      281,
-      108
-     ],
-     "plate-down": [
-      281,
-      108
-     ],
-     "door-closed": [
-      256,
-      235
-     ],
-     "door-open": [
-      256,
-      235
-     ]
-    },
-    "pairs": [
-     [
-      "lever-up",
-      "lever-down"
-     ],
-     [
-      "plate-up",
-      "plate-down"
-     ],
-     [
-      "door-closed",
-      "door-open"
-     ]
-    ]
-   },
    "w6b-water-room-take2": {
     "data": "gemini/w6b-water-room-take2.json",
     "sheet": "gemini/w6b-water-room-take2.webp",
@@ -438,82 +373,6 @@
      ]
     },
     "pairs": []
-   },
-   "w7a-puzzle-take2": {
-    "data": "gemini/w7a-puzzle-take2.json",
-    "sheet": "gemini/w7a-puzzle-take2.webp",
-    "frames": {
-     "lever-up": [
-      245,
-      204
-     ],
-     "lever-down": [
-      245,
-      204
-     ],
-     "door-closed": [
-      274,
-      277
-     ],
-     "door-open": [
-      274,
-      277
-     ]
-    },
-    "pairs": [
-     [
-      "lever-up",
-      "lever-down"
-     ],
-     [
-      "door-closed",
-      "door-open"
-     ]
-    ]
-   },
-   "w8a-puzzle": {
-    "data": "gemini/w8a-puzzle.json",
-    "sheet": "gemini/w8a-puzzle.webp",
-    "frames": {
-     "lever-up": [
-      225,
-      226
-     ],
-     "lever-down": [
-      225,
-      226
-     ],
-     "plate-up": [
-      243,
-      132
-     ],
-     "plate-down": [
-      243,
-      132
-     ],
-     "door-closed": [
-      244,
-      256
-     ],
-     "door-open": [
-      244,
-      256
-     ]
-    },
-    "pairs": [
-     [
-      "lever-up",
-      "lever-down"
-     ],
-     [
-      "plate-up",
-      "plate-down"
-     ],
-     [
-      "door-closed",
-      "door-open"
-     ]
-    ]
    },
    "w9a-puzzle": {
     "data": "gemini/w9a-puzzle.json",
@@ -669,51 +528,6 @@
     },
     "pairs": []
    },
-   "w5b": {
-    "title": "World 5 puzzle pieces (silk lever, orchid plate, silk curtain door)",
-    "data": "props-made/w5b.json",
-    "sheet": "props-made/w5b.webp",
-    "frames": {
-     "lever-up": [
-      314,
-      268
-     ],
-     "lever-down": [
-      314,
-      268
-     ],
-     "plate-up": [
-      403,
-      83
-     ],
-     "plate-down": [
-      403,
-      83
-     ],
-     "door-closed": [
-      364,
-      425
-     ],
-     "door-open": [
-      364,
-      425
-     ]
-    },
-    "pairs": [
-     [
-      "lever-up",
-      "lever-down"
-     ],
-     [
-      "plate-up",
-      "plate-down"
-     ],
-     [
-      "door-closed",
-      "door-open"
-     ]
-    ]
-   },
    "w6c": {
     "title": "World 6 set dressing",
     "data": "props-made/w6c.json",
@@ -778,27 +592,6 @@
     },
     "pairs": []
    },
-   "w7-plates": {
-    "title": "World 7 pressure plate",
-    "data": "props-made/w7-plates.json",
-    "sheet": "props-made/w7-plates.webp",
-    "frames": {
-     "plate-up": [
-      352,
-      86
-     ],
-     "plate-down": [
-      352,
-      86
-     ]
-    },
-    "pairs": [
-     [
-      "plate-up",
-      "plate-down"
-     ]
-    ]
-   },
    "w7b": {
     "title": "World 7 platforms and blocks",
     "data": "props-made/w7b.json",
@@ -859,70 +652,6 @@
      "fig-roots": [
       463,
       403
-     ]
-    },
-    "pairs": []
-   },
-   "w8b": {
-    "title": "World 8 platforms",
-    "data": "props-made/w8b.json",
-    "sheet": "props-made/w8b.webp",
-    "frames": {
-     "shelf-fungus": [
-      449,
-      278
-     ],
-     "leaf-hammock": [
-      473,
-      274
-     ],
-     "rope-bridge": [
-      432,
-      154
-     ],
-     "bouncy-leaf": [
-      396,
-      373
-     ],
-     "knot-perch": [
-      346,
-      337
-     ],
-     "branch-fork": [
-      466,
-      161
-     ]
-    },
-    "pairs": []
-   },
-   "w8c": {
-    "title": "World 8 set dressing",
-    "data": "props-made/w8c.json",
-    "sheet": "props-made/w8c.webp",
-    "frames": {
-     "night-flowers": [
-      245,
-      320
-     ],
-     "bark-fungus": [
-      445,
-      234
-     ],
-     "firefly-leaf": [
-      260,
-      322
-     ],
-     "bird-nest": [
-      312,
-      377
-     ],
-     "leaf-curtain": [
-      471,
-      480
-     ],
-     "tree-hollow": [
-      395,
-      481
      ]
     },
     "pairs": []
@@ -1275,70 +1004,6 @@
     },
     "pairs": []
    },
-   "w8c-b": {
-    "title": "World 8 set dressing, second look",
-    "data": "props-made/w8c-b.json",
-    "sheet": "props-made/w8c-b.webp",
-    "frames": {
-     "night-flowers": [
-      251,
-      290
-     ],
-     "bark-fungus": [
-      439,
-      172
-     ],
-     "firefly-leaf": [
-      249,
-      325
-     ],
-     "bird-nest": [
-      350,
-      172
-     ],
-     "leaf-curtain": [
-      449,
-      411
-     ],
-     "tree-hollow": [
-      352,
-      467
-     ]
-    },
-    "pairs": []
-   },
-   "w8var": {
-    "title": "World 8 platform variants (its kit pieces, painted again)",
-    "data": "props-made/w8var.json",
-    "sheet": "props-made/w8var.webp",
-    "frames": {
-     "branch-b": [
-      433,
-      162
-     ],
-     "bank-b": [
-      442,
-      183
-     ],
-     "perch-b": [
-      430,
-      432
-     ],
-     "stump-b": [
-      441,
-      208
-     ],
-     "buttress-b": [
-      441,
-      366
-     ],
-     "fill-b": [
-      323,
-      430
-     ]
-    },
-    "pairs": []
-   },
    "w9c-b": {
     "title": "World 9 set dressing, second look",
     "data": "props-made/w9c-b.json",
@@ -1399,70 +1064,6 @@
      "fill-b": [
       442,
       286
-     ]
-    },
-    "pairs": []
-   },
-   "w8roost": {
-    "title": "World 8 bat roost: two short mossy roost branches (draw about 260 x 60), a seed pod, a pile, an open pod, a small pile (pods about 60 px)",
-    "data": "props-made/w8roost.json",
-    "sheet": "props-made/w8roost.webp",
-    "frames": {
-     "roost-branch": [
-      477,
-      151
-     ],
-     "roost-branch-b": [
-      484,
-      152
-     ],
-     "seed-pod": [
-      219,
-      397
-     ],
-     "seed-pile": [
-      448,
-      293
-     ],
-     "seed-pod-open": [
-      223,
-      384
-     ],
-     "seed-pile-small": [
-      410,
-      181
-     ]
-    },
-    "pairs": []
-   },
-   "w8roost-b": {
-    "title": "World 8 bat roost, second look (the other img2img take of the same pieces)",
-    "data": "props-made/w8roost-b.json",
-    "sheet": "props-made/w8roost-b.webp",
-    "frames": {
-     "roost-branch": [
-      471,
-      131
-     ],
-     "roost-branch-b": [
-      479,
-      131
-     ],
-     "seed-pod": [
-      218,
-      378
-     ],
-     "seed-pile": [
-      463,
-      296
-     ],
-     "seed-pod-open": [
-      221,
-      387
-     ],
-     "seed-pile-small": [
-      398,
-      176
      ]
     },
     "pairs": []

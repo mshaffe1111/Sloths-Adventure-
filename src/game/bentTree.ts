@@ -26,6 +26,8 @@ export interface BentTreeRow {
   ledge?: { x0: number; x1: number };
   /** AN OLD TREE, thick and stiff: it gives to a thumb less, and the breath alone does not move it. Only who HOLDS it bent as the breath begins has the breath with him: it takes hold then */
   old?: true;
+  /** A SLENDER TREE: the breath bends it further than another (BREATH.slim), seen as much when nobody pulls; so a soft pull of his is enough, with the wind */
+  slim?: true;
   /** IT HAS GROWN LEANING: left alone it stands bent so far to the right (to the left: minus; a part of the thumb's full bend). Pulled against that it gives so much less, pulled with it so much more; as
    *  far as it is SEEN bent he flies, as ever */
   lean?: number;
@@ -57,7 +59,9 @@ export const BENT = {
   /** nor by a thumb that slips as it lands: down and up this soon (ms), and no further than this (css px); nor by one that rests and creeps: under this much of a full bend */ slip: { ms: 450, px: 40 }, creep: 0.2,
 } as const;
 /** the breath (s): out, a still moment, in, a still moment; `adds`: at its height it bends every tree by this much of his thumb's full bend, all by itself */
-export const BREATH = { out: 1.6, hold: 0.35, in: 1.6, adds: 0.45 } as const;
+export const BREATH = { out: 1.6, hold: 0.35, in: 1.6, adds: 0.45, /** ... and a slender one by this much */ slim: 0.65 } as const;
+/** what the breath at its height adds to this tree's bend */
+export const addsTo = (r: { slim?: true }): number => (r.slim ? BREATH.slim : BREATH.adds);
 export const BREATH_ROUND = BREATH.out + BREATH.in + 2 * BREATH.hold;
 /** the breath at t: 1 blowing out (to the left) at its height, -1 drawing in, 0 still */
 export function breathAt(t: number): number {
@@ -130,8 +134,8 @@ export const HELP = { after: 4, few: 2, long: 7, comes: 0.25 } as const;
 /** a tree's leaves take him out of the air when he comes this near their middle, which is this far over the tip (px, from his middle, `mid` over his feet) */
 export const CROWN = { r: 60, over: 14, mid: 36, /** an old tree's is wider */ old: 20 } as const;
 /** a pull and the breath together: one bend. An old tree: `took`, the breath had hold of it as it began */
-export function withBreath(p: Bend, breath: number, old = false, took = false, lean = 0): Bend {
-  const s = lean + (old ? p.side * p.k * OLD.gives - (took ? OLD.adds * breath : 0) : p.side * p.k - BREATH.adds * breath);
+export function withBreath(p: Bend, breath: number, old = false, took = false, lean = 0, /** addsTo(row) */ adds: number = BREATH.adds): Bend {
+  const s = lean + (old ? p.side * p.k * OLD.gives - (took ? OLD.adds * breath : 0) : p.side * p.k - adds * breath);
   return { k: Math.abs(s), side: s < 0 ? -1 : 1 };
 }
 /** the tip, bent (from the foot) */
@@ -159,7 +163,7 @@ export function throwOf(row: BentTreeRow, b: Bend): { vx: number; up: number } {
   return { vx: -b.side * Math.cos(BENT.slope) * v, up: Math.sin(BENT.slope) * v };
 }
 /** the bend that throws him `dx` px off, onto a floor `up` px over the tree's own; null: none up to `most` */
-export function bendFor(row: BentTreeRow, dx: number, up: number, most = 1 + BREATH.adds): Bend | null {
+export function bendFor(row: BentTreeRow, dx: number, up: number, most = 1 + addsTo(row)): Bend | null {
   for (let k = 0.05; k <= most + 1e-6; k += 0.01) { const t = throwOf(row, { k, side: -1 }), x = landsAt(t.vx, t.up, BENT.tall - up); if (x !== null && x >= Math.abs(dx)) return { k, side: dx > 0 ? -1 : 1 }; }
   return null;
 }

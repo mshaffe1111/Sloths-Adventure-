@@ -25,6 +25,8 @@ export const pressKeep = (easy: boolean): number => (easy ? FORGIVE.easy.buffer 
 
 /** a flick: so far (px) in the last so many ms before the finger lifts */
 const FLICK = { far: 28, within: 170 } as const;
+/** a TUG: a finger comes down, and within so many ms goes so far (px) straight down, twice as far as sideways; in the left half, where a thumb lands to steer and slips, further. A finger that has been there longer never tugs, however it slides (ENG-W89) */
+export const TUG = { within: 450, far: 30, left: 52, straight: 1.7 } as const;
 const TOUCH_EVENTS = ['touchstart', 'touchmove', 'touchend', 'touchcancel'] as const;
 
 const FOUR_WAYS: readonly FourWayDir[] = ['left', 'right', 'up', 'down'];
@@ -72,6 +74,8 @@ export class InputEngine {
   public atVine = false;
   /** he climbs one of several vines side by side, and there is one to push him to on this side (vineField.ts; touchGestures.ts onField) */
   public onField: 'left' | 'right' | 'both' | null = null;
+  /** ... and he hangs at their top, where a side pressed takes him out over it (touchGestures.ts fieldTop) */
+  public fieldTop = false;
   /** how many steps the game has taken, each of which has read what is held (touchGestures.ts steps) */
   public steps = 0;
   /** the engine says he stands inside a bush (or fern) a watcher's stretch hides him in: there a slide down hides him even mid-run */
@@ -246,7 +250,21 @@ export class InputEngine {
   /** (only where something of the stage asks for them: StagePiece.wantsFlicks) */
   public readFlicks = false;
   private trails = new Map<number, Array<{ t: number; x: number; y: number }>>();
+  /** the tugs so far, each told as it is far enough, not at the lift (PieceHost.tug) */
+  public tugs = 0;
+  /** (only where something of the stage asks for them: StagePiece.wantsTugs) */
+  public readTugs = false;
+  private born = new Map<number, { t: number; x: number; y: number }>();
+  private seeTugs(e: TouchEvent) {
+    for (const f of Array.from(e.changedTouches ?? [])) {
+      if (e.type === 'touchstart') { this.born.set(f.identifier, { t: e.timeStamp, x: f.clientX, y: f.clientY }); continue; }
+      const b = this.born.get(f.identifier); if (!b) continue; const dy = f.clientY - b.y;
+      if (e.type !== 'touchcancel' && e.timeStamp - b.t <= TUG.within && dy >= (b.x < window.innerWidth / 2 ? TUG.left : TUG.far) && dy >= Math.abs(f.clientX - b.x) * TUG.straight) { this.tugs++; this.born.delete(f.identifier); }
+      else if (e.type === 'touchend' || e.type === 'touchcancel') this.born.delete(f.identifier);
+    }
+  }
   private countTouches = (e: TouchEvent) => {
+    if (this.readTugs) this.seeTugs(e); else if (this.born.size) this.born.clear();
     this.touchesDown = e.touches?.length ?? 0;
     this.resting.see(Array.from(e.touches ?? []), performance.now(), window.innerWidth);
     if (!this.readFlicks) { if (this.trails.size) this.trails.clear(); return; }

@@ -67,7 +67,7 @@ export const STAGE_LINES: Record<string, string> = {
   '2-7': 'Took the post up the mill-race, came down the weir, and raced the mailman home. The URGENT one stayed in his bag.',
   '2-8': "The water rose the moment I stepped in. Little ones out first. Then I remembered I don't swim.",
   '2-9': "The whole court danced to the king's drum. I danced too, on the beat, mostly. Then I rang his bell.",
-  '2-10': 'Told the king his crown suited him. It did. Then I put him upside down in his own mud.',
+  '2-10': 'Told the king his crown suited him. It did. Then I put him upside down in his own river.',
   // World 3 · Mossy Grotto
   '3-1': "Followed the glowworm light down into the grotto. I'm dim, but I'm steady. It was enough today.",
   '3-2': 'Ocelots never look up, so I went along the ceiling. Finally, a puzzle made for me.',
@@ -78,7 +78,7 @@ export const STAGE_LINES: Record<string, string> = {
   '3-7': "Past the dead end, something hummed. We went the long way round to find it. The long way is my best way.",
   '3-8': "Threw a glow-bead up and climbed after it, eight times. Dot calls it a trick. I'm just good at waiting.",
   '3-9': "Everyone was running the other way. Most only needed something small. The cub needed somebody to sit with. I'm good at sitting.",
-  '3-10': "Outwaited the Prowler in the dark. Two hours. I've waited longer than that for a vine to end.",
+  '3-10': "The Prowler can't leave a light alone. He says he was only stretching. I said of course you were.",
   // World 4 · Mist Cascades
   '4-1': 'That was never the Prowler. That was the General, using him like a hand. I climbed back up anyway.',
   '4-2': 'Opened a leaf and drifted across the falls. Turns out falling is fine, if you do it slowly.',
@@ -90,7 +90,7 @@ export const STAGE_LINES: Record<string, string> = {
   '4-7': "Slid down the whole mountain on wet moss. The quickest I've ever been anywhere was down.",
   '4-8': 'Five floors of lookouts. The last one dropped its horn into the mist.',
   '4-9': "Round and round her spire, all the way up. I only looked down once.",
-  '4-10': "Put the Sky Sovereign on the ground. She is never on the ground. Dot is telling everybody.",
+  '4-10': "Stood on the Sky Sovereign. Said excuse me. In the end she came down by herself, for an egg. Dot is telling everybody.",
   // World 5 · Orchid Sanctuary
   '5-M': "Meeca's night, not mine. She learned every rule here the hard way, then carved them on the trees for me.",
   '5-1': "Everything here is soft, and I'm not to sit on any of it. Typical.",
@@ -102,7 +102,7 @@ export const STAGE_LINES: Record<string, string> = {
   '5-7': "They all sat down for just a minute. There's moss on them. I went up on my toes. I did not sit.",
   '5-8': "She told me not to stop, and it was the only place she did.",
   '5-9': "I was asked to sit eleven times. I counted, so I wouldn't.",
-  '5-10': "Fifty years of her webs, and I walked straight through them. I still didn't eat the cake.",
+  '5-10': "I caught her cups. Then I sat down. I would like that written down.",
   // World 6 · Deep Mangrove
   '6-1': "A lunch bell, and I wasn't the lunch. I swam where it was clear and hopped where it wasn't.",
   '6-2': 'Somebody in the water was hungrier than me. I gave him my fruit. He said excuse me.',
@@ -125,7 +125,7 @@ export const STAGE_LINES: Record<string, string> = {
   '7-8': 'Climbed to the top of the temple. Turned to tell Dot the view was good. A stone listened. Politely.',
   '7-9': 'I walked up and down on him all evening. He says it helped.',
   '7-10': 'The Golem called me fast. It took him a while to say it. I made him say it twice.',
-  'S-1': "Thornbark fought exactly like me, only meaner. I'd always wondered what I look like angry. Not great.",
+  'S-1': 'Ate my way through a hedge of thorns. It kept growing back. I kept coming back. It got tired first.',
   // World 8 · Twilight Treetops
   '8-1': "The sun went to bed and the leaves went with it. Somebody held the last ones open for me. I didn't see who.",
   '8-2': 'Fell asleep a lot today. Climbed up somebody enormous and stood on his eyelid. He woke up. It was me.',
@@ -147,7 +147,7 @@ export const STAGE_LINES: Record<string, string> = {
   '9-7': 'Flew up a snoring mountain, tree by tree. Somebody in the smoke flew it first. Arms too long. So are mine.',
   '9-8': "Followed Pell's thread up a tower. Something small did everything I did, a breath behind me. Good company.",
   '9-9': 'Put everything back where it goes. A table for two, and not one teacup. Then I knocked. Somebody large dropped some paper.',
-  '9-10': 'He lost his place in his own speech. I helped him find it. Then I put his fire out.',
+  '9-10': 'He lost his place in his own speech, so I helped. Then I put his fire out. He has mugs. Not one teacup.',
   // World 10 · Stormy Highlands Fortress
   '10-1': 'The door in the netting was exactly my width. Somebody measured me. I went through it anyway.',
   '10-2': "I didn't count the steps on the way up. Somebody at the top already is.",
@@ -333,7 +333,7 @@ export const WORLD_CLOSE: Record<number, string> = {
   2: "A whole village that tells people to wait, and I couldn't stay. Meeca would have liked them.",
   3: "The Prowler said sorry before the ledge went. He meant it. I'm keeping that.",
   4: 'Nothing climbs out of that gorge, they said. Somebody should tell the gorge.',
-  5: 'The loveliest place on the road, and I never sat down once. Meeca carved me the rules. I kept every one.',
+  5: 'The loveliest place on the road, and I sat down only once. I was asked. Meeca would let me have that one.',
   6: "The water was flat, the lunch was strict, and the satchel's lighter by one hummingbird.",
   7: 'A quiet place, with ten chairs and one more. I know whose the eleventh is now.',
   8: "One more guardian, then him. I counted on my claws. I didn't need many.",

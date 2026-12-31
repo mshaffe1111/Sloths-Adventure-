@@ -9,23 +9,26 @@ import { MATERIALS } from './pictures/materials.ts';
 type Stamp = { n: string; x: number; y: number; w: number; h: number; a: number };
 // (canvases that know which part they were cut from, and a pen that follows where it stands)
 const name = (sx: number, sy: number) => Object.entries(AT).find(([, p]) => p[0] === sx && p[1] === sy)?.[0] ?? '';
-class Cv { width = 0; height = 0; of = ''; private readonly g = pen(this).g; getContext() { return this.g; } }
+class Cv { width = 0; height = 0; of = ''; /** rubbed out of it, line by line: [y, how much] */ rub: number[][] = []; private readonly g = pen(this).g; getContext() { return this.g; } }
+const made: Cv[] = [];
 function pen(cv?: Cv) {
   const out: Stamp[] = []; let m = [1, 1, 0, 0]; const kept: number[][] = [];
   const g: Record<string, unknown> = {
     globalAlpha: 1, save() { kept.push([...m]); }, restore() { m = kept.pop()!; }, scale(a: number, b: number) { m = [m[0] * a, m[1] * b, m[2], m[3]]; }, translate(x: number, y: number) { m = [m[0], m[1], m[2] + x * m[0], m[3] + y * m[1]]; },
     drawImage(c: { of?: string }, ...q: number[]) {
       if (cv && !c.of && q.length === 8) { cv.of = name(q[0], q[1]); return; }
+      if (cv && c.of && q.length === 2) { cv.of = `${c.of} low`; made.push(cv); return; } // (a part laid whole on a canvas of its own, to be changed there)
       const [x, y, w, h] = q.length === 8 ? q.slice(4) : q; const X = x * m[0] + m[2], W = w * m[0];
       out.push({ n: c.of || 'floor', x: Math.min(X, X + W), y: y * m[1] + m[3], w: Math.abs(W), h: h * m[1], a: g.globalAlpha as number });
     },
   };
+  if (cv) g.fillRect = (_x: number, y: number) => { cv.rub.push([y, g.globalAlpha as number]); };
   const any = new Proxy(g, { get: (t, k) => (k in t ? t[k as string] : () => {}), set: (t, k, v) => { t[k as string] = v; return true; } });
   return { g: any as unknown as CanvasRenderingContext2D, out };
 }
 class Pic { onload: (() => void) | null = null; onerror: (() => void) | null = null; set src(_: string) { queueMicrotask(() => this.onload?.()); } }
 Object.assign(globalThis, { Image: Pic, document: { createElement: () => new Cv() } });
-const { drawCarvedFrame, drawOnWall, loadCross } = await import('./pictures/crossPaint.ts');
+const { LOW, drawCarvedFrame, drawOnWall, loadCross } = await import('./pictures/crossPaint.ts');
 const { drawCross } = await import('./pictures/crossArt.ts');
 const shot = (q: CrossGame) => { const p = pen(); drawCross(p.g, q, 1, MATERIALS.stone); return p.out; };
 
@@ -64,6 +67,18 @@ test('a chair says what it is: empty it glows, taken it does not, and the closed
   assert.deepEqual(of(), ['chairEmpty', 'chairEmpty', 'chairEmpty', 'chairEmpty', 'chairShut']);
   q.squares.push({ x: 2, y: 0 }); assert.deepEqual(of(), ['chairEmpty', 'chairTaken', 'chairEmpty', 'chairEmpty', 'chairShut']);
   q.squares.push({ x: 0, y: 0 }, { x: 4, y: 0 }, { x: 6, y: 0 }); assert.deepEqual(of(), ['chairTaken', 'chairTaken', 'chairTaken', 'chairTaken', 'chairEmpty']);
+});
+test('no giant\'s leg ends in a cut: the ones that walk right under the chairs fade before the chairs\' row begins, over nothing and behind nothing; everybody else\'s as ever, behind the chairs', () => {
+  const q = new CrossGame(CROSS_FIRST, 1); let low = 0, plain = 0;
+  for (let f = 0; f < 600; f++) {
+    q.step(1 / 30, null); if (f % 7) continue;
+    const out = shot(q), last = Math.max(...out.flatMap((s, i) => (s.n.startsWith('chair') ? [i] : [])));
+    out.forEach((s, i) => { if (!s.n.startsWith('leg_')) return; if (s.n.endsWith(' low')) { low++; assert.equal(s.n, 'leg_oldest low'); assert.ok(i > last, 'nothing is drawn over it'); } else { plain++; assert.notEqual(s.n, 'leg_oldest'); assert.ok(i < last); } });
+  }
+  assert.ok(low > 50 && plain > 200, `${low}, ${plain}`); assert.equal(made.length, 1, 'made once');
+  // (its lines, from the top: all gone where the chairs' row is, whole at the ankle, less and less between)
+  const [, , , ph, , top, , h] = AT.leg_oldest, up = (y: number) => -(top + (y + 0.5) * (h / ph)) / 50, rub = made[0].rub;
+  assert.ok(LOW.gone <= 0.5 && LOW.whole < LOW.gone); assert.ok(rub.filter(([y]) => up(y) >= 0.5).length > 60 && rub.every(([y, a]) => up(y) < 0.5 || a === 1)); assert.ok(rub.every(([y]) => up(y) > LOW.whole)); rub.forEach(([, a], i) => assert.ok(!i || a <= rub[i - 1][1]));
 });
 test('its frame: round the picture, never over it; the light in it runs up from its foot', () => {
   const r = { x: 100, y: 50, w: 216, h: 216 }, lit = (u: number) => { const p = pen(); assert.ok(drawCarvedFrame(p.g, 'cross-water', r, u)); return p.out; };

@@ -30,6 +30,7 @@ import '../../src/game/headlessDom.ts';
 };
 
 const { generateAllLevels } = await import('../../src/game/worldsData.ts');
+const { THORNBARK_LEVEL } = await import('../../src/game/secret.ts');
 const { generateStage, setLayoutVariant } = await import('../../src/game/stageGenerator.ts');
 const { easyStage } = await import('../../src/game/easyMode.ts');
 const { withGoals } = await import('../../src/game/goals.ts');
@@ -59,7 +60,7 @@ if (!Number.isInteger(partI) || !Number.isInteger(partN) || partN < 1 || partI <
 // (a name no toy has fails, and so does none at all: threadFixtureLevel makes World 3's first toy of it, and that one passed in its place. REL-52, 12-23)
 const toys = process.argv.includes('--fixture') ? (arg('--fixture') ?? '').split(',') : undefined;
 const { buildThreadFixtureStage, threadFixtureLevel, toyLayoutOf } = await import('../../src/game/threadFixtureStage.ts');
-const all = toys ? toys.filter((id) => toyLayoutOf(id)).map((id) => threadFixtureLevel(id)) : generateAllLevels().filter((c) => !c.secret && (!only || only.includes(c.id)));
+const all = toys ? toys.filter((id) => toyLayoutOf(id)).map((id) => threadFixtureLevel(id)) : [...generateAllLevels(), THORNBARK_LEVEL].filter((c) => !only || only.includes(c.id));
 const levels = all.filter((_, i) => i % partN === partI);
 const shares = Array.from({ length: partN }, (_, k) => all.filter((_, i) => i % partN === k).length);
 console.log(`paintcheck: stages per part ${shares.map((n, k) => `${k}/${partN}: ${n}`).join(', ')}; this run part ${partI}/${partN}`);

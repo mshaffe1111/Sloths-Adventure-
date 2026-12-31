@@ -1,6 +1,6 @@
 # ENG-W5D: turnover, Thursday 12/31, 11:25 AM ET
 
-**The let-gos have moved on: `f25e169d63c4217fe8b28f6e47b86a278a5f67d5`** (four commits on the duck `5ffe30826b`; it replaces `0068348159` in everything below). Not in 0.10.32; first thing of the release after it (the lead, 12-31). Scripts and tables: `vines-1231/`.
+**The let-gos now: `dca4c34c26c497355d166c941ec1e1fe675eeace`**, five commits laid on the lead's `ff10a71fee`; before that `728e152bcb` on the duck. (`f25e169d63` had a loss on 9-8 and is struck.) Of the older state: (four commits on the duck `5ffe30826b`; it replaces `0068348159` in everything below). Not in 0.10.32; first thing of the release after it (the lead, 12-31). Scripts and tables: `vines-1231/`.
 
 What the lead's own thumb found on 1-4, and what became of it:
 - A push that lifts at once (60 px in 0.1 s, 32 px in 0.2 s) did nothing, on live too. Now it takes the next vine: 24 px or more, twice as far across as up or down, only towards a side where a vine hangs, only of a thumb down less than 0.7 s.

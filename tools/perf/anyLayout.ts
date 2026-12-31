@@ -7,13 +7,14 @@
 import '../../src/game/headlessDom.ts';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { setBadWaterWorld } from '../../src/game/badWaterArt.ts';
-import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
+import { DIRECT_LEVELS, SECRET_LEVELS } from '../../src/game/direct/registry.ts';
 import { easyStage } from '../../src/game/easyMode.ts';
 import { generateStage, setLayoutVariant } from '../../src/game/stageGenerator.ts';
 import { builtStageKeys } from '../../src/game/stageManifest.ts';
 import { plainUrls } from '../../src/game/plainSheets.ts';
 import { start } from '../../src/game/stagePreload.ts';
 import { stageSheets } from '../../src/game/stageSheets.ts';
+import { THORNBARK_LEVEL } from '../../src/game/secret.ts';
 import { generateAllLevels } from '../../src/game/worldsData.ts';
 
 const LIST = new URL('../../src/game/stageFiles.json', import.meta.url), AT = '/src/assets/';
@@ -21,13 +22,16 @@ const LIST = new URL('../../src/game/stageFiles.json', import.meta.url), AT = '/
 const INLINED = 4096;
 export interface Lists { files: string[]; levels: Record<string, number[][]> }
 export const readLists = (): Lists => JSON.parse(readFileSync(LIST, 'utf8')) as Lists;
-/** every level of the game */
-export const every = (): string[] => generateAllLevels().map((l) => l.id);
+/** every level of the game, the secret one with them: S-1 is in no world's list, and stood on none of these, so nothing of it was fetched ahead (ENG-STEPFOOT, 12-31) */
+const levels = () => [...generateAllLevels(), THORNBARK_LEVEL];
+export const every = (): string[] => levels().map((l) => l.id);
 /** the levels that are rolled: a hand-made one is the same every time */
-export const rolled = (): string[] => generateAllLevels().map((l) => l.id).filter((id) => !DIRECT_LEVELS[id]);
+export const rolled = (): string[] => levels().map((l) => l.id).filter((id) => !DIRECT_LEVELS[id] && !SECRET_LEVELS[id]);
+/** the world a level is played in (S-1: the seventh, whose gate leads there) */
+export const worldOf = (id: string): number => levels().find((l) => l.id === id)?.worldIndex ?? 0;
 /** the sheets a level asks for whatever its layout is (stageSheets.ts), and those that some of its first `most` layouts ask for besides */
 export function sheetsOf(id: string, most: number): Set<string> {
-  const l = generateAllLevels().find((q) => q.id === id), out = new Set<string>(); if (!l) return out;
+  const l = levels().find((q) => q.id === id), out = new Set<string>(); if (!l) return out;
   for (const k of stageSheets(l, { hand: true, paint: true })) out.add(k);
   for (let v = 1; v <= most; v++) {
     setLayoutVariant(v);
@@ -38,7 +42,7 @@ export function sheetsOf(id: string, most: number): Set<string> {
 /** those sheets' pictures, by the names the lists use (one name is another picture in another world: the water's, set as stagePreload.ts does before it starts them) */
 export function filesOf(id: string, names: Iterable<string>): string[] {
   const keys = [...names];
-  const w = generateAllLevels().find((q) => q.id === id)?.worldIndex ?? 1; if (w >= 6) setBadWaterWorld(w);
+  const w = levels().find((q) => q.id === id)?.worldIndex ?? 1; if (w >= 6) setBadWaterWorld(w);
   // (every pickup there is comes with every level, plainSheets.ts: by a glob, which nobody has without a bundler; 8-6's little map stood on seven lists of 102, 12-26)
   const pickups = keys.includes('pickups') ? readdirSync(new URL('../../src/assets/pickups/', import.meta.url)).filter((f) => f.endsWith('.webp')).map((f) => `${AT}pickups/${f}`) : [];
   return [...new Set([...start(keys), ...plainUrls(keys), ...pickups].map((u) => decodeURIComponent(u)).filter((u) => u.includes(AT)).map((u) => u.slice(u.indexOf(AT) + AT.length)))]
