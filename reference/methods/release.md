@@ -62,7 +62,7 @@ Matt, 2026-11-06, after 0.9.5: "Make sure that you note going forward how to do 
 ## After the merge (check every one; the deploy takes about 7-15 minutes)
 1. Use the GitHub MCP actions_list tool, method list_workflow_runs, on the merge commit. Three runs must pass (the gates are jobs inside the publish run, not a run of their own):
    - **"Publish game to the gh-pages branch"** (deploy.yml: tests in 12 shards, plus gates.yml, then publish);
-   - **"pages build and deployment"** (starts after the publish);
+   - **"pages build and deployment"** (starts after the publish, a run of its own on the same 20 machines; the site is out only when ITS "deploy" is done. No release head or other full run is pushed before that: on 12-31 one was pushed as the publish job ran, and 0.10.32's site waited 10 minutes behind its 45 jobs);
    - **"Build Sloths Adventure Android APK"**.
 2. **The APK workflow does NOT wait for the tests.** On 0.9.5 the APK v0.9.5-32 was published while the site's deploy FAILED. So "the APK is
    on Releases" doesn't mean "the site is live". Check both.
