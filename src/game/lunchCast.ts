@@ -1,0 +1,152 @@
+/**
+ * HIS OWN LUNCH: the rule of 6-10, the Marsh Reaver (reference/design/v2/w6-boss.md, SCOUT-W6; ENG-W6BASKET, 12-31). On the guardians' frame (guardian.ts).
+ * HE STABS UP AT WHERE POKEY IS. IF A FRUIT IS IN THE WAY, HE GETS THE FRUIT. So: be above a fruit. Nobody hits him, and he is glad of each one.
+ *   the sign      the world's one warning (ringsUp.ts): he comes under Pokey, rings for a second, then the spear. The rings stay where they began: who has shown himself over a fruit may be gone already
+ *   the fruit     stops the spear, and goes down on it. It is counted as he has it under the water
+ *   no fruit      the spear goes on up: a heart. Then he leaves Pokey alone till he has gone a step (theV.ts: nobody loses a second one for standing still)
+ *   the bank      he cannot get there, and he waits at its edge
+ * A punch at a fruit does nothing. Rules, hand and what is drawn here; his pictures are theVArt.ts's and ringsArt.ts's, the food lunchArt.ts. No stage id, world number or seed.
+ */
+import { sound } from './audio.ts';
+import { GUARDIANS, type GuardDoes, type GuardHim, type Guardian, type GuardianCast, type GuardRound, type GuardTell } from './guardian.ts';
+import { safeInsets } from './edgeMarker.ts';
+import { drawFlicker, warmFireflies } from './firefliesArt.ts';
+import { drawFood, drawKebab, FOOD, type Food } from './lunchArt.ts';
+import { drawAfter, drawRiser, drawWarning, warmRings } from './ringsArt.ts';
+import { HIM, MOVED, RINGS, RISERS, ringsAt, ringsHit, type RingsPhase, type RingsTimes } from './ringsUp.ts';
+import type { PieceHost } from './stagePiece.types.ts';
+import { pokeTimes } from './theV.ts';
+import { drawBurp, drawLurk, drawMeal, drawWake, warmV } from './theVArt.ts';
+
+/** the pool: its middle, the water's top, its bed; how far to a side it goes; the banks over the water */
+export const POOL = { x: 700, y: 900, bed: 1250, half: 244, bank: 74 } as const;
+/** its roots: from here to here (px from its middle), so high over the water */
+export const ROOTS = [{ a: -200, b: -70, up: 128 }, { a: -66, b: 66, up: 186 }, { a: 70, b: 200, up: 146 }] as const;
+export interface Hangs { x: number; up: number; what: Food }
+export const LUNCH = {
+  /** he strolls after Pokey, and runs in (px/s); how he gathers speed (px/s²); from this near he pokes (px) */
+  speed: 190, hurry: 330, acc: 900, at: 14,
+  /** before the first poke of a round (s), and between two (Normal, Easy) */
+  first: 1.2, pause: { normal: 0.75, easy: 1.4 },
+  /** he waits so far beside him between two, so one sees him come (px), and runs in so long before (s) */
+  aside: 70, runIn: 0.45,
+  /** the spear goes through a fruit this near its middle (px): as wide as the fruit looks */
+  takes: 30,
+  /** a fruit this near Pokey (px, across) and he stands under the FRUIT: he wants it as much as the feet */
+  wants: 46,
+  /** its point stands so far over the root under Pokey when nothing stops it (px) */
+  over: 44,
+  /** down there he eats a bite of it so long (s), and it is counted */
+  munch: 0.85,
+  /** out of the water and on to a root (s) */
+  out: 0.6,
+  /** a fruit hangs so far under its root's top (px) */
+  hang: 74,
+} as const;
+
+export type Does = 'strolls' | 'pokes' | 'munches';
+interface Fruit extends Hangs { is: 'hangs' | 'speared' | 'his'; t: number }
+/** THE FIRST COURSE: a fruit under each root */
+export class Pokes implements GuardRound {
+  does: Does = 'strolls'; t = 0; x: number = POOL.x; v = 0; dir: 1 | -1 = 1; rest: number = LUNCH.first;
+  /** the poke that goes on: where, s since its rings, how high it would go, what it is doing, how high its point is */
+  px = 0; since = -1; high = 0; phase: RingsPhase = 'quiet'; u = 0; top = 0; had = false; side: 1 | -1 = 1;
+  fruits: Fruit[]; /** the one on his spear, and what it was he ate last */ on: Fruit | null = null; ate: Food | null = null; /** he had Pokey there: alone till he has moved (px) */ spared = NaN; pokes = 0; burps = 0; after = -9; clock = 0;
+  readonly times: RingsTimes;
+  constructor(readonly hung: readonly Hangs[], readonly easy: boolean) { this.times = pokeTimes(easy); this.fruits = this.lay(); }
+  private lay(): Fruit[] { return this.hung.map((f) => ({ ...f, is: 'hangs' as const, t: 0 })); }
+  again() { this.fruits = this.lay(); this.on = null; this.does = 'strolls'; this.t = 0; this.since = -1; this.phase = 'quiet'; this.top = 0; this.rest = LUNCH.first; this.spared = NaN; }
+  /** is Pokey over his water, on a root */
+  over(h: GuardHim) { return h.grounded && Math.abs(h.x - POOL.x) < POOL.half - 4 && h.y < POOL.y; }
+  /** the fruit the spear would go through at x */
+  at(x: number): Fruit | undefined { return this.fruits.find((f) => f.is === 'hangs' && Math.abs(f.x - x) < LUNCH.takes); }
+  private goes(to: number, max: number, dt: number) {
+    const far = to - this.x, want = Math.sign(far) * Math.min(max, Math.sqrt(2 * LUNCH.acc * Math.max(0, Math.abs(far) - 2))), dv = LUNCH.acc * 1.6 * dt; this.v += Math.max(-dv, Math.min(dv, want - this.v)); if (Math.abs(this.v) > 12) this.dir = this.v > 0 ? 1 : -1; this.x = Math.max(POOL.x - POOL.half + 16, Math.min(POOL.x + POOL.half - 16, this.x + this.v * dt));
+  }
+  step(dt: number, h: GuardHim, tell: GuardTell) {
+    if (!Number.isNaN(this.fell)) { tell.missed(this.fell); tell.cue('fell'); this.fell = NaN; }
+    this.clock += dt; this.t += dt; const E = Math.max(POOL.x - POOL.half + 16, Math.min(POOL.x + POOL.half - 16, h.x));
+    if (Math.abs(h.x - this.spared) > MOVED || (!h.grounded && h.vy < 0)) this.spared = NaN;
+    if (this.does === 'munches') { this.v *= 0.8; if (this.t >= LUNCH.munch) { const f = this.on!; f.is = 'his'; this.ate = f.what; this.on = null; this.does = 'strolls'; this.t = 0; this.rest = LUNCH.pause[this.easy ? 'easy' : 'normal']; tell.got(); tell.cue(`ate ${this.fruits.filter((q) => q.is === 'his').length}`); } return; }
+    if (this.does === 'pokes') { this.poke(dt, h, tell); return; }
+    // (between two he keeps a little way beside, and then he runs in: one sees him come)
+    this.rest = Number.isNaN(this.spared) ? this.rest - dt : Math.max(this.rest, 0.5); const waits = this.rest > LUNCH.runIn, s = this.x < E ? -1 : 1, by = E + s * LUNCH.aside, to = !waits ? E : Math.abs(by - POOL.x) < POOL.half - 16 ? by : E - s * LUNCH.aside;
+    this.goes(to, waits ? LUNCH.speed : LUNCH.hurry, dt); if (this.rest > 0 || !this.over(h) || Math.abs(this.x - h.x) > LUNCH.at) return;
+    this.does = 'pokes'; this.t = 0; this.since = 0; this.px = this.fruits.find((f) => f.is === 'hangs' && Math.abs(f.x - h.x) < LUNCH.wants)?.x ?? h.x; this.side = -this.dir as 1 | -1; this.high = POOL.y - h.y + LUNCH.over; this.had = false; this.pokes++; tell.cue('excuse');
+  }
+  private poke(dt: number, h: GuardHim, tell: GuardTell) {
+    this.since += dt; this.x += (this.px - this.x) * Math.min(1, dt * 12); this.v = 0; const was = this.phase, f = this.on ?? this.at(this.px), high = f ? f.up + FOOD[f.what].r * 0.9 : this.high, s = ringsAt(this.since, this.times, high); this.phase = s.phase; this.u = s.u; this.top = Math.min(high, s.top);
+    if (!this.on && f && this.top > f.up - FOOD[f.what].r * 0.4) { this.on = f; f.is = 'speared'; f.t = 0; tell.cue('speared'); }
+    if (this.on) this.on.t += dt;
+    else if (!this.had && ringsHit('spear', this.px, POOL.y, this.top, h.x, h.y)) { this.had = true; this.spared = h.x; tell.missed(this.px); }
+    if (was === s.phase || this.since < this.times.rings + 0.01) return;
+    if (was === 'drop') { this.after = this.clock; this.since = -1; this.top = 0; this.t = 0; this.does = this.on ? 'munches' : 'strolls'; this.rest = LUNCH.pause[this.easy ? 'easy' : 'normal']; if (!this.on && !this.had) tell.cue('nobody'); }
+  }
+  /** HE FELL IN: a heart as any miss, and up he comes out of it, in one hop on to the nearest root (nothing of what hangs on the spear is lost). Unset by the frame, the gray would send him back to the round's beginning */
+  private out: { t: number; x0: number; x1: number; up: number } | null = null; wet = 0;
+  places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): boolean {
+    if (!this.out && p.y > POOL.y + 6 && Math.abs(p.x - POOL.x) < POOL.half) { const X = p.x - POOL.x, r = [...ROOTS].sort((a, b) => Math.abs((a.a + a.b) / 2 - X) - Math.abs((b.a + b.b) / 2 - X))[0]; this.out = { t: 0, x0: p.x, x1: POOL.x + Math.max(r.a + 22, Math.min(r.b - 22, X)), up: r.up }; this.wet++; this.fell = p.x; }
+    const o = this.out; if (!o) return false; o.t += 1 / 30; const u = Math.min(1, o.t / LUNCH.out), y1 = POOL.y - o.up; p.x = o.x0 + (o.x1 - o.x0) * u; p.y = POOL.y + 6 + (y1 - POOL.y - 6) * u - 90 * Math.sin(Math.PI * u); p.vx = 0; p.vy = 0; p.grounded = u >= 1; if (u >= 1) { p.y = y1; this.out = null; this.spared = p.x; } return true;
+  }
+  private fell = NaN;
+  rests(dt: number) { this.clock += dt; this.t += dt; this.v *= 0.9; }
+  given() { for (const f of this.fruits) f.is = 'his'; this.on = null; }
+}
+
+const hung = (...what: Food[]): Hangs[] => ROOTS.map((r, i) => ({ x: POOL.x + (r.a + r.b) / 2, up: r.up - LUNCH.hang - (FOOD[what[i]].r - FOOD.fig.r) * 0.5, what: what[i] }));
+export const COURSES: ReadonlyArray<readonly Hangs[]> = [hung('fig', 'papaya', 'guava'), hung('guava', 'fig', 'papaya'), hung('papaya', 'guava', 'fig')];
+/** all that is on his spear by now, the first at its point */
+export function onSpear(g: Guardian): Food[] { return g.rounds.flatMap((r, i) => (r instanceof Pokes ? (i < g.i || g.part === 'end' || g.part === 'over' ? r.hung.map((f) => f.what) : i === g.i ? r.fruits.filter((f) => f.is === 'his').map((f) => f.what) : []) : [])); }
+/** where Flicker sits: by the fruit that is next, the nearest to Pokey but one he is over already */
+const bug = { x: NaN, y: 0, dir: 1 };
+function nextFruit(r: Pokes, x: number): Fruit | undefined { const left = r.fruits.filter((f) => f.is === 'hangs'); return left.sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0]; }
+
+/** upright the picture ends where the outer roots do: so far to a side (px; the frame keeps 40 px round its box) */
+const SHOWN = 210;
+export const DINER: GuardianCast = {
+  rounds: (row, easy) => { warmV(); warmRings(['spear']); warmFireflies(); return row.rounds.map((_, i) => new Pokes(COURSES[i], easy)); },
+  outOfReach: true,
+  // (upright the banks are out of the picture: he stays on the roots, and turned while on a bank he is set on the root by it)
+  steps(_dt, host) { const v = host.view, p = host.player, X = p.x - POOL.x, s = X < 0 ? -1 : 1, most = 186; if (v.w > v.h || Math.abs(X) <= most) return; p.x = POOL.x + s * most; if (Math.abs(p.vx) > 0 && Math.sign(p.vx) === s) p.vx = 0; const r = s < 0 ? ROOTS[0] : ROOTS[2]; if (p.y > POOL.y - r.up) { p.y = POOL.y - r.up; p.vy = 0; } },
+  winds: (g) => { const r = g.round; return !(r instanceof Pokes) || r.top <= 0; },
+  mouth: (g) => { const r = g.round as Pokes; return { x: r.does === 'strolls' ? r.x : r.px, y: POOL.y + 96, under: true, head: { x0: r.x - 64, x1: r.x + 64, y: POOL.y + 52 } }; },
+  look: (_g, _p, v) => { const wide = v.w > v.h, top = POOL.y - ROOTS[1].up - (wide ? 118 : 150); return { x0: POOL.x - (wide ? 330 : SHOWN - 40), x1: POOL.x + (wide ? 330 : SHOWN - 40), y0: top, y1: POOL.y + (wide ? 96 : 150), wide: 1.7, close: 0.5, still: 'both', ...(wide ? { near: true as const, foot: 0.93 } : { foot: 0.72 }), rate: 3 }; },
+  draw(c, layer, host, g) {
+    const r = g.round, t = host.t, v = host.view; if (!(r instanceof Pokes)) return;
+    if (layer === 'world') { for (const f of r.fruits) { const root = POOL.y - f.up - LUNCH.hang + 30, sway = Math.sin(t * 1.3 + f.x) * 2; drawFood(c, f.what, f.x + (f.is === 'hangs' ? sway : 0), POOL.y - f.up, { vine: root, hangs: f.is === 'hangs' }); } return; }
+    if (layer === 'front') {
+      const pokes = r.does === 'pokes', eats = r.does === 'munches', T = r.times;
+      if (eats) { drawLurk(c, r.px, POOL.y + 6, r.side, 1, 0, t); drawMeal(c, r.px, POOL.y, r.t, t); }
+      else if (!pokes) { drawWake(c, r.x, POOL.y + 6, r.v, r.dir, 1, t); }
+      else {
+        drawLurk(c, r.px, POOL.y + 6, r.side, Math.min(1, Math.max(0, r.since / T.rings - 0.12) / 0.4) * (r.on ? 1 : Math.min(1, Math.max(0, (T.rings + T.up + 0.1 - r.since) / 0.3))), r.top, t);
+        if (r.phase === 'rings') drawWarning(c, r.px, POOL.y, r.u, r.since, 60);
+        else if (r.phase !== 'quiet') { drawRiser(c, 'spear', r.px, POOL.y, r.top, r.phase, r.u); if (r.on) { c.save(); c.beginPath(); c.rect(r.px - 60, v.y, 120, POOL.y - v.y); c.clip(); drawFood(c, r.on.what, r.px, POOL.y - r.top + FOOD[r.on.what].r * 1.1, { hangs: true }); c.restore(); } }
+      }
+      const a = (r.clock - r.after) / 0.6; if (a >= 0 && a < 1) drawAfter(c, r.px, POOL.y, a, 60);
+      if (g.part === 'seam' && r.t > 0.2 && r.t < 1.1) drawBurp(c, r.x, POOL.y, (r.t - 0.2) / 0.9);
+      const f = nextFruit(r, host.player.x), to = f ? { x: f.x + (f.x > host.player.x ? 1 : -1) * (FOOD[f.what].r + 25), y: POOL.y - f.up + 6 } : { x: host.player.x - 40 * host.player.facing, y: host.player.y - 96 }; if (Number.isNaN(bug.x) || Math.abs(bug.x - to.x) > 700) { bug.x = to.x; bug.y = to.y; } const k = 0.09; if (Math.abs(to.x - bug.x) > 4) bug.dir = to.x > bug.x ? 1 : -1; else if (f) bug.dir = f.x > bug.x ? 1 : -1; bug.x += (to.x - bug.x) * k; bug.y += (to.y - bug.y) * k;
+      drawFlicker(c, bug.x, bug.y + 3 * Math.sin(t * 2.6), bug.dir, f ? 'glow' : 'happy', t, 0.8);
+      return;
+    }
+    if (layer === 'glow') { const wide = c.canvas?.clientWidth || v.w, px = v.w / wide, ins = safeInsets(wide, c.canvas?.clientHeight || v.h), side = v.w > v.h, long = Math.min(300, wide - 40) * px; if (g.part !== 'over') drawKebab(c, v.x + v.w / 2, v.y + (ins.top + (side ? 30 : 84)) * px, long, px, onSpear(g), g.needs); }
+  },
+  hears(e, host, g) {
+    if (e.what === 'got') sound.playRoadStep([0, 4, 7, 9, 12][Math.min(4, g.have - 1)]); else if (e.what === 'miss') { sound.playHitImpact(false); host.shake(0.12); } else if (e.what === 'won') sound.playKnock();
+  },
+  runs(host, g) {
+    const r = g.round; if (!(r instanceof Pokes)) return; const p = seen.get(g) ?? { phase: 'quiet' as RingsPhase, does: 'strolls' as Does }; if (p.phase !== r.phase && r.does === 'pokes') { if (r.phase === 'rings') sound.playSplash(2); else if (r.phase === 'rise') { sound.playSplash(0); host.shake(0.06); } } if (p.does !== r.does && r.does === 'munches') sound.playLogKnock(false); p.phase = r.phase; p.does = r.does; seen.set(g, p);
+  },
+  /** go and stand over the nearest fruit; once his rings are there, on to the next */
+  knows(g, h: GuardHim): GuardDoes {
+    const r = g.round; if (g.part !== 'plays' || !(r instanceof Pokes)) return { off: true };
+    const rung = r.does === 'pokes' ? r.at(r.px) ?? r.on : r.on, left = r.fruits.filter((f) => f.is === 'hangs' && f !== rung), f = left.sort((a, b) => Math.abs(a.x - h.x) - Math.abs(b.x - h.x))[0] ?? rung; if (!f) return {};
+    const d = f.x - h.x; if (Math.abs(d) < 14 && h.grounded) return {}; const goes = d > 0 ? 1 : -1; if (!h.grounded) return Math.abs(d) < 14 ? {} : { goes };
+    // (a hop at the end of what he stands on)
+    const X = h.x - POOL.x, on = ROOTS.find((q) => X > q.a - 14 && X < q.b + 14), end = on ? (goes > 0 ? on.b - X : X - on.a) : POOL.half - Math.abs(X) < 0 ? Math.abs(X) - POOL.half : 99; return end < 26 ? { goes, jump: true } : { goes };
+  },
+};
+const seen = new WeakMap<Guardian, { phase: RingsPhase; does: Does }>();
+GUARDIANS.diner = DINER;
+export const LUNCH_REACH = RISERS.spear.half + HIM.half; export const RING_SECS = RINGS.rings;
+export type { PieceHost };

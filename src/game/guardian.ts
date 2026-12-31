@@ -21,7 +21,8 @@ export const GUARD = {
   /** the card over the last picture, so long (s) */ card: 3, /** what it is worth: won, and for each heart left; without hearts as if he had them all */ worth: { won: 20000, heart: 2000, all: 5 },
 } as const;
 
-export type GuardSpeaker = 'guardian' | 'Dot' | 'Pokey';
+/** ('Flicker': where Dot is away and he is by Pokey, World 6's end; ENG-W6BASKET) */
+export type GuardSpeaker = 'guardian' | 'Dot' | 'Pokey' | 'Flicker';
 export interface GuardWord {
   text: string;
   /** `opens`: the round begins; `free`: his first miss of it, that cost nothing; `help`: he gets nowhere; `given`: it is given him; `won`: he has all of it; `end`: with `at`, so long into the end (s) */
@@ -271,7 +272,7 @@ export interface GuardianCast {
   /** all that is to be seen, in every part of it */
   draw(c: CanvasRenderingContext2D, layer: import('./stagePiece.types.ts').PieceLayer, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
   /** where his words come from, over his head (world px); and his head, from side to side and how high its middle is: where there is no room over it they stand beside it, never over his face (sideways) */
-  mouth(g: Guardian): { x: number; y: number; head?: { x0: number; x1: number; y: number }; /** (ENG-W6BASKET) beside his head: on the other side from here. Unset: from Pokey */ off?: number; /** (ENG-W6LIGHTS) the middle of the bubble, where it must not stand over its own tail: what lies beside him stays to be seen. Unset: x */ mid?: number };
+  mouth(g: Guardian): { x: number; y: number; head?: { x0: number; x1: number; y: number }; /** (ENG-W6BASKET) beside his head: on the other side from here. Unset: from Pokey */ off?: number; /** (ENG-W6LIGHTS) the middle of the bubble, where it must not stand over its own tail: what lies beside him stays to be seen. Unset: x */ mid?: number; /** (ENG-W6BASKET) he looks up out of the water: his words stand UNDER his face, their tail up to (x, y); where there is no room, beside it */ under?: true };
   /** what the view keeps in, each step; null: the level's own view */
   look?(g: Guardian, him: { x: number; y: number }, view: { readonly w: number; readonly h: number; /** css px to one of the world's */ readonly zoom?: number }): import('./stagePiece.types.ts').FocusBox | null;
   /** (ENG-W6BASKET) what Dot's card must leave to be seen (world px): his face, and what the round is about. Unset: her card knows of nothing here, and lay over the Queen's face in the real 5-10, 12-30 */
