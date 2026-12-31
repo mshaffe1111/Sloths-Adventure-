@@ -115,6 +115,16 @@ def sit(o):
     """at his table, from the waist up: elbows out, very straight. The table stands before him; `fists` lie on it"""
     torso(o, 0)
     for d in (-1, 1): arm(o, [(d * 30, 74), (d * 66, 88), (d * 112, 142), (d * 104, 196), (d * 74, 224)], [60, 54, 46, 42, 36], 63 + d)
+def perch(o):
+    """he sits on a root, from the front: his tail down behind him, his knees out, his feet hanging; `fists` go over his belly"""
+    m, P = limb(o, [(-10, 352), (-70, 372), (-124, 396), (-168, 432), (-190, 466)], [84, 70, 54, 38, 14]); pelt(o, m, dome(o, m, 20, 28, 3), FUR, along(P), 81, 900, long=12, wide=2.8, over=0, rough=.11, spread=.1, dark=.8, lite=1.16, order=lambda x, y: x)
+    t = Sheet(o.x, o.y, o.w, o.h, 5); torso(t, 0); t.a *= t.mask(both([(0, 0), (140, 0), (120, 300), (96, 352), (50, 372), (0, 376)])); o.over(t.rgb, t.a)
+    for d in (-1, 1): arm(o, [(d * 30, 74), (d * 66, 88), (d * 112, 142), (d * 104, 196), (d * 74, 224)], [60, 54, 46, 42, 36], 63 + d)
+    for d in (-1, 1):
+        ax, ay = d * 74, 398; f = o.mask(curve([(ax + d * x, ay + y) for x, y in ((-14, -14), (10, -12), (30, 12), (36, 32), (18, 38), (0, 40), (-18, 36), (-22, 12))])); shadow(o, f, 0, 3, 3, .4); c, _ = tone(o, dome(o, f, 11, 14, 1.6), (58, 46, 45)); o.over(c, f); rim(o, f, 3.)
+        for x1, y1 in ((-10, 32), (6, 34), (24, 30)): line(o, f'M{ax + d * 2} {ay + 4} Q{ax + d * x1 * .6} {ay + 14} {ax + d * x1} {ay + y1}', 2.2, (30, 25, 27), .8)
+        for x1, y1 in ((-12, 38), (8, 41), (28, 36)): k = o.mask(oval(ax + d * x1, ay + y1, 3.6, 5.4, -d * .3)); paint(o, k, (206, 192, 170)); rim(o, k, 1.6)
+        arm(o, [(d * 26, 296), (d * 60, 318), (d * 86, 346), (d * 82, 378), (d * 74, 402)], [84, 86, 70, 50, 40], 85 + d)
 def fists(o):
     """on the white cloth: a fork in the one, a knife in the other, both upright. He is very hungry and very polite"""
     for d in (-1, 1):
@@ -130,6 +140,7 @@ def go(out, name):
     elif name == 'body-noon': o = Sheet(-130, 10, 366, 526, 5); torso(o, 1); belly_arm(o)
     elif name in ('hang-0', 'hang-1'): o = Sheet(-176, -216, 366, 792, 5); hang(o, int(name[-1]))
     elif name == 'sit': o = Sheet(-142, 10, 284, 250, 5); sit(o)
+    elif name == 'perch': o = Sheet(-206, 10, 350, 470, 5); perch(o)
     elif name == 'fists': o = Sheet(-108, 104, 216, 142, 5); fists(o)
     elif name == 'napkin': o = Sheet(-80, 38, 160, 120, 5); napkin(o)
     elif name == 'arm-up': o = Sheet(-166, -80, 130, 292, 5); spear_arm(o)
