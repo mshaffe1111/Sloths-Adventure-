@@ -54,6 +54,9 @@
 /* upright (UI-1): Pokey, 96 px, beside his stars */
 .clr-starrow { display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
 .clr-starrow .clr-mini { flex: none; margin-bottom: -2px; }
+/* (S-1's card upright: he looks at Pokey; on a low phone he stays out, for the buttons would go under the edge) */
+.clr-freed img { transform: scaleX(-1); }
+@media (max-height: 700px) { .clr-freed { display: none; } }
 @media (max-width: 640px) and (min-height: 521px) { .clr-won .clr-chip span { letter-spacing: 0.3px; white-space: nowrap; } }
 @media (max-height: 520px) { .clr-chips.sm .clr-chip span { white-space: nowrap; letter-spacing: 0.4px; } }
 
