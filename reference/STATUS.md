@@ -25,6 +25,16 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**2:04 PM, Thu 12-31, lane look.** Matt has not answered yet (push for 0.10.32; otter by 3:00 PM).
+- **0.10.33, the join:** 371e64e0cf (ENG-W6MUD), with ENG-W6HERD 257133b505 ("No fists" once a fight; it came three times in 5-10) and
+  ENG-W5D 57bf351650 (a push between two slow steps: rig 108 of 480 lost, now 0). To come: ENG-STEPFOOT part B (3:00), perhaps ENG-W6LIGHTS'
+  one (card changed sides once in 4-10 sideways), ENG-W6A last, lists, frozen about 4:30. Its full run needs release-0.10.20 free, so 0.10.32
+  merged first.
+- **My plays on 3520372cad (CHECKED, pictures looked at):** 4-10 child sideways 125 s/4 hearts, 2-10 hitter upright 115 s/5 ("No fists" once),
+  5-10 child sideways 129 s/1. Three more run on 371e64e0cf: 4-10 and 5-10 hitter, 9-10 lost.
+- **For the release after 0.10.33:** ENG-W5D: small nudges on the ground are lost on a slow phone (17 to 26 px: 126 of 200 at 15 pictures a
+  second; REPORTED), cured only where pictures come late, by 3:50. ENG-W6LEAF's old builders. ENG-W5H's jump check.
+
 **1:32 PM, Thu 12-31, lane look.** Matt has not answered since 10:57 AM: two questions stand, "push" for 0.10.32 (asked 12:45, 12:55, 1:02) and
 the otter (his yes by about 3:00 PM, or 6-10 goes into the release after this evening's).
 - **0.10.33, the join (ENG-W6MUD):** 3520372cad on 69fbfced41 with W8-PITCH-2 7238e5caa4, ENG-W6HERD 742209a5d0, ENG-W5H 57ba0d774b,
