@@ -170,8 +170,16 @@ test('BETWEEN VINES SIDE BY SIDE WHERE A PUSH HELD GOES ON (9-8) a calm push is 
   } }
   assert.deepEqual(bad, []);
 }));
-test('and nowhere else: on 1-4\'s vines side by side a thumb is read as ever (REL-52, 12-29)', () => all(() => {
-  for (const [what, want] of [['two vines', false], ['two vines, a push held goes on', true], ['a vine', false]] as const) { const H = HOLDS[what], r = H.make(390); H.ready!(r); r.run(200); assert.ok(r.p.climbing, what); assert.equal(r.input.onField, want, what); }
+test('ON 1-4\'S VINES SIDE BY SIDE TOO, but only towards a vine (the lead, 12-29 and 12-30): a calm or a short push takes him to the next one; towards a side where none hangs he stays on his, and a full quick push lets go as ever', () => all(() => {
+  const three = HOLDS['two vines'], out: string[] = [];
+  for (const w of [390, 844]) for (const at of [0, 1, 2]) for (const d of [1, -1] as const) for (const [px, ms] of [[30, 200], [60, 300]] as const) {
+    const r = three.make(w); r.r.climb(r.r.vines[at], 2400); r.clear(); r.run(200); const x = r.p.x, next = r.r.vines.some((v) => (v.x - r.r.vines[at].x) * d > 0 && (v.x - r.r.vines[at].x) * d <= 90);
+    assert.equal(r.input.onField === 'both' || r.input.onField === (d > 0 ? 'right' : 'left'), next, `vine ${at}, ${d}`);
+    thumb(r, 'touch', [[ms, px * d, 0]], 500, () => {}); const went = (r.p.x - x) * d > 20;
+    if (!r.p.climbing || went !== next) out.push(`${w}: vine ${at}, ${px * d} px in ${ms} ms: ${r.p.climbing ? (went ? 'went' : 'stayed') : 'fell'}, a vine there: ${next}`);
+  }
+  assert.deepEqual(out, []);
+  const r = HOLDS['a vine'].make(390); HOLDS['a vine'].ready!(r); r.run(200); assert.equal(r.input.onField, null, 'on a vine by itself');
 }));
 test('the page asks the game all that the rig asks it, so what is tested here is what a thumb meets', () => {
   const read = (f: string) => readFileSync(new URL(f, import.meta.url), 'utf8'), asks = [...read('./touchRig.ts').matchAll(/(\w+): \(\) => !?inp\.\w+/g)].map((m) => m[1]);
