@@ -18,7 +18,7 @@ import { cutW3Ferns } from './w3Art.ts';
 import { warmSnail } from './findArt.ts';
 import { pendingSheets, unwarmedSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
 import { drawPaintedCardBoss } from './bossArt.ts';
-import { stampSceneryFits, warmScenery } from './scenery.ts';
+import { stampSceneryFits, unseenFrame, warmScenery } from './scenery.ts';
 import { warmStageArt } from './stageArt.ts';
 import { warmBadWater } from './badWaterArt.ts';
 import { creatureAnimsReady, settleCreatureBakes } from './creatureAnim.ts';
@@ -116,6 +116,8 @@ export async function readyBuiltStage(
       /* a frame that cannot draw yet: play's own first frame will */
     }
   };
+  // (until the backdrop is cut to size below, each without its full-size strips)
+  const early = () => unseenFrame(frame);
   const waitAll = (extra: readonly string[]) =>
     Promise.race([Promise.all([whenSheetsReady([...new Set([...extra, ...pendingSheets()])], Math.max(0, left())), plainDone, back]), sleep(left())]);
   // (a boss's painted sheet: a still of it drawn into a scratch pixel starts it, wherever on the stage it first shows)
@@ -126,13 +128,13 @@ export async function readyBuiltStage(
   // below holds them too: art/invDress.ts)
   const inv = (stage.proto as { invDress?: Parameters<typeof readyInvDress>[0] } | null | undefined)?.invDress;
   if (inv?.length) await Promise.race([readyInvDress(inv, cfg.worldIndex), sleep(left())]);
-  frame();
+  early();
   letAnimalsGo(cfg, keys);
   await waitAll(urls);
   // (the time is up on a slow phone: the first view's forest stands all the same, or is waited for while its files are still coming)
   if (!live() && !stage.ownLight) await firstViewStands(light?.[0] ?? backdropStem(cfg.worldIndex, cfg.id), FOREST_MS);
   // (and no figure opens as its plain stand-in: past the deadline too, as long as its picture is on its way: pictureHold.ts; what came so late still gets its first draw under the card)
-  await picturesIn(frame, live);
+  await picturesIn(early, live);
   deadline = Math.max(deadline, performance.now() + 1500);
   // each creature's clips baked (a clip sheet bakes as it arrives: this is a last check, for one still on its way), then shrunk to the
   // size the last stage's draws showed it needs: in play a bake only ever grows (creatureAnim.ts)

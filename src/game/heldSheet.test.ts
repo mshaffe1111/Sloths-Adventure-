@@ -92,3 +92,17 @@ test("the HUD sheet drawn into canvases (Dot's bubble, her panels) is its held b
   const im = hudArtImage();
   assert.ok(im instanceof FakeBitmap, `the canvases draw the HUD sheet from a ${im?.constructor?.name}, not its held bitmap`);
 });
+
+test('a sheet nobody wants any more stops on its way, and is not asked for a second time as a plain picture; one that fails by itself is', async () => {
+  const { holdSheet } = await import('./heldSheet.ts'), was = g.fetch, before = pictures;
+  g.fetch = (_u: string, o?: { signal?: AbortSignal }) => new Promise((_r, no) => o?.signal?.addEventListener('abort', () => no(new Error('stopped'))));
+  const out: string[] = [], stop = new AbortController();
+  holdSheet('/moment.webp', () => out.push('in'), () => out.push('stopped'), stop.signal);
+  await settle(); assert.equal(out.length, 0);
+  stop.abort(); await settle();
+  assert.deepEqual(out, ['stopped']); assert.equal(pictures, before);
+  g.fetch = async () => { throw new Error('no line'); };
+  holdSheet('/moment.webp', () => out.push('in'), () => out.push('failed'), new AbortController().signal); await settle();
+  assert.equal(pictures, before + 1); assert.equal(out.at(-1), 'in', 'the plain picture');
+  g.fetch = was;
+});

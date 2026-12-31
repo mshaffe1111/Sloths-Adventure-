@@ -124,7 +124,7 @@ test('d. a lair keeps the helpers its plan names', async () => {
 test('it is wired: the engine counts itself made, and the stage lets go once its first frame is drawn', () => {
   const src = (f: string) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
   assert.match(src('./engine.ts'), /constructor\([^)]*\) \{\n\s*stageMade\(\);/);
-  assert.match(src('./stageReady.ts'), /\n  frame\(\);\n  letAnimalsGo\(cfg, keys\);\n/);
+  assert.match(src('./stageReady.ts'), /\n  early\(\);\n  letAnimalsGo\(cfg, keys\);\n/);
 });
 
 test('e. an animal only the last stage (or the story after it) asked for, and that has not come yet, goes at once: no title card waits for it', async () => {
