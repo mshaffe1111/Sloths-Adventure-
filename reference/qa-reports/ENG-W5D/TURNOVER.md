@@ -1,6 +1,14 @@
-# ENG-W5D: turnover, Thursday 12/31, 1:51 PM ET
+# ENG-W5D: turnover, Thursday 12/31, 2:25 PM ET
 
-**Newest: `57bf351650b7e47133235987f4dbea08f870f416`, one small commit on `dca4c34c26`.** The one calm push in 24 that did nothing is explained and cured: on a slow page the push was said and taken back with no step of the game between, and the rule asked for 40 ms instead of a step. Rig with steps 70 to 120 ms apart: 108 of 480 lost, now 0. Page slowed 6 and 12 times: 1 of 240 before, 0 of 240 after (rare there, so the rig is the proof; `vines-1231/slowpage.cjs`). 144 touch files, 2,049 tests, 0 fail; lock 103 of 103; tsc; generality. Draw check not run again: nothing that draws has changed. New in the rig: `TouchRig.slow`, a slow phone.
+**Newest, for the release after 0.10.32: `397c3ccdbb928d3236279d54c7e2f2f273d2ab0e`, one commit on `57bf351650`: on a slow phone a short nudge is a step too.** (`src/game/slowPhone.test.ts`, `inputEngine.ts` sideOwed; scripts in `slow-phone/`)
+- Measured first: only the run gets lost; flicks, pulls and taps have buffers. Of 200, never heard, at 15 and 8 pictures a second: nudge of 17 to 26 px 126 and 168, of 27 to 40 px 32 and 114 (in the air much the same). Now 0.
+- A small quick nudge is a tap as well, so he punches. Unheard, he punches the way he already faced: at 8 pictures a second 158 of 200 to the right after a nudge to the left; now 0.
+- The side stands for one step, not for the up to three of a late picture; only where pictures come later than 45 ms; not on a climb, rope, swing or net. At an edge: 0 of 1,132 walk off where a quick phone's would not (566 with the side held for the whole picture).
+- Quick phone: 800 runs on 100 levels the same to the pixel. By the lead's order it stays as it is; there too a small quick nudge is often unheard (rig 46 of 200; page 40 of 40 at 22 px in 0.06 s) and the punch goes the way he faces. OPEN for the lead.
+- Page slowed six times, 1-4: 22 px nudge unheard 34 to 0 of 40, 34 px 4 to 0 of 40.
+- 145 touch files, 2,053 tests, 0 fail; lock 103 of 103; tsc; generality. Not run: whole list, draw check (nothing that draws has changed), a real slow phone.
+
+**Before it, taken by the lead: `57bf351650b7e47133235987f4dbea08f870f416`, one small commit on `dca4c34c26`.** The one calm push in 24 that did nothing is explained and cured: on a slow page the push was said and taken back with no step of the game between, and the rule asked for 40 ms instead of a step. Rig with steps 70 to 120 ms apart: 108 of 480 lost, now 0. Page slowed 6 and 12 times: 1 of 240 before, 0 of 240 after (rare there, so the rig is the proof; `vines-1231/slowpage.cjs`). 144 touch files, 2,049 tests, 0 fail; lock 103 of 103; tsc; generality. Draw check not run again: nothing that draws has changed. New in the rig: `TouchRig.slow`, a slow phone.
 
 **The let-gos now: `dca4c34c26c497355d166c941ec1e1fe675eeace`**, five commits laid on the lead's `ff10a71fee`; before that `728e152bcb` on the duck. (`f25e169d63` had a loss on 9-8 and is struck.) Of the older state: (four commits on the duck `5ffe30826b`; it replaces `0068348159` in everything below). Not in 0.10.32; first thing of the release after it (the lead, 12-31). Scripts and tables: `vines-1231/`.
 
