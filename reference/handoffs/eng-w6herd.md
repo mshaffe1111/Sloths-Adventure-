@@ -60,3 +60,9 @@ All on `t-eng-w6herd`, on main 0.10.29 (4b212821e).
 - Play him in the REAL game with `tools/testlink/guardreal.mjs` (ENG-W6LIGHTS): the toy page does not see a line of Dot's that is cut off. About five minutes a play; four side by side go well.
 - The first lesson that cut in on 12-30 was `gap`: the chooser takes the room between two low steps for a gap though the floor runs through. Counted for all levels: `reference/qa-reports/gap-lesson/REPORT.md`. The lead: 1-1's lesson is the first thing of the next release, this count is its start.
 - A test hand that cannot be hurt (RealPlay `safe`) never hears a lesson that waits for a safe moment: `sim.safe = false; sim.p.invincibleTimer = 0`.
+
+## Thu 12-31: 1-1's first words, and taps in vain
+- **1-1, "jump" is said only where the way on needs a hop:** `31399fd1c5876a4c79aaba2f3c4f1aecbe368ab8` (`hopAhead.ts`, `lessons.ts`, `touchCoach.ts` coachSpot). Taken by the lead for the release after 0.10.32. The layouts stay as they are. Pictures and numbers: `reference/qa-reports/gap-lesson/REPORT.md`.
+- **Taps in vain:** `23d47f98290a100c7991e39425d262ff1c7506d9`, on top of it (`GUARD.vain`, `Guardian.inVain`, `vainly`; `guardianVain.test.ts`; how to: `reference/methods/guardian.md`). What is not good yet: `reference/qa-reports/taps-in-vain/REPORT.md`. Open with the lead: whether 8-10, which is not on the frame, gets it too.
+- ENG-W6LIGHTS places Dot's card (DotGuide.tsx, dotGuidePerch.ts, dotGuideView.ts) and lays theirs on mine.
+- Learned: a RealPlay hand cannot be hurt, and a lesson that waits for a safe moment is never said to it: `sim.safe = false`.
