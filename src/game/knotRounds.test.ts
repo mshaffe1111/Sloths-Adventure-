@@ -6,6 +6,7 @@ import { GUARD_HANDS, guardianPlay, guardianToy } from './guardianPlay.ts';
 import { bubble } from './pieces/guardianPiece.ts';
 import type { Pt } from './knot.ts';
 import { COMES, pulled, RoundHim, ThroughHim, UpHim, type KnotRound } from './knotRounds.ts';
+import { KNOT_CAST } from './direct/level110.ts';
 import { KNOT_GUARD, KNOT_ROW, LEASH_TOY, leashLayout, THROUGH_ROW, UP_ROW } from './direct/leashHarness.ts';
 import { BOSS_STORIES } from './storyBosses.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
@@ -72,6 +73,10 @@ test('DOT\'S LINES never outstay their moment: each is taken down as he has done
       assert.ok(up.length <= 1, up.join(' | ')); const want = parts[up[0]]; if (want && now - since[up[0]] > GUARD.reads.flies + 2.6) assert.ok(want.includes((q.g.round as unknown as { part: string }).part), up[0]); if (q.g.part !== 'plays') assert.deepEqual(up, []); } });
     assert.ok(r.won && sent >= 1, `${sent}`);
   }
+});
+test('THE SAME HELP AGAIN is seen again: what she has just said is not taken down with the old one (on the real page it was gone in the same instant, 12-31); another line of hers does take it down', () => {
+  const gone: string[] = [], host = { t: 0, passTip: (t: string) => gone.push(t) }, g = { i: 0, have: 0, part: 'plays', round: new RoundHim(KNOT_ROW, false) }, says = (text: string, when = 'help') => KNOT_CAST.hears!({ what: 'word', word: { when, who: 'Dot', text } } as never, host as never, g as never);
+  says('Go round the log!'); host.t = 17; says('Go round the log!'); assert.deepEqual(gone, []); host.t = 30; says('He is only so long.'); assert.deepEqual(gone, ['Go round the log!']);
 });
 test('TWO, WITHOUT A WORD: Dot flies up along him when nobody goes up, again and again; and the moment his head comes over the edge she flies down along him, and waits at his chin', () => {
   const T = guardianToy(LEASH_TOY, leashLayout, 'normal'), h = (T.sim.e as unknown as { pieceHost: Parameters<typeof T.q.resume>[0] }).pieceHost; T.q.resume(h, [1]); for (let i = 0; i < 40; i++) T.sim.frame({}); const U = T.q.g.round as UpHim;
