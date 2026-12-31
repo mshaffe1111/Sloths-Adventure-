@@ -12,8 +12,8 @@ import { drawHeroSloth, drawGirlfriendDaisy } from './vectorArt.ts';
 import { MEECA, warmStoryMeeca } from './jennifurSprite.ts';
 import { releaseHd } from './storyHd.ts';
 import { actorDx, footing, followScroll, GROUNDED, groundOf, shadowFor, showActor, type StoryCharacter } from './storyActors.ts';
-import { boundThornbark } from './thornbarkArt.ts';
-import { freedThornbark } from './thornbarkSprite.ts';
+import { boundThornbark, thornbarkReady } from './thornbarkArt.ts';
+import { freedThornbark, warmFreedThornbark } from './thornbarkSprite.ts';
 import { drawMilo } from './miloVariants.ts';
 import type { StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
 import { drawGiant, giantK } from './storyGiant.ts';
@@ -673,6 +673,7 @@ export function warmStoryCast() {
   warmStoryMeeca();
   warmStoryDot();
   warmCels();
+  warmFreedThornbark(); thornbarkReady();
 }
 
 /** a plate fills the picture (cover), the painting's own floor under the actors; until it has loaded the picture is a dark ground, never another world's scenery */
@@ -713,9 +714,10 @@ function drawPlate(ctx: CanvasRenderingContext2D, key: string, w: number, h: num
   //  drawn once more, taller by just that much. Nothing is in it twice, as it was mirrored: a second tower, a tuft over the tree; and whoever moves or
   //  stands in it is further down. The camera and the faces stay where they are; ART-W6 12-31)
   const bare = plateBare(ctx, oy, top);
-  if (bare > 0) { const part = Math.min(4 * bare, -0.9 * oy); ctx.drawImage(im, 0, 0, im.naturalWidth, part / s, ox, oy - bare - 1, iw, part + bare + 1); }
-  // the parts of the painting that move (livePlates.ts, test): fire, fireflies, rain, mist (painted over the scene part)
-  drawLivePlate(ctx, key, ox, 0, (s * im.naturalWidth) / 1024, t);
+  const part = Math.min(4 * bare, -0.9 * oy), bend = bare > 0 ? { at: oy + part, k: (part + bare + 1) / part } : undefined;
+  if (bend) ctx.drawImage(im, 0, 0, im.naturalWidth, part / s, ox, oy - bare - 1, iw, part * bend.k);
+  // the parts of the painting that move (livePlates.ts, test): fire, fireflies, rain, mist, the clouds of a storm (painted over it, and taller where it is)
+  drawLivePlate(ctx, key, ox, 0, (s * im.naturalWidth) / 1024, t, bend);
 }
 
 /** the look of a memory: colour drained and warmed, the edges melting into old paper, a faint projector flicker */
