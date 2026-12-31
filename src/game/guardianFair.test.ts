@@ -4,13 +4,16 @@
  *   1. IN THE PICTURE   what announces a blow, and what one needs to get out of its way, are to be seen;
  *   2. A LATE HAND      0.23 s late, wins, both settings: every round played, none given;
  *   3. THE WARNING      0.6 s or more, SEEN, before each single heart, in every round (or the round says that it costs none, and then it never does);
- *   4. BOTH ENDS        from either end of the room every round can still be won.
+ *   4. BOTH ENDS        from either end of the room every round can still be won;
+ *   5. NEVER FOR EVER   hands that do not play (he stands, he stands at a wall, he runs to and fro, he only taps): never 20 s without a warning, a strike or a word of Dot's; and no round goes round and round
+ *                       without counting: on Easy it is given at last, on Normal his hearts run out or it is won (the lead, 12-30, after two endless rounds a cold reader found).
  * A level is found by its piece; nobody writes it on a list. But each cast says here (SIGNS) what its sign is, and where: `winds` says only that nothing costs a heart yet, and for some that is nearly always.
  * A red here is the guardian's to cure, never this file's.   npx tsx --test src/game/guardianFair.test.ts   (FAIR=1-10,3-10: these alone; SAY=1: the numbers)
  */
 import './headlessDom.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { setDifficulty } from './difficulty.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { GameEngine } from './engine.ts';
 import { GUARDIANS, type Guardian } from './guardian.ts';
@@ -18,13 +21,12 @@ import { guardianPlay } from './guardianPlay.ts';
 import type { GuardianPiece } from './pieces/guardianPiece.ts';
 import { type Pad, RealPlay } from './realPlay.ts';
 import { THORNBARK_LEVEL } from './secret.ts';
-import { withSetting } from './settingDials.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { generateAllLevels } from './worldsData.ts';
 
 interface Box { x0: number; x1: number; y0: number; y1: number }
 /** one thing that is announced now: which one, where it is to be seen, and what else one must see to answer it */
-interface Sign { key: string; at: Box; needs?: Box; /** where it will strike, for the hand that runs into it. Unset: the middle of `at` */ hits?: number }
+interface Sign { key: string; at: Box; needs?: Box; /** where it will strike, for the hand that runs into it. Unset: the middle of `at` */ hits?: number; /** false: it is on its way from far out, and need not be in the picture yet. What is seen of it counts */ due?: false }
 interface Signs { of(g: Guardian, him: { x: number; y: number }): Sign[]; /** the rounds that cost no heart, whatever he does (0 first) */ costless?: readonly number[] }
 // (what the rounds are made of, as far as it is read here; no import: a base without one of them asks the others all the same)
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -36,8 +38,8 @@ const JAWS = 215;
 const SIGNS: Record<string, Signs> = {
   // 1-10: his head is up and back
   knot: { of: (g) => { const v = (g.round as R).view; return v.head === 'rears' ? [{ key: 'rears', at: headOf(g) }] : []; } },
-  // 2-10: the end that will go down, then the slope itself; the breath before the great bite; the wave on its way. What one needs: the back he runs up
-  ferryman: { of: (g) => { const f = (g.round as R).f, F = f.row, back = { x0: F.x - 150, x1: F.x + 40, y0: F.y - 40, y1: F.y + 20 }; /* (it comes from far out: it is due to be seen from 1.5 s before it lifts his jaws, and all of them of its foot, 68 px before its crest) */ if (f.wave !== null) return f.wave - 1.5 * f.pace > JAWS || f.wave < JAWS - 60 ? [] : [{ key: 'wave', at: about(F.x + f.wave - 68, F.water - 10, 20, 12), needs: back, hits: F.x + 60 }]; return f.mode === 'tell' || f.mode === 'tip' ? [{ key: 'tip', at: headOf(g), needs: back }] : f.mode === 'gape' || f.mode === 'slam' ? [{ key: 'gape', at: headOf(g), needs: back }] : []; } },
+  // 2-10: the end that will go down, then the slope itself; the breath before the great bite; the wave on its way; his chin before he bows. What one needs: the back he runs up
+  ferryman: { of: (g) => { const f = (g.round as R).f, F = f.row, back = { x0: F.x - 150, x1: F.x + 40, y0: F.y - 40, y1: F.y + 20 }; /* (his chin is up, and he bows) */ if (f.bow) return [{ key: 'bow', at: headOf(g), needs: back }]; /* (the wave comes from far out: it has to be in the picture from 1.5 s before it lifts his jaws, at 130 px a second; of it, its foot, 68 px before its crest) */ if (f.wave !== null) return f.wave < JAWS - 60 ? [] : [{ key: 'wave', at: about(F.x + f.wave - 68, F.water - 10, 20, 12), needs: back, hits: F.x + 60, ...(f.wave > JAWS + 195 ? { due: false as const } : {}) }]; return f.mode === 'tell' || f.mode === 'tip' ? [{ key: 'tip', at: headOf(g), needs: back }] : f.mode === 'gape' || f.mode === 'slam' ? [{ key: 'gape', at: headOf(g), needs: back }] : []; } },
   // 3-10: he wiggles; and where he comes down. In round three he leaps at the light alone
   lightCat: { costless: [2], of: (g, him) => { const H = (g.round as R).H; return H.mode === 'wiggles' || H.mode === 'leaps' ? [{ key: 'wiggles', at: about(H.x + H.d * 40, H.R.floor - H.h - 70, 60, 50), hits: H.to, /* (only for whom it can still hit: he runs 300 px in a second) */ ...(Math.abs(H.to - him.x) < 300 ? { needs: about(H.to, H.R.floor - 10, 30, 10) } : {}) }] : []; } },
   // 4-10: her shadow on the floor, each one its own; and she herself, low, before she skims. With the egg nothing costs a heart
@@ -68,6 +70,9 @@ function real(id: string, round = 0, view: View = 'sideways') {
   return { sim, q, glass: (on: boolean) => { e.input.touchesDown = on ? 1 : 0; } };
 }
 type Game = ReturnType<typeof real>;
+type Set2 = 'normal' | 'easy';
+/** `fn` on this setting. (setDifficulty: the engine asks the player's choice as it is made. withSetting alone turns the swing's dial, and the level stays on Normal: this test said "both settings" of Normal twice, 12-30) */
+const on = (set: Set2, id: string, fn: () => void) => { setDifficulty(set); try { assert.equal(real(id).q.g.easy, set === 'easy', `${id}: it is not played on ${set}`); fn(); } finally { setDifficulty('normal'); } };
 const seenIn = (sim: RealPlay, b: Box) => { const c = (sim.e as R).camera, w = Math.min(b.x1, c.x + c.viewportWidth) - Math.max(b.x0, c.x), h = Math.min(b.y1, c.y + c.viewportHeight) - Math.max(b.y0, c.y); return w >= 0.75 * (b.x1 - b.x0) && h >= 0.75 * (b.y1 - b.y0); };
 
 /** the hands that get hurt, each in its own way: what they push now */
@@ -98,7 +103,7 @@ function watch(id: string, round: number, view: View, hand: string, secs = 45, s
     // (each heart by itself: the sign that stood nearest to where it came from, and is not long gone)
     for (const l of q.log.slice(heard)) if (l.e.what === 'miss' && l.e.cost === 'heart') { const x = l.e.x, was = [...up].filter(([, u]) => now - u.last < 1).sort((a, b) => Math.abs(a[1].x - x) - Math.abs(b[1].x - x))[0]; out.hearts.push({ hand, t: now, round, seen: was ? was[1].seen : -1, key: was?.[0] ?? 'nothing' }); }
     heard = q.log.length;
-    for (const s of signs) { const ok = seenIn(sim, s.at), u = up.get(s.key), k = u && now - u.last < 0.1 ? u : { from: now, seen: 0, last: now, x: 0 }; if (ok && now - k.from >= hides) k.seen += 1 / 30; k.last = now; k.x = (s.at.x0 + s.at.x1) / 2; up.set(s.key, k); out.signs++; if (ok) out.shown++; if (s.needs) { out.needs++; if (seenIn(sim, s.needs)) out.needsShown++; } }
+    for (const s of signs) { const ok = seenIn(sim, s.at), u = up.get(s.key), k = u && now - u.last < 0.1 ? u : { from: now, seen: 0, last: now, x: 0 }; if (ok && now - k.from >= hides) k.seen += 1 / 30; k.last = now; k.x = (s.at.x0 + s.at.x1) / 2; up.set(s.key, k); if (s.due !== false || ok) { out.signs++; if (ok) out.shown++; } if (s.needs) { out.needs++; if (seenIn(sim, s.needs)) out.needsShown++; } }
   }
   return out;
 }
@@ -128,7 +133,7 @@ for (const id of IDS) {
   for (const view of ['upright', 'sideways'] as const) test(`${id} ${view}: IN THE PICTURE, and THE WARNING: his sign and what one needs are seen, and 0.6 s of it before each single heart, in every round`, () => {
     assert.deepEqual([0, 1, 2].flatMap((round) => faultsOf(id, round, view, cast, Object.keys(HANDS).map((h) => [h, watch(id, round, view, h)] as const))), []);
   });
-  for (const set of ['normal', 'easy'] as const) test(`${id} ${set}: A LATE HAND wins the real level: 0.23 s late, three rounds played and none given`, () => withSetting(set, () => {
+  for (const set of ['normal', 'easy'] as const) test(`${id} ${set}: A LATE HAND wins the real level: 0.23 s late, three rounds played and none given`, () => on(set, id, () => {
     for (const seed of [1, 2, 3]) { const r = guardianPlay(id, null as never, set, { late: LATE, wobble: 0.04, seed }, { most: 300, on: real(id) }); SAY(`${id} ${set} ${seed}: ${r.won} in ${r.t.toFixed(0)} s, hearts ${r.rounds.map((c) => c.hearts).join(' ')}`); assert.ok(r.won && !r.sim.died, `seed ${seed}: round ${r.q.g.i + 1}, ${r.q.g.part}, ${r.q.g.have} of ${r.q.g.need}, after ${r.t.toFixed(0)} s, at x ${Math.round(r.sim.p.x)}${r.sim.died ? ', a life lost' : ''}`); assert.ok(r.rounds.every((c) => !c.given), `seed ${seed}: given: ${r.rounds.map((c) => c.given)}`); }
   }));
   test(`${id}: BOTH ENDS of the room are fair: who has walked to either end still wins the round from there, in every round`, () => { assert.deepEqual([0, 1, 2].flatMap((round) => (['left', 'right'] as const).map((end) => fromEnd(id, round, end))).filter(Boolean), []); });
@@ -142,6 +147,37 @@ function fromEnd(id: string, round: number, end: 'left' | 'right', spoil?: (T: G
   const r = guardianPlay(id, null as never, 'normal', { late: LATE, wobble: 0.04, seed: 1 }, { from: round, one: true, most: 120, on: T }); SAY(`${where} (x ${at}): ${r.won} in ${r.t.toFixed(0)} s, ${g.count[round].hearts - was.hearts} hearts`);
   return r.won && !sim.died && !g.count[round].given ? null : `${where} (x ${at}): ${sim.died ? 'a life lost' : `not won in ${r.t.toFixed(0)} s, ${g.have} of ${g.need}, at x ${Math.round(sim.p.x)}`}`;
 }
+
+/** the hands that do not play. `thumb`: is it on the glass */
+interface Idle { pad(T: Game, i: number): Pad; thumb(i: number): boolean }
+const wall = (way: 'left' | 'right'): Idle => { let x = NaN, still = 0; const walks = (T: Game) => { const p = T.sim.p; still = Math.abs(p.x - x) < 0.5 ? still + 1 : 0; x = p.x; return still < 8; }; let on = true; return { pad: (T, i) => { if (!i) { x = NaN; still = 0; } on = walks(T); /* (thrown off, he goes back to it) */ return on ? { [way]: true } : {}; }, thumb: () => on }; };
+const IDLES: Record<string, () => Idle> = {
+  'stands, no thumb': () => ({ pad: () => ({}), thumb: () => false }),
+  'stands, a thumb resting': () => ({ pad: () => ({}), thumb: () => true }),
+  'stands at the left wall': () => wall('left'), 'stands at the right wall': () => wall('right'),
+  'runs to and fro': () => ({ pad: (_T, i) => (i % 120 < 60 ? { right: true } : { left: true }), thumb: () => true }),
+  'only taps': () => ({ pad: (_T, i) => (i % 24 === 0 ? { punch: true } : {}), thumb: (i) => i % 24 < 4 }),
+};
+const EMPTY = 20, ENDS = 240;
+interface Left { /** the longest time in which nothing came, and when it began (s) */ empty: number; from: number; /** how it ended; null: it had not, after ENDS s */ end: 'won' | 'given' | 'hearts' | null; t: number; have: number }
+/** one round, by a hand that does not play, till it is over one way or the other */
+function idles(id: string, round: number, view: View, hand: string, spoil?: (T: Game) => void): Left {
+  const T = real(id, round, view), { sim, q } = T, g = q.g, S = SIGNS[g.row.cast], H = IDLES[hand](), out: Left = { empty: 0, from: 0, end: null, t: 0, have: 0 }; spoil?.(T); let n = 0, last = 0, heard = 0; let up = new Set<string>();
+  for (let i = 0; i < 30 * (ENDS + 60) && n < 30 * ENDS; i++) {
+    const plays = g.part === 'plays'; T.glass(plays ? H.thumb(n) : true); sim.frame(plays ? H.pad(T, n) : g.part === 'walks' || g.part === 'waits' ? { right: true } : {}); if (g.i !== round || g.part === 'seam' || g.part === 'end' || g.part === 'over') { out.end = g.count[round].given ? 'given' : 'won'; break; } if (sim.died || sim.p.hp <= 0 || g.count[round].lives) { out.end = 'hearts'; break; } if (!plays) { heard = q.log.length; last = n / 30; continue; } n++;
+    const now = n / 30, signs = new Set(S.of(g, sim.p).map((s) => s.key)); let came = [...signs].some((k) => !up.has(k)); up = signs;
+    for (const l of q.log.slice(heard)) came ||= l.e.what === 'miss' || l.e.what === 'got' || l.e.what === 'begins' || (l.e.what === 'word' && l.e.word.who === 'Dot'); heard = q.log.length; if (now - last > out.empty) { out.empty = now - last; out.from = last; } if (came) last = now;
+  }
+  out.t = n / 30; out.have = g.have; return out;
+}
+/** what is wrong with one round for who does not play */
+function endless(id: string, round: number, view: View, set: Set2, spoil?: (T: Game) => void): string[] {
+  return Object.keys(IDLES).flatMap((h) => { const q = idles(id, round, view, h, spoil), where = `${id} ${set} round ${round + 1} ${view}, ${h}`; SAY(`${where}: ${q.end ?? 'NEVER OVER'} after ${q.t.toFixed(0)} s, longest empty ${q.empty.toFixed(1)} s`);
+    return [...(q.empty > EMPTY ? [`${where}: ${q.empty.toFixed(0)} s, from ${q.from.toFixed(0)} s in, without a warning, a strike or a word of Dot's`] : []), ...(q.end === null ? [`${where}: not over after ${ENDS} s, and never will be`] : [])]; });
+}
+for (const id of IDS) if (SIGNS[real(id).q.g.row.cast]) for (const set of ['normal', 'easy'] as const) test(`${id} ${set}: NEVER FOR EVER: who does not play is told, warned or struck every 20 s, and every round is over at last`, () => on(set, id, () => {
+  assert.deepEqual([0, 1, 2].flatMap((round) => (['upright', 'sideways'] as const).flatMap((view) => endless(id, round, view, set))), []);
+}));
 
 // ── PLANTS: each question, asked of a guardian with that very fault, is red (the first one on the base) ──
 const [ONE] = IDS;
@@ -162,3 +198,6 @@ test('PLANT 3: a heart that nothing announced, and one announced for 0.3 s alone
 test('PLANT 4: who cannot get away from an end of the room is named, with the end', () => {
   const r = fromEnd(ONE, 0, 'right', (T) => { const f = T.sim.frame.bind(T.sim), p = T.sim.p, x = p.x; T.sim.frame = (() => { f({}); p.x = x; }) as typeof T.sim.frame; }); assert.match(String(r), /round 1, from the right end/);
 });
+test('PLANT 5: a round in which nothing happens is named twice: nothing for 20 s, and never over', () => on('normal', ONE, () => {
+  const r = endless(ONE, 0, 'sideways', 'normal', (G) => { (G.q.g.rounds[0] as R).step = () => {}; }); assert.ok(r.some((f) => /, stands, no thumb: 2\d\d s, from \d+ s in, without a warning/.test(f)) && r.some((f) => /not over after 240 s/.test(f)), r.join('\n') || 'nothing was found');
+}));
