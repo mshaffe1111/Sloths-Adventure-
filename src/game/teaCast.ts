@@ -351,7 +351,7 @@ export const HOSTESS: GuardianCast = {
   wants(g) {
     const H = H0(g), top = H.y - 60, wide = span.now === SPANS.side, r = g.round; if (!(r instanceof Pours)) return [{ x0: CX - SEATS.off - 60, x1: CX + SEATS.off + 60, y0: top, y1: F + 10 }];
     // (nor over the shelf they fly to)
-    const all = Array.from({ length: g.need }, (_, n) => shelf(n, g.need, wide)), box = (Q: typeof all) => ({ x0: Q[0].x - 26, x1: Q.at(-1)!.x + 26, y0: Q[0].y - 40, y1: Q.at(-1)!.y + (wide ? 34 /* (the tag with her name stands over the card) */ : 14) });
+    const all = Array.from({ length: g.need }, (_, n) => shelf(n, g.need, wide)), box = (Q: typeof all) => ({ x0: Q[0].x - 26, x1: Q.at(-1)!.x + 26, y0: Q[0].y - (wide ? 40 : 190 /* (and upright the lights over it) */), y1: Q.at(-1)!.y + (wide ? 34 /* (the tag with her name stands over the card) */ : 14) });
     return [{ x0: TEA.left - 34, x1: TEA.right + 34, y0: top, y1: TEA.tops[0] + 12 }, ...(wide ? [box(all.filter((q) => q.x < CX)), box(all.filter((q) => q.x > CX))] : [box(all)])];
   },
   tugs: true, unstruck: true,
