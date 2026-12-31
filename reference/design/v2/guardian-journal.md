@@ -10,7 +10,7 @@
 | **3-10** | "Outwaited the Prowler in the dark. Two hours..." **Wrong:** nobody waits. | **Nobody passes the Prowler in the dark, he told me. So I threw a light, and he chased it till he had to lie down. He says he was stretching.** | read, 8a128659df |
 | **4-10** | "Put the Sky Sovereign on the ground..." **Wrong:** she comes down by herself. | Spent all morning trying to get above the Sky Sovereign. Then an egg rolled, and we both went down for it. Dot is telling everybody. | paper |
 | **5-10** | "Fifty years of her webs, and I walked straight through them..." **Wrong:** no webs. | She poured and I caught, right down to the last cup. Then there was one chair left, and I sat in it. On purpose. | played |
-| **6-10** | "Met the Reaver at noon, which the note said not to do. He thought I'd be taller..." **Stays true.** | *If wanted:* Met the Reaver at noon, which the note said not to do. He speared his whole lunch trying for my feet. He left me half. | paper |
+| **6-10** | "Met the Reaver at noon, which the note said not to do. He thought I'd be taller..." **Stays true.** | *If wanted:* Met the Reaver at noon. The note said not to. He speared his lunch trying for my feet. He left me half. | paper |
 | **7-10** | "The Golem called me fast..." **Right.** His built words say it. | | read |
 | **8-10** | "...We came to an arrangement." **Right.** | | |
 | **9-10** | "He lost his place in his own speech. I helped him find it. Then I put his fire out." **Right, all three.** | | played, 455cae711e |

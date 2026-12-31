@@ -72,7 +72,7 @@ Lines 4 and 5 are built and stay. Line 6 is the built one, Matt's own, whole (th
 | Tip in the creature book | He pokes up at your feet. Keep a fruit in between. |
 | End card | LUNCH IS SERVED |
 | Scene | Half a Lunch |
-| Journal | Met the Reaver at noon, which the note said not to do. He speared his whole lunch trying for my feet. He left me half. |
+| Journal | Met the Reaver at noon. The note said not to. He speared his lunch trying for my feet. He left me half. |
 | Card after it, title | The Start of a Chair |
 | Card after it | Three planks and a hammer lie beside his table. Somebody is making something with four legs. |
 | Creature book story | The Marsh Reaver eats at noon, alone, at a table with one chair. He says he likes the quiet. Pokey served him three courses without meaning to, and half of the last one was waiting for him on a root. |
