@@ -18,6 +18,8 @@ export interface FerryLaid { row: FerryRow; /** the floor's id */ id: number }
 export const GOES = { by: 1400, /** and the village behind so much further: then no bright flower of the bank stands alone over his back in round two (a newcomer took it for a sign, DIRECT-65) */ drifts: 1.5, fast: 640, sets: 700, /** he hangs on the liana so long, and is let down: caught, and as the round is over (s) */ hangs: 1.8, over: 0.7 } as const;
 /** in round three so much of the water before his jaws is in the picture (px), upright too: the wave comes from there */
 const AHEAD = 110;
+/** what "To the other end!" is about, by name, so that it can be taken back */
+const ABOUT_END = 'ferry:end';
 /** his hands reach so far over his feet as he hops, and a little more (px) */
 const HANDS = 128;
 /** THE CROWN, at the end (s): it bobs up beside him so far from his middle (px); Pokey goes for it, so fast (px/s), carries it over his head, and it sits on what is uppermost of him: his chin */
@@ -142,11 +144,14 @@ export class FerryPiece extends GuardianPiece {
     this.other(dt, host); this.fetches(dt, host); this.frame(dt, this.here(host)); if (g.have !== had || g.part !== 'plays') this.dark = 0;
   }
   /** ROUND THREE, EVERY TIME they all lie at one end again, from the second "Oh." on: Dot flies to the empty end (DIRECT-65: a newcomer stood 40 s in it, and nobody said a word) */
-  private flew = 0; private tipped = 0; private ohs = 0; private calls = 0;
+  private flew = 0; /** her card is up, or on its way; so long he has lain level (s) */ private points = false; private evens = 0; private tipped = 0; private ohs = 0; private calls = 0;
   private other(dt: number, host: PieceHost) {
-    const f = this.f, g = this.g; this.flew = Math.max(0, this.flew - dt); if (g.i !== 2 || g.part !== 'plays') { this.tipped = this.ohs = this.flew = 0; return; }
+    const f = this.f, g = this.g; this.flew = Math.max(0, this.flew - dt);
+    // (he lies level again, or it is done: her words are taken back at once. They stood on through the whole end, 12-30)
+    this.evens = f.lies ? this.evens + dt : 0; if (this.points && (g.i !== 2 || g.part !== 'plays' || this.evens > 0.7)) { this.points = false; this.flew = 0; host.helped?.(ABOUT_END); }
+    if (g.i !== 2 || g.part !== 'plays') { this.tipped = this.ohs = this.flew = 0; return; }
     this.tipped = f.lies || f.bow || f.wave !== null ? 0 : this.tipped + dt; const oh = f.count.ohs > this.ohs; this.ohs = f.count.ohs; if (this.flew > 0 || f.count.ohs < 2 || g.word || !(oh || this.tipped > 5)) return;
-    this.flew = 7; this.tipped = 0; const s = f.angle > 0 ? -150 : 120; host.help?.('To the other end!', { key: `ferry:other:${++this.calls}`, at: { x: f.row.x + s, y: f.row.y - 70 }, now: true });
+    this.flew = 7; this.tipped = 0; const s = f.angle > 0 ? -150 : 120; host.help?.('To the other end!', { key: `ferry:other:${++this.calls}`, at: { x: f.row.x + s, y: f.row.y - 70 }, about: ABOUT_END, now: true }); this.points = true;
   }
   /** THE FRAME'S HOST, with two things of this piece's own: a word of the row that means a place is said by Dot THERE ("Lure him!": close to his nose; she hovered over a flower of the bank, and a newcomer stood on that, DIRECT-65); and while she flies to the empty end the frame keeps no line down */
   private hostHere: PieceHost | null = null;
