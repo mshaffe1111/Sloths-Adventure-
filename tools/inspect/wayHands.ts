@@ -40,6 +40,8 @@ import { playAsh } from '../difficulty/coatHand.ts';
 import { play92 } from '../difficulty/riseHand.ts';
 import { playPepper } from '../difficulty/pepperHand.ts';
 import { playThread } from '../difficulty/threadHand.ts';
+import { GUARD_HANDS, guardianPlay } from '../../src/game/guardianPlay.ts';
+import { DRAKE_TOY, drakeLayout } from '../../src/game/direct/drakeHarness.ts';
 import { playFlip } from '../difficulty/flipHand.ts';
 import { playTrees } from '../difficulty/bentHand.ts';
 import { playHoard } from '../difficulty/hoardHand.ts'; // (ENG-W6MUD)
@@ -57,6 +59,8 @@ function play75(s: Setting, w: Pace2, seed: number): Played {
   for (let n = 0; n < 420 * 30 && !e.exitOn; n++) r.frame(go({ x: p.x, y: p.y, vy: p.vy, g: p.grounded, heavy: !!k.halls?.length || !!k.hall, doors: k.halls ?? (k.hall ? [k.hall] : []), men: k.men.men.map((m) => ({ x: m.x, id: m.row.id, dust: m.row.dust, comes: !!m.row.comes, phase: m.phase, moss: m.moss, given: m.given })) }));
   return { out: e.exitOn, at: `x ${Math.round(p.x)}, y ${Math.round(p.y)}` };
 }
+/** a guardian of the shared frame (guardian.ts) by the shared hand that plays them all, who does what his cast says one does who knows it (ENG-W5F): `'9-10': guard(DRAKE_TOY, drakeLayout)` is all a level needs */
+const guard = (toy: string, lay: Parameters<typeof guardianPlay>[1]) => (s: Setting, w: Pace2, seed: number): Played => { const q = guardianPlay(toy, lay, s, { ...GUARD_HANDS[w === 'quick' ? 'knows it' : 'ordinary'], seed }, { most: 420 }); return { out: q.won, at: `round ${q.q.g.i + 1}, ${q.q.g.part}, ${q.q.g.have} of ${q.q.g.need}` }; };
 export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, seed: number) => Played>> = {
   '7-1': (s, w, n) => { const q = playRoad(s, who(w), n); return { out: q.done, at: q.at }; },
   '7-2': (s, w, n) => { const q = play72(s, who(w), n); return { out: q.done, at: q.at }; },
@@ -85,6 +89,7 @@ export const WAY_HANDS: Readonly<Record<string, (setting: Setting, w: Pace2, see
   // (ENG-W6LEAF's: on the stick, belly to belly, a tree where one is wanted, low under the low rocks. The sure one does what it sees 0.13 s late, the ordinary one 0.27 s)
   '9-1': (s, w) => { const q = playPepper(s, [0, 1, 2], 300, undefined, w === 'quick' ? 4 : 8); return { out: q.won, at: `x ${Math.round(q.sim.p.x)}, y ${Math.round(q.sim.p.y)}` }; },
   '8-10': (s, w, n) => { const q = monarchLevel(s, w, n); return { out: q.won, at: q.at }; },
+  '9-10': guard(DRAKE_TOY, drakeLayout), // (ENG-W5F)
   '9-5': playFlip, // (ENG-W5H's hand)
   '9-2': (s, w, n) => play92(s, w === 'quick' ? 'sure' : 'child', n), // (ENG-W5G's hand)
 };

@@ -16,7 +16,7 @@ import { crocSprite } from './crocSprite.ts';
 import { prowlerSprite } from './prowlerSprite.ts';
 import { reaverSprite } from './reaverSprite.ts';
 import { sovereignSprite } from './sovereignSprite.ts';
-import { drakeSprite } from './drakeSprite.ts';
+import { drawDrakeSmall } from './drakeSmall.ts'; // (ENG-W5F)
 import { ironclawSprite } from './ironclawSprite.ts';
 import { drawGolemSmall } from './golemSmall.ts';
 import { drawMonarchSmall } from './monarchSmall.ts';
@@ -33,8 +33,8 @@ import { cachedLinearGradient, cachedRadialGradient } from './gradCache.ts';
 const AURA_GLOW = [[0, '#fecaca'], [0.55, '#ef4444'], [1, 'rgba(239,68,68,0)']] as const;
 const OPEN_GLOW = [[0, 'rgba(255,255,255,0.95)'], [0.35, 'rgba(253,224,71,0.7)'], [1, 'rgba(251,146,60,0)']] as const;
 
-/** the bosses that have a painted version (none for 7 and 8: nobody fights the Golem or the Monarch: golemSmall.ts, monarchSmall.ts) */
-const PAINTED: Record<number, PaintedBoss> = { 1: venomRig, 2: crocSprite, 3: prowlerSprite, 4: sovereignSprite, 5: queenSprite, 6: reaverSprite, 9: drakeSprite, 10: ironclawSprite };
+/** the bosses that have a painted version (none for 7, 8 and 9: nobody fights the Golem, the Monarch and the Drake; each has a small picture of its own) */
+const PAINTED: Record<number, PaintedBoss> = { 1: venomRig, 2: crocSprite, 3: prowlerSprite, 4: sovereignSprite, 5: queenSprite, 6: reaverSprite, 10: ironclawSprite };
 
 /** the poses the painted bosses strike on the story cards: calm, angry (while it speaks its threat) and beaten */
 const CARD_POSES: Record<number, [string, string, string]> = {
@@ -44,14 +44,17 @@ const CARD_POSES: Record<number, [string, string, string]> = {
   4: ['glide', 'alert', 'dead'],
   5: ['idle', 'screech', 'dead'],
   6: ['idle', 'roar', 'deadheap'],
-  9: ['idle', 'enrage', 'petrified'],
   10: ['idle', 'roar', 'fallen'],
 };
+
+/** the guardians a story card shows after their level as they are, not dizzy: nobody beats these (`beaten` is how each is after it), and the General's fall is no joke */
+export const NOT_DIZZY: ReadonlySet<number> = new Set([9, 10]);
 
 /** draws the painted version of a boss for a story card (feet at the origin, facing right); false if this world has none or it is still loading */
 export function drawPaintedCardBoss(ctx: CanvasRenderingContext2D, world: number, angry: boolean, beaten: boolean): boolean {
   if (world === 7) return drawGolemSmall(ctx);
   if (world === 8) return drawMonarchSmall(ctx);
+  if (world === 9) return drawDrakeSmall(ctx, beaten ? 'cup' : 'sits');
   const painted = PAINTED[world];
   const poses = CARD_POSES[world];
   if (!painted || !poses) return false;

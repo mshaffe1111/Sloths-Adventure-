@@ -34,13 +34,13 @@ test('the map and the start card ask what the level asks, and nobody is told to 
   const l = LVL();
   assert.equal(stageDescription(l, 'normal'), 'Find out what the big one wants.');
   assert.equal(goalInfo(l).line, 'This stage: Find out what the big one wants');
-  // (every guardian who is fought says what it said, and has no card; 8-10's own words: level810.test.ts)
-  for (const q of generateAllLevels().filter((k) => k.objectiveType === 'boss_lair' && k.worldIndex !== 7 && k.worldIndex !== 8)) { assert.match(q.description, /^Face .*hit back\.$/); assert.equal(goalInfo(q).line, ''); }
+  // (every guardian who is fought says what it said, and has no card; the others' own words: level810.test.ts, level910.test.ts)
+  for (const q of generateAllLevels().filter((k) => k.objectiveType === 'boss_lair' && ![7, 8, 9].includes(k.worldIndex))) { assert.match(q.description, /^Face .*hit back\.$/); assert.equal(goalInfo(q).line, ''); }
 });
 
-test('no scene and no card before it: the level opens on him, asleep; every other guardian still speaks first', () => {
+test('no scene and no card before it: the level opens on him, asleep; every other guardian still speaks first, but the Drake (level910.test.ts)', () => {
   assert.equal(storyBefore(LVL(), { firstStage: false, worldSeen: true }), null);
-  for (const l of generateAllLevels().filter((k) => k.objectiveType === 'boss_lair' && k.worldIndex !== 7)) assert.equal(storyBefore(l, { firstStage: false, worldSeen: true }), 'boss_intro', l.id);
+  for (const l of generateAllLevels().filter((k) => k.objectiveType === 'boss_lair' && k.worldIndex !== 7 && k.worldIndex !== 9)) assert.equal(storyBefore(l, { firstStage: false, worldSeen: true }), 'boss_intro', l.id);
   assert.equal(bossSpeaksFirst({ worldIndex: 7, secret: 'thornbark' }), true, "Thornbark, World 7's secret, still does");
   assert.equal(BOSS_STORIES[7].intro.length, 0);
   // (and the page of scenes offers none that never plays)
