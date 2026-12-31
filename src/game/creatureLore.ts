@@ -25,7 +25,7 @@ export const CREATURE_LORE: Record<string, string> = {
   soldier: 'Iron-Claw\'s soldiers march in a straight line and sleep in a straight line. Most of them joined for the uniform. None of them have asked where they are going.',
   pell: 'Lieutenant Pell is the General\'s right claw. He found Meeca when she stopped to look at a flower. He has thought about that more than he will say.',
   // ── guardians ──
-  guardian_1: 'Venom Fang guards the Emerald Canopy because nobody else wanted the job. A collar from the north holds him there now. Underneath the hissing, he is mostly tired.',
+  guardian_1: 'Venom Fang guards the Emerald Canopy because nobody else wanted the job. A collar holds him there. Underneath the hissing, he is mostly tired.',
   guardian_2: 'Crocus Rex crowned himself king of the river and wears the crown crooked so everyone can see it is real. He makes the village wait for everything, because he can.',
   guardian_3: 'The Shadow Prowler was the bravest jaguar in the grotto until the horn sounded and the collar turned red. He warned Pokey to run. He was sorry about the ledge.',
   guardian_4: 'The Sky Sovereign rules the mist from above the clouds and guards her eaglets fiercely. She is not cruel. She just has very high standards for who comes near the nest.',

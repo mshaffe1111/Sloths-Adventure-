@@ -2,10 +2,12 @@
  * pieces/guardianPiece — A GUARDIAN IS MET (guardian.ts; ENG-W6HERD): the frame in the engine. It asks the rounds, and does for all of them what 7-10 and 8-10 each did by hand: his flag and the kept place at a
  * round's start, the last heart that is lost while something holds him, the thumb that was down when the rule turned, the heart row, the windows beside it, the words, the dark, the points at the end.
  */
+import { controlStyle } from '../controlPrefs.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { GUARD, Guardian, GUARDIANS, type GuardEvent, type GuardHim, type GuardianCast, type GuardianRow } from '../guardian.ts';
 import { heartRow } from '../heartRow.ts';
 import { introCardUp } from '../introCard.ts';
+import { padClear } from '../padControl.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PageCount, PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
@@ -33,14 +35,19 @@ export class GuardianPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const g = this.g;
     if (this.stands !== null && !this.done && (this.stands -= dt) <= 0) this.wins(host);
-    this.thumbs(host); host.clear?.(); heartRow.keepAway(!g.hearts); this.cast.steps?.(dt, host, g);
+    this.thumbs(host); host.clear?.(); heartRow.keepAway(!g.hearts || this.stands !== null) /* (nor under the card: sideways his line stood over them, 1-10, 12-30) */; this.cast.steps?.(dt, host, g);
     this.does(g.step(dt, this.him(host), introCardUp()), host);
     this.cast.runs?.(host, g, dt);
     const turn = g.round.turn?.(); if (turn) { host.player.facing = turn; this.faced = turn; this.turned = true; }
+    if (this.aside !== null && g.word?.word.text !== this.aside) this.passes(host);
     // (nobody else's aside over a meeting; what he or she says of its own is said)
     if (!g.word || (g.word.word.who ?? 'guardian') === 'guardian') host.show();
-    const box = this.cast.look?.(g, host.player, host.view); if (box) host.frame(box);
+    const box = this.cast.look?.(g, host.player, host.view), v = host.view;
+    /* (upright with the drawn buttons nobody's floor stands under Kick: on the smallest phones it did, 12-30) */ if (box?.foot && v.h > v.w && controlStyle() === 'pad') box.foot = Math.min(box.foot, padClear(v.h * v.zoom)); if (box) host.frame(box);
   }
+  /** (W8-PITCH-2) what Dot or Pokey says of its own, while it is up here. Cut short (a round that turns, a life), it goes from the page's queue too: it waited there, behind `show`, and came out in the NEXT help's place, old, and that help was never seen (S-1, 12-30) */
+  private aside: string | null = null;
+  private passes(host: PieceHost) { if (this.aside !== null) host.passTip?.(this.aside); this.aside = null; }
   private does(events: readonly GuardEvent[], host: PieceHost) {
     const g = this.g, p = host.player;
     for (const e of events) {
@@ -52,7 +59,7 @@ export class GuardianPiece implements StagePiece {
         // (the thumb that was down as the rule turned is the old rule's: he stands till a new one comes. On the way to it he walks on: it is his own way)
         if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();
       } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: this.cast.unstruck ? 'stands' : true }; }
-      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey');
+      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.passes(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey', ...(e.word.when === 'help' ? [true as const] : [])); }
       else if (e.what === 'wins' && !this.done) { if (this.row.won) this.stands = GUARD.card; else this.wins(host); }
       this.cast.hears?.(e, host, g);
     }
@@ -75,6 +82,8 @@ export class GuardianPiece implements StagePiece {
   get wantsTugs() { return !!this.cast.tugs; }
   /** (ENG-W5G: a round that makes its own wind) */
   lifts(x: number, y: number) { return this.g.round.lifts?.(x, y) ?? false; }
+  /** (ENG-W6LIGHTS: GuardianCast.dotOut) */
+  dotOut(): boolean { return this.cast.dotOut?.(this.g) ?? false; }
   /** (DIRECT-64: GuardianCast.drifts) */
   drifts(): number { return this.cast.drifts?.(this.g) ?? 0; }
   /** (W8-PITCH-2: the finger comes down; and it was a flick after all) */

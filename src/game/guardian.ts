@@ -246,6 +246,8 @@ export interface GuardianCast {
   mouth(g: Guardian): { x: number; y: number; head?: { x0: number; x1: number; y: number }; /** (ENG-W6LIGHTS) the middle of the bubble, where it must not stand over its own tail: what lies beside him stays to be seen. Unset: x */ mid?: number };
   /** what the view keeps in, each step; null: the level's own view */
   look?(g: Guardian, him: { x: number; y: number }, view: { readonly w: number; readonly h: number }): import('./stagePiece.types.ts').FocusBox | null;
+  /** he only winds up, or shows what is coming, and nothing he does can cost a heart yet. Every guardian of a level says it, and guardianAll.test.ts holds him to it: nobody is hurt in a wind-up, nor by touching him */
+  winds?(g: Guardian): boolean;
   /** (ENG-W6BASKET) every step BEFORE the rule, with the engine's own things in its hand: a floor that lets him through at a pull */
   steps?(dt: number, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
   /** (W8-PITCH-2, ENG-W5F) every step AFTER the rule, in every part of it: what it does to him or to the floors by its own hand, the picture's own life, what is heard in between */
@@ -260,6 +262,8 @@ export interface GuardianCast {
   readonly fists?: true;
   /** (DIRECT-64) THE COUNTRY GOES BY while he is carried: so far till now (px of the world); the painted backdrop drifts by it, slowly behind, faster near. It stands while he does. Unset: never */
   drifts?(g: Guardian): number;
+  /** (ENG-W6LIGHTS) Dot is out in the picture now, drawn by the cast: no second one hovers by him (StagePiece.dotOut) */
+  dotOut?(g: Guardian): boolean;
   /** he is drawn by it now, and not as ever */
   hero?(c: CanvasRenderingContext2D, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): boolean;
   /** THE HAND'S: what somebody does who knows the round, this moment (guardianPlay.ts makes a person of it) */
