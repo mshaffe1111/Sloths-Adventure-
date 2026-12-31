@@ -25,7 +25,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { STAGE_TABLE } from '../../src/game/gen2/worlds/stageTable.ts';
 import { generateAllLevels } from '../../src/game/worldsData.ts';
-import { scoreStage, UnpricedPiece, COVERAGE_KNOWN, type CoverageKnown } from './score.ts';
+import { scoreStage, NotRead, UnpricedPiece, COVERAGE_KNOWN, type CoverageKnown } from './score.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 export const TABLE_FILE = 'reference/design/meter-coverage.json';
@@ -116,6 +116,8 @@ export function piecesOf(id: string, setting: 'normal' | 'easy', seed: number): 
   let r;
   try { r = scoreStage(id, setting, seed, new Map()); } catch (e) {
     if (e instanceof UnpricedPiece) return { pieces: new Set([e.piece]), refused: e.message };
+    // (no number for it: what it is made of still counts here)
+    if (e instanceof NotRead) return { pieces: new Set(e.pieces) };
     throw e;
   }
   for (const p of r.pieces) pieces.add(p);
