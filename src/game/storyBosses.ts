@@ -66,7 +66,10 @@ export const BOSS_STORIES: Record<number, BossStory> = {
       { speaker: 'Pokey', text: 'I\'ll tell her.' },
       { speaker: 'Crocus Rex', text: 'Now go. Before I\'m ordered to be unreasonable.', boss: 'calm' },
     ],
-    tip: 'Crocus Rex opens his jaws wide before he snaps. Hit his head when the jaws close.',
+    // (his own line stands on the card at the end of the level: UPSIDE DOWN, direct/level210.ts)
+    won: '',
+    scene: { title: 'The Ferry', hint: 'Meet the guardian of World 2.' },
+    tip: 'He cannot bite his own back. Get on it.',
   },
   3: {
     intro: [

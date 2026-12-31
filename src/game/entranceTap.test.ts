@@ -32,7 +32,7 @@ function afterEntrance(id: string, tap: 'press' | 'punch' | null) {
 
 // (the tap cases first, each on its own boss: the long entrance plays once a session per stage, bossEntrance.ts takeEntranceLength)
 test('a jump tap during the entrance is not played seconds later, when the fight starts', () => {
-  const r = afterEntrance('2-10', 'press');
+  const r = afterEntrance('5-10', 'press');
   assert.ok(r.entrance > 4, `the long entrance ran (${r.entrance.toFixed(1)} s)`);
   assert.equal(r.jumped, false, `he jumped on his own ${(r.entrance - 1).toFixed(1)} s after the tap`);
 });
@@ -65,6 +65,6 @@ test('a punch tap during the life-lost beat is not thrown when he respawns', () 
 });
 
 test('the control: with no tap he stands still when the fight starts', () => {
-  const r = afterEntrance('2-10', null);
+  const r = afterEntrance('5-10', null);
   assert.deepEqual({ jumped: r.jumped, swung: r.swung }, { jumped: false, swung: false });
 });

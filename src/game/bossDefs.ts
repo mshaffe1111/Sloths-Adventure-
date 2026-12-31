@@ -266,135 +266,6 @@ const VENOM: BossDef = {
   },
 };
 
-// ───────────────────────────── 2. Crocus Rex: river king ─────────────────────────────
-
-const CROC: BossDef = {
-  world: 2,
-  name: 'Crocus Rex',
-  // a giant: the painted croc is drawn 2.4 times its old size, a wall of armour along the whole bank
-  scale: 2.4,
-  w: 400,
-  h: 160,
-  artDy: 0,
-  speed: [40, 56, 78],
-  prefer: 420,
-  gap: [1.5, 1.1, 0.8],
-  chain: 0.4,
-  color: '#7a5c2e',
-  color2: '#3b2a12',
-  // twelve hits, two hit points a hit
-  hp: 24,
-  hits: 12,
-  // an opening after a move takes a jab, a cross and a hook (two segments), then he pulls back; a crash into the wall is not capped
-  openCap: 4,
-  openCue: true,
-  // his one weak point is the head. It is low, so the trick is not reaching it but being there in the opening: right after a move
-  // (the jaws are held open on recovery) or while he is dizzy. Measured from the painted frames: the head sits at 160 / 150 in the
-  // recovery pose (hurt) and at 150 / 45 in the stagger, where it hangs almost to the mud
-  // (2026-10-26, the fairness pass: bossFair.test.ts) the open jaws reach down to a punch from the floor, and the stunned head up to one
-  // from the low boardwalk by each fence, which stays dry when the river floods
-  weak: { dx: 160, dy: 115, w: 160, h: 150 },
-  weakStun: { dx: 150, dy: 56, w: 170, h: 112 },
-  aimText: 'TOO TOUGH! HIT THE JAWS',
-  // his body never hurts by touch, as in 1-10 and 3-10: only his strikes do, each after its wind-up (QA, Matt's 2up4: 6 of 8 hearts
-  // were touching him, 4 of them while he wound up a death roll, a tail whip or the geysers, so the hit came before the move it
-  // warned about). The rolling body and the whip carry their own strike boxes (bodyBox in their hurt) once the move begins
-  bodyGrace: 99,
-  arenaW: 1400,
-  lair: 'croc',
-  entrance: { eye: [251, 191, 36], dark: [2, 5, 12] },
-  // the Moonlit Mire: stilt boardwalks over the mud, up one side and down the other, with a log swinging on ropes through the middle
-  // and a rope swing to get from the first boardwalk to the second. A stair down, not up: nothing here looks like the other lairs
-  perches: [
-    { dx: 40, up: 85, w: 150 },
-    { dx: 285, up: 170, w: 125 },
-    { dx: 590, up: 120, w: 170, moving: { range: 150, speed: 1.1 } },
-    { dx: 990, up: 170, w: 125 },
-    { dx: 1210, up: 85, w: 150 },
-  ],
-  vines: [{ dx: 205, top: 330, bottom: 110 }],
-  // at 35% the river floods in by each fence, warned first, and it is full of piranhas: the boardwalks and the middle stay dry
-  onPhase: (phase, _b, c) => {
-    if (phase !== 3) return;
-    for (const dir of [1, -1] as const) {
-      const edge = dir > 0 ? c.arena.left : c.arena.right;
-      const h = makeHazard({
-        kind: 'strip', x: edge, y: c.arena.floor - 9, floorY: c.arena.floor, w: 6, h: 18, warn: 1.8, warnMax: 1.8,
-        life: 1e9, maxLife: 1e9, dmg: 1, dir, ox: edge, growTo: 210, growRate: 55, color: '#3f8f86', color2: '#10302f', look: 'flood',
-      });
-      c.hazards.push(h);
-    }
-    c.text('THE RIVER FLOODS!', c.arena.left + 300, c.arena.floor - 270, '#5eead4');
-    c.shake(0.6);
-  },
-  // (DOT-16: Crocus Rex had no coaching: start, phase 2, phase 3, one line a move, 8 words or fewer)
-  guide: {
-    start: 'Hit his head when the jaws open!',
-    2: 'Angrier now. Watch that tail!',
-    3: 'The river floods! Up on the boardwalk!',
-  },
-  moves: {
-    // rears back with the jaws wide, then rolls across the whole arena. Crashing into the wall leaves him dizzy
-    // (dizzy, he reels round and staggers back toward you, so a crash at the far fence is not out of reach)
-    deathRoll: { ...chargeMove({ tell: 1.2, maxT: 2.3, rec: 1.0, speed: 560, stun: 2.6, text: 'DIZZY!', min: 220 }), stunStep: { speed: 200, stop: 235 }, softBody: true, guide: "He's rolling! Get him to hit the wall!" },
-    // a low spinning sweep of the tail on both sides: jump it
-    tailWhip: {
-      guide: 'Tail! Flick up to jump it.',
-      tell: 0.7,
-      act: 0.4,
-      // the whip spins him round, and he lurches on toward you with his jaws open: the opening comes to you
-      rec: 2.3,
-      recStep: { speed: 340, stop: 235 },
-      max: 340,
-      pose: 'whip',
-      softBody: true,
-      tick: (b, c) => {
-        b.ai!.hurt = [...bothSides(b, c, 210, 62, 0), bodyBox(b)];
-      },
-    },
-    // slams the floor and sends mud waves both ways
-    mudSurge: {
-      guide: 'Mud waves! Flick up over them.',
-      tell: 0.95,
-      act: 0.15,
-      rec: 2.4,
-      recStep: { speed: 340, stop: 235 },
-      phase: 2,
-      pose: 'slam',
-      // (the mud waves are the attack: standing against him while he slams does not hurt)
-      softBody: true,
-      onAct: (b, c) => {
-        impact(b, c, 0.7, '#7a5c2e');
-        for (const d of [-1, 1] as const) {
-          const w = floorWave(c, b.x + d * (b.width / 2 + 10), d, 330, '#8b6b3a', '#4a3416', true);
-          w.look = 'mud';
-          w.look = 'mud';
-        }
-      },
-    },
-    // mud geysers burst up on marked spots along the bank
-    geysers: {
-      guide: 'Geysers! Keep off the marked spots.',
-      tell: 1.0,
-      act: 0.3,
-      rec: 2.4,
-      recStep: { speed: 340, stop: 235 },
-      phase: 2,
-      pose: 'roar',
-      // (the geysers are the attack, not his body)
-      softBody: true,
-      onTell: (b, c) => {
-        const xs = b.phase >= 3 ? [0, -280, 280, 560] : [0, -300, 300];
-        xs.forEach((off, i) => {
-          const x = Math.max(c.arena.left + 40, Math.min(c.arena.right - 40, c.px + off));
-          const h = column(c, x, 1.05 + i * 0.08, 230, '#8b6b3a', '#4a3416', 0.6);
-          h.look = 'mud';
-        });
-      },
-    },
-  },
-};
-
 // ───────────────────────────── 4. Sky Sovereign: harpy eagle ─────────────────────────────
 
 /**
@@ -1789,11 +1660,10 @@ const THORNBARK: BossDef = {
 
 export const BOSS_DEFS: Record<number, BossDef> = {
   1: VENOM,
-  2: CROC,
   4: SOVEREIGN,
   5: QUEEN,
   6: REAVER,
-  // (none for 3, 7 and 8: nobody strikes the Prowler, the Golem and the Monarch, their levels are direct/level<world>10.ts)
+  // (none for 2, 3, 7 and 8: nobody strikes Crocus Rex, the Prowler, the Golem and the Monarch, their levels are direct/level<world>10.ts)
   9: DRAKE,
   10: GENERAL,
 };
@@ -1803,7 +1673,7 @@ export const bossDefFor = (world: number): BossDef => BOSS_DEFS[world] ?? VENOM;
 /** one line of advice per boss, shown before the fight */
 export const BOSS_TIPS: Record<number, string> = {
   1: 'Venom Fang sweeps his head along the floor. When he rears back and the floor flashes, get off the ground. Then punch his head while he is dazed.',
-  2: 'Crocus Rex rolls the length of the arena and crashes into the wall. Jump the tail sweep and hit him while he is dizzy.',
+  2: 'He cannot bite his own back. Get on it.',
   3: 'He guards the dark. He cannot leave a light alone.',
   4: 'The Sky Sovereign is a giant of the air. Stand by a rock pillar, step off the red mark, and her dive slams into the rock. Then hit her head, or float down onto her back. Get behind a rock when she screeches.',
   5: 'The Tarantula Queen is a giant of the hollow. Jump her venom jet and step out of the web and cocoon marks. Then hit whatever glows: abdomen, fangs, eyes, or chest.',
