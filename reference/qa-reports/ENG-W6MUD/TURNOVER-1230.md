@@ -24,7 +24,24 @@
 @@RAN@@
 
 ## The reds, and their first causes
-@@REDS@@
+| # | Test | Red on | First cause | State on `ad3754b181` |
+|---|---|---|---|---|
+| 1 | waitedForW9 (9-10) | `8ea1227d21` | two scene pictures on no list | cured, green |
+| 2 | artUse | same | four boss pieces and World 4's rock pillar, drawn by the old fights only | cured, green |
+| 3 | firstKit, anyLayout (2-10) | same | 2-10 swings on World 1's liana and lacked that sheet on its list | cured, green |
+| 4 | stageManifest, stageSheets | same | examples that still meant 4-10 and 1-10 as old lairs | cured, green |
+| 5 | oldKitsGone | same | 1-10's cracking perch went with the fight | the test is out |
+| 6 | gen2/hurtFloor | same | engine.ts names thorns 21 times, no longer 23 | cured, green |
+| 7 | guardianFair (5-10) | same | round three: one step near the chair silenced Dot's help | ENG-W6BASKET's `61d6c9e958`, green |
+| 8 | toyNumbers | same | the Drake's toy page and the Bent Tree's both 9-81 | the Drake's is 9-83, green |
+| 9 | **levelHolds, 1st test** | both | 1-10 still asks for the golden snake's pictures and 5-10 for the spider's, and neither lays one: memory for nothing | **RED.** ENG-W6LIGHTS, ENG-W6BASKET |
+| 10 | **levelHolds, 3rd test** | both | the test reads World 5's own data (`proto.w5`), and 5-10 has none; it stops there, so nothing after 5-10 was asked | **RED**, the test's to mend |
+| 11 | **openRock** | both | 9-10 fetches the hanging rock's side too; right only if such a rock hangs there. If yes, its name goes into the test, on ENG-W5F's word | **RED** |
+| 12 | **lessonsWait** | both | a guardian's room asks for quiet by rule, also where no lesson would have spoken (1-10); the test wants the asking to do something. The rule and the test must agree: the lead's word | **RED** |
+
+@@more reds@@
+
+On 3: ENG-W6LEAF will look tomorrow whether 2-10 really draws a piece of World 1's sheet (DIRECT-64 says yes, the liana of round two); if not, the 14.6 MB can go again.
 
 ## Still to run (nothing of this has run on the closed hash unless it says so above)
 @@OPEN@@
@@ -33,8 +50,8 @@
 00. **A MUST before any release: 4-10** (ENG-W5G, 9:51 PM). Who keeps steering back on to the eagle after a landing is thrown off every 0.35 s without end and never comes down (190 s on the real page). The cure is one commit on `ae728d1411`, own files only, @@4-10 hash@@.
 0. **On top of the closed hash, in this order (the lead, 9:51 PM):** (a) W8-PITCH-2's `1a4ed7d18ccc9c796fe98a85ec7d18356c546ee1`, the lead's yes: a medal won in S-1 was missing on the sideways end card, "Secret stage" on the Game Over card, and the clip check opens S-1 and every guardian's talk. (b) the let-gos, ENG-W5D's `0068348159d8fb2c3f6eec0d1e1a3503c673b55b`, one commit on the duck, AFTER the lead's own thumb has tried them; `git cherry-pick`, then touchStrokes, climbPush, quickDuck. (c) the short lines of 4-10, 9-10 and 5-10 (ENG-W6LIGHTS found them).
 1. The touched tests that did not finish tonight, on the closed hash.
-2. What the lead has set for tomorrow, after those: loading, part B (ENG-STEPFOOT); a finished story lets go of its pictures (ENG-W6LEAF); What's New; REL-52's two commits (tests dealt by time, draw check in halves; one clash, reference/methods/gates.md: both paragraphs stay).
-3. Record the picture lists anew: `npx tsx tools/perf/wholeLevel.ts --write` (all levels, about ten minutes), then ENG-W6LEAF's `lists.py` (2-10 keeps World 1's sheet: `--sheet-stays-in 2-1,2-4,2-8,2-9,2-10`), then `node tools/perf/filelist.mjs <RECORD build> --write` and look at what is new in it.
+2. After those, each on the lead's word: ENG-W6LEAF's `cd66466a1dce35f0e7c6b743fe144d2ccacda588` (the next level no longer unpacks a finished story's pictures; it waits for the lead); What's New; REL-52's two commits (tests dealt by time, draw check in halves; one clash, reference/methods/gates.md: both paragraphs stay). **Loading, part B (ENG-STEPFOOT) does NOT go into 0.10.32**: take nothing after `30a811268b` from t-eng-stepfoot.
+3. Record the picture lists anew (ENG-STEPFOOT's recipe): (a) `RECORD=1 BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir <dist>`; (b) `node tools/perf/recordfiles.mjs <dist>`, all levels, about 28 minutes, it runs wholeLevel by itself at its end (guardians alone: `--only 1-10,2-10,3-10,4-10,5-10,9-10`); (c) build again, then `node tools/perf/filelist.mjs <dist> --write` and look at what is new; (d) ENG-W6LEAF's lists.py, the one in join-0.10.32/tools: it lets 2-10 keep World 1's sheet. Tonight I ran wholeLevel for the guardians only, which does not see a new picture asked for under the title card. S-1 is on no list; nothing goes red for it, it is only not fetched ahead.
 4. The whole test list once on the new hash (the seven shares are in join-0.10.32/walk-all-seven; new files must be dealt in), lock, then every gate. **The clip check first**, alone on a machine, 40 minutes.
 5. guard-1..3.webp packed anew by ENG-W6LEAF.
 
