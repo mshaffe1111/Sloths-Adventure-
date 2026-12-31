@@ -527,15 +527,6 @@ export function drawBossEntity(
   const untint = () => ctx.restore();
 
   switch (worldId) {
-    case 1: {
-      // Venom Fang: emerald boa monarch
-      ctx.save();
-      ctx.translate(0, 2);
-      ctx.scale(1.35, 1.35);
-      drawTreeSnake(ctx, { ...fake, rigScale: 2.025, headDeco: crownOf(1, -14, 0.9) }, time);
-      ctx.restore();
-      break;
-    }
     case 2: {
       // Crocus Rex: river crocodile king
       ctx.save();

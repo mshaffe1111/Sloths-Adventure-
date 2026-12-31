@@ -9,8 +9,8 @@ import assert from 'node:assert/strict';
 import { BossPlay } from './bossPlay.ts';
 import { hitsLeft } from './bossHits.ts';
 
-// (not 2-10, 3-10, 4-10, 7-10, 8-10 and 9-10: nobody is struck in them, and they have no bar: level210.test.ts, level310.test.ts, level410.test.ts, golemFight.test.ts, level810.test.ts, level910.test.ts)
-for (const id of ['1-10', '5-10', '6-10', '10-10']) {
+// (not 1-10, 2-10, 3-10, 4-10, 7-10, 8-10 and 9-10: nobody is struck in them, and they have no bar: level110.test.ts, level210.test.ts, level310.test.ts, level410.test.ts, golemFight.test.ts, level810.test.ts, level910.test.ts)
+for (const id of ['5-10', '6-10', '10-10']) {
   test(`${id} Easy: the bar starts at the number of hits the fight takes, and each full hit takes one segment`, () => {
     const f = new BossPlay(id, true);
     const hits: number = f.e.bossHits;

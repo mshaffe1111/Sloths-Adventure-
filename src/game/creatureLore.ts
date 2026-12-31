@@ -60,7 +60,7 @@ export const CREATURE_LORE: Record<string, string> = {
   light_behind: 'It goes where Pokey went and hops where he hopped, a moment later. Every lamp he walked past, it lit. He ran from it most of the way up the tower, which is how they both got there.',
   hopping_sock: "It lay in the first room, one large sock, and it was in every room after that. By the third it had eyes. At the last door it looked up at Pokey, who has hands, and it went in holding one of them.",
   // ── guardians ──
-  guardian_1: 'Venom Fang guards the Emerald Canopy because nobody else wanted the job. A collar from the north holds him there now. Underneath the hissing, he is mostly tired.',
+  guardian_1: 'Venom Fang guards the Emerald Canopy because nobody else wanted the job. A collar holds him there. Underneath the hissing, he is mostly tired.',
   guardian_2: 'Crocus Rex crowned himself king of the river and wears the crown crooked so everyone can see it is real. He makes the village wait for everything, because he can.',
   guardian_3: 'The Shadow Prowler has never chased a light in his life. He says so himself. When the horn sounded and his collar turned red, he told Pokey to run. He was sorry about the ledge.',
   guardian_4: 'The Sky Sovereign rules the mist from above the clouds and guards her eaglets fiercely. She is not cruel. She just has very high standards for who comes near the nest.',

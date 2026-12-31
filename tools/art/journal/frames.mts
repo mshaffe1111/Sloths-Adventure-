@@ -19,7 +19,7 @@ import { BUTLER_FRAMES } from '../../../src/game/butlerAtlasData.ts';
 import { SEAMSTRESS_FRAMES } from '../../../src/game/seamstressAtlasData.ts';
 import { PELL_ANIM, PELL_SEQ } from '../../../src/game/pellAnimData.ts';
 import { SOLDIER_ANIM, SOLDIER_SEQ } from '../../../src/game/soldierAnimData.ts';
-import { VENOM_FRAMES } from '../../../src/game/venomAtlasData.ts';
+import { VENOM_SMALL } from '../../../src/game/venomSmallSheet.ts';
 import { CROCUS_SMALL } from '../../../src/game/crocusSmall.ts';
 import { CAT_SMALL } from '../../../src/game/catSmall.ts';
 import { EAGLE_SMALL } from '../../../src/game/whosHigherSmall.ts';
@@ -76,7 +76,8 @@ export const PICKS: Record<string, Pick> = {
   somebody_hungry: { ...whole('../../tools/art/journal/drawn/somebody_hungry.png'), own: 2 / 3 }, // (theVArt.ts: made at 2 px a game px, drawn here at 3)
   hopping_sock: { ...whole('../../tools/art/journal/drawn/hopping_sock.png'), own: 0.75 }, // (hoardPaintData.ts: 2.25 dots a game px, drawn here at 3)
   // the guardians, by world, as the fights draw them (bossArt.ts PAINTED)
-  guardian_1: { sheet: E('venom-atlas.webp'), frames: VENOM_FRAMES, pick: 'idle' },
+  // (Venom Fang on his coils as the story shows him: venomSmall.ts)
+  guardian_1: { sheet: E('venom-small.webp'), frames: VENOM_SMALL, pick: 'calm' },
   // (as the story shows him: crocusSmall.ts)
   guardian_2: { sheet: 'w2-ferry/crocus-small.webp', frames: { calm: { x: CROCUS_SMALL.calm.x, y: CROCUS_SMALL.calm.y, w: CROCUS_SMALL.calm.w, h: CROCUS_SMALL.calm.h } }, pick: 'calm' },
   // (the cat of 3-10 as he sits: catSmall.ts)

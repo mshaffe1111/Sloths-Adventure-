@@ -23,7 +23,6 @@ import {
   makeHazard,
 } from './bossAI.ts';
 import type { BossCtx, BossDef, MoveDef } from './bossAI.ts';
-import { VF, lungeAim, venomHurt, venomWeak } from './venomFang.ts';
 
 // ───────────────────────────── shared move builders ─────────────────────────────
 
@@ -142,125 +141,6 @@ const impact = (b: BossEntity, c: BossCtx, shake: number, color: string) => {
   c.shake(shake);
   c.thud(true);
   c.debris(b.x, c.arena.floor - 8, color);
-};
-
-// ───────────────────────────── 1. Venom Fang: emerald boa ─────────────────────────────
-
-/** the two little snakes he calls down from the canopy (phase 2), where a hero has room to deal with them */
-const venomSnakes = (c: BossCtx) => {
-  for (const dx of [250, 560]) {
-    const x = c.arena.left + dx;
-    if (c.dropMinion) c.dropMinion('snake', x);
-    else c.spawnMinion('snake', x, c.arena.floor);
-  }
-};
-
-// the gentlest boss in the game (Matt, 2026-10-24: "this needs to be the easiest of the bosses"). One move to learn, the stage plan's
-// low lunge: he rears back with the floor flashing, his head sweeps along the ground to the far end, you dodge by getting off the
-// floor, and his dazed head lies there to be punched. Each phase adds one World 1 move. The geometry is in venomFang.ts.
-const VENOM: BossDef = {
-  world: 1,
-  name: 'Venom Fang',
-  // the coil pile: it only hurts while he winds up and lunges
-  w: 250,
-  h: 150,
-  artDy: 0,
-  speed: [0, 0, 0],
-  prefer: 0,
-  gap: [1.6, 1.35, 1.15],
-  color: '#84cc16',
-  color2: '#365314',
-  // six hits (a hook or a kick is one segment of the bar, a jab half of one), and each opening takes two before he pulls back,
-  // so the fight is three clean openings, one a phase
-  hp: 12,
-  hits: 6,
-  openCap: 4,
-  openCue: true,
-  // (QA gate: said at the third phase while she stood on open ground) said when Pokey first stands on the cracking stump
-  crackTip: "The stump is cracking now. Don't stay on it too long!",
-  // his coils never hurt by touch: only the lunge's head and neck do, after the rear-back (QA gate: a heart lost standing against
-  // the coils while he sat up)
-  bodyGrace: 99,
-  // (2026-10-26, QA: the first lunge came 1.2 s after Dot's tip, before it could be read) he sizes you up first, and he hisses as
-  // he rears back (his tell sound, audio.ts playBossTell)
-  firstIdle: 3.2,
-  weakAt: (b, floor) => venomWeak(b, floor),
-  openAfter: ['sweep'],
-  aimText: 'HIT HIS HEAD WHEN IT IS DOWN!',
-  faceFixed: true,
-  frameArena: true,
-  // (0.84 until the QA gate: sideways, Pokey at the treetop sat under Dot's bubble and the lives badge)
-  floorAt: 0.92,
-  arenaW: 1300,
-  lair: 'venom',
-  entrance: { eye: [190, 242, 100], dark: [1, 6, 3] },
-  guide: {
-    // (short: four lines of it covered the treetop it sends you to, sideways)
-    start: 'When he rears back, get off the ground: the tree, the stump or the vine. Then punch his head!',
-    2: 'Little snakes! Punch them, and keep an eye on Venom Fang.',
-  },
-  // three ways off the floor: the vine up the wall tree by the left fence, the stump (a double jump), and the liana in the middle
-  climbs: [20],
-  // (2026-10-26, QA gate: from the top of a 430 vine the climb down took ~1.9 s and the daze was over; pushing on at the top hopped him
-  // off onto the floor under the lunge) the vine stops at 270, well clear of the lunge, and a root cradle at its top catches the hop
-  climbTop: 270,
-  // his coils sit right against the right fence: the gap behind them was a hiding place the head could never reach (QA gate)
-  startDx: 1300 - 125 - 2,
-  // and they are a wall: no squeezing in behind them, nor up the fence tree back there (QA gate: Steph ended up there, out of reach)
-  blockBody: true,
-  // upright, the tree, the stump and the vine stay in the view through every lunge (QA gate: the tree slid off the left edge)
-  frameRefuges: [10, 680],
-  perches: [{ dx: 330, up: 130, w: 150, crack: 3 }, { dx: 36, up: 272, w: 96, noHeart: true }],
-  vines: [{ dx: 660, top: 440, bottom: 165 }],
-  onPhase: (phase, _b, c) => {
-    c.dropHeart?.(c.arena.left + 405);
-    if (phase === 2) venomSnakes(c);
-    if (phase === 3) c.crackPerches?.(3);
-  },
-  moves: {
-    // the low lunge: the head sweeps the floor to the far end and lies there dazed (the opening)
-    sweep: {
-      tell: 1.2,
-      act: VF.act,
-      rec: 3.8,
-      pose: 'lunge',
-      softBody: true,
-      interruptible: false,
-      // (aimed at you: the floor flash follows you through the wind-up and the head comes down at your feet, so the opening is in reach
-      // wherever you dodged: bossFair.test.ts)
-      onTell: (b, c) => {
-        b.ai!.d.reach = lungeAim(b, c.px, c.arena.left, c.arena.right);
-      },
-      tellTick: (b, c) => {
-        b.ai!.d.reach = lungeAim(b, c.px, c.arena.left, c.arena.right);
-      },
-      tick: (b, c) => {
-        b.ai!.hurt = venomHurt(b, c.arena.floor, 0);
-      },
-      onEnd: (b, c) => {
-        c.shake(0.4);
-        c.thud(true);
-        c.debris(b.ai!.d.reach, c.arena.floor - 8, '#a3e635');
-        c.text('DAZED!', b.ai!.d.reach, c.arena.floor - 130, '#fde047');
-      },
-    },
-    // phase 2 on: he rears up and shakes the canopy, and two little snakes drop in (only when the last ones are gone)
-    call: {
-      tell: 0.9,
-      act: 0.35,
-      rec: 0.7,
-      phase: 2,
-      weight: 0.7,
-      pose: 'roar',
-      softBody: true,
-      interruptible: false,
-      when: (_b, c) => c.minionsAlive === 0,
-      onAct: (_b, c) => {
-        c.shake(0.4);
-        venomSnakes(c);
-      },
-    },
-  },
 };
 
 // ───────────────────────────── 5. Tarantula Queen ─────────────────────────────
@@ -812,18 +692,17 @@ const GENERAL: BossDef = {
 };
 
 export const BOSS_DEFS: Record<number, BossDef> = {
-  1: VENOM,
   5: QUEEN,
   6: REAVER,
   10: GENERAL,
-  // (none for 2, 3, 4, 7, 8 and 9: nobody strikes Crocus Rex, the Prowler, the Sky Sovereign, the Golem, the Monarch and the Drake, their levels are direct/level<world>10.ts)
+  // (none for 1, 2, 3, 4, 7, 8 and 9: nobody strikes the Snake King, Crocus Rex, the Prowler, the Sky Sovereign, the Golem, the Monarch and the Drake, their levels are direct/level<world>10.ts)
 };
 
-export const bossDefFor = (world: number): BossDef => BOSS_DEFS[world] ?? VENOM;
+export const bossDefFor = (world: number): BossDef => BOSS_DEFS[world] ?? GENERAL; // (World 10's is the one fight that stays)
 
 /** one line of advice per boss, shown before the fight */
 export const BOSS_TIPS: Record<number, string> = {
-  1: 'Venom Fang sweeps his head along the floor. When he rears back and the floor flashes, get off the ground. Then punch his head while he is dazed.',
+  1: 'He is only so long. Go round him.',
   2: 'Get on his back. Mind his mouth.',
   3: 'He guards the dark. He cannot leave a light alone.',
   4: 'The Sky Sovereign looks down on everybody. Step out of her shadow, ride the wind she leaves up on your open leaf, and come down on her back. She has never had anybody above her.',

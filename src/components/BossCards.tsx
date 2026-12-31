@@ -24,7 +24,7 @@ const COARSE = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer:
  * guide, not a narrator). Key: the world, 11 for Thornbark.
  */
 export const BOSS_DOT_LINE: Record<number, string> = {
-  1: 'When the floor flashes, get off it!',
+  1: 'He follows you everywhere. Everywhere!',
   2: 'Get on his back, Pokey! Mind his mouth!',
   3: 'What does he keep looking at, Pokey?', // (ENG-W6HERD, 12-30)
   4: 'Her own wind can lift you, Pokey.',
