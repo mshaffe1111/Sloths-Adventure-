@@ -113,7 +113,7 @@ export const STAGE_LINES: Record<string, string> = {
   '6-7': "Three wheels, and every one of them moved something I wasn't looking at. I said sorry to the mill.",
   '6-8': "I climbed all morning. When I looked down, I had drawn a tree. Our tree. Flicker says it leans. So does ours.",
   '6-9': "I thought I was alone in there. I was only in the dark. Everybody helped with the last one.",
-  '6-10': "Met the Reaver at noon, which the note said not to. He speared his lunch trying for my feet. He left me half.",
+  '6-10': "Met the Reaver at noon. The note said not to. He speared his lunch trying for my feet. He left me half.",
   // World 7 · Ancient Ruins
   '7-1': 'The temple door was standing open, so I went in. I knocked anyway. Habit.',
   '7-2': 'Climbed a wall with three stones. They kept coming back for me.',
