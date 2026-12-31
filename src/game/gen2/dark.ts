@@ -16,6 +16,7 @@
  * darkFlags names one where standing still lights no glow within DARK_FLAG_LIT s, or none over his first landing.
  * No stage, seed or x lives here: every fact is the laid stage's.
  */
+import { figure } from './kept.ts';
 import { inLampFull, lampPlace, lampShape } from '../dotLamp.ts';
 import type { Zone } from '../zones.ts';
 import { SKY, type GlowSky } from '../glowSky.ts';
@@ -438,7 +439,9 @@ function glowBox(out: StageSink, box: Box): Zone {
     }
   }
   // (the cave mouth is lit, and every landing a run off a rim with no stop comes down too near: awakeLights; every other light sleeps)
-  const awake = awakeLights(out.platforms, z);
+  // (a proven plan keeps which, by their place in the row: kept.ts)
+  const waking = figure(() => { const a = awakeLights(out.platforms, z); return z.lights!.flatMap((l, i) => (a.has(l) ? [i] : [])); });
+  const awake = new Set(waking.map((i) => z.lights![i]));
   for (const l of z.lights!) if (awake.has(l)) l.sleep = false;
   out.extras[GLOW_ID] = id;
   z.lights!.sort((p, q) => p.y - q.y || p.x - q.x);

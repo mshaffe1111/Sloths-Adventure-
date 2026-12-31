@@ -2818,7 +2818,10 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
     // (going down, the column's turn vines and the storeys each joins: the catch each hands on is kept by the tower's invariant, tower.ts
     //  downInvariant, ENG-CATCH-c)
     const T = turns.slice(mark.t).map((t) => ({ id: t.vine.id, from: t.from, to: t.to }));
-    for (const c of towerCatches(flow as 'up' | 'down', P, V, floorY, TW, Gp, (q) => storeyOf.get(q.id) ?? 0, (q) => sealedIds.has(q.id), keepOut, T, budget.difficulty)) {
+    // (a proven plan keeps them, half of a down tower's lay, as rows of numbers: x, y, w, level, then the pieces one is merged into; kept.ts)
+    const rows = figure(() => towerCatches(flow as 'up' | 'down', P, V, floorY, TW, Gp, (q) => storeyOf.get(q.id) ?? 0, (q) => sealedIds.has(q.id), keepOut, T, budget.difficulty).map((c) => [c.x, c.y, c.w, c.level, ...(c.into ?? [])]));
+    for (const [x, y, w, level, ...into] of rows) {
+      const c = { x, y, w, level, into };
       storeyNow = c.level;
       const cx = c.x + fx;
       // (a catch merged with the stage's own pieces at its height (tower.ts mergeSeams, ENG-CATCH-m): the first grows to the catch, one
