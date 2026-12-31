@@ -239,7 +239,7 @@ function drawNoonCourse(c: CanvasRenderingContext2D, layer: string, host: PieceH
   if (layer === 'world') { if (d < 0.6) drawFood(c, 'jack', jx, jy, { hangs: true }); return; }
   if (layer !== 'front') return;
   // (he looks: the spear is up beside his ear already, its point no higher than that; it goes nowhere yet)
-  const point = end ? 0 : r.does === 'leaps' ? r.top : r.does === 'looks' ? H.out + 24 * K_UP(v.w > v.h) : 0;
+  /* (nor lower than that as he goes up and comes down: his fist held a shaft without a point for a moment) */ const ear = H.out + 24 * K_UP(v.w > v.h), point = end ? 0 : r.does === 'leaps' ? Math.max(r.top, ear) : r.does === 'looks' && r.lean * (r.to.x > 20 ? -1 : 1) > 0.8 /* (and not while he still slides over: it sprang from one side of him to the other) */ ? ear : 0;
   const K = 1 + (K_UP(v.w > v.h) - 1) * (1 - d); drawReaver(c, H.x + (end ? 0 : NOON_BESIDE * K * r.lean), POOL.y, H.out, { k: K, side: end || r.lean > 0 ? 1 : -1, t, faces: end ? 1 : r.faces, spear: end ? (d < 0.72 ? J.up - 46 : 0) : point, looks: end ? 'glad' : r.does === 'flat' ? 'put' : r.does === 'looks' && r.locked ? 'aims' : 'up', kicks: H.kicks && end, sits: d });
   if (end && d > 0.5) drawTable(c, r.mid, POOL.y, t, true); if (d >= 0.6) drawFood(c, 'jack', jx, jy, { hangs: true }); if (end && d > LANDS) drawFists(c, H.x, POOL.y, t);
   if (r.does === 'leaps' && r.t < 0.45 && !end) drawSplash(c, r.x, POOL.y, r.t / 0.45);
