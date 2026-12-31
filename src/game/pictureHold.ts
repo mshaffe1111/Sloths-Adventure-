@@ -5,6 +5,7 @@
  * picture made (`new Image()`) from the moment the stage is built until it opens. PICTURES_MS is the end of it: a phone with no line at all must still open.
  */
 import { failingSheets, forgetFails, pendingSheets } from './atlasLoader.ts';
+import { cardDown, isGone } from './notThere.ts'; // (ENG-W6LEAF)
 
 /** the most the card waits for pictures after its ordinary wait, in ALL of one stage's start, however often it is asked (ms; the lead, 12-24) */
 export const PICTURES_MS = 30000;
@@ -36,6 +37,7 @@ export function watchPictures(): () => void {
   }
   return () => {
     if (made !== mine) return;
+    cardDown(); // (notThere.ts, ENG-W6LEAF)
     tell();
     if (plain) globalThis.Image = plain;
     plain = made = null; waits = false;
@@ -53,7 +55,7 @@ export const openingShare = (): number | null => { const late = picturesLate(); 
 export function picturesLate(): number {
   let n = 0;
   if (made) for (const im of made) { if (im.complete) { made.delete(im); if (im.naturalWidth > 0) arrived++; } else if (im.src) n++; }
-  return n + pendingSheets().length + failingSheets(FAILS).length;
+  return n + pendingSheets().length + failingSheets(FAILS).filter((u) => !isGone(u)).length; // (one the server says is not there is not on its way: notThere.ts)
 }
 
 /**
