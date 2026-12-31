@@ -20,7 +20,7 @@ often it broke under them, of the pieces they stood on, and how long they stood 
 | 4-9 | 12 | 1.1 (Easy 1.6) | 0.43 | 5 of 62 | 0.5 | 0 of 64 | 0.5 | the ring below, 270 px | broken slab, Dot | yes, mildly |
 | 5-1 | 11 | 1.1 | 0.37-0.73 | 13 of 38 | 0.7 | 22 of 44 | 0.8 | 4 of 11 a heart | not looked at (World 5's rule: crack seen) | yes |
 | 5-2 | 1 | 1.1 | 0.63 | 2 of 3 | 1.1 | 3 of 3 | 1.1 | a heart | crack seen | yes |
-| 5-3 | 23 | 1.1, two 1.8 | 0.47-0.53 | 56 of 90 | 1.1 | 56 of 87 | 1.1 | 7 of 23 a heart | **no: a whole biscuit** | yes |
+| 5-3 | 23 | 1.1, two 1.8 | 0.47-0.53 | 56 of 90 | 1.1 | 56 of 87 | 1.1 | 7 of 23 a heart | **a whole biscuit to look at**; Dot | yes |
 | 5-5 | 5 | 1.1, two 1.9 | 0.43-1.27 | 9 of 21 | 1.0 | 4 of 22 | 0.9 | 3 of 5 a heart | broken end seen | yes |
 | 5-6 | 4 | 1.1 | 0.47-0.53 | 1 of 12 | 0.5 | 2 of 12 | 0.5 | a heart | crack seen | yes |
 | 5-7 | 32 | 1.1 | 0.23-0.40 | 0 of 35 | 0.1 | 0 of 41 | 0.1 | 85 to 580 px down | crack seen | not judged: the testers hop on at once there |
@@ -43,7 +43,7 @@ often it broke under them, of the pieces they stood on, and how long they stood 
 She says it once in the whole game, so long before World 5. *Dot* in the table is a level's own line about it.
 
 ## The telling (`not-told.jpg`)
-1. **5-3, the hanging biscuit**: whole and sound to look at, 23 of them, and under seven of them a heart. It is the place I would mend first.
+1. **5-3, the hanging biscuit**: Dot says "Cookies crack. Don't stand about." at the first (I missed that line at first), but they are whole and sound to look at, 23 of them, and under seven of them a heart. It is the place I would mend first.
 2. **4-3, the one ledge**: the same rock and grass as the ground beside it.
 3. **World 6's boardwalk planks (6-3, 6-4, 6-7, 6-9)**: boards on ropes with a gap between; nothing says these ones break. I have not held them against the sound ones.
 Pictures only: nothing in any of the three needs a floor moved.
