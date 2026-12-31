@@ -83,8 +83,8 @@ export const BEHIND = {
   soft: { sits: 88, least: 10, each: 0.5, most: 230, grows: 1.8, goes: 0.7 },
   /** he has let go of it so often, or not held it for so long (s): he is told, and again after so long (s); and a small light flies to a ring he does not find in this long, and stays there (s) */
   tells: { lets: 2, after: 14, again: 20 }, leads: 0.9, /** how high over the floor a ring hangs, and how far beyond where he stands (px) */ ring: { up: 80, on: 30 },
-  /** a seesaw's ends: so wide each; from the floor to an end that is down (a step he walks up), and up (px); how fast it tips under him, and under what comes behind him (whole ways a second) */
-  seat: 78, /** he stands on one as far past its rim as on any floor's (px; the engine's own half of him), and it counts: READ-2, 12-29, stood there in plain sight and was not thrown */ rim: 12, low: 5, high: 80, tips: 5, slams: 16,
+  /** a seesaw's ends: so wide each; from the floor to an end that is down (a step he walks up), and up (px); how fast it tips under him, and under what comes behind him (whole ways a second). Under him it was 5: he stood on the end that was up, it was still sinking as the other was struck, and nothing threw him (12-30) */
+  seat: 78, /** he stands on one as far past its rim as on any floor's (px; the engine's own half of him), and it counts: READ-2, 12-29, stood there in plain sight and was not thrown */ rim: 12, low: 5, high: 80, tips: 12, slams: 16,
 } as const;
 
 /** what a level lays: its knots in the order he comes to them, its lanterns (the flame's middle), its gates (x its middle; `by` which lanterns, by their place in the list) */

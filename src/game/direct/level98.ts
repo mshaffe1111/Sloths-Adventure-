@@ -127,7 +127,8 @@ export function level98(_s: Setting, way: Way98 = 'whole'): DirectLayout {
           { x: 262, top: RUN5 + T, floor: RUN4, by: by('run1', 'run2', 'run3') }, { x: 356, top: LAST + T, floor: ALL, by: by('run4', 'run5', 'run6') }, { x: 264, top: LAST - 170, floor: LAST, by: by('first', 'flown') }, { x: 450, top: LAST - 170, floor: LAST, by: [], out: true as const },
         ].map(at),
         rings: [{ x: 377, floor: ROW, side: 1 as const }, { x: 421, floor: LAST, side: 1 as const, last: true as const }, /* (here he needs it: without it, it is on him as the gate goes up) */ { x: 234, floor: LAST, side: 1 as const }].map(at),
-        boards: [{ x: 150, floor: THROW, half: 92, throws: TOSS + 100 }, { x: 145, floor: ALL, half: 88, throws: TOSS + 110 }].map(at),
+        /* (the first: so high that he who pushes right three quarters of a second after it still comes down on the ledge; at + 100 a slow thumb fell back past its edge, and one of twelve never got up; the lead, 12-30) */
+        boards: [{ x: 150, floor: THROW, half: 92, throws: TOSS + 150 }, { x: 145, floor: ALL, half: 88, throws: TOSS + 110 }].map(at),
         lies: { x0: 300, x1: X0 + 50, floor: F },
         cloth: { x: DOOR, floor: LAST },
         // (over to the right: sideways the board with his way on it hangs in the middle of the screen, and the cloth would be behind it)
