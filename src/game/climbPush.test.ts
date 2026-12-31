@@ -189,6 +189,15 @@ test('BETWEEN VINES SIDE BY SIDE A PUSH THAT LIFTS AT ONCE counts too (the lead\
   }
   assert.deepEqual(bad.slice(0, 12), [], `${bad.length}`);
 }));
+test('ON A SLOW PHONE TOO a push between vines is heard: the game steps only every 70 to 120 ms, and the touches of that time come all at once (the lead on 1-4 and ENG-W5D on 9-8, 12-31: one calm push in 24 was said and taken back before any step)', () => all(() => {
+  const bad: string[] = []; let n = 0;
+  for (const what of ['two vines', 'two vines, a push held goes on']) for (const w of [390, 844]) for (const [px, ms] of [[60, 300], [60, 200], [60, 150], [60, 100], [32, 200]] as const) for (const d of [1, -1] as const) for (let k = 0; k < 12; k++) {
+    const r = HOLDS[what].make(w); r.r.climb(r.r.vines[0], 2400); r.clear(); r.run(400 + k * 11); let q = k * 7 + 3; r.slow = () => { q = (q * 37 + 11) % 51; return 70 + q; }; r.run(300); const x = r.p.x, a = w * 0.6 - (d * px) / 2, e: TouchEv[] = [{ t: 0, k: 'd', id: 1, x: a, y: 500 }];
+    for (let t = 12; t < ms + 12; t += 12) e.push({ t: Math.min(t, ms), k: 'm', id: 1, x: a + d * px * Math.min(1, t / ms), y: 500 }); e.push({ t: ms + 4, k: 'u', id: 1, x: a + d * px, y: 500 }); r.push(e); r.run(1300); r.slow = null; n++;
+    if (!r.p.climbing || Math.abs((r.p.x - x) * d - 28) > 2) bad.push(`${what}, ${w}: ${px * d} px in ${ms} ms, ${k}: ${r.p.climbing ? `goes ${Math.round(r.p.x - x)}` : 'off'} (${r.words().filter((z) => z.startsWith('move')).join(' ')})`);
+  }
+  assert.deepEqual(bad.slice(0, 8), [], `${bad.length} of ${n}`);
+}));
 test('AT THE TOP OF VINES SIDE BY SIDE, where a side pressed takes him out over it, a push is read as it always was: a short or a calm one, lifted at once or held, never starts him out and drops him (12-31)', () => all(() => {
   const bad: string[] = [];
   for (const w of [390, 844]) for (const at of [0, 1, 2]) for (const d of [1, -1] as const) for (const [px, ms, hold] of [[32, 200, 0], [32, 200, 300], [60, 300, 0], [60, 300, 300]] as const) {
