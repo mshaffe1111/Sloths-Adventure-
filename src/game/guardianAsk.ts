@@ -16,7 +16,7 @@ import { generateAllLevels } from './worldsData.ts';
 
 export interface Box { x0: number; x1: number; y0: number; y1: number }
 /** one thing that is announced now: which one, where it is to be seen, and what else one must see to answer it */
-export interface Sign { key: string; at: Box; needs?: Box; /** where it will strike, for the hand that runs into it. Unset: the middle of `at` */ hits?: number; /** false: it is on its way from far out, and need not be in the picture yet. What is seen of it counts */ due?: false }
+export interface Sign { key: string; at: Box; needs?: Box; /** where it will strike, for the hand that runs into it. Unset: the middle of `at` */ hits?: number; /** false: it is on its way from far out, and need not be in the picture yet. What is seen of it counts */ due?: false; /** it is there all the time (lava, water): true only while it is this that has him, and no other heart may be laid to it (ENG-W6BASKET's find, 12-31: it excused every heart that nothing announced) */ takes?: boolean }
 export interface Signs { of(g: Guardian, him: { x: number; y: number }): Sign[]; /** the rounds that cost no heart, whatever he does (0 first) */ costless?: readonly number[] }
 // (what the rounds are made of, as far as it is read here; no import: a base without one of them asks the others all the same)
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -37,12 +37,12 @@ export const SIGNS: Record<string, Signs> = {
   // 5-10: every cup on its way. In the last round she sits down with him
   hostess: { costless: [2], of: (g) => ((g.round as R).cups ?? []).filter((c: R) => !c.p.lost && (c.phase === 'slides' || c.phase === 'teeters' || c.phase === 'falls')).map((c: R) => ({ key: `cup ${c.p.table} ${c.way} ${(c.id ??= ++cups)}`, at: about(c.x, c.y - 20, 18, 18) })) },
   // 6-10: the rings on the water, where the spear will come up; what one needs, the nearest fruit still hanging. The gray itself, under him, for who falls in. At noon he himself, from the moment he goes down to leap, and where he will come up; there one needs the jackfruit
-  diner: { of: (g, him) => { const r = g.round as R, y = 900 /* (the water's top: POOL.y) */; if (r.fruits) { const hangs = r.fruits.filter((f: R) => f.is === 'hangs').sort((a: R, b: R) => Math.abs(a.x - him.x) - Math.abs(b.x - him.x))[0]; return [{ key: 'gray', at: about(him.x, y + 10, 26, 10) }, ...(r.does === 'pokes' && r.phase !== 'drop' ? [{ key: `rings ${r.pokes} ${r.second}`, at: about(r.px, y, 40, 12), ...(hangs ? { needs: about(hangs.x, y - hangs.up, 18, 18) } : {}) }] : [])]; }
+  diner: { of: (g, him) => { const r = g.round as R, y = 900 /* (the water's top: POOL.y) */; if (r.fruits) { const hangs = r.fruits.filter((f: R) => f.is === 'hangs').sort((a: R, b: R) => Math.abs(a.x - him.x) - Math.abs(b.x - him.x))[0]; return [{ key: 'gray', at: about(him.x, y + 10, 26, 10), takes: him.y > y - 50 /* (lower than all he can stand on) */ }, ...(r.does === 'pokes' && r.phase !== 'drop' ? [{ key: `rings ${r.pokes} ${r.second}`, at: about(r.px, y, 40, 12), ...(hangs ? { needs: about(hangs.x, y - hangs.up, 18, 18) } : {}) }] : [])]; }
     return r.does === 'looks' || r.does === 'leaps' ? [{ key: `leap ${r.leaps + (r.does === 'looks' ? 1 : 0)}`, at: about(r.x, y - Math.min(r.out, 92) / 2, 40, 40), hits: r.mid + r.to.x }] : []; } },
   // 9-10: the lava's brink, always there; a coal that swells; a stone that is red. The last round costs none
-  magmaDrake: { costless: [2], of: (g) => {
+  magmaDrake: { costless: [2], of: (g, him) => {
     if (g.i > 1) return []; const W = g.rounds[0] as R, F = W.row.floor, out: Sign[] = [];
-    if (g.i === 0) { out.push({ key: 'lava', at: about(W.row.edge + 30, F + 10, 26, 10) }); if (W.swells > 0) out.push({ key: 'coal', at: about(W.coal.x, F - 20, 20, 20) }); return out; }
+    if (g.i === 0) { out.push({ key: 'lava', at: about(W.row.edge + 30, F + 10, 26, 10), takes: Math.abs(him.x - W.row.edge - 30) < 60 }); if (W.swells > 0) out.push({ key: 'coal', at: about(W.coal.x, F - 20, 20, 20) }); return out; }
     (g.rounds[1] as R).stones.forEach((q: R, i: number) => { if (q.hot > 0) out.push({ key: `stone ${i}`, at: about(q.x, F, 30, 8) }); }); return out;
   } },
   // S-1: the thorns turn red where the arm will come; the light along the floor, and in a pair the second. What one needs then: where his arm comes down
@@ -89,14 +89,14 @@ export interface Read { /** steps with a sign up, and of those with it in the pi
 /** one round, so long (s), by one hand: what was announced, whether it was in the picture, and how long before each heart */
 export function watch(id: string, round: number, view: View, hand: string, secs = 45, spoil?: (T: Game) => void, /** (the plant: so much of each sign's beginning counts as not seen, s) */ hides = 0): Read {
   const T = real(id, round, view), { sim, q } = T, g = q.g, S = SIGNS[g.row.cast], out: Read = { signs: 0, shown: 0, needs: 0, needsShown: 0, him: 0, steps: 0, hearts: [], reached: false }; spoil?.(T); const own = HANDS[hand] ?? STUBBORN[hand]();
-  const up = new Map<string, { from: number; seen: number; last: number; x: number }>(); let n = 0, heard = q.log.length;
+  const up = new Map<string, { from: number; seen: number; last: number; x: number; takes?: boolean }>(); let n = 0, heard = q.log.length;
   for (let i = 0; i < 30 * (secs + 60) && n < 30 * secs && g.i === round && g.part !== 'end' && g.part !== 'over'; i++) {
     T.glass(true); sim.frame(g.part === 'walks' || g.part === 'waits' ? { right: true } : own(T, n)); if (sim.p.hp < 3) sim.p.hp = 5; if (g.part !== 'plays' || g.i !== round) { heard = q.log.length; continue; } n++; out.reached = true;
     const now = n / 30, signs = S.of(g, sim.p); out.steps++; if (seenIn(sim, about(sim.p.x, sim.p.y - 25, 12, 25))) out.him++;
     // (each heart by itself: the sign that stood nearest to where it came from, and is not long gone)
-    for (const l of q.log.slice(heard)) if (l.e.what === 'miss' && l.e.cost === 'heart') { const x = l.e.x, was = [...up].filter(([, u]) => now - u.last < 1).sort((a, b) => Math.abs(a[1].x - x) - Math.abs(b[1].x - x))[0]; out.hearts.push({ hand, t: now, round, seen: was ? was[1].seen : -1, key: was?.[0] ?? 'nothing' }); }
+    for (const l of q.log.slice(heard)) if (l.e.what === 'miss' && l.e.cost === 'heart') { const x = l.e.x, was = [...up].filter(([key, u]) => now - u.last < 1 && (signs.find((s) => s.key === key)?.takes ?? u.takes) !== false).sort((a, b) => Math.abs(a[1].x - x) - Math.abs(b[1].x - x))[0]; out.hearts.push({ hand, t: now, round, seen: was ? was[1].seen : -1, key: was?.[0] ?? 'nothing' }); }
     heard = q.log.length;
-    for (const s of signs) { const ok = seenIn(sim, s.at), u = up.get(s.key), k = u && now - u.last < 0.1 ? u : { from: now, seen: 0, last: now, x: 0 }; if (ok && now - k.from >= hides) k.seen += 1 / 30; k.last = now; k.x = (s.at.x0 + s.at.x1) / 2; up.set(s.key, k); if (s.due !== false || ok) { out.signs++; if (ok) out.shown++; } if (s.needs) { out.needs++; if (seenIn(sim, s.needs)) out.needsShown++; } }
+    for (const s of signs) { const ok = seenIn(sim, s.at), u = up.get(s.key), k = u && now - u.last < 0.1 ? u : { from: now, seen: 0, last: now, x: 0 }; if (ok && now - k.from >= hides) k.seen += 1 / 30; k.last = now; k.x = (s.at.x0 + s.at.x1) / 2; k.takes = s.takes; up.set(s.key, k); if (s.due !== false || ok) { out.signs++; if (ok) out.shown++; } if (s.needs) { out.needs++; if (seenIn(sim, s.needs)) out.needsShown++; } }
   }
   return out;
 }
