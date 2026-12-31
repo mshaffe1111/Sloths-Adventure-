@@ -29,7 +29,8 @@ const MONARCH = say('Night-Wing Monarch');
 
 /** the guardians on the fortress walls in full colour: a cast string (Thornbark listens from his hollow, far away) */
 const wallX = (w: number) => 0.07 + (w - 1) * 0.0905;
-const WALL = Array.from({ length: 10 }, (_, i) => `B${i + 1}@${wallX(i + 1).toFixed(3)}^.74*.34${i + 1 > 5 ? '<' : '>'}`).join(' ');
+/** (who is drawn before whom, so that every face is free, upright too, where they stand close: her wing lay over the cat's just as he spoke, the Monarch's over the Golem's, and the cat before the crown Crocus says he has kept. The eagle flies, so a little higher) */
+const WALL = [1, 4, 3, 2, 5, 6, 8, 7, 9, 10].map((n) => `B${n}@${wallX(n).toFixed(3)}^${n === 4 ? '.7' : '.74'}*.34${n > 5 ? '<' : '>'}`).join(' ');
 /** a beat that leaves the painted room and plays on the stage's own scenery */
 const OUT = { plate: undefined as string | undefined };
 const zoomOn = (x: number) => ({ ...OUT, zoom: 2.4, focusX: x, focusY: 0.66 });
