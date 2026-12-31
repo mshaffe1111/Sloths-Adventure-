@@ -14,9 +14,9 @@ import { holdsFirstKit, leansOnFirst } from './firstKit.ts';
 const asked = [] as string[], was = globalThis.Image, first = /props-atlas/;
 class Loads { onload: null | (() => void) = null; onerror: null | (() => void) = null; complete = true; width = 2048; height = 2048; naturalWidth = 2048; naturalHeight = 2048; url = ''; decode() { return Promise.resolve(); } get src() { return this.url; } set src(v: string) { this.url = v; asked.push(v); queueMicrotask(() => this.onload?.()); } }
 const canvas = () => { const drawn: string[] = []; const ctx = new Proxy({} as Record<string, unknown>, { get: (o, k) => (k in o ? o[k as string] : k === 'drawImage' ? (im: { src?: string }) => { drawn.push(im?.src ?? 'baked'); } : k === 'canvas' ? { width: 800, height: 600 } : k === 'getTransform' ? () => ({ a: 1, d: 1, e: 0, f: 0 }) : k === 'measureText' ? () => ({ width: 10 }) : /^create/.test(String(k)) ? () => ({ addColorStop() {} }) : () => undefined), set: (o, k, v) => { o[k as string] = v; return true; } }); return { ctx: ctx as unknown as CanvasRenderingContext2D, drawn }; };
-const settle = () => new Promise((r) => setTimeout(r, 5)), on = { hand: true, paint: true }, DONE = [3, 4, 6, 7, 8];
+const settle = () => new Promise((r) => setTimeout(r, 5)), on = { hand: true, paint: true }, DONE = [2, 3, 4, 6, 7, 8];
 /** the levels after World 1 (and out of World 5) that hold one of its pictures: World 2's swinging lianas, and 2-8's golden seed */
-const HOLD: string[] = [];
+const HOLD = ['2-1', '2-4', '2-8', '2-9'];
 
 test('a level asks for World 1\'s sheet only if it holds one of its pictures, on both settings: four of them do', () => {
   assert.deepEqual(DONE.filter(leansOnFirst), []); assert.ok(leansOnFirst(1) && leansOnFirst(5));
@@ -56,7 +56,7 @@ test('the journal\'s two pages with a log, opened after a level of World 7: no p
 test('Worlds 2 and 9 swing on World 1\'s liana: not in yet, the caller draws his stand-in; then that sheet\'s, and the other worlds their own', async () => {
   const A = await import('./protoArt.ts'), { releaseSheets } = await import('./atlasLoader.ts'), v = { x: 0, topY: 0, bottomY: 300, id: 1 }; globalThis.Image = Loads as unknown as typeof Image;
   try {
-    for (const w of [3]) { releaseSheets([A.kitUrl(1)]); A.setKitWorld(w); A.protoArtReady(); await settle(); assert.ok(A.protoArtReady());
+    for (const w of [2, 3]) { releaseSheets([A.kitUrl(1)]); A.setKitWorld(w); A.protoArtReady(); await settle(); assert.ok(A.protoArtReady());
       const a = canvas(), at = A.drawSwingLianaArt(a.ctx, v, 0); assert.equal(at, w === 3, `World ${w}`); assert.ok(!a.drawn.some((u) => first.test(u))); await settle();
       const b = canvas(); assert.ok(A.drawSwingLianaArt(b.ctx, v, 0)); assert.equal(b.drawn.some((u) => first.test(u)), w !== 3, `World ${w}`); }
   } finally { globalThis.Image = was; }

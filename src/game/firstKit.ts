@@ -11,7 +11,7 @@ const FIRST_ONLY: ReadonlySet<string> = new Set(['log', 'logPush', 'seed', 'curt
 /** worlds whose own painted liana is not a single hanging vine to swing on (protoArt.ts drawSwingLianaArt): they swing on World 1's */
 export const SWING_LIANA_FROM_W1: ReadonlySet<number> = new Set([2, 9]);
 /** the worlds proved to do without it: every level built and asked, and levels of each played whole on the page with every picture followed to the screen (reference/qa-reports/ENG-W6LEAF/dead-kits/LIST.md H) */
-const PROVED: ReadonlySet<number> = new Set([3, 4, 6, 7, 8]);
+const PROVED: ReadonlySet<number> = new Set([2, 3, 4, 6, 7, 8]);
 /** a world that asks for World 1's sheet with every level: the first, one not proved, one with no kit, and one whose kit lacks more than those five (World 5: no bough, no climb) */
 const always = new Map<number, boolean>();
 export function leansOnFirst(w: number): boolean {
@@ -25,9 +25,11 @@ interface Built {
   collectibles?: ReadonlyArray<{ type: string }>;
   vines?: ReadonlyArray<{ vineType?: string }>;
   proto?: unknown;
+  boss?: unknown;
 }
-/** whether a built level holds a picture of that sheet */
+/** whether a built level holds a picture of that sheet (a guardian's lair paints no kit: 2-10's old lair has a liana by its data and never drew it from there) */
 export function holdsFirstKit(st: Built): boolean {
+  if (st.boss) return false;
   const w = st.config.worldIndex, covers = (st.proto as { covers?: readonly unknown[] } | null | undefined)?.covers;
   return st.platforms.some((p) => (p.push && !p.art) || p.art === 'poolLog') || !!covers?.length
     || (!stageLooks(w, st.config.miniIndex).find && !!st.collectibles?.some((c) => c.type === 'seed'))
