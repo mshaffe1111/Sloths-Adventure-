@@ -62,7 +62,7 @@
 import { darkSkin } from './sheetSkin.ts';
 import { DRESS_NEW_URLS } from './dressNewData.ts';
 import { HAND_STAGES } from './protoStage.ts';
-import { DIRECT_LEVELS } from './direct/registry.ts';
+import { DIRECT_LEVELS, SECRET_LEVELS } from './direct/registry.ts';
 import { W2_PUZZLES, W2_STAGES } from './w2Stages.ts';
 import { DOT_STAGE_ID, MEECA_STAGE_ID } from './extraStages.ts';
 import { KIT_FRAMES } from './kitAtlasData.ts';
@@ -205,7 +205,8 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   //  registry and not in HAND_STAGES, and got every animal the old generator could roll in World 5, sheets it can never show, about 100 MB
   //  with their copies, and its own world's props late; ENG-LIGHT, 12-22)
   const made = !!HAND_STAGES[cfg.id] || !!W2_STAGES[cfg.id] || !!DIRECT_LEVELS[cfg.id];
-  const built = !cfg.secret && ((sw.hand && made) || isGen2Stage(cfg) || listed);
+  // (and a SECRET level the registry holds: S-1's floor is World 7's kit, and it was asked for only as the level started; handMade.test.ts, 12-31)
+  const built = cfg.secret ? sw.hand && !!SECRET_LEVELS[cfg.id] : (sw.hand && made) || isGen2Stage(cfg) || listed;
   // [ENG-W6MUD] (no dressing is laid on a direct level: the game returns it as its file made it (stageGenerator.ts generateStageOn), before addDress. Its two dressing sheets,
   //  0.3 to 1.1 MB, were fetched for nothing before it opened; dressLoad.test.ts holds that a level that lays a piece loads its sheet, and one that lays none does not)
   const direct = !cfg.secret && !!DIRECT_LEVELS[cfg.id];
