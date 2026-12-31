@@ -119,3 +119,4 @@ The scene before.
 - DIRECT-63's 11-neck-and-shoulder: his arm is round (ART-W6 e40e6eb776, their drake-parts.webp); the lines of his back, throat and chest go through (`throat`, `chest`, drakePaint.ts; one-line.webp).
 - ART-W6's 167ef8d01c (the Drake in the story) is in, by the lead's word. Its cup picture is also the last scene of the fight: looked at again, both ways up. journal-cards.webp is packed again after the join (tools/art/journal/pack.py), as they ask.
 - The pale strip beside his neck was the plate of his throat, paler than the chest it runs into: it lies in the chest's shade now.
+- Where he sits up behind the high wall ("Oh.") his shoulder was cut off flat and his first spike cut through: ART-W6's cure b55707e592 (`shoulder`, drakePaint.ts). Looked at in the running level at play size, both ways up: high-wall.webp. The neck needs no widening there.
