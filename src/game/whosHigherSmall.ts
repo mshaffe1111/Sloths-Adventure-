@@ -9,7 +9,7 @@ export const EAGLE_SMALL_URL = new URL('../assets/w4-410/her-small.webp', import
 /** the sheet, and in it (px) each picture and the ground under the middle of her; `face`: her head, for the round window */
 export const EAGLE_SMALL = {
   w: 2389, h: 465,
-  flies: { x: 0, y: 0, w: 799, h: 421, footX: 388, footY: 537 }, angry: { x: 829, y: 0, w: 770, h: 465, footX: 352, footY: 612 }, sits: { x: 1629, y: 0, w: 760, h: 418, footX: 388, footY: 184 },
+  flies: { x: 0, y: 0, w: 799, h: 421, footX: 388, footY: 537 }, angry: { x: 829, y: 0, w: 770, h: 465, footX: 352, footY: 612 }, sits: { x: 1629, y: 0, w: 760, h: 430, footX: 388, footY: 196 },
   face: { x: 380, y: 105, w: 220, h: 220 },
 } as const;
 /** story card units to a picture px (bossArt.ts drawPaintedCardBoss): 470 scene units from wing to wing at scale 1 */
