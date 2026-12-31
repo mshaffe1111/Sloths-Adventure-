@@ -35,6 +35,8 @@ For ENG-W6BASKET, by moment. To paste from: `w6-10-words/words.json`. Plan: `w6-
 | in his chair, 5.6 s | `end 5.6` | Reaver | **There is only the one chair.** | 2.5 s |
 | right after it | `end 8.6` | Pokey | **That's all right. I hang.** | 2.4 s |
 
+**Two things for the frame (`guardian.ts helpNow`):** it takes the help lines by turns and does not look at `after`. So (a) who gets nowhere BEFORE jack 2 hears the first line once and then nothing, for the second one's turn has come and it may not be said yet; (b) after jack 2 the first line can come again before the second. It should choose only among lines that may be said, and the one with the latest `after` first. **And Flicker waits** (the lead, 12-31): never up together with a line of the Reaver's, and not right on top of "Now the main course..." and "And the other foot."
+
 - **Kept from ENG-W6BASKET's drafts, because they are right:** "Mm. Feet.", "Excuse me.", "Mine.", "You did not see that.", "...Got it.", "There is only the one chair.", LUNCH IS SERVED.
 - **"And the other foot."** needs its two spears: on Easy there is one, and it is never said. Right so.
 - **"Oh. Is that dessert?"** hangs on the cue `sees` (he looks at the jackfruit because Pokey stands over it). It is in the toy already and had no word.
@@ -61,10 +63,9 @@ No portrait of him: eyes in the dark, rings, a voice (as in the plan). Lines 2 a
 5. **Reaver:** It is quieter.
 6. **Pokey:** Your lunch is getting cold.
 7. **Reaver:** It is cold now. Hrmph. Go.
-8. **Narrator:** When Pokey looked back, half the lunch lay on a root.
-9. **Narrator:** It was facing the path. The Reaver was pretending it wasn't.
+8. **Narrator:** When Pokey looked back, the Reaver had left half his lunch on a root, facing the path. He was pretending he hadn't.
 
-Lines 6 and 7 are built and stay. The last two are the built narrator's line in two, for the twelve words; if the one long one may stay, better still: "When Pokey looked back, the Reaver had left half his lunch on a root, facing the path. He was pretending he hadn't."
+Lines 6 and 7 are built and stay. Line 8 is the built one, Matt's own, whole (the lead, 12-31: his words stand over the twelve).
 
 **Out, because it is no longer true:** "You waded in at LUNCH and won. Lunch has never lost. The runners are going to sing about this." and the tip "smashes the ground ... punch him while he recovers".
 
@@ -83,7 +84,7 @@ Lines 6 and 7 are built and stay. The last two are the built narrator's line in 
 | Card after it | Three planks and a hammer lie beside his table. Somebody is making something with four legs. |
 | Creature book story | The Marsh Reaver eats at noon, alone, at a table with one chair. He says he likes the quiet. Pokey served him three courses without meaning to, and half of the last one was waiting for him on a root. |
 
-- **The card after it is my one new idea:** "The Start of a Chair". He said there is only one, and somebody heard himself say it. Today's card, "Half a Lunch", says for the third time what the last scene has just shown. **It needs the lead's yes;** without it today's card stays, it is true.
+- **The card after it is my one new idea:** "The Start of a Chair". He said there is only one, and somebody heard himself say it. Today's card, "Half a Lunch", says for the third time what the last scene has just shown. The lead said yes (12-31).
 - **In the creature book** he becomes "Settled". The story there is an old one of Matt's: "Change them only with his OK."
 - **The journal** is the line of `guardian-journal.md`, now read against the toy: true, word for word.
 
