@@ -5406,6 +5406,8 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
     }
     const v = checkReplay(b, budget, repairs, R);
     const st = b.stage;
+    // (kept: judged when its list was written, its running time with the rest, a number only the judges read)
+    if (R?.kept) { st.gen2.rerolls = R.rerolls; return st; }
     const fast = gen2Model(st, MODEL_FAST);
     st.gen2.modelled = { typical: Math.round(gen2Model(st, MODEL_TYPICAL) * 10) / 10, fast: Math.round(fast * 10) / 10 };
     st.gen2.rerolls = n ? n.gen2.rerolls : R!.rerolls;
@@ -5427,6 +5429,7 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
     const v = checkReplay(b, budget, repairs, req.replay);
     const st = b.stage;
     st.gen2.rerolls = req.replay.rerolls;
+    if (R.kept) return st;
     st.gen2.repairs = repairs;
     st.gen2.modelled = { typical: Math.round(gen2Model(st, MODEL_TYPICAL) * 10) / 10, fast: Math.round(gen2Model(st, MODEL_FAST) * 10) / 10 };
     if (!v.ok) st.gen2.errors = [`a replayed plan failed its check${v.why ? `: ${v.why}` : ''} (the seed list is stale: tools/engine/seedlist.ts)`, ...checkStage(st, budget).errors];

@@ -12,7 +12,7 @@ import { GEN2_STAGES } from './game.ts';
 import { PROVEN_INDEX } from './provenIndex.ts';
 import { generateAllLevels } from '../worldsData.ts';
 import { keptSeed, partsApart, stampBreach } from '../../../tools/engine/keptCheck.ts';
-import { genStamp } from '../../../tools/engine/genStamp.mjs';
+import { genBundle, genStamp } from '../../../tools/engine/genStamp.mjs';
 import type { Gen2Stage } from './types.ts';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -121,4 +121,14 @@ test('an answer nobody can keep: the plan is not kept, and the stage is as ever'
     assert.equal(f, null, 'a walk that reached what is no platform of the stage');
   } finally { deaf(); }
   assert.deepEqual(reachFigure([{ id: 1 }], () => [9, 1]), [9, 1], 'with nothing kept or noted, the walk\'s own answer');
+});
+
+test('the stamp holds every step from a plan to the stage the engine gets, and moves with each (a builder it did not name was dropped as unused, 12-30)', () => {
+  const b = genBundle();
+  // (one from each: the road Play takes, the plan's lay, its check and repair, the level check, the physics, a tower, the dark, each world's
+  //  kit and finish, the finish, the petals, the finds, the goals, Easy's hand)
+  for (const f of ['buildPlayStage', 'buildRolledOn', 'layStage', 'checkAndRepair', 'validateStageOn', 'pressWindow', 'towerCatches', 'awakeLights', 'layChaseStage', 'w1Finish', 'w2Finish', 'finish14', 'finish29', 'playFinish', 'finishGen2', 'finishStage', 'addFinds', 'petalPass', 'withGoals', 'easyStageOn', 'easyHoldSoften'])
+    assert.ok(new RegExp(`function ${f}\\b`).test(b), `${f} is not in the stamp`);
+  // (and what must not be: a proven list, which carries the stamp, and any hand-made level)
+  assert.ok(!/"plans":|WORDS_9[0-9]/.test(b));
 });
