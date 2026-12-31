@@ -1,0 +1,20 @@
+import re,subprocess
+def rd(f): return open(f).read()
+def wr(f,s): open(f,'w').write(s)
+def sub(s,a,b,n=1):
+    assert s.count(a)==n,(s.count(a),a[:90]); return s.replace(a,b)
+f='src/game/dotGuideView.ts'; s=rd(f); s=re.sub(r'<<<<<<< ours\n(.*?)=======\n(.*?)>>>>>>> theirs\n',r'\1\2',s,flags=re.S); wr(f,s)
+f='src/game/guardian.ts'; s=rd(f)
+s=re.sub(r'<<<<<<< ours\n.*?=======\n(.*?)>>>>>>> theirs\n',r'\1',s,flags=re.S)
+print('winds',s.count('  winds?(g: Guardian): boolean;'))
+# 3-10's
+s=sub(s,"  /** (W8-PITCH-2) what is being said is over, and what waits to be: something else begins */\n  hush(): void;","  /** (W8-PITCH-2) what is being said is over, and what waits to be: something else begins. `help` (ENG-W6HERD): only a help line, for it is wrong from now on */\n  hush(only?: 'help'): void;")
+s=sub(s,"hush: () => { this.waiting = []; this.word = null; },","hush: (only) => { this.waiting = only ? this.waiting.filter((w) => w.word.when !== only) : []; if (!only || this.word?.word.when === only) this.word = null; },")
+s=sub(s,"  winds?(g: Guardian): boolean;\n","  winds?(g: Guardian): boolean;\n  /** nobody gets to him: he sits behind lava, or water. Said only of one it is true of: guardianAll.test.ts asks another whether he can be stood against, and this one whether he really cannot */\n  readonly outOfReach?: true;\n")
+wr(f,s)
+f='src/game/pieces/guardianPiece.ts'; s=rd(f); s=re.sub(r'<<<<<<< ours\n.*?=======\n(.*?)>>>>>>> theirs\n',lambda m:m[1].replace('this.passes(','this.asideOver('),s,flags=re.S)
+s=sub(s,"import { FreshThumb }","import { safeInsets } from '../edgeMarker.ts';\nimport { FreshThumb }")
+s=sub(s,"const px = v.w / (c.canvas?.clientWidth || v.w), s = 17 * px, L = s * 1.26, tail = 12 * px, high = v.y + (v.h > v.w ? 96 : 56) * px, H = m.head;","const wide = c.canvas?.clientWidth || v.w, px = v.w / wide, s = 17 * px, L = s * 1.26, tail = 12 * px, ins = safeInsets(wide, c.canvas?.clientHeight || v.h), high = v.y + ((v.h > v.w ? 96 : 56) + ins.top) * px, H = m.head;")
+s=sub(s,"const w = q.w / 2 + 14 * px, X = Math.max(v.x + w + 8 * px, Math.min(v.x + v.w - w - 8 * px, ","const w = q.w / 2 + 14 * px, /* (sideways the lives hang at the left, lower than the hearts: \"Th... woke up. Not me.\", DIRECT-63, 12-30) */ from = (v.w > v.h && top < v.y + (HUD.lives.low + ins.top) * px ? HUD.lives.wide : 8) + ins.left, X = Math.max(v.x + w + from * px, Math.min(v.x + v.w - w - (8 + ins.right) * px, ")
+wr(f,s)
+f='src/game/engine.ts'; s=rd(f); s=sub(s,"    out.slide = !!this.slideRun?.sliding;\n","    out.slide = !!this.slideRun?.sliding;\n    out.met = !!this.currentStage.guardian;\n"); wr(f,s)
