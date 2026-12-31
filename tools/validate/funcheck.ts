@@ -1,6 +1,6 @@
 /**
  * The fun gate (fun-validator, the lead 2026-11-04: "the validator as a gate, a world's flags may only shrink, like the known lists").
- * The validator's structure checks (evaluate.ts: dead walks, repeats, pacing, nothing bites, padding, one tempo, enemies by a landing,
+ * The validator's structure checks (evaluate.ts: dead walks, repeats, pacing, nothing bites, one tempo, enemies by a landing,
  * like / looks like the stage before or an earlier one, nothing new) on every World 1 stage, layouts 1-16, Normal and Easy, the world in
  * order, from the real engine (D19). Each (stage, setting, rule) is flagged on some number of layouts; `funknown.json` holds those counts as
  * they were when the gate was built (World 1's debt, the defect behind it D26 "everything feels the same", owner the World 1 rebuild).
@@ -9,7 +9,7 @@
  *   - knowncheck.mjs fails any entry added to the list, or any count raised (each layout counted is one id there).
  *     npx tsx tools/validate/funcheck.ts               (about 1 minute; exit 0 pass, 1 breach, 2 could not run)
  *     FUNCHECK_WRITE=1 npx tsx tools/validate/funcheck.ts   (rewrites the counts from this run: only to lower them, knowncheck guards it)
- * Not in the gate: the play checks (the hold-right probes, the first-timer and clumsy bots: minutes per stage, and they rest on the bot);
+ * Not in the gate: the play checks (the run-and-hop probes, the first-timer and clumsy bots: minutes per stage, and they rest on the bot);
  * they stay on the pages (world1.ts). Worlds 2-10 join when the validator reads them (its builders' meta, W1 in evaluate.ts).
  */
 import '../../src/game/headlessDom.ts';
