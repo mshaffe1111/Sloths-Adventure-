@@ -92,7 +92,7 @@ export class TouchRig {
     };
     this.g = new TouchGestures(sink, () => this.width, {
       assist: () => jumpHelp() !== 'off', air: () => inp.airJumpReady, megaReady: () => inp.megaReady, refined: refinedControls,
-      branch: () => inp.branchSide, pulls: () => inp.pulls, calm: () => !inp.branchHot, comes: () => inp.branchComes, ducks: () => inp.duckComes, kickNear: () => inp.kickNear, onVine: () => inp.onVine, onSwing: () => inp.onSwing, onRope: () => inp.onRope, onNet: () => inp.onNet, onDug: () => inp.onDug, onField: () => inp.onField, downs: () => inp.downs, inCover: () => inp.inCover, tapSlides: () => inp.tapSlides,
+      branch: () => inp.branchSide, pulls: () => inp.pulls, calm: () => !inp.branchHot, comes: () => inp.branchComes, ducks: () => inp.duckComes, kickNear: () => inp.kickNear, onVine: () => inp.onVine, onSwing: () => inp.onSwing, onRope: () => inp.onRope, onNet: () => inp.onNet, onDug: () => inp.onDug, onField: () => inp.onField, atVine: () => inp.atVine, downs: () => inp.downs, inCover: () => inp.inCover, tapSlides: () => inp.tapSlides,
     });
     inp.onFocusLost = () => this.g.cancelAll();
     inp.onCleared = () => this.g.restate();
