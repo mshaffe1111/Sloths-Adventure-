@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildProtoStage, G, HAND_STAGES, stageSeconds } from './protoStage.ts';
+import { G, HAND_STAGES } from './protoStage.ts';
+import { buildProtoStage, stageSeconds } from './oldStages.ts';
 import { validateStage } from './levelCheck.ts';
 import { catchWindow, earlyCatch, jumpGrab, jumpReaches, landWindow, maxRise } from './protoCheck.ts';
 import { reachJump } from './physics.ts';

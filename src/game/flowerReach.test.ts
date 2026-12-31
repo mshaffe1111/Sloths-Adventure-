@@ -9,7 +9,7 @@ import { badPickups, fixPickups, reachable } from './flowerReach.ts';
 import { stickTakes } from './stickReach.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
-import { buildProtoStage } from './protoStage.ts';
+import { buildProtoStage } from './oldStages.ts';
 import { skillHeldAt } from './skills.ts';
 import { validateAsJudged } from './levelCheck.ts';
 import { MOSS_PICK, mossPath, mossY } from './mossSlide.ts';

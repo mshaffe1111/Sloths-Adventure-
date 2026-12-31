@@ -1,6 +1,4 @@
 import { dialsKey, withSetting } from './settingDials.ts';
-import { specFor } from './mixer/stages.ts';
-import { w4Normal } from './w4Normal.ts';
 import { groundToFloor } from './groundFloor.ts';
 import { teachWater } from './waterTeach.ts';
 import { buildKitStage, KIT_STAGE_ID } from './kitStage.ts';
@@ -9,7 +7,7 @@ import { buildChaseFixtureStage, CHASE_FIXTURE_ID, chaseFixtureConfig } from './
 import { buildWheelFixtureStage, wheelFixtureFor } from './wheelFixtureStage.ts';
 import { buildHomeFixtureStage, homeFixtureFor } from './homeFixtureStage.ts';
 import { buildThreadFixtureStage, threadFixtureFor } from './threadFixtureStage.ts';
-import { addDress, buildProtoStage, HAND_STAGES, protoStageEnabled } from './protoStage.ts';
+import { addDress, HAND_STAGES, oldBuilder, protoStageEnabled } from './protoStage.ts';
 import { buildGen2ForGame, isGen2Stage } from './gen2/game.ts';
 import { directStage } from './direct/registry.ts';
 import { pick11, play11Seed, roll11Seed, withPlaySeed } from './testlink1_1.ts';
@@ -3245,21 +3243,18 @@ function generateStageOn(config: LevelConfig, difficulty: Difficulty): Generated
   // Dot's netting flight, the extra stage after 4-5 (dotFlightStage.ts); it is only in the stage list with the New stages switch on
   if (config.id === DOT_STAGE_ID) return dotGeneratedStage(config, layoutVariant ?? 1);
   if (config.id === MEECA_STAGE_ID) return meecaGeneratedStage(config, layoutVariant ?? 1);
-  // the stages built the new way (planned and rolled, protoStage.ts), behind the New stages switch
-  // (no more than 4000 px between flags on a hand-built stage: easyMode.ts capFlagSpans, LV-9)
-  // (World 4 a little sharper on Normal, Normal only: w4Normal.ts, LV-2)
   // (the test link's 1-1 picker: a gen2 roll skips the hand-built path, testlink1_1.ts)
   // (1-1 is gen2 from the proven list, always: old 1-1's builder is deleted, new replaces old, 0.9.5)
   const gen2Roll11 = config.id === '1-1' && !config.secret;
   // (builtOnGen2 below is this same test, for every reader that asks whether a stage is gen2's: one definition)
+  // the old hand-built plans of Worlds 1, 3 and 4 (oldStages.ts, for tests alone: ENG-W6LEAF, 12-31). The game never comes here: those levels are laid by hand and were taken above. A test that asks for
+  // one without that file is told so, and not handed some other stage to pass on
   if (HAND_STAGES[config.id] && !config.secret && protoStageEnabled() && !gen2Roll11) {
-    // (a stage the mixer builds from its spec, 1-1, lays Easy itself: mixer/w1mix.ts; the rest are made gentler on the built
-    // stage alone, easyMode.ts)
-    const st = flagsCapped(buildProtoStage(config, layoutVariant ?? 1, HAND_STAGES[config.id], difficulty === 'easy' && !!specFor(HAND_STAGES[config.id])));
-    addMissingFind(st);
-    return difficulty === 'normal' ? w4Normal(st) : st;
+    if (!oldBuilder.build) throw new Error(`${config.id}: no level laid by hand, and its old builder is for tests alone: import './oldStages.ts'`);
+    // (no more than 4000 px between flags on a hand-built stage: easyMode.ts capFlagSpans, LV-9)
+    return oldBuilder.build(config, layoutVariant ?? 1, difficulty, (st) => { addMissingFind(flagsCapped(st)); return st; });
   }
-  // World 2's hand-built stages (w2Stages.ts), three at a time from 2026-10-24
+  // World 2's hand-built 2-8 (w2Stages.ts), no more than 4000 px between its flags (easyMode.ts capFlagSpans, LV-9)
   if (W2_STAGES[config.id] && !config.secret && protoStageEnabled()) {
     const st = flagsCapped(buildW2Stage(config, layoutVariant ?? 1, W2_STAGES[config.id]));
     addMissingFind(st);

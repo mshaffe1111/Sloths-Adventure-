@@ -27,11 +27,11 @@ for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.ts') && !n.endsWi
     if (/\b(S|spec|stage)\.id\s*[!=]==/.test(line)) err.push(`mixer/${f}:${i + 1}: a branch on the stage's id (${line.trim().slice(0, 70)})`);
   });
 }
-const proto = strip(fs.readFileSync(new URL('../../src/game/protoStage.ts', import.meta.url), 'utf8'));
-for (const { id } of SPECS) proto.split('\n').forEach((line, i) => {
+// (protoStage.ts, and the hand builders that left it for oldStages.ts)
+for (const file of ['protoStage.ts', 'oldStages.ts']) for (const { id } of SPECS) strip(fs.readFileSync(new URL(`../../src/game/${file}`, import.meta.url), 'utf8')).split('\n').forEach((line, i) => {
   // (its stage list and registry may name it; a comparison or a case on its id is a branch for one stage)
   const q = `['"]${id}['"]`;
-  if (new RegExp(`(===|!==)\\s*${q}|${q}\\s*(===|!==)|case\\s*${q}|\\.(includes|has)\\(\\s*${q}`).test(line)) err.push(`protoStage.ts:${i + 1}: branches on ${id}, a stage built from its spec: route and post-process it only through its spec (${line.trim().slice(0, 70)})`);
+  if (new RegExp(`(===|!==)\\s*${q}|${q}\\s*(===|!==)|case\\s*${q}|\\.(includes|has)\\(\\s*${q}`).test(line)) err.push(`${file}:${i + 1}: branches on ${id}, a stage built from its spec: route and post-process it only through its spec (${line.trim().slice(0, 70)})`);
 });
 console.log(err.length ? err.join('\n') : `library check: ${typed.length} ideas, every one described; every stage's plan draws only from the library; no mixer file names a stage, and protoStage routes a spec's stage only by its spec`);
 process.exit(err.length ? 1 : 0);
