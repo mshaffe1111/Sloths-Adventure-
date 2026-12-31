@@ -187,7 +187,7 @@ export class Sits implements GuardRound {
   constructor(readonly easy: boolean) {}
   /** (she sits on his chair already: in the real 5-10 there were two of her, 12-30) */
   dotOut() { return this.dot > 0; }
-  again() { this.t = this.up = this.s = this.by = this.dot = this.at = this.idle = 0; this.side = 0; this.k = 'stands'; this.from = this.to = 0; this.moved = false; this.lands = Infinity; }
+  again() { this.stays = false; this.t = this.up = this.s = this.by = this.dot = this.at = this.idle = 0; this.side = 0; this.k = 'stands'; this.from = this.to = 0; this.moved = false; this.lands = Infinity; }
   /** the wooden one is let down on the side he is not */
   private set(h: { x: number }) { if (this.side) return; this.side = h.x < CX ? 1 : -1; this.x = this.from = this.to = CX + this.side * SEATS.off; }
   get tall() { return CX - this.side * SEATS.off; }
@@ -195,7 +195,8 @@ export class Sits implements GuardRound {
   get faces(): 1 | -1 { return this.x < CX ? 1 : -1; }
   get holds() { return this.k !== 'stands'; }
   /** (he stands by it, or is on his way into it: no help for him any more. "That one is only wood." came up as he sat down, and her "...Oh." waited two seconds for it) */
-  get notYet() { return this.k !== 'stands' || this.by > 0; }
+  get notYet() { return this.k !== 'stands' || this.stays; }
+  /** (he STANDS by it. Who only runs past it, to and fro, is helped as ever: with `by` alone Dot never came to him for 80 s, guardianFair.test.ts 12-30) */ private stays = false;
   given() { if (this.k === 'stands') { this.k = 'sits'; this.s = 0; } }
   rests(dt: number, h: GuardHim) { this.set(h); this.up += dt; this.s += dt; }
   step(dt: number, h: GuardHim, tell: GuardTell) {
@@ -207,7 +208,7 @@ export class Sits implements GuardRound {
     if (this.k === 'turns') { if (this.s >= S.turns) { this.k = 'sits'; this.s = 0; tell.got(); } return; }
     if (this.k === 'sits' || !this.landed) return;
     // (who stops by it wants it; who walks to and fro about it wants it too, and his thumb is only late. Who runs by has forgotten it a moment after)
-    this.by = h.grounded && Math.abs(h.x - this.x) < S.near ? this.by + dt * (stops ? 1 : 0.6) : Math.max(0, this.by - dt * 0.4);
+    this.stays = stops && Math.abs(h.x - this.x) < S.near; this.by = h.grounded && Math.abs(h.x - this.x) < S.near ? this.by + dt * (stops ? 1 : 0.6) : Math.max(0, this.by - dt * 0.4);
     if (this.by >= S.hush || T >= S.says) tell.cue('sit');
     this.at = this.moved && stops && near ? this.at + dt : 0;
     // (and who has tried it, or could not make up his mind, is told afterwards that it was only a chair)
