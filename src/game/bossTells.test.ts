@@ -134,8 +134,8 @@ test("2-10: a move's first wind-up, when Dot names it, runs long enough to read 
   }
 });
 
-test("2-10 and 5-10: the body never hurts by touch while the boss winds up (QA, Matt's 2up4: 4 of 8 hearts in 2-10 were touching a winding-up caiman)", () => {
-  for (const id of ['2-10', '5-10']) {
+test("5-10: the body never hurts by touch while the boss winds up (QA, Matt's 2up4: 4 of 8 hearts in the old 2-10 were touching a boss who wound up)", () => {
+  for (const id of ['5-10']) {
     const sim = new BossPlay(id);
     sim.skipEntrance();
     const b = sim.boss;
@@ -148,16 +148,10 @@ test("2-10 and 5-10: the body never hurts by touch while the boss winds up (QA, 
       }
     }
   }
-  // 2-10: the body itself never hurts; the roll and the whip carry their own strike boxes once the move begins
-  const croc = new BossPlay('2-10');
-  croc.skipEntrance();
-  for (const mv of Object.keys(croc.def.moves)) {
-    assert.equal(bodyHurts({ ...croc.boss, ai: { ...croc.boss.ai!, state: 'act', move: mv, t: 0.1 } } as BossEntity, croc.def), false, `2-10 ${mv} act`);
-  }
 });
 
-test('2-10: Pokey standing against the caiman through his wind-ups is never hurt before a move begins', () => {
-  const sim = new BossPlay('2-10');
+test('3-10: Pokey standing against him through his wind-ups is never hurt before a move begins', () => {
+  const sim = new BossPlay('3-10');
   sim.skipEntrance();
   const log = (sim.e as unknown as { bossHurtLog: Array<{ by: string; state: string; move: string | null }> }).bossHurtLog;
   let tells = 0;

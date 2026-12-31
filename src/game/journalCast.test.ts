@@ -80,7 +80,7 @@ const SOMEBODY: Record<string, readonly RoadId[] | string> = {
   eyes: 'somebody in the dark (3-3, 3-8, 3-9): a pair of eyes, and it is never said whose',
   naps: 'an otter asleep on his back: the lookouts have their card',
   birds: 'the stone birds of 7-2 sit on the wall and fly off with a petal', greatBird: 'and the great one is the wall',
-  dives: 'the Sky Sovereign, World 4 (a guardian has a card of her own)', golemBrow: 'the Golem, World 7 (a guardian)', monarch: 'the Monarch, World 8 (a guardian)', guardian: 'the guardians on the shared base, guardian.ts (each has a card of his own)',
+  dives: 'the Sky Sovereign, World 4 (a guardian has a card of her own)', golemBrow: 'the Golem, World 7 (a guardian)', monarch: 'the Monarch, World 8 (a guardian)', ferry: 'Crocus Rex, World 2 (a guardian)', guardian: 'the guardians on the shared base, guardian.ts (each has a card of his own)',
   pacer: "2-7's mail boat: nobody is seen on it",
 };
 

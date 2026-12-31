@@ -157,7 +157,6 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["hint.2-8.bank", "2-8", "stage hint", "info", "Back on the bank before the islands go under!", null, null, null, "bank"],
   ["hint.2-8.deep", "2-8", "stage hint", "info", "Deep water now. Be quick!", null, null, null, "water"],
   ["hint.2-8.open", "2-8", "stage hint", "info", "More little ones in the reeds! Free them before the water rises.", "More little ones! Free them before the water rises.", null, null, "cages"],
-  ["float.boss.jaws", "2-10", "float", "info", "TOO TOUGH! HIT THE JAWS", "TOO TOUGH! HIT THE JAWS", null, null, null],
   ["hint.2-2.open", "2-2", "stage hint", "goal", "Gather flowers for the river king’s crown!", null, null, null, null],
   ["hint.2-1.missed", "2-1", "stage hint", "help", "Missed? Splash! Try again from the bank.", "Missed? Splash! Try again from the bank.", null, null, "bank"],
   ["way.2.hurt0", "", "wayside", "story", "Take your time getting up. Everybody in this village would.", "Take your time getting up. Everybody in this village would.", null, null, null],

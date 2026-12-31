@@ -6,7 +6,7 @@
  */
 import { GUARDIANS } from '../../game/badges.ts';
 import { DRAKE_SITS_URL, DRAKE_SMALL } from '../../game/drakeSmall.ts';
-import { CROC_ATLAS_SIZE, CROC_FRAMES } from '../../game/crocAtlasData.ts';
+import { CROCUS_SMALL, CROCUS_SMALL_URL } from '../../game/crocusSmall.ts';
 import { IRONCLAW_ATLAS_SIZE, IRONCLAW_FRAMES } from '../../game/ironclawAtlasData.ts';
 import { MONARCH_SMALL, MONARCH_SMALL_URL } from '../../game/monarchSmall.ts';
 import { CAT_SMALL, CAT_SMALL_URL } from '../../game/catSmall.ts';
@@ -41,7 +41,7 @@ export type CrestKey = number | 'thornbark' | 'meeca' | 'dot';
 
 const u = {
   venom: new URL('../../assets/enemies/venom-atlas.webp', import.meta.url).href,
-  croc: new URL('../../assets/enemies/croc-atlas.webp', import.meta.url).href,
+  croc: CROCUS_SMALL_URL,
   prowler: CAT_SMALL_URL,
   sovereign: EAGLE_SMALL_URL,
   queen: new URL('../../assets/enemies/queen-atlas.webp', import.meta.url).href,
@@ -71,7 +71,7 @@ const spec = (name: string, url: string, atlas: { w: number; h: number }, frames
  *  worlds 1 to 10 in order, then the secret guardian. Windows were framed by eye on the painted frames (see the crest sheet in the UI report). */
 export const CRESTS: Record<string, CrestSpec> = {
   '1': spec(GUARDIANS[0], u.venom, VENOM_ATLAS_SIZE, VENOM_FRAMES, 'idle', 0.5, 0.5, 124),
-  '2': spec(GUARDIANS[1], u.croc, CROC_ATLAS_SIZE, CROC_FRAMES, 'roar', 0.8, 0.4, 122),
+  '2': spec(GUARDIANS[1], u.croc, CROCUS_SMALL, { face: CROCUS_SMALL.face }, 'face', 0.47, 0.5, 196),
   '3': spec(GUARDIANS[2], u.prowler, CAT_SMALL, { face: CAT_SMALL.face }, 'face', 0.62, 0.5, 236),
   '4': spec(GUARDIANS[3], u.sovereign, EAGLE_SMALL, { face: EAGLE_SMALL.face }, 'face', 0.52, 0.52, 216),
   '5': spec(GUARDIANS[4], u.queen, QUEEN_ATLAS_SIZE, QUEEN_FRAMES, 'idle2', 0.5, 0.45, 120),

@@ -9,7 +9,7 @@ import { BossPlay } from './bossPlay.ts';
 
 const strips = (f: BossPlay) => (f.e.hazards as Array<{ kind: string }>).filter((h) => h.kind === 'strip').length;
 
-for (const id of ['2-10', '10-10']) {
+for (const id of ['10-10']) {
   test(`${id}: the phase-3 arena hazard is still there after a lost life`, () => {
     const f = new BossPlay(id);
     f.skipEntrance();

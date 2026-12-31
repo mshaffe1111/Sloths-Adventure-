@@ -12,13 +12,13 @@ import { withHurtFlash } from './hurtFlash.ts';
 import { queenSprite } from './queenSprite.ts';
 import type { PaintedBoss } from './paintedBoss.ts';
 import { venomRig } from './venomRig.ts';
-import { crocSprite } from './crocSprite.ts';
 import { reaverSprite } from './reaverSprite.ts';
 import { drawEagleSmall } from './whosHigherSmall.ts';
 import { drawDrakeSmall } from './drakeSmall.ts'; // (ENG-W5F)
 import { ironclawSprite } from './ironclawSprite.ts';
 import { drawGolemSmall } from './golemSmall.ts';
 import { drawMonarchSmall } from './monarchSmall.ts';
+import { drawCrocusSmall } from './crocusSmall.ts';
 import { drawCatSmall } from './catSmall.ts';
 import { drawW4 } from './w4Art.ts';
 import { FONT_UI } from './fonts.ts';
@@ -32,23 +32,24 @@ import { cachedLinearGradient, cachedRadialGradient } from './gradCache.ts';
 const AURA_GLOW = [[0, '#fecaca'], [0.55, '#ef4444'], [1, 'rgba(239,68,68,0)']] as const;
 const OPEN_GLOW = [[0, 'rgba(255,255,255,0.95)'], [0.35, 'rgba(253,224,71,0.7)'], [1, 'rgba(251,146,60,0)']] as const;
 
-/** the bosses that have a painted version (none for 3, 4, 7, 8 and 9: nobody fights the Prowler, the Sky Sovereign, the Golem, the Monarch and the Drake; each has a small picture of its own) */
-const PAINTED: Record<number, PaintedBoss> = { 1: venomRig, 2: crocSprite, 5: queenSprite, 6: reaverSprite, 10: ironclawSprite };
+/** the bosses that have a painted version (none for 2, 3, 4, 7, 8 and 9: nobody fights Crocus Rex, the Prowler, the Sky Sovereign, the Golem, the Monarch and the Drake; each has a small picture of its own) */
+const PAINTED: Record<number, PaintedBoss> = { 1: venomRig, 5: queenSprite, 6: reaverSprite, 10: ironclawSprite };
 
 /** the poses the painted bosses strike on the story cards: calm, angry (while it speaks its threat) and beaten */
 const CARD_POSES: Record<number, [string, string, string]> = {
   1: ['idle', 'threat', 'dead'],
-  2: ['idle', 'roar', 'defeated'],
   5: ['idle', 'screech', 'dead'],
   6: ['idle', 'roar', 'deadheap'],
   10: ['idle', 'roar', 'fallen'],
 };
 
 /** the guardians a story card shows after their level as they are, not dizzy: nobody beats these (`beaten` is how each is after it), and the General's fall is no joke */
-export const NOT_DIZZY: ReadonlySet<number> = new Set([3, 4, 9, 10]);
+export const NOT_DIZZY: ReadonlySet<number> = new Set([2, 3, 4, 5, 9, 10]);
+
 
 /** draws the painted version of a boss for a story card (feet at the origin, facing right); false if this world has none or it is still loading */
 export function drawPaintedCardBoss(ctx: CanvasRenderingContext2D, world: number, angry: boolean, beaten: boolean): boolean {
+  if (world === 2) return drawCrocusSmall(ctx, beaten ? 'laughs' : angry ? 'loud' : 'calm');
   if (world === 4) return drawEagleSmall(ctx, beaten ? 'sits' : angry ? 'angry' : 'flies');
   if (world === 3) return drawCatSmall(ctx, beaten ? 'after' : angry ? 'horn' : 'sits');
   if (world === 7) return drawGolemSmall(ctx);
@@ -817,7 +818,7 @@ function drawShock(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
 
 function drawWave(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
   const fade = clamp01(h.life / 0.5);
-  // the painted ones: Crocus Rex's breaking wave of mud, the Tarantula Queen's ripple of silk, rolling the way they run
+  // the painted ones: the Marsh Reaver's breaking wave of mud, the Tarantula Queen's ripple of silk, rolling the way they run
   if (h.look === 'mud' || h.look === 'silk') {
     const w = h.look === 'mud' ? h.h * 1.5 : h.w * 2.2;
     const wob = 1 + 0.04 * Math.sin(time * 18);
@@ -1104,51 +1105,6 @@ function drawWeakPoint(ctx: CanvasRenderingContext2D, b: BossEntity, def: BossDe
   ctx.restore();
 }
 
-/** a piranha caught in a leap: grey back, red belly, a mouth of teeth. Drawn at the origin facing right */
-/** the river flooding in along the floor from the arena edge: a rippling warning first, then dark water full of leaping piranhas */
-function drawFlood(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
-  const fl = h.floorY;
-  const dir = h.dir || 1;
-  const edge = h.ox ?? h.x;
-  const full = h.growTo ?? h.w;
-  if (h.warn > 0) {
-    // the warning: rings spread and the mud darkens along where the water is going to reach
-    // (soft: the mud darkening in overlapping soft shadows, thinning toward where the water will reach, and little painted splashes
-    // welling up along it: no hard band or stroked rings)
-    const u = 1 - h.warn / Math.max(0.01, h.warnMax);
-    const pulse = 0.55 + 0.45 * Math.sin(time * (8 + u * 16));
-    for (let k = 0; k <= Math.ceil(full / 50); k++) {
-      const f = (k * 50) / full;
-      drawSoftShadow(ctx, edge + dir * k * 50, fl - 4, 110, 22, (0.3 + 0.4 * u) * pulse * (1 - f * 0.8));
-    }
-    for (let i = 0; i < 4; i++) {
-      const px = edge + dir * (full * ((i + 0.5) / 4));
-      const ph = (time * 1.4 + i * 0.3) % 1;
-      drawFx(ctx, 'splash', px, fl + 2, 14 + ph * 26, { ay: 1, alpha: 0.7 * u * (1 - ph) });
-    }
-    ctx.globalAlpha = 1;
-    return;
-  }
-  const x0 = Math.min(edge, edge + dir * h.w);
-  ctx.globalAlpha = 1;
-  // the painted river water (a strip, mirrored copy to copy so the joins match), sliding a little as it laps
-  drawFxRun(ctx, 'flood', x0, x0 + h.w, fl + 2, 30, { ay: 1, offset: Math.sin(time * 1.3) * 10 + time * 14 });
-  // the piranhas, each leaping in turn
-  const n = Math.max(1, Math.floor(h.w / 70));
-  for (let i = 0; i < n; i++) {
-    const per = 1.5 + ((i * 37 + Math.floor(h.seed * 10)) % 7) * 0.12;
-    const ph = (time / per + i * 0.37 + h.seed) % 1;
-    if (ph > 0.38) continue;
-    const u = ph / 0.38;
-    const px = x0 + (h.w * (i + 0.5 + Math.sin(h.seed * 9 + i) * 0.25)) / n;
-    const py = fl - 14 - Math.sin(u * Math.PI) * (13 + (i % 3) * 5);
-    const ang = -Math.cos(u * Math.PI) * 0.9 * -dir;
-    drawFx(ctx, 'piranha', px, py, 36, { flipX: dir < 0, rot: -ang });
-    // the splash where it goes in and comes out
-    if (u < 0.14 || u > 0.86) drawFx(ctx, 'splash', px, fl - 12, 30, { ay: 1, alpha: 0.9 });
-  }
-}
-
 /** a thunderhead rolling in along the floor from the arena edge: gathering and flickering first, then a dark bank of cloud that crackles */
 function drawStorm(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
   const fl = h.floorY;
@@ -1248,7 +1204,6 @@ function drawBlaze(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
 
 /** lava (or anything else) that rises along the floor from the arena edge: a glowing crack first, then a bubbling pool that grows */
 function drawStrip(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
-  if (h.look === 'flood') return drawFlood(ctx, h, time);
   if (h.look === 'storm') return drawStorm(ctx, h, time);
   if (h.look === 'blaze') return drawBlaze(ctx, h, time);
   const fl = h.floorY;

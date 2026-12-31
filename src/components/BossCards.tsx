@@ -25,7 +25,7 @@ const COARSE = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer:
  */
 export const BOSS_DOT_LINE: Record<number, string> = {
   1: 'When the floor flashes, get off it!',
-  2: 'He rolls hard. Hit him while he is dizzy.',
+  2: 'Get on his back, Pokey! Mind his mouth!',
   3: 'What does he keep looking at, Pokey?', // (ENG-W6HERD, 12-30)
   4: 'Her own wind can lift you, Pokey.',
   5: 'Jump the venom, then hit what glows.',
