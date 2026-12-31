@@ -263,6 +263,8 @@ export interface GuardianCast {
   wants?(g: Guardian): ReadonlyArray<{ x0: number; x1: number; y0: number; y1: number }>;
   /** (ENG-W6BASKET) where Dot hovers while her card is up (world px), for who asks for the whole room by `wants`: beside Pokey there is no place then, and she hung on the Queen's brow. Unset: beside him */
   stand?(g: Guardian): { x: number; y: number };
+  /** nobody gets to him: he sits behind lava, or water. Said only of one it is true of: guardianAll.test.ts asks another whether he can be stood against, and this one whether he really cannot */
+  readonly outOfReach?: true;
   /** (ENG-W6BASKET) every step BEFORE the rule, with the engine's own things in its hand: a floor that lets him through at a pull */
   steps?(dt: number, host: import('./stagePiece.types.ts').PieceHost, g: Guardian): void;
   /** (W8-PITCH-2, ENG-W5F) every step AFTER the rule, in every part of it: what it does to him or to the floors by its own hand, the picture's own life, what is heard in between */

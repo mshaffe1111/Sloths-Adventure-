@@ -57,6 +57,8 @@ export const THORNBARK_CAST: GuardianCast = {
       default:
     }
   },
+  /** the thorns are between them, and in round three the paw he holds out: nobody gets nearer than 107 px (ENG-W5H measured it) */
+  outOfReach: true,
   /** nothing but his arm as it is out, or the thorn as it comes, costs a heart; all before it only tells */
   winds(g) { const H = roomOf(g), l = H.lash; return g.i === 0 ? H.it.mood !== 'out' : g.i === 1 ? H.way.mood !== 'out' : l.mood !== 'out' && l.two !== 'light'; },
   /** WHO KNOWS IT, and keeps to the low hole */

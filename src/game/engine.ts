@@ -8919,6 +8919,8 @@ export class GameEngine {
   /** a mist's look: where it last aimed the view, and how much it holds it now (eased out as it ends: MIST_LOOK.out) */
   private mistAim: { x: number; y: number } | null = null;
   private mistU = 0;
+  /** a guardian's room stands in its frame from its first picture, across, down and in width: S-1 upright opened on half a screen of rock and glid to its place for a second (ENG-W6MUD, the lead, 12-30) */
+  private get guardOpens(): boolean { return !!this.currentStage.guardian && this.gameTime < 0.3; }
   /** the framed view, eased: wider while a piece asks for a box the usual view cannot hold, back to the usual view when none does */
   private frameWideStep(dt: number) {
     const fb = this.camFrame ?? this.lookFrame, was = this.frameWide;
@@ -8927,7 +8929,7 @@ export class GameEngine {
     const upright = this.viewCssH > this.viewCssW;
     // (the USUAL view's size and band: what it shows at wide 1; the view now is `was` times that)
     const want = fb ? frameWideOf((this.camera.viewportWidth - Math.abs(this.camFree.side)) / was, this.camera.viewportHeight / was, (fb.band ?? (upright ? HUD_BAND.port : HUD_BAND.land)) / this.zoom / was, Math.min(FRAME_FOOT, this.camFree.foot), fb, fb.near && !upright ? nearLimits(this.zoom * was, this.viewCssH) : undefined) : 1; // (ENG-W6HERD: near)
-    this.frameWide = frameWideEase(was, want, dt, fb?.rate);
+    this.frameWide = this.guardOpens && fb ? want : frameWideEase(was, want, dt, fb?.rate);
     if (this.frameWide === was) return;
     // (the view opens about him: where he is on the screen holds as it widens, as the swing's does)
     const p = this.player, sx = p.x - this.camera.x, sy = p.y - this.camera.y;
@@ -8992,7 +8994,7 @@ export class GameEngine {
   private camFree = { foot: AHEAD.heroPad.b as number, side: 0 };
   private camFreeStep(dt: number) {
     const on = this.camClear && !this.currentStage.arena && controlStyle() === 'pad', f = this.camFree;
-    this.camClearK = Math.max(0, Math.min(1, this.camClearK + (on ? dt : -dt) / CLEAR_S));
+    this.camClearK = on && this.guardOpens ? 1 : Math.max(0, Math.min(1, this.camClearK + (on ? dt : -dt) / CLEAR_S));
     const k = this.camClearK * this.camClearK * (3 - 2 * this.camClearK), upright = this.viewCssH > this.viewCssW;
     f.foot = AHEAD.heroPad.b + (upright ? (padClear(this.viewCssH) - AHEAD.heroPad.b) * k : 0);
     f.side = upright || k === 0 ? 0 : ((padSide() === 'left' ? 1 : -1) * k * padAside(this.viewCssH)) / this.zoom;
@@ -9284,7 +9286,7 @@ export class GameEngine {
 
     // Smooth damp camera
     // (a room with its own light opens on what its piece shows, there from its first frame: 7-10 began on a dark floor and the giant's chin and glid up for a second, DIRECT-65)
-    const opens = !!this.currentStage.ownLight && !!fb && this.gameTime < 0.3;
+    const opens = (!!this.currentStage.ownLight || this.guardOpens) && !!fb && this.gameTime < 0.3;
     const smoothFactor = opens ? 1 : Math.min(1, dt * RUN.follow);
     const y0 = this.camera.y, x0c = this.camera.x;
     this.camera.x += (this.camera.targetX - this.camera.x) * smoothFactor;
@@ -9308,7 +9310,7 @@ export class GameEngine {
     if (this.camFrame && this.viewCssH > this.viewCssW) this.camFramedX = true;
     if (this.camFramedX) {
       const own = Number.isFinite(this.camHeroXWas) ? p.x - this.camHeroXWas : 0;
-      const held = Math.abs(own) > 60 ? this.camera.x : Math.max(x0c + own - CAM_RISE_STEP, Math.min(x0c + own + CAM_RISE_STEP, this.camera.x));
+      const held = Math.abs(own) > 60 || this.guardOpens ? this.camera.x : Math.max(x0c + own - CAM_RISE_STEP, Math.min(x0c + own + CAM_RISE_STEP, this.camera.x));
       this.camera.x = keepHeroX(held, p.x, vw);
       if (!this.camFrame && Math.abs(this.camera.x - this.camera.targetX) < 1) this.camFramedX = false;
     }
