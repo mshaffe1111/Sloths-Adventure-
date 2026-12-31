@@ -81,7 +81,7 @@ test('nobody talks as if he had lost: his talk, its card, the scene in the list,
     'G: In... under... an hour. You are... so... fast.', 'P: Say that again. Slower. I want to enjoy it.', 'G: It... is gone. The way up... is open. None... may... pass... quickly.', 'P: Finally. Somebody I can keep up with.',
     'G: I... have... waited... a thousand... years. For...', 'P: Take your time.', 'G: I... always... do.', 'G: Behind... the itch... there is... a photograph. The General asked me... to keep it... from you. I am... sorry. I do not... think... I should.',
   ]);
-  assert.deepEqual([of('beaten7').title, of('beaten7').hint, of('mem_photograph').hint], ['The Thousand-Year Itch', 'Meet the guardian of World 7.', 'Meet the guardian of World 7.']); assert.equal(of('beaten6').title, 'Marsh Reaver Falls');
+  assert.deepEqual([of('beaten7').title, of('beaten7').hint, of('mem_photograph').hint], ['The Thousand-Year Itch', 'Meet the guardian of World 7.', 'Meet the guardian of World 7.']); assert.equal(of('beaten6').title, 'Half a Lunch');
   assert.match(text('mem_photograph'), /Where it had itched, a hollow\. Inside, wrapped in cloth, a photograph\./); assert.match(text('boss8'), /They say you have met seven of us\./);
   const src = readFileSync(new URL('./pokeyJournal.ts', import.meta.url), 'utf8'); assert.match(src, /A stone listened\. Politely\./); assert.match(src, /I walked up and down on him all evening\. He says it helped\./);
 });

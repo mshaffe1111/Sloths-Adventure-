@@ -130,6 +130,8 @@ export const BOSS_STORIES: Record<number, BossStory> = {
       { speaker: 'Marsh Reaver', text: 'It is cold now. Hrmph. Go.', boss: 'calm', sting: 'laugh' },
       { speaker: 'Narrator', text: 'When Pokey looked back, the Reaver had left half his lunch on a root, facing the path. He was pretending he hadn\'t.', boss: 'calm', cue: 'tender', intensity: 0.35 },
     ],
+    // (he does not fall in it: he leaves half his lunch on a root for Pokey)
+    scene: { title: 'Half a Lunch', hint: 'Meet the guardian of World 6.' },
     tip: 'The Reaver smashes the ground to send out mud waves. Jump on the beat, duck the spear thrust, then punch him while he recovers.',
   },
   // (7-10: nobody beats him; Pokey finds out what he wants: an itch he has had for a thousand years. So nobody talks as if he had lost, and he says nothing before it: the level opens on him, asleep.
