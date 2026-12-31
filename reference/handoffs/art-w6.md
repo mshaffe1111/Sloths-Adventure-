@@ -1,4 +1,4 @@
-# ART-W6: turnover, Wed 12-30, 1:44 PM
+# ART-W6: turnover, Thu 12-31
 
 **On again since Mon 12-28, 12:36 PM: 9-2, whole.**
 Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper as ONE commit on their newest hash; my branch only carries it (take the hash, never the carrier).
@@ -11,9 +11,13 @@ Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper a
 - **Paid for:** a painting that must be taller is drawn taller, never mirrored (it doubled a tower), and what moves in it (livePlates.ts) must go with it.
 - The satchel, the walk of 58 scenes: `all-scenes.mjs` (WAY=up|side PART=a:b node all-scenes.mjs <port> <tree> x 1-10 V 1 <out>), four at a time, 12 minutes. Never edit the tree it runs on.
 
-## 6-10, THE REAVER'S LUNCH: what I paint now (for ENG-W6BASKET, branch t-eng-w6basket; the lead: "nothing bought", $0)
-Makers `reference/art/w6-lunch/`: `pelt.py` (fur: tuft over tuft), `him.py <out> [name ...]` (five heads, body in the gray, body whole for noon, arm up with the shaft, arm at rest). Units: the game's px with his head 200 wide; middle of his head is 0,0; one drawing serves all.
-Order: 1 him (heads up / aim, his right eye shut, on the spear's side / put out / glad / blink; body; arm), 2 spear, table with white cloth and plate, one chair, fig, guava, papaya (34, 36, 46 wide; 26 high in the bar), 3 the old root under the raft (350 high). Then two upright pictures and one sideways for Matt, who sees it for the first time in paint. Then the small ones: the map's round face, the talk BEFORE (noon, in the water: eyes, rings, head), the talk AFTER (in his chair, napkin, his lunch, Pokey hangs beside him), the card; src/game/queenSmall.ts shows the cut. 2 pictures to a px, no sheet over 2048.
+## 6-10, THE REAVER'S LUNCH: painted whole, handed to ENG-W6BASKET (11:34 AM)
+Top: `a639c8f6f95fe35f81ea03f4c1b2fc301accc636` (the map, both talks, the cards, noon over his water), on `bd2c9d2a7c` and `0a1a7e4ff1` (he himself and all that stands there), on their `11051b321c`. $0. The lead: "the best of the nine"; Matt has pictures 1, 3, 5, 7 since 11:22: **nothing goes into the game before he says so.**
+Makers `reference/art/w6-lunch/`: `pelt.py` (fur: tuft over tuft, dark root, body, lit edge), `him.py <out> [name ...]` (faces up, aim, put, glad, blink, calm, watch; body-gray, body-noon, arm-up, arm-low, hang-0/1, sit, fists, napkin), `things.py`, `pack.py <out> <tree>` (the level's two sheets and lunchPaintData.ts), `small.py <out> <tree>` (reaver-small.webp), `noon_plate.py <tree>`. Units: his head 200 wide, its middle 0,0. Pictures of the real page beside them, 1 to 12.
+Code: lunchPaint.ts (sheets, baked under water, gray sheet), lunchArt.ts, reaverSmall.ts, plate `w6-noon`.
+- **Open, theirs:** the draw check, the build, the file list (`tools/perf/recordfiles.mjs`: reaver-atlas.webp is out, four pictures are new), 390x844, a play through; guardianAll.test had two reds before me.
+- **Open, small:** his epilogue card (story/cards/marsh-reaver.webp, bought 10-31) shows a browner otter with round yellow eyes: not the angry one, left alone.
+- `clearOfBox` (storyFrame.ts) lifts a beaten guardian out from behind the words: whoever SITS after his level must be let off it.
 
 ## The seven guardians outside their levels (12-30, 8:32 PM): `reference/art/guardian-eye/table-seven.md`
 - The nine words `24c2c6ad231a0861448dae2d22cc3232dcfb21d3`; 2-10 on his back `41501cdd466dc8975e0b4b4950f481168aada3b9`; 4-10's chick to be read on a phone `9a0f999a54b120975a969de0b231bf21bf00677c` (on 6faa15b2f6); S-1's cleared card `1d3b1f5ca3d5212bacc6309b0d164836b91acdf2` (on 4ef4d5b97a). ENG-W6MUD joins.
