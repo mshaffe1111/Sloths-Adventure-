@@ -7,7 +7,7 @@
 import { drawDotFrame, warmDot } from './dotSprite.ts';
 import { mossPath, mossY, type MossPath } from './mossSlide.ts';
 import { drawHungSilk } from './hungSilk.ts';
-import { JAG } from './w5FeastSweets.ts';
+import { COOKIE_CRACK, JAG } from './w5FeastSweets.ts';
 import { coatsOf, ICING, type Coat } from './w5FeastIcing.ts';
 import { CAKE, standings, tables, type Standing, type Table } from './w5FeastTable.ts';
 import { drawFeast, DUSK, FEAST_FRAMES, feastArtReady, feastPic, type FeastFrame } from './w5FeastArt.ts';
@@ -271,6 +271,8 @@ function stood(ctx: CanvasRenderingContext2D, n: FeastFrame, x: number, foot: nu
   ctx.restore();
 }
 
+/** a cookie nobody stands on: so often (s) crumbs come out of its crack, and so long each falls (s) */
+const IDLE = { every: 3.2, falls: 0.8 } as const;
 /** a cookie on its two silk threads: whole; cracked where he stands, its two pieces sagging apart and shaking, its crumbs falling; broken, they drop away
  *  and the threads fly up */
 function drawCookie(ctx: CanvasRenderingContext2D, c: { x: number; y: number }, k: { crack: number; broke: number }, timer: number | undefined, broken: boolean, t: number, hold: number, up: number) {
@@ -327,7 +329,16 @@ function drawCookie(ctx: CanvasRenderingContext2D, c: { x: number; y: number }, 
   // (each piece held by its own thread, its broken end sinking)
   else for (const d of [-1, 1] as const) half(d, shake * 0.5 + d * (1 + 3 * u), u * 3, d * (0.04 + 0.12 * (u - COOKIE.second)), 1);
   drawHungSilk(ctx, { x: x0 + (on ? shake * 0.5 : 0), y: y0 + 4 + u * 3, width: W, height: 32 }, up);
-  if (!on || Number.isNaN(k.crack)) return;
+  if (!on) {
+    // (nobody on it: now and then two or three crumbs come out of its crack, each cookie in its own time)
+    const beat = t / IDLE.every + ((c.x * 0.618034) % 1), n = 2 + (Math.floor(beat) % 2), s0 = (beat % 1) * IDLE.every;
+    for (let i = 0; i < n; i++) {
+      const p = (s0 - i * 0.22) / IDLE.falls, s = 6 + (i % 2) * 2.5;
+      if (p > 0 && p < 1) drawFeast(ctx, CRUMBS[i % 3], x0 + W * COOKIE_CRACK + (i - 1) * 5 - s / 2, y0 + H - 8 + 90 * p * p, s, s, { alpha: Math.min(1, 3 * (1 - p)) });
+    }
+    return;
+  }
+  if (Number.isNaN(k.crack)) return;
   for (let i = 0; i < 5; i++) {
     // (each crumb falls from the crack over and over, each on its own beat)
     const p = (u * 2.6 + i * 0.37) % 1;

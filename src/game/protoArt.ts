@@ -1105,7 +1105,14 @@ const showsBreak = (p: Platform): boolean => SHOWS_BREAK.has(kitWorld) && breaks
 export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state: 'whole' | 'creak' | 'snapped', since: number, land?: readonly [number, number]): boolean {
   if (!protoArtReady()) return false;
   // (a world whose shelves are cut from its own ground sheet: the lip and bank end over the banks' soil, one baked sprite, lipShelf.ts)
-  if (state === 'whole' && drawLipShelf(ctx, kitWorld, p)) return true;
+  // (and one that breaks stays that shelf under him, shaking: it turned into the kit's thin plank the moment he stepped on it, 4-3; ENG-W5T 12-31)
+  if (state !== 'snapped') {
+    const dx = state === 'creak' && p.fragileTimer !== undefined ? Math.sin(p.fragileTimer * 52) * 1.4 : 0;
+    if (dx) { ctx.save(); ctx.translate(dx, 0); }
+    const drew = drawLipShelf(ctx, kitWorld, p);
+    if (dx) ctx.restore();
+    if (drew) return true;
+  }
   // (World 6's thin floors are old deck planks, w6Deck.ts: whole or cracked in one picture, cut where a neighbour's begins)
   if (kitWorld === 6 && state !== 'snapped') {
     const d = w6Deck(p, state);
