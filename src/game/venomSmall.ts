@@ -10,7 +10,7 @@ export const VENOM_SMALL_URL = new URL('../assets/enemies/venom-small.webp', imp
 export type VenomPose = keyof typeof VENOM_SMALL;
 /** story card units to a picture px (bossArt.ts drawPaintedCardBoss): 320 scene units high at scale 1, as he sits */
 const K = 320 / VENOM_SMALL.calm.h / (3 * 0.62 * 1.3);
-/** he lies long: so much smaller, or his chin is on Pokey's foot and his other end out of the picture */
+/** tied, he is painted so much bigger on the sheet (in his own knot, as at the end of the level: reference/art/w1-knot/tied.mjs, ART-W6): his head is as big as in the talk */
 const TIED = 0.76;
 let img: HTMLImageElement | null = null, ready = false;
 /** asked for, and there */
