@@ -16,13 +16,15 @@ import { ThreadCloth } from './threadCloth.ts';
 import { drawSight, SIGHT } from './threadSights.ts';
 
 /** he says it to himself (Dot is away all through this level, and the engine lets none of hers through) in the last room, when he has let go again and again (dotLinesData.ts say.9-8.hold) */
-export const HOLD_SAYS = 'Hold on. Let it come.';
+export const HOLD_SAYS = 'Keep pushing. It comes to you.';
 /** and what he thinks in the first room, the moment it first hops where he hopped (the lead, 12-28: it stood on the test page only) */
 export const DOES_SAYS = 'It does what I did.';
 /** ... and on a storey he goes about on without having come by its knot: nothing follows him there. (Not "then the lantern": not every storey has one, and by the buds the one in sight hung on the storey below; the lead, 12-30) */
 export const KNOT_SAYS = 'The knot first.';
 /** a shut gate he stands at calls its dark lamps every so often (s) */
 const ASKS = 5;
+/** his thought in the first room stands so long, and this long at the least (s) */
+const THINKS = { stands: 4, least: 1.5 } as const;
 /** thrown by a seesaw, sideways: the view gains so much a step on the step before as he flies, and so much once he stands, and is never faster (px); how far over where he turns it looks, clear of the cards along the top (px); so far
  *  under that he has missed the ledge, and so far under him the view then looks (px); so many steps after he stands it is the usual one again */
 const THROWN = { gains: 8, eases: 3, most: 44, over: 255, missed: 160, under: 125, home: 30 } as const;
@@ -67,6 +69,8 @@ export class BehindHimPiece implements StagePiece {
   private seed = 1;
   /** a seesaw has thrown him: so long no end holds him (s) */
   private thrown = 0;
+  /** since when his thought of the first room stands (s; NaN: it does not) */
+  private thinks = NaN;
   /** he flies up from a seesaw: how high his feet come (NaN: he does not) */
   private peak = NaN;
   /** ... since how many steps he stands again; and where the view's top was a step ago */
@@ -131,7 +135,7 @@ export class BehindHimPiece implements StagePiece {
       else if (e.what === 'comes') sound.playPuzzle(it.soft ? 'hum' : 'pop');
       else if (e.what === 'tells') host.says?.(HOLD_SAYS, 'Pokey');
       else if (e.what === 'wonders') host.says?.(KNOT_SAYS, 'Pokey');
-      else if (e.what === 'hops') { sound.playStep(); if (!this.thought && it.knot === 0) { this.thought = true; host.says?.(DOES_SAYS, 'Pokey'); } }
+      else if (e.what === 'hops') { sound.playStep(); if (!this.thought && it.knot === 0) { this.thought = true; this.thinks = 0; host.says?.(DOES_SAYS, 'Pokey'); } }
       else if (e.what === 'passes') { this.swing[e.lantern] = 1; if (it.lit[e.lantern] <= 0) sound.playPuzzle('press'); }
       // (it answers, but it was too soon, or he has no thread: stone on iron, and a wisp)
       else if (e.what === 'dull') { this.swing[e.lantern] = 0.7; sound.playStoneClick(); const l = this.hung(e.lantern); this.wisps.push({ x: l.x, y: l.y - 8, t: 0.9 }); }
@@ -159,6 +163,8 @@ export class BehindHimPiece implements StagePiece {
     // (at once as he leaves the knot it kindles there, and throws sparks till it is out: it is coming)
     if (it.coming > 0 && !it.rests && Math.floor(it.t * 7) !== Math.floor((it.t - dt) * 7)) this.spray(it.home.x, it.home.floor - BEHIND.up, 40 + 50 * it.coming);
     this.thrown = Math.max(0, this.thrown - dt);
+    // (his thought goes after a few seconds, or as he is up on the block he is to climb next: it stood over that block for 14 s, DIRECT-63, 12-30)
+    if (this.thinks >= 0) { this.thinks += dt; if (this.thinks > THINKS.stands || (this.thinks > THINKS.least && (p.climbing || (p.grounded && p.y < this.row.knots[0].floor - 30)))) { this.thinks = NaN; host.passTip?.(DOES_SAYS); } }
     this.seats(host, this.thrown <= 0);
     if (this.winds >= 0 && this.winds < WINDS) { this.winds += dt; p.vx = 0; }
     if (it.stays) { this.comes(dt, host); this.cloth?.step(dt, host, it.came, this.friend); }
@@ -294,6 +300,12 @@ export class BehindHimPiece implements StagePiece {
       const z = this.it.it, under = z && z.y > p.y + 140 && z.y < p.y + 480 ? z.y + 26 : 0;
       if (y0 < p.y - 230 || under) host.frame({ x0, x1, y0, y1: Math.max(p.y + 24, under), wide: 1.32 });
     });
+  }
+  /** in the last room no words lie on what they are about: what comes, all its way to him, and the ring he pushes (DIRECT-63, 12-30: "Hold on" lay on it for 4 s, and nobody saw that it did not come) */
+  guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
+    const it = this.it, l = it.soft && !it.stays ? this.row.rings?.find((q) => q.last) : undefined; if (!l) return;
+    const K = it.home, ring = l.x + l.side * BEHIND.ring.on;
+    out.push({ x0: Math.min(K.x, ring) - 40, y0: l.floor - BEHIND.ring.up - 40, x1: Math.max(K.x, ring) + 40, y1: l.floor + 8 });
   }
   respawn() { this.burn = 0; this.peak = NaN; if (!this.it.stays) this.it.back(); }
 
