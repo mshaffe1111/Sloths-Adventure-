@@ -73,9 +73,6 @@ import { CHASE_FIXTURE_ID } from './chaseFixtureStage.ts';
 import { WHEEL_FIXTURE_IDS } from './wheelFixtureStage.ts';
 import { gen2Creatures, gen2Rafts, gen2Water, GEN2_STAGES, isGen2Stage, laysRafts } from './gen2/game.ts';
 import { listedStage } from './gen2/listed.ts';
-import { W6_ROOM_STAGES } from './gen2/worlds/w6.ts';
-import { W6_SWIM_STAGES } from './gen2/worlds/w6Rooms.ts';
-import { W8_ROOM_STAGES } from './gen2/worlds/w8Rooms.ts';
 import { specFor } from './mixer/stages.ts';
 import { leansOnFirst } from './firstKit.ts';
 import type { LevelConfig } from './types.ts';
@@ -170,10 +167,6 @@ export function genFoes(world: number): string[] {
 /** the minions a world's boss calls into its lair mid-fight (bossDefs.ts spawnMinion / dropMinion) */
 export const BOSS_MINIONS: Record<number, readonly string[]> = { 1: ['goldsnake'], 5: ['spider'], 6: ['tayra'], 10: ['ocelot'] };
 
-/** the gen2 stages that hold puzzle rooms (6-3, 6-6 and 6-7's rooms; 8-1,
- *  8-2 and 8-5's) */
-const GEN2_ROOMS: ReadonlySet<string> = new Set<string>([...W6_ROOM_STAGES, ...W8_ROOM_STAGES]);
-
 /** World 4's stages with waterfalls (w4Play.ts: the painted waterfall set, w4FallsArt.ts) */
 export const W4_FALL_STAGES: ReadonlySet<string> = new Set(['4-8', '4-9']);
 /** World 3's stages that draw from its caps sheet (w3CapsArt.ts: a glowing cap over a 'fungus_shelf' piece, the snapped trunk top where a
@@ -263,7 +256,7 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   // (and a gen2 or LISTED stage that lays a river of rafts: World 2's painted raft is the kit's, riverArt.ts drawRiverLog, R-165.288;
   // a listed stage (2-4) is rolled from its stageTable kit, which GEN2_STAGES does not hold: BUILD-24c found 2-4 asking for no raft sheet)
   const rafts = isGen2Stage(cfg) ? gen2Rafts(cfg.id) : listed && laysRafts(listedStage(cfg.id)!.kit);
-  if (built && (W2_PUZZLES.has(cfg.id) || W1_ROOMS.has(cfg.id) || (isGen2Stage(cfg) && GEN2_ROOMS.has(cfg.id)) || rafts)) out.push('kit-pieces');
+  if (built && (W2_PUZZLES.has(cfg.id) || W1_ROOMS.has(cfg.id) || rafts)) out.push('kit-pieces');
   // (and every other stage of Worlds 1-3 and 5, whose floors run over water: its first water has the sign, waterTeach.ts, LV-8)
   if (isGen2Stage(cfg) ? gen2Water(cfg.id) : cfg.objectiveType !== 'boss_lair' && [1, 2, 3, 5].includes(w)) out.push('water-signs');
   // (World 6 on: its creeks and its tide are the dirty, fast water; Worlds 9-10's every stage, whose pits are their own painted water;
@@ -281,7 +274,7 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   // row, once listed, asking for no wheel sheet, so its painted noria would pop in on the first frames)
   if (isGen2Stage(cfg) ? laysWheel(GEN2_STAGES[cfg.id].kit) : listed && laysWheel(listedStage(cfg.id)!.kit)) out.push('w2-wheel');
   // (and the calm, clean water he swims in, with his swim sheets: swim.ts)
-  if (isGen2Stage(cfg) && W6_SWIM_STAGES.includes(cfg.id)) out.push('swim');
+  if (isGen2Stage(cfg)) out.push(...(GEN2_STAGES[cfg.id].sheets ?? []));
   // (hf-props, 2026-10-31: Worlds 1-7 on every stage but a lair or a secret: the world's new dressing sheet, and on an old-generator
   // stage of World 1, 2 or 5 the first dressing sheet too, artDress.ts dressSets)
   if (w <= 7 && DRESS_NEW_URLS[w] !== undefined && cfg.objectiveType !== 'boss_lair' && !cfg.secret) {
