@@ -20,6 +20,21 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.33',
+    date: '2026-12-31',
+    title: 'Ready, set, go',
+    items: [
+      'Stages in Worlds 1 and 2 start fast now. I used to stand there. And stand there.',
+      'Slow internet? What\'s right in front of me comes first now, the far trees after.',
+      'Vines feel small thumbs now. One short pull, and up I go!',
+      '1-4: one quick little push, and I\'m on the next vine.',
+      'Stuck in 9-5 or 9-7? Dot helps again, and again, till I\'m through.',
+      'Tap, tap, tap at a guardian, and Dot tells me: no fists, Pokey!',
+      'With a guardian, Dot\'s card keeps still now, and out of the way.',
+      '1-1: "jump" comes only where I really have to jump.',
+    ],
+  },
+  {
     version: '0.10.32',
     date: '2026-12-31',
     title: 'No punches needed',
