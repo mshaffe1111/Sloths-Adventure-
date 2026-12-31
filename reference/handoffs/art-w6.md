@@ -11,7 +11,16 @@ Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper a
 - Looked at on ef298c9747 + aef5739843 (9:04 PM): 9-10's and S-1's scenes in the running story, both ways up (running-9-10-S-1.jpg); pause, map, journal, the two medals sideways (lettered-stages-sideways.jpg). Tools: reference/art/looks/story-running.mjs, lettered-stages.mjs (they import from places.mjs's seed; vite on 5611).
 - What's New for the guardians' release: the final text went to REL-52; when it is laid in, look at its line breaks at 320 wide.
 - **On d9bbeae7ad, two in a row (9:24 PM):** the pause menu on small phones sideways `e47dc3160b9ecb2dc13dcc97205b70b348bde901` (pause-small-sideways.jpg); each guardian in his own colours in his scene `98688b666021cfb86bb9f4b1728506d24f94760d` (same-animal-seven.jpg: all seven are the same animal as in their level). Tools: looks/guardian-ends.sh (a level's last picture, played), guardian-scenes.sh.
-- Open: when joined, each guardian's map line and creature tip ("then hit back", "while he is dizzy" may stand nowhere), one small sheet of the ending's row of guardians from the running story, and every scene opened once, both ways up; the spear at Pokey's cheek (6-10) waits for Matt.
+- **On the seven-guardian join 8ea1227d21, three in a row:** tabs `8a60d1e43308496f9dab848fb1b48132b9e5779f`, own colours `e18e58eb052ef5f39f5f1f785ac3845a5eaf46f7` (the lead: yes to both), the ending's row `36eb78116f832b5388639db5e06be92b13ee8eeb` (every face free; ending-row-faces.jpg; the lead has NOT seen it, ENG-W6MUD has NOT been told).
+- **FIRST JOB TOMORROW (the lead, 12-30): the whole last look, on ENG-W6MUD's CLOSED hash. Nothing of it counts as done tonight.** The list, everything upright AND sideways:
+  1. Every scene once in the running story, all 58 (satchel, Scenes). `looks/all-scenes.mjs` walks them (env WAY=up|side, PART=from:to, LISTONLY=1; about 4 minutes for 13 scenes; it holds the ending's two thumbs), `looks/all-scenes-sheet.py` makes the sheets. Never edit the tree it runs on: the page reloads and the walk dies.
+  2. The ending's row of guardians, and its cards.
+  3. Each guardian's map line and creature tip ("then hit back" only at 6-10 and 10-10: read in the code tonight, not on the screen).
+  4. Lost card, pause menu, map card, journal with S-1 in it, the medals "Not One Scratch" and "Her Own Way".
+  5. S-1's cleared card, the cards of 1-10 and 4-10 with their new lines, the green button.
+  6. How to Play, the guardians' page; the satchel's cards.
+  7. What's New at 320 wide, when REL-52 has laid it in.
+- Waits for Matt: the spear at Pokey's cheek (6-10).
 
 ## World 9, where every picture stands (Wed 12-30, 1:44 PM)
 - **9-9:** in paint `7f55ae9cc2` (joined by ENG-W6MUD), lamps hung up `7ae7ccd737a281b36d052e799a7faa29520ab67b` on their 6138b09cbf. Page `TOY=w99p`, toy 9-87. Makers `reference/art/w9-hoard/`, in this order into one folder: things.py, room.py, his.py, wall.py, floor.py, pack.py. Code: hoardPaint.ts, layer 'wall'. My full test run was cut (I deleted its folder): 3,701 tests, three red, all explained; theirs counts.
