@@ -17,7 +17,7 @@ export const GUARD = {
   /** from round to round (s), and of that so long to go dark, and to be light again */ seam: 1.6, dims: 0.4, lights: 0.45, /** a word still up keeps the seam open, so long at the most (s) */ lingers: 4, /** and for what still goes on of the round (s) */ after: 40,
   /** the help line: after so many misses in this round, or so long without getting on (s) */ help: { misses: 3, secs: 17, /** and again, in every row and on both settings, as long as he gets nothing (the lead, 12-30): after so many more misses, or so long since. 17 s, the first too: a word of his own may be up and she waits for its end, and he has to have her before 20 s of nothing */ again: { misses: 3, secs: 17 } },
   /** on Easy the round is given him: so many misses, or so long without getting on (s). His hand on the glass or not: a child who only watches has none there, and that round went on for ever (4-10 by a cold reader, 12-30) */ gives: { misses: 6, secs: 60 }, /** no touch for so long, and nobody is playing (s) */ away: 8,
-  /** a word stays: so long, and so long for each letter (s); and so long between two */ reads: { least: 2.2, whole: 1, letter: 0.055, gap: 0.35, /** and a word of Dot's so much longer: she flies up with her card first, and finds a free place for it (in the real 5-10 "The quick one first!" stood there 0.4 s, 12-30) */ flies: 1.4 }, /** a word that could not be said for so long is not said (s) */ stale: 5,
+  /** a word stays: so long, and so long for each letter (s); and so long between two */ reads: { least: 2.2, whole: 1, letter: 0.055, gap: 0.35, /** and a word of Dot's so much longer: she flies up with her card first, and finds a free place for it (in the real 5-10 "The quick one first!" stood there 0.4 s, 12-30) */ flies: 1.4, /** and there each of hers stands so long at the least, before what he does may take it down (the lead, 12-30: a child needs 2.5) */ hers: 2.5 }, /** a word that could not be said for so long is not said (s) */ stale: 5,
   /** the card over the last picture, so long (s) */ card: 3, /** what it is worth: won, and for each heart left; without hearts as if he had them all */ worth: { won: 20000, heart: 2000, all: 5 },
 } as const;
 
@@ -251,8 +251,8 @@ export class Guardian {
     const H = this.helps, L = this.row.words.filter((w) => w.when === 'help' && (w.round ?? this.i) === this.i), w = L[H.n % L.length]; if (!w || L.some((q) => this.word?.word === q || this.waiting.some((k) => k.word === q))) return;
     this.said.delete(w.text); const n = this.waiting.length; this.speak('help', (q) => q === w); if (this.waiting.length > n) this.helps = { n: H.n + 1, t: 0, tries: this.tries };
   }
-  /** he has done it: she stops */
-  private helpDone() { this.waiting = this.waiting.filter((w) => w.word.when !== 'help'); const W = this.word; if (W?.word.when === 'help') W.left = Math.min(W.left, Math.max(0, GUARD.reads.least - W.t)); }
+  /** he has done it: she stops, as soon as what she says has been read (her flight up was not counted: on 1-10's page "Go round the log!" was gone 1.6 to 2.2 s after its last letter had come; the lead, 12-31) */
+  private helpDone() { this.waiting = this.waiting.filter((w) => w.word.when !== 'help'); const W = this.word; if (W?.word.when === 'help') W.left = Math.min(W.left, Math.max(0, (W.word.who === 'Dot' ? GUARD.reads.flies + GUARD.reads.hers : GUARD.reads.least) - W.t)); }
   /** each once, never two at a time, none that nobody can read */
   private words(dt: number, blind: boolean) {
     if (this.word) { if (blind) return; this.word.t += dt; if ((this.word.left -= dt) <= 0) { this.word = null; this.gap = GUARD.reads.gap; } return; }
