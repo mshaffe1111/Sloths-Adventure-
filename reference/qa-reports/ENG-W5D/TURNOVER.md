@@ -1,4 +1,6 @@
-# ENG-W5D: turnover, Thursday 12/31, 11:25 AM ET
+# ENG-W5D: turnover, Thursday 12/31, 1:51 PM ET
+
+**Newest: `57bf351650b7e47133235987f4dbea08f870f416`, one small commit on `dca4c34c26`.** The one calm push in 24 that did nothing is explained and cured: on a slow page the push was said and taken back with no step of the game between, and the rule asked for 40 ms instead of a step. Rig with steps 70 to 120 ms apart: 108 of 480 lost, now 0. Page slowed 6 and 12 times: 1 of 240 before, 0 of 240 after (rare there, so the rig is the proof; `vines-1231/slowpage.cjs`). 144 touch files, 2,049 tests, 0 fail; lock 103 of 103; tsc; generality. Draw check not run again: nothing that draws has changed. New in the rig: `TouchRig.slow`, a slow phone.
 
 **The let-gos now: `dca4c34c26c497355d166c941ec1e1fe675eeace`**, five commits laid on the lead's `ff10a71fee`; before that `728e152bcb` on the duck. (`f25e169d63` had a loss on 9-8 and is struck.) Of the older state: (four commits on the duck `5ffe30826b`; it replaces `0068348159` in everything below). Not in 0.10.32; first thing of the release after it (the lead, 12-31). Scripts and tables: `vines-1231/`.
 
