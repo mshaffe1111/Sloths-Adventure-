@@ -108,6 +108,9 @@ export const GUARDIAN_ENTRIES: GuardianEntry[] = GUARDIANS.map((name, i) => ({
   art: `guardian_${i + 1}`,
 }));
 
+/** Thornbark of the secret hollow (S-1): his card is there once he is free, and nothing says a word of him before (never a tease) */
+export const THORNBARK_ENTRY = { world: 7, name: 'Thornbark', art: 'thornbark', tip: 'The guardian nobody told you about.' } as const;
+
 /** the few things the journal reads from a stage record */
 interface Cleared {
   id: string;

@@ -88,6 +88,8 @@ export const PICKS: Record<string, Pick> = {
   guardian_8: { sheet: 'w8/monarch-small.webp', frames: { her: { x: 0, y: 0, w: MONARCH_SMALL.her.w, h: MONARCH_SMALL.her.h } }, pick: 'her' },
   guardian_9: { sheet: E('drake-atlas.webp'), frames: DRAKE_FRAMES, pick: 'idle' },
   guardian_10: { sheet: E('ironclaw-atlas.webp'), frames: IRONCLAW_FRAMES, pick: 'idle' },
+  // (Thornbark of S-1, free: the picture on his crest, crests.ts)
+  thornbark: { sheet: 'bosses/thornbark-free.webp', frames: { sits: { x: 0, y: 0, w: 516, h: 520 } }, pick: 'sits' },
 };
 
 const nameOf = (p: Pick): string => {
