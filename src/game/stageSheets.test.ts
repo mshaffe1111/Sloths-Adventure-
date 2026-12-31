@@ -1,3 +1,4 @@
+import { leansOnFirst } from './firstKit.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { STAGE_DRAWS, W1_ROOMS, W3_CAP_STAGES, W4_FALL_STAGES, everyStage, genFoes, stageSheets } from './stageSheets.ts';
@@ -32,10 +33,10 @@ test('4-2 gets World 4 ready: both kit sheets, the World 4 props, nothing else',
 test('every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the direct level, direct/level33.ts) its painted walking giant (giantArt.ts: its body, legs, prints, ring and wall) and its painted threads (humArt.ts) and no creature sheet: its frogs are drawn in code', () => {
   for (let m = 1; m <= 9; m++) {
     const s = stageSheets(lvl(`3-${m}`), on);
-    assert.deepEqual(s.slice(0, 3), ['kit:1', 'kit:3', 'w3-props'], `3-${m}`);
+    assert.deepEqual(s.slice(0, 2), ['kit:3', 'w3-props'], `3-${m}`);
   }
   // (ENG-W6MUD 12-25, the lead's word: 'dress:3' out of this list, for the direct levels lay no dressing and no longer load it; dressLoad.test.ts holds the rule, stricter)
-  assert.deepEqual(stageSheets(lvl('3-3'), on).slice(3), ['giant', 'hum-thread', 'water-signs', 'perch', ...everyStage(3)]);
+  assert.deepEqual(stageSheets(lvl('3-3'), on).slice(2), ['giant', 'hum-thread', 'water-signs', 'perch', ...everyStage(3)]);
 });
 
 test('every stage but Dot\'s flight gets the painted checkpoint, pickups and finds sheet, its world\'s gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)', () => {
@@ -65,7 +66,7 @@ test('a boss lair and a generated stage get only what they draw', () => {
   assert.ok(roll, 'no stage is rolled whole by the old generator any more: this part of the test holds nothing');
   const w = roll.worldIndex, foes = genFoes(w).map((f) => `foe:${f}`);
   const rest = ['dress', 'faces810', ...foes, 'bad-water', 'perch', ...everyStage(w)];
-  assert.deepEqual(stageSheets(roll, on), ['kit:1', `kit:${w}`, ...rest]);
+  assert.deepEqual(stageSheets(roll, on), [...(leansOnFirst(w) ? ['kit:1'] : []), `kit:${w}`, ...rest]);
   assert.deepEqual(stageSheets(roll, { ...on, paint: false }), rest, 'painting off: the two kits go, nothing else');
   // (and 5-6, hand-made, with no creature on it, asks for none)
   // (ENG-W6MUD 12-25, the lead's word: 'dress' and 'dress:5' out of this list, for the direct levels lay no dressing and no longer load it; dressLoad.test.ts holds the rule, stricter)
@@ -75,13 +76,13 @@ test('a boss lair and a generated stage get only what they draw', () => {
   //  first World 3 stage with a hand-built plan that no list rolls)
   const hand3 = levels.find((l) => l.worldIndex === 3 && !l.secret && HAND_STAGES[l.id] && !listedRoll(l));
   assert.ok(hand3, 'World 3 holds no hand-built stage any more: this half of the test goes with the last of them');
-  assert.deepEqual(stageSheets(hand3, { ...on, hand: false }).slice(0, 3), ['kit:1', 'kit:3', 'foe:goldsnake'], hand3.id);
+  assert.deepEqual(stageSheets(hand3, { ...on, hand: false }).slice(0, 2), ['kit:3', 'foe:goldsnake'], hand3.id);
   // (and a LISTED stage is rolled from its world's kit whatever the switch, stageSheets.ts `listed`: 3-1 asks for the same sheets with
   //  the hand-built stages off as on, World 3's props among them, and none of the old generator's creatures)
   const listed3 = levels.find((l) => l.worldIndex === 3 && !!listedRoll(l));
   assert.ok(listed3, 'World 3 holds no listed stage');
   assert.deepEqual(stageSheets(listed3, { ...on, hand: false }), stageSheets(listed3, on), `${listed3.id}: a listed stage's sheets change with the hand-built switch`);
-  assert.deepEqual(stageSheets(listed3, { ...on, hand: false }).slice(0, 3), ['kit:1', 'kit:3', 'w3-props'], listed3.id);
+  assert.deepEqual(stageSheets(listed3, { ...on, hand: false }).slice(0, 2), ['kit:3', 'w3-props'], listed3.id);
   assert.ok(!stageSheets(listed3, { ...on, hand: false }).some((k) => k.startsWith('foe:') && !(STAGE_DRAWS[listed3.id] ?? []).includes(k)), `${listed3.id}: an old-generator creature's sheet`);
 });
 
