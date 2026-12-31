@@ -35,6 +35,8 @@ const LISTS = [
   { file: 'src/game/heroBody.known.json', ids: (j) => j.known.map((k) => k.sheet) },
   // (ENG-SLOT: the live walk-under slots the day levelCheck's rule landed; walkUnderSlot.test.ts fails one that is gone, still listed)
   { file: 'src/game/walkUnderSlot.known.json', ids: (j) => j.known.map((k) => k.id) },
+  // (ENG-W5H 12-31: the jumps guardianJumps.test.ts found the day it was written, not cured yet; it fails one that is cured and still listed)
+  { file: 'src/game/guardianJumps.known.json', ids: (j) => j.known.map((k) => `${k.id}|${k.round}|${k.part}|${k.from}|${k.kind}|${k.img}`) },
   { file: 'src/game/artUse.allow.json', ids: (j) => (Array.isArray(j) ? j : Object.keys(j)).map((x) => (typeof x === 'string' ? x : x.id ?? JSON.stringify(x))) },
 ];
 
