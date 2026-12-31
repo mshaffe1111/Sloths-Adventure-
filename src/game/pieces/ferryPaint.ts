@@ -89,12 +89,18 @@ export function spray(c: G, x: number, water: number, u: number, much = 1): void
   if (u <= 0 || u >= 1) return; const up = Math.sin(Math.PI * Math.pow(u, 0.6)), wide = (120 + 90 * u) * (0.55 + 0.45 * much); drawFx(c, 'splash', x, water + 10, wide, { ay: 1, h: wide * Math.max(0.1, 0.85 * up), alpha: Math.min(1, (1 - u) * 3), cut: true });
 }
 /** the bough: the river's own long log, end to end across the picture; it goes by with the liana (`at`: a point of it, world px) */
-export function drawBough(c: G, x0: number, x1: number, y: number, at: number): boolean {
-  if (!CROCUS_ART.load()) return false; const w = CROCUS_ART.parts.bough[6] - 1; for (let i = Math.floor((x0 - at) / w); at + i * w < x1; i++) { c.save(); c.translate(at + i * w + (i % 2 ? w : 0), y); if (i % 2) c.scale(-1, 1); CROCUS_ART.put(c, 'bough', 0, 0); c.restore(); } return true;
+export function drawBough(c: G, x0: number, x1: number, y: number, at: number, /** where it begins and ends, thin there and round. It went right across the picture, there and gone in one step (the jump test, 12-31) */ from = -Infinity, to = Infinity): boolean {
+  if (!CROCUS_ART.load()) return false; const P = CROCUS_ART.parts.bough, w = P[6] - 1, T = BOUGH.thins, a = Math.max(x0, from), b = Math.min(x1, to); if (b <= a) return true; const top = y + P[5], foot = top + P[7], mid = top + 33;
+  const ends = [from + T > x0 ? [from, 1] : null, to - T < x1 ? [to, -1] : null].filter((e) => e !== null), tip = (x: number, d: number) => { c.moveTo(x + d * T, top + 13); c.bezierCurveTo(x + d * T * 0.45, top + 14, x + d * 6, top + 21, x, mid); c.bezierCurveTo(x + d * 6, top + 43, x + d * T * 0.45, foot - 1, x + d * T, foot - 1); };
+  c.save(); if (ends.length) { c.beginPath(); for (const [x, d] of ends) tip(x, d); const l = ends.some((e) => e[1] > 0) ? from + T : x0, r = ends.some((e) => e[1] < 0) ? to - T : x1; if (r > l) c.rect(l - 0.5, top - 4, r - l + 1, P[7] + 8); c.clip(); }
+  for (let i = Math.floor((a - at) / w); at + i * w < b; i++) { c.save(); c.translate(at + i * w + (i % 2 ? w : 0), y); if (i % 2) c.scale(-1, 1); CROCUS_ART.put(c, 'bough', 0, 0); c.restore(); }
+  c.restore(); if (ends.length) { c.save(); c.strokeStyle = 'rgba(74,48,40,.7)'; c.lineWidth = 1.2; c.beginPath(); for (const [x, d] of ends) tip(x, d); c.stroke(); c.restore(); } return true;
 }
-/** lily pads on the water, going by: that is how one sees that he swims */
-export function drawPads(c: G, x0: number, x1: number, level: (x: number) => number, ran: number, t: number, clear: readonly [number, number]): void {
-  if (!CROCUS_ART.load()) return; const step = 210; for (let i = Math.floor((x0 + ran) / step) - 1; i * step - ran < x1 + 60; i++) { const h = ((i * 7919) % 97 + 97) % 97, x = i * step - ran + h; if (h % 5 === 0 || (x > clear[0] && x < clear[1])) continue; const y = level(x) + 10 + (h % 3) * 9; c.save(); c.translate(x, y); c.rotate(0.05 * Math.sin(t * 1.4 + i)); c.scale(h % 2 ? 1 : -1, 1); CROCUS_ART.put(c, h % 4 ? 'pad' : 'padB', 0, 0, 0.9 + (h % 3) * 0.14); c.restore(); }
+/** its ends are so long (px); and how far it reaches from the liana: farther than any phone sees in round two, and not so far that it is in the picture before he swims, or after */
+export const BOUGH = { thins: 130, back: 640, fore: 940 } as const;
+/** lily pads on the water, going by: that is how one sees that he swims. `from`: none before this one's place in the river; `clear`: none from here on, and the last of them fades */
+export function drawPads(c: G, x0: number, x1: number, level: (x: number) => number, ran: number, t: number, clear: number, from = -Infinity): void {
+  if (!CROCUS_ART.load()) return; const step = 210; for (let i = Math.floor((x0 + ran) / step) - 1; i * step - ran < x1 + 60; i++) { const h = ((i * 7919) % 97 + 97) % 97, x = i * step - ran + h; if (h % 5 === 0 || x >= clear || x + ran < from) continue; const y = level(x) + 10 + (h % 3) * 9; c.save(); c.globalAlpha *= Math.min(1, (clear - x) / 70); c.translate(x, y); c.rotate(0.05 * Math.sin(t * 1.4 + i)); c.scale(h % 2 ? 1 : -1, 1); CROCUS_ART.put(c, h % 4 ? 'pad' : 'padB', 0, 0, 0.9 + (h % 3) * 0.14); c.restore(); }
 }
 /** a calm bright place in the evening behind his head, so that nothing grows out of his grin: one soft picture, made once */
 function shine(c: G, x: number, y: number, rx: number, ry: number, a: number): void { if (a <= 0 || typeof document === 'undefined') return; const pic = glowPic('#ffe2ae'); c.save(); c.globalAlpha = Math.min(1, a); for (const k of [1.25, 0.95, 0.65]) c.drawImage(pic, x - rx * k, y - ry * k, rx * 2 * k, ry * 2 * k); c.restore(); }
@@ -115,7 +121,7 @@ export function drawDeep(c: G, x0: number, x1: number, water: number, foot: numb
 /** a few fish under him, in no hurry; he slams down, and they are off (`fled`: how far they have swum, px; more of it when they are frightened) */
 export function drawFish(c: G, x0: number, x1: number, water: number, ran: number, fled: number, t: number): void {
   const span = 1500, H = [[90, 150], [330, 230], [560, 120], [700, 300], [930, 190], [1120, 260], [1340, 135], [1420, 340]] as const;
-  for (const [i, [hx, hy]] of H.entries()) { const dir = i % 3 === 1 ? -1 : 1, q = hx - ran * 0.8 + dir * fled * (0.8 + 0.1 * (i % 4)), x = x0 - 60 + ((((q - x0) % span) + span) % span); if (x > x1 + 40) continue; stamp(c, 'fish', (i % 3) * 2 + (Math.floor(t * 6 + i) & 1), x, water + hy + 9 * Math.sin(t * 0.9 + i * 2), 1.7, dir); }
+  for (const [i, [hx, hy]] of H.entries()) { const dir = i % 3 === 1 ? -1 : 1, q = hx - ran * 0.8 + dir * fled * (0.8 + 0.1 * (i % 4)), x = x0 - 60 + ((((q - x0) % span) + span) % span); if (x > x1 + 40) continue; /* (out of the bank's shade, and into it) */ const a = c.globalAlpha; c.globalAlpha = a * Math.min(1, (x - x0 + 60) / 50); stamp(c, 'fish', (i % 3) * 2 + (Math.floor(t * 6 + i) & 1), x, water + hy + 9 * Math.sin(t * 0.9 + i * 2), 1.7, dir); c.globalAlpha = a; }
 }
 /** the three who come along, in the order they do: standing, walking, and how each says good day */
 const CAST = [['mail', 'mailWalk', 'mail'], ['crier', 'crier', 'crierHat'], ['raft', 'raftWalk', 'raft']] as const;
