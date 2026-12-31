@@ -13,7 +13,7 @@
 
 One rule for both: `src/game/hopAhead.ts` walks on in thought as the engine does (he goes up 23 px by himself, 26 in the air; a springy cap throws him; a dip he can walk through is none) and tells the first step or gap that needs the hop. The engine is its judge in `hopAhead.test.ts` (97 to 98 of 100 places the same).
 
-**Before the first place?** At the first place she always just stands: in no layout, on neither setting, does it cost a heart or a life. In a third of the layouts it lies 500 px from the start, 1.8 s of running. On the real page, a brand-new phone, both ways up: a child who reads the first line ("Slide your thumb to run") and then runs has "jump" on the screen 0.5 s before to 0.5 s after she stands there, and 1.1 s before where the place is further off; until now 0.8 to 1.8 s after. Who runs from the first moment, under the stage's card, stands there 3 s till the coach may speak: the card is in the way, not he.
+**Before the first place?** At the first place she always just stands: in no layout, on neither setting, does it cost a heart or a life. In a third of the layouts it lies 500 px from the start, 1.8 s of running. On the real page, a brand-new phone, both ways up: a child who reads the first line ("Slide your thumb to run") and then runs has "jump" on the screen 0.5 s before to 0.5 s after she stands there, and 1.1 s before where the place is further off (four layouts tried; how the old coach did with this same child was not measured). Who runs from the first moment, under the stage's card, stands there 3 s till the coach may speak: the card is in the way, not he.
 
 `1-1-the-first-place.jpg`: the moment the words are whole. Upright 8, 5, 1, 116, and the same sideways.
 
