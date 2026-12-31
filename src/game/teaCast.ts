@@ -63,7 +63,7 @@ export class Pours implements GuardRound {
   /** the next of the three */ private j = 0; /** they have been, since his last life; and one of them is broken already */ private were = false; private cost = false; /** Dot has been heard */ private told = false;
   private get atOnce() { return this.trio.length > 0 && !this.careful && !this.were && this.caught >= this.wants - 3; }
   get holds() { return this.chair?.k === 'has'; }
-  tap() { this.touched = true; }
+  tap() { this.touched = true; return this.holds; /* (out of the chair; else nothing comes of it: GUARD.vain) */ }
   places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }) {
     const c = this.chair; if (this.lets) { this.lets = false; p.vy = -CHAIR.hop; p.grounded = false; return false; }
     if (c?.k !== 'has') return false; p.x = c.x; p.y = c.y - CHAIR.seat; p.vx = p.vy = 0; p.grounded = true; return true;
