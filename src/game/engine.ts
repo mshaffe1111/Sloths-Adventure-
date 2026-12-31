@@ -4114,9 +4114,8 @@ export class GameEngine {
           // Jump Buffering: a jump tapped just before landing leaves now, the same jump as one pressed standing here (webs, spores)
           this.groundJump();
         } else {
-          // Squash on landing: a hop settles lightly, a long drop flattens him more. Only on the step he comes down out of the air (`wasDown`):
-          // the floor is met anew every step he stands on it, and the squeeze set each time never ran out (11 % too wide, 11 % too low, always)
-          if (!wasDown && p.squashY > 0.9) {
+          // Squash on landing: a hop settles lightly, a long drop flattens him more
+          if (p.squashY > 0.9) {
             const hard = Math.max(0, Math.min(1, landV / PHYS.maxFall));
             p.squashX = 1.1 + 0.15 * hard;
             p.squashY = 0.9 - 0.17 * hard;
