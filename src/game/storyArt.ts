@@ -36,7 +36,7 @@ import { plateImage, preloadPlates, releasePlates } from './plates.ts';
 import { drawLivePlate, preloadLivePlates, releaseLivePlates } from './livePlates.ts';
 import { CEL_HD, CEL_K, CEL_SITS, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
 import { clearOfBox } from './storyFrame.ts';
-import { floorOf, PLATE_BASE, planPicture, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
+import { floorOf, PLATE_BASE, planPicture, plateBare, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
 import { GROUND_LINE, groundImage } from './storyGround.ts';
 import { isPlate, PLATES } from './plateData.ts';
 import { FONT_READ } from './fonts.ts';
@@ -710,6 +710,10 @@ function drawPlate(ctx: CanvasRenderingContext2D, key: string, w: number, h: num
   const oy = -ext * s;
   plateMap = { ox, iw, bh: bh * s };
   ctx.drawImage(im, ox, oy, iw, im.naturalHeight * s);
+  // (a tall sharp phone, 412 by 915 or 430 by 932, sees 15 to 45 px further up than the painting goes, and a dark band stood there: the painting's own top
+  //  goes on, mirrored, as far as the canvas shows. The camera and the faces stay where they are; ART-W6 12-31)
+  const bare = plateBare(ctx, oy, top);
+  if (bare > 0) { ctx.save(); ctx.transform(1, 0, 0, -1, 0, 2 * oy + 1); ctx.drawImage(im, 0, 0, im.naturalWidth, (bare + 1) / s, ox, oy, iw, bare + 1); ctx.restore(); }
   // the parts of the painting that move (livePlates.ts, test): fire, fireflies, rain, mist (painted over the scene part)
   drawLivePlate(ctx, key, ox, 0, (s * im.naturalWidth) / 1024, t);
 }
