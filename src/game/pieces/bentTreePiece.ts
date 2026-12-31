@@ -640,6 +640,11 @@ export class BentTreePiece implements StagePiece {
   }
   ends() { return this.state === 'done'; }
   /** the look back over the day is his alone: the flag's CHECKPOINT! waits till the view is back, and is dropped if he has flown on by then */
+  /** no card of hers on the leaves he aims at (upright "Slide your thumb back..." lay over a part of them: the lead, 12-31) */
+  guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
+    const r = this.at, n = r && this.state === 'on' && !r.mouth && !r.land && !r.goal ? this.rows[this.rows.indexOf(r) + 1] : undefined; if (!n) return;
+    const y = n.floor - BENT.tall - CROWN.over, w = CROWN.r; out.push({ x0: n.x - w, y0: y - w, x1: n.x + w, y1: y + w });
+  }
   hasTheWord() { return this.state === 'cough' || this.far_ > 0.02 || (!!this.at?.day && this.state === 'on' && this.gaze < GAZE.s); }
   /** the game's general words are not true here ("Fall, and you start again here": a fall costs one throw): what is said in it are its own (ownWords.ts, ENG-W6MUD; the lead, 12-30) */
   readonly ownWords = true;

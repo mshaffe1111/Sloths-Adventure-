@@ -380,6 +380,10 @@ test('WHO SITS THERE AND NEVER PULLS is helped as long as he sits: six seconds e
   assert.ok(ups.length >= 11 && ups.length <= 12, `${ups.length}`); for (let i = 1; i < ups.length; i++) { const d = ups[i].t - ups[i - 1].t; assert.ok(d >= 20 && d < 21, `${d}`); assert.notEqual(ups[i].w, ups[i - 1].w); }
   assert.deepEqual([...new Set(ups.map((q) => q.w))].sort(), ['Pull back... and let go!', SLIDE]); assert.ok(up / 30 / ups.length < 6.2, 'and between them it is quiet');
 });
+test('no card of hers goes on the leaves he aims at, as long as he sits there; in the air nothing is kept free', () => {
+  const t = toy('level'); put(t, 2); const D: Array<{ x0: number; y0: number; x1: number; y1: number }> = [], n = t.P.rows[3]; t.P.guideDangers(D); assert.equal(D.length, 1); const b = D[0], y = n.floor - BENT.tall; assert.ok(b.x0 < n.x - 50 && b.x1 > n.x + 50 && b.y0 < y - 50 && b.y1 > y, JSON.stringify(b));
+  t.pull(...back(1)); t.until(() => t.P.state !== 'on', 60, 'off'); D.length = 0; if (t.P.state === 'flies') { t.P.guideDangers(D); assert.equal(D.length, 0); }
+});
 test('who flies well and then sits on a later tree and does nothing is helped too, after twenty seconds and not before, by what THAT tree wants', () => {
   for (const [i, want] of [[2, /^(Pull back|Slide)/], [OLDEST, /Hold on tight/]] as const) {
     const t = toy('level'); put(t, i); (t.P as unknown as { made: boolean }).made = true; const ups: Array<{ t: number; w: string }> = [], from = time(t); let was: string | false = false;
