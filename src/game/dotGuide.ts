@@ -535,6 +535,8 @@ export class GuideQueue {
   /** when the last line for who has just failed started (GuideLine.failed) */
   private failedAt = -1e9;
   private failedLine: GuideLine | null = null;
+  /** the line that stepped out of a reveal's way last (stepAside) */
+  private steppedOut: string | null = null;
   /** how long he has played (TickEnv.played), else the queue's clock */
   private played(now: number): number {
     return this.lastEnv?.played ?? now;
@@ -884,7 +886,7 @@ export class GuideQueue {
   clear(match: (l: GuideLine) => boolean, now: number, at = false): void {
     this.waiting = this.waiting.filter((w) => !match(w.line));
     if (this.cur && match(this.cur.line)) {
-      if (!at && now - this.cur.startedAt < GUIDE.minShowMs) {
+      if (!at && this.cur.line.key !== this.steppedOut && now - this.cur.startedAt < GUIDE.minShowMs) {
         this.clearCur = true;
         return;
       }
@@ -893,6 +895,20 @@ export class GuideQueue {
       this.cur = null;
       this.endedAt = now;
     }
+  }
+
+  /**
+   * A reveal begins with this line up: it steps out of the way and comes back after (one he has read and left, Showing.away, does not). Has it been up its minimum time, and its moment passes now, it goes at once: it counted as a new
+   * line, stood there 1.5 s more, and the next one came 2 s late and was read for 1.3 s (a guardian's room: Dot's time is over and the reveal begins in one step; 1-10 on the real page, 12-30, ENG-W6LIGHTS)
+   */
+  stepAside(now: number): void {
+    const cur = this.cur;
+    if (!cur) return;
+    const seen = now - cur.startedAt >= GUIDE.minShowMs;
+    this.clear((q) => q.key === cur.line.key, now, true);
+    if (cur.away) return;
+    this.push(cur.line, now);
+    if (seen) this.steppedOut = cur.line.key;
   }
 
   /** (WayPlace) he has left the place this line belongs to: it goes, up or waiting. True when it had not been read whole (it may be said again) */

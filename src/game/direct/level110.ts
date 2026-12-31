@@ -7,7 +7,7 @@
  */
 import { sound } from '../audio.ts';
 import { warmDot } from '../dotSprite.ts';
-import { GUARDIANS, type GuardDoes, type GuardHim, type Guardian, type GuardianCast, type GuardianRow } from '../guardian.ts';
+import { GUARD, GUARDIANS, type GuardDoes, type GuardHim, type Guardian, type GuardianCast, type GuardianRow } from '../guardian.ts';
 import { knotFaults, type KnotRow } from '../knot.ts';
 import { drawAsk, drawBody, drawHead, drawHole, drawLoop, drawMarks, drawWood } from '../knotArt.ts';
 import { warmGrove, warmKnot } from '../knotPaint.ts';
@@ -51,7 +51,7 @@ const partOf = (g: { round: unknown }) => (g.round as { part?: string }).part;
 /** a line of hers is for these parts of the round; the help line, for the part it is said in */
 const UNTIL: Record<string, readonly string[]> = { up: ['bears'], still: ['home'] };
 /** the line of Dot's that stands now, and when it has done its work */
-/** so long it stands at the least, while the round goes on (s) */ const STANDS = 2.5;
+/** so long it stands at the least, while the round goes on (s, from when it is sent: she flies up with it first, and then a child has 2.5 to read it; it was 2.5 in all, and stood there for 1.4 to 1.9, 12-30) */ const STANDS = GUARD.reads.flies + 2.5;
 /** how far he has come to the next tree, and how long no further */ const ways = new WeakMap<object, { i: number; x: number; t: number }>(), IDLES = 4;
 const told = new WeakMap<object, { t: number; on: boolean; text: string; i: number; done: (g: Guardian) => boolean }>();
 export const KNOT_CAST: GuardianCast = {

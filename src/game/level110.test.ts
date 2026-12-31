@@ -89,3 +89,6 @@ test('his pictures lie inside their sheet, his crest is his own face, and the ol
   assert.equal(CRESTS['1'].url, VENOM_SMALL_URL); for (const f of ['venom-atlas.webp', 'venom2-atlas.webp', 'venom-body.webp']) assert.ok(!existsSync(new URL(`../assets/enemies/${f}`, import.meta.url)), f);
   const files = (JSON.parse(readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }); const his = files.levels['1-10'].flat().map((i) => files.files[i]); assert.ok(his.includes('enemies/knot.webp'), his.join()); assert.ok(!his.some((f) => /venom2?-(atlas|body)|w7/.test(f)), his.filter((f) => /venom|w7/.test(f)).join());
 });
+test('no first lesson speaks in any of his three rooms, on whatever phone: "Flick up to hop" cut off Dot\'s first line after 1.4 s where it had never been heard (guardreal.mjs fresh, 12-30; the cure is ENG-W6HERD\'s, lay.ts)', () => {
+  for (const s of ['normal', 'easy'] as const) { const st = generateStage(LVL(), s) as unknown as { lessonsWait?: Array<{ x0: number; x1: number }> }; for (const r of KNOT_GUARD.rounds) assert.ok(st.lessonsWait?.some((q) => q.x0 <= r.start - 200 && q.x1 >= r.start + 600), `${s} ${r.start} ${JSON.stringify(st.lessonsWait)}`); }
+});

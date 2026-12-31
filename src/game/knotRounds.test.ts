@@ -1,7 +1,7 @@
 /** THE KNOT, the whole of him on the engine (knotRounds.ts, direct/leashHarness.ts on guardian.ts; ENG-W6LIGHTS, 12-29): who gets home, who never may, and nobody stuck */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { guardianFaults, GUARDIANS, type GuardHim, type GuardTell } from './guardian.ts';
+import { GUARD, guardianFaults, GUARDIANS, type GuardHim, type GuardTell } from './guardian.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy } from './guardianPlay.ts';
 import { bubble } from './pieces/guardianPiece.ts';
 import { COMES, pulled, RoundHim, ThroughHim, UpHim } from './knotRounds.ts';
@@ -63,12 +63,12 @@ test('TWO: who stays upstairs is reared at for more than 0.9 s before every bite
 test('his sheet is whole: every piece lies on it (the collar fell off its foot once, 12-29)', async () => {
   const { KNOT_SHEET } = await import('./knotSheet.ts'), fs = await import('node:fs'), b = fs.readFileSync(new URL('../assets/enemies/knot.webp', import.meta.url)), at = b.indexOf('VP8X'); assert.ok(at > 0); const w = 1 + b.readUIntLE(at + 12, 3), h = 1 + b.readUIntLE(at + 15, 3); for (const [n, p] of Object.entries(KNOT_SHEET)) assert.ok(p.x + p.w <= w && p.y + p.h <= h, `${n} is off the sheet of ${w}x${h}`);
 });
-test('DOT\'S LINES never outstay their moment: each is taken down as he has done it (but stands 2.5 s) or as she says the next, so none waits behind a stale one (in the real game "He\'s a bridge!" stood when he had long been up, 12-30)', () => {
+test('DOT\'S LINES never outstay their moment: each is taken down as he has done it (but stands 2.5 s after her flight) or as she says the next, so none waits behind a stale one (in the real game "He\'s a bridge!" stood when he had long been up, 12-30)', () => {
   for (const h of [GUARD_HANDS.child, GUARD_HANDS.ordinary]) {
-    const up: string[] = [], since: Record<string, number> = {}; let sent = 0, on = false, now = 0; const parts: Record<string, string[]> = { 'He\'s a bridge! Walk up him!': ['bears'], 'Stand still. He\'ll come and look.': ['home'] };
+    const up: string[] = [], since: Record<string, number> = {}; let sent = 0, on = false, now = 0, part = ''; const parts: Record<string, string[]> = { 'He\'s a bridge! Walk up him!': ['bears'], 'Stand still. He\'ll come and look.': ['home'] };
     const r = guardianPlay(LEASH_TOY, leashLayout, 'normal', { ...h, seed: 3 }, { most: 200, watch: (sim, q) => {
-      const H = (sim.e as unknown as { pieceHost: { says?: (t: string, w: string) => void; passTip?: (t: string) => void } }).pieceHost; now = (sim.e as unknown as { gameTime: number }).gameTime; if (!on) { on = true; H.says = (t) => { up.push(t); since[t] = now; sent++; }; H.passTip = (t) => { const i = up.indexOf(t); if (i >= 0) up.splice(i, 1); }; return; }
-      assert.ok(up.length <= 1, up.join(' | ')); const want = parts[up[0]]; if (want && now - since[up[0]] > 2.6) assert.ok(want.includes((q.g.round as unknown as { part: string }).part), up[0]); if (q.g.part !== 'plays') assert.deepEqual(up, []); } });
+      const H = (sim.e as unknown as { pieceHost: { says?: (t: string, w: string) => void; passTip?: (t: string) => void } }).pieceHost; now = (sim.e as unknown as { gameTime: number }).gameTime; if (!on) { on = true; H.says = (t) => { up.push(t); since[t] = now; sent++; }; H.passTip = (t) => { const i = up.indexOf(t); if (i >= 0) { up.splice(i, 1); if (part === 'plays') assert.ok(now - since[t] > GUARD.reads.flies + 2.4, `${t}: gone after ${now - since[t]} s, in the middle of the round`); } }; return; } part = q.g.part;
+      assert.ok(up.length <= 1, up.join(' | ')); const want = parts[up[0]]; if (want && now - since[up[0]] > GUARD.reads.flies + 2.6) assert.ok(want.includes((q.g.round as unknown as { part: string }).part), up[0]); if (q.g.part !== 'plays') assert.deepEqual(up, []); } });
     assert.ok(r.won && sent >= 1, `${sent}`);
   }
 });

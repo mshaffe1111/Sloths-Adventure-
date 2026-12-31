@@ -17,7 +17,7 @@ export const GUARD = {
   /** from round to round (s), and of that so long to go dark, and to be light again */ seam: 1.6, dims: 0.4, lights: 0.45, /** a word still up keeps the seam open, so long at the most (s) */ lingers: 4, /** and for what still goes on of the round (s) */ after: 40,
   /** the help line: after so many misses in this round, or so long without getting on (s) */ help: { misses: 3, secs: 18, /** and again, for a row that asks for it (GuardianRow.helpAgain): so many more misses, or so long since, and nothing got in between; so often in a round, all told */ again: { misses: 3, secs: 20, times: 3 } },
   /** on Easy the round is given him: so many misses, or so long without getting on, his hand on the glass all the while (s) */ gives: { misses: 6, secs: 60 }, /** no touch for so long, and nobody is playing (s) */ away: 8,
-  /** a word stays: so long, and so long for each letter (s); and so long between two */ reads: { least: 2.2, whole: 1, letter: 0.055, gap: 0.35 }, /** a word that could not be said for so long is not said (s) */ stale: 5,
+  /** a word stays: so long, and so long for each letter (s); and so long between two */ reads: { least: 2.2, whole: 1, letter: 0.055, gap: 0.35, /** and a word of Dot's so much longer: she flies up with her card first, and finds a free place for it (in the real 5-10 "The quick one first!" stood there 0.4 s, 12-30) */ flies: 1.4 }, /** a word that could not be said for so long is not said (s) */ stale: 5,
   /** the card over the last picture, so long (s) */ card: 3, /** what it is worth: won, and for each heart left; without hearts as if he had them all */ worth: { won: 20000, heart: 2000, all: 5 },
 } as const;
 
@@ -207,7 +207,8 @@ export class Guardian {
       if (this.round.brief !== undefined) { this.waiting.length = Math.min(this.waiting.length, 1); this.lingers = GUARD.lingers; const n = him.swings ?? 0; if (this.t > 0.4 && this.taps !== null && n !== this.taps) this.t = this.seam; this.taps = n; } else this.taps = null;
       if (this.round.goesOn && this.busy < GUARD.after) { this.busy += dt; this.t = Math.min(this.t, this.seam - GUARD.dims - 0.001); }
       // (what he says is read to its end before it goes dark, or on: at the most so long)
-      if ((this.word || this.waiting.length) && this.t > this.seam - GUARD.dims - 0.001 && this.lingers < GUARD.lingers) { this.lingers += dt; this.t = this.seam - GUARD.dims - 0.001; }
+      /* (it waits for a word to be read, not for the while Dot took to fly up with it) */ const still = this.word && this.word.left > (this.word.word.who === 'Dot' ? GUARD.reads.flies : 0);
+      if ((still || this.waiting.length) && this.t > this.seam - GUARD.dims - 0.001 && this.lingers < GUARD.lingers) { this.lingers += dt; this.t = this.seam - GUARD.dims - 0.001; }
       if (this.t >= this.seam) this.goes(this.i + 1, this.row.rounds[this.i + 1].comes ?? 'set'); }
     else if (this.part === 'end' && this.round.scene && !this.round.scene.over) { this.t = 0; this.round.scene.step(dt, him, this.tell.cue, !this.word && !this.waiting.length); }
     else if (this.part === 'end') {
@@ -230,7 +231,7 @@ export class Guardian {
     if (this.word) { if (blind) return; this.word.t += dt; if ((this.word.left -= dt) <= 0) { this.word = null; this.gap = GUARD.reads.gap; } return; }
     this.gap = Math.max(0, this.gap - dt); for (const w of this.waiting) w.t += dt; this.waiting = this.waiting.filter((w) => w.t < GUARD.stale);
     if (blind || this.gap > 0 || !this.waiting.length) return;
-    const { word } = this.waiting.shift()!, secs = readsFor(word.text); this.word = { word, left: secs, t: 0, secs }; this.heard.add(word.text); this.out.push({ what: 'word', word });
+    const { word } = this.waiting.shift()!, secs = readsFor(word.text) + (word.who === 'Dot' ? GUARD.reads.flies : 0); this.word = { word, left: secs, t: 0, secs }; this.heard.add(word.text); this.out.push({ what: 'word', word });
   }
   /** has this been said (the tests) */
   hasSaid(text: string) { return this.heard.has(text); }
