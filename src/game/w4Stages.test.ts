@@ -1,7 +1,8 @@
 // (ENG-SLOT: the walk-under slot rule off here (`slots: false`): this test judges reachability exactly as on main. ENG-SLOT found World 4's 4-1/4-6 rolls carry walk-under slots at their 24-px shelves (a known live fault, the lead's next list); tools/engine/slotcheck.ts (layouts 1-16) is the rule's live gate)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildProtoStage, EXPERT_SECONDS, G, HAND_STAGES, stageSeconds } from './protoStage.ts';
+import { G, HAND_STAGES } from './protoStage.ts';
+import { buildProtoStage, EXPERT_SECONDS, stageSeconds } from './oldStages.ts';
 import { validateStage } from './levelCheck.ts';
 import { reachJump } from './physics.ts';
 import { ROCK, rockFits } from './rockfall.ts';

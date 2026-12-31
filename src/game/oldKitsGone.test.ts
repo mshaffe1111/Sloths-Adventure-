@@ -12,6 +12,8 @@ import { fileURLToPath } from 'node:url';
 import { RealPlay } from './realPlay.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage } from './stageGenerator.ts';
+import { HAND_STAGES, oldBuilder } from './protoStage.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
 import { stageSheets } from './stageSheets.ts';
 import { builtStageKeys, drawsPuzzleKit } from './stageManifest.ts';
 
@@ -49,12 +51,18 @@ test('the journal\'s page of the swing, opened after a level of World 7: a paint
     if (w === 7) assert.ok(files.some((u) => /kits\/w7\.webp|props-atlas/.test(u)), `World ${w}: ${files.join()}`); }
   globalThis.Image = was;
 });
-test('no game file reaches the old kits of Worlds 6 to 8 or their rolls: only gen2/oldKits.ts opens them, and only tests, tools and toys open that', () => {
+test('no game file reaches the old kits of Worlds 6 to 8 or their rolls (only gen2/oldKits.ts opens them, and only tests, tools and toys open that), nor the old builders of Worlds 1, 3 and 4 (oldStages.ts and what it is made of)', () => {
   const root = fileURLToPath(new URL('..', import.meta.url)), seen = new Set<string>(), hit: string[] = [];
   const resolve = (from: string, to: string) => { const at = path.resolve(path.dirname(from), to); return [at, `${at}.ts`, `${at}.tsx`].find((q) => fs.existsSync(q) && fs.statSync(q).isFile()); };
   const walk = (f: string) => { if (seen.has(f) || !/\.tsx?$/.test(f)) return; seen.add(f); const t = fs.readFileSync(f, 'utf8');
     for (const m of t.matchAll(/^(?:import|export)\s(?!type\b)[^;]*?from\s+'(\.[^']+)'|^import\s+'(\.[^']+)'|\bimport\(\s*'(\.[^']+)'/gm)) { const to = resolve(f, m[1] ?? m[2] ?? m[3]); if (!to) continue;
-      if (/gen2\/(oldKits|seeds)\.ts$|gen2\/worlds\/w[678][A-Za-z]*\.ts$|rolledSample\.ts$/.test(to)) hit.push(`${path.relative(root, f)} -> ${path.relative(root, to)}`); else walk(to); } };
+      if (/gen2\/(oldKits|seeds)\.ts$|gen2\/worlds\/w[678][A-Za-z]*\.ts$|rolledSample\.ts$|game\/(oldStages|w4Stage43|w4Stage49|w[34]Sections|w4Normal)\.ts$|mixer\/(w1mix|post)\.ts$/.test(to)) hit.push(`${path.relative(root, f)} -> ${path.relative(root, to)}`); else walk(to); } };
   walk(path.join(root, 'main.tsx')); assert.ok(seen.size > 400, `${seen.size} files walked`); assert.deepEqual(hit, []);
 });
 
+
+test('the game never asks for an old builder of Worlds 1, 3 and 4: every stage of their table (protoStage.ts HAND_STAGES) is laid by hand, but 1-1, which gen2 builds from its proven list', () => {
+  // (stageGenerator.ts takes a level laid by hand first and throws on an old plan with no builder open: a name in the table with no level behind it would stop the game at Play)
+  assert.deepEqual(Object.keys(HAND_STAGES).filter((id) => !DIRECT_LEVELS[id]), ['1-1']);
+  assert.equal(oldBuilder.build, null, 'nothing this file opens, the generator and every level among it, opens oldStages.ts');
+});

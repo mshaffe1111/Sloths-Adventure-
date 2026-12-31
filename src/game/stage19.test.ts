@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildProtoStage, EXPERT_SECONDS, G, GUARD_GOAL_19 } from './protoStage.ts';
+import { G } from './protoStage.ts';
+import { buildProtoStage, EXPERT_SECONDS, GUARD_GOAL_19 } from './oldStages.ts';
 import { badPickups } from './flowerReach.ts';
 import type { LevelConfig } from './types.ts';
 

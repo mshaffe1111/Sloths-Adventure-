@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildProtoStage, EXPERT_SECONDS, G, GRANDMA_GOAL_36, GRANDMA_GOAL_37, PROWLER_GOAL_33, PROWLER_GOAL_39 } from './protoStage.ts';
+import { G } from './protoStage.ts';
+import { buildProtoStage, EXPERT_SECONDS, GRANDMA_GOAL_36, GRANDMA_GOAL_37, PROWLER_GOAL_33, PROWLER_GOAL_39 } from './oldStages.ts';
 import { catchWindow } from './protoCheck.ts';
 import { airStep, swingGrab, swingStep, timedLaunch, inSweetSpot, setTimedSwing } from './physics.ts';
 import { inReach, vinePhase, vineSees, type ThornVine } from './thornVine.ts';

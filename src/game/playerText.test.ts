@@ -187,10 +187,10 @@ test("the dark zone's words: darkStill is the keeper's 3.dark.fallback word for 
 // origin/t-story 71d7c56b, :35 and :65: "listen" is false, the wake is seen, a muted phone must work; 3-1's lesson is 3-1.teach.still, 3-2's
 // is taught in 3-1). Every layout of 3-2, both settings: no stage hint says "listen" about the dark; it keeps its other hints. (The
 // hand-built 3-1 is gone with its plan, KIT-W3a-al by the lead's ruling 12-02: new replaces old; the listed 3-1's one line about the dark is
-// 3-1.teach.still, w3Teach31.test; the protoStage.ts read below still holds the whole file to no "listen" hint)
+// 3-1.teach.still, w3Teach31.test; the read of protoStage.ts and oldStages.ts below still holds both whole files to no "listen" hint)
 test('the retired "listen" hints: the hand-built 3-2 says no "Stand still and listen" line, and keeps its other hints', async () => {
   const { generateAllLevels } = await import('./worldsData.ts');
-  const { buildProtoStage } = await import('./protoStage.ts');
+  const { buildProtoStage } = await import('./oldStages.ts');
   for (const id of ['3-2'] as const) for (const seed of [1, 2, 3]) for (const d of ['normal', 'easy'] as const) {
     // (the hand-built plan itself, whatever stage table a test before this one readied)
     const hints = buildProtoStage({ ...generateAllLevels().find((c) => c.id === id && !c.secret)!, unlocked: true }, seed, id, d === 'easy').proto.hints;
@@ -198,8 +198,7 @@ test('the retired "listen" hints: the hand-built 3-2 says no "Stand still and li
     for (const h of hints) for (const t of [h.text, h.pad, h.keys]) assert.ok(!/listen/i.test(t), `${id} seed ${seed} ${d}: a retired "listen" hint: ${t}`);
   }
   const { readFileSync } = await import('node:fs');
-  const proto = readFileSync(new URL('./protoStage.ts', import.meta.url), 'utf8');
-  assert.ok(!proto.includes('Stand still and listen'), 'no "listen" hint left in protoStage.ts');
+  for (const f of ['protoStage.ts', 'oldStages.ts']) assert.ok(!readFileSync(new URL(`./${f}`, import.meta.url), 'utf8').includes('Stand still and listen'), `no "listen" hint left in ${f}`);
 });
 
 test('player text: every known entry names a real check (a renamed list must not hide one)', () => {

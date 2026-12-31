@@ -7,7 +7,8 @@ import './direct/registry.ts'; // (the levels laid by hand: without it the old b
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';
-import { HAND_STAGES, buildProtoStage } from './protoStage.ts';
+import { HAND_STAGES } from './protoStage.ts';
+import { buildProtoStage } from './oldStages.ts';
 import { W2_STAGES, buildW2Stage } from './w2Stages.ts';
 import { FLAG_SPAN_MAX, capFlagSpans, easyStage } from './easyMode.ts';
 import { withGoals } from './goals.ts';

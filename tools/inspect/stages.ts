@@ -11,7 +11,8 @@
  * by its deleted hand-built builder; the old generator's stages were built without the layout number, so --seed did not move them.)
  */
 import { generateAllLevels } from '../../src/game/worldsData.ts';
-import { buildProtoStage, HAND_STAGES, type ProtoExtras } from '../../src/game/protoStage.ts';
+import { HAND_STAGES, type ProtoExtras } from '../../src/game/protoStage.ts';
+import { buildProtoStage } from '../../src/game/oldStages.ts';
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
 import { buildW2Stage, W2_STAGES } from '../../src/game/w2Stages.ts';
 import { specFor } from '../../src/game/mixer/stages.ts';
