@@ -43,5 +43,5 @@ function card(id: string): string {
 test('the card itself: a level without a clock (stagePlan.ts untimed) names no best time, 8-7 among them; one with a clock does; each says its own word', () => {
   const quiet = levels.filter((l) => l.untimed); assert.ok(quiet.some((l) => l.id === '8-7') && quiet.every((l) => l.timeLimit === 0));
   for (const l of quiet) { const c = card(l.id); assert.ok(!/Best/.test(c) && /100 pts/.test(c), `${l.id}: ${c}`); assert.ok(c.includes(l.map!.word), `${l.id}: ${c}`); }
-  for (const id of ['7-1', '7-8', '4-10']) assert.match(card(id), /Best 1:20/, id); // (1-10 stood here: "All guardians alike: 1-10 loses clock and best time on the map as 2-10, 3-10 and 8-10 do; a best time already saved stays in the save, untouched, only not shown", the lead, 12-30)
+  for (const id of ['7-1', '7-8', '6-10']) assert.match(card(id), /Best 1:20/, id); // (1-10 stood here, and 4-10 till it was a guardian without a clock too: "All guardians alike: 1-10 loses clock and best time on the map as 2-10, 3-10 and 8-10 do; a best time already saved stays in the save, untouched, only not shown", the lead, 12-30)
 });
