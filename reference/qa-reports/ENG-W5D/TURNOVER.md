@@ -1,4 +1,4 @@
-# ENG-W5D: turnover, Wednesday 12/30, 9:55 PM ET
+# ENG-W5D: turnover, Wednesday 12/30, 9:48 PM ET
 
 Branch `t-eng-w5d`. 9-8 is finished and in 0.10.31. What is open is the quicker touch for the whole game. Take the hashes below, not the branch's tip: the tip also holds older touch work and carrier merges.
 
@@ -29,9 +29,9 @@ Branch `t-eng-w5d`. 9-8 is finished and in 0.10.31. What is open is the quicker 
 - A quicker turn: saved real thumbs nothing (middle 0 ms), 7 wrong turns.
 
 ## Left to do
-1. The let-gos, on the lead's word: into the join, then the three nearest touch files and the whole list there.
-2. Not looked into: on 1-4's page a quick full push at the edge, with no vine that way, leaves him on his vine (12 of 12, duck build and let-gos build alike), while the lead's rule and climbPush.test.ts say it lets go.
-3. The full table: 3 levels a world, both ways up. Vines on the page only on 1-4 so far. READ-2 has the hash for the AFTER half still to come.
+1. The let-gos are the first commit on the joined hash on Thursday morning, after the lead's own thumb on 1-4: then the three nearest touch files and the whole list there.
+2. FIRST THING THURSDAY (the lead): on 1-4's page a quick full push at the edge, with no vine that way, leaves him on his vine (12 of 12, duck build and let-gos build alike), while the lead's rule and climbPush.test.ts say it lets go.
+3. ALSO THURSDAY, the full table: 3 levels a world, both ways up. Vines on the page only on 1-4 so far. READ-2 has the hash for the AFTER half still to come.
 4. The whole test list has not run on either hash. ENG-W5H's half (661 files, 0 red) was on f562f311cf, the duck's first commit.
 5. After the release: 9-8 "My stair" upright (late thumb 52 s, slow hand 99 s, 6 catches), child 5 upright 9 catches.
 
