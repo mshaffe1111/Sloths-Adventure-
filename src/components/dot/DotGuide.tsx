@@ -1839,7 +1839,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           const fell = run.alive.y > v.levelH - 140 || (run.alive.falling && !run.alive.foe);
           const pond = v.lostTo === 'water' ? breathFellAt(v.platforms, run.alive.x) ?? undefined : undefined;
           const own = run.alive.held === 'rope' ? ropeLine(v) : undefined;
-          const h = run.struggle.death(run.alive.x, run.alive.y, deathCause(v, run.alive, fell), run.help === 'teach', pond, own && engineGuideLine(own.text, run.stageId, { dot: true, teach: own.teach })?.text);
+          const h = v.met ? null : run.struggle.death(run.alive.x, run.alive.y, deathCause(v, run.alive, fell), run.help === 'teach', pond, own && engineGuideLine(own.text, run.stageId, { dot: true, teach: own.teach })?.text);
           // (two deaths at a puzzle are its two failed tries: the puzzle's own next step, not the death help)
           const atPuzzle = !!run.puzzle && Math.abs(run.alive.x - run.puzzle.x) < PUZZLE_NEAR;
           if (h && !(atPuzzle && run.puzzleHelp())) run.sayHelp(h, h.cause === 'fall' || h.cause === 'gapWide' ? 'gap' : h.cause === 'foe' ? 'foe' : h.cause === 'pushLog' || h.cause === 'water' ? 'log' : h.cause === 'crumble' ? 'crumble' : undefined, run.alive.x);
@@ -1847,7 +1847,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         }
         const k = run.moves.kicked;
         if (k) {
-          const h = run.struggle.kick(k.near);
+          const h = v.met ? null : run.struggle.kick(k.near);
           if (h) run.sayHelp(h, 'controls');
         }
         const jr = run.moves.count('jump') + run.moves.count('run') + run.moves.count('grab');
@@ -1860,7 +1860,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         // (not in 1-1 while its help ladder is on: the ladder is the one place that decides help there, helpLadder.ts; "This way,
         // Pokey!" came 2.5 s after the steps grew, before her step line, the Critic's delta 2)
         // (nor where the stage's lost watch helps, lostWatch.ts: on a loop going back is the way, and Dot names the places there)
-        const s = v.kit.length || helpLadderOn() || v.lostWatch ? null : run.struggle.step(dt, v.px, v.py, v.flags, v.swinging);
+        const s = v.kit.length || helpLadderOn() || v.lostWatch || v.met ? null : run.struggle.step(dt, v.px, v.py, v.flags, v.swinging);
         if (s && !run.puzzleHelp()) {
           // (she flies to the way on: the next trunk, vine or ledge ahead; with none in view she says nothing, no promise of an arrow)
           const tp: TopicId | undefined = findTarget('trunk', v) ? 'trunk' : findTarget('vine', v) ? 'vine' : findTarget('ledge', v) ? 'ledge' : undefined;

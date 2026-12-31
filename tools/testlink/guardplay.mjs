@@ -1,6 +1,7 @@
 /**
  * ANY GUARDIAN'S TOY, PLAYED WHOLE BY TOUCH ON THE BUILT PAGE (ENG-W6HERD, for all six bosses):
  *   node tools/testlink/guardplay.mjs <toy> <out dir> [who=quick,ordinary,child,impatient,sloppy,blind] [ways=upright,sideways] [easy] [place=0] [round=1] [stills=<seconds>] [secs=330] [size=390x844] [sizes: how big he is in each part of it]
+ *   real=<the game's own built folder>: <toy> is then the level's number (5-10), and he comes to it from the title (realgame.mjs); place and round are not asked. What Dot said on the screen is told at the end.
  * First: python3 tools/testlink/build.py --toy <toy>. The page must be a GuardianPage (src/toy/GuardianPage.tsx). What is right to do comes from the guardian's own cast (GuardianCast.knows); this makes one person's
  * fingers of it, late as he is, and sends real touches through the browser. Nothing in the game is set, but the setting, the place and the round one asks for.
  *   quick 0.12 s late; ordinary 0.3; child 0.5, now and then wrong, flicks twice; impatient: ordinary, and taps when for a second nothing in his hands has changed; sloppy: ordinary, his taps last 0.2 to 0.35 s and slip up to
@@ -14,15 +15,16 @@ import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { openLevel, serveGame } from './realgame.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const [toy, out] = process.argv.slice(2), arg = (k, d) => process.argv.find((q) => q.startsWith(`${k}=`))?.slice(k.length + 1) ?? d, easy = process.argv.includes('easy');
+const [toy, out] = process.argv.slice(2), arg = (k, d) => process.argv.find((q) => q.startsWith(`${k}=`))?.slice(k.length + 1) ?? d, easy = process.argv.includes('easy'), real = arg('real', '');
 const PEOPLE = { quick: { late: 0.12 }, ordinary: { late: 0.3, wobble: 0.08 }, child: { late: 0.5, wobble: 0.15, wrong: 0.25, twice: 0.22 }, impatient: { late: 0.3, wobble: 0.08, bored: 1 }, sloppy: { late: 0.3, wobble: 0.08, slips: 40 }, blind: { blind: true } };
-const who = arg('who', 'quick,ordinary,child').split(','), bad = who.filter((w) => !PEOPLE[w]), dist = toy && path.join(path.dirname(fileURLToPath(import.meta.url)), `dist-toy-${toy}`);
+const who = arg('who', 'quick,ordinary,child').split(','), bad = who.filter((w) => !PEOPLE[w]), dist = toy && real ? path.resolve(real) : path.join(path.dirname(fileURLToPath(import.meta.url)), `dist-toy-${toy}`);
 if (!toy || !out || bad.length || !fs.existsSync(path.join(dist, 'index.html'))) { console.error(bad.length ? `nobody is called ${bad.join(', ')}: ${Object.keys(PEOPLE).join(', ')}` : !toy || !out ? 'guardplay.mjs <toy> <out dir> [who=] [ways=] [easy] [place=] [round=] [stills=] [secs=] [size=]' : `${dist} is not built: python3 tools/testlink/build.py --toy ${toy}`); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml' };
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
-await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+await new Promise((r) => srv.listen(0, '127.0.0.1', r)); const game = real ? await serveGame(real) : null;
 const browser = await chromium.launch(), every = Number(arg('stills', '0')), most = Number(arg('secs', '330')), [short, long] = arg('size', '390x844').split('x').map(Number), wait = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
 let failed = 0; const mid = (v) => [...v].sort((a, b) => a - b)[v.length >> 1];
 /** what is so on the page now, and what one who knows it would do */
@@ -36,8 +38,8 @@ const look = () => {
 const play = async (name, way) => {
   const [width, height] = way === 'upright' ? [short, long] : [long, short], ctx = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true, deviceScaleFactor: process.argv.includes('sharp') ? 2 : 1 }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), errors = [], P = PEOPLE[name];
   page.on('pageerror', (q) => errors.push(q.message.slice(0, 200)));
-  await page.goto(`http://127.0.0.1:${srv.address().port}/`); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
-  await page.evaluate(([s, w, r]) => window.__toy.start({ s, w, r }), [easy ? 'easy' : 'normal', Number(arg('place', '0')), Number(arg('round', '1')) - 1]); await page.waitForFunction(() => window.__toy.engine().player.grounded);
+  if (real) await openLevel(page, game.url, toy, easy ? 'easy' : 'normal'); else await page.goto(`http://127.0.0.1:${srv.address().port}/`); await page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 60000 });
+  if (!real) await page.evaluate(([s, w, r]) => window.__toy.start({ s, w, r }), [easy ? 'easy' : 'normal', Number(arg('place', '0')), Number(arg('round', '1')) - 1]); await page.waitForFunction(() => window.__toy.engine().player.grounded);
   let seed = 7919 * (name.length + width); const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; rnd();
   const send = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(x), y: Math.round(y) }] });
   const L = { x: width * 0.28, y: height * 0.78 }, A = { x: width * 0.7, y: height * 0.72 }; let down = 0;
@@ -49,6 +51,7 @@ const play = async (name, way) => {
   const leaf = async (d) => { if (held === d) return; if (held === null) { await steer(0); await wait(20); await send('touchStart', A.x - 90, A.y); if (P.slips) { const a = rnd() * 2 * Math.PI, far = P.slips * rnd(); await send('touchMove', A.x - 90 + Math.cos(a) * far, A.y + Math.sin(a) * far); await wait(15); } } for (const u of [0.25, 0.5, 0.75, 1]) await send('touchMove', A.x - 90 + d * 72 * u, A.y - 80 * u); held = d; };
   const t0 = Date.now(); let now = { goes: 0 }, due = [], was = '', acted = -9, blindAt = 1.5, k = 0, q = null, home = false;
   while (Date.now() - t0 < most * 1000) {
+    if (real && !(await page.evaluate(() => !!window.__toy.engine()))) { /* (the real game takes the level away when his lives are gone) */ if (q) q.part = 'his lives are gone'; break; }
     q = await page.evaluate(look); if (q.part === 'over') { home = true; break; }
     if (P.blind) { await steer(1); if (q.run > blindAt) { blindAt = q.run + 1.5 + 2.5 * rnd(); await (rnd() < 0.7 ? tap() : flick()); } }
     else {
@@ -71,7 +74,8 @@ const play = async (name, way) => {
   await lets(); await steer(0); await wait(400); await page.screenshot({ path: path.join(out, `${name}-${way}${easy ? '-easy' : ''}-end.jpg`), type: 'jpeg', quality: 85 });
   const ok = (P.blind && !easy ? !home : home || (P.blind && easy)) && !errors.length; if (!ok) failed++;
   console.log(`${ok ? 'ok ' : 'BAD'} ${name} ${way}${easy ? ' easy' : ''}: ${home ? `home in ${q.run.toFixed(0)} s` : `not home after ${q.run.toFixed(0)} s (round ${q.i + 1}, ${q.part})`}, hearts ${q.hp}, misses ${q.misses}, given ${q.given}, nothing moved for ${q.dull.toFixed(1)} s at the most, Pokey ${(79 * q.least).toFixed(0)} px at the least, ${mid(Object.values(q.sizes).flat())} in the middle${process.argv.includes('sizes') ? ` (${Object.entries(q.sizes).map(([m, v]) => `${m} ${Math.min(...v)}-${mid(v)}`).join(', ')})` : ''}${errors.length ? `; ERRORS ${errors.join(' | ')}` : ''}`);
+  if (real) for (const s of await page.evaluate(() => window.__said)) console.log(`       ${name} ${way}, Dot ${(s.ms / 1000).toFixed(1)} s: ${s.q}`);
   await ctx.close();
 };
 await Promise.all(who.flatMap((w) => arg('ways', 'upright,sideways').split(',').map((v) => play(w, v))));
-await browser.close(); srv.close(); process.exit(failed ? 1 : 0);
+await browser.close(); srv.close(); game?.srv.close(); process.exit(failed ? 1 : 0);

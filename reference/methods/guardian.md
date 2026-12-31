@@ -38,8 +38,26 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 | `drifts`; `won` and the card in the game (`GuardCard.tsx`, `GUARD.card`) | cast, row | DIRECT-64 | the country goes by; his own line over the last picture |
 | `FocusBox.holds` | `look` | DIRECT-64 | with still 'both': no flight moves the view |
 | `mouth().mid` | cast | ENG-W6LIGHTS | the bubble beside its tail |
+| `wants(g)` | cast | ENG-W6BASKET | what Dot's card must leave to be seen: one place that stands still (his face and what the round is played on). A box that moves makes the card run |
+| `dotOut()` | round | ENG-W6BASKET | the round draws Dot itself: no second one beside him |
+| round row `opens`; word `after` | row | ENG-W6BASKET | a round that takes longer to begin, the first time; a word only for who gave the round that cue before |
+| row `mercies: 'hers'` | row | ENG-W6BASKET | the cast alone decides which miss costs a heart, and shows it (5-10: a cup that breaks costs one; one that costs nothing is caught by her leg). The frame adds no safe time of its own |
+| `mouth().off` | cast | ENG-W6BASKET | sideways the bubble goes to the other side of the head from here (away from where she pours); unset: away from Pokey |
+| `GUARD.reads.flies` | frame, for all | ENG-W6BASKET | a word of Dot's stands 1.4 s longer: she flies up with her card first. No turn waits for it |
 | hands: `pull`, `ducks`, `holds` | `GuardDoes`, guardianPlay, guardplay.mjs | ENG-W6BASKET, ENG-W5F, ENG-W5G | |
 
 **His line is said once** (DIRECT-64, the lead 12-29): a row with `won` has it on the card; storyBosses.ts then says `won: ''`, and the talk after it has his name alone. `guardianFaults` says so where it is forgotten.
 
+**WHAT DOT AND POKEY SAY IS READ OFF THE REAL SCREEN** (W8-PITCH-2, S-1, 12-30; three faults the toy page cannot show). (1) A thought cut short by a turn or a lost life is taken off the page too (`GuardianPiece.passes`); it used to come out in the next help's place. (2) A word with `when: 'help'` goes to the page as help, so the second and third asking are seen (`says(text, who, true)`); they were dropped as said before. Nobody has to do anything for (1) and (2). (3) Dot is away through World 7: there the real game says no line of hers, so a guardian's help there has `who: 'Pokey'`.
+
 **THE COLLAR STAYS ON** (the lead, 12-30): a guardian who is freed keeps his collar. It never falls, cracks or opens: World 10 shows how all of them do, and that must stay the first time. Where a cast paints its glow: it goes out as he is freed, and comes back faintly in the last picture.
+
+## What only the real level showed in 5-10 (ENG-W89, 12-30; the toy's page was green in all of it)
+Play the real level by touch before you send a hash: `RECORD=1 BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir <folder>`, then `node tools/testlink/guardplay.mjs 5-10 <pictures> real=<folder> who=child,sloppy,blind stills=1.5` (realgame.mjs: from the title, by Play). It prints every word of Dot's that stood on the screen and how long: under 1.5 s nobody has read it.
+- Dot's card lay over the guardian's face: `wants`. One of her words stood 0.4 s: `flies`. A Dot in the picture and the game's own beside him: `dotOut`.
+- The lights at the top ran under the lives (thirteen of them: pageWindows.css fits them now). The line at the end lay across the lives: `mouth()` in part 'over' says where his head is, nothing higher.
+- A face with gradients made anew each frame: `DRAWCHECK_SCENARIOS=<id> node tools/perf/drawcheck.mjs` (one minute) said 8, two are allowed; gradCache.ts keeps them.
+- A heart that breaks one time and not the next looks like chance. Say the rule in one line a child can guess, and let the picture show it each time.
+- A thing that is lit must be true over its whole width: he stood on the lit lace and the cup fell beside him. Test every place on it, not the middle.
+- Hearts are counted, not felt: 200 plays a hand without a screen, each also 0.2 s and 0.3 s later than he is. Then by touch, on a quiet machine: with the test suite running beside it the same hand lost 15 cups instead of 5.
+- His face on the story card has a place of its own in storyFaces.ts GUARDIAN_HEAD: measure it on the new picture, or a scene crops him.
