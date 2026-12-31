@@ -1,4 +1,23 @@
-# Where "Flick up to hop up or over." is said and he could simply walk on
+# "Jump" is said where the way on needs it (ENG-W6HERD, Thu 12-31; for the release after 0.10.32)
+
+**Corrected at 10:13 AM:** the first count (below, kept) took "Flick up to hop up or over." for what every new child hears in 1-1. It is not. On a new phone the COACH speaks there, "Flick up and forward to jump."; the other line is for who comes without him (a save from before).
+
+## What was wrong, and what is so now (all 161 layouts of 1-1, by the engine: thumb right, no hop)
+
+| | before | now |
+|---|---|---|
+| the coach says "jump" at a place she simply walks up or over, Normal | 5 of 161 (52, 64, 110, 116, 154) | 0 |
+| the same, Easy | 6 of 161 (and 118) | 0 |
+| the other line, said where one can walk on, by the child and middle hands | 3 to 9 in 40 to 60 plays | 0 or 1 in 161 |
+| all levels (one layout each): the line between low rocks, ground below | 148 and 144 places | none known; 564 of 4,942 gaps and steps a running thumb clears by itself (a slit over water, a raft, World 5's low furniture): the hop is right advice there |
+
+One rule for both: `src/game/hopAhead.ts` walks on in thought as the engine does (he goes up 23 px by himself, 26 in the air; a springy cap throws him; a dip he can walk through is none) and tells the first step or gap that needs the hop. The engine is its judge in `hopAhead.test.ts` (97 to 98 of 100 places the same).
+
+**Before the first place?** At the first place she always just stands: in no layout, on neither setting, does it cost a heart or a life. In a third of the layouts it lies 500 px from the start, 1.8 s of running. On the real page, a brand-new phone, both ways up: a child who reads the first line ("Slide your thumb to run") and then runs has "jump" on the screen 0.5 s before to 0.5 s after she stands there, and 1.1 s before where the place is further off; until now 0.8 to 1.8 s after. Who runs from the first moment, under the stage's card, stands there 3 s till the coach may speak: the card is in the way, not he.
+
+`1-1-the-first-place.jpg`: the moment the words are whole. Upright 8, 5, 1, 116, and the same sideways.
+
+# The first count: where "Flick up to hop up or over." is said and he could simply walk on
 
 ENG-W6HERD, Thu 12-31, on ad3754b181 with 90e75b332a. A list; nothing was changed.
 
