@@ -21,11 +21,19 @@ function throat(k: HTMLCanvasElement) {
 }
 /** and the same where his body was cut from his neck: from his last spike over the shoulder, and down his chest to the leg */
 function chest(k: HTMLCanvasElement) {
-  const c = k.getContext('2d'); if (!c) return; c.strokeStyle = INK; c.lineWidth = 4.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(561, 57); c.quadraticCurveTo(572, 76, 568, 96); c.moveTo(552, 148); c.bezierCurveTo(551, 168, 554, 190, 572, 204); c.stroke();
+  const c = k.getContext('2d'); if (!c) return; c.strokeStyle = INK; c.lineWidth = 4.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(561, 57); c.quadraticCurveTo(572, 76, 568, 96); c.moveTo(552, 148); c.bezierCurveTo(551, 168, 554, 190, 572, 204); c.stroke(); /* (and a scrap of line that hung on under it) */ c.save(); c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.moveTo(577, 202); c.lineTo(606, 216); c.lineTo(606, 232); c.lineTo(577, 213); c.closePath(); c.fill(); c.restore();
+}
+/** and where he sits up (`body`): the neck runs down into his shoulder and his chest in one line, and the first spike behind it, cut through at the top, is whole again */
+function shoulder(k: HTMLCanvasElement) {
+  const c = k.getContext('2d'); if (!c) return; c.save(); c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.moveTo(440, 0); c.lineTo(330, 0); c.lineTo(330, 38); c.lineTo(346, 48); c.lineTo(384, 37); c.lineTo(404, 33); c.lineTo(440, 30); c.closePath(); c.fill(); c.restore(); c.strokeStyle = INK; c.lineCap = c.lineJoin = 'round';
+  c.fillStyle = '#d5d0bd'; c.lineWidth = 3.4; c.beginPath(); c.moveTo(386, 35); c.bezierCurveTo(372, 21, 348, 24, 328, 41); c.bezierCurveTo(339, 42, 345, 48, 345, 58); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = '#4c594f'; c.lineWidth = 4; c.beginPath(); c.moveTo(421, 15); c.bezierCurveTo(414, 24, 401, 29, 382, 35); c.lineTo(400, 34); c.lineTo(440, 31); c.lineTo(440, 15); c.closePath(); c.fill(); c.beginPath(); c.moveTo(421, 15); c.bezierCurveTo(414, 24, 401, 29, 382, 35); c.lineTo(345, 57); c.stroke();
+  // (and before: his throat into his chest)
+  c.save(); c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.moveTo(486, 0); c.lineTo(486, 14); c.bezierCurveTo(490, 34, 528, 34, 536, 74); c.lineTo(570, 74); c.lineTo(570, 0); c.closePath(); c.fill(); c.restore(); c.beginPath(); c.moveTo(486, 14); c.bezierCurveTo(490, 34, 528, 34, 536, 74); c.stroke();
 }
 export function loadDrake(): boolean {
   if (im || typeof Image === 'undefined') return there; const img = (im = new Image());
-  trackAtlas(img, DRAKE_SHEET, () => { if (img.naturalWidth < 100) return; for (const n of Object.keys(AT) as Part[]) { const p = AT[n], c = document.createElement('canvas'); c.width = p.w; c.height = p.h; c.getContext('2d')?.drawImage(img, p.x, p.y, p.w, p.h, 0, 0, p.w, p.h); if (n === 'neck') throat(c); else if (n === 'low') chest(c); cuts.set(n, c); } there = true; }, () => { im = null; }, () => { im = null; there = false; cuts.clear(); });
+  trackAtlas(img, DRAKE_SHEET, () => { if (img.naturalWidth < 100) return; for (const n of Object.keys(AT) as Part[]) { const p = AT[n], c = document.createElement('canvas'); c.width = p.w; c.height = p.h; c.getContext('2d')?.drawImage(img, p.x, p.y, p.w, p.h, 0, 0, p.w, p.h); if (n === 'neck') throat(c); else if (n === 'low') chest(c); else if (n === 'body') shoulder(c); cuts.set(n, c); } there = true; }, () => { im = null; }, () => { im = null; there = false; cuts.clear(); });
   return there;
 }
 /** HIS ROOM (tools/art/magmadrake/room.py): what World 9 had painted already, Pokey's pot and the cup */
