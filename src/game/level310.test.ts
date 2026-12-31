@@ -87,3 +87,6 @@ test('his pictures lie inside their sheet, his crest is his own face, and the ol
   assert.ok(existsSync(fileURLToPath(CAT_SMALL_URL))); for (const k of ['sits', 'horn', 'after', 'face'] as const) assert.ok(M[k].x + M[k].w <= M.w && M[k].y + M[k].h <= M.h, k); for (const k of ['sits', 'horn', 'after'] as const) assert.ok(M[k].h - M[k].footY <= 8, k);
   assert.equal(CRESTS['3'].url, CAT_SMALL_URL); for (const f of ['prowler-anim.webp', 'prowler-atlas.webp']) assert.ok(!existsSync(new URL(`../assets/enemies/${f}`, import.meta.url)), f);
 });
+test('no first lesson speaks in his hall, on whatever phone: every word there is his or Dot\'s own ("He\'s a cat. Throw it!" was cut off after 1.2 s by the lesson of the hop, 12-30)', () => {
+  for (const s of ['normal', 'easy'] as const) { const st = generateStage(LVL(), s) as unknown as { lessonsWait?: Array<{ x0: number; x1: number }> }, R = CAT_ROW.hall; assert.ok(st.lessonsWait?.some((q) => q.x0 <= R.x0 && q.x1 >= R.x1), s); }
+});

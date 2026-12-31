@@ -62,6 +62,8 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 6. `tools/perf/recordfiles.mjs <dist> --only <id>`; `level<id>.test.ts` after `level310.test.ts`.
 7. Walk it from the title to the stage card, both ways up, and look at every picture.
 
+**No first lesson speaks in a guardian's room** (lay.ts `lessonsWait`, by itself for every beat with a guardian): "Flick up to hop" cut off Dot's first line on a phone that had never had it. Read your lines on a fresh save.
+
 ## Is each of Dot's lines SEEN? (the lead, 12-30)
 A toy page shows a guardian's words by itself; the real page shows Dot's in her own card, and there a line can be said and never seen. So, in the real level:
 - Every word is a word of the row (`words`), called by name with `tell.cue(name)`. `host.says` out of a guardian's own files is wiped in the next step; a test in `guardianHooks.test.ts` is red for it.
