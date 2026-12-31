@@ -15,7 +15,7 @@ test('backdrops: every world alternates three or four painted sets, its early li
     '3-1': null, '3-2': 'w3crystal', '3-4': 'w3sinkhole', '3-9': 'w3cavern',
     '4-1': 'w4terraces', '4-2': 'w4storm', '4-4': null, '4-9': 'w4mist',
     '5-1': 'w5', '5-4': 'w5dusk2',
-    '6-1': 'w6noon', '6-2': 'w6white', '6-3': 'w6honey', '6-4': 'w6copper', '6-5': 'w6plum', '6-6': 'w6night', '6-7': 'w6predawn', '6-8': 'w6gold', '6-9': 'w6roof', '6-10': null,
+    '6-1': 'w6noon', '6-2': 'w6white', '6-3': 'w6honey', '6-4': 'w6copper', '6-5': 'w6plum', '6-6': 'w6night', '6-7': 'w6predawn', '6-8': 'w6gold', '6-9': 'w6roof', '6-10': 'w6roof',
     '7-1': 'w7dawn', '7-2': 'w7court', '7-3': 'w7long', '7-4': 'w7rain', '7-5': 'w7noon', '7-6': 'w7dust', '7-7': 'w7dusk', '7-9': 'w7blue', '7-10': null,
     // (and by their toys' numbers the same sky, while they are played there)
     '7-51': 'w7dawn', '7-52': 'w7court', '7-53': 'w7long', '7-54': 'w7rain', '7-55': 'w7noon', '7-56': 'w7dust', '7-57': 'w7dusk', '7-59': 'w7blue', '7-76': null,

@@ -517,7 +517,7 @@ export const BOSS_TIPS: Record<number, string> = {
   3: 'He guards the dark. He cannot leave a light alone.',
   4: 'The Sky Sovereign looks down on everybody. Step out of her shadow, ride the wind she leaves up on your open leaf, and come down on her back. She has never had anybody above her.',
   5: 'Be where the cup is going.',
-  6: 'The Marsh Reaver is a giant of the blackwater. Jump his low spear sweep and the mud waves, duck the high swipe, then hit whatever glows: back, neck, head, or flank.',
+  6: 'He pokes up at your feet. Keep a fruit in between.',
   7: 'He does what you did, only later. Do it, and be gone.',
   8: 'Three nights, three pages. She only wants to stay awake.',
   9: 'Send them back. Let the last one come.',

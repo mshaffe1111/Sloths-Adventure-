@@ -28,7 +28,7 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
   4: { 1: 'w4terraces', 2: 'w4storm', 3: 'w4terraces', 5: 'w4storm', 7: 'w4mist', 8: 'w4storm', 9: 'w4mist' },
   // (World 6 is one day, noon to noon, an hour a level: ART-W6's nine sets, 12-23. w6gold, the ink's own trees at sunrise, waits for the top of the climb:
   // no level names it yet)
-  6: { 1: 'w6noon', 2: 'w6white', 3: 'w6honey', 4: 'w6copper', 5: 'w6plum', 6: 'w6night', 7: 'w6predawn', 8: 'w6gold', 9: 'w6roof' },
+  6: { 1: 'w6noon', 2: 'w6white', 3: 'w6honey', 4: 'w6copper', 5: 'w6plum', 6: 'w6night', 7: 'w6predawn', 8: 'w6gold', 9: 'w6roof', 10: 'w6roof' },
   // (World 7 is one day too, SCOUT-W6 12-24, tools/art/w7/hours.py: dawn at the shut door, gold morning, mist, rain and out into noon (level74.ts hourOut), noon, white dust, late gold,
   // blue dusk. 7-8's tower has a tall sky of its own over it, 7-10 is under the stone)
   7: { 1: 'w7dawn', 2: 'w7court', 3: 'w7long', 4: 'w7rain', 5: 'w7noon', 6: 'w7dust', 7: 'w7dusk', 8: 'w7court', 9: 'w7blue' },

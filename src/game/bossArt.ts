@@ -42,7 +42,7 @@ const CARD_POSES: Record<number, [string, string, string]> = {
 };
 
 /** the guardians a story card shows after their level as they are, not dizzy: nobody beats these (`beaten` is how each is after it), and the General's fall is no joke */
-export const NOT_DIZZY: ReadonlySet<number> = new Set([1, 2, 3, 4, 5, 9, 10]);
+export const NOT_DIZZY: ReadonlySet<number> = new Set([1, 2, 3, 4, 5, 6, 9, 10]);
 
 
 /** draws the painted version of a boss for a story card (feet at the origin, facing right); false if this world has none or it is still loading */

@@ -5,7 +5,7 @@
 import { safeInsets } from '../edgeMarker.ts';
 import { controlStyle } from '../controlPrefs.ts';
 import { FreshThumb } from '../freshThumb.ts';
-import { GUARD, Guardian, GUARDIANS, type GuardEvent, type GuardHim, type GuardianCast, type GuardianRow } from '../guardian.ts';
+import { GUARD, Guardian, GUARDIANS, type GuardEvent, type GuardHim, type GuardianCast, type GuardianRow, type GuardWord } from '../guardian.ts';
 import { heartRow } from '../heartRow.ts';
 import { introCardUp } from '../introCard.ts';
 import { padClear } from '../padControl.ts';
@@ -60,7 +60,7 @@ export class GuardianPiece implements StagePiece {
         // (the thumb that was down as the rule turned is the old rule's: he stands till a new one comes. On the way to it he walks on: it is his own way)
         if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();
       } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: this.cast.unstruck ? 'stands' : true }; }
-      else if (e.what === 'word' && e.word.who === 'Flicker' && this.cast.flicker) this.asideOver(host); /* (he says it himself, in the picture) */ else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.asideOver(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey' | 'Flicker', e.word.when === 'help' || e.word.again ? true : undefined, LATE); }
+      else if (e.what === 'word' && this.voiced(e.word.who)) this.asideOver(host); /* (he says it himself, in the picture) */ else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.asideOver(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey' | 'Flicker', e.word.when === 'help' || e.word.again ? true : undefined, LATE); }
       else if (e.what === 'wins' && !this.done) { if (this.row.won) this.stands = GUARD.card; else this.wins(host); }
       this.cast.hears?.(e, host, g);
     }
@@ -69,6 +69,8 @@ export class GuardianPiece implements StagePiece {
   private stands: number | null = null;
   private wins(host: PieceHost) { this.done = true; host.wins?.(GUARD.worth.won + GUARD.worth.heart * (this.row.hearts === false ? GUARD.worth.all : host.player.hp)); }
   endCard() { if (this.stands === null || !this.row.won) return null; const m = this.mouth, h = m.head ?? { x0: m.x - 50, x1: m.x + 50 }; return { big: this.row.won, small: this.row.name, head: { x0: h.x0, x1: h.x1, y0: m.y } }; }
+  /** (ENG-W6BASKET: GuardianCast.voice) */
+  voiced(who: GuardWord['who']) { return who && who !== 'guardian' ? this.cast.voice?.(this.g, who) ?? null : null; }
   /** (nobody says a word under it) */
   hushes() { return this.stands !== null; }
   respawn(host: PieceHost) { this.hurt = null; this.does(this.g.life(), host); }
@@ -123,7 +125,7 @@ export class GuardianPiece implements StagePiece {
     // (the engine's 'glow' begins at the view's corner; for a cast every layer is the world's)
     const g = this.g, v = host.view, glow = layer === 'glow'; c.save(); if (glow) c.translate(-v.x, -v.y);
     c.save(); this.cast.draw(c, layer, host, g); c.restore();
-    const W = glow ? g.word : null; if (W && (W.word.who ?? 'guardian') === 'guardian') { if (this.beside.word !== W || this.beside.wide !== v.w > v.h) this.beside = { word: W, wide: v.w > v.h, side: 0 }; this.lies = bubble(c, W.word.text, this.cast.mouth(g), v, Math.min(1, W.t * 7, W.left * 7), host.player.x, this.beside); } else if (glow && W?.word.who === 'Flicker' && this.cast.flicker) { if (this.beside.word !== W || this.beside.wide !== v.w > v.h) this.beside = { word: W, wide: v.w > v.h, side: 0 }; const f = this.cast.flicker(g); this.lies = bubble(c, W.word.text, { x: f.x, y: f.y - 22, head: { x0: f.x - 26, x1: f.x + 26, y: f.y } }, v, Math.min(1, W.t * 7, W.left * 7), host.player.x, this.beside); } else if (glow) this.lies = null;
+    const W = glow ? g.word : null; if (W && (W.word.who ?? 'guardian') === 'guardian') { if (this.beside.word !== W || this.beside.wide !== v.w > v.h) this.beside = { word: W, wide: v.w > v.h, side: 0 }; this.lies = bubble(c, W.word.text, this.cast.mouth(g), v, Math.min(1, W.t * 7, W.left * 7), host.player.x, this.beside); } else if (glow && W && this.voiced(W.word.who)) { if (this.beside.word !== W || this.beside.wide !== v.w > v.h) this.beside = { word: W, wide: v.w > v.h, side: 0 }; const f = this.voiced(W.word.who)!; this.lies = bubble(c, W.word.text, { x: f.x, y: f.y - 22, head: { x0: f.x - 26, x1: f.x + 26, y: f.y } }, v, Math.min(1, W.t * 7, W.left * 7), host.player.x, this.beside); } else if (glow) this.lies = null;
     if (glow && g.dims > 0) { c.fillStyle = `rgba(20, 20, 36, ${g.dims.toFixed(3)})`; c.fillRect(v.x - 40, v.y - 40, v.w + 80, v.h + 80); }
     c.restore();
   }

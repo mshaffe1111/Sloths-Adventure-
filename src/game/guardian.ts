@@ -277,8 +277,8 @@ export interface GuardianCast {
   look?(g: Guardian, him: { x: number; y: number }, view: { readonly w: number; readonly h: number; /** css px to one of the world's */ readonly zoom?: number }): import('./stagePiece.types.ts').FocusBox | null;
   /** (ENG-W6BASKET) what Dot's card must leave to be seen (world px): his face, and what the round is about. Unset: her card knows of nothing here, and lay over the Queen's face in the real 5-10, 12-30 */
   wants?(g: Guardian): ReadonlyArray<{ x0: number; x1: number; y0: number; y1: number }>;
-  /** (ENG-W6BASKET) where Flicker is in the cast's own picture: his words stand by him there, as the guardian's do by him, and no card is laid for them. Unset: they go to the page */
-  flicker?(g: Guardian): { x: number; y: number };
+  /** (ENG-W6BASKET) where Flicker, Dot or Pokey is in the cast's own picture (world px, the middle of the face): the words stand by him or her there, as the guardian's do by him, and no card is laid for them. null, or unset: they go to the page */
+  voice?(g: Guardian, who: 'Flicker' | 'Pokey' | 'Dot'): { x: number; y: number } | null;
   /** (ENG-W6BASKET) where Dot hovers while her card is up (world px), for who asks for the whole room by `wants`: beside Pokey there is no place then, and she hung on the Queen's brow. Unset: beside him */
   stand?(g: Guardian): { x: number; y: number };
   /** he only winds up, or shows what is coming, and nothing he does can cost a heart yet. Every guardian of a level says it, and guardianAll.test.ts holds him to it: nobody is hurt in a wind-up, nor by touching him */

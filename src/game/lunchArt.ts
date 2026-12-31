@@ -41,8 +41,8 @@ export function drawVine(c: G, x0: number, y0: number, x1: number, y1: number, p
 /** STAND-IN (ART-W6 paints it): his table on its raft, a white cloth, a plate, and one chair. `front`: the table alone, before him as he sits */
 export function drawTable(c: G, x: number, y: number, t: number, front: boolean): void {
   const b = y + 2 * Math.sin(t * 1.4); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 2.6; const box = (a: number, u: number, w: number, h: number, f: string, r = 4) => { c.fillStyle = f; c.beginPath(); c.roundRect(a, u, w, h, r); c.fill(); c.stroke(); };
-  if (!front) { const q = x + 34; box(q - 40, b - 118, 9, 108, '#7a5233'); box(q + 31, b - 118, 9, 108, '#7a5233'); box(q - 40, b - 112, 80, 14, '#93663f'); box(q - 40, b - 84, 80, 11, '#93663f'); box(x - 100, b - 12, 200, 18, '#7a5233', 7); }
-  box(x - 78, b - 40, 8, 32, '#7a5233'); box(x + 70, b - 40, 8, 32, '#7a5233'); c.fillStyle = '#fbf7ea'; c.beginPath(); c.moveTo(x - 90, b - 48); c.lineTo(x + 90, b - 48); c.lineTo(x + 90, b - 34); for (let i = 0; i < 9; i++) c.lineTo(x + 90 - 20 * (i + 0.5), b - (i % 2 ? 34 : 24)); c.lineTo(x - 90, b - 34); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#e4ebee'; c.beginPath(); c.ellipse(x - 44, b - 49, 40, 7, 0, 0, 7); c.fill(); c.stroke();
+  if (!front) { const q = x + 34; box(q - 40, b - 118, 9, 108, '#7a5233'); box(q + 31, b - 118, 9, 108, '#7a5233'); box(q - 40, b - 112, 80, 14, '#93663f'); box(q - 40, b - 84, 80, 11, '#93663f'); box(x - 122, b - 12, 236, 18, '#7a5233', 7); }
+  box(x - 102, b - 40, 8, 32, '#7a5233'); box(x + 78, b - 40, 8, 32, '#7a5233'); c.fillStyle = '#fbf7ea'; c.beginPath(); c.moveTo(x - 114, b - 48); c.lineTo(x + 96, b - 48); c.lineTo(x + 96, b - 34); for (let i = 0; i < 10; i++) c.lineTo(x + 96 - 21 * (i + 0.5), b - (i % 2 ? 34 : 24)); c.lineTo(x - 114, b - 34); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#e4ebee'; c.beginPath(); c.ellipse(x - 70, b - 49, 38, 7, 0, 0, 7); c.fill(); c.stroke();
 }
 /** STAND-IN (ART-W6 paints it): himself, out of the water so far: his painted face from under it (theVArt.ts) on a plain body, a napkin round his neck, his arm up with the spear, its point `spear` px over the water */
 export function drawReaver(c: G, x: number, y: number, out: number, o: { t: number; faces: 1 | -1; spear: number; looks: Look; kicks: boolean; sits: number; sea: number; /** so much bigger than he is drawn here */ k: number; /** his body is on this side of the spear */ side: 1 | -1 }): void {
@@ -71,7 +71,7 @@ function body(): HTMLCanvasElement | null {
 export function drawHim(c: G, x: number, y: number, side: 1 | -1, there: number, o: { k: number; look: Look; arm: boolean; deep: number; t: number }): void {
   if (there <= 0) return; const b = body(), k = o.k, was = c.globalAlpha, hx = 33 * side; c.save(); c.translate(x, y + o.deep); c.scale(k, k); c.globalAlpha = was * there; if (b) c.drawImage(b, hx - 80 + 2 * Math.sin(o.t * 1.7), 44, 160, 300); c.globalAlpha = was;
   const f = (n: number, top: number, sulks = false) => drawLurk(c, 0, 0, side, there, top, n, sulks);
-  if (o.look === 'put') f(OPEN, 0, true); else if (o.look === 'glad') f(SHUT, 0); else if (o.arm) f(OPEN, 9); else f(OPEN, 0);
+  if (o.look === 'put' && o.arm) { f(OPEN, 9); /* (his arm with the spear beside him, whole; and on the rest of him the other face) */ c.save(); c.beginPath(); c.rect(side > 0 ? 17 : -97, 0, 80, 104); c.clip(); f(OPEN, 0, true); c.restore(); } else if (o.look === 'put') f(OPEN, 0, true); else if (o.look === 'glad') f(SHUT, 0); else if (o.arm) f(OPEN, 9); else f(OPEN, 0);
   // (one eye shut as he aims: that half of his face from the picture with both shut)
   if (o.look === 'aims' && !o.arm) { c.beginPath(); c.rect(hx + (side > 0 ? 0 : -60), 14, 60, 44); c.clip(); f(SHUT, 0); }
   c.restore();
