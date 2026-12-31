@@ -133,3 +133,4 @@ The scene before.
 - Round three, "Both of us. Now.": the same, 100 px of air, found by looking at it too. The coal drops between them, his fist on one side, the Drake's nose on the other, in one moment (`meets`, drakeTurn.ts). fist-meets.webp: rows 1 to 4 round two, 5 to 7 early, late, and when the Drake waits.
 - "Hop! He'll copy you." is said only to who has done nothing yet. In the join (Dot's words stand 1.4 s longer) it held up the Drake's own line, and "NOW ME" was red at 7.4 s: the test was right and is as it was.
 - Rough, and left: at the end he strikes a hand's breadth over the cold coal that he sends back; and in the scene of the white coal his tap strikes the air before he takes the pot.
+- The lead's yes to efeae74db9, 9:19 PM. AFTER THE RELEASE, not before (the lead): the blow over the cold coal at the very end, and the tap into the air in the scene of the white coal.
