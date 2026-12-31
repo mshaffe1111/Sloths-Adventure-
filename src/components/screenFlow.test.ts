@@ -66,4 +66,6 @@ test('no story ends on a button that says "Back": the one beside it turns a page
   const app = readFileSync(new URL('../App.tsx', import.meta.url), 'utf8'), last = [...app.matchAll(/finishLabel(?:=|: )(\{[^}]*\}|"[^"]*"|'[^']*')/g)].map((m) => m[1]);
   assert.ok(last.length >= 9, `${last.length} stories found`); assert.deepEqual(last.filter((q) => /\bBack\b/.test(q)), []);
   assert.ok(last.includes("{memoryPlay.back === 'victory' ? 'Onward' : 'Done'}"), 'after a guardian it goes on; from the satchel it is done');
+  // (nor does the button at its top right: one scene watched from the satchel is closed there; several in a row are skipped one by one)
+  const top = [...app.matchAll(/skipLabel(?:=|: )(\{[^}]*\}|"[^"]*"|'[^']*')/g)].map((m) => m[1]); assert.ok(top.length >= 6, `${top.length} found`); assert.deepEqual(top.filter((q) => /\bBack\b/.test(q)), []); assert.equal(top.filter((q) => q.includes("'Close'")).length, 2);
 });
