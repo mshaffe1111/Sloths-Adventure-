@@ -25,6 +25,15 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**8:11 PM, Wed 12-30, lane look.**
+- PR 107 (0.10.30) still open, green, waits for Matt. 0.10.31 frozen f0f7c66c3f, green; waits for that merge and his "push".
+- 0.10.32 JOINED (ENG-W6MUD): 85b5d53f171be90b63b4d6b4878e74480d9d4e25 = bundle 2 + guardians' base + frame a873cebeaa + 9-8 63028e708d. Second walk (546 files) runs, ~8:50. No guardian in yet; S-1 first. The whole list is walked once more when all are in (the duck changes engine.ts).
+- PLAYED BY ME: 2-10 93f573491e YES (103/110/103 s, 5 hearts; pictures with Matt 8:00). S-1 561eb819c1: 132 s/3 hearts, 147 s/5 hearts, third play running; goes in as 6492954ab0 (two sounds were past the mixer, cured) + 98f2d5885a + 4ef4d5b97a. 9-10: my player walked into 4-D from the map (my tool, mended), queued again. Queue: 9-10, 3-10 b97470b475, 1-10 ca942b60d6; 5-10 ~8:45 and 4-10 ~9:00 follow.
+- READ COLD: 9-8 may go out YES (DIRECT-63; three small cures with ENG-W9HEAT), Drake on Easy YES (DIRECT-65; two untrue lines with ENG-W5F). 5-6: DIRECT-62's YES TAKEN BACK by themselves (test hand lifted the wrong finger); numbers ~8:40.
+- DUCK: 5ffe30826baadfbe8f0ea1504a40ee54a651305b, 0 of 36 to 36 of 36 on built pages (REPORTED; my own thumb on 9-6 to come). Let-gos f662bf2991 rebased on it. Chrome's first 15 px: closed, not in.
+- MENUS: ART-W6's table of the seven guardians done (reference/art/guardian-eye/table-seven.md on t-art-w6); 285d174757, 6faa15b2f6, 98f2d5885a, 4ef4d5b97a YES; nine word changes ruled, one commit coming; menus sideways still to be looked at.
+- guardianFair green on six of seven (1-10's line now in ca942b60d6).
+
 **7:39 PM, Wed 12-30, lane look.**
 - PR 107 (0.10.30) open, clean, waits for Matt's merge. 0.10.31 = the hash f0f7c66c3f (never the tip of t-eng-w5h, which moves on); waits for the merge and his "push".
 - **Guardians, played by the lead by touch:** S-1 YES (second commit 561eb819c1 in the queue: child + sloppy sideways, child upright). 1-10 d3e2db5f52 YES (four plays, 68 to 102 s, five hearts; DIRECT-65 YES); one small commit follows (first wince, Dot's word after round one, the hand in level110.ts, ART-W6's knot 04d76a3413). 4-10 cb9509d95d YES (131 / 144 / 112 s, 1 / 3 / 0 hearts); DIRECT-65's cold read ~8:10. 3-10 b80532d7d6 playing now; the light goes from before his mouth into his paw (small commit). 5-10 ef12ef96eb: DIRECT-63 YES after one cure (mug through his head on the floor); seven points + one demand more in round two, new hash 8:45. 9-10 b197234e5d: last checks run, I play after their word. 2-10: new hash ~8:45.
