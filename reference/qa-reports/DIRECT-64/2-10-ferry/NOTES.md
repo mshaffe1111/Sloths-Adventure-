@@ -85,3 +85,10 @@ Round two alone, child, 16 seeds: middle 28 s, worst 44.
 - The far bank (8:58 PM ET, ENG-W5H's find): only painted flowers and plants grow on the two banks now (`grows`). Counted frame by frame from the start of round three to the shore: nine colour runs in one frame before, none now; draw check three times PASS, 0.00 (22-far-bank-before-and-now.jpg: above before, below now, right upright).
 - The end (10:01 PM ET, ENG-W5H's find): the three go ashore before he rolls over; whoever is still on him goes up with it and comes down on his belly (23-all-ashore.jpg).
 - "To the other end!" is taken back as soon as he lies level, and when it is done: it stood on through the whole end.
+
+## 12-31, 11:07 AM ET: what Dot says is read (56e0ca7c9a36267ad6407e474fee38a7a1af96cc, on c566d50f24)
+
+- **Why the two lines were short** (4 child's plays, upright, fresh, on 8ec77efbb1): his bow cut "Stand where nobody else stands!" off (1.4 to 1.6 s); "He bows! Run to the tail!" then came up late behind her old card (1.4 to 2.8 s). Not because the child had done it.
+- **The rule now:** while she speaks he waits (no wave, no bow; in rounds one and two no tip and no open jaws during her help). No help begins while he is doing it. After 14 s of quiet it may, so that nobody hears nothing for 20 s.
+- **"Mind his mouth!"** is said once, on his back, with the teeth in the picture (24-mind-his-mouth.jpg). On the bank: "Come on, Pokey! Walk on to his back!".
+- **Not cured, small:** who stays on the bank for 18 s hears "When he tips, run up to his tail!", which is not his next step yet. A call of its own there breaks the shared test that a round's help is a `help` word (guardianHooks/guardianDot), so it is left.
