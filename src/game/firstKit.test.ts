@@ -14,7 +14,7 @@ import { holdsFirstKit, leansOnFirst } from './firstKit.ts';
 const asked = [] as string[], was = globalThis.Image, first = /props-atlas/;
 class Loads { onload: null | (() => void) = null; onerror: null | (() => void) = null; complete = true; width = 2048; height = 2048; naturalWidth = 2048; naturalHeight = 2048; url = ''; decode() { return Promise.resolve(); } get src() { return this.url; } set src(v: string) { this.url = v; asked.push(v); queueMicrotask(() => this.onload?.()); } }
 const canvas = () => { const drawn: string[] = []; const ctx = new Proxy({} as Record<string, unknown>, { get: (o, k) => (k in o ? o[k as string] : k === 'drawImage' ? (im: { src?: string }) => { drawn.push(im?.src ?? 'baked'); } : k === 'canvas' ? { width: 800, height: 600 } : k === 'getTransform' ? () => ({ a: 1, d: 1, e: 0, f: 0 }) : k === 'measureText' ? () => ({ width: 10 }) : /^create/.test(String(k)) ? () => ({ addColorStop() {} }) : () => undefined), set: (o, k, v) => { o[k as string] = v; return true; } }); return { ctx: ctx as unknown as CanvasRenderingContext2D, drawn }; };
-const settle = () => new Promise((r) => setTimeout(r, 5)), on = { hand: true, paint: true }, DONE = [3, 6, 7, 8];
+const settle = () => new Promise((r) => setTimeout(r, 5)), on = { hand: true, paint: true }, DONE = [3, 4, 6, 7, 8];
 /** the levels after World 1 (and out of World 5) that hold one of its pictures: World 2's swinging lianas, and 2-8's golden seed */
 const HOLD: string[] = [];
 
