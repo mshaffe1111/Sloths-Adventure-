@@ -8,6 +8,9 @@
  *   DRAWCHECK_SCENARIOS=3-2 node tools/perf/drawcheck.mjs   (one stage alone, the same limits)
  *   PERF_LAYOUT=5 DRAWCHECK_SCENARIOS=3-1-sky node tools/perf/drawcheck.mjs   (a listed stage's 5th proven layout: run.mjs; the gate plays its own)
  *
+ * A GUARDIAN'S LEVEL (W8-PITCH-2, 12-30) is played round by round by the hand that knows him (GuardianCast.knows), and counted twice a second: its name in limits.json `scenarios` is enough. Till then the check held
+ * Pokey in the air before round one, and was green for every boss because it never saw one. A boss with no guardian piece (7-10, 8-10 and the old fights) is an error, never a pass: nobody here can play him.
+ *
  * It plays a small fixed set (the control test mix 14 and five stages) at q0, upright and sideways, 4 spots each, through the perf
  * harness (run.mjs: its own vite on a free port in this repo, every Canvas 2D call counted per call site by instrument.js), and judges
  * each scenario by its WORST spot (the average frame at that spot). For each breach it prints the call sites (file:line) behind it.
@@ -97,7 +100,7 @@ for (const orient of ['port', 'land']) {
         const sites = main.map((s) => ({ s, v: m.site(s, px) / nf })).filter((x) => x.v > 0).sort((a, b) => b.v - a.v).slice(0, 5);
         const tag = reportOnly ? 'note' : '✗';
         if (!reportOnly) breaches++;
-        lines.push(`  ${tag} ${key} ${worst.toFixed(2)} at spot ${at} (x ${r.spots[at]?.x}) ${reportOnly ? `(reported; fails over ${l.max})` : `> limit ${l.max}`}`);
+        lines.push(`  ${tag} ${key} ${worst.toFixed(2)} at spot ${at} (x ${r.spots[at]?.x}${r.spots[at]?.round ? `, his round ${r.spots[at].round}` : ''}) ${reportOnly ? `(reported; fails over ${l.max})` : `> limit ${l.max}`}`);
         for (const { s, v } of sites) lines.push(`      ${s.site} ${s.fn ? '(' + s.fn + ')' : ''} ${v.toFixed(2)}/frame  ${s.siteText ? '| ' + s.siteText.slice(0, 90) : ''}`);
       }
     }
