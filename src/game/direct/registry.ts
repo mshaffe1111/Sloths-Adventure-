@@ -41,6 +41,7 @@ import { LEVEL_65 } from './level65.ts';
 import { LEVEL_68 } from './level68.ts';
 import { LEVEL_69 } from './level69.ts';
 import { LEVEL_67 } from './level67.ts';
+import { LEVEL_S1 } from './levelS1.ts';
 import { WORLD_7 } from './world7.ts';
 import { WORLD_9 } from './world9.ts';
 import { WORLD_8 } from './world8.ts';
@@ -92,9 +93,12 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
   ...Object.fromEntries(WORLD_9.map((l) => [l.id, l])),
 };
 
-/** a direct level's stage for this setting, or undefined when the id is not a direct level (a world's secret stage never is) */
+/** the secret stages, outside the ten worlds (secret.ts) */
+export const SECRET_LEVELS: Readonly<Record<string, DirectLevel>> = { [LEVEL_S1.id]: LEVEL_S1 };
+
+/** a direct level's stage for this setting, or undefined when the id is not a direct level (a secret one is looked for in SECRET_LEVELS alone) */
 export function directStage(config: LevelConfig, setting: Setting, levels: Record<string, DirectLevel> = DIRECT_LEVELS): GeneratedStage | undefined {
-  const level = config.secret ? undefined : levels[config.id];
+  const level = config.secret ? SECRET_LEVELS[config.id] : levels[config.id];
   // (one layout today; whether a level gets more is Matt's open decision, and nothing here picks between them yet)
   if (!level) return undefined;
   const st = layDirect(config, level.layouts[0][setting], setting);

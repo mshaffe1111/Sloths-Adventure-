@@ -16,7 +16,7 @@ export const BOSS_CARD_TEXT: Readonly<Record<number, string>> = {
   6: 'Low sweep, jump. High swipe, duck.',
   8: 'Low rings, jump. High rings, stay down.',
   10: 'The last giant. Hit whatever glows!',
-  11: 'He copies you. Wait for the red glow.',
+  11: 'His eyes go red? Back to the old roots.',
 };
 
 /** the card's line and who says it: Dot, or Pokey when she is away (the guardian is each world's tenth stage) */
