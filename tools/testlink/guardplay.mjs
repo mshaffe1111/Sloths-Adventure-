@@ -31,7 +31,7 @@ const look = () => {
   // (nothing moves: his place, the count and every number the round holds are as they were)
   const flat = (o, n = 0) => (o && typeof o === 'object' && n < 3 ? Object.entries(o).filter(([a]) => !['t', 'log', 'R', 'n', 'row'].includes(a)).map(([, v]) => flat(v, n + 1)).join() : typeof o === 'number' ? Math.round(o / 6) : typeof o === 'function' ? '' : String(o)), key = `${Math.round(p.x / 6)} ${Math.round(p.y / 6)} ${g.part} ${g.i} ${g.have} ${flat(g.round)}`;
   if (key !== R.key) { R.key = key; R.since = e.gameTime; } R.dull = Math.max(R.dull, e.gameTime - R.since); R.least = Math.min(R.least, k); { const m = `${g.i + 1} ${g.rounds[0].S?.mode ?? g.part}`; const q2 = ((R.sizes ??= {})[m] ??= []); q2.push(Math.round(79 * k)); }
-  return { t: e.gameTime, run: e.gameTime - R.t0, part: g.part, i: g.i, hp: p.hp, goes: d.goes ?? 0, jump: !!d.jump, punch: !!d.punch, holds: !!d.holds, pull: !!d.pull, up: !p.grounded, still: e.gameTime - R.since, dull: R.dull, least: R.least, sizes: R.sizes, misses: g.count.map((c) => c.misses).join('/'), given: g.count.filter((c) => c.given).length };
+  return { t: e.gameTime, run: e.gameTime - R.t0, part: g.part, i: g.i, hp: p.hp, goes: d.goes ?? 0, jump: !!d.jump, punch: !!d.punch, holds: !!d.holds, pull: !!d.pull, ducks: !!d.ducks, up: !p.grounded, still: e.gameTime - R.since, dull: R.dull, least: R.least, sizes: R.sizes, misses: g.count.map((c) => c.misses).join('/'), given: g.count.filter((c) => c.given).length };
 };
 const play = async (name, way) => {
   const [width, height] = way === 'upright' ? [short, long] : [long, short], ctx = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true, deviceScaleFactor: process.argv.includes('sharp') ? 2 : 1 }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), errors = [], P = PEOPLE[name];
@@ -52,7 +52,7 @@ const play = async (name, way) => {
     q = await page.evaluate(look); if (q.part === 'over') { home = true; break; }
     if (P.blind) { await steer(1); if (q.run > blindAt) { blindAt = q.run + 1.5 + 2.5 * rnd(); await (rnd() < 0.7 ? tap() : flick()); } }
     else {
-      const want = `${q.goes} ${q.jump} ${q.punch} ${q.holds} ${q.pull}`; if (want !== was) { was = want; due.push({ at: q.t + Math.max(0.05, P.late + (P.wobble ?? 0) * (rnd() + rnd() - 1) * 2) + (rnd() < (P.wrong ?? 0) ? 0.7 : 0), d: { goes: q.goes, jump: q.jump, punch: q.punch, holds: q.holds, pull: q.pull } }); }
+      const want = `${q.goes} ${q.jump} ${q.punch} ${q.holds} ${q.pull} ${q.ducks}`; if (want !== was) { was = want; due.push({ at: q.t + Math.max(0.05, P.late + (P.wobble ?? 0) * (rnd() + rnd() - 1) * 2) + (rnd() < (P.wrong ?? 0) ? 0.7 : 0), d: { goes: q.goes, jump: q.jump, punch: q.punch, holds: q.holds, pull: q.pull, ducks: q.ducks } }); }
       while (due.length && due[0].at <= q.t) now = due.shift().d;
       if (held !== null && !q.up && q.t - acted > 0.3) await lets();
       if ((held !== null && q.up) || (now.holds && q.up)) { await leaf(now.goes); await wait(12); continue; }
@@ -63,6 +63,8 @@ const play = async (name, way) => {
       if (now.jump && q.jump && !q.up && q.t - acted > 0.9) { acted = q.t; await flick(); await wait(40); const u = await page.evaluate(look); if (u.punch) await tap(); if (P.twice) { await wait(P.twice * 1000); await flick(); } }
       // (a pull down: 5-10's tables)
       else if (now.pull && q.pull && !q.up && q.t - acted > 0.45) { acted = q.t; await flick(-1); }
+      // (a duck: pulled down, and held there a moment; ENG-W5F)
+      else if (now.ducks && q.ducks && !q.up && q.t - acted > 1.2) { acted = q.t; await steer(0); await send('touchStart', A.x, A.y); for (const u of [22, 52, 88]) { await wait(12); await send('touchMove', A.x, A.y + u); } await wait(420); await send('touchEnd'); }
       else if (((now.punch && q.punch) || (P.bored && q.still > P.bored)) && !now.goes && q.t - acted > 0.7) { acted = q.t; await tap(); }
     }
     if (every && Date.now() - t0 > k * every * 1000) await page.screenshot({ path: path.join(out, `${name}-${way}${easy ? '-easy' : ''}-${String(k++).padStart(3, '0')}.jpg`), type: 'jpeg', quality: 82 });

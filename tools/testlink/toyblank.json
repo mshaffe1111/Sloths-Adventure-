@@ -500,6 +500,14 @@
    "the gray toy stands in World 8's place: its bough kit is drawn flat instead (pieces/grayPiece.ts)": [
     "kits/w8.webp"
    ]
+  },
+  "w910": {
+   "the gray toy stands in World 8's place: its wood, ground, plants and kit are drawn flat instead (pieces/grayPiece.ts)": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "kits/w8.webp",
+    "proto/props-atlas.webp"
+   ]
   }
  }
 }
