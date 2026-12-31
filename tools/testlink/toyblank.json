@@ -513,6 +513,16 @@
     "kits/w8.webp",
     "proto/props-atlas.webp"
    ]
+  },
+  "cat": {
+   "the engine asks for it on every stage; a gray toy has none of it": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "proto/props-atlas.webp"
+   ],
+   "the gray toy stands in World 8's place: its bough kit is drawn flat instead (pieces/grayPiece.ts)": [
+    "kits/w8.webp"
+   ]
   }
  }
 }

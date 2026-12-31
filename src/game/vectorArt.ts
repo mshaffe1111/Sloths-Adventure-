@@ -611,23 +611,6 @@ export function drawBossEntity(
       ctx.restore();
       break;
     }
-    case 3: {
-      // Shadow Prowler: night jaguar
-      tint('brightness(0.5) saturate(1.3) hue-rotate(250deg)');
-      ctx.save();
-      ctx.scale(1.35, 1.35);
-      ctx.translate(-4, 2);
-      drawOcelot(ctx, { ...fake, rigScale: 2.025 }, time);
-      ctx.restore();
-      untint();
-      // glowing eyes overlay
-      ctx.fillStyle = 'rgba(255, 90, 255, 0.9)';
-      ctx.beginPath();
-      ctx.arc(14, -36, 2.6, 0, Math.PI * 2);
-      ctx.arc(34, -36, 2.4, 0, Math.PI * 2);
-      ctx.fill();
-      break;
-    }
     case 4: {
       // Sky Sovereign: harpy eagle matriarch
       ctx.save();

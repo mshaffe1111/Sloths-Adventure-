@@ -7,6 +7,8 @@ import type { StdFrame } from './heroStandardData.ts';
 /** (tools/art/hfbatch/lanternhero.py) as heroStandardData.ts StdFrame: feet ax, ay; torso hx; at the standard frames' scale */
 export const POKEY_JAR_FRAMES: Record<string, { x: number; y: number; w: number; h: number; ax: number; ay: number; hx: number }> = {"hold": {"x": 0, "y": 0, "w": 118, "h": 205, "ax": 53.0, "ay": 204.0, "hx": 60.0}, "walk_0": {"x": 122, "y": 0, "w": 147, "h": 189, "ax": 72.5, "ay": 188.0, "hx": 85.0}, "walk_1": {"x": 273, "y": 0, "w": 116, "h": 204, "ax": 51.5, "ay": 203.0, "hx": 59.5}, "walk_2": {"x": 393, "y": 0, "w": 144, "h": 197, "ax": 67.5, "ay": 196.0, "hx": 84.5}, "walk_3": {"x": 541, "y": 0, "w": 116, "h": 206, "ax": 53.0, "ay": 205.0, "hx": 59.5}, "air": {"x": 661, "y": 0, "w": 117, "h": 205, "ax": 52.5, "ay": 204.0, "hx": 61.5}, "tuck": {"x": 782, "y": 0, "w": 103, "h": 180, "ax": 57.5, "ay": 179.0, "hx": 53.0}};
 
+/** the middle of the jar in each of them (px in the frame): what lies in his paws in its place is painted there (3-10's light) */
+export const JAR_AT: Record<string, readonly [x: number, y: number]> = { hold: [84, 90], walk_0: [111, 89], walk_1: [83, 89], walk_2: [110, 90], walk_3: [82, 90], air: [80, 107], tuck: [63, 101] };
 /** Pokey with the jar in his paws (src/assets/w8/pokey-jar.webp): his frames for standing, the hurry and the air */
 const JAR_HERO_URL = new URL('../assets/w8/pokey-jar.webp', import.meta.url).href;
 let jarHeroPic: HTMLImageElement | null = null;

@@ -296,8 +296,6 @@ import { EASY_OPEN_MUL, bodyHurts, hazardBox, interruptBoss, stepBoss, stepHazar
 import type { BossCtx, BossDef, BossHazard } from './bossAI.ts';
 import { bossDefFor } from './bossDefs.ts';
 import { hitLabel, hitsLeft } from './bossHits.ts';
-import { drawBossOverDark, drawGroundCues } from './bossCues.ts';
-import { prowlerGlow } from './lairProwler.ts';
 import { FAR_FROM, farView } from './farView.ts';
 import { baseScale, bossViewWidth, bossViewX, frameWide as frameWideOf, frameWideEase, GIANT_FRAME, keepInView, nearLimits } from './bossCamera.ts';
 import { fadeShove, gustPush, makePillars, PILLAR, screechShove, type SkyPillar } from './sovereignFight.ts';
@@ -11291,7 +11289,6 @@ export class GameEngine {
     if (this.boss && (!this.boss.defeated || this.bossDef?.ending) && this.bossDef) {
       const floor = this.currentStage.arena?.floor ?? 560;
       drawBossFighter(ctx, this.boss, this.bossDef, this.gameTime, this.currentStage.config.worldIndex, floor, this.openMul);
-      drawGroundCues(ctx, this.boss, this.bossDef, floor, this.gameTime, 1, this.currentStage.arena ?? undefined);
       if (this.skyPillars && !this.boss.defeated && this.bossDef.stompSpot) drawBackCue(ctx, this.boss, this.bossDef.stompSpot, floor, this.gameTime);
       if (this.skyPillars && !this.boss.defeated) drawScreechCue(ctx, this.boss, floor, this.gameTime, (this.bossDef.moves.screech?.tell ?? 1) * (this.bossCtx?.tellMul ?? 1));
     }
@@ -11423,9 +11420,9 @@ export class GameEngine {
     // (the glide-in's gust lane, drawn only: World 4's painted wind round him as he comes in)
     if (this.arriving) drawZoneEffects(ctx, [this.arriving.wind], { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, this.gameTime);
 
-    // Render Floating Combat Texts (in 3-10's dark they come after the Prowler is drawn back over it, so he never hides them)
+    // Render Floating Combat Texts
     // (World 5's come after its golden light and the sleepy veil, below, which washed them out: "TRAY AWAY!" went unread, QA 5-2)
-    if (!(lair === 'prowler' && prowlerGlow() < 0.98) && !this.w5) this.drawPopups(ctx);
+    if (!this.w5) this.drawPopups(ctx);
     // (when the app has Dot say the hints, it draws them: this canvas banner is only the fallback)
     if (this.stageHint && !this.callbacks.onGuide) {
       const h = this.stageHint;
@@ -11463,31 +11460,21 @@ export class GameEngine {
     let washVignette: ReturnType<typeof takeVignetteUnder> = null;
     setWeatherAvoid(this.player.x - this.camera.x, this.player.y - 28 - this.camera.y);
     if (lair) drawLairFront(ctx, lair, lairView, this.gameTime);
-    // 3-10's last phase: the cave goes dark, so the Prowler (faintly, and lit as he winds up) and his eyes are drawn back over it
-    if (lair === 'prowler' && this.boss && this.bossDef && !this.boss.defeated && prowlerGlow() < 0.98) {
-      ctx.save();
-      ctx.translate(-snapCam(this.camera.x, snap) + shakeX, -snapCam(this.camera.y, snap) + shakeY);
-      drawBossOverDark(ctx, this.boss, this.bossDef, this.currentStage.config.worldIndex, this.currentStage.arena?.floor ?? 560, this.gameTime, (1 - prowlerGlow()) / (1 - 0.16), this.currentStage.arena ?? undefined, this.openMul);
-      this.drawPopups(ctx);
-      ctx.restore();
-    }
-    else {
-      // (a frame the dark veil is drawn over, with nothing of the screen's own between the two but the overlay's weather: the veil carries
-      // the edge vignette under it, one full-screen picture a frame where there were two; zoneArt.ts drawDarkness `under`)
-      if (this.darkShow > 0.01 && !bloom && !this.w5 && this.drowsyShow <= 0.01) veilVignette = takeVignette(world.id, this.camera.viewportWidth, this.camera.viewportHeight);
-      // (World 5's light, a row's or the older one, is laid straight over it: the light's pictures carry it)
-      else if (!bloom && (this.w5?.lightView || this.w5?.oldLight)) washVignette = takeVignetteUnder(world.id, this.camera.viewportWidth, this.camera.viewportHeight);
-      setThunderOwned(!!this.currentStage.hands); // (ENG-W6LEAF: his two hands on a wall: a flash there is the thunder's)
-      if (this.openW) setWeatherFloor(this.openAirTop); // (ENG-SWIM: no firefly under the ground or the water)
-      // (a gray toy has none of the world's hanging vines, leaves or shade in front of it either: pieces/grayPiece.ts)
-      if (this.openW && skyHour()) setHangLift(this.openHang);
-      if (this.currentStage.swoop) { setHangLift(NOTHING_HANGS); setWeatherFloor(NO_AIR); } // (ENG-SWIM: over the wood there is no light but the moon's: no glowing strands at the picture's top, no green lights about him; the lead 12-24)
-      setVignetteOff(this.pieces.some((q) => q.evenLight)); // (ENG-W6HERD)
-      // (nor has a level in its own colours, sheetSkin.ts; nor the dark at the edges: upright it lay over him too)
-      if (!skinOn() && !this.currentStage.gray && !this.currentStage.clearNight /* [ENG-W5F] */ && !ownFloors && !this.currentStage.ownLight && !this.currentStage.bareAir && !this.stroke?.bareAir && !this.pieces.some((q) => q.ownAir)) renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false, !this.pieces.some((q) => q.noStrands)); // (noStrands: ENG-W6HERD)
-      if (this.openW || this.currentStage.swoop) setWeatherFloor(null);
-      setHangLift(null);
-    }
+    // (a frame the dark veil is drawn over, with nothing of the screen's own between the two but the overlay's weather: the veil carries
+    // the edge vignette under it, one full-screen picture a frame where there were two; zoneArt.ts drawDarkness `under`)
+    if (this.darkShow > 0.01 && !bloom && !this.w5 && this.drowsyShow <= 0.01) veilVignette = takeVignette(world.id, this.camera.viewportWidth, this.camera.viewportHeight);
+    // (World 5's light, a row's or the older one, is laid straight over it: the light's pictures carry it)
+    else if (!bloom && (this.w5?.lightView || this.w5?.oldLight)) washVignette = takeVignetteUnder(world.id, this.camera.viewportWidth, this.camera.viewportHeight);
+    setThunderOwned(!!this.currentStage.hands); // (ENG-W6LEAF: his two hands on a wall: a flash there is the thunder's)
+    if (this.openW) setWeatherFloor(this.openAirTop); // (ENG-SWIM: no firefly under the ground or the water)
+    // (a gray toy has none of the world's hanging vines, leaves or shade in front of it either: pieces/grayPiece.ts)
+    if (this.openW && skyHour()) setHangLift(this.openHang);
+    if (this.currentStage.swoop) { setHangLift(NOTHING_HANGS); setWeatherFloor(NO_AIR); } // (ENG-SWIM: over the wood there is no light but the moon's: no glowing strands at the picture's top, no green lights about him; the lead 12-24)
+    setVignetteOff(this.pieces.some((q) => q.evenLight)); // (ENG-W6HERD)
+    // (nor has a level in its own colours, sheetSkin.ts; nor the dark at the edges: upright it lay over him too)
+    if (!skinOn() && !this.currentStage.gray && !this.currentStage.clearNight /* [ENG-W5F] */ && !ownFloors && !this.currentStage.ownLight && !this.currentStage.bareAir && !this.stroke?.bareAir && !this.pieces.some((q) => q.ownAir)) renderOverlay(ctx, world.id, this.camera.x, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.quality > 0, ownScene, false, !this.pieces.some((q) => q.noStrands)); // (noStrands: ENG-W6HERD)
+    if (this.openW || this.currentStage.swoop) setWeatherFloor(null);
+    setHangLift(null);
     if (bloom) drawBloom(ctx, rig, this.camera.viewportWidth, this.camera.viewportHeight);
     this.w5?.drawLight(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.camera, washVignette);
     drawDrowsyVeil(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.drowsyShow, this.gameTime);

@@ -118,7 +118,7 @@ function lairFrame(ctx: CanvasRenderingContext2D, sim: BossPlay, at: number, zoo
   drawLairFront(ctx, lair, v, time);
   ctx.restore();
 }
-const LAIRS = ['1-10', '2-10', '3-10', '4-10', '5-10', '6-10', '10-10'];
+const LAIRS = ['1-10', '2-10', '4-10', '5-10', '6-10', '10-10'];
 
 for (const id of LAIRS) {
   test(`${id}: a warm lair makes no gradient and sets no shadowBlur, wherever the camera is, however it zooms, in either look`, () => withPage(() => {

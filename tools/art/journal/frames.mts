@@ -21,7 +21,7 @@ import { PELL_ANIM, PELL_SEQ } from '../../../src/game/pellAnimData.ts';
 import { SOLDIER_ANIM, SOLDIER_SEQ } from '../../../src/game/soldierAnimData.ts';
 import { VENOM_FRAMES } from '../../../src/game/venomAtlasData.ts';
 import { CROC_ANIM_FRAMES, CROC_CLIPS } from '../../../src/game/crocAnimData.ts';
-import { PROWLER_ANIM_FRAMES, PROWLER_CLIPS } from '../../../src/game/prowlerAnimData.ts';
+import { CAT_SMALL } from '../../../src/game/catSmall.ts';
 import { SOVEREIGN_FRAMES } from '../../../src/game/sovereignAtlasData.ts';
 import { QUEEN_FRAMES } from '../../../src/game/queenAtlasData.ts';
 import { REAVER_FRAMES } from '../../../src/game/reaverAtlasData.ts';
@@ -78,7 +78,8 @@ export const PICKS: Record<string, Pick> = {
   // the guardians, by world, as the fights draw them (bossArt.ts PAINTED)
   guardian_1: { sheet: E('venom-atlas.webp'), frames: VENOM_FRAMES, pick: 'idle' },
   guardian_2: { sheet: E('croc-anim.webp'), frames: CROC_ANIM_FRAMES, seqs: CROC_CLIPS, pick: ['roar', 0.3] },
-  guardian_3: { sheet: E('prowler-anim.webp'), frames: PROWLER_ANIM_FRAMES, seqs: PROWLER_CLIPS, pick: ['idle', 0.5] },
+  // (the cat of 3-10 as he sits: catSmall.ts)
+  guardian_3: { sheet: 'w3-310/cat-small.webp', frames: { sits: { x: CAT_SMALL.sits.x, y: CAT_SMALL.sits.y, w: CAT_SMALL.sits.w, h: CAT_SMALL.sits.h } }, pick: 'sits' },
   guardian_4: { sheet: E('sovereign-atlas.webp'), frames: SOVEREIGN_FRAMES, pick: 'idle' },
   guardian_5: { sheet: E('queen-atlas.webp'), frames: QUEEN_FRAMES, pick: 'idle' },
   guardian_6: { sheet: E('reaver-atlas.webp'), frames: REAVER_FRAMES, pick: 'idle' },

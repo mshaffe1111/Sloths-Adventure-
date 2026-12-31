@@ -62,6 +62,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     subtitle: 'A cavernous emerald forest above a limestone sinkhole, lit by glowworm threads',
     theme: 'mossy_grotto',
     bossName: 'Shadow Prowler',
+    lair: { goalWords: 'get past him in the\u00a0dark', description: 'Get past him in the dark.', untimed: true }, // (ENG-W6HERD)
     bossTitle: 'The Night Jaguar',
     bossQuote: 'I am the dark between the threads. I try to be.',
     ambientType: 'deep_cave',

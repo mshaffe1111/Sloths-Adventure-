@@ -62,7 +62,7 @@ export const CREATURE_LORE: Record<string, string> = {
   // ── guardians ──
   guardian_1: 'Venom Fang guards the Emerald Canopy because nobody else wanted the job. A collar from the north holds him there now. Underneath the hissing, he is mostly tired.',
   guardian_2: 'Crocus Rex crowned himself king of the river and wears the crown crooked so everyone can see it is real. He makes the village wait for everything, because he can.',
-  guardian_3: 'The Shadow Prowler was the bravest jaguar in the grotto until the horn sounded and the collar turned red. He warned Pokey to run. He was sorry about the ledge.',
+  guardian_3: 'The Shadow Prowler has never chased a light in his life. He says so himself. When the horn sounded and his collar turned red, he told Pokey to run. He was sorry about the ledge.',
   guardian_4: 'The Sky Sovereign rules the mist from above the clouds and guards her eaglets fiercely. She is not cruel. She just has very high standards for who comes near the nest.',
   guardian_5: 'The Tarantula Queen keeps the oldest tea table in the jungle, with one chair always empty. She knows what the Pact really is. She tells Pokey, over tea.',
   guardian_6: 'The Marsh Reaver hunts the gray of the mangrove with a spear and a very strict lunch hour. The General pays him well. It is never enough, he says.',

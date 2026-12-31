@@ -1,0 +1,10 @@
+<!doctype html><!-- the cat of 3-10 sitting, his collar gone, for the council's card (ART-W6, 12-30): the level's own drawCat, silent from the collar on till the head comes -->
+<body style="margin:0;background:transparent"><canvas id=c></canvas><script type=module>
+import { CAT, CatHall } from '/src/game/lightCat.ts'; import { drawCat, loadCatArt, poseOf } from '/src/game/lightCatArt.ts'; import { CAT_PARTS } from '/src/game/lightCatData.ts'; import { CAT_HALL } from '/src/game/direct/level310.ts';
+const Z = 3, cv = document.getElementById('c'); cv.width = 460 * Z; cv.height = 300 * Z; const c = cv.getContext('2d'), is = (a, n) => a[1] === CAT_PARTS[n].x && a[2] === CAT_PARTS[n].y;
+const L = new URLSearchParams(location.search).get('ears') || 'body'; /* (?ears=body or head: which layer) */ let mute = true, neck = false; const di = c.drawImage.bind(c), f = c.fill.bind(c), s = c.stroke.bind(c), r = c.fillRect.bind(c);
+c.drawImage = (...a) => { if (is(a, 'ear') || is(a, 'earBack')) mute = L !== 'head'; if (!mute && !is(a, 'ruff') && !is(a, 'collar')) di(...a); if (is(a, 'sit')) mute = true; }; c.fill = (...a) => { if (!mute) f(...a); }; c.stroke = (...a) => { if (!mute) s(...a); }; c.fillRect = (...a) => { if (!mute) r(...a); };
+const go = () => { if (!loadCatArt()) return setTimeout(go, 100); const H = new CatHall(CAT_HALL, CAT.normal, false); H.round = 1; H.up = 1; Object.assign(H, { mode: 'sits', t: 0.6, x: 0, d: 1, secs: 1.2 }); H.R = { ...H.R, floor: 0 }; H.bead.mode = 'rests'; H.eyes = { x: 420, h: 220 }; c.scale(Z, Z); c.translate(230, 286);
+  const e = c.ellipse.bind(c); let first = true; c.ellipse = (...a) => { e(...a); if (first) { first = false; queueMicrotask(() => {}); } }; const sv = c.save.bind(c); let n = 0; c.save = () => { if (n++ === 0) mute = L !== 'body'; sv(); }; /* (his shadow is the first thing drawn: left out) */
+  drawCat(c, H, 1.01, { ...poseOf(H, 1.01), tail: 0.3 }, 'up'); document.title = 'done'; }; go();
+</script>

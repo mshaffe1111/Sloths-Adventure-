@@ -5,11 +5,11 @@
 import './headlessDom.ts';
 import assert from 'node:assert/strict';
 import { engineGuideLine } from './dotLines.ts';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { GUARDIAN_TOY, guardianLayout, WATCHMAN_ROW } from './direct/guardianHarness.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
-import { GUARD, Guardian, GUARDIANS, type GuardDoes, type GuardEvent, type GuardHim, type GuardianCast, type GuardianRow, type GuardRound, type GuardTell } from './guardian.ts';
+import { GUARD, Guardian, GUARDIANS, readsFor, type GuardDoes, type GuardEvent, type GuardHim, type GuardianCast, type GuardianRow, type GuardRound, type GuardTell } from './guardian.ts';
 import { guardianPlay, guardianToy } from './guardianPlay.ts';
 import { emptyGuideView } from './dotGuideView.ts';
 import { GameEngine } from './engine.ts';
@@ -140,4 +140,17 @@ test("a guardian's help by Dot or Pokey goes to the page as help: asked for agai
   const t = real(), sent: unknown[][] = [], h = t.e.pieceHost as unknown as { says?: (...a: unknown[]) => void }; h.says = (...a) => void sent.push(a);
   (t.q.g.row as { words: GuardianRow['words'] }).words = [{ when: 'help', who: 'Pokey', text: 'Like so.' }, { when: 'cue', cue: 'one', who: 'Pokey', text: 'Hm.' }]; t.plays(); t.R[0].does = (g) => { g.help(); g.cue('one'); }; for (let i = 0; i < 200; i++) t.sim.frame({}); assert.deepEqual(sent, [['Like so.', 'Pokey', true, 3000], ['Hm.', 'Pokey', undefined, 3000]]); /* (and each waits its turn three seconds at the most: ENG-W5F) */
   const o = { who: 'Pokey' as const, laid: true, dot: false }; assert.equal(engineGuideLine('Like so.', 'S-1', { ...o, lost: { key: 'engine:Like so.' } })?.failed, true); assert.equal(engineGuideLine('Hm.', 'S-1', o)?.failed, undefined);
+});
+/** a file that speaks to the page itself, notes left out */
+const speaks = (src: string) => /\.\s*says\s*(\?\.)?\s*\(/.test(src.replace(/\/\*[\s\S]*?\*\/|(^|\s)\/\/.*$/gm, ''));
+test("NOBODY SPEAKS PAST THE FRAME (the lead, 12-30): no guardian's cast, nor any file it is made of, calls host.says: the frame wipes such a line in the next step, and six of Dot's hints in 2-10 were never seen. A word of the row, `when: 'cue'`, is what is heard", () => {
+  const dir = new URL('./', import.meta.url), read = (f: URL) => readFileSync(f, 'utf8'), casts = (readdirSync(dir, { recursive: true }) as string[]).filter((f) => /\.ts$/.test(f) && !/\.test\.ts$/.test(f)).map((f) => new URL(f, dir)).filter((f) => /^GUARDIANS\.\w+\s*=/m.test(read(f)));
+  assert.ok(casts.length > 1, 'the casts are not found'); const frame = /\/(guardian|pieces\/guardianPiece|stagePiece\.types|engine)\.ts$/;
+  const bad = casts.flatMap((f) => [f, ...[...read(f).matchAll(/from '(\.[^']+\.ts)'/g)].map((m) => new URL(m[1], f)).filter((g) => !frame.test(g.pathname))]).filter((f) => speaks(read(f))).map((f) => f.pathname.split('/src/game/')[1]);
+  assert.deepEqual([...new Set(bad)], [], "speaks past the frame: make it a word of the row, { when: 'cue', cue: <name>, who: 'Dot', text }, and call tell.cue(<name>)");
+  for (const q of ["host.says?.('Hop!', 'Dot')", "h.says('Hop!', 'Dot')"]) assert.equal(speaks(`const C = { runs(host) { ${q}; } };`), true, q);
+  assert.equal(speaks("const C = {}; // never host.says('x')\n/* host.says('x') */ says('x');"), false);
+});
+test("what Dot says stands longer by the time she takes to fly in; the guardian's own word does not (12-30: whole for 1.2 s on the real page)", () => {
+  for (const who of ['Dot', undefined] as const) { const text = 'Let him chase it! Not you!', q = pure(WORDS([{ when: 'cue', cue: 'one', text, ...(who ? { who } : {}) }])); q.run(7); q.says((t) => t.cue('one')); q.run(0.2); assert.ok(Math.abs(q.g.word!.secs - readsFor(text) - (who ? GUARD.reads.flies : 0)) < 1e-9, String(who)); }
 });

@@ -38,7 +38,7 @@ test('a jump tap during the entrance is not played seconds later, when the fight
 });
 
 test('a punch tap during the entrance is not thrown seconds later, when the fight starts', () => {
-  const r = afterEntrance('3-10', 'punch');
+  const r = afterEntrance('5-10', 'punch');
   assert.ok(r.entrance > 4, `the long entrance ran (${r.entrance.toFixed(1)} s)`);
   assert.equal(r.swung, false, `he threw a punch on his own ${(r.entrance - 1).toFixed(1)} s after the tap`);
 });

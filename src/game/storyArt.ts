@@ -3,6 +3,7 @@ import { stopLoad } from './atlasLoader.ts';
 import { drawPaintedCardBoss, drawPaintedBossFrame, NOT_DIZZY } from './bossArt.ts';
 import { drawGolemEyes } from './golemSmall.ts';
 import { drawMonarchEyes } from './monarchSmall.ts';
+import { drawCatEyes } from './catSmall.ts';
 import { POKEY, drawPokeyFace, VISEMES, warmStoryHero } from './heroStory.ts';
 import { cameraAt, drawFx, flashAt, poseAt, shakeAt } from './storyShots.ts';
 import { devScale, renderScenery, renderOverlay, withBakeScale } from './scenery.ts';
@@ -1019,6 +1020,8 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
         }, a.world === 7 ? 0.76 : undefined);
         // (the Golem's eyes are open in the dark: a sitting stone's shadow alone is a heap of rock)
         if (a.world === 7) { ctx.save(); ctx.translate(0, 24); ctx.scale(1.3, 1.3); drawGolemEyes(ctx); ctx.restore(); }
+        // (two eyes far back in the dark, and they do not blink: World 3's arrival says so)
+        if (a.world === 3) { ctx.save(); ctx.translate(0, 24); ctx.scale(1.3, 1.3); drawCatEyes(ctx); ctx.restore(); }
         // (and the Monarch is a shadow with golden eyes till he has met her: 8-10)
         if (a.world === 8) { ctx.save(); ctx.translate(0, 24); ctx.scale(1.3, 1.3); drawMonarchEyes(ctx); ctx.restore(); }
       } else {
