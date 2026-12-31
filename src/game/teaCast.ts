@@ -364,10 +364,10 @@ export const HOSTESS: GuardianCast = {
   stand(g) { const wide = span.now === SPANS.side, z = seated(g), H = H0(g), d = z ? z.side || 1 : 1; if (z) return { x: CX + d * (SEATS.off + (wide ? 150 : 96)), y: F - 168 }; return wide ? { x: CX + SPANS.side + SPANS.past + 58, y: F - 96 } : { x: CX + 138, y: H.y - 96 }; },
   // (her face, and all of her tables: one place that stands still, so a card finds room beside it at once and never has to move. It lay over her face, and ran from the cups; the real 5-10, 12-30)
   wants(g) {
-    const H = H0(g), top = H.y - 60, wide = span.now === SPANS.side, r = g.round; if (!(r instanceof Pours)) return [{ x0: CX - SEATS.off - 60, x1: CX + SEATS.off + 60, y0: top, y1: F + 10 }];
-    // (nor over the shelf they fly to)
-    const all = Array.from({ length: g.need }, (_, n) => shelf(n, g.need, wide)), box = (Q: typeof all) => ({ x0: Q[0].x - 26, x1: Q.at(-1)!.x + 26, y0: Q[0].y - (wide ? 40 : 190 /* (and upright the lights over it) */), y1: Q.at(-1)!.y + (wide ? 34 /* (the tag with her name stands over the card) */ : 14) });
-    return [{ x0: TEA.left - 34, x1: TEA.right + 34, y0: top, y1: TEA.tops[0] + 12 }, ...(wide ? [box(all.filter((q) => q.x < CX)), box(all.filter((q) => q.x > CX))] : [box(all)])];
+    const H = H0(g), top = H.y - 60, wide = span.now === SPANS.side, r = g.round, z = seated(g), need = z ? g.needs[1] : g.need;
+    // (nor over the shelf they fly to; in round three it hangs higher, sideways)
+    const up = z && wide ? LAST.lifts : 0, all = Array.from({ length: need }, (_, n) => shelf(n, need, wide)), box = (Q: typeof all) => ({ x0: Q[0].x - 26, x1: Q.at(-1)!.x + 26, y0: Q[0].y - up - (wide ? 40 : 190 /* (and upright the lights over it) */), y1: Q.at(-1)!.y - up + (wide ? 34 /* (the tag with her name stands over the card) */ : 14) });
+    return [r instanceof Pours ? { x0: TEA.left - 34, x1: TEA.right + 34, y0: top, y1: TEA.tops[0] + 12 } : { x0: CX - SEATS.off - 60, x1: CX + SEATS.off + 60, y0: top, y1: F + 10 }, ...(wide ? [box(all.filter((q) => q.x < CX)), box(all.filter((q) => q.x > CX))] : [box(all)])];
   },
   tugs: true, unstruck: true,
   /** (a cup can cost a heart from the moment it stands on the edge; till then nothing here can) */
