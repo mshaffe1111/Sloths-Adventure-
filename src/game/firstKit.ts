@@ -11,7 +11,7 @@ const FIRST_ONLY: ReadonlySet<string> = new Set(['log', 'logPush', 'seed', 'curt
 /** worlds whose own painted liana is not a single hanging vine to swing on (protoArt.ts drawSwingLianaArt): they swing on World 1's */
 export const SWING_LIANA_FROM_W1: ReadonlySet<number> = new Set([2, 9]);
 /** the worlds proved to do without it: every level built and asked, and levels of each played whole on the page with every picture followed to the screen (reference/qa-reports/ENG-W6LEAF/dead-kits/LIST.md H) */
-const PROVED: ReadonlySet<number> = new Set([2, 3, 4, 6, 7, 8, 9]);
+const PROVED: ReadonlySet<number> = new Set([2, 3, 4, 6, 7, 8, 9, 10]);
 /** a world that asks for World 1's sheet with every level: the first, one not proved, one with no kit, and one whose kit lacks more than those five (World 5: no bough, no climb) */
 const always = new Map<number, boolean>();
 export function leansOnFirst(w: number): boolean {
