@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+// @ts-expect-error (a plain script, no types)
+import { drawPart, drawWeight } from '../perf/drawparts.mjs';
 import { deal, dealBreaches, partSeconds, readTimes, runPart, UNTIMED, type Ran } from './testshards.ts';
 
 const TOOL = path.resolve('tools/engine/testshards.ts');
@@ -44,6 +46,14 @@ test('a part runs its heaviest file first, and every file even after a red one',
   const p = deal(W.files, W.n, times)[2], w = p.map((f) => times[f] ?? UNTIMED); assert.deepEqual(w, [...w].sort((a, b) => b - a));
   const seen: string[] = [], said: string[] = [], all = await runPart(p, 3, async (f): Promise<Ran> => { seen.push(f); return { file: f, ok: f !== p[1], why: 'x', seconds: 1, out: `out of ${f}` }; }, (l) => said.push(l));
   assert.deepEqual(seen, p); assert.equal(all.length, p.length); assert.ok(said.some((l) => l.startsWith(`== ${p[1]}`) && l.includes(`out of ${p[1]}`)), 'a red one is printed whole'); assert.ok(!said.some((l) => l.includes(`out of ${p[2]}`)));
+});
+test('the draw check in parts: gates.yml asks every one of them, and each stage of its list is in exactly one, the guardians that come into it dealt evenly; what is no part, or empty, is refused', () => {
+  const y = fs.readFileSync('.github/workflows/gates.yml', 'utf8'), job = /^ {2}drawcheck:\n[\s\S]*?(?=^ {2}\S)/m.exec(y)![0], k = Number(/^ {6}- run: node tools\/perf\/drawcheck\.mjs --part \$\{\{ matrix\.part \}\}\/(\d+)$/m.exec(job)![1]);
+  assert.deepEqual(JSON.parse(/^ {8}part: (\[[\d, ]+\])$/m.exec(job)![1]), Array.from({ length: k }, (_, i) => i + 1)); assert.equal(y.match(/drawcheck\.mjs/g)!.length, 1, 'nowhere else');
+  const list = (JSON.parse(fs.readFileSync('tools/perf/limits.json', 'utf8')) as { scenarios: string[] }).scenarios, herd = [...list, '3-10', '4-10', '5-10', '6-10', '7-10', '8-10', '9-10'];
+  for (const L of [list, herd]) { const p = Array.from({ length: k }, (_, i) => drawPart(L, `${i + 1}/${k}`)), w = p.map((q) => q.reduce((n, id) => n + drawWeight(id), 0)); assert.deepEqual(p.flat().sort(), [...L].sort()); assert.ok(Math.max(...w) - Math.min(...w) <= 2, w.join(' and ')); }
+  for (const bad of ['3/2', '0/2', '1', '', 'x/2', undefined]) assert.throws(() => drawPart(list, bad), /is no part/); assert.throws(() => drawPart(['1-1'], '2/2'), /empty/);
+  for (const a of [['--part'], ['--part', '3/2'], ['--parts', '1/2'], ['--part', '1/2', 'x']]) assert.equal(spawnSync(process.execPath, ['tools/perf/drawcheck.mjs', ...a], { encoding: 'utf8' }).status, 2, a.join(' '));
 });
 test('for real, on five small files: green, red, one that throws, one that runs no test, one that is not there', () => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'testshards-')), put = (n: string, s: string) => { fs.writeFileSync(path.join(d, n), s); return n; }, T = "import { test } from 'node:test';\n";
