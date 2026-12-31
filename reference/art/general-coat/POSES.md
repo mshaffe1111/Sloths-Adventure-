@@ -12,9 +12,9 @@ Our story paint has him in the coat 23 times: 12 as the war General (red eyes, p
 | **Carved, inside an aura** | rageblast, enrage3 | 2 | the aura from today's sheet. enrage3 shows his back today; we have no back of the coat, he would face us |
 | **No paint of ours** | knockback (thrown through the air), groundhit (down on his paws), defeat2 (on his back, feet up) | 3 | a buy, or do without, below |
 
-**Hours, all by one helper like me, $0:** about 6 to 8. The 28 above: parts are cut, 2 poses done; 26 more at 10 to 15 minutes each, 4.5 to 6.5 hours. Sheet, foot points, both ways up in the running game, tests: 1.5 hours. The two trial poses took about 15 minutes together once the parts were cut; the steps and leans are not tried, so their figure is a guess.
+**Hours, all by one helper like me, $0: about 2, say 3 to be safe.** By the clock tonight: taking him apart took 10 to 15 minutes, and the two trial poses about 2 minutes together (5:59 to 6:01 PM). 26 more at 2 to 4 minutes is 1 to 2 hours; sheet, foot points, both ways up in the running game and tests about 45 minutes. The steps and leans are not tried, so their part is a guess.
 
-**A buy, if Matt wants it: 4 pictures, about $1.30, cap $2.** An open roaring mouth (we have none; for roar and knockback), and the three in the last row. Reckoned at 4 takes each, 81 to 104 seconds a take, at the price in HF-SPEND.md for 12-01 and 12-02. Plus about an hour to cut them in.
+**A buy, if Matt wants it: 4 pictures, about $1.30, cap $2.** An open roaring mouth (we have none; for roar and knockback), and the three in the last row. Reckoned at 4 takes each, 81 to 104 seconds a take, at the price in HF-SPEND.md for 12-01 and 12-02. Plus about 15 to 30 minutes to cut them in.
 **Without it, $0:** he roars with his mouth shut (weak: it is his war cry), is knocked back leaning instead of flying, goes from his knees (crippled) straight to lying (defeat1), and skips the two between.
 
 What to know before saying yes:
