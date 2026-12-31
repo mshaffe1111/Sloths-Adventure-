@@ -2,7 +2,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BOUGH, COURSES, JACK, LEAP, Leaps, LUNCH, POOL, Pokes, REAVER_ROW, REAVER_TOY, reaverLayout } from './direct/lunchHarness.ts';
+import { BOUGH, COURSES, JACK, LEAP, Leaps, LUNCH, POOL, onSpear, Pokes, REAVER_ROW, REAVER_TOY, reaverLayout } from './direct/lunchHarness.ts';
 import { FOOD } from './lunchArt.ts';
 import { guardianFaults, type GuardDoes, type GuardHim, type GuardTell } from './guardian.ts';
 import { GUARD_HANDS, guardianPlay, guardianToy, type GuardHand } from './guardianPlay.ts';
@@ -51,4 +51,9 @@ test('course two: who runs off the small root as it opens loses nothing (its fir
   const set = (x?: number) => { const T = guardianToy(REAVER_TOY, reaverLayout, 'normal'), e = T.sim.e as unknown as { viewCssW: number; viewCssH: number; applyZoom?: () => void; pieceHost: never }; Object.assign(e, { viewCssW: 844, viewCssH: 390 }); e.applyZoom?.(); T.q.resume(e.pieceHost, [1]); if (x !== undefined) { for (let i = 0; i < 200 && T.q.g.part !== 'plays'; i++) T.sim.frame({}); T.sim.stand(COURSES[1].x + x, POOL.y - POOL.bank); } return T; };
   for (const way of ['left', 'right'] as const) { const T = set(); let falls = 0; for (let i = 0; i < 30 * 3 && !falls; i++) { T.glass(true); T.sim.frame({ [way]: true }); falls = T.q.g.count[1].misses; } assert.equal(falls, 1, way); assert.equal(T.q.g.count[1].hearts, 0, way); }
   for (const x of [-330, -290, 290, 330]) { const r = play('normal', { late: 0.5, seed: 1 }, { on: set(x), from: 1, one: true, most: 60 }); assert.ok(r.won, `${x}`); assert.equal(r.rounds[1].misses, 0, `${x}`); }
+});
+test('a round that is given goes from one picture to the next in small steps (ENG-W5H\'s film, 12-31): in one and two the fruits fall one after the other and only then are on his spear; in three he comes down, looks, and gets the jackfruit himself before the end is on, and nothing of him or of it jumps', () => {
+  const give = (round: number) => { const T = guardianToy(REAVER_TOY, reaverLayout, 'easy'), g = T.q.g; if (round) T.q.resume((T.sim.e as unknown as { pieceHost: never }).pieceHost, [round]); for (let i = 0; i < 30 * 12; i++) T.sim.frame({}); assert.equal(g.part, 'plays'); assert.equal(g.i, round); for (let i = 0; i < 30 * 90 && !g.count[round].given; i++) T.sim.frame({}); assert.ok(g.count[round].given); return T; };
+  for (const round of [0, 1]) { const T = give(round), r = T.q.g.round as Pokes; const had = r.fruits.filter((f) => f.is === 'his').length; assert.ok(had < 2 && r.fruits.every((f) => f.is === 'falls' || f.is === 'his'), r.fruits.map((f) => f.is).join()); let was = had, steps = had; for (let i = 0; i < 30 * 5 && T.q.g.i === round; i++) { const n = onSpear(T.q.g).length - 3 * round; assert.ok(n - was <= 1, `${n - was} at once`); steps += n - was; was = n; T.sim.frame({}); } assert.equal(steps, 3); }
+  const T = give(2), g = T.q.g, r = g.round as Leaps; assert.equal(g.part, 'end'); assert.equal(onSpear(g).length, 6, 'he has not got it yet'); let J = r.jack(), x = r.x, out = r.out, n = 0; for (; !r.scene!.over && n < 90; n++) { T.sim.frame({}); const K = r.jack(); assert.ok(Math.hypot(K.x - J.x, K.up - J.up) < 16, `the fruit ${Math.hypot(K.x - J.x, K.up - J.up)}`); assert.ok(Math.abs(r.x - x) < 40 && Math.abs(r.out - out) < 40, `he: ${r.x - x}, ${r.out - out}`); J = K; x = r.x; out = r.out; } assert.ok(n > 30 && n < 60, `${n}`); assert.ok(Math.abs(J.x) < 1); assert.equal(onSpear(g).length, 7); for (let i = 0; i < 30 * 20; i++) T.sim.frame({}); assert.equal(g.part as string, 'over');
 });

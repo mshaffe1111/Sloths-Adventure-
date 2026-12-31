@@ -51,7 +51,7 @@ export const LANDS = 0.93; const SITS = 0.52;
 /** he blinks now and then, but never as he aims */
 const faceOf = (look: Look, t: number): LunchPic => (look === 'up' && t % 3.7 < 0.13 ? 'head-blink' : FACE[look]);
 /** himself, out of the water so far: the rest of him through it, solid, down to his feet; a napkin round his neck, his arm up with the spear, its point `spear` px over the water. `kicks`: he hangs on it by both paws, and `spear` is where it goes into the fruit */
-export function drawReaver(c: G, x: number, y: number, out: number, o: { t: number; faces: 1 | -1; spear: number; looks: Look; kicks: boolean; sits: number; /** so much bigger than he is drawn here */ k: number; /** his body is on this side of the spear */ side: 1 | -1 }): void {
+export function drawReaver(c: G, x: number, y: number, out: number, o: { t: number; faces: 1 | -1; spear: number; /** the spear is in his hand (0..1) */ armed: number; looks: Look; kicks: boolean; sits: number; /** so much bigger than he is drawn here */ k: number; /** his body is on this side of the spear */ side: 1 | -1 }): void {
   if (!lunchIn()) return; const u = NOON * o.k, cy = y - out + 18 * o.k, face = faceOf(o.looks, o.t);
   if (o.kicks || o.sits > 0) {
     if (o.sits > LANDS) { const h = y - 106; c.save(); c.beginPath(); c.rect(x - 130, y - 280, 260, 244); c.clip(); lunchPic(c, 'sit', x, h, SITS); c.restore(); lunchPic(c, 'napkin', x, h, SITS); lunchPic(c, face, x, h + 1.4 * Math.sin(o.t * 7), SITS); return; }
@@ -61,11 +61,11 @@ export function drawReaver(c: G, x: number, y: number, out: number, o: { t: numb
     him(y - 900, o.sits > 0.3 ? y - 36 : y, false); if (o.sits <= 0.3) him(y, y + 344, true);
     c.save(); c.translate(x, top); c.rotate(swing); c.translate(-x, -top); lunchPic(c, 'napkin', x, cy, u); lunchPic(c, face, x, cy, u); c.restore(); return;
   }
-  const arm = o.spear > 0 ? 'arm-up' : 'arm-low', low = under(arm), sway = 0.02 * Math.sin(o.t * 1.7);
+  const a = o.spear > 0 ? o.armed : 0, arm = a > 0.5 ? 'arm-up' : 'arm-low', low = under(arm), sway = 0.02 * Math.sin(o.t * 1.7);
   // (under the water: all of him but his head, green with it, once baked)
   c.save(); c.beginPath(); c.rect(x - 260 * u, y, 520 * u, 344); c.clip(); c.translate(x, cy); c.rotate(sway); c.scale(o.side, 1); if (low) c.drawImage(low, UNDER.x * u, UNDER.y * u, UNDER.w * u, UNDER.h * u); c.globalAlpha *= 0.72; lunchPic(c, face, 0, 0, u); c.restore();
-  if (o.spear > 0) shaftDown(c, x - LINE * u * o.side, y - o.spear - 14, y, u, o.side);
-  c.save(); c.beginPath(); c.rect(x - 260 * u, y - 900, 520 * u, 900); c.clip(); c.translate(x, cy); c.rotate(sway); c.scale(o.side, 1); lunchPic(c, 'body-noon', 0, 0, u); lunchPic(c, arm, 0, 0, u); lunchPic(c, 'napkin', 0, 0, u); lunchPic(c, face, 0, 0, u); c.restore();
+  const was = c.globalAlpha; if (o.spear > 0) { c.globalAlpha = was * a; shaftDown(c, x - LINE * u * o.side, y - o.spear - 14, y, u, o.side); c.globalAlpha = was; }
+  c.save(); c.beginPath(); c.rect(x - 260 * u, y - 900, 520 * u, 900); c.clip(); c.translate(x, cy); c.rotate(sway); c.scale(o.side, 1); lunchPic(c, 'body-noon', 0, 0, u); if (a < 1) { c.globalAlpha = was * (1 - a); lunchPic(c, 'arm-low', 0, 0, u); } if (a > 0) { c.globalAlpha = was * a; lunchPic(c, 'arm-up', 0, 0, u); } c.globalAlpha = was; lunchPic(c, 'napkin', 0, 0, u); lunchPic(c, face, 0, 0, u); c.restore();
 }
 /** it stands in the fruit whose lower edge is at y0: a dark place, and shaft from there to y1 */
 function stuck(c: G, x: number, y0: number, y1: number, k: number): void { if (y1 <= y0) return; c.fillStyle = '#4d4517'; c.beginPath(); c.ellipse(x, y0, 11, 4.6, 0, 0, 7); c.fill(); shaftOnly(c, x, y0, y1, k); }
