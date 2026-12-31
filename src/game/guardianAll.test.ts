@@ -15,6 +15,7 @@ import { type Pad, RealPlay } from './realPlay.ts';
 import { THORNBARK_LEVEL } from './secret.ts';
 import { withSetting } from './settingDials.ts';
 import { GUARDIAN_TOY, guardianLayout } from './direct/guardianHarness.ts';
+import { GameEngine } from './engine.ts';
 import { guardianToy } from './guardianPlay.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { generateAllLevels } from './worldsData.ts';
@@ -43,14 +44,26 @@ const against = (T: { sim: RealPlay; q: GuardianPiece }, round: number, secs: nu
 test('there is at least one, and each says when he only winds up (GuardianCast.winds)', () => {
   assert.ok(IDS.length > 0, 'no level with a guardian on the base'); for (const id of IDS) { const q = real(id).q; assert.equal(typeof GUARDIANS[q.g.row.cast].winds, 'function', `${id}: his cast does not say when he only winds up. Give it \`winds: (g) => ...\`: true while nothing he does can cost a heart yet`); }
 });
+/** he who says it stands in the picture and it hangs over him there (GuardianCast.voice): then it never goes to the page. The place it names has to be in the picture too, in the step the line begins (ENG-W5H's three conditions, 12-31) */
+const inPicture = (sim: RealPlay, q: GuardianPiece, who: string | undefined) => { const at = q.voiced(who as never), c = (sim.e as unknown as { camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }).camera; return !!at && at.x > c.x && at.x < c.x + c.viewportWidth && at.y > c.y && at.y < c.y + c.viewportHeight; };
+/** who does nothing in this round, for sixty seconds of it: the lines that were kept back, and whether he was helped, or the round went on. Whose words hang in the picture is asked with the phone held so, and its camera going */
+const listens = (id: string, round: number, held: readonly [number, number] | null) => {
+  const { sim, q, said } = real(id), g = q.g, e = sim.e as unknown as { updateCamera(dt: number): void }; if (held) { Object.assign(e, { viewCssW: held[0], viewCssH: held[1], introT: 99 }); (sim.e as unknown as { applyZoom(): void }).applyZoom(); }
+  if (round) q.resume(hostOf(sim), [round]); const words: string[] = [], kept: string[] = [], helped = () => words.some((w) => g.row.words.some((r) => r.when === 'help' && r.text === w));
+  // (sixty seconds of the round itself: a frame may stand still while he is not where it is played, 2-10's back)
+  for (let i = 0, n = 0; i < 30 * 200 && n < 30 * 60 && g.i === round && !helped(); i++) { if (g.part === 'plays') n++; thumb(sim); sim.p.hp = 5; sim.frame({}); if (held) CAMERA.call(e, 1 / 30); const w = g.word?.word; if (w && (w.who ?? 'guardian') !== 'guardian' && !words.includes(w.text)) { words.push(w.text); if (!said.some((q) => q.text === w.text && q.through) && !inPicture(sim, q, w.who)) kept.push(w.text); } }
+  return { kept, helped: helped() || g.i !== round };
+};
+const CAMERA = (GameEngine.prototype as unknown as { updateCamera(dt: number): void }).updateCamera, HELD = [[390, 844], [844, 390]] as const, voices = (id: string) => !!GUARDIANS[real(id).q.g.row.cast].voice;
 test('on a fresh phone: what Dot or Pokey says is let through by the page, and who does nothing is helped in every round, on both settings', () => {
-  for (const id of IDS) for (const s of ['normal', 'easy'] as const) withSetting(s, () => { for (const round of [0, 1, 2]) {
-    const { sim, q, said } = real(id), g = q.g; if (round) q.resume(hostOf(sim), [round]); const words: string[] = []; let lost = 0;
-    // (sixty seconds of the round itself: a frame may stand still while he is not where it is played, 2-10's back)
-    for (let i = 0, n = 0; i < 30 * 200 && n < 30 * 60 && g.i === round && !words.some((w) => g.row.words.some((r) => r.when === 'help' && r.text === w)); i++) { if (g.part === 'plays') n++; thumb(sim); sim.p.hp = 5; sim.frame({}); const w = g.word?.word; if (w && (w.who ?? 'guardian') !== 'guardian' && !words.includes(w.text)) { words.push(w.text); /* (or he who says it stands in the picture, and it hangs over him there: GuardianCast.voice) */ if (!said.some((q) => q.text === w.text && q.through) && !q.voiced(w.who)) lost++; } }
-    assert.equal(lost, 0, `${id} ${s} round ${round + 1}: said, and the page keeps it back: ${words.filter((w) => !said.some((q) => q.text === w && q.through)).join(' | ')}`);
-    if (g.i === round) assert.ok(words.some((w) => g.row.words.some((r) => r.when === 'help' && r.text === w)), `${id} ${s} round ${round + 1}: sixty seconds of nothing, and no help`);
+  for (const id of IDS) for (const s of ['normal', 'easy'] as const) withSetting(s, () => { for (const held of voices(id) ? HELD : [null]) for (const round of [0, 1, 2]) {
+    const r = listens(id, round, held); assert.deepEqual(r.kept, [], `${id} ${s} round ${round + 1}${held ? `, ${held.join(' x ')}` : ''}: said, and the page keeps it back, nor does it hang in the picture`);
+    assert.ok(r.helped, `${id} ${s} round ${round + 1}: sixty seconds of nothing, and no help`);
   } });
+});
+test('PLANT: a line that hangs over somebody outside the picture is a line kept back, both ways up', () => {
+  const id = IDS.find(voices)!, C = GUARDIANS[real(id).q.g.row.cast] as { voice?: unknown }, was = C.voice; assert.ok(was, 'one at least speaks in the picture');
+  try { for (const held of HELD) { C.voice = () => ({ x: -9999, y: 0 }); assert.equal(listens(id, 0, held).kept.length, 1, held.join(' x ')); C.voice = () => null; const r = listens(id, 0, held); assert.deepEqual(r, { kept: [], helped: true }, 'nobody in the picture: it goes to the page'); } } finally { C.voice = was; }
 });
 test('nobody is hurt by touching him, nor while he only winds up: a heart goes at a miss of the round alone', () => {
   let hearts = 0; for (const id of IDS) for (const paces of [false, true]) for (const round of [0, 1, 2]) { const T = real(id), r = against(T, round, 75, paces); hearts += r.out.length; assert.ok(r.touched > 0.1, `${id} round ${round + 1}: the hand never stood against him (${r.touched.toFixed(2)}): is something in its way? If nobody can ever get to him, his cast says outOfReach`); if (GUARDIANS[T.q.g.row.cast].outOfReach) assert.equal(r.near, 0, `${id} round ${round + 1}: his cast says outOfReach, and he was reached`); assert.deepEqual(r.out.filter((q) => !q.miss || q.wound), [], `${id} round ${round + 1}: hurt without a miss, or in a wind-up`); }
