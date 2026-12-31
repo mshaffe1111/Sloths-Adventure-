@@ -427,6 +427,14 @@ export function drawTraps(ctx: CanvasRenderingContext2D, traps: readonly TrapSta
   }
 }
 
+/** a hive by itself for a picture (How to Play): its foot's middle at (x, y), hanging on its strand from `tie`, or down and cracked, turned `rot`; `since` it came down its bees are out */
+export function drawHive(ctx: CanvasRenderingContext2D, x: number, y: number, tie: number | null, rot: number, since = -1): void {
+  const n: W1TrapPiece = tie === null ? 'hiveDown' : 'hiveHang', f = W1_TRAP_FRAMES[n], k = unit(n);
+  if (tie !== null) strand(ctx, x, tie, y - f.h * k + 4);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); piece(ctx, n, f.w / 2, f.h, k); ctx.restore();
+  if (since >= 0) bees(ctx, { loadX: x } as TrapPost, { dir: 1 } as TrapLayout, { t: since, y } as TrapState);
+}
+
 /** Matt's bees: four buzz out of the crack, circle the animal under the hive for two seconds, then drift off away from Pokey and fade */
 function bees(ctx: CanvasRenderingContext2D, p: TrapPost, lay: TrapLayout, tr: TrapState): void {
   const f = W1_TRAP_FRAMES.bee;

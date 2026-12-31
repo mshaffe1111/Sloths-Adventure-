@@ -562,6 +562,25 @@ async function walk(browser, base, save, size, devBase) {
     const tabs = page.locator('[role=dialog] [role=tab], .jr-intro-tabs [role=tab]');
     const n = await tabs.count();
     for (let i = 1; i < n; i++) { await tabs.nth(i).evaluate((e) => e.click()); await settle(); await judge(`how to play: tab ${i + 1}`); }
+    // (every chapter, and on the finished save, where every page is open, every page of it: 12-30, eight new ones came in and none was looked at)
+    if (await page.locator('.jr-chapters').count()) {
+      const chapters = await page.locator('.jr-ch').count();
+      for (let c = 0; c < chapters; c++) {
+        await page.locator('.jr-ch').nth(c).evaluate((e) => e.click());
+        await settle();
+        const name = (await page.locator('.jr-ch-name').nth(c).innerText()).trim();
+        await judge(`how to play: ${name}`);
+        if (save !== 'done' || !(await page.locator('.jr-tile').count())) continue;
+        await click('.jr-tile >> nth=0');
+        for (let i = 0; i < 20; i++) {
+          await judge(`how to play: ${name}, ${(await page.locator('.jr-page-title').innerText()).trim()}`);
+          const next = page.locator('.jr-nav .ui-btn-gold:not([disabled])');
+          if (!(await next.count())) break;
+          await next.evaluate((e) => e.click());
+          await settle();
+        }
+      }
+    }
   });
 
   // the World Map: every world, then the Worlds pop-up

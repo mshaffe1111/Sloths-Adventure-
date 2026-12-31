@@ -1,0 +1,45 @@
+draw check: 6-65, 6-66, 6-67, 6-83, 6-5, 1-4 at q0, upright and sideways, 4 spots each
+[land 19:33:36] 6-65 land 38s 4 spots, 33 counted frames, 83 sites 
+[port 19:33:37] 6-65 port 39s 4 spots, 33 counted frames, 79 sites 
+[land 19:34:11] 6-66 land 35s 4 spots, 33 counted frames, 71 sites 
+[port 19:34:13] 6-66 port 36s 4 spots, 32 counted frames, 68 sites 
+[land 19:34:50] 6-67 land 39s 4 spots, 32 counted frames, 78 sites 
+[port 19:34:53] 6-67 port 40s 4 spots, 32 counted frames, 70 sites 
+[land 19:35:24] 6-83 land 34s 4 spots, 32 counted frames, 92 sites 
+[port 19:35:30] 6-83 port 37s 4 spots, 32 counted frames, 87 sites 
+[land 19:36:01] 6-5 land 37s 4 spots, 32 counted frames, 107 sites 
+[port 19:36:05] 6-5 port 35s 4 spots, 32 counted frames, 84 sites 
+[land 19:36:37] 1-4 land 36s 4 spots, 34 counted frames, 114 sites 
+[port 19:36:42] 1-4 port 37s 4 spots, 32 counted frames, 107 sites 
+
+✓ 6-65 port
+✓ 6-66 port
+✓ 6-67 port
+✓ 6-83 port
+✓ 6-5 port
+✓ 1-4 port
+  note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/vineFieldArt.ts:411 (drawGateLock) 0.50/frame  | ctx.drawImage(im, tie.x - kx + jx, knotY - ky * stretch, tw, th * stretch);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 6-65 land
+✓ 6-66 land
+  note shrunkOver2_5x 2.00 at spot 3 (x 2620) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.48/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 6-67 land
+✓ 6-83 land
+✓ 6-5 land
+  note shrunkOver2_5x 5.00 at spot 2 (x 12895) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 1-4 land
+  note shrunkOver2_5x 6.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/sheetBake.ts:126 (drawSheet) 1.53/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.94/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/vineFieldArt.ts:411 (drawGateLock) 0.47/frame  | ctx.drawImage(im, tie.x - kx + jx, knotY - ky * stretch, tw, th * stretch);
+      src/game/vineFieldArt.ts:191 (fluff) 0.18/frame  | ctx.drawImage(im, -w / 2, -h / 2, w, h);
+
+played 12 of 12 asked (scenario x orientation)
+
+PASS (248 s; raw results in /tmp/drawcheck-giKQSx)
+DRAW EXIT 0

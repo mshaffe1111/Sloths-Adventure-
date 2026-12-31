@@ -108,6 +108,8 @@ export class InputEngine {
   public branchTurns(): boolean { return this.branchAsk !== null && this.branchAsk !== 'stay' && this.branchAsk !== 'drop'; }
   /** a press is on its way: a finger that may yet be one, or one the engine has not taken */
   public branchPress(): boolean { return this.branchAsk !== null || !!this.pressing?.(); }
+  /** (ENG-W6MUD) a tap is worth something to him here (StagePiece.tapSlides; touchGestures.ts slidTap) */
+  public tapSlides = false;
   /** the engine says, every frame: a mega punch can start (it is not cooling down), so a held thumb only announces one that will happen */
   public megaReady = true;
   /** (ENG-W6LEAF) the glass watched, nothing taken from it: a thumb on it, a thumb pulled down (stick.ts) */
@@ -398,6 +400,7 @@ export class InputEngine {
     this.state.touchHold = false;
     this.onSwing = false;
     this.inCover = false;
+    this.tapSlides = false;
     this.state.left = false;
     this.state.right = false;
     this.state.up = false;

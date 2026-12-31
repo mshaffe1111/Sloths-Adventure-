@@ -64,7 +64,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '4-D': C('Still Here', 'Meeca\'s note came out through the gap as wide as a folded letter. A white feather stayed behind on the thorns.'),
   '4-6': C('A Silver Scale', 'A fish scale as big as your hand, stuck to the rock where she pulled out of her dive.'),
   '4-7': C('A Green Belly', 'Moss stains all down your front. The mountain came with you to the very edge.'),
-  '4-8': C('Eaglets', 'Her chicks peek over the nest. They\'ve never seen a sloth before.'),
+  '4-8': C('Fruit Skins', 'A heap of fruit skins where the lookout sat. He wasn\'t mean. He was hungry.'),
   '4-9': C('Talon Gouges', 'Fresh talon marks on the rock. The Sovereign lands here.'),
   '4-10': C('On the Ground', 'The Sky Sovereign stands on the ground and looks at it as if it might bite.'),
   // ── World 5 · Orchid Sanctuary: her five warnings, cut with a hairpin as she ran
@@ -117,11 +117,11 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '9-2': C('Warm Rock', 'The rock is warm through your paws. Keep moving.'),
   '9-3': C('Embers', 'Embers drift up through the canopy and go out in the leaves.'),
   '9-4': C('A Doormat', 'A doormat at the edge of the lava. WELCOME, it says, and then, smaller, GO AWAY.', { title: 'Seven Lanterns', text: 'Seven lanterns by the road, a flower in each. It flies to whoever lights it.' }),
-  '9-5': C('The Mountain Breathes', 'The vents breathe out, and in, and out. The mountain is asleep. Mostly.'),
+  '9-5': C('Cooled Steps', 'The lava cooled into steps here, as if it wanted to help.'),
   '9-6': C('A Lantern Stake', 'An old lantern stake in the ash. The soldiers camped here weeks ago.'),
-  '9-7': C('Cooled Steps', 'The lava cooled into steps here, as if it wanted to help.'),
+  '9-7': C('The Mountain Breathes', 'The vents breathe out, and in, and out. The mountain is asleep. Mostly.'),
   '9-8': C('Too Much Thread', 'Pell\'s thread runs off toward the fortress. He bought a great deal of it.'),
-  '9-9': C('One Teacup', 'A single teacup on a rock, freshly dusted. Somebody has been tidying.'),
+  '9-9': C('One Sock', 'One very large sock, folded. Somebody started to tidy, and gave up.'),
   '9-10': C('Two Cups', 'The Drake asks you to bring tea next time. Two cups.'),
   // ── World 10 · Stormy Highlands
   '10-1': C('The Netting', 'The iron thorns hum in the wind, from the ground up into the clouds.'),

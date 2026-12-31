@@ -561,7 +561,9 @@ test('a row or an arc of flowers is one species', () => {
       taken.set(x.worldIndex, n + 1);
       return n < 7;
     });
-  for (const l of sample) for (const v of VARIANTS.slice(0, 2)) {
+  // (and since 12-30 the third of this file's fixed layouts as well: World 9's levels are being laid by hand too; 9-5 and 9-9 gone, two layouts gave 139, and with 9-6 and 9-7 gone 108. Three give 218 and 170. The same bar, more rows;
+  //  the lead's ruling, 2:12 PM 12-30, as on 12-23 and 12-26. 150 and 3% as they were)
+  for (const l of sample) for (const v of VARIANTS) {
     const s = stage(l, v);
     const fl = s.collectibles.filter((c) => c.type === 'flower' || c.type === 'leaf').sort((a, b) => a.x - b.x);
     for (let i = 1; i < fl.length; i++) {

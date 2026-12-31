@@ -417,11 +417,21 @@ export interface Box {
   y1: number;
   /** upright, the box's foot stands this far down the view (0..1): over a drop, the way he goes has the screen and not the drop */
   foot?: number;
+  /** what it shows is far off (FocusBox.far) */
+  far?: true;
+  /** the view may move in this far for it (stagePiece.types.ts FocusBox.close) */
+  close?: number;
+  /** this far under the screen's top, css px (FocusBox.band) */
+  band?: number;
   still?: true | 'both';
   /** the view may open this wide for it (stagePiece.types.ts FocusBox.wide) */
   wide?: number;
   /** how fast it opens and closes for it (FocusBox.rate) */
   rate?: number;
+  /** this far up or down a frame at the most, for it (FocusBox.step) */
+  step?: number;
+  /** he may go down to the picture's very foot in it (FocusBox.low) */
+  low?: true;
 }
 
 /** what to show of a landing at (x, y): the first of the ledge past it, and the space over it he comes down through. (Upright the

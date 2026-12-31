@@ -128,8 +128,7 @@ const Extras: React.FC = () => (
     <section className="htp-sec">
       <h3 className="ui-label">Each stage</h3>
       <p className="ui-copy">
-        Every stage ends at an <b>exit shrine</b>. Some ask for something first, like petals to gather or snakes to beat: the yellow count at the top right shows how many. The last stage of every
-        world is a <b>boss</b>.
+        Most stages end at an <b>exit shrine</b>. Some ask for something first, like petals to gather: the yellow count at the top right shows how many. A few end by themselves, when what you came for is done. The last stage of every world has a <b>guardian</b>.
       </p>
     </section>
     <section className="htp-sec">
@@ -142,8 +141,7 @@ const Extras: React.FC = () => (
     <section className="htp-sec">
       <h3 className="ui-label">Stars for a stage</h3>
       <p className="ui-copy">
-        <b>One star</b> for clearing it. <b>Two</b> for keeping at least half your hearts, or beating the target time. <b>Three</b> for losing no life, keeping most of your hearts, and being quick (or
-        collecting nearly everything).
+        <b>One star</b> for finishing. <b>Two</b> for keeping at least half your hearts, or beating the clock where there is one. <b>Three</b> for losing no life, keeping most of your hearts, and doing it well: being quick, or gathering nearly everything, or something kind that the stage only hints at.
       </p>
     </section>
     <section className="htp-sec">
@@ -259,6 +257,26 @@ export const HowToPlay: React.FC<Props> = ({ onClose, intro = false }) => {
     else onClose();
   });
 
+  // there is more under the edge: the page fades out there until he has scrolled to its end
+  const [more, setMore] = React.useState(false);
+  React.useEffect(() => {
+    const m = mainRef.current;
+    if (!m) return;
+    const look = () => setMore(m.scrollHeight - m.scrollTop - m.clientHeight > 8);
+    look();
+    const sizes = new ResizeObserver(look);
+    sizes.observe(m);
+    for (const c of m.children) sizes.observe(c);
+    m.addEventListener('scroll', look, { passive: true });
+    return () => { sizes.disconnect(); m.removeEventListener('scroll', look); };
+  }, [view, short]);
+
+  // the chapter that is open stays in sight in the row of chapters (upright it scrolls sideways)
+  const stripRef = React.useRef<HTMLElement>(null);
+  React.useEffect(() => {
+    stripRef.current?.querySelector('.jr-ch.on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [ch, view.kind, short]);
+
   const total = PAGES.length;
   const have = open.size;
   const newIn = (c: ChapterId) => chapterPages(c).filter((p) => fresh.has(p.id) && !looked.has(p.id)).length;
@@ -314,7 +332,7 @@ export const HowToPlay: React.FC<Props> = ({ onClose, intro = false }) => {
           </div>
         ) : (
           <div className="jr-split">
-            <nav className="jr-chapters" aria-label="Chapters">
+            <nav className="jr-chapters" aria-label="Chapters" ref={stripRef}>
               {CHAPTERS.map((c) => {
                 const ps = chapterPages(c.id);
                 const n = ps.filter((p) => open.has(p.id)).length;
@@ -337,7 +355,7 @@ export const HowToPlay: React.FC<Props> = ({ onClose, intro = false }) => {
               </button>
             </nav>
 
-            <div className="jr-main" ref={mainRef}>
+            <div className={`jr-main${more ? ' more' : ''}`} ref={mainRef}>
               {view.kind === 'extras' && <Extras />}
               {view.kind === 'chapter' && (
                 <div className="jr-grid">

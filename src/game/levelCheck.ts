@@ -12,6 +12,7 @@ import { dugView, dugWalls } from './dugView.ts';
 import { faceView } from './faceView.ts';
 import { stickView } from './stickInsect.ts'; // (ENG-W9FIRE)
 import { floorOf, mothRides } from './mothReach.ts'; // (ENG-W5F)
+import { bentTreeView } from './bentTreeView.ts'; // (ENG-STEPFOOT)
 import { riseRides } from './riseReach.ts'; // (ENG-W5G)
 import { swoopView } from './swoopView.ts'; // (ENG-SWIM)
 import { troopView } from './troopView.ts'; // (ENG-W5E)
@@ -98,8 +99,11 @@ import { SLOT, STEP_WALK, THIN_STEP, walkUnder } from './walkBand.ts';
 import { asIfThere } from './comesAndGoes.ts'; // (ENG-W5H)
 import { hallView } from './hallView.ts';
 import { behindView } from './behindView.ts'; // (ENG-W5D)
+import { hoardView } from './hoardView.ts'; // (ENG-W6MUD)
+import { flipsView } from './flipsView.ts'; // (ENG-W5H)
 import { climbView, throwReach } from './climbView.ts'; // (ENG-W6LEAF)
 import { WOOD } from './woodVoice.ts';
+import { coatView } from './coatView.ts'; // (ENG-W9HEAT)
 import { stickLinks, stickTakes } from './stickReach.ts'; // (ENG-W6LEAF)
 import { sleeperView, sleeperWalls } from './sleeperView.ts'; // (ENG-W6HERD)
 import { wallOpeners, type Opener } from './wallOpeners.ts'; // (ENG-W6HERD)
@@ -838,12 +842,16 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
   if (stage.dream) return dreamCheck(stage, opts, validateStage, (a, b) => jumpOK(a, b).ok, (st) => walkUnderSlotsAll(st).filter((q) => !SLOT_KNOWN.has(q.id)));
   // (steps and pads that come and go are a way on, and only those: comesAndGoes.ts, ENG-W5H)
   stage = asIfThere(stage);
+  stage = coatView(stage); // (ENG-W9HEAT: who sleeps in his coat is a step, where he will lie: coatView.ts)
   stage = climbView(stage); // (ENG-W6LEAF: the stones that climb with him, and the noses that sneeze: climbView.ts)
   stage = behindView(stage); // (ENG-W5D: the seesaws that throw him and the buds that open, behindView.ts)
+  stage = hoardView(stage); // (ENG-W6MUD: the doors his things open and the ropes he lets down, hoardView.ts)
+  stage = flipsView(stage); // (ENG-W5H: the walls that carry him from road to road, flipsView.ts)
   stage = sleeperView(stage); // (ENG-W6HERD: the rooms of the stones that sleep, played through as they are laid: sleeperView.ts)
   if (stage.rollers?.length) { const whole = sleeperWalls(stage); if (whole.length) opts = { ...opts, whole: [...(opts.whole ?? []), ...whole] }; }
   stage = swimView(neighbourView(driftView(stage))); // (ENG-SWIM: clear water is a floor to him, openWater.ts; ENG-W6HERD: and the backs that carry him, neighbours.ts; ENG-W6BASKET: and the raft that drifts)
   stage = swoopView(stage); // (ENG-SWIM: a flight, flown: swoopView.ts)
+  stage = bentTreeView(stage as never) as never; // (ENG-STEPFOOT: trees that throw him, thrown: bentTreeView.ts)
   stage = stickView(stage); // (ENG-W9FIRE: a branch that is somebody and walks, with him on it: stickInsect.ts)
   stage = troopView(stage); // (ENG-W5E: thrown from hands to hands: troopView.ts)
   stage = chairView(stage as never) as never; // (ENG-W6LIGHTS: the chairs of a wall, out, chairWall.ts)

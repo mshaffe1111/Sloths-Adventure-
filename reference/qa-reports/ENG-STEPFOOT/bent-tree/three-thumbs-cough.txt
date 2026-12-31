@@ -1,0 +1,40 @@
+before the stake ends after three misses:
+sideways rough late: DONE in 19 s, 3 throws (0 into the leaves), misses by tree 1 0; he is 37 px on the glass at the least; ledge or tree out of the picture as he lets go: 0; throws after three misses: 0; he was not whole in the picture 0 of 892 looks
+   1:1.10- 1:1.42+ 2:1.42+
+upright rough late: DONE in 19 s, 3 throws (0 into the leaves), misses by tree 1 0; he is 52 px on the glass at the least; ledge or tree out of the picture as he lets go: 0; throws after three misses: 0; he was not whole in the picture 0 of 872 looks
+   1:1.10- 1:1.41+ 2:1.40+
+upright rough child: DONE in 19 s, 3 throws (0 into the leaves), misses by tree 1 0; he is 52 px on the glass at the least; ledge or tree out of the picture as he lets go: 0; throws after three misses: 0; he was not whole in the picture 0 of 876 looks
+   1:1.05- 1:1.43+ 2:1.36+
+sideways rough child: DONE in 19 s, 3 throws (0 into the leaves), misses by tree 1 0; he is 37 px on the glass at the least; ledge or tree out of the picture as he lets go: 0; throws after three misses: 0; he was not whole in the picture 0 of 904 looks
+   1:1.08- 1:1.41+ 2:1.43+
+upright wild FAIL not done in 300 s
+   1:1.15- 1:0.79- 1:0.59- 1:0.55= 1:0.81- 1:1.43+ 2:1.21- 1:0.47- 1:0.14= 1:1.44- 1:0.30- 1:0.70- 1:1.02- 1:1.43+ 2:0.62- 1:1.00- 1:1.34+ 2:0.00= 2:0.52- 1:1.33+ 2:0.47- 1:1.07- 1:1.10- 1:0.55- 1:0.97- 1:0.81- 1:0.96- 1:1.20- 1:0.62- 1:0.80- 1:0.25- 1:0.91- 1:0.10= 1:0.62- 1:0.25- 1:0.89- 1:1.29- 1:0.83- 1:1.30- 1:0.89- 1:1.00- 1:0.92- 1:1.14- 1:1.00- 1:0.72- 1:0.23- 1:1.10- 1:1.37+ 2:0.19= 2:0.49- 1:0.32= 1:0.81- 1:1.00- 1:1.00- 1:1.0
+sideways wild FAIL not done in 300 s
+   1:1.33+ 2:0.64- 1:1.00- 1:1.37+ 2:0.55- 1:0.86- 1:1.12- 1:0.35= 1:0.94- 1:0.60- 1:1.00- 1:0.74- 1:1.00- 1:1.02- 1:0.33- 1:0.52- 1:1.32+ 2:0.52- 1:1.00- 1:1.00- 1:0.39- 1:1.11- 1:0.09= 1:0.96- 1:1.14- 1:0.59- 1:1.00- 1:0.49- 1:0.31- 1:1.45+ 2:0.58- 1:0.57- 1:0.60= 1:0.70- 1:0.61- 1:0.97- 1:0.97- 1:1.24+ 2:0.38- 1:0.84- 1:0.57- 1:0.68- 1:0.75- 1:0.87- 1:1.00- 1:0.76- 1:0.85- 1:1.18- 1:0.43- 1:1.07- 1:1.01- 1:1.11- 1:1.06- 1:0.65- 1:1.0
+sideways rough child easy: DONE in 19 s, 3 throws (0 into the leaves), misses by tree 1 0; he is 37 px on the glass at the least; ledge or tree out of the picture as he lets go: 0; throws after three misses: 0; he was not whole in the picture 0 of 902 looks
+   1:1.08- 1:1.41+ 2:1.43+
+upright rough child easy: DONE in 19 s, 3 throws (0 into the leaves), misses by tree 1 0; he is 52 px on the glass at the least; ledge or tree out of the picture as he lets go: 0; throws after three misses: 0; he was not whole in the picture 0 of 873 looks
+   1:1.05- 1:1.43+ 2:1.36+
+sideways cough look: DONE in 25 s, 4 throws (1 into the leaves), misses by tree 0 1 0; he is 36 px on the glass at the least; ledge or tree out of the picture as he lets go: 1; throws after three misses: 0; he was not whole in the picture 0 of 602 looks
+   1:1.30* 2:1.08- 2:1.43+ 3:1.44+
+upright cough look: DONE in 25 s, 4 throws (1 into the leaves), misses by tree 0 1 0; he is 50 px on the glass at the least; ledge or tree out of the picture as he lets go: 1; throws after three misses: 0; he was not whole in the picture 0 of 576 looks
+   1:1.34* 2:1.07- 2:1.43+ 3:1.44+
+Fri Dec 25 21:42:18 UTC 2026
+with it, the hash of the cough:
+upright rough wild: DONE in 40 s, 20 throws (0 into the leaves), misses by tree 15 3; he is 52 px on the glass at the least; ledge or tree out of the picture as he lets go: 1; throws after three misses: 11; he was not whole in the picture 0 of 1430 looks
+   1:1.14- 1:0.76- 1:0.59- 1:0.55= 1:0.77- 1:1.40+ 2:1.00- 1:0.40- 1:0.05= 1:1.06- 1:0.30- 1:1.10- 1:0.91- 1:1.11- 1:0.41- 1:1.00- 1:1.28+ 2:0.01= 2:0.53- 2:1.37+
+sideways rough wild: DONE in 62 s, 30 throws (0 into the leaves), misses by tree 14 14; he is 37 px on the glass at the least; ledge or tree out of the picture as he lets go: 25; throws after three misses: 21; he was not whole in the picture 0 of 2295 looks
+   1:1.33+ 2:0.64- 1:1.03- 1:1.38+ 2:0.55- 1:0.84- 1:1.12- 1:0.35= 1:0.94- 1:0.60- 1:1.00- 1:0.74- 1:1.00- 1:1.02- 1:0.33- 1:0.52- 1:1.32+ 2:0.52- 2:1.00- 2:1.03- 2:0.39- 2:1.11- 2:0.10= 2:0.95- 2:1.13- 2:0.59- 2:1.05- 2:0.46- 2:0.31- 2:1.45+
+upright cough wild: DONE in 83 s, 38 throws (1 into the leaves), misses by tree 0 31 4; he is 37 px on the glass at the least; ledge or tree out of the picture as he lets go: 3; throws after three misses: 26; he was not whole in the picture 0 of 2799 looks
+   1:1.16* 2:0.44- 2:1.00- 2:0.79- 2:1.00- 2:0.80- 2:0.08= 2:1.11- 2:1.44+ 3:0.22- 2:0.56- 2:1.45+ 3:0.69- 2:0.67- 2:1.17- 2:0.72- 2:1.20- 2:0.06= 2:0.70- 2:0.68- 2:0.59- 2:0.56- 2:0.74- 2:0.56- 2:0.80- 2:0.25- 2:0.78- 2:0.88- 2:0.90- 2:1.18- 2:0.24- 2:1.00- 2:1.13- 2:0.85- 2:1.32+ 3:0.31- 3:0.58- 3:1.35+
+sideways cough wild: DONE in 158 s, 74 throws (1 into the leaves), misses by tree 0 44 27; he is 30 px on the glass at the least; ledge or tree out of the picture as he lets go: 67; throws after three misses: 62; he was not whole in the picture 0 of 5495 looks
+   1:0.74* 2:0.13= 2:0.67- 2:1.37+ 3:0.33- 2:1.09- 2:0.85- 2:1.32- 2:0.44- 2:0.52- 2:0.34- 2:0.61- 2:0.16= 2:0.34- 2:1.14- 2:0.57- 2:0.84- 2:0.88- 2:0.89- 2:0.73- 2:0.63- 2:0.34- 2:0.67- 2:0.67- 2:0.54- 2:0.14= 2:1.02- 2:0.90- 2:1.01- 2:0.56- 2:1.00- 2:1.07- 2:0.69- 2:0.85- 2:1.00- 2:0.53- 2:1.00- 2:0.60- 2:0.98- 2:0.78- 2:0.65- 2:1.00- 2:0.98- 2:0.88- 2:1.29+ 3:0.33- 2:0.64- 2:1.39+ 3:0.79- 3:1.02- 3:0.60- 3:0.84- 3:0.84- 3:0.17- 3:1.1
+upright cough child: DONE in 24 s, 4 throws (1 into the leaves), misses by tree 0 1 0; he is 50 px on the glass at the least; ledge or tree out of the picture as he lets go: 1; throws after three misses: 0; he was not whole in the picture 0 of 719 looks
+   1:1.35* 2:1.08- 2:1.36+ 3:1.32+
+sideways cough child: DONE in 25 s, 4 throws (1 into the leaves), misses by tree 0 1 0; he is 35 px on the glass at the least; ledge or tree out of the picture as he lets go: 1; throws after three misses: 0; he was not whole in the picture 0 of 749 looks
+   1:1.42* 2:1.05- 2:1.43+ 3:1.43+
+upright  late: DONE in 28 s, 9 throws (3 into the leaves), misses by tree 0 0 0 1 1 1; he is 52 px on the glass at the least; ledge or tree out of the picture as he lets go: 0; throws after three misses: 0; he was not whole in the picture 0 of 974 looks
+   1:0.71+ 2:0.73* 3:0.70+ 4:0.81- 4:1.41* 5:0.80= 5:1.43+ 6:1.40- 6:0.54*
+sideways  late: DONE in 28 s, 9 throws (2 into the leaves), misses by tree 0 0 0 1 1 1; he is 38 px on the glass at the least; ledge or tree out of the picture as he lets go: 0; throws after three misses: 0; he was not whole in the picture 0 of 894 looks
+   1:0.72+ 2:0.72+ 3:0.37+ 4:0.90- 4:1.42* 5:0.80= 5:1.42+ 6:1.40- 6:0.55*
+Fri Dec 25 21:47:35 UTC 2026

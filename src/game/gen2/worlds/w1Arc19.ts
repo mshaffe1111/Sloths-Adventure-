@@ -152,6 +152,7 @@ function forestThenFreeze(): Lay {
       boa('b2', 'f', 0.39, 'boa'), petals('pz', 'z', 0.5, 1), petals('py', 'y', 0.5, 2, 120)],
   };
 }
+/** (EASY HAS ONE BOA FEWER, the second on this stair: the lead, 12-30. Easy had all of Normal's animals here, and its beginners meet them here first. The beat keeps its lesson with the one that stays; every other beat has only the one it is made of) */
 /** [P] beat 3, freeze in stride: a rising stair of landings, a boa on the first and third (no gap to save him); a flag before it. Each boa
  *  210 px into its landing, so its rear (150 px out) starts after the step up has landed, never mid-hop (he can't stop in the air) */
 /** (VAR-19, the lead's ruling (a) 3:33 PM ET: a narrow root dip in the stair's opening bank, 'ad', so the walk up to the first boa is not
@@ -159,7 +160,7 @@ function forestThenFreeze(): Lay {
 function freezeStair(easy: boolean): Lay {
   return {
     pieces: [bank('a', null, 120), root('ad', 'a', 120, DOWN), root('ae', 'ad', 200, UP), root('s1', 'ae', 300, UP), root('s2', 's1', 240, UP), root('s3', 's2', 300, UP), root('d1', 's3', 200, DOWN), root('d2', 'd1', 260, DOWN), rock('rd', 'd2', 0.5), root('zd', 'd2', 120, DOWN), root('zu', 'zd', 140, UP), root('z', 'zu', 120, DOWN)],
-    sockets: [flag('a'), petals('pa', 'a', 0.7, 1), boa('b1', 's1', 0.7, 'boa'), petals('ps2', 's2', 0.5, 1), boa('b2', 's3', 0.7, 'boa', easy ? 'soften' : 'stay'),
+    sockets: [flag('a'), petals('pa', 'a', 0.7, 1), boa('b1', 's1', 0.7, 'boa'), petals('ps2', 's2', 0.5, 1), boa('b2', 's3', 0.7, 'boa', easy ? 'out' : 'stay'),
       petals('pd', 'd2', 0.5, 1), petals('pz', 'zu', 0.5, 2, 100), tip('t-miss', 'z', 0.5, 'miss')],
   };
 }

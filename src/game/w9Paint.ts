@@ -30,9 +30,15 @@ function strip(g: G, n: W9Name, period: number, x0: number, x1: number, y: numbe
   for (let q = Math.floor(Math.max(x0, v0) / period) * period; q < Math.min(x1, v1); q += period) { const a = Math.max(x0, q), b = Math.min(x1, q + period); if (b > a) stampW9(g, n, a, y, undefined, undefined, a - q, b - a); }
 }
 const END = 30, HOT = 240;
+/** where the pattern's beginning and its end meet with the least seam, for a stretch between the two broken ends of 40, 50 ... 200 (px of the world; measured on w9-ground.webp: every pair of columns, the nearest in color) */
+const MEET = [31, 8, 42, 10, 28, 18, 21, 87, 96, 117, 60, 106, 106, 95, 123, 145, 103] as const;
+/** hot ground this long between its ends: so much of the pattern's beginning, then its end; 0: long enough to be drawn whole */
+export const hotCut = (long: number): number => (long >= 205 ? 0 : Math.min(long, MEET[Math.max(0, Math.min(MEET.length - 1, Math.round((long - 40) / 10)))]));
 /** hot ground from x0 to x1, the ground's line at y; its two ends break off in plates. `v0`, `v1`: what is seen of it */
 export function drawHotW9(g: G, x0: number, x1: number, y: number, v0 = x0, v1 = x1): boolean {
   if (!loadW9('ground')) return false; const n = Math.max(1, Math.round((x1 - x0 - 2 * END) / HOT)), long = (x1 - x0 - 2 * END) / n; if (long < 40) { strip(g, 'hot', HOT, x0, x1, y - 8, v0, v1); return true; }
+  // (too narrow for a whole pattern: cut out of it, never squeezed: pressed to a fifth it stood there in teeth. DIRECT-53 and the lead, 12-30)
+  const c = hotCut(long); if (c && n === 1) { const a = x0 + END; if (a < v1 && a + long > v0) { stampW9(g, 'hot', a, y - 8, c + 0.5, undefined, 0, c); stampW9(g, 'hot', a + c, y - 8, long - c + 0.5, undefined, HOT - (long - c), long - c); } } else
   // (whole patterns between its ends, a little drawn out or in, so that end and strip meet as they were painted)
   for (let i = 0; i < n; i++) { const a = x0 + END + i * long; if (a < v1 && a + long > v0) stampW9(g, 'hot', a, y - 8, long + 0.5); }
   if (x0 + END > v0) stampW9(g, 'hot-l', x0, y - 8, END + 0.5); if (x1 - END < v1) stampW9(g, 'hot-r', x1 - END, y - 8); return true;

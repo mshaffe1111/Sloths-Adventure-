@@ -38,7 +38,7 @@ const WORDS = {
   panel: [['Pokey', "Five floors of his lookouts. And we're only on three."], ['Dot', "Then we're over halfway. I'm counting that as winning."]],
   row: ['sprint', 'Her Cliff, Floor by Floor', 'Her cliff, five floors. A lookout on every one.'],
   journal: 'Five floors of lookouts. The last one dropped its horn into the mist.',
-  clue: { title: 'Eaglets', text: "Her chicks peek over the nest. They've never seen a sloth before." },
+  clue: { title: 'Fruit Skins', text: "A heap of fruit skins where the lookout sat. He wasn't mean. He was hungry." },
   findHint: 'Her cliff hides more than lookouts. Peek in the ferns.',
 } as const;
 

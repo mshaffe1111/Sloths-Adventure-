@@ -1,5 +1,21 @@
 # ENG-W6CLAW: under a root, back on top, round its end, from one to the next
 
+## The afternoon and evening of 12-23, newest first
+Take the hashes, never the branch: t-eng-stepfoot's own tree is World 7's toy.
+
+| Hash | What | Picture | Checked |
+|---|---|---|---|
+| 7116f0a10 (on ENG-W6A's e66184f62) | The moss on a great trunk is tufts, not a stack of lobes, and in a dark hour it is green and no paler than the bark: in 6-9 it was a gray plume (READ-2). A test holds the tones for every hour | `moss-on-the-trunks.jpg` | tsc, generality, 37 clawRoot tests. Seen: 6-9 upright, 6-2 upright. Drawcheck, lock and whole suite NOT RUN on it: one baked picture changed, not how often it is stamped |
+| 7ebdf1992 (two commits on 112f92b07) | The sea bed's sand and the murk over it stop at the bank's painted rock: the soft gray smear on the roots is gone. `tools/engine/sandCuts.ts` now names any end that lies on rock, with a plant in `sandCuts.test.ts` | `sand-stops-at-the-rock.jpg` | tsc, generality, drawcheck 12 of 12, the four sand and water test files. The smear check on 6-1 to 6-8 as their branches stood at 6:12 PM: none. Seen: 6-6, 6-4 (sea in and out), 6-1, 6-2. Lock and whole suite NOT RUN |
+| 5f4a24443 | The great trunks lean, with a hollow, broken boughs, moss and knots; a root's end curls a toe where it was cut square | `trunks-before-and-after.jpg` | 113 tests, drawcheck 12 of 12. Seen on 6-2 only |
+| 58dc3bb1f | The same trunks at about half the cost: 6-2's frame beside one 20.4 to 16.5 ms and 21.3 to 17.5 | same picture as before | 78 tests, lock 102 of 102, drawcheck 12 of 12 |
+| 76ae6ae97 | No strip of sand ends on a ruled line; the mud laps on over the sand's foot | `sand-no-ruled-cuts.jpg` | 102 tests, lock, drawcheck 12 of 12 twice |
+
+Known, not cured (SCOUT-W6, 6-9 on Easy, x 5,630 and 17,454): where a floor steps down 12 to 18 px the shade under the higher turf ends on a faint upright line about 40 px deep. It is the shared ground painter's (`protoArt.ts`), so every world's low steps have it; a cure needs its own before-and-after round over the shipped levels. Picture: t-w6-scout, `reference/qa-reports/DIRECT-69/stills/easy-small-steps-close.jpg`.
+
+Rough, and known: under the gray a gap of 2 to 5 px of murk stands between the sand and the rock; it reads as shade. 6-3, 6-5 and 6-7 were read by the check and not looked at.
+
+
 STATE: FROZEN at 86f9e3bbf0e5f2358e6f47012dc3052e316134b8, moves 1 to 4 (the commits after it are this report and its logs only). The look accepted by
 the lead at 11:03 AM ET, 12-23.
 Base 9dc08cb3: the World 5 join 77d35594 with t-eng-w6a 04b98392 merged in. Published on t-eng-stepfoot (this session pushes nowhere else).
@@ -83,3 +99,17 @@ FOUND, NOT MINE: World 6's thin plank looks sawn along its underside. It is the 
   line for line the same on World 6's base b91195a24 without this work. Logs: *-d0fd23c0*.txt.
 - World 6's thin floors: stills/world6-thin-floor-candidates.jpg, three looks in the real 6-1 and on toy 6-66, drawn by the game (a trial, not in any commit). 6-1 lays the squashed stump about
   20 times; 6-3 has a painted hung board of its own. My pick: the deck planks.
+
+## WORLD 6'S OLD WOOD, AND DOT AWAY (12-23, afternoon; the rows are in WOOD.md)
+- 77aa866bd deck planks for every thin floor (stills/world6-deck-planks*.jpg). 6-3 does not change: its thin floors are hung boards with their own painting.
+- 03b69649f while Dot is away a find opens without her words (stills/find-while-dot-is-away.jpg). My first version passed its tests and failed on the real screen: a save that never cleared 4-D
+  or 5-M, levels added later, counted as standing in World 4. The test had left those two levels out.
+- 686778e06, f8a260025 the stilts: no joints, a rope that ends, feet that fade (stills/world6-stilts-*.jpg). 6-5's pictures drawn over 2.5 times too big: 46 before (GitHub's run), 4 after; limit 32.
+- 6fa22e17c a post under a sea that has risen over its planks (it was not drawn at all: DIRECT-64 saw it), and the order: pictures, posts, floors (stills/world6-stilts-in-the-sea-6-4.jpg,
+  world6-decks-before-arches-6-1.jpg).
+- 49877478a the old rope; 06a60e2c1 the wet root; 14ca1f1df a broken walk leaves its own rope (stills/world6-old-rope.jpg, world6-wet-root-6-3.jpg, world6-rope-snaps-6-4.jpg).
+- Lock 102 of 102, 0 moved, on 77aa866bd, 03b69649f, 686778e06, 6db2b27b1, 6fa22e17c and 4cfe7c9d5. Drawcheck, six scenarios, 12 of 12, on 77aa866bd, 686778e06, 6fa22e17c and 4cfe7c9d5.
+- RED BEFORE ME: artUse.test.ts on World 6's base 769a23259 (World 5 pieces nothing draws). NOT RUN: the whole unit suite.
+
+LEARNED: a green test that filters its own data proves nothing: ask the game's whole list. And look at the thing zoomed in, at its edges and its ends: the post cut off in the air at a bank's
+end, and the one cut off under the water, were both in stills I had already called good.

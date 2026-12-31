@@ -243,6 +243,8 @@ export interface GeneratedStage {
   roofLeaves?: import('./roofLeaf.ts').RoofLeaf[];
   /** a wall he goes up by his two hands (hands.ts, ENG-W6LEAF; pieces/handsPiece.ts) */
   hands?: import('./hands.ts').StageHands;
+  /** trees he bends and is thrown by (bentTree.ts, ENG-STEPFOOT; pieces/bentTreePiece.ts) */
+  bentTrees?: import('./bentTree.ts').BentTreeRow[];
   /** vines rolled up in stone fists (fistVine.ts, ENG-W6LEAF; pieces/fistVinePiece.ts) */
   fists?: import('./fistVine.ts').FistVineLaid[];
   /** green water inside an old wall, look only (wallWater.ts, ENG-W6LEAF; pieces/wallWaterPiece.ts) */
@@ -256,6 +258,8 @@ export interface GeneratedStage {
   /** hot ground, and what is cool on it (heatGround.ts, ENG-W9HEAT; pieces/heatPiece.ts) */
   hotGround?: import('./heatGround.ts').HotRow[];
   coolPlaces?: import('./heatGround.ts').CoolRow[];
+  /** the coat of wet mud, and who wants it (mudCoat.ts; pieces/coatPiece.ts) */
+  coat?: import('./mudCoat.ts').CoatLaid;
   /** a shaft of thin crusts with heat under them (riseHeat.ts, ENG-W5G; pieces/risePiece.ts) */
   rises?: import('./pieces/risePiece.ts').RiseLaid[];
   /** the floors a miss costs a heart on (missFall.ts, ENG-W6LEAF; pieces/missFallPiece.ts) */
@@ -405,6 +409,8 @@ export interface GeneratedStage {
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
   /** the great face after the last of them (brow.ts): it ends the level by itself */
   golemBrow?: import('./brow.ts').BrowLaid;
+  /** walls of steps that flip as he lands (flipStep.ts; direct/lay.ts Beat.flips, run by pieces/flipPiece.ts) (ENG-W5H) */
+  flips?: import('./flipStep.ts').FlipRow[];
   /** (ENG-W5T) how far the country behind travels with him (scenery.ts Travel); unset: as everywhere */
   travel?: import('./scenery.ts').Travel;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */

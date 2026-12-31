@@ -25,9 +25,9 @@ test('9-1: nothing grows on hot ground or in the basin; on the next level everyt
   const b = e.currentStage.stick!.basin!; assert.ok(isBarren(b.x, b.y), 'the basin');
   new RealPlay('1-1', 1); assert.ok(!isBarren((hot[0].x0 + hot[0].x1) / 2, hot[0].y));
 });
-test('World 9\'s hand-made rock is open rock, from the first bake on; a rolled level of it, and the next world, are not', () => {
-  for (const id of ['9-1', '9-3', '9-4']) { new RealPlay(id, 1); assert.equal(openRock(), true, id); }
-  new RealPlay('9-6', 1); assert.equal(openRock(), false, '9-6'); new RealPlay('9-1', 1); new RealPlay('10-1', 1); assert.equal(openRock(), false, '10-1');
+test('World 9\'s hand-made rock is open rock, from the first bake on; the next world is not (every level of it is laid by hand now)', () => {
+  for (const id of ['9-1', '9-3', '9-4', '9-6', '9-9']) { new RealPlay(id, 1); assert.equal(openRock(), true, id); }
+  new RealPlay('9-1', 1); new RealPlay('10-1', 1); assert.equal(openRock(), false, '10-1');
 });
 
 /** 9-1 at its first flag, and its stick */
@@ -145,7 +145,7 @@ test("World 9's drawing hooks are code, not comment: the sky's soft light, its v
     './scenery.ts': [/const soft = softLight\(\); if \(soft\) return soft;/, /part === "far" && vh > vw \? uprightFar\(\) : null/, /yo \* 0\.3 \+ sunkBy\("far"\) \* vh/, /yo \* 0\.8 \+ sunkBy\("mid"\) \* vh/, /yo \+ sunkBy\("near"\) \* vh/, /if \(!hour \|\| hour\.deep \|\| y >=/, /hour\.deep \?\? hour\.gray\[2\]/],
     './paintedBackdrops.ts': [/if \(!own && REST_OF\[stem\]\) return urlFor\(REST_OF\[stem\], part\);/],
     './protoArt.ts': [/if \(openRock\(\) && !slim\) \{/, /if \(openRock\(\) && !slim && p\.height >= HANGS && open\.left && open\.right\) \{/, /openRock\(\) && !open\.bare \? \{ left: !!open\.left, right: !!open\.right \}/, /for \(const q of outline\.sides\) drawHangSide\(ctx, w, q\);/, /if \(outline\.stone\) inkColumns\(ctx, outline\.stone\);/],
-    './terrain.ts': [/if \(isBarren\(px, p\.y\)\) return;/], './groundPaint.ts': [/const cut = dry\.length > 0 \|\| !!ends\?\.left \|\| !!ends\?\.right;/, /const whole = w !== 9 \|\| warmSide\(\) \|\| !openRock\(\);/],
+    './terrain.ts': [/if \(isBarren\(px, p\.y\)\) return;/], './groundPaint.ts': [/const cut = dry\.length > 0 \|\| !!ends\?\.left \|\| !!ends\?\.right;/, /if \(w === 9\) warmSide\(\);/, /return groundSheetIn\(w\);/, /ready\.has\(w\) && \(w !== 9 \|\| !openRock\(\) \|\| sideIn \|\| sideLost > 1\)/],
     './envKit.ts': [/\(name === "steamvent" \|\| name === "obsidian"\) && ground/],
   };
   for (const [f, all] of Object.entries(WANT)) { const c = code(f); for (const re of all) assert.match(c, re, f); }

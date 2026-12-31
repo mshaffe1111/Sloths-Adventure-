@@ -74,60 +74,6 @@
    "owner": "menu-polish job (next week, lead)"
   },
   {
-   "kind": "inset",
-   "sel": ".jr-main > .jr-grid > .jr-tile",
-   "text": "Duck",
-   "why": "inside the right inset",
-   "seen": "how to play @ side/fresh",
-   "group": "G8 How to Play sideways: chapter tabs 30-32 px and under the left notch, X and right tiles under the right notch",
-   "owner": "menu-polish job (next week, lead)"
-  },
-  {
-   "kind": "inset",
-   "sel": ".jr-split > .jr-chapters > .jr-ch",
-   "text": "Moving 3/6",
-   "why": "inside the left inset",
-   "seen": "how to play @ side/fresh",
-   "group": "G8 How to Play sideways: chapter tabs 30-32 px and under the left notch, X and right tiles under the right notch",
-   "owner": "menu-polish job (next week, lead)"
-  },
-  {
-   "kind": "inset",
-   "sel": ".jr-split > .jr-chapters > .jr-ch.jr-ch-extra",
-   "text": "Stars, lives & saving",
-   "why": "inside the left inset",
-   "seen": "how to play @ side/fresh",
-   "group": "G8 How to Play sideways: chapter tabs 30-32 px and under the left notch, X and right tiles under the right notch",
-   "owner": "menu-polish job (next week, lead)"
-  },
-  {
-   "kind": "inset",
-   "sel": ".ui-panel.jr > .jr-head > .nv-x.nv-inline",
-   "text": "Close",
-   "why": "inside the right inset",
-   "seen": "how to play @ side/fresh",
-   "group": "G8 How to Play sideways: chapter tabs 30-32 px and under the left notch, X and right tiles under the right notch",
-   "owner": "menu-polish job (next week, lead)"
-  },
-  {
-   "kind": "small",
-   "sel": ".jr-split > .jr-chapters > .jr-ch",
-   "text": "Dangers 0/5",
-   "why": "131x40 px tap area",
-   "seen": "how to play (scrolled to the end) @ up/fresh",
-   "group": "G8 How to Play sideways: chapter tabs 30-32 px and under the left notch, X and right tiles under the right notch",
-   "owner": "menu-polish job (next week, lead)"
-  },
-  {
-   "kind": "small",
-   "sel": ".jr-split > .jr-chapters > .jr-ch.jr-ch-extra",
-   "text": "Stars, lives & saving",
-   "why": "167x40 px tap area",
-   "seen": "how to play (scrolled to the end) @ up/fresh",
-   "group": "G8 How to Play sideways: chapter tabs 30-32 px and under the left notch, X and right tiles under the right notch",
-   "owner": "menu-polish job (next week, lead)"
-  },
-  {
    "kind": "cut",
    "sel": ".nv-card.nv-confirm > .kit-plaque.nv-plaque > span",
    "text": "Start a new game?",
