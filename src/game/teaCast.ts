@@ -260,7 +260,7 @@ function away(c: C2, was: number, need: number, wide: boolean, top: number, sinc
   return since < done + AWAY.grows;
 }
 /** ROUND THREE, and the end: the tables go up, a small one is laid for two, and the chairs come down on her threads */
-const LAST = { goes: 0.9, /** sideways her two shelves go up a little with the tables: her words stand beside her there, and lay over the cups */ lifts: 74, tea: F - 48, /** he sits, and so long after that the General's iron goes out (s) */ out: 1.1 } as const, soft = (u: number) => { const k = Math.max(0, Math.min(1, u)); return k * k * (3 - 2 * k); };
+const LAST = { goes: 0.9, /** sideways her two shelves go up a little with the tables: her words stand beside her there, and lay over the cups */ lifts: 74, /** (a view narrower than this has the lives right over the left one: there they go up and away) */ roomy: 970, tea: F - 48, /** he sits, and so long after that the General's iron goes out (s) */ out: 1.1 } as const, soft = (u: number) => { const k = Math.max(0, Math.min(1, u)); return k * k * (3 - 2 * k); };
 /** how the General's iron glows on her: dull red; out as he sits, after her "...Oh."; and in the very last picture faintly there again (the lead, 12-30: it never comes off before World 10) */
 export const glowOf = (g: Guardian, t = 0): number => { const e = into(g), on = 0.7 + 0.25 * Math.sin(t * 1.6); return e < LAST.out ? on : e < 8.8 ? on * Math.max(0, 1 - (e - LAST.out) / 0.5) : 0.34 * Math.min(1, (e - 8.8) / 0.9); };
 function last(c: C2, layer: PieceLayer, host: PieceHost, g: Guardian, z: Sits) {
@@ -268,7 +268,7 @@ function last(c: C2, layer: PieceLayer, host: PieceHost, g: Guardian, z: Sits) {
   const wide = v.w > v.h, H = hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70, t }, over = g.part === 'end' || g.part === 'over', e = into(g); H.x = CX; H.y += (F - 176 - H.y) * Math.min(1, (t - H.t) * 2.5); H.t = t; hangs.set(g, H);
   const need = g.needs[1], pours = over && e > 5.8 && e < 7.8, mine = z.x < CX ? CX - 34 : CX + 34, his = z.x < CX ? CX + 34 : CX - 34, top = v.y - 60, a = soft((z.up - 1) / 0.8), drop = z.lands === Infinity ? 0 : soft((z.t - z.lands + SEATS.drops) / SEATS.drops), down = (u: number) => -(1 - u) * (F - top), D = duster(z), face = faceOf(g), px = mine - z.faces * 50;
   // (at the last her shelves go up on their threads: her line stands there now)
-  c.save(); c.translate(0, -(wide ? LAST.lifts * soft(z.up / LAST.goes) : 0) - 300 * soft((e - 8.3) / 1.2)); shelves(c, need, wide, top, () => true); c.restore(); drawQueen(c, H.x, H.y, face === 'polite' ? { x: z.landed ? z.x : z.tall, y: F } : { x: host.player.x, y: host.player.y - 50 }, t, top, pours ? [[px, LAST.tea - 62]] : a >= 1 && D.on ? [[D.x, D.y - 20]] : [], face, glowOf(g, t));
+  c.save(); c.translate(0, -(wide ? (v.w > LAST.roomy ? LAST.lifts : 300) * soft(z.up / LAST.goes) : 0) - 300 * soft((e - 8.3) / 1.2)); shelves(c, need, wide, top, () => true); c.restore(); drawQueen(c, H.x, H.y, face === 'polite' ? { x: z.landed ? z.x : z.tall, y: F } : { x: host.player.x, y: host.player.y - 50 }, t, top, pours ? [[px, LAST.tea - 62]] : a >= 1 && D.on ? [[D.x, D.y - 20]] : [], face, glowOf(g, t));
   TEA.tops.forEach((y, i) => { const u = soft((z.up - (2 - i) * 0.2) / LAST.goes); if (u < 1) { c.save(); c.translate(0, -(y - top + 80) * u); drawTable(c, TEA.left, TEA.right, y, i === 0, [], t); c.restore(); } });
   // (first the small table and the tall chair; then, after her word, the one for him)
   if (a > 0) {
