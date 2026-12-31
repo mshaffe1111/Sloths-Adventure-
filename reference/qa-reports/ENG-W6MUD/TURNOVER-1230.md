@@ -1,6 +1,6 @@
 # Turnover, the join of 0.10.32 (ENG-W6MUD, Wed 12-30)
 
-**In one line:** of 1553 test files 1531 are green, 20 were red and 2 did not finish. Eleven of the reds are cured in the closed hash (rows 1 to 8), seven files brought by the join are still red there (rows 9 to 13 and 15 to 17), two are old (14, 18). Of the seven, ringKillsCounted, openRock and half of levelHolds have a cure waiting; lessonsWait and storageKeys have an owner; mapWord, entranceTap and levelHolds' third test are small mends in the tests themselves.
+**In one line:** of 1553 test files 1531 are green, 20 were red and 2 did not finish. Eleven of the reds are cured in the closed hash (rows 1 to 8), seven files brought by the join are still red there (rows 9 to 13 and 15 to 17), two are old (14, 18). Of the seven, ringKillsCounted, openRock and levelHolds have their cures waiting; lessonsWait and storageKeys have an owner; mapWord and entranceTap are small mends in the tests themselves.
 
 **THE CLOSED HASH: `ad3754b181ea4c7da954730bd126c7cccb21a892`** (reachable from t-eng-w6mud; take the hash, never the branch tip). All seven guardians are in. It stands on 0.10.31's candidate `f0f7c66c3f`.
 
@@ -63,14 +63,14 @@
 | 6 | gen2/hurtFloor | same | engine.ts names thorns 21 times, no longer 23 | cured, green |
 | 7 | guardianFair (5-10) | same | round three: one step near the chair silenced Dot's help | ENG-W6BASKET's `61d6c9e958`, green |
 | 8 | toyNumbers, w5Joined | same | the Drake's toy page and the Bent Tree's both 9-81 | the Drake's is 9-83, green |
-| 9 | **levelHolds, 1st test** | both | 1-10 still asks for the golden snake's pictures and 5-10 for the spider's, and neither lays one: memory for nothing | **RED.** ENG-W6LIGHTS' cure for the morning: `8311ba41d47177ec4ffb34e3bd9a988ab6844973` (a guardian on a level laid by hand calls no minions). It meets my line for 1-10 in stageSheets.test.ts: take theirs, it is the stricter one |
-| 10 | **levelHolds, 3rd test** | both | the test reads World 5's own data (`proto.w5`), and 5-10 has none; it stops there, so nothing after 5-10 was asked | **RED**, the test's to mend |
+| 9 | **levelHolds, 1st test** | both | 1-10 still asks for the golden snake's pictures and 5-10 for the spider's, and neither lays one: memory for nothing | **RED.** ENG-W6LIGHTS' cure for the morning: `8311ba41d47177ec4ffb34e3bd9a988ab6844973` (a guardian on a level laid by hand calls no minions). It meets my line for 1-10 in stageSheets.test.ts: take theirs, it is the stricter one. It cures 5-10's spider too (ENG-W6BASKET) |
+| 10 | **levelHolds, 3rd test** | both | the test reads World 5's own data (`proto.w5`), and 5-10 has none; it stops there, so nothing after 5-10 was asked | **RED**; cured in ENG-W6BASKET's `5a3b618308` (one line, this test only); run levelHolds once on the join when both cures are in |
 | 11 | **openRock** | both | 9-10 fetched the hanging rock's side for nothing (ENG-W5F: no such rock hangs there) | **RED**; cured in ENG-W5F's `67f732199e`, the test unchanged |
 | 12 | **lessonsWait** | both | a guardian's room asks for quiet by rule, also where no lesson would have spoken (1-10); the test wants the asking to do something. ENG-W6LIGHTS asked every level: in none of the six guardians' rooms on the map does the engine's first lesson speak, with the line or without; ENG-W6HERD saw one cut in on 3-10's real page. So where it came from is still to find, before rule or test is changed: ENG-W6HERD, then the lead | **RED** |
 | 13 | **mapWord** (components) | both | its example of a level WITH a clock is 4-10, and no guardian shows a clock or best time any more, by the lead's rule. The card is right, the example is old: name a level that is no guardian | **RED**, one word in the test |
 | 14 | tools/validate/world1, 5 tests | `8ea1227d21`; the same five on 0.10.25 (DIRECT-63) | old, not from this join; no workflow runs it | **RED**, not a gate |
 | 15 | **storageKeys** (ENG-W5H) | both; green on 0.10.31 | notThere.ts's two keys, `sloth_card_from` and `sloth_card_back`, are on no list; they came with the title card that renews itself (`4b10047851`) | **RED**, ENG-W6LEAF says what they are and lists them |
-| 16 | **entranceTap**, 4 tests | both | it plays 5-10's old fight, which is gone; it needs one that still stands (6-10 or 10-10) | **RED**, the test's to mend |
+| 16 | **entranceTap**, 4 tests | both | it plays 5-10's old fight, which is gone: the joins moved it on to 5-10 while that one still stood; it needs one that still stands (6-10 or 10-10) | **RED**, the test's to mend |
 | 17 | **ringKillsCounted**, 2nd test | both | it opens 2-10 as an arena, which it is no longer | **RED**; cured in DIRECT-64's `846b27cb3a` (it asks 6-10) |
 | 18 | tools/validate/validate, tests 40 to 43 | both; the same four on `f0f7c66c3f`, 0.10.31's candidate (DIRECT-64) | old, not from this join | **RED**, not looked into; the lead knows it as the old red outside CI |
 
@@ -94,7 +94,7 @@ On 3: 2-10 does draw World 1's liana (DIRECT-64: protoArt.ts drawSwingLianaArt b
 5. `67f732199e698ab7770ceda1e75b579ad59fc729`, 9-10 (ENG-W5F, the lead's yes, 10:42 PM; its parent is the closed hash): two of Dot's lines stand long enough to read, and red 11 (his old picture list recorded anew). If stageFiles.json clashes, record 9-10 again, do not merge it by hand.
 6. The let-gos, `0068348159d8fb2c3f6eec0d1e1a3503c673b55b` (ENG-W5D), only after the lead's thumb. Then touchStrokes, climbPush, quickDuck.
 
-**Waiting for the lead's word:** `b822584fae0d1169d447f31d1d2cf12c1bb0b81a` (1-10's four pictures; it stands on `8311ba41d4`, so take both: together they cure red 9; ENG-W6LIGHTS looks at the end card and the album first), `cd66466a1dce35f0e7c6b743fe144d2ccacda588` (ENG-W6LEAF: the next level no longer unpacks a finished story's pictures), 1-10's cone on a poor line (ENG-STEPFOOT). The short lines of 5-10: no commit yet.
+**Waiting for the lead's word:** `5a3b6183084f4ec2a2435f0c513c9258bd7a3de2` (red 10, ENG-W6BASKET, merges clean), `b822584fae0d1169d447f31d1d2cf12c1bb0b81a` (1-10's four pictures; it stands on `8311ba41d4`, so take both: together they cure red 9; ENG-W6LIGHTS looks at the end card and the album first), `cd66466a1dce35f0e7c6b743fe144d2ccacda588` (ENG-W6LEAF: the next level no longer unpacks a finished story's pictures), 1-10's cone on a poor line (ENG-STEPFOOT). The short lines of 5-10: no commit yet.
 
 **Then the join's own steps:**
 7. What's New; REL-52's two commits (tests dealt by time, draw check in halves; one clash, reference/methods/gates.md: both paragraphs stay). **Loading, part B (ENG-STEPFOOT) does NOT go into 0.10.32**: take nothing after `30a811268b` from t-eng-stepfoot.
