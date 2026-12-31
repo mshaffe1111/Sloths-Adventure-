@@ -10,7 +10,7 @@ Three in a row on ENG-W6MUD's 89d4e7a246, all taken by the lead: `a447abba45c65e
 - Walkers: looks/general.mjs, beside-enemy.mjs, butler.mjs (`<port> <tree> <tag>`).
 - Not run on the three: the build, the draw check, the whole test list.
 - **FIRST JOB, Fri 1-1:** the 187. The contact sheets are made and gone over once; settle the short list `reference/art/general-paper/SHORT-LIST.md` (read by the game? seen there? paper or paint?) and tell the lead how many are real.
-- **The release after:** the thin see-through lines in Pokey's bandages (cels-2, -4, -5, -6, story/hd/pokey-2) and Dot's wings (story/hd/dot-0); never the sheet he is played with. When 6-10's cards are in: the eagle's and the butler's satchel cards cut again (journal-cards.webp). props/w2-props: its boulder holes, in the game first.
+- **The release after:** the thin see-through lines in Pokey's bandages (cels-2, -4, -5, -6, story/hd/pokey-2) and Dot's wings (story/hd/dot-0); never the sheet he is played with. The satchel cards (eagle, butler, harpy, jaguar) are DONE: `fc30486ddedc5a6e5bb27e1869c44556e248df00` on e68021e47b; Matt said yes to the otter at 6:27 PM, 6-10 goes into 0.10.34. props/w2-props: its boulder holes, in the game first.
 - **The General in his coat, a LOOK for Matt, nothing in the game:** `reference/art/general-coat/` (THE-LOOK.jpg, POSES.md, the trial and its `parts.py`). He has it since about 6 PM. World 10 stays as it is (his word, 12-26): nothing built, nothing bought until he says yes. If yes, FIRST the elbow with the club down: the lead saw the sleeve cut off square there; settle that joint before any other pose.
 
 ## THE LAST LOOK, closed (Thu 12-31, 10:46 AM): `reference/art/last-look-1231/VERDICT.md`
