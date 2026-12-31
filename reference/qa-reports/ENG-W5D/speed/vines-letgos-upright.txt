@@ -1,0 +1,14 @@
+44 vines side by side, 49 with their foot on a floor
+a child climbs: 24 px leaning 35/50, 0.12 s                {'stays': 12}
+a child climbs: 34 px leaning 35/50, 0.12 s                {'stays': 10, 'climbs': 2}
+a full flick up and over, 64 px leaning 45, 0.1 s          {'next vine': 3, 'lets go': 3}
+the probe itself: climbs, 70 px leaning 12, 0.3 s          {'climbs': 6}
+calm push 60 px in 0.3 s, held 0.3 s, a vine that way      {'next vine': 12}
+short push 32 px in 0.2 s, held 0.3 s, a vine that way     {'next vine': 12}
+quick full push 60 px in 0.1 s, held 0.2 s, a vine that way {'next vine': 12}
+calm push 60 px in 0.3 s, held 0.3 s, NO vine that way     {'stays': 12}
+short push 32 px in 0.2 s, held 0.3 s, NO vine that way    {'stays': 12}
+quick full push 60 px in 0.1 s, held 0.2 s, NO vine that way {'stays': 12}
+at a vine's foot: slow swipe up 70 px in 0.45 s            {'takes the vine': 18}
+at a vine's foot: sloppy flick 60 px leaning 33, 0.25 s    {'takes the vine': 12}
+at a vine's foot: quick flick 60 px in 0.09 s              {'takes the vine': 12}

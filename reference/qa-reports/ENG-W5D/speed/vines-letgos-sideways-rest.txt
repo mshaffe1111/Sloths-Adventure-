@@ -1,0 +1,3 @@
+44 vines side by side, 49 with their foot on a floor
+at a vine's foot: sloppy flick 60 px leaning 33, 0.25 s    {'takes the vine': 12}
+at a vine's foot: quick flick 60 px in 0.09 s              {'takes the vine': 12}
