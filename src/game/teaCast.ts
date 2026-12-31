@@ -195,7 +195,7 @@ export class Sits implements GuardRound {
   get faces(): 1 | -1 { return this.x < CX ? 1 : -1; }
   get holds() { return this.k !== 'stands'; }
   /** (he stands by it, or is on his way into it: no help for him any more. "That one is only wood." came up as he sat down, and her "...Oh." waited two seconds for it) */
-  get notYet() { return this.k !== 'stands' || this.by > 0; }
+  get notYet() { return this.k !== 'stands' || this.by >= SEATS.sits / 2; }
   given() { if (this.k === 'stands') { this.k = 'sits'; this.s = 0; } }
   rests(dt: number, h: GuardHim) { this.set(h); this.up += dt; this.s += dt; }
   step(dt: number, h: GuardHim, tell: GuardTell) {
