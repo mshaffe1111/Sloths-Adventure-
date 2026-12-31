@@ -9,6 +9,9 @@ Last proven: 2026-11-01, kaizen-gates (built clipcheck, playerText.test, knownch
 - Member branches that touch game code (Matt, 11-14): tsc, the full unit tests, and the checks for what they touched (their stages' seed
   lists, bots, locks; drawcheck/clipcheck/kbdcheck only if drawing, screens or the survey page changed; buildcheck only if the build path
   or a stage's build changed). Every gate runs once on the integration head before Matt sees anything; CI runs all before main.
+- **Every look at a picture runs at 412x915 AND at 390x844, both at full sharpness (deviceScaleFactor 2 or more), and sideways** (the lead, 2026-12-31).
+  The story stood 15 to 45 px short at the top of 217 pictures at 412x915, a dark band on most big phones, for weeks: at 390x844, or at sharpness 1 or
+  1.5, it is not there. clipcheck walks 412x915 at sharpness 1: it judges the words and the buttons, not the pictures.
 - When a defect escapes (CONTINUOUS-IMPROVEMENT.md): the countermeasure is a new check here (L3), built with "Adding a new check" below.
 
 ## The gates (what each catches, how long, where)

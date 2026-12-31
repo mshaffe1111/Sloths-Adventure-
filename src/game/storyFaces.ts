@@ -132,6 +132,11 @@ function faceOf(a: SceneActor, t: number, w: number, h: number, ground: number, 
 export const PLATE_BASE = 572 / 1024;
 export const plateSpan = (w: number, h: number, lift: number, short: boolean, top: number): number => Math.max(w, (h * (1 + lift) + 4 + (short ? top : 0)) / PLATE_BASE);
 
+/** how much (scene units) of the canvas lies over a painting whose top is at `oy`; at most the room above the scene */
+export function plateBare(ctx: Pick<CanvasRenderingContext2D, 'getTransform'>, oy: number, top: number): number {
+  const m = ctx.getTransform?.(); return m && m.d > 0 ? Math.max(0, Math.min(oy + top, oy + m.f / m.d)) : 0;
+}
+
 /** where `a` stands (`q`: laid on its painting): on the ground line; on a plate everyone in it is pinned to (groundWide), just where the painting has him: on a chair, on a table */
 export const floorOf = (scene: StoryScene, a: SceneActor, q: SceneActor, ground: number): number => (a.pinned && q.y !== undefined && ((scene.plate && PLATES[scene.plate]?.groundWide) || q.y > ground) ? q.y : ground);
 
