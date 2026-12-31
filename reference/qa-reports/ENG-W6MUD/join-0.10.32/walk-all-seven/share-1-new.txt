@@ -1,0 +1,6 @@
+src/game/guardianDrawn.test.ts
+src/game/guardianStubborn.test.ts
+src/game/storyBare.test.ts
+src/game/storyClear.test.ts
+src/game/storyGuard.test.ts
+src/game/storyThornbark.test.ts
