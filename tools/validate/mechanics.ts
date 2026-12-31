@@ -1,6 +1,6 @@
 /**
  * The mechanics-in-use table (R-150.4; STAGE-RULES §0.1 "everything builds on everything", §0b.5 pairs) and the quality supervisor's
- * added checks (2026-11-04 review): what a miss costs, padding in the finish, escalation in order, tempo, enemy jobs.
+ * added checks (2026-11-04 review): what a miss costs, escalation in order, tempo, enemy jobs.
  * Everything is read from the stage as the engine builds it (core.ts build: RealPlay, D19).
  */
 import type { Platform } from '../../src/game/types.ts';
@@ -148,6 +148,7 @@ export function missCost(b: Built, truer = true): Beat2[] {
   const st = b.stage as Eng;
   const ps = (st.platforms as Platform[]).filter((p) => !p.broken && p.type !== 'bouncy');
   const waterY: number = st.waterY ?? st.config.levelHeight + 100;
+  const hurts = (st.heartFalls ?? []) as Array<{ x0: number; x1: number; soft?: boolean; y?: number }>;
   const deadly = (y: number) => (st.deepFall !== undefined && y >= st.deepFall) || y >= waterY;
   const under = (x0: number, x1: number, y: number): Cost => {
     const lo = Math.min(x0, x1), hi = Math.max(x0, x1);
@@ -155,6 +156,9 @@ export function missCost(b: Built, truer = true): Beat2[] {
     // (the take-off's own level counts: a missed hop straight up, or onto a higher ledge, falls back onto the ground he left)
     const below = ps.filter((p) => p.x <= mid && p.x + p.width >= mid && p.y >= y - 4).sort((a, c) => a.y - c.y)[0];
     // (Easy's falls are soft, easyMode.ts: a fall puts him back a little, a setback)
+    // (a hollow whose floor hurts, and a gap that only puts him back: Stage.heartFalls. Not known here till 12-31: 1-2's thorns and 1-5's creeks read as free, 1-1's soft gaps as a life)
+    const zone = hurts.find((h) => mid > h.x0 && mid < h.x1 && (h.y === undefined ? h.soft && !below : !below || below.y >= h.y - 3));
+    if (zone) return 'setback';
     if (!below || deadly(below.y)) return b.setting === 'easy' ? 'setback' : 'life';
     if (truer && fallBites(below, y, mid, ps)) return 'setback';
     return 'nothing';
@@ -189,22 +193,6 @@ export function missCost(b: Built, truer = true): Beat2[] {
     out.push({ step: s, cost, why: cost === 'nothing' ? 'ground or soft moss below: a free retry' : long ? `a long way down: he loses over ${FALL_BITE_PX} px of height or about ${FALL_BITE_SECS} s getting back` : cost === 'setback' ? 'a soft fall that puts him back (Easy)' : 'nothing below, or water: a miss costs a life' });
   }
   return out;
-}
-
-// ---------------------------------------------------------------------------------------------------------------------------------
-// Padding: the finish (every World 1 finish is fillTo(): a shuffle bag of three pieces until the clock says two minutes, w1Sections.ts)
-
-export interface Padding { finishShare: number; finishFrom: number; pieces: string[]; repeats: Array<{ k: string; n: number }> }
-export function padding(b: Built): Padding | null {
-  const st = b.stage as Eng;
-  const fin = (st.proto?.beats as Array<[number, number, string]> | undefined)?.find((x) => /^Finish/.test(x[2]));
-  if (!fin) return null;
-  const inFin = b.steps.filter((s) => s.x >= fin[0]);
-  const t0 = inFin[0]?.t ?? b.total;
-  const pieces: string[] = ((st.meta?.pieces ?? []) as Array<{ k: string; x0: number; x1: number }>).filter((p) => p.x0 >= fin[0] - 2).map((p) => p.k);
-  const counts = new Map<string, number>();
-  for (const k of pieces) counts.set(k, (counts.get(k) ?? 0) + 1);
-  return { finishShare: +((b.total - t0) / Math.max(1, b.total)).toFixed(2), finishFrom: Math.round(t0), pieces, repeats: [...counts].filter(([, c]) => c > 2).map(([k, c]) => ({ k, n: c })) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------

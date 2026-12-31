@@ -37,6 +37,8 @@ const LISTS = [
   { file: 'src/game/walkUnderSlot.known.json', ids: (j) => j.known.map((k) => k.id) },
   // (ENG-W5H 12-31: the jumps guardianJumps.test.ts found the day it was written, not cured yet; it fails one that is cured and still listed)
   { file: 'src/game/guardianJumps.known.json', ids: (j) => j.known.map((k) => `${k.id}|${k.round}|${k.part}|${k.from}|${k.kind}|${k.img}`) },
+  // (ENG-W5T 12-31: found ways that go down through a floor, tools/validate/wayFaults.test.ts; one id per fault, so a raised number is an added id; and the levels not read)
+  { file: 'tools/validate/wayFaults.known.json', ids: (j) => [...j.known.flatMap((k) => Array.from({ length: k.count }, (_, i) => `${k.id}#${i + 1}`)), ...j.notRead.map((q) => `not read|${q.level}`)] },
   { file: 'src/game/artUse.allow.json', ids: (j) => (Array.isArray(j) ? j : Object.keys(j)).map((x) => (typeof x === 'string' ? x : x.id ?? JSON.stringify(x))) },
 ];
 

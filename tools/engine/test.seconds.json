@@ -412,6 +412,8 @@
     "src/game/gen2/worlds/w3Shelves.test.ts": 15,
     "src/game/meecaFix.test.ts": 15,
     "src/game/qaW123.test.ts": 15,
-    "tools/inspect/routeHumps.test.ts": 15
+    "tools/inspect/routeHumps.test.ts": 15,
+    "tools/validate/wayFaults.test.ts": 89,
+    "tools/validate/world1.test.ts": 17
   }
 }

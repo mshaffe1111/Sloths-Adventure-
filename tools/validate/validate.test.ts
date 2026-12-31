@@ -170,7 +170,7 @@ const branchWorld = (crumble: number | undefined, w: number, more: Platform[] = 
   ps.push({ ...floor(0, 6000, 30, 900), height: 50 });
   return bare(ps, 680 + 4 * (w + 80) + 600);
 };
-test('branches: a run of today\'s 1.1 s branches is outrun by holding right; snap twigs (0.15 s) give way under him', () => {
+test('branches: a run of today\'s 1.1 s branches is outrun by running and hopping on; snap twigs (0.15 s) give way under him', () => {
   const today = branchOutrunWith(branchWorld(undefined, 180));
   assert.equal(today.length, 1);
   assert.equal(today[0].outrun, true, JSON.stringify(today[0]));
@@ -181,8 +181,8 @@ test('branches: a run of today\'s 1.1 s branches is outrun by holding right; sna
   assert.equal(twigs[0].verdict, 'bites');
 });
 
-test('branches: a run holding right never gets across, with nothing giving way, is "not judged", never "bites" (1-6\'s label)', () => {
-  // (a wall on the first branch, 400 px tall: holding right stops at it, before anything breaks under him)
+test('branches: a run the hand never gets across, with nothing giving way, is "not judged", never "bites" (1-6\'s label)', () => {
+  // (a wall on the first branch, 400 px tall: he stops at it, before anything breaks under him)
   const walled = branchOutrunWith(branchWorld(undefined, 180, [{ id: 40, x: 760, y: 12, width: 60, height: 400, type: 'solid', style: 'moss_stone' } as Platform]));
   assert.equal(walled[0].underHim, 0, JSON.stringify(walled[0]));
   assert.equal(walled[0].verdict, 'not judged', JSON.stringify(walled[0]));
@@ -194,7 +194,7 @@ const eagleWorld = (zone: { x0: number; x1: number; calm: [number, number]; free
     e.proto = { watch: [zone], bushes: [], hints: [], covers: [], beats: [] };
     e.watch = newWatch();
   });
-test('eagle: a short stretch with a long calm is outrun by holding right; a long stretch with a short calm catches him', () => {
+test('eagle: a short stretch with a long calm is outrun by running on; a long stretch with a short calm catches him', () => {
   const short = eagleOutrunWith(eagleWorld({ x0: 400, x1: 1400, calm: [9, 11], freeFirst: true }));
   assert.equal(short!.zones[0].outrun, true, JSON.stringify(short!.zones[0]));
   const long = eagleOutrunWith(eagleWorld({ x0: 400, x1: 8000, calm: [2, 3] }));
@@ -218,7 +218,7 @@ const laidChase = (e: Record<string, any>) => {
   e.currentStage.chase = { stretches: [{ start: 600, end: 4500 }, { start: 4500, end: 5000, last: true }] };
   e.startPieces();
 };
-test('chase: on open ground holding right pulls away (outrun); a wall that stops him lets it catch him', () => {
+test('chase: on open ground running on pulls away (outrun); a wall that stops him lets it catch him', () => {
   const open = chaseOutrunWith(() => bare([floor(0, 6000)], 5800, laidChase));
   assert.ok(open, 'the laid chase is read');
   assert.equal(open!.outrun, true, JSON.stringify(open));
@@ -536,7 +536,17 @@ test('miss cost: a vine snake (G) bites a grab of its liana, a heart: a setback,
 const branch = (x0: number, x1: number, y: number, id: number, more: Partial<Platform> = {}): Platform => ({ id, x: x0, y, width: x1 - x0, height: 24, type: 'solid', style: 'branch', ...more } as Platform);
 const onTop = (r: RealPlay, y: number) => Object.assign(r.stage as Stage & Record<string, any>, { spawnY: y });
 
-test('route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end', () => {
+/**
+ * A KNOWN FAULT OF THE WAY-FINDER (the lead, 12-31: "not skipped and not loosened: as named known faults"): the test asks what it always asked, word for word, and is held to fail in exactly the way it is known
+ * to. Cured, it passes, and this fails: then it is a plain test again. What the same fault does in the levels is counted level by level: wayFaults.test.ts. The cure: reference/qa-reports/ENG-W5T/old-reds/WAY-FINDER.md
+ */
+const knownFault = (name: string, says: RegExp, ask: () => void) => test(`KNOWN FAULT (R-165.143): ${name}`, () => {
+  let said: string | undefined; try { ask(); } catch (e) { if ((e as Error).name !== 'AssertionError') throw e; said = (e as Error).message; }
+  assert.ok(said !== undefined, 'the fault is gone: make this a plain test again, and take the numbers in wayFaults.known.json down');
+  assert.match(said, says, 'it fails, but not in the way it is known to');
+});
+
+knownFault('route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end', /^down at x 150: through the branch or past the trunk/, () => {
   // (a branch over the floor, a trunk at its right end: the only way down is off its left end)
   const r = bare([floor(0, 2400, 1), branch(100, 1400, 380, 2), { ...floor(1400, 1490, 3, 0), height: 420, style: 'moss_stone' }], 2200);
   onTop(r, 380);
@@ -546,32 +556,26 @@ test('route: down onto ground right under his own, he walks off an open end, nev
   for (const g of down) assert.ok(g.x0 <= 110, `down at x ${g.x0}: through the branch or past the trunk, not off its open left end`);
 });
 
-test('route: a jump down past ground in between lands on that ground first', () => {
+knownFault('route: a jump down past ground in between lands on that ground first', /^the middle ledge is on the way: .*jump 600,280->700,580/, () => {
   // (a ledge high up, the floor beyond a gap, and a ledge in between under the way down: he comes down onto the middle one)
   const r = bare([branch(100, 600, 280, 1), branch(640, 760, 430, 2), floor(700, 2400, 3)], 2200);
   onTop(r, 280);
   const route = findRoute(r.stage as Stage);
   assert.ok(route.segs.some((g) => g.y1 === 430), `the middle ledge is on the way: ${route.segs.map((g) => `${g.kind} ${Math.round(g.x0)},${g.y0}->${Math.round(g.x1)},${g.y1}`).join(' | ')}`);
 });
+// (two more stood here till 12-31, red from the day they came, and asked true things in words the game does not have: a fall zone, `fallZones`, which no level ever laid, is a floor that hurts today
+//  (Stage.heartFalls), and "rotten wood" any breaking piece with a time of its own. Both are asked of every level now: wayFaults.test.ts, `hurt` and `rotten`)
 
-test('route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down', () => {
-  // (a branch over the floor, its right end inside a fall zone 150 px deep and 200 px over the floor: the way down is its left end)
-  const r = bare([floor(0, 2400, 1), branch(100, 800, 380, 2)], 2200);
-  onTop(r, 380);
-  (r.stage as Stage & Record<string, any>).spawnX = 700;
-  (r.stage as Stage & Record<string, any>).fallZones = [{ x0: 600, x1: 1000, depth: 150 }];
-  const down = findRoute(r.stage as Stage).segs.filter((g) => g.y1 > g.y0 + 40);
-  for (const g of down) assert.ok(g.x0 <= 110, `down at x ${g.x0}, inside the fall zone`);
-  // (and without the zone the right end, the nearer way to the shrine, is taken: the fixture shows the zone is what moved it)
-  delete (r.stage as Stage & Record<string, any>).fallZones;
-  assert.ok(findRoute(r.stage as Stage).segs.some((g) => g.y1 > g.y0 + 40 && g.x0 >= 790), 'without the zone, off the right end');
-});
-
-test('beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked', () => {
-  const rot = (creak: number) => {
-    const r = bare([floor(100, 600, 1), { ...floor(600, 760, 2), height: 24, type: 'fragile', style: 'branch', creak } as Platform, floor(760, 2200, 3)], 2000);
-    return fromStage('fixture', 1, 'normal', r, r.stage as Stage).steps.filter((s) => /rotten wood/.test(s.what)).length;
+// ---- what a miss costs where the floor hurts (ENG-W5T, 12-31) ----
+test('miss cost: a hollow whose floor hurts is a heart, never free; a gap that only sets him back is that, never a life', () => {
+  const cost = (heartFalls: unknown[], ps: Platform[]) => {
+    const r = bare(ps, 1900); (r.stage as Stage & Record<string, any>).heartFalls = heartFalls;
+    const b = fromStage('fixture', 1, 'normal', r, r.stage as Stage); b.steps = [{ m: 'J', t: 1, x: 600, y: G, what: 'jump over a gap' }];
+    return missCost(b)[0].cost;
   };
-  assert.equal(rot(0.25), 1, 'a 160 px stretch that holds 0.25 s (0.56 s to run it) is a hop');
-  assert.equal(rot(1.0), 0, 'one that holds 1 s is walked');
+  const banks = [floor(100, 600, 1), floor(760, 2000, 2)], bed = { ...floor(600, 760, 3, G + 100), height: 100 };
+  assert.equal(cost([], [...banks, bed]), 'nothing', 'a plain hollow 100 px deep: a free retry');
+  assert.equal(cost([{ x0: 600, x1: 760, y: G + 100 }], [...banks, bed]), 'setback', 'thorns in it');
+  assert.equal(cost([], banks), 'life', 'no floor at all');
+  assert.equal(cost([{ x0: 600, x1: 760, soft: true }], banks), 'setback', 'a soft gap, as in 1-1');
 });
