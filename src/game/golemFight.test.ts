@@ -428,7 +428,7 @@ test('in the scenes after it he is no heap of stones: he sits there whole and bi
   assert.equal(cards.find((c) => /photograph/.test(c.text ?? ''))?.scene.actors[0].giant, 'shows', 'he looks down at what he has kept');
   // (before a fight, and in every other world, the guardians stand as they stood)
   assert.ok(bossPanels(7, 'intro', 'Stone Idol Golem').every((c) => !c.scene.actors.some((a) => a.kind === 'giant')));
-  assert.ok(bossPanels(6, 'defeat', 'Marsh Reaver').some((c) => c.scene.actors.some((a) => a.kind === 'boss' && a.beaten)));
+  assert.ok(bossPanels(10, 'defeat', 'General Iron-Claw').some((c) => c.scene.actors.some((a) => a.kind === 'boss' && a.beaten)));
 });
 // ── Pokey's two lines (golemFight.ts POKEY_SAYS)
 const lines = (g: GolemPiece) => g.told.filter((q) => q.what.startsWith('Pokey: ')).map((q) => q.what.slice(7));

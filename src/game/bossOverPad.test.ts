@@ -52,7 +52,7 @@ test('sideways the buttons change nothing; upright with none drawn the floor sta
 
 // (over and above what the view's own zoom changes its height by)
 test('the view never snaps: not as he comes into the arena, nor as he leaves it, nor as the buttons are put away in the middle of a fight', () => {
-  for (const id of ['6-10']) {
+  for (const id of ['10-10']) {
     const v = view(id, 320, 568, true), { r, a } = v, from = v.ys.length - 1;
     const least = (say: string) => { for (let k = from + 1; k < v.ys.length; k++) assert.ok(Math.abs(v.ys[k] - v.ys[k - 1]) <= STEP + Math.abs(v.hs[k] - v.hs[k - 1]), `${id}, ${say}: ${(v.ys[k] - v.ys[k - 1]).toFixed(1)} px in one frame`); };
     setControlStyle('screen'); v.go(60); least('put away'); const low = v.floorAt();

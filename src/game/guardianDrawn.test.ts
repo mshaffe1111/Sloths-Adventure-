@@ -16,7 +16,7 @@ import { THORNBARK_LEVEL } from './secret.ts';
 import { generateAllLevels } from './worldsData.ts';
 
 /** bosses the draw check cannot play yet: their fights are not on the guardians' base, and it has no hand for them. NEVER ADD ONE */
-const UNPLAYED = ['6-10', '7-10', '8-10', '10-10'];
+const UNPLAYED = ['7-10', '8-10', '10-10'];
 
 interface Boss { id: string; /** the cast of his piece; undefined: he has none */ cast?: string }
 /** (S-1, the secret one, is in no world's list) */
@@ -34,13 +34,13 @@ const missed = (bosses: readonly Boss[], scenarios: readonly string[], unplayed:
 ];
 const scenarios = (JSON.parse(fs.readFileSync('tools/perf/limits.json', 'utf8')) as { scenarios: string[] }).scenarios;
 
-test('every guardian in the game is in the list of the draw check, and no boss is out of its sight but the four named here', () => {
+test('every guardian in the game is in the list of the draw check, and no boss is out of its sight but the three named here', () => {
   assert.equal(BOSSES.length, 11, `the tenth of ten worlds, and S-1: ${BOSSES.map((b) => b.id).join(' ')}`);
   assert.deepEqual(missed(BOSSES, scenarios, UNPLAYED), []);
 });
 test('PLANTS: one taken off the list, one whose cast knows nothing, a new boss without the piece, and a name that is no debt any more are each found', () => {
   const his = BOSSES.find((b) => b.cast !== undefined)!, all = BOSSES.filter((b) => b.cast !== undefined).map((b) => b.id), C = GUARDIANS[his.cast!] as { knows?: unknown }, knows = C.knows;
   assert.deepEqual(missed([his], all, []), []); assert.match(missed([his], all.filter((q) => q !== his.id), [])[0], /never sees him/); assert.match(missed([{ id: '11-10' }], all, [])[0], /does not grow/);
-  assert.match(missed([his], all, [his.id])[0], /take him off/); assert.match(missed([], all, ['6-10'])[0], /take him off/);
+  assert.match(missed([his], all, [his.id])[0], /take him off/); assert.match(missed([], all, ['11-10'])[0], /take him off/);
   try { delete C.knows; assert.match(missed([his], all, [])[0], /no hand for him/); } finally { C.knows = knows; }
 });

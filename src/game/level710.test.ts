@@ -34,8 +34,8 @@ test('the map and the start card ask what the level asks, and nobody is told to 
   const l = LVL();
   assert.equal(stageDescription(l, 'normal'), 'Find out what the big one wants.');
   assert.equal(goalInfo(l).line, 'This stage: Find out what the big one wants');
-  // (every guardian who is fought says what it said, and has no card; the others' own words: level110.test.ts, level210.test.ts, level310.test.ts, level410.test.ts, level510.test.ts, level810.test.ts, level910.test.ts)
-  for (const q of generateAllLevels().filter((k) => k.objectiveType === 'boss_lair' && ![1, 2, 3, 4, 5, 7, 8, 9].includes(k.worldIndex))) { assert.match(q.description, /^Face .*hit back\.$/); assert.equal(goalInfo(q).line, ''); }
+  // (every guardian who is fought says what it said, and has no card; the others' own words: level110.test.ts, level210.test.ts, level310.test.ts, level410.test.ts, level510.test.ts, level610.test.ts, level810.test.ts, level910.test.ts)
+  for (const q of generateAllLevels().filter((k) => k.objectiveType === 'boss_lair' && ![1, 2, 3, 4, 5, 6, 7, 8, 9].includes(k.worldIndex))) { assert.match(q.description, /^Face .*hit back\.$/); assert.equal(goalInfo(q).line, ''); }
 });
 
 test('no scene and no card before it: the level opens on him, asleep; every other guardian still speaks first, but the Drake (level910.test.ts)', () => {
@@ -76,7 +76,7 @@ test('won, the level ends by itself, once, with points on its card for the findi
 test('nobody talks as if he had lost: his talk, its card, the scene in the list, the photograph, the next guardian, Pokey\'s journal', () => {
   const list = sceneList(), ctx = { finds: [], thornHeart: false, bossName: () => 'Stone Idol Golem' }, of = (id: string) => list.find((e) => e.id === id)!, text = (id: string) => scenePanels(of(id), ctx).map((p) => p.text).join(' ');
   const talk = bossPanels(7, 'defeat', 'Stone Idol Golem');
-  assert.equal(talk[0].chapter, 'MUCH BETTER · STONE IDOL GOLEM'); assert.equal(bossPanels(6, 'defeat', 'Marsh Reaver')[0].chapter, 'VICTORY · MARSH REAVER');
+  assert.equal(talk[0].chapter, 'MUCH BETTER · STONE IDOL GOLEM'); assert.equal(bossPanels(10, 'defeat', 'General Iron-Claw')[0].chapter, 'VICTORY · GENERAL IRON-CLAW');
   assert.deepEqual(talk.map((p) => `${p.speaker === 'Pokey' ? 'P' : 'G'}: ${p.text}`), [
     'G: In... under... an hour. You are... so... fast.', 'P: Say that again. Slower. I want to enjoy it.', 'G: It... is gone. The way up... is open. None... may... pass... quickly.', 'P: Finally. Somebody I can keep up with.',
     'G: I... have... waited... a thousand... years. For...', 'P: Take your time.', 'G: I... always... do.', 'G: Behind... the itch... there is... a photograph. The General asked me... to keep it... from you. I am... sorry. I do not... think... I should.',
