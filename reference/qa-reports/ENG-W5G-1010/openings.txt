@@ -1,0 +1,70 @@
+== child-sideways-easy-s2 WON 489 s left 0 conts [[94, 16], [188, 14], [280, 12], [349, 6], [417, 4], [486, 1]] hearts 93 lives 18 pickup
+  openings 127 {'not there in time': 44, 'struck just before or in it': 36, 'hit': 18, 'on the chain': 12, 'down': 7, 'kick met his body, not the ring': 7, 'kick met nothing': 3}
+   {'spearThrow': '0/25', 'warCry': '3/30', 'staffSlam': '1/21', 'clawCombo': '12/26', 'ironCharge*': '1/4', 'ironCharge': '0/4', 'groundPound': '1/7', 'warlordSlam': '0/6', 'quakeStride': '0/4'}
+   hearts to {'spearThrow': 16, 'staffSlam': 15, 'clawCombo': 32, 'warCry': 10, 'ironCharge': 8, 'groundPound': 3, 'warlordSlam': 7, 'quakeStride': 2} {'rec': 19, 'act': 52, 'idle': 5, 'tell': 17}
+   lost life to {'clawCombo': 7, 'staffSlam': 4, 'warCry': 1, 'spearThrow': 1, 'ironCharge': 1, 'warlordSlam': 3, 'quakeStride': 1} phase {1: 8, 2: 3, 3: 7}
+== child-sideways-easy-s4-h13 WON 185 s left 0 conts [[59, 11], [133, 6]] hearts 44 lives 8 pickup
+  openings 47 {'struck just before or in it': 17, 'not there in time': 12, 'hit': 12, 'down': 3, 'on the chain': 2, 'kick met his body, not the ring': 1}
+   {'spearThrow': '0/9', 'warCry': '2/12', 'clawCombo': '7/10', 'staffSlam': '2/7', 'ironCharge*': '0/1', 'ironCharge': '0/3', 'quakeStride': '0/2', 'warlordSlam': '1/2', 'groundPound': '0/1'}
+   hearts to {'spearThrow': 11, 'clawCombo': 11, 'staffSlam': 7, 'warCry': 5, 'ironCharge': 4, 'quakeStride': 3, 'warlordSlam': 3} {'rec': 10, 'act': 25, 'idle': 4, 'tell': 5}
+   lost life to {'staffSlam': 2, 'clawCombo': 3, 'spearThrow': 1, 'ironCharge': 2} phase {1: 3, 2: 3, 3: 2}
+== child-upright-easy-s1 WON 343 s left 0 conts [[87, 13], [170, 6], [238, 2], [322, 1]] hearts 67 lives 13 pickup
+  openings 93 {'not there in time': 35, 'kick met his body, not the ring': 2, 'hit': 16, 'kick met nothing': 4, 'struck just before or in it': 19, 'down': 6, 'on the chain': 11}
+   {'warCry': '1/13', 'staffSlam': '5/18', 'clawCombo': '6/13', 'spearThrow': '0/17', 'ironCharge': '0/6', 'quakeStride': '0/6', 'ironCharge*': '2/3', 'groundPound': '2/11', 'warlordSlam': '0/6'}
+   hearts to {'staffSlam': 12, 'clawCombo': 13, 'warCry': 6, 'spearThrow': 10, 'quakeStride': 7, 'ironCharge': 8, 'warlordSlam': 5, 'groundPound': 6} {'tell': 7, 'act': 43, 'rec': 13, 'idle': 4}
+   lost life to {'staffSlam': 2, 'warCry': 2, 'ironCharge': 2, 'quakeStride': 3, 'spearThrow': 3, 'groundPound': 1} phase {1: 3, 2: 2, 3: 8}
+== child-upright-easy-s3-h13 WON 214 s left 0 conts [[84, 7], [137, 3], [213, 1]] hearts 47 lives 9 pickup
+  openings 58 {'struck just before or in it': 13, 'hit': 12, 'not there in time': 17, 'kick met his body, not the ring': 5, 'down': 3, 'kick met nothing': 4, 'on the chain': 4}
+   {'warCry': '1/12', 'clawCombo': '8/14', 'staffSlam': '1/9', 'spearThrow': '0/6', 'ironCharge*': '1/3', 'ironCharge': '0/1', 'groundPound': '0/4', 'warlordSlam': '1/5', 'quakeStride': '0/4'}
+   hearts to {'warCry': 7, 'clawCombo': 18, 'staffSlam': 5, 'groundPound': 2, 'quakeStride': 5, 'ironCharge': 4, 'warlordSlam': 4, 'spearThrow': 2} {'act': 27, 'idle': 2, 'tell': 10, 'rec': 8}
+   lost life to {'clawCombo': 2, 'ironCharge': 2, 'warCry': 1, 'spearThrow': 1, 'quakeStride': 2, 'groundPound': 1} phase {1: 1, 2: 2, 3: 6}
+== jumper-sideways-s2 WON 62 s left 0 conts [[48, 12]] hearts 23 lives 4 pickup
+  openings 18 {'struck just before or in it': 4, 'hit': 12, 'not there in time': 1, 'down': 1}
+   {'spearThrow': '0/1', 'warCry': '3/4', 'staffSlam*': '2/2', 'clawCombo': '0/2', 'staffSlam': '1/2', 'clawCombo*': '3/3', 'ironCharge': '0/1', 'warCry*': '1/1', 'groundPound': '1/1', 'warlordSlam': '1/1'}
+   hearts to {'spearThrow': 1, 'warCry': 6, 'staffSlam': 6, 'clawCombo': 5, 'ironCharge': 2, 'groundPound': 2, 'warlordSlam': 1} {'rec': 4, 'tell': 15, 'act': 2, 'idle': 1, 'stun': 1}
+   lost life to {'staffSlam': 1, 'warCry': 1, 'clawCombo': 1, 'warlordSlam': 1} phase {1: 1, 2: 2, 3: 1}
+== jumper-upright-s1 WON 44 s left 0 conts [] hearts 13 lives 2 pickup
+  openings 14 {'hit': 13, 'struck just before or in it': 1}
+   {'spearThrow': '1/1', 'clawCombo*': '3/3', 'warCry': '2/2', 'staffSlam': '1/1', 'warCry*': '2/2', 'clawCombo': '0/1', 'staffSlam*': '1/1', 'warlordSlam': '1/1', 'groundPound': '2/2'}
+   hearts to {'spearThrow': 1, 'clawCombo': 4, 'warCry': 3, 'staffSlam': 2, 'groundPound': 2, 'warlordSlam': 1} {'act': 2, 'tell': 11}
+   lost life to {'staffSlam': 1, 'warlordSlam': 1} phase {2: 1, 3: 1}
+== ordinary-sideways-s2 WON 138 s left 0 conts [[92, 12]] hearts 22 lives 4 pickup
+  openings 39 {'struck just before or in it': 8, 'not there in time': 8, 'hit': 19, 'kick met nothing': 2, 'down': 1, 'kick met his body, not the ring': 1}
+   {'spearThrow': '0/5', 'warCry': '5/6', 'clawCombo': '7/7', 'staffSlam': '6/10', 'quakeStride': '0/4', 'ironCharge': '1/3', 'groundPound': '0/3', 'warlordSlam': '0/1'}
+   hearts to {'spearThrow': 3, 'clawCombo': 6, 'quakeStride': 3, 'ironCharge': 4, 'staffSlam': 5, 'groundPound': 1} {'rec': 3, 'act': 17, 'tell': 2}
+   lost life to {'staffSlam': 2, 'spearThrow': 1, 'clawCombo': 1} phase {2: 3, 3: 1}
+== ordinary-sideways-s4 WON 212 s left 0 conts [[128, 15], [204, 3]] hearts 35 lives 6 pickup
+  openings 58 {'not there in time': 10, 'hit': 24, 'struck just before or in it': 9, 'on the chain': 11, 'down': 3, 'kick met his body, not the ring': 1}
+   {'warCry': '9/14', 'spearThrow': '2/10', 'clawCombo': '5/7', 'staffSlam': '5/13', 'ironCharge*': '1/3', 'quakeStride': '0/6', 'ironCharge': '0/2', 'warlordSlam': '1/1', 'groundPound': '1/2'}
+   hearts to {'clawCombo': 7, 'spearThrow': 3, 'staffSlam': 7, 'ironCharge': 6, 'quakeStride': 6, 'warlordSlam': 3, 'groundPound': 2, None: 1} {'act': 19, 'rec': 9, 'tell': 4, 'idle': 1, 'roar': 1, 'stun': 1}
+   lost life to {'staffSlam': 3, 'None': 1, 'ironCharge': 1, 'groundPound': 1} phase {1: 1, 2: 2, 3: 3}
+== ordinary-sideways-s6-h18 WON 94 s left 0 conts [[92, 1]] hearts 17 lives 3 pickup
+  openings 26 {'not there in time': 9, 'hit': 12, 'struck just before or in it': 4, 'down': 1}
+   {'spearThrow': '1/3', 'warCry': '1/4', 'staffSlam': '2/3', 'clawCombo': '6/6', 'ironCharge': '0/1', 'ironCharge*': '1/1', 'warlordSlam': '0/2', 'groundPound': '1/4', 'quakeStride': '0/2'}
+   hearts to {'clawCombo': 7, 'staffSlam': 1, 'ironCharge': 2, 'warlordSlam': 3, 'spearThrow': 1, 'groundPound': 1, 'quakeStride': 2} {'act': 12, 'rec': 3, 'tell': 1, 'idle': 1}
+   lost life to {'ironCharge': 1, 'quakeStride': 2} phase {2: 1, 3: 2}
+== ordinary-upright-s1 WON 118 s left 0 conts [[100, 9]] hearts 23 lives 4 pickup
+  openings 33 {'hit': 20, 'kick met his body, not the ring': 2, 'not there in time': 5, 'struck just before or in it': 5, 'down': 1}
+   {'staffSlam': '6/7', 'clawCombo': '5/6', 'warCry': '6/8', 'spearThrow': '2/4', 'ironCharge': '0/2', 'ironCharge*': '1/1', 'warlordSlam': '0/3', 'groundPound': '0/1', 'quakeStride': '0/1'}
+   hearts to {'staffSlam': 3, 'clawCombo': 8, 'ironCharge': 3, 'warCry': 2, 'spearThrow': 2, 'warlordSlam': 3, 'quakeStride': 2} {'act': 15, 'rec': 5, 'tell': 2, 'idle': 1}
+   lost life to {'spearThrow': 1, 'clawCombo': 2, 'warlordSlam': 1} phase {2: 2, 3: 2}
+== ordinary-upright-s3 WON 184 s left 0 conts [[102, 16]] hearts 26 lives 5 pickup
+  openings 49 {'hit': 22, 'on the chain': 6, 'not there in time': 10, 'struck just before or in it': 9, 'kick met his body, not the ring': 1, 'down': 1}
+   {'spearThrow': '3/10', 'clawCombo': '5/8', 'warCry': '5/6', 'staffSlam': '6/8', 'quakeStride': '0/8', 'ironCharge*': '1/2', 'ironCharge': '0/2', 'groundPound': '1/3', 'warlordSlam': '1/2'}
+   hearts to {'clawCombo': 8, 'staffSlam': 1, 'spearThrow': 4, 'quakeStride': 7, 'ironCharge': 5, 'warlordSlam': 1} {'act': 20, 'stun': 1, 'rec': 5}
+   lost life to {'quakeStride': 1, 'ironCharge': 2, 'clawCombo': 1, 'warlordSlam': 1} phase {2: 4, 3: 1}
+== ordinary-upright-s5-h18 WON 67 s left 0 conts [] hearts 10 lives 1 pickup
+  openings 18 {'hit': 13, 'not there in time': 1, 'on the chain': 1, 'struck just before or in it': 2, 'kick met his body, not the ring': 1}
+   {'staffSlam': '4/4', 'spearThrow': '1/2', 'clawCombo': '4/4', 'warCry': '2/3', 'quakeStride': '0/2', 'ironCharge*': '1/1', 'groundPound': '0/1', 'warlordSlam': '1/1'}
+   hearts to {'clawCombo': 3, 'quakeStride': 2, 'ironCharge': 1, 'groundPound': 1, 'warCry': 1, 'warlordSlam': 1, 'staffSlam': 1} {'act': 6, 'rec': 2, 'idle': 1, 'tell': 1}
+   lost life to {'staffSlam': 1} phase {3: 1}
+== puncher-sideways-s1 time 109 s left 26 conts [[40, 26], [84, 26]] hearts 40 lives 8 pickup
+  openings 28 {'not there in time': 4, 'struck just before or in it': 20, 'down': 2, 'kick met his body, not the ring': 2}
+   {'warCry': '0/9', 'staffSlam': '0/7', 'clawCombo': '0/9', 'spearThrow': '0/3'}
+   hearts to {'staffSlam': 9, 'clawCombo': 16, 'warCry': 11, 'spearThrow': 4} {'tell': 22, 'act': 9, 'rec': 5, 'idle': 4}
+   lost life to {'warCry': 2, 'staffSlam': 2, 'clawCombo': 4} phase {1: 8}
+== puncher-upright-easy-s1 time 105 s left 18 conts [[47, 18], [92, 18]] hearts 35 lives 7 pickup
+  openings 25 {'struck just before or in it': 9, 'kick met his body, not the ring': 14, 'down': 2}
+   {'spearThrow': '0/1', 'clawCombo': '0/9', 'staffSlam': '0/7', 'warCry': '0/8'}
+   hearts to {'spearThrow': 1, 'clawCombo': 17, 'staffSlam': 7, 'warCry': 10} {'tell': 26, 'act': 7, 'idle': 2}
+   lost life to {'warCry': 5, 'clawCombo': 2} phase {1: 7}

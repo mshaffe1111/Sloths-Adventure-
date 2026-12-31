@@ -1,0 +1,58 @@
+# 10-10, General Iron-Claw: can an ordinary player win it, and is it told how? (ENG-W5G, Thu 12-31)
+
+Played on 89d4e7a24617995d375ce4b36c3fb37480e33c52, built here, opened from the map, real touches, 390 x 844 both ways up. Nothing in the game was changed.
+
+## How he is hit
+Only while the gold ring glows on him: 1.0 to 1.5 s after each of his moves, 1.8 s when his charge ends in the wall. After each move the ring is somewhere else.
+Its lower edge is 65 to 123 px over the floor; a punch from the ground reaches 62 at most. So: jump, and tap in the air. One ring is low (his foot), and only in his last third.
+26 hits on Normal, 18 on Easy. A life or a Continue keeps what he has lost.
+
+## What the screen says
+- the last line of the talk: "The glow shows where his last move left him bare. Hit the glow." (told.jpg)
+- his card: "My last giant. Hit whatever glows!"
+- over a blow that does nothing: "TOO TOUGH! HIT THE GLOW", gray, small, over his dark fur, at most every 0.6 s
+- nowhere that it takes a jump.
+
+## Real touches (plays.txt; openings.txt)
+| who | plays | time | lives lost | continues | won |
+|---|---|---|---|---|---|
+| ordinary, Normal | 7 | 113 to 228 s, middle 139 | 4 to 8 | 1, 1, 1, 1, 1, 2, 2 | 7 of 7 |
+| child, Easy | 2 played to the end | 343 and 489 s | 13 and 18 | 4 and 6 | 2 of 2 |
+| child, Easy, no Continue taken | 1 (film) | out of lives at 73 s, 1 hit of 18 | 3 | | no |
+| jumps and kicks beside him all the time, never looks at the ring | 2 | 44 and 62 s | 2 and 4 | 0 and 1 | 2 of 2 |
+| only punches when near, Normal and Easy | 3 | 204, 109, 105 s | 15, 8, 7 | | never: 0 hits |
+
+Two of the seven ordinary plays (113 and 228 s) were trial films; their logs were written over, their lines were read. The 204 s punches-only play is from an earlier run of the hand.
+
+## Fewer hits, and his switch
+| | real touches | bare engine, 30 fights each (middle) |
+|---|---|---|
+| ordinary, 26 | 113 to 228 s | 173 s, 5 lives, 1 continue |
+| ordinary, 18 | 67 and 94 s | 115 s, 3 lives, 1 continue |
+| child on Easy, 18 as it is | 343 and 489 s | 222 s, 8 lives, 2 continues |
+| child on Easy, 13 | 214 and 185 s | 179 s, 6 lives, 2 continues |
+| child on Easy, 18, `openCue` on | being played at 6:55 PM | 116 s, 3 lives, 1 continue |
+| child on Easy, 13, `openCue` on | not played | 97 s, 3 lives, 1 continue |
+
+`openCue` is a switch the engine already has (bossAI.ts): a chime and "NOW!" as the ring opens, a flicker before it closes, and ON EASY EVERY RING 1.25 TIMES AS LONG. No boss sets it any more, so on Easy the General's rings are no longer than on Normal. It was set from outside in a scratch run only.
+
+## Of the openings that brought nothing (ordinary 223 openings, child 325, the 18- and 13-hit plays among them)
+| | ordinary | child |
+|---|---|---|
+| hit | 49% | 17% |
+| not there in time | 19% | 33% |
+| struck just before or during it | 16% | 26% |
+| hanging on the middle chain, which had caught them | 8% | 8% |
+| the kick met his body, not the ring | 2% | 4% |
+The rest: down, or a kick that met nothing.
+
+## What the hands are, and are not
+They read the ring, his red wind-up and what comes along the floor off the running engine, as eyes would, and act late (ordinary 0.3 s, child 0.5 s; the child also misses one ring in five and half of what comes at them). They do not get better as they go. They are my guess at a person, not a person.
+FAULT OF MINE, mended: the first hand waited for the browser after every touch; its kick came 0.65 s after the jump. Every time and continue from it is thrown away.
+
+## Seen by the way
+- club-cut.jpg: in his staff blow and his last blow the top of the club is cut off flat, and there is a torn white edge round most of his pictures.
+- upright at 390 his name is cut short on the bar ("GENERAL IRON-CLA...") while two figures stand in "26 hits left"; at 320 it is whole.
+- after him, "Hold on with both thumbs." goes on only with two thumbs, or by Skip.
+
+Films: won.mp4 (ordinary, upright, 139 s, one continue; won.jpg), lost.mp4 (child on Easy, sideways, all three lives in 73 s; lost.jpg). words-at-320.jpg: the two new lines on a 320 x 568 phone, from a scratch build that is not pushed.

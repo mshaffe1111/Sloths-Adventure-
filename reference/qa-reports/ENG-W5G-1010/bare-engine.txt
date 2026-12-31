@@ -1,0 +1,24 @@
+ordinary normal: 40/40 won within 900 s; no continue 2; continues median 1 most 2; time 173 s (97-255); hearts lost 26, lives lost 5; first hit 7 s; left 0
+  opens hit: spearThrow 11/290, warCry 233/382, staffSlam 174/349, clawCombo 325/352, ironCharge:stun 39/58, quakeStride 3/156, groundPound 14/132, warlordSlam 45/115, ironCharge 8/89
+  hurt in: {"spearThrow":175,"warCry":77,"staffSlam":119,"ironCharge":152,"clawCombo":174,"quakeStride":141,"warlordSlam":119,"groundPound":56,"null":5}
+child easy: 40/40 won within 900 s; no continue 0; continues median 2 most 4; time 222 s (127-381); hearts lost 41, lives lost 8; first hit 16 s; left 0
+  opens hit: spearThrow 4/422, clawCombo 307/446, staffSlam 102/482, warCry 92/551, quakeStride 2/144, ironCharge:stun 36/69, groundPound 38/129, warlordSlam 41/106, ironCharge 6/52
+  hurt in: {"clawCombo":381,"staffSlam":319,"warCry":215,"spearThrow":278,"quakeStride":156,"ironCharge":133,"groundPound":100,"warlordSlam":150,"null":5}
+jumper normal: 16/16 won within 900 s; no continue 8; continues median 1 most 1; time 49 s (36-127); hearts lost 16, lives lost 3; first hit 6 s; left 0
+  opens hit: warCry 31/49, clawCombo:stun 34/34, staffSlam:stun 20/20, staffSlam 34/45, warlordSlam 13/19, groundPound:stun 8/8, spearThrow 1/11, warCry:stun 18/18, quakeStride 1/7, clawCombo 1/21, groundPound 4/11, ironCharge 0/6
+  hurt in: {"warCry":57,"clawCombo":62,"staffSlam":61,"warlordSlam":35,"groundPound":19,"spearThrow":11,"quakeStride":1,"ironCharge":6,"null":2}
+puncher normal: 0/6 won within 400 s; no continue 0; continues median 8 most 8; time -; hearts lost 124, lives lost 24; first hit -1 s; left 26
+  opens hit: warCry 0/168, staffSlam 0/162, clawCombo 0/164, spearThrow 0/14
+  hurt in: {"warCry":225,"staffSlam":192,"clawCombo":307,"spearThrow":13}
+puncher easy: 0/6 won within 400 s; no continue 0; continues median 8 most 8; time -; hearts lost 121, lives lost 24; first hit -1 s; left 18
+  opens hit: warCry 2/150, staffSlam 0/155, clawCombo 0/164, spearThrow 0/13
+  hurt in: {"warCry":205,"staffSlam":188,"clawCombo":314,"spearThrow":12}
+child normal: 24/24 won within 900 s; no continue 0; continues median 4 most 6; time 291 s (154-413); hearts lost 64, lives lost 12; first hit 15 s; left 0
+  opens hit: spearThrow 4/346, clawCombo 251/379, warCry 93/418, staffSlam 65/409, ironCharge:stun 34/58, groundPound 30/111, warlordSlam 39/103, ironCharge 3/56, quakeStride 2/115
+  hurt in: {"clawCombo":431,"staffSlam":311,"warCry":182,"spearThrow":240,"ironCharge":122,"warlordSlam":122,"groundPound":93,"quakeStride":127,"null":1}
+ordinary easy: 24/24 won within 900 s; no continue 8; continues median 1 most 1; time 132 s (92-201); hearts lost 18, lives lost 3; first hit 8 s; left 0
+  opens hit: spearThrow 0/134, warCry 105/169, staffSlam 77/155, clawCombo 136/145, ironCharge:stun 18/24, groundPound 1/57, warlordSlam 19/55, ironCharge 3/52, quakeStride 1/77
+  hurt in: {"spearThrow":54,"ironCharge":81,"staffSlam":59,"clawCombo":58,"groundPound":23,"warlordSlam":48,"quakeStride":74,"warCry":33}
+jumper easy: 16/16 won within 900 s; no continue 13; continues median 0 most 1; time 39 s (24-55); hearts lost 13, lives lost 2; first hit 6 s; left 0
+  opens hit: warCry 24/30, clawCombo:stun 21/21, staffSlam 21/22, groundPound 2/5, spearThrow 2/7, staffSlam:stun 22/22, clawCombo 0/18, quakeStride:stun 2/2, warCry:stun 14/14, quakeStride 2/4, groundPound:stun 2/3, warlordSlam 8/12, ironCharge 0/2
+  hurt in: {"warCry":39,"staffSlam":40,"groundPound":9,"spearThrow":7,"clawCombo":51,"quakeStride":8,"warlordSlam":27,"ironCharge":4}

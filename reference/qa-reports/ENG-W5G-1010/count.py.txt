@@ -1,0 +1,19 @@
+import json,glob,collections,sys
+T=collections.Counter(); TH=collections.Counter()
+for f in sorted(glob.glob(sys.argv[1]+'/*.json')):
+  d=json.load(open(f));g=d['G']; 
+  why=collections.Counter(); by=collections.defaultdict(lambda:[0,0])
+  ks=[k for k in g.get('kicks',[]) if not(k['mv']=='jab' and not k['body'] and not k['ring'])]
+  for o in g['opens']:
+    kk=[k for k in ks if o['t']-.1<=k['t']<=o['t']+o['dur']]
+    if o['taken']>0: w='hit'
+    elif o.get('dn'): w='down'
+    elif o.get('vine',0)>3: w='on the chain'
+    elif o.get('hurt') or o.get('pre'): w='struck just before or in it'
+    elif any(k['body'] for k in kk): w='kick met his body, not the ring'
+    elif kk: w='kick met nothing'
+    else: w='not there in time'
+    why[w]+=1; m=o['move']+('*' if o['st']=='stun' else ''); by[m][0]+=1; by[m][1]+=o['taken']>0
+  c=collections.Counter(h[2] for h in g['hurts']+g['lost']); st=collections.Counter(h[1] for h in g['hurts']+g['lost'])
+  print('==',d['tag'],d['end'],round(d['fight']),'s left',d['left'],'conts',d['contAt'],'hearts',len(g['hurts'])+len(g['lost']),'lives',len(g['lost']),'pickup')
+  print('  openings',len(g['opens']),dict(why)); print('  ',{m:f'{v[1]}/{v[0]}' for m,v in by.items()}); print('   hearts to',dict(c),dict(st)); print('   lost life to',dict(collections.Counter(str(h[2]) for h in g['lost'])),'phase',dict(collections.Counter(h[3] for h in g['lost'])))

@@ -1,0 +1,98 @@
+/* scratch: 10-10 in the real game, from the map, real touches, by one who reads only the picture */
+import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { createRequire } from 'node:module';
+const { chromium } = createRequire('/home/user/Sloths-Adventure-/package.json')('playwright');
+const a = (k, d) => process.argv.find((q) => q.startsWith(`${k}=`))?.slice(k.length + 1) ?? d;
+const dist = a('dist'), out = a('out'), who = a('who', 'ordinary'), way = a('way', 'upright'), seed = Number(a('seed', '1')), secs = Number(a('secs', '700')), film = process.argv.includes('film'), easy = process.argv.includes('easy'), dpr = Number(a('dpr', '1')), every = Number(a('stills', '0')), maxCont = Number(a('conts', '4')), HITS = Number(a('hits', '0')), peek = process.argv.includes('peek');
+const P = { ordinary: { late: 0.3, wob: 0.08, dodge: 0.85, seesGlow: 1, jumps: 1 }, quick: { late: 0.18, wob: 0.04, dodge: 0.97, seesGlow: 1, jumps: 1 }, child: { late: 0.5, wob: 0.15, dodge: 0.5, seesGlow: 0.8, jumps: 1 }, puncher: { late: 0.3, wob: 0.08, dodge: 0, seesGlow: 0, jumps: 0 }, jumper: { late: 0.4, wob: 0.1, dodge: 0, seesGlow: 0, jumps: 0 } }[who];
+fs.mkdirSync(out, { recursive: true }); const BASE = '/Sloths-Adventure-/', wait = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.webm': 'video/webm' };
+const srv = http.createServer((q, r) => { const rel = decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(BASE, '') || 'index.html', f = path.join(dist, rel); if (/^(sw|registerSW|workbox)/.test(rel) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': T[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+await new Promise((r) => srv.listen(0, '127.0.0.1', r)); const url = `http://127.0.0.1:${srv.address().port}${BASE}`;
+let s = 7919 * (who.length + seed * 101 + (way === 'upright' ? 0 : 13)); const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; rnd();
+const [width, height] = way === 'upright' ? [390, 844] : [844, 390];
+const browser = await chromium.launch({ args: ['--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'] });
+const ctx = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true, deviceScaleFactor: dpr, ...(film ? { recordVideo: { dir: out, size: { width, height } } } : {}) }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), tag = `${who}-${way}${easy ? '-easy' : ''}-s${seed}${HITS ? '-h' + HITS : ''}`; let n = 0;
+const errors = []; page.on('pageerror', (q) => errors.push(q.message.slice(0, 200)));
+const shot = (what) => page.screenshot({ path: path.join(out, `${tag}-${String(n++).padStart(3, '0')}-${what}.jpg`), type: 'jpeg', quality: 82 });
+await page.addInitScript(([set]) => { const L = localStorage; if (L.getItem('sloth_difficulty')) return; L.setItem('sloth_dot_tapped', '1'); L.setItem('sloth_lessons', JSON.stringify(['foe', 'nostomp', 'eagle', 'tough', 'gap', 'climb', 'climbdown', 'swing', 'bounce', 'crumble', 'moving', 'water', 'checkpoint'])); L.setItem('sloth_howto_seen', '1'); L.setItem('sloth_coach_done', '1'); L.setItem('sloth_difficulty', set); const done = (k) => L.setItem(`sloth_lvl_${k}`, JSON.stringify({ completed: true, stars: 3, highScore: 3000, bestTime: 130 })); for (let w = 1; w <= 10; w++) { for (let m = 1; m <= 10; m++) if (w < 10 || m < 10) done(`${w}-${m}`); L.setItem(`sloth_story_w${w}`, '1'); } done('4-D'); done('5-M'); }, [easy ? 'easy' : 'normal']);
+const look = () => {
+  const eng = () => { for (const c of document.querySelectorAll('canvas')) { const k = Object.keys(c).find((q) => q.startsWith('__reactFiber')); for (let f = c[k]; f; f = f.return) for (let h = f.memoizedState; h && typeof h === 'object' && 'next' in h; h = h.next) { const e = h.memoizedState?.current; if (e && e.currentStage && e.callbacks) return e; } } return null; };
+  const e = (window.__e?.boss || window.__e?.won9) ? window.__e : (window.__e = eng()); if (!e?.boss) return null;
+  const spot = () => { const b = e.boss, d = e.bossDef, st = b?.ai?.state; if (!b || !d) return null; const k = st === 'stun' ? d.weakStun : st === 'rec' && b.ai.move && d.weakByMove[b.ai.move] ? d.weakByMove[b.ai.move] : d.weak; return { x: b.x + b.facing * k.dx, y: e.currentStage.arena.floor - (b.ai.air ?? 0) - k.dy, w: k.w, h: k.h, open: (st === 'rec' || st === 'stun') && !b.defeated }; };
+  if (!window.__log) { const G = (window.__log = { texts: {}, first: {}, hits: [], hurts: [], opens: [], lost: [], tells: {}, words: [] }); let hp = e.player.hp, bh = e.boss.hp, lives = e.lives, cur = null, st = '', was = '', per = 2;
+    const beat = () => { try { const t = +e.gameTime.toFixed(2), b = e.boss, p = e.player; if (b) {
+      for (const f of e.floatingTexts) { if (!f.__s) { f.__s = 1; G.texts[f.text] = (G.texts[f.text] ?? 0) + 1; G.first[f.text] ??= t; } }
+      if (b.hp < bh) { G.hits.push([t, +((bh - b.hp) / per).toFixed(1), b.ai.move, b.phase]); if (cur) { cur.taken += (bh - b.hp) / per; cur.first ??= +(t - cur.t).toFixed(2); } } bh = b.hp;
+      if (p.hp < hp && e.lives === lives) G.hurts.push([t, b.ai.state, b.ai.move, String(e.hurtBy?.kind ?? e.hurtBy ?? ''), b.phase]); if (e.lives < lives) G.lost.push([t, b.ai.state, b.ai.move, b.phase]); hp = p.hp; lives = e.lives;
+      if (b.ai.state !== st) { if (b.ai.state === 'tell') G.tells[b.ai.move] = (G.tells[b.ai.move] ?? 0) + 1; st = b.ai.state; }
+      const q = spot(); if (q.open && !cur) cur = { t, move: b.ai.move, st: b.ai.state, d: Math.round(Math.abs(q.x - p.x)), taken: 0, on: 0, n: 0, vine: 0, near: 9999, atk: 0, hurt: 0, dn: 0, h0: G.hurts.length + G.lost.length, bot: Math.round(e.currentStage.arena.floor - q.y - q.h / 2) };
+      if (cur && q.open) { cur.n++; if (p.climbing || p.isVineSwinging || p.hanging) cur.vine++; if (e.down || e.isGameOver) cur.dn++; const gx = Math.max(0, Math.abs(q.x - p.x) - q.w / 2 - 78); cur.near = Math.min(cur.near, Math.round(gx)); if (e.atk?.m || e.atk?.id || e.atk?.move) cur.atk++; cur.hurt = G.hurts.length + G.lost.length - cur.h0; const last = G.hurts.at(-1); cur.pre ??= last && t - last[0] < 1 ? 1 : 0; const c = e.camera; if (q.x + 40 > c.x && q.x - 40 < c.x + c.viewportWidth && q.y + 30 > c.y && q.y - 30 < c.y + c.viewportHeight) cur.on++; }
+      if (cur && !q.open) { G.opens.push({ ...cur, dur: +(t - cur.t).toFixed(2), on: +(cur.on / cur.n).toFixed(2), taken: +cur.taken.toFixed(1), n: undefined }); cur = null; }
+      { const at = e.atk; if (at && at.id !== undefined) { const K = (window.__k ??= new Map()); let r = K.get(at); if (!r) { r = { t, open: q.open, mv: at.move.id, body: 0, ring: 0, dx: Math.round(q.x - p.x), f: p.facing, h: Math.round(e.currentStage.arena.floor - p.y), hp: b.hp, dmg: 0 }; K.set(at, r); (G.kicks ??= []).push(r); }
+        const M = at.move, u = (at.t - M.startup) / M.active; if (u >= 0 && u <= 1) { const z = 1 - (1 - u) * (1 - u), L = (a, b) => a + (b - a) * z, w = L(M.from.w, M.to.w), x = L(M.from.x, M.to.x), X = p.facing > 0 ? p.x + x : p.x - x - w, Y = p.y + L(M.from.y, M.to.y), H = L(M.from.h, M.to.h); const hits = (a) => X < a.x + a.w && X + w > a.x && Y < a.y + a.h && Y + H > a.y;
+          if (q.open && hits({ x: q.x - q.w / 2, y: q.y - q.h / 2, w: q.w, h: q.h })) r.ring++; if (at.hits.has(-1) && !r.ring) r.body = 1; if (q.open) r.open = true; } if (b.hp < r.hp) r.dmg = 1; } }
+      const say = [...document.querySelectorAll('.dg-bub, .guide, [class*="guide"], [class*="tip"]')].map((x) => x.innerText?.trim()).filter(Boolean).join(' | '); if (say !== was) { was = say; if (say) G.words.push([t, say.slice(0, 160)]); }
+    } } catch (q) { (G.err ??= []).push(String(q).slice(0, 100)); } requestAnimationFrame(beat); }; beat(); }
+  const b = e.boss, p = e.player, A = e.currentStage.arena, S = spot(), c = e.camera, st = b.ai?.state;
+  return { t: e.gameTime, wall: performance.now(), entering: !!e.entrance || !e.entranceDone, over: !!(e.isGameOver && e.outOfLives && !e.down), down: !!e.down, won: !!b.defeated || st === 'dying' || !!e.fightWon, p: { x: p.x, y: p.y, vx: p.vx, vy: p.vy, g: p.grounded, f: p.facing, hp: p.hp, max: p.maxHp, vine: !!(p.climbing || p.isVineSwinging || p.hanging) }, lives: e.lives, b: { x: b.x, f: b.facing, st, mv: b.ai?.move, hp: b.hp, max: b.maxHp, ph: b.phase, w: b.width }, hits: e.bossHits, s: S, A: { l: A.left, r: A.right, f: A.floor },
+    hz: e.hazards.filter((h) => !h.spent).map((h) => ({ k: h.kind, x: h.x, y: h.y, w: h.w, h: h.h, vx: h.vx, warn: h.warn, id: h.id })), mn: (e.enemies ?? []).filter((m) => !m.defeated && m.minion).map((m) => ({ x: m.x, y: m.y })), vw: c.viewportWidth, vh: c.viewportHeight, cx: c.x, cy: c.y };
+};
+/* two thumbs */
+const L = { x: width * 0.24, y: height * 0.78 }, R = { x: width * 0.74, y: height * 0.72 }, on = {}; const pts = () => Object.entries(on).map(([id, q]) => ({ id: Number(id), x: Math.round(q.x), y: Math.round(q.y) }));
+const send = (type) => { cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts() }).catch(() => {}); };
+let dir = 0; const steer = async (d) => { if (d === dir) return; if (dir === 0) { on[0] = { ...L }; await send('touchStart'); } if (d === 0) { delete on[0]; dir = 0; await send('touchEnd'); return; } for (const u of [0.5, 1]) { on[0] = { x: L.x + d * 52 * u, y: L.y }; await send('touchMove'); } dir = d; };
+const tap = async () => { on[1] = { ...R }; await send('touchStart'); await wait(45); delete on[1]; await send('touchEnd'); };
+const flick = async (keep = 90) => { on[1] = { ...R }; await send('touchStart'); for (const u of [30, 60, 92]) { await wait(9); on[1] = { x: R.x, y: R.y - u }; await send('touchMove'); } await wait(keep); delete on[1]; await send('touchEnd'); };
+const lean = async (d) => { await steer(0); on[1] = { ...R }; await send('touchStart'); for (const u of [0.35, 0.7, 1]) { await wait(10); on[1] = { x: R.x + d * 52 * u, y: R.y - 84 * u }; await send('touchMove'); } await wait(30); delete on[1]; await send('touchEnd'); };
+await page.goto(url, { timeout: 120000 }); await page.waitForSelector('.ttl-play', { timeout: 60000 }); await wait(1500); await page.locator('button:has-text("World Map")').first().tap(); await page.waitForSelector('.wm-play'); await wait(1200); await page.locator('.wm-play').tap();
+let was = ''; const said = []; let up = false; for (let i = 0; i < 160; i++) { await wait(500); const q = await page.evaluate(look).catch(() => null); if (q) { up = true; if (!q.entering) break; if (peek) await shot('entrance'); continue; } const now = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').trim().slice(0, 400)); if (now !== was) { was = now; said.push(now); if (peek) await shot('before'); } const go = page.locator('[data-start="true"]:visible').first(); if (await go.count()) await go.tap({ timeout: 900 }).catch(() => {}); else await page.touchscreen.tap(width / 2, height * 0.62); }
+if (HITS) await page.evaluate((n) => { const e = window.__e; const r = e.boss.maxHp / e.bossHits; e.bossHits = n; e.boss.maxHp = e.boss.hp = r * n; }, HITS);
+const t0 = Date.now(); let q = null, first = null, conts = 0, lastTap = 0, lastJump = 0, openAt = null, closeAt = null, tellAt = null, miss = new Set(), seen = new Set(), k = 0, end = 'time', skipOpen = false, L8 = P.late, lastSt = '', noJump = 0, chain = 0, tapAt = 0, closer = 0, top = 0, missed = 0, contAt = [];
+const late = () => Math.max(0.08, P.late + P.wob * 2 * (rnd() + rnd() - 1));
+while (Date.now() - t0 < secs * 1000) {
+  q = await page.evaluate(look).catch(() => null); if (!q) { end = 'gone'; break; } first ??= q;
+  if (every && Date.now() - t0 > k * every * 1000) { k++; await shot(`t${Math.round(q.t)}-${q.b.st}-${q.b.mv ?? ''}`); }
+  if (q.won) { end = 'WON'; break; }
+  if (q.over) { await steer(0); contAt.push([+q.t.toFixed(0), Math.ceil(q.b.hp / (q.b.max / q.hits))]); await wait(900); await shot('gameover'); if (conts >= maxCont) { end = 'gave up'; break; } conts++; await wait(1200); await page.locator('.clr-go').first().tap({ timeout: 3000 }).catch(() => {}); await wait(1500); continue; }
+  if (q.down) { await steer(0); await wait(60); continue; }
+  top = Math.max(top, Math.abs(q.p.vx)); const { p, b, s: g, A } = q, now = q.t, far = Math.abs(b.x - p.x), side = Math.sign(p.x - b.x) || 1;
+  if (g.open && openAt === null) { openAt = now; L8 = late(); skipOpen = rnd() > P.seesGlow; } if (!g.open) openAt = null;
+  if (b.st !== lastSt) { if (b.st === 'tell') tellAt = now + late(); lastSt = b.st; }
+  if (process.env.TR && g.open) console.log(now.toFixed(2), b.mv, 'px', p.x.toFixed(0), 'h', (A.f - p.y).toFixed(0), 'vx', p.vx.toFixed(0), p.g ? 'G' : 'air', 'ring dx', (g.x - p.x).toFixed(0), 'low', (A.f - g.y - g.h/2).toFixed(0), 'dir', dir, p.vine ? 'VINE' : '', 'hp', b.hp, 'f', p.f, 'flags', (now-openAt).toFixed(2), L8.toFixed(2), 'tapAt', (tapAt-now).toFixed(2));
+  const attack = g.open && now - openAt > L8 && !skipOpen && P.jumps;
+  // dodge: what comes along the floor
+  let jumpNow = false, flee = 0;
+  for (const h of q.hz) { if (h.k === 'strip' || h.k === 'mark') { if (h.k === 'mark' && Math.abs(h.x - p.x) < h.w / 2 + 40) flee = Math.sign(p.x - h.x) || 1; if (h.k === 'strip' && Math.abs(h.x - p.x) < h.w / 2 + 60) flee = p.x < (A.l + A.r) / 2 ? 1 : -1; continue; }
+    if (!seen.has(h.id)) { seen.add(h.id); if (rnd() > P.dodge) miss.add(h.id); } if (miss.has(h.id)) continue;
+    if (h.vx) { const gap = (p.x - h.x) * Math.sign(h.vx); if (gap > 0 && (gap - h.w / 2) / Math.abs(h.vx - p.vx * 0) < 0.3 + 0.08 * rnd() && h.y > p.y - 100) jumpNow = true; }
+    else if (Math.abs(h.x - p.x) < h.w / 2 + 45) flee = Math.sign(p.x - h.x) || 1; }
+  if (p.vine) { if (now - lastJump > 0.5) { lastJump = now; chain++; await lean(side); await steer(side); await wait(200); } await wait(15); continue; }
+  if (who === 'jumper') { if (far > 95) await steer(b.x > p.x ? 1 : -1); else { if (p.f !== Math.sign(b.x - p.x) && far > 12) { await steer(b.x > p.x ? 1 : -1); await wait(50); } await steer(0); if (p.g && now - lastJump > 0.75) { lastJump = now; await flick(130); await wait(40 + 40 * rnd()); await tap(); } } await wait(12); continue; }
+  if (who === 'puncher') { if (far > 95) await steer(b.x > p.x ? 1 : -1); else { if (p.f !== Math.sign(b.x - p.x) && far > 12) { await steer(b.x > p.x ? 1 : -1); await wait(50); } await steer(0); if (now - lastTap > 0.34) { lastTap = now; await tap(); } } await wait(12); continue; }
+  if (jumpNow && p.g && now - lastJump > 0.45) { lastJump = now; await flick(110); await wait(8); continue; }
+  if (attack && !flee) {
+    // run at the glow; it is over his head: up while still running, and a tap as he comes to it
+    if (closer < 0) { closer = 0; } const dg = g.x - p.x, ad = Math.abs(dg), low = A.f - (g.y + g.h / 2), high = low > 58, lead = who === 'child' ? 120 : 180;
+    if (high) {
+      if (p.g) { if (ad > lead) await steer(Math.sign(dg)); else { if (ad < 14) await steer(0); else await steer(Math.sign(dg)); if (now - lastJump > 0.3) { lastJump = now; await flick(who === 'child' ? 120 : 60); tapAt = now + 0.14 + 0.08 * rnd() * (who === 'child' ? 2 : 1); } } }
+      else { if (ad < 40) await steer(0); else await steer(Math.sign(dg)); if (now >= tapAt && ad < g.w / 2 + 85 && now - lastTap > 0.3) { lastTap = now; await tap(); } }
+    } else if (ad > g.w / 2 + 55) await steer(Math.sign(dg)); else { if (p.f !== Math.sign(dg) && ad > 8) { await steer(Math.sign(dg)); await wait(35); } await steer(0); if (now - lastTap > 0.3) { lastTap = now; await tap(); } }
+    await wait(6); continue;
+  }
+  const mn = q.mn.find((m) => Math.abs(m.x - p.x) < 85 && Math.abs(m.y - p.y) < 70);
+  if (flee) { await steer(flee); await wait(12); continue; }
+  if (mn && now - lastTap > 0.35) { const d = Math.sign(mn.x - p.x) || 1; if (p.f !== d) { await steer(d); await wait(35); } await steer(0); lastTap = now; await tap(); continue; }
+  const danger = (b.st === 'tell' && tellAt !== null && now > tellAt) || b.st === 'act', want = danger ? 305 : 225; // red: get away
+  if (rnd() < 0.002 && who === 'child') { await flick(); }
+  if (far < want - 25) { const wall = side > 0 ? A.r - p.x < 70 : p.x - A.l < 70; if (wall) await steer(0); else await steer(side); }
+  else if (far > want + 30 && !danger) await steer(-side); else { await steer(0); }
+  await wait(12);
+}
+await steer(0); if (end === 'WON') await shot('won'); const G = await page.evaluate(() => window.__log), fight = q && first ? q.t - first.t : 0;
+if (end === 'WON') { for (let i = 0; i < 40; i++) { await wait(700); if (await page.evaluate(() => !!document.querySelector('.clr-scrim'))) { await wait(2500); await shot('goal'); end = 'WON+goal'; break; } const go = page.locator('[data-start="true"]:visible').first(); if (await go.count()) await go.tap({ timeout: 900 }).catch(() => {}); else await page.touchscreen.tap(width / 2, height * 0.62); } }
+const left = q ? Math.ceil(q.b.hp / (q.b.max / q.hits)) : '?', wall = (Date.now() - t0) / 1000;
+fs.writeFileSync(path.join(out, `${tag}.json`), JSON.stringify({ tag, end, fight, wall, left, conts, contAt, said, first, G, errors }, null, 0));
+const by = {}; for (const o of G.opens) { const z = (by[o.move + (o.st === 'stun' ? '*' : '')] ??= [0, 0, 0]); z[0]++; z[1] += o.taken > 0; z[2] += o.taken; }
+{ const K = (G.kicks ?? []).filter((r) => r.open); console.log(`  blows while the ring was open ${K.length}: counted ${K.filter((r) => r.dmg).length}, touched his body first and the ring after, for nothing ${K.filter((r) => !r.dmg && r.body && r.ring).length}, only his body ${K.filter((r) => !r.dmg && r.body && !r.ring).length}, nothing ${K.filter((r) => !r.dmg && !r.body).length}`); }
+console.log(`${tag}: ${end} in ${fight.toFixed(0)} s (wall ${wall.toFixed(0)}), ${left}/${q?.hits} hits left, hearts lost ${G.hurts.length + G.lost.length}, lives lost ${G.lost.length}, continues ${conts} ${JSON.stringify(contAt)}, opens ${G.opens.length} hit ${G.opens.filter((o) => o.taken > 0).length}; ${Object.entries(by).map(([m, z]) => `${m} ${z[1]}/${z[0]}`).join(', ')}; chain ${chain}; top speed ${top.toFixed(0)}; first hit ${G.hits[0]?.[0] ?? '-'}${errors.length ? ' ERR ' + errors[0] : ''}`);
+await ctx.close(); await browser.close(); srv.close();
