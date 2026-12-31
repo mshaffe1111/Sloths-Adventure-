@@ -1,0 +1,34 @@
+5-7 dist-b tap to standing 37.5 got to x 2911.0 from 589.0
+   backdrops/w5high1-sky.webp: he is there at 1.5 s, it is in at 7.6 s: 6.1 s late
+   backdrops/w5twi1-mid.webp: he is there at 1.5 s, it is in at 8.4 s: 6.9 s late
+   backdrops/w5twi1-near.webp: he is there at 1.5 s, it is in at 7.2 s: 5.7 s late
+   props/w5-props.webp: he is there at 1.5 s, it is in at 6.5 s: 5.0 s late
+   w4-45/rope-taut.webp: he is there at 1.5 s, it is in at 20.3 s: 18.8 s late
+   enemies/soldier-anim.webp: he is there at 1.5 s, it is in at 99.0 s: 97.5 s late
+   w5/dry-bough.webp: he is there at 3.5 s, it is in at 19.8 s: 16.3 s late
+   backdrops/w5high-back.webp: he is there at 5.9 s, it is in at 99.0 s: 93.1 s late
+   backdrops/w5high-front.webp: he is there at 5.9 s, it is in at 99.0 s: 93.1 s late
+   backdrops/w5high2-far.webp: he is there at 9.9 s, it is in at 21.4 s: 11.5 s late
+   backdrops/w5high2-sky.webp: he is there at 9.9 s, it is in at 26.6 s: 16.7 s late
+   backdrops/w5night-mid.webp: he is there at 9.9 s, it is in at 26.6 s: 16.7 s late
+   backdrops/w5night-near.webp: he is there at 9.9 s, it is in at 28.3 s: 18.4 s late
+   late in all 405.8 s
+5-7 dist-d tap to standing 38.7 got to x 3089.0 from 562.0
+   ground/w5.webp: he is there at 1.1 s, it is in at 7.3 s: 6.2 s late
+   w5/dry-bough.webp: he is there at 2.7 s, it is in at 7.6 s: 4.9 s late
+   items/scroll.webp: he is there at 4.7 s, it is in at 6.5 s: 1.8 s late
+   backdrops/w5high-back.webp: he is there at 4.7 s, it is in at 20.0 s: 15.3 s late
+   backdrops/w5high-front.webp: he is there at 4.7 s, it is in at 21.2 s: 16.5 s late
+   backdrops/w5high2-far.webp: he is there at 7.8 s, it is in at 21.1 s: 13.3 s late
+   backdrops/w5high2-sky.webp: he is there at 7.8 s, it is in at 21.5 s: 13.7 s late
+   backdrops/w5night-mid.webp: he is there at 7.8 s, it is in at 24.8 s: 17.0 s late
+   backdrops/w5night-near.webp: he is there at 7.8 s, it is in at 24.8 s: 17.0 s late
+   late in all 105.7 s
+6-9 dist-b tap to standing 40.1 got to x 4298.0 from 316.0
+   characters/flicker-anim.webp: he is there at 2.6 s, it is in at 45.5 s: 42.9 s late
+   late in all 42.9 s
+6-9 dist-d tap to standing 32.3 got to x 4298.0 from 251.0
+   bosses/touch-fx.webp: he is there at 2.5 s, it is in at 6.4 s: 3.9 s late
+   hero/pokey-swim.webp: he is there at 7.2 s, it is in at 27.5 s: 20.3 s late
+   backdrops/w6-mid.webp: he is there at 12.3 s, it is in at 26.3 s: 14.0 s late
+   late in all 38.2 s

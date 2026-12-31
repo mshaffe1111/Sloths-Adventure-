@@ -31,16 +31,18 @@ export function onlyFirst(id: string, setting: string, also: readonly string[] =
 const lacking = (full: readonly string[], got: readonly string[]) => full.filter((f) => !got.includes(f) && !/^(hero\/clips|flora)\//.test(f));
 /** a search that goes on longer than this has met something that comes and goes by itself */
 const LOOKS = 150;
+/** what waits for more files than these waits for none of them: it is drawn once nothing at all is on its way (6-7, 6-9: World 6's kit), and nothing fetched sooner would help it */
+const QUIET = 14;
 /** the fewest files besides the `first` with which the first view is whole: found by halves, whatever the reason is */
 export async function needs(id: string, setting: string, /** all it draws; without it a second look says so */ all?: readonly string[]): Promise<string[]> {
   const a = await onlyFirst(id, setting), full = all ?? (await onlyFirst(id, setting, a.never)).first; if (!lacking(full, a.first).length) return [];
-  let looks = 0; const whole = async (also: readonly string[]) => { if (++looks > LOOKS) throw new Error('lost'); return !lacking(full, (await onlyFirst(id, setting, also)).first).length; };
+  let looks = 0, found = 0; const whole = async (also: readonly string[]) => { if (++looks > LOOKS) throw new Error('lost'); return !lacking(full, (await onlyFirst(id, setting, also)).first).length; };
   if (!(await whole(a.never))) return []; // (one that comes and goes: the dice, not a file)
   const find = async (base: string[], known: boolean, from: string[]): Promise<string[]> => {
-    if (known && (await whole(base))) return []; if (from.length === 1) return from;
+    if (known && (await whole(base))) return []; if (from.length === 1) { if (++found > QUIET) throw new Error('lost'); return from; }
     const h = from.length >> 1, one = from.slice(0, h), two = from.slice(h), b = await find([...base, ...one], true, two); return [...(await find([...base, ...b], b.length > 0, one)), ...b];
   };
-  try { return await find([], false, a.never); } catch (e) { if (String(e).includes('lost')) { console.log(`${id} (${setting}): ${lacking(full, a.first).join(', ')} is not in its first view with what is fetched first alone, and ${LOOKS} looks did not say why`); return []; } throw e; }
+  try { return await find([], false, a.never); } catch (e) { if (String(e).includes('lost')) { console.log(`${id} (${setting}): ${lacking(full, a.first).join(', ')} is not in its first view with what is fetched first alone, and that is no matter of single files (${looks} looks): not on the list, look at it`); return []; } throw e; }
 }
 /** so many at a time */
 export async function walkAll(todo: ReadonlyArray<readonly [string, string, number]>, jobs: number, each: (q: Walked) => void): Promise<void> {
