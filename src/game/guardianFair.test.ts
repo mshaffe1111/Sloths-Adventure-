@@ -1,0 +1,164 @@
+/**
+ * EVERY GUARDIAN IS FAIR (ENG-W5H, for the lead, 12-30): what the old fights' own tests promised (bossFair, bossReach) and nothing held any more. Asked of every level with a guardian of the shared frame
+ * (guardian.ts), in the REAL level, on the real engine with its own camera, upright and sideways:
+ *   1. IN THE PICTURE   what announces a blow, and what one needs to get out of its way, are to be seen;
+ *   2. A LATE HAND      0.23 s late, wins, both settings: every round played, none given;
+ *   3. THE WARNING      0.6 s or more, SEEN, before each single heart, in every round (or the round says that it costs none, and then it never does);
+ *   4. BOTH ENDS        from either end of the room every round can still be won.
+ * A level is found by its piece; nobody writes it on a list. But each cast says here (SIGNS) what its sign is, and where: `winds` says only that nothing costs a heart yet, and for some that is nearly always.
+ * A red here is the guardian's to cure, never this file's.   npx tsx --test src/game/guardianFair.test.ts   (FAIR=1-10,3-10: these alone; SAY=1: the numbers)
+ */
+import './headlessDom.ts';
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { GameEngine } from './engine.ts';
+import { GUARDIANS, type Guardian } from './guardian.ts';
+import { guardianPlay } from './guardianPlay.ts';
+import type { GuardianPiece } from './pieces/guardianPiece.ts';
+import { type Pad, RealPlay } from './realPlay.ts';
+import { THORNBARK_LEVEL } from './secret.ts';
+import { withSetting } from './settingDials.ts';
+import type { PieceHost } from './stagePiece.types.ts';
+import { generateAllLevels } from './worldsData.ts';
+
+interface Box { x0: number; x1: number; y0: number; y1: number }
+/** one thing that is announced now: which one, where it is to be seen, and what else one must see to answer it */
+interface Sign { key: string; at: Box; needs?: Box; /** where it will strike, for the hand that runs into it. Unset: the middle of `at` */ hits?: number }
+interface Signs { of(g: Guardian, him: { x: number; y: number }): Sign[]; /** the rounds that cost no heart, whatever he does (0 first) */ costless?: readonly number[] }
+// (what the rounds are made of, as far as it is read here; no import: a base without one of them asks the others all the same)
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type R = any;
+const about = (x: number, y: number, w: number, h: number): Box => ({ x0: x - w, x1: x + w, y0: y - h, y1: y + h });
+const headOf = (g: Guardian): Box => { const m = GUARDIANS[g.row.cast].mouth(g), h = m.head; return h ? { x0: h.x0, x1: h.x1, y0: h.y - 30, y1: h.y + 30 } : about(m.x, m.y + 30, 40, 30); };
+/** 2-10: so far before his middle the wave's crest lifts him most (FERRY.lifts, px) */
+const JAWS = 215;
+const SIGNS: Record<string, Signs> = {
+  // 1-10: his head is up and back
+  knot: { of: (g) => { const v = (g.round as R).view; return v.head === 'rears' ? [{ key: 'rears', at: headOf(g) }] : []; } },
+  // 2-10: the end that will go down, then the slope itself; the breath before the great bite; the wave on its way. What one needs: the back he runs up
+  ferryman: { of: (g) => { const f = (g.round as R).f, F = f.row, back = { x0: F.x - 150, x1: F.x + 40, y0: F.y - 40, y1: F.y + 20 }; /* (it comes from far out: it is due to be seen from 1.5 s before it lifts his jaws, and all of them of its foot, 68 px before its crest) */ if (f.wave !== null) return f.wave - 1.5 * f.pace > JAWS || f.wave < JAWS - 60 ? [] : [{ key: 'wave', at: about(F.x + f.wave - 68, F.water - 10, 20, 12), needs: back, hits: F.x + 60 }]; return f.mode === 'tell' || f.mode === 'tip' ? [{ key: 'tip', at: headOf(g), needs: back }] : f.mode === 'gape' || f.mode === 'slam' ? [{ key: 'gape', at: headOf(g), needs: back }] : []; } },
+  // 3-10: he wiggles; and where he comes down. In round three he leaps at the light alone
+  lightCat: { costless: [2], of: (g, him) => { const H = (g.round as R).H; return H.mode === 'wiggles' || H.mode === 'leaps' ? [{ key: 'wiggles', at: about(H.x + H.d * 40, H.R.floor - H.h - 70, 60, 50), hits: H.to, /* (only for whom it can still hit: he runs 300 px in a second) */ ...(Math.abs(H.to - him.x) < 300 ? { needs: about(H.to, H.R.floor - 10, 30, 10) } : {}) }] : []; } },
+  // 4-10: her shadow on the floor, each one its own; and she herself, low, before she skims. With the egg nothing costs a heart
+  eagle: { costless: [2], of: (g) => { const S = (g.rounds[0] as R).S, m = S.mark; if ((S.mode === 'marks' || S.mode === 'turns' || S.mode === 'dives') && m) return [{ key: `mark ${S.dives} ${S.more}`, at: about(m.x, S.R.floor - 8, 40, 8) }]; return S.mode === 'lows' || S.mode === 'waits' || S.mode === 'skims' ? [{ key: 'low', at: about(S.x, S.R.floor - S.h - 20, 60, 30) }] : []; } },
+  // 5-10: every cup on its way. In the last round she sits down with him
+  hostess: { costless: [2], of: (g) => ((g.round as R).cups ?? []).filter((c: R) => !c.p.lost && (c.phase === 'slides' || c.phase === 'teeters' || c.phase === 'falls')).map((c: R) => ({ key: `cup ${c.p.table} ${c.way} ${(c.id ??= ++cups)}`, at: about(c.x, c.y - 20, 18, 18) })) },
+  // 9-10: the lava's brink, always there; a coal that swells; a stone that is red. The last round costs none
+  magmaDrake: { costless: [2], of: (g) => {
+    if (g.i > 1) return []; const W = g.rounds[0] as R, F = W.row.floor, out: Sign[] = [];
+    if (g.i === 0) { out.push({ key: 'lava', at: about(W.row.edge + 30, F + 10, 26, 10) }); if (W.swells > 0) out.push({ key: 'coal', at: about(W.coal.x, F - 20, 20, 20) }); return out; }
+    (g.rounds[1] as R).stones.forEach((q: R, i: number) => { if (q.hot > 0) out.push({ key: `stone ${i}`, at: about(q.x, F, 30, 8) }); }); return out;
+  } },
+  // S-1: the thorns turn red where the arm will come; the light along the floor, and in a pair the second. What one needs then: where his arm comes down
+  thornbark: { of: (g) => { const H = (g.rounds[0] as R).H; if (g.i < 2) { const m = g.i ? H.way : H.it; if (m.mood !== 'red' && m.mood !== 'out') return []; const s = m.sweep(); return [{ key: 'red', at: { x0: s.x1 - 60, x1: s.x1, y0: s.y0, y1: s.y1 } }]; } const l = H.lash, at = about((l.row.from + l.at) / 2, l.row.floor - 20, 50, 20), needs = about(l.at, l.row.floor - 30, 30, 30); return l.mood === 'red' || l.mood === 'out' ? [{ key: 'light', at, needs }] : l.two === 'light' ? [{ key: 'second', at, needs }] : []; } },
+};
+let cups = 0;
+
+const play = (id: string) => (id === THORNBARK_LEVEL.id ? new RealPlay(id, 1, THORNBARK_LEVEL) : new RealPlay(id, 1));
+const ONLY = process.env.FAIR?.split(',');
+const IDS = [...generateAllLevels(), THORNBARK_LEVEL].filter((l) => (l === THORNBARK_LEVEL || DIRECT_LEVELS[l.id]) && (play(l.id).e as R).pieces?.some((k: R) => k.kind === 'guardian')).map((l) => l.id).filter((id) => !ONLY || ONLY.includes(id));
+const VIEWS = { upright: [390, 844], sideways: [844, 390] } as const;
+type View = keyof typeof VIEWS;
+/** the real level at the start of a round, with the game's own camera on a phone held so */
+function real(id: string, round = 0, view: View = 'sideways') {
+  const sim = play(id), e = sim.e as R, q = e.pieces.find((k: R) => k.kind === 'guardian') as GuardianPiece; sim.safe = false; sim.p.invincibleTimer = 0;
+  e.updateCamera = (GameEngine.prototype as R).updateCamera.bind(e); Object.assign(e, { viewCssW: VIEWS[view][0], viewCssH: VIEWS[view][1], introT: 99 }); e.applyZoom();
+  if (round) q.resume(e.pieceHost as PieceHost, [round]);
+  return { sim, q, glass: (on: boolean) => { e.input.touchesDown = on ? 1 : 0; } };
+}
+type Game = ReturnType<typeof real>;
+const seenIn = (sim: RealPlay, b: Box) => { const c = (sim.e as R).camera, w = Math.min(b.x1, c.x + c.viewportWidth) - Math.max(b.x0, c.x), h = Math.min(b.y1, c.y + c.viewportHeight) - Math.max(b.y0, c.y); return w >= 0.75 * (b.x1 - b.x0) && h >= 0.75 * (b.y1 - b.y0); };
+
+/** the hands that get hurt, each in its own way: what they push now */
+type Hand = (T: Game, i: number) => Pad;
+/** what the round asks of him now, as a pad */
+const knows = ({ sim, q }: Game, i: number): Pad => { const p = sim.p, d = GUARDIANS[q.g.row.cast].knows!(q.g, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: true, pushes: 0 }); return { ...(d.goes ? (d.goes > 0 ? { right: true } : { left: true }) : {}), ...(d.jump && p.grounded ? { press: true, jump: true, up: true } : d.jump || d.holds ? { jump: true } : {}), ...(d.punch && i % 16 === 0 ? { punch: true } : {}), ...(d.pull && i % 12 === 0 ? { down: true } : {}) }; };
+const signsOf = ({ sim, q }: Game) => SIGNS[q.g.row.cast].of(q.g, sim.p);
+const HANDS: Record<string, Hand> = {
+  'stands': () => ({}),
+  'goes to him': ({ sim, q }) => { const m = q.mouth, x = m.head ? (m.head.x0 + m.head.x1) / 2 : m.x, d = x - sim.p.x; return Math.abs(d) < 24 ? {} : d > 0 ? { right: true } : { left: true }; },
+  'to and fro': (_T, i) => (i % 150 < 60 ? { right: true } : i % 150 < 75 ? {} : i % 150 < 135 ? { left: true } : {}),
+  'taps and pushes': (_T, i) => ({ ...(i % 90 < 45 ? { right: true } : { left: true }), ...(i % 20 === 0 ? { punch: true } : {}) }),
+  'holds right': () => ({ right: true }), 'holds left': () => ({ left: true }),
+  // (these play it well, but for one thing: never a tap; he stands as the sign comes; he runs to where it will strike)
+  'keeps what he has': (T, i) => ({ ...knows(T, i), punch: false }),
+  'does not see it': (T, i) => (signsOf(T).length ? {} : knows(T, i)),
+  'runs into it': (T, i) => { const [s] = signsOf(T); if (!s) return knows(T, i); const d = (s.hits ?? (s.at.x0 + s.at.x1) / 2) - T.sim.p.x; return Math.abs(d) < 12 ? {} : d > 0 ? { right: true } : { left: true }; },
+};
+interface Told { hand: string; t: number; round: number; /** s it had been seen; -1: nothing had announced it */ seen: number; key: string }
+interface Read { /** steps with a sign up, and of those with it in the picture; the same for what one needs */ signs: number; shown: number; needs: number; needsShown: number; him: number; steps: number; hearts: Told[]; reached: boolean }
+/** one round, so long (s), by one hand: what was announced, whether it was in the picture, and how long before each heart */
+function watch(id: string, round: number, view: View, hand: string, secs = 45, spoil?: (T: Game) => void, /** (the plant: so much of each sign's beginning counts as not seen, s) */ hides = 0): Read {
+  const T = real(id, round, view), { sim, q } = T, g = q.g, S = SIGNS[g.row.cast], out: Read = { signs: 0, shown: 0, needs: 0, needsShown: 0, him: 0, steps: 0, hearts: [], reached: false }; spoil?.(T);
+  const up = new Map<string, { from: number; seen: number; last: number; x: number }>(); let n = 0, heard = q.log.length;
+  for (let i = 0; i < 30 * (secs + 60) && n < 30 * secs && g.i === round && g.part !== 'end' && g.part !== 'over'; i++) {
+    T.glass(true); sim.frame(g.part === 'walks' || g.part === 'waits' ? { right: true } : HANDS[hand](T, n)); if (sim.p.hp < 3) sim.p.hp = 5; if (g.part !== 'plays' || g.i !== round) { heard = q.log.length; continue; } n++; out.reached = true;
+    const now = n / 30, signs = S.of(g, sim.p); out.steps++; if (seenIn(sim, about(sim.p.x, sim.p.y - 25, 12, 25))) out.him++;
+    // (each heart by itself: the sign that stood nearest to where it came from, and is not long gone)
+    for (const l of q.log.slice(heard)) if (l.e.what === 'miss' && l.e.cost === 'heart') { const x = l.e.x, was = [...up].filter(([, u]) => now - u.last < 1).sort((a, b) => Math.abs(a[1].x - x) - Math.abs(b[1].x - x))[0]; out.hearts.push({ hand, t: now, round, seen: was ? was[1].seen : -1, key: was?.[0] ?? 'nothing' }); }
+    heard = q.log.length;
+    for (const s of signs) { const ok = seenIn(sim, s.at), u = up.get(s.key), k = u && now - u.last < 0.1 ? u : { from: now, seen: 0, last: now, x: 0 }; if (ok && now - k.from >= hides) k.seen += 1 / 30; k.last = now; k.x = (s.at.x0 + s.at.x1) / 2; up.set(s.key, k); out.signs++; if (ok) out.shown++; if (s.needs) { out.needs++; if (seenIn(sim, s.needs)) out.needsShown++; } }
+  }
+  return out;
+}
+const SAY = (s: string) => { if (process.env.SAY) console.log(`# ${s}`); };
+const share = (a: number, b: number) => (b ? a / b : 1);
+const SHOWN = 0.9, WARNED = 0.6, LATE = 0.23;
+
+/** what is wrong with the pictures and the warnings of one round, in plain words */
+function faultsOf(id: string, round: number, view: View, cast: string, reads: ReadonlyArray<readonly [string, Read]>): string[] {
+  const out: string[] = [], where = `${id} round ${round + 1} ${view}`, sum = (k: 'signs' | 'shown' | 'needs' | 'needsShown' | 'him' | 'steps') => reads.reduce((a, [, r]) => a + r[k], 0), hearts = reads.flatMap(([, r]) => r.hearts), none = !!SIGNS[cast].costless?.includes(round);
+  if (!reads.some(([, r]) => r.reached)) return [`${where}: nobody ever got to play it`];
+  if (!none && !sum('signs')) out.push(`${where}: nothing was ever announced`);
+  if (share(sum('shown'), sum('signs')) < SHOWN) out.push(`${where}: what announces it is in the picture for ${(100 * share(sum('shown'), sum('signs'))).toFixed(0)} % of its time (${reads.filter(([, r]) => r.signs && r.shown < r.signs).map(([h, r]) => `${h} ${(100 * share(r.shown, r.signs)).toFixed(0)} %`).join(', ')})`);
+  if (share(sum('needsShown'), sum('needs')) < SHOWN) out.push(`${where}: what one needs to get out of it is in the picture for ${(100 * share(sum('needsShown'), sum('needs'))).toFixed(0)} %`);
+  if (share(sum('him'), sum('steps')) < SHOWN) out.push(`${where}: Pokey himself is in the picture for ${(100 * share(sum('him'), sum('steps'))).toFixed(0)} %`);
+  if (none && hearts.length) out.push(`${where}: it says that it costs none, and it cost ${hearts.length}`); if (!none && !hearts.length) out.push(`${where}: no hand ever lost a heart there, so nothing is known of its warning: it says \`costless\`, or it needs a hand that is hurt`);
+  for (const h of hearts) if (h.seen < WARNED) out.push(`${where}, ${h.hand}, at ${h.t.toFixed(1)} s: a heart ${h.seen < 0 ? 'that nothing announced' : `after ${h.seen.toFixed(2)} s of warning (${h.key})`}`);
+  SAY(`${where}: sign ${(100 * share(sum('shown'), sum('signs'))).toFixed(0)} % of ${(sum('signs') / 30).toFixed(0)} s, needs ${(100 * share(sum('needsShown'), sum('needs'))).toFixed(0)} %, hearts ${hearts.length}${hearts.length ? `, the shortest warning ${Math.min(...hearts.map((h) => h.seen)).toFixed(2)} s` : ''}`);
+  return out;
+}
+
+test('there is at least one, and each cast says here what its sign is (SIGNS)', () => {
+  assert.ok(ONLY || IDS.length > 0, 'no level with a guardian on the base'); for (const id of IDS) { const c = real(id).q.g.row.cast; assert.ok(SIGNS[c], `${id}: SIGNS has no '${c}': say what announces his blow, and where it is to be seen`); }
+});
+for (const id of IDS) {
+  const cast = real(id).q.g.row.cast; if (!SIGNS[cast]) continue;
+  for (const view of ['upright', 'sideways'] as const) test(`${id} ${view}: IN THE PICTURE, and THE WARNING: his sign and what one needs are seen, and 0.6 s of it before each single heart, in every round`, () => {
+    assert.deepEqual([0, 1, 2].flatMap((round) => faultsOf(id, round, view, cast, Object.keys(HANDS).map((h) => [h, watch(id, round, view, h)] as const))), []);
+  });
+  for (const set of ['normal', 'easy'] as const) test(`${id} ${set}: A LATE HAND wins the real level: 0.23 s late, three rounds played and none given`, () => withSetting(set, () => {
+    for (const seed of [1, 2, 3]) { const r = guardianPlay(id, null as never, set, { late: LATE, wobble: 0.04, seed }, { most: 300, on: real(id) }); SAY(`${id} ${set} ${seed}: ${r.won} in ${r.t.toFixed(0)} s, hearts ${r.rounds.map((c) => c.hearts).join(' ')}`); assert.ok(r.won && !r.sim.died, `seed ${seed}: round ${r.q.g.i + 1}, ${r.q.g.part}, ${r.q.g.have} of ${r.q.g.need}, after ${r.t.toFixed(0)} s, at x ${Math.round(r.sim.p.x)}${r.sim.died ? ', a life lost' : ''}`); assert.ok(r.rounds.every((c) => !c.given), `seed ${seed}: given: ${r.rounds.map((c) => c.given)}`); }
+  }));
+  test(`${id}: BOTH ENDS of the room are fair: who has walked to either end still wins the round from there, in every round`, () => { assert.deepEqual([0, 1, 2].flatMap((round) => (['left', 'right'] as const).map((end) => fromEnd(id, round, end))).filter(Boolean), []); });
+}
+/** he walks to that end of it and stands there a second; then the late hand plays on. What is wrong with that, or nothing */
+function fromEnd(id: string, round: number, end: 'left' | 'right', spoil?: (T: Game) => void): string | null {
+  const T = real(id, round), { sim, q } = T, g = q.g, where = `${id} round ${round + 1}, from the ${end} end`; for (let i = 0; i < 30 * 60 && g.part !== 'plays'; i++) { T.glass(true); sim.frame(g.part === 'walks' || g.part === 'waits' ? { right: true } : {}); } if (g.part !== 'plays') return `${where}: it never began (${g.part})`;
+  // (as far as he gets: till he has stood still for half a second, or something has thrown him back)
+  let still = 0, x = sim.p.x; for (let i = 0; i < 30 * 8 && still < 15 && g.i === round && g.part === 'plays'; i++) { T.glass(true); sim.frame({ [end]: true }); still = Math.abs(sim.p.x - x) < 0.5 ? still + 1 : 0; x = sim.p.x; if (sim.p.hp < 3) sim.p.hp = 5; }
+  const at = Math.round(sim.p.x); for (let i = 0; i < 30; i++) { T.glass(false); sim.frame({}); } spoil?.(T); if (g.i !== round || g.part !== 'plays') return null; sim.p.hp = 5; sim.died = false; const was = { ...g.count[round] };
+  const r = guardianPlay(id, null as never, 'normal', { late: LATE, wobble: 0.04, seed: 1 }, { from: round, one: true, most: 120, on: T }); SAY(`${where} (x ${at}): ${r.won} in ${r.t.toFixed(0)} s, ${g.count[round].hearts - was.hearts} hearts`);
+  return r.won && !sim.died && !g.count[round].given ? null : `${where} (x ${at}): ${sim.died ? 'a life lost' : `not won in ${r.t.toFixed(0)} s, ${g.have} of ${g.need}, at x ${Math.round(sim.p.x)}`}`;
+}
+
+// ── PLANTS: each question, asked of a guardian with that very fault, is red (the first one on the base) ──
+const [ONE] = IDS;
+test('PLANT 1: a picture that wanders off from him is found, by his sign and by Pokey', () => {
+  const away = (G: Game) => { const e = G.sim.e as R, own = e.updateCamera; e.updateCamera = (dt: number) => { own(dt); e.camera.x += 1500; }; };
+  const r = faultsOf(ONE, 0, 'upright', real(ONE).q.g.row.cast, Object.keys(HANDS).map((h) => [h, watch(ONE, 0, 'upright', h, 20, away)] as const)); for (const what of [/what announces it is in the picture for 0 %/, /Pokey himself is in the picture for 0 %/]) assert.ok(r.some((f) => what.test(f)), r.join('\n') || 'nothing was found');
+});
+test('PLANT 2: a level that holds him fast is not won by the late hand', () => {
+  const T = real(ONE), f = T.sim.frame.bind(T.sim), p = T.sim.p, x = p.x; T.sim.frame = ((q: Pad) => { f(q); p.x = x; }) as typeof T.sim.frame; assert.ok(!guardianPlay(ONE, null as never, 'normal', { late: LATE }, { most: 60, on: T }).won);
+});
+test('PLANT 3: a heart that nothing announced, and one announced for 0.3 s alone, are each named', () => {
+  const cast = real(ONE).q.g.row.cast, S = SIGNS[cast], of = S.of, reads = (n: number, spoil?: (G: Game) => void, hides = 0) => Object.keys(HANDS).map((h) => [h, watch(ONE, n, 'sideways', h, 40, spoil, hides)] as const), sum = (n: number) => reads(n).flatMap(([, q]) => q.hearts).length, round = [0, 1, 2].filter((n) => !S.costless?.includes(n)).sort((a, b) => sum(b) - sum(a))[0], all = (spoil?: (G: Game) => void, hides = 0) => faultsOf(ONE, round, 'sideways', cast, reads(round, spoil, hides));
+  assert.ok(all((G) => { const f = G.sim.frame.bind(G.sim); let k = 0; G.sim.frame = ((q: Pad) => { f(q); if (++k === 240) { (G.q.log as R).push({ t: 0, e: { what: 'miss', x: G.sim.p.x, cost: 'heart' } }); S.of = () => []; } }) as typeof G.sim.frame; S.of = of; }).some((r) => /a heart that nothing announced/.test(r))); S.of = of;
+  // (the same plays; of each sign so much is not seen that 0.3 s are left of the shortest)
+  const least = Math.min(...reads(round).flatMap(([, q]) => q.hearts.map((l) => l.seen))); assert.ok(least >= WARNED && least < 60, `${least}`);
+  const r = all(undefined, least - 0.3); assert.ok(r.some((f) => /a heart after 0\.[0-5]\d s of warning/.test(f)), r.join('\n') || 'nothing was found');
+});
+test('PLANT 4: who cannot get away from an end of the room is named, with the end', () => {
+  const r = fromEnd(ONE, 0, 'right', (T) => { const f = T.sim.frame.bind(T.sim), p = T.sim.p, x = p.x; T.sim.frame = (() => { f({}); p.x = x; }) as typeof T.sim.frame; }); assert.match(String(r), /round 1, from the right end/);
+});
