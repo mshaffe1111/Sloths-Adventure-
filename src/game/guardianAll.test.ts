@@ -13,7 +13,7 @@ import { GUARDIANS } from './guardian.ts';
 import type { GuardianPiece } from './pieces/guardianPiece.ts';
 import { type Pad, RealPlay } from './realPlay.ts';
 import { THORNBARK_LEVEL } from './secret.ts';
-import { withSetting } from './settingDials.ts';
+import { setDifficulty } from './difficulty.ts';
 import { GUARDIAN_TOY, guardianLayout } from './direct/guardianHarness.ts';
 import { GameEngine } from './engine.ts';
 import { guardianToy } from './guardianPlay.ts';
@@ -41,6 +41,8 @@ const against = (T: { sim: RealPlay; q: GuardianPiece }, round: number, secs: nu
   // (as near as he is let, for one nobody gets to: 9-10's Drake sits behind lava, ENG-W5F; and only for him who says so, or a wall in another's way would pass for it)
   return { out, near: near / Math.max(1, n), touched: (GUARDIANS[g.row.cast].outOfReach ? stopped : near) / Math.max(1, n) };
 };
+/** `fn` on this setting: the engine asks the player's choice as it is made (setDifficulty). withSetting alone turns the swing's dial and leaves the level on Normal: "both settings" was Normal twice here (ENG-W5H) */
+const onSetting = (s: 'normal' | 'easy', fn: () => void) => { setDifficulty(s); try { fn(); } finally { setDifficulty('normal'); } };
 test('there is at least one, and each says when he only winds up (GuardianCast.winds)', () => {
   assert.ok(IDS.length > 0, 'no level with a guardian on the base'); for (const id of IDS) { const q = real(id).q; assert.equal(typeof GUARDIANS[q.g.row.cast].winds, 'function', `${id}: his cast does not say when he only winds up. Give it \`winds: (g) => ...\`: true while nothing he does can cost a heart yet`); }
 });
@@ -56,7 +58,7 @@ const listens = (id: string, round: number, held: readonly [number, number] | nu
 };
 const CAMERA = (GameEngine.prototype as unknown as { updateCamera(dt: number): void }).updateCamera, HELD = [[390, 844], [844, 390]] as const, voices = (id: string) => !!GUARDIANS[real(id).q.g.row.cast].voice;
 test('on a fresh phone: what Dot or Pokey says is let through by the page, and who does nothing is helped in every round, on both settings', () => {
-  for (const id of IDS) for (const s of ['normal', 'easy'] as const) withSetting(s, () => { for (const held of voices(id) ? HELD : [null]) for (const round of [0, 1, 2]) {
+  for (const id of IDS) for (const s of ['normal', 'easy'] as const) onSetting(s, () => { assert.equal(real(id).q.g.easy, s === 'easy', `${id}: it is not played on ${s}`); for (const held of voices(id) ? HELD : [null]) for (const round of [0, 1, 2]) {
     const r = listens(id, round, held); assert.deepEqual(r.kept, [], `${id} ${s} round ${round + 1}${held ? `, ${held.join(' x ')}` : ''}: said, and the page keeps it back, nor does it hang in the picture`);
     assert.ok(r.helped, `${id} ${s} round ${round + 1}: sixty seconds of nothing, and no help`);
   } });
