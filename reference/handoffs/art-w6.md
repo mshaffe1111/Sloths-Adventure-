@@ -4,6 +4,17 @@
 Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper as ONE commit on their newest hash; my branch only carries it (take the hash, never the carrier).
 
 
+## THE LAST LOOK, closed (Thu 12-31, 10:46 AM): `reference/art/last-look-1231/VERDICT.md`
+**The row that belongs to it**, each on the one before, all on ENG-W6MUD's 31ef2695bc; the top is `0a8b5678acb22618d7869a19f802659cb3bade6a` (the ending's whole moon), under it `275689b462` (moving parts of a painting are drawn taller with it), `44f5cf098f`, `2aa0384220`, `b6d64a5e63`, `b2d92f3de7`, `d336a5ebaa`, `7ed4596416`, `c53927e9c9`, `7cc6c9e37c`, `1dd7a74f71`, `20fe8896b5`. NEVER `316a67bd82` nor `29949d994c`.
+- **Paid for:** looks ran at 390x844 or half sharpness; a dark band stood over 217 pictures on a taller, sharper phone. From now on every look is 412x915 at sharpness 2 AND 390x844 (gates.md). `reference/art/looks/story-step.py` asks for a straight step over the whole width, whatever its colour (my first test asked for black and was blind to a pale one: W8-PITCH-2 found that).
+- **Paid for:** join.sh's FROM must be the hash the tree was REALLY made from; a wrong one undid three lines of ENG-W6MUD's, seen only by reading the diff. Read every diff before the hash goes out.
+- **Paid for:** a painting that must be taller is drawn taller, never mirrored (it doubled a tower), and what moves in it (livePlates.ts) must go with it.
+- The satchel, the walk of 58 scenes: `all-scenes.mjs` (WAY=up|side PART=a:b node all-scenes.mjs <port> <tree> x 1-10 V 1 <out>), four at a time, 12 minutes. Never edit the tree it runs on.
+
+## 6-10, THE REAVER'S LUNCH: what I paint now (for ENG-W6BASKET, branch t-eng-w6basket; the lead: "nothing bought", $0)
+Makers `reference/art/w6-lunch/`: `pelt.py` (fur: tuft over tuft), `him.py <out> [name ...]` (five heads, body in the gray, body whole for noon, arm up with the shaft, arm at rest). Units: the game's px with his head 200 wide; middle of his head is 0,0; one drawing serves all.
+Order: 1 him (heads up / aim, his right eye shut, on the spear's side / put out / glad / blink; body; arm), 2 spear, table with white cloth and plate, one chair, fig, guava, papaya (34, 36, 46 wide; 26 high in the bar), 3 the old root under the raft (350 high). Then two upright pictures and one sideways for Matt, who sees it for the first time in paint. Then the small ones: the map's round face, the talk BEFORE (noon, in the water: eyes, rings, head), the talk AFTER (in his chair, napkin, his lunch, Pokey hangs beside him), the card; src/game/queenSmall.ts shows the cut. 2 pictures to a px, no sheet over 2048.
+
 ## The seven guardians outside their levels (12-30, 8:32 PM): `reference/art/guardian-eye/table-seven.md`
 - The nine words `24c2c6ad231a0861448dae2d22cc3232dcfb21d3`; 2-10 on his back `41501cdd466dc8975e0b4b4950f481168aada3b9`; 4-10's chick to be read on a phone `9a0f999a54b120975a969de0b231bf21bf00677c` (on 6faa15b2f6); S-1's cleared card `1d3b1f5ca3d5212bacc6309b0d164836b91acdf2` (on 4ef4d5b97a). ENG-W6MUD joins.
 - The lead said yes to all four. The two cleared-card lines and World 6's scene title: `eb1f9451d050e9fe1d93bbae66c14b0a2fd25274` (on 24c2c6ad23).
