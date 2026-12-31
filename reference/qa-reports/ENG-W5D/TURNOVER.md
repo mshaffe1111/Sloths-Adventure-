@@ -14,7 +14,12 @@ Green on f25e169d63: 115 touch files, 1,516 tests, 0 fail; lock 102 of 102; draw
 - Page 4-9, 6-8, 8-4, both ways up: every push as on live (single vines only there). At a vine's foot: slow swipe 19 to 72 of 72, sloppy flick 36 to 72 of 72, quick flick 72 and 72.
 - Simulator, 1,200 short leaning strokes of a child, the same ones: 24 that fell on live climb now; the 1,175 others climb exactly as far.
 
-NOT CHECKED: the recorded touches on this state (the lead decides whether the sheet is read again); the whole test list; 9-8 on the page.
+**1:10 PM, on `dca4c34c26` (the lead took it at 1:02 PM; the lead's own thumb on 1-4: 60 of 60):** 144 touch files, 2,048 tests, 0 fail; lock 103 of 103 against ff10a71fee; draw check PASS; tsc.
+- 9-8 on the page, live to new, both ways up: short and quick pushes that lift at once 0 to 48 of 48 in the middle; held pushes, edges and the top otherwise as on live; taps, twitches, rests: he never lets go. One calm lifted push of 24 stayed (live 24 of 24), while other work ran on the machine; not explained. A thing to try: `liftPush` takes a push said over 40 ms before the lift as heard; on a page slower than that no step may have heard it. Ask `steps` instead.
+- A 32 px push that takes 0.4 s or more and is then held is caught only sometimes (on live too).
+- Ten strokes of a child up every climb: 1-4 slips 28 to 0, hearts 52 and 52 (pods); 9-8 slips 6 to 0; 5-9 nothing on either. 9-3 has no vine.
+
+NOT CHECKED: the recorded touches on this state (the lead decides whether the sheet is read again); the whole test list.
 
 ---
 

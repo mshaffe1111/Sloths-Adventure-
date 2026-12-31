@@ -1,0 +1,41 @@
+9-8 on the page, the let-gos, dca4c34c26
+side middle, vine that way  calm 60px 0.3s, lifted       {"next vine":11,"stays":1} 
+side middle, vine that way  calm 60px 0.3s, held .3      {"next vine":12} 
+side middle, vine that way  short 32px 0.2s, lifted      {"next vine":12} 
+side middle, vine that way  short 32px 0.2s, held .3     {"next vine":12} 
+side middle, vine that way  quick 60px 0.1s, lifted      {"next vine":12} 
+side middle, vine that way  quick 60px 0.1s, held .5     {"next vine":12} 
+side middle, vine that way  a tap                        {"stays":12} 
+side middle, vine that way  a twitch 14px                {"stays":12} 
+side middle, vine that way  a tap that slides 10px down  {"stays":12} 
+side middle, vine that way  a rest of 1 s                {"stays":12} 
+side middle, NO vine        calm 60px 0.3s, lifted       {"stays":6} 
+side middle, NO vine        calm 60px 0.3s, held .3      {"OFF":6} 1298/3987 dx 143 dy 401 917 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 433 905 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 401 911 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 433 885 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 401 905 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 401 907 ms after landing, side pressed true, v 240,-330
+side middle, NO vine        short 32px 0.2s, lifted      {"stays":6} 
+side middle, NO vine        short 32px 0.2s, held .3     {"stays":6} 
+side middle, NO vine        quick 60px 0.1s, lifted      {"stays":6} 
+side middle, NO vine        quick 60px 0.1s, held .5     {"OFF":6} 1298/3987 dx 143 dy 433 644 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 433 645 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 401 677 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 401 678 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 401 678 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 401 678 ms after landing, side pressed true, v 240,-330
+side middle, NO vine        a tap                        {"stays":6} 
+side middle, NO vine        a twitch 14px                {"stays":6} 
+side middle, NO vine        a tap that slides 10px down  {"stays":6} 
+side middle, NO vine        a rest of 1 s                {"stays":6} 
+side top, vine that way     calm 60px 0.3s, lifted       {"next vine":6,"stands on the ledge":6} 
+side top, vine that way     calm 60px 0.3s, held .3      {"next vine":6,"OFF":6} 1210/3845 dx 133 dy 32 587 ms after landing, side pressed true, v 160,-190 ; 1210/3845 dx 135 dy 32 581 ms after landing, side pressed true, v 160,-190 ; 1210/3845 dx 135 dy 32 587 ms after landing, side pressed true, v 160,-190 ; 1210/3845 dx 133 dy 32 554 ms after landing, side pressed true, v 160,-190 ; 1210/3845 dx 133 dy 32 583 ms after landing, side pressed true, v 160,-190 ; 1210/3845 dx 133 dy 32 547 ms after landing, side pressed true, v 160,-190
+side top, vine that way     short 32px 0.2s, lifted      {"next vine":6,"stays":6} 
+side top, vine that way     short 32px 0.2s, held .3     {"next vine":6,"OFF":5,"stands on the ledge":1} 1210/3845 dx 85 dy 32 554 ms after landing, side pressed true, v 160,-190 ; 1210/3845 dx 85 dy 32 556 ms after landing, side pressed true, v 160,-190 ; 1210/3845 dx 85 dy 32 555 ms after landing, side pressed true, v 160,-190 ; 1210/3845 dx 85 dy 32 553 ms after landing, side pressed true, v 160,-190 ; 1210/3845 dx 85 dy 32 546 ms after landing, side pressed true, v 160,-190
+side top, vine that way     quick 60px 0.1s, lifted      {"next vine":6,"stays":6} 
+side top, vine that way     quick 60px 0.1s, held .5     {"next vine":6,"OFF":6} 1210/3845 dx 133 dy 32 320 ms after landing, side pressed true, v 160,-190 ; 1210/3845 dx 135 dy 32 352 ms after landing, side pressed true, v 160,-190 ; 1210/3845 dx 135 dy 32 347 ms after landing, side pressed true, v 160,-190 ; 1210/3845 dx 133 dy 32 347 ms after landing, side pressed true, v 160,-190 ; 1210/3845 dx 133 dy 32 319 ms after landing, side pressed true, v 160,-190 ; 1210/3845 dx 135 dy 32 352 ms after landing, side pressed true, v 160,-190
+side top, vine that way     a tap                        {"stays":12} 
+side top, vine that way     a twitch 14px                {"stays":12} 
+side top, vine that way     a tap that slides 10px down  {"stays":12} 
+side top, vine that way     a rest of 1 s                {"stays":12} 
+side top, NO vine           calm 60px 0.3s, lifted       {"stays":6} 
+side top, NO vine           calm 60px 0.3s, held .3      {"OFF":6} 1298/3987 dx 143 dy 464 882 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 401 914 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 401 906 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 433 878 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 433 878 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 401 914 ms after landing, side pressed true, v 240,-330
+side top, NO vine           short 32px 0.2s, lifted      {"stays":6} 
+side top, NO vine           short 32px 0.2s, held .3     {"stays":6} 
+side top, NO vine           quick 60px 0.1s, lifted      {"stays":6} 
+side top, NO vine           quick 60px 0.1s, held .5     {"OFF":6} 1298/3987 dx 143 dy 401 681 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 401 669 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 401 681 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 433 655 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 433 642 ms after landing, side pressed true, v 240,-330 ; 1298/3987 dx 143 dy 401 687 ms after landing, side pressed true, v 240,-330
+side top, NO vine           a tap                        {"stays":6} 
+side top, NO vine           a twitch 14px                {"stays":6} 
+side top, NO vine           a tap that slides 10px down  {"stays":6} 
+side top, NO vine           a rest of 1 s                {"stays":6} 
