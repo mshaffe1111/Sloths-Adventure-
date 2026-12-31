@@ -155,7 +155,7 @@ export class Leaps implements GuardRound {
     if (this.does === 'looks') { const u = Math.min(1, this.t / LEAP.looks[S]); this.x += (this.mid + this.to.x - this.x) * Math.min(1, dt * 5); this.out = LEAP.out + (LEAP.low - LEAP.out) * Math.min(1, u * 1.5) + (u > 0.45 ? 3 * Math.sin(this.t * 24) : 0); if (u >= 1) { this.does = 'leaps'; this.t = 0; this.missed = false; this.leaps++; this.x = this.mid + this.to.x; } return; }
     if (this.does === 'leaps') {
       const T = this.t, high = this.to.up, k = T < LEAP.up ? 1 - (1 - T / LEAP.up) ** 2 : T < LEAP.up + LEAP.hangs ? 1 : 1 - ((T - LEAP.up - LEAP.hangs) / LEAP.down) ** 2; this.top = Math.max(0, high * k); this.out = Math.max(LEAP.low, this.top - 96);
-      if (this.stab && T >= LEAP.up && !this.missed) { this.missed = true; this.here = 0; tell.got(); tell.cue(`jack ${this.at + 1}`); if (this.at < 2) { this.at++; this.away = !this.easy; this.free = this.at; this.swing(this.away ? { x: JACK[this.at].x, up: AWAY } : JACK[this.at], LEAP.hangs); } else return; }
+      if (this.stab && T >= LEAP.up && !this.missed) { sound.playHitImpact(false); this.missed = true; this.here = 0; tell.got(); tell.cue(`jack ${this.at + 1}`); if (this.at < 2) { this.at++; this.away = !this.easy; this.free = this.at; this.swing(this.away ? { x: JACK[this.at].x, up: AWAY } : JACK[this.at], LEAP.hangs); } else return; }
       if (!this.stab && !this.missed && this.top > 40 && Math.abs(h.x - this.x) < LEAP.half && POOL.y - h.y < this.top && POOL.y - h.y > this.top - 190) { this.missed = true; tell.missed(this.x, this.here >= LUNCH.most); this.here++; this.shown = 0; if (this.here >= LUNCH.most) tell.help(true); }
       if (T >= LEAP.up + LEAP.hangs + LEAP.down) { this.does = 'flat'; this.t = 0; this.top = 0; if (this.away && !this.stab && --this.free <= 0) { this.away = false; this.swing(JACK[this.at]); } if (!this.stab && !this.missed) tell.cue('nobody'); } return;
     }
@@ -243,6 +243,7 @@ export const DINER: GuardianCast = {
     if (e.what === 'got') sound.playRoadStep([0, 4, 7, 9, 12][Math.min(4, g.have - 1)]); else if (e.what === 'miss') { sound.playHitImpact(false); host.shake(0.12); } else if (e.what === 'won') sound.playKnock();
   },
   runs(host, g) {
+    if (g.round instanceof Leaps) { const r = g.round, was = heard.get(g) ?? ''; const now = g.part === 'end' ? (g.t > LEAP.kicks + LEAP.lets ? 'sat' : g.t > LEAP.kicks ? 'lets' : 'hangs') : r.does; if (now === was) return; heard.set(g, now); if (now === 'looks') sound.playSplash(2); else if (now === 'leaps') { sound.playSplash(0); sound.playWhoosh(); host.shake(0.08); } else if (now === 'flat') { sound.playSplash(0); host.shake(0.1); } else if (now === 'hangs') { sound.playVineGrab(); host.shake(0.14); } else if (now === 'sat') sound.playLogKnock(false); return; }
     const r = g.round; if (!(r instanceof Pokes)) return; const p = seen.get(g) ?? { phase: 'quiet' as RingsPhase, does: 'strolls' as Does }; if (p.phase !== r.phase && r.does === 'pokes') { if (r.phase === 'rings') sound.playSplash(2); else if (r.phase === 'rise') { sound.playSplash(0); host.shake(0.06); } } if (p.does !== r.does && r.does === 'munches') sound.playLogKnock(false); p.phase = r.phase; p.does = r.does; seen.set(g, p);
   },
   /** go and stand over the nearest fruit; once his rings are there, on to the next */
@@ -264,7 +265,7 @@ export const DINER: GuardianCast = {
   /** (hanging still as the spear comes up, his toes are up: theV.ts) */
   hero(c, host, g) { const r = g.round, p = host.player; return r instanceof Pokes && !!p.hanging && r.does === 'pokes' && (p.clawStill ?? 0) >= TOES.still && Math.abs(r.px - p.x) < 60 && drawRopeTuck(c, p, host.t, 1); },
 };
-const seen = new WeakMap<Guardian, { phase: RingsPhase; does: Does }>();
+const heard = new WeakMap<Guardian, string>(), seen = new WeakMap<Guardian, { phase: RingsPhase; does: Does }>();
 GUARDIANS.diner = DINER;
 export const LUNCH_REACH = RISERS.spear.half + HIM.half; export const RING_SECS = RINGS.rings;
 export type { PieceHost };
