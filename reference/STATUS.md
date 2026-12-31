@@ -25,6 +25,15 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**12:53 PM, Thu 12-31. 0.10.32 IS GREEN: 38 of 38 on 69fbfced41 (run 53002542903, CHECKED).** The seven pictures are with Matt since
+12:45 and he is asked for his "push". On it: open the PR from release-0.10.20 to main, not a draft; title and body whole in
+scratchpad/pr32-title.txt and pr32-body.md (REL-52's text, fingerprint d9276da064eb right). What's New says December 31: another day
+needs a new date, a new commit and a new full run (REL-52 first). After his merge: publish run, APK, APK in chat, test link.
+- **The release after has a first join:** 98ec656143 on t-eng-w6mud (base 69fbfced41): W8-PITCH-2 e450cdf1fd, ENG-W6HERD 742209a5d0,
+  ENG-W5H 57ba0d774b, ENG-W5D's vines dca4c34c26 (I am playing 1-4; without them f9fd1489d3). To come: ENG-W6LEAF ed48101f73 + the grit,
+  ENG-STEPFOOT, ENG-W6LIGHTS, ENG-W6A. 6-10 is now f87c09b478, only on Matt's yes; its full suite runs.
+- The General's "slow frames" (W8-PITCH-2, 12:32) were a wrong measure: whole frames are the same (REPORTED), nothing to cure.
+
 **12:32 PM, Thu 12-31, lane look.** 0.10.32: run 53002542903 on 69fbfced41, 33 of 38 jobs green, 5 running, none red (CHECKED). The
 helpers' walk of the whole list: all seven shares through, no new red (REPORTED). All seven guardians filmed clean (REPORTED). When green:
 the seven pictures in scratchpad/seven to Matt and the push question; no PR before his word. The lock of 0.10.32 is recorded (1a70613df9).
