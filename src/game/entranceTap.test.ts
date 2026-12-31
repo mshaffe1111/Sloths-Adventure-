@@ -46,7 +46,7 @@ test('a punch tap during the entrance is not thrown seconds later, when the figh
 // the same hold, the same leak: the life-lost beat (engine.ts update(): `if (this.down) { this.stepDown(dt); return; }`) also sits above
 // input.update, so a tap made as he goes down is played when he stands up at the flag
 test('a punch tap during the life-lost beat is not thrown when he respawns', () => {
-  const f = new BossPlay('4-10');
+  const f = new BossPlay('5-10');
   f.skipEntrance();
   for (let i = 0; i < 20; i++) f.frame();
   f.p.invincibleTimer = 0;

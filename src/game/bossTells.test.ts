@@ -46,9 +46,9 @@ test('the hit pop says what came off the bar: half a hit, one, or two', () => {
   assert.equal(hitLabel(2, 0, true, 100), '2 hits');
 });
 
-test("4-10 on a fresh phone: Dot's first-time tips are said (the opening, and each move the first time), and the new look keeps them", async () => {
+test("5-10 on a fresh phone: Dot's first-time tips are said (the opening, and each move the first time), and the new look keeps them", async () => {
   const { swapLine } = await import('./dotLines.ts');
-  const sim = new BossPlay('4-10');
+  const sim = new BossPlay('5-10');
   sim.skipEntrance();
   // every move once
   const seen = new Set<string>();
@@ -63,7 +63,7 @@ test("4-10 on a fresh phone: Dot's first-time tips are said (the opening, and ea
   for (const w of want) {
     assert.ok(said.includes(w), `never said: "${w}"`);
     // the new look says Matt's words for a line, or the line itself; it never cuts a boss tip
-    const sw = swapLine(w, '4-10');
+    const sw = swapLine(w, '5-10');
     assert.ok(!sw || sw.text, `the new look cuts "${w}"`);
   }
 });
@@ -117,8 +117,8 @@ test("1-10: his coils never hurt by touch, and Dot's cracking-stump line waits u
   assert.ok(sim.guides.some((g) => g.text === crack), 'not said on the cracking stump');
 });
 
-test("4-10 and 5-10: the body never hurts by touch while the boss winds up (QA, Matt's 2up4: 4 of 8 hearts in the old 2-10 were touching a boss who wound up)", () => {
-  for (const id of ['4-10', '5-10']) {
+test("5-10: the body never hurts by touch while the boss winds up (QA, Matt's 2up4: 4 of 8 hearts in the old 2-10 were touching a boss who wound up)", () => {
+  for (const id of ['5-10']) {
     const sim = new BossPlay(id);
     sim.skipEntrance();
     const b = sim.boss;

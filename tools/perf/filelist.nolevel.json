@@ -61,7 +61,6 @@
 "items/teddy.webp",
 "items/token.webp",
 "lairs/lair-croc-rage.webp",
-"lairs/lair-sov-rage.webp",
 "medals/medals.webp",
 "photos/s1_01.webp",
 "photos/s1_02.webp",
@@ -208,6 +207,7 @@
 "w7/golem-small.webp",
 "w7/post.webp"
 ],"going":{
+"enemies/sovereign-atlas.webp":"out in the release after 4-10's new fight, with World 4's old generator (w4Play.ts drawSovereignPass, engine.ts drawSovereignWatch): only the old 4-10, 4-5 and 4-9 drew it, and all are hand-made now",
 "w6to10/gemini/w8a-puzzle.webp":"out in the release after 0.10.29, with World 8's old generator: only its 8-5 and 8-9 drew it, and both are hand-made now",
 "w6to10/props-made/w8b.webp":"out in the release after 0.10.29, with World 8's old generator: only its 8-5 and 8-9 drew it, and both are hand-made now",
 "w6to10/props-made/w8c-b.webp":"out in the release after 0.10.29, with World 8's old generator: only its 8-5 and 8-9 drew it, and both are hand-made now",

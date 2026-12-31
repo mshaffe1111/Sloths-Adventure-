@@ -371,7 +371,7 @@ export const boughLook = () => groundLook === 'bough';
  *  with soil beside the bark, the lead's (j): one material), never a piece with its own look or its own rule */
 export function boughPiece(p: Platform): boolean {
   return p.type === 'solid' && !p.chase && !p.push && !p.art && !p.hollow && !p.lily && !p.drift && !p.lift && !p.ride && p.height >= 40
-    && p.crumbleAfter === undefined && p.creak === undefined && p.regrowAt === undefined && p.pillar === undefined && p.style !== 'log' && p.style !== 'branch';
+    && p.crumbleAfter === undefined && p.creak === undefined && p.regrowAt === undefined && p.style !== 'log' && p.style !== 'branch';
 }
 /** the sheet at its own size: `rows` variants stacked, each `w` x `h`, any one following any other (they share one join, cut.py); the
  *  walkable moss line (`top`, px down a row) and the bark's thickness under it at the joins (`body`; each swells a little between them) */
