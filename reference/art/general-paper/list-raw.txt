@@ -1,0 +1,237 @@
+1229 pictures, 895 cut-outs
+holes  px | paper px | picture
+ 1088  38374 |    5248 | characters/flicker-anim.webp
+  286  22502 |    4479 | title/under-meeca.webp
+  345  15067 |   13231 | props/w5-props.webp
+  281  13412 |   76358 | enemies/dangler-anim.webp
+  130   8447 |   14049 | props/w4-bellies.webp
+  292   7150 |   35695 | enemies/mantis-anim.webp
+  164   6365 |   17032 | characters/crier-under.webp
+  183   5670 |    6510 | props/dot-props.webp
+  206   5183 |    2108 | enemies/dozer-anim.webp
+  127   3084 |    3472 | story/hd/dot-0.webp   (by no name of its own in the code)
+  126   2911 |    7221 | title/clip-meeca-wave.webp   (by no name of its own in the code)
+   21   2813 |     474 | w4-44/bolt-3.webp
+   29   2288 |    1867 | w4-46/wake-crown.webp
+   32   2260 |       6 | w1-18/hf18-palm-back-b.webp   (by no name of its own in the code)
+   33   2035 |    3568 | w4-410/hall.webp
+   43   2024 |    2715 | w6to10/props/props.webp
+   74   1981 |    1833 | bosses/boss-atk.webp
+   74   1962 |    1060 | title/clip-meeca-idle.webp   (by no name of its own in the code)
+   53   1961 |   21691 | w9/w9-bent.webp
+   72   1917 |    2275 | enemies/seamstress-poses.webp
+   21   1716 |    1530 | w4-46/wake-tile.webp
+   68   1715 |       0 | w6to10/props-made/w5web.webp   (by no name of its own in the code)
+   76   1551 |    9622 | characters/cels-6.webp   (by no name of its own in the code)
+  102   1441 |     107 | w6to10/props-made/w5a-b.webp   (by no name of its own in the code)
+    4   1384 |    1662 | w9/w9-pepper.webp
+   93   1378 |   36043 | w6to10/bosses/ironclaw-anim-1.webp   (by no name of its own in the code)
+   54   1376 |      98 | w8/blooms.webp
+   56   1356 |    1456 | bosses/boss-fx.webp
+   17   1355 |    3359 | w2-next/w2-next.webp
+   41   1258 |    2959 | w6to10/props/guardiansfree.webp   (by no name of its own in the code)
+   24   1117 |      17 | w1-18/hf18-palm-c.webp   (by no name of its own in the code)
+   49   1071 |    3466 | enemies/journal-cards.webp
+   52   1058 |    2341 | w6to10/bosses/reaver-anim.webp   (by no name of its own in the code)
+   24   1043 |    5569 | characters/cels-4.webp   (by no name of its own in the code)
+   19    988 |    1379 | props/water-signs.webp
+   12    970 |    1060 | w4-46/lane-tile.webp
+   36    957 |    2461 | props/meeca-night.webp
+   30    827 |    1293 | medals/medals.webp
+   37    788 |      69 | characters/dot-atlas.webp
+   46    753 |    6200 | props/dress.webp
+   31    705 |    5346 | w6to10/bosses/thornbark-anim-1.webp   (by no name of its own in the code)
+   10    704 |    1407 | w6/neighbours.webp
+   37    692 |    1415 | backdrops/w6white-mid.webp   (by no name of its own in the code)
+   36    628 |     286 | w6to10/props-made/w5a.webp   (by no name of its own in the code)
+   23    622 |    2664 | props/w4-props.webp
+   16    621 |     782 | backdrops/w5dusk2-near.webp   (by no name of its own in the code)
+   42    618 |    5521 | w6to10/bosses/drake-anim.webp   (by no name of its own in the code)
+   42    608 |       0 | hero/clips/belly-scratch.webp   (by no name of its own in the code)
+   26    569 |    1659 | title/clip-pair-laugh.webp   (by no name of its own in the code)
+   37    560 |   42084 | w6to10/bosses/ironclaw-anim-0.webp   (by no name of its own in the code)
+   34    546 |    2989 | enemies/butler-poses.webp
+   35    537 |       0 | w8/crowns.webp
+    8    535 |       0 | ui/trails.webp
+   15    509 |     482 | w6to10/gemini/grandma-things.webp   (by no name of its own in the code)
+   32    506 |    2327 | enemies/mantis-poses.webp
+   19    496 |     550 | props/w3-props.webp
+   18    469 |     978 | props/puzzle-kit.webp
+   16    453 |     148 | kits/w6.webp
+   21    438 |     366 | props/dressnew-w5.webp   (by no name of its own in the code)
+   15    429 |     166 | hero/hero-vine.webp
+   15    428 |     574 | w9/w9-rise.webp
+   16    422 |    7297 | w6to10/creatures/piranha-anim.webp   (by no name of its own in the code)
+   26    415 |   18670 | w6to10/bosses/thornbark-anim-2.webp   (by no name of its own in the code)
+   14    389 |     382 | w7/hall75.webp
+   13    369 |       6 | w4-44/bolt-1.webp
+   10    358 |     260 | w3-35/hush-border.webp
+    8    344 |     121 | w8/tree-folk.webp
+   25    329 |     158 | hero/hero-standard.webp
+   10    327 |      10 | w1-18/hf18-palm-b.webp   (by no name of its own in the code)
+    9    321 |       0 | w7/hall76.webp
+   16    310 |     163 | hero/clips/move-mega.webp   (by no name of its own in the code)
+   14    304 |     431 | hero/hero-studies.webp
+   20    300 |       7 | hero/clips/wave.webp   (by no name of its own in the code)
+   13    298 |      88 | hero/clips/step-back.webp   (by no name of its own in the code)
+   18    286 |    5853 | w6to10/gemini/story21-dot-flour.webp
+    5    280 |      29 | w1-18/hf18-palm-back-a.webp   (by no name of its own in the code)
+   14    270 |   14731 | w6to10/bosses/thornbark-anim-0.webp   (by no name of its own in the code)
+   12    269 |     771 | props/dress-under.webp
+    1    268 |     869 | w8/greatmoth.webp
+    7    257 |     250 | w5-510/queen-small.webp
+    7    246 |     466 | w5-510/queen.webp
+   13    241 |       0 | w8/tree-rooms.webp
+    3    240 |    2902 | w4/falls.webp
+   10    236 |      63 | hero/clips/teeter.webp   (by no name of its own in the code)
+   18    233 |     982 | w6to10/bosses/golem-anim.webp   (by no name of its own in the code)
+    8    224 |       8 | w1-matt/w1m-tie-strain.webp
+   15    214 |    5080 | props/w2-props.webp
+    4    209 |     122 | props/w5-props2.webp
+   11    195 |       0 | hero/clips/move-cross.webp   (by no name of its own in the code)
+    4    190 |    2662 | w4-49/faces.webp
+    7    186 |     374 | w8/troop.webp
+   13    178 |      69 | hero/clips/move-kick.webp   (by no name of its own in the code)
+   12    172 |    4514 | backdrops/w5twi1-mid.webp   (by no name of its own in the code)
+    8    161 |    1309 | props/dressnew-w6.webp   (by no name of its own in the code)
+   10    160 |       0 | hero/clips/idle-yawn.webp   (by no name of its own in the code)
+   10    159 |       0 | hero/clips/look-around.webp   (by no name of its own in the code)
+    8    157 |     510 | w6to10/gemini/story18-squirrels.webp
+    3    152 |     117 | w7/dig.webp
+    2    147 |     662 | characters/cels-2.webp   (by no name of its own in the code)
+    9    146 |       0 | w9/ground-ash.webp
+    9    143 |    3779 | w6to10/props/collar.webp
+    9    139 |      22 | props/bounce.webp
+   11    138 |    3535 | characters/cels-5.webp   (by no name of its own in the code)
+    3    132 |     579 | w9/w9-canopy.webp
+    5    124 |    1364 | enemies/dangler-poses.webp
+    3    122 |     189 | w5-510/queen-tea.webp
+    6    122 |      22 | w7slide/flume-pokey.webp
+    8    118 |       0 | w4-41/mist-band.webp
+    4    117 |     936 | story/hd/pokey-2.webp   (by no name of its own in the code)
+    5    116 |       7 | w1-678/w17-harpy-perchfeet-ahead.webp
+    7    116 |       0 | w6to10/props-made/w6d.webp
+    5    115 |     275 | proto/props3-atlas.webp
+    6    112 |     522 | hero/clips/move-climb.webp
+    3    108 |       6 | w2-1115/w2-pad-ripple.webp
+   11    107 |    8249 | enemies/eagle-anim.webp
+    4    104 |    1017 | w6to10/props-made/w6c-b.webp   (by no name of its own in the code)
+    3    103 |       0 | w6to10/slide/pokey-slide-back.webp   (by no name of its own in the code)
+   10    102 |       0 | w8/slate-bridge.webp
+    4    101 |       0 | hero/clips/move-hook.webp   (by no name of its own in the code)
+    5     99 |    1798 | props/dressnew-w1.webp
+    4     98 |     184 | flora/plants-atlas.webp
+    7     97 |    3103 | backdrops/w5twi2-mid.webp   (by no name of its own in the code)
+    6     95 |    5180 | w6/friends69.webp
+    4     94 |      19 | w8/moth-out.webp   (by no name of its own in the code)
+    8     93 |    1896 | flora/petals-river.webp
+    3     93 |       0 | w8/home.webp
+    6     91 |     473 | flora/flowers-atlas.webp
+    4     84 |     241 | w7/asks.webp
+    2     80 |     858 | w8/moth-folded.webp   (by no name of its own in the code)
+    4     80 |     224 | kits/w3.webp
+    6     80 |       0 | w1-1113/w14-kapokpod-burst.webp
+    6     77 |     621 | bosses/touch-fx.webp
+    5     76 |     529 | w6to10/props-made/w5var.webp   (by no name of its own in the code)
+    3     74 |     288 | props/dressnew-w3.webp
+    5     66 |       0 | backdrops/w7long-mid.webp   (by no name of its own in the code)
+    6     65 |      46 | w8/monarch.webp
+    5     64 |       0 | w4-45/dot-tangled-1.webp
+    6     60 |    7079 | backdrops/w5dusk2-mid.webp   (by no name of its own in the code)
+    6     60 |      21 | w8/moth-raised.webp   (by no name of its own in the code)
+    3     59 |     659 | w1-678/w17-harpy-perchfeet-blink.webp
+    3     59 |       0 | enemies/ironclaw-atlas.webp
+    2     58 |     530 | story/hd/pokeyface-0.webp   (by no name of its own in the code)
+    4     58 |      58 | w8/giant.webp
+    4     53 |    3226 | w8/dothead.webp
+    4     53 |       0 | w4-45/dot-tangled-3.webp
+    4     51 |       0 | w9/w9-crust.webp
+    5     50 |    4133 | backdrops/w5gold2-mid.webp   (by no name of its own in the code)
+    4     50 |      34 | w3-36/leaf-puff.webp
+    3     50 |       0 | w3-33/giant-walk.webp
+    3     49 |       0 | w3-33/giant-sniff.webp
+    2     49 |       0 | backdrops/w6noon-mid.webp   (by no name of its own in the code)
+    4     46 |    1045 | kits/w5.webp
+    3     46 |      21 | w1-678/w17-harpy-perchfeet-down.webp
+    4     45 |    9912 | props/pitwater/w5.webp
+    3     45 |      15 | w1-1113/w14-fluff.webp
+    3     43 |      18 | w7slide/pokey-slide-stills.webp   (by no name of its own in the code)
+    2     43 |       0 | w6to10/props-made/w6c.webp
+    4     42 |    1175 | props/dressnew-w2.webp
+    3     42 |       0 | proto/props-atlas.webp
+    3     42 |       0 | enemies/knot.webp
+    3     41 |     173 | props/dressnew-w4.webp   (by no name of its own in the code)
+    3     41 |      46 | props/pitwater/w15-creek.webp
+    2     39 |    2549 | w6to10/creatures/beetle-anim-0.webp   (by no name of its own in the code)
+    2     35 |    3171 | props/w6-calm-water.webp
+    3     35 |     127 | ground/w5.webp
+    3     35 |      58 | enemies/soldier-anim.webp
+    2     33 |     491 | flora/petals.webp
+    2     33 |      89 | story/hd/pokey-1.webp   (by no name of its own in the code)
+    2     30 |     783 | w8/cubs.webp
+    2     30 |      97 | hero/hero-story.webp
+    3     29 |     230 | props/stage-art.webp
+    1     27 |    1269 | characters/cels-3.webp   (by no name of its own in the code)
+    1     26 |     101 | w6to10/bosses/drake-room.webp
+    2     25 |      69 | enemies/ocelot-anim.webp
+    2     24 |     333 | w1-1113/w15-rottentrunk.webp   (by no name of its own in the code)
+    2     23 |    1330 | backdrops/w5gold2-near.webp   (by no name of its own in the code)
+    2     23 |     294 | w1-19/w1-roost.webp
+    1     22 |    6038 | hero/pokey-swim.webp
+    2     22 |     187 | w8/sleepers.webp
+    2     21 |      42 | enemies/spider-atlas.webp
+    1     19 |     485 | backdrops/w8-near.webp   (by no name of its own in the code)
+    1     19 |     319 | backdrops/w8gray-near.webp   (by no name of its own in the code)
+    1     13 |    5904 | backdrops/w5dusk1-mid.webp   (by no name of its own in the code)
+    1     13 |     605 | backdrops/w5-near.webp   (by no name of its own in the code)
+    1     12 |   20220 | w7/tower.webp
+    1     12 |    3590 | enemies/eagle-atlas.webp
+    1     12 |      61 | enemies/reaver-atlas.webp
+    1      8 |    2084 | title/clip-pokey-cheer.webp   (by no name of its own in the code)
+    1      8 |    1655 | w9/w9-ground.webp
+    1      8 |    1538 | bosses/boss-1010.webp
+    1      8 |     670 | proto/crown.webp
+    1      8 |     477 | hero/clips/move-jab.webp   (by no name of its own in the code)
+    0      0 |    3297 | hero/hero-rope.webp
+    0      0 |    2113 | w6to10/creatures/beetle-anim-1.webp   (by no name of its own in the code)
+    0      0 |    1575 | w6to10/creatures/owl-anim.webp   (by no name of its own in the code)
+    0      0 |    1312 | enemies/harpy-atlas.webp
+    0      0 |     893 | w6to10/bosses/thornbark-anim-3.webp   (by no name of its own in the code)
+    0      0 |     876 | w9/w9-hoard.webp
+    0      0 |     872 | props/pitwater/w4.webp
+    0      0 |     871 | w8/moth-sits.webp   (by no name of its own in the code)
+    0      0 |     833 | w9/w9-pool.webp
+    0      0 |     811 | kits/w8.webp
+    0      0 |     561 | w6to10/creatures/fruitbat-anim.webp
+    0      0 |     429 | story/ground/w5.webp
+    0      0 |     394 | w1to4art/w1-new.webp
+    0      0 |     328 | characters/cels-0.webp   (by no name of its own in the code)
+    0      0 |     321 | w8/pokey-jar.webp
+    0      0 |     302 | characters/cels-1.webp   (by no name of its own in the code)
+    0      0 |     299 | backdrops/w5dusk1-near.webp   (by no name of its own in the code)
+    0      0 |     288 | flora/birds-atlas.webp
+    0      0 |     272 | props/w10-water.webp
+    0      0 |     218 | w4-48/spire-far.webp
+    0      0 |     199 | enemies/goldsnake-head.webp
+    0      0 |     198 | enemies/jaguar-anim.webp
+    0      0 |     188 | proto/props2-atlas.webp
+    0      0 |     162 | w8/kit-slate.webp
+    0      0 |     159 | w3-35/moss-curtain.webp
+    0      0 |     150 | w2-ferry/crocus.webp
+    0      0 |     128 | story/hd/meeca-1.webp   (by no name of its own in the code)
+    0      0 |     111 | characters/dot-perch-atlas.webp
+    0      0 |     108 | title/clip-pokey-look.webp   (by no name of its own in the code)
+    0      0 |      93 | w4-46/rest-nook.webp
+    0      0 |      85 | hero/clips/push.webp   (by no name of its own in the code)
+    0      0 |      72 | w3-37/root-strand.webp
+    0      0 |      70 | hero/hero-wall-look.webp
+    0      0 |      70 | flora/butterflies-atlas.webp
+    0      0 |      67 | w3-35/leaf-strip.webp
+    0      0 |      65 | w6to10/creatures/fruitbat-w8-anim.webp   (by no name of its own in the code)
+    0      0 |      58 | title/clip-pokey-idle.webp   (by no name of its own in the code)
+    0      0 |      53 | w9/w9-sleeper.webp
+    0      0 |      52 | hero/clips/cheer.webp   (by no name of its own in the code)
+    0      0 |      47 | w8/wood-in.webp
+    0      0 |      46 | w1to4art/w2-new.webp
+    0      0 |      43 | w3-35/thorn-head.webp
+DONE
