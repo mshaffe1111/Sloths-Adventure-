@@ -115,7 +115,8 @@ Never `git fetch origin` without a branch name here: it takes everything, 5 GB, 
 **4-10's chick in the scene after her level: DONE** (7:53 PM), `6faa15b2f63f556057b65a05027a4864c1c42e2a` on ENG-W5G's cb9509d95d.
 **Thornbark's satchel card, once he is free: DONE**, `98f2d5885a79398c5c320b724197210dce17e331` on 08f04e7590 (for ENG-W6MUD; the packer needs `node tools/art/journal/studio.mjs` first: it draws 28 of the cards).
 **How to Play, the guardians' page: DONE**, `285d1747570d3a2f268a882d3263fbb1ec172096` on my 04d76a3413 (Pokey walks round the snake till he is tied).
-**The table of the seven guardians outside their levels (the lead, 12-30):** seen in the running game, page by page, with places.mjs (scratch) on each builder's hash.
+**Thornbark, free, is not bound in the ending any more: DONE** (8:00 PM), `4ef4d5b97a82d128066d566a89d1eb785e942029` on S-1's 29684eca40.
+**The table of the seven guardians outside their levels: DONE**, reference/art/guardian-eye/table-seven.md and .jpg; its tool reference/art/looks/guardian-places.mjs (`<port> <tree> <tag> <stage> <name> <map world> <out>`). Open: nine old wordings, the lead decides.
 One iron for all: tools/art/iron/band.py (the stone is drawn by each level).
 
 ---
