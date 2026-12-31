@@ -37,7 +37,7 @@ files are still red (levelHolds, openRock, lessonsWait, mapWord, storageKeys, en
 CHECKED by me on the closed hash, from the map, fresh phone, Normal: 1-10 child upright 80 s, 5 hearts, "Go round the log!" only 2.0 s; 3-10 ordinary upright
 106 s, 5; 9-10 child sideways 156 s, 3; 4-10 child sideways 184 s, 3, ten misses in round two; 5-10 ordinary sideways 89 s, 5, "Catch it!" only 1.6 s.
 ON TOP, my yes, in this order: bb25e11a6e (4-10: thrown off without end; MUST, and I play that case), 90e75b332a (3-10), 846b27cb3a (2-10's end; I play it),
-1a4ed7d18c (S-1's medal sideways), let-gos 0068348159 after my thumb on 1-4.
+1a4ed7d18c (S-1's medal sideways), 67f732199e (9-10's two short lines, openRock green again), let-gos 0068348159 after my thumb on 1-4.
 WAITING FOR MY WORD: b822584fae (1-10's four pictures; end card and album first), cd66466a1d (memory, a third less in the guardians' rooms; draw check on the
 join first), 1-10's gray cone for 6 s on a poor line (ENG-STEPFOOT, first job, a MUST), 4-10's round two easier (ENG-W5G proposes; then hearts bar back to
 "never over three"), the short lines 1-10, 5-10, 9-10.
