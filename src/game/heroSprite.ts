@@ -286,8 +286,10 @@ function drawSkidPuffs(ctx: CanvasRenderingContext2D, time: number) {
  * Pokey with the jar of light in his paws (jarHero.ts; a level that lends it to him sets it): for each standard pose he can carry
  * it in, the jar frame drawn in its place (jarHero.ts POKEY_JAR_FRAMES); undefined: the standard frame. null: the plain hero.
  */
-let jarHero: { img: HTMLImageElement; frame: (name: string) => StdFrame | undefined } | null = null;
-export function setJarHero(h: { img: HTMLImageElement; frame: (name: string) => StdFrame | undefined } | null): void {
+/** `over` (ENG-W6HERD, 3-10's light): what else he has in his paws, painted on him as he is drawn, turned and squeezed as he is: the frame, its top left corner and its scale, his feet at the origin and looking right */
+type JarHero = { img: HTMLImageElement; frame: (name: string) => StdFrame | undefined; over?: (ctx: CanvasRenderingContext2D, f: StdFrame, dx: number, dy: number, k: number) => void };
+let jarHero: JarHero | null = null;
+export function setJarHero(h: JarHero | null): void {
   jarHero = h;
 }
 
@@ -313,7 +315,7 @@ export function drawHeroSprite(ctx: CanvasRenderingContext2D, p: PlayerState, ti
   // they take the place of the redrawn run, AN-13)
   const clip = stdImg && !jarHero && !(ch && (ch.name === 'turn' || ch.name === 'skid')) ? clipPick(p, time, events) : null;
   const jarF = jarHero && ch && jarHero.img.complete && jarHero.img.naturalWidth ? jarHero.frame(ch.name) : undefined;
-  if (jarF && drawStandard(ctx, p, time, ch!, jarHero!.img, jarF)) return true;
+  if (jarF && drawStandard(ctx, p, time, ch!, jarHero!.img, jarF, undefined, jarHero!.over)) return true;
   if (clip) {
     // (the clip draws alone: a switch of pose is a cut, never the ordinary pose faded under it, R-165.382)
     // (on the ground the run start's lean and the end of a turn's squeeze ride on the redrawn run too)
@@ -420,7 +422,7 @@ export function drawFootDisc(ctx: CanvasRenderingContext2D, p: Pick<PlayerState,
 }
 
 /** draws one frame of the standard hero. It turns and squashes the way the main hero does, so every effect (the flip, the hang, the vine) behaves the same */
-function drawStandard(ctx: CanvasRenderingContext2D, p: PlayerState, time: number, ch: StdChoice, img: HeldSheet, clipF?: StdFrame, clipK?: number): boolean {
+function drawStandard(ctx: CanvasRenderingContext2D, p: PlayerState, time: number, ch: StdChoice, img: HeldSheet, clipF?: StdFrame, clipK?: number, over?: JarHero['over']): boolean {
   const f = clipF ?? stdFrame(ch.name);
   if (!f) return false;
   const k = clipK ?? STD_K;
@@ -483,6 +485,7 @@ function drawStandard(ctx: CanvasRenderingContext2D, p: PlayerState, time: numbe
     if (rim) ctx.drawImage(rim.img, dx - rim.pad * k, dy - rim.pad * k, rim.img.width * k, rim.img.height * k);
   }
   drawSheet(ctx, sheetImg, f.x, f.y, f.w, f.h, dx, dy, f.w * k, f.h * k);
+  over?.(ctx, f, dx, dy, k);
   ctx.restore();
   return true;
 }

@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import '../headlessDom.ts';
 import { HERO_SPRITE_SCALE, HERO_UNITS } from '../heroSprite.ts';
-import { Inventory, loadInventory, usable, type InventoryFile } from './inventory.ts';
+import { Inventory, usable, type InventoryFile } from './inventory.ts';
+import { loadInventory } from './catalogFiles.ts';
 import { frameRect, invDressBreaches, invDressResolves, invDressSize, readyInvDress, resetInvDress, type InvDress } from './invDress.ts';
 import { invDressUrl } from './invDressArt.ts';
 

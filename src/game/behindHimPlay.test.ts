@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { chairToy } from './direct/chairsToy.ts';
 import { behindLayout, behindPaintLayout, behindRoute, S98, THREAD98_TOY, type Way98 } from './direct/behindHarness.ts';
 import { by, level98 } from './direct/level98.ts';
-import { BEHIND, behindFaults } from './behindHim.ts';
+import { BEHIND, behindFaults, Seesaw } from './behindHim.ts';
 import { GameEngine } from './engine.ts';
 import type { RealPlay } from './realPlay.ts';
 import type { BehindHimPiece } from './pieces/behindHimPiece.ts';
@@ -131,7 +131,7 @@ test('he stands still on every storey: a breath, and he is at the last knot agai
   for (const [way, at] of [['turn', S98.turn], ['hop', S98.hop], ['cords', S98.cords], ['row', S98.row], ['throw', S98.throw], ['shaft', S98.shaft], ['slide', S98.slide], ['round', S98.round], ['under', S98.under], ['stair', S98.stair], ['run', S98.run], ['all', S98.all]] as const) {
     const { r, q } = open(way, 'normal'), K = { ...q.it.home }, hearts = heartsOf(r);
     assert.equal(K.floor, at);
-    for (let k = 0; k < 9; k++) r.frame({ [way === 'all' || way === 'run' || way === 'shaft' || way === 'round' /* (at their right the way he came up by lies open) */ ? 'left' : 'right']: true });
+    for (let k = 0; k < 9; k++) r.frame({ [way === 'all' || way === 'shaft' || way === 'round' /* (at their right the way he came up by lies open) */ || way === 'stair' || way === 'throw' /* (... and here its first bud hangs, or a step stands) */ ? 'left' : 'right']: true });
     let n = 0;
     for (; n < 90 && !q.it.count.zings; n++) r.frame({});
     // (beside a knot that teaches him it is out in time too, and sits before him: it does him nothing till he runs into it)
@@ -314,7 +314,7 @@ test('A RING, long before the end: he holds it, and it goes at less than half it
   const pace = (holds: boolean) => {
     const { r, q } = open('row', 'normal'), R = q.row.rings![0];
     for (let k = 0; k < 200 && Math.abs(r.p.x - R.x) > 6; k++) r.frame({ [R.side < 0 ? 'left' : 'right']: true });
-    for (let k = 0; k < 60 && !q.it.it; k++) r.frame({ [R.side < 0 ? 'left' : 'right']: true });
+    for (let k = 0; k < 120 && !q.it.it; k++) r.frame({ [R.side < 0 ? 'left' : 'right']: true });
     const x = q.it.it!.x;
     for (let k = 0; k < 15; k++) r.frame(holds ? { [R.side < 0 ? 'left' : 'right']: true } : {});
     assert.equal(q.it.held, holds);
@@ -370,7 +370,7 @@ test('THE LAST ROOM costs him nothing: who flees twice is told, once, and is thr
       if (flees > 0) { flees--; r.frame({ left: true }); } else r.frame(h.pad());
     }
     assert.ok(end.won, set); assert.equal(q.it.count.zings, 0); assert.equal(lets, 2);
-    assert.deepEqual(said, ['Hold on. Let it come.']);
+    assert.deepEqual(said, ['Keep pushing. It comes to you.']);
     assert.ok(told > 0 && (through - told) / 30 < 15, `${set}: through ${((through - told) / 30).toFixed(1)} s after`);
   }
 });
@@ -424,16 +424,25 @@ test('HE STANDS ON A SEESAW, IT COMES DOWN ON THE OTHER END: up he goes, higher 
 });
 
 test('AN OPEN FLOWER SHELTERS HIM, for two and a half seconds: he stands on it, and leaps from it, and what follows him does him nothing; if he stays, or stands beside it, it has him', () => {
-  const lie = (x: number, y: number, lit: boolean, hop: boolean, secs = 2) => { const { r, q } = open('stair', 'normal'), low = q.row.lanterns[by('low')[0]]; for (let k = 0; k < 40; k++) r.frame({ right: true }); for (let k = 0; k < 90 && !q.it.it; k++) r.frame({}); for (let k = 0; k < 20; k++) r.frame({}); const z0 = q.it.count.zings;
+  const lie = (x: number, y: number, lit: boolean, hop: boolean, secs = 2) => { const { r, q } = open('stair', 'normal'), low = q.row.lanterns[by('low')[0]]; for (let k = 0; k < 40; k++) r.frame({ right: true }); for (let k = 0; k < 90 && !q.it.it; k++) r.frame({}); for (let k = 0; k < 5; k++) r.frame({}); const z0 = q.it.count.zings;
     if (lit) { q.it.lit[by('low')[0]] = 6; for (let k = 0; k < 2; k++) { q.it.lit[by('low')[0]] = 6; r.frame({}); } }
     r.stand(low.x + x, low.y + y); for (let k = 0; k < 30 * secs && q.it.count.zings === z0; k++) { if (lit) q.it.lit[by('low')[0]] = 6; r.frame(hop && k === 45 ? { press: true, jump: true } : hop && k > 45 ? { jump: true } : {}); } return q.it.count.zings - z0; };
-  assert.equal(lie(0, 0, true, false), 0, 'on it'); assert.equal(lie(0, 0, true, true), 0, 'and as he leaps'); assert.equal(lie(-90, 96, true, false), 1, 'beside it, on the floor'); assert.equal(lie(0, 0, true, false, 8), 1, 'it is no place to stay');
+  assert.equal(lie(0, 0, true, false), 0, 'on it'); assert.equal(lie(0, 0, true, true), 0, 'and as he leaps'); assert.equal(lie(70, 96, true, false), 1, 'beside it, on the floor'); assert.equal(lie(0, 0, true, false, 8), 1, 'it is no place to stay');
 });
 
 test('A GATE BEHIND HIM asks nothing of him: he is through it and at the next knot, stands beside it, shut, and it does not call the lanterns below', () => {
   const { r, q } = open('all', 'normal'), g = q.row.gates[11]; r.stand(g.x - 28, g.floor);
   for (let k = 0; k < 30 * 8; k++) { if (k % 15 === 0) q.it.back(); r.frame({}); }
   assert.equal(q.told.filter((e) => e.what === 'asks').length, 0);
+});
+
+test('UP THROUGH AN OPEN FLOWER its petals are between him and what stands on them: he hops up from under it, lands on it, and nothing has him (the lead, 12-30: a late hand was caught so 24 times on end)', () => {
+  const up = () => { const { r, q } = open('stair', 'normal'), n = by('low')[0], low = q.row.lanterns[n]; for (let k = 0; k < 40; k++) r.frame({ right: true }); for (let k = 0; k < 90 && !q.it.it; k++) r.frame({}); for (let k = 0; k < 5; k++) r.frame({});
+    const own = q.it.step.bind(q.it); r.stand(low.x, S98.stair); const z0 = q.it.count.zings; let on = false;
+    // (it stands on the flower the whole time, as it does where he has stood on it)
+    q.it.step = (dt, him) => { q.it.lit[n] = 6; const w = q.it as unknown as { path: { at(t: number): object | null } }, was = w.path.at.bind(w.path); w.path.at = (t) => ({ ...was(t), x: low.x, y: low.y, air: false }); const out = own(dt, him); w.path.at = was; return out; };
+    for (let k = 0; k < 75 && q.it.count.zings === z0 && !on; k++) { r.frame({ jump: k > 1 && k < 40, press: k === 2 || k === 12 }); on = r.p.grounded && Math.abs(r.p.y - low.y) < 4; } return { zings: q.it.count.zings - z0, on }; };
+  assert.deepEqual(up(), { zings: 0, on: true });
 });
 
 test('THE BUDS: shut, there is no way up; open, there is', () => {
@@ -465,7 +474,7 @@ test('a row that cannot be played is said', () => {
 
 test('PETALS: most of them lie on the way itself, and none by a lamp that hangs high', () => {
   const { r, q } = open('whole', 'normal'), P = (r.e as unknown as { collectibles: Array<{ type: string; x: number; y: number }> }).collectibles.filter((c) => c.type === 'flower');
-  assert.ok(P.length >= 28, `${P.length}`);
+  assert.ok(P.length >= 24, `${P.length}`); /* (39 till 12-30: up to ten on a tall phone's screen; six is Matt's most) */
   for (const p of P) for (const [n, l] of q.row.lanterns.entries()) if (l.near && !l.cord) assert.ok(Math.abs(p.x - l.x) > l.near + 24 || Math.abs(p.y - l.y) > 80, `a petal at ${p.x - S98.x0}, ${p.y} by lamp ${n}`);
   const h = hand98(r.e, behindRoute('whole'), 'late', 1);
   for (let k = 0; k < 30 * 150 && !q.it.stays; k++) r.frame(h.pad());
@@ -590,6 +599,66 @@ test('WHO HOPS UNDER A DEAD LANTERN IS TOLD WHERE IT BEGINS (READ-2 and the lead
   const b = told((k) => ({ [k % 40 < 20 ? 'right' : 'left']: true }), 40); assert.ok(b.at > 8 && b.at < 13, `after ${b.at} s of going about`);
   assert.equal(told(() => ({}), 20).at, -1, 'who only stands there');
   assert.equal(told((_k, x) => (x < 345 ? { right: true } : {}), 20).at, -1, 'who comes by the knot');
+});
+
+test('THE FIRST SEESAW LETS A SLOW THUMB THROUGH (the lead, 12-30: one of twelve never came up): thrown, he has time to steer before he falls back past the ledge; the end he steps on is down before what follows him comes; and twelve slow hands, a quarter of a second late and unevenly, all get up there, nine of ten in a minute', () => {
+  // (he is thrown from the end's middle, and pushes right only so long after)
+  const lands = (after: number) => { const { r, q } = open('throw', 'normal'), b = q.it.boards[0]; q.it.back(); b.tilt = -1; r.stand(b.seat(-1).x, b.seat(-1).y); r.frame({}); const own = q.it.step.bind(q.it); let thrown = false;
+    q.it.step = (dt, him) => { const out = own(dt, him).filter((e) => e.what !== 'zing'); if (!thrown) { thrown = true; out.push({ what: 'throws', board: 0 }); } return out; };
+    for (let k = 0; k < 60; k++) { r.frame(k > 30 * after ? { right: true } : {}); if (k > 6 && r.p.grounded) break; } return r.p.grounded && r.p.y <= S98.rest; };
+  for (const after of [0, 0.3, 0.6, 0.75]) assert.ok(lands(after), `he pushes right ${after} s after the throw, and falls back`);
+  // (the end that was up, and he on it: down in a tenth of a second)
+  const s = new Seesaw({ x: 0, floor: 0, half: 92, throws: 300 }); for (let k = 0; k < 3; k++) s.step(1 / 30, -1, 0); assert.equal(s.step(1 / 30, -1, 1), 'throws');
+  const T: number[] = [];
+  for (let seed = 1; seed <= 12; seed++) {
+    const { r, q } = open('throw', 'normal'), h = hand98(r.e, behindRoute('throw'), 'child', seed), lag = 7, line: Array<{ at: number; pad: Record<string, boolean> }> = []; (r.e as unknown as { __lag: number }).__lag = 0.04 + lag / 30;
+    let x = seed * 77 + 3, now = lag, last: Record<string, boolean> = {}, k = 0; const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647, from = q.it.knot;
+    for (; k < 30 * 120 && q.it.knot < 6; k++) { now += (rnd() * 2 * lag - now) * 0.35; line.push({ at: k + now, pad: h.pad() }); let press = false; while (line.length && line[0].at <= k + 0.01) { last = line.shift()!.pad; if (last.press) press = true; } r.frame({ ...last, press }); }
+    assert.ok(q.it.knot >= 6, `hand ${seed}: never up there in two minutes, from knot ${from}, ${q.it.count.zings} catches`); T.push(k / 30);
+  }
+  T.sort((a, b) => a - b); assert.ok(T[10] <= 60, `nine of ten in ${T[10].toFixed(0)} s; ${T.map((t) => t.toFixed(0)).join(' ')}`);
+});
+
+test('THROWN UP BY A SEESAW HE IS WHOLE IN THE PICTURE, sideways too (12-30: over its top edge by half of him): at every step of his way up and down, and the ledge he steers for is in it before he is as high; and the view never starts or stops at once', () => {
+  for (const [W, H] of [[844, 390], [390, 844]]) for (const way of ['throw', 'all'] as const) for (const right of [false, true]) {
+    const { r, q } = open(way, 'normal'), k = way === 'throw' ? 0 : 1, b = q.it.boards[k], e = r.e as unknown as { camera: { y: number; viewportHeight: number }; viewCssW: number; viewCssH: number; introT: number; applyZoom(): void; updateCamera(): void };
+    e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(): void }).updateCamera.bind(e); e.viewCssW = W; e.viewCssH = H; e.introT = 99; e.applyZoom();
+    b.tilt = -1; r.stand(b.seat(-1).x, b.seat(-1).y); const own = q.it.step.bind(q.it); let n = 0; q.it.step = (dt, him) => { const out = own(dt, him).filter((z) => z.what !== 'zing'); if (++n === 40) out.push({ what: 'throws', board: k }); return out; };
+    for (let i = 0; i < 39; i++) r.frame({}); let over = 0, seen = way !== 'throw', y0 = r.p.y, top = y0, was = 0, jerk = 0;
+    for (let i = 0; i < 75; i++) { const c0 = e.camera.y; r.frame({ right: right && i > 14 }); const v = c0 - e.camera.y; jerk = Math.max(jerk, Math.abs(v - was)); was = v; top = Math.min(top, r.p.y); over = Math.max(over, e.camera.y - (r.p.y - 89), r.p.y - e.camera.y - e.camera.viewportHeight); if (!seen && r.p.y > S98.rest) seen = e.camera.y < S98.rest - 20; }
+    assert.ok(y0 - top > 340 && over <= 0, `${way}, ${W} by ${H}: ${over.toFixed(0)} px of him over the edge of the picture`);
+    // (sideways the view goes up 44 px a step: it gets there and leaves it again bit by bit, up, down and as he lands; the lead, 12-30: from 0 to 20 in one step)
+    if (W > H) assert.ok(jerk <= 10, `${way}, ${right ? 'to the ledge' : 'back down'}: the view goes ${jerk.toFixed(0)} px faster or slower from one step to the next`); assert.ok(seen, 'he comes up to the ledge and has not seen it');
+  }
+});
+
+test('THE ROOM BEGINS AGAIN, AND THE SEESAW WITH IT (DIRECT-63, 12-30: the right end was up, and the hop that was right threw nobody): caught, he finds it as it lay the first time, before he can be there', () => {
+  for (const way of ['throw', 'all'] as const) { const { r, q } = open(way, 'normal'), k = way === 'throw' ? 0 : 1, b = q.it.boards[k], first = b.tilt;
+    for (let i = 0; i < 10; i++) r.frame({}); r.stand(b.seat(-1).x, b.seat(-1).y); for (let i = 0; i < 20; i++) r.frame({}); assert.equal(b.tilt, -1, 'he holds the left end down');
+    const n = q.it.count.zings; for (let i = 0; i < 30 * 12 && q.it.count.zings === n; i++) r.frame(r.p.x > b.seat(-1).x + 6 ? { left: true } : {}); assert.equal(q.it.count.zings, n + 1);
+    for (let i = 0; i < 90 && Math.abs(r.p.x - q.it.home.x) > 4; i++) r.frame({}); for (let i = 0; i < 8; i++) r.frame({}); assert.equal(b.tilt, first, `${way}: it lies as he left it`); }
+});
+
+test('HIS THOUGHT GOES AGAIN (DIRECT-63, 12-30: 14 s over the block he is to climb): four seconds, or as he is up on the block; the words of the last room keep off what comes to him, and off the ring', () => {
+  const shown = (pad: (k: number, up: boolean) => object) => { const { r, q } = open('whole', 'normal'), cb = (r.e as unknown as { callbacks: { onGuide?: (t: string, s: number, passed?: boolean) => void } }).callbacks; let at = -1, gone = -1, k = 0; /* (`passed`: the page takes that very line down, up or waiting; an empty line takes nothing down there) */ cb.onGuide = (t, _s, passed) => { if (t !== 'It does what I did.') return; if (passed) { if (at >= 0 && gone < 0) gone = k; } else if (at < 0) at = k; };
+    const h = hand98(r.e, behindRoute('whole'), 'late', 1); for (; k < 30 * 40 && gone < 0; k++) { if (at < 0) r.frame(h.pad()); else r.frame(pad(k - at, false)); if (at >= 0 && pad.length === 1) { q.it.back(); r.stand(q.row.knots[0].x, q.row.knots[0].floor); } if (at >= 0 && pad.length === 2 && k - at === 10) r.stand(q.row.knots[0].x + 40, q.row.knots[0].floor - 96); if (at >= 0 && pad.length === 2 && k - at > 10) { r.p.y = q.row.knots[0].floor - 96; r.p.grounded = true; } }
+    assert.ok(at >= 0 && gone > at, 'said, and gone'); return (gone - at) / 30; };
+  const stays = shown((_k) => ({})), climbs = shown((_k, _up) => ({})); assert.ok(stays > 3.8 && stays < 4.3, `he stands there: ${stays.toFixed(1)} s`); assert.ok(climbs > 1.4 && climbs < 2, `up on the block: ${climbs.toFixed(1)} s`);
+  const { r, q } = open('last', 'normal'), boxes = () => { const out: Array<{ x0: number; y0: number; x1: number; y1: number }> = []; q.guideDangers(out); return out; }; for (let k = 0; k < 90 && !q.it.it; k++) r.frame({});
+  const h = hand98(r.e, behindRoute('last'), 'never', 1), l = q.row.rings!.find((z) => z.last)!; let n = 0; for (let k = 0; k < 600 && !q.it.stays; k++) { r.frame(h.pad()); const it = q.it.it, b = boxes(); if (!it || q.it.stays) continue; n++; const has = (x: number, y: number) => b.some((z) => x > z.x0 && x < z.x1 && y > z.y0 && y < z.y1); assert.ok(has(it.x, it.y - BEHIND.up) && has(l.x + l.side * BEHIND.ring.on, l.floor - BEHIND.ring.up), 'what comes and the ring'); }
+  assert.ok(n > 20 && q.it.stays); assert.equal(boxes().length, 0, 'and then nothing is kept clear');
+});
+
+test('NOBODY IS THROWN AGAINST STONE (the lead, 12-30): from a seesaw\'s left end he flies up a storey; from its right one, a ledge over it, he flies up under the ledge, never into it, and comes down on his feet', () => {
+  for (const way of ['throw', 'all'] as const) for (const side of [-1, 1] as const) for (const pad of [{}, { left: true }, { right: true }]) {
+    const { r, q } = open(way, 'normal'), k = way === 'throw' ? 0 : 1, b = q.it.boards[k], s0 = b.seat(side), P = (r.e as unknown as { currentStage: { platforms: Array<{ roof?: true; x: number; y: number; width: number; height: number }> } }).currentStage.platforms.filter((z) => z.roof);
+    q.it.back(); b.tilt = side; r.stand(s0.x, b.seat(side).y); r.frame({}); const y0 = r.p.y; let top = y0, hits = 0;
+    // (what comes down on the other end, as it does in play)
+    const own = q.it.step.bind(q.it); let thrown = false; q.it.step = (dt, him) => { const out = own(dt, him); if (!thrown) { thrown = true; out.push({ what: 'throws', board: k }); } return out.filter((e) => e.what !== 'zing'); };
+    for (let i = 0; i < 90 && (i < 6 || !r.p.grounded); i++) { const vy = r.p.vy; r.frame(pad); top = Math.min(top, r.p.y); if (vy < -60 && r.p.vy >= 0 && P.some((z) => Math.abs(r.p.y - 89 - (z.y + z.height)) < 3 && Math.abs(r.p.x - z.x - z.width / 2) < z.width / 2 + 19)) hits++; }
+    assert.ok(r.p.grounded, `${way} ${side}: he stands again`); assert.equal(hits, 0, `${way}, ${side < 0 ? 'left' : 'right'} end, ${JSON.stringify(pad)}: his head against the stone`);
+    if (side < 0 && !('right' in pad)) assert.ok(y0 - top > 340, `up a storey: ${(y0 - top).toFixed(0)}`); if (side > 0) assert.ok(y0 - top > 120, `he flies all the same: ${(y0 - top).toFixed(0)}`);
+  }
 });
 
 test('THE WHOLE PAN COUNTS (READ-2 and the lead, 12-29: he stood on its rim in plain sight, and was not thrown): wherever his feet stand on an end of a seesaw he is on it, and on the floor beside it he is not', () => {

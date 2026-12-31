@@ -11,18 +11,11 @@
  * of the stage's shipped rolls, `seeds[variant % n]`: a retry keeps the roll, a fresh entry changes it, and every roll that can be
  * played was checked by the curation tool (tools/gen2/curate.ts) and is guarded by seeds.test.ts / game.test.ts.
  */
-import { DIRECT_LEVELS } from '../direct/registry.ts';
 import type { Difficulty } from '../difficulty.ts';
 import type { LevelConfig } from '../types.ts';
 import { provenGen2Stage } from './pipeline.ts';
-import { GEN2_SEEDS, type Gen2Seed } from './seeds.ts';
+import type { Gen2Seed, Gen2StageSeeds } from './seeds.ts';
 import type { Gen2Stage, WorldKit } from './types.ts';
-import { w6Finish } from './worlds/w6.ts';
-import { W6_GAME_STAGES, w6GameKit } from './worlds/w6Game.ts';
-import { W7_GAME_STAGES, w7GameKit } from './worlds/w7Game.ts';
-import { w7Finish } from './worlds/w7.ts';
-import { w8Finish } from './worlds/w8.ts';
-import { W8_GAME_STAGES, w8GameKit } from './worlds/w8Game.ts';
 
 export interface Gen2Entry {
   /**
@@ -40,48 +33,19 @@ export interface Gen2Entry {
    * share of what the stage holds (goals.ts)
    */
   kidRuns?: readonly number[];
+  /** the sheets it asks for before play that nothing else about it says (stageSheets.ts keys) */
+  sheets?: readonly string[];
   /** Easy's goal for a fight stage: a set number (data), at or under the kid's reach (`kidRuns`, goals.ts kidReaches) */
   easyGoal?: number;
 }
 
-/** World 6's stages (w6Game.ts): the ground, the swings and the stage's room in one kit, on the difficulty played */
-const w6Entry = (stage: number, o: Partial<Gen2Entry> = {}): Gen2Entry => ({
-  kit: (d) => w6GameKit(stage, d ?? 'normal'),
-  kitName: `w6Game.ts:w6GameKit(${stage})`,
-  finish: w6Finish,
-  ...o,
-});
-
-/** World 7's stages (w7Game.ts): its sections and the stage's room in one kit, on the difficulty played; w7Finish puts Pokey's line
- *  before 7-5's first Stone Sentry (the other animals were taught in earlier worlds) */
-const w7Entry = (stage: number, o: Partial<Gen2Entry> = {}): Gen2Entry => ({
-  kit: (d) => w7GameKit(stage, d ?? 'normal'),
-  kitName: `w7Game.ts:w7GameKit(${stage})`,
-  finish: w7Finish,
-  ...o,
-});
-
-/** World 8's stages (w8Game.ts): the boughs, the dark, the lianas and the stage's room in one kit, on the difficulty played */
-const w8Entry = (stage: number, o: Partial<Gen2Entry> = {}): Gen2Entry => ({
-  kit: (d) => w8GameKit(stage, d ?? 'normal'),
-  kitName: `w8Game.ts:w8GameKit(${stage})`,
-  finish: w8Finish,
-  ...o,
-});
-
 /**
- * The stages gen2 builds, each with its kit (the per-stage chooser). 5-8 stays hand-built (Matt, 2026-10-28): it is still the old
- * generator's until its own build lands; 6-8 Stilt Climb is hand-built later.
+ * THE STAGES GEN2 ROLLS FOR THE GAME: none. Every level of Worlds 6 to 8 is laid by hand (direct/registry.ts), and their old kits with their rolls are out of the game (the lead, 12-29; ENG-W6LEAF): 345 KB of script
+ * every phone fetched. The stages rolled from a proven list (listed.ts, World 1 to 3) are not in here. Only tests roll the old kits yet, in their own process: gen2/oldKits.ts puts them in these three
  */
-
-/** every level the roller has a kit for, one laid by hand since then too: only tests ask (rolledSample.ts) */
-export const GEN2_KITS: Readonly<Record<string, Gen2Entry>> = Object.fromEntries([
-  ...W6_GAME_STAGES.map((id) => [id, w6Entry(Number(id.split('-')[1]))] as const),
-  ...W7_GAME_STAGES.map((id) => [id, w7Entry(Number(id.split('-')[1]))] as const),
-  ...W8_GAME_STAGES.map((id) => [id, w8Entry(Number(id.split('-')[1]))] as const),
-]);
-// (a stage laid by hand is rolled no more: it leaves this list, and every list read from it, the moment its level is in direct/registry.ts; the lead, 12-23)
-export const GEN2_STAGES: Readonly<Record<string, Gen2Entry>> = Object.fromEntries(Object.entries(GEN2_KITS).filter(([id]) => !DIRECT_LEVELS[id]));
+export const GEN2_KITS: Record<string, Gen2Entry> = {};
+export const GEN2_STAGES: Record<string, Gen2Entry> = {};
+export const GEN2_ROLLS: Record<string, Gen2StageSeeds> = {};
 
 /** is this stage built by gen2 (a secret stage of the same number never is) */
 export const isGen2Stage = (cfg: Pick<LevelConfig, 'id' | 'secret'>): boolean => !cfg.secret && !!GEN2_STAGES[cfg.id];
@@ -122,7 +86,7 @@ export function gen2Creatures(id: string): string[] {
 }
 
 /** how many rolls a stage ships (0: none, or not a gen2 stage) */
-export const gen2SeedCount = (id: string): number => GEN2_SEEDS[id]?.seeds.length ?? 0;
+export const gen2SeedCount = (id: string): number => GEN2_ROLLS[id]?.seeds.length ?? 0;
 
 /** which shipped roll a layout number plays (DESIGN.md B8: `variant % n`) */
 export const gen2SeedIndex = (id: string, variant: number): number => {
@@ -132,7 +96,7 @@ export const gen2SeedIndex = (id: string, variant: number): number => {
 
 /** the shipped roll a layout number plays */
 export function gen2SeedFor(id: string, variant: number): Gen2Seed {
-  const e = GEN2_SEEDS[id];
+  const e = GEN2_ROLLS[id];
   if (!e?.seeds.length) throw new Error(`gen2: ${id} ships no curated rolls (run tools/gen2/curate.ts --stages ${id})`);
   return e.seeds[gen2SeedIndex(id, variant)];
 }
@@ -141,7 +105,7 @@ export function gen2SeedFor(id: string, variant: number): Gen2Seed {
 export function buildGen2ForGame(config: LevelConfig, difficulty: Difficulty, variant: number): Gen2Stage {
   const entry = GEN2_STAGES[config.id];
   if (!entry) throw new Error(`gen2: ${config.id} is not a gen2 stage`);
-  const e = GEN2_SEEDS[config.id];
+  const e = GEN2_ROLLS[config.id];
   const s = gen2SeedFor(config.id, variant);
   const st = provenGen2Stage({ config, kit: entry.kit(difficulty), seed: s.seed, difficulty, recent: e.recent });
   return entry.finish ? entry.finish(st) : st;

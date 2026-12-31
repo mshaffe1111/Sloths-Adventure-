@@ -19,15 +19,15 @@ import { BUTLER_FRAMES } from '../../../src/game/butlerAtlasData.ts';
 import { SEAMSTRESS_FRAMES } from '../../../src/game/seamstressAtlasData.ts';
 import { PELL_ANIM, PELL_SEQ } from '../../../src/game/pellAnimData.ts';
 import { SOLDIER_ANIM, SOLDIER_SEQ } from '../../../src/game/soldierAnimData.ts';
-import { VENOM_FRAMES } from '../../../src/game/venomAtlasData.ts';
-import { CROC_ANIM_FRAMES, CROC_CLIPS } from '../../../src/game/crocAnimData.ts';
-import { PROWLER_ANIM_FRAMES, PROWLER_CLIPS } from '../../../src/game/prowlerAnimData.ts';
-import { SOVEREIGN_FRAMES } from '../../../src/game/sovereignAtlasData.ts';
-import { QUEEN_FRAMES } from '../../../src/game/queenAtlasData.ts';
+import { VENOM_SMALL } from '../../../src/game/venomSmallSheet.ts';
+import { CROCUS_SMALL } from '../../../src/game/crocusSmall.ts';
+import { CAT_SMALL } from '../../../src/game/catSmall.ts';
+import { EAGLE_SMALL } from '../../../src/game/whosHigherSmall.ts';
+import { QUEEN_SMALL } from '../../../src/game/queenSmall.ts';
 import { REAVER_FRAMES } from '../../../src/game/reaverAtlasData.ts';
 import { MONARCH_SMALL } from '../../../src/game/monarchSmall.ts';
-import { DRAKE_FRAMES } from '../../../src/game/drakeAtlasData.ts';
-import { IRONCLAW_FRAMES } from '../../../src/game/ironclawAtlasData.ts';
+import { DRAKE_SMALL } from '../../../src/game/drakeSmall.ts';
+import { CELS } from '../../../src/game/storyCelData.ts';
 import { W3_FRAMES } from '../../../src/game/w3PropsData.ts';
 import { NEIGHBOUR_FRAMES } from '../../../src/game/neighboursAtlasData.ts';
 import { imageSize } from './size.mts';
@@ -76,18 +76,27 @@ export const PICKS: Record<string, Pick> = {
   somebody_hungry: { ...whole('../../tools/art/journal/drawn/somebody_hungry.png'), own: 2 / 3 }, // (theVArt.ts: made at 2 px a game px, drawn here at 3)
   hopping_sock: { ...whole('../../tools/art/journal/drawn/hopping_sock.png'), own: 0.75 }, // (hoardPaintData.ts: 2.25 dots a game px, drawn here at 3)
   // the guardians, by world, as the fights draw them (bossArt.ts PAINTED)
-  guardian_1: { sheet: E('venom-atlas.webp'), frames: VENOM_FRAMES, pick: 'idle' },
-  guardian_2: { sheet: E('croc-anim.webp'), frames: CROC_ANIM_FRAMES, seqs: CROC_CLIPS, pick: ['roar', 0.3] },
-  guardian_3: { sheet: E('prowler-anim.webp'), frames: PROWLER_ANIM_FRAMES, seqs: PROWLER_CLIPS, pick: ['idle', 0.5] },
-  guardian_4: { sheet: E('sovereign-atlas.webp'), frames: SOVEREIGN_FRAMES, pick: 'idle' },
-  guardian_5: { sheet: E('queen-atlas.webp'), frames: QUEEN_FRAMES, pick: 'idle' },
+  // (Venom Fang on his coils as the story shows him: venomSmall.ts)
+  guardian_1: { sheet: E('venom-small.webp'), frames: VENOM_SMALL, pick: 'calm' },
+  // (as the story shows him: crocusSmall.ts)
+  guardian_2: { sheet: 'w2-ferry/crocus-small.webp', frames: { calm: { x: CROCUS_SMALL.calm.x, y: CROCUS_SMALL.calm.y, w: CROCUS_SMALL.calm.w, h: CROCUS_SMALL.calm.h } }, pick: 'calm' },
+  // (the cat of 3-10 as he sits: catSmall.ts)
+  guardian_3: { sheet: 'w3-310/cat-small.webp', frames: { sits: { x: CAT_SMALL.sits.x, y: CAT_SMALL.sits.y, w: CAT_SMALL.sits.w, h: CAT_SMALL.sits.h } }, pick: 'sits' },
+  // (the eagle of 4-10 on her wings: whosHigherSmall.ts)
+  guardian_4: { sheet: 'w4-410/her-small.webp', frames: { flies: { x: EAGLE_SMALL.flies.x, y: EAGLE_SMALL.flies.y, w: EAGLE_SMALL.flies.w, h: EAGLE_SMALL.flies.h } }, pick: 'flies' },
+  // (the hostess of 5-10 as the story shows her: queenSmall.ts)
+  guardian_5: { sheet: 'w5-510/queen-small.webp', frames: { calm: { x: QUEEN_SMALL.calm.x, y: QUEEN_SMALL.calm.y, w: QUEEN_SMALL.calm.w, h: QUEEN_SMALL.calm.h } }, pick: 'calm' },
   guardian_6: { sheet: E('reaver-atlas.webp'), frames: REAVER_FRAMES, pick: 'idle' },
   // (the Golem as he sits in 7-10: golemSmall.ts)
   guardian_7: { sheet: 'w7/golem-small.webp', frames: { sits: { x: 0, y: 0, w: 742, h: 734 } }, pick: 'sits' },
   // (the Monarch of 8-10: monarchSmall.ts)
   guardian_8: { sheet: 'w8/monarch-small.webp', frames: { her: { x: 0, y: 0, w: MONARCH_SMALL.her.w, h: MONARCH_SMALL.her.h } }, pick: 'her' },
-  guardian_9: { sheet: E('drake-atlas.webp'), frames: DRAKE_FRAMES, pick: 'idle' },
-  guardian_10: { sheet: E('ironclaw-atlas.webp'), frames: IRONCLAW_FRAMES, pick: 'idle' },
+  // (the Drake of 9-10 as he sits: drakeSmall.ts)
+  guardian_9: { sheet: 'story/drake/drake-sit.webp', frames: { sits: { x: 0, y: 0, w: DRAKE_SMALL.sits.w, h: DRAKE_SMALL.sits.h } }, pick: 'sits' },
+  // (the General as the story and the ending have him, in his green coat; the old fight's frame stood here, club and feet cut off, with the white of its paper left between his legs)
+  guardian_10: { sheet: 'characters/cels-3.webp', frames: { idle: { x: CELS['gn.card_idle'].x, y: CELS['gn.card_idle'].y, w: CELS['gn.card_idle'].w, h: CELS['gn.card_idle'].h } }, pick: 'idle' },
+  // (Thornbark of S-1, free: the picture on his crest, crests.ts)
+  thornbark: { sheet: 'bosses/thornbark-free.webp', frames: { sits: { x: 0, y: 0, w: 516, h: 520 } }, pick: 'sits' },
 };
 
 const nameOf = (p: Pick): string => {

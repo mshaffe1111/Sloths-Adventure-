@@ -12,6 +12,7 @@ import { ClrChips, ClrRibbon, useShortScreen, type ChipSpec } from './ClrParts.t
 import { thingUrl } from '../game/thingArt.ts';
 import { floraChip, praiseFor, showsScore, totalKills } from './stageSummary.ts';
 import { ModeChip } from './ModeChip.tsx';
+import { stageMark, stageTitle } from '../game/extraStages.ts';
 import { confettiPieces, type ConfettiPiece } from './fx/confetti.ts';
 import { COUNT_MS, COUNT_START_MS, countProgress, countValue, medalsAtMs, starTimes } from './fx/countUp.ts';
 import { createCardClock, DONE_MS, type CardClock } from './fx/cardClock.ts';
@@ -20,6 +21,9 @@ import { HumTally } from './HumTally.tsx';
 import { KitPiece } from './icons/index.tsx';
 import type { BadgeDef } from '../game/badges.ts';
 import './hud/cleared.css';
+
+/** the old sloth as the scene before this card shows him (thornbarkSprite.ts) */
+const THORNBARK_FREE = new URL('../assets/bosses/thornbark-free.webp', import.meta.url).href;
 
 /** keyboard shortcut hints only make sense when there is a keyboard (not on a touch-only phone) */
 const COARSE = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
@@ -210,14 +214,14 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
       <Confetti stars={secret ? 3 : starsEarned} />
 
       <div className="clr-card clr-won" role="dialog" aria-label="Stage cleared">
-        <ClrRibbon title={secret ? 'THORNBARK IS FREE!' : 'STAGE CLEARED!'} />
+        <ClrRibbon title={secret ? 'HE IS FREE!' : 'STAGE CLEARED!'} />
 
         {hero}
 
         <div className="clr-main">
           <div className="flex flex-col items-center gap-1">
             <div className="clr-stage">
-              {secret ? 'Secret stage' : `Stage ${levelConfig.id}`} &middot; {levelConfig.name} <ModeChip />
+              {secret ? 'Secret stage' : stageTitle(levelConfig.id)} &middot; {levelConfig.name} <ModeChip />
             </div>
             {!secret && (
               <div className="clr-starrow">
@@ -236,8 +240,15 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
               {short && medalRow.length > 0 && <Medals medals={medalRow} on={medalsIn} size={30} />}
               </div>
             )}
-            {/* the medals this run earned, under the stars (UI-9; sideways, beside them, where there is no height to spare) */}
-            {!short && medalRow.length > 0 && <Medals medals={medalRow} on={medalsIn} size={38} />}
+            {/* (S-1 has no stars. Upright its card had no picture at all: there Pokey cheers beside the old sloth he has freed) */}
+            {secret && upright && (
+              <div className="clr-starrow clr-freed">
+                <HeroPose frame={pose} height={96} maxWidth={84} className={`clr-pose clr-mini s${starsEarned}`} label={poseLabel} />
+                <img className="clr-mini" src={THORNBARK_FREE} width={129} height={130} draggable={false} alt="Thornbark sits there, free of his thorns" />
+              </div>
+            )}
+            {/* the medals this run earned, under the stars (UI-9; sideways, beside them, where there is no height to spare; the secret stage has no stars, and until 12-30 its medal was on no card held sideways) */}
+            {(!short || secret) && medalRow.length > 0 && <Medals medals={medalRow} on={medalsIn} size={short ? 30 : 38} />}
           </div>
 
           {!secret && (
@@ -292,13 +303,15 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
           )}
 
           <button type="button" className="pm-go" data-start="true" onClick={onNext}>
-            {nextId ? `Next stage ${nextId}` : 'Back to the map'}
+            {/* (one line on every phone, and the number never breaks: the short words stand on the narrowest ones; hud/cleared.css) */}
+            <span className="clr-next">{nextId ? (stageMark(nextId) ? `Next stage ${nextId}` : `Next: ${stageTitle(nextId)}`) : 'Back to the map'}</span>
+            <span className="clr-next short">{nextId ? (stageMark(nextId) ? `Next: ${nextId}` : stageTitle(nextId)) : 'To the map'}</span>
             <TextGlyph name="arrow" size={24} />
           </button>
           {!COARSE && <p className="clr-note">Space or Enter for the next stage</p>}
 
           <div className="clr-sec">
-            <button type="button" className="clr-btn2" onClick={onPrev} disabled={!prevId} aria-label={prevId ? `Play previous stage ${prevId}` : 'No previous stage'}>
+            <button type="button" className="clr-btn2" onClick={onPrev} disabled={!prevId} aria-label={prevId ? `Play the one before: ${stageTitle(prevId)}` : 'No previous stage'}>
               <PaintedIcon name="back" size={22} />
               Previous
             </button>

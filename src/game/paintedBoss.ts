@@ -57,7 +57,7 @@ export interface PaintedBoss {
   active(): boolean;
   draw(ctx: CanvasRenderingContext2D, b: BossEntity, def: BossDef, time: number, feetY: number): boolean;
   /** one named frame, anchored at the origin (the middle of the body on the ground line), for the story cards */
-  still(ctx: CanvasRenderingContext2D, name: string): boolean;
+  still(ctx: CanvasRenderingContext2D, name: string, /** another glow than his own */ glow?: string): boolean;
 }
 
 export function createPaintedBoss(spec: PaintedBossSpec): PaintedBoss {
@@ -93,12 +93,12 @@ export function createPaintedBoss(spec: PaintedBossSpec): PaintedBoss {
 
   return {
     active,
-    still(ctx, name) {
+    still(ctx, name, glow = spec.glow) {
       if (!active() || !atlas) return false;
       const f = spec.frames[name];
       if (!f) return false;
-      if (spec.glow) {
-        ctx.shadowColor = spec.glow;
+      if (glow) {
+        ctx.shadowColor = glow;
         ctx.shadowBlur = 12;
       }
       // (in a story, the frame's own story painting when it has loaded: storyGuard.ts)

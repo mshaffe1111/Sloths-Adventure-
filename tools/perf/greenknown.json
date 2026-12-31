@@ -36,7 +36,6 @@
   "src/assets/w3-37/tunnel-wall.webp": {"blocks": 10, "paint": "mossy grass"},
   "public/pwa-192x192.png": {"blocks": 9, "paint": "the leaves behind Pokey"},
   "public/apple-touch-icon.png": {"blocks": 8, "paint": "the leaves behind Pokey"},
-  "src/assets/enemies/prowler-anim.webp": {"blocks": 8, "paint": "its green eyes"},
   "src/assets/w3-36/rock-face.webp": {"blocks": 7, "paint": "a mossy stone"},
   "src/assets/w1-19/w1-roost.webp": {"blocks": 6, "paint": "a leaf"},
   "src/assets/story/cards/stone-golem.webp": {"blocks": 6, "paint": "misty jungle"},
@@ -53,6 +52,7 @@
   "src/assets/backdrops/w5-near.webp": {"blocks": 0, "owed": "small green slivers between the fern's leaflets (about 230-390, 780-960): too small for the count, they read as leaf in shade; not cleared"},
   "src/assets/backdrops/w5twi2-near.webp": {"blocks": 0, "owed": "a dark green gap between a white flower and its stem (about 3419-3452, 1258-1306): tinted too dark for the count, it reads as a leaf; not cleared"},
   "src/assets/backdrops/w9noon-far.webp": {"blocks": 330, "paint": "grass and crowns at noon, 9-2 (ART-W6 2026-12-28)"},
-  "src/assets/backdrops/w9noon-mid.webp": {"blocks": 200, "paint": "grass and crowns at noon, 9-2 (ART-W6 2026-12-28)"}
+  "src/assets/backdrops/w9noon-mid.webp": {"blocks": 200, "paint": "grass and crowns at noon, 9-2 (ART-W6 2026-12-28)"},
+  "src/assets/w3-310/cat-small.webp": {"blocks": 17, "paint": "the cat's green eyes, 3-10 (looked at by eye, REL-52 and ENG-W6MUD, 2026-12-31)"}
  }
 }

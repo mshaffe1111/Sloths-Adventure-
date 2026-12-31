@@ -1,3 +1,4 @@
+import { didNotCome } from './notThere.ts'; // (ENG-W6LEAF)
 import { perfNote } from './perfLog.ts';
 import { recorder } from './playRecorder.ts';
 
@@ -23,6 +24,7 @@ export function trackAtlas(img: HTMLImageElement, url: string, onReady: () => vo
   if (recorder.on) recorder.blank(name, 'wait');
   const ready = () => {
     if (entry?.gone) return;
+    if (sheet.left) { sheet.ready = true; settle(sheet); return; } // (unpacked only after its story had closed: its module has let it go and must not be told it is there)
     perfNote(`sheet ready: ${url.split('/').pop()} (${Math.round(performance.now() - t0)} ms to load and decode)`);
     // (the control test notes each sheet as it arrives, so a stall can be matched to the picture that caused it)
     lastSheet.name = name;
@@ -44,6 +46,7 @@ export function trackAtlas(img: HTMLImageElement, url: string, onReady: () => vo
     dropSheet(url, sheet);
     if (entry?.gone) return;
     fails.set(url, (fails.get(url) ?? 0) + 1);
+    void didNotCome(url); // (is it not there at all, or is the line poor? notThere.ts, ENG-W6LEAF)
     if (recorder.on) recorder.blank(name, 'fail');
     setTimeout(onFail, 4000);
   };
@@ -147,6 +150,8 @@ interface Sheet {
   waiters: (() => void)[];
   /** as if it had failed: its module asks again at its next draw */
   again: (() => void) | null;
+  /** its story has closed (stopLoad): the file stays for the next one, and no level draws it to warm it */
+  left?: boolean;
 }
 const sheets = new Map<string, Sheet>();
 function settle(s: Sheet) {
@@ -218,9 +223,14 @@ export function warmSheets(urls: readonly string[], ctx: CanvasRenderingContext2
   return n;
 }
 
-/** a picture nobody wants any more: if it is still on its way it stops there (a story closed at its first picture went on fetching 6 MB of its cast, and the title card of the level behind it waited for them: DIRECT-63, 12-24) */
+/**
+ * a picture nobody wants any more: if it is still on its way it stops there (a story closed at its first picture went on fetching 6 MB of its cast, and the title card of the level behind it waited for them: DIRECT-63, 12-24).
+ * One that has come keeps its file here, a few hundred KB, so that the next story has it at once on a poor line too, but no level warms it up any more: each level's start drew the whole cast of the last story once,
+ * and 250 MB lay unpacked through a guardian's fight (ENG-W6LEAF, 12-30)
+ */
 export function stopLoad(im: HTMLImageElement | null | undefined): void {
-  if (!im || im.complete) return;
+  if (!im) return;
+  if (im.complete) { for (const s of sheets.values()) if (s.img === im) s.left = s.warm = true; return; }
   im.onload = im.onerror = null;
   for (const [u, s] of sheets) if (s.img === im) dropSheet(u, s);
   im.src = '';

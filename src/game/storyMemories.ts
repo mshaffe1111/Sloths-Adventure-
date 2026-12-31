@@ -58,19 +58,19 @@ export const HORN = chapter({ name: 'WORLD 3 · THE HORN', w: 3, m: 'glow', cue:
   P('You were really loud. It helped.', 'P:happy@.3 D@.6^.4'),
   N('To the north, past the last of the trees, a dark point stood on the horizon, narrow and straight. The Highland Fortress. It looked no closer than it had the day before.',
     'P:idle@.26 D@.52^.4', { cue: 'journey', i: 0.35, p: pan(1.05, 0.3, 0.55, 1.35, 0.78, 0.45, 9) }),
-  P('She\'s up there.', 'P:determined@.26 D@.52^.4 B3#@.82<', { cue: 'resolve', i: 0.35 }),
+  P('She\'s up there.', 'P:determined@.26 D@.52^.4 B3#@.77*.74<', { cue: 'resolve', i: 0.35 }),
   D('And the weather lives up there too. I\'ve been trying not to say it.', '='),
-  PROWLER('North, past the falls. Follow the wind, not the path. And, sloth. When the horn sounds, do not stand near me.', 'P:idle@.26 D@.52^.4 B3#@.82<', { cue: 'dread', i: 0.3 }),
-  P('What horn?', 'P:worried@.26 D@.52^.4 B3#@.82<'),
+  PROWLER('North, past the falls. Follow the wind, not the path. And, sloth. When the horn sounds, do not stand near me.', 'P:idle@.26 D@.52^.4 B3#@.77*.74<', { cue: 'dread', i: 0.3 }),
+  P('What horn?', 'P:worried@.26 D@.52^.4 B3#@.77*.74<'),
   N('The note came down out of the north. It was so low he felt it in his feet before he heard it, and back in the Grotto the glowworms went out, one after another, all along the ceiling.', '=', { m: 'storm', cue: 'war', i: 0.45, sting: 'darkness', p: { particles: 'none', fx: [{ at: 0.3, kind: 'shake', amount: 5, dur: 0.8 }] } }),
-  N('It rolled on and on, like thunder. Pokey grabbed the ledge.', 'P:worried@.26 D:gasp@.52^.4 B3!@.82<', { i: 0.5 }),
-  N('The collar on the Prowler\'s neck turned the red of a coal. His eyes went flat, as if someone far away had put a hand over them.', 'P:worried@.26 D@.52^.4 B3!@.82<', { p: { zoom: 1.5, focusX: 0.8 } }),
-  PROWLER('Run. Run, little one. I cannot—', 'P:urgent@.26 D@.52^.4 B3!@.82<', { i: 0.6 }),
-  GEN('Prowler. The ledge.', 'P:urgent@.26 D@.52^.4 B3!@.82<', { cue: 'war', i: 0.7, sting: 'blow' }),
-  N('The Prowler\'s claws came down on the ledge. He fought them every inch of the way, and he wasn\'t strong enough.', 'P:urgent@.26 D@.52^.4 B3!@.82<', { cue: 'chase', i: 0.8, p: { fx: [{ at: 0.9, kind: 'shake', amount: 10, dur: 0.8 }, { at: 1.3, kind: 'dust', x: 0.5, y: 0.7 }] } }),
+  N('It rolled on and on, like thunder. Pokey grabbed the ledge.', 'P:worried@.26 D:gasp@.52^.4 B3!@.77*.8<', { i: 0.5 }),
+  N('The collar on the Prowler\'s neck turned the red of a coal. His eyes went flat, as if someone far away had put a hand over them.', 'P:worried@.26 D@.52^.4 B3!@.77*.8<', { p: { zoom: 1.5, focusX: 0.8 } }),
+  PROWLER('Run. Run, little one. I cannot—', 'P:urgent@.26 D@.52^.4 B3!@.77*.8<', { i: 0.6 }),
+  GEN('Prowler. The ledge.', 'P:urgent@.26 D@.52^.4 B3!@.77*.8<', { cue: 'war', i: 0.7, sting: 'blow' }),
+  N('The Prowler\'s claws came down on the ledge. He fought them every inch of the way, and he wasn\'t strong enough.', 'P:urgent@.26 D@.52^.4 B3!@.77*.8<', { cue: 'chase', i: 0.8, p: { fx: [{ at: 0.9, kind: 'shake', amount: 10, dur: 0.8 }, { at: 1.3, kind: 'dust', x: 0.5, y: 0.7 }] } }),
   PROWLER('Forgive me, little one. Forgive me.', '=', { i: 0.7 }),
   N('The ledge went the way a dropped plate goes. Dot screamed Pokey\'s name the whole way down. Pokey didn\'t say anything at all.', 'D@.5^.4', { cue: 'hush', sting: 'cliffhanger', p: { particles: 'none', fx: [{ at: 0.1, kind: 'flash', dur: 0.5 }] } }),
-]);
+]).map((p) => (p.scene.mood === 'glow' ? { ...p, scene: { ...p.scene, clear: true as const } } : p)); // (till the horn sounds the cat is as blue as in his level and the scene before this one: story.ts StoryScene.clear. After it the dark is meant)
 
 // ═════════════════════════════════ World 4 · where the saying comes from ═════════════════════════════════
 
@@ -91,12 +91,12 @@ export const GARDEN = chapter({ name: 'MEMORY · GRANDMA\'S GARDEN', w: 5, m: 'g
 // ═════════════════════════════════ World 5 · the middle of the story ═════════════════════════════════
 
 /** the head of the Queen's table, the chair she dusts and the cup she fills (the plate of "Tea at four", where he sits down in it); she is on her table by the cup, her collar still on */
-const HEAD_OF_TABLE = { plate: 'tea-four', plateX: 0.76, zoom: 1, focusX: 0.5 }, STILL = pan(1, 0.5, 0.58, 1.05, 0.48, 0.58, 8), HOSTESS = 'B5@.505^.675*.32%>';
+const HEAD_OF_TABLE = { plate: 'tea-four', plateX: 0.76, zoom: 1, focusX: 0.5 }, STILL = pan(1, 0.5, 0.58, 1.05, 0.48, 0.58, 8), HOSTESS = 'B5@.52^.685*.47%<';
 
 export const TEA = chapter({ name: 'WORLD 5 · TEA WITH THE QUEEN', w: 5, m: 'dusk', cue: 'tender', i: 0.3, base: { ...HEAD_OF_TABLE, particles: 'petals' } }, [
   N('The Tarantula Queen didn\'t bow. She laid out four cups, a plate of small cakes, and a napkin that was clearly not a napkin. The fourth cup went at the head of the table, in front of an empty chair.', `P:idle@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { cue: 'comedy', i: 0.35, p: STILL }),
-  QUEEN('Sit. I know you\'re in a hurry. Sit anyway. I haven\'t poured for anyone in nine years, and I\'d like to remember how it\'s done.', `P:idle@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`),
-  D('Pokey, it\'s a trap.', `P:worried@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`),
+  QUEEN('I know you\'re in a hurry. Stay anyway. I hadn\'t poured for anyone in nine years, and I\'d like to remember how it\'s done.', `P:idle@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`),
+  D('Pokey, it\'s still a trap.', `P:worried@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`),
   P('It\'s a tea.', `P:talk@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { p: STILL }),
   D('It\'s a trap with cookies, which is the worst kind. I\'m not drinking anything. I\'m forty percent sugar already.', '=', { sting: 'laugh' }),
   N('Pokey drank the whole cup, down to the leaves. The Queen watched every sip.', `P:happy@.415^.87*1%> D@.52^.42*.8% ${HOSTESS}`, { cue: 'tender', i: 0.4, p: STILL }),
@@ -266,7 +266,7 @@ const GATES_DAY = chapter({ name: 'WORLD 9 · THE OPEN GATES', w: 10, m: 'storm'
     withFalls: 'Come up, sloth. The General has counted every step you took, and every fall. {N} of them. There are a thousand more. The General is not tired. The General is never tired.',
   }),
   D('He counted your steps, Pokey. That\'s... I don\'t know what that is. That\'s a hobby. That\'s a very concerning hobby.', `P:worried@.3 D@.6^.4 FL@.385^.44*.8> ${GATE_WALL}`, { cue: 'comedy', i: 0.4, p: GATE_VIEW }),
-  N('Pokey looked up the thousand steps. Then he looked at the petal on his wrist, which had begun, faintly, to glow.', `P:determined@.3 FL@.385^.44*.8> ${GATE_WALL}`, { cue: 'resolve', i: 0.5, sting: 'cliffhanger', p: { ...GATE_VIEW, fx: [{ at: 0.8, kind: 'glints', x: 0.3, y: 0.8 }] } }),
+  N('Pokey looked up the thousand steps. Then he looked at the petal on his wrist. It was glowing brighter now.', `P:determined@.3 FL@.385^.44*.8> ${GATE_WALL}`, { cue: 'resolve', i: 0.5, sting: 'cliffhanger', p: { ...GATE_VIEW, fx: [{ at: 0.8, kind: 'glints', x: 0.3, y: 0.8 }] } }),
 ]);
 
 export const GATES: StoryPanel[] = [...NIGHT, ...GATES_DAY];

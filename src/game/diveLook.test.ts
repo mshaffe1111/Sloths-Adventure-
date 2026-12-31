@@ -19,7 +19,7 @@ import { DIVE_LINE_TOY, DIVE_TOYS, DIVE_WAKE_TOY } from './direct/diveHarness.ts
 import { builtStageKeys, type BuiltStage } from './stageManifest.ts';
 import { plainUrls } from './plainSheets.ts';
 import { NOOK_ART, NOOK_INV, nookArtUrls } from './nookArt.ts';
-import { loadInventory } from './art/inventory.ts';
+import { loadInventory } from './art/catalogFiles.ts';
 import { divePic } from './diveArt.ts';
 import type { Platform } from './types.ts';
 

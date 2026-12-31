@@ -5,7 +5,6 @@
  * stuck, and the piece Dot points at. The engine only lends it what it needs through `KitHost`, as World 4 and 5 do (w4Play.ts,
  * w5Play.ts), and reads the intents it took (engine.ts kitControls).
  */
-import { drawW7Piece } from './w7PuzzleArt.ts';
 import { drawW6Wheel, wheelFor } from './w6WheelArt.ts';
 import { drawHollowMouth } from './fernArt.ts';
 import {
@@ -19,8 +18,6 @@ import { drawAura } from './readable.ts';
 import { draw39 } from './w39Art.ts';
 import { drawBead, warmBeadArt } from './beadArt.ts';
 import { drawCradleArt, drawLedgeArt, warmBeadRoomArt } from './beadRoomArt.ts';
-import { drawW8Hammock, drawW8Piece, loadW8RoomArt } from './w8RoomArt.ts';
-import { drawSeedPile, drawSeedPod } from './batArt.ts';
 import { KIT_ART, type KitArtName } from './puzzleAtlasData.ts';
 import { drawWallArt } from './protoArt.ts';
 import { boxFits, fitZoom, heroBox, ROOM_CAM, roomZoom, unionBox, type CamBox, type CamEar } from './puzzleCamera.ts';
@@ -394,8 +391,6 @@ export class KitPlay {
       // World 2's thrown stones: Matt's river stone or the round grey one, by the roll (never the same look two stages running)
       stone: w === 2 ? rollLook(['riverStone', 'stone'] as const, world.stage ?? 1, roll, 2) : 'stone',
     };
-    // (World 8: Matt's W8 sheet for its lever stump, glow pads and bark doors)
-    if (w === 8) loadW8RoomArt();
     this.extraZones = (world.zones ?? []).filter((z) => z.kind === 'wind');
     // (stuck is back and forth with nothing changing, or two failed tries: never a clock, STAGE-RULES §3)
     this.noClock = world.noClock ?? true;
@@ -2143,13 +2138,7 @@ export class KitPlay {
           drawNightPiece(ctx, pl.show > 0.5 ? 'leafPlateDown' : 'leafPlate', pl.x, pl.y + ph * 0.42 + 6, { w: pw * 1.5, h: ph * 0.7 });
           if (pl.show > 0.02) drawGlow(ctx, pl.x, pl.y - 6, 58, 'rgba(255, 222, 130, A)', 0.75 * pl.show);
         }
-        // (World 7: Matt's carved stone plate, w7PuzzleArt.ts; World 8: the glow-mushroom pad of Matt's W8 sheet: held down, it sinks into
-        // the bark and its glow dims, so it never reads as a bounce pad)
-        const drew = this.look.world === 7 && drawW7Piece(ctx, pl.show > 0.5 ? 'plate-down' : 'plate-up', pl.x, pl.y + 6 + pl.show * 3, pw * 1.25)
-          ? true
-          : this.look.world === 8 && drawW8Piece(ctx, pl.show > 0.5 ? 'plate-down' : 'plate-up', pl.x, pl.y + 6 + 7 * pl.show, 52 - 8 * pl.show)
-          ? true
-          : stoneP
+        const drew = stoneP
           ? drawKitArt(ctx, pl.show > 0.5 ? 'stonePlateDown' : 'stonePlate', pl.x, pl.y + ph * 0.5 + pl.show * 4, { w: pw * (pl.show > 0.5 ? 1.2 : 1), h: ph * 0.72 })
           : drawKitArt(ctx, pl.show > 0.5 ? 'platePressed' : 'plate', pl.x, pl.y + ph * 0.55 + pl.show * 4, { w: pw, h: ph });
         ctx.restore();
@@ -2172,10 +2161,6 @@ export class KitPlay {
         const wheel = l.spec.looks ? wheelFor(l.spec.looks, l.x) : undefined;
         if (wheel && drawW6Wheel(ctx, wheel, l.x, l.y + 4, l.show > 0.5)) continue;
         if (this.look.world === 2 && this.drawWinch(ctx, room, l)) continue;
-        // (World 7: Matt's stone lever, w7PuzzleArt.ts)
-        if (this.look.world === 7 && drawW7Piece(ctx, l.show > 0.5 ? 'lever-down' : 'lever-up', l.x, l.y + 4, 78)) continue;
-        // (World 8: the branch-lever stump of Matt's W8 sheet, its branch pulled down while on)
-        if (this.look.world === 8 && drawW8Piece(ctx, l.show > 0.5 ? 'lever-down' : 'lever-up', l.x, l.y + 4, 84, this.t)) continue;
         if (!drawKitArt(ctx, l.show > 0.5 ? 'leverOn' : 'leverOff', l.x, l.y + 4)) {
           ctx.strokeStyle = '#6b4a2b';
           ctx.lineWidth = 6;
@@ -2338,8 +2323,6 @@ export class KitPlay {
   }
 
   private drawItem(ctx: CanvasRenderingContext2D, it: ItemRun, x: number, y: number, rot: number, scale = 1) {
-    // (World 8's pebbles are its seed pods: 8-1's roost loft, batArt.ts)
-    if (this.look.world === 8 && it.variant === 'pebble' && drawSeedPod(ctx, x, y, rot, scale)) return;
     if (it.variant === 'pup') {
       drawPupStandIn(ctx, x, y, scale, it.mode === 'held');
       return;
@@ -2362,7 +2345,6 @@ export class KitPlay {
   private drawSource(ctx: CanvasRenderingContext2D, room: RoomRun, s: SourceRun) {
     // (a fresh one drops out of the canopy above onto the pile at the tree's foot: the forest painted behind is its tree)
     void room;
-    if (this.look.world === 8 && s.spec.variant === 'pebble' && drawSeedPile(ctx, s.x, s.y)) return;
     const pile = PILE_OF[s.spec.variant];
     if (s.spec.look === 'tree' && s.spec.variant === 'acorn' && kitArtReady()) {
       // World 1's painted trunk and leafy branch, its leaves over the spot a fresh acorn falls to, two acorns hanging in them
@@ -2458,12 +2440,7 @@ export class KitPlay {
     const gw = KIT.gateW + 50;
     // World 1: Matt's branch gate, drawn up out of the way as it opens; World 3: Grandma's fern stone door, rolled aside
     const lw = this.look.world;
-    // (World 7: Matt's stone door, shut and open, w7PuzzleArt.ts; World 8: the bark door of Matt's W8 sheet, in its own piece of trunk)
-    const drew = !g.spec.look && lw === 7 && drawW7Piece(ctx, g.show > 0.5 ? 'door-open' : 'door-closed', g.x, g.y + 6, gw + 30, KIT.doorH + 16)
-      ? true
-      : lw === 8 && drawW8Piece(ctx, g.show > 0.5 ? 'door-open' : 'door-closed', g.x, g.y + 4, 180)
-      ? true
-      : !g.spec.look && lw === 1
+    const drew = !g.spec.look && lw === 1
       ? g.show > 0.98 || drawKitArt(ctx, 'branchGate', g.x, g.y + 4 - g.show * (KIT.doorH + 20), { w: gw + 20, h: KIT.doorH + 14, alpha: 1 - g.show * 0.85 })
       : !g.spec.look && lw === 3
         ? drawKitArt(ctx, g.show > 0.5 ? 'fernDoorOpen' : 'fernDoorShut', g.x, g.y + 6, { w: gw + 40, h: KIT.doorH + 20 })
@@ -2630,8 +2607,6 @@ export class KitPlay {
   private drawPlank(ctx: CanvasRenderingContext2D, pl: Platform): boolean {
     const cx = pl.x + pl.width / 2;
     if (this.look.world === 4) return drawKitArt(ctx, 'ropeLift', cx, pl.y + 20, { w: pl.width + 16, h: 34 });
-    // (World 8: the leaf hammock of Matt's W8 props sheet, its sag where he stands)
-    if (this.look.world === 8 && drawW8Hammock(ctx, cx, pl.y + 14, pl.width + 70)) return true;
     return drawKitArt(ctx, 'liftPlank', cx, pl.y + 16, { w: pl.width + 12, h: 30 });
   }
 

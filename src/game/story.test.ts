@@ -54,8 +54,8 @@ test('the story is long: hundreds of pictures, ten worlds, a halfway scene in ev
     assert.ok(BOSS_STORIES[w], `world ${w} has a guardian`);
     // (the intro replays on every attempt, so it stays short: five lines, six where Dot gets a word in, and the General's nine, the one
     // argument of the game, 2026-10-29 story report)
-    // (and none for the seventh: his level opens on him, level710.test.ts; the lead, 12-24)
-    assert.ok(w === 7 ? BOSS_STORIES[w].intro.length === 0 : BOSS_STORIES[w].intro.length >= 3 && BOSS_STORIES[w].intro.length <= (w === 10 ? 9 : w === 4 ? 6 : 5), `world ${w}: a guardian speaks before the fight`);
+    // (and none for the seventh: his level opens on him, level710.test.ts; the lead, 12-24. Nor for the ninth: his opens on "There is nobody here.", level910.test.ts; ENG-W5F)
+    assert.ok(w === 7 || w === 9 ? BOSS_STORIES[w].intro.length === 0 : BOSS_STORIES[w].intro.length >= 3 && BOSS_STORIES[w].intro.length <= (w === 10 ? 9 : w === 4 ? 6 : 5), `world ${w}: a guardian speaks before the fight`);
     assert.ok(BOSS_STORIES[w].defeat.length >= 2 && BOSS_STORIES[w].defeat.length <= (w === 7 ? 8 : 7), `world ${w}: and after it`);
   }
 });
@@ -257,7 +257,7 @@ test('boss lines are short enough to read, and Pokey never speaks for a guardian
   for (let w = 1; w <= 10; w++) {
     for (const kind of ['intro', 'defeat'] as const) {
       const lines = BOSS_STORIES[w][kind];
-      if (w === 7 && kind === 'intro') { assert.equal(lines.length, 0, 'the Golem says nothing before his itch is gone'); continue; }
+      if ((w === 7 || w === 9) && kind === 'intro') { assert.equal(lines.length, 0, 'the Golem says nothing before his itch is gone, the Drake nothing before his own wall'); continue; }
       assert.ok(lines.some((l) => l.speaker !== 'Pokey' && l.speaker !== 'Dot'), `world ${w} ${kind}: the guardian speaks`);
       for (const l of lines) assert.ok(l.text.length <= 300, `world ${w} ${kind}: "${l.text.slice(0, 30)}" is too long`);
     }

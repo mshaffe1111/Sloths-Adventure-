@@ -44,7 +44,10 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
 };
 
 /** a toy's own sky, in no level's list: his climb paints the picture, on the sunrise that lies under its ink (ENG-W6STROKE); and World 7's levels while they are played by their toys' numbers; and 8-6's own night over the sea, till the level has its number (ENG-SWIM) */
-const TOY_SKY: Record<number, Record<number, string>> = { 6: { 83: 'w6gold' }, 7: { 51: 'w7dawn', 52: 'w7court', 53: 'w7long', 54: 'w7rain', 55: 'w7noon', 56: 'w7dust', 57: 'w7dusk', 59: 'w7blue' }, 8: { 86: 'w8stars', 54: 'w8deep', 93: 'w8gray', 94: 'w8gray', 95: 'w8gray', 97: 'w8gray', 98: 'w8gray' /* (8-9's gray hour, ENG-W6BASKET, tools/art/w8/grayhour.py) */, 82: 'w8sunset' /* (8-1's toy, ENG-W5T) */, 64: 'w8glide', 70: 'w8night' }, 9: { 86: 'w9field' /* (9-6 in its paint: ART-W6) */, 87: 'w9hoard' /* (9-9 in its paint: ART-W6) */, 82: 'w9dusk' /* (9-7 in its paint: ART-W6) */, 97: 'w9crust', 57: 'w9crust' /* (9-5, ENG-W5H) */, 52: 'w9noon' /* (9-2 in its paint: ART-W6) */, 55: 'w9night', 58: 'w9leaf' /* (9-3 in its paint: ART-W6) */, 92: 'w9rose' } };
+const TOY_SKY: Record<number, Record<number, string>> = { 6: { 83: 'w6gold' }, 7: { 49: 'w7dusk' /* (S-1's room, W8-PITCH-2) */, 51: 'w7dawn', 52: 'w7court', 53: 'w7long', 54: 'w7rain', 55: 'w7noon', 56: 'w7dust', 57: 'w7dusk', 59: 'w7blue' }, 8: { 86: 'w8stars', 54: 'w8deep', 93: 'w8gray', 94: 'w8gray', 95: 'w8gray', 97: 'w8gray', 98: 'w8gray' /* (8-9's gray hour, ENG-W6BASKET, tools/art/w8/grayhour.py) */, 82: 'w8sunset' /* (8-1's toy, ENG-W5T) */, 64: 'w8glide', 70: 'w8night' }, 9: { 86: 'w9field' /* (9-6 in its paint: ART-W6) */, 87: 'w9hoard' /* (9-9 in its paint: ART-W6) */, 82: 'w9dusk' /* (9-7 in its paint: ART-W6) */, 97: 'w9crust', 57: 'w9crust' /* (9-5, ENG-W5H) */, 52: 'w9noon' /* (9-2 in its paint: ART-W6) */, 55: 'w9night', 58: 'w9leaf' /* (9-3 in its paint: ART-W6) */, 92: 'w9rose' } };
+
+/** the secret stages' own sky, outside the ten worlds: Thornbark's Hollow lies behind 7-7, in its evening */
+const SECRET_SKY: Readonly<Record<string, string>> = { 'S-1': 'w7dusk' };
 
 /** every far-only strip set (it has a far strip of its own, and borrows its world's middle and near strips) */
 export const FAR_ONLY: readonly string[] = [...new Set(Object.values(FAR_BY_STAGE).flatMap((m) => Object.values(m)))];
@@ -56,6 +59,7 @@ export const BARE_SKY: ReadonlySet<string> = new Set(['w9crust']);
 export function stageBackdropStem(stageId: string): string | null {
   const w5 = w5BackdropStem(stageId);
   if (w5) return w5;
+  if (SECRET_SKY[stageId]) return SECRET_SKY[stageId];
   const m = /^(\d+)-(\d+)$/.exec(stageId);
   if (!m) return null;
   return FAR_BY_STAGE[Number(m[1])]?.[Number(m[2])] ?? TOY_SKY[Number(m[1])]?.[Number(m[2])] ?? null;

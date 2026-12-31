@@ -1,8 +1,9 @@
 import type { PlayerState } from './types.ts';
 import { stopLoad } from './atlasLoader.ts';
-import { drawPaintedCardBoss, drawPaintedBossFrame } from './bossArt.ts';
+import { drawPaintedCardBoss, drawPaintedBossFrame, NOT_DIZZY } from './bossArt.ts';
 import { drawGolemEyes } from './golemSmall.ts';
 import { drawMonarchEyes } from './monarchSmall.ts';
+import { drawCatEyes } from './catSmall.ts';
 import { POKEY, drawPokeyFace, VISEMES, warmStoryHero } from './heroStory.ts';
 import { cameraAt, drawFx, flashAt, poseAt, shakeAt } from './storyShots.ts';
 import { devScale, renderScenery, renderOverlay, withBakeScale } from './scenery.ts';
@@ -11,8 +12,8 @@ import { drawHeroSloth, drawGirlfriendDaisy } from './vectorArt.ts';
 import { MEECA, warmStoryMeeca } from './jennifurSprite.ts';
 import { releaseHd } from './storyHd.ts';
 import { actorDx, footing, followScroll, GROUNDED, groundOf, shadowFor, showActor, type StoryCharacter } from './storyActors.ts';
-import { thornbarkSprite } from './thornbarkSprite.ts';
-import { drawMilo } from './miloVariants.ts';
+import { boundThornbark } from './thornbarkArt.ts';
+import { comesIn, freedThornbark } from './thornbarkSprite.ts';
 import type { StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
 import { drawGiant, giantK } from './storyGiant.ts';
 import { drawStatue, statueK } from './storyStatue.ts';
@@ -32,9 +33,9 @@ import { photoUrl } from './photos.ts';
 import { PHOTO, photoFit, photoInk } from './photoFit.ts';
 import { plateImage, preloadPlates, releasePlates } from './plates.ts';
 import { drawLivePlate, preloadLivePlates, releaseLivePlates } from './livePlates.ts';
-import { CEL_HD, CEL_K, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
+import { CEL_HD, CEL_K, CEL_SITS, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
 import { clearOfBox } from './storyFrame.ts';
-import { floorOf, PLATE_BASE, planPicture, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
+import { floorOf, PLATE_BASE, planPicture, plateBare, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
 import { GROUND_LINE, groundImage } from './storyGround.ts';
 import { isPlate, PLATES } from './plateData.ts';
 import { FONT_READ } from './fonts.ts';
@@ -44,20 +45,6 @@ export const SCENE_W = 960;
 export const SCENE_H = 540;
 /** a plate's scene part (its bottom) as a share of its width: the old 1024 x 572 plates */
 export { PLATE_BASE };
-
-
-function makePlayer(pose: SceneActor['pose'], facing: 1 | -1): PlayerState {
-  return {
-    x: 0, y: 0, vx: 0, vy: 0, width: 44, height: 48, facing, grounded: true, climbing: false,
-    ducking: pose === 'duck', punching: pose === 'punch', punchTimer: pose === 'punch' ? 0.1 : 0,
-    punchType: 'normal', kicking: false, kickTimer: 0, attackType: pose === 'punch' ? 'punch' : 'none',
-    jumpsLeft: 2, isDoubleJumping: false, somersaultAngle: 0, megaCharge: 0, hp: 5, maxHp: 5,
-    fruitsCollected: 0, relicsFound: 0, crittersRescued: 0, enemiesDefeated: 0, invincibleTimer: 0,
-    walkCycle: 0, squashX: 1, squashY: 1, targetScaleX: 1, targetScaleY: 1,
-  };
-}
-
-
 
 let silCanvas: HTMLCanvasElement | null = null;
 /** Draw something as a flat dark silhouette (works regardless of nested ctx.filter calls). */
@@ -414,7 +401,7 @@ function drawFigures(ctx: CanvasRenderingContext2D, scene: StoryScene, draw: (c:
   const cv = ctx.canvas as HTMLCanvasElement;
   const fig = (figCanvas = layer(figCanvas, cv.width, cv.height));
   const rim = (rimCanvas = layer(rimCanvas, cv.width, cv.height));
-  const L = LIGHT[scene.mood] ?? LIGHT.day;
+  const L = LIGHT[scene.clear ? 'day' : scene.mood] ?? LIGHT.day;
   shadowRgb = L.shade;
   const g = fig?.getContext('2d');
   const r = rim?.getContext('2d');
@@ -707,8 +694,14 @@ function drawPlate(ctx: CanvasRenderingContext2D, key: string, w: number, h: num
   const oy = -ext * s;
   plateMap = { ox, iw, bh: bh * s };
   ctx.drawImage(im, ox, oy, iw, im.naturalHeight * s);
-  // the parts of the painting that move (livePlates.ts, test): fire, fireflies, rain, mist (painted over the scene part)
-  drawLivePlate(ctx, key, ox, 0, (s * im.naturalWidth) / 1024, t);
+  // (a tall sharp phone, 412 by 915 or 430 by 932, sees 15 to 45 px further up than the painting goes, and a dark band stood there: the painting's top part is
+  //  drawn once more, taller by just that much. Nothing is in it twice, as it was mirrored: a second tower, a tuft over the tree; and whoever moves or
+  //  stands in it is further down. The camera and the faces stay where they are; ART-W6 12-31)
+  const bare = plateBare(ctx, oy, top);
+  const part = Math.min(4 * bare, -0.9 * oy), bend = bare > 0 ? { at: oy + part, k: (part + bare + 1) / part } : undefined;
+  if (bend) ctx.drawImage(im, 0, 0, im.naturalWidth, part / s, ox, oy - bare - 1, iw, part * bend.k);
+  // the parts of the painting that move (livePlates.ts, test): fire, fireflies, rain, mist, the clouds of a storm (painted over it, and taller where it is)
+  drawLivePlate(ctx, key, ox, 0, (s * im.naturalWidth) / 1024, t, bend);
 }
 
 /** the look of a memory: colour drained and warmed, the edges melting into old paper, a faint projector flicker */
@@ -930,7 +923,9 @@ function drawCelActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h
   // (the frame's own size, in px of the old sheets: the page holds it CEL_HD times bigger, grown by m)
   const ow = (c.w - 2 * c.m) / CEL_HD;
   const oh = (c.h - 2 * c.m) / CEL_HD;
-  if (c.c !== 'raw' && !bust) drawContactShadow(ctx, x, groundY, ow * k * 0.6, oh * k, Math.max(0, groundY - feetY));
+  const sits = CEL_SITS[pose.frame];
+  if (sits) drawContactShadow(ctx, x + (sits.x - 0.5) * ow * k * (c.f !== 0 && c.f !== face ? -1 : 1), groundY - sits.up * oh * k, ow * k * sits.w, oh * k, Math.max(0, groundY - feetY));
+  else if (c.c !== 'raw' && !bust) drawContactShadow(ctx, x, groundY, ow * k * 0.6, oh * k, Math.max(0, groundY - feetY));
   ctx.save();
   ctx.translate(x, feetY);
   ctx.rotate(pose.rot * face);
@@ -975,21 +970,17 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
       // the corrupted guardian; once freed he is the gentle Jungle Guardian again
       if (face === -1) ctx.scale(-1, 1);
       ctx.save();
-      ctx.scale(s * 0.62, s * 0.62);
-      // the painted sloth warlord: roaring while the thorns have him, resting on his club once he is free
-      const shown = thornbarkSprite.still(ctx, a.beaten ? 'rest' : a.angry ? 'roar' : 'march1');
+      // (a great old sloth: he sits, and is taller than Pokey all the same)
+      const big = 0.82; ctx.scale(s * big, s * big);
+      // (bound: the thorns speak out of him, `angry`, or he does himself; and once he is free the same, his eyes shut, a sprig on his head: the lead, 12-26 and 12-29. As he sits in his level, so nothing jumps from the scene to it)
+      const k = comesIn(!!a.beaten, performance.now()); if (k > 0) { ctx.globalAlpha *= k; if (a.beaten) freedThornbark(ctx); else boundThornbark(ctx, !!a.angry); }
       ctx.restore();
-      if (!shown) {
-        ctx.scale(s * 1.3, s * 1.3);
-        const p = makePlayer(a.angry ? 'punch' : 'idle', 1);
-        drawMilo(ctx, a.beaten ? 5 : 7, p, t);
-      }
       break;
     }
     case 'boss': {
       ctx.scale(s * 0.62, s * 0.62);
       if (face === -1) ctx.scale(-1, 1);
-      if (a.beaten && a.world !== 10) {
+      if (a.beaten && !NOT_DIZZY.has(a.world ?? 1)) {
         ctx.rotate(-0.1);
         ctx.globalAlpha = 0.92;
       }
@@ -1014,6 +1005,8 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
         }, a.world === 7 ? 0.76 : undefined);
         // (the Golem's eyes are open in the dark: a sitting stone's shadow alone is a heap of rock)
         if (a.world === 7) { ctx.save(); ctx.translate(0, 24); ctx.scale(1.3, 1.3); drawGolemEyes(ctx); ctx.restore(); }
+        // (two eyes far back in the dark, and they do not blink: World 3's arrival says so)
+        if (a.world === 3) { ctx.save(); ctx.translate(0, 24); ctx.scale(1.3, 1.3); drawCatEyes(ctx); ctx.restore(); }
         // (and the Monarch is a shadow with golden eyes till he has met her: 8-10)
         if (a.world === 8) { ctx.save(); ctx.translate(0, 24); ctx.scale(1.3, 1.3); drawMonarchEyes(ctx); ctx.restore(); }
       } else {
@@ -1021,9 +1014,9 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
         paintedCard(ctx);
         ctx.restore();
       }
-      if (a.beaten && a.world !== 10) {
+      if (a.beaten && !NOT_DIZZY.has(a.world ?? 1)) {
         ctx.globalAlpha = 1;
-        // two dizzy sparkles over the beaten guardian (not over the General: his fall in the courtyard is no joke): drawn four-point stars, gold with a darker rim
+        // two dizzy sparkles over the beaten guardian (not over the General: his fall in the courtyard is no joke; nor over who was never beaten): drawn four-point stars, gold with a darker rim
         for (const [sx, sy, sr] of [[-10, -105 + Math.sin(t * 3) * 3, 11], [24, -92 + Math.cos(t * 3) * 3, 9]] as const) {
           ctx.beginPath();
           for (let k = 0; k < 8; k++) {
@@ -1438,7 +1431,7 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   ctx.save();
   ctx.translate(0, -top);
   drawParticles(ctx, scene.particles, w, vh, t);
-  drawMood(ctx, scene.mood, w, vh, t, (!!scene.plate && isPlate(scene.plate) && scene.mood === 'storm') || (!scene.plate && scene.mood === 'night' && vh > w * 1.3), lift * vh + 4);
+  if (!scene.clear) drawMood(ctx, scene.mood, w, vh, t, (!!scene.plate && isPlate(scene.plate) && scene.mood === 'storm') || (!scene.plate && scene.mood === 'night' && vh > w * 1.3), lift * vh + 4);
   if (!plated) withBakeScale(STORY_BAKE, () => renderOverlay(ctx, scene.world, camX, w, vh * (1 + lift) + 4, t, true, true, true, false));
   ctx.restore();
   ctx.restore();
@@ -1447,7 +1440,7 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
   if (scene.memory) drawMemoryWash(ctx, w, vh, t);
   if (scene.photo) drawPhotoCard(ctx, scene.photo, w, vh, t, plan.o.free?.bottom);
   if (scene.card) drawEndCard(ctx, scene.card, w, vh, feetMax, t);
-  paintFinish(ctx, w, vh, scene.mood);
+  paintFinish(ctx, w, vh, scene.clear ? 'day' : scene.mood);
   // cinematic vignette (baked once per size: PERFORMANCE-RULES §2.3)
   const vgn = vignetteFor(w, vh);
   if (vgn) ctx.drawImage(vgn, 0, 0, w, vh);

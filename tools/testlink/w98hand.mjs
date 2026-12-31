@@ -105,7 +105,7 @@ export function hand98(e, route, who, seed) {
       // (he stops under it first)
       if (!high && Math.abs(e.player.vx) > 25) return out;
       if (!high) { high = 1; out.press = out.jump = true; return out; }
-      if (high === 1) { if (now.g && ++high1 > 6) { high = high1 = 0; } else if (!now.g && now.vy > -220) { high = 2; if (w.high !== 'low') out.press = out.jump = true; } else out.jump = true; return out; }
+      if (high === 1) { if (now.g && ++high1 > 6 + Math.ceil(slow * 30)) { high = high1 = 0; } else if (!now.g && now.vy > -220) { high = 2; if (w.high !== 'low') out.press = out.jump = true; } else out.jump = true; return out; }
       if (now.vy < 0) { out.jump = true; return out; }
       if (now.g) { high = high1 = 0; n++; return at.pad(); }
       return out;
@@ -113,7 +113,7 @@ export function hand98(e, route, who, seed) {
     if (w.leap && (high || (Math.abs(now.y - w.y) < 6 && now.g && (now.x - w.x) * w.leap >= 0))) {
       out[w.leap > 0 ? 'right' : 'left'] = true;
       if (!high) { high = 1; out.press = out.jump = true; return out; }
-      if (high === 1) { if (now.g && ++high1 > 6) { high = high1 = 0; } else if (!now.g && now.vy > -220) { high = 2; if (!w.once) out.press = out.jump = true; } else out.jump = true; return out; }
+      if (high === 1) { if (now.g && ++high1 > 6 + Math.ceil(slow * 30)) { high = high1 = 0; } else if (!now.g && now.vy > -220) { high = 2; if (!w.once) out.press = out.jump = true; } else out.jump = true; return out; }
       if (now.vy < 0) { out.jump = true; return out; }
       if (now.g) { high = high1 = 0; n++; return at.pad(); }
       return out;

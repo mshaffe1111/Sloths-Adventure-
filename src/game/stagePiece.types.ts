@@ -163,7 +163,7 @@ export interface PieceHost {
    *  ink picture under 1 (strokeArt.ts inkOf makes one from its paint). Unset, or always 1: a stage in colour */
   colourAt?(x: number, y: number): number;
   /** this line now, by a speaker who stands in the stage (speaker.ts): the level's own words for what has just happened (ENG-W6BASKET). Unset: no guide */
-  says?(text: string, who: import('./speaker.ts').SayWho): void;
+  says?(text: string, who: import('./speaker.ts').SayWho, /** (W8-PITCH-2) it is help for who gets nowhere: each asking is seen, never dropped as said before (GuideLine.failed) */ help?: true, /** (ENG-W5F) still waiting its turn after so long (ms) it is old news, and never said. Unset: a laid line's own time */ waitMs?: number): void;
   /** he has just done what a laid line teaches (Say.does): it goes if it is up, and is never said if it was still to come (ENG-W6BASKET). Unset: no guide */
   did?(what: NonNullable<import('./protoStage.ts').StageHint['does']>): void;
   /** the puzzle kit's glowing things this step (puzzlePlay.ts lights(): a bead set down, landed or flying, a lit cradle; a carried bead
@@ -221,6 +221,8 @@ export interface PieceHost {
   readonly flick?: -1 | 0 | 1;
   /** a pull or a flick straight down */
   readonly pull?: boolean;
+  /** (ENG-W89) this step a finger has tugged down, a stroke of its own (inputEngine.ts TUG; never a steering thumb that slides), or down is held (StagePiece.wantsTugs) */
+  readonly tug?: boolean;
   /** [ENG-W5F] s since a flick of his last made a jump, on the ground or in the air (pieces/secondFlick.ts) */
   readonly flicked?: number;
   /** (ENG-W5E) what his thumbs say while a piece holds him (StagePiece.holdsHim), read before they are taken from him; null: none does */
@@ -274,6 +276,8 @@ export interface FocusBox {
   foot?: number;
   /** (frame, with a foot) upright the view stands still on the box while he moves up and down in it (a hall whose floors ride); 'both': sideways too */
   still?: true | 'both';
+  /** (DIRECT-64, 2-10) with still 'both': not even a flight higher than a jump moves it (engine.ts `lift`); he has only to be whole in it. Unset: as ever */
+  holds?: true;
   /** (ENG-W6BASKET) `frame` only: the view may open this wide for it (times the usual), where the plain cap (bossCamera.ts GIANT_FRAME.max) would cut off the place he has to reach */
   wide?: number;
   /** (ENG-W5H) `frame` only: the view may move IN this far for it (times the usual, under 1): a small place where he would be tiny sideways */
@@ -282,6 +286,9 @@ export interface FocusBox {
   far?: true;
   /** (ENG-W5H) `frame` only: the box keeps this far under the screen's top (css px), where the usual band (cameraFollow.ts HUD_BAND) is the corners' and it stands in the middle; his head keeps under it as under the usual one */
   band?: number;
+  /** (ENG-W6HERD) `frame` only, SIDEWAYS: not only wider but nearer, too: the nearest view that holds this box, Pokey 60 px or taller on the glass, and no nearer than the paint is sharp (bossCamera.ts NEAR). `wide` says
+   *  nothing then. On an 844 x 390 phone it holds a box up to about 1020 by 265 (nearHolds). Upright as ever */
+  near?: true;
   /** (ENG-W6HERD) `frame` only: how fast the view opens and closes for it (1/s; unset: bossCamera.ts GIANT_FRAME's) */
   rate?: number;
   /** (ENG-STEPFOOT) `frame` only: the view may go this far up or down in one frame for it (px; unset: engine.ts CAM_RISE_STEP), where he himself goes up far faster than a jump */
@@ -305,11 +312,14 @@ export interface PieceHurt {
   safe?: (x: number, feet: number) => boolean;
   /** the hurt HOLDS him where he stands: a straight jolt up, no knock to the side (a snap stone's bite, 2-5.md: "it still holds him and
    *  hurts"; the side knock threw him off an 80 px stone into the river, a heart and a life for one bite) */
-  hold?: boolean;
+  hold?: boolean | /** (ENG-W89) nothing struck him, it only costs: he runs and jumps on as he was */ 'stands';
 }
 
 /** `need` in each of `rounds`; he is in `round` (0 first) and has `read` of its; so many more would be his this very moment: `glows` */
-export interface PageCount { rounds: number; round: number; need: number; read: number; glows: number }
+export interface PageCount { rounds: number; round: number; need: number; read: number; glows: number; /** (ENG-W6HERD) plain round windows, no page in them (guardian.ts) */ plain?: true; /** (plain) so many in each round, where they are not alike */ needs?: readonly number[] }
+
+/** THE CARD AS A GUARDIAN IS DONE WITH (GuardCard.tsx; DIRECT-64): the joke, big, and his or her name under it; `head`: where the head is, which it keeps clear of (px of the world; to the engine's callback, css px) */
+export interface PieceCard { big: string; small: string; head: { x0: number; x1: number; y0: number } | null }
 
 /** one piece running on this stage */
 export interface StagePiece {
@@ -404,6 +414,8 @@ export interface StagePiece {
   words?(): string | null;
   /** small windows at the top, one for each thing he is read or given over the level's rounds (PageWindows.tsx; 8-10's nine pages), or null. Asked every step (DIRECT-62) */
   windows?(): PageCount | null;
+  /** the card over the last picture (PieceCard), or null. Asked every step (DIRECT-64) */
+  endCard?(): PieceCard | null;
   /** nobody says a word now: every card goes, up or waiting (GuideView.hushAll; ENG-SWIM: 8-6, in the air) */
   hushes?(): boolean;
   soundsLike?(): { tune: number; air?: 'wind_only' };
@@ -421,6 +433,10 @@ export interface StagePiece {
   guideWants?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** the boxes (world px) of whom he must SEE now, wherever they are: the goal's sign, where it hangs over one, goes all but away till it is past (hud/seeThrough.ts; the hearts, the lives and the Menu stay). ENG-W6LIGHTS */
   mustSee?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
+  /** (ENG-W6BASKET) where Dot hovers while her card is up (world px); undefined: beside him, as everywhere */
+  guideStand?(): { x: number; y: number } | undefined;
+  /** (ENG-W6BASKET) whose face, and whose open words, Dot herself keeps off (world px boxes; GuideView.faces) */
+  guideFaces?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** the boxes (world px) of what this piece has LIVE now that may cost him, and its warning (GuideView.dangers): no card is put on one, and one that comes
    *  under a card moves it (rings on the water and what comes up in them, pieces/ringsPiece.ts, ENG-W6A) */
   /**
@@ -483,6 +499,8 @@ export interface StagePiece {
   places?(host: PieceHost): boolean;
   /** it wants his flicks as the fingers make them (PieceHost.flick), whichever thumb it is */
   readonly wantsFlicks?: boolean;
+  /** it has a use for a tug down (PieceHost.tug) */
+  readonly wantsTugs?: boolean;
   /** [ENG-W6LIGHTS] it is ROCK to him from below and from the side: asked each step once he has moved and before the floors are read (where a run's rock holds him too, mossBody.ts), it puts him
    *  out of itself: his x, y, vx, vy (pieces/ceilingPiece.ts) */
   rock?(host: PieceHost): void;
@@ -502,6 +520,11 @@ export interface StagePiece {
   drawHero?(ctx: CanvasRenderingContext2D, host: PieceHost): boolean;
   /** his tap is this piece's, not a punch (8-9: his voice): called once for each, when it is sure that the finger did not go on to be a flick; no arm goes up and he runs on. Every other blow is no blow either */
   takesTap?(want: 'punch' | 'kick' | 'mega'): void;
+  /** (DIRECT-64) the country goes by while he is carried and the view stands: so far till now (px); every layer of the painted backdrop drifts by its own share of it. Unset: 0 (guardian.ts GuardianCast.drifts) */
+  drifts?(): number;
+  /** the same tap, the moment the finger comes down (S-1: a bite must be quick): `takesTap` still follows, or, if the finger went on to be a flick, `tapUndone`: then it never was */
+  tapBegins?(want: 'punch' | 'kick' | 'mega'): void;
+  tapUndone?(): void;
   /** he is held where he is this step: no thumb of his moves him (the engine takes what is held for the frame, and gives it back) */
   holdsHim?(): boolean;
   /** while this piece places him (`places`) he still takes what he comes by: his own flight, in play, and no played ending (8-3, ENG-W5E). Unset: he takes nothing while he is placed */

@@ -5,7 +5,7 @@ import {
   type EvalContext, type LevelRecord, type StageStats,
 } from './badges.ts';
 import { parseBadgeStore } from './badgeStore.ts';
-import { ROAD_IDS, ROAD_STAGES } from './journalMet.ts';
+import { cardMet, ROAD_IDS, ROAD_STAGES } from './journalMet.ts';
 import { FINDS } from './finds.ts';
 import { generateAllLevels, WORLDS_DATA } from './worldsData.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
@@ -179,14 +179,14 @@ test('Ghost Walk: ten clears without a hit, over any number of stages', () => {
   assert.ok(has({ store: s, ...base }, 'ghost_walk'));
 });
 
-test('naturalist needs every creature in the journal: the 10 predators and everybody met on the road (12-30: the hand-made worlds are in it)', () => {
+test('naturalist needs every creature in the journal: the 9 predators there are and everybody met on the road (12-30: the hand-made worlds are in it; 12-31: no spider any more)', () => {
   const nat = BADGE_BY_ID.naturalist, all = JOURNAL_CARDS.length;
-  assert.equal(all, 51);
+  assert.equal(all, 50);
   assert.equal(nat.desc, `Meet all ${all} creatures in the journal`);
-  const predators = ['snake', 'tayra', 'ocelot', 'jaguar', 'boa', 'eagle', 'spider', 'caiman', 'turtle', 'harpy'];
+  const predators = ['snake', 'tayra', 'ocelot', 'jaguar', 'boa', 'eagle', 'caiman', 'turtle', 'harpy'];
   let s = recordStage(emptyStore(), stage({ seen: predators }));
-  assert.ok(!has({ store: s, ...base }, 'naturalist'), 'the ten predators alone are not enough');
-  assert.deepEqual(nat.progress!({ store: s, ...base }), { have: 10, need: all });
+  assert.ok(!has({ store: s, ...base }, 'naturalist'), 'the nine predators alone are not enough');
+  assert.deepEqual(nat.progress!({ store: s, ...base }), { have: 9, need: all });
   // the road cards are stage actors: a won stage that holds them puts them in the store (one stage at a time; the stages by what holds them, never by id)
   const last = ROAD_STAGES.pell[0], road = [...new Set(ROAD_IDS.flatMap((id) => [...ROAD_STAGES[id]]))].filter((id) => id !== last);
   for (const id of road) s = recordStage(s, stage({ id }));
@@ -223,6 +223,12 @@ test("a save from before the eaglets' card retired still loads, and the journal'
   assert.ok(has({ store: parseBadgeStore(raw(['eaglet'], { naturalist: 1 })), ...base }, 'naturalist'));
 });
 
+// (the Jumping Spider came only in 5-10's old fight, and that fight went: the lead, 12-31, "a medal nobody can earn may not ship")
+test('the spider nobody can meet any more: the medal does not ask for it, who has met one keeps the card, and it stands in for no other', () => {
+  const nat = BADGE_BY_ID.naturalist, n = JOURNAL_CARDS.length; assert.ok(!JOURNAL_CARDS.includes('spider')); assert.match(nat.desc, new RegExp(`all ${n} creatures`));
+  const raw = (seen: string[]) => parseBadgeStore(JSON.stringify({ v: 1, earned: {}, kills: {}, seen, counters: {}, quiet: [] })), old = raw([...JOURNAL_CARDS.slice(1), 'spider']);
+  assert.ok(cardMet('spider', old.seen, [])); assert.ok(!cardMet('spider', [], [])); assert.deepEqual(nat.progress!({ store: old, ...base }), { have: n - 1, need: n }); assert.ok(!has({ store: old, ...base }, 'naturalist')); assert.ok(has({ store: raw([...JOURNAL_CARDS]), ...base }, 'naturalist'), 'without ever meeting a spider');
+});
 test('a perfect save earns every record-based medal; world medals follow their world', () => {
   const all = levels(() => 3);
   const got = evaluate({ store: emptyStore(), levels: all, gateFound: true, thornHeart: true, finds: allFinds });

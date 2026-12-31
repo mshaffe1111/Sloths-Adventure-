@@ -13,6 +13,11 @@ import { loadFlour } from '../game/storyFlour.ts';
 import { warmTen } from '../game/storyTen.ts';
 import { loadThreads } from '../game/storyThreads.ts';
 import { loadGolemSmall } from '../game/golemSmall.ts';
+import { warmThornbark } from '../game/thornbarkSprite.ts';
+import { loadQueenSmall } from '../game/queenSmall.ts';
+import { loadEagleSmall } from '../game/whosHigherSmall.ts';
+import { loadCatSmall } from '../game/catSmall.ts';
+import { loadDrakeSmall } from '../game/drakeSmall.ts'; // (ENG-W5F)
 import { drawStoryScene, preloadSceneCards, preloadScenePhotos, preloadScenePlates, releaseStoryArt, SCENE_H, warmStoryCast } from '../game/storyArt.ts';
 import { sound } from '../game/audio.ts';
 import { buzz } from '../game/haptics.ts';
@@ -69,7 +74,8 @@ function lyrics(text: string): React.ReactNode {
 /** "WORLD 3 · MOSSY GROTTO" -> the small line and the big line of the title card */
 function splitChapter(chapter: string): { kicker: string; title: string } {
   const i = chapter.indexOf(' · ');
-  if (i > 0) return { kicker: chapter.slice(0, i), title: chapter.slice(i + 3) };
+  // (whoever waits at a world's end is its guardian; only the General is a boss: the lead, 12-30. The chapter's own word stays, the music goes by it: audio/scenes.ts)
+  if (i > 0) { const kicker = chapter.slice(0, i), title = chapter.slice(i + 3); return { kicker: kicker === 'BOSS' && title !== 'GENERAL IRON-CLAW' ? 'GUARDIAN' : kicker, title }; }
   return { kicker: 'CHAPTER', title: chapter };
 }
 /** the letters of a title's longest word: it sets how big the title may be, for a word is never broken ("The Photograph" was cut at both edges on a 390 px screen; READ-1, 12-23) */
@@ -118,11 +124,16 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
     // (the Golem as he sits in 7-10: with his level gone, a scene watched again from the satchel has to ask for him)
     if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'giant'))) warmGiant();
     if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'statue'))) warmStatue();
+    warmThornbark(ahead);
     if (panels.some((p) => p.scene.actors.some((a) => a.floury))) loadFlour();
     warmSmall(new Set(panels.flatMap((p) => p.scene.actors.flatMap((a) => a.small ?? []))));
     if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'ten'))) warmTen();
     if (panels.some((p) => p.scene.world === 3 && !withWorldPlate(p.scene, side).plate)) loadThreads();
     if (ahead.some((p) => p.scene.lineup || p.scene.actors.some((a) => a.kind === 'boss' && a.world === 7))) loadGolemSmall();
+    if (ahead.some((p) => p.scene.lineup || p.scene.actors.some((a) => a.kind === 'boss' && a.world === 5))) loadQueenSmall();
+    if (ahead.some((p) => p.scene.lineup || p.scene.actors.some((a) => a.kind === 'boss' && a.world === 4))) loadEagleSmall();
+    if (ahead.some((p) => p.scene.lineup || p.scene.actors.some((a) => a.kind === 'boss' && a.world === 3))) loadCatSmall();
+    if (ahead.some((p) => p.scene.lineup || p.scene.actors.some((a) => a.kind === 'boss' && a.world === 9))) { loadDrakeSmall(); if (ahead.some((p) => p.scene.actors.some((a) => a.kind === 'boss' && a.world === 9 && a.beaten))) loadDrakeSmall('cup'); }
   }, [panels, idx]);
   // the cast's paintings load as the story opens, and a closed story lets its pictures go
   useEffect(() => {
@@ -501,7 +512,7 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
 
       {/* (above the world's title card, which used to dim Skip into the dark: UI-12) */}
       <div className="sp-top absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-2">
-        <span className={`ui-chip transition-opacity duration-300 ${cardUp ? 'opacity-0' : 'opacity-100'}`}>{panel.chapter}</span>
+        <span className={`ui-chip transition-opacity duration-300 ${cardUp ? 'opacity-0' : 'opacity-100'}`}>{card.kicker === 'GUARDIAN' ? `GUARDIAN · ${card.title}` : panel.chapter}</span>
         <button type="button" onClick={onFinish} className="ui-chip ui-chip-btn sp-skip">
           {skipLabel} <TextGlyph name="arrow" size={13} />
         </button>
