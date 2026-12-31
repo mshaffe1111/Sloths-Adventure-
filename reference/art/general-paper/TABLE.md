@@ -3,7 +3,7 @@ Looked at: all 1,126 pictures the game's code names, by machine (near white, no 
 
 | Picture | Read by the game | What it has | What I do |
 |---|---|---|---|
-| **enemies/ironclaw-atlas.webp** (the General: 40 poses, his map medal too) | yes: the only sheet 10-10 reads | PAPER in every pose: claws, forearm, legs, feet, shoulder, cape holes, in the club's swing, in both auras | cleaned: 37,376 px of paper, its soft edge parted |
+| **enemies/ironclaw-atlas.webp** (the General: 37 poses, his map medal too) | yes: the only sheet 10-10 reads | PAPER in every pose: claws, forearm, legs, feet, shoulder, cape holes, in the club's swing, in both auras | cleaned: 37,376 px of paper, its soft edge parted |
 | enemies/eagle-anim.webp, enemies/harpy-atlas.webp (small eagles, World 10 too) | yes | paper between the legs in some poses; and the white of the head is eaten through: the sky shows in it (a hole, another fault) | paper: clean. Holes: a second commit, if the paint is still there |
 | enemies/jaguar-anim.webp, jaguar-atlas.webp (World 10 too) | yes | crumbs of paper under the tail and between the legs | clean |
 | w6to10/creatures/lavalizard-anim.webp | yes | white between the spikes of its back | clean |
