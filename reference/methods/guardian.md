@@ -64,7 +64,8 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 
 **No first lesson speaks in a guardian's room** (lay.ts `lessonsWait`, by itself for every beat with a guardian): "Flick up to hop" cut off Dot's first line on a phone that had never had it. Read your lines on a fresh save.
 
-- **Does he DO it with his body?** A tap a piece takes ends his blow at once, so Pokey stands there with both arms hanging while the thing flies off by itself (3-10 threw the light out of his nose for a week, and nobody named it). Look at the ten steps after the tap, enlarged. 3-10 lends him his own painted reach for a quarter of a second (`lightCatArt.ts` REACH, `reaches`; heroSprite.ts setJarHero): copy it. (ENG-W6HERD, 12-30)
+- **Does he DO it with his body?** A tap a piece takes ends his blow at once, so Pokey stands there with both arms hanging while the thing flies off by itself (3-10 threw the light out of his nose from its first day on, and nobody named it). Look at the ten steps after the tap, enlarged. 3-10 lends him his own painted reach for a quarter of a second (`lightCatArt.ts` REACH, `reaches`; heroSprite.ts setJarHero): copy it. (ENG-W6HERD, 12-30)
+
 ## Is each of Dot's lines SEEN? (the lead, 12-30)
 A toy page shows a guardian's words by itself; the real page shows Dot's in her own card, and there a line can be said and never seen. So, in the real level:
 - Every word is a word of the row (`words`), called by name with `tell.cue(name)`. `host.says` out of a guardian's own files is wiped in the next step; a test in `guardianHooks.test.ts` is red for it.
