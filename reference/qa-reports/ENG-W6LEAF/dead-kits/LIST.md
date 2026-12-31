@@ -205,3 +205,11 @@ Only the Marsh Reaver still stands in the stories as he was painted for the old 
 **In:** `tools/perf/bossHands.ts`, hands for the bosses without the guardians' piece. 7-10 and 8-10 are on the draw check's list and green, both ways up.
 **Red, not mended, waits for the lead's word:** `shrunkOver2_5x` (limit 32 pictures a frame) in the third phase of both old fights: 10-10 with 53 upright and 38 sideways, mostly `w4Grit.ts` drawGritBit (flying grit); 6-10 with 42 and 43, mostly `lairKit.ts` stamp (glows of 8 to 14 px from a 64 px dot). Cure for each: a small copy made once. The grit serves every world.
 **Found on the way, still shipped, used by no level:** World 4's old level builder, `w4Stage49.ts` and `w4Stage43.ts` (called by `protoStage.ts`).
+
+## P. On ENG-W6MUD's 98ec656143, for the release after 0.10.32: 80742e1a83dfab45dd661d720de99658677764fa (two commits)
+1. bdc927184f: section O (ed48101f73) in one commit.
+2. 80742e1a83dfab45dd661d720de99658677764fa: **the flying grit** (`w4Grit.ts`) from small copies made once a colour. 10-10's worst frame in phase three: 53 pictures too big upright and 38 sideways, now 9 and 9; he passes and is on the draw check's list. Compared, the same burst at the same moment of the page's clock, both ways up (`grit/gritgame.mjs`): 10-10 at most 26 of 255 off, 3-1 at most 39 on 3 px over 16, 4-1 upright 27; 4-1 sideways shows a palm in another sway and stones as good as the same. `w4GritSmall.test.ts` holds the sizes.
+CHECKED there: 1,253 tests, all 103 levels the same, tsc, chunk, art, known, generality, file list, draw check 4-1, 7-10, 10-10 both ways up.
+
+## Q. Next, when ENG-W6MUD's tree is frozen (the lead, 12-31, 12:56 PM: "B, yes, as its own hash, NOT in the release that is being joined now")
+The old builders of Worlds 1 to 4 out of the game and into one file for tests and tools: `protoStage.ts` buildPlan and buildKapok (no level goes through them: all 103, both settings, three layouts), `w4Stage43.ts`, `w4Stage49.ts`, `w4Normal.ts`, `w3Sections.ts`, `w2Stages.ts`, `w2Sections.ts` (whether anything still reaches World 2's is to be asked first), the mixer. About 200 KB of script, each file by itself, minified. Conditions: the lock, no test lost and none asks less, the gain measured on two builds, a test that is red when the game loads the file for tests.
