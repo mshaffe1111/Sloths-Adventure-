@@ -1,3 +1,19 @@
+# ENG-W6A: turnover, Wed 12-30, 10:14 PM ET: the start of the 18 rolled stages
+
+**State:** done and pushed on t-eng-w6a (code bc6d2896de, on f0f7c66c3f; everything [skip ci]). Not joined, no release has it.
+**First build at CPU x4, limit 150 ms (buildcheck, all 18 pass, three whole runs):** 1-6 107-126 ms, 3-1 51-60, 2-9 80-90, the others 38-100.
+**Longest freeze after Continue at CPU x4, three runs:** 1-6 2.2-2.3 s (11.5 before), 2-1 1.9-2.1 (7.5), 1-7 1.8-2.2 (4.4), 3-1 2.6-2.9 (6.5-10.5), 2-9 2.6-3.2 (not measured before). What is left is loading and first painting; a hand-made level (4-1) has it too.
+**The levels:** 7,652 stages (every listed seed, both settings, both ways up) against f0f7c66c3f's own code: 0 different.
+
+**Next step**
+1. The 52 long tests (stage-start/long-tests.txt; the runner long-tests.sh.txt goes on where it stopped): stopped at 10:13 PM on the lead's word to close the day; about 2 hours on 4 cores, nothing else on the machine. Each red to the lead.
+2. When the lead says ENG-W6MUD's tree is whole (ef298c9747 at 8:53 PM): lay this on it, then `node tools/joinlists.mjs` (6-7 minutes; the lists are stale after any join, CI is red until then), buildcheck, chunkcheck, the comparison with the tree's own code before the join (stage-start/compare-with-shipping.ts.txt, copied into src/game/).
+3. Then tell ENG-W6MUD and REL-52 in a line that `tools/joinlists.mjs` is the joiner's last step (gates.md 8a). Not told yet. ENG-STEPFOOT knows and adds their list to it.
+4. Not run on this hash: the 456 shorter tests since commits G and H (they were green at 0d07836d29 but for replayAir.test, mended; 39 tests on the changed parts are green after), the whole seedlist --check, draw check, clip check, a real phone.
+**For after:** the first painting of a level (about 2 s at x4 on every level) is the biggest wait left. The steadier check's old patch in stage-start/ is overtaken by buildcheck as it is now.
+
+---
+
 # ENG-W6A's turnover, Sun 12-27, 5:59 PM ET
 **0.10.27** (PR #104) and **0.10.28** (PR #105) are merged. Main is `e99c7d5618a473f6ce145f4c31ded30f8db1e089`, tree 9115956041cfadd4f9fe31158ce462164322e886: the very tree that ran (run 52021024355, 37 of 37 green). Its website and APK runs both ended well.
 
