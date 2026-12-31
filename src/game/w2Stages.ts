@@ -17,7 +17,7 @@ import { PAST_SHRINE } from './rules.ts';
 import { findForStage } from './finds.ts';
 import { reachJump } from './physics.ts';
 import { catchWindow, earlyCatch, jumpGrab, landWindow } from './protoCheck.ts';
-import { buildKapok, EXPERT_SECONDS, G, stream, type ProtoExtras, type StageHint } from './protoStage.ts';
+import { EXPERT_SECONDS, G, stream, type ProtoExtras, type StageHint } from './protoStage.ts';
 import { LOG_DROP, surfaceBelowBank, type RiverZone } from './river.ts';
 import { layRiver } from './gen2/riverLay.ts';
 import type { W2Decor } from './riverArt.ts';

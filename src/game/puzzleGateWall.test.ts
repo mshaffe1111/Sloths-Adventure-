@@ -12,6 +12,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
+import './oldStages.ts'; // (the old 3-2's builder, out of the game)
 import type { KitPlay } from './puzzlePlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { hidden, newWatch, sees, shadowX, stepWatch, WATCH, zoneAt, type Bush, type WatchZone } from './watcher.ts';
-import { buildProtoStage, G } from './protoStage.ts';
+import { G } from './protoStage.ts';
+import { buildProtoStage } from './oldStages.ts';
 import type { LevelConfig } from './types.ts';
 
 const zones: WatchZone[] = [{ x0: 1000, x1: 5000, calm: [6, 6] }];

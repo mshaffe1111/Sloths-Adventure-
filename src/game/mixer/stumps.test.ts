@@ -22,7 +22,7 @@ import { footingsFor } from '../terrain.ts';
 import { fitTrunks } from '../protoArt.ts';
 import { trunkGround } from '../trunkFit.ts';
 import { SPECS } from './stages.ts';
-import { buildProtoStage } from '../protoStage.ts';
+import { buildProtoStage } from '../oldStages.ts';
 import { kitFor } from './kits.ts';
 import type { Platform } from '../types.ts';
 

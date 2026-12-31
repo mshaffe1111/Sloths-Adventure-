@@ -25,7 +25,8 @@ import { diveFloor, type DiveTimeStage } from '../../src/game/diveTime.ts';
 import { castDef } from '../../src/game/predators/registry.ts';
 import type { LeafStrip } from '../../src/game/hush.ts';
 import { along, stretchLen, type GaitDef } from '../../src/game/gait.ts';
-import { STAGE_SECONDS, EXPERT_SECONDS, G as GROUND } from '../../src/game/protoStage.ts';
+import { G as GROUND } from '../../src/game/protoStage.ts';
+import { STAGE_SECONDS, EXPERT_SECONDS } from '../../src/game/oldStages.ts';
 import type { LevelConfig } from '../../src/game/types.ts';
 import type { Stage } from './stages.ts';
 import { findRoute, isLiana, type Route } from './route.ts';
@@ -407,5 +408,5 @@ export function hash(s: string): string {
   return (h >>> 0).toString(16);
 }
 
-/** the stage's own length target for a quick player (protoStage.ts STAGE_SECONDS), for the report */
+/** the stage's own length target for a quick player (oldStages.ts STAGE_SECONDS), for the report */
 export const targetFor = (id: string) => STAGE_SECONDS[id] ?? EXPERT_SECONDS;

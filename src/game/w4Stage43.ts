@@ -28,7 +28,8 @@
  */
 import { fixPickups } from './flowerReach.ts';
 import { FIND_BY_ID } from './finds.ts';
-import { heartsAtFlags, stageSeconds, stream, type ProtoExtras, type StageHint } from './protoStage.ts';
+import { stream, type ProtoExtras, type StageHint } from './protoStage.ts';
+import { heartsAtFlags, stageSeconds } from './oldStages.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { Capuchin } from './capuchin.ts';
 import { ROCK, rockFits, type RockDrop } from './rockfall.ts';
