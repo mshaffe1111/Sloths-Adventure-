@@ -15,8 +15,8 @@ export const GUARD = {
   /** the level's own card is up 6 s at the longest: nothing begins under it, for so long at the most (s) */ waits: 9,
   /** a round has him, and its rule begins so long after (s; GuardRoundRow.opens for its own) */ opens: 0.8,
   /** from round to round (s), and of that so long to go dark, and to be light again */ seam: 1.6, dims: 0.4, lights: 0.45, /** a word still up keeps the seam open, so long at the most (s) */ lingers: 4, /** and for what still goes on of the round (s) */ after: 40,
-  /** the help line: after so many misses in this round, or so long without getting on (s) */ help: { misses: 3, secs: 18, /** and again, for a row that asks for it (GuardianRow.helpAgain): so many more misses, or so long since, and nothing got in between; so often in a round, all told */ again: { misses: 3, secs: 20, times: 3 } },
-  /** on Easy the round is given him: so many misses, or so long without getting on, his hand on the glass all the while (s) */ gives: { misses: 6, secs: 60 }, /** no touch for so long, and nobody is playing (s) */ away: 8,
+  /** the help line: after so many misses in this round, or so long without getting on (s) */ help: { misses: 3, secs: 17, /** and again, in every row and on both settings, as long as he gets nothing (the lead, 12-30): after so many more misses, or so long since. 17 s, the first too: a word of his own may be up and she waits for its end, and he has to have her before 20 s of nothing */ again: { misses: 3, secs: 17 } },
+  /** on Easy the round is given him: so many misses, or so long without getting on (s). His hand on the glass or not: a child who only watches has none there, and that round went on for ever (4-10 by a cold reader, 12-30) */ gives: { misses: 6, secs: 60 }, /** no touch for so long, and nobody is playing (s) */ away: 8,
   /** a word stays: so long, and so long for each letter (s); and so long between two */ reads: { least: 2.2, whole: 1, letter: 0.055, gap: 0.35, /** and a word of Dot's so much longer: she flies up with her card first, and finds a free place for it (in the real 5-10 "The quick one first!" stood there 0.4 s, 12-30) */ flies: 1.4 }, /** a word that could not be said for so long is not said (s) */ stale: 5,
   /** the card over the last picture, so long (s) */ card: 3, /** what it is worth: won, and for each heart left; without hearts as if he had them all */ worth: { won: 20000, heart: 2000, all: 5 },
 } as const;
@@ -64,7 +64,7 @@ export interface GuardianRow {
   hearts?: false;
   /** on Easy a miss takes a heart too. Unset: never */
   easyHearts?: true;
-  /** the help line comes again while he still does not do it (GUARD.help.again). Unset: once a round */
+  /** (every row has it now, 12-30: GUARD.help.again. It asks for nothing any more, and goes out with the rows that still say it) */
   helpAgain?: true;
   /** (ENG-W6BASKET) 'hers': the cast shows by itself which miss costs nothing (GuardTell.missed soft), and every other one costs a heart: no first one free, no third, none right after another. One can see the rule then */
   mercies?: 'hers';
@@ -94,13 +94,15 @@ export interface GuardTell {
   cue(name: string, /** (ENG-W5F) this very moment: what is being said breaks off (a row says it of one word: GuardWord.cuts) */ now?: boolean): void;
   /** (ENG-W5F) the n-th of those words has been begun: for a round that waits for an answer */
   told(name: string, n?: number): boolean;
-  /** (ENG-W5F) the round itself sees that he does not know what to do: its help line, now (said once) */
-  help(): void;
+  /** (ENG-W5F) the round itself sees that he does not know what to do: its help line, now (said once; `again`: once more, he still does not) */
+  help(again?: true): void;
   /** (W8-PITCH-2) what is being said is over, and what waits to be: something else begins */
   hush(): void;
 }
 /** ONE ROUND'S RULE: all a builder writes of it */
 export interface GuardRound {
+  /** (3-10, 12-30) what it asks cannot be done yet, for he is not where it is to be done: its help line would be wrong, and waits; no time without getting on is counted */
+  readonly notYet?: boolean;
   step(dt: number, him: GuardHim, tell: GuardTell): void;
   /** the rule from its beginning (a lost life). What HE has learned he keeps: so what it knows of that, it keeps too */
   again(): void;
@@ -132,6 +134,8 @@ export interface GuardRound {
   readonly brief?: number;
   /** (ENG-W5F) the last round's own end, which he plays himself: the row's `end` waits for it */
   readonly scene?: GuardScene;
+  /** its help line would be wrong this moment (S-1: "Run in!" while there is no way in): it waits till this is false (W8-PITCH-2) */
+  readonly helpWaits?: boolean;
 }
 /** (ENG-W5F) nothing can be lost in it. `silent`: nobody speaks, and nobody is about to. `open`: his thumb is his */
 export interface GuardScene { readonly over: boolean; readonly open: boolean; step(dt: number, him: GuardHim, cue: (name: string) => void, silent: boolean): void }
@@ -166,11 +170,11 @@ export class Guardian {
   /** the whole of it, 0 to 1 */
   get far() { return this.part === 'end' || this.part === 'over' ? 1 : Math.min(1, (this.i + (this.part === 'seam' ? 1 : this.have / this.need)) / this.rounds.length); }
   private readonly tell: GuardTell = {
-    got: (n = 1) => { if (this.part !== 'plays') return; this.have = Math.min(this.need, this.have + n); this.running = 0; this.stuck = 0; this.helps.t = 0; this.helps.tries = this.tries; this.out.push({ what: 'got' }); },
+    got: (n = 1) => { if (this.part !== 'plays') return; this.have = Math.min(this.need, this.have + n); this.running = 0; this.stuck = 0; this.helps.t = 0; this.helps.tries = this.tries; this.helpDone(); this.out.push({ what: 'got' }); },
     missed: (x, soft) => this.missed(x, soft),
     cue: (name, now) => { this.cued.add(name); const n = this.waiting.length; this.speak('cue', (w) => w.cue === name); if (now && this.waiting.length > n) { this.waiting = this.waiting.splice(n); this.word = null; this.gap = 0; } },
     told: (name, n = 1) => { const w = this.row.words.filter((q) => q.when === 'cue' && q.cue === name && (q.round ?? this.i) === this.i)[n - 1]; return !w || this.heard.has(w.text); },
-    help: () => this.speak('help'),
+    help: (again) => { if (again || !this.helps.n) this.helpNow(); },
     hush: () => { this.waiting = []; this.word = null; },
   };
   private missed(x: number, soft = false): 'heart' | 'free' | 'nothing' {
@@ -192,8 +196,8 @@ export class Guardian {
   /** his last heart: the round from its beginning; who got nowhere is helped once more */
   life(): GuardEvent[] {
     if (this.part !== 'plays' && this.part !== 'opens') return []; // (fallen on the way to it, or after it: nothing of it is lost)
-    this.count[this.i].lives++; const learns = this.stuck; for (const w of this.row.words) if (w.when === 'help' && (w.round ?? this.i) === this.i && !(this.row.helpAgain && this.helps.n >= GUARD.help.again.times)) this.said.delete(w.text);
-    const t = this.tries; this.round.again(); this.goes(this.i, 'back'); this.tries = t; this.stuck = learns; return this.take();
+    this.count[this.i].lives++; const learns = this.stuck;
+    const t = this.tries, since = this.helps.t; this.round.again(); this.goes(this.i, 'back'); this.tries = t; this.stuck = learns; this.helps.t = since; return this.take();
   }
   /** a play cut off goes on in this round. False: there is none such */
   resume(i: number): GuardEvent[] | null { if (!(i > 0 && i < this.rounds.length)) return null; for (const w of this.row.words) if ((w.round ?? 9) < i) this.said.add(w.text); this.goes(i, 'set'); return this.take(); }
@@ -209,7 +213,7 @@ export class Guardian {
     if (this.part === 'walks') { const s = this.at.start, f = this.at.faces ?? 1; if ((him.x - s) * f >= 0 && him.grounded) this.goes(this.i, 'stays'); }
     else if (this.part === 'opens') { if (this.t >= this.opening) { this.to('plays'); this.speak('opens'); this.out.push({ what: 'begins' }); } }
     else if (this.part === 'plays') {
-      C.t += dt; if (this.idle < GUARD.away) this.stuck += dt;
+      C.t += dt; /* (on Easy he counts as there, whatever his thumb does and wherever he stands) */ if (this.easy || (this.idle < GUARD.away && !this.round.notYet)) this.stuck += dt;
       this.round.step(dt, him, this.tell);
       this.helped(dt);
       const G = this.row.gives === false || !this.easy ? null : this.row.gives ?? GUARD.gives;
@@ -232,13 +236,20 @@ export class Guardian {
     this.words(dt, up || this.dims > 0 || !!this.round.blind);
     return this.take();
   }
-  /** he gets nowhere: the help line; and, where the row asks for it, again while he still does not do it */
+  /** he gets nowhere: the help line, and again as long as he still gets nothing, a thumb on the glass or none */
   private helped(dt: number) {
-    const A = GUARD.help.again, H = this.helps; if (this.idle < GUARD.away) H.t += dt;
-    if (this.row.helpAgain && H.n > 0 && H.n < A.times && (this.tries - H.tries >= A.misses || H.t >= A.secs)) for (const w of this.row.words) if (w.when === 'help' && (w.round ?? this.i) === this.i) this.said.delete(w.text);
-    if (this.tries < GUARD.help.misses && this.stuck < GUARD.help.secs && !(this.row.helpAgain && H.n)) return;
-    const n = this.waiting.length; this.speak('help'); if (this.waiting.length > n) { H.n++; H.t = 0; H.tries = this.tries; }
+    if (this.round.notYet) return; const H = this.helps, A = H.n ? GUARD.help.again : GUARD.help; H.t += dt;
+    if (this.tries - H.tries < A.misses && H.t < A.secs) return;
+    if (this.round.helpWaits) return;
+    this.helpNow();
   }
+  /** the round's help line, or where it has more than one the next of them by turns. Never while one is up */
+  private helpNow() {
+    const H = this.helps, L = this.row.words.filter((w) => w.when === 'help' && (w.round ?? this.i) === this.i), w = L[H.n % L.length]; if (!w || L.some((q) => this.word?.word === q || this.waiting.some((k) => k.word === q))) return;
+    this.said.delete(w.text); const n = this.waiting.length; this.speak('help', (q) => q === w); if (this.waiting.length > n) this.helps = { n: H.n + 1, t: 0, tries: this.tries };
+  }
+  /** he has done it: she stops */
+  private helpDone() { this.waiting = this.waiting.filter((w) => w.word.when !== 'help'); const W = this.word; if (W?.word.when === 'help') W.left = Math.min(W.left, Math.max(0, GUARD.reads.least - W.t)); }
   /** each once, never two at a time, none that nobody can read */
   private words(dt: number, blind: boolean) {
     if (this.word) { if (blind) return; this.word.t += dt; if ((this.word.left -= dt) <= 0) { this.word = null; this.gap = GUARD.reads.gap; } return; }
