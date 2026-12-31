@@ -521,10 +521,11 @@ export function hushAll(queue: GuideQueue, v: { hushAll?: boolean }, now: number
   if (v.hushAll) queue.clear(() => true, now, true);
 }
 /** a reveal begins (GuideView.reveal: a story moment, a guardian who speaks) with a story aside up: it steps out of the way, and comes back after. Not one he has read and left (Showing.away), and not one whose moment has passed already
- *  (GuideQueue.clear): cut short by a guardian's own word it came back when nobody was left to take it down, and stood 14 to 16 s, once through the whole end of 4-10 (ENG-W5G, 12-30) */
+ *  (GuideQueue.clear): cut short by a guardian's own word it came back when nobody was left to take it down, and stood 14 to 16 s, once through the whole end of 4-10 (ENG-W5G, 12-30).
+ *  And if its moment passes just AFTER it stepped aside (the page hears of the two in either order), it is no new line: it goes at once (`steppedOut`). It stood 1.5 s more, the next one came 2 s late and was read for 1.3 s (1-10, ENG-W6LIGHTS, 12-30) */
 export function stepsAside(queue: GuideQueue, now: number): void {
   const c = queue.cur; if (c?.line.kind !== 'story') return;
-  const over = !!c.away || queue.leaves; queue.clear((q) => q.key === c.line.key, now, true); if (!over) queue.push(c.line, now);
+  const over = !!c.away || queue.leaves, seen = now - c.startedAt >= GUIDE.minShowMs; queue.clear((q) => q.key === c.line.key, now, true); if (over) return; queue.push(c.line, now); if (seen) queue.steppedOut = c.line.key;
 }
 
 
@@ -588,6 +589,8 @@ export class GuideQueue {
   private capped = new Set<string>();
   /** the line on screen was taken down by its sender before its minimum time: it goes when that is up */
   private clearCur = false;
+  /** the line that stepped out of a reveal's way last, its minimum time over (stepsAside): it needs none again */
+  steppedOut: string | null = null;
   /** the line up is told that its moment has passed: it goes as soon as it has had its minimum time */
   get leaves(): boolean { return this.clearCur; }
   /** what happened on the last calls (the view and the tests read it) */
@@ -892,7 +895,7 @@ export class GuideQueue {
   clear(match: (l: GuideLine) => boolean, now: number, at = false): void {
     this.waiting = this.waiting.filter((w) => !match(w.line));
     if (this.cur && match(this.cur.line)) {
-      if (!at && now - this.cur.startedAt < GUIDE.minShowMs) {
+      if (!at && this.cur.line.key !== this.steppedOut && now - this.cur.startedAt < GUIDE.minShowMs) {
         this.clearCur = true;
         return;
       }
