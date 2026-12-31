@@ -4,12 +4,12 @@
  * says when it is won. One pool to whoever plays it, laid three times beside each other.
  */
 import type { GuardianRow } from '../guardian.ts';
-import { BOUGH, COURSES, POOL } from '../lunchCast.ts';
+import { BOUGH, COURSES, JACK, POOL } from '../lunchCast.ts';
 import type { DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 
 const bank = POOL.y - POOL.bank, C = COURSES, at = (i: number, x: number, up: number) => ({ start: C[i].x + x, floor: POOL.y - up, room: { x0: C[i].x - 700, x1: C[i].x + 700 } });
 export const REAVER_ROW: GuardianRow = {
-  cast: 'diner', name: 'Marsh Reaver', need: 3, easyNeed: 3, rounds: [at(0, -174, 128), { ...at(1, 0, 60), comes: 'set' }, { ...at(2, 130, BOUGH), comes: 'set', faces: -1, opens: 3.4 }], seam: { secs: 2.4, dark: true }, windows: false, firstFree: false,
+  cast: 'diner', name: 'Marsh Reaver', need: 3, easyNeed: 3, rounds: [at(0, -174, 128), { ...at(1, 0, 60), comes: 'set' }, { ...at(2, 130, BOUGH), need: JACK.length, comes: 'set', faces: -1, opens: 3.4 }], seam: { secs: 2.4, dark: true }, windows: false, firstFree: false,
   words: [
     // (W8-PITCH-1's, reference/design/v2/w6-10-words.md, 12-31: it is a meal and he counts it; he wants FEET, and gets fruit)
     { when: 'opens', round: 0, text: 'Mm. Feet.' }, { when: 'cue', cue: 'excuse', round: 0, text: 'Excuse me.' }, { when: 'cue', cue: 'ate 1', round: 0, text: 'That was not a foot. Good, though.' }, { when: 'cue', cue: 'mine', text: 'Mine.', again: true }, { when: 'help', round: 0, who: 'Flicker', text: 'He pokes straight up. Stand over a fruit.' }, { when: 'won', round: 0, text: 'That was only the soup.' },
