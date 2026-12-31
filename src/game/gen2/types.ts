@@ -1057,11 +1057,10 @@ export interface BuildRequest {
   usedVersions?: string[];
   /** build this stage's proven plan instead of searching for one (gen2/seedList.ts: the seed list holds each seed's final plan and the
    *  seed it was laid from): one lay and one check, the search's own result; the seed list's --check holds it identical to the search */
-  replay?: { seed: number; plan: PlanSlot[]; rerolls: number; foes?: Array<[string, string]>; proven?: true; kept?: Kept; keep?: (k: Kept | null) => void };
+  replay?: { seed: number; plan: PlanSlot[]; rerolls: number; foes?: Array<[string, string]>; proven?: true; kept?: Kept };
   // (`proven`: the plan comes from a list written under the generator's own stamp (gen2/seedList.ts GEN_STAMP), so what the list's writer
   // and CI judged of this very build, its verdicts, is not judged again as Play starts; a level is the same either way)
-  // (`kept`: what the check and its repair did to this build, done again instead of checked again, kept.ts; `keep`: the list's writer asks
-  // the long way for it, null when it cannot be said)
+  // (`kept`: what the check and its repair did to this build, done again instead of checked again, kept.ts)
   // (`foes`: Normal's kept animals, section/socket -> creature (pipeline keptFoes); given, an Easy replay lays from it with no Normal build)
 }
 

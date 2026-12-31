@@ -14,7 +14,7 @@
  * The result is a GeneratedStage (what the engine already plays) with the hand-built stages' proto extras, and `gen2` (what was built).
  * Same seed, same stage; Easy and Normal share the seed AND the section sequence (Normal picks, Easy lays the same picks by its rules).
  */
-import { doKept, figure, keptOf, layNoting, layWith, listsLaid } from './kept.ts';
+import { doKept, figure, keptOf, layNoting, layWith, listening, listsLaid } from './kept.ts';
 import { worldVerdictLines } from './worldVerdicts.ts';
 import { layMoon, moveMoon, oneBeam } from '../moon.ts';
 import { layPacer } from './pacerLay.ts';
@@ -1599,11 +1599,11 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
       const zLiana = Z?.hang?.kind === 'liana' ? Z : undefined;
       const need = LIANA.window[budget.difficulty];
       const vineOf = (p: { x: number; y: number; h: number }, sw: LianaSwing, id: number): Vine => ({ id, x: p.x, topY: p.y, bottomY: p.y + p.h, swaySpeed: 1.1, swayPhase: 0, vineType: 'swing_liana', isSwingingVine: true, swingAmp: sw.amp, swingPeriod: sw.period, ...(sw.grip ? { grip: sw.grip } : {}) });
-      const fits = (dx: number): { ampA: number; ampB: number; win: number } | null => {
+      const fits = (dx: number): { ampA: number; ampB: number; win: number } | null => figure(() => {
         const ampA = chainAmp(dx, A.h, sA.amp), ampB = chainAmp(dx, h, swing.amp);
         if (ampA < VINE.amp / 2 || ampB < VINE.amp / 2 || Math.abs(top - A.y) >= CHAIN.dTop) return null;
         const swA = { ...sA, amp: ampA }, swB = { ...swing, amp: ampB }, Bp = { x: A.x + dx, y: top, h };
-        const win = figure(() => chainRelease({ x: A.x, topY: A.y, bottomY: A.y + A.h }, swA, { x: Bp.x, topY: top, bottomY: top + h }, swB, budget.difficulty));
+        const win = chainRelease({ x: A.x, topY: A.y, bottomY: A.y + A.h }, swA, { x: Bp.x, topY: top, bottomY: top + h }, swB, budget.difficulty);
         if (win < need) return null;
         // (the walk's link, at the swings the stage will give them: swingSetup puts B chainPhase ahead of A)
         const vA = vineOf(A, swA, -1), vB = vineOf(Bp, swB, -2);
@@ -1612,14 +1612,14 @@ export function layLocal(tpl: SectionTemplate, budget: StageBudget, rng: Rng, mi
         if (chainLines(vA, vB, dblOK) < 6) return null;
         if (zLiana) {
           const sZ = zLiana.hang!.swing!;
-          if (figure(() => chainRelease({ x: zLiana.x, topY: zLiana.y, bottomY: zLiana.y + zLiana.h }, sZ, { x: A.x, topY: A.y, bottomY: A.y + A.h }, swA, budget.difficulty)) < need) return null;
+          if (chainRelease({ x: zLiana.x, topY: zLiana.y, bottomY: zLiana.y + zLiana.h }, sZ, { x: A.x, topY: A.y, bottomY: A.y + A.h }, swA, budget.difficulty) < need) return null;
           const vZ = vineOf(zLiana, sZ, -3);
           vZ.swingPhase = 0;
           const vA2 = { ...vA, swingPhase: chainPhase(vZ, vA) };
           if (chainLines(vZ, vA2, dblOK) < 6) return null;
         }
         return { ampA, ampB, win };
-      };
+      });
       let lo = -1, hi = -1;
       for (let dx = 160; dx < CHAIN.dx; dx += 20) {
         if (fits(dx)) {
@@ -4927,7 +4927,7 @@ const NOTED = new WeakMap<object, unknown[]>();
 /** a proven plan's lay: from the swing figures it keeps; noting them, when the list's writer asks what to keep; or as ever */
 function layReplay(R: NonNullable<BuildRequest['replay']>, lay: () => Built): Built {
   if (R.kept) return layWith(R.kept.t ?? [], lay);
-  if (!R.keep) return lay();
+  if (!listening()) return lay();
   const at: unknown[] = [];
   NOTED.set(R, at);
   return layNoting(at, lay);
@@ -4939,9 +4939,9 @@ function layReplay(R: NonNullable<BuildRequest['replay']>, lay: () => Built): Bu
  */
 function checkReplay(b: Built, budget: StageBudget, repairs: Repair[], R: BuildRequest['replay']): Verdict {
   if (R?.kept) { doKept(R.kept, b.stage); return { ok: true }; }
-  const was = R?.keep && listsLaid(b.stage);
+  const heard = R && listening(), was = heard && listsLaid(b.stage);
   const v = checkAndRepair(b, budget, repairs, new Set(), true, !R);
-  if (was) { const k = v.ok ? keptOf(was, b.stage) : null, t = NOTED.get(R!); R!.keep!(k && t?.length ? { ...k, t } : k); }
+  if (heard && was) { const k = v.ok ? keptOf(was, b.stage) : null, t = NOTED.get(R); heard.built(k && t?.length ? { ...k, t } : k); }
   return v;
 }
 

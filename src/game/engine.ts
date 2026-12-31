@@ -51,8 +51,8 @@ import { PutBackWatch, rungLine, type RungPiece } from './helpRung.ts';
 import { pickCut } from './w1CutArt.ts';
 import { easeInShare, isEasy } from './difficulty.ts';
 import { VINE_HANG } from './heroVine.ts';
-import { easyStage } from './easyMode.ts';
-import { countedGoal, rescueCount, withGoals } from './goals.ts';
+import { playStage } from './playStage.ts';
+import { countedGoal, rescueCount } from './goals.ts';
 
 import type {
   LevelConfig,
@@ -71,7 +71,7 @@ import { WORLDS_DATA } from './worldsData.ts';
 import type { StageStats } from './badges.ts';
 import { loadCosmetic } from './badgeStore.ts';
 import { setHeroCoat, setJarHero } from './heroSprite.ts';
-import { generateStage, GeneratedStage } from './stageGenerator.ts';
+import type { GeneratedStage } from './stageGenerator.ts';
 import { coachTaught, coachWanted, firstJumpSpot, TouchCoach, type CoachStep } from './touchCoach.ts';
 import { controlStyle, padSide } from './controlPrefs.ts';
 import { padAside, padClear } from './padControl.ts';
@@ -1717,7 +1717,7 @@ export class GameEngine {
     // (a gen2 stage, gen2/game.ts, is laid for Easy by its own pipeline: the difficulty goes in with the build)
     // (the hour its sky stands in, before anything of it is painted: skyHours.ts, ENG-W6A)
     setSkyHour(stageBackdropStem(config.id));
-    this.currentStage = this.easy ? easyStage(withGoals(generateStage(config, 'easy'))) : withGoals(generateStage(config, 'normal'));
+    this.currentStage = playStage(config, this.easy ? 'easy' : 'normal');
     // (gen2 lays real soft pits on Easy; a boss's arena and 1-8's chase keep their own rules)
     // (a stage whose brief says no fall costs a life has them on both settings, from its own data: 1-1, gen2/pipeline.ts softFallStage.
     // 1-1 is not in GEN2_STAGES, so isGen2Stage('1-1') is false and Easy had them there before the brief said so)

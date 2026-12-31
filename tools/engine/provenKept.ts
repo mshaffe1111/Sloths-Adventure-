@@ -27,7 +27,7 @@ if (at >= 0) {
   const [id, from, step, file] = args.slice(at + 1);
   await loadSeedList(id);
   const L = provenList(id)!, out: Array<{ i: number; kept: Kepts[number]; bad: string[] }> = [];
-  for (let i = Number(from); i < L.seeds.length; i += Number(step)) out.push({ i, ...keptSeed(id, L.seeds[i], write ? undefined : L.kept?.[i] ?? undefined) });
+  for (let i = Number(from); i < L.seeds.length; i += Number(step)) out.push({ i, ...keptSeed(id, i, write ? undefined : L.kept?.[i] ?? undefined) });
   fs.writeFileSync(file, JSON.stringify(out));
   process.exit(0);
 }

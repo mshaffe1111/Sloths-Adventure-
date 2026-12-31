@@ -16,7 +16,7 @@
  * Under Node (the tests and the tools: no page, no build, nothing to fetch) a reader that finds a list never asked for reads the
  * stage's file on the spot (loadNow), so a test builds 1-1 as it always has; seedListLoad.test.ts plants the page's side.
  */
-import type { Kept } from './kept.ts';
+import { finishBy, longWay, type Kept } from './kept.ts';
 import { buildGen2Stage, provenGen2Stage } from './pipeline.ts';
 import { PROVEN_INDEX } from './provenIndex.ts';
 import { stageRow } from './worlds/stageTable.ts';
@@ -263,17 +263,17 @@ export function provenPlan(stageId: string, seed: number): Replay | undefined {
  */
 export function buildPlayStage(config: LevelConfig, kit: WorldKit, seed: number, difficulty: Difficulty): Gen2Stage {
   const r = provenPlan(config.id, seed);
-  const kept = r && keptFor(config.id, seed, difficulty);
+  const kept = r && !longWay() && keptFor(config.id, seed, difficulty);
   if (kept) {
     // (whatever goes wrong here, the long way below is what the player gets)
     try {
       const st = buildGen2Stage({ config, kit, seed, difficulty, replay: { ...r, proven: true, kept } });
-      if (!st.gen2.errors?.length) return st;
+      if (!st.gen2.errors?.length) { finishBy(kept.f); return st; }
     } catch { /* below */ }
   }
   if (r) {
     const st = buildGen2Stage({ config, kit, seed, difficulty, replay: r });
-    if (!st.gen2.errors?.length) return st;
+    if (!st.gen2.errors?.length) { finishBy(undefined); return st; }
   }
   return provenGen2Stage({ config, kit, seed, difficulty });
 }

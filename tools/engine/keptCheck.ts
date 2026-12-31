@@ -1,11 +1,11 @@
-// What a proven list keeps of its plans' check (src/game/gen2/kept.ts), made and proved: a seed's build the long way (its plan laid,
-// checked, repaired and judged) beside the short way Play takes under the generator's stamp, alike in every part, as laid and as
-// finished for Play. tools/engine/provenKept.ts writes with it; seedlist.ts --check and provenKept.ts --check hold every listed seed to it.
+// What a proven list keeps of its plans' check (src/game/gen2/kept.ts), made and proved: a seed's stage as Play gets it the long way (its plan laid,
+// checked, repaired and judged, finished) beside the short way Play takes under the generator's stamp, alike in every part. tools/engine/provenKept.ts writes with it; seedlist.ts --check and provenKept.ts --check hold every listed seed to it.
 import { isDeepStrictEqual } from 'node:util';
-import { listedStage, playFinish } from '../../src/game/gen2/listed.ts';
-import { buildGen2Stage } from '../../src/game/gen2/pipeline.ts';
-import { provenList, provenPlan, type PackedList } from '../../src/game/gen2/seedList.ts';
-import type { Kept } from '../../src/game/gen2/kept.ts';
+import { listedStage } from '../../src/game/gen2/listed.ts';
+import { plantGenStamp, provenList, provenPlan, type PackedList } from '../../src/game/gen2/seedList.ts';
+import { listen, type Kept } from '../../src/game/gen2/kept.ts';
+import { playStage } from '../../src/game/playStage.ts';
+import { setLayoutVariant } from '../../src/game/stageGenerator.ts';
 import type { Gen2Stage } from '../../src/game/gen2/types.ts';
 import { generateAllLevels } from '../../src/game/worldsData.ts';
 import { genStamp } from './genStamp.mjs';
@@ -26,23 +26,40 @@ export function partsApart(a: Gen2Stage, b: Gen2Stage): string[] {
   return [...new Set([...A.keys(), ...B.keys()])].filter((k) => !isDeepStrictEqual(A.get(k), B.get(k)));
 }
 
-/** one listed seed built the long way and the short way (`kept`: what its list holds of it; undefined: made here), on both settings.
- *  `kept` null: this seed cannot be kept, and goes the long way at play. `bad`: what is wrong, by name */
-export function keptSeed(id: string, seed: number, had?: KeptPair): { kept: KeptPair; bad: string[] } {
-  const config = levels.find((l) => l.id === id)!, row = listedStage(id)!, plan = provenPlan(id, seed)!;
-  const bad: string[] = [], out = {} as Record<(typeof SETTINGS)[number], Kept | null>;
+/** the stage Play gets for the list's i-th seed: as the engine does (playStage.ts). (The layout number that
+ *  draws it is the index, and on the stage with the picker one more: testlink1_1.ts play11Seed. keptSeed holds it to the seed) */
+function asPlayed(id: string, i: number, d: (typeof SETTINGS)[number]): Gen2Stage {
+  setLayoutVariant(listedStage(id)!.pick ? i + 1 : i);
+  try { return playStage(levels.find((l) => l.id === id)!, d) as unknown as Gen2Stage; } finally { setLayoutVariant(null); }
+}
+
+/** one listed seed as Play gets it, built the long way and the short way (`had`: what its list keeps of it; undefined: made here), on both
+ *  settings. `kept` null: this seed cannot be kept, and goes the long way at play. `bad`: what is wrong, by name */
+export function keptSeed(id: string, i: number, had?: KeptPair): { kept: KeptPair; bad: string[] } {
+  const L = provenList(id)!, seed = L.seeds[i], plan = provenPlan(id, seed)!;
+  const bad: string[] = [], out = {} as Record<(typeof SETTINGS)[number], Kept | null>, was = { stamp: L.stamp, kept: L.kept };
   for (const d of SETTINGS) {
-    const build = (more: object) => buildGen2Stage({ config, kit: row.kit(), seed, difficulty: d, replay: { ...plan, ...more } });
-    let made: Kept | null = null;
-    const long = build({ keep: (k: Kept | null) => { made = k; } });
-    if (long.gen2.errors?.length) { bad.push(`${id} seed ${seed} ${d}: its plan fails its own check: ${long.gen2.errors[0]}`); continue; }
-    out[d] = made;
-    if (had && !isDeepStrictEqual(had[d], made)) bad.push(`${id} seed ${seed} ${d}: its list keeps another record than its check makes`);
-    if (!made) continue;
-    const short = build({ proven: true, kept: JSON.parse(JSON.stringify(made)) });
-    const apart = [...partsApart(long, short), ...(short.gen2.errors?.length ? [`errors: ${short.gen2.errors[0]}`] : [])];
-    const played = apart.length ? [] : partsApart(playFinish(row, long, d) as Gen2Stage, playFinish(row, short, d) as Gen2Stage).map((k) => `as played ${k}`);
-    if (apart.length + played.length) { bad.push(`${id} seed ${seed} ${d}: the short way builds another stage (${[...apart, ...played].slice(0, 6).join(', ')})`); out[d] = null; }
+    const say = (l: string) => { bad.push(`${id} seed ${seed} ${d}: ${l}`); out[d] = null; };
+    const built: Array<Kept | null> = [], ends: Array<unknown[] | null> = [];
+    const deaf = listen({ built: (k) => built.push(k), finished: (f) => ends.push(f) });
+    try {
+      L.stamp = undefined;
+      const long = asPlayed(id, i, d);
+      if (long.gen2.seed !== plan.seed) { say(`Play built the plan of ${long.gen2.seed}, not ${plan.seed}`); continue; }
+      if (built.length !== 1 || ends.length !== 1) { say(`the long way was built ${built.length} and finished ${ends.length} times, once each wanted`); continue; }
+      const made = out[d] = built[0] && ends[0] && { ...built[0], f: ends[0] };
+      if (had && !isDeepStrictEqual(had[d], made)) bad.push(`${id} seed ${seed} ${d}: its list keeps another record than its check makes`);
+      if (!made) continue;
+      // (the short way by the game's own road: the list under a stamp, this seed's record in it, as its file would say it)
+      const kept = JSON.parse(JSON.stringify(made)) as Kept;
+      L.stamp = 'proof'; L.kept = L.seeds.map((_, j) => (j === i ? { normal: kept, easy: kept } : null));
+      const back = plantGenStamp('proof');
+      let short: Gen2Stage;
+      try { short = asPlayed(id, i, d); } finally { back(); }
+      if (built.length !== 1 || ends.length !== 1) { say('Play did not take the short way'); continue; }
+      const apart = partsApart(long, short);
+      if (apart.length) say(`the short way is another stage (${apart.slice(0, 6).join(', ')})`);
+    } catch (e) { say(`threw: ${(e as Error).message}`); } finally { deaf(); L.stamp = was.stamp; L.kept = was.kept; }
   }
   return { kept: out.normal && out.easy ? { normal: out.normal, easy: out.easy } : null, bad };
 }

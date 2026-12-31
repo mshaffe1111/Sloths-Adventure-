@@ -100,7 +100,7 @@ if (process.argv.includes('--check')) {
   // (the stamp and what the list keeps of its plans' check, kept.ts: the stamp once, then each of `mine`, the short way Play takes beside the
   // long way, alike in every part on both settings: keptCheck.ts)
   if (whole) { const stale = stampBreach(id); if (stale) b.push(stale); }
-  at.forEach((j) => { const k = L?.kept?.[j]; if (k !== undefined) b.push(...keptSeed(id, all[j], k ?? undefined).bad); });
+  at.forEach((j) => { const k = L?.kept?.[j]; if (k !== undefined) b.push(...keptSeed(id, j, k ?? undefined).bad); });
   if (whole && row.firstRun) b.push(...await firstRunBreaches());
   // (a line two rules give in the same words, a repeat inside a part and on the whole list, is said once)
   const lines = [...new Set(b)];
