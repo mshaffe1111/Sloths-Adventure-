@@ -1,0 +1,3 @@
+S=/tmp/claude-0/s/782686403084/scratchpad; cd $S/edit; touch $S/b31/longdone.txt
+one() { S=/tmp/claude-0/s/782686403084/scratchpad; grep -qx "$1 .*" $S/b31/longdone.txt && return; L=$S/b31/long-$(echo $1 | tr / _).log; npx tsx --test $1 > $L 2>&1; c=$?; echo "$1 $c" >> $S/b31/longdone.txt; [ $c = 0 ] && rm $L; }
+export -f one; xargs -P 4 -I{} bash -c 'one {}' < $S/b31/long.txt; echo ENDED >> $S/b31/longdone.txt

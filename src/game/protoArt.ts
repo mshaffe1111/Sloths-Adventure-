@@ -22,7 +22,6 @@ import { drawLivePosts } from './livePostArt.ts';
 import { drawHurtBeds } from './hurtBeds.ts';
 import { drawHollowLog } from './w1NewArt.ts';
 import { drawCutArt } from './w1CutArt.ts';
-import { drawCrumbleTile } from './crumbleArt.ts';
 import { SHOWS_BREAK, breaks, drawCrumbs, dryBough } from './dryBough.ts';
 import { shakeOffset as breakShake } from './spanArt.ts';
 import { drawW7TempleWall, groundUnder, HIGH_LEDGE, highLedge, meetsHigher, standLine } from './w7TempleArt.ts';
@@ -3549,11 +3548,6 @@ export function drawProtoScene(
     if (trunk && kitWorld !== 5) {
       drawPerchArt(ctx, trunk.x, p.y, p.x + p.width, p.x, p, trunk.bottomY ?? trunk.topY + 300);
       continue;
-    }
-    // (World 7's crumbling tiles: Matt's painted crumble frames, crumbleArt.ts; their falling pieces are zoneArt's drawCrumbleTiles)
-    if (p.crumbleAfter !== undefined && !p.broken) {
-      const [dx, dy] = shakeOffset(p, t);
-      if (drawCrumbleTile(ctx, p, t, dx, dy)) continue;
     }
     if (p.type === 'fragile') {
       if (p.broken) {

@@ -15,6 +15,7 @@
  * animals for Easy's lower bar (budget.quota.check, which caps the goal here). So for them this leaves out the stones, the animal cut
  * and the longer tell (nothing is softened twice), and keeps what gen2 does not do: Easy's goal (`easyGoal`), the 70%-hold check, the flags and a heart at every flag.
  */
+import { noFigure, reachFigure } from './gen2/kept.ts';
 import { withSetting } from './settingDials.ts';
 import { signsClearOfFlags, type DressPiece } from './dressArt.ts';
 import { GEN2_STAGES } from './gen2/game.ts';
@@ -485,17 +486,21 @@ function easyStageOn(stage: Stage): Stage {
   // next). A boulder only the full jump's walk rolls is also left where it stands: the way up behind it is walked while its fall still
   // pours (4-3), and only the full jump reached it
   // (when the last pass changed nothing, its walk with the full jump is the stage's, for the flags below)
+  // (a proven plan keeps the answer, where nothing was softened: gen2/kept.ts)
   let reached: readonly number[] | undefined;
   if (stage.proto) {
-    for (let i = 0; i < 3; i++) {
-      const out: HoldOut = {};
-      let n = easyHoldSoften(stage, undefined, out);
-      if (out.frozen) n += easyHoldSoften(stage, out.frozen);
-      if (!n) {
-        reached = out.reach;
-        break;
+    const soften = () => {
+      for (let i = 0; i < 3; i++) {
+        const out: HoldOut = {};
+        let n = easyHoldSoften(stage, undefined, out);
+        if (out.frozen) n += easyHoldSoften(stage, out.frozen);
+        if (!n) return out.reach;
+        noFigure();
       }
-    }
+      return undefined;
+    };
+    if (gen2) reached = reachFigure(stage.platforms, () => soften() ?? (noFigure(), []));
+    else reached = soften();
   }
 
   // fewer animals, and a beat-the-animals goal that asks for fewer (gen2 laid Easy's share already, with the longer tell)

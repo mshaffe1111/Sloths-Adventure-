@@ -1,0 +1,9 @@
+// is a slow build slow by its seed or by its place in the run? the same 30 seeds, then the same again (warm)
+import { spawn } from 'node:child_process'; import { createRequire } from 'node:module';
+const { chromium } = createRequire('/home/user/Sloths-Adventure-/x.js')('playwright'); const S = '/tmp/claude-0/s/782686403084/scratchpad', T = process.argv[2] ?? 'base', K = +(process.argv[3] ?? 6);
+const srv = spawn('npx', ['vite', '--port', '5612', '--host', '127.0.0.1', '--strictPort'], { cwd: `${S}/${T}`, detached: true, stdio: 'ignore' }); const A = [];
+try { for (let k = 0; k < 80; k++) { try { if ((await fetch('http://127.0.0.1:5612/')).ok) break; } catch {} await new Promise((r) => setTimeout(r, 500)); }
+  for (let r = 0; r < K; r++) { const b = await chromium.launch(), p = await b.newPage(); await p.goto('http://127.0.0.1:5612/tools/perf/buildtime.html?stage=1-1'); await p.waitForFunction(() => document.getElementById('s')?.textContent === 'ready', null, { timeout: 120000 }); const first = await p.evaluate(() => window.buildTimes(1, 'normal'));
+    const c = await p.context().newCDPSession(p); await c.send('Emulation.setCPUThrottlingRate', { rate: 4 }); const out = []; for (let q = 0; q < 3; q++) out.push(await p.evaluate(() => window.buildTimes(30, 'normal'))); A.push({ first: first[0], out }); await b.close(); } } finally { process.kill(-srv.pid); }
+const med = (x) => { const s = [...x].sort((a, b) => a - b); return s[s.length >> 1]; }; console.log('the very first build, unthrottled', A.map((a) => a.first.toFixed(0)).join(' '));
+for (let q = 0; q < 3; q++) { const m = Array.from({ length: 30 }, (_, s) => med(A.map((a) => a.out[q][s]))); console.log('pass', q + 1, m.map((x) => x.toFixed(0)).join(' '), '| sum', m.reduce((a, b) => a + b, 0).toFixed(0), 'p95', [...m].sort((a, b) => a - b)[28].toFixed(0)); }

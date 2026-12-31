@@ -15,6 +15,7 @@ const heard = new WeakMap<Sky, number>(), air = () => sound.playWhoosh(), SOUNDS
 const tight = (S: Sky, x: number, w: number, up: boolean) => up || (S.x > x ? x : S.mid * 2 - x) + Math.max(0, w / 2 - S.mid) < 290;
 const skyOf = (g: { rounds: readonly unknown[] }) => (g.rounds[0] as SkyRound).S;
 const EAGLE_CAST: GuardianCast = {
+  /** (she flies through the whole picture, and he goes up in her wind: Dot's card was put elsewhere eight times in one play, right across the screen; on the right hangs the nest) */ corner: 'left',
   rounds: (row, easy) => { const two = row.rounds[1], S = new Sky(EAGLE_SKY, easy ? SKY.easy : SKY.normal, easy, (easy ? two.easyNeed : undefined) ?? two.need ?? row.need); return [0, 1, 2].map((i) => new SkyRound(i, S)); },
   // (the chick's one word hangs at the egg: it is on his head)
   // (with no word up it is asked for by the end title alone, which keeps clear of what it is given: there it is the nest, she lies on the ground. The lead, 12-30: no word stands on the nest)

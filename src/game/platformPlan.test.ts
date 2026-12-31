@@ -153,7 +153,7 @@ test('a stage keeps its thin platforms whatever the scene seed, and different st
   assert.notEqual(planStage(ps, 2, 1).order.join(), planStage(other, 2, 1).order.join());
 });
 
-test("World 7's crumbling tiles take no kit look: Matt's painted crumble frames draw them (crumbleArt.ts), and the plan's mix leaves them out", () => {
+test("the old kit's crumbling tiles take no kit look: the plan's mix leaves them out", () => {
   const trail: Platform[] = [];
   for (let i = 0; i < 24; i++) trail.push(plat(500 + i * 130, 560, 100, 26, { type: 'fragile', style: 'moss_stone', crumbleAfter: 1.2 }));
   const plan = planStage([...trail, ...thinRow(6, 'branch')], 7, 9);

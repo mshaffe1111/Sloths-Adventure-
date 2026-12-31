@@ -251,10 +251,10 @@ export class Guardian {
   /** a tap that nothing answered (guardianPiece.ts): at a guardian without fists. The third in a row, and Dot says so, once in the fight (GUARD.vain) */
   inVain() { const V = this.vain; if (this.part !== 'plays' || V.said) return; V.n = V.since <= GUARD.vain.within ? V.n + 1 : 1; V.since = 0; if (V.n >= GUARD.vain.taps) V.due = GUARD.vain.waits; }
   /** his head is in the picture (guardianPiece.ts, every step): "this one" is said of one who can be seen, and is kept till then (the lead, 12-31) */ sight = true;
-  private readonly vain = { n: 0, since: Infinity, due: 0, lets: 0, kept: false, said: false, /** as she says it: so long already (s) */ up: null as number | null };
+  private readonly vain = { n: 0, since: Infinity, due: 0, lets: 0, kept: false, twice: false, said: false, /** as she says it: so long already (s) */ up: null as number | null };
   /** ... as soon as it is her turn: nobody speaks or is about to, and nothing of his is on its way (a help line would wait there too) */
   private vainly(dt: number) {
-    const V = this.vain; V.since += dt; if (V.up !== null) { if (this.word?.word.text === GUARD.vain.text) V.up = this.word.t; else if (!this.waiting.some((w) => w.word.text === GUARD.vain.text)) { /* (a word for that very moment cut her off, and nobody had read her: once more) */ if (V.up < GUARD.reads.flies + GUARD.reads.hers) { V.said = false; V.due = GUARD.vain.waits; } V.up = null; } }
+    const V = this.vain; V.since += dt; if (V.up !== null) { if (this.word?.word.text === GUARD.vain.text) V.up = this.word.t; else if (!this.waiting.some((w) => w.word.text === GUARD.vain.text)) { /* (a word for that very moment cut her off, and nobody had read her: once more) */ /* (seen a step late, so 0.1 s less; and once more only, whatever comes) */ if (V.up < GUARD.reads.flies + GUARD.reads.hers - 0.1 && !V.twice) { V.twice = true; V.said = false; V.due = GUARD.vain.waits; } V.up = null; } }
     if (V.due <= 0) return; if (!this.sight) { V.kept = true; V.lets = GUARD.vain.lets; return; } /* (kept once, it is kept till it is said: a help of hers and a tip of his took all its time, 2-10) */ if (!V.kept) V.due -= dt; if ((V.lets -= dt) > 0) return; if (this.word || this.waiting.length || this.gap > 0 || this.round.helpWaits || this.round.blind) return;
     V.due = 0; V.said = true; V.up = 0; this.waiting.push({ word: { when: 'help', who: 'Dot', text: GUARD.vain.text }, t: 0 }); this.helps.t = 0;
   }
@@ -290,6 +290,8 @@ export interface GuardianCast {
   wants?(g: Guardian): ReadonlyArray<{ x0: number; x1: number; y0: number; y1: number }>;
   /** (ENG-W6BASKET) where Dot hovers while her card is up (world px), for who asks for the whole room by `wants`: beside Pokey there is no place then, and she hung on the Queen's brow. Unset: beside him */
   stand?(g: Guardian): { x: number; y: number };
+  /** the side of the screen that is emptiest for Dot's card, where it is always the same one (4-10: on the right hangs the nest). Her card chooses its place once for each line and stays there (dotGuidePerch.ts guardianCorner); unset, it looks for itself */
+  corner?: 'left' | 'right';
   /** he only winds up, or shows what is coming, and nothing he does can cost a heart yet. Every guardian of a level says it, and guardianAll.test.ts holds him to it: nobody is hurt in a wind-up, nor by touching him */
   winds?(g: Guardian): boolean;
   /** nobody gets to him: he sits behind lava, or water. Said only of one it is true of: guardianAll.test.ts asks another whether he can be stood against, and this one whether he really cannot */

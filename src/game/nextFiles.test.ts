@@ -109,6 +109,8 @@ test('WHO HE CAME FOR BEFORE WHAT IS TOLD AFTER (the lead, 12-31): no guardian\'
 });
 test('the recorded list: every level of the game, and every file of it is there', () => {
   const Q = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> };
+  // (12-30: two recordings merged line by line left 5-M numbers past the list's end: the game threw on its start screen, and 5-M never got past its loading picture)
+  const past = Object.entries(Q.levels).flatMap(([id, sets]) => (sets.some((l) => l.some((i) => !(i in Q.files))) ? [id] : [])); assert.deepEqual(past, [], 'numbers with no file: never merge this list, record it again (tools/perf/recordfiles.mjs)');
   // (each opens with Pokey's movements, a forest and at least 50 files: the first recording was made with the game's getting ready switched off and held half of it)
   const ids = [...Array.from({ length: 100 }, (_, i) => `${Math.floor(i / 10) + 1}-${(i % 10) + 1}`), '4-D', '5-M', 'S-1'];
   for (const id of ids) for (const set of [0, 1]) { const f = (Q.levels[id]?.[set] ?? []).map((i) => Q.files[i]); assert.ok(f.length >= 50 && (id === '4-D' || f.includes('hero/clips/move-run.webp')) && (/-10$/.test(id) || f.some((n) => n.startsWith('backdrops/'))), `${id} opens with ${f.length} files: tools/perf/recordfiles.mjs`); }

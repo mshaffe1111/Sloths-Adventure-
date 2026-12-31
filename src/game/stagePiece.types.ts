@@ -124,7 +124,7 @@ export interface PieceHost {
    */
   /** (ENG-W6MUD) his arm goes out, as at a tap of his own (9-9: he knocks) */
   fist?(): void;
-  help?(text: string, o: { key: string; at?: { x: number; y: number }; /** what it is about, by any name: `helped` takes it back */ about?: string; /** before any aside: it does not wait out the time between two lines, and a story card that has been read makes way (a child stuck at the first new thing) */ now?: true; /** he is still at the very same place and gets nowhere, and nothing else there helps him: said again however often it was said there (HELP_MAX; the lead, 12-31) */ sits?: true }): void;
+  help?(text: string, o: { key: string; at?: { x: number; y: number }; /** what it is about, by any name: `helped` takes it back */ about?: string; /** before any aside: it does not wait out the time between two lines, and a story card that has been read makes way (a child stuck at the first new thing) */ now?: true; /** he is still at the very same place and gets nowhere, and nothing else there helps him: said again however often it was said there (HELP_MAX; the lead, 12-31) */ sits?: true; /** it shows the way to who has lost his: who stands there all the same hears it again half as often (saidAgain.ts) */ way?: true; /** the sender will say it again by himself after so long (s), if that is more than saidAgain.ts AGAIN.every */ pace?: number }): void;
   /** he has got there: the help about this is done, on the screen or still waiting its turn (late is worse than lost; DIRECT-65). Unset: no guide */
   helped?(about: string): void;
   /** [ENG-W9FIRE] a finger lies on the glass whose tap or swipe over or under a branch may yet come */
@@ -435,6 +435,8 @@ export interface StagePiece {
   mustSee?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** (ENG-W6BASKET) where Dot hovers while her card is up (world px); undefined: beside him, as everywhere */
   guideStand?(): { x: number; y: number } | undefined;
+  /** the side of the screen that is emptiest for Dot's card (GuardianCast.corner) */
+  guideCorner?(): 'left' | 'right' | undefined;
   /** (ENG-W6BASKET) whose face, and whose open words, Dot herself keeps off (world px boxes; GuideView.faces) */
   guideFaces?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** the boxes (world px) of what this piece has LIVE now that may cost him, and its warning (GuideView.dangers): no card is put on one, and one that comes

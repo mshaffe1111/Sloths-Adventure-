@@ -65,6 +65,8 @@ import {
   popupRects,
   weakSpotRect,
   cornerBubble,
+  guardianCorner,
+  hidesFace,
   pokeyRect,
   type BubblePlace,
   type Perch,
@@ -193,6 +195,12 @@ const BUBBLE_FADE_MS = 300;
 const HOP_MS = 180;
 /** ... and stays there at least this long before anything but him, what is live or what it is about moves it */
 const HOP_REST_MS = 2500;
+/** a guardian's face under her card for so long has come to stay: the card gives way, once */
+const FACED_MS = 300;
+/** ... and behind it for so long, his face or Pokey, before it turns faint */
+const FAINT_MS = 400;
+/** where a guardian is met: a hush this long is one for others too, and not only the end of her own line on its way to the page */
+const HUSH_MS = 150;
 /** 3-4's hum, at rest: her middle stays this far inside the screen's side (css px) when her place is no further out than REST_OUT */
 const REST_EDGE = 30;
 const REST_OUT = 70;
@@ -230,6 +238,14 @@ interface Plan {
   /** she is flying after him with her bubble up (hovering, he walked on): it stays where it is, clear, and is not put up again on landing */
   follow?: boolean;
   noPerch?: boolean;
+  /** where a guardian is met: so long (ms) his face has been under her card, and it has given way to it (once for each line) */
+  faced?: number;
+  gave?: boolean;
+  /** so long (ms) somebody has been behind it */
+  hides?: number;
+  /** the screen's width as its place was chosen (css px), and when the phone was turned while it was up */
+  wide?: number;
+  turned?: number;
   /** (Dot's lost help only, lostPointHolds) she hovers by the place the line points at (no perch by it): she IS the pointer, so she stays there for the card (her spot is
    *  screen px, held inside the safe rect) and does not fly back beside him after the settle (sideways the 22%-of-the-screen pull always undid it: ENG-37B, 3-7's lost help) */
   point?: boolean;
@@ -275,6 +291,8 @@ export class GuideRun {
   airMs = 0;
   /** the camera was showing something last frame */
   wasReveal = false;
+  /** so long (ms) it has been on */
+  revealMs = 0;
   /** her card was waiting for a story panel last frame (GuideView.storyPanel, and the breath after it: dotGuide.ts storyWaits) */
   wasStory = false;
   /** the game time (s) a story panel was last up, -1 never: the breath after it is counted from here */
@@ -961,6 +979,14 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         p.sy = toScreenY(v, by.y);
         return p;
       }
+      if (v.met && l.who === 'Dot' && !v.flight) {
+        // (met by a guardian: her card has its one place for this line, guardianCorner, once it is measured; and she by it, or where she has a place of her own)
+        p.mode = 'corner';
+        p.target = null;
+        p.sx = v.facing > 0 ? 40 : v.cssW - 40;
+        p.sy = safe.rect.y0 + 70;
+        return p;
+      }
       if (dotAwayFromGuide(v)) {
         // Dot's own flight: she is the one flying, so her line sits in the band under the top HUD, with no ring
         // (and Dot out in the stage itself, World 4's nets: she is at the knot, so no second Dot by him: GuideView.dotOut)
@@ -1100,12 +1126,16 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     };
 
     /** a boss fight: the corner band (and her spot beside it) */
-    const placeCorner = (p: Plan) => {
+    const placeCorner = (p: Plan, again = false) => {
+      // (where a guardian is met: once for each line. Her card is up before she is, and as she came down by it another place was chosen, right across the screen; only a phone that is turned asks again)
+      if (v.met && p.bub && p.wide === v.cssW && !again) return;
+      p.wide = v.cssW;
       hardNow();
-      const c = cornerBubble(v, run.bw, run.bh, safeNow(), run.hard);
+      const c = v.met ? guardianCorner(v, run.bw, run.bh, safeNow()) : cornerBubble(v, run.bw, run.bh, safeNow(), run.hard);
       p.bub = c.bub;
-      p.sx = c.dot.x;
-      p.sy = c.dot.y;
+      const own = v.met && v.stand ? hoverSpot(v) : c.dot;
+      p.sx = own.x;
+      p.sy = own.y;
       p.placedAt = run.clock;
     };
 
@@ -1270,8 +1300,12 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       run.wasInRoom = inRoom;
       // (a reveal begins with a story aside up: it steps out of the way, and comes back after)
       // (one he has read and left, Showing.away, does not)
-      if (v.reveal && !run.wasReveal && run.queue.cur?.line.kind === 'story') run.queue.stepAside(run.clock);
-      run.wasReveal = v.reveal;
+      // (where a guardian is met every line of hers ends so: the room is hushed for his next word a moment before the page hears that hers is over. Put back in front then, it came up once more for up to 0.1 s: the blink of
+      //  2-10 and 1-10, the lead, 12-31. So there it steps aside only when the hush has lasted)
+      run.revealMs = v.reveal ? run.revealMs + dt : 0;
+      const hushed = v.reveal && (!v.met || run.revealMs > HUSH_MS);
+      if (hushed && !run.wasReveal && run.queue.cur?.line.kind === 'story') run.queue.stepAside(run.clock);
+      run.wasReveal = hushed;
       run.engineNow = latest.current.engine;
       run.lastEnv = { played: v.t * 1000, danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, offFeet: !v.onFeet, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px, py: run.view.py, eyes: needsEyes(run.view),
         // (ENG-DOTQ: a kit line about a thing a line the level lays names just ahead waits behind it, dotTips laidAhead)
@@ -1364,8 +1398,12 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       //  knot's teach begins the frame he reaches the spot, while she is still by him, and stayed placed there: two Dots while she flew up
       //  and picked it. Her flight stage plans every line in the band from its start: unchanged)
       const away = !!v.dotOut;
-      if (away && cur && run.plan && run.plan.mode !== 'pokey') startLine(cur);
+      // (where a guardian is met it has its one place already, whether she is by it or out in the picture: begun anew here, it chose again in every frame of her flight, 1-10)
+      if (away && cur && run.plan && run.plan.mode !== 'pokey' && !(v.met && run.plan.mode === 'corner')) startLine(cur);
       const p = run.plan;
+      // (where a guardian is met her card stays where it is, for all the time of its line: guardianCorner)
+      // (and Pokey's own thoughts there: S-1, where she is away, has nothing else, and they went to and fro as hers did, up to 428 px; 12-31)
+      const stays = !!v.met && !v.flight && !!p && (p.mode === 'corner' || (p.mode === 'pokey' && !p.by));
       // (she stays on her perch a little longer when another line is waiting: not away and back again, DOT-17)
       if (!lit && !cur && run.state === 'there' && run.clock - run.endedAt > (run.queue.size > 0 ? LINGER_MS : LEAVE_AFTER_MS)) {
         run.state = 'leaving';
@@ -1438,7 +1476,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           p.sy = spot.y - 22;
           if (p.bub) p.bub = { ...p.bub, x: run.lastBx, y: run.lastBy };
         }
-        if (p.mode === 'hover' && (!(p.point || p.lit) || out) && !v.flight) {
+        if ((p.mode === 'hover' || (stays && p.mode === 'corner')) && (!(p.point || p.lit) || out) && !v.flight) {
           if (out || dotOnHim(v, p.sx, p.sy)) run.aside = true;
           // (or a guardian's face, or his words, have come under her)
           if (onFaces(v, p.sx, p.sy)) run.aside = true;
@@ -1478,7 +1516,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
             let covered = false;
             // (him: every frame, below, where the card goes up; so the room round him, first in each list, moves nothing here. And a card that
             //  has just been put past him is read a while before the way ahead moves it again, ENG-W5T)
-            if (b && run.clock - run.hopAt > HOP_REST_MS) {
+            if (b && !stays && run.clock - run.hopAt > HOP_REST_MS) {
               const ty = by - BUBBLE_TAG_H;
               hardNow(p);
               for (const h of run.hard) if (h !== run.hard[0] && bx < h.x1 && bx + run.bw > h.x0 && ty < h.y1 && by + run.bh > h.y0) covered = true;
@@ -1616,7 +1654,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
 
       // the bubble: placed once she has landed, beside her
       const bub = bubRef.current;
-      if (p?.mode === 'corner' && cur && !p.bub && run.measuredN === cur.n) placeCorner(p);
+      if ((p?.mode === 'corner' || (p && stays)) && cur && !p.bub && run.measuredN === cur.n) placeCorner(p);
       const there = run.state === 'there' || ((p?.mode === 'pokey' || p?.mode === 'corner') && !!cur) || (run.state === 'flying' && !!p?.follow);
       if (p?.mode === 'pokey' && cur && !p.bub && run.measuredN === cur.n && v.flight) {
         p.bub = { x: Math.max(16, (v.cssW - run.bw) / 2), y: p.sy, tail: 'b', at: 0 };
@@ -1627,7 +1665,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const r = pokeyRect(v, 0);
         return b.x < r.x1 && b.x + run.bw > r.x0 && b.y - BUBBLE_TAG_H < r.y1 && b.y + run.bh > r.y0;
       };
-      if (p?.mode === 'pokey' && p.bub && !v.flight && (p.bubHeld !== held || (held && onHim(p.bub) && now - (p.bubAt ?? 0) > 700))) {
+      if (p?.mode === 'pokey' && !stays && p.bub && !v.flight && (p.bubHeld !== held || (held && onHim(p.bub) && now - (p.bubAt ?? 0) > 700))) {
         const r = pokeyRect(v, 0);
         p.sx = p.by ? toScreenX(v, p.by.x) : (r.x0 + r.x1) / 2;
         p.sy = p.by ? toScreenY(v, p.by.y) : r.y0 + 10;
@@ -1665,8 +1703,27 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const gKey = run.glideN * 8 + MODE_KEY[p.mode], gox = perchCard ? run.dsx : 0, goy = perchCard ? run.dsy : 0;
         const safe = safeNow().rect;
         const keeps = cardKeeps(v, run.keeps);
+        if (stays) {
+          keeps.length = 0;
+          // (the phone turned: at once, and again when the page has laid its own things anew)
+          if (p.wide !== v.cssW) {
+            p.turned = run.clock;
+            placeCorner(p);
+          } else if (p.turned !== undefined && run.clock - p.turned > 300) {
+            p.turned = undefined;
+            placeCorner(p, true);
+          }
+          // (it gives way to his face, or his open words, once: when they have come to stay under it, and are not only passing; and it glides. After that it turns faint while they are there)
+          p.faced = hidesFace(v, run.lastBx, run.lastBy, run.bw, run.bh) && run.trailN === cur.n ? (p.faced ?? 0) + dt : 0;
+          if (!p.gave && p.faced > FACED_MS) {
+            const to = guardianCorner(v, run.bw, run.bh, safeNow(), p.bub);
+            p.gave = true;
+            p.hides = 0;
+            if (to.clear) p.bub = to.bub;
+          }
+        }
         const solid = keeps.length;
-        nextFootholds(v, keeps);
+        if (!stays) nextFootholds(v, keeps);
         let bx = 0, by = 0, hopped = false;
         const showCard = (ms: number) => {
           const x = perchCard ? p.bubDx : p.bub!.x, y = perchCard ? p.bubDy : p.bub!.y;
@@ -1682,8 +1739,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         // carried him there, it moves to the nearest place clear of him, in that same frame
         // (and never on a want's animal or the answer she points at (job 9a): placed clear, a view that then moves (job 7b's frame,
         //  his run) can carry one under it: it is placed again, over the whole safe area, the want boxes in its law)
-        const onWant = cardOnWant(v, bx, by, run.bw, run.bh);
-        const onHimNow = cardOnHim(v, bx, by, run.bw, run.bh);
+        const onWant = !stays && cardOnWant(v, bx, by, run.bw, run.bh);
+        const onHimNow = !stays && cardOnHim(v, bx, by, run.bw, run.bh);
         // (nor on what is live: World 5's butlers walk their boughs, and one walked in under a card already up; nor, at the door, on its words)
         const onKeep = boxOn(keeps, bx, by, run.bw, run.bh, solid);
         // (nor on his next foothold: it gives way before it; put elsewhere for it only when it has been read a while where it is)
@@ -1723,7 +1780,10 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         if (hopped) run.hopAt = run.clock;
         bub.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;
         // (nowhere on the screen was clear of him: faint till it is off him, never a card between him and where he comes down; ENG-W6BASKET)
-        bub.classList.toggle('faint', cardHidesHim(v, bx, by, run.bw, run.bh));
+        // (where it stays, a guardian's room: his face too; and only for one who stays there, not for one who passes: that was a blink in the reading)
+        const hides = cardHidesHim(v, bx, by, run.bw, run.bh) || (stays && hidesFace(v, bx, by, run.bw, run.bh));
+        p.hides = hides ? (p.hides ?? 0) + dt : 0;
+        bub.classList.toggle('faint', hides && (!stays || p.hides > FAINT_MS));
         run.lastBx = bx;
         run.lastBy = by;
         run.trailN = cur.n;

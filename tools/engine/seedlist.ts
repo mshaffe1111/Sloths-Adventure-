@@ -28,6 +28,7 @@ import type { FirstRunLayout } from '../../src/game/gen2/verdicts.types.ts';
 import { createHash } from 'node:crypto';
 import { finishVerdict, probesFinish, type FinishVerdict } from './finishProbe.ts';
 import { listKeep } from './listKeep.ts';
+import { keptSeed, stampBreach } from './keptCheck.ts';
 import { checksWhole, parsePart, partIndexes, wholeListLines } from './listParts.ts';
 
 const id = process.argv[2];
@@ -96,6 +97,10 @@ if (process.argv.includes('--check')) {
     }
     console.log(`seedlist ${id}${tag}: the verdicts refuse ${refused} of ${mine.length} listed seeds${by.size ? `; seeds refused by each name: ${[...by].sort((a, c) => c[1] - a[1]).map(([k, c]) => `${k} ${c}`).join(', ')}` : ''}`);
   }
+  // (the stamp and what the list keeps of its plans' check, kept.ts: the stamp once, then each of `mine`, the short way Play takes beside the
+  // long way, alike in every part on both settings: keptCheck.ts)
+  if (whole) { const stale = stampBreach(id); if (stale) b.push(stale); }
+  at.forEach((j) => { const k = L?.kept?.[j]; if (k !== undefined) b.push(...keptSeed(id, j, k ?? undefined).bad); });
   if (whole && row.firstRun) b.push(...await firstRunBreaches());
   // (a line two rules give in the same words, a repeat inside a part and on the whole list, is said once)
   const lines = [...new Set(b)];
