@@ -14,7 +14,7 @@ const room = { x0: X0, x1: X1, roams: true as const };
 /** and his: it hangs at him the moment he is down on her. (Said as Pokey's it waited behind Dot for two seconds, and she had shaken him off by then: the real game, 12-30) */ export const EXCUSE = 'Excuse me.';
 /** the same, down on her as she skims along the floor */ export const AGAIN = 'Excuse me. Again.';
 /** and what he says to that (the lead's line, 12-30): it hangs at him too, beside the egg on his head */ export const AM_I = "I'm not your mama. ...Am I?";
-/** the egg shakes for a second, and then somebody looks out (s into the end) */ export const HATCH = 3.6;
+/** the egg shakes for a second, and then somebody looks out (s into the end): when her own word is gone, for upright its bubble may reach over the egg */ export const HATCH = 4.2;
 export const EAGLE_ROW: GuardianRow = {
   cast: 'eagle', name: 'Sky Sovereign', won: 'COME UP ANY TIME.', /* (she began with "Nothing climbs my cliffs.") */ need: 2, firstFree: false, /* (no hit is free but the third in a row: her first dive goes beside him, and shows it. The lead, 12-30: an ordinary hand one heart, a child one or two) */ end: { moments: [[HATCH - 1, 'crack'], [HATCH, 'hatch'], [10.6, 'laughs']], lasts: 12 },
   rounds: [{ start: 300, floor: F, room }, { start: 300, floor: F, room, comes: 'stays', need: 3, easyNeed: 2 }, { start: 300, floor: F, room, comes: 'stays', need: 2, easyNeed: 1 }],
