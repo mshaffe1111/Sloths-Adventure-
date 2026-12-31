@@ -15,6 +15,8 @@ const cuts = new Map<Part, HTMLCanvasElement>(); let im: HTMLImageElement | null
 /** his throat runs down to his chest in one line: the plate below it was cut off straight where his chin once lay, and stood out as a flap when he stretched. Once, as the picture is cut out */
 function throat(k: HTMLCanvasElement) {
   const c = k.getContext('2d'); if (!c) return; const line = () => { c.moveTo(111, 108); c.bezierCurveTo(116, 136, 132, 166, 172, 196); }; c.save(); c.globalCompositeOperation = 'destination-out'; c.beginPath(); line(); c.lineTo(k.width, 196); c.lineTo(k.width, 60); c.lineTo(125, 100); c.closePath(); c.fill(); c.restore();
+  // (what is left of the plate is his throat, and lies in the shade as his chest does: paler, it looked like a rest)
+  c.save(); c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(62, 62, 60, .62)'; c.beginPath(); c.moveTo(111, 106); c.quadraticCurveTo(120, 150, 116, 214); c.lineTo(k.width, 214); c.lineTo(k.width, 106); c.closePath(); c.fill(); c.restore();
   c.strokeStyle = INK; c.lineWidth = 4.5; c.lineCap = 'round'; c.beginPath(); line(); c.stroke();
   // (and his back: cut straight from its last scale to its foot, with no line on it, so his outline went out before the shoulder)
   c.beginPath(); c.moveTo(35, 140); c.bezierCurveTo(44, 154, 66, 184, 88, 211); c.stroke();
