@@ -9,7 +9,7 @@
  *   PERF_LAYOUT=5 DRAWCHECK_SCENARIOS=3-1-sky node tools/perf/drawcheck.mjs   (a listed stage's 5th proven layout: run.mjs; the gate plays its own)
  *
  * A GUARDIAN'S LEVEL (W8-PITCH-2, 12-30) is played round by round by the hand that knows him (GuardianCast.knows), and counted twice a second: its name in limits.json `scenarios` is enough. Till then the check held
- * Pokey in the air before round one, and was green for every boss because it never saw one. A boss with no guardian piece (7-10, 8-10 and the old fights) is an error, never a pass: nobody here can play him.
+ * Pokey in the air before round one, and was green for every boss because it never saw one. A boss of another make (7-10, 8-10 and the old fights) is played by tools/perf/bossHands.ts (ENG-W6LEAF, 12-31); one it does not know is an error, never a pass.
  *
  * It plays a small fixed set (the control test mix 14 and five stages) at q0, upright and sideways, 4 spots each, through the perf
  * harness (run.mjs: its own vite on a free port in this repo, every Canvas 2D call counted per call site by instrument.js), and judges
