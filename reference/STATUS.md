@@ -25,6 +25,16 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**12:32 PM, Thu 12-31, lane look.** 0.10.32: run 53002542903 on 69fbfced41, 33 of 38 jobs green, 5 running, none red (CHECKED). The
+helpers' walk of the whole list: all seven shares through, no new red (REPORTED). All seven guardians filmed clean (REPORTED). When green:
+the seven pictures in scratchpad/seven to Matt and the push question; no PR before his word. The lock of 0.10.32 is recorded (1a70613df9).
+- **6-10 (otter):** waits for Matt's yes. I played df21ea55a2: ordinary upright 67 s/4 hearts, child upright 80 s/1, lost sideways 137 s and
+  TWO LIVES lost in course two; cured in 41986cc68c, played again lost sideways: 154 s, all three lives kept, 2 hearts (CHECKED); child upright
+  is being played. Fair, stubborn, pace and the full suite still run at ENG-W6BASKET.
+- **For the release after (base 4b188f305d):** ENG-W6HERD 742209a5d0 (1-1's words and "No fists, Pokey", not in 8-10); W8-PITCH-2: "Close"
+  in a scene from the satchel, three old locks out, 10-10's light at round three, 9-10's fist over the coal; ART-W6's top e68021e47b;
+  ENG-W5H's guardianAll plays the real Easy too (57ba0d774b, was Normal twice; run by hand on 0.10.32: green).
+
 **11:53 AM, Thu 12-31, lane look.** 0.10.31 IS LIVE since 11:45 (CHECKED: run 52995229103 success, gh-pages "Publish bead0e1", pages deployment success; the site's own version and 840 files REPORTED by REL-52). APK and test link done. Matt told.
 0.10.32 PUSHED 11:47: 69fbfced414adccf4d256406b2069d8d7bcefa19 on release-0.10.20 = game 4b188f305d271546d459cdbb98e4d89bf315fda0 (ff10a71fee + "Onward" instead of a second "Back") + REL-52's layer. Full run 53002542903, green expected ~12:40. NO PR before Matt's own "push". Nobody pushes to release-0.10.20.
 CHECKED by me at phone size on ff10a71fee: 1-10 ordinary upright 69 s/5; 2-10 lost upright 166 s/3, child sideways 116 s/5; 3-10 ordinary upright 114 s/5; 5-10 ordinary upright 91 s/5; 9-10 child sideways 159 s/3. On 4b188f305d: 4-10 child sideways 131 s/3, lost upright 205 s/2. S-1 by W8-PITCH-2 on ff10a71fee: 133 s/5 on Easy upright, 109 s/5 sideways (REPORTED). Helpers' walk of the whole list: shares 1, 2, 4, 5, 6 no new red; 3 and 7 due 12:03. Film of 1-10 to 5-10 clean (ENG-W5H), S-1 and 9-10 running.
