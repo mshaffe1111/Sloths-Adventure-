@@ -18,7 +18,7 @@ import { drawAfter, drawRiser, drawWarning, warmRings } from './ringsArt.ts';
 import { HIM, MOVED, RINGS, RISERS, ringsAt, ringsHit, type RingsPhase, type RingsTimes } from './ringsUp.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { pokeTimes, TOES, V } from './theV.ts';
-import { drawRopeTuck } from './heroRope.ts';
+import { drawRopePose, drawRopeTuck } from './heroRope.ts';
 import { drawBurp, drawMeal, drawWake, warmV } from './theVArt.ts';
 
 /** the pool: the water's top, its bed; how far to a side it goes; the banks over the water */
@@ -54,11 +54,13 @@ export const LUNCH = {
   /** out of the water and on to a root (s) */
   out: 0.6,
   /** cross: the second spear's rings begin so long after the first is gone (s) */
-  crossRings: 0.85, again: 0.25, /** and before he begins anew (s) */ cross: 0.3,
+  crossRings: 0.95, again: 0.25, /** and before he begins anew (s) */ cross: 0.3,
   /** a tap by a fruit: it swings so long (s); and he says whose it is, at the most so often (s) */
   swings: 1.4, mine: 5,
   /** so many hearts at one place, and no more */
   most: 2,
+  /** a line of his is read, and has its breath (s) */
+  heard: 3.6,
 } as const;
 
 const HANG = 74, over = (r: Root, what: Food): Hangs => ({ x: (r.a + r.b) / 2, up: r.up - HANG - (FOOD[what].r - FOOD.fig.r) * 0.5, what });
@@ -93,19 +95,21 @@ export class Pokes implements GuardRound {
   }
   step(dt: number, h: GuardHim, tell: GuardTell) {
     if (!Number.isNaN(this.fell)) { /* (the first course is kind: he fished himself out, and that was all) */ tell.missed(this.fell, !this.c.long); tell.cue('fell'); this.fell = NaN; }
-    this.clock += dt; this.t += dt; this.sulks -= dt; { const to = (this.does === 'strolls' ? this.x : this.px) > this.mid ? -1 : 1; this.lean += Math.max(-dt * 4, Math.min(dt * 4, to - this.lean)); } for (const f of this.fruits) f.swung += dt; this.taps(h, tell); const E = Math.max(this.mid - POOL.half + 16, Math.min(this.mid + POOL.half - 16, h.x));
+    this.clock += dt; this.t += dt; this.sulks -= dt; if (this.asks && !this.helpWaits) { this.asks = false; tell.help(true); } { const to = (this.does === 'strolls' ? this.x : this.px) > this.mid ? -1 : 1; this.lean += Math.max(-dt * 4, Math.min(dt * 4, to - this.lean)); } for (const f of this.fruits) f.swung += dt; this.taps(h, tell); const E = Math.max(this.mid - POOL.half + 16, Math.min(this.mid + POOL.half - 16, h.x));
     if (Math.abs(h.x - this.spared) > MOVED || (!h.grounded && !h.hangs && h.vy < 0)) this.spared = NaN;
     if (this.does === 'munches') { this.v *= 0.8; if (this.t >= LUNCH.munch) { const f = this.on!; f.is = 'his'; this.ate = f.what; this.on = null; this.does = 'strolls'; this.t = 0; this.rest = LUNCH.pause[this.easy ? 'easy' : 'normal']; this.here = 0; tell.got(); tell.cue(`ate ${this.fruits.filter((q) => q.is === 'his').length}`); } return; }
     if (this.does === 'pokes') { this.poke(dt, h, tell); return; }
     // (between two he keeps a little way beside, and then he runs in: one sees him come)
     /* (alone till he has moved; but over a fruit he always comes: a child stood there for ever, a step short of it) */ this.rest = Number.isNaN(this.spared) || this.near(h) ? this.rest - dt : Math.max(this.rest, 0.5); const waits = this.rest > LUNCH.runIn, s = this.x < E ? -1 : 1, by = E + s * LUNCH.aside, to = !waits ? E : Math.abs(by - this.mid) < POOL.half - 16 ? by : E - s * LUNCH.aside;
     this.goes(to, waits ? LUNCH.speed : LUNCH.hurry, dt); if (this.rest > 0 || !this.over(h) || Math.abs(this.x - h.x) > LUNCH.at) return;
-    this.does = 'pokes'; this.t = 0; this.since = 0; this.px = this.near(h)?.x ?? h.x; this.side = this.px > this.mid ? -1 : 1; this.high = this.c.long ? this.c.long.reach : POOL.y - h.y + LUNCH.over; this.had = false; this.pokes++; tell.cue(this.second ? 'again' : 'excuse');
+    this.does = 'pokes'; this.t = 0; this.since = 0; this.px = this.near(h)?.x ?? h.x; this.side = this.px > this.mid ? -1 : 1; this.high = this.c.long ? this.c.long.reach : POOL.y - h.y + LUNCH.over; this.had = false; this.pokes++; if (this.second && !tell.told('again')) this.spoke = this.clock; tell.cue(this.second ? 'again' : 'excuse');
   }
   /** the fruit he would rather have: the one Pokey is over, or nearly */
   private near(h: GuardHim) { return this.fruits.find((f) => f.is === 'hangs' && (this.c.long ? Math.abs(f.x - h.x) < LUNCH.wants : this.c.roots.some((r) => [f.x, h.x].every((x) => x - this.mid > r.a - 12 && x - this.mid < r.b + 12)))); }
   /** so many times had since he got one: from the second on nothing more is taken, Flicker says it at once, and the fruit itself shows where */
-  here = 0; private lost(h: GuardHim, tell: GuardTell) { this.here++; const f = nextFruit(this, h.x); if (f) f.swung = 0; if (this.here >= LUNCH.most) tell.help(true); }
+  here = 0; private lost(h: GuardHim, tell: GuardTell) { this.here++; const f = nextFruit(this, h.x); if (f) f.swung = 0; if (this.here >= LUNCH.most) this.asks = true; }
+  /** Flicker never comes right on top of what HE has just said of feet (the lead, 12-31): so long since he began to (s); and his help is asked for, and comes then */
+  private spoke = 0; private asks = false; get helpWaits() { return this.clock - this.spoke < LUNCH.heard; }
   /** a tap by a fruit helps nobody: it swings, and he says whose it is */
   private taps(h: GuardHim, tell: GuardTell) { const n = h.swings ?? 0, was = this.blows; this.blows = n; if (was < 0 || n === was) return; const f = this.fruits.find((q) => q.is === 'hangs' && Math.abs(q.x - h.x) < 80); if (!f) return; f.swung = 0; if (this.clock - this.said > LUNCH.mine) { this.said = this.clock; tell.cue('mine'); } }
   private poke(dt: number, h: GuardHim, tell: GuardTell) {
@@ -136,29 +140,29 @@ export class Pokes implements GuardRound {
 export const LEAP = {
   /** he looks where Pokey is, and goes down till the water is at his nose (s): there he goes, and nowhere else */ looks: { normal: 1.2, easy: 2 }, /** and so long before he goes one eye shuts: THERE it is, wherever Pokey goes now (s) */ locks: { normal: 0.6, easy: 1.1 }, /** up, there, down (s) */ up: 0.3, hangs: 0.4, down: 0.4, /** flat on the water, and he looks who saw it (s); before he looks again */ flat: 0.9, rest: { normal: 0.4, easy: 1.1 },
   /** so near the jackfruit's middle Pokey is over it (px); so wide he comes (px, a side); his point over the place he looked at (px) */ over: 64, half: 30, past: 46, /** the jackfruit swings over to the next bough (s) */ swings: 0.9, /** how far he stands out of the water: at rest, and gone down (px) */ out: 92, low: 58,
-  /** the last picture: he hangs there; the vine lets him down into his chair (s) */ kicks: 2.2, lets: 3,
+  /** the last picture: he hangs there; the vine lets him down into his chair (s) */ kicks: 2.2, lets: 3, /** Pokey goes aside; and hangs there (s) */ goes: 2.6, chair: 8.2,
 } as const;
 /** THE THIRD COURSE: he can be seen, and he sees. He looks at the place, goes down, and leaps THERE. If the jackfruit is in the way, he has that. Twice it holds, and swings to the next bough; the third time he hangs on it */
 export class Leaps implements GuardRound {
   does: 'waits' | 'looks' | 'leaps' | 'flat' = 'waits'; t = 0; x: number; out = 0; clock = 0; at = 0; swung = 9; missed = false; stab = false; to = { x: 0, up: 0 }; top = 0; rest: number = LEAP.rest.normal; leaps = 0; wet = 0; faces: 1 | -1 = 1; readonly mid: number;
   constructor(readonly c: Course, readonly easy: boolean) { this.mid = this.x = c.x; }
-  again() { this.does = 'waits'; this.t = 0; this.x = this.mid; this.at = 0; this.swung = 9; this.jf = this.jt = JACK[0]; this.away = false; this.top = 0; this.lift = null; this.rest = 1; }
+  again() { this.does = 'waits'; this.t = 0; this.x = this.mid; this.at = 0; this.swung = 9; this.jf = this.jt = JACK[0]; this.away = false; this.top = 0; this.lift = null; this.last = NaN; this.rest = 1; }
   /** the jackfruit goes from here to there; `away`: it is out of his reach, and he leaps at Pokey once meanwhile (Easy: never) */
   private jf: { x: number; up: number } = JACK[0]; private jt: { x: number; up: number } = JACK[0]; away = false; /** so many leaps at Pokey before it comes down again */ private free = 0;
   private swing(to: { x: number; up: number }, late = 0) { this.jf = this.jack(); this.jt = to; this.swung = -late; }
   /** where the jackfruit is now (px from the middle, over the water) */
   jack() { const u = Math.max(0, Math.min(1, this.swung / LEAP.swings)), k = u * u * (3 - 2 * u); return u >= 1 ? { x: this.jt.x, up: this.jt.up } : { x: this.jf.x + (this.jt.x - this.jf.x) * k, up: this.jf.up + (this.jt.up - this.jf.up) * k }; }
-  /** the place is fixed: one eye is shut */ locked = false;
+  /** the place is fixed: one eye is shut */ locked = false; /** his body beside the spear, eased (-1..1): on the middle's side */ lean = 1;
   /** where he would leap now: at the jackfruit, if Pokey is over it; else at Pokey */
   private aim(h: GuardHim) { const X = h.x - this.mid, J = this.jack(), on = !this.away && Math.abs(X - J.x) < LEAP.over && POOL.y - h.y > BOUGH - 20; this.to = on ? J : { x: Math.max(-150, Math.min(150, X)), up: POOL.y - h.y + LEAP.past }; this.stab = on; }
   step(dt: number, h: GuardHim, tell: GuardTell) {
-    this.clock += dt; this.t += dt; this.swung += dt; this.shown += dt; const X = h.x - this.mid, S = this.easy ? 'easy' : 'normal';
+    this.clock += dt; this.t += dt; this.swung += dt; this.shown += dt; { const to = this.to.x > 20 ? -1 : 1; this.lean += Math.max(-dt * 5, Math.min(dt * 5, to - this.lean)); } const X = h.x - this.mid, S = this.easy ? 'easy' : 'normal';
     if (this.fell) { this.fell = false; tell.missed(h.x, true); tell.cue('lunch'); }
     if (this.does === 'waits') { this.top = 0; this.out += (LEAP.out - this.out) * Math.min(1, dt * 6); this.x += (this.mid - this.x) * Math.min(1, dt * 3); this.faces = X > this.x - this.mid ? 1 : -1; if ((this.rest -= dt) > 0 || !h.grounded || this.swung < LEAP.swings) return; this.aim(h); this.locked = false; this.does = 'looks'; this.t = 0; this.faces = this.to.x > 0 ? 1 : -1; return; }
     if (this.does === 'looks') { if (!this.locked) { if (h.grounded) this.aim(h); if (this.t >= LEAP.looks[S] - LEAP.locks[S]) { this.locked = true; tell.cue(this.stab ? 'sees' : 'looks'); } } const u = Math.min(1, this.t / LEAP.looks[S]); this.x += (this.mid + this.to.x - this.x) * Math.min(1, dt * 5); this.out = LEAP.out + (LEAP.low - LEAP.out) * Math.min(1, u * 1.5) + (u > 0.45 ? 3 * Math.sin(this.t * 24) : 0); if (u >= 1) { this.does = 'leaps'; this.t = 0; this.missed = false; this.leaps++; this.x = this.mid + this.to.x; } return; }
     if (this.does === 'leaps') {
       const T = this.t, high = this.to.up, k = T < LEAP.up ? 1 - (1 - T / LEAP.up) ** 2 : T < LEAP.up + LEAP.hangs ? 1 : 1 - ((T - LEAP.up - LEAP.hangs) / LEAP.down) ** 2; this.top = Math.max(0, high * k); this.out = Math.max(LEAP.low, this.top - 96);
-      if (this.stab && T >= LEAP.up && !this.missed) { sound.playHitImpact(false); this.missed = true; this.here = 0; tell.got(); tell.cue(`jack ${this.at + 1}`); if (this.at < 2) { this.at++; this.away = !this.easy; this.free = this.at; this.swing(this.away ? { x: JACK[this.at].x, up: AWAY } : JACK[this.at], LEAP.hangs); } else return; }
+      if (this.stab && T >= LEAP.up && !this.missed) { sound.playHitImpact(false); this.missed = true; this.here = 0; tell.got(); tell.cue(`jack ${this.at + 1}`); if (this.at < 2) { this.at++; this.away = !this.easy; this.free = this.at; this.swing(this.away ? { x: JACK[this.at].x, up: AWAY } : JACK[this.at], LEAP.hangs); } else { this.last = 0; return; } }
       if (!this.stab && !this.missed && this.top > 40 && Math.abs(h.x - this.x) < LEAP.half && POOL.y - h.y < this.top && POOL.y - h.y > this.top - 190) { this.missed = true; tell.missed(this.x, this.here >= LUNCH.most); this.here++; this.shown = 0; if (this.here >= LUNCH.most) tell.help(true); }
       if (T >= LEAP.up + LEAP.hangs + LEAP.down) { this.does = 'flat'; this.t = 0; this.top = 0; if (this.away && !this.stab && --this.free <= 0) { this.away = false; this.swing(JACK[this.at]); } if (!this.stab && !this.missed) tell.cue('nobody'); } return;
     }
@@ -166,13 +170,16 @@ export class Leaps implements GuardRound {
   }
   /** FALLEN IN: it costs nothing now, the water is clear. He lifts Pokey out by the scruff and puts him on a bough: he is not lunch */
   private lift: { t: number; x0: number; x1: number } | null = null; private fell = false;
-  places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean; swim?: unknown }): boolean {
+  places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean; swim?: unknown; facing?: number }): boolean {
     if (!this.lift && p.y > POOL.y - 2 && Math.abs(p.x - this.mid) < POOL.half) { const X = p.x - this.mid; this.lift = { t: 0, x0: p.x, x1: this.mid + Math.max(-150, Math.min(150, X)) }; this.wet++; this.fell = true; }
+    if (this.last > LEAP.goes) { if (this.last < LEAP.goes + 0.05) this.side = p.x < this.mid ? -1 : 1; const to = this.mid + this.side * 150, d = to - p.x; p.vy = 0; p.y = POOL.y - BOUGH; p.grounded = true; p.vx = Math.abs(d) < 3 ? 0 : Math.sign(d) * 110; p.x += Math.sign(d) * Math.min(Math.abs(d), 110 / 30); p.facing = p.vx || this.last < LEAP.goes + 0.1 ? (Math.sign(d) || 1) : -this.side; return true; }
     const o = this.lift; if (!o) return false; p.swim = undefined; /* (still a swimmer, the water had him back the moment he stood) */ o.t += 1 / 30; const u = Math.min(1, o.t / 0.7), y1 = POOL.y - this.c.roots[0].up; p.x = o.x0 + (o.x1 - o.x0) * u; p.y = POOL.y - 2 + (y1 - POOL.y + 2) * u - 60 * Math.sin(Math.PI * u); p.vx = 0; p.vy = 0; p.grounded = u >= 1; if (u >= 1) { p.y = y1; this.lift = null; } return true;
   }
-  rests(dt: number) { this.clock += dt; this.t += dt; this.swung += dt; if (this.does !== 'leaps') this.out += (LEAP.out - this.out) * Math.min(1, dt * 2.5); }
+  rests(dt: number) { this.clock += dt; this.t += dt; this.swung += dt; this.last += dt; if (this.does !== 'leaps') this.out += (LEAP.out - this.out) * Math.min(1, dt * 2.5); }
   /** had at this place so often; and s since the fruit last swung to be seen */ here = 0; shown = 9;
-  given() { this.at = 2; this.swung = 9; this.jf = this.jt = JACK[2]; this.stab = true; this.x = this.mid; }
+  /** s since he got it at last (NaN: not yet). While he is let down Pokey goes a little aside on the bough; and then he hangs from it: there is only the one chair */
+  last = NaN; side: 1 | -1 = 1; get hangs() { return this.last > LEAP.chair; }
+  given() { this.last = 0; this.at = 2; this.swung = 9; this.jf = this.jt = JACK[2]; this.stab = true; this.x = this.mid; }
 }
 /** the end, s into it: how far down the vine has let him (0..1) */
 /** the vine springs up with him as the spear sticks (px over the water, the jackfruit's middle), s into the end */
@@ -203,7 +210,7 @@ function drawNoonCourse(c: CanvasRenderingContext2D, layer: string, host: PieceH
   if (layer === 'world') { if (d < 0.6) drawFood(c, 'jack', jx, jy, { hangs: true }); return; }
   if (layer !== 'front') return;
   const point = r.does === 'leaps' && !end ? r.top : 0;
-  const K = 1 + (v.w > v.h ? 0 : 0.35) * (1 - d); drawReaver(c, H.x + (end ? 0 : 34 * K), POOL.y, H.out, { k: K, t, faces: end ? 1 : r.faces, spear: end ? J.up + 26 : point, looks: end ? 'glad' : r.does === 'flat' ? 'put' : r.does === 'looks' && r.locked ? 'aims' : 'up', kicks: H.kicks && end, sits: d, sea: POOL.y });
+  const K = 1 + (v.w > v.h ? 0 : 0.35) * (1 - d); drawReaver(c, H.x + (end ? 0 : 34 * K * r.lean), POOL.y, H.out, { k: K, side: end || r.lean > 0 ? 1 : -1, t, faces: end ? 1 : r.faces, spear: end ? J.up + 26 : point, looks: end ? 'glad' : r.does === 'flat' ? 'put' : r.does === 'looks' && r.locked ? 'aims' : 'up', kicks: H.kicks && end, sits: d, sea: POOL.y });
   if (end && d > 0.5) drawTable(c, r.mid, POOL.y, t, true); if (d >= 0.6) drawFood(c, 'jack', jx, jy, { hangs: true });
   if (r.does === 'leaps' && r.t < 0.45 && !end) drawSplash(c, r.x, POOL.y, r.t / 0.45);
   if (r.does === 'flat' && r.t < 0.6 && !end) drawAfter(c, r.x, POOL.y, r.t / 0.6, 60);
@@ -218,7 +225,7 @@ export const DINER: GuardianCast = {
   // (upright the banks are out of the picture: he stays on the roots, and turned while on a bank he is set on the root by it)
   steps(_dt, host, g) { const v = host.view, p = host.player, R = g.round as Pokes | Leaps, X = p.x - R.mid, s = X < 0 ? -1 : 1, most = 186; /* (sideways the banks are in the picture, and end where it ends: a child walked off out of it and stood there for a minute, W8-PITCH-1 12-31) */ if (v.w > v.h && !(R instanceof Leaps)) { const end = Math.min(340, v.w / 2 - 30); if (g.part !== 'seam' && Math.abs(X) > end) { p.x = R.mid + s * end; if (Math.sign(p.vx) === s) p.vx = 0; } return; } if (Math.abs(X) <= most || g.part === 'seam') return; p.x = R.mid + s * most; if (Math.abs(p.vx) > 0 && Math.sign(p.vx) === s) p.vx = 0; const r = s < 0 ? R.c.roots[0] : R.c.roots.at(-1)!; if (!p.hanging && !R.c.long && p.grounded && p.y > POOL.y - r.up) { p.y = POOL.y - r.up; p.vy = 0; } },
   winds: (g) => { const r = g.round; return !(r instanceof Pokes || r instanceof Leaps) || r.top <= 0; },
-  mouth: (g) => { if (g.round instanceof Leaps) { const H = figure(g); return { x: H.x, y: POOL.y - H.out - 60, head: { x0: H.x - 60, x1: H.x + 60, y: POOL.y - H.out - 16 } }; } const r = g.round as Pokes; const hx = (r.does === 'strolls' ? r.x : r.px) + 33 * (wideNow ? 1.2 : 1.85) * r.lean; return { x: hx, y: POOL.y + (wideNow ? 116 : 186), under: true, head: { x0: hx - (wideNow ? 74 : 104), x1: hx + (wideNow ? 74 : 104), y: POOL.y + (wideNow ? 62 : 90) } }; },
+  mouth: (g) => { if (g.round instanceof Leaps) { const H = figure(g), x = H.x + (g.part === 'end' || g.part === 'over' ? 0 : 40 * g.round.lean); return { x, y: POOL.y - H.out - 60, head: { x0: x - 70, x1: x + 70, y: POOL.y - H.out - 16 } }; } const r = g.round as Pokes; const hx = (r.does === 'strolls' ? r.x : r.px) + 33 * (wideNow ? 1.2 : 1.85) * r.lean; return { x: hx, y: POOL.y + (wideNow ? 116 : 186), under: true, head: { x0: hx - (wideNow ? 74 : 104), x1: hx + (wideNow ? 74 : 104), y: POOL.y + (wideNow ? 62 : 90) } }; },
   look: (g, _p, v) => { const R = g.round as Pokes | Leaps, m = R.mid, wide = v.w > v.h; if (R instanceof Leaps) return { x0: m - (wide ? 330 : SHOWN - 40), x1: m + (wide ? 330 : SHOWN - 40), y0: POOL.y - BOUGH - 118, y1: POOL.y + (wide ? 36 : 130), wide: 1.7, close: 0.5, still: 'both', holds: true, ...(wide ? { near: true as const, foot: 0.96 } : { foot: 0.76 }), rate: 3 }; const top = POOL.y - (R.c.long ? R.c.long.up + 60 : 186 + (wide ? 118 : 150)); return { x0: m - (wide ? 330 : SHOWN - 40), x1: m + (wide ? 330 : SHOWN - 40), y0: top, y1: POOL.y + (wide ? 96 : 150), wide: 1.7, close: 0.5, still: 'both', holds: true, ...(wide ? { near: true as const, foot: 0.93 } : { foot: 0.72 }), rate: 3 }; },
   flicker: () => bug,
   draw(c, layer, host, g) {
@@ -267,7 +274,7 @@ export const DINER: GuardianCast = {
     const on = r.c.roots.find((q) => X > q.a - 14 && X < q.b + 14), end = on ? (goes > 0 ? on.b - X : X - on.a) : 99; return end < 26 ? { goes, jump: true } : { goes };
   },
   /** (hanging still as the spear comes up, his toes are up: theV.ts) */
-  hero(c, host, g) { const r = g.round, p = host.player; return r instanceof Pokes && !!p.hanging && r.does === 'pokes' && (p.clawStill ?? 0) >= TOES.still && Math.abs(r.px - p.x) < 60 && drawRopeTuck(c, p, host.t, 1); },
+  hero(c, host, g) { const r = g.round, p = host.player; if (r instanceof Leaps && r.hangs) return drawRopePose(c, 'f1', p.x, POOL.y - BOUGH + 26, 0.06 * Math.sin(host.t * 2.2)); return r instanceof Pokes && !!p.hanging && r.does === 'pokes' && (p.clawStill ?? 0) >= TOES.still && Math.abs(r.px - p.x) < 60 && drawRopeTuck(c, p, host.t, 1); },
 };
 const heard = new WeakMap<Guardian, string>(), seen = new WeakMap<Guardian, { phase: RingsPhase; does: Does }>();
 GUARDIANS.diner = DINER;
