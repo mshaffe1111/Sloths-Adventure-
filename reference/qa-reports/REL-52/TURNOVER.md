@@ -1,0 +1,56 @@
+# REL-52, the release lane: turnover note (12-30, 12:27 PM ET)
+
+## Where things stand
+- **0.10.27, "Everybody to bed (8-7 and 8-8)"**, PR #104, merged 12-26 4:47 PM, main `b0cafde91458c9e906c05f05bcfc17f74ac251ad` (its tree is the tested `59f8dc8d1`). APK `sloths-adventure-0.10.27-72.apk` out 4:52 PM, checked. Website: publish run 52013451198 green, gh-pages `af55e195a` 5:55 PM holds 0.10.27 and every file its stage list names; the last step, "pages build and deployment", success 6:17 PM: LIVE. Text: `next/PR-0.10.27.md`.
+- **0.10.28, "Up past bedtime" (8-1, 8-2, 8-3, 8-4, 8-6)**: frozen at `7f130bdda9e45a2f321fa63326b6628523b7d2da` on `t-eng-w6a` (tree `9115956041cfadd4f9fe31158ce462164322e886`), read, my yes given. Full run 52021024355 green 6:42 PM, 37 of 37. **PR #105, merged by Matt 7:13 PM**, main `e99c7d5618a473f6ce145f4c31ded30f8db1e089`, its tree the frozen one. APK `sloths-adventure-0.10.28-73.apk` out 7:17 PM, checked. **Website NOT out:** run 52029964590 cancelled 8:04 PM: `gates / rolled (1)` hung 30 minutes in GitHub's own download of the repository, no test ran, all else green; the site still serves 0.10.27. Cure: re-run the failed job (Matt's or the lead's word; not mine to start), then watch it to "pages build and deployment" success. For later: the download step wants a limit of its own and one retry. Text: `next/PR-0.10.28.md`.
+- **0.10.29, "Almost morning" (8-5, 8-9, 8-10; 8-1 kinder), LIVE**: PR #106, merged by Matt 12-27 9:45 PM, main `4b212821e69bde67614bc859b47349aa5072edbd`, its tree the frozen one (`a542c92a9831545232da9115882ae0ce485567a0`). APK `sloths-adventure-0.10.29-74.apk` out 9:49 PM, checked (218,124,823 bytes, sha256 91c2ea92e197881b90f1d7a7b9b4046a57996094bab9d0f07e614d50f3c68094). Website: publish run 52211821489 green, gh-pages `4ba78174c`, live 10:36 PM, checked.
+- Before it: 0.10.26 PR #103 (`b1670be5fa1bc4610ffd698127ad79426233b890`), 0.10.25 PR #102, both 12-25.
+- For later, seen on 0.10.27 and 0.10.28: 8-8 fetches four sunrise pictures it never shows (417 KB); the clip check opens no World 8 stage by itself: 12-26 I put its judge on the end cards of 8-1, 8-2, 8-3, 8-4 and 8-6 on `7f130bdda`, no breach (`tools/release/cards.sh`; the same for 8-5, 8-9, 8-10 in 0.10.29); the lives sign's leaf stands slightly off the left edge upright at 390 px where a goal bar hangs (old).
+
+## NEXT STEP (12-30, 12:27 PM ET)
+0. **0.10.30 "Hot feet": the lead's GO is given (12:15 PM).** All five levels played and in. The head is release-0.10.20 with the version commit; its full run on GitHub starts with the push without [skip ci]. Then: watch the run, tell the lead every red at once; green: fill the hash and the run into `next/PR-0.10.30-DRAFT.md`. THE LEAD opens the pull request, never I; Matt merges. Then the APK and `tools/release/pub.sh <merge commit>`.
+1. **The base of 0.10.30 is this branch** (`w9base/README.md`: what is in it, what each level owes, what is out on purpose). Next: join 9-8, 9-3 (with 9-4's newest), 9-2 and 9-1 one at a time, each only at a hash the LEAD has said is "played" (their ruling, 12-28; the lane's word alone is not enough; 9-8's 11198b24 is withdrawn, it can freeze; and 9-8 only at a hash WITHOUT the touch change: `git merge-base --is-ancestor c660bb5d2f <hash>` must say no): `w9base/w9tree.sh <ref>` in a spare worktree, then `w9lost.sh`, by hand what is left, `w9done.sh`, and `w9mute.py <tree> <every lane> <main>` (code of a lane behind a comment in the tree: it happened). Then the level's place, its tests, the live levels against main (`w9lock2.sh`), World 6's claw levels to the pixel at 9-3's and 9-4's join (`samePlay.mts`), the levels' file lists recorded anew, one toy page built, pictures in the real app. Release only on Matt's "push"; no pull request before the lead says so.
+2. After the release (the lead): which steps of the gates job need the whole history, and a short download for the rest; `candidate.yml` and `build-apk.yml` have no limit on theirs; the old generators of Worlds 6, 7 and 8 together, first thing after 0.10.30 (`oldgen/README.md`); 8-10's leftover door, its floor and the tune with it.
+
+## Before every push that starts a run (agreed with ENG-W6A, 12-26)
+They push the tree with [skip ci] and send the hash; I run the quick gates on it, about 5 minutes, and only on my word comes the push without [skip ci]: tsc, generality, known lists, **timecheck**, roadmap, artcheck, shardproof, inventory, coverage, the version and list tests, and `filelist.mjs <dist> --walk`.
+
+- **Learned on 0.10.27:**
+  - Two right changes to what Dot says cancelled each other at the join; no test of either lane could see it. A join of two such changes is tried on the page with REAL falls (`tools/release/help.mjs`, `easy.mjs`): put him over the water and let the game's own step take the life; a life taken from outside the step proves nothing.
+  - A new rule that measures a way (petals, starts) is asked on the level it was written for AND on what it does not see: 8-7 had no petal, green everywhere, because start and exit stand together.
+  - When a stage becomes hand-made, search its number in every test's list before the run (`grep -rn "'8-8'" src --include=*.test.ts`), also in `gen2/`.
+
+- **Learned after 0.10.29's merge:** I wrote a new watch for the website though `tools/release/pub.sh` was there; mine looked for eight letters of the hash, the publication carries seven, and it would have told me nothing: 7 minutes late. The watch is `pub.sh`, never a new one.
+- **Learned on 0.10.29** (its first run: six red jobs, seven causes; none of them in my quick gates, which ask about files, lists and types, not about play):
+  - A new hand-made level owes three things nobody asks for before the full run: a played hand (`tools/inspect/wayHands.ts`), a row in the pace meter (`wayMovers.ts`), and `flowerReach`, `labelSafe`, `handMadePace`, `stageQuality`. Run those four on every new level before the join.
+  - When the last level of a kind goes (a rolled stage, a dark zone), search the tests that need one to exist, not only those that name it.
+  - A limit on a slow thing is set by its slowest good day, not its usual one: 8 minutes cut off a download that was only slow. And a time measured here is not GitHub's.
+  - A test that opens a browser goes into a job that has one.
+- **Learned on 0.10.28** (its first run had three red jobs, four causes; two of them the quick gates above would have shown in minutes):
+  - A new file in `src/assets/pickups/` goes on EVERY level's picture list; only the walk sees that it is missing.
+  - Any change to how the engine moves him, however small, remakes 1-1's record of the test players: 7 of 320 runs moved by the thin-floor cure alone. Make the record again and say which bound was, or was not, touched.
+  - When an old level is replaced, its seeds go too (`seeds.test`): curate again in the same join.
+
+## What the release lane does after the merge, in this order
+1. `git fetch origin main`; main's tree must be the frozen commit's tree (`git rev-parse <hash>^{tree}` of both).
+2. Two runs start by themselves: "Publish game to the gh-pages branch" and "Build Sloths Adventure Android APK". Never dispatch either.
+3. The APK is up after about 4 minutes: name, size, sha256 against GitHub's, `unzip -t`, version inside, none of the website's own files in it (`tools/release/apk25.sh`; set RUN and the version).
+4. The website is live after about 47 minutes: publish run green, gh-pages' commit "Publish <hash>", the version in its index file, every name in `stage-files.json` there, the pages deployment "success" (`tools/release/pub.sh <merge commit>`, `live.sh`). The second pages run always says "cancelled".
+5. One line to the lead for each. [skip ci] on every lane's push till it is live.
+
+## Waiting
+- **Matt's word:** the packed test page (it makes room for more files on it) may go to a branch of its own, `t-eng-linkpack`. Kept as `next/linkpack-on-d9f4d8650.patch`; it was cut on an old head and must be fitted to main first. The page stood at 433 files on 0.10.25, its limit is 480 with 40 kept free.
+- **For later, seen on the way:** 7-4's slide costs an ordinary thumb hearts, two about a second apart; `lateCut` makes a new 1 x 1 canvas each frame while it cuts; `pondRoom` clears every stage warning, safe only while 2-2 alone has such ponds; 5-1's gaps show the soft-focus background as a blurry pink shape; BOTS.md does not yet say that the expert is over the bound on layouts 1 to 40.
+
+## Learned
+- **Rebuild the joined tree from its recipe with other hands.** Joins 1 to 22 of 0.10.25 came out to the same tree hash; a wrong step shows at once.
+- **A list that is recorded goes stale in two ways:** a new thing is missing, and an old thing stays. A check that sees only the first calls the second green. Ask both directions.
+- **When a rule changes in the same join that needs it, say so in the release text,** with the number under the old rule beside the new one, however good the reason is.
+- **A tape for `tapeplay.mjs`:** the page's `?layout=N` is variant N + 1, `botTape.ts`'s last number is the variant.
+- **`window.__engine` is in the development server only,** not in a build: sound and turning checks need `npx vite`, the save check the store build.
+- **Two wordings of one thing in one hour cross each other.** Give a patch a sign by which the right one is known (its first line), and name the dead hash.
+- **Read the clock before writing a time.** Mine ran ahead by a minute or two several times.
+- **Each full checkout is 5.7 GB** of about 14 free: three at most, and remove the builds.
+
+## Tools kept
+`tools/release/`: `second.sh` (lines lost in merges), `whole.sh` with `one.sh` (a resumable list of test files), `pub.sh`, `live.sh`, `apk25.sh`, `watch25.sh`, `run26.sh` (a run's end or its first red), `asks.mts.txt` (does a level draw a sheet its list lacks), `v67.mts.txt` (the level check on hand-made levels), `ver26.py.txt`. They name this container's scratch folder: change `SP` first. `next/play-store/` has the save, sound and turning checks, `next/held-thumb/` the held thumb on the page.

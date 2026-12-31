@@ -1,0 +1,33 @@
+upright   top    tap 0.07 s                   known   70   (a) moves  133 /  138   (b) safe  299 /  304   RED
+upright   top    tap 0.12 s                   known  120   (a) moves  177 /  181   (b) safe  343 /  347   RED
+upright   top    tap 0.2 s                    known  200   (a) moves  264 /  267   (b) safe  431 /  434   RED
+upright   top    tap 0.12 s, slides 25 px     known  120   (a) moves    - /    -   (b) safe    - /    -   NOTHING 6 of 6   RED
+upright   top    swipe                        known   12   (a) moves    - /    -   (b) safe    - /    -   NOTHING 6 of 6   RED
+upright   top    swipe, thumb steering        known   12   (a) moves    - /    -   (b) safe    - /    -   NOTHING 6 of 6   RED
+upright   top    second thumb, first steers   known    0   (a) moves  175 /  201   (b) safe  341 /  367   RED
+upright   top    tap 30 ms after steering     known  100   (a) moves    - /    -   (b) safe    - /    -   NOTHING 6 of 6   RED
+upright   under  tap 0.07 s                   known   70   (a) moves  126 /  137   (b) safe  326 /  337   RED
+upright   under  tap 0.12 s                   known  120   (a) moves  179 /  181   (b) safe  378 /  381   RED
+upright   under  tap 0.2 s                    known  200   (a) moves  251 /  262   (b) safe  451 /  462   RED
+upright   under  tap 0.12 s, slides 25 px     known  120   (a) moves    - /    -   (b) safe    - /    -   NOTHING 6 of 6   RED
+upright   under  swipe                        known   12   (a) moves  182 /  184   (b) safe  382 /  382   RED
+upright   under  swipe, thumb steering        known   12   (a) moves  195 /  198   (b) safe  395 /  398   RED
+upright   under  second thumb, first steers   known    0   (a) moves  157 /  165   (b) safe  357 /  365   RED
+upright   under  tap 30 ms after steering     known  100   (a) moves    - /    -   (b) safe    - /    -   NOTHING 6 of 6   RED
+sideways  top    tap 0.07 s                   known   70   (a) moves  137 /  138   (b) safe  303 /  304   RED
+sideways  top    tap 0.12 s                   known  120   (a) moves  171 /  177   (b) safe  337 /  343   RED
+sideways  top    tap 0.2 s                    known  200   (a) moves  250 /  268   (b) safe  416 /  434   RED
+sideways  top    tap 0.12 s, slides 25 px     known  120   (a) moves    - /    -   (b) safe    - /    -   NOTHING 6 of 6   RED
+sideways  top    swipe                        known   12   (a) moves    - /    -   (b) safe    - /    -   NOTHING 6 of 6   RED
+sideways  top    swipe, thumb steering        known   12   (a) moves    - /    -   (b) safe    - /    -   NOTHING 6 of 6   RED
+sideways  top    second thumb, first steers   known    0   (a) moves  182 /  186   (b) safe  348 /  353   RED
+sideways  top    tap 30 ms after steering     known  100   (a) moves    - /    -   (b) safe    - /    -   NOTHING 6 of 6   RED
+sideways  under  tap 0.07 s                   known   70   (a) moves  125 /  128   (b) safe  325 /  328   RED
+sideways  under  tap 0.12 s                   known  120   (a) moves  186 /  189   (b) safe  380 /  386   RED
+sideways  under  tap 0.2 s                    known  200   (a) moves  263 /  266   (b) safe  463 /  466   RED
+sideways  under  tap 0.12 s, slides 25 px     known  120   (a) moves    - /    -   (b) safe    - /    -   NOTHING 6 of 6   RED
+sideways  under  swipe                        known   12   (a) moves  182 /  183   (b) safe  382 /  383   RED
+sideways  under  swipe, thumb steering        known   12   (a) moves  182 /  199   (b) safe  382 /  399   RED
+sideways  under  second thumb, first steers   known    0   (a) moves  152 /  164   (b) safe  351 /  364   RED
+sideways  under  tap 30 ms after steering     known  100   (a) moves    - /    -   (b) safe    - /    -   NOTHING 6 of 6   RED
+done

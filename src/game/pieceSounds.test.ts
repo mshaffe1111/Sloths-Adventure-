@@ -36,10 +36,20 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['theVPiece', 'Knock', 1, 'the V burps (was the mushroom\'s boing)'],
   ['tidePiece', 'Knock', 1, 'the mast stands up, or lies down (was a rock that lands: it is wood)'],
   ['turnPiece', 'Knock', 1, 'the wheel comes round (was a rock that lands)'],
+  // World 9
+  ['stickPiece', 'Bounce', 3, 'the stick springs him up, so does a big soft belly, and so do the paws of who he walks into'],
+  ['stickPiece', 'Jump', 1, 'he hops over a gap or up a step on his way back to the canes: his own jump, as everywhere'],
+  ['stickPiece', 'Knock', 2, 'his head against a low rock, by a bounce or by his own push: a knock, both'],
+  ['stickPiece', 'LeafPickup', 1, 'the stick touches soft earth and shows a leaf: it rustles'],
+  ['stickPiece', 'VineGrab', 2, 'he snaps a new stick off the tree, or pulls one out of the stand, as he passes or as he comes back for it: green wood'],
+  ['twoHandsPiece', 'Bounce', 1, 'he bounces on his stick, higher each time (World 9, a gray toy\'s stand-in for 9-1\'s own)'],
+  ['visitPiece', 'Knock', 1, 'he knocks at a door: it is a knock (World 9)'],
+  ['visitPiece', 'RockFalls', 1, 'a whole speech falls down behind the door, once: a stand-in for a great heap of paper (World 9, a gray toy)', 9],
   // World 7
   ['browRoom', 'Knock', 2, 'a stone set in its notch, with its own note; one that slides back (were a landing rock, grit)'],
   ['ceilingPiece', 'RockFalls', 1, 'the stone comes down off the ceiling and lies on the floor: he has to jump into each', 0.6],
   ['ceilingPiece', 'RockWarn', 1, 'it cracks: the grit that comes before the stone'],
+  ['behindHimPiece', 'Knock', 2, 'a gate of bars comes down again as its lantern goes out; the end of a seesaw comes down and nobody is on the other (World 9)'],
   ['ceilingPiece', 'Knock', 2, 'his head against it; the crack itself (were a landing rock)'],
   ['chairWallPiece', 'Knock', 3, 'a chair goes in or out, a lone one stays, a fallen one is pushed (were a landing rock, claws on bark)'],
   ['climbStonesPiece', 'Knock', 1, 'a stone slides out: every step of his way up (was a landing rock)'],
@@ -75,6 +85,10 @@ const SAYS: ReadonlyArray<readonly [piece: string, word: Word, n: number, why: s
   ['twoBodiesPiece', 'VineGrab', 1, 'the vine is down'],
   ['twoBodiesPiece', 'Knock', 1, 'it sits (was a landing rock)'],
   ['waysPiece', 'Knock', 3, 'a stone is out, it is shut, the door (were a landing rock)'],
+  // World 9 (ENG-W5G, 12-25: gray sketch, chosen by what they say; no ear has judged them on the page yet)
+  ['risePiece', 'Knock', 5, 'his head at a crust, each time; it breaks, with its own crumble; the ocelot sticks fast; and bumps his head on the last floor; and whoever copies him knocks on a roof the ocelot sits in, and nothing gives'],
+  ['risePiece', 'RockWarn', 2, 'the last floor cracks and holds: the grit; and the last chimney growls before it catches fire: a warning, as the recording says'],
+  ['risePiece', 'Bounce', 2, 'pop: the ocelot leaves his hole; and he catches Pokey, who falls on him, and throws him up: soft and round'],
   // World 8's toys
   ['alongPiece', 'Knock', 3, 'his hands close on her feet; he pushes her off; she sits down on the ground, plump'],
   ['mothQuietPiece', 'Knock', 2, 'his hands close on her feet; he lets go'],
