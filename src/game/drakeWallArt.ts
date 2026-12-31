@@ -3,10 +3,10 @@ import { cachedRadialGradient } from './gradCache.ts';
 import { FLOOR, type FloorRound } from './drakeFloor.ts';
 import { TURN, type TurnRound } from './drakeTurn.ts';
 import { drawFx, fxFrame, warmTouchFx } from './bossFx.ts';
-import { drakeBody, drakeHead, drakeBack, drakePeek, fire, lair, lava, loadDrake, rock, room, type DrakePose } from './drakePaint.ts';
+import { drakeBody, drakeHead, drakeBack, drakePeek, fire, lair, lava, loadDrake, rim, rock, room, type DrakePose } from './drakePaint.ts';
 import { END, type EndScene } from './drakeEnd.ts';
 import { drawDrakeSits, loadDrakeSmall } from './drakeSmall.ts';
-import { hoardLava, hoardThing } from './drakeHoardPaint.ts'; // (ART-W6: the pile, the lava, its shores)
+import { hoardLava, hoardShore, hoardThing, loadHoard } from './drakeHoardPaint.ts'; // (ART-W6: the pile, the lava, its shores)
 import { STILL, WALL, type WallRound } from './drakeWall.ts';
 import { coalUp, TAP } from './tapCoal.ts';
 
@@ -49,12 +49,12 @@ function stone(c: C2, x: number, y: number, k: number, a = 0) { if (hoardThing(c
 
 /** behind all of it: his room; and the toy's gray blocks as World 9's rock. `x0`: where Pokey's floor begins */
 export function drawRoom(c: C2, q: WallRound, v: { x: number; y: number; w: number; h: number }) { lair(c, v, q.row.floor); }
-export function drawRock(c: C2, q: WallRound, v: { x: number; y: number; w: number; h: number }, x0: number, /** the lava has come over his floor: there it is open */ f?: FloorRound) { const R = q.row, F = R.floor, b = v.y + v.h + 10, far = R.x - WALL.w / 2 - 2; rock(c, v.x - 10, F, f && f.spill > 0.4 ? f.stones[0].x - FLOOR.w / 2 - 14 : R.edge, b); rock(c, far, F, v.x + v.w + 10, b); /* (his hall goes on; three black pillars say how far Pokey can go) */ for (const [d, h] of [[-92, 118], [-22, 104], [-56, 168]] as const) room(c, 'pillar', x0 + d, F + 5 - h / 2, h * 0.36, h); }
+export function drawRock(c: C2, q: WallRound, v: { x: number; y: number; w: number; h: number }, x0: number, /** the lava has come over his floor: there it is open */ f?: FloorRound, /** it opens, or closes: the ash on its edge is laid on what stands (parts) */ shifts = false) { const R = q.row, F = R.floor, b = v.y + v.h + 10, far = R.x - WALL.w / 2 - 2; rock(c, v.x - 10, F, f && f.spill >= (loadHoard() ? SPILLS : 0.4) ? f.stones[0].x - FLOOR.w / 2 - 14 : R.edge, b, shifts ? null : 'top'); rock(c, far, F, v.x + v.w + 10, b); /* (his hall goes on; three black pillars say how far Pokey can go) */ for (const [d, h] of [[-92, 118], [-22, 104], [-56, 168]] as const) room(c, 'pillar', x0 + d, F + 5 - h / 2, h * 0.36, h); }
 /** behind Pokey: the lava, him, the wall */
 export function drawWall(c: C2, q: WallRound, L: WallLook, t: number, f?: FloorRound | TurnRound) {
-  const R = q.row, F = R.floor, far = R.x - WALL.w / 2 - 2, turn = f && 'part' in f ? f : undefined, floor = f && !('part' in f) ? f : undefined; if (turn && turn.firm < 1) cools(c, turn, t); const S = turn?.scene.on ? turn.scene : undefined, dx = -(S?.come ?? 0); const pose = S ? poseEnd(S, L) : turn ? poseOf(turn, L) : floor ? poseOver(floor, L) : undefined, lift = pose?.lift ?? 0;
+  const R = q.row, F = R.floor, far = R.x - WALL.w / 2 - 2, turn = f && 'part' in f ? f : undefined, floor = f && !('part' in f) ? f : undefined; const v = shifting(f), shifts = v > 0 && parts(c, R, v, t); const S = turn?.scene.on ? turn.scene : undefined, dx = -(S?.come ?? 0); const pose = S ? poseEnd(S, L) : turn ? poseOf(turn, L) : floor ? poseOver(floor, L) : undefined, lift = pose?.lift ?? 0;
   // (lava, gray as all is: light, and it moves. His floor's edge is before it)
-  const all = !!floor && floor.spill >= 1 && spilt(c, floor, t, far); /* (it lies over his whole floor: then it is one lava, and one picture) */
+  const all = shifts || (!!floor && floor.spill >= SPILLS && spilt(c, floor, t, far)); /* (it lies over his whole floor: then it is one lava, and one picture) */
   const hot = all || hoardLava(c, R.edge, far, F + 9, 460, F, t, floor && floor.spill > 0 ? 'right' : 'both', floor?.spill ?? 0) || lava(c, R.edge, far, F + 9, 460, t); if (!hot) { c.fillStyle = G.lava; c.fillRect(R.edge, F + 12, far - R.edge, 300); } c.strokeStyle = hot ? 'rgba(0, 0, 0, 0)' : '#f0f0f4'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); for (let x = R.edge + 5; x < far - 3; x += 4) { const y = F + 13 + 3.5 * Math.sin(x * 0.2 + t * 3); if (x === R.edge + 5) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke();
   if (floor && floor.spill > 0 && !all) spilt(c, floor, t);
   if (S && S.black > 0) { c.globalAlpha = S.black; if (!room(c, 'slab', (R.edge + far) / 2, F + 9, far - R.edge + 34, 26)) { c.fillStyle = '#33333b'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.roundRect(R.edge - 2, F, far - R.edge + 4, 20, 5); c.fill(); c.stroke(); } c.globalAlpha = 1; }
@@ -74,9 +74,9 @@ export function drawWall(c: C2, q: WallRound, L: WallLook, t: number, f?: FloorR
 }
 /** before him: the coal, its shadow and light, what flies */
 export function drawCoal(c: C2, q: WallRound, L: WallLook, t: number) {
-  const o = q.coal, F = q.row.floor, lies = o.phase === 'spot' && q.still > STILL.after, y = lies ? F - TAP.r : o.y, on = o.phase !== 'wait' && o.phase !== 'away', live = 1 - q.dark;
-  if (on) {
-    const k = o.phase === 'come' ? Math.min(1, o.t / o.arc.T) : 1 - Math.min(1, coalUp(o, F) / 160), sx = o.phase === 'come' ? o.arc.x1 : o.x; if (o.phase !== 'home') { c.fillStyle = 'rgba(16, 16, 22, .4)'; c.beginPath(); c.ellipse(sx, F + 3, TAP.r * (0.5 + 0.7 * k), 3 + 3 * k, 0, 0, 7); c.fill(); }
+  const o = q.coal, F = q.row.floor, lies = (o.phase === 'spot' && q.still > STILL.after) || q.fades > 0, y = lies ? F - TAP.r : o.y, on = o.phase !== 'wait' && o.phase !== 'away', live = 1 - q.dark;
+  if (on && q.fades < 1) {
+    const a0 = c.globalAlpha; c.globalAlpha = a0 * (1 - q.fades); const k = o.phase === 'come' ? Math.min(1, o.t / o.arc.T) : 1 - Math.min(1, coalUp(o, F) / 160), sx = o.phase === 'come' ? o.arc.x1 : o.x; if (o.phase !== 'home') { c.fillStyle = 'rgba(16, 16, 22, .4)'; c.beginPath(); c.ellipse(sx, F + 3, TAP.r * (0.5 + 0.7 * k), 3 + 3 * k, 0, 0, 7); c.fill(); }
     const sw = q.swells, fat = 1 + 0.42 * sw; /* (let past too long: it swells, shivers, and bursts) */ glow(c, o.x, y, (46 + 5 * Math.sin(t * 7)) * (1 + 0.9 * sw), live * (lies ? 0.55 : 1)); c.save(); c.translate(o.x + (sw > 0 ? (1 + 2.6 * sw) * Math.sin(t * 57) : 0), y - 6 * sw); c.scale(fat, fat);
     const V = Math.hypot(L.vx, L.vy), a = V > 40 ? Math.atan2(-L.vy, -L.vx) : -Math.PI / 2, long = TAP.r * (1.2 + Math.min(1.5, V / 280)) * (lies ? 0.75 : 1) * live; if (long > 2 && !fire(c, 0, 0, a + 0.12 * Math.sin(t * 19), long * 1.7, TAP.r * 2.1 * Math.min(1, live + 0.2), t)) { c.save(); c.rotate(a + 0.12 * Math.sin(t * 19)); c.fillStyle = '#ffcf8a'; c.beginPath(); c.moveTo(0, -TAP.r * 0.85); c.quadraticCurveTo(long * 0.7, -TAP.r * 0.7, TAP.r * 0.5 + long, 0); c.quadraticCurveTo(long * 0.7, TAP.r * 0.7, 0, TAP.r * 0.85); c.fill(); c.restore(); }
     c.scale(2 - L.squash, L.squash); c.rotate(o.x / (TAP.r * 2.4)); if (room(c, 'coal0', 0, 0, TAP.r * 2.25)) { if (sw > 0) { c.globalAlpha = sw * (0.75 + 0.25 * Math.sin(t * 40)); room(c, 'coal1', 0, 0, TAP.r * 2.25); c.globalAlpha = 1; } if (live < 1) ash(c, 1 - live); } else { c.fillStyle = G.rock; c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); for (let i = 0; i < 9; i++) { const A = (i / 9) * Math.PI * 2, d = TAP.r * (i % 2 ? 0.92 : 1.05); if (i) c.lineTo(Math.cos(A) * d, Math.sin(A) * d); else c.moveTo(d, 0); } c.closePath(); c.fill(); c.stroke(); if (live > 0) { c.globalAlpha = live; c.strokeStyle = '#ffb454'; c.lineWidth = 3.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(-12, -3); c.lineTo(-3, 2); c.lineTo(1, -7); c.lineTo(10, -5); c.moveTo(-3, 2); c.lineTo(3, 11); c.stroke(); c.globalAlpha = 1; } } c.restore();
@@ -87,7 +87,7 @@ export function drawCoal(c: C2, q: WallRound, L: WallLook, t: number) {
 
 /** the lava over his floor, and three stones in it: black holds, red (light, cracked, it shakes under him) does not; the one it will come down on is lit */
 function spilt(c: C2, f: FloorRound, t: number, /** to his wall, when it is all over the floor; else to the floor's edge */ far?: number): boolean {
-  const R = f.one.row, F = R.floor, x0 = f.stones[0].x - FLOOR.w / 2 - 14, k = f.spill; const wet = hoardLava(c, x0, far ?? R.edge + 1, F + 9 + 60 * (1 - k), 460, F, t, far ? 'both' : 'left', k) || lava(c, x0, R.edge + 1, F + 9 + 60 * (1 - k), 460, t); if (!wet) { c.fillStyle = '#25252c'; c.fillRect(x0, F - 7, R.edge - x0, 20); c.fillStyle = G.lava; c.fillRect(x0, F + 12 + 60 * (1 - k), R.edge - x0 + 1, 330); }
+  const R = f.one.row, F = R.floor, x0 = f.stones[0].x - FLOOR.w / 2 - 14, k = far ? 1 : f.spill; const wet = hoardLava(c, x0, far ?? R.edge + 1, F + 9 + 60 * (1 - k), 460, F, t, far ? 'both' : 'left', k) || lava(c, x0, R.edge + 1, F + 9 + 60 * (1 - k), 460, t); if (!wet) { c.fillStyle = '#25252c'; c.fillRect(x0, F - 7, R.edge - x0, 20); c.fillStyle = G.lava; c.fillRect(x0, F + 12 + 60 * (1 - k), R.edge - x0 + 1, 330); }
   c.strokeStyle = wet ? 'rgba(0, 0, 0, 0)' : '#f0f0f4'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); for (let x = x0 + 4; x < R.edge; x += 4) { const y = F + 13 + 60 * (1 - k) + 3.5 * Math.sin(x * 0.2 + t * 3); if (x === x0 + 4) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke();
   f.stones.forEach((q, i) => {
     const on = f.at === i && !f.hop, sunk = Number.isNaN(q.gone) ? 0 : Math.min(1, q.gone / FLOOR.sinks) * (q.gone > FLOOR.back - 0.4 ? (FLOOR.back - q.gone) / 0.4 : 1), red = q.hot > 0, shake = red && on ? 2.2 * Math.sin(t * 60) * Math.min(1, q.hot) : 0, y = F + 46 * sunk + (on ? 2 : 0), dead = f.no > 0 && on ? 3 * Math.sin(f.no * 50) : 0;
@@ -161,17 +161,37 @@ export function drawEnd(c: C2, e: EndScene, him: { x: number; y: number }, v: { 
   if (e.cup > 0) { const u = e.gave, x0 = him.x + 37, y0 = him.y - 50 - 20 * e.cup, x1 = R.x - 36 - e.come, y1 = F - 117, x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * u - 50 * 4 * u * (1 - u) * 0.6; glow(c, x, y, 26, 0.5 * e.cup); c.save(); c.translate(x, y); c.scale(e.cup, e.cup); if (e.has > 0) { c.fillStyle = '#8b8b96'; c.lineWidth = 3; c.beginPath(); c.roundRect(-6, 8, 44, 17, 8); c.fill(); c.stroke(); } if (room(c, 'cup', 4, 0, 54)) { c.restore(); return end(); } c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.arc(13, 0, 6, -1.4, 1.4); c.stroke(); c.strokeStyle = '#f4f0dc'; c.lineWidth = 2.5; c.beginPath(); c.arc(13, 0, 6, -1.4, 1.4); c.stroke(); c.strokeStyle = INK; c.fillStyle = '#f4f0dc'; c.lineWidth = 2.8; c.beginPath(); c.moveTo(-12, -11); c.lineTo(13, -11); c.quadraticCurveTo(13, 11, 5, 12); c.lineTo(-4, 12); c.quadraticCurveTo(-12, 11, -12, -11); c.closePath(); c.fill(); c.stroke(); c.restore(); }
   end();
 }
-/** the lava goes back under his floor: it crusts over from its shores and from the three stones, till only cracks glow, and they close */
-function cools(c: C2, f: TurnRound, t: number) {
-  const R = f.one.row, F = R.floor, u = f.firm, mids = [2, 1, 0].map((k) => R.edge - FLOOR.w / 2 - k * FLOOR.apart), x0 = mids[0] - FLOOR.w / 2 - 14, open = 1 - u * u * (3 - 2 * u), last = Math.min(1, (1 - u) / 0.22);
-  const cracks: Array<[number, number]> = [[x0, mids[0] - 22], [mids[0] + 22, mids[1] - 22], [mids[1] + 22, mids[2] - 22], [mids[2] + 22, R.edge]]; c.globalAlpha = last;
-  for (const [a, b] of cracks) { const m = (a + b) / 2, w = 7 + ((b - a) / 2 + 4) * open; hoardLava(c, m - w, m + w, F + 9, 460, F, t, 'both', 1 - 0.5 * u); }
-  for (const x of mids) { c.globalAlpha = last * Math.min(1, open * 3); room(c, 'slab', x, F + 9 - 3 * u, FLOOR.w + 18, 27); } c.globalAlpha = 1;
+/** HIS FLOOR CRACKS AND SINKS INTO THE LAVA, AND CLOSES AGAIN, the same way back (ENG-W5H's jump test, 12-31: in round two it was all lava at once, in round three four pillars of rock stood in it at once). `v`: 0 a firm floor, 1 all
+ * lava. Between three stones and the brink cracks open, wider and wider, till what stands between them has gone; closing, it grows out of nothing. With the lava before his wall, which is always there. False: the picture is not in */
+export const SPILLS = 0.85;
+/** thinner than this it melts (px) */ const THIN = 24, BRINK = 12;
+/** how far it is open now, while it opens or closes; else 0 */
+export const shifting = (f?: FloorRound | TurnRound): number => (!f || !loadHoard() ? 0 : 'part' in f ? 1 - f.firm : f.spill > 0 && f.spill < SPILLS ? f.spill / SPILLS : 0);
+function parts(c: C2, R: WallRound['row'], v: number, t: number): boolean {
+  if (!loadHoard()) return false; const F = R.floor, far = R.x - WALL.w / 2 - 2, mids = [2, 1, 0].map((k) => R.edge - FLOOR.w / 2 - k * FLOOR.apart), P = [mids[0] - FLOOR.w / 2 - 14, ...mids, R.edge], open = v * v * (3 - 2 * v), last = Math.min(1, v / 0.22), a0 = c.globalAlpha;
+  const S = [0, 1, 2, 3].map((i) => { const h = (P[i + 1] - P[i]) / 2, m = P[i] + h, w = 3 + (h - 3) * open; return [m - w, m + w, m - 3, m + 3]; }); S.push([R.edge, far, R.edge, far]);
+  // (what still stands between two cracks: under what is thin the lava runs through already, and it melts away over it)
+  const wide = (i: number) => (i ? S[i][0] - S[i - 1][1] : 999), solid = (i: number) => Math.max(0, Math.min(1, wide(i) / (i === 4 ? BRINK : THIN))), under = (i: number) => (i && i < 5 && wide(i) < (i === 4 ? BRINK : THIN) ? wide(i) / 2 : 0);
+  S.forEach(([l, r], i) => { c.globalAlpha = i === 4 ? a0 : a0 * last; hoardLava(c, l - under(i), r + under(i + 1), F + 9, 460, F, t, 'none', v); });
+  for (let i = 1; i < 5; i++) if (under(i)) { c.globalAlpha = a0 * solid(i); rock(c, S[i - 1][1], F, S[i][0], F + 480, null); }
+  S.forEach(([l], i) => { c.globalAlpha = a0 * solid(i); rim(c, i ? S[i - 1][1] : P[0] - 700, l, F); });
+  // (its shores: as wide as the crack has room for; and what stands between two cracks melts as it gets thin)
+  S.forEach(([l, r], i) => {
+    const fits = Math.min(1, (r - l) / 150), whole = fits + (1 - fits) * Math.max(0, open * 2 - 1), thin = (w: number) => Math.max(0, Math.min(1, (w - 3) / 34)), A = i === 4 ? a0 : a0 * last;
+    c.globalAlpha = A * (i ? thin(l - S[i - 1][1]) : 1); hoardShore(c, l, F, 1, i ? fits : whole); c.globalAlpha = A * (i < 4 ? thin(S[i + 1][0] - r) : 1); hoardShore(c, r, F, -1, i < 4 ? fits : whole);
+  });
+  // (and the three stones: they go under as the lava comes to them, its bright line round their foot)
+  mids.forEach((x, i) => {
+    const W = FLOOR.w + 18, line = 10.5 + 15 * (1 - open), foam = (u: number) => F + line + 1.6 * Math.sin(u * 0.13 + t * 2.4 + i); c.save(); c.globalAlpha = a0 * last * Math.min(1, open * 3); c.beginPath(); c.moveTo(x - W, F - 80); c.lineTo(x + W, F - 80); for (let u = W; u >= -W; u -= 6) c.lineTo(x + u, foam(u)); c.closePath(); c.clip(); room(c, 'slab', x, F + 6 + 4 * v + 1.3 * v * Math.sin(t * 1.9 + i * 2.1), W, 27); c.restore();
+    c.save(); c.globalAlpha = a0 * open * open; c.strokeStyle = 'rgba(255, 246, 200, .9)'; c.lineWidth = 2.6; c.lineCap = 'round'; c.beginPath(); for (let u = -W * 0.46; u <= W * 0.46; u += 4) { if (u === -W * 0.46) c.moveTo(x + u, foam(u)); else c.lineTo(x + u, foam(u)); } c.stroke(); c.restore();
+  }); c.globalAlpha = a0; return true;
 }
 /** round three's coal: it lies there, small and glad; hops on the spot, and when it is struck by both it goes through the wall */
 export function drawOurs(c: C2, f: TurnRound, L: WallLook, t: number) {
   const R = f.one.row, F = R.floor, u = f.through >= 0 ? f.through / 0.42 : 0, x = f.x + (R.x + 60 - f.x) * u - (f.nudged && f.part !== 'ours' ? 34 : 0), y = F - TAP.r - (f.through >= 0 ? f.flew + (22 - f.flew) * u * u : f.up), big = f.part === 'ours' && f.hopping === 2 ? 1 : 0;
-  if (f.part !== 'done') { c.fillStyle = 'rgba(16, 16, 22, .4)'; c.beginPath(); c.ellipse(x, F + 3, TAP.r * (1.2 - f.up / 320), 5, 0, 0, 7); c.fill(); glow(c, x, y, 46 + 30 * big + 5 * Math.sin(t * 7), 1); c.save(); c.translate(x, y); if (!fire(c, 0, 0, -Math.PI / 2 + 0.1 * Math.sin(t * 17), TAP.r * (2.3 + 0.9 * big), TAP.r * 2.1, t)) { c.fillStyle = '#ffcf8a'; c.beginPath(); c.moveTo(-TAP.r * 0.85, 0); c.quadraticCurveTo(-TAP.r * 0.7, -TAP.r * 1.2, 3 * Math.sin(t * 17), -TAP.r * (1.9 + 0.5 * big)); c.quadraticCurveTo(TAP.r * 0.7, -TAP.r * 1.2, TAP.r * 0.85, 0); c.fill(); } lump(c); c.restore(); }
+  // (it pops out of the last crack before the wall as that closes, and is there: it lay there at once, ENG-W5H 12-31)
+  const born = Math.max(0, Math.min(1, (f.firm - 0.12) / 0.6)); if (f.part !== 'done' && born < 1) { const X = R.edge - 19 + (x - R.edge + 19) * born, Y = y + 58 * (1 - born) ** 2 - 4 * 46 * born * (1 - born); c.save(); c.beginPath(); c.rect(X - 90, F - 300, 180, 306); c.clip(); glow(c, X, Y, 46, born); c.translate(X, Y); c.rotate(5 * (1 - born)); fire(c, 0, 0, -Math.PI / 2, TAP.r * 2.3 * born, TAP.r * 2.1, t); lump(c); c.restore(); }
+  else if (f.part !== 'done') { c.fillStyle = 'rgba(16, 16, 22, .4)'; c.beginPath(); c.ellipse(x, F + 3, TAP.r * (1.2 - f.up / 320), 5, 0, 0, 7); c.fill(); glow(c, x, y, 46 + 30 * big + 5 * Math.sin(t * 7), 1); c.save(); c.translate(x, y); if (!fire(c, 0, 0, -Math.PI / 2 + 0.1 * Math.sin(t * 17), TAP.r * (2.3 + 0.9 * big), TAP.r * 2.1, t)) { c.fillStyle = '#ffcf8a'; c.beginPath(); c.moveTo(-TAP.r * 0.85, 0); c.quadraticCurveTo(-TAP.r * 0.7, -TAP.r * 1.2, 3 * Math.sin(t * 17), -TAP.r * (1.9 + 0.5 * big)); c.quadraticCurveTo(TAP.r * 0.7, -TAP.r * 1.2, TAP.r * 0.85, 0); c.fill(); } lump(c); c.restore(); }
   for (const s of f.one.loose) { c.globalAlpha = Math.min(1, (2.4 - s.t) * 2); stone(c, s.x, s.y, s.k ?? 3, s.a); c.globalAlpha = 1; } flying(c, L);
 }
 /** before him: the coal of round two, and where it will come down */
