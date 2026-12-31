@@ -13,6 +13,8 @@ The frame is `src/game/guardian.ts`; its header says what it does and why. The g
 
 **On the glass:** `node tools/testlink/guardplay.mjs <toy> <out dir> who=quick,ordinary,child,impatient,sloppy,blind ways=upright,sideways [easy] stills=5` plays the built page whole by real touches. Your page is five lines on `src/toy/GuardianPage.tsx` (see `CatToyApp.tsx`).
 
+**In the real game:** `node tools/testlink/guardreal.mjs <dist> <level> <out dir> who=ordinary,child,lost ways=upright,sideways [easy] [fresh]` plays him from the map to the goal card on the game's own build, with the same hands (`guardhands.mjs`: a new move goes in there, once). It fails on a line of Dot's that never stood on the screen, or stood whole for less than 2.5 s (2.3 as it looks). Play `fresh` too: a phone that has learned nothing.
+
 **Sideways too small?** Return `near: true` with the box from `look`: the view then comes in as far as the box allows, Pokey 60 px or taller. At 844 x 390 it holds about 1020 by 265.
 
 **Also there since 12-29:** `tap` (a sloppy touch that came to nothing counts as one), `turn`, `rests` (the picture goes on between rounds), `goesOn` (the seam waits), `need` for each round, `cue` words.
