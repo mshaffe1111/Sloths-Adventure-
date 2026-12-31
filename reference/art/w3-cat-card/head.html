@@ -1,0 +1,8 @@
+<!doctype html><!-- his head alone, asleep, no collar, for the ending's card (ART-W6, 12-30): the level's own drawing (lightCatArt.ts drawCat), kept silent till his far ear comes, so that no body, neck, collar or stone is drawn; head.cjs takes the picture, card.py puts it in -->
+<body style="margin:0;background:transparent"><canvas id=c></canvas><script type=module>
+import { CAT, CatHall } from '/src/game/lightCat.ts'; import { drawCat, loadCatArt, poseOf } from '/src/game/lightCatArt.ts'; import { CAT_PARTS } from '/src/game/lightCatData.ts'; import { CAT_HALL } from '/src/game/direct/level310.ts';
+const Z = 6, cv = document.getElementById('c'); cv.width = 300 * Z; cv.height = 260 * Z; const c = cv.getContext('2d'), is = (a, n) => a[1] === CAT_PARTS[n].x && a[2] === CAT_PARTS[n].y;
+let on = false; const di = c.drawImage.bind(c), f = c.fill.bind(c), s = c.stroke.bind(c);
+c.drawImage = (...a) => { if (is(a, 'ear') || is(a, 'earBack')) on = true; if (on && !is(a, 'ruff') && !is(a, 'collar')) di(...a); }; c.fill = (...a) => { if (on) f(...a); }; c.stroke = (...a) => { if (on) s(...a); };
+const go = () => { if (!loadCatArt()) return setTimeout(go, 100); const H = new CatHall(CAT_HALL, CAT.normal, false); Object.assign(H, { mode: 'flat', t: 9, x: 0, d: 1, h: 0 }); H.R = { ...H.R, floor: 0 }; c.scale(Z, Z); c.translate(60, 170); drawCat(c, H, 1.01, { ...poseOf(H, 1.01), shut: 1 }, new URLSearchParams(location.search).get('ears') || 'soft'); document.title = 'done'; }; go();
+</script>

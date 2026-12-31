@@ -12,6 +12,7 @@ import { PUZZLE_STEPS, laidAhead, laidSoon } from '../../game/dotTips.ts';
 import { dotLine, dotText, engineGuideLine, passedKeys, swapLine } from '../../game/dotLines.ts';
 import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx, wholeHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type LessonPlace, type LineMoment, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
 import { breathFellAt } from '../../game/breathAim.ts';
+import { ownLineOf } from '../../game/ownWords.ts'; // (ENG-W6MUD)
 import { MoveWatch, StruggleWatch, deathCause, ropeLine, waterWarned, inDanger, needsEyes, type StruggleHelp } from '../../game/dotGuideWatch.ts';
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
 import { recorder } from '../../game/playRecorder.ts';
@@ -458,6 +459,7 @@ export class GuideRun {
   /** queue a line if Dot's help lets it through */
   say(l: GuideLine): void {
     if (l.who === 'Dot' && this.view.dotAway) return; // (she is away here, dotAway.ts)
+    if (this.view.ownWords && !ownLineOf(l)) return; // (ENG-W6MUD: ownWords.ts)
     this.dotSay.storyOn = this.storyOn;
     this.dotSay.say(l, this.clock);
   }
@@ -474,6 +476,8 @@ export class GuideRun {
    * closes it), and what is said is Matt's approved line for it (dotLines.ts). A cut line is not said.
    */
   engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: SayWho, warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine, about?: readonly string[], closes?: string, thing?: string, gustLane?: number, moment?: LineMoment, place?: LessonPlace, room?: number): void {
+    // (a level that says only its own words: engine.ts guide holds the rest back, and so does this, whoever sends it: ENG-W6MUD, ownWords.ts)
+    if (this.view.ownWords && text !== LIFT_LINE && !(teach || lock || who || warn || laid || lost || closes)) return;
     // (put back, and he holds his old push for nothing: liftAgain.ts. On every setting)
     if (text === LIFT_LINE) { this.queue.push(liftGuideLine(helpVoice(text, this.dot, false).who), this.clock); return; }
     // (1-1's help ladder, helpLadder.ts: its lines go straight in as struggle help, on Help and Tips, never on Quiet. Her tip rules
@@ -1266,11 +1270,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       run.wasInRoom = inRoom;
       // (a reveal begins with a story aside up: it steps out of the way, and comes back after)
       // (one he has read and left, Showing.away, does not)
-      if (v.reveal && !run.wasReveal && run.queue.cur?.line.kind === 'story') {
-        const { line: l, away } = run.queue.cur;
-        run.queue.clear((q) => q.key === l.key, run.clock, true);
-        if (!away) run.queue.push(l, run.clock);
-      }
+      if (v.reveal && !run.wasReveal && run.queue.cur?.line.kind === 'story') run.queue.stepAside(run.clock);
       run.wasReveal = v.reveal;
       run.engineNow = latest.current.engine;
       run.lastEnv = { played: v.t * 1000, danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, offFeet: !v.onFeet, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px, py: run.view.py, eyes: needsEyes(run.view),

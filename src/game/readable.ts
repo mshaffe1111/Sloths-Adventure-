@@ -9,6 +9,7 @@
  * (the Hollow, the Ember Marsh). The pool deepens with how light the world's backdrop is; the numbers come from the readability audit
  * (tools: render every object with and without itself and measure the gap to what is around it).
  */
+import { farView } from './farView.ts';
 
 /** how light each world's backdrop is behind the action, CIELAB L* (measured over all 90 stages); index 0 is World 1 */
 export const BACKDROP_L = [72, 74, 40, 72, 64, 52, 73, 54, 50, 36];
@@ -121,6 +122,7 @@ export function drawAura(
   /** false: the gold rim alone, no dark pool under it (a checkpoint flag: the pool read as a black hole on a bright sky, the lead 11-14) */
   pool = true
 ) {
+  if (farView.on) return;
   const pulse = 0.5 + 0.5 * Math.sin(time * (kind === 'take' ? 3.1 : 2.2) + phase);
   const prev = ctx.globalAlpha;
   const ring = ringPic(kind);

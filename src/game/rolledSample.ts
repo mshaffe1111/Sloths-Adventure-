@@ -6,11 +6,12 @@
  */
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { GEN2_KITS, GEN2_STAGES } from './gen2/game.ts';
+import './gen2/oldKits.ts';
 
 export const rolledOf = (ids: readonly string[]): string[] => ids.filter((id) => GEN2_STAGES[id]);
 export function rolledSample(...ids: readonly string[]): string {
   const id = rolledOf(ids)[0] ?? ids.filter((q) => GEN2_KITS[q]).at(-1);
-  if (id && !GEN2_STAGES[id]) { delete (DIRECT_LEVELS as Record<string, unknown>)[id]; (GEN2_STAGES as Record<string, unknown>)[id] = GEN2_KITS[id]; }
+  if (id && !GEN2_STAGES[id]) { delete (DIRECT_LEVELS as Record<string, unknown>)[id]; GEN2_STAGES[id] = GEN2_KITS[id]; }
   if (!id) throw new Error(`none of ${ids.join(', ')} is rolled any more: name a stage that is, with what this test needs of it`);
   return id;
 }

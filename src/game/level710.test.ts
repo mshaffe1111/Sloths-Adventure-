@@ -34,13 +34,13 @@ test('the map and the start card ask what the level asks, and nobody is told to 
   const l = LVL();
   assert.equal(stageDescription(l, 'normal'), 'Find out what the big one wants.');
   assert.equal(goalInfo(l).line, 'This stage: Find out what the big one wants');
-  // (every guardian who is fought says what it said, and has no card; 5-10's and 8-10's own words: level510.test.ts, level810.test.ts)
-  for (const q of generateAllLevels().filter((k) => k.objectiveType === 'boss_lair' && ![5, 7, 8].includes(k.worldIndex))) { assert.match(q.description, /^Face .*hit back\.$/); assert.equal(goalInfo(q).line, ''); }
+  // (every guardian who is fought says what it said, and has no card; the others' own words: level110.test.ts, level210.test.ts, level310.test.ts, level410.test.ts, level510.test.ts, level810.test.ts, level910.test.ts)
+  for (const q of generateAllLevels().filter((k) => k.objectiveType === 'boss_lair' && ![1, 2, 3, 4, 5, 7, 8, 9].includes(k.worldIndex))) { assert.match(q.description, /^Face .*hit back\.$/); assert.equal(goalInfo(q).line, ''); }
 });
 
-test('no scene and no card before it: the level opens on him, asleep; every other guardian still speaks first', () => {
+test('no scene and no card before it: the level opens on him, asleep; every other guardian still speaks first, but the Drake (level910.test.ts)', () => {
   assert.equal(storyBefore(LVL(), { firstStage: false, worldSeen: true }), null);
-  for (const l of generateAllLevels().filter((k) => k.objectiveType === 'boss_lair' && k.worldIndex !== 7)) assert.equal(storyBefore(l, { firstStage: false, worldSeen: true }), 'boss_intro', l.id);
+  for (const l of generateAllLevels().filter((k) => k.objectiveType === 'boss_lair' && k.worldIndex !== 7 && k.worldIndex !== 9)) assert.equal(storyBefore(l, { firstStage: false, worldSeen: true }), 'boss_intro', l.id);
   assert.equal(bossSpeaksFirst({ worldIndex: 7, secret: 'thornbark' }), true, "Thornbark, World 7's secret, still does");
   assert.equal(BOSS_STORIES[7].intro.length, 0);
   // (and the page of scenes offers none that never plays)
@@ -81,7 +81,7 @@ test('nobody talks as if he had lost: his talk, its card, the scene in the list,
     'G: In... under... an hour. You are... so... fast.', 'P: Say that again. Slower. I want to enjoy it.', 'G: It... is gone. The way up... is open. None... may... pass... quickly.', 'P: Finally. Somebody I can keep up with.',
     'G: I... have... waited... a thousand... years. For...', 'P: Take your time.', 'G: I... always... do.', 'G: Behind... the itch... there is... a photograph. The General asked me... to keep it... from you. I am... sorry. I do not... think... I should.',
   ]);
-  assert.deepEqual([of('beaten7').title, of('beaten7').hint, of('mem_photograph').hint], ['The Thousand-Year Itch', 'Meet the guardian of World 7.', 'Meet the guardian of World 7.']); assert.equal(of('beaten6').title, 'Marsh Reaver Falls');
+  assert.deepEqual([of('beaten7').title, of('beaten7').hint, of('mem_photograph').hint], ['The Thousand-Year Itch', 'Meet the guardian of World 7.', 'Meet the guardian of World 7.']); assert.equal(of('beaten6').title, 'Half a Lunch');
   assert.match(text('mem_photograph'), /Where it had itched, a hollow\. Inside, wrapped in cloth, a photograph\./); assert.match(text('boss8'), /They say you have met seven of us\./);
   const src = readFileSync(new URL('./pokeyJournal.ts', import.meta.url), 'utf8'); assert.match(src, /A stone listened\. Politely\./); assert.match(src, /I walked up and down on him all evening\. He says it helped\./);
 });

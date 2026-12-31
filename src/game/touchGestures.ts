@@ -112,6 +112,15 @@ export const TUNING = {
    * and two in three of them did nothing (2026-10-25)
    */
   nudgeTapPx: 30,
+  /** (ENG-W6MUD) so far a tap may slide where a tap is worth something (slidTap) */
+  slidPx: 44, slidFlickMs: 170,
+  /** ... and he went along with it for less than this (ms): under two steps of the game */
+  slidMs: 60,
+  /** ... a thumb that slid under `lieDriftPx` as it landed does not send him off for `lieMs`, and lifted within `lieTapMs` it was a tap: a child's lies there 0.2 to 0.35 s, and he ran 60 to 100 px off with
+   *  the thing he was to put down. A push of `lieDriftPx` and more steers at once, as ever */
+  lieDriftPx: 30,
+  lieMs: 220,
+  lieTapMs: 350,
   nudgeTapMs: 250,
   /** a second finger this close to the steering finger is probably the same hand */
   /**
@@ -370,6 +379,8 @@ export interface GestureEnv {
   ducks?(): boolean;
   /** [ENG-W9FIRE] he is where a pull down is as quick as a flick up (pullThumb.ts) */
   pulls?(): boolean;
+  /** ... or (ENG-W5D) as quick as a flick up is anywhere else: wherever he is, but on what he climbs (pullThumb.ts PULL.plain) */
+  downs?(): boolean;
   /** he holds a wall of a hall he dug (dugHall.ts): the way on lies round its foot and along its roof as often as up it, so a plain push sideways counts (sidePush) */
   onDug?(): boolean;
   /** he climbs one of several vines side by side: a plain push takes the next in his other hand, so there too it is told by its way (sidePush); only a quick one was, and of a child's calm pushes six in ten did nothing (ENG-W5D, 12-29) */
@@ -382,13 +393,19 @@ export interface GestureEnv {
    * slide down ducked (2026-10-28). The running duck's stricter slant (meant to keep a rolling thumb from stopping him dead) is off there.
    */
   inCover?(): boolean;
+  /** (ENG-W6MUD) a tap is worth something to him here (9-9: he puts down, fits in, knocks): a short touch that slid as it landed, and came to nothing, is that tap (slidTap) */
+  tapSlides?(): boolean;
 }
 
 type Role = 'mover' | 'pending' | 'action' | 'ignored';
 
 interface Finger {
+  /** since when it has steered him, this touch */
+  ran?: number;
   id: number;
   role: Role;
+  /** (ENG-W6MUD) it slid a little as it landed, and he has not gone yet (lies) */
+  waited?: boolean;
   x0: number;
   y0: number;
   x: number;
@@ -478,6 +495,8 @@ export class TouchGestures {
   private lastMoverUpX = 0;
   private lastMoverUpY = 0;
   private heldDir: 'left' | 'right' | 'none' = 'none';
+  /** (ENG-W6MUD) since when (ms) */
+  private dirAt = -Infinity;
 
   private sink: GestureSink;
   private width: () => number;
@@ -580,6 +599,28 @@ export class TouchGestures {
   pullHeld(): boolean { return this.pt.holds(); }
   /** ... or one is on its way down that may yet be a pull */
   pullBegins(t: number): boolean { return !!this.env?.pulls?.() && this.pt.begins(t); }
+  /** where he is, a pull down counts at all; and it is the plain one (PULL.plain) */
+  private downAsks(): boolean { return !!this.env?.pulls?.() || this.plain(); }
+  private plain(): boolean { return !this.env?.pulls?.() && !!this.env?.refined?.() && !!this.env.downs?.(); }
+  /** the finger moved, or lifts: has it pulled? (a thumb that only comes home from its flick up says nothing, but on a lamp road) */
+  private pull(f: Finger, x: number, y: number, t: number, lifts = false): boolean {
+    // (a thumb that has steered him steers till it lifts: as it turns it goes round in an arc, down and across, and for that moment sends him nowhere. Of 7,169 recorded touches 20 ducked him so; 12-29)
+    if (f.role === 'mover' && this.heldDir !== 'none' && f.ran === undefined) f.ran = t;
+    // (one leaning stroke down passes the few px that send him aside before it is a pull: it is that one stroke still)
+    const one = f.ran !== undefined && t - f.ran < 150 && y - f.y0 >= Math.abs(x - f.x0) * 1.5 && this.straight(f);
+    const plain = this.plain(), /* (where a tap is worth something it may slide so far, and is still that tap: slidTap) */ slid = plain && !!this.env?.tapSlides?.() && Math.hypot(x - f.x0, y - f.y0) <= TUNING.slidPx;
+    const q = this.pt.move(f.id, x, y, t, f.role !== 'ignored' && !slid && this.downAsks(), f.role === 'mover' && (this.heldDir !== 'none' || (plain && f.ran !== undefined)) && !(plain && one), this.env?.ducks?.() ?? true, plain, lifts);
+    if (!q || (plain && q === 'home')) return false;
+    this.pulled(f, q === 'home'); return true;
+  }
+  /** all it went aside in its last moments it went one way, not out and back (as a thumb does that turns him) */
+  private straight(f: Finger): boolean {
+    let to = 0, k = f.trail.length - 1; const end = f.trail[k];
+    // (a px or two is a thumb's tremble)
+    for (; k > 0; k--) { const d = Math.abs(f.trail[k].x - f.trail[k - 1].x); if (d >= 2) to += d; }
+    const from = f.trail.find((q) => this.now - q.t <= 150) ?? f.trail[0];
+    return to <= Math.abs(end.x - f.trail[0].x) + 6 && end.y - from.y >= PULL.plain.lifts;
+  }
   /** a finger has pulled him down: that is all it said. It is no tap and holds no mega; a lone one may steer from there, and any may flick up */
   private pulled(f: Finger, home: boolean) {
     f.megaDone = true; if (f.jabT !== undefined) { f.jabT = -1e9; this.sink.punchCancel?.(); }
@@ -587,6 +628,8 @@ export class TouchGestures {
     if (!home) this.sink.feedback('duck', f.x, f.y); this.sink.pull?.(home);
   }
   private fireJump(f: Finger, air: boolean, lean: -1 | 0 | 1 = 0) {
+    // (it pulled him down a moment ago and only comes back up: that is no flick, till it goes past where it began. On a vine up is up)
+    if (this.plain() && !this.vine() && this.pt.goesHome(f.id, f.y, this.now, f.riseT0, this.riseFrom(f).speed)) return;
     // [ENG-W9FIRE] (under a branch any flick up is over it, however it leans: never a hop off into the fire)
     if (this.side() === 'under' || this.bt.spent(f.id)) { if (!this.bt.spent(f.id)) this.says('over'); f.jumped = f.role === 'mover' ? f.jumped : true; f.consumed = f.role !== 'mover' || f.consumed; f.ay = f.lowY = f.y; f.riseT0 = NaN; return; }
     // on a vine or a trunk, straight up always climbs, whichever thumb flicks it (Matt, 2026-10-29, polish report CT-5): a second thumb's
@@ -753,9 +796,9 @@ export class TouchGestures {
     // [ENG-W9FIRE] (its stroke has been answered over or under: it still steers, and nothing else comes of it)
     this.says(this.bt.move(id, x, y, t, this.side()));
     if (this.bt.spent(id)) { f.ay = f.lowY = f.y; f.lowX = f.x; f.riseT0 = NaN; f.hist = [{ t, y, x }]; f.trail = [{ t, x, y }]; if (f.role === 'pending' && !this.mover()) { f.role = 'mover'; f.ax = f.x; } if (f.role !== 'mover') { f.consumed = true; return; } }
-    { const on = f.role !== 'ignored' && !!this.env?.pulls?.(); const q = this.pt.move(id, x, y, t, on, f.role === 'mover' && this.heldDir !== 'none', this.env?.ducks?.() ?? true); if (q) this.pulled(f, q === 'home'); if (on && f.role !== 'mover' && this.pt.pulls(id)) { f.x0 = x; f.y0 = y; f.t0 = t; f.consumed = false; return; }
+    { const on = f.role !== 'ignored' && this.downAsks(); this.pull(f, x, y, t); if (on && f.role !== 'mover' && (this.plain() ? this.pt.pulled(id) : this.pt.pulls(id))) { f.x0 = x; f.y0 = y; f.t0 = t; f.consumed = false; return; }
       // (a thumb that runs him never holds him down, however far it went: he gets up by himself, and runs on)
-      if (on && f.role === 'mover' && this.heldDir !== 'none' && !this.pt.lies(id) && (this.duckOn || this.pt.pulls(id))) f.ay = f.y; } // [ENG-W9FIRE] (what it does next begins where it is)
+      if (on && f.role === 'mover' && this.heldDir !== 'none' && !this.pt.lies(id) && (this.plain() ? this.pt.pulled(id) : this.duckOn || this.pt.pulls(id))) f.ay = f.y; } // [ENG-W9FIRE] (what it does next begins where it is)
     if (f.role === 'mover') this.steer(f);
     else if (f.grip) this.wakes(f, t);
     else if (this.takesOver(f, t)) return;
@@ -799,7 +842,7 @@ export class TouchGestures {
     if (this.owned.delete(id)) { this.owner()?.up(id, t); return; }
     const f = this.fingers.get(id);
     if (!f) return;
-    { const q = this.pt.move(id, x, y, t, f.role !== 'ignored' && !!this.env?.pulls?.(), f.role === 'mover' && this.heldDir !== 'none', this.env?.ducks?.() ?? true); if (q) this.pulled(f, q === 'home'); } this.pt.gone(id); // [ENG-W9FIRE]
+    this.pull(f, x, y, t, true); this.pt.gone(id); // [ENG-W9FIRE]
     const spent = this.bt.spent(id); this.says(this.bt.up(id, x, y, t, this.side())); if (spent) { f.ay = f.lowY = y; f.riseT0 = NaN; f.hist = [{ t, y, x }]; f.y0 = y; f.x0 = x; f.jabT = -1e9; } // [ENG-W9FIRE]
     if (f.flickClimb) {
       f.x = x;
@@ -821,7 +864,7 @@ export class TouchGestures {
       const wasReplant = f.tapT0 - this.lastMoverUp < TUNING.replantMs;
       // only a finger that really steered or jumped counts as a "thumb that was just lifted". A finger that merely tapped must not:
       // otherwise every tap in a quick run of taps on the left half would look like a re-plant of the one before, and be eaten
-      const wasTap = stillTap;
+      const wasTap = stillTap, was0 = this.heldDir !== 'none' && t - this.dirAt >= TUNING.slidMs; // (ENG-W6MUD: he had hardly begun to go: that was no step)
       this.setDir('none');
       this.setClimb(0);
       // (only when it was ducking: a "duck off" on every lift filled the play log with duck toggles that never were, QA's 279)
@@ -840,6 +883,7 @@ export class TouchGestures {
         this.sink.kick(edx < 0 ? -1 : 1);
       }
       if (stillTap && !wasReplant && f.jabT === undefined) this.tapAct(f);
+      else if (!stillTap && !wasReplant && !flicked && (!was0 || (travel < TUNING.lieDriftPx && t - f.t0 <= TUNING.lieTapMs))) this.slidTap(f, t); // (ENG-W6MUD)
       if (!wasTap && !flicked && !f.curl) {
         this.lastMoverUp = t;
         this.lastMoverUpX = f.x;
@@ -879,7 +923,16 @@ export class TouchGestures {
         Math.hypot(f.x0 - this.lastMoverUpX, f.y0 - this.lastMoverUpY) < 100;
       if (replant) return;
       this.tapAct(f);
-    }
+    } else this.slidTap(f, t); // (ENG-W6MUD)
+  }
+  /** (ENG-W6MUD) a thumb just landed, where a tap is worth something: it slid a little, and may be one */
+  private lies(f: Finger): boolean { return this.now - f.t0 < TUNING.lieMs && Math.hypot(f.x - f.x0, f.y - f.y0) < TUNING.lieDriftPx && !!this.env?.tapSlides?.(); }
+  /** (ENG-W6MUD) a short touch that slid 14 to 44 px as it landed and came to nothing: down or slantwise it was no tap, no step and no duck, and where a tap is worth something a thumb that is not
+   *  quite still got nothing for it. There it is that tap; flicked up it is the hop it was meant for */
+  private slidTap(f: Finger, t: number) {
+    if (!this.env?.tapSlides?.() || f.jumped || f.flew || f.ducked || f.megaDone || f.edgeWait || f.jabT !== undefined || t - f.t0 > TUNING.tapMs || Math.hypot(f.x - f.x0, f.y - f.y0) > TUNING.slidPx) return;
+    // (a flick lifts at once; a thumb that slid up as it landed lies there)
+    if (this.flickedUp(f) && t - f.t0 < TUNING.slidFlickMs) { this.fireJump(f, this.canAir()); this.sink.jumpRelease(); } else this.tapAct(f);
   }
 
   /**
@@ -1043,6 +1096,7 @@ export class TouchGestures {
     for (const f of this.fingers.values()) {
       if (f.grip) { this.wakes(f, t); continue; }
       // (a thumb that slid back under the lock and lies still makes no move to say it: it is said as the lock ends)
+      if (f.waited && !this.lies(f)) { f.waited = false; if (f.role === 'mover') this.steer(f); } // (ENG-W6MUD: it stays, so it was a push)
       if (f.role === 'mover' && (f.curl || (f.drag && t >= this.lockUntil)) && !this.vine() && !this.rope()) { this.steer(f); continue; }
 
       if (f.role !== 'mover' && this.takesOver(f, t)) continue;
@@ -1304,7 +1358,7 @@ export class TouchGestures {
 
   private setDir(d: 'left' | 'right' | 'none') {
     if (d === this.heldDir) return;
-    this.heldDir = d;
+    this.heldDir = d; this.dirAt = this.now; // (ENG-W6MUD)
     this.sink.move(d);
   }
 
@@ -1357,6 +1411,7 @@ export class TouchGestures {
     }
     if (f.curl) f.curl = this.curls(f, this.now);
     if (f.curl) this.setDir('none');
+    else if (this.heldDir === 'none' && this.lies(f)) f.waited = true; // (ENG-W6MUD)
     else if (this.heldDir === 'none') this.setDir(dx > TUNING.moveDead ? 'right' : dx < -TUNING.moveDead ? 'left' : 'none');
     else if (this.heldDir === 'right') this.setDir(dx < stop ? (dx < -TUNING.moveDead ? 'left' : 'none') : 'right');
     else this.setDir(dx > -stop ? (dx > TUNING.moveDead ? 'right' : 'none') : 'left');

@@ -13,6 +13,8 @@ The frame is `src/game/guardian.ts`; its header says what it does and why. The g
 
 **On the glass:** `node tools/testlink/guardplay.mjs <toy> <out dir> who=quick,ordinary,child,impatient,sloppy,blind ways=upright,sideways [easy] stills=5` plays the built page whole by real touches. Your page is five lines on `src/toy/GuardianPage.tsx` (see `CatToyApp.tsx`).
 
+**In the real game:** `node tools/testlink/guardreal.mjs <dist> <level> <out dir> who=ordinary,child,lost ways=upright,sideways [easy] [fresh]` plays him from the map to the goal card on the game's own build, with the same hands (`guardhands.mjs`: a new move goes in there, once). It fails on a line of Dot's that never stood on the screen, or stood whole for less than 2.5 s (2.3 as it looks). Play `fresh` too: a phone that has learned nothing.
+
 **Sideways too small?** Return `near: true` with the box from `look`: the view then comes in as far as the box allows, Pokey 60 px or taller. At 844 x 390 it holds about 1020 by 265.
 
 **Also there since 12-29:** `tap` (a sloppy touch that came to nothing counts as one), `turn`, `rests` (the picture goes on between rounds), `goesOn` (the seam waits), `need` for each round, `cue` words.
@@ -31,6 +33,14 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 | Hook | Where | Whose | What for |
 |---|---|---|---|
 | `helpAgain`, `runs`, a push is no tap | row, cast, piece | ENG-W6HERD, W8-PITCH-2 | Dot's help again; every step AFTER the rule: `runs(host, g, dt)` |
+| `wants(g)` | cast | ENG-W89 | what Dot's card must leave to be seen (px in the world): his face, and what the round is about. Unset, her card may lie over his face, sideways above all |
+| `helpWaits` | round | W8-PITCH-2 | her help would be wrong this moment: it waits |
+| `GUARD.reads.flies` | base | ENG-W89 | a word of Dot's stands so much longer, for she flies up with it first |
+| `winds(g)` | cast | ENG-W6HERD | **every guardian of a level has to say it:** he only winds up, nothing he does can cost a heart yet. `guardianAll.test.ts` finds every level by its row and holds him to it |
+| `outOfReach` | cast | ENG-W5F, ENG-W6HERD | nobody gets to him (lava, water): the test then lets the hand stand as near as it is let, and is red if he is reached after all |
+| word `again`, `tell.help(true)`, `tell.hush('help')` | row, tell | ENG-W6HERD | a line that may be said more than once and is seen each time; the help once more; and off with a help line that is wrong from now on |
+| `notYet` | round | ENG-W6HERD | true while the round cannot yet be played (he is out of the picture): Dot's help waits, and the time without getting on is not counted |
+| `winds(g)` | cast | ENG-W6HERD | **every guardian of a level has to say it:** he only winds up, nothing he does can cost a heart yet. `guardianAll.test.ts` finds every level by its row and holds him to it |
 | `steps`, `tugs`, `unstruck` | cast | ENG-W6BASKET | every step BEFORE the rule: `steps(dt, host, g)`; a pull down (`PieceHost.tug`); a miss that throws nobody |
 | `hush`, `tapBegins`, `tapUndone` | tell, round | W8-PITCH-2 | end what is said; bite as the finger comes down |
 | `help`, `cue(name, now)`, `told`, round `seam`, `brief`, `scene`, `fists`, `swings`/`blow`/`ducks` | tell, row, round, cast, him | ENG-W5F | help now; a word this moment; is it said; a turn of its own length; a short one for who knows it; an end he plays; his fist is his |
@@ -41,6 +51,7 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 | Dot keeps off his face and his open words | frame, for all | ENG-W6BASKET | nothing to do: `mouth().head` says where his face is, the bubble its own box (`guideFaces`); she hovers on neither, and no card lies on them. guardianDot.test.ts plays every guardian for it |
 | `stand(g)` | cast | ENG-W6BASKET | a place of her own for Dot while her card is up, where the whole room is wanted (`wants`) and there is none beside Pokey. She comes and goes on that side |
 | `mouth().mid` | cast | ENG-W6LIGHTS | the bubble beside its tail |
+| `dotOut` | cast | ENG-W6LIGHTS | Dot flies in your own picture: the other one stays away |
 | `wants(g)` | cast | ENG-W6BASKET | what Dot's card must leave to be seen: one place that stands still (his face and what the round is played on). A box that moves makes the card run |
 | `dotOut()` | round | ENG-W6BASKET | the round draws Dot itself: no second one beside him |
 | round row `opens`; word `after` | row | ENG-W6BASKET | a round that takes longer to begin, the first time; a word only for who gave the round that cue before |
@@ -54,10 +65,33 @@ Everything is off unless a row, a round or a cast asks for it, but the bubble (i
 
 **His line is said once** (DIRECT-64, the lead 12-29): a row with `won` has it on the card; storyBosses.ts then says `won: ''`, and the talk after it has his name alone. `guardianFaults` says so where it is forgotten.
 
+**WHAT DOT AND POKEY SAY IS READ OFF THE REAL SCREEN** (W8-PITCH-2, S-1, 12-30; three faults the toy page cannot show). (1) A thought cut short by a turn or a lost life is taken off the page too (`GuardianPiece.asideOver`); it used to come out in the next help's place. (2) A word with `when: 'help'` goes to the page as help, so the second and third asking are seen (`says(text, who, true)`); they were dropped as said before. Nobody has to do anything for (1) and (2). (3) Dot is away through World 7: there the real game says no line of hers, so a guardian's help there has `who: 'Pokey'`.
 **WHAT DOT AND POKEY SAY IS READ OFF THE REAL SCREEN** (W8-PITCH-2, S-1, 12-30; three faults the toy page cannot show). (1) A thought cut short by a turn or a lost life is taken off the page too (`GuardianPiece.passes`); it used to come out in the next help's place. (2) A word with `when: 'help'` goes to the page as help, so the second and third asking are seen (`says(text, who, true)`); they were dropped as said before. Nobody has to do anything for (1) and (2). (3) Dot is away through World 7: there the real game says no line of hers, so a guardian's help there has `who: 'Pokey'`.
 
 **THE COLLAR STAYS ON** (the lead, 12-30): a guardian who is freed keeps his collar. It never falls, cracks or opens: World 10 shows how all of them do, and that must stay the first time. Where a cast paints its glow: it goes out as he is freed, and comes back faintly in the last picture.
 
+**The drawn buttons** (ENG-W6HERD, 12-30): upright, with the buttons drawn on the glass, no `foot` a cast asks for in `look` lays his floor under Kick any more (320 x 568 showed it). In the frame, so for all of you; nothing to do.
+
+## Into the real game: what 3-10 needed (12-30; 8-10 by DIRECT-62 before it)
+1. `direct/level<id>.ts` with the row and `layout<id>`, its number in the registry; the cast in a file of its own that `pieces/index.ts` imports (never in a `*Harness.ts`); the toy's harness only passes both on. No `gray`; `ownLight: true`. `endsSelf: true` with the exit's x on the last hall's own floor: a guardian ends his level himself, so there is no shrine at all. (One hidden behind a wall is a door nobody can get to, and levels.test.ts, skills.test.ts and labelSafe.test.ts say so.)
+2. `worldsData.ts` `lair` (the map's line, the card's, `untimed`): with `goalWords` there are no clubs and no FIGHT.
+3. Words: `storyBosses.ts` (`intro`, `defeat`, `won: ''`, `scene`, `tip`), `BossCards.tsx` BOSS_DOT_LINE, `bossDefs.ts` BOSS_TIPS, `pokeyJournal.ts`, `creatureLore.ts`. None may say punch, hit, beat or fight.
+4. His picture everywhere else: `<him>Small.ts`, one sheet drawn by the level's own drawing (`reference/art/w3-cat/small.html`), used by `bossArt.ts` drawPaintedCardBoss, `crests.ts`, the journal (`tools/art/journal/frames.mts`, `pack.py`) and `StoryPlayer.tsx` (ask for it early). `bossArt.ts` NOT_DIZZY: no stars round who was not beaten. Look at him in every scene he is in, upright: `sceneList()` and `scenePanels()` name them.
+5. The old fight out: `BOSS_DEFS`, sprite, data, lair, bot tactic, cues, `vectorArt.ts`, his sheets (kept under `reference/art/` if yours are carved from them), CATALOG-MASTER.csv rows and `catalog_master.py --emit`. A test that only knew his fight goes with it; one that guards a rule of all fights moves to another guardian (bossTells.test.ts).
+6. `tools/perf/recordfiles.mjs <dist> --only <id>`; `level<id>.test.ts` after `level310.test.ts`.
+7. Walk it from the title to the stage card, both ways up, and look at every picture.
+
+**No first lesson speaks in a guardian's room** (lay.ts `lessonsWait`, by itself for every beat with a guardian): "Flick up to hop" cut off Dot's first line on a phone that had never had it. Read your lines on a fresh save.
+
+- **Does he DO it with his body?** A tap a piece takes ends his blow at once, so Pokey stands there with both arms hanging while the thing flies off by itself (3-10 threw the light out of his nose from its first day on, and nobody named it). Look at the ten steps after the tap, enlarged. 3-10 lends him his own painted reach for a quarter of a second (`lightCatArt.ts` REACH, `reaches`; heroSprite.ts setJarHero): copy it. (ENG-W6HERD, 12-30)
+
+## Is each of Dot's lines SEEN? (the lead, 12-30)
+A toy page shows a guardian's words by itself; the real page shows Dot's in her own card, and there a line can be said and never seen. So, in the real level:
+- Every word is a word of the row (`words`), called by name with `tell.cue(name)`. `host.says` out of a guardian's own files is wiped in the next step; a test in `guardianHooks.test.ts` is red for it.
+- Let a hand do what each line is for, and read the line off the screen: `reference/art/w3-cat/words.mjs` does it for 3-10 (12 lines, both ways up), says how long each stood there whole, and how much of his face her card lay over. Copy it, and write the hand anew for your rounds.
+**One thumb first:** people steer, lift, flick, and steer again 0.3 s later; a player with two thumbs hid four lost hearts in 1-10 (12-29). Play your page with guardplay before you believe any other hand, and let a step up forgive that wait.
+
+**The real game** (1-10, 12-30): `node tools/testlink/guardreal.mjs <dist> <level> <out>` plays yours from the map to the goal card and says which of Dot's lines never stood on the screen. Her lines wait to be read, and need a breath between two: for a moment of 2 s none comes in time. Take each down as he has done it (`host.passTip`), and show the short ones: let her fly the way.
 ## What only the real level showed in 5-10 (ENG-W89, 12-30; the toy's page was green in all of it)
 Play the real level by touch before you send a hash: `RECORD=1 BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir <folder>`, then `node tools/testlink/guardplay.mjs 5-10 <pictures> real=<folder> who=child,sloppy,blind stills=1.5` (realgame.mjs: from the title, by Play). It prints every word of Dot's that stood on the screen and how long: under 1.5 s nobody has read it.
 - Dot's card lay over the guardian's face: `wants`. One of her words stood 0.4 s: `flies`. A Dot in the picture and the game's own beside him: `dotOut`.

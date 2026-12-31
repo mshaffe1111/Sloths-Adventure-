@@ -113,7 +113,6 @@ const talk = (first: StageWay, ...more: [WayWho, string][]): StageWay => ({ ...f
 const hDot = (text: string, from?: number, to?: number): HurtWay => ({ who: 'Dot', text, from, to });
 const hPokey = (text: string, from?: number, to?: number): HurtWay => ({ who: 'Pokey', text, from, to });
 const hPetal = (text: string, from?: number, to?: number): HurtWay => ({ who: 'Petal', text, from, to });
-const hFlicker = (text: string, from?: number, to?: number): HurtWay => ({ who: 'Flicker', text, from, to });
 
 export const WAYSIDE: Record<number, WorldWay> = {
   // ── ACT I · THE TRAIL: Dot is chatty, two days late, and sure she is fast ──
@@ -269,7 +268,8 @@ export const WAYSIDE: Record<number, WorldWay> = {
       hPetal('He tells the ruins "I\'m fine." Nobody argues. Flicker blinks.'),
       hPetal('A stone face watched him fall. It has seen slower.'),
       hPokey('Don\'t tell Dot. She\'d have so much to say about it. Tell her anyway.'),
-      hFlicker('Dot would know what to say. I don\'t. Are you all right?'),
+      // (it was Flicker's, "I don't. Are you all right?", the one aside after a fall in 7-2 and 7-6, and never said: he is in no picture of World 7. The narrator's now; the lead, 12-30)
+      hPetal('Dot would know what to say. The ruins don\'t. He gets up.'),
     ],
   },
 
@@ -296,7 +296,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
     ],
   },
   // heat, a staircase of a volcano, and a lieutenant who keeps dropping his thread
-  // 2 Rising Heat · 3 Ember Canopy · 4 The Drake's Doorstep · 5 Vent Riding · 6 Ash Fields · 7 Lava Steps · 8 Pell's Thread · 9 The Drake's Hoard
+  // 2 Rising Heat · 3 Ember Canopy · 4 The Drake's Doorstep · 5 Lava Steps · 6 Ash Fields · 7 Vent Riding · 8 Pell's Thread · 9 The Drake's Hoard
   9: {
     stages: {
       // (on the balcony of the climb's rest, both settings, out of the heat: directLevel92.test.ts holds the balcony there)
@@ -304,10 +304,10 @@ export const WAYSIDE: Record<number, WorldWay> = {
       // (9-3 is hand-made, direct/level93.ts: said on the ground after his first ride on her)
       3: dot({ x0: 7446, x1: 7772, y0: 760, y1: 760 }, 'That branch blinked. I\'m a bird. I know branches.'),
       // (4: none. 9-4 is hand-made, direct/level94.ts: nobody there says "Visitor" now, and Dot speaks only to who is lost, WORDS_94)
-      // (she mothers him, and catches herself: the confession at the foot of the mountain explains it)
-      5: dot('start', 'Leaf up, I didn\'t raise you to wobble. I didn\'t raise you.'),
-      6: dot('half', 'I\'m not touching the pouch. Look. Hands off. Wings off. I\'m a bird.'),
-      7: pokey('half', 'It\'s boiling out, and I\'d still wear Meeca\'s scarf. All of it. Right now.'),
+      // (5: none. 9-5 is hand-made, direct/level95.ts, and says its own lines itself)
+      // (on the last floor but one, before anybody is near: half way it hid the cat on his shelf, DIRECT-53, 12-30; mudCoat.test.ts holds the place there)
+      6: dot({ x0: 14070, x1: 14280, y0: 818, y1: 818 }, 'I\'m not touching the pouch. Look. Hands off. Wings off. I\'m a bird.'),
+      // (7: none. 9-7 is hand-made, direct/level97.ts, and says its own lines itself: Dot's "Sit straight" too)
       // (8, Pell's Thread: nobody says a word in it, direct/level98.ts)
       9: talk(
         dot('start', 'Plan for the Drake: you say something dry, I panic, he gets confused. It\'s worked eight times.'),
@@ -479,6 +479,11 @@ export interface WayProbe {
 
 /** which line (if any) is due right now. A fall is answered first; the scripted line waits its turn. */
 /** a line Dot says, or answers in, where she is away */
+/**
+ * FLICKER HAS A WORD ON THIS STAGE (its own line, or an answer in its talk): then he has to be there, for who is not in the picture is not heard (speaker.ts). A level laid by hand seats him itself (a beat's `fireflies` row);
+ * for one that is rolled pieces/firefliesPiece.ts asks here and seats him on Pokey's strap: 10-3's "Hold on. I'm keeping my light up" and two of 10-6's three lines had never been said (ENG-W6MUD, 12-30)
+ */
+export const flickerSpeaks = (world: number, mini: number): boolean => { const s = stageLine(world, mini); return !!s && [s, ...(s.more ?? [])].some((l) => l.who === 'Flicker'); };
 const hers = (p: WayProbe, l: WayLine & { more?: readonly WayLine[] }): boolean => !!p.dotAway && (l.who === 'Dot' || !!l.more?.some((m) => m.who === 'Dot'));
 export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: WayLine[] } } | null {
   // the fern's hint comes first, at the very start, and only while the fern is still waiting to be found

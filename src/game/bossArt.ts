@@ -9,21 +9,18 @@ import type { BossDef, MoveDef } from './bossAI.ts';
 import { openLeft, opensSoon, weakOpen, weakRect } from './bossAI.ts';
 import { drawBossEntity } from './vectorArt.ts';
 import { withHurtFlash } from './hurtFlash.ts';
-import { demoPlayer, drawMilo } from './miloVariants.ts';
 import type { PaintedBoss } from './paintedBoss.ts';
-import { venomRig } from './venomRig.ts';
-import { crocSprite } from './crocSprite.ts';
-import { prowlerSprite } from './prowlerSprite.ts';
 import { reaverSprite } from './reaverSprite.ts';
-import { sovereignSprite } from './sovereignSprite.ts';
-import { drakeSprite } from './drakeSprite.ts';
+import { drawEagleSmall } from './whosHigherSmall.ts';
+import { drawDrakeSmall } from './drakeSmall.ts'; // (ENG-W5F)
 import { ironclawSprite } from './ironclawSprite.ts';
 import { drawGolemSmall } from './golemSmall.ts';
 import { drawMonarchSmall } from './monarchSmall.ts';
 import { drawQueenSmall } from './queenSmall.ts';
-import { thornbarkSprite } from './thornbarkSprite.ts';
+import { drawVenomSmall } from './venomSmall.ts';
+import { drawCrocusSmall } from './crocusSmall.ts';
+import { drawCatSmall } from './catSmall.ts';
 import { drawW4 } from './w4Art.ts';
-import { drawSkyPush } from './sovereignArt.ts';
 import { FONT_UI } from './fonts.ts';
 import { drawFx, drawFxRun, fxFrame } from './bossFx.ts';
 import { glowPic } from './glow.ts';
@@ -35,28 +32,29 @@ import { cachedLinearGradient, cachedRadialGradient } from './gradCache.ts';
 const AURA_GLOW = [[0, '#fecaca'], [0.55, '#ef4444'], [1, 'rgba(239,68,68,0)']] as const;
 const OPEN_GLOW = [[0, 'rgba(255,255,255,0.95)'], [0.35, 'rgba(253,224,71,0.7)'], [1, 'rgba(251,146,60,0)']] as const;
 
-/** the bosses that have a painted version (none for 5, 7 and 8: nobody fights the Queen, the Golem or the Monarch: queenSmall.ts, golemSmall.ts, monarchSmall.ts) */
-const PAINTED: Record<number, PaintedBoss> = { 1: venomRig, 2: crocSprite, 3: prowlerSprite, 4: sovereignSprite, 6: reaverSprite, 9: drakeSprite, 10: ironclawSprite };
+/** the bosses that have a painted version (none for 1, 2, 3, 4, 5, 7, 8 and 9: nobody fights the Snake King, Crocus Rex, the Prowler, the Sky Sovereign, the Queen, the Golem, the Monarch and the Drake; each has a small picture of its own) */
+const PAINTED: Record<number, PaintedBoss> = { 6: reaverSprite, 10: ironclawSprite };
 
 /** the poses the painted bosses strike on the story cards: calm, angry (while it speaks its threat) and beaten */
 const CARD_POSES: Record<number, [string, string, string]> = {
-  1: ['idle', 'threat', 'dead'],
-  2: ['idle', 'roar', 'defeated'],
-  3: ['idle', 'alert', 'dead'],
-  4: ['glide', 'alert', 'dead'],
   6: ['idle', 'roar', 'deadheap'],
-  9: ['idle', 'enrage', 'petrified'],
   10: ['idle', 'roar', 'fallen'],
 };
 
-/** the guardians a story card shows after their level as they are, not dizzy: nobody beats the Queen of World 5 (`beaten` is how she is after it), and the General's fall is no joke */
-export const NOT_DIZZY: ReadonlySet<number> = new Set([5, 10]);
+/** the guardians a story card shows after their level as they are, not dizzy: nobody beats these (`beaten` is how each is after it), and the General's fall is no joke */
+export const NOT_DIZZY: ReadonlySet<number> = new Set([1, 2, 3, 4, 5, 9, 10]);
+
 
 /** draws the painted version of a boss for a story card (feet at the origin, facing right); false if this world has none or it is still loading */
 export function drawPaintedCardBoss(ctx: CanvasRenderingContext2D, world: number, angry: boolean, beaten: boolean): boolean {
   if (world === 5) return drawQueenSmall(ctx, beaten ? 'after' : angry ? 'polite' : 'calm');
+  if (world === 1) return drawVenomSmall(ctx, beaten ? 'tied' : angry ? 'angry' : 'calm');
+  if (world === 2) return drawCrocusSmall(ctx, beaten ? 'laughs' : angry ? 'loud' : 'calm');
+  if (world === 4) return drawEagleSmall(ctx, beaten ? 'sits' : angry ? 'angry' : 'flies');
+  if (world === 3) return drawCatSmall(ctx, beaten ? 'after' : angry ? 'horn' : 'sits');
   if (world === 7) return drawGolemSmall(ctx);
   if (world === 8) return drawMonarchSmall(ctx);
+  if (world === 9) return drawDrakeSmall(ctx, beaten ? 'cup' : 'sits');
   const painted = PAINTED[world];
   const poses = CARD_POSES[world];
   if (!painted || !poses) return false;
@@ -293,10 +291,7 @@ export function drawBossFighter(ctx: CanvasRenderingContext2D, b: BossEntity, de
   ctx.rotate(xf.lean * dir);
   ctx.scale(xf.sx, xf.sy);
   ctx.translate(-b.x, -feetY);
-  if (def.puppet) {
-    // the painted guardian when his atlas is loaded; the Pokey-rig puppet until then
-    if (!thornbarkSprite.draw(ctx, b, def, time, feetY)) drawPuppet(ctx, b, def, m, time, feetY);
-  } else if (painted?.draw(ctx, b, def, time, feetY)) {
+  if (painted?.draw(ctx, b, def, time, feetY)) {
     // painted boss
   } else {
     const art: BossEntity = { ...b, y: feetY - ART_FEET + def.artDy };
@@ -317,84 +312,6 @@ export function drawBossFighter(ctx: CanvasRenderingContext2D, b: BossEntity, de
     }
     ctx.restore();
   }
-}
-
-/** Thornbark is drawn with the same sloth rig as Pokey (the evil variant), posed from what the brain is doing */
-const puppetMemory = new WeakMap<BossEntity, { x: number; t: number; vx: number; walk: number }>();
-
-function drawPuppet(ctx: CanvasRenderingContext2D, b: BossEntity, def: BossDef, m: MoveDef | null, time: number, feetY: number) {
-  const br = b.ai!;
-  let mem = puppetMemory.get(b);
-  if (!mem) {
-    mem = { x: b.x, t: time, vx: 0, walk: 0 };
-    puppetMemory.set(b, mem);
-  }
-  const dt = Math.max(0.001, Math.min(0.1, time - mem.t));
-  mem.vx += ((b.x - mem.x) / dt - mem.vx) * Math.min(1, dt * 12);
-  mem.walk += Math.abs(mem.vx) * dt * 0.075;
-  mem.x = b.x;
-  mem.t = time;
-
-  const air = br.air;
-  const p = demoPlayer({
-    x: b.x,
-    y: feetY,
-    facing: b.facing,
-    vx: mem.vx,
-    vy: 0,
-    grounded: air < 3,
-    walkCycle: mem.walk,
-    invincibleTimer: b.hitFlashTimer > 0 ? 0.2 : 0,
-  });
-  const tellU = br.state === 'tell' && m ? clamp01(br.t / m.tell) : 0;
-  const actU = br.state === 'act' && m ? clamp01(br.t / Math.max(0.01, m.act)) : 0;
-  const pose = m?.pose;
-  if (br.state === 'tell' && pose) {
-    if (pose === 'leap' || pose === 'charge' || pose === 'slam') p.ducking = true;
-    else if (pose === 'lunge' || pose === 'bite' || pose === 'spit') {
-      p.punching = true;
-      p.swingCock = tellU;
-      p.swingReach = 0;
-    }
-  } else if (br.state === 'act' && pose) {
-    if (pose === 'lunge' || pose === 'spit') {
-      p.punching = true;
-      p.swingCock = 0;
-      p.swingReach = pose === 'lunge' ? 1 : 0.7;
-    } else if (pose === 'bite') {
-      p.punching = true;
-      p.swingCock = 0;
-      p.swingReach = Math.abs(Math.sin(br.t * 17));
-    } else if (pose === 'slam') {
-      p.punching = true;
-      p.punchType = 'mega';
-      p.swingCock = 0;
-      p.swingReach = 1;
-    } else if (pose === 'charge') {
-      p.punching = true;
-      p.swingCock = 0;
-      p.swingReach = 0.9;
-      p.vx = b.facing * 300;
-    } else if (pose === 'leap') {
-      p.grounded = false;
-      p.vy = actU < 0.5 ? -300 : 300;
-    }
-  } else if (br.state === 'stun') {
-    p.ducking = true;
-  } else if (br.state === 'roar') {
-    p.punching = true;
-    p.punchType = 'mega';
-    p.swingCock = 0.6;
-    p.swingReach = 0;
-  }
-  if (air >= 3) p.grounded = false;
-  ctx.save();
-  ctx.translate(b.x, feetY);
-  ctx.scale(1.75, 1.75);
-  ctx.translate(-b.x, -feetY);
-  drawMilo(ctx, 7, p, time);
-  ctx.restore();
-  void def;
 }
 
 function drawStar(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: string) {
@@ -430,9 +347,6 @@ export function drawHazards(ctx: CanvasRenderingContext2D, list: BossHazard[], t
           drawMarker(ctx, h, time, 0.8);
           if (h.look === 'rock') drawGrit(ctx, h, time);
         } else drawDrop(ctx, h, time);
-        break;
-      case 'push':
-        drawSkyPush(ctx, h, time);
         break;
       case 'puddle':
         drawPuddle(ctx, h, time);
@@ -904,7 +818,7 @@ function drawShock(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
 
 function drawWave(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
   const fade = clamp01(h.life / 0.5);
-  // the painted ones: Crocus Rex's breaking wave of mud, the Tarantula Queen's ripple of silk, rolling the way they run
+  // the painted ones: the Marsh Reaver's breaking wave of mud, the Tarantula Queen's ripple of silk, rolling the way they run
   if (h.look === 'mud' || h.look === 'silk') {
     const w = h.look === 'mud' ? h.h * 1.5 : h.w * 2.2;
     const wob = 1 + 0.04 * Math.sin(time * 18);
@@ -1191,51 +1105,6 @@ function drawWeakPoint(ctx: CanvasRenderingContext2D, b: BossEntity, def: BossDe
   ctx.restore();
 }
 
-/** a piranha caught in a leap: grey back, red belly, a mouth of teeth. Drawn at the origin facing right */
-/** the river flooding in along the floor from the arena edge: a rippling warning first, then dark water full of leaping piranhas */
-function drawFlood(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
-  const fl = h.floorY;
-  const dir = h.dir || 1;
-  const edge = h.ox ?? h.x;
-  const full = h.growTo ?? h.w;
-  if (h.warn > 0) {
-    // the warning: rings spread and the mud darkens along where the water is going to reach
-    // (soft: the mud darkening in overlapping soft shadows, thinning toward where the water will reach, and little painted splashes
-    // welling up along it: no hard band or stroked rings)
-    const u = 1 - h.warn / Math.max(0.01, h.warnMax);
-    const pulse = 0.55 + 0.45 * Math.sin(time * (8 + u * 16));
-    for (let k = 0; k <= Math.ceil(full / 50); k++) {
-      const f = (k * 50) / full;
-      drawSoftShadow(ctx, edge + dir * k * 50, fl - 4, 110, 22, (0.3 + 0.4 * u) * pulse * (1 - f * 0.8));
-    }
-    for (let i = 0; i < 4; i++) {
-      const px = edge + dir * (full * ((i + 0.5) / 4));
-      const ph = (time * 1.4 + i * 0.3) % 1;
-      drawFx(ctx, 'splash', px, fl + 2, 14 + ph * 26, { ay: 1, alpha: 0.7 * u * (1 - ph) });
-    }
-    ctx.globalAlpha = 1;
-    return;
-  }
-  const x0 = Math.min(edge, edge + dir * h.w);
-  ctx.globalAlpha = 1;
-  // the painted river water (a strip, mirrored copy to copy so the joins match), sliding a little as it laps
-  drawFxRun(ctx, 'flood', x0, x0 + h.w, fl + 2, 30, { ay: 1, offset: Math.sin(time * 1.3) * 10 + time * 14 });
-  // the piranhas, each leaping in turn
-  const n = Math.max(1, Math.floor(h.w / 70));
-  for (let i = 0; i < n; i++) {
-    const per = 1.5 + ((i * 37 + Math.floor(h.seed * 10)) % 7) * 0.12;
-    const ph = (time / per + i * 0.37 + h.seed) % 1;
-    if (ph > 0.38) continue;
-    const u = ph / 0.38;
-    const px = x0 + (h.w * (i + 0.5 + Math.sin(h.seed * 9 + i) * 0.25)) / n;
-    const py = fl - 14 - Math.sin(u * Math.PI) * (13 + (i % 3) * 5);
-    const ang = -Math.cos(u * Math.PI) * 0.9 * -dir;
-    drawFx(ctx, 'piranha', px, py, 36, { flipX: dir < 0, rot: -ang });
-    // the splash where it goes in and comes out
-    if (u < 0.14 || u > 0.86) drawFx(ctx, 'splash', px, fl - 12, 30, { ay: 1, alpha: 0.9 });
-  }
-}
-
 /** a thunderhead rolling in along the floor from the arena edge: gathering and flickering first, then a dark bank of cloud that crackles */
 function drawStorm(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
   const fl = h.floorY;
@@ -1335,7 +1204,6 @@ function drawBlaze(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
 
 /** lava (or anything else) that rises along the floor from the arena edge: a glowing crack first, then a bubbling pool that grows */
 function drawStrip(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) {
-  if (h.look === 'flood') return drawFlood(ctx, h, time);
   if (h.look === 'storm') return drawStorm(ctx, h, time);
   if (h.look === 'blaze') return drawBlaze(ctx, h, time);
   const fl = h.floorY;

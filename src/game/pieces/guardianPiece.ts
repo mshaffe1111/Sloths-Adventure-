@@ -2,10 +2,13 @@
  * pieces/guardianPiece — A GUARDIAN IS MET (guardian.ts; ENG-W6HERD): the frame in the engine. It asks the rounds, and does for all of them what 7-10 and 8-10 each did by hand: his flag and the kept place at a
  * round's start, the last heart that is lost while something holds him, the thumb that was down when the rule turned, the heart row, the windows beside it, the words, the dark, the points at the end.
  */
+import { safeInsets } from '../edgeMarker.ts';
+import { controlStyle } from '../controlPrefs.ts';
 import { FreshThumb } from '../freshThumb.ts';
 import { GUARD, Guardian, GUARDIANS, type GuardEvent, type GuardHim, type GuardianCast, type GuardianRow } from '../guardian.ts';
 import { heartRow } from '../heartRow.ts';
 import { introCardUp } from '../introCard.ts';
+import { padClear } from '../padControl.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PageCount, PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
@@ -33,18 +36,19 @@ export class GuardianPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const g = this.g;
     if (this.stands !== null && !this.done && (this.stands -= dt) <= 0) this.wins(host);
-    this.thumbs(host); host.clear?.(); heartRow.keepAway(!g.hearts); this.cast.steps?.(dt, host, g);
+    this.thumbs(host); host.clear?.(); heartRow.keepAway(!g.hearts || this.stands !== null) /* (nor under the card: sideways his line stood over them, 1-10, 12-30) */; this.cast.steps?.(dt, host, g);
     this.does(g.step(dt, this.him(host), introCardUp()), host);
     this.cast.runs?.(host, g, dt);
     const turn = g.round.turn?.(); if (turn) { host.player.facing = turn; this.faced = turn; this.turned = true; }
-    if (this.aside !== null && g.word?.word.text !== this.aside) this.passes(host);
+    if (this.aside !== null && g.word?.word.text !== this.aside) this.asideOver(host);
     // (nobody else's aside over a meeting; what he or she says of its own is said)
     if (!g.word || (g.word.word.who ?? 'guardian') === 'guardian') host.show();
-    const box = this.cast.look?.(g, host.player, host.view); if (box) host.frame(box);
+    const box = this.cast.look?.(g, host.player, host.view), v = host.view;
+    /* (upright with the drawn buttons nobody's floor stands under Kick: on the smallest phones it did, 12-30) */ if (box?.foot && v.h > v.w && controlStyle() === 'pad') box.foot = Math.min(box.foot, padClear(v.h * v.zoom)); if (box) host.frame(box);
   }
   /** (W8-PITCH-2) what Dot or Pokey says of its own, while it is up here. Cut short (a round that turns, a life), it goes from the page's queue too: it waited there, behind `show`, and came out in the NEXT help's place, old, and that help was never seen (S-1, 12-30) */
   private aside: string | null = null;
-  private passes(host: PieceHost) { if (this.aside !== null) host.passTip?.(this.aside); this.aside = null; }
+  private asideOver(host: PieceHost) { if (this.aside !== null) host.passTip?.(this.aside); this.aside = null; }
   private does(events: readonly GuardEvent[], host: PieceHost) {
     const g = this.g, p = host.player;
     for (const e of events) {
@@ -56,7 +60,7 @@ export class GuardianPiece implements StagePiece {
         // (the thumb that was down as the rule turned is the old rule's: he stands till a new one comes. On the way to it he walks on: it is his own way)
         if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();
       } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: this.cast.unstruck ? 'stands' : true }; }
-      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.passes(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey', ...(e.word.when === 'help' || e.word.again ? [true as const] : [])); }
+      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.asideOver(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey', e.word.when === 'help' || e.word.again ? true : undefined, LATE); }
       else if (e.what === 'wins' && !this.done) { if (this.row.won) this.stands = GUARD.card; else this.wins(host); }
       this.cast.hears?.(e, host, g);
     }
@@ -75,8 +79,8 @@ export class GuardianPiece implements StagePiece {
   holdsHim() { return (this.g.part === 'end' && !(this.g.round.scene && !this.g.round.scene.over && this.g.round.scene.open)) || this.stands !== null || !!this.g.round.holds || this.fresh.holds(); }
   /** where his head is now (the end card keeps clear of it) */
   get mouth() { return this.cast.mouth(this.g); }
-  /** (ENG-W6BASKET: GuardRound.dotOut) */
-  dotOut() { return !!this.g.round.dotOut?.(); }
+  /** (ENG-W6BASKET: GuardRound.dotOut; ENG-W6LIGHTS: GuardianCast.dotOut) */
+  dotOut() { return !!this.g.round.dotOut?.() || !!this.cast.dotOut?.(this.g); }
   /** (ENG-W6BASKET: GuardianCast.stand) */
   guideStand() { return this.cast.stand?.(this.g); }
   /** (ENG-W6BASKET: GuardianCast.wants) */
@@ -133,17 +137,21 @@ function lay(c: Ctx, text: string, most: number): Lines {
   let lines = wrap(most); for (let m = most * 0.95; m > most * 0.3; m *= 0.95) { const l = wrap(m); if (l.length > lines.length) break; lines = l; }
   return (laid = { key, lines, w: Math.max(...lines.map((l) => c.measureText(l).width)) });
 }
+/** (ENG-W5F; the lead, 12-30) a word of the fight still waiting for its turn on the screen after so long (ms) is old news: dropped, for every guardian */
+const LATE = 3000;
+/** what of the page a word keeps clear of, sideways (css px from the corner): the lives' badge. Over it the hearts, and the menu's leaf at the right, are higher than any word (`high`; ENG-W6HERD) */
+const HUD = { lives: { wide: 116, low: 96 } } as const;
 /** his words over his head, or beside it where there is no room; never under 17 px on the glass, all of them in the picture, clear of the hearts and the windows; opening and shutting as one. `him`: they stand on the other side */
 export function bubble(c: Ctx, text: string, m: ReturnType<GuardianCast['mouth']>, v: PieceHost['view'], open: number, him: number, /** the side it stands on: it keeps it as long as this line is up (it jumped left, right, left in the real 5-10, DIRECT-63 12-30) */ keeps: { side: number } = { side: 0 }): { x0: number; x1: number; y0: number; y1: number } | null {
   if (open <= 0) return null;
-  const px = v.w / (c.canvas?.clientWidth || v.w), s = 17 * px, L = s * 1.26, tail = 12 * px, high = v.y + (v.h > v.w ? 96 : 56) * px, H = m.head;
+  const wide = c.canvas?.clientWidth || v.w, px = v.w / wide, s = 17 * px, L = s * 1.26, tail = 12 * px, ins = safeInsets(wide, c.canvas?.clientHeight || v.h), high = v.y + ((v.h > v.w ? 96 : 56) + ins.top) * px, H = m.head;
   c.save(); c.font = `700 ${s.toFixed(1)}px 'Outfit', sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
   let q = lay(c, text, Math.min(v.w - 40 * px, 16 * s)), h = q.lines.length * L + 14 * px, top = Math.max(high, m.y - tail - h), x = m.x, y = m.y, side = 0;
   if (H && m.y - tail - h < high) {
     side = keeps.side || ((m.off ?? him) < m.x ? 1 : -1); const room = (d: number) => (d > 0 ? v.x + v.w - H.x1 : H.x0 - v.x) - tail - 40 * px; if (!keeps.side && room(side) < 7 * s && room(-side) > room(side)) side = -side; keeps.side = side;
     q = lay(c, text, Math.max(6 * s, Math.min(room(side), 12 * s))); h = q.lines.length * L + 14 * px; x = side > 0 ? H.x1 : H.x0; y = H.y; top = Math.max(high, y - h / 2);
   }
-  const w = q.w / 2 + 14 * px, X = Math.max(v.x + w + 8 * px, Math.min(v.x + v.w - w - 8 * px, side ? x + side * (tail + w) : m.mid ?? x));
+  const w = q.w / 2 + 14 * px, /* (sideways the lives hang at the left, lower than the hearts: "Th... woke up. Not me.", DIRECT-63, 12-30) */ from = (v.w > v.h && top < v.y + (HUD.lives.low + ins.top) * px ? HUD.lives.wide : 8) + ins.left, X = Math.max(v.x + w + from * px, Math.min(v.x + v.w - w - (8 + ins.right) * px, side ? x + side * (tail + w) : m.mid ?? x));
   /* (never a crumb of tiny writing: its letters are their full size from the first moment, it only comes out of the air; the lead 12-29, ENG-W6BASKET) */ c.globalAlpha *= open; const G = 0.92 + 0.08 * open; c.translate(x, y); c.scale(G, G); c.translate(-x, -y); c.fillStyle = '#fffbe8'; c.strokeStyle = '#26262b'; c.lineWidth = 2.5 * px; c.lineJoin = 'round';
   c.beginPath(); c.roundRect(X - w, top, 2 * w, h, 12 * px); c.fill(); c.stroke();
   // (its tail: down to him, or across)

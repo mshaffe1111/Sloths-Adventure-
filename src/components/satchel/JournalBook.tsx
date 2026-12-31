@@ -4,6 +4,7 @@ import { WORLD_NAMES } from '../../game/badges.ts';
 import { fmtTime, worldEntries, worldReview, type EntryNames } from '../../game/pokeyJournal.ts';
 import type { PlayRecord } from '../../game/playRecords.ts';
 import { CreaturePic } from '../CreaturePic.tsx';
+import { stageMark } from '../../game/extraStages.ts';
 
 export interface JournalStage {
   id: string;
@@ -80,7 +81,7 @@ export const JournalBook: React.FC<{
         <div key={e.id} className="jb-entry">
           <div className="jb-eh">
             <span>
-              {e.id} <b>{e.stage}</b>
+              {stageMark(e.id)}<b>{e.stage}</b>
             </span>
             <i>{'★'.repeat(e.stars)}{'☆'.repeat(Math.max(0, 3 - e.stars))}</i>
           </div>
@@ -104,7 +105,7 @@ export const JournalBook: React.FC<{
         <>
           <div className="jb-sub">Met here</div>
           <div className="jb-met">
-            {ex.creatures.slice(0, 6).map((c) => (
+            {ex.creatures.map((c) => (
               <span key={c.id} className="jb-crit" title={c.name}>
                 <CreaturePic id={c.id} w={54} h={36} />
                 <small>{c.name}</small>
@@ -119,7 +120,7 @@ export const JournalBook: React.FC<{
           <ul className="jb-list">
             {rev.stages.map((l) => (
               <li key={l.id}>
-                <span>{l.id}</span> {l.name} <i>{'★'.repeat(l.stars)}{'☆'.repeat(Math.max(0, 3 - l.stars))}</i>
+                <span>{stageMark(l.id)}</span> {l.name} <i>{'★'.repeat(l.stars)}{'☆'.repeat(Math.max(0, 3 - l.stars))}</i>
               </li>
             ))}
           </ul>

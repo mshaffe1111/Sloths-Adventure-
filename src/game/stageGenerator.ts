@@ -50,8 +50,7 @@ import { skillGuaranteedAt, skillHeldAt } from './skills.ts';
 import { PICKUP_APART, swingLandings, validateStage } from './levelCheck.ts';
 import { LEVEL_ATTEMPTS } from './levelSeeds.ts';
 import { bossMaxHp, newBrain } from './bossAI.ts';
-import { bossDefForLevel } from './bossDefs.ts';
-import { PILLAR } from './sovereignFight.ts';
+import { bossDefFor } from './bossDefs.ts';
 import { addJumpTrails } from './jumpTrails.ts';
 import { fixPickups } from './flowerReach.ts';
 import { findForStage, stageFinds } from './finds.ts';
@@ -243,6 +242,8 @@ export interface GeneratedStage {
   roofLeaves?: import('./roofLeaf.ts').RoofLeaf[];
   /** a wall he goes up by his two hands (hands.ts, ENG-W6LEAF; pieces/handsPiece.ts) */
   hands?: import('./hands.ts').StageHands;
+  /** trees he bends and is thrown by (bentTree.ts, ENG-STEPFOOT; pieces/bentTreePiece.ts) */
+  bentTrees?: import('./bentTree.ts').BentTreeRow[];
   /** vines rolled up in stone fists (fistVine.ts, ENG-W6LEAF; pieces/fistVinePiece.ts) */
   fists?: import('./fistVine.ts').FistVineLaid[];
   /** green water inside an old wall, look only (wallWater.ts, ENG-W6LEAF; pieces/wallWaterPiece.ts) */
@@ -256,6 +257,8 @@ export interface GeneratedStage {
   /** hot ground, and what is cool on it (heatGround.ts, ENG-W9HEAT; pieces/heatPiece.ts) */
   hotGround?: import('./heatGround.ts').HotRow[];
   coolPlaces?: import('./heatGround.ts').CoolRow[];
+  /** the coat of wet mud, and who wants it (mudCoat.ts; pieces/coatPiece.ts) */
+  coat?: import('./mudCoat.ts').CoatLaid;
   /** a shaft of thin crusts with heat under them (riseHeat.ts, ENG-W5G; pieces/risePiece.ts) */
   rises?: import('./pieces/risePiece.ts').RiseLaid[];
   /** the floors a miss costs a heart on (missFall.ts, ENG-W6LEAF; pieces/missFallPiece.ts) */
@@ -375,6 +378,8 @@ export interface GeneratedStage {
   nightTree?: import('./pieces/nightTreePiece.ts').NightTreeLaid;
   /** roads out and home by the flowers he left (homeFlowers.ts; direct/lay.ts Beat.homeFlowers; pieces/homeFlowersPiece.ts) (DIRECT-68) */
   homeFlowers?: import('./homeFlowers.ts').HomeRow[];
+  /** the back that tips (ferry.ts; direct/lay.ts Beat.ferry; pieces/ferryPiece.ts) (DIRECT-64) */
+  ferry?: import('./pieces/ferryPiece.ts').FerryLaid;
   /** the hill's shadow and the great leaves (sunLeaves.ts; direct/lay.ts Beat.sun; pieces/sunPiece.ts) (ENG-W5T) */
   sun?: import('./pieces/sunPiece.ts').SunLaid;
   /** grandmother's footsteps (tiptoe.ts; direct/lay.ts Beat.tiptoe; pieces/tiptoePiece.ts) (ENG-W6LIGHTS) */
@@ -407,6 +412,8 @@ export interface GeneratedStage {
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
   /** the great face after the last of them (brow.ts): it ends the level by itself */
   golemBrow?: import('./brow.ts').BrowLaid;
+  /** walls of steps that flip as he lands (flipStep.ts; direct/lay.ts Beat.flips, run by pieces/flipPiece.ts) (ENG-W5H) */
+  flips?: import('./flipStep.ts').FlipRow[];
   /** (ENG-W5T) how far the country behind travels with him (scenery.ts Travel); unset: as everywhere */
   travel?: import('./scenery.ts').Travel;
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
@@ -2953,7 +2960,7 @@ function buildAscent(gen: Gen): GeneratedStage {
 function buildBoss(gen: Gen): GeneratedStage {
   const cfg = gen.cfg;
   const world = WORLDS_DATA[cfg.worldIndex - 1] || WORLDS_DATA[0];
-  const def = bossDefForLevel(cfg);
+  const def = bossDefFor(cfg.worldIndex);
   const floor = 560;
   // the fenced arena: wide enough to dodge in, small enough that a phone screen can show the whole fight
   const left = 760;
@@ -2986,13 +2993,9 @@ function buildBoss(gen: Gen): GeneratedStage {
       gen.V.push({ id: gen.vid++, x: left + dx, topY: floor - (def.climbTop ?? 430), bottomY: floor - 20, swaySpeed: 1.0, swayPhase: 0, vineType: 'tree_climb', ...(wall ? { treeId: wall.id } : {}) });
     }
     // (a boss arena's liana hangs still, physics.ts swingAmp 0: swinging on its own through the arena it caught a player dodging the
-    // boss, the Sky Sovereign's dodging bot hit 77 times against 52, 2026-10-28; it is climbed and leapt from as before)
+    // boss, the old Sky Sovereign's dodging bot hit 77 times against 52, 2026-10-28; it is climbed and leapt from as before)
     for (const v of def.vines ?? []) {
       gen.V.push({ id: gen.vid++, x: left + v.dx, topY: floor - v.top, bottomY: floor - v.bottom, swaySpeed: 1.1, swayPhase: 0, vineType: 'swing_liana', isSwingingVine: true, swingAmp: 0 });
-    }
-    // the Sky Sovereign's rock pillars: walls with a top to stand on (sovereignFight.ts; the engine cracks and breaks them)
-    if (def.pillars) {
-      PILLAR.at.forEach((dx, i) => gen.plat({ x: left + dx - PILLAR.w / 2, y: floor - PILLAR.h, width: PILLAR.w, height: PILLAR.h, type: 'solid', pillar: i }, 'ledge'));
     }
   } else {
     for (const b of [{ x: left + 70, y: 440, w: 200 }, { x: right - 270, y: 440, w: 200 }, { x: (left + right) / 2 - 130, y: 340, w: 260 }]) {
@@ -3012,8 +3015,6 @@ function buildBoss(gen: Gen): GeneratedStage {
     // a heart on the first ledge and one on the last, where a hero who has been hurt can reach them
     const hearty = perchList.filter((pc) => !pc.noHeart);
     for (const pc of new Set([hearty[0], hearty[hearty.length - 1]])) if (pc) gen.item('heart', left + pc.dx + pc.w / 2, floor - pc.up - 44);
-    // and one on top of the last rock pillar
-    if (def.pillars) gen.item('heart', left + PILLAR.at[PILLAR.at.length - 1], floor - PILLAR.h - 44);
   } else {
     gen.item('heart', left + 170, 400);
     gen.item('heart', right - 170, 400);
