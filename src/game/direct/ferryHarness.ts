@@ -3,4 +3,4 @@
  */
 export { FERRY_GUARDIAN, FERRY_LAID, ferryLayout, ferryPainted } from './level210.ts';
 export const FERRY_TOY = '2-70';
-export const FERRY_WORDS = { name: 'The Ferry', description: 'He cannot bite his own back.' } as const;
+export const FERRY_WORDS = { name: 'The Ferry', description: 'Get on his back. Mind his mouth.' } as const;
