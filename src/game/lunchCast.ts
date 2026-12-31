@@ -167,7 +167,7 @@ export class Leaps implements GuardRound {
   jack() { const u = Math.max(0, Math.min(1, this.swung / LEAP.swings)), k = u * u * (3 - 2 * u); return u >= 1 ? { x: this.jt.x, up: this.jt.up } : { x: this.jf.x + (this.jt.x - this.jf.x) * k, up: this.jf.up + (this.jt.up - this.jf.up) * k }; }
   /** the place is fixed: one eye is shut */ locked = false; /** his body beside the spear, eased (-1..1): on the middle's side */ lean = 1; /** the spear is in his hand, eased (0..1): it was there from nothing */ armed = 0;
   /** he takes it up once he has slid over to his side (it sprang from one side of him to the other), and has it till he is down again */
-  private arms(dt: number) { const on = this.does === 'leaps' || (this.does === 'looks' && this.lean * (this.to.x > 20 ? -1 : 1) > 0.8); this.armed = Math.max(0, Math.min(1, this.armed + (on ? dt : -dt) / LEAP.arms)); }
+  private arms(dt: number) { const there = this.lean * (this.to.x > 20 ? -1 : 1) > 0.8, on = (this.does === 'leaps' && (there || !this.scene)) || (this.does === 'looks' && there); this.armed = Math.max(0, Math.min(1, this.armed + (on ? dt : -dt) / LEAP.arms)); }
   /** Pokey is over the jackfruit, and it hangs in his reach: from there he is never had, wherever the leap was meant to go */
   private under(h: { x: number; y: number }) { return !this.away && this.swung >= LEAP.swings && Math.abs(h.x - this.mid - this.jack().x) < LEAP.over && POOL.y - h.y > BOUGH - 20; }
   /** where he would leap now: at the jackfruit, if Pokey is over it; else at Pokey */
