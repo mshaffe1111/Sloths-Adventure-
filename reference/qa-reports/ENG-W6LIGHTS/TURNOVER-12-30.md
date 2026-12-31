@@ -24,5 +24,7 @@ Sound; a real phone; a person. 1-10's newest commit on the joined tree (its own 
 - Look at EVERY picture of a change, not at one in ten: the curl in his neck lasted one picture, the jump none.
 - Two builders cured one fault at the same hour. Ask first who has it.
 
-## The long list on the join (`8ea1227d217d995872b4ca76834b8c0e63612378`), share 7, files 1 to 122, at 10:27 PM
-120 green, no red, 2 open: `fallEnds.test.ts` ran out of my 25 minutes at 9-5 with nothing red and runs again without a limit; `gen2/worlds/w3TowerDark.test.ts` still runs. Files 123 to 222 are ENG-W6MUD's. Red on that tree without a change of mine: levelHolds, "World 5: the soldier and the firefly" (a World 5 level without its own `w5`, by the look of it 5-10).
+## The long list on the join (`8ea1227d217d995872b4ca76834b8c0e63612378`), share 7, files 1 to 122, at 12:11 AM Thursday
+121 green, no red, 1 WITHOUT A RESULT. `gen2/worlds/w3TowerDark.test.ts` is green (4 of 4, 27 minutes).
+`fallEnds.test.ts` never ended: stopped at 2 hours, the longest a program may run here. In both runs all 29 levels it asks had printed their line within about 2 minutes (5-3 to 9-5), and then nothing more. So it is quiet somewhere after those lines, in one of the later tests of the file (the guardian's shut room, or a planted one). Hanging or only very slow: not known; whether it ended before the join: not known. Next step: each test of the file alone, with its own limit (`--test-name-pattern`), first on the join, then on the tree before it.
+Files 123 to 222 are ENG-W6MUD's. Red on that tree without a change of mine: levelHolds, "World 5: the soldier and the firefly" (a World 5 level without its own `w5`, by the look of it 5-10).
