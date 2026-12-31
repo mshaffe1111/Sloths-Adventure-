@@ -190,3 +190,12 @@ After a release an open page asks for pictures the server no longer has. `notThe
 - The kits live on for the tests only (`gen2/oldKits.ts`); a test walks the game's imports and is red if one comes back. A1 of this list is done for the phone; the small test kit of F would save a phone nothing more.
 - `worldIndex === 8` stood 3 times in the engine, now once (the darkness).
 - **Joined once with K, as a trial:** only `stageFiles.json` clashes. Take K's side, then run `lists.py`: no level then names a picture that is gone. tsc, 188 of 188 tests, the file list and the lists of 8-2, 8-9, 7-2 and 3-9 pass on that tree.
+
+## M. Named by others, looked at on the morning hash 8ec77efbb1 (12-31)
+- **`w7/crumble.webp` (68 KB) and its code** (`crumbleArt.ts`, lines in terrain, zoneArt, protoArt, stagePreload; `crackPerches` in bossAI and engine): no level asks for it any more. To go in the release after 0.10.32, with a line for a page left open.
+- **`enemies/sovereign-atlas.webp` (129 KB):** no level asks for it; already on the `going` list (ENG-W5G), with `drawSovereignPass` and `drawSovereignWatch`.
+- **2-10 does draw World 1's liana** (DIRECT-64), so that sheet stays with him. 9-10, 3-10, 4-10 and S-1 do not ask for it.
+
+## N. The guards' story sheets, one in place of three (2cc01d79a837b60fe80b18177113f4710dface62, on 1afa4e3602)
+Only the Marsh Reaver still stands in the stories as he was painted for the old fights; each other guardian has a small picture of his own, and the General was never on these sheets. 13 of 16 frames out: 1,153 KB, now 288 KB (stored without loss); in memory 35.8 MB, now 4.6, in every story. `tools/art/storyart/keep_guard.py` packs; `storyGuard.test.ts` is red when a frame stands there that nobody draws.
+**Walked** (`memory/paint.mjs`), the bare 8ec77efbb1 against the memory cure, this and W8-PITCH-2's 444bba0d10 (Thornbark's pictures) together: all 58 scenes of the satchel, 1,588 pictures (each upright and sideways, at three moments): 1,584 the same to the last pixel. The other 4 are the Reaver's scene upright: 60 to 85 pixels of his outline, at most 5 of 255 off, for a browser halves a sheet of another size a little differently.

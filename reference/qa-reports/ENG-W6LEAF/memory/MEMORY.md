@@ -1,7 +1,7 @@
 # What a level holds in memory (ENG-W6LEAF, 12-30)
 
 **The find:** after a story, the next level's start drew every sheet of that story's cast once "to warm it" (`stageReady.ts` warms all that `atlasLoader.ts` has on its list, and a closed story's sheets stayed on it). About 230 MB lay unpacked through the whole level. The live 0.10.31 does it too.
-**The cure:** cd66466a1dce35f0e7c6b743fe144d2ccacda588, on ENG-W6MUD's 8ea1227d21. `stopLoad`: a closed story's sheets keep their files, and no level warms them. NOT in 0.10.32 yet: the lead, 12-30, "Tomorrow with my three conditions, on the joined tree."
+**The cure:** 1afa4e3602934275980ed63e2ca513165d29a9fa on the morning hash 8ec77efbb1 (the lead's yes, 12-31, 9:38 AM; in 0.10.32's join). `stopLoad`: a closed story's sheets keep their files, and no level warms them.
 
 ## The table: most MB held while he plays (1 MB = 1,000,000 bytes; width x height x 4 of every open bitmap and every picture drawn at least once, plus all canvases)
 | Level | Upright before | with the cure | Sideways before | with the cure | Played how |
@@ -28,6 +28,8 @@
 **What the number is not:** what a real phone keeps. The page holds and draws all this; Chrome may throw plain pictures away under pressure and unpack them again when they are drawn. Not tried on a real phone.
 **Against our rule** (about 300 MB of pictures a level): with the cure S-1 has 357, 1-10 326, 2-10 349, 3-10 351, 8-10 397, 5-1 375, 9-1 422. Better, still over.
 
+**The final guardians on the morning hash, with the cure, upright:** S-1 505, 1-10 475, 2-10 474, 5-10 (Table for Two) 407, 6-10 394 (stood in).
+
 ## The lead's three conditions, on 542e154f11
 1. **The scene after the fight opens no slower.** From its opening till the last of Pokey and Dot is drawn, processor slowed 4 times, both versions side by side:
    | | before | with the cure |
@@ -42,4 +44,7 @@
 3. **The table:** above.
 
 ## Tools (they write to /tmp/mem-out, make it and its folder `look` first)
-`mem.mjs <built game> <levels> [port|land]` (STORY=1: with the world's opening story) · `scene.mjs <built game> <level> <runs>` (LINE=poor WATCH=45) · `twice.mjs <built game>`
+`mem.mjs <built game> <levels> [port|land]` (STORY=1: with the world's opening story) · `scene.mjs <built game> <level> <runs>` (LINE=poor WATCH=45) · `twice.mjs <built game> <level> "<words of its scene>" [port|land]` · `paint.mjs <port old> <port new>` (two dev servers: every picture of every scene painted by both and compared)
+
+## 12-31: the stories again, on the closed hash ad3754b181
+1-10, 5-10, 6-10 and S-1, with the cure and without, upright and sideways: each scene three times in a row, the fight lost and "Try again", the scene after it: the same figures in every step of 0.1 s, no hole. Draw check with the cure: S-1, 1-10, 5-10, 2-10, 3-10, 4-10, 9-10, 8-4, both ways up, 16 of 16 PASS.
