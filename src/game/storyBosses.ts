@@ -98,14 +98,17 @@ export const BOSS_STORIES: Record<number, BossStory> = {
       { speaker: 'Sky Sovereign', text: 'The cat says you outwaited him. Cats lie.' },
     ],
     defeat: [
-      { speaker: 'Sky Sovereign', text: 'Enough. I am on the ground. I am never on the ground. The owls will be talking about this for a year.' },
+      { speaker: 'Sky Sovereign', text: 'I am never on the ground. The owls will be talking about this for a year.' },
       { speaker: 'Pokey', text: 'I won\'t tell anybody.' },
       { speaker: 'Dot', text: 'I\'m telling everybody.', sting: 'laugh' },
       { speaker: 'Sky Sovereign', text: 'The cat did not lie, then. The cliff is yours. I am relieved, if you must know. Do not repeat that. And I did not cut your ledge. I will not have it said that I did.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I know. I heard who did.' },
       { speaker: 'Sky Sovereign', text: 'Good. Watch the next collar. The General\'s hand is on every one of them, and it does not ask.', boss: 'calm' },
     ],
-    tip: 'Sky Sovereign dives from above. Dodge sideways, then punch her as she pulls out of the dive.',
+    // (her own line stands on the card at the end of the level: COME UP ANY TIME., direct/level410.ts)
+    won: '',
+    scene: { title: 'Who\'s Higher?', hint: 'Meet the guardian of World 4.' },
+    tip: 'Below her she dives at you. Above her she can do nothing. Ride her wind up.',
   },
   5: {
     intro: [
@@ -243,7 +246,7 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
     const bossTalks = line.speaker === bossSpeaker;
     const angry = kind === 'intro' && bossTalks && line.boss !== 'calm' || line.boss === 'angry';
     const pokey = line.pokey ?? (line.speaker === 'Pokey' ? (kind === 'defeat' ? 'happy' : 'talk') : 'idle');
-    const dot = (DOT_WITH.has(world) ? ' D@.44^.38*.85' : '') + (FLICKER_WITH.has(world) ? (world === 9 ? ' FL@.43^.57*.8>' /* (not before Pokey's mouth, upright: ENG-W5F) */ : ' FL@.325^.44*.8>') : '');
+    const dot = (DOT_WITH.has(world) ? (world === 4 && kind === 'intro' ? ' D@.4^.25*.85' /* (over the eagle's wing, not behind it, upright: ART-W6) */ : ' D@.44^.38*.85') : '') + (FLICKER_WITH.has(world) ? (world === 9 ? ' FL@.43^.57*.8>' /* (not before Pokey's mouth, upright: ENG-W5F) */ : ' FL@.325^.44*.8>') : '');
     // (the cat of 3-10: smaller, so that all of him is in an upright picture and Dot is over neither; after his level as he is, catSmall.ts)
     // (the Monarch: before 8-10 he has only ever seen her shadow; after it nobody was beaten, she stands there as she is)
     const boss = world === 8 ? `B8${kind === 'intro' ? '~' : ''}@.6*.8<` : /* (the Drake with his cup: smaller, all of him in an upright picture; ENG-W5F) */ world === 3 ? `B3${kind === 'defeat' ? '#' : ''}@.66*.72<` : world === 9 ? `B9${kind === 'defeat' ? '#' : ''}@.66*.78<` : `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;

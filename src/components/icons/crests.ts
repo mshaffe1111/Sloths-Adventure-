@@ -12,7 +12,7 @@ import { MONARCH_SMALL, MONARCH_SMALL_URL } from '../../game/monarchSmall.ts';
 import { CAT_SMALL, CAT_SMALL_URL } from '../../game/catSmall.ts';
 import { QUEEN_ATLAS_SIZE, QUEEN_FRAMES } from '../../game/queenAtlasData.ts';
 import { REAVER_ATLAS_SIZE, REAVER_FRAMES } from '../../game/reaverAtlasData.ts';
-import { SOVEREIGN_ATLAS_SIZE, SOVEREIGN_FRAMES } from '../../game/sovereignAtlasData.ts';
+import { EAGLE_SMALL, EAGLE_SMALL_URL } from '../../game/whosHigherSmall.ts';
 import { VENOM_ATLAS_SIZE, VENOM_FRAMES } from '../../game/venomAtlasData.ts';
 import { MEECA_ATLAS_SIZE, MEECA_FRAMES } from '../../game/meecaStandardData.ts';
 import { BIRD_ATLAS_SIZE, BIRD_FRAMES } from '../../game/birdAtlasData.ts';
@@ -43,7 +43,7 @@ const u = {
   venom: new URL('../../assets/enemies/venom-atlas.webp', import.meta.url).href,
   croc: new URL('../../assets/enemies/croc-atlas.webp', import.meta.url).href,
   prowler: CAT_SMALL_URL,
-  sovereign: new URL('../../assets/enemies/sovereign-atlas.webp', import.meta.url).href,
+  sovereign: EAGLE_SMALL_URL,
   queen: new URL('../../assets/enemies/queen-atlas.webp', import.meta.url).href,
   reaver: new URL('../../assets/enemies/reaver-atlas.webp', import.meta.url).href,
   golem: new URL('../../assets/w7/golem-crest.webp', import.meta.url).href,
@@ -73,7 +73,7 @@ export const CRESTS: Record<string, CrestSpec> = {
   '1': spec(GUARDIANS[0], u.venom, VENOM_ATLAS_SIZE, VENOM_FRAMES, 'idle', 0.5, 0.5, 124),
   '2': spec(GUARDIANS[1], u.croc, CROC_ATLAS_SIZE, CROC_FRAMES, 'roar', 0.8, 0.4, 122),
   '3': spec(GUARDIANS[2], u.prowler, CAT_SMALL, { face: CAT_SMALL.face }, 'face', 0.62, 0.5, 236),
-  '4': spec(GUARDIANS[3], u.sovereign, SOVEREIGN_ATLAS_SIZE, SOVEREIGN_FRAMES, 'idle', 0.68, 0.33, 88),
+  '4': spec(GUARDIANS[3], u.sovereign, EAGLE_SMALL, { face: EAGLE_SMALL.face }, 'face', 0.52, 0.52, 216),
   '5': spec(GUARDIANS[4], u.queen, QUEEN_ATLAS_SIZE, QUEEN_FRAMES, 'idle2', 0.5, 0.45, 120),
   '6': spec(GUARDIANS[5], u.reaver, REAVER_ATLAS_SIZE, REAVER_FRAMES, 'idle', 0.55, 0.2, 100),
   '7': spec(GUARDIANS[6], u.golem, { w: 260, h: 296 }, { face: { x: 0, y: 0, w: 260, h: 296 } }, 'face', 0.5, 0.52, 236),
