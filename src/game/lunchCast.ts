@@ -264,14 +264,18 @@ const HELD = 70;
 /** where it is in the last picture (px from the middle, over the water): over his hands till he sits, and only then, in one arc, on to his plate */
 function lunch(g: Guardian): { x: number; up: number } {
   const t = g.part === 'over' ? 9 : g.t, d = g.part === 'over' ? 1 : letDown(g.t), over = (q: number) => ({ x: CHAIR * aside(q), up: springs(t) * (1 - q) + (120 + HELD + 54) * q }), w = Math.max(0, Math.min(1, (g.t - SAT) / 0.45)), e = g.part === 'over' ? 1 : w * w * (3 - 2 * w), at = over(Math.min(d, LANDS));
-  return { x: at.x + (-74 - at.x) * e, up: at.up + (106 - at.up) * e + 26 * Math.sin(Math.PI * e) };
+  // (on the middle of his plate, with a small bounce: it is his, and served)
+  const b = g.part === 'over' ? 9 : Math.max(0, g.t - SAT - 0.45); return { x: at.x + (PLATE.x - at.x) * e, up: at.up + (PLATE.up - at.up) * e + 26 * Math.sin(Math.PI * e) + (b > 0 && b < 0.5 ? 7 * Math.abs(Math.sin(b * 12.6)) * (1 - b / 0.5) : 0) };
 }
+const PLATE = { x: -58, up: 111 };
+/** the vine has let go of it, and springs up out of the picture (0..1): what still hung on a vine beside his table was not yet his lunch (the lead, 12-31) */
+const letsGo = (g: Guardian): number => (g.part === 'over' ? 1 : g.part === 'end' ? Math.max(0, Math.min(1, (g.t - SAT - 0.55) / 0.5)) : 0);
 /** so long into the end he sits (s) */
 const SAT = (() => { let t = 0; while (letDown(t) <= LANDS) t += 1 / 120; return t; })();
 function drawNoonCourse(c: CanvasRenderingContext2D, layer: string, host: PieceHost, g: Guardian, r: Leaps) {
   const t = host.t, v = host.view, H = figure(g), end = ended(g), sway = end ? 0 : jackSways(r), d = H.sits, J = end ? lunch(g) : r.jack(), jx = r.mid + J.x + sway, jy = POOL.y - J.up;
   const planks = r.c.roots.map((p) => ({ x0: r.mid + p.a, x1: r.mid + p.b, y: POOL.y - p.up }));
-  if (layer === 'back') { drawNoon(c, r.mid, POOL.y - 620, POOL.bed, g.part === 'opens' ? Math.min(1, g.t / 1.2) : 1, r.mid - 760, r.mid + 760); { const w = host.view; drawWarmth(c, w.x - 20, w.y - 20, w.w + 40, w.h + 40, g.part === 'opens' ? Math.min(1, g.t / 1.2) : 1); } for (const p of planks) drawRopes(c, p.x0, p.x1, p.y, v.y - 10); drawVine(c, r.mid, POOL.y - TIED, jx, jy - 60, planks); drawStump(c, r.mid, POOL.y + 2, POOL.bed); drawTable(c, r.mid, POOL.y, t, false); return; }
+  if (layer === 'back') { drawNoon(c, r.mid, POOL.y - 620, POOL.bed, g.part === 'opens' ? Math.min(1, g.t / 1.2) : 1, r.mid - 760, r.mid + 760); { const w = host.view; drawWarmth(c, w.x - 20, w.y - 20, w.w + 40, w.h + 40, g.part === 'opens' ? Math.min(1, g.t / 1.2) : 1); } for (const p of planks) drawRopes(c, p.x0, p.x1, p.y, v.y - 10); { const free = end ? letsGo(g) : 0; if (free < 1) drawVine(c, r.mid, POOL.y - TIED, jx + (r.mid - jx) * free, jy - 60 - 1000 * free * free, planks); } drawStump(c, r.mid, POOL.y + 2, POOL.bed); drawTable(c, r.mid, POOL.y, t, false); return; }
   if (layer === 'world') { if (d < 0.6) drawFood(c, 'jack', jx, jy, { hangs: true }); return; }
   if (layer !== 'front') return;
   // (he looks: the spear is up beside his ear already, its point no higher than that; it goes nowhere yet)

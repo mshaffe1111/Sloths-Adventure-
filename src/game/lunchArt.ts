@@ -32,7 +32,7 @@ export function drawVine(c: G, x0: number, y0: number, x1: number, y1: number, p
   const cuts: number[] = [y0]; for (const p of [...planks].sort((a, b) => a.y - b.y)) { const x = x0 + ((x1 - x0) * (p.y + 16 - y0)) / (y1 - y0); if (p.y > y0 && p.y < y1 && x > p.x0 && x < p.x1) cuts.push(p.y + 2, Math.min(y1, p.y + 34)); } cuts.push(y1); c.lineCap = 'butt';
   for (const [s, w] of [[INK, 9], ['#6c8f45', 5]] as const) { c.strokeStyle = s; c.lineWidth = w; c.beginPath(); for (let i = 0; i + 1 < cuts.length; i += 2) { const at = (y: number) => x0 + ((x1 - x0) * (y - y0)) / (y1 - y0); c.moveTo(at(cuts[i]), cuts[i]); c.lineTo(at(cuts[i + 1]), cuts[i + 1]); } c.stroke(); }
 }
-export const CHAIR = 28;
+export const CHAIR = 42;
 /** his table on its raft, a white cloth, a plate, and one chair (he sits at x + 28: CHAIR). `front`: the table and the raft alone, before him as he sits */
 export function drawTable(c: G, x: number, y: number, t: number, front: boolean): void {
   const b = y + 2 * Math.sin(t * 1.4); if (!front) lunchPic(c, 'chair', x + CHAIR, b - 149, 1.22); /* (its back stands over his ears as he sits: there is only the one) */
