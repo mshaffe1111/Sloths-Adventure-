@@ -25,6 +25,15 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**7:07 PM, Wed 12-30, lane look.**
+- PR 107 (0.10.30) open, green, waits for Matt's merge. 0.10.31 frozen f0f7c66c3f, waits for the merge and his "push". 6-10 waits for his yes/no.
+- 0.10.32 (ENG-W6MUD): bundle 1 b48aa25244, 383 of 383 files green; never out without bundle 2 (5-6's ride could be leapt over). Bundle 2 begun 08f04e7590 (story commits, tray cure 85a2fc54da). Gates on it run while guardians come.
+- PLAYED (CHECKED): S-1 bcf4e4e5cc six plays, 98-146 s, one lost 2 hearts, blind not home: YES; cold read YES ("best ending in the game"); newest 29684eca40, small second commit coming; pictures sent 6:56 PM. 4-10 six plays, five hearts each: too cheap, the low flight comes 7:50.
+- 2-10: cold read YES after a loop without end in round three on Normal (Dot silent); bow + eight points about 8:45. 9-10: third look YES; arm patch painted out (e40e6eb776, seen YES), neck outline ENG-W5F; then my real-game play. 3-10: 829b974032 is here, my plays queued. 5-10 8:00. 1-10 9:15.
+- 9-8: seesaw cured in their copy (worst never -> 52 s); one head to play. The duck f562f311cf: comparing before and after with my own thumb on 9-6 (9-3 has had it since 12-29: told Matt I was wrong about 9-3).
+- Rulings: 3-10's length A (guardians outside the 2:00 rule); 5-6's leaf leap stays as live; the seesaws' faster sinking is one rule for all.
+- After-release: 5-6 leaf leap early over the ride.
+
 **6:35 PM, Wed 12-30, lane look.**
 - **0.10.30: PR 107 still open**, clean; waits for Matt. **0.10.31 (f0f7c66c3f) green**, waits for his "push" (asked 5:55, again 6:28).
 - **0.10.32 (ENG-W6MUD): bundle 1 whole, b48aa252443926740fbb61399aef7a6ee31dfeef** (5-6 tray, 8-10 guard, 9-1 edge, 9-5, ENG-W6LEAF's 3.98 MB). Its base 115fcd68cc: 264 of 264 green (the last one on ENG-W5H's machine). Walk of b48aa25244 in two halves (ENG-W6MUD, ENG-W5H), about 7:05 PM; then bundle 2: ART-W6's story commits, 9-8, column sides, late pictures, the duck, REL-52's dealing 45eaf8643d (waits on their machine for release-0.10.20). Guardians rehearsed together: types clean.
