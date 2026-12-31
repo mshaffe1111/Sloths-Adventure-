@@ -11,7 +11,6 @@ import { zoneState, idleTime, type Zone, type ZoneState } from './zones.ts';
 import { FLOOR_FALL, heroLight, HOLE_STOPS, placeHole, type HoleEdge, type VeilLight } from './lightField.ts';
 import type { Platform } from './types.ts';
 import { drawBadWater } from './badWaterArt.ts';
-import { crumbleArtReady, drawCrumbleTile } from './crumbleArt.ts';
 import { drawW3Piece, w3ArtReady } from './w3Art.ts';
 import { drawW5Box, w5ArtReady } from './w5Art.ts';
 import { dotPropsReady, drawPiece } from './dotFlightArt.ts';
@@ -581,59 +580,6 @@ function drawTide(ctx: CanvasRenderingContext2D, z: Zone, st: ZoneState, t: numb
     // (the painted arrow, recoloured a pale sea-white and turned to point up: no stroked chevrons)
     const y = z.baseY - 130 - (st.phase === 'warn' ? st.u * 14 : 0);
     drawFx(ctx, 'warnArrow', cx, y, 64, { rot: -Math.PI / 2, alpha: a, recolor: '#e6fbff' });
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Crumbling ruin tiles (World 7)
-// ---------------------------------------------------------------------------
-
-/** cracks on every ruin tile, and dust and a shudder on the ones that have started to go */
-export function drawCrumbleTiles(ctx: CanvasRenderingContext2D, plats: readonly Platform[], cam: View, t: number) {
-  // (asked for only once a crumbling tile is on screen: asked every frame, every stage loaded the sheet, and froze as it arrived mid-run)
-  let painted: boolean | null = null;
-  for (const p of plats) {
-    if (p.crumbleAfter === undefined) continue;
-    if (p.x + p.width < cam.x - 40 || p.x > cam.x + cam.w + 40) continue;
-    painted ??= crumbleArtReady();
-    // (a tile just broken: its painted pieces fall, crumbleArt.ts; the painted slab carries its own cracks, so only the dust is drawn here)
-    if (p.broken) {
-      if (painted) drawCrumbleTile(ctx, p, t);
-      continue;
-    }
-    const timer = p.fragileTimer;
-    const prog = timer === undefined ? 0 : Math.max(0, Math.min(1, 1 - timer / p.crumbleAfter));
-    if (painted && prog <= 0) continue;
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    if (prog > 0) ctx.translate(Math.sin(t * 70) * 2.2 * prog, Math.sin(t * 83) * 1.2 * prog);
-    ctx.strokeStyle = `rgba(28, 20, 12, ${0.55 + 0.4 * prog})`;
-    ctx.lineWidth = 2;
-    ctx.lineJoin = 'round';
-    const seed = p.x * 0.017;
-    for (let k = 0; k < (painted ? 0 : 2); k++) {
-      const x0 = p.width * (0.2 + 0.4 * k) + (hash(seed + k) - 0.5) * 10;
-      ctx.beginPath();
-      ctx.moveTo(x0, 2);
-      ctx.lineTo(x0 + (hash(seed + k * 3) - 0.5) * 16, 11);
-      ctx.lineTo(x0 + (hash(seed + k * 5) - 0.5) * 18, 20);
-      ctx.lineTo(x0 + (hash(seed + k * 7) - 0.5) * 12, p.height - 2);
-      ctx.stroke();
-    }
-    if (prog > 0) {
-      // (the old plank's warm tint: the painted slab shows its breaking frame instead)
-      if (!painted) {
-        ctx.fillStyle = `rgba(220, 120, 60, ${0.28 * prog})`;
-        ctx.fillRect(0, 0, p.width, p.height);
-      }
-      ctx.fillStyle = `rgba(214, 196, 160, ${0.8 * (1 - prog * 0.4)})`;
-      for (let i = 0; i < 6; i++) {
-        const sd = hash(i * 5.3 + seed);
-        const fall = (t * (40 + sd * 50) + sd * 30) % 40;
-        ctx.fillRect(sd * p.width, p.height + fall, 3, 3);
-      }
-    }
-    ctx.restore();
   }
 }
 
