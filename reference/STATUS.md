@@ -25,6 +25,12 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 2:16 PM, Fri 1-1: Matt 2:06: "Let's just get the home page up and any other tweaks that we need done in the game."
+- Google: researched, `PLAY-STORE-RULES.md` section 0; PARKED on his word, with the speed project.
+- **0.10.35 ships as e7d5b56912** ("a little faster" is true from Continue, 0.4 to 0.9 s, and from the map): REL-52 starts GitHub's run now (~50 min); then the lead asks Matt for the merge.
+- **Front page:** READ-1, cold: would leave 60 to 40, gray shapes look like missing pictures. New order to ART-W6: ONE painting of a funny moment (Pokey hangs by one arm from the name, Meeca on his foot, the crocodile hopeful below), painted new, with a price first; group photo for those who played on, pose A, same paint as the crocodile. First poses looked at: not good enough (pale rim, flat).
+- FRONT: the quiet row not on the first visit, all of it in Settings > About. Measuring for speed stopped; ENG-W9HEAT goes to 3-1's board, ENG-W6A to the 24 s.
+
 **2:02 PM, Fri 1-1: THE ORDER, in Matt's words:** "And we'll have to do the work anyways to get it down to the Google Store. [...] So we knew going into this that we're going to have to fix a lot of things in the background. But right now, I'm kind of worrying just to get this out and playable." So: (1) 0.10.35, (2) 0.10.36 = front page, menus, stories, (3) THEN one project: speed and Google Play's requirements together (reference/PLAY-STORE-RULES.md, PERFORMANCE-RULES.md). The big speed page waits; ENG-W5T rests; ENG-W6A does only the front page's 24 s and the small version of cut 1. Clip check whole on e7d5b56912: PASS (REPORTED, W8-PITCH-2).
 
 **2:01 PM, Fri 1-1: THE FRONT PAGE'S BAR, AND THE NEXT PROJECT, in Matt's words.**
