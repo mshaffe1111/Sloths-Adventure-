@@ -19,7 +19,7 @@ export const ROAD_PAGES: JournalPage[] = [
     intro: 'On wet moss the hill does the running. He can still jump.',
     lines: ways(
       ['Jump, at full speed', 'up', 'Flick up', 'Jump', 'Space'],
-      ['Take the high road', 'up', 'Flick up right at the edge, and hold', 'Jump right at the edge, and hold', 'Space right at the edge, and hold'],
+      ['Take the high road', 'up', 'Flick up at the very edge, and hold', 'Jump at the very edge, and hold', 'Space at the very edge, and hold'],
     ),
   },
   {
@@ -129,7 +129,7 @@ export const ROAD_PAGES: JournalPage[] = [
     where: 'Learned in World 6', riddle: 'He\'s hungry, and you\'re not the only thing on the menu.',
     intro: 'Knock a fruit into the gray water, and he hurries after it.',
     lines: ways(
-      ['Knock it in', 'tap', 'Tap, or jump, at a fruit', 'Punch, or jump, at a fruit', 'J, or a jump, at a fruit'],
+      ['Knock it in', 'tap', 'Tap a fruit, or jump into it', 'Punch a fruit, or jump into it', 'J at a fruit, or jump into it'],
       ['The low road is free until he burps', 'run', 'Walk on', 'Walk on', 'Walk on'],
     ),
   },
@@ -202,7 +202,7 @@ export const ROAD_PAGES: JournalPage[] = [
     lines: ways(
       ['Put the coat on', 'run', 'Run into a puddle', 'Run into a puddle', 'Run into a puddle'],
       ['Give it away', null, 'Lift your thumb beside somebody hot', 'Stop beside somebody hot', 'Stop beside somebody hot'],
-      ['Keep it', 'up', 'Flick up twice over the little ones', 'Jump twice over the little ones', 'Space twice over the little ones'],
+      ['Keep it', 'up', 'Flick up twice, over the little ones', 'Jump twice, over the little ones', 'Space twice, over the little ones'],
     ),
   },
   {

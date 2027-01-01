@@ -289,10 +289,11 @@ const OWN_PAGES: JournalPage[] = [
       screen: [
         { glyph: 'up', how: 'Flick up into the rope', what: 'Grab on' },
         { glyph: 'run', how: 'Slide left or right', what: 'Shimmy along' },
+        { glyph: 'up', how: 'Flick up at the end', what: 'Leap to the next one' },
         { glyph: 'down', how: 'Slide down', what: 'Let go' },
       ],
-      pad: [{ how: 'Jump up into the rope', what: 'Grab on' }, { how: 'Pad ← →', what: 'Shimmy along' }, { how: 'Pad ↓', what: 'Let go' }],
-      keys: [{ how: 'Jump up into the rope', what: 'Grab on' }, { how: 'A D or ← →', what: 'Shimmy along' }, { how: 'S or ↓', what: 'Let go' }],
+      pad: [{ how: 'Jump up into the rope', what: 'Grab on' }, { how: 'Pad ← →', what: 'Shimmy along' }, { how: 'Jump at the end', what: 'Leap to the next one' }, { how: 'Pad ↓', what: 'Let go' }],
+      keys: [{ how: 'Jump up into the rope', what: 'Grab on' }, { how: 'A D or ← →', what: 'Shimmy along' }, { how: 'Space at the end', what: 'Leap to the next one' }, { how: 'S or ↓', what: 'Let go' }],
     },
   },
   {
