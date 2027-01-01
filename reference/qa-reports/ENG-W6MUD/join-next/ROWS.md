@@ -8,7 +8,7 @@ Base: 0.10.34's frozen hash 45b8da6b8c3b303f46caa4d2a8cfad302490d625.
 | 2 | ENG-W6BASKET | d1fa317a7c4a5de99a86d657f1f2239b95037c0b | 6-10, last course: Flicker's help every 11 s, not every 3.7 | laid and tried |
 | 3 | ENG-W6A | 9e6ae2dfe85c7b1d631df0db5d71d0ab68a7f6ac (one commit, 3ff9ec1448), with cut 1 | the title's frames draw no forest nobody sees | every level's start goes through it: the whole list after it |
 | 4 | ENG-W6LEAF | comes | the old builders of Worlds 1, 3 and 4 out | then node tools/joinlists.mjs |
-| 5 | ENG-STEPFOOT | 1b50b80c5cb36963d6252cfc40243c5485672c29 | the ten world tests in a third of the time; only what touches the screen is in the first view (waitedFor.test.ts, waitedFor.ts, wholeLevel.ts) | not tried yet |
+| 5 | ENG-STEPFOOT | 1b50b80c5cb36963d6252cfc40243c5485672c29 | the ten world tests in a third of the time; only what touches the screen is in the first view (waitedFor.test.ts, waitedFor.ts, wholeLevel.ts); nothing the game ships | one commit on the base; theirs: 11 files, 106 tests, none red. After GitHub's first run with it: new times for the ten in tools/engine/test.seconds.json (REL-52) |
 | 6 | | | 6-10 sideways: the words' box stands over the otter's mouth in his talk, page 5 up to his eyes (W8-PITCH-2) | first on the lead's list |
 | 7 | ENG-W5G | comes | its title on the smallest phone sideways, 568 x 320 | |
 | 8 | ENG-W5G | comes | the guardian's name beside the lives | |
