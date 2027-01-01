@@ -207,7 +207,8 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: given, onFinis
   // ── the picture: full screen on landscape, a 16:9 window above the text on tall screens
   const rootRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [view, setView] = useState({ w: 844, h: 390 });
+  // (as the phone is held from the first picture on: taken for lying on its side, an upright one drew the world's own forest for one picture, where its painting is for upright phones only, and that forest's four files shared the line with the painting: 2-10's came after 15 s, 1-1)
+  const [view, setView] = useState(() => (typeof window === 'undefined' ? { w: 844, h: 390 } : { w: window.innerWidth, h: Math.max(1, window.innerHeight) }));
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
