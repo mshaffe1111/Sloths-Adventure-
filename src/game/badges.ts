@@ -370,9 +370,9 @@ export const BADGES: BadgeDef[] = [
     ['gold', 0, "Find all 30 of Meeca's notes, albums and keepsakes"],
   ], (c) => foundCount(c.finds), { all: () => FINDS.length }),
   ...tiered('freed', 'Friends Freed', 'cage', 'cage', [
-    ['bronze', 10, 'Free 10 friends from cages, nests and cocoons'],
-    ['silver', 75, 'Free 75 friends from cages, nests and cocoons'],
-    ['gold', 300, 'Free 300 friends from cages, nests and cocoons'],
+    ['bronze', 10, 'Free 10 friends from cages'],
+    ['silver', 75, 'Free 75 friends from cages'],
+    ['gold', 300, 'Free 300 friends from cages'],
   ], (c) => c.store.counters.freed),
   ...tiered('swings', 'Vine Swinger', 'vine', 'vine', [
     ['bronze', 25, 'Swing on 25 vines'],
@@ -400,9 +400,9 @@ export const BADGES: BadgeDef[] = [
     ['gold', 40, 'Pick 40 flowers from the shy orchids by the road'],
   ], (c) => c.store.counters.roadOrchids, { ids: [25, 150, 500] }),
   ...tiered('silk', 'Silk Shaker', 'web', 'ghost', [
-    ['bronze', 5, 'Wiggle free of the silk 5 times'],
-    ['silver', 40, 'Wiggle free of the silk 40 times'],
-    ['gold', 150, 'Wiggle free of the silk 150 times'],
+    ['bronze', 5, 'Wiggle free of a soft seat 5 times'],
+    ['silver', 40, 'Wiggle free of a soft seat 40 times'],
+    ['gold', 150, 'Wiggle free of a soft seat 150 times'],
   ], (c) => c.store.counters.silkShed),
 
   // ── bronze: first feats ──

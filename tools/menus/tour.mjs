@@ -4,6 +4,7 @@
  *   node tools/menus/tour.mjs <dist> <out> [new,w5,done] [up,side] [only these parts, comma-separated]
  * Saves: new (nothing kept), w5 (Worlds 1 to 4 and 5-1 to 5-4 done), done (every stage, find, scene, creature and medal).
  * Writes <out>/<save>-<way>/<nn>-<screen>.jpg (and -end: every box scrolled to its end) and <out>/<save>-<way>.json: for each screen its buttons, its faults and what moved as it opened.
+ * TOUR_ALONE=1: one page at a time, so that the opening times mean something (four at once share the machine), and the slowest are named. TOUR_NOTCH=1: with a notch.
  * TOUR_STRICT=1: exit 1 on any fault. TOUR_NO_PICTURES=1: judge only.
  * A fault: clipcheck's own judge (cut, overflow, small, here at 48 px), text under 14 px, a button with something lying on its middle, a row that goes on past the edge.
  */
@@ -124,8 +125,9 @@ async function walk(save, way, which) {
   (got[`${save}-${way}`] ??= { save, way, size: [w, h], errs: [], list: [] }).errs.push(...errs); got[`${save}-${way}`].list.push(...list); await c.close();
 }
 const jobs = PARTS.filter((x) => !ONLY.length || ONLY.includes(x)).flatMap((x) => saves.split(',').flatMap((s) => ways.split(',').map((w) => [s, w, x])).filter(([s]) => x !== 'start' || s === 'new'));
-await Promise.all([0, 1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) { const t = Date.now(); await walk(...j); console.log(`${j.join(' ')}: ${Math.round((Date.now() - t) / 1000)} s`); } }));
+await Promise.all((process.env.TOUR_ALONE ? [0] : [0, 1, 2, 3]).map(async () => { for (let j; (j = jobs.shift());) { const t = Date.now(); await walk(...j); console.log(`${j.join(' ')}: ${Math.round((Date.now() - t) / 1000)} s`); } }));
 for (const [k, v] of Object.entries(got)) { v.list.sort((a, b) => String(a.file).localeCompare(String(b.file))); fs.writeFileSync(path.join(O, `${k}${ONLY.length ? `-${ONLY.join('-')}` : ''}.json`), JSON.stringify(v, null, 1)); console.log(`${k}: ${v.list.length} screens, ${v.list.filter((x) => x.missed).length} missed, ${v.list.reduce((a, x) => a + x.faults.length, 0)} faults, ${v.errs.length} errors on the page`); }
 await b.close(); srv.close();
 // (TOUR_STRICT=1: a gate. Anything cut, covered, under 14 px or under 48 px is red, and so is a screen that could not be opened. The front page is judged by its own lane)
 if (process.env.TOUR_STRICT) { const red = Object.entries(got).flatMap(([k, v]) => v.list.filter((x) => x.name !== 'title').flatMap((x) => [...(x.missed ? [`${k} ${x.missed.slice(0, 120)}`] : []), ...x.faults.map((f) => `${k} ${x.name}: ${f.kind} ${f.sel} "${f.text}" ${f.detail}`)])); for (const r of red) console.log(`RED ${r}`); console.log(`${Object.keys(got).length} walks: ${red.length ? `${red.length} RED` : 'green'}`); process.exitCode = red.length ? 1 : 0; }
+if (process.env.TOUR_ALONE) for (const [k, v] of Object.entries(got)) { const o = v.list.filter((x) => x.opened?.ms != null && x.name !== 'title'), ms = o.map((x) => x.opened.ms).sort((a, b) => a - b); console.log(`${k}: ${o.length} openings, middle ${ms[ms.length >> 1]} ms, slowest: ${[...o].sort((a, b) => b.opened.ms - a.opened.ms).slice(0, 8).map((x) => `${x.name} ${x.opened.ms}`).join(', ')}; moved after opening: ${o.filter((x) => x.opened.jump > 0.01).map((x) => `${x.name} ${x.opened.jump} (${x.opened.who.join(', ')})`).join('; ') || 'nothing'}`); }
