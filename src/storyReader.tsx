@@ -2,7 +2,7 @@
  * The story reader: every scene of the story, played by the same StoryPlayer the game uses, in the order the game plays them.
  * Built only for the private draft page (story-reader.html); the game itself does not load it.
  */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import { StoryPlayer } from './components/StoryPlayer.tsx';
@@ -51,14 +51,23 @@ function Reader() {
   const saved = read();
   const savedIdx = pieces.findIndex((p) => p.id === saved);
   useEffect(() => { if (at !== null) save(pieces[at].id); }, [at, pieces]);
+  // (the way back to the list stands under the scene's name plate, on one line or on two: it lay over its lower edge at 390 wide; the lead, 1-1)
+  const page = useRef<HTMLDivElement>(null), [under, setUnder] = useState(64);
+  useEffect(() => {
+    const plate = page.current?.querySelector('.sp-top > .ui-chip');
+    if (!plate) return;
+    const look = () => setUnder(Math.round(plate.getBoundingClientRect().bottom) + 8), sizes = new ResizeObserver(look);
+    look(); sizes.observe(plate); window.addEventListener('resize', look);
+    return () => { sizes.disconnect(); window.removeEventListener('resize', look); };
+  }, [at]);
 
   if (at !== null) {
     const piece = pieces[at];
     const next = pieces[at + 1] && pieces[at + 1].id !== 'ending-full' ? pieces[at + 1] : null;
     return (
-      <div style={{ width: '100vw', height: '100vh', position: 'relative' }}>
+      <div ref={page} style={{ width: '100vw', height: '100vh', position: 'relative' }}>
         <StoryPlayer key={piece.id} panels={piece.panels} finishLabel={next ? 'Next scene' : 'Finish'} skipLabel="Skip scene" onFinish={() => setAt(next ? at + 1 : null)} />
-        <button onClick={() => setAt(null)} style={{ position: 'fixed', left: 10, top: 50, zIndex: 50, padding: '7px 12px', borderRadius: 99, border: '1px solid #2a5a41', background: 'rgba(11,26,19,.82)', color: '#e8f5ea', font: '600 13px system-ui', cursor: 'pointer' }}>☰ Chapters</button>
+        <button onClick={() => setAt(null)} style={{ position: 'fixed', left: 10, top: under, zIndex: 50, minHeight: 48, padding: '7px 14px', borderRadius: 99, border: '1px solid #2a5a41', background: 'rgba(11,26,19,.82)', color: '#e8f5ea', font: '600 14px system-ui', cursor: 'pointer' }}>☰ Chapters</button>
       </div>
     );
   }
