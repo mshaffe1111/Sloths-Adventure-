@@ -14,7 +14,7 @@ import { slabBox, strokesAt } from './name.ts';
 import CAST_ from '../assets/front/cast.json';
 import GROUNDS from '../assets/front/grounds.json';
 import { air, ink, lit, shadow } from './light.ts';
-import { FIELD, GROUP, fromName, layout, type Box, type Layout } from './layout.ts';
+import { FIELD, GROUP, fromName, layout, shrink, slide, type Box, type Layout } from './layout.ts';
 import { FRIEND, GUARDIAN, LAYERS, PAIR, PLACES, SNAIL, sceneOf, type Layer } from './places.ts';
 import { readState, type FrontState } from './state.ts';
 import type { FrontApi, FrontDoing } from './link.ts';
@@ -79,7 +79,7 @@ const probe = el('div', 'fr-probe'), tall = el('div', 'fr-tall'), edge = el('div
 const unit = (x: number, y: number): [number, number] => [L.cx + (x - GROUP[L.way].mid) * L.s, L.foot + (y - GROUP[L.way].foot) * L.s];
 function place(all = false): boolean {
   const cs = getComputedStyle(probe), n = (v: string) => parseFloat(v) || 0, W = root.clientWidth || window.innerWidth, H = probe.offsetHeight || window.innerHeight;
-  const now = layout(W, H, { t: n(cs.paddingTop), r: n(cs.paddingRight), b: n(cs.paddingBottom), l: n(cs.paddingLeft) }, Math.max(H, tall.offsetHeight, window.innerHeight), sceneOf(st).row, sceneOf(st).ropes !== false);
+  const now = slide(layout(W, H, { t: n(cs.paddingTop), r: n(cs.paddingRight), b: n(cs.paddingBottom), l: n(cs.paddingLeft) }, Math.max(H, tall.offsetHeight, window.innerHeight), sceneOf(st).row, sceneOf(st).ropes !== false), sceneOf(st).free?.[H >= W ? 'up' : 'side']);
   if (!all && L && JSON.stringify(L) === JSON.stringify(now)) return false;
   L = now;
   const F = FIELD[L.way], s = L.s, P = PAIR[L.way];
@@ -220,15 +220,16 @@ function people() {
 // ---- what moves: a few soft layers, each on its own, moved by the browser alone (front.css fr-m-*): nothing is drawn again ----
 const airs = new Map<string, HTMLCanvasElement>();
 function layers() {
-  const set = sceneOf(st).layers, list: Layer[] = (set && LAYERS[set]?.[L.way]) || [], seen = new Set<string>();
-  list.forEach((l, i) => {
+  const set = sceneOf(st).layers, list: Layer[] = (set && LAYERS[set]?.[L.way]) || [], seen = new Set<string>(), fit = sceneOf(st).fit?.[L.way], less = shrink(L, fit);
+  list.forEach((given, i) => {
+    let l = given; if (fit && l.hang && less < 1) { const X = (v: number) => fit.px + (v - fit.px) * less, Y = (v: number) => fit.py + (v - fit.py) * less; l = { ...l, x: X(l.x), y: Y(l.y), h: l.h * less, ...(l.w ? { w: l.w * less } : {}), ...(l.px !== undefined ? { px: X(l.px) } : {}), ...(l.py !== undefined ? { py: Y(l.py) } : {}) }; }
     const key = `${set}${i}`, free = l.to === 'name' || l.to === 'screen', to = free && l.z !== 'back' ? (l.z === 'front' ? over : fore) : l.z === 'front' ? fore : l.z === 'mid' ? midst : airy; seen.add(key);
     let cv = airs.get(key); if (!cv) { cv = document.createElement('canvas'); airs.set(key, cv); }
     const own = l.pic[0] === '@', j = own ? null : CAST[l.pic], N = fromName(L), z = l.to === 'name' ? N.s : l.to === 'screen' ? L.W / 100 : L.s, spot = (ux: number, uy: number): [number, number] => (l.to === 'screen' ? [ux * z, uy * z] : l.to === 'name' ? [N.x + ux * z, N.y + uy * z] : unit(ux, uy)), h = l.h * z, w = (l.w ?? (j ? (l.h * j.w) / j.h : l.h)) * z, [x, y] = spot(l.x, l.y);
     cv.className = `fr-soft fr-m-${l.move ?? 'none'}`; cv.dataset.live = '1'; if (cv.parentNode !== to) to.appendChild(cv);
-    at(cv, { x: x - w / 2, y: y - h, w, h }); cv.style.setProperty('--secs', `${l.secs ?? 12}s`); cv.style.setProperty('--by', l.move === 'breath' ? String(1 + (l.by ?? 0.01)) : l.move === 'sway' || l.move === 'swing' ? `${l.by ?? 2}deg` : `${(l.by ?? 20) * z}px`); cv.style.setProperty('--o', String(l.o ?? 1)); cv.style.animationDelay = `${-(l.at ?? i * 3.7)}s`; if (l.move === 'swing') { const [ox, oy] = spot(l.px ?? l.x, l.py ?? l.y - l.h); cv.style.transformOrigin = `${ox - (x - w / 2)}px ${oy - (y - h)}px`; }
+    at(cv, { x: x - w / 2, y: y - h, w, h }); cv.style.setProperty('--secs', `${l.secs ?? 12}s`); cv.style.setProperty('--by', l.move === 'breath' ? String(1 + (l.by ?? 0.01)) : l.move === 'sway' || l.move === 'swing' ? `${l.by ?? 2}deg` : `${(l.by ?? 20) * z}px`); cv.style.setProperty('--o', String(l.o ?? 1)); cv.style.setProperty('--lean', `${l.lean ?? 0}deg`); cv.style.transform = l.lean ? `rotate(${l.lean}deg)` : ''; cv.style.animationDelay = `${-(l.at ?? i * 3.7)}s`; if (l.move === 'swing') { const [ox, oy] = spot(l.px ?? l.x, l.py ?? l.y - l.h); cv.style.transformOrigin = `${ox - (x - w / 2)}px ${oy - (y - h)}px`; }
     const tag = `${Math.round(w)}|${Math.round(h)}|${st.world}|${l.pic}`; if (cv.dataset.t === tag) { cv.classList.add('in'); return; } cv.dataset.t = tag;
-    if (own) { soft(cv, l.pic, air(st.world).glow); cv.classList.add('in'); } else void piece(l.pic).then((im) => { if (!im || cv!.dataset.t !== tag) return; cv!.width = im.width; cv!.height = im.height; const g = cv!.getContext('2d')!; if (l.flip) { g.translate(im.width, 0); g.scale(-1, 1); } g.drawImage(im, 0, 0); cv!.classList.add('in'); if (l.other?.length && !reduced) now_and_then(cv!, tag, im, l); else letGo(l.pic); });
+    if (own) { soft(cv, l.pic, air(st.world).glow); cv.classList.add('in'); } else void piece(l.pic).then((im) => { if (!im || cv!.dataset.t !== tag) return; cv!.width = im.width; cv!.height = im.height; const g = cv!.getContext('2d')!; if (l.flip) { g.translate(im.width, 0); g.scale(-1, 1); } g.drawImage(im, 0, 0); if (l.soft) { const e = g.createLinearGradient(0, 0, im.width, 0); for (const [t, a] of [[0, 1], [0.09, 0], [0.91, 0], [1, 1]]) e.addColorStop(t, `rgba(0,0,0,${a})`); g.globalCompositeOperation = 'destination-out'; g.fillStyle = e; g.fillRect(0, 0, im.width, im.height); } cv!.classList.add('in'); if (l.other?.length && !reduced) now_and_then(cv!, tag, im, l); else letGo(l.pic); });
   });
   for (const [k, cv] of airs) if (!seen.has(k)) { cv.remove(); airs.delete(k); }
 }

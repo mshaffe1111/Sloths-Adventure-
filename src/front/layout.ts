@@ -58,3 +58,13 @@ export function layout(W: number, H: number, i: Inset = { t: 0, r: 0, b: 0, l: 0
 }
 /** the name log as a thing to hang from: its middle, its lower edge, and px a unit (1 at 412 x 785) */
 export const fromName = (L: Layout) => ({ x: L.name.x + L.name.w / 2, y: L.name.y + L.name.w * 0.479, s: L.name.w / 318 });
+/** The ground slides to the left, just as far as it must, until its point `x` (units from its own middle) stands left of `to` (units from the name's middle): a face in the
+ *  ground that somebody who hangs from the name would cover on a short phone. It still reaches every edge (it grows, about its ground line, if it has to). Only where more than `room` units lie under the name: on a longer phone who hangs there is below the face */
+export function slide(L: Layout, free?: { x: number; to: number; room?: number }): Layout {
+  const [fw, , fl] = FIELD[L.way], N = fromName(L), to = N.x + (free?.to ?? 0) * N.s;
+  if (!free || (L.foot - N.y) / N.s < (free.room ?? 0) || L.gx + (fw / 2 + free.x) * L.gs <= to) return L;
+  const gs = Math.max(L.gs, ((L.W - to) / (fw / 2 - free.x)) * 1.004), gx = to - (fw / 2 + free.x) * gs;
+  return gx > 0 ? L : { ...L, gs, gx, gy: L.gy + fl * (L.gs - gs) };
+}
+/** how much smaller what hangs from the name has to be here (1: not at all): `room` units under the name are what it was made for, `py` its own fixed point. Upright it ends at the board, sideways at the foot of the screen */
+export const shrink = (L: Layout, fit?: { room: number; py: number }): number => { const N = fromName(L), end = L.way === 'up' ? L.sign.y + L.sign.h - L.board : L.H; return fit ? Math.min(1, ((end - N.y) / N.s - fit.py) / (fit.room - fit.py)) : 1; };

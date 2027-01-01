@@ -1,7 +1,7 @@
 /** The front page's boxes (layout.ts) at every size a phone has: whole on the screen, none on another, the ground to every edge, and unmoved by a browser's bar that goes. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { FIELD, layout, type Box, type Layout } from './layout.ts';
+import { FIELD, fromName, layout, shrink, slide, type Box, type Layout } from './layout.ts';
 
 const NOTCH = { up: { t: 47, r: 0, b: 34, l: 0 }, side: { t: 0, r: 47, b: 21, l: 47 } }, NONE = { t: 0, r: 0, b: 0, l: 0 };
 const sizes: Array<[number, number]> = [];
@@ -23,4 +23,16 @@ test('sideways the vines of the board end behind the name log, never in the air'
 });
 test('a browser bar that goes (the screen gets higher) moves no box: only the ground reaches further', () => {
   for (const [W, H] of sizes) { const a = layout(W, H), b = layout(W, H, NONE, H + 90), cut = ({ gs, gx, gy, ...r }: Layout) => (void gs, void gx, void gy, r); assert.deepEqual(cut(a), cut(b)); assert.ok(b.gy + FIELD[b.way][1] * b.gs >= H + 90); }
+});
+test('the ground that slides clear of who hangs from the name still reaches every edge, and its point is free wherever it can be', () => {
+  let moved = 0;
+  for (const [W, H] of sizes) { const a = layout(W, H, NONE, H, false, false), free = { x: 48, to: a.way === 'side' ? -370 : -20 }, b = slide(a, free), [fw, fh, fl] = FIELD[a.way], N = fromName(a), id = `${W}x${H}`;
+    assert.ok(b.gx <= 0 && b.gy <= 0.01 && b.gx + fw * b.gs >= W && b.gy + fh * b.gs >= H, `${id}: an edge shows`); assert.ok(Math.abs(b.gy + fl * b.gs - a.gy - fl * a.gs) < 0.01, `${id}: the ground line moved`);
+    if (b !== a) { moved++; assert.ok(b.gx + (fw / 2 + free.x) * b.gs <= N.x + free.to * N.s + 0.01, id); } }
+  assert.ok(moved > 50, `only ${moved} sizes moved: nothing was proven`);
+});
+test('what hangs from the name ends above the board on every phone, and is never made larger', () => {
+  const fit = { room: 435, py: -97 };
+  for (const [W, H] of sizes) if (H >= W) { const L = layout(W, H, NONE, H, false, false), N = fromName(L), k = shrink(L, fit), low = N.y + (fit.py + (fit.room - fit.py) * k) * N.s, board = L.sign.y + L.sign.h - L.board; assert.ok(k <= 1 && k > 0.8, `${W}x${H}: ${k}`); assert.ok(low <= board + 0.01, `${W}x${H}: it ends at ${low}, the board begins at ${board}`); }
+  assert.equal(shrink(layout(412, 785), undefined), 1);
 });

@@ -2,6 +2,25 @@
  "note": "What the front page shows, by who looks: 'new' (nothing played yet), 'played', 'done' (10-10 behind him). ground: 'world' = w<world>-<way>.webp, or the name of a picture <name>-<way>.webp. people: the group of places.json. pair: null = Pokey and Meeca out of their title clips, where places.json has them; false = nobody (the two are in the layers); or {still, x, y, h, over, loop}: one picture of the two, its middle, foot and height in the group's units, over the log's edge or behind it; loop = {pic, n, cols, w, h, fps}, frames that take over from the still, the first of them equal to it. layers: {pic, x, y, h, z, move, secs, by, o}: z back (behind everybody), mid (before the group, behind the log) or front (fastened to the name: front lies before the name itself, as claws over its edge, mid behind it and before everybody else); move drift (to and fro, by units), breath (by share of its height, its foot stays), sway (by degrees, about its foot), shaft (its light comes and goes), swing (by degrees about the point px, py; two with the same point, secs and at swing as one), fall (from its place down and to the left, by units). other: [stills of the same size and foot], every, hold: now and then one of them stands for a moment (eyes shut). to: 'board' (as everything) or 'name': fastened to the name log, x from its middle, y from its lower edge, a unit growing with the log; or 'screen': from its upper left corner in hundredths of its width, mid behind the log. flip: mirrored. ropes: false = the board stands by itself, its vines cut at its edge. log: the log they stand on. name: its bare log and its letters as pictures (1100 x 515, and 900 x 450 on nothing), tilt in degrees (or {up, side}), whether the page's own two vines hold it, and swing: {up, side}, each {by, secs, at, px, py} or null, if it gives with somebody who hangs from it. @mist and @shaft are drawn by the page in the world's own glow.",
  "new": {
   "ground": "m",
+  "fit": {
+   "up": {
+    "room": 435,
+    "px": 76,
+    "py": -97
+   },
+   "side": {
+    "room": 226,
+    "px": -97,
+    "py": -100
+   }
+  },
+  "free": {
+   "side": {
+    "x": 46,
+    "to": -396,
+    "room": 240
+   }
+  },
   "people": false,
   "log": false,
   "ropes": false,
@@ -151,6 +170,7 @@
      "at": 0,
      "every": 7,
      "hold": 0.9,
+     "hang": true,
      "px": 76,
      "py": -97,
      "other": [
@@ -162,8 +182,10 @@
     },
     {
      "pic": "m-king",
-     "x": 350.7,
-     "y": 673.4,
+     "x": 130,
+     "y": 506,
+     "hang": true,
+     "to": "name",
      "z": "mid",
      "move": "breath",
      "by": 0.012,
@@ -180,6 +202,7 @@
      "pic": "m-claws-up",
      "x": 78.2,
      "y": -83.5,
+     "hang": true,
      "z": "front",
      "to": "name",
      "h": 24.5,
@@ -311,8 +334,8 @@
    "side": [
     {
      "pic": "m-two-side",
-     "x": -231,
-     "y": 238.5,
+     "x": -225.6,
+     "y": 225,
      "z": "mid",
      "to": "name",
      "move": "swing",
@@ -321,20 +344,24 @@
      "at": 0,
      "every": 7,
      "hold": 0.9,
+     "hang": true,
+     "lean": 8,
      "px": -97,
      "py": -100,
      "other": [
       "m-two-side-peek",
       "m-two-side-blink"
      ],
-     "h": 267.2,
-     "w": 341.8
+     "h": 256.5,
+     "w": 328.1
     },
     {
      "pic": "m-king",
-     "x": 464,
-     "y": 456,
-     "h": 123,
+     "x": -222,
+     "y": 268,
+     "hang": true,
+     "to": "name",
+     "h": 110,
      "z": "mid",
      "move": "breath",
      "by": 0.012,
@@ -344,16 +371,17 @@
      ],
      "every": 6,
      "hold": 0.16,
-     "w": 99.2
+     "w": 88.7
     },
     {
      "pic": "m-claws-side",
-     "x": -94.5,
-     "y": -87,
+     "x": -94.6,
+     "y": -87.5,
+     "hang": true,
      "z": "front",
      "to": "name",
-     "h": 23.1,
-     "w": 29.5
+     "h": 22.2,
+     "w": 28.3
     },
     {
      "pic": "m-squirrel",
@@ -383,22 +411,34 @@
     },
     {
      "pic": "m-leaves",
-     "x": 25,
-     "y": 9,
-     "w": 50.2,
-     "h": 14.7,
+     "x": 52,
+     "y": 10.4,
+     "w": 60,
+     "h": 17.7,
      "z": "mid",
-     "to": "screen"
+     "to": "screen",
+     "soft": true,
+     "flip": true
     },
     {
      "pic": "m-leaves",
-     "x": 75,
+     "x": 21,
      "y": 9,
-     "w": 50.2,
-     "h": 14.7,
+     "w": 54,
+     "h": 15.9,
      "z": "mid",
      "to": "screen",
-     "flip": true
+     "soft": true
+    },
+    {
+     "pic": "m-leaves",
+     "x": 89,
+     "y": 9.6,
+     "w": 58,
+     "h": 17.1,
+     "z": "mid",
+     "to": "screen",
+     "soft": true
     },
     {
      "pic": "m-petal",
