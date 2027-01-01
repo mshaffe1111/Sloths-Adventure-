@@ -10,11 +10,11 @@ Test: every picture of every story on six screens, 4,752 looks; nobody loses his
 
 ## 2. Nobody of the cast under SKIP or the scene's name (src/game/storyFaces.ts planPicture)
 
-The Queen after 5-10 was cured already by ENG-W6BASKET's commits. The camera knew heads only, and so still missed: sideways on a phone the General's shadow in the prologue (one picture) and the broken wall he lies in (three pictures of the ending); on a screen of plain sharpness also his raised club (prologue, and before 10-10) and the Golem's dark head at the end of World 7's arrival. Upright there was nothing.
+The Queen after 5-10, who started this, was under SKIP only on a screen of plain sharpness (ENG-W6LEAF measured it again: on a phone she hung clear all along), and ENG-W6BASKET's commits cured that; nothing was done for her here. The camera knew heads only, and so still missed: sideways on a phone the General's shadow in the prologue (one picture) and the broken wall he lies in (three pictures of the ending); on a screen of plain sharpness also his raised club (prologue, and before 10-10) and the Golem's dark head at the end of World 7's arrival. Upright there was nothing.
 Now the picture moves for these too, and stands back a tenth at the most.
 Test: every picture of every story on five screens at two sharpnesses; red for 40 pictures before. Sheet: nobody-under-skip.jpg (the orange fields are the two signs).
 
 ## Checked
 
-tsc, build, quick gates; all story tests with the guardians' (159), components, lists (131): none red. Before building rule 2 I measured to the pixel in the browser what of the figures lies under the signs, all pictures, both ways up; the pictures it found are the ones the rule names.
+tsc, build, quick gates; all story tests with the guardians' (159), components, lists (131): none red; the clip check PASS (30 known, none new). Before building rule 2 I measured to the pixel in the browser what of the figures lies under the signs, all pictures, both ways up; the pictures it found are the ones the rule names.
 NOT RUN: the full list, drawcheck, a phone. The General's three paintings are measured by hand (GENERAL_UP): a new painting of him needs new numbers.
