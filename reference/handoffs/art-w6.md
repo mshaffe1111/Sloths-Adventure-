@@ -202,3 +202,10 @@ One iron for all: tools/art/iron/band.py (the stone is drawn by each level).
 - `mrg.sh` makes a merge commit of their hash and mine. Never `| tee /dev/stderr` in a command here: it empties what was printed before (a check's result was lost twice).
 - Between jobs call ReadNotifications, and before every new picture too: the pause of 3:53 PM was read 11 minutes late.
 - Paint must be told apart without color: put one still in plain gray beside the others.
+
+## The front page again (Fri 1/1, written 2:18 PM ET)
+Matt on the real page (1:58 PM, through the lead): Pokey and Meeca are "kind of crudely put in there"; 1:59: it is "the first thing that anybody's going to see. So this needs to be amazing".
+The new player's page comes first. Roughs, all own paint, $0: reference/art/front-page/14 (the moment: he hangs from the name, she from his foot, the crocodile hopes), 15 (the log has a crown), 16 (the quiet one), 17 all three.
+13, 13A-C: the two of them three ways; the lead (2:15 PM): none as they are, pose A for the group photograph, painted anew.
+What must be painted new, tries and price: front-page/PAINT-LIST.md. NOT bought; waits for Matt's yes. Makers: front-page/maker two.py, three.py, poster.py, carve.py (the name as real grooves).
+Also pushed since the last note: c114ca14b6 (the last see-through spots in 19 sheets), e49c97c748 (the satchel's 23 newcomers, 85 cards; one test red until MENUS adds the pages).
