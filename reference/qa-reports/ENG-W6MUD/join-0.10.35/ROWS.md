@@ -1,7 +1,7 @@
 # 0.10.35: the rows (joiner: ENG-W6MUD)
 
 The lead's list of Fri 1-1, 1:10 PM ET. Base: main a2c8b5552796431290641facf03cdfe481b24135 (0.10.34 merged).
-**The join: 72eb865c0eeaad9f7fafcee35c624e021da205ef.** Nine commits, no clash, then the version and the words.
+**FROZEN, Fri 1-1, 1:11 PM ET, the lead's word: 1d73de82a118d5bb396557e407f35aa96973759d.** (72eb865c0eeaad9f7fafcee35c624e021da205ef, which the shares and gates run on, and two lines of What's New.) Nine commits, no clash, then the version and the words.
 
 | # | Who | Their hash | In the join | What |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ The lead's list of Fri 1-1, 1:10 PM ET. Base: main a2c8b5552796431290641facf03cd
 | 7 | ENG-W6BASKET | d1fa317a7c4a5de99a86d657f1f2239b95037c0b | 5442afd82f | 6-10, last course: Flicker's help every 11 s |
 | 8 | ENG-W6A | 3ff9ec1448dd14cc9649f6e21739397fafc87da7 (of 9e6ae2dfe8) | 8b744259c3 | cut 2: a start draws no forest nobody sees |
 | 9 | ENG-W6LEAF | cb7b2643e9dc4671b16476c3db13f04519bbca85 | 2b3e2ea1a9 | the old builders of Worlds 1, 3 and 4 out of the script |
-| 10 | ENG-W6MUD | 72eb865c0e | | version 0.10.35, What's New "Quick feet": two lines of the lead's, the third and the title mine, for the lead to read |
+| 10 | ENG-W6MUD | 72eb865c0e | | version 0.10.35, What's New "Quick feet": the words read and settled by the lead |
 
 The stamp is 11546a86126c, and ENG-W6LEAF's 18 lists carry it: nothing to write anew.
 NOT in it, by the lead's word: the General (10-10), ENG-W6LEAF's story cast, ENG-STEPFOOT's halfway scenes, ENG-W6A's cut 1, the new front page and menus: join-next/ROWS.md.
