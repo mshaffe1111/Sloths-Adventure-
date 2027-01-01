@@ -25,6 +25,11 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 4:16 PM, Fri 1-1: the base of 0.10.36 is main 85371ac5ba; what the join must know
+- ENG-W6A's part (small version, cut 1, two old sheets out): ddfffc4a71cc256c3d5148e3194eda2d3e90e7b4, on main + MENUS 1667e1506e; clip check, tour, draw check until about 5:30. Cut 2 is whole in main (REPORTED, compared file by file).
+- CLASHES FRONT x MENUS/main: TitleScene.tsx: FRONT's pairLife.ts has the OLD loadSheet, it needs main's holdSheet or 0.10.35's speed is lost; clipcheck.mjs: both sides; index.html: FRONT's side, and titleGo.test.ts asks for FRONT's way. ENG-W6LEAF: the two sloth clips and the offline store wait for prologueIn(), or 20 s (titleLine.test.ts).
+- Home page 24 and 25 at t-art-w6 e422a47807: hands and feet right (lead enlarged, READ-1 again). Left: a pale edge in the mist, the king off the map icon. 27 and 28 about 4:25; then all four to Matt at once.
+
 ## 4:13 PM, Fri 1-1: 0.10.35 MERGED (PR #111, 4:06 PM), website still building
 - main 85371ac5ba6004e7ba04c5ce083f2701ab587cd0 = the tested tree. APK v0.10.35-79 built, downloaded, sha256 as GitHub's, whole, sent to Matt as sloths-adventure-0.10.35.apk. Test link version 1798837863-ebe7 (9-3 played on it to the exit by the lead's hand, 146 s). Publish run 53199694375 in progress (about 4:55); then check the gh-pages message "Publish 85371ac" and the pages build. No candidate run until then.
 - ART-W6 0a30efab3f: hands, feet, paw, hanging cured, LOOKED AT; sent back: Meeca's grip reads as a fork, king's jaw cut sideways, his neck see-through upright. Then 6 to 11.
