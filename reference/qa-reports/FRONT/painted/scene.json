@@ -20,6 +20,8 @@
    "up": [
     {"pic": "m-two-up", "x": 44.4, "y": 434.6, "z": "mid", "to": "name", "move": "swing", "by": 1.6, "secs": 3.4, "at": 0, "every": 7, "hold": 0.9, "hang": true, "px": 76, "py": -97, "other": ["m-two-up-peek", "m-two-up-blink"], "h": 501.6, "w": 232.5},
     {"pic": "m-king", "x": 130, "y": 506, "hang": true, "to": "name", "z": "mid", "move": "breath", "by": 0.012, "secs": 2.6, "other": ["m-king-blink"], "every": 6, "hold": 0.16, "h": 152.4, "w": 122.9},
+    {"pic": "m-fern", "x": 90, "y": 522, "z": "mid", "to": "name", "hang": true, "move": "sway", "by": 0.8, "secs": 4.6, "flip": true, "h": 76, "w": 84.4},
+    {"pic": "m-fern", "x": 168, "y": 526, "z": "mid", "to": "name", "hang": true, "move": "sway", "by": 0.8, "secs": 5.3, "h": 92, "w": 102.2},
     {"pic": "m-claws-up", "x": 78.2, "y": -83.5, "hang": true, "z": "front", "to": "name", "h": 24.5, "w": 32.2},
     {"pic": "m-squirrel", "x": -108.3, "y": -99.8, "z": "front", "to": "name", "move": "breath", "by": 0.02, "secs": 1.7, "h": 38.9, "w": 34.9},
     {"pic": "m-dot", "x": 143.8, "y": 127.6, "z": "front", "to": "name", "move": "drift", "by": 3, "secs": 2.2, "h": 67.3, "w": 63.6},
@@ -36,6 +38,8 @@
    "side": [
     {"pic": "m-two-side", "x": -225.6, "y": 225, "z": "mid", "to": "name", "move": "swing", "by": 1.6, "secs": 3.4, "at": 0, "every": 7, "hold": 0.9, "hang": true, "lean": 8, "px": -97, "py": -100, "other": ["m-two-side-peek", "m-two-side-blink"], "h": 256.5, "w": 328.1},
     {"pic": "m-king", "x": -222, "y": 268, "hang": true, "to": "name", "h": 110, "z": "mid", "move": "breath", "by": 0.012, "secs": 2.6, "other": ["m-king-blink"], "every": 6, "hold": 0.16, "w": 88.7},
+    {"pic": "m-fern", "x": -250, "y": 284, "z": "mid", "to": "name", "hang": true, "move": "sway", "by": 0.8, "secs": 4.6, "flip": true, "h": 60, "w": 66.6},
+    {"pic": "m-fern", "x": -196, "y": 288, "z": "mid", "to": "name", "hang": true, "move": "sway", "by": 0.8, "secs": 5.3, "h": 70, "w": 77.8},
     {"pic": "m-claws-side", "x": -94.6, "y": -87.5, "hang": true, "z": "front", "to": "name", "h": 22.2, "w": 28.3},
     {"pic": "m-squirrel", "x": -24, "y": -98, "h": 34.5, "z": "front", "to": "name", "flip": true, "move": "breath", "by": 0.02, "secs": 1.7, "w": 31},
     {"pic": "m-dot", "x": -425, "y": -5, "h": 72, "z": "front", "to": "name", "flip": true, "move": "drift", "by": 3, "secs": 2.2, "w": 68.1},
