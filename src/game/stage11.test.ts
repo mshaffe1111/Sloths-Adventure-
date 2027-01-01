@@ -2,7 +2,7 @@
 // gap) retired with the mixer's 1-1 path when 1-1's Play became gen2 (11-06): gen2/stage11gen2.test.ts holds them on Rolls A/B/C)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildProtoStage, EXPERT_SECONDS, plainOrder } from './protoStage.ts';
+import { buildProtoStage, EXPERT_SECONDS, plainOrder } from './oldStages.ts';
 import { specFor } from './mixer/stages.ts';
 import { modelAll } from './stageTime.ts';
 import { jumpOK, validateStage } from './levelCheck.ts';

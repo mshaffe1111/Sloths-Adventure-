@@ -11,6 +11,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay, levelConfig, withFixtureConfig } from './realPlay.ts';
 import { HAND_STAGES } from './protoStage.ts';
+import './oldStages.ts'; // (the ring plan's builder, out of the game)
 import type { Enemy, LevelConfig } from './types.ts';
 
 /**

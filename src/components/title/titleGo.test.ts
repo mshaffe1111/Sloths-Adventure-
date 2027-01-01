@@ -23,7 +23,11 @@ class FakeImage {
 }
 const g = globalThis as Record<string, unknown>;
 g.Image = FakeImage;
-g.createImageBitmap = async (im: FakeImage) => {
+/** what was made a bitmap of: an <img> is unpacked on the main thread by that, a file's bytes are not */
+const madeOf = new Set<string>();
+g.fetch = async (url: string) => ({ ok: true, blob: async () => ({ url: String(url) }) });
+g.createImageBitmap = async (im: { url: string }) => {
+  madeOf.add(im instanceof FakeImage ? 'an <img>' : 'its file');
   const name = `${im.url.split('/').pop()}#${++made}`;
   open.add(name);
   return { width: 10, height: 10, close: () => open.delete(name) };
@@ -37,6 +41,7 @@ test('the pair\'s sheets are closed as a stage starts, and asked for again when 
   assert.deepEqual(names(), IDLES);
   letTitleGo();
   assert.deepEqual(names(), [], 'none held behind a stage');
+  assert.deepEqual([...madeOf], ['its file'], 'each unpacked away from the main thread');
   await fetchTitle(60);
   assert.deepEqual(names(), IDLES);
   letTitleGo();
@@ -64,4 +69,9 @@ test('it is wired: every start of a stage lets them go; the pause card, for the 
   assert.match(pause, /void fetchTitle\(\)\.then\(go\)/);
   for (const to of ['map', 'title']) assert.match(pause, new RegExp(`leaveFor\\('${to}'\\)`));
   assert.match(src('../BossCards.tsx'), /void fetchTitle\(\)/);
+});
+
+test('the page asks for the two idles ahead in the way the title asks for them (a file, not a picture), or it fetched them for nothing', () => {
+  const page = fs.readFileSync(new URL('../../../index.html', import.meta.url), 'utf8');
+  for (const n of IDLES) assert.match(page, new RegExp(`<link rel="preload" as="fetch" crossorigin [^>]*href="/src/assets/title/${n.replace('.', '\\.')}"`));
 });

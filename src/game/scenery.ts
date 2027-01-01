@@ -1948,6 +1948,7 @@ function drawStrip(ctx: CanvasRenderingContext2D, img: Layer, part: keyof typeof
     drawFitted(ctx, img, part, par, camX, vw, vh, s, Math.max(s, fitS), top, dh, pitch, k, above && (top > 0 || climb || (part === 'far' && skyHour()?.sinks)) ? above : null); // (up a climb its sky comes into view sideways too: one fit for all of it)
     return;
   }
+  if (unseen && img instanceof HTMLImageElement) return;
   // the sky, when the strip leaves room above it (upright): its rows at the strip's own scale
   const sh = above && top > 0 ? skyRows(above, img, dh) : 0;
   const skyTop = top + dh * SKY_OVERLAP - sh;
@@ -2084,6 +2085,16 @@ export function stampSceneryFits(ctx: CanvasRenderingContext2D): number {
  */
 type StripMode = 'plan' | 'fit' | 'old' | 'raw';
 let stripMode: StripMode = 'raw';
+/**
+ * A frame nobody sees (under the title card, to find out what the stage draws: stageReady.ts), before its strips are cut to size: the full-size strips
+ * are left out of it. Each was unpacked by that one draw on the main thread, 24 MB apiece, 0.7 to 1.3 s of a start on a phone four times slower than
+ * this machine, though it lay unpacked aside already (stripAside.ts) and is cut from there a moment later (ENG-W6A, 12-31)
+ */
+let unseen = false;
+export function unseenFrame(draw: () => void): void {
+  unseen = true;
+  try { draw(); } finally { unseen = false; }
+}
 /** (ENG-LIGHT) a strip laid from its own first copy (`origin`), only over the view's columns from..to; where it begins its edge is soft
  *  (SPAN_SOFT px), for the low moss, its trees standing clear of it. Null: the strip as ever, from the world's own origin, the whole view */
 interface StripSpan { origin: number; from: number; to: number; /** where in the strip `from` is (a share of its width) */ at?: number }

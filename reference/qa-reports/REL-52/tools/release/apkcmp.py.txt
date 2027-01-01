@@ -1,0 +1,13 @@
+import sys,zipfile,struct,hashlib,re
+def cert(p):
+    d=open(p,'rb').read(); e=d.rfind(b'PK\x05\x06'); cd=struct.unpack('<I',d[e+16:e+20])[0]
+    assert d[cd-16:cd]==b'APK Sig Block 42'; sz=struct.unpack('<Q',d[cd-24:cd-16])[0]; b=d[cd-sz:cd-24]; o=0
+    while o<len(b):
+        l,i=struct.unpack('<QI',b[o:o+12]); v=b[o+12:o+8+l]; o+=8+l
+        if i==0x7109871a:
+            u=lambda x:(struct.unpack('<I',x[:4])[0])
+            s=v[4:]; s=s[4:]; sd=s[4:4+u(s)]; dg=u(sd); c=sd[4+dg:]; c=c[4:]; return hashlib.sha256(c[4:4+u(c)]).hexdigest()
+def names(p):
+    z=zipfile.ZipFile(p); return {re.sub(r'-[A-Za-z0-9_-]{8}(?=\.)','',x) for x in z.namelist() if x.startswith('assets/public/')}, [x for x in z.namelist() if x.startswith('assets/public/')]
+a,b=sys.argv[1:3]; print('cert old',cert(a)); print('cert new',cert(b))
+(x,xl),(y,yl)=names(a),names(b); print('game files',len(xl),len(yl)); print('gone',sorted(x-y)[:30]); print('new',sorted(y-x)[:30])

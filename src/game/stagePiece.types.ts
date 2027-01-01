@@ -124,6 +124,8 @@ export interface PieceHost {
    */
   /** (ENG-W6MUD) his arm goes out, as at a tap of his own (9-9: he knocks) */
   fist?(): void;
+  /** a puff of dust there, the one his feet make (engine.ts spawnJumpDust; 9-2's black rock over his head, ENG-W5G) */
+  dust?(x: number, y: number): void;
   help?(text: string, o: { key: string; at?: { x: number; y: number }; /** what it is about, by any name: `helped` takes it back */ about?: string; /** before any aside: it does not wait out the time between two lines, and a story card that has been read makes way (a child stuck at the first new thing) */ now?: true; /** he is still at the very same place and gets nowhere, and nothing else there helps him: said again however often it was said there (HELP_MAX; the lead, 12-31) */ sits?: true; /** it shows the way to who has lost his: who stands there all the same hears it again half as often (saidAgain.ts) */ way?: true; /** the sender will say it again by himself after so long (s), if that is more than saidAgain.ts AGAIN.every */ pace?: number }): void;
   /** he has got there: the help about this is done, on the screen or still waiting its turn (late is worse than lost; DIRECT-65). Unset: no guide */
   helped?(about: string): void;
