@@ -15,6 +15,7 @@ NEW = {'up': [piece('m-two-up', **two('up')), piece('m-king', x=133, y=516, h=15
 for way in NEW:
     old = [l for l in J['sets']['moment'][way] if not re.match(r'm-(two|king|claws)', l['pic']) and not l.get('sunk')]
     for l in old:
+        if l['pic'] == 'm-squirrel' and way == 'side': l.update(x=29, y=-101)
         if l['pic'] == 'm-dot' and way == 'up': l.update(piece('m-dot'))
         if l['pic'] == 'm-dot' and way == 'side': l['w'] = r(l['h'] * P['m-dot']['px'][0] / P['m-dot']['px'][1])
     J['sets']['moment'][way] = NEW[way] + old

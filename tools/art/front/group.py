@@ -3,10 +3,10 @@ what moves, Flicker and the snail are the page's.   python3 tools/art/front/grou
 import json, sys
 from PIL import Image
 A = 'src/assets/front/'; P = json.load(open(sys.argv[1])); J = json.load(open(A + 'scene.json'))
-MOVE = {'g-eagle': ('drift', 3, 6.5), 'g-monarch': ('drift', 2.5, 4.2), 'g-dot': ('drift', 2, 2.2), 'g-cat': ('breath', .012, 2.8), 'g-otter': ('breath', .008, 3.4), 'g-grandpa': ('breath', .006, 3.8), 'g-snake': ('breath', .015, 3), 'g-bloom': ('sway', 1.5, 4), 'g-bud': ('sway', 1, 4.6), 'g-pair': ('breath', .006, 2.9)}
+MOVE = {'g-eagle': ('drift', 3, 6.5), 'g-chick': ('drift', 1.5, 3.3), 'g-croc': ('breath', .01, 2.7), 'g-croc-side': ('breath', .01, 2.7), 'g-monarch': ('drift', 2.5, 4.2), 'g-dot': ('drift', 2, 2.2), 'g-cat': ('breath', .012, 2.8), 'g-otter': ('breath', .008, 3.4), 'g-grandpa': ('breath', .006, 3.8), 'g-snake': ('breath', .015, 3), 'g-bloom': ('sway', 1.5, 4), 'g-bud': ('sway', 1, 4.6), 'g-pair': ('breath', .006, 2.9)}
 wide = lambda pic, h: round(h * (lambda s: s[0] / s[1])(Image.open(f'{A}{pic}.webp').size), 1)
-OWN = {'up': [{'pic': 'flicker', 'x': 338, 'y': 222, 'h': 21, 'from': '6-5', 'move': 'drift', 'by': 4, 'secs': 3.1}, {'pic': 'snail', 'h': 12, 'steps': [[305 + 4 * i, 572] for i in range(10)]}],
-       'side': [{'pic': 'flicker', 'x': 308, 'y': 118, 'h': 19, 'from': '6-5', 'move': 'drift', 'by': 4, 'secs': 3.1}, {'pic': 'snail', 'h': 11, 'steps': [[336 + 5 * i, 377] for i in range(10)]}]}
+OWN = {'up': [{'pic': 'flicker', 'x': 392, 'y': 399, 'h': 21, 'from': '6-5', 'move': 'drift', 'by': 4, 'secs': 3.1}, {'pic': 'snail', 'h': 12, 'steps': [[305 + 4 * i, 572] for i in range(10)]}],
+       'side': [{'pic': 'flicker', 'x': 468, 'y': 224, 'h': 19, 'from': '6-5', 'move': 'drift', 'by': 4, 'secs': 3.1}, {'pic': 'snail', 'h': 11, 'steps': [[336 + 5 * i, 377] for i in range(10)]}]}
 def one(l):
     o = {'pic': l['pic'], 'x': l.get('x', 0), 'y': l.get('y', 0), 'h': l['h'], 'w': wide(l['pic'], l['h']), 'z': 'mid'}
     if l.get('ground'): o['to'] = 'ground'
@@ -16,7 +16,12 @@ def one(l):
     if l.get('other'): o.update(other=l['other'], every=5, hold=.16)
     return o
 new = J['sets']['moment']
-def top(way): return [l for l in new[way] if l['pic'].startswith('m-leaves') or l['pic'] == 'm-squirrel']
+def top(way): return [dict(l, **dict(zip('xy', HERE.get(way, {}).get(l['pic'], (l['x'], l['y']))))) for l in new[way] if l['pic'].startswith('m-leaves') or l['pic'] == 'm-squirrel']
+# (this page's board is wider and stands higher than his: the king looks over it)
+for l in P['up']:
+    if l['pic'] == 'g-croc': l.update(x=54, y=660, h=134)
+# (on the new player's page the squirrel keeps clear of his paw, sideways; here there is no paw and no lean)
+HERE = {'side': {'m-squirrel': (-24, -98)}}
 J['sets']['group'] = {way: [one(l) for l in P[way]] + [one(l) for l in OWN[way]] + top(way) for way in ('up', 'side')}
 LIGHT = {'sky': [239, 190, 160], 'shade': [20, 30, 22]}
 J['new']['light'] = LIGHT

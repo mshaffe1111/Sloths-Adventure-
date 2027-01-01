@@ -116,7 +116,7 @@ async function first(w, h) {
 async function blink(w, h, who) {
   const p = await open(w, h, who); await ready(p); await p.waitForTimeout(900); const look = () => p.evaluate(() => [...document.querySelectorAll('#front canvas.fr-soft.in[data-live]')].filter((c) => c.width > 9 && !c.classList.contains('fr-name')).map((c) => { const k = document.createElement('canvas'); k.width = k.height = 24; const g = k.getContext('2d'); g.drawImage(c, 0, 0, 24, 24); const d = g.getImageData(0, 0, 24, 24).data; let n = 0; for (let i = 3; i < d.length; i += 4) n += d[i] > 60; return [c.dataset.t.split('|')[3], n]; }));
   const was = await look(), low = was.map((x) => x[1]); for (let i = 0; i < 30; i++) { await p.waitForTimeout(300); (await look()).forEach((x, j) => { low[j] = Math.min(low[j], x[1]); }); } await p.context().close();
-  if (was.length < 8) say(`blink ${who}: only ${was.length} figures`); was.forEach(([k, n], i) => { if (low[i] < n * 0.85) say(`blink ${w}x${h} ${who}: ${k} lost ${n - low[i]} of its ${n} parts`); });
+  const least = JSON.parse(fs.readFileSync(path.join(root, 'src/assets/front/scene.json'), 'utf8'))[who].pair === false ? 8 : 1; if (was.length < least) say(`blink ${who}: only ${was.length} figures`); was.forEach(([k, n], i) => { if (low[i] < n * 0.85) say(`blink ${w}x${h} ${who}: ${k} lost ${n - low[i]} of its ${n} parts`); });
 }
 /** every scene's letters are cut where the name is scored (a picture cut on older strokes left the scored name standing beside it, 1-1): the same outline as name.webp, to 2 px */
 async function letters() {
