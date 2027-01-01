@@ -515,6 +515,7 @@ function drawCharacter(ctx: CanvasRenderingContext2D, a: SceneActor, ch: StoryCh
 
 /** Pokey's face, big, its chin on the ground line (the body is out of the picture), breathing a little; the mouth moves when he is talking */
 function drawPortrait(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: number, t: number, ground: number, scroll: number): boolean {
+  if (!hdReady(onPages(a))) return false; // (two pictures show faces from both of its pages: he went and came with his expression; ENG-STEPFOOT, 1-1)
   const pose = a.seq && a.seq.length ? poseAt(a.seq, t) : null;
   const foot = footing(a, ground);
   const x = (a.x + (pose?.dx ?? 0)) * w - scroll;

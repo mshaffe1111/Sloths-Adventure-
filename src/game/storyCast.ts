@@ -30,9 +30,9 @@ export function onPages(a: SceneActor): string[] {
   }
   return q;
 }
-/** his big face: the faces of its timeline, the calm one without; and while he talks a calm face moves its mouth (storyArt.ts drawPortrait) */
+/** his big face: the faces of its timeline, the calm one where that names none; and while he talks a calm face moves its mouth (storyArt.ts drawPortrait) */
 function faces(a: SceneActor): string[] {
-  const f = (a.seq ?? []).flatMap((k) => k.frame ?? []), all = f.length ? f : ['face_calm'];
+  const all = a.seq?.length ? a.seq.flatMap((k) => k.frame || 'face_calm') : ['face_calm'];
   return a.mood === 'talk' && all.some((n) => n === 'face_calm' || n === 'face_neutral') ? [...all, ...VISEMES] : all;
 }
 
