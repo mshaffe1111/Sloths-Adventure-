@@ -127,7 +127,7 @@ Matt said nothing may be removed. So the six whose idea is not in the game keep 
 
 ## 2. Who is missing in the satchel
 
-The satchel has 10 animals, 40 of the road, 10 guardians and Thornbark. **23 are missing: 11 persons, 12 creatures.** To paste: `front-words/who.json` (id, name, world, stage, card, story). Cards at most 12 words, stories at most 45, counted. Every one of them is new text for a list that says "Change them only with his OK": **Matt's yes before a release.**
+The satchel has 10 animals, 40 of the road, 10 guardians and Thornbark. **23 are missing: 11 persons, 12 creatures.** To paste: `front-words/who.json` (id, name, world, stage, card, story). Cards at most 12 words, stories at most 45, counted. **They may go in** (the lead, 1-1: Matt asked for them today; he reads them on the stills).
 
 ### Persons (a new row of their own, "People", before the animals)
 | Who | Opens with | Card | Story |
@@ -240,10 +240,10 @@ I read every line of the menus' own files, the medals, the guardians' tips and t
 | New skill: rope (the same line) | Ropes can show up from stage 1-4. | After 1-3 the next stage that has one is 2-2. | **The next rope is in stage 2-2.** |
 | The Sky Sovereign's tip (bossDefs.ts:323) | three sentences | The others have one or two short ones. | **Nobody has ever been above her. Ride her own wind up.** |
 | General Iron-Claw's tip (bossDefs.ts:329) | General Iron-Claw is the last giant. Jump his shocks and clubs ... | A list of seven body parts. | **The last one. Wait for the red glow, get out of the way, then hit back.** |
-| World 10 on the map | New look coming soon | It is a promise, and only the lead can say whether it still holds. | out, if nothing is planned |
+| World 10 on the map | New look coming soon | It is a promise, and only the lead can say whether it still holds. | **out** (the lead: nothing is coming) |
 | How to Play, Guardians | Some are beaten that way, and some only needed somebody to work it out. | Nobody is beaten now but the General. | **Only the last one wants a fight. The others just needed somebody to work it out.** |
 | How to Play, Mega punch | Good for big animals and bosses. | The same reason. | **Good for big animals.** |
-| Pause menu and Settings | Jungle Cards. Meet every creature | In the satchel the same page is called Creatures. | one name everywhere: **Creatures. Everybody you have met** |
+| Pause menu and Settings | Jungle Cards. Meet every creature | In the satchel the same page is called Creatures. | one name everywhere (the lead): **Friends & Creatures**, or **Creatures** if the tab is too narrow |
 | Stage cleared | Foes: 0 | Seen on 6-10: nobody to fight, and it looks like something missed. | do not show it at 0 |
 
 **Medals:** "Defeat General Iron-Claw" stays true. Guardian Friend says "get past", and that is good. I did not check that every medal can be earned. The ones to look at first are Friends Freed (cages stand only in 2-3 and 2-8) and Silk Shaker.
@@ -251,7 +251,7 @@ I read every line of the menus' own files, the medals, the guardians' tips and t
 **Names of the worlds:** the long lines under them in worldsData.ts ("sweet nectar pods", "Meeca is held captive!") and the guardians' titles ("Giant Spectral Bat") are old, but nothing shows them. They can stay or go.
 
 ### What's ours
-All five lines are true. One is missing, the thing that is most our own. **A sixth, after the fourth:**
+All five lines are true. One is missing, the thing that is most our own. **A sixth, after the fourth (the lead's yes, 1-1):**
 > Nine guardians nobody has to beat. Each of them only needed something.
 
 ### Our story: PROPOSALS, for Matt alone. Nothing is changed.
