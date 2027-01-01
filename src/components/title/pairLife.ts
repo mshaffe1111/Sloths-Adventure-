@@ -155,14 +155,13 @@ export function playPair(calm: () => boolean): () => void {
   // (the page's own picture of the two, scene.json: its own frames if it has any, never the old clips)
   const own = sceneOf(api.state()).pair;
   if (own) return playLoop(api, calm);
-  let raf = 0, t0 = 0, was: unknown[] = [], may = pairIn();
+  let tick = 0, t0 = 0, was: unknown[] = [], may = pairIn();
   // (1.3 MB that nobody waits for: whatever a level or the story is fetching goes first)
   if (!may) void lineIdle(20000).then(() => { may = true; });
   const draw = () => {
     const now = performance.now();
-    // (a timer, and a frame asked of the browser only when one of them has moved: sixty empty frames a second cost a slow phone a third of its time, measured 1-1)
-    raf = window.setTimeout(draw, calm() ? 160 : 33);
-    if (document.hidden) return;
+    // (an interval, and a frame asked of the browser only when one of them has moved: sixty empty frames a second cost a slow phone a third of its time, measured 1-1)
+    if (document.hidden || (calm() && tick++ % 5)) return;
     if (may) loadCasts();
     if (!pairIn() || !pokey || !meeca) return;
     // (from the still's own frame: their clock starts as they come in)
@@ -189,18 +188,17 @@ export function playPair(calm: () => boolean): () => void {
     if (a) put(a.pic, a.f, a.f.ax, a.f.ay, px, py, high, false);
     if (b) put(b.pic, b.f, b.f.ax, b.f.ay, mx, my, hers, true);
   };
-  draw();
-  return () => { window.clearTimeout(raf); api.live(false); };
+  const beat = window.setInterval(draw, 33);
+  return () => { window.clearInterval(beat); api.live(false); };
 }
 
 /** the scene's own frames of the two (scene.json pair.loop), the first of them the still itself */
 function playLoop(api: NonNullable<ReturnType<typeof front>>, calm: () => boolean): () => void {
-  let on = true, timer = 0, sheet: Pic | null = null, asked = '', t0 = 0, last = -1;
+  let on = true, tick = 0, sheet: Pic | null = null, asked = '', t0 = 0, last = -1;
   const draw = () => {
     if (!on) return;
     const q = sceneOf(api.state()).pair?.[api.layout().way]?.loop;
-    timer = window.setTimeout(draw, calm() ? 160 : q ? 500 / q.fps : 400);
-    if (!q || document.hidden) return;
+    if (!q || document.hidden || (calm() && tick++ % 5)) return;
     if (asked !== q.pic) { asked = q.pic; if (sheet && 'close' in sheet) sheet.close(); sheet = null; last = -1; t0 = 0; void lineIdle(20000).then(() => api.pics(q.pic)).then((im) => (im ? createImageBitmap(im) : null)).then((b) => { if (on && asked === q.pic) sheet = b; else b?.close(); }); return; }
     if (!sheet) return;
     if (!t0) { t0 = performance.now(); api.live(true); }
@@ -208,6 +206,6 @@ function playLoop(api: NonNullable<ReturnType<typeof front>>, calm: () => boolea
     if (cv.width !== q.w || cv.height !== q.h) { cv.width = q.w; cv.height = q.h; }
     const c = cv.getContext('2d'); if (!c) return; c.clearRect(0, 0, q.w, q.h); c.drawImage(sheet, (i % q.cols) * q.w, Math.floor(i / q.cols) * q.h, q.w, q.h, 0, 0, q.w, q.h);
   };
-  draw();
-  return () => { on = false; window.clearTimeout(timer); if (sheet && 'close' in sheet) sheet.close(); api.live(false); };
+  const beat = window.setInterval(draw, 40);
+  return () => { on = false; window.clearInterval(beat); if (sheet && 'close' in sheet) sheet.close(); api.live(false); };
 }

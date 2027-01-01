@@ -222,7 +222,7 @@ const airs = new Map<string, HTMLCanvasElement>();
 function layers() {
   const set = sceneOf(st).layers, list: Layer[] = (set && LAYERS[set]?.[L.way]) || [], seen = new Set<string>();
   list.forEach((l, i) => {
-    const key = `${set}${i}`, to = l.z === 'front' ? (l.to === 'name' ? over : fore) : l.z === 'mid' ? midst : airy; seen.add(key);
+    const key = `${set}${i}`, to = l.to === 'name' && l.z !== 'back' ? (l.z === 'front' ? over : fore) : l.z === 'front' ? fore : l.z === 'mid' ? midst : airy; seen.add(key);
     let cv = airs.get(key); if (!cv) { cv = document.createElement('canvas'); airs.set(key, cv); }
     const own = l.pic[0] === '@', j = own ? null : CAST[l.pic], N = fromName(L), z = l.to === 'name' ? N.s : L.s, spot = (ux: number, uy: number): [number, number] => (l.to === 'name' ? [N.x + ux * z, N.y + uy * z] : unit(ux, uy)), h = l.h * z, w = (l.w ?? (j ? (l.h * j.w) / j.h : l.h)) * z, [x, y] = spot(l.x, l.y);
     cv.className = `fr-soft fr-m-${l.move ?? 'none'}`; cv.dataset.live = '1'; if (cv.parentNode !== to) to.appendChild(cv);
