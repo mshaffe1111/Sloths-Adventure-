@@ -27,14 +27,17 @@ def blink():
 def kblink(): a=K0.copy(); g=med(a,566,290,4); cover(a,566,338,47,47,g); arc(a,(530,334),(566,362),(602,330),9); return a
 def prop(w,h,fn): return shot(fn,w,h)
 if __name__=='__main__':
-    for way,(w,h),arg,U in(('up',(412,785),((284,170),.236,0,.246,15),NU),('side',(844,420),((542,150),.182,50,.172,40),NS)):
+    for way,(w,h),arg,U in(('up',(412,785),((270,170),.236,0,.246,15),NU),('side',(844,420),P2.SIDEWAYS[0],NS)):
         bx=None
         for nm,hh,mm in(('',H0,M0),('-peek',peek(),M0),('-blink',H0,blink())):
             P2.HIM,P2.HER=hh,mm; p=shot(lambda c:duo2(c,*arg),w,h); bx=save(f'm-two-{way}{nm}',p,U,bx,2. if way=='up' else 2.4,78)
         P2.HIM,P2.HER=H0,M0
-    save('m-claws-up',shot(lambda c:hook(c,(289,62),.235,4),412,785),NU,None,3.); save('m-claws-side',shot(lambda c:hook(c,(566,38),.19,20),844,390),NS,None,3.)
+    def held(w,h,pw,sg,hk): # the claws, and of the paw only what looks over the log
+        p_,s_,c_=shot(pw,w,h),shot(sg,w,h),shot(hk,w,h); p_=p_*(1-s_[...,3:]); return (c_+p_*(1-c_[...,3:])).astype(np.float32)
+    def sg_side(c): t=load(T+'name.png'); lay_(c,warp(t,(550,0),(665,-3),.2836,-3.))
+    save('m-claws-up',held(412,785,lambda c:paw(c,(275,60),.235,4),lambda c:lay_(c,warp(load(T+'name.png'),(550,0),(206,16),.302,3.2)),lambda c:hook(c,(275,57),.235,4)),NU,None,3.); save('m-claws-side',held(844,390,lambda c:paw(c,*P2.SIDEWAYS[1]),sg_side,lambda c:hook(c,*P2.SIDEWAYS[1])),NS,None,3.)
     bx=None
-    for nm,k in(('',K0),('-blink',kblink())): P2.KING=k; p=shot(lambda c:croc2(c,(346,664),.172,0,716),412,785); bx=save('m-king'+nm,p,BU,bx,2.1)
+    for nm,k in(('',K0),('-blink',kblink())): P2.KING=k; p=shot(lambda c:croc2(c,(352,676),.166,0,722),412,785); bx=save('m-king'+nm,p,BU,bx,2.1)
     P2.KING=K0
     save('m-squirrel',shot(lambda c:AS.squirrel(c,86,54,36),412,785),NU,None,3.); save('m-dot',shot(lambda c:dot(c),412,785),NU,None,3.)
     save('m-petal',shot(lambda c:petal(c,100,100,5.4,20),200,200),lambda x,y:(x,y,1.),None,3.)

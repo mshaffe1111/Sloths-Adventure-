@@ -19,9 +19,9 @@ def grip(her_): # the painted fist away, a paw in its place; its claws lie over 
     for p0,p1,p2 in(((214,92),(226,108),(222,128)),((208,128),(222,140),(218,164)),((214,164),(226,176),(226,196))): put_(m(two.cur(p0,p1,p2),9),INK)
     return a
 def logpaw(cl): # the knuckles of his paw behind the three claws
-    a=cl.copy(); b=np.zeros_like(a); m,put_,xx,yy=draw(b); q=np.vstack([two.cur((624,92),(618,26),(664,22)),two.cur((664,22),(738,12),(748,84)),[(746,92),(626,92)]]); k=m(q); put_(cv2.dilate(k,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(15,15))),INK); put_(k,(.49,.265,.135)); put_(m(np.vstack([two.cur((632,40),(660,26),(716,30)),two.cur((716,30),(662,38),(636,56))]))*.6,(.66,.39,.20)); put_(k*np.clip((yy-50)/50,0,1)*.45,(.33,.16,.08))
-    q=pm(a); p=pm(b); return unpm(q+p*(1-q[...,3:]))
+    a=cl.copy(); b=np.zeros_like(a); m,put_,xx,yy=draw(b); q=np.vstack([two.cur((624,92),(618,26),(664,22)),two.cur((664,22),(738,12),(748,84)),[(752,150),(622,150)]]); k=m(q); put_(cv2.dilate(k,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(15,15))),INK); put_(k,(.49,.265,.135)); put_(m(np.vstack([two.cur((632,40),(660,26),(716,30)),two.cur((716,30),(662,38),(636,56))]))*.6,(.66,.39,.20)); put_(k*np.clip((yy-50)/50,0,1)*.45,(.33,.16,.08))
+    return b # alone: it lies BEHIND the log, the claws before it
 if __name__=='__main__':
-    h=grip(her()); _,c,e=him(); c=logpaw(c); o=np.zeros((620,1200,3),np.float32)+np.array((.93,.84,.64)); 
+    h=grip(her()); _,c,e=him(); p_=logpaw(c); c=unpm(pm(c)+pm(p_)*(1-pm(c)[...,3:])); o=np.zeros((620,1200,3),np.float32)+np.array((.93,.84,.64)); 
     for p,(x,y) in((cv2.resize(pm(h)[50:360,60:360],None,fx=2,fy=2),(0,0)),(cv2.resize(pm(c)[0:150,580:780],None,fx=2.5,fy=2.5),(640,0))): s=np.s_[y:y+p.shape[0],x:x+p.shape[1]]; o[s]=p[...,:3]+o[s]*(1-p[...,3:])
     Image.fromarray((o.clip(0,1)*255).astype(np.uint8)).save(S+'l.png')

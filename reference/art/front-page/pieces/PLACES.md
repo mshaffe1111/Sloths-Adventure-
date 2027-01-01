@@ -27,3 +27,10 @@ Gap on tall phones: raise m-king by half of what the gap is over 435, 35 at the 
 ## The group photograph (27, 28 sideways, 29 after world 1, 30 after world 5)
 Not cut into pieces yet. The rule in the pictures: whoever is not met is NOT there and there are no grey shapes; only the dragon and the stone giant stand far off in the mist from the start and step forward when met.
 The flower is a bud and the General stands on his hill until 10-10. The worlds of meeting in maker/group.py (WHO) are for my stills only; yours in the game are right.
+
+## AFTER READ-1's COLD LOOK (this part wins over the table above)
+New pictures under the old names, new places in pieces.json: m-two-up, m-two-side (each with -peek, -blink), m-claws-up, m-claws-side, m-king, m-king-blink. NEW: m-king-side, m-king-side-blink (lower and flatter; place in the NAME's units).
+- Her hand is closed round his ankle, his foot shows below it. Sideways he hangs at about 33 degrees instead of flying: please take away the 8 degrees more and the 4% less.
+- m-claws-* now hold the brown paw as well. It is cut along the log's upper edge, so it fits only exactly where pieces.json puts it; it holds still, and the log should not dip there.
+- Swing round the claws: up px 64 py -97; side px -73 py -100.
+- A hand's breadth of air between her claws and the king, on every phone. Dot holds the letter by its edge.
