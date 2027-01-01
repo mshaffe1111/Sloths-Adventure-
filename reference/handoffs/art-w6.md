@@ -209,3 +209,6 @@ The new player's page comes first. Roughs, all own paint, $0: reference/art/fron
 13, 13A-C: the two of them three ways; the lead (2:15 PM): none as they are, pose A for the group photograph, painted anew.
 What must be painted new, tries and price: front-page/PAINT-LIST.md. NOT bought; waits for Matt's yes. Makers: front-page/maker two.py, three.py, poster.py, carve.py (the name as real grooves).
 Also pushed since the last note: c114ca14b6 (the last see-through spots in 19 sheets), e49c97c748 (the satchel's 23 newcomers, 85 cards; one test red until MENUS adds the pages).
+2:37 PM: second rough of the moment 18 (upright), 19 (sideways, on FRONT's real log and board), 20 (small phone): the lead: "his sleepy look at us is the page". READ-1's cold look at 14 and 15 is worked in (t-read-1 6be61437e).
+The painting order is ready, NOT started: front-page/order/ORDER.md, spec-front1.json; the lead says who starts the sandbox once Matt has said yes. Nothing bought.
+The name cut into the wood for the page: front-page/name/name.webp (900x450, on FRONT's own strokes; maker/name2.py). For FRONT: he and she fasten to the name log, the crocodile and water to the board; sideways he hangs from the LEFT end, the log dips to the left.
