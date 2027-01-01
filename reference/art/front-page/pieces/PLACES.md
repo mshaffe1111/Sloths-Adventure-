@@ -19,3 +19,11 @@ name tilt: up +3, side -3.
 | m-fern | board, front | x -49 y 786 h 259; x 485 y 805 h 226 mirrored | four, see 25 | sway 1 |
 
 Needed for the first look: ground 18 KB, the two 45, the king 11, claws 3, leaves 18, fern 20, Dot 9, squirrel 4, name 27: about 155 KB without the name log. The peek and blink pictures can come later.
+
+## Added after FRONT's trial (t-front fb664e4cc)
+m-namelog.webp, m-name.webp: log and letters in the evening light, same size and places as yours. m-leaves-side.webp: ONE curtain for sideways, full width (844 x 91 units), no mirror, no knot.
+Gap on tall phones: raise m-king by half of what the gap is over 435, 35 at the most (his neck goes on below; the board and the fern hide its end). At 667x375 by half of the extra as well.
+
+## The group photograph (27, 28 sideways, 29 after world 1, 30 after world 5)
+Not cut into pieces yet. The rule in the pictures: whoever is not met is NOT there and there are no grey shapes; only the dragon and the stone giant stand far off in the mist from the start and step forward when met.
+The flower is a bud and the General stands on his hill until 10-10. The worlds of meeting in maker/group.py (WHO) are for my stills only; yours in the game are right.
