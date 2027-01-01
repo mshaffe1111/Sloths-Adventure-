@@ -1084,6 +1084,7 @@ export class GameEngine {
       e.slowMoBy = null;
     },
     letGo: () => e.letGoOfLiana(),
+    dust: (x, y) => e.spawnJumpDust(x, y),
     focus: (b) => {
       e.camFocus = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
     },
