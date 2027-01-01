@@ -1,0 +1,4 @@
+0.10.35 on 72eb865c0eeaad9f7fafcee35c624e021da205ef (t-eng-w6mud), built, by touch, Fri 1-1: RIGHT, all three.
+title-names-rock.jpg: the title and How to Play at 390 x 844, 844 x 390, 568 x 320; the bar at 390, 360, 320 upright and 568 x 320; 9-2's rock upright and sideways (he was set down on that floor, then jumped by touch).
+title-start-old-new.jpg: d7652dd5df and the join from the splash on, at full speed and slowed four times. title-slow-line.jpg: the same two on a 4 Mbit line.
+Slowed four times, four starts each, title begins / buttons there (s): old 5.9 to 6.9 / 7.8 to 9.7; join 5.3 to 6.5 / 7.4 to 8.1.
