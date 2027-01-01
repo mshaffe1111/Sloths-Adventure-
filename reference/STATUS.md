@@ -25,6 +25,10 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 2:54 PM, Fri 1-1: MATT SAID YES (2:39) to the painting, limit $5.50; his bar (2:41): "Just make sure that Pokey and Mika look right and they're not deformed looking."
+- Sandbox paint-front1 `hfsb2:mshaffe111:6b3801568ed4b5948fa43dc7` (rtx-pro-6000, created 2:41, ends by itself 4:41 at the latest). **TERMINATE IT WHEN DONE.** First try from the paste-up was deformed: stopped. New way works: our REAL clean drawings as the start, one figure at a time on white, only the pose changed (t-art-w6 bc5f45061c `order/real-*.png`; specs in the sandbox: spec-t1, spec-t2 in /sbx/home/w).
+- **0.10.35: GitHub's run 53186273858 RED in the clip check only** (320 px phones, GitHub's browser rounds letters up: "How to Play" 3 px, "Night-Wing Monarch" cut). ENG-W5G cures on e7d5b56912 (by ~3:15), REL-52 proves it with GitHub's letters and starts a new run (~35 min): offer to Matt about 4.
+
 ## 2:39 PM, Fri 1-1: second rough of A with Matt (t-art-w6 8a11a6dda8, pictures 18, 19, 20); the painting still waits for his yes (limit $5.50, order in `reference/art/front-page/order/`)
 - **FAULT, live since 0.10.31:** with the PAD chosen in Settings 9-5 and 9-7 cannot be played (read in the code by the lead; proven on the engine by MENUS). ENG-W6MUD cures it for 0.10.36, with a test over all stages. Matt told.
 - FRONT 08ea595baa: page nearly done (walk, art test, poor line to come); sideways Pokey hangs from the sign's left end.
