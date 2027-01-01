@@ -25,6 +25,11 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 3:16 PM, Fri 1-1: THE PAGE'S FIGURES ARE PICKED (all in `reference/art/front-page/tries/`, this branch)
+- Pokey `pr-s1`, Meeca `fg-s2` (startled, funny), crocodile `cr-s1` (crown redrawn by ART-W6), the sitting pair `sp-s1`, `sm-s1` (one more of each running), then two valleys; then TERMINATE the sandbox. ART-W6 puts them on pictures 24 (upright), 25 (sideways), 26 (small phone) of t-art-w6; **Matt sees 24 and 25 before FRONT builds them in.**
+- **0.10.35:** cure 5035b0497f (ENG-W5G, two rules for 340 px) on release head 9d060b8a122ee49fff16690cf195022a79f26937; GitHub's second full run **53192008644** since 3:02, ends ~3:45-3:50; then the merge question to Matt.
+- **For 0.10.36, base e7d5b56912:** pad cure f33352b6a7 (ENG-W6MUD, whole list running); talks sideways b96d336885 + ground c81aa77f37 (ENG-W6BASKET) on ENG-STEPFOOT's joint story hash (dc34ab8443, tests till ~3:40); 4-4's rope words (W8-PITCH-1); 3-1's board (ENG-W9HEAT); small version + cut 1 (ENG-W6A); MENUS; FRONT (fff5e9269e has "behind the log"); clip check in both letterings.
+
 ## 2:54 PM, Fri 1-1: MATT SAID YES (2:39) to the painting, limit $5.50; his bar (2:41): "Just make sure that Pokey and Mika look right and they're not deformed looking."
 - Sandbox paint-front1 `hfsb2:mshaffe111:6b3801568ed4b5948fa43dc7` (rtx-pro-6000, created 2:41, ends by itself 4:41 at the latest). **TERMINATE IT WHEN DONE.** First try from the paste-up was deformed: stopped. New way works: our REAL clean drawings as the start, one figure at a time on white, only the pose changed (t-art-w6 bc5f45061c `order/real-*.png`; specs in the sandbox: spec-t1, spec-t2 in /sbx/home/w).
 - **0.10.35: GitHub's run 53186273858 RED in the clip check only** (320 px phones, GitHub's browser rounds letters up: "How to Play" 3 px, "Night-Wing Monarch" cut). ENG-W5G cures on e7d5b56912 (by ~3:15), REL-52 proves it with GitHub's letters and starts a new run (~35 min): offer to Matt about 4.
