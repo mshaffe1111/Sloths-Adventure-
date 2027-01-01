@@ -171,3 +171,10 @@ The painted plates, the live pictures (`src/assets/story/live/`), the play sheet
 
 ## Round 4, the close-ups' faces, shorts and cut edges (`12-round4-before-after.jpg`, pages in `pages-hd/`)
 Made by `maker/r4.py` from story/hd as on main and in 0.10.36's tree B 7cd17cae3d (the same files). Mended: pokey.face_shout, face_sleep, face_stars, slump (head from pokey.sad_a), think; meeca.hurt_a; green shorts in meeca.sad, scared, shiver, dwalk_a, dwalk_b, look_l; whole again: meeca.jump_up (hand, shoe), leap (hand), knock_b (head, far hand), lie (head, hand), prone_a (shoe). Names, boxes and sizes the same. Not in src/.
+
+### The prologue (`13-prologue-before-after.jpg`), for 0.10.36, in the same `pages-hd/`
+meeca.scared frightened (brows, mouth, two tears, as on meeca-standard), lament and slump no smile, sad's mouth down, prone_a's mouth and far eye closed, shiver's brows; fur thumbs in look_l, leap, jump_up, and lament's left paw drawn new with three claws.
+Made but NOT in those pages, not ordered: meeca.alarm (frightened mouth, a tear, the paw with three claws) and pokey.worried (one clean eye, mouth down): `14-for-later-alarm-worried.jpg`, `python3 maker/r4.py later`.
+
+### Every face looked at (141 drawings, enlarged once), still to mend
+pokey.blink (a pale square over the closed eye), pokey.scared (one eyeball gray), pokey.point_b (the far eye a scribble), pokey.tired (a smeared drop in the air beside the head), pokey.face_tired (the mouth torn at one corner), pokey.stance and hurt_a (eye a little muddled), meeca.knock_b (the far eye a scribble), meeca.wipe (a stray hook at the mouth), meeca.dwalk_b (an eye without a pupil). The others sit right.
