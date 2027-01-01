@@ -1,5 +1,5 @@
 import type { PlayerState } from './types.ts';
-import { stopLoad } from './atlasLoader.ts';
+import { stopLoad, whenSheetsReady } from './atlasLoader.ts';
 import { drawPaintedCardBoss, drawPaintedBossFrame, NOT_DIZZY } from './bossArt.ts';
 import { drawGolemEyes } from './golemSmall.ts';
 import { drawMonarchEyes } from './monarchSmall.ts';
@@ -10,12 +10,12 @@ import { devScale, renderScenery, renderOverlay, withBakeScale } from './scenery
 import { clearHeroScreen } from './heroLane.ts';
 import { drawHeroSloth, drawGirlfriendDaisy } from './vectorArt.ts';
 import { MEECA } from './jennifurSprite.ts';
-import { hdReady, releaseHd } from './storyHd.ts';
+import { hdReady, hdUrl, releaseHd } from './storyHd.ts';
 import { actorDx, footing, followScroll, GROUNDED, groundOf, shadowFor, showActor, type StoryCharacter } from './storyActors.ts';
 import { boundThornbark } from './thornbarkArt.ts';
 import { comesIn, freedThornbark } from './thornbarkSprite.ts';
 import type { StoryPanel, StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
-import { castOf, generalCard, onPages, REST } from './storyCast.ts';
+import { castOf, generalCard, holds, REST } from './storyCast.ts';
 import { drawGiant, giantK } from './storyGiant.ts';
 import { drawStatue, statueK } from './storyStatue.ts';
 import { drawSmall } from './storySmall.ts';
@@ -32,8 +32,9 @@ import { SOLDIER_ANIM, SOLDIER_ANIM_UP, SOLDIER_SEQ } from './soldierAnimData.ts
 import { photoUrl } from './photos.ts';
 import { PHOTO, photoFit, photoInk } from './photoFit.ts';
 import { plateImage, preloadPlates, releasePlates } from './plates.ts';
+import { hasPainted, paintedFor, setFailed, shownStem } from './paintedBackdrops.ts';
 import { drawLivePlate, preloadLivePlates, releaseLivePlates } from './livePlates.ts';
-import { CEL_HD, CEL_K, CEL_SITS, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
+import { CEL_ATLAS_URLS, CEL_HD, CEL_K, CEL_SITS, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
 import { clearOfBox } from './storyFrame.ts';
 import { floorOf, PLATE_BASE, planPicture, plateBare, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
 import { GROUND_LINE, groundImage } from './storyGround.ts';
@@ -475,12 +476,14 @@ function drawDust(ctx: CanvasRenderingContext2D, x: number, y: number, age: numb
 /** the moods a face portrait can speak with: the mouth shapes of the dialogue sheet, a few a second, in no regular order */
 const MOUTH = [0, 1, 2, 1, 0, 2, 0, 1, 2, 2, 1, 0];
 
+/** this page of the story paintings is in; if not, it is fetched */
+const pageIn = (k: string): boolean => hdReady([k]);
 /**
  * Pokey or Meeca in a story picture, standing on the picture's ground line (or hovering above it, with the shadow on it), doing what their mood, their moves and their pose
  * timeline say (storyActors.ts showActor). False when the painted art is not there (still loading, or switched off): the caller then draws the plain vector figure.
  */
 function drawCharacter(ctx: CanvasRenderingContext2D, a: SceneActor, ch: StoryCharacter, w: number, h: number, t: number, ground: number, scroll: number, defaultMood: string): boolean {
-  if (!hdReady(onPages(a))) return false; // (every page this picture shows him from, or he would come and go with his poses)
+  const still = holds(a, pageIn); if (still === null) return false;
   const foot = footing(a, ground);
   const pose = a.seq && a.seq.length ? poseAt(a.seq, t) : null;
   const sc = (a.scale ?? 1) * (pose?.sc ?? 1);
@@ -508,14 +511,14 @@ function drawCharacter(ctx: CanvasRenderingContext2D, a: SceneActor, ch: StoryCh
   ctx.translate(show.gait ? show.gait.shift * ch.k : 0, -show.lift * ch.units);
   if (show.rot) ctx.rotate(show.rot);
   if (show.sy !== 1) ctx.scale(1, show.sy);
-  const ok = ch.draw(ctx, show.frame, show.anchor, show.facing === -1);
+  const ok = ch.draw(ctx, still ?? show.frame, show.anchor, show.facing === -1);
   ctx.restore();
   return ok;
 }
 
 /** Pokey's face, big, its chin on the ground line (the body is out of the picture), breathing a little; the mouth moves when he is talking */
 function drawPortrait(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: number, t: number, ground: number, scroll: number): boolean {
-  if (!hdReady(onPages(a))) return false; // (two pictures show faces from both of its pages: he went and came with his expression; ENG-STEPFOOT, 1-1)
+  const still = holds(a, pageIn); if (still === null) return false;
   const pose = a.seq && a.seq.length ? poseAt(a.seq, t) : null;
   const foot = footing(a, ground);
   const x = (a.x + (pose?.dx ?? 0)) * w - scroll;
@@ -523,6 +526,7 @@ function drawPortrait(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h
   const face = a.facing === -1 ? -1 : 1;
   let name = pose?.frame || 'face_calm';
   if (a.mood === 'talk' && (name === 'face_calm' || name === 'face_neutral')) name = VISEMES[MOUTH[Math.floor(t * 8.5) % MOUTH.length]];
+  if (still) name = still;
   const size = 330 * (a.scale ?? 1) * (pose?.sc ?? 1);
   ctx.save();
   ctx.translate(x, feetY);
@@ -642,6 +646,7 @@ function drawEndCard(ctx: CanvasRenderingContext2D, key: string, w: number, vh: 
 
 /** a story has closed: let go of its plates, their moving parts and its photographs (they load again, from the offline cache, if it is played again) */
 export function releaseStoryArt() {
+  opening++;
   releasePlates();
   releaseLivePlates();
   releaseHd();
@@ -651,9 +656,30 @@ export function releaseStoryArt() {
   cardImgs.clear();
 }
 
-/** a story is opening: start fetching the paintings of whoever is in it, in the order they come on, and of nobody else (storyCast.ts; ENG-W6LEAF, 1-1: it was the whole cast every time) */
-export function warmStoryCast(panels: readonly StoryPanel[]) {
-  for (const c of castOf(panels)) if (typeof c === 'number') warmCels([c]); else hdReady([c]);
+/** the painting this picture stands in has come (or there is none to wait for) */
+export function paintingIn(s: StoryScene): boolean {
+  if (s.card) return !!cardImage(s.card);
+  if (s.plate) return !!plateImage(s.plate);
+  return !hasPainted(s.world) || !!paintedFor(s.world) || setFailed(shownStem(s.world));
+}
+let waiting = false;
+/** nobody is drawn, and so nobody fetched, till the painting is in (storyOpening.ts) */
+export function peopleWait(on: boolean): void { waiting = on; }
+/** which opening is being fetched for: another one, or the closing, ends it */
+let opening = 0;
+/**
+ * a story is opening: start fetching the paintings of whoever is in it, in the order they come on, and of nobody else (storyCast.ts; ENG-W6LEAF, 1-1: it was the whole cast every time). `many` at a time: all at once they share the line, and on a poor one
+ * everybody came at its last moment, whatever the order (what the picture on the screen shows is asked for at once, by its drawing). Infinity: for a tool that wants to know what is asked for
+ */
+export function warmStoryCast(panels: readonly StoryPanel[], many = 2) {
+  const mine = ++opening, rest = castOf(panels);
+  const next = (): void => {
+    const c = mine === opening ? rest.shift() : undefined; if (c === undefined) return;
+    const url = typeof c === 'number' ? CEL_ATLAS_URLS[c] : hdUrl(c);
+    if (typeof c === 'number') warmCels([c]); else hdReady([c]);
+    void whenSheetsReady(url ? [url] : [], 20000).then(next); // (one that does not come holds nobody up for good)
+  };
+  for (let i = Math.min(many, rest.length); i > 0; i--) next();
 }
 
 /** a plate fills the picture (cover), the painting's own floor under the actors; until it has loaded the picture is a dark ground, never another world's scenery */
@@ -1411,7 +1437,7 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
     drawSetPieceScrolled(ctx, scene.world, scene.mood, w, h, t, scene.castle, scroll, top, vh > w * 1.3 ? { from: h * ground - (h * ground + top - lift * vh) * 0.8, floor: h * ground } : undefined);
   }
 
-  if (scene.lineup) {
+  if (waiting && !paintingIn(scene)) { /* (nobody stands in the dark) */ } else if (scene.lineup) {
     drawGround(ctx, scene, h * ground, w, h, scroll, lift);
     drawLineup(ctx, w, h, t, ground);
   } else {

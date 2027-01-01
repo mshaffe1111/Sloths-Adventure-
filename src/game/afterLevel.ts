@@ -16,3 +16,5 @@ export function scenesAfter(l: { id: string; worldIndex: number; miniIndex: numb
   if (midSceneAfter(l, { dotStageId: DOT_STAGE_ID, newStages: newStagesOn() })) return one('halfway', WORLD_MID[l.worldIndex]);
   return gateAfter(l) ? one('gate', WORLD_GATE[l.worldIndex]) : [];
 }
+/** every scene a guardian leaves behind after his talk, whole, in their order (App.tsx nextAfterBoss): what of them is not in scenesAfter comes last of all, after the next level */
+export const scenesBehind = (l: { worldIndex: number; objectiveType: string; secret?: string }): Array<readonly StoryPanel[]> => (l.secret || l.objectiveType !== 'boss_lair' ? [] : (AFTER_BOSS[l.worldIndex] ?? []).map((m) => MEMORIES[m].panels));

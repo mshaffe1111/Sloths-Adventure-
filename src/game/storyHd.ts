@@ -23,7 +23,7 @@ function page(key: string): HTMLImageElement | null {
   if (!imgs.has(key)) {
     const url = files[`../assets/story/hd/${key}.webp`];
     if (!url || typeof Image === 'undefined') return null;
-    const img = new Image();
+    const img = new Image(); img.fetchPriority = 'high'; // (a picture made by hand is low, and the music, which is fetched, went before the people: ENG-W6LEAF, 1-1)
     imgs.set(key, img);
     trackAtlas(img, url, () => { ready.add(key); }, () => { imgs.delete(key); ready.delete(key); });
   }
@@ -32,6 +32,8 @@ function page(key: string): HTMLImageElement | null {
 
 /** the name of the page a frame is on: `pokey-2` (ENG-W6LEAF, 1-1: a story asks page by page for what it shows, storyCast.ts) */
 export const hdKey = (set: string, f: HdFrame): string => `${set}-${f.p}`;
+/** the address of a page, by its name */
+export const hdUrl = (key: string): string | undefined => files[`../assets/story/hd/${key}.webp`];
 /** these pages have all loaded; those that have not are fetched (cheap to call again) */
 export function hdReady(keys: readonly string[]): boolean {
   let ok = true;

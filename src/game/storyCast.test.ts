@@ -3,7 +3,7 @@
  * player moves through it; a page of the cast that is not in is asked for as it is first drawn. What the drawing asks for that way and what the story asks for as it opens have to be the same, both ways.
  */
 import './headlessDom.ts';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
@@ -19,13 +19,13 @@ g.__glob = (from: string, pattern: string) => {
 registerHooks({ load(url, context, next) { const q = next(url, context); if (!url.includes('/src/') || q.source === undefined || q.source === null) return q; const text = typeof q.source === 'string' ? q.source : Buffer.from(q.source as Uint8Array).toString('utf8'); return text.includes('import.meta.glob(') ? { ...q, source: text.replaceAll('import.meta.glob(', 'globalThis.__glob(import.meta.url, ') } : q; } });
 
 /** the pages of the cast asked for, and those something was painted from: of the three by name (`pokey-2`), of the crowd by number */
-let asked = new Set<string>(), painted = new Set<string>(), /** a page that does not come */ held = '';
+let asked = new Set<string>(), painted = new Set<string>(), /** each piece cut out of them, with its page */ cuts = new Set<string>(), /** a page that does not come */ held = '', /** every file asked for, by its name */ files: string[] = [], /** nothing of these comes till it is let */ kept: RegExp | null = null;
 const castName = (u: string) => /\/story\/hd\/([a-z]+-\d+)\.webp/.exec(u)?.[1] ?? /\/characters\/cels-(\d+)\.webp/.exec(u)?.[1];
 class Pic {
   onload: (() => void) | null = null; onerror: (() => void) | null = null; complete = false; width = 2048; height = 2048; naturalWidth = 0; naturalHeight = 0; private at = '';
   addEventListener() { /* */ } removeEventListener() { /* */ }
   get src() { return this.at; }
-  set src(u: string) { this.at = u; if (!u) return; const c = castName(u); if (c) asked.add(c); if (c && c === held) return; queueMicrotask(() => { if (this.at !== u) return; this.complete = true; this.naturalWidth = this.naturalHeight = 2048; this.onload?.(); }); }
+  set src(u: string) { this.at = u; if (!u) return; const c = castName(u); if (c) asked.add(c); files.push(u.slice(u.lastIndexOf('/') + 1)); if (kept?.test(u)) return; if (c && c === held) return; queueMicrotask(() => { if (this.at !== u) return; this.complete = true; this.naturalWidth = this.naturalHeight = 2048; this.onload?.(); }); }
 }
 class Canvas { width = 300; height = 150; style = {}; private x = surface(); getContext() { return this.x; } }
 g.Image = Pic; g.HTMLImageElement = Pic; g.HTMLCanvasElement = Canvas;
@@ -33,14 +33,14 @@ g.Image = Pic; g.HTMLImageElement = Pic; g.HTMLCanvasElement = Canvas;
 function surface(): CanvasRenderingContext2D {
   const own = new Map<PropertyKey, unknown>([['globalAlpha', 1], ['canvas', { width: 390, height: 844 }]]), grad = { addColorStop() { /* */ } }, nop = () => undefined, px = (w: number, h: number) => ({ width: w, height: h, data: new Uint8ClampedArray(4 * Math.ceil(w) * Math.ceil(h)) });
   const fns: Record<string, unknown> = { measureText: () => ({ width: 10 }), getTransform: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }), createLinearGradient: () => grad, createRadialGradient: () => grad, createPattern: () => ({ setTransform() { /* */ } }), getImageData: (_x: number, _y: number, w: number, h: number) => px(w, h), createImageData: px,
-    drawImage: (im: unknown) => { const c = im instanceof Pic ? castName(im.src) : undefined; if (c) painted.add(c); } };
+    drawImage: (im: unknown, ...q: number[]) => { const c = im instanceof Pic ? castName(im.src) : undefined; if (c) { painted.add(c); cuts.add(`${c} ${q.slice(0, 4).join(' ')}`); } } };
   return new Proxy({}, { get: (_t, k) => (own.has(k) ? own.get(k) : fns[k as string] ?? nop), set: (_t, k, v) => { own.set(k, v); return true; }, has: () => true }) as CanvasRenderingContext2D;
 }
 (g.document as Record<string, unknown>).createElement = () => new Canvas();
 
 const { drawStoryScene, releaseStoryArt, warmStoryCast } = await import('./storyArt.ts');
 const { sceneList, scenePanels } = await import('./sceneList.ts'), { STAGE_PANELS } = await import('./storyStage.ts'), { directScene, directedScene } = await import('./storyDirect.ts'), { withWorldPlate } = await import('./plateData.ts');
-const { asMoves } = await import('./storyActors.ts'), { WORLDS_DATA } = await import('./worldsData.ts'), { BONUS_FIND, FINDS } = await import('./finds.ts'), { CELS, HEADS } = await import('./storyCels.ts'), { castOf, onPages } = await import('./storyCast.ts');
+const { asMoves } = await import('./storyActors.ts'), { WORLDS_DATA } = await import('./worldsData.ts'), { BONUS_FIND, FINDS } = await import('./finds.ts'), { CELS, HEADS } = await import('./storyCels.ts'), { castOf, onPages } = await import('./storyCast.ts'), { openingFiles, openStory, OPENING } = await import('./storyOpening.ts'), { lineHeld } = await import('../audio/line.ts'), { trackAtlas } = await import('./atlasLoader.ts'), { warmJournalArt } = await import('./journalScenes.ts');
 const ctx = surface(), tick = () => new Promise<void>((ok) => { setImmediate(ok); });
 
 const bossName = (w: number) => WORLDS_DATA[w - 1].bossName, every = [...FINDS.map((f) => f.id), BONUS_FIND.id];
@@ -62,7 +62,7 @@ async function drawn(panels: readonly StoryPanel[], i: number): Promise<Set<stri
   return asked;
 }
 /** what is asked for as a story of these pictures opens */
-async function opened(panels: readonly StoryPanel[]): Promise<Set<string>> { releaseStoryArt(); await tick(); asked = new Set(); warmStoryCast(panels); await tick(); return asked; }
+async function opened(panels: readonly StoryPanel[]): Promise<Set<string>> { releaseStoryArt(); await tick(); asked = new Set(); warmStoryCast(panels, Infinity); await tick(); return asked; }
 
 test('every picture of every story has asked for exactly the people it shows, and a story asks for all of it as it opens', async () => {
   assert.ok(STORIES.length > 60, `${STORIES.length} stories`); let less = 0; const idle: string[] = [];
@@ -74,20 +74,60 @@ test('every picture of every story has asked for exactly the people it shows, an
   assert.deepEqual(idle, [], 'asked for, and nothing of it is ever seen');
   assert.ok(less > 55, `${less} of ${STORIES.length} leave somebody out`);
 });
-test('a figure comes on whole: till every page of this picture is in, neither Pokey, his big face nor Meeca is drawn from one of them (ENG-STEPFOOT, 1-1: his face went and came with its expression)', async () => {
-  let two = 0;
+test('while one of his pages is still on its way, whoever stands on two holds ONE pose of this picture from the page that is in: he does not come and go with his poses, and he is there; with none in he is not (ENG-STEPFOOT, 1-1: his big face; the lead\'s sheet: gone in the seventh picture)', async () => {
+  let two = 0, seen = 0;
   for (const [id, panels] of STORIES) for (const [i, p] of panels.entries()) for (const a of p.scene.actors) {
-    const pages = onPages(a); if (pages.length < 2) continue; if (a.portrait) two++;
+    const pages = onPages(a); if (!pages.length) continue; if (a.portrait && pages.length > 1) two++;
     for (const late of pages) {
-      releaseStoryArt(); await tick(); held = late; painted = new Set(); const s = { ...p.scene, actors: [a] };
-      for (let t = 0; t <= 6; t += 0.5) { drawStoryScene(ctx, s, t, 720, 540); await tick(); }
-      assert.deepEqual([...painted].filter((c) => pages.includes(c)), [], `${id}, picture ${i}: ${late} is still on its way`); held = '';
+      releaseStoryArt(); await tick(); held = late; const s = { ...p.scene, actors: [a] }; drawStoryScene(ctx, s, 0, 720, 540); await tick(); const seenAt: number[] = [], every = new Set<string>();
+      for (let t = 0; t <= 6; t += 0.5) { cuts = new Set(); drawStoryScene(ctx, s, t, 720, 540); await tick(); if ([...cuts].some((c) => pages.includes(c.split(' ')[0]))) seenAt.push(t); for (const c of cuts) every.add(c); }
+      assert.equal(seenAt.length, pages.length > 1 ? 13 : 0, `${id}, picture ${i}: ${late} is still on its way, and he is there only at ${seenAt.join(' ')}`);
+      // (the number on Meeca's bib is a second cut out of the same pose)
+      const at = (c: string) => c.split(' ').slice(1).map(Number), inside = (c: string, d: string) => { const [x, y, w, h] = at(c), [X, Y, W, H] = at(d); return c !== d && c.split(' ')[0] === d.split(' ')[0] && x >= X && y >= Y && x + w <= X + W && y + h <= Y + H; }, mine = [...every].filter((c) => pages.includes(c.split(' ')[0])), his = mine.filter((c) => !mine.some((d) => inside(c, d))); assert.ok(his.every((c) => !c.startsWith(`${late} `))); assert.equal(his.length, pages.length > 1 ? 1 : 0, `${id}, picture ${i}: ${late} is still on its way: ${his.join(', ')}`); held = ''; seen++;
     }
   }
-  assert.ok(two >= 2, `${two} big faces on two pages`); releaseStoryArt(); await tick();
+  assert.ok(two >= 2 && seen > 1000, `${two} big faces on two pages, ${seen} looks`); releaseStoryArt(); await tick();
+});
+test('two at a time: on a line they all share, everybody would come at its last moment; the next is asked for as one comes in, and when the story closes nobody more is', async () => {
+  const prologue = STORIES[0][1], all = castOf(prologue).map(String); assert.ok(all.length > 8);
+  releaseStoryArt(); await tick(); asked = new Set(); held = all[0]; warmStoryCast(prologue); assert.deepEqual([...asked], all.slice(0, 2));
+  for (let i = 0; i < 40; i++) await tick(); // (the first one does not come: the other way goes on past it)
+  assert.deepEqual([...asked], all); held = '';
+  releaseStoryArt(); await tick(); asked = new Set(); warmStoryCast(prologue); releaseStoryArt(); for (let i = 0; i < 40; i++) await tick(); assert.deepEqual([...asked], all.slice(0, 2));
 });
 test('and they are asked for in the order they come on', () => {
   const mid = STORIES.find(([id]) => id === 'mid1')![1], her = mid.flatMap((p) => p.scene.actors).find((a) => a.kind === 'cel')!, on = castOf(mid);
   assert.ok(on.indexOf(CELS[[her.seq![0].frame!].flat()[0]].a) > on.indexOf('dot-0'), on.join()); // (World 1's halfway scene: the two of them, and Meeca in her cell in its third picture)
-  for (const [id, panels] of STORIES) { const all = castOf(panels); for (let n = 1; n < panels.length; n++) assert.deepEqual(castOf(panels.slice(0, n)), all.slice(0, castOf(panels.slice(0, n)).length), id); }
+  for (const [id, panels] of STORIES) {
+    const all = castOf(panels), from = new Map<unknown, number>(); panels.forEach((p, i) => { for (const c of castOf([p])) if (!from.has(c)) from.set(c, i); });
+    // (Pokey and Meeca: every page of theirs counts from the picture they first come on in, so that nobody who stands there is gone again behind somebody new)
+    const since = (c: unknown) => { const who = /^(pokey|meeca)-/.exec(String(c))?.[0]; return who ? Math.min(...all.filter((k) => String(k).startsWith(who)).map((k) => from.get(k)!)) : from.get(c)!; };
+    for (let n = 1; n < all.length; n++) assert.ok(since(all[n]) >= since(all[n - 1]), `${id}: ${all.join(' ')}`);
+  }
+});
+
+// ── how a story opens on a poor line (storyOpening.ts) ──
+const prologue2 = () => STORIES[0][1].slice(0, 2).map((p) => ({ ...p, scene: withWorldPlate(p.scene, false) })), ms = (n: number) => new Promise<void>((ok) => { setTimeout(ok, n); });
+test('THE PAINTING FIRST, ALONE (the lead, 1-1): till it is in nobody is drawn and nobody asked for; then who stands in the first two pictures; the music waits for all of them, and not a moment longer', async () => {
+  releaseStoryArt(); await tick(); files = []; kept = /./; let then = 0; const two = prologue2(), all = castOf(two), draw = () => drawStoryScene(ctx, two[0].scene, 1, 390, 540);
+  const end = openStory(two, () => { then++; warmStoryCast(STORIES[0][1]); }); for (let i = 0; i < 4; i++) { draw(); await ms(OPENING.look); }
+  assert.deepEqual([...new Set(files)], ['w1-day.webp']); assert.equal(then, 0); assert.ok(lineHeld());
+  // (it comes: the plate is let go and asked for anew, as a picture that is there)
+  kept = /pokey-1/; releaseStoryArt(); await tick(); files = []; for (let i = 0; i < 4; i++) { draw(); await ms(OPENING.look); }
+  assert.equal(then, 1); assert.equal(files[0], 'w1-day.webp'); assert.deepEqual(all.filter((c) => !files.includes(`${c}.webp`)), []); assert.ok(lineHeld(), 'Pokey is still on his way');
+  kept = null; releaseStoryArt(); await tick(); warmStoryCast(two); await ms(3 * OPENING.look); assert.equal(lineHeld(), false); end();
+});
+test('a painting that does not come holds nobody up for good, a story that closes lets the line go, and what the screen before it still wants steps back', async () => {
+  releaseStoryArt(); await tick(); kept = /./; const was = { ...OPENING }; OPENING.alone = 120; let then = 0, again = 0; const im = new Pic(); trackAtlas(im as unknown as HTMLImageElement, 'https://x/assets/w5-props.webp', () => {}, () => { again++; });
+  const end = openStory(prologue2(), () => { then++; }); assert.equal(again, 1); assert.equal(im.src, ''); await ms(300); assert.equal(then, 1); assert.ok(lineHeld()); end(); assert.equal(lineHeld(), false); Object.assign(OPENING, was); kept = null; releaseStoryArt(); await tick();
+});
+test('a new player\'s prologue is fetched behind the title: its painting, then whoever is in its first two pictures; the short how-to before it brings nothing of the book\'s other worlds', () => {
+  assert.deepEqual(openingFiles(prologue2()), ['w1-day.webp', ...castOf(prologue2()).map((c) => `${c}.webp`)]);
+  files = []; warmJournalArt(true); const few = files.length; assert.ok(!files.some((f) => /^(w[4-9]|sentry|mum|crack|thread)/.test(f)), files.join()); warmJournalArt(); assert.ok(files.length > few + 8, `${files.length}`);
+});
+test('one story opens once, however often the page hands it in as a new list (App.tsx makes one at every redraw: the talk after 9-10 opened twice); and who has had no look before his time was up asks for the rest all the same', async () => {
+  const { sameStory } = await import('./storyOpening.ts'), { bossPanels } = await import('./storyBosses.ts'), a = bossPanels(9, 'defeat', 'x'), b = bossPanels(9, 'defeat', 'x'); assert.notEqual(a, b); assert.ok(sameStory(a, b)); assert.ok(!sameStory(a, bossPanels(7, 'defeat', 'x'))); assert.ok(!sameStory(a, a.slice(1)));
+  for (const [i, [id, p]] of STORIES.entries()) for (const [other, q] of STORIES.slice(i + 1)) if (p !== q && sameStory(p, q)) assert.deepEqual(p.map((z) => z.scene), q.map((z) => z.scene), `${id} and ${other} say the same and show something else`);
+  const player = readFileSync(new URL('../components/StoryPlayer.tsx', import.meta.url), 'utf8'); assert.match(player, /if \(!sameStory\(kept\.current, given\)\) kept\.current = given;/);
+  releaseStoryArt(); await tick(); kept = /./; const was = { ...OPENING }; Object.assign(OPENING, { alone: 60, quiet: 90, look: 1000 }); let then = 0; const end = openStory(prologue2(), () => { then++; }); await ms(160); assert.equal(then, 1); assert.equal(lineHeld(), false); end(); Object.assign(OPENING, was); kept = null; releaseStoryArt(); await tick();
 });

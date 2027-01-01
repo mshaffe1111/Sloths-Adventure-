@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { fetchNext, fetchWhilePlaying, forget, inOrder, leaveLine, openFirst, shareIn } from './nextFiles.ts';
+import { fetchNext, fetchWhilePlaying, forget, inOrder, leaveLine, noPrologue, openFirst, prologueIn, shareIn } from './nextFiles.ts';
 import { rankOf } from './fileRank.ts';
 import { holdLine, lineFree, lineHeld } from '../audio/line.ts';
 
@@ -47,6 +47,13 @@ test('NOTHING SHARES THE LINE WITH THE FIRST VIEW: what comes after it waits til
     await go(); assert.deepEqual(log.slice(0, 4), ['+f', '+g', '-f', '-g']); assert.deepEqual(log.slice(4, 7), ['+a', '+b', '+c']); leaveLine();
   }
 });
+test('ahead of the level a new player\'s prologue: its files one after the other, quietly, before anything of the level; not where the level is tapped meanwhile (the lead, 1-1; ENG-W6LEAF)', async () => {
+  const Q = { files: ['floor-2.webp', 'a-3.webp'], kb: [100, 10], rank: [0, 1], levels: { '1-1': [[0, 1], [0, 1], []] } }, log: string[] = []; forget(Q);
+  globalThis.fetch = (async (u: string, o?: { priority?: string }) => { const f = String(u).split('/').pop()!; log.push(`+${f} ${o?.priority}`); await sleep(5); log.push(`-${f}`); return { ok: true, blob: async () => null }; }) as unknown as typeof fetch;
+  let said: string[] = []; void prologueIn().then(() => { said = log.filter((l) => l[0] === '-'); });
+  await fetchNext('1-1', ['w1-day.webp', 'pokey-1.webp']); assert.deepEqual(log.slice(0, 5), ['+w1-day.webp low', '-w1-day.webp', '+pokey-1.webp low', '-pokey-1.webp', '+floor-2.webp auto']); assert.deepEqual(said, ['-w1-day.webp', '-pokey-1.webp'], 'whoever waits for the prologue hears of it once it is all in, and before the level is'); leaveLine();
+  forget(Q); log.length = 0; const on = fetchNext('1-1', ['w1-day.webp', 'pokey-1.webp']); await sleep(2); leaveLine(); assert.equal(await on, false); assert.ok(!log.some((l) => /pokey|floor/.test(l)), log.join()); await prologueIn(); forget(Q); noPrologue(); await prologueIn();
+});
 test('the time is up and the guard before him is still on his way: the card holds for him alone, asks for nothing else meanwhile, and not for good; for what is further along it does not hold', async () => {
   const files = ['guard-1.webp', 'far-2.webp', 'far-3.webp'], Q = { files, kb: [2000, 900, 900], rank: [2, 1, 1], levels: { '7-8': [[1, 0, 2], [1, 0, 2], [], [0], [1, 2]] } }, on = (ms: Record<string, number>) => { const log: string[] = []; forget(Q); globalThis.fetch = (async (u: string) => { const f = String(u).split('/').pop()!; log.push(f); await sleep(ms[f[0]]); return { ok: true, blob: async () => null }; }) as unknown as typeof fetch; return log; };
   let log = on({ g: 260, f: 300 }), t = Date.now(); await openFirst('7-8', 60, () => true); assert.ok(Date.now() - t >= 250 && Date.now() - t < 420, `${Date.now() - t}`); assert.deepEqual(log, ['guard-1.webp']); leaveLine();
@@ -56,7 +63,7 @@ test('the time is up and the guard before him is still on his way: the card hold
 test('the recorded list says of every level what its first view draws: a place he stands on, no more than a poor line brings under the card, and only what the level fetches', () => {
   const Q = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }, kb = (i: number) => fs.statSync(new URL(`../assets/${Q.files[i]}`, import.meta.url)).size / 1024;
   for (const [id, g] of Object.entries(Q.levels)) {
-    assert.equal(g.length, 5, `${id}: npx tsx tools/perf/wholeLevel.ts ${id} --write`); const on = new Set(g.slice(0, 3).flat()); assert.ok(g[3].length > 1 && g[4].length, id); assert.deepEqual([...g[3], ...g[4]].filter((i) => !on.has(i)), [], id); assert.equal(new Set([...g[3], ...g[4]]).size, g[3].length + g[4].length, id);
+    assert.equal(g.length, /^\d+-10$|^S-1$/.test(id) ? 6 : 5, `${id}: npx tsx tools/perf/wholeLevel.ts ${id} --write`); assert.ok(!g[5]?.some((i) => g.slice(0, 3).flat().includes(i)), `${id}: for the stories to come alone (1-1)`); const on = new Set(g.slice(0, 3).flat()); assert.ok(g[3].length > 1 && g[4].length, id); assert.deepEqual([...g[3], ...g[4]].filter((i) => !on.has(i)), [], id); assert.equal(new Set([...g[3], ...g[4]]).size, g[3].length + g[4].length, id);
     // (1.6 Mbit/s, the lead's poor line, brings 200 KB a second, and the card's first wait is 22 s, and up to 8 s more for this alone: nextFiles.ts openFirst. What the title was still fetching takes about 1 MB of that. The heaviest, 5-7
     //  with its soldier and its net, 4.7 MB, was in 30 s after the tap: filmed, 12-31)
     assert.ok(g[3].reduce((a, i) => a + kb(i), 0) < 5000, `${id}: its first view alone is ${g[3].reduce((a, i) => a + kb(i), 0).toFixed(0)} KB`);
@@ -117,13 +124,35 @@ test('the recorded list: every level of the game, and every file of it is there'
   const gone = Q.files.filter((f) => !fs.existsSync(new URL(`../assets/${f}`, import.meta.url))); assert.deepEqual(gone, [], 'renamed or gone: record again (tools/perf/recordfiles.mjs)');
 });
 
-test('THE TALK AFTER A FIGHT comes in while he plays, and the painting it stands in before whoever stands in it, on every guardian\'s list (the lead, 12-31: 9-10\'s Drake sat alone for twelve seconds; 1-1: 7-10\'s talk stood before a dark wall for four)', () => {
+test('THE TALK AFTER A FIGHT comes in while he plays, and the painting it stands in before whoever stands in it, on every guardian\'s list (the lead, 12-31: 9-10\'s Drake sat alone for twelve seconds; 1-1: 7-10\'s talk stood before a dark wall for four)', async () => {
+  await import('./headlessDom.ts'); const { scenesAfter } = await import('./afterLevel.ts'), { castOf } = await import('./storyCast.ts'), { levelConfig } = await import('./realPlay.ts'), { THORNBARK_LEVEL } = await import('./secret.ts');
   const L = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }, Q = { ...L, rank: L.files.map(rankOf) }; let plates = 0;
   for (const id of [...Array.from({ length: 10 }, (_, i) => `${i + 1}-10`), 'S-1']) for (const set of ['normal', 'easy'] as const) {
-    const [open, , rest] = inOrder(Q, id, set), at = (r: RegExp) => rest.map((f, i) => (r.test(f) ? i : -1)).filter((i) => i >= 0), plate = at(/^story\/plates\//), three = at(/^story\/hd\//), crowd = at(/^characters\/cels-/);
-    // (the 10 and the 7 are the WHOLE cast, and not what this talk needs: a story asks for its own people only, storyCast.ts, and the guardians' lists bring everybody, for the flashbacks and the next world's arrival: ENG-W6LEAF, 1-1)
-    assert.ok(three.length >= 10 && crowd.length >= 7, `${id} ${set}: ${three.length} of the three, ${crowd.length} of the crowd`); assert.ok(!open.some((f) => /^story\/(hd|plates)\//.test(f)), `${id} ${set}: no card waits for them`);
-    plates += plate.length; if (plate.length) assert.ok(Math.max(...plate) < Math.min(...three), `${id} ${set}`); assert.ok(Math.max(...three) < Math.min(...crowd), `${id} ${set}`);
+    const [open, , rest] = inOrder(Q, id, set), at = (r: RegExp) => rest.map((f, i) => (r.test(f) ? i : -1)).filter((i) => i >= 0), plate = at(/^story\/plates\//), three = at(/^story\/hd\//), crowd = at(/^characters\/cels-/), cast = (f: string) => /^story\/hd\/|^characters\/cels-/.test(f);
+    // (whoever is in the talk, and in what the flashback behind it opens with: those and nobody else before the next level; the rest of the cast, for the stories to come, is the list's sixth group: the ten pages of the three and the seven of the crowd are all there. ENG-W6LEAF and ENG-STEPFOOT, 1-1)
+    const here = new Set(scenesAfter(id === 'S-1' ? THORNBARK_LEVEL : levelConfig(id), '').flatMap((q) => castOf(q.kind === 'flashback' ? q.panels.slice(0, 3) : q.panels)).map((c) => (typeof c === 'number' ? `characters/cels-${c}.webp` : `story/hd/${c}.webp`)));
+    assert.deepEqual(rest.filter(cast).sort(), [...here].sort(), `${id} ${set}`); const spare = L.levels[id][5].map((i) => L.files[i]).filter(cast); assert.equal(new Set([...here, ...spare]).size, 17, `${id}: the whole cast`); assert.ok(!spare.some((f) => here.has(f)), id);
+    assert.ok(!open.some((f) => /^story\/(hd|plates)\//.test(f)), `${id} ${set}: no card waits for them`);
+    plates += plate.length; if (plate.length) assert.ok(Math.max(...plate) < Math.min(...three), `${id} ${set}`); if (crowd.length) assert.ok(Math.max(...three) < Math.min(...crowd), `${id} ${set}`);
   }
   assert.ok(plates >= 14, `${plates}`);
+});
+test('and whoever is only in the stories to come, after the next level: he may play that sooner (the lead, 1-1)', async () => {
+  const Q = { files: ['his.webp', 'talk.webp', 'crowd.webp', 'n1.webp', 'n2.webp'], rank: [1, 6.1, 6.2, 1, 1], levels: { '9-10': [[0], [0], [1], [0], [], [2]], '10-1': [[3], [3], [4]] } };
+  forget(Q); const o = line(1), stop = fetchWhilePlaying('9-10', '10-1', () => true, 5); await sleep(900); stop(); assert.deepEqual(o.asked.map((f) => f.split('/').at(-1)), ['his.webp', 'talk.webp', 'n1.webp', 'n2.webp', 'crowd.webp']);
+});
+test('while he reads what comes after a guardian, the page goes first: nothing is fetched while it waits, two at a time at most, and the scenes still to come before all the next level does not open with (the lead, 1-1: the two soldiers at the gates after 9-10 never stood there)', async () => {
+  const Q = { files: ['his.webp', 'soldier.webp', 'n1.webp', 'n2.webp', 'n3.webp', 'late.webp'], rank: [1, 6, 1, 1, 1, 1], levels: { '9-10': [[0], [0], [], [0], [], [1]], '10-1': [[2, 3, 4], [2, 3, 4], [5]] } }, names = (o: { asked: string[] }) => o.asked.map((f) => f.split('/').at(-1));
+  forget(Q); const o = line(30); let quiet = false, up = true, most = 0; const on = fetchNext('10-1', [], { of: '9-10', may: (k) => !up || (k < 2 && quiet) }), see = setInterval(() => { most = Math.max(most, o.open); }, 5);
+  await sleep(400); assert.deepEqual(names(o), [], 'the page he reads is not in'); quiet = true; assert.equal(await on, true); await sleep(900); clearInterval(see); assert.deepEqual(names(o), ['n1.webp', 'n2.webp', 'n3.webp', 'soldier.webp', 'late.webp']); assert.equal(most, 2);
+  // (and the scenes over, the same errand goes on as any other: nobody waits for a page any more)
+  forget(Q); const q = line(5); up = true; quiet = false; void fetchNext('10-1', [], { of: '9-10', may: (k) => !up || (k < 2 && quiet) }); await sleep(50); up = false; assert.equal(await fetchNext('10-1'), true); await sleep(300); assert.equal(q.asked.length, 5);
+});
+test('the page hands that errand over in every scene after a level, the flashbacks too; and before a guardian the level\'s files wait till his story has opened (1-1: 6-10\'s painting came after 11 s)', () => {
+  const app = fs.readFileSync(new URL('../App.tsx', import.meta.url), 'utf8'), between = app.slice(app.indexOf('  const between = '), app.indexOf('  const ahead = '));
+  for (const q of ["'boss_defeat'", "'world_mid'", "'world_gate'", "screen === 'memory' && memoryPlay?.back === 'victory'"]) assert.ok(between.includes(q), q); assert.ok(app.includes('between ? { of: activeLevel.id, may:')); assert.match(app, /lineFree\(20000\)\.then\(\(\) => \{ if \(on\) ready\(activeLevel, true\); \}\)/);
+});
+test('the soldiers, and all that the other scenes after 9-10 show, stand on its list: in their order, and before whoever is in none of them', () => {
+  const L = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }, g = L.levels['9-10'][5].map((i) => L.files[i]), at = (r: RegExp) => g.findIndex((f) => r.test(f));
+  assert.ok(at(/plates\/gates/) >= 0 && at(/plates\/gates/) < at(/soldier-anim/) && at(/soldier-anim/) < at(/plates\/door\./), g.join()); assert.ok(at(/plates\/door\./) < at(/hd\/meeca-/), `whoever is in none of them comes behind: ${g}`);
 });
