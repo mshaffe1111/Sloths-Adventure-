@@ -66,7 +66,7 @@ const letGo = (name: string) => { const p = cuts.get(name); cuts.delete(name); v
 const pieceOf = (k: string) => (st.world === 0 && __FRONT_PICS__[`sunrise/${k}`] ? `sunrise/${k}` : k);
 
 // ---- the page's pieces, in the order they lie on each other ----
-const ground = el('canvas', 'fr-ground'), floor = el('div', 'fr-floor'), airy = el('div', 'fr-in'), flies = el('div', 'fr-in fr-flies'), back = el('div', 'fr-in'), near = el('canvas', 'fr-ground'), midst = el('div', 'fr-in'), log = el('canvas', 'fr-log fr-soft'), pair = el('canvas', 'fr-soft'), fore = el('div', 'fr-in'),  name = el('canvas', 'fr-name'), ui = el('div', 'fr-ui fr-soft');
+const ground = el('canvas', 'fr-ground'), floor = el('div', 'fr-floor'), airy = el('div', 'fr-in'), flies = el('div', 'fr-in fr-flies'), back = el('div', 'fr-in'), near = el('canvas', 'fr-ground'), midst = el('div', 'fr-in'), log = el('canvas', 'fr-log fr-soft'), pair = el('canvas', 'fr-soft'), fore = el('div', 'fr-in'),  name = el('canvas', 'fr-name'), over = el('div', 'fr-in fr-over'), ui = el('div', 'fr-ui fr-soft');
 ground.classList.add('fr-soft'); near.classList.add('fr-soft');
 name.setAttribute('role', 'img'); name.setAttribute('aria-label', 'Sloths: Rainforest Adventures');
 pair.id = 'front-pair';
@@ -95,7 +95,11 @@ function place(all = false): boolean {
   if (two) { const j = CAST[two.still], z = (two.h * s) / j.h, [x, y] = unit(two.x, two.y); at(pair, { x: x - j.ax * z, y: y - j.ay * z, w: j.w * z, h: j.h * z }); }
   else at(pair, { x: Math.round(px - k * 1.55), y: Math.round(py - k * 1.5), w: Math.round(k * 3.1), h: Math.round(k * 1.58) });
   at(name, { x: L.name.x - PAD, y: 0, w: L.name.w + 2 * PAD, h: L.name.y + L.name.h + PAD });
-  const nm = sceneOf(st).name; name.style.transform = nm.tilt ? `rotate(${nm.tilt}deg)` : ''; name.style.transformOrigin = `50% ${L.name.y}px`; log.style.display = sceneOf(st).log ? '' : 'none';
+  const nm = sceneOf(st).name, sw = nm.swing?.[L.way], Z = fromName(L);
+  name.style.transform = nm.tilt ? `rotate(${nm.tilt}deg)` : ''; name.style.transformOrigin = sw ? `${Z.x + sw.px * Z.s - (L.name.x - PAD)}px ${Z.y + sw.py * Z.s}px` : `50% ${L.name.y}px`;
+  name.classList.toggle('fr-hangs', !!sw); if (sw || nm.tilt) name.dataset.live = '1'; else delete name.dataset.live;
+  if (sw) { name.style.setProperty('--from', `${nm.tilt - sw.by}deg`); name.style.setProperty('--till', `${nm.tilt + sw.by}deg`); name.style.setProperty('--secs', `${sw.secs}s`); name.style.animationDelay = `${-(sw.at ?? 0)}s`; }
+  log.style.display = sceneOf(st).log ? '' : 'none';
   at(ui, { x: 0, y: 0, w: W, h: H });
   ui.style.fontSize = `${L.label}px`;
   at(ub.sound, L.sound); at(ub.gear, L.gear); at(ub.start, L.sign); at(rowBox, L.row); L.doors.forEach((d, i) => at(ub.doors[i], d));
@@ -218,7 +222,7 @@ const airs = new Map<string, HTMLCanvasElement>();
 function layers() {
   const set = sceneOf(st).layers, list: Layer[] = (set && LAYERS[set]?.[L.way]) || [], seen = new Set<string>();
   list.forEach((l, i) => {
-    const key = `${set}${i}`, to = l.z === 'front' ? fore : l.z === 'mid' ? midst : airy; seen.add(key);
+    const key = `${set}${i}`, to = l.z === 'front' ? (l.to === 'name' ? over : fore) : l.z === 'mid' ? midst : airy; seen.add(key);
     let cv = airs.get(key); if (!cv) { cv = document.createElement('canvas'); airs.set(key, cv); }
     const own = l.pic[0] === '@', j = own ? null : CAST[l.pic], N = fromName(L), z = l.to === 'name' ? N.s : L.s, spot = (ux: number, uy: number): [number, number] => (l.to === 'name' ? [N.x + ux * z, N.y + uy * z] : unit(ux, uy)), h = l.h * z, w = (l.w ?? (j ? (l.h * j.w) / j.h : l.h)) * z, [x, y] = spot(l.x, l.y);
     cv.className = `fr-soft fr-m-${l.move ?? 'none'}`; cv.dataset.live = '1'; if (cv.parentNode !== to) to.appendChild(cv);

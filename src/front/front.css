@@ -8,7 +8,7 @@ html, body { margin: 0; height: 100%; background: #0b1a13; }
 #front .fr-flies i { will-change: opacity, transform; } #front-pair, .fr-ground, #front .fr-ui { will-change: transform; } /* (each painted once: the buttons' pictures were unpacked anew with every firefly behind them) */
 .fr-soft { opacity: 0; } .fr-soft.in { opacity: 1; transition: opacity .45s ease; }
 /* (over the board: sideways its vines go up behind the log) */
-.fr-name { opacity: 0; z-index: 2; } .fr-name.in { opacity: 1; transition: opacity .25s ease; }
+.fr-name { opacity: 0; z-index: 2; } #front > .fr-over { z-index: 3; } .fr-name.in { opacity: 1; transition: opacity .25s ease; }
 .fr-probe { visibility: hidden; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0) !important; }
 .fr-tall { visibility: hidden; top: 0; left: 0; width: 0; height: 100vh; height: 100lvh; }
 #front .fr-ui { pointer-events: none; visibility: hidden; font-family: 'FrontUi', sans-serif; font-weight: 700; }
@@ -62,3 +62,5 @@ html, body { margin: 0; height: 100%; background: #0b1a13; }
 #front .fr-soft.in.fr-m-fall { opacity: 0; animation: fr-fall var(--secs) linear infinite; } @keyframes fr-fall { 0% { opacity: 0; transform: none; } 12%, 80% { opacity: var(--o); } 50% { transform: translate(calc(var(--by) * -.35), calc(var(--by) * .5)) rotate(70deg); } 100% { opacity: 0; transform: translate(calc(var(--by) * -.9), var(--by)) rotate(190deg); } }
 #front-pair.over { z-index: 1; }
 @media (prefers-reduced-motion: reduce) { #front .fr-soft[data-live] { animation: none !important; } }
+.fr-name.fr-hangs { will-change: transform; animation: fr-hangs var(--secs) ease-in-out infinite alternate; } @keyframes fr-hangs { from { transform: rotate(var(--from)); } to { transform: rotate(var(--till)); } }
+@media (prefers-reduced-motion: reduce) { .fr-name.fr-hangs { animation: none; } }
