@@ -2,7 +2,7 @@ import React from 'react';
 import { Sliders } from './Sliders.tsx';
 import { COARSE, DotHelpSetting, ControlsSetting, ShakeSetting, FullscreenSetting, AssistSetting, WaysideToggle, HapticsToggle, PerfToggle, DifficultySetting } from './menuParts.tsx';
 import { MenuTile, SoundSetting } from './MenuTile.tsx';
-import { UpdateLink } from './UpdateControls.tsx';
+import { RefreshRow, UpdateLink } from './UpdateControls.tsx';
 import { PaintedIcon, paint, type AnyIcon } from './icons/PaintedIcon.tsx';
 import { ConfirmDialog } from './nav/Nav.tsx';
 import { DotPerched } from './KitParts.tsx';
@@ -185,7 +185,7 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
               </span>
             </div>
             <div className="st-row">
-              <PaintedIcon name="restart" size={40} />
+              <PaintedIcon name="leaf" size={40} />
               <span className="st-row-t">
                 This version
                 <small>
@@ -197,6 +197,7 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
                 What’s New
               </button>
             </div>
+            <RefreshRow inStage={p.inStage} />
             {!p.isInstalled && p.onInstallDesktop && (
               <div className="st-row">
                 <PaintedIcon name="expand" size={40} />

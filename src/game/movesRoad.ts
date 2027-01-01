@@ -45,8 +45,8 @@ export const ROAD_PAGES: JournalPage[] = [
     where: 'Learned in World 8', riddle: 'He has to fall for it.',
     intro: 'The longer he falls, the higher he comes up again.',
     lines: ways(
-      ['Fold the leaf and dive', null, 'Lift your thumb', 'Let go of Jump', 'Let go of Space'],
-      ['Open it and swoop up', 'hold', 'Put it down again and hold', 'Press it again and hold', 'Press it again and hold'],
+      ['Fold the leaf and dive', null, 'Lift your thumb', 'Lift your thumb', 'Let go of Space'],
+      ['Open it and swoop up', 'hold', 'Put it down again and hold', 'Put it down again and hold', 'Press it again and hold'],
     ),
   },
   {
@@ -64,8 +64,8 @@ export const ROAD_PAGES: JournalPage[] = [
     where: 'Learned in World 9', riddle: 'It\'s a tree. Today it\'s also something else.',
     intro: 'The further the tree bends, the further he flies the other way.',
     lines: ways(
-      ['Bend it', 'run', 'Slide back and hold', 'Hold the pad back', 'Hold A or D, backwards'],
-      ['Let go and fly', null, 'Lift your thumb', 'Let go of the pad', 'Let go of the keys'],
+      ['Bend it', 'run', 'Slide back and hold', 'Touch screen only: slide back and hold', 'Touch screen only: slide back and hold'],
+      ['Let go and fly', null, 'Lift your thumb', 'Touch screen only: lift your thumb', 'Touch screen only: lift your thumb'],
     ),
   },
   {
@@ -192,7 +192,7 @@ export const ROAD_PAGES: JournalPage[] = [
     where: 'Learned in World 9', riddle: 'Look down after you land.',
     intro: 'Every landing turns the step over. Black holds, and red sinks.',
     lines: ways(
-      ['One flick, one step', 'jump', 'Flick to the side you want', 'Pad ← or →', 'A or D'],
+      ['One flick, one step', 'jump', 'Flick to the side you want', 'Touch screen only: flick to the side', 'Touch screen only: flick to the side'],
     ),
   },
   {
