@@ -30,10 +30,10 @@ add('log', 'in-9-log', 'Repaint Picture 1 as ONE drawing by one hand, same place
     'under them on the wood. The orange-brown sloth holds a cream letter with a red seal high up in his left hand, slow smile. The grey-brown sloth leans on his side and looks UP at the letter, bright and curious. There is a small gap between his nose and her headband. ' + STYLE,
     [1, 2, 3, 5, 8, 13, 21, 34], 1376, 1264, ['ref-the-two'])
 (H / 'spec-front1.json').write_text(json.dumps(dict(tag='front1', edits=E), indent=1)); print('front1', len(E), 'pictures', sum(len(e['seeds']) for e in E), 'tries')
-PICKS = {}  # {'two': 'b:hfpokey/edits/two-s?.png', 'croc': ..., 'log': ...}: filled in after the look at round 1
-if PICKS:
-    K = ' Change nothing else: same pose, same place, same size, same light, same lines, same flat background.'; E2 = []
-    for n, p, t, w, h in (('two-blink', 'two', 'The orange-brown sloth has his eyes softly shut, still smiling.', 1104, 1648), ('two-quiet', 'two', 'The grey-brown sloth has her mouth shut, lips pressed together, and looks up at him.', 1104, 1648),
-                          ('croc-half', 'croc', 'The crocodile has his jaws half shut, disappointed, the eye still rolled up.', 1328, 1328), ('log-blink', 'log', 'The orange-brown sloth has his eyes softly shut, still smiling.', 1376, 1264), ('log-away', 'log', 'The grey-brown sloth looks at us instead of at the letter.', 1376, 1264)):
-        E2.append(dict(name=n, src=PICKS[p], prompt=t + K, neg=NEG, seeds=[1, 2, 3, 5] if n == 'croc-half' else [1, 2, 3], w=w, h=h, steps=40))
-    (H / 'spec-front2.json').write_text(json.dumps(dict(tag='front2', edits=E2), indent=1)); print('front2', len(E2), 'pictures', sum(len(e['seeds']) for e in E2), 'tries')
+# round 2, from the picks: python3 -I make_spec.py <commit> two=5 croc=2 log=8   (the seed of each pick). Without picks the file holds PICK in their place.
+PICKS = dict(x.split('=') for x in sys.argv[2:]); pic = lambda n: f"b:hfpokey/edits/{n}-s{PICKS.get(n, 'PICK')}.png"
+K = ' Change nothing else: same two or one, same arms, hands, legs and feet, same pose, same place, same size, same light, same lines, same flat background.'; E2 = []
+for n, p, t, w, h in (('two-blink', 'two', 'The orange-brown sloth has his eyes softly shut, still smiling.', 1104, 1648), ('two-quiet', 'two', 'The grey-brown sloth has her mouth shut, lips pressed together, and looks up at him.', 1104, 1648),
+                      ('croc-half', 'croc', 'The crocodile has his jaws half shut, disappointed, the eye still rolled up.', 1328, 1328), ('log-blink', 'log', 'The orange-brown sloth has his eyes softly shut, still smiling.', 1376, 1264), ('log-away', 'log', 'The grey-brown sloth looks at us instead of at the letter.', 1376, 1264)):
+    E2.append(dict(name=n, src=pic(p), prompt=t + K, neg=NEG, seeds=[1, 2, 3, 5] if n == 'croc-half' else [1, 2, 3], w=w, h=h, steps=40))
+(H / 'spec-front2.json').write_text(json.dumps(dict(tag='front2', edits=E2), indent=1)); print('front2', len(E2), 'pictures', sum(len(e['seeds']) for e in E2), 'tries', 'picks', PICKS or 'missing')

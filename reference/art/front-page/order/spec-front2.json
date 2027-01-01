@@ -1,0 +1,76 @@
+{
+ "tag": "front2",
+ "edits": [
+  {
+   "name": "two-blink",
+   "src": "b:hfpokey/edits/two-sPICK.png",
+   "prompt": "The orange-brown sloth has his eyes softly shut, still smiling. Change nothing else: same two or one, same arms, hands, legs and feet, same pose, same place, same size, same light, same lines, same flat background.",
+   "neg": "extra arms, extra legs, extra hands, extra characters, human hands, five fingers, pale outline, white halo, glow round the figure, sticker, flat colours, photo, 3d render, text, watermark, blurry, tail, wrong number, missing satchel, missing headband",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "w": 1104,
+   "h": 1648,
+   "steps": 40
+  },
+  {
+   "name": "two-quiet",
+   "src": "b:hfpokey/edits/two-sPICK.png",
+   "prompt": "The grey-brown sloth has her mouth shut, lips pressed together, and looks up at him. Change nothing else: same two or one, same arms, hands, legs and feet, same pose, same place, same size, same light, same lines, same flat background.",
+   "neg": "extra arms, extra legs, extra hands, extra characters, human hands, five fingers, pale outline, white halo, glow round the figure, sticker, flat colours, photo, 3d render, text, watermark, blurry, tail, wrong number, missing satchel, missing headband",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "w": 1104,
+   "h": 1648,
+   "steps": 40
+  },
+  {
+   "name": "croc-half",
+   "src": "b:hfpokey/edits/croc-sPICK.png",
+   "prompt": "The crocodile has his jaws half shut, disappointed, the eye still rolled up. Change nothing else: same two or one, same arms, hands, legs and feet, same pose, same place, same size, same light, same lines, same flat background.",
+   "neg": "extra arms, extra legs, extra hands, extra characters, human hands, five fingers, pale outline, white halo, glow round the figure, sticker, flat colours, photo, 3d render, text, watermark, blurry, tail, wrong number, missing satchel, missing headband",
+   "seeds": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "w": 1328,
+   "h": 1328,
+   "steps": 40
+  },
+  {
+   "name": "log-blink",
+   "src": "b:hfpokey/edits/log-sPICK.png",
+   "prompt": "The orange-brown sloth has his eyes softly shut, still smiling. Change nothing else: same two or one, same arms, hands, legs and feet, same pose, same place, same size, same light, same lines, same flat background.",
+   "neg": "extra arms, extra legs, extra hands, extra characters, human hands, five fingers, pale outline, white halo, glow round the figure, sticker, flat colours, photo, 3d render, text, watermark, blurry, tail, wrong number, missing satchel, missing headband",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "w": 1376,
+   "h": 1264,
+   "steps": 40
+  },
+  {
+   "name": "log-away",
+   "src": "b:hfpokey/edits/log-sPICK.png",
+   "prompt": "The grey-brown sloth looks at us instead of at the letter. Change nothing else: same two or one, same arms, hands, legs and feet, same pose, same place, same size, same light, same lines, same flat background.",
+   "neg": "extra arms, extra legs, extra hands, extra characters, human hands, five fingers, pale outline, white halo, glow round the figure, sticker, flat colours, photo, 3d render, text, watermark, blurry, tail, wrong number, missing satchel, missing headband",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "w": 1376,
+   "h": 1264,
+   "steps": 40
+  }
+ ]
+}

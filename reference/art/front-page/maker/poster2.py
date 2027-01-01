@@ -20,7 +20,7 @@ def side():
     dr=load(F+'drake-sit.png'); k=.42; giant(c,dr,(600,60),(118,104),k,17,False,(.56,.52,.42),.34,2.,(150,270)); eye(c,*PO.drake_eye((118,104),k,17),16.8*k,10*k,(.35,.2),.30)
     gl=load(F+'golem2.png'); k=.31; X,Y=262,262; giant(c,gl,(366,300),(X,Y),k,-3,False,(.47,.50,.40),.40,1.7,(300,362)); [eye(c,X+dx*k/.43,Y+dy*k/.43,44*k,23*k,(.42,.05),.34) for dx,dy in((-43,-18),(42.5,-22.5))]
     fog(c,310,40,.85,(.93,.88,.64),5); near=load(A+'backdrops/w1sunrise-near.webp'); near=size(near,980*Z,980*Z*near.shape[0]/near.shape[1])[:,::-1]; near[...,:3]=near[...,:3]*.60+np.array((.62,.62,.40))*.25; over(c,pm(near),-60*Z,110*Z); fog(c,330,34,.8,(.86,.86,.62),9)
-    PO.SC,PO.RR,PO.RM_,PO.FIST=.62,38,38,(527.,149.); PO.HT,PO.AR=8,10; PO.CR=(434,364,.47,22)
+    PO.SC,PO.RR,PO.RM_,PO.FIST=.62,38,38,(548.,136.); PO.HT,PO.AR=8,10; PO.CR=(434,364,.47,22)
     PO.CF=440; two_and_him(c)
     petals(c,[(292,168,4.6,70),(246,158,4.2,20),(204,160,3.6,-30),(168,168,3.0,40),(138,180,2.5,10)])
     dot(c,-92,-172,True)

@@ -100,15 +100,16 @@ CR=(236,610,.64,22)
 DE=(120,241)
 SC,RR,RM_,FIST=.90,13,24,(298.,168.); CF=735; HT,ME,AR=-4,.50,24
 SUN=dict(wash=(1.02,.95,.83),rim=(1.,.76,.38),amt=.42,cool=(.50,.58,.74),body=.50)
-def ground(dr_=((96,252),.47,17),de=None,gl_=((346,408),.37),ge=None,low=(470,590)):
+def ground(dr_=((96,252),.47,17),de=None,gl_=((346,408),.37),ge=None,low=(470,590),giants=True):
     fogc=(.97,.84,.60); c=ramp([(0,(.93,.62,.50)),(.20,(.98,.74,.52)),(.42,(.99,.86,.62)),(.60,(.88,.86,.66)),(1,(.22,.34,.28))]); sun=(66,372)
     sky=load(A+'backdrops/w1sun2-sky.webp'); sky=size(sky,900*Z,900*Z*sky.shape[0]/sky.shape[1]); over(c,pm(sky),-470*Z,-30*Z,.28)
     glow(c,*sun,330,280,(1.,.86,.52),.75,1.3); glow(c,*sun,46,46,(1.,.97,.82),1.,.16); glow(c,*sun,120,110,(1.,.93,.66),.6,1.6)
     far=load(A+'backdrops/w1sunrise-far.webp'); far=size(far,900*Z,900*Z*far.shape[0]/far.shape[1]); g=far.copy(); yy=np.mgrid[0:g.shape[0]][:,None]/Z; g[...,3]*=np.clip((yy-95)/60,0,1); g[...,:3]=g[...,:3]*.55+np.array((.80,.74,.50))*.45; over(c,pm(g),-300*Z,290*Z)
     general(c,62,432,1.0,(.50,.36,.34)); fog(c,500,80,.75,(.97,.88,.62),3)
     # two giants: one leans in from the left over them, one sits like a hill at the right
-    dr=load(F+'drake-sit.png'); giant(c,dr,(600,60),*dr_,False,(.64,.58,.44),.28,2.4,(330,470)); eye(c,*drake_eye(*dr_),16.8*dr_[1],10*dr_[1],(.35,.20),.30)
-    gl=load(F+'golem2.png'); giant(c,gl,(366,300),*gl_,-3,False,(.55,.56,.44),.36,2.1,low); [eye(c,x,y,44*gl_[1],23*gl_[1],(-.42,.10),.36) for x,y in(ge or golem_eyes(*gl_))]
+    if giants:
+        dr=load(F+'drake-sit.png'); giant(c,dr,(600,60),*dr_,False,(.64,.58,.44),.28,2.4,(330,470)); eye(c,*drake_eye(*dr_),16.8*dr_[1],10*dr_[1],(.35,.20),.30)
+        gl=load(F+'golem2.png'); giant(c,gl,(366,300),*gl_,-3,False,(.55,.56,.44),.36,2.1,low); [eye(c,x,y,44*gl_[1],23*gl_[1],(-.42,.10),.36) for x,y in(ge or golem_eyes(*gl_))]
     fog(c,560,70,.85,(.93,.88,.64),5); fog(c,430,60,.35,(.99,.90,.66),8)
     near=load(A+'backdrops/w1sunrise-near.webp'); near=size(near,820*Z,820*Z*near.shape[0]/near.shape[1])[:,::-1]; near[...,:3]=near[...,:3]*.60+np.array((.62,.62,.40))*.25; over(c,pm(near),-330*Z,330*Z); fog(c,585,46,.8,(.86,.86,.62),9)
     # shafts of light from the sun's side through the crowns
