@@ -10,6 +10,7 @@ html, body { margin: 0; height: 100%; background: #0b1a13; }
 /* (over the board: sideways its vines go up behind the log) */
 .fr-name { opacity: 0; z-index: 2; } #front > .fr-over { z-index: 3; } .fr-name.in { opacity: 1; transition: opacity .25s ease; }
 .fr-probe { visibility: hidden; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0) !important; }
+.fr-edge { visibility: hidden; top: 0; left: 0; width: env(safe-area-inset-left, 0); height: env(safe-area-inset-top, 0); }
 .fr-tall { visibility: hidden; top: 0; left: 0; width: 0; height: 100vh; height: 100lvh; }
 #front .fr-ui { pointer-events: none; visibility: hidden; font-family: 'FrontUi', sans-serif; font-weight: 700; }
 #front .fr-ui.in { visibility: visible; }

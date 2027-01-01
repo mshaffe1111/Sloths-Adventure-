@@ -27,10 +27,11 @@ const srv = http.createServer((q, r) => {
 const URL0 = `http://127.0.0.1:${srv.address().port}/Sloths-Adventure-/`, faults = [], say = (m) => { faults.push(m); console.log('  FAULT', m); };
 const b = await pw.chromium.launch();
 const WHO = { new: 0, mid: 42, done: 100 };
-async function open(w, h, who, { order = 0, hash = '', plant = '' } = {}) {
+async function open(w, h, who, { order = 0, hash = '', plant = '', init = null } = {}) {
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
   if (order) await c.addCookies([{ name: 'order', value: String(order), url: URL0 }]);
   const p = await c.newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message));
+  if (init) await p.addInitScript(init);
   await p.addInitScript(([n, plant]) => {
     if (!location.host) return;
     if (n && !localStorage.getItem('sloth_lvl_1-1')) { let i = 0; for (let w = 1; w <= 10; w++) for (let j = 1; j <= 10; j++) if (i++ < n) localStorage.setItem(`sloth_lvl_${w}-${j}`, JSON.stringify({ completed: true, stars: 2, bestScore: 900, bestTime: 90 })); localStorage.setItem('sloth_difficulty', 'normal'); localStorage.setItem('sloth_howto_seen', '1'); }
@@ -103,6 +104,17 @@ async function widths(from, to, step = 1, plant) {
   }
   await p.context().close(); return plant ? bad : n;
 }
+/** the notch's space changes with no word from the phone (it does, a moment after a turn): the buttons step clear by themselves */
+async function notch(plant) {
+  const p = await open(412, 785, 'mid', { init: plant ? () => { delete window.ResizeObserver; } : null }), cdp = await p.context().newCDPSession(p); await ready(p); await p.waitForTimeout(400); const out = [];
+  for (const i of [{ top: 47, bottom: 34, left: 0, right: 0 }, { top: 34, bottom: 47, left: 0, right: 0 }, { top: 0, bottom: 0, left: 47, right: 0 }, { top: 0, bottom: 0, left: 0, right: 47 }, { top: 0, bottom: 0, left: 0, right: 0 }]) {
+    await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: i }); await p.waitForTimeout(500);
+    const [top, bottom, left, right] = await p.evaluate(() => { const B = [...document.querySelectorAll('.fr-ui button')].map((e) => e.getBoundingClientRect()), m = (f) => Math.min(...B.map(f)); return [m((r) => r.top), m((r) => innerHeight - r.bottom), m((r) => r.left), m((r) => innerWidth - r.right)]; });
+    if (top < i.top || bottom < i.bottom || left < i.left || right < i.right) out.push(`${JSON.stringify(i)}: the nearest button is ${[top, bottom, left, right].map(Math.round)} from the edges (top, bottom, left, right)`);
+    if (!i.top && !i.left && !i.right && top > 20) out.push('the buttons did not come back when the notch had gone');
+  }
+  await p.context().close(); if (!plant) for (const o of out) say(`notch: ${o}`); return out.length;
+}
 /** the first visit has no version and no repair buttons on it (they are in Settings, About); whoever has played has them */
 async function row() {
   for (const who of ['new', 'mid']) { const p = await open(390, 844, who); await ready(p); await p.waitForTimeout(300); const on = await p.evaluate(() => ['check', 'refresh'].map((d) => { const e = document.querySelector(`[data-do=${d}]`); return !!e && e.getClientRects().length > 0; }).concat(document.querySelector('.fr-ver-l').getClientRects().length > 0)); await p.context().close(); if (on.some((v) => v !== (who === 'mid'))) say(`row: ${who}: ${on}`); }
@@ -133,7 +145,7 @@ async function taps() {
 }
 const t0 = Date.now(), J = (name, f) => ({ name, f }), jobs = [
   ...[[412, 915, 'new'], [412, 785, 'mid'], [390, 844, 'done'], [390, 664, 'new'], [375, 667, 'mid'], [360, 640, 'done'], [915, 412, 'new'], [844, 390, 'mid'], [667, 375, 'done']].map(([w, h, who], i) => J(`still ${w}x${h} ${who}`, () => still(w, h, who, i + 1))),
-  ...[['map', 412, 785], ['satchel', 412, 785], ['settings', 412, 785], ['level', 412, 785], ['map', 844, 390], ['level', 844, 390]].map(([w, x, y]) => J(`back ${w} ${x}x${y}`, () => back(x, y, w))), J('taps', taps), J('row', row), J('doors start story key', () => doors(['start', 'story', 'keySpace'])), J('doors map satchel refresh', () => doors(['map', 'satchel', 'refresh'])), J('doors howto settings sound check', () => doors(['howto', 'settings', 'sound', 'check', 'keyEnter'])),
+  ...[['map', 412, 785], ['satchel', 412, 785], ['settings', 412, 785], ['level', 412, 785], ['map', 844, 390], ['level', 844, 390]].map(([w, x, y]) => J(`back ${w} ${x}x${y}`, () => back(x, y, w))), J('taps', taps), J('row', row), J('notch', () => notch()), J('planted notch', async () => { if (!(await notch(true))) say('planted: a page deaf to the notch was not seen'); }), J('doors start story key', () => doors(['start', 'story', 'keySpace'])), J('doors map satchel refresh', () => doors(['map', 'satchel', 'refresh'])), J('doors howto settings sound check', () => doors(['howto', 'settings', 'sound', 'check', 'keyEnter'])),
   J('widths 320', () => widths(320, 356)), J('widths 357', () => widths(357, 393)), J('widths 394', () => widths(394, 430)),
   J('planted still', async () => { if (!(await still(390, 664, 'mid', 3, 'move'))) say('planted: a door that moved 3 px was not seen'); }), J('planted back', async () => { if (!(await back(412, 785, 'map', true))) say('planted: a door that came back 9 px off was not seen'); }), J('planted widths', async () => { if (!(await widths(360, 360, 1, true))) say('planted: a door over the edge was not seen'); }),
 ];

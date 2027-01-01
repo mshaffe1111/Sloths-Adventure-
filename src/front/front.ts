@@ -74,7 +74,7 @@ const world = () => (GROUNDS as Record<string, { sky: number[]; shade: number[] 
 const css = (c: number[], a = 1) => `rgba(${c.map((v) => Math.max(0, Math.min(255, v | 0))).join()},${a})`, mix = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t);
 
 // ---- the screen: its free size with the browser's bar SHOWN (svh), so that a bar that comes and goes moves nothing ----
-const probe = el('div', 'fr-probe'), tall = el('div', 'fr-tall');
+const probe = el('div', 'fr-probe'), tall = el('div', 'fr-tall'), edge = el('div', 'fr-edge');
 /** a place in the group (units) on the screen */
 const unit = (x: number, y: number): [number, number] => [L.cx + (x - GROUP[L.way].mid) * L.s, L.foot + (y - GROUP[L.way].foot) * L.s];
 function place(all = false): boolean {
@@ -398,5 +398,8 @@ function game() {
   const first = Promise.all(sheets.map(hang)); faces = first.then(() => Promise.all(['900', '700', '500'].map((w) => `${w} 16px Outfit`).concat("400 20px 'Cherry Bomb One'").map((f) => document.fonts?.load(f).catch(() => 0)))); ahead.forEach((e) => void hang(e)); void first.then(() => code.forEach((e) => void hang(e)));
 }
 let turn = 0;
-window.addEventListener('resize', () => { clearTimeout(turn); const go = () => { const was = L?.way; if (!hidden && place()) { if (L.way !== was) void scene(); people(); } }; go(); turn = window.setTimeout(go, 250); });
+const turned = () => { clearTimeout(turn); const go = () => { const was = L?.way; if (!hidden && L && place()) { if (L.way !== was) void scene(); people(); } }; go(); turn = window.setTimeout(go, 250); };
+window.addEventListener('resize', turned);
+// (a phone tells the notch's new side a moment AFTER it has turned, and sends no word of its own: the boxes that hold those widths are watched)
+if ('ResizeObserver' in window) { const eye = new ResizeObserver(turned); eye.observe(probe); eye.observe(edge); }
 void open();
