@@ -6,7 +6,7 @@ S='/tmp/claude-0/s/955264230877/scratchpad/fp/'; J=json.load(open(S+'group/group
 UP=['golem','drake','hill-up','general','eagle','monarch','pell','queen','grandpa','queen-arm','otter','cat','log','pair','dot','bloom','bud','sentry','snake','croc']
 SIDE={'golem':(228,306,.72),'drake':(62,318,.885),'eagle':(222,98,.81),'monarch':(352,92,.82),'pell':(24,300,.826),'otter':(66,346,.859),'cat':(424,352,.925),'bloom':(356,322,.864),'bud':(356,322,.864),'sentry':(30,360,.895),'snake':(428,384,.846),'croc':(92,388,.9)}
 ANCH={'golem':(214,514),'drake':(-24,508),'eagle':(232,226),'monarch':(66,262),'pell':(24,436),'otter':(62,540),'cat':(402,560),'bloom':(348,520),'bud':(348,520),'sentry':(40,520),'snake':(380,610),'croc':(70,612)}
-WHO={'snake':1,'croc':2,'cat':3,'eagle':4,'queen':5,'otter':6,'golem':7,'monarch':8,'drake':9}; END=('pell','grandpa','queen-arm','bloom'); 
+WHO={'snake':1,'croc':2,'cat':3,'eagle':4,'queen':5,'otter':6,'golem':7,'monarch':8,'drake':9}; GEN={'up':(24,6),'side':(44,10)}; END=('pell','grandpa','queen-arm','bloom'); 
 def side(n): # the same picture, its place sideways: x, y, h
     j=J['g-'+('drake-side' if n=='drake' else n)]; 
     if n in SIDE: (x,y,k),(ax,ay)=SIDE[n],ANCH[n]; return x+(j['x']-ax)*k,y+(j['y']-ay)*k,j['h']*k
@@ -27,9 +27,9 @@ def go(W,H,s,cx,foot,way,met=None,extra=''):
             if n in END or(n in WHO and WHO[n]>met and n not in('golem','drake')) or(n=='sentry' and met<7): continue
             if n in('golem','drake') and WHO[n]>met: m=m+'-far'
         elif n in('bud','general'): continue
-        j=J['g-'+m]; x,y,h=side(n) if way=='side' and n!='hill-up' else (j['x'],j['y'],j['h']); i=Image.open(S+f'group/g-{m}.webp').convert('RGBA'); 
+        j=J['g-'+m]; x,y,h=side(n) if way=='side' and n!='hill-up' else (j['x'],j['y'],j['h']); x,y=(x+GEN[way][0],y+GEN[way][1]) if n=='general' else (x,y); i=Image.open(S+f'group/g-{m}.webp').convert('RGBA'); 
         # a hill belongs to the ground: it goes with the ground's own size
-        if n=='hill-up': X,Y,k=cx+(x-mid)*gs,ft+(y-feet)*gs,gs
+        if n in('hill-up','general'): X,Y,k=cx+(x-mid)*gs,ft+(y-feet)*gs,gs
         else: X,Y,k=cx+(x-mid)*s,foot+(y-gf)*s,s
         h2=max(1,round(h*k*Q)); w2=round(h2*i.width/i.height); i=i.resize((w2,h2),1); o.paste(i,(round(X*Q-w2/2),round(Y*Q-h2)),i)
     o.save(S+f'two/c-{W}x{H}{extra}.png'); return o

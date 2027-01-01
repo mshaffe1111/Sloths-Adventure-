@@ -12,16 +12,9 @@ def save(n,p,px=2.,q=76,bx=None):
     J[n]=dict(x=round(float((x0+x1)/2/Z-OX),1),y=round(float(y1/Z),1),h=round(float((y1-y0)/Z),1),px=[c.shape[1],c.shape[0]],kb=round(os.path.getsize(OUT+n+'.webp')/1024,1)); print(n,J[n],flush=True); return x0,y0,x1,y1
 fr=lambda n,h,cx,foot,**k: shot(lambda c:friend(c,n,h,cx+OX,foot,**k))
 if __name__=='__main__' and os.environ.get('ONLY'):
-    J=json.load(open(OUT+'group.json')); d_=dict(dep=.44,deg=5,low=(330,384),fly=True); G.MET=None; bx=save('g-drake-side',fr('drake-sit',262,-24,508,**d_),1.5); G.MET=0; save('g-drake-side-far',fr('drake-sit',262,-24,508,**d_),1.5,70,bx); G.MET=None
-    import ground2 as G2
-    for nm,w,h,ox,oy,a,pw in(('up',560,1040,74,126,(-114,122,640,600),784),('side',1120,560,315,17,(-204,-186,1050,765),1400)):
-        PO.W,PO.H=w,h; PO.YY,PO.XX=np.mgrid[0:h*Z,0:w*Z].astype(np.float32)/Z; c=G2.valley(w,h,a[0]+ox,a[1]+oy,a[2],a[3]); PO.W,PO.H=w,h; PO.YY,PO.XX=np.mgrid[0:h*Z,0:w*Z].astype(np.float32)/Z
-        if nm=='up': fog(c,478+oy,50,.55,(.95,.88,.64),5)
-        else: fog(c,286+oy,34,.5,(.93,.88,.66),5)
-        go2.grad(c,(628 if nm=='up' else 400)+oy,(728 if nm=='up' else 470)+oy,(.05,.09,.07),.93); G2.smooth(c,OUT+f'g-{nm}.webp',pw)
-    json.dump(J,open(OUT+'group.json','w'),indent=1)
+    J=json.load(open(OUT+'group.json')); d_=dict(dep=.50,low=(383,424),fly=True); G.MET=None; bx=save('g-golem',fr('golem2',300,214,514,**d_),1.5); G.MET=0; save('g-golem-far',fr('golem2',300,214,514,**d_),1.5,70,bx); json.dump(J,open(OUT+'group.json','w'),indent=1)
 elif __name__=='__main__':
-    T_=[('golem','golem2',300,214,514,dict(dep=.50,low=(412,468),fly=True),1.5),('drake','drake-sit',262,-24,508,dict(dep=.44,deg=5,low=(388,440),fly=True),1.6)]
+    T_=[('golem','golem2',300,214,514,dict(dep=.50,low=(383,424),fly=True),1.5),('drake','drake-sit',262,-24,508,dict(dep=.44,deg=5,low=(388,440),fly=True),1.6)]
     for nm,n,h,x,y,k,px in T_:
         G.MET=None; bx=save('g-'+nm,fr(n,h,x,y,**k),px); G.MET=0; save('g-'+nm+'-far',fr(n,h,x,y,**k),px,70,bx)
     G.MET=None

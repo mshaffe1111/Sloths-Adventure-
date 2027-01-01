@@ -219,3 +219,5 @@ LESSON: search our own sheets (reference/animation-sheets/) for a whole drawing 
 3:19 PM: the painted page stands: front-page/24, 25, 26 (new player), 27 (the group photograph with the painted pair). Picks: pr-s1, fg-s2 (her open paw is mine, maker/face.py), cr-s1 (his crown is mine), sp-s2 (tail taken off), sm-s1, va-s2; all on claude/practical-hopper-ddpvwh under front-page/tries.
 Matt has seen 24 and 25 (3:08 PM, still with the old mist) and has not answered. Pieces for FRONT: front-page/pieces/ with PLACES.md; into the game only on his yes.
 OPEN: 27 sideways, small phone, ten worlds, with only some friends met; its pieces; 667x375 and 568x320 of the new page.
+3:52 PM: Matt has 24, 25 and 27, 28 and has not answered. FRONT has the new player's page standing on t-front 538e8c182 (own commit, joins on Matt's yes). The group photograph is cut: front-page/group/ (places.json, PLACES.md), tested by maker/compose.py at five sizes; the lead's decisions: one valley for all worlds, nobody shown before he is met, no grey shapes.
+OPEN: whatever FRONT finds when building the group; her blink and his look at each other on film.

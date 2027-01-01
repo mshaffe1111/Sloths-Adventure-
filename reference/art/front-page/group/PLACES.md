@@ -4,7 +4,7 @@ How it must look: ../27 (everybody), ../28 (sideways), ../30 and ../31 (after wo
 Tested: maker/compose.py puts the picture together from these files alone, by the numbers of your layout.ts, at 412x785, 360x640, 844x390, 667x375 (../32 and ../33 are such pictures). NOT tested on your page.
 
 - ground: g-up.webp (784x1456), g-side.webp (1400x700), your fields. One valley for every world.
-- g-hill-up / g-hill-side belong to the GROUND (same size gs), but lie before the dragon and the stone giant. The General stands on that hill; he goes with the group: see that his feet stay on it at your odd sizes.
+- g-hill-up / g-hill-side and g-general belong to the GROUND ("ground": true: size gs, measured from its middle and the feet line), but lie before the dragon. So the General stays on his hill at every size (looked at on five).
 - No dark shapes. `before`: the same picture far off in the mist, until the stage in `from`; then the other one.
 - g-queen alone until 10-10. From 10-10 the old sloth stands before her, and g-queen-arm (pot, tea, paw) before him.
 - g-queen has a long thread: it runs up behind the name log and out of the picture, and must be cut by the screen, not by the group's box.
