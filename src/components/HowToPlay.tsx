@@ -1,7 +1,5 @@
-import { CloseX, useBack } from './nav/Nav.tsx';
+import { MenuPage, type MenuTab } from './nav/MenuPage.tsx';
 import React from 'react';
-import { GhostOnExit } from './fx/exitGhost.ts';
-import { HeroFaceIcon } from './HeroFaceIcon.tsx';
 import { GestureGlyph } from './GestureGlyph.tsx';
 import { TextGlyph } from './icons/TextGlyph.tsx';
 import { PaintedIcon, type PaintedName } from './icons/PaintedIcon.tsx';
@@ -47,7 +45,6 @@ const Pose: React.FC<{ pose: PoseId; dark?: boolean }> = ({ pose, dark }) => {
 const CHAPTER_ART: Record<ChapterId | 'extras', PaintedName> = {
   moving: 'sprint', fighting: 'clubs', climbing: 'ascent', sneaking: 'fern', dangers: 'bramble', finding: 'spyglass', extras: 'star',
 };
-const ChapterIcon: React.FC<{ id: ChapterId | 'extras' }> = ({ id }) => <PaintedIcon name={CHAPTER_ART[id]} size={24} />;
 
 /** one way of doing the move: the thumb picture (touch), how, and what it does */
 const Line: React.FC<{ l: LessonLine; mode: InputMode }> = ({ l, mode }) => (
@@ -72,13 +69,12 @@ const Line: React.FC<{ l: LessonLine; mode: InputMode }> = ({ l, mode }) => (
 const NewBadge: React.FC = () => <span className="jr-new">NEW!</span>;
 
 /** a page you have: Pokey doing it, and how */
-const PageView: React.FC<{ p: JournalPage; mode: InputMode; fresh: boolean; nav: React.ReactNode; navBeside?: boolean }> = ({ p, mode, fresh, nav, navBeside }) => (
+const PageView: React.FC<{ p: JournalPage; mode: InputMode; fresh: boolean }> = ({ p, mode, fresh }) => (
   <div className="jr-page">
     <div className="jr-left">
       <div className="jr-demo-wrap">
         <JournalDemo demo={p.demo} label={`Pokey: ${p.title}`} className="jr-demo" />
       </div>
-      {!navBeside && nav}
     </div>
     <div className="jr-page-txt">
       <div className="jr-page-kick">
@@ -92,20 +88,18 @@ const PageView: React.FC<{ p: JournalPage; mode: InputMode; fresh: boolean; nav:
           <Line key={i} l={l} mode={mode} />
         ))}
       </div>
-      {navBeside && nav}
     </div>
   </div>
 );
 
 /** a page still to come */
-const LockedView: React.FC<{ p: JournalPage; nav: React.ReactNode }> = ({ p, nav }) => (
+const LockedView: React.FC<{ p: JournalPage }> = ({ p }) => (
   <div className="jr-page">
     <div className="jr-left">
       <div className="jr-demo-wrap jr-locked-art">
         <Pose pose={p.pose} dark />
         <span className="jr-q"><PaintedIcon name="lock" size="40%" label="Not learned yet" /></span>
       </div>
-      {nav}
     </div>
     <div className="jr-page-txt">
       <span className="ui-kicker">A page still to come</span>
@@ -165,43 +159,45 @@ const Extras: React.FC = () => (
 );
 
 /** the first-time card: run, jump and punch, one at a time, then off you go */
+const BASICS = ['run', 'jump', 'punch'] as const;
+type Basic = (typeof BASICS)[number];
+const BASIC_ART: Record<Basic, PaintedName> = { run: 'sprint', jump: 'ascent', punch: 'clubs' };
+
 const Intro: React.FC<{ mode: InputMode; onGo: () => void; onMore: () => void }> = ({ mode, onGo, onMore }) => {
-  const basics = ['run', 'jump', 'punch'].map((id) => PAGE_BY_ID[id]);
-  const [i, setI] = React.useState(0);
-  const p = basics[i];
+  const [at, setAt] = React.useState<Basic>('run');
+  const i = BASICS.indexOf(at);
   return (
-    <>
-      <div className="ui-tabs jr-intro-tabs" role="tablist" aria-label="The basics">
-        {basics.map((b, k) => (
-          <button key={b.id} type="button" role="tab" aria-selected={k === i} className={k === i ? 'on' : ''} onClick={() => setI(k)}>
-            {k + 1}. {b.title}
-          </button>
-        ))}
-      </div>
-      <PageView
-        p={p}
-        mode={mode}
-        fresh={false}
-        navBeside
-        nav={
-          <div className="jr-nav">
-            {i < basics.length - 1 ? (
-              <button type="button" className="ui-btn ui-btn-gold" onClick={() => setI(i + 1)}>
-                Next: {basics[i + 1].title}
-              </button>
-            ) : (
-              <button type="button" className="ui-btn ui-btn-gold" onClick={onGo} data-start="true">
-                Let's go!
-              </button>
-            )}
-            <button type="button" className="ui-btn ui-btn-plain" onClick={onMore}>
-              Open the journal
+    <MenuPage
+      title="How to Play"
+      label="How to Play"
+      onClose={onGo}
+      className="mf-how mf-how-short"
+      tabs={BASICS.map((id, k) => ({ id, name: `${k + 1}. ${PAGE_BY_ID[id].title}`, icon: BASIC_ART[id] }))}
+      tab={at}
+      onTab={setAt}
+      tabsLabel="The basics"
+      top={<div className="mf-kicker">Before you start</div>}
+      footUnderPage
+      foot={
+        <>
+          {i < BASICS.length - 1 ? (
+            <button type="button" className="ui-btn ui-btn-gold" onClick={() => setAt(BASICS[i + 1])}>
+              Next: {PAGE_BY_ID[BASICS[i + 1]].title}
             </button>
-          </div>
-        }
-      />
+          ) : (
+            <button type="button" className="ui-btn ui-btn-gold" onClick={onGo} data-start="true">
+              Let&apos;s go!
+            </button>
+          )}
+          <button type="button" className="ui-btn ui-btn-plain" onClick={onMore}>
+            Open the journal
+          </button>
+        </>
+      }
+    >
+      <PageView p={PAGE_BY_ID[at]} mode={mode} fresh={false} />
       <p className="jr-foot-note">Every new move you meet gets its own page here.</p>
-    </>
+    </MenuPage>
   );
 };
 
@@ -217,12 +213,6 @@ export const HowToPlay: React.FC<Props> = ({ onClose, intro = false }) => {
   // which pages were NEW when the journal opened: a page stays marked for this visit even after you look at it
   const [fresh] = React.useState(() => new Set(PAGES.filter((p) => isNew(p.id, open)).map((p) => p.id)));
   const [looked, setLooked] = React.useState<Set<string>>(new Set());
-  // every new view starts at its top (a page opened from the bottom row must not open half-scrolled)
-  const mainRef = React.useRef<HTMLDivElement>(null);
-  React.useEffect(() => {
-    if (mainRef.current) mainRef.current.scrollTop = 0;
-  }, [view]);
-
   const show = (id: string) => {
     setView({ kind: 'page', id });
     if (open.has(id)) {
@@ -251,142 +241,83 @@ export const HowToPlay: React.FC<Props> = ({ onClose, intro = false }) => {
     return () => window.removeEventListener('keydown', onKey, true);
   });
 
-  // Back (Android, Escape): a page goes back to its chapter first, then the book closes, like its X and a tap outside (nav/backStack.ts)
-  useBack(() => {
-    if (!short && view.kind === 'page') setView({ kind: 'chapter', ch: PAGE_BY_ID[view.id].chapter });
-    else onClose();
-  });
-
-  // there is more under the edge: the page fades out there until he has scrolled to its end
-  const [more, setMore] = React.useState(false);
-  React.useEffect(() => {
-    const m = mainRef.current;
-    if (!m) return;
-    const look = () => setMore(m.scrollHeight - m.scrollTop - m.clientHeight > 8);
-    look();
-    const sizes = new ResizeObserver(look);
-    sizes.observe(m);
-    for (const c of m.children) sizes.observe(c);
-    m.addEventListener('scroll', look, { passive: true });
-    return () => { sizes.disconnect(); m.removeEventListener('scroll', look); };
-  }, [view, short]);
-
-  // the chapter that is open stays in sight in the row of chapters (upright it scrolls sideways)
-  const stripRef = React.useRef<HTMLElement>(null);
-  React.useEffect(() => {
-    stripRef.current?.querySelector('.jr-ch.on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
-  }, [ch, view.kind, short]);
-
   const total = PAGES.length;
   const have = open.size;
   const newIn = (c: ChapterId) => chapterPages(c).filter((p) => fresh.has(p.id) && !looked.has(p.id)).length;
 
-  const title = short ? 'How to Play' : view.kind === 'extras' ? 'Stars, lives & saving' : CHAPTERS.find((c) => c.id === ch)?.name ?? '';
+  if (short) return <Intro mode={mode} onGo={onClose} onMore={() => setShort(false)} />;
 
-  const nav = page && (
-    <div className="jr-nav">
-      <button type="button" className="ui-btn ui-btn-plain" disabled={at <= 0} onClick={() => step(-1)}>
-        ‹ {at > 0 ? (open.has(list[at - 1].id) ? list[at - 1].title : '? ? ?') : 'Back'}
-      </button>
-      <button type="button" className="ui-btn ui-btn-gold" disabled={at >= list.length - 1} onClick={() => step(1)}>
-        {at < list.length - 1 ? (open.has(list[at + 1].id) ? list[at + 1].title : '? ? ?') : 'Last page'} ›
-      </button>
-    </div>
-  );
-
+  const tabs: MenuTab<ChapterId | 'extras'>[] = [
+    ...CHAPTERS.map((c) => { const n = newIn(c.id); return { id: c.id, name: c.name, icon: CHAPTER_ART[c.id], fresh: n ? `${n} new` : undefined }; }),
+    { id: 'extras' as const, name: 'Stars, lives & saving', icon: CHAPTER_ART.extras },
+  ];
+  const nameAt = (k: number) => (open.has(list[k].id) ? list[k].title : '? ? ?');
   return (
-    <div className="ui-scrim select-none" role="dialog" aria-modal="true" aria-label="How to Play" onClick={onClose}>
-      <GhostOnExit />
-      <div className={`ui-panel jr${short ? ' jr-short' : ''}`} onClick={(e) => e.stopPropagation()}>
-        <div className="jr-head">
-          {page && !short ? (
-            <button type="button" className="jr-back" onClick={() => setView({ kind: 'chapter', ch: page.chapter })}>
-              <TextGlyph name="arrow" size={14} rotate={180} /> {CHAPTERS.find((c) => c.id === page.chapter)?.name}
-            </button>
-          ) : (
-            <span className="htp-face">
-              <HeroFaceIcon size={42} face="face_happy" />
-            </span>
-          )}
-          <div className="jr-head-txt">
-            <div className="ui-kicker">{short ? 'Before you start' : 'How to Play'}</div>
-            <h2 className="ui-h2">{page && !short ? `Page ${at + 1} of ${list.length}` : title}</h2>
-          </div>
-          {!short && (
-            <div className="jr-progress" aria-label={`${have} of ${total} pages`}>
-              <span>
-                {have} of {total} pages
-              </span>
-              <span className="jr-bar">
-                <span style={{ width: `${Math.round((have / total) * 100)}%` }} />
-              </span>
-            </div>
-          )}
-          <span className="jr-mode">For your {MODE_LABEL[mode]}</span>
-          <CloseX onClose={onClose} className="nv-inline" />
+    <MenuPage
+      title="How to Play"
+      label="How to Play"
+      onClose={onClose}
+      className="mf-how"
+      back={page ? { to: CHAPTERS.find((c) => c.id === page.chapter)?.name ?? '', onBack: () => setView({ kind: 'chapter', ch: page.chapter }) } : undefined}
+      // (a page has the room to itself: back to its chapter is at the left corner)
+      tabs={page ? undefined : tabs}
+      tab={view.kind === 'extras' ? 'extras' : ch ?? 'moving'}
+      onTab={(id) => setView(id === 'extras' ? { kind: 'extras' } : { kind: 'chapter', ch: id })}
+      tabsLabel="Chapters"
+      pageKey={page?.id ?? ''}
+      footUnderPage
+      top={
+        <div className="jr-top">
+          <span>{page ? `Page ${at + 1} of ${list.length}` : view.kind === 'extras' ? 'Good to know' : `${list.filter((p) => open.has(p.id)).length} of ${list.length} pages`}</span>
+          <span className="jr-bar" role="img" aria-label={`${have} of ${total} pages in the whole book`}>
+            <span style={{ width: `${Math.round((have / total) * 100)}%` }} />
+          </span>
+          <span>{have} of {total} in all</span>
         </div>
-
-        {short ? (
-          <div className="jr-main">
-            <Intro mode={mode} onGo={onClose} onMore={() => setShort(false)} />
+      }
+      foot={
+        page && (
+          <>
+            <button type="button" className="ui-btn ui-btn-plain" disabled={at <= 0} onClick={() => step(-1)}>
+              ‹ {at > 0 ? nameAt(at - 1) : 'Back'}
+            </button>
+            <button type="button" className="ui-btn ui-btn-gold" disabled={at >= list.length - 1} onClick={() => step(1)}>
+              {at < list.length - 1 ? nameAt(at + 1) : 'Last page'} ›
+            </button>
+          </>
+        )
+      }
+    >
+      {view.kind === 'extras' && <Extras />}
+      {view.kind === 'chapter' && (
+        <>
+          <div className="jr-grid">
+            {chapterPages(view.ch).map((p) => {
+              const has = open.has(p.id);
+              const isFresh = fresh.has(p.id) && !looked.has(p.id);
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  className={`jr-tile${has ? '' : ' locked'}${isFresh ? ' fresh' : ''}`}
+                  onClick={() => show(p.id)}
+                  aria-label={has ? p.title : `A page still to come: ${p.where}`}
+                >
+                  <span className="jr-tile-art" style={has ? { backgroundImage: `linear-gradient(rgba(10,30,18,.38), rgba(10,30,18,.38)), url(${FOREST_URL})` } : undefined}>
+                    <Pose pose={p.pose} dark={!has} />
+                    {!has && <span className="jr-q"><PaintedIcon name="lock" size="40%" label="Not learned yet" /></span>}
+                    {isFresh && <NewBadge />}
+                  </span>
+                  <span className="jr-tile-name">{has ? p.title : p.where}</span>
+                </button>
+              );
+            })}
           </div>
-        ) : (
-          <div className="jr-split">
-            <nav className="jr-chapters" aria-label="Chapters" ref={stripRef}>
-              {CHAPTERS.map((c) => {
-                const ps = chapterPages(c.id);
-                const n = ps.filter((p) => open.has(p.id)).length;
-                const on = ch === c.id && view.kind !== 'extras';
-                const fresh = newIn(c.id);
-                return (
-                  <button key={c.id} type="button" className={`jr-ch${on ? ' on' : ''}`} aria-current={on ? 'page' : undefined} onClick={() => setView({ kind: 'chapter', ch: c.id })}>
-                    <ChapterIcon id={c.id} />
-                    <span className="jr-ch-name">{c.name}</span>
-                    {fresh > 0 && <span className="jr-dot" aria-label={`${fresh} new`} />}
-                    <span className="jr-ch-n">
-                      {n}/{ps.length}
-                    </span>
-                  </button>
-                );
-              })}
-              <button type="button" className={`jr-ch jr-ch-extra${view.kind === 'extras' ? ' on' : ''}`} onClick={() => setView({ kind: 'extras' })}>
-                <ChapterIcon id="extras" />
-                <span className="jr-ch-name">Stars, lives &amp; saving</span>
-              </button>
-            </nav>
-
-            <div className={`jr-main${more ? ' more' : ''}`} ref={mainRef}>
-              {view.kind === 'extras' && <Extras />}
-              {view.kind === 'chapter' && (
-                <div className="jr-grid">
-                  {chapterPages(view.ch).map((p) => {
-                    const has = open.has(p.id);
-                    const isFresh = fresh.has(p.id) && !looked.has(p.id);
-                    return (
-                      <button
-                        key={p.id}
-                        type="button"
-                        className={`jr-tile${has ? '' : ' locked'}${isFresh ? ' fresh' : ''}`}
-                        onClick={() => show(p.id)}
-                        aria-label={has ? p.title : `A page still to come: ${p.where}`}
-                      >
-                        <span className="jr-tile-art" style={has ? { backgroundImage: `linear-gradient(rgba(10,30,18,.38), rgba(10,30,18,.38)), url(${FOREST_URL})` } : undefined}>
-                          <Pose pose={p.pose} dark={!has} />
-                          {!has && <span className="jr-q"><PaintedIcon name="lock" size="40%" label="Not learned yet" /></span>}
-                          {isFresh && <NewBadge />}
-                        </span>
-                        <span className="jr-tile-name">{has ? p.title : p.where}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-              {page && (open.has(page.id) ? <PageView p={page} mode={mode} fresh={fresh.has(page.id)} nav={nav} /> : <LockedView p={page} nav={nav} />)}
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
+          <p className="jr-foot-note">The pages are written for your {MODE_LABEL[mode]}.</p>
+        </>
+      )}
+      {page && (open.has(page.id) ? <PageView p={page} mode={mode} fresh={fresh.has(page.id)} /> : <LockedView p={page} />)}
+    </MenuPage>
   );
 };
 

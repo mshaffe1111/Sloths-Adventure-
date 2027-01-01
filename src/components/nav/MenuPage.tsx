@@ -42,6 +42,12 @@ export interface MenuPageProps<T extends string = string> {
   /** as high as what is in it, for a question or a small card; everything else has the whole height */
   small?: boolean;
   className?: string;
+  /** a tap beside the card does nothing (pause: a stray thumb must not start the stage again) */
+  stay?: boolean;
+  /** over another menu (a question over Settings) */
+  over?: boolean;
+  /** sideways the foot stands under the page, not under the tabs (How to Play: seven tabs fill their column) */
+  footUnderPage?: boolean;
   /** somebody sitting on the top edge, at the left (Dot on the satchel): never where there is a step back */
   perch?: React.ReactNode;
   /** a new value starts the page at its top */
@@ -76,8 +82,8 @@ export function MenuPage<T extends string = string>(p: MenuPageProps<T>): React.
   const page = React.useRef<HTMLDivElement>(null);
   const more = useMore(page, `${p.tab ?? ''}|${p.pageKey ?? ''}`);
   return createPortal(
-    <div className="mf-scrim select-none" role="dialog" aria-modal="true" aria-label={p.label} onClick={p.onClose}>
-      <div className={`mf-card${p.small ? ' mf-small' : ''}${tabs ? ` mf-tabbed${tabs.length > 5 ? ' mf-many' : ''}` : ''}${p.className ? ` ${p.className}` : ''}`} onClick={(e) => e.stopPropagation()}>
+    <div className={`mf-scrim select-none${p.over ? ' mf-over' : ''}`} role="dialog" aria-modal="true" aria-label={p.label} onClick={p.stay ? undefined : p.onClose}>
+      <div className={`mf-card${p.small ? ' mf-small' : ''}${p.footUnderPage ? ' mf-footpage' : ''}${tabs ? ` mf-tabbed${tabs.length > 5 ? ' mf-many' : ''}` : ''}${p.className ? ` ${p.className}` : ''}`} onClick={(e) => e.stopPropagation()}>
         {!back && p.perch}
         {back && (
           <button type="button" className="mf-corner mf-back" onClick={back.onBack} aria-label={`Back to ${back.to}`}>
@@ -116,3 +122,13 @@ export function MenuPage<T extends string = string>(p: MenuPageProps<T>): React.
     document.body,
   );
 }
+
+/** the small painted picture a short page ends in: one of our own objects, big, and whoever sits on it */
+export const Vignette: React.FC<{ icon?: AnyIcon; children?: React.ReactNode }> = ({ icon, children }) => (
+  <div className="mf-vign" aria-hidden="true">
+    <div className="mf-vign-in">
+      {icon && <PaintedIcon name={paint(icon)} size={160} />}
+      {children}
+    </div>
+  </div>
+);

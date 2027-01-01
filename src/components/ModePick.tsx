@@ -1,4 +1,4 @@
-import { CloseX, useBack } from './nav/Nav.tsx';
+import { Popup } from './nav/Nav.tsx';
 import React from 'react';
 import { HeroPose } from './HeroPose.tsx';
 import { setDifficulty, type Difficulty } from '../game/difficulty.ts';
@@ -14,19 +14,12 @@ const CHOICES: { mode: Difficulty; who: string; name: string; line: string; pose
  * choices and no default: nothing goes on until one is tapped, and the pick is kept (difficulty.ts), changeable later in Settings.
  */
 export const ModePick: React.FC<{ onPicked: () => void; onClose: () => void }> = ({ onPicked, onClose }) => {
-  // the X, a tap outside, Android Back and Escape all close it (nav/Nav.tsx)
-  useBack(onClose);
   const pick = (d: Difficulty) => {
     setDifficulty(d);
     onPicked();
   };
   return (
-    <div className="pm-scrim st-scrim mp-scrim select-none" onClick={onClose}>
-      <div className="st-card mp-card" role="dialog" aria-modal="true" aria-label="Who is exploring?" onClick={(e) => e.stopPropagation()}>
-        <h2 className="kit-plaque st-plaque">
-          <span>Who's exploring?</span>
-        </h2>
-        <CloseX onClose={onClose} className="st-x" />
+    <Popup title="Who's exploring?" label="Who is exploring?" onClose={onClose} className="mp-card">
         <div className="mp-row" role="group" aria-label="Pick how to play">
           {CHOICES.map((c) => (
             <button key={c.mode} type="button" className={`mp-choice mp-${c.mode}`} onClick={() => pick(c.mode)}>
@@ -40,7 +33,6 @@ export const ModePick: React.FC<{ onPicked: () => void; onClose: () => void }> =
           ))}
         </div>
         <p className="mp-note">You can change this any time in Settings.</p>
-      </div>
-    </div>
+    </Popup>
   );
 };

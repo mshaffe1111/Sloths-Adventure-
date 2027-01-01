@@ -127,15 +127,24 @@
   .wm-leaves .ttl-leaf { width: 70px; font-size: 12px; }
 }
 
-/* ───────── the stages, painted like everything else on the map (MENUS, 1-1-2027; they were flat green discs): a stage behind him is a leaf with a wooden token on it, the next one a golden token, one still shut a dark one with a lock ───────── */
-.wm .map-node:not(.boss) { border: 0; box-shadow: none; background: url(../../assets/ui/token.webp) center / 88% no-repeat; color: #fff4d8; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .45)); }
-.wm .map-node.done:not(.boss) { background: url(../../assets/ui/token.webp) center / 72% no-repeat, url(../../assets/ui/leaf-token.webp) center / 118% no-repeat; }
-.wm .map-node.ready:not(.boss) { background: radial-gradient(circle, rgba(255, 214, 90, .55) 52%, transparent 54%), url(../../assets/ui/token.webp) center / 100% no-repeat; filter: drop-shadow(0 0 8px rgba(255, 200, 80, .9)) drop-shadow(0 3px 2px rgba(0, 0, 0, .45)); }
-.wm .map-node.locked:not(.boss) { background: none; }
-.wm .map-node.sel:not(.boss) { outline-color: #ffe9a8; }
-.map-num { font: 400 20px/1 var(--font-fun); text-shadow: 0 2px 0 #3a200c, 1.5px 0 0 #3a200c, -1.5px 0 0 #3a200c, 0 -1px 0 #3a200c; }
-/* (a field of 48 px, whatever the token's size) */
-.wm .map-node::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; }
+/* ───────── the stages, painted like everything else on the map (MENUS, 1-1-2027; they were flat green discs). Told apart by more than colour, and in a picture a third the size, on all ten worlds (the lead):
+   behind him: pale carved wood, its number big, leaves behind it;  next: golden, bigger, lit, with rays round it;  shut: small, dark, a lock and no rim ───────── */
+.wm .map-node:not(.boss) { border: 0; box-shadow: none; color: #fff4d8; background: none; }
+.wm .map-node:not(.boss)::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: url(../../assets/ui/token.webp) center / 104% no-repeat; }
+.wm .map-node.done:not(.boss) { background: url(../../assets/ui/leaf-token.webp) center / 134% no-repeat; background-origin: border-box; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .5)); }
+.wm .map-node.done:not(.boss)::before { background: radial-gradient(circle at 42% 34%, rgba(255, 246, 214, .78), rgba(255, 232, 178, .42) 62%, rgba(255, 232, 178, 0) 70%), url(../../assets/ui/token.webp) center / 104% no-repeat; box-shadow: 0 0 0 2.5px #fff0c4; }
+.wm .map-node.ready:not(.boss) { transform: scale(1.14); filter: drop-shadow(0 0 9px rgba(255, 205, 80, .95)) drop-shadow(0 3px 2px rgba(0, 0, 0, .5)); }
+.wm .map-node.ready:not(.boss)::before { background: radial-gradient(circle at 42% 32%, rgba(255, 238, 140, .96), rgba(255, 190, 52, .9) 60%, rgba(214, 120, 20, .55) 70%, transparent 71%), url(../../assets/ui/token.webp) center / 104% no-repeat; box-shadow: 0 0 0 3px #fff6cf, 0 0 0 6px rgba(255, 190, 60, .75); }
+.wm .map-node.locked:not(.boss) { transform: scale(.86); }
+.wm .map-node.locked:not(.boss)::before { filter: brightness(.48) saturate(.6); }
+.wm .map-node.locked .map-lockdisc { background: none; }
+.wm .map-node.sel:not(.boss) { outline-color: #ffffff; outline-offset: 5px; }
+.map-num { font: 400 27px/1 var(--font-fun); color: #4a2208; text-shadow: 0 0 2px #fff4d2, 0 0 2px #fff4d2, 0 1px 0 #fff4d2, 0 -1px 0 #fff4d2; }
+.wm .map-stars { width: 52px; margin-left: -6px; }
+.wm .map-stars .ic { width: 15px !important; height: auto !important; }
+/* (a field of 48 px at the least, whatever the disc's size; the shut ones are drawn smaller, so theirs reaches further out) */
+.wm .map-node::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+.wm .map-node.locked::after { inset: -8px; }
 /* everything at once: stages and stars came one after another for a second, the stars first, on nothing */
 .wm .map-node, .wm .map-stars, .wm .map-here { animation: mf-in .16s ease-out both; }
 /* the card keeps its height from stage to stage and from world to world, so the road above it never moves */

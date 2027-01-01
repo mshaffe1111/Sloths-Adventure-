@@ -18,7 +18,7 @@ export const WhatsNew: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       return n;
     });
   return (
-    <Popup title="What’s New" label="What’s New" onClose={onClose} top className="wn-card">
+    <Popup title="What’s New" label="What’s New" onClose={onClose} top wide className="wn-card">
       <ol className="wn-list">
         {WHATS_NEW.map((r, i) => {
           const on = open.has(i);

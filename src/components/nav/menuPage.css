@@ -7,6 +7,11 @@
 .mf-card { position: relative; width: 100%; max-width: 600px; height: 100%; max-height: 900px; box-sizing: border-box; display: grid; grid-template: "tabs" auto "body" minmax(0, 1fr) "foot" auto / minmax(0, 1fr); gap: 10px;
   border: var(--b) solid transparent; border-image: url(../../assets/ui/card.webp) 70 fill / var(--b) stretch; padding: 22px 0 0; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .45)); }
 .mf-card.mf-small { height: auto; max-height: 100%; max-width: 480px; }
+.mf-over { z-index: 95; }
+.mf-kicker { text-align: center; font: 700 15px var(--font-ui); color: var(--gx-ink-soft); }
+/* (Pokey looks over the edge of the pause card: room for him above it) */
+.mf-scrim:has(.mf-peek) { padding-top: calc(max(6px, env(safe-area-inset-top, 0px)) + 62px); }
+.mf-peek { left: 4px; top: calc(-70px - var(--b)); z-index: 0; }
 
 /* the top edge: back, the title's log, the X; all three on one line, whatever is under them */
 .mf-title { position: absolute; z-index: 2; left: 50%; top: calc(-26px - var(--b) / 2); transform: translateX(-50%); min-height: 52px; max-width: calc(100% - 96px); font-size: clamp(20px, 6.4vw, 27px); }
@@ -42,8 +47,6 @@
 .mf-foot > * { flex: 1 1 0; min-width: 0; min-height: 54px; }
 
 @media (max-width: 379px) and (orientation: portrait) { .mf-tab { letter-spacing: -.035em; } }
-/* Settings has short pages: a card of one middling height, the painted world over and under it */
-@media (orientation: portrait) { .mf-card.st-menu { height: min(100%, 610px); } }
 .mf-dotty { left: 2px; top: -46px; }
 
 /* a phone on its side: the tabs stand in a column at the left, the answers under them, the page has the whole height */
@@ -58,16 +61,20 @@
   .mf-tab { min-height: 48px; flex-direction: row; justify-content: flex-start; gap: 8px; padding: 0 10px 0 16px; font-size: 16px; }
   .mf-many .mf-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mf-many .mf-tab { flex-direction: column; justify-content: center; gap: 1px; min-height: 64px; padding: 2px; font-size: 14px; }
+  .mf-card.mf-tabbed.mf-footpage { grid-template: "tabs body" minmax(0, 1fr) "tabs foot" auto / 176px minmax(0, 1fr); }
+  .mf-scrim:has(.mf-peek) { padding-top: calc(max(4px, env(safe-area-inset-top, 0px)) + 30px); } .mf-peek { zoom: .55; }
   .mf-foot { gap: 6px; flex-wrap: wrap; }
   .mf-foot > * { min-height: 48px; font-size: 17px; padding: 0 8px; }
-  .mf-tabbed .mf-foot > * { flex: 1 0 100%; }
+  .mf-tabbed:not(.mf-footpage) .mf-foot > * { flex: 1 0 100%; }
+  /* (one answer fits under five tabs: the other one is what the X does) */
+  .mf-tabbed .mf-foot > .st-home ~ .pm-go { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .mf-scrim { animation: none; } }
 
 /* ───────── what stands on the page: one set of sizes for rows, switches and notes ───────── */
 .mf-page .pm-settings { padding: 0 2px; background: none; box-shadow: none; }
-.mf-page .pm-sound { padding: 12px 0; gap: 8px; }
-.mf-page .pm-sound-h { font-size: 18px; min-height: 48px; }
+.mf-page .pm-sound { padding: 6px 0 7px; gap: 3px; }
+.mf-page .pm-sound-h { font-size: 18px; min-height: 48px; gap: 4px 8px; margin: 0 !important; }
 .mf-page .pm-sound-h > .pm-polish-note { font-size: 15.5px; font-weight: 600; color: #4a2a10; }
 .mf-page .pm-polish-note { font-size: 14px; line-height: 1.38; }
 .mf-page .pm-mute { min-height: 48px; min-width: 72px; font-size: 16px; }
@@ -99,7 +106,7 @@
 .mf-page .jb-arrow { min-width: 56px; min-height: 50px; }
 .mf-page .st-mn { font-size: 14px; }
 .mf-page .st-grid { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); }
-.mf-page .tr-badge { flex-direction: column; text-align: center; padding: 9px 4px; gap: 4px; }
+.mf-page .tr-badge { flex-direction: column; text-align: center; padding: 9px 4px; gap: 4px; opacity: 1; }
 .mf-page .tr-reward b, .mf-page .tr-reward small, .mf-page .tr-plat-k, .mf-page .tr-plat li { font-size: 14px; }
 .mf-page .ss-t b { font-size: 16px; } .mf-page .ss-t small { font-size: 14px; }
 .mf-page .pm-tile { min-height: 118px; }
@@ -115,3 +122,95 @@
 .mf-page > .jb { flex: 1; min-width: 0; margin: 0; }
 .mf-page .jb-book { flex: 1; min-height: 0; max-height: none; grid-template-rows: minmax(0, 1fr); }
 .mf-page .jb-page { min-height: 0; max-height: none; }
+
+.mf-page .jb-whead > span { white-space: nowrap; }
+
+/* (on paper, every tile of it: dark tiles on paper looked like two games. What he has not yet is a pale soft shape) */
+.mf-page .tr-badge, .mf-page .tr-reward { color: #4a2a10; border: 2.5px solid #8a5a2c; background: linear-gradient(180deg, #fdf3da, #efdcb0); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .5), 0 3px 0 #6b4421; }
+.mf-page .tr-badge:not(.got), .mf-page .tr-reward:not(.got) { opacity: 1; border-color: #cdb482; background: linear-gradient(180deg, #ecdcb4, #e2cd9c); box-shadow: none; }
+.mf-page .st-mn, .mf-page .tr-reward b { color: #4a2a10; text-shadow: none; }
+.mf-page .st-medal:not(.got) .st-mn, .mf-page .tr-reward:not(.got) b, .mf-page .tr-reward:not(.got) small { color: #7a5f38; }
+.mf-page .tr-reward small { color: #6b4421; white-space: normal; line-height: 1.15; }
+.mf-page .tr-reward.worn { background: linear-gradient(180deg, #ffe08a, #f2b544); border-color: #a5520f; } .mf-page .tr-reward.worn small { color: #6b2f08; }
+.mf-page .tr-painted.tr-off { filter: grayscale(.85) brightness(1.45) contrast(.6); opacity: .62; }
+.mf-page .tr-reward:not(.got) .tr-reward-pic > :first-child { filter: grayscale(1) brightness(1.5) contrast(.35); opacity: .6; }
+.mf-page .tr-plat { color: #4a2a10; border: 2.5px solid #6fa79c; background: radial-gradient(ellipse at 15% 45%, rgba(120, 205, 185, .38), transparent 62%), linear-gradient(180deg, #fdf3da, #efdcb0); box-shadow: 0 3px 0 #4d7c73; }
+.mf-page .tr-plat-k { color: #2c6a5e; } .mf-page .tr-plat-n { color: #4a2a10; text-shadow: none; } .mf-page .tr-plat-parts li { color: #6b4e2a; } .mf-page .tr-plat-parts li.done { color: #2c6a3a; }
+.mf-page .tr-bar { height: 12px; margin: 8px 0 6px; background: #e0c890; border-color: #a9854c; }
+.mf-page .tr-card { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .5), 0 3px 0 #6b4421; animation: none; }
+.mf-page .tr-card.lock { border-color: #cdb482; background: linear-gradient(180deg, #ecdcb4, #e2cd9c); box-shadow: none; }
+.mf-page .tr-card.lock .tr-cpic { border-color: #cdb482; box-shadow: none; }
+.mf-page .tr-card.lock .tr-cpic::before { background: rgba(232, 214, 170, .8); }
+.mf-page .tr-card.lock .tr-cpic > * { opacity: .5; }
+.mf-page .tr-card.lock .tr-cpic::after { border-color: #a9854c; box-shadow: none; }
+.mf-page .tr-card.lock .tr-cn, .mf-page .tr-card.lock .tr-ct { color: #6b5333; }
+.mf-page .tr-cn { font-size: 17px; } .mf-page .tr-cf { font-size: 14px; }
+.mf-page .ss-row.lock { border-color: #cdb482; background: linear-gradient(180deg, #ecdcb4, #e2cd9c); opacity: 1; }
+
+/* a short page ends in one small painted picture of ours (Dot on her drum, the chest), never in empty paper */
+.mf-page:has(> .mf-vign) { display: flex; flex-direction: column; }
+.mf-vign { position: relative; flex: 1 1 auto; min-height: 120px; margin-top: 10px; display: grid; place-items: center; pointer-events: none; }
+.mf-vign-in { position: relative; width: 190px; height: 190px; display: grid; place-items: end center; }
+.mf-vign-in::before { content: ''; position: absolute; left: 8%; right: 8%; bottom: 2px; height: 22px; border-radius: 50%; background: radial-gradient(ellipse, rgba(90, 54, 20, .32), transparent 70%); }
+.mf-vign .kit-dot { left: 50%; top: -12px; }
+@media (orientation: landscape) and (max-height: 560px) { .mf-vign { min-height: 0; margin: 0; } .mf-vign-in { width: 120px; height: 120px; } .mf-vign-in .pic { width: 104px !important; height: 104px !important; } .mf-vign .kit-dot { zoom: .68; top: -14px; } }
+@media (orientation: portrait) and (max-height: 620px) { .mf-vign { display: none; } }
+
+/* ───────── pause: the tiles in two columns of boards (picture, name, what it does), the sound and the skills under them; sideways beside them ───────── */
+.pm-card .pm-sub { text-align: center; font: 700 15px/1.3 var(--font-ui); color: #5f4020; white-space: normal; overflow: visible; margin: 0; }
+.mf-page .pm-two { display: grid; gap: 12px; }
+.mf-page .pm-two .pm-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: none; }
+.mf-page .pm-two .pm-tile { flex-direction: row; justify-content: flex-start; gap: 8px; min-height: 88px; padding: 2px 0; text-align: left; border-width: 9px; animation: none; }
+.mf-page .pm-two .pm-tile small { -webkit-line-clamp: 3; }
+.mf-page .pm-two .pm-tile { gap: 6px; } .mf-page .pm-two .pm-tile-ic { width: 42px; height: 42px; } .mf-page .pm-two .pm-tile-t { align-items: flex-start; } .mf-page .pm-two .pm-tile b { white-space: normal; line-height: 1.05; }
+.mf-page .pm-two .pm-hint { grid-column: 1 / -1; }
+.mf-page .pm-two .pm-tile-badge { top: -9px; right: -7px; }
+.mf-page .pm-skills { animation: none; } .mf-page .pm-skill b { font-size: 15.5px; } .mf-page .pm-skill small { font-size: 14px; }
+.pm-aside { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .mf-page .pm-two { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; }
+  .mf-page .pm-two .pm-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .pm-aside { gap: 2px; } .mf-page .pm-aside .pm-sound { padding: 0; gap: 0; }
+  .pm-card .pm-sub { margin-top: -4px; }
+  .mf-page .pm-two .pm-tile { min-height: 80px; border-width: 8px; gap: 5px; } .mf-page .pm-two .pm-tile-ic { width: 38px; height: 38px; }
+  .mf-page .pm-two .pm-tile small { font-size: 14px; line-height: 1.1; }
+  .mf-page .pm-vol { height: 48px; } .mf-page .pm-skills { padding: 7px 10px; }
+}
+/* what makes no sense here and now is there, pale, with why */
+.st-why { margin: 8px 2px 0; font: 600 15px/1.4 var(--font-ui); color: #8a3b10; }
+.mf-page .st-btn:disabled, .mf-page .ui-btn:disabled, .mf-foot .ui-btn:disabled { filter: saturate(.25) brightness(1.15); opacity: .55; cursor: default; }
+
+/* ───────── save, load and new game ───────── */
+.mf-page .ui-body { display: flex; flex-direction: column; gap: 14px; margin: 0; }
+.mf-page .ui-copy, .mf-page .ng-diff-note { margin: 0; font-size: 16px; line-height: 1.45; color: var(--gx-ink); }
+.mf-page .ui-label { font-size: 14px; } .mf-page .ui-area { font-size: 14px; min-height: 84px; }
+.mf-page .ui-stat span { font-size: 14px; letter-spacing: 0; text-transform: none; line-height: 1.15; }
+.mf-page .ui-row { gap: 10px; } .mf-page .ui-btn { min-height: 52px; font-size: 17px; }
+.mf-page .ui-link { min-height: 48px; padding: 0 4px; font: inherit; font-weight: 800; }
+.mf-page .ui-note { margin: 12px 0 0; font-size: 15px; }
+.mf-foot .ui-btn { min-height: 54px; padding: 4px 10px; font-size: 17px; line-height: 1.1; text-wrap: balance; }
+.mf-new .mf-foot { flex-wrap: wrap; } .mf-new .mf-foot > .ui-btn { flex: 1 1 40%; } .mf-new .mf-foot > .ui-btn-plain { flex: 1 0 100%; min-height: 48px; }
+.mf-page .ng-diff-blurb { font-size: 14.5px; } .mf-page .ng-diff-name { font-size: 19px; }
+@media (orientation: landscape) and (max-height: 560px) { .mf-new .mf-body .mf-top { display: none; } .mf-new .ui-body { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; align-items: start; } .mf-new .ng-diff { grid-column: 2; grid-row: 1 / span 3; } .mf-new .ng-diff-note { grid-column: 2; } .mf-new .ui-stat { padding: 4px 2px; }
+  .mf-new .mf-foot { flex-wrap: nowrap; } .mf-new .mf-foot > .ui-btn, .mf-new .mf-foot > .ui-btn-plain { flex: 1 1 0; } .mf-footpage .mf-foot { flex-wrap: nowrap; } }
+
+/* ───────── how to play ───────── */
+.jr-top { display: flex; align-items: center; gap: 10px; font: 700 14.5px var(--font-ui); color: #5f4020; white-space: nowrap; }
+.jr-top .jr-bar { flex: 1; width: auto; min-width: 30px; height: 11px; }
+.mf-page .jr-grid { grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); }
+.mf-page .jr-tile.locked .jr-tile-name { font-size: 14px; }
+.mf-page .jr-foot-note { font-size: 14px; text-align: center; margin: 12px 0 4px; }
+.mf-page .jr-intro { font-size: 16px; } .mf-page .jr-how, .mf-page .jr-line-txt small, .mf-page .jr-riddle { font-size: 14.5px; }
+.mf-page .jr-page { min-height: 0; } .mf-page .ui-kicker { font-size: 14px; } .mf-page .ui-label { color: #8a3b10; }
+
+/* ───────── a find: its own sheet of paper, in the frame ───────── */
+.fr-pop { max-width: 500px !important; }
+.fr-card { position: relative; border-radius: 10px; padding: 14px 18px 12px; color: #2a2118; box-shadow: 0 3px 10px rgba(60, 35, 10, .35); font-family: var(--font-read); }
+.fr-label { font: 700 14px var(--font-ui); color: #6b5333; } .fr-title { margin: 2px 0 8px; font: 400 22px/1.15 var(--font-fun); }
+.fr-pop .fr-cap { font-size: 14px; }
+.fr-saved { margin: 10px 0 2px; text-align: center; font: 600 14px var(--font-ui); color: #7a5f38; }
+.fr-pop .mf-foot { align-items: center; flex-wrap: nowrap; } .fr-pop .fr-close { flex: 1 1 0 !important; } .fr-pop .fr-btn { flex: 0 0 62px; min-width: 62px; padding: 0; display: grid; place-items: center; } .fr-count { flex: 0 0 auto !important; min-height: 0 !important; font: 700 16px var(--font-ui); color: #5f4020; }
+@media (orientation: landscape) and (max-height: 560px) { .fr-pop.mf-small { max-width: 660px !important; } .fr-card { padding: 8px 14px; } .fr-saved { margin: 6px 0 0; } .fr-pop .fr-text p { font-size: 15.5px; } .fr-pop .fr-page { flex-direction: row; gap: 16px; align-items: center; } }
+
+/* the questions, the medals and the creatures: the same small frame */
+.nv-confirm .mf-page { display: flex; flex-direction: column; gap: 12px; text-align: center; } .nv-confirm .pm-go, .nv-confirm .st-btn { min-height: 52px; }
+.mf-page .st-tier, .mf-page .cr-from { font-size: 14px; }

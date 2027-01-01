@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { snailUrl } from '../game/findArt.ts';
-import { GhostOnExit } from './fx/exitGhost.ts';
 import type { FindDef, KeepsakeIcon } from '../game/finds.ts';
 import { photoUrl } from '../game/photos.ts';
 import { itemUrl } from '../game/items.ts';
 import { PaintedIcon } from './icons/PaintedIcon.tsx';
 import { DotPerched } from './KitParts.tsx';
-import { CloseX, useBack } from './nav/Nav.tsx';
+import { Popup } from './nav/Nav.tsx';
 
 /** the Notch's painted cut-out (story-art, src/assets/story/finds/notch.webp): none until it is painted, and then the card shows it */
 const NOTCH_URL: string | null =
@@ -46,8 +45,6 @@ export const FindReader: React.FC<Props> = ({ find, onClose, completes, dotAway 
   const [page, setPage] = useState(0);
   const last = find.pages.length - 1;
   const pg = find.pages[Math.min(page, last)];
-  // Matt's exit rule: the X, a tap outside and Android Back (and Escape, through the back stack) all close it (nav/Nav.tsx)
-  useBack(onClose);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -69,11 +66,35 @@ export const FindReader: React.FC<Props> = ({ find, onClose, completes, dotAway 
     find.kind === 'note' ? 'A note' : find.kind === 'book' ? 'A photo album' : find.kind === 'pocket' ? "Something of Dot's" : find.kind === 'notch' ? 'From the old nest' : find.kind === 'snail' ? 'On the path' : 'A keepsake';
 
   return (
-    <div className="ui-scrim fr-scrim" role="dialog" aria-modal="true" aria-label={find.title} onClick={onClose}>
-      <GhostOnExit />
-      <div className={`fr-card fr-${find.kind === 'pocket' || find.kind === 'notch' || find.kind === 'snail' ? 'keepsake' : find.kind} ${find.kind === 'note' ? `fr-paper-${find.paper ?? 'leaf'}` : ''}`} onClick={(e) => e.stopPropagation()}>
-        <CloseX onClose={onClose} className="fr-x" />
-        <div className="fr-label">{label} · {find.world > 0 ? `World ${find.world}` : 'Quest bonus'}</div>
+    <Popup
+      title={label}
+      label={find.title}
+      onClose={onClose}
+      top
+      className="fr-pop"
+      footer={
+        <>
+          {last > 0 && (
+            <>
+              <button type="button" className="st-btn fr-btn" onClick={() => setPage(Math.max(0, page - 1))} disabled={page === 0} aria-label="Previous page">
+                <PaintedIcon name="back" size={28} />
+              </button>
+              <span className="fr-count">
+                {page + 1} / {find.pages.length}
+              </span>
+              <button type="button" className="st-btn fr-btn" onClick={() => setPage(Math.min(last, page + 1))} disabled={page === last} aria-label="Next page">
+                <PaintedIcon name="back" size={28} className="pic-flip" />
+              </button>
+            </>
+          )}
+          <button type="button" className="st-btn fr-close" onClick={onClose}>
+            Close
+          </button>
+        </>
+      }
+    >
+      <div className={`fr-card fr-${find.kind === 'pocket' || find.kind === 'notch' || find.kind === 'snail' ? 'keepsake' : find.kind} ${find.kind === 'note' ? `fr-paper-${find.paper ?? 'leaf'}` : ''}`}>
+        <div className="fr-label">{find.world > 0 ? `World ${find.world}` : 'Quest bonus'}</div>
         <h2 className="fr-title">{find.title}</h2>
 
         {find.kind === 'note' && (
@@ -123,28 +144,8 @@ export const FindReader: React.FC<Props> = ({ find, onClose, completes, dotAway 
           </div>
         )}
 
-        <div className="fr-foot">
-          {last > 0 ? (
-            <>
-              <button type="button" className="fr-btn" onClick={() => setPage(Math.max(0, page - 1))} disabled={page === 0} aria-label="Previous page">
-                <PaintedIcon name="back" size={24} />
-              </button>
-              <span className="fr-count">
-                {page + 1} / {find.pages.length}
-              </span>
-              <button type="button" className="fr-btn" onClick={() => setPage(Math.min(last, page + 1))} disabled={page === last} aria-label="Next page">
-                <PaintedIcon name="back" size={24} className="pic-flip" />
-              </button>
-            </>
-          ) : (
-            <span />
-          )}
-          <button type="button" className="fr-btn fr-close" onClick={onClose}>
-            Close
-          </button>
-        </div>
-        <div className={`fr-saved${completes ? " done" : ""}`}>{completes ? "That is all 30! Something new is waiting in the satchel." : "Saved in Pokey's satchel"}</div>
       </div>
-    </div>
+      <div className={`fr-saved${completes ? " done" : ""}`}>{completes ? "That is all 30! Something new is waiting in the satchel." : "Saved in Pokey's satchel"}</div>
+    </Popup>
   );
 };
