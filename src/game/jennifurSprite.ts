@@ -9,8 +9,8 @@
  * She is a little animation player: each mood is a timed loop over those frames (storyActors.ts: moodAt), a walk or run is chosen by the ground (gaitAt), so she
  * is never a still picture. The moods and the frames each plays are the tables below.
  */
-import { hdPage, hdReady, warmHd, type HdSet } from './storyHd.ts';
-import { HD_MEECA, HD_MEECA_FRAMES, HD_MEECA_PAGES } from './storyHdData_meeca.ts';
+import { hdKey, hdPage } from './storyHd.ts';
+import { HD_MEECA, HD_MEECA_FRAMES } from './storyHdData_meeca.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { MEECA_FRAMES, MEECA_STAND_H } from './meecaStandardData.ts';
 import { gaitAt, gaitNaturalSpeed, moodAt, type GaitSpec, type MoodSpec, type StoryCharacter } from './storyActors.ts';
@@ -162,13 +162,6 @@ export function drawJennifurSprite(ctx: CanvasRenderingContext2D, mood: Jennifur
   return ok;
 }
 
-/** her story paintings (storyHd.ts): every frame a story shows, repainted at HD times its old size */
-const HD_SET: HdSet = { hd: HD_MEECA, pages: HD_MEECA_PAGES, frames: HD_MEECA_FRAMES };
-/** start fetching her story paintings */
-export function warmStoryMeeca() {
-  warmHd('meeca', HD_SET);
-}
-
 /** one frame of her story paintings, hung as drawMeecaFrame hangs the standard one (the bib turned back on a mirrored canvas too) */
 export function drawMeecaStoryFrame(ctx: CanvasRenderingContext2D, name: string, anchor = 1, scale = 1, flipped = false): boolean {
   const f = MEECA_FRAMES[name];
@@ -195,7 +188,7 @@ export function drawMeecaStoryFrame(ctx: CanvasRenderingContext2D, name: string,
 
 /** Meeca as the story engine's character (storyActors.ts showActor): her story paintings */
 export const MEECA: StoryCharacter = {
-  ready: () => hdReady('meeca', HD_SET),
+  page: (name) => (HD_MEECA_FRAMES[name] ? hdKey('meeca', HD_MEECA_FRAMES[name]) : undefined),
   moods: MEECA_MOODS,
   gaits: MEECA_GAITS,
   resolve: (name) => (MEECA_FRAMES[name] ? name : undefined),

@@ -10,7 +10,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { every, readLists, worldOf } from '../../tools/perf/anyLayout.ts';
-import { FIRST, onlyFirst, unbeaten, unlisted, walkLevel, wants } from '../../tools/perf/wholeLevel.ts';
+import { AFTER, FIRST, onlyFirst, sceneLast, unbeaten, unlisted, walkLevel, wants } from '../../tools/perf/wholeLevel.ts';
 
 test('every level of the game is asked, each in its world\'s file', () => {
   const files = readdirSync(new URL('./', import.meta.url)).filter((f) => /^waitedForW\d+\.test\.ts$/.test(f)), worlds = files.map((f) => +/W(\d+)/.exec(f)![1]);
@@ -32,7 +32,16 @@ test('and of the first view on a poor line: what is not there with only what is 
 test('a guardian is fought to his end, and a picture only his end shows is named if no list has it; where the hand did not win nothing is taken as asked; and no other level claims a fight', async () => {
   const q = await walkLevel('9-10', 'normal'), cup = 'story/drake/drake-cup.webp', L = structuredClone(readLists()), at = L.files.indexOf(cup); assert.ok(q.fight?.won, q.fight?.at); assert.equal(q.late.find((l) => l.file === cup)?.at, 'his hand');
   assert.deepEqual(unlisted(L, q), []); L.levels['9-10'] = L.levels['9-10'].map((g) => g.filter((i) => i !== at)); assert.deepEqual(unlisted(L, q), [cup]);
-  assert.equal(unbeaten(q), ''); assert.equal(unbeaten({ fight: { won: false, at: 'round 2' }, talk: 0 }), 'round 2'); assert.match(unbeaten({ fight: { won: true, at: '' }, talk: 0 }), /talk/);
+  assert.equal(unbeaten(q), ''); assert.equal(unbeaten({ fight: { won: false, at: 'round 2' }, scenes: [] }), 'round 2'); assert.match(unbeaten({ fight: { won: true, at: '' }, scenes: [] }), /talk/);
   // (and the talk after it: who comes in only there, 1-1)
-  const sits = 'story/drake/drake-sit.webp', M = structuredClone(readLists()), nr = M.files.indexOf(sits); assert.equal(q.late.find((l) => l.file === sits)?.at, 'the talk after'); M.levels['9-10'] = M.levels['9-10'].map((g) => g.filter((i) => i !== nr)); assert.deepEqual(unlisted(M, q), [sits]); assert.equal((await walkLevel('1-2', 'normal')).fight, null);
+  const sits = 'story/drake/drake-sit.webp', M = structuredClone(readLists()), nr = M.files.indexOf(sits); assert.equal(q.late.find((l) => l.file === sits)?.at, AFTER);
+  assert.deepEqual(sceneLast(readLists(), q), []); // (and it says no: a page of the story among what the level opens with, and something of the level's own behind the scene)
+  const O = structuredClone(readLists()), page = O.files.indexOf('story/hd/pokey-0.webp'); O.levels['9-10'][0].push(page); O.levels['9-10'][3].push(page); assert.ok(sceneLast(O, q).includes('story/hd/pokey-0.webp'));
+  const B = structuredClone(readLists()); B.levels['9-10'][2].push(B.files.indexOf('w9/w9-canopy.webp')); assert.deepEqual(sceneLast(B, q), ['w9/w9-canopy.webp']); M.levels['9-10'] = M.levels['9-10'].map((g) => g.filter((i) => i !== nr)); assert.deepEqual(unlisted(M, q), [sits]); assert.equal((await walkLevel('1-2', 'normal')).fight, null);
+});
+test('no scene that comes straight after a level is left out: every world\'s halfway scene, the gate, the first note, every guardian\'s talk and the flashback behind it; and the page goes by the same questions', async () => {
+  await import('./headlessDom.ts'); const { scenesAfter } = await import('./afterLevel.ts'), { levelConfig } = await import('./realPlay.ts'), { THORNBARK_LEVEL } = await import('./secret.ts'), { WORLD_GATE, WORLD_MID } = await import('./story.ts'), { AFTER_BOSS } = await import('./storyChapters.ts');
+  const by: Record<string, string[]> = {}; for (const id of every()) for (const s of scenesAfter(id === THORNBARK_LEVEL.id ? THORNBARK_LEVEL : levelConfig(id), 'x')) { (by[s.kind] ??= []).push(id); assert.ok(s.panels.length > 0, id); }
+  assert.deepEqual(by.halfway.map((id) => id.split('-')[0]).sort(), Object.keys(WORLD_MID).sort()); assert.ok(by.halfway.includes('4-D') && !by.halfway.includes('4-5')); assert.deepEqual(by.gate, Object.keys(WORLD_GATE).map((w) => `${w}-9`)); assert.deepEqual(by.note, ['1-1']); assert.equal(by.talk.length, 11); assert.equal(by.flashback.length, Object.keys(AFTER_BOSS).length);
+  const app = readFileSync(new URL('../App.tsx', import.meta.url), 'utf8'); for (const q of ['noteAfter(lvl) && WORLD_STORIES[1]', 'midSceneAfter(lvl, {', 'gateAfter(lvl) && WORLD_GATE[lvl.worldIndex]', 'talkAfter(activeLevel', 'nextAfterBoss(activeLevel.worldIndex, memoriesSeen)']) assert.ok(app.includes(q), q);
 });

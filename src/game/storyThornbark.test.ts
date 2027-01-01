@@ -16,7 +16,7 @@ function asked(f: () => void): string[] {
 }
 test('a story opens: its cast is fetched, and nothing of Thornbark; nor by the talks before and after the ten guardians, the prologue or a world', () => {
   // (storyArt.ts does not run here, vite reads its photographs: what every story fetches is read off it)
-  const src = readFileSync(new URL('./storyArt.ts', import.meta.url), 'utf8'), cast = /export function warmStoryCast\(\) \{([\s\S]*?)\n\}/.exec(src)![1]; assert.match(cast, /warmStoryHero/); assert.doesNotMatch(cast, /thornbark/i);
+  const src = readFileSync(new URL('./storyArt.ts', import.meta.url), 'utf8'), cast = /export function warmStoryCast\([^)]*\) \{([\s\S]*?)\n\}/.exec(src)![1]; assert.match(cast, /castOf\(panels\)/); assert.doesNotMatch(cast, /thornbark/i); assert.doesNotMatch(readFileSync(new URL('./storyCast.ts', import.meta.url), 'utf8'), /thornbark/i);
   const all = [INTRO_PANELS, ...Object.values({ ...WORLD_STORIES }).flatMap((s) => Object.values(s as object).filter(Array.isArray)), ...Object.values(WORLD_MID), ...Object.values(WORLD_GATE), ...Object.keys(BOSS_STORIES).flatMap((w) => [bossPanels(+w, 'intro', 'x'), bossPanels(+w, 'defeat', 'x')])] as unknown as Array<Parameters<typeof warmThornbark>[0]>;
   assert.ok(all.length > 30, `${all.length} stories`); assert.deepEqual(asked(() => { for (const s of all) if (Array.isArray(s)) warmThornbark(s); }), []);
 });

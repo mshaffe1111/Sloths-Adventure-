@@ -68,7 +68,7 @@ import { FeelPairClock } from './components/FeelPairClock.tsx';
 import { ctestEnabled, isCtestStage, markCtestPlayed, recorder } from './game/playRecorder.ts';
 import { guardBack } from './game/backGuard.ts';
 import { DOT_STAGE_ID, MEECA_STAGE_ID, newStagesOn, stageTitle } from './game/extraStages.ts';
-import { midSceneAfter } from './game/midScene.ts';
+import { gateAfter, midSceneAfter, noteAfter } from './game/midScene.ts';
 import { preloadStage, readyToStart } from './game/stagePreload.ts';
 import { READY_MS, readyBuiltStage } from './game/stageReady.ts';
 import { cardWaits, PICTURES_MS, watchPictures, whenPicturesIn } from './game/pictureHold.ts';
@@ -1041,7 +1041,7 @@ export default function App() {
             if (lvl.objectiveType === 'boss_lair') {
               // Boss defeated: play the defeat scene first
               setScreen('boss_defeat');
-            } else if (lvl.worldIndex === 1 && lvl.miniIndex === 1 && WORLD_STORIES[1] && !hasSeenFirstNote()) {
+            } else if (noteAfter(lvl) && WORLD_STORIES[1] && !hasSeenFirstNote()) {
               // the first stage is cleared: Dot arrives with Meeca's first note
               storyAfterClear.current = true;
               setScreen('world_story');
@@ -1054,7 +1054,7 @@ export default function App() {
               // (a stage that ends at the next one's door goes straight on into it, by its own story first: 4-9 at her door, then 4-10's
               //  intro, her line said there once; screenFlow.ts straightOnTo)
               startLevel(straightOnTo(lvl, generateAllLevels())!);
-            } else if (lvl.miniIndex === 9 && WORLD_GATE[lvl.worldIndex] && !hasSeenGateStory(lvl.worldIndex)) {
+            } else if (gateAfter(lvl) && WORLD_GATE[lvl.worldIndex] && !hasSeenGateStory(lvl.worldIndex)) {
               // at the fortress gate, Dot goes around to the cookhouse seam and leaves Flicker with him
               setScreen('world_gate');
             } else {

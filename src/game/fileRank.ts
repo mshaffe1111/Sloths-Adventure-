@@ -8,7 +8,7 @@ const RULES: Array<[number, RegExp]> = [
   // (of a talk's own pictures the painting it stands in first, then Pokey, Meeca and Dot, then the crowd: 7-10's came last, and the talk after it stood before a dark wall for four seconds, 1-1)
   [6, /^story\/plates\//],
   [6.1, /^story\/hd\//],
-  [6.2, /^characters\/cels-/],
+  [6.2, /^characters\/(cels-|crier-under)/], // (2-6 draws the crier in the level: seen there, it stands with what that level opens with, nextFiles.ts inOrder)
   [5, /^hero\/clips\//],
   [4, /^(backdrops|flora)\/|^bosses\/(boss|touch)-fx\.|^props\/w4-grit\.|^ui\/trails\.|\/grotto-shaft\./],
   // (8-6's own folder, ENG-SWIM: the treetops he lands on and the leaf he flies by are his floor; its sky, its far wood and the tree's foot at the very end are scenery; who sleeps, and Dot, are who lives there)

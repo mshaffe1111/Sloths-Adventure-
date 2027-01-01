@@ -107,10 +107,8 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
     askPictures(panels, idx, typeof window !== 'undefined' && window.innerWidth / Math.max(1, window.innerHeight) >= 1.3);
   }, [panels, idx]);
   // the cast's paintings load as the story opens, and a closed story lets its pictures go
-  useEffect(() => {
-    warmStoryCast();
-    return () => releaseStoryArt();
-  }, []);
+  useEffect(() => { warmStoryCast(panels); }, [panels]);
+  useEffect(() => () => releaseStoryArt(), []);
   // and the voices of everyone who speaks in it
   useEffect(() => {
     sound.warmVoices(new Set(panels.map((p) => p.speaker)));

@@ -1,0 +1,93 @@
+/**
+ * A STORY ASKS FOR WHOEVER IS IN IT, AND FOR NOBODY ELSE (storyCast.ts; ENG-W6LEAF, 1-1). Every scene of the game and every picture held up in a stage is drawn here by the story's own drawing (storyArt.ts), from first to last, upright and sideways, as the
+ * player moves through it; a page of the cast that is not in is asked for as it is first drawn. What the drawing asks for that way and what the story asks for as it opens have to be the same, both ways.
+ */
+import './headlessDom.ts';
+import { existsSync, readdirSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import type { StoryPanel } from './story.ts';
+
+// (the bundler's import.meta.glob, answered from the folder itself, as tools/inspect/waitedFor.ts does)
+const g = globalThis as Record<string, unknown>;
+g.__glob = (from: string, pattern: string) => {
+  const cut = pattern.lastIndexOf('/'), dir = new URL(`${pattern.slice(0, cut)}/`, from), like = new RegExp(`^${pattern.slice(cut + 1).replace(/[.]/g, '\\.').replace(/\*/g, '[^/]*')}$`), at = fileURLToPath(dir);
+  return Object.fromEntries((existsSync(at) ? readdirSync(at) : []).filter((f) => like.test(f)).map((f) => [`${pattern.slice(0, cut)}/${f}`, new URL(f, dir).href]));
+};
+registerHooks({ load(url, context, next) { const q = next(url, context); if (!url.includes('/src/') || q.source === undefined || q.source === null) return q; const text = typeof q.source === 'string' ? q.source : Buffer.from(q.source as Uint8Array).toString('utf8'); return text.includes('import.meta.glob(') ? { ...q, source: text.replaceAll('import.meta.glob(', 'globalThis.__glob(import.meta.url, ') } : q; } });
+
+/** the pages of the cast asked for, and those something was painted from: of the three by name (`pokey-2`), of the crowd by number */
+let asked = new Set<string>(), painted = new Set<string>(), /** a page that does not come */ held = '';
+const castName = (u: string) => /\/story\/hd\/([a-z]+-\d+)\.webp/.exec(u)?.[1] ?? /\/characters\/cels-(\d+)\.webp/.exec(u)?.[1];
+class Pic {
+  onload: (() => void) | null = null; onerror: (() => void) | null = null; complete = false; width = 2048; height = 2048; naturalWidth = 0; naturalHeight = 0; private at = '';
+  addEventListener() { /* */ } removeEventListener() { /* */ }
+  get src() { return this.at; }
+  set src(u: string) { this.at = u; if (!u) return; const c = castName(u); if (c) asked.add(c); if (c && c === held) return; queueMicrotask(() => { if (this.at !== u) return; this.complete = true; this.naturalWidth = this.naturalHeight = 2048; this.onload?.(); }); }
+}
+class Canvas { width = 300; height = 150; style = {}; private x = surface(); getContext() { return this.x; } }
+g.Image = Pic; g.HTMLImageElement = Pic; g.HTMLCanvasElement = Canvas;
+/** a drawing surface that takes every call and keeps what is set on it */
+function surface(): CanvasRenderingContext2D {
+  const own = new Map<PropertyKey, unknown>([['globalAlpha', 1], ['canvas', { width: 390, height: 844 }]]), grad = { addColorStop() { /* */ } }, nop = () => undefined, px = (w: number, h: number) => ({ width: w, height: h, data: new Uint8ClampedArray(4 * Math.ceil(w) * Math.ceil(h)) });
+  const fns: Record<string, unknown> = { measureText: () => ({ width: 10 }), getTransform: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }), createLinearGradient: () => grad, createRadialGradient: () => grad, createPattern: () => ({ setTransform() { /* */ } }), getImageData: (_x: number, _y: number, w: number, h: number) => px(w, h), createImageData: px,
+    drawImage: (im: unknown) => { const c = im instanceof Pic ? castName(im.src) : undefined; if (c) painted.add(c); } };
+  return new Proxy({}, { get: (_t, k) => (own.has(k) ? own.get(k) : fns[k as string] ?? nop), set: (_t, k, v) => { own.set(k, v); return true; }, has: () => true }) as CanvasRenderingContext2D;
+}
+(g.document as Record<string, unknown>).createElement = () => new Canvas();
+
+const { drawStoryScene, releaseStoryArt, warmStoryCast } = await import('./storyArt.ts');
+const { sceneList, scenePanels } = await import('./sceneList.ts'), { STAGE_PANELS } = await import('./storyStage.ts'), { directScene, directedScene } = await import('./storyDirect.ts'), { withWorldPlate } = await import('./plateData.ts');
+const { asMoves } = await import('./storyActors.ts'), { WORLDS_DATA } = await import('./worldsData.ts'), { BONUS_FIND, FINDS } = await import('./finds.ts'), { CELS, HEADS } = await import('./storyCels.ts'), { castOf, onPages } = await import('./storyCast.ts');
+const ctx = surface(), tick = () => new Promise<void>((ok) => { setImmediate(ok); });
+
+const bossName = (w: number) => WORLDS_DATA[w - 1].bossName, every = [...FINDS.map((f) => f.id), BONUS_FIND.id];
+const STORIES: Array<[string, readonly StoryPanel[]]> = [
+  ...sceneList().map((e) => [e.id, scenePanels(e, { finds: every, thornHeart: true, bossName })] as [string, StoryPanel[]]),
+  ...['ending', 'after'].map((id) => [`${id}, nothing found`, scenePanels(sceneList().find((e) => e.id === id)!, { finds: [], thornHeart: false, bossName })] as [string, StoryPanel[]]),
+  ...Object.entries(STAGE_PANELS).map(([id, p]) => [`in a stage: ${id}`, p] as [string, readonly StoryPanel[]]),
+];
+
+/** what the drawing of one picture asks for, nothing having been fetched before: both ways up, long enough for its slowest pose */
+async function drawn(panels: readonly StoryPanel[], i: number): Promise<Set<string>> {
+  releaseStoryArt(); await tick(); asked = new Set(); painted = new Set(); const p = panels[i], dir = directScene([...panels])[i];
+  for (const scene of [p.scene, ...(p.hold ? [p.hold.reach] : [])]) for (const side of [false, true]) {
+    const s = withWorldPlate(directedScene(scene, dir, side, p.speaker), side), last = Math.max(4, ...s.actors.flatMap((a) => [...(a.seq ?? []).map((k) => k.at + 3), (side ? 0 : 13) + asMoves(a.move).reduce((e, m) => (m.at ?? e) + m.dur, 0)])); // (13 s: once through the longest mood, his idling, from where his walk has ended)
+    for (let t = 0; t <= last; t += 0.4) { drawStoryScene(ctx, s, t, side ? 960 : 720, 540); await tick(); }
+  }
+  // (the head beside a speaker's name: CelHead.tsx)
+  const head = HEADS[p.speaker]; if (head) { asked.add(String(CELS[head.key].a)); painted.add(String(CELS[head.key].a)); }
+  return asked;
+}
+/** what is asked for as a story of these pictures opens */
+async function opened(panels: readonly StoryPanel[]): Promise<Set<string>> { releaseStoryArt(); await tick(); asked = new Set(); warmStoryCast(panels); await tick(); return asked; }
+
+test('every picture of every story has asked for exactly the people it shows, and a story asks for all of it as it opens', async () => {
+  assert.ok(STORIES.length > 60, `${STORIES.length} stories`); let less = 0; const idle: string[] = [];
+  for (const [id, panels] of STORIES) {
+    const all = new Set<string>();
+    for (const [i, p] of panels.entries()) { const see = [...(await drawn(panels, i))].sort(), ask = [...(await opened([p]))].sort(); assert.deepEqual(ask, see, `${id}, picture ${i}: asked for (first), and drawn`); idle.push(...see.filter((c) => !painted.has(c)).map((c) => `${id} ${i}: ${c}`)); for (const c of see) all.add(c); }
+    assert.deepEqual([...(await opened(panels))].sort(), [...all].sort(), id); if (all.size < 17) less++;
+  }
+  assert.deepEqual(idle, [], 'asked for, and nothing of it is ever seen');
+  assert.ok(less > 55, `${less} of ${STORIES.length} leave somebody out`);
+});
+test('a figure comes on whole: till every page of this picture is in, neither Pokey, his big face nor Meeca is drawn from one of them (ENG-STEPFOOT, 1-1: his face went and came with its expression)', async () => {
+  let two = 0;
+  for (const [id, panels] of STORIES) for (const [i, p] of panels.entries()) for (const a of p.scene.actors) {
+    const pages = onPages(a); if (pages.length < 2) continue; if (a.portrait) two++;
+    for (const late of pages) {
+      releaseStoryArt(); await tick(); held = late; painted = new Set(); const s = { ...p.scene, actors: [a] };
+      for (let t = 0; t <= 6; t += 0.5) { drawStoryScene(ctx, s, t, 720, 540); await tick(); }
+      assert.deepEqual([...painted].filter((c) => pages.includes(c)), [], `${id}, picture ${i}: ${late} is still on its way`); held = '';
+    }
+  }
+  assert.ok(two >= 2, `${two} big faces on two pages`); releaseStoryArt(); await tick();
+});
+test('and they are asked for in the order they come on', () => {
+  const mid = STORIES.find(([id]) => id === 'mid1')![1], her = mid.flatMap((p) => p.scene.actors).find((a) => a.kind === 'cel')!, on = castOf(mid);
+  assert.ok(on.indexOf(CELS[[her.seq![0].frame!].flat()[0]].a) > on.indexOf('dot-0'), on.join()); // (World 1's halfway scene: the two of them, and Meeca in her cell in its third picture)
+  for (const [id, panels] of STORIES) { const all = castOf(panels); for (let n = 1; n < panels.length; n++) assert.deepEqual(castOf(panels.slice(0, n)), all.slice(0, castOf(panels.slice(0, n)).length), id); }
+});

@@ -46,7 +46,7 @@ export const StagePanel: React.FC<{ view: StagePanelView; onTap: () => void }> =
   // the plates and the cast, warm while a panel is up; let go after
   useEffect(() => {
     preloadScenePlates(view.lines.map((p) => withWorldPlate(p.scene, true).plate));
-    warmStoryCast(); warmThornbark(view.lines);
+    warmStoryCast(view.lines); warmThornbark(view.lines);
     return () => releaseStoryArt();
   }, [view.lines]);
 
