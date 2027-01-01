@@ -19,8 +19,8 @@ for (const size of sizes.split(',')) {
   // (every world open; in each the first six stages done, with one to three stars, and the boss)
   await page.addInitScript(() => { const L = localStorage; L.setItem('sloth_howto_seen', '1'); L.setItem('sloth_coach_done', '1'); for (let w = 1; w <= 10; w++) { for (const m of [1, 2, 3, 4, 5, 6, 10]) L.setItem(`sloth_lvl_${w}-${m}`, JSON.stringify({ completed: true, stars: 1 + ((w * 7 + m * 3) % 3), highScore: 3000 + m * 50 * w, bestTime: 120 + ((m * 37) % 200) })); L.setItem(`sloth_story_w${w}`, '1'); } });
   await page.goto(`http://127.0.0.1:${port}/?lessons=off`, { timeout: 200000 });
-  await page.waitForSelector('.ttl-play', { timeout: 200000 });
-  for (let i = 0; i < 20 && !(await page.locator('.wm').count()); i++) { await page.evaluate(() => { const who = document.querySelectorAll('.mp-row button'); if (who.length > 1) who[1].click(); else document.querySelector('.ttl-leaf')?.click(); }); await page.waitForTimeout(700); }
+  await page.waitForSelector('.fr-play', { timeout: 200000 });
+  for (let i = 0; i < 20 && !(await page.locator('.wm').count()); i++) { await page.evaluate(() => { const who = document.querySelectorAll('.mp-row button'); if (who.length > 1) who[1].click(); else document.querySelector('.fr-door')?.click(); }); await page.waitForTimeout(700); }
   await page.waitForSelector('.wm-card', { timeout: 30000 }); await page.evaluate(() => document.fonts.ready);
   for (const w of worlds.split(',').map(Number)) {
     for (let i = 0; i < 24; i++) { const at = await page.evaluate(() => Number(/World (\d+)/.exec(document.querySelector('.wm-name').getAttribute('aria-label'))[1])); if (at === w) break; await page.evaluate((to) => document.querySelector(`.wm-arrow[aria-label="${to}"]`).click(), at < w ? 'Next world' : 'Previous world'); await page.waitForTimeout(120); }

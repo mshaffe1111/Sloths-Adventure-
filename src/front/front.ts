@@ -14,7 +14,7 @@ import { slabBox, strokesAt } from './name.ts';
 import CAST_ from '../assets/front/cast.json';
 import GROUNDS from '../assets/front/grounds.json';
 import { air, ink, lit, shadow } from './light.ts';
-import { FIELD, GROUP, layout, type Box, type Layout } from './layout.ts';
+import { FIELD, GROUP, fromName, layout, type Box, type Layout } from './layout.ts';
 import { FRIEND, GUARDIAN, LAYERS, PAIR, PLACES, SNAIL, sceneOf, type Layer } from './places.ts';
 import { readState, type FrontState } from './state.ts';
 import type { FrontApi, FrontDoing } from './link.ts';
@@ -35,24 +35,29 @@ const at = (e: HTMLElement, b: Box) => { e.style.left = `${b.x}px`; e.style.top 
 // ---- pictures. `pic`: one the page shows as it is; `cut`: one that is drawn, made a bitmap from its file (from an <img> the first draw would unpack it again, on the main thread: ENG-W6A, 1-1) ----
 type Piece = HTMLImageElement | ImageBitmap;
 const pics = new Map<string, Promise<HTMLImageElement | null>>(), cuts = new Map<string, Promise<Piece | null>>();
+/** a picture's address: a file of its own, or (the test link) its place in a pack */
+const packs = new Map<string, Promise<Record<string, string>>>();
+const address = (name: string): string | Promise<string> => {
+  const u = __FRONT_PICS__[name] ?? ''; if (!u.startsWith('pack:')) return u;
+  const f = u.slice(5); if (!packs.has(f)) packs.set(f, fetch(f).then((r) => r.json()).catch(() => ({}))); return packs.get(f)!.then((p) => p[name] ?? '');
+};
 function pic(name: string): Promise<HTMLImageElement | null> {
   let p = pics.get(name);
   if (!p) {
-    p = new Promise((done) => {
-      const url = __FRONT_PICS__[name];
+    p = Promise.resolve(address(name)).then((url) => new Promise<HTMLImageElement | null>((done) => {
       if (!url) return done(null);
       const im = new Image();
       im.onload = () => { const ok = () => done(im); if (im.decode) im.decode().then(ok, ok); else ok(); };
       im.onerror = () => { pics.delete(name); done(null); };
       im.src = url;
-    });
+    }));
     pics.set(name, p);
   }
   return p;
 }
 function piece(name: string): Promise<Piece | null> {
   let p = cuts.get(name);
-  if (!p) { const url = __FRONT_PICS__[name]; p = !url ? Promise.resolve(null) : fetch(url).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => createImageBitmap(b)).catch(() => pic(name)); cuts.set(name, p); }
+  if (!p) { p = Promise.resolve(address(name)).then((url) => (!url ? null : url.startsWith('data:') ? pic(name) : fetch(url).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => createImageBitmap(b)).catch(() => pic(name)))); cuts.set(name, p); }
   return p;
 }
 /** drawn, and not needed before the next turn of the phone: the browser keeps its file */
@@ -90,6 +95,7 @@ function place(all = false): boolean {
   if (two) { const j = CAST[two.still], z = (two.h * s) / j.h, [x, y] = unit(two.x, two.y); at(pair, { x: x - j.ax * z, y: y - j.ay * z, w: j.w * z, h: j.h * z }); }
   else at(pair, { x: Math.round(px - k * 1.55), y: Math.round(py - k * 1.5), w: Math.round(k * 3.1), h: Math.round(k * 1.58) });
   at(name, { x: L.name.x - PAD, y: 0, w: L.name.w + 2 * PAD, h: L.name.y + L.name.h + PAD });
+  const nm = sceneOf(st).name; name.style.transform = nm.tilt ? `rotate(${nm.tilt}deg)` : ''; name.style.transformOrigin = `50% ${L.name.y}px`; log.style.display = sceneOf(st).log ? '' : 'none';
   at(ui, { x: 0, y: 0, w: W, h: H });
   ui.style.fontSize = `${L.label}px`;
   at(ub.sound, L.sound); at(ub.gear, L.gear); at(ub.start, L.sign); at(rowBox, L.row); L.doors.forEach((d, i) => at(ub.doors[i], d));
@@ -117,7 +123,7 @@ function words() {
   ub.sound.setAttribute('aria-label', n); ub.sound.title = n; ub.sound.setAttribute('aria-pressed', String(st.muted)); ub.sound.classList.toggle('off', st.muted); ub.sound.classList.toggle('wait', said.wait && !st.muted);
   put(q('[data-do=check]'), said.fresh ? 'New version ready: tap to refresh' : said.check); rowBox.classList.toggle('fresh', said.fresh);
 }
-function dress(e: Element) { for (const i of e.querySelectorAll<HTMLElement>('i[data-pic]')) { const u = __FRONT_PICS__[i.dataset.pic!]; if (u && !i.style.backgroundImage) i.style.backgroundImage = `url("${u}")`; } }
+function dress(e: Element) { for (const i of e.querySelectorAll<HTMLElement>('i[data-pic]')) { const u = address(i.dataset.pic!), put = (v: string) => { if (v && !i.style.backgroundImage) i.style.backgroundImage = `url("${v}")`; }; if (typeof u === 'string') put(u); else void u.then(put); } }
 ui.addEventListener('click', (e) => {
   const b = (e.target as Element).closest<HTMLElement>('[data-do]');
   if (!b || covered) return;
@@ -214,13 +220,20 @@ function layers() {
   list.forEach((l, i) => {
     const key = `${set}${i}`, to = l.z === 'front' ? fore : l.z === 'mid' ? midst : airy; seen.add(key);
     let cv = airs.get(key); if (!cv) { cv = document.createElement('canvas'); airs.set(key, cv); }
-    const own = l.pic[0] === '@', j = own ? null : CAST[l.pic], h = l.h * L.s, w = (l.w ?? (j ? (l.h * j.w) / j.h : l.h)) * L.s, [x, y] = unit(l.x, l.y);
+    const own = l.pic[0] === '@', j = own ? null : CAST[l.pic], N = fromName(L), z = l.to === 'name' ? N.s : L.s, spot = (ux: number, uy: number): [number, number] => (l.to === 'name' ? [N.x + ux * z, N.y + uy * z] : unit(ux, uy)), h = l.h * z, w = (l.w ?? (j ? (l.h * j.w) / j.h : l.h)) * z, [x, y] = spot(l.x, l.y);
     cv.className = `fr-soft fr-m-${l.move ?? 'none'}`; cv.dataset.live = '1'; if (cv.parentNode !== to) to.appendChild(cv);
-    at(cv, { x: x - w / 2, y: y - h, w, h }); cv.style.setProperty('--secs', `${l.secs ?? 12}s`); cv.style.setProperty('--by', l.move === 'breath' ? String(1 + (l.by ?? 0.01)) : l.move === 'sway' ? `${l.by ?? 2}deg` : `${(l.by ?? 20) * L.s}px`); cv.style.setProperty('--o', String(l.o ?? 1)); cv.style.animationDelay = `${-i * 3.7}s`;
+    at(cv, { x: x - w / 2, y: y - h, w, h }); cv.style.setProperty('--secs', `${l.secs ?? 12}s`); cv.style.setProperty('--by', l.move === 'breath' ? String(1 + (l.by ?? 0.01)) : l.move === 'sway' || l.move === 'swing' ? `${l.by ?? 2}deg` : `${(l.by ?? 20) * z}px`); cv.style.setProperty('--o', String(l.o ?? 1)); cv.style.animationDelay = `${-(l.at ?? i * 3.7)}s`; if (l.move === 'swing') { const [ox, oy] = spot(l.px ?? l.x, l.py ?? l.y - l.h); cv.style.transformOrigin = `${ox - (x - w / 2)}px ${oy - (y - h)}px`; }
     const tag = `${Math.round(w)}|${Math.round(h)}|${st.world}|${l.pic}`; if (cv.dataset.t === tag) { cv.classList.add('in'); return; } cv.dataset.t = tag;
-    if (own) { soft(cv, l.pic, air(st.world).glow); cv.classList.add('in'); } else void piece(l.pic).then((im) => { if (!im || cv!.dataset.t !== tag) return; cv!.width = im.width; cv!.height = im.height; cv!.getContext('2d')!.drawImage(im, 0, 0); cv!.classList.add('in'); letGo(l.pic); });
+    if (own) { soft(cv, l.pic, air(st.world).glow); cv.classList.add('in'); } else void piece(l.pic).then((im) => { if (!im || cv!.dataset.t !== tag) return; cv!.width = im.width; cv!.height = im.height; cv!.getContext('2d')!.drawImage(im, 0, 0); cv!.classList.add('in'); if (l.other?.length && !reduced) now_and_then(cv!, tag, im, l); else letGo(l.pic); });
   });
   for (const [k, cv] of airs) if (!seen.has(k)) { cv.remove(); airs.delete(k); }
+}
+/** eyes shut for a moment, a mouth that closes: one of its other stills for `hold` s, every `every` s or so, in its own place */
+async function now_and_then(cv: HTMLCanvasElement, tag: string, base: Piece, l: Layer) {
+  const all = (await Promise.all(l.other!.map(piece))).filter((p): p is Piece => !!p); let k = 0;
+  const put = (p: Piece) => { const g = cv.getContext('2d')!; g.clearRect(0, 0, cv.width, cv.height); g.drawImage(p, 0, 0, cv.width, cv.height); };
+  const turn = () => { if (cv.dataset.t !== tag || !cv.isConnected || !all.length) return; if (!hidden && !document.hidden) { put(all[k++ % all.length]); window.setTimeout(() => { if (cv.dataset.t === tag) put(base); }, (l.hold ?? 0.15) * 1000); } window.setTimeout(turn, ((l.every ?? 5) * (0.7 + 0.6 * ((k * 0.618) % 1)) + (l.hold ?? 0.15)) * 1000); };
+  window.setTimeout(turn, (l.every ?? 5) * 600);
 }
 /** a shaft of light, or a band of mist, in the world's own glow: small (it is soft), drawn once */
 function soft(cv: HTMLCanvasElement, what: string, glow: number[]) {
@@ -260,7 +273,7 @@ function drawName() {
     still.dataset.k = key; still.width = w; still.height = h;
     const g = still.getContext('2d')!; g.scale(D, D); g.translate(PAD, 0); g.imageSmoothingQuality = 'high';
     // (what it hangs from is above the screen: the vines run to its edge)
-    if (vine) for (const [u, m] of [[0.2, 1], [0.66, -1]]) { const vw = W * 0.075, vh = (vw * vine.height) / vine.width; for (let y = y0 + b.y + b.h * 0.3 - vh; y > -vh; y -= vh - 1) { g.save(); g.translate(b.x + b.w * u, y); g.scale(m, 1); g.drawImage(vine, -vw / 2, 0, vw, vh); g.restore(); } }
+    if (vine && sceneOf(st).name.vines) for (const [u, m] of [[0.2, 1], [0.66, -1]]) { const vw = W * 0.075, vh = (vw * vine.height) / vine.width; for (let y = y0 + b.y + b.h * 0.3 - vh; y > -vh; y -= vh - 1) { g.save(); g.translate(b.x + b.w * u, y); g.scale(m, 1); g.drawImage(vine, -vw / 2, 0, vw, vh); g.restore(); } }
     g.save(); g.shadowColor = 'rgba(10,6,2,.45)'; g.shadowBlur = 14 * D; g.shadowOffsetY = 5 * D; g.drawImage(slab, b.x, y0 + b.y, b.w, b.h); g.restore();
     // the name as it is scored in before the knife
     g.translate(0, y0); g.lineJoin = g.lineCap = 'round';
@@ -278,9 +291,10 @@ function drawName() {
 }
 function line(g: CanvasRenderingContext2D, lines: number[][], dx: number, dy: number) { g.beginPath(); for (const p of lines) { if (p.length < 4) continue; g.moveTo(p[0] + dx, p[1] + dy); for (let k = 2; k < p.length; k += 2) g.lineTo(p[k] + dx, p[k + 1] + dy); } g.stroke(); }
 let told = 0;
+const nameParts = () => { const n = sceneOf(st).name; return [n.log, n.letters, 'vine']; };
 /** carved: its pictures go (6 MB), and the page that is drawn stays; a turn of the phone asks for them again */
-function done() { slab = gold = vine = null; for (const k of ['namelog', 'name', 'vine', 'pokey', 'meeca']) letGo(k); still.width = still.height = mask.width = mask.height = 1; still.dataset.k = ''; }
-async function nameAgain() { const [a, b, c] = await Promise.all(['namelog', 'name', 'vine'].map(piece)); slab = a; gold = b; vine = c; drawName(); done(); }
+function done() { slab = gold = vine = null; for (const k of [...nameParts(), 'pokey', 'meeca']) letGo(k); still.width = still.height = mask.width = mask.height = 1; still.dataset.k = ''; }
+async function nameAgain() { const [a, b, c] = await Promise.all(nameParts().map(piece)); slab = a; gold = b; vine = c; drawName(); done(); }
 /** the knife goes as far as the game is in, never faster than a hand could, and never stands quite still while it waits */
 function carve(now: number) {
   carving = 0;
@@ -323,9 +337,13 @@ const api: FrontApi = {
   say(w) { Object.assign(said, w); if (w.muted !== undefined) st.muted = w.muted; words(); },
   refresh() {
     const n = readState(safe());
-    const same = JSON.stringify(n) === JSON.stringify(st), turned = n.world !== st.world; st = n; if (!same) { if (turned && !resting) void scene(); words(); if (L) people(); }
+    if (JSON.stringify(n) === JSON.stringify(st)) return;
+    const was = sceneOf(st), turned = n.world !== st.world || was !== sceneOf(n); st = n; words();
+    if (was.name.log !== sceneOf(st).name.log && cut === 1) void nameAgain();
+    if (turned && !resting && L) void scene();
+    if (L) people();
   },
-  show() { void api.wake(); hidden = false; root.style.display = ''; root.classList.remove('leave', 'quiet'); place(); ui.classList.add('in'); },
+  show() { void api.wake(); hidden = false; root.style.display = ''; root.classList.remove('leave', 'quiet'); if (place()) people(); ui.classList.add('in'); },
   hide() { hidden = true; root.style.display = 'none'; },
   leave() { root.classList.add('leave'); },
   rest() { if (!hidden) return; resting = true; for (const cv of [ground, near]) { cv.width = cv.height = 1; cv.dataset.k = ''; } },
@@ -353,8 +371,8 @@ async function open() {
   // (an address that leads straight into a level, or a tester's gate: the picture stands, its buttons don't)
   if (['autostart', 'fixture', 'ctest'].some((k) => asked.has(k)) || /ctest/.test(location.hash)) root.classList.add('quiet');
   place(); words(); requestAnimationFrame(carve); const grounds = scene();
-  const names = Promise.all([piece('namelog').then((i) => { slab = i; drawName(); name.classList.add('in'); }), piece('vine').then((i) => { vine = i; drawName(); })]);
-  await soonest(Promise.all([names, grounds, piece('name').then((i) => { gold = i; })]), 9000); in_(0.08);
+  const names = Promise.all([piece(nameParts()[0]).then((i) => { slab = i; drawName(); name.classList.add('in'); }), piece('vine').then((i) => { vine = i; drawName(); })]);
+  await soonest(Promise.all([names, grounds, piece(nameParts()[1]).then((i) => { gold = i; })]), 9000); in_(0.08);
   const fonts = document.fonts ? Promise.all(["400 20px 'FrontFun'", "700 16px 'FrontUi'"].map((f) => document.fonts.load(f).catch(() => 0))) : 0;
   const kit = Promise.all([...new Set([...ui.querySelectorAll<HTMLElement>('i[data-pic]')].map((i) => i.dataset.pic!))].map(pic));
   stands = true; const two = Promise.resolve(drawPair());

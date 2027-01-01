@@ -53,3 +53,5 @@ export function layout(W: number, H: number, i: Inset = { t: 0, r: 0, b: 0, l: 0
   const pw = cx0 - 8, s = Math.min(pw / G.w, (h - 4) / (G.foot - G.top));
   return out('side', { name, sign, board, icon, label, row, sound: box(8, 6, B, B), gear: box(60, 6, B, B), doors: [0, 1, 2, 3].map((k) => box(from(k), dy, wide[k], dh)), s, cx: x0 + pw / 2, foot: y0 + h });
 }
+/** the name log as a thing to hang from: its middle, its lower edge, and px a unit (1 at 412 x 785) */
+export const fromName = (L: Layout) => ({ x: L.name.x + L.name.w / 2, y: L.name.y + L.name.w * 0.479, s: L.name.w / 318 });

@@ -53,7 +53,8 @@ html, body { margin: 0; height: 100%; background: #0b1a13; }
 @keyframes fr-fly { 0%, 100% { opacity: 0; transform: none; } 30% { opacity: .9; } 50% { opacity: .15; transform: translate(14px, -18px); } 70% { opacity: .8; } }
 @media (prefers-reduced-motion: reduce) { #front .held::after, #front .fr-token.wait::before { animation: none; opacity: .7; } }
 /* what moves (scene.json): only ever its own layer, to and fro */
-.fr-m-drift, .fr-m-breath, .fr-m-sway, .fr-m-shaft, .fr-m-fall { will-change: transform, opacity; }
+#front .fr-soft.in.fr-m-swing { opacity: var(--o); animation: fr-sway var(--secs) ease-in-out infinite alternate; }
+.fr-m-drift, .fr-m-breath, .fr-m-sway, .fr-m-swing, .fr-m-shaft, .fr-m-fall { will-change: transform, opacity; }
 #front .fr-soft.in.fr-m-drift { opacity: var(--o); animation: fr-drift var(--secs) ease-in-out infinite alternate; } @keyframes fr-drift { from { transform: translateX(calc(var(--by) * -1)); } to { transform: translateX(var(--by)); } }
 #front .fr-soft.in.fr-m-breath { opacity: var(--o); transform-origin: 50% 100%; animation: fr-breath var(--secs) ease-in-out infinite alternate; } @keyframes fr-breath { to { transform: scaleY(var(--by)); } }
 #front .fr-soft.in.fr-m-sway { opacity: var(--o); transform-origin: 50% 100%; animation: fr-sway var(--secs) ease-in-out infinite alternate; } @keyframes fr-sway { from { transform: rotate(calc(var(--by) * -1)); } to { transform: rotate(var(--by)); } }

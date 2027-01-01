@@ -102,6 +102,9 @@ jobs:
         env:
           CLIPCHECK_OUT: clipcheck-out
         if: ${{ !cancelled() }}
+      # the front page, which is also the loading picture, stands still while it fills, is whole for who comes back, fits every width and lost no button (about a minute, its faults planted)
+      - run: node tools/perf/frontcheck.mjs
+        if: ${{ !cancelled() }}
       # the testers' text boxes stay above a phone keyboard (30-60% of the screen), with a planted failure (kbdcheck.mjs)
       - run: node tools/perf/kbdcheck.mjs | tee kbdcheck.log
         shell: bash
