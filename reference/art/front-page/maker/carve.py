@@ -19,9 +19,10 @@ def cut(im,m,w,up=0.,L=(-.62,-.60)):
     d=cv2.distanceTransform((m>127).astype(np.uint8),cv2.DIST_L2,5)/K; d=cv2.resize(d,(W,H),interpolation=cv2.INTER_AREA); a=cv2.resize(m.astype(np.float32)/255,(W,H),interpolation=cv2.INTER_AREA)
     z=-np.minimum(d,w*.5); zb=blur(z,.8); gx=cv2.Sobel(zb,cv2.CV_32F,1,0)/8; gy=cv2.Sobel(zb,cv2.CV_32F,0,1)/8; t=(gx*-L[0]+gy*-L[1]) # + = the wall that looks at the sun
     f=np.clip(d/(w*.5),0,1)[...,None]; g=np.random.default_rng(3).random((H//2,W//26)).astype(np.float32); g=cv2.resize(g,(W,H),interpolation=cv2.INTER_CUBIC)[...,None]
+    if w<16: t=blur(t,1.4)*.55
     sh,wall=np.array([.20,.085,.035]),np.array([1.,.84,.50]); c=sh+(wall-sh)*np.clip(.5+up+t*1.9,0,1)[...,None]; c=c*(.92+.16*g)*(1-f**3*.22)
     o=im.copy(); far=np.clip(blur(a,w*.26)*1.5,0,1); sx,sy=int(round(w*.10)),int(round(w*.13)); lip=np.clip(np.roll(np.roll(a,sx,1),sy,0)-a,0,1)[...,None]; o[...,:3]=o[...,:3]*(1-(far*(1-a)*.72)[...,None]); o[...,:3]+=(np.array([1.,.86,.64])-o[...,:3])*lip*.62
     e=np.clip(cv2.dilate(a,np.ones((3,3)))-a,0,1)[...,None]; o[...,:3]=o[...,:3]*(1-e*.55); o[...,:3]=o[...,:3]*(1-a[...,None])+c*a[...,None]; o[...,:3]=o[...,:3].clip(0,1); return o
 def name():
-    o=im.copy(); m,w=row('SLOTHS',2.5,3,165,975,182,164,.235,5); o=cut(o,m,w,.24); m,w=row('RAINFOREST ADVENTURES',1.9,3.6,125,1010,396,60,.245,6); return cut(o,m,w,.40)
+    o=im.copy(); m,w=row('SLOTHS',2.5,3,165,975,182,164,.235,5); o=cut(o,m,w,.24); m,w=row('RAINFOREST ADVENTURES',2.35,4.2,118,1016,396,58,.20,6); return cut(o,m,w,.40)
 if __name__=='__main__': o=name(); Image.fromarray((o*255).round().astype(np.uint8),'RGBA').save(sys.argv[1])

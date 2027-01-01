@@ -10,6 +10,7 @@ def glow(c,x,y,rx,ry,col,o,p=1.5): m=(np.clip(1-((XX-x)/rx)**2-((YY-y)/ry)**2,0,
 def noise(sd,gx,gy): return cv2.resize(np.random.default_rng(sd).random((gy,gx)).astype(np.float32),(W*Z,H*Z),interpolation=cv2.INTER_CUBIC)
 def fog(c,y,h,o,col,sd): m=(np.clip(1-((YY-y)/h)**2,0,1)**1.3*(.35+.9*noise(sd,8,26))*o).clip(0,1)[...,None]; c[:]=c*(1-m)+np.array(col,np.float32)*m
 def put(c,a,ab,to,k,deg=0,flip=False,soft=0,o=1.): # px ab of the picture at unit `to`; k units a px
+    if k*Z<.55: f_=max(k*Z*1.25,.02); f_=max(round(a.shape[1]*f_),8)/a.shape[1]; a=unpm(cv2.resize(pm(a),(round(a.shape[1]*f_),round(a.shape[0]*f_)),interpolation=cv2.INTER_AREA)); ab=(ab[0]*f_,ab[1]*f_); k=k/f_ # small things: made small first, so that no edge is jagged
     q=cv2.copyMakeBorder(pm(a),30,30,30,30,cv2.BORDER_CONSTANT,value=(0,0,0,0)); s=k*Z; co,si=np.cos(np.radians(deg))*s,np.sin(np.radians(deg))*s; f=-1 if flip else 1; M=np.array([[co*f,-si,0],[si*f,co,0]],np.float64); M[:,2]=np.array(to,float)*Z-M[:,:2]@(np.array(ab,float)+30); w=cv2.warpAffine(q,M,(W*Z,H*Z),flags=cv2.INTER_AREA if s<.8 else cv2.INTER_CUBIC,borderValue=0).clip(0,1)
     if soft: w=blur(w,soft)
     c[:]=w[...,:3]*o+c*(1-w[...,3:]*o); return w

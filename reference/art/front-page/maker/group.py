@@ -11,7 +11,7 @@ def friend(c,n,h,cx,foot,flip=False,dep=0.,deg=0,pic=None,soft=0,amt=1.,low=None
     if dep<.5 and not fly: yy,xx=YY,XX; m=(np.clip(1-((xx-cx-6)/(wd*.52))**2-((yy-foot+1)/(6+h*.03))**2,0,1)**.8*.5*(1-dep)); c*=(1-m)[...,None]
     lay_(c,z); return w
 def drawn(a): # the squirrel in our own hand: three flat tones a colour, our fur strokes, our thick line, inside lines too
-    b=cv2.resize(pm(a),None,fx=3,fy=3,interpolation=cv2.INTER_CUBIC).clip(0,1); al=np.clip((blur(b[...,3],3)-.5)*3+.5,0,1); q=unpm(b); u=(q[...,:3]*255).astype(np.uint8)
+    b=cv2.resize(pm(a),None,fx=3,fy=3,interpolation=cv2.INTER_CUBIC).clip(0,1); al=np.clip((blur((b[...,3]>.5).astype(np.float32),6)-.5)*3+.5,0,1); q=unpm(b); u=(q[...,:3]*255).astype(np.uint8)
     for _ in range(5): u=cv2.bilateralFilter(u,15,46,11)
     x=u.astype(np.float32)/255; l=lum(x); e=np.clip((blur(l,7)-l-.035)/.05,0,1)*(al>.6); hsv_=cv2.cvtColor(x,cv2.COLOR_RGB2HSV); cream=((hsv_[...,1]<.36)&(l>.60)).astype(np.float32); cream=blur(cream,2.5); red=((hsv_[...,0]<14)|(hsv_[...,0]>340))&(hsv_[...,1]>.42)&(l<.62); red=blur(red.astype(np.float32),1.5)
     t=np.clip((blur(l,4)-.34)/.46,0,1); t=np.floor(t*3.2)/3; t=blur(t.astype(np.float32),2.2)[...,None]; fur_=np.array((.60,.27,.10))*(1-t)+np.array((.95,.57,.24))*t; cr=np.array((.86,.68,.46))*(1-t)+np.array((1.,.93,.78))*t; c=fur_*(1-cream[...,None])+cr*cream[...,None]; c=c*(1-red[...,None]*.85)+x*red[...,None]*.85; o=np.dstack([c,al]).astype(np.float32); o=cv2.copyMakeBorder(o,30,30,30,30,cv2.BORDER_CONSTANT,value=(0,0,0,0)); e=cv2.copyMakeBorder(e.astype(np.float32),30,30,30,30,cv2.BORDER_CONSTANT,value=0)

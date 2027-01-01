@@ -10,7 +10,7 @@ def him(n='pr-s1',ext=150):
     bg=(a.min(2)>.90)&(np.ptp(a,2)<.10); logm=(yy<np.interp(xx[0],[0,350,600,735,896],[276,250,246,252,280])[None]); m=~bg&~logm; l2,_=nd.label(m); m=l2==(np.bincount(l2.ravel())[1:].argmax()+1); m=nd.binary_fill_holes(m); isl=bg&~logm; lb,k=nd.label(isl); e=np.unique(np.concatenate([lb[-1],lb[:,0],lb[:,-1],lb[300]])); sz=np.bincount(lb.ravel()); 
     for i in range(1,k+1):
         if i in e or sz[i]>500: m&=lb!=i
-    m=nd.binary_opening(m,iterations=2); al=np.clip((blur(nd.binary_erosion(m,iterations=1).astype(np.float32),1.5)-.3)/.45,0,1); ix=nd.distance_transform_edt(~nd.binary_erosion(m,iterations=3),return_distances=False,return_indices=True); w=nd.binary_erosion(m,iterations=3)[...,None]; q=np.where(w,a,a[ix[0],ix[1]]); p=np.dstack([q,al]).astype(np.float32)
+    m=nd.binary_opening(m,iterations=2); al=np.clip((blur(nd.binary_erosion(m,iterations=1).astype(np.float32),2.8)-.36)/.28,0,1); ix=nd.distance_transform_edt(~nd.binary_erosion(m,iterations=3),return_distances=False,return_indices=True); w=nd.binary_erosion(m,iterations=3)[...,None]; q=np.where(w,a,a[ix[0],ix[1]]); p=np.dstack([q,al]).astype(np.float32)
     p=cv2.copyMakeBorder(p,ext,0,0,140,cv2.BORDER_CONSTANT,value=(0,0,0,0)); y0=262+ext # the arm goes on upward from its row 262
     srow=p[y0:y0+1,590:900].copy()
     for y in range(0,y0): sh=(y0-y)*.10; M=np.array([[1,0,sh],[0,1,0]],np.float32); r=cv2.warpAffine(pm(srow),M,(310,1),flags=cv2.INTER_LINEAR,borderValue=0); p[y,590:900]=unpm(r)[0]
@@ -25,7 +25,7 @@ def her(n='mf-s1',out=(([(284,90),(300,104),(303,128),(400,110),(560,125),(560,0
     for q in out: cut|=reg(a.shape,q,.6)>.5
     m=~bg&~cut; l2,_=nd.label(m); m=l2==(np.bincount(l2.ravel())[1:].argmax()+1); m=nd.binary_fill_holes(m); lb,k=nd.label(bg); sz=np.bincount(lb.ravel()); e=np.unique(np.concatenate([lb[0],lb[-1],lb[:,0],lb[:,-1]]))
     for i in e[e>0]: m&=lb!=i
-    m=nd.binary_opening(m,iterations=3); al=np.clip((blur(nd.binary_erosion(m,iterations=1).astype(np.float32),1.5)-.3)/.45,0,1); w=nd.binary_erosion(m,iterations=3); ix=nd.distance_transform_edt(~w,return_distances=False,return_indices=True); return np.dstack([np.where(w[...,None],a,a[ix[0],ix[1]]),al]).astype(np.float32)
+    m=nd.binary_opening(m,iterations=3); al=np.clip((blur(nd.binary_erosion(m,iterations=1).astype(np.float32),2.8)-.36)/.28,0,1); w=nd.binary_erosion(m,iterations=3); ix=nd.distance_transform_edt(~w,return_distances=False,return_indices=True); return np.dstack([np.where(w[...,None],a,a[ix[0],ix[1]]),al]).astype(np.float32)
 if __name__=='__main__':
     p,cl,e=him(); o=np.zeros((1500,1900,3),np.float32)+np.array((.97,.83,.55)); o[:,900:]=(.20,.32,.24)
     for x in(0,900): h=pm(p); o[:h.shape[0],x:x+h.shape[1]]=h[...,:3]+o[:h.shape[0],x:x+h.shape[1]]*(1-h[...,3:])
