@@ -64,7 +64,7 @@ FAULT OF MINE, mended: the first hand waited for the browser after every touch; 
 
 Films: won.mp4 (ordinary, upright, 139 s, one continue; won.jpg), lost.mp4 (child on Easy, sideways, all three lives in 73 s; lost.jpg). words-at-320.jpg: the two new lines on a 320 x 568 phone, from a scratch build that is not pushed.
 
-## Built (Thu 12-31, evening): b3005bdb0047f0e7a96aadd551c06b68ed5ea598, one commit on the join cd6b8560d35a551c746e9f88060832d71909402a
+## Built (Thu 12-31, evening): 8fdf11ff4c2e641619ba63d4c6be9d8c634895d8, one commit on the join cd6b8560d35a551c746e9f88060832d71909402a
 Waits for Matt's yes. The words and the card as above; each of the two shouts has its own 4 s, so "jump" is never kept back by "wait". Where the ring is in a fist's reach (his foot; or from a ledge) it says "HIT THE GLOW!".
 On Easy only, his rings a quarter longer, with the chime and "NOW!". On Normal four whole fights, frame by frame, are the same with and without it (the shouts left out of the count).
 Seen on the built page at 320 x 568 and 390 x 844 both ways up: new-words-upright.jpg, new-words-sideways-and-title-568.jpg. "JUMP AT THE GLOW!" stands its 2 s, so it can outlast the ring by about a second.
