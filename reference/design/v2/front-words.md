@@ -125,6 +125,55 @@ Matt said nothing may be removed. So the six whose idea is not in the game keep 
 - **World 10 has no row.** Its stages are older and our papers name no game for them. 7-10, 8-10, 10-10: none either. 6-10: our papers say Fishing Derby, but the fight as built is our own, so I claim nothing.
 - **The old test must change with the page** (`aboutWords.test.ts`): it forbids Qix and Lemmings, counts 30 rows and wants "Some are still on their way."
 
+## 2. Who is missing in the satchel
+
+The satchel has 10 animals, 40 of the road, 10 guardians and Thornbark. **23 are missing: 11 persons, 12 creatures.** To paste: `front-words/who.json` (id, name, world, stage, card, story). Cards at most 12 words, stories at most 45, counted. Every one of them is new text for a list that says "Change them only with his OK": **Matt's yes before a release.**
+
+### Persons (a new row of their own, "People", before the animals)
+| Who | Opens with | Card | Story |
+|---|---|---|---|
+| **Pokey** | always | The slowest sloth in the canopy. He's on his way. | He once sat on the same vine for two days, and the squirrels put up a sign. He is never in a hurry and he has never stopped. When it thunders, he holds on with both hands. |
+| **Meeca** | always | The Heartbloom's keeper. She drops petals so he can follow. | She keeps the flower, the kettle and everybody in line, and if she's told you once, she's told you twice. The General took her before the tea was poured. She has been leaving petals ever since. |
+| **Dot** | always | A hummingbird with the mail. Late, and sorry about it. | Dot carries the letters, talks without breathing in, and has yet to be on time. She is usually saying sorry before she lands. Where a way is shut she goes around, because there's always a seam. |
+| **The Squirrels** | 1-1 | They put up the sign. It still says THE SLOTH. | They live under Pokey's old vine. The day he sat on it for two days without moving, they put up a sign with an arrow pointing up. They laughed when he left for the north. Nobody has taken down the sign. |
+| **Gruntlewick** | 2-1 | The village crier. He's still on Tuesday's flood warning. | Gruntlewick reads the news to the whole village, one word at a time. The flood came and went while he was on the word FLOOD. No one has the heart to tell him, and it would mean waiting until he's done. |
+| **The Mailman** | 2-1 | He has one package. It says URGENT on it. | He has been taking it to number nine since before the rains started. Dot offered to carry it. He said thank you, and held on tighter. He and Pokey nodded to each other on the path, and it took a while. |
+| **Grandma** | 3-6 | She kept the Heartbloom for fifty years. Her things are in ferns. | For fifty years the Heartbloom opened for her and for nobody else. Then it was Meeca's turn. The day they took Meeca, Pokey stood alone in the rain and could have sworn he saw an old sloth in a gardening apron. |
+| **Flicker** | 6-6 | A firefly. He's just passing, he says. | He saw Pokey's name on a tree in the orchids and has been behind him ever since. He says little and lights the next branch. He says he's just passing, too, and his light stutters when he says it. |
+| **The Snail** | 6-10 | He trained for it. | Pokey once sat and watched him win a race. They met again on the steps past the mangrove, where he went by on the left without a nod. He had a schedule. Pokey was proud of him. |
+| **The Statue Who Listens** | 7-5 | Ask it the way. It won't interrupt. | Pokey asked it the way up through the temple. It said nothing, and he thanked it for not interrupting. It was the longest talk he'd had in days, and he felt better after it. |
+| **Meeca's Grandpa** | 10-10 | He has retired. | He lost his wife in a storm, and built a fortress so that no one else could be lost. The armor is off now. He wears a rust-colored scarf, puts his feet up at tea, and is learning to knock. |
+
+- **Always** means open from the first minute.
+- **Meeca's Grandpa is a secret.** Until 10-10 there is no card, no shape and no count of him, exactly as with Thornbark.
+- **Grandma:** nothing here says more than the first scene and 3-6 do.
+- **Pell and the soldiers** have pages already. They can move over to "People".
+- **"Milo" is nobody:** it is the old name of Pokey's drawing in the code.
+
+### Creatures
+| Who | Opens with | Card | Story |
+|---|---|---|---|
+| **The Little Ones in the Reeds** | 2-3 | Tap the cage open. Walk slowly, and they all keep up. | Ducklings, otters and baby capybaras, shut up in reed cages and cross about it. Out of the cage, they walk home in a line behind Pokey. He has never been the fast one before, and he tries not to let it show. |
+| **The Heron in the Reeds** | 2-3 | When she looks up, get everybody into the reeds. | She isn't interested in Pokey, who wouldn't fit. Every so often she looks up and counts the small ones. If they all hold still in the reeds, she counts reeds, and goes back to her fish. |
+| **The Frogs Who Keep Step** | 3-3 | They hop when the giant steps. Hop when they hop. | The frogs live where the giant walks, so they learned its step: one footfall, one hop. When it stops they freeze, all in a row, looking straight ahead like stones. They have never once been late. |
+| **The Old Thorn** | 3-5 | Creep past. If both eyes open, run for a light. | The oldest vine in the grotto hangs asleep along the roof and hears everything. One eye open means it's wondering. Two means it has stopped wondering. It won't go near a lantern, and nobody has asked it why. |
+| **The Bat Who Wanted Company** | 3-9 | Hang down beside it and lift your thumb. | Everyone was running the other way, and the bat flapped in all their faces. Pokey hung down next to it and did nothing at all. It turned over, hung the way he did, and that was all it had wanted. |
+| **The Salamander Who Glows** | 3-9 | It can't see. Walk slowly, and it follows your footsteps. | It has lived in the dark so long that it goes by footsteps, and most of them are too quick for it. Pokey's weren't. He walked it home to its crack in the wall, and it lit up. |
+| **The Cub in the Collar** | 3-9 | Don't fight him. Climb back up and sit beside him. | A small jaguar in an iron collar, with the thorns on the inside. He jumped on Pokey because he was scared. Pokey climbed back up every time and sat next to him, until he lay down too. |
+| **The Patient Turtles** | 6-3 | She holds you, then she shivers. Go before she sinks. | Turtles don't mind being stood on, for a while. Then they shiver, which is turtle for that's enough. Later he found two of them in the dark under the great leaves. They had been sitting there the whole time, blinking. |
+| **The Great Stone Bird** | 7-2 | At the top, flick up and hang on. She does the rest. | She had slept on the gate at the top of the wall for longer than anyone had been counting. Pokey hung on. She opened her eyes, took one breath, and flew him past his whole climb from the outside. |
+| **The Seven Lights** | 8-4 | They nod off. Hop into a flower, and they're awake again. | Seven fireflies in a jar, all up past their bedtime. They nod off one by one, and each time it gets a little darker. Pokey took them home to bed, and then it was dark, and he had to get home himself. |
+| **The Light Sleepers** | 8-8 | Hop under them, and over they go. Roll them to bed. | A monkey, a cat and an owl, and not one of them is tired. They'll tell you so. Bump the branch, and they're over on their backs, asleep before the end of the sentence. Same cap, same bed. |
+| **The Moths as Big as Doors** | 8-9 | They come to any voice. Call from a branch, then move. | Whoever speaks in this wood gets a visit. A moth as big as a door comes down, has a look at who it was, and flies home. She isn't hunting. It's quiet out there, and somebody said something. |
+
+- **World 4 has only the Capuchin**, and that is right: I found nobody else there but the Sovereign.
+- **Not proposed:** passers-by who do nothing (beetles, birds, fish), the baby monkeys of 8-3 (they belong to The Catching Monkeys), the second shadow in 8-6 (the level itself never says who it is).
+- **The Heron in the Reeds** (2-3) watches; The Fishing Heron (6-3) carries him. Two cards, for they want two different things.
+
+### There, but wrong
+- **The Jaguar opens in the wrong world.** In 3-9 the small cub in the collar counts as "jaguar" in the code, so his card opens there and says "Three hits beat it". The cub cannot be beaten and must not be. The real jaguar is first met in 10-1. So: 3-9 opens The Cub in the Collar, and the Jaguar says World 10. READ in the code and in the built stages, not seen on a page.
+- **The Jumping Spider** is met nowhere any more; the code knows it already.
+
 ## 3. The group picture
 
 **The idea in the story's own words:** at the end everybody is invited to tea. This is the picture of that afternoon, and it fills up as he gets there.
@@ -178,3 +227,34 @@ In the story the guardians wear an iron collar until the song breaks them all at
 The guardian takes color the next time the front page opens after his stage, already done. Not as a show: the page stands still.
 
 **Not seen:** any still of this. Whether nine fit upright without covering a face, only the painting will tell.
+
+## 4. What no longer fits
+
+I read every line of the menus' own files, the medals, the guardians' tips and the cards after a stage. Most are true. These are not:
+
+| Where | Today | Why | New |
+|---|---|---|---|
+| New skill: leaf (SkillLearned.tsx:40) | Some drops need it from stage 4-7. | The leaf is needed from 4-2 on (skills.ts). | **Some drops need it from stage 4-2.** |
+| New skill: rope (the same line) | Ropes can show up from stage 1-4. | After 1-3 the next stage that has one is 2-2. | **The next rope is in stage 2-2.** |
+| The Sky Sovereign's tip (bossDefs.ts:323) | three sentences | The others have one or two short ones. | **Nobody has ever been above her. Ride her own wind up.** |
+| General Iron-Claw's tip (bossDefs.ts:329) | General Iron-Claw is the last giant. Jump his shocks and clubs ... | A list of seven body parts. | **The last one. Wait for the red glow, get out of the way, then hit back.** |
+| World 10 on the map | New look coming soon | It is a promise, and only the lead can say whether it still holds. | out, if nothing is planned |
+| How to Play, Guardians | Some are beaten that way, and some only needed somebody to work it out. | Nobody is beaten now but the General. | **Only the last one wants a fight. The others just needed somebody to work it out.** |
+| How to Play, Mega punch | Good for big animals and bosses. | The same reason. | **Good for big animals.** |
+| Pause menu and Settings | Jungle Cards. Meet every creature | In the satchel the same page is called Creatures. | one name everywhere: **Creatures. Everybody you have met** |
+| Stage cleared | Foes: 0 | Seen on 6-10: nobody to fight, and it looks like something missed. | do not show it at 0 |
+
+**Medals:** "Defeat General Iron-Claw" stays true. Guardian Friend says "get past", and that is good. I did not check that every medal can be earned. The ones to look at first are Friends Freed (cages stand only in 2-3 and 2-8) and Silk Shaker.
+
+**Names of the worlds:** the long lines under them in worldsData.ts ("sweet nectar pods", "Meeca is held captive!") and the guardians' titles ("Giant Spectral Bat") are old, but nothing shows them. They can stay or go.
+
+### What's ours
+All five lines are true. One is missing, the thing that is most our own. **A sixth, after the fourth:**
+> Nine guardians nobody has to beat. Each of them only needed something.
+
+### Our story: PROPOSALS, for Matt alone. Nothing is changed.
+All of it is still true as far as I can tell. Two things have happened since he wrote it, and only he can say whether they belong:
+1. After "Ten worlds grew around it ...": *"Somewhere along the way the guardians stopped being bosses. Now they mostly get company."*
+2. After "The very first stage ...": *"A lot of the levels began with an old game I love. There's a page for those."*
+
+The last line, "It just got bigger.", should stay the last line.

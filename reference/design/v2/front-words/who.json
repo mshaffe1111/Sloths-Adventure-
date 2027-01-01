@@ -1,0 +1,190 @@
+{
+ "people": [
+  {
+   "id": "pokey",
+   "name": "Pokey",
+   "world": 1,
+   "stage": "always",
+   "card": "The slowest sloth in the canopy. He's on his way.",
+   "story": "He once sat on the same vine for two days, and the squirrels put up a sign. He is never in a hurry and he has never stopped. When it thunders, he holds on with both hands."
+  },
+  {
+   "id": "meeca",
+   "name": "Meeca",
+   "world": 1,
+   "stage": "always",
+   "card": "The Heartbloom's keeper. She drops petals so he can follow.",
+   "story": "She keeps the flower, the kettle and everybody in line, and if she's told you once, she's told you twice. The General took her before the tea was poured. She has been leaving petals ever since."
+  },
+  {
+   "id": "dot",
+   "name": "Dot",
+   "world": 1,
+   "stage": "always",
+   "card": "A hummingbird with the mail. Late, and sorry about it.",
+   "story": "Dot carries the letters, talks without breathing in, and has yet to be on time. She is usually saying sorry before she lands. Where a way is shut she goes around, because there's always a seam."
+  },
+  {
+   "id": "squirrels",
+   "name": "The Squirrels",
+   "world": 1,
+   "stage": "1-1",
+   "card": "They put up the sign. It still says THE SLOTH.",
+   "story": "They live under Pokey's old vine. The day he sat on it for two days without moving, they put up a sign with an arrow pointing up. They laughed when he left for the north. Nobody has taken down the sign."
+  },
+  {
+   "id": "gruntlewick",
+   "name": "Gruntlewick",
+   "world": 2,
+   "stage": "2-1",
+   "card": "The village crier. He's still on Tuesday's flood warning.",
+   "story": "Gruntlewick reads the news to the whole village, one word at a time. The flood came and went while he was on the word FLOOD. No one has the heart to tell him, and it would mean waiting until he's done."
+  },
+  {
+   "id": "mailman",
+   "name": "The Mailman",
+   "world": 2,
+   "stage": "2-1",
+   "card": "He has one package. It says URGENT on it.",
+   "story": "He has been taking it to number nine since before the rains started. Dot offered to carry it. He said thank you, and held on tighter. He and Pokey nodded to each other on the path, and it took a while."
+  },
+  {
+   "id": "grandma",
+   "name": "Grandma",
+   "world": 3,
+   "stage": "3-6",
+   "card": "She kept the Heartbloom for fifty years. Her things are in ferns.",
+   "story": "For fifty years the Heartbloom opened for her and for nobody else. Then it was Meeca's turn. The day they took Meeca, Pokey stood alone in the rain and could have sworn he saw an old sloth in a gardening apron."
+  },
+  {
+   "id": "flicker",
+   "name": "Flicker",
+   "world": 6,
+   "stage": "6-6",
+   "card": "A firefly. He's just passing, he says.",
+   "story": "He saw Pokey's name on a tree in the orchids and has been behind him ever since. He says little and lights the next branch. He says he's just passing, too, and his light stutters when he says it."
+  },
+  {
+   "id": "snail",
+   "name": "The Snail",
+   "world": 6,
+   "stage": "6-10",
+   "card": "He trained for it.",
+   "story": "Pokey once sat and watched him win a race. They met again on the steps past the mangrove, where he went by on the left without a nod. He had a schedule. Pokey was proud of him."
+  },
+  {
+   "id": "quiet_statue",
+   "name": "The Statue Who Listens",
+   "world": 7,
+   "stage": "7-5",
+   "card": "Ask it the way. It won't interrupt.",
+   "story": "Pokey asked it the way up through the temple. It said nothing, and he thanked it for not interrupting. It was the longest talk he'd had in days, and he felt better after it."
+  },
+  {
+   "id": "grandfather",
+   "name": "Meeca's Grandpa",
+   "world": 10,
+   "stage": "10-10",
+   "card": "He has retired.",
+   "story": "He lost his wife in a storm, and built a fortress so that no one else could be lost. The armor is off now. He wears a rust-colored scarf, puts his feet up at tea, and is learning to knock."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "reed_little_ones",
+   "name": "The Little Ones in the Reeds",
+   "world": 2,
+   "stage": "2-3",
+   "card": "Tap the cage open. Walk slowly, and they all keep up.",
+   "story": "Ducklings, otters and baby capybaras, shut up in reed cages and cross about it. Out of the cage, they walk home in a line behind Pokey. He has never been the fast one before, and he tries not to let it show."
+  },
+  {
+   "id": "reed_heron",
+   "name": "The Heron in the Reeds",
+   "world": 2,
+   "stage": "2-3",
+   "card": "When she looks up, get everybody into the reeds.",
+   "story": "She isn't interested in Pokey, who wouldn't fit. Every so often she looks up and counts the small ones. If they all hold still in the reeds, she counts reeds, and goes back to her fish."
+  },
+  {
+   "id": "frog_line",
+   "name": "The Frogs Who Keep Step",
+   "world": 3,
+   "stage": "3-3",
+   "card": "They hop when the giant steps. Hop when they hop.",
+   "story": "The frogs live where the giant walks, so they learned its step: one footfall, one hop. When it stops they freeze, all in a row, looking straight ahead like stones. They have never once been late."
+  },
+  {
+   "id": "old_thorn",
+   "name": "The Old Thorn",
+   "world": 3,
+   "stage": "3-5",
+   "card": "Creep past. If both eyes open, run for a light.",
+   "story": "The oldest vine in the grotto hangs asleep along the roof and hears everything. One eye open means it's wondering. Two means it has stopped wondering. It won't go near a lantern, and nobody has asked it why."
+  },
+  {
+   "id": "lonely_bat",
+   "name": "The Bat Who Wanted Company",
+   "world": 3,
+   "stage": "3-9",
+   "card": "Hang down beside it and lift your thumb.",
+   "story": "Everyone was running the other way, and the bat flapped in all their faces. Pokey hung down next to it and did nothing at all. It turned over, hung the way he did, and that was all it had wanted."
+  },
+  {
+   "id": "cave_salamander",
+   "name": "The Salamander Who Glows",
+   "world": 3,
+   "stage": "3-9",
+   "card": "It can't see. Walk slowly, and it follows your footsteps.",
+   "story": "It has lived in the dark so long that it goes by footsteps, and most of them are too quick for it. Pokey's weren't. He walked it home to its crack in the wall, and it lit up."
+  },
+  {
+   "id": "collared_cub",
+   "name": "The Cub in the Collar",
+   "world": 3,
+   "stage": "3-9",
+   "card": "Don't fight him. Climb back up and sit beside him.",
+   "story": "A small jaguar in an iron collar, with the thorns on the inside. He jumped on Pokey because he was scared. Pokey climbed back up every time and sat next to him, until he lay down too."
+  },
+  {
+   "id": "patient_turtles",
+   "name": "The Patient Turtles",
+   "world": 6,
+   "stage": "6-3",
+   "card": "She holds you, then she shivers. Go before she sinks.",
+   "story": "Turtles don't mind being stood on, for a while. Then they shiver, which is turtle for that's enough. Later he found two of them in the dark under the great leaves. They had been sitting there the whole time, blinking."
+  },
+  {
+   "id": "great_stone_bird",
+   "name": "The Great Stone Bird",
+   "world": 7,
+   "stage": "7-2",
+   "card": "At the top, flick up and hang on. She does the rest.",
+   "story": "She had slept on the gate at the top of the wall for longer than anyone had been counting. Pokey hung on. She opened her eyes, took one breath, and flew him past his whole climb from the outside."
+  },
+  {
+   "id": "seven_lights",
+   "name": "The Seven Lights",
+   "world": 8,
+   "stage": "8-4",
+   "card": "They nod off. Hop into a flower, and they're awake again.",
+   "story": "Seven fireflies in a jar, all up past their bedtime. They nod off one by one, and each time it gets a little darker. Pokey took them home to bed, and then it was dark, and he had to get home himself."
+  },
+  {
+   "id": "light_sleepers",
+   "name": "The Light Sleepers",
+   "world": 8,
+   "stage": "8-8",
+   "card": "Hop under them, and over they go. Roll them to bed.",
+   "story": "A monkey, a cat and an owl, and not one of them is tired. They'll tell you so. Bump the branch, and they're over on their backs, asleep before the end of the sentence. Same cap, same bed."
+  },
+  {
+   "id": "door_moths",
+   "name": "The Moths as Big as Doors",
+   "world": 8,
+   "stage": "8-9",
+   "card": "They come to any voice. Call from a branch, then move.",
+   "story": "Whoever speaks in this wood gets a visit. A moth as big as a door comes down, has a look at who it was, and flies home. She isn't hunting. It's quiet out there, and somebody said something."
+  }
+ ]
+}
