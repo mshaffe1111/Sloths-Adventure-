@@ -216,4 +216,6 @@ The name cut into the wood for the page: front-page/name/name.webp (900x450, on 
 New way: each of the two ALONE on white, from our REAL whole drawings (front-page/order/real-*.png, REAL.md), only the pose changed; joined here by maker/asis.py (22 upright, 23 sideways show it with the real two as they are, $0). The two on the log: order/SITTING.md. Judging: order/PICKING.md, order/check.py.
 The group photograph, second go: 21 (maker/group.py); the two in it are a stand-in.
 LESSON: search our own sheets (reference/animation-sheets/) for a whole drawing BEFORE gluing one together.
-
+3:19 PM: the painted page stands: front-page/24, 25, 26 (new player), 27 (the group photograph with the painted pair). Picks: pr-s1, fg-s2 (her open paw is mine, maker/face.py), cr-s1 (his crown is mine), sp-s2 (tail taken off), sm-s1, va-s2; all on claude/practical-hopper-ddpvwh under front-page/tries.
+Matt has seen 24 and 25 (3:08 PM, still with the old mist) and has not answered. Pieces for FRONT: front-page/pieces/ with PLACES.md; into the game only on his yes.
+OPEN: 27 sideways, small phone, ten worlds, with only some friends met; its pieces; 667x375 and 568x320 of the new page.

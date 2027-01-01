@@ -1,0 +1,21 @@
+# The new player's page in pieces, for scene.json (ART-W6, for FRONT). Goes into the game only on Matt's yes.
+
+Look it must have: ../24-the-painted-two.jpg (412x785), ../25-the-painted-two-sideways.jpg (844x390), ../26 (360x640).
+pieces.json holds x (middle), y (foot), h and the file's size for each piece, UPRIGHT, in your units. Worked out from your layout.ts (t-front fff5e9269e or later), NOT tried on your page.
+
+ground: m-up.webp (756x1404), m-side.webp (1400x700): your fields 560x1040 and 1120x560. Hill, tower, General, stone giant, dragon are IN it. people false, log false, pair null, vines false.
+name tilt: up +3, side -3.
+
+| order, back to front | to | upright | sideways | moves |
+|---|---|---|---|---|
+| m-two-up / m-two-side | name, mid (behind the log) | pieces.json | pieces.json | swing by 1.6, secs 3.4, px 76 py -97 / px -97 py -100. other: -peek (he opens one eye), -blink (she) |
+| m-king (other: -blink) | board, mid | pieces.json | x 464, y 456, h 123 | breath |
+| the name log, its letters | | | | may dip 0.3 with the swing |
+| m-claws-up / m-claws-side | name, front | pieces.json | pieces.json | none: they hold still |
+| m-squirrel | name, front | pieces.json | x -24, y -98, h 34.5, mirrored | breath |
+| m-dot | name, front | pieces.json | x -425, y -5, h 72, mirrored | drift, up and down if you can |
+| m-petal | board | page px 238,476 214,412 96,426 80,406 70,418 116,400 | page px 292,168 246,158 214,170 | drift toward the hill (left, a little up) |
+| m-leaves | top edge of the SCREEN, behind the log | full width | twice, side by side | none |
+| m-fern | board, front | x -49 y 786 h 259; x 485 y 805 h 226 mirrored | four, see 25 | sway 1 |
+
+Needed for the first look: ground 18 KB, the two 45, the king 11, claws 3, leaves 18, fern 20, Dot 9, squirrel 4, name 27: about 155 KB without the name log. The peek and blink pictures can come later.
