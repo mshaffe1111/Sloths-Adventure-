@@ -293,7 +293,7 @@ import {
 import { drawJaguar, drawBoa, drawCaiman, drawTayra } from './predators.ts';
 import { drawEntrance, ENTRANCE_LONG, entranceBeat, takeEntranceLength } from './bossEntrance.ts';
 import { drawLairBack, drawLairFront, drawLairObjects, drawLairWorld, lairOwnsScene } from './lairArt.ts';
-import { EASY_OPEN_MUL, bodyHurts, hazardBox, interruptBoss, stepBoss, stepHazards, vulnerability, weakOpen, weakRect } from './bossAI.ts';
+import { AIM, EASY_OPEN_MUL, aimWords, bodyHurts, hazardBox, interruptBoss, stepBoss, stepHazards, vulnerability, weakOpen, weakRect } from './bossAI.ts';
 import type { BossCtx, BossDef, BossHazard } from './bossAI.ts';
 import { bossDefFor } from './bossDefs.ts';
 import { hitLabel, hitsLeft } from './bossHits.ts';
@@ -784,6 +784,9 @@ export class GameEngine {
   private slowMoBy: 'freeze' | null = null;
   private bossSig = '';
   private clangCd = 0;
+  /** what a blow on a boss's hide said last (each of its words by itself: when), and the words that stand now (sayAim) */
+  private aimSaid = new Map<string, number>();
+  private aimUp: FloatingText | null = null;
   /** seconds the player is stuck in web or goo (he runs slower) */
   private slowTimer = 0;
   private minionSeq = 0;
@@ -1765,6 +1768,7 @@ export class GameEngine {
     this.fightWon = false;
     this.arenaHazards.clear();
     if (this.boss) this.bossDef = bossDefFor(config.worldIndex);
+    if (this.boss && this.easy && this.bossDef?.easyCue) this.bossDef = { ...this.bossDef, openCue: true };
     // Easy (difficulty.ts): a guardian takes about two thirds as many hits, each hit worth the same, and warns a little longer (tellMul)
     if (this.boss && this.bossDef?.hits && this.easy) {
       const per = this.boss.maxHp / this.bossDef.hits;
@@ -5431,6 +5435,8 @@ export class GameEngine {
     if (guideWas && this.bossGuideUp && br.state === 'tell' && prevState !== 'tell' && this.guideN === guideN) this.clearGuide();
     // (a warning said in a wind-up goes when that attack is over: "stay down" is not left up once the sweep has passed)
     else if (guideWas && this.bossGuideUp && this.bossGuideIn === 'tell' && prevState === 'act' && br.state !== 'act' && this.guideN === guideN) this.clearGuide();
+    // ("wait" is over the moment there is something to hit)
+    if (this.aimUp && this.aimUp.text === def.aimText && weakOpen(b, def)) this.aimUp.life = 0;
     // the opening begins: a chime, and for a giant with a glowing spot a NOW! over it (a crash already says DIZZY!, CAUGHT! ...), so the
     // moment is heard and seen wherever the eye is
     if (def.openCue && !wasOpen && weakOpen(b, def) && b.phase === prevPhase) {
@@ -6447,7 +6453,7 @@ export class GameEngine {
         this.spawnSparkBurst(cp.x, cp.y, '#e2e8f0');
         if (this.clangCd <= 0) {
           this.clangCd = 0.6;
-          this.addFloatingText(def?.aimText ?? 'TOO TOUGH! AIM HIGH', cp.x, cp.y - 30, '#cbd5e1');
+          this.sayAim(weakOpen(b, def ?? undefined) ? aimWords(wr, this.player.grounded ? this.player.y : this.currentStage.arena?.floor ?? 560) : def?.aimText ?? 'TOO TOUGH! AIM HIGH', cp.x, cp.y - 30);
         }
         return;
       }
@@ -6526,6 +6532,15 @@ export class GameEngine {
       this.addFloatingText(hitLabel(leftBefore, hitsLeft(b.hp, b.maxHp, this.bossHits), crit, pts), wr.x + wr.w / 2, wr.y - 12, crit ? '#fb923c' : '#facc15');
     } else this.addFloatingText(`+${pts}`, b.x, b.y - b.height * 0.7, crit ? '#fb923c' : '#facc15');
     if (b.hp <= 0) this.startBossDeath(b);
+  }
+
+  /** the words over a blow on his hide: the first time at once, then the same ones not again for AIM.every s, and one at a time (the spark and the clang are the blow's own, every time) */
+  private sayAim(text: string, x: number, y: number) {
+    if (this.gameTime - (this.aimSaid.get(text) ?? -Infinity) < AIM.every) return;
+    this.aimSaid.set(text, this.gameTime);
+    if (this.aimUp) this.aimUp.life = 0;
+    this.addFloatingText(text, x, y, '#fde047', AIM.life);
+    this.aimUp = this.floatingTexts[this.floatingTexts.length - 1] ?? null;
   }
 
   /** a boss with a stun cap (the Sovereign) shakes off a daze once it has taken that much: a moment to see the hit land, then up */

@@ -16,7 +16,7 @@ export const BOSS_CARD_TEXT: Readonly<Record<number, string>> = {
   5: 'Jump the venom, then hit what glows.',
   6: 'Low sweep, jump. High swipe, duck.',
   8: 'Low rings, jump. High rings, stay down.',
-  10: 'The last giant. Hit whatever glows!',
+  10: 'The last giant. Jump and hit whatever glows!',
   11: 'His eyes go red? Back to the old roots.',
 };
 
