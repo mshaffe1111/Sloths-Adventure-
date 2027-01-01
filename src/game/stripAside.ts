@@ -7,8 +7,9 @@
  * THE SAME PICTURE, PX FOR PX. The browser does not shrink an <img> as it is asked to ('high'): it halves it first where it is drawn at a
  * half or under, then draws that plain ('low'). A bitmap drawn 'high' is resampled another way (up to a whole step of 255 apart on a
  * leaf's edge), so a bitmap is drawn here by the <img>'s own road: 'low', from its half where the <img> would be. Proven on every strip at
- * the sizes it is cut (tools/perf/asidecheck.mjs: 0 px differ). An odd side has no exact half on a canvas: those are drawn from the <img>,
- * as before; so is everything where there is no createImageBitmap or the fetch fails.
+ * the sizes it is cut (tools/perf/asidecheck.mjs: 0 px differ). An odd side's half rounds up, and is drawn with 'copy' (ENG-W6A, 1-1: until then
+ * those strips were drawn from the <img>, and unpacked here after all, 130 to 400 ms of a start). Smaller than a quarter it is the <img> itself, as before;
+ * so is everything where there is no createImageBitmap or the fetch fails.
  */
 
 interface Aside { bm: ImageBitmap; half: HTMLCanvasElement | null; used: number }
@@ -78,23 +79,34 @@ export function letAsideGo(img: object | null | undefined): void {
   asides.delete(img as HTMLImageElement);
 }
 
-/** the road an <img> of W x H drawn w x h device px takes: as it is, from its half, or one there is no copy of (its quarter, an odd half) */
+/** widths whose half the browser rounds its own way: a few px stood up to 16 steps of 255 apart (asidecheck.mjs, which finds the next one; an even width never does) */
+const ROUGH = new Set([2677, 3637]);
+/** the road an <img> of W x H drawn w x h device px takes: as it is, from its half, or one there is no copy of (its quarter) */
 export function roadOf(W: number, H: number, w: number, h: number): 'whole' | 'half' | 'img' {
-  if (W < 2 * w || H < 2 * h) return 'whole';
-  return W % 2 || H % 2 || (W >= 4 * w && H >= 4 * h) ? 'img' : 'half';
+  const level = levelOf(W, H, w, h);
+  return level === 0 ? 'whole' : level === 1 && !ROUGH.has(W) ? 'half' : 'img';
+}
+/** how often the browser halves a picture of W x H drawn w x h device px before it draws it: as long as the half still covers it */
+function levelOf(W: number, H: number, w: number, h: number): number {
+  const tw = Math.max(1, Math.round(w)), th = Math.max(1, Math.round(h));
+  let l = 0;
+  while (l < 12 && Math.ceil(W / 2 ** (l + 1)) >= tw && Math.ceil(H / 2 ** (l + 1)) >= th) l++;
+  return l;
 }
 /** the half this draw will ask for made now (a turn of its own: about 20 ms); false: there was nothing to make */
 export function makeHalf(img: object, w: number, h: number): boolean {
   const a = asides.get(img as HTMLImageElement);
   if (!a || a.half || roadOf(a.bm.width, a.bm.height, w, h) !== 'half') return false;
-  const cv = document.createElement('canvas');
-  cv.width = a.bm.width / 2;
-  cv.height = a.bm.height / 2;
+  const { width: W, height: H } = a.bm, cv = document.createElement('canvas');
+  cv.width = Math.ceil(W / 2);
+  cv.height = Math.ceil(H / 2);
   const g = cv.getContext('2d');
   if (!g) return false;
   g.imageSmoothingEnabled = true;
   g.imageSmoothingQuality = 'low';
-  g.drawImage(a.bm, 0, 0, a.bm.width, a.bm.height, 0, 0, cv.width, cv.height);
+  // (an odd side without 'copy' comes out up to 36 steps of 255 off; an even one with it, every other px one step off)
+  if (W % 2 || H % 2) g.globalCompositeOperation = 'copy';
+  g.drawImage(a.bm, 0, 0, W, H, 0, 0, cv.width, cv.height);
   a.half = cv;
   return true;
 }
