@@ -235,19 +235,23 @@ function layers() {
     cv.className = `fr-soft fr-m-${l.move ?? 'none'}`; cv.dataset.live = '1'; { const before = last.get(to), next = before ? before.nextElementSibling : to.querySelector('canvas[data-live]'); if (cv.parentNode !== to || (next !== cv && cv.previousElementSibling !== before)) before ? before.after(cv) : to.insertBefore(cv, next); last.set(to, cv); }
     at(cv, { x: x - w / 2, y: y - h, w, h }); cv.style.setProperty('--secs', `${l.secs ?? 12}s`); cv.style.setProperty('--by', l.move === 'breath' ? String(1 + (l.by ?? 0.01)) : l.move === 'sway' || l.move === 'swing' ? `${l.by ?? 2}deg` : `${(l.by ?? 20) * z}px`); cv.style.setProperty('--o', String(l.o ?? 1)); cv.style.setProperty('--lean', `${l.lean ?? 0}deg`); cv.style.transform = l.lean ? `rotate(${l.lean}deg)` : ''; cv.style.animationDelay = `${-(l.at ?? i * 3.7)}s`; if (l.move === 'swing') { const [ox, oy] = spot(l.px ?? l.x, l.py ?? l.y - l.h); cv.style.transformOrigin = `${ox - (x - w / 2)}px ${oy - (y - h)}px`; }
     const tag = `${Math.round(w)}|${Math.round(h)}|${own ? st.world : ''}|${l.pic}`; if (cv.dataset.t === tag) { if (cv.dataset.on) cv.classList.add('in'); else fresh.push(cv); return; } cv.dataset.t = tag; delete cv.dataset.on; fresh.push(cv);
-    if (own) { soft(cv, l.pic, air(st.world).glow); cv.dataset.on = '1'; } else coming.push(piece(l.pic).then((im) => { if (!im || cv!.dataset.t !== tag) return letGo(l.pic); cv!.width = im.width; cv!.height = im.height; const g = cv!.getContext('2d')!; if (l.flip) { g.translate(im.width, 0); g.scale(-1, 1); } g.drawImage(im, 0, 0); if (l.sunk) { const e = g.createLinearGradient(0, 0, 0, im.height); for (const [t, a] of [[0.66, 0], [0.8, 0.45], [0.93, 1]]) e.addColorStop(t, `rgba(0,0,0,${a})`); g.globalCompositeOperation = 'destination-out'; g.fillStyle = e; g.fillRect(0, 0, im.width, im.height); } cv!.dataset.on = '1'; if (l.other?.length && !reduced) now_and_then(cv!, tag, im, l); else letGo(l.pic); }));
+    if (own) { soft(cv, l.pic, air(st.world).glow); cv.dataset.on = '1'; } else coming.push(piece(l.pic).then((im) => { if (!im || cv!.dataset.t !== tag) return letGo(l.pic); cv!.width = im.width; cv!.height = im.height; stand(cv!, im, l); cv!.dataset.on = '1'; if (l.other?.length && !reduced) now_and_then(cv!, tag, im, l); else letGo(l.pic); }));
   });
   // (all of them at once: nobody pops in one by one)
   const show = () => fresh.forEach((cv) => { if (cv.dataset.on) cv.classList.add('in'); }); whole = soonest(Promise.all(coming), 12000).then(show); void Promise.all(coming).then(show);
   for (const [k, cv] of airs) if (!seen.has(k)) { cv.remove(); airs.delete(k); }
+}
+/** a figure on its canvas, every one of its pictures alike: mirrored, its foot gone off (one that blinked was rubbed out instead, 1-1) */
+function stand(cv: HTMLCanvasElement, im: Piece, l: Layer) {
+  const g = cv.getContext('2d')!, w = cv.width, h = cv.height; g.clearRect(0, 0, w, h); g.save(); if (l.flip) { g.translate(w, 0); g.scale(-1, 1); } g.drawImage(im, 0, 0, w, h);
+  if (l.sunk) { const e = g.createLinearGradient(0, 0, 0, h); for (const [t, a] of [[0.66, 0], [0.8, 0.45], [0.93, 1]]) e.addColorStop(t, `rgba(0,0,0,${a})`); g.globalCompositeOperation = 'destination-out'; g.fillStyle = e; g.fillRect(0, 0, w, h); } g.restore();
 }
 /** eyes shut for a moment, a mouth that closes: one of its other stills for `hold` s, every `every` s or so, in its own place */
 async function now_and_then(cv: HTMLCanvasElement, tag: string, base: Piece, l: Layer) {
   // (nobody waits for these: the game goes first)
   if (!api.ready) await new Promise((r) => window.addEventListener('sloth-front-ready', r, { once: true }));
   const all = (await Promise.all(l.other!.map(piece))).filter((p): p is Piece => !!p); let k = 0;
-  const put = (p: Piece) => { const g = cv.getContext('2d')!; g.clearRect(0, 0, cv.width, cv.height); g.drawImage(p, 0, 0, cv.width, cv.height); };
-  const turn = () => { if (cv.dataset.t !== tag || !cv.isConnected || !all.length) return [l.pic, ...l.other!].forEach(letGo); if (!hidden && !document.hidden) { put(all[k++ % all.length]); window.setTimeout(() => { if (cv.dataset.t === tag) put(base); }, (l.hold ?? 0.15) * 1000); } window.setTimeout(turn, ((l.every ?? 5) * (0.7 + 0.6 * ((k * 0.618) % 1)) + (l.hold ?? 0.15)) * 1000); };
+  const turn = () => { if (cv.dataset.t !== tag || !cv.isConnected || !all.length) return [l.pic, ...l.other!].forEach(letGo); if (!hidden && !document.hidden) { stand(cv, all[k++ % all.length], l); window.setTimeout(() => { if (cv.dataset.t === tag) stand(cv, base, l); }, (l.hold ?? 0.15) * 1000); } window.setTimeout(turn, ((l.every ?? 5) * (0.7 + 0.6 * ((k * 0.618) % 1)) + (l.hold ?? 0.15)) * 1000); };
   window.setTimeout(turn, (l.every ?? 5) * 600);
 }
 /** a shaft of light, or a band of mist, in the world's own glow: small (it is soft), drawn once */
