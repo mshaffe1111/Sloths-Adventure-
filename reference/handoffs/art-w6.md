@@ -4,6 +4,14 @@
 Branch `t-art-w6` only. Everything $0. Each picture goes to its level's helper as ONE commit on their newest hash; my branch only carries it (take the hash, never the carrier).
 
 
+## THE FRONT PAGE'S GROUP PICTURE, for 0.10.36 (Fri 1-1, 1:41 PM): `reference/art/front-page/`
+The brief: reference/handoffs/briefs-0101/FRONT-AND-MENUS.md on claude/practical-hopper-ddpvwh. The lead: "THIS IS IT"; Matt has still 4. FRONT builds it (t-front), W8-PITCH-1 says who and when (front-words.md, part 3, t-w8-pitch-1), MENUS the menus (t-menus).
+- **The row for FRONT**, each on the one before, on 358a72767b: 808cd23ac7, 690adf805f, bdd585a20e, 18f6bdae82, top `711f89d7ec8448f22dd037043fec4711c9318edc`: src/assets/front/ (21 pieces in a calm light, sunrise/ the same for the finished game, cast.json, places.json up, side and snail, worlds.json, namelog.webp), makers in tools/art/group/ (fig, prep, prep2, prep3, then bake.py; stills go2.py and side.py; ten worlds worlds.py). They name this session's scratch folder: change S in comp.py.
+- Stills 4, 5 upright, 7, 8 sideways, 9 to 12 the ten worlds. Stills 1, 2, 6 are older rounds.
+- **Paid for:** a mirrored piece has its light on the wrong side: bake it turned. A dark shape on a busy ground is a stain: the mist goes BEHIND it. A light painted into a still jumps when the clip takes over: one light in code over both.
+- **For MENUS:** three map discs and the chest, `a5cfd42be10497d59351e4b537070963f80bcc9c` on main a2c8b55527 (reference/art/map-discs/, tools/art/discs/).
+- Open: the real page, both; the short list of 20 see-through spots waits for the lead's word.
+
 ## CUT-OUTS, for 0.10.34 (Thu 12-31, 6:02 PM): `reference/art/general-paper/LIST.md`
 Three in a row on ENG-W6MUD's 89d4e7a246, all taken by the lead: `a447abba45c65e8bef1e4c2252a57cda526e7751` (the General without paper; eagle, harpy, jaguar, lava lizard), `c6accbd0e0af4ddaee916a6f455e51e404cfbd7e` (the eagles' heads), `eb69c5c7f66ac4bbb404ba2363847115dfd6b6bc` (the butler, his see-through paint).
 - Tools in tools/art/cutout/ (in the commits, not on this branch's own tree): `paper_off.py` (white paper left on), `holes.py` (holes eaten into light paint), `solid.py` (paint made see-through), `list.py` (asks every picture); the .txt beside each holds the arguments used. Look at every result on magenta AND green AND in the game: a tool cannot tell a web from a hole.
