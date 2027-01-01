@@ -43,6 +43,8 @@ NOT MINE, told to the lead
 
 - **clipcheck** (`tools/perf/clipcheck.mjs`, its walk rewritten for the new page): no breach. None of the thirteen known menu faults shows any more; `clipknown.json` is empty. **Whoever joins t-front asks it again on the joined page.** In GitHub's letters too: PASS, 1082 s.
 - **kbdcheck**: PASS.
+- **drawcheck**: PASS, 80 of 80 (40 places, both ways up), in two goes of 58 and 22: a time limit of mine cut the first one off. On this branch, before the last four lines for the pause page; the joined page is ENG-W6A's to ask.
+- **On the trial join** c1b2df43b (ENG-W6MUD): 77 of 77 proofs and menu tests, and the taps with `tapLift.ts` beside `menuTaps.ts`, none twice.
 - **Taps** (`tools/menus/taps.mjs`, `nav/menuTaps.ts`): with another finger lying on the glass Resume, the X and the boards of pause answered 0 of 30 times; now 72 of 72, both ways up. One finger alone, or a tenth of a second after a flick: all. A scroll that begins on a board: pressed 0 of 24, scrolled 24 of 24.
 
 ## Not checked
