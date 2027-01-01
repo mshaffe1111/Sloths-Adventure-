@@ -35,10 +35,11 @@ async function open(w, h, who, { order = 0, hash = '', plant = '', init = null }
   await p.addInitScript(([n, plant]) => {
     if (!location.host) return;
     if (n && !localStorage.getItem('sloth_lvl_1-1')) { let i = 0; for (let w = 1; w <= 10; w++) for (let j = 1; j <= 10; j++) if (i++ < n) localStorage.setItem(`sloth_lvl_${w}-${j}`, JSON.stringify({ completed: true, stars: 2, bestScore: 900, bestTime: 90 })); localStorage.setItem('sloth_difficulty', 'normal'); localStorage.setItem('sloth_howto_seen', '1'); }
-    const W = (window.__w = { seen: new Map(), moved: [], early: [], names: 0, frames: 0 });
+    const W = (window.__w = { came: new Map(), seen: new Map(), moved: [], early: [], names: 0, frames: 0 });
     /** everything that stands on the page, and whether it is seen (its own light and every one's above it) */
     window.__stand = () => [...document.querySelectorAll('#front img, #front canvas, #front button, .fr-ver, .fr-lb, .fr-play-t, .fr-door-ic')].map((e, i) => { let o = 1, on = true; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const s = getComputedStyle(n); o *= +s.opacity; if (s.display === 'none' || s.visibility === 'hidden') on = false; } const r = e.dataset.live ? { x: e.offsetLeft, y: e.offsetTop, width: e.offsetWidth, height: e.offsetHeight } : e.getBoundingClientRect(); /* (what drifts on purpose: the place it drifts about) */ return { k: e.dataset.front ?? e.dataset.do ?? `${String(e.className).split(' ')[0]}${e.id}${i}`, e, on: on && o > 0.03 && r.width > 0, o: e.dataset.live ? 1 : o, at: [r.x, r.y, r.width, r.height] }; });
     const look = () => {
+      for (const e of document.querySelectorAll('#front .fr-soft.in[data-live]')) if (!W.came.has(e)) W.came.set(e, [performance.now(), W.frames]);
       W.frames++; const all = window.__stand(), ground = all.find((x) => x.k.startsWith('fr-ground')), held = document.querySelector('.held');
       for (const x of all) { if (!x.on || (held && held.contains(x.e))) continue; if (/^fr-play-t/.test(x.k)) { /* (its words change as the game names the stage; its box is the button's) */ } const was = W.seen.get(x.e); if (!was) { W.seen.set(x.e, x.at); if (x.e.dataset.front && !(ground && ground.on)) W.early.push(x.k); } else if (x.at.some((v, i) => Math.abs(v - was[i]) > 0.5)) { W.moved.push(`${x.k} from ${was.map(Math.round)} to ${x.at.map(Math.round)} at ${Math.round(performance.now())} ms`); W.seen.set(x.e, x.at); } }
       W.names = Math.max(W.names, document.querySelectorAll('[aria-label="Sloths: Rainforest Adventures"]').length);
@@ -53,9 +54,9 @@ const ready = (p) => p.waitForFunction(() => window.__front?.ready, null, { time
 
 async function still(w, h, who, order, plant) {
   const p = await open(w, h, who, { order, plant }); await ready(p); await p.waitForTimeout(plant ? 2600 : 1800);
-  const r = await p.evaluate(() => ({ moved: __w.moved, early: __w.early, names: __w.names, seen: __w.seen.size })), id = `${w}x${h} ${who}`; await p.context().close();
+  const r = await p.evaluate(() => ({ moved: __w.moved, early: __w.early, names: __w.names, seen: __w.seen.size, came: [...__w.came.values()] })), id = `${w}x${h} ${who}`; await p.context().close();
   if (plant) return r.moved.length;
-  for (const m of r.moved.slice(0, 4)) say(`still ${id}: ${m}`); if (r.early.length) say(`still ${id}: seen before the ground: ${r.early}`); if (r.names !== 1) say(`still ${id}: ${r.names} names`); if (r.seen < 30) say(`still ${id}: only ${r.seen} things were seen`); for (const e of p.errs) say(`still ${id}: ${e}`);
+  for (const m of r.moved.slice(0, 4)) say(`still ${id}: ${m}`); if (r.early.length) say(`still ${id}: seen before the ground: ${r.early}`); if (r.names !== 1) say(`still ${id}: ${r.names} names`); const f = r.came.map((x) => x[1]), n = new Set(f).size; if (n > 1) say(`still ${id}: the figures pop in one after the other, in ${n} goes over ${Math.round(Math.max(...r.came.map((x) => x[0])) - Math.min(...r.came.map((x) => x[0])))} ms`); if (r.seen < 30) say(`still ${id}: only ${r.seen} things were seen`); for (const e of p.errs) say(`still ${id}: ${e}`);
 }
 /** the page as it stood, and as it stands in the first frame it is back */
 async function back(w, h, way, plant) {

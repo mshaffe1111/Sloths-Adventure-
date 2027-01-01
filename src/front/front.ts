@@ -71,7 +71,7 @@ const ground = el('canvas', 'fr-ground'), floor = el('div', 'fr-floor'), airy = 
 ground.classList.add('fr-soft'); near.classList.add('fr-soft');
 name.setAttribute('role', 'img'); name.setAttribute('aria-label', 'Sloths: Rainforest Adventures');
 pair.id = 'front-pair';
-const world = () => (GROUNDS as Record<string, { sky: number[]; shade: number[] }>)[st.world];
+const world = () => sceneOf(st).light ?? (GROUNDS as Record<string, { sky: number[]; shade: number[] }>)[st.world];
 const css = (c: number[], a = 1) => `rgba(${c.map((v) => Math.max(0, Math.min(255, v | 0))).join()},${a})`, mix = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t);
 
 // ---- the screen: its free size with the browser's bar SHOWN (svh), so that a bar that comes and goes moves nothing ----
@@ -220,18 +220,25 @@ function people() {
 
 // ---- what moves: a few soft layers, each on its own, moved by the browser alone (front.css fr-m-*): nothing is drawn again ----
 const airs = new Map<string, HTMLCanvasElement>();
+/** the layers last asked for, all drawn */
+let whole: Promise<unknown> = Promise.resolve();
 function layers() {
   const set = sceneOf(st).layers, list: Layer[] = (set && LAYERS[set]?.[L.way]) || [], seen = new Set<string>(), fit = sceneOf(st).fit?.[L.way], less = shrink(L, fit);
+  // (who stands there: whoever has come and has not gone yet)
+  const done = (k?: string) => !!k && st.done.includes(k), here = (l: Layer) => (!l.from || !!l.before || done(l.from)) && !done(l.till), last = new Map<Element, Element>(), coming: Promise<unknown>[] = [], fresh: HTMLCanvasElement[] = [];
   list.forEach((given, i) => {
-    let l = given; if (fit && l.hang && less < 1) { const X = (v: number) => fit.px + (v - fit.px) * less, Y = (v: number) => fit.py + (v - fit.py) * less; l = { ...l, x: X(l.x), y: Y(l.y), h: l.h * less, ...(l.w ? { w: l.w * less } : {}), ...(l.px !== undefined ? { px: X(l.px) } : {}), ...(l.py !== undefined ? { py: Y(l.py) } : {}) }; }
+    if (!here(given)) return;
+    let l = given; if (l.before && !done(l.from)) l = { ...l, pic: l.before }; if (l.steps) { const [x, y] = l.steps[(st.world || 10) - 1]; l = { ...l, x, y }; } if (fit && l.hang && less < 1) { const X = (v: number) => fit.px + (v - fit.px) * less, Y = (v: number) => fit.py + (v - fit.py) * less; l = { ...l, x: X(l.x), y: Y(l.y), h: l.h * less, ...(l.w ? { w: l.w * less } : {}), ...(l.px !== undefined ? { px: X(l.px) } : {}), ...(l.py !== undefined ? { py: Y(l.py) } : {}) }; }
     const key = `${set}${i}`, free = l.to === 'name' || l.to === 'screen', to = free && l.z !== 'back' ? (l.z === 'front' ? over : fore) : l.z === 'front' ? fore : l.z === 'mid' ? midst : airy; seen.add(key);
     let cv = airs.get(key); if (!cv) { cv = document.createElement('canvas'); airs.set(key, cv); }
-    const own = l.pic[0] === '@', j = own ? null : CAST[l.pic], N = fromName(L), z = l.to === 'name' ? N.s : l.to === 'screen' ? L.W / 100 : L.s, spot = (ux: number, uy: number): [number, number] => (l.to === 'screen' ? [ux * z, uy * z] : l.to === 'name' ? [N.x + ux * z, N.y + uy * z] : unit(ux, uy)), h = l.h * z, w = (l.w ?? (j ? (l.h * j.w) / j.h : l.h)) * z, [x, y] = spot(l.x, l.y);
-    cv.className = `fr-soft fr-m-${l.move ?? 'none'}`; cv.dataset.live = '1'; if (cv.parentNode !== to) to.appendChild(cv);
+    const own = l.pic[0] === '@', j = own ? null : CAST[l.pic], N = fromName(L), z = l.to === 'name' ? N.s : l.to === 'screen' ? L.W / 100 : l.to === 'ground' ? L.gs : L.s, spot = (ux: number, uy: number): [number, number] => (l.to === 'screen' ? [ux * z, uy * z] : l.to === 'ground' ? [L.cx + (ux - GROUP[L.way].mid) * z, L.gy + (FIELD[L.way][2] + uy - GROUP[L.way].feet) * z] : l.to === 'name' ? [N.x + ux * z, N.y + uy * z] : unit(ux, uy)), h = l.h * z, w = (l.w ?? (j ? (l.h * j.w) / j.h : l.h)) * z, [x, y] = spot(l.x, l.y);
+    cv.className = `fr-soft fr-m-${l.move ?? 'none'}`; cv.dataset.live = '1'; { const before = last.get(to), next = before ? before.nextElementSibling : to.querySelector('canvas[data-live]'); if (cv.parentNode !== to || (next !== cv && cv.previousElementSibling !== before)) before ? before.after(cv) : to.insertBefore(cv, next); last.set(to, cv); }
     at(cv, { x: x - w / 2, y: y - h, w, h }); cv.style.setProperty('--secs', `${l.secs ?? 12}s`); cv.style.setProperty('--by', l.move === 'breath' ? String(1 + (l.by ?? 0.01)) : l.move === 'sway' || l.move === 'swing' ? `${l.by ?? 2}deg` : `${(l.by ?? 20) * z}px`); cv.style.setProperty('--o', String(l.o ?? 1)); cv.style.setProperty('--lean', `${l.lean ?? 0}deg`); cv.style.transform = l.lean ? `rotate(${l.lean}deg)` : ''; cv.style.animationDelay = `${-(l.at ?? i * 3.7)}s`; if (l.move === 'swing') { const [ox, oy] = spot(l.px ?? l.x, l.py ?? l.y - l.h); cv.style.transformOrigin = `${ox - (x - w / 2)}px ${oy - (y - h)}px`; }
-    const tag = `${Math.round(w)}|${Math.round(h)}|${st.world}|${l.pic}`; if (cv.dataset.t === tag) { cv.classList.add('in'); return; } cv.dataset.t = tag;
-    if (own) { soft(cv, l.pic, air(st.world).glow); cv.classList.add('in'); } else void piece(l.pic).then((im) => { if (!im || cv!.dataset.t !== tag) return letGo(l.pic); cv!.width = im.width; cv!.height = im.height; const g = cv!.getContext('2d')!; if (l.flip) { g.translate(im.width, 0); g.scale(-1, 1); } g.drawImage(im, 0, 0); if (l.sunk) { const e = g.createLinearGradient(0, 0, 0, im.height); for (const [t, a] of [[0.66, 0], [0.8, 0.45], [0.93, 1]]) e.addColorStop(t, `rgba(0,0,0,${a})`); g.globalCompositeOperation = 'destination-out'; g.fillStyle = e; g.fillRect(0, 0, im.width, im.height); } cv!.classList.add('in'); if (l.other?.length && !reduced) now_and_then(cv!, tag, im, l); else letGo(l.pic); });
+    const tag = `${Math.round(w)}|${Math.round(h)}|${own ? st.world : ''}|${l.pic}`; if (cv.dataset.t === tag) { if (cv.dataset.on) cv.classList.add('in'); else fresh.push(cv); return; } cv.dataset.t = tag; delete cv.dataset.on; fresh.push(cv);
+    if (own) { soft(cv, l.pic, air(st.world).glow); cv.dataset.on = '1'; } else coming.push(piece(l.pic).then((im) => { if (!im || cv!.dataset.t !== tag) return letGo(l.pic); cv!.width = im.width; cv!.height = im.height; const g = cv!.getContext('2d')!; if (l.flip) { g.translate(im.width, 0); g.scale(-1, 1); } g.drawImage(im, 0, 0); if (l.sunk) { const e = g.createLinearGradient(0, 0, 0, im.height); for (const [t, a] of [[0.66, 0], [0.8, 0.45], [0.93, 1]]) e.addColorStop(t, `rgba(0,0,0,${a})`); g.globalCompositeOperation = 'destination-out'; g.fillStyle = e; g.fillRect(0, 0, im.width, im.height); } cv!.dataset.on = '1'; if (l.other?.length && !reduced) now_and_then(cv!, tag, im, l); else letGo(l.pic); }));
   });
+  // (all of them at once: nobody pops in one by one)
+  const show = () => fresh.forEach((cv) => { if (cv.dataset.on) cv.classList.add('in'); }); whole = soonest(Promise.all(coming), 12000).then(show); void Promise.all(coming).then(show);
   for (const [k, cv] of airs) if (!seen.has(k)) { cv.remove(); airs.delete(k); }
 }
 /** eyes shut for a moment, a mouth that closes: one of its other stills for `hold` s, every `every` s or so, in its own place */
@@ -390,7 +397,7 @@ async function open() {
   const kit = Promise.all([...new Set([...ui.querySelectorAll<HTMLElement>('i[data-pic]')].map((i) => i.dataset.pic!))].map(pic));
   stands = true; const two = Promise.resolve(drawPair());
   await soonest(Promise.all([kit, fonts]), 9000); dress(ui); ui.classList.add('in'); await soonest(two, 4000); in_(0.16);
-  asking = performance.now(); people(); /* (the whole picture before the game: its 4 MB would share the line with it, and it stood complete at 6.5 s and not at 4, 1-1) */ await soonest(Promise.all([...[...figs.keys()].map(pieceOf), ...[...airs.values()].map((cv) => cv.dataset.t!.split('|')[3])].map((k) => cuts.get(k)?.p)), 12000); in_(0.26);
+  asking = performance.now(); people(); /* (the whole picture before the game: its 4 MB would share the line with it, and it stood complete at 6.5 s and not at 4, 1-1) */ await soonest(Promise.all([whole, ...[...figs.keys()].map((k) => cuts.get(pieceOf(k))?.p)]), 12000); in_(0.26);
   if (!reduced) for (let i = 0; i < 9; i++) el('i', '', flies).style.animationDelay = `${-i * 1.7}s`; place(true);
   game();
 }

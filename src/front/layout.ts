@@ -41,7 +41,7 @@ export function layout(W: number, H: number, i: Inset = { t: 0, r: 0, b: 0, l: 0
     const dh = icon + label + 5, dy = h - rh - 10 - dh, dw = (w - 10) / 4;
     const sw = Math.min(w * 0.8, h * 0.415, 480), board = R(sw * 0.225), sh = R(sw * 0.425), sign = box((w - sw) / 2, dy - 9 - sh, sw, sh);
     const foot = sign.y + sign.h - board + 5, top = name.y + name.h * 0.96, G = GROUP.up;
-    const s = Math.min((foot - top) / (G.foot - G.top), (w / G.w) * 1.06);
+    const s = Math.min((foot - top) / (G.foot - G.top), w / G.w);
     return out('up', { name, sign, board, icon, label, row, sound: box(6, 6, B, B), gear: box(w - B - 6, 6, B, B), doors: [0, 1, 2, 3].map((k) => box(5 + k * dw, dy, dw, dh)), s, cx: x0 + w / 2, foot });
   }
   const G = GROUP.side, cw = clamp(272, w * 0.41, 460), cx0 = w - cw - 6, rh = hasRow ? 46 : 0, row = box(cx0, h - rh - 2, cw, rh), icon = R(clamp(38, h * 0.125, 72)), label = clamp(14, h * 0.036, 18);
