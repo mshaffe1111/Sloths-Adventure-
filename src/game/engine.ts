@@ -354,7 +354,7 @@ import { mayBeSaid, type SayWho } from './speaker.ts'; // ENG-W5T
 import { waitDue, waitStep } from './waitLine.ts'; // ENG-W5T
 import { hurryHold, panelDue, panelSide, startHold, stepHold, type PanelHold, type PanelSide } from './stagePanel.ts';
 import { STAGE_PANELS } from './storyStage.ts';
-import { introCardUp } from './introCard.ts';
+import { introCardUp, setIntroHero } from './introCard.ts';
 import type { StoryPanel } from './story.ts';
 
 /** how far past the view's edge a log's knock is still heard (px): the bank it slides out from is about to come into view */
@@ -10698,6 +10698,7 @@ export class GameEngine {
       ctx.restore();
       return;
     }
+    if (introCardUp()) { const b = focusHero(this.player.x, this.player.y), c = this.camera, z = this.zoom; setIntroHero(this.currentStage.config.id, this.gameTime, !!(this.arriving || this.travelLook || this.pieces.some((q) => q.showsFirst?.())), this.viewCssX + (b.x0 - c.x) * z, this.viewCssY + (b.y0 - c.y) * z, this.viewCssX + (b.x1 - c.x) * z, this.viewCssY + (b.y1 - c.y) * z); } // (the level's board keeps off him: goalPlace.ts)
     if (this.spire) {
       this.renderSpire(ctx, dpr, world, this.spire);
       ctx.restore(); // end DPR transform
