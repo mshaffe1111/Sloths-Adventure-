@@ -32,5 +32,7 @@ test('and of the first view on a poor line: what is not there with only what is 
 test('a guardian is fought to his end, and a picture only his end shows is named if no list has it; where the hand did not win nothing is taken as asked; and no other level claims a fight', async () => {
   const q = await walkLevel('9-10', 'normal'), cup = 'story/drake/drake-cup.webp', L = structuredClone(readLists()), at = L.files.indexOf(cup); assert.ok(q.fight?.won, q.fight?.at); assert.equal(q.late.find((l) => l.file === cup)?.at, 'his hand');
   assert.deepEqual(unlisted(L, q), []); L.levels['9-10'] = L.levels['9-10'].map((g) => g.filter((i) => i !== at)); assert.deepEqual(unlisted(L, q), [cup]);
-  assert.equal(unbeaten(q), ''); assert.equal(unbeaten({ fight: { won: false, at: 'round 2' } }), 'round 2'); assert.equal((await walkLevel('1-2', 'normal')).fight, null);
+  assert.equal(unbeaten(q), ''); assert.equal(unbeaten({ fight: { won: false, at: 'round 2' }, talk: 0 }), 'round 2'); assert.match(unbeaten({ fight: { won: true, at: '' }, talk: 0 }), /talk/);
+  // (and the talk after it: who comes in only there, 1-1)
+  const sits = 'story/drake/drake-sit.webp', M = structuredClone(readLists()), nr = M.files.indexOf(sits); assert.equal(q.late.find((l) => l.file === sits)?.at, 'the talk after'); M.levels['9-10'] = M.levels['9-10'].map((g) => g.filter((i) => i !== nr)); assert.deepEqual(unlisted(M, q), [sits]); assert.equal((await walkLevel('1-2', 'normal')).fight, null);
 });
