@@ -150,6 +150,8 @@ test('flowers (8-4): a hop into one wakes every light in the jar; on the way hom
     assert.ok(runs(r, -1, 5000, () => R().lift >= 0), 'the low one he left takes him up'); r.lift(); assert.ok(r.till(4000, () => R().sits)); return { r, q, R }; };
   { const { r, q, R } = home(), n = q.log.length; r.flickUp(); r.run(1700); assert.ok(q.log.slice(n).some((z: any) => z.what === 'throws')); assert.ok(r.p.x < 13100, `thrown on, to ${r.p.x | 0}`); void R; }
   { const { r, q } = home(), n = q.log.length; r.run(2500); assert.ok(!q.log.slice(n).some((z: any) => z.what === 'throws')); assert.ok(r.p.x > 13300 && r.p.grounded, `let down under it, at ${r.p.x | 0}`); }
+  { // FALSE, the sentence over the lines and the riddle: one he TOOK on the way out carries him home just the same (its light flies back to it)
+    const r = new Thumb('8-4'), q = r.piece('runs'), R = () => q.runs[q.at]; r.run(3500); r.put(13700, 2200); r.run(300); runs(r, 1, 3000, () => r.p.x > 13735); r.flick(0, -80, 70, 560, 330, 2); r.run(900); assert.ok(R().taken[2], 'he has taken the low one'); r.till(6000, () => r.p.x > 14020); r.flick(0, -80, 70, 560, 330, 2); r.run(900); r.lift(); r.run(3000); assert.equal(R().phase, 'home'); assert.ok(runs(r, -1, 5000, () => R().lift === 2), 'and up he goes by that very one'); }
 });
 test('moth (8-5): a jump up to her and his hands close, no more asked; a flick up and he is off her, higher, and she goes down; over a bud it throws her back up and he has her again, beside one she is gone', () => {
   const by = (x: number) => { const r = new Thumb('8-5'), q = r.piece('legs'); r.run(200); r.put(2480, 3300); r.run(500); const L = q.legs.find((l: any) => l.moths), m = L.moths[0]; runs(r, 1, 3000, () => r.p.x > 2500); r.flick(0, -80, 70, 560, 330, 2); assert.ok(r.till(1500, () => !!L.on), 'he has her feet'); r.lift(); r.run(300); assert.ok(L.on, 'no thumb on the glass: he hangs there');
@@ -192,7 +194,21 @@ test('flip (9-5): one flick is one step, to the side it went, level or slanting 
 });
 test('mud (9-6): run into a puddle he has the coat; the thumb lifted beside a big hot one it is given in under a second; flicked up over a little one he keeps it (one flick only 20 to 60 px before him, two from much further off), run past him it is gone', () => {
   const coat = (x: number, y: number) => { const r = new Thumb('9-6'), q = r.piece('splat'); r.run(300); r.put(x, y); r.run(200); assert.ok(!q.run.on); assert.ok(runs(r, 1, 3000, () => !!q.run.on), 'he has it on'); return { r, q }; };
-  { const { r, q } = coat(300, 3946); r.till(6000, () => r.p.x > 1050); assert.ok(q.run.on); r.lift(); const t0 = r.now; assert.ok(r.till(4000, () => !q.run.on), 'given'); assert.ok(r.now - t0 < 1200); r.run(1500); assert.ok(q.run.hunters[0].given); }
+  { const { r, q } = coat(300, 3946); r.till(6000, () => r.p.x > 1050); assert.ok(q.run.on); r.lift(); const t0 = r.now; assert.ok(r.till(4000, () => !q.run.on), 'given'); assert.ok(r.now - t0 < 1200); r.run(1500); assert.equal(q.run.hunters[0].phase, 'sleeps', 'the big one has it, and sleeps'); }
   const over = (at: number, flicks: number) => { const { r, q } = coat(1360, 3728); let n = 0; r.till(5000, () => { if (n < flicks && (n ? r.p.vy > -60 && !r.p.grounded : r.p.x > 1800 + at)) { n++; r.flick(0, -80, 70, 560, 330, 2); } return r.p.x > 1990; }); return q.run.on; };
   assert.equal(over(0, 0), false, 'run past him'); assert.equal(over(-40, 1), true); assert.equal(over(-100, 1), false, 'one flick too soon'); assert.equal(over(-100, 2), true); assert.equal(over(-160, 2), true);
+});
+test('bend (9-7): the thumb slid back and held, the tree bends that way, further for a longer pull; lifted, he flies the other way', () => {
+  const pull = (d: number) => { const r = new Thumb('9-7'), q = r.piece('shots'); r.run(300); r.put(1900, 12800); r.run(200); runs(r, 1, 6000, () => q.state === 'on'); r.lift(); r.run(600); const x = r.p.x; r.slide(d, 0, 200, 300, 300); r.run(1500); const k = q.bend.k * q.bend.side, at = r.p.x; assert.equal(q.state, 'on', 'held: nothing flies yet'); r.lift(); r.run(200); return { k, at: at - x, vx: r.p.vx, state: q.state, r, q }; };
+  const a = pull(-60), b = pull(-110), c = pull(60); assert.ok(a.k < -0.6 && a.at < -60 && a.vx > 200 && a.state === 'flies'); assert.ok(b.k < a.k && b.vx > a.vx, 'further bent, faster'); assert.ok(c.k > 0.6 && c.vx < -200, 'and the other way round'); assert.ok(a.r.till(5000, () => a.q.state === 'on')); assert.equal(a.q.rows.indexOf(a.q.at), 1, 'on the next tree');
+});
+
+// ───────────── two lines for pages that are there already ─────────────
+test('warm, its new sentence (4-6): where the eagle has dived the air blows up for some four seconds: a flick up and the thumb held, and the open leaf rises in it; not held he drops, and so does a held leaf once it is still again', () => {
+  const jump = (blowing: boolean, held: boolean) => { const r = new Thumb('4-6'), q = r.piece('gusts'), blows = () => q.lifts(2100, 6300); r.run(200); r.put(1940, 6400); r.run(200); r.till(20000, () => !blows()); assert.ok(r.till(20000, () => blows()), 'she has dived'); if (!blowing) { r.till(9000, () => !blows()); } r.put(2100, 6500); r.run(100); if (held) r.slide(0, -80, 80, 560, 330, 2); else r.flick(0, -80, 80, 560, 330, 2); let top = Infinity; r.run(2500, () => { top = Math.min(top, r.p.y); }); return top; };
+  const rises = jump(true, true); assert.ok(rises < 6000, `over the ledge: up to ${rises | 0}`); assert.ok(jump(true, false) > 6380); assert.ok(jump(false, true) > 6380);
+});
+test('still, its new line (6-6): the thumb lifted by a hanging pod, Flicker flies over and sits down in it, and it shines; who goes by calls nobody', () => {
+  const r = new Thumb('6-6'), q = r.piece('lanterns'); r.run(300); r.put(6960, 770); r.run(200); runs(r, 1, 3000, () => r.p.x > 7120); assert.equal(q.seat, -1); r.lift(); assert.ok(r.till(5000, () => q.mode === 'sit')); r.run(300); assert.equal(q.seat, 0); assert.ok(q.lanterns[0].lit);
+  const z = new Thumb('6-6'), p = z.piece('lanterns'); z.run(300); z.put(6960, 770); z.run(200); runs(z, 1, 3000, () => z.p.x > 7150); z.on(-100, 0, 60); z.run(2500); assert.equal(p.seat, -1);
 });
