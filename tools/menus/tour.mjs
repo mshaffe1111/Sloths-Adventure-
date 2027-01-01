@@ -40,13 +40,13 @@ function seed({ kind, IDS }) {
 }
 // what clipcheck's judge does not ask
 function more() {
-  const o = [], W = innerWidth, H = innerHeight, TAP = 'button, a[href], input:not([type=hidden]), select, textarea, [role=button]';
+  const o = [], W = innerWidth, H = innerHeight, TAP = 'button, a[href], input:not([type=hidden]), select, textarea, [role=button], [role=slider]';
   const on = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.left < W && r.right > 0 && r.top < H && r.bottom > 0 && e.checkVisibility({ opacityProperty: true, visibilityProperty: true }); };
   // (the card that is really on top is the one a finger in the middle of the screen would touch, not the last one in the page's own order)
   const CARD = '.nv-scrim, .mf-scrim, .pm-scrim, .ui-scrim, .clr-scrim, .tr-screen, [role=dialog]', hit = document.elementFromPoint(W / 2, H / 2);
   const top = hit?.closest('.nv-scrim, .mf-scrim, .pm-scrim, .ui-scrim, .clr-scrim') ?? hit?.closest(CARD) ?? [...document.querySelectorAll(CARD)].filter(on).pop() ?? document.body;
   document.querySelector('[data-tour-top]')?.removeAttribute('data-tour-top'); top.setAttribute('data-tour-top', '');
-  const word = (e) => (e.getAttribute('aria-label') || e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  const word = (e) => (e.getAttribute('aria-label') || e.innerText || document.getElementById(e.getAttribute('aria-labelledby') ?? '')?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
   const small = new Map();
   for (const e of top.querySelectorAll('*')) { if (e.closest('svg,script,style') || ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || !on(e)) continue; const f = parseFloat(getComputedStyle(e).fontSize); if (f < 13.9) { const k = `${f}px .${[...e.classList].join('.') || e.tagName.toLowerCase()}`; if (!small.has(k)) small.set(k, word(e)); } }
   for (const [k, t] of small) o.push({ kind: 'tiny', sel: k, text: t, detail: 'under 14 px' });
@@ -61,6 +61,8 @@ const PARTS = ['title', 'settings', 'howto', 'map', 'satchel', 'start', 'story',
 async function walk(save, way, which) {
   const [w, h] = size(way), dir = path.join(O, `${save}-${way}`), base0 = PARTS.indexOf(which) * 100; fs.mkdirSync(dir, { recursive: true });
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, serviceWorkers: 'block' }), p = await c.newPage(); p.setDefaultTimeout(9000);
+  // (TOUR_NOTCH=1: a phone with a notch and a bar at its foot, clipcheck's own numbers)
+  const insets = !process.env.TOUR_NOTCH ? { top: 0, bottom: 0, left: 0, right: 0 } : h > w ? { top: 48, bottom: 34, left: 0, right: 0 } : { top: 0, bottom: 21, left: 48, right: 48 }; if (process.env.TOUR_NOTCH) await (await c.newCDPSession(p)).send('Emulation.setSafeAreaInsetsOverride', { insets });
   const list = []; let n = base0, first = true; const errs = []; p.on('pageerror', (e) => errs.push(String(e).slice(0, 200)));
   await p.addInitScript(() => { window.__sh = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__sh.push({ t: e.startTime, v: e.value, who: e.sources.slice(0, 3).map((s) => (s.node?.className?.baseVal ?? s.node?.className ?? s.node?.nodeName ?? '?').toString().slice(0, 40)) }); }).observe({ type: 'layout-shift', buffered: true }); });
   const still = async (ms = 120) => { await p.waitForTimeout(ms); await p.waitForFunction(() => [...document.images].every((i) => i.complete || i.loading === 'lazy'), null, { timeout: 6000 }).catch(() => {}); await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 50))))); };
@@ -75,7 +77,7 @@ async function walk(save, way, which) {
   };
   const shot = async (name) => {
     await still(); const ask = async (tag) => {
-      const m = await p.evaluate(more), /* (the card on top alone: what lies dimmed under it has its own turn) */ f = await p.evaluate(`(${audit})({ minTap: 48, insets: { top: 0, bottom: 0, left: 0, right: 0 }, scope: '[data-tour-top]' })`), file = `${String(n).padStart(3, '0')}-${name.replace(/[^\w]+/g, '-')}${tag}.jpg`;
+      const m = await p.evaluate(more), /* (the card on top alone: what lies dimmed under it has its own turn) */ f = await p.evaluate(`(${audit})({ minTap: 48, insets: ${JSON.stringify(insets)}, scope: '[data-tour-top]' })`), file = `${String(n).padStart(3, '0')}-${name.replace(/[^\w]+/g, '-')}${tag}.jpg`;
       if (PICS) await p.screenshot({ path: path.join(dir, file), type: 'jpeg', quality: 80 }); return { file, faults: [...f.map(({ kind, sel, text, detail }) => ({ kind, sel, text, detail })), ...m.faults], buttons: m.buttons };
     };
     n++; const a = await ask(''); const ended = await p.evaluate(() => { let k = 0; for (const e of document.querySelectorAll('*')) { const s = getComputedStyle(e); if (/auto|scroll/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 4 && e.clientHeight > 40) { e.scrollTop = 1e6; k = Math.max(k, +(e.scrollHeight / e.clientHeight).toFixed(1)); } if (/auto|scroll/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 4) { e.scrollLeft = 1e6; k = Math.max(k, 1); } } return k; });
@@ -117,7 +119,7 @@ async function walk(save, way, which) {
   await part('cards', async () => { await load(); const ev = (f, a) => p.evaluate(f, a);
     await ev(() => window.__story('5-10', 'boss_card')); await p.locator('.boss-card').waitFor(); await shot('guardian card');
     await ev((m) => window.__win('5-4', 3, m), IDS.badges.slice(0, 2)); await p.locator('.clr-card').first().waitFor(); await p.waitForTimeout(3500); await shot('stage cleared'); 
-    await ev(() => window.__story('10-10', 'story_ending')); await p.locator('.ending-card').waitFor(); await shot('the end');
+    await ev(() => window.__story('10-10', 'story_ending')); await p.locator('.ending-card').waitFor(); await p.waitForTimeout(900); await shot('the end');
     await ev(() => window.__play('1-3')); for (let k = 0; k < 14 && !(await has('.clr-card.lost')); k++) { await p.waitForTimeout(1600); await ev(() => window.__kill?.()); } await p.locator('.clr-card.lost').waitFor(); await shot('game over'); });
   (got[`${save}-${way}`] ??= { save, way, size: [w, h], errs: [], list: [] }).errs.push(...errs); got[`${save}-${way}`].list.push(...list); await c.close();
 }

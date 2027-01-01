@@ -237,10 +237,12 @@
 /* the guardian's card has the same way out as every card: the X on its corner */
 .boss-card { --b: 22px; } .boss-card > .mf-x { top: calc(-27px - var(--b) / 2); }
 /* the book's leaves: more below fades out, and the last line never does */
-.mf-page .jb-page { padding-bottom: 34px; -webkit-mask-image: linear-gradient(#000 calc(100% - 30px), transparent); mask-image: linear-gradient(#000 calc(100% - 30px), transparent); }
+.mf-page .jb-page { padding-bottom: 8px; } .mf-page .jb-page::after { content: ''; display: block; position: sticky; bottom: -8px; height: 30px; margin: 0 -14px -8px; pointer-events: none; background: linear-gradient(rgba(240, 222, 182, 0), #f0deb6 85%); }
 
 /* ───────── the story reader's buttons, like every menu's (StoryPlayer.tsx; its pictures and their loading are not here) ───────── */
 .sp-top .ui-chip { font: 400 16px/1.15 var(--font-fun); letter-spacing: 0; text-transform: none; text-shadow: 0 1.5px 0 #3a200c, 1px 0 0 #3a200c, -1px 0 0 #3a200c; }
 .sp-foot .sp-back { font: 400 16px var(--font-fun); color: #fff4d8; text-shadow: 0 1.5px 0 #3a200c; border: 3px solid #3a200c; border-radius: 12px 16px 13px 10px; background: var(--gx-wood-grain), linear-gradient(180deg, #c99256, #9b6331 52%, #74461f); }
 .sp-foot .sp-next { font-size: 18px; }
 .st-row .title-credit-btn { text-align: left; justify-content: flex-start; }
+/* the guardian's card and The End: the painted place behind them, dimmed */
+.clr-behind { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; filter: brightness(.46) saturate(.85); opacity: 0; transition: opacity .3s; } .clr-behind.here { opacity: 1; }

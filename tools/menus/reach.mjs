@@ -9,7 +9,12 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), out = process.argv[2];
 const before = JSON.parse(fs.readFileSync(path.join(root, 'reference/qa-reports/MENUS/reach-before.json'), 'utf8'));
 /** [menu, button as it was, menu it is on now, button as it is now]: a line here is a promise, each is looked for */
-const MOVED = [];
+const MOVED = [
+  [/^(settings|pause) Trophies/, /^Jungle Cards/, /^(settings|pause)$/, /^creatures/, 'the tile has the name the satchel gives the same page'],
+  [/^settings About/, /^Inspired by/, /^settings$/, /^games we love/, 'the list of games, rewritten: every game with its stages'],
+  [/^about/, /^(Sound|Game|Saves|Trophies|About)$/, /^about$/, /^back to about$/, 'a page inside About has the whole card: Back stands where the five tabs are, one tap away'],
+  [/^map settings/, /^Done$/, /^map$/, /^close$/, 'sideways the foot has room for one: Start Screen; the X closes, as everywhere'],
+];
 // (counts change with the save, and a picture's word with its state: the name is what is held)
 const plain = (b) => b.replace(/\d[\d,]*/g, '#').replace(/\s*# NEW!?$/, '').replace(/^NEW!\s*/, '').replace(/[‹›]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 const menu = (n) => n.replace(/ (here|world \d+)$/, '').split(' ')[0];
@@ -24,6 +29,7 @@ const has = (w, m, b) => { const all = now.get(`${w}|${m}`), q = plain(b); retur
 /** what the list of "before" holds and no player ever could press, or what opened since and is no longer a lock */
 const NOT_ONE = [
   [/^the end$/, /^(Next stage|Play the one before|Play again|World map)/, 'the card of the stage before, still fading when The End was photographed'],
+  [/^howto/, /^(\? \? \? ›|‹ \? \? \?)$/, 'the next page, when it was a lock: it has its name now'],
   [/^howto/, /^A page still to come/, 'a lock: these pages open now (7d59be67e)'],
 ];
 const missing = new Map(); let held = 0, asked = 0;
