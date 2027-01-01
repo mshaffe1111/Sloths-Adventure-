@@ -133,8 +133,31 @@ test('head (7-4): the side he slides to on one floor is the way it goes on the n
   };
   const a = ride(2, (_, w) => w, true), b = ride(2, (k, w) => (k === 1 ? -w as 1 | -1 : w), true); assert.equal(a.dirs[1], a.P[1].way); assert.equal(b.dirs[1], -b.P[1].way, 'leaned the other way, it goes the other way');
   // (the first bar he ever meets, on the 8th floor, he ducks by himself; the next is the 11th's)
-  const c = ride(11, (_, w) => w, true), d = ride(11, (_, w) => w, false); assert.deepEqual(c.dirs.slice(1), c.P.slice(1, 12).map((f: any) => f.way)); assert.equal(c.off, 0, 'never off'); assert.ok(d.off > 0, 'knocked off');
+  const c = ride(11, (_, w) => w, true), d = ride(11, (_, w) => w, false); assert.deepEqual(c.dirs.slice(1, 8), c.P.slice(1, 8).map((f: any) => f.way), 'seven floors, each the way he said on the one above'); /* (from the 8th on his friend sleeps in the way: there his lean is for that very floor) */ assert.equal(c.off, 0, 'never off'); assert.ok(d.off > 0, 'knocked off');
 });
 test('push (7-7): slid into it and held, the stone thinks a breath (over two seconds the first time) and rolls; lifted, it settles; walked away from, it does not come along', () => {
   const r = new Thumb('7-7'), s = r.piece('stones').stones[0].r; r.put(340, 840); r.run(300); const t0 = r.now; assert.ok(runs(r, 1, 6000, () => s.phase === 'roll')); assert.ok(r.now - t0 > 1500); assert.ok(r.till(3000, () => s.x > 430), 'it goes'); r.lift(); r.run(1500); assert.equal(s.phase, 'sleep'); const x = s.x; r.slide(-50, 0, 100, 260, 300); r.run(900); assert.ok(r.p.x < x - 100); assert.equal(s.x, x);
+});
+
+// ───────────── World 8 ─────────────
+test('bloom (8-2): a jump to the stem, and with a thumb kept down he hangs there; both lifted, two seconds later he is asleep and stands on a branch of the dream; at the next one the same wakes him', () => {
+  const r = new Thumb('8-2'), q = r.piece('tapir'); r.put(3250, 3498); r.run(300); runs(r, 1, 3000, () => r.p.x > 3290); r.flick(0, -80, 70, 560, 330, 2); assert.ok(r.till(1500, () => !!q.hangs), 'he has the stem'); r.run(5000); assert.ok(q.hangs && q.world === 'awake', 'five seconds on, a thumb on the glass: he hangs there');
+  r.lift(); assert.ok(r.till(5000, () => q.world === 'dream' && r.p.grounded)); assert.equal(Math.round(r.p.y), 3538, 'on a bough that is only there asleep');
+  runs(r, 1, 6000, () => r.p.x > 3590); r.flick(0, -80, 70, 560, 330, 2); r.till(2000, () => r.p.x > 3700 && r.p.grounded); r.till(4000, () => r.p.x > 3935); r.flick(0, -80, 70, 560, 330, 2); assert.ok(r.till(2000, () => !!q.hangs)); r.run(600); assert.equal(q.world, 'dream'); r.lift(); assert.ok(r.till(5000, () => q.world === 'awake' && r.p.grounded), 'awake');
+});
+test('flowers (8-4): a hop into one wakes every light in the jar; on the way home one he left carries him up, and a flick as the tall one bows sends him on, none and he is let down', () => {
+  const home = () => { const r = new Thumb('8-4'), q = r.piece('runs'), R = () => q.runs[q.at]; r.run(3500); r.put(12600, 2150); r.run(3000); r.put(13900, 2200); r.run(200); const low = R().awake; assert.ok(low < 4, `some have nodded off: ${low} awake`); runs(r, 1, 6000, () => r.p.x > 14020); r.flick(0, -80, 70, 560, 330, 2); r.run(900); r.lift(); assert.equal(R().awake, 4, 'all four awake'); assert.ok(R().taken[3]); r.run(3000); assert.equal(R().phase, 'home');
+    assert.ok(runs(r, -1, 5000, () => R().lift >= 0), 'the low one he left takes him up'); r.lift(); assert.ok(r.till(4000, () => R().sits)); return { r, q, R }; };
+  { const { r, q, R } = home(), n = q.log.length; r.flickUp(); r.run(1700); assert.ok(q.log.slice(n).some((z: any) => z.what === 'throws')); assert.ok(r.p.x < 13100, `thrown on, to ${r.p.x | 0}`); void R; }
+  { const { r, q } = home(), n = q.log.length; r.run(2500); assert.ok(!q.log.slice(n).some((z: any) => z.what === 'throws')); assert.ok(r.p.x > 13300 && r.p.grounded, `let down under it, at ${r.p.x | 0}`); }
+});
+test('moth (8-5): a jump up to her and his hands close, no more asked; a flick up and he is off her, higher, and she goes down; over a bud it throws her back up and he has her again, beside one she is gone', () => {
+  const by = (x: number) => { const r = new Thumb('8-5'), q = r.piece('legs'); r.run(200); r.put(2480, 3300); r.run(500); const L = q.legs.find((l: any) => l.moths), m = L.moths[0]; runs(r, 1, 3000, () => r.p.x > 2500); r.flick(0, -80, 70, 560, 330, 2); assert.ok(r.till(1500, () => !!L.on), 'he has her feet'); r.lift(); r.run(300); assert.ok(L.on, 'no thumb on the glass: he hangs there');
+    r.till(4000, () => m.x > x); const y = r.p.y, my = m.y; r.flickUp(); assert.ok(r.till(600, () => !L.on), 'pushed off'); let up = 0, low = my; const back = r.till(1500, () => { up = Math.max(up, y - r.p.y); low = Math.max(low, m.y); return !!L.on; }); assert.ok(up > 100 && low > my + 60, `he ${up | 0} up, she ${(low - my) | 0} down`); return back; };
+  assert.equal(by(2832), true, 'over the bud: back in his hands'); assert.equal(by(2955), false, 'beside it: not');
+});
+test('swoop (8-6): lifted, the leaf folds and he dives, faster and faster; down again and held, it opens and swings him up, the higher the further he fell', () => {
+  const dive = (ms: number) => { const r = new Thumb('8-6'), q = r.piece('crests'), f = () => q.f; r.run(300); runs(r, 1, 15000, () => !!r.input.thumbs); r.lift(); r.run(1500); r.hold(); assert.ok(r.till(15000, () => f().mode === 'perch' && f().x > 3300)); r.lift(); r.run(700); r.hold(); r.till(8000, () => f().x > 3880); assert.equal(f().mode, 'glide'); const v0 = f().vy;
+    r.lift(); r.run(ms); assert.equal(f().mode, 'dive'); assert.ok(f().vy > v0 + 200); r.hold(); let low = 0, top = Infinity; r.till(1500, () => { const u = f(); low = Math.max(low, u.y); if (u.y < low) top = Math.min(top, u.y); return u.mode === 'perch'; }); return low - top; };
+  const a = dive(200), b = dive(400), c = dive(600); assert.ok(a > 60 && b > a + 40 && c > b + 80, `he comes up ${a | 0}, ${b | 0}, ${c | 0} px`);
 });
