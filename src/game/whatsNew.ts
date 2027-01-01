@@ -20,8 +20,62 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.35',
+    date: '2027-01-01',
+    title: 'Quick feet',
+    items: [
+      'The front page fits short screens now.',
+      'Stages open a little faster. My feet hardly cool off.',
+      'After a guardian, everybody is on time for the talk. Even me.',
+    ],
+  },
+  {
+    version: '0.10.34',
+    date: '2027-01-01',
+    title: 'Lunch is served',
+    items: [
+      '6-10 is new! The Marsh Reaver wants lunch. He keeps looking at my feet.',
+      'He gets fruit, not fists. He has a spear, and good manners.',
+      'That was the last one. Every stage of my trip is ready now!',
+      'Guardians move smoothly now. No more hopping from one pose to the next.',
+      '5-3: the cookies wear a crack and a bite, so I know before I step.',
+      'The butler and the little eagles had holes in them. All patched.',
+      '9-5: Dot knows two ways to say it now. The second one helped me!',
+    ],
+  },
+  {
+    version: '0.10.33',
+    date: '2026-12-31',
+    title: 'Ready, set, go',
+    items: [
+      'Stages in Worlds 1 and 2 start fast now. I used to stand there. And stand there.',
+      'Slow internet? What\'s right in front of me comes first now, the far trees after.',
+      'Vines feel small thumbs now. One short pull, and up I go!',
+      '1-4: one quick little push, and I\'m on the next vine.',
+      'Stuck in 9-5 or 9-7? Dot helps again, and again, till I\'m through.',
+      'Tap, tap, tap at a guardian, and Dot tells me: no fists, Pokey!',
+      'With a guardian, Dot\'s card keeps still now, and out of the way.',
+      '1-1: "jump" comes only where I really have to jump.',
+    ],
+  },
+  {
+    version: '0.10.32',
+    date: '2026-12-31',
+    title: 'No punches needed',
+    items: [
+      'Six guardians, six new ways past them: 1-10, 2-10, 3-10, 4-10, 5-10 and 9-10!',
+      '1-10: a very long snake chases me. Round and round and... oh. A knot!',
+      '2-10: a crocodile king bites everything but his own back. Guess where I\'m standing!',
+      '3-10: a big scary cat. But he IS a cat, and I have a little light.',
+      '4-10: excuse me, may I stand on your back? And whose egg is this?',
+      '5-10: tea with a spider. The cups come faster and faster. Catch!',
+      '9-10: the Drake throws hot coals. Nobody ever knocked one BACK before.',
+      'I duck right away now. And somebody is waiting in a very hidden place!',
+    ],
+  },
+  {
     version: '0.10.31',
-    date: '2026-12-30',
+    date: '2026-12-31',
     title: 'Full hands',
     items: [
       'Four more new stages in World 9! 9-5, 9-6, 9-7 and 9-9 are all new.',

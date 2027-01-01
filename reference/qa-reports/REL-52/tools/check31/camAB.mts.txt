@@ -1,0 +1,22 @@
+// camAB.mts <tree> <out> <ids> [runs] [secs]: the camera of levels played by hands and by thumbs drawn from a seed, upright and sideways; every step's camera and place, and the steps where a still 'both' box lets his foot stand lower than 0.9 of the view
+import fs from 'node:fs'; const [root, out, ids, runs = '3', secs = '90'] = process.argv.slice(2);
+await import(root + '/src/game/headlessDom.ts'); const { RealPlay } = await import(root + '/src/game/realPlay.ts'); const { setDifficulty } = await import(root + '/src/game/difficulty.ts'); const { GameEngine } = await import(root + '/src/game/engine.ts');
+const F = await import(root + '/tools/difficulty/fireHands.ts'), R9 = await import(root + '/tools/difficulty/riseHand.ts');
+Math.random = (() => { let s = 12345; return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; })();
+const rnd = (s: number) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646, rows: Record<string, string[]> = {}, low: string[] = [];
+const cam = (r: any, w: number, h: number, key: string) => { const e = r.e, U = (GameEngine as any).prototype.updateCamera.bind(e), all: string[] = rows[key] = [], L = { n: 0, max: 0, x: 0, kinds: new Set<string>(), both: 0 };
+  Object.assign(e, { viewCssW: w, viewCssH: h, introT: 99 }); e.applyZoom();
+  e.updateCamera = (...a: unknown[]) => { const b = e.camFrame ? { ...e.camFrame } : null; U(...a); const c = e.camera, p = e.player, vh = c.viewportHeight, over = p.y + 12 - (c.y + vh * 0.9);
+    all.push([c.x, c.y, e.frameWide ?? 1, p.x, p.y].map((q: number) => q.toFixed(2)).join(' ')); if (b?.still === 'both') { L.both++; if (over > 0.05) { L.n++; if (over > L.max) { L.max = over; L.x = p.x; } } } };
+  return () => { low.push(`${key}: ${all.length} steps, ${L.both} in a 'both' box, ${L.n} with his foot under 0.9 of the view, at most ${L.max.toFixed(0)} px (x ${L.x.toFixed(0)})`); }; };
+for (const id of ids.split(',')) for (const [side, w, h] of [['upright', 412, 915], ['sideways', 915, 412]] as const) for (const set of ['normal', 'easy'] as const) for (let k = 1; k <= +runs; k++) { const key = `${id} ${side} ${set} ${k}`; setDifficulty(set);
+  try {
+    if (id === '9-2') { let end: (() => void) | null = null; R9.play92(set, (['sure', 'child', 'slow'] as const)[(k - 1) % 3], k, 420, (r: any) => { end ??= cam(r, w, h, key); }); end?.(); continue; }
+    const r: any = new RealPlay(id, 1), end = cam(r, w, h, key), hand = ['9-3', '9-4'].includes(id) ? F.handFor((['late', 'child', 'never'] as const)[(k - 1) % 3]) : null;
+    if (hand) { for (let i = 0; i < 420 * 30 && !F.won(r.e); i++) r.frame(hand(r.e)); end(); continue; }
+    const q = rnd(k * 7919 + id.length), floors = r.platforms.filter((f: any) => f.type === 'solid' && f.width >= 80).map((f: any) => ({ x: f.x, w: f.width, y: f.y })); let pad: any = {}, left = 0, high = 0;
+    for (let i = 0; i < +secs * 30; i++) { if (left-- <= 0) { left = 3 + Math.floor(q() * 26); const u = q(); pad = { right: u < 0.62, left: u > 0.8, down: q() < 0.2, up: q() < 0.12 }; high = q() < 0.5 ? 10 : 0; if (high) pad.press = true; if (q() < 0.2) pad.punch = true; }
+      r.frame({ ...pad, jump: high > 0 }); high--; pad.press = pad.punch = false; if (i % 240 === 239) { const f = floors[Math.floor(q() * floors.length)]; if (f) r.stand(f.x + f.w / 2, f.y); } }
+    end();
+  } catch (e) { low.push(`${key}: stops: ${String((e as Error).message).slice(0, 140)}`); } }
+fs.writeFileSync(out, JSON.stringify(rows)); console.log(low.join('\n'));

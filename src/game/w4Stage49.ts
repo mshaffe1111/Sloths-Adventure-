@@ -5,7 +5,7 @@
  * is only clear for a sloth who is right behind it as the gust hits: read the chimes, get up close, run. Each guard blown off while he
  * is near counts toward the stage's goal (a gauntlet: GUARD_GOAL_49 guards).
  *
- *   1. START    the aerie in view: Dot sees it at the top of the cliffs and the Sovereign's shadow sweeps over (w4Play omens). Terraces,
+ *   1. START    the aerie in view: Dot sees it at the top of the cliffs. Terraces,
  *               a rock coming loose (4-1) and a gust over a little pit with its chimes (4-2), each with a short reminder.
  *   2. LEARN    off the ledge: a guard on a narrow ledge over a drop, in a gust lane, twice.
  *   3. DEVELOP  Dot and the boulder: a vine tied up under its knot (4-4) up a tall cliff, and a guard at the top; then water pouring
@@ -14,16 +14,17 @@
  *   4. TWIST    over the drop: gaps only the leaf crosses (4-7), with rocks dropping through them (the grit trickles first) and warm
  *               air rising under one; then a guard on the edge of a high perch, and the glide on the gust that blows it off.
  *   5. TWIST    the mist and the winds: a column of ledges hidden in mist up a tall cliff (4-6), shown by standing still at its foot,
- *               with a gust lane across it (climb in the calm); one of her feathers drifts down at the top; then two guards on two
+ *               with a gust lane across it (climb in the calm); then two guards on two
  *               ledges whose gusts take turns, half a beat apart.
  *   6. FINISH   to the aerie: the ideas again in new pairs (a knot and a guard, a guard and a rock, the boulder), a flag after each,
- *               until a quick player has had about five minutes (stageSeconds('4-9')); her shadow once more, and Dot at the gate.
+ *               until a quick player has had about five minutes (stageSeconds('4-9')), and Dot at the gate.
  *
  * Everything is built as solid terraces down to the cliff's foot, and every drop (under a ledge, under a glide) has a floor with steps
  * back up the near side: a miss costs a climb, never a life. Built from y = 0 upward (up is negative) and shifted down at the end.
  */
 import { fixPickups } from './flowerReach.ts';
-import { heartsAtFlags, stageSeconds, stream, type LeafCover, type ProtoExtras, type StageHint } from './protoStage.ts';
+import { stream, type LeafCover, type ProtoExtras, type StageHint } from './protoStage.ts';
+import { heartsAtFlags, stageSeconds } from './oldStages.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import { BLOW_OFF, type Capuchin } from './capuchin.ts';
 import { reachGlide, reachJump } from './physics.ts';
@@ -31,7 +32,7 @@ import { ROCK, rockFits, type RockDrop } from './rockfall.ts';
 import { PATIENCE, type PatienceSpot } from './patience.ts';
 import { DOT_HELP, type Chime, type DotKnot } from './w4Kit.ts';
 import { FALLS, type Waterfall } from './waterfalls.ts';
-import type { Omen, Updraft } from './w4Play.ts';
+import type { Updraft } from './w4Play.ts';
 import type { Zone } from './zones.ts';
 import type { Collectible, LevelConfig, Platform, TreeStructure, Vine } from './types.ts';
 import { PAST_SHRINE } from './rules.ts';
@@ -80,7 +81,6 @@ export function buildAerie(config: LevelConfig, seed: number): GeneratedStage & 
   const rocks: RockDrop[] = [];
   const patience: PatienceSpot[] = [];
   const updrafts: Updraft[] = [];
-  const omens: Omen[] = [];
   /** the petals out along a glide (the level check counts them; flowerReach does not know the leaf) */
   const drift = new Set<Collectible>();
   /** the terraces: solid rock from the top down to the cliff's foot (their heights are set once the foot is known) */
@@ -462,9 +462,6 @@ export function buildAerie(config: LevelConfig, seed: number): GeneratedStage & 
     if (first) {
       hint(cx - 560, 'Mist again! Stand still at the foot to settle it.');
       hint(cx - 260, 'And the wind blows across it. Wait for the chimes to stop, then climb in the calm');
-      // while he stands still for the mist, one of the Sovereign's feathers drifts down through it; Dot says so at the top
-      omens.push({ kind: 'feather', x: cx - 160, y: foot });
-      hint(E + 120, 'That feather was hers. She is not far now');
     }
     patience.push({
       kind: 'mist', x0: cx - 100, x1: cx + 100, y: foot, fill: MIST_FILL, hides: hidden,
@@ -537,11 +534,9 @@ export function buildAerie(config: LevelConfig, seed: number): GeneratedStage & 
 
   // ======================= the stage =======================
   beat('Start: the aerie above', () => {
-    // (Dot sees the aerie and the Sovereign's shadow sweeps over: a deliberate pause, then a hop and the steps)
+    // (Dot sees the aerie: a deliberate pause, then a hop and the steps)
     rest(R.r(560, 600));
     hint(120, 'There, Pokey. Way up at the top of the cliffs, that heap of sticks. That is her aerie');
-    omens.push({ kind: 'shadow', x: r(x), y });
-    hint(x + 320, 'That was her. She is up there. Keep going, and keep low');
     hopRest(R.r(140, 180));
     stairs(3);
     rockRest(R.r(480, 560));
@@ -707,7 +702,6 @@ export function buildAerie(config: LevelConfig, seed: number): GeneratedStage & 
     // after it runs the quiet past four seconds, 2026-10-28)
     for (let k = 0; k < 12 && expert < stageSeconds('4-9') - 3; k++) hopRest();
     stairs(3);
-    omens.push({ kind: 'shadow', x: r(x), y });
     hint(x + 40, 'Her aerie is right above us, Pokey. I am staying right beside you. All the way up');
     // (the walk to her gate: a deliberate few quiet seconds before the fight)
     rest(R.r(640, 680));
@@ -739,7 +733,6 @@ export function buildAerie(config: LevelConfig, seed: number): GeneratedStage & 
     s.view!.y += shift;
   }
   for (const u of updrafts) { u.top += shift; u.bottom += shift; }
-  for (const o of omens) o.y += shift;
   for (const cv of covers) cv.y += shift;
   const foot = Math.max(...[...blocks].map((p) => p.y)) + 160;
   for (const p of blocks) p.height = foot - p.y;
@@ -769,7 +762,7 @@ export function buildAerie(config: LevelConfig, seed: number): GeneratedStage & 
     meta: { attempt: seed, chunks: [], width: W, timing: { layoutSeconds: expert, decorSeconds: 0, route: W } },
     proto: {
       hints: hints.sort((a, b) => a.x - b.x), covers, beats, movedPickups,
-      w4: { rocks, falls, chimes, knots, monkeys, patience, updrafts, omens },
+      w4: { rocks, falls, chimes, knots, monkeys, patience, updrafts },
     },
     aerie49: info,
   };

@@ -175,7 +175,7 @@ export class Monarch {
         if (!this.half && this.t >= (!this.begun ? MONARCH.begins : MONARCH.gone + (this.misses >= MONARCH.help.after ? MONARCH.help.gone : 0) + (this.high && him.y > this.row.boughs[0].y + 4 ? MONARCH.climbs : 0))) { this.sets(him, facing); out.push('comes'); }
         break;
       case 'comes': {
-        if (this.half) { this.gives = this.lift <= MONARCH.dare ? Math.min(2, this.rest) : 1; this.hangsUp(him, dream); break; }
+        if (this.half) { this.gives = this.lift <= MONARCH.dare ? Math.min(2, this.rest) : 1; if (this.hangsUp(him, dream)) break; }
         // (his thumb off: she may not take him, she only comes a little nearer)
         if (this.off > 0 && this.near(him) <= MONARCH.stops) break;
         const d = this.near(him), k = Math.min(1, (MONARCH.pace * (this.misses >= MONARCH.help.after ? MONARCH.help.pace : 1) * dt) / Math.max(1, d));
@@ -254,11 +254,12 @@ export class Monarch {
   kept: Perch | null = null;
   /** she flies to her place from where she was, slowly, where he sees it: across his head, or on to the next tree */
   over = false;
-  /** she hangs herself up, where she is */
-  private hangsUp(him: Him, dream?: Dreams) {
-    this.perch = this.take(him); this.kept = this.perch; this.out = false; this.over = !!this.row.flowers && (this.perch.x - him.x) * (this.x - him.x) < 0;
+  /** she hangs herself up, where she is; false: there is no place for her where he is, and she goes on as she was */
+  private hangsUp(him: Him, dream?: Dreams): boolean {
+    const to = this.take(him); if (!to) return false;
+    this.perch = to; this.kept = this.perch; this.out = false; this.over = !!this.row.flowers && (this.perch.x - him.x) * (this.x - him.x) < 0;
     // (round two: only from a flower is there a way to her)
-    this.reached = this.row.flowers ? !!(dream?.hangs || dream?.on) : (Math.abs(this.perch.x - him.x) <= MONARCH.reach && him.y - this.perch.y <= MONARCH.up && this.noGap(him, this.perch)); this.from = { x: this.x, y: this.y }; this.seen = false; this.listens(him); this.go('settles');
+    this.reached = this.row.flowers ? !!(dream?.hangs || dream?.on) : (Math.abs(this.perch.x - him.x) <= MONARCH.reach && him.y - this.perch.y <= MONARCH.up && this.noGap(him, this.perch)); this.from = { x: this.x, y: this.y }; this.seen = false; this.listens(him); this.go('settles'); return true;
   }
   protected away(out: MonarchEvent[]) { this.go('leaves'); out.push('leaves'); }
   /** she sets out: the first time from ahead, then from behind him, then from above; where the wood ends at once on that side, from the other */
@@ -272,8 +273,8 @@ export class Monarch {
     this.x = him.x + s * MONARCH.far * (this.above ? 0.7 : 1); this.y = him.y - 45 - (this.above ? 0.714 * MONARCH.far : 0);
     this.go('comes');
   }
-  /** the perch she takes: nearest to where she is, on the bough over his head (the third page: the upper one), never so near that he need not move */
-  take(him: Him): Perch {
+  /** the perch she takes: nearest to where she is, on the bough over his head (the third page: the upper one), never so near that he need not move; null: none is there (he is up where all of them are beside him or under him) */
+  take(him: Him): Perch | null {
     if (this.row.flowers) {
       if (this.kept && Math.abs(this.kept.x - him.x) >= MONARCH.other) return this.kept;
       const all = this.row.perches.filter((q) => Math.abs(q.x - him.x) >= MONARCH.other), s = Math.sign(this.x - him.x), ahead = all.filter((q) => (q.x - him.x) * s > 0), some = ahead.length ? ahead : all, early = this.mode === 'comes' && this.lift > MONARCH.feathers[1], far = (q: Perch) => Math.abs(q.x - him.x);
@@ -281,6 +282,7 @@ export class Monarch {
       const behind = this.rest === 1 && this.pages ? all.filter((q) => (q.x - him.x) * s < 0) : [];
       if (behind.length) return behind.reduce((a, b) => (Math.abs(b.x - him.x) < Math.abs(a.x - him.x) ? b : a));
       // (let go in time, and she takes the next place on her side; too early, and it is the far end)
+      if (!some.length) return null;
       return some.reduce((a, b) => (early ? far(b) > far(a) : far(b) < far(a)) ? b : a);
     }
     const over = (q: Perch) => him.y - q.y > 100, row = this.high ? 1 : Math.min(...this.row.perches.filter(over).map((q) => q.row)), all = this.row.perches.filter((q) => q.row === row && Math.abs(q.x - him.x) >= MONARCH.room);
@@ -289,6 +291,7 @@ export class Monarch {
       // (and never further off than she is, or who lets go too early by a gap would send her back over it for ever)
       by = all.filter((q) => Math.abs(q.x - him.x) <= d + 60), some = near.length ? near : by.length ? by : all;
     const to = this.pages && coin(Math.floor(this.age * 100) + Math.floor(him.x * 8) * 4099 + this.count.comes * 7919) ? -1 : 1, side = some.filter((q) => Math.sign(q.x - him.x) === to * Math.sign(this.x - him.x)), from = side.length ? side : some;
+    if (!from.length) return null;
     return from.reduce((a, b) => (Math.abs(b.x - this.x) < Math.abs(a.x - this.x) ? b : a));
   }
   /** THE THIRD PAGE hangs over the bough he stands on, or no further out than a hop off its end: over a gap her page never comes out (a cold player stood 44 s before one: DIRECT-54, 12-26). Not up there yet, on a step or the floor: not yet */

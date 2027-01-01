@@ -4,6 +4,8 @@
  * An id that is not listed gets exactly the stage it got before (registry.test.ts). The next direct level is one more line.
  */
 import { layDirect, withPatience, withRooms, withToyW4, withW4Extras, type DirectLevel, type Setting } from './lay.ts';
+import { LEVEL_210 } from './level210.ts'; // (DIRECT-64)
+import { LEVEL_110 } from './level110.ts';
 import { LEVEL_32 } from './level32.ts';
 import { LEVEL_33 } from './level33.ts';
 import { LEVEL_34 } from './level34.ts';
@@ -12,6 +14,7 @@ import { LEVEL_36 } from './level36.ts';
 import { LEVEL_37 } from './level37.ts';
 import { LEVEL_38 } from './level38.ts';
 import { LEVEL_39 } from './level39.ts';
+import { LEVEL_310 } from './level310.ts'; // (ENG-W6HERD)
 import { LEVEL_41 } from './level41.ts';
 import { LEVEL_42 } from './level42.ts';
 import { LEVEL_43 } from './level43.ts';
@@ -22,6 +25,7 @@ import { LEVEL_47 } from './level47.ts';
 import { LEVEL_48 } from './level48.ts';
 import { LEVEL_56 } from './level56.ts';
 import { LEVEL_49 } from './level49.ts';
+import { LEVEL_410 } from './level410.ts'; // (ENG-W5G)
 import { LEVEL_51 } from './level51.ts';
 import { LEVEL_52 } from './level52.ts';
 import { LEVEL_53 } from './level53.ts';
@@ -30,6 +34,7 @@ import { LEVEL_55 } from './level55.ts';
 import { LEVEL_57 } from './level57.ts';
 import { LEVEL_58 } from './level58.ts';
 import { LEVEL_59 } from './level59.ts';
+import { LEVEL_510 } from './level510.ts';
 import { LEVEL_61 } from './level61.ts';
 import { LEVEL_62 } from './level62.ts';
 import { LEVEL_63 } from './level63.ts';
@@ -38,7 +43,9 @@ import { LEVEL_66 } from './level66.ts';
 import { LEVEL_65 } from './level65.ts';
 import { LEVEL_68 } from './level68.ts';
 import { LEVEL_69 } from './level69.ts';
+import { LEVEL_610 } from './level610.ts';
 import { LEVEL_67 } from './level67.ts';
+import { LEVEL_S1 } from './levelS1.ts';
 import { WORLD_7 } from './world7.ts';
 import { WORLD_9 } from './world9.ts';
 import { WORLD_8 } from './world8.ts';
@@ -47,6 +54,8 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { LevelConfig } from '../types.ts';
 
 export const DIRECT_LEVELS: Record<string, DirectLevel> = {
+  [LEVEL_210.id]: LEVEL_210,
+  [LEVEL_110.id]: LEVEL_110,
   [LEVEL_32.id]: LEVEL_32,
   [LEVEL_33.id]: LEVEL_33,
   [LEVEL_34.id]: LEVEL_34,
@@ -55,6 +64,7 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
   [LEVEL_37.id]: LEVEL_37,
   [LEVEL_38.id]: LEVEL_38,
   [LEVEL_39.id]: LEVEL_39,
+  [LEVEL_310.id]: LEVEL_310,
   [LEVEL_41.id]: LEVEL_41,
   [LEVEL_42.id]: LEVEL_42,
   [LEVEL_43.id]: LEVEL_43,
@@ -64,6 +74,7 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
   [LEVEL_47.id]: LEVEL_47,
   [LEVEL_48.id]: LEVEL_48,
   [LEVEL_49.id]: LEVEL_49,
+  [LEVEL_410.id]: LEVEL_410,
   [LEVEL_51.id]: LEVEL_51,
   [LEVEL_52.id]: LEVEL_52,
   [LEVEL_53.id]: LEVEL_53,
@@ -73,6 +84,7 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
   [LEVEL_57.id]: LEVEL_57,
   [LEVEL_58.id]: LEVEL_58,
   [LEVEL_59.id]: LEVEL_59,
+  [LEVEL_510.id]: LEVEL_510,
   [LEVEL_61.id]: LEVEL_61,
   [LEVEL_62.id]: LEVEL_62,
   [LEVEL_63.id]: LEVEL_63,
@@ -82,15 +94,19 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
   [LEVEL_68.id]: LEVEL_68,
   [LEVEL_69.id]: LEVEL_69,
   [LEVEL_67.id]: LEVEL_67,
+  [LEVEL_610.id]: LEVEL_610, // (ENG-W6BASKET)
   ...Object.fromEntries(WORLD_7.map((l) => [l.id, l])),
   ...Object.fromEntries(WORLD_9.map((l) => [l.id, l])),
   ...Object.fromEntries(WORLD_8.map((l) => [l.id, l])),
   ...Object.fromEntries(WORLD_9.map((l) => [l.id, l])),
 };
 
-/** a direct level's stage for this setting, or undefined when the id is not a direct level (a world's secret stage never is) */
+/** the secret stages, outside the ten worlds (secret.ts) */
+export const SECRET_LEVELS: Readonly<Record<string, DirectLevel>> = { [LEVEL_S1.id]: LEVEL_S1 };
+
+/** a direct level's stage for this setting, or undefined when the id is not a direct level (a secret one is looked for in SECRET_LEVELS alone) */
 export function directStage(config: LevelConfig, setting: Setting, levels: Record<string, DirectLevel> = DIRECT_LEVELS): GeneratedStage | undefined {
-  const level = config.secret ? undefined : levels[config.id];
+  const level = config.secret ? SECRET_LEVELS[config.id] : levels[config.id];
   // (one layout today; whether a level gets more is Matt's open decision, and nothing here picks between them yet)
   if (!level) return undefined;
   const st = layDirect(config, level.layouts[0][setting], setting);

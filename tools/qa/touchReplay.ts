@@ -61,6 +61,8 @@ interface Touch {
   did: string[];
   /** when each of its jumps fired */
   jt: number[];
+  /** when each of its pulls down counted */
+  pulls?: number[];
   /** how long after it landed it first steered (ms) */
   mt?: number;
   /** every way it sent him, with the time (PUSH=1) */
@@ -119,6 +121,7 @@ for (const parts of sessions.values()) {
       if (current && d !== 'none' && current.mt === undefined) current.mt = clockT - current.pts[0].t;
     },
     duck: (on) => current?.did.push(on ? 'duck' : 'duckOff'),
+    pull: () => { current?.did.push('pull'); if (current) (current.pulls ??= []).push(clockT); },
     jumpPress: (_lean, slant) => {
       // (a standing flick leaning 35 degrees or more now carries him: CT-27)
       if (slant && state === 'g' && jumpsSinceGround === 0) current?.did.push(`slant:${slant}`);
@@ -164,6 +167,8 @@ for (const parts of sessions.values()) {
     onVine: onVineNow,
     onSwing: () => (vineHold || state) === 's',
     onRope: () => state === 'h',
+    /** a pull down counts everywhere but on what he climbs (engine.ts). Whether he stood before a vine (atVine), on a branch or on a lamp road the recording does not say */
+    downs: () => !onVineNow(),
     inCover: () => false,
   });
   let nextTick = 0;

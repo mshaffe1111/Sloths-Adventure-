@@ -118,9 +118,14 @@ jobs:
             clipcheck-out/breaches.json
           if-no-files-found: ignore
 
+  # (in parts since 12-30, three since 12-31, when the bosses of another make came in, REL-52: tools/perf/drawparts.mjs; every stage of limits.json in exactly one)
   drawcheck:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         id: got
@@ -134,7 +139,7 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund --legacy-peer-deps
       - run: npm install --no-save --no-audit --no-fund --legacy-peer-deps playwright@1.63.0 && npx playwright install --with-deps chromium
-      - run: node tools/perf/drawcheck.mjs
+      - run: node tools/perf/drawcheck.mjs --part ${{ matrix.part }}/3
 
   # (R-165.278: 10 stage lists took ~21 min in one job's seed-list loop, 0.9.9 publish run 43801214876 cancelled at 25 min. The lists are
   # now split over parallel jobs, at most 4 lists a job (registrycheck.ts SHARD_LISTS), so no seed-list job runs past ~15 min at any count)

@@ -37,8 +37,14 @@ import { ROOM, type RoomRow } from './w5Rooms.ts';
 import { hallRests } from './hallView.ts';
 import { stageAt, TIDE, type TideRow } from './tide.ts';
 import type { TideNow } from './pieces/tidePiece.ts';
+import type { GuardianPiece } from './pieces/guardianPiece.ts';
+import type { PieceHost } from './stagePiece.types.ts';
 
-const PRICED = generateAllLevels().filter((l) => { const s = generateStage(l); return !!s.fallPrice && s.waterY === undefined && !hallRests(s) /* (the Golem's halls put him back by themselves, each to its own start: hall.test.ts "every fall ends") */; }).map((l) => l.id);
+/** a guardian's shut room (5-10): one ground from end to end of it, and nothing is ever under that: there is no fall in it to ask about. Held to it by a test of its own, below */
+const shutRoom = (s: ReturnType<typeof generateStage>) => !!s.guardian && !!s.endsSelf && s.platforms.some((p) => p.x <= 0 && p.x + p.width >= Math.max(...s.platforms.map((q) => q.x + q.width)));
+/** a guardian who is met in rooms, one to each round of his (6-10's pools): the level is never walked from one to the next, he is set down in each. So let go in one while another is played he is only put back into that. Held to it by a test of its own, below: in each room while its round is on */
+const roundRooms = (s: ReturnType<typeof generateStage>) => !!s.guardian && !!s.endsSelf && s.guardian.rounds.every((r, i, all) => !!r.room && (i === 0 || r.room.x0 >= all[i - 1].room!.x1));
+const PRICED = generateAllLevels().filter((l) => { const s = generateStage(l); return !!s.fallPrice && s.waterY === undefined && !shutRoom(s) && !roundRooms(s) && !hallRests(s) /* (the Golem's halls put him back by themselves, each to its own start: hall.test.ts "every fall ends") */; }).map((l) => l.id);
 const HOLE = 120;
 /** a wall he cannot jump (px: 5-9's own, its lowest) */
 const WALL = 220;
@@ -317,6 +323,22 @@ test('every level whose drops have a price and that has no water: a fall ends, a
   assert.deepEqual(bad, []);
 });
 
+test('a guardian\'s shut room has no fall in it: wherever he is let go, up to its walls, both ways up, he is on its ground or on a floor of it soon, and no life and no heart is gone', () => {
+  const shut = generateAllLevels().filter((l) => shutRoom(generateStage(l))).map((l) => l.id); assert.ok(shut.length > 0, 'one at least');
+  for (const id of shut) for (const [w, h] of [[390, 844], [844, 390]]) { const sim = new RealPlay(id, 1), e = sim.e as unknown as { viewCssW: number; viewCssH: number; applyZoom(): void; lives: number }; Object.assign(e, { viewCssW: w, viewCssH: h }); e.applyZoom(); sim.frame({});
+    const walls = sim.platforms.filter((p) => !p.broken && p.height > 400 && p.y < 200), /* (1-10 has no walls: there the level's own ends; without them this counted from minus infinity and never ended) */ x0 = Math.max(0, ...walls.filter((p) => p.x <= 0).map((p) => p.x + p.width)), x1 = Math.min(Math.max(...sim.platforms.map((p) => p.x + p.width)), ...walls.filter((p) => p.x > 0).map((p) => p.x)), ground = Math.max(...sim.platforms.map((p) => p.y)), hp = sim.p.hp, lives = e.lives;
+    for (let x = x0 + 20; x <= x1 - 20; x += 24) { sim.fly(x, 260, 0, 60, 0); let on = -1; for (let i = 0; i < 90 && on < 0; i++) { sim.frame({}); if (sim.p.grounded) on = sim.p.y; } assert.ok(on > 0 && on <= ground + 1, `${id} ${w} x ${h}, let go at ${x.toFixed(0)}: he is at ${sim.p.x.toFixed(0)}, ${sim.p.y.toFixed(0)}`); assert.equal(e.lives, lives); assert.equal(sim.p.hp, hp); }
+  }
+});
+test('a guardian\'s rooms, one to a round: let go anywhere in one while its round is on, both ways up and on both settings, he is on a floor in it soon, or has hold of its long root, no life is gone, and at the most the one heart a miss of that round costs', () => {
+  const ids = generateAllLevels().filter((l) => roundRooms(generateStage(l))).map((l) => l.id); assert.deepEqual(ids, ['6-10']); // (one more, and somebody looks whether it is the same case)
+  try { for (const id of ids) for (const s of ['normal', 'easy'] as const) for (const [w, h] of [[390, 844], [844, 390]]) for (const [i, R] of generateStage(generateAllLevels().find((l) => l.id === id)!, s).guardian!.rounds.entries()) {
+    setDifficulty(s); const sim = new RealPlay(id, 1), e = sim.e as unknown as { viewCssW: number; viewCssH: number; applyZoom(): void; lives: number; pieceHost: PieceHost; pieces: Array<{ kind: string }> }, q = e.pieces.find((k) => k.kind === 'guardian') as unknown as GuardianPiece; sim.safe = false; Object.assign(e, { viewCssW: w, viewCssH: h }); e.applyZoom(); if (i) q.resume(e.pieceHost, [i]); for (let n = 0; n < 200 && q.g.part !== 'plays'; n++) sim.frame({}); assert.equal(q.g.i, i);
+    const lives = e.lives, top = Math.min(...sim.platforms.filter((p) => p.x + p.width > R.room!.x0 && p.x < R.room!.x1).map((p) => p.y)); let n = 0;
+    for (let x = R.room!.x0 + 20; x <= R.room!.x1 - 20 && q.g.i === i; x += 24, n++) { sim.p.hp = 5; sim.p.invincibleTimer = 0; sim.fly(x, top - 40, 0, 60, 0); let on = false; for (let k = 0; k < 120 && !on; k++) { sim.frame({}); on = sim.p.grounded || !!sim.p.hanging; } const held = !!sim.p.hanging, at = `${id} ${s} ${w} x ${h}, round ${i + 1}, let go at ${x.toFixed(0)}: he is at ${sim.p.x.toFixed(0)}, ${sim.p.y.toFixed(0)}, ${sim.p.hp} hearts`; assert.ok(on && sim.p.x > R.room!.x0 && sim.p.x < R.room!.x1, at); assert.ok(held || sim.platforms.some((p) => Math.abs(p.y - sim.p.y) < 4 && sim.p.x > p.x - 14 && sim.p.x < p.x + p.width + 14), `${at}: no floor under him`); assert.equal(e.lives, lives, at); assert.ok(sim.p.hp >= 4, at); }
+    assert.ok(n > 20, `${id} round ${i + 1}: ${n} places`);
+  } } finally { setDifficulty('normal'); }
+});
 test('planted: the put-back taken out of the engine: a hole he never comes back from is caught', () => {
   for (const id of PRICED) if (fallFaults(id, 'no put-back').some((f) => /the hole at/.test(f))) return;
   assert.fail('no level went red');

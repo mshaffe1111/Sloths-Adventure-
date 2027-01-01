@@ -14,7 +14,7 @@
  * Every version keeps the stage's lesson: the same tip comes first, the move is taught before it can hurt, and the stage is two
  * minutes or longer on every roll (the finish runs until the quick player's clock says so).
  *
- * The versions build with the stage builder's own pieces (protoStage.ts buildPlan), handed in as a W1Kit: nothing here places a
+ * The versions build with the stage builder's own pieces (oldStages.ts buildPlan), handed in as a W1Kit: nothing here places a
  * platform by itself, so every rule a piece already keeps (soft moss under every gap, a hop out of every pit, a rest after a burst)
  * holds in every version.
  */
@@ -38,7 +38,7 @@ export interface Dice {
 type Hop = 'log' | 'dip' | 'leap';
 type Bush = 'tall' | 'wide' | 'fern' | 'grotto';
 
-/** what the versions build with: protoStage.ts buildPlan's pieces, each starting and ending on open ground (see their notes there) */
+/** what the versions build with: oldStages.ts buildPlan's pieces, each starting and ending on open ground (see their notes there) */
 export interface W1Kit {
   R: Dice;
   /** the cursor (the open end of the bank he is on) */

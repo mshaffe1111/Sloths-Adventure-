@@ -10,7 +10,6 @@ import { drawLairBack, drawLairFront, drawLairObjects, drawLairWorld, lairOwnsSc
 import { drawEntrance, entranceBeat } from './bossEntrance.ts';
 import { drawCrown, drawFrond, fillAlong, fillAt, tone } from './artKit.ts';
 import { breath, fillTurn, fillTurnBox, glowLine, glowOf, unitLine, vignette } from './lairKit.ts';
-import { drawBackCue, drawSkyPillar, setSovereignPillars } from './sovereignArt.ts';
 import { renderWorldObjects } from './terrain.ts';
 import { drawBossFighter, drawHazards } from './bossArt.ts';
 import { getSceneSeed, setSceneSeed } from './sceneSeed.ts';
@@ -118,7 +117,7 @@ function lairFrame(ctx: CanvasRenderingContext2D, sim: BossPlay, at: number, zoo
   drawLairFront(ctx, lair, v, time);
   ctx.restore();
 }
-const LAIRS = ['1-10', '2-10', '3-10', '4-10', '5-10', '6-10', '9-10', '10-10'];
+const LAIRS = ['10-10'];
 
 for (const id of LAIRS) {
   test(`${id}: a warm lair makes no gradient and sets no shadowBlur, wherever the camera is, however it zooms, in either look`, () => withPage(() => {
@@ -169,7 +168,7 @@ for (const id of LAIRS) {
 }
 
 test('a boss winding up, his open weak point and his columns of fire and light: no gradient made on a warm frame', () => withPage(() => {
-  const sim = new BossPlay('9-10');
+  const sim = new BossPlay('10-10');
   const { ctx, n, paints } = recorder();
   const floor = sim.arena.floor;
   const made = (state: string, move: string | null, t: number) => {
@@ -201,8 +200,8 @@ test('a boss winding up, his open weak point and his columns of fire and light: 
 /** the gradients a frame was painted with */
 const gradsOf = (paints: Paint[]) => new Set(paints.map((p) => p.style).filter((q): q is Grad => typeof q === 'object' && q !== null && Array.isArray((q as Grad).stops)));
 
-// (the looks that are the same in both: 5-10's silk mat and its sling; the volcano has no rage of its own)
-for (const [id, same] of [['5-10', 2], ['6-10', 0], ['10-10', 0]] as const) {
+// (the looks that are the same in both)
+for (const [id, same] of [['10-10', 0]] as const) {
   test(`${id}: the rage is painted with its own looks and none of the calm's; a new try brings the calm's back`, () => withPage(() => {
     const sim = new BossPlay(id);
     const { ctx, paints } = recorder();
@@ -221,7 +220,7 @@ for (const [id, same] of [['5-10', 2], ['6-10', 0], ['10-10', 0]] as const) {
   }));
 }
 
-for (const [id, h] of [['6-10', 22], ['10-10', 26]] as const) {
+for (const [id, h] of [['10-10', 26]] as const) {
   test(`${id}: every board keeps its own shade, the same one wherever the camera stands`, () => withPage(() => {
     const sim = new BossPlay(id);
     const { ctx, paints } = recorder();
@@ -244,29 +243,6 @@ for (const [id, h] of [['6-10', 22], ['10-10', 26]] as const) {
     assert.ok(new Set(shade.values()).size > 12, `${new Set(shade.values()).size} shades over ${shade.size} boards`);
   }));
 }
-
-test('9-10: the crater and the eggs breathe as they did (within a 128th), from kept glows', () => withPage(() => {
-  const sim = new BossPlay('9-10');
-  const { ctx, paints } = recorder();
-  const heat = new Set<string>();
-  for (let f = 0; f < 70; f++) {
-    const t = 9400 + f / 30;
-    paints.length = 0;
-    lairFrame(ctx, sim, 0.95, 1, true, t, 1);
-    const crater = [...gradsOf(paints)].find((g) => g.stops[0][1].startsWith('rgba(255, 220, 140'));
-    assert.ok(crater, 'the crater is painted');
-    const a = Number(/([\d.]+)\)$/.exec(crater.stops[0][1])![1]);
-    assert.ok(Math.abs(a - (0.85 + 0.1 * Math.sin(t * 3))) <= 1 / 256 + 1e-9, `at ${t.toFixed(2)} s: ${a}`);
-    const eggs = paints.filter((p) => typeof p.style === 'object' && (p.style as Grad).stops?.[0][1] === '#ffe9b8');
-    assert.equal(eggs.length, 5);
-    eggs.forEach((p, i) => {
-      const e = Number(/([\d.]+)\)$/.exec((p.style as Grad).stops[1][1])![1]);
-      assert.ok(Math.abs(e - (0.55 + (0.5 + 0.4 * Math.sin(t * 1.6 + i * 1.3)) * 0.4)) <= 1 / 256 + 1e-9, `egg ${i} at ${t.toFixed(2)} s: ${e}`);
-      heat.add(String(e));
-    });
-  }
-  assert.ok(heat.size > 20, `${heat.size} steps of an egg's glow`);
-}));
 
 test('the turn: at k the calm is painted whole and the rage over it at k; at either end only that look is painted', () => {
   const make = (c: CanvasRenderingContext2D) => (w: 0 | 1) => unitLine(c, [[0, w ? '#800000' : '#000080'], [1, '#000000']]);
@@ -383,30 +359,9 @@ test('a new stage gives back the memory of every glow picture the last one made'
   assert.equal(made.length, kept + 1, 'and made again when asked for');
 }));
 
-test('4-10: an aimed rock and the cue over her back set no shadowBlur on the screen, and pulse by the draw\'s alpha', () => withPage((made) => {
-  const sim = new BossPlay('4-10');
-  const r = recorder();
-  const rock = sim.e.platforms.find((p: { pillar?: number }) => p.pillar !== undefined);
-  assert.ok(rock, 'a rock');
-  const live = sim.e.skyPillars;
-  live[rock.pillar].aimed = true;
-  setSovereignPillars(live);
-  const b = { ...sim.boss, ai: { ...sim.boss.ai!, state: 'stun', t: 1, hold: 3, air: 0 } } as never;
-  const alphas = new Set<number>();
-  for (let f = 0; f < 40; f++) {
-    r.paints.length = 0;
-    drawSkyPillar(r.ctx, rock, 50 + f / 30, 0);
-    drawBackCue(r.ctx, b, sim.def.stompSpot!, sim.arena.floor, 50 + f / 30);
-    for (const p of r.paints) if (p.op === 'drawImage') alphas.add(p.alpha);
-  }
-  assert.equal(r.n.shadows || 0, 0);
-  assert.ok(alphas.size > 10, `${alphas.size} strengths of glow`);
-  assert.ok(made.length >= 3 && made.length <= 4, `${made.length} pictures: the rock's, the ring's and the chevron's`);
-}));
-
 test('an entrance: no shadowBlur on the game\'s canvas, its eyes made once a step, its name\'s glow once a line; a new name lets the last one\'s go', () => withPage((made) => {
   const r = recorder();
-  const view = { vw: 900, vh: 416, eyeX: 450, eyeY: 200, name: 'Marsh Reaver', color: '#84cc16', eyeRgb: [190, 242, 100] as [number, number, number] };
+  const view = { vw: 900, vh: 416, eyeX: 450, eyeY: 200, name: 'General Iron-Claw', color: '#84cc16', eyeRgb: [190, 242, 100] as [number, number, number] };
   const play = (v: typeof view, from = 0) => { for (let f = from; f <= 150; f++) drawEntrance(r.ctx, v, entranceBeat(f / 30, 5), 20 + f / 30); };
   play(view);
   assert.equal(r.n.shadows || 0, 0, `${r.n.shadows} shadowBlurs over the entrance`);

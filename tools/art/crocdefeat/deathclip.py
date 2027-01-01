@@ -13,8 +13,8 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from holes import hole_share
 R = Path(__file__).resolve().parents[3]
-DATA = R / 'src/game/crocAnimData.ts'
-SHEET = R / 'src/assets/enemies/croc-anim.webp'
+DATA = R / 'reference/art/w2-ferry/from/crocAnimData.ts'
+SHEET = R / 'reference/art/w2-ferry/from/croc-anim.webp'
 src = DATA.read_text()
 m = re.search(r'(export const CROC_ANIM_FRAMES: Record<string, BossFrameRect> = )(\{.*?\});', src)
 fr = json.loads(m.group(2))

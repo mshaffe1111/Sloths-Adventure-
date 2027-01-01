@@ -11,6 +11,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay, levelConfig, withFixtureConfig } from './realPlay.ts';
 import { HAND_STAGES } from './protoStage.ts';
+import './oldStages.ts'; // (the ring plan's builder, out of the game)
 import type { Enemy, LevelConfig } from './types.ts';
 
 /**
@@ -53,9 +54,9 @@ test("the ring's animals he beats are in the stage's count of predators beaten (
 }));
 
 test("a guardian's summoned animals are still not predators beaten (the rule the ring was caught by)", () => {
-  const r = new RealPlay('1-10', 1);
+  const r = new RealPlay('10-10', 1);
   const e = r.e;
-  assert.ok(e.currentStage.arena, '1-10 is fought in an arena');
+  assert.ok(e.currentStage.arena, '10-10 is fought in an arena');
   e.spawnMinion('snake', e.currentStage.arena.left + 200, 0);
   const minions = (e.enemies as Enemy[]).filter((x) => x.minion);
   assert.equal(minions.length, 1, 'the guardian summoned one');

@@ -50,6 +50,7 @@ export const PLATES: Record<string, PlateInfo> = {
   'w3-storm': { ground: 0.8, what: "World 3's story place, storm: the mossy grotto (hf-cutscenes, from the world's own story scenery)" },
   'w4-day': { ground: 0.8, what: "World 4's story place, day: the misty cascades (hf-cutscenes, from the world's own story scenery)" },
   'w6-dusk': { ground: 0.8, what: "World 6's story place, dusk: the deep mangrove (hf-cutscenes, from the world's own story scenery)" },
+  'w6-noon': { ground: 0.8, what: "the Marsh Reaver's own water at noon: World 6's story painting in the greens of 6-10's last course (before it and after it)" },
   'w7-day': { ground: 0.8, what: "World 7's story place, day: the ancient ruins (hf-cutscenes, from the world's own story scenery)" },
   'w2-day': { ground: 0.8, what: "World 2's story place, day: the sunlit riverbank and its village (hf-cutscenes, from the world's own story scenery)" },
   'w10-storm': { ground: 0.8, what: "World 10's story place, storm: the stormy highlands and the fortress (hf-cutscenes, from the world's own story scenery)" },

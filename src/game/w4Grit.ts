@@ -17,6 +17,7 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { drawFx, fxFrame } from './bossFx.ts';
+import { canvasLost } from './canvasLost.ts';
 import { ROCK, rockAt, type RockDrop } from './rockfall.ts';
 import { drawW4, w4ArtReady, w4Height, type W4Piece } from './w4Art.ts';
 import { W4_CHIPS, W4_PEBBLES, type GritFrame } from './w4GritData.ts';
@@ -28,7 +29,7 @@ function load() {
   if (img || typeof Image === 'undefined') return;
   const im = new Image();
   img = im;
-  trackAtlas(im, W4_GRIT_URL, () => { ready = true; }, () => { img = null; }, () => { img = null; ready = false; });
+  trackAtlas(im, W4_GRIT_URL, () => { ready = true; }, () => { img = null; }, () => { img = null; ready = false; smalls.clear(); });
 }
 /** whether the grit sheet has loaded (starts the load) */
 export function w4GritReady(): boolean {
@@ -61,10 +62,70 @@ function piece(ctx: CanvasRenderingContext2D, f: GritFrame, x: number, y: number
   ctx.save();
   ctx.globalAlpha *= Math.min(1, alpha);
   ctx.translate(x, y);
+  const c = smallFor(ctx, f, size);
   ctx.rotate(rot);
   ctx.scale(1, sy);
-  ctx.drawImage(img!, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+  if (c) ctx.drawImage(c.cv, c.x, c.y, c.w, c.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+  else ctx.drawImage(img!, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
   ctx.restore();
+}
+
+/**
+ * SMALL COPIES OF THE BITS (ENG-W6LEAF, 12-31): a chip 40 to 72 px wide on the sheet flies 6 to 14 across, and a burst in 10-10 drew over 50 a frame from the big sheet, each up to 7 times too big for it (limits.json
+ * shrunkOver2_5x). Half, a quarter and an eighth, each frame in a cell of its own, made once a tint; the tint is laid on the small copy, so no whole tinted sheet is made for them
+ */
+interface SmallBit { cv: HTMLCanvasElement; x: number; y: number; w: number; h: number }
+/** by tint, then by how many times it is halved */
+const smalls = new Map<string, Array<Map<GritFrame, SmallBit> | null | undefined>>();
+const BITS: readonly GritFrame[] = [...W4_PEBBLES, ...W4_CHIPS];
+/** how many device px a world px is here: read off the canvas now and then, for it moves only with the camera's zoom */
+let devPx = 0, readIn = 0;
+function smallFor(ctx: CanvasRenderingContext2D, f: GritFrame, size: number, tint = ''): SmallBit | null {
+  if (readIn-- <= 0 || !devPx) {
+    readIn = 24;
+    const m = typeof ctx.getTransform === 'function' ? ctx.getTransform() : null;
+    devPx = m ? Math.hypot(m.a, m.b) : 0;
+  }
+  // (what is left to shrink lies between 1.2 and 2.4 times: as sharp as before, at any size)
+  const halves = devPx > 0 ? Math.min(3, Math.floor(Math.log2(Math.max(f.w, f.h) / (size * devPx * 1.2)))) : 0;
+  if (halves < 1) return null;
+  let of = smalls.get(tint);
+  if (!of) smalls.set(tint, (of = []));
+  let bit = (of[halves] === undefined ? (of[halves] = smallBits(1 / 2 ** halves, tint)) : of[halves])?.get(f) ?? null;
+  // (the phone took the copy's picture back: made again)
+  if (bit && canvasLost(bit.cv, 'grit')) bit = (of[halves] = smallBits(1 / 2 ** halves, tint))?.get(f) ?? null;
+  return bit;
+}
+function smallBits(by: number, tint: string): Map<GritFrame, SmallBit> | null {
+  if (!img || typeof document === 'undefined') return null;
+  const PAD = 2, cell = Math.ceil(Math.max(...BITS.map((f) => Math.max(f.w, f.h))) * by) + PAD * 2, across = Math.ceil(Math.sqrt(BITS.length)), cv = document.createElement('canvas');
+  cv.width = cell * across;
+  cv.height = cell * Math.ceil(BITS.length / across);
+  const g = cv.getContext('2d');
+  if (!g) return null;
+  g.imageSmoothingQuality = 'high';
+  const out = new Map<GritFrame, SmallBit>();
+  BITS.forEach((f, i) => {
+    const q = { cv, x: (i % across) * cell + PAD, y: Math.floor(i / across) * cell + PAD, w: f.w * by, h: f.h * by };
+    g.drawImage(img!, f.x, f.y, f.w, f.h, q.x, q.y, q.w, q.h);
+    out.set(f, q);
+  });
+  if (tint) dye(g, cv, tint);
+  return out;
+}
+/** `tint` multiplied on to what stands on `cv`, its own alpha kept */
+function dye(g: CanvasRenderingContext2D, cv: HTMLCanvasElement, tint: string) {
+  const own = document.createElement('canvas');
+  own.width = cv.width;
+  own.height = cv.height;
+  own.getContext('2d')?.drawImage(cv, 0, 0);
+  g.globalCompositeOperation = 'multiply';
+  g.fillStyle = tint;
+  g.fillRect(0, 0, cv.width, cv.height);
+  g.globalCompositeOperation = 'destination-in';
+  g.drawImage(own, 0, 0);
+  g.globalCompositeOperation = 'source-over';
+  own.width = own.height = 0;
 }
 
 /** the soft contact shadow: made once, a dark ellipse that fades smoothly to nothing (no edge, no ring) */
@@ -427,16 +488,16 @@ function gritSheet(tint?: string): CanvasImageSource | null {
  */
 export function drawGritBit(ctx: CanvasRenderingContext2D, c: number, x: number, y: number, size: number, rot: number, alpha: number, tint?: string): boolean {
   if (!w4GritReady()) return false;
-  const src = gritSheet(tint);
-  if (!src) return false;
   const n = Math.floor(Math.abs(c) * 1000);
   const f = n % 4 === 0 ? gritOf(W4_PEBBLES, n) : gritOf(W4_CHIPS, n);
   const k = size / Math.max(f.w, f.h);
   ctx.save();
   ctx.globalAlpha *= Math.max(0, Math.min(1, alpha));
   ctx.translate(x, y);
+  const b = smallFor(ctx, f, size, tint), src = b ? null : gritSheet(tint);
   ctx.rotate(rot);
-  ctx.drawImage(src, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+  if (b) ctx.drawImage(b.cv, b.x, b.y, b.w, b.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+  else if (src) ctx.drawImage(src, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
   ctx.restore();
   return true;
 }

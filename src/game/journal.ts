@@ -30,7 +30,7 @@ export const PREDATOR_ENTRIES: Record<PredatorId, PredatorEntry> = {
   ocelot: { id: 'ocelot', name: 'Ocelot', tip: 'Hunts the ground, never looks up. Stand still and it wanders off.', first: 3 },
   jaguar: { id: 'jaguar', name: 'Jaguar', tip: 'Flick up when it crouches to leap. Three hits beat it.', first: 3 },
   spider: { id: 'spider', name: 'Jumping Spider', tip: 'Crouches, then rushes. Tap to punch it first.', first: 5 },
-  tayra: { id: 'tayra', name: 'Tayra', tip: 'Stands up to sniff, then dashes low. Flick up over it.', first: 6 },
+  tayra: { id: 'tayra', name: 'Tayra', tip: 'Stands up to sniff, then dashes low. Flick up over it.', first: 10 },
   caiman: { id: 'caiman', name: 'Spectacled Caiman', tip: 'Lunges and snaps. Step back, then punch. Stomps just bounce off.', first: 10 },
   harpy: { id: 'harpy', name: 'Night Harpy', tip: 'Slides low, then stomps. Flick up twice, punch it while dizzy.', first: 10 }, // (Worlds 8 and 9 are laid by hand without her)
 };
@@ -107,6 +107,9 @@ export const GUARDIAN_ENTRIES: GuardianEntry[] = GUARDIANS.map((name, i) => ({
   name,
   art: `guardian_${i + 1}`,
 }));
+
+/** Thornbark of the secret hollow (S-1): his card is there once he is free, and nothing says a word of him before (never a tease) */
+export const THORNBARK_ENTRY = { world: 7, name: 'Thornbark', art: 'thornbark', tip: 'The guardian nobody told you about.' } as const;
 
 /** the few things the journal reads from a stage record */
 interface Cleared {

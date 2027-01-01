@@ -65,7 +65,9 @@ test('the watch ends with its own stage: Image is the browser\'s again, and an e
 
 test('it is wired: the stage waits under its card, and the card\'s own limit waits with it', () => {
   const read = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
-  assert.equal(read('./stageReady.ts').match(/await picturesIn\(frame, live\);/g)?.length, 2);
+  const ready = read('./stageReady.ts'); assert.equal(ready.match(/await picturesIn\((early|frame), live\);/g)?.length, 3);
+  // (the third after the pieces' last step: what they ask for there is waited for too, 12-30)
+  assert.match(ready, /engine\.settlePieces\?\.\(\); hourDone\(\); \}\n(?:\s*\/\/[^\n]*\n)*\s*await picturesIn\(frame, live\);/);
   assert.match(read('../components/ScreenVeil.tsx'), /if \(waitsForPictures\(\)\) \{ again = window\.setTimeout\(open, 250\); return; \}/);
   // (every way out of a start ends the watch: he may leave while it loads)
   const app = read('../App.tsx'); assert.match(app, /const unwatch = watchPictures\(\);/); assert.equal(app.match(/unwatch\(\);/g)?.length, 4);

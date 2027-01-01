@@ -13,6 +13,7 @@ import { generateAllLevels } from '../worldsData.ts';
 import { buildGen2Stage, jumpLinkGap, planBudget } from './pipeline.ts';
 import { w1World } from './worlds/w1.ts';
 import { GEN2_KITS } from './game.ts';
+import './oldKits.ts';
 import { config12, kitLib12 } from '../../../tools/engine/library.ts';
 import type { WorldManifest } from './types.ts';
 

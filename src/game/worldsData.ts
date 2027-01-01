@@ -13,6 +13,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     name: 'Emerald Canopy',
     subtitle: 'The sun-dappled upper treetops where the adventure begins',
     theme: 'emerald_canopy',
+    lair: { goalWords: 'tie him in a\u00a0knot', description: 'Tie him in a knot.', untimed: true }, // (ENG-W6LIGHTS; no clock, as 2-10, 3-10 and 8-10: the lead, 12-30)
     bossName: 'Venom Fang',
     bossTitle: 'Emerald Boa Monarch',
     bossQuote: 'Ssloth. What are you doing on my branch?',
@@ -38,6 +39,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     subtitle: 'Shimmering turquoise streams and slippery river boulders',
     theme: 'sunlit_river',
     bossName: 'Crocus Rex',
+    lair: { goalWords: 'ride him across the\u00a0river', description: 'Ride him across the river.', untimed: true },
     bossTitle: 'River Terror',
     bossQuote: 'The toll is one traveler. Today, my friend, you are it.',
     ambientType: 'river_flow',
@@ -62,6 +64,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     subtitle: 'A cavernous emerald forest above a limestone sinkhole, lit by glowworm threads',
     theme: 'mossy_grotto',
     bossName: 'Shadow Prowler',
+    lair: { goalWords: 'get past him in the\u00a0dark', description: 'Get past him in the dark.', untimed: true }, // (ENG-W6HERD)
     bossTitle: 'The Night Jaguar',
     bossQuote: 'I am the dark between the threads. I try to be.',
     ambientType: 'deep_cave',
@@ -88,6 +91,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     bossName: 'Sky Sovereign',
     bossTitle: 'Harpy Eagle Matriarch',
     bossQuote: 'State your business, sloth, and keep it short. I was mid-dive.',
+    lair: { goalWords: 'get above the\u00a0eagle', description: 'Get above the eagle.', untimed: true }, // (ENG-W5G)
     ambientType: 'waterfall',
     palette: {
       skyTop: '#0284c7',
@@ -110,6 +114,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     subtitle: 'A paradise of giant hibiscus flowers and sweet nectar pods',
     theme: 'orchid_sanctuary',
     bossName: 'Tarantula Queen',
+    lair: { goalWords: 'save her best\u00a0china', description: 'Save her best china.', untimed: true }, // (ENG-W89)
     bossTitle: 'Jeweled Web Spinner',
     bossQuote: 'Do stay awhile, darling. Everyone does. Eventually.',
     ambientType: 'tropical_birds',
@@ -136,6 +141,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     bossName: 'Marsh Reaver',
     bossTitle: 'Reaver of the Blackwater',
     bossQuote: 'Nobody wades at noon. It is LUNCH.',
+    lair: { goalWords: 'fill his spear with\u00a0fruit', description: 'He wants your feet for lunch. Give him fruit.', untimed: true }, // (ENG-W6BASKET; the words W8-PITCH-1's)
     ambientType: 'swamp_croaks',
     palette: {
       skyTop: '#1e293b',
@@ -225,6 +231,7 @@ export const WORLDS_DATA: WorldInfo[] = [
       fogColor: 'rgba(254, 215, 170, 0.25)',
       waterColor: '#ea580c',
     },
+    lair: { goalWords: 'pay the Drake a\u00a0visit', description: 'Pay the Drake a visit.', untimed: true }, // (ENG-W5F)
   },
   {
     id: 10,

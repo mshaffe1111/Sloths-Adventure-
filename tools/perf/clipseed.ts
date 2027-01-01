@@ -7,7 +7,11 @@ import { MEMORY_ORDER } from '../../src/game/storyChapters.ts';
 import { PREDATOR_ORDER, ROAD_ENTRIES } from '../../src/game/journal.ts';
 import { generateAllLevels } from '../../src/game/worldsData.ts';
 import { getStageClue } from '../../src/components/stageClue.ts';
-import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
+import { DIRECT_LEVELS, SECRET_LEVELS } from '../../src/game/direct/registry.ts';
+import { THORNBARK_LEVEL } from '../../src/game/secret.ts';
+import { stageTitle } from '../../src/game/extraStages.ts';
+import { goalInfo, standsAlone } from '../../src/components/hud/goalInfo.ts';
+import { bossSpeaksFirst } from '../../src/game/storyBosses.ts';
 import { generateStage, type GeneratedStage } from '../../src/game/stageGenerator.ts';
 
 // WHAT A LEVEL ITSELF PUTS ON ITS END CARD (badges.ts StageStats), read off the level as it is laid, so a new one is asked without a word here:
@@ -20,12 +24,18 @@ for (const f of fs.readdirSync(dir).filter((f) => /Piece\.ts$/.test(f))) {
   if (own.length) deeds.set(f.replace(/Piece\.ts$/, ''), { title: own[0][2].replace(/\\'/g, "'"), sub: own[0][4].replace(/\\'/g, "'") });
 }
 const said = new Set<string>();
-const levels = generateAllLevels().map((l) => {
-  const st = (DIRECT_LEVELS[l.id] ? generateStage(l, 'normal') : {}) as Partial<GeneratedStage> & Record<string, unknown>, things = (st.searchFerns ?? []).filter((q) => q.holds === 'thing');
+// (and the secret stages, outside the ten worlds: their cards and their talks are read like any other's; one that is not named here is an error, not a hole)
+const secret = [THORNBARK_LEVEL];
+for (const id of Object.keys(SECRET_LEVELS)) if (!secret.some((l) => l.id === id)) throw new Error(`${id}: a secret stage the clip check does not know (tools/perf/clipseed.ts)`);
+const levels = [...generateAllLevels(), ...secret].map((l) => {
+  const st = (DIRECT_LEVELS[l.id] || SECRET_LEVELS[l.id] ? generateStage(l, 'normal') : {}) as Partial<GeneratedStage> & Record<string, unknown>, things = (st.searchFerns ?? []).filter((q) => q.holds === 'thing');
   const deed = [...deeds].find(([piece]) => st[piece]); if (deed) said.add(deed[0]);
+  const goal = goalInfo(l), words = goal.line.replace(/^This stage:\s*/, '');
   const three = getStageClue(l.id, 3), two = getStageClue(l.id, 2);
   return {
-    id: l.id, /** a guardian's */ boss: l.objectiveType === 'boss_lair', /** it says something else to who has not won every star */ less: three.title !== two.title || three.text !== two.text,
+    id: l.id, name: l.name, /** what its cards call it */ calls: l.secret ? 'Secret stage' : stageTitle(l.id), /** over its name while it gets ready (App.tsx, ScreenVeil) */ kicker: l.secret ? 'Secret stage' : `World ${l.worldIndex} · ${stageTitle(l.id)}`,
+    /** a goal in words, no number: what the small board of a second try says (GoalCard.tsx) */ ...(goal.kind !== 'count' && words ? { goal: standsAlone(words) } : {}),
+    /** a guardian's */ boss: l.objectiveType === 'boss_lair', /** and there is a talk and his card before it */ speaks: l.objectiveType === 'boss_lair' && bossSpeaksFirst(l), /** it says something else to who has not won every star */ less: three.title !== two.title || three.text !== two.text,
     ...(st.countWords && things.length ? { found: { words: st.countWords.many, got: 1, of: things.length, things: things.map((q, i) => ({ id: q.thing, name: String(q.name ?? q.thing), found: i === 0 })) } } : {}),
     ...(st.dare ? { orchids: { got: 1, of: 4 } } : {}), ...(deed ? { deed: deed[1] } : {}),
   };

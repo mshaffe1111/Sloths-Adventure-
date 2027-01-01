@@ -3,13 +3,13 @@
  * THROWN here by its own rules, with the most a thumb and the breath can give on that tree, and only what comes down on the next ledge is laid as a way he can count on. A ledge too far has none, and the check says so as it
  * does of any gap. What it does not judge: how hard it is, and that no hand is ever left on a tree (bentTree.test.ts NO DEAD ENDS).
  */
-import { BENT, BREATH, CROWN, OLD, PINNED, bendFor, landsAt, throwOf, tipAt, type BentTreeRow } from './bentTree.ts';
+import { BENT, addsTo, CROWN, OLD, PINNED, bendFor, landsAt, throwOf, tipAt, type BentTreeRow } from './bentTree.ts';
 import type { Platform, Vine } from './types.ts';
 
 /** the furthest this tree can be bent toward a place on that side: his thumb, the breath if it is felt there, its own crook */
 function most(r: BentTreeRow, dx: number): number {
   const side = dx > 0 ? -1 : 1, lean = (r.lean ?? 0) * side;
-  return r.old ? OLD.gives + OLD.adds + lean : 1 + (r.breath && !r.still ? BREATH.adds : 0) + lean;
+  return r.old ? OLD.gives + OLD.adds + lean : 1 + (r.breath && !r.still ? addsTo(r) : 0) + lean;
 }
 /** where he is thrown to from the tree `i`: the next tree, a floor he walks on; null: nowhere, or not that far */
 export function thrownTo(rows: readonly BentTreeRow[], i: number): { x: number; y: number } | null {

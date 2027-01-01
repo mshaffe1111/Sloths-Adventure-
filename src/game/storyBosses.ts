@@ -2,7 +2,7 @@
  * The ten guardians and the secret one: what they say before the fight (every attempt, so it stays short) and after it. One with an empty
  * `intro` says nothing: his level opens on him (bossSpeaksFirst).
  * Each guardian wears an iron collar with thorns on the inside, the Iron Pact, and each one is a prisoner of a promise that was made in grief.
- * They are fought hard and forgiven: the more of them Pokey beats, the more he learns about who put the collars on and why.
+ * They are met, or fought hard, and forgiven: the more of them Pokey gets past, the more he learns about who put the collars on and why.
  */
 import { chapter, type Beat } from './storyDsl.ts';
 import type { SceneMood, StoryCue, StoryPanel, StorySting } from './story.ts';
@@ -24,7 +24,7 @@ export interface BossLine {
 export interface BossStory {
   intro: BossLine[];
   defeat: BossLine[];
-  /** what the card over his talk after the fight says, where nobody was beaten (else VICTORY) */
+  /** what the card over his talk after the fight says, where nobody was beaten (else VICTORY). '': his name alone: his own line stood on the card at the end of the level (GuardCard.tsx; the lead, 12-29) */
   won?: string;
   /** and that scene in the list of scenes, and what opens it (else "<his name> Falls", "Beat the guardian ...") */
   scene?: { title: string; hint: string };
@@ -41,15 +41,17 @@ export const BOSS_STORIES: Record<number, BossStory> = {
       { speaker: 'Pokey', text: 'I usually do.', sting: 'laugh' },
     ],
     defeat: [
-      { speaker: 'Venom Fang', text: 'Beaten. By a sloth. Not even a fast one. The slowest sloth in the whole rainforest.' },
+      { speaker: 'Venom Fang', text: 'Tied up. By the slowest sloth in the whole rainforest.' },
       { speaker: 'Pokey', text: 'Wait till the neighbors hear.', sting: 'laugh' },
-      { speaker: 'Venom Fang', text: 'If anyone asks, I tied myself in this knot on purpose.' },
-      { speaker: 'Pokey', text: 'Sure you did.' },
-      { speaker: 'Venom Fang', text: 'Don\'t look at the collar. It itches. It always itches. She thanked me too, on the way past. I am not often thanked. The king at the river has a crown now. Don\'t laugh at it.', boss: 'calm', cue: 'tender', intensity: 0.4 },
+      { speaker: 'Venom Fang', text: 'She thanked me, on the way past. I am not often thanked.', boss: 'calm', cue: 'tender', intensity: 0.4 },
+      { speaker: 'Venom Fang', text: 'The king at the river has a crown now. Don\'t laugh.', boss: 'calm' },
       { speaker: 'Pokey', text: 'May I go past now?' },
-      { speaker: 'Venom Fang', text: 'You asked. Nobody asks.', boss: 'calm' },
+      { speaker: 'Venom Fang', text: 'Mind the knot, little branch.', boss: 'calm' },
     ],
-    tip: 'Venom Fang strikes after a red ring flashes. Jump over the lunge, then punch his head.',
+    // (nobody is beaten: he ties himself; direct/level110.ts, ENG-W6LIGHTS 12-29)
+    won: '', // (his line stands on the card at the end of the level: level110.ts KNOT_GUARD)
+    scene: { title: 'The Knot', hint: 'Meet the guardian of World 1.' },
+    tip: 'He is only so long. Go round him.',
   },
   2: {
     intro: [
@@ -60,28 +62,36 @@ export const BOSS_STORIES: Record<number, BossStory> = {
       { speaker: 'Crocus Rex', text: 'Does it? No. NO. Nice try. It is a matter of professional pride that I bite something first.' },
     ],
     defeat: [
-      { speaker: 'Crocus Rex', text: 'Upside down! I, Crocus Rex, King of the Sunlit Riverbank, upside down in my own mud! The village will never let me hear the end of it. They\'ll make a sign!' },
+      { speaker: 'Crocus Rex', text: 'Upside down! I, Crocus Rex, King of the Sunlit Riverbank, upside down in my own river! The village will never let me hear the end of it. They\'ll make a sign!' },
       { speaker: 'Pokey', text: 'They\'re pretty slow. You\'ve got a few years.', sting: 'laugh' },
-      { speaker: 'Crocus Rex', text: 'My crown! Where is my... oh. There. Fine. You may have the river. The General need not know. And tell her it was never crooked. Tell her I said so.', boss: 'calm', cue: 'tender', intensity: 0.4 },
+      { speaker: 'Crocus Rex', text: 'My crown! It is crooked... I like it crooked. Fine. You may have the river. The General need not know. And tell her it was never crooked. Tell her I said so.', boss: 'calm', cue: 'tender', intensity: 0.4 },
       { speaker: 'Pokey', text: 'I\'ll tell her.' },
       { speaker: 'Crocus Rex', text: 'Now go. Before I\'m ordered to be unreasonable.', boss: 'calm' },
     ],
-    tip: 'Crocus Rex opens his jaws wide before he snaps. Hit his head when the jaws close.',
+    // (his own line stands on the card at the end of the level: UPSIDE DOWN, direct/level210.ts)
+    won: '',
+    scene: { title: 'The Ferry', hint: 'Meet the guardian of World 2.' },
+    tip: 'Get on his back. Mind his mouth.',
   },
   3: {
     intro: [
       { speaker: 'Shadow Prowler', text: 'Word came down the river that the snake lost to a sloth. I did not believe it. I still do not.', boss: 'calm' },
-      { speaker: 'Shadow Prowler', text: 'You will not hit what you cannot find, little sloth. I am the dark between the threads. I try to be.' },
+      { speaker: 'Shadow Prowler', text: 'You will not see me coming, little sloth. I am the dark between the threads. I try to be.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I can wait.' },
       { speaker: 'Shadow Prowler', text: 'Everyone says that. Then they hurry. Everyone hurries. Not one has lasted me past the second hour.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I never learned how to hurry.', pokey: 'determined' },
     ],
     defeat: [
-      { speaker: 'Shadow Prowler', text: 'Two hours, and you did not look at the sky once. I got tired first. That has never happened to me.' },
-      { speaker: 'Pokey', text: 'Two hours? Try two days on a vine sometime.', sting: 'laugh' },
+      { speaker: 'Shadow Prowler', text: 'That was not a game. I was resting. I do my resting very fast.', boss: 'calm' },
+      { speaker: 'Pokey', text: 'You purred.', sting: 'laugh' },
+      { speaker: 'Shadow Prowler', text: 'That was the cave.', boss: 'calm' },
+      { speaker: 'Shadow Prowler', text: 'My collar has gone quiet. It is never quiet for long. So listen.', boss: 'calm', cue: 'tender', intensity: 0.3 },
       { speaker: 'Shadow Prowler', text: 'Meeca went north, toward the clouds. The thorns on our necks are called the Iron Pact. Ask the others how it began. I am not permitted to say.', boss: 'calm', cue: 'reveal', intensity: 0.35 },
     ],
-    tip: 'Shadow Prowler slips into the dark and comes out behind you. Keep a moon pool at your back, and hit him where he glows.',
+    // (nobody beats him: his own line stands on the card at the end of the level, direct/level310.ts)
+    won: '',
+    scene: { title: 'Only Resting', hint: 'Meet the guardian of World 3.' },
+    tip: 'He guards the dark. He cannot leave a light alone.',
   },
   4: {
     intro: [
@@ -93,44 +103,58 @@ export const BOSS_STORIES: Record<number, BossStory> = {
       { speaker: 'Sky Sovereign', text: 'The cat says you outwaited him. Cats lie.' },
     ],
     defeat: [
-      { speaker: 'Sky Sovereign', text: 'Enough. I am on the ground. I am never on the ground. The owls will be talking about this for a year.' },
+      { speaker: 'Sky Sovereign', text: 'I am never on the ground. The owls will be talking about this for a year.' },
       { speaker: 'Pokey', text: 'I won\'t tell anybody.' },
       { speaker: 'Dot', text: 'I\'m telling everybody.', sting: 'laugh' },
       { speaker: 'Sky Sovereign', text: 'The cat did not lie, then. The cliff is yours. I am relieved, if you must know. Do not repeat that. And I did not cut your ledge. I will not have it said that I did.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I know. I heard who did.' },
       { speaker: 'Sky Sovereign', text: 'Good. Watch the next collar. The General\'s hand is on every one of them, and it does not ask.', boss: 'calm' },
     ],
-    tip: 'Sky Sovereign dives from above. Dodge sideways, then punch her as she pulls out of the dive.',
+    // (her own line stands on the card at the end of the level: COME UP ANY TIME., direct/level410.ts)
+    won: '',
+    scene: { title: 'Who\'s Higher?', hint: 'Meet the guardian of World 4.' },
+    tip: 'Below her she dives at you. Above her she can do nothing. Ride her wind up.',
   },
   5: {
     intro: [
-      { speaker: 'Tarantula Queen', text: 'Welcome, darling. Do stay awhile. Everyone does. Eventually.' },
+      { speaker: 'Tarantula Queen', text: 'Welcome, darling. Do stay awhile. Everyone does. Eventually.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I can\'t stay. My friend\'s in a tower.' },
       { speaker: 'Dot', text: 'There\'s a doily, Pokey. Nothing good has ever had a doily.' },
-      { speaker: 'Tarantula Queen', text: 'The eagle sent word a sloth was coming, so I set the table. A week ago. I thought, he\'ll be along any minute, darling. And then I thought, no. No, he won\'t.', boss: 'calm' },
+      { speaker: 'Tarantula Queen', text: 'The eagle sent word a sloth was coming, so I set the table. A week ago. I thought, he\'ll be along any minute, darling. And then I thought, no. No, he won\'t.' }, // (her best manners: not one has come)
       { speaker: 'Pokey', text: 'Sorry I\'m late.', sting: 'laugh' },
     ],
     defeat: [
-      { speaker: 'Tarantula Queen', text: 'My webs. All that silk, and a sloth walks straight through it. Well. It was only silk, darling.' },
       { speaker: 'Pokey', text: 'I\'ll send a thank-you note.', sting: 'laugh' },
-      { speaker: 'Tarantula Queen', text: 'Don\'t go yet. The pot\'s still warm. The cat told you to ask how it began, didn\'t he? Sit. I\'ll tell you.', boss: 'calm', cue: 'tender', intensity: 0.4 },
+      { speaker: 'Tarantula Queen', text: 'Don\'t get up. The pot\'s still warm.', boss: 'calm', cue: 'tender', intensity: 0.4 },
+      { speaker: 'Tarantula Queen', text: 'The cat told you to ask how it began, didn\'t he?', boss: 'calm' },
+      { speaker: 'Tarantula Queen', text: 'I\'ll tell you.', boss: 'calm', cue: 'reveal', intensity: 0.35 },
     ],
-    tip: 'The Queen shoots webs in a spread. Jump between them and punch her when she drops down.',
+    // (nobody beats her: her own line stands on the card at the end of the level, direct/level510.ts)
+    won: '',
+    scene: { title: 'Table for Two', hint: 'Meet the guardian of World 5.' },
+    tip: 'Be where the cup is going.',
   },
+  // (6-10: nobody beats him: he wants Pokey's feet for lunch, and gets fruit. The words are W8-PITCH-1's, w6-10-words.md, 12-31; the last line as it always was)
   6: {
     intro: [
-      { speaker: 'Marsh Reaver', text: 'Who wades into the blackwater at noon? Nobody wades at noon. It is LUNCH.' },
+      { speaker: 'Marsh Reaver', text: 'Who is walking over my water? It is NOON. It is LUNCH.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I know what time it is. I\'m not waiting.', pokey: 'determined' },
-      { speaker: 'Marsh Reaver', text: 'Wait. You\'re the sloth. The runners talk about you when they bring my lunch. "The sloth is coming. The sloth is slow. The sloth is somehow still coming." I thought you\'d be taller.', boss: 'calm' },
+      { speaker: 'Marsh Reaver', text: 'The sloth. I thought you would be taller.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I\'m taller upside down.', sting: 'laugh' },
+      { speaker: 'Marsh Reaver', text: 'Hold still, please. I have not eaten yet.', boss: 'calm' },
     ],
     defeat: [
-      { speaker: 'Marsh Reaver', text: 'You waded in at LUNCH and won. Lunch has never lost. The runners are going to sing about this.' },
+      { speaker: 'Marsh Reaver', text: 'Nobody comes at lunch. I always eat alone.', boss: 'calm' },
+      { speaker: 'Pokey', text: 'Is it nicer?' },
+      { speaker: 'Marsh Reaver', text: 'It is quieter.', boss: 'calm', cue: 'tender', intensity: 0.35 },
       { speaker: 'Pokey', text: 'Your lunch is getting cold.' },
       { speaker: 'Marsh Reaver', text: 'It is cold now. Hrmph. Go.', boss: 'calm', sting: 'laugh' },
       { speaker: 'Narrator', text: 'When Pokey looked back, the Reaver had left half his lunch on a root, facing the path. He was pretending he hadn\'t.', boss: 'calm', cue: 'tender', intensity: 0.35 },
     ],
-    tip: 'The Reaver smashes the ground to send out mud waves. Jump on the beat, duck the spear thrust, then punch him while he recovers.',
+    // (his own line stands on the card at the end of the level, direct/level610.ts)
+    won: '',
+    scene: { title: 'Half a Lunch', hint: 'Meet the guardian of World 6.' },
+    tip: 'He pokes up at your feet. Keep a fruit in between.',
   },
   // (7-10: nobody beats him; Pokey finds out what he wants: an itch he has had for a thousand years. So nobody talks as if he had lost, and he says nothing before it: the level opens on him, asleep.
   //  The words are SCOUT-W7's, Matt's yes 12-24; DIRECT-65)
@@ -169,22 +193,18 @@ export const BOSS_STORIES: Record<number, BossStory> = {
     scene: { title: 'How the Dream Ends', hint: 'Meet the guardian of World 8.' },
     tip: 'Three nights, three pages. She only wants to stay awake.',
   },
+  // (9-10: nobody beats him. He hides behind all he owns, and his first line there is "There is nobody here.": so nobody talks before it, and what he used to say here he says in the level itself (direct/level910.ts).
+  //  After it he has his cup, and asks. The words are the game's own; ENG-W5F, 12-30)
   9: {
-    intro: [
-      { speaker: 'Magma Drake', text: 'You came. Eight of them said you would, and I did not tidy. I am to burn you. There is a speech that goes with it. I have lost my place.', boss: 'calm' },
-      { speaker: 'Pokey', text: 'It starts with "I am to burn you." You did that part.', sting: 'laugh' },
-      { speaker: 'Magma Drake', text: 'Don\'t be... What is that? On your wrist. It glows. Is it for me?', boss: 'calm' },
-      { speaker: 'Pokey', text: 'No.' },
-      { speaker: 'Magma Drake', text: 'No. Of course not. Then we will see what it can do.' },
-    ],
+    intro: [],
     defeat: [
-      { speaker: 'Magma Drake', text: 'My fire. A hundred years I kept that going, and the first visitor puts it out.' },
-      { speaker: 'Pokey', text: 'You sound terrible. Have some water. Actually, don\'t.' },
       { speaker: 'Magma Drake', text: 'Will you come back? After. Bring tea. Two cups.', boss: 'calm', cue: 'tender', intensity: 0.4 },
       { speaker: 'Pokey', text: 'Maybe. If you tidy.', sting: 'laugh' },
       { speaker: 'Magma Drake', text: 'Go. Now. Before I say something nice.', boss: 'calm' },
     ],
-    tip: 'The Drake breathes fire along the ground. Jump the flame, then punch when he rears back.',
+    won: '',
+    scene: { title: 'For Visitors', hint: 'Meet the guardian of World 9.' },
+    tip: 'Send them back. Let the last one come.',
   },
   10: {
     intro: [
@@ -211,7 +231,9 @@ export const BOSS_STORIES: Record<number, BossStory> = {
   },
 };
 
-const BOSS_MOODS: Record<number, SceneMood> = { 3: 'night', 6: 'dusk', 8: 'night', 9: 'dusk', 10: 'storm' };
+/** the guardians one has just met in their own colours: the wash made the Drake brown and the blue cat gray (the lead, 12-30: a child must see it is the same one) */
+const CLEAR = new Set([3, 6, 9]);
+const BOSS_MOODS: Record<number, SceneMood> = { 3: 'glow', 6: 'dusk', 8: 'night', 9: 'dusk', 10: 'storm' };
 /** Dot travels with Pokey in every world except the ones where she has gone to find a way in (6 and 7) and the last, where she is lost in the thorns */
 const DOT_WITH = new Set([1, 2, 3, 4, 5, 8, 9]);
 /** Flicker is with him from the mangrove on (he arrives as Dot leaves, halfway through World 6) */
@@ -240,12 +262,13 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
     const bossTalks = line.speaker === bossSpeaker;
     const angry = kind === 'intro' && bossTalks && line.boss !== 'calm' || line.boss === 'angry';
     const pokey = line.pokey ?? (line.speaker === 'Pokey' ? (kind === 'defeat' ? 'happy' : 'talk') : 'idle');
-    const dot = (DOT_WITH.has(world) ? ' D@.44^.38*.85' : '') + (FLICKER_WITH.has(world) ? ' FL@.325^.44*.8>' : '');
+    const dot = (DOT_WITH.has(world) ? (world === 4 && kind === 'intro' ? ' D@.4^.25*.85' /* (over the eagle's wing, not behind it, upright: ART-W6) */ : ' D@.44^.38*.85') : '') + (FLICKER_WITH.has(world) ? ' FL@.43^.57*.8>' /* (not before Pokey's mouth, upright: ENG-W5F for 9-10, the lead for all, 12-30) */ : '');
+    // (the cat of 3-10: smaller, so that all of him is in an upright picture and Dot is over neither; after his level as he is, catSmall.ts)
     // (the Monarch: before 8-10 he has only ever seen her shadow; after it nobody was beaten, she stands there as she is)
-    const boss = world === 8 ? `B8${kind === 'intro' ? '~' : ''}@.6*.8<` : `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;
+    const boss = world === 2 && kind === 'defeat' ? 'B2#@.67*.74<' /* (on his back, all four feet up: smaller, or an upright phone cut him off; ART-W6) */ : world === 8 ? `B8${kind === 'intro' ? '~' : ''}@.6*.8<` : /* (the Drake with his cup: smaller, all of him in an upright picture; ENG-W5F) */ world === 3 ? `B3${kind === 'defeat' ? '#' : ''}@.66*.72<` : world === 9 ? `B9${kind === 'defeat' ? '#' : ''}@.66*.78<` : /* (6-10: his head out of the water, rings round it; and after it in his one chair, his lunch before him; reaverSmall.ts) */ world === 6 ? (kind === 'intro' ? 'B6!@.67<' : 'B6#@.7*.86<') : `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;
     // (nobody has broken the Golem: after his fight he sits there, big and whole, behind Pokey, and looks at who speaks; 7-10, DIRECT-65)
     const giant = world === 7 && kind === 'defeat' ? `GI:${!bossTalks ? 'listens' : line.cue === 'reveal' ? 'shows' : line.boss === 'calm' ? 'happy' : 'talks'}@.54 ` : '';
-    const b: Beat = { s: line.speaker, t: line.text, c: giant ? `${giant}P:${pokey}@.23 FL@.4^.5*.8>` : `P:${pokey}@.24${dot} ${boss}` };
+    const b: Beat = { s: line.speaker, t: line.text, c: giant ? `${giant}P:${pokey}@.23 FL@.4^.5*.8>` : /* (after the General Pokey stands before the ruins he lies in: upright they lay over Pokey's face; ART-W6) */ world === 10 && kind === 'defeat' ? `${boss} P:${pokey}@.24${dot}` : `P:${pokey}@.24${dot} ${boss}` };
     if (line.cue) b.cue = line.cue;
     if (line.intensity !== undefined) b.i = line.intensity;
     if (line.sting) b.sting = line.sting;
@@ -255,16 +278,18 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
   });
   return chapter(
     {
-      name: `${kind === 'intro' ? 'BOSS' : story.won ?? 'VICTORY'} · ${bossName.toUpperCase()}`,
+      name: [kind === 'intro' ? 'BOSS' : story.won ?? 'VICTORY', bossName.toUpperCase()].filter(Boolean).join(' · '),
       w: world,
       m: BOSS_MOODS[world] ?? 'day',
-      base: { particles: world === 9 ? 'embers' : world === 10 ? 'rain' : 'sparkles' },
+      base: { particles: world === 9 ? 'embers' : world === 10 ? 'rain' : 'sparkles', ...(CLEAR.has(world) && { clear: true as const }), ...(world === 6 && { plate: 'w6-noon' }) },
     },
     beats,
   );
 }
 
-/** The secret boss: the Jungle Guardian, twisted by thorns. After the fight he is himself again. */
+/** The secret guardian, bound by thorns (S-1). Freed, he is himself again. */
+/** the talk after a guardian's fight (App.tsx `boss_defeat`): his world's, or Thornbark's */
+export const talkAfter = (l: { secret?: string; worldIndex: number }, bossName: string): StoryPanel[] => (l.secret ? thornbarkPanels('defeat') : bossPanels(l.worldIndex, 'defeat', bossName));
 export function thornbarkPanels(kind: 'intro' | 'defeat'): StoryPanel[] {
   const intro: BossLine[] = [
     { speaker: 'Thornbark', text: 'Leave my hollow, little sloth. The thorns do not like visitors. Today, neither do I.' },
@@ -285,12 +310,11 @@ export function thornbarkPanels(kind: 'intro' | 'defeat'): StoryPanel[] {
     const talks = line.speaker === 'Thornbark';
     const angry = kind === 'intro' && talks && line.boss !== 'calm';
     const pokey = line.speaker === 'Pokey' ? (kind === 'defeat' ? 'happy' : 'talk') : 'idle';
-    const b: Beat = { s: line.speaker, t: line.text, c: `P:${pokey}@.24 T${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<` };
-    if (kind === 'intro' && i === lines.length - 1) b.tip = 'A red glow means an attack is coming. A hook or Mega Punch breaks it. Hit him when he tires.';
+    const b: Beat = { s: line.speaker, t: line.text, c: `P:${pokey}@.24 T${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.66<` }; // (his whole back in the picture, upright too. And no tip under "Run. Please.": the card right after says it, and Pokey as it begins; DIRECT-63 heard it four times)
     return b;
   });
   return chapter(
-    { name: kind === 'intro' ? 'SECRET BOSS · THORNBARK' : 'VICTORY · THORNBARK', w: 7, m: 'night', base: { particles: 'sparkles' } },
+    { name: /* (freed, his line has just stood on the card over the last picture: here his name alone) */ kind === 'intro' ? 'THE HOLLOW · THORNBARK' : 'THORNBARK', w: 7, m: 'night', base: { particles: 'sparkles', clear: true /* (his level is in broad daylight, and he is brown there) */ } },
     beats,
   );
 }

@@ -1,9 +1,9 @@
 /**
  * The fun validator's real-engine probes (fun-validator, PLAN-TO-80 Phase A.1). Each plays the stage as the engine builds it (D19):
- *   - holdRight: a player who only holds the way on, hopping only when stopped dead or at an edge with a ledge ahead (the thumb that
- *     "just holds right", PLAN-TO-80 A.2);
- *   - branchRuns / branchOutrun: every run of breaking branches, crossed by holdRight: does one ever give way under him?
- *   - eagleOutrun: every watched stretch, crossed by holdRight with damage on and the engine's own camera (the eagle's sweep is drawn
+ *   - runAndHop: a hand that holds the way on and HOPS BY ITSELF, a full flick, when stopped dead or at an edge with a ledge ahead (the thumb that
+ *     "just holds right", PLAN-TO-80 A.2). Until 12-31 it was called holdRight, and was read as a thumb that only holds: that one falls into the first gap (ENG-W5T);
+ *   - branchRuns / branchOutrun: every run of breaking branches, crossed by runAndHop: does one ever give way under him?
+ *   - eagleOutrun: every watched stretch, crossed by runAndHop with damage on and the engine's own camera (the eagle's sweep is drawn
  *     across the view), started at several points of its rhythm: does it ever hurt him?
  *   - botRun: the first-timer bot (tools/inspect/firsttimer.ts, the fixed one), optionally with the clumsy thumb (taps +-100 ms, 15% less
  *     air control: research 2026-11-04 §1) or with the hide never learned, recording what he met frame by frame.
@@ -35,7 +35,7 @@ export function cameraOn(sim: RealPlay, portrait = false) {
 const floorAt = (ps: readonly Platform[], x: number, y: number, tol = 6) =>
   ps.find((p) => !p.broken && p.type !== 'bouncy' && x >= p.x - 2 && x <= p.x + p.width + 2 && y >= p.y - tol && y <= p.y + 14);
 
-export interface HoldResult {
+export interface RunResult {
   reached: boolean; t: number; x: number;
   /** falls into a pit or the water (the harness's loseLife: realPlay.ts sets `died`), and hits taken */
   falls: Array<{ x: number; y: number }>; hits: number;
@@ -48,7 +48,7 @@ export interface HoldResult {
  * on and the skip is counted (the eagle's probe, which reads only the stretches he really ran); without it a fall or being stuck ends the
  * run (the chase's and the branches' probes: there a fall is the answer).
  */
-export function holdRight(sim: RealPlay, untilX: number, secs: number, each?: (sim: RealPlay) => void, skip = false): HoldResult {
+export function runAndHop(sim: RealPlay, untilX: number, secs: number, each?: (sim: RealPlay) => void, skip = false): RunResult {
   const skips: Array<{ from: number; to: number }> = [];
   const falls: Array<{ x: number; y: number }> = [];
   let held = 0;
@@ -58,7 +58,7 @@ export function holdRight(sim: RealPlay, untilX: number, secs: number, each?: (s
   let hp = sim.p.hp;
   let stillFor = 0;
   let ground = { x: sim.p.x, y: sim.p.y };
-  const res = (reached: boolean, t: number, stuck = false): HoldResult => ({ reached, t, x: sim.p.x, falls, hits, stuck, skips });
+  const res = (reached: boolean, t: number, stuck = false): RunResult => ({ reached, t, x: sim.p.x, falls, hits, stuck, skips });
   /** put him on the next ledge on from x (false: there is none) */
   const ahead = (from: number): boolean => {
     const next = sim.platforms.filter((q) => !q.broken && q.type !== 'bouncy' && q.x + q.width > from + 80 && q.x < from + 900 && q.width >= 60).sort((a, b) => Math.max(a.x, from + 80) - Math.max(b.x, from + 80) || b.y - a.y)[0];
@@ -102,7 +102,7 @@ export function holdRight(sim: RealPlay, untilX: number, secs: number, each?: (s
     }
     stillFor = Math.abs(sim.p.x - lastX) < 0.5 ? stillFor + DT : 0;
     if (skip && stillFor > 2) {
-      // (stuck on something holding right can't pass, a puzzle or a wall to climb: put him on the next ledge on, and say so)
+      // (stuck on something this hand can't pass, a puzzle or a wall to climb: put him on the next ledge on, and say so)
       if (ahead(sim.p.x)) continue;
     }
     if (stillFor > 6) return res(false, i * DT, true);
@@ -135,11 +135,11 @@ export function branchRuns(ps: readonly Platform[]): BranchRun[] {
   return out;
 }
 
-/** `verdict`: bites (a piece gave way under him), outrun (across, none under him, no fall), or not judged (holding right never got across,
+/** `verdict`: bites (a piece gave way under him), outrun (across, none under him, no fall), or not judged (the hand never got across,
  *  or he fell with nothing giving way: the quality supervisor, 11-04, 1-6 read "0 gave way under him → bites") */
 export interface BranchVerdict { run: BranchRun; crossed: boolean; gaveWay: number; underHim: number; fell: boolean; outrun: boolean; verdict: 'bites' | 'outrun' | 'not judged'; note: string }
 /**
- * Cross each run holding right from just before it (standing on the ground or ledge he would come from). A piece "gives way under him"
+ * Cross each run running and hopping on (runAndHop) from just before it (standing on the ground or ledge he would come from). A piece "gives way under him"
  * when it breaks while he stands on it or within 3 frames of stepping off; the run is outrun when he crosses it with none giving way under
  * him and without falling (PLAN-TO-80 A.2: "snap twigs you can't outrun by just holding right").
  */
@@ -161,7 +161,7 @@ export function branchOutrunWith(make: () => RealPlay): BranchVerdict[] {
     let gave = 0, under = 0, fell = false;
     const lastOn = new Map<number, number>();
     let frame = 0;
-    const r = holdRight(s, run.x1 + 60, 30, (q) => {
+    const r = runAndHop(s, run.x1 + 60, 30, (q) => {
       frame++;
       const on = q.standingOn;
       if (run.ids.includes(on)) lastOn.set(on, frame);
@@ -178,7 +178,7 @@ export function branchOutrunWith(make: () => RealPlay): BranchVerdict[] {
     if (r.falls.length) fell = true;
     const outrun = r.reached && under === 0 && !fell;
     const verdict = under > 0 ? 'bites' : outrun ? 'outrun' : 'not judged';
-    out.push({ run, crossed: r.reached, gaveWay: gave, underHim: under, fell, outrun, verdict, note: r.stuck ? 'the hold-right player got stuck before the end' : !r.reached ? 'the hold-right player never got across' : fell && !under ? 'he fell with nothing giving way under him' : '' });
+    out.push({ run, crossed: r.reached, gaveWay: gave, underHim: under, fell, outrun, verdict, note: r.stuck ? 'the run-and-hop hand got stuck before the end' : !r.reached ? 'the run-and-hop hand never got across' : fell && !under ? 'he fell with nothing giving way under him' : '' });
   }
   return out;
 }
@@ -207,9 +207,9 @@ export interface EagleVerdict { tries: number; zones: ZoneVerdict[]; hitsAll: nu
 /** the starts tried (s of standing just before the watched stretches): spread over the eagle's rhythm (calm 5-11 s, warn 2 s, pass 2.6 s) */
 export const EAGLE_WAITS = [0, 1.5, 3, 4.5, 6, 7.5];
 /**
- * Cross the stage's watched stretches holding right, from 300 px before the first to past the last, damage on, the engine's camera on
+ * Cross the stage's watched stretches running and hopping on, from 300 px before the first to past the last, damage on, the engine's camera on
  * (upright or sideways), never hiding. Each try waits a different time first, so the eagle's rhythm meets him at a different point.
- * Where holding right can't go on (a puzzle, a wall to climb) he is put on the next ledge (counted); a stretch counts for a try only
+ * Where that hand can't go on (a puzzle, a wall to climb) he is put on the next ledge (counted); a stretch counts for a try only
  * if he ran at least 70% of it. A stretch is outrun when most tries that ran it took no eagle hit in it (research §6 / PLAN-TO-80 A.2:
  * the eagle's shadow should lock on; "eagles can be outrun", Matt 2026-11-04).
  */
@@ -263,7 +263,7 @@ export function eagleOutrunWith(make: () => RealPlay, portrait = false): EagleVe
     // and its dive counts against the stretch it came over; a cast eagle's is always its own), and its warn, pass and sight times)
     const own = new Map<number, { phase: EyeNow['phase']; seen: boolean; passZone: number; warnT: number; passT: number; seenT: number; seenInView: boolean }>();
     const leads: Array<Array<ZoneVerdict['hitLeads'][number]>> = zv.map(() => []);
-    const r = holdRight(s, x1 + 200, 240, () => {
+    const r = runAndHop(s, x1 + 200, 240, () => {
       const x = s.p.x, k = inZone(x);
       if (k >= 0 && x > lastX && x - lastX < 40) covered[k] += x - lastX;
       ft += 1 / 30;
@@ -453,7 +453,7 @@ export function botRun(id: string, layout: number, setting: Setting, o: BotOpts 
 
 export interface ChaseVerdict { start: number; end: number; reached: boolean; caught: number; minGap: number; skips: number; falls: number; outrun: boolean; judged: boolean; endedAt: number }
 /**
- * Run the chase holding right from its start: the closest the collapse front comes (px) and how often it catches him. Outrun when he
+ * Run the chase, running and hopping on, from its start: the closest the collapse front comes (px) and how often it catches him. Outrun when he
  * reaches the end uncaught with the front never within 150 px (about half a second at his run: the pressure never really bites).
  */
 export const CHASE_CLOSE = 150;
@@ -487,7 +487,7 @@ export function chaseOutrunWith(make: () => RealPlay): ChaseVerdict | null {
   s.stand(plan.start - 200, ground?.y ?? s.stage.spawnY);
   s.p.invincibleTimer = 0;
   let minGap = Infinity, caught = 0, was = false;
-  const r = holdRight(s, plan.end - 40, 240, () => {
+  const r = runAndHop(s, plan.end - 40, 240, () => {
     const front = frontBehind(run, s.p.x);
     if (front !== null) minGap = Math.min(minGap, s.p.x - front);
     const now = caughtInRun(run, s.p.x);
@@ -496,7 +496,7 @@ export function chaseOutrunWith(make: () => RealPlay): ChaseVerdict | null {
     // (no skipping ahead here: a player stuck in the chase is a player the chase catches; the fixture with a wall proved a skip hid it)
   }, false);
   const gap = Number.isFinite(minGap) ? Math.round(minGap) : -1;
-  // (not judged when holding right never gets through: falls into the gaps send him back and the chase restarts, so its pressure can't be
+  // (not judged when the hand never gets through: falls into the gaps send him back and the chase restarts, so its pressure can't be
   // read; the page says so)
   return { start: plan.start, end: plan.end, reached: r.reached, caught, minGap: gap, skips: r.skips.length, falls: r.falls.length, outrun: r.reached && caught === 0 && gap > CHASE_CLOSE, judged: r.reached || caught > 0, endedAt: Math.round(r.x) };
 }

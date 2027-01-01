@@ -13,9 +13,8 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DIRECT_LEVELS } from './direct/registry.ts';
 import { generateStage, type GeneratedStage } from './stageGenerator.ts';
-import { generateAllLevels } from './worldsData.ts';
+import { everyLevel, laidRow } from './everyLevel.ts';
 import { easyStage } from './easyMode.ts';
 import { withGoals } from './goals.ts';
 import { isGen2Stage } from './gen2/game.ts';
@@ -23,7 +22,7 @@ import { stageSheets } from './stageSheets.ts';
 import { CLIMB_CLEAR } from './vineTop.ts';
 import { MODEL_TYPICAL, walkSpeed } from './stageTime.ts';
 
-const LEVELS = generateAllLevels().filter((l) => !l.secret && DIRECT_LEVELS[l.id]);
+const LEVELS = everyLevel().filter((l) => laidRow(l));
 const SETTINGS = ['normal', 'easy'] as const;
 const built = (l: (typeof LEVELS)[number], s: 'normal' | 'easy') => withGoals(generateStage({ ...l, unlocked: true }, s));
 
@@ -64,7 +63,7 @@ test('a fight counts what stands before the shrine, and at most four fifths of i
 type Cfg = (typeof LEVELS)[number];
 const sheetsOf = (l: Cfg): string[] => stageSheets(l, { hand: true, paint: true });
 /** the animals that have a sheet of their own anywhere (an old tree and a pangolin's mum are drawn by their pieces) */
-const SHEETED = new Set(generateAllLevels().flatMap((l) => sheetsOf(l)).flatMap((k) => (/^(foe|anim):/.test(k) ? [k.slice(k.indexOf(':') + 1)] : [])));
+const SHEETED = new Set(everyLevel().flatMap((l) => sheetsOf(l)).flatMap((k) => (/^(foe|anim):/.test(k) ? [k.slice(k.indexOf(':') + 1)] : [])));
 function sheetFaults(l: Cfg, animals: Iterable<string>, on: readonly string[]): string[] {
   const out = on.includes(`kit:${l.worldIndex}`) ? [] : [`no kit:${l.worldIndex}`];
   for (const e of new Set(animals)) if (SHEETED.has(e) && !on.includes(`foe:${e}`) && !on.includes(`anim:${e}`)) out.push(`${e} has no sheet`);

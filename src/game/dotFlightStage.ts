@@ -72,7 +72,7 @@ export const FLAP_RISE = (DOT.flapV * DOT.flapV) / (2 * DOT.g);
 /** how far from a thorn strand's line it scratches her (dotFlight.ts) */
 export const THORN_REACH = DOT.R + 5;
 
-/** the stage's length for a quick, sure player (s): STAGE_SECONDS['4-D'] in protoStage.ts is this number */
+/** the stage's length for a quick, sure player (s): STAGE_SECONDS['4-D'] in oldStages.ts is this number */
 export const DOT_STAGE_SECONDS = 200;
 
 export type NectarKind = 'heli' | 'fuchsia' | 'trumpet' | 'passion' | 'blue';

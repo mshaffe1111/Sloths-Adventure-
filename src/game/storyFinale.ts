@@ -29,7 +29,8 @@ const MONARCH = say('Night-Wing Monarch');
 
 /** the guardians on the fortress walls in full colour: a cast string (Thornbark listens from his hollow, far away) */
 const wallX = (w: number) => 0.07 + (w - 1) * 0.0905;
-const WALL = Array.from({ length: 10 }, (_, i) => `B${i + 1}@${wallX(i + 1).toFixed(3)}^.74*.34${i + 1 > 5 ? '<' : '>'}`).join(' ');
+/** (who is drawn before whom, so that every face is free, upright too, where they stand close: her wing lay over the cat's just as he spoke, the Monarch's over the Golem's, and the cat before the crown Crocus says he has kept. The eagle flies, so a little higher) */
+const WALL = [1, 4, 3, 2, 5, 6, 8, 7, 9, 10].map((n) => `B${n}@${wallX(n).toFixed(3)}^${n === 4 ? '.7' : '.74'}*.34${n > 5 ? '<' : '>'}`).join(' ');
 /** a beat that leaves the painted room and plays on the stage's own scenery */
 const OUT = { plate: undefined as string | undefined };
 const zoomOn = (x: number) => ({ ...OUT, zoom: 2.4, focusX: x, focusY: 0.66 });
@@ -38,12 +39,12 @@ const zoomOn = (x: number) => ({ ...OUT, zoom: 2.4, focusX: x, focusY: 0.66 });
  * Drake sitting across from him, stiff and formal (and Dot over the heap, about the sock) */
 /** (framed wide enough that the sitting Drake's head stays in the picture sideways) */
 const CAVE = { plate: 'drake-cave', zoom: 1.12, focusX: 0.58 };
-const DRAKE_CAVE = 'P:happy@.44*.95 TS:pot@.54 DR:sit@.76*.7<';
-const DRAKE_CAVE_DOT = 'P:happy@.44*.95 TS:pot@.54 DR:sit@.76*.7< D:puzzled@.3^.5';
+const DRAKE_CAVE = 'P:happy@.38*.95 TS:pot@.49 DR:sit@.76*.7<';
+const DRAKE_CAVE_DOT = 'P:happy@.38*.95 TS:pot@.49 DR:sit@.76*.7< D:puzzled@.26^.4';
 /** embarrassed about the cosy */
-const DRAKE_COSY = 'P:happy@.44*.95 TS:pot@.54 DR:bowed@.76*.85< D@.3^.5';
+const DRAKE_COSY = 'P:happy@.38*.95 TS:pot@.49 DR:bowed@.76*.85< D@.26^.41';
 /** the tea poured: Pokey's cup by him, the Drake's in both claws */
-const DRAKE_TEA = 'P:happy@.44*.95 TS:cup0@.53 DR:cup@.76*.85<';
+const DRAKE_TEA = 'P:happy@.38*.95 TS:cup0@.475 DR:cup@.76*.85<';
 /** at the tea table: Pokey, Meeca, Dot, and the General in the chair at the head of the table, the one the Queen dusted every morning */
 const TEA = 'P:happy@.2*.9 M:happy@.42*.9 GV:sit@.72*1.12 D@.5^.5*.9';
 /** the same table a minute earlier: the General has his cup and is looking at that chair */
@@ -130,8 +131,8 @@ export function endTagPanels(found: string[] = [], thornHeart = false): StoryPan
   }
   if (thornHeart) {
     out.push(...chapter({ name: 'AFTER THE END · THE HOLLOW', w: 7, m: 'night', cue: 'dread', i: 0.3, base: { particles: 'none' } }, [
-      N('Far away, in his hollow, the roots that had grown over Thornbark were trembling.', 'T@.6', { p: { zoom: 1.3, focusX: 0.6, fx: [{ kind: 'shake', at: 0.4, dur: 1.2, amount: 2 }] } }),
-      TB('The thorns did not come from Iron-Claw. They came from the east, with the storm. And they are growing back.', 'T@.6', { p: { zoom: 1.5, focusX: 0.6 } }),
+      N('Far away, in his hollow, the roots that had grown over Thornbark were trembling.', 'T#@.6', { p: { zoom: 1.3, focusX: 0.6, fx: [{ kind: 'shake', at: 0.4, dur: 1.2, amount: 2 }] } }),
+      TB('The thorns did not come from Iron-Claw. They came from the east, with the storm. And they are growing back.', 'T#@.6', { p: { zoom: 1.5, focusX: 0.6 } }),
       N('By Pokey\'s branch, in the dark, a single black thorn pushed up out of the bark.', '', { m: 'storm', p: { plate: 'nest-night', zoom: 1.35, focusX: 0.5, particles: 'rain' } }),
     ]));
   }
@@ -148,7 +149,7 @@ export function endTagPanels(found: string[] = [], thornHeart = false): StoryPan
   return out;
 }
 
-export function finalePanels(found: string[] = []): StoryPanel[] {
+export function finalePanels(found: string[] = [], /** Thornbark is free (S-1): then he sits there without the thorns */ freed = false): StoryPanel[] {
   const has = (id: string) => found.includes(id);
   const all = allFound(found);
   const when = (cond: boolean, beats: Beat[]): Beat[] => (cond ? beats : []);
@@ -179,7 +180,7 @@ export function finalePanels(found: string[] = []): StoryPanel[] {
     QUEEN('Tea is at four, dears. Everyone is invited. Even you, General.', WALL, { p: zoomOn(wallX(5)), cue: 'tender', i: 0.6 }),
     GOLEM('I have waited a thousand years for—', WALL, { p: zoomOn(wallX(7)), cue: 'tender', i: 0.6 }),
     MONARCH('Once more, please. I slept through the middle.', WALL, { p: zoomOn(wallX(8)), cue: 'finale', i: 0.7 }),
-    N('Far away, down in his hollow, old Thornbark lifted his head to listen, roots and all.', 'T@.6', { w: 7, m: 'night', cue: 'mercy', i: 0.6, p: { ...OUT, zoom: 1.3, focusX: 0.6 } }),
+    N('Far away, down in his hollow, old Thornbark lifted his head to listen, roots and all.', freed ? 'T#@.6' : 'T@.6', { w: 7, m: 'night', cue: 'mercy', i: 0.6, p: { ...OUT, zoom: 1.3, focusX: 0.6 } }),
     N('The iron collars cracked and fell. They rang on the stones, and kept ringing.',
       // (back from Thornbark's hollow: without the place named, all of this to the sunrise stood in World 7's night, till 12-24)
       WALL, { w: 10, m: 'day', cue: 'mercy', i: 0.7, sting: 'bloom', p: { ...OUT, particles: 'petals', zoom: 1.1, focusX: 0.5, fx: [{ at: 1.5, kind: 'shake', amount: 6, dur: 0.8 }] } }),

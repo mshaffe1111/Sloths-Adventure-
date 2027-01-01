@@ -18,7 +18,7 @@ import { LOOK, stepLook, type LookRow, type LookState } from './pieces/lookDownP
 import { spireKindFaults } from './spire/spireKinds.ts';
 import { SPIRE_TOP_TOY, spireTopLayout, spireTopSpec, TOP_ROW } from './direct/spireTopHarness.ts';
 import { firstTimer } from '../../tools/inspect/firsttimer.ts';
-import { loadInventory } from './art/inventory.ts';
+import { loadInventory } from './art/catalogFiles.ts';
 import { GameEngine } from './engine.ts';
 import { GATE_H } from './stageArt.ts';
 import { AHEAD, HUD_BAND } from './cameraFollow.ts';

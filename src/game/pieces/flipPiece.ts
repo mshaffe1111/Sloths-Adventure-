@@ -16,7 +16,7 @@ import { vibrate } from '../haptics.ts';
 import { trackAtlas } from '../atlasLoader.ts';
 import { inCrust, paintBoulder, paintDrop, paintHaze95, paintLava95, paintLedge, paintLift, paintNub, paintPost, paintStep95, paintTurn, paintTwo, wearCrust } from '../crustPaint.ts';
 import { drawHeroNo, loadHeroNo } from '../heroNo.ts';
-import { flipNext, BOULDER, FLIP, FlickPair, FlickThumb, FlipStep, FlipWall, sagOf, warned, FOOT, LIZARD, OUT, type BoulderRun, type FlipPlace, type FlipRow, type FlipSay, type LizardRun, SLANT } from '../flipStep.ts';
+import { flipNext, BOULDER, FLIP, FlickPair, FlickThumb, FlipStep, FlipWall, sagOf, warned, FOOT, LIZARD, OUT, type BoulderRun, type FlipPlace, type FlipRow, type FlipSay, type LizardRun, SLANT, STUCK } from '../flipStep.ts';
 
 export const RISE = {
   /** the lift to the next wall (s), and a step of it comes up in so long, so long after the one before, from so deep (px) */
@@ -108,6 +108,7 @@ export class FlipPiece implements StagePiece {
     if (w.hung > BOULDER.word && w.row.hung) this.aids(host, 'flips:hung', w.row.hung);
     const tell = w.row.tell;
     if (!tell || w.tries < tell.after || (w.knows && !tell.still) || w.whole) this.dot = null; else if (!this.dot) { this.dot = tell.say; this.aids(host, tell.still ? 'flips:lead' : 'flips:back', tell.say); }
+    this.again(dt, says, host);
     const N = w.nope, n = N && w.still ? this.tries(N) : null; this.no = N && n && N.t >= FLIP.nope.tries ? { u: (N.t - FLIP.nope.tries) / FLIP.nope.shakes, f: N.f } : null;
     if (n) this.put(host, w.x + n.x, w.y - n.y, n.y === 0, 0, n.y ? -120 : 0); else this.put(host, w.x, w.y + (w.still && w.at >= 0 && !w.whole ? sagOf(w.steps[w.at], w.hold) : 0), w.still, w.hop ? (w.hop.x1 - w.hop.x0) / w.hop.T : 0, w.fall ? w.fall.v : w.hop ? (w.hop.t < w.hop.T / 2 ? -200 : 200) : 0);
     if (says.includes('off')) { this.give(host); p.vx = w.facing * 200; return; }
@@ -177,6 +178,14 @@ export class FlipPiece implements StagePiece {
   /** A WORD FOR WHO IS STUCK at this wall, once at each: help, that goes past the time between two lines; a plain tip is never said on Normal (ENG-W6MUD, 12-30) */
   private readonly helped = new Set<string>(); private sunk = false;
   private aids(host: PieceHost, key: string, text: string) { const k = `${key}:${this.k}`; if (this.helped.has(k)) return; this.helped.add(k); host.help?.(text, { key: k, now: true }); }
+  /** and again, every twenty seconds, as long as he gets nowhere: what he needs now; who does not hop at all hears how one hops */
+  private stands = 0; private readonly lost = { text: '', t: 0, n: 0 };
+  private again(dt: number, says: readonly string[], host: PieceHost) {
+    const w = this.wall, r = w.row, L = this.lost; this.stands = says.includes('hop') || w.whole ? 0 : this.stands + dt;
+    const text = w.whole ? null : r.slant && w.downFor > SLANT.first ? r.slant : r.hung && w.hung > BOULDER.word ? r.hung : this.dot ?? (this.stands >= STUCK.every ? STUCK.hops : null);
+    if (!text) return; if (L.text !== text) { L.text = text; L.t = 0; if (text === STUCK.hops) { L.t = STUCK.every; L.n += L.n % 2; } }
+    if ((L.t += dt) >= STUCK.every) { L.t = 0; host.help?.(text === STUCK.hops && L.n % 2 ? STUCK.steps : text, { key: `flips:again:${L.n++}`, now: true, sits: true }); }
+  }
   /** Easy: a whole wall gives a heart back */
   private heart(host: PieceHost) { const p = host.player; if (p.hp < p.maxHp) { p.hp++; sound.playHeartPickup(); } }
   private rise(dt: number, host: PieceHost) {

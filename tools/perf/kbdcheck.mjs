@@ -122,6 +122,13 @@ const srv = await server();
 const browser = await chromium.launch();
 let fails = 0;
 try {
+  // (the dev server makes the whole game ready at its first page: 15 s on one CI runner, 48 on another, 12-31, and the first case gave up at 30. How long that takes is not what is asked here: one page
+  //  is opened before the first case, with a limit of its own, and its time is said)
+  const t = Date.now(), first = await browser.newPage();
+  await first.goto(`${srv.url}/?lessons=off#ctest`, { timeout: 180000 });
+  await first.waitForSelector('#ctest-name', { timeout: 60000 });
+  await first.close();
+  console.log(`  the dev server's first page: ${Math.round((Date.now() - t) / 1000)} s`);
   for (const c of CASES)
     for (const kb of c.kb) {
       for (const r of await run(browser, srv.url, c, kb, false)) {

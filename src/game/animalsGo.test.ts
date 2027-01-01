@@ -113,18 +113,18 @@ test('c. a retry fetches nothing and lets nothing go, not even an animal that fi
 
 test('d. a lair keeps the helpers its plan names', async () => {
   releaseWorldArt();
-  const lair = cfg('6-10', 'boss_lair'), foes = stageSheets(lair, { hand: true, paint: true }).filter((k) => k.startsWith('foe:'));
+  const lair = cfg('10-10', 'boss_lair'), foes = stageSheets(lair, { hand: true, paint: true }).filter((k) => k.startsWith('foe:'));
   assert.ok(foes.length > 0);
   start(foes);
   await settle();
-  await up('6-10', [], () => {}, 'boss_lair');
+  await up('10-10', [], () => {}, 'boss_lair');
   assert.deepEqual(await gone(foes), []);
 });
 
 test('it is wired: the engine counts itself made, and the stage lets go once its first frame is drawn', () => {
   const src = (f: string) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
   assert.match(src('./engine.ts'), /constructor\([^)]*\) \{\n\s*stageMade\(\);/);
-  assert.match(src('./stageReady.ts'), /\n  frame\(\);\n  letAnimalsGo\(cfg, keys\);\n/);
+  assert.match(src('./stageReady.ts'), /\n  early\(\);\n  letAnimalsGo\(cfg, keys\);\n/);
 });
 
 test('e. an animal only the last stage (or the story after it) asked for, and that has not come yet, goes at once: no title card waits for it', async () => {

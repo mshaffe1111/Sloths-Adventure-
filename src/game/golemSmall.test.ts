@@ -5,7 +5,6 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { GOLEM_SMALL, GOLEM_SMALL_URL } from './golemSmall.ts';
 import { GATES } from './storyMemories.ts';
-import { HD_GUARD_FRAMES } from './storyHdData_guard.ts';
 
 function webpSize(path: string): { w: number; h: number } {
   const b = readFileSync(path);
@@ -28,7 +27,6 @@ test('the picture is the size the code thinks, his foot at its lower edge and hi
 
 test('the old blue Golem with his hammer is gone: no sheet, no story frame, and World 7 draws the small picture', () => {
   assert.ok(!existsSync(new URL('../assets/enemies/golem-atlas.webp', import.meta.url)));
-  assert.deepEqual(Object.keys(HD_GUARD_FRAMES).filter((k) => k.startsWith('golem.')), []);
   assert.match(readFileSync(new URL('./bossArt.ts', import.meta.url), 'utf8'), /if \(world === 7\) return drawGolemSmall\(ctx\);/);
 });
 

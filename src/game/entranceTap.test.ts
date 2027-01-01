@@ -11,12 +11,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BossPlay } from './bossPlay.ts';
 
-/** play the entrance (one tap a second in, or none), then the first half second of the fight with the thumbs off: what did he do? */
-function afterEntrance(id: string, tap: 'press' | 'punch' | null) {
+/** play the entrance (a tap a second in, and another a moment after it, or none), then the first half second of the fight with the thumbs off: what did he do? */
+function afterEntrance(id: string, taps: ReadonlyArray<'press' | 'punch'>) {
   const f = new BossPlay(id);
   let n = 0;
   while (f.e.entrance || !f.e.entranceDone) {
-    f.frame(tap && n === 30 ? { [tap]: true } : {});
+    const tap = taps[(n - 30) / 10]; f.frame(tap ? { [tap]: true } : {});
     n++;
     if (n > 600) throw new Error('the entrance never ended');
   }
@@ -30,23 +30,19 @@ function afterEntrance(id: string, tap: 'press' | 'punch' | null) {
   return { jumped, swung, entrance: n / 30 };
 }
 
-// (the tap cases first, each on its own boss: the long entrance plays once a session per stage, bossEntrance.ts takeEntranceLength)
-test('a jump tap during the entrance is not played seconds later, when the fight starts', () => {
-  const r = afterEntrance('2-10', 'press');
+// (the tap cases first, each on its own boss: the long entrance plays once a session per stage, bossEntrance.ts takeEntranceLength;
+//  and 10-10 is the one that is still fought: so both taps are made in its one long entrance)
+test('a jump tap and a punch tap during the entrance are not played seconds later, when the fight starts', () => {
+  const r = afterEntrance('10-10', ['press', 'punch']);
   assert.ok(r.entrance > 4, `the long entrance ran (${r.entrance.toFixed(1)} s)`);
   assert.equal(r.jumped, false, `he jumped on his own ${(r.entrance - 1).toFixed(1)} s after the tap`);
-});
-
-test('a punch tap during the entrance is not thrown seconds later, when the fight starts', () => {
-  const r = afterEntrance('3-10', 'punch');
-  assert.ok(r.entrance > 4, `the long entrance ran (${r.entrance.toFixed(1)} s)`);
   assert.equal(r.swung, false, `he threw a punch on his own ${(r.entrance - 1).toFixed(1)} s after the tap`);
 });
 
 // the same hold, the same leak: the life-lost beat (engine.ts update(): `if (this.down) { this.stepDown(dt); return; }`) also sits above
 // input.update, so a tap made as he goes down is played when he stands up at the flag
 test('a punch tap during the life-lost beat is not thrown when he respawns', () => {
-  const f = new BossPlay('4-10');
+  const f = new BossPlay('10-10');
   f.skipEntrance();
   for (let i = 0; i < 20; i++) f.frame();
   f.p.invincibleTimer = 0;
@@ -65,6 +61,6 @@ test('a punch tap during the life-lost beat is not thrown when he respawns', () 
 });
 
 test('the control: with no tap he stands still when the fight starts', () => {
-  const r = afterEntrance('2-10', null);
+  const r = afterEntrance('10-10', []);
   assert.deepEqual({ jumped: r.jumped, swung: r.swung }, { jumped: false, swung: false });
 });

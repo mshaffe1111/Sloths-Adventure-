@@ -1,0 +1,17 @@
+// samepics.mjs <port> <out> <up|side> <n> <ids>: the same picture from any tree: the page's clock is held and moved by hand, the dice are fixed; the level runs till its own clock says 12 s, then he is set on n floors all over it, 40 steps each, and the screen is taken
+import { createRequire } from 'node:module'; import fs from 'node:fs'; const { chromium } = createRequire('/home/user/Sloths-Adventure-/tools/perf/')('playwright'); const [port, out, way, n, ids] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
+const b = await chromium.launch(), [W, H] = way === 'up' ? [390, 844] : [844, 390];
+for (const id of ids.split(',')) { const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, serviceWorkers: 'block' }), p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(String(e).slice(0, 160)));
+  await p.addInitScript(() => { let s = 12345; Math.random = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; localStorage.setItem('sloth_howto_seen', '1'); localStorage.setItem('sloth_coach_done', '1'); });
+  p.setDefaultTimeout(240000); p.setDefaultNavigationTimeout(240000); await p.clock.install({ time: new Date('2026-12-30T12:00:00') }); await p.goto(`http://127.0.0.1:${port}/?lessons=off`); await p.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 180000 }); await p.waitForTimeout(1500); await p.evaluate((id) => window.__play(id), id);
+  const E = (f, a) => p.evaluate(`(${f})(typeof window.__engine === 'function' ? window.__engine() : window.__engine, ${JSON.stringify(a ?? null)})`);
+  for (let i = 0; i < 400; i++) { if (await E((e, id) => e?.currentStage?.config?.id === id, id).catch(() => false)) break; await p.waitForTimeout(150); }
+  await p.waitForLoadState('networkidle').catch(() => {}); await p.clock.pauseAt(new Date(await p.evaluate(() => Date.now()) + 4000));
+  for (let i = 0; i < 80; i++) { const q = p.locator('.sp-skip, button:has-text("Let\'s go!"), button:has-text("Resume")').first(); if (await q.isVisible().catch(() => false)) await q.click({ timeout: 1000 }).catch(() => {}); await p.clock.runFor(250); if ((await E((e) => e.gameTime)) > 8) break; }
+  for (let i = 0; i < 400 && (await E((e) => e.gameTime)) < 12; i++) await p.clock.runFor(34); await p.waitForTimeout(400);
+  const t0 = await E((e) => e.gameTime), at = await E((e, n) => { const f = e.platforms.filter((q) => q.type === 'solid' && q.width >= 90).sort((a, b) => a.x - b.x || b.y - a.y); return Array.from({ length: n }, (_, i) => f[Math.floor(((i + 0.5) * f.length) / n)]).map((q) => ({ x: q.x + q.width / 2, y: q.y })); }, +n);
+  for (const [i, q] of at.entries()) { const url = await E((e, q) => { const P = e.player; let s = 777; Math.random = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; cancelAnimationFrame(e.animFrameId);
+      e.gameTime = 100 + 20 * q.i; P.x = q.x; P.y = q.y; P.vx = P.vy = 0; P.facing = 1; P.invincibleTimer = 0; P.hp = 5; e.lives = 3; for (const f of e.floatingTexts ?? []) f.life = 0;
+      let T = performance.now() + 1e6 * (q.i + 1); for (let k = 0; k < 150; k++) { T += 1000 / 30 + 0.001; e.loop(T); cancelAnimationFrame(e.animFrameId); } return e.canvas.toDataURL('image/png'); }, { ...q, i }); fs.writeFileSync(`${out}/${id}-${way}-${i}.png`, Buffer.from(url.split(',')[1], 'base64')); }
+  console.log(id, way, 'from', t0.toFixed(2), 's', JSON.stringify(at.map((q) => [Math.round(q.x), q.y])), errs.length ? errs.slice(0, 3) : 'no errors'); await c.close(); }
+await b.close();

@@ -2,8 +2,8 @@
  * Painted castles for the story. The Highland Fortress in the World 10 story pictures used to be four flat towers drawn in code; these are
  * painted moonlit castles (from the castle sheet, upscaled and cleaned) that fill the picture behind the actors.
  *
- * Each painting is drawn at the picture's height and centred on its castle, with feathered side edges over a dark, blurred copy of
- * itself that fills any extra width (the story picture is 16:9 on a phone and wider on a desktop). Both layers are built once when
+ * Each painting is drawn at the picture's height and centred on its castle, with feathered side edges over the colours of
+ * its own two sides, which fill any extra width (the story picture is 16:9 on a phone and wider on a desktop). Both layers are built once when
  * the image has loaded. A switch like the other painted art: `?castles=classic` brings the drawn fortress back, which is also what
  * shows until the image has loaded (draw returns false).
  */
@@ -14,10 +14,11 @@ export const DEFAULT_SPRITE_CASTLES = true;
 /** the castle the Highland Fortress is, unless a picture asks for another */
 export const FORTRESS_CASTLE = 6;
 
-/** the castles shipped: where the castle stands across the painting (0-1) */
-export const CASTLES: Record<number, { name: string; x: number }> = {
+/** the castles shipped: where the castle stands across the painting (0-1), and how much of its height is sky added over the first painting (px: it stands above the picture's
+ *  own fit, so nothing below it moves. The fortress's painting ended in the middle of its moon: tools/art/storyart/castle_sky.py) */
+export const CASTLES: Record<number, { name: string; x: number; sky?: number }> = {
   5: { name: "Midnight's Grim", x: 0.4 },
-  6: { name: 'Peak of Peril', x: 0.66 },
+  6: { name: 'Peak of Peril', x: 0.66, sky: 420 },
   7: { name: 'Overgrown Tower', x: 0.62 },
 };
 
@@ -71,17 +72,18 @@ function build(img: HTMLImageElement): Built {
   vy.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = vy;
   g.fillRect(0, 0, w, h);
-  // the filler: a small, blurred, darkened copy stretched over the whole picture
+  // the filler: the painting's own two sides, each as one soft column, going on outward (its middle was used till 12-31, and beside the castle stood a gray slab: the moon, blown up).
+  // The middle third of it is the painting's height; its first line and its last go on above and below
   const bg = document.createElement('canvas');
-  bg.width = 192;
-  bg.height = 108;
+  bg.width = 2;
+  bg.height = 96;
   const b = bg.getContext('2d')!;
-  try { b.filter = 'blur(5px)'; } catch { /* no ctx.filter: the small size alone softens it */ }
-  const cover = Math.max(bg.width / w, bg.height / h);
-  b.drawImage(img, (bg.width - w * cover) / 2, (bg.height - h * cover) / 2, w * cover, h * cover);
-  b.filter = 'none';
-  b.fillStyle = 'rgba(6, 8, 20, 0.35)';
-  b.fillRect(0, 0, bg.width, bg.height);
+  b.imageSmoothingQuality = 'high';
+  for (const [at, x] of [[0, 0], [w * 0.95, 1]] as const) {
+    b.drawImage(img, at, 0, w * 0.05, 8, x, 0, 1, 32);
+    b.drawImage(img, at, h - 8, w * 0.05, 8, x, 64, 1, 32);
+    b.drawImage(img, at, 0, w * 0.05, h, x, 32, 1, 32);
+  }
   return { fg, bg, w, h };
 }
 
@@ -111,15 +113,15 @@ export function drawCastleBackdrop(ctx: CanvasRenderingContext2D, n: number, w: 
   ctx.save();
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  // the filler covers everything, with room for the camera's zoom and lift
-  ctx.drawImage(b.bg, -w * 0.5, -h * 0.3 - top, w * 2, h * 1.8 + top);
   // the painting: the picture's height (upright, with the room above it: `top`, storyArt.ts drawStoryScene, or its top edge showed as a
   // hard line across the sky), castle centred at 0.64 of the width, with a slow push
   const foot = tall ? tall.floor + (tall.floor - tall.from) * 0.1 : h * 1.02;
-  const sc = (tall ? foot - tall.from : top > 0 ? (h * 1.02 + top) * 1.02 : h * 0.95) / b.h * (1 + 0.012 * Math.sin(t * 0.12));
+  const sc = (tall ? foot - tall.from : top > 0 ? (h * 1.02 + top) * 1.02 : h * 0.95) / (b.h - (info.sky ?? 0)) * (1 + 0.012 * Math.sin(t * 0.12));
   const dw = b.w * sc;
   const dh = b.h * sc;
   const x0 = w * 0.64 - info.x * dw + Math.sin(t * 0.09) * 6;
+  // the filler covers everything, with room for the camera's zoom and lift
+  ctx.drawImage(b.bg, -w * 0.5, foot - 2 * dh, w * 2, 3 * dh);
   ctx.drawImage(b.fg, x0, foot - dh, dw, dh);
   ctx.restore();
   return true;

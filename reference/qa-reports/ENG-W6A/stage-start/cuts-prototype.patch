@@ -1,0 +1,47 @@
+diff --git a/src/game/gen2/pipeline.ts b/src/game/gen2/pipeline.ts
+index dcf5d0a260..2bb0d344ef 100644
+--- a/src/game/gen2/pipeline.ts
++++ b/src/game/gen2/pipeline.ts
+@@ -325,7 +325,7 @@ export function jumpLinkGap(dyUp: number, world: number, stage: number, doubleTa
+ }
+ 
+ /** release windows already flown, by their rounded numbers (a section's rolls repeat across a build's passes and its Easy twin) */
+-const RELEASE_CACHE = new Map<string, number>();
++export const RELEASE_CACHE = new Map<string, number>();
+ 
+ /**
+  * Where the perch after a liana may start (its near end), relative to the liana's ledge: the band of near ends whose release window
+@@ -335,6 +335,7 @@ const RELEASE_CACHE = new Map<string, number>();
+  * flightLandings), as the window is.
+  */
+ export function lianaBand(from: { x: number; y: number; w: number }, v: Pick<Vine, 'x' | 'topY' | 'bottomY'>, swing: LianaSwing, dy: number, w: number, need: number, min = -Infinity, difficulty: Difficulty = 'normal', dbl = false, held = false): [number, number] | null {
++  ((globalThis as any).__bands ??= new Set()).add([R(v.x - from.x - from.w), R(v.topY - from.y), R(v.bottomY - from.y), R(dy), R(w), need, min, swing.amp.toFixed(3), swing.period.toFixed(3), swing.grip ?? '', difficulty, dbl, held].join(','));
+   const window = (x: number) => {
+     const key = [R(v.x - from.x - from.w), R(v.topY - from.y), R(v.bottomY - from.y), R(x - from.x - from.w), R(dy), R(w), swing.amp.toFixed(3), swing.period.toFixed(3), swing.grip ?? '', difficulty, held ? 'held' : ''].join(',');
+     let r = RELEASE_CACHE.get(key);
+@@ -5152,6 +5153,7 @@ export function applyVerdicts(st: Gen2Stage, req: BuildRequest): void {
+   withSetting(req.difficulty, () => applyVerdictsOn(st, req));
+ }
+ function applyVerdictsOn(st: Gen2Stage, req: BuildRequest): void {
++  if (req.replay && (globalThis as any).__cut?.includes('V')) return;
+   // (judged afresh every call: a miss from an earlier judgement of this stage never stands. The search judges a stage (rollUnmet) before
+   // buildGen2Stage's last changes, a chase lay moving its flags: ENG-B4 found 2 of 30 chase rolls refused by a flag miss their own
+   // flags no longer had)
+@@ -5374,7 +5376,7 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
+       if (e instanceof TowerRefusal) throw new Error(`gen2 ${req.config.id} (easy): Normal's plan refused on Easy: ${e.message}`);
+       throw e;
+     }
+-    const v = checkAndRepair(b, budget, repairs, new Set(), true, !R);
++    const v = R && (globalThis as any).__cut?.includes('C') ? ({ ok: true } as const) : checkAndRepair(b, budget, repairs, new Set(), !(globalThis as any).__cut?.includes('L'), !R);
+     const st = b.stage;
+     const fast = gen2Model(st, MODEL_FAST);
+     st.gen2.modelled = { typical: Math.round(gen2Model(st, MODEL_TYPICAL) * 10) / 10, fast: Math.round(fast * 10) / 10 };
+@@ -5393,7 +5395,7 @@ function buildRolledOn(req: BuildRequest): Gen2Stage {
+   if (req.replay) {
+     const repairs: Repair[] = [];
+     const b = assemble(req, budget, graph, req.replay.seed, { plan: req.replay.plan, recent: req.recent, usedVersions: req.usedVersions });
+-    const v = checkAndRepair(b, budget, repairs, new Set(), true, false);
++    const v = (globalThis as any).__cut?.includes('C') ? ({ ok: true } as const) : checkAndRepair(b, budget, repairs, new Set(), !(globalThis as any).__cut?.includes('L'), false);
+     const st = b.stage;
+     st.gen2.rerolls = req.replay.rerolls;
+     st.gen2.repairs = repairs;

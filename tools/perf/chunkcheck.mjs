@@ -12,6 +12,7 @@
  * It also holds the split's shape (tools/perf/chunkplan.mjs): of the files the page loads at the start (the main script and everything
  * it imports, the whole way down), none may import the main script and none may sit in an import loop. A loop changes the order the
  * game's code runs in; without one, every module runs after the modules it imports, as it did in one file.
+ * And the start files that hold the stage generator begin with the line that has them compiled as they load (compileahead.mjs).
  *   BASE_PATH=/Sloths-Adventure-/ npx vite build && node tools/perf/chunkcheck.mjs     (seconds; exit 1 on any breach)
  *   node tools/perf/chunkcheck.mjs <dist>     another build's folder, read from where you stand. (It used to be passed over without a word and
  *   ./dist read instead, a PASS for a build nobody had looked at: DIRECT-63, 12-25. The folder read is named in the first line it prints.)
@@ -21,6 +22,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { HINT, MARKS } from './compileahead.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
@@ -98,4 +100,11 @@ if (shape.length) {
   console.log(`chunkcheck: FAIL: the start files are tied in a loop (tools/perf/chunkplan.mjs: a layer imports only the layers under it):\n  ${shape.join('\n  ')}`);
   process.exit(1);
 }
+// (and the files that hold the generator are compiled as they load: compileahead.mjs)
+const gen = [...graph.keys()].filter((f) => { const t = fs.readFileSync(path.join(dir, f), 'utf8'); return MARKS.some((m) => t.includes(m)); }), cold = gen.filter((f) => !fs.readFileSync(path.join(dir, f), 'utf8').startsWith(HINT));
+if (!gen.length || cold.length) {
+  console.log(`chunkcheck: FAIL: ${gen.length ? `the generator is in ${cold.join(', ')}, with no line that has it compiled as it loads` : 'no start file holds the generator by its marks'} (tools/perf/compileahead.mjs)`);
+  process.exit(1);
+}
+console.log(`  compiled as they load: ${[...graph.keys()].filter((f) => fs.readFileSync(path.join(dir, f), 'utf8').startsWith(HINT)).join(', ')}`);
 console.log('chunkcheck: PASS');

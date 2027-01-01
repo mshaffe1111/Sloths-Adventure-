@@ -10,7 +10,6 @@ import type { BossEntity } from './types.ts';
 import type { BossBrain, BossDef, MoveDef } from './bossAI.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { bossMotion } from './bossMotion.ts';
-import { guardianFrame } from './storyGuard.ts';
 import { withHurtFlash } from './hurtFlash.ts';
 import { drawSheet } from './sheetBake.ts';
 import { glowOf } from './lairKit.ts';
@@ -57,7 +56,7 @@ export interface PaintedBoss {
   active(): boolean;
   draw(ctx: CanvasRenderingContext2D, b: BossEntity, def: BossDef, time: number, feetY: number): boolean;
   /** one named frame, anchored at the origin (the middle of the body on the ground line), for the story cards */
-  still(ctx: CanvasRenderingContext2D, name: string): boolean;
+  still(ctx: CanvasRenderingContext2D, name: string, /** another glow than his own */ glow?: string): boolean;
 }
 
 export function createPaintedBoss(spec: PaintedBossSpec): PaintedBoss {
@@ -93,19 +92,15 @@ export function createPaintedBoss(spec: PaintedBossSpec): PaintedBoss {
 
   return {
     active,
-    still(ctx, name) {
+    still(ctx, name, glow = spec.glow) {
       if (!active() || !atlas) return false;
       const f = spec.frames[name];
       if (!f) return false;
-      if (spec.glow) {
-        ctx.shadowColor = spec.glow;
+      if (glow) {
+        ctx.shadowColor = glow;
         ctx.shadowBlur = 12;
       }
-      // (in a story, the frame's own story painting when it has loaded: storyGuard.ts)
-      const hd = guardianFrame(spec.param, name);
-      if (hd === 'wait') return true;
-      if (hd) drawSheet(ctx, hd.img, hd.x, hd.y, hd.w, hd.h, -f.ax * spec.k, -f.ay * spec.k, f.w * spec.k, f.h * spec.k);
-      else drawSheet(ctx, atlas, f.x, f.y, f.w, f.h, -f.ax * spec.k, -f.ay * spec.k, f.w * spec.k, f.h * spec.k);
+      drawSheet(ctx, atlas, f.x, f.y, f.w, f.h, -f.ax * spec.k, -f.ay * spec.k, f.w * spec.k, f.h * spec.k);
       return true;
     },
     draw(ctx, b, def, time, feetY) {

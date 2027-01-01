@@ -15,7 +15,6 @@
 import type { BossEntity } from './types.ts';
 import type { Rect } from './fight.ts';
 import type { LairKind } from './lairArt.ts';
-import type { SkyPillar } from './sovereignFight.ts';
 
 // ───────────────────────────── hazards ─────────────────────────────
 
@@ -30,7 +29,6 @@ export type HazardKind =
   | 'bolt' // a fast straight projectile
   | 'web' // projectile that sticks you (slows, no damage)
   | 'strip' // a lair hazard along the floor that grows from an arena edge (rising lava) and stays
-  | 'push' // a shove, not a blow: the Sovereign's screech rolling out (moves) or the gust of her wings (stays); the engine pushes him
   | 'mark'; // a warning marker only (nothing hurts)
 
 export interface BossHazard {
@@ -68,9 +66,6 @@ export interface BossHazard {
   /** a 'strip' grows from `ox` (the arena edge) towards the middle, `dir` says which way, up to `growTo` wide */
   growTo?: number;
   growRate?: number;
-  /** a 'push': where it came from (her beak or her wings), and the hero it has already shoved (a screech shoves once) */
-  src?: number;
-  shoved?: boolean;
   /** drawing seed so two of the same thing do not look identical */
   seed: number;
   /** what it looks like: 'web' | 'lava' | 'rock' | 'spike' | 'fire' | 'feather' | 'spear' | 'club' | 'mud' | 'venom' | '' */
@@ -108,7 +103,7 @@ export function makeHazard(h: Partial<BossHazard> & { kind: HazardKind; x: numbe
 
 /** the box that hurts the player, or null while the hazard is only a warning */
 export function hazardBox(h: BossHazard): Rect | null {
-  if (h.warn > 0 || h.spent || h.kind === 'mark' || h.kind === 'push') return null;
+  if (h.warn > 0 || h.spent || h.kind === 'mark') return null;
   if (h.kind === 'drop' && h.life <= 0) return null;
   return { x: h.x - h.w / 2, y: h.y - h.h / 2, w: h.w, h: h.h };
 }
@@ -179,16 +174,10 @@ export interface BossCtx {
   text: (msg: string, x: number, y: number, color: string) => void;
   /** an animal falls into the fight from the canopy (lands a moment later, where it is drawn falling) */
   dropMinion?: (kind: 'snake', x: number) => void;
-  /** the ledges marked `crack` start crumbling under a hero who stays on them */
-  crackPerches?: (phase: number) => void;
   /** a heart falls in at x (for a hero who has been hurt) */
   dropHeart?: (x: number) => void;
   /** every warning lasts this many times as long (Easy: difficulty.ts); 1 when unset */
   tellMul?: number;
-  /** the Sky Sovereign's rock pillars (sovereignFight.ts), when the arena has them */
-  pillars?: SkyPillar[];
-  /** a pillar was slammed (it cracked, or broke): the engine shakes the rock, cracks it or knocks the top off */
-  onPillar?: (p: SkyPillar, broke: boolean, side: -1 | 1) => void;
   /** Dot says this, once per device (the key keeps it from repeating on a replay). True when she says it now */
   guide?: (key: string, line: string) => boolean;
   /** every opening (recovery, stun) lasts this many times as long (Easy); 1 when unset */
@@ -292,11 +281,9 @@ export interface BossDef {
   /** the fenced arena is this wide (the usual 1,080 is too small for a giant) */
   arenaW?: number;
   /** this boss's own ledges (the usual three branches are the same everywhere): x from the left fence, height above the floor */
-  perches?: Array<{ dx: number; up: number; w: number; moving?: { range: number; speed: number }; /** a bounce mushroom (70 wide; `up` is its top) */ kind?: 'bouncy'; /** from this phase on it cracks under a hero who stays on it */ crack?: number; /** no heart is put on it */ noHeart?: boolean }>;
+  perches?: Array<{ dx: number; up: number; w: number; moving?: { range: number; speed: number }; /** a bounce mushroom (70 wide; `up` is its top) */ kind?: 'bouncy'; /** no heart is put on it */ noHeart?: boolean }>;
   /** climbing vines down the inside of the wall (x from the left fence): a way off the floor */
   climbs?: number[];
-  /** Dot's line when Pokey first stands on one of its cracking ledges (said then, not when they start to crack) */
-  crackTip?: string;
   /** upright, keep this stretch of the arena in view (x from the left fence): where its attacks are dodged from */
   frameRefuges?: [number, number];
   /** its body is a wall Pokey cannot pass (a heap against a fence: behind it no attack could reach him) */
@@ -308,15 +295,9 @@ export interface BossDef {
   /** this boss has its own lair look (see lairArt.ts) */
   lair?: LairKind;
   /** the entrance's eye glow and the colour of its dark (the Drake's are orange and near-black red) */
-  /**
-   * `tea`: the long entrance is the boss's tea (the Tarantula Queen): she is lit early at her lair's painted tea table, pours, rises,
-   * roars, and skitters back to where the fight starts
-   */
-  entrance?: { eye: [number, number, number]; dark: [number, number, number]; tea?: boolean };
+  entrance?: { eye: [number, number, number]; dark: [number, number, number] };
   /** a change in the lair when the boss enters a new phase (rising lava, a flood, ...) */
   onPhase?: (phase: number, b: BossEntity, c: BossCtx) => void;
-  /** drawn as a fighter (the evil sloth) instead of one of the animal rigs */
-  puppet?: 'thornbark';
   /** the weak point worked out from the pose (a head that travels far from the body), instead of the fixed boxes above */
   weakAt?: (b: BossEntity, floor: number) => { x: number; y: number; w: number; h: number } | null;
   /** how far into a wind-up the body starts to hurt (default 0.3 s): a hero beside it when it begins has this long to step clear */
@@ -346,8 +327,6 @@ export interface BossDef {
   stunCap?: number;
   /** while it is stunned, landing on this box from above (its back) is a stomp: dx forward of the body's middle, dy above its feet */
   stompSpot?: { dx: number; dy: number; w: number; h: number };
-  /** the arena has the Sky Sovereign's rock pillars (sovereignFight.ts) */
-  pillars?: boolean;
   /** where it starts, px from the left fence (the usual is near the right fence) */
   startDx?: number;
   /** the camera also keeps it in view when it flies high (a sky boss): it pulls back to fit its height */
@@ -751,7 +730,7 @@ export function stepHazards(list: BossHazard[], arena: Arena, dt: number, ev: Ha
         }
         continue;
       }
-    } else if (h.kind === 'shock' || h.kind === 'wave' || h.kind === 'bolt' || h.kind === 'push') {
+    } else if (h.kind === 'shock' || h.kind === 'wave' || h.kind === 'bolt') {
       h.x += h.vx * dt;
       h.y += h.vy * dt;
       if (h.x < arena.left - 80 || h.x > arena.right + 80) h.life = 0;

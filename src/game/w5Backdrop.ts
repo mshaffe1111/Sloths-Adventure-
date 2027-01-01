@@ -10,8 +10,7 @@
  * The strips are src/assets/backdrops/<stem>-<far|mid|near>.webp (tools/art/w5/backdrops.py). Gold take A is the plain `w5` set, the
  * world's face on the map, the title screen and the stories. paintedBackdrops.ts asks this file for the stage being played.
  *
- * 5-10, the Queen's garden fight, is played in front of the council's long table (w5Art.ts drawW5Arena, the `table` painting); the
- * intro and tea scene use the `webs` painting. As plain strips (a stage that draws no arena) it falls back on twilight.
+ * 5-10 is played in the Queen's own parlour, which her cast draws (teaArt.ts drawParlour). As plain strips it falls back on twilight.
  *
  * Pure: no pictures here, so the tests can check every stage.
  */

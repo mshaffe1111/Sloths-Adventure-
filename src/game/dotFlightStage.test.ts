@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildDotStage, checkFlight, DOT, DOT_STAGE_ID, DOT_STAGE_SECONDS, dotStageConfig } from './dotFlightStage.ts';
-import { stageSeconds } from './protoStage.ts';
+import { stageSeconds } from './oldStages.ts';
 
 const SEEDS = Array.from({ length: 16 }, (_, i) => 1 + i * 37);
 

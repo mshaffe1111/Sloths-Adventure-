@@ -28,8 +28,7 @@
     "w6to10/props-made/w7c-b.webp",
     "w6to10/props-made/w7c.webp",
     "w7/climb.webp",
-    "w7/temple-run.webp",
-    "w7/vine-anchors.webp"
+    "w7/temple-run.webp"
    ],
    "the engine asks for it on every stage; a gray toy has none of it": [
     "bosses/boss-fx.webp",
@@ -58,8 +57,7 @@
     "w7/asks.webp",
     "w7/climb.webp",
     "w7/hall75.webp",
-    "w7/temple-run.webp",
-    "w7/vine-anchors.webp"
+    "w7/temple-run.webp"
    ]
   },
   "bodies": {
@@ -99,8 +97,7 @@
     "w6to10/props-made/w7c.webp",
     "w7/climb.webp",
     "w7/hall76.webp",
-    "w7/temple-run.webp",
-    "w7/vine-anchors.webp"
+    "w7/temple-run.webp"
    ]
   },
   "climb": {
@@ -131,8 +128,7 @@
     "w6to10/props-made/w7c.webp",
     "w7/asks.webp",
     "w7/climb.webp",
-    "w7/temple-run.webp",
-    "w7/vine-anchors.webp"
+    "w7/temple-run.webp"
    ]
   },
   "crowns": {
@@ -156,8 +152,7 @@
     "w6to10/props-made/w7c.webp",
     "w7/asks.webp",
     "w7/climb.webp",
-    "w7/temple-run.webp",
-    "w7/vine-anchors.webp"
+    "w7/temple-run.webp"
    ]
   },
   "dig": {
@@ -200,8 +195,7 @@
     "w6to10/props-made/w7c.webp",
     "w7/asks.webp",
     "w7/climb.webp",
-    "w7/temple-run.webp",
-    "w7/vine-anchors.webp"
+    "w7/temple-run.webp"
    ]
   },
   "golem": {
@@ -293,8 +287,7 @@
     "w6to10/props-made/w7c.webp",
     "w7/climb.webp",
     "w7/house.webp",
-    "w7/temple-run.webp",
-    "w7/vine-anchors.webp"
+    "w7/temple-run.webp"
    ]
   },
   "heavy": {
@@ -324,8 +317,7 @@
     "w7/climb.webp",
     "w7/heavy.webp",
     "w7/sleepers.webp",
-    "w7/temple-run.webp",
-    "w7/vine-anchors.webp"
+    "w7/temple-run.webp"
    ]
   },
   "palm": {
@@ -347,8 +339,7 @@
     "w6to10/props-made/w7c.webp",
     "w7/asks.webp",
     "w7/climb.webp",
-    "w7/temple-run.webp",
-    "w7/vine-anchors.webp"
+    "w7/temple-run.webp"
    ]
   },
   "road": {
@@ -370,8 +361,7 @@
     "w7/asks.webp",
     "w7/climb.webp",
     "w7/far71.webp",
-    "w7/temple-run.webp",
-    "w7/vine-anchors.webp"
+    "w7/temple-run.webp"
    ]
   },
   "sentry": {
@@ -439,8 +429,7 @@
     "w7/asks.webp",
     "w7/climb.webp",
     "w7/house.webp",
-    "w7/temple-run.webp",
-    "w7/vine-anchors.webp"
+    "w7/temple-run.webp"
    ]
   },
   "ways": {
@@ -487,8 +476,7 @@
     "w7/asks.webp",
     "w7/climb.webp",
     "w7/hall75.webp",
-    "w7/temple-run.webp",
-    "w7/vine-anchors.webp"
+    "w7/temple-run.webp"
    ]
   },
   "w89p": {
@@ -506,6 +494,71 @@
     "flora/flowers-atlas.webp",
     "flora/plants-atlas.webp",
     "proto/props-atlas.webp"
+   ]
+  },
+  "guardian": {
+   "the engine asks for it on every stage; a gray toy has none of it": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "proto/props-atlas.webp"
+   ],
+   "the gray toy stands in World 8's place: its bough kit is drawn flat instead (pieces/grayPiece.ts)": [
+    "kits/w8.webp"
+   ]
+  },
+  "w910": {
+   "the gray toy stands in World 8's place: its wood, ground, plants and kit are drawn flat instead (pieces/grayPiece.ts)": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "kits/w8.webp",
+    "proto/props-atlas.webp"
+   ]
+  },
+  "cat": {
+   "the engine asks for it on every stage; a gray toy has none of it": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "proto/props-atlas.webp"
+   ],
+   "the gray toy stands in World 8's place: its bough kit is drawn flat instead (pieces/grayPiece.ts)": [
+    "kits/w8.webp"
+   ]
+  },
+  "eagle": {
+   "the engine asks for it on every stage; this toy brings its own hall": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "proto/props-atlas.webp"
+   ],
+   "it stands in World 4's place: its bough kit is not laid here (whosHigherArt.ts paints the floor)": [
+    "kits/w4.webp",
+    "kits/w8.webp"
+   ]
+  },
+  "w210": {
+   "the gray toy stands in World 2's place: its wood, ground, bough kit and props are drawn flat instead (pieces/grayPiece.ts)": [
+    "backdrops/w2-far.webp",
+    "backdrops/w2-mid.webp",
+    "backdrops/w2-near.webp",
+    "backdrops/w2-sky.webp",
+    "ground/w2.webp",
+    "kits/w2.webp",
+    "props/w2-props.webp"
+   ],
+   "the engine asks for it on every stage; a gray toy has none of it": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "proto/props-atlas.webp"
+   ]
+  },
+  "tea": {
+   "the engine asks for it on every stage; her parlour has none of it": [
+    "flora/flowers-atlas.webp",
+    "flora/plants-atlas.webp",
+    "proto/props-atlas.webp"
+   ],
+   "the toy stands in World 8's place, and her parlour covers it": [
+    "kits/w8.webp"
    ]
   }
  }

@@ -7,19 +7,18 @@ import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { DIRECT_LEVELS } from './direct/registry.ts';
 import { easyStage } from './easyMode.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { builtStageKeys } from './stageManifest.ts';
-import { generateAllLevels } from './worldsData.ts';
+import { everyLevel, laidRow } from './everyLevel.ts';
 
-const FX = ['boss-fx', 'boss-atk'] as const, levels = generateAllLevels();
+const FX = ['boss-fx', 'boss-atk'] as const, levels = everyLevel();
 type Lists = { files: string[]; levels: Record<string, number[][]> };
 const Q = JSON.parse(readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as Lists;
 /** which of the two a level asks for once it is built */
 const asks = new Map(levels.map((l) => {
   const has = new Set<string>();
-  for (const v of DIRECT_LEVELS[l.id] ? [null] : [1, 4, 7]) for (const s of ['easy', 'normal'] as const) {
+  for (const v of laidRow(l) ? [null] : [1, 4, 7]) for (const s of ['easy', 'normal'] as const) {
     setLayoutVariant(v);
     const st = generateStage({ ...l, unlocked: true }, s);
     for (const k of builtStageKeys((s === 'easy' ? easyStage(st) : st) as never)) if ((FX as readonly string[]).includes(k)) has.add(k);
@@ -34,6 +33,7 @@ test('no level\'s list of files names a boss sheet its built level does not ask 
   assert.deepEqual(idle(Q), []);
 });
 test('and the test holds something: a guardian asks for both, some level for neither; one put on such a level\'s list is named (planted)', () => {
+  assert.ok(Q.levels['S-1'], 'the secret level has its list too'); assert.deepEqual(asks.get('S-1'), new Set());
   assert.ok(levels.some((l) => asks.get(l.id)!.size === 2)); const l = levels.find((q) => !asks.get(q.id)!.size)!; assert.ok(l);
   const at = Q.files.findIndex((f) => f.endsWith('/boss-atk.webp')); assert.ok(at >= 0);
   assert.ok(idle({ files: Q.files, levels: { ...Q.levels, [l.id]: [...Q.levels[l.id], [at]] } }).includes(`${l.id} boss-atk`));

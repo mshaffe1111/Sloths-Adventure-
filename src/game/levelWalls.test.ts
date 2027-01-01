@@ -8,7 +8,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateStage } from './levelCheck.ts';
 import { DOUBLE_RISE } from './physics.ts';
-import { buildProtoStage, HAND_STAGES } from './protoStage.ts';
+import { HAND_STAGES } from './protoStage.ts';
+import { buildProtoStage } from './oldStages.ts';
 import { levelConfig } from './realPlay.ts';
 import type { Platform, Vine } from './types.ts';
 

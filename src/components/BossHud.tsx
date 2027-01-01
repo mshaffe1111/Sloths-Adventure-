@@ -29,6 +29,13 @@ interface BossHudProps {
   nameIn?: number;
 }
 
+/** is its text wider than it is? To the part of a px: the ellipsis cuts a name half a px too wide, and whole px (scrollWidth) say it fits ("GENERAL IRON-CLA..." at 390, ENG-W5G 12-31) */
+const tooWide = (el: HTMLElement): boolean => {
+  const r = document.createRange();
+  r.selectNodeContents(el);
+  return r.getBoundingClientRect().width > el.getBoundingClientRect().width;
+};
+
 /** the boss name shrinks (down to 12 px) until it fits on its line, before the ellipsis has to cut it */
 function useFitName(name: string, on: boolean, room = 0) {
   const ref = React.useRef<HTMLSpanElement>(null);
@@ -38,7 +45,7 @@ function useFitName(name: string, on: boolean, room = 0) {
     el.style.fontSize = '';
     let size = parseFloat(getComputedStyle(el).fontSize) || 18;
     el.style.letterSpacing = '';
-    while (size > 12 && el.scrollWidth > el.clientWidth + 1) {
+    while (size > 12 && tooWide(el)) {
       size -= 1;
       el.style.fontSize = `${size}px`;
       // (its letters stand closer as well before they get too small to read: "Night-Wing Monarch" on a 320 px phone)

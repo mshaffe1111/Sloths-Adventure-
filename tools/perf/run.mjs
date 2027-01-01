@@ -36,8 +36,8 @@ const SCENARIOS = [
   { id: 'ctest-mix8', stage: '1-2', q: 'ctest=1&mix=8', spots: 14 },
   ...['1-1', '1-3', '2-1', '3-2', '4-1', '5-1', '6-1', '7-1'].map((s) => ({ id: s, stage: s, q: '', spots: 8 })),
 ];
-// (any other stage id given on the command line is played like the stages above)
-for (const id of (scenArg || '').split(',')) if (/^\d+-\d+$/.test(id) && !SCENARIOS.some((s) => s.id === id)) SCENARIOS.push({ id, stage: id, q: '', spots: 8 });
+// (any other stage id given on the command line is played like the stages above, a secret one, S-1, too)
+for (const id of (scenArg || '').split(',')) if (/^(\d+|S)-\d+$/.test(id) && !SCENARIOS.some((s) => s.id === id)) SCENARIOS.push({ id, stage: id, q: '', spots: 8 });
 // '<stage>-sky' (R-165.649): the same stage with its glowworm SKY awake. The first spot is the sky's lip, held there until the sky has
 // woken and the camera stands at its widest look (upright pulled out, sideways looking up: the frame where the art is drawn smallest);
 // the rest are the footings on the way down under the woken roof (any stage whose dark names a sky; none: the scenario fails)
@@ -147,7 +147,8 @@ async function playOne(browser, scen, orient) {
         S.beginFrame({ spot: S.spot });
         R.call(this);
         S.endFrame();
-      } else R.call(this);
+      } else if (!S.blind) R.call(this);
+      if (S.hand) S.hand();
     };
     S.main = e.canvas;
     // the governor never changes the picture during a measurement (the quality is set by the harness at every spot)
@@ -186,6 +187,11 @@ async function playOne(browser, scen, orient) {
       window.__seaIn = () => tide.tides.every((q) => q.done === q.row.moves.length && !q.move && q.clear >= q.clearTo) && ((e.pieceHost.had = had), true);
       return { stageName: st.config && st.config.name, objective: st.config && st.config.objectiveType, nPlatforms: (st.platforms || []).length, wet: true, spots: [] };
     }
+    // (A GUARDIAN IS MET, pieces/guardianPiece.ts: no place on the floor says anything of him. He is played, below)
+    const met = (e.pieces || []).find((q) => q.kind === 'guardian');
+    if (met) return { stageName: st.config && st.config.name, objective: st.config && st.config.objectiveType, nPlatforms: (st.platforms || []).length, guardian: met.g.rounds.length, spots: [] };
+    // (a boss of another make: spots on his floor say nothing of what he draws. bossHands.ts plays him, below; one it does not know is an error, never a pass)
+    if (st.config && st.config.objectiveType === 'boss_lair') return { stageName: st.config.name, objective: st.config.objectiveType, nPlatforms: (st.platforms || []).length, boss: true, spots: [] };
     // (A LEVEL HE FLIES, pieces/swoopPiece.ts: no floor from its first crown to its last. In the air over crowns all along the way, twice as many as spots on a floor: its woods and its sky change)
     const flight = (e.pieces || []).find((q) => q.kind === 'swoop');
     if (flight) return { stageName: st.config && st.config.name, objective: st.config && st.config.objectiveType, nPlatforms: (st.platforms || []).length, spots: S.flightSpots(flight.crests, 2 * n) };
@@ -233,6 +239,71 @@ async function playOne(browser, scen, orient) {
   info.spots.push(...await page.evaluate(() => { const p = (window.__perf.engine().pieces || []).find((q) => q.kind === 'picture'); return p ? p.walls.map((w, i) => ({ x: Math.round(w.row.x), y: Math.round(w.row.floor), picture: i })) : []; }));
 
   const spotsOut = [];
+  // A GUARDIAN (W8-PITCH-2, 12-30: S-1 drew 477 pictures a frame with two thorns out, and nothing said so; the plain spots hold him in the air before round one). The hand that knows it (GuardianCast.knows) plays
+  // every round through, and the end; twice a second a few frames are counted, each time a spot of its own, so that the dearest moment is judged and not the mean. A round it does not get through is an error, never a pass
+  if (info.guardian) {
+    await page.evaluate((q) => {
+      const S = window.__perf, e = S.engine(), G = e.pieces.find((k) => k.kind === 'guardian'), g = G.g, inp = e.input, p = e.player; let dir = 0, t = 0, hit = -9, down = 0, up = 0;
+      S.pin = null; if (e.quality !== q) { e.quality = q; e.resizeCanvas(); }
+      S.hand = () => {
+        t += 1 / 30; p.hp = p.maxHp || 5; if (e.lives < 5) e.lives = 9; inp.touchesDown = 1; if (g.part !== 'plays') { if (dir) inp.triggerTouchMove('none'); dir = 0; return; }
+        const d = G.cast.knows(g, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: true, pushes: 0, hangs: !!p.hanging, still: p.clawStill ?? 0 }), to = d.goes || 0;
+        if (to !== dir) { inp.triggerTouchMove(to > 0 ? 'right' : to < 0 ? 'left' : 'none'); dir = to; }
+        if (d.punch && t - hit > 0.5) { hit = t; inp.triggerTouchPunch(); }
+        if (d.jump && p.grounded && t - up > 0.5) { up = t; inp.triggerTouchUp(0, d.holds ? 900 : 200); }
+        const low = d.ducks || (d.pull && p.grounded && Math.floor(t * 3) % 2) ? 1 : 0; if (low !== down) { inp.triggerTouchClimb(low); down = low; }
+      };
+    }, QUALITY);
+    const at = () => page.evaluate(() => { const e = window.__perf.engine(), g = e.pieces.find((k) => k.kind === 'guardian').g; return { i: g.i, part: g.part, canvas: `${e.canvas.width}x${e.canvas.height}`, x: Math.round(e.player.x), y: Math.round(e.player.y) }; });
+    for (let round = 0; round < info.guardian; round++) {
+      if (round) await page.evaluate((i) => { const e = window.__perf.engine(), G = e.pieces.find((k) => k.kind === 'guardian'); if (G.g.i !== i) G.resume(e.pieceHost, [i]); }, round);
+      let a = await at(), k = 0; const last = round === info.guardian - 1, on = () => a.i === round && a.part !== 'over' && (last || a.part !== 'seam');
+      for (; k < 180 && on(); k++) {
+        // (what is not counted is played and not drawn, but for the last few frames, so that what is baked on first sight is baked)
+        await page.evaluate(() => { window.__perf.blind = true; }); await page.clock.runFor(267); if (k % 8 === 0) await sleep(20);
+        await page.evaluate(() => { window.__perf.blind = false; }); await page.clock.runFor(100);
+        await page.evaluate((si) => { const S = window.__perf; S.spot = si; S.install(); S.mode = 'count'; }, spotsOut.length);
+        await page.clock.runFor(4 * 33.4);
+        await page.evaluate(() => { window.__perf.mode = 'plain'; window.__perf.uninstall(); });
+        a = await at(); spotsOut.push({ ...a, round: round + 1 });
+      }
+      if (on()) { await ctx.close(); return { scenario: scen.id, orient: orient.id, error: `its guardian's round ${round + 1}: the hand that knows it did not get through in 90 s`, errors }; }
+    }
+  }
+  // A BOSS OF ANOTHER MAKE (ENG-W6LEAF, 12-31: 7-10, 8-10 and the old fights had no hand here). tools/perf/bossHands.ts plays him on the page's own engine, frame by frame, in one go, so nothing can arrive while it plays:
+  // once through to fetch every picture he ever shows, then from the start again, and now it counts: twice a second four frames, after two drawn ones for what is baked on first sight
+  if (info.boss) {
+    const plays = (count) => page.evaluate(async ({ count, q }) => {
+      const S = window.__perf, e = S.engine(), H = await import('/tools/perf/bossHands.ts'), R = Object.getPrototypeOf(e).render, spots = [], parts = [];
+      if (!H.knows(e)) return { through: false, at: 'no hand here knows this boss (tools/perf/bossHands.ts), so nothing would be counted of him', spots };
+      S.main = e.canvas; if (e.gov) { e.gov.takeUp = () => false; e.gov.feed = () => false; }
+      if (e.quality !== q) { e.quality = q; e.resizeCanvas(); }
+      let n = 0;
+      const p = H.play(e, (part) => {
+        const k = n++ % 15;
+        if (!count) { if (k % 7 === 0) R.call(e); return; }
+        if (k < 9) return;
+        if (k < 11) { R.call(e); return; }
+        if (k === 11) { S.spot = spots.length; S.install(); }
+        S.beginFrame({ spot: S.spot }); R.call(e); S.endFrame();
+        if (k < 14) return;
+        S.uninstall(); if (!parts.includes(part)) parts.push(part);
+        spots.push({ i: spots.length, part, round: parts.indexOf(part) + 1, canvas: `${e.canvas.width}x${e.canvas.height}`, x: Math.round(e.player.x), y: Math.round(e.player.y) });
+      });
+      if (n % 15 > 11) S.uninstall();
+      return { ...p, frames: n, spots };
+    }, { count, q: QUALITY });
+    const fetched = await plays(false);
+    for (let i = 0; i < 20; i++) { await page.clock.runFor(250); await sleep(250); }
+    for (let tries = 0; tries < 4; tries++) {
+      await page.evaluate((id) => window.__play(id), scen.stage); for (let i = 0; i < 12; i++) { await page.clock.runFor(250); await sleep(300); }
+      if (await page.evaluate((id) => { const e = window.__perf.engine(); return !!e && e.currentStage.config.id === id && e.gameTime < 6 && !e.exitOn && !e.fightWon; }, scen.stage)) break;
+    }
+    const late = await page.evaluate(async () => (await import('/src/game/atlasLoader.ts')).pendingSheets()), r = fetched.through && !late.length ? await plays(true) : fetched;
+    log(scen.id, orient.id, 'his boss:', r.at, `${r.spots.length} times counted`);
+    if (!r.through || late.length || !r.spots.length) { await ctx.close(); return { scenario: scen.id, orient: orient.id, error: late.length ? `pictures still on their way: ${late.slice(0, 5).join(', ')}` : `its boss is not played through: ${r.at}`, errors }; }
+    spotsOut.push(...r.spots);
+  }
   for (let si = 0; si < info.spots.length; si++) {
     const spot = info.spots[si];
     await page.evaluate(({ spot, si, q }) => {
