@@ -25,6 +25,13 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 3:22 PM, Fri 1-1: MATT HAS THE HOME PAGE PICTURE (24 and 25 with the painted valley, t-art-w6 a9ff46e57d67d56df01ed91421d3f413eff1647e); HIS YES IS OPEN
+- Asked 3:08 PM: do Pokey and Meeca look right, and may the page go in? FRONT builds it on t-front meanwhile; into the release only on his yes.
+- Paint sandbox TERMINATED and checked; about $1.80 spent (HF-SPEND.md). Nothing more is painted without a new yes.
+- ART-W6 cures: slivers at the giant's jaw (24, 25); 27 (group picture): hard edge at y 1817, spider and cup tangled, green stripe, one light over all. 27 not shown to Matt yet.
+- 0.10.35: run 53192008644: 15 green, 20 running, 10 waiting, none red (3:22). GitHub's-letters clip check PASS (REPORTED by REL-52); our-letters half still open.
+- ENG-W6LEAF's sheet of the 58 stories: about 40 minutes after ENG-STEPFOOT pushes the joint hash.
+
 ## 3:16 PM, Fri 1-1: THE PAGE'S FIGURES ARE PICKED (all in `reference/art/front-page/tries/`, this branch)
 - Pokey `pr-s1`, Meeca `fg-s2` (startled, funny), crocodile `cr-s1` (crown redrawn by ART-W6), the sitting pair `sp-s1`, `sm-s1` (one more of each running), then two valleys; then TERMINATE the sandbox. ART-W6 puts them on pictures 24 (upright), 25 (sideways), 26 (small phone) of t-art-w6; **Matt sees 24 and 25 before FRONT builds them in.**
 - **0.10.35:** cure 5035b0497f (ENG-W5G, two rules for 340 px) on release head 9d060b8a122ee49fff16690cf195022a79f26937; GitHub's second full run **53192008644** since 3:02, ends ~3:45-3:50; then the merge question to Matt.

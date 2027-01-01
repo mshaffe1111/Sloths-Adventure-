@@ -281,3 +281,9 @@ No sandbox, no job: $0. File: hf41/cut/gorge-face-b2.webp (README.md there). Bal
 
 ## 2026-12-28, 11:59 AM ET: TRUE BALANCE (Matt)
 "there's $31.25 left on Hugging Face"; the log said about $48, "because I used it for another project". Count from $31.25; $10 stays in reserve.
+
+## 2027-01-01, 2:41 to 3:20 PM ET: THE FRONT PAGE'S TWO, CROCODILE AND VALLEY (Matt's Yes at 2:39 PM, limit $5.50)
+One sandbox (paint-front1, rtx-pro-6000, $2.75 an hour), about 39 minutes: about $1.80 (ESTIMATED from the clock). Terminated and CHECKED (STOPPED).
+Picks: Pokey pr-s1, Meeca fg-s2, crocodile cr-s1, sitting sp-s2 and sm-s1, valley va-s2; all in `reference/art/front-page/tries/`.
+What worked: start from our real clean drawings, one figure at a time on white, only the change asked. What did not: a paste-up as the start
+(deformed), and the word "poster" in an order (it paints invented writing). Balance: $31.25 - about $1.80 = about $29.45 (ESTIMATED).
