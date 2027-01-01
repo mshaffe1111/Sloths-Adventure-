@@ -10,6 +10,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const before = JSON.parse(fs.readFileSync(path.join(root, 'reference/qa-reports/MENUS/reach-before.json'), 'utf8'));
 /** [menu, button as it was, menu it is on now, button as it is now]: a line here is a promise, each is looked for */
 const MOVED = [
+  [/^(settings|pause) Game/, /^Touch sensitivity$/, /^(settings|pause)$/, /^sensitivity$/, 'the same slider, in wood, under "Touch controls"'],
   [/^(settings|pause) Trophies/, /^Jungle Cards/, /^(settings|pause)$/, /^creatures/, 'the tile has the name the satchel gives the same page'],
   [/^settings About/, /^Inspired by/, /^settings$/, /^games we love/, 'the list of games, rewritten: every game with its stages'],
   [/^about/, /^(Sound|Game|Saves|Trophies|About)$/, /^about$/, /^back to about$/, 'a page inside About has the whole card: Back stands where the five tabs are, one tap away'],

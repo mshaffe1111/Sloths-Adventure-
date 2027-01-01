@@ -107,7 +107,7 @@
 @media (max-width: 374px) { .jump { margin-inline: -6px; } }
 .jump-words { grid-template-columns: repeat(var(--k), 1fr); } .jump-words button { font-size: 15.5px; letter-spacing: -.01em; }
 @media (max-width: 389px) { .jump-words:has(:nth-child(4)) { grid-template-columns: 1fr 1fr; } }
-@media (orientation: landscape) and (max-height: 560px) { .jump:not(.jump-words) { grid-template-columns: repeat(var(--k), 1fr); } }
+@media (orientation: landscape) and (max-height: 560px) { .jump:not(.jump-words) { grid-template-columns: repeat(var(--k), 1fr); margin-right: 18px; } .mf-page .ss-top { margin-right: 18px; } }
 @media (orientation: landscape) and (max-height: 560px) and (max-width: 799px) { .jump:not(.jump-words) { grid-template-columns: repeat(6, 1fr); } }
 
 /* the trophies and the journal's foot, on paper */
@@ -165,7 +165,7 @@
 .mf-vign-in { position: relative; width: 190px; height: 190px; display: grid; place-items: end center; }
 .mf-vign-in::before { content: ''; position: absolute; left: 8%; right: 8%; bottom: 2px; height: 22px; border-radius: 50%; background: radial-gradient(ellipse, rgba(90, 54, 20, .32), transparent 70%); }
 .mf-vign .kit-dot { left: 50%; top: -12px; }
-@media (orientation: landscape) and (max-height: 560px) { .mf-vign { min-height: 0; margin: 0; } .mf-vign-in { width: 120px; height: 120px; } .mf-vign-in .pic { width: 104px !important; height: 104px !important; } .mf-vign .kit-dot { zoom: .68; top: -14px; } }
+@media (orientation: landscape) and (max-height: 560px) { .mf-vign { min-height: 0; margin: 0; } .mf-vign-in { width: 120px; height: 120px; } .mf-vign-in > :not(.pic, .kit-dot) { zoom: .68; } .mf-vign-in .pic { width: 104px !important; height: 104px !important; } .mf-vign .kit-dot { zoom: .68; top: -14px; } }
 @media (orientation: portrait) and (max-height: 620px) { .mf-vign { display: none; } }
 
 /* ───────── pause: the tiles in two columns of boards (picture, name, what it does), the sound and the skills under them; sideways beside them ───────── */
@@ -176,7 +176,9 @@
 .mf-page .pm-two .pm-tile small { -webkit-line-clamp: 3; }
 .mf-page .pm-two .pm-tile { gap: 6px; } .mf-page .pm-two .pm-tile-ic { width: 42px; height: 42px; } .mf-page .pm-two .pm-tile-t { align-items: flex-start; } .mf-page .pm-two .pm-tile b { white-space: normal; line-height: 1.05; }
 .mf-page .pm-two .pm-hint { grid-column: 1 / -1; }
-.mf-page .pm-two .pm-tile-badge { top: -9px; right: -7px; }
+/* how many pages are new: a bead on the board's corner, clear of the words (MENUS, 1-1: "60 NEW" lay on "How to Play" sideways) */
+.mf-page .pm-two .pm-tile:has(.pm-tile-badge) { z-index: 1; }
+.mf-page .pm-two .pm-tile-badge { top: -20px; right: -24px; min-width: 28px; height: 28px; box-sizing: border-box; padding: 0 5px; display: grid; place-items: center; letter-spacing: 0; border: 2px solid #f8edd2; }
 .mf-page .pm-skills { animation: none; } .mf-page .pm-skill b { font-size: 15.5px; } .mf-page .pm-skill small { font-size: 14px; }
 .pm-aside { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 @media (orientation: landscape) and (max-height: 560px) {
@@ -208,6 +210,7 @@
 
 /* ───────── how to play ───────── */
 .jr-top { display: flex; align-items: center; gap: 10px; font: 700 14.5px var(--font-ui); color: #5f4020; white-space: nowrap; }
+@media (orientation: landscape) and (max-height: 560px) { .jr-top { padding-right: 24px; } }
 .jr-top .jr-bar { flex: 1; width: auto; min-width: 30px; height: 11px; }
 .mf-page .jr-grid { grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); }
 .mf-page .jr-tile.locked .jr-tile-name { font-size: 14px; }
