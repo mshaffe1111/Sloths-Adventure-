@@ -1,0 +1,4 @@
+import re; src=open('/tmp/claude-0/s/955264230877/scratchpad/fp/real.py').read()
+L2="""L=[('real-pokey-sits',A+'slomatt/standard-set/07_slide-roll-ledge.jpg',(516,28,764,268)),('real-pokey-sits-knees',A+'slomatt/standard-set/07_slide-roll-ledge.jpg',(276,28,480,268)),('real-meeca-sits',A+'story/02_pokey-emotion-poses.jpg',(552,800,750,1000)),('real-meeca-sits-looks-up',A+'story/02_pokey-emotion-poses.jpg',(796,800,1000,1000))]
+"""
+a=src.index("L=[("); b=src.index("out=[]; rows=[]"); src=src[:a]+L2+src[b:]; src=src.replace("REAL.md','w').write('# The real two, whole, near the poses of the moment (all from our own sheets)\\n\\n| picture (1000 px high, on white) | where from | crop box x0 y0 x1 y1 | real size there |\\n|---|---|---|---|\\n'+","REAL.md','a').write("); src=src.replace("scratchpad/l.png","scratchpad/m.png"); exec(src)
