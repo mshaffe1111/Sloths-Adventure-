@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 sheet = Image.open('src/assets/w2-1118/w2-snapstone.webp').convert('RGBA')
 FW, FH, WALK = 240, 140, 7
-hero = Image.open('src/assets/hero/hero-atlas.webp').convert('RGBA').crop((231, 303, 231 + 180, 303 + 303))
+hero = Image.open('src/assets/hero/hero-standard.webp').convert('RGBA').crop((674, 478, 674 + 127, 478 + 209))
 layers = [Image.open(f'src/assets/backdrops/w2-{n}.webp').convert('RGBA') for n in ('sky', 'far', 'mid', 'near')]
 
 

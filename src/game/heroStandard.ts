@@ -3,33 +3,16 @@
  * scripts/cutStandard.py. One consistent look (the satchel and wrist wraps, no backpack) for every state: idle, walk, run, jump, fall, land,
  * flip, climb, hang, vine swing, punch, kick, mega, hurt, duck, and the portraits.
  *
- * This is Pokey now: it draws every pose it has a frame for. While the atlas loads, or for a pose with no frame here, the older hero (heroSprite.ts)
- * draws as before. `?std=0` turns it off for a debugging session (it is not remembered).
+ * This is Pokey: there is no older sheet behind it (heroSprite.ts). While it loads the code-drawn hero stands in.
  */
 import type { PlayerState } from './types.ts';
 import { STD_ATLAS_SIZE, STD_FRAMES, type StdFrame } from './heroStandardData.ts';
 import { HURT_TIME, type HeroEvents } from './heroEvents.ts';
-import { attackStage } from './heroStudies.ts';
 import { airLean, flipPose } from './heroSprite.ts';
 import { trackAtlas } from './atlasLoader.ts';
 
-export const DEFAULT_STANDARD = true;
 export const STD_ATLAS_URL = new URL('../assets/hero/hero-standard.webp', import.meta.url).href;
 export { STD_ATLAS_SIZE };
-
-let enabled: boolean | null = null;
-export function standardEnabled(): boolean {
-  if (enabled !== null) return enabled;
-  let v = DEFAULT_STANDARD;
-  try {
-    const q = new URLSearchParams(location.search).get('std');
-    if (q === '0' || q === 'off') v = false;
-  } catch {
-    /* no window: stay on */
-  }
-  enabled = v;
-  return v;
-}
 
 let atlas: HTMLImageElement | null = null;
 let ready = false;
@@ -39,18 +22,25 @@ function load() {
   atlas = img;
   trackAtlas(img, STD_ATLAS_URL, () => { ready = true; }, () => { atlas = null; });
 }
-/** the atlas image once it has loaded (and starts the load the first time it is asked for while the standard hero is on) */
+/** the atlas image once it has loaded (and starts the load the first time it is asked for) */
 export function standardAtlas(): HTMLImageElement | null {
-  if (!standardEnabled()) return null;
   load();
   return ready ? atlas : null;
 }
 export function warmStandardAtlas() {
-  if (standardEnabled()) load();
+  load();
 }
 
 export function stdFrame(name: string): StdFrame | undefined {
   return STD_FRAMES[name];
+}
+
+/** which of an attack's four poses to show, from how far the limb is pulled back (cock) and thrust out (reach) */
+export function attackStage(cock: number, reach: number): 0 | 1 | 2 | 3 {
+  if (reach <= 0.05) return 0; // wind-up
+  if (cock > 0.2) return 1; // launch
+  if (reach >= 0.85) return 2; // impact
+  return 3; // follow-through
 }
 
 /** what stdPick chooses: the frame, and how to turn it */
@@ -189,7 +179,7 @@ function cycle(list: string[], p: PlayerState): string {
 }
 
 /**
- * the pose for this moment from the standard set, or null when a frame is missing (the main hero then draws). Every state has a frame, so with the
+ * the pose for this moment from the standard set, or null when a frame is missing (the code-drawn hero then stands in). Every state has a frame, so with the
  * whole atlas present this never returns null.
  */
 export function stdPick(
@@ -289,16 +279,15 @@ export function stdAlias(name: string): string | undefined {
   return a && STD_FRAMES[a] ? a : undefined;
 }
 
-/** for the story scenes and the menus: the frame to draw in place of an old-atlas name, when the standard hero is on and its atlas has loaded */
+/** for the story scenes and the menus: the frame to draw in place of an old-atlas name, once the atlas has loaded */
 export function stdStill(name: string): { f: StdFrame; img: HTMLImageElement } | null {
   const img = standardAtlas();
   const a = stdAlias(name);
   if (!img || !a) return null;
   return { f: STD_FRAMES[a], img };
 }
-/** for the menus (which paint the atlas as a CSS background): the frame, when the standard hero is switched on. No need to wait for the load. */
+/** for the menus (which paint the atlas as a CSS background): the frame. No need to wait for the load. */
 export function stdUi(name: string): StdFrame | null {
-  if (!standardEnabled()) return null;
   const a = stdAlias(name);
   return a ? STD_FRAMES[a] : null;
 }

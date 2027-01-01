@@ -27,8 +27,8 @@ ROWS = [
                          ('B', 'r3cut/stoneDown-down-stoneHang-41-s42-7.png', 'w', 48)]),
 ]
 still = Image.open(STILL).convert('RGBA')
-_a = Image.open(Path(__file__).resolve().parents[3] / 'src/assets/hero/hero-atlas.webp').convert('RGBA')
-POKEY = _a.crop((231, 303, 231 + 180, 303 + 303))  # idle_a (heroAtlasData.ts), drawn 89.1 units tall
+_a = Image.open(Path(__file__).resolve().parents[3] / 'src/assets/hero/hero-standard.webp').convert('RGBA')
+POKEY = _a.crop((674, 478, 674 + 127, 478 + 209))  # idle (heroStandardData.ts), drawn 89.1 units tall
 POKEY = POKEY.crop(POKEY.getbbox()); POKEY = POKEY.resize((round(POKEY.width * 140 / POKEY.height), 140), Image.LANCZOS)
 BG = still.crop((0, 560, 824, 1000))  # the 1-3 forest behind him
 CH, BIGW, SMW, LW = 240, 250, 260, 230
