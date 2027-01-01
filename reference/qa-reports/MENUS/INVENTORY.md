@@ -16,8 +16,8 @@ NOT in the tour yet: the card of a new skill, the help offered in a stage, the p
 
 **B. Cut off, or hidden without a sign**
 6. How to Play upright: seven chapters in one row, 750 to 860 px of it past the right edge; the open chapter is cut too. Sideways the same list is cut at the bottom.
-7. The satchel scrolls as a whole: after one swipe Back, the title and the five tabs are gone (`satchel-*-end`). Creatures is 20 screens long on a finished save.
-8. Pause, when its options are open: Resume and the title are scrolled away upright. Sideways its five tiles are strips 45 px wide that lost their second line.
+7. The satchel scrolls as a whole: after one swipe Back, the title and the five tabs are gone (`satchel-*-end`). On a finished save Creatures is 11 screens long upright and 15 sideways.
+8. Pause, when its options are open: Resume and the title are scrolled away upright. Sideways its five tiles are strips 70 px wide that lost their second line.
 9. Settings > Game sideways: three rows seen of nine; the big Done takes a fifth of the height. Settings > Trophies sideways: two small tiles that lost their words.
 10. The journal sideways shows half a page and fades nowhere. Its world number breaks in two ("WORLD / 10").
 
@@ -41,7 +41,7 @@ NOT in the tour yet: the card of a new skill, the help offered in a stage, the p
 23. The map's stages are flat green discs beside painted crests, signs and roads.
 
 **F. Small** (rule: letters 14 px, touch 48 px)
-24. Letters under 14 px in about 60 kinds of place (11 to 13.5 px), most in How to Play, the satchel and Settings > Game.
+24. Letters under 14 px in 54 kinds of place (11 to 13.5 px), most in How to Play, the satchel and Settings > Game.
 25. Touch fields under 48 px in 32 kinds of place. Worst: "Save a backup file first" 19 px high, touch sensitivity 16, Close on the reader 33, every choice in Settings > Game 33, On/Off 36, map stages 46.
 
 ## What a player can reach today
