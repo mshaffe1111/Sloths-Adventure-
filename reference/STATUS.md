@@ -25,6 +25,12 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 2:39 PM, Fri 1-1: second rough of A with Matt (t-art-w6 8a11a6dda8, pictures 18, 19, 20); the painting still waits for his yes (limit $5.50, order in `reference/art/front-page/order/`)
+- **FAULT, live since 0.10.31:** with the PAD chosen in Settings 9-5 and 9-7 cannot be played (read in the code by the lead; proven on the engine by MENUS). ENG-W6MUD cures it for 0.10.36, with a test over all stages. Matt told.
+- FRONT 08ea595baa: page nearly done (walk, art test, poor line to come); sideways Pokey hangs from the sign's left end.
+- The front page's 24 s on a poor line (t-eng-w6a e7562db074, `ENG-W6A/front-24s/REPORT.md`): cut 1 (How to Play loads only its own pictures, 1-1 opens 6 s sooner) YES for 0.10.36; cut 2 (first screens in a file of their own, tap answered at about 9.5 s, reckoned) is the FIRST JOB of the speed project, with Continue's 6 to 10 s.
+- Stories: one joint hash from ENG-STEPFOOT about 3:15; list of 58 from ENG-W6LEAF about 3:10.
+
 ## 2:21 PM, Fri 1-1: ASKED MATT: have picture A painted (Pokey hangs from the sign, Meeca on his foot, the crocodile), up to $5.50 on Hugging Face?
 - Roughs and price: t-art-w6 acb5853234 (`reference/art/front-page/14` to `17`, `PAINT-LIST.md`). CHECKED (looked at). Nothing is bought before his yes. READ-1 sees 14 and 15 cold.
 - 0.10.35: GitHub's run 53186273858 is going (head 1bc844bb2f = e7d5b56912 plus papers, CHECKED); result about 3:05.
