@@ -7,19 +7,22 @@ MOVE = {'g-eagle': ('drift', 3, 6.5), 'g-chick': ('drift', 1.5, 3.3), 'g-croc': 
 wide = lambda pic, h: round(h * (lambda s: s[0] / s[1])(Image.open(f'{A}{pic}.webp').size), 1)
 OWN = {'up': [{'pic': 'snail', 'h': 12, 'steps': [[round(320 + 2.6 * i, 1), 573] for i in range(10)]}],
        'side': [{'pic': 'snail', 'h': 11, 'steps': [[336 + 5 * i, 377] for i in range(10)]}]}
-def one(l):
+# (on a long phone, 390 x 844, the screen's edge cut the Queen in two: she steps in, and with her the old sloth whose cup she fills, and Dot, whom her thread would cross)
+STEP = ('g-queen', 'g-queen-arm', 'g-grandpa', 'g-dot')
+def one(l, way):
     o = {'pic': l['pic'], 'x': l.get('x', 0), 'y': l.get('y', 0), 'h': l['h'], 'w': wide(l['pic'], l['h']), 'z': 'mid'}
     if l.get('ground'): o['to'] = 'ground'
     for k in ('from', 'till', 'before', 'steps', 'move', 'by', 'secs'):
         if k in l: o[k] = l[k]
     if l['pic'] in MOVE: o['move'], o['by'], o['secs'] = MOVE[l['pic']]
+    if way == 'up' and l['pic'] in STEP: o['step'] = {'room': 432, 'by': 18}
     if l.get('other'): o.update(other=l['other'], every=5, hold=.16)
     return o
 new = J['sets']['moment']
 def top(way): return [dict(l, **dict(zip('xy', HERE.get(way, {}).get(l['pic'], (l['x'], l['y']))))) for l in new[way] if l['pic'].startswith('m-leaves') or l['pic'] == 'm-squirrel']
 # (on the new player's page the squirrel keeps clear of his paw, sideways; here there is no paw and no lean)
 HERE = {'side': {'m-squirrel': (-24, -98)}}
-J['sets']['group'] = {way: [one(l) for l in P[way]] + [one(l) for l in OWN[way]] + top(way) for way in ('up', 'side')}
+J['sets']['group'] = {way: [one(l, way) for l in P[way]] + [one(l, way) for l in OWN[way]] + top(way) for way in ('up', 'side')}
 LIGHT = {'sky': [239, 190, 160], 'shade': [20, 30, 22]}
 J['new']['light'] = LIGHT
 for k in ('played', 'done'): J[k] = {'ground': 'g', 'light': LIGHT, 'people': False, 'log': False, 'ropes': False, 'name': {'log': 'm-namelog', 'letters': 'm-name', 'tilt': 0, 'vines': False}, 'pair': False, 'row': True, 'layers': 'group'}

@@ -1,4 +1,4 @@
-# FRONT: the front page is the loading picture (t-front e577281e5; begun on 358a72767b, main 85371ac5b is in it)
+# FRONT: the front page is the loading picture (t-front 22e0c91ee; begun on 358a72767b, main 85371ac5b is in it)
 
 Two paintings by ART-W6 stand on it: the first visit (`painted/`) and, for whoever has played, the group on the log (`group/`). MATT'S YES IS OPEN for both; nothing is published or joined.
 One command takes either out, by data: `python3 tools/art/front/without.py new` (first visit), `played` (the group), or both.
@@ -42,9 +42,11 @@ One valley for every world. Whoever he has not met is not there; the dragon and 
 | the game itself is in | 36.5 s | 23.4 to 24.4 | 23.0 to 23.5 | 23.3 to 23.7 |
 | KB fetched by the name / by Start | 325 / 6,020 | 141 / 247 | 138 / 243 | 138 / 243 |
 
-Frames on the first visit's page, processor /4, three runs (`tools/alive.mjs`): 51, 57, 59 a second (today 6 to 9). Held there: canvases 10.3 MB, bitmaps 6.1 MB. The group's page was not measured for frames and memory.
+Frames on the first visit's page, processor /4, three runs (`tools/alive.mjs`): 51, 57, 59 a second (today 6 to 9). Held there: canvases 10.3 MB, bitmaps 6.1 MB. The group's page, finished game, three runs: 56, 58, 60 a second, canvases 13.0 MB, bitmaps 4.3 MB; the slowed page is busy 86 to 96% of the time, so nothing more that moves belongs there (the lead agrees).
 
 ## Checks
+22e0c91ee is e577281e5 with one picture changed (g-pell.webp: three claws on his saluting hand, same size and place) and the measuring tool: frontcheck, 33 walks, and chunkcheck PASS on it; looked at on the page. The rest was run on the hashes named here.
+
 | On e577281e5 | |
 |---|---|
 | frontcheck, 33 walks | PASS; also without the first painting, without the group, without both |
