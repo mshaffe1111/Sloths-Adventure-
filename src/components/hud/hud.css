@@ -153,7 +153,9 @@ html[data-picture-open] .vh-left > *, html[data-picture-open] .vh-centre, html[d
 .vh-card-thread.r { right: 18%; }
 .vh-card-label { font: 700 11.5px/1 var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: #7a4e26; }
 .vh-card-row { display: flex; align-items: center; gap: 11px; }
-.vh-card-row > :first-child { flex: none; filter: drop-shadow(0 2px 0 rgba(58, 36, 20, .45)); }
+.vh-card-row > :first-child { flex: none; }
+/* (the picture's shadow; where there is none, a guardian's board, the words are first, and wore it: every letter doubled) */
+.vh-card-row > :first-child:not(.vh-card-text, .vh-card-big) { filter: drop-shadow(0 2px 0 rgba(58, 36, 20, .45)); }
 .vh-card-text { display: flex; flex-direction: column; min-width: 0; }
 .vh-card-pre { font: 600 13px/1.15 var(--font-read); color: #6b4a2a; }
 .vh-card-big { font: 700 21px/1.12 var(--font-ui); color: #2b1a0e; }
@@ -164,6 +166,17 @@ html[data-picture-open] .vh-left > *, html[data-picture-open] .vh-centre, html[d
 .vh-short .vh-card-big { font-size: 17px; }
 .vh-short .vh-card-pre, .vh-short .vh-card-sub { font-size: 12px; }
 .vh-short .vh-card-label { font-size: 12px; }
+/* (upright beside him, where the full one has no room: goalPlace.ts. Its words are the low phones' above) */
+.vh-card.small { gap: 3px; }
+.vh-card.small .vh-card-big { font-size: 17px; }
+/* (in the middle, clear of the board's four pegs) */
+.vh-card.small.bare .vh-card-text { max-width: 88%; text-align: center; text-wrap: balance; }
+.vh-card.small.bare .vh-card-big { font-size: 16px; }
+.vh-card.small .vh-card-pre, .vh-card.small .vh-card-sub, .vh-card.small .vh-card-label { font-size: 12px; }
+/* (it comes in once the view stands and it has its place: GoalCard.tsx) */
+.vh-card.waits { visibility: hidden; animation: none; }
+/* (he comes under it, or the view brings him there: it steps aside) */
+.vh-card.glides:not(.shrink) { transition: left .18s ease-out, top .18s ease-out, width .18s ease-out, height .18s ease-out; }
 /* painted (painted.tsx): the wood-and-parchment card, its words centred on the parchment; the retry version on the goal plate */
 .vh-card.painted { border: 0; border-radius: 0; box-shadow: none; background-color: transparent; justify-content: center; text-align: left; gap: 4px;
   filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .35)); }

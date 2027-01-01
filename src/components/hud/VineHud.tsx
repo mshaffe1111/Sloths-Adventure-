@@ -689,7 +689,7 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
       )}
 
       {showCard && !counting && (
-        <GoalCard key={`${levelConfig.id}#${props.runKey ?? 0}`} stageId={levelConfig.id} label={stageLabel} info={info} target={target} lane={safe} mode={mode} counter={counterRef} />
+        <GoalCard key={`${levelConfig.id}#${props.runKey ?? 0}`} stageId={levelConfig.id} label={stageLabel} info={info} target={target} lane={safe} mode={mode} insets={ins} counter={counterRef} />
       )}
 
     </div>

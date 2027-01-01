@@ -129,7 +129,10 @@ test('no title over it (a retry): it starts at once; gone before the title opens
 
 test('the page wires the two: the card asks the title, and the title says it is shut before any card is made (a layout effect: it runs before the card\'s own effect)', () => {
   const at = (p: string) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
-  assert.match(at('./GoalCard.tsx'), /when: whenVeilOpens/);
+  // (1-1: its time starts as it is seen, its place found (goalPlace.ts); and that is never under the title)
+  const card = at('./GoalCard.tsx'), tick = card.slice(card.indexOf('const tick = () =>'), card.indexOf('whenVeilOpens(tick)'));
+  assert.match(card, /when: \(start\) => \{ begins\.current = start;/);
+  assert.equal(card.split('begins.current?.()').length, 2, 'from one place only'); assert.ok(tick.indexOf('if (veilShut()) return;') > 0 && tick.indexOf('if (veilShut()) return;') < tick.indexOf('begins.current?.()'), 'and there the title is asked first');
   const veil = at('../ScreenVeil.tsx');
   assert.match(veil, /React\.useLayoutEffect\(\(\) => \{[^}]*setVeilShut\(true\)/s);
   assert.match(veil, /open: true \} : v\)\);\s*setVeilShut\(false\)/);
