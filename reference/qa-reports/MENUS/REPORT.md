@@ -47,6 +47,9 @@ NOT MINE, told to the lead
 - **On the trial join** c1b2df43b (ENG-W6MUD): 77 of 77 proofs and menu tests, and the taps with `tapLift.ts` beside `menuTaps.ts`, none twice.
 - **Taps** (`tools/menus/taps.mjs`, `nav/menuTaps.ts`): with another finger lying on the glass Resume, the X and the boards of pause answered 0 of 30 times; now 72 of 72, both ways up. One finger alone, or a tenth of a second after a flick: all. A scroll that begins on a board: pressed 0 of 24, scrolled 24 of 24.
 
+## Missed by me, found by others
+- `src/game/dotAway.test.ts` went red in the whole list of 0.10.36 (it draws FindReader, which stands in MenuPage now; the game is right, the test's stand was cured by ENG-W5H), and `src/game/artUse.test.ts` from a class name of mine (ENG-W6A found it). **Cause:** I ran the tests that lie beside the components, and of `src/game` those that name a changed DATA file; I never asked which tests there draw a changed COMPONENT, nor ran those that read the whole source. **From now on:** `node tools/menus/testsfor.mjs <commit or files>` names every test whose imports reach a changed file, and the ones that read the source. For this branch's 34 components: 18 tests, two of which I had not run.
+
 ## Not checked
 - A real phone, a real finger, a slow line. All of this is a browser on this machine.
 - The join with t-front (one conflict, in clipcheck.mjs) and the leftovers of its old CSS: after the join.
