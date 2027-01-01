@@ -161,3 +161,14 @@ test('swoop (8-6): lifted, the leaf folds and he dives, faster and faster; down 
     r.lift(); r.run(ms); assert.equal(f().mode, 'dive'); assert.ok(f().vy > v0 + 200); r.hold(); let low = 0, top = Infinity; r.till(1500, () => { const u = f(); low = Math.max(low, u.y); if (u.y < low) top = Math.min(top, u.y); return u.mode === 'perch'; }); return low - top; };
   const a = dive(200), b = dive(400), c = dive(600); assert.ok(a > 60 && b > a + 40 && c > b + 80, `he comes up ${a | 0}, ${b | 0}, ${c | 0} px`);
 });
+test('bump (8-8): a flick up right under a tayra and over it goes; run into, it rolls along before him, and into bed in the hollow. HALF: an ocelot takes two, and one who stands 60 px to the side on the same bough only turns round', () => {
+  const tree = (x: number, i: number) => { const r = new Thumb('8-8'), q = r.piece('tree'); r.run(300); r.put(760, 1200); r.run(200); r.put(x, 1045); return { r, T: q.tree, b: q.tree.beasts[i] }; }, up = (b: any) => b.mode === 'stroll' && Math.abs(b.y - 890) < 3;
+  { const { r, T, b } = tree(590, 0); assert.equal(b.kind, 'tayra'); assert.ok(r.till(30000, () => up(b) && Math.abs(b.x - r.p.x) < 30)); r.flickUp(); r.run(400); assert.equal(b.mode, 'over');
+    walks(r, 1, 2000, () => r.p.x > 678); r.flickUp(); r.run(330); r.flickUp(); r.run(150); r.slide(-50, 0, 80, 260, 300, 2); const x = b.x; assert.ok(r.till(3000, () => b.x < x - 3), 'it rolls before him'); assert.ok(r.till(3000, () => b.mode === 'bed')); assert.equal(T.hollows[0].full, 0); }
+  { const { r, b } = tree(590, 0); assert.ok(r.till(30000, () => up(b) && b.x - r.p.x > -66 && b.x - r.p.x < -50)); const d = b.d; r.flickUp(); r.run(500); assert.equal(b.mode, 'stroll', 'not over'); assert.equal(b.d, -d, 'it has turned round'); }
+  { const { r, b } = tree(930, 1); assert.equal(b.kind, 'ocelot'); assert.ok(r.till(30000, () => up(b) && Math.abs(b.x - 930) < 20)); r.flickUp(); r.run(800); assert.equal(b.mode, 'stroll', 'one is not enough for her'); r.flickUp(); r.run(500); assert.equal(b.mode, 'over', 'the second is'); }
+});
+test('call (8-9): a tap is his voice and no punch; the little ones in hearing run to where he stood, and so does the moth', () => {
+  const r = new Thumb('8-9'), w = r.piece('wood').wood; r.run(500); walks(r, 1, 5000, () => r.p.x > 380); r.run(400); assert.equal(w.kids[0].how ?? w.kids[0].mode ?? w.kids[0].is, 'sits'); let fist = false; r.tap(); r.run(2400, () => { fist ||= !!r.p.punching; }); assert.ok(!fist); assert.ok(Math.abs(w.kids[0].x - r.p.x) < 80, `it has come from 84 to ${w.kids[0].x | 0}, he at ${r.p.x | 0}`);
+  walks(r, 1, 8000, () => r.p.x > 800); r.run(300); const moth = w.moths[0].x; r.tap(); r.run(2600); assert.ok(w.kids.slice(0, 2).every((k: any) => Math.abs(k.x - r.p.x) < 80), 'two now'); assert.ok(w.moths[0].x < moth - 200, 'and she comes too');
+});
