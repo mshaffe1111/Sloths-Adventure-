@@ -75,7 +75,7 @@ import { cardWaits, PICTURES_MS, watchPictures, whenPicturesIn } from './game/pi
 import { askList, fetchNext, fetchWhilePlaying, leaveLine, noPrologue, openFirst } from './game/nextFiles.ts';
 import { openingFiles } from './game/storyOpening.ts'; // (ENG-W6LEAF)
 import { withWorldPlate } from './game/plateData.ts';
-import { holdLine, lineAhead, lineHeld } from './audio/line.ts';
+import { holdLine, lineAhead, lineFree, lineHeld } from './audio/line.ts';
 import { warmLateClips } from './game/heroClips.ts';
 import { isEnding, medalCardMay, medalsFiled, medalsKept } from './components/medalShow.ts';
 import { keepAwake, releasesStage, resumeAction, startLoaded, storyBefore, straightOnTo } from './components/screenFlow.ts';
@@ -819,7 +819,12 @@ export default function App() {
     // (its files too, whatever world it is in: nothing is decoded, nextFiles.ts)
     const ready = (lvl: LevelConfig, make: boolean) => void fetchNext(lvl.id).then((all) => { if (all && make) void preloadStage(lvl, canvasRef.current, inPlay); });
     if (screen === 'victory' && nextStage && !ctestEnabled()) ready(nextStage, nextStage.worldIndex === activeLevel.worldIndex);
-    else if ((screen === 'world_story' && !storyAfterClear.current) || screen === 'boss_intro') ready(activeLevel, true);
+    else if ((screen === 'world_story' && !storyAfterClear.current) || screen === 'boss_intro') {
+      // (the story before it opens first: its painting had the line to itself by storyOpening.ts, and the level's files came in beside it here. 6-10's was in after 11 s and Pokey after 27; ENG-STEPFOOT, 1-1)
+      let on = true;
+      void lineFree(20000).then(() => { if (on) ready(activeLevel, true); });
+      return () => { on = false; };
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen, activeLevel.id]);
 
@@ -1227,7 +1232,8 @@ export default function App() {
   const nextStage = curStageIdx !== -1 && curStageIdx + 1 < allLevels.length ? allLevels[curStageIdx + 1] : null;
   const prevStage = curStageIdx > 0 ? allLevels[curStageIdx - 1] : null;
   // (and on the title, behind the opening story and in what comes between a level won and its card, once their own pictures are in: the level he goes on to, nextFiles.ts)
-  const between = screen === 'boss_defeat' || screen === 'world_mid' || screen === 'world_gate' || (screen === 'world_story' && storyAfterClear.current);
+  const between = screen === 'boss_defeat' || screen === 'world_mid' || screen === 'world_gate' || (screen === 'world_story' && storyAfterClear.current) || (screen === 'memory' && memoryPlay?.back === 'victory'), betweenNow = useRef(between);
+  betweenNow.current = between;
   const ahead = (between ? nextStage : null)?.id ?? resumeLevel.id;
   // (a new player's first tap opens the prologue, before the level)
   const prologue = screen === 'title' && resumeLevel.id === allLevels[0].id && !hasSeenWorldStory(1);
@@ -1238,7 +1244,10 @@ export default function App() {
     askList();
     lineAhead(true); // (the title's own extras after it: TitleScene.tsx)
     let t = 0;
-    const look = () => { if (document.readyState === 'complete' && [...document.images].every((im) => im.complete) && !pendingSheets().length && !lineHeld()) void fetchNext(ahead, prologue ? openingFiles(INTRO_PANELS.slice(0, 2).map((p) => ({ ...p, scene: withWorldPlate(p.scene, window.innerWidth / Math.max(1, window.innerHeight) >= 1.3) }))) : []); else t = window.setTimeout(look, 500); };
+    // (what the page he reads has asked for is in)
+    const quiet = () => document.readyState === 'complete' && [...document.images].every((im) => im.complete) && !pendingSheets().length && !lineHeld();
+    const first = prologue ? openingFiles(INTRO_PANELS.slice(0, 2).map((p) => ({ ...p, scene: withWorldPlate(p.scene, window.innerWidth / Math.max(1, window.innerHeight) >= 1.3) }))) : [];
+    const look = () => { if (quiet()) void fetchNext(ahead, first, between ? { of: activeLevel.id, may: (k) => !betweenNow.current || (k < 2 && quiet()) } : undefined); else t = window.setTimeout(look, 500); };
     t = window.setTimeout(look, 1000);
     return () => window.clearTimeout(t);
   }, [screen, ahead, between, prologue]);

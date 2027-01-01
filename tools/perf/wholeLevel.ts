@@ -74,8 +74,8 @@ export async function walkAll(todo: ReadonlyArray<readonly [string, string, numb
 export const FIRST = 'standing';
 /** what the walk met that the level's list has not got, on this setting's part of it or the last */
 export function unlisted(L: Lists, q: Pick<Walked, 'id' | 'setting' | 'late'>): string[] {
-  const g = L.levels[q.id] ?? [], have = new Set([...(g[q.setting === 'easy' ? 1 : 0] ?? []), ...(g[2] ?? [])].map((i) => L.files[i]));
-  return q.late.map((l) => l.file).filter((f) => !have.has(f) && statSync(new URL(`../../src/assets/${f}`, import.meta.url)).size >= INLINED);
+  const g = L.levels[q.id] ?? [], have = new Set([...(g[q.setting === 'easy' ? 1 : 0] ?? []), ...(g[2] ?? [])].map((i) => L.files[i])), spare = new Set((g[5] ?? []).map((i) => L.files[i]));
+  return q.late.filter((l) => !have.has(l.file) && !(l.at === SPARE && spare.has(l.file))).map((l) => l.file).filter((f) => statSync(new URL(`../../src/assets/${f}`, import.meta.url)).size >= INLINED);
 }
 /** one figure's sheets: sentry-anim-0 and -1, queen-anim and queen-atlas. The story's own pages are each by themselves */
 const figure = (f: string) => (rankOf(f) >= 6 ? f : f.replace(/\.webp$/, '').replace(/(-(anim|atlas))?(-\d+)?$/, ''));
@@ -112,8 +112,13 @@ export function sceneLast(L: Lists, q: Pick<Walked, 'id' | 'setting' | 'late'>):
   const g = inOrder({ ...L, rank: L.files.map(rankOf) }, q.id, q.setting as 'normal' | 'easy'), open = new Set((L.levels[q.id] ?? []).slice(0, 2).flat().map((i) => L.files[i])), scene = new Set(q.late.filter((l) => l.at === AFTER && !open.has(l.file)).map((l) => l.file)), rest = g.slice(1).flat(), from = rest.findIndex((f) => scene.has(f));
   return [...g[0].filter((f) => rankOf(f) >= 6), ...(from < 0 ? [] : rest.slice(from).filter((f) => !scene.has(f) && rankOf(f) < 6))];
 }
+/** the sixth group: what is asked for only for the stories to come goes there, out of what the level shows later; none where there is none */
+function spares(L: Lists, id: string, walks: readonly Walked[]): void {
+  const g = L.levels[id], needed = new Set(walks.flatMap((q) => q.late.filter((l) => l.at !== SPARE).map((l) => l.file))), only = [...new Set(walks.flatMap((q) => q.late.filter((l) => l.at === SPARE).map((l) => l.file)))].filter((f) => !needed.has(f)).map((f) => L.files.indexOf(f)).filter((i) => i >= 0 && !g[0].includes(i) && !g[1].includes(i));
+  g[2] = g[2].filter((i) => !only.includes(i)); g.length = Math.min(g.length, 5); if (only.length) g.push(only);
+}
 /** where the walk says it stands while it asks for the scene after the level (waitedFor.ts) */
-export const AFTER = 'the scene after';
+export const AFTER = 'the scene after', /** ... and for whoever is in the stories after that one */ SPARE = 'the stories to come';
 /** a guardian who was not fought to his end: what his last round shows was not seen, and nothing can be said of it */
 export const unbeaten = (q: Pick<Walked, 'fight' | 'scenes'>): string => (!q.fight ? '' : !q.fight.won ? q.fight.at || 'nowhere' : q.scenes.some(([k, n]) => k === 'talk' && n) ? '' : 'won, and the talk after it was not asked');
 /** the tests of one world's levels (src/game/waitedForW<n>.test.ts), two at a time */
@@ -147,7 +152,7 @@ if (process.argv[1]?.endsWith('wholeLevel.ts')) {
     n++; console.log(`${q.id} (${q.setting}): further along it asks for ${miss.join(', ')}${write ? ': on its list now' : ', and its list has not got it'}`);
     if (write) for (const f of miss) { let i = L.files.indexOf(f); if (i < 0) i = L.files.push(f) - 1; if (!L.levels[q.id][2].includes(i)) L.levels[q.id][2].push(i); }
   });
-  if (write) for (const [id, w] of walks) { for (const q of w) L.levels[id][q.setting === 'easy' ? 1 : 0].push(...opensWith(L, q)); L.levels[id].splice(3, 2, ...byWay(L, id, w)); }
+  if (write) for (const [id, w] of walks) { for (const q of w) L.levels[id][q.setting === 'easy' ? 1 : 0].push(...opensWith(L, q)); L.levels[id].splice(3, 2, ...byWay(L, id, w)); spares(L, id, w); }
   const save = () => writeFileSync(LIST, `{"files":[\n${L.files.map((f) => JSON.stringify(f)).join(',\n')}\n],"levels":{\n${Object.entries(L.levels).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}}\n`);
   // (then, with those lists in the file: is the first view whole when nothing else has come? What else it takes goes first too)
   if (write) { save(); const todo = ids.flatMap((id) => (['normal', 'easy'] as const).map((s) => [id, s] as const)), more: Array<[string, string, string[]]> = []; await Promise.all(Array.from({ length: jobs }, async () => { while (todo.length) { const [id, s] = todo.shift()!, f = await needs(id, s); if (f.length) { more.push([id, s, f]); console.log(`${id} (${s}): its first view waits for ${f.join(', ')}: fetched first too`); } } })); for (const q of more) firstToo(L, ...q); save(); }
