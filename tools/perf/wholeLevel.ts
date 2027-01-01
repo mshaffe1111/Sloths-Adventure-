@@ -106,11 +106,11 @@ export function behind(L: Lists, q: Pick<Walked, 'id' | 'setting' | 'seen'>): st
   const g = L.levels[q.id] ?? [], first = new Set(g[3] ?? []), on = new Set(g.slice(0, 3).flat()), late = new Set(opensWith(L, q));
   return q.seen.filter(([, px]) => !px).map(([f]) => f).filter((f) => { const i = L.files.indexOf(f); return on.has(i) && (!first.has(i) || late.has(i)) && !scenery(f) && statSync(new URL(`../../src/assets/${f}`, import.meta.url)).size >= FELT; });
 }
-/** what only the scene after the level asks for is no matter of the level's (the lead, 1-1: it may cost the level nothing): none of the story's own pages (fileRank.ts, 6 and more) among what it opens with, and nothing of the level's own behind a file that
+/** what only the scene after the level asks for is no matter of the level's (the lead, 1-1: it may cost the level nothing): none of the story's own pages (fileRank.ts, 6 and more) among what it opens with, unless the level itself was seen to draw it (the town crier by 2-6's road), and nothing of the level's own behind a file that
  *  stands on the list for the scene alone. (A picture may be both's: 1-1 opens with the sign post its scene shows too.) What stands wrong */
-export function sceneLast(L: Lists, q: Pick<Walked, 'id' | 'setting' | 'late'>): string[] {
-  const g = inOrder({ ...L, rank: L.files.map(rankOf) }, q.id, q.setting as 'normal' | 'easy'), open = new Set((L.levels[q.id] ?? []).slice(0, 2).flat().map((i) => L.files[i])), scene = new Set(q.late.filter((l) => l.at === AFTER && !open.has(l.file)).map((l) => l.file)), rest = g.slice(1).flat(), from = rest.findIndex((f) => scene.has(f));
-  return [...g[0].filter((f) => rankOf(f) >= 6), ...(from < 0 ? [] : rest.slice(from).filter((f) => !scene.has(f) && rankOf(f) < 6))];
+export function sceneLast(L: Lists, q: Pick<Walked, 'id' | 'setting' | 'late' | 'seen'>): string[] {
+  const his = new Set(q.seen.map(([f]) => f)), g = inOrder({ ...L, rank: L.files.map(rankOf) }, q.id, q.setting as 'normal' | 'easy'), open = new Set((L.levels[q.id] ?? []).slice(0, 2).flat().map((i) => L.files[i])), scene = new Set(q.late.filter((l) => l.at === AFTER && !open.has(l.file)).map((l) => l.file)), rest = g.slice(1).flat(), from = rest.findIndex((f) => scene.has(f));
+  return [...g[0].filter((f) => rankOf(f) >= 6 && !his.has(f)), ...(from < 0 ? [] : rest.slice(from).filter((f) => !scene.has(f) && rankOf(f) < 6))];
 }
 /** the sixth group: what is asked for only for the stories to come goes there, out of what the level shows later; none where there is none */
 function spares(L: Lists, id: string, walks: readonly Walked[]): void {

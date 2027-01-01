@@ -36,7 +36,7 @@ test('a guardian is fought to his end, and a picture only his end shows is named
   // (and the talk after it: who comes in only there, 1-1)
   const sits = 'story/drake/drake-sit.webp', M = structuredClone(readLists()), nr = M.files.indexOf(sits); assert.equal(q.late.find((l) => l.file === sits)?.at, AFTER);
   assert.deepEqual(sceneLast(readLists(), q), []); // (and it says no: a page of the story among what the level opens with, and something of the level's own behind the scene)
-  const O = structuredClone(readLists()), page = O.files.indexOf('story/hd/pokey-0.webp'); O.levels['9-10'][0].push(page); O.levels['9-10'][3].push(page); assert.ok(sceneLast(O, q).includes('story/hd/pokey-0.webp'));
+  const O = structuredClone(readLists()), page = O.files.indexOf('story/hd/pokey-0.webp'); O.levels['9-10'][0].push(page); O.levels['9-10'][3].push(page); assert.ok(sceneLast(O, q).includes('story/hd/pokey-0.webp')); assert.ok(!sceneLast(O, { ...q, seen: [...q.seen, ['story/hd/pokey-0.webp', 6129]] }).includes('story/hd/pokey-0.webp'), 'one the level itself was seen to draw is its own: the town crier by the road in 2-6');
   const B = structuredClone(readLists()); B.levels['9-10'][2].push(B.files.indexOf('w9/w9-canopy.webp')); assert.deepEqual(sceneLast(B, q), ['w9/w9-canopy.webp']); M.levels['9-10'] = M.levels['9-10'].map((g) => g.filter((i) => i !== nr)); assert.deepEqual(unlisted(M, q), [sits]); assert.equal((await walkLevel('1-2', 'normal')).fight, null);
 });
 test('no scene that comes straight after a level is left out: every world\'s halfway scene, the gate, the first note, every guardian\'s talk and the flashback behind it; and the page goes by the same questions', async () => {
