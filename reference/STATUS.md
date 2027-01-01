@@ -25,6 +25,11 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**11:28 PM, Thu 12-31: 0.10.34 IS MERGED. EVERY STAGE OF THE GAME IS IN.** Matt merged PR #110 at 11:18 PM: main a2c8b5552796431290641facf03cdfe481b24135, its tree the tested one (CHECKED).
+- **APK:** v0.10.34-78, checked whole, same signature as 0.10.32's (REPORTED), sent to Matt in the chat as sloths-adventure-0.10.34.apk at 11:25.
+- **Test link:** updated, live version 1798777548-8854 (420 files), 9-3 played on it first, 147 s / 5 hearts.
+- **Website:** publish run 53087430891 runs; then the pages build; expected about 12:15 to 12:30. No candidate starts before that. Nobody has opened it on a real phone yet.
+
 **10:40 PM, Thu 12-31: PR #110 STILL WAITS FOR MATT'S MERGE** (green, clean; asked 8:46, reminded 9:32 and 10:40). The morning is fine too. All lanes rest.
 - **Next release's rows, all pushed:** the title on short screens 358a72767b, a guardian's name on the bar 7dc39e8a00, 9-2's roof d7652dd5df (ENG-W5G; sheets looked at by me, taken); ENG-STEPFOOT 495d0ec1bf; old builders out cb7b2643e9 (ENG-W6LEAF); start-speed cut 2 9e6ae2dfe8; 53e6c8f9ac (Flicker's pause; the General ONLY on Matt's yes). Page: reference/qa-reports/ENG-W6MUD/join-next/ROWS.md.
 - **Tomorrow:** one line to ENG-W6BASKET to start (Pokey still on "the one chair", the talk sideways); ENG-STEPFOOT: the talk after 9-10 and 7-10 on the lists (on a poor line Pokey comes 12 s late after 9-10); ENG-W6LEAF: a story asks only for who is in it, measure first, agree with ENG-STEPFOOT; ENG-W6A cut 1 (no number yet); ART-W6's short list.
