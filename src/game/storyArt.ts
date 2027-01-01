@@ -1,6 +1,6 @@
 import type { PlayerState } from './types.ts';
 import { stopLoad, whenSheetsReady } from './atlasLoader.ts';
-import { drawPaintedCardBoss, drawPaintedBossFrame, NOT_DIZZY } from './bossArt.ts';
+import { drawPaintedCardBoss, drawPaintedBossFrame, CARD_STANDS, NOT_DIZZY } from './bossArt.ts';
 import { drawGolemEyes } from './golemSmall.ts';
 import { drawMonarchEyes } from './monarchSmall.ts';
 import { drawCatEyes } from './catSmall.ts';
@@ -1038,8 +1038,10 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
         if (a.world === 8) { ctx.save(); ctx.translate(0, 24); ctx.scale(1.3, 1.3); drawMonarchEyes(ctx); ctx.restore(); }
       } else {
         ctx.save();
-        paintedCard(ctx);
+        const there = paintedCard(ctx), wide = CARD_STANDS[a.world ?? 1]?.[a.beaten ? 1 : 0];
         ctx.restore();
+        // (on the picture, under the figures' own layer: so it may come after him, once his painting is there. In card units, as he is)
+        if (there && wide && shadowCtx) drawContactShadow(ctx, 0, CARD.drop - 2, wide / (3 * CARD.size), 100, 0);
       }
       if (a.beaten && !NOT_DIZZY.has(a.world ?? 1)) {
         ctx.globalAlpha = 1;

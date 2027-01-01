@@ -14,6 +14,7 @@ import { directScene, directedScene } from './storyDirect.ts';
 import { stagePanelLines } from './storyStage.ts';
 import type { StoryPanel, StoryScene } from './story.ts';
 import { CARD, type Head } from './cardHead.ts';
+import { CARD_STANDS } from './bossArt.ts';
 import { VENOM_HEADS } from './venomSmall.ts';
 import { VENOM_SMALL } from './venomSmallSheet.ts';
 import { CROCUS_HEADS, CROCUS_SMALL } from './crocusSmall.ts';
@@ -147,4 +148,9 @@ test('after his level a guardian is in the picture whole, crown to feet, held si
     panels.forEach((p, i) => { if (p.closing || p.scene.card) return; const on = onScreen(s, 2, !!dirs[i].noLift), scene = directedScene(p.scene, dirs[i], sceneSpace(s.w, s.h).wide, p.speaker), plan = planPicture(scene, on.w, on.h, on.o); if (m[1] === 'boss') { assert.ok(!plan.o.whole, `${id} ${i}`); return; }
       const v = storyView(scene, 5, plan.w, on.h, plan.o, plan.held), vh = on.h + plan.o.top, b = faceBoxes(scene, 5, plan.w, on.h, undefined, true).find((f) => scene.actors[f.actor]?.kind === 'boss')!; assert.ok(plan.o.whole && plan.back <= WHOLE_MOST + 1e-9, `${id} ${i}: ${plan.back}`); assert.ok(isFree(inView(b, { z: v.z, fx: v.fx, cy: v.fy + (v.lift * vh) / v.z }, plan.w, vh), plan.o.free!, plan.w), `${id} ${i}: his feet are behind the words`); whole++; }); }
   assert.ok(whole > 100, `${whole}`);
+});
+
+test('who stands on the ground in the talk has a shadow there, as Pokey has (the Queen hung in the air; the lead, 1-1); who flies, looks out of the water or brings his own ground has none', () => {
+  assert.deepEqual(Object.keys(CARD_STANDS).map(Number), [1, 2, 3, 5, 9]); for (const w of Object.values(CARD_STANDS)) for (const k of w) assert.ok(k > 100 && k < 400, `${k}`);
+  const art = readFileSync(new URL('./storyArt.ts', import.meta.url), 'utf8'); assert.match(art, /if \(there && wide && shadowCtx\) drawContactShadow\(ctx, 0, CARD\.drop - 2, wide \/ \(3 \* CARD\.size\), 100, 0\);/);
 });
