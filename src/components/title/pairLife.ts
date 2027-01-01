@@ -162,6 +162,7 @@ export function playPair(calm: () => boolean): () => void {
     const now = performance.now();
     // (an interval, and a frame asked of the browser only when one of them has moved: sixty empty frames a second cost a slow phone a third of its time, measured 1-1)
     if (document.hidden || (calm() && tick++ % 5)) return;
+    if (sceneOf(api.state()).pair === false) return;
     if (may) loadCasts();
     if (!pairIn() || !pokey || !meeca) return;
     // (from the still's own frame: their clock starts as they come in)
@@ -197,7 +198,7 @@ function playLoop(api: NonNullable<ReturnType<typeof front>>, calm: () => boolea
   let on = true, tick = 0, sheet: Pic | null = null, asked = '', t0 = 0, last = -1;
   const draw = () => {
     if (!on) return;
-    const q = sceneOf(api.state()).pair?.[api.layout().way]?.loop;
+    const q = (sceneOf(api.state()).pair || null)?.[api.layout().way]?.loop;
     if (!q || document.hidden || (calm() && tick++ % 5)) return;
     if (asked !== q.pic) { asked = q.pic; if (sheet && 'close' in sheet) sheet.close(); sheet = null; last = -1; t0 = 0; void lineIdle(20000).then(() => api.pics(q.pic)).then((im) => (im ? createImageBitmap(im) : null)).then((b) => { if (on && asked === q.pic) sheet = b; else b?.close(); }); return; }
     if (!sheet) return;

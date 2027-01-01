@@ -25,8 +25,9 @@ export const FIELD = { up: [560, 1040, 640], side: [1120, 560, 330] } as const;
 export const GROUP = { up: { w: 412, mid: 206, top: 161, foot: 606, feet: 514 }, side: { w: 490, mid: 245, top: 6, foot: 390, feet: 313 } } as const;
 
 /** `hasRow`: the quiet row stands at the bottom (not on a first visit: a version and two repair buttons tell a stranger that something breaks here, READ-1 1-1).
+ *  `ropes`: the board hangs from the log (false: it stands by itself, so nothing has to reach).
  *  `cover`: how high the screen can get once the browser's bar has gone (the ground reaches there; nothing else uses it) */
-export function layout(W: number, H: number, i: Inset = { t: 0, r: 0, b: 0, l: 0 }, cover = H, hasRow = true): Layout {
+export function layout(W: number, H: number, i: Inset = { t: 0, r: 0, b: 0, l: 0 }, cover = H, hasRow = true, ropes = true): Layout {
   const B = 48, h = H - i.t - i.b, w = W - i.l - i.r, x0 = i.l, y0 = i.t, box = (x: number, y: number, bw: number, bh: number): Box => ({ x: R(x0 + x), y: R(y0 + y), w: Math.floor(x0 + x + bw) - R(x0 + x), h: R(bh) });
   const out = (way: 'up' | 'side', o: Omit<Layout, 'way' | 'W' | 'H' | 'gs' | 'gx' | 'gy'>): Layout => {
     const [fw, fh, fl] = FIELD[way], feet = o.foot - (GROUP[way].foot - GROUP[way].feet) * o.s;
@@ -51,7 +52,7 @@ export function layout(W: number, H: number, i: Inset = { t: 0, r: 0, b: 0, l: 0
   const left = dy - 6, nw = Math.min(cw * 0.94, left * 1.24), name = box(cx0 + (cw - nw) / 2, 2, nw, nw / 2);
   const sw = Math.min(cw * 0.94, (left - (nw / 2) * 0.95) / 0.30), board = R(sw * 0.225), sh = R(sw * 0.425), sign = box(cx0 + (cw - sw) / 2, dy - 6 - sh, sw, sh);
   // (the board's vines always end behind the log: what room is left over goes above the log and under the board, never between them)
-  const slack = Math.max(0, sign.y - (name.y + nw * 0.479) + nw * 0.065); name.y += R(slack * 0.6); sign.y -= R(slack * 0.4);
+  const slack = !ropes ? 0 : Math.max(0, sign.y - (name.y + nw * 0.479) + nw * 0.065); name.y += R(slack * 0.6); sign.y -= R(slack * 0.4);
   const pw = cx0 - 8, s = Math.min(pw / G.w, (h - 4) / (G.foot - G.top));
   return out('side', { name, sign, board, icon, label, row, sound: box(8, 6, B, B), gear: box(60, 6, B, B), doors: [0, 1, 2, 3].map((k) => box(from(k), dy, wide[k], dh)), s, cx: x0 + pw / 2, foot: y0 + h });
 }

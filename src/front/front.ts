@@ -79,7 +79,7 @@ const probe = el('div', 'fr-probe'), tall = el('div', 'fr-tall'), edge = el('div
 const unit = (x: number, y: number): [number, number] => [L.cx + (x - GROUP[L.way].mid) * L.s, L.foot + (y - GROUP[L.way].foot) * L.s];
 function place(all = false): boolean {
   const cs = getComputedStyle(probe), n = (v: string) => parseFloat(v) || 0, W = root.clientWidth || window.innerWidth, H = probe.offsetHeight || window.innerHeight;
-  const now = layout(W, H, { t: n(cs.paddingTop), r: n(cs.paddingRight), b: n(cs.paddingBottom), l: n(cs.paddingLeft) }, Math.max(H, tall.offsetHeight, window.innerHeight), sceneOf(st).row);
+  const now = layout(W, H, { t: n(cs.paddingTop), r: n(cs.paddingRight), b: n(cs.paddingBottom), l: n(cs.paddingLeft) }, Math.max(H, tall.offsetHeight, window.innerHeight), sceneOf(st).row, sceneOf(st).ropes !== false);
   if (!all && L && JSON.stringify(L) === JSON.stringify(now)) return false;
   L = now;
   const F = FIELD[L.way], s = L.s, P = PAIR[L.way];
@@ -90,8 +90,8 @@ function place(all = false): boolean {
   at(floor, { x: 0, y: up ? L.foot - 34 * s : L.H * 0.8, w: W, h: 2000 });
   const [lx, ly] = unit(P.log[1], P.log[2]), lw = P.log[0] * s, lh = (lw * 217) / 475; at(log, { x: lx - lw / 2, y: ly - lh, w: lw, h: lh });
   // (the pair's canvas: room for every frame of their clips, a wave and a cheer wider than they stand)
-  const k = 0.5 * (P.pokey[0] + P.meeca[0]) * s, mid = (P.pokey[1] + P.meeca[1]) / 2, [px, py] = unit(mid, P.pokey[2]), two = sceneOf(st).pair?.[L.way];
-  pair.classList.toggle('over', !!two?.over);
+  const k = 0.5 * (P.pokey[0] + P.meeca[0]) * s, mid = (P.pokey[1] + P.meeca[1]) / 2, [px, py] = unit(mid, P.pokey[2]), two = (sceneOf(st).pair || null)?.[L.way];
+  pair.style.display = sceneOf(st).pair === false ? 'none' : ''; pair.classList.toggle('over', !!two?.over);
   if (two) { const j = CAST[two.still], z = (two.h * s) / j.h, [x, y] = unit(two.x, two.y); at(pair, { x: x - j.ax * z, y: y - j.ay * z, w: j.w * z, h: j.h * z }); }
   else at(pair, { x: Math.round(px - k * 1.55), y: Math.round(py - k * 1.5), w: Math.round(k * 3.1), h: Math.round(k * 1.58) });
   at(name, { x: L.name.x - PAD, y: 0, w: L.name.w + 2 * PAD, h: L.name.y + L.name.h + PAD });
@@ -103,7 +103,7 @@ function place(all = false): boolean {
   at(ui, { x: 0, y: 0, w: W, h: H });
   ui.style.fontSize = `${L.label}px`;
   at(ub.sound, L.sound); at(ub.gear, L.gear); at(ub.start, L.sign); at(rowBox, L.row); L.doors.forEach((d, i) => at(ub.doors[i], d));
-  ub.start.style.setProperty('--b', `${L.board}px`); ub.start.style.setProperty('--f', `${Math.round(L.sign.w * 0.078)}px`); ui.style.setProperty('--ic', `${L.icon}px`); rowBox.classList.toggle('tight', L.row.w < 330); rowBox.style.display = sceneOf(st).row ? '' : 'none';
+  ub.start.style.setProperty('--b', `${L.board}px`); ub.start.style.setProperty('--f', `${Math.round(L.sign.w * 0.078)}px`); ui.style.setProperty('--ic', `${L.icon}px`); rowBox.classList.toggle('tight', L.row.w < 330); rowBox.style.display = sceneOf(st).row ? '' : 'none'; ub.start.classList.toggle('cut', sceneOf(st).ropes === false);
   for (const [key, f] of figs) putFigure(key, f);
   [...flies.children].forEach((f, i) => { (f as HTMLElement).style.left = `${(((i * 37 + 9) % 97) / 97) * W}px`; (f as HTMLElement).style.top = `${L.H * (0.3 + ((i * 53) % 40) / 100)}px`; });
   if (stands) void drawPair();
@@ -222,13 +222,13 @@ const airs = new Map<string, HTMLCanvasElement>();
 function layers() {
   const set = sceneOf(st).layers, list: Layer[] = (set && LAYERS[set]?.[L.way]) || [], seen = new Set<string>();
   list.forEach((l, i) => {
-    const key = `${set}${i}`, to = l.to === 'name' && l.z !== 'back' ? (l.z === 'front' ? over : fore) : l.z === 'front' ? fore : l.z === 'mid' ? midst : airy; seen.add(key);
+    const key = `${set}${i}`, free = l.to === 'name' || l.to === 'screen', to = free && l.z !== 'back' ? (l.z === 'front' ? over : fore) : l.z === 'front' ? fore : l.z === 'mid' ? midst : airy; seen.add(key);
     let cv = airs.get(key); if (!cv) { cv = document.createElement('canvas'); airs.set(key, cv); }
-    const own = l.pic[0] === '@', j = own ? null : CAST[l.pic], N = fromName(L), z = l.to === 'name' ? N.s : L.s, spot = (ux: number, uy: number): [number, number] => (l.to === 'name' ? [N.x + ux * z, N.y + uy * z] : unit(ux, uy)), h = l.h * z, w = (l.w ?? (j ? (l.h * j.w) / j.h : l.h)) * z, [x, y] = spot(l.x, l.y);
+    const own = l.pic[0] === '@', j = own ? null : CAST[l.pic], N = fromName(L), z = l.to === 'name' ? N.s : l.to === 'screen' ? L.W / 100 : L.s, spot = (ux: number, uy: number): [number, number] => (l.to === 'screen' ? [ux * z, uy * z] : l.to === 'name' ? [N.x + ux * z, N.y + uy * z] : unit(ux, uy)), h = l.h * z, w = (l.w ?? (j ? (l.h * j.w) / j.h : l.h)) * z, [x, y] = spot(l.x, l.y);
     cv.className = `fr-soft fr-m-${l.move ?? 'none'}`; cv.dataset.live = '1'; if (cv.parentNode !== to) to.appendChild(cv);
     at(cv, { x: x - w / 2, y: y - h, w, h }); cv.style.setProperty('--secs', `${l.secs ?? 12}s`); cv.style.setProperty('--by', l.move === 'breath' ? String(1 + (l.by ?? 0.01)) : l.move === 'sway' || l.move === 'swing' ? `${l.by ?? 2}deg` : `${(l.by ?? 20) * z}px`); cv.style.setProperty('--o', String(l.o ?? 1)); cv.style.animationDelay = `${-(l.at ?? i * 3.7)}s`; if (l.move === 'swing') { const [ox, oy] = spot(l.px ?? l.x, l.py ?? l.y - l.h); cv.style.transformOrigin = `${ox - (x - w / 2)}px ${oy - (y - h)}px`; }
     const tag = `${Math.round(w)}|${Math.round(h)}|${st.world}|${l.pic}`; if (cv.dataset.t === tag) { cv.classList.add('in'); return; } cv.dataset.t = tag;
-    if (own) { soft(cv, l.pic, air(st.world).glow); cv.classList.add('in'); } else void piece(l.pic).then((im) => { if (!im || cv!.dataset.t !== tag) return; cv!.width = im.width; cv!.height = im.height; cv!.getContext('2d')!.drawImage(im, 0, 0); cv!.classList.add('in'); if (l.other?.length && !reduced) now_and_then(cv!, tag, im, l); else letGo(l.pic); });
+    if (own) { soft(cv, l.pic, air(st.world).glow); cv.classList.add('in'); } else void piece(l.pic).then((im) => { if (!im || cv!.dataset.t !== tag) return; cv!.width = im.width; cv!.height = im.height; const g = cv!.getContext('2d')!; if (l.flip) { g.translate(im.width, 0); g.scale(-1, 1); } g.drawImage(im, 0, 0); cv!.classList.add('in'); if (l.other?.length && !reduced) now_and_then(cv!, tag, im, l); else letGo(l.pic); });
   });
   for (const [k, cv] of airs) if (!seen.has(k)) { cv.remove(); airs.delete(k); }
 }
@@ -251,7 +251,8 @@ function soft(cv: HTMLCanvasElement, what: string, glow: number[]) {
 // ---- Pokey and Meeca: a frame of their own clips each, so the living ones take over where they stand (components/title/pairLife.ts) ----
 let living = false, stands = false;
 async function drawPair() {
-  const two = sceneOf(st).pair?.[L.way];
+  const all = sceneOf(st).pair, two = (all || null)?.[L.way];
+  if (all === false) return;
   if (two) { const im = await piece(two.still); if (living || !im) return; pair.width = im.width; pair.height = im.height; pair.getContext('2d')!.drawImage(im, 0, 0); pair.classList.add('in'); return; }
   const both = await Promise.all([piece('pokey'), piece('meeca')]), P = PAIR[L.way], D = sharp();
   if (living || !both[0] || !both[1]) return;
