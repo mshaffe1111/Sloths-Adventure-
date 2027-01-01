@@ -79,7 +79,6 @@ import { isEnding, medalCardMay, medalsFiled, medalsKept } from './components/me
 import { keepAwake, releasesStage, resumeAction, startLoaded, storyBefore, straightOnTo } from './components/screenFlow.ts';
 import { bootDone } from './game/boot.ts';
 import { front } from './front/link.ts';
-import { KEY as FRONT_KEY, sayState } from './front/state.ts';
 import { keepScreenOn, nativeApp } from './game/appShell.ts';
 import { ConfirmDialog } from './components/nav/Nav.tsx';
 import { ScreenVeil, STAGE_LIVE_EVENT } from './components/ScreenVeil.tsx';
@@ -212,16 +211,8 @@ export default function App() {
     };
   }, [allLevels, resumeLevel]);
 
-  // (the front page reads this line before the game is loaded at the next start, src/front/state.ts; before it is painted again)
-  useLayoutEffect(() => {
-    try {
-      if (resumeInfo) localStorage.setItem(FRONT_KEY, sayState(resumeLevel.worldIndex, resumeInfo.stage, resumeInfo.stars));
-      else localStorage.removeItem(FRONT_KEY);
-    } catch {
-      /* storage blocked */
-    }
-    front()?.refresh();
-  }, [resumeInfo, resumeLevel]);
+  // (the front page reads the save itself, src/front/state.ts: told whenever a result was written, before it is painted again)
+  useLayoutEffect(() => front()?.refresh(), [allLevels]);
 
   /**
    * the game in storage was just replaced (a save file loaded) or cleared (New Game): re-read every state kept from it, and forget the

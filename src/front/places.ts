@@ -6,8 +6,8 @@ import T from '../assets/front/places.json';
 
 export interface Place { k: string; x: number; y: number; h: number; /** how far off: 0 near, 1 far */ d: number; /** ... as a dark shape */ e: number; w?: number }
 type Row = { name: string; x?: number; y?: number; h?: number; w?: number; far?: number; shape?: number };
-/** (by Meeca's other shoulder, not before the Golem's mouth: the lead, 1-1) */
-const FLICKER = { up: [303, 388], side: [330, 204] } as const;
+/** (in the clear air between the old sloth's head and the otter's, in every world: the lead, 1-1) */
+const FLICKER = { up: [326, 301], side: [370, 152] } as const;
 // (the snake's shape a tone lighter than the cat's behind it, or the two are one)
 const read = (way: 'up' | 'side'): Place[] => (T[way] as Row[]).map((r) => ({ k: r.name, x: r.name === 'flicker' ? FLICKER[way][0] : r.x ?? 0, y: r.name === 'flicker' ? FLICKER[way][1] : r.y ?? 0, h: r.h ?? 0, d: r.far ?? 0, e: r.name === 'snake' ? 0.42 : r.shape ?? r.far ?? 0, w: r.w }));
 /** back to front; 'GROUND': what grows before those behind it; 'LOG': the log, and on it Pokey and Meeca */

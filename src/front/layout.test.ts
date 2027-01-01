@@ -1,0 +1,23 @@
+/** The front page's boxes (layout.ts) at every size a phone has: whole on the screen, none on another, the ground to every edge, and unmoved by a browser's bar that goes. */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { FIELD, layout, type Box, type Layout } from './layout.ts';
+
+const NOTCH = { up: { t: 47, r: 0, b: 34, l: 0 }, side: { t: 0, r: 47, b: 21, l: 47 } }, NONE = { t: 0, r: 0, b: 0, l: 0 };
+const sizes: Array<[number, number]> = [];
+for (let w = 320; w <= 430; w++) for (const h of [568, 600, 640, 664, 700, 740, 785, 844, 915, 932]) if (h / w < 2.35) sizes.push([w, h], [h, w]);
+sizes.push([768, 1024], [1024, 768], [820, 1180], [1180, 820], [1280, 800], [1920, 1080]);
+const hit = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+const boxes = (L: Layout): Array<[string, Box]> => [['sound', L.sound], ['gear', L.gear], ['sign', { ...L.sign, y: L.sign.y + L.sign.h - L.board, h: L.board }], ['row', L.row], ...L.doors.map((d, i) => [`door ${i}`, d] as [string, Box])];
+
+test('every button whole on the screen, 44 px and more, none on another, none on the name; the group between them', () => {
+  for (const [W, H] of sizes) for (const i of [NONE, NOTCH[H >= W ? 'up' : 'side']]) {
+    const L = layout(W, H, i), id = `${W}x${H}${i.t || i.l ? ' notch' : ''}`, B = boxes(L), log = { x: L.name.x + L.name.w * 0.02, y: L.name.y + L.name.h * 0.13, w: L.name.w * 0.96, h: L.name.h * 0.82 };
+    for (const [k, b] of B) { assert.ok(b.x >= i.l && b.y >= i.t && b.x + b.w <= W - i.r && b.y + b.h <= H - i.b, `${id}: ${k} over the edge ${JSON.stringify(b)}`); assert.ok(b.w >= 44 && b.h >= 44, `${id}: ${k} ${b.w}x${b.h}`); assert.ok(!hit(b, log), `${id}: ${k} on the name`); for (const [k2, c] of B) if (k < k2) assert.ok(!hit(b, c), `${id}: ${k} on ${k2}`); }
+    assert.ok(L.s > 0.38, `${id}: the group is ${L.s}`);
+    const [fw, fh] = FIELD[L.way]; assert.ok(L.gx <= 0 && L.gy <= 0 && L.gx + fw * L.gs >= W && L.gy + fh * L.gs >= H, `${id}: the ground does not reach every edge`);
+  }
+});
+test('a browser bar that goes (the screen gets higher) moves no box: only the ground reaches further', () => {
+  for (const [W, H] of sizes) { const a = layout(W, H), b = layout(W, H, NONE, H + 90), cut = ({ gs, gx, gy, ...r }: Layout) => (void gs, void gx, void gy, r); assert.deepEqual(cut(a), cut(b)); assert.ok(b.gy + FIELD[b.way][1] * b.gs >= H + 90); }
+});

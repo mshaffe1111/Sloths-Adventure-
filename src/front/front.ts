@@ -109,7 +109,7 @@ ${[['map', 'World Map'], ['story', 'Story'], ['satchel', 'Satchel'], ['howto', '
 const q = (s: string) => ui.querySelector(s) as HTMLElement, ub = { sound: q('[data-do=sound]'), gear: q('[data-do=settings]'), start: q('[data-do=start]'), doors: [...ui.querySelectorAll('.fr-door')] as HTMLElement[] }, rowBox = q('.fr-ver');
 const said = { check: 'Check for updates', fresh: false, wait: false, note: '' };
 function words() {
-  const has = st.stage !== '', sub = said.note || (has ? [st.stage, `${st.stars} <i data-pic="star"></i>`].filter(Boolean).join(' <em>·</em> ') : '');
+  const has = st.stage !== '', sub = said.note || (has ? `${st.stage} <em>·</em> ${st.stars} <i data-pic="star"></i>` : '');
   const put = (e: HTMLElement | null, h: string) => { if (e && e.dataset.h !== h) { e.dataset.h = h; e.innerHTML = h; dress(e); } };
   put(q('.fr-play-t b'), has ? 'CONTINUE' : 'START ADVENTURE'); put(q('.fr-play-s'), sub); ub.start.classList.toggle('one', !sub);
   const n = st.muted ? 'Sound off' : said.wait ? 'Tap for sound' : 'Sound on';
@@ -253,23 +253,46 @@ let told = 0;
 function carve(now: number) {
   carving = 0;
   const dt = told ? Math.min(0.1, (now - told) / 1000) : 0; told = now;
-  want = Math.max(want, Math.min(0.95, want + dt * 0.006));
+  want = Math.max(want, Math.min(0.95, want + dt * 0.003), due(now));
   const next = reduced ? want : Math.min(want, cut + dt * Math.max(api.ready ? 0.34 : 0.05, Math.min(0.7, (want - cut) * 2.4)));
   if (next > cut && (next - cut > 0.0015 || next >= want)) { cut = next > 0.999 ? 1 : next; if (!hidden) drawName(); }
   if (cut < 1) carving = window.setTimeout(() => requestAnimationFrame(carve), 30);
+}
+/** the game's files share the line and come in all at once, at the very end: counted by file, the bar stood at 59% as the game opened (filmed, 1-1). So it goes by the clock: how long they will take, by the line this page's own pictures came over, and the slower of the two counts for nothing */
+let from = 0, takes = 1, asking = 0;
+const due = (now: number) => { if (!from) return 0; const x = (now - from) / takes; return 0.26 + 0.72 * (x < 1 ? 0.9 * x : 0.9 + 0.1 * (1 - Math.exp(-(x - 1) * 2.5))); };
+function clock(kb: number) {
+  const seen = performance.getEntriesByType('resource') as PerformanceResourceTiming[], came = seen.filter((e) => e.startTime >= asking && e.responseEnd > 0 && e.encodedBodySize > 0); let size = 0, t0 = Infinity, t1 = 0, way = 1e9;
+  for (const e of came) { size += e.encodedBodySize / 1024; t0 = Math.min(t0, e.startTime); t1 = Math.max(t1, e.responseEnd); way = Math.min(way, Math.max(0, e.responseStart - e.startTime)); }
+  // (and the phone reads and starts the code after it: about a sixth on top, two seconds at least on a slow line)
+  const line = size && t1 > t0 ? (kb / size) * Math.max(20, t1 - t0 - way) + way : 4000; takes = Math.max(700, Math.min(90000, line * 0.92 + Math.min(1200, line * 0.3))); from = performance.now();
 }
 const in_ = (p: number) => { want = Math.max(want, p); };
 /** under the words of the board: how much of the game is in, from the tap on until it opens. It never stands still */
 function coming() { ub.start.classList.toggle('coming', !!pend && !failed); if (pend) { ub.start.style.setProperty('--come', String(Math.max(0.05, want))); window.setTimeout(coming, 120); } }
 
 // ---- the loading, one thing after the other ----
-let failed = false;
+let mine: ((d: FrontDoing) => void) | null = null;
+let failed = false, faces: Promise<unknown> = Promise.resolve();
 const api: FrontApi = {
   ready: false, pair,
-  connect(f) { doing = f; for (const x of ui.querySelectorAll('.held')) x.classList.remove('held'); said.note = ''; words(); if (!api.ready) { api.ready = true; in_(1); document.documentElement.dataset.front = 'ready'; window.dispatchEvent(new Event('sloth-front-ready')); } if (pend) { const d = pend; pend = null; coming(); f(d); } },
-  disconnect(f) { if (doing === f) doing = null; },
+  connect(f) {
+    if (api.ready) { doing = f; return; }
+    mine = f;
+    void soonest(faces, 2500).then(async () => {
+      // (the bar runs out to its end before the game answers)
+      in_(1); if (pend) { ub.start.style.setProperty('--come', '1'); ub.start.classList.add('full'); await new Promise((r) => setTimeout(r, 240)); }
+      if (!mine) return;
+      const d = pend; pend = null; doing = mine; api.ready = true; coming(); for (const x of ui.querySelectorAll('.held')) x.classList.remove('held'); said.note = ''; words();
+      document.documentElement.dataset.front = 'ready'; window.dispatchEvent(new Event('sloth-front-ready')); if (d) doing(d);
+    });
+  },
+  disconnect(f) { if (doing === f) doing = null; if (mine === f) mine = null; },
   say(w) { Object.assign(said, w); if (w.muted !== undefined) st.muted = w.muted; words(); },
-  refresh() { const n = readState(safe()), same = JSON.stringify(n) === JSON.stringify(st), turned = n.world !== st.world; st = n; if (!same) { if (turned) scene(); words(); if (L) people(); } },
+  refresh() {
+    const n = readState(safe());
+    const same = JSON.stringify(n) === JSON.stringify(st), turned = n.world !== st.world; st = n; if (!same) { if (turned) scene(); words(); if (L) people(); }
+  },
   show() { hidden = false; root.style.display = ''; root.classList.remove('leave', 'quiet'); place(); ui.classList.add('in'); },
   hide() { hidden = true; root.style.display = 'none'; },
   leave() { root.classList.add('leave'); },
@@ -296,20 +319,21 @@ async function open() {
   const kit = Promise.all([...new Set([...ui.querySelectorAll<HTMLElement>('i[data-pic]')].map((i) => i.dataset.pic!))].map(pic));
   stands = true; const two = Promise.resolve(drawPair());
   await soonest(Promise.all([kit, fonts]), 9000); dress(ui); ui.classList.add('in'); await soonest(two, 4000); in_(0.16);
-  people(); await soonest(Promise.all([...figs.keys()].map((k) => piece(pieceOf(k)))), 12000); in_(0.26);
+  asking = performance.now(); people(); await soonest(Promise.all([...figs.keys()].map((k) => piece(pieceOf(k)))), 12000); in_(0.26);
   if (!reduced) for (let i = 0; i < 9; i++) el('i', '', flies).style.animationDelay = `${-i * 1.7}s`; place(true);
   game();
 }
 /** the game's own files: the tags the build put aside (index.html's <template id="game">), its style sheet before its code */
 function game() {
   const t = document.getElementById('game') as HTMLTemplateElement | null, tags = t ? [...t.content.querySelectorAll('link, script')] as HTMLElement[] : [];
-  const all = tags.reduce((a, e) => a + Number(e.dataset.kb ?? 1), 0); let got = 0;
+  const all = tags.reduce((a, e) => a + Number(e.dataset.kb ?? 1), 0); let got = 0; clock(all);
   const hang = (e: HTMLElement) => new Promise<void>((done) => {
     const n = document.createElement(e.tagName) as HTMLLinkElement & HTMLScriptElement; for (const a of e.attributes) n.setAttribute(a.name, a.value);
     n.onload = () => { got += Number(e.dataset.kb ?? 1); in_(0.26 + 0.66 * (got / all)); done(); }; n.onerror = () => { if (n.tagName === 'SCRIPT') { failed = true; if (pend === 'start') { said.note = 'No connection. Tap to try again'; words(); } } done(); }; document.head.appendChild(n);
   });
   const code = tags.filter((e) => e.tagName === 'SCRIPT'), sheets = tags.filter((e) => e.getAttribute('rel') === 'stylesheet'), ahead = tags.filter((e) => e.getAttribute('rel') === 'modulepreload');
-  const first = Promise.all(sheets.map(hang)); ahead.forEach((e) => void hang(e)); void first.then(() => code.forEach((e) => void hang(e)));
+  // (its letters with its style sheet: the first card came up in a stand-in)
+  const first = Promise.all(sheets.map(hang)); faces = first.then(() => Promise.all(['900', '700', '500'].map((w) => `${w} 16px Outfit`).concat("400 20px 'Cherry Bomb One'").map((f) => document.fonts?.load(f).catch(() => 0)))); ahead.forEach((e) => void hang(e)); void first.then(() => code.forEach((e) => void hang(e)));
 }
 let turn = 0;
 window.addEventListener('resize', () => { clearTimeout(turn); const go = () => { const was = L?.way; if (!hidden && place()) { if (L.way !== was) void scene(); people(); } }; go(); turn = window.setTimeout(go, 250); });

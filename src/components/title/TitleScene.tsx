@@ -396,7 +396,8 @@ export const SceneBackdrop: React.FC<{ world: number; dim?: boolean }> = ({ worl
       if (!cv || document.hidden) return;
       const showing = get(world);
       if (showing.ready && arriveAt === null) arriveAt = now;
-      const fps = arriveAt === null ? 4 : dimRef.current ? 10 : 24;
+      // (30 until its pictures are in, so that they are seen the moment they are: MENUS, 1-1)
+      const fps = arriveAt === null ? 30 : dimRef.current ? 10 : 24;
       if (now - last < 1000 / fps - 3) return;
       last = now;
       if (!showing.ready) return;
@@ -427,7 +428,7 @@ export const SceneBackdrop: React.FC<{ world: number; dim?: boolean }> = ({ worl
       const camera = (depth: number) => {
         c.translate(drift * (1 - depth), rise * (1 - depth * 0.5));
       };
-      const light = Math.min(1, arr / 0.6);
+      const light = Math.min(1, arr / 0.12);
 
       if (light < 1 || !showing.farSoft) {
         c.fillStyle = '#0b1a13';

@@ -42,11 +42,13 @@ export function layout(W: number, H: number, i: Inset = { t: 0, r: 0, b: 0, l: 0
     const s = Math.min((foot - top) / (G.foot - G.top), (w / G.w) * 1.06);
     return out('up', { name, sign, board, icon, label, row, sound: box(6, 6, B, B), gear: box(w - B - 6, 6, B, B), doors: [0, 1, 2, 3].map((k) => box(5 + k * dw, dy, dw, dh)), s, cx: x0 + w / 2, foot });
   }
-  const G = GROUP.side, cw = clamp(262, w * 0.41, 460), cx0 = w - cw - 6, rh = 46, row = box(cx0, h - rh - 2, cw, rh), icon = R(clamp(38, h * 0.125, 72)), label = clamp(14, h * 0.036, 18);
-  const dh = icon + label + 4, dy = h - rh - 5 - dh, dw = cw / 4;
+  const G = GROUP.side, cw = clamp(272, w * 0.41, 460), cx0 = w - cw - 6, rh = 46, row = box(cx0, h - rh - 2, cw, rh), icon = R(clamp(38, h * 0.125, 72)), label = clamp(14, h * 0.036, 18);
+  const dh = icon + label + 4, dy = h - rh - 5 - dh;
+  // (the four doors: even, or where the column is narrow each as wide as its words need: World Map, Story, Satchel, How to Play)
+  const need = [5.25, 3.3, 4.05, 5.75].map((n) => n * label), spare = (cw - need.reduce((a, n) => a + n, 0)) / 4, wide = cw / 4 >= need[3] + 2 ? need.map(() => cw / 4) : need.map((n) => n + spare), from = (k: number) => cx0 + wide.slice(0, k).reduce((a, n) => a + n, 0);
   // (the name and the board share what is left above the doors)
   const left = dy - 6, nw = Math.min(cw * 0.94, left * 1.24), name = box(cx0 + (cw - nw) / 2, 2, nw, nw / 2);
   const sw = Math.min(cw * 0.94, (left - (nw / 2) * 0.95) / 0.30), board = R(sw * 0.225), sh = R(sw * 0.425), sign = box(cx0 + (cw - sw) / 2, dy - 6 - sh, sw, sh);
   const pw = cx0 - 8, s = Math.min(pw / G.w, (h - 4) / (G.foot - G.top));
-  return out('side', { name, sign, board, icon, label, row, sound: box(8, 6, B, B), gear: box(60, 6, B, B), doors: [0, 1, 2, 3].map((k) => box(cx0 + k * dw, dy, dw, dh)), s, cx: x0 + pw / 2, foot: y0 + h });
+  return out('side', { name, sign, board, icon, label, row, sound: box(8, 6, B, B), gear: box(60, 6, B, B), doors: [0, 1, 2, 3].map((k) => box(from(k), dy, wide[k], dh)), s, cx: x0 + pw / 2, foot: y0 + h });
 }

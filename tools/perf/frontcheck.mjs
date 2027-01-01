@@ -59,7 +59,7 @@ async function back(w, h, way, plant) {
   const p = await open(w, h, 'mid', { hash: way === 'level' ? '#autostart=1&level=1-1' : '' });
   let was = null; const snap = () => p.evaluate(() => window.__stand().filter((x) => x.on).map((x) => [x.k, x.o, ...x.at.map(Math.round)]));
   if (way !== 'level') { await ready(p); await p.waitForTimeout(1500); was = await snap(); }
-  else { await p.waitForSelector('[aria-label*="Pause" i]', { timeout: 60000 }); await p.waitForTimeout(2500); }
+  else { const pause = p.locator('[aria-label*="Pause" i]').first(); for (let i = 0; i < 60 && !(await pause.isVisible()); i++) { const skip = p.getByText(/^skip/i).first(); if (await skip.isVisible()) await skip.tap().catch(() => {}); await p.waitForTimeout(250); } await p.waitForTimeout(1500); }
   await p.evaluate(() => { const f = document.getElementById('front'); window.__first = null; window.__gone = way0(); function way0() { return getComputedStyle(f).display === 'none'; } const t = () => { const off = getComputedStyle(f).display === 'none'; if (off) window.__gone = true; else if (window.__gone && !window.__first) { window.__first = window.__stand().filter((x) => x.on).map((x) => [x.k, x.o, ...x.at.map(Math.round)]); } requestAnimationFrame(t); }; requestAnimationFrame(t); });
   if (way === 'map' || way === 'satchel') { await p.locator(`[data-do=${way}]`).tap(); await p.waitForFunction(() => window.__gone, null, { timeout: 20000 }); await p.waitForTimeout(700); if (plant) await p.addStyleTag({ content: '#front [data-do=story] { margin-left: 9px !important; }' }); await p.keyboard.press('Escape'); await p.waitForTimeout(300); if (!(await p.evaluate(() => !!window.__first))) await p.goBack().catch(() => {}); }
   else if (way === 'level') { await p.locator('[aria-label*="Pause" i]').first().tap(); await p.getByText('Start Screen').first().tap(); await p.waitForTimeout(400); await p.locator('.nv-scrim button, [role=dialog] button').filter({ hasText: /leave|yes|start screen|title/i }).last().tap(); }
@@ -76,7 +76,7 @@ function diff(was, now, way, quiet) {
 /** every width in one page: turned to each size, the boxes read */
 async function widths(from, to, step = 1, plant) {
   const p = await open(from, 740, 'mid'), cdp = await p.context().newCDPSession(p); await ready(p); await p.waitForTimeout(700); let n = 0, bad = 0;
-  await p.evaluate(() => window.__front.say({ check: 'Offline? Try again' })); if (plant) await p.addStyleTag({ content: '#front [data-do=howto] { margin-left: 5px; }' });
+  await p.evaluate(() => window.__front.say({ check: 'Offline? Try again' })); if (plant) await p.addStyleTag({ content: '#front [data-do=howto] { margin-left: 24px; }' });
   const none = { top: 0, bottom: 0, left: 0, right: 0 }, sizes = [];
   for (let w = from; w <= to; w += step) { const t = Math.round(w * 2.1); sizes.push([w, [568, 640, 664, 740, 785][w % 5], none], [w, t, w % 2 ? { ...none, top: 47, bottom: 34 } : none]); }
   if (from === 320) for (const [w, h] of [[568, 320], [640, 360], [667, 331], [667, 375], [732, 412], [780, 360], [844, 390], [915, 412], [932, 430]]) sizes.push([w, h, none], [w, h, { ...none, left: 47, right: 47, bottom: 21 }]);
