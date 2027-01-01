@@ -33,7 +33,7 @@ test('caught (8-3): a flick near the top of the swing flies him to the next one;
 
 // ───────────── 8-7 ─────────────
 test('bridge (8-7): the thumb lifted in their way, they turn, on the ground and up in the tree; off the edge into the gap he hangs, and they cross', () => {
-  { const r = new Thumb('8-7'), q = r.piece('land_'); r.run(300); const w = q.run.walkers[0]; r.put(1560, 1500); r.run(200); assert.equal(w.dir, 1);
+  { const r = new Thumb('8-7'), q = r.piece('land_'); r.run(300); r.put(1560, 1500); r.run(300); const w = q.run.walkers[0]; assert.equal(w.dir, 1);
     walks(r, 1, 3000, () => r.p.x > 1640); r.run(1500); assert.equal(w.dir, -1, 'it has turned round'); assert.equal(w.how, 'walks');
     r.run(2500); assert.equal(w.how, 'waits', 'at the gap it waits for him');
     assert.ok(runs(r, -1, 4000, () => !!q.run.hangs), 'a step off the edge, and he hangs there'); r.lift(); r.run(3500); assert.ok(q.run.hangs, 'still'); assert.equal(q.run.crossed[0], 1, 'it is over'); }
@@ -77,4 +77,19 @@ test('shimmy (the old line, 2-5, 3-5, 4-4): "Slide down, then flick up" is more 
     if (how === 'down') r.slide(0, 70, 200, 400, 200); else if (how === 'flick') r.flickUp(); else r.hold(400, 200);
     r.run(450); assert.equal(!r.p.hanging, off, `${s}: ${how}`);
   }
+});
+
+// ───────────── World 4 (and 5-7) ─────────────
+test('net (4-5, 5-7): a flick up takes the net; slid up, down, across or slantwise he climbs that way; lifted, he hangs where he is', () => {
+  for (const [s, x, y] of [['4-5', 1480, 4200], ['5-7', 468, 5900]] as const) {
+    const r = new Thumb(s); r.put(x, y); r.run(300); r.flickUp(); r.run(900); assert.ok(r.p.netId, `${s}: he has the net, his thumb off the glass`);
+    r.slide(0, -60, 250, 400, 320); r.run(2000); r.lift(); r.run(200);
+    for (const [dx, dy] of [[0, 60], [60, 0], [-60, 0], [45, -45]]) { const a = { x: r.p.x, y: r.p.y }; r.slide(dx, dy, 250, 400, 240); r.run(600); r.lift(); r.run(200); const b = { x: r.p.x, y: r.p.y }; if (dx) assert.ok((b.x - a.x) * dx > 0, `${s}: across ${dx}`); if (dy) assert.ok((b.y - a.y) * dy > 0, `${s}: up or down ${dy}`); r.run(1500); assert.ok(r.p.netId && Math.hypot(r.p.x - b.x, r.p.y - b.y) < 2, `${s}: he hangs there`); }
+  }
+});
+test('moss (4-7): a flick up jumps and takes none of his speed; right at the edge it takes the high road, at the first fork flicked or held, AT THE SECOND ONLY HELD (HALF: a flick alone falls back to the low one there)', () => {
+  const ride = (x0: number, y0: number, from: number, at: number | null, hold: boolean) => { const r = new Thumb('4-7'); r.put(x0, y0); r.run(300); walks(r, 1, 3000, () => r.p.x > from); let v = 0, w = 0, up = 0; if (at !== null) { assert.ok(r.till(9000, () => r.p.x >= at - 40)); v = r.p.vx; if (hold) r.slide(0, -80, 70, 560, 330); else r.flickUp(70); r.run(200); w = r.p.vx; up = r.p.vy; } r.till(9000, () => r.p.x > from + 1050 && r.p.grounded); return { v, w, up, y: Math.round(r.p.y) }; };
+  for (const d of [-90, -60, 0]) for (const hold of [false, true]) { const q = ride(13100, 3170, 13380, 14250 + d, hold); assert.ok(q.v > 590 && q.w >= q.v - 1 && q.up < 0, `off the moss at ${q.v.toFixed(0)}, in the air at ${q.w.toFixed(0)}`); assert.equal(q.y, 3470, `first fork, ${d} px from its edge`); }
+  assert.notEqual(ride(13100, 3170, 13380, 14250 - 300, false).y, 3470, 'flicked too soon: the low road'); assert.notEqual(ride(13100, 3170, 13380, null, false).y, 3470, 'never flicked: the low road');
+  for (const d of [-90, -50, 0]) { assert.equal(ride(17250, 4000, 17480, 18350 + d, true).y, 4360, 'second fork, the thumb left up: the leaf carries him'); assert.notEqual(ride(17250, 4000, 17480, 18350 + d, false).y, 4360, 'second fork, only flicked: the low road'); }
 });
