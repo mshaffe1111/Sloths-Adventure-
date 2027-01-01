@@ -3,7 +3,7 @@
 ENG-W9HEAT, Fri 1/1/2027. In the engine and the board, for every level; no level id in the code. Sheet: `before-after.webp`.
 
 ## Worst first
-- **While he runs, the board can still brush him for a moment.** A player who runs the instant a level starts: 5-1 upright 5 pictures, 6-4 upright 10, 3-1 sideways 6, as the board steps aside (before: 100 to 234). Standing: 0.
+- **While he runs, the board can still brush him for a moment.** A player who runs the instant a level starts: 5-1 upright 5 pictures, 6-4 upright 10, 3-1 sideways 6, as the board steps aside (before: 204, 217 and 140). Standing: 0.
 - **6-10 upright: the small board covers the corner of the "3" on the lives counter** for its four seconds. The large board already covered that plaque's lower edge. Not cured.
 - **5-1 and 6-4: the board comes about 3.2 to 3.5 s after the start** for a player who stands still: after Pokey has glided in (5-1), after the view has looked along the way (6-4). One who runs has it at once.
 - On small upright pages the board is often the small one (200 px wide): the goal, without the level's name, which the title has just shown.
