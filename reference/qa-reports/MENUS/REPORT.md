@@ -39,8 +39,9 @@ NOT MINE, told to the lead
 - **Opening**: still to be measured, with nothing else running.
 - Looked at by me: all sheets, both ways up, three saves.
 
-- **clipcheck** (`tools/perf/clipcheck.mjs`, its walk rewritten for the new page): no breach. None of the thirteen known menu faults shows any more; `clipknown.json` is empty. **Whoever joins t-front asks it again on the joined page.** CLIPCI_HERE
+- **clipcheck** (`tools/perf/clipcheck.mjs`, its walk rewritten for the new page): no breach. None of the thirteen known menu faults shows any more; `clipknown.json` is empty. **Whoever joins t-front asks it again on the joined page.** In GitHub's letters too: PASS, 1082 s.
 - **kbdcheck**: PASS.
+- **Taps** (`tools/menus/taps.mjs`, `nav/menuTaps.ts`): with another finger lying on the glass Resume, the X and the boards of pause answered 0 of 30 times; now 72 of 72, both ways up. One finger alone, or a tenth of a second after a flick: all. A scroll that begins on a board: pressed 0 of 24, scrolled 24 of 24.
 
 ## Not checked
 - A real phone, a real finger, a slow line. All of this is a browser on this machine.

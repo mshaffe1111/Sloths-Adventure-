@@ -4,6 +4,7 @@ import { PaintedIcon, paint, type AnyIcon } from '../icons/PaintedIcon.tsx';
 import { TextGlyph } from '../icons/TextGlyph.tsx';
 import { Plaque } from '../KitParts.tsx';
 import { useBack } from './useBack.ts';
+import { useMenuTaps } from './menuTaps.ts';
 import './menuPage.css';
 
 /**
@@ -84,8 +85,9 @@ export function MenuPage<T extends string = string>(p: MenuPageProps<T>): React.
   useBack(() => (back ? back.onBack() : p.onClose()));
   const page = React.useRef<HTMLDivElement>(null);
   const more = useMore(page, `${p.tab ?? ''}|${p.pageKey ?? ''}`);
+  const taps = useMenuTaps();
   return createPortal(
-    <div className={`mf-scrim select-none${p.over ? ' mf-over' : ''}`} role="dialog" aria-modal="true" aria-label={p.label} onClick={p.stay ? undefined : p.onClose}>
+    <div className={`mf-scrim select-none${p.over ? ' mf-over' : ''}`} role="dialog" aria-modal="true" aria-label={p.label} onClick={p.stay ? undefined : p.onClose} {...taps}>
       <div className={`mf-card${p.small ? ' mf-small' : ''}${p.footUnderPage ? ' mf-footpage' : ''}${tabs ? ` mf-tabbed${tabs.length > 5 ? ' mf-many' : ''}` : ''}${p.className ? ` ${p.className}` : ''}`} onClick={(e) => e.stopPropagation()}>
         {!back && p.perch}
         {back && (
