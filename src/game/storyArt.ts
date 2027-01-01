@@ -4,17 +4,18 @@ import { drawPaintedCardBoss, drawPaintedBossFrame, NOT_DIZZY } from './bossArt.
 import { drawGolemEyes } from './golemSmall.ts';
 import { drawMonarchEyes } from './monarchSmall.ts';
 import { drawCatEyes } from './catSmall.ts';
-import { POKEY, drawPokeyFace, VISEMES, warmStoryHero } from './heroStory.ts';
+import { POKEY, drawPokeyFace, VISEMES } from './heroStory.ts';
 import { cameraAt, drawFx, flashAt, poseAt, shakeAt } from './storyShots.ts';
 import { devScale, renderScenery, renderOverlay, withBakeScale } from './scenery.ts';
 import { clearHeroScreen } from './heroLane.ts';
 import { drawHeroSloth, drawGirlfriendDaisy } from './vectorArt.ts';
-import { MEECA, warmStoryMeeca } from './jennifurSprite.ts';
-import { releaseHd } from './storyHd.ts';
+import { MEECA } from './jennifurSprite.ts';
+import { hdReady, releaseHd } from './storyHd.ts';
 import { actorDx, footing, followScroll, GROUNDED, groundOf, shadowFor, showActor, type StoryCharacter } from './storyActors.ts';
 import { boundThornbark } from './thornbarkArt.ts';
 import { comesIn, freedThornbark } from './thornbarkSprite.ts';
-import type { StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
+import type { StoryPanel, StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
+import { castOf, generalCard, onPages, REST } from './storyCast.ts';
 import { drawGiant, giantK } from './storyGiant.ts';
 import { drawStatue, statueK } from './storyStatue.ts';
 import { drawSmall } from './storySmall.ts';
@@ -23,7 +24,7 @@ import { drawTen } from './storyTen.ts';
 import { tallStrips } from './storyTall.ts';
 import { drawThreads } from './storyThreads.ts';
 import { drawCastleBackdrop, FORTRESS_CASTLE } from './castleSprites.ts';
-import { drawDotStoryFrame, poseFrame, warmStoryDot } from './dotSprite.ts';
+import { drawDotStoryFrame, poseFrame } from './dotSprite.ts';
 import { FLICKER_CLIPS } from './flickerClips.ts';
 import { FLICKER_ANIM_FPS, FLICKER_ANIM_H, FLICKER_ANIM_UP } from './flickerAnimData.ts';
 import { SOLDIER_CLIPS } from './soldierClips.ts';
@@ -479,7 +480,7 @@ const MOUTH = [0, 1, 2, 1, 0, 2, 0, 1, 2, 2, 1, 0];
  * timeline say (storyActors.ts showActor). False when the painted art is not there (still loading, or switched off): the caller then draws the plain vector figure.
  */
 function drawCharacter(ctx: CanvasRenderingContext2D, a: SceneActor, ch: StoryCharacter, w: number, h: number, t: number, ground: number, scroll: number, defaultMood: string): boolean {
-  if (!ch.ready()) return false;
+  if (!hdReady(onPages(a))) return false; // (every page this picture shows him from, or he would come and go with his poses)
   const foot = footing(a, ground);
   const pose = a.seq && a.seq.length ? poseAt(a.seq, t) : null;
   const sc = (a.scale ?? 1) * (pose?.sc ?? 1);
@@ -649,12 +650,9 @@ export function releaseStoryArt() {
   cardImgs.clear();
 }
 
-/** a story is opening: start fetching its cast's paintings (Pokey, Meeca and Dot's story pages, the story cels) */
-export function warmStoryCast() {
-  warmStoryHero();
-  warmStoryMeeca();
-  warmStoryDot();
-  warmCels();
+/** a story is opening: start fetching the paintings of whoever is in it, in the order they come on, and of nobody else (storyCast.ts; ENG-W6LEAF, 1-1: it was the whole cast every time) */
+export function warmStoryCast(panels: readonly StoryPanel[]) {
+  for (const c of castOf(panels)) if (typeof c === 'number') warmCels([c]); else hdReady([c]);
 }
 
 /** a plate fills the picture (cover), the painting's own floor under the actors; until it has loaded the picture is a dark ground, never another world's scenery */
@@ -951,8 +949,8 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
   // Pokey and Meeca: the painted characters, one engine (moods, moves, ground, shadow)
   if (a.kind === 'milo' && a.portrait) { drawPortrait(ctx, a, w, h, t, ground, scroll); return; }
   // (only their paintings: until those have loaded the picture goes without them, never the old drawn stand-ins)
-  if (a.kind === 'milo') { drawCharacter(ctx, a, POKEY, w, h, t, ground, scroll, 'idle'); return; }
-  if (a.kind === 'daisy' || a.kind === 'daisy_wave') { drawCharacter(ctx, a, MEECA, w, h, t, ground, scroll, a.kind === 'daisy_wave' ? 'scaredwave' : 'happy'); return; }
+  if (a.kind === 'milo') { drawCharacter(ctx, a, POKEY, w, h, t, ground, scroll, REST.milo); return; }
+  if (a.kind === 'daisy' || a.kind === 'daisy_wave') { drawCharacter(ctx, a, MEECA, w, h, t, ground, scroll, REST[a.kind]); return; }
   if (a.kind === 'boss' && a.seq && drawBossPerformer(ctx, a, w, h, t, ground, scroll)) return;
   const foot = footing(a, ground);
   const dx = actorDx(a, t, w);
@@ -987,7 +985,7 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
         c.scale(1.3, 1.3);
         // the General in a story is the grieving grandfather in his greatcoat (the story cels), not the stage's war-look sprite; his cards
         // were painted from that sprite's frames, at its scale (0.72 world units to its pixel)
-        if (a.world === 10) return drawCel(c, `gn.card_${a.beaten ? 'fallen' : a.angry ? 'roar' : 'idle'}`, 0, 0, 0.72, 1);
+        if (a.world === 10) return drawCel(c, generalCard(a), 0, 0, 0.72, 1);
         return drawPaintedCardBoss(c, a.world ?? 1, !!a.angry, !!a.beaten);
       };
       // (only the painted guardian, never the old drawn stand-in: on a slow phone that showed the General as a tin robot; until the
@@ -1315,7 +1313,7 @@ function drawLineup(ctx: CanvasRenderingContext2D, w: number, h: number, t: numb
     drawSilhouette(ctx, (c) => {
       c.translate(0, 24);
       c.scale(1.3, 1.3);
-      if (i === 9) drawCel(c, 'gn.card_idle', 0, 0, 0.72, 1);
+      if (i === 9) drawCel(c, generalCard(), 0, 0, 0.72, 1);
       else drawPaintedCardBoss(c, i + 1, false, false);
     }, 0.9, i === 9 ? '#2a0a14' : '#0b1024');
     ctx.restore();

@@ -7,8 +7,8 @@
  */
 import { DOT_ATLAS_SIZE, DOT_FRAMES, type DotFrame } from './dotAtlasData.ts';
 import { trackAtlas } from './atlasLoader.ts';
-import { hdPage, warmHd, type HdSet } from './storyHd.ts';
-import { HD_DOT, HD_DOT_FRAMES, HD_DOT_PAGES } from './storyHdData_dot.ts';
+import { hdKey, hdPage } from './storyHd.ts';
+import { HD_DOT, HD_DOT_FRAMES } from './storyHdData_dot.ts';
 import { drawSheet } from './sheetBake.ts';
 
 export const DOT_ATLAS_URL = new URL('../assets/characters/dot-atlas.webp', import.meta.url).href;
@@ -94,11 +94,8 @@ export function drawDotFrame(ctx: CanvasRenderingContext2D, name: string, x: num
   return true;
 }
 
-/** her story paintings (storyHd.ts): every frame repainted at HD times its old size, for the story pictures */
-const HD_SET: HdSet = { hd: HD_DOT, pages: HD_DOT_PAGES, frames: HD_DOT_FRAMES };
-export function warmStoryDot() {
-  warmHd('dot', HD_SET);
-}
+/** the page of her story paintings a pose is on (storyHd.ts: every frame repainted at HD times its old size, for the story pictures) */
+export const dotPage = (pose: DotPose): string | undefined => { const f = HD_DOT_FRAMES[poseFrame(pose, 0)]; return f ? hdKey('dot', f) : undefined; };
 /** drawDotFrame from her story paintings (`k` still canvas pixels per pixel of the old frame); false while they load */
 export function drawDotStoryFrame(ctx: CanvasRenderingContext2D, name: string, x: number, y: number, k: number, face: -1 | 1, tilt = 0): boolean {
   const f = DOT_FRAMES[name];
