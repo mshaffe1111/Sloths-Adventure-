@@ -27,6 +27,10 @@ for (const [way, width, height] of [['upright', 412, 785], ['sideways', 844, 390
   const [x, y] = await mid(['.jr-tile:nth-child(3)']); let went = 0;
   await count('a scroll that begins on a tile', false, async () => { await p.evaluate(() => { const m = [...document.querySelectorAll('.mf-page')].pop(); m.scrollTop = 0; }); await p.waitForTimeout(200); await send('touchStart', [[x, y, 1]]); for (let i = 1; i < 9; i++) { await send('touchMove', [[x, y - 14 * i, 1]]); await p.waitForTimeout(16); } await send('touchEnd', []); await p.waitForTimeout(300); went += (await p.evaluate(() => [...document.querySelectorAll('.mf-page')].pop().scrollTop)) > 40; });
   console.log(`${went === +N ? 'ok ' : 'NO '} ${way}: and the page scrolled ${went} of ${N}`); bad += went !== +N; await p.evaluate(() => { [...document.querySelectorAll('.mf-page')].pop().scrollTop = 0; }); await p.waitForTimeout(400); await count('a tile of that page, tapped', true, async () => tap(await mid(['.jr-tile:nth-child(2)'])));
+  // the story's own buttons: he walks into the exit with his thumb down, and it is still there
+  await p.evaluate(() => window.__story('2-1', 'world_story')); await p.locator('.sp-next').waitFor(); await p.waitForTimeout(900);
+  for (const [name, q] of [["a story's Next", ['.sp-next']], ["a story's Skip", ['.sp-skip']]]) { const at = await mid(q); await count(`${name}, one finger alone`, true, () => tap(at));
+    await count(`${name}, another finger lying on the glass`, true, async () => { await send('touchStart', [LIES]); await p.waitForTimeout(40); await send('touchStart', [LIES, [...at, 1]]); await p.waitForTimeout(60); await send('touchEnd', [[...at, 1]]); await p.waitForTimeout(40); await send('touchEnd', [LIES]); }); }
   await p.context().close();
 }
 await b.close(); srv.close(); console.log(bad ? `${bad} NOT as it should be` : 'PASS'); process.exitCode = bad ? 1 : 0;
