@@ -96,7 +96,7 @@ async function walk(save, way, which) {
       if (t === 'About') { await press('.ab-link', 0); await shot('about our story'); await esc(); await press('.ab-link', 1); await shot('about games'); await esc(); await press('.st-btn:has-text("New")'); await shot('whats new'); await esc(); } } });
   await part('howto', async () => { await load(); await press('.ttl-leaf:has-text("How to Play")');
     for (const [i, ch] of (await tabs()).entries()) { await press(tabBy(ch)); await shot(`howto ${ch}`); if (!(await has('.jr-tile'))) continue;
-      const open = '.jr-tile:not(.locked)', shut = '.jr-tile.locked'; if (await has(open)) { await press(open); await shot(`howto ${ch} page`); await esc(); } if (i < 2 && (await has(shut))) { await press(shut); await shot(`howto ${ch} page to come`); await esc(); } } });
+      const open = '.jr-tile:not(.locked)', shut = '.jr-tile.locked'; if (await has(open)) { await press(open); await shot(`howto ${ch} page`); const on = '.mf-foot .ui-btn-gold:not([disabled])'; for (let n = 2; n < 30 && (await has(on)); n++) { await press(on); await shot(`howto ${ch} page ${n}`); } await esc(); } if (i < 2 && (await has(shut))) { await press(shut); await shot(`howto ${ch} page to come`); await esc(); } } });
   await part('map', async () => { await load(); if (save === 'new') { await press('.ttl-leaf', 0); if (await has('.mp-card')) { await shot('mode pick'); await press('.mp-row button', 1); } } else await press('.ttl-leaf', 0);
     await p.locator('.wm-head').waitFor(); await shot('map here'); await press('.wm-name'); await shot('map worlds'); await esc();
     if (await has('.ttl-token[aria-label="Settings"]')) { await press('.ttl-token[aria-label="Settings"]'); await shot('map settings'); await esc(); }
