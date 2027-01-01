@@ -1,12 +1,12 @@
 """The group photograph in src/assets/front/scene.json (set "group", the pages "played" and "done"), out of ART-W6's places.json (reference/art/front-page/group/): who stands where and when is his,
-what moves, Flicker and the snail are the page's.   python3 tools/art/front/group.py <his places.json>"""
+what moves, and the snail, are the page's. (Flicker is not here: by day, 20 px high, he read as a nut hanging in the air.)   python3 tools/art/front/group.py <his places.json>"""
 import json, sys
 from PIL import Image
 A = 'src/assets/front/'; P = json.load(open(sys.argv[1])); J = json.load(open(A + 'scene.json'))
 MOVE = {'g-eagle': ('drift', 3, 6.5), 'g-chick': ('drift', 1.5, 3.3), 'g-croc': ('breath', .01, 2.7), 'g-croc-side': ('breath', .01, 2.7), 'g-monarch': ('drift', 2.5, 4.2), 'g-dot': ('drift', 2, 2.2), 'g-cat': ('breath', .012, 2.8), 'g-otter': ('breath', .008, 3.4), 'g-grandpa': ('breath', .006, 3.8), 'g-snake': ('breath', .015, 3), 'g-bloom': ('sway', 1.5, 4), 'g-bud': ('sway', 1, 4.6), 'g-pair': ('breath', .006, 2.9)}
 wide = lambda pic, h: round(h * (lambda s: s[0] / s[1])(Image.open(f'{A}{pic}.webp').size), 1)
-OWN = {'up': [{'pic': 'flicker', 'x': 392, 'y': 399, 'h': 21, 'from': '6-5', 'move': 'drift', 'by': 4, 'secs': 3.1}, {'pic': 'snail', 'h': 12, 'steps': [[round(320 + 2.6 * i, 1), 573] for i in range(10)]}],
-       'side': [{'pic': 'flicker', 'x': 468, 'y': 224, 'h': 19, 'from': '6-5', 'move': 'drift', 'by': 4, 'secs': 3.1}, {'pic': 'snail', 'h': 11, 'steps': [[336 + 5 * i, 377] for i in range(10)]}]}
+OWN = {'up': [{'pic': 'snail', 'h': 12, 'steps': [[round(320 + 2.6 * i, 1), 573] for i in range(10)]}],
+       'side': [{'pic': 'snail', 'h': 11, 'steps': [[336 + 5 * i, 377] for i in range(10)]}]}
 def one(l):
     o = {'pic': l['pic'], 'x': l.get('x', 0), 'y': l.get('y', 0), 'h': l['h'], 'w': wide(l['pic'], l['h']), 'z': 'mid'}
     if l.get('ground'): o['to'] = 'ground'
