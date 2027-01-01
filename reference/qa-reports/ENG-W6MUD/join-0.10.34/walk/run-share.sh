@@ -14,8 +14,8 @@ git -C "$T" checkout -q -f --detach "$H" || { echo "THE TREE IS NOT WHOLE (room 
 L=$OUT/list-$N; : > "$L"; while read -r f; do [ -n "$f" ] || continue; [ -e "$T/$f" ] && echo "$f" >> "$L" || echo "not in this tree, left out: $f"; done < "$HERE/share-$N.txt"
 echo "tree $(git -C "$T" rev-parse HEAD), $(git -C "$T" status --short | wc -l) changed files, share $N: $(wc -l < "$L") files; room: $(df -h "$OUT" | tail -1 | awk '{print $4}')"
 [ -n "$ONLY" ] && exit 0
-cd "$T"; R=$OUT/share-$N.tsv; : > "$R"; export OUT R
-one() { l=$OUT/logs/$(echo "$1" | tr / _).log; t=$(date +%s); timeout 5400 npx tsx --test "$1" > "$l" 2>&1; c=$?; printf '%s\t%s\t%s\t%s\n' "$c" "$1" "$(grep -c '^not ok' "$l")" "$(( $(date +%s) - t ))" >> "$R"; [ $c = 0 ] && rm -f "$l"; }
+cd "$T"; R=$OUT/share-$N.tsv; : > "$R"; export OUT R N; : > "$OUT/skipped-$N.txt"
+one() { l=$OUT/logs/$(echo "$1" | tr / _).log; t=$(date +%s); timeout 5400 npx tsx --test "$1" > "$l" 2>&1; c=$?; printf '%s\t%s\t%s\t%s\n' "$c" "$1" "$(grep -c '^not ok' "$l")" "$(( $(date +%s) - t ))" >> "$R"; grep -hiE "^ *(not )?ok .*# (SKIP|TODO)" "$l" | sed "s|^|$1: |" >> "$OUT/skipped-$N.txt"; [ $c = 0 ] && rm -f "$l"; }
 export -f one; TZ=America/New_York date '+started %-I:%M %p'
 xargs -a "$L" -P "$J" -I{} bash -c 'one "$1"' _ {}
-TZ=America/New_York date '+ended %-I:%M %p'; echo "$(wc -l < "$R") of $(wc -l < "$L") run; red:"; grep -v '^0' "$R" || echo none
+TZ=America/New_York date '+ended %-I:%M %p'; echo "$(wc -l < "$R") of $(wc -l < "$L") run; red:"; grep -v '^0' "$R" || echo none; echo "skipped or to do inside green files:"; grep . "$OUT/skipped-$N.txt" || echo none

@@ -6,8 +6,8 @@ Frozen when the lead says "closed"; the candidate with two late rows is 53e6c8f9
 | Share | Who | Files | Result |
 |---|---|---|---|
 | 1 | DIRECT-61 | 224 | runs |
-| 2 | DIRECT-63 | 225 | runs |
-| 3 | ENG-W5F | 225 | runs |
+| 2 | DIRECT-63 | 225 | 225 green, 7:25 to 7:50 PM |
+| 3 | ENG-W5F | 225 | 225 green, 7:25 to 7:52 PM |
 | 4 | ENG-W6LIGHTS | 225 | runs; seedlist.test red on a full disk, 16 of 16 with room |
 | 5 | ENG-W6HERD | 226 | 226 green, 7:25 to 7:45 PM |
 | 6 | ENG-W5D | 225 | runs |
