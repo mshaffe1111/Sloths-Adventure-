@@ -2,7 +2,7 @@
  * The fun validator on World 1 (fun-validator, PLAN-TO-80 Phase A.1): every check, every layout, one page per stage and an overview.
  *   npx tsx tools/validate/world1.ts [--stages 1-1,1-7] [--layouts 16] [--play 3] [--clumsy 20] [--out reference/qa-reports/validator]
  * Structure checks run on layouts 1..--layouts, Normal and Easy, with World 1 in order each time (similarity and "nothing new" need the
- * stages before). Play checks (the hold-right probes, the first-timer bot, the clumsy thumb) run on layouts 1..--play.
+ * stages before). Play checks (the run-and-hop probes, the first-timer bot, the clumsy thumb) run on layouts 1..--play.
  * Writes <out>/<id>.html (one page per stage), <out>/index.html (the overview) and <out>/world1.json (every number).
  */
 import fs from 'node:fs';
@@ -87,10 +87,10 @@ function playFlags(id: string): Flag[] {
   const nb = o.branches.filter((b) => b.setting === 'normal');
   const runs = nb.flatMap((b) => b.v).filter((r) => r.verdict !== 'not judged');
   const outrun = runs.filter((r) => r.outrun);
-  if (outrun.length) out.push({ rule: 'branches outrun', what: `${outrun.length} of ${runs.length} judged runs of breaking branches crossed by just holding right, none giving way under him (layouts 1-${PLAY}, Normal)`, x: Math.round(outrun[0].run.x0), source: 'PLAN-TO-80 A.2, STAGE-RULES §0.2' });
+  if (outrun.length) out.push({ rule: 'branches outrun', what: `${outrun.length} of ${runs.length} judged runs of breaking branches crossed running and hopping on, none giving way under him (layouts 1-${PLAY}, Normal)`, x: Math.round(outrun[0].run.x0), source: 'PLAN-TO-80 A.2, STAGE-RULES §0.2' });
   for (const e of o.eagle.filter((q) => q.setting === 'normal' && q.layout === 1 && !q.portrait)) {
     const z = e.v.zones.filter((q) => q.outrun);
-    if (z.length) out.push({ rule: 'eagle outrun', what: `${z.length} of ${e.v.zones.length} watched stretches crossed unhurt by just holding right, never hiding (layout 1, sideways, 6 starts in its rhythm)`, x: z[0].x0, source: 'PLAN-TO-80 A.2, research §6' });
+    if (z.length) out.push({ rule: 'eagle outrun', what: `${z.length} of ${e.v.zones.length} watched stretches crossed unhurt running and hopping on, never hiding (layout 1, sideways, 6 starts in its rhythm)`, x: z[0].x0, source: 'PLAN-TO-80 A.2, research §6' });
     // (where it hurts, was the hit warned: half a second of screech and shadow before the sweep, half a second from being found to the hit)
     const hl = e.v.zones.flatMap((q) => q.hitLeads.map((h) => ({ ...h, x0: q.x0 })));
     const cold = hl.filter((h) => !h.warned);
@@ -122,17 +122,17 @@ function playFlags(id: string): Flag[] {
   return out;
 }
 
-const FAMILIES = ['variety', 'repeats', 'dead walking', 'pacing', 'a miss costs', 'padding', 'tempo', 'something new', 'hazards matter', 'fair and seen'] as const;
+const FAMILIES = ['variety', 'repeats', 'dead walking', 'pacing', 'a miss costs', 'tempo', 'something new', 'hazards matter', 'fair and seen'] as const;
 type Family = (typeof FAMILIES)[number];
 /**
- * the validator's score, 0-100: ten families of checks at 10 points each (a measuring stick, not a fun rating). No free points (the
+ * the validator's score, 0-100: nine families of checks at 10 points each (a measuring stick, not a fun rating). No free points (the
  * quality supervisor, 11-04): a stage with no hazard scores 0 on "hazards matter" (Matt's complaint is that nothing bites); a family that
  * could not be judged (the bot never played the stage through; "something new" on a world's first stage, its baseline) is left out of the
  * total, which is then scaled to 100, and the page names it. A world's first stage has no stage before it, so its variety is read inside
  * it: distinct moves (5 or more for full marks) and the longest run of one move.
  */
 /**
- * each hazard kind on a stage and the share of its judged tries that bit (score.ts): the breaking branches by the hold-right runs on
+ * each hazard kind on a stage and the share of its judged tries that bit (score.ts): the breaking branches by the run-and-hop runs on
  * every played layout (Normal), the eagle by its stretches on layout 1 sideways, the chase by the first-timer's runs (0 when its collapse
  * is outrun or unseen)
  */
@@ -182,7 +182,6 @@ function score(ev: StageEval, pf: Flag[]): Score {
     'dead walking': clamp(10 - f('dead walk')),
     pacing: clamp(10 - 2.5 * f('pacing')),
     'a miss costs': clamp(nothing <= 0.8 ? 10 : ((1 - nothing) / 0.2) * 10),
-    padding: clamp(10 - (ev.padding && ev.padding.finishShare >= 0.5 ? 5 : 0) - 2.5 * (ev.padding?.repeats.length ?? 0)),
     tempo: clamp(ev.tempo.hurry && ev.tempo.patience ? 10 : ev.tempo.hurry || ev.tempo.patience ? 5 : 0),
     'something new': first ? null : newScore(adds, ev.quick, dead, present),
     'hazards matter': hazardsScore(present, reads),
@@ -220,7 +219,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 /**
  * What the goal adds, in plain words (the quality supervisor, 11-04: "Holding right alone asks X of Y" said nothing a reader could check).
  * It compares two routes the inspector traces: the goal route (through the goal's pickups, animals or cages) and the shortest way to the
- * shrine that skips the goal (eraRoll.ts pickRoute, quick). It is not a hold-right run; that is the hazards' probe (play.ts).
+ * shrine that skips the goal (eraRoll.ts pickRoute, quick). It is not a run-and-hop run; that is the hazards' probe (play.ts).
  */
 function quickLine(ev: StageEval): string {
   const q = ev.quick.length, n = ev.str.length;
@@ -267,7 +266,7 @@ function page(id: string, base: string, score0: Score, pf: Flag[]): string {
 <div class="card">${quickLine(ev)}</div>
 ${o?.clumsy && !o.clumsy.runs.some(played) ? `<div class="card flag"><b>The clumsy thumb is not running on this stage:</b> 0 of ${o.clumsy.runs.length} runs played through (the bot is put further on at spots it can't do: a measuring-tool defect, D15, raised with bot-fix). Its jump table below is empty, not passed.</div>` : ''}
 <div class="card"><span class="score">${total}</span><span class="mut"> / 100 validator score${score0.out.length ? ` (out of ${FAMILIES.length - score0.out.length} families judged, scaled to 100; left out: ${score0.out.join(', ')})` : ''}</span>
-<p class="mut">A measuring stick, not a fun rating: ten families of checks at 10 points each. Each family's rule is listed under "How it is scored".</p>
+<p class="mut">A measuring stick, not a fun rating: nine families of checks at 10 points each. Each family's rule is listed under "How it is scored".</p>
 <table>${fam}</table></div>
 <h2>What it asks, in order</h2>
 <div class="card"><div>${moveSpan(ev.str)}</div><p class="mut">${ev.str.length} moves in ${ev.total} s on the goal route (the shortest way to the shrine, skipping the goal: ${ev.quick.length} moves). Letters: ${Object.entries(MOVE_NAMES).filter(([k]) => ev.str.includes(k)).map(([k, v]) => `<b>${k}</b> ${esc(v)}`).join(', ')}.</p>
@@ -287,14 +286,14 @@ ${flags.map((f, k) => `<div class="flag"><b>${esc(f.rule)}</b>: ${esc(f.what)}${
 <div class="card">${clumsy}</div>
 <h2>What it is made of</h2>
 <div class="card"><table>${mechRows}</table><p class="mut">The six things (§0b.5): ${ev.six.join(', ')}; pairs ${ev.pairs.length}. New in World 1 order: ${adds ? `moves ${adds.moves.join(' ') || 'none'}, pairs ${adds.pairs.join(', ') || 'none'}, ${adds.grams} new 3-move runs` : '-'}.${adds && id !== W1[0] ? (() => { const hr = hazardReads(ev, pf); const c = newThatCounts(adds, ev.quick, deadKinds(hr.reads), hr.present); return ` Of those, counted as new (the way to the shrine needs it, and a hazard bites): moves ${c.moves.join(' ') || 'none'}, pairs ${c.pairs.join(', ') || 'none'}.`; })() : ''}
-Finish: ${ev.padding ? `${Math.round(ev.padding.finishShare * 100)}% of the stage, pieces ${esc(ev.padding.pieces.join(', '))}` : '-'}. Tempo: ${ev.tempo.hurry} hurry, ${ev.tempo.patience} patience beats. Animal-free route: ${Math.round(ev.enemies.freeShare * 100)}%.</p></div>
+Tempo: ${ev.tempo.hurry} hurry, ${ev.tempo.patience} patience beats. Animal-free route: ${Math.round(ev.enemies.freeShare * 100)}%.</p></div>
 <h2>How it is scored</h2>
 <div class="card mut"><ul>
 <li>variety: 10 at 45% alike or less to the stage before or any earlier one, falling to 0 at 100% alike; alike is the more alike of its moves and its look (pieces and art), so a stage is only as fresh as its most repeated side.</li>
 <li>repeats: minus 2 per repeated 3-4 move run. dead walking: minus 1 per walk over 2.5 s. pacing: minus 2.5 per pacing flag.</li>
-<li>a miss costs: 10 while at most 80% of beats are free retries, falling to 0 when all are. padding: minus 5 for a finish over half the stage, minus 2.5 per piece laid three times or more.</li>
+<li>a miss costs: 10 while at most 80% of beats are free retries, falling to 0 when all are.</li>
 <li>tempo: 10 for both hurry and patience, 5 for one, 0 for neither. something new: 10 for a new move or pairing that counts (a move counts where the shortest way to the shrine needs it and, if a hazard, it bites; a pairing counts unless it is made of a hazard that never bites), 3 for only new runs of old moves, 0 for nothing.</li>
-<li>hazards matter: 0 with no hazard at all; else 10 x the share of tries each hazard bites, averaged over its kinds (an outrun or unseen hazard bites on none). Breaking branches: their hold-right runs, Normal, every played layout ("not judged" runs left out). The eagle: its stretches, layout 1 sideways. The chase: 0 when outrun or unseen. fair and seen: minus 2 per clumsy-thumb, unseen-landing or unwarned-eagle flag, minus 1 per animal by a landing; left out when the bot never played the stage through.</li><li>variety on a world's first stage: 10 x (distinct moves / 5, at most 1) x (1 - its longest run of one move / its moves). something new: left out on a world's first stage.</li><li>The total: the judged families' points over their maximum, scaled to 100. No neutral points for an empty or unjudged family.</li>
+<li>hazards matter: 0 with no hazard at all; else 10 x the share of tries each hazard bites, averaged over its kinds (an outrun or unseen hazard bites on none). Breaking branches: their run-and-hop runs, Normal, every played layout ("not judged" runs left out). The eagle: its stretches, layout 1 sideways. The chase: 0 when outrun or unseen. fair and seen: minus 2 per clumsy-thumb, unseen-landing or unwarned-eagle flag, minus 1 per animal by a landing; left out when the bot never played the stage through.</li><li>variety on a world's first stage: 10 x (distinct moves / 5, at most 1) x (1 - its longest run of one move / its moves). something new: left out on a world's first stage.</li><li>The total: the judged families' points over their maximum, scaled to 100. No neutral points for an empty or unjudged family.</li>
 </ul></div>
 </body></html>`;
 }
@@ -352,7 +351,7 @@ if (W1.every((id) => ONLY.includes(id))) {
 <div class="card"><table class="grid"><tr><th>stage</th>${W1.map((id) => `<th><a href="${id}.html">${id}</a></th>`).join('')}</tr>
 <tr><td><b>validator score</b></td>${W1.map((id) => `<td><b>${scores[id]?.total ?? ''}</b></td>`).join('')}</tr>${famRows}</table>
 <p><b>It measures structure, not delight.</b> Matt calls 1-1 the best of World 1; the validator ranks it ${[...W1].sort((a, b) => (scores[a]?.total ?? 0) - (scores[b]?.total ?? 0)).indexOf('1-1') + 1 === 2 ? 'second lowest' : `#${[...W1].sort((a, b) => (scores[b]?.total ?? 0) - (scores[a]?.total ?? 0)).indexOf('1-1') + 1} of 9`}. That is where the stick and the player disagree: a first stage's freshness, its look and its lessons are not in these checks. Read the flags for what to fix, not the score as how much fun it is.</p>
-<p class="mut">A measuring stick, not a fun rating: ten families of checks at 10 points each (each stage's page says how). Average ${Math.round(W1.reduce((a, id) => a + (scores[id]?.total ?? 0), 0) / W1.length)}.</p></div>
+<p class="mut">A measuring stick, not a fun rating: nine families of checks at 10 points each (each stage's page says how). Average ${Math.round(W1.reduce((a, id) => a + (scores[id]?.total ?? 0), 0) / W1.length)}.</p></div>
 <h2>How alike the stages play (move 3-grams, layout 1; % alike)</h2>
 <div class="card">${grid}<p class="mut">Orange over 45% (too close for neighbours), red over 55% (too close for any two stages of a world): research §1, the quality supervisor.</p></div>
 <h2>How alike the stages look (the builder's pieces and the art on the ground, layout 1; % alike)</h2>

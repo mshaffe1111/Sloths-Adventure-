@@ -134,6 +134,14 @@ export class UnpricedPiece extends Error {
     this.name = 'UnpricedPiece';
   }
 }
+/** NOT READ: the way-finder found no way through this level (route.ts `failed`), or found one and there is nothing on it the meter knows, so there is no number. Till 12-31 it answered 0 for both, which reads as
+ *  the easiest of all (the lead: "not read", never 0; 4-3, 4-9 and 5-6 by the first, 8-4 and most guardians by the second) */
+export class NotRead extends Error {
+  constructor(id: string, setting: Setting, seed: number, why: string, /** what it is made of can still be said: the coverage gate asks only that */ readonly pieces: string[]) {
+    super(`not read: ${id} ${setting} seed ${seed}: ${why}, so the meter has no number for it`);
+    this.name = 'NotRead';
+  }
+}
 /** a piece with no channel: the price it had before the gate (`was`) if it is on the known list, else a refusal */
 export function unpriced(piece: string, where: string, was: number): { bits: number; note: string } {
   const k = KNOWN_UNPRICED.get(piece);
@@ -1379,6 +1387,8 @@ export function scoreStage(id: string, setting: Setting, seed: number, seen: Map
   // (the typical player's time, stageTime.ts; never under the route's own clock: the model reads about 1 s on 4-3, 11-12)
   const minutes = Math.max(modelStage(st, MODEL_TYPICAL).total, br.total) / 60;
   const { points, mean, peak } = combine(out, minutes, seen);
+  if (route.traced === 'failed' || !out.length)
+    throw new NotRead(id, setting, seed, route.traced === 'failed' ? 'no way found through it (tools/inspect/route.ts)' : 'a way was found, and nothing on it that it can price', piecesUsed(st, route, br.beats, !!fp));
   const count: Record<string, number> = {};
   for (const c of out) count[c.kind] = (count[c.kind] ?? 0) + 1;
   return {
@@ -1480,7 +1490,7 @@ if (process.argv[1] && process.argv[1].endsWith('score.ts')) {
       const seen = new Map<string, number>();
       for (const id of stages) {
         // (a stage the route or the build cannot do is named, not hidden: it scores nothing and says why)
-        try { rows.push(scoreStage(id, setting, seed, seen)); } catch (err) { console.log(`${id} ${setting} seed ${seed}: NOT SCORED (${String(err).slice(0, 160)})`); }
+        try { rows.push(scoreStage(id, setting, seed, seen)); } catch (err) { console.log(err instanceof NotRead ? `${String((err as Error).message).replace('not read', 'NOT READ')}` : `${id} ${setting} seed ${seed}: NOT SCORED (${String(err).slice(0, 160)})`); }
       }
     }
   }

@@ -127,6 +127,8 @@ function holes(H: ThornbarkRoom): Pt[][] {
     if (thru) p.push([R.x + 30, y0 - 3], [R.x + 74, y0 - 11], [end - 46, y0 - 8], [end - 8, y0 + 5], [end + 24, y0 + 19], [end + 110, y0 + 30]);
     else { if (top - R.x > 50) p.push([R.x + (top - R.x) * 0.3, y0 - 2], [R.x + (top - R.x) * 0.66, y0 - 5]); p.push([top - 13, y0 + 3], [top - 1, y0 + 15]); for (let k = r; k >= a; k--) { const y = R.floor - (k + 1) * h; if (k < r) p.push([X(k) - 9 + 9 * some(k + 40), y + 8]); p.push([X(k) + 2 + 9 * some(k), y + h * 0.5]); } }
     if (low) p.push([thru ? end + 110 : X(a) - 2, R.floor + 14], [R.x - 110, R.floor + 14]); else p.push([X(a) - 10, y1 - 5], [R.x + (X(a) - R.x) * 0.45, y1 + 3], [R.x - 4, y1 - 4], [R.x - 34, y1 - 14], [R.x - 110, y1 - 22]);
+    // (a hole that begins opens from its middle, and one that closes goes into it: the whole of it, 130 px high, was there from one picture to the next: the jump test, 12-31)
+    const q = Math.max(...H.tall.slice(a, r + 1)), mid = low ? R.floor + 14 : (y0 + y1) / 2; if (q < 1) for (const o of p) o[1] = mid + (o[1] - mid) * q;
     out.push(p);
   }
   return out;
@@ -146,7 +148,7 @@ function hedge(c: Ctx, H: ThornbarkRoom, t: number, red: number, back: boolean) 
     c.lineCap = c.lineJoin = 'round'; c.save(); c.beginPath(); c.rect(R.x - 12, R.floor - 700, end - R.x + 20, 703); c.clip(); for (const p of O) { c.strokeStyle = C.rim; c.lineWidth = 5; c.beginPath(); rim(c, p); c.stroke(); } c.restore();
     for (let r = 0; r < R.high; r++) {
       const y = R.floor - (r + 1) * h, deep = H.round === 1 ? H.way.depth(r) : it.depth[r], taste = r === 1 && deep === 0 && H.round === 0, x0 = R.x + H.shown[r] * w + 2; if (!(deep > 0 || taste) || x0 >= end - 4) continue;
-      for (let i = 0; i < (taste ? 1 : 2); i++) { const d = 11 + 4 * some(r * 5 + i + 60), yy = y + (taste ? 27 : 13 + i * 20), cx = x0 - d * 0.6 + (i ? 1 : -1); c.fillStyle = C.rim; c.beginPath(); c.arc(cx, yy, d + 2, -1.2, 1.2); c.fill(); c.strokeStyle = '#98a468'; c.lineWidth = 2.6; c.beginPath(); c.arc(cx, yy, d - 1, -0.9, 0.9); c.stroke(); }
+      for (let i = 0; i < (taste ? 1 : 2); i++) { const d = (11 + 4 * some(r * 5 + i + 60)) * (taste ? 1 : H.tall[r]), yy = y + (taste ? 27 : 13 + i * 20), cx = x0 - d * 0.6 + (i ? 1 : -1); c.fillStyle = C.rim; c.beginPath(); c.arc(cx, yy, d + 2, -1.2, 1.2); c.fill(); c.strokeStyle = '#98a468'; c.lineWidth = 2.6; c.beginPath(); c.arc(cx, yy, Math.max(0, d - 1), -0.9, 0.9); c.stroke(); }
       const up = H.round === 0 && it.barred(r) && !taste ? Math.min(1, red * 1.6) : 0; if (up > 0.05) for (let i = 0; i < 3; i++) { const q = r * 7 + i; spike(c, x0 + 1 + 9 * some(q + 80), y + 7 + i * 13 + 6 * some(q + 90), Math.PI + (some(q + 100) - 0.5) * 1.1 + Math.sin(t * 40 + i) * 0.04, (20 + 26 * some(q + 110)) * up, 4 + 2.5 * some(q + 120)); }
     }
     // (and those round the hole bristle, on the side he stands)
@@ -219,10 +221,10 @@ function vine(c: Ctx, pts: ReadonlyArray<readonly [number, number]>, w: number, 
 }
 /** what he has bitten off lies by the old roots, more with each bite; and in round three that same heap stands up against him */
 function heap(c: Ctx, H: ThornbarkRoom, t: number) {
-  const [x0] = H.row.hedge.roots, y = H.row.hedge.floor, end = H.end >= 0 ? Math.min(1, H.end / 1.4) : 0, up = H.risen * (1 - end), L = H.lash, angry = L.mood === 'red' ? 1 : 0, eaten = H.round === 0 ? Math.min(1, H.it.bites / 14) : 1; if (eaten <= 0 && up <= 0) return;
+  const [x0] = H.row.hedge.roots, y = H.row.hedge.floor, end = H.end >= 0 ? Math.min(1, H.end / 1.4) : 0, up = H.risen * (1 - end), L = H.lash, angry = L.mood === 'red' ? 1 : 0, eaten = H.heaped; if (eaten <= 0 && up <= 0) return;
   // (first the long ones, behind the heap)
-  if (up > 0.02) for (let i = 0; i < 6; i++) { const h = [150, 236, 96, 188, 128, 74][i] * up * (1 - 0.08 * Math.min(6, L.n)) * (L.mood === 'last' ? 0.62 - 0.14 * L.bites : L.mood === 'paw' || L.mood === 'done' ? 0.25 : 1), b = x0 - 20 + i * 22, pts: Array<[number, number]> = []; for (let j = 0; j <= 9; j++) { const u = j / 9; pts.push([b + Math.sin(u * 3 + i) * 16 + Math.sin(t * (angry ? 9 : 1.6) + i + u * 3) * (angry ? 7 : 4) * u + u * u * (L.mood === 'last' ? -30 - 18 * L.bites : 26), y - h * Math.sin(u * 2.2)]); } vine(c, pts, [13, 17, 9, 14, 12, 8][i], true); }
-  const k = K * (0.24 + 0.2 * eaten + 0.32 * up) * (up > 0 ? 1 - 0.05 * Math.min(7, L.n) : 1); c.save(); c.translate(x0 + 34 + 8 * up + (angry ? Math.sin(t * 40) * 1.5 : 0), y + 5); put(c, 'heap', k, k * (0.8 + 0.2 * eaten)); c.restore();
+  if (up > 0.02) for (let i = 0; i < 6; i++) { /* (one after the other) */ const v = (up - 0.05 * i) / (1 - 0.05 * i); if (v < 0.02) continue; const h = [150, 236, 96, 188, 128, 74][i] * v * (1 - 0.08 * Math.min(6, L.n)) * (L.mood === 'last' ? 0.62 - 0.14 * L.bites : L.mood === 'paw' || L.mood === 'done' ? 0.25 : 1), b = x0 - 20 + i * 22, pts: Array<[number, number]> = []; for (let j = 0; j <= 9; j++) { const u = j / 9; pts.push([b + Math.min(1, v * 3) * (Math.sin(u * 3 + i) * 16 + Math.sin(t * (angry ? 9 : 1.6) + i + u * 3) * (angry ? 7 : 4) * u + u * u * (L.mood === 'last' ? -30 - 18 * L.bites : 26)), y - h * Math.sin(u * 2.2)]); } vine(c, pts, [13, 17, 9, 14, 12, 8][i] * Math.min(1, v * 5), true); }
+  const k = K * Math.max(Math.min(1, eaten * 5), up) * (0.24 + 0.2 * eaten + 0.32 * up) * (up > 0 ? 1 - 0.05 * Math.min(7, L.n) : 1); c.save(); c.translate(x0 + 34 + 8 * up + (angry ? Math.sin(t * 40) * 1.5 : 0), y + 5); put(c, 'heap', k, k * (0.8 + 0.2 * eaten)); c.restore();
 }
 /** the thorns will come: their shadow, over the floor as far as they reach; when his arm stands in it, only so far, and behind it it is warm */
 function lashTells(c: Ctx, H: ThornbarkRoom, t: number) {

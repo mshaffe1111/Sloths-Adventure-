@@ -16,6 +16,7 @@ import { trackAtlas } from './atlasLoader.ts';
 import { BOSS_FX, type FxFrame } from './bossFxData.ts';
 import { TOUCH_FX } from './touchFxData.ts';
 import { drawSheet } from './sheetBake.ts';
+import { glowCopies, glowScaleNow, pickGlow } from './glow.ts';
 
 export const BOSS_FX_URL = new URL('../assets/bosses/boss-fx.webp', import.meta.url).href;
 export const TOUCH_FX_URL = new URL('../assets/bosses/touch-fx.webp', import.meta.url).href;
@@ -116,6 +117,22 @@ function fxCut(name: FxName): HTMLCanvasElement | null {
   return c;
 }
 
+/** the hit spark's warm glow, painted once in halving sizes (glow.ts) */
+const sparkGlows = () => glowCopies('#fff0be', 'orb', 128) as HTMLCanvasElement[];
+/**
+ * A hit spark's brief warm glow, `u` of the way through the spark's life (gone by 0.45), stamped. It made a round gradient every frame for
+ * every spark alive: many hits at once in 10-10's third round went over the draw check's limit (12-31, ENG-W6LEAF).
+ */
+export function sparkGlow(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, u: number): void {
+  if (u >= 0.45) return;
+  const r = size * (0.5 + u);
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalAlpha *= 0.55 * (1 - u / 0.45);
+  ctx.drawImage(pickGlow(sparkGlows(), r * 2 * glowScaleNow(ctx)), x - r, y - r, r * 2, r * 2);
+  ctx.restore();
+}
+
 /**
  * Every particle piece cut (PARTICLE_PIECES) and every water recolour (the dust frames in each PARTICLE_TINTS colour) made now, and each
  * drawn once into a corner of `ctx` (the game's canvas under the title card) and the corner cleared: made and handed to the graphics before
@@ -135,6 +152,7 @@ export function warmFxCuts(ctx: CanvasRenderingContext2D | null): { n: number; b
     if (c) made.push(c);
   }
   // (and the splash of a water that stands in an hour of its own, skyHours.ts)
+  made.push(...sparkGlows());
   const hour = skyHour(), wet = hour && tintedPiece('splash', hour.clear[1], 'color');
   if (wet) made.push(wet);
   if (ctx) {

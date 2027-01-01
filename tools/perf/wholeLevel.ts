@@ -8,8 +8,10 @@
  */
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { statSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { every, readLists, rolled, worldOf, type Lists } from './anyLayout.ts';
 import { rankOf } from '../../src/game/fileRank.ts';
 
@@ -17,16 +19,30 @@ const TOOL = fileURLToPath(new URL('../inspect/waitedFor.ts', import.meta.url)),
 /** a smaller picture is written into the code by the build (vite's assetsInlineLimit): it is no file, and on no list */
 const INLINED = 4096;
 export interface Walked { id: string; setting: string; waited: number; open: string[]; late: Array<{ file: string; at: string }>; /** what reached the screen, and how far along (px; 0: the first view) */ seen: Array<[string, number]>; drawn: number; places: number; away: number; frames: number; bad: number; threw: string }
+/**
+ * The walker, put into a few plain files once for all the levels of a run: each level is a process of its own, and each read some 700 source files anew, 2.2 of its 5 processor seconds (the lead, 12-31: GitHub's times count). Every module
+ * keeps its own address (what it looks for on the disk it finds where it was), and is run when it was run before: 412 answers held side by side: 405 the same to the letter, seven apart only where two runs from the source are apart too (a petal in the wind, which far strip is drawn first)
+ */
+let built: Promise<string> | null = null;
+export function walker(): Promise<string> {
+  return (built ??= (async () => {
+    const { build } = await import('esbuild'), dir = mkdtempSync(join(tmpdir(), 'walk-')); process.on('exit', () => rmSync(dir, { recursive: true, force: true }));
+    await build({ entryPoints: { walk: TOOL }, outdir: dir, outExtension: { '.js': '.mjs' }, bundle: true, splitting: true, format: 'esm', platform: 'node', target: 'node22', logLevel: 'error',
+      plugins: [{ name: 'its own address', setup: (b) => { b.onLoad({ filter: /\.tsx?$/ }, (a) => (a.path.includes('node_modules') ? undefined : { loader: a.path.endsWith('x') ? 'tsx' : 'ts', contents: readFileSync(a.path, 'utf8').replaceAll('import.meta.glob(', 'globalThis.__glob(import.meta.url, ').replaceAll('import.meta.url', JSON.stringify(pathToFileURL(a.path).href)) })); } }] });
+    return join(dir, 'walk.mjs');
+  })());
+}
 /** one level, one setting, in a process of its own: a sheet another level had asked for would hide a miss */
-export function walkLevel(id: string, setting: string, layout = 1, env: Record<string, string> = {}): Promise<Walked> {
+export async function walkLevel(id: string, setting: string, layout = 1, env: Record<string, string> = {}): Promise<Walked> {
+  const tool = await walker();
   return new Promise((ok, no) => {
-    const p = spawn(process.execPath, ['--import', 'tsx', TOOL, id, setting, String(layout)], { cwd: ROOT, env: { ...process.env, ...env } }); let out = '', err = '';
+    const p = spawn(process.execPath, [tool, id, setting, String(layout)], { cwd: ROOT, env: { ...process.env, ...env } }); let out = '', err = '';
     p.stdout.on('data', (q) => { out += q; }); p.stderr.on('data', (q) => { err += q; });
     p.on('close', (c) => { const last = out.trim().split('\n').at(-1) ?? ''; if (c === 0 && last.startsWith('{')) ok(JSON.parse(last) as Walked); else no(new Error(`${id} (${setting}) did not answer: ${err.slice(-600)}`)); });
   });
 }
 /** what the first view draws when nothing has come but what is fetched first, and `also` */
-export function onlyFirst(id: string, setting: string, also: readonly string[] = []): Promise<{ first: string[]; never: string[] }> { return walkLevel(id, setting, 1, { ONLY: ['1', ...also].join(',') }) as unknown as Promise<{ first: string[]; never: string[] }>; }
+export function onlyFirst(id: string, setting: string, also: readonly string[] = [], env: Record<string, string> = {}): Promise<{ first: string[]; never: string[] }> { return walkLevel(id, setting, 1, { ONLY: ['1', ...also].join(','), ...env }) as unknown as Promise<{ first: string[]; never: string[] }>; }
 /** what of `full`, the whole first view, is not there then (his clips stand in for one another, and a petal in the air is where the dice put it) */
 const lacking = (full: readonly string[], got: readonly string[]) => full.filter((f) => !got.includes(f) && !/^(hero\/clips|flora)\//.test(f));
 /** a search that goes on longer than this has met something that comes and goes by itself */
@@ -43,6 +59,11 @@ export async function needs(id: string, setting: string, /** all it draws; witho
     const h = from.length >> 1, one = from.slice(0, h), two = from.slice(h), b = await find([...base, ...one], true, two); return [...(await find([...base, ...b], b.length > 0, one)), ...b];
   };
   try { return await find([], false, a.never); } catch (e) { if (String(e).includes('lost')) { console.log(`${id} (${setting}): ${lacking(full, a.first).join(', ')} is not in its first view with what is fetched first alone, and that is no matter of single files (${looks} looks): not on the list, look at it`); return []; } throw e; }
+}
+/** THE TEST'S QUESTION, two looks at the most: what is in the first view when all has come, and is not when only what is fetched first has. Which file it waits for is the cure's question (needs), not the test's */
+export async function wants(id: string, setting: string, full: readonly string[], a?: { first: string[]; never: string[] }): Promise<string[]> {
+  const q = a ?? (await onlyFirst(id, setting)), l = lacking(full, q.first);
+  return !l.length || lacking(full, (await onlyFirst(id, setting, q.never)).first).some((f) => l.includes(f)) ? [] /* (one that comes and goes: the dice, not a file) */ : l;
 }
 /** so many at a time */
 export async function walkAll(todo: ReadonlyArray<readonly [string, string, number]>, jobs: number, each: (q: Walked) => void): Promise<void> {
@@ -88,13 +109,13 @@ export function behind(L: Lists, q: Pick<Walked, 'id' | 'setting' | 'seen'>): st
 export async function askWorld(world: number): Promise<void> {
   const { test } = await import('node:test'), ids = every().filter((id) => worldOf(id) === world), L = readLists();
   for (const id of ids) test(`${id}: what it opens with is in when the title card goes, and what it asks for further along is on its list; both settings`, { timeout: 600_000 }, async () => {
-    for (const q of await Promise.all((['normal', 'easy'] as const).map((s) => walkLevel(id, s)))) {
+    for (const [q, a] of await Promise.all((['normal', 'easy'] as const).map((s) => Promise.all([walkLevel(id, s), onlyFirst(id, s)])))) {
       assert.deepEqual([q.bad, q.threw], [0, ''], `${id} (${q.setting}): a frame could not be drawn, so nothing was asked of it`);
       assert.deepEqual(q.open, [], `${id} (${q.setting}): asked for under the title card, and not waited for`);
       assert.deepEqual(q.late.filter((l) => l.at === FIRST).map((l) => l.file), [], `${id} (${q.setting}): in his first view, and first asked for after the title card had gone`);
       assert.deepEqual(unlisted(L, q), [], `${id} (${q.setting}): asked for further along, and on no list. npx tsx tools/perf/wholeLevel.ts ${id} --write`);
       assert.deepEqual(behind(L, q), [], `${id} (${q.setting}): in his first view, and not among what is fetched first. npx tsx tools/perf/wholeLevel.ts ${id} --write`);
-      assert.deepEqual(await needs(id, q.setting, q.seen.filter(([, px]) => !px).map(([f]) => f)), [], `${id} (${q.setting}): its first view waits for these, and they are not among what is fetched first. npx tsx tools/perf/wholeLevel.ts ${id} --write`);
+      assert.deepEqual(await wants(id, q.setting, q.seen.filter(([, px]) => !px).map(([f]) => f), a), [], `${id} (${q.setting}): these are in its first view, and not there yet when only what is fetched first has come. npx tsx tools/perf/wholeLevel.ts ${id} --write`);
       // (Dot's flight has no floor to be set down on: there the minute that is flown has to do, 600 pictures)
       assert.ok(q.drawn >= 15 && (q.places ? q.places >= 5 && q.frames > 300 : q.frames >= 600), `${id} (${q.setting}): too little drawn to say so: ${JSON.stringify(q)}`); assert.ok(q.away <= q.places * 0.1, `${id} (${q.setting}): in ${q.away} looks at ${q.places} places he was not in the picture: the view did not go with him`);
     }

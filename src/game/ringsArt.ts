@@ -201,11 +201,11 @@ export function drawWarning(ctx: G, x: number, y: number, u: number, t: number, 
 /** the frame of a picture for what it is doing */
 const FRAME: Record<RingsPhase, number> = { quiet: 0, rings: 0, rise: 0, hang: 1, drop: 2 };
 /** what comes up, its top `top` px over the water at y: drawn down to the water's top and no further */
-export function drawRiser(ctx: G, up: Riser, x: number, y: number, top: number, phase: RingsPhase, u: number): void {
+export function drawRiser(ctx: G, up: Riser, x: number, y: number, top: number, phase: RingsPhase, u: number, /** its water alone: its owner draws it himself (6-10) */ wet = false): void {
   if (top <= 0) return;
   const f = RINGS_FRAMES[up], i = Math.min(f.n - 1, FRAME[phase]), h = Math.min(f.h, top);
   const sheet = sheetOf(up);
-  if (sheet) ctx.drawImage(sheet, i * CELL, 0, CELL, h * (CELL / f.h), x - f.w / 2, y - top, f.w, h);
+  if (wet) { /* drawn by its owner */ } else if (sheet) ctx.drawImage(sheet, i * CELL, 0, CELL, h * (CELL / f.h), x - f.w / 2, y - top, f.w, h);
   else { const c = pic(up, i); if (c) ctx.drawImage(c, 0, 0, f.w * DENSITY, h * DENSITY, x - f.w / 2, y - top, f.w, h); }
   // the splash: up round it as it comes, and again as its top goes under
   const s = RISERS[up].half < 14 ? 0.6 : 0.95;

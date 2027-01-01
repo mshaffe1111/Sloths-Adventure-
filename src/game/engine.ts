@@ -310,7 +310,7 @@ import { bushHeight, groundGoes, drawBranchArt, drawBushArt, drawEarthWall, eart
 import { dressFeet } from './columnDress.ts';
 import { setGrows } from './grows.ts';
 import { drawPorchPosts, porchPosts, type PorchPost } from './porchPosts.ts';
-import { drawFx, fxFrame, PARTICLE_TINTS } from './bossFx.ts';
+import { drawFx, fxFrame, PARTICLE_TINTS, sparkGlow } from './bossFx.ts';
 import { drawGritBit, drawSoftShadow } from './w4Grit.ts';
 import { drawBossFighter, drawHazards } from './bossArt.ts';
 import { drawAura, drawFlagAura } from './readable.ts';
@@ -572,17 +572,7 @@ function drawFxParticle(ctx: CanvasRenderingContext2D, pt: Particle) {
     default:
       return;
   }
-  if (u < 0.45) {
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    const r = pt.size * (0.5 + u);
-    const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, r);
-    g.addColorStop(0, `rgba(255, 240, 190, ${0.55 * (1 - u / 0.45)})`);
-    g.addColorStop(1, 'rgba(255, 240, 190, 0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(pt.x - r, pt.y - r, r * 2, r * 2);
-    ctx.restore();
-  }
+  sparkGlow(ctx, pt.x, pt.y, pt.size, u); // (its warm glow, painted once: bossFx.ts, ENG-W6LEAF)
   drawFx(ctx, fxFrame('spark', u), pt.x, pt.y, pt.size * (0.8 + 0.4 * u), { alpha: fade, cut: true });
 }
 

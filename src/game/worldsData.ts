@@ -141,6 +141,7 @@ export const WORLDS_DATA: WorldInfo[] = [
     bossName: 'Marsh Reaver',
     bossTitle: 'Reaver of the Blackwater',
     bossQuote: 'Nobody wades at noon. It is LUNCH.',
+    lair: { goalWords: 'fill his spear with\u00a0fruit', description: 'He wants your feet for lunch. Give him fruit.', untimed: true }, // (ENG-W6BASKET; the words W8-PITCH-1's)
     ambientType: 'swamp_croaks',
     palette: {
       skyTop: '#1e293b',
