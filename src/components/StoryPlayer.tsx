@@ -8,7 +8,7 @@ import { loadBadgeStore } from '../game/badgeStore.ts';
 import { withWorldPlate } from '../game/plateData.ts';
 import { drawStoryScene, releaseStoryArt, SCENE_H, warmStoryCast } from '../game/storyArt.ts';
 import { askPictures } from '../game/storyAsk.ts';
-import { openStory } from '../game/storyOpening.ts';
+import { openStory, sameStory } from '../game/storyOpening.ts';
 import { sound } from '../game/audio.ts';
 import { buzz } from '../game/haptics.ts';
 import { stingDue } from '../audio/scenes.ts';
@@ -90,10 +90,14 @@ const UPRIGHT_WORDS = 250;
 /** (how much closer the camera comes upright than sideways: storyDirect.ts UPRIGHT_ZOOM) */
 const uprightFeet = (v: { w: number; h: number }) => Math.max(0.5, Math.min(0.95, (v.h - UPRIGHT_WORDS) / v.h - 0.02));
 
-export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFinish, finishLabel = 'Continue', finishIcon = 'arrow', skipLabel = 'Skip' }) => {
+export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: given, onFinish, finishLabel = 'Continue', finishIcon = 'arrow', skipLabel = 'Skip' }) => {
   // a picture the player plays with their thumbs needs a touch screen; without one it reads as a picture, with the narration that says
   // what the thumbs would have done
   const touchy = useMemo(() => typeof window !== 'undefined' && ('ontouchstart' in window || (navigator.maxTouchPoints ?? 0) > 0), []);
+  // (the list this story began with, however often the page hands it in anew)
+  const kept = useRef(given);
+  if (!sameStory(kept.current, given)) kept.current = given;
+  const script = kept.current;
   const panels = useMemo(() => {
     // (and the world notices what this player did: the lines for what they found, the falls the General counted: storyNotice.ts)
     const heard = noticed(script, loadFinds(), loadBadgeStore().counters.falls);

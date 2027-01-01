@@ -20,6 +20,9 @@ export function openingFiles(two: readonly StoryPanel[]): string[] {
   return [...new Set([two[0]?.scene.plate && plateUrl(two[0].scene.plate), ...castOf(two).map(urlOf)])].flatMap((u) => (u && !u.startsWith('data:') ? [u.slice(u.lastIndexOf('/') + 1)] : []));
 }
 
+/** the same story, handed in as a new list: the page makes one at every redraw (App.tsx talkAfter, bossPanels...), and the talk after 9-10 opened twice, 0.3 s apart, each time dropping what was on its way (ENG-STEPFOOT, 1-1) */
+export const sameStory = (a: readonly StoryPanel[], b: readonly StoryPanel[]): boolean => a === b || (a.length === b.length && a.every((p, i) => p === b[i] || (p.text === b[i].text && p.speaker === b[i].speaker && p.chapter === b[i].chapter)));
+
 /** a story opens on the first of `two` pictures (the next one with it, if there is one), as it is drawn on this screen (its plate given: plateData.ts withWorldPlate). `then` asks for everything else; what this gives back ends it (the story has closed) */
 export function openStory(two: readonly StoryPanel[], then: () => void): () => void {
   const first = two[0], from = Date.now(), cast = castOf(two); let asked = false, on = true;
@@ -32,6 +35,6 @@ export function openStory(two: readonly StoryPanel[], then: () => void): () => v
   // (what the screen before it still wants steps back: 17 sheets of the How to Play book went before the prologue's painting)
   const mine = new Set(cast.map(urlOf)); putOff((u) => !mine.has(u));
   peopleWait(true); look();
-  if (on) setTimeout(end, OPENING.quiet);
+  if (on) setTimeout(() => { if (on) look(); end(); }, OPENING.quiet); // (the last look first: a phone put away and taken out again has run out of time before its first one, and the rest was asked for by nobody)
   return end;
 }

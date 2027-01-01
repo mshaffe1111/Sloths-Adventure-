@@ -3,7 +3,7 @@
  * player moves through it; a page of the cast that is not in is asked for as it is first drawn. What the drawing asks for that way and what the story asks for as it opens have to be the same, both ways.
  */
 import './headlessDom.ts';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
@@ -124,4 +124,10 @@ test('a painting that does not come holds nobody up for good, a story that close
 test('a new player\'s prologue is fetched behind the title: its painting, then whoever is in its first two pictures; the short how-to before it brings nothing of the book\'s other worlds', () => {
   assert.deepEqual(openingFiles(prologue2()), ['w1-day.webp', ...castOf(prologue2()).map((c) => `${c}.webp`)]);
   files = []; warmJournalArt(true); const few = files.length; assert.ok(!files.some((f) => /^(w[4-9]|sentry|mum|crack|thread)/.test(f)), files.join()); warmJournalArt(); assert.ok(files.length > few + 8, `${files.length}`);
+});
+test('one story opens once, however often the page hands it in as a new list (App.tsx makes one at every redraw: the talk after 9-10 opened twice); and who has had no look before his time was up asks for the rest all the same', async () => {
+  const { sameStory } = await import('./storyOpening.ts'), { bossPanels } = await import('./storyBosses.ts'), a = bossPanels(9, 'defeat', 'x'), b = bossPanels(9, 'defeat', 'x'); assert.notEqual(a, b); assert.ok(sameStory(a, b)); assert.ok(!sameStory(a, bossPanels(7, 'defeat', 'x'))); assert.ok(!sameStory(a, a.slice(1)));
+  for (const [i, [id, p]] of STORIES.entries()) for (const [other, q] of STORIES.slice(i + 1)) if (p !== q && sameStory(p, q)) assert.deepEqual(p.map((z) => z.scene), q.map((z) => z.scene), `${id} and ${other} say the same and show something else`);
+  const player = readFileSync(new URL('../components/StoryPlayer.tsx', import.meta.url), 'utf8'); assert.match(player, /if \(!sameStory\(kept\.current, given\)\) kept\.current = given;/);
+  releaseStoryArt(); await tick(); kept = /./; const was = { ...OPENING }; Object.assign(OPENING, { alone: 60, quiet: 90, look: 1000 }); let then = 0; const end = openStory(prologue2(), () => { then++; }); await ms(160); assert.equal(then, 1); assert.equal(lineHeld(), false); end(); Object.assign(OPENING, was); kept = null; releaseStoryArt(); await tick();
 });
