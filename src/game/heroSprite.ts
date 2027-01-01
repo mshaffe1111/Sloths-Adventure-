@@ -301,6 +301,12 @@ function drawStandard(ctx: CanvasRenderingContext2D, p: PlayerState, time: numbe
  * idle clips, so he never disturbs the stage's own Pokey, which the paused game keeps drawing behind the menu.
  */
 const demoMemory = { events: new HeroEvents(), flipLeft: 0, flipLeftAt: 0 };
+/** draws made where nobody sees them (journalScenes.ts askScene): what he does in them is not remembered by the demo that is showing */
+export function demoUnseen(draws: () => void): void {
+  const keep = { ...demoMemory };
+  demoMemory.events = new HeroEvents();
+  try { draws(); } finally { Object.assign(demoMemory, keep); }
+}
 export function drawHeroDemo(ctx: CanvasRenderingContext2D, p: PlayerState, time: number): boolean {
   const keep = { events, flipLeft, flipLeftAt, live: heroClipsAreLive() };
   events = demoMemory.events;
