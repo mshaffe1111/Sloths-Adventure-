@@ -34,7 +34,7 @@ const at = (e: HTMLElement, b: Box) => { e.style.left = `${b.x}px`; e.style.top 
 
 // ---- pictures. `pic`: one the page shows as it is; `cut`: one that is drawn, made a bitmap from its file (from an <img> the first draw would unpack it again, on the main thread: ENG-W6A, 1-1) ----
 type Piece = HTMLImageElement | ImageBitmap;
-const pics = new Map<string, Promise<HTMLImageElement | null>>(), cuts = new Map<string, Promise<Piece | null>>();
+const pics = new Map<string, Promise<HTMLImageElement | null>>(), cuts = new Map<string, { p: Promise<Piece | null>; n: number }>();
 /** a picture's address: a file of its own, or (the test link) its place in a pack */
 const packs = new Map<string, Promise<Record<string, string>>>();
 const address = (name: string): string | Promise<string> => {
@@ -55,13 +55,14 @@ function pic(name: string): Promise<HTMLImageElement | null> {
   }
   return p;
 }
+/** whoever asks for a piece has it until he lets it go: two may draw with the same one at once (a turn of the phone, another scene), and it is thrown away after the last of them (one closed it while the other still drew, and Pokey and Meeca were missing, 1-1) */
 function piece(name: string): Promise<Piece | null> {
-  let p = cuts.get(name);
-  if (!p) { p = Promise.resolve(address(name)).then((url) => (!url ? null : url.startsWith('data:') ? pic(name) : fetch(url).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => createImageBitmap(b)).catch(() => pic(name)))); cuts.set(name, p); }
-  return p;
+  let c = cuts.get(name);
+  if (!c) { c = { n: 0, p: Promise.resolve(address(name)).then((url) => (!url ? null : url.startsWith('data:') ? pic(name) : fetch(url).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => createImageBitmap(b)).catch(() => pic(name)))) }; cuts.set(name, c); }
+  c.n++; return c.p;
 }
 /** drawn, and not needed before the next turn of the phone: the browser keeps its file */
-const letGo = (name: string) => { const p = cuts.get(name); cuts.delete(name); void p?.then((b) => { if (b && 'close' in b) b.close(); }); };
+const letGo = (name: string) => { const c = cuts.get(name); if (!c || --c.n > 0) return; cuts.delete(name); void c.p.then((b) => { if (b && 'close' in b) b.close(); }); };
 /** a guardian's piece: the finished game has its own set, with the low sun on them */
 const pieceOf = (k: string) => (st.world === 0 && __FRONT_PICS__[`sunrise/${k}`] ? `sunrise/${k}` : k);
 
@@ -229,15 +230,17 @@ function layers() {
     cv.className = `fr-soft fr-m-${l.move ?? 'none'}`; cv.dataset.live = '1'; if (cv.parentNode !== to) to.appendChild(cv);
     at(cv, { x: x - w / 2, y: y - h, w, h }); cv.style.setProperty('--secs', `${l.secs ?? 12}s`); cv.style.setProperty('--by', l.move === 'breath' ? String(1 + (l.by ?? 0.01)) : l.move === 'sway' || l.move === 'swing' ? `${l.by ?? 2}deg` : `${(l.by ?? 20) * z}px`); cv.style.setProperty('--o', String(l.o ?? 1)); cv.style.setProperty('--lean', `${l.lean ?? 0}deg`); cv.style.transform = l.lean ? `rotate(${l.lean}deg)` : ''; cv.style.animationDelay = `${-(l.at ?? i * 3.7)}s`; if (l.move === 'swing') { const [ox, oy] = spot(l.px ?? l.x, l.py ?? l.y - l.h); cv.style.transformOrigin = `${ox - (x - w / 2)}px ${oy - (y - h)}px`; }
     const tag = `${Math.round(w)}|${Math.round(h)}|${st.world}|${l.pic}`; if (cv.dataset.t === tag) { cv.classList.add('in'); return; } cv.dataset.t = tag;
-    if (own) { soft(cv, l.pic, air(st.world).glow); cv.classList.add('in'); } else void piece(l.pic).then((im) => { if (!im || cv!.dataset.t !== tag) return; cv!.width = im.width; cv!.height = im.height; const g = cv!.getContext('2d')!; if (l.flip) { g.translate(im.width, 0); g.scale(-1, 1); } g.drawImage(im, 0, 0); if (l.soft) { const e = g.createLinearGradient(0, 0, im.width, 0); for (const [t, a] of [[0, 1], [0.09, 0], [0.91, 0], [1, 1]]) e.addColorStop(t, `rgba(0,0,0,${a})`); g.globalCompositeOperation = 'destination-out'; g.fillStyle = e; g.fillRect(0, 0, im.width, im.height); } cv!.classList.add('in'); if (l.other?.length && !reduced) now_and_then(cv!, tag, im, l); else letGo(l.pic); });
+    if (own) { soft(cv, l.pic, air(st.world).glow); cv.classList.add('in'); } else void piece(l.pic).then((im) => { if (!im || cv!.dataset.t !== tag) return letGo(l.pic); cv!.width = im.width; cv!.height = im.height; const g = cv!.getContext('2d')!; if (l.flip) { g.translate(im.width, 0); g.scale(-1, 1); } g.drawImage(im, 0, 0); if (l.soft) { const e = g.createLinearGradient(0, 0, im.width, 0); for (const [t, a] of [[0, 1], [0.09, 0], [0.91, 0], [1, 1]]) e.addColorStop(t, `rgba(0,0,0,${a})`); g.globalCompositeOperation = 'destination-out'; g.fillStyle = e; g.fillRect(0, 0, im.width, im.height); } cv!.classList.add('in'); if (l.other?.length && !reduced) now_and_then(cv!, tag, im, l); else letGo(l.pic); });
   });
   for (const [k, cv] of airs) if (!seen.has(k)) { cv.remove(); airs.delete(k); }
 }
 /** eyes shut for a moment, a mouth that closes: one of its other stills for `hold` s, every `every` s or so, in its own place */
 async function now_and_then(cv: HTMLCanvasElement, tag: string, base: Piece, l: Layer) {
+  // (nobody waits for these: the game goes first)
+  if (!api.ready) await new Promise((r) => window.addEventListener('sloth-front-ready', r, { once: true }));
   const all = (await Promise.all(l.other!.map(piece))).filter((p): p is Piece => !!p); let k = 0;
   const put = (p: Piece) => { const g = cv.getContext('2d')!; g.clearRect(0, 0, cv.width, cv.height); g.drawImage(p, 0, 0, cv.width, cv.height); };
-  const turn = () => { if (cv.dataset.t !== tag || !cv.isConnected || !all.length) return; if (!hidden && !document.hidden) { put(all[k++ % all.length]); window.setTimeout(() => { if (cv.dataset.t === tag) put(base); }, (l.hold ?? 0.15) * 1000); } window.setTimeout(turn, ((l.every ?? 5) * (0.7 + 0.6 * ((k * 0.618) % 1)) + (l.hold ?? 0.15)) * 1000); };
+  const turn = () => { if (cv.dataset.t !== tag || !cv.isConnected || !all.length) return [l.pic, ...l.other!].forEach(letGo); if (!hidden && !document.hidden) { put(all[k++ % all.length]); window.setTimeout(() => { if (cv.dataset.t === tag) put(base); }, (l.hold ?? 0.15) * 1000); } window.setTimeout(turn, ((l.every ?? 5) * (0.7 + 0.6 * ((k * 0.618) % 1)) + (l.hold ?? 0.15)) * 1000); };
   window.setTimeout(turn, (l.every ?? 5) * 600);
 }
 /** a shaft of light, or a band of mist, in the world's own glow: small (it is soft), drawn once */
@@ -254,9 +257,9 @@ let living = false, stands = false;
 async function drawPair() {
   const all = sceneOf(st).pair, two = (all || null)?.[L.way];
   if (all === false) return;
-  if (two) { const im = await piece(two.still); if (living || !im) return; pair.width = im.width; pair.height = im.height; pair.getContext('2d')!.drawImage(im, 0, 0); pair.classList.add('in'); return; }
-  const both = await Promise.all([piece('pokey'), piece('meeca')]), P = PAIR[L.way], D = sharp();
-  if (living || !both[0] || !both[1]) return;
+  if (two) { const im = await piece(two.still); if (!living && im) { pair.width = im.width; pair.height = im.height; pair.getContext('2d')!.drawImage(im, 0, 0); pair.classList.add('in'); } return letGo(two.still); }
+  const both = await Promise.all([piece('pokey'), piece('meeca')]), free = () => ['pokey', 'meeca'].forEach(letGo), P = PAIR[L.way], D = sharp();
+  if (living || !both[0] || !both[1] || sceneOf(st).pair !== all) return free();
   const w = parseFloat(pair.style.width), h = parseFloat(pair.style.height), x0 = parseFloat(pair.style.left), y0 = parseFloat(pair.style.top);
   pair.width = Math.round(w * D); pair.height = Math.round(h * D);
   const g = pair.getContext('2d')!; g.scale(D, D);
@@ -264,7 +267,7 @@ async function drawPair() {
     const im = both[i]!, j = CAST[k], [tall, ux, uy] = P[k], [x, y] = unit(ux, uy), z = (P.pokey[0] * L.s) / 448.7;
     shadow(g, x - x0, y - y0, tall * L.s * 0.25); lit(g, st.world, x - x0, y - y0, tall * L.s, D, (c) => c.drawImage(im, -j.ax * z, -j.ay * z, j.w * z, j.h * z));
   });
-  pair.classList.add('in');
+  pair.classList.add('in'); free();
 }
 
 // ---- the name ----
@@ -296,18 +299,19 @@ function drawName() {
   c.drawImage(mask, Math.round(PAD * D), Math.round(y0 * D));
 }
 function line(g: CanvasRenderingContext2D, lines: number[][], dx: number, dy: number) { g.beginPath(); for (const p of lines) { if (p.length < 4) continue; g.moveTo(p[0] + dx, p[1] + dy); for (let k = 2; k < p.length; k += 2) g.lineTo(p[k] + dx, p[k + 1] + dy); } g.stroke(); }
-let told = 0;
-const nameParts = () => { const n = sceneOf(st).name; return [n.log, n.letters, 'vine']; };
+/** the first name's own pictures: had from the start until it is cut */
+let told = 0, cutFrom: string[] = [];
+const nameParts = () => { const n = sceneOf(st).name; return [n.log, n.letters, ...(n.vines ? ['vine'] : [])]; };
 /** carved: its pictures go (6 MB), and the page that is drawn stays; a turn of the phone asks for them again */
-function done() { slab = gold = vine = null; for (const k of [...nameParts(), 'pokey', 'meeca']) letGo(k); still.width = still.height = mask.width = mask.height = 1; still.dataset.k = ''; }
-async function nameAgain() { const [a, b, c] = await Promise.all(nameParts().map(piece)); slab = a; gold = b; vine = c; drawName(); done(); }
+function done(had: string[]) { slab = gold = vine = null; had.forEach(letGo); still.width = still.height = mask.width = mask.height = 1; still.dataset.k = ''; }
+async function nameAgain() { const had = nameParts(), [a, b, c] = await Promise.all(had.map(piece)); if (had[0] !== nameParts()[0]) return had.forEach(letGo); slab = a; gold = b; vine = c ?? null; drawName(); done(had); }
 /** the knife goes as far as the game is in, never faster than a hand could, and never stands quite still while it waits */
 function carve(now: number) {
   carving = 0;
   const dt = told ? Math.min(0.1, (now - told) / 1000) : 0; told = now;
   want = Math.max(want, Math.min(0.95, want + dt * 0.003), due(now));
   const next = reduced ? want : Math.min(want, cut + dt * Math.max(api.ready ? 0.34 : 0.05, Math.min(0.7, (want - cut) * 2.4)));
-  if (next > cut && (next - cut > 0.0015 || next >= want)) { cut = next > 0.999 ? 1 : next; if (!hidden) drawName(); if (cut === 1) done(); }
+  if (next > cut && (next - cut > 0.0015 || next >= want)) { cut = next > 0.999 ? 1 : next; if (!hidden) drawName(); if (cut === 1) done(cutFrom); }
   if (cut < 1) carving = window.setTimeout(() => requestAnimationFrame(carve), 30);
 }
 /** the game's files share the line and come in all at once, at the very end: counted by file, the bar stood at 59% as the game opened (filmed, 1-1). So it goes by the clock: how long they will take, by the line this page's own pictures came over, and the slower of the two counts for nothing */
@@ -344,10 +348,12 @@ const api: FrontApi = {
   refresh() {
     const n = readState(safe());
     if (JSON.stringify(n) === JSON.stringify(st)) return;
-    const was = sceneOf(st), turned = n.world !== st.world || was !== sceneOf(n); st = n; words();
-    if (was.name.log !== sceneOf(st).name.log && cut === 1) void nameAgain();
+    const other = sceneOf(st) !== sceneOf(n), turned = n.world !== st.world || other; st = n; words();
     if (turned && !resting && L) void scene();
-    if (L) people();
+    if (!L) return;
+    // (another picture, another name, other things standing: everything gets its place again, and while the page is hidden, so that who comes back sees it whole. To be measured it has to be there for that moment: nothing is painted in between)
+    if (other) { root.style.display = ''; place(true); if (hidden) root.style.display = 'none'; }
+    people();
   },
   show() { void api.wake(); hidden = false; root.style.display = ''; root.classList.remove('leave', 'quiet'); if (place()) people(); ui.classList.add('in'); },
   hide() { hidden = true; root.style.display = 'none'; },
@@ -365,10 +371,11 @@ function scene() {
   const way = L.way;
   // (drawn once, so that the browser does not unpack them anew whenever something small moves before them)
   const own = sceneOf(st).ground, g = own === 'world' ? `w${n}` : own;
-  return Promise.all([`${g}-${way}`, `${g}-${way}-near`, 'log'].map((k) => (__FRONT_PICS__[k] ? piece(k) : null))).then((ims) => {
-    if (st.world !== n || L.way !== way) return;
+  const want = [`${g}-${way}`, `${g}-${way}-near`, 'log'].map((k) => (__FRONT_PICS__[k] && (k !== 'log' || sceneOf(st).log) ? k : '')), free = () => want.forEach((k) => k && letGo(k));
+  return Promise.all(want.map((k) => (k ? piece(k) : null))).then((ims) => {
+    if (st.world !== n || L.way !== way || sceneOf(st).ground !== own) return free();
     [ground, near, log].forEach((cv, i) => { const im = ims[i], key = `${i < 2 ? g + way : ''}`; if (!im) { if (i === 1) { cv.classList.remove('in'); cv.width = cv.height = 1; } return; } if (cv.dataset.k !== key) { cv.dataset.k = key; cv.width = im.width; cv.height = im.height; cv.getContext('2d')!.drawImage(im, 0, 0); } cv.classList.add('in'); });
-    [`${g}-${way}`, `${g}-${way}-near`, 'log'].forEach(letGo);
+    free();
   });
 }
 const soonest = (p: Promise<unknown>, ms: number) => Promise.race([p, new Promise((r) => setTimeout(r, ms))]);
@@ -377,13 +384,13 @@ async function open() {
   // (an address that leads straight into a level, or a tester's gate: the picture stands, its buttons don't)
   if (['autostart', 'fixture', 'ctest'].some((k) => asked.has(k)) || /ctest/.test(location.hash)) root.classList.add('quiet');
   place(); words(); requestAnimationFrame(carve); const grounds = scene();
-  const names = Promise.all([piece(nameParts()[0]).then((i) => { slab = i; drawName(); name.classList.add('in'); }), piece('vine').then((i) => { vine = i; drawName(); })]);
-  await soonest(Promise.all([names, grounds, piece(nameParts()[1]).then((i) => { gold = i; })]), 9000); in_(0.08);
+  cutFrom = nameParts(); const names = Promise.all([piece(cutFrom[0]).then((i) => { slab = i; drawName(); name.classList.add('in'); }), cutFrom[2] ? piece(cutFrom[2]).then((i) => { vine = i; drawName(); }) : null]);
+  await soonest(Promise.all([names, grounds, piece(cutFrom[1]).then((i) => { gold = i; })]), 9000); in_(0.08);
   const fonts = document.fonts ? Promise.all(["400 20px 'FrontFun'", "700 16px 'FrontUi'"].map((f) => document.fonts.load(f).catch(() => 0))) : 0;
   const kit = Promise.all([...new Set([...ui.querySelectorAll<HTMLElement>('i[data-pic]')].map((i) => i.dataset.pic!))].map(pic));
   stands = true; const two = Promise.resolve(drawPair());
   await soonest(Promise.all([kit, fonts]), 9000); dress(ui); ui.classList.add('in'); await soonest(two, 4000); in_(0.16);
-  asking = performance.now(); people(); await soonest(Promise.all([...figs.keys()].map((k) => piece(pieceOf(k)))), 12000); in_(0.26);
+  asking = performance.now(); people(); await soonest(Promise.all([...figs.keys()].map((k) => cuts.get(pieceOf(k))?.p)), 12000); in_(0.26);
   if (!reduced) for (let i = 0; i < 9; i++) el('i', '', flies).style.animationDelay = `${-i * 1.7}s`; place(true);
   game();
 }

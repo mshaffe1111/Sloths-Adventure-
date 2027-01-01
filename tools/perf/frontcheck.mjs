@@ -104,6 +104,19 @@ async function widths(from, to, step = 1, plant) {
   }
   await p.context().close(); return plant ? bad : n;
 }
+/** the first stage is done: the page he comes back to is the one he would get by opening the game anew, whole (half of the first visit's picture stayed, 1-1); and back again after New Game */
+async function first(w, h) {
+  const p = await open(w, h, 'new'), snap = () => p.evaluate(() => [...window.__stand().filter((x) => x.on).map((x) => [x.k, x.o, ...x.at.map(Math.round)]), ['tilt', 1, document.querySelector('.fr-name').style.transform ? 1 : 0]]); await ready(p); await p.waitForTimeout(900);
+  const turn = async (done) => { await p.evaluate((done) => { const f = window.__front; f.hide(); if (done) localStorage.setItem('sloth_lvl_1-1', JSON.stringify({ completed: true, stars: 3, bestScore: 900, bestTime: 90 })); else localStorage.removeItem('sloth_lvl_1-1'); f.refresh(); }, done); await p.waitForTimeout(700); await p.evaluate(() => window.__front.show()); await p.waitForTimeout(700); return snap(); };
+  const at0 = await snap(), one = await turn(true), back0 = await turn(false); await turn(true); await p.reload({ waitUntil: 'commit' }); await ready(p); await p.waitForTimeout(900); const fresh = await snap(); await p.context().close();
+  for (const [what, a, c] of [['after the first stage', fresh, one], ['after New Game', at0, back0]]) { diff(a, c, what); const k = new Set(a.map((x) => x[0])); for (const x of c) if (!k.has(x[0])) say(`${what}: ${x[0]} still stands there`); }
+}
+/** every scene's letters are cut where the name is scored (a picture cut on older strokes left the scored name standing beside it, 1-1): the same outline as name.webp, to 2 px */
+async function letters() {
+  const A = path.join(root, 'src/assets/front'), sc = JSON.parse(fs.readFileSync(path.join(A, 'scene.json'), 'utf8')), all = [...new Set(['name', ...['new', 'played', 'done'].map((k) => sc[k].name.letters)])], p = await b.newPage(), box = {};
+  for (const n of all) box[n] = await p.evaluate(async (u) => { const i = new Image(); i.src = u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data, o = [c.width, c.height, 0, 0]; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 128) { o[0] = Math.min(o[0], x); o[1] = Math.min(o[1], y); o[2] = Math.max(o[2], x); o[3] = Math.max(o[3], y); } return o; }, `data:image/webp;base64,${fs.readFileSync(path.join(A, `${n}.webp`)).toString('base64')}`);
+  await p.close(); for (const n of all) if (box[n].some((v, i) => Math.abs(v - box.name[i]) > 2)) say(`letters: ${n}.webp is cut at ${box[n]}, the name is scored for ${box.name}: tools/art/front/warm.py`);
+}
 /** the notch's space changes with no word from the phone (it does, a moment after a turn): the buttons step clear by themselves */
 async function notch(plant) {
   const p = await open(412, 785, 'mid', { init: plant ? () => { delete window.ResizeObserver; } : null }), cdp = await p.context().newCDPSession(p); await ready(p); await p.waitForTimeout(400); const out = [];
@@ -145,7 +158,7 @@ async function taps() {
 }
 const t0 = Date.now(), J = (name, f) => ({ name, f }), jobs = [
   ...[[412, 915, 'new'], [412, 785, 'mid'], [390, 844, 'done'], [390, 664, 'new'], [375, 667, 'mid'], [360, 640, 'done'], [915, 412, 'new'], [844, 390, 'mid'], [667, 375, 'done']].map(([w, h, who], i) => J(`still ${w}x${h} ${who}`, () => still(w, h, who, i + 1))),
-  ...[['map', 412, 785], ['satchel', 412, 785], ['settings', 412, 785], ['level', 412, 785], ['map', 844, 390], ['level', 844, 390]].map(([w, x, y]) => J(`back ${w} ${x}x${y}`, () => back(x, y, w))), J('taps', taps), J('row', row), J('notch', () => notch()), J('planted notch', async () => { if (!(await notch(true))) say('planted: a page deaf to the notch was not seen'); }), J('doors start story key', () => doors(['start', 'story', 'keySpace'])), J('doors map satchel refresh', () => doors(['map', 'satchel', 'refresh'])), J('doors howto settings sound check', () => doors(['howto', 'settings', 'sound', 'check', 'keyEnter'])),
+  ...[['map', 412, 785], ['satchel', 412, 785], ['settings', 412, 785], ['level', 412, 785], ['map', 844, 390], ['level', 844, 390]].map(([w, x, y]) => J(`back ${w} ${x}x${y}`, () => back(x, y, w))), J('taps', taps), J('row', row), J('letters', letters), J('first stage 412x785', () => first(412, 785)), J('first stage 844x390', () => first(844, 390)), J('notch', () => notch()), J('planted notch', async () => { if (!(await notch(true))) say('planted: a page deaf to the notch was not seen'); }), J('doors start story key', () => doors(['start', 'story', 'keySpace'])), J('doors map satchel refresh', () => doors(['map', 'satchel', 'refresh'])), J('doors howto settings sound check', () => doors(['howto', 'settings', 'sound', 'check', 'keyEnter'])),
   J('widths 320', () => widths(320, 356)), J('widths 357', () => widths(357, 393)), J('widths 394', () => widths(394, 430)),
   J('planted still', async () => { if (!(await still(390, 664, 'mid', 3, 'move'))) say('planted: a door that moved 3 px was not seen'); }), J('planted back', async () => { if (!(await back(412, 785, 'map', true))) say('planted: a door that came back 9 px off was not seen'); }), J('planted widths', async () => { if (!(await widths(360, 360, 1, true))) say('planted: a door over the edge was not seen'); }),
 ];
