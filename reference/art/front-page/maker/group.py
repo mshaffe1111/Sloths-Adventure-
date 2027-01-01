@@ -43,9 +43,10 @@ def board(c): # his own Continue, the doors, the row below
     K=.80; go2.ui(c,[((38,596,336,92),(206-168*K,606,K))],'412-b'); K=.82; go2.ui(c,[((16,668,380,102),(206-190*K,671,K))],'412-a'); K=.55
     go2.ui(c,[((20,457,201,52),(18,755,K)),((98,425,216,30),(147,761,K)),((228,457,164,52),(284,755,K))],'412-a')
 def photo():
-    import ground2 as G2; PO.W,PO.H=412,785; PO.YY,PO.XX=np.mgrid[0:785*Z,0:412*Z].astype(np.float32)/Z; c=G2.valley(412,785,-114,122,640,600)
+    import ground2 as G2; PO.W,PO.H=412,785; PO.YY,PO.XX=np.mgrid[0:785*Z,0:412*Z].astype(np.float32)/Z; c=G2.valley(412,785,-114,122,640,600); v0=c.copy()
     friend(c,'golem2',300,214,514,dep=.50,low=(380,500),fly=True)
     friend(c,'drake-sit',262,-24,508,dep=.44,deg=5,low=(430,508),fly=True); fog(c,478,50,.55,(.95,.88,.64),5)
+    hm=((lum(v0)<.70)&(v0[...,0]-v0[...,2]>.10)&(PO.YY>392)&(PO.YY<520)).astype(np.float32); hm=blur(hm,1.2)*np.clip((505-PO.YY)/60,0,1)*np.clip((215-PO.XX)/60,0,1); c[:]=c*(1-hm[...,None]*.92)+v0*hm[...,None]*.92 # the hill stands before the dragon
     (G2.post(c,24,400,1.0,(.48,.33,.27)) if MET is not None else None)
     friend(c,'eagle3',42,232,226,dep=.28,fly=True); friend(c,'monarch2',68,66,262,dep=.22,fly=True)
     friend(c,'pell2',92,24,436,dep=.16)
