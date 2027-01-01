@@ -7,6 +7,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
 /** pictures whose files come when the test says */
 class Pic {
@@ -37,8 +38,8 @@ const canvas = (w = 1, h = 1) => {
   return { cv, g: g as unknown as CanvasRenderingContext2D };
 };
 (G.document as Record<string, unknown>).createElement = () => canvas().cv;
-const { renderScenery, warmScenery } = await import('./scenery.ts'), { setBackdropStage, setStripFiles, standNow } = await import('./paintedBackdrops.ts');
-const names = ['w1', 'w3', 'w4'], parts = ['far', 'mid', 'near', 'sky'];
+const { renderScenery, unseenFrame, warmScenery } = await import('./scenery.ts'), { FADE_IN_MS, setBackdropStage, setStripFiles, standNow } = await import('./paintedBackdrops.ts');
+const names = ['w1', 'w2', 'w3', 'w4'], parts = ['far', 'mid', 'near', 'sky'];
 setStripFiles(Object.fromEntries(names.flatMap((s) => parts.map((p) => [`../assets/backdrops/${s}-${p}.webp`, `/${s}-${p}.webp`]))));
 
 const VW = 1168, VH = 540, main = canvas(1688, 780);
@@ -76,4 +77,23 @@ test('what is no play (the map, a menu) has it at once, as ever; and so has the 
   frame(4, true); come(4); frame(4, true);
   assert.equal(warmScenery(4, 700, 460, VW, VH, 1688 / VW), true, 'the title card cuts all of it, though a frame under it had begun');
   const q = frame(4, true); assert.ok(q.full + q.strips > 0, `and the next frame shows it: ${JSON.stringify(q)}`);
+});
+
+test('a frame nobody sees, under the title card, draws no strip at its full size (each was unpacked for it); any other frame before they are cut does, and once they are cut both show the forest', async () => {
+  setBackdropStage('2-2'); frame(2, false); come(2);
+  const hidden = () => { let q = frame(2, false); unseenFrame(() => { q = frame(2, false); }); return q; };
+  assert.ok(frame(2, false).full > 0, 'a menu shows it from its full-size pictures');
+  assert.equal(hidden().full, 0);
+  assert.throws(() => unseenFrame(() => { throw new Error('a frame that cannot draw yet'); }), /cannot draw/);
+  assert.ok(frame(2, false).full > 0, 'one that failed leaves nothing behind');
+  warmScenery(2, 700, 460, VW, VH, 1688 / VW);
+  await new Promise((r) => setTimeout(r, FADE_IN_MS + 20)); // (whole: while it fades in over the plain sky it is its full-size pictures)
+  for (const q of [hidden(), frame(2, false)]) { assert.equal(q.full, 0); assert.ok(q.strips > 0); }
+});
+
+test('it is wired: every frame the stage draws before its strips are cut is one nobody sees, and none after', () => {
+  const src = readFileSync(new URL('./stageReady.ts', import.meta.url), 'utf8'), cut = src.indexOf('fitScenery(cfg.worldIndex, engine);'), body = src.indexOf('const early = () => unseenFrame(frame);');
+  assert.ok(body > 0 && cut > body);
+  const before = src.slice(body + 40, cut), after = src.slice(cut);
+  assert.equal(before.match(/\bearly\b/g)?.length, 2); assert.ok(!/\bframe\(\);|picturesIn\(frame/.test(before)); assert.ok(!/\bearly\b/.test(after)); assert.ok(/\bframe\(\);/.test(after));
 });

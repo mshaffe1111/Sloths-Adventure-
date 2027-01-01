@@ -29,7 +29,7 @@ export function finishGen2(config: LevelConfig, stage: GeneratedStage, difficult
   // (Easy's own goal for the stage, as the first-timer kid bot measured it: easyStage sets it, withGoals leaves it)
   const easyGoal = GEN2_STAGES[config.id]?.easyGoal;
   if (difficulty === 'easy' && easyGoal !== undefined) stage.easyGoal = Math.min(easyGoal, stage.enemies.length);
-  // (a heart by every second flag from the second on, as the hand-built stages have (protoStage.ts heartsAtFlags), set where it is
+  // (a heart by every second flag from the second on, as the hand-built stages have (oldStages.ts heartsAtFlags), set where it is
   // clear of the stumps and pickups around the flag (easyMode.ts heartBy): a rolled stage's flag can stand beside anything)
   // (H1, hearts follow risk (Matt 11-05 12:15 AM, "a heart only after real risk"; the lead's Round 7 ruling): a stage where nothing costs
   // anything, no creature, no water, no fall that costs a life, lays none (gen2 1-1: it had 6 hearts and no damage)

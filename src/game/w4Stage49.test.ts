@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildProtoStage, HAND_STAGES, stageSeconds } from './protoStage.ts';
+import { HAND_STAGES } from './protoStage.ts';
+import { buildProtoStage, stageSeconds } from './oldStages.ts';
 import { AERIE, GUARD_GOAL_49, type Aerie49 } from './w4Stage49.ts';
 import { validateStage } from './levelCheck.ts';
 import { maxRise } from './protoCheck.ts';

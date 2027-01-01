@@ -1,4 +1,4 @@
-import { buildProtoStage, EXPERT_SECONDS } from '../../../src/game/protoStage.ts';
+import { buildProtoStage, EXPERT_SECONDS } from '../../../src/game/oldStages.ts';
 import { validateStage } from '../../../src/game/levelCheck.ts';
 import type { LevelConfig } from '../../../src/game/types.ts';
 const cfg = (id: string, t: string) => ({ worldIndex: 3, miniIndex: Number(id.split('-')[1]), id, name: id, objectiveType: t, targetCount: 1, timeLimit: 0, levelWidth: 9000, levelHeight: 900, description: '', unlocked: true, completed: false, stars: 0, highScore: 0, bestTime: 0 }) as LevelConfig;

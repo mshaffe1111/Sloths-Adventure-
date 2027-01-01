@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SECTION_HYST, SectionTrack, type Beat } from './sectionTrack.ts';
-import { buildProtoStage } from './protoStage.ts';
+import { buildProtoStage } from './oldStages.ts';
 import { levelConfig } from './realPlay.ts';
 
 const BEATS: Beat[] = [

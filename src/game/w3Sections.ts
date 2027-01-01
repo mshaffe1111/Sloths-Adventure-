@@ -19,7 +19,8 @@
 import { CooldownQueue, ShuffleBag, pickWeighted, type Rng } from './gen2/variety.ts';
 import { fixPickups } from './flowerReach.ts';
 import { reachJump } from './physics.ts';
-import { heartsAtFlags, stream, type ProtoExtras, type StageHint } from './protoStage.ts';
+import { stream, type ProtoExtras, type StageHint } from './protoStage.ts';
+import { heartsAtFlags } from './oldStages.ts';
 import { HANG_DROP, ROPE_RISE, ROPE_SPEED } from './rope.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { Collectible, Enemy, LevelConfig, Platform, Rope, TreeStructure, Vine } from './types.ts';
@@ -135,7 +136,7 @@ const SINK_MARGIN = 90;
 const SINK_BANK_H = 90;
 
 /**
- * 3-4 The Sinkhole: up the wall of the sinkhole toward the moonlight. It was World 1's kapok climb (protoStage.ts buildKapok, shared with
+ * 3-4 The Sinkhole: up the wall of the sinkhole toward the moonlight. It was World 1's kapok climb (oldStages.ts buildKapok, shared with
  * 1-4, 2-6, 4-1 and 4-6) dressed for the grotto, 99% alike from roll to roll and at World 2's difficulty. Now it is World 3's own:
  *   - the climb mirrors (C8): its first root on the left or the right of the sinkhole;
  *   - the zigzag up has three versions (ropes and roots as before; runs of hops up narrow shelves, the gaps wider than World 1's; or

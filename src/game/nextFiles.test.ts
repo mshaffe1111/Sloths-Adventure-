@@ -29,7 +29,7 @@ test('and of what he stands on, the level\'s own pieces before the ones many lev
   // (as in 3-4 and 3-6: its own, the small, World 3's sheet though it is the biggest, then another world's; a sheet all worlds share last)
   const R = { files: ['of-all-0.webp', 'rope-1.webp', 'own-2.webp', 'w3-props-3.webp', 'w1-traps-4.webp'], kb: [530, 5, 505, 806, 370], rank: [1, 1, 1, 1, 1], levels: Object.fromEntries(['1-1', '1-2', '1-3', '2-1', '2-2', '3-4', '3-5', '3-6', '4-1'].map((id) => { const g = [...(id === '3-4' ? [2] : []), 0, 1, ...(id[0] === '3' ? [3, 4] : []), ...(id[0] === '1' ? [4] : [])]; return [id, [g, g, []]]; })) };
   assert.deepEqual(inOrder(R, '3-4', 'normal')[0], ['own-2.webp', 'rope-1.webp', 'w3-props-3.webp', 'w1-traps-4.webp', 'of-all-0.webp']);
-  assert.equal(rankOf('story/finds/snail.webp'), 1); assert.equal(rankOf('story/hd/guard-0.webp'), 6, 'the story after the fight');
+  assert.equal(rankOf('story/finds/snail.webp'), 1); assert.ok(rankOf('story/plates/w7-day.webp') >= 6, 'the story after the fight'); assert.ok(rankOf('story/plates/w7-day.webp') < rankOf('story/hd/pokey-0.webp') && rankOf('story/hd/pokey-0.webp') < rankOf('characters/cels-0.webp'), 'of a talk the painting it stands in first, then the three, then the crowd');
   assert.equal(rankOf('pickups/petal.webp'), 1); assert.equal(rankOf('w3-36/glowworm.webp'), 1, 'a creature that hangs in his way');
 });
 test('THE FIRST VIEW COMES FIRST (the lead, 12-30): what stands before him, big or not; its forest; his poses and the small; then the nearest; and the story\'s portraits are no part of what a card waits for', () => {
@@ -115,4 +115,14 @@ test('the recorded list: every level of the game, and every file of it is there'
   const ids = [...Array.from({ length: 100 }, (_, i) => `${Math.floor(i / 10) + 1}-${(i % 10) + 1}`), '4-D', '5-M', 'S-1'];
   for (const id of ids) for (const set of [0, 1]) { const f = (Q.levels[id]?.[set] ?? []).map((i) => Q.files[i]); assert.ok(f.length >= 50 && (id === '4-D' || f.includes('hero/clips/move-run.webp')) && (/-10$/.test(id) || f.some((n) => n.startsWith('backdrops/'))), `${id} opens with ${f.length} files: tools/perf/recordfiles.mjs`); }
   const gone = Q.files.filter((f) => !fs.existsSync(new URL(`../assets/${f}`, import.meta.url))); assert.deepEqual(gone, [], 'renamed or gone: record again (tools/perf/recordfiles.mjs)');
+});
+
+test('THE TALK AFTER A FIGHT comes in while he plays, and the painting it stands in before whoever stands in it, on every guardian\'s list (the lead, 12-31: 9-10\'s Drake sat alone for twelve seconds; 1-1: 7-10\'s talk stood before a dark wall for four)', () => {
+  const L = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }, Q = { ...L, rank: L.files.map(rankOf) }; let plates = 0;
+  for (const id of [...Array.from({ length: 10 }, (_, i) => `${i + 1}-10`), 'S-1']) for (const set of ['normal', 'easy'] as const) {
+    const [open, , rest] = inOrder(Q, id, set), at = (r: RegExp) => rest.map((f, i) => (r.test(f) ? i : -1)).filter((i) => i >= 0), plate = at(/^story\/plates\//), three = at(/^story\/hd\//), crowd = at(/^characters\/cels-/);
+    assert.ok(three.length >= 10 && crowd.length >= 7, `${id} ${set}: ${three.length} of the three, ${crowd.length} of the crowd`); assert.ok(!open.some((f) => /^story\/(hd|plates)\//.test(f)), `${id} ${set}: no card waits for them`);
+    plates += plate.length; if (plate.length) assert.ok(Math.max(...plate) < Math.min(...three), `${id} ${set}`); assert.ok(Math.max(...three) < Math.min(...crowd), `${id} ${set}`);
+  }
+  assert.ok(plates >= 14, `${plates}`);
 });

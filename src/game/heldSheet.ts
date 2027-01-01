@@ -22,22 +22,22 @@ export function isHeldSheet(s: unknown): s is HeldSheet {
   return typeof ImageBitmap !== 'undefined' && s instanceof ImageBitmap && s.width > 0;
 }
 
-/** get `url` and hold it decoded; `done` with the sheet, or `fail` (the caller asks again later, as with a failed picture) */
-export function holdSheet(url: string, done: (s: HeldSheet) => void, fail: () => void): void {
+/** get `url` and hold it decoded; `done` with the sheet, or `fail` (the caller asks again later, as with a failed picture). `stop`: nobody wants it any more; a file still on its way stops there, and that is a `fail` */
+export function holdSheet(url: string, done: (s: HeldSheet) => void, fail: () => void, stop?: AbortSignal): void {
   if (typeof createImageBitmap === 'function' && typeof fetch === 'function') {
-    fetch(url)
+    fetch(url, stop && { signal: stop })
       .then((r) => {
         if (!r.ok) throw new Error(`${r.status}`);
         return r.blob();
       })
       .then((b) => createImageBitmap(b))
-      .then(done, () => plain(url, done, fail));
+      .then(done, () => (stop?.aborted ? fail() : plain(url, done, fail, stop)));
     return;
   }
-  plain(url, done, fail);
+  plain(url, done, fail, stop);
 }
 
-function plain(url: string, done: (s: HeldSheet) => void, fail: () => void) {
+function plain(url: string, done: (s: HeldSheet) => void, fail: () => void, stop?: AbortSignal) {
   if (typeof Image === 'undefined') {
     fail();
     return;
@@ -46,4 +46,5 @@ function plain(url: string, done: (s: HeldSheet) => void, fail: () => void) {
   im.onload = () => done(im);
   im.onerror = () => fail();
   im.src = url;
+  stop?.addEventListener('abort', () => { if (!im.complete) im.src = ''; });
 }

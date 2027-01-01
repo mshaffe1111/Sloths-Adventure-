@@ -7,7 +7,8 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildProtoStage, G, HAND_STAGES, W3_PUZZLES } from './protoStage.ts';
+import { G, HAND_STAGES } from './protoStage.ts';
+import { buildProtoStage, W3_PUZZLES } from './oldStages.ts';
 import { validateStage } from './levelCheck.ts';
 import { anchorAt, isLit, ITEM, kitPlatId, ledgeLit, roomBox, type PieceSpec, type RoomSpec } from './puzzleKit.ts';
 import { inReach, vinePhase, vineSees } from './thornVine.ts';
