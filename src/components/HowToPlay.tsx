@@ -4,7 +4,8 @@ import { GestureGlyph } from './GestureGlyph.tsx';
 import { TextGlyph } from './icons/TextGlyph.tsx';
 import { PaintedIcon, type PaintedName } from './icons/PaintedIcon.tsx';
 import { JournalDemo } from './JournalDemo.tsx';
-import { warmJournalArt } from '../game/journalScenes.ts';
+import { POSE_RUN } from './poseRun.ts';
+import { askScene, openBook } from '../game/journalScenes.ts';
 import { CHAPTERS, PAGES, PAGE_BY_ID, chapterPages, isNew, markLooked, openPages, type ChapterId, type JournalPage, type PoseId } from '../game/movesJournal.ts';
 import { lessonInputMode, type InputMode, type LessonLine } from '../game/lessons.ts';
 
@@ -38,9 +39,31 @@ const Pose: React.FC<{ pose: PoseId; dark?: boolean }> = ({ pose, dark }) => {
     <span
       className={`jr-pose${dark ? ' dark' : ''}`}
       aria-hidden="true"
-      style={{ backgroundImage: `url(${POSES_URL})`, backgroundPosition: `${(i % 3) * 50}% ${Math.floor(i / 3) * 50}%` }}
+      style={pose === 'run' ? { backgroundImage: `url(${POSE_RUN})`, backgroundSize: '100% 100%' } : { backgroundImage: `url(${POSES_URL})`, backgroundPosition: `${(i % 3) * 50}% ${Math.floor(i / 3) * 50}%` }}
     />
   );
+};
+
+/** the sheet of his poses, asked for first of all as the book opens: every page shows one till its own picture is in */
+let sheet: HTMLImageElement | null = null;
+function poses(): HTMLImageElement {
+  if (!sheet || (sheet.complete && !sheet.naturalWidth)) {
+    sheet = new Image();
+    sheet.fetchPriority = 'high';
+    sheet.src = POSES_URL;
+  }
+  return sheet;
+}
+/** ... and while the sheet itself is on its way he runs (poseRun.ts): on a slow line half a Pokey stood there, or none */
+const Stand: React.FC<{ pose: PoseId }> = ({ pose }) => {
+  const [isIn, setIn] = React.useState(() => poses().complete);
+  React.useEffect(() => {
+    if (isIn) return;
+    const im = poses(), f = () => setIn(true);
+    im.addEventListener('load', f);
+    return () => im.removeEventListener('load', f);
+  }, [isIn]);
+  return <Pose pose={isIn ? pose : 'run'} />;
 };
 
 /** each chapter's painted object (icons-painted): moving the winged leaf, fighting the clubs, climbing the vine, sneaking the fern,
@@ -71,13 +94,21 @@ const Line: React.FC<{ l: LessonLine; mode: InputMode }> = ({ l, mode }) => (
 
 const NewBadge: React.FC = () => <span className="jr-new">NEW!</span>;
 
+/** the page after this one: its pictures are asked for once this one's are in */
+const askPage = (p?: JournalPage): void => {
+  if (p?.demo) askScene(p.demo);
+  else if (p?.pic) new Image().src = movePic(p.id);
+};
+
 /** a page you have: Pokey doing it, and how */
-const PageView: React.FC<{ p: JournalPage; mode: InputMode; fresh: boolean }> = ({ p, mode, fresh }) => (
+const PageView: React.FC<{ p: JournalPage; next?: JournalPage; mode: InputMode; fresh: boolean }> = ({ p, next, mode, fresh }) => (
   <div className="jr-page">
     <div className="jr-left">
-      <div className="jr-demo-wrap">
-        {p.demo && <JournalDemo demo={p.demo} label={`Pokey: ${p.title}`} className="jr-demo" />}
-        {p.pic && <img className="jr-demo jr-pic" src={movePic(p.id)} alt={`Pokey: ${p.title}`} width={640} height={400} decoding="sync" draggable={false} />}
+      {/* (his pose from the page's tile, till the page's own picture is here and lies over it: on a slow line the box is never empty) */}
+      <div className="jr-demo-wrap jr-waits">
+        <Stand pose={p.pose} />
+        {p.demo && <JournalDemo demo={p.demo} onIn={() => askPage(next)} label={`Pokey: ${p.title}`} className="jr-demo" />}
+        {p.pic && <img className="jr-demo jr-pic" src={movePic(p.id)} alt={`Pokey: ${p.title}`} width={640} height={400} decoding="sync" draggable={false} onLoad={() => askPage(next)} />}
       </div>
     </div>
     <div className="jr-page-txt">
@@ -199,7 +230,7 @@ const Intro: React.FC<{ mode: InputMode; onGo: () => void; onMore: () => void }>
         </>
       }
     >
-      <PageView p={PAGE_BY_ID[at]} mode={mode} fresh={false} />
+      <PageView p={PAGE_BY_ID[at]} next={PAGE_BY_ID[BASICS[i + 1]]} mode={mode} fresh={false} />
       <p className="jr-foot-note">Every new move you meet gets its own page here.</p>
     </MenuPage>
   );
@@ -210,8 +241,11 @@ type View = { kind: 'chapter'; ch: ChapterId } | { kind: 'page'; id: string } | 
 export const HowToPlay: React.FC<Props> = ({ onClose, intro = false }) => {
   const mode = React.useMemo(() => lessonInputMode(), []);
   const open = React.useMemo(() => openPages(), []);
-  // (the painted sheets the pages' scenes draw, asked for as the journal opens, so a page never shows its gate or pickups popping in)
-  React.useEffect(() => warmJournalArt(), []);
+  // (each page asks for its own pictures, and when they are in for those of the page after it: journalScenes.ts)
+  React.useState(() => {
+    openBook();
+    poses();
+  });
   const [short, setShort] = React.useState(intro);
   const [view, setView] = React.useState<View>({ kind: 'chapter', ch: 'moving' });
   // which pages were NEW when the journal opened: a page stays marked for this visit even after you look at it
@@ -320,7 +354,7 @@ export const HowToPlay: React.FC<Props> = ({ onClose, intro = false }) => {
           <p className="jr-foot-note">The pages are written for your {MODE_LABEL[mode]}.</p>
         </>
       )}
-      {page && (open.has(page.id) ? <PageView p={page} mode={mode} fresh={fresh.has(page.id)} /> : <LockedView p={page} />)}
+      {page && (open.has(page.id) ? <PageView p={page} next={list.slice(at + 1, at + 2).find((p) => open.has(p.id))} mode={mode} fresh={fresh.has(page.id)} /> : <LockedView p={page} />)}
     </MenuPage>
   );
 };

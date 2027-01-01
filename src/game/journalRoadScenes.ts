@@ -1,35 +1,31 @@
 /**
  * journalRoadScenes — the little scenes of How to Play for what the made-by-hand worlds teach (Worlds 3 to 7; ENG-W6A, 12-30), and for a hive over a snake and a rolling pangolin: each drawn with the painted pieces of
- * the stage that teaches it, Pokey doing it at his own size. Their sheets are asked for as the book opens (warmRoadScenes); until one is in, its piece alone is missing.
+ * the stage that teaches it, Pokey doing it at his own size. Each sheet is asked for by what draws from it (journalScenes.ts askScene), and the page waits for them.
  */
 import type { Enemy, PlayerState } from './types.ts';
 import { drawFx } from './bossFx.ts';
-import { calmWaterReady, drawCalmWaterBack, drawCalmWaterFront } from './calmWaterArt.ts';
-import { drawHive, warmTrapArt } from './castArt.ts';
+import { drawCalmWaterBack, drawCalmWaterFront } from './calmWaterArt.ts';
+import { drawHive } from './castArt.ts';
 import { drawClawRoot, type Pic as RootPic } from './pieces/clawRootPiece.ts';
 import { FONT_UI } from './fonts.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
-import { drawOpenSwim, drawSwimHero, swimAtlasReady } from './heroSwim.ts';
-import { warmHeroRope } from './heroRope.ts';
-import { humArtReady } from './humArt.ts';
-import { BULGE, bakeBody, mudPic, stampLump, stampMud } from './mudArt.ts';
+import { drawOpenSwim, drawSwimHero } from './heroSwim.ts';
+import { BULGE, bakeBody, stampLump, stampMud } from './mudArt.ts';
 import { drawPangolinMum } from './pangolinArt.ts';
 import { drawBranchArt, drawSwingLianaArt } from './protoArt.ts';
 import { HANG_DROP } from './rope.ts';
 import { drawRopeAlong } from './ropeArt.ts';
 import { demoPlayer as demo } from './miloVariants.ts';
 import type { DigRow } from './softMud.ts';
-import { drawSentryMan, warmSentries } from './sentryArt.ts';
+import { drawSentryMan } from './sentryArt.ts';
 import type { Man } from './sentryMan.ts';
 import { SWIM } from './swim.ts';
 import type { Thread } from './thread.ts';
 import { drawThread } from './threadArt.ts';
-import { FROND_DECK, drawW4, drawW4Bent, w4ArtReady } from './w4Art.ts';
-import { w5ArtReady, w5bArtReady } from './w5Art.ts';
+import { FROND_DECK, drawW4, drawW4Bent } from './w4Art.ts';
 import type { ChairState } from './w5Chairs.ts';
 import { drawFollower, drawLapThreads, drawSeatFront } from './w5ChairsLook.ts';
 import { drawSteam, drawTeapot } from './w5Look.ts';
-import { warm39All } from './w39Art.ts';
 import { FLOOR, SCENE_H, SCENE_W, TAU, arc, bang, clamp01, foe, ground, lerp, pit, pokey, run, snake, swingAt, tapRing, vyOf } from './journalStage.ts';
 
 type G = CanvasRenderingContext2D;
@@ -37,11 +33,6 @@ type G = CanvasRenderingContext2D;
 export const ROAD_LEN = { still: 4.6, chimes: 4.6, sit: 4.8, warm: 5, swim: 4.6, under: 4.7, dig: 4.4, knock: 5.2, sleepers: 4.4, nostomp: 2.8 } as const;
 export type RoadScene = keyof typeof ROAD_LEN;
 export const isRoadScene = (id: string): id is RoadScene => id in ROAD_LEN;
-
-/** every sheet they draw from, asked for */
-export function warmRoadScenes(): void {
-  w4ArtReady(); humArtReady(['thread']); w5ArtReady(); w5bArtReady(); swimAtlasReady(); calmWaterReady(); warmHeroRope(); mudPic('puddle'); warmSentries(); warmTrapArt(); warm39All();
-}
 
 /** the light gone low (0..1), for what only shows in the dark */
 const dim = (g: G, a: number) => { g.fillStyle = `rgba(6, 14, 26, ${a})`; g.fillRect(0, 0, SCENE_W, SCENE_H); };
