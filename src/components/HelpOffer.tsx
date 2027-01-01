@@ -11,6 +11,7 @@ import { createRoot } from 'react-dom/client';
 import { DotFace } from './DotFace.tsx';
 import { HeroPose } from './HeroPose.tsx';
 import { standardEnabled } from '../game/heroStandard.ts';
+import { useTapLift } from './tapLift.ts';
 import { backStack } from './nav/backStack.ts';
 import { W1_CUT, W1_CUT_URL } from '../game/w1CutArt.ts';
 import { OFFER_LINE, REASK_LINE } from '../game/helpLadder.ts';
@@ -97,6 +98,7 @@ export const HelpOffer: React.FC<{ reask: boolean; cut?: string; onAnswer: (yes:
     done.current = true;
     onAnswer(yes);
   };
+  const yes = useTapLift<HTMLButtonElement>(() => answer(true)), no = useTapLift<HTMLButtonElement>(() => answer(false));
   // the phone's Back, and Escape on a keyboard: a no
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => bindBack(() => answer(false)), []);
@@ -110,10 +112,10 @@ export const HelpOffer: React.FC<{ reask: boolean; cut?: string; onAnswer: (yes:
           <span>{reask ? REASK_LINE : OFFER_LINE}</span>
         </div>
         <div className="ho-row">
-          <button type="button" className="ho-btn ho-yes" aria-label="Yes, a step" onClick={() => answer(true)}>
+          <button type="button" className="ho-btn ho-yes" aria-label="Yes, a step" {...yes}>
             <StepPicture cut={cut} />
           </button>
-          <button type="button" className="ho-btn ho-no" aria-label="No, I will jump" onClick={() => answer(false)}>
+          <button type="button" className="ho-btn ho-no" aria-label="No, I will jump" {...no}>
             <span className="ho-pic" aria-hidden="true" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <HeroPose frame={standardEnabled() ? NO_POSE : 'jump_up'} height={88} maxWidth={96} />
             </span>
