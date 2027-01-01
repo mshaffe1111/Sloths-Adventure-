@@ -25,6 +25,9 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**12:10 AM, Fri 1-1-2027: 0.10.34 IS LIVE SINCE 12:06 AM: THE WHOLE GAME, EVERY STAGE.** Publish run 53087430891 success, gh-pages "Publish a2c8b55", pages build 53092215868 success (CHECKED); 910 files, none missing (REPORTED). Nobody has seen the page in a browser or on a phone yet. All lanes rest until Matt starts the day.
+- **Next release:** ENG-W6MUD joins and freezes by ROWS.md, the title on short screens first. **Questions for Matt, one at a time:** the General's two fixes; the General's coat; Pokey A or B; the testers' sheet once more; then Google Play as its own step.
+
 **11:28 PM, Thu 12-31: 0.10.34 IS MERGED. EVERY STAGE OF THE GAME IS IN.** Matt merged PR #110 at 11:18 PM: main a2c8b5552796431290641facf03cdfe481b24135, its tree the tested one (CHECKED).
 - **APK:** v0.10.34-78, checked whole, same signature as 0.10.32's (REPORTED), sent to Matt in the chat as sloths-adventure-0.10.34.apk at 11:25.
 - **Test link:** updated, live version 1798777548-8854 (420 files), 9-3 played on it first, 147 s / 5 hearts.
