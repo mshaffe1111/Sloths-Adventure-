@@ -12,3 +12,15 @@ It can say no (new test): 9-10's cup, which only his end shows, taken off the li
 
 CHECKED: waitedFor.test.ts and the ten world files, 107 tests, none red (573 s, two at a time; 86 s more than without the two new fights, the fight in the new test and its counter-test); tsc; generality. Nothing the game ships has changed.
 NOT SAID BY THIS: how the pictures of the later rounds come in on a poor line. They are on the list and are fetched after the first view; films were made of the openings only.
+
+## Two last rounds filmed on the poor line (the lead, 12-31, 8:18 PM)
+
+First visit, 1.6 Mbit/s, 300 ms, processor four times slower; the game of 0.10.34 (45b8da6b8c); played through from the title card by the hand that knows the fight, so nobody gets to the last round much sooner.
+
+- **6-10, sideways:** the third course began 35 s after the card went and was over at 85 s. Nothing came late: not in the round, not in the end, not in the talk after it.
+- **9-10, upright:** the third round began at 64 s, the end with pot and cup ran till 121 s. Nothing came late: the cup had been in since second 21.
+- **LATE: the talk after 9-10's end.** It opens at 125 s. The Drake sits there alone with his cup; POKEY COMES IN 12 TO 13 S LATER (137 to 138 s), Dot about 27 s later (151 s). "Will you come back?" is said to nobody. Picture: 9-10-after-the-end.jpg.
+  Why: the talk's figures (story/hd, pokey to dot, and story/drake/drake-sit) are not on 9-10's list, so they are asked for only as it opens; the line had stood idle since second 85. 6-10's list has them, for its talk before the fight shows the same figures and the recorder sees that one. The recorder does not play a fight, so it never sees a talk that comes only after one.
+- 7-10's list holds no story figure either. NOT filmed, so not known to be late. The nine other guardians' lists have them.
+
+Not mended: it is not in the order, and 0.10.34 is frozen. The cure would be the recorder's: the talk after a fight belongs to what a guardian's level shows later.
