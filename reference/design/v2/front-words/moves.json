@@ -45,7 +45,7 @@
    },
    {
     "glyph": "up",
-    "how": "Flick up right at the edge",
+    "how": "Flick up at the very edge, and hold",
     "what": "Take the high road"
    }
   ]
@@ -63,7 +63,7 @@
   "lines": [
    {
     "glyph": "tap",
-    "how": "Tap beside a hanging fruit",
+    "how": "Tap a fruit, or jump into it",
     "what": "Knock it in"
    },
    {
@@ -95,7 +95,7 @@
    },
    {
     "glyph": "up",
-    "how": "Flick up",
+    "how": "Flick up, then slide",
     "what": "Hop out"
    }
   ]
@@ -243,8 +243,8 @@
    "8-4"
   ],
   "where": "Learned in World 8",
-  "riddle": "Don't use them all up. You'll see why.",
-  "intro": "On the way home, the flowers he left alone carry him.",
+  "riddle": "Some flowers you pick. These pick you up.",
+  "intro": "On the way home, the low flowers carry him.",
   "lines": [
    {
     "glyph": "up",
@@ -339,12 +339,12 @@
   ],
   "where": "Learned in World 8",
   "riddle": "They aren't tired. Ask them from below.",
-  "intro": "Bump a branch from underneath, and everybody on it rolls over.",
+  "intro": "Bump a branch right under somebody, and over they go.",
   "lines": [
    {
     "glyph": "up",
     "how": "Flick up right under them",
-    "what": "Over they go"
+    "what": "Over they go. Some take two"
    },
    {
     "glyph": "run",
@@ -507,7 +507,7 @@
    },
    {
     "glyph": "up",
-    "how": "Flick up over the little ones",
+    "how": "Flick up twice, over the little ones",
     "what": "Keep it"
    }
   ]
