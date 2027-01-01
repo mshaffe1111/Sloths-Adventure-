@@ -25,6 +25,10 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 2:21 PM, Fri 1-1: ASKED MATT: have picture A painted (Pokey hangs from the sign, Meeca on his foot, the crocodile), up to $5.50 on Hugging Face?
+- Roughs and price: t-art-w6 acb5853234 (`reference/art/front-page/14` to `17`, `PAINT-LIST.md`). CHECKED (looked at). Nothing is bought before his yes. READ-1 sees 14 and 15 cold.
+- 0.10.35: GitHub's run 53186273858 is going (head 1bc844bb2f = e7d5b56912 plus papers, CHECKED); result about 3:05.
+
 ## 2:16 PM, Fri 1-1: Matt 2:06: "Let's just get the home page up and any other tweaks that we need done in the game."
 - Google: researched, `PLAY-STORE-RULES.md` section 0; PARKED on his word, with the speed project.
 - **0.10.35 ships as e7d5b56912** ("a little faster" is true from Continue, 0.4 to 0.9 s, and from the map): REL-52 starts GitHub's run now (~50 min); then the lead asks Matt for the merge.
