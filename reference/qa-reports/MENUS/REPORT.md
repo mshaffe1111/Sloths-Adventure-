@@ -33,7 +33,7 @@ NOT MINE, told to the lead
 ## Checked
 - **Nothing went away** (`tools/menus/reach.mjs`): 4566 buttons asked after on the three saves, both ways up, 4566 held, a planted one missed as it must. Five things have another place or name; each is written down there and looked up.
 - **The strict judge** (`tools/menus/tour.mjs`, TOUR_STRICT=1): nothing cut, covered, under 14 px or under 48 px; no badge and no X on words; no list that hides its end. Green: three saves at 412x785 and 844x390; the World 5 save at all nine sizes. The other sizes for the new and the finished save are running.
-- **With a notch** (48 px, and the bar at the foot): 4 walks (new and finished save, 412x915 and 915x412), 534 screens, green.
+- **With a notch** (48 px, and the bar at the foot): 4 walks (new and finished save, 412x915 and 915x412), 533 screens, green.
 - **Everybody is in**: `satchel/allShown.test.ts` (every creature, friend, scene and medal the stages use stands in its menu), `satchel/noSpoiler.test.ts`.
 - **Every line of the 24 move pages is done on the running stage** by a thumb, the drawn pad and the keys: `tools/menus/*.test.ts`, 52 tests, in CI now.
 - **Opening**: still to be measured, with nothing else running.

@@ -543,11 +543,11 @@ async function walk(browser, base, save, size, devBase, kept) {
         if (save !== 'fresh') await tryStep('new game question', async () => { await click('.st-row:has-text("New Game") .st-btn'); await judge('settings: New Game question'); await back(); });
       }
       if (t === 'About') {
-        // every pop-up the About page opens (not the tester credit, not Install, not the update check)
-        const n = await page.locator('.mf-page button:not(.title-credit-btn):not(.jump button):not(:has-text("Install")):not(:has-text("update"))').count();
+        // every pop-up the About page opens (not the tester credit, not Install, not the update check, not Refresh: it does)
+        const n = await page.locator('.mf-page button:not(.title-credit-btn):not(.jump button):not(:has-text("Install")):not(:has-text("update")):not(:text-is("Refresh"))').count();
         for (let i = 0; i < n; i++) {
           await tryStep(`about pop-up ${i + 1}`, async () => {
-            const b = page.locator('.mf-page button:not(.title-credit-btn):not(.jump button):not(:has-text("Install")):not(:has-text("update"))').nth(i);
+            const b = page.locator('.mf-page button:not(.title-credit-btn):not(.jump button):not(:has-text("Install")):not(:has-text("update")):not(:text-is("Refresh"))').nth(i);
             const name = (await b.innerText()).trim().slice(0, 30);
             await b.evaluate((e) => e.click());
             await settle();
