@@ -72,7 +72,7 @@ import { midSceneAfter } from './game/midScene.ts';
 import { preloadStage, readyToStart } from './game/stagePreload.ts';
 import { READY_MS, readyBuiltStage } from './game/stageReady.ts';
 import { cardWaits, PICTURES_MS, watchPictures, whenPicturesIn } from './game/pictureHold.ts';
-import { askList, fetchNext, fetchWhilePlaying, leaveLine, openFirst } from './game/nextFiles.ts';
+import { askList, fetchNext, fetchWhilePlaying, leaveLine, noPrologue, openFirst } from './game/nextFiles.ts';
 import { openingFiles } from './game/storyOpening.ts'; // (ENG-W6LEAF)
 import { withWorldPlate } from './game/plateData.ts';
 import { holdLine, lineAhead, lineHeld } from './audio/line.ts';
@@ -1234,6 +1234,7 @@ export default function App() {
   useEffect(() => {
     if ((screen !== 'title' && screen !== 'story_cutscene' && !between) || ctestEnabled()) return;
     if (screen === 'story_cutscene') leaveLine();
+    if (!prologue) noPrologue(); // (ENG-W6LEAF)
     askList();
     lineAhead(true); // (the title's own extras after it: TitleScene.tsx)
     let t = 0;
