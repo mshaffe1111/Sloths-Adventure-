@@ -288,6 +288,8 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
 }
 
 /** The secret guardian, bound by thorns (S-1). Freed, he is himself again. */
+/** the talk after a guardian's fight (App.tsx `boss_defeat`): his world's, or Thornbark's */
+export const talkAfter = (l: { secret?: string; worldIndex: number }, bossName: string): StoryPanel[] => (l.secret ? thornbarkPanels('defeat') : bossPanels(l.worldIndex, 'defeat', bossName));
 export function thornbarkPanels(kind: 'intro' | 'defeat'): StoryPanel[] {
   const intro: BossLine[] = [
     { speaker: 'Thornbark', text: 'Leave my hollow, little sloth. The thorns do not like visitors. Today, neither do I.' },
