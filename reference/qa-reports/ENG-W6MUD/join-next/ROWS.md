@@ -7,7 +7,7 @@
 | ENG-W6MUD | f33352b6a7dab26ca9da79de95f365eef816c4aa | 9-5 and 9-7 with the pad and the keys | taken by the lead on the word of the whole test list, which runs; the pause leaf's own commit comes on top of it |
 | ENG-W6A (cut 1) | dfe3233d2f29dbcf1f83d14d8d63680534030a6e (in place of ddfffc4a71) = main 85371ac5ba + MENUS a7027f7a7d + four of theirs: f1d0ad57bc, cf88e3a3c9, 986dd9e88e, e6340dc091 (to be picked in that order if MENUS comes alone) | WAIT for their word, about 5:45 PM, 1-1 | stamp unmoved. MENUS on main: one clash in clipcheck.mjs, both new steps stay (e6d30ff7aa). FRONT (f39e46ec2c) on top: TitleScene.tsx and index.html FRONT's (titleGo.test's last test asks for its way); title/pairLife.ts MUST be main's (holdSheet), no clash shows it; clipcheck.mjs both sides, 5 places; index.css 0.10.35's numbers. After the join: `grep -n "function loadSheet" -A6 src/components/title/*.ts*` must show holdSheet |
 | FRONT | f39e46ec2c | the new front page | ONLY with the lead's word that Matt said yes |
-| MENUS | a7027f7a7d their final code so far; menuTaps.ts (the open page's buttons) in or to come: ask | the menus, How to Play | |
+| MENUS | e6b935c1836a6ae53d99b537d9a12a0bcc897ec1 (newer than the a7027f7a7d under ENG-W6A's: lay the difference on); menuTaps.ts hears the finger in MenuPage and StoryPlayer, ENG-W6MUD's tapLift.ts on five buttons over the game: never both on one | the menus, How to Play | |
 | 4-4's words; ENG-W9HEAT's board | come | | named by the lead 1-1 |
 | | | 6-10 sideways: the words' box stands over the otter's mouth in his talk | first on the lead's list of 12-31 |
 
