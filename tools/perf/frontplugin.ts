@@ -16,7 +16,7 @@ export function frontPics(): Record<string, string> {
   for (const n of ['map', 'story', 'howto', 'sound', 'gear', 'play', 'star']) out[n] = `icons/${n}.webp`;
   for (const f of readdirSync(path.join(root, A, 'front'))) if (f.endsWith('.webp')) out[f.slice(0, -5)] = `front/${f}`;
   // (the finished game's own set, with the low sun on them; whoever is gone by then, and the two whose light is laid on, are not in it)
-  for (const f of readdirSync(path.join(root, A, 'front/sunrise'))) if (f.endsWith('.webp') && !/^(pokey|meeca|general|bud)\./.test(f)) out[`sunrise/${f.slice(0, -5)}`] = `front/sunrise/${f}`;
+  for (const f of readdirSync(path.join(root, A, 'front/sunrise'))) if (f.endsWith('.webp') && !/^(pokey|meeca|general|bud|snail)\./.test(f)) out[`sunrise/${f.slice(0, -5)}`] = `front/sunrise/${f}`;
   return out;
 }
 const FONTS = { cherry: 'fonts/cherry-bomb-one-latin-400-normal.woff2', outfit: 'fonts/outfit-latin-700-normal.woff2' };

@@ -131,7 +131,8 @@
     0.84
    ],
    "o": 0.5,
-   "sink": 0.04
+   "sink": 0.04,
+   "drake": 0.62
   },
   "8": {
    "wash": [
@@ -222,5 +223,5 @@
    "mul": 0.75
   }
  },
- "note": "worlds: everybody times wash (Pokey, Meeca, Dot, squirrel only 45 percent of it), then sink x fog laid on, then far x .40 x fog; behind the group a mist of glow, strength o, ellipse 300 x 165 round 206,330, and behind the Monarch .85 x o, 120 x 78 round 322,206; not met yet: fog x .22 near to fog x .58 far, edge soft by 1 to 2 px at 2x"
+ "note": "worlds: everybody times wash (Pokey, Meeca, Dot, squirrel only 45 percent of it), then sink x fog laid on, then far x .40 x fog; behind the group a mist of glow, strength o, ellipse 300 x 165 round 206,330, and behind the Monarch .85 x o, 120 x 78 round 322,206; World 7 also behind the Drake ('drake' strong, 110 x 80 round 92,250; sideways 150,105); not met yet: fog x .22 near to fog x .58 far, edge soft by 1 to 2 px at 2x. The crocodile, not met: a mist BEHIND him, over the log (glow .8 + fog .2, strength .6 + .25 o, ellipse 1.3 x his width, 1.9 x his height round his middle), none before him but 6 px at his feet, or he is a stain. Sideways: behind the group round 245,215, behind the Monarch round 350,60."
 }
