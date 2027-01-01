@@ -25,6 +25,14 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**7:40 PM, Thu 12-31: 0.10.33 IS GREEN AND WAITS FOR MATT'S YES; 0.10.34 IS BEING TESTED.**
+- **0.10.33:** run 53057561349, 45 of 45, on 25a3da6bb8ed94fbce658e37c8134857560e30f1. Asked Matt at 7:32 to merge it. No pull request is open yet; its text is ready.
+- **0.10.34:** 45b8da6b8c3b303f46caa4d2a8cfad302490d625 (version, date and What's New in it) is in test in all shares since 7:25; frozen at 7:55 unless Matt says yes to the General. Lock: 102 of 103 levels unchanged, only 6-10 moved (REPORTED). Full run starts only when 0.10.33's pages build is done.
+- **Waiting for Matt's yes:** the General's two fixes (ENG-W5G 8fdf11ff4c; on Easy a child wins in 173 and 186 s, 343 and 489 before). With a yes, 6-10's Flicker row (d1fa317a7c) goes in too: candidate 53e6c8f9acb68db8d64bf94a0fd71142cdbcf344, and the whole list runs again (till about 8:50).
+- **Out of 0.10.34:** ENG-W6A's start-speed cut 2 (9e6ae2dfe8, 0.5 to 1.1 s on a slowed machine). First row of the next release. Cut 1 has no number yet: its trial changed edges.
+- **Played by me on 45b8da6b8c (CHECKED):** 6-10 ordinary upright 79 s / 5 hearts; 2-10 child upright 108 s / 5. What's New page right. Owed: 6-10 sideways.
+- **New for the release after:** the otter's talk sideways, box over his mouth; the General's club cut flat in his wind-up; his name at 390; "Refresh game" over the map's button at 568 x 320.
+
 **6:43 PM, Thu 12-31: MATT LETS US RUN LATE (6:37 PM): "Let's do that. Let's just go. And around midnight, when it's done, it'll be the new year with the full game being completed."**
 - **0.10.34 with the otter is to be READY FOR HIS MERGE AROUND MIDNIGHT.** Offered and accepted: "keep the team running late tonight to get the otter release ready"; the PR waits for him, open (not a draft), if he sleeps. HE merges.
   Clock: list closes 7:45; joined tree on 0.10.33's last head 8:15; whole list shared out, all checks side by side, done 9:45; the lead plays it; REL-52's papers, full run from ~10:15 (never before the pages build of 0.10.33 is done); ready 11:15 to midnight.
