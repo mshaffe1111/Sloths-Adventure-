@@ -26,3 +26,8 @@ Her collar is ART-W6's one iron band (0a5c01db14); `puppet.py` needs scipy since
 **Not run through here:** `w3Tower.test.ts` and `w3TowerDark.test.ts` (World 3's generator, longer than my 25 minutes a file; I touched nothing of it, and the lock shows its stages unchanged). No ear, child or phone has been at 9-2.
 
 **Shared files I touched, small:** engine.ts (`room.land`, `room.far`, the kept flick), lookAlong.ts (`keeps`, `quick`), lay.ts, stageGenerator.ts, heatArt.ts (`drawStoryPose`), realPlay.ts.
+
+## Thu 12-31, evening
+- 10-10 (words that say jump, longer rings on Easy): 8fdf11ff4c2e641619ba63d4c6be9d8c634895d8. 0.10.34 was closed without it: no word from Matt yet. ENG-W6MUD holds it in the first rows of the next release, 53e6c8f9acb68db8d64bf94a0fd71142cdbcf344 (REPORTED by them). Needs Matt's yes. Notes, films, the hand: reference/qa-reports/ENG-W5G-1010/.
+- A hand that plays by touch must not wait for the browser's answer to each touch: the kick came 0.65 s after the jump and every time was wrong.
+- Next of mine: 9-2's roof beside the cat (a knock and dust when butted, no word), after the release.
