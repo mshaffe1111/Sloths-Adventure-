@@ -172,3 +172,27 @@ test('call (8-9): a tap is his voice and no punch; the little ones in hearing ru
   const r = new Thumb('8-9'), w = r.piece('wood').wood; r.run(500); walks(r, 1, 5000, () => r.p.x > 380); r.run(400); assert.equal(w.kids[0].how ?? w.kids[0].mode ?? w.kids[0].is, 'sits'); let fist = false; r.tap(); r.run(2400, () => { fist ||= !!r.p.punching; }); assert.ok(!fist); assert.ok(Math.abs(w.kids[0].x - r.p.x) < 80, `it has come from 84 to ${w.kids[0].x | 0}, he at ${r.p.x | 0}`);
   walks(r, 1, 8000, () => r.p.x > 800); r.run(300); const moth = w.moths[0].x; r.tap(); r.run(2600); assert.ok(w.kids.slice(0, 2).every((k: any) => Math.abs(k.x - r.p.x) < 80), 'two now'); assert.ok(w.moths[0].x < moth - 200, 'and she comes too');
 });
+
+// ───────────── World 9, the rest ─────────────
+test('crust (9-2): a flick up under the pale floor knocks a hole in it; up through that one, a second in one line with it, and the heat throws him up through both and the roof over them', () => {
+  const r = new Thumb('9-2'), q = r.piece('ys'), y = (f: number) => q.ys[f]; r.run(1200); assert.ok(q.run.holes[1] < 0); r.flickUp(); r.run(600); assert.equal(q.run.holes[1], 0, 'the hole'); r.run(1900); r.flickUp(); r.run(330); r.flickUp(); assert.ok(r.till(9000, () => q.log.some((z: any) => z.what === 'thrown')), 'thrown');
+  const at = q.log.findIndex((z: any) => z.what === 'thrown'); assert.deepEqual(q.log.slice(0, at).filter((z: any) => z.what === 'hole').map((z: any) => z.f), [1, 2], 'by the line of two'); r.run(2000); assert.ok(r.p.grounded && Math.abs(r.p.y - y(3)) < 3, 'he stands on the roof');
+});
+test('coals (9-4): a flick up hops a low one, slid down he ducks a high one, and each lights the lamp behind him; who does nothing is hit by either, and nothing burns', () => {
+  const stand = (x: number, kind: 'low' | 'high', does: boolean) => { const r = new Thumb('9-4'), q = r.piece('flares'), F = q.fires; r.put(640, 1000); r.run(200);
+    const meet = (hop: boolean, duck: boolean) => { let did = false; const n = F.log.length, lit = q.log.filter((z: any) => z.what === 'lamp').length; r.till(9000, () => { for (const c of F.list) if (!did && c.phase === 'fly' && c.x > r.p.x && c.x - r.p.x < (hop ? 95 : 130)) { did = true; if (hop) r.flickUp(); else if (duck) r.slide(0, 50, 90, 560, 220, 2); } return F.log.slice(n).some((z: any) => z.what === 'touch') || q.log.filter((z: any) => z.what === 'lamp').length > lit; }); r.run(300); if (duck) r.lift(2); return { lit: q.log.filter((z: any) => z.what === 'lamp').length > lit, hit: F.log.slice(n).some((z: any) => z.what === 'touch') }; };
+    walks(r, 1, 3000, () => r.p.x > 690); if (kind === 'low') return meet(does, false); assert.ok(meet(true, false).lit); r.run(800); r.put(1320, 1000); r.run(200); walks(r, 1, 6000, () => r.p.x > x); assert.ok(r.till(6000, () => F.list.some((c: any) => c.spec.kind === 'high')), 'a high one'); return meet(false, does); };
+  assert.deepEqual(stand(690, 'low', true), { lit: true, hit: false }); assert.deepEqual(stand(690, 'low', false), { lit: false, hit: true });
+  assert.deepEqual(stand(1400, 'high', true), { lit: true, hit: false }); assert.deepEqual(stand(1400, 'high', false), { lit: false, hit: true });
+});
+test('flip (9-5): one flick is one step, to the side it went, level or slanting up; each landing turns the step over, and a red one sinks under who stays', () => {
+  const r = new Thumb('9-5'), q = r.piece('walls'); r.run(300); r.put(2780, 6200); r.run(300); assert.ok(runs(r, 1, 5000, () => !!r.input.thumbs), 'at the wall his thumb is the wall\'s'); r.lift(); r.run(800); const W = q.walls[0], red = (i: number) => W.steps[i].red;
+  const flicks = (dx: number, dy: number, to: number) => { const was = red(to); r.flick(dx, dy, 70); r.run(650); assert.equal(W.at, to, `flick ${dx}, ${dy}`); assert.equal(red(to), !was, 'turned over'); };
+  flicks(60, 0, 0); flicks(45, -45, 2); flicks(-60, 0, 0); assert.ok(red(0), 'red now'); r.run(3200); assert.ok(W.at !== 0, 'it has sunk, and he with it');
+});
+test('mud (9-6): run into a puddle he has the coat; the thumb lifted beside a big hot one it is given in under a second; flicked up over a little one he keeps it (one flick only 20 to 60 px before him, two from much further off), run past him it is gone', () => {
+  const coat = (x: number, y: number) => { const r = new Thumb('9-6'), q = r.piece('splat'); r.run(300); r.put(x, y); r.run(200); assert.ok(!q.run.on); assert.ok(runs(r, 1, 3000, () => !!q.run.on), 'he has it on'); return { r, q }; };
+  { const { r, q } = coat(300, 3946); r.till(6000, () => r.p.x > 1050); assert.ok(q.run.on); r.lift(); const t0 = r.now; assert.ok(r.till(4000, () => !q.run.on), 'given'); assert.ok(r.now - t0 < 1200); r.run(1500); assert.ok(q.run.hunters[0].given); }
+  const over = (at: number, flicks: number) => { const { r, q } = coat(1360, 3728); let n = 0; r.till(5000, () => { if (n < flicks && (n ? r.p.vy > -60 && !r.p.grounded : r.p.x > 1800 + at)) { n++; r.flick(0, -80, 70, 560, 330, 2); } return r.p.x > 1990; }); return q.run.on; };
+  assert.equal(over(0, 0), false, 'run past him'); assert.equal(over(-40, 1), true); assert.equal(over(-100, 1), false, 'one flick too soon'); assert.equal(over(-100, 2), true); assert.equal(over(-160, 2), true);
+});
