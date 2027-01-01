@@ -4,7 +4,7 @@ import poster as PO
 from poster import *
 FOGC=np.array((.95,.83,.60),np.float32)
 CL={}; MET=None # None: everybody; else the names of those he has met
-WHO={'venom':1,'crocus2':2,'cat2':3,'eagle3':4,'otter2':6,'golem2':7,'monarch2':8,'drake-sit':9,'queentea-bow':5,'gv':11,'pell2':11,'j-stone_sentry':7}
+WHO={'venom':1,'crocus2':2,'cat3':3,'eagle4':4,'chick':4,'otter2':6,'golem2':7,'monarch2':8,'drake-sit':9,'queentea-bow':5,'gv':11,'pell2':11,'j-stone_sentry':7}
 def here(n): return MET is None or WHO.get(n,0)<=MET
 def clean(n,a): # the old paint brought to the new: broad planes, warm dark line, an even edge, shadows lifted
     if n and n in CL: return CL[n]
@@ -36,7 +36,7 @@ def pot_(): # her teapot, whole: 360 x 260, the handle's middle at (300,130), th
     h=np.vstack([C((232,84),(330,60),(318,140)),C((318,140),(304,196),(226,186))]); area(pl(h,34),INK); area(pl(h,17),(.97,.91,.80))
     s=np.vstack([C((112,186),(62,180),(44,112)),C((44,112),(38,92),(14,86)),C((30,70),(70,70),(84,104)),C((84,104),(98,128),(124,122))]); area(cv2.dilate(pl(s),np.ones((15,15))),INK); area(pl(s),(.96,.90,.79))
     e=lambda x,y,a_,b_:np.clip((1-np.sqrt(((xx-x)/a_)**2+((yy-y)/b_)**2))*min(a_,b_),0,1)
-    area(pl([(128,206),(224,206),(214,236),(138,236)]),INK); area(e(176,142,88,80),INK); area(e(176,142,80,72),(.98,.93,.83)); sh=e(176,142,80,72)*np.clip((xx-176)/80+(yy-142)/90,0,1)*.45; area(sh,(.80,.66,.55)); p[...,3]=np.maximum(p[...,3],0)
+    area(pl([(128,206),(224,206),(214,236),(138,236)]),INK); area(pl([(140,206),(212,206),(205,228),(147,228)]),(.93,.86,.74)); area(e(176,142,88,80),INK); area(e(176,142,80,72),(.98,.93,.83)); sh=e(176,142,80,72)*np.clip((xx-176)/80+(yy-142)/90,0,1)*.45; area(sh,(.80,.66,.55)); p[...,3]=np.maximum(p[...,3],0)
     area(e(176,72,56,22),INK); area(e(176,72,48,14.5),(.97,.91,.80)); area(e(176,44,17,16),INK); area(e(176,44,10.5,9.5),(.36,.52,.78))
     for x,y in((150,140),(196,128),(182,172)): # three small blue flowers, as on her cup
         for k in range(5): t=k*1.257; area(e(x+11*np.cos(t),y+11*np.sin(t),8,8),(.36,.52,.78))
@@ -50,8 +50,8 @@ def tea(c,at,h,deg,cup,him): # the spider on her thread leans from behind him; o
     q=a.copy(); m=np.zeros(a.shape[:2],np.uint8); cv2.fillPoly(m,[np.array([(402,168),(450,140),(500,138),(590,160),(590,272),(500,272),(452,228)])],255); q[...,3]*=blur(m.astype(np.float32)/255,1.0); w=sunlit(warp(q,mid,at,k,deg,True),**L)
     r=h/84; hx,hy=at[0]-(37.)*r,at[1]+20*r; pw=warp(pot_(),(300,130),(hx,hy),.128*r,-16); pw=sunlit(pw,**{**L,'body':.12}); tp=np.radians(-16); dx,dy=(22-300)*.128*r,(86-130)*.128*r; sp=(hx+dx*np.cos(tp)-dy*np.sin(tp),hy+dx*np.sin(tp)+dy*np.cos(tp))
     if here('gv'):
-        p=two.cur(sp,(sp[0]-3*r,sp[1]+2*r),cup)
-        for w_,col in((2.3,(.30,.13,.06)),(1.2,(.86,.50,.20))): z=np.zeros(c.shape[:2],np.uint8); cv2.polylines(z,[np.round(p*Z*8).astype(np.int32)],False,255,max(1,int(w_*Z)),cv2.LINE_AA,3); m=z[...,None]/255.; c[:]=c*(1-m)+np.array(col)*m
+        p=two.cur(sp,(sp[0]-4.5*r,sp[1]+1*r),cup)
+        for w_,col in((2.0,(.34,.16,.07)),(1.1,(.84,.52,.22))): z=np.zeros(c.shape[:2],np.uint8); cv2.polylines(z,[np.round(p*Z*8).astype(np.int32)],False,255,max(1,int(w_*Z)),cv2.LINE_AA,3); m=z[...,None]/255.; c[:]=c*(1-m)+np.array(col)*m
     drop(c,pw,1,2,2,.3); lay_(c,pw); lay_(c,w)
 def board(c): # his own Continue, the doors, the row below
     K=.80; b_=np.asarray(Image.open(S+'fp/ui-412-b.png').convert('RGBA')).astype(np.float32)/255; w=warp(b_[int(592*4):int(692*4),int(34*4):int(378*4)],(172*4,16),(206,606),K/4); drop(c,w,0,4,4,.4); lay_(c,w); K=.82; go2.ui(c,[((16,668,380,102),(206-190*K,671,K))],'412-a'); K=.55
@@ -60,21 +60,21 @@ def hill(c,v0,y,x): # the General's hill stands before the dragon
     hm=((lum(v0)<.70)&(v0[...,0]-v0[...,2]>.10)&(PO.YY>y)&(PO.YY<y+128)).astype(np.float32); hm=blur(hm,1.2)*np.clip((y+113-PO.YY)/60,0,1)*np.clip((x-PO.XX)/60,0,1); c[:]=c*(1-hm[...,None]*.92)+v0*hm[...,None]*.92
 def photo():
     import ground2 as G2; PO.W,PO.H=412,785; PO.YY,PO.XX=np.mgrid[0:785*Z,0:412*Z].astype(np.float32)/Z; c=G2.valley(412,785,-114,122,640,600); v0=c.copy()
-    friend(c,'golem2',300,214,514,dep=.50,low=(383,424),fly=True)
+    friend(c,'golem2',300,188,506,dep=.50,low=(376,417),fly=True)
     friend(c,'drake-sit',262,-24,508,dep=.44,deg=5,low=(388,440),fly=True); fog(c,478,50,.55,(.95,.88,.64),5)
     hill(c,v0,392,215)
     (G2.post(c,24,400,1.0,(.48,.33,.27)) if MET is not None else None)
-    friend(c,'eagle3',42,232,226,dep=.28,fly=True); friend(c,'monarch2',68,66,262,dep=.22,fly=True)
-    friend(c,'pell2',92,24,436,dep=.16)
-    tea(c,(385,285),80,-24,(311,334),lambda:friend(c,'gv',172,281,430,dep=.10,low=(404,430)))
+    friend(c,'eagle4',42,216,218,dep=.28,fly=True); friend(c,'chick',36,137,221,dep=.24,fly=True); friend(c,'monarch2',68,58,262,dep=.22,fly=True)
+    friend(c,'pell2',92,24,436,dep=.16,low=(428,437),fly=True)
+    tea(c,(396,291),76,-24,(333,340),lambda:friend(c,'gv',162,300,432,dep=.10,low=(404,432),fly=True))
     friend(c,'otter2',142,62,540,dep=.07); fog(c,548,30,.35,(.86,.86,.64),9)
-    friend(c,'cat2',134,402,560,flip=True,dep=.03)
+    friend(c,'cat3',134,406,548,flip=True,dep=.03)
     # the log, the two on it
     l=load(F+'log.png'); k=372/l.shape[1]; lw=warp(l,(l.shape[1]/2,0),(204,490),k); lw=sunlit(lw,**{**SUN,'body':.30}); drop(c,lw,3,6,8,.45); lay_(c,lw)
     pair(c,lw)
     pass
-    friend(c,('heart-bloom2' if MET is None else 'heart-bud2'),44,348,520,amt=.5)
-    friend(c,'j-stone_sentry',38,40,520); friend(c,'venom',78,380,610,amt=.8); friend(c,'crocus2',50,70,612,amt=.8)
+    friend(c,('heart-bloom2' if MET is None else 'heart-bud2'),33,344,523,amt=.5)
+    friend(c,'j-stone_sentry',38,40,520); friend(c,'venom',78,380,610,amt=.8); king2(c,(46,650),.150,0,690)
     return c
 def figure2(c,lw): # pose A with the letter, as the painter gets it (order.py), at the size of this page
     SC_,cx,sy=.82,186,522; f=figure('A'); arm,_,_,_=pokeyhang(); T2=lambda x,y:(cx+(x-226)*SC_/.66*.66,sy+(y-282)*SC_/.66*.66); kk=.66*SC_
@@ -85,7 +85,15 @@ def figure2(c,lw): # pose A with the letter, as the painter gets it (order.py), 
     lay_(c,sunlit(aw,**SUN)); d=blur(np.roll(np.roll(fw[...,3],12,1),16,0),12)*lw[...,3]*.5; c*=(1-d)[...,None]; lay_(c,sunlit(fw,**SUN))
     d=load(T+'dotfly.png')[:,::-1]; lay_(c,sunlit(warp(d.copy(),(d.shape[1]/2,d.shape[0]/2),T2(150,6),.26,8),**{**SUN,'body':.15})); return fw
 SITP=SITM=None
-def pair(c,lw,ap=(168,500),am=(292,500),s_=1.,dt=(40,292)): # the painted two, each on the log, feet over its edge
+KG=None
+def king2(c,to,k,deg=0,low=None):
+    global KG
+    if not here('crocus2'): return
+    if KG is None: import page2 as P2; KG=P2.KING[:,::-1].copy()
+    w=sunlit(warp(KG,(456,600),to,k,deg),**{**SUN,'body':.17,'cool':(.62,.60,.64),'amt':0.,'wash':(1.04,.99,.86)})
+    if low is not None: t=np.clip((PO.YY-low+70)/54,0,1)[...,None]; w[...,:3]=w[...,:3]*(1-t*.86)+np.array((.05,.10,.075),np.float32)*w[...,3:]*t*.86; w=w*np.clip((low-PO.YY)/30,0,1)[...,None]
+    drop(c,w,2,3,4,.25); lay_(c,w)
+def pair(c,lw,ap=(158,505),am=(303,508),s_=1.,dt=(40,292)): # the painted two, each on the log, feet over its edge
     global SITP,SITM
     if SITP is None:
         import sit; SITP,SITM=sit.sitp(),sit.sitm()
@@ -99,11 +107,11 @@ def photo_side(): # 844x390: the same family, wider; the name and the board stan
     import ground2 as G2; PO.W,PO.H=844,390; PO.YY,PO.XX=np.mgrid[0:390*Z,0:844*Z].astype(np.float32)/Z; c=G2.valley(844,390,-204,-186,1050,765); v0=c.copy()
     friend(c,'golem2',228,216,306,dep=.50,low=(212,241),fly=True); friend(c,'drake-sit',232,62,318,dep=.46,deg=4,low=(205,250),fly=True); fog(c,286,34,.5,(.93,.88,.66),5)
     hill(c,v0,160,215); (G2.post(c,20,171,.95,(.48,.33,.27)) if MET is not None else None)
-    friend(c,'eagle3',34,228,85,dep=.34,fly=True); friend(c,'monarch2',56,352,92,dep=.26,fly=True)
-    friend(c,'pell2',76,24,300,dep=.14); tea(c,(474,137),70,-24,(407,187),lambda:friend(c,'gv',150,382,268,dep=.08,low=(246,268)))
-    friend(c,'otter2',122,66,346,dep=.08); friend(c,'cat2',124,424,352,flip=True,dep=.03)
-    l=load(F+'log.png'); k=330/l.shape[1]; lw=sunlit(warp(l,(l.shape[1]/2,0),(238,300),k),**{**SUN,'body':.30}); drop(c,lw,3,5,7,.4); lay_(c,lw); pair(c,lw,(206,308),(306,308),.84,(112,128))
-    friend(c,('heart-bloom2' if MET is None else 'heart-bud2'),38,356,322,amt=.5); friend(c,'venom',66,428,384,amt=.8); friend(c,'crocus2',54,92,388,amt=.8); friend(c,'j-stone_sentry',34,30,360); return c
+    friend(c,'eagle4',34,230,86,dep=.34,fly=True); friend(c,'chick',28,166,88,dep=.24,fly=True); friend(c,'monarch2',56,352,92,dep=.26,fly=True)
+    friend(c,'pell2',76,24,300,dep=.14,low=(293,301),fly=True); tea(c,(474,137),70,-24,(412,187),lambda:friend(c,'gv',150,382,268,dep=.08,low=(246,268),fly=True))
+    friend(c,'otter2',122,66,346,dep=.08); friend(c,'cat3',124,428,347,flip=True,dep=.03)
+    l=load(F+'log.png'); k=330/l.shape[1]; lw=sunlit(warp(l,(l.shape[1]/2,0),(238,300),k),**{**SUN,'body':.30}); drop(c,lw,3,5,7,.4); lay_(c,lw); pair(c,lw,(198,312),(316,314),.84,(112,128))
+    friend(c,('heart-bloom2' if MET is None else 'heart-bud2'),29,358,325,amt=.5); friend(c,'venom',66,428,384,amt=.8); king2(c,(60,436),.135,0,None); friend(c,'j-stone_sentry',34,30,360); return c
 def ui_side(c): # as on FRONT's page at 844x390
     q=load(A+'w1-1113/w15-leafcurtain.webp'); q[...,:3]=q[...,:3]*np.array((.46,.50,.42)); [put(c,q,(316,0),(x,y),k,0,f,s_) for x,y,k,s_,f in((120,-224,.60,2.4,False),(420,-240,.60,2.4,True),(720,-204,.62,2.4,False))]
     t=load(T+'name.png'); [vine(c,[(x-4,-6),(x+2,6),(x,26)],3.6) for x in(570,740)]; w=sunlit(warp(t,(550,0),(665,2),.2836,0.),**{**SUN,'body':.0,'amt':.3}); drop(c,w,3,7,6,.38); lay_(c,w)

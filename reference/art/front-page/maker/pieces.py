@@ -37,7 +37,7 @@ if __name__=='__main__':
     def sg_side(c): t=load(T+'name.png'); lay_(c,warp(t,(550,0),(665,-3),.2836,-3.))
     save('m-claws-up',held(412,785,lambda c:paw(c,(275,60),.235,4),lambda c:lay_(c,warp(load(T+'name.png'),(550,0),(206,16),.302,3.2)),lambda c:hook(c,(275,57),.235,4)),NU,None,3.); save('m-claws-side',held(844,390,lambda c:paw(c,*P2.SIDEWAYS[1]),sg_side,lambda c:hook(c,*P2.SIDEWAYS[1])),NS,None,3.)
     bx=None
-    for nm,k in(('',K0),('-blink',kblink())): P2.KING=k; p=shot(lambda c:croc2(c,(352,676),.166,0,722),412,785); bx=save('m-king'+nm,p,BU,bx,2.1)
+    for nm,k in(('',K0),('-blink',kblink())): P2.KING=k; p=shot(lambda c:croc2(c,(352,676),.166,0,738),412,785); bx=save('m-king'+nm,p,BU,bx,2.1)
     P2.KING=K0
     save('m-squirrel',shot(lambda c:AS.squirrel(c,86,54,36),412,785),NU,None,3.); save('m-dot',shot(lambda c:dot(c),412,785),NU,None,3.)
     save('m-petal',shot(lambda c:petal(c,100,100,5.4,20),200,200),lambda x,y:(x,y,1.),None,3.)

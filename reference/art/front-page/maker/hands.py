@@ -11,12 +11,14 @@ def claw_(a,root,mid,tip,w): # one pale claw: thick at its root, curved, a point
     put_(np.clip(cv2.dilate(k,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(13,13))),0,1),INK); g=np.clip(((xx-root[0])*(tip[0]-root[0])+(yy-root[1])*(tip[1]-root[1]))/((tip[0]-root[0])**2+(tip[1]-root[1])**2),0,1)[...,None]; put_(k,(1.,.90,.73)); low=m(np.vstack([c,(c+n*r*(1 if n[len(n)//2,1]>0 else -1))[::-1]]))*.45; put_(low,(.90,.75,.57))
 def grip(her_): # the painted fist away, a paw in its place; its claws lie over what it holds: the middle of the grip is (150,142)
     a=her_.copy(); m,put_,xx,yy=draw(a); top=np.interp(xx[0],[0,196,250,306,1024],[226,226,238,214,214])[None]; gone=(yy<top)&(xx>150)&(xx<330); a[...,3][gone]=0
-    fur_=np.median(her_[330:420,225:280,:3].reshape(-1,3),0); paw=np.vstack([two.cur((204,232),(180,190),(182,142)),two.cur((182,142),(186,88),(246,84)),two.cur((246,84),(308,90),(312,150)),two.cur((312,150),(314,190),(301,220)),two.cur((301,220),(250,246),(204,232))]); k=m(paw)
-    put_(cv2.dilate(k,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(15,15))),INK); put_(k,fur_); put_(k*np.clip((xx-225)/80,0,1)*.35,fur_*.72); put_(m(np.vstack([two.cur((196,120),(212,92),(256,92)),two.cur((256,92),(222,104),(204,134))]))*.5,fur_*1.18)
+    fur_=np.median(her_[330:420,225:280,:3].reshape(-1,3),0); paw=np.vstack([two.cur((204,232),(192,206),(190,172)),two.cur((190,172),(188,118),(236,112)),two.cur((236,112),(290,112),(297,164)),two.cur((297,164),(302,198),(298,222)),two.cur((298,222),(250,246),(204,232))]); k=m(paw)
+    put_(cv2.dilate(k,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(15,15))),INK); put_(k,fur_); put_(k*np.clip((xx-225)/80,0,1)*.35,fur_*.72); put_(m(np.vstack([two.cur((206,138),(216,120),(248,120)),two.cur((248,120),(224,130),(212,150))]))*.5,fur_*1.18)
     band=her_.copy(); band[...,3]*=(yy>=top-9)*(yy<330)*(xx>150)*(xx<330); q=pm(a); b=pm(band); q=b+q*(1-b[...,3:]); a[:]=unpm(q)
-    for r_,md,tp,w in(((204,182),(150,190),(108,214),13.5),((196,146),(138,146),(92,168),14.5),((204,110),(150,100),(102,116),13.5)): claw_(a,r_,md,tp,w)
-    m,put_,_,_=draw(a)
-    for p0,p1,p2 in(((214,92),(226,108),(222,128)),((208,128),(222,140),(218,164)),((214,164),(226,176),(226,196))): put_(m(two.cur(p0,p1,p2),9),INK)
+    K_=[((206,138),15.5),((200,169),16),((207,199),15)] # three knuckles; out of each one claw, round the ankle, its tip over the far edge
+    for (x,y),tp,w in zip([k_[0] for k_ in K_],((107,163),(101,194),(111,222)),(11.5,12.5,11.5)): claw_(a,(x+2,y),(146,y-27),tp,w)
+    m,put_,xx,yy=draw(a); dsk=lambda x,y,r: np.clip(r-np.hypot(xx-x,yy-y),0,1)
+    for (x,y),r in K_: put_(dsk(x,y,r+5.5)*(xx<x+9),INK); put_(dsk(x,y,r),fur_); put_(dsk(x-3,y-4,r*.62)*.35,fur_*1.18)
+    put_(m([(205,142),(240,130),(250,205),(214,205)],0,4.)*.9,fur_)
     return a
 def logpaw(cl): # the knuckles of his paw behind the three claws
     a=cl.copy(); b=np.zeros_like(a); m,put_,xx,yy=draw(b); q=np.vstack([two.cur((624,92),(618,26),(664,22)),two.cur((664,22),(738,12),(748,84)),[(752,150),(622,150)]]); k=m(q); put_(cv2.dilate(k,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(15,15))),INK); put_(k,(.49,.265,.135)); put_(m(np.vstack([two.cur((632,40),(660,26),(716,30)),two.cur((716,30),(662,38),(636,56))]))*.6,(.66,.39,.20)); put_(k*np.clip((yy-50)/50,0,1)*.45,(.33,.16,.08))
