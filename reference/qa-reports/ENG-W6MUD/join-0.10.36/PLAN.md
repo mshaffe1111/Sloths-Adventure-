@@ -1,6 +1,6 @@
 # 0.10.36: who does what (tree B; a TRIAL: no release before Matt's word on the front page)
 
-The hash: comes with the go, when FRONT's last small commit is in. Nobody starts before it.
+The hash: **7cd17cae3d8024d696c7bad5fb748be1275e3d59**. The go: 6:17 PM ET, 1-1, on the lead's word.
 
 `bash walk/run-share.sh prepare <hash> <n>` makes the tree ready (minutes, about 6 GB); `bash walk/run-share.sh <hash> <n>` runs a share, each file on its own, the longest first: 20 to 35 minutes with nothing beside it. First the share, then the gate: together they crowd each other out (a clip check broke off so on 1-1).
 
