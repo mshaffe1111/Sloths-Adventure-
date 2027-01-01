@@ -25,6 +25,13 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**2:00 PM, Fri 1-1: MATT SAW THE REAL FRONT PAGE** (t-front 7dfc2a0598: three players, ten worlds). Matt, 1:58 PM: "Can you also make Pokey and Mika a little different? I literally already added the Zeldas. They're kind of crudely put in there." (dictated; "the Zeldas" not understood, asked). The lead agrees: stiff old cut-outs. ART-W6 makes three new poses for the two, set into the picture, stills about 2:45; anything bought only on Matt's yes. FRONT goes on with all else.
+- Poor line, HTTP/2, 1.6 Mbit/s, x4, one run each, REPORTED: name 2.0 s (today 5.5), tap taken 3.1 (36.5), whole group 4.6, the game answers 24.1 (36.5). ENG-W6A looks next at the 3.4 MB of code behind the 24 s (measure only).
+- 0.10.35, e7d5b56912: REPORTED seven shares green (1,575 files), 103 picture lists, 1,266 title sizes, store build, old save. OPEN: (1) "Stages open a little faster": ENG-W6A 0.5 s from Continue, nothing known from the map; ENG-W9HEAT measures; under half a second the words 2ab7f260b8 are laid instead (lead's yes). (2) after 9-10 on a poor line the gate's soldiers never come: does 0.10.34 do the same? Worse = hold. (3) clip whole, then GitHub's run on the hash that ships.
+- CUT 1 IS DROPPED (copies: 0.1 s for 160 MB and 40 files). Its small rest, 7 files, goes with 0.10.36. Matt told, and told that the 1.1 s was too much.
+- 3-1 upright: the level's board covers Pokey for 4 s on a black screen (old); ENG-W9HEAT cures it in the engine for all levels, 0.10.36.
+- Map discs (t-art-w6 019fb1fa7f) looked at, yes; with MENUS.
+
 **1:41 PM, Fri 1-1: 0.10.35 FROZEN ANEW: e7d5b5691230684289c48678651edbd061bd6c6f.** Two files against 1d73de82a1 (src/index.css, clipcheck.mjs). CHECKED by the lead: the diff; built to `$S/dist35b`; the title at ten sizes, 360 to 412 px wide, whole on all. REPORTED, no red: draw 80 of 80, paint, lock 103 of 103, buildcheck, keyboard, 107 world tests. Running: six shares, clip whole, ENG-W9HEAT's six openings, store build; GitHub's run about 2:00. Then Matt is asked.
 - Front page art done and looked at (t-art-w6 bfb6c0c277, for FRONT 711f89d7ec): ten worlds, upright and sideways, coloured and dark; the snail creeps on with each world. Now the map's three stage discs for MENUS.
 - Story scenes after a level (ENG-STEPFOOT b6f07202dc, sheet on fe5438d5dd, looked at: yes): goes on ENG-W6LEAF's f121661337; asked: next level there by second 120 on the poor line, the soldiers at the gate after 9-10, nine more halfway scenes filmed. 0.10.36.
