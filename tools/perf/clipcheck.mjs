@@ -17,8 +17,8 @@
  *   old     Worlds 1-3 cleared the old way: stage records only, no play records (the save that showed Matt the filler journal)
  *   done    every stage cleared with play records, every find, scene and creature, every medal
  * Screens: the start screen; Settings and every tab (Save / Load and the New Game question); About and its pop-ups; How to Play and
- * its tabs; the World Map, every world and the Worlds pop-up; every Satchel tab with the find reader, a keepsake, a medal close-up and
- * a creature's story; every Journal page; Pause over a live stage (with a planted 26 px button that must be caught); on the fresh save
+ * its tabs; the World Map, every world and the Worlds pop-up; every Satchel tab and every part of it (kinds of finds, tiers of medals, worlds), a find of each kind, a medal close-up,
+ * a creature's story, "Games we love"; every Journal page; Pause over a live stage (with a planted 26 px button that must be caught); on the fresh save
  * Dot's first tip with its Skip button over 1-3, and the testers' link (?ctest=1): its front page, the "I'm
  * done" badge, the end questions and the sent screen, with a planted 26 px button that must be caught every run. Every scroll box on a screen is also judged scrolled to the bottom.
  * On the old save every level's end card (and at a second phone size each way up), on the finished one every guardian's ending, page by page: the levels, and what each can put on its card, are read out of the game
@@ -527,12 +527,16 @@ async function walk(browser, base, save, size, devBase, kept) {
     else console.log(`  planted never-opening screen (${tag}): FAILED as it must: ${said.replace(/^\.cc-never-opens /, '').slice(0, 90)}`);
   }
 
+  // (the tabs of the menu that is up, by name: nav/MenuPage.tsx. None is a walk that sees nothing: until 1-1-2027 another class name would have passed every one of these steps in silence)
+  const tabsUp = async (what) => { const t = await page.locator('.mf-tab').evaluateAll((els) => els.map((e) => e.innerText.trim())); if (!t.length) throw new Error(`${what}: no tabs`); return t; };
+  // (and the boards that turn a long page to its other parts: nav/Jump.tsx)
+  const boards = async (what, each) => { const q = '.mf-page .jump button', n = await page.locator(q).count(); if (!n) throw new Error(`${what}: no boards`); for (let i = 0; i < n; i++) { await click(`${q} >> nth=${i}`); const name = await page.locator(q).nth(i).getAttribute('aria-label'); await judge(`${what}: ${name}`); await each?.(name); } };
+
   // Settings, every tab, and the pop-ups behind its buttons
   await tryStep('settings', async () => {
     await click('.ttl-token[aria-label="Settings"]');
-    const tabs = await page.locator('.st-tab').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label') || e.textContent.trim()));
-    for (const t of tabs) {
-      await click(`.st-tab[aria-label="${t}"]`);
+    for (const t of await tabsUp('settings')) {
+      await click(`.mf-tab:has-text("${t}")`);
       await judge(`settings: ${t}`);
       if (t === 'Saves') {
         await tryStep('save/load', async () => { await click('.st-row:has-text("Save / Load") .st-btn'); await judge('settings: Save / Load'); await back(); });
@@ -540,10 +544,10 @@ async function walk(browser, base, save, size, devBase, kept) {
       }
       if (t === 'About') {
         // every pop-up the About page opens (not the tester credit, not Install, not the update check)
-        const n = await page.locator('.st-page button:not(.title-credit-btn):not(:has-text("Install")):not(:has-text("update"))').count();
+        const n = await page.locator('.mf-page button:not(.title-credit-btn):not(.jump button):not(:has-text("Install")):not(:has-text("update"))').count();
         for (let i = 0; i < n; i++) {
           await tryStep(`about pop-up ${i + 1}`, async () => {
-            const b = page.locator('.st-page button:not(.title-credit-btn):not(:has-text("Install")):not(:has-text("update"))').nth(i);
+            const b = page.locator('.mf-page button:not(.title-credit-btn):not(.jump button):not(:has-text("Install")):not(:has-text("update"))').nth(i);
             const name = (await b.innerText()).trim().slice(0, 30);
             await b.evaluate((e) => e.click());
             await settle();
@@ -562,26 +566,21 @@ async function walk(browser, base, save, size, devBase, kept) {
     await home();
     await click('.ttl-leaf:has-text("How to Play")');
     await judge('how to play');
-    const tabs = page.locator('[role=dialog] [role=tab], .jr-intro-tabs [role=tab]');
-    const n = await tabs.count();
-    for (let i = 1; i < n; i++) { await tabs.nth(i).evaluate((e) => e.click()); await settle(); await judge(`how to play: tab ${i + 1}`); }
     // (every chapter, and on the finished save, where every page is open, every page of it: 12-30, eight new ones came in and none was looked at)
-    if (await page.locator('.jr-chapters').count()) {
-      const chapters = await page.locator('.jr-ch').count();
-      for (let c = 0; c < chapters; c++) {
-        await page.locator('.jr-ch').nth(c).evaluate((e) => e.click());
-        await settle();
-        const name = (await page.locator('.jr-ch-name').nth(c).innerText()).trim();
+    {
+      for (const name of await tabsUp('how to play')) {
+        await click(`.mf-tab:has-text("${name}")`);
         await judge(`how to play: ${name}`);
         if (save !== 'done' || !(await page.locator('.jr-tile').count())) continue;
         await click('.jr-tile >> nth=0');
         for (let i = 0; i < 20; i++) {
           await judge(`how to play: ${name}, ${(await page.locator('.jr-page-title').innerText()).trim()}`);
-          const next = page.locator('.jr-nav .ui-btn-gold:not([disabled])');
+          const next = page.locator('.mf-foot .ui-btn-gold:not([disabled])');
           if (!(await next.count())) break;
           await next.evaluate((e) => e.click());
           await settle();
         }
+        await back();
       }
     }
   });
@@ -615,29 +614,25 @@ async function walk(browser, base, save, size, devBase, kept) {
   await tryStep('satchel', async () => {
     await home();
     await click('.ttl-leaf-satchel');
-    const tabs = await page.locator('.sh-tab').evaluateAll((els) => els.map((e) => e.innerText.trim()));
-    for (const t of tabs) {
-      await click(`.sh-tab:has-text("${t}")`);
+    for (const t of await tabsUp('satchel')) {
+      await click(`.mf-tab:has-text("${t}")`);
       await judge(`satchel: ${t}`);
       if (t === 'Finds') {
-        await tryStep('find reader', async () => {
+        // (a find of every kind opens: the reader, and after the end a keepsake's own page)
+        await tryStep('finds, kind by kind', () => boards('satchel: Finds', async (name) => {
           if (!(await page.locator('.tr-find.open').count())) return;
-          await click('.tr-sec:has-text("Notes from Meeca") + .tr-grid .tr-find.open, .tr-sec:has-text("Photo albums") + .tr-grid .tr-find.open');
-          await judge('satchel: find reader');
+          await click('.tr-find.open');
+          await judge(`satchel: a find, ${name}`);
           await back();
-        });
-        await tryStep('keepsake', async () => {
-          if (!(await page.locator('.tr-sec:has-text("Keepsakes") + .tr-grid .tr-find.open').count())) return;
-          await click('.tr-sec:has-text("Keepsakes") + .tr-grid .tr-find.open');
-          await page.evaluate(() => document.querySelector('.sc-page')?.scrollIntoView({ block: 'start' }));
-          await settle();
-          await judge('satchel: keepsake story');
-        });
+        }));
       }
+      if (t === 'Scenes') await tryStep('scenes, world by world', async () => { await boards('satchel: Scenes'); await click('.sh-link'); await judge('satchel: Games we love'); await boards('satchel: Games we love'); await back(); });
       if (t === 'Trophies') {
+        await tryStep('medals, tier by tier', () => boards('satchel: Trophies'));
         await tryStep('medal close-up', async () => { await click('.st-medal.got, .st-medal'); await judge('satchel: medal close-up'); await back(); });
       }
       if (t === 'Creatures') {
+        await tryStep('creatures, world by world', async () => { await boards('satchel: Creatures'); await click('.mf-page .jump button >> nth=0'); });
         await tryStep('creature story', async () => {
           if (!(await page.locator('.tr-card.sc-tap').count())) return;
           await click('.tr-card.sc-tap');
@@ -683,6 +678,7 @@ async function walk(browser, base, save, size, devBase, kept) {
     await opens('.pm-card');
     await settle();
     await judge('pause');
+    await tryStep('settings in a stage', async () => { await click('.pm-tile:has-text("Settings")'); for (const t of await tabsUp('settings in a stage')) { await click(`.mf-tab:has-text("${t}")`); await judge(`settings in a stage: ${t}`); } await back(); });
     await plant('pause: planted', '.pm-card');
   });
 

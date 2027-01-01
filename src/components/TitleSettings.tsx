@@ -134,7 +134,7 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
           <>
           <div className="pm-tiles">
             {p.onOpenTrophies && <MenuTile icon="trophy" name="Trophies" line={p.trophyTotal ? `${p.trophyCount ?? 0} of ${p.trophyTotal} earned` : 'Every medal and trophy'} onClick={p.onOpenTrophies} />}
-            {p.onOpenCards && <MenuTile icon="cards" name="Creatures" line="Everybody he has met" onClick={p.onOpenCards} />}
+            {p.onOpenCards && <MenuTile icon="paw" name="Creatures" line="Everybody he has met" onClick={p.onOpenCards} />}
           </div>
           <Vignette><HeroPose frame="cheer_b" height={170} maxWidth={170} label="" /></Vignette>
           </>

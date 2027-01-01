@@ -52,8 +52,8 @@ export const MedalCloseup: React.FC<{ b: BadgeDef; got: boolean; ctx: EvalContex
   );
 };
 
-export const TrophiesTab: React.FC<{ ctx: EvalContext; choice: CosmeticChoice; onChoice: (c: CosmeticChoice) => void }> = ({ ctx, choice, onChoice }) => {
-  const [shown, setShown] = useState<(typeof MEDAL_TIERS)[number]>('gold');
+export const TrophiesTab: React.FC<{ ctx: EvalContext; choice: CosmeticChoice; onChoice: (c: CosmeticChoice) => void ; /** the tier that stands there first */ first?: (typeof MEDAL_TIERS)[number] }> = ({ ctx, choice, onChoice, first = 'gold' }) => {
+  const [shown, setShown] = useState<(typeof MEDAL_TIERS)[number]>(first);
   const [open, setOpen] = useState<string | null>(null);
   const earnedIds = useMemo(() => new Set(evaluate(ctx)), [ctx]);
   const points = pointsOf(earnedIds);

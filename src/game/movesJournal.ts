@@ -216,7 +216,7 @@ export const PAGES: JournalPage[] = [
   {
     id: 'mega', chapter: 'fighting', title: 'Mega punch', demo: 'mega', pose: 'punch', open: { lesson: ['foe'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Wind up... and...',
-    intro: 'Slower to throw, but it hits hardest of all. Good for big animals and bosses.',
+    intro: 'Slower to throw, but it hits hardest of all. Good for big animals.',
     lines: {
       screen: [{ glyph: 'hold', how: 'Press and hold', what: 'Mega punch', sub: 'let go to throw it' }],
       pad: [{ how: 'Hold the Punch button', what: 'Mega punch' }],

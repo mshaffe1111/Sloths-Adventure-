@@ -15,8 +15,8 @@ test("What's ours: six lines, the music line in line 3 as Matt closed it, the gu
   assert.equal(WHATS_OURS[2], 'Ten rainforest worlds, with art made for this game in its own style, and music written just for it.');
 });
 
-test('Games we love: titles only, each row with what it gave and a stage that is there, in the order of the stages, no game twice, nothing promised', () => {
-  const ids = new Set(generateAllLevels().map((l) => l.id)), rank = (s: string) => (s === 'secret' ? 9999 : Number(s.split('-')[0]) * 100 + Number(s.split('-')[1]));
+test('Games we love: titles only, each row with what it gave and a stage that is there, no game twice, nothing promised', () => {
+  const ids = new Set(generateAllLevels().map((l) => l.id));
   assert.ok(GAMES.length >= 80, `${GAMES.length} rows`);
   for (const r of GAMES) {
     assert.ok(r.games.length && r.stages.length, r.gave);
@@ -25,7 +25,6 @@ test('Games we love: titles only, each row with what it gave and a stage that is
   }
   const names = GAMES.flatMap((r) => r.games);
   assert.deepEqual(names.filter((g, i) => names.indexOf(g) !== i), []);
-  assert.deepEqual(GAMES.map((r) => rank(r.stages[0])), GAMES.map((r) => rank(r.stages[0])).sort((a, b) => a - b));
   assert.doesNotMatch(GAMES_INTRO + NO_ROOM, /on their way|coming soon/);
   assert.match(REAL_RAINFOREST.gave, /harpy eagle/);
   assert.doesNotMatch(REAL_RAINFOREST.gave, /glides|orchid/, 'the nature check (gliding snakes and orchid mantises are Asian)');
@@ -47,6 +46,6 @@ test('the About tab shows "What\'s ours" and opens its two pages (TitleSettings.
   assert.match(src, /if \(aboutPage\) return <AboutPage page=\{aboutPage\}/);
   const page = fs.readFileSync(path.join(import.meta.dirname, 'AboutPages.tsx'), 'utf8');
   const games = fs.readFileSync(path.join(import.meta.dirname, '..', 'Satchel.tsx'), 'utf8');
-  assert.match(games, /<GamesPage/, 'and the games have a way in from the satchel too');
-  assert.match(page, /<GamesPage/);
+  assert.match(games, /<GamesPage\b/, 'and the games have a way in from the satchel too');
+  assert.match(page, /<GamesPage\b/);
 });

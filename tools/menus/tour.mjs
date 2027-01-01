@@ -4,6 +4,7 @@
  *   node tools/menus/tour.mjs <dist> <out> [new,w5,done] [up,side] [only these parts, comma-separated]
  * Saves: new (nothing kept), w5 (Worlds 1 to 4 and 5-1 to 5-4 done), done (every stage, find, scene, creature and medal).
  * Writes <out>/<save>-<way>/<nn>-<screen>.jpg (and -end: every box scrolled to its end) and <out>/<save>-<way>.json: for each screen its buttons, its faults and what moved as it opened.
+ * TOUR_STRICT=1: exit 1 on any fault. TOUR_NO_PICTURES=1: judge only.
  * A fault: clipcheck's own judge (cut, overflow, small, here at 48 px), text under 14 px, a button with something lying on its middle, a row that goes on past the edge.
  */
 import { createRequire } from 'node:module';
@@ -12,7 +13,7 @@ import http from 'node:http'; import fs from 'node:fs'; import path from 'node:p
 const require = createRequire(import.meta.url); const { chromium } = require('playwright');
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const [, , D, O, saves = 'new,w5,done', ways = 'up,side', only = ''] = process.argv;
-const ONLY = only.split(',').filter(Boolean);
+const ONLY = only.split(',').filter(Boolean), PICS = !process.env.TOUR_NO_PICTURES;
 const SIZE = { up: [412, 785], side: [844, 390] }, size = (w) => SIZE[w] ?? w.split('x').map(Number); // (or any size by its numbers: 360x640)
 const src = fs.readFileSync(path.join(root, 'tools/perf/clipcheck.mjs'), 'utf8'), at = src.indexOf('\nfunction audit('), audit = src.slice(at + 1, src.indexOf('\n}\n', at) + 2);
 const IDS = JSON.parse(execFileSync('npx', ['tsx', path.join(root, 'tools/perf/clipseed.ts')], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 }));
@@ -44,11 +45,12 @@ function more() {
   // (the card that is really on top is the one a finger in the middle of the screen would touch, not the last one in the page's own order)
   const CARD = '.nv-scrim, .mf-scrim, .pm-scrim, .ui-scrim, .clr-scrim, .tr-screen, [role=dialog]', hit = document.elementFromPoint(W / 2, H / 2);
   const top = hit?.closest('.nv-scrim, .mf-scrim, .pm-scrim, .ui-scrim, .clr-scrim') ?? hit?.closest(CARD) ?? [...document.querySelectorAll(CARD)].filter(on).pop() ?? document.body;
+  document.querySelector('[data-tour-top]')?.removeAttribute('data-tour-top'); top.setAttribute('data-tour-top', '');
   const word = (e) => (e.getAttribute('aria-label') || e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 60);
   const small = new Map();
   for (const e of top.querySelectorAll('*')) { if (e.closest('svg,script,style') || ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || !on(e)) continue; const f = parseFloat(getComputedStyle(e).fontSize); if (f < 13.9) { const k = `${f}px .${[...e.classList].join('.') || e.tagName.toLowerCase()}`; if (!small.has(k)) small.set(k, word(e)); } }
   for (const [k, t] of small) o.push({ kind: 'tiny', sel: k, text: t, detail: 'under 14 px' });
-  for (const e of top.querySelectorAll(TAP)) { if (!on(e)) continue; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (x < 0 || y < 0 || x >= W || y >= H) continue; const h = document.elementFromPoint(x, y); if (h && !e.contains(h) && !h.contains(e)) o.push({ kind: 'covered', sel: `.${[...e.classList].join('.')}`, text: word(e), detail: `under ${h.tagName.toLowerCase()}.${String(h.className.baseVal ?? h.className).slice(0, 40)}` }); }
+  for (const e of top.querySelectorAll(TAP)) { if (!on(e)) continue; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (x < 0 || y < 0 || x >= W || y >= H) continue; if ([...(function* () { for (let a = e.parentElement; a && a !== top; a = a.parentElement) yield a; })()].some((a) => { const c = getComputedStyle(a), q = a.getBoundingClientRect(); return /auto|scroll|hidden/.test(c.overflowY) && (y < q.top + 2 || y > q.bottom - 2) || /auto|scroll|hidden/.test(c.overflowX) && (x < q.left || x > q.right); })) continue; /* (only scrolled away) */ const h = document.elementFromPoint(x, y); if (h && !e.contains(h) && !h.contains(e)) o.push({ kind: 'covered', sel: `.${[...e.classList].join('.')}`, text: word(e), detail: `under ${h.tagName.toLowerCase()}.${String(h.className.baseVal ?? h.className).slice(0, 40)}` }); }
   for (const e of top.querySelectorAll('*')) { const c = getComputedStyle(e); if (/auto|scroll/.test(c.overflowX) && e.scrollWidth > e.clientWidth + 4 && on(e)) o.push({ kind: 'goes on sideways', sel: `.${[...e.classList].join('.')}`, text: '', detail: `${e.scrollWidth - e.clientWidth} px more, hidden at the right` }); }
   const btns = [...top.querySelectorAll(TAP)].filter((e) => e.checkVisibility()).map((e) => word(e) + (e.disabled ? ' (off)' : ''));
   return { faults: o, buttons: btns, where: top.className || top.tagName };
@@ -73,8 +75,8 @@ async function walk(save, way, which) {
   };
   const shot = async (name) => {
     await still(); const ask = async (tag) => {
-      const f = await p.evaluate(`(${audit})({ minTap: 48, insets: { top: 0, bottom: 0, left: 0, right: 0 } })`), m = await p.evaluate(more), file = `${String(n).padStart(3, '0')}-${name.replace(/[^\w]+/g, '-')}${tag}.jpg`;
-      await p.screenshot({ path: path.join(dir, file), type: 'jpeg', quality: 80 }); return { file, faults: [...f.map(({ kind, sel, text, detail }) => ({ kind, sel, text, detail })), ...m.faults], buttons: m.buttons };
+      const m = await p.evaluate(more), /* (the card on top alone: what lies dimmed under it has its own turn) */ f = await p.evaluate(`(${audit})({ minTap: 48, insets: { top: 0, bottom: 0, left: 0, right: 0 }, scope: '[data-tour-top]' })`), file = `${String(n).padStart(3, '0')}-${name.replace(/[^\w]+/g, '-')}${tag}.jpg`;
+      if (PICS) await p.screenshot({ path: path.join(dir, file), type: 'jpeg', quality: 80 }); return { file, faults: [...f.map(({ kind, sel, text, detail }) => ({ kind, sel, text, detail })), ...m.faults], buttons: m.buttons };
     };
     n++; const a = await ask(''); const ended = await p.evaluate(() => { let k = 0; for (const e of document.querySelectorAll('*')) { const s = getComputedStyle(e); if (/auto|scroll/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 4 && e.clientHeight > 40) { e.scrollTop = 1e6; k = Math.max(k, +(e.scrollHeight / e.clientHeight).toFixed(1)); } if (/auto|scroll/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 4) { e.scrollLeft = 1e6; k = Math.max(k, 1); } } return k; });
     let z = null; if (ended) { z = await ask('-end'); await p.evaluate(() => { for (const e of document.querySelectorAll('*')) if (e.scrollTop || e.scrollLeft) { e.scrollTop = 0; e.scrollLeft = 0; } }); }
@@ -123,3 +125,5 @@ const jobs = PARTS.filter((x) => !ONLY.length || ONLY.includes(x)).flatMap((x) =
 await Promise.all([0, 1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) { const t = Date.now(); await walk(...j); console.log(`${j.join(' ')}: ${Math.round((Date.now() - t) / 1000)} s`); } }));
 for (const [k, v] of Object.entries(got)) { v.list.sort((a, b) => String(a.file).localeCompare(String(b.file))); fs.writeFileSync(path.join(O, `${k}${ONLY.length ? `-${ONLY.join('-')}` : ''}.json`), JSON.stringify(v, null, 1)); console.log(`${k}: ${v.list.length} screens, ${v.list.filter((x) => x.missed).length} missed, ${v.list.reduce((a, x) => a + x.faults.length, 0)} faults, ${v.errs.length} errors on the page`); }
 await b.close(); srv.close();
+// (TOUR_STRICT=1: a gate. Anything cut, covered, under 14 px or under 48 px is red, and so is a screen that could not be opened. The front page is judged by its own lane)
+if (process.env.TOUR_STRICT) { const red = Object.entries(got).flatMap(([k, v]) => v.list.filter((x) => x.name !== 'title').flatMap((x) => [...(x.missed ? [`${k} ${x.missed.slice(0, 120)}`] : []), ...x.faults.map((f) => `${k} ${x.name}: ${f.kind} ${f.sel} "${f.text}" ${f.detail}`)])); for (const r of red) console.log(`RED ${r}`); console.log(`${Object.keys(got).length} walks: ${red.length ? `${red.length} RED` : 'green'}`); process.exitCode = red.length ? 1 : 0; }
