@@ -5,9 +5,9 @@
 import type { Collectible, Enemy, Platform, PlayerState } from './types.ts';
 import { demoPlayer } from './miloVariants.ts';
 import { drawHeroDemo } from './heroSprite.ts';
+import { standardAtlas } from './heroStandard.ts';
 import { drawBankArt } from './protoArt.ts';
 import { drawGoldSnake } from './goldSnake.ts';
-import { drawSnakeSprite } from './snakeSprite.ts';
 import { drawTreeSnake, drawHarpyEagle } from './creatures.ts';
 import { drawEagleSprite } from './eagleSprite.ts';
 import { drawCollectible } from './vectorArt.ts';
@@ -29,6 +29,8 @@ export function loadBackdrop() {
     trackAtlas(bg, BG_URL, () => { bgReady = true; }, () => { bg = null; });
   }
 }
+/** what is in every scene is here: the forest and Pokey (often asked for long before the book is: askScene would not count them as its own) */
+export const stageIn = (): boolean => bgReady && !!standardAtlas();
 export function backdrop(ctx: CanvasRenderingContext2D) {
   loadBackdrop();
   const g = ctx.createLinearGradient(0, 0, 0, SCENE_H);
@@ -97,7 +99,8 @@ export function foe(type: string, x: number, feet: number, w: number, h: number,
 }
 export function snake(ctx: CanvasRenderingContext2D, now: number, e: Enemy) {
   e.animTimer = now;
-  if (!drawGoldSnake(ctx, e, now) && !drawSnakeSprite(ctx, e, now)) drawTreeSnake(ctx, e, now);
+  // (no second painted snake stands in for him: its two sheets were fetched each time, for the moment before his own were in)
+  if (!drawGoldSnake(ctx, e, now)) drawTreeSnake(ctx, e, now);
 }
 export function eagle(ctx: CanvasRenderingContext2D, now: number, e: Enemy) {
   e.animTimer = now;

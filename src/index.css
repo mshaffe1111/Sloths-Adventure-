@@ -789,7 +789,9 @@
 .jr-left { width: min(46%, 420px); flex: none; display: flex; flex-direction: column; gap: 8px; }
 
 .jr-demo-wrap { position: relative; width: 100%; flex: none; aspect-ratio: 16 / 10; align-self: flex-start; border-radius: 18px; overflow: hidden; background: #173323; border: 3px solid #2a1608; box-shadow: 0 3px 0 #2a1608; }
-.jr-demo { display: block; width: 100%; height: 100%; } .jr-pic { object-fit: cover; }
+.jr-demo { position: relative; display: block; width: 100%; height: 100%; } .jr-pic { object-fit: cover; }
+/* (the wash the scenes stand before, journalStage.ts backdrop: the scene comes up over it softly) */
+.jr-waits { background: linear-gradient(#2f5a3a, #173323); } .jr-waits > .jr-pose { width: auto; height: 82%; aspect-ratio: 1; bottom: 2%; } .jr-waits > canvas { transition: opacity .25s; }
 .jr-locked-art { background: radial-gradient(circle at 50% 55%, #1e4030, #0a1a12 75%); border-style: dashed; border-color: rgba(90, 54, 24, .7); box-shadow: none; }
 .jr-locked-art .jr-pose { width: 64%; height: 96%; bottom: 0; }
 .jr-locked-art .jr-q { font-size: 64px; }
