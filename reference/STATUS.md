@@ -25,6 +25,11 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**1:08 PM, Fri 1-1: THE DAY HAS STARTED. MATT WANTS A NEW FRONT PAGE AND A FINAL POLISH OF ALL MENUS (0.10.36).** His words and the whole plan: `reference/handoffs/briefs-0101/FRONT-AND-MENUS.md`. Free hand ("You can design it however you want"), ONE limit: nothing may be removed; every character, the story and the tribute games must be in the menus.
+- **The idea:** one group picture that fills up: who was set free takes colour; the loading picture IS the front page; the name is carved once.
+- **Lanes:** FRONT session_01FhBbYJp3tuyNjbY1ADq5Tn (t-front), MENUS session_01FhBbYMT2gs7e1pyoFCm4z6 (t-menus), ART-W6 (the picture), W8-PITCH-1 (words, "Games we love", who is missing). First stills about 2:15 to 2:45; the lead looks, Matt sees them, then it is built.
+- **0.10.35, small:** ENG-W6MUD joins ROWS.md without the General and without the stories' loading; candidate run by REL-52; then Matt's "push".
+
 **12:28 PM, Fri 1-1: STORIES ON A POOR LINE: e8c74db4d9 AND a5356b029d ARE WITHDRAWN.** ENG-W6LEAF's own 3-second count found Pokey gone in the middle of the prologue and later than today in about 20 places, and the old seconds were measured on HTTP/1.1 (too kind; "18.5 -> 5.4 s" does not hold, Matt is told). Candidate: bd361c8a0bcdc2051e25fe4d240226ade6752898, not read by ENG-STEPFOOT yet. Lead looked at the sheet: better, both stories still black till 11 s.
 - **Ruled:** music after the first page's pictures; painting first, alone (bar: painting 5 s, first speaker 10 s in the prologue on HTTP/2); prologue fetched on the title for who has no save; a soft 1 kB copy only if that fails; good line unchanged.
 - ENG-STEPFOOT: all ten halfway scenes, the gate, the flashback and the First Note after 1-1, on top of it; 1-1's opening not a tenth later.
