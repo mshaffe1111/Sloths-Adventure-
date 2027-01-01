@@ -36,6 +36,7 @@ import { hasPainted, paintedFor, setFailed, shownStem } from './paintedBackdrops
 import { drawLivePlate, preloadLivePlates, releaseLivePlates } from './livePlates.ts';
 import { CEL_ATLAS_URLS, CEL_HD, CEL_K, CEL_SITS, CELS, celIn, drawCel, releaseCels, warmCels } from './storyCels.ts';
 import { clearOfBox } from './storyFrame.ts';
+import { drawLittleRaft } from './reaverSmall.ts';
 import { CARD } from './cardHead.ts'; // (and by these its head is found: storyFaces.ts)
 import { flyersAside } from './storyFlyers.ts';
 import { floorOf, PLATE_BASE, planPicture, plateBare, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
@@ -341,6 +342,8 @@ function drawMood(ctx: CanvasRenderingContext2D, mood: StoryScene['mood'], w: nu
 
 /** feet stand this many px down into the moss of the branch (its top edge is the ground line), so they read as standing in it, not on its lip */
 const SINK = 5;
+/** Pokey's little raft is so wide, in his heights (reaverSmall.ts) */
+const RAFT = 0.82;
 
 /** where the drawers below put contact shadows: the picture itself while the figures go to their own layer (drawFigures) */
 let shadowCtx: CanvasRenderingContext2D | null = null;
@@ -496,6 +499,8 @@ function drawCharacter(ctx: CanvasRenderingContext2D, a: SceneActor, ch: StoryCh
   const groundY = ground * h + SINK;
   const bodyH = ch.units * s;
   const liftPx = Math.max(0, groundY - feetY) + show.lift * bodyH;
+  // (the raft goes on to the picture, as a shadow does: so his shadow lies on it)
+  if (a.raft) { const c = shadowCtx ?? ctx; c.save(); if (c !== ctx) c.setTransform(ctx.getTransform()); c.translate(x, groundY); drawLittleRaft(c, bodyH * RAFT, t); c.restore(); }
   drawContactShadow(ctx, x, groundY, bodyH * 0.5, bodyH, liftPx);
   // a footfall on a run raises a little dust, left where the foot came down
   const gspec = show.gait ? ch.gaits[show.gait.name] : undefined;

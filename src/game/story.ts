@@ -64,6 +64,8 @@ export interface SceneActor {
   beaten?: boolean;
   /** a guardian after a level in which nobody beat her: as she is, and shown whole as the others are then (storyFaces.ts) */
   after?: boolean;
+  /** he stands on a little raft, rings round it: the talk is on open water (reaverSmall.ts drawLittleRaft) */
+  raft?: boolean;
   /** bloom only: which painted stage of the Heartbloom (the open bloom when unset) */
   stage?: BloomStage;
   /** milo (Pokey) or daisy (Meeca): what the actor is doing, a timed loop of painted poses (the moods are listed in storyActors.ts) */
