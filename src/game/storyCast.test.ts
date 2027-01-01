@@ -21,11 +21,13 @@ registerHooks({ load(url, context, next) { const q = next(url, context); if (!ur
 /** the pages of the cast asked for, and those something was painted from: of the three by name (`pokey-2`), of the crowd by number */
 let asked = new Set<string>(), painted = new Set<string>(), /** each piece cut out of them, with its page */ cuts = new Set<string>(), /** a page that does not come */ held = '', /** every file asked for, by its name */ files: string[] = [], /** nothing of these comes till it is let */ kept: RegExp | null = null;
 const castName = (u: string) => /\/story\/hd\/([a-z]+-\d+)\.webp/.exec(u)?.[1] ?? /\/characters\/cels-(\d+)\.webp/.exec(u)?.[1];
+/** the line is slow: a page is in when it is let in */
+let slow = false, came = new Set<string>(), waits: Array<() => void> = []; const letIn = (): void => { const w = waits; waits = []; for (const f of w) f(); };
 class Pic {
   onload: (() => void) | null = null; onerror: (() => void) | null = null; complete = false; width = 2048; height = 2048; naturalWidth = 0; naturalHeight = 0; private at = '';
   addEventListener() { /* */ } removeEventListener() { /* */ }
   get src() { return this.at; }
-  set src(u: string) { this.at = u; if (!u) return; const c = castName(u); if (c) asked.add(c); files.push(u.slice(u.lastIndexOf('/') + 1)); if (kept?.test(u)) return; if (c && c === held) return; queueMicrotask(() => { if (this.at !== u) return; this.complete = true; this.naturalWidth = this.naturalHeight = 2048; this.onload?.(); }); }
+  set src(u: string) { this.at = u; if (!u) return; const c = castName(u); if (c) asked.add(c); files.push(u.slice(u.lastIndexOf('/') + 1)); if (kept?.test(u)) return; if (c && c === held) return; const go = (f: () => void) => (slow && c ? void waits.push(() => { came.add(c); f(); }) : queueMicrotask(f)); go(() => { if (this.at !== u) return; this.complete = true; this.naturalWidth = this.naturalHeight = 2048; this.onload?.(); }); }
 }
 class Canvas { width = 300; height = 150; style = {}; private x = surface(); getContext() { return this.x; } }
 g.Image = Pic; g.HTMLImageElement = Pic; g.HTMLCanvasElement = Canvas;
@@ -88,12 +90,15 @@ test('while one of his pages is still on its way, whoever stands on two holds ON
   }
   assert.ok(two >= 2 && seen > 1000, `${two} big faces on two pages, ${seen} looks`); releaseStoryArt(); await tick();
 });
-test('two at a time: on a line they all share, everybody would come at its last moment; the next is asked for as one comes in, and when the story closes nobody more is', async () => {
-  const prologue = STORIES[0][1], all = castOf(prologue).map(String); assert.ok(all.length > 8);
-  releaseStoryArt(); await tick(); asked = new Set(); held = all[0]; warmStoryCast(prologue); assert.deepEqual([...asked], all.slice(0, 2));
-  for (let i = 0; i < 40; i++) await tick(); // (the first one does not come: the other way goes on past it)
-  assert.deepEqual([...asked], all); held = '';
-  releaseStoryArt(); await tick(); asked = new Set(); warmStoryCast(prologue); releaseStoryArt(); for (let i = 0; i < 40; i++) await tick(); assert.deepEqual([...asked], all.slice(0, 2));
+test('ONE AT A TIME while the first two pictures want somebody, one page for each of them first, then two: at once they would share the line, and all come at the last moment; whose turn is still to come is not asked for by the drawing either; a page turned puts its people next; and when the story closes nobody more is asked for', async () => {
+  const prologue = STORIES[0][1], all = castOf(prologue).map(String), first = castOf(prologue.slice(0, 2)).map(String), flight = () => [...asked].filter((c) => !came.has(c)).length; assert.ok(all.length > 8 && first.length >= 3);
+  releaseStoryArt(); await tick(); asked = new Set(); came = new Set(); slow = true; warmStoryCast(prologue); let most = 0;
+  for (let n = 1; n <= first.length; n++) { drawStoryScene(ctx, prologue[1].scene, 0, 720, 540); assert.deepEqual([...asked], all.slice(0, n), `${n}`); assert.equal(flight(), 1); letIn(); for (let i = 0; i < 4; i++) await tick(); }
+  for (let n = 0; n < 40 && came.size < all.length; n++) { most = Math.max(most, flight()); letIn(); for (let i = 0; i < 4; i++) await tick(); }
+  assert.deepEqual([...asked], all); assert.equal(most, 2);
+  // (he turns the page to where Meeca is: she is next, whoever stood before her)
+  const at = prologue.findIndex((p) => p.scene.actors.some((a) => a.kind === 'daisy')); releaseStoryArt(); await tick(); asked = new Set(); came = new Set(); warmStoryCast(prologue); warmStoryCast(prologue.slice(at)); assert.ok([...asked].length <= 2); for (let n = 0; n < 4; n++) { letIn(); for (let i = 0; i < 4; i++) await tick(); } assert.ok([...asked].slice(0, 5).some((c) => c.startsWith('meeca')), [...asked].join());
+  releaseStoryArt(); await tick(); asked = new Set(); came = new Set(); warmStoryCast(prologue); releaseStoryArt(); letIn(); for (let i = 0; i < 20; i++) await tick(); assert.deepEqual([...asked], all.slice(0, 1)); slow = false;
 });
 test('and they are asked for in the order they come on', () => {
   const mid = STORIES.find(([id]) => id === 'mid1')![1], her = mid.flatMap((p) => p.scene.actors).find((a) => a.kind === 'cel')!, on = castOf(mid);
@@ -114,7 +119,7 @@ test('THE PAINTING FIRST, ALONE (the lead, 1-1): till it is in nobody is drawn a
   assert.deepEqual([...new Set(files)], ['w1-day.webp']); assert.equal(then, 0); assert.ok(lineHeld());
   // (it comes: the plate is let go and asked for anew, as a picture that is there)
   kept = /pokey-1/; releaseStoryArt(); await tick(); files = []; for (let i = 0; i < 4; i++) { draw(); await ms(OPENING.look); }
-  assert.equal(then, 1); assert.equal(files[0], 'w1-day.webp'); assert.deepEqual(all.filter((c) => !files.includes(`${c}.webp`)), []); assert.ok(lineHeld(), 'Pokey is still on his way');
+  assert.equal(then, 1); assert.equal(files[0], 'w1-day.webp'); const cast = files.map((f) => f.replace('.webp', '')).filter((f) => all.includes(f)); assert.deepEqual(cast, all.slice(0, all.indexOf('pokey-1') + 1), 'one after the other, and he is still on his way'); assert.ok(lineHeld());
   kept = null; releaseStoryArt(); await tick(); warmStoryCast(two); await ms(3 * OPENING.look); assert.equal(lineHeld(), false); end();
 });
 test('a painting that does not come holds nobody up for good, a story that closes lets the line go, and what the screen before it still wants steps back', async () => {

@@ -190,6 +190,8 @@ function load(i: number) {
 export function warmCels(which: number[] = CEL_ATLAS_SIZES.map((_, i) => i)) {
   for (const i of which) load(i);
 }
+/** this page is in; asks for nothing */
+export const celIn = (i: number): boolean => ready[i] && !!atlas[i];
 export function celReady(i: number): boolean {
   load(i);
   return ready[i] && !!atlas[i];

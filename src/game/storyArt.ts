@@ -10,12 +10,12 @@ import { devScale, renderScenery, renderOverlay, withBakeScale } from './scenery
 import { clearHeroScreen } from './heroLane.ts';
 import { drawHeroSloth, drawGirlfriendDaisy } from './vectorArt.ts';
 import { MEECA } from './jennifurSprite.ts';
-import { hdReady, hdUrl, releaseHd } from './storyHd.ts';
+import { hdIn, hdReady, hdUrl, releaseHd } from './storyHd.ts';
 import { actorDx, footing, followScroll, GROUNDED, groundOf, shadowFor, showActor, type StoryCharacter } from './storyActors.ts';
 import { boundThornbark } from './thornbarkArt.ts';
 import { comesIn, freedThornbark } from './thornbarkSprite.ts';
 import type { StoryPanel, StoryScene, SceneActor, ScenePhoto, BloomStage } from './story.ts';
-import { castOf, generalCard, holds, REST } from './storyCast.ts';
+import { castOf, generalCard, holds, REST, type CastPage } from './storyCast.ts';
 import { drawGiant, giantK } from './storyGiant.ts';
 import { drawStatue, statueK } from './storyStatue.ts';
 import { drawSmall } from './storySmall.ts';
@@ -34,7 +34,7 @@ import { PHOTO, photoFit, photoInk } from './photoFit.ts';
 import { plateImage, preloadPlates, releasePlates } from './plates.ts';
 import { hasPainted, paintedFor, setFailed, shownStem } from './paintedBackdrops.ts';
 import { drawLivePlate, preloadLivePlates, releaseLivePlates } from './livePlates.ts';
-import { CEL_ATLAS_URLS, CEL_HD, CEL_K, CEL_SITS, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
+import { CEL_ATLAS_URLS, CEL_HD, CEL_K, CEL_SITS, CELS, celIn, drawCel, releaseCels, warmCels } from './storyCels.ts';
 import { clearOfBox } from './storyFrame.ts';
 import { floorOf, PLATE_BASE, planPicture, plateBare, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
 import { GROUND_LINE, groundImage } from './storyGround.ts';
@@ -476,8 +476,8 @@ function drawDust(ctx: CanvasRenderingContext2D, x: number, y: number, age: numb
 /** the moods a face portrait can speak with: the mouth shapes of the dialogue sheet, a few a second, in no regular order */
 const MOUTH = [0, 1, 2, 1, 0, 2, 0, 1, 2, 2, 1, 0];
 
-/** this page of the story paintings is in; if not, it is fetched */
-const pageIn = (k: string): boolean => hdReady([k]);
+/** this page of the story paintings is in; if not, it is fetched, unless its turn is still to come (warmStoryCast) */
+const pageIn = (k: string): boolean => (turnToCome.has(k) ? hdIn(k) : hdReady([k]));
 /**
  * Pokey or Meeca in a story picture, standing on the picture's ground line (or hovering above it, with the shadow on it), doing what their mood, their moves and their pose
  * timeline say (storyActors.ts showActor). False when the painted art is not there (still loading, or switched off): the caller then draws the plain vector figure.
@@ -647,6 +647,7 @@ function drawEndCard(ctx: CanvasRenderingContext2D, key: string, w: number, vh: 
 /** a story has closed: let go of its plates, their moving parts and its photographs (they load again, from the offline cache, if it is played again) */
 export function releaseStoryArt() {
   opening++;
+  turnToCome = new Set();
   releasePlates();
   releaseLivePlates();
   releaseHd();
@@ -665,21 +666,23 @@ export function paintingIn(s: StoryScene): boolean {
 let waiting = false;
 /** nobody is drawn, and so nobody fetched, till the painting is in (storyOpening.ts) */
 export function peopleWait(on: boolean): void { waiting = on; }
-/** which opening is being fetched for: another one, or the closing, ends it */
-let opening = 0;
+/** which opening is being fetched for: another one, or the closing, ends it; and the pages whose turn has not come yet: the drawing does not ask for these itself */
+let opening = 0, turnToCome: ReadonlySet<CastPage> = new Set();
 /**
- * a story is opening: start fetching the paintings of whoever is in it, in the order they come on, and of nobody else (storyCast.ts; ENG-W6LEAF, 1-1: it was the whole cast every time). `many` at a time: all at once they share the line, and on a poor one
- * everybody came at its last moment, whatever the order (what the picture on the screen shows is asked for at once, by its drawing). Infinity: for a tool that wants to know what is asked for
+ * a story opens, or its page is turned: fetch the paintings of whoever is in these pictures, in the order they come on, and of nobody else (storyCast.ts; ENG-W6LEAF, 1-1: it was the whole cast every time). ONE AT A TIME while the first two pictures want
+ * somebody, then `many`: all at once they share the line, and on a poor one Pokey and Dot both came at second nineteen, where he can stand there at eight and Dot at eleven. Infinity: all now, for a tool that wants to know what is asked for
  */
 export function warmStoryCast(panels: readonly StoryPanel[], many = 2) {
-  const mine = ++opening, rest = castOf(panels);
-  const next = (): void => {
-    const c = mine === opening ? rest.shift() : undefined; if (c === undefined) return;
+  const mine = ++opening, all = castOf(panels), rest = new Set(all), soon = castOf(panels.slice(0, 2)).length; turnToCome = rest;
+  let lanes = 0;
+  const lane = (): void => { lanes++; next(); }, next = (): void => {
+    const c = mine === opening ? [...rest][0] : undefined; if (c === undefined) return;
+    rest.delete(c);
     const url = typeof c === 'number' ? CEL_ATLAS_URLS[c] : hdUrl(c);
     if (typeof c === 'number') warmCels([c]); else hdReady([c]);
-    void whenSheetsReady(url ? [url] : [], 20000).then(next); // (one that does not come holds nobody up for good)
+    void whenSheetsReady(url ? [url] : [], 20000).then(() => { if (mine === opening && all.length - rest.size >= soon) while (lanes < Math.min(many, 4)) lane(); next(); }); // (one that does not come holds nobody up for good)
   };
-  for (let i = Math.min(many, rest.length); i > 0; i--) next();
+  if (many === Infinity) for (let i = all.length; i > 0; i--) next(); else lane();
 }
 
 /** a plate fills the picture (cover), the painting's own floor under the actors; until it has loaded the picture is a dark ground, never another world's scenery */
@@ -832,6 +835,7 @@ function drawDot(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: num
   const sc = a.scale ?? 1;
   const face = a.facing === -1 ? -1 : 1;
   if (a.floury) { drawFlouryDot(ctx, pose, x, y, sc, face, t); return; }
+  if (holds(a, pageIn) === null) return; // (her page is not in: until then she is not drawn, and asked for when it is her turn)
   if (drawDotStoryFrame(ctx, poseFrame(pose, t), x, y, 0.95 * sc, face, hover ? 0.05 + Math.sin(t * 1.3) * 0.04 : 0)) {
     if (pose === 'dizzy') {
       for (let i = 0; i < 3; i++) {
@@ -934,7 +938,7 @@ function drawCelActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h
   if (!a.seq || !a.seq.length) return;
   const pose = poseAt(a.seq, t);
   const c = CELS[pose.frame];
-  if (!c) return;
+  if (!c || (turnToCome.has(c.a) && !celIn(c.a))) return;
   const foot = footing(a, ground);
   const x = (a.x + pose.dx) * w - scroll;
   const feetY = (foot.y + pose.dy) * h + (foot.hover ? 0 : SINK);

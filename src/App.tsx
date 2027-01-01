@@ -1248,8 +1248,12 @@ export default function App() {
     const quiet = () => document.readyState === 'complete' && [...document.images].every((im) => im.complete) && !pendingSheets().length && !lineHeld();
     const first = prologue ? openingFiles(INTRO_PANELS.slice(0, 2).map((p) => ({ ...p, scene: withWorldPlate(p.scene, window.innerWidth / Math.max(1, window.innerHeight) >= 1.3) }))) : [];
     const look = () => { if (quiet()) void fetchNext(ahead, first, between ? { of: activeLevel.id, may: (k) => !betweenNow.current || (k < 2 && quiet()) } : undefined); else t = window.setTimeout(look, 500); };
-    t = window.setTimeout(look, 1000);
-    return () => window.clearTimeout(t);
+    // (the front page says itself when it stands: src/front/link.ts. Without it, or behind a story, once a second)
+    const front = prologue ? (window as { __front?: { ready?: boolean } }).__front : undefined, start = () => { window.clearTimeout(t); void fetchNext(ahead, first); };
+    if (!front) t = window.setTimeout(look, 1000);
+    else if (front.ready) start();
+    else window.addEventListener('sloth-front-ready', start, { once: true });
+    return () => { window.clearTimeout(t); window.removeEventListener('sloth-front-ready', start); };
   }, [screen, ahead, between, prologue]);
 
   const handleNextStage = () => {
