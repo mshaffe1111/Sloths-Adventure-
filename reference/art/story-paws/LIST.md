@@ -168,3 +168,6 @@ mailman: the hand on the parcel has four. pell: the hand at the sewing machine i
 
 ## Not looked at
 The painted plates, the live pictures (`src/assets/story/live/`), the play sheets, `meeca-blanket`, `meeca-carve`, `meeca-standard`.
+
+## Round 4, the close-ups' faces, shorts and cut edges (`12-round4-before-after.jpg`, pages in `pages-hd/`)
+Made by `maker/r4.py` from story/hd as on main and in 0.10.36's tree B 7cd17cae3d (the same files). Mended: pokey.face_shout, face_sleep, face_stars, slump (head from pokey.sad_a), think; meeca.hurt_a; green shorts in meeca.sad, scared, shiver, dwalk_a, dwalk_b, look_l; whole again: meeca.jump_up (hand, shoe), leap (hand), knock_b (head, far hand), lie (head, hand), prone_a (shoe). Names, boxes and sizes the same. Not in src/.
