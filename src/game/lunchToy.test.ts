@@ -65,3 +65,8 @@ test('the last picture (the lead, 12-31): the jackfruit has four places, and he 
   for (const [w, h] of [[412, 915], [844, 390]]) { const T = guardianToy(REAVER_TOY, reaverLayout, 'normal'), e = T.sim.e as unknown as { viewCssW: number; viewCssH: number; applyZoom?: () => void; pieceHost: never }; Object.assign(e, { viewCssW: w, viewCssH: h }); e.applyZoom?.(); T.q.resume(e.pieceHost, [2]); let seen = 0;
     guardianPlay(REAVER_TOY, reaverLayout, 'normal', { late: 0.3, seed: 2 }, { on: T, from: 2, most: 90, watch: (_s, q) => { const g = q.g; if (g.word?.word.who !== 'Pokey') return; const f = DINER.voice!(g, 'Flicker')!, p = DINER.voice!(g, 'Pokey')!; seen++; assert.ok(Math.abs(f.x - p.x) > 170, `${w} wide: ${Math.round(Math.abs(f.x - p.x))} px beside him`); } }); assert.ok(seen > 30, `${seen}`); }
 });
+test('who only stands still in the last course hears Flicker\'s help every nine seconds at the soonest, as in the other two (it was every 3.7 s, 15 times in a minute; ENG-W6BASKET, 12-31)', () => {
+  for (const s of BOTH) for (const round of [1, 2]) { const T = guardianToy(REAVER_TOY, reaverLayout, s), g = T.q.g, at: number[] = []; T.q.resume((T.sim.e as unknown as { pieceHost: never }).pieceHost, [round]); let was: object | null = null;
+    for (let i = 0; i < 30 * 75 && g.i === round && g.part !== 'end'; i++) { T.sim.p.hp = T.sim.p.maxHp; T.sim.frame({}); const w = g.word; if (w && w !== was && w.word.who === 'Flicker') at.push(i / 30); was = w; }
+    assert.ok(at.length >= 2, `${s}, course ${round + 1}: he says it ${at.length} times`); for (let i = 1; i < at.length; i++) assert.ok(at[i] - at[i - 1] >= LUNCH.asks, `${s}, course ${round + 1}: again after ${(at[i] - at[i - 1]).toFixed(1)} s`); }
+});
