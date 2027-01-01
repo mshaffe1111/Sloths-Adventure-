@@ -70,8 +70,11 @@ function useMore(ref: React.RefObject<HTMLDivElement | null>, key: string | unde
     const sizes = new ResizeObserver(look);
     sizes.observe(m);
     for (const c of m.children) sizes.observe(c);
+    // (what is on the page is changed for something else: the new ones are measured too, or the leaf stays up over a page that has become short)
+    const kids = new MutationObserver(() => { for (const c of m.children) sizes.observe(c); look(); });
+    kids.observe(m, { childList: true, subtree: true });
     m.addEventListener('scroll', look, { passive: true });
-    return () => { sizes.disconnect(); m.removeEventListener('scroll', look); };
+    return () => { sizes.disconnect(); kids.disconnect(); m.removeEventListener('scroll', look); };
   }, [key, ref]);
   return more;
 }

@@ -28,7 +28,7 @@ export const PREDATOR_ENTRIES: Record<PredatorId, PredatorEntry> = {
   eagle: { id: 'eagle', name: 'Harpy Eagle', tip: 'Circles, then dives. Slide down to duck, or hide in a bush.', first: 1, alsoIn: PREDATOR_ALSO_IN.eagle },
   turtle: { id: 'turtle', name: 'Snapping Turtle', tip: "Can't hide in its shell, so it snaps. Kick right after!", first: 2 },
   ocelot: { id: 'ocelot', name: 'Ocelot', tip: 'Hunts the ground, never looks up. Stand still and it wanders off.', first: 3 },
-  jaguar: { id: 'jaguar', name: 'Jaguar', tip: 'Flick up when it crouches to leap. Three hits beat it.', first: 3 },
+  jaguar: { id: 'jaguar', name: 'Jaguar', tip: 'Flick up when it crouches to leap. Three hits beat it.', first: 10 },
   spider: { id: 'spider', name: 'Jumping Spider', tip: 'Crouches, then rushes. Tap to punch it first.', first: 5 },
   tayra: { id: 'tayra', name: 'Tayra', tip: 'Stands up to sniff, then dashes low. Flick up over it.', first: 10 },
   caiman: { id: 'caiman', name: 'Spectacled Caiman', tip: 'Lunges and snaps. Step back, then punch. Stomps just bounce off.', first: 10 },
@@ -93,6 +93,19 @@ export const ROAD_ENTRIES: readonly RoadEntry[] = [
   { id: 'smoke_one', name: 'The One Made of Smoke', tip: 'Missed a few times? Watch how it pulls, and do the same.', first: 9, stages: ROAD_STAGES.smoke_one },
   { id: 'light_behind', name: 'The Light Behind Him', tip: 'It goes where you went. Stop at a knot, and it waits.', first: 9, stages: ROAD_STAGES.light_behind },
   { id: 'hopping_sock', name: 'The Sock That Hops', tip: 'Take it along for the hot floor. It always hops back.', first: 9, stages: ROAD_STAGES.hopping_sock },
+  // (1-1-2027: whoever still had none; the words are W8-PITCH-1's, read by the lead)
+  { id: 'reed_little_ones', name: "The Little Ones in the Reeds", tip: "Tap the cage open. Walk slowly, and they all keep up.", first: 2, stages: ROAD_STAGES.reed_little_ones },
+  { id: 'reed_heron', name: "The Heron in the Reeds", tip: "When she looks up, get everybody into the reeds.", first: 2, stages: ROAD_STAGES.reed_heron },
+  { id: 'frog_line', name: "The Frogs Who Keep Step", tip: "They hop when the giant steps. Hop when they hop.", first: 3, stages: ROAD_STAGES.frog_line },
+  { id: 'old_thorn', name: "The Old Thorn", tip: "Creep past. If both eyes open, run for a light.", first: 3, stages: ROAD_STAGES.old_thorn },
+  { id: 'lonely_bat', name: "The Bat Who Wanted Company", tip: "Hang down beside it and lift your thumb.", first: 3, stages: ROAD_STAGES.lonely_bat },
+  { id: 'cave_salamander', name: "The Salamander Who Glows", tip: "It can't see. Walk slowly, and it follows your footsteps.", first: 3, stages: ROAD_STAGES.cave_salamander },
+  { id: 'collared_cub', name: "The Cub in the Collar", tip: "Don't fight him. Climb back up and sit beside him.", first: 3, stages: ROAD_STAGES.collared_cub },
+  { id: 'patient_turtles', name: "The Patient Turtles", tip: "She holds you, then she shivers. Go before she sinks.", first: 6, stages: ROAD_STAGES.patient_turtles },
+  { id: 'great_stone_bird', name: "The Great Stone Bird", tip: "At the top, flick up and hang on. She does the rest.", first: 7, stages: ROAD_STAGES.great_stone_bird },
+  { id: 'seven_lights', name: "The Seven Lights", tip: "They nod off. Hop into a flower, and they're awake again.", first: 8, stages: ROAD_STAGES.seven_lights },
+  { id: 'light_sleepers', name: "The Light Sleepers", tip: "Hop under them, and over they go. Roll them to bed.", first: 8, stages: ROAD_STAGES.light_sleepers },
+  { id: 'door_moths', name: "The Moths as Big as Doors", tip: "They come to any voice. Call from a branch, then move.", first: 8, stages: ROAD_STAGES.door_moths },
 ];
 
 export interface GuardianEntry {

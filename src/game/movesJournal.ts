@@ -254,7 +254,7 @@ export const PAGES: JournalPage[] = [
   {
     id: 'boss', chapter: 'fighting', title: 'Guardians', demo: 'boss', pose: 'punch', open: { tip: [['1-10', 'boss:start']], cleared: ['1-10'] },
     where: 'At the end of World 1', riddle: 'Every world has somebody at the far end.',
-    intro: 'Every world ends with a guardian. Watch what he does, because that\'s what you\'ll use. Some are beaten that way, and some only needed somebody to work it out.',
+    intro: 'Every world ends with a guardian. Watch what he does, because that\'s what you\'ll use. Only the last one wants a fight. The others just needed somebody to work it out.',
     lines: same([
       { how: 'Watch first', what: 'See what he does', sub: 'a deep breath, a look, a light on the floor' },
       { how: 'When it comes', what: 'Get out of the way, or send it back' },

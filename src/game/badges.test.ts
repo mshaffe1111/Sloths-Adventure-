@@ -181,7 +181,7 @@ test('Ghost Walk: ten clears without a hit, over any number of stages', () => {
 
 test('naturalist needs every creature in the journal: the 9 predators there are and everybody met on the road (12-30: the hand-made worlds are in it; 12-31: no spider any more)', () => {
   const nat = BADGE_BY_ID.naturalist, all = JOURNAL_CARDS.length;
-  assert.equal(all, 50);
+  assert.equal(all, 62); // (1-1-2027: twelve who still had no card)
   assert.equal(nat.desc, `Meet all ${all} creatures in the journal`);
   const predators = ['snake', 'tayra', 'ocelot', 'jaguar', 'boa', 'eagle', 'caiman', 'turtle', 'harpy'];
   let s = recordStage(emptyStore(), stage({ seen: predators }));

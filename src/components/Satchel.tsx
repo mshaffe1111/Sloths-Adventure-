@@ -20,6 +20,8 @@ import { loadCakes } from '../game/w5Kit.ts';
 import { TrophiesTab } from './satchel/TrophiesTab.tsx';
 import { CreaturesTab } from './satchel/CreaturesTab.tsx';
 import { ScenesTab } from './satchel/ScenesTab.tsx';
+import { GamesPage } from './about/GamesPage.tsx';
+import { GAMES_TITLE } from './about/gamesWeLove.ts';
 import { JournalBook } from './satchel/JournalBook.tsx';
 
 /**
@@ -65,6 +67,9 @@ interface Props {
 export const Satchel: React.FC<Props> = (p) => {
   const { finds, levels, memories, store, gateFound, thornHeart, world = 1, initialTab = 'finds' } = p;
   const [tab, setTab] = useState<SatchelTab>(initialTab);
+  const [games, setGames] = useState(false);
+  /** the furthest world he has cleared anything in */
+  const here = Math.max(1, ...levels.filter((l) => l.completed && l.miniIndex <= 10).map((l) => l.worldIndex));
   const ctx = useMemo<EvalContext>(() => ({ store, levels, gateFound, thornHeart, finds, cakeStages: loadCakes().stages }), [store, levels, gateFound, thornHeart, finds]);
   const progress = useMemo(
     () => ({ cleared: new Set(levels.filter((l) => l.completed).map((l) => l.id)), memories, gateFound, thornHeart }),
@@ -111,11 +116,13 @@ export const Satchel: React.FC<Props> = (p) => {
     <div className="tr-screen sh-screen">
       <SceneBackdrop world={world} />
       <MenuPage
-        title="Pokey&apos;s Satchel"
+        title={games ? GAMES_TITLE : <>Pokey&apos;s Satchel</>}
+        back={games ? { to: 'Scenes', onBack: () => setGames(false) } : undefined}
+        pageKey={games ? 'games' : ''}
         label="Pokey's satchel"
         onClose={p.onBack}
         closeLabel={`Back to ${p.backTo}`}
-        tabs={TABS}
+        tabs={games ? undefined : TABS}
         tab={tab}
         onTab={setTab}
         className="sh-card"
@@ -134,11 +141,17 @@ export const Satchel: React.FC<Props> = (p) => {
           )
         }
       >
-        {tab === 'finds' && <FindsTab finds={finds} onOpenFind={p.onOpenFind} />}
-        {tab === 'trophies' && <TrophiesTab ctx={ctx} choice={p.choice} onChoice={p.onChoice} />}
-        {tab === 'journal' && <JournalBook stages={journalStages} records={p.records} names={names} extra={extra} />}
-        {tab === 'scenes' && <ScenesTab progress={progress} onPlay={p.onPlayScenes} />}
-        {tab === 'creatures' && <CreaturesTab store={store} levels={levels} thornHeart={thornHeart} world={Math.max(1, ...levels.filter((l) => l.completed && l.miniIndex <= 10).map((l) => l.worldIndex))} />}
+        {games ? (
+          <GamesPage />
+        ) : (
+          <>
+            {tab === 'finds' && <FindsTab finds={finds} onOpenFind={p.onOpenFind} ended={levels.some((l) => l.id === '10-10' && l.completed)} />}
+            {tab === 'trophies' && <TrophiesTab ctx={ctx} choice={p.choice} onChoice={p.onChoice} />}
+            {tab === 'journal' && <JournalBook stages={journalStages} records={p.records} names={names} extra={extra} />}
+            {tab === 'scenes' && <ScenesTab progress={progress} onPlay={p.onPlayScenes} world={here} onGames={() => setGames(true)} />}
+            {tab === 'creatures' && <CreaturesTab store={store} levels={levels} thornHeart={thornHeart} world={here} />}
+          </>
+        )}
       </MenuPage>
     </div>
   );

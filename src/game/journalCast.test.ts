@@ -17,6 +17,8 @@ const full = (v: unknown): boolean => v !== undefined && v !== null && v !== fal
 const some = (v: any, q: (r: any) => boolean): boolean => Array.isArray(v) && v.some(q); // eslint-disable-line @typescript-eslint/no-explicit-any
 const back = (who: string) => (s: Row) => some(s.neighbours?.rows, (r) => r.row.who === who);
 
+const wants = (who: string) => (s: Row) => some(s.friends, (f) => some(f.pieces, (q) => q.on === `want:${who}`));
+
 /** each card met on the road: how a stage's data holds them */
 const HOLDS: Record<RoadId, (s: Row) => boolean> = {
   royal_guard: (s) => !!s.proto?.court29,
@@ -60,26 +62,36 @@ const HOLDS: Record<RoadId, (s: Row) => boolean> = {
   smoke_one: (s) => full(s.bentTrees),
   light_behind: (s) => full(s.behind),
   hopping_sock: (s) => some(s.hoards, (r) => some(r.row.things, (q) => q.kind === 'sock')),
+  reed_little_ones: (s) => !!s.proto?.follow && some(s.collectibles, (c) => c.type === 'cage'),
+  reed_heron: (s) => !!s.proto?.follow && some(s.proto?.hints, (h) => /heron/.test(h.text)),
+  frog_line: (s) => full(s.frogLines),
+  old_thorn: (s) => some(s.enemies, (e) => e.type === 'oldThorn'),
+  lonely_bat: wants('bat'),
+  cave_salamander: wants('sal'),
+  collared_cub: (s) => some(s.enemies, (e) => e.kitWant === 'cub'),
+  patient_turtles: back('turtle'),
+  great_stone_bird: (s) => full(s.greatBird),
+  seven_lights: (s) => full(s.homeFlowers),
+  light_sleepers: (s) => full(s.nightTree),
+  door_moths: (s) => full(s.woodVoice),
 };
 
 /** animals a stage lays as foes that have no card, and why */
-const NO_CARD: Record<string, string> = {
-  oldThorn: 'Old Thorn (3-5) is the hedge itself, seen as two eyes: no picture of him that would be a face (the lead, 12-30)',
-};
+const NO_CARD: Record<string, string> = {};
 
 /** rows of stage data somebody LIVES in: the cards they are met under, or why there is none */
 const SOMEBODY: Record<string, readonly RoadId[] | string> = {
-  walkers: ['giant_sloth'], gaits: ['giant_sloth'], threads: ['glowworms'], theV: ['somebody_hungry'], ringsUp: ['otter_lookouts'], sitters: ['otter_lookouts'], neighbours: ['yawning_manatee', 'fishing_heron'], softMud: ['cross_crab'],
+  walkers: ['giant_sloth'], gaits: ['giant_sloth'], threads: ['glowworms'], theV: ['somebody_hungry'], ringsUp: ['otter_lookouts'], sitters: ['otter_lookouts'], neighbours: ['yawning_manatee', 'fishing_heron', 'patient_turtles'], softMud: ['cross_crab'],
   climbStones: ['climbing_stones'], noses: ['sneezing_face'], chairWalls: ['stone_friends'], heads: ['rolling_heads'], sentries: ['stone_sentry'], sentryWays: ['stone_sentry'], ways: ['stone_sentry'], golemHalls: ['stone_sentry'], fight: ['stone_sentry'],
   rollers: ['laughing_stone'], dream: ['dream_tapir'], troop: ['night_catchers'], babies: ['night_catchers'], smallest: ['night_catchers'], moths: ['offended_moth'], greatMoth: ['offended_moth'], swoop: ['the_dozer'], sleepwalk: ['seven_sleepwalkers'],
-  nightTree: ['the_pretender'], woodVoice: ['three_cubs'], stick: ['belly_jaguars'], rises: ['warm_ocelot'], sticks: ['branch_with_knees'], tapCoals: ['lamp_thrower'], lampRoad: ['lamp_thrower'], behind: ['light_behind'], flips: ['hopping_boulder'], coat: ['hot_ocelots', 'worn_out_one'], bentTrees: ['long_sleepers', 'smoke_one'],
+  nightTree: ['the_pretender', 'light_sleepers'], woodVoice: ['three_cubs', 'door_moths'], stick: ['belly_jaguars'], rises: ['warm_ocelot'], sticks: ['branch_with_knees'], tapCoals: ['lamp_thrower'], lampRoad: ['lamp_thrower'], behind: ['light_behind'], flips: ['hopping_boulder'], coat: ['hot_ocelots', 'worn_out_one'], bentTrees: ['long_sleepers', 'smoke_one'],
   hoards: ['hopping_sock'], visit: ['hopping_sock'],
-  friends: 'the mum, the cub, the bat and the salamander he helped in 3-9: the pangolin mum has the card for them all',
+  friends: ['pangolin_mum', 'lonely_bat', 'cave_salamander', 'collared_cub'],
   parades: 'beetles, frogs and bats running by in 3-9: nobody stops',
-  frogLines: 'the frogs of 3-3 are stepping places, each there for a breath',
+  frogLines: ['frog_line'], homeFlowers: ['seven_lights'],
   eyes: 'somebody in the dark (3-3, 3-8, 3-9): a pair of eyes, and it is never said whose',
   naps: 'an otter asleep on his back: the lookouts have their card',
-  birds: 'the stone birds of 7-2 sit on the wall and fly off with a petal', greatBird: 'and the great one is the wall',
+  birds: 'the stone birds of 7-2 sit on the wall and fly off with a petal', greatBird: ['great_stone_bird'],
   dives: 'the Sky Sovereign, World 4 (a guardian has a card of her own)', golemBrow: 'the Golem, World 7 (a guardian)', monarch: 'the Monarch, World 8 (a guardian)', ferry: 'Crocus Rex, World 2 (a guardian)', guardian: 'the guardians on the shared base, guardian.ts (each has a card of his own)',
   pacer: "2-7's mail boat: nobody is seen on it",
 };
@@ -88,7 +100,7 @@ const SOMEBODY: Record<string, readonly RoadId[] | string> = {
 const THINGS: ReadonlySet<string> = new Set(`
 config trees platforms vines ropes collectibles spawnX spawnY exitTotemX exitTotemY checkpoints direct proto enemies hints boss lean grows doorSays says goalLine
 afar arena arrive backdrops bareAir beams bells boards boughMist buckets cascades ceilings chase claw clawRoots clearNight clocks clusters columnDress coolPlaces copies countWords cracks crown daisyX daisyY dare dot dotAway dotFar dotPlaces
-dress dug edgeExit emberBranch endsSelf faces fallPrice fallenChairs feathers fireflies footprints fuses gates gen2 glints glowMushrooms gorge greatDoors groundLook halls heartFalls heavy helpAt helps hollows homeFlowers horns
+dress dug edgeExit emberBranch endsSelf faces fallPrice fallenChairs feathers fireflies footprints fuses gates gen2 glints glowMushrooms gorge greatDoors groundLook halls heartFalls heavy helpAt helps hollows horns
 hotGround hourOut hours houses hulls humPoint hung hush inDark jackfruit kit lamp landUp lanes ledges lessonsInTime lessonsWait letDowns limbs links loneChairs lookAlong looks lostPlaces lunch meta missFloors moss nets noDoorCall
 notches openWater ownLight panels pictures pods post quiet quietDoor riverDoors rivers rolling roofLeaves room safeWater searchFerns shows shrineQuiet sky slabs slideRocks spire sprays stiltRoots stonePrints stroke sun tanks tempo
 tides travel troughs twoBodies updrafts uprightFeet views wallWater waterSigns waterY wheels wholes winchGates winches words zones
@@ -100,7 +112,7 @@ test('a card on the road is met in exactly the stages whose data holds them: non
 });
 
 test('every foe a stage lays has a card, or a reason not to', () => {
-  const carded = new Set<string>([...PREDATORS, 'pangolinMum']), without = new Map<string, string>();
+  const carded = new Set<string>([...PREDATORS, 'pangolinMum', 'oldThorn']), without = new Map<string, string>();
   for (const [id, s] of BUILT) for (const e of s.enemies as Array<{ type: string }>) if (!carded.has(e.type) && !NO_CARD[e.type]) without.set(e.type, id);
   assert.deepEqual([...without], [], 'a foe with no card: draw its picture (tools/art/journal), write its card (journal.ts) and its story (creatureLore.ts), or say here why it has none');
   for (const k of Object.keys(NO_CARD)) assert.ok([...BUILT.values()].some((s) => some(s.enemies, (e) => e.type === k)), `${k}: no stage lays it any more: take its reason away`);

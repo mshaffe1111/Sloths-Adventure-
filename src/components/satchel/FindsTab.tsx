@@ -4,18 +4,27 @@ import { BONUS_FIND, FINDS, NOTCH_FIND, POCKET_FINDS, SNAIL_FINDS, SNAIL_PAINTED
 import { photoUrl } from '../../game/photos.ts';
 import { itemUrl } from '../../game/items.ts';
 import { KEEPSAKE_LINES } from '../../game/storyFinale.ts';
+import { Jump } from '../nav/Jump.tsx';
+import { SatchelPopup } from './SatchelPopup.tsx';
 import { snailUrl } from '../../game/findArt.ts';
 
 /** who a keepsake line belongs to, as the card shows it (the narrator's lines have no name) */
 const SPEAKER: Record<string, string> = { Pokey: 'Pokey', Meeca: 'Meeca', Grandfather: 'Grandfather', Dot: 'Dot' };
 
 /**
- * The satchel's first page: everything Pokey picked up on the way, by kind. A keepsake opens its page here: the painted thing and its
- * lines from the tea table, the six the finale leaves out included (storyFinale.ts KEEPSAKE_LINES). Notes, albums and Dot's things open
+ * The satchel's first page: everything Pokey picked up on the way, by kind. One kind at a time (all in one roll were seven screens and more). A keepsake opens its page over this one: the painted thing and its
+ * lines from the tea table, once he has sat there, the six the finale leaves out included (storyFinale.ts KEEPSAKE_LINES); before
+ * the end it opens in the reader, for those lines name who the General is (1-1-2027: the key of World 1 told the whole secret). Notes, albums and Dot's things open
  * in the reader.
  */
-export const FindsTab: React.FC<{ finds: string[]; onOpenFind: (id: string) => void }> = ({ finds, onOpenFind }) => {
+export const FindsTab: React.FC<{
+  finds: string[];
+  onOpenFind: (id: string) => void;
+  /** the story is at its end: what was said over each keepsake at the tea table may be read */
+  ended: boolean;
+}> = ({ finds, onOpenFind, ended }) => {
   const [open, setOpen] = useState<string | null>(null);
+  const [kind, setKind] = useState<'keepsake' | 'note' | 'book' | 'more'>('keepsake');
   const got = (id: string) => finds.includes(id);
   const openKeep = open ? FINDS.find((f) => f.id === open) : undefined;
   const lines = openKeep ? KEEPSAKE_LINES[openKeep.id] ?? [] : [];
@@ -25,7 +34,7 @@ export const FindsTab: React.FC<{ finds: string[]; onOpenFind: (id: string) => v
     return (
       <div
         key={f.id}
-        className={`tr-card tr-find ${has ? 'open' : 'lock'} ${open === f.id ? 'sc-sel' : ''}`}
+        className={`tr-card tr-find ${has ? 'open' : 'lock'} `}
         role={has ? 'button' : undefined}
         tabIndex={has ? 0 : undefined}
         onClick={has ? onTap : undefined}
@@ -49,34 +58,28 @@ export const FindsTab: React.FC<{ finds: string[]; onOpenFind: (id: string) => v
       <div className="tr-sub tr-jsub">
         {FINDS.filter((f) => got(f.id)).length} of Meeca&apos;s and Grandma&apos;s {FINDS.length} things found · tap one to look again
       </div>
-      {openKeep && (
-        <div className="sc-page" aria-live="polite">
-          <img className="sc-pic" src={itemUrl(openKeep.icon ?? 'petal') ?? ''} alt="" />
-          <div className="sc-words">
-            <div className="sc-t">
-              {openKeep.title} <span>World {openKeep.world}</span>
-            </div>
-            {lines.map((b, i) => (
-              <p key={i} className={`sc-l ${SPEAKER[b.s] ? '' : 'sc-n'}`}>
-                {SPEAKER[b.s] && <b>{SPEAKER[b.s]}</b>}
-                {b.t}
-              </p>
-            ))}
-            <button type="button" className="sc-read" onClick={() => onOpenFind(openKeep.id)}>
-              <PaintedIcon name="story" size={16} /> What it looks like
-            </button>
-          </div>
-        </div>
-      )}
-      {group('Keepsakes', FINDS.filter((f) => f.kind === 'keepsake'), (f) => <img className="tr-thumb tr-item" src={itemUrl(f.icon ?? 'petal') ?? ''} alt="" />, (f) => setOpen(open === f.id ? null : f.id))}
-      {group("Dot's lost pocket", POCKET_FINDS, () => <PaintedIcon name="pouch" size={44} />)}
-      {group('From the old nest', [NOTCH_FIND], () => <PaintedIcon name="leaf" size={44} />)}
-      {SNAIL_PAINTED && group('The snail', SNAIL_FINDS, () => <span className="sc-snail" style={{ backgroundImage: `url(${snailUrl() ?? ''})` }} />)}
-      {group('Notes from Meeca', FINDS.filter((f) => f.kind === 'note'), () => <img className="tr-thumb tr-item" src={itemUrl('scroll') ?? ''} alt="" />)}
-      {group('Photo albums', FINDS.filter((f) => f.kind === 'book'), (f) => {
+      <Jump
+        words
+        label="The kinds of finds"
+        at={kind}
+        onPick={setKind}
+        to={[
+          { id: 'keepsake', show: 'Keepsakes', label: 'Keepsakes' },
+          { id: 'note', show: 'Notes', label: 'Notes from Meeca' },
+          { id: 'book', show: 'Albums', label: 'Photo albums' },
+          { id: 'more', show: 'And more', label: 'Dot’s lost pocket, the old nest, the snail, and the quest bonus' },
+        ]}
+      />
+      {kind === 'keepsake' && group('Keepsakes', FINDS.filter((f) => f.kind === 'keepsake'), (f) => <img className="tr-thumb tr-item" src={itemUrl(f.icon ?? 'petal') ?? ''} alt="" />, (f) => (ended ? setOpen(f.id) : onOpenFind(f.id)))}
+      {kind === 'note' && group('Notes from Meeca', FINDS.filter((f) => f.kind === 'note'), () => <img className="tr-thumb tr-item" src={itemUrl('scroll') ?? ''} alt="" />)}
+      {kind === 'book' && group('Photo albums', FINDS.filter((f) => f.kind === 'book'), (f) => {
         const url = photoUrl(f.pages[0]?.photo);
         return url ? <img className="tr-thumb" src={url} alt="" /> : <PaintedIcon name="story" size={44} />;
       })}
+      {kind === 'more' && <>
+      {group("Dot's lost pocket", POCKET_FINDS, () => <PaintedIcon name="pouch" size={44} />)}
+      {group('From the old nest', [NOTCH_FIND], () => <PaintedIcon name="leaf" size={44} />)}
+      {SNAIL_PAINTED && group('The snail', SNAIL_FINDS, () => <span className="sc-snail" style={{ backgroundImage: `url(${snailUrl() ?? ''})` }} />)}
       <div className="tr-sec">Quest bonus</div>
       <div className="tr-grid tr-grid-j">
         <div
@@ -91,6 +94,23 @@ export const FindsTab: React.FC<{ finds: string[]; onOpenFind: (id: string) => v
           <div className="tr-ct">{opened ? 'Quest bonus' : BONUS_FIND.hint}</div>
         </div>
       </div>
+      </>}
+      {openKeep && (
+        <SatchelPopup title="A keepsake" label={openKeep.title} onClose={() => setOpen(null)} className="sc-pop">
+          <img className="sc-pic" src={itemUrl(openKeep.icon ?? 'petal') ?? ''} alt="" />
+          <h2 className="st-name">{openKeep.title}</h2>
+          <div className="cr-from">World {openKeep.world}</div>
+          {lines.map((b, i) => (
+            <p key={i} className={`sc-l ${SPEAKER[b.s] ? '' : 'sc-n'}`}>
+              {SPEAKER[b.s] && <b>{SPEAKER[b.s]}</b>}
+              {b.t}
+            </p>
+          ))}
+          <button type="button" className="st-btn sc-read" onClick={() => onOpenFind(openKeep.id)}>
+            <PaintedIcon name="story" size={24} /> What it looks like
+          </button>
+        </SatchelPopup>
+      )}
     </>
   );
 };

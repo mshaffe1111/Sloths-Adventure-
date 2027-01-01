@@ -6,8 +6,8 @@ export function totalKills(s: StageStats | null | undefined): number {
   return Object.values(s.kills).reduce((a, b) => a + b, 0);
 }
 
-/** what the goal card's Foes box counts; null where no foe came on the screen (every guardian's level, and any other without one): a 0 of nothing looks like a fault of the card (the lead, 12-31) */
-export const foesMet = (s: StageStats | null | undefined): number | null => (s && (totalKills(s) > 0 || s.seen.length > 0) ? totalKills(s) : null);
+/** what the goal card's Foes box counts; null where he knocked nobody out (1-1-2027; before, only where no foe came on the screen): a 0 of nothing looks like a fault of the card (the lead, 12-31) */
+export const foesMet = (s: StageStats | null | undefined): number | null => (s && totalKills(s) > 0 ? totalKills(s) : null);
 
 export interface FloraChip {
   /** "Petal goal" on a gather stage, "Petals" elsewhere */

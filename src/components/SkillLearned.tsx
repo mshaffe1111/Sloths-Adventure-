@@ -37,7 +37,7 @@ const TOUCH: Record<SkillId, { blurb: string; controls: Array<[GlyphKind, string
 };
 const KEYS: Record<string, string> = { Jump: 'Space', Down: '\u2193' };
 /** the note under the controls: from which stage the skill can be needed */
-const WHERE: Record<SkillId, string> = { shimmy: 'Ropes can show up from stage 1-4.', glide: 'Some drops need it from stage 4-7.' };
+const WHERE: Record<SkillId, string> = { shimmy: 'The next rope is in stage 2-2.', glide: 'Some drops need it from stage 4-2.' };
 const modeNow = (): InputMode => {
   try {
     return lessonInputMode();

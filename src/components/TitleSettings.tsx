@@ -9,7 +9,7 @@ import { DotPerched } from './KitParts.tsx';
 import { HeroPose } from './HeroPose.tsx';
 import { MenuPage, Vignette } from './nav/MenuPage.tsx';
 import { WhatsNew } from './WhatsNew.tsx';
-import { AboutPage, WhatsOurs, type AboutPageId } from './about/AboutPages.tsx';
+import { ABOUT_TITLE, AboutPage, WhatsOurs, type AboutPageId } from './about/AboutPages.tsx';
 import { BUILD_TIME, formatBuildTime } from '../game/version.ts';
 import { browserStore, buildSave } from '../game/saveFile.ts';
 
@@ -70,7 +70,7 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
   const [tab, setTab] = React.useState<Tab>('sound');
   const [confirm, setConfirm] = React.useState(false);
   const [news, setNews] = React.useState(false);
-  // (About's own pages, Our story and Inspired by: open inside the About tab, R-165.158)
+  // (About's own pages, Our story and Games we love: open inside the About tab, R-165.158)
   const [aboutPage, setAboutPage] = React.useState<AboutPageId | null>(null);
   const { onClose } = p;
   const tabs = TABS.filter((t) => (t.id === 'trophies' ? !!p.onOpenTrophies : true));
@@ -134,13 +134,13 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
           <>
           <div className="pm-tiles">
             {p.onOpenTrophies && <MenuTile icon="trophy" name="Trophies" line={p.trophyTotal ? `${p.trophyCount ?? 0} of ${p.trophyTotal} earned` : 'Every medal and trophy'} onClick={p.onOpenTrophies} />}
-            {p.onOpenCards && <MenuTile icon="cards" name="Jungle Cards" line="Meet every creature" onClick={p.onOpenCards} />}
+            {p.onOpenCards && <MenuTile icon="cards" name="Creatures" line="Everybody he has met" onClick={p.onOpenCards} />}
           </div>
           <Vignette><HeroPose frame="cheer_b" height={170} maxWidth={170} label="" /></Vignette>
           </>
         );
       case 'about':
-        if (aboutPage) return <AboutPage page={aboutPage} onBack={() => setAboutPage(null)} />;
+        if (aboutPage) return <AboutPage page={aboutPage} />;
         return (
           <div className="st-rows">
             {p.onFeelTest && (
@@ -216,11 +216,11 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
 
   return (
     <MenuPage
-      title="Settings"
+      title={aboutPage ? ABOUT_TITLE[aboutPage] : 'Settings'}
       label="Settings"
       onClose={onClose}
       back={aboutPage ? { to: 'About', onBack: () => setAboutPage(null) } : undefined}
-      tabs={tabs}
+      tabs={aboutPage ? undefined : tabs}
       tab={tab}
       onTab={(id) => { setTab(id); setAboutPage(null); }}
       tabsLabel="Settings sections"

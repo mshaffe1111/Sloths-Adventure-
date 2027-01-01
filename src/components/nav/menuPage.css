@@ -91,12 +91,16 @@
 .mf-page .tr-sub, .mf-top .tr-sub { margin: 0; color: #5f4020; font-size: 14.5px; font-weight: 600; }
 .mf-page .tr-sec { color: #4a2a10; font: 400 20px/1.15 var(--font-fun); margin: 14px 0 8px; }
 .mf-page .tr-sec small { font: 700 14px var(--font-ui); color: #7a5a34; }
-.mf-page .cr-jump { grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 8px 0 2px; }
-.mf-page .cr-jump button { min-height: 50px; min-width: 0; border: 0; box-shadow: none; font-size: 21px; color: #fff4d8; text-shadow: 0 2px 0 #3a200c, 1px 0 0 #3a200c, -1px 0 0 #3a200c; background: url(../../assets/ui/chip-off.webp) center / 100% 100% no-repeat; }
-.mf-page .cr-jump button.none { background: url(../../assets/ui/chip-off.webp) center / 100% 100% no-repeat; filter: saturate(.45) brightness(.72); color: #cbb997; }
-.mf-page .cr-jump button.on { background-image: url(../../assets/ui/chip-on.webp); filter: none; opacity: 1; }
-@media (orientation: landscape) and (max-height: 560px) { .mf-page .cr-jump { grid-template-columns: repeat(10, 1fr); } }
-@media (orientation: landscape) and (max-height: 560px) and (max-width: 759px) { .mf-page .cr-jump { grid-template-columns: repeat(5, 1fr); } }
+/* the boards that turn a long page to another part (nav/Jump.tsx) */
+.jump { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 8px 0 2px; }
+.jump button { min-height: 50px; min-width: 0; padding: 0; border: 0; display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; font: 400 21px/1 var(--font-fun); color: #fff4d8; text-shadow: 0 2px 0 #3a200c, 1px 0 0 #3a200c, -1px 0 0 #3a200c; background: url(../../assets/ui/chip-off.webp) center / 100% 100% no-repeat; }
+.jump button.none { filter: saturate(.45) brightness(.72); color: #cbb997; }
+.jump button.on { background-image: url(../../assets/ui/chip-on.webp); filter: none; color: #fff4d8; }
+.jump button:active { transform: scale(.95); } .jump button:focus-visible { outline: 3px solid #a5520f; outline-offset: -3px; border-radius: 10px; }
+.jump-words { grid-template-columns: repeat(var(--k), 1fr); } .jump-words button { font-size: 15.5px; letter-spacing: -.01em; }
+@media (max-width: 389px) { .jump-words:has(:nth-child(4)) { grid-template-columns: 1fr 1fr; } }
+@media (orientation: landscape) and (max-height: 560px) { .jump:not(.jump-words) { grid-template-columns: repeat(var(--k), 1fr); } }
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 799px) { .jump:not(.jump-words) { grid-template-columns: repeat(6, 1fr); } }
 
 /* the trophies and the journal's foot, on paper */
 .mf-page .jb-page h2, .mf-page .jb-page h3 { text-wrap: balance; }
@@ -168,11 +172,11 @@
 .mf-page .pm-skills { animation: none; } .mf-page .pm-skill b { font-size: 15.5px; } .mf-page .pm-skill small { font-size: 14px; }
 .pm-aside { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 @media (orientation: landscape) and (max-height: 560px) {
-  .mf-page .pm-two { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; }
-  .mf-page .pm-two .pm-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .pm-aside { gap: 2px; } .mf-page .pm-aside .pm-sound { padding: 0; gap: 0; }
-  .pm-card .pm-sub { margin-top: -4px; }
-  .mf-page .pm-two .pm-tile { min-height: 80px; border-width: 8px; gap: 5px; } .mf-page .pm-two .pm-tile-ic { width: 38px; height: 38px; }
-  .mf-page .pm-two .pm-tile small { font-size: 14px; line-height: 1.1; }
+  .mf-page .pm-two { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 8px 16px; }
+  .mf-page .pm-two .pm-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .pm-aside { display: contents; } .mf-page .pm-aside .pm-sound { padding: 0; gap: 0; } .mf-page .pm-skills { grid-column: 1 / -1; }
+  .pm-card .pm-sub { margin: -6px 0 -4px; }
+  .mf-page .pm-two .pm-tile { min-height: 66px; border-width: 7px; gap: 5px; padding: 0; } .mf-page .pm-two .pm-tile-ic { width: 36px; height: 36px; } .mf-page .pm-two .pm-tile b { font-size: 16px; } .mf-page .pm-two .pm-tile small { -webkit-line-clamp: 2; }
+  .mf-page .pm-two .pm-tile small { font-size: 14px; line-height: 1.08; letter-spacing: -.01em; }
   .mf-page .pm-vol { height: 48px; } .mf-page .pm-skills { padding: 7px 10px; }
 }
 /* what makes no sense here and now is there, pale, with why */
@@ -214,3 +218,10 @@
 /* the questions, the medals and the creatures: the same small frame */
 .nv-confirm .mf-page { display: flex; flex-direction: column; gap: 12px; text-align: center; } .nv-confirm .pm-go, .nv-confirm .st-btn { min-height: 52px; }
 .mf-page .st-tier, .mf-page .cr-from { font-size: 14px; }
+
+/* the way to another page, at the end of this one */
+.sh-link { width: 100%; margin-top: 14px; }
+/* a keepsake: the painted thing big, and what was said of it */
+.sc-pop .mf-page { text-align: center; } .sc-pop .sc-pic { width: 170px; height: 140px; object-fit: contain; margin: 0 auto; display: block; border-radius: 12px; }
+.sc-pop .sc-l { font-size: 16.5px; line-height: 1.42; margin: 6px 4px; text-align: left; } .sc-pop .sc-read { margin: 12px auto 2px; display: inline-flex; align-items: center; gap: 8px; }
+@media (orientation: landscape) and (max-height: 560px) { .sc-pop .mf-page { display: grid; grid-template-columns: 180px 1fr; gap: 0 16px; align-content: start; } .sc-pop .sc-pic { grid-row: 1 / span 9; width: 180px; } }

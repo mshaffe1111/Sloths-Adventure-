@@ -7,6 +7,10 @@ import { BadgeMedal } from '../BadgeMedal.tsx';
 import { CoatPreview } from '../CoatPreview.tsx';
 import { PaintedIcon, paint } from '../icons/PaintedIcon.tsx';
 import { SatchelPopup } from './SatchelPopup.tsx';
+import { Jump } from '../nav/Jump.tsx';
+
+/** the medals stand a tier at a time: a hundred in one roll were over six screens */
+const MEDAL_TIERS = ['gold', 'silver', 'bronze'] as const;
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 const unitLabel = (b: BadgeDef, have: number, need: number) =>
@@ -49,6 +53,7 @@ export const MedalCloseup: React.FC<{ b: BadgeDef; got: boolean; ctx: EvalContex
 };
 
 export const TrophiesTab: React.FC<{ ctx: EvalContext; choice: CosmeticChoice; onChoice: (c: CosmeticChoice) => void }> = ({ ctx, choice, onChoice }) => {
+  const [shown, setShown] = useState<(typeof MEDAL_TIERS)[number]>('gold');
   const [open, setOpen] = useState<string | null>(null);
   const earnedIds = useMemo(() => new Set(evaluate(ctx)), [ctx]);
   const points = pointsOf(earnedIds);
@@ -107,7 +112,8 @@ export const TrophiesTab: React.FC<{ ctx: EvalContext; choice: CosmeticChoice; o
         })}
       </div>
 
-      {(['gold', 'silver', 'bronze'] as const).map((tier) => {
+      <Jump words label="Medals" at={shown} onPick={setShown} to={MEDAL_TIERS.map((t) => ({ id: t, show: TIER_NAME[t], label: `${TIER_NAME[t]} medals` }))} />
+      {[shown].map((tier) => {
         const list = BADGES.filter((b) => b.tier === tier);
         const got = list.filter((b) => earnedIds.has(b.id)).length;
         return (

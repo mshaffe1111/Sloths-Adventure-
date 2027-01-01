@@ -2,7 +2,6 @@ import { TextGlyph } from './icons/TextGlyph.tsx';
 import { newPlay11, setPick11 } from '../game/testlink1_1.ts';
 import { scheduleAhead } from '../game/buildAhead.ts';
 import { starsPossible } from './mapStars.ts';
-import { newLookSoon } from '../game/newLookSoon.ts';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { testUnlockOn } from '../game/testUnlock.ts';
 import type { LevelConfig } from '../game/types.ts';
@@ -260,7 +259,6 @@ export const WorldMap: React.FC<WorldMapProps> = ({
         <button type="button" className="wm-name" style={{ '--n': curWorld.name.length } as React.CSSProperties} onClick={() => setWorldsOpen(true)} aria-label={`World ${curWorld.id}, ${curWorld.name}. Choose a world`}>
           <span className="wm-kick">
             World {curWorld.id} of {WORLDS_DATA.length}
-            {newLookSoon(curWorld.id) && <span className="map-soon">New look coming soon</span>}
           </span>
           <Plaque as="h1" className="wm-plaque">
             {curWorld.name}
