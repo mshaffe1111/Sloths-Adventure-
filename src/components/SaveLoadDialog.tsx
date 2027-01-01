@@ -1,6 +1,5 @@
-import { CloseX, useBack } from './nav/Nav.tsx';
 import React, { useRef, useState } from 'react';
-import { GhostOnExit } from './fx/exitGhost.ts';
+import { MenuPage, Vignette } from './nav/MenuPage.tsx';
 import { browserStore, buildSave, parseSave, applySave, saveFileName, type SaveFile } from '../game/saveFile.ts';
 import { nativeApp } from '../game/appShell.ts';
 
@@ -20,8 +19,6 @@ const when = (iso: string) => {
 };
 
 export const SaveLoadDialog: React.FC<Props> = ({ onClose, onLoaded }) => {
-  // the X, a tap outside and Android Back all close it (nav/Nav.tsx)
-  useBack(onClose);
   const [tab, setTab] = useState<'save' | 'load'>('save');
   const [note, setNote] = useState<{ kind: 'ok' | 'bad'; text: string } | null>(null);
   const [pending, setPending] = useState<SaveFile | null>(null);
@@ -124,26 +121,17 @@ export const SaveLoadDialog: React.FC<Props> = ({ onClose, onLoaded }) => {
   };
 
   return (
-    <div className="ui-scrim" role="dialog" aria-modal="true" aria-label="Save and load" onClick={onClose}>
-      <GhostOnExit />
-      <div className="ui-panel ui-saveload" onClick={(e) => e.stopPropagation()}>
-        <div className="ui-panel-head">
-          <div>
-            <div className="ui-kicker">Your adventure</div>
-            <h2 className="ui-h2">Save &amp; Load</h2>
-          </div>
-          <CloseX onClose={onClose} className="nv-inline" />
-        </div>
-
-        <div className="ui-tabs">
-          <button type="button" className={tab === 'save' ? 'on' : ''} onClick={() => { setTab('save'); setNote(null); setPending(null); }}>
-            Save
-          </button>
-          <button type="button" className={tab === 'load' ? 'on' : ''} onClick={() => { setTab('load'); setNote(null); }}>
-            Load
-          </button>
-        </div>
-
+    <MenuPage
+      title="Save &amp; Load"
+      label="Save and load"
+      onClose={onClose}
+      className="mf-save"
+      tabs={[{ id: 'save', name: 'Save', icon: 'save' }, { id: 'load', name: 'Load', icon: 'restart' }]}
+      tab={tab}
+      onTab={(t) => { setTab(t); setNote(null); setPending(null); }}
+      pageKey={pending ? 'ask' : ''}
+      over
+    >
         {tab === 'save' && (
           <div className="ui-body">
             {current && (
@@ -216,9 +204,9 @@ export const SaveLoadDialog: React.FC<Props> = ({ onClose, onLoaded }) => {
           </div>
         )}
 
-        {note && <div className={`ui-note ${note.kind}`}>{note.text}</div>}
-      </div>
-    </div>
+        {note && <div className={`ui-note ${note.kind}`} role="status">{note.text}</div>}
+        {tab === 'save' && <Vignette icon="save" />}
+    </MenuPage>
   );
 };
 

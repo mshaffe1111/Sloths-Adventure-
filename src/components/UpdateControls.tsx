@@ -42,6 +42,23 @@ export const UpdateLink: React.FC = () => {
   );
 };
 
+/** Settings > About, for everybody and always (the front page leaves its row out on a first visit): the whole game fetched anew, as the button on the front page does. Not in the app, which Google Play updates */
+export const RefreshRow: React.FC<{ inStage?: boolean }> = ({ inStage }) => {
+  if (storeBuild()) return null;
+  return (
+    <div className="st-row">
+      <PaintedIcon name="restart" size={40} />
+      <span className="st-row-t">
+        Refresh game
+        <small>{inStage ? 'Not in the middle of a stage: you would start it again' : 'If something looks stuck. Your saved game stays'}</small>
+      </span>
+      <button type="button" className="st-btn" disabled={inStage} onClick={() => void hardRefresh()}>
+        Refresh
+      </button>
+    </div>
+  );
+};
+
 /** in the pause menu, only when a newer build is waiting: it restarts the stage, so it is a button and never automatic */
 export const UpdateRow: React.FC = () => {
   const ready = useUpdateAvailable();

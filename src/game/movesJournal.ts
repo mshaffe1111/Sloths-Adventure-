@@ -15,6 +15,7 @@ import { LESSONS, lessonsSeen, type InputMode, type LessonId, type LessonLine } 
 import { learnedSkills, type SkillId } from './skills.ts';
 import { tipHeard } from './tipMemory.ts';
 import { loadFinds } from './finds.ts';
+import { ROAD_PAGES } from './movesRoad.ts';
 
 export type ChapterId = 'moving' | 'fighting' | 'climbing' | 'sneaking' | 'dangers' | 'finding';
 
@@ -59,7 +60,9 @@ export interface JournalPage {
   /** one or two sentences, the same for every kind of controls */
   intro: string;
   lines: Record<InputMode, LessonLine[]>;
-  demo: DemoId;
+  /** its little scene, or (`pic`) one picture from the stage itself: src/assets/moves/<id>.webp */
+  demo?: DemoId;
+  pic?: true;
   pose: PoseId;
   open: Unlock;
   /** on the locked page: where it is learned, and Dot's riddle */
@@ -74,7 +77,7 @@ const fromLesson = (id: LessonId) => ({ intro: LESSONS[id].intro, lines: LESSONS
 /** a Dot tip from a hand-built stage (protoStage.ts hints are kept as `tip:<their text>`) */
 const tip = (stage: string, text: string): [string, string] => [stage, `tip:${text}`];
 
-export const PAGES: JournalPage[] = [
+const OWN_PAGES: JournalPage[] = [
   // ───────────── Moving ─────────────
   {
     id: 'run', chapter: 'moving', title: 'Run', demo: 'run', pose: 'run', open: { always: true }, where: '', riddle: '',
@@ -120,7 +123,7 @@ export const PAGES: JournalPage[] = [
     },
   },
   {
-    id: 'gap', chapter: 'moving', title: 'Jump a gap', demo: 'gap', pose: 'run', open: { lesson: ['gap'] },
+    id: 'gap', chapter: 'moving', title: 'Jump a gap', demo: 'gap', pose: 'run', open: { lesson: ['gap'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Watch your step!',
     ...fromLesson('gap'),
   },
@@ -155,7 +158,7 @@ export const PAGES: JournalPage[] = [
   {
     id: 'warm', chapter: 'moving', title: 'Warm air', demo: 'warm', pose: 'jump', open: { cleared: ['5-5', '5-7', '5-8'] },
     where: 'Learned in World 5', riddle: 'It goes up. So could you.',
-    intro: 'Warm air and steam lift a sloth with a leaf open. Over a teapot, the lid rattles first.',
+    intro: 'Warm air and steam lift a sloth with a leaf open. Over a teapot, the lid rattles first. An eagle\'s dive leaves some behind it, too.',
     lines: {
       screen: [
         { glyph: 'up', how: 'Flick up, and hold your thumb there', what: 'Open the leaf and rise' },
@@ -204,7 +207,7 @@ export const PAGES: JournalPage[] = [
     },
   },
   {
-    id: 'kick', chapter: 'fighting', title: 'Kick', demo: 'kick', pose: 'kick', open: { lesson: ['foe'] },
+    id: 'kick', chapter: 'fighting', title: 'Kick', demo: 'kick', pose: 'kick', open: { lesson: ['foe'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Hands are busy? Try your feet.',
     intro: 'A kick hits harder than a punch and reaches a little further.',
     lines: {
@@ -214,9 +217,9 @@ export const PAGES: JournalPage[] = [
     },
   },
   {
-    id: 'mega', chapter: 'fighting', title: 'Mega punch', demo: 'mega', pose: 'punch', open: { lesson: ['foe'] },
+    id: 'mega', chapter: 'fighting', title: 'Mega punch', demo: 'mega', pose: 'punch', open: { lesson: ['foe'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Wind up... and...',
-    intro: 'Slower to throw, but it hits hardest of all. Good for big animals and bosses.',
+    intro: 'Slower to throw, but it hits hardest of all. Good for big animals.',
     lines: {
       screen: [{ glyph: 'hold', how: 'Press and hold', what: 'Mega punch', sub: 'let go to throw it' }],
       pad: [{ how: 'Hold the Punch button', what: 'Mega punch' }],
@@ -224,7 +227,7 @@ export const PAGES: JournalPage[] = [
     },
   },
   {
-    id: 'stomp', chapter: 'fighting', title: 'Stomp', demo: 'stomp', pose: 'jump', open: { lesson: ['foe'] },
+    id: 'stomp', chapter: 'fighting', title: 'Stomp', demo: 'stomp', pose: 'jump', open: { lesson: ['foe'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Look out below!',
     intro: 'Land on a foe\'s head to beat it, and bounce off.',
     lines: same([{ how: 'Jump and come down on its head', what: 'Stomp', sub: 'most foes can be stomped' }]),
@@ -242,19 +245,19 @@ export const PAGES: JournalPage[] = [
     },
   },
   {
-    id: 'bird', chapter: 'fighting', title: 'Swooping birds', demo: 'bird', pose: 'duck', open: { lesson: ['eagle'] },
+    id: 'bird', chapter: 'fighting', title: 'Swooping birds', demo: 'bird', pose: 'duck', open: { lesson: ['eagle'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Keep an eye on the sky.',
     ...fromLesson('eagle'),
   },
   {
-    id: 'big', chapter: 'fighting', title: 'Big animals', demo: 'big', pose: 'kick', open: { lesson: ['tough'] },
+    id: 'big', chapter: 'fighting', title: 'Big animals', demo: 'big', pose: 'kick', open: { lesson: ['tough'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Some foes take more than one hit.',
     ...fromLesson('tough'),
   },
   {
     id: 'boss', chapter: 'fighting', title: 'Guardians', demo: 'boss', pose: 'punch', open: { tip: [['1-10', 'boss:start']], cleared: ['1-10'] },
     where: 'At the end of World 1', riddle: 'Every world has somebody at the far end.',
-    intro: 'Every world ends with a guardian. Watch what he does, because that\'s what you\'ll use. Some are beaten that way, and some only needed somebody to work it out.',
+    intro: 'Every world ends with a guardian. Watch what he does, because that\'s what you\'ll use. Only the last one wants a fight. The others just needed somebody to work it out.',
     lines: same([
       { how: 'Watch first', what: 'See what he does', sub: 'a deep breath, a look, a light on the floor' },
       { how: 'When it comes', what: 'Get out of the way, or send it back' },
@@ -264,17 +267,17 @@ export const PAGES: JournalPage[] = [
 
   // ───────────── Climb & swing ─────────────
   {
-    id: 'climb', chapter: 'climbing', title: 'Climb a tree', demo: 'climb', pose: 'climb', open: { lesson: ['climb', 'climbdown'] },
+    id: 'climb', chapter: 'climbing', title: 'Climb a tree', demo: 'climb', pose: 'climb', open: { lesson: ['climb', 'climbdown'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Sloths are very good at this.',
     ...fromLesson('climb'),
   },
   {
-    id: 'swing', chapter: 'climbing', title: 'Swing on a liana', demo: 'swing', pose: 'swing', open: { lesson: ['swing'] },
+    id: 'swing', chapter: 'climbing', title: 'Swing on a liana', demo: 'swing', pose: 'swing', open: { lesson: ['swing'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Hold on tight, then let go at just the right moment.',
     ...fromLesson('swing'),
   },
   {
-    id: 'bounce', chapter: 'climbing', title: 'Bouncy mushrooms', demo: 'bounce', pose: 'jump', open: { lesson: ['bounce'] },
+    id: 'bounce', chapter: 'climbing', title: 'Bouncy mushrooms', demo: 'bounce', pose: 'jump', open: { lesson: ['bounce'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Boing!',
     ...fromLesson('bounce'),
   },
@@ -286,10 +289,11 @@ export const PAGES: JournalPage[] = [
       screen: [
         { glyph: 'up', how: 'Flick up into the rope', what: 'Grab on' },
         { glyph: 'run', how: 'Slide left or right', what: 'Shimmy along' },
-        { glyph: 'down', how: 'Slide down, then flick up', what: 'Let go' },
+        { glyph: 'up', how: 'Flick up at the end', what: 'Leap to the next one' },
+        { glyph: 'down', how: 'Slide down', what: 'Let go' },
       ],
-      pad: [{ how: 'Jump up into the rope', what: 'Grab on' }, { how: 'Pad ← →', what: 'Shimmy along' }, { how: 'Pad ↓ and Jump', what: 'Let go' }],
-      keys: [{ how: 'Jump up into the rope', what: 'Grab on' }, { how: 'A D or ← →', what: 'Shimmy along' }, { how: 'S or ↓ and Space', what: 'Let go' }],
+      pad: [{ how: 'Jump up into the rope', what: 'Grab on' }, { how: 'Pad ← →', what: 'Shimmy along' }, { how: 'Jump at the end', what: 'Leap to the next one' }, { how: 'Pad ↓', what: 'Let go' }],
+      keys: [{ how: 'Jump up into the rope', what: 'Grab on' }, { how: 'A D or ← →', what: 'Shimmy along' }, { how: 'Space at the end', what: 'Leap to the next one' }, { how: 'S or ↓', what: 'Let go' }],
     },
   },
   {
@@ -347,9 +351,10 @@ export const PAGES: JournalPage[] = [
       screen: [
         { how: 'Lift your thumb in the dark', what: 'Glowworms wake' },
         { how: 'Lift your thumb by a curled fern', what: 'It opens' },
+        { how: 'Lift your thumb by a hanging pod', what: 'Flicker goes and sits in it' },
       ],
-      pad: [{ how: 'Let go of the pad in the dark', what: 'Glowworms wake' }, { how: 'Let go of the pad by a curled fern', what: 'It opens' }],
-      keys: [{ how: 'Let go of the keys in the dark', what: 'Glowworms wake' }, { how: 'Let go of the keys by a curled fern', what: 'It opens' }],
+      pad: [{ how: 'Let go of the pad in the dark', what: 'Glowworms wake' }, { how: 'Let go of the pad by a curled fern', what: 'It opens' }, { how: 'Let go of the pad by a hanging pod', what: 'Flicker goes and sits in it' }],
+      keys: [{ how: 'Let go of the keys in the dark', what: 'Glowworms wake' }, { how: 'Let go of the keys by a curled fern', what: 'It opens' }, { how: 'Let go of the keys by a hanging pod', what: 'Flicker goes and sits in it' }],
     },
   },
   {
@@ -368,7 +373,7 @@ export const PAGES: JournalPage[] = [
 
   // ───────────── Dangers ─────────────
   {
-    id: 'water', chapter: 'dangers', title: 'Water', demo: 'water', pose: 'jump', open: { lesson: ['water'] },
+    id: 'water', chapter: 'dangers', title: 'Water', demo: 'water', pose: 'jump', open: { lesson: ['water'], cleared: ['2-10'] },
     where: 'Learned in World 2', riddle: 'Sloths can swim, but not here.',
     intro: 'Falling into a river costs a heart or a life. Jump from bank to bank, or ride the logs. There is water Pokey can swim in. It\'s clear to the bottom, and it comes later.',
     lines: same([
@@ -376,12 +381,12 @@ export const PAGES: JournalPage[] = [
     ]),
   },
   {
-    id: 'crumble', chapter: 'dangers', title: 'Crumbling branches', demo: 'crumble', pose: 'run', open: { lesson: ['crumble'] },
+    id: 'crumble', chapter: 'dangers', title: 'Crumbling branches', demo: 'crumble', pose: 'run', open: { lesson: ['crumble'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Creak...',
     ...fromLesson('crumble'),
   },
   {
-    id: 'moving', chapter: 'dangers', title: 'Moving platforms', demo: 'moving', pose: 'stand', open: { lesson: ['moving'] },
+    id: 'moving', chapter: 'dangers', title: 'Moving platforms', demo: 'moving', pose: 'stand', open: { lesson: ['moving'], cleared: ['2-10'] },
     where: 'Learned in World 2', riddle: 'Wait for it...',
     ...fromLesson('moving'),
   },
@@ -419,22 +424,22 @@ export const PAGES: JournalPage[] = [
     lines: same([{ how: 'Watch the yellow count', what: 'Get enough, then reach the shrine' }]),
   },
   {
-    id: 'heart', chapter: 'finding', title: 'Hearts', demo: 'heart', pose: 'stand', open: { lesson: ['heart'] },
+    id: 'heart', chapter: 'finding', title: 'Hearts', demo: 'heart', pose: 'stand', open: { lesson: ['heart'], cleared: ['1-10'] },
     where: 'Found in World 1', riddle: 'Feeling a bit hurt?',
     ...fromLesson('heart'),
   },
   {
-    id: 'power', chapter: 'finding', title: 'Power-ups', demo: 'power', pose: 'run', open: { lesson: ['power'] },
+    id: 'power', chapter: 'finding', title: 'Power-ups', demo: 'power', pose: 'run', open: { lesson: ['power'], cleared: ['3-10'] },
     where: 'Found on your travels', riddle: 'A little boost.',
     ...fromLesson('power'),
   },
   {
-    id: 'flag', chapter: 'finding', title: 'Flags', demo: 'flag', pose: 'run', open: { lesson: ['checkpoint'] },
+    id: 'flag', chapter: 'finding', title: 'Flags', demo: 'flag', pose: 'run', open: { lesson: ['checkpoint'], cleared: ['1-10'] },
     where: 'Found in World 1', riddle: 'Halfway there!',
     ...fromLesson('checkpoint'),
   },
   {
-    id: 'cage', chapter: 'finding', title: 'Friends in cages', demo: 'cage', pose: 'punch', open: { lesson: ['cage'] },
+    id: 'cage', chapter: 'finding', title: 'Friends in cages', demo: 'cage', pose: 'punch', open: { lesson: ['cage'], cleared: ['2-10'] },
     where: 'Learned in World 2', riddle: 'Someone needs your help.',
     ...fromLesson('cage'),
   },
@@ -456,6 +461,17 @@ export const PAGES: JournalPage[] = [
     },
   },
 ];
+
+/** a chapter's pages in the order the road teaches them: a page that names no world stays behind the one before it */
+function inRoadOrder(own: JournalPage[], road: JournalPage[]): JournalPage[] {
+  const worldOf = (p: JournalPage): number => Number(/(?:World |clearing )(\d+)/.exec(p.where)?.[1] ?? 0);
+  return CHAPTERS.flatMap(({ id }) => {
+    let far = 0;
+    const keyed = own.filter((p) => p.chapter === id).map((p) => ({ p, w: (far = Math.max(far, worldOf(p))) }));
+    return [...keyed, ...road.filter((p) => p.chapter === id).map((p) => ({ p, w: worldOf(p) }))].sort((a, b) => a.w - b.w).map((x) => x.p);
+  });
+}
+export const PAGES: JournalPage[] = inRoadOrder(OWN_PAGES, ROAD_PAGES);
 
 export const PAGE_BY_ID: Record<string, JournalPage> = Object.fromEntries(PAGES.map((p) => [p.id, p]));
 
