@@ -25,6 +25,12 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 3:51 PM, Fri 1-1: 0.10.35 IS GREEN, waits for Matt's word
+- CHECKED by the lead: run 53192008644 on 9d060b8a122ee49fff16690cf195022a79f26937 success, 45 of 45; main still a2c8b55527, head 16 ahead and 0 behind; no PR open. Our letters: whole clip check PASS on 5035b0497f (REPORTED, ENG-W5G). On his "push": PR (not a draft) release-0.10.20 to main, text ready at REL-52.
+- Group pictures 27 and 28 cured (t-art-w6 4ba331bfc1c2170aa9e2ada6a1bd7fdc15637f3b), LOOKED AT, sent to Matt 3:42. HIS YES for the whole home page is open.
+- Joint story hash 1ec915afd9ed37c8208a2453d4d8df1aeb004787 (scenes stand at once on a poor line). Fault the lead saw: after 10-5 Flicker covers Pokey's face; ENG-STEPFOOT cures the rule. ENG-W6BASKET lays his two on it, ENG-W6LEAF runs 58 stories' sheet (4:25) and the long checks (5:30).
+- MENUS: clipcheck and kbdcheck green, the thirteen known faults gone. The second lettering cannot be switched on by the hinting flag (lead tried it too): REL-52 asked.
+
 ## 3:49 PM, Fri 1-1: THE GROUP PICTURE (27 to 30, t-art-w6 33750b2f9d0cf550b2f23b34754279c5da237c72): nearly there
 - Lead's rulings: one valley for the group picture (the worlds stay behind the menus); whoever he has not met is not there; dragon and giant far off from day one; flower a bud and the General on his hill until 10-10.
 - To cure before Matt sees it: square shadow round the board (24 too), whole teapot, eagle's face behind leaves (28), loose tail tip. Then one ground + one layer per friend for FRONT.
