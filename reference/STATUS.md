@@ -25,6 +25,10 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 4:58 PM, Fri 1-1: 0.10.35 IS LIVE; the home page is with Matt
+- Website: run 53199694375 green, gh-pages 446646a0ac "Publish 85371ac", pages build success 4:56 PM (a second, double pages run was cancelled, same hash). APK sent, test link updated. 0.10.35 is closed.
+- Home page pictures (t-art-w6 d6a4d984f3c05d1b797f7a793561f1ada1f854fb, FINAL layers) sent to Matt 4:50 PM with the question: do the two look right, and may it go into the next release? His answer is OPEN. FRONT joins nothing before his yes.
+
 ## 4:41 PM, Fri 1-1: the stories are closed; the home page waits for three strokes and Matt's yes
 - FINAL STORY HASH d6b41d62ca2bec2cc90acad60a2e03c5811ed6e1 (t-eng-w6basket; on it ENG-STEPFOOT's 649982a871: no flyer over a face, 312 places; nobody under SKIP; the raft at 6-10: all LOOKED AT). ENG-W6LEAF's 58 pictures at a phone's sharpness until about 5:10. The Queen under SKIP after 5-10 was the picture tool's fault, never in the game.
 - ART-W6 5d111d4ebca2c7f2cf3d56d24a95e78946b66a7b: three claws on every paw (counted by ART-W6, READ-1 and the lead, sheet 36); Pokey and Meeca are done. Left: the eagle's chest, the spider's thread, a water ring, the bottom row sideways. Then all four to Matt, and ask his yes.
