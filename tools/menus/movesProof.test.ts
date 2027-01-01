@@ -119,3 +119,22 @@ test('wheel (6-7): pushed on against, about a second, it has turned for good; th
   const t0 = r.now; assert.ok(runs(r, -1, 8000, () => w.done)); const took = r.now - t0; assert.ok(took > 700 && took < 2500, `${took | 0} ms`); r.lift(); let far = Infinity; r.run(6000, () => { far = Math.min(far, mid()); });
   assert.ok(Math.abs(far - w.row.shows.x) < 40, `the picture has been at ${far | 0}`); assert.ok(Math.abs(mid() - r.p.x) < 200, 'and is back'); assert.ok(ditch.y < 1530, `water at ${ditch.y}`); assert.ok(w.done);
 });
+
+// ───────────── World 7 ─────────────
+test('cracked (7-1): who keeps going is over two in a row before they fall; stepped on and back, the tile falls a second later, and he stands where he stood', () => {
+  { const r = new Thumb('7-1'), q = r.piece('tiles'); r.put(2120, 1780); r.run(300); runs(r, 1, 4000, () => r.p.x > 2480); assert.ok(r.p.y <= 1781 && r.p.x > 2480, 'over'); r.lift(); r.run(1500); assert.ok([1, 2].every((i) => q.runs[i].phase !== 'whole'), 'both gone behind him'); assert.equal(r.p.hp, 5); }
+  for (const [i, x] of [[0, 1680], [8, 5900]]) { const r = new Thumb('7-1'), q = r.piece('tiles'); r.put(x, 1780); r.run(300); const t = q.tiles[i]; runs(r, 1, 3000, () => r.p.x > t.x + 25); r.on(-110, 0, 120); r.till(2000, () => r.p.x < t.x - 30); r.lift(); assert.equal(q.runs[i].phase, 'whole'); r.run(2000); assert.equal(q.runs[i].phase, 'down'); assert.ok(r.p.y === 1780 && r.p.x < t.x); }
+});
+test('head (7-4): the side he slides to on one floor is the way it goes on the next, either way; slid down at a bar he is under it and still on, a thumb that does nothing there is off', () => {
+  const ride = (to: number, way: (k: number, w: 1 | -1) => 1 | -1, duck: boolean) => {
+    const r = new Thumb('7-4'), q = r.piece('tops'), P = q.row.path, dirs: number[] = []; r.run(100); r.put(5510, 560); r.run(800); assert.equal(q.on, 'on'); let last = -1, off = 0; const say = (d: number) => { r.slide(50 * d, 0, 120, d > 0 ? 160 : 260, 300); r.run(350); r.lift(); }; say(1);
+    r.till(60000, () => { const b = q.ball; if (q.on === 'off') off++; if (b.k !== last && !b.air) { last = b.k; r.run(300); dirs[last] = b.dir; say(way(last + 1, P[last + 1].way)); } const f = P[b.k], d = f?.bar ? (f.x + f.way * f.bar - b.x) * b.dir : NaN; if (duck && !b.air && d < 110 && d > 90) { r.slide(0, 60, 120, 560, 220, 2); r.run(1200); r.lift(2); } return last >= to; });
+    return { dirs, off, P };
+  };
+  const a = ride(2, (_, w) => w, true), b = ride(2, (k, w) => (k === 1 ? -w as 1 | -1 : w), true); assert.equal(a.dirs[1], a.P[1].way); assert.equal(b.dirs[1], -b.P[1].way, 'leaned the other way, it goes the other way');
+  // (the first bar he ever meets, on the 8th floor, he ducks by himself; the next is the 11th's)
+  const c = ride(11, (_, w) => w, true), d = ride(11, (_, w) => w, false); assert.deepEqual(c.dirs.slice(1), c.P.slice(1, 12).map((f: any) => f.way)); assert.equal(c.off, 0, 'never off'); assert.ok(d.off > 0, 'knocked off');
+});
+test('push (7-7): slid into it and held, the stone thinks a breath (over two seconds the first time) and rolls; lifted, it settles; walked away from, it does not come along', () => {
+  const r = new Thumb('7-7'), s = r.piece('stones').stones[0].r; r.put(340, 840); r.run(300); const t0 = r.now; assert.ok(runs(r, 1, 6000, () => s.phase === 'roll')); assert.ok(r.now - t0 > 1500); assert.ok(r.till(3000, () => s.x > 430), 'it goes'); r.lift(); r.run(1500); assert.equal(s.phase, 'sleep'); const x = s.x; r.slide(-50, 0, 100, 260, 300); r.run(900); assert.ok(r.p.x < x - 100); assert.equal(s.x, x);
+});
