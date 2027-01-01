@@ -5,7 +5,7 @@ ART-W6, Fri 1/1/2027, for the lead. 127 drawings (all sloth cels of `src/game/st
 - `1-all-paws.jpg`: every paw with its count. Green: three. Gray: fewer are seen, because the paw is turned or covered (not a fault). Red: more than three. Yellow: cannot be counted.
 - `2-not-three.jpg`: only the red and yellow ones, larger.
 - `3-pell-after.jpg`: Pell's 51 paws after the mending, read back out of the finished files.
-- `pages/cels-4.webp`, `pages/cels-6.webp`: the two pages with Pell mended; same names, sizes and boxes. NOT yet in `src/` (the stories are frozen for 0.10.36): for the next release copy them over `src/assets/characters/`. They are made from main 85371ac5ba; if another hand changes those pages first, run `maker/curepell.py` again on the new ones.
+- `pages/cels-2.webp` to `cels-6.webp`: the pages with Pell and round 1 mended (main's own cels-0 and cels-1 are untouched); same names, sizes and boxes. NOT yet in `src/` (the stories are frozen for 0.10.36): for the next release copy them over `src/assets/characters/`. They are made from main 85371ac5ba; if another hand changes those pages first, run `maker/make.py` again on the new ones.
 
 ## The result
 
@@ -13,7 +13,7 @@ ART-W6, Fri 1/1/2027, for the lead. 127 drawings (all sloth cels of `src/game/st
 - **three and a thumb claw** (64): three side by side and one apart, like a thumb. Nearly always the same way, so it is how those sheets were drawn, not an accident.
 - **four or five in a row** (22).
 
-Only Pell is mended. All else waits for the lead.
+The lead's decision (Fri 1/1): three claws on every paw, a thumb is fur without a claw. Mended: Pell, and round 1 (Pokey, Meeca, the two together). Waiting: Grandma (round 2), the General and the young Grandfather (round 3).
 
 ## More than three
 
@@ -136,6 +136,15 @@ Only Pell is mended. All else waits for the lead.
 - Meeca wears Pokey's wrist bandages in the hugging drawings (heart_hands, hug_a, hug_b, hug_c, nuzzle, sit_hug, cheek_glad, stand_close); in hug.arm_around the two have swapped them: Pokey has the pink band.
 - Torn or cut edges: face.beam, face.drowsy, face.weary (the arms), db.side_by_side and db.tie_stand (Meeca), da.reach_slump (a hole in the belly and at the foot), da.kneel_tie (a human-looking ear, the back cut off), mc.reach_back (the claws cut by the edge; the bandage is blue).
 - pk.box_sit_dream, box_sit_smile, box_sit_wind: the music box is not to be recognized; in box_sit_wind it grows into an arm with claws.
+
+## Round 1, done by hand (`4-round1-paws-before-after.jpg`, `5-round1-whole-before-after.jpg`)
+- All 35 paws with more than three: three now.
+- Smudged and muddled: mc.run_b, mc.sing_reach, mc.walk_b, mc.idle, pk.chair_chin, pk.fume, pk.hips, pk.pace_a, da.lean_rest, hug.sit_hug drawn new.
+- The music box: back from Matt's own sheet 04 (everything under the chin, in pk.box_sit_dream, _smile, _wind); the heads are as they were.
+- Bands: Meeca's wrist has the pink band in the eight hugs; in hug.arm_around each has the right one. In hug.sit_hug her wrist is not seen.
+- Torn edges: the three faces, db.side_by_side, db.tie_stand, da.reach_slump, da.kneel_tie (the ear gone too), mc.reach_back.
+- The OUTLINE is changed, because it could not be helped, in: pk.box_sit_*, mc.grip_wall, mc.reach_back, mc.run_b, the faces, db.*, da.reach_slump, da.kneel_tie. Boxes and sizes are the same everywhere.
+- LEFT, a cure would spoil it: da.tie_closeup (her two claws holding the ribbon look like fingers), da.kneel_tie (her paw in the knot is a tangle; the far foot fades out), da.hands_rim (of his upper hand only part is seen).
 
 ## Not looked at
 The story cards, the large close-ups (`src/assets/story/hd/`), the painted plates, the play sheets, `meeca-blanket`, `meeca-carve`, `meeca-standard`, and Pell's walking film (`pell-anim.webp`).
