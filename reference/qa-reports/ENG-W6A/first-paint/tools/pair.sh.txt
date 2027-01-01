@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/782686403084/scratchpad/base; I=../b31; L=1-1,1-6,5-7,9-3,1-10
+for r in 1 2; do echo "== before"; node $I/wait.mjs $PWD $L 3; echo "== after"; DIST=$PWD/$I/${1:-dist-c2} node $I/wait.mjs $PWD $L 3; done; echo ALL

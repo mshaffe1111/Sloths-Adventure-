@@ -1,0 +1,2 @@
+// TRIAL C: a bitmap asked of an <img> (the title's cast sheets) is made from its file, off the main thread
+(() => { const make = window.createImageBitmap; window.createImageBitmap = function (s, ...a) { if (s instanceof HTMLImageElement && !a.length && s.src && !s.src.startsWith('data:')) return fetch(s.src).then((r) => r.blob()).then((b) => make.call(window, b)).catch(() => make.call(window, s)); return make.call(window, s, ...a); }; })();

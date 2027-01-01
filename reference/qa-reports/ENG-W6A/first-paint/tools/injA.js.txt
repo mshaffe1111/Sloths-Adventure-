@@ -1,0 +1,10 @@
+// A TRIAL, laid over the built page from outside (nothing of the game changed): every <img> whose decode() the game waits for is also made an
+// ImageBitmap on another thread, and drawn from that. Px may differ where a sheet is drawn at under a half (stripAside.ts): a real cut must take its road.
+(() => {
+  const bm = new WeakMap(), dec = HTMLImageElement.prototype.decode, held = (window.__held = { n: 0, mb: 0 });
+  HTMLImageElement.prototype.decode = function () {
+    const im = this; if (!im.src || im.src.startsWith('data:') || bm.has(im)) return dec.call(im);
+    return fetch(im.src).then((r) => r.blob()).then((b) => createImageBitmap(b)).then((b) => { bm.set(im, b); held.n++; held.mb += b.width * b.height * 4e-6; }).catch(() => dec.call(im));
+  };
+  for (const C of [CanvasRenderingContext2D, OffscreenCanvasRenderingContext2D]) { const d = C.prototype.drawImage; C.prototype.drawImage = function (s, ...a) { const b = s instanceof HTMLImageElement ? bm.get(s) : null; return d.call(this, b ?? s, ...a); }; }
+})();
