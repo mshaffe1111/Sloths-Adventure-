@@ -1,0 +1,12 @@
+// KEYS=<a folder> holds h2.key and h2.crt, made once: openssl req -x509 -newkey rsa:2048 -nodes -keyout h2.key -out h2.crt -days 30 -subj /CN=localhost
+// the waterfall of a story's first seconds over HTTP/2 on the poor line: node fall.mjs <dist> <story index> <secs>
+import { createRequire } from 'node:module'; import http2 from 'node:http2'; import fs from 'node:fs'; import path from 'node:path';
+const { chromium } = createRequire('/home/user/Sloths-Adventure-/')('playwright'); const [dist, ix, secs = '16'] = process.argv.slice(2), K = (process.env.KEYS ?? '/tmp/h2') + '/';
+const T = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2' };
+const srv = http2.createSecureServer({ key: fs.readFileSync(K + 'h2.key'), cert: fs.readFileSync(K + 'h2.crt') }, (q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(f)) { r.statusCode = 404; r.end(); return; } r.setHeader('content-type', T[f.split('.').pop()] ?? 'application/octet-stream'); fs.createReadStream(f).pipe(r); }).listen(0), b = await chromium.launch();
+const c = await b.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true }), p = await c.newPage(); await p.goto(`https://127.0.0.1:${srv.address().port}/story-reader.html`); await p.waitForTimeout(1500);
+const cdp = await c.newCDPSession(p); await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 300, downloadThroughput: 200000, uploadThroughput: 50000 }); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+await p.evaluate(() => performance.setResourceTimingBufferSize(2000));
+const R = new Map(); let z = 0; cdp.on('Network.requestWillBeSent', (e) => { z ||= e.timestamp; R.set(e.requestId, { u: e.request.url.split('/').pop().slice(0, 46), s: e.timestamp, pr: e.request.initialPriority, n: 0 }); }); cdp.on('Network.dataReceived', (e) => { const r = R.get(e.requestId); if (r) { r.n += e.dataLength; } }); cdp.on('Network.loadingFinished', (e) => { const r = R.get(e.requestId); if (r) r.e = e.timestamp; });
+await p.evaluate((i) => [...document.querySelectorAll('button')].filter((b) => b.querySelector('span'))[i].click(), +ix); await p.waitForTimeout(+secs * 1000);
+for (const r of [...R.values()].sort((a, b) => a.s - b.s)) console.log((r.s - z).toFixed(2).padStart(6), (r.e ? (r.e - z).toFixed(2) : '...').padStart(6), String(Math.round(r.n / 1000)).padStart(5) + 'K', r.pr.padEnd(8), r.u); await b.close(); srv.close();
