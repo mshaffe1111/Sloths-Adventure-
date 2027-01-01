@@ -4,7 +4,7 @@
  *   node tools/menus/tour.mjs <dist> <out> [new,w5,done] [up,side] [only these parts, comma-separated]
  * Saves: new (nothing kept), w5 (Worlds 1 to 4 and 5-1 to 5-4 done), done (every stage, find, scene, creature and medal).
  * Writes <out>/<save>-<way>/<nn>-<screen>.jpg (and -end: every box scrolled to its end) and <out>/<save>-<way>.json: for each screen its buttons, its faults and what moved as it opened.
- * LETTERING=wide: letters a little wider, as the build server's browser draws them (clipcheck.mjs says why).
+ * LETTERING=ci: the letters as the build server's browser draws them, up to 4 % wider (clipcheck.mjs says why).
  * TOUR_ALONE=1: one page at a time, so that the opening times mean something (four at once share the machine), and the slowest are named. TOUR_NOTCH=1: with a notch.
  * TOUR_STRICT=1: exit 1 on any fault. TOUR_NO_PICTURES=1: judge only.
  * A fault: clipcheck's own judge (cut, overflow, small, here at 48 px), text under 14 px, a button with something lying on its middle, a row that goes on past the edge.
@@ -57,16 +57,18 @@ function more() {
   // (a badge or a corner's button lying on words: the eye found "60 NEW" on "How to Play" sideways, 1-1)
   const over = [...top.querySelectorAll('.pm-tile-badge, .mf-corner')].filter(on).map((e) => [e, e.getBoundingClientRect()]), walk = document.createTreeWalker(top, 4);
   for (let t; over.length && (t = walk.nextNode());) { const el = t.parentElement; if (!t.textContent.trim() || !on(el) || el.closest('.mf-title')) continue; const g = document.createRange(); g.selectNodeContents(t); for (const r of g.getClientRects()) for (const [e, q] of over) { if (e.contains(el)) continue; const w = Math.min(r.right, q.right) - Math.max(r.left, q.left), h = Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top); let box = el.closest('.mf-page'); box = box && box.getBoundingClientRect(); /* (a line half scrolled away fades out at the top: that is not reading) */ if (box && el.closest('.mf-page').scrollTop > 6 && r.top < box.top + 20) continue; if (w > 3 && h > 3 && (!box || (r.bottom > box.top + 4 && r.top < box.bottom - 4))) o.push({ kind: 'lies on words', sel: `.${[...e.classList].join('.')}`, text: t.textContent.trim().slice(0, 40), detail: `${Math.round(w)}x${Math.round(h)} px` }); } }
+  // (letters with a tail on a board whose box ends at the line: "Settings" read "Settinas", 1-1)
+  const pen = document.createElement('canvas').getContext('2d');
+  for (const e of top.querySelectorAll('.kit-plaque > span, .ui-btn, .pm-tile b, .mf-tab span, .st-row-t, h3')) { const c = getComputedStyle(e), t = e.textContent.trim(); if (!on(e) || c.overflowY === 'visible' || !/[gjpqyQ,]/.test(t) || e.children.length) continue; pen.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; const m = pen.measureText(t), L = parseFloat(c.lineHeight) || (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent), base = (L - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent, over = m.actualBoundingBoxDescent - (L - base) - parseFloat(c.paddingBottom); if (over > 0.4) o.push({ kind: 'tails cut', sel: `${e.parentElement.className.split(' ').slice(0, 2).join('.')} > ${e.tagName.toLowerCase()}`, text: t.slice(0, 40), detail: `${over.toFixed(1)} px` }); }
   const btns = [...top.querySelectorAll(TAP)].filter((e) => e.checkVisibility()).map((e) => word(e) + (e.disabled ? ' (off)' : ''));
   return { faults: o, buttons: btns, where: top.className || top.tagName };
 }
-const b = await chromium.launch();
+const b = await chromium.launch(process.env.LETTERING === 'ci' ? { args: ['--font-render-hinting=full'] } : {});
 const PARTS = ['title', 'settings', 'howto', 'map', 'satchel', 'start', 'story', 'pause', 'cards'], got = {};
 // one part of one walk, in a page of its own: the parts do not lean on each other, so four run side by side
 async function walk(save, way, which) {
   const [w, h] = size(way), dir = path.join(O, `${save}-${way}`), base0 = PARTS.indexOf(which) * 100; fs.mkdirSync(dir, { recursive: true });
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, serviceWorkers: 'block' }), p = await c.newPage(); p.setDefaultTimeout(9000);
-  if (process.env.LETTERING === 'wide') await p.addInitScript(() => { const add = () => { const q = document.createElement('style'); q.textContent = ':where(*) { letter-spacing: .28px; }'; document.documentElement.appendChild(q); }; if (document.documentElement) add(); else document.addEventListener('readystatechange', add, { once: true }); });
   // (TOUR_NOTCH=1: a phone with a notch and a bar at its foot, clipcheck's own numbers)
   const insets = !process.env.TOUR_NOTCH ? { top: 0, bottom: 0, left: 0, right: 0 } : h > w ? { top: 48, bottom: 34, left: 0, right: 0 } : { top: 0, bottom: 21, left: 48, right: 48 }; if (process.env.TOUR_NOTCH) await (await c.newCDPSession(p)).send('Emulation.setSafeAreaInsetsOverride', { insets });
   const list = []; let n = base0, first = true; const errs = []; p.on('pageerror', (e) => errs.push(String(e).slice(0, 200)));

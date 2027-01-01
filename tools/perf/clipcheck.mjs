@@ -64,9 +64,9 @@ const STEPS = (process.env.CLIPCHECK_STEPS || '').split(',').filter(Boolean);
 const CPU = Number(process.env.CLIPCHECK_CPU || 0);
 const SHOTS = !!process.env.CLIPCHECK_SHOTS;
 const MIN_TAP = 44;
-// (LETTERING=wide: every letter a little over a quarter px wider. On the build server's browser letters take whole px, and "How to Play" came out 3 px longer than here (0.10.35); no switch of our own browser does that,
-//  hinting and sub-pixel placing were tried to the pixel, 1-1, so this stands in for it. A rule with a spacing of its own keeps it)
-const WIDE = process.env.LETTERING === 'wide' ? () => { const add = () => { const q = document.createElement('style'); q.textContent = ':where(*) { letter-spacing: .28px; }'; document.documentElement.appendChild(q); }; if (document.documentElement) add(); else document.addEventListener('readystatechange', add, { once: true }); } : null;
+// (LETTERING=ci: the letters as the build server's browser draws them, each on whole px: "How to Play" is 78 px there and 74.7 here (0.10.35). The headless shell alone takes this switch, full Chrome does not, and a
+//  system font never moves: only the game's own two do (REL-52, 1-1). On the build server there is nothing to switch on)
+const LETTERS = process.env.LETTERING === 'ci' ? { args: ['--font-render-hinting=full'] } : {};
 const SIZES = [
   { id: 'up', viewport: { width: 412, height: 915 }, insets: { top: 48, bottom: 24, left: 0, right: 0 } },
   { id: 'side', viewport: { width: 915, height: 412 }, insets: { top: 0, bottom: 21, left: 48, right: 48 } },
@@ -360,7 +360,7 @@ async function walk(browser, base, save, size, devBase, kept) {
   const tag = `${save} ${size.id}`;
   const ctx = await browser.newContext({ viewport: size.viewport, deviceScaleFactor: 1, hasTouch: true, isMobile: true, serviceWorkers: 'block' });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
-  await ctx.addInitScript(instrumentPage, SHORT_TIMER_MS); if (WIDE) await ctx.addInitScript(WIDE);
+  await ctx.addInitScript(instrumentPage, SHORT_TIMER_MS);
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
   await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: size.insets });
@@ -1205,7 +1205,7 @@ console.log(`clip check: every menu screen at 412x915 and 915x412, on a fresh, a
 const server = process.env.CLIPCHECK_URL ? { url: process.env.CLIPCHECK_URL.replace(/\/$/, ''), stop: () => {} } : await startServer();
 // (the help offer's route: a development build of its own; CLIPCHECK_DEV_URL points at a dev server instead)
 const devServer = process.env.CLIPCHECK_DEV_URL ? { url: process.env.CLIPCHECK_DEV_URL.replace(/\/$/, ''), stop: () => {} } : await startServer(true);
-const browser = await chromium.launch();
+const browser = await chromium.launch(LETTERS);
 let results;
 try {
   // warm vite's dependency pass once, so six pages don't race it
@@ -1274,7 +1274,7 @@ if (shots.size) {
   const html = `<!doctype html><meta charset="utf-8"><style>body{margin:8px;background:#222;color:#eee;font:11px/1.3 sans-serif;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
 figure{margin:0;background:#333;padding:4px;width:260px}figure.side{width:420px}img{width:100%;display:block}figcaption{padding-top:4px;word-break:break-word}</style>${cells.join('')}`;
   fs.writeFileSync(path.join(out, 'contact.html'), html);
-  const b2 = await chromium.launch();
+  const b2 = await chromium.launch(LETTERS);
   const p = await b2.newPage({ viewport: { width: 1400, height: 900 } });
   await p.setContent(html);
   await p.screenshot({ path: path.join(out, 'contact.jpg'), fullPage: true, type: 'jpeg', quality: 70 });

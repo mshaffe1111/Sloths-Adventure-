@@ -1425,7 +1425,8 @@
   background: url('./assets/title/slab.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 3px 4px rgba(20, 8, 2, .4));
   font-family: var(--font-fun); font-weight: 400; letter-spacing: .02em; color: #ffd56e;
   text-shadow: 0 -1.5px 0 rgba(30, 12, 3, .85), 0 1.5px 0 rgba(255, 226, 170, .45), 0 0 10px rgba(255, 170, 50, .45); }
-.kit-plaque > span { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* (room under the line, given back outside: the box cut the tails of g and y, "Settinas"; the lead, 1-1) */
+.kit-plaque > span { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: .1em 0 .3em; margin: -.1em 0 -.3em; }
 /* Pokey looking over the top of a panel: his portrait from the chest up, the panel's frame in front of the rest of him */
 .kit-peek { position: absolute; z-index: 0; width: 86px; height: 72px; overflow: hidden; pointer-events: none; }
 .kit-peek img { display: block; width: 86px; height: auto; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); }

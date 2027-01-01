@@ -261,3 +261,6 @@
 @media (orientation: portrait) { .fr-pop .fr-keep { display: block; } .fr-pop .fr-keep > :first-child { display: block; margin: 0 auto 10px; } }
 /* sideways the X reaches over the page's first line: that line ends before it, in wider letters too */
 @media (orientation: landscape) and (max-height: 560px) { .mf-page .tr-sub, .mf-top .tr-sub, .mf-page > p:first-child, .mf-page > .ui-body > p:first-child, .mf-page > :first-child > p:first-child { padding-right: 26px; } }
+/* Platinum earned: said once; the lines under it say what is full today */
+.mf-page .tr-plat-got { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font: 800 14.5px var(--font-ui); color: #2c6a3a; }
+.tr-dot { flex: none; width: 6px; height: 6px; margin: 0 4px; border-radius: 50%; background: #a98a5c; }

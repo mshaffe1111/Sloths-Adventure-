@@ -76,12 +76,17 @@ export const TrophiesTab: React.FC<{ ctx: EvalContext; choice: CosmeticChoice; o
         <div className="tr-plat-t">
           <div className="tr-plat-k">Platinum · {TIER_POINTS.platinum} points</div>
           <div className="tr-plat-n">{plat.name}</div>
+          {platGot && (
+            <div className="tr-plat-got">
+              <TextGlyph name="check" size={14} /> Earned
+            </div>
+          )}
           <ul className="tr-plat-parts">
+            {/* (a tick only where the number is full today: who earned it and has new stages before him sees "Earned", and no tick beside 100 of 102) */}
             {plat.parts!(ctx).map((q) => (
-              <li key={q.label} className={q.done || platGot ? 'done' : ''}>
-                {q.done || platGot ? <TextGlyph name="check" size={14} /> : <PaintedIcon name="lock" size={14} />}
-                {/* (earned stays earned: with a stage come since, a count short of the whole would stand beside a tick) */}
-                {platGot && !q.done ? q.label.replace(/ \(.*\)$/, '') : q.label}
+              <li key={q.label} className={q.done ? 'done' : ''}>
+                {q.done ? <TextGlyph name="check" size={14} /> : platGot ? <i className="tr-dot" aria-hidden="true" /> : <PaintedIcon name="lock" size={14} />}
+                {q.label}
               </li>
             ))}
           </ul>
