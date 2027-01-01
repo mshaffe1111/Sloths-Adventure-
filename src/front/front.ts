@@ -95,10 +95,10 @@ function place(all = false): boolean {
   if (two) { const j = CAST[two.still], z = (two.h * s) / j.h, [x, y] = unit(two.x, two.y); at(pair, { x: x - j.ax * z, y: y - j.ay * z, w: j.w * z, h: j.h * z }); }
   else at(pair, { x: Math.round(px - k * 1.55), y: Math.round(py - k * 1.5), w: Math.round(k * 3.1), h: Math.round(k * 1.58) });
   at(name, { x: L.name.x - PAD, y: 0, w: L.name.w + 2 * PAD, h: L.name.y + L.name.h + PAD });
-  const nm = sceneOf(st).name, sw = nm.swing?.[L.way], Z = fromName(L);
-  name.style.transform = nm.tilt ? `rotate(${nm.tilt}deg)` : ''; name.style.transformOrigin = sw ? `${Z.x + sw.px * Z.s - (L.name.x - PAD)}px ${Z.y + sw.py * Z.s}px` : `50% ${L.name.y}px`;
-  name.classList.toggle('fr-hangs', !!sw); if (sw || nm.tilt) name.dataset.live = '1'; else delete name.dataset.live;
-  if (sw) { name.style.setProperty('--from', `${nm.tilt - sw.by}deg`); name.style.setProperty('--till', `${nm.tilt + sw.by}deg`); name.style.setProperty('--secs', `${sw.secs}s`); name.style.animationDelay = `${-(sw.at ?? 0)}s`; }
+  const nm = sceneOf(st).name, sw = nm.swing?.[L.way], Z = fromName(L), tilt = typeof nm.tilt === 'number' ? nm.tilt : nm.tilt[L.way];
+  name.style.transform = tilt ? `rotate(${tilt}deg)` : ''; name.style.transformOrigin = sw ? `${Z.x + sw.px * Z.s - (L.name.x - PAD)}px ${Z.y + sw.py * Z.s}px` : `50% ${L.name.y}px`;
+  name.classList.toggle('fr-hangs', !!sw); if (sw || tilt) name.dataset.live = '1'; else delete name.dataset.live;
+  if (sw) { name.style.setProperty('--from', `${tilt - sw.by}deg`); name.style.setProperty('--till', `${tilt + sw.by}deg`); name.style.setProperty('--secs', `${sw.secs}s`); name.style.animationDelay = `${-(sw.at ?? 0)}s`; }
   log.style.display = sceneOf(st).log ? '' : 'none';
   at(ui, { x: 0, y: 0, w: W, h: H });
   ui.style.fontSize = `${L.label}px`;
