@@ -5,7 +5,7 @@ ART-W6, Fri 1/1/2027, for the lead. 127 drawings (all sloth cels of `src/game/st
 - `1-all-paws.jpg`: every paw with its count. Green: three. Gray: fewer are seen, because the paw is turned or covered (not a fault). Red: more than three. Yellow: cannot be counted.
 - `2-not-three.jpg`: only the red and yellow ones, larger.
 - `3-pell-after.jpg`: Pell's 51 paws after the mending, read back out of the finished files.
-- `pages/cels-2.webp` to `cels-6.webp`: the pages with Pell and round 1 mended (main's own cels-0 and cels-1 are untouched); same names, sizes and boxes. NOT yet in `src/` (the stories are frozen for 0.10.36): for the next release copy them over `src/assets/characters/`. They are made from main 85371ac5ba; if another hand changes those pages first, run `maker/make.py` again on the new ones.
+- `pages/cels-0.webp` to `cels-6.webp`: all seven pages, Pell and rounds 1, 2, 3 mended; same names, sizes and boxes. NOT yet in `src/` (the stories are frozen for 0.10.36): for the next release copy them over `src/assets/characters/`. They are made from main 85371ac5ba; if another hand changes those pages first, run `maker/make.py` again on the new ones.
 
 ## The result
 
@@ -13,21 +13,21 @@ ART-W6, Fri 1/1/2027, for the lead. 127 drawings (all sloth cels of `src/game/st
 - **three and a thumb claw** (64): three side by side and one apart, like a thumb. Nearly always the same way, so it is how those sheets were drawn, not an accident.
 - **four or five in a row** (22).
 
-The lead's decision (Fri 1/1): three claws on every paw, a thumb is fur without a claw. Mended: Pell, and round 1 (Pokey, Meeca, the two together). Waiting: Grandma (round 2), the General and the young Grandfather (round 3).
+The lead's decision (Fri 1/1): three claws on every paw, a thumb is fur without a claw. Mended: all of them, Pell and rounds 1, 2, 3.
 
 ## More than three
 
 | Who | Drawing | Paw | Claws | Kind |
 |---|---|---|---|---|
-| Pell (mended) | lp.bow | left hand (#0) | 4 | in a row |
-| Pell (mended) | lp.cap_in_hand | left hand (#4) | 5 | thumb |
-| Pell (mended) | lp.hands_clasped | left foot (#9) | 4 | in a row |
-| Pell (mended) | lp.hands_clasped | right foot (#10) | 4 | in a row |
-| Pell (mended) | lp.hopeful | hands together (#11) | 4 | in a row |
-| Pell (mended) | lp.salute_a | left hand (#28) | 4 | in a row |
-| Pell (mended) | lp.salute_nervous | left hand (#32) | 4 | thumb |
-| Pell (mended) | lp.shrug | left hand (#40) | 4 | thumb |
-| Pell (mended) | lp.shrug | right hand (#41) | 4 | thumb |
+| Pell | lp.bow | left hand (#0) | 4 | in a row |
+| Pell | lp.cap_in_hand | left hand (#4) | 5 | thumb |
+| Pell | lp.hands_clasped | left foot (#9) | 4 | in a row |
+| Pell | lp.hands_clasped | right foot (#10) | 4 | in a row |
+| Pell | lp.hopeful | hands together (#11) | 4 | in a row |
+| Pell | lp.salute_a | left hand (#28) | 4 | in a row |
+| Pell | lp.salute_nervous | left hand (#32) | 4 | thumb |
+| Pell | lp.shrug | left hand (#40) | 4 | thumb |
+| Pell | lp.shrug | right hand (#41) | 4 | thumb |
 | Grandma | gr.hand_chest | left hand (#58) | 4 | in a row |
 | Grandma | gr.stand_hands | hands together (#77) | 4 | in a row |
 | Grandma | gr.water | left hand (#80) | 4 | in a row |
@@ -146,5 +146,25 @@ The lead's decision (Fri 1/1): three claws on every paw, a thumb is fur without 
 - The OUTLINE is changed, because it could not be helped, in: pk.box_sit_*, mc.grip_wall, mc.reach_back, mc.run_b, the faces, db.*, da.reach_slump, da.kneel_tie. Boxes and sizes are the same everywhere.
 - LEFT, a cure would spoil it: da.tie_closeup (her two claws holding the ribbon look like fingers), da.kneel_tie (her paw in the knot is a tangle; the far foot fades out), da.hands_rim (of his upper hand only part is seen).
 
+## The lead's four small ones, and round 2, Grandma (`6-round2-whole-before-after.jpg`, `7-round2-paws-before-after.jpg`)
+mc.grip_wall broader and shorter claws; mc.idle a clean smile; pk.fume a plain nose and two short creases; hug.sit_hug heel and foot one. Grandma: 7 paws on 5 drawings; the claws on her watering can and on her chest are drawn new, the rest are fur thumbs.
+
+## Round 3, the General and the Grandfather (`8-round3-whole-before-after.jpg`, `9-round3-paws-before-after.jpg`)
+35 paws on 25 drawings, and the two yellow ones (gv.scout, gv.sorrow). Nearly all: the thumb is fur. The General's hand on the club is the same in nine drawings, one cure.
+
+## The large close-ups (`src/assets/story/hd/`, Pokey and Meeca, 141 drawings): COUNTED ONLY, nothing mended
+`10-closeups-more-than-three.jpg`: 92 paws on 71 drawings have more than three, 23 cannot be said. Counted once, by eye, on paws a program had found; a paw it missed is not in the list. Count each again before mending.
+- Pokey, more than three: away_c (#27), blink (#31), cheer_a (#37), cheer_b (#42), cheer_b (#43), cheer_c (#48), cheer_c (#49), fall_b (#84), farewell (#88), hurt_c (#103), hurt_c (#104), idle (#109), look_a (#129), look_down (#135), point_b (#151), run_1 (#190), run_4 (#206), run_5 (#211), run_6 (#216), run_7 (#222), run_7 (#223), scared (#233), shock (#236), stance (#266), thumbs (#283), tired (#289), walk_0 (#295), walk_1 (#301), walk_3 (#313), walk_4 (#319), walk_4 (#320), walk_5 (#325), walk_7 (#333), wipe (#337)
+- Meeca, more than three: alarm (#351), alarm (#352), blink (#356), blink (#357), breathe (#360), climb_1 (#370), climb_2 (#373), climb_3 (#378), climb_4 (#381), climb_5 (#385), dwalk_a (#393), glad (#400), hurt_a (#403), hurt_b (#407), idle_b (#415), idle_b (#416), jump_fall (#420), jump_up (#427), jump_up (#429), kneel_a (#431), kneel_a (#433), knock_a (#435), knock_b (#440), lament (#445), lament (#446), land_b (#449), land_c (#453), leap (#457), leap (#458), look_a (#465), look_a (#466), look_l (#471), look_up (#475), look_up (#476), panic_up (#480), panic_up (#482), pickup (#485), run_0 (#490), run_0 (#491), run_1 (#494), run_2 (#498), run_3 (#501), run_4 (#505), run_5 (#508), run_5 (#509), run_6 (#512), sing (#529), sing (#530), sleepy (#533), sleepy (#534), slump (#537), sob (#539), sob (#540), tilt (#544), tilt (#545), walk_0 (#548), walk_4 (#569), wave (#585)
+- Cannot be said, Pokey: away (#15), away (#16), away_a (#17), fall_b (#85), hurt_a (#94), land (#121), land (#122), look_up (#139), point_a (#145), punch_0 (#158), resolve (#174), sad_a (#226), shout_up (#241), shout_up (#243), sleep (#247), sneak_a (#252), think (#279), tired (#290), walk_6 (#329), worried (#344), worried (#345); Meeca: jump_tuck (#423), lie (#464)
+
+Other faults seen there (`11-closeups-other-faults.jpg`): pokey.face_shout (the nose sits between the eyes), pokey.face_sleep (a blue eye-like ring on the cheek), pokey.face_stars (smeared eyes), pokey.slump (no face), pokey.think (one eye smeared, a small tongue), meeca.hurt_a (a white bar for an eye); cut off at the edge: meeca.jump_up, leap, knock_b, lie, prone_a; pink shorts where hers are green: meeca.sad, scared, shiver, dwalk_a, dwalk_b.
+
+## Story cards with sloths (pell, general, soldiers, mailman): counted only
+mailman: the hand on the parcel has four. pell: the hand at the sewing machine is a muddle (two claws forward, a third shape under the palm). general: the raised hand three, perhaps a fourth pale one below. All other paws three or fewer.
+
+## Pell's walking film (`pell-anim.webp`, 122 frames): a sample, counted only
+20 hands and a foot enlarged on 15 frames out of six of the seven movements. catch_12 and catch_16: four (a gray one below). offer: four fingers and no claws on the hand that holds the blanket. lookHold: a muddle. The others three or fewer. The other 107 frames are not counted.
+
 ## Not looked at
-The story cards, the large close-ups (`src/assets/story/hd/`), the painted plates, the play sheets, `meeca-blanket`, `meeca-carve`, `meeca-standard`, and Pell's walking film (`pell-anim.webp`).
+The painted plates, the live pictures (`src/assets/story/live/`), the play sheets, `meeca-blanket`, `meeca-carve`, `meeca-standard`.

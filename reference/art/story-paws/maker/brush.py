@@ -21,6 +21,9 @@ class Box:
         c=S(0,1).mean(0); big=S(0,1)+2.6*(S(0,1)-c)/np.linalg.norm(S(0,1)-c,axis=1)[:,None]; m=s.mask(big,.3); mn,mx=s.b.min(2),s.b.max(2); m=m*np.clip((mx-.5)/.12,0,1)*np.clip((.24-(mx-mn))/.06,0,1); s.tint(m,np.array(pink)*.9); s.put(S(0,1),pink,.2); s.put(S(0,.2),teal,.2); s.put(S(.8,1),teal,.2); k=n*2//3; s.put(np.vstack([A[k:],B_[k:][::-1]]),(.35,.12,.20),1.2,.28)
         for e in(0,1): s.line(A*(1-e)+B_*e,1.3)
         for e in(.2,.8): s.line(A*(1-e)+B_*e,.7,(.45,.2,.28),.3)
+    def heal(s,poly,r=4): # what lies round it grows over it
+        x=(s.b*255).clip(0,255).astype(np.uint8); z=cv2.resize(x,(s.w*2,s.h*2),interpolation=cv2.INTER_AREA); m=s.mask(poly,.1); mz=(cv2.resize(m,(s.w*2,s.h*2),interpolation=cv2.INTER_AREA)>.1).astype(np.uint8)*255
+        y=cv2.inpaint(z,mz,r*2,cv2.INPAINT_TELEA); y=np.where(mz[...,None]>0,cv2.GaussianBlur(y,(0,0),3),y); y=cv2.resize(y,(x.shape[1],x.shape[0]),interpolation=cv2.INTER_CUBIC).astype(np.float32)/255; m=s.mask(poly,.3); s.b=s.b*(1-m[...,None])+y*m[...,None]; s.t=np.maximum(s.t,m)
     def clear(s,poly): m=s.mask(poly,.3); s.a=s.a*(1-m); s.t=np.maximum(s.t,m)
     def claw(s,a,c,b,w,ink=0.,wh=(.99,.93,.85),sh=(.86,.74,.64),round_=False,inkc=INK):
         t=np.linspace(0,1,50)[:,None]; q=(1-t)**2*np.array(a,float)+2*t*(1-t)*np.array(c,float)+t*t*np.array(b,float); d=np.gradient(q,axis=0); n=np.stack([-d[:,1],d[:,0]],1)/np.linalg.norm(d,axis=1)[:,None]; r=w*(1-t**2.4)**.75*(np.clip(t*8+.5,0,1)**.6 if round_ else 1)
