@@ -25,6 +25,12 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 4:00 PM, Fri 1-1: HANDS AND FEET ON THE HOME PAGE ARE WRONG, mending
+- READ-1 (report on t-read-1 dfcc499b8), CHECKED enlarged by the lead: Meeca's gripping hand grey with five dark claws; Pokey's held leg without a foot; no paw over the sign; sideways he flies instead of hanging; in the group the cat's face broken, Pokey's lower hand swallowed, Meeca hovers over the log, the giant one-eyed upright. The lead had passed them at 3:42 and told Matt they look right: told him 4:00 that this was wrong.
+- ART-W6 mends eleven points by hand from our own drawings (no Hugging Face), 24/25 first. FRONT makes no final hash before. New pictures to Matt after the lead has seen hands and feet enlarged.
+- Group layers: t-art-w6 a1b6cf4182597c2bd081d6015730c887844ad20b, front-page/group/. ENG-STEPFOOT: Flicker/Dot step aside from any face, every story, about 4:40.
+- LESSON: on every new picture of Pokey or Meeca enlarge hands, feet and seat BEFORE it goes to Matt.
+
 ## 3:53 PM, Fri 1-1: the menus' other sheets, the page's newest stills
 - 0.10.35: REL-52's own plain clip check PASS too. Title and body of the PR: `reference/handoffs/release-text/0.10.35.md`. ASKED Matt 3:50; waits for his "push".
 - t-front 86258fce6: painting in two commits (538e8c182, 86258fce6), the page without it is ba785aa6d; LOOKED AT: crocodile sits in the pond; the ferns' flat lower edge to fade. All checks run on it. Fault found and cured there: no Pokey and Meeca after the first stage.
