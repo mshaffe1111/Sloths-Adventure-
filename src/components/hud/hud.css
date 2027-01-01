@@ -185,6 +185,8 @@ html[data-picture-open] .vh-left > *, html[data-picture-open] .vh-centre, html[d
 .boss-hud.vine .boss-hud-name { text-shadow: none; padding: 0 4px; min-width: 0; }
 .boss-hud.vine .boss-hud-title { min-width: 0; font-size: 18px; letter-spacing: .08em; color: #FFF3D6; -webkit-text-stroke: 4px #3a2414; paint-order: stroke fill; text-shadow: 0 2px 0 rgba(30, 15, 5, .4); }
 .boss-hud.vine .boss-hud-count { font-family: var(--font-ui); font-size: 15px; letter-spacing: .02em; text-transform: none; color: #ffd65a; -webkit-text-stroke: 3px #3a2414; paint-order: stroke fill; display: inline-flex; align-items: center; gap: 3px; }
+/* (320 wide: "Night-Wing Monarch" at its smallest is 148 px where a browser gives each letter whole px, and had 144: the room between the name and the count, and past the count, goes to it. 1-1) */
+@media (max-width: 340px) { .boss-hud.vine .boss-hud-name { gap: 4px; padding-right: 0; } }
 .boss-hud.vine .boss-hud-bar { padding: 3px; border-radius: 9px; background: rgba(24, 30, 10, .86); border: 2.5px solid #3a2414;
   box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--boss-accent) 60%, #5f7f2c), 0 3px 0 rgba(30, 15, 5, .45), 0 5px 12px rgba(0, 0, 0, .35); }
 .boss-hud.vine .boss-hud-segs { height: 13px; }
