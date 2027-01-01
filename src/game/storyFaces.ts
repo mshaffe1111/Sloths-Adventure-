@@ -107,7 +107,7 @@ function faceOf(a: SceneActor, t: number, w: number, h: number, ground: number, 
     case 'soldier':
       return { who: ['Soldier'], ...boxed(x, y, SLOTH_H * s, face, [-0.27, 0.27, -1.03, -0.58]) };
     case 'thornbark':
-      return { who: ['Thornbark'], ...boxed(x, y, s, face, THORN_HEAD) };
+      return { who: ['Thornbark'], ...boxed(x, y, s, face, whole === true ? [THORN_HEAD[0], THORN_HEAD[1], THORN_HEAD[2], 0] : THORN_HEAD) };
     case 'giant':
       return { who: ['Stone Idol Golem'], ...boxed(a.x * w - scroll, ground * h + SINK, giantK(w) * s, 1, GIANT.face) };
     case 'ten':
@@ -323,6 +323,7 @@ export const WHOLE_MOST = 1.4;
  * back just far enough (more of the painting above and beside it, as an upright screen shows more above). A plate with nothing painted above cannot.
  * AFTER HIS LEVEL A GUARDIAN IS SHOWN WHOLE, crown to feet (the knot, the pot, the lunch and the cup are what the talk is about; held by his head alone they were behind the words, 1-1), if the picture need not stand
  * back further than WHOLE_MOST: held sideways it stands back 1.25 to 1.4 for it, upright not at all. Before it, and where he does not fit, his head, as anybody's.
+ * Thornbark is whole in both of his (the thorns he is bound with, and that he is rid of them: 1-1).
  */
 export function planPicture(scene: StoryScene, w: number, h: number, o: ViewOpts): Plan {
   const plan = headsPlan(scene, w, h, o);
@@ -356,7 +357,7 @@ function planAt(scene: StoryScene, w: number, h: number, o: ViewOpts, back: numb
 /** the plan by the heads alone, and a beaten guardian whole */
 export function headsPlan(scene: StoryScene, w: number, h: number, o: ViewOpts): Plan {
   const at = (back: number, whole: Hold = false): Plan & { all: boolean } => planAt(scene, w, h, o, back, whole);
-  if (scene.actors.some((a) => a.kind === 'boss' && (a.beaten || a.after))) for (let back = 1; back <= (o.short ? 1 : WHOLE_MOST) + 1e-9; back += 0.05) { const q = at(back, true); if (q.all) return q; }
+  if (scene.actors.some((a) => a.kind === 'thornbark' || (a.kind === 'boss' && (a.beaten || a.after)))) for (let back = 1; back <= (o.short ? 1 : WHOLE_MOST) + 1e-9; back += 0.05) { const q = at(back, true); if (q.all) return q; }
   const near = at(1);
   if (near.all || o.short) return near;
   let best: ReturnType<typeof at> = near;
