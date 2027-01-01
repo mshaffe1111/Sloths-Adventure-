@@ -1,0 +1,96 @@
+From 4c81242715563db9a70f4ee88577fa863467a1e6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 1 Jan 2027 20:05:53 +0000
+Subject: [PATCH] 4-4: Dot's rope line says what the level asks, "At the end,
+ flick up and leap." [skip ci]
+
+"Flick up to let go" was half true: in the middle of a rope a flick up is a hop, and he holds the same rope again.
+Near its end it takes him off it, to the next one. Looked at by touch for two seconds a try, three ropes, both ways up.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYK6Z5cx49kbTBhcc5S
+---
+ src/game/direct/level44.ts     | 2 +-
+ src/game/directLevel44.test.ts | 2 +-
+ src/game/dotGuideWatch.ts      | 2 +-
+ src/game/dotLinesData.ts       | 2 +-
+ src/game/failedHelp.test.ts    | 4 ++--
+ 5 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/src/game/direct/level44.ts b/src/game/direct/level44.ts
+index fde5e05e5f..4e7aa645d6 100644
+--- a/src/game/direct/level44.ts
++++ b/src/game/direct/level44.ts
+@@ -4,7 +4,7 @@
+  * right, in the design's order:
+  *
+  *   1 THE WORKS      the soldiers' works at the cliff's end: a short line with ground under it (the catch is automatic, one tap lets go).
+- *                    Dot: "Soldiers' ropes! Grab on. Flick up to let go." (a teach)
++ *                    Dot: "Soldiers' ropes! Grab on. At the end, flick up and leap." (a teach)
+  *   2 OFF THE EDGE   three lines over the white: a taut line, a hanging line on its pulley (the swing), a taut line
+  *   3 BOTH HANDS     the long line: the hand-over-hand shimmy is his rest. A small soldiers' deck under it (a flag)
+  *   4 THE STORM      a gust lane over two hops, its chime on the end post he lets go from: the chimes swing before each gust, a let-go
+diff --git a/src/game/directLevel44.test.ts b/src/game/directLevel44.test.ts
+index 9e92330d1c..11853fb730 100644
+--- a/src/game/directLevel44.test.ts
++++ b/src/game/directLevel44.test.ts
+@@ -43,7 +43,7 @@ const rope = (l: LineRow, id: number): Rope => ({ id, x0: l.x0, x1: l.x1, y: l.y
+ 
+ /** the lead's words for 4-4, verbatim (the brief, 12-15): the one place a test holds them */
+ const WORDS = {
+-  ropes: "Soldiers' ropes! Grab on. Flick up to let go.",
++  ropes: "Soldiers' ropes! Grab on. At the end, flick up and leap.",
+   horn: 'Hear a horn? Hang still till the rope settles.',
+   somebody: "Somebody's on the other end of that.",
+   /** the chimes' line: the World 4 kit's own words, laid as this stage's teach (the lead's ruling C, 12-15) */
+diff --git a/src/game/dotGuideWatch.ts b/src/game/dotGuideWatch.ts
+index b95f4ae280..489940d4ca 100644
+--- a/src/game/dotGuideWatch.ts
++++ b/src/game/dotGuideWatch.ts
+@@ -190,7 +190,7 @@ export function deathCause(v: Pick<GuideView, 'platforms' | 'lostTo'>, at: { x:
+   return nearLog(v, at) ? 'water' : 'fall';
+ }
+ 
+-/** the level's own line about its ropes, the first it lays (4-4's "Soldiers' ropes! Grab on. Flick up to let go."), as the engine has it; undefined: it has none */
++/** the level's own line about its ropes, the first it lays (4-4's "Soldiers' ropes! Grab on. At the end, flick up and leap."), as the engine has it; undefined: it has none */
+ export const ropeLine = (v: Pick<GuideView, 'hints'>): { text: string; teach?: true } | undefined => v.hints.find((h) => /\bropes?\b/i.test(h.text));
+ 
+ /** he has just gone in the water: a warning of it, up or waiting (the level's "This river's deep.", the engine's "The water's rising!"), has nothing
+diff --git a/src/game/dotLinesData.ts b/src/game/dotLinesData.ts
+index 874e3eb04b..4f8c45607a 100644
+--- a/src/game/dotLinesData.ts
++++ b/src/game/dotLinesData.ts
+@@ -265,7 +265,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
+   ["say.4-3.mist", "4-3", "stage hint", "story", "Thick mist! Maybe it settles for sloths who wait.", "Thick mist! Maybe it settles for sloths who wait.", null, null, null],
+   // (4-4's own lines, said where direct/level44.ts lays them (LINE_IDS_44): the lead's words, 12-15 (DIRECT-44's brief); two teach rows
+   //  and the first horn's story line)
+-  ["say.4-4.ropes", "4-4", "stage hint", "info", "Soldiers' ropes! Grab on. Flick up to let go.", "Soldiers' ropes! Grab on. Flick up to let go.", null, null, "soldiers' rope"],
++  ["say.4-4.ropes", "4-4", "stage hint", "info", "Soldiers' ropes! Grab on. At the end, flick up and leap.", "Soldiers' ropes! Grab on. At the end, flick up and leap.", null, null, "soldiers' rope"],
+   ["say.4-4.horn", "4-4", "stage hint", "info", "Hear a horn? Hang still till the rope settles.", "Hear a horn? Hang still till the rope settles.", null, null, "the rope ahead"],
+   ["say.4-4.somebody", "4-4", "stage hint", "story", "Somebody's on the other end of that.", "Somebody's on the other end of that.", null, null, null],
+   ["say.3-9.out.pokey", "3-9", "stage hint", "story", "Then somebody should go.", "Then somebody should go.", null, null, null],
+diff --git a/src/game/failedHelp.test.ts b/src/game/failedHelp.test.ts
+index 4c0d171a0c..3666c1165d 100644
+--- a/src/game/failedHelp.test.ts
++++ b/src/game/failedHelp.test.ts
+@@ -85,7 +85,7 @@ test('he has got past the place while it waited: it is dropped, never said of a
+ });
+ 
+ test('"had time to read" is time he has played: who falls every 2 s blinks all the time, her clock hardly moves, and the level\'s own line gives way all the same', () => {
+-  const ROPES = "Soldiers' ropes! Grab on. Flick up to let go.", seenAt = (counts: boolean): number => {
++  const ROPES = "Soldiers' ropes! Grab on. At the end, flick up and leap.", seenAt = (counts: boolean): number => {
+     const q = new GuideQueue(true), dot = new DotSay(q, 'reminders', new Set(), new Set()), w = new StruggleWatch();
+     q.fadeK = FADE_K;
+     q.readDone = q.seesScreen = true;
+@@ -144,7 +144,7 @@ test('who fell off a swinging vine is told to let it swing; off a rope, to creep
+     assert.equal(deathLine('rope', help), CREEP);
+   }
+   const v = new RealPlay('4-4', 1).e.guideView(emptyGuideView()), own = ropeLine(v)!;
+-  assert.equal(own.text, "Soldiers' ropes! Grab on. Flick up to let go.");
++  assert.equal(own.text, "Soldiers' ropes! Grab on. At the end, flick up and leap.");
+   const w = new StruggleWatch();
+   w.death(3000, 600, 'rope', false, undefined, own.text);
+   assert.equal(w.death(3000, 600, 'rope', false, undefined, own.text)?.text, own.text);
+-- 
+2.43.0
+

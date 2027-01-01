@@ -301,7 +301,7 @@ The last line, "It just got bigger.", should stay the last line.
 
 **Struck, nothing for the hand:** the tide, the jackfruit, the neighbours' backs, the climbing stones, the chair walls, the golem's halls, staying in the light (8-1), the spark of 9-8. One jumps or walks there as anywhere, and the satchel has their page. **`stroke` in 6-8 is no swimming:** it is the brushstroke his climb paints.
 
-**Shimmy rope:** "Slide down, then flick up: Let go" becomes "Slide down: Let go". Looked at on 4-4 for 2.5 s a try: a flick up in the middle of a rope is only a hop, he holds the same rope again (11 of 11); near the end it takes him off it, to the ground or the next rope (6 of 6). My first proof had stopped after 0.4 s and was wrong. **Dot's line in 4-4, proposed to the lead:** "Soldiers' ropes! Grab on. At the end, flick up and leap."
+**Shimmy rope:** "Slide down, then flick up: Let go" becomes "Slide down: Let go". Looked at on 4-4 for 2.5 s a try: a flick up in the middle of a rope is only a hop, he holds the same rope again (every time, 14 tries on three ropes); near the end it takes him off it, to the ground or the next rope (10 of 10). My first proof had stopped after 0.4 s and was wrong. **Dot's line in 4-4 (the lead's yes, 1-1, for 0.10.36):** "Soldiers' ropes! Grab on. At the end, flick up and leap." The patch on e7d5b56912: `front-words/4-4-rope.patch`.
 
 **Changed by MENUS after trying every line on the running level** (1-1; the newest words are in `moves.json`, the table above has my first ones): wet moss, feed him, the basket, bump and roll, the coat of mud, flower to flower.
 
