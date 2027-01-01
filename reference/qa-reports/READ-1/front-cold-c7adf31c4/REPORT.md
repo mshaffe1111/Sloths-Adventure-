@@ -1,6 +1,6 @@
 # READ-1: the front page, two pictures (A and B), t-art-w6 at c7adf31c4
 
-Fri 1/1, looked 2:20 to 2:23 PM ET.
+Fri 1/1, looked about 2:20 to 2:22 PM ET.
 **How cold:** not fully. I saw the first page earlier today, and A is the moment I asked for myself, so I lean towards it. I opened A first, then B. I have not read the brief or opened anything else in the folder.
 CHECKED: both pictures at full size, at phone width (390 px) and close up. NOT CHECKED: a real phone, sideways, movement, a page with a save.
 
