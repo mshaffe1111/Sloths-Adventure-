@@ -1,0 +1,116 @@
+{"i":0,"n":"The prologue","how":"upright","paint":2.3,"there":4.5,"all":4.5,"people":[["pokeyface",4.5]],"others":["bloom"],"rest":[],"file":"00-upright.png","err":""}
+{"i":0,"n":"The prologue","how":"sideways","paint":2.3,"there":4.6,"all":4.6,"people":[["pokeyface",4.6]],"others":["bloom"],"rest":[],"file":"00-sideways.png","err":""}
+{"i":1,"n":"World 1: arrival","how":"sideways","paint":2.3,"there":6.8,"all":9.8,"people":[["pokey",6.8]],"others":["sign","laughing"],"rest":[["story18-squirrels",5],["w1-livepost-tall",4.1]],"file":"01-sideways.png","err":""}
+{"i":1,"n":"World 1: arrival","how":"upright","paint":2.3,"there":6.7,"all":10,"people":[["pokey",6.7]],"others":["sign","laughing"],"rest":[["story18-squirrels",4.7],["w1-livepost-tall",4]],"file":"01-upright.png","err":""}
+{"i":2,"n":"World 1: halfway","how":"upright","paint":2.3,"there":10.3,"all":10.3,"people":[["pokey",6.9],["dot",10.3]],"others":[],"rest":[],"file":"02-upright.png","err":""}
+{"i":2,"n":"World 1: halfway","how":"sideways","paint":2.3,"there":10.4,"all":10.4,"people":[["pokey",7],["dot",10.4]],"others":[],"rest":[],"file":"02-sideways.png","err":""}
+{"i":3,"n":"1-10: before","how":"upright","paint":2.3,"there":11.6,"all":11.6,"people":[["pokey",11.1],["dot",11.6]],"others":["boss 1"],"rest":[["venom-small",5.9]],"file":"03-upright.png","err":""}
+{"i":3,"n":"1-10: before","how":"sideways","paint":2.3,"there":10.1,"all":13.3,"people":[["pokey",6.4],["dot",10.1]],"others":["boss 1"],"rest":[["venom-small",4.8]],"file":"03-sideways.png","err":""}
+{"i":4,"n":"1-10: after","how":"upright","paint":2.3,"there":11.7,"all":11.7,"people":[["pokey",11],["dot",11.7]],"others":["boss 1"],"rest":[["venom-small",5.8]],"file":"04-upright.png","err":""}
+{"i":4,"n":"1-10: after","how":"sideways","paint":2.3,"there":9.5,"all":13,"people":[["pokey",6],["dot",9.5]],"others":["boss 1"],"rest":[["venom-small",4.7]],"file":"04-sideways.png","err":""}
+{"i":5,"n":"World 2: arrival","how":"upright","paint":2.4,"there":6.2,"all":9.4,"people":[["pokey",6.2]],"others":[],"rest":[],"file":"05-upright.png","err":""}
+{"i":5,"n":"World 2: arrival","how":"sideways","paint":5.7,"there":13.4,"all":17.2,"people":[["pokey",13.4]],"others":[],"rest":[],"file":"05-sideways.png","err":""}
+{"i":6,"n":"World 2: halfway","how":"upright","paint":2.1,"there":17.6,"all":17.6,"people":[["pokey",13.6],["cels-4",17.6],["cels-6",17]],"others":[],"rest":[],"file":"06-upright.png","err":""}
+{"i":6,"n":"World 2: halfway","how":"sideways","paint":2,"there":15.8,"all":15.8,"people":[["pokey",12.5],["cels-4",15.8],["cels-6",15.8]],"others":[],"rest":[],"file":"06-sideways.png","err":""}
+{"i":7,"n":"2-10: before","how":"upright","paint":2.4,"there":11.9,"all":11.9,"people":[["pokey",11.3],["dot",11.9]],"others":["boss 2"],"rest":[["crocus-small",6.5]],"file":"07-upright.png","err":""}
+{"i":8,"n":"2-10: after","how":"upright","paint":2.4,"there":10.1,"all":13.3,"people":[["pokey",6.5],["dot",10.1]],"others":["boss 2"],"rest":[["crocus-small",5.2]],"file":"08-upright.png","err":""}
+{"i":7,"n":"2-10: before","how":"sideways","paint":6.5,"there":21.9,"all":28,"people":[["pokey",14.4],["dot",21.9]],"others":["boss 2"],"rest":[["petals-river",3],["crocus-small",7.2],["w2",8.3]],"file":"07-sideways.png","err":""}
+{"i":9,"n":"The Waiting","how":"upright","paint":2.3,"there":6.5,"all":12.9,"people":[["pokey",6.5]],"others":[],"rest":[],"file":"09-upright.png","err":""}
+{"i":8,"n":"2-10: after","how":"sideways","paint":6.7,"there":19.9,"all":27.1,"people":[["pokey",14.8],["dot",19.9]],"others":["boss 2"],"rest":[["petals-river",3.1],["crocus-small",7.1],["w2",8.7]],"file":"08-sideways.png","err":""}
+{"i":10,"n":"World 3: arrival","how":"upright","paint":1.6,"there":4.9,"all":8,"people":[["pokey",4.9]],"others":[],"rest":[],"file":"10-upright.png","err":""}
+{"i":9,"n":"The Waiting","how":"sideways","paint":2.3,"there":6.5,"all":13.4,"people":[["pokey",6.5]],"others":[],"rest":[],"file":"09-sideways.png","err":""}
+{"i":10,"n":"World 3: arrival","how":"sideways","paint":1.6,"there":4.9,"all":8.4,"people":[["pokey",4.9]],"others":[],"rest":[],"file":"10-sideways.png","err":""}
+{"i":11,"n":"World 3: halfway","how":"upright","paint":1.5,"there":9,"all":12.2,"people":[["pokey",5.6],["dot",9]],"others":[],"rest":[],"file":"11-upright.png","err":""}
+{"i":11,"n":"World 3: halfway","how":"sideways","paint":1.6,"there":8.6,"all":11.7,"people":[["pokey",5.1],["dot",8.6]],"others":[],"rest":[],"file":"11-sideways.png","err":""}
+{"i":12,"n":"3-10: before","how":"upright","paint":5.6,"there":15.5,"all":25.7,"people":[["pokey",12],["dot",15.5]],"others":["boss 3"],"rest":[["thread-lit",5.5],["cat-small",6.9],["w3",7.8]],"file":"12-upright.png","err":""}
+{"i":12,"n":"3-10: before","how":"sideways","paint":5.6,"there":15.7,"all":25.4,"people":[["pokey",11.8],["dot",15.7]],"others":["boss 3"],"rest":[["thread-lit",5.4],["cat-small",6.8],["w3",7.8]],"file":"12-sideways.png","err":""}
+{"i":13,"n":"3-10: after","how":"upright","paint":5.4,"there":16.1,"all":23,"people":[["pokey",12.4],["dot",16.1]],"others":["boss 3"],"rest":[["thread-lit",6],["cat-small",7.4],["w3",8.3]],"file":"13-upright.png","err":""}
+{"i":13,"n":"3-10: after","how":"sideways","paint":5.6,"there":15.2,"all":21,"people":[["pokey",11.7],["dot",15.2]],"others":["boss 3"],"rest":[["thread-lit",5.8],["cat-small",7],["w3",7.8]],"file":"13-sideways.png","err":""}
+{"i":14,"n":"The Horn","how":"upright","paint":5,"there":17.2,"all":17.2,"people":[["pokey",13.2],["dot",17.2]],"others":[],"rest":[],"file":"14-upright.png","err":""}
+{"i":15,"n":"The Map","how":"upright","paint":2.2,"there":null,"all":2.2,"people":[],"others":[],"rest":[],"file":"15-upright.png","err":""}
+{"i":14,"n":"The Horn","how":"sideways","paint":5,"there":16.2,"all":16.2,"people":[["pokey",12.6],["dot",16.2]],"others":[],"rest":[],"file":"14-sideways.png","err":""}
+{"i":15,"n":"The Map","how":"sideways","paint":2.2,"there":null,"all":2.2,"people":[],"others":[],"rest":[],"file":"15-sideways.png","err":""}
+{"i":16,"n":"World 4: arrival","how":"upright","paint":2.2,"there":null,"all":2.2,"people":[],"others":[],"rest":[],"file":"16-upright.png","err":""}
+{"i":16,"n":"World 4: arrival","how":"sideways","paint":2.2,"there":null,"all":2.2,"people":[],"others":[],"rest":[],"file":"16-sideways.png","err":""}
+{"i":17,"n":"World 4: halfway","how":"upright","paint":2.4,"there":9.3,"all":12.6,"people":[["pokey",6],["dot",9.3]],"others":[],"rest":[],"file":"17-upright.png","err":""}
+{"i":17,"n":"World 4: halfway","how":"sideways","paint":2.4,"there":11.4,"all":11.4,"people":[["pokey",10.6],["dot",11.4]],"others":[],"rest":[],"file":"17-sideways.png","err":""}
+{"i":18,"n":"4-10: before","how":"upright","paint":2.4,"there":10.3,"all":13.6,"people":[["pokey",6.8],["dot",10.3]],"others":["boss 4"],"rest":[["her-small",5.7]],"file":"18-upright.png","err":""}
+{"i":18,"n":"4-10: before","how":"sideways","paint":2.4,"there":12.3,"all":12.3,"people":[["pokey",11.8],["dot",12.3]],"others":["boss 4"],"rest":[["her-small",8]],"file":"18-sideways.png","err":""}
+{"i":19,"n":"4-10: after","how":"upright","paint":2.4,"there":10.5,"all":13.7,"people":[["pokey",6.9],["dot",10.5]],"others":["boss 4"],"rest":[["her-small",5.6]],"file":"19-upright.png","err":""}
+{"i":19,"n":"4-10: after","how":"sideways","paint":2.4,"there":12.2,"all":12.2,"people":[["pokey",11.7],["dot",12.2]],"others":["boss 4"],"rest":[["her-small",8]],"file":"19-sideways.png","err":""}
+{"i":20,"n":"Grandma's Garden","how":"upright","paint":4.6,"there":18.6,"all":18.6,"people":[["meeca",12.7],["cels-6",18.6]],"others":["bloom"],"rest":[["petals",2.8]],"file":"20-upright.png","err":""}
+{"i":20,"n":"Grandma's Garden","how":"sideways","paint":4.4,"there":18,"all":18,"people":[["meeca",12.5],["cels-6",18]],"others":["bloom"],"rest":[["petals",2.8]],"file":"20-sideways.png","err":""}
+{"i":21,"n":"World 5: arrival","how":"upright","paint":2.4,"there":8.8,"all":8.8,"people":[["pokey",8.8]],"others":[],"rest":[],"file":"21-upright.png","err":""}
+{"i":21,"n":"World 5: arrival","how":"sideways","paint":2.4,"there":8.3,"all":8.3,"people":[["pokey",8.3]],"others":[],"rest":[],"file":"21-sideways.png","err":""}
+{"i":22,"n":"World 5: halfway","how":"upright","paint":2,"there":8.9,"all":8.9,"people":[["pokey",8.3],["dot",8.9]],"others":[],"rest":[],"file":"22-upright.png","err":""}
+{"i":22,"n":"World 5: halfway","how":"sideways","paint":4.4,"there":15.4,"all":15.4,"people":[["pokey",11.5],["dot",15.4]],"others":[],"rest":[],"file":"22-sideways.png","err":""}
+{"i":23,"n":"5-10: before","how":"upright","paint":2.5,"there":11,"all":14.5,"people":[["pokey",7.6],["dot",11]],"others":["boss 5"],"rest":[["queen-small",6.1]],"file":"23-upright.png","err":""}
+{"i":23,"n":"5-10: before","how":"sideways","paint":2.4,"there":10.5,"all":13.7,"people":[["pokey",7.1],["dot",10.5]],"others":["boss 5"],"rest":[["queen-small",5.9]],"file":"23-sideways.png","err":""}
+{"i":24,"n":"5-10: after","how":"upright","paint":2.5,"there":14.9,"all":14.9,"people":[["pokey",13.6],["dot",14.9]],"others":["boss 5"],"rest":[["queen-small",7.7],["hero-standard",14]],"file":"24-upright.png","err":""}
+{"i":24,"n":"5-10: after","how":"sideways","paint":2.5,"there":12,"all":15,"people":[["pokey",8.7],["dot",12]],"others":["boss 5"],"rest":[["queen-small",5.4],["hero-standard",8.8]],"file":"24-sideways.png","err":""}
+{"i":25,"n":"Tea with the Queen","how":"upright","paint":3.2,"there":10.9,"all":14.1,"people":[["pokey",7.5],["dot",10.9]],"others":["boss 5"],"rest":[["queen-small",5.9]],"file":"25-upright.png","err":""}
+{"i":25,"n":"Tea with the Queen","how":"sideways","paint":3.2,"there":10.8,"all":13.9,"people":[["pokey",7.4],["dot",10.8]],"others":["boss 5"],"rest":[["queen-small",6.1]],"file":"25-sideways.png","err":""}
+{"i":26,"n":"World 6: arrival","how":"upright","paint":5,"there":13.1,"all":16.5,"people":[["pokey",13.1]],"others":[],"rest":[],"file":"26-upright.png","err":""}
+{"i":26,"n":"World 6: arrival","how":"sideways","paint":5,"there":12.8,"all":16.1,"people":[["pokey",12.8]],"others":[],"rest":[],"file":"26-sideways.png","err":""}
+{"i":27,"n":"World 6: halfway","how":"upright","paint":1.9,"there":9.1,"all":9.1,"people":[["pokey",5.6],["dot",9.1]],"others":[],"rest":[],"file":"27-upright.png","err":""}
+{"i":27,"n":"World 6: halfway","how":"sideways","paint":1.9,"there":8.7,"all":8.7,"people":[["pokey",8.2],["dot",8.7]],"others":[],"rest":[],"file":"27-sideways.png","err":""}
+{"i":28,"n":"6-10: before","how":"upright","paint":2.7,"there":8.8,"all":14.5,"people":[["pokey",8.8]],"others":["flicker","boss 6"],"rest":[["reaver-small",5.9]],"file":"28-upright.png","err":""}
+{"i":28,"n":"6-10: before","how":"sideways","paint":2.7,"there":11.5,"all":12,"people":[["pokey",11.5]],"others":["flicker","boss 6"],"rest":[["reaver-small",6.9]],"file":"28-sideways.png","err":""}
+{"i":29,"n":"6-10: after","how":"upright","paint":2.7,"there":8.7,"all":14.2,"people":[["pokey",8.7]],"others":["flicker","boss 6"],"rest":[["reaver-small",6.5]],"file":"29-upright.png","err":""}
+{"i":29,"n":"6-10: after","how":"sideways","paint":2.7,"there":11.2,"all":11.7,"people":[["pokey",11.2]],"others":["flicker","boss 6"],"rest":[["reaver-small",5.8]],"file":"29-sideways.png","err":""}
+{"i":30,"n":"The Sealed Note","how":"upright","paint":1.9,"there":5.4,"all":5.4,"people":[["pokey",5.4]],"others":[],"rest":[],"file":"30-upright.png","err":""}
+{"i":30,"n":"The Sealed Note","how":"sideways","paint":1.9,"there":5.5,"all":5.5,"people":[["pokey",5.5]],"others":[],"rest":[],"file":"30-sideways.png","err":""}
+{"i":31,"n":"The Singing Storm","how":"upright","paint":2.2,"there":6.8,"all":6.8,"people":[["pokey",6.8]],"others":[],"rest":[],"file":"31-upright.png","err":""}
+{"i":31,"n":"The Singing Storm","how":"sideways","paint":2.3,"there":7.5,"all":7.5,"people":[["pokey",7.5]],"others":[],"rest":[],"file":"31-sideways.png","err":""}
+{"i":32,"n":"The Tally","how":"upright","paint":2.3,"there":7.5,"all":7.5,"people":[["cels-5",7.5]],"others":[],"rest":[],"file":"32-upright.png","err":""}
+{"i":32,"n":"The Tally","how":"sideways","paint":2.3,"there":7,"all":7,"people":[["cels-5",7]],"others":[],"rest":[],"file":"32-sideways.png","err":""}
+{"i":33,"n":"World 7: arrival","how":"upright","paint":3.4,"there":8.5,"all":14.2,"people":[["pokey",8.5]],"others":["flicker"],"rest":[],"file":"33-upright.png","err":""}
+{"i":33,"n":"World 7: arrival","how":"sideways","paint":3.4,"there":8.4,"all":14.1,"people":[["pokey",8.4]],"others":["flicker"],"rest":[],"file":"33-sideways.png","err":""}
+{"i":34,"n":"World 7: halfway","how":"upright","paint":5.7,"there":16.4,"all":16.4,"people":[["pokey",16.4]],"others":["statue","flicker"],"rest":[["leaves-atlas",3],["hero-standard",14.1],["sleepers",10],["w7",9.2]],"file":"34-upright.png","err":""}
+{"i":34,"n":"World 7: halfway","how":"sideways","paint":5.7,"there":16.3,"all":16.3,"people":[["pokey",16.3]],"others":["statue","flicker"],"rest":[["leaves-atlas",3],["hero-standard",14.4],["sleepers",9.8],["w7",9]],"file":"34-sideways.png","err":""}
+{"i":35,"n":"Thornbark: before","how":"upright","paint":5.1,"there":12.4,"all":16,"people":[["pokey",12.4]],"others":["thornbark"],"rest":[["leaves-atlas",2.7],["thornbark-free",4.2],["thornbark-bound",9.1],["w7",8.3]],"file":"35-upright.png","err":""}
+{"i":35,"n":"Thornbark: before","how":"sideways","paint":5,"there":12.4,"all":15.8,"people":[["pokey",12.4]],"others":["thornbark"],"rest":[["leaves-atlas",3.3],["thornbark-free",4.4],["thornbark-bound",9.4],["w7",8.4]],"file":"35-sideways.png","err":""}
+{"i":36,"n":"Thornbark: after","how":"upright","paint":4.9,"there":11.5,"all":15.2,"people":[["pokey",11.5]],"others":["thornbark"],"rest":[["leaves-atlas",3.1],["thornbark-free",7.2]],"file":"36-upright.png","err":""}
+{"i":36,"n":"Thornbark: after","how":"sideways","paint":5.1,"there":11.9,"all":15.3,"people":[["pokey",11.9]],"others":["thornbark"],"rest":[["leaves-atlas",3.2],["thornbark-free",6.8],["w7",7.9]],"file":"36-sideways.png","err":""}
+{"i":37,"n":"7-10: after","how":"upright","paint":2.4,"there":12.2,"all":12.7,"people":[["pokey",12.2]],"others":["giant","flicker"],"rest":[["golem",10],["golem-crest",4.3]],"file":"37-upright.png","err":""}
+{"i":37,"n":"7-10: after","how":"sideways","paint":2.4,"there":12.2,"all":12.7,"people":[["pokey",12.2]],"others":["giant","flicker"],"rest":[["golem",10],["golem-crest",4.4]],"file":"37-sideways.png","err":""}
+{"i":38,"n":"The Photograph","how":"upright","paint":3.4,"there":9,"all":14.5,"people":[["pokey",9]],"others":["flicker"],"rest":[["s4_01",4.1],["s4_04",4.1]],"file":"38-upright.png","err":""}
+{"i":38,"n":"The Photograph","how":"sideways","paint":3.3,"there":11.6,"all":12.2,"people":[["pokey",11.6]],"others":["flicker"],"rest":[["s4_01",4.8],["s4_04",4.9]],"file":"38-sideways.png","err":""}
+{"i":39,"n":"World 8: arrival","how":"upright","paint":6.6,"there":14.1,"all":14.1,"people":[["pokey",14.1]],"others":[],"rest":[],"file":"39-upright.png","err":""}
+{"i":39,"n":"World 8: arrival","how":"sideways","paint":6.6,"there":13.9,"all":13.9,"people":[["pokey",13.9]],"others":[],"rest":[],"file":"39-sideways.png","err":""}
+{"i":40,"n":"World 8: halfway","how":"upright","paint":2.2,"there":13.6,"all":21,"people":[["pokey",7.7],["dot",13.6]],"others":["flicker"],"rest":[["flicker-anim",19.6]],"file":"40-upright.png","err":""}
+{"i":40,"n":"World 8: halfway","how":"sideways","paint":6.5,"there":24.5,"all":32.8,"people":[["pokey",15],["dot",24.5]],"others":["flicker"],"rest":[["w8",8.7],["flicker-anim",31.8]],"file":"40-sideways.png","err":""}
+{"i":41,"n":"8-10: before","how":"upright","paint":2.2,"there":14.2,"all":14.2,"people":[["pokey",12.9],["dot",14.2]],"others":["flicker","boss 8"],"rest":[["monarch-small",4.7]],"file":"41-upright.png","err":""}
+{"i":42,"n":"8-10: after","how":"upright","paint":2.2,"there":13.5,"all":21.4,"people":[["pokey",7.6],["dot",13.5]],"others":["flicker","boss 8"],"rest":[["flicker-anim",20],["monarch-small",4.4]],"file":"42-upright.png","err":""}
+{"i":41,"n":"8-10: before","how":"sideways","paint":6.8,"there":27.3,"all":34.9,"people":[["pokey",14.9],["dot",27.3]],"others":["flicker","boss 8"],"rest":[["monarch-small",7.3],["w8",8.7],["flicker-anim",33.8]],"file":"41-sideways.png","err":""}
+{"i":42,"n":"8-10: after","how":"sideways","paint":6.6,"there":25,"all":34.5,"people":[["pokey",15.2],["dot",25]],"others":["flicker","boss 8"],"rest":[["monarch-small",7.3],["w8",8.6],["flicker-anim",33]],"file":"42-sideways.png","err":""}
+{"i":43,"n":"The Lieutenant","how":"upright","paint":2.2,"there":27.9,"all":27.9,"people":[["pokey",13.4],["dot",13.9],["cels-5",27.9],["cels-4",17.2]],"others":["flicker"],"rest":[],"file":"43-upright.png","err":""}
+{"i":44,"n":"World 9: arrival","how":"upright","paint":4.3,"there":22.3,"all":31.3,"people":[["pokey",13.7],["dot",22.3]],"others":["boss 9","flicker"],"rest":[],"file":"44-upright.png","err":""}
+{"i":43,"n":"The Lieutenant","how":"sideways","paint":6.5,"there":39.9,"all":39.9,"people":[["pokey",15.4],["dot",24.6],["cels-5",33.5],["cels-4",39.9]],"others":["flicker"],"rest":[["w8",8.7],["flicker-anim",31.4]],"file":"43-sideways.png","err":""}
+{"i":44,"n":"World 9: arrival","how":"sideways","paint":4.3,"there":23.3,"all":30.9,"people":[["pokey",14.1],["dot",23.3]],"others":["boss 9","flicker"],"rest":[],"file":"44-sideways.png","err":""}
+{"i":45,"n":"World 9: halfway","how":"upright","paint":4.3,"there":38.3,"all":42.4,"people":[["pokey",13.6],["dot",22.1],["cels-5",32],["cels-4",38.3]],"others":["flicker"],"rest":[],"file":"45-upright.png","err":""}
+{"i":45,"n":"World 9: halfway","how":"sideways","paint":4.3,"there":37.4,"all":41.3,"people":[["pokey",13.7],["dot",22.4],["cels-5",31.6],["cels-4",37.4]],"others":["flicker"],"rest":[],"file":"45-sideways.png","err":""}
+{"i":46,"n":"9-10: after","how":"upright","paint":4.5,"there":22.3,"all":31.1,"people":[["pokey",13.9],["dot",22.3]],"others":["flicker","boss 9"],"rest":[["drake-sit",6.9]],"file":"46-upright.png","err":""}
+{"i":47,"n":"The Blessing","how":"upright","paint":2.4,"there":8.5,"all":11.8,"people":[["pokey",5.8],["cels-2",8.5]],"others":[],"rest":[],"file":"47-upright.png","err":""}
+{"i":46,"n":"9-10: after","how":"sideways","paint":4.5,"there":22.6,"all":31.2,"people":[["pokey",13.9],["dot",22.6]],"others":["flicker","boss 9"],"rest":[["drake-sit",7]],"file":"46-sideways.png","err":""}
+{"i":47,"n":"The Blessing","how":"sideways","paint":2.5,"there":11,"all":11,"people":[["pokey",11],["cels-2",9.8]],"others":[],"rest":[],"file":"47-sideways.png","err":""}
+{"i":48,"n":"The Open Gates","how":"upright","paint":4.3,"there":18,"all":18,"people":[["pokey",11.2],["dot",18]],"others":["flicker"],"rest":[],"file":"48-upright.png","err":""}
+{"i":48,"n":"The Open Gates","how":"sideways","paint":4.3,"there":16.4,"all":16.4,"people":[["pokey",10.1],["dot",16.4]],"others":["flicker"],"rest":[],"file":"48-sideways.png","err":""}
+{"i":49,"n":"The Door","how":"upright","paint":2.6,"there":null,"all":2.6,"people":[],"others":[],"rest":[],"file":"49-upright.png","err":""}
+{"i":49,"n":"The Door","how":"sideways","paint":2.5,"there":null,"all":2.5,"people":[],"others":[],"rest":[],"file":"49-sideways.png","err":""}
+{"i":50,"n":"World 10: arrival","how":"upright","paint":1.6,"there":12.9,"all":20.4,"people":[["pokey",7],["dot",12.9]],"others":["flicker"],"rest":[["flicker-anim",18.9]],"file":"50-upright.png","err":""}
+{"i":51,"n":"World 10: halfway","how":"upright","paint":1.5,"there":9.1,"all":9.1,"people":[["pokey",9.1]],"others":["flicker"],"rest":[["cell",6.3]],"file":"51-upright.png","err":""}
+{"i":50,"n":"World 10: arrival","how":"sideways","paint":4.8,"there":24,"all":32,"people":[["pokey",14.7],["dot",24]],"others":["flicker"],"rest":[["castle6",2.6],["boss-fx",12.8]],"file":"50-sideways.png","err":""}
+{"i":51,"n":"World 10: halfway","how":"sideways","paint":4.8,"there":15.9,"all":15.9,"people":[["pokey",15.9]],"others":["flicker"],"rest":[["castle6",2.6],["boss-fx",13.4],["cell",12.5]],"file":"51-sideways.png","err":""}
+{"i":52,"n":"World 10: the gate","how":"upright","paint":1.5,"there":12.9,"all":19.4,"people":[["pokey",7],["dot",12.9]],"others":["flicker"],"rest":[["flicker-anim",18]],"file":"52-upright.png","err":""}
+{"i":53,"n":"10-10: before","how":"upright","paint":1.5,"there":17.5,"all":17.5,"people":[["pokey",13.9],["cels-3",17.5]],"others":["flicker","boss 10"],"rest":[],"file":"53-upright.png","err":""}
+{"i":52,"n":"World 10: the gate","how":"sideways","paint":4.8,"there":23.9,"all":32.2,"people":[["pokey",14.6],["dot",23.9]],"others":["flicker"],"rest":[["castle6",2.5],["boss-fx",12.8]],"file":"52-sideways.png","err":""}
+{"i":54,"n":"10-10: after","how":"upright","paint":1.5,"there":18.4,"all":28.3,"people":[["cels-3",11.7],["pokey",18.4]],"others":["boss 10","flicker"],"rest":[["flicker-anim",26.5]],"file":"54-upright.png","err":""}
+{"i":53,"n":"10-10: before","how":"sideways","paint":5.2,"there":28.2,"all":36.4,"people":[["pokey",21.9],["cels-3",28.2]],"others":["flicker","boss 10"],"rest":[["castle6",2.6],["boss-fx",16],["ironclaw-atlas",23.6]],"file":"53-sideways.png","err":""}
+{"i":55,"n":"The ending, no finds","how":"upright","paint":1.9,"there":15,"all":15,"people":[["cels-3",15],["pokey",13.8]],"others":["boss 10"],"rest":[["golem",12.4],["story21-dot-flour",8.5],["snail",4.1],["queen-tea",8.5],["chairs",11.9]],"file":"55-upright.png","err":""}
+{"i":54,"n":"10-10: after","how":"sideways","paint":5,"there":30.2,"all":36.8,"people":[["cels-3",21.7],["pokey",30.2]],"others":["boss 10","flicker"],"rest":[["castle6",2.5],["boss-fx",14.7],["ironclaw-atlas",18.5]],"file":"54-sideways.png","err":""}
+{"i":55,"n":"The ending, no finds","how":"sideways","paint":2,"there":16.1,"all":16.1,"people":[["cels-3",12.2],["pokey",16.1]],"others":["boss 10"],"rest":[["golem",10.6],["story21-dot-flour",7.4],["queen-tea",7.4],["snail",3.5],["chairs",10.1]],"file":"55-sideways.png","err":""}
+{"i":56,"n":"The ending, every find","how":"upright","paint":1.9,"there":15.7,"all":15.7,"people":[["cels-3",12.2],["pokey",15.7]],"others":["boss 10"],"rest":[["golem",10.6],["snail",3.5],["story21-dot-flour",7.3],["queen-tea",7.5],["chairs",10.1]],"file":"56-upright.png","err":""}
+{"i":56,"n":"The ending, every find","how":"sideways","paint":1.9,"there":14.9,"all":14.9,"people":[["cels-3",14.9],["pokey",13.7]],"others":["boss 10"],"rest":[["golem",12.4],["story21-dot-flour",8.5],["queen-tea",9.2],["snail",4],["chairs",11.9]],"file":"56-sideways.png","err":""}
+{"i":57,"n":"After the end","how":"upright","paint":2.8,"there":30.9,"all":30.9,"people":[["pokey",9],["meeca",13.1],["cels-3",18.6],["dot",25.5],["cels-2",30.9]],"others":[],"rest":[],"file":"57-upright.png","err":""}
+{"i":57,"n":"After the end","how":"sideways","paint":2.8,"there":29.8,"all":29.8,"people":[["pokey",8.5],["meeca",12.9],["cels-3",17.9],["dot",25.1],["cels-2",29.8]],"others":[],"rest":[],"file":"57-sideways.png","err":""}
