@@ -1,17 +1,17 @@
 # 0.10.34: the checks on 45b8da6b8c3b303f46caa4d2a8cfad302490d625, Thu 12-31, from 7:25 PM ET
 
-Frozen when the lead says "closed"; the candidate with two late rows is 53e6c8f9acb68db8d64bf94a0fd71142cdbcf344 and has its own run if it is opened.
+**FROZEN by the lead at 7:55 PM.** No late row went in. REL-52 starts GitHub's full run on it, one merge for 0.10.33 and 0.10.34.
 
-## The whole list of test files, 1,575 in seven shares, and generalTells only with the late row
+## The whole list of test files, 1,575 in seven shares
 | Share | Who | Files | Result |
 |---|---|---|---|
 | 1 | DIRECT-61 | 224 | runs |
 | 2 | DIRECT-63 | 225 | 225 green, 7:25 to 7:50 PM |
 | 3 | ENG-W5F | 225 | 225 green, 7:25 to 7:52 PM |
-| 4 | ENG-W6LIGHTS | 225 | runs; seedlist.test red on a full disk, 16 of 16 with room |
+| 4 | ENG-W6LIGHTS | 225 | runs; seedlist.test red on a full disk, 16 of 16 with room; ENG-W6HERD runs the share beside them from 7:57 PM, for the time |
 | 5 | ENG-W6HERD | 226 | 226 green, 7:25 to 7:45 PM |
-| 6 | ENG-W5D | 225 | runs |
-| 7 | ENG-W5T | 225 | runs |
+| 6 | ENG-W5D | 225 | 225 green, 7:25 to 7:52 PM |
+| 7 | ENG-W5T | 225 | 225 green, 7:25 to 7:54 PM |
 
 ## The gates
 | Check | Who | Result |

@@ -2,7 +2,7 @@
 
 From the lead's list of Thu 12-31, 5:18 PM ET. THE LIST CLOSES AT 7:45 PM, the frozen hash at 8:15 PM, all checks by 9:45 PM: ready for Matt's merge around midnight (PLAN.md). **Base: 0.10.33's head 25a3da6bb8ed94fbce658e37c8134857560e30f1** (REL-52, 6:46 PM; row 7 is not in it and stays here). The hashes in the table before it lay on b835634e8c, the same lines.
 
-**The join now: 45b8da6b8c3b303f46caa4d2a8cfad302490d625** (6-10 on top of a6f7deb83241871dfa84d20cf83ac6d4df116c6a, which is rows 1 to 4, 6 to 10 and 12 on that base; line for line what was tried on 89d4e7a246, and row 7). One more clash on the way: the list of test times, REL-52's numbers with ENG-W5T's two new lines.
+**FROZEN, 7:55 PM ET, the lead's word. The hash: 45b8da6b8c3b303f46caa4d2a8cfad302490d625** (6-10 on top of a6f7deb83241871dfa84d20cf83ac6d4df116c6a, which is rows 1 to 4, 6 to 10 and 12 on that base; line for line what was tried on 89d4e7a246, and row 7). One more clash on the way: the list of test times, REL-52's numbers with ENG-W5T's two new lines.
 
 | # | Who | Hash | What | State |
 |---|---|---|---|---|
