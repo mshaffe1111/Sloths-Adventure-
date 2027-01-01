@@ -530,14 +530,15 @@ async function walk(browser, base, save, size, devBase, kept) {
   // THE TITLE ON SMALL PHONES (ENG-W5G, 12-31): it was asked only at this walk's size, where all is well, while on a short phone or in a phone's browser World Map, Story, Satchel and How to Play hung off the bottom, words
   // and all, for two months, and sideways "Refresh game" lay over World Map. Every button of it is whole inside what is free of the screen, and a tap anywhere on it is its own; with a notch and without.
   if (save !== 'old') await tryStep('the title on small phones', async () => {
+    // (and 3 px clear of the glass at the sides: the audit forgives 2, and at 367 "How to Play" stood 1.3 off the edge, between two widths this asked. REL-52, 1-1)
     const taken = () => page.evaluate(() => {
       const name = (e) => (e.innerText || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim(), all = [...document.querySelectorAll('.gx2-ui button')].filter((e) => e.getClientRects().length), o = []; if (all.length < 7) o.push(`there are ${all.length} buttons`);
-      for (const e of all) { const r = e.getBoundingClientRect(), by = new Set(); for (let i = 1; i < 10; i++) for (let j = 1; j < 10; j++) { const hit = document.elementFromPoint(r.left + (r.width * i) / 10, r.top + (r.height * j) / 10)?.closest('button'); if (hit && hit !== e) by.add(name(hit)); } for (const n of by) o.push(`"${n}" lies over "${name(e)}"`); }
+      for (const e of all) { const r = e.getBoundingClientRect(), by = new Set(); for (let i = 1; i < 10; i++) for (let j = 1; j < 10; j++) { const hit = document.elementFromPoint(r.left + (r.width * i) / 10, r.top + (r.height * j) / 10)?.closest('button'); if (hit && hit !== e) by.add(name(hit)); } for (const n of by) o.push(`"${n}" lies over "${name(e)}"`); const side = Math.min(r.left, innerWidth - r.right); if (side < 3) o.push(`"${name(e)}" stands ${side.toFixed(1)} px from the side`); }
       return o;
     });
     const at = async (w, h, insets) => { extra = { id: `title${w}x${h}${insets.top || insets.bottom ? 'n' : ''}`, viewport: { width: w, height: h }, insets }; await page.setViewportSize(extra.viewport); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets }); await settle(); };
     const none = { top: 0, bottom: 0, left: 0, right: 0 }, up = size.id === 'up', notch = up ? { ...none, top: 47, bottom: 34 } : { ...none, bottom: 21, left: 47, right: 47 };
-    const sizes = up ? [[320, 568], [360, 640], [375, 553], [375, 667], [390, 664], [390, 844], [412, 732]] : [[568, 320], [640, 360], [667, 331], [667, 375], [732, 412], [844, 390]];
+    const sizes = up ? [[320, 568], [360, 640], [367, 700], [375, 553], [375, 667], [390, 664], [390, 844], [412, 732]] : [[568, 320], [640, 360], [667, 331], [667, 375], [732, 412], [844, 390]];
     for (const [w, h] of sizes) for (const insets of [none, notch]) {
       await at(w, h, insets); fit = '.gx2-ui'; await judge(`start screen at ${w}x${h}${insets === notch ? ' with a notch' : ''}`); fit = '';
       for (const o of await taken()) missed.push(`start screen at ${w}x${h}${insets === notch ? ' with a notch' : ''}: ${o}`);
