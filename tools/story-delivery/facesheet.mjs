@@ -12,7 +12,7 @@ await p.evaluate(async ([SC, boxes, DPR]) => {
   const Fc = boxes ? await import('/src/game/storyFaces.ts') : null;
   const [cw, ch, bot, btn] = SC, wide = cw / ch >= 1.3, w = Math.max(720, Math.min(1500, 540 * cw / ch)), k = cw / w, top = Math.max(0, ch / k - 540), H = cw >= 600 && ch < 600;
   const all = [...F.FINDS.map((f) => f.id), F.BONUS_FIND.id];
-  window.S = Object.fromEntries(L.sceneList().map((e) => [e.id, L.scenePanels(e, { finds: all, thornHeart: true, bossName: (q) => W.WORLDS_DATA[q - 1].bossName })])); A.warmStoryCast(Object.values(window.S).flat()); // (a story asks for its own cast: ENG-W6LEAF, 1-1)
+  window.S = Object.fromEntries(L.sceneList().map((e) => [e.id, L.scenePanels(e, { finds: all, thornHeart: true, bossName: (q) => W.WORLDS_DATA[q - 1].bossName })])); A.warmStoryCast(Object.values(window.S).flat(), Infinity); // (a story asks for its own cast: ENG-W6LEAF, 1-1)
   const c = document.createElement('canvas'); c.width = cw * DPR; c.height = ch * DPR; const x = c.getContext('2d', { alpha: false });
   const TW = cw > ch ? 300 : 150, TH = Math.round(TW * ch / cw);
   window.T = [TW, TH];

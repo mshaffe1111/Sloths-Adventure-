@@ -181,7 +181,7 @@ const atlas: Array<HTMLImageElement | null> = CEL_ATLAS_SIZES.map(() => null);
 const ready: boolean[] = CEL_ATLAS_SIZES.map(() => false);
 function load(i: number) {
   if (atlas[i] || typeof Image === 'undefined' || !CEL_ATLAS_URLS[i]) return;
-  const img = new Image();
+  const img = new Image(); img.fetchPriority = 'high'; // (storyHd.ts)
   atlas[i] = img;
   trackAtlas(img, CEL_ATLAS_URLS[i], () => { ready[i] = true; }, () => { atlas[i] = null; ready[i] = false; });
   if (i === CRIER_PAGE) crierUnderReady(); // [ENG-W6MUD]

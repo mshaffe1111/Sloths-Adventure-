@@ -19,7 +19,7 @@ g.__glob = (from: string, pattern: string) => {
 registerHooks({ load(url, context, next) { const q = next(url, context); if (!url.includes('/src/') || q.source === undefined || q.source === null) return q; const text = typeof q.source === 'string' ? q.source : Buffer.from(q.source as Uint8Array).toString('utf8'); return text.includes('import.meta.glob(') ? { ...q, source: text.replaceAll('import.meta.glob(', 'globalThis.__glob(import.meta.url, ') } : q; } });
 
 /** the pages of the cast asked for, and those something was painted from: of the three by name (`pokey-2`), of the crowd by number */
-let asked = new Set<string>(), painted = new Set<string>(), /** a page that does not come */ held = '';
+let asked = new Set<string>(), painted = new Set<string>(), /** each piece cut out of them, with its page */ cuts = new Set<string>(), /** a page that does not come */ held = '';
 const castName = (u: string) => /\/story\/hd\/([a-z]+-\d+)\.webp/.exec(u)?.[1] ?? /\/characters\/cels-(\d+)\.webp/.exec(u)?.[1];
 class Pic {
   onload: (() => void) | null = null; onerror: (() => void) | null = null; complete = false; width = 2048; height = 2048; naturalWidth = 0; naturalHeight = 0; private at = '';
@@ -33,7 +33,7 @@ g.Image = Pic; g.HTMLImageElement = Pic; g.HTMLCanvasElement = Canvas;
 function surface(): CanvasRenderingContext2D {
   const own = new Map<PropertyKey, unknown>([['globalAlpha', 1], ['canvas', { width: 390, height: 844 }]]), grad = { addColorStop() { /* */ } }, nop = () => undefined, px = (w: number, h: number) => ({ width: w, height: h, data: new Uint8ClampedArray(4 * Math.ceil(w) * Math.ceil(h)) });
   const fns: Record<string, unknown> = { measureText: () => ({ width: 10 }), getTransform: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }), createLinearGradient: () => grad, createRadialGradient: () => grad, createPattern: () => ({ setTransform() { /* */ } }), getImageData: (_x: number, _y: number, w: number, h: number) => px(w, h), createImageData: px,
-    drawImage: (im: unknown) => { const c = im instanceof Pic ? castName(im.src) : undefined; if (c) painted.add(c); } };
+    drawImage: (im: unknown, ...q: number[]) => { const c = im instanceof Pic ? castName(im.src) : undefined; if (c) { painted.add(c); cuts.add(`${c} ${q.slice(0, 4).join(' ')}`); } } };
   return new Proxy({}, { get: (_t, k) => (own.has(k) ? own.get(k) : fns[k as string] ?? nop), set: (_t, k, v) => { own.set(k, v); return true; }, has: () => true }) as CanvasRenderingContext2D;
 }
 (g.document as Record<string, unknown>).createElement = () => new Canvas();
@@ -62,7 +62,7 @@ async function drawn(panels: readonly StoryPanel[], i: number): Promise<Set<stri
   return asked;
 }
 /** what is asked for as a story of these pictures opens */
-async function opened(panels: readonly StoryPanel[]): Promise<Set<string>> { releaseStoryArt(); await tick(); asked = new Set(); warmStoryCast(panels); await tick(); return asked; }
+async function opened(panels: readonly StoryPanel[]): Promise<Set<string>> { releaseStoryArt(); await tick(); asked = new Set(); warmStoryCast(panels, Infinity); await tick(); return asked; }
 
 test('every picture of every story has asked for exactly the people it shows, and a story asks for all of it as it opens', async () => {
   assert.ok(STORIES.length > 60, `${STORIES.length} stories`); let less = 0; const idle: string[] = [];
@@ -74,20 +74,34 @@ test('every picture of every story has asked for exactly the people it shows, an
   assert.deepEqual(idle, [], 'asked for, and nothing of it is ever seen');
   assert.ok(less > 55, `${less} of ${STORIES.length} leave somebody out`);
 });
-test('a figure comes on whole: till every page of this picture is in, neither Pokey, his big face nor Meeca is drawn from one of them (ENG-STEPFOOT, 1-1: his face went and came with its expression)', async () => {
-  let two = 0;
+test('while one of his pages is still on its way, whoever stands on two holds ONE pose of this picture from the page that is in: he does not come and go with his poses, and he is there; with none in he is not (ENG-STEPFOOT, 1-1: his big face; the lead\'s sheet: gone in the seventh picture)', async () => {
+  let two = 0, seen = 0;
   for (const [id, panels] of STORIES) for (const [i, p] of panels.entries()) for (const a of p.scene.actors) {
-    const pages = onPages(a); if (pages.length < 2) continue; if (a.portrait) two++;
+    const pages = onPages(a); if (!pages.length) continue; if (a.portrait && pages.length > 1) two++;
     for (const late of pages) {
-      releaseStoryArt(); await tick(); held = late; painted = new Set(); const s = { ...p.scene, actors: [a] };
-      for (let t = 0; t <= 6; t += 0.5) { drawStoryScene(ctx, s, t, 720, 540); await tick(); }
-      assert.deepEqual([...painted].filter((c) => pages.includes(c)), [], `${id}, picture ${i}: ${late} is still on its way`); held = '';
+      releaseStoryArt(); await tick(); held = late; const s = { ...p.scene, actors: [a] }; drawStoryScene(ctx, s, 0, 720, 540); await tick(); const seenAt: number[] = [], every = new Set<string>();
+      for (let t = 0; t <= 6; t += 0.5) { cuts = new Set(); drawStoryScene(ctx, s, t, 720, 540); await tick(); if ([...cuts].some((c) => pages.includes(c.split(' ')[0]))) seenAt.push(t); for (const c of cuts) every.add(c); }
+      assert.equal(seenAt.length, pages.length > 1 ? 13 : 0, `${id}, picture ${i}: ${late} is still on its way, and he is there only at ${seenAt.join(' ')}`);
+      // (the number on Meeca's bib is a second cut out of the same pose)
+      const at = (c: string) => c.split(' ').slice(1).map(Number), inside = (c: string, d: string) => { const [x, y, w, h] = at(c), [X, Y, W, H] = at(d); return c !== d && c.split(' ')[0] === d.split(' ')[0] && x >= X && y >= Y && x + w <= X + W && y + h <= Y + H; }, mine = [...every].filter((c) => pages.includes(c.split(' ')[0])), his = mine.filter((c) => !mine.some((d) => inside(c, d))); assert.ok(his.every((c) => !c.startsWith(`${late} `))); assert.equal(his.length, pages.length > 1 ? 1 : 0, `${id}, picture ${i}: ${late} is still on its way: ${his.join(', ')}`); held = ''; seen++;
     }
   }
-  assert.ok(two >= 2, `${two} big faces on two pages`); releaseStoryArt(); await tick();
+  assert.ok(two >= 2 && seen > 1000, `${two} big faces on two pages, ${seen} looks`); releaseStoryArt(); await tick();
+});
+test('two at a time: on a line they all share, everybody would come at its last moment; the next is asked for as one comes in, and when the story closes nobody more is', async () => {
+  const prologue = STORIES[0][1], all = castOf(prologue).map(String); assert.ok(all.length > 8);
+  releaseStoryArt(); await tick(); asked = new Set(); held = all[0]; warmStoryCast(prologue); assert.deepEqual([...asked], all.slice(0, 2));
+  for (let i = 0; i < 40; i++) await tick(); // (the first one does not come: the other way goes on past it)
+  assert.deepEqual([...asked], all); held = '';
+  releaseStoryArt(); await tick(); asked = new Set(); warmStoryCast(prologue); releaseStoryArt(); for (let i = 0; i < 40; i++) await tick(); assert.deepEqual([...asked], all.slice(0, 2));
 });
 test('and they are asked for in the order they come on', () => {
   const mid = STORIES.find(([id]) => id === 'mid1')![1], her = mid.flatMap((p) => p.scene.actors).find((a) => a.kind === 'cel')!, on = castOf(mid);
   assert.ok(on.indexOf(CELS[[her.seq![0].frame!].flat()[0]].a) > on.indexOf('dot-0'), on.join()); // (World 1's halfway scene: the two of them, and Meeca in her cell in its third picture)
-  for (const [id, panels] of STORIES) { const all = castOf(panels); for (let n = 1; n < panels.length; n++) assert.deepEqual(castOf(panels.slice(0, n)), all.slice(0, castOf(panels.slice(0, n)).length), id); }
+  for (const [id, panels] of STORIES) {
+    const all = castOf(panels), from = new Map<unknown, number>(); panels.forEach((p, i) => { for (const c of castOf([p])) if (!from.has(c)) from.set(c, i); });
+    // (Pokey and Meeca: every page of theirs counts from the picture they first come on in, so that nobody who stands there is gone again behind somebody new)
+    const since = (c: unknown) => { const who = /^(pokey|meeca)-/.exec(String(c))?.[0]; return who ? Math.min(...all.filter((k) => String(k).startsWith(who)).map((k) => from.get(k)!)) : from.get(c)!; };
+    for (let n = 1; n < all.length; n++) assert.ok(since(all[n]) >= since(all[n - 1]), `${id}: ${all.join(' ')}`);
+  }
 });
