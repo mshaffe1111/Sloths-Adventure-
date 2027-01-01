@@ -5,13 +5,15 @@
 ## The whole list of test files, 1,575 in seven shares
 | Share | Who | Files | Result |
 |---|---|---|---|
-| 1 | DIRECT-61 | 224 | runs |
+| 1 | DIRECT-61 | 224 | 224 green, 7:25 to 7:57 PM (libstage.test, the longest, 1,953 s) |
 | 2 | DIRECT-63 | 225 | 225 green, 7:25 to 7:50 PM |
 | 3 | ENG-W5F | 225 | 225 green, 7:25 to 7:52 PM |
-| 4 | ENG-W6LIGHTS | 225 | runs; seedlist.test red on a full disk, 16 of 16 with room; ENG-W6HERD runs the share beside them from 7:57 PM, for the time |
+| 4 | ENG-W6LIGHTS | 225 | 225 green, 7:25 to 7:57 PM; seedlist.test was red first on a full disk, 16 of 16 with room |
 | 5 | ENG-W6HERD | 226 | 226 green, 7:25 to 7:45 PM |
 | 6 | ENG-W5D | 225 | 225 green, 7:25 to 7:52 PM |
 | 7 | ENG-W5T | 225 | 225 green, 7:25 to 7:54 PM |
+
+**1,575 of 1,575 files, NO RED LEFT.** The shares hold every .test.ts of the frozen tree once. This release adds no skipped and no to-do test; the old ones are w1Arc19 test 11 (R-165.312) and one in chaseBots; the store build's test runs only with a store build, and REL-52 ran it so.
 
 ## The gates
 | Check | Who | Result |
@@ -29,3 +31,5 @@
 
 ## Not checked
 A real phone; the sound by ear.
+
+The release's head: 6a7236987c8e30326c0c5069b74b5628c537b7ca (release-0.10.20) = this hash and two papers of REL-52. GitHub's full run on it: 53065588998, end about 8:45 PM.
