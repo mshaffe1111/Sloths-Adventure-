@@ -41,7 +41,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["fern.dot", "", "wayside", "info", "One of these plants looks different from the rest. I wonder what it means.", "One of these plants isn't like the others. Hmm.", null, null, null],
   ["fern.pokey", "", "wayside", "info", "One of the plants here looks different from the rest. I wonder what it means.", "One of these plants isn't like the others.", null, null, null],
   ["float.aimHigh", "", "float", "info", "TOO TOUGH! AIM HIGH", "TOO TOUGH! AIM HIGH", null, null, null],
-  ["float.boss.glow", "", "float", "info", "TOO TOUGH! HIT THE GLOW", "TOO TOUGH! HIT THE GLOW", null, null, null],
+  ["float.boss.glow", "", "float", "info", "WAIT FOR THE GLOW!", "WAIT FOR THE GLOW!", null, null, null],
   ["float.crumbles", "", "float", "info", "IT CRUMBLES! KEEP MOVING", "IT CRUMBLES! KEEP MOVING", null, null, null],
   ["float.fullHealth", "", "float", "info", "FULL HEALTH! SAVE IT FOR LATER", "FULL HEALTH! SAVE IT FOR LATER", null, null, null],
   ["float.shrine", "", "float", "info", "✨ SHRINE UNSEALED! ENTER TO CLEAR! ✨", "THE SHRINE IS OPEN!", null, null, "exit shrine"],

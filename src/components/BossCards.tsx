@@ -30,7 +30,7 @@ export const BOSS_DOT_LINE: Record<number, string> = {
   4: 'Her own wind can lift you, Pokey.',
   5: 'Is that her best china, Pokey?', // (ENG-W89, 12-30)
   8: 'Shut your eyes when I say, Pokey.', // (the lead, 12-26)
-  10: 'The last giant. Hit whatever glows!',
+  10: 'The last giant. Jump and hit whatever glows!',
   11: 'His eyes go red? Back to the old roots.',
 };
 
@@ -40,7 +40,7 @@ export const BOSS_DOT_LINE: Record<number, string> = {
  */
 export const BOSS_POKEY_LINE: Record<number, string> = {
   6: 'He pokes at my feet. So, fruit first.', // (ENG-W6BASKET, 12-31)
-  10: 'My last giant. Hit whatever glows!',
+  10: 'My last giant. Jump and hit whatever glows!',
   11: 'His eyes go red? Back to the old roots.',
 };
 
