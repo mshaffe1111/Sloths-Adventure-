@@ -25,6 +25,11 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 3:27 PM, Fri 1-1: MENUS: the whole family is built (t-menus 7efa517a543c6f002c630bb52d1656903c484456); the finished save upright LOOKED AT by the lead: good
+- To cure (told them): World 1 and 6 map pictures nearly black, 100/102 with a tick, secret token's narrow text, the "60" on pause. Friends Freed = 10 / 30 / 60 (lead's call; was 300, twenty times through the game).
+- They still owe: clipcheck in both letterings (first), all sizes for the new and finished save, kbdcheck, drawcheck, opening times. 9-5/9-7 words: reference/qa-reports/MENUS/after-f33352b6a.patch, `git apply` after f33352b6a is in.
+- Live today and cured there: a keepsake's page tells what Grandfather says at the very end (spoiler).
+
 ## 3:22 PM, Fri 1-1: MATT HAS THE HOME PAGE PICTURE (24 and 25 with the painted valley, t-art-w6 a9ff46e57d67d56df01ed91421d3f413eff1647e); HIS YES IS OPEN
 - Asked 3:08 PM: do Pokey and Meeca look right, and may the page go in? FRONT builds it on t-front meanwhile; into the release only on his yes.
 - Paint sandbox TERMINATED and checked; about $1.80 spent (HF-SPEND.md). Nothing more is painted without a new yes.
