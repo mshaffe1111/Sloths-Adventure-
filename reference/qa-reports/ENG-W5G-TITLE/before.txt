@@ -1,0 +1,532 @@
+BAD done 320x460
+     Check for updates off the safe screen (-3,331,174,375)
+     Refresh game off the safe screen (180,331,323,375)
+     CONTINUE Dot's stage · 270 off the safe screen (32,387,288,538)
+     World Map off the safe screen (-8,534,72,618)
+     Story off the safe screen (77,534,157,618)
+     Satchel off the safe screen (163,534,243,618)
+     How to Play off the safe screen (248,534,328,618)
+BAD done 320x568
+     Check for updates off the safe screen (-3,354,174,398)
+     Refresh game off the safe screen (180,354,323,398)
+     World Map off the safe screen (-8,558,72,642)
+     Story off the safe screen (77,558,157,642)
+     Satchel off the safe screen (163,558,243,642)
+     How to Play off the safe screen (248,558,328,642)
+BAD done 320x568 notch
+     Check for updates off the safe screen (-3,391,174,435)
+     Refresh game off the safe screen (180,391,323,435)
+     CONTINUE Dot's stage · 270 off the safe screen (32,447,288,599)
+     World Map off the safe screen (-8,595,72,679)
+     Story off the safe screen (77,595,157,679)
+     Satchel off the safe screen (163,595,243,679)
+     How to Play off the safe screen (248,595,328,679)
+BAD done 360x560
+     CONTINUE Dot's stage · 270 off the safe screen (36,425,324,577)
+     World Map off the safe screen (11,573,91,657)
+     Story off the safe screen (97,573,177,657)
+     Satchel off the safe screen (183,573,263,657)
+     How to Play off the safe screen (269,573,349,657)
+BAD done 360x560 notch
+     CONTINUE Dot's stage · 270 off the safe screen (36,462,324,614)
+     World Map off the safe screen (11,610,91,694)
+     Story off the safe screen (97,610,177,694)
+     Satchel off the safe screen (183,610,263,694)
+     How to Play off the safe screen (269,610,349,694)
+BAD done 360x640
+     World Map off the safe screen (11,591,91,675)
+     Story off the safe screen (97,591,177,675)
+     Satchel off the safe screen (183,591,263,675)
+     How to Play off the safe screen (269,591,349,675)
+BAD done 360x640 notch
+     CONTINUE Dot's stage · 270 off the safe screen (36,480,324,632)
+     World Map off the safe screen (11,628,91,712)
+     Story off the safe screen (97,628,177,712)
+     Satchel off the safe screen (183,628,263,712)
+     How to Play off the safe screen (269,628,349,712)
+ok  done 360x740
+BAD done 360x740 notch
+     World Map off the safe screen (11,679,91,763)
+     Story off the safe screen (97,679,177,763)
+     Satchel off the safe screen (183,679,263,763)
+     How to Play off the safe screen (269,679,349,763)
+ok  done 360x780
+BAD done 360x780 notch
+     World Map off the safe screen (11,688,91,772)
+     Story off the safe screen (97,688,177,772)
+     Satchel off the safe screen (183,688,263,772)
+     How to Play off the safe screen (269,688,349,772)
+BAD done 375x553
+     CONTINUE Dot's stage · 270 off the safe screen (38,432,338,593)
+     World Map off the safe screen (3,589,91,673)
+     Story off the safe screen (97,589,185,673)
+     Satchel off the safe screen (191,589,279,673)
+     How to Play off the safe screen (285,589,373,673)
+BAD done 375x553 notch
+     CONTINUE Dot's stage · 270 off the safe screen (38,469,338,630)
+     World Map off the safe screen (3,626,91,710)
+     Story off the safe screen (97,626,185,710)
+     Satchel off the safe screen (191,626,279,710)
+     How to Play off the safe screen (285,626,373,710)
+BAD done 375x667
+     World Map off the safe screen (3,615,91,699)
+     Story off the safe screen (97,615,185,699)
+     Satchel off the safe screen (191,615,279,699)
+     How to Play off the safe screen (285,615,373,699)
+BAD done 375x667 notch
+     CONTINUE Dot's stage · 270 off the safe screen (38,494,338,656)
+     World Map off the safe screen (3,652,91,736)
+     Story off the safe screen (97,652,185,736)
+     Satchel off the safe screen (191,652,279,736)
+     How to Play off the safe screen (285,652,373,736)
+ok  done 375x812
+BAD done 375x812 notch
+     World Map off the safe screen (3,711,91,795)
+     Story off the safe screen (97,711,185,795)
+     Satchel off the safe screen (191,711,279,795)
+     How to Play off the safe screen (285,711,373,795)
+BAD done 390x664
+     World Map off the safe screen (10,620,98,704)
+     Story off the safe screen (104,620,192,704)
+     Satchel off the safe screen (198,620,286,704)
+     How to Play off the safe screen (292,620,380,704)
+BAD done 390x664 notch
+     CONTINUE Dot's stage · 270 off the safe screen (45,500,345,661)
+     World Map off the safe screen (10,657,98,741)
+     Story off the safe screen (104,657,192,741)
+     Satchel off the safe screen (198,657,286,741)
+     How to Play off the safe screen (292,657,380,741)
+BAD done 390x750
+     World Map off the safe screen (10,674,98,758)
+     Story off the safe screen (104,674,192,758)
+     Satchel off the safe screen (198,674,286,758)
+     How to Play off the safe screen (292,674,380,758)
+BAD done 390x750 notch
+     World Map off the safe screen (10,711,98,795)
+     Story off the safe screen (104,711,192,795)
+     Satchel off the safe screen (198,711,286,795)
+     How to Play off the safe screen (292,711,380,795)
+ok  done 390x844
+BAD done 390x844 notch
+     World Map off the safe screen (10,732,98,816)
+     Story off the safe screen (104,732,192,816)
+     Satchel off the safe screen (198,732,286,816)
+     How to Play off the safe screen (292,732,380,816)
+BAD done 393x660
+     World Map off the safe screen (11,621,99,705)
+     Story off the safe screen (105,621,193,705)
+     Satchel off the safe screen (200,621,288,705)
+     How to Play off the safe screen (294,621,382,705)
+BAD done 393x660 notch
+     CONTINUE Dot's stage · 270 off the safe screen (47,500,347,662)
+     World Map off the safe screen (11,658,99,742)
+     Story off the safe screen (105,658,193,742)
+     Satchel off the safe screen (200,658,288,742)
+     How to Play off the safe screen (294,658,382,742)
+BAD done 412x701
+     World Map off the safe screen (20,684,108,768)
+     Story off the safe screen (115,684,203,768)
+     Satchel off the safe screen (209,684,297,768)
+     How to Play off the safe screen (304,684,392,768)
+BAD done 412x701 notch
+     CONTINUE Dot's stage · 270 off the safe screen (29,542,383,725)
+     World Map off the safe screen (20,721,108,805)
+     Story off the safe screen (115,721,203,805)
+     Satchel off the safe screen (209,721,297,805)
+     How to Play off the safe screen (304,721,392,805)
+BAD done 412x732
+     World Map off the safe screen (20,691,108,775)
+     Story off the safe screen (115,691,203,775)
+     Satchel off the safe screen (209,691,297,775)
+     How to Play off the safe screen (304,691,392,775)
+BAD done 412x732 notch
+     CONTINUE Dot's stage · 270 off the safe screen (29,549,383,732)
+     World Map off the safe screen (20,728,108,812)
+     Story off the safe screen (115,728,203,812)
+     Satchel off the safe screen (209,728,297,812)
+     How to Play off the safe screen (304,728,392,812)
+BAD done 412x785
+     World Map off the safe screen (20,702,108,786)
+     Story off the safe screen (115,702,203,786)
+     Satchel off the safe screen (209,702,297,786)
+     How to Play off the safe screen (304,702,392,786)
+BAD done 412x785 notch
+     World Map off the safe screen (20,739,108,823)
+     Story off the safe screen (115,739,203,823)
+     Satchel off the safe screen (209,739,297,823)
+     How to Play off the safe screen (304,739,392,823)
+ok  done 412x915
+ok  done 412x915 notch
+BAD done 430x740
+     World Map off the safe screen (29,704,117,788)
+     Story off the safe screen (124,704,212,788)
+     Satchel off the safe screen (218,704,306,788)
+     How to Play off the safe screen (313,704,401,788)
+BAD done 430x740 notch
+     CONTINUE Dot's stage · 270 off the safe screen (35,559,395,745)
+     World Map off the safe screen (29,741,117,825)
+     Story off the safe screen (124,741,212,825)
+     Satchel off the safe screen (218,741,306,825)
+     How to Play off the safe screen (313,741,401,825)
+ok  done 430x932
+ok  done 430x932 notch
+BAD done 568x320
+     World Map: 38% of it is Refresh game's
+     How to Play off the safe screen (520,208,608,284)
+     the words "Refresh game" and "World Map" touch
+BAD done 568x320 notch
+     CONTINUE Dot's stage · 270: 2% of it is Sound on's
+     CONTINUE Dot's stage · 270: 1% of it is Settings's
+     World Map: 77% of it is Refresh game's
+     How to Play off the safe screen (504,202,592,278)
+     the words "Refresh game" and "World Map" touch
+BAD done 640x270
+     CONTINUE Dot's stage · 270: 5% of it is Sound on's
+     World Map: 37% of it is Refresh game's
+     How to Play off the safe screen (575,183,663,259)
+     the words "Refresh game" and "World Map" touch
+BAD done 640x270 notch
+     CONTINUE Dot's stage · 270: 6% of it is Sound on's
+     CONTINUE Dot's stage · 270: 2% of it is Settings's
+     World Map off the safe screen (265,178,353,254)
+     World Map: 40% of it is Refresh game's
+     Story off the safe screen (363,178,451,254)
+     Satchel off the safe screen (462,178,550,254)
+     How to Play off the safe screen (560,178,648,254)
+BAD done 640x320
+     World Map: 23% of it is Refresh game's
+     How to Play off the safe screen (575,208,663,284)
+     the words "Refresh game" and "World Map" touch
+BAD done 640x320 notch
+     CONTINUE Dot's stage · 270: 1% of it is Sound on's
+     World Map: 52% of it is Refresh game's
+     How to Play off the safe screen (560,203,648,279)
+     the words "Refresh game" and "World Map" touch
+BAD done 640x360
+     World Map: 11% of it is Refresh game's
+     How to Play off the safe screen (575,224,663,308)
+     the words "Refresh game" and "World Map" touch
+BAD done 640x360 notch
+     World Map: 38% of it is Refresh game's
+     How to Play off the safe screen (560,219,648,303)
+     the words "Refresh game" and "World Map" touch
+BAD done 667x331
+     World Map: 15% of it is Refresh game's
+     How to Play off the safe screen (596,214,684,290)
+     the words "Refresh game" and "World Map" touch
+BAD done 667x331 notch
+     World Map: 43% of it is Refresh game's
+     How to Play off the safe screen (581,209,669,285)
+     the words "Refresh game" and "World Map" touch
+BAD done 667x375
+     World Map: 6% of it is Refresh game's
+     How to Play off the safe screen (596,232,684,316)
+     the words "Refresh game" and "World Map" touch
+BAD done 667x375 notch
+     World Map: 27% of it is Refresh game's
+     How to Play off the safe screen (581,227,669,311)
+     the words "Refresh game" and "World Map" touch
+BAD done 700x360
+     World Map: 6% of it is Refresh game's
+     How to Play off the safe screen (622,225,710,309)
+BAD done 700x360 notch
+     World Map: 25% of it is Refresh game's
+     How to Play off the safe screen (606,219,694,303)
+     the words "Refresh game" and "World Map" touch
+BAD done 732x412
+     How to Play off the safe screen (647,251,735,335)
+BAD done 732x412 notch
+     World Map: 6% of it is Refresh game's
+     How to Play off the safe screen (631,246,719,330)
+     the words "Refresh game" and "World Map" touch
+ok  done 740x360
+BAD done 740x360 notch
+     World Map: 17% of it is Refresh game's
+     How to Play off the safe screen (637,220,725,304)
+ok  done 780x360
+BAD done 780x360 notch
+     World Map: 11% of it is Refresh game's
+     How to Play off the safe screen (668,220,756,304)
+ok  done 800x360
+BAD done 800x360 notch
+     World Map: 4% of it is Refresh game's
+     How to Play off the safe screen (684,220,772,304)
+ok  done 844x340
+BAD done 844x340 notch
+     How to Play off the safe screen (718,214,806,290)
+ok  done 844x390
+BAD done 844x390 notch
+     How to Play off the safe screen (718,235,806,319)
+ok  done 896x414
+ok  done 896x414 notch
+ok  done 915x412
+ok  done 915x412 notch
+ok  done 932x430
+ok  done 932x430 notch
+ok  done 1024x600
+ok  done 1280x720
+ok  done 768x1024
+ok  done 1024x768
+BAD fresh 320x460
+     Check for updates off the safe screen (-3,331,174,375)
+     Refresh game off the safe screen (180,331,323,375)
+     START ADVENTURE off the safe screen (32,387,288,519)
+     World Map off the safe screen (-8,515,72,599)
+     Story off the safe screen (77,515,157,599)
+     Satchel off the safe screen (163,515,243,599)
+     How to Play off the safe screen (248,515,328,599)
+BAD fresh 320x568
+     Check for updates off the safe screen (-3,354,174,398)
+     Refresh game off the safe screen (180,354,323,398)
+     World Map off the safe screen (-8,538,72,622)
+     Story off the safe screen (77,538,157,622)
+     Satchel off the safe screen (163,538,243,622)
+     How to Play off the safe screen (248,538,328,622)
+BAD fresh 320x568 notch
+     Check for updates off the safe screen (-3,391,174,435)
+     Refresh game off the safe screen (180,391,323,435)
+     START ADVENTURE off the safe screen (32,447,288,579)
+     World Map off the safe screen (-8,575,72,659)
+     Story off the safe screen (77,575,157,659)
+     Satchel off the safe screen (163,575,243,659)
+     How to Play off the safe screen (248,575,328,659)
+BAD fresh 360x560
+     START ADVENTURE off the safe screen (36,425,324,574)
+     World Map off the safe screen (11,570,91,654)
+     Story off the safe screen (97,570,177,654)
+     Satchel off the safe screen (183,570,263,654)
+     How to Play off the safe screen (269,570,349,654)
+BAD fresh 360x560 notch
+     START ADVENTURE off the safe screen (36,462,324,611)
+     World Map off the safe screen (11,607,91,691)
+     Story off the safe screen (97,607,177,691)
+     Satchel off the safe screen (183,607,263,691)
+     How to Play off the safe screen (269,607,349,691)
+BAD fresh 360x640
+     World Map off the safe screen (11,588,91,672)
+     Story off the safe screen (97,588,177,672)
+     Satchel off the safe screen (183,588,263,672)
+     How to Play off the safe screen (269,588,349,672)
+BAD fresh 360x640 notch
+     START ADVENTURE off the safe screen (36,480,324,629)
+     World Map off the safe screen (11,625,91,709)
+     Story off the safe screen (97,625,177,709)
+     Satchel off the safe screen (183,625,263,709)
+     How to Play off the safe screen (269,625,349,709)
+ok  fresh 360x740
+BAD fresh 360x740 notch
+     World Map off the safe screen (11,679,91,763)
+     Story off the safe screen (97,679,177,763)
+     Satchel off the safe screen (183,679,263,763)
+     How to Play off the safe screen (269,679,349,763)
+ok  fresh 360x780
+BAD fresh 360x780 notch
+     World Map off the safe screen (11,688,91,772)
+     Story off the safe screen (97,688,177,772)
+     Satchel off the safe screen (183,688,263,772)
+     How to Play off the safe screen (269,688,349,772)
+BAD fresh 375x553
+     START ADVENTURE off the safe screen (38,432,338,587)
+     World Map off the safe screen (3,583,91,667)
+     Story off the safe screen (97,583,185,667)
+     Satchel off the safe screen (191,583,279,667)
+     How to Play off the safe screen (285,583,373,667)
+BAD fresh 375x553 notch
+     START ADVENTURE off the safe screen (38,469,338,624)
+     World Map off the safe screen (3,620,91,704)
+     Story off the safe screen (97,620,185,704)
+     Satchel off the safe screen (191,620,279,704)
+     How to Play off the safe screen (285,620,373,704)
+BAD fresh 375x667
+     World Map off the safe screen (3,608,91,692)
+     Story off the safe screen (97,608,185,692)
+     Satchel off the safe screen (191,608,279,692)
+     How to Play off the safe screen (285,608,373,692)
+BAD fresh 375x667 notch
+     START ADVENTURE off the safe screen (38,494,338,649)
+     World Map off the safe screen (3,645,91,729)
+     Story off the safe screen (97,645,185,729)
+     Satchel off the safe screen (191,645,279,729)
+     How to Play off the safe screen (285,645,373,729)
+ok  fresh 375x812
+BAD fresh 375x812 notch
+     World Map off the safe screen (3,711,91,795)
+     Story off the safe screen (97,711,185,795)
+     Satchel off the safe screen (191,711,279,795)
+     How to Play off the safe screen (285,711,373,795)
+BAD fresh 390x664
+     World Map off the safe screen (10,614,98,698)
+     Story off the safe screen (104,614,192,698)
+     Satchel off the safe screen (198,614,286,698)
+     How to Play off the safe screen (292,614,380,698)
+BAD fresh 390x664 notch
+     START ADVENTURE off the safe screen (45,500,345,655)
+     World Map off the safe screen (10,651,98,735)
+     Story off the safe screen (104,651,192,735)
+     Satchel off the safe screen (198,651,286,735)
+     How to Play off the safe screen (292,651,380,735)
+BAD fresh 390x750
+     World Map off the safe screen (10,674,98,758)
+     Story off the safe screen (104,674,192,758)
+     Satchel off the safe screen (198,674,286,758)
+     How to Play off the safe screen (292,674,380,758)
+BAD fresh 390x750 notch
+     World Map off the safe screen (10,711,98,795)
+     Story off the safe screen (104,711,192,795)
+     Satchel off the safe screen (198,711,286,795)
+     How to Play off the safe screen (292,711,380,795)
+ok  fresh 390x844
+BAD fresh 390x844 notch
+     World Map off the safe screen (10,732,98,816)
+     Story off the safe screen (104,732,192,816)
+     Satchel off the safe screen (198,732,286,816)
+     How to Play off the safe screen (292,732,380,816)
+BAD fresh 393x660
+     World Map off the safe screen (11,614,99,698)
+     Story off the safe screen (105,614,193,698)
+     Satchel off the safe screen (200,614,288,698)
+     How to Play off the safe screen (294,614,382,698)
+BAD fresh 393x660 notch
+     START ADVENTURE off the safe screen (47,500,347,655)
+     World Map off the safe screen (11,651,99,735)
+     Story off the safe screen (105,651,193,735)
+     Satchel off the safe screen (200,651,288,735)
+     How to Play off the safe screen (294,651,382,735)
+BAD fresh 412x701
+     World Map off the safe screen (20,684,108,768)
+     Story off the safe screen (115,684,203,768)
+     Satchel off the safe screen (209,684,297,768)
+     How to Play off the safe screen (304,684,392,768)
+BAD fresh 412x701 notch
+     START ADVENTURE off the safe screen (29,542,383,725)
+     World Map off the safe screen (20,721,108,805)
+     Story off the safe screen (115,721,203,805)
+     Satchel off the safe screen (209,721,297,805)
+     How to Play off the safe screen (304,721,392,805)
+BAD fresh 412x732
+     World Map off the safe screen (20,691,108,775)
+     Story off the safe screen (115,691,203,775)
+     Satchel off the safe screen (209,691,297,775)
+     How to Play off the safe screen (304,691,392,775)
+BAD fresh 412x732 notch
+     START ADVENTURE off the safe screen (29,549,383,732)
+     World Map off the safe screen (20,728,108,812)
+     Story off the safe screen (115,728,203,812)
+     Satchel off the safe screen (209,728,297,812)
+     How to Play off the safe screen (304,728,392,812)
+BAD fresh 412x785
+     World Map off the safe screen (20,702,108,786)
+     Story off the safe screen (115,702,203,786)
+     Satchel off the safe screen (209,702,297,786)
+     How to Play off the safe screen (304,702,392,786)
+BAD fresh 412x785 notch
+     World Map off the safe screen (20,739,108,823)
+     Story off the safe screen (115,739,203,823)
+     Satchel off the safe screen (209,739,297,823)
+     How to Play off the safe screen (304,739,392,823)
+ok  fresh 412x915
+ok  fresh 412x915 notch
+BAD fresh 430x740
+     World Map off the safe screen (29,704,117,788)
+     Story off the safe screen (124,704,212,788)
+     Satchel off the safe screen (218,704,306,788)
+     How to Play off the safe screen (313,704,401,788)
+BAD fresh 430x740 notch
+     START ADVENTURE off the safe screen (35,559,395,745)
+     World Map off the safe screen (29,741,117,825)
+     Story off the safe screen (124,741,212,825)
+     Satchel off the safe screen (218,741,306,825)
+     How to Play off the safe screen (313,741,401,825)
+ok  fresh 430x932
+ok  fresh 430x932 notch
+BAD fresh 568x320
+     World Map: 26% of it is Refresh game's
+     How to Play off the safe screen (520,198,608,274)
+     the words "Refresh game" and "World Map" touch
+BAD fresh 568x320 notch
+     World Map: 79% of it is Refresh game's
+     How to Play off the safe screen (504,192,592,268)
+     the words "Refresh game" and "World Map" touch
+BAD fresh 640x270
+     START ADVENTURE: 2% of it is Sound on's
+     World Map: 32% of it is Refresh game's
+     How to Play off the safe screen (575,173,663,249)
+     the words "Refresh game" and "World Map" touch
+BAD fresh 640x270 notch
+     START ADVENTURE: 5% of it is Sound on's
+     START ADVENTURE: 1% of it is Settings's
+     World Map: 47% of it is Refresh game's
+     How to Play off the safe screen (560,168,648,244)
+BAD fresh 640x320
+     World Map: 16% of it is Refresh game's
+     How to Play off the safe screen (575,198,663,274)
+     the words "Refresh game" and "World Map" touch
+BAD fresh 640x320 notch
+     World Map: 46% of it is Refresh game's
+     How to Play off the safe screen (560,193,648,269)
+     the words "Refresh game" and "World Map" touch
+BAD fresh 640x360
+     World Map: 6% of it is Refresh game's
+     How to Play off the safe screen (575,214,663,298)
+     the words "Refresh game" and "World Map" touch
+BAD fresh 640x360 notch
+     World Map: 26% of it is Refresh game's
+     How to Play off the safe screen (560,209,648,293)
+     the words "Refresh game" and "World Map" touch
+BAD fresh 667x331
+     World Map: 10% of it is Refresh game's
+     How to Play off the safe screen (596,204,684,280)
+     the words "Refresh game" and "World Map" touch
+BAD fresh 667x331 notch
+     World Map: 35% of it is Refresh game's
+     How to Play off the safe screen (581,199,669,275)
+     the words "Refresh game" and "World Map" touch
+BAD fresh 667x375
+     World Map: 2% of it is Refresh game's
+     How to Play off the safe screen (596,222,684,306)
+BAD fresh 667x375 notch
+     World Map: 20% of it is Refresh game's
+     How to Play off the safe screen (581,217,669,301)
+     the words "Refresh game" and "World Map" touch
+BAD fresh 700x360
+     World Map: 4% of it is Refresh game's
+     How to Play off the safe screen (622,215,710,299)
+BAD fresh 700x360 notch
+     World Map: 19% of it is Refresh game's
+     How to Play off the safe screen (606,209,694,293)
+     the words "Refresh game" and "World Map" touch
+BAD fresh 732x412
+     How to Play off the safe screen (647,243,735,327)
+BAD fresh 732x412 notch
+     World Map: 4% of it is Refresh game's
+     How to Play off the safe screen (631,238,719,322)
+     the words "Refresh game" and "World Map" touch
+ok  fresh 740x360
+BAD fresh 740x360 notch
+     World Map: 15% of it is Refresh game's
+     How to Play off the safe screen (637,213,725,297)
+ok  fresh 780x360
+BAD fresh 780x360 notch
+     World Map: 11% of it is Refresh game's
+     How to Play off the safe screen (668,217,756,301)
+ok  fresh 800x360
+BAD fresh 800x360 notch
+     World Map: 4% of it is Refresh game's
+     How to Play off the safe screen (684,219,772,303)
+ok  fresh 844x340
+BAD fresh 844x340 notch
+     How to Play off the safe screen (718,204,806,280)
+ok  fresh 844x390
+BAD fresh 844x390 notch
+     How to Play off the safe screen (718,234,806,318)
+ok  fresh 896x414
+ok  fresh 896x414 notch
+ok  fresh 915x412
+ok  fresh 915x412 notch
+ok  fresh 932x430
+ok  fresh 932x430 notch
+ok  fresh 1024x600
+ok  fresh 1280x720
+ok  fresh 768x1024
+ok  fresh 1024x768
+385 faults

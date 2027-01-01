@@ -1,0 +1,153 @@
+ok  done 320x460
+ok  done 320x568
+ok  done 320x568 notch
+ok  done 360x560
+ok  done 360x560 notch
+ok  done 360x640
+ok  done 360x640 notch
+ok  done 360x740
+ok  done 360x740 notch
+ok  done 360x780
+ok  done 360x780 notch
+ok  done 375x553
+ok  done 375x553 notch
+ok  done 375x667
+ok  done 375x667 notch
+ok  done 375x812
+ok  done 375x812 notch
+ok  done 390x664
+ok  done 390x664 notch
+ok  done 390x750
+ok  done 390x750 notch
+ok  done 390x844
+ok  done 390x844 notch
+ok  done 393x660
+ok  done 393x660 notch
+ok  done 412x701
+ok  done 412x701 notch
+ok  done 412x732
+ok  done 412x732 notch
+ok  done 412x785
+ok  done 412x785 notch
+ok  done 412x915
+ok  done 412x915 notch
+ok  done 430x740
+ok  done 430x740 notch
+ok  done 430x932
+ok  done 430x932 notch
+ok  done 568x320
+ok  done 568x320 notch
+BAD done 640x270
+     CONTINUE Dot's stage · 270: 4% of it is Sound on's
+BAD done 640x270 notch
+     CONTINUE Dot's stage · 270: 5% of it is Sound on's
+     CONTINUE Dot's stage · 270: 2% of it is Settings's
+ok  done 640x320
+ok  done 640x320 notch
+ok  done 640x360
+ok  done 640x360 notch
+ok  done 667x331
+ok  done 667x331 notch
+ok  done 667x375
+ok  done 667x375 notch
+ok  done 700x360
+ok  done 700x360 notch
+ok  done 732x412
+ok  done 732x412 notch
+ok  done 740x360
+ok  done 740x360 notch
+ok  done 780x360
+ok  done 780x360 notch
+ok  done 800x360
+ok  done 800x360 notch
+ok  done 844x340
+ok  done 844x340 notch
+ok  done 844x390
+ok  done 844x390 notch
+ok  done 896x414
+ok  done 896x414 notch
+ok  done 915x412
+ok  done 915x412 notch
+ok  done 932x430
+ok  done 932x430 notch
+ok  done 1024x600
+ok  done 1280x720
+ok  done 768x1024
+ok  done 1024x768
+ok  fresh 320x460
+ok  fresh 320x568
+ok  fresh 320x568 notch
+ok  fresh 360x560
+ok  fresh 360x560 notch
+ok  fresh 360x640
+ok  fresh 360x640 notch
+ok  fresh 360x740
+ok  fresh 360x740 notch
+ok  fresh 360x780
+ok  fresh 360x780 notch
+ok  fresh 375x553
+ok  fresh 375x553 notch
+ok  fresh 375x667
+ok  fresh 375x667 notch
+ok  fresh 375x812
+ok  fresh 375x812 notch
+ok  fresh 390x664
+ok  fresh 390x664 notch
+ok  fresh 390x750
+ok  fresh 390x750 notch
+ok  fresh 390x844
+ok  fresh 390x844 notch
+ok  fresh 393x660
+ok  fresh 393x660 notch
+ok  fresh 412x701
+ok  fresh 412x701 notch
+ok  fresh 412x732
+ok  fresh 412x732 notch
+ok  fresh 412x785
+ok  fresh 412x785 notch
+ok  fresh 412x915
+ok  fresh 412x915 notch
+ok  fresh 430x740
+ok  fresh 430x740 notch
+ok  fresh 430x932
+ok  fresh 430x932 notch
+ok  fresh 568x320
+ok  fresh 568x320 notch
+BAD fresh 640x270
+     START ADVENTURE: 2% of it is Sound on's
+BAD fresh 640x270 notch
+     START ADVENTURE: 4% of it is Sound on's
+     START ADVENTURE: 1% of it is Settings's
+ok  fresh 640x320
+ok  fresh 640x320 notch
+ok  fresh 640x360
+ok  fresh 640x360 notch
+ok  fresh 667x331
+ok  fresh 667x331 notch
+ok  fresh 667x375
+ok  fresh 667x375 notch
+ok  fresh 700x360
+ok  fresh 700x360 notch
+ok  fresh 732x412
+ok  fresh 732x412 notch
+ok  fresh 740x360
+ok  fresh 740x360 notch
+ok  fresh 780x360
+ok  fresh 780x360 notch
+ok  fresh 800x360
+ok  fresh 800x360 notch
+ok  fresh 844x340
+ok  fresh 844x340 notch
+ok  fresh 844x390
+ok  fresh 844x390 notch
+ok  fresh 896x414
+ok  fresh 896x414 notch
+ok  fresh 915x412
+ok  fresh 915x412 notch
+ok  fresh 932x430
+ok  fresh 932x430 notch
+ok  fresh 1024x600
+ok  fresh 1280x720
+ok  fresh 768x1024
+ok  fresh 1024x768
+6 faults
