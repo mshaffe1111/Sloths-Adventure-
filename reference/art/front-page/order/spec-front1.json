@@ -3,9 +3,9 @@
  "edits": [
   {
    "name": "two",
-   "src": "gh:6be58c247a9f0ec4c2bf405eb3c8d23603ea383b:reference/art/front-page/order/in-1-two.png",
+   "src": "gh:4790091d73753ecd0fd666c790a9eb28309e1a1f:reference/art/front-page/order/in-1-two.png",
    "refs": [
-    "gh:6be58c247a9f0ec4c2bf405eb3c8d23603ea383b:reference/art/front-page/order/ref-the-two.png"
+    "gh:4790091d73753ecd0fd666c790a9eb28309e1a1f:reference/art/front-page/order/ref-the-two.png"
    ],
    "prompt": "Repaint Picture 1 as ONE drawing by one hand, same places, same sizes, same flat blue background. The slow one is the orange-brown sloth of Picture 2 on the left: cream face, dark brown eye patches, cream belly, cream bandage wraps on both wrists, small brown leather satchel on a strap across his chest, no clothes. The quick one is the grey-brown sloth of Picture 2 on the right: pink headband, pink running vest with a white bib that says 07, pink wristbands, teal shorts, pink sneakers with green laces. Keep both exactly these people. The orange-brown sloth hangs by ONE long arm from something above: his fist is closed over an edge at the top right, shoulder pulled up to his ear, the whole body stretched long and heavy and turned a little by the weight. He looks straight at us, eyes half shut, sleepy, perfectly content, smiling. His other arm hangs loose, one leg kicks free. The grey-brown sloth hangs under him: ONE clear hand grips ONE of his ankles, arm stretched long, her body swinging out to the left, feet kicking in the air; her mouth is wide open, she is scolding, brows up; her free arm pushes out to the right with the palm flat. Painted like a hand-painted storybook film poster: real volume, soft shaded fur painted in strokes, warm dark brown outline that grows thick and thin, one low golden evening sun from the LEFT: warm light on the left side of every form, deep cool shade on the right side and under the chin, arms and belly. No pale rim round the figures. ",
    "neg": "extra arms, extra legs, extra hands, extra characters, human hands, five fingers, pale outline, white halo, glow round the figure, sticker, flat colours, photo, 3d render, text, watermark, blurry, tail, wrong number, missing satchel, missing headband",
@@ -25,9 +25,9 @@
   },
   {
    "name": "croc",
-   "src": "gh:6be58c247a9f0ec4c2bf405eb3c8d23603ea383b:reference/art/front-page/order/in-2-croc.png",
+   "src": "gh:4790091d73753ecd0fd666c790a9eb28309e1a1f:reference/art/front-page/order/in-2-croc.png",
    "refs": [
-    "gh:6be58c247a9f0ec4c2bf405eb3c8d23603ea383b:reference/art/front-page/order/ref-croc.png"
+    "gh:4790091d73753ecd0fd666c790a9eb28309e1a1f:reference/art/front-page/order/ref-croc.png"
    ],
    "prompt": "Repaint Picture 1 in the paint and line of a storybook film poster, same place, same flat magenta background. A friendly-foolish king crocodile, the one of Picture 2, rises out of the water, head tipped up, jaws WIDE open, a broad strong snout, rounded teeth, pink tongue, a small pink flower crown with gold beads; one round eye rolls UP, hopeful, like a dog under a table. He stands in calm green water to the neck: a clean waterline with two rings and a few drops. Painted like a hand-painted storybook film poster: real volume, soft shaded fur painted in strokes, warm dark brown outline that grows thick and thin, one low golden evening sun from the LEFT: warm light on the left side of every form, deep cool shade on the right side and under the chin, arms and belly. No pale rim round the figures. ",
    "neg": "photo, realistic, scary, blood, extra jaws, two heads, thin snout, text, watermark, white halo, blurry",
@@ -43,7 +43,7 @@
   },
   {
    "name": "valley",
-   "src": "gh:6be58c247a9f0ec4c2bf405eb3c8d23603ea383b:reference/art/front-page/order/in-6-valley.png",
+   "src": "gh:4790091d73753ecd0fd666c790a9eb28309e1a1f:reference/art/front-page/order/in-6-valley.png",
    "refs": [],
    "prompt": "Repaint this as one wide rainforest valley at a golden low sun, hand-painted storybook film poster, no outlines in the distance: the sun low at the left behind one bare round hill, layer behind layer of trees losing themselves in glowing mist, a still green pool in front at the bottom with the sky in it, soft shafts of light falling to the right. Calm and empty in the middle. Keep the hill and the sun where they are.",
    "neg": "characters, animals, people, buildings, castle, text, watermark, photo, pink sky, frame, border, black outlines, blurry",
@@ -59,7 +59,7 @@
   },
   {
    "name": "dragon",
-   "src": "gh:6be58c247a9f0ec4c2bf405eb3c8d23603ea383b:reference/art/front-page/order/in-7-dragon.png",
+   "src": "gh:4790091d73753ecd0fd666c790a9eb28309e1a1f:reference/art/front-page/order/in-7-dragon.png",
    "refs": [],
    "prompt": "Repaint this same old grey-green dragon, same pose, same place, same flat magenta background. He is huge and kind and a little worried, he leans down and looks at something small below right. Painted like a hand-painted storybook film poster: real volume, soft shaded fur painted in strokes, warm dark brown outline that grows thick and thin, one low golden evening sun from the LEFT: warm light on the left side of every form, deep cool shade on the right side and under the chin, arms and belly. No pale rim round the figures. ",
    "neg": "wings, fire, scary, teeth, extra legs, text, watermark, photo, white halo, blurry",
@@ -75,7 +75,7 @@
   },
   {
    "name": "stone",
-   "src": "gh:6be58c247a9f0ec4c2bf405eb3c8d23603ea383b:reference/art/front-page/order/in-8-stone.png",
+   "src": "gh:4790091d73753ecd0fd666c790a9eb28309e1a1f:reference/art/front-page/order/in-8-stone.png",
    "refs": [],
    "prompt": "Repaint this same giant of mossy stone blocks, same place, same flat magenta background. He is as big as a hill, patient, amused; heavy eyelids, calm amber eyes looking down to the left. Painted like a hand-painted storybook film poster: real volume, soft shaded fur painted in strokes, warm dark brown outline that grows thick and thin, one low golden evening sun from the LEFT: warm light on the left side of every form, deep cool shade on the right side and under the chin, arms and belly. No pale rim round the figures. ",
    "neg": "glowing eyes, scary, text, watermark, photo, white halo, blurry",
@@ -91,9 +91,9 @@
   },
   {
    "name": "log",
-   "src": "gh:6be58c247a9f0ec4c2bf405eb3c8d23603ea383b:reference/art/front-page/order/in-9-log.png",
+   "src": "gh:4790091d73753ecd0fd666c790a9eb28309e1a1f:reference/art/front-page/order/in-9-log.png",
    "refs": [
-    "gh:6be58c247a9f0ec4c2bf405eb3c8d23603ea383b:reference/art/front-page/order/ref-the-two.png"
+    "gh:4790091d73753ecd0fd666c790a9eb28309e1a1f:reference/art/front-page/order/ref-the-two.png"
    ],
    "prompt": "Repaint Picture 1 as ONE drawing by one hand, same places, same flat blue background. The slow one is the orange-brown sloth of Picture 2 on the left: cream face, dark brown eye patches, cream belly, cream bandage wraps on both wrists, small brown leather satchel on a strap across his chest, no clothes. The quick one is the grey-brown sloth of Picture 2 on the right: pink headband, pink running vest with a white bib that says 07, pink wristbands, teal shorts, pink sneakers with green laces. Keep both exactly these people. They sit side by side on the mossy log with their full weight, knees bent, lower legs and feet hanging down in front of the log, moss pressed down under them, soft shadow under them on the wood. The orange-brown sloth holds a cream letter with a red seal high up in his left hand, slow smile. The grey-brown sloth leans on his side and looks UP at the letter, bright and curious. There is a small gap between his nose and her headband. Painted like a hand-painted storybook film poster: real volume, soft shaded fur painted in strokes, warm dark brown outline that grows thick and thin, one low golden evening sun from the LEFT: warm light on the left side of every form, deep cool shade on the right side and under the chin, arms and belly. No pale rim round the figures. ",
    "neg": "extra arms, extra legs, extra hands, extra characters, human hands, five fingers, pale outline, white halo, glow round the figure, sticker, flat colours, photo, 3d render, text, watermark, blurry, tail, wrong number, missing satchel, missing headband",
