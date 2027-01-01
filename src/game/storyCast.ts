@@ -8,7 +8,7 @@ import type { SceneActor, StoryPanel, StoryScene } from './story.ts';
 import { framesOf } from './storyActors.ts';
 import { POKEY, VISEMES, pokeyPage } from './heroStory.ts';
 import { MEECA } from './jennifurSprite.ts';
-import { dotPage } from './dotSprite.ts';
+import { dotPage, type DotPose } from './dotSprite.ts';
 import { CELS, HEADS } from './storyCels.ts';
 
 /** a page of the three who are in nearly every story by its name (storyHd.ts: `pokey-2`), one of the crowd's by its number (storyCels.ts) */
@@ -20,15 +20,27 @@ export const REST = { milo: 'idle', daisy: 'happy', daisy_wave: 'scaredwave' } a
 /** the General's card, one of the crowd's pictures, where a boss of World 10 stands as himself (storyArt.ts) */
 export const generalCard = (a?: Pick<SceneActor, 'beaten' | 'angry'>): string => `gn.card_${a?.beaten ? 'fallen' : a?.angry ? 'roar' : 'idle'}`;
 
-const known = new WeakMap<SceneActor, string[]>();
-/** the pages Pokey, Meeca or Dot is shown from in one picture, whatever he does in it */
-export function onPages(a: SceneActor): string[] {
+/** every frame Pokey, Meeca or Dot may be shown in, in one picture, with the page it is on */
+const known = new WeakMap<SceneActor, Array<[frame: string, page: string]>>();
+function shownIn(a: SceneActor): Array<[frame: string, page: string]> {
   let q = known.get(a);
   if (!q) {
-    const of = (ch: typeof POKEY, rest: string) => framesOf(ch, a, rest).map(ch.page), all = a.kind === 'milo' ? (a.portrait ? faces(a).map(pokeyPage) : of(POKEY, REST.milo)) : a.kind === 'daisy' || a.kind === 'daisy_wave' ? of(MEECA, REST[a.kind]) : a.kind === 'dot' && !a.floury ? [dotPage(a.dotPose ?? 'hover')] : [];
-    known.set(a, (q = [...new Set(all.filter((k) => k !== undefined))]));
+    const on = (names: string[], page: (n: string) => string | undefined) => names.flatMap((n) => { const k = page(n); return k ? [[n, k] as [string, string]] : []; });
+    q = a.kind === 'milo' ? (a.portrait ? on(faces(a), pokeyPage) : on(framesOf(POKEY, a, REST.milo), POKEY.page)) : a.kind === 'daisy' || a.kind === 'daisy_wave' ? on(framesOf(MEECA, a, REST[a.kind]), MEECA.page) : a.kind === 'dot' && !a.floury ? on([a.dotPose ?? 'hover'], (p) => dotPage(p as DotPose)) : [];
+    known.set(a, q);
   }
   return q;
+}
+/** the pages Pokey, Meeca or Dot is shown from in one picture, whatever he does in it */
+export const onPages = (a: SceneActor): string[] => [...new Set(shownIn(a).map(([, k]) => k))];
+/**
+ * While some of them are still on their way (`ready` starts fetching those that are not in): the ONE pose of this picture he holds, from a page that is; undefined: all are in, he does what the picture says; null: none is, he is not there yet.
+ * So he comes on with his first page, does not come and go with his poses, and who stood in the last picture is not gone in this one (the lead's sheet, 1-1)
+ */
+export function holds(a: SceneActor, ready: (page: string) => boolean): string | null | undefined {
+  let all = true, one: string | null = null;
+  for (const [f, k] of shownIn(a)) if (!ready(k)) all = false; else one ??= f;
+  return all ? undefined : one;
 }
 /** his big face: the faces of its timeline, the calm one where that names none; and while he talks a calm face moves its mouth (storyArt.ts drawPortrait) */
 function faces(a: SceneActor): string[] {
@@ -36,8 +48,16 @@ function faces(a: SceneActor): string[] {
   return a.mood === 'talk' && all.some((n) => n === 'face_calm' || n === 'face_neutral') ? [...all, ...VISEMES] : all;
 }
 
-/** the pages a story shows, each once, in the order it first shows them */
+/**
+ * The pages a story shows, each once, in the order it first shows them; only who has come on stays: the other pages of Pokey and of Meeca that the story will want come before anybody new does. (On a poor line he stood in the prologue's sixth picture and was
+ * gone in the seventh, where he sits another way: the lead's sheet, 1-1)
+ */
 export function castOf(panels: readonly StoryPanel[]): CastPage[] {
+  const all = seenIn(panels), on = new Set<CastPage>();
+  for (const p of panels) { for (const k of seenIn([p])) on.add(k); for (const who of ['pokey-', 'meeca-']) if ([...on].some((k) => String(k).startsWith(who))) for (const k of all) if (String(k).startsWith(who)) on.add(k); }
+  return [...on];
+}
+function seenIn(panels: readonly StoryPanel[]): CastPage[] {
   const on = new Set<CastPage>(), cel = (key?: string) => { const c = key === undefined ? undefined : CELS[key]; if (c) on.add(c.a); };
   const see = (s: StoryScene) => {
     if (s.lineup) cel(generalCard());

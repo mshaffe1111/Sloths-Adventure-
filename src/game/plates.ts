@@ -26,7 +26,7 @@ export function plateImage(key: string): HTMLImageElement | null {
   } else {
     const url = plateUrl(key);
     if (!url || typeof Image === 'undefined') return null;
-    im = new Image();
+    im = new Image(); im.fetchPriority = 'high'; // (the painting before whoever stands in it: storyHd.ts)
     im.src = url;
     imgs.set(key, im);
     for (const k of imgs.keys()) {
