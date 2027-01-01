@@ -1,6 +1,6 @@
 # All the scenes behind a guardian, and the next level before them (ENG-STEPFOOT, Fri 1-1; the lead's orders of 1:38 and 1:40 PM ET)
 
-Code: `d0e2e055d93b0e49a02de7d8cc34a7da510b0c4b`, eleven commits on 0.10.35 as it ships (e7d5b56912): ENG-W6LEAF's eight and my three. For 0.10.36.
+Code: `1ec915afd9ed37c8208a2453d4d8df1aeb004787`, twelve commits on 0.10.35 as it ships (e7d5b56912): ENG-W6LEAF's eight and my four (the last one a test's only). For 0.10.36.
 All seconds: 1.6 Mbit/s, 300 ms, processor four times slower, HTTP/2, first visit, upright, ONE film each; a second more or less is scatter.
 
 ## What the lead and ENG-W6BASKET saw after the Drake's talk (9-10)
@@ -46,3 +46,9 @@ Seconds after the tap on the title. Sheet: 2-10-and-6-10-before-the-fight.jpg. T
 ## The stutter at 1-1 (34 gaps over 100 ms in one run)
 
 It did not come back: three runs, nothing else running: 4, 3 and 3 gaps over 100 ms, longest 205, 199 and 198 ms.
+
+## Checked on the code above
+
+tsc, build, chunkcheck, artcheck, knowncheck, generality, filelist (171 pictures of no level, twelve fewer). 112 test files round the lists, the stories and the levels, 911 tests; the ten world walks (waitedForW1 to W10), 103 tests. None red at the end.
+World 2's walk WAS red at first, and it was my own new check that was wrong: it took the town crier, who stands by the road in 2-6, for a page of the scene behind. Every list stands as it was; the check now asks the walk whether the level itself draws the page. I had not run the ten world walks on my first hash for 0.10.36 (b6f07202dc), and did not say so.
+NOT RUN: the full list, drawcheck, a phone, sideways films.
