@@ -3,17 +3,17 @@ import sys; sys.argv=['x','.']
 import numpy as np, json
 from PIL import Image
 S='/tmp/claude-0/s/955264230877/scratchpad/fp/'; J=json.load(open(S+'group/group.json')); Q=3
-UP=['golem','drake','hill-up','general','eagle','chick','monarch','pell','queen','grandpa','queen-arm','otter','cat','log','pair','dot','bloom','bud','sentry','snake','croc']
-SIDE={'golem':(232,306,.72),'drake':(32,318,.885),'eagle':(254,88,.81),'chick':(192,98,.765),'monarch':(352,92,.82),'pell':(24,300,.826),'otter':(66,346,.859),'cat':(428,347,.925),'bloom':(358,320,1.),'bud':(358,320,1.),'sentry':(120,314,.868),'snake':(428,384,.846)}
-ANCH={'golem':(188,506),'drake':(-30,508),'eagle':(228,219),'chick':(152,232),'monarch':(58,262),'pell':(24,436),'otter':(62,540),'cat':(414,548),'bloom':(342,519),'bud':(342,519),'sentry':(40,514),'snake':(380,610)}
+UP=['eagle','golem','drake','hill-up','general','chick','monarch','pell','queen','grandpa','queen-arm','otter','cat','log','pair','dot','bloom','bud','sentry','snake','croc']
+SIDE={'golem':(232,306,.76),'drake':(32,318,.885),'eagle':(256,91.5,.81),'chick':(192,98,.765),'monarch':(352,92,.82),'pell':(24,300,.826),'otter':(66,346,.859),'cat':(428,342,.925),'bloom':(358,315,1.),'bud':(358,315,1.),'sentry':(120,309,.868),'snake':(428,384,.846)}
+ANCH={'golem':(188,506),'drake':(-30,508),'eagle':(222,224),'chick':(152,232),'monarch':(58,262),'pell':(24,436),'otter':(62,540),'cat':(414,541),'bloom':(342,513),'bud':(342,513),'sentry':(40,508),'snake':(380,610)}
 WHO={'chick':4,'snake':1,'croc':2,'cat':3,'eagle':4,'queen':5,'otter':6,'golem':7,'monarch':8,'drake':9}; GEN={'up':(24,6),'side':(44,10)}; END=('pell','grandpa','queen-arm','bloom'); 
 def side(n): # the same picture, its place sideways: x, y, h
     j=J['g-'+(n+'-side' if n in('drake','croc') else n)]; 
     if n=='croc': return j['x'],j['y'],j['h']
     if n in SIDE: (x,y,k),(ax,ay)=SIDE[n],ANCH[n]; return x+(j['x']-ax)*k,y+(j['y']-ay)*k,j['h']*k
     if n in('queen','queen-arm','grandpa'): k=.926; return 382+(j['x']-300)*k,268+(j['y']-432)*k,j['h']*k
-    if n=='log': k=330/372; return 238+(j['x']-204)*k,294+(j['y']-483)*k,j['h']*k
-    if n=='pair': k=.84; return 259+(j['x']-230.5)*k,313.2+(j['y']-506.5)*k,j['h']*k
+    if n=='log': k=330/372; return 238+(j['x']-204)*k,289+(j['y']-477)*k,j['h']*k
+    if n=='pair': k=.84; return 259+(j['x']-230.5)*k,315.4+(j['y']-509)*k,j['h']*k
     if n=='dot': k=.84; return 322+(j['x']-336)*k,118+(j['y']-226)*k,j['h']*k
     if n=='general': k=.95; return 20+(j['x']-24)*k,171+(j['y']-400)*k,j['h']*k
     return j['x'],j['y'],j['h']

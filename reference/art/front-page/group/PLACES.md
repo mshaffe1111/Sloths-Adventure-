@@ -19,3 +19,7 @@ New files: g-chick (apart from the eagle, comes with it), g-croc and g-croc-side
 - Sideways the dragon is farther left and green, the giant gray: two, not one heap.
 - No shadows lie on the mist any more.
 
+## Second pass after READ-1 (newest, wins)
+- g-eagle now lies BEHIND g-golem (first in the order): its belly goes behind the stone. New picture: no wing under the beak.
+- g-croc is at FRONT's place (54, 660, h 134): out of the hollow log. Your own line for it in tools/art/front/group.py can go or stay, it says the same.
+- New: g-pair and both blinks (three claws on his lower paw), g-queen, g-queen-arm, g-eagle. Moved: log, flower, cat, sentry, pair, giant (sideways larger).
