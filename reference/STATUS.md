@@ -25,6 +25,12 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**1:47 PM, Fri 1-1: 0.10.35 FROZEN ANEW: e7d5b5691230684289c48678651edbd061bd6c6f.** Two files against 1d73de82a1 (src/index.css, clipcheck.mjs). CHECKED by the lead: the diff; built to `$S/dist35b`; the title at ten sizes, 360 to 412 px wide, whole on all. REPORTED, no red: draw 80 of 80, paint, lock 103 of 103, buildcheck, keyboard, 107 world tests. Running: six shares, clip whole, ENG-W9HEAT's six openings, store build; GitHub's run about 2:00. Then Matt is asked.
+- Front page art done and looked at (t-art-w6 bfb6c0c277, for FRONT 711f89d7ec): ten worlds, upright and sideways, coloured and dark; the snail creeps on with each world. Now the map's three stage discs for MENUS.
+- Story scenes after a level (ENG-STEPFOOT b6f07202dc, sheet on fe5438d5dd, looked at: yes): goes on ENG-W6LEAF's f121661337; asked: next level there by second 120 on the poor line, the soldiers at the gate after 9-10, nine more halfway scenes filmed. 0.10.36.
+- ENG-W6BASKET builds 6-10's talk (Pokey at the chair line, words' box off the mouth sideways, all ten guardians looked at) for 0.10.36.
+- How to Play: 24 pages of Worlds 4 to 9 (048d2f8ec2) read by the lead, in; MENUS checks every "how" line in the running level.
+
 **1:30 PM, Fri 1-1: FRONT PAGE AND MENUS, THE LOOK IS SETTLED.**
 - FRONT PAGE (0.10.36): ART-W6's second round looked at, yes: upright t-art-w6 1af5e81aa4, sideways 040277c913; cut pieces for FRONT bdd585a20e. Matt has both pictures in chat (no answer on them yet). Open: vines cut by a line over the log, drum to the left corner, version line sideways, the group on all ten worlds' skies (ART-W6, next), every width 320 to 430 (FRONT). Nobody wears a collar.
 - MENUS (0.10.36): inventory t-menus 326aa711cb (347 screens, 25 faults); cured on the branch, REPORTED: "Start a new game?" hid its yes button; 16 How to Play pages stayed locked after a save was loaded on a new phone. Stills e49b32d18b: frame yes, paper yes, Settings as tall as the satchel, map numbers bigger and lighter. They build the whole family now.
