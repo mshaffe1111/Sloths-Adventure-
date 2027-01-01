@@ -25,6 +25,11 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**12:28 PM, Fri 1-1: STORIES ON A POOR LINE: e8c74db4d9 AND a5356b029d ARE WITHDRAWN.** ENG-W6LEAF's own 3-second count found Pokey gone in the middle of the prologue and later than today in about 20 places, and the old seconds were measured on HTTP/1.1 (too kind; "18.5 -> 5.4 s" does not hold, Matt is told). Candidate: bd361c8a0bcdc2051e25fe4d240226ade6752898, not read by ENG-STEPFOOT yet. Lead looked at the sheet: better, both stories still black till 11 s.
+- **Ruled:** music after the first page's pictures; painting first, alone (bar: painting 5 s, first speaker 10 s in the prologue on HTTP/2); prologue fetched on the title for who has no save; a soft 1 kB copy only if that fails; good line unchanged.
+- ENG-STEPFOOT: all ten halfway scenes, the gate, the flashback and the First Note after 1-1, on top of it; 1-1's opening not a tenth later.
+- ENG-W6A cut 1: memory bar 60 MB above today over ten levels; iPhones and 3 GB phones stay as today.
+
 **11:10 AM, Fri 1-1: FOUR LANES BEGAN BY THEMSELVES; MATT HAS NOT STARTED THE DAY.** All REPORTED, none looked at by the lead yet.
 - **New rows for the next release:** ENG-STEPFOOT ad65e07e383d92f73292ceff6feb1c0f74da7ed9 (the talk after 7-10, 9-10 and S-1 is there when it opens, on a poor line; 7-10's win given, not fought). ENG-W6LEAF a5356b029d14b824f380c64f8c981fb8eeafee27 on top of it (a story asks only for who is in it: 208 -> 53 MiB, prologue 18.5 -> 5.4 s on a poor line), ONLY after ENG-STEPFOOT's yes.
 - **Then:** halfway and gate scenes on a poor line (after 6-5 Dot comes at 26 s) by one line on the list of the level before; the flashback's painting with the talk before it.
