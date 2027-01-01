@@ -31,3 +31,6 @@ Her collar is ART-W6's one iron band (0a5c01db14); `puppet.py` needs scipy since
 - 10-10 (words that say jump, longer rings on Easy): 8fdf11ff4c2e641619ba63d4c6be9d8c634895d8. 0.10.34 was closed without it: no word from Matt yet. ENG-W6MUD holds it in the first rows of the next release, 53e6c8f9acb68db8d64bf94a0fd71142cdbcf344 (REPORTED by them). Needs Matt's yes. Notes, films, the hand: reference/qa-reports/ENG-W5G-1010/.
 - A hand that plays by touch must not wait for the browser's answer to each touch: the kick came 0.65 s after the jump and every time was wrong.
 - Next of mine: 9-2's roof beside the cat (a knock and dust when butted, no word), after the release.
+- **Taken by the lead for the next release** (on 45b8da6b8c, in this order): 358a72767b743c15bf87afd75813941baf9fce13 the title on small phones, 7dc39e8a0003cd1681ad49b67b470a87ec25c906 a guardian's name whole, d7652dd5dfa2e4b14a54230ed5c3791a648d9be8 9-2's dust. Notes: reference/qa-reports/ENG-W5G-TITLE/REPORT.md. NOT CHECKED: a real iPhone's Safari; the full test list and the whole clip check on the last two (ENG-W6MUD's join).
+- Nothing is open with me. When Matt says yes to 10-10, I play him once more on the join.
+- A px of tolerance in a fit is a px the ellipsis does not have; and a cause is measured before it is cured (I had built a whole second mode for the name on a guess).
