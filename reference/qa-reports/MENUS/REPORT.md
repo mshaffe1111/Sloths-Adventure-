@@ -33,12 +33,12 @@ NOT MINE, told to the lead
 - An open page inside About has Back in place of the five tabs.
 
 ## Checked
-- **Nothing went away** (`tools/menus/reach.mjs`): 4566 buttons asked after on the three saves, both ways up, 4566 held, a planted one missed as it must. Five things have another place or name; each is written down there and looked up.
-- **The strict judge** (`tools/menus/tour.mjs`, TOUR_STRICT=1): nothing cut, covered, under 14 px or under 48 px; no badge and no X on words; no g or y without its tail; no list that hides its end. Green: three saves at 412x785 and 844x390; the World 5 save at all nine sizes. The other sizes for the new and the finished save are running.
+- **Nothing went away** (`tools/menus/reach.mjs`): 4566 buttons asked after on the three saves, both ways up, 4566 held, a planted one missed as it must. Six things have another place or name; each is written down there and looked up.
+- **The strict judge** (`tools/menus/tour.mjs`, TOUR_STRICT=1): nothing cut, covered, under 14 px or under 48 px; no badge and no X on words; no g or y without its tail; no list that hides its end. Green: three saves at all nine sizes, 27 walks; seven of the sizes in GitHub's wider letters, 412x785 and 844x390 in ours, with the pictures.
 - **With a notch** (48 px, and the bar at the foot): 4 walks (new and finished save, 412x915 and 915x412), 533 screens, green.
 - **Everybody is in**: `satchel/allShown.test.ts` (every creature, friend, scene and medal the stages use stands in its menu), `satchel/noSpoiler.test.ts`.
 - **Every line of the 24 move pages is done on the running stage** by a thumb, the drawn pad and the keys: `tools/menus/*.test.ts`, 52 tests, in CI now.
-- **Opening**: still to be measured, with nothing else running.
+- **Opening** (one page at a time, nothing else running, World 5 save upright, 67 openings): 29 ms in the middle; slowest the satchel's Finds, 132 ms; the aim was 150. On this machine, not on a phone. No card jumps as it opens. Turning to another world still moves the map's foot a little (0.02 to 0.06; 0.06 to 0.095 on main), because its words are longer or shorter.
 - Looked at by me: all sheets, both ways up, three saves.
 
 - **clipcheck** (`tools/perf/clipcheck.mjs`, its walk rewritten for the new page): no breach. None of the thirteen known menu faults shows any more; `clipknown.json` is empty. **Whoever joins t-front asks it again on the joined page.** In GitHub's letters too: PASS, 1082 s.
