@@ -31,13 +31,11 @@ if BASE:                       # so the stretch moves the shading but never ampl
 OUTDIR = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None   # write the sheet there instead (a variant to compare)
 JS = ("import {ROPE_FRAMES} from './src/game/heroRopeData.ts'; import {SWIM_MOVES} from './src/game/heroSwimData.ts';"
       "import {VINE_FRAMES} from './src/game/heroVineData.ts'; import {STORY_FRAMES} from './src/game/heroStoryData.ts';"
-      "import {STUDY_FRAMES} from './src/game/heroStudiesData.ts'; import {HERO_FRAMES} from './src/game/heroAtlasData.ts';"
       "const swim = {}; for (const [n, m] of Object.entries(SWIM_MOVES)) m.at.forEach(([x, y], i) => (swim[n + i] = {x, y, w: m.w, h: m.h}));"
-      "console.log(JSON.stringify({rope: ROPE_FRAMES, swim, vine: VINE_FRAMES, story: STORY_FRAMES, studies: STUDY_FRAMES, atlas: HERO_FRAMES}))")
+      "console.log(JSON.stringify({rope: ROPE_FRAMES, swim, vine: VINE_FRAMES, story: STORY_FRAMES}))")
 FRAMES = json.loads(subprocess.run(['npx', 'tsx', '-e', JS], capture_output=True, text=True, check=True).stdout)
 FRAMES['climb2'] = json.load(open('src/assets/hero/hero-climb2.json'))['frames']
-SHEET = {'rope': 'hero-rope', 'swim': 'pokey-swim', 'vine': 'hero-vine', 'story': 'hero-story', 'studies': 'hero-studies',
-         'atlas': 'hero-atlas', 'climb2': 'hero-climb2'}
+SHEET = {'rope': 'hero-rope', 'swim': 'pokey-swim', 'vine': 'hero-vine', 'story': 'hero-story', 'climb2': 'hero-climb2'}
 LOOPS = {'rope', 'swim', 'vine', 'climb2'}   # sheets whose frames the game cycles through in table order (smoothing wraps)
 _M = np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]]); _W = np.array([0.9505, 1.0, 1.089])
 

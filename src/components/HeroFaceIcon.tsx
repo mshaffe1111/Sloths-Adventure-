@@ -1,21 +1,14 @@
 import React from 'react';
-import { HERO_ATLAS_SIZE, HERO_FRAMES } from '../game/heroAtlasData.ts';
 import { heroSpriteEnabled } from '../game/heroSprite.ts';
 import { STD_ATLAS_SIZE, STD_ATLAS_URL, stdUi } from '../game/heroStandard.ts';
 import { PaintedIcon } from './icons/PaintedIcon.tsx';
-
-const ATLAS_URL = new URL('../assets/hero/hero-atlas.webp', import.meta.url).href;
 
 /**
  * One of the painted Pokey face portraits as a small icon (the lives counter). Falls back to the drawn sloth face
  * when the classic hero is selected, so the classic look stays whole.
  */
 export const HeroFaceIcon: React.FC<{ size?: number; face?: string; className?: string }> = ({ size = 20, face = 'face_happy', className }) => {
-  const sf = stdUi(face);
-  const f = sf ?? HERO_FRAMES[face];
-  const url = sf ? STD_ATLAS_URL : ATLAS_URL;
-  const atlasW = sf ? STD_ATLAS_SIZE.w : HERO_ATLAS_SIZE.w;
-  const atlasH = sf ? STD_ATLAS_SIZE.h : HERO_ATLAS_SIZE.h;
+  const f = stdUi(face);
   if (!heroSpriteEnabled() || !f) {
     return (
       <span className={className} style={{ display: 'inline-flex' }} aria-hidden="true">
@@ -32,9 +25,9 @@ export const HeroFaceIcon: React.FC<{ size?: number; face?: string; className?: 
         display: 'inline-block',
         width: size,
         height: size * (f.h / f.w),
-        backgroundImage: `url(${url})`,
+        backgroundImage: `url(${STD_ATLAS_URL})`,
         backgroundRepeat: 'no-repeat',
-        backgroundSize: `${atlasW * k}px ${atlasH * k}px`,
+        backgroundSize: `${STD_ATLAS_SIZE.w * k}px ${STD_ATLAS_SIZE.h * k}px`,
         backgroundPosition: `${-f.x * k}px ${-f.y * k}px`,
       }}
     />

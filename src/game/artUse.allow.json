@@ -144,18 +144,6 @@
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
-  "id": "src/game/heroStudiesData.ts#s3_11",
-  "owner": "story owner / lead",
-  "world": "story/characters",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/heroStudiesData.ts#s3_12",
-  "owner": "story owner / lead",
-  "world": "story/characters",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
   "id": "src/game/hudAtlasData.ts#ringDashed",
   "owner": "lead (UI)",
   "world": "ui",

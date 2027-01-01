@@ -1,0 +1,14 @@
+// node parts.mjs <dist with .map> [cover.json]: what is in the files the page loads with itself, by piece and size over the wire (gzip, as GitHub Pages sends it), and how much of each piece has run
+import fs from 'node:fs'; import zlib from 'node:zlib'; import { createRequire } from 'node:module'; const { TraceMap, eachMapping } = createRequire('/home/user/Sloths-Adventure-/x.js')('@jridgewell/trace-mapping');
+const [dist, cov] = process.argv.slice(2), html = fs.readFileSync(dist + '/index.html', 'utf8'), files = [...new Set([...html.matchAll(/(?:src|href)="[^"]*\/(assets\/[^"]+\.(?:js|css))"/g)].map((m) => m[1]))], gz = (b) => zlib.gzipSync(b, { level: 9 }).length;
+const marks = cov ? JSON.parse(fs.readFileSync(cov, 'utf8')) : [], mods = {}; let all = 0;
+for (const f of files) { const b = fs.readFileSync(`${dist}/${f}`), z = gz(b); all += z; const name = f.split('/').pop(); if (!f.endsWith('.js') || !fs.existsSync(`${dist}/${f}.map`)) { mods[name] = { file: name, raw: b.length, wire: z, ran: marks.map(() => 0) }; continue; }
+  const s = b.toString(), line = [0]; for (let i = 0; i < s.length; i++) if (s[i] === '\n') line.push(i + 1);
+  const seg = []; eachMapping(new TraceMap(fs.readFileSync(`${dist}/${f}.map`, 'utf8')), (m) => seg.push([line[m.generatedLine - 1] + m.generatedColumn, m.source ? m.source.replace(/^.*?\/src\//, 'src/').replace(/^.*node_modules\//, 'npm/') : null])); seg.sort((a, b) => a[0] - b[0]);
+  // (each stretch of the file, whose it is; its share of the wire: the module's own text packed, scaled so that the modules add up to the file)
+  const own = {}; let who = seg[0]?.[1] ?? '?', from = 0; const put = (to) => { (own[who] ??= []).push([from, to]); }; for (const [at, src] of seg) if (src && src !== who) { if (at > from) put(at); who = src; from = at; } put(s.length);
+  const packed = {}; let sum = 0; for (const [k, l] of Object.entries(own)) { packed[k] = gz(Buffer.from(l.map(([a, c]) => s.slice(a, c)).join(''))); sum += packed[k]; }
+  // (what has run by each moment: the innermost function decides)
+  const ran = marks.map((m) => { const x = m.scripts.find((q) => q.url === name), map = new Uint8Array(s.length); if (x) for (const [, a, c, n] of x.fns.sort((p, q) => p[1] - q[1] || q[2] - p[2])) map.fill(n ? 1 : 0, a, c); return map; });
+  for (const [k, l] of Object.entries(own)) { const raw = l.reduce((t, [a, c]) => t + c - a, 0), m = (mods[k] ??= { file: name, raw: 0, wire: 0, ran: marks.map(() => 0) }); m.raw += raw; m.wire += (packed[k] * z) / sum; ran.forEach((map, i) => { for (const [a, c] of l) for (let j = a; j < c; j++) m.ran[i] += map[j]; }); } }
+fs.writeFileSync(process.env.OUT ?? '/dev/stdout', JSON.stringify({ all, marks: marks.map((m) => m.name), mods })); console.error('over the wire', (all / 1e6).toFixed(2), 'MB in', files.length, 'files,', Object.keys(mods).length, 'pieces');

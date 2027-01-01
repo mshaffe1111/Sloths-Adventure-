@@ -10,7 +10,6 @@ import React, { useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { DotFace } from './DotFace.tsx';
 import { HeroPose } from './HeroPose.tsx';
-import { standardEnabled } from '../game/heroStandard.ts';
 import { backStack } from './nav/backStack.ts';
 import { W1_CUT, W1_CUT_URL } from '../game/w1CutArt.ts';
 import { OFFER_LINE, REASK_LINE } from '../game/helpLadder.ts';
@@ -115,7 +114,7 @@ export const HelpOffer: React.FC<{ reask: boolean; cut?: string; onAnswer: (yes:
           </button>
           <button type="button" className="ho-btn ho-no" aria-label="No, I will jump" onClick={() => answer(false)}>
             <span className="ho-pic" aria-hidden="true" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <HeroPose frame={standardEnabled() ? NO_POSE : 'jump_up'} height={88} maxWidth={96} />
+              <HeroPose frame={NO_POSE} height={88} maxWidth={96} />
             </span>
           </button>
         </div>
