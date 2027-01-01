@@ -63,3 +63,25 @@ Longest single freeze, today (two batches) and with all: 1-1 1.9 and 2.5, then 1
 ## Work
 Cut 2 is a few lines and a test. Cut 1 is the two loaders, the px check and a memory test. NOT RUN: sideways, a poor line, the pictures compared, a phone.
 tools/: the tracer, its reader, the untraced clock, the memory reading and the trials.
+
+---
+
+# Cut 2 is built (Thu 12-31, 7:28 PM ET)
+**3ff9ec1448**, on 0.10.33's tree; joined on cd6b8560d3 as **9e6ae2dfe85c7b1d631df0db5d71d0ab68a7f6ac**. The lead: it stays out of 0.10.34 and goes with cut 1 into the release after; both go on Matt's test link first.
+Tap to card gone, processor 4 times slower, the middle of six runs each, in turns (cut2-before-after.txt): 1-1 6.3 to 5.8 s, 1-6 6.6 to 6.1, 5-7 9.6 to 8.6, 9-3 5.9 to 5.3, 1-10 5.0 to 4.5.
+CHECKED: whole draw check 78 of 78 (on 0.10.33's tree); 58 test files that name its files, on the join; five levels looked at, both ways up, as the card opens and standing. NOT RUN: clip check, the other tests, a phone.
+The small thing on the title is in it. The title's two idles are still fetched once each, on a fast line and a poor one; the page's early request had to ask the same way (index.html).
+
+# Cut 1: what is known before it is built
+**Which sheets** (tools/who: the first draw of each picture, 4 times slower, ms): the same dozen on every level. The world's kit (w1, w5, w9: 330 to 390), props-atlas 250, hero-standard 215 to 320, hero-atlas 215 to 260, dress 235, dressnew 200 to 225, hud-atlas 100, stage-art 90, touch-fx 85, flowers-atlas 70 to 85, hero-vine 55; then the level's own (5-7's soldier 950, its great tree 290; 9-3's canopy 420). 191 files ask for sheets; these dozen belong to a few of them. So: those modules changed one by one, not every draw in the game.
+**MY TRIAL OF CUT 1 DID NOT LOOK THE SAME.** It drew the bitmap with the smoothing asked for ('high'): up to 255 steps apart on an edge, at every size. Found by tools/px (12 sheets, ten sizes from 1.3 to 0.2, against the picture as it is drawn today):
+- drawn 'low', a bitmap is the same **to the pixel at every size over a half**, all 12 sheets, enlarged too;
+- at a half or under it is not: there it must be drawn from a half made ready, as stripAside.ts does (even sides only; an odd side stays with the picture, as today).
+So the times of the trial stand as a guide only; the real cut is measured again. This is this machine's browser, with no graphics chip: on a phone the two may be drawn another way, one more reason Matt's phone decides.
+**Some strips are still unpacked on the main thread** after cut 2: those with an odd side (w1sun2-mid, 3729 wide: 384 ms; w9leaf-mid, 2113: 203). stripAside.ts has no half for them. Files with even sides would cure it: art, not code.
+
+**Plan**
+1. One helper beside heldSheet.ts: a sheet's copy, unpacked aside, with its half; it draws by the road above; where there is no copy (none yet, taken back, no memory) it draws the picture as today. heldSheet.ts and sheetBake.ts are the place to start: Pokey's clips already live so.
+2. The dozen sheets' modules one at a time, each with px proof.
+3. The lead's list: px for px in ten levels of ten worlds and one guardian, both ways up; memory over ten stages one after the other, and after the background and back; the copy taken away (a test: no creature may be missing); no resizing.
+4. Lay cut 2 and it on the frozen hash of 0.10.34; Matt's test link; his phone.

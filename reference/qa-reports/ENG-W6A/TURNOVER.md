@@ -1,3 +1,11 @@
+# ENG-W6A: turnover, Thu 12-31, 7:28 PM ET: the wait from the tap to the level
+**The start of the rolled stages** (below) is in 0.10.33. **Now:** first-paint/REPORT.md, the split and two cuts.
+- **Cut 2 is built:** 9e6ae2dfe85c7b1d631df0db5d71d0ab68a7f6ac (one commit, 3ff9ec1448). Not in 0.10.34; the first row of the release after, with cut 1. Keep it as it is.
+- **Cut 1 is not begun.** Its plan, its sheets and the px finding are at the end of the report. Lay both on 0.10.34's frozen hash first.
+- Both go on Matt's test link before any release (the lead, 12-31).
+
+---
+
 # ENG-W6A: turnover, Thu 12-31, 4:27 PM ET: the start of the 18 rolled stages, joined for the release after 0.10.32
 
 **State:** laid on ENG-W6MUD's join d851b6fcb0: 784a445f0d39d57e5ef0e6dfcadeabc6417811b9. ENG-W6MUD, the joiner, has it in the frozen tree 41abfe22f996fc77fbaf585d2ef00b8af358d383 (mine and ENG-STEPFOOT's part B). The whole list walks on their machines, the long tests in it.
