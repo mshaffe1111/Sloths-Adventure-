@@ -169,6 +169,16 @@ test('after his level a guardian is in the picture whole, crown to feet, held si
   assert.ok(whole > 100, `${whole}`);
 });
 
+test('the cub in the nest (the Singing Storm) has air between his back and the side of an upright screen, 360 to 412 wide, and sits in the nest (his back was cut; the lead, 1-1)', () => {
+  const { id, panels } = SCENES.find((q) => q.id === 'mem_storm')!, dirs = directScene(panels); let n = 0;
+  for (const s of [{ ...SCREENS['upright 390x844'], w: 360, h: 800, words: 530 }, SCREENS['upright 390x844'], SCREENS['upright 412x915']]) panels.forEach((p, i) => {
+    const k = p.scene.actors.findIndex((a) => a.kind === 'milo'); if (k < 0 || p.scene.plate !== 'nest-night' || p.scene.actors[k].mood === 'sleep') return; /* (with his parents he stands further in; asleep his box is a guess) */ assert.ok(p.scene.actors[k].pinned, `${id} ${i}: laid on the painting's nest`);
+    const on = onScreen(s as Screen, 2, !!dirs[i].noLift), scene = directedScene(p.scene, dirs[i], false, p.speaker), plan = planPicture(scene, on.w, on.h, on.o), v = storyView(scene, 5, plan.w, on.h, plan.o, plan.held), vh = on.h + plan.o.top;
+    const f = faceBoxes(scene, 5, plan.w, on.h, plateSpan(plan.w, on.h, v.lift, false, plan.o.top)).find((q) => q.actor === k)!, x = (inView(f, { z: v.z, fx: v.fx, cy: v.fy + (v.lift * vh) / v.z }, plan.w, vh).x0 * s.w) / plan.w;
+    /* (sitting, his back is some 4 px further out than this box: measured on the painted pixels) */ assert.ok(x >= 24, `${id} ${i} at ${s.w}: his head is ${x.toFixed(1)} px from the side`); n++; });
+  assert.ok(n >= 30, `${n}`);
+});
+
 test('Thornbark is in the picture whole wherever he is, bound or free, held sideways too, and it hardly stands back for him (the lead, 1-1)', () => {
   let n = 0; for (const s of [SCREENS['sideways 844x390'], SCREENS['sideways 667x375'], SCREENS['upright 390x844']]) for (const { id, panels } of SCENES) { const dirs = directScene(panels);
     panels.forEach((p, i) => { if (p.closing || p.scene.card || !p.scene.actors.some((a) => a.kind === 'thornbark')) return; const on = onScreen(s, 2, !!dirs[i].noLift), scene = directedScene(p.scene, dirs[i], sceneSpace(s.w, s.h).wide, p.speaker), plan = planPicture(scene, on.w, on.h, on.o);
