@@ -25,6 +25,11 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+**11:10 AM, Fri 1-1: FOUR LANES BEGAN BY THEMSELVES; MATT HAS NOT STARTED THE DAY.** All REPORTED, none looked at by the lead yet.
+- **New rows for the next release:** ENG-STEPFOOT ad65e07e383d92f73292ceff6feb1c0f74da7ed9 (the talk after 7-10, 9-10 and S-1 is there when it opens, on a poor line; 7-10's win given, not fought). ENG-W6LEAF a5356b029d14b824f380c64f8c981fb8eeafee27 on top of it (a story asks only for who is in it: 208 -> 53 MiB, prologue 18.5 -> 5.4 s on a poor line), ONLY after ENG-STEPFOOT's yes.
+- **Then:** halfway and gate scenes on a poor line (after 6-5 Dot comes at 26 s) by one line on the list of the level before; the flashback's painting with the talk before it.
+- **ENG-W6A, start-speed cut 1:** under way on a2c8b55527. Ruled: odd-sided pieces at half size or less may differ by at most 13 of 255 in at most 5 of 100 pixels, held by a check; memory measured, no 3 GB phone worse off; on Matt's test link first.
+
 **12:10 AM, Fri 1-1-2027: 0.10.34 IS LIVE SINCE 12:06 AM: THE WHOLE GAME, EVERY STAGE.** Publish run 53087430891 success, gh-pages "Publish a2c8b55", pages build 53092215868 success (CHECKED); 910 files, none missing (REPORTED). Nobody has seen the page in a browser or on a phone yet. All lanes rest until Matt starts the day.
 - **Next release:** ENG-W6MUD joins and freezes by ROWS.md, the title on short screens first. **Questions for Matt, one at a time:** the General's two fixes; the General's coat; Pokey A or B; the testers' sheet once more; then Google Play as its own step.
 
