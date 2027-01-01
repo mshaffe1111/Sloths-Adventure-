@@ -211,8 +211,8 @@ export const HowToPlay: React.FC<Props> = ({ onClose, intro = false }) => {
   const mode = React.useMemo(() => lessonInputMode(), []);
   const open = React.useMemo(() => openPages(), []);
   // (the painted sheets the pages' scenes draw, asked for as the journal opens, so a page never shows its gate or pickups popping in)
-  React.useEffect(() => warmJournalArt(), []);
   const [short, setShort] = React.useState(intro);
+  React.useEffect(() => warmJournalArt(short), [short]);
   const [view, setView] = React.useState<View>({ kind: 'chapter', ch: 'moving' });
   // which pages were NEW when the journal opened: a page stays marked for this visit even after you look at it
   const [fresh] = React.useState(() => new Set(PAGES.filter((p) => isNew(p.id, open)).map((p) => p.id)));

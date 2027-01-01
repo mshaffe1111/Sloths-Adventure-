@@ -19,13 +19,13 @@ g.__glob = (from: string, pattern: string) => {
 registerHooks({ load(url, context, next) { const q = next(url, context); if (!url.includes('/src/') || q.source === undefined || q.source === null) return q; const text = typeof q.source === 'string' ? q.source : Buffer.from(q.source as Uint8Array).toString('utf8'); return text.includes('import.meta.glob(') ? { ...q, source: text.replaceAll('import.meta.glob(', 'globalThis.__glob(import.meta.url, ') } : q; } });
 
 /** the pages of the cast asked for, and those something was painted from: of the three by name (`pokey-2`), of the crowd by number */
-let asked = new Set<string>(), painted = new Set<string>(), /** each piece cut out of them, with its page */ cuts = new Set<string>(), /** a page that does not come */ held = '';
+let asked = new Set<string>(), painted = new Set<string>(), /** each piece cut out of them, with its page */ cuts = new Set<string>(), /** a page that does not come */ held = '', /** every file asked for, by its name */ files: string[] = [], /** nothing of these comes till it is let */ kept: RegExp | null = null;
 const castName = (u: string) => /\/story\/hd\/([a-z]+-\d+)\.webp/.exec(u)?.[1] ?? /\/characters\/cels-(\d+)\.webp/.exec(u)?.[1];
 class Pic {
   onload: (() => void) | null = null; onerror: (() => void) | null = null; complete = false; width = 2048; height = 2048; naturalWidth = 0; naturalHeight = 0; private at = '';
   addEventListener() { /* */ } removeEventListener() { /* */ }
   get src() { return this.at; }
-  set src(u: string) { this.at = u; if (!u) return; const c = castName(u); if (c) asked.add(c); if (c && c === held) return; queueMicrotask(() => { if (this.at !== u) return; this.complete = true; this.naturalWidth = this.naturalHeight = 2048; this.onload?.(); }); }
+  set src(u: string) { this.at = u; if (!u) return; const c = castName(u); if (c) asked.add(c); files.push(u.slice(u.lastIndexOf('/') + 1)); if (kept?.test(u)) return; if (c && c === held) return; queueMicrotask(() => { if (this.at !== u) return; this.complete = true; this.naturalWidth = this.naturalHeight = 2048; this.onload?.(); }); }
 }
 class Canvas { width = 300; height = 150; style = {}; private x = surface(); getContext() { return this.x; } }
 g.Image = Pic; g.HTMLImageElement = Pic; g.HTMLCanvasElement = Canvas;
@@ -40,7 +40,7 @@ function surface(): CanvasRenderingContext2D {
 
 const { drawStoryScene, releaseStoryArt, warmStoryCast } = await import('./storyArt.ts');
 const { sceneList, scenePanels } = await import('./sceneList.ts'), { STAGE_PANELS } = await import('./storyStage.ts'), { directScene, directedScene } = await import('./storyDirect.ts'), { withWorldPlate } = await import('./plateData.ts');
-const { asMoves } = await import('./storyActors.ts'), { WORLDS_DATA } = await import('./worldsData.ts'), { BONUS_FIND, FINDS } = await import('./finds.ts'), { CELS, HEADS } = await import('./storyCels.ts'), { castOf, onPages } = await import('./storyCast.ts');
+const { asMoves } = await import('./storyActors.ts'), { WORLDS_DATA } = await import('./worldsData.ts'), { BONUS_FIND, FINDS } = await import('./finds.ts'), { CELS, HEADS } = await import('./storyCels.ts'), { castOf, onPages } = await import('./storyCast.ts'), { openingFiles, openStory, OPENING } = await import('./storyOpening.ts'), { lineHeld } = await import('../audio/line.ts'), { trackAtlas } = await import('./atlasLoader.ts'), { warmJournalArt } = await import('./journalScenes.ts');
 const ctx = surface(), tick = () => new Promise<void>((ok) => { setImmediate(ok); });
 
 const bossName = (w: number) => WORLDS_DATA[w - 1].bossName, every = [...FINDS.map((f) => f.id), BONUS_FIND.id];
@@ -104,4 +104,24 @@ test('and they are asked for in the order they come on', () => {
     const since = (c: unknown) => { const who = /^(pokey|meeca)-/.exec(String(c))?.[0]; return who ? Math.min(...all.filter((k) => String(k).startsWith(who)).map((k) => from.get(k)!)) : from.get(c)!; };
     for (let n = 1; n < all.length; n++) assert.ok(since(all[n]) >= since(all[n - 1]), `${id}: ${all.join(' ')}`);
   }
+});
+
+// ── how a story opens on a poor line (storyOpening.ts) ──
+const prologue2 = () => STORIES[0][1].slice(0, 2).map((p) => ({ ...p, scene: withWorldPlate(p.scene, false) })), ms = (n: number) => new Promise<void>((ok) => { setTimeout(ok, n); });
+test('THE PAINTING FIRST, ALONE (the lead, 1-1): till it is in nobody is drawn and nobody asked for; then who stands in the first two pictures; the music waits for all of them, and not a moment longer', async () => {
+  releaseStoryArt(); await tick(); files = []; kept = /./; let then = 0; const two = prologue2(), all = castOf(two), draw = () => drawStoryScene(ctx, two[0].scene, 1, 390, 540);
+  const end = openStory(two, () => { then++; warmStoryCast(STORIES[0][1]); }); for (let i = 0; i < 4; i++) { draw(); await ms(OPENING.look); }
+  assert.deepEqual([...new Set(files)], ['w1-day.webp']); assert.equal(then, 0); assert.ok(lineHeld());
+  // (it comes: the plate is let go and asked for anew, as a picture that is there)
+  kept = /pokey-1/; releaseStoryArt(); await tick(); files = []; for (let i = 0; i < 4; i++) { draw(); await ms(OPENING.look); }
+  assert.equal(then, 1); assert.equal(files[0], 'w1-day.webp'); assert.deepEqual(all.filter((c) => !files.includes(`${c}.webp`)), []); assert.ok(lineHeld(), 'Pokey is still on his way');
+  kept = null; releaseStoryArt(); await tick(); warmStoryCast(two); await ms(3 * OPENING.look); assert.equal(lineHeld(), false); end();
+});
+test('a painting that does not come holds nobody up for good, a story that closes lets the line go, and what the screen before it still wants steps back', async () => {
+  releaseStoryArt(); await tick(); kept = /./; const was = { ...OPENING }; OPENING.alone = 120; let then = 0, again = 0; const im = new Pic(); trackAtlas(im as unknown as HTMLImageElement, 'https://x/assets/w5-props.webp', () => {}, () => { again++; });
+  const end = openStory(prologue2(), () => { then++; }); assert.equal(again, 1); assert.equal(im.src, ''); await ms(300); assert.equal(then, 1); assert.ok(lineHeld()); end(); assert.equal(lineHeld(), false); Object.assign(OPENING, was); kept = null; releaseStoryArt(); await tick();
+});
+test('a new player\'s prologue is fetched behind the title: its painting, then whoever is in its first two pictures; the short how-to before it brings nothing of the book\'s other worlds', () => {
+  assert.deepEqual(openingFiles(prologue2()), ['w1-day.webp', ...castOf(prologue2()).map((c) => `${c}.webp`)]);
+  files = []; warmJournalArt(true); const few = files.length; assert.ok(!files.some((f) => /^(w[4-9]|sentry|mum|crack|thread)/.test(f)), files.join()); warmJournalArt(); assert.ok(files.length > few + 8, `${files.length}`);
 });

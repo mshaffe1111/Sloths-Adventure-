@@ -28,11 +28,12 @@ import { ROAD_LEN, drawRoadScene, isRoadScene, warmRoadScenes } from './journalR
  * Start loading the painted sheets the scenes draw from (the journal opens: HowToPlay.tsx): the backdrop, World 1's exit gate and the
  * shared sheet with the heart, the power-ups and the finds (stageArt.ts). Without it they came in a moment after a page opened.
  */
-export function warmJournalArt(): void {
+/** `basics`: only what Run, Jump and Punch are drawn from, for a new player's short card: it brought the whole book's, 5 MB of five worlds, and on a poor line the prologue stood behind them in the dark (ENG-W6LEAF, 1-1) */
+export function warmJournalArt(basics = false): void {
   stageArtReady();
   gateArtReady(1);
   loadBackdrop();
-  warmRoadScenes();
+  if (!basics) warmRoadScenes();
 }
 
 export { SCENE_H, SCENE_W };
