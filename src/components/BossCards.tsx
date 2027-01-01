@@ -29,7 +29,6 @@ export const BOSS_DOT_LINE: Record<number, string> = {
   3: 'What does he keep looking at, Pokey?', // (ENG-W6HERD, 12-30)
   4: 'Her own wind can lift you, Pokey.',
   5: 'Is that her best china, Pokey?', // (ENG-W89, 12-30)
-  6: 'Low sweep, jump. High swipe, duck.',
   8: 'Shut your eyes when I say, Pokey.', // (the lead, 12-26)
   10: 'The last giant. Hit whatever glows!',
   11: 'His eyes go red? Back to the old roots.',
@@ -40,7 +39,7 @@ export const BOSS_DOT_LINE: Record<number, string> = {
  * his thought, first person, the same one thing to watch for.
  */
 export const BOSS_POKEY_LINE: Record<number, string> = {
-  6: 'Low sweep, I jump. High swipe, I duck.',
+  6: 'He pokes at my feet. So, fruit first.', // (ENG-W6BASKET, 12-31)
   10: 'My last giant. Hit whatever glows!',
   11: 'His eyes go red? Back to the old roots.',
 };

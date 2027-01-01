@@ -25,6 +25,8 @@ export const pressKeep = (easy: boolean): number => (easy ? FORGIVE.easy.buffer 
 
 /** a flick: so far (px) in the last so many ms before the finger lifts */
 const FLICK = { far: 28, within: 170 } as const;
+/** a picture later than this after the last (ms) is late: they come every 33 (ENG-W5D, sideOwed) */
+const LATE_PICTURE_MS = 45;
 /** a TUG: a finger comes down, and within so many ms goes so far (px) straight down, twice as far as sideways; in the left half, where a thumb lands to steer and slips, further. A finger that has been there longer never tugs, however it slides (ENG-W89) */
 export const TUG = { within: 450, far: 30, left: 52, straight: 1.7 } as const;
 const TOUCH_EVENTS = ['touchstart', 'touchmove', 'touchend', 'touchcancel'] as const;
@@ -70,8 +72,14 @@ export class InputEngine {
   public onNet = false;
   /** the engine says he holds a wall of a hall he dug (dugHall.ts): there, and on no tree or vine, a short plain push sideways counts */
   public onDug = false;
-  /** he climbs one of several vines side by side (vineField.ts; touchGestures.ts onField) */
-  public onField = false;
+  /** he stands on the ground before a vine he could climb (touchGestures.ts atVine) */
+  public atVine = false;
+  /** he climbs one of several vines side by side, and there is one to push him to on this side (vineField.ts; touchGestures.ts onField) */
+  public onField: 'left' | 'right' | 'both' | null = null;
+  /** ... and he hangs at their top, where a side pressed takes him out over it (touchGestures.ts fieldTop) */
+  public fieldTop = false;
+  /** how many steps the game has taken, each of which has read what is held (touchGestures.ts steps) */
+  public steps = 0;
   /** the engine says he stands inside a bush (or fern) a watcher's stretch hides him in: there a slide down hides him even mid-run */
   public inCover = false;
   /** [ENG-W9FIRE] the engine says, every step: he is on a branch a tap flips him on (clawRoot.ts `tap`), on this side or going to it; null: on none. A thumb's word turns it at once, so the next one reads it true */
@@ -415,6 +423,7 @@ export class InputEngine {
 
   public clearAll() {
     this.carried = null;
+    this.sideOwed = 0;
     // (the engine's flags too: the input lives for the whole app, and a carving spot, a swing or a bush must not outlive their stage, CT-20)
     this.carveSpot = false;
     this.thumbs?.reset();
@@ -459,13 +468,33 @@ export class InputEngine {
   }
 
   /**
+   * A SLOW PHONE (ENG-W5D and the lead, 12-31): it draws 15 or 8 pictures a second, and the touches between two come in one go: "right" and "stop", and no step of the game has seen it. Such a side stands for one step (1: owed,
+   * 2: this step has it), and no longer, for the late picture plays up to three. Where the pictures come on time nothing is changed; on a climb, a rope, a swing or a net, where a side can take him off, neither
+   */
+  private sideOwed: 0 | 1 | 2 = 0;
+  private sideStep = 0;
+  /** when the last picture's first step was (ms), and how long after the one before */
+  private pictureAt = NaN;
+  private pictureGap = 0;
+  private unheard(): boolean {
+    return (this.state.left || this.state.right) && this.steps === this.sideStep && Math.max(this.pictureGap, performance.now() - this.pictureAt) > LATE_PICTURE_MS && !this.onVine && !this.onSwing && !this.onRope && !this.onNet && !this.onDug;
+  }
+  private payOwed() {
+    const now = performance.now(), gap = now - this.pictureAt;
+    if (!(gap < 5)) { this.pictureGap = gap || 0; this.pictureAt = now; } // (else: another step of the same picture)
+    if (this.sideOwed === 2) { this.sideOwed = 0; this.state.left = this.state.right = false; } else if (this.sideOwed === 1) this.sideOwed = 2;
+  }
+
+  /**
    * Touch Gesture Controls:
    * - Slide finger right to move right
    * - Slide finger left to move left
    */
   public triggerTouchMove(direction: 'left' | 'right' | 'none') {
     this.fresh();
-    if (direction !== 'none') this.sidePresses++;
+    if (direction === 'none' && this.unheard()) { this.sideOwed = 1; return; }
+    this.sideOwed = 0;
+    if (direction !== 'none') { this.sidePresses++; this.sideStep = this.steps; }
     if (direction === 'left') {
       this.state.left = true;
       this.state.right = false;
@@ -596,6 +625,7 @@ export class InputEngine {
    * Frame tick: decay single-frame / buffered inputs & poll connected gamepads
    */
   public update(dt: number) {
+    this.payOwed();
     // Poll connected Gamepads (Xbox, PlayStation, standard controllers)
     try {
       if (typeof navigator !== 'undefined' && typeof navigator.getGamepads === 'function') {

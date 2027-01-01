@@ -5,7 +5,7 @@
 import { safeInsets } from '../edgeMarker.ts';
 import { controlStyle } from '../controlPrefs.ts';
 import { FreshThumb } from '../freshThumb.ts';
-import { GUARD, Guardian, GUARDIANS, type GuardEvent, type GuardHim, type GuardianCast, type GuardianRow } from '../guardian.ts';
+import { GUARD, Guardian, GUARDIANS, type GuardEvent, type GuardHim, type GuardianCast, type GuardianRow, type GuardWord } from '../guardian.ts';
 import { heartRow } from '../heartRow.ts';
 import { introCardUp } from '../introCard.ts';
 import { padClear } from '../padControl.ts';
@@ -32,11 +32,12 @@ export class GuardianPiece implements StagePiece {
    
     if (row.rounds[0].room) room(row.rounds[0].room);
   }
-  private him(host: PieceHost): GuardHim { const p = host.player, G = host.glass?.(), old = this.fresh.holds(); return { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: !!G?.on, pushes: old ? 0 : G?.pushes ?? 0, swings: host.swings ?? 0, blow: p.attackMove, ducks: p.ducking }; }
+  private him(host: PieceHost): GuardHim { const p = host.player, G = host.glass?.(), old = this.fresh.holds(); return { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, facing: p.facing, thumb: !!G?.on, pushes: old ? 0 : G?.pushes ?? 0, swings: host.swings ?? 0, blow: p.attackMove, ducks: p.ducking, hangs: !!p.hanging, still: p.clawStill ?? 0 }; }
   step(dt: number, host: PieceHost) {
     const g = this.g;
     if (this.stands !== null && !this.done && (this.stands -= dt) <= 0) this.wins(host);
     this.thumbs(host); host.clear?.(); heartRow.keepAway(!g.hearts || this.stands !== null) /* (nor under the card: sideways his line stood over them, 1-10, 12-30) */; this.cast.steps?.(dt, host, g);
+    { const v = host.view, m = this.mouth, h = m.head, x = h ? (h.x0 + h.x1) / 2 : m.x, y = h?.y ?? m.y; g.sight = x > v.x && x < v.x + v.w && y > v.y && y < v.y + v.h; } /* (Guardian.sight) */
     this.does(g.step(dt, this.him(host), introCardUp()), host);
     this.cast.runs?.(host, g, dt);
     const turn = g.round.turn?.(); if (turn) { host.player.facing = turn; this.faced = turn; this.turned = true; }
@@ -55,12 +56,12 @@ export class GuardianPiece implements StagePiece {
       this.log.push({ t: host.t, e });
       if (e.what === 'round') {
         const R = g.at; if (e.how === 'walks') continue; if (R.room) this.room(R.room);
-        if (e.how === 'set') host.setDown?.(R.start, R.floor, R.faces ?? 1);
+        if (e.how === 'set') { p.hanging = false; /* (ENG-W6BASKET: hanging, he was not set down at all) */ host.setDown?.(R.start, R.floor, R.faces ?? 1); }
         host.flagAt?.(R.start, R.floor); if (g.i > 0 && e.how !== 'back') host.keep?.(R.start, R.floor, [g.i]);
         // (the thumb that was down as the rule turned is the old rule's: he stands till a new one comes. On the way to it he walks on: it is his own way)
         if (g.i > 0 && e.how !== 'back' && R.comes !== 'walks') this.fresh.setBack();
       } else if (e.what === 'miss' && e.cost === 'heart') { this.hurt = { amount: 1, fromX: e.x, hold: this.cast.unstruck ? 'stands' : true }; }
-      else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.asideOver(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey', e.word.when === 'help' || e.word.again ? true : undefined, LATE); }
+      else if (e.what === 'word' && this.voiced(e.word.who)) this.asideOver(host); /* (he says it himself, in the picture) */ else if (e.what === 'word' && (e.word.who ?? 'guardian') !== 'guardian') { if (this.aside !== e.word.text) this.asideOver(host); this.aside = e.word.text; host.says?.(e.word.text, e.word.who as 'Dot' | 'Pokey' | 'Flicker', e.word.when === 'help' || e.word.again ? true : undefined, LATE); }
       else if (e.what === 'wins' && !this.done) { if (this.row.won) this.stands = GUARD.card; else this.wins(host); }
       this.cast.hears?.(e, host, g);
     }
@@ -69,6 +70,8 @@ export class GuardianPiece implements StagePiece {
   private stands: number | null = null;
   private wins(host: PieceHost) { this.done = true; host.wins?.(GUARD.worth.won + GUARD.worth.heart * (this.row.hearts === false ? GUARD.worth.all : host.player.hp)); }
   endCard() { if (this.stands === null || !this.row.won) return null; const m = this.mouth, h = m.head ?? { x0: m.x - 50, x1: m.x + 50 }; return { big: this.row.won, small: this.row.name, head: { x0: h.x0, x1: h.x1, y0: m.y } }; }
+  /** (ENG-W6BASKET: GuardianCast.voice) */
+  voiced(who: GuardWord['who']) { return who && who !== 'guardian' ? this.cast.voice?.(this.g, who) ?? null : null; }
   /** (nobody says a word under it) */
   hushes() { return this.stands !== null; }
   respawn(host: PieceHost) { this.hurt = null; this.does(this.g.life(), host); }
@@ -83,6 +86,7 @@ export class GuardianPiece implements StagePiece {
   dotOut() { return !!this.g.round.dotOut?.() || !!this.cast.dotOut?.(this.g); }
   /** (ENG-W6BASKET: GuardianCast.stand) */
   guideStand() { return this.cast.stand?.(this.g); }
+  guideCorner() { return this.cast.corner; }
   /** (ENG-W6BASKET: GuardianCast.wants) */
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) { this.guideFaces(out); const w = this.cast.wants?.(this.g); if (w) out.push(...w); }
   /** HIS FACE AND HIS OPEN WORDS, of every guardian by itself (the lead, 12-30): no card of Dot's lies on them, and she does not hover there. (She hung on the Queen's brow, and before the Cat's words for 1.5 s) */
@@ -98,7 +102,7 @@ export class GuardianPiece implements StagePiece {
   tapBegins() { if (this.g.part === 'plays') this.g.round.tapBegins?.(); }
   tapUndone() { this.g.round.tapUndone?.(); }
   /** nobody is struck here */
-  takesTap() { this.touch = null; if (this.g.part === 'plays') this.g.round.tap?.(); }
+  takesTap() { this.touch = null; if (this.g.part === 'plays' && (this.g.round.tap ? this.g.round.tap() === false : true)) this.g.inVain(); }
   /** A SLOPPY THUMB: a touch that slipped too far to be a tap and not far enough to be anything else came to nothing (18 to 40 px, swept on the glass 12-29). Lifted within TOUCH, and he has gone no step and
    *  not hopped for it, nor turned round by it: it was meant as a tap. One that lies there longer is a thumb at rest, and does nothing */
   private touch: { t: number; x: number; faces: number; came: boolean } | null = null; private wasOn = false;
@@ -123,7 +127,7 @@ export class GuardianPiece implements StagePiece {
     // (the engine's 'glow' begins at the view's corner; for a cast every layer is the world's)
     const g = this.g, v = host.view, glow = layer === 'glow'; c.save(); if (glow) c.translate(-v.x, -v.y);
     c.save(); this.cast.draw(c, layer, host, g); c.restore();
-    const W = glow ? g.word : null; if (W && (W.word.who ?? 'guardian') === 'guardian') { if (this.beside.word !== W || this.beside.wide !== v.w > v.h) this.beside = { word: W, wide: v.w > v.h, side: 0 }; this.lies = bubble(c, W.word.text, this.cast.mouth(g), v, Math.min(1, W.t * 7, W.left * 7), host.player.x, this.beside); } else if (glow) this.lies = null;
+    const W = glow ? g.word : null; if (W && (W.word.who ?? 'guardian') === 'guardian') { if (this.beside.word !== W || this.beside.wide !== v.w > v.h) this.beside = { word: W, wide: v.w > v.h, side: 0 }; this.lies = bubble(c, W.word.text, this.cast.mouth(g), v, Math.min(1, W.t * 7, W.left * 7), host.player.x, this.beside); } else if (glow && W && this.voiced(W.word.who)) { if (this.beside.word !== W || this.beside.wide !== v.w > v.h) this.beside = { word: W, wide: v.w > v.h, side: 0 }; const f = this.voiced(W.word.who)!; this.lies = bubble(c, W.word.text, { x: f.x, y: f.y - 22, head: { x0: f.x - 26, x1: f.x + 26, y: f.y } }, v, Math.min(1, W.t * 7, W.left * 7), host.player.x, this.beside); } else if (glow) this.lies = null;
     if (glow && g.dims > 0) { c.fillStyle = `rgba(20, 20, 36, ${g.dims.toFixed(3)})`; c.fillRect(v.x - 40, v.y - 40, v.w + 80, v.h + 80); }
     c.restore();
   }
@@ -147,7 +151,8 @@ export function bubble(c: Ctx, text: string, m: ReturnType<GuardianCast['mouth']
   const wide = c.canvas?.clientWidth || v.w, px = v.w / wide, s = 17 * px, L = s * 1.26, tail = 12 * px, ins = safeInsets(wide, c.canvas?.clientHeight || v.h), high = v.y + ((v.h > v.w ? 96 : 56) + ins.top) * px, H = m.head;
   c.save(); c.font = `700 ${s.toFixed(1)}px 'Outfit', sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
   let q = lay(c, text, Math.min(v.w - 40 * px, 16 * s)), h = q.lines.length * L + 14 * px, top = Math.max(high, m.y - tail - h), x = m.x, y = m.y, side = 0;
-  if (H && m.y - tail - h < high) {
+  /* (ENG-W6BASKET: under his face, for who looks up out of the water) */ const under = !!m.under && m.y + tail + h < v.y + v.h - (10 + ins.bottom) * px; if (under) top = m.y + tail;
+  if (H && !under && (m.under || m.y - tail - h < high)) {
     side = keeps.side || ((m.off ?? him) < m.x ? 1 : -1); const room = (d: number) => (d > 0 ? v.x + v.w - H.x1 : H.x0 - v.x) - tail - 40 * px; if (!keeps.side && room(side) < 7 * s && room(-side) > room(side)) side = -side; keeps.side = side;
     q = lay(c, text, Math.max(6 * s, Math.min(room(side), 12 * s))); h = q.lines.length * L + 14 * px; x = side > 0 ? H.x1 : H.x0; y = H.y; top = Math.max(high, y - h / 2);
   }
@@ -155,8 +160,8 @@ export function bubble(c: Ctx, text: string, m: ReturnType<GuardianCast['mouth']
   /* (never a crumb of tiny writing: its letters are their full size from the first moment, it only comes out of the air; the lead 12-29, ENG-W6BASKET) */ c.globalAlpha *= open; const G = 0.92 + 0.08 * open; c.translate(x, y); c.scale(G, G); c.translate(-x, -y); c.fillStyle = '#fffbe8'; c.strokeStyle = '#26262b'; c.lineWidth = 2.5 * px; c.lineJoin = 'round';
   c.beginPath(); c.roundRect(X - w, top, 2 * w, h, 12 * px); c.fill(); c.stroke();
   // (its tail: down to him, or across)
-  const a = 8 * px, e = 1.5 * px, tx = Math.max(X - w + 18 * px, Math.min(X + w - 18 * px, x)), ty = Math.max(top + 14 * px, Math.min(top + h - 14 * px, y)), P: Array<[number, number]> = side ? [[X - side * (w - e), ty - a], [x, y], [X - side * (w - e), ty + a]] : [[tx - a, top + h - e], [x, y], [tx + a, top + h - e]];
-  if (side || y > top + h + 4 * px) { c.beginPath(); P.forEach(([u, k], i) => (i ? c.lineTo(u, k) : c.moveTo(u, k))); c.fill(); c.beginPath(); P.forEach(([u, k], i) => (i ? c.lineTo(u, k) : c.moveTo(u, k))); c.stroke(); }
+  const a = 8 * px, e = 1.5 * px, tx = Math.max(X - w + 18 * px, Math.min(X + w - 18 * px, x)), ty = Math.max(top + 14 * px, Math.min(top + h - 14 * px, y)), P: Array<[number, number]> = side ? [[X - side * (w - e), ty - a], [x, y], [X - side * (w - e), ty + a]] : under ? [[tx - a, top + e], [x, y], [tx + a, top + e]] : [[tx - a, top + h - e], [x, y], [tx + a, top + h - e]];
+  if (side || under || y > top + h + 4 * px) { c.beginPath(); P.forEach(([u, k], i) => (i ? c.lineTo(u, k) : c.moveTo(u, k))); c.fill(); c.beginPath(); P.forEach(([u, k], i) => (i ? c.lineTo(u, k) : c.moveTo(u, k))); c.stroke(); }
   c.fillStyle = '#26262b'; q.lines.forEach((l, i) => c.fillText(l, X, top + 7 * px + L * (i + 0.5))); c.restore();
   return { x0: X - w, x1: X + w, y0: top, y1: top + h };
 }

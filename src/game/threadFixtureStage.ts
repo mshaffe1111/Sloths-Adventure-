@@ -13,6 +13,7 @@
 import { MOTH_PAINT_TOY, mothPaintLayout } from './direct/mothHarness.ts'; // (ART-W6)
 import { MONARCH_THREE, MONARCH_TOY, MONARCH_TWO, monarchLayout, monarchPainted, monarchThreeLayout, monarchTwoLayout } from './direct/monarchHarness.ts'; // (DIRECT-65)
 import { TEA_TOY, teaLayout } from './direct/teaHarness.ts'; // (ENG-W89)
+import { REAVER_TOY, reaverLayout } from './direct/lunchHarness.ts'; // (ENG-W6BASKET)
 import { LEASH_TOY, leashToyLayout } from './direct/leashHarness.ts'; // (ENG-W6LIGHTS)
 import { DRAKE_TOY, drakeLayout } from './direct/drakeHarness.ts'; // (ENG-W5F)
 import { GUARDIAN_TOY, GUARDIAN_WAY, guardianLayout, guardianWayLayout } from './direct/guardianHarness.ts'; // (ENG-W6HERD)
@@ -653,6 +654,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   woodlast: { id: WOOD_LAST_TOY, layout: woodLastLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { travel: 'right', asides: false } },
   dream: { id: DREAM_TOY, layout: (s) => dreamLayout(s), from: '8-2', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } }, // (DIRECT-59: 8-2 in gray)
+  reaver: { id: REAVER_TOY, layout: reaverLayout, from: '6-1', cfg: { asides: false, miniIndex: 9, objectiveType: 'sprint' } }, // (ENG-W6BASKET: 6-10's toy, his own lunch)
   tea: { id: TEA_TOY, layout: teaLayout, from: '8-10', cfg: { asides: false } }, // (ENG-W89: 5-10 in gray, her three tables)
   leash: { id: LEASH_TOY, layout: leashToyLayout, from: '1-2', cfg: { asides: false, miniIndex: 8, objectiveType: 'sprint', targetCount: 0, travel: 'stay', name: 'The Knot', description: 'He is only so long.' } }, // (ENG-W6LIGHTS)
   guardian: { id: GUARDIAN_TOY, layout: guardianLayout, from: '8-10', cfg: { asides: false } }, // (ENG-W6HERD: the guardians' base, a gray watchman)

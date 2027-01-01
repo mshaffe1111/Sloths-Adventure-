@@ -11,6 +11,7 @@ import { LEVEL_95_REAL, level95PaintLayout, tower95, WORDS_95 } from './direct/l
 import { COSTS_95, HUNG_95, LETS_95, SLANT_95 } from './direct/lavaHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { DOT_LINES } from './dotLinesData.ts';
+import { STUCK } from './flipStep.ts';
 import { FIND_BY_ID } from './finds.ts';
 import { validateStage } from './levelCheck.ts';
 import type { FlipPiece } from './pieces/flipPiece.ts';
@@ -39,9 +40,9 @@ for (const s of SETS) test(`${s}: the game lays the painted level, whole, nothin
 test('its card, its goal, its map word, its sky; no clock; and 9-7 has what stood here: the two changed places', () => {
   const c = levelConfig(ID); assert.deepEqual([c.name, c.description, c.timeLimit, c.travel], [WORDS_95.name, WORDS_95.description, 0, 'up']); assert.equal(goalInfo(c).line, `This stage: ${WORDS_95.end}`); assert.deepEqual(c.map, { word: 'Red and black', icon: 'paw' }); assert.equal(stageBackdropStem(ID), 'w9crust');
   assert.equal(STAGE_CLUES[ID].title, 'Cooled Steps'); assert.equal(STAGE_CLUES['9-7'].title, 'The Mountain Breathes'); assert.equal(STAGE_PLAN[9][6].name, 'Vent Riding');
-  assert.deepEqual(DOT_LINES.filter((q) => q[1] === ID).map((q) => q[5]), [WORDS_95.tip, SLANT_95, LETS_95, COSTS_95, "It can't bite its own back!", 'It hops after you. Lead it down there.', HUNG_95, WORDS_95.flicker]);
+  assert.deepEqual(DOT_LINES.filter((q) => q[1] === ID).map((q) => q[5]), [WORDS_95.tip, SLANT_95, LETS_95, COSTS_95, "It can't bite its own back!", 'It hops after you. Lead it down there.', HUNG_95, STUCK.hops, STUCK.steps, WORDS_95.flicker]);
   for (const w of DOT_LINES.filter((q) => q[1] === ID)) assert.ok(w[5]!.split(' ').length <= 8, w[5]!);
-  const said = new Set(LEVEL_95_REAL.layouts[0].normal.beats.flatMap((b) => [...(b.says ?? []).map((q) => q.text), ...(b.flips ?? []).flatMap((q) => [...(q.tell ? [q.tell.say] : []), ...(q.hung ? [q.hung] : []), ...(q.slant ? [q.slant] : []), ...(q.lets ? [q.lets] : []), ...(q.costs ? [q.costs] : [])])])); assert.deepEqual([...said].sort(), DOT_LINES.filter((q) => q[1] === ID).map((q) => q[4]).sort(), 'every line of the level stands in her list, and none that it does not say');
+  const said = new Set([STUCK.hops, STUCK.steps /* (the piece's own, by turns, for who does not hop at all) */, ...LEVEL_95_REAL.layouts[0].normal.beats.flatMap((b) => [...(b.says ?? []).map((q) => q.text), ...(b.flips ?? []).flatMap((q) => [...(q.tell ? [q.tell.say] : []), ...(q.hung ? [q.hung] : []), ...(q.slant ? [q.slant] : []), ...(q.lets ? [q.lets] : []), ...(q.costs ? [q.costs] : [])])])]); assert.deepEqual([...said].sort(), DOT_LINES.filter((q) => q[1] === ID).map((q) => q[4]).sort(), 'every line of the level stands in her list, and none that it does not say');
 });
 test('every picture of its own is on the list the level waits for, the lizard too, who is seen first at the fourth wall', () => {
   const L = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }; for (const at of [0, 1]) { const has = L.levels[ID][at].map((i) => L.files[i]); for (const f of ['w9/w9-crust.webp', 'w6to10/creatures/lavalizard-anim.webp', 'w9/ground-ash.webp', 'backdrops/w9crust-far.webp']) assert.ok(has.includes(f), `${f}, ${at ? 'Easy' : 'Normal'}`); }
@@ -71,6 +72,18 @@ test("a flick goes down too: Dot's word for it gets through her own queue on Tip
     const H = new Map<string, object>(), Q2 = new GuideQueue(true, TIPS_GAP_MS), seen = new Set<string>(); cb.onGuide = (t, _n, gone, o) => { if (gone) return; H.set(t, o ?? {}); const l = engineGuideLine(t, ID, o ?? {}); if (l) Q2.push(l, ms); }; const look = (n: number) => { for (let k = 0; k < n; k++) { r.frame({}); ms += DT * 1000; const c = Q2.tick(ms, { danger: false, moveCount: () => 0 }); if (c) seen.add(c.line.text); } };
     for (const q of w.steps) q.red = false; Object.assign(w, { beat: 0, row: { ...w.row, tell: undefined } }); for (let k = 0; k < 400 && !((f.k as number) === 1 && f.wall.still); k++) look(1); assert.equal(f.k as number, 1); look(60); assert.ok('lost' in H.get(COSTS_95)! && seen.has(COSTS_95), [...seen].join(' | '));
     const v = f.wall; v.steps[v.at].red = true; look(400); assert.ok('lost' in H.get(LETS_95)! && seen.has(LETS_95), [...seen].join(' | '));
+  }
+  setDifficulty('normal'); forgetSent();
+});
+test('ON THE PAGE: who stands at the first wall and never flicks is told how one hops, after twenty seconds and again as long as he stands there; who knows only the way up hears the way down again too (the lead, 12-31)', () => {
+  for (const s of SETS) for (const below of [false, true]) {
+    forgetSent(); const { r, f } = open(s), Q = new GuideQueue(true, TIPS_GAP_MS), T = tower95(s), seen: Array<{ t: number; w: string }> = [], cb = (r.e as unknown as { callbacks: { onGuide?: (t: string, secs: number, gone?: boolean, o?: object) => void } }).callbacks; let ms = 3000, was = '';
+    cb.onGuide = (t, _s, gone, o) => { if (gone) return; const l = engineGuideLine(t, ID, o ?? {}); if (l) Q.push(l, ms); };
+    const l = T.rows[0].road?.lift ?? { x: T.rows[0].foot.x, floor: T.rows[0].foot.y }; Object.assign(r.p, { x: l.x + 120, y: l.floor - 1, vx: 0, vy: 0 }); for (let k = 0; k < 10; k++) r.frame({}); Object.assign(r.p, { x: l.x, y: l.floor - 1 }); for (let k = 0; k < 60; k++) r.frame({}); assert.ok(f.on && f.k === 0);
+    if (below) { const w = f.wall; w.at = 2; const q = w.place(2); w.x = q.x; w.y = q.y; w.steps.forEach((z, i) => { z.red = i === 1; }); }
+    for (let k = 0; k < 180 * 30; k++) { r.frame({}); ms += DT * 1000; const c = Q.tick(ms, { danger: false, moveCount: () => 0 }), w = c?.line.text ?? ''; if (w && w !== was) seen.push({ t: (ms - 3000) / 1000, w }); was = w; }
+    const his = seen.filter((q) => (below ? [SLANT_95] : [STUCK.hops, STUCK.steps] as string[]).includes(q.w)); if (!below) his.forEach((q, i) => assert.equal(q.w, i % 2 ? STUCK.steps : STUCK.hops, `${s}: never the same words twice running (the lead, 12-31)`)); assert.ok(his.length >= 6, `${s} ${below}: ${JSON.stringify(seen)}`); if (!below) assert.ok(his[0].t > 15 && his[0].t < 30, `${his[0].t}`);
+    for (let i = 1; i < his.length; i++) assert.ok(his[i].t - his[i - 1].t < 32, `${s} ${below}: nothing from ${his[i - 1].t.toFixed(0)} to ${his[i].t.toFixed(0)} s`); assert.ok(180 - his.at(-1)!.t < 32);
   }
   setDifficulty('normal'); forgetSent();
 });

@@ -64,7 +64,7 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
       },
       () => window.innerWidth,
       // jump help (game/jumpHelp.ts): the recogniser asks whether it is on, and whether he is in the air with a second jump to spare
-      { branch: () => inputEngine.branchSide /* [ENG-W9FIRE] */, pulls: () => inputEngine.pulls /* [ENG-W9FIRE] */, calm: () => !inputEngine.branchHot, comes: () => inputEngine.branchComes, ducks: () => inputEngine.duckComes, steerHand, assist: () => jumpHelp() !== 'off', air: () => inputEngine.airJumpReady, megaReady: () => inputEngine.megaReady, refined: refinedControls, kickNear: () => inputEngine.kickNear, thumbs: () => inputEngine.thumbs, onVine: () => inputEngine.onVine, onSwing: () => inputEngine.onSwing, onRope: () => inputEngine.onRope, onNet: () => inputEngine.onNet, onDug: () => inputEngine.onDug, onField: () => inputEngine.onField, downs: () => inputEngine.downs, inCover: () => inputEngine.inCover, tapSlides: () => inputEngine.tapSlides },
+      { branch: () => inputEngine.branchSide /* [ENG-W9FIRE] */, pulls: () => inputEngine.pulls /* [ENG-W9FIRE] */, calm: () => !inputEngine.branchHot, comes: () => inputEngine.branchComes, ducks: () => inputEngine.duckComes, steerHand, assist: () => jumpHelp() !== 'off', air: () => inputEngine.airJumpReady, megaReady: () => inputEngine.megaReady, refined: refinedControls, kickNear: () => inputEngine.kickNear, thumbs: () => inputEngine.thumbs, onVine: () => inputEngine.onVine, onSwing: () => inputEngine.onSwing, onRope: () => inputEngine.onRope, onNet: () => inputEngine.onNet, onDug: () => inputEngine.onDug, onField: () => inputEngine.onField, steps: () => inputEngine.steps, fieldTop: () => inputEngine.fieldTop, atVine: () => inputEngine.atVine, downs: () => inputEngine.downs, inCover: () => inputEngine.inCover, tapSlides: () => inputEngine.tapSlides },
     );
   }
   const G = gestures.current;
@@ -131,7 +131,7 @@ export const TouchController: React.FC<TouchControllerProps> = ({ inputEngine, w
   useEffect(() => {
     const onEnd = (e: TouchEvent) => {
       if (e.touches.length === 0) {
-        G.cancelAll();
+        if (e.type === 'touchend') G.allUp(); else G.cancelAll();
         trace.current.clear();
       }
     };

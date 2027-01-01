@@ -96,7 +96,7 @@ export function build(id: string, layout: number, setting: Setting): Built & { q
 /**
  * the route, beats and moves of a stage already built (a bare fixture world goes through here too). The route is the inspector's own
  * choice (eraRoll.ts pickRoute): through the goal's pickups, animals or cages where the stage has a goal, so the moves are what a player
- * who meets the goal does. `quick`: the plain quick route to the shrine, kept to show what holding right alone asks.
+ * who meets the goal does. `quick`: the plain quick route to the shrine, kept to show what the way alone asks.
  */
 export function fromStage(id: string, layout: number, setting: Setting, sim: RealPlay, stage: Stage): Built & { quick: Step[] } {
   const pick = pickRoute(stage.config.objectiveType, stage);

@@ -5,6 +5,7 @@
 import type { GeneratedStage } from './stageGenerator.ts';
 import { validateStage, type CheckOptions } from './levelCheck.ts';
 import { builtOnArcs, linkArcs } from './gen2/reach.ts';
+import { figure } from './gen2/kept.ts';
 import type { Difficulty } from './difficulty.ts';
 import { badPickups } from './flowerReach.ts';
 import { skillHeldAt } from './skills.ts';
@@ -39,6 +40,15 @@ export function unreachablePickups(stage: GeneratedStage): Set<number> {
  * collects every pickup the check does not reach for certain (none forgiven along a swing): the test a new petal has to pass.
  */
 function judgeReach(stage: GeneratedStage, raw?: Set<number>): Set<number> | null {
+  // (a proven plan keeps the answer: gen2/kept.ts)
+  const a = figure(() => {
+    const all = raw && new Set<number>(), ids = walkReach(stage, all);
+    return { ids: ids && [...ids], raw: all ? [...all] : [] };
+  });
+  for (const i of a.raw) raw?.add(i);
+  return a.ids && new Set(a.ids);
+}
+function walkReach(stage: GeneratedStage, raw?: Set<number>): Set<number> | null {
   // (the reach only: the rooms are walked solved, never each solved again, levelCheck CheckOptions.rooms)
   let errors = validateStage(stage, reachOpts(stage)).errors;
   let spans: Array<[number, number]> = [];

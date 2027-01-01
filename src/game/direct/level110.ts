@@ -55,6 +55,7 @@ const UNTIL: Record<string, readonly string[]> = { up: ['bears'], still: ['home'
 /** how far he has come to the next tree, and how long no further */ const ways = new WeakMap<object, { i: number; x: number; t: number }>(), IDLES = 4;
 const told = new WeakMap<object, { t: number; on: boolean; text: string; i: number; done: (g: Guardian) => boolean }>();
 export const KNOT_CAST: GuardianCast = {
+  /** (his hollow is on the left in all three rooms, and up there Pokey goes: "Walk up him!" stood in his way, 12-31) */ corner: 'right',
   rounds: (_row, easy) => { warmDot(); warmKnot(); warmGrove(); const felt = new Felt(); return [new RoundHim(KNOT_ROW, easy, felt), new UpHim(UP_ROW, easy, felt), new ThroughHim(THROUGH_ROW, easy, felt)]; },
   /** a tap is a blow: he answers it, once (knotRounds.ts Felt) */ fists: true,
   // (round three: the loop, and then the knot, are what one looks at: his words stand on the side where they are not)
@@ -67,7 +68,7 @@ export const KNOT_CAST: GuardianCast = {
     const r = now(g), i = g.i, walks = g.part === 'walks', back = walks ? Math.min(1, g.t / PULLS) : 1, was = walks ? pulled((g.rounds[i - 1] as KnotRound).view, back) : null; if (layer === 'world') { for (const n of r.noise.splice(0)) { NOISE[n]?.(); if (n === 'gk' || n === 'falls') host.shake(0.3); } }
     if (layer === 'back') { if (i) drawHole(c, was ?? { ...(g.rounds[i - 1] as KnotRound).view, coil: 0 }, F, host.view.y); drawHole(c, r.view, F, host.view.y); }
     else if (layer === 'world') { for (const k of i ? [i - 1, i] : [i]) drawWood(c, WOODS[k].boughs, WOODS[k].stumps, F, true); if (was && back < 1) { c.save(); c.globalAlpha = Math.min(1, (1 - back) * 8); drawBody(c, was, host.t); drawHead(c, was, host.t); c.restore(); } if (walks && back < 1) return; const v = r.felt.winces ? { ...r.view, head: 'winces' as const } : r.view; drawBody(c, v, host.t); drawLoop(c, v, false); /* (Pokey is before him, always to be seen) */ drawHead(c, v, host.t); }
-    else if (layer === 'front') { if (walks) { const p = host.player, at = (t: number) => ({ x: p.x + 128 + 16 * Math.sin(t * 1.7), y: F - 128 + 9 * Math.sin(t * 2.9) }); drawMarks(c, { ...r.view, dot: [at(host.t), { x: p.x + 2000, y: 0 }] }, host.t, true); return; } const v = r.view; drawLoop(c, v, true); if (v.asks) drawAsk(c, host.player.x, host.player.y - 104, v.since); drawMarks(c, v, host.t, !!g.word && (g.word.word.who ?? 'guardian') === 'guardian'); }
+    else if (layer === 'front') { /* (the near half of his ring too, as soon as the ring hangs there: it came as he arrived, from one picture to the next) */ if (walks && back >= 1) drawLoop(c, r.view, true); if (walks) { const p = host.player, at = (t: number) => ({ x: p.x + 128 + 16 * Math.sin(t * 1.7), y: F - 128 + 9 * Math.sin(t * 2.9) }); drawMarks(c, { ...r.view, dot: [at(host.t), { x: p.x + 2000, y: 0 }] }, host.t, true); return; } const v = r.view; drawLoop(c, v, true); if (v.asks) drawAsk(c, host.player.x, host.player.y - 104, v.since); drawMarks(c, v, host.t, !!g.word && (g.word.word.who ?? 'guardian') === 'guardian'); }
   },
   dotOut: (g) => g.part === 'walks' || !!now(g).view.dot,
   // (DOT'S LINES WAIT TO BE READ, and one whose moment is past kept the next one waiting till it was too late: "He's a bridge!" when he had long been up, 12-30. So each comes down as he has done it, or as she says the next)

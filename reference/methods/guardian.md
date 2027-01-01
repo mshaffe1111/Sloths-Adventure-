@@ -25,6 +25,7 @@ The frame is `src/game/guardian.ts`; its header says what it does and why. The g
 
 **The help line again** (the lead, 12-30): in every row, on both settings: while he gets nothing, after three more misses or 17 s, a thumb on the glass or none, without end; two `help` lines of one round take turns; it stops the moment he gets one. `GuardianRow.helpAgain` asks for nothing any more. **Easy gives the round** after 6 misses or 60 s without getting on, a thumb on the glass or none (`GUARD.gives`); on Normal the round waits, and nobody is punished for standing. `guardianFair.test.ts` asks both of every guardian.
 **A short push is no tap** (12-29): a touch that turns him round was for turning; it throws, taps or answers nothing.
+**Taps in vain** (12-31, `GUARD.vain`): at a guardian without fists the third tap that nothing answers (each within 5 s of the last) brings Dot, once a fight: "No fists, Pokey. Not with this one." She says it only with his head in the picture (`Guardian.sight`), and keeps it till then. The frame does it all. A round without `tap` needs nothing; a round whose `tap` does something only at times returns `false` when nothing came of it (5-10: only a tap in a chair counts). Test: `guardianVain.test.ts`.
 **Every step** (`GuardianCast.runs(host, g, dt)`, as W8-PITCH-2 named it, 12-29): for what only the host can do, and for what is heard between the events (the cat's landing, his purr).
 
 ## One base for all the bosses (12-29: six builders' hooks joined)
@@ -100,4 +101,5 @@ Play the real level by touch before you send a hash: `RECORD=1 BASE_PATH=/Sloths
 - A heart that breaks one time and not the next looks like chance. Say the rule in one line a child can guess, and let the picture show it each time.
 - A thing that is lit must be true over its whole width: he stood on the lit lace and the cup fell beside him. Test every place on it, not the middle.
 - Hearts are counted, not felt: 200 plays a hand without a screen, each also 0.2 s and 0.3 s later than he is. Then by touch, on a quiet machine: with the test suite running beside it the same hand lost 15 cups instead of 5.
+- `notYet` silences Dot's help for as long as it is true. Say it only of what he is doing now (he stands by it), never of where he has just been: who ran to and fro past the bench had 80 s without a word. After ANY change to help, words or a round's end run guardianFair and handMadePace again, on the very hash you send.
 - His face on the story card has a place of its own in storyFaces.ts GUARDIAN_HEAD: measure it on the new picture, or a scene crops him.

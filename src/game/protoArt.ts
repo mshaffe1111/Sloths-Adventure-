@@ -22,7 +22,6 @@ import { drawLivePosts } from './livePostArt.ts';
 import { drawHurtBeds } from './hurtBeds.ts';
 import { drawHollowLog } from './w1NewArt.ts';
 import { drawCutArt } from './w1CutArt.ts';
-import { drawCrumbleTile } from './crumbleArt.ts';
 import { SHOWS_BREAK, breaks, drawCrumbs, dryBough } from './dryBough.ts';
 import { shakeOffset as breakShake } from './spanArt.ts';
 import { drawW7TempleWall, groundUnder, HIGH_LEDGE, highLedge, meetsHigher, standLine } from './w7TempleArt.ts';
@@ -1106,7 +1105,14 @@ const showsBreak = (p: Platform): boolean => SHOWS_BREAK.has(kitWorld) && breaks
 export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state: 'whole' | 'creak' | 'snapped', since: number, land?: readonly [number, number]): boolean {
   if (!protoArtReady()) return false;
   // (a world whose shelves are cut from its own ground sheet: the lip and bank end over the banks' soil, one baked sprite, lipShelf.ts)
-  if (state === 'whole' && drawLipShelf(ctx, kitWorld, p)) return true;
+  // (and one that breaks stays that shelf under him, shaking: it turned into the kit's thin plank the moment he stepped on it, 4-3; ENG-W5T 12-31)
+  if (state !== 'snapped') {
+    const dx = state === 'creak' && p.fragileTimer !== undefined ? Math.sin(p.fragileTimer * 52) * 1.4 : 0;
+    if (dx) { ctx.save(); ctx.translate(dx, 0); }
+    const drew = drawLipShelf(ctx, kitWorld, p);
+    if (dx) ctx.restore();
+    if (drew) return true;
+  }
   // (World 6's thin floors are old deck planks, w6Deck.ts: whole or cracked in one picture, cut where a neighbour's begins)
   if (kitWorld === 6 && state !== 'snapped') {
     const d = w6Deck(p, state);
@@ -3549,11 +3555,6 @@ export function drawProtoScene(
     if (trunk && kitWorld !== 5) {
       drawPerchArt(ctx, trunk.x, p.y, p.x + p.width, p.x, p, trunk.bottomY ?? trunk.topY + 300);
       continue;
-    }
-    // (World 7's crumbling tiles: Matt's painted crumble frames, crumbleArt.ts; their falling pieces are zoneArt's drawCrumbleTiles)
-    if (p.crumbleAfter !== undefined && !p.broken) {
-      const [dx, dy] = shakeOffset(p, t);
-      if (drawCrumbleTile(ctx, p, t, dx, dy)) continue;
     }
     if (p.type === 'fragile') {
       if (p.broken) {

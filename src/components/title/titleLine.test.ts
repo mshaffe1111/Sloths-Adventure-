@@ -3,7 +3,8 @@ import '../../game/headlessDom.ts';
 import { registerHooks } from 'node:module';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { holdLine } from '../../audio/line.ts';
+import { readFileSync } from 'node:fs';
+import { holdLine, lineAhead, lineTaken } from '../../audio/line.ts';
 
 // (the bundler's list of strips: World 1's three)
 registerHooks({ load: (url, ctx, next) => {
@@ -35,4 +36,8 @@ test('strips still on their way as a level opens stop, are asked for anew by the
   await sleep(10); void fetchTitle(5); assert.equal(strips().length, 6, 'back in a menu: its world from the start');
   for (const s of strips().slice(3)) s.come();
   await sleep(10); holdLine()(); assert.ok(strips().slice(3).every((s) => !s.cut)); void fetchTitle(5); assert.equal(strips().length, 6);
+});
+test('and it asks for nothing new while a level has the line, before his tap or after it: it stands on under the card', () => {
+  const src = readFileSync(new URL('./TitleScene.tsx', import.meta.url), 'utf8'); assert.equal(src.match(/lineTaken\(\)/g)?.length, 4, 'its next forest, twice; the pair\'s moments; their own picture'); assert.ok(!/lineAhead/.test(src));
+  assert.equal(lineTaken(), false); const go = holdLine(); assert.equal(lineTaken(), true, 'he has tapped'); go(); assert.equal(lineTaken(), false); lineAhead(true); assert.equal(lineTaken(), true, 'fetched ahead'); lineAhead(false);
 });

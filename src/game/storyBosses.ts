@@ -134,22 +134,27 @@ export const BOSS_STORIES: Record<number, BossStory> = {
     scene: { title: 'Table for Two', hint: 'Meet the guardian of World 5.' },
     tip: 'Be where the cup is going.',
   },
+  // (6-10: nobody beats him: he wants Pokey's feet for lunch, and gets fruit. The words are W8-PITCH-1's, w6-10-words.md, 12-31; the last line as it always was)
   6: {
     intro: [
-      { speaker: 'Marsh Reaver', text: 'Who wades into the blackwater at noon? Nobody wades at noon. It is LUNCH.' },
+      { speaker: 'Marsh Reaver', text: 'Who is walking over my water? It is NOON. It is LUNCH.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I know what time it is. I\'m not waiting.', pokey: 'determined' },
-      { speaker: 'Marsh Reaver', text: 'Wait. You\'re the sloth. The runners talk about you when they bring my lunch. "The sloth is coming. The sloth is slow. The sloth is somehow still coming." I thought you\'d be taller.', boss: 'calm' },
+      { speaker: 'Marsh Reaver', text: 'The sloth. I thought you would be taller.', boss: 'calm' },
       { speaker: 'Pokey', text: 'I\'m taller upside down.', sting: 'laugh' },
+      { speaker: 'Marsh Reaver', text: 'Hold still, please. I have not eaten yet.', boss: 'calm' },
     ],
     defeat: [
-      { speaker: 'Marsh Reaver', text: 'You waded in at LUNCH and won. Lunch has never lost. The runners are going to sing about this.' },
+      { speaker: 'Marsh Reaver', text: 'Nobody comes at lunch. I always eat alone.', boss: 'calm' },
+      { speaker: 'Pokey', text: 'Is it nicer?' },
+      { speaker: 'Marsh Reaver', text: 'It is quieter.', boss: 'calm', cue: 'tender', intensity: 0.35 },
       { speaker: 'Pokey', text: 'Your lunch is getting cold.' },
       { speaker: 'Marsh Reaver', text: 'It is cold now. Hrmph. Go.', boss: 'calm', sting: 'laugh' },
       { speaker: 'Narrator', text: 'When Pokey looked back, the Reaver had left half his lunch on a root, facing the path. He was pretending he hadn\'t.', boss: 'calm', cue: 'tender', intensity: 0.35 },
     ],
-    // (he does not fall in it: he leaves half his lunch on a root for Pokey)
+    // (his own line stands on the card at the end of the level, direct/level610.ts)
+    won: '',
     scene: { title: 'Half a Lunch', hint: 'Meet the guardian of World 6.' },
-    tip: 'The Reaver smashes the ground to send out mud waves. Jump on the beat, duck the spear thrust, then punch him while he recovers.',
+    tip: 'He pokes up at your feet. Keep a fruit in between.',
   },
   // (7-10: nobody beats him; Pokey finds out what he wants: an itch he has had for a thousand years. So nobody talks as if he had lost, and he says nothing before it: the level opens on him, asleep.
   //  The words are SCOUT-W7's, Matt's yes 12-24; DIRECT-65)
@@ -227,7 +232,7 @@ export const BOSS_STORIES: Record<number, BossStory> = {
 };
 
 /** the guardians one has just met in their own colours: the wash made the Drake brown and the blue cat gray (the lead, 12-30: a child must see it is the same one) */
-const CLEAR = new Set([3, 9]);
+const CLEAR = new Set([3, 6, 9]);
 const BOSS_MOODS: Record<number, SceneMood> = { 3: 'glow', 6: 'dusk', 8: 'night', 9: 'dusk', 10: 'storm' };
 /** Dot travels with Pokey in every world except the ones where she has gone to find a way in (6 and 7) and the last, where she is lost in the thorns */
 const DOT_WITH = new Set([1, 2, 3, 4, 5, 8, 9]);
@@ -260,7 +265,7 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
     const dot = (DOT_WITH.has(world) ? (world === 4 && kind === 'intro' ? ' D@.4^.25*.85' /* (over the eagle's wing, not behind it, upright: ART-W6) */ : ' D@.44^.38*.85') : '') + (FLICKER_WITH.has(world) ? ' FL@.43^.57*.8>' /* (not before Pokey's mouth, upright: ENG-W5F for 9-10, the lead for all, 12-30) */ : '');
     // (the cat of 3-10: smaller, so that all of him is in an upright picture and Dot is over neither; after his level as he is, catSmall.ts)
     // (the Monarch: before 8-10 he has only ever seen her shadow; after it nobody was beaten, she stands there as she is)
-    const boss = world === 2 && kind === 'defeat' ? 'B2#@.67*.74<' /* (on his back, all four feet up: smaller, or an upright phone cut him off; ART-W6) */ : world === 8 ? `B8${kind === 'intro' ? '~' : ''}@.6*.8<` : /* (the Drake with his cup: smaller, all of him in an upright picture; ENG-W5F) */ world === 3 ? `B3${kind === 'defeat' ? '#' : ''}@.66*.72<` : world === 9 ? `B9${kind === 'defeat' ? '#' : ''}@.66*.78<` : `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;
+    const boss = world === 2 && kind === 'defeat' ? 'B2#@.67*.74<' /* (on his back, all four feet up: smaller, or an upright phone cut him off; ART-W6) */ : world === 8 ? `B8${kind === 'intro' ? '~' : ''}@.6*.8<` : /* (the Drake with his cup: smaller, all of him in an upright picture; ENG-W5F) */ world === 3 ? `B3${kind === 'defeat' ? '#' : ''}@.66*.72<` : world === 9 ? `B9${kind === 'defeat' ? '#' : ''}@.66*.78<` : /* (6-10: his head out of the water, rings round it; and after it in his one chair, his lunch before him; reaverSmall.ts) */ world === 6 ? (kind === 'intro' ? 'B6!@.67<' : 'B6#@.7*.86<') : `B${world}${angry ? '!' : ''}${kind === 'defeat' ? '#' : ''}@.72<`;
     // (nobody has broken the Golem: after his fight he sits there, big and whole, behind Pokey, and looks at who speaks; 7-10, DIRECT-65)
     const giant = world === 7 && kind === 'defeat' ? `GI:${!bossTalks ? 'listens' : line.cue === 'reveal' ? 'shows' : line.boss === 'calm' ? 'happy' : 'talks'}@.54 ` : '';
     const b: Beat = { s: line.speaker, t: line.text, c: giant ? `${giant}P:${pokey}@.23 FL@.4^.5*.8>` : /* (after the General Pokey stands before the ruins he lies in: upright they lay over Pokey's face; ART-W6) */ world === 10 && kind === 'defeat' ? `${boss} P:${pokey}@.24${dot}` : `P:${pokey}@.24${dot} ${boss}` };
@@ -276,7 +281,7 @@ export function bossPanels(world: number, kind: 'intro' | 'defeat', bossName: st
       name: [kind === 'intro' ? 'BOSS' : story.won ?? 'VICTORY', bossName.toUpperCase()].filter(Boolean).join(' · '),
       w: world,
       m: BOSS_MOODS[world] ?? 'day',
-      base: { particles: world === 9 ? 'embers' : world === 10 ? 'rain' : 'sparkles', ...(CLEAR.has(world) && { clear: true as const }) },
+      base: { particles: world === 9 ? 'embers' : world === 10 ? 'rain' : 'sparkles', ...(CLEAR.has(world) && { clear: true as const }), ...(world === 6 && { plate: 'w6-noon' }) },
     },
     beats,
   );

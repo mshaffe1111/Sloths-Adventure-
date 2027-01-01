@@ -100,6 +100,11 @@ test('PLANT 3: a heart that nothing announced, and one announced for 0.3 s alone
   const least = Math.min(...reads(round).flatMap(([, q]) => q.hearts.map((l) => l.seen))); assert.ok(least >= WARNED && least < 60, `${least}`);
   const r = all(undefined, least - 0.3); assert.ok(r.some((f) => /a heart after 0\.[0-5]\d s of warning/.test(f)), r.join('\n') || 'nothing was found');
 });
+test('PLANT 3b: what is there all the time, lava or water, excuses no heart but its own: a heart out of nothing is named beside it too', () => {
+  for (const id of IDS) { const S = SIGNS[real(id).q.g.row.cast], of = S?.of; if (!S) continue;
+    for (const round of [0, 1, 2]) { let always = false; S.of = (g, him) => of(g, him).filter((s) => { if (s.takes !== undefined) always = true; return s.takes !== undefined; });
+      try { const r = watch(id, round, 'sideways', 'stands', 3, (T) => { const f = T.sim.frame.bind(T.sim); let k = 0; T.sim.frame = ((q: Pad) => { f(q); if (T.q.g.part === 'plays' && ++k === 60) (T.q.log as R).push({ t: 0, e: { what: 'miss', x: T.sim.p.x, cost: 'heart' } }); }) as typeof T.sim.frame; }); if (always) assert.ok(r.hearts.some((h) => h.seen === -1), `${id} round ${round + 1}: ${JSON.stringify(r.hearts)}`); } finally { S.of = of; } } }
+});
 test('PLANT 4: who cannot get away from an end of the room is named, with the end', () => {
   const r = fromEnd(ONE, 0, 'right', (T) => { const f = T.sim.frame.bind(T.sim), p = T.sim.p, x = p.x; T.sim.frame = (() => { f({}); p.x = x; }) as typeof T.sim.frame; }); assert.match(String(r), /round 1, from the right end/);
 });

@@ -1,0 +1,30 @@
+// REL-52, 12-31: IS A KEPT START THE SLOW ONE'S LEVEL, AND DOES IT LEAVE ITS RECORD ALONE? Copy to the root of a checkout as kept.mts; npx tsx kept.mts [layouts a list, 6]. A minute.
+// Every listed level, both settings: built the long way once and the short way three times on one and the same record. Asked: no short start fell back to the long way; each is the long way's stage, part by part;
+// nothing of the record's own objects stands in the stage (the engine would write into it as he plays); the record reads the same afterwards
+import './src/game/headlessDom.ts';
+import { loadSeedList, plantGenStamp, provenList } from './src/game/gen2/seedList.ts';
+import { listen } from './src/game/gen2/kept.ts';
+import { listedStage } from './src/game/gen2/listed.ts';
+import { PROVEN_INDEX } from './src/game/gen2/provenIndex.ts';
+import { setLayoutVariant } from './src/game/stageGenerator.ts';
+import { playStage } from './src/game/playStage.ts';
+import { generateAllLevels } from './src/game/worldsData.ts';
+import { partsApart } from './tools/engine/keptCheck.ts';
+const N = Number(process.argv[2] ?? 6), levels = generateAllLevels();
+const all = (o: any, into: Set<object>): Set<object> => { if (o && typeof o === 'object' && !into.has(o)) { into.add(o); (o instanceof Map ? [...o.keys(), ...o.values()] : o instanceof Set ? [...o] : Object.values(o)).forEach((v) => all(v, into)); } return into; };
+let bad = 0, n = 0;
+for (const id of Object.keys(PROVEN_INDEX)) {
+  await loadSeedList(id); const L = provenList(id)!; if (!L.kept) { console.log(id, 'keeps nothing'); continue; }
+  let slow = 0; const deaf = listen({ built: () => slow++, finished: () => {} });
+  for (let j = 0; j < N; j++) for (const d of ['normal', 'easy'] as const) {
+    const i = Math.floor(((j + 0.5) * L.seeds.length) / N); if (!L.kept[i]) { console.log(`${id} seed ${L.seeds[i]}: not kept`); continue; }
+    const play = (stamp: string | undefined) => { const back = plantGenStamp(stamp); setLayoutVariant(listedStage(id)!.pick ? i + 1 : i); try { return playStage(levels.find((l) => l.id === id)!, d) as any; } finally { setLayoutVariant(null); back(); } };
+    const was = JSON.stringify(L.kept[i]), mine = all(L.kept[i], new Set()), long = play(undefined); slow = 0;
+    for (let k = 1; k <= 3; k++) {
+      const st = play(L.stamp), apart = partsApart(long, st), held = [...all(st, new Set())].filter((o) => mine.has(o)).length, moved = JSON.stringify(L.kept[i]) !== was; n++;
+      if (slow || apart.length || held || moved) { bad++; console.log(`RED ${id} seed ${L.seeds[i]} ${d}, start ${k}: ${slow} long, ${held} of the record's objects in the stage, record ${moved ? 'CHANGED' : 'as it was'}, apart: ${apart.join(', ') || 'nothing'}`); }
+    }
+  }
+  deaf(); console.log(id, 'asked');
+}
+console.log(bad ? `RED ${bad}` : 'PASS', n, 'short starts'); process.exit(bad ? 1 : 0);

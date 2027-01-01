@@ -157,6 +157,7 @@ export interface GuideLine {
    *   - waiting, it is dropped once he is past the place (`pastX`; the ladders and pieces take theirs down themselves).
    */
   failed?: true;
+  /** he is still at the very same place and gets nowhere, and nothing else there helps him: said again however often it was said there (HELP_MAX; the lead, 12-31) */ sits?: true;
   /** one of the control test's lines (dotLines.ts): the test itself, said whatever the help setting has heard before */
   ctest?: boolean;
   /** where it came from: an engine line can be taken down by the engine ("the moment has passed") */
@@ -510,6 +511,8 @@ export type GuideEvent =
  * (tools/inspect: the first-timer and cast bots, dotPace) keep 1: a reader who taps each card once read, so what they measure is unchanged.
  */
 export const FADE_K = 3;
+/** help said again to who stands there is up so long (ms), by its words */
+export const AGAIN_UP = { least: 2500, most: 6000 } as const;
 /** a tap this soon after a card opens does not clear it (a stray touch as it opens); the card still takes the touch */
 export const TAP_MIN_MS = 400;
 /** 1-1 teaches the tap on Dot's first card that waits to be read (the story keeper's final words, 11-13; "I'll wait!" is Dot about
@@ -600,6 +603,8 @@ export class GuideQueue {
    * warning is about this moment: it keeps its reading time.
    */
   holdFor(s: Showing): number {
+    // (help said again to who stands there, saidAgain.ts: he has had it its 3x once. Now as long as it needs to be read, and away by itself till its twenty seconds are round; it stood there 16 s of every 20: the lead, 12-31)
+    if (s.line.sits) return Math.min(AGAIN_UP.most, Math.max(AGAIN_UP.least, 1500 + 500 * wordCount(s.line.text)));
     const k = s.line.kind === 'danger' ? 1 : this.fadeK;
     return Math.max(readMs(s.hint ? `${s.line.text} ${s.hint}` : s.line.text) * k, s.line.ms ?? 0);
   }
@@ -1062,7 +1067,7 @@ export class GuideQueue {
     this.cur = { line, startedAt: now, base, n: ++this.n, ...(rep ? { rep } : {}) };
     // (the tap's lesson: on Dot's first card that waits to be read; a move tip closes when its move is done, and Pokey's own thought
     // is not hers)
-    if (this.tapHint && !line.move && !isUrgent(line) && line.who === 'Dot' && line.capMs === undefined) {
+    if (this.tapHint && !line.sits /* (it goes by itself: "I'll wait!" stood on it and she did not, 9-7, 12-31) */ && !line.move && !isUrgent(line) && line.who === 'Dot' && line.capMs === undefined) {
       this.cur.hint = TAP_HINT;
       this.tapHint = false;
     }
@@ -1071,7 +1076,7 @@ export class GuideQueue {
     this.starts = [...this.starts.filter((t) => now - t < BUSY_WINDOW_MS), now];
     this.goneSince = -1;
     const k = norm(line.text);
-    this.heard.set(k, { n: (this.heard.get(k)?.n ?? 0) + 1, base, at: now, px: [...(this.heard.get(k)?.px ?? []), ...(line.help ? [[this.lastEnv?.px ?? 0, this.lastEnv?.py ?? 0] as [number, number]] : [])] });
+    this.heard.set(k, { n: (this.heard.get(k)?.n ?? 0) + 1, base, at: now, px: [...(this.heard.get(k)?.px ?? []), ...(line.help && !line.sits ? [[this.lastEnv?.px ?? 0, this.lastEnv?.py ?? 0] as [number, number]] : [])] });
     this.saidAt.set(line.key, now);
     if (!this.firstAt.has(line.key) && this.lastEnv?.px !== undefined) this.firstAt.set(line.key, this.lastEnv.px);
     this.history = [line, ...this.history.filter((h) => h.key !== line.key)].slice(0, GUIDE.historyN);
@@ -1158,7 +1163,7 @@ export class GuideQueue {
       if (general(w.line) && env.behind?.(w.line)) return false;
       if (this.calm && !isUrgent(w.line)) {
         const h = this.heard.get(norm(w.line.text));
-        if (h && w.line.help && !w.back && h.px.filter(([x, y]) => Math.abs(x - (env.px ?? 0)) <= LATE.px && Math.abs(y - (env.py ?? 0)) <= LATE.px).length >= HELP_MAX) return false;
+        if (h && w.line.help && !w.line.sits && !w.back && h.px.filter(([x, y]) => Math.abs(x - (env.px ?? 0)) <= LATE.px && Math.abs(y - (env.py ?? 0)) <= LATE.px).length >= HELP_MAX) return false;
         // (HELP is no reminder: who misses the same thing again further on is told again, and she flies there with the same words the second time. Whoever sends it counts his misses; HELP_AGAIN_MS apart, `best`)
         // (a card cut short mid-read is the same saying, being finished: not a repeat; nor a first-time lesson a level's line came in over,
         //  said once more, unless its move has been done since)

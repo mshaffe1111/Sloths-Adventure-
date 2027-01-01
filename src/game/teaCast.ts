@@ -63,7 +63,7 @@ export class Pours implements GuardRound {
   /** the next of the three */ private j = 0; /** they have been, since his last life; and one of them is broken already */ private were = false; private cost = false; /** Dot has been heard */ private told = false;
   private get atOnce() { return this.trio.length > 0 && !this.careful && !this.were && this.caught >= this.wants - 3; }
   get holds() { return this.chair?.k === 'has'; }
-  tap() { this.touched = true; }
+  tap() { this.touched = true; return this.holds; /* (out of the chair; else nothing comes of it: GUARD.vain) */ }
   places(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }) {
     const c = this.chair; if (this.lets) { this.lets = false; p.vy = -CHAIR.hop; p.grounded = false; return false; }
     if (c?.k !== 'has') return false; p.x = c.x; p.y = c.y - CHAIR.seat; p.vx = p.vy = 0; p.grounded = true; return true;
@@ -89,7 +89,7 @@ export class Pours implements GuardRound {
     this.touched = false;
   }
   again() { this.kept.length = 0; this.stood = 0; this.fell = this.inRow = 0; this.lostAt = -9; this.shows = null; this.chair = null; this.camps = 0; this.lets = false; this.cups = []; this.t = 0; this.row = 0; this.caught = 0; this.k = this.pours[0].lost ? 1 : 0; this.rest = 0.2; /* (after a lost life at once) */ this.careful = false; this.j = 0; this.were = this.cost = false; }
-  given() { for (const c of this.cups) if (c.phase !== 'caught' && c.phase !== 'broken' && c.phase !== 'saved') { c.phase = 'caught'; c.t = 0; c.n = this.caught++; } }
+  given() { for (const c of this.cups) if (c.phase !== 'caught' && c.phase !== 'broken' && c.phase !== 'saved') { c.phase = 'caught'; c.t = 0; c.y -= c.up; c.up = 0; c.n = this.caught++; } }
   /** those he can still have, the most pressing first (never the one that slips) */
   get open(): Cup[] { return this.cups.filter((c) => !c.p.lost && (c.phase === 'tips' || c.phase === 'slides' || c.phase === 'teeters')).sort((a, b) => this.left(a) - this.left(b)); }
   private tips(p: Pour) { return p.stands ?? (this.easy ? CUP.easyTips : CUP.tips); }
@@ -187,7 +187,7 @@ export class Sits implements GuardRound {
   constructor(readonly easy: boolean) {}
   /** (she sits on his chair already: in the real 5-10 there were two of her, 12-30) */
   dotOut() { return this.dot > 0; }
-  again() { this.stays = false; this.t = this.up = this.s = this.by = this.dot = this.at = this.idle = 0; this.side = 0; this.k = 'stands'; this.from = this.to = 0; this.moved = false; this.lands = Infinity; }
+  again() { this.stays = this.late = false; this.t = this.up = this.s = this.by = this.dot = this.at = this.idle = 0; this.side = 0; this.k = 'stands'; this.from = this.to = 0; this.moved = false; this.lands = Infinity; }
   /** the wooden one is let down on the side he is not */
   private set(h: { x: number }) { if (this.side) return; this.side = h.x < CX ? 1 : -1; this.x = this.from = this.to = CX + this.side * SEATS.off; }
   get tall() { return CX - this.side * SEATS.off; }
@@ -197,14 +197,17 @@ export class Sits implements GuardRound {
   /** (he stands by it, or is on his way into it: no help for him any more. "That one is only wood." came up as he sat down, and her "...Oh." waited two seconds for it) */
   get notYet() { return this.k !== 'stands' || this.stays; }
   /** (he STANDS by it. Who only runs past it, to and fro, is helped as ever: with `by` alone Dot never came to him for 80 s, guardianFair.test.ts 12-30) */ private stays = false;
-  given() { if (this.k === 'stands') { this.k = 'sits'; this.s = 0; } }
-  rests(dt: number, h: GuardHim) { this.set(h); this.up += dt; this.s += dt; }
+  /** (given while he still stands: his chair comes down now, his knees take him there, and he sits before she says "...Oh.". He was on it, or on no chair at all, from one picture to the next: the jump test, 12-31) */
+  given() { if (this.k !== 'stands' && this.k !== 'walks') return; this.k = 'walks'; this.late = true; this.lands = Math.min(this.lands, this.t + SEATS.drops); }
+  private late = false;
+  private goes() { if (this.k === 'walks') { this.k = 'turns'; this.s = 0; } }
+  rests(dt: number, h: GuardHim) { this.set(h); this.up += dt; this.s += dt; if (!this.late) return; this.t += dt; this.pace = Math.max(this.pace, Math.abs(h.x - this.x) / 0.4); if (Math.abs(this.x - h.x) < 3 && this.landed) this.goes(); if (this.k === 'turns' && this.s >= SEATS.turns) { this.k = 'sits'; this.late = false; } }
   step(dt: number, h: GuardHim, tell: GuardTell) {
     this.set(h); this.t += dt; this.up += dt; this.s += dt; this.idle = h.thumb ? 0 : this.idle + dt; if (h.pushes || !h.grounded) this.moved = true; const S = SEATS, stops = h.grounded && Math.abs(h.vx) < 30;
     // (EVERYBODY HEARS WHOSE THE TALL ONE IS, while it is the only one there and he stands on its side; the wooden one comes after it. She said it at the wrong one, DIRECT-65 12-30)
     const near = Math.abs(h.x - this.tall) < 44; if (this.t >= S.tells || (this.t >= S.tall1 && near && this.moved)) tell.cue('tall'); if (this.lands === Infinity && (tell.told('tall') || this.t > 9)) this.lands = this.t + S.after;
     const T = this.t - this.lands;
-    if (this.k === 'walks') { if (Math.abs(this.x - h.x) < 3) { this.k = 'turns'; this.s = 0; } return; }
+    if (this.k === 'walks') { if (Math.abs(this.x - h.x) < 3) this.goes(); return; }
     if (this.k === 'turns') { if (this.s >= S.turns) { this.k = 'sits'; this.s = 0; tell.got(); } return; }
     if (this.k === 'sits' || !this.landed) return;
     // (who stops by it wants it; who walks to and fro about it wants it too, and his thumb is only late. Who runs by has forgotten it a moment after)
@@ -282,18 +285,20 @@ export const glowOf = (g: Guardian, t = 0): number => { const e = into(g), on = 
 function last(c: C2, layer: PieceLayer, host: PieceHost, g: Guardian, z: Sits) {
   if (layer !== 'world') return; const t = host.t, v = host.view; drawParlour(c, CX, F, v); if (!z.side) return;
   const wide = v.w > v.h, H = hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70, t }, over = g.part === 'end' || g.part === 'over', e = into(g); H.x = CX; H.y += (F - 176 - H.y) * Math.min(1, (t - H.t) * 2.5); H.t = t; hangs.set(g, H);
-  const need = g.needs[1], pours = over && e > 5.8 && e < 7.8, mine = z.x < CX ? CX - 34 : CX + 34, his = z.x < CX ? CX + 34 : CX - 34, top = v.y - 60, a = soft((z.up - 1) / 0.8), drop = z.lands === Infinity ? 0 : soft((z.t - z.lands + SEATS.drops) / SEATS.drops), down = (u: number) => -(1 - u) * (F - top), D = duster(z), face = faceOf(g), px = mine - z.faces * 50;
+  const need = g.needs[1], takes = over && e > 5.8 && e < 8.1, mine = z.x < CX ? CX - 34 : CX + 34, his = z.x < CX ? CX + 34 : CX - 34, top = v.y - 60, a = soft((z.up - 1) / 0.8), drop = z.lands === Infinity ? 0 : soft((z.t - z.lands + SEATS.drops) / SEATS.drops), down = (u: number) => -(1 - u) * (F - top), D = duster(z), face = faceOf(g), px = mine - z.faces * 50;
+  // (at the end she takes the pot off the table, pours him a cup, and puts it back: her hand is there before it, and leaves after it)
+  const lift = takes ? soft((e - 5.8) / 0.4) - soft((e - 7.8) / 0.3) : 0, tip = takes ? Math.min(1, Math.max(0, (e - 6) / 0.3)) * (1 - soft((e - 7.7) / 0.2)) : 0, potX = CX + (px - CX) * lift, potY = LAST.tea - 12 - 46 * lift, set = soft((z.up - 1.8) / 0.25), landed = z.lands === Infinity ? 0 : soft((z.t - z.lands) / 0.25);
   // (at the last her shelves go up on their threads: her line stands there now)
-  c.save(); c.translate(0, -(wide ? (v.w > LAST.roomy ? LAST.lifts : 300) * soft(z.up / LAST.goes) : 0) - 300 * soft((e - 8.3) / 1.2)); shelves(c, need, wide, top, () => true, keptIn(g, 1)); c.restore(); drawQueen(c, H.x, H.y, face === 'polite' ? { x: z.landed ? z.x : z.tall, y: F } : { x: host.player.x, y: host.player.y - 50 }, t, top, pours ? [[px, LAST.tea - 62]] : a >= 1 && D.on ? [[D.x, D.y - 20]] : [], face, glowOf(g, t));
+  c.save(); c.translate(0, -(wide ? (v.w > LAST.roomy ? LAST.lifts : 300) * soft(z.up / LAST.goes) : 0) - 300 * soft((e - 8.3) / 1.2)); shelves(c, need, wide, top, () => true, keptIn(g, 1)); c.restore(); drawQueen(c, H.x, H.y, face === 'polite' ? { x: z.landed ? z.x : z.tall, y: F } : { x: host.player.x, y: host.player.y - 50 }, t, top, reach(g, t, over && e > 5.55 && e < 8.1 ? [{ key: 'pot', x: potX - z.faces * 22 * (1 - lift), y: potY - 4 }] : a >= 1 && D.on ? [{ key: 'duster', x: D.x, y: D.y - 20 }] : []).map((h) => armOf(h, H)), face, glowOf(g, t));
   TEA.tops.forEach((y, i) => { const u = soft((z.up - (2 - i) * 0.2) / LAST.goes); if (u < 1) { c.save(); c.translate(0, -(y - top + 80) * u); drawTable(c, TEA.left, TEA.right, y, i === 0, [], t); c.restore(); } });
   // (first the small table and the tall chair; then, after her word, the one for him)
   if (a > 0) {
-    c.save(); c.translate(0, down(a)); if (a < 1) { thread(c, CX, top - down(a), LAST.tea); thread(c, z.tall, top - down(a), F - 128); } else { shade(c, CX, F, 56, 0.6, 0.2); shade(c, z.tall, F, 46, 0.6, 0.2); }
-    put(c, 'small', CX, LAST.tea); cup(c, his, LAST.tea + 5, 0.72, 0, t); if (over && e > 5.8 && e < 8.4) cup(c, mine, LAST.tea + 5, 0.72, 0, e > 6.6 ? t : 0); if (!pours) pot(c, CX, LAST.tea - 12, z.faces, 0);
-    put(c, 'tall', z.tall, F + 1, -z.side); c.restore(); if (a >= 1) dusted(c, z, t, D);
+    c.save(); c.translate(0, down(a)); if (set < 1) { c.globalAlpha = 1 - set; thread(c, CX, top - down(a), LAST.tea); thread(c, z.tall, top - down(a), F - 128); c.globalAlpha = 1; } shade(c, CX, F - down(a), 56, 0.6 * a ** 4, 0.2); shade(c, z.tall, F - down(a), 46, 0.6 * a ** 4, 0.2);
+    put(c, 'small', CX, LAST.tea); cup(c, his, LAST.tea + 5, 0.72, 0, t); if (over && e > 5.6 && e < 8.4) { c.globalAlpha = Math.min(1, (e - 5.6) / REACHES); cup(c, mine, LAST.tea + 5, 0.72, 0, e > 6.6 ? t : 0); c.globalAlpha = 1; } if (!takes) pot(c, CX, LAST.tea - 12, z.faces, 0);
+    put(c, 'tall', z.tall, F + 1, -z.side); c.restore(); if (a >= 1) dusted(c, z, t, D, hands.get(g)?.L.find((h) => h.key === 'duster'), H);
   }
-  if (drop > 0) { c.save(); c.translate(0, down(drop)); if (drop < 1) thread(c, z.x, top - down(drop), F - 76); else shade(c, z.x, F, 40, 0.6, 0.2); put(c, 'seat', z.x, F + 1, z.faces); c.restore(); }
-  if (pours) { const u = Math.min(1, (e - 5.8) / 0.5); if (u >= 1) stream(c, px + z.faces * 26, LAST.tea - 50, mine, LAST.tea - 14); drawHand(c, px, LAST.tea - 66, px < CX ? -1 : 1); pot(c, px, LAST.tea - 58, z.faces, u); }
+  if (drop > 0) { c.save(); c.translate(0, down(drop)); if (landed < 1) { c.globalAlpha = 1 - landed; thread(c, z.x, top - down(drop), F - 76); c.globalAlpha = 1; } shade(c, z.x, F - down(drop), 40, 0.6 * drop ** 4, 0.2); put(c, 'seat', z.x, F + 1, z.faces); c.restore(); }
+  if (takes && tip >= 1) stream(c, px + z.faces * 26, LAST.tea - 50, mine, LAST.tea - 14); { const h = hands.get(g)?.L.find((q) => q.key === 'pot'); if (h) { const [x, y] = handAt(h, H); c.globalAlpha = shown(h); drawHand(c, x, y - 4, px < CX ? -1 : 1); c.globalAlpha = 1; } } if (takes) pot(c, potX, potY, z.faces, tip);
   if (z.dot > 0) { const u = soft(z.dot / 1.1), x = z.x - z.faces * 24, y = F - 108; drawDotFrame(c, u < 1 ? flyFrame(t) : 'perch', /* (from her own side: from the other she flew over the Queen's lace and one eye, DIRECT-63 12-30) */ x - (1 - u) * z.faces * 170, y - (1 - u) * 90, 0.5, z.faces); }
 }
 function stream(c: C2, x0: number, y0: number, x1: number, y1: number) { for (const [w, q] of [[6, '#5c2c1c'], [3.4, G.tea]] as const) { c.strokeStyle = q; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(x1, y0 + 2, x1, y1); c.stroke(); } }
@@ -302,13 +307,13 @@ const tuckArm = (S: SoftChair, her: { x: number; y: number }): [number, number] 
 function tucked(c: C2, S: SoftChair, t: number, her: { x: number; y: number }, /** he is out of it: she pours no more */ out = false) {
   const u = soft((S.t - CHAIR.tucks) / 0.5), k = soft((S.t - CHAIR.pours) / 0.6), way = S.way, side = her.x < S.x ? -1 : 1;
   if (u > 0) { const y = S.y - 58 + 7; c.save(); c.translate(S.x + way * 4, y - (1 - u) * 40); c.fillStyle = '#fffaf0'; c.strokeStyle = INK; c.lineWidth = 1.8; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-17, 0); c.quadraticCurveTo(0, 8, 17, 0); c.lineTo(3, 27); c.lineTo(-3, 27); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#6d86c8'; for (const q of [-7, 1, 8]) { c.beginPath(); c.arc(q, 9, 1.9, 0, 7); c.fill(); } c.restore(); }
-  if (k > 0) { const x = S.x + way * 2, y = S.y - 126 - (1 - k) * 60, px = x + side * 34; cup(c, x, y + 14, 0.8, 0, t); if (!out && k >= 1 && (S.t - CHAIR.pours) % 3 < 2) stream(c, px - side * 26, y - 28, x, y - 6); drawHand(c, px, y - 44, side); pot(c, px, y - 36, -side, k); }
+  if (k > 0) { const a = c.globalAlpha; c.globalAlpha = a * Math.min(1, k * 4); const x = S.x + way * 2, y = S.y - 126 - (1 - k) * 60, px = x + side * 34; cup(c, x, y + 14, 0.8, 0, t); if (!out && k >= 1 && (S.t - CHAIR.pours) % 3 < 2) stream(c, px - side * 26, y - 28, x, y - 6); drawHand(c, px, y - 44, side); pot(c, px, y - 36, -side, k); c.globalAlpha = a; }
 }
 /** WHAT HE SAT IN GOES SOFTLY. He is out of it, or the round was given to him in it and the next one begins: the chair, the napkin, her pot and the cup were gone from one picture to the next (ENG-W5H's film, 12-31). They fade where they stood, in so long (s) */
 const FADES = 0.4;
 const satIn = new WeakMap<Guardian, { S: SoftChair | null; round: GuardRound; span: number; left: { S: SoftChair; /** it slides away by itself */ slides: boolean } | null; at: number }>();
 export function leaves(g: Guardian, t: number): { S: SoftChair; slides: boolean; a: number } | null {
-  const r = g.round, S = r instanceof Pours && r.chair?.k === 'has' ? r.chair : null, Q = satIn.get(g) ?? { S: null, round: r, span: span.now, left: null, at: 0 }; satIn.set(g, Q);
+  const r = g.round, S = r instanceof Pours && r.chair && r.chair.k !== 'goes' ? r.chair : null, /* (the empty one on its way to him too) */ Q = satIn.get(g) ?? { S: null, round: r, span: span.now, left: null, at: 0 }; satIn.set(g, Q);
   if (Q.span !== span.now) { Q.left = null; Q.S = null; Q.span = span.now; } if (Q.S && !S) { Q.left = { S: Q.S, slides: Q.round === r && r instanceof Pours && !!r.chair }; Q.at = t; } if (S) Q.left = null; Q.S = S && { ...S }; Q.round = r;
   const a = 1 - (t - Q.at) / FADES; if (Q.left && (a <= 0 || a > 1)) Q.left = null; return Q.left && { ...Q.left, a };
 }
@@ -317,13 +322,30 @@ function duster(z: Sits): { x: number; y: number; on: boolean; back: number } {
   const back = z.tall + z.side * -30, w = z.k === 'stands' ? (z.t - 5) % 9 : -1, on = z.t > 5 && w >= 0 && w < 2.4, u = on ? Math.min(1, w / 0.4, (2.4 - w) / 0.4) : 0, rest = { x: back - z.side * 5, y: F - 100 }, y = F - 130 + 74 * ((w - 0.4) / 1.6);
   return on ? { x: rest.x + (back - rest.x) * u + 7 * Math.sin(w * 16) * u, y: rest.y + (Math.max(F - 130, Math.min(F - 56, y)) - rest.y) * u, on, back } : { ...rest, on, back };
 }
-function dusted(c: C2, z: Sits, t: number, at: ReturnType<typeof duster>) {
-  if (at.on) drawHand(c, at.x, at.y - 18, z.side);
+function dusted(c: C2, z: Sits, t: number, at: ReturnType<typeof duster>, hand: Hand | undefined, H: { x: number; y: number }) {
+  if (hand) { const [x, y] = handAt(hand, H); c.globalAlpha = shown(hand); drawHand(c, x, y + 2, z.side); c.globalAlpha = 1; }
   c.lineCap = 'round'; for (const [w, q] of [[6, '#3a2018'], [3.6, '#b07a4c']] as const) { c.strokeStyle = q; c.lineWidth = w; c.beginPath(); c.moveTo(at.x, at.y - 24); c.lineTo(at.x, at.y); c.stroke(); }
   c.fillStyle = '#efe6fa'; c.strokeStyle = '#4a3a5c'; c.lineWidth = 1.8; c.lineJoin = 'round'; c.beginPath(); for (let k = 0; k < 7; k++) { const a = 0.15 + (k * 2.84) / 6; c.lineTo(at.x + Math.cos(a) * 11, at.y + 4 + Math.sin(a) * 19); c.lineTo(at.x + Math.cos(a + 0.22) * 7, at.y + 4 + Math.sin(a + 0.22) * 13); } c.closePath(); c.fill(); c.stroke();
   // (and it shines)
   const g = (t % 3.2) / 0.7; if (g < 1) { const r = 11 * Math.sin(Math.PI * g); c.strokeStyle = '#fffbe8'; c.lineWidth = 2.5; c.beginPath(); for (const [a, b] of [[r, 0], [0, r]] as const) { c.moveTo(at.back - a, F - 146 - b); c.lineTo(at.back + a, F - 146 + b); } c.stroke(); }
 }
+/** HER HANDS GO OUT AND COME BACK. An arm with the pot was there from one picture to the next, and gone again (the jump test, 12-31): now it comes from among her legs to where it is wanted, and goes back there, in so long (s). It is only drawn: she tips and pours when she did */
+const REACHES = 0.2;
+interface Hand { /** whose: the cup she pours, the one she goes with, the duster */ key: unknown; x: number; y: number; k: number; pot?: { way: number; tip: number } }
+const hands = new WeakMap<Guardian, { t: number; span: number; L: Hand[] }>();
+/** once a picture: these are wanted now */
+function reach(g: Guardian, t: number, want: ReadonlyArray<Omit<Hand, 'k'>>): Hand[] {
+  const Q = hands.get(g) ?? { t, span: span.now, L: [] }, d = Math.max(0, Math.min(0.1, t - Q.t)) / REACHES; hands.set(g, Q); Q.t = t; if (Q.span !== span.now) { Q.span = span.now; Q.L = []; }
+  for (const h of Q.L) { const w = want.find((q) => q.key === h.key); if (w) Object.assign(h, w); h.k = w ? Math.min(1, h.k + d) : h.k - d; }
+  Q.L = Q.L.filter((h) => h.k > 0); for (const w of want) if (!Q.L.some((h) => h.key === w.key)) Q.L.push({ ...w, k: d }); return Q.L;
+}
+/** where it is now: from where a leg of hers lies */
+function handAt(h: Hand, H: { x: number; y: number }): [number, number] { const x = H.x + (h.x < H.x ? -122 : 122), y = H.y + 60, u = soft(h.k); return [x + (h.x - x) * u, y + (h.y - y) * u]; }
+/** ... and how much of it one sees: it comes from among her legs */
+const shown = (h: Hand) => Math.min(1, h.k * 2.5);
+const armOf = (h: Hand, H: { x: number; y: number }): [number, number, number] => [...handAt(h, H), shown(h)];
+/** her pot in it */
+function held(c: C2, h: Hand, H: { x: number; y: number }, m: number) { if (!h.pot) return; const [x, y] = handAt(h, H), a = c.globalAlpha; c.globalAlpha = a * shown(h); drawHand(c, x, y - 4, m); pot(c, x, y + 4, h.pot.way, h.pot.tip * h.k); c.globalAlpha = a; }
 /** where she hangs, eased: her own, one for each guardian */
 const hangs = new WeakMap<Guardian, { x: number; y: number; t: number }>();
 /** (through which table he is let, and how long still; and his thumb a step ago) */
@@ -346,16 +368,22 @@ function shards(c: C2, k: Cup) {
     c.beginPath(); c.moveTo(0, -11); for (const q of [-0.1, 0.24, 0.5, 0.76, 1.1]) { const b = (i + q) * 1.257 - 1.57; c.lineTo(Math.cos(b) * (q === 0.5 ? 26 : 34), -11 + Math.sin(b) * (q === 0.24 ? 20 : 30)); } c.closePath(); c.clip(); cup(c, 0, 0, 1, 0, 0, kindOf(k)); c.restore();
   }
 }
+/** since when it is seen (s) */
+const born = new WeakMap<Cup, number>();
+/** what she was still pouring as the round was won is taken away softly */
+const stood = new WeakMap<Guardian, { on: Cup[]; off: Array<{ k: Cup; at: number }> }>();
 /** the pot, and every cup: before him, for where she pours he stood in front of a new one and hid it (DIRECT-65, 12-29) */
-function poured(c: C2, t: number, r: Pours, need: number, wide: boolean) {
+function poured(c: C2, t: number, g: Guardian, r: Pours, need: number, wide: boolean) {
     const at = r.at, from = at ? (at.way > 0 ? TEA.left : TEA.right) - at.way * 14 : 0, tip = at ? Math.min(1, Math.max(0, at.t - 0.35) / 0.3) : 0, place = (n: number) => shelf(n, need, wide);
-    if (at) { const top = TEA.tops[at.p.table]; if (tip >= 1) stream(c, from + at.way * 20, top - 48, at.x, top - 12); drawHand(c, from, top - 66, from < CX ? -1 : 1); pot(c, from, top - 58, at.way, tip); }
+    if (at && tip >= 1) { const top = TEA.tops[at.p.table]; stream(c, from + at.way * 20, top - 48, at.x, top - 12); } for (const h of hands.get(g)?.L ?? []) held(c, h, H0(g), h.x < CX ? -1 : 1);
+    const W = stood.get(g) ?? { on: [], off: [] }; stood.set(g, W); for (const k of W.on) if (!r.cups.includes(k)) W.off.push({ k, at: t }); W.on = r.cups.filter((k) => k.phase === 'tips' || k.phase === 'slides' || k.phase === 'teeters'); W.off = W.off.filter((q) => t >= q.at && t - q.at < REACHES);
+    for (const { k, at: since } of W.off) { const a = c.globalAlpha; c.globalAlpha = a * (1 - (t - since) / REACHES); cup(c, k.x, k.y - k.up, 1, 0, 0, kindOf(k)); c.globalAlpha = a; }
     for (const k of r.cups) {
       if (k.phase === 'caught') { const u = Math.min(1, k.t / CUP.flies), P = place(Math.min(need - 1, k.n)); if (u < 1) cup(c, k.x + (P.x - k.x) * u, k.y + (P.y - k.y) * u - 70 * Math.sin(Math.PI * u), 1, 0, 0, kindOf(k)); }
       else if (k.phase === 'broken') { if (k.t < CUP.hot) { c.globalAlpha = 1 - k.t / CUP.hot; c.fillStyle = '#a5602f'; c.beginPath(); c.ellipse(k.x, F, 34, 6, 0, 0, 7); c.fill(); shards(c, k); c.globalAlpha = 1; } }
       else if (k.phase === 'saved') { const y = savedY(k); if (y !== null) cup(c, k.x, y, 1, 0, k.t < 0.3 ? 0 : t, kindOf(k)); }
       else if (k.phase === 'teeters') cup(c, k.x + k.way * 6, k.y - k.up, 1, k.way * (0.22 + 0.2 * Math.sin(k.t * 20)), t, kindOf(k));
-      else if (k.phase === 'falls') cup(c, k.x, k.y, 1, k.way * (0.5 + k.t * 5), 0, kindOf(k)); else { if (quick(k) && k.phase === 'slides') { c.strokeStyle = 'rgba(255,251,232,.7)'; c.lineWidth = 3; for (const [d, l] of [[-8, 26], [-20, 38]] as const) { c.beginPath(); c.moveTo(k.x - k.way * 24, k.y + d); c.lineTo(k.x - k.way * (24 + l), k.y + d); c.stroke(); } } cup(c, k.x, k.y - k.up, 1, 0, t, kindOf(k)); }
+      else if (k.phase === 'falls') cup(c, k.x, k.y, 1, k.way * (0.5 + k.t * 5), 0, kindOf(k)); else { const a = c.globalAlpha; /* (a new one is set down) */ if (k.phase === 'tips') { const b = born.get(k) ?? t; born.set(k, b); c.globalAlpha = a * Math.max(0, Math.min(1, (t - b) / REACHES)); } if (quick(k) && k.phase === 'slides') { c.strokeStyle = 'rgba(255,251,232,.7)'; c.lineWidth = 3; for (const [d, l] of [[-8, 26], [-20, 38]] as const) { c.beginPath(); c.moveTo(k.x - k.way * 24, k.y + d); c.lineTo(k.x - k.way * (24 + l), k.y + d); c.stroke(); } } cup(c, k.x, k.y - k.up, 1, 0, t, kindOf(k)); c.globalAlpha = a; }
     }
 }
 /** the tables, the walls and all that stands on them, as wide as this way of holding the phone has it */
@@ -397,21 +425,21 @@ export const HOSTESS: GuardianCast = {
     L.was = pull; if (L.left > 0) L.left -= dt; for (const f of host.platforms) { const y = TEA.tops.find((k) => k === f.y); if (y !== undefined) f.broken = L.left > 0 && y === L.y; }
   },
   draw(c: C2, layer: PieceLayer, host, g) {
-    const t = host.t, v = host.view, z = seated(g), L = leaves(g, t), went = (what: () => void) => { c.save(); c.globalAlpha = L!.a; what(); c.restore(); }, gone = () => { if (L && !L.slides && layer === 'world') went(() => { shade(c, L.S.x, L.S.y, 44, 0.45, 0.2); put(c, 'armchair', L.S.x, L.S.y + 4, L.S.way); }); if (L && layer === 'front') went(() => { if (!L.slides) put(c, 'armchairFront', L.S.x, L.S.y + 5, L.S.way); tucked(c, L.S, t, H0(g), true); }); };
+    const t = host.t, v = host.view, z = seated(g), L = leaves(g, t), went = (what: () => void) => { c.save(); c.globalAlpha = L!.a; what(); c.restore(); }, gone = () => { if (L && !L.slides && layer === 'world') went(() => { shade(c, L.S.x, L.S.y, 44, 0.45, 0.2); put(c, 'armchair', L.S.x, L.S.y + (L.S.k === 'has' ? 4 : 1), L.S.way); }); if (L && layer === 'front') went(() => { if (!L.slides && L.S.k === 'has') put(c, 'armchairFront', L.S.x, L.S.y + 5, L.S.way); tucked(c, L.S, t, H0(g), true); }); };
     if (z) { last(c, layer, host, g, z); gone(); return; } const r = g.round as Pours, S = r.chair;
-    if (layer === 'front') { poured(c, t, r, g.need, v.w > v.h); if (r.shows !== null) wayDown(c, t, r.shows, host.player); }
+    if (layer === 'front') { poured(c, t, g, r, g.need, v.w > v.h); if (r.shows !== null) wayDown(c, t, r.shows, host.player); }
     if (layer === 'front' && S?.k === 'has') { put(c, 'armchairFront', S.x, S.y + 5, S.way); tucked(c, S, t, H0(g)); } if (layer === 'front') gone();
     if (layer !== 'world') return; drawParlour(c, CX, F, v);
     const at = r.at, wide = v.w > v.h, H = hangs.get(g) ?? { x: CX, y: TEA.tops[2] - 70, t }, to = faceY(wide, at ? at.p.table : null), face = faceOf(g); /* (he stands before her face: she looks round him) */ const him = host.player, before = him.y < TEA.tops[2] + 60 && Math.abs(him.x - CX) < 74 ? (him.x > CX ? -1 : 1) * 46 : 0; H.x += (CX + (before || (at ? -at.way * 24 : 0)) - H.x) * Math.min(1, (t - H.t) * 6); H.y += (to - H.y) * Math.min(1, (t - H.t) * 7); H.t = t; hangs.set(g, H);
     const need = g.need, flying = (n: number) => r.cups.some((k) => k.phase === 'caught' && k.n === n && k.t < CUP.flies), place = (n: number) => shelf(n, need, wide); const O = onShelf(g, t), since = g.i !== 1 ? 99 : g.part === 'opens' ? (g.count[1].t > 0 ? 99 : g.t) : g.part === 'plays' ? g.count[1].t + GUARD.opens : 99;
     if (since > 2.5 || !away(c, keptIn(g, 0), g.needs[0], need, wide, v.y - 60, since, H)) shelves(c, need, wide, v.y - 60, (n) => n < O.n && !flying(n) && !O.flies.some((q) => q.n === n), r.kept);
     for (const q of O.flies) { const P = place(q.n), u = (t - q.t) / GIVES.takes; cup(c, H.x + (P.x - H.x) * u, H.y - 40 + (P.y - H.y + 40) * u - 50 * Math.sin(Math.PI * u), P.k); }
-    const arms: Array<[number, number]> = [], from = at ? (at.way > 0 ? TEA.left : TEA.right) - at.way * 14 : 0, tip = at ? Math.min(1, Math.max(0, at.t - 0.35) / 0.3) : 0; if (at) arms.push([from, TEA.tops[at.p.table] - 62]);
+    const arms: Array<Omit<Hand, 'k'>> = [], from = at ? (at.way > 0 ? TEA.left : TEA.right) - at.way * 14 : 0, tip = at ? Math.min(1, Math.max(0, at.t - 0.35) / 0.3) : 0; if (at) arms.push({ key: at.p, x: from, y: TEA.tops[at.p.table] - 62, pot: { way: at.way, tip } });
     // (and for the first half of its way her arm goes with it: hers still)
-    for (const k of r.cups) if (k.phase === 'slides' && ((!k.p.lost && r.way(k) < CUP.hers) || k.up > 4)) arms.push([k.x - k.way * 24, k.y - 16 - k.up]);
-    for (const k of r.cups) { const y = k.phase === 'saved' ? savedY(k) : null; if (y !== null) arms.push([k.x - k.way * 14, y - 4]); }
-    const tuck = S && tuckArm(S, H); if (tuck) arms.push(tuck);
-    drawQueen(c, H.x, H.y, face === 'busy' ? { x: from, y: TEA.tops[at!.p.table] - 40 } : face === 'brave' ? { x: r.cups.find((k) => k.phase === 'broken')?.x ?? host.player.x, y: F } : { x: host.player.x, y: host.player.y - 50 }, t, v.y - 60, arms, face, glowOf(g, t));
+    for (const k of r.cups) if (k.phase === 'slides' && ((!k.p.lost && r.way(k) < CUP.hers) || k.up > 4)) arms.push({ key: k, x: k.x - k.way * 24, y: k.y - 16 - k.up });
+    for (const k of r.cups) { const y = k.phase === 'saved' ? savedY(k) : null; if (y !== null) arms.push({ key: k, x: k.x - k.way * 14, y: y - 4 }); }
+    const tuck = S && tuckArm(S, H); if (tuck) arms.push({ key: 'chair', x: tuck[0], y: tuck[1] });
+    drawQueen(c, H.x, H.y, face === 'busy' ? { x: from, y: TEA.tops[at!.p.table] - 40 } : face === 'brave' ? { x: r.cups.find((k) => k.phase === 'broken')?.x ?? host.player.x, y: F } : { x: host.player.x, y: host.player.y - 50 }, t, v.y - 60, reach(g, t, arms).map((h) => armOf(h, H)), face, glowOf(g, t));
     TEA.tops.forEach((y, i) => drawTable(c, TEA.left, TEA.right, y, i === 0, r.cups.filter((k) => k.p.table === i && (k.phase === 'tips' || k.phase === 'slides' || k.phase === 'teeters')).map((k) => k.way), t));
     if (r.chairs && !r.easy && !r.gift.taken) heart(c, r.gift.x, r.gift.y + 3 * Math.sin(t * 3), 1);
     if (S) { const hop = S.k === 'has' ? 0 : 5 * Math.abs(Math.sin(S.t * 14)); if (S.k === 'goes') c.globalAlpha = Math.max(0, 1 - S.t / CHAIR.goes); if (S.k !== 'goes') shade(c, S.x, S.y, 44, 0.45, 0.2); put(c, 'armchair', S.x, S.y - hop + (S.k === 'has' ? 4 : 1), S.way); c.globalAlpha = 1; } gone();

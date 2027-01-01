@@ -1,0 +1,36 @@
+== 1 base 2346e69546
+  normal: p50 64 ms, p95 138 ms, max 139 ms (30 builds, CPU x4)
+  easy: p50 53 ms, p95 77 ms, max 82 ms (30 builds, CPU x4)
+== 1 edit 4b212821e6
+  normal: p50 63 ms, p95 130 ms, max 143 ms (30 builds, CPU x4)
+  easy: p50 50 ms, p95 85 ms, max 85 ms (30 builds, CPU x4)
+== 2 base 2346e69546
+  normal: p50 63 ms, p95 144 ms, max 155 ms (30 builds, CPU x4)
+  easy: p50 67 ms, p95 105 ms, max 121 ms (30 builds, CPU x4)
+== 2 edit 4b212821e6
+  normal: p50 63 ms, p95 123 ms, max 146 ms (30 builds, CPU x4)
+  easy: p50 52 ms, p95 87 ms, max 88 ms (30 builds, CPU x4)
+== 3 base 2346e69546
+  normal: p50 64 ms, p95 127 ms, max 136 ms (30 builds, CPU x4)
+  easy: p50 53 ms, p95 78 ms, max 80 ms (30 builds, CPU x4)
+== 3 edit 4b212821e6
+  normal: p50 59 ms, p95 126 ms, max 148 ms (30 builds, CPU x4)
+  easy: p50 49 ms, p95 78 ms, max 83 ms (30 builds, CPU x4)
+== 4 base 2346e69546
+  normal: p50 65 ms, p95 124 ms, max 137 ms (30 builds, CPU x4)
+  easy: p50 61 ms, p95 90 ms, max 94 ms (30 builds, CPU x4)
+== 4 edit 4b212821e6
+  normal: p50 61 ms, p95 127 ms, max 155 ms (30 builds, CPU x4)
+  easy: p50 51 ms, p95 86 ms, max 106 ms (30 builds, CPU x4)
+== 5 base 2346e69546
+  normal: p50 68 ms, p95 128 ms, max 140 ms (30 builds, CPU x4)
+  easy: p50 51 ms, p95 85 ms, max 89 ms (30 builds, CPU x4)
+== 5 edit 4b212821e6
+  normal: p50 67 ms, p95 134 ms, max 152 ms (30 builds, CPU x4)
+  easy: p50 54 ms, p95 95 ms, max 109 ms (30 builds, CPU x4)
+== 6 base 2346e69546
+  normal: p50 96 ms, p95 148 ms, max 225 ms (30 builds, CPU x4)
+  easy: p50 55 ms, p95 133 ms, max 151 ms (30 builds, CPU x4)
+== 6 edit 4b212821e6
+  normal: p50 65 ms, p95 130 ms, max 143 ms (30 builds, CPU x4)
+  easy: p50 58 ms, p95 93 ms, max 118 ms (30 builds, CPU x4)

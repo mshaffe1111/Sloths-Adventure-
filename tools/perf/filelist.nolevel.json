@@ -9,6 +9,9 @@
 "backdrops/w5gold2-sky.webp",
 "backdrops/w5twi1-far.webp",
 "backdrops/w5twi1-sky.webp",
+"backdrops/w6-far.webp",
+"backdrops/w6-near.webp",
+"backdrops/w6-sky.webp",
 "bosses/thornbark-bound.webp",
 "bosses/thornbark-free.webp",
 "enemies/journal-cards.webp",
@@ -162,6 +165,7 @@
 "story/plates/w3-night.webp",
 "story/plates/w3-storm.webp",
 "story/plates/w5-dusk.webp",
+"story/plates/w6-dusk.webp",
 "story/plates/w7-day.webp",
 "story/plates/warroom.webp",
 "title/clip-meeca-idle.webp",
@@ -193,13 +197,7 @@
 "w5-510/queen-tea.webp",
 "w6to10/gemini/story18-squirrels.webp",
 "w6to10/gemini/story21-dot-flour.webp",
-"w7/crumble.webp",
 "w7/golem-crest.webp",
 "w7/golem-small.webp"
 ],"going":{
-"enemies/sovereign-atlas.webp":"out in the release after 4-10's new fight, with World 4's old generator (w4Play.ts drawSovereignPass, engine.ts drawSovereignWatch): only the old 4-10, 4-5 and 4-9 drew it, and all are hand-made now",
-"props/w8-water.webp":"out in the release after the one that ships with dead kits' items 1 to 3 (after 0.10.32): World 8 no longer ask for it, a page of 0.10.31 left open does (wayOut.ts)",
-"w6to10/gemini/w7a-puzzle-take2.webp":"out in the release after the one that ships with dead kits' items 1 to 3 (after 0.10.32): World 7 no longer ask for it, a page of 0.10.31 left open does (wayOut.ts)",
-"w6to10/props-made/w7-plates.webp":"out in the release after the one that ships with dead kits' items 1 to 3 (after 0.10.32): World 7 no longer ask for it, a page of 0.10.31 left open does (wayOut.ts)",
-"w7/vine-anchors.webp":"out in the release after the one that ships with dead kits' items 1 to 3 (after 0.10.32): World 7 no longer ask for it, a page of 0.10.31 left open does (wayOut.ts)"
 }}

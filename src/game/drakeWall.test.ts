@@ -310,3 +310,32 @@ test('DOT CAN BE READ (ENG-W6LIGHTS, 12-30, the real page): what she says in the
     const U = three(s); U.until(() => U.q.g.part === 'plays', 4); assert.ok(free(U.q.g, U.f.x, F - 200)); assert.ok(free(U.q.g, U.f.x, F - 20));
   }
 });
+test('THE COLD COAL GOES BACK FROM HIS FIST (ENG-W5H, 12-31): tapped, it is at his fist within 0.1 s, never lying under his arm; it flies over the pot and lies down before the Drake', () => {
+  for (const s of BOTH) {
+    const way: Array<{ x: number; up: number; ball: number }> = []; let him = 0, tapped = false;
+    const q = ends(s, (e) => { if (e.home) { him = e.x; way.push({ x: e.ballX, up: e.ballUp, ball: e.ball }); } if (e.part === 'near' && e.open) return { press: true, jump: true }; if (e.part === 'ball' && e.ball >= 1 && !tapped) { tapped = true; return { punch: true }; } return {}; });
+    const at = way.findIndex((w) => w.up >= END.bat.up - 0.01), pot = DRAKE_WALL.edge - END.pot, h = way[at]; assert.ok(at >= 0 && at <= 4, `${s}: at his fist ${at} frames after`); assert.ok(Math.abs(h.x - him - FLOOR.fist.x) <= 10 && Math.abs(h.up + 17 - FLOOR.fist.y) <= 6, `${s}: ${h.x - him} before him, ${h.up + 17} high`);
+    for (let k = 1; k < way.length; k++) assert.ok(Math.abs(way[k].x - way[k - 1].x) < 24 && Math.abs(way[k].up - way[k - 1].up) < 24, `${s}: a jump at ${k}`);
+    const over = way.filter((w) => Math.abs(w.x - pot) < 14 && w.ball < 1 && w.ball > 0); assert.ok(over.length && over.every((w) => w.up > 45), `${s}: over the pot at ${over.map((w) => Math.round(w.up))}`); const end = way.at(-1)!; assert.equal(end.up, 0); assert.ok(end.x > pot + 20); assert.equal(q.e.home, true);
+  }
+});
+
+test('a round one that is given: the coal that is still there drops, goes out and is no more before the Drake stands up; it is never hit any more, costs nothing and wins nothing; and a round played again has its coal as ever (ENG-W5H\'s jump test, 12-31)', () => {
+  const T = toy('easy'), g = T.q.g; T.until(() => g.part === 'plays' && T.w.coal.phase === 'come' && T.w.coal.y < DRAKE_WALL.floor - 60, 12); const up = DRAKE_WALL.floor - T.w.coal.y; assert.ok(up > 60); (g as unknown as { stuck: number }).stuck = 1e6; T.until(() => g.part === 'seam', 1); const hp = T.p.hp; let low = false, before = -1, last = 0;
+  for (let k = 0; k < 30 * 3 && g.i === 0; k++) { T.frame(k % 8 === 0 ? { punch: true } : {}); low ||= Math.abs(DRAKE_WALL.floor - T.w.coal.y - 17) < 1.5; assert.ok(T.w.fades - last < 0.12, 'bit by bit'); last = Math.max(0, T.w.fades); if (before < 0 && T.w.coal.phase === 'away') before = T.w.rise; }
+  assert.ok(low, 'it comes down'); assert.equal(before, 0, 'gone before he is up'); assert.equal(T.p.hp, hp); assert.equal(g.count[0].given, true);
+  const Q = toy('easy'); Q.w.fades = 1; Q.w.again(); assert.equal(Q.w.fades, 0);
+});
+test('THE WHITE COAL IS STRUCK BY HIS FIST (the lead, 12-31): hit, it comes to his fist and flies home from there, and leaps nowhere; the third is not hit any more, and a tap in the time of a blow lifts the pot, his arms go up and the pot stays up till the coal is in it', () => {
+  for (const s of BOTH) for (const still of [true, false]) {
+    const blows: Array<Array<{ x: number; y: number; far: number }>> = []; let hits = 0, third = -1, fell = false, last = 0, arms = true, wait = 0;
+    const q = ends(s, (e, k) => {
+      const left = END.comes[Math.min(e.hits, 2)] - e.t; wait--; if (e.part !== 'white') return e.part === 'near' && e.open && k % 3 === 0 ? { press: true, jump: true } : {};
+      if (e.hits > hits) { hits = e.hits; blows.push([]); } const b = blows.at(-1); if (b && b.length < 14 && e.coal && e.t > 0) b.push({ x: e.coal.x - e.x, y: DRAKE_WALL.floor - e.coal.y, far: 0 });
+      if (third >= 0) { if (e.lift < last - 1e-6) fell = true; if (k > third + 1 && e.pose !== 'cheer_c') arms = false; last = e.lift; }
+      const push = !still && e.hits === 2 && third < 0 && left > 1 ? { right: true } : {}; if (e.t > 0 && left < 1 && left > 0.7 && wait < 0 && third < 0) { wait = 15; if (e.hits === 2) { third = k; last = 0; } return { punch: true }; } return push;
+    });
+    assert.equal(blows.length, 2, `${s}: two blows`); for (const b of blows) { const at = b.findIndex((c) => Math.abs(c.x - FLOOR.fist.x) < 3 && Math.abs(c.y - FLOOR.fist.y) < 3); assert.ok(at >= 0 && at <= 3, `${s}: at his fist after ${at} steps: ${b.slice(0, 5).map((c) => `${Math.round(c.x)},${Math.round(c.y)}`).join(' ')}`); for (let k = at + 1; k < b.length; k++) assert.ok(Math.hypot(b[k].x - b[k - 1].x, b[k].y - b[k - 1].y) < 26 && b[k].x > b[k - 1].x, `${s}: a leap at ${k}`); }
+    assert.ok(third > 0 && !fell, `${s} ${still}: the pot came down`); assert.ok(arms, `${s} ${still}: his arms are up`); assert.equal(q.e.hangs, false, 'it goes straight into the pot'); assert.deepEqual(q.parts, ALL_OF_IT); assert.equal(q.T.p.hp, 5);
+  }
+});

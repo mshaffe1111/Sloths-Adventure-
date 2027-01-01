@@ -34,13 +34,13 @@ export async function storyTop({ url, all = false, only = '', out = '' }) {
       for (const { id, panels } of scenes) {
         const dirs = D.directScene(panels);
         for (const [i, q] of panels.entries()) {
-          const plate = q.scene.plate, name = `${id}:${i}`; if (!plate || q.scene.photo || q.scene.card || q.closing) continue; if (only ? !only.split(',').includes(name) : !all && seen.has(plate)) continue; seen.add(plate);
+          const plate = q.scene.plate || `no painting, world ${q.scene.world} ${q.scene.mood ?? ''}`, name = `${id}:${i}`; /* (one that stands on a world's own backdrop, or on the fortress, castleSprites.ts, is asked as well: 12-31, the finale's) */ if (q.scene.photo || q.scene.card || q.closing) continue; if (only ? !only.split(',').includes(name) : !all && seen.has(plate)) continue; seen.add(plate);
           for (const [w, h] of SIZES) {
             const sp = F.sceneSpace(w, h), scene = D.directedScene(q.scene, dirs[i], false, q.speaker), words = h - 270, feet = Math.max(0.5, Math.min(0.95, (h - 250) / h - 0.02));
             const free = { bottom: words / sp.k, buttons: [[12, 243, 17, 68], [w - 140, w - 12, 10, 56]].map((z) => ({ x0: z[0] / sp.k, x1: z[1] / sp.k, y0: z[2] / sp.k, y1: z[3] / sp.k })) };
             // (only the top of the glass is kept: what falls outside costs nothing)
             c.width = w * 2; c.height = TOP * 2; const draw = (t) => { const k = 2 * sp.k; g.setTransform(k, 0, 0, k, 0, sp.top * k); A.drawStoryScene(g, scene, t, sp.w, sp.h, 0, feet, sp.top, feet, free); g.setTransform(1, 0, 0, 1, 0, 0); };
-            A.preloadScenePlates?.([plate]); for (let n = 0; n < 80; n++) { draw(3); if (A.plateReady ? A.plateReady(plate) : n > 5 && [...performance.getEntriesByType('resource')].some((e) => e.name.includes(plate) && e.responseEnd)) { await new Promise((z) => setTimeout(z, 60)); break; } await new Promise((z) => setTimeout(z, 50)); }
+            A.preloadScenePlates?.([q.scene.plate]); for (let n = 0; n < (q.scene.plate ? 80 : 24); n++) { draw(3); if (A.plateReady ? A.plateReady(plate) : n > 5 && [...performance.getEntriesByType('resource')].some((e) => e.name.includes(plate) && e.responseEnd)) { await new Promise((z) => setTimeout(z, 60)); break; } await new Promise((z) => setTimeout(z, 50)); }
             let worst = 0; for (const t of [2, 6]) { draw(t); const y = edge(); looks++; if (y && !worst) { worst = y; if (shots) pics.push([`${name.replace(':', '-')}-${w}`, c.toDataURL('image/jpeg', 0.8)]); } }
             if (worst) bad.push(`${name} (${plate}) at ${w}x${h}: a straight edge ${worst} px below the top`);
             // (planted, once: a strip that is hardly darker than the painting must be found, or this look sees nothing)

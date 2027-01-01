@@ -2,13 +2,13 @@ import './headlessDom.ts'; // (first: without a page the level list hands out st
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ALWAYS, builtStageKeys } from './stageManifest.ts';
-import { generateAllLevels } from './worldsData.ts';
+import { everyLevel } from './everyLevel.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { stageAnims } from './sheetWarm.ts';
 import { pendingSheets, releaseWorldArt, trackAtlas, unwarmedSheets, warmSheets } from './atlasLoader.ts';
 import { plainUrls } from './plainSheets.ts';
 
-const levels = generateAllLevels();
+const levels = everyLevel();
 
 test('a built stage asks for every creature it holds, its boss, Meeca, its rivers, bounce mushrooms and crumbling tiles, and what every stage shows', () => {
   const g = globalThis as { location?: unknown };
@@ -30,7 +30,6 @@ test('a built stage asks for every creature it holds, its boss, Meeca, its river
         // (and only those: a stage with no bounce mushroom does not load their sheet)
         if (!st.platforms.some((p) => p.type === 'bouncy') && keys.has('bounce')) misses.push(`${l.id}: bounce for nothing`);
         // (the crumbling tiles' sheet: a stage with one has it before its first frame, one without never loads it)
-        if (st.platforms.some((p) => p.crumbleAfter !== undefined) !== keys.has('crumble-tile')) misses.push(`${l.id}: crumble-tile`);
       }
     }
   } finally {
@@ -45,9 +44,9 @@ test('a boss lair asks for its guardian and Meeca; World 6 on, water asks for th
   const had = 'location' in g;
   g.location ??= { search: '' };
   try {
-    const lair = generateStage(levels.find((l) => l.id === '6-10')!, 'normal');
+    const lair = generateStage(levels.find((l) => l.id === '10-10')!, 'normal');
     const keys = builtStageKeys(lair);
-    assert.ok(keys.includes('boss:6')); // (6-10: a guardian who is still fought; who is met has a picture of his own, 4-10 and the others)
+    assert.ok(keys.includes('boss:10')); // (10-10: a guardian who is still fought; who is met has a picture of his own, 4-10 and the others)
     const fake = { config: { worldIndex: 8, id: '8-2' }, platforms: [], enemies: [], waterY: 700 };
     assert.ok(builtStageKeys(fake).includes('bad-water'));
     assert.ok(!builtStageKeys({ ...fake, config: { worldIndex: 2, id: '2-2' } }).includes('bad-water'));

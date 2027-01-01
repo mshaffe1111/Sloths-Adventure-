@@ -92,7 +92,7 @@ export class TouchRig {
     };
     this.g = new TouchGestures(sink, () => this.width, {
       assist: () => jumpHelp() !== 'off', air: () => inp.airJumpReady, megaReady: () => inp.megaReady, refined: refinedControls,
-      branch: () => inp.branchSide, pulls: () => inp.pulls, calm: () => !inp.branchHot, comes: () => inp.branchComes, ducks: () => inp.duckComes, kickNear: () => inp.kickNear, onVine: () => inp.onVine, onSwing: () => inp.onSwing, onRope: () => inp.onRope, onNet: () => inp.onNet, onDug: () => inp.onDug, onField: () => inp.onField, downs: () => inp.downs, inCover: () => inp.inCover, tapSlides: () => inp.tapSlides,
+      branch: () => inp.branchSide, pulls: () => inp.pulls, calm: () => !inp.branchHot, comes: () => inp.branchComes, ducks: () => inp.duckComes, kickNear: () => inp.kickNear, onVine: () => inp.onVine, onSwing: () => inp.onSwing, onRope: () => inp.onRope, onNet: () => inp.onNet, onDug: () => inp.onDug, onField: () => inp.onField, steps: () => inp.steps, fieldTop: () => inp.fieldTop, atVine: () => inp.atVine, downs: () => inp.downs, inCover: () => inp.inCover, tapSlides: () => inp.tapSlides,
     });
     inp.onFocusLost = () => this.g.cancelAll();
     inp.onCleared = () => this.g.restate();
@@ -113,12 +113,17 @@ export class TouchRig {
 
   /** drop every held input and finger (after placing him) */
   clear() {
+    this.glass.clear();
     this.input.clearAll();
     this.queue = [];
     this.said.length = 0;
   }
 
   /** queue finger events, their times measured from now */
+  /** A SLOW PHONE (ENG-W5D, 12-31): so long from one picture of the game to the next (ms), and the touches of that time all handed over together, just before it, with the stamps they had (a busy page does just that) */
+  slow: (() => number) | null = null;
+  /** the fingers on the glass */
+  private readonly glass = new Set<number>();
   push(evs: TouchEv[]) {
     const t0 = clock;
     for (const e of evs) this.queue.push({ ...e, t: t0 + e.t });
@@ -143,17 +148,20 @@ export class TouchRig {
       const ev = this.queue[0];
       let timer: { id: number; at: number } | null = null;
       for (const [id, tm] of timers) if (!timer || tm.at < timer.at) timer = { id, at: tm.at };
-      const tEv = ev ? ev.t : Infinity;
+      const tEv = !ev ? Infinity : !this.slow ? ev.t : ev.t <= this.nextFrame ? Math.max(clock, this.nextFrame) : Infinity;
       const tTm = timer ? timer.at : Infinity;
       const next = Math.min(tEv, tTm, this.nextTick, this.nextFrame);
       if (next > end) break;
       clock = next;
       if (tEv === next) {
         this.queue.shift();
-        if (ev.k === 'd') this.g.down(ev.id, ev.x, ev.y, clock);
-        else if (ev.k === 'm') this.g.move(ev.id, ev.x, ev.y, clock);
-        else if (ev.k === 'u') this.g.up(ev.id, ev.x, ev.y, clock);
-        else this.g.cancelFinger(ev.id, clock);
+        const at = this.slow ? ev.t : clock;
+        if (ev.k === 'd') this.g.down(ev.id, ev.x, ev.y, at);
+        else if (ev.k === 'm') this.g.move(ev.id, ev.x, ev.y, at);
+        else if (ev.k === 'u') this.g.up(ev.id, ev.x, ev.y, at);
+        else this.g.cancelFinger(ev.id, at);
+        // (the page's safety net, TouchController.tsx: with the last finger off the glass nothing stays held)
+        if (ev.k === 'd') this.glass.add(ev.id); else if (ev.k !== 'm') { this.glass.delete(ev.id); if (!this.glass.size) { const n = this.said.length; if (ev.k === 'u') this.g.allUp(); else this.g.cancelAll(); /* (it lets go of a jump and a duck whether they were pressed or not: said to the game as on the page, but no word of the thumb's) */ const net = this.said.splice(n).filter((q) => q.what === 'move' && q.arg !== 'none'); this.said.push(...net); } }
       } else if (tTm === next && timer) {
         const tm = timers.get(timer.id)!;
         timers.delete(timer.id);
@@ -162,9 +170,11 @@ export class TouchRig {
         this.nextTick += TICK_MS;
         if (this.g.active) this.g.tick(clock);
       } else {
-        this.nextFrame += FRAME_MS;
+        const gap = this.slow ? this.slow() : FRAME_MS, due = Math.max(1, Math.min(3, Math.floor((gap + 2) / FRAME_MS)));
+        this.nextFrame += gap;
         if (this.frozen) continue;
-        this.r.e.update(DT);
+        // (a late picture catches up in up to three steps, one straight after the other: engine.ts loop)
+        for (let k = 0; k < due; k++) this.r.e.update(DT);
         this.frames++;
         onFrame?.();
       }

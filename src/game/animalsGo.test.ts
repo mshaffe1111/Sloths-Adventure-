@@ -113,11 +113,11 @@ test('c. a retry fetches nothing and lets nothing go, not even an animal that fi
 
 test('d. a lair keeps the helpers its plan names', async () => {
   releaseWorldArt();
-  const lair = cfg('6-10', 'boss_lair'), foes = stageSheets(lair, { hand: true, paint: true }).filter((k) => k.startsWith('foe:'));
+  const lair = cfg('10-10', 'boss_lair'), foes = stageSheets(lair, { hand: true, paint: true }).filter((k) => k.startsWith('foe:'));
   assert.ok(foes.length > 0);
   start(foes);
   await settle();
-  await up('6-10', [], () => {}, 'boss_lair');
+  await up('10-10', [], () => {}, 'boss_lair');
   assert.deepEqual(await gone(foes), []);
 });
 
