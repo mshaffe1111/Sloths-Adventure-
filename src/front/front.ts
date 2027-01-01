@@ -61,8 +61,7 @@ const letGo = (name: string) => { const p = cuts.get(name); cuts.delete(name); v
 const pieceOf = (k: string) => (st.world === 0 && __FRONT_PICS__[`sunrise/${k}`] ? `sunrise/${k}` : k);
 
 // ---- the page's pieces, in the order they lie on each other ----
-const ground = el('img', 'fr-ground'), floor = el('div', 'fr-floor'), flies = el('div', 'fr-in fr-flies'), back = el('div', 'fr-in'), near = el('img', 'fr-ground'), log = el('img', 'fr-log fr-soft'), pair = el('canvas', 'fr-soft'), fore = el('div', 'fr-in'), name = el('canvas', 'fr-name'), ui = el('div', 'fr-ui fr-soft');
-for (const im of [ground, near, log]) { im.alt = ''; im.draggable = false; im.decoding = 'sync'; }
+const ground = el('canvas', 'fr-ground'), floor = el('div', 'fr-floor'), flies = el('div', 'fr-in fr-flies'), back = el('div', 'fr-in'), near = el('canvas', 'fr-ground'), log = el('canvas', 'fr-log fr-soft'), pair = el('canvas', 'fr-soft'), fore = el('div', 'fr-in'), name = el('canvas', 'fr-name'), ui = el('div', 'fr-ui fr-soft');
 ground.classList.add('fr-soft'); near.classList.add('fr-soft');
 name.setAttribute('role', 'img'); name.setAttribute('aria-label', 'Sloths: Rainforest Adventures');
 pair.id = 'front-pair';
@@ -96,7 +95,7 @@ function place(all = false): boolean {
   for (const [key, f] of figs) putFigure(key, f);
   [...flies.children].forEach((f, i) => { (f as HTMLElement).style.left = `${(((i * 37 + 9) % 97) / 97) * W}px`; (f as HTMLElement).style.top = `${L.H * (0.3 + ((i * 53) % 40) / 100)}px`; });
   if (stands) void drawPair();
-  drawName();
+  if (cut === 1) void nameAgain(); else drawName();
   return true;
 }
 
@@ -249,13 +248,16 @@ function drawName() {
 }
 function line(g: CanvasRenderingContext2D, lines: number[][], dx: number, dy: number) { g.beginPath(); for (const p of lines) { if (p.length < 4) continue; g.moveTo(p[0] + dx, p[1] + dy); for (let k = 2; k < p.length; k += 2) g.lineTo(p[k] + dx, p[k + 1] + dy); } g.stroke(); }
 let told = 0;
+/** carved: its pictures go (6 MB), and the page that is drawn stays; a turn of the phone asks for them again */
+function done() { slab = gold = vine = null; for (const k of ['namelog', 'name', 'vine', 'pokey', 'meeca']) letGo(k); still.width = still.height = mask.width = mask.height = 1; still.dataset.k = ''; }
+async function nameAgain() { const [a, b, c] = await Promise.all(['namelog', 'name', 'vine'].map(piece)); slab = a; gold = b; vine = c; drawName(); done(); }
 /** the knife goes as far as the game is in, never faster than a hand could, and never stands quite still while it waits */
 function carve(now: number) {
   carving = 0;
   const dt = told ? Math.min(0.1, (now - told) / 1000) : 0; told = now;
   want = Math.max(want, Math.min(0.95, want + dt * 0.003), due(now));
   const next = reduced ? want : Math.min(want, cut + dt * Math.max(api.ready ? 0.34 : 0.05, Math.min(0.7, (want - cut) * 2.4)));
-  if (next > cut && (next - cut > 0.0015 || next >= want)) { cut = next > 0.999 ? 1 : next; if (!hidden) drawName(); }
+  if (next > cut && (next - cut > 0.0015 || next >= want)) { cut = next > 0.999 ? 1 : next; if (!hidden) drawName(); if (cut === 1) done(); }
   if (cut < 1) carving = window.setTimeout(() => requestAnimationFrame(carve), 30);
 }
 /** the game's files share the line and come in all at once, at the very end: counted by file, the bar stood at 59% as the game opened (filmed, 1-1). So it goes by the clock: how long they will take, by the line this page's own pictures came over, and the slower of the two counts for nothing */
@@ -273,7 +275,7 @@ function coming() { ub.start.classList.toggle('coming', !!pend && !failed); if (
 
 // ---- the loading, one thing after the other ----
 let mine: ((d: FrontDoing) => void) | null = null;
-let failed = false, faces: Promise<unknown> = Promise.resolve();
+let failed = false, resting = false, faces: Promise<unknown> = Promise.resolve();
 const api: FrontApi = {
   ready: false, pair,
   connect(f) {
@@ -291,11 +293,13 @@ const api: FrontApi = {
   say(w) { Object.assign(said, w); if (w.muted !== undefined) st.muted = w.muted; words(); },
   refresh() {
     const n = readState(safe());
-    const same = JSON.stringify(n) === JSON.stringify(st), turned = n.world !== st.world; st = n; if (!same) { if (turned) scene(); words(); if (L) people(); }
+    const same = JSON.stringify(n) === JSON.stringify(st), turned = n.world !== st.world; st = n; if (!same) { if (turned && !resting) void scene(); words(); if (L) people(); }
   },
-  show() { hidden = false; root.style.display = ''; root.classList.remove('leave', 'quiet'); place(); ui.classList.add('in'); },
+  show() { void api.wake(); hidden = false; root.style.display = ''; root.classList.remove('leave', 'quiet'); place(); ui.classList.add('in'); },
   hide() { hidden = true; root.style.display = 'none'; },
   leave() { root.classList.add('leave'); },
+  rest() { if (!hidden) return; resting = true; for (const cv of [ground, near]) { cv.width = cv.height = 1; cv.dataset.k = ''; } },
+  wake() { if (!resting) return Promise.resolve(); resting = false; return scene(); },
   cover(on) { covered = on; root.classList.toggle('covered', on); },
   live(on) { living = on; if (!on) void drawPair(); },
   layout: () => L, state: () => st, pics: pic,
@@ -305,7 +309,12 @@ window.__front = api;
 function scene() {
   const n = st.world, c = world(); root.style.background = `linear-gradient(${css(c.sky)} 0%, ${css(mix(c.sky, c.shade, 0.5))} 48%, ${css(c.shade)} 75%)`;
   const way = L.way;
-  return Promise.all([pic(`w${n}-${way}`), pic(`w${n}-${way}-near`), pic('log')]).then(([a, b, l]) => { if (st.world !== n || L.way !== way) return; for (const [e, im] of [[ground, a], [near, b], [log, l]] as const) { if (im && e.src !== im.src) e.src = im.src; if (im || e === near) e.classList.toggle('in', !!im); } });
+  // (drawn once, so that the browser does not unpack them anew whenever something small moves before them)
+  return Promise.all([`w${n}-${way}`, `w${n}-${way}-near`, 'log'].map((k) => (__FRONT_PICS__[k] ? piece(k) : null))).then((ims) => {
+    if (st.world !== n || L.way !== way) return;
+    [ground, near, log].forEach((cv, i) => { const im = ims[i], key = `${i < 2 ? n + way : ''}`; if (!im) { if (i === 1) { cv.classList.remove('in'); cv.width = cv.height = 1; } return; } if (cv.dataset.k !== key) { cv.dataset.k = key; cv.width = im.width; cv.height = im.height; cv.getContext('2d')!.drawImage(im, 0, 0); } cv.classList.add('in'); });
+    [`w${n}-${way}`, `w${n}-${way}-near`, 'log'].forEach(letGo);
+  });
 }
 const soonest = (p: Promise<unknown>, ms: number) => Promise.race([p, new Promise((r) => setTimeout(r, ms))]);
 const asked = new URLSearchParams(`${location.search.slice(1)}&${location.hash.slice(1)}`);

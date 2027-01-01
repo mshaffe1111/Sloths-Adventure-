@@ -6,9 +6,9 @@
  * The idles are fetched after the game and after what a new player needs next (TitleScreen.tsx); a moment's sheet a few seconds before it
  * plays. Only the idles and one moment are ever held decoded, and none behind a stage (letPairGo).
  */
-import { dropWhenHeld, lineTaken } from '../../audio/line.ts';
+import { dropWhenHeld, lineIdle, lineTaken } from '../../audio/line.ts';
 import { front } from '../../front/link.ts';
-import { GROUP, type Layout } from '../../front/layout.ts';
+import { GROUP } from '../../front/layout.ts';
 import { lit, shadow } from '../../front/light.ts';
 import { PAIR } from '../../front/places.ts';
 import { frameAt, sharedMoments, timeline, type Cast, type ClipFrame, type Segment } from './clipPlayer.ts';
@@ -152,34 +152,40 @@ export function playPair(calm: () => boolean): () => void {
   const page = front();
   if (!page || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return () => {};
   const api = page, cv = api.pair;
-  let raf = 0, last = 0, t0 = 0, was: Layout | null = null;
-  const draw = (now: number) => {
-    raf = requestAnimationFrame(draw);
-    if (document.hidden || now - last < 1000 / (calm() ? 10 : 30) - 3) return;
-    last = now;
-    loadCasts();
+  let raf = 0, t0 = 0, was: unknown[] = [], may = pairIn();
+  // (1.3 MB that nobody waits for: whatever a level or the story is fetching goes first)
+  if (!may) void lineIdle(20000).then(() => { may = true; });
+  const draw = () => {
+    const now = performance.now();
+    // (a timer, and a frame asked of the browser only when one of them has moved: sixty empty frames a second cost a slow phone a third of its time, measured 1-1)
+    raf = window.setTimeout(draw, calm() ? 160 : 33);
+    if (document.hidden) return;
+    if (may) loadCasts();
     if (!pairIn() || !pokey || !meeca) return;
     // (from the still's own frame: their clock starts as they come in)
-    if (!t0) { t0 = now - (FROM / 12) * 1000; api.live(true); }
-    const L = api.layout(), P = PAIR[L.way], s = L.s, D = Math.min(2, window.devicePixelRatio || 1), w = cv.offsetWidth, h = cv.offsetHeight, t = (now - t0) / 1000;
-    if (was !== L || cv.width !== Math.round(w * D)) { was = L; cv.width = Math.round(w * D); cv.height = Math.round(h * D); }
+    if (!t0) { t0 = now - ((FROM + 0.5) / 12) * 1000; api.live(true); }
+    const L = api.layout(), P = PAIR[L.way], s = L.s, D = Math.min(3, window.devicePixelRatio || 1), w = cv.offsetWidth, h = cv.offsetHeight, t = (now - t0) / 1000;
+    const world = api.state().world, both = pairFrame(t), a = both ? null : castFrame(pokey, t), b = both ? null : castFrame(meeca, t), now_ = [L, world, both?.f ?? a?.f, both?.pic ?? a?.pic, b?.f, b?.pic, w, D];
+    // (their clips are painted 12 frames a second: a frame that stands is not drawn again)
+    if (now_.every((v, i) => v === was[i])) return;
+    was = now_;
+    if (cv.width !== Math.round(w * D) || cv.height !== Math.round(h * D)) { cv.width = Math.round(w * D); cv.height = Math.round(h * D); }
     const c = cv.getContext('2d');
     if (!c) return;
     c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, w, h); c.imageSmoothingQuality = 'high';
-    const at = (p: readonly number[]) => [L.cx + (p[1] - GROUP[L.way].mid) * s - cv.offsetLeft, L.foot + (p[2] - GROUP[L.way].foot) * s - cv.offsetTop] as const, k = (P.pokey[0] * s) / POKEY_CAST.height, world = api.state().world;
+    const at = (p: readonly number[]) => [L.cx + (p[1] - GROUP[L.way].mid) * s - cv.offsetLeft, L.foot + (p[2] - GROUP[L.way].foot) * s - cv.offsetTop] as const, k = (P.pokey[0] * s) / POKEY_CAST.height;
     const put = (pic: Pic, f: ClipFrame, fx: number, fy: number, x: number, y: number, high: number, hers: boolean, half = 0) => lit(c, world, x, y, high, D, (g) => {
       g.save(); g.scale(k, k); g.translate(-fx, -fy);
       // (on their shared sheet each keeps his own light: his half, her half)
       if (half) { g.beginPath(); g.rect(half < 0 ? -500 : MID, -500, half < 0 ? 500 + MID : 1000, 1500); g.clip(); }
       if (hers) drawMeecaUnder(g, f); g.drawImage(pic, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h); g.restore();
     });
-    const [px, py] = at(P.pokey), [mx, my] = at(P.meeca), both = pairFrame(t), high = P.pokey[0] * s, hers = P.meeca[0] * s;
+    const [px, py] = at(P.pokey), [mx, my] = at(P.meeca), high = P.pokey[0] * s, hers = P.meeca[0] * s;
     shadow(c, px, py, high * 0.25); shadow(c, mx, my, hers * 0.25);
     if (both) { put(both.pic, both.f, PAIR_LAUGH.pokeyFeet[0], PAIR_LAUGH.pokeyFeet[1], px, py, high, true, -1); put(both.pic, both.f, PAIR_LAUGH.meecaFeet[0], PAIR_LAUGH.pokeyFeet[1], mx, my, hers, true, 1); return; }
-    const a = castFrame(pokey, t), b = castFrame(meeca, t);
     if (a) put(a.pic, a.f, a.f.ax, a.f.ay, px, py, high, false);
     if (b) put(b.pic, b.f, b.f.ax, b.f.ay, mx, my, hers, true);
   };
-  raf = requestAnimationFrame(draw);
-  return () => { cancelAnimationFrame(raf); api.live(false); };
+  draw();
+  return () => { window.clearTimeout(raf); api.live(false); };
 }

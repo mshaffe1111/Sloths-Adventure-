@@ -269,6 +269,7 @@ export function letTitleGo(): void {
     w.away = true;
   }
   letPairGo();
+  front()?.rest();
 }
 /**
  * He is asked whether to leave the stage: what letTitleGo let go starts on its way back behind the question (he stays: it goes again).
@@ -277,10 +278,11 @@ export function letTitleGo(): void {
 export function fetchTitle(ms = 1500): Promise<void> {
   wanted = true;
   loadCasts();
-  // (the front page is whole by itself: its stills stay; the map's own world comes back from its soft copy)
-  front()?.refresh();
+  // (the front page's figures stay drawn, its ground comes back; the map's own world comes back from its soft copy)
+  let back = false;
+  void Promise.resolve(front()?.wake()).then(() => { back = true; });
   for (const [n, w] of WORLD_CACHE) if (w.away) bringBack(n, w);
-  const until = performance.now() + ms, whole = pairIn;
+  const until = performance.now() + ms, whole = () => back && pairIn();
   return new Promise((res) => {
     const look = () => (whole() || performance.now() > until ? res() : void window.setTimeout(look, 30));
     look();

@@ -553,6 +553,7 @@ export default function App() {
   // a stage is starting: the menus' own big pictures go (title/TitleScene.tsx letTitleGo; they fade back in over their soft copy)
   useEffect(() => {
     if (screen === 'playing') letTitleGo();
+    else if (screen !== 'paused') void front()?.wake();
   }, [screen]);
   // Update body dataset state for CSS and accessibility hooks
   useEffect(() => {

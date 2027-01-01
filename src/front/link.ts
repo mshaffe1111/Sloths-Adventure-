@@ -16,6 +16,9 @@ export interface FrontApi {
   refresh(): void;
   show(): void;
   hide(): void;
+  /** a stage is starting: the ground's picture goes (4 MB unpacked, 8 in the finished game); `wake` has it back, before the page is shown again */
+  rest(): void;
+  wake(): Promise<unknown>;
   /** the buttons step away before the next screen comes */
   leave(): void;
   /** a pop-up is over the page */
