@@ -18,3 +18,7 @@ Small faults found while 0.10.35 was checked, all old, none owned yet unless nam
 - 3-1 upright: the level's board stands over Pokey for about 4 s, the rest black; 50 to 67 ms of black with scraps of the heart bar after the tap on Play (ENG-W9HEAT, pictures in t-eng-w7face 0711842432).
 - the title at 341 and 342 px wide: How to Play 2.2 and 2.7 px from the side, under the clip check's 3 (REL-52); at 568 x 320 with a notch the version's tag lies over both faces (W8-PITCH-2).
 - chaseBots.test test 5 passes now: may its to-do go (R-165.206)?
+
+How the pieces of 0.10.36 meet, as their builders say (ENG-W6LEAF, 1-1):
+- The story row on ENG-W6A's: two clashes, src/components/HowToPlay.tsx and src/game/journalScenes.ts: both from ENG-W6A, whole. Then reference/qa-reports/ENG-W6LEAF/story-cast/howto-join.patch (t-eng-w6leaf e0cd996b7433fa7323fc3743b456f5e55bd8ab72): one check of storyCast.test.ts turned to askScene; without it tsc is red. To be read before it is laid on: it changes a test.
+- FRONT on the story row: title/pairLife.ts playPair() and the offline store's registration in main.tsx wait for prologueIn() (nextFiles.ts), or 20 s; titleLine.test.ts goes red till then. Tried by nobody yet; FRONT knows both places.
