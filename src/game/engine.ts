@@ -2757,6 +2757,7 @@ export class GameEngine {
       // what his thumb holds, for a pause in mid-air (pause / resume)
       const inp = this.input.state;
       if (this.input.askKeys?.(this.gameTime * 1000) || inp.jumpHeld) this.heldJumpAt = this.gameTime; // (askKeys: a flight's one thumb, ENG-SWIM)
+      if (this.input.thumbs?.keys) { const held = this.heldMask(); this.noKeys(); this.takeThumb(held); } // (they are the owner's: his legs and fists hear nothing of them, thumbs.ts; ENG-W6MUD)
       const d = inp.left ? -1 : inp.right ? 1 : 0;
       if (d) {
         this.heldDir = d;
@@ -13331,9 +13332,9 @@ export class GameEngine {
   /** what they said, for the piece that holds him (PieceHost.held) */
   private pieceThumb: { steer: -1 | 0 | 1; jump: boolean } | null = null;
   /** a piece holds him (StagePiece.holdsHim): nothing his thumbs do reaches him this step */
+  private noKeys() { Object.assign(this.input.state, { left: false, right: false, up: false, down: false, jumpPressed: false, jumpHeld: false, punchPressed: false, kickPressed: false, megaPunchPressed: false }); }
   private stillThumbs() {
-    const inp = this.input.state;
-    Object.assign(inp, { left: false, right: false, up: false, down: false, jumpPressed: false, jumpHeld: false, punchPressed: false, kickPressed: false, megaPunchPressed: false });
+    this.noKeys();
     this.jumpBufferTimer = 0;
     this.upIntent = 0;
     this.climbAssist = 0;
