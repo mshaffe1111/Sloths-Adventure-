@@ -25,6 +25,13 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 4:04 PM, Fri 1-1: the one story hash; the pause leaf; who joins
+- ONE STORY HASH: 51b652732675ef1d9243be4db959dddcbf0e997d (t-eng-w6basket, not its tip). Both sheets of 18 talks LOOKED AT: whole, standing. Left: Pokey on open water at 6-10 (gets a log or raft), then ENG-STEPFOOT's Flicker commit: a final hash comes.
+- Pause leaf cured (ENG-W6MUD 76d5b64613, local, last counts to come): with the walking thumb down 36 of 36 lost before, 0 of 44 after. MENUS puts tapLift.ts into the open page's buttons too.
+- ENG-W6MUD's whole list on f33352b6a7 STOPPED by the lead (373 of 1,575, none red): the full set runs once, on the joined tree, in shares.
+- ENG-W9HEAT's board cure c6e4b2e6a861b0e6127beca41a3a8fbb1ab830c8 (t-eng-w7face): NOT to join yet; all checks and 99 levels at three sizes run again.
+- ART-W6: points 1 to 5 about 4:15, 6 to 11 about 4:45. 0.10.35 waits for Matt's word.
+
 ## 4:00 PM, Fri 1-1: HANDS AND FEET ON THE HOME PAGE ARE WRONG, mending
 - READ-1 (report on t-read-1 dfcc499b8), CHECKED enlarged by the lead: Meeca's gripping hand grey with five dark claws; Pokey's held leg without a foot; no paw over the sign; sideways he flies instead of hanging; in the group the cat's face broken, Pokey's lower hand swallowed, Meeca hovers over the log, the giant one-eyed upright. The lead had passed them at 3:42 and told Matt they look right: told him 4:00 that this was wrong.
 - ART-W6 mends eleven points by hand from our own drawings (no Hugging Face), 24/25 first. FRONT makes no final hash before. New pictures to Matt after the lead has seen hands and feet enlarged.
