@@ -8,7 +8,11 @@ Base: 0.10.34's frozen hash 45b8da6b8c3b303f46caa4d2a8cfad302490d625.
 | 2 | ENG-W6BASKET | d1fa317a7c4a5de99a86d657f1f2239b95037c0b | 6-10, last course: Flicker's help every 11 s, not every 3.7 | laid and tried |
 | 3 | ENG-W6A | 9e6ae2dfe85c7b1d631df0db5d71d0ab68a7f6ac (one commit, 3ff9ec1448), with cut 1 | the title's frames draw no forest nobody sees | every level's start goes through it: the whole list after it |
 | 4 | ENG-W6LEAF | comes | the old builders of Worlds 1, 3 and 4 out | then node tools/joinlists.mjs |
-| 5 | ENG-STEPFOOT | comes | cheaper world tests | |
+| 5 | ENG-STEPFOOT | 1b50b80c5cb36963d6252cfc40243c5485672c29 | the ten world tests in a third of the time; only what touches the screen is in the first view (waitedFor.test.ts, waitedFor.ts, wholeLevel.ts) | not tried yet |
 | 6 | | | 6-10 sideways: the words' box stands over the otter's mouth in his talk, page 5 up to his eyes (W8-PITCH-2) | first on the lead's list |
+| 7 | ENG-W5G | comes | its title on the smallest phone sideways, 568 x 320 | |
+| 8 | ENG-W5G | comes | the guardian's name beside the lives | |
 
 Rows 1 and 2 together on the base: 53e6c8f9acb68db8d64bf94a0fd71142cdbcf344 (with a line of What's New that belongs to 0.10.34's list: it has to move to the new version's). CHECKED on it: types, art, known, generality, build, chunks, file list, the rows' own tests; the stamp has not moved. The 75 test files round the General: green with row 1 alone (c326c8a7a5). NOT CHECKED: the whole list, the gates.
+
+Mine to do with it: wholeLevel.ts --write leaves a picture's name in stageFiles.json when no level asks for it any more (6-10's four, found by filelist.mjs; row 15 of 0.10.34). The cure is in its save: keep only the names some level lists.
