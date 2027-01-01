@@ -5,8 +5,8 @@
 import { holdLine } from '../audio/line.ts';
 import { putOff } from './atlasLoader.ts';
 import { plateUrl } from './plates.ts';
-import { celReady, CEL_ATLAS_URLS } from './storyCels.ts';
-import { hdReady, hdUrl } from './storyHd.ts';
+import { celIn, CEL_ATLAS_URLS } from './storyCels.ts';
+import { hdIn, hdUrl } from './storyHd.ts';
 import { castOf, type CastPage } from './storyCast.ts';
 import { paintingIn, peopleWait } from './storyArt.ts';
 import type { StoryPanel } from './story.ts';
@@ -30,7 +30,7 @@ export function openStory(two: readonly StoryPanel[], then: () => void): () => v
   const end = () => { if (!on) return; on = false; clearInterval(timer); peopleWait(false); line(); };
   const look = () => {
     if (!asked && (paintingIn(first.scene) || Date.now() - from > OPENING.alone)) { asked = true; peopleWait(false); then(); }
-    if (asked && cast.map((c) => (typeof c === 'number' ? celReady(c) : hdReady([c]))).every(Boolean)) end();
+    if (asked && cast.every((c) => (typeof c === 'number' ? celIn(c) : hdIn(c)))) end();
   };
   // (what the screen before it still wants steps back: 17 sheets of the How to Play book went before the prologue's painting)
   const mine = new Set(cast.map(urlOf)); putOff((u) => !mine.has(u));

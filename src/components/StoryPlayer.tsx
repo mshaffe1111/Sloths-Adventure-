@@ -114,7 +114,8 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: given, onFinis
   // (at the opening the painting goes first, alone: storyOpening.ts)
   const opened = useRef(false), onIdx = useRef(idx);
   onIdx.current = idx;
-  useEffect(() => { if (opened.current) askPictures(panels, idx, onItsSide()); }, [panels, idx]);
+  // (a page is turned: whoever is on it comes next)
+  useEffect(() => { if (opened.current) { askPictures(panels, idx, onItsSide()); warmStoryCast(panels.slice(idx)); } }, [panels, idx]);
   // the cast's paintings load as the story opens, and a closed story lets its pictures go
   useEffect(() => {
     opened.current = false;

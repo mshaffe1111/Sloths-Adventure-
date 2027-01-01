@@ -49,7 +49,7 @@ function faces(a: SceneActor): string[] {
 }
 
 /**
- * The pages a story shows, each once, in the order it first shows them; only who has come on stays: the other pages of Pokey and of Meeca that the story will want come before anybody new does. (On a poor line he stood in the prologue's sixth picture and was
+ * The pages a story shows, each once, in the order it first shows them: of each picture first ONE page for everybody in it, for with one he stands there (holds), then the others; only who has come on stays: the other pages of Pokey and of Meeca that the story will want come before anybody new does. (On a poor line he stood in the prologue's sixth picture and was
  * gone in the seventh, where he sits another way: the lead's sheet, 1-1)
  */
 export function castOf(panels: readonly StoryPanel[]): CastPage[] {
@@ -60,12 +60,14 @@ export function castOf(panels: readonly StoryPanel[]): CastPage[] {
 function seenIn(panels: readonly StoryPanel[]): CastPage[] {
   const on = new Set<CastPage>(), cel = (key?: string) => { const c = key === undefined ? undefined : CELS[key]; if (c) on.add(c.a); };
   const see = (s: StoryScene) => {
+    const others: string[] = [];
     if (s.lineup) cel(generalCard());
     for (const a of s.actors) {
       if (a.kind === 'cel') (a.seq ?? []).flatMap((k) => k.frame ?? []).forEach(cel);
       else if (a.kind === 'boss' && a.world === 10) cel(generalCard(a));
-      else for (const k of onPages(a)) on.add(k);
+      else { const [one, ...more] = onPages(a); if (one) on.add(one); others.push(...more); }
     }
+    for (const k of others) on.add(k);
   };
   // (`reach`: the picture while he holds one hand out, StoryHold; the head beside a speaker's name is cut from the crowd's pages too, CelHead.tsx)
   for (const p of panels) { see(p.scene); if (p.hold) see(p.hold.reach); cel(HEADS[p.speaker]?.key); }

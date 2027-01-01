@@ -34,6 +34,8 @@ function page(key: string): HTMLImageElement | null {
 export const hdKey = (set: string, f: HdFrame): string => `${set}-${f.p}`;
 /** the address of a page, by its name */
 export const hdUrl = (key: string): string | undefined => files[`../assets/story/hd/${key}.webp`];
+/** this page is in; asks for nothing */
+export const hdIn = (key: string): boolean => ready.has(key);
 /** these pages have all loaded; those that have not are fetched (cheap to call again) */
 export function hdReady(keys: readonly string[]): boolean {
   let ok = true;
