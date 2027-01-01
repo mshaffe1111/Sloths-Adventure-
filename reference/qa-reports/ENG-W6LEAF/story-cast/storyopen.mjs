@@ -1,0 +1,20 @@
+// node storyopen.mjs <dist> <title prefix list ;> : each story opened cold on a poor line (1.6 Mbit/s, 150 ms) and a slow phone (CPU/4); when its cast is in, how much was asked and unpacked
+import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const { chromium } = createRequire('/home/user/Sloths-Adventure-/')('playwright');
+const [dist, which, lineK = '200', secs = '75'] = process.argv.slice(2), T = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2' };
+const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(f)) { r.statusCode = 404; r.end(); return; } r.setHeader('content-type', T[f.split('.').pop()] ?? 'application/octet-stream'); r.setHeader('cache-control', 'max-age=3600'); fs.createReadStream(f).pipe(r); }).listen(0);
+const port = srv.address().port, b = await chromium.launch();
+for (const title of which.split(';')) {
+  const c = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), p = await c.newPage();
+  await p.addInitScript(() => { window.D = []; const d = HTMLImageElement.prototype.decode; HTMLImageElement.prototype.decode = function () { const a = performance.now(), u = this.src.split('/').pop(); return d.call(this).then(() => { window.D.push([u, a, performance.now(), this.naturalWidth * this.naturalHeight * 4]); }); }; window.L = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.L.push([e.startTime, e.duration]); }).observe({ type: 'longtask' }); } catch {} });
+  await p.goto(`http://127.0.0.1:${port}/story-reader.html`); await p.waitForTimeout(1500);
+  const cdp = await c.newCDPSession(p); await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 300, downloadThroughput: +lineK * 1000, uploadThroughput: 50000 }); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  const [g, t] = title.split('|'); const t0 = await p.evaluate(([g, t]) => { const bs = [...document.querySelectorAll('button')]; let grp = ''; for (const el of document.querySelectorAll('h2,button')) { if (el.tagName === 'H2') grp = el.textContent; else if (grp.includes(g) && el.querySelector('span')?.textContent.includes(t)) { const n = performance.now(); el.click(); return n; } } return -1; }, [g, t]);
+  if (t0 < 0) { console.log(title, 'not found'); continue; }
+  const end = Date.now() + +secs * 1000; let still = 0, n = -1; while (Date.now() < end && still < 30) { await p.waitForTimeout(500); const q = await p.evaluate(() => window.D.length); still = q === n ? still + 1 : 0; n = q; if (n < 1) still = 0; }
+  const r = await p.evaluate((t0) => ({ D: window.D.filter((d) => d[1] > t0).map(([u, a, z, m]) => [u.replace(/-[\w-]{8}\.webp$/, ''), Math.round(z - t0), Math.round(z - a), m]), R: performance.getEntriesByType('resource').filter((e) => e.startTime >= t0).map((e) => [e.name.split('/').pop().replace(/-[\w-]{8}\.webp$/, ''), Math.round(e.responseEnd - t0), e.encodedBodySize]), L: window.L.filter((l) => l[0] > t0).reduce((s, l) => s + l[1], 0) }), t0);
+  const cast = (u) => /^(pokey|pokeyface|meeca|dot|cels)-\d$|crier-under/.test(u), DC = r.D.filter((d) => cast(d[0])), last = (re) => Math.max(0, ...DC.filter((d) => re.test(d[0])).map((d) => d[1]));
+  console.log(JSON.stringify({ title, each: DC.map((d) => d.slice(0, 2)),  pokey: last(/^pokey/), dot: last(/^dot/), meeca: last(/^meeca/), cels: DC.filter((d) => /cels/.test(d[0])).map((d) => [d[0].slice(5), d[1]]), castFiles: DC.length, castMB: +(r.R.filter((e) => cast(e[0])).reduce((s, e) => s + e[2], 0) / 1e6).toFixed(2), unpackedMiB: Math.round(DC.reduce((s, d) => s + d[3], 0) / 1048576), unpackMs: DC.reduce((s, d) => s + d[2], 0), others: r.R.filter((e) => !cast(e[0])).map((e) => [e[0], e[1], Math.round(e[2] / 1000)]), longtasks: Math.round(r.L) }));
+  await c.close();
+}
+await b.close(); srv.close();

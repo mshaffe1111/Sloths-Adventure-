@@ -1,4 +1,4 @@
-# ENG-W6LEAF: turnover, Thu 12-31, 9:12 PM ET
+# ENG-W6LEAF: turnover, Fri 1-1, 11:04 AM ET
 
 **Out or frozen (0.10.32 to 0.10.34):** the dead kits, the title card and its storage keys, the memory cure, the guards' one story sheet, the unused pictures out, the draw check's new hands, the flying grit, the spark (89d4e7a246).
 
@@ -7,5 +7,5 @@ After any join the proven lists' stamp is written anew: `node tools/joinlists.mj
 
 **Open:**
 1. 9-1 comes first whenever READ-1 or REL-52 calls.
-2. **Next, Friday 1-1 (the lead's yes): a story asks only for who is in it.** Today it fetches and unpacks its whole cast, also where only Pokey and Dot stand in it. Measure first: which stories, how many bytes, how many ms on the slow machine and on the poor line (the talk after 9-10 had Pokey 12 s late). Then agree with ENG-STEPFOOT, who puts the talks after a fight on the lists: one builds, the other reads. Nothing begun.
+2. A story asks only for who is in it: done, ff5efbc567cde53c53c09d8a2c355c1cb07fa6e4 on ENG-STEPFOOT's ad65e07e38 (`story-cast/REPORT.md`); ENG-STEPFOOT reads it.
 3. `tools/engine/library-check.ts` is red for `mixer/nodePieces.ts:57`, before this work too; no workflow runs it.
