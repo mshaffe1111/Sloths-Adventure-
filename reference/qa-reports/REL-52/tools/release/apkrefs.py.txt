@@ -1,0 +1,10 @@
+import sys,zipfile,re
+z=zipfile.ZipFile(sys.argv[1]); p='assets/public/assets/'; have={x[len(p):] for x in z.namelist() if x.startswith(p)}
+pat=re.compile(r'[A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8}\.(?:webp|png|jpg|js|css|json|ogg|mp3|m4a|mp4|webm|woff2?|wasm|txt|bin)')
+ref={}
+for x in have:
+    if x.endswith(('.js','.css','.json')):
+        for m in pat.findall(z.read(p+x).decode('utf8','ignore')): ref.setdefault(m,x)
+for m in pat.findall(z.read('assets/public/index.html').decode()): ref.setdefault(m,'index.html')
+miss={k:v for k,v in ref.items() if k not in have}
+print('files',len(have),'named',len(ref),'missing',len(miss)); print(list(miss.items())[:20]); print('never named',len(have-set(ref)),sorted(have-set(ref))[:12])

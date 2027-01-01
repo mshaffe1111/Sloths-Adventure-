@@ -1692,7 +1692,8 @@
 }
 /* (the smallest phone, in a browser) */
 @media (orientation: portrait) and (max-height: 500px) { .ttl-ver-l { display: none; } }
-@media (max-width: 340px) { .ttl-leaves { gap: 0; } .ttl-leaf { width: 72px; font-size: 13.5px; } }
+/* (78: where a browser gives each letter whole px, as GitHub's does, "How to Play" is 78 wide at this size. 1-1) */
+@media (max-width: 340px) { .ttl-leaves { gap: 0; } .ttl-leaf { width: 78px; font-size: 13.5px; } }
 
 /* ───────── the satchel hub (Satchel.tsx) ───────── */
 .sh-inner { padding-top: 12px; }
