@@ -12,7 +12,7 @@ const names = fs.readdirSync(dir).filter((f) => /^w\d+.*-.*\.webp$/.test(f) && f
 const SCALES = [0.36, 0.45, 0.4718, 0.5, 0.5992, 0.6452, 0.7541, 0.903, 1.0054, 1.21];
 const b = await chromium.launch(), p = await b.newPage();
 await p.goto(`http://127.0.0.1:${port}/src/assets/backdrops/${names[0]}.webp`);
-/** a strip with an odd side, drawn from its half: so many px of 100 may be apart, and so many steps of 255 (the lead's limits are 5 and 13, 1-1; four strips of 283 need any) */
+/** a strip with an odd side, drawn from its half: so many px of 100 may be apart, and so many steps of 255 (the lead's limits are 5 and 13, 1-1; one drawing of 2,830 needs any) */
 const ODD_SHARE = 0.05, ODD_STEPS = 13;
 let n = 0, bad = 0, asImg = 0, odd = 0;
 for (const name of names) {
