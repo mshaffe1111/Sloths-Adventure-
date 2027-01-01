@@ -12,6 +12,7 @@ import { WORLDS_DATA } from './worldsData.ts';
 import { BONUS_FIND, FINDS } from './finds.ts';
 import { directScene, directedScene } from './storyDirect.ts';
 import { stagePanelLines } from './storyStage.ts';
+import { flyersAside } from './storyFlyers.ts';
 import type { StoryPanel, StoryScene } from './story.ts';
 import { CARD, type Head } from './cardHead.ts';
 import { CARD_STANDS } from './bossArt.ts';
@@ -25,7 +26,7 @@ import { REAVER_HEADS, REAVER_SMALL } from './reaverSmall.ts';
 import { GOLEM_HEADS, GOLEM_SMALL } from './golemSmall.ts';
 import { MONARCH_HEADS, MONARCH_SMALL } from './monarchSmall.ts';
 import { DRAKE_HEADS, DRAKE_SMALL } from './drakeSmall.ts';
-import { BACK_MOST, directedView, FACE_TIMES, faceBoxes, holdFaces, inView, isFree, planPicture, plateSpan, sceneSpace, storyView, walksOut, WHOLE_MOST, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
+import { BACK_MOST, directedView, FACE_TIMES, faceBoxes, headsPlan, holdFaces, inView, isFree, planPicture, plateSpan, sceneSpace, storyView, underButtons, walksOut, WHOLE_MOST, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
 
 /** css px: the screen, the top of the words' name tag, and the two buttons (left, right, top, bottom) */
 const SCREENS = {
@@ -84,6 +85,24 @@ test('every picture of every scene: every face whole, over the words and clear o
   t.diagnostic(`${pictures} pictures on a screen; the direction alone cuts a face in ${before}; held, in ${bad.length}; ${back} stand back`);
   assert.ok(before > 0, 'the check sees the old fault');
   assert.deepEqual(bad, []);
+});
+
+test('nobody of the cast lies under SKIP or the name of the scene, in every picture of every story, on five screens at both sharpnesses (the lead, 1-1): the General\'s raised club did, and the Golem\'s dark head', (t) => {
+  const bad: string[] = [], was = new Set<string>(); let most = 1;
+  for (const { id, panels } of SCENES) {
+    const dirs = directScene(panels);
+    panels.forEach((p, i) => {
+      if (p.closing || p.scene.card || p.scene.photo || p.scene.lineup) return;
+      for (const [name, s] of Object.entries(SCREENS)) for (const dpr of [1, 2]) {
+        const on = onScreen(s, dpr, !!dirs[i].noLift), scene = flyersAside(directedScene(p.scene, dirs[i], sceneSpace(s.w, s.h).wide, p.speaker), on.w, on.h, on.o), heads = headsPlan(scene, on.w, on.h, on.o), plan = planPicture(scene, on.w, on.h, on.o);
+        for (const q of underButtons(scene, on.h, heads)) was.add(`${id} ${i}: ${q}`);
+        const now = underButtons(scene, on.h, plan); if (now.length) bad.push(`${id} ${i} ${name} x${dpr}: ${now}`);
+        if (plan !== heads && plan.o.whole === 'reach') { most = Math.max(most, plan.back / heads.back); assert.ok(plan.held.length >= heads.held.length, `${id} ${i} ${name}: nobody is let go for it`); }
+      }
+    });
+  }
+  t.diagnostic(`${was.size} pictures had somebody under a sign by the heads alone: ${[...was].join(', ')}; they stand back ${most.toFixed(2)} at the most`);
+  assert.ok([...was].some((q) => q.startsWith('prologue 27')) && [...was].some((q) => q.startsWith('open7 6')), 'the check sees the old fault'); assert.deepEqual(bad, []);
 });
 
 test('a face painted into a plate is held too: World 4 opens on Pokey hanging over the gorge', () => {

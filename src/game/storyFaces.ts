@@ -18,9 +18,10 @@ import { GIANT, giantK } from './storyGiant.ts';
 import { STATUE, statueK } from './storyStatue.ts';
 import { QUEEN_BODY, SQUIRREL_FACE } from './storySmallWho.ts';
 import { tenBox } from './storyTen.ts';
+import { generalCard } from './storyCast.ts';
 import { HD_DOT, HD_DOT_FRAMES } from './storyHdData_dot.ts';
 import { BEATEN_DROP, capStoryZoom, liftForFeet } from './storyFrame.ts';
-import type { Heads } from './cardHead.ts';
+import { CARD, type Heads } from './cardHead.ts';
 import { VENOM_HEADS } from './venomSmall.ts';
 import { CROCUS_HEADS } from './crocusSmall.ts';
 import { CAT_HEADS } from './catSmall.ts';
@@ -63,9 +64,19 @@ const THORN_HEAD = [-96, 116, -304, -218] as const;
 
 const boxed = (x: number, y: number, k: number, face: 1 | -1, b: B4): Box => ({ x0: x + (face === 1 ? b[0] : -b[1]) * k, x1: x + (face === 1 ? b[1] : -b[0]) * k, y0: y + b[2] * k, y1: y + b[3] * k });
 
+/** what of a figure is held: his head; `true`: a guardian from his crown to his feet; 'reach': besides the head what stands as high beside it, the General's club, and the head of a dark shape in the shadows too */
+export type Hold = boolean | 'reach';
+/** the General on his card: his head and what stands as high beside it (the raised club, the club on his shoulder, the broken wall he lies in), measured on his three paintings (px: left, right, top, bottom; the lead's row of 1-1) ... */
+const GENERAL_UP: Readonly<Record<string, B4>> = { 'gn.card_idle': [184, 538, 29, 226], 'gn.card_roar': [307, 608, 14, 153], 'gn.card_fallen': [114, 876, 46, 158] };
+/** ... and that from his feet, looking right, as the card draws it (storyArt.ts `boss`, storyCels.ts drawCel) */
+function onCard(key: string): B4 {
+  const c = CELS[key], q = GENERAL_UP[key], k = (3 * CARD.size * CARD.big * 0.72) / CEL_HD, d = 3 * CARD.size * CARD.drop, foot = c.h - c.m;
+  return [(q[0] - c.w / 2) * k, (q[1] - c.w / 2) * k, (q[2] - foot) * k + d, (q[3] - foot) * k + d];
+}
+const both = (p: B4, q: B4): B4 => [Math.min(p[0], q[0]), Math.max(p[1], q[1]), Math.min(p[2], q[2]), Math.max(p[3], q[3])];
 /** where actor `a`'s face is at `t` in a w x h scene (scene units), or null when it has none to keep (a flower, a dark shape) */
-function faceOf(a: SceneActor, t: number, w: number, h: number, ground: number, scroll: number, whole = false): (Box & { who: readonly string[] }) | null {
-  if (a.silhouette) return null;
+function faceOf(a: SceneActor, t: number, w: number, h: number, ground: number, scroll: number, whole: Hold = false): (Box & { who: readonly string[] }) | null {
+  if (a.silhouette && whole !== 'reach') return null;
   const pose = a.seq && a.seq.length ? poseAt(a.seq, t) : null;
   const foot = footing(a, ground);
   const x = (a.x + actorDx(a, t, w)) * w - scroll;
@@ -107,7 +118,7 @@ function faceOf(a: SceneActor, t: number, w: number, h: number, ground: number, 
     case 'boss': {
       const W = a.world ?? 1, g = GUARDIAN_HEAD[W];
 const b = g?.[a.beaten || (pose && FALLEN.test(pose.frame)) ? 2 : a.angry ? 1 : 0];
-      return b ? { who: [GUARDIAN[W]], ...boxed(x, y, s, (face * (pose?.flip ? -1 : 1)) as 1 | -1, whole ? [b[0], b[1], b[2], Math.max(b[3], 3 * BEATEN_DROP)] : b) } : null;
+      return b ? { who: [GUARDIAN[W]], ...boxed(x, y, s, (face * (pose?.flip ? -1 : 1)) as 1 | -1, whole === true ? [b[0], b[1], b[2], Math.max(b[3], 3 * BEATEN_DROP)] : whole === 'reach' && W === 10 ? both(b, onCard(generalCard(a))) : b) } : null;
     }
     case 'cel': {
       const c = pose ? CELS[pose.frame] : undefined;
@@ -140,7 +151,7 @@ export function plateBare(ctx: Pick<CanvasRenderingContext2D, 'getTransform'>, o
 export const floorOf = (scene: StoryScene, a: SceneActor, q: SceneActor, ground: number): number => (a.pinned && q.y !== undefined && ((scene.plate && PLATES[scene.plate]?.groundWide) || q.y > ground) ? q.y : ground);
 
 /** the faces in a picture at `t`: its actors', and those painted into its plate; `plate` how the plate is laid (plateSpan), for them and the figures pinned to it */
-export function faceBoxes(scene: StoryScene, t: number, w: number, h: number, span = plateSpan(w, h, 0, false, 0), /** a guardian from his crown to his feet (ViewOpts.whole) */ whole = false): Face[] {
+export function faceBoxes(scene: StoryScene, t: number, w: number, h: number, span = plateSpan(w, h, 0, false, 0), /** what of them: Hold */ whole: Hold = false): Face[] {
   if (scene.lineup) return [];
   const left = (w - span) * (scene.plateX ?? 0.5), tall = span * PLATE_BASE;
   const pinned = (a: SceneActor): SceneActor => (a.pinned && scene.plate ? { ...a, x: (left + a.x * span) / w, y: a.y === undefined ? a.y : (a.y * tall) / h } : a);
@@ -229,8 +240,8 @@ export interface ViewOpts {
   boxTop: number; free?: FreeScreen;
   /** canvas px to a scene unit (the zoom's cap, storyFrame.ts capStoryZoom), and whether the plate has nothing painted above the scene */
   dev?: number; short?: boolean;
-  /** a guardian is held from his crown to his feet, and not by his head alone */
-  whole?: boolean;
+  /** a guardian is held from his crown to his feet, and not by his head alone; 'reach': Hold */
+  whole?: Hold;
 }
 /** the least zoom: a plate painted before the tall repaints (1024 x 572) has nothing above the scene, and the camera comes in far enough that no
  *  dark band shows over it */
@@ -314,15 +325,37 @@ export const WHOLE_MOST = 1.4;
  * back further than WHOLE_MOST: held sideways it stands back 1.25 to 1.4 for it, upright not at all. Before it, and where he does not fit, his head, as anybody's.
  */
 export function planPicture(scene: StoryScene, w: number, h: number, o: ViewOpts): Plan {
-  const vh = h + o.top;
-  const at = (back: number, whole = false): Plan & { all: boolean } => {
-    const free = o.free ?? { bottom: o.boxTop * vh, buttons: [] };
-    const q: ViewOpts = back === 1 ? (whole ? { ...o, whole } : o) : {
-      ...o, whole, top: vh * back - h, dev: o.dev && o.dev / back,
-      free: { bottom: free.bottom * back, buttons: free.buttons.map((b) => ({ x0: b.x0 * back, x1: b.x1 * back, y0: b.y0 * back, y1: b.y1 * back })) },
-    };
-    return { back, w: w * back, o: q, ...facesHeld(scene, w * back, h, q) };
+  const plan = headsPlan(scene, w, h, o);
+  if (!underButtons(scene, h, plan).length) return plan;
+  // (nobody of the cast lies under the two signs at the top: the lead, 1-1. The General's raised club did, and the Golem's dark head)
+  for (let back = plan.back; back <= (o.short ? plan.back : WHOLE_MOST) + 1e-9; back += 0.05) { const q = planAt(scene, w, h, o, back, 'reach'); if (q.all && !underButtons(scene, h, q).length) return q; }
+  return plan;
+}
+/** who of a picture's cast is under one of the two signs at the top, at any of the moments it is looked at, and under which; not one who walks in or out over the picture's edge */
+export function underButtons(scene: StoryScene, h: number, plan: Plan): string[] {
+  const { w, o } = plan, vh = h + o.top, bad = new Set<string>(), held = plan.held;
+  if (!o.free) return [];
+  const at = FACE_TIMES.map((t) => { const v = storyView(scene, t, w, h, o, held); return { v, faces: faceBoxes(scene, t, w, h, plateSpan(w, h, v.lift, !!o.short, o.top), 'reach') }; });
+  for (const { v, faces } of at) for (const f of faces) {
+    const b = inView(f, { z: v.z, fx: v.fx, cy: v.fy + (v.lift * vh) / v.z }, w, vh);
+    o.free.buttons.forEach((q, k) => { if (Math.min(b.x1, q.x1) - Math.max(b.x0, q.x0) > SLIVER && Math.min(b.y1, q.y1) - Math.max(b.y0, q.y0) > SLIVER && !walksOut(at.flatMap((z) => z.faces.filter((g) => g.actor === f.actor)), w)) bad.add(`${f.who[0] ?? 'someone'} ${k}`); });
+  }
+  return [...bad];
+}
+/** so much (scene units) of a figure under a sign is nothing: a painting has air round it */
+const SLIVER = 6;
+/** the picture `back` times as wide and high as the screen's own, and whom it holds there */
+function planAt(scene: StoryScene, w: number, h: number, o: ViewOpts, back: number, whole: Hold = false): Plan & { all: boolean } {
+  const vh = h + o.top, free = o.free ?? { bottom: o.boxTop * vh, buttons: [] };
+  const q: ViewOpts = back === 1 ? (whole ? { ...o, whole } : o) : {
+    ...o, whole, top: vh * back - h, dev: o.dev && o.dev / back,
+    free: { bottom: free.bottom * back, buttons: free.buttons.map((b) => ({ x0: b.x0 * back, x1: b.x1 * back, y0: b.y0 * back, y1: b.y1 * back })) },
   };
+  return { back, w: w * back, o: q, ...facesHeld(scene, w * back, h, q) };
+}
+/** the plan by the heads alone, and a beaten guardian whole */
+export function headsPlan(scene: StoryScene, w: number, h: number, o: ViewOpts): Plan {
+  const at = (back: number, whole: Hold = false): Plan & { all: boolean } => planAt(scene, w, h, o, back, whole);
   if (scene.actors.some((a) => a.kind === 'boss' && (a.beaten || a.after))) for (let back = 1; back <= (o.short ? 1 : WHOLE_MOST) + 1e-9; back += 0.05) { const q = at(back, true); if (q.all) return q; }
   const near = at(1);
   if (near.all || o.short) return near;
