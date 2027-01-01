@@ -1,0 +1,51 @@
+/**
+ * Where everything on the front page stands, from the free size of the screen alone: one answer for the loading picture, the page and the
+ * tests. Nothing here is measured from the page, so nothing can move when a font, a picture or a style sheet comes in.
+ */
+export interface Box { x: number; y: number; w: number; h: number }
+export interface Inset { t: number; r: number; b: number; l: number }
+export interface Layout {
+  way: 'up' | 'side';
+  W: number; H: number;
+  /** the name's own box (front/name.ts: twice as wide as high; its log fills 96% of the width) */
+  name: Box;
+  sign: Box; /** how high the board itself is: the rest of the sign is its vines */ board: number;
+  /** the vines over the board are cut here (the log's lower edge hides them) */
+  doors: Box[]; icon: number; label: number;
+  sound: Box; gear: Box; row: Box;
+  /** the group: `s` px a unit, its foot line (GROUP) at y `foot`, its middle at x `cx` */
+  s: number; cx: number; foot: number;
+  /** the ground picture's field: px a unit, and where its ground line (units) lies */
+  gs: number; gx: number; gy: number;
+}
+const clamp = (a: number, v: number, b: number) => Math.max(a, Math.min(v, b)), R = Math.round;
+/** the ground pictures (tools/art/front/bake.py): units wide and high, and the line they stand on */
+export const FIELD = { up: [560, 1040, 640], side: [1120, 560, 330] } as const;
+/** the group's own field (places.ts): its width and middle, its highest head, the line its front row stands on, the line of Pokey's feet */
+export const GROUP = { up: { w: 412, mid: 206, top: 161, foot: 606, feet: 514 }, side: { w: 490, mid: 245, top: 6, foot: 390, feet: 313 } } as const;
+
+/** `cover`: how high the screen can get once the browser's bar has gone (the ground reaches there; nothing else uses it) */
+export function layout(W: number, H: number, i: Inset = { t: 0, r: 0, b: 0, l: 0 }, cover = H): Layout {
+  const B = 48, h = H - i.t - i.b, w = W - i.l - i.r, x0 = i.l, y0 = i.t, box = (x: number, y: number, bw: number, bh: number): Box => ({ x: R(x0 + x), y: R(y0 + y), w: R(bw), h: R(bh) });
+  const out = (way: 'up' | 'side', o: Omit<Layout, 'way' | 'W' | 'H' | 'gs' | 'gx' | 'gy'>): Layout => {
+    const [fw, fh, fl] = FIELD[way], feet = o.foot - (GROUP[way].foot - GROUP[way].feet) * o.s;
+    const gs = Math.max((2 * Math.max(o.cx, W - o.cx)) / fw, feet / fl, (Math.max(H, cover) - feet) / (fh - fl), o.s) * 1.004;
+    return { way, W, H, ...o, gs, gx: o.cx - (fw / 2) * gs, gy: feet - fl * gs };
+  };
+  if (H >= W) {
+    const nw = Math.min(w - 72, h * 0.405, 420), name = box((w - nw) / 2, clamp(4, h * 0.012, 14), nw, nw / 2);
+    const big = clamp(1, Math.min(w / 412, h / 860), 1.5), rh = 46, row = box(8, h - rh - 4, w - 16, rh), icon = R(clamp(40, h * 0.07, 62) * big), label = R(clamp(14, 14.5 * big, 20) * 2) / 2;
+    const dh = icon + label + 5, dy = h - rh - 10 - dh, dw = (w - 10) / 4;
+    const sw = Math.min(w * 0.8, h * 0.415, 480), board = R(sw * 0.275), sh = R(sw * 0.39), sign = box((w - sw) / 2, dy - 9 - sh, sw, sh);
+    const foot = sign.y + sign.h - board + R(20 * Math.min(1, h / 785)), top = name.y + name.h * 0.96, G = GROUP.up;
+    const s = Math.min((foot - top) / (G.foot - G.top), (w / G.w) * 1.06);
+    return out('up', { name, sign, board, icon, label, row, sound: box(6, 6, B, B), gear: box(w - B - 6, 6, B, B), doors: [0, 1, 2, 3].map((k) => box(5 + k * dw, dy, dw, dh)), s, cx: x0 + w / 2, foot });
+  }
+  const G = GROUP.side, cw = clamp(262, w * 0.41, 460), cx0 = w - cw - 6, rh = 46, row = box(cx0, h - rh - 2, cw, rh), icon = R(clamp(38, h * 0.125, 72)), label = clamp(14, h * 0.036, 18);
+  const dh = icon + label + 4, dy = h - rh - 5 - dh, dw = cw / 4;
+  // (the name and the board share what is left above the doors)
+  const left = dy - 6, nw = Math.min(cw * 0.94, left * 1.24), name = box(cx0 + (cw - nw) / 2, 2, nw, nw / 2);
+  const sw = Math.min(cw * 0.94, (left - (nw / 2) * 0.95) / 0.30), board = R(sw * 0.275), sh = R(sw * 0.39), sign = box(cx0 + (cw - sw) / 2, dy - 6 - sh, sw, sh);
+  const pw = cx0 - 8, s = Math.min(pw / G.w, (h - 4) / (G.foot - G.top));
+  return out('side', { name, sign, board, icon, label, row, sound: box(8, 6, B, B), gear: box(60, 6, B, B), doors: [0, 1, 2, 3].map((k) => box(cx0 + k * dw, dy, dw, dh)), s, cx: x0 + pw / 2, foot: y0 + h });
+}

@@ -35,6 +35,10 @@ if (import.meta.env.PROD && import.meta.env.VITE_STORE_BUILD !== '1') {
     void checkForUpdate();
     if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then((r) => r?.update()).catch(() => {});
   };
+  // the offline store is asked for once the front page is the player's (it brings the whole game, and would share the line with the page)
+  const keep = () => void navigator.serviceWorker?.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL }).catch(() => {});
+  if (window.__front && !window.__front.ready) window.addEventListener('sloth-front-ready', keep, { once: true });
+  else keep();
   if ('serviceWorker' in navigator) {
     const hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', () => {

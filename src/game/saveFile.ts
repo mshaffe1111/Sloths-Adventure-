@@ -64,7 +64,7 @@ export const ALLOWED: RegExp[] = [
  * starts on Help for Easy and Tips for Normal, dotGuideHelp.ts dotHelp); the stage a killed run comes back at (flagResume.ts); the
  * journal pages looked at and announced (movesJournal.ts: a new adventure's pages are new again)
  */
-export const ON_THIS_PHONE: RegExp[] = [DOT_MEMORY, /^sloth_dot_help$/, /^sloth_flag_resume$/, /^sloth_journal_(told|looked)$/];
+export const ON_THIS_PHONE: RegExp[] = [DOT_MEMORY, /^sloth_dot_help$/, /^sloth_flag_resume$/, /^sloth_journal_(told|looked)$/, /^sloth_front$/];
 
 export const isSaveKey = (k: string) => ALLOWED.some((re) => re.test(k));
 /** a key a New Game clears: a game entry, or this adventure on this phone */

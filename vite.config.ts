@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 // @ts-ignore (a plain .mjs tool, shared with tools/perf/chunkcheck.mjs and its test)
 import { chunkOf } from './tools/perf/chunkplan.mjs';
 import { stageFiles, swLine } from './tools/perf/stagefilesplugin.ts';
+import { frontPage } from './tools/perf/frontplugin.ts';
 // @ts-ignore (a plain .mjs tool: the generator's stamp, gen2/seedList.ts GEN_STAMP)
 import { genStamp } from './tools/engine/genStamp.mjs';
 // @ts-ignore (a plain .mjs tool, shared with chunkcheck.mjs and buildcheck.mjs)
@@ -42,10 +43,10 @@ function gitCommit(): string {
 }
 
 export default defineConfig(() => {
-  const buildTime = lastUpdate();
+  const buildTime = lastUpdate(), version = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version as string;
   return {
     base,
-    define: { __GEN_STAMP__: JSON.stringify(genStamp()), __GIT_COMMIT__: JSON.stringify(gitCommit()), __BUILD_TIME__: JSON.stringify(buildTime), __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version) },
+    define: { __GEN_STAMP__: JSON.stringify(genStamp()), __GIT_COMMIT__: JSON.stringify(gitCommit()), __BUILD_TIME__: JSON.stringify(buildTime), __APP_VERSION__: JSON.stringify(version) },
     plugins: [
       react(),
       // the published stamp an open copy of the game compares itself with (src/game/updates.ts)
@@ -61,6 +62,8 @@ export default defineConfig(() => {
       compileAhead(), // (the generator's files are compiled as they load: a rolled stage's first build)
       !store && VitePWA({
         registerType: 'autoUpdate',
+        // (the worker is asked for by the game once it stands, main.tsx: it brings the whole game, and would share the line with the front page)
+        injectRegister: null,
         // the painted sprite sheets are cached with the app, so they load instantly and work offline
         // the animated boss sheets and the game's own script are each a little over Workbox's 2 MiB default, and a file over the limit
         // fails the whole build, so the limit is raised to 4 MiB
@@ -107,6 +110,7 @@ export default defineConfig(() => {
           enabled: false,
         },
       }),
+      frontPage({ version, buildTime, store }), // (the front page's script, style and pictures, in index.html itself)
     ],
     build: {
       rollupOptions: {

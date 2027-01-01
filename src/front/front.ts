@@ -1,0 +1,300 @@
+/**
+ * THE FRONT PAGE (Matt, 1-1-2027: "more stable and more about what the game is now"). The loading picture IS the front page: this small
+ * script lies in index.html itself (tools/perf/frontplugin.ts), draws the page before any of the game's code is here, and stays: the game
+ * only hangs its own doings on the buttons (link.ts) and hides or shows it. So there is one log, one name and one place for everything.
+ *
+ *   the order on the line   the ground, the log and its name; the board, the doors and the two sloths; the group; then the game's code;
+ *                           then the offline store. One after the other: all at once, nothing came before everything had (ENG-W6LEAF, 1-1)
+ *   the name                is scored into the log from the first moment, and cut in gold as far as the game is in: it is the loading bar
+ *   the boxes               all from layout.ts, before the first picture. What comes late comes up in its own place, and nothing moves
+ *   a tap                   counts as soon as a button is seen: the last one waits for the game and is done the moment it is up
+ */
+import { planCarve, TITLE_LINES } from './carvePlan.ts';
+import { slabBox, strokesAt } from './name.ts';
+import CAST_ from '../assets/front/cast.json';
+import GROUNDS from '../assets/front/grounds.json';
+import { air, ink, lit, shadow } from './light.ts';
+import { FIELD, GROUP, layout, type Box, type Layout } from './layout.ts';
+import { FRIEND, GUARDIAN, PAIR, PLACES } from './places.ts';
+import { readState, type FrontState } from './state.ts';
+import type { FrontApi, FrontDoing } from './link.ts';
+
+declare const __FRONT_PICS__: Record<string, string>;
+declare const __FRONT_VERSION__: string;
+declare const __FRONT_DAY__: string;
+declare const __FRONT_STORE__: boolean;
+
+const CAST = CAST_ as Record<string, { w: number; h: number; ax: number; ay: number }>, PLAN = planCarve(TITLE_LINES), root = document.getElementById('front')!;
+const reduced = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const pixels = () => Math.min(2, window.devicePixelRatio || 1), sharp = () => Math.min(3, window.devicePixelRatio || 1);
+let st: FrontState = readState(safe()), L: Layout, hidden = false, covered = false, pend: FrontDoing | null = null, doing: ((d: FrontDoing) => void) | null = null;
+function safe(): Storage | null { try { return window.localStorage; } catch { return null; } }
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, to: Element = root): HTMLElementTagNameMap[K] => { const e = document.createElement(tag); e.className = cls; to.appendChild(e); return e; };
+const at = (e: HTMLElement, b: Box) => { e.style.left = `${b.x}px`; e.style.top = `${b.y}px`; e.style.width = `${b.w}px`; e.style.height = `${b.h}px`; };
+
+// ---- pictures. `pic`: one the page shows as it is; `cut`: one that is drawn, made a bitmap from its file (from an <img> the first draw would unpack it again, on the main thread: ENG-W6A, 1-1) ----
+type Piece = HTMLImageElement | ImageBitmap;
+const pics = new Map<string, Promise<HTMLImageElement | null>>(), cuts = new Map<string, Promise<Piece | null>>();
+function pic(name: string): Promise<HTMLImageElement | null> {
+  let p = pics.get(name);
+  if (!p) {
+    p = new Promise((done) => {
+      const url = __FRONT_PICS__[name];
+      if (!url) return done(null);
+      const im = new Image();
+      im.onload = () => { const ok = () => done(im); if (im.decode) im.decode().then(ok, ok); else ok(); };
+      im.onerror = () => { pics.delete(name); done(null); };
+      im.src = url;
+    });
+    pics.set(name, p);
+  }
+  return p;
+}
+function piece(name: string): Promise<Piece | null> {
+  let p = cuts.get(name);
+  if (!p) { const url = __FRONT_PICS__[name]; p = !url ? Promise.resolve(null) : fetch(url).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => createImageBitmap(b)).catch(() => pic(name)); cuts.set(name, p); }
+  return p;
+}
+/** drawn, and not needed before the next turn of the phone: the browser keeps its file */
+const letGo = (name: string) => { const p = cuts.get(name); cuts.delete(name); void p?.then((b) => { if (b && 'close' in b) b.close(); }); };
+/** a guardian's piece: the finished game has its own set, with the low sun on them */
+const pieceOf = (k: string) => (st.world === 0 && __FRONT_PICS__[`sunrise/${k}`] ? `sunrise/${k}` : k);
+
+// ---- the page's pieces, in the order they lie on each other ----
+const ground = el('img', 'fr-ground'), haze = el('div', 'fr-haze'), back = el('div', 'fr-in'), near = el('img', 'fr-ground'), log = el('img', 'fr-log fr-soft'), pair = el('canvas', 'fr-soft'), fore = el('div', 'fr-in'), floor = el('div', 'fr-floor'), flies = el('div', 'fr-in fr-flies'), name = el('canvas', 'fr-name'), ui = el('div', 'fr-ui fr-soft');
+for (const im of [ground, near, log]) { im.alt = ''; im.draggable = false; im.decoding = 'sync'; }
+ground.classList.add('fr-soft'); near.classList.add('fr-soft');
+name.setAttribute('role', 'img'); name.setAttribute('aria-label', 'Sloths: Rainforest Adventures');
+pair.id = 'front-pair';
+const world = () => (GROUNDS as Record<string, { sky: number[]; shade: number[] }>)[st.world];
+const css = (c: number[], a = 1) => `rgba(${c.map((v) => Math.max(0, Math.min(255, v | 0))).join()},${a})`, mix = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t);
+
+// ---- the screen: its free size with the browser's bar SHOWN (svh), so that a bar that comes and goes moves nothing ----
+const probe = el('div', 'fr-probe'), tall = el('div', 'fr-tall');
+/** a place in the group (units) on the screen */
+const unit = (x: number, y: number): [number, number] => [L.cx + (x - GROUP[L.way].mid) * L.s, L.foot + (y - GROUP[L.way].foot) * L.s];
+function place(all = false): boolean {
+  const cs = getComputedStyle(probe), n = (v: string) => parseFloat(v) || 0, W = root.clientWidth || window.innerWidth, H = probe.offsetHeight || window.innerHeight;
+  const now = layout(W, H, { t: n(cs.paddingTop), r: n(cs.paddingRight), b: n(cs.paddingBottom), l: n(cs.paddingLeft) }, Math.max(H, tall.offsetHeight, window.innerHeight));
+  if (!all && L && JSON.stringify(L) === JSON.stringify(now)) return false;
+  L = now;
+  const F = FIELD[L.way], s = L.s, P = PAIR[L.way];
+  root.dataset.way = L.way;
+  for (const g of [ground, near]) at(g, { x: L.gx, y: L.gy, w: F[0] * L.gs, h: F[1] * L.gs });
+  const c = world(), A = air(st.world), up = L.way === 'up', [hx, hy] = unit(up ? 206 : 245, up ? 330 : 170);
+  haze.style.background = `radial-gradient(closest-side, ${ink(A.glow, A.o)}, ${ink(A.glow, A.o * 0.72)} 50%, ${ink(A.glow, 0)})`;
+  at(haze, { x: hx - 300 * s, y: hy - 175 * s, w: 600 * s, h: 350 * s });
+  floor.style.background = `linear-gradient(${css(c.shade, 0)}, ${css(mix(c.shade, [0, 0, 0], 0.45), 0.9)} 62%)`;
+  at(floor, { x: 0, y: L.way === 'up' ? L.foot - 26 * s : L.H * 0.86, w: W, h: 2000 });
+  const [lx, ly] = unit(P.log[1], P.log[2]), lw = P.log[0] * s, lh = (lw * 217) / 475; at(log, { x: lx - lw / 2, y: ly - lh, w: lw, h: lh });
+  // (the pair's canvas: room for every frame of their clips, a wave and a cheer wider than they stand)
+  const k = 0.5 * (P.pokey[0] + P.meeca[0]) * s, mid = (P.pokey[1] + P.meeca[1]) / 2, [px, py] = unit(mid, P.pokey[2]);
+  at(pair, { x: Math.round(px - k * 1.55), y: Math.round(py - k * 1.5), w: Math.round(k * 3.1), h: Math.round(k * 1.58) });
+  at(name, { x: L.name.x - PAD, y: 0, w: L.name.w + 2 * PAD, h: L.name.y + L.name.h + PAD });
+  at(ui, { x: 0, y: 0, w: W, h: H });
+  ui.style.fontSize = `${L.label}px`;
+  at(ub.sound, L.sound); at(ub.gear, L.gear); at(ub.start, L.sign); at(rowBox, L.row); L.doors.forEach((d, i) => at(ub.doors[i], d));
+  ub.start.style.setProperty('--b', `${L.board}px`); ub.start.style.setProperty('--f', `${Math.round(L.sign.w * 0.078)}px`); ui.style.setProperty('--ic', `${L.icon}px`); rowBox.classList.toggle('tight', L.row.w < 330);
+  for (const [key, f] of figs) putFigure(key, f);
+  [...flies.children].forEach((f, i) => { (f as HTMLElement).style.left = `${(((i * 37 + 9) % 97) / 97) * W}px`; (f as HTMLElement).style.top = `${L.H * (0.3 + ((i * 53) % 40) / 100)}px`; });
+  if (stands) void drawPair();
+  drawName();
+  return true;
+}
+
+// ---- the board, the doors, the corner, the quiet row ----
+const row2 = __FRONT_STORE__ ? '' : '<button type="button" class="fr-ver-b" data-do="check"></button><button type="button" class="fr-ver-b" data-do="refresh">Refresh game</button>';
+ui.innerHTML = `<button type="button" class="fr-token" data-do="sound"><i data-pic="sound"></i></button><button type="button" class="fr-token" data-do="settings" data-menu="true" aria-label="Settings"><i data-pic="gear"></i></button>
+<button type="button" class="fr-play" data-do="start" data-start="true"><span class="fr-vines"><i data-pic="sign"></i></span><span class="fr-play-t"><i data-pic="play"></i><b></b></span><span class="fr-play-s"></span></button>
+${[['map', 'World Map'], ['story', 'Story'], ['satchel', 'Satchel'], ['howto', 'How to Play']].map(([d, t]) => `<button type="button" class="fr-door" data-do="${d}"><span class="fr-door-ic"><i data-pic="leaf"></i><i data-pic="${d}"></i></span><span class="fr-lb">${t}</span></button>`).join('')}
+<div class="fr-ver"><span class="fr-ver-l"><b>${__FRONT_VERSION__}</b> <span>${__FRONT_DAY__}</span></span>${row2}</div>`;
+const q = (s: string) => ui.querySelector(s) as HTMLElement, ub = { sound: q('[data-do=sound]'), gear: q('[data-do=settings]'), start: q('[data-do=start]'), doors: [...ui.querySelectorAll('.fr-door')] as HTMLElement[] }, rowBox = q('.fr-ver');
+const said = { check: 'Check for updates', fresh: false, wait: false, note: '' };
+function words() {
+  const has = st.stage !== '', sub = said.note || (has ? [st.stage, `${st.stars} <i data-pic="star"></i>`].filter(Boolean).join(' <em>·</em> ') : '');
+  const put = (e: HTMLElement | null, h: string) => { if (e && e.dataset.h !== h) { e.dataset.h = h; e.innerHTML = h; dress(e); } };
+  put(q('.fr-play-t b'), has ? 'CONTINUE' : 'START ADVENTURE'); put(q('.fr-play-s'), sub); ub.start.classList.toggle('one', !sub);
+  const n = st.muted ? 'Sound off' : said.wait ? 'Tap for sound' : 'Sound on';
+  ub.sound.setAttribute('aria-label', n); ub.sound.title = n; ub.sound.setAttribute('aria-pressed', String(st.muted)); ub.sound.classList.toggle('off', st.muted); ub.sound.classList.toggle('wait', said.wait && !st.muted);
+  put(q('[data-do=check]'), said.fresh ? 'New version ready: tap to refresh' : said.check); rowBox.classList.toggle('fresh', said.fresh);
+}
+function dress(e: Element) { for (const i of e.querySelectorAll<HTMLElement>('i[data-pic]')) { const u = __FRONT_PICS__[i.dataset.pic!]; if (u && !i.style.backgroundImage) i.style.backgroundImage = `url("${u}")`; } }
+ui.addEventListener('click', (e) => {
+  const b = (e.target as Element).closest<HTMLElement>('[data-do]');
+  if (!b || covered) return;
+  const d = b.dataset.do as FrontDoing;
+  if (doing) return doing(d);
+  // (the game is not up yet: the tap waits for it, and the page says so at once)
+  pend = d; for (const x of ui.querySelectorAll('.held')) x.classList.remove('held'); b.classList.add('held');
+  if (d === 'start') { said.note = failed ? 'No connection. Tap to try again' : 'One moment…'; words(); if (failed) location.reload(); }
+});
+
+// ---- the group ----
+interface Fig { cv: HTMLCanvasElement; met: boolean }
+const figs = new Map<string, Fig>();
+const met = (k: string) => (GUARDIAN[k] ? st.done.includes(GUARDIAN[k]) : true);
+const there = (k: string) => { const f = FRIEND[k]; return !f || ((!f.from || st.done.includes(f.from)) && !(f.till && st.done.includes(f.till))); };
+const M = 10;
+function putFigure(key: string, f: Fig) {
+  const p = PLACES[L.way].find((x) => x.k === key), j = CAST[key];
+  if (!p || !j) { f.cv.style.display = 'none'; return; }
+  f.cv.style.display = '';
+  const s = L.s, k = (p.h * s) / (j.h - 2), [x, y] = unit(p.x, p.y), m = M * s, far = key === 'general';
+  // (the General has his hill with him, and his tower on it)
+  if (far) at(f.cv, { x: x - 90 * s, y: y - (p.h + 14) * s, w: 180 * s, h: (p.h + 74) * s });
+  else at(f.cv, { x: x - j.ax * k - m, y: y - j.ay * k - m, w: j.w * k + 2 * m, h: j.h * k + 2 * m });
+  const n = pieceOf(key), tag = [f.cv.style.width, f.cv.style.height, pixels(), met(key), st.world].join('|');
+  if (f.cv.dataset.t === tag) return;
+  f.cv.dataset.t = tag;
+  void piece(n).then((im) => { if (im && figs.get(key) === f && f.cv.dataset.t === tag) { paint(f.cv, im, p.d, key, k); f.cv.classList.add('in'); } letGo(n); });
+}
+function paint(cv: HTMLCanvasElement, im: Piece, d: number, key: string, k: number) {
+  const D = pixels(), w = parseFloat(cv.style.width), h = parseFloat(cv.style.height), s = L.s, A = air(st.world), j = CAST[key];
+  cv.width = Math.round(w * D); cv.height = Math.round(h * D);
+  const g = cv.getContext('2d')!; g.scale(D, D); g.imageSmoothingQuality = 'high';
+  const fill = (c: string, op: GlobalCompositeOperation = 'source-atop') => { g.globalCompositeOperation = op; g.fillStyle = c; g.fillRect(0, 0, w, h); };
+  const tone = (t: number) => A.fog.map((v) => v * t);
+  if (key === 'general') {
+    const y = h - 60 * s, x = w / 2, hill = g.createLinearGradient(0, y, 0, h); hill.addColorStop(0, ink(tone(0.62), 0.95)); hill.addColorStop(1, ink(tone(0.8), 0));
+    g.fillStyle = hill; g.beginPath(); g.moveTo(0, h); for (let u = -90; u <= 90; u += 3) g.lineTo(x + u * s, y + (Math.sqrt(u * u + 1200) - 34.6) * 0.55 * s + Math.sin(u * 1.7) * 0.7 * s); g.lineTo(w, h); g.fill();
+    // his tower, and the one window that is lit
+    g.fillStyle = ink(tone(0.5)); const tx = x + 20 * s, ty = y + 5 * s; g.beginPath(); g.moveTo(tx - 7 * s, ty); g.lineTo(tx - 5.5 * s, ty - 31 * s); g.lineTo(tx - 7.5 * s, ty - 33 * s); g.lineTo(tx - 7.5 * s, ty - 38 * s); for (let i = 0; i < 3; i++) { const q = tx - 7.5 * s + i * 6 * s; g.lineTo(q, ty - 38 * s); g.lineTo(q + 3 * s, ty - 38 * s); g.lineTo(q + 3 * s, ty - 35.5 * s); g.lineTo(q + 6 * s, ty - 35.5 * s); } g.lineTo(tx + 7.5 * s, ty - 33 * s); g.lineTo(tx + 5.5 * s, ty - 31 * s); g.lineTo(tx + 7 * s, ty); g.fill();
+    const wy = ty - 24 * s, gl = g.createRadialGradient(tx, wy, 0, tx, wy, 7 * s); gl.addColorStop(0, 'rgba(255,206,110,.75)'); gl.addColorStop(1, 'rgba(255,190,80,0)'); g.fillStyle = gl; g.fillRect(tx - 7 * s, wy - 7 * s, 14 * s, 14 * s); g.fillStyle = '#ffe3a0'; g.beginPath(); g.arc(tx, wy, 1.5 * s, Math.PI, 0); g.rect(tx - 1.5 * s, wy, 3 * s, 2.8 * s); g.fill();
+    const me = document.createElement('canvas'); me.width = Math.round(j.w * k * D); me.height = Math.round(j.h * k * D); const q = me.getContext('2d')!; q.imageSmoothingQuality = 'high'; q.drawImage(im, 0, 0, me.width, me.height); q.globalCompositeOperation = 'source-atop'; q.fillStyle = ink(tone(0.3), 0.85); q.fillRect(0, 0, me.width, me.height);
+    g.drawImage(me, x - 12 * s - j.ax * k, y - j.ay * k + 1 * s, j.w * k, j.h * k); return;
+  }
+  const m = M * s, W = w - 2 * m, H = h - 2 * m;
+  if (!met(key)) {
+    // not met yet: his outline, its edge a little soft, in one tone of the world's own air (drawn a few times round itself: a canvas's blur is missing in Safari)
+    const e = (0.45 + 0.5 * d) * s; g.globalAlpha = 0.34; for (const [dx, dy] of [[-e, 0], [e, 0], [0, -e], [0, e], [0, 0]]) g.drawImage(im, m + dx, m + dy, W, H); g.globalAlpha = 1; g.drawImage(im, m + e, m + e, W - 2 * e, H - 2 * e);
+    fill(ink(tone(0.16 + 0.26 * d)));
+    // his feet stand in the mist
+    const f = g.createLinearGradient(0, h - m - H * 0.3, 0, h - m); f.addColorStop(0, ink(A.glow, 0)); f.addColorStop(1, ink(A.glow, d ? 0.4 : 0)); g.globalCompositeOperation = 'source-atop'; g.fillStyle = f; g.fillRect(0, 0, w, h); return;
+  }
+  g.drawImage(im, m, m, W, H);
+  const own = ['dot', 'squirrel', 'flicker', 'bud', 'bloom'].includes(key) ? 0.45 : 1, low = 1 - Math.min(...A.wash);
+  if (low > 0.02) { g.globalCompositeOperation = 'multiply'; g.fillStyle = ink(A.wash.map((v) => 1 - (1 - v) * own)); g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'destination-in'; g.drawImage(im, m, m, W, H); }
+  if (A.sink) fill(ink(A.fog, A.sink)); if (d) fill(ink(A.fog, 0.4 * d));
+}
+function people() {
+  const want = PLACES[L.way].filter((p) => p.h && CAST[p.k] && there(p.k) && p.k !== 'pokey' && p.k !== 'meeca');
+  for (const [k, f] of figs) if (!want.some((p) => p.k === k)) { f.cv.remove(); figs.delete(k); }
+  let front = false;
+  for (const p of PLACES[L.way]) {
+    if (p.k === 'pokey' || p.k === 'meeca') continue;
+    if (p.k === 'GROUND' || p.k === 'LOG') { front = front || p.k === 'LOG'; continue; }
+    if (!want.includes(p)) continue;
+    let f = figs.get(p.k);
+    if (!f) { const cv = document.createElement('canvas'); cv.className = 'fr-soft'; cv.dataset.front = p.k; f = { cv, met: met(p.k) }; figs.set(p.k, f); }
+    (front ? fore : back).appendChild(f.cv); putFigure(p.k, f);
+  }
+}
+
+// ---- Pokey and Meeca: a frame of their own clips each, so the living ones take over where they stand (components/title/pairLife.ts) ----
+let living = false, stands = false;
+async function drawPair() {
+  const both = await Promise.all([piece('pokey'), piece('meeca')]), P = PAIR[L.way], D = sharp();
+  if (living || !both[0] || !both[1]) return;
+  const w = parseFloat(pair.style.width), h = parseFloat(pair.style.height), x0 = parseFloat(pair.style.left), y0 = parseFloat(pair.style.top);
+  pair.width = Math.round(w * D); pair.height = Math.round(h * D);
+  const g = pair.getContext('2d')!; g.scale(D, D);
+  (['pokey', 'meeca'] as const).forEach((k, i) => {
+    const im = both[i]!, j = CAST[k], [tall, ux, uy] = P[k], [x, y] = unit(ux, uy), z = (P.pokey[0] * L.s) / 448.7;
+    shadow(g, x - x0, y - y0, tall * L.s * 0.25); lit(g, st.world, x - x0, y - y0, tall * L.s, D, (c) => c.drawImage(im, -j.ax * z, -j.ay * z, j.w * z, j.h * z));
+  });
+  pair.classList.add('in');
+}
+
+// ---- the name ----
+let cut = 0, want = 0, slab: Piece | null = null, gold: Piece | null = null, vine: Piece | null = null, carving = 0;
+const still = document.createElement('canvas'), mask = document.createElement('canvas');
+/** room round the name's box for the log's soft shadow */
+const PAD = 30;
+function drawName() {
+  if (!slab || !L) return;
+  const D = sharp(), W = L.name.w, y0 = L.name.y, w = Math.round((W + 2 * PAD) * D), h = Math.round((y0 + L.name.h + PAD) * D), nw = Math.round(W * D), b = slabBox(W), key = `${w}x${h}|${!!vine}`;
+  if (still.dataset.k !== key) {
+    still.dataset.k = key; still.width = w; still.height = h;
+    const g = still.getContext('2d')!; g.scale(D, D); g.translate(PAD, 0); g.imageSmoothingQuality = 'high';
+    // (what it hangs from is above the screen: the vines run to its edge)
+    if (vine) for (const [u, m] of [[0.2, 1], [0.66, -1]]) { const vw = W * 0.075, vh = (vw * vine.height) / vine.width; for (let y = y0 + b.y + b.h * 0.3 - vh; y > -vh; y -= vh - 1) { g.save(); g.translate(b.x + b.w * u, y); g.scale(m, 1); g.drawImage(vine, -vw / 2, 0, vw, vh); g.restore(); } }
+    g.save(); g.shadowColor = 'rgba(10,6,2,.45)'; g.shadowBlur = 14 * D; g.shadowOffsetY = 5 * D; g.drawImage(slab, b.x, y0 + b.y, b.w, b.h); g.restore();
+    // the name as it is scored in before the knife
+    g.translate(0, y0); g.lineJoin = g.lineCap = 'round';
+    for (const [o, c] of [[0.9, 'rgba(40,18,6,.5)'], [0, 'rgba(255,236,196,.62)']] as const) for (const r of strokesAt(PLAN, W, 99)) { g.strokeStyle = c; g.lineWidth = r.width * 0.3; line(g, r.lines, o, o); }
+  }
+  if (name.width !== w || name.height !== h) { name.width = w; name.height = h; }
+  const c = name.getContext('2d')!; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, h); c.drawImage(still, 0, 0);
+  if (!gold || cut <= 0) return;
+  if (cut >= 1) { c.imageSmoothingQuality = 'high'; c.drawImage(gold, PAD * D, y0 * D, nw, (nw * gold.height) / gold.width); return; }
+  mask.width = nw; mask.height = Math.round(L.name.h * D);
+  const g = mask.getContext('2d')!; g.scale(D, D); g.lineJoin = 'round'; g.lineCap = 'butt';
+  for (const r of strokesAt(PLAN, W, cut * PLAN.end)) { g.lineWidth = r.width * 1.9; line(g, r.lines, 0, 0); }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-in'; g.drawImage(gold, 0, 0, nw, (nw * gold.height) / gold.width);
+  c.drawImage(mask, Math.round(PAD * D), Math.round(y0 * D));
+}
+function line(g: CanvasRenderingContext2D, lines: number[][], dx: number, dy: number) { g.beginPath(); for (const p of lines) { if (p.length < 4) continue; g.moveTo(p[0] + dx, p[1] + dy); for (let k = 2; k < p.length; k += 2) g.lineTo(p[k] + dx, p[k + 1] + dy); } g.stroke(); }
+let told = 0;
+/** the knife goes as far as the game is in, never faster than a hand could, and never stands quite still while it waits */
+function carve(now: number) {
+  carving = 0;
+  const dt = told ? Math.min(0.1, (now - told) / 1000) : 0; told = now;
+  want = Math.max(want, Math.min(0.94, want + dt * 0.004));
+  const next = reduced ? want : Math.min(want, cut + dt * Math.max(api.ready ? 0.34 : 0.05, Math.min(0.7, (want - cut) * 2.4)));
+  if (next > cut && (next - cut > 0.0015 || next >= want)) { cut = next > 0.999 ? 1 : next; if (!hidden) drawName(); }
+  if (cut < 1) carving = window.setTimeout(() => requestAnimationFrame(carve), 30);
+}
+const in_ = (p: number) => { want = Math.max(want, p); };
+
+// ---- the loading, one thing after the other ----
+let failed = false;
+const api: FrontApi = {
+  ready: false, pair,
+  connect(f) { doing = f; for (const x of ui.querySelectorAll('.held')) x.classList.remove('held'); said.note = ''; words(); if (!api.ready) { api.ready = true; in_(1); document.documentElement.dataset.front = 'ready'; window.dispatchEvent(new Event('sloth-front-ready')); } if (pend) { const d = pend; pend = null; f(d); } },
+  disconnect(f) { if (doing === f) doing = null; },
+  say(w) { Object.assign(said, w); if (w.muted !== undefined) st.muted = w.muted; words(); },
+  refresh() { const n = readState(safe()), same = JSON.stringify(n) === JSON.stringify(st), turned = n.world !== st.world; st = n; if (!same) { if (turned) scene(); words(); if (L) people(); } },
+  show() { hidden = false; root.style.display = ''; root.classList.remove('leave', 'quiet'); place(); ui.classList.add('in'); },
+  hide() { hidden = true; root.style.display = 'none'; },
+  leave() { root.classList.add('leave'); },
+  cover(on) { covered = on; root.classList.toggle('covered', on); },
+  live(on) { living = on; if (!on) void drawPair(); },
+  layout: () => L, state: () => st, pics: pic,
+};
+window.__front = api;
+/** the ground of the world he is in now. A new one is laid in only when it is here: till then the old one stands */
+function scene() {
+  const n = st.world, c = world(); root.style.background = `linear-gradient(${css(c.sky)} 0%, ${css(mix(c.sky, c.shade, 0.5))} 48%, ${css(c.shade)} 75%)`;
+  const way = L.way;
+  return Promise.all([pic(`w${n}-${way}`), pic(`w${n}-${way}-near`), pic('log')]).then(([a, b, l]) => { if (st.world !== n || L.way !== way) return; for (const [e, im] of [[ground, a], [near, b], [log, l]] as const) if (im) { if (e.src !== im.src) e.src = im.src; e.classList.add('in'); } });
+}
+const soonest = (p: Promise<unknown>, ms: number) => Promise.race([p, new Promise((r) => setTimeout(r, ms))]);
+const asked = new URLSearchParams(`${location.search.slice(1)}&${location.hash.slice(1)}`);
+async function open() {
+  // (an address that leads straight into a level, or a tester's gate: the picture stands, its buttons don't)
+  if (['autostart', 'fixture', 'ctest'].some((k) => asked.has(k)) || /ctest/.test(location.hash)) root.classList.add('quiet');
+  place(); words(); requestAnimationFrame(carve); const grounds = scene();
+  const names = Promise.all([piece('namelog').then((i) => { slab = i; drawName(); name.classList.add('in'); }), piece('vine').then((i) => { vine = i; drawName(); })]);
+  await soonest(Promise.all([names, grounds, piece('name').then((i) => { gold = i; })]), 9000); in_(0.08);
+  const fonts = document.fonts ? Promise.all(["400 20px 'FrontFun'", "700 16px 'FrontUi'"].map((f) => document.fonts.load(f).catch(() => 0))) : 0;
+  const kit = Promise.all([...new Set([...ui.querySelectorAll<HTMLElement>('i[data-pic]')].map((i) => i.dataset.pic!))].map(pic));
+  stands = true; const two = Promise.resolve(drawPair());
+  await soonest(Promise.all([kit, fonts]), 9000); dress(ui); ui.classList.add('in'); await soonest(two, 4000); in_(0.16);
+  people(); await soonest(Promise.all([...figs.keys()].map((k) => piece(pieceOf(k)))), 12000); in_(0.26);
+  if (!reduced) for (let i = 0; i < 9; i++) el('i', '', flies).style.animationDelay = `${-i * 1.7}s`; place(true);
+  game();
+}
+/** the game's own files: the tags the build put aside (index.html's <template id="game">), its style sheet before its code */
+function game() {
+  const t = document.getElementById('game') as HTMLTemplateElement | null, tags = t ? [...t.content.querySelectorAll('link, script')] as HTMLElement[] : [];
+  const all = tags.reduce((a, e) => a + Number(e.dataset.kb ?? 1), 0); let got = 0;
+  const hang = (e: HTMLElement) => new Promise<void>((done) => {
+    const n = document.createElement(e.tagName) as HTMLLinkElement & HTMLScriptElement; for (const a of e.attributes) n.setAttribute(a.name, a.value);
+    n.onload = () => { got += Number(e.dataset.kb ?? 1); in_(0.26 + 0.66 * (got / all)); done(); }; n.onerror = () => { if (n.tagName === 'SCRIPT') { failed = true; if (pend === 'start') { said.note = 'No connection. Tap to try again'; words(); } } done(); }; document.head.appendChild(n);
+  });
+  const code = tags.filter((e) => e.tagName === 'SCRIPT'), sheets = tags.filter((e) => e.getAttribute('rel') === 'stylesheet'), ahead = tags.filter((e) => e.getAttribute('rel') === 'modulepreload');
+  const first = Promise.all(sheets.map(hang)); ahead.forEach((e) => void hang(e)); void first.then(() => code.forEach((e) => void hang(e)));
+}
+let turn = 0;
+window.addEventListener('resize', () => { clearTimeout(turn); const go = () => { const was = L?.way; if (!hidden && place()) { if (L.way !== was) void scene(); people(); } }; go(); turn = window.setTimeout(go, 250); });
+void open();
