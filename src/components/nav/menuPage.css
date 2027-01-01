@@ -5,7 +5,9 @@
   background: linear-gradient(180deg, rgba(12, 30, 18, .3), rgba(12, 26, 16, .46)); animation: mf-in .14s ease-out both; }
 @keyframes mf-in { from { opacity: 0; } }
 .mf-card { position: relative; width: 100%; max-width: 600px; height: 100%; max-height: 900px; box-sizing: border-box; display: grid; grid-template: "tabs" auto "body" minmax(0, 1fr) "foot" auto / minmax(0, 1fr); gap: 10px;
-  border: var(--b) solid transparent; border-image: url(../../assets/ui/card.webp) 70 fill / var(--b) stretch; padding: 22px 0 0; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .45)); }
+  border: var(--b) solid transparent; border-image: url(../../assets/ui/card.webp) 70 fill / var(--b) stretch; padding: 22px 0 0;
+  /* (a plain shadow, never a filter: under one the browser lets a tap on a tab through to a card that is scrolled away, and a pop-up inside takes this card for the screen) */
+  border-radius: 18px; box-shadow: 0 12px 28px rgba(0, 0, 0, .5); }
 .mf-card.mf-small { height: auto; max-height: 100%; max-width: 480px; }
 .mf-over { z-index: 95; }
 .mf-kicker { text-align: center; font: 700 15px var(--font-ui); color: var(--gx-ink-soft); }
@@ -25,7 +27,7 @@
 .mf-corner:focus-visible, .mf-tab:focus-visible { outline: 3px solid #fff6c8; outline-offset: 1px; border-radius: 14px; }
 
 /* the tabs: painted boards, all of them in sight */
-.mf-tabs { grid-area: tabs; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; margin: 0 -4px; }
+.mf-tabs { grid-area: tabs; position: relative; z-index: 2; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; margin: 0 -4px; }
 .mf-many .mf-tabs { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .mf-many .mf-tab:last-child:nth-child(4n + 3) { grid-column: span 2; }
 .mf-tab { position: relative; min-width: 0; min-height: 62px; padding: 5px 0 4px; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; -webkit-tap-highlight-color: transparent;
@@ -82,7 +84,11 @@
 .mf-page .pm-seg button { min-height: 48px; min-width: 50px; padding: 0 12px; border-radius: 0; font-size: 15.5px; color: #5a3618; }
 .mf-page .pm-seg button + button { box-shadow: inset 1.5px 0 0 rgba(107, 68, 33, .35); }
 .mf-page .pm-seg button.on { color: #fff4d8; box-shadow: none; background: var(--gx-wood-grain), linear-gradient(180deg, #6cc04f, #3a8a2e); }
-.mf-page .pm-row { grid-template-columns: 62px 1fr 34px; font-size: 16px; }
+.mf-page .pm-row { grid-template-columns: 62px 1fr 38px; font-size: 16px; }
+.mf-page .pm-row:has(#touch-sens) { grid-template-columns: 84px 1fr 46px; }
+.mf-page .title-credit-btn { min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; justify-content: center; margin: -14px 0; }
+.mf-page .st-row-t, .mf-page .st-row-t small { overflow: visible; }
+.mf-page .st-pg span { font-size: 14px; }
 .mf-page .pm-vol { height: 52px; }
 .mf-page .pm-tile b { font-size: 17px; }
 .mf-page .pm-tile small, .mf-page .st-row-t small { font-size: 14px; }
@@ -225,3 +231,12 @@
 .sc-pop .mf-page { text-align: center; } .sc-pop .sc-pic { width: 170px; height: 140px; object-fit: contain; margin: 0 auto; display: block; border-radius: 12px; }
 .sc-pop .sc-l { font-size: 16.5px; line-height: 1.42; margin: 6px 4px; text-align: left; } .sc-pop .sc-read { margin: 12px auto 2px; display: inline-flex; align-items: center; gap: 8px; }
 @media (orientation: landscape) and (max-height: 560px) { .sc-pop .mf-page { display: grid; grid-template-columns: 180px 1fr; gap: 0 16px; align-content: start; } .sc-pop .sc-pic { grid-row: 1 / span 9; width: 180px; } }
+/* the guardian's card has the same way out as every card: the X on its corner */
+.boss-card { --b: 22px; } .boss-card > .mf-x { top: calc(-27px - var(--b) / 2); }
+/* the book's leaves: more below fades out, and the last line never does */
+.mf-page .jb-page { padding-bottom: 34px; -webkit-mask-image: linear-gradient(#000 calc(100% - 30px), transparent); mask-image: linear-gradient(#000 calc(100% - 30px), transparent); }
+
+/* ───────── the story reader's buttons, like every menu's (StoryPlayer.tsx; its pictures and their loading are not here) ───────── */
+.sp-top .ui-chip { font: 400 16px/1.15 var(--font-fun); letter-spacing: 0; text-transform: none; text-shadow: 0 1.5px 0 #3a200c, 1px 0 0 #3a200c, -1px 0 0 #3a200c; }
+.sp-foot .sp-back { font: 400 16px var(--font-fun); color: #fff4d8; text-shadow: 0 1.5px 0 #3a200c; border: 3px solid #3a200c; border-radius: 12px 16px 13px 10px; background: var(--gx-wood-grain), linear-gradient(180deg, #c99256, #9b6331 52%, #74461f); }
+.sp-foot .sp-next { font-size: 18px; }

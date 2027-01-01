@@ -8,6 +8,8 @@ import { Jump } from '../nav/Jump.tsx';
 import { SatchelPopup } from './SatchelPopup.tsx';
 import { snailUrl } from '../../game/findArt.ts';
 
+type FindKind = 'keepsake' | 'note' | 'book' | 'more';
+
 /** who a keepsake line belongs to, as the card shows it (the narrator's lines have no name) */
 const SPEAKER: Record<string, string> = { Pokey: 'Pokey', Meeca: 'Meeca', Grandfather: 'Grandfather', Dot: 'Dot' };
 
@@ -22,9 +24,11 @@ export const FindsTab: React.FC<{
   onOpenFind: (id: string) => void;
   /** the story is at its end: what was said over each keepsake at the tea table may be read */
   ended: boolean;
-}> = ({ finds, onOpenFind, ended }) => {
+  /** the kind that stands there first */
+  first?: FindKind;
+}> = ({ finds, onOpenFind, ended, first = 'keepsake' }) => {
   const [open, setOpen] = useState<string | null>(null);
-  const [kind, setKind] = useState<'keepsake' | 'note' | 'book' | 'more'>('keepsake');
+  const [kind, setKind] = useState<FindKind>(first);
   const got = (id: string) => finds.includes(id);
   const openKeep = open ? FINDS.find((f) => f.id === open) : undefined;
   const lines = openKeep ? KEEPSAKE_LINES[openKeep.id] ?? [] : [];

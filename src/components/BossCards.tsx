@@ -87,6 +87,9 @@ export const BossIntroCard: React.FC<{ levelConfig: LevelConfig; onGo: () => voi
       <GhostOnExit />
       <div className="clr-card boss-card" role="dialog" aria-label={`${crestName(key)}: the guardian`}>
         <ClrRibbon title={levelConfig.secret ? 'Secret guardian' : 'Guardian ahead'} />
+        <button type="button" className="mf-corner mf-x" onClick={onBack} aria-label="Back to the map">
+          <PaintedIcon name="close" size={26} />
+        </button>
         <div className="boss-card-pic">
           <Crest world={key} size={short ? 150 : 190} label={crestName(key)} className="boss-card-crest" />
         </div>
