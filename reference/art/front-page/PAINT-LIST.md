@@ -1,5 +1,7 @@
 # The front page: what has to be painted new, and what it costs (ART-W6, Fri 1/1/2027, 2:18 PM ET)
 
+The order itself, ready to start: order/ORDER.md. Second rough, with READ-1's and the lead's points in it: 18 upright, 19 sideways, 20 small phone.
+
 Nothing here is bought. It waits for Matt's yes. The roughs are 14 (the moment), 15 and 16; they are put together from our own paint, $0.
 
 The way: the rough goes in as the picture to follow, and the painter paints it over as ONE picture, in one light (low sun from the left),
