@@ -25,6 +25,14 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 5:11 PM, Fri 1-1: TREE A of 0.10.36 lies (ENG-W6MUD), everything but the home page
+- Accepted by the lead: board b008fc27947b1ea9f4b6772f1492b25b7a79226b (78, 25, 18 levels to 0; sheet LOOKED AT), stories d6b41d62ca2bec2cc90acad60a2e03c5811ed6e1 (58 scenes both ways LOOKED AT), pause leaf and pad 875d27b5c939366960d1f7989788e7f39b8d4613. In A besides: ENG-W6A a69ff6e4dd (MENUS e6b935c183 in it; word about 5:45), 4-4's rope line, MENUS' words.
+- B = A + FRONT, kept apart until Matt's yes to the home page.
+- Asked of the joiner: the 18 kept lists may differ from the old ones in the stamp only (4-4's words move it); storyCast.test.ts must not get weaker.
+- Open: story reader sideways covers the guardian's lower half (1-10, 5-10, Thornbark, 7-10): ENG-W6BASKET measures reader against game. "Chapters" over a two-line name plate: MENUS.
+- Later list: 6-10 upright the board touches the lives counter; one who runs at once is brushed by the board (5-1, 6-4, 3-1).
+- Speed project's "before": ENG-W6LEAF's 58-final/seconds.jsonl (worst line: everybody there 11.7 s in the middle, 38 to 40 at most).
+
 ## 4:58 PM, Fri 1-1: 0.10.35 IS LIVE; the home page is with Matt
 - Website: run 53199694375 green, gh-pages 446646a0ac "Publish 85371ac", pages build success 4:56 PM (a second, double pages run was cancelled, same hash). APK sent, test link updated. 0.10.35 is closed.
 - Home page pictures (t-art-w6 d6a4d984f3c05d1b797f7a793561f1ada1f854fb, FINAL layers) sent to Matt 4:50 PM with the question: do the two look right, and may it go into the next release? His answer is OPEN. FRONT joins nothing before his yes.
