@@ -14,7 +14,7 @@ import { generateAllLevels } from './worldsData.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { validateStage, type WindLaneRead } from './levelCheck.ts';
 import { SAFE } from './physics.ts';
-import { buildProtoStage } from './protoStage.ts';
+import { buildProtoStage } from './oldStages.ts';
 import type { LevelConfig } from './types.ts';
 
 const cfg = (): LevelConfig => ({ ...generateAllLevels().find((l) => l.id === '4-2')!, unlocked: true });

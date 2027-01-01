@@ -129,7 +129,7 @@ const figGrace = () => RULES.wayOn.stuckSecs;
 /** the objectives whose goal is a count (engine.ts isQuotaType); every other stage's goal is the shrine */
 const QUOTA_TYPES = new Set(['harvest', 'purge', 'relic_hunt', 'rescue', 'gauntlet']);
 import { buildRoll } from './eraRoll.ts';
-import { STAGE_SECONDS } from '../../src/game/protoStage.ts';
+import { STAGE_SECONDS } from '../../src/game/oldStages.ts';
 import { sampleRoute } from './beats.ts';
 import { towerCorners, towerRoutePts } from './towerRoute.ts';
 import type { Stage } from './stages.ts';

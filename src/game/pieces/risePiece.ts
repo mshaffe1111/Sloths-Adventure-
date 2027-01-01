@@ -697,7 +697,11 @@ if (this.thrown) {
         if (host.t - this.knockedAt > 0.4 && this.row.floors[f - 1].up >= RISE.high && hiddenIn(this.row, f) >= 0) this.crumbs(f, hiddenIn(this.row, f));
         // (solid rock: that line has no more for him)
         if (this.thrown && this.solid(f, c) && this.run.cold !== c) { this.run.cold = c; if (f === this.row.seat) this.wakes(host); if (this.stakes && !host.easy) this.light(host, c, f - 1); else sound.playHiss(1); }
-        if (host.t - this.knockedAt > 0.4) { this.say(host, 'bump', f, c); this.bump.set(`${f}:${c}`, 0.01); sound.playKnock(); }
+        if (host.t - this.knockedAt > 0.4) {
+          this.say(host, 'bump', f, c); this.bump.set(`${f}:${c}`, 0.01); sound.playKnock();
+          // (black rock holds: a puff of its dust where his head was, and no crumbs, those are what gives: the lead, 12-29)
+          if (this.solid(f, c)) for (const d of [-18, 18]) host.dust?.(p.x + d, Y + RISE.thick + 10);
+        }
         this.knockedAt = host.t;
       }
       p.x = q.x; p.y = q.y; p.vx = q.vx; p.vy = q.vy;

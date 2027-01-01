@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { drawBankArt, protoArtReady, stripSpan } from './protoArt.ts';
 import { warmGround } from './groundPaint.ts';
-import { buildProtoStage } from './protoStage.ts';
+import { buildProtoStage } from './oldStages.ts';
 import { generateAllLevels } from './worldsData.ts';
 import type { Platform } from './types.ts';
 

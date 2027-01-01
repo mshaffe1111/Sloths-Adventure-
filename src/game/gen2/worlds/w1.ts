@@ -1,7 +1,7 @@
 /**
  * gen2/worlds/w1 — World 1's kit on gen2, as a chunk pool (CHUNK-POOL-BRIEF.md step 2, the engine-core porter, 11-05).
  *
- * HARVEST, not content: every section here is cut from a live stage on main (old 1-1, protoStage.ts buildPlan '1-1' and w1Sections.ts
+ * HARVEST, not content: every section here is cut from a live stage on main (old 1-1, oldStages.ts buildPlan '1-1' and w1Sections.ts
  * '1-1'; old 1-3's non-combat stretches, w1Sections.ts '1-3' less its snakes), keeping the old builders' own numbers (cited per
  * section). The designer rates, phases and tags them, and adds new sections from the rulebook kit so 1-1 is not old 1-1 reshuffled.
  * `rating` and `phases` here are the porter's first reading of the old stage, for the designer to rule.

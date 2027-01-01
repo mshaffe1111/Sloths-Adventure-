@@ -5,7 +5,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';
-import { buildProtoStage, HAND_STAGES } from './protoStage.ts';
+import { HAND_STAGES } from './protoStage.ts';
+import { buildProtoStage } from './oldStages.ts';
 import { w4Normal, W4_NORMAL } from './w4Normal.ts';
 import { validateStage } from './levelCheck.ts';
 import { idleTime } from './zones.ts';

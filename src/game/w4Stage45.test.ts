@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildProtoStage, EXPERT_SECONDS, G, HAND_STAGES } from './protoStage.ts';
+import { G, HAND_STAGES } from './protoStage.ts';
+import { buildProtoStage, EXPERT_SECONDS } from './oldStages.ts';
 import { validateStage } from './levelCheck.ts';
 import { CAP } from './capuchin.ts';
 import { inFall } from './waterfalls.ts';
