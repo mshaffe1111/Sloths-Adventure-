@@ -7,7 +7,7 @@
  * Pure numbers; pieces/bentTreePiece.ts runs it.
  */
 import { PHYS } from './physics.ts';
-import type { ThumbReader } from './thumbs.ts';
+import { KEY_THUMB, KeyPresses, type KeysHeld, type ThumbReader } from './thumbs.ts';
 
 export interface BentTreeRow {
   /** its foot */
@@ -168,6 +168,8 @@ export function bendFor(row: BentTreeRow, dx: number, up: number, most = 1 + add
   return null;
 }
 
+/** an arrow bends it so fast (full bends a second): slower than what wakes who sleeps at its foot (SOFT.rate) */
+export const KEYS = { rate: 0.9 } as const;
 /** ONE THUMB PULLS, from wherever it lies; a second finger is not looked at */
 export class PullThumb implements ThumbReader {
   private id: number | null = null;
@@ -183,12 +185,29 @@ export class PullThumb implements ThumbReader {
   /** how long the full bend is for THIS thumb, from where it came down and the way it pulls: BENT.pull, or what it has to the edge */
   full(dx: number, dy: number): number {
     const len = Math.hypot(dx, dy), g = this.glass;
-    if (!g || len < 1) return BENT.pull;
+    if (!g || len < 1 || this.id === KEY_THUMB) return BENT.pull;
     const to = (at: number, d: number, size: number) => (d < 0 ? at / -d : d > 0 ? (size - at) / d : Infinity) * len;
     return Math.max(BENT.least, Math.min(BENT.pull, Math.min(to(this.x0, dx, g.w), to(this.y0, dy, g.h)) - BENT.edge));
   }
-  down(id: number, x: number, y: number, t: number) { if (this.id !== null) return; this.id = id; this.x0 = x; this.y0 = y; this.t0 = t; this.dx = this.dy = this.wide = 0; }
+  /** (a finger takes it from the keys) */
+  down(id: number, x: number, y: number, t: number) { if (this.id !== null && this.id !== KEY_THUMB) return; this.id = id; this.x0 = x; this.y0 = y; this.t0 = t; this.dx = this.dy = this.wide = 0; }
   move(id: number, x: number, y: number) { if (id !== this.id) return; this.dx = x - this.x0; this.dy = y - this.y0; this.wide = Math.max(this.wide, Math.hypot(this.dx, this.dy)); }
   up(id: number, t: number) { if (id !== this.id) return; this.id = null; if (t - this.t0 <= BENT.slip.ms && this.wide < BENT.slip.px + 1) this.tapped = true; else this.let = { dx: this.dx, dy: this.dy, full: this.full(this.dx, this.dy) }; this.dx = this.dy = 0; }
-  reset() { this.id = null; this.let = null; this.tapped = false; this.dx = this.dy = 0; }
+  reset() { this.id = null; this.let = null; this.tapped = false; this.dx = this.dy = this.goes = 0; this.pressed.reset(); }
+  /** THE KEYS (ENG-W6MUD): an arrow held bends it that way, more and more, and let go of it stays so; the other arrow brings it back, and over; Jump lets go. On a straight tree Jump is a tap */
+  keys(h: KeysHeld, dt: number) {
+    const q = this.pressed.since(h, dt);
+    if (q.jump) {
+      if (this.id === null) this.tapped = true; else if (this.id === KEY_THUMB) { this.id = null; this.let = { dx: this.dx, dy: 0, full: BENT.pull }; this.dx = 0; }
+      this.goes = 0; return;
+    }
+    if (q.left) this.goes = -1; else if (q.right) this.goes = 1; else if (!(this.goes < 0 ? h.left : h.right)) this.goes = 0;
+    if (!this.goes || (this.id !== null && this.id !== KEY_THUMB)) return;
+    // (from as little as the tree feels; and nothing in between as it goes over to the other side)
+    if (this.id === null) { this.id = KEY_THUMB; this.dx = this.dy = 0; }
+    const x = this.dx + this.goes * KEYS.rate * (BENT.pull - BENT.dead) * dt;
+    this.dx = Math.abs(x) < BENT.dead ? this.goes * BENT.dead : Math.max(-BENT.pull, Math.min(BENT.pull, x));
+  }
+  private goes: -1 | 0 | 1 = 0;
+  private readonly pressed = new KeyPresses();
 }
