@@ -1,3 +1,18 @@
+# ENG-W6A: turnover, Fri 1-1, 6:49 PM ET: the small version, and How to Play page by page (for 0.10.36)
+**The hash to take:** a69ff6e4ddde43a33045167f38562872c65ce8e0, on main 85371ac5ba (0.10.35) and MENUS' e6b935c183. ENG-W6MUD has it in the trial 7cd17cae3d. The tip of `t-eng-w6a` above it carries only papers.
+**In it**
+- The small version: the scenery's odd-sided strips come from the browser's own rounded-up half, and a cut in play waits for its strip; the old Pokey's two sheets and all that drew from them are out. On top of 0.10.35's cut 2 the tap opens the level 0.3 to 1.5 s sooner at CPU x4, 0.8 s on average (first-paint/REPORT.md).
+- Cut 1 of front-24s: a page of How to Play asks for its own pictures when it is opened or next in line, never the whole book; a box shows a running Pokey until its scene is in. A new player who skips the story has 1-1's card open 7.6 s sooner at 1.6 Mbit/s, 3.7 s at 10 (front-24s/REPORT.md).
+**Dropped:** ready-made copies of every sheet. They won 0.1 s and took up to 160 MB.
+**Checked on that hash:** clip check in both letterings, keyboard, buildcheck, draw check 80 of 80, the tour of How to Play (210 screens; every page looked at, upright and sideways), chunkcheck, artcheck, knowncheck, generality, types. The touched tests: 198 of 200 green at the first run; the test link's build and the seed list went red because my disk was full ("no space left", "unable to write file"). The first is green again with room; the seed list's repeat was stopped for 0.10.36's shares, and share 4 has it. Five newer ones of MENUS' green too.
+**On the trial 7cd17cae3d:** share 7, 228 of 228 green; roadmapcheck and timecheck on the full history PASS; the store build passes.
+**Not done:** a real phone.
+**Where it meets FRONT:** src/components/title/pairLife.ts loses FRONT's old loadSheet (it loses half of cut 2 otherwise), tools/perf/clipcheck.mjs needs both sides, the last test of titleGo.test.ts asks for FRONT's way.
+**Next, when the lead calls the speed project:** cut 2 of front-24s first (the first screens in a file of their own). The plan for the one page of five waits: PLAN-five-waits.md. Cut 3 only if the numbers ask for it.
+**Learned:** two tests set up a whole tree or build of their own (seedlist 4.7 GB, the test link's 220 MB): have 8 GB free before a long list, and read a red there for "no space" first. The joiner's run-share.sh takes node_modules from the folder it stands in: run from a worktree without them, every test that builds goes red.
+
+---
+
 # ENG-W6A: turnover, Thu 12-31, 7:28 PM ET: the wait from the tap to the level
 **The start of the rolled stages** (below) is in 0.10.33. **Now:** first-paint/REPORT.md, the split and two cuts.
 - **Cut 2 is built:** 9e6ae2dfe85c7b1d631df0db5d71d0ab68a7f6ac (one commit, 3ff9ec1448). Not in 0.10.34; the first row of the release after, with cut 1. Keep it as it is.
