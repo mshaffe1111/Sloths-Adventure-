@@ -25,6 +25,13 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 3:49 PM, Fri 1-1: THE GROUP PICTURE (27 to 30, t-art-w6 33750b2f9d0cf550b2f23b34754279c5da237c72): nearly there
+- Lead's rulings: one valley for the group picture (the worlds stay behind the menus); whoever he has not met is not there; dragon and giant far off from day one; flower a bud and the General on his hill until 10-10.
+- To cure before Matt sees it: square shadow round the board (24 too), whole teapot, eagle's face behind leaves (28), loose tail tip. Then one ground + one layer per friend for FRONT.
+- FRONT: t-front 0d3d43c88 is the page without the painting (checks run on a clean copy); the swing's frames LOOKED AT: hold together. To cure: crocodile looks cut out at 667x375 and on the tallest phone.
+- The pause leaf (live, every level) loses a tap while another finger is on the glass or just after a flick: ENG-W6MUD cures it (tapLift.ts), 0.10.36.
+- 0.10.35: run 53192008644: 32 of 45 green, none red; plain clip check runs at REL-52 (about 3:50) and ENG-W5G (slow). Both green, then the merge question to Matt.
+
 ## 3:33 PM, Fri 1-1: THE PAINTING STANDS ON THE REAL PAGE (FRONT, scratch copy, t-front fb664e4ccb19b20b31134309ee71a78fb49a9d93; nine sizes LOOKED AT by the lead: good)
 - To cure (told FRONT): crocodile cut on tall phones, hands cut at the bottom sideways, giant's eye covered at 667x375, mirrored leaves. Wanted: the swing as film frames. One hash only after Matt's yes.
 - Menus sideways looked at too: good; three small ones sent (journal's height, Dot cut on the satchel, pause scrolls). ENG-W9HEAT: the board covers Pokey in 1-1 as well at 360x640; engine cure for all levels, hash about 4:05.
