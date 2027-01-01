@@ -70,8 +70,8 @@ function turnOf(L: Lists, id: string): (i: number) => number {
 export function inOrder(L: Lists, id: string, set: 'normal' | 'easy' = difficulty()): string[][] {
   const g = (L.levels[id] ?? []).map((q) => q.map((i) => L.files[i]).filter(Boolean)), open = g[set === 'easy' ? 1 : 0] ?? [], other = [...(g[2] ?? []), ...(g[set === 'easy' ? 0 : 1] ?? [])].filter((f, i, all) => !open.includes(f) && all.indexOf(f) === i);
   const when = turnOf(L, id), rank = new Map(L.files.map((f, i) => [f, when(i) * 1e4 + (L.rank?.[i] ?? 0) + placeOf(L, i, id.split('-')[0])])), play = (f: string) => !music(f) && !idle(f) && !soon(f), drawn = new Set([...(L.levels[id]?.[3] ?? []), ...(L.levels[id]?.[4] ?? [])].map((i) => L.files[i])), story = new Set(L.files.filter((f, i) => (L.rank?.[i] ?? 0) >= AFTER && !drawn.has(f)));
-  const first = open.filter((f) => play(f) && !story.has(f)), all = [...open, ...other];
-  return [first.map((f, i) => [f, i] as const).sort(([f, i], [q, k]) => rank.get(f)! - rank.get(q)! || i - k).map(([f]) => f), [...all.filter(soon).sort((f, q) => soonAt(f) - soonAt(q)), ...all.filter(music)], [...other.filter((f) => play(f) && !story.has(f)), ...all.filter((f) => play(f) && story.has(f))], all.filter(idle)];
+  const nr = new Map(L.files.map((f, i) => [f, i])), worth = (f: string) => L.rank?.[nr.get(f)!] ?? 0, first = open.filter((f) => play(f) && !story.has(f)), all = [...open, ...other];
+  return [first.map((f, i) => [f, i] as const).sort(([f, i], [q, k]) => rank.get(f)! - rank.get(q)! || i - k).map(([f]) => f), [...all.filter(soon).sort((f, q) => soonAt(f) - soonAt(q)), ...all.filter(music)], [...other.filter((f) => play(f) && !story.has(f)), ...all.filter((f) => play(f) && story.has(f)).sort((f, q) => worth(f) - worth(q)) /* (a talk's own, in their order: fileRank.ts) */], all.filter(idle)];
 }
 
 /** the files that are in (or on their way) this session, by name */

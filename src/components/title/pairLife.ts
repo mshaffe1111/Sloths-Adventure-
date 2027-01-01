@@ -6,6 +6,7 @@
  * The idles are fetched after the game and after what a new player needs next (TitleScreen.tsx); a moment's sheet a few seconds before it
  * plays. Only the idles and one moment are ever held decoded, and none behind a stage (letPairGo).
  */
+import { holdSheet } from '../../game/heldSheet.ts';
 import { dropWhenHeld, lineIdle, lineTaken } from '../../audio/line.ts';
 import { front } from '../../front/link.ts';
 import { GROUP } from '../../front/layout.ts';
@@ -39,13 +40,9 @@ interface LiveCast {
 type Pic = HTMLImageElement | ImageBitmap;
 function loadSheet(url: string, done: (pic: Pic | null) => void) {
   // (a level opens while it is still coming: the line is the level's, audio/line.ts)
-  let isIn = () => {};
-  const pic = loadImage(url, (im) => {
-    isIn();
-    if (!im || typeof createImageBitmap !== 'function') return done(im);
-    createImageBitmap(im).then(done, () => done(im));
-  });
-  isIn = dropWhenHeld(() => { if (!pic.complete) pic.src = ''; });
+  // (made from its file, away from the main thread, heldSheet.ts: made from an <img> it was unpacked on it, and a moment's sheet did so after his tap, 0.6 s of the start)
+  const stop = new AbortController(), isIn = dropWhenHeld(() => stop.abort());
+  holdSheet(url, (s) => { isIn(); done(s); }, () => { isIn(); done(null); }, stop.signal);
 }
 let pokey: LiveCast | null = null;
 let meeca: LiveCast | null = null;

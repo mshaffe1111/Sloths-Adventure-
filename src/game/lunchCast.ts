@@ -181,7 +181,7 @@ export class Leaps implements GuardRound {
     if (this.does === 'leaps') {
       const T = this.t, high = this.to.up, k = T < LEAP.up ? 1 - (1 - T / LEAP.up) ** 2 : T < LEAP.up + LEAP.hangs ? 1 : 1 - ((T - LEAP.up - LEAP.hangs) / LEAP.down) ** 2; this.top = Math.max(0, high * k); this.out = Math.max(LEAP.low, this.top - 96);
       if (this.stab && T >= LEAP.up && !this.missed) { sound.playHitImpact(false); this.missed = true; this.here = 0; tell.got(); tell.cue(`jack ${this.at + 1}`); if (this.at < TOP) { this.at++; this.away = !this.easy; this.free = Math.min(LEAP.most, this.at); this.swing(this.away ? { x: JACK[this.at].x, up: AWAY } : JACK[this.at], LEAP.hangs); } else { this.last = 0; return; } }
-      if (!this.stab && !this.missed && this.top > 40 && Math.abs(h.x - this.x) < LEAP.half && POOL.y - h.y < this.top && POOL.y - h.y > this.top - 190 && !this.under(h)) { this.missed = true; if (tell.missed(this.x, this.kind) === 'heart') this.paid++; this.here++; this.shown = 0; if (this.here >= LUNCH.most) tell.help(true); }
+      if (!this.stab && !this.missed && this.top > 40 && Math.abs(h.x - this.x) < LEAP.half && POOL.y - h.y < this.top && POOL.y - h.y > this.top - 190 && !this.under(h)) { this.missed = true; if (tell.missed(this.x, this.kind) === 'heart') this.paid++; this.here++; this.shown = 0; if (this.here >= LUNCH.most && this.clock - this.asked > LUNCH.asks) { this.asked = this.clock; tell.help(true); } }
       if (T >= LEAP.up + LEAP.hangs + LEAP.down) { this.does = 'flat'; this.t = 0; this.top = 0; if (this.away && !this.stab && --this.free <= 0) { this.away = false; this.swing(JACK[this.at]); } if (!this.stab && !this.missed) tell.cue('nobody'); } return;
     }
     this.out += (30 - this.out) * Math.min(1, dt * 8); if (this.t >= LEAP.flat) { this.does = 'waits'; this.t = 0; this.rest = LEAP.rest[S]; }
@@ -194,6 +194,7 @@ export class Leaps implements GuardRound {
     const o = this.lift; if (!o) return false; p.swim = undefined; /* (still a swimmer, the water had him back the moment he stood) */ o.t += 1 / 30; const u = Math.min(1, o.t / 0.7), y1 = POOL.y - this.c.roots[0].up; p.x = o.x0 + (o.x1 - o.x0) * u; p.y = POOL.y - 2 + (y1 - POOL.y + 2) * u - 60 * Math.sin(Math.PI * u); p.vx = 0; p.vy = 0; p.grounded = u >= 1; if (u >= 1) { p.y = y1; this.lift = null; } return true;
   }
   rests(dt: number) { this.clock += dt; this.t += dt; this.swung += dt; this.last += dt; if (this.does !== 'leaps' && !(this.scene && !this.scene.over)) this.out += (LEAP.out - this.out) * Math.min(1, dt * 2.5); }
+  /** Flicker's help was asked for last at: who stood there heard it after every leap, 15 times in a minute (12-31); as in the other two courses */ private asked = -99;
   /** had at this place so often; and s since the fruit last swung to be seen */ here = 0; /** and so many hearts this course has had of him */ paid = 0; private get kind() { return this.here >= LUNCH.most || this.paid >= LUNCH.all; } shown = 9;
   /** s since he got it at last (NaN: not yet). While he is let down Pokey goes a little aside on the bough; and then he hangs from it: there is only the one chair */
   last = NaN; side: 1 | -1 = 1; get hangs() { return this.last > LEAP.chair; }

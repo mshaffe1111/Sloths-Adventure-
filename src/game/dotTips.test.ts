@@ -17,7 +17,7 @@ import { lessonDotLine, lessonsSeen } from './lessons.ts';
 import { hearTipsAgain } from './dotMemory.ts';
 import { resetProgress } from './saveFile.ts';
 import { KitPlay } from './puzzlePlay.ts';
-import { buildProtoStage } from './protoStage.ts';
+import { buildProtoStage } from './oldStages.ts';
 import { generateAllLevels } from './worldsData.ts';
 
 const line = (key: string, text: string, o: Partial<GuideLine> = {}): GuideLine => ({ key, text, kind: 'info', who: 'Dot', source: 'engine', ...o });

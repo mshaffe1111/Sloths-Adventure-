@@ -20,6 +20,16 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.35',
+    date: '2027-01-01',
+    title: 'Quick feet',
+    items: [
+      'The front page fits short screens now.',
+      'Stages open a little faster. My feet hardly cool off.',
+      'After a guardian, everybody is on time for the talk. Even me.',
+    ],
+  },
+  {
     version: '0.10.34',
     date: '2027-01-01',
     title: 'Lunch is served',

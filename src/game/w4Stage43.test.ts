@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildProtoStage, HAND_STAGES, stageSeconds } from './protoStage.ts';
+import { HAND_STAGES } from './protoStage.ts';
+import { buildProtoStage, stageSeconds } from './oldStages.ts';
 import { buildWaterfallSteps, DRY_STEPS, POOL, ROCK_TIP, ROCK_WARN, SURGE_CLIMB, WET, type FallInfo } from './w4Stage43.ts';
 import { W4Play } from './w4Play.ts';
 import { validateStage } from './levelCheck.ts';

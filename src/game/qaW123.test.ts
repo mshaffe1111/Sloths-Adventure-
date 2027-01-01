@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { buildW2Stage, ISLAND_TOP } from './w2Stages.ts';
 import { w2Picks } from './w2Sections.ts';
 import { RealPlay, levelConfig } from './realPlay.ts';
+import './oldStages.ts'; // (the old rolled 3-3's builder, for the test that plays it)
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { TOWER } from './gen2/tower.ts';
 import { setDifficulty } from './difficulty.ts';

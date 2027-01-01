@@ -9,7 +9,7 @@ import '../headlessDom.ts';
 import { builtOnArcs, JUDGED, linkArcs } from './reach.ts';
 import { validateAsJudged, validateStage } from '../levelCheck.ts';
 import { finishReach } from '../stageGenerator.ts';
-import { buildProtoStage } from '../protoStage.ts';
+import { buildProtoStage } from '../oldStages.ts';
 import { generateAllLevels } from '../worldsData.ts';
 import { provenSeeds, buildPlayStage } from './seedList.ts';
 import { w1World } from './worlds/w1.ts';

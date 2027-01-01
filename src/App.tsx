@@ -30,7 +30,7 @@ import { WorldMap } from './game/../components/WorldMap.tsx';
 import { TitleScreen } from './game/../components/TitleScreen.tsx';
 import { letTitleGo } from './components/title/TitleScene.tsx';
 import { StoryPlayer } from './game/../components/StoryPlayer.tsx';
-import { INTRO_PANELS, WORLD_GATE, WORLD_MID, WORLD_STORIES, bossPanels, bossSpeaksFirst, thornbarkPanels } from './game/story.ts';
+import { INTRO_PANELS, WORLD_GATE, WORLD_MID, WORLD_STORIES, bossPanels, bossSpeaksFirst, talkAfter, thornbarkPanels } from './game/story.ts';
 import { MEMORIES, endTagPanels, finalePanels, loadMemories, nextAfterBoss, saveMemories, withMemory, type MemoryId } from './game/storyChapters.ts';
 import { WORLDS_DATA } from './game/worldsData.ts';
 import { StatusModals } from './game/../components/StatusModals.tsx';
@@ -1446,11 +1446,7 @@ export default function App() {
       {/* Boss defeated */}
       {screen === 'boss_defeat' && (
         <StoryPlayer
-          panels={
-            activeLevel.secret
-              ? thornbarkPanels('defeat')
-              : bossPanels(activeLevel.worldIndex, 'defeat', (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName)
-          }
+          panels={talkAfter(activeLevel, (WORLDS_DATA[activeLevel.worldIndex - 1] || WORLDS_DATA[0]).bossName)}
           finishLabel="Onward"
           onFinish={() => {
             if (activeLevel.worldIndex === 10 && activeLevel.miniIndex === 10) {

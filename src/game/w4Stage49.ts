@@ -23,7 +23,8 @@
  * back up the near side: a miss costs a climb, never a life. Built from y = 0 upward (up is negative) and shifted down at the end.
  */
 import { fixPickups } from './flowerReach.ts';
-import { heartsAtFlags, stageSeconds, stream, type LeafCover, type ProtoExtras, type StageHint } from './protoStage.ts';
+import { stream, type LeafCover, type ProtoExtras, type StageHint } from './protoStage.ts';
+import { heartsAtFlags, stageSeconds } from './oldStages.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import { BLOW_OFF, type Capuchin } from './capuchin.ts';
 import { reachGlide, reachJump } from './physics.ts';
