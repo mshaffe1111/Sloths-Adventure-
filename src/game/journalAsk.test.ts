@@ -29,6 +29,13 @@ test('a new player\'s three pages ask for the forest, the ground, Pokey and the 
   assert.deepEqual(got.filter((u) => !/^(w1c-mid|hero-standard|props-atlas|goldsnake-(head|sleep|wake))\.webp$/.test(u)), []); assert.ok(got.length >= 6, got.join(' '));
 });
 
+test('the page that is opened brings its own pictures, then the next one its own, each by name, and never the whole book', () => {
+  // (nothing else has been asked for yet but the three pages above)
+  const asks = (id: DemoId) => of(() => askScene(id)).sort();
+  assert.deepEqual(asks('double'), []); assert.deepEqual(asks('sit'), ['w5-props.webp']); assert.deepEqual(asks('knock'), ['sentry-anim-0.webp', 'sentry-anim-1.webp']);
+  const rest = ids.flatMap(asks); assert.ok(rest.length >= 17, `${rest.length} files more in the rest of the book`);
+});
+
 test('asked once, a page asks for all it will ever draw: played through at every moment while nothing has come yet, it asks for nothing more', () => {
   for (const id of ids) { askScene(id); const more = of(() => { const g = ctx(); for (let k = 0; k < 240; k++) drawScene(g, id, (SCENE_LEN[id] * k) / 240, 3 + (SCENE_LEN[id] * k) / 240); }); assert.deepEqual(more, [], id); }
 });

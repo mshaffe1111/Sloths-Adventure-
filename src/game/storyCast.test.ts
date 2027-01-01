@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { StoryPanel } from './story.ts';
+import type { DemoId } from './movesJournal.ts';
 
 // (the bundler's import.meta.glob, answered from the folder itself, as tools/inspect/waitedFor.ts does)
 const g = globalThis as Record<string, unknown>;
@@ -128,7 +129,9 @@ test('a painting that does not come holds nobody up for good, a story that close
 });
 test('a new player\'s prologue is fetched behind the title: its painting, then whoever is in its first two pictures; the short how-to before it brings nothing of the book\'s other worlds', () => {
   assert.deepEqual(openingFiles(prologue2()), ['w1-day.webp', ...castOf(prologue2()).map((c) => `${c}.webp`)]);
-  files = []; openBook(); for (const id of ['run', 'jump', 'punch'] as const) askScene(id); const few = files.length; assert.ok(few > 0); assert.ok(!files.some((f) => /^(w[4-9]|sentry|mum|crack|thread)/.test(f)), files.join()); askScene('sit'); askScene('knock'); assert.ok(files.length > few, 'and it is asked: a page of another world brings its own');
+  // (the three pages a new player sees, each by the names of what it brings; the other pages, and the whole book: journalAsk.test.ts)
+  files = []; openBook(); const asks = (id: DemoId): string[] => { const n = files.length; askScene(id); return files.slice(n).sort(); };
+  assert.deepEqual(asks('run'), ['hero-standard.webp', 'props-atlas.webp', 'w1c-mid.webp']); assert.deepEqual(asks('jump'), []); assert.deepEqual(asks('punch'), ['goldsnake-head.webp', 'goldsnake-sleep.webp', 'goldsnake-wake.webp']);
 });
 test('one story opens once, however often the page hands it in as a new list (App.tsx makes one at every redraw: the talk after 9-10 opened twice); and who has had no look before his time was up asks for the rest all the same', async () => {
   const { sameStory } = await import('./storyOpening.ts'), { bossPanels } = await import('./storyBosses.ts'), a = bossPanels(9, 'defeat', 'x'), b = bossPanels(9, 'defeat', 'x'); assert.notEqual(a, b); assert.ok(sameStory(a, b)); assert.ok(!sameStory(a, bossPanels(7, 'defeat', 'x'))); assert.ok(!sameStory(a, a.slice(1)));
