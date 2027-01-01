@@ -82,6 +82,7 @@ import { GLOWWORM_URL } from '../../game/lampArt.ts';
 import { COACH_TEXT } from '../CoachOverlay.tsx';
 import { fadeCovered, measurePieces, type FadePiece } from '../hud/seeThrough.ts';
 import { DOT_PERCH_FRAMES, DOT_PERCH_URL, TAIL_H, TAIL_W, drawBubble, perchArtReady, perchStyle, pieceStyle, useHudArt, type PerchPose } from '../hud/painted.tsx';
+import { useTapLift } from '../tapLift.ts';
 import './dotGuide.css';
 
 warmDot();
@@ -713,12 +714,12 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     e.stopPropagation();
     skipDown.current = true;
   };
-  const onSkip = (e: React.MouseEvent) => {
+  const onSkip = (e: React.TouchEvent | React.MouseEvent) => {
     e.stopPropagation();
     e.preventDefault();
     const shownMs = performance.now() - skipAt.current;
     // (a click with no pointer behind it, detail 0, is a key: Enter or Space on the focused button)
-    if (!skipTapCounts(shownMs, skipDown.current, e.detail === 0)) {
+    if (!skipTapCounts(shownMs, skipDown.current, e.type === 'click' && e.detail === 0)) {
       recorder.event('skipIgnored', `${(shownMs / 1000).toFixed(1)}s${skipDown.current ? '' : ' not down here'}`);
       return;
     }
@@ -729,6 +730,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     run.queue.clear((l) => !helpAllows(l, 'quiet', run.seen, run.storyOn), run.clock, true);
     setToast({ x: run.lastBx, y: run.lastBy, n: performance.now() });
   };
+  const skipLift = useTapLift<HTMLButtonElement>(onSkip);
   useEffect(() => {
     if (!toast) return;
     const t = window.setTimeout(() => setToast(null), SKIP_DONE_MS + 300);
@@ -2077,11 +2079,12 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
               <button
                 type="button"
                 className={`dg-skip${skipArmed ? '' : ' unarmed'}`}
-                onClick={onSkip}
+                {...skipLift}
                 onPointerDown={onSkipDown}
                 onPointerUp={swallow}
+                onTouchStartCapture={skipLift.onTouchStart}
                 onTouchStart={cardTouch(-1, true)}
-                onTouchEnd={swallow}
+                onTouchEnd={(e) => { swallow(e); skipLift.onTouchEnd(e); }}
                 onMouseDown={swallow}
                 aria-label="Skip tips: Dot only speaks when she must"
               >
