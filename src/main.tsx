@@ -6,6 +6,7 @@ import { checkForUpdate, markUpdateAvailable } from './game/updates.ts';
 import { armFullscreen } from './game/fullscreen.ts';
 import { browserStore } from './game/saveFile.ts';
 import { moveStoredStoryFlags } from './game/storyFlags.ts';
+import { afterPrologue } from './game/nextFiles.ts';
 
 // a game saved by 0.9.6 or before keeps its story flags in the old shape: move them once, before anything reads them (storyFlags.ts)
 try {
@@ -36,7 +37,8 @@ if (import.meta.env.PROD && import.meta.env.VITE_STORE_BUILD !== '1') {
     if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then((r) => r?.update()).catch(() => {});
   };
   // the offline store is asked for once the front page is the player's (it brings the whole game, and would share the line with the page)
-  const keep = () => void navigator.serviceWorker?.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL }).catch(() => {});
+  // ... and a new player's prologue is in, or 20 s have gone (ENG-W6LEAF, FRONT)
+  const keep = () => void afterPrologue().then(() => navigator.serviceWorker?.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })).catch(() => {});
   if (window.__front && !window.__front.ready) window.addEventListener('sloth-front-ready', keep, { once: true });
   else keep();
   if ('serviceWorker' in navigator) {

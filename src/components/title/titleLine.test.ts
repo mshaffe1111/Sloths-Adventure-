@@ -39,7 +39,8 @@ test('strips still on their way as a level opens stop, are asked for anew by the
 });
 test('and it asks for nothing new while a level has the line, before his tap or after it: it stands on under the card', () => {
   const of = (f: string) => readFileSync(new URL(f, import.meta.url), 'utf8'), pair = of('./pairLife.ts'), scene = of('./TitleScene.tsx');
-  assert.equal(pair.match(/lineTaken\(\)/g)?.length, 2, 'the pair\'s moments; their own picture'); assert.match(pair, /lineIdle\(20000\)\.then\(\(\) => \{ may = true; \}\)/, 'and their idles after everything a level or the story asks for');
+  assert.equal(pair.match(/lineTaken\(\)/g)?.length, 2, 'the pair\'s moments; their own picture'); assert.match(pair, /afterPrologue\(\)\.then\(\(\) => lineIdle\(20000\)\.then\(\(\) => \{ may = true; \}\)/, 'and their idles after a new player\'s prologue, and everything a level or the story asks for');
+  assert.match(of('../../main.tsx'), /const keep = \(\) => void afterPrologue\(\)\.then\(\(\) => navigator\.serviceWorker\?\.register\(/, 'the offline store too: it brings the whole game');
   assert.ok(!/lineAhead/.test(pair + scene)); assert.ok(!/worldOf\((?!world\)|n: number\))/.test(scene), 'a menu asks for its own world and no other');
   assert.equal(lineTaken(), false); const go = holdLine(); assert.equal(lineTaken(), true, 'he has tapped'); go(); assert.equal(lineTaken(), false); lineAhead(true); assert.equal(lineTaken(), true, 'fetched ahead'); lineAhead(false);
 });

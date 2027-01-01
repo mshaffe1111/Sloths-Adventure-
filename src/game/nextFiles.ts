@@ -120,6 +120,8 @@ const sleep = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
 let tell: () => void = () => {}, told = new Promise<void>((r) => { tell = r; });
 /** resolves once a new player's prologue is in (fetchNext's `before`), at once where there is nothing to fetch, and as he taps: the front page's big clips come after it (FRONT, 1-1) */
 export const prologueIn = (): Promise<void> => told;
+/** ... or after `ms`, whatever became of it */
+export const afterPrologue = (ms = 20000): Promise<void> => Promise.race([told, sleep(ms)]);
 /** there is none to wait for (any more) */
 export const noPrologue = (): void => tell();
 /**

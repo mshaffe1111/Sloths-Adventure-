@@ -8,6 +8,7 @@
  */
 import { holdSheet } from '../../game/heldSheet.ts';
 import { dropWhenHeld, lineIdle, lineTaken } from '../../audio/line.ts';
+import { afterPrologue } from '../../game/nextFiles.ts';
 import { front } from '../../front/link.ts';
 import { GROUP } from '../../front/layout.ts';
 import { lit, shadow } from '../../front/light.ts';
@@ -153,8 +154,8 @@ export function playPair(calm: () => boolean): () => void {
   const own = sceneOf(api.state()).pair;
   if (own) return playLoop(api, calm);
   let tick = 0, t0 = 0, was: unknown[] = [], may = pairIn();
-  // (1.3 MB that nobody waits for: whatever a level or the story is fetching goes first)
-  if (!may) void lineIdle(20000).then(() => { may = true; });
+  // (1.3 MB that nobody waits for: a new player's prologue goes first, and whatever a level or the story is fetching)
+  if (!may) void afterPrologue().then(() => lineIdle(20000).then(() => { may = true; }));
   const draw = () => {
     const now = performance.now();
     // (an interval, and a frame asked of the browser only when one of them has moved: sixty empty frames a second cost a slow phone a third of its time, measured 1-1)
