@@ -17,9 +17,6 @@ def one(l):
     return o
 new = J['sets']['moment']
 def top(way): return [dict(l, **dict(zip('xy', HERE.get(way, {}).get(l['pic'], (l['x'], l['y']))))) for l in new[way] if l['pic'].startswith('m-leaves') or l['pic'] == 'm-squirrel']
-# (this page's board is wider and stands higher than his: the king looks over it)
-for l in P['up']:
-    if l['pic'] == 'g-croc': l.update(x=54, y=660, h=134)
 # (on the new player's page the squirrel keeps clear of his paw, sideways; here there is no paw and no lean)
 HERE = {'side': {'m-squirrel': (-24, -98)}}
 J['sets']['group'] = {way: [one(l) for l in P[way]] + [one(l) for l in OWN[way]] + top(way) for way in ('up', 'side')}
