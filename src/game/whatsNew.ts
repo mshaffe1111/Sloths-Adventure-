@@ -31,6 +31,7 @@ export const WHATS_NEW: Release[] = [
       '5-3: the cookies wear a crack and a bite, so I know before I step.',
       'The butler and the little eagles had holes in them. All patched.',
       '9-5: Dot knows two ways to say it now. The second one helped me!',
+      'The General glows when it\'s time. Jump at it!',
     ],
   },
   {
