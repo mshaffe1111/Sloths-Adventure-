@@ -50,6 +50,8 @@ export function layout(W: number, H: number, i: Inset = { t: 0, r: 0, b: 0, l: 0
   // (the name and the board share what is left above the doors)
   const left = dy - 6, nw = Math.min(cw * 0.94, left * 1.24), name = box(cx0 + (cw - nw) / 2, 2, nw, nw / 2);
   const sw = Math.min(cw * 0.94, (left - (nw / 2) * 0.95) / 0.30), board = R(sw * 0.225), sh = R(sw * 0.425), sign = box(cx0 + (cw - sw) / 2, dy - 6 - sh, sw, sh);
+  // (the board's vines always end behind the log: what room is left over goes above the log and under the board, never between them)
+  const slack = Math.max(0, sign.y - (name.y + nw * 0.479) + nw * 0.065); name.y += R(slack * 0.6); sign.y -= R(slack * 0.4);
   const pw = cx0 - 8, s = Math.min(pw / G.w, (h - 4) / (G.foot - G.top));
   return out('side', { name, sign, board, icon, label, row, sound: box(8, 6, B, B), gear: box(60, 6, B, B), doors: [0, 1, 2, 3].map((k) => box(from(k), dy, wide[k], dh)), s, cx: x0 + pw / 2, foot: y0 + h });
 }

@@ -11,12 +11,15 @@ const hit = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y 
 const boxes = (L: Layout): Array<[string, Box]> => [['sound', L.sound], ['gear', L.gear], ['sign', { ...L.sign, y: L.sign.y + L.sign.h - L.board, h: L.board }], ['row', L.row], ...L.doors.map((d, i) => [`door ${i}`, d] as [string, Box])];
 
 test('every button whole on the screen, 44 px and more, none on another, none on the name; the group between them', () => {
-  for (const [W, H] of sizes) for (const i of [NONE, NOTCH[H >= W ? 'up' : 'side']]) {
-    const L = layout(W, H, i), id = `${W}x${H}${i.t || i.l ? ' notch' : ''}`, B = boxes(L), log = { x: L.name.x + L.name.w * 0.02, y: L.name.y + L.name.h * 0.13, w: L.name.w * 0.96, h: L.name.h * 0.82 };
+  for (const [W, H] of sizes) for (const i of [NONE, NOTCH[H >= W ? 'up' : 'side']]) for (const row of [true, false]) {
+    const L = layout(W, H, i, H, row), id = `${W}x${H}${i.t || i.l ? ' notch' : ''}${row ? '' : ' first visit'}`, B = boxes(L).filter(([k]) => row || k !== 'row'), log = { x: L.name.x + L.name.w * 0.02, y: L.name.y + L.name.h * 0.13, w: L.name.w * 0.96, h: L.name.h * 0.82 };
     for (const [k, b] of B) { assert.ok(b.x >= i.l && b.y >= i.t && b.x + b.w <= W - i.r && b.y + b.h <= H - i.b, `${id}: ${k} over the edge ${JSON.stringify(b)}`); assert.ok(b.w >= 44 && b.h >= 44, `${id}: ${k} ${b.w}x${b.h}`); assert.ok(!hit(b, log), `${id}: ${k} on the name`); for (const [k2, c] of B) if (k < k2) assert.ok(!hit(b, c), `${id}: ${k} on ${k2}`); }
     assert.ok(L.s > 0.38, `${id}: the group is ${L.s}`);
     const [fw, fh] = FIELD[L.way]; assert.ok(L.gx <= 0 && L.gy <= 0 && L.gx + fw * L.gs >= W && L.gy + fh * L.gs >= H, `${id}: the ground does not reach every edge`);
   }
+});
+test('sideways the vines of the board end behind the name log, never in the air', () => {
+  for (const [W, H] of sizes) if (W > H) for (const i of [NONE, NOTCH.side]) for (const row of [true, false]) { const L = layout(W, H, i, H, row); assert.ok(L.sign.y <= L.name.y + L.name.w * 0.479 - 8, `${W}x${H} ${row}: the vines begin at ${L.sign.y}, the log ends at ${L.name.y + L.name.w * 0.479}`); }
 });
 test('a browser bar that goes (the screen gets higher) moves no box: only the ground reaches further', () => {
   for (const [W, H] of sizes) { const a = layout(W, H), b = layout(W, H, NONE, H + 90), cut = ({ gs, gx, gy, ...r }: Layout) => (void gs, void gx, void gy, r); assert.deepEqual(cut(a), cut(b)); assert.ok(b.gy + FIELD[b.way][1] * b.gs >= H + 90); }
