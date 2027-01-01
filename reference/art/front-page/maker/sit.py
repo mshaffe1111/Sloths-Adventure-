@@ -9,10 +9,17 @@ def inkkey(n,rows=(),crop=None):
 def fin(a,m): al=np.clip((blur(nd.binary_erosion(m,iterations=1).astype(np.float32),2.6)-.36)/.28,0,1); w=nd.binary_erosion(m,iterations=3); ix=nd.distance_transform_edt(~w,return_distances=False,return_indices=True); return np.dstack([np.where(w[...,None],a,a[ix[0],ix[1]]),al]).astype(np.float32)
 def sitp(n='sp-s2'): # him; the tail the painter gave him goes, his own hip is drawn closed
     a,m=inkkey(n); t=reg(a.shape,[(270,700),(362,722),(396,742),(398,768),(410,796),(430,812),(432,850),(270,850)],.6)>.5; m=m&~t; m=nd.binary_opening(m,iterations=2); p=fin(a,m); z=np.zeros(a.shape[:2],np.uint8); cv2.polylines(z,[np.round(np.vstack([two.cur((399,738),(399,786),(432,813)),two.cur((432,813),(470,838),(496,852))])*8).astype(np.int32)],False,255,9,cv2.LINE_AA,3); z=blur(z.astype(np.float32)/255,.8); p[...,:3]=p[...,:3]*(1-z[...,None])+np.array((.30,.09,.04))*z[...,None]; p[...,3]=np.maximum(p[...,3],z); return p
+def wrist(p): # her wristbands, outlined by hand: green toward the arm, pink toward the hand, as on the hanging picture
+    B=[([(383,722),(385,707),(396,689),(415,678),(435,675),(444,676)],[(389,731),(393,714),(404,698),(420,688),(440,685),(450,686)],[(397,741),(401,723),(412,707),(426,699),(445,695),(457,695)]),
+       ([(535,680),(552,691),(566,708),(573,725),(575,742)],[(525,686),(539,698),(552,714),(560,731),(565,747)],[(512,693),(526,705),(540,722),(549,739),(554,752)])]
+    for o,m_,i in B:
+        for A_,C_,col in((o,m_,(.36,.62,.46)),(m_,i,(.93,.42,.53))): c=p[...,:3]; l=lum(c); m=(reg(p.shape,A_+C_[::-1],.7)*np.clip((l-.27)/.10,0,1))[...,None]; p[...,:3]=c*(1-m)+(np.array(col,np.float32)*(.42+1.05*l[...,None])).clip(0,1)*m
 def sitm(n='sm-s1'): # her; the green stripe of her headband and wristbands back
-    a,m=inkkey(n,((738,756),(858,874),(900,918))); p=fin(a,m); h,s_,v=hsv(p); pink=((h>325)|(h<8))&(s_>.30)&(v>.45)
-    band=reg(a.shape,np.vstack([two.cur((330,182),(430,120),(560,180)),two.cur((560,180),(620,214),(640,262)),two.cur((634,276),(600,224),(540,200)),two.cur((540,200),(430,152),(336,196))]),1.2)
-    g=blur(((pink)&(band>.3)).astype(np.float32),.8)*band; l=lum(p[...,:3])[...,None]; p[...,:3]=p[...,:3]*(1-g[...,None])+(np.array((.42,.66,.50))*(.35+l*1.15))*g[...,None]; return p
+    a,m=inkkey(n,((738,756),(858,874),(900,918))); p=fin(a,m); c=p[...,:3]; yy,xx=np.mgrid[0:a.shape[0],0:a.shape[1]].astype(np.float32)
+    pink=(c[...,0]>.60)&(c[...,0]-c[...,1]>.22)&(c[...,2]-c[...,1]>-.02)
+    def stripe(region,line): # the upper part of a pink band, measured column by column
+        q=pink&(region>.5); top=np.where(q.any(0),q.argmax(0),0).astype(np.float32); bot=np.where(q.any(0),q.shape[0]-1-q[::-1].argmax(0),0).astype(np.float32); ok=(bot-top)>12; X=np.arange(q.shape[1]); k=np.polyfit(X[ok],top[ok],4); k2=np.polyfit(X[ok],bot[ok],4); mid=np.polyval(k,X)+(np.polyval(k2,X)-np.polyval(k,X))*line; lo,hi=X[ok].min(),X[ok].max(); inn=(yy>np.polyval(k,X)[None]-5)&(xx>=lo-6)&(xx<=hi+6)&(c[...,0]>.42)&(c[...,0]-c[...,1]>.12)&(region>.5); inn=nd.binary_closing(inn,iterations=2); return np.clip(mid[None]-yy,0,1)*blur(inn.astype(np.float32),.8)
+    g=stripe(reg(a.shape,[(318,140),(660,140),(660,310),(318,215)],.6),.42)[...,None]; l=lum(c)[...,None]; g_=np.array((.36,.60,.45))*(.30+l*1.25); p[...,:3]=c*(1-g)+g_*g; wrist(p); e=(np.clip(1-np.abs(g-.5)*2,0,1))*.0; return p.clip(0,1).astype(np.float32)
 if __name__=='__main__':
     p,q=sitp(),sitm(); o=np.zeros((1216,2140,3),np.float32)+np.array((.30,.55,.45)); 
     for z,x in((p,0),(q,1110)): h=pm(z); s_=np.s_[:h.shape[0],x:x+h.shape[1]]; o[s_]=h[...,:3]+o[s_]*(1-h[...,3:])

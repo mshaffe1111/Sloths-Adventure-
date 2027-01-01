@@ -6,7 +6,10 @@ O=S+'fp/order/'; PICK={'two':O+'in-1-two.png','croc':O+'in-2-croc.png','valley':
 SIZE={'two':(1104,1656),'croc':(1320,1320),'dragon':(1200,1200),'stone':(1200,1200)}
 def setup(w,h): PO.W,PO.H=w,h; PO.YY,PO.XX=np.mgrid[0:h*Z,0:w*Z].astype(np.float32)/Z
 def cutp(n): a,_,_=KEY.key(Image.open(PICK[n])); W0=SIZE[n][0]; return cv2.resize(pm(a),(W0,round(a.shape[0]*W0/a.shape[1])),interpolation=cv2.INTER_AREA if a.shape[1]>W0 else cv2.INTER_CUBIC).clip(0,1)
-P_={n:unpm(cutp(n)) for n in SIZE}; V=np.asarray(Image.open(PICK['valley']).convert('RGB')).astype(np.float32)/255
+P_={n:unpm(cutp(n)) for n in SIZE}
+def cracks(p): # daylight must not come through between his stones
+    al=p[...,3]>.5; cl=cv2.morphologyEx(al.astype(np.uint8),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(25,25)))>0; cl&=np.mgrid[0:p.shape[0],0:p.shape[1]][0]>220; new=cl&~al; p[...,:3][new]=(.17,.15,.11); p[...,3]=np.maximum(p[...,3],blur(new.astype(np.float32),.8)*1.); return p
+P_['stone']=cracks(P_['stone']); V=np.asarray(Image.open(PICK['valley']).convert('RGB')).astype(np.float32)/255
 def far(c,n,ab,to,k,deg,mist,foot): # a giant in the mist: his own paint, softer and lighter the farther
     w=warp(P_[n],ab,to,k/3,deg); q=unpm(w); m=mist+(1-mist)*np.clip((PO.YY-foot[0])/(foot[1]-foot[0]),0,1)*.9; q[...,:3]=q[...,:3]*(1-m[...,None])+np.array((.95,.83,.60),np.float32)*m[...,None]; q[...,3]*=np.clip((foot[1]-PO.YY)/(foot[1]-foot[0]),0,1); lay_(c,blur(pm(q.clip(0,1).astype(np.float32)),1.5))
 def page(w,h,v,dr,st,pair,croc,sg,hill):

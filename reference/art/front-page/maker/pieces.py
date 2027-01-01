@@ -40,4 +40,7 @@ if __name__=='__main__':
     save('m-petal',shot(lambda c:petal(c,100,100,5.4,20),200,200),lambda x,y:(x,y,1.),None,3.)
     save('m-leaves',shot(lambda c:canopy(c),412,785),NU,None,1.6,70)
     fe=load(A+'w3-36/fern.webp'); fe[...,:3]=fe[...,:3]*np.array((.34,.36,.30)); save('m-fern',shot(lambda c:put(c,fe,(120,200),(200,300),1.1,4,False,2.8),412,785),lambda x,y:(x,y,1.),None,1.3,68)
+    for n,src in(('m-namelog',A+'front/namelog.webp'),('m-name',T+'name-cut.webp')): i=load(src); i[...,:3]=(i[...,:3]*np.array((1.04,.965,.84),np.float32)).clip(0,1); Image.fromarray((i*255).round().astype(np.uint8),'RGBA').save(OUT+n+'.webp',quality=72 if 'log' in n else 62,method=6,alpha_quality=70); print(n,i.shape,round(os.path.getsize(OUT+n+'.webp')/1024,1))
+    def wide(c): q=load(A+'w1-1113/w15-leafcurtain.webp'); q[...,:3]=q[...,:3]*np.array((.46,.50,.42)); [put(c,q,(316,0),(x,y),k,0,f,s_) for x,y,k,s_,f in((120,-196,.60,2.4,False),(420,-206,.60,2.4,True),(720,-190,.62,2.4,False),(900,-200,.6,2.4,True))]
+    p=shot(wide,844,390); save('m-leaves-side',p,lambda x,y:(x,y,1.),(0,0,844*Z,box(p)[3]),1.3,62)
     json.dump(J,open(OUT+'pieces.json','w'),indent=1); print('kb',sum(j['kb'] for j in J.values()))
