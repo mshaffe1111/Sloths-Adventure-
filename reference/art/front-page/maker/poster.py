@@ -100,12 +100,12 @@ CR=(236,610,.64,22)
 DE=(120,241)
 SC,RR,RM_,FIST=.90,13,24,(298.,168.); CF=735; HT,ME,AR=-4,.50,24
 SUN=dict(wash=(1.02,.95,.83),rim=(1.,.76,.38),amt=.42,cool=(.50,.58,.74),body=.50)
-def ground(dr_=((96,252),.47,17),de=None,gl_=((346,408),.37),ge=None,low=(470,590),giants=True):
+def ground(dr_=((96,252),.47,17),de=None,gl_=((346,408),.37),ge=None,low=(470,590),giants=True,gen=True):
     fogc=(.97,.84,.60); c=ramp([(0,(.93,.62,.50)),(.20,(.98,.74,.52)),(.42,(.99,.86,.62)),(.60,(.88,.86,.66)),(1,(.22,.34,.28))]); sun=(66,372)
     sky=load(A+'backdrops/w1sun2-sky.webp'); sky=size(sky,900*Z,900*Z*sky.shape[0]/sky.shape[1]); over(c,pm(sky),-470*Z,-30*Z,.28)
     glow(c,*sun,330,280,(1.,.86,.52),.75,1.3); glow(c,*sun,46,46,(1.,.97,.82),1.,.16); glow(c,*sun,120,110,(1.,.93,.66),.6,1.6)
     far=load(A+'backdrops/w1sunrise-far.webp'); far=size(far,900*Z,900*Z*far.shape[0]/far.shape[1]); g=far.copy(); yy=np.mgrid[0:g.shape[0]][:,None]/Z; g[...,3]*=np.clip((yy-95)/60,0,1); g[...,:3]=g[...,:3]*.55+np.array((.80,.74,.50))*.45; over(c,pm(g),-300*Z,290*Z)
-    general(c,62,432,1.0,(.50,.36,.34)); fog(c,500,80,.75,(.97,.88,.62),3)
+    (general(c,62,432,1.0,(.50,.36,.34)) if gen else None); fog(c,500,80,.75,(.97,.88,.62),3)
     # two giants: one leans in from the left over them, one sits like a hill at the right
     if giants:
         dr=load(F+'drake-sit.png'); giant(c,dr,(600,60),*dr_,False,(.64,.58,.44),.28,2.4,(330,470)); eye(c,*drake_eye(*dr_),16.8*dr_[1],10*dr_[1],(.35,.20),.30)
@@ -118,10 +118,15 @@ def ground(dr_=((96,252),.47,17),de=None,gl_=((346,408),.37),ge=None,low=(470,59
         t=np.radians(a+38); d=np.abs((XX-sun[0]+60)*np.sin(t)-(YY-sun[1]+190)*np.cos(t)); sh+=np.clip(1-d/w_,0,1)*o*((XX-sun[0]+60)*np.cos(t)+(YY-sun[1]+190)*np.sin(t)>0)
     sh=blur(sh,10)*np.clip((YY-150)/120,0,1)*np.clip((640-YY)/220,0,1); c[:]=c+(np.array((1.,.93,.68))-c)*(sh*.24).clip(0,1)[...,None]
     return c
+def folds(c,e,m): # the letter: a flap with its shadow, the folds, a seal
+    pt=lambda a,b: (e[0]*(1-a)+e[1]*a)*(1-b)+(e[3]*(1-a)+e[2]*a)*b
+    flap=np.zeros((H*Z,W*Z),np.uint8); cv2.fillPoly(flap,[np.round(np.array([pt(0,0),pt(1,0),pt(.5,.60)])*Z*8).astype(np.int32)],255,cv2.LINE_AA,3); f=flap/255.; sh=np.clip(blur(np.roll(f,int(1.2*Z),0),2.4)-f,0,1)*m[...,0]; c*=(1-sh*.42)[...,None]; c[:]=c+(np.array((1.,.96,.84))-c)*(f*m[...,0]*.55)[...,None]
+    for a,b in((pt(0,0),pt(.5,.6)),(pt(1,0),pt(.5,.6)),(pt(0,1),pt(.36,.50)),(pt(1,1),pt(.64,.50))): z=np.zeros((H*Z,W*Z),np.uint8); cv2.line(z,tuple(np.round(a*Z*8).astype(int).tolist()),tuple(np.round(b*Z*8).astype(int).tolist()),255,2,cv2.LINE_AA,3); z=z[...,None]/255.*.7; c[:]=c*(1-z)+np.array((.42,.27,.17))*z
+    sx,sy_=pt(.5,.58); glow(c,sx,sy_,3.6,3.6,(.45,.06,.10),1.,.25); glow(c,sx,sy_,3.0,3.0,(.82,.16,.22),1.,.3); glow(c,sx-1,sy_-1,1.1,1.1,(1.,.62,.58),.9,.7)
 def dot(c,dx=0,dy=0,right=False):
     # Dot, late, with the letter
     d=load(T+'dotfly.png')[:,::(1 if right else -1)]; dw=sunlit(warp(d.copy(),(d.shape[1]/2,d.shape[0]/2),(360+dx,262+dy),.30,8),**{**SUN,'body':.15}); lay_(c,dw); e=(np.array([(348,284),(372,289),(369,305),(345,300)],float)+[dx,dy]); m=np.zeros((H*Z,W*Z),np.uint8); cv2.fillPoly(m,[np.round(e*Z*8).astype(np.int32)],255,cv2.LINE_AA,3); m=m/255.; o=cv2.dilate(m,np.ones((5,5)))[...,None]; c[:]=c*(1-o)+np.array((.20,.12,.08))*o; c[:]=c*(1-m[...,None])+np.array((.99,.94,.82))*m[...,None]
-    fl=np.zeros((H*Z,W*Z),np.uint8); cv2.polylines(fl,[np.round((np.array([(348,284),(359,296),(372,289)])+[dx,dy])*Z*8).astype(np.int32)],False,255,3,cv2.LINE_AA,3); fl=fl[...,None]/255.; c[:]=c*(1-fl*.8)+np.array((.35,.22,.16))*fl*.8; glow(c,358.5+dx,295.5+dy,2.6,2.6,(.80,.16,.22),1.,.4)
+    folds(c,e,m[...,None])
 LATE=None
 def ss_(a,b): return np.clip((YY-a)/(b-a),0,1)
 def two_and_him(c):
