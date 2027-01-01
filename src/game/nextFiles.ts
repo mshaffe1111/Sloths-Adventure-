@@ -87,14 +87,14 @@ function store(say: 'hold' | 'go'): void {
 /** what is on its way: how to stop it, and when it is in; and when a byte last came */
 const going = new Map<string, { stop: AbortController; on: Promise<void> }>();
 let heard = 0;
-function one(f: string): Promise<void> {
+function one(f: string, priority: 'low' | 'auto' = 'auto'): Promise<void> {
   if (asked.has(f)) return going.get(f)?.on ?? Promise.resolve();
   asked.add(f);
   store('hold');
   const stop = new AbortController();
   const on = (async () => {
     try {
-      const r = await fetch(`${base()}assets/${f}`, { signal: stop.signal });
+      const r = await fetch(`${base()}assets/${f}`, { signal: stop.signal, priority });
       heard = Date.now();
       // (read to its end, or the browser keeps nothing of it; and let go piece by piece: as a blob each stayed in memory till the page next tidied up)
       if (!r.ok) { asked.delete(f); void didNotCome(new URL(`${base()}assets/${f}`, location.href).href, r.status); } // (ENG-W6LEAF)
@@ -117,8 +117,9 @@ const sleep = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
 /**
  * fetch this level's files now, several at a time (what it opens with, its music, what comes later); asked for again it goes on; another level's takes its place (what is on its way comes in). Before the tap only: then openFirst.
  * True once it has all it opens with and is still the one wanted (the rest goes on coming): only now is the level made ready (stagePreload.ts asks for its pictures all at once, and on a slow line that is no order at all)
+. `before`: a few files that come first, one after the other and at low priority: a new player's prologue (storyOpening.ts openingFiles; the lead, 1-1)
  */
-export function fetchNext(id: string): Promise<boolean> {
+export function fetchNext(id: string, before: readonly string[] = []): Promise<boolean> {
   if (stored()) return Promise.resolve(true);
   if (now?.id === id) return now.on;
   const mine = ++turn, job = { id, on: Promise.resolve(false) };
@@ -128,6 +129,7 @@ export function fetchNext(id: string): Promise<boolean> {
     const L = await load();
     if (mine !== turn) return false;
     const [open, ...rest] = L?.levels[id] ? inOrder(L, id) : [[]], view = viewOf(L, id), get = (p: string[]) => Promise.all(Array.from({ length: MANY }, async () => { while (p.length && mine === turn) if (holdsBack(p[0], view)) await nextIn(); else await one(p.shift()!); }));
+    if (L) for (const f of before) { if (mine !== turn) return false; await one(f, 'low'); }
     await get(open);
     if (mine !== turn) return false;
     void (async () => { for (const p of rest) await get(p); if (mine === turn) { lineAhead(false); store('go'); } })();

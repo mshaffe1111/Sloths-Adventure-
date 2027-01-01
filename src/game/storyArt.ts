@@ -32,6 +32,7 @@ import { SOLDIER_ANIM, SOLDIER_ANIM_UP, SOLDIER_SEQ } from './soldierAnimData.ts
 import { photoUrl } from './photos.ts';
 import { PHOTO, photoFit, photoInk } from './photoFit.ts';
 import { plateImage, preloadPlates, releasePlates } from './plates.ts';
+import { hasPainted, paintedFor, setFailed, shownStem } from './paintedBackdrops.ts';
 import { drawLivePlate, preloadLivePlates, releaseLivePlates } from './livePlates.ts';
 import { CEL_ATLAS_URLS, CEL_HD, CEL_K, CEL_SITS, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
 import { clearOfBox } from './storyFrame.ts';
@@ -655,6 +656,15 @@ export function releaseStoryArt() {
   cardImgs.clear();
 }
 
+/** the painting this picture stands in has come (or there is none to wait for) */
+export function paintingIn(s: StoryScene): boolean {
+  if (s.card) return !!cardImage(s.card);
+  if (s.plate) return !!plateImage(s.plate);
+  return !hasPainted(s.world) || !!paintedFor(s.world) || setFailed(shownStem(s.world));
+}
+let waiting = false;
+/** nobody is drawn, and so nobody fetched, till the painting is in (storyOpening.ts) */
+export function peopleWait(on: boolean): void { waiting = on; }
 /** which opening is being fetched for: another one, or the closing, ends it */
 let opening = 0;
 /**
@@ -1427,7 +1437,7 @@ function drawPlanned(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number
     drawSetPieceScrolled(ctx, scene.world, scene.mood, w, h, t, scene.castle, scroll, top, vh > w * 1.3 ? { from: h * ground - (h * ground + top - lift * vh) * 0.8, floor: h * ground } : undefined);
   }
 
-  if (scene.lineup) {
+  if (waiting && !paintingIn(scene)) { /* (nobody stands in the dark) */ } else if (scene.lineup) {
     drawGround(ctx, scene, h * ground, w, h, scroll, lift);
     drawLineup(ctx, w, h, t, ground);
   } else {

@@ -8,6 +8,7 @@ import { loadBadgeStore } from '../game/badgeStore.ts';
 import { withWorldPlate } from '../game/plateData.ts';
 import { drawStoryScene, releaseStoryArt, SCENE_H, warmStoryCast } from '../game/storyArt.ts';
 import { askPictures } from '../game/storyAsk.ts';
+import { openStory } from '../game/storyOpening.ts';
 import { sound } from '../game/audio.ts';
 import { buzz } from '../game/haptics.ts';
 import { stingDue } from '../audio/scenes.ts';
@@ -60,6 +61,9 @@ function lyrics(text: string): React.ReactNode {
   return text.split('♪').flatMap((part, i, all) => (i < all.length - 1 ? [part, <TextGlyph key={i} name="note" size="0.95em" className="sp-note" />] : [part]));
 }
 
+/** the phone lies on its side (the plates are chosen by it: plateData.ts) */
+const onItsSide = (): boolean => typeof window !== 'undefined' && window.innerWidth / Math.max(1, window.innerHeight) >= 1.3;
+
 /** "WORLD 3 · MOSSY GROTTO" -> the small line and the big line of the title card */
 function splitChapter(chapter: string): { kicker: string; title: string } {
   const i = chapter.indexOf(' · ');
@@ -103,16 +107,16 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
   });
   // the photographs and backdrops of the next panels: start loading them now (only a few ahead: holding every picture of a story at
   // once came to about 300 MB, memory audit 2026-10-25)
-  useEffect(() => {
-    askPictures(panels, idx, typeof window !== 'undefined' && window.innerWidth / Math.max(1, window.innerHeight) >= 1.3);
-  }, [panels, idx]);
+  // (at the opening the painting goes first, alone: storyOpening.ts)
+  const opened = useRef(false), onIdx = useRef(idx);
+  onIdx.current = idx;
+  useEffect(() => { if (opened.current) askPictures(panels, idx, onItsSide()); }, [panels, idx]);
   // the cast's paintings load as the story opens, and a closed story lets its pictures go
-  useEffect(() => { warmStoryCast(panels); }, [panels]);
-  useEffect(() => () => releaseStoryArt(), []);
-  // and the voices of everyone who speaks in it
   useEffect(() => {
-    sound.warmVoices(new Set(panels.map((p) => p.speaker)));
+    opened.current = false;
+    return openStory(panels.slice(onIdx.current, onIdx.current + 2).map((p) => ({ ...p, scene: withWorldPlate(p.scene, onItsSide()) })), () => { opened.current = true; askPictures(panels, onIdx.current, onItsSide()); warmStoryCast(panels); sound.warmVoices(new Set(panels.map((p) => p.speaker))); });
   }, [panels]);
+  useEffect(() => () => releaseStoryArt(), []);
   const panel = panels[idx];
   // how each picture is delivered: its entrance, the beat before the words, the pace, pages, camera, voice and music (storyDirect.ts)
   const dirs = useMemo(() => directScene(panels), [panels]);

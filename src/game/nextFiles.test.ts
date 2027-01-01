@@ -47,6 +47,12 @@ test('NOTHING SHARES THE LINE WITH THE FIRST VIEW: what comes after it waits til
     await go(); assert.deepEqual(log.slice(0, 4), ['+f', '+g', '-f', '-g']); assert.deepEqual(log.slice(4, 7), ['+a', '+b', '+c']); leaveLine();
   }
 });
+test('ahead of the level a new player\'s prologue: its files one after the other, quietly, before anything of the level; not where the level is tapped meanwhile (the lead, 1-1; ENG-W6LEAF)', async () => {
+  const Q = { files: ['floor-2.webp', 'a-3.webp'], kb: [100, 10], rank: [0, 1], levels: { '1-1': [[0, 1], [0, 1], []] } }, log: string[] = []; forget(Q);
+  globalThis.fetch = (async (u: string, o?: { priority?: string }) => { const f = String(u).split('/').pop()!; log.push(`+${f} ${o?.priority}`); await sleep(5); log.push(`-${f}`); return { ok: true, blob: async () => null }; }) as unknown as typeof fetch;
+  await fetchNext('1-1', ['w1-day.webp', 'pokey-1.webp']); assert.deepEqual(log.slice(0, 5), ['+w1-day.webp low', '-w1-day.webp', '+pokey-1.webp low', '-pokey-1.webp', '+floor-2.webp auto']); leaveLine();
+  forget(Q); log.length = 0; const on = fetchNext('1-1', ['w1-day.webp', 'pokey-1.webp']); await sleep(2); leaveLine(); assert.equal(await on, false); assert.ok(!log.some((l) => /pokey|floor/.test(l)), log.join());
+});
 test('the time is up and the guard before him is still on his way: the card holds for him alone, asks for nothing else meanwhile, and not for good; for what is further along it does not hold', async () => {
   const files = ['guard-1.webp', 'far-2.webp', 'far-3.webp'], Q = { files, kb: [2000, 900, 900], rank: [2, 1, 1], levels: { '7-8': [[1, 0, 2], [1, 0, 2], [], [0], [1, 2]] } }, on = (ms: Record<string, number>) => { const log: string[] = []; forget(Q); globalThis.fetch = (async (u: string) => { const f = String(u).split('/').pop()!; log.push(f); await sleep(ms[f[0]]); return { ok: true, blob: async () => null }; }) as unknown as typeof fetch; return log; };
   let log = on({ g: 260, f: 300 }), t = Date.now(); await openFirst('7-8', 60, () => true); assert.ok(Date.now() - t >= 250 && Date.now() - t < 420, `${Date.now() - t}`); assert.deepEqual(log, ['guard-1.webp']); leaveLine();

@@ -73,7 +73,9 @@ import { preloadStage, readyToStart } from './game/stagePreload.ts';
 import { READY_MS, readyBuiltStage } from './game/stageReady.ts';
 import { cardWaits, PICTURES_MS, watchPictures, whenPicturesIn } from './game/pictureHold.ts';
 import { askList, fetchNext, fetchWhilePlaying, leaveLine, openFirst } from './game/nextFiles.ts';
-import { holdLine, lineAhead } from './audio/line.ts';
+import { openingFiles } from './game/storyOpening.ts'; // (ENG-W6LEAF)
+import { withWorldPlate } from './game/plateData.ts';
+import { holdLine, lineAhead, lineHeld } from './audio/line.ts';
 import { warmLateClips } from './game/heroClips.ts';
 import { isEnding, medalCardMay, medalsFiled, medalsKept } from './components/medalShow.ts';
 import { keepAwake, releasesStage, resumeAction, startLoaded, storyBefore, straightOnTo } from './components/screenFlow.ts';
@@ -1227,16 +1229,18 @@ export default function App() {
   // (and on the title, behind the opening story and in what comes between a level won and its card, once their own pictures are in: the level he goes on to, nextFiles.ts)
   const between = screen === 'boss_defeat' || screen === 'world_mid' || screen === 'world_gate' || (screen === 'world_story' && storyAfterClear.current);
   const ahead = (between ? nextStage : null)?.id ?? resumeLevel.id;
+  // (a new player's first tap opens the prologue, before the level)
+  const prologue = screen === 'title' && resumeLevel.id === allLevels[0].id && !hasSeenWorldStory(1);
   useEffect(() => {
     if ((screen !== 'title' && screen !== 'story_cutscene' && !between) || ctestEnabled()) return;
     if (screen === 'story_cutscene') leaveLine();
     askList();
     lineAhead(true); // (the title's own extras after it: TitleScene.tsx)
     let t = 0;
-    const look = () => { if (document.readyState === 'complete' && [...document.images].every((im) => im.complete) && !pendingSheets().length) void fetchNext(ahead); else t = window.setTimeout(look, 500); };
+    const look = () => { if (document.readyState === 'complete' && [...document.images].every((im) => im.complete) && !pendingSheets().length && !lineHeld()) void fetchNext(ahead, prologue ? openingFiles(INTRO_PANELS.slice(0, 2).map((p) => ({ ...p, scene: withWorldPlate(p.scene, window.innerWidth / Math.max(1, window.innerHeight) >= 1.3) }))) : []); else t = window.setTimeout(look, 500); };
     t = window.setTimeout(look, 1000);
     return () => window.clearTimeout(t);
-  }, [screen, ahead, between]);
+  }, [screen, ahead, between, prologue]);
 
   const handleNextStage = () => {
     if (nextStage) startLevel(nextStage);
