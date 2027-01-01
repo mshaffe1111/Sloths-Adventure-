@@ -25,6 +25,12 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 3:53 PM, Fri 1-1: the menus' other sheets, the page's newest stills
+- 0.10.35: REL-52's own plain clip check PASS too. Title and body of the PR: `reference/handoffs/release-text/0.10.35.md`. ASKED Matt 3:50; waits for his "push".
+- t-front 86258fce6: painting in two commits (538e8c182, 86258fce6), the page without it is ba785aa6d; LOOKED AT: crocodile sits in the pond; the ferns' flat lower edge to fade. All checks run on it. Fault found and cured there: no Pokey and Meeca after the first stage.
+- MENUS 50067371df: new and World 5 sheets LOOKED AT: heading's g and y cut sideways ("Settinas"), ticks at 14/102, World 10's tab open in World 5, 62 or 63 creatures. Sent back with the seven.
+- SECOND LETTERING (REL-52, CHECKED there): chromium.launch({args:['--font-render-hinting=full']}) in the headless shell only (no executablePath, no channel), the game's own fonts loaded: "How to Play" 13.5 px = 74.69 plain, 78.00 full. A system font never moves.
+
 ## 3:51 PM, Fri 1-1: 0.10.35 IS GREEN, waits for Matt's word
 - CHECKED by the lead: run 53192008644 on 9d060b8a122ee49fff16690cf195022a79f26937 success, 45 of 45; main still a2c8b55527, head 16 ahead and 0 behind; no PR open. Our letters: whole clip check PASS on 5035b0497f (REPORTED, ENG-W5G). On his "push": PR (not a draft) release-0.10.20 to main, text ready at REL-52.
 - Group pictures 27 and 28 cured (t-art-w6 4ba331bfc1c2170aa9e2ada6a1bd7fdc15637f3b), LOOKED AT, sent to Matt 3:42. HIS YES for the whole home page is open.
