@@ -76,3 +76,14 @@ test('its petals: a sure hand meets one in every chimney the row promises them i
     assert.deepEqual([...had].filter((f) => !sure.has(f) && f !== row.friend!.f + 1), [], `${s}: met, and no word of it`); }
   setDifficulty('normal');
 });
+
+test('BLACK ROCK OVER HIS HEAD ANSWERS (12-31): butted from the floor under it, every solid roof in reach knocks once and lets go a puff of dust where his head was, and no crumbs; no word', () => {
+  const r = new RealPlay('9-2', 1), e = r.e as unknown as { pieces: unknown[]; spawnJumpDust(x: number, y: number, s?: number): void }, R = (e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'rise') as unknown as RisePiece, row = R.laid.row;
+  const at: Array<[number, number]> = [], was = e.spawnJumpDust.bind(e); let asked = 0; e.spawnJumpDust = (x, y, s) => { at.push([x, y]); was(x, y, s); }; const k = R as unknown as { looked: Set<number>; bits: unknown[]; log: Array<{ what: string }> }; R.ys.forEach((_, f) => k.looked.add(f));
+  for (const [f, c] of [[9, 1], [9, 2], [10, 0], [23, 0], [23, 1], [23, 2], [24, 0], [40, 0]]) {
+    assert.equal(row.floors[f].cells[c], 'p'); r.stand(row.x + (c + 0.5) * RISE.w, R.ys[f]); R.at = f; R.run.holes.fill(-1); for (let i = 0; i < 10; i++) r.frame({});
+    const roof = R.ys[f + 1] + RISE.thick, n = k.log.length, bits = k.bits.length; at.length = 0; r.frame({ press: true, jump: true }); for (let i = 0; i < 12; i++) { r.frame({ jump: i < 6 }); assert.ok(k.bits.length <= bits, 'no crumbs'); }
+    assert.equal(k.log.slice(n).filter((q) => q.what === 'bump').length, 1, `floor ${f} at ${c}: one knock`); const up = at.filter(([x, y]) => Math.abs(x - r.p.x) < 30 && y > roof && y < roof + 30); assert.equal(up.length, 2, `floor ${f} at ${c}: dust ${JSON.stringify(at)}`); asked++;
+  }
+  assert.equal(asked, 8);
+});
