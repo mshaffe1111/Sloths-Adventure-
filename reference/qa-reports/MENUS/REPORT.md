@@ -24,6 +24,8 @@ NOT MINE, told to the lead
 7. **9-5 and 9-7 could not be played with the thumb pad or the keys.** Cured by ENG-W6MUD (f33352b6a). Two How to Play pages say "Touch screen only" until that is joined; then lay on `after-f33352b6a.patch` (words and three tests, 60 of 60 green together).
 
 ## For the lead to know
+- **Taps after the join**: `nav/menuTaps.ts` has every button inside a menu frame, `tapLift.ts` (ENG-W6MUD) every button outside one. A button inside MenuPage never gets useTapLift.
+- **Order of the join**: this branch, ENG-W6A's four commits on it, f33352b6a, then `after-f33352b6a.patch`; then the old front page's CSS goes (FRONT's list).
 - Medal **Naturalist** counts 62 cards now (50 before). Who had it keeps it.
 - **Old Thornbark** has a card now, once met (12-30 had said none).
 - The satchel's sign "Start Screen" is gone: the X does it, and says so to a screen reader.
