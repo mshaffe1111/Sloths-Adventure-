@@ -251,6 +251,12 @@ function loadWorld(n: number): World {
 
 /** the world kept decoded: the one on show, or the last one shown */
 const WORLD_CACHE = new Map<number, World>();
+/** a world's painting, asked for (again, if a stage's start let it go) */
+export function worldOf(n: number): World {
+  let s = WORLD_CACHE.get(n);
+  if (!s) { s = loadWorld(n); WORLD_CACHE.set(n, s); } else if (s.away) bringBack(n, s);
+  return s;
+}
 /** the living paintings on screen now, and whether one is about to be (fetchTitle) */
 let shown = 0;
 let wanted = false;
@@ -354,15 +360,7 @@ export const SceneBackdrop: React.FC<{ world: number; dim?: boolean }> = ({ worl
     const reduced = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     warmLeaves();
     if (!leafAtlas) leafAtlas = loadImage(LEAVES_URL, (im) => (leafAtlasReady = !!im));
-    const cache = WORLD_CACHE;
-    const get = (n: number) => {
-      let s = cache.get(n);
-      if (!s) {
-        s = loadWorld(n);
-        cache.set(n, s);
-      } else if (s.away) bringBack(n, s);
-      return s;
-    };
+    const cache = WORLD_CACHE, get = worldOf;
     shown++;
     get(world);
 

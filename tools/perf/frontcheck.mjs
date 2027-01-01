@@ -5,6 +5,8 @@
  *   back      from the map, the satchel, a pop-up and a level: the whole page in its first frame, every box where it was
  *   widths    every width from 320 to 430 (and short, tall and sideways phones, with a notch and without): each button whole on the screen and
  *             touching no other, its words inside it, 14 px or more, every button 44 px or more
+ *   doors     NOTHING THAT WAS ON THE OLD TITLE IS GONE (Matt, 1-1: "just as long as it doesn't remove things"): each of its nine buttons does what it did, Space and Enter
+ *             press Start, and the version stands there
  *   taps      a tap before the game is there is kept, and done once when it is
  *   planted   each of the first three must fail on a fault put in on purpose, or the check sees nothing
  *   node tools/perf/frontcheck.mjs [dist]    (about a minute; exit 1 on any fault)
@@ -105,13 +107,33 @@ async function widths(from, to, step = 1, plant) {
 async function row() {
   for (const who of ['new', 'mid']) { const p = await open(390, 844, who); await ready(p); await p.waitForTimeout(300); const on = await p.evaluate(() => ['check', 'refresh'].map((d) => { const e = document.querySelector(`[data-do=${d}]`); return !!e && e.getClientRects().length > 0; }).concat(document.querySelector('.fr-ver-l').getClientRects().length > 0)); await p.context().close(); if (on.some((v) => v !== (who === 'mid'))) say(`row: ${who}: ${on}`); }
 }
+const TITLE_HAD = {
+  start: (p) => p.waitForFunction(() => document.getElementById('front').style.display === 'none', null, { timeout: 15000 }),
+  map: (p) => p.waitForFunction(() => document.body.innerText.match(/world/i) && document.getElementById('front').style.display === 'none', null, { timeout: 15000 }),
+  story: (p) => p.waitForFunction(() => document.getElementById('front').style.display === 'none' && /skip|next|chapter|story/i.test(document.body.innerText), null, { timeout: 15000 }),
+  satchel: (p) => p.waitForFunction(() => document.getElementById('front').style.display === 'none' && /satchel/i.test(document.body.innerText), null, { timeout: 15000 }),
+  howto: (p) => p.waitForFunction(() => /how to play/i.test(document.getElementById('root').innerText + [...document.querySelectorAll('[role=dialog]')].map((e) => e.innerText)), null, { timeout: 8000 }),
+  settings: (p) => p.waitForFunction(() => /sound/i.test([...document.querySelectorAll('.ui-scrim, .pm-scrim, .nv-scrim, [role=dialog]')].map((e) => e.innerText).join()) && /about/i.test([...document.querySelectorAll('.ui-scrim, .pm-scrim, .nv-scrim, [role=dialog]')].map((e) => e.innerText).join()), null, { timeout: 8000 }),
+  sound: (p) => p.waitForFunction(() => document.querySelector('[data-do=sound]').getAttribute('aria-label') !== window.__was, null, { timeout: 8000 }),
+  check: (p) => p.waitForFunction(() => document.querySelector('[data-do=check]').innerText !== window.__was2, null, { timeout: 8000 }),
+  refresh: (p) => p.waitForFunction(() => !window.__mark, null, { timeout: 15000 }),
+};
+async function doors(which) {
+  const p = await open(412, 785, 'mid'); await ready(p); await p.waitForTimeout(500);
+  for (const k of which) {
+    if (k.startsWith('key')) { await p.keyboard.press(k.slice(3)); await TITLE_HAD.start(p).catch(() => say(`doors: ${k.slice(3)} does not press Start`)); }
+    else { await p.evaluate(() => { window.__mark = true; window.__was = document.querySelector('[data-do=sound]').getAttribute('aria-label'); window.__was2 = document.querySelector('[data-do=check]').innerText; }); await p.locator(`[data-do=${k}]`).tap(); await TITLE_HAD[k](p).catch(() => say(`doors: ${k} does not do what it did`)); }
+    await p.reload({ waitUntil: 'commit' }); await ready(p); await p.waitForTimeout(300);
+  }
+  const v = await p.evaluate(() => document.querySelector('.fr-ver-l').innerText); if (!/^\d+\.\d+\.\d+/.test(v)) say(`doors: the version reads "${v}"`); for (const e of p.errs) say(`doors: ${e}`); await p.context().close();
+}
 async function taps() {
   const p = await open(390, 844, 'mid', { order: 7 }); await p.waitForFunction(() => document.querySelector('.fr-ui.in')); const early = await p.evaluate(() => !window.__front.ready); await p.locator('[data-do=settings]').tap();
   await ready(p); await p.waitForTimeout(600); const n = await p.evaluate(() => document.querySelectorAll('.ui-scrim, .nv-scrim, .pm-scrim, [role=dialog]').length); await p.context().close(); if (!early) say('taps: the game was there before the buttons: nothing was proven'); if (!n) say('taps: a tap before the game was there was lost');
 }
 const t0 = Date.now(), J = (name, f) => ({ name, f }), jobs = [
   ...[[412, 915, 'new'], [412, 785, 'mid'], [390, 844, 'done'], [390, 664, 'new'], [375, 667, 'mid'], [360, 640, 'done'], [915, 412, 'new'], [844, 390, 'mid'], [667, 375, 'done']].map(([w, h, who], i) => J(`still ${w}x${h} ${who}`, () => still(w, h, who, i + 1))),
-  ...[['map', 412, 785], ['satchel', 412, 785], ['settings', 412, 785], ['level', 412, 785], ['map', 844, 390], ['level', 844, 390]].map(([w, x, y]) => J(`back ${w} ${x}x${y}`, () => back(x, y, w))), J('taps', taps), J('row', row),
+  ...[['map', 412, 785], ['satchel', 412, 785], ['settings', 412, 785], ['level', 412, 785], ['map', 844, 390], ['level', 844, 390]].map(([w, x, y]) => J(`back ${w} ${x}x${y}`, () => back(x, y, w))), J('taps', taps), J('row', row), J('doors start story key', () => doors(['start', 'story', 'keySpace'])), J('doors map satchel refresh', () => doors(['map', 'satchel', 'refresh'])), J('doors howto settings sound check', () => doors(['howto', 'settings', 'sound', 'check', 'keyEnter'])),
   J('widths 320', () => widths(320, 356)), J('widths 357', () => widths(357, 393)), J('widths 394', () => widths(394, 430)),
   J('planted still', async () => { if (!(await still(390, 664, 'mid', 3, 'move'))) say('planted: a door that moved 3 px was not seen'); }), J('planted back', async () => { if (!(await back(412, 785, 'map', true))) say('planted: a door that came back 9 px off was not seen'); }), J('planted widths', async () => { if (!(await widths(360, 360, 1, true))) say('planted: a door over the edge was not seen'); }),
 ];

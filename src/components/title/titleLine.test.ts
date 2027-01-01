@@ -27,17 +27,19 @@ class FakeImage {
 const g = globalThis as Record<string, unknown>;
 g.Image = FakeImage;
 g.createImageBitmap = async () => ({ width: 10, height: 10, close() {} });
-const { fetchTitle } = await import('./TitleScene.tsx');
+const { worldOf } = await import('./TitleScene.tsx');
 const strips = () => made.filter((m) => m.url.startsWith('strip-')), sleep = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
 
 test('strips still on their way as a level opens stop, are asked for anew by the next menu, and once in are not asked for again', async () => {
-  void fetchTitle(5); assert.equal(strips().length, 3); strips()[0].come();
+  worldOf(1); assert.equal(strips().length, 3); strips()[0].come();
   holdLine()(); assert.deepEqual(strips().map((s) => s.cut), [false, true, true], 'the one that is in stays in the browser');
-  await sleep(10); void fetchTitle(5); assert.equal(strips().length, 6, 'back in a menu: its world from the start');
+  await sleep(10); worldOf(1); assert.equal(strips().length, 6, 'back in a menu: its world from the start');
   for (const s of strips().slice(3)) s.come();
-  await sleep(10); holdLine()(); assert.ok(strips().slice(3).every((s) => !s.cut)); void fetchTitle(5); assert.equal(strips().length, 6);
+  await sleep(10); holdLine()(); assert.ok(strips().slice(3).every((s) => !s.cut)); worldOf(1); assert.equal(strips().length, 6);
 });
 test('and it asks for nothing new while a level has the line, before his tap or after it: it stands on under the card', () => {
-  const src = readFileSync(new URL('./TitleScene.tsx', import.meta.url), 'utf8'); assert.equal(src.match(/lineTaken\(\)/g)?.length, 4, 'its next forest, twice; the pair\'s moments; their own picture'); assert.ok(!/lineAhead/.test(src));
+  const of = (f: string) => readFileSync(new URL(f, import.meta.url), 'utf8'), pair = of('./pairLife.ts'), scene = of('./TitleScene.tsx');
+  assert.equal(pair.match(/lineTaken\(\)/g)?.length, 2, 'the pair\'s moments; their own picture'); assert.match(pair, /lineIdle\(20000\)\.then\(\(\) => \{ may = true; \}\)/, 'and their idles after everything a level or the story asks for');
+  assert.ok(!/lineAhead/.test(pair + scene)); assert.ok(!/worldOf\((?!world\)|n: number\))/.test(scene), 'a menu asks for its own world and no other');
   assert.equal(lineTaken(), false); const go = holdLine(); assert.equal(lineTaken(), true, 'he has tapped'); go(); assert.equal(lineTaken(), false); lineAhead(true); assert.equal(lineTaken(), true, 'fetched ahead'); lineAhead(false);
 });

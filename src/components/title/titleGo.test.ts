@@ -1,5 +1,5 @@
 /**
- * THE MENUS' PICTURES GO AS A STAGE STARTS (TitleScene.tsx letTitleGo, fetchTitle): the pair's animation sheets (31 MB of idles, up to 36
+ * THE MENUS' PICTURES GO AS A STAGE STARTS (TitleScene.tsx letTitleGo, fetchTitle; the pair: pairLife.ts letPairGo; the front page's ground: src/front/front.ts rest): the pair's animation sheets (31 MB of idles, up to 36
  * more of a moment) and the painting's strips stayed decoded behind every stage. They come back behind the pause card's leave question.
  * (No bundler here, so no strips: what they do is measured on the page, reference/qa-reports/ENG-LAIRDRAW/REPORT.md.)
  */
@@ -17,7 +17,8 @@ class FakeImage {
   naturalHeight = 50;
   decoding = '';
   url = '';
-  set src(v: string) { this.url = v; setTimeout(() => this.onload?.(), 1); }
+  static stuck = false;
+  set src(v: string) { this.url = v; if (!FakeImage.stuck) setTimeout(() => this.onload?.(), 1); }
   get src() { return this.url; }
   decode() { return Promise.resolve(); }
 }
@@ -50,16 +51,18 @@ test('he stays after all while they are still on their way: they are closed as t
 });
 
 test('the title never waits for ever: the question is answered after its time even when a picture will not come', async () => {
+  letTitleGo(); FakeImage.stuck = true;
   const t0 = performance.now();
   await Promise.race([fetchTitle(120), new Promise((r) => setTimeout(r, 2000))]);
   const took = performance.now() - t0;
   assert.ok(took >= 100 && took < 1000, `${Math.round(took)} ms`);
+  FakeImage.stuck = false;
   letTitleGo();
 });
 
 test('it is wired: every start of a stage lets them go; the pause card, for the title, stays until they are back', () => {
   const src = (f: string) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
-  assert.match(src('../../App.tsx'), /if \(screen === 'playing'\) letTitleGo\(\);\n\s*\}, \[screen\]\);/);
+  assert.match(src('../../App.tsx'), /if \(screen === 'playing'\) letTitleGo\(\);\n\s*else if \(screen !== 'paused'\) void front\(\)\?\.wake\(\);\n\s*\}, \[screen\]\);/);
   const pause = src('../PauseMenu.tsx');
   assert.match(pause, /void fetchTitle\(\)\.then\(go\)/);
   for (const to of ['map', 'title']) assert.match(pause, new RegExp(`leaveFor\\('${to}'\\)`));
