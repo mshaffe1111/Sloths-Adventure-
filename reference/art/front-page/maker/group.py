@@ -11,6 +11,8 @@ def clean(n,a): # the old paint brought to the new: broad planes, warm dark line
     f=max(1,round(900/max(a.shape[:2]))); b=cv2.resize(pm(a),None,fx=f,fy=f,interpolation=cv2.INTER_CUBIC).clip(0,1); al=np.clip((blur(b[...,3],1.1*f)-.5)*2.6+.5,0,1); q=unpm(b); solid=q[...,3]>.9; ix=nd.distance_transform_edt(~solid,return_distances=False,return_indices=True); u=(q[...,:3][ix[0],ix[1]]*255).astype(np.uint8)
     for _ in range(3): u=cv2.bilateralFilter(u,9,34,7)
     x=u.astype(np.float32)/255; l=lum(x)[...,None]; x=x**.84; x=l**.84+(x-l**.84)*1.14; d=np.clip((.24-l)/.16,0,1); x=x*(1-d)+np.array((.25,.11,.06),np.float32)*(.55+1.9*l)*d; x=x*np.array((1.06,1.0,.90),np.float32); o=np.dstack([x.clip(0,1),al]).astype(np.float32); o=cv2.resize(pm(o),(a.shape[1],a.shape[0]),interpolation=cv2.INTER_AREA); o=unpm(o).astype(np.float32)
+    if n=='drake-sit': o[...,:3]=(o[...,:3]*np.array((.80,1.06,.86),np.float32)).clip(0,1) # green beside the gray giant
+    if n=='golem2': o[...,:3]=(o[...,:3]*np.array((1.07,1.0,.95),np.float32)).clip(0,1)
     if n: CL[n]=o
     return o
 def friend(c,n,h,cx,foot,flip=False,dep=0.,deg=0,pic=None,soft=0,amt=1.,low=None,fly=False,ref=None): # dep 0 = beside the two, 1 = lost in the mist
@@ -61,20 +63,20 @@ def hill(c,v0,y,x): # the General's hill stands before the dragon
 def photo():
     import ground2 as G2; PO.W,PO.H=412,785; PO.YY,PO.XX=np.mgrid[0:785*Z,0:412*Z].astype(np.float32)/Z; c=G2.valley(412,785,-114,122,640,600); v0=c.copy()
     friend(c,'golem2',300,188,506,dep=.50,low=(376,417),fly=True)
-    friend(c,'drake-sit',262,-24,508,dep=.44,deg=5,low=(388,440),fly=True); fog(c,478,50,.55,(.95,.88,.64),5)
+    friend(c,'drake-sit',262,-30,508,dep=.36,deg=5,low=(388,440),fly=True); fog(c,478,50,.55,(.95,.88,.64),5)
     hill(c,v0,392,215)
     (G2.post(c,24,400,1.0,(.48,.33,.27)) if MET is not None else None)
-    friend(c,'eagle4',42,216,218,dep=.28,fly=True); friend(c,'chick',36,137,221,dep=.24,fly=True); friend(c,'monarch2',68,58,262,dep=.22,fly=True)
+    friend(c,'eagle4',42,228,219,dep=.28,fly=True); friend(c,'chick',34,152,232,dep=.24,fly=True); friend(c,'monarch2',68,58,262,dep=.22,fly=True)
     friend(c,'pell2',92,24,436,dep=.16,low=(428,437),fly=True)
     tea(c,(396,291),76,-24,(333,340),lambda:friend(c,'gv',162,300,432,dep=.10,low=(404,432),fly=True))
     friend(c,'otter2',142,62,540,dep=.07); fog(c,548,30,.35,(.86,.86,.64),9)
-    friend(c,'cat3',134,406,548,flip=True,dep=.03)
+    friend(c,'cat3',134,414,548,flip=True,dep=.03)
     # the log, the two on it
-    l=load(F+'log.png'); k=372/l.shape[1]; lw=warp(l,(l.shape[1]/2,0),(204,490),k); lw=sunlit(lw,**{**SUN,'body':.30}); drop(c,lw,3,6,8,.45); lay_(c,lw)
+    l=load(F+'log.png'); k=372/l.shape[1]; lw=warp(l,(l.shape[1]/2,0),(204,483),k); lw=sunlit(lw,**{**SUN,'body':.30}); drop(c,lw,3,6,8,.45); lay_(c,lw)
     pair(c,lw)
     pass
-    friend(c,('heart-bloom2' if MET is None else 'heart-bud2'),33,344,523,amt=.5)
-    friend(c,'j-stone_sentry',38,40,520); friend(c,'venom',78,380,610,amt=.8); king2(c,(46,650),.150,0,690)
+    friend(c,('heart-bloom2' if MET is None else 'heart-bud2'),29,342,519,amt=.5)
+    friend(c,'j-stone_sentry',38,40,514); friend(c,'venom',78,380,610,amt=.8); king2(c,(56,652),.146,0,708)
     return c
 def figure2(c,lw): # pose A with the letter, as the painter gets it (order.py), at the size of this page
     SC_,cx,sy=.82,186,522; f=figure('A'); arm,_,_,_=pokeyhang(); T2=lambda x,y:(cx+(x-226)*SC_/.66*.66,sy+(y-282)*SC_/.66*.66); kk=.66*SC_
@@ -91,9 +93,9 @@ def king2(c,to,k,deg=0,low=None):
     if not here('crocus2'): return
     if KG is None: import page2 as P2; KG=P2.KING[:,::-1].copy()
     w=sunlit(warp(KG,(456,600),to,k,deg),**{**SUN,'body':.17,'cool':(.62,.60,.64),'amt':0.,'wash':(1.04,.99,.86)})
-    if low is not None: t=np.clip((PO.YY-low+70)/54,0,1)[...,None]; w[...,:3]=w[...,:3]*(1-t*.86)+np.array((.05,.10,.075),np.float32)*w[...,3:]*t*.86; w=w*np.clip((low-PO.YY)/30,0,1)[...,None]
+    if low is not None: t=np.clip((PO.YY-low+46)/34,0,1)[...,None]; w[...,:3]=w[...,:3]*(1-t*.86)+np.array((.05,.10,.075),np.float32)*w[...,3:]*t*.86; w=w*np.clip((low-PO.YY)/14,0,1)[...,None]
     drop(c,w,2,3,4,.25); lay_(c,w)
-def pair(c,lw,ap=(158,505),am=(303,508),s_=1.,dt=(40,292)): # the painted two, each on the log, feet over its edge
+def pair(c,lw,ap=(158,505),am=(303,508),s_=1.,dt=(336,226)): # the painted two, each on the log, feet over its edge
     global SITP,SITM
     if SITP is None:
         import sit; SITP,SITM=sit.sitp(),sit.sitm()
@@ -105,13 +107,13 @@ def pair(c,lw,ap=(158,505),am=(303,508),s_=1.,dt=(40,292)): # the painted two, e
     d=load(T+'dotfly.png'); lay_(c,sunlit(warp(d.copy(),(d.shape[1]/2,d.shape[0]/2),dt,.24*s_,-6),**{**SUN,'body':.15}))
 def photo_side(): # 844x390: the same family, wider; the name and the board stand at the right as on FRONT's page
     import ground2 as G2; PO.W,PO.H=844,390; PO.YY,PO.XX=np.mgrid[0:390*Z,0:844*Z].astype(np.float32)/Z; c=G2.valley(844,390,-204,-186,1050,765); v0=c.copy()
-    friend(c,'golem2',228,216,306,dep=.50,low=(212,241),fly=True); friend(c,'drake-sit',232,62,318,dep=.46,deg=4,low=(205,250),fly=True); fog(c,286,34,.5,(.93,.88,.66),5)
+    friend(c,'golem2',228,232,306,dep=.50,low=(212,241),fly=True); friend(c,'drake-sit',232,32,318,dep=.38,deg=4,low=(205,250),fly=True); fog(c,286,34,.5,(.93,.88,.66),5)
     hill(c,v0,160,215); (G2.post(c,20,171,.95,(.48,.33,.27)) if MET is not None else None)
-    friend(c,'eagle4',34,230,86,dep=.34,fly=True); friend(c,'chick',28,166,88,dep=.24,fly=True); friend(c,'monarch2',56,352,92,dep=.26,fly=True)
+    friend(c,'eagle4',34,254,88,dep=.34,fly=True); friend(c,'chick',26,192,98,dep=.24,fly=True); friend(c,'monarch2',56,352,92,dep=.26,fly=True)
     friend(c,'pell2',76,24,300,dep=.14,low=(293,301),fly=True); tea(c,(474,137),70,-24,(412,187),lambda:friend(c,'gv',150,382,268,dep=.08,low=(246,268),fly=True))
     friend(c,'otter2',122,66,346,dep=.08); friend(c,'cat3',124,428,347,flip=True,dep=.03)
-    l=load(F+'log.png'); k=330/l.shape[1]; lw=sunlit(warp(l,(l.shape[1]/2,0),(238,300),k),**{**SUN,'body':.30}); drop(c,lw,3,5,7,.4); lay_(c,lw); pair(c,lw,(198,312),(316,314),.84,(112,128))
-    friend(c,('heart-bloom2' if MET is None else 'heart-bud2'),29,358,325,amt=.5); friend(c,'venom',66,428,384,amt=.8); king2(c,(60,436),.135,0,None); friend(c,'j-stone_sentry',34,30,360); return c
+    l=load(F+'log.png'); k=330/l.shape[1]; lw=sunlit(warp(l,(l.shape[1]/2,0),(238,294),k),**{**SUN,'body':.30}); drop(c,lw,3,5,7,.4); lay_(c,lw); pair(c,lw,(198,312),(320,314.5),.84,(322,118))
+    friend(c,('heart-bloom2' if MET is None else 'heart-bud2'),29,358,320,amt=.5); friend(c,'venom',66,428,384,amt=.8); king2(c,(40,394),.118,36,None); friend(c,'j-stone_sentry',33,120,314); return c
 def ui_side(c): # as on FRONT's page at 844x390
     q=load(A+'w1-1113/w15-leafcurtain.webp'); q[...,:3]=q[...,:3]*np.array((.46,.50,.42)); [put(c,q,(316,0),(x,y),k,0,f,s_) for x,y,k,s_,f in((120,-224,.60,2.4,False),(420,-240,.60,2.4,True),(720,-204,.62,2.4,False))]
     t=load(T+'name.png'); [vine(c,[(x-4,-6),(x+2,6),(x,26)],3.6) for x in(570,740)]; w=sunlit(warp(t,(550,0),(665,2),.2836,0.),**{**SUN,'body':.0,'amt':.3}); drop(c,w,3,7,6,.38); lay_(c,w)

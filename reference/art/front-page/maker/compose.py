@@ -3,17 +3,18 @@ import sys; sys.argv=['x','.']
 import numpy as np, json
 from PIL import Image
 S='/tmp/claude-0/s/955264230877/scratchpad/fp/'; J=json.load(open(S+'group/group.json')); Q=3
-UP=['golem','drake','hill-up','general','eagle','monarch','pell','queen','grandpa','queen-arm','otter','cat','log','pair','dot','bloom','bud','sentry','snake','croc']
-SIDE={'golem':(228,306,.72),'drake':(62,318,.885),'eagle':(222,98,.81),'monarch':(352,92,.82),'pell':(24,300,.826),'otter':(66,346,.859),'cat':(424,352,.925),'bloom':(356,322,.864),'bud':(356,322,.864),'sentry':(30,360,.895),'snake':(428,384,.846),'croc':(92,388,.9)}
-ANCH={'golem':(214,514),'drake':(-24,508),'eagle':(232,226),'monarch':(66,262),'pell':(24,436),'otter':(62,540),'cat':(402,560),'bloom':(348,520),'bud':(348,520),'sentry':(40,520),'snake':(380,610),'croc':(70,612)}
-WHO={'snake':1,'croc':2,'cat':3,'eagle':4,'queen':5,'otter':6,'golem':7,'monarch':8,'drake':9}; GEN={'up':(24,6),'side':(44,10)}; END=('pell','grandpa','queen-arm','bloom'); 
+UP=['golem','drake','hill-up','general','eagle','chick','monarch','pell','queen','grandpa','queen-arm','otter','cat','log','pair','dot','bloom','bud','sentry','snake','croc']
+SIDE={'golem':(232,306,.72),'drake':(32,318,.885),'eagle':(254,88,.81),'chick':(192,98,.765),'monarch':(352,92,.82),'pell':(24,300,.826),'otter':(66,346,.859),'cat':(428,347,.925),'bloom':(358,320,1.),'bud':(358,320,1.),'sentry':(120,314,.868),'snake':(428,384,.846)}
+ANCH={'golem':(188,506),'drake':(-30,508),'eagle':(228,219),'chick':(152,232),'monarch':(58,262),'pell':(24,436),'otter':(62,540),'cat':(414,548),'bloom':(342,519),'bud':(342,519),'sentry':(40,514),'snake':(380,610)}
+WHO={'chick':4,'snake':1,'croc':2,'cat':3,'eagle':4,'queen':5,'otter':6,'golem':7,'monarch':8,'drake':9}; GEN={'up':(24,6),'side':(44,10)}; END=('pell','grandpa','queen-arm','bloom'); 
 def side(n): # the same picture, its place sideways: x, y, h
-    j=J['g-'+('drake-side' if n=='drake' else n)]; 
+    j=J['g-'+(n+'-side' if n in('drake','croc') else n)]; 
+    if n=='croc': return j['x'],j['y'],j['h']
     if n in SIDE: (x,y,k),(ax,ay)=SIDE[n],ANCH[n]; return x+(j['x']-ax)*k,y+(j['y']-ay)*k,j['h']*k
-    if n in('queen','queen-arm','grandpa'): k=.872; return 382+(j['x']-281)*k,268+(j['y']-430)*k,j['h']*k
-    if n=='log': k=330/372; return 238+(j['x']-204)*k,300+(j['y']-490)*k,j['h']*k
-    if n=='pair': k=.84; return 256+(j['x']-230)*k,308+(j['y']-500)*k,j['h']*k
-    if n=='dot': k=.84; return 112+(j['x']-40)*k,128+(j['y']-292)*k,j['h']*k
+    if n in('queen','queen-arm','grandpa'): k=.926; return 382+(j['x']-300)*k,268+(j['y']-432)*k,j['h']*k
+    if n=='log': k=330/372; return 238+(j['x']-204)*k,294+(j['y']-483)*k,j['h']*k
+    if n=='pair': k=.84; return 259+(j['x']-230.5)*k,313.2+(j['y']-506.5)*k,j['h']*k
+    if n=='dot': k=.84; return 322+(j['x']-336)*k,118+(j['y']-226)*k,j['h']*k
     if n=='general': k=.95; return 20+(j['x']-24)*k,171+(j['y']-400)*k,j['h']*k
     return j['x'],j['y'],j['h']
 def go(W,H,s,cx,foot,way,met=None,extra=''):
@@ -22,7 +23,7 @@ def go(W,H,s,cx,foot,way,met=None,extra=''):
     for n in UP:
         m=n
         if n=='hill-up': m='hill-'+way
-        if n=='drake' and way=='side': m='drake-side'
+        if n in('drake','croc') and way=='side': m=n+'-side'
         if met is not None:
             if n in END or(n in WHO and WHO[n]>met and n not in('golem','drake')) or(n=='sentry' and met<7): continue
             if n in('golem','drake') and WHO[n]>met: m=m+'-far'

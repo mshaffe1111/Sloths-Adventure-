@@ -221,3 +221,6 @@ Matt has seen 24 and 25 (3:08 PM, still with the old mist) and has not answered.
 OPEN: 27 sideways, small phone, ten worlds, with only some friends met; its pieces; 667x375 and 568x320 of the new page.
 3:52 PM: Matt has 24, 25 and 27, 28 and has not answered. FRONT has the new player's page standing on t-front 538e8c182 (own commit, joins on Matt's yes). The group photograph is cut: front-page/group/ (places.json, PLACES.md), tested by maker/compose.py at five sizes; the lead's decisions: one valley for all worlds, nobody shown before he is met, no grey shapes.
 OPEN: whatever FRONT finds when building the group; her blink and his look at each other on film.
+4:22 PM: READ-1's cold look (t-read-1 dfcc499b8) found the hands wrong; all drawn anew by hand, $0 (maker/hands.py: her gripping paw, the paw on the log; 34-hands-and-feet-enlarged.jpg). READ-1 again (e7bf7a243): no hand, foot, arm or leg is wrong now. Sideways he hangs at 33 degrees. The group (27, 28) mended by the lead's list of eleven (35-the-group-enlarged.jpg, maker/mend27.py); all layers cut again and proven by compose.py.
+LESSON: enlarge every hand and foot and count BEFORE calling a picture finished; I had counted at page size and missed the grey hand and the missing foot.
+

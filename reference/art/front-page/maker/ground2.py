@@ -15,11 +15,11 @@ def lids(c,to,f,mist_): # half asleep, as he is
         x,y,rx,ry=to[0]+dx*f,to[1]+dy*f,59*f,35*f; e=np.clip((1-np.sqrt(((PO.XX-x)/rx)**2+((PO.YY-y)/ry)**2))*ry*Z*.7,0,1); cutl=y-ry*.02+(PO.XX-x)*.02; top=e*np.clip((cutl-PO.YY)*Z*.7,0,1); t=np.clip((PO.YY-(y-ry))/ry,0,1)[...,None]; st=np.array((.50,.49,.39))*(1-t)+np.array((.60,.585,.46))*t; st=st*(1-mist_*.45)+FOG_*mist_*.45; c[:]=c*(1-top[...,None])+st*top[...,None]; ln_=e*np.clip(1-np.abs(PO.YY-cutl)*Z/3.2,0,1)*.75; c[:]=c*(1-ln_[...,None])+np.array((.30,.28,.22))*ln_[...,None]
 def up_field(ox=0.,oy=0.,w=412,h=785):
     FN.setup(w,h); X=lambda x:x+ox; Y=lambda y:y+oy; c=valley(w,h,X(-72),Y(122),640,600); post(c,X(68),Y(401),1.05,(.48,.33,.27))
-    giant2(c,'dragon',(900,210),(X(92),Y(246)),.72,0,.50,(Y(300),Y(420)),0,0); giant2(c,'stone',(570,600),(X(344),Y(408)),.71,0,.48,(Y(430),Y(530)),0,0); fog(c,Y(560),34,.45,(.90,.88,.68),5)
+    giant2(c,'dragon',(900,210),(X(92),Y(246)),.72,0,.50,(Y(300),Y(420)),0,0); giant2(c,'stone',(570,600),(X(344),Y(408)),.71,0,.48,(Y(398),Y(458)),0,0); fog(c,Y(560),34,.45,(.90,.88,.68),5)
     go2.grad(c,Y(640),Y(735),(.05,.09,.07),.93); return c
 def side_field(ox=0.,oy=0.,w=844,h=390):
     FN.setup(w,h); X=lambda x:x+ox; Y=lambda y:y+oy; c=valley(w,h,X(-34),Y(-142),900,656); post(c,X(161),Y(164),.95,(.48,.33,.27))
-    giant2(c,'dragon',(900,210),(X(86),Y(112)),.50,0,.50,(Y(160),Y(290)),0,0); giant2(c,'stone',(570,600),(X(244),Y(262)),.58,0,.50,(Y(284),Y(326)),0,0); fog(c,Y(345),26,.4,(.90,.88,.68),5)
+    giant2(c,'dragon',(900,210),(X(86),Y(112)),.50,0,.50,(Y(160),Y(290)),0,0); giant2(c,'stone',(570,600),(X(244),Y(262)),.58,0,.50,(Y(272),Y(308)),0,0); fog(c,Y(345),26,.4,(.90,.88,.68),5)
     m=(np.clip((PO.XX-X(480))/150,0,1)*.42*np.clip((PO.YY-Y(170))/90,0,1))[...,None]; c[:]=c*(1-m)+np.array((.05,.09,.07))*m; go2.grad(c,Y(400),Y(470),(.05,.09,.07),.93); return c
 def smooth(c,path,pw): # a ground without squares in its sky: the finest grain, and a softer squeeze
     i=Image.fromarray((c.clip(0,1)*255).round().astype(np.uint8)).resize((pw,round(c.shape[0]*pw/c.shape[1])),1); a=np.asarray(i).astype(np.float32); a=a+np.random.default_rng(1).normal(0,1.1,a.shape[:2])[...,None]; i=Image.fromarray(a.clip(0,255).round().astype(np.uint8))

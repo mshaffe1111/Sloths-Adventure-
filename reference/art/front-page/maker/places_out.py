@@ -4,7 +4,7 @@ import compose as C
 J=C.J; g='/home/user/Sloths-Adventure-/reference/art/front-page/group/'; out={'note':'back to front; x = middle, y = foot, h = height, in the group units of layout.ts (up: foot line 606, middle 206; side: 390 and 245). ground true: goes with the ground (its size gs, its middle), not with the group.','up':[],'side':[]}
 for way in('up','side'):
     for n in C.UP:
-        m='hill-'+way if n=='hill-up' else 'drake-side' if(n=='drake' and way=='side') else n
+        m='hill-'+way if n=='hill-up' else n+'-side' if(n in('drake','croc') and way=='side') else n
         j=J['g-'+m]; x,y,h=C.side(n) if way=='side' and n!='hill-up' else (j['x'],j['y'],j['h'])
         if n=='general': x,y=x+C.GEN[way][0],y+C.GEN[way][1]
         r={'pic':'g-'+m,'x':round(x,1),'y':round(y,1),'h':round(h,1)}

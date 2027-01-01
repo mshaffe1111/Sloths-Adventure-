@@ -15,7 +15,7 @@ def wrist(p): # her wristbands, outlined by hand: green toward the arm, pink tow
     for o,m_,i in B:
         for A_,C_,col in((o,m_,(.36,.62,.46)),(m_,i,(.93,.42,.53))): c=p[...,:3]; l=lum(c); m=(reg(p.shape,A_+C_[::-1],.7)*np.clip((l-.27)/.10,0,1))[...,None]; p[...,:3]=c*(1-m)+(np.array(col,np.float32)*(.42+1.05*l[...,None])).clip(0,1)*m
 def sitm(n='sm-s1'): # her; the green stripe of her headband and wristbands back
-    a,m=inkkey(n,((738,756),(858,874),(900,918))); p=fin(a,m); c=p[...,:3]; yy,xx=np.mgrid[0:a.shape[0],0:a.shape[1]].astype(np.float32)
+    a,m=inkkey(n,((738,756),(858,874),(900,918))); m=m|(reg(a.shape,[(345,690),(360,711.5),(344,721),(332,730),(326.5,738),(323.5,747),(324,755),(318,762),(330,775),(400,775),(400,700)],.5)>.5); p=fin(a,m); c=p[...,:3]; yy,xx=np.mgrid[0:a.shape[0],0:a.shape[1]].astype(np.float32)
     pink=(c[...,0]>.60)&(c[...,0]-c[...,1]>.22)&(c[...,2]-c[...,1]>-.02)
     def stripe(region,line): # the upper part of a pink band, measured column by column
         q=pink&(region>.5); top=np.where(q.any(0),q.argmax(0),0).astype(np.float32); bot=np.where(q.any(0),q.shape[0]-1-q[::-1].argmax(0),0).astype(np.float32); ok=(bot-top)>12; X=np.arange(q.shape[1]); k=np.polyfit(X[ok],top[ok],4); k2=np.polyfit(X[ok],bot[ok],4); mid=np.polyval(k,X)+(np.polyval(k2,X)-np.polyval(k,X))*line; lo,hi=X[ok].min(),X[ok].max(); inn=(yy>np.polyval(k,X)[None]-5)&(xx>=lo-6)&(xx<=hi+6)&(c[...,0]>.42)&(c[...,0]-c[...,1]>.12)&(region>.5); inn=nd.binary_closing(inn,iterations=2); return np.clip(mid[None]-yy,0,1)*blur(inn.astype(np.float32),.8)

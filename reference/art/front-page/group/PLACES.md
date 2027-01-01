@@ -11,3 +11,11 @@ Tested: maker/compose.py puts the picture together from these files alone, by th
 - g-pair: the two as ONE picture; g-pair-blink (he), g-pair-blink2 (she), same size and foot. The log is mine now (g-log); yours goes.
 - the squirrel is the one of the new player's page, on the name log. Flicker and the snail: yours, as they are; they are not in my pictures.
 - moves, small: eagle, bat, Dot drift; cat, otter, old sloth, snake breathe; bloom sway.
+
+## AFTER READ-1's COLD LOOK (wins over what stands above)
+New files: g-chick (apart from the eagle, comes with it), g-croc and g-croc-side (the king of the new player's page; sideways another picture, flatter). All other layers are new under their old names, and nearly every place changed: please read places.json afresh.
+- The king rises out of the water before the log's end; the board may cover him, the screen's lower edge cuts him sideways.
+- Dot hangs in the free sky right of the giant's head, no longer before the dragon.
+- Sideways the dragon is farther left and green, the giant gray: two, not one heap.
+- No shadows lie on the mist any more.
+
