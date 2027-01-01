@@ -8,7 +8,7 @@ For the lead's brief `FRONT-AND-MENUS.md`. Checked against main a2c8b55527. To p
 
 **First lines (today's, without "Some are still on their way."):** Sloths is our tribute to the classic 2D platformers and the little arcade games that came before it. Every idea we borrowed, we grew into something the rainforest could call its own.
 
-**86 rows, 90 games, in the order you meet them.** Small headings "World 1", "World 2" ... keep it from being one long wall. The stage stands at the end of the row: "Stage 7-3". Who has not been there sees the row all the same. The secret one says "A secret stage", never its number.
+**86 rows, 91 games, in the order you meet them.** A heading for each world with its own name, open at the world the player is in, the rest one tap away (the lead). The stage stands at the end of the row: "Stage 7-3". Who has not been there sees the row all the same. The secret one says "Somewhere off the road", never its number (the lead).
 
 | Game | What it gave Sloths | Stage | Where it is from (not on the page) |
 |---|---|---|---|
@@ -96,7 +96,7 @@ For the lead's brief `FRONT-AND-MENUS.md`. Checked against main a2c8b55527. To p
 | **Angry Birds** | pull, aim, let go, which became a bent young tree. | 9-7 | today's row, still true; Matt's pick |
 | **Super Mario Galaxy** | something that does all you did, a moment later. | 9-8 | Matt's pick |
 | **Montezuma's Revenge** | rooms full of doors, and only two hands. | 9-9 | today's row, still true; Matt's pick |
-| **Pong** | it only works with two. | 9-10 | the guardian's design page |
+| **Arkanoid and Pong** | sending it back, stone by stone, until somebody plays with you. | 9-10 | the guardian's design page |
 | **Yars' Revenge** | nibbling through a wall, bite by bite. | a secret one | the guardian's design page |
 
 **Last, before the real rainforest:** And these gave us ideas we loved and had no room for: Bubble Bobble, Dark Souls, Donkey Kong Country Returns, Elevator Action, Hades and Loop Hero.
@@ -204,14 +204,16 @@ The first ones he meets are the nearest. So the picture grows away from Pokey, a
 **Until then a soft dark shape,** never with a name. The Golem's shape can be taken for a hill and the Drake's for a rock. That is good.
 
 ### Small friends, four at the most, and no shape before
+ART-W6's arrangement (t-art-w6, `1-upright-everybody.jpg`) wins in WHERE, this page in WHO and WHEN (the lead).
+
 | Comes after | Who | Where |
 |---|---|---|
+| the first day | the laughing Squirrel | as ART-W6 has it, on the Golem's shoulder stone |
 | 6-6 | Flicker | a small light by Meeca's shoulder |
 | 7-5 | the Stone Sentry | at the Golem's foot, his moss lifted like a hat |
-| 10-10 | Lieutenant Pell | at the very edge, thread and needle, with his lantern |
-| the secret stage | Thornbark, free | far back among the trees |
+| 10-10 | Lieutenant Pell | as ART-W6 has him |
 
-**Thornbark must have NO dark shape.** The shape alone would tell that there is a secret. He is simply there one day.
+**Thornbark is not in the picture** (the lead). A shape alone would already tell that there is a secret.
 
 ### The General
 - **Before the end:** far off on his hill, small and dark, and one lit window in the tower. No name. Everybody has seen him take her in the first scene, so this gives nothing away.

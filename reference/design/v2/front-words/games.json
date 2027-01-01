@@ -776,9 +776,10 @@
   },
   {
    "games": [
+    "Arkanoid",
     "Pong"
    ],
-   "gave": "it only works with two.",
+   "gave": "sending it back, stone by stone, until somebody plays with you.",
    "stages": [
     "9-10"
    ]
@@ -790,7 +791,8 @@
    "gave": "nibbling through a wall, bite by bite.",
    "stages": [
     "secret"
-   ]
+   ],
+   "stageText": "Somewhere off the road"
   }
  ],
  "noRoom": {
@@ -889,7 +891,7 @@
   "Angry Birds": "today's row, still true; Matt's pick",
   "Super Mario Galaxy": "Matt's pick",
   "Montezuma's Revenge": "today's row, still true; Matt's pick",
-  "Pong": "the guardian's design page",
-  "Yars' Revenge": "the guardian's design page"
+  "Yars' Revenge": "the guardian's design page",
+  "Arkanoid": "the guardian's design page"
  }
 }
