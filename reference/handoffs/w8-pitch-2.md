@@ -1,7 +1,8 @@
-# Turnover: W8-PITCH-2 (S-1, Thornbark's Hollow; the clip check), 12-31, 4:32 PM ET
+# Turnover: W8-PITCH-2 (S-1, Thornbark's Hollow; the clip check), 12-31, 7:43 PM ET
 
 - **0.10.32:** head 69fbfced414adccf4d256406b2069d8d7bcefa19 on release-0.10.20 (REL-52; nobody pushes there). All of mine that has the lead's yes is in it.
 - **The lock of 0.10.32, with S-1:** `tools/engine/lockall-main-0.10.32.json` (1a70613df9 on t-w8-pitch-2), recorded on that head: 3296 builds of 103 levels. Against 0.10.30: 13 levels changed, S-1 new.
+- **0.10.34, "Lunch is served":** the WHOLE clip check on 45b8da6b8c3b303f46caa4d2a8cfad302490d625 (t-eng-w6mud): PASS, 30 known, 853 s. It is the frozen hash if no late row came by 7:55 PM; else the check runs again on the new one. S-1 whole on it by touch: upright, child, Normal, 107 s, 4 of 5; sideways, sloppy, Easy, 109 s, 5 of 5. For the release after: the otter's talk sideways (the words' box stands over his mouth).
 - **The release after 0.10.32:** frozen at 41abfe22f996fc77fbaf585d2ef00b8af358d383 (t-eng-w6mud), all of mine in it. The WHOLE clip check on it: PASS, 30 known, 950 s. S-1 played whole on it, upright (child, Easy, 114 s) and sideways (quick, Normal, 78 s).
 - **The helps that come back (9-5's first wall, 9-7's first tree) on 41abfe22f9:** looked at, both ways up, Normal and Easy: they keep their place and cover nothing he must see (helps-again-*.jpg in reference/qa-reports/after-0.10.32).
 - **For the release after tonight's:** 0cc0667458ebada9f380174e3a286e83ee6834e3 on 41abfe22f9: the goal board of a second try begins with a capital.
