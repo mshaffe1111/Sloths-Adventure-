@@ -15,7 +15,7 @@ e=load(F+'eagle2.png'); h,w=e.shape[:2]; y,x=np.mgrid[0:h,0:w]; lim=h-13+3*np.si
 def plant(n,out): # the flower on a stem with two leaves, its foot in moss
     f=load(F+n+'.png'); k=230/f.shape[1]; f=size(pm(f),230,f.shape[0]*k); c=np.zeros((380,300,4),np.float32); INK=(.10,.08,.07)
     def lf(p,col): m=poly(380,300,p,.7); d=cv2.distanceTransform((m>.5).astype(np.uint8),cv2.DIST_L2,5); q=np.zeros_like(c); q[...,:3]=np.array(col)*(1.15-.4*np.clip((np.mgrid[0:380,0:300][0]-np.min(np.array(p)[:,1]))/90,0,1))[...,None]; t=np.clip((5-d)/1.5,0,1)[...,None]; q[...,:3]=q[...,:3]*(1-t)+np.array(INK)*t; q[...,3]=m; q=pm(q); c[:]=q+c*(1-q[...,3:])
-    a=cur((150,180),(143,250),(150,360)); lf(np.vstack([a+[-9,0],(a+[9,0])[::-1]]),(.30,.50,.22)); lf(np.vstack([cur((148,320),(95,300),(52,250)),cur((52,250),(70,310),(148,340))]),(.34,.56,.24)); lf(np.vstack([cur((150,300),(200,285),(240,232)),cur((240,232),(226,296),(152,322))]),(.38,.60,.26))
+    a=cur((150,180),(143,250),(150,360)); lf(np.vstack([a+[-9,0],(a+[9,0])[::-1]]),(.30,.50,.22)); lf(np.vstack([cur((148,336),(95,326),(40,290)),cur((40,290),(70,334),(148,354))]),(.34,.56,.24)); lf(np.vstack([cur((150,330),(205,318),(258,282)),cur((258,282),(226,330),(152,350))]),(.38,.60,.26))
     lf(np.vstack([cur((96,372),(112,340),(150,346),(190,338),(208,372)),[(208,376),(96,376)]]),(.46,.52,.20))
-    y0=196-f.shape[0]+ (14 if 'bud' in n else 6); y0=max(0,y0); q=f; X=(300-230)//2; s=c[y0:y0+q.shape[0],X:X+230]; s[:]=q+s*(1-q[...,3:]); o=c.copy(); o[...,:3]/=np.maximum(c[...,3:],1e-3); save(out,o)
+    y0=196-f.shape[0]+ (14 if 'bud' in n else 6); y0=max(0,y0)+62; q=f; X=(300-230)//2; s=c[y0:y0+q.shape[0],X:X+230]; s[:]=q+s*(1-q[...,3:]); o=c.copy(); o[...,:3]/=np.maximum(c[...,3:],1e-3); save(out,o)
 plant('heart-bloom','heart-bloom2'); plant('heart-bud','heart-bud2')

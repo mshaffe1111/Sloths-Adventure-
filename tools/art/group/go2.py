@@ -22,7 +22,7 @@ def ui(im,P,w0=412):
         t=pm(b[int(y*4):int((y+h)*4),int(x*4):int((x+w)*4)]); t=size(t,w*k*Z,h*k*Z); over(im,t,X*Z,Y*Z)
 # height, middle, foot, turned, depth: back to front. (friend, False): there only once he has come; he has no dark shape before
 P=[('drake-sit',214,14,444,0,.62),('golem2',180,202,442,0,.62),('eagle3',40,206,271,0,.5),('otter2',206,362,456,1,.44),('pell2',86,97,442,0,.34),('monarch2',84,318,246,0,.45),
-   ('j-stone_sentry',48,124,377,0,.42),('gv',144,292,452,1,.16),('queen2',112,44,508,0,.14),('cat2',138,374,524,1,.12),('GROUND',),('LOG',),('squirrel2',42,97,512,0,0),('crocus2',76,90,600,0,0),('venom',106,388,593,1,0)]
+   ('j-stone_sentry',48,124,377,0,.42),('gv',144,292,452,1,.16),('queen2',112,44,508,0,.14),('cat2',138,374,524,1,.12),('GROUND',),('LOG',),('squirrel2',42,98,509,0,0),('crocus2',76,90,600,0,0),('venom',106,388,593,1,0)]
 LATE=('pell2','j-stone_sentry','gv','flicker')
 def make(met,out):
     c=np.zeros((H*Z,W*Z,3),np.float32); w='w1sunrise'; far=strip(w+'-far',1000*Z); near=strip(w+'-near',1000*Z); near2=strip(w+'-near',760*Z)[:,::-1]; sky=strip('w1sun2-sky',860*Z); sw=sky.shape[1]
@@ -56,7 +56,7 @@ def hero(c,met):
         fig(c,n,hh,cx,foot,fl,0,met,.75,.7)
     extras(c,met)
 def extras(c,met): # the heartbloom at the log's right end, Flicker by Meeca's shoulder
-    yy,xx=np.mgrid[0:c.shape[0],0:c.shape[1]]; fig(c,'heart-bloom2' if 'end' in met else 'heart-bud2',60 if 'end' in met else 58,324,514,0,0,met,.5,.3)
+    yy,xx=np.mgrid[0:c.shape[0],0:c.shape[1]]; fig(c,'heart-bloom2' if 'end' in met else 'heart-bud2',52 if 'end' in met else 50,317,515,0,0,met,.5,.3)
     if 'flicker' in met: d=np.hypot(xx/Z-214,yy/Z-371); m=np.clip(1-d/34,0,1)[...,None]**2*.75; c[:]=c*(1-m)+np.array([1.,.95,.55])*m; fig(c,'flicker',21,217,379,0,0,met,.3,.2)
 if __name__=='__main__':
     a=make(END,'all'); b=make(FIRST,'three'); s=Image.new('RGB',(W*Z*2+30,H*Z)); s.paste(a,(0,0)); s.paste(b,(W*Z+30,0)); s.resize((1660,1560),Image.LANCZOS).save(S+'l.png')
