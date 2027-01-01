@@ -4,16 +4,19 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { drawSheet } from './sheetBake.ts';
+import { cardHead, type Heads } from './cardHead.ts';
 
 export const CAT_SMALL_URL = new URL('../assets/w3-310/cat-small.webp', import.meta.url).href;
 /** the sheet, and in it (px) each picture and the point between his feet; `face`: his head, for the round window beside his name */
 export const CAT_SMALL = {
   w: 1560, h: 394,
-  sits: { x: 0, y: 0, w: 451, h: 394, footX: 264, footY: 390 }, horn: { x: 495, y: 0, w: 562, h: 298, footX: 324, footY: 293 }, after: { x: 1101, y: 0, w: 459, h: 367, footX: 262, footY: 363 },
+  sits: { x: 0, y: 0, w: 451, h: 394, footX: 264, footY: 390, head: [269, 451, 0, 228] }, horn: { x: 495, y: 0, w: 562, h: 298, footX: 324, footY: 293, head: [371, 560, 83, 278] }, after: { x: 1101, y: 0, w: 459, h: 367, footX: 262, footY: 363, head: [268, 458, 4, 222] },
   face: { x: 208, y: 0, w: 243, h: 240 },
 } as const;
 /** story card units to a picture px (bossArt.ts drawPaintedCardBoss): 330 scene units high at scale 1, sitting */
 const K = 330 / 390 / (3 * 0.62 * 1.3);
+/** his head on his card: before, as he threatens, after (storyFaces.ts) */
+export const CAT_HEADS: Heads = [cardHead(CAT_SMALL.sits, K), cardHead(CAT_SMALL.horn, K), cardHead(CAT_SMALL.after, K)];
 
 let img: HTMLImageElement | null = null, ready = false;
 /** asked for, and there */

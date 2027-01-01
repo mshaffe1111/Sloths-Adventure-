@@ -68,12 +68,14 @@ import { FeelPairClock } from './components/FeelPairClock.tsx';
 import { ctestEnabled, isCtestStage, markCtestPlayed, recorder } from './game/playRecorder.ts';
 import { guardBack } from './game/backGuard.ts';
 import { DOT_STAGE_ID, MEECA_STAGE_ID, newStagesOn, stageTitle } from './game/extraStages.ts';
-import { midSceneAfter } from './game/midScene.ts';
+import { gateAfter, midSceneAfter, noteAfter } from './game/midScene.ts';
 import { preloadStage, readyToStart } from './game/stagePreload.ts';
 import { READY_MS, readyBuiltStage } from './game/stageReady.ts';
 import { cardWaits, PICTURES_MS, watchPictures, whenPicturesIn } from './game/pictureHold.ts';
-import { askList, fetchNext, fetchWhilePlaying, leaveLine, openFirst } from './game/nextFiles.ts';
-import { holdLine, lineAhead } from './audio/line.ts';
+import { askList, fetchNext, fetchWhilePlaying, leaveLine, noPrologue, openFirst } from './game/nextFiles.ts';
+import { openingFiles } from './game/storyOpening.ts'; // (ENG-W6LEAF)
+import { withWorldPlate } from './game/plateData.ts';
+import { holdLine, lineAhead, lineFree, lineHeld } from './audio/line.ts';
 import { warmLateClips } from './game/heroClips.ts';
 import { isEnding, medalCardMay, medalsFiled, medalsKept } from './components/medalShow.ts';
 import { keepAwake, releasesStage, resumeAction, startLoaded, storyBefore, straightOnTo } from './components/screenFlow.ts';
@@ -817,7 +819,12 @@ export default function App() {
     // (its files too, whatever world it is in: nothing is decoded, nextFiles.ts)
     const ready = (lvl: LevelConfig, make: boolean) => void fetchNext(lvl.id).then((all) => { if (all && make) void preloadStage(lvl, canvasRef.current, inPlay); });
     if (screen === 'victory' && nextStage && !ctestEnabled()) ready(nextStage, nextStage.worldIndex === activeLevel.worldIndex);
-    else if ((screen === 'world_story' && !storyAfterClear.current) || screen === 'boss_intro') ready(activeLevel, true);
+    else if ((screen === 'world_story' && !storyAfterClear.current) || screen === 'boss_intro') {
+      // (the story before it opens first: its painting had the line to itself by storyOpening.ts, and the level's files came in beside it here. 6-10's was in after 11 s and Pokey after 27; ENG-STEPFOOT, 1-1)
+      let on = true;
+      void lineFree(20000).then(() => { if (on) ready(activeLevel, true); });
+      return () => { on = false; };
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen, activeLevel.id]);
 
@@ -1041,7 +1048,7 @@ export default function App() {
             if (lvl.objectiveType === 'boss_lair') {
               // Boss defeated: play the defeat scene first
               setScreen('boss_defeat');
-            } else if (lvl.worldIndex === 1 && lvl.miniIndex === 1 && WORLD_STORIES[1] && !hasSeenFirstNote()) {
+            } else if (noteAfter(lvl) && WORLD_STORIES[1] && !hasSeenFirstNote()) {
               // the first stage is cleared: Dot arrives with Meeca's first note
               storyAfterClear.current = true;
               setScreen('world_story');
@@ -1054,7 +1061,7 @@ export default function App() {
               // (a stage that ends at the next one's door goes straight on into it, by its own story first: 4-9 at her door, then 4-10's
               //  intro, her line said there once; screenFlow.ts straightOnTo)
               startLevel(straightOnTo(lvl, generateAllLevels())!);
-            } else if (lvl.miniIndex === 9 && WORLD_GATE[lvl.worldIndex] && !hasSeenGateStory(lvl.worldIndex)) {
+            } else if (gateAfter(lvl) && WORLD_GATE[lvl.worldIndex] && !hasSeenGateStory(lvl.worldIndex)) {
               // at the fortress gate, Dot goes around to the cookhouse seam and leaves Flicker with him
               setScreen('world_gate');
             } else {
@@ -1225,18 +1232,29 @@ export default function App() {
   const nextStage = curStageIdx !== -1 && curStageIdx + 1 < allLevels.length ? allLevels[curStageIdx + 1] : null;
   const prevStage = curStageIdx > 0 ? allLevels[curStageIdx - 1] : null;
   // (and on the title, behind the opening story and in what comes between a level won and its card, once their own pictures are in: the level he goes on to, nextFiles.ts)
-  const between = screen === 'boss_defeat' || screen === 'world_mid' || screen === 'world_gate' || (screen === 'world_story' && storyAfterClear.current);
+  const between = screen === 'boss_defeat' || screen === 'world_mid' || screen === 'world_gate' || (screen === 'world_story' && storyAfterClear.current) || (screen === 'memory' && memoryPlay?.back === 'victory'), betweenNow = useRef(between);
+  betweenNow.current = between;
   const ahead = (between ? nextStage : null)?.id ?? resumeLevel.id;
+  // (a new player's first tap opens the prologue, before the level)
+  const prologue = screen === 'title' && resumeLevel.id === allLevels[0].id && !hasSeenWorldStory(1);
   useEffect(() => {
     if ((screen !== 'title' && screen !== 'story_cutscene' && !between) || ctestEnabled()) return;
     if (screen === 'story_cutscene') leaveLine();
+    if (!prologue) noPrologue(); // (ENG-W6LEAF)
     askList();
     lineAhead(true); // (the title's own extras after it: TitleScene.tsx)
     let t = 0;
-    const look = () => { if (document.readyState === 'complete' && [...document.images].every((im) => im.complete) && !pendingSheets().length) void fetchNext(ahead); else t = window.setTimeout(look, 500); };
-    t = window.setTimeout(look, 1000);
-    return () => window.clearTimeout(t);
-  }, [screen, ahead, between]);
+    // (what the page he reads has asked for is in)
+    const quiet = () => document.readyState === 'complete' && [...document.images].every((im) => im.complete) && !pendingSheets().length && !lineHeld();
+    const first = prologue ? openingFiles(INTRO_PANELS.slice(0, 2).map((p) => ({ ...p, scene: withWorldPlate(p.scene, window.innerWidth / Math.max(1, window.innerHeight) >= 1.3) }))) : [];
+    const look = () => { if (quiet()) void fetchNext(ahead, first, between ? { of: activeLevel.id, may: (k) => !betweenNow.current || (k < 2 && quiet()) } : undefined); else t = window.setTimeout(look, 500); };
+    // (the front page says itself when it stands: src/front/link.ts. Without it, or behind a story, once a second)
+    const front = prologue ? (window as { __front?: { ready?: boolean } }).__front : undefined, start = () => { window.clearTimeout(t); void fetchNext(ahead, first); };
+    if (!front) t = window.setTimeout(look, 1000);
+    else if (front.ready) start();
+    else window.addEventListener('sloth-front-ready', start, { once: true });
+    return () => { window.clearTimeout(t); window.removeEventListener('sloth-front-ready', start); };
+  }, [screen, ahead, between, prologue]);
 
   const handleNextStage = () => {
     if (nextStage) startLevel(nextStage);

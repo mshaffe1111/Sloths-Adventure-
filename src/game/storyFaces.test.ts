@@ -5,14 +5,28 @@
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { sceneList, scenePanels } from './sceneList.ts';
 import { WORLDS_DATA } from './worldsData.ts';
 import { BONUS_FIND, FINDS } from './finds.ts';
 import { directScene, directedScene } from './storyDirect.ts';
 import { stagePanelLines } from './storyStage.ts';
+import { flyersAside } from './storyFlyers.ts';
 import type { StoryPanel, StoryScene } from './story.ts';
-import { BACK_MOST, directedView, FACE_TIMES, faceBoxes, holdFaces, inView, isFree, planPicture, plateSpan, sceneSpace, storyView, walksOut, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
+import { CARD, type Head } from './cardHead.ts';
+import { CARD_STANDS } from './bossArt.ts';
+import { VENOM_HEADS } from './venomSmall.ts';
+import { VENOM_SMALL } from './venomSmallSheet.ts';
+import { CROCUS_HEADS, CROCUS_SMALL } from './crocusSmall.ts';
+import { CAT_HEADS, CAT_SMALL } from './catSmall.ts';
+import { EAGLE_HEADS, EAGLE_SMALL } from './whosHigherSmall.ts';
+import { QUEEN_HEADS, QUEEN_SMALL } from './queenSmall.ts';
+import { REAVER_HEADS, REAVER_SMALL } from './reaverSmall.ts';
+import { GOLEM_HEADS, GOLEM_SMALL } from './golemSmall.ts';
+import { MONARCH_HEADS, MONARCH_SMALL } from './monarchSmall.ts';
+import { DRAKE_HEADS, DRAKE_SMALL } from './drakeSmall.ts';
+import { BACK_MOST, directedView, FACE_TIMES, faceBoxes, headsPlan, holdFaces, inView, isFree, planPicture, plateSpan, sceneSpace, storyView, underButtons, walksOut, WHOLE_MOST, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
 
 /** css px: the screen, the top of the words' name tag, and the two buttons (left, right, top, bottom) */
 const SCREENS = {
@@ -73,6 +87,24 @@ test('every picture of every scene: every face whole, over the words and clear o
   assert.deepEqual(bad, []);
 });
 
+test('nobody of the cast lies under SKIP or the name of the scene, in every picture of every story, on five screens at both sharpnesses (the lead, 1-1): the General\'s raised club did, and the Golem\'s dark head', (t) => {
+  const bad: string[] = [], was = new Set<string>(); let most = 1;
+  for (const { id, panels } of SCENES) {
+    const dirs = directScene(panels);
+    panels.forEach((p, i) => {
+      if (p.closing || p.scene.card || p.scene.photo || p.scene.lineup) return;
+      for (const [name, s] of Object.entries(SCREENS)) for (const dpr of [1, 2]) {
+        const on = onScreen(s, dpr, !!dirs[i].noLift), scene = flyersAside(directedScene(p.scene, dirs[i], sceneSpace(s.w, s.h).wide, p.speaker), on.w, on.h, on.o), heads = headsPlan(scene, on.w, on.h, on.o), plan = planPicture(scene, on.w, on.h, on.o);
+        for (const q of underButtons(scene, on.h, heads)) was.add(`${id} ${i}: ${q}`);
+        const now = underButtons(scene, on.h, plan); if (now.length) bad.push(`${id} ${i} ${name} x${dpr}: ${now}`);
+        if (plan !== heads && plan.o.whole === 'reach') { most = Math.max(most, plan.back / heads.back); assert.ok(plan.held.length >= heads.held.length, `${id} ${i} ${name}: nobody is let go for it`); }
+      }
+    });
+  }
+  t.diagnostic(`${was.size} pictures had somebody under a sign by the heads alone: ${[...was].join(', ')}; they stand back ${most.toFixed(2)} at the most`);
+  assert.ok([...was].some((q) => q.startsWith('prologue 27')) && [...was].some((q) => q.startsWith('open7 6')), 'the check sees the old fault'); assert.deepEqual(bad, []);
+});
+
 test('a face painted into a plate is held too: World 4 opens on Pokey hanging over the gorge', () => {
   const panels = SCENES.find((q) => q.id === 'open4')!.panels, dirs = directScene(panels), on = onScreen(SCREENS['sideways 844x390'], 2, false);
   const scene = directedScene(panels[0].scene, dirs[0], true, 'Narrator');
@@ -112,4 +144,32 @@ test('the stage panel card (a story picture over play) holds its faces too', () 
     }
   });
   assert.deepEqual(bad, []);
+});
+
+test('a guardian\'s head is where his own painting has it (cardHead.ts): in the picture, its top part, and turned into the scene by the numbers the card is drawn with (the otter\'s talk, held sideways: the words lay over his mouth, 1-1)', () => {
+  const V = VENOM_SMALL, pics: Array<[string, { w: number; h: number; footX: number; footY: number; head: Head }, Head]> = [
+    ...(['calm', 'loud', 'laughs'] as const).map((k, i) => [`2 ${k}`, CROCUS_SMALL[k], CROCUS_HEADS[i]] as [string, never, Head]), ...(['sits', 'horn', 'after'] as const).map((k, i) => [`3 ${k}`, CAT_SMALL[k], CAT_HEADS[i]] as [string, never, Head]),
+    ...(['flies', 'angry', 'sits'] as const).map((k, i) => [`4 ${k}`, EAGLE_SMALL[k], EAGLE_HEADS[i]] as [string, never, Head]), ...(['calm', 'polite', 'after'] as const).map((k, i) => [`5 ${k}`, QUEEN_SMALL[k], QUEEN_HEADS[i]] as [string, never, Head]),
+    ...(['stands', 'peeps', 'after'] as const).map((k, i) => [`6 ${k}`, REAVER_SMALL[k], REAVER_HEADS[i]] as [string, never, Head]), ['7', GOLEM_SMALL as never, GOLEM_HEADS[0]], ['8', MONARCH_SMALL.her as never, MONARCH_HEADS[0]], ['9 sits', DRAKE_SMALL.sits as never, DRAKE_HEADS[0]], ['9 cup', DRAKE_SMALL.cup as never, DRAKE_HEADS[2]],
+  ];
+  assert.equal(pics.length, 19); assert.equal(Object.keys(V).length, 3); assert.equal(VENOM_HEADS.length, 3);
+  for (const [name, G, H] of pics) {
+    const [x0, x1, y0, y1] = G.head; assert.ok(x0 >= 0 && x0 < x1 && x1 <= G.w && y0 >= 0 && y0 < y1 && y1 <= G.h, `${name}: his head is not in his picture`);
+    // (one scale across and down, and his feet where the card has them: the scene's box gives the picture's back)
+    const s = (H[1] - H[0]) / (x1 - x0), d = 3 * CARD.size * CARD.drop; assert.ok(Math.abs(H[0] / s + G.footX - x0) < 0.01 && Math.abs((H[2] - d) / s + G.footY - y0) < 0.01 && Math.abs((H[3] - d) / s + G.footY - y1) < 0.01, `${name}: his box is not his head`);
+  }
+  const art = readFileSync(new URL('./storyArt.ts', import.meta.url), 'utf8'), boss = art.slice(art.indexOf("case 'boss': {"), art.indexOf('drawPaintedCardBoss(c,')); for (const n of ['s * CARD.size', 'CARD.drop', 'CARD.big']) assert.ok(boss.includes(n), `the card is not drawn by ${n}`);
+});
+
+test('after his level a guardian is in the picture whole, crown to feet, held sideways too: the knot, the pot, the lunch and the cup are what the talk is about; before it his head (the lead, 1-1)', () => {
+  let whole = 0; for (const s of [SCREENS['sideways 844x390'], SCREENS['sideways 667x375'], SCREENS['upright 390x844']])
+  for (const { id, panels } of SCENES) { const m = /^(beaten|boss)([1-9])$/.exec(id); if (!m || m[2] === '7') continue; /* (the Golem sits behind him as a giant) */ const dirs = directScene(panels);
+    panels.forEach((p, i) => { if (p.closing || p.scene.card) return; const on = onScreen(s, 2, !!dirs[i].noLift), scene = directedScene(p.scene, dirs[i], sceneSpace(s.w, s.h).wide, p.speaker), plan = planPicture(scene, on.w, on.h, on.o); if (m[1] === 'boss') { assert.ok(!plan.o.whole, `${id} ${i}`); return; }
+      const v = storyView(scene, 5, plan.w, on.h, plan.o, plan.held), vh = on.h + plan.o.top, b = faceBoxes(scene, 5, plan.w, on.h, undefined, true).find((f) => scene.actors[f.actor]?.kind === 'boss')!; assert.ok(plan.o.whole && plan.back <= WHOLE_MOST + 1e-9, `${id} ${i}: ${plan.back}`); assert.ok(isFree(inView(b, { z: v.z, fx: v.fx, cy: v.fy + (v.lift * vh) / v.z }, plan.w, vh), plan.o.free!, plan.w), `${id} ${i}: his feet are behind the words`); whole++; }); }
+  assert.ok(whole > 100, `${whole}`);
+});
+
+test('who stands on the ground in the talk has a shadow there, as Pokey has (the Queen hung in the air; the lead, 1-1); who flies, looks out of the water or brings his own ground has none', () => {
+  assert.deepEqual(Object.keys(CARD_STANDS).map(Number), [1, 2, 3, 5, 9]); for (const w of Object.values(CARD_STANDS)) for (const k of w) assert.ok(k > 100 && k < 400, `${k}`);
+  const art = readFileSync(new URL('./storyArt.ts', import.meta.url), 'utf8'); assert.match(art, /if \(there && wide && shadowCtx\) drawContactShadow\(ctx, 0, CARD\.drop - 2, wide \/ \(3 \* CARD\.size\), 100, 0\);/);
 });

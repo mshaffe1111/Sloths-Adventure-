@@ -15,6 +15,7 @@ import { guardianFaults } from './guardian.ts';
 import type { GuardianPiece } from './pieces/guardianPiece.ts';
 import { STAGE_LINES } from './pokeyJournal.ts';
 import { RealPlay } from './realPlay.ts';
+import { REAVER_SMALL } from './reaverSmall.ts';
 import { scenePanels, sceneList, unlockedScenes } from './sceneList.ts';
 import { generateStage } from './stageGenerator.ts';
 import { builtStageKeys } from './stageManifest.ts';
@@ -80,4 +81,8 @@ test('he is there before and after, and nobody has met him before his own talk: 
 });
 test('his old lair is in no build', () => {
   for (const f of ['lairs/lair-reaver-calm.webp', 'lairs/lair-reaver-rage.webp', 'lairs/lairplates-reaver.webp']) assert.ok(!existsSync(new URL(`../assets/w6to10/${f}`, import.meta.url)), f);
+});
+test('in his two talks Pokey stands on a little raft, for they are on the open water (the lead, 1-1); in no other scene of the story is there one, and it is cut from the sheet the talk has already', () => {
+  let on = 0; for (const e of sceneList()) for (const p of scenePanels(e, { finds: [], thornHeart: true, bossName: () => 'x' } as unknown as Parameters<typeof scenePanels>[1])) for (const a of p.scene.actors) { const want = (e.id === 'boss6' || e.id === 'beaten6') && a.kind === 'milo'; assert.equal(!!a.raft, want, `${e.id}: ${p.text}`); if (want) { on++; assert.ok(p.scene.actors.some((q) => q.kind === 'boss' && q.world === 6)); } }
+  assert.equal(on, 11); const { raft: R, after: A, w, h } = REAVER_SMALL; assert.ok(R.x === A.x && R.w === A.w && R.y > 300 && R.y + R.h <= h && R.x + R.w <= w && R.feet < R.h);
 });

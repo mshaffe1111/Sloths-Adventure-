@@ -1,6 +1,6 @@
 /**
  * WHAT A STORY'S PICTURES ASK FOR, from picture `idx` on, a few ahead (StoryPlayer.tsx). In a place of its own since 1-1 (ENG-STEPFOOT): a level that ends in a talk fetches the talk's pictures while he plays (stageFiles.json), and what those are is
- * asked here, by the very question the talk asks (tools/inspect/waitedFor.ts, the talk after), not written down a second time. The cast that is in every story is storyArt.ts warmStoryCast
+ * asked here, by the very question the talk asks (tools/inspect/waitedFor.ts, the talk after), not written down a second time. Who of the cast is in it: storyArt.ts warmStoryCast (storyCast.ts)
  */
 import type { StoryPanel } from './story.ts';
 import { withWorldPlate } from './plateData.ts';
@@ -9,6 +9,7 @@ import { warmGiant } from './storyGiant.ts';
 import { warmStatue } from './storyStatue.ts';
 import { warmSmall } from './storySmall.ts';
 import { loadFlour } from './storyFlour.ts';
+import { SOLDIER_CLIPS } from './soldierClips.ts';
 import { warmTen } from './storyTen.ts';
 import { loadThreads } from './storyThreads.ts';
 import { loadGolemSmall } from './golemSmall.ts';
@@ -29,6 +30,8 @@ export function askPictures(panels: readonly StoryPanel[], idx: number, side: bo
   if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'giant'))) warmGiant();
   if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'statue'))) warmStatue();
   warmThornbark(ahead);
+  // (the General's soldiers were asked for on their own page, two megabytes, and on a poor line it was read before they stood there: the gates after 9-10, 1-1)
+  if (ahead.some((p) => p.scene.actors.some((a) => a.kind === 'soldier'))) SOLDIER_CLIPS.whole();
   if (panels.some((p) => p.scene.actors.some((a) => a.floury))) loadFlour();
   warmSmall(new Set(panels.flatMap((p) => p.scene.actors.flatMap((a) => a.small ?? []))));
   if (panels.some((p) => p.scene.actors.some((a) => a.kind === 'ten'))) warmTen();

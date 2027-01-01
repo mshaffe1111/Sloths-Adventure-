@@ -17,6 +17,8 @@ The frame is `src/game/guardian.ts`; its header says what it does and why. The g
 
 **Sideways too small?** Return `near: true` with the box from `look`: the view then comes in as far as the box allows, Pokey 60 px or taller. At 844 x 390 it holds about 1020 by 265.
 
+**His picture in the talk** (`src/game/<name>Small.ts`, drawn by `bossArt.ts drawPaintedCardBoss`): each picture on the sheet says where his head is, in its own px: `head: [left, right, top of crown or ears, chin]`, and the file gives `<NAME>_HEADS` (`cardHead.ts`) to `storyFaces.ts`. By that the talk is lifted till the words are clear of his face, and after his level he stands in it whole. New paint: a new `head`; storyFaces.test.ts asks it of every sheet. Look at his talk held sideways (the satchel's Scenes page): the otter's mouth lay under the words, and the heads of five others were numbers of old paintings (1-1).
+
 **Also there since 12-29:** `tap` (a sloppy touch that came to nothing counts as one), `turn`, `rests` (the picture goes on between rounds), `goesOn` (the seam waits), `need` for each round, `cue` words.
 
 **The toy page:** `python3 tools/testlink/build.py --toy guardian`.
