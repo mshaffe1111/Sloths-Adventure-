@@ -18,3 +18,9 @@ ONE PAGE: where a player waits or feels it slow, in seconds, worst first. Measur
 **Who:** ENG-W5T the app and the feel, ENG-W6A the website and the page. Scripts: first-paint/tools/continue.mjs.txt and map.mjs.txt, front-24s/tools/walkline.mjs.txt.
 
 **Known already:** first-paint/REPORT.md (what a start is made of), front-24s/REPORT.md (the code on a poor line; 1-1's card for a new player who skips the story: 44 s at 1.6 Mbit/s, 21 s at 10).
+
+**Seen on the way, not followed up (10 Mbit/s, x4, a new player, with cut 1 in):**
+- The title's two living sloths, 1.35 MB, are fetched as How to Play opens over them (pairLife.ts). He does not see them then.
+- The golden snake's moving sheet, 1.5 MB, comes for the Punch page alone.
+- The title's music, 1.25 MB, comes at the same moment as the pictures of the first pages.
+- 1-1's own files are asked for only 7 s after its card stands: what it does before that is the processor's time. This is the larger half of the 16 s that are left.

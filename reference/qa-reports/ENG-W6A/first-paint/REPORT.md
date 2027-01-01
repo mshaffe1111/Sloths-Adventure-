@@ -1,5 +1,24 @@
 # From the tap to the level: where the time goes, and two cuts (ENG-W6A, Thu 12-31)
 
+> **WHAT BECAME OF CUT 1 (Fri 1-1): THE COPIES ARE OUT, AND SHOULD NOT BE TRIED AGAIN.** Every sheet unpacked once, off the main thread, and drawn from that copy: built, drawn the same to the px at any size, and timed. It brought 0.1 s. Tap on CONTINUE to the card opening, seconds, middle of four starts each, in turns, screen fineness 2.6, processor x4:
+>
+> | level | 0.10.34 | without copies | with copies |
+> |---|---|---|---|
+> | 1-1 | 7.8 | 6.4 | 5.7 |
+> | 1-6 | 8.3 | 7.1 | 6.7 |
+> | 5-7 | 11.6 | 10.3 | 10.7 |
+> | 9-3 | 6.6 | 5.8 | 5.4 |
+> | 1-10 | 5.4 | 4.4 | 5.0 |
+> | **mean won** | | **1.13** | **1.23** |
+>
+> One start differs from the next by more than that, and the copies cost up to 160 MB above today inside a level (the lead's limit: 60), in 40 files. My trial of 12-31 (the table further down: 1 to 2 s) was too good: its copies were drawn another way than the browser draws a picture, quicker and not the same. "Without copies" is cut 2 and the small version below, and helps every phone.
+>
+> **How a browser shrinks a picture** (found on the way, for whoever needs a bitmap to look like its picture): it halves the piece as long as the half still covers what is asked, rounding each half up, then draws that plainly ('low'); a bitmap drawn 'high' goes another way, up to a whole step of 255 apart on an edge. On a canvas: a half with an even side by an ordinary draw, one with an odd side with `globalCompositeOperation = 'copy'` (stripAside.ts makeHalf; asidecheck.mjs).
+>
+> **THE SMALL VERSION:** (1) the forest strips with an odd side are cut off the main thread like the others (one drawing of 2,830 differs, 0.015 px of 100, by 7 steps of 255); (2) a strip cut again in play waits for its copy: filmed in 5-7 and 9-3 while the phone is turned to its side and back and while the picture's quality steps down: no hole, no black, no old strip, the same changes from frame to frame as in 0.10.34; (3) the older Pokey and the action studies are out: 550 KB, 12 MB unpacked, 1,200 lines, no longer fetched. His new sheet held back 12 s: the card waited, and opened at 13.1 s with the painted Pokey.
+>
+> **From the map** (0.10.34, then with cut 2; middle of three, one round): first start 1-6 6.1 and 5.1, 5-7 9.5 and 8.6, 9-3 4.5 and 4.4; the next level in the same sitting 3.3 and 2.7, 4.5 and 4.1, 3.3 and 3.0.
+
 The lead's order of 4:29 PM. NOTHING OF THE GAME IS CHANGED: the savings were measured with trial cuts laid over a private build. On ENG-W6MUD's frozen 41abfe22f9, built as it ships, processor slowed 4 times, a fast line, a new browser for every run, upright. No phone.
 
 ## A figure of mine that was wrong
