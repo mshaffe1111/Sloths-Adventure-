@@ -34,6 +34,7 @@ import { plateImage, preloadPlates, releasePlates } from './plates.ts';
 import { drawLivePlate, preloadLivePlates, releaseLivePlates } from './livePlates.ts';
 import { CEL_HD, CEL_K, CEL_SITS, CELS, drawCel, releaseCels, warmCels } from './storyCels.ts';
 import { clearOfBox } from './storyFrame.ts';
+import { CARD } from './cardHead.ts'; // (and by these its head is found: storyFaces.ts)
 import { floorOf, PLATE_BASE, planPicture, plateBare, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
 import { GROUND_LINE, groundImage } from './storyGround.ts';
 import { isPlate, PLATES } from './plateData.ts';
@@ -975,7 +976,7 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
       break;
     }
     case 'boss': {
-      ctx.scale(s * 0.62, s * 0.62);
+      ctx.scale(s * CARD.size, s * CARD.size);
       if (face === -1) ctx.scale(-1, 1);
       if (a.beaten && !NOT_DIZZY.has(a.world ?? 1)) {
         ctx.rotate(-0.1);
@@ -983,8 +984,8 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
       }
       // a painted boss shows its painted self on the card (feet on the ground line, drawn at the same size as the vector one)
       const paintedCard = (c: CanvasRenderingContext2D) => {
-        c.translate(0, 24);
-        c.scale(1.3, 1.3);
+        c.translate(0, CARD.drop);
+        c.scale(CARD.big, CARD.big);
         // the General in a story is the grieving grandfather in his greatcoat (the story cels), not the stage's war-look sprite; his cards
         // were painted from that sprite's frames, at its scale (0.72 world units to its pixel)
         if (a.world === 10) return drawCel(c, `gn.card_${a.beaten ? 'fallen' : a.angry ? 'roar' : 'idle'}`, 0, 0, 0.72, 1);
