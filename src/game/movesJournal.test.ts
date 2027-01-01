@@ -92,3 +92,11 @@ test('new pages are announced once, and an older save meeting the journal is not
     delete (globalThis as { localStorage?: unknown }).localStorage;
   }
 });
+
+test('a move whose world is behind him is never still locked: a save loaded on a new phone brings the stages, not which lesson cards were shown (MENUS, 1-1)', () => {
+  const upTo = (w: number): Progress => ({ ...none, cleared: (s) => Number(s.split('-')[0]) <= w, skills: new Set(['shimmy', ...(w >= 4 ? ['glide'] : [])]) });
+  for (const p of PAGES) {
+    const w = Number(/World (\d+)/.exec(p.where)?.[1] ?? /clearing (\d+)-/.exec(p.where)?.[1] ?? 10);
+    assert.ok(p.open.always || p.open.found || isOpen(p, upTo(w)), `${p.id} (${p.where}) is still locked with World ${w} finished`);
+  }
+});

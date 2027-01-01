@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { PaintedIcon, paint, type AnyIcon } from '../icons/PaintedIcon.tsx';
 import { Plaque } from '../KitParts.tsx';
 import { useBack } from './useBack.ts';
@@ -41,6 +42,8 @@ export const CloseX: React.FC<{ onClose: () => void; className?: string; label?:
 /**
  * A pop-up: the dimmed screen, the painted card with its plaque, and the X. It closes the three same ways: the X, a tap outside the
  * card, and Android's Back. `wide` lets the card take more of a sideways phone (a list, a grid).
+ * It always hangs on <body>: inside another card (Settings) or the satchel's panel, that card's filter or transform made itself the
+ * screen for it, so "Start a new game?" was squeezed into the Settings card, its title cut and its second answer hidden (1-1-2027).
  */
 export const Popup: React.FC<{
   title: React.ReactNode;
@@ -58,7 +61,7 @@ export const Popup: React.FC<{
   top?: boolean;
 }> = ({ title, label, onClose, children, kicker, footer, wide, className, top }) => {
   useBack(onClose);
-  return (
+  return createPortal(
     <div className={`nv-scrim select-none${top ? ' nv-top' : ''}`} role="dialog" aria-modal="true" aria-label={label} onClick={onClose}>
       <div className={`nv-card${wide ? ' nv-wide' : ''}${className ? ` ${className}` : ''}`} onClick={(e) => e.stopPropagation()}>
         <Plaque className="nv-plaque">{title}</Plaque>
@@ -67,7 +70,8 @@ export const Popup: React.FC<{
         <div className="nv-body">{children}</div>
         {footer && <div className="nv-foot">{footer}</div>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };
 

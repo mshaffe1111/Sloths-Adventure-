@@ -52,7 +52,8 @@
 }
 .wm-leaves { display: flex; justify-content: center; gap: 10px; }
 .wm-leaves .ttl-leaf { width: 104px; }
-.wm-toast { position: fixed; z-index: 60; left: 50%; top: 42%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px);
+/* (over the Worlds pop-up, whose locked worlds say it: it stood behind it, and nobody read it) */
+.wm-toast { position: fixed; z-index: 96; left: 50%; top: 42%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px);
   padding: 10px 18px; border-radius: 16px; font: 800 16px var(--font-ui); color: #fff4d8; background: rgba(30, 16, 6, .9); border: 2px solid rgba(255, 214, 110, .6);
   box-shadow: 0 8px 20px rgba(0, 0, 0, .5); pointer-events: none; animation: fx-card-in .3s ease both; }
 

@@ -1,5 +1,4 @@
 import React from 'react';
-import { createPortal } from 'react-dom';
 import { PaintedIcon } from './icons/PaintedIcon.tsx';
 import { Popup } from './nav/Nav.tsx';
 import { WHATS_NEW, releaseLine } from '../game/whatsNew.ts';
@@ -18,8 +17,7 @@ export const WhatsNew: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       else n.add(i);
       return n;
     });
-  // on <body>, so the Settings card's filter (a containing block for fixed children) can't shrink the scrim to the card
-  return createPortal(
+  return (
     <Popup title="What’s New" label="What’s New" onClose={onClose} top className="wn-card">
       <ol className="wn-list">
         {WHATS_NEW.map((r, i) => {
@@ -49,7 +47,6 @@ export const WhatsNew: React.FC<{ onClose: () => void }> = ({ onClose }) => {
           );
         })}
       </ol>
-    </Popup>,
-    document.body,
+    </Popup>
   );
 };

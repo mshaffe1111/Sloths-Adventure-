@@ -120,7 +120,7 @@ export const PAGES: JournalPage[] = [
     },
   },
   {
-    id: 'gap', chapter: 'moving', title: 'Jump a gap', demo: 'gap', pose: 'run', open: { lesson: ['gap'] },
+    id: 'gap', chapter: 'moving', title: 'Jump a gap', demo: 'gap', pose: 'run', open: { lesson: ['gap'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Watch your step!',
     ...fromLesson('gap'),
   },
@@ -204,7 +204,7 @@ export const PAGES: JournalPage[] = [
     },
   },
   {
-    id: 'kick', chapter: 'fighting', title: 'Kick', demo: 'kick', pose: 'kick', open: { lesson: ['foe'] },
+    id: 'kick', chapter: 'fighting', title: 'Kick', demo: 'kick', pose: 'kick', open: { lesson: ['foe'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Hands are busy? Try your feet.',
     intro: 'A kick hits harder than a punch and reaches a little further.',
     lines: {
@@ -214,7 +214,7 @@ export const PAGES: JournalPage[] = [
     },
   },
   {
-    id: 'mega', chapter: 'fighting', title: 'Mega punch', demo: 'mega', pose: 'punch', open: { lesson: ['foe'] },
+    id: 'mega', chapter: 'fighting', title: 'Mega punch', demo: 'mega', pose: 'punch', open: { lesson: ['foe'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Wind up... and...',
     intro: 'Slower to throw, but it hits hardest of all. Good for big animals and bosses.',
     lines: {
@@ -224,7 +224,7 @@ export const PAGES: JournalPage[] = [
     },
   },
   {
-    id: 'stomp', chapter: 'fighting', title: 'Stomp', demo: 'stomp', pose: 'jump', open: { lesson: ['foe'] },
+    id: 'stomp', chapter: 'fighting', title: 'Stomp', demo: 'stomp', pose: 'jump', open: { lesson: ['foe'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Look out below!',
     intro: 'Land on a foe\'s head to beat it, and bounce off.',
     lines: same([{ how: 'Jump and come down on its head', what: 'Stomp', sub: 'most foes can be stomped' }]),
@@ -242,12 +242,12 @@ export const PAGES: JournalPage[] = [
     },
   },
   {
-    id: 'bird', chapter: 'fighting', title: 'Swooping birds', demo: 'bird', pose: 'duck', open: { lesson: ['eagle'] },
+    id: 'bird', chapter: 'fighting', title: 'Swooping birds', demo: 'bird', pose: 'duck', open: { lesson: ['eagle'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Keep an eye on the sky.',
     ...fromLesson('eagle'),
   },
   {
-    id: 'big', chapter: 'fighting', title: 'Big animals', demo: 'big', pose: 'kick', open: { lesson: ['tough'] },
+    id: 'big', chapter: 'fighting', title: 'Big animals', demo: 'big', pose: 'kick', open: { lesson: ['tough'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Some foes take more than one hit.',
     ...fromLesson('tough'),
   },
@@ -264,17 +264,17 @@ export const PAGES: JournalPage[] = [
 
   // ───────────── Climb & swing ─────────────
   {
-    id: 'climb', chapter: 'climbing', title: 'Climb a tree', demo: 'climb', pose: 'climb', open: { lesson: ['climb', 'climbdown'] },
+    id: 'climb', chapter: 'climbing', title: 'Climb a tree', demo: 'climb', pose: 'climb', open: { lesson: ['climb', 'climbdown'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Sloths are very good at this.',
     ...fromLesson('climb'),
   },
   {
-    id: 'swing', chapter: 'climbing', title: 'Swing on a liana', demo: 'swing', pose: 'swing', open: { lesson: ['swing'] },
+    id: 'swing', chapter: 'climbing', title: 'Swing on a liana', demo: 'swing', pose: 'swing', open: { lesson: ['swing'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Hold on tight, then let go at just the right moment.',
     ...fromLesson('swing'),
   },
   {
-    id: 'bounce', chapter: 'climbing', title: 'Bouncy mushrooms', demo: 'bounce', pose: 'jump', open: { lesson: ['bounce'] },
+    id: 'bounce', chapter: 'climbing', title: 'Bouncy mushrooms', demo: 'bounce', pose: 'jump', open: { lesson: ['bounce'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Boing!',
     ...fromLesson('bounce'),
   },
@@ -368,7 +368,7 @@ export const PAGES: JournalPage[] = [
 
   // ───────────── Dangers ─────────────
   {
-    id: 'water', chapter: 'dangers', title: 'Water', demo: 'water', pose: 'jump', open: { lesson: ['water'] },
+    id: 'water', chapter: 'dangers', title: 'Water', demo: 'water', pose: 'jump', open: { lesson: ['water'], cleared: ['2-10'] },
     where: 'Learned in World 2', riddle: 'Sloths can swim, but not here.',
     intro: 'Falling into a river costs a heart or a life. Jump from bank to bank, or ride the logs. There is water Pokey can swim in. It\'s clear to the bottom, and it comes later.',
     lines: same([
@@ -376,12 +376,12 @@ export const PAGES: JournalPage[] = [
     ]),
   },
   {
-    id: 'crumble', chapter: 'dangers', title: 'Crumbling branches', demo: 'crumble', pose: 'run', open: { lesson: ['crumble'] },
+    id: 'crumble', chapter: 'dangers', title: 'Crumbling branches', demo: 'crumble', pose: 'run', open: { lesson: ['crumble'], cleared: ['1-10'] },
     where: 'Learned in World 1', riddle: 'Creak...',
     ...fromLesson('crumble'),
   },
   {
-    id: 'moving', chapter: 'dangers', title: 'Moving platforms', demo: 'moving', pose: 'stand', open: { lesson: ['moving'] },
+    id: 'moving', chapter: 'dangers', title: 'Moving platforms', demo: 'moving', pose: 'stand', open: { lesson: ['moving'], cleared: ['2-10'] },
     where: 'Learned in World 2', riddle: 'Wait for it...',
     ...fromLesson('moving'),
   },
@@ -419,22 +419,22 @@ export const PAGES: JournalPage[] = [
     lines: same([{ how: 'Watch the yellow count', what: 'Get enough, then reach the shrine' }]),
   },
   {
-    id: 'heart', chapter: 'finding', title: 'Hearts', demo: 'heart', pose: 'stand', open: { lesson: ['heart'] },
+    id: 'heart', chapter: 'finding', title: 'Hearts', demo: 'heart', pose: 'stand', open: { lesson: ['heart'], cleared: ['1-10'] },
     where: 'Found in World 1', riddle: 'Feeling a bit hurt?',
     ...fromLesson('heart'),
   },
   {
-    id: 'power', chapter: 'finding', title: 'Power-ups', demo: 'power', pose: 'run', open: { lesson: ['power'] },
+    id: 'power', chapter: 'finding', title: 'Power-ups', demo: 'power', pose: 'run', open: { lesson: ['power'], cleared: ['3-10'] },
     where: 'Found on your travels', riddle: 'A little boost.',
     ...fromLesson('power'),
   },
   {
-    id: 'flag', chapter: 'finding', title: 'Flags', demo: 'flag', pose: 'run', open: { lesson: ['checkpoint'] },
+    id: 'flag', chapter: 'finding', title: 'Flags', demo: 'flag', pose: 'run', open: { lesson: ['checkpoint'], cleared: ['1-10'] },
     where: 'Found in World 1', riddle: 'Halfway there!',
     ...fromLesson('checkpoint'),
   },
   {
-    id: 'cage', chapter: 'finding', title: 'Friends in cages', demo: 'cage', pose: 'punch', open: { lesson: ['cage'] },
+    id: 'cage', chapter: 'finding', title: 'Friends in cages', demo: 'cage', pose: 'punch', open: { lesson: ['cage'], cleared: ['2-10'] },
     where: 'Learned in World 2', riddle: 'Someone needs your help.',
     ...fromLesson('cage'),
   },

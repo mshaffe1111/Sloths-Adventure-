@@ -147,7 +147,7 @@ const Extras: React.FC = () => (
     <section className="htp-sec">
       <h3 className="ui-label">Your game saves itself</h3>
       <p className="ui-copy">
-        Every stage, star and trophy is kept <b>on this device, in this browser</b>. Switching phones or clearing the browser's data loses it, so on the title screen <b>Save / Load</b> can write your game
+        Every stage, star and trophy is kept <b>on this device, in this browser</b>. Switching phones or clearing the browser's data loses it, so <b>Save / Load</b> (in Settings, under Saves) can write your game
         to a file or a save code, and bring it back.
       </p>
       <p className="ui-copy ui-warn">New Game erases your progress. It offers a backup first, so use it.</p>
