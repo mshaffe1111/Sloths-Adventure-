@@ -22,3 +22,8 @@ Small faults found while 0.10.35 was checked, all old, none owned yet unless nam
 How the pieces of 0.10.36 meet, as their builders say (ENG-W6LEAF, 1-1):
 - The story row on ENG-W6A's: two clashes, src/components/HowToPlay.tsx and src/game/journalScenes.ts: both from ENG-W6A, whole. Then reference/qa-reports/ENG-W6LEAF/story-cast/howto-join.patch (t-eng-w6leaf e0cd996b7433fa7323fc3743b456f5e55bd8ab72): one check of storyCast.test.ts turned to askScene; without it tsc is red. To be read before it is laid on: it changes a test.
 - FRONT on the story row: title/pairLife.ts playPair() and the offline store's registration in main.tsx wait for prologueIn() (nextFiles.ts), or 20 s; titleLine.test.ts goes red till then. Tried by nobody yet; FRONT knows both places.
+
+## Tree A, a trial (everything but FRONT), 1-1: c1b2df43bd0b6e46a34753a4af12077fcfb6658c on main 85371ac5ba
+In it: ENG-W6A a69ff6e4dd (their word still to come), stories 7d646ee51f, board b008fc2794, MENUS daf4088b3c with after-f33352b6a.patch, ENG-W6MUD 875d27b5c9, W8-PITCH-1's 4-4-rope.patch. Stamp 48c1a5e71748 (the rope line moved it; the 18 kept lists letter for letter the same but for it).
+Checked on eada0ec360, two small commits before it: types, quick gates, build check, the 40 test files any piece touched. Running on c1b2df43bd: build, clip in both letterings, draw of six levels. Not yet: the whole list, the rest of draw, paint, lock, the plays.
+Tree B = A + FRONT, apart till the lead writes Matt's yes.
