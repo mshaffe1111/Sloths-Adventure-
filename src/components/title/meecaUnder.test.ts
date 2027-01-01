@@ -48,5 +48,6 @@ test('drawn under Meeca\'s frames alone, once the sheet is in, and let go as a s
   assert.equal(n, 0, 'nothing under Pokey');
   letMeecaUnderGo();
   assert.equal(meecaUnderIn(), false);
-  assert.match(readFileSync(new URL('./TitleScene.tsx', import.meta.url), 'utf8'), /export function letTitleGo[\s\S]*?letMeecaUnderGo\(\);[^\n]*\n\}/);
+  assert.match(readFileSync(new URL('./pairLife.ts', import.meta.url), 'utf8'), /export function letPairGo[\s\S]*?letMeecaUnderGo\(\);[^\n]*\n\}/);
+  assert.match(readFileSync(new URL('./TitleScene.tsx', import.meta.url), 'utf8'), /export function letTitleGo[\s\S]*?\n {2}letPairGo\(\);[\s\S]*?\n\}/);
 });

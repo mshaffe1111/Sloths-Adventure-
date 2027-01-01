@@ -513,7 +513,7 @@ async function walk(browser, base, save, size, devBase, kept) {
   };
   const home = async () => {
     await page.goto(`${base}/?lessons=off`);
-    await opens('.ttl-play');
+    await opens('.fr-play');
     await settle();
   };
 
@@ -535,7 +535,7 @@ async function walk(browser, base, save, size, devBase, kept) {
   if (save !== 'old') await tryStep('the title on small phones', async () => {
     // (and 3 px clear of the glass at the sides: the audit forgives 2, and at 367 "How to Play" stood 1.3 off the edge, between two widths this asked. REL-52, 1-1)
     const taken = () => page.evaluate(() => {
-      const name = (e) => (e.innerText || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim(), all = [...document.querySelectorAll('.gx2-ui button')].filter((e) => e.getClientRects().length), o = []; if (all.length < 7) o.push(`there are ${all.length} buttons`);
+      const name = (e) => (e.innerText || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim(), all = [...document.querySelectorAll('.fr-ui button')].filter((e) => e.getClientRects().length), o = []; if (all.length < 7) o.push(`there are ${all.length} buttons`);
       for (const e of all) { const r = e.getBoundingClientRect(), by = new Set(); for (let i = 1; i < 10; i++) for (let j = 1; j < 10; j++) { const hit = document.elementFromPoint(r.left + (r.width * i) / 10, r.top + (r.height * j) / 10)?.closest('button'); if (hit && hit !== e) by.add(name(hit)); } for (const n of by) o.push(`"${n}" lies over "${name(e)}"`); const side = Math.min(r.left, innerWidth - r.right); if (side < 3) o.push(`"${name(e)}" stands ${side.toFixed(1)} px from the side`); }
       return o;
     });
@@ -543,14 +543,14 @@ async function walk(browser, base, save, size, devBase, kept) {
     const none = { top: 0, bottom: 0, left: 0, right: 0 }, up = size.id === 'up', notch = up ? { ...none, top: 47, bottom: 34 } : { ...none, bottom: 21, left: 47, right: 47 };
     const sizes = up ? [[320, 568], [360, 640], [367, 700], [375, 553], [375, 667], [390, 664], [390, 844], [412, 732]] : [[568, 320], [640, 360], [667, 331], [667, 375], [732, 412], [844, 390]];
     for (const [w, h] of sizes) for (const insets of [none, notch]) {
-      await at(w, h, insets); fit = '.gx2-ui'; await judge(`start screen at ${w}x${h}${insets === notch ? ' with a notch' : ''}`); fit = '';
+      await at(w, h, insets); fit = '.fr-ui'; await judge(`start screen at ${w}x${h}${insets === notch ? ' with a notch' : ''}`); fit = '';
       for (const o of await taken()) missed.push(`start screen at ${w}x${h}${insets === notch ? ' with a notch' : ''}: ${o}`);
     }
     // (planted, every run: the leaves as wide and as high as they were must be caught, or this step sees nothing)
     if (!ONLY) {
       const [w, h] = up ? [375, 667] : [667, 375]; await at(w, h, none);
-      await page.evaluate(() => { const q = document.createElement('style'); q.id = 'cc-plant-leaves'; q.textContent = '.gx2-post { justify-self: center !important; } .ttl-leaves { width: auto !important; gap: 1.6vw !important; } .ttl-leaf { flex: none !important; width: 88px !important; } .gx2-stage { min-height: 30vh !important; }'; document.head.appendChild(q); });
-      await settle(); const off = (await page.evaluate(audit, { minTap: MIN_TAP, insets: none, fit: '.gx2-ui' })).filter((x) => x.kind === 'inset' && /ttl-leaf/.test(x.sel)).length, over = (await taken()).some((o) => /lies over "World Map"/.test(o));
+      await page.evaluate(() => { const q = document.createElement('style'); q.id = 'cc-plant-leaves'; q.textContent = '#front [data-do=howto] { transform: translateX(34px); } #front [data-do=story] { transform: translateX(-40px); }'; document.head.appendChild(q); });
+      await settle(); const off = (await page.evaluate(audit, { minTap: MIN_TAP, insets: none, fit: '.fr-ui' })).filter((x) => x.kind === 'inset' && /fr-door|howto/.test(x.sel)).length, over = (await taken()).some((o) => /lies over "World Map"/.test(o));
       await page.evaluate(() => document.getElementById('cc-plant-leaves')?.remove()); if (!off || (!up && !over)) missed.push(`start screen: the planted wide leaves were NOT caught at ${w}x${h} (${off} off the screen, covered: ${over})`);
     }
     extra = null; await page.setViewportSize(size.viewport); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: size.insets }); await settle();
@@ -562,7 +562,7 @@ async function walk(browser, base, save, size, devBase, kept) {
 
   // Settings, every tab, and the pop-ups behind its buttons
   await tryStep('settings', async () => {
-    await click('.ttl-token[aria-label="Settings"]');
+    await click('.fr-token[aria-label="Settings"]');
     for (const t of await tabsUp('settings')) {
       await click(`.mf-tab:has-text("${t}")`);
       await judge(`settings: ${t}`);
@@ -592,7 +592,7 @@ async function walk(browser, base, save, size, devBase, kept) {
   // How to Play and its tabs
   await tryStep('how to play', async () => {
     await home();
-    await click('.ttl-leaf:has-text("How to Play")');
+    await click('.fr-door:has-text("How to Play")');
     await judge('how to play');
     // (every chapter, and on the finished save, where every page is open, every page of it: 12-30, eight new ones came in and none was looked at)
     {
@@ -616,7 +616,7 @@ async function walk(browser, base, save, size, devBase, kept) {
   // the World Map: every world, then the Worlds pop-up
   await tryStep('world map', async () => {
     await home();
-    await click('.ttl-leaf >> nth=0');
+    await click('.fr-door >> nth=0');
     // a fresh save asks who is exploring first
     if (await page.locator('.mp-card').count()) {
       await judge('who is exploring');
@@ -641,7 +641,7 @@ async function walk(browser, base, save, size, devBase, kept) {
   // the Satchel: every tab and its pop-ups; the Journal page by page
   await tryStep('satchel', async () => {
     await home();
-    await click('.ttl-leaf-satchel');
+    await click('[data-do=satchel]');
     for (const t of await tabsUp('satchel')) {
       await click(`.mf-tab:has-text("${t}")`);
       await judge(`satchel: ${t}`);
@@ -1253,7 +1253,7 @@ const browser = await chromium.launch(LETTERS);
 let results;
 try {
   // warm vite's dependency pass once, so six pages don't race it
-  { const p = await browser.newPage(); await p.goto(`${server.url}/?lessons=off`); await p.locator('.ttl-play').waitFor({ timeout: 90000 }).catch(() => {}); await p.close(); }
+  { const p = await browser.newPage(); await p.goto(`${server.url}/?lessons=off`); await p.locator('.fr-play').waitFor({ timeout: 90000 }).catch(() => {}); await p.close(); }
   const jobs = SAVES.flatMap((s) => SIZES.map((z) => [s, z])).filter(([s, z]) => !process.env.CLIPCHECK_WALKS || process.env.CLIPCHECK_WALKS.split(',').includes(`${s}:${z.id}`));
   // (and beside the walks, the tops of the story's paintings at sharpness 2, 412x915 and 390x844: storytop.mjs, off a dev server of its own; asked with every whole run, or by CLIPCHECK_STEPS="story tops")
   const tops = !ONLY && (STEPS.length ? STEPS.some((w) => 'story tops'.includes(w)) : !process.env.CLIPCHECK_WALKS) ? (async () => {

@@ -2,7 +2,7 @@ import { setPick11 } from './game/testlink1_1.ts';
 import { loadSeedList, seedListSettled } from './game/gen2/seedList.ts';
 import { handleBack } from './components/nav/backStack.ts';
 import { PerfReadout } from './components/PerfReadout.tsx';
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
 import type { GameScreen, LevelConfig, BossEntity } from './game/types.ts';
 import { generateAllLevels } from './game/worldsData.ts';
 import { mergeBest, type StageBest } from './game/stageBest.ts';
@@ -80,6 +80,7 @@ import { warmLateClips } from './game/heroClips.ts';
 import { isEnding, medalCardMay, medalsFiled, medalsKept } from './components/medalShow.ts';
 import { keepAwake, releasesStage, resumeAction, startLoaded, storyBefore, straightOnTo } from './components/screenFlow.ts';
 import { bootDone } from './game/boot.ts';
+import { front } from './front/link.ts';
 import { keepScreenOn, nativeApp } from './game/appShell.ts';
 import { ConfirmDialog } from './components/nav/Nav.tsx';
 import { ScreenVeil, STAGE_LIVE_EVENT } from './components/ScreenVeil.tsx';
@@ -211,6 +212,9 @@ export default function App() {
       cleared,
     };
   }, [allLevels, resumeLevel]);
+
+  // (the front page reads the save itself, src/front/state.ts: told whenever a result was written, before it is painted again)
+  useLayoutEffect(() => front()?.refresh(), [allLevels]);
 
   /**
    * the game in storage was just replaced (a save file loaded) or cleared (New Game): re-read every state kept from it, and forget the
@@ -551,6 +555,7 @@ export default function App() {
   // a stage is starting: the menus' own big pictures go (title/TitleScene.tsx letTitleGo; they fade back in over their soft copy)
   useEffect(() => {
     if (screen === 'playing') letTitleGo();
+    else if (screen !== 'paused') void front()?.wake();
   }, [screen]);
   // Update body dataset state for CSS and accessibility hooks
   useEffect(() => {
@@ -574,7 +579,7 @@ export default function App() {
     else if (!storyScreen(screen)) sound.setAmbient(null);
   }, [screen, activeLevel, musicSalt]);
 
-  // the opening splash waits for the title's pictures; any other first screen (a link straight into a stage) lets it go at once
+  // the front page stands from the first moment (index.html); any other screen has it step aside
   useEffect(() => {
     if (screen !== 'title') bootDone();
   }, [screen]);
