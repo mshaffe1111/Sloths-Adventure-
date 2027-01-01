@@ -3169,7 +3169,8 @@ export class GameEngine {
       this.seenCheck = 0;
       const cam = this.camera;
       for (const e of this.enemies) {
-        if (e.defeated || e.type === 'boss' || e.type === 'ant_hazard' || this.statSeen.has(e.type)) continue;
+        // (somebody who only wants something, like the cub in 3-9, is drawn and moved as an animal of his kind, but he is not the one the card tells how to beat)
+        if (e.defeated || e.type === 'boss' || e.type === 'ant_hazard' || e.kitWant || this.statSeen.has(e.type)) continue;
         if (e.x > cam.x - 60 && e.x < cam.x + cam.viewportWidth + 60 && e.y > cam.y - 60 && e.y < cam.y + cam.viewportHeight + 60) this.statSeen.add(e.type);
       }
     }

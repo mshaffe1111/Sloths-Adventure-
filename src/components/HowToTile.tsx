@@ -1,6 +1,6 @@
 import React from 'react';
 import { HowToPlay, journalNewCount } from './HowToPlay.tsx';
-import { MenuTile } from './MenuFrame.tsx';
+import { MenuTile } from './MenuTile.tsx';
 
 /** How to Play's tile on the in-game Settings card ("Journal" now means only the diary in the Satchel, 2026-10-30): it opens on top of
  * the card and closes back to it */

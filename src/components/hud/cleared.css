@@ -27,12 +27,12 @@
   .clr-scrim > .clr-card.clr-won .clr-stars svg:nth-child(2) { width: 36px; height: 36px; }
   .clr-scrim > .clr-card.clr-won .clr-chips { margin: 0; }
   .clr-scrim > .clr-card.clr-won .clr-clue { padding: 4px 10px; }
-  .clr-scrim > .clr-card.clr-won .clr-clue h3 { font-size: 13px; }
-  .clr-scrim > .clr-card.clr-won .clr-clue p { font-size: 12px; line-height: 1.25; }
-  .clr-scrim > .clr-card.clr-won .clr-main > .pm-go { grid-column: 1; min-height: 44px; font-size: 16px; gap: 6px; padding: 0 8px; white-space: nowrap; }
+  .clr-scrim > .clr-card.clr-won .clr-clue h3 { font-size: 14px; }
+  .clr-scrim > .clr-card.clr-won .clr-clue p { font-size: 14px; line-height: 1.25; }
+  .clr-scrim > .clr-card.clr-won .clr-main > .pm-go { grid-column: 1; min-height: 48px; font-size: 16px; gap: 6px; padding: 0 8px; white-space: nowrap; }
   .clr-scrim > .clr-card.clr-won .clr-main > .pm-go svg { width: 18px; height: 18px; }
   .clr-scrim > .clr-card.clr-won .clr-main > .clr-sec { grid-column: 2; gap: 6px; }
-  .clr-scrim > .clr-card.clr-won .clr-btn2 { min-height: 44px; font-size: 13px; gap: 4px; padding: 0 4px; white-space: nowrap; }
+  .clr-scrim > .clr-card.clr-won .clr-btn2 { min-height: 48px; font-size: 14px; gap: 4px; padding: 0 4px; white-space: nowrap; }
   .clr-scrim > .clr-card.clr-won .clr-btn2 svg { width: 15px; height: 15px; flex: none; }
 }
 
@@ -94,7 +94,7 @@
 .clr-medals.in > :nth-child(4) { animation-delay: 0.16s; }
 .clr-medals.in > :nth-child(5) { animation-delay: 0.24s; }
 .clr-medals.in > :nth-child(n+6) { animation-delay: 0.32s; }
-.clr-medals-k { font-family: var(--font-ui); font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gx-ink-soft); margin-right: 2px; }
+.clr-medals-k { font-family: var(--font-ui); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gx-ink-soft); margin-right: 2px; }
 .clr-medals.in > .clr-medals-k { animation: kit-in 0.3s ease backwards; }
 @media (max-height: 520px) { .clr-medals { min-height: 30px; margin-top: 0; } }
 @media (prefers-reduced-motion: reduce) {
@@ -148,7 +148,7 @@
   .ending-card .clr-main { justify-content: center; padding-top: 12px; }
   .ending-card .clr-praise b { font-size: 22px; }
   /* (the story's last words stay, sideways too: the win card drops its praise line on a short screen, the ending must not) */
-  .ending-card .clr-praise span { display: block; font-size: 13px; }
+  .ending-card .clr-praise span { display: block; font-size: 14px; }
   .clr-card.boss-card { grid-template-columns: 190px minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .boss-card-crest, .ending-heart { animation: none; } }
@@ -164,17 +164,17 @@
   .clr-scrim > .clr-card.clr-won { padding-top: 32px; padding-bottom: 10px; }
   .clr-scrim > .clr-card.clr-won .clr-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); column-gap: 8px; row-gap: 5px; align-items: center; }
   .clr-scrim > .clr-card.clr-won .clr-main > * { grid-column: 1 / -1; }
-  .clr-scrim > .clr-card.clr-won .clr-main > .pm-go { grid-column: 1; min-height: 46px; font-size: 17px; gap: 6px; padding: 0 10px; white-space: nowrap; }
+  .clr-scrim > .clr-card.clr-won .clr-main > .pm-go { grid-column: 1; min-height: 48px; font-size: 17px; gap: 6px; padding: 0 10px; white-space: nowrap; }
   .clr-scrim > .clr-card.clr-won .clr-main > .pm-go svg { width: 20px; height: 20px; }
   .clr-scrim > .clr-card.clr-won .clr-main > .clr-sec { grid-column: 2; gap: 8px; }
-  .clr-scrim > .clr-card.clr-won .clr-btn2 { min-height: 46px; font-size: 14px; gap: 5px; padding: 0 6px; white-space: nowrap; }
+  .clr-scrim > .clr-card.clr-won .clr-btn2 { min-height: 48px; font-size: 14px; gap: 5px; padding: 0 6px; white-space: nowrap; }
   .clr-scrim > .clr-card.clr-won .clr-btn2 svg { width: 18px; height: 18px; flex: none; }
 }
 /* (and narrow, as a small phone sideways: the three small buttons drop their pictures so their words fit) */
 @media (min-height: 361px) and (max-height: 440px) and (max-width: 760px) and (orientation: landscape) {
   .clr-scrim > .clr-card.clr-won .clr-main > .pm-go { font-size: 15px; padding: 0 6px; gap: 4px; }
   .clr-scrim > .clr-card.clr-won .clr-main > .pm-go svg { width: 16px; height: 16px; }
-  .clr-scrim > .clr-card.clr-won .clr-btn2 { font-size: 13.5px; padding: 0 4px; }
+  .clr-scrim > .clr-card.clr-won .clr-btn2 { font-size: 14px; padding: 0 4px; }
   .clr-scrim > .clr-card.clr-won .clr-btn2 > * { display: none; }
 }
 /* upright, under 900 px tall: tighter spacing, Pokey a little smaller, the three small buttons one line shorter */
@@ -186,10 +186,10 @@
   .clr-scrim > .clr-card.clr-won .clr-chip { padding: 5px 6px; }
   .clr-scrim > .clr-card.clr-won .clr-chip b { font-size: 20px; }
   .clr-scrim > .clr-card.clr-won .clr-clue { padding: 8px 12px; }
-  .clr-scrim > .clr-card.clr-won .clr-clue p { font-size: 13.5px; line-height: 1.3; }
+  .clr-scrim > .clr-card.clr-won .clr-clue p { font-size: 14px; line-height: 1.3; }
   .clr-scrim > .clr-card.clr-won .clr-main > .pm-go { min-height: 50px; }
   .clr-scrim > .clr-card.clr-won .clr-sec { gap: 8px; }
-  .clr-scrim > .clr-card.clr-won .clr-btn2 { min-height: 48px; flex-direction: column; gap: 1px; padding: 3px 4px; font-size: 13.5px; line-height: 1.1; }
+  .clr-scrim > .clr-card.clr-won .clr-btn2 { min-height: 48px; flex-direction: column; gap: 1px; padding: 3px 4px; font-size: 14px; line-height: 1.1; }
   .clr-scrim > .clr-card.clr-won .clr-btn2 > * { width: 18px; height: 18px; }
 }
 /* upright, under 760 px tall: the praise's second line and the clue's picture go, the stars and the chips a size down */
@@ -202,7 +202,7 @@
   .clr-scrim > .clr-card.clr-won .clr-medals { min-height: 32px; margin-top: 0; }
   .clr-scrim > .clr-card.clr-won .clr-chip { padding: 3px 6px; gap: 0; }
   .clr-scrim > .clr-card.clr-won .clr-chip b { font-size: 18px; }
-  .clr-scrim > .clr-card.clr-won .clr-clue p { font-size: 13px; }
+  .clr-scrim > .clr-card.clr-won .clr-clue p { font-size: 14px; }
   .clr-scrim > .clr-card.clr-won .clr-clue > :first-child { display: none; }
   .clr-scrim > .clr-card.clr-won .clr-main > .pm-go { min-height: 48px; }
 }
@@ -231,4 +231,4 @@
 .clr-next { white-space: nowrap; }
 .clr-next.short { display: none; }
 @media (max-width: 350px), (max-width: 839px) and (max-height: 520px) { .clr-next { display: none; } .clr-next.short { display: inline; } }
-@media (max-width: 600px) and (max-height: 400px) { .clr-next.short { font-size: 13.5px; } .clr-sec .clr-btn2 > :first-child { display: none; } }
+@media (max-width: 600px) and (max-height: 400px) { .clr-next.short { font-size: 14px; } .clr-sec .clr-btn2 > :first-child { display: none; } }

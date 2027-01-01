@@ -36,9 +36,54 @@ import { inRise, knowShaft, paintCat, wearRise } from '../../../src/game/risePai
 import { drawSleeper, loadSleepers } from '../../../src/game/sleepArt.ts';
 import { painted as dreamIn, tapir } from '../../../src/game/pictures/dreamArt.ts';
 
+import { drawHangBat } from '../../../src/game/batArt.ts';
+import { drawGreatStoneBird, warmGreatStoneBird } from '../../../src/game/greatStoneBirdArt.ts';
+import { HOME_ART } from '../../../src/game/homeFlowersArt.ts';
+import { inBed } from '../../../src/game/treeFolk.ts';
+import { drawSlateMoth, loadSlate } from '../../../src/game/slatePaint.ts';
+import { CELS } from '../../../src/game/storyCelData.ts';
+import { W2_FRAMES } from '../../../src/game/w2PropsData.ts';
+import { FROG_FRAMES } from '../../../src/game/frogAtlasData.ts';
+import { THORN_EYES, THORN_PIC } from '../../../src/game/railArtData.ts';
+import { FLICKER_ANIM } from '../../../src/game/flickerAnimData.ts';
+
 type G = CanvasRenderingContext2D;
+/** THE PEOPLE and the small ones, out of the game's own sheets: a cut of a sheet, its foot's middle at x, y, so high (px) */
+const SHEETS: Record<string, string> = Object.fromEntries(Object.entries(import.meta.glob('../../../src/assets/{characters,props,enemies,title,story/finds,w3-35,w3-39,w6to10/gemini}/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>).map(([k, v]) => [k.slice('../../../src/assets/'.length, -5), v]));
+const pics = new Map<string, HTMLImageElement>();
+const pic = (n: string): HTMLImageElement | null => { let i = pics.get(n); if (!i) { i = new Image(); i.src = SHEETS[n]; pics.set(n, i); } return i.complete && i.naturalWidth ? i : null; };
+type Box = { x: number; y: number; w: number; h: number };
+const cut = (g: G, n: string, b: Box | null, x: number, y: number, high: number, face: 1 | -1 = 1) => { const i = pic(n); if (!i) return; const q = b ?? { x: 0, y: 0, w: i.naturalWidth, h: i.naturalHeight }, k = high / q.h; g.save(); g.imageSmoothingQuality = 'high'; g.translate(x, y); g.scale(face, 1); g.drawImage(i, q.x, q.y, q.w, q.h, (-q.w * k) / 2, -high, q.w * k, high); g.restore(); };
+const cel = (g: G, n: string, high = 190) => { const c = CELS[n]; cut(g, `characters/cels-${c.a}`, c, 0, 0, high); };
+const W2 = W2_FRAMES as Record<string, Box>, FROG = FROG_FRAMES as Record<string, Box>;
+const SQ = 'w6to10/gemini/story18-squirrels';
 /** each: its drawing with its foot's middle about at 0, 0 */
 const DRAW: Record<string, (g: G) => void> = {
+  // (Pokey and Meeca as the front page has them, the dot of the title's own clips; what the cutting took out of her is laid under her: meecaUnder.ts)
+  pokey: (g) => cut(g, 'title/clip-pokey-idle', { x: 4 * 276, y: 0, w: 276, h: 453 }, 0, 0, 190),
+  meeca: (g) => cel(g, 'pk.stand_wait'),
+  dot: (g) => cut(g, 'characters/dot-perch-atlas', { x: 264, y: 210, w: 264, h: 210 }, 0, 0, 170, -1),
+  squirrels: (g) => { cut(g, SQ, { x: 0, y: 0, w: 282, h: 287 }, -78, -6, 118); cut(g, SQ, { x: 901, y: 0, w: 493, h: 178 }, 64, 0, 76); cut(g, SQ, { x: 286, y: 0, w: 265, h: 291 }, 6, 2, 122); },
+  gruntlewick: (g) => cel(g, 'tc.scroll'),
+  mailman: (g) => cel(g, 'po.carry_stand'),
+  grandma: (g) => cel(g, 'gr.stand_hands'),
+  flicker: (g) => cut(g, 'characters/flicker-anim', (FLICKER_ANIM as Record<string, Box>).happy_00 ?? Object.entries(FLICKER_ANIM as Record<string, Box>).find(([k]) => k.startsWith('happy'))![1], 0, 0, 110),
+  snail: (g) => cut(g, 'story/finds/snail', { x: 0, y: 0, w: 256, h: 131 }, 0, 0, 110),
+  // (7-5's stone man who never wakes: moss on his head, no light in his eyes)
+  quiet_statue: (g) => { drawSentryMan(g, { row: { x: 0 }, x: 0, y: 0, face: 1, phase: 'asleep', t: 3, eyes: 0, moss: 0, down: 0, looksDown: false, goes: false, gone: 0, dust: 0, gift: null, given: false, stands: true, blocked: false, brushed: false, ears: 0, sandy: false, sneeze: 0, stir: 0, peeks: 0, snores: false } as unknown as Man, 0); },
+  grandfather: (g) => cel(g, 'gv.tea'),
+  reed_little_ones: (g) => { const P = 'props/w2-props'; cut(g, P, W2.capyWalkA, 62, 0, 84); cut(g, P, W2.otterWalkA, -12, 2, 62); cut(g, P, W2.duckWalkA, -66, 3, 48); },
+  reed_heron: (g) => cut(g, 'props/w2-props', W2.w2HeronLook, 0, 0, 200),
+  frog_line: (g) => { for (const x of [-88, 0, 88]) cut(g, 'enemies/frog-atlas', FROG.idle, x, 0, 62); },
+  old_thorn: (g) => { cut(g, 'w3-35/thorn-head', null, 0, 0, 200); const k = 200 / THORN_PIC.head.h; THORN_EYES.at.forEach(([x, y], i) => { const n = i ? 'eyeOpen' : 'eyeShut', w = THORN_EYES.w * k, h = (w * THORN_PIC[n].h) / THORN_PIC[n].w; cut(g, i ? 'w3-35/thorn-eye-open' : 'w3-35/thorn-eye-shut', null, (x - THORN_PIC.head.w / 2) * k, (y - THORN_PIC.head.h) * k + h / 2, h); }); },
+  lonely_bat: (g) => { drawHangBat(g, 0, -120, 1, false, false, 0); },
+  cave_salamander: (g) => cut(g, 'w3-39/sal-walk', null, 0, 0, 78),
+  collared_cub: (g) => cut(g, 'w3-39/cub-sit', null, 0, 0, 180),
+  patient_turtles: (g) => { for (const [x, f] of [[-62, 1], [62, -1]] as const) drawNeighbour(g, newBack('turtle', x, 0), { shiver: 0, gape: 0, spat: 9, lift: 0, high: 0, pose: null, gray: false, peek: false, big: 1, air: 'still', airU: 0, face: f } as never, 1); },
+  great_stone_bird: (g) => { drawGreatStoneBird(g, 0, 0, { open: 1, wings: 0, beat: 0, lean: 0, phase: 'top' }, 1, 1, 0); },
+  seven_lights: (g) => { HOME_ART.load(); HOME_ART.put(g, 'jarBig', 0, 0); for (const [i, [x, y]] of ([[-16, 2], [14, -6], [20, 22], [-2, 20], [-18, 38], [6, 46], [20, 52]] as const).entries()) { const on = i < 5, r = g.createRadialGradient(x, y, 1, x, y, on ? 15 : 8); r.addColorStop(0, `rgba(255,214,110,${on ? 0.9 : 0.35})`); r.addColorStop(1, 'rgba(255,214,110,0)'); g.fillStyle = r; g.fillRect(x - 20, y - 20, 40, 40); g.fillStyle = on ? '#fff3c0' : '#b9a878'; g.beginPath(); g.ellipse(x, y, 5, 4.2, 0, 0, 7); g.fill(); } },
+  light_sleepers: (g) => { const H = [['#5b7fb8', '#e9d9a8'], ['#b5525c', '#f3e3c0'], ['#5f9a63', '#f0e6c8']] as const; (['tayra', 'ocelot', 'harpy'] as const).forEach((k, i) => { g.save(); g.translate((i - 1) * 66, i === 1 ? 10 : 0); inBed(g, k, 1, { time: 1 + i, seed: i, hat: H[i] }); g.restore(); }); },
+  door_moths: (g) => { drawSlateMoth(g, 'sits', 0, 0); },
   polite_chairs: (g) => { const c = (x: number, face: -1 | 1, bow: number, pose = 0) => ({ x, face, phase: 'stand', t: 2, hop: 'on', from: x, to: x, startled: false, away: 0, pose, bow, seed: 0 }) as unknown as ChairState; drawFollower(g, c(0, 1, 1), 0, 0.3); },
   cake_beetles: (g) => { drawFeast(g, 'beetleA', -60, -78, 120, 78); },
   minute_sitters: (g) => { drawRude(g, 'sleeperIn', 0, 0, {}); },
@@ -77,8 +122,9 @@ const CUB = ['waits', 'leap', 'stride'];
 
 /** every sheet these need, asked for; are they in? */
 function warm(): boolean {
-  mothPaint.on = true; loadTwoHeads(); wearW9(true); wearCanopy(true); wearEmber(true); wearThread(true); wearRise(true); wearCrust(true); paintTroop(true); warmV(); warmNeighbours([]); warmSentries(); warmRude({ guard: true });
-  return [feastArtReady(), loadStones(), loadSleepers(), mothReady(), twoHeadsReady(), dreamIn(), inW9('pepper'), troopIn(), warmTreeFolk(), loadCubs(), inW9('sleeper'), inCanopy(), inEmber(), inThread(), inRise(), inCrust(), coatPainted(), bentPainted(), hoardPainted()].every(Boolean);
+  mothPaint.on = true; loadTwoHeads(); wearW9(true); wearCanopy(true); wearEmber(true); wearThread(true); wearRise(true); wearCrust(true); paintTroop(true); warmV(); warmNeighbours([]); warmSentries(); warmGreatStoneBird(); loadSlate(); HOME_ART.load(); warmRude({ guard: true });
+  for (const id of Object.keys(DRAW).slice(0, 23)) { const c = document.createElement('canvas').getContext('2d')!; try { DRAW[id](c); } catch { /* its sheet is still on its way */ } }
+  return [[...pics.values()].every((i) => i.complete), feastArtReady(), loadStones(), loadSleepers(), mothReady(), twoHeadsReady(), dreamIn(), inW9('pepper'), troopIn(), warmTreeFolk(), loadCubs(), inW9('sleeper'), inCanopy(), inEmber(), inThread(), inRise(), inCrust(), coatPainted(), bentPainted(), hoardPainted()].every(Boolean);
 }
 /** drawn twice so that what it asks for on the first is there on the second; cut to its own edges; at `k` px for one of the game's */
 (window as unknown as { studio: object }).studio = {

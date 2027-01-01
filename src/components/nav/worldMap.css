@@ -7,7 +7,7 @@
   padding: calc(max(10px, env(safe-area-inset-top, 0px)) + 62px) 8px 0; }
 .wm-name { min-width: 0; flex: 0 1 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; -webkit-tap-highlight-color: transparent; }
 .wm-name:active { transform: scale(.98); }
-.wm-kick { font: 800 13px var(--font-ui); letter-spacing: .12em; text-transform: uppercase; color: #ffd36a; text-shadow: 0 1px 2px rgba(0, 0, 0, .85), 0 0 8px rgba(0, 0, 0, .6); }
+.wm-kick { font: 800 14px var(--font-ui); letter-spacing: .12em; text-transform: uppercase; color: #ffd36a; text-shadow: 0 1px 2px rgba(0, 0, 0, .85), 0 0 8px rgba(0, 0, 0, .6); }
 /* (as big as its letters allow between the two arrows (--n of them, about .56 of the size each, and the log's own ends); one too long even so takes two lines, never "...") */
 .wm-plaque { font-size: clamp(15px, calc((100vw - 142px) / (var(--n, 14) * .56 + 2.5)), 30px); max-width: min(78vw, 460px); }
 .wm-name .wm-plaque > span { white-space: normal; text-wrap: balance; line-height: 1.05; }
@@ -33,7 +33,7 @@
 /* (the box around the words: its lines are laid on the card's own grid) */
 .wm-card > .flex-1 { display: contents; }
 .wm-card .map-card-crest { grid-area: crest; margin-right: 10px; }
-.wm-card-k { grid-area: kick; display: flex; align-items: center; gap: 6px; font: 800 13px var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: #8a3b10; }
+.wm-card-k { grid-area: kick; display: flex; align-items: center; gap: 6px; font: 800 14px var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: #8a3b10; }
 .wm-card-name { grid-area: name; font-family: var(--font-fun); font-size: 21px; line-height: 1.1; color: #4a2a10; text-wrap: balance; }
 .wm-card-meta, .wm-card-lock { grid-area: meta; align-self: start; }
 .wm-card-meta { display: flex; align-items: center; gap: 10px; margin-top: 3px; font: 700 14px var(--font-ui); color: var(--gx-ink-soft); min-width: 0; }
@@ -48,11 +48,12 @@
 /* (the narrowest cards: a smaller Play, so the goal and the best points have room beside it) */
 @media (orientation: portrait) and (max-width: 350px), (orientation: landscape) and (max-height: 520px) and (max-width: 759px) {
   .wm-card .wm-play { font-size: 16px; padding: 11px 10px; min-width: 0; gap: 4px; margin-left: 6px; }
-  .wm-card .wm-card-meta { font-size: 13px; column-gap: 7px; }
+  .wm-card .wm-card-meta { font-size: 14px; column-gap: 7px; }
 }
 .wm-leaves { display: flex; justify-content: center; gap: 10px; }
 .wm-leaves .ttl-leaf { width: 104px; }
-.wm-toast { position: fixed; z-index: 60; left: 50%; top: 42%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px);
+/* (over the Worlds pop-up, whose locked worlds say it: it stood behind it, and nobody read it) */
+.wm-toast { position: fixed; z-index: 96; left: 50%; top: 42%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px);
   padding: 10px 18px; border-radius: 16px; font: 800 16px var(--font-ui); color: #fff4d8; background: rgba(30, 16, 6, .9); border: 2px solid rgba(255, 214, 110, .6);
   box-shadow: 0 8px 20px rgba(0, 0, 0, .5); pointer-events: none; animation: fx-card-in .3s ease both; }
 
@@ -66,9 +67,9 @@
 .wm-world.locked .wm-world-pic { filter: grayscale(.85) brightness(.7); }
 .wm-world-pic { flex: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
 .wm-world-t { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
-.wm-world-t small { font: 800 12px var(--font-ui); letter-spacing: .1em; text-transform: uppercase; color: #8a3b10; }
+.wm-world-t small { font: 800 14px var(--font-ui); letter-spacing: .1em; text-transform: uppercase; color: #8a3b10; }
 .wm-world-t b { font-family: var(--font-fun); font-weight: 400; font-size: 18px; line-height: 1.1; color: #4a2a10; }
-.wm-world-t i { font: 700 13px var(--font-ui); font-style: normal; color: var(--gx-ink-soft); }
+.wm-world-t i { font: 700 14px var(--font-ui); font-style: normal; color: var(--gx-ink-soft); }
 .wm-secret { display: inline-flex; align-items: center; justify-content: center; gap: 8px; align-self: center; }
 
 /* a phone on its side: the name between the corners, how far he has got in one line under it, the card and the leaves side by side under the trail */
@@ -81,7 +82,7 @@
   .wm-name .wm-plaque > span { line-height: 1.12; margin: -1px 0; }
   .wm-prog { flex-wrap: nowrap; width: max-content; gap: 5px; margin: 7px -60px 0; }
   .wm-prog-w { display: inline-flex !important; }
-  .wm-prog > span { font-size: 12px; padding: 1px 9px 1px 7px; white-space: nowrap; }
+  .wm-prog > span { font-size: 14px; letter-spacing: -.01em; padding: 1px 8px 1px 6px; white-space: nowrap; }
   .wm-arrow { width: 48px; height: 48px; }
   /* (clear of a notch at either side: its first stage and its boss lay under it) */
   .wm-trail { margin: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
@@ -107,21 +108,44 @@
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 759px) {
   .wm-card { position: relative; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: repeat(4, auto); align-content: start; grid-template-areas: "kick kick" "name name" "desc play" "meta play"; min-height: 125px; border-width: 15px; border-image-width: 15px; }
   .wm-card .map-card-crest { display: none; }
-  .wm-card-k { height: 16px; font-size: 12px; line-height: 16px; letter-spacing: .03em; gap: 4px; padding-right: 58px; }
+  .wm-card-k { height: 17px; font-size: 14px; line-height: 17px; letter-spacing: 0; gap: 4px; padding-right: 58px; }
   .wm-card-k .ic { width: 16px; height: 16px; }
   .wm-card-name { font-size: 18px; line-height: 24px; margin: -2px 0; }
-  .wm-card-desc { min-height: 0; font-size: 12.5px; line-height: 14px; margin: 1px 0 0; align-self: start; }
-  .wm-card .wm-card-meta { display: flex; font-size: 12px; line-height: 14px; gap: 8px; margin-top: 1px; }
+  .wm-card-desc { min-height: 0; font-size: 14px; line-height: 15.5px; margin: 1px 0 0; align-self: start; }
+  .wm-card .wm-card-meta { display: flex; font-size: 14px; line-height: 15px; gap: 8px; margin-top: 1px; }
   .wm-card-meta .map-cstars { position: absolute; right: 0; top: -1px; }
   .wm-card-meta .map-cstars .ic { width: 17px; height: 17px; }
   .wm-card .wm-play { align-self: end; min-width: 98px; margin: 0 0 2px 6px; font-size: 16px; padding: 11px 8px; gap: 4px; }
   .wm-leaves { gap: 0; }
-  .wm-leaves .ttl-leaf { width: 76px; min-height: 66px; font-size: 13px; }
+  .wm-leaves .ttl-leaf { width: 76px; min-height: 66px; font-size: 14px; }
   .wm-leaves .ttl-leaf-ic { width: 44px; height: 44px; }
 }
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 620px) {
   .wm-head { gap: 2px; }
-  .wm-arrow { width: 44px; height: 44px; }
+  .wm-arrow { width: 48px; height: 48px; }
   .wm-plaque { min-height: 40px; }
-  .wm-leaves .ttl-leaf { width: 70px; font-size: 12px; }
+  .wm-leaves .ttl-leaf { width: 70px; font-size: 14px; letter-spacing: -.02em; }
 }
+
+/* ───────── the stages, painted like everything else on the map (MENUS, 1-1-2027; they were flat green discs). Told apart by more than colour, and in a picture a third the size, on all ten worlds (the lead):
+   behind him: pale carved wood, its number big, leaves behind it;  next: golden, bigger, with a scalloped edge, breathing;  shut: small, dark, a vine and a lock. Painted by ART-W6 (assets/ui/disc-*.webp) ───────── */
+.wm .map-node:not(.boss) { border: 0; box-shadow: none; color: #fff4d8; background: none; }
+.wm .map-node:not(.boss)::before { content: ''; position: absolute; inset: -5px; z-index: -1; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .5)); }
+.wm .map-node.done:not(.boss)::before { background: url(../../assets/ui/disc-done.webp) center / contain no-repeat; inset: -8px; }
+.wm .map-node.ready:not(.boss)::before { background: url(../../assets/ui/disc-next.webp) center / contain no-repeat; inset: -8px; filter: drop-shadow(0 0 9px rgba(255, 214, 90, .95)) drop-shadow(0 3px 2px rgba(0, 0, 0, .5)); animation: wm-breathe 2.6s ease-in-out infinite; }
+.wm .map-node.locked:not(.boss)::before { background: url(../../assets/ui/disc-locked.webp) center / contain no-repeat; inset: 0; }
+/* (the disc brings its own lock) */
+.wm .map-node.locked:not(.boss) .map-lockbadge { opacity: 0; }
+@keyframes wm-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .wm .map-node.ready:not(.boss)::before { animation: none; transform: scale(1.06); } }
+.wm .map-node.sel:not(.boss) { outline-color: #ffffff; outline-offset: 5px; }
+.map-num { font: 400 27px/1 var(--font-fun); color: #4a2208; text-shadow: 0 0 2px #fff4d2, 0 0 2px #fff4d2, 0 1px 0 #fff4d2, 0 -1px 0 #fff4d2; }
+.wm .map-stars { width: 52px; margin-left: -6px; }
+.wm .map-stars .ic { width: 15px !important; height: auto !important; }
+/* (a field of 48 px at the least, whatever the disc's size; the shut ones are drawn smaller, so theirs reaches further out) */
+.wm .map-node::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+.wm .map-node.locked::after { inset: -8px; }
+/* everything at once: stages and stars came one after another for a second, the stars first, on nothing */
+.wm .map-node, .wm .map-stars, .wm .map-here { animation: mf-in .16s ease-out both; }
+/* the card keeps its height from stage to stage and from world to world, so the road above it never moves */
+@media (orientation: portrait) { .wm .wm-card { min-height: 170px; } .wm .wm-name { min-height: 104px; justify-content: center; } }

@@ -631,7 +631,7 @@ export default function App() {
         setScreen('world_map');
       }
     } else if (screen === 'world_map') setScreen('title');
-    else if (screen === 'title' && !document.querySelector('.pm-scrim, .ui-scrim, .nv-scrim')) setAskLeave(true);
+    else if (screen === 'title' && !document.querySelector('.mf-scrim, .ui-scrim')) setAskLeave(true);
     else esc();
   };
   // the Android app keeps the screen on only while a stage is played; a menu, the map, a story, a find's reader or the help offer lets
@@ -686,7 +686,7 @@ export default function App() {
         e.preventDefault();
         return;
       }
-      if (e.code === 'KeyM' && !e.repeat && !document.querySelector('.ui-scrim') && (screen === 'playing' || screen === 'paused' || screen === 'title')) {
+      if (e.code === 'KeyM' && !e.repeat && !document.querySelector('.ui-scrim, .mf-scrim textarea') && (screen === 'playing' || screen === 'paused' || screen === 'title')) {
         handleToggleMute();
         return;
       }
@@ -1545,7 +1545,11 @@ export default function App() {
           onPlaySecret={() => startLevel(THORNBARK_LEVEL)}
           resumeId={resumeLevel.id}
           onSaveLoaded={onSaveLoaded}
+          onNewGame={onNewGame}
+          trophyCount={badgeCount}
+          trophyTotal={BADGES.length}
           onOpenTrophies={() => openSatchel('world_map', 'trophies')}
+          onOpenCards={() => openSatchel('world_map', 'creatures')}
           onOpenSatchel={() => openSatchel('world_map', 'finds')}
         />
       )}

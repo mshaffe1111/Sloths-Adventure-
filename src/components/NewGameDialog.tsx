@@ -1,6 +1,5 @@
-import { CloseX, useBack } from './nav/Nav.tsx';
 import React from 'react';
-import { GhostOnExit } from './fx/exitGhost.ts';
+import { MenuPage } from './nav/MenuPage.tsx';
 import { browserStore, buildSave, resetProgress } from '../game/saveFile.ts';
 import { DIFFICULTY_LABEL, difficulty, setDifficulty, type Difficulty } from '../game/difficulty.ts';
 
@@ -18,8 +17,6 @@ interface Props {
 }
 
 export const NewGameDialog: React.FC<Props> = ({ onClose, onStarted, onBackup }) => {
-  // the X, a tap outside and Android Back all close it (nav/Nav.tsx)
-  useBack(onClose);
   const current = (() => {
     try {
       return buildSave(browserStore());
@@ -45,16 +42,27 @@ export const NewGameDialog: React.FC<Props> = ({ onClose, onStarted, onBackup })
   };
 
   return (
-    <div className="ui-scrim" role="dialog" aria-modal="true" aria-label="New game" onClick={onClose}>
-      <GhostOnExit />
-      <div className="ui-panel ui-saveload" onClick={(e) => e.stopPropagation()}>
-        <div className="ui-panel-head">
-          <div>
-            <div className="ui-kicker">{hasProgress ? 'Start over' : 'Before you begin'}</div>
-            <h2 className="ui-h2">New Game</h2>
-          </div>
-          <CloseX onClose={onClose} className="nv-inline" />
-        </div>
+    <MenuPage
+      title="New Game"
+      label="New game"
+      onClose={onClose}
+      className="mf-new"
+      over
+      top={<div className="mf-kicker">{hasProgress ? 'Start over' : 'Before you begin'}</div>}
+      foot={
+        <>
+            <button type="button" className="ui-btn ui-btn-gold" onClick={() => begin(false)} disabled={!level}>
+              {hasProgress ? 'Start over, with the story' : 'Start with the story'}
+            </button>
+            <button type="button" className="ui-btn ui-btn-green" onClick={() => begin(true)} disabled={!level}>
+              {hasProgress ? 'Start over, skip the story' : 'Skip the story'}
+            </button>
+            <button type="button" className="ui-btn ui-btn-plain" onClick={onClose}>
+              Cancel
+            </button>
+        </>
+      }
+    >
         <div className="ui-body">
           {hasProgress && current && (
             <>
@@ -90,19 +98,7 @@ export const NewGameDialog: React.FC<Props> = ({ onClose, onStarted, onBackup })
           <p className={`ui-copy ng-diff-note${level ? '' : ' ng-diff-ask'}`} aria-live="polite">
             {level ? 'You can change this any time in the menu.' : 'Pick Easy or Normal to start.'}
           </p>
-          <div className="ui-row">
-            <button type="button" className="ui-btn ui-btn-gold" onClick={() => begin(false)} disabled={!level}>
-              {hasProgress ? 'Start over, with the story' : 'Start with the story'}
-            </button>
-            <button type="button" className="ui-btn ui-btn-green" onClick={() => begin(true)} disabled={!level}>
-              {hasProgress ? 'Start over, skip the story' : 'Skip the story'}
-            </button>
-            <button type="button" className="ui-btn ui-btn-plain" onClick={onClose}>
-              Cancel
-            </button>
-          </div>
         </div>
-      </div>
-    </div>
+    </MenuPage>
   );
 };

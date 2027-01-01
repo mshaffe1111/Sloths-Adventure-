@@ -1,0 +1,7528 @@
+{
+"title": {
+"Sound on": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Settings": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"CONTINUE Dot's stage · 300": [
+"done-side",
+"done-up"
+],
+"World Map": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Story": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Satchel": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"How to Play": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"START ADVENTURE": [
+"new-side",
+"new-up"
+],
+"CONTINUE Dot's stage · 92": [
+"w5-side",
+"w5-up"
+]
+},
+"settings Sound": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Sound": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Game": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Saves": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"About": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Mute all": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Done": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"settings Game": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Sound": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Game": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Saves": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"About": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Off": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Easy": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Normal": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Screen": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Pad": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"On": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"On + forward": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Left": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Right": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Touch sensitivity": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Auto": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Full": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Gentle": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"None": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"+2": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"+4": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"100%": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"90%": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"80%": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Done": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"settings Saves": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Sound": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Game": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Saves": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"About": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Open": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"New": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Done": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"save load": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Save": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Load": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Save to file": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Copy save code": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"save load Save": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Save": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Load": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Save to file": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Copy save code": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"save load Load": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Save": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Load": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Choose save file…": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Read code": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"new game question": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Keep my game": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Yes, start over": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Easy For the story and for learning to play. Shorter jumps, ": [
+"new-side",
+"new-up"
+],
+"Normal The adventure as it was meant to be played.": [
+"new-side",
+"new-up"
+],
+"Start with the story": [
+"new-side",
+"new-up"
+],
+"Skip the story": [
+"new-side",
+"new-up"
+],
+"Cancel": [
+"new-side",
+"new-up"
+]
+},
+"new game": {
+"Close": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Save a backup file first": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Easy For the story and for learning to play. Shorter jumps, ": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Normal The adventure as it was meant to be played.": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Start over, with the story": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Start over, skip the story": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Cancel": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+]
+},
+"settings Trophies": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Sound": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Game": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Saves": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"About": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Jungle Cards": [
+"done-side",
+"new-side",
+"w5-side"
+],
+"Done": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies 100 of 100 earned": [
+"done-up"
+],
+"Jungle Cards Meet every creature": [
+"done-up",
+"new-up",
+"w5-up"
+],
+"Trophies 0 of 100 earned": [
+"new-up"
+],
+"Trophies 44 of 100 earned": [
+"w5-up"
+]
+},
+"settings About": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Sound": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Game": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Saves": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"About": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Play": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Shaffer": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Our story ›": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Inspired by ›": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"What’s New": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Done": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"about our story": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Sound": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Game": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Saves": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"About": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Back to About": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Done": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"about inspired by": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Sound": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Game": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Saves": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"About": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Back to About": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Done": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"whats new": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Lunch is servedNew Version 0.10.34 · Jan 1, 2027": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Ready, set, go Version 0.10.33 · Dec 31, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"No punches needed Version 0.10.32 · Dec 31, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Full hands Version 0.10.31 · Dec 31, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Hot feet Version 0.10.30 · Dec 30, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Almost morning Version 0.10.29 · Dec 27, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Up past bedtime Version 0.10.28 · Dec 26, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Everybody to bed Version 0.10.27 · Dec 26, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Three stars at the top Version 0.10.26 · Dec 25, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Up and over, in one stroke Version 0.10.25 · Dec 25, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Into the old ruins Version 0.10.24 · Dec 24, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"A few bumps, smoothed out Version 0.10.23 · Dec 24, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"The water, and everybody in it Version 0.10.22 · Dec 23, 202": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"All the way up to her parlour Version 0.10.21 · Dec 23, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Her tower, and the orchids, done properly Version 0.10.20 · ": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Do not sit down Version 0.10.19 · Dec 22, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Round and round her tower Version 0.10.18 · Dec 22, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Down the wet moss Version 0.10.17 · Dec 21, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Five floors up her cliff Version 0.10.16 · Dec 19, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Nets, knots and her wind Version 0.10.15 · Dec 19, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Slow down, then hold on Version 0.10.14 · Dec 17, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Off the edge, leaf open Version 0.10.13 · Dec 15, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Up out of the mist Version 0.10.12 · Dec 15, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Everyone wants something Version 0.10.11 · Dec 14, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Deeper into the dark Version 0.10.10 · Dec 11, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Glowworms and sleeping vines Version 0.10.9 · Dec 9, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Right behind it Version 0.10.8 · Dec 8, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Something huge in the dark Version 0.10.7 · Dec 8, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Down into the dark Version 0.10.6 · Dec 5, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"The King’s Drum Version 0.10.5 · Nov 28, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Water wheels and the mail boat Version 0.10.4 · Nov 27, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Two little fixes Version 0.10.3 · Nov 25, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Walk them home Version 0.10.2 · Nov 23, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Count to four Version 0.10.1 · Nov 21, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Across the river Version 0.10.0 · Nov 20, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Down to the river Version 0.9.9 · Nov 15, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Two new stages Version 0.9.8 · Nov 13, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Petals and snakes, rebuilt Version 0.9.7 · Nov 13, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Into the Canopy, rebuilt Version 0.9.6 · Nov 11, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"A brand-new first stage Version 0.9.5 · Nov 6, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Painted all over Version 0.9.4 · Nov 4, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Fresh paint Version 0.9.3 · Nov 1, 2026, evening": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Meeca’s stage fixed, new menus and the Satchel Version 0.9.2": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Faster stages and new skies Version 0.9.1 · Oct 31, 2026, ni": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World 8 rebuilt Version 0.9.0 · Oct 31, 2026, evening": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Pokey moves better than ever Oct 31, 2026, morning": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Smoother, with a new look and new sounds Oct 30, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World 6, two special stages and boss art Oct 29, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Worlds 1 to 4 rebuilt Oct 28, 2026": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"howto Moving": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 9/10": [
+"done-side",
+"done-up"
+],
+"Fighting 3/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Climb & swing 2/5": [
+"done-side",
+"done-up"
+],
+"Sneaking 4/4": [
+"done-side",
+"done-up"
+],
+"Dangers 2/5": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Finding things 4/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stars, lives & saving": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Run": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Jump": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Double jump": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Duck": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"A page still to come: Learned in World 1": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Leaf glide": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Chimes, then wind": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Warm air": [
+"done-side",
+"done-up"
+],
+"Swim": [
+"done-side",
+"done-up"
+],
+"Dig": [
+"done-side",
+"done-up"
+],
+"Moving 3/10": [
+"new-side",
+"new-up"
+],
+"Fighting 1/8": [
+"new-side",
+"new-up"
+],
+"Climb & swing 0/5": [
+"new-side",
+"new-up"
+],
+"Sneaking 0/4": [
+"new-side",
+"new-up"
+],
+"Dangers 0/5": [
+"new-side",
+"new-up"
+],
+"Finding things 0/8": [
+"new-side",
+"new-up"
+],
+"A page still to come: Learned in World 4": [
+"new-side",
+"new-up"
+],
+"A page still to come: Learned in World 5": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"A page still to come: Learned in World 6": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 6/10": [
+"w5-side",
+"w5-up"
+],
+"Climb & swing 1/5": [
+"w5-side",
+"w5-up"
+],
+"Sneaking 3/4": [
+"w5-side",
+"w5-up"
+]
+},
+"howto Moving page": {
+"Moving": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 9/10": [
+"done-side",
+"done-up"
+],
+"Fighting 3/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Climb & swing 2/5": [
+"done-side",
+"done-up"
+],
+"Sneaking 4/4": [
+"done-side",
+"done-up"
+],
+"Dangers 2/5": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Finding things 4/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stars, lives & saving": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"‹ Back": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Jump ›": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 3/10": [
+"new-side",
+"new-up"
+],
+"Fighting 1/8": [
+"new-side",
+"new-up"
+],
+"Climb & swing 0/5": [
+"new-side",
+"new-up"
+],
+"Sneaking 0/4": [
+"new-side",
+"new-up"
+],
+"Dangers 0/5": [
+"new-side",
+"new-up"
+],
+"Finding things 0/8": [
+"new-side",
+"new-up"
+],
+"Moving 6/10": [
+"w5-side",
+"w5-up"
+],
+"Climb & swing 1/5": [
+"w5-side",
+"w5-up"
+],
+"Sneaking 3/4": [
+"w5-side",
+"w5-up"
+]
+},
+"howto Moving page to come": {
+"Moving": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 9/10": [
+"done-side",
+"done-up"
+],
+"Fighting 3/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Climb & swing 2/5": [
+"done-side",
+"done-up"
+],
+"Sneaking 4/4": [
+"done-side",
+"done-up"
+],
+"Dangers 2/5": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Finding things 4/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stars, lives & saving": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"‹ Duck": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Leaf glide ›": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Moving 3/10": [
+"new-side",
+"new-up"
+],
+"Fighting 1/8": [
+"new-side",
+"new-up"
+],
+"Climb & swing 0/5": [
+"new-side",
+"new-up"
+],
+"Sneaking 0/4": [
+"new-side",
+"new-up"
+],
+"Dangers 0/5": [
+"new-side",
+"new-up"
+],
+"Finding things 0/8": [
+"new-side",
+"new-up"
+],
+"‹ Jump": [
+"new-side",
+"new-up"
+],
+"Duck ›": [
+"new-side",
+"new-up"
+],
+"Moving 6/10": [
+"w5-side",
+"w5-up"
+],
+"Climb & swing 1/5": [
+"w5-side",
+"w5-up"
+],
+"Sneaking 3/4": [
+"w5-side",
+"w5-up"
+]
+},
+"howto Fighting": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 9/10": [
+"done-side",
+"done-up"
+],
+"Fighting 3/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Climb & swing 2/5": [
+"done-side",
+"done-up"
+],
+"Sneaking 4/4": [
+"done-side",
+"done-up"
+],
+"Dangers 2/5": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Finding things 4/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stars, lives & saving": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Punch": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"A page still to come: Learned in World 1": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Not this one!": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Guardians": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Moving 3/10": [
+"new-side",
+"new-up"
+],
+"Fighting 1/8": [
+"new-side",
+"new-up"
+],
+"Climb & swing 0/5": [
+"new-side",
+"new-up"
+],
+"Sneaking 0/4": [
+"new-side",
+"new-up"
+],
+"Dangers 0/5": [
+"new-side",
+"new-up"
+],
+"Finding things 0/8": [
+"new-side",
+"new-up"
+],
+"A page still to come: Learned in World 3": [
+"new-side",
+"new-up"
+],
+"A page still to come: At the end of World 1": [
+"new-side",
+"new-up"
+],
+"Moving 6/10": [
+"w5-side",
+"w5-up"
+],
+"Climb & swing 1/5": [
+"w5-side",
+"w5-up"
+],
+"Sneaking 3/4": [
+"w5-side",
+"w5-up"
+]
+},
+"howto Fighting page": {
+"Fighting": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 9/10": [
+"done-side",
+"done-up"
+],
+"Fighting 3/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Climb & swing 2/5": [
+"done-side",
+"done-up"
+],
+"Sneaking 4/4": [
+"done-side",
+"done-up"
+],
+"Dangers 2/5": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Finding things 4/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stars, lives & saving": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"‹ Back": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"? ? ? ›": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 3/10": [
+"new-side",
+"new-up"
+],
+"Fighting 1/8": [
+"new-side",
+"new-up"
+],
+"Climb & swing 0/5": [
+"new-side",
+"new-up"
+],
+"Sneaking 0/4": [
+"new-side",
+"new-up"
+],
+"Dangers 0/5": [
+"new-side",
+"new-up"
+],
+"Finding things 0/8": [
+"new-side",
+"new-up"
+],
+"Moving 6/10": [
+"w5-side",
+"w5-up"
+],
+"Climb & swing 1/5": [
+"w5-side",
+"w5-up"
+],
+"Sneaking 3/4": [
+"w5-side",
+"w5-up"
+]
+},
+"howto Fighting page to come": {
+"Fighting": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 9/10": [
+"done-side",
+"done-up"
+],
+"Fighting 3/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Climb & swing 2/5": [
+"done-side",
+"done-up"
+],
+"Sneaking 4/4": [
+"done-side",
+"done-up"
+],
+"Dangers 2/5": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Finding things 4/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stars, lives & saving": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"‹ Punch": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"? ? ? ›": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 3/10": [
+"new-side",
+"new-up"
+],
+"Fighting 1/8": [
+"new-side",
+"new-up"
+],
+"Climb & swing 0/5": [
+"new-side",
+"new-up"
+],
+"Sneaking 0/4": [
+"new-side",
+"new-up"
+],
+"Dangers 0/5": [
+"new-side",
+"new-up"
+],
+"Finding things 0/8": [
+"new-side",
+"new-up"
+],
+"Moving 6/10": [
+"w5-side",
+"w5-up"
+],
+"Climb & swing 1/5": [
+"w5-side",
+"w5-up"
+],
+"Sneaking 3/4": [
+"w5-side",
+"w5-up"
+]
+},
+"howto Climb & swing": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 9/10": [
+"done-side",
+"done-up"
+],
+"Fighting 3/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Climb & swing 2/5": [
+"done-side",
+"done-up"
+],
+"Sneaking 4/4": [
+"done-side",
+"done-up"
+],
+"Dangers 2/5": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Finding things 4/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stars, lives & saving": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"A page still to come: Learned in World 1": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Shimmy rope": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Under the branch": [
+"done-side",
+"done-up"
+],
+"Moving 3/10": [
+"new-side",
+"new-up"
+],
+"Fighting 1/8": [
+"new-side",
+"new-up"
+],
+"Climb & swing 0/5": [
+"new-side",
+"new-up"
+],
+"Sneaking 0/4": [
+"new-side",
+"new-up"
+],
+"Dangers 0/5": [
+"new-side",
+"new-up"
+],
+"Finding things 0/8": [
+"new-side",
+"new-up"
+],
+"A page still to come: Learned by clearing 1-3": [
+"new-side",
+"new-up"
+],
+"A page still to come: Learned in World 6": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 6/10": [
+"w5-side",
+"w5-up"
+],
+"Climb & swing 1/5": [
+"w5-side",
+"w5-up"
+],
+"Sneaking 3/4": [
+"w5-side",
+"w5-up"
+]
+},
+"howto Climb & swing page": {
+"Climb & swing": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Close": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Moving 9/10": [
+"done-side",
+"done-up"
+],
+"Fighting 3/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Climb & swing 2/5": [
+"done-side",
+"done-up"
+],
+"Sneaking 4/4": [
+"done-side",
+"done-up"
+],
+"Dangers 2/5": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Finding things 4/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stars, lives & saving": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"‹ ? ? ?": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Under the branch ›": [
+"done-side",
+"done-up"
+],
+"Moving 6/10": [
+"w5-side",
+"w5-up"
+],
+"Climb & swing 1/5": [
+"w5-side",
+"w5-up"
+],
+"Sneaking 3/4": [
+"w5-side",
+"w5-up"
+],
+"? ? ? ›": [
+"w5-side",
+"w5-up"
+]
+},
+"howto Sneaking": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 9/10": [
+"done-side",
+"done-up"
+],
+"Fighting 3/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Climb & swing 2/5": [
+"done-side",
+"done-up"
+],
+"Sneaking 4/4": [
+"done-side",
+"done-up"
+],
+"Dangers 2/5": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Finding things 4/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stars, lives & saving": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Hide in the green": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Sleeping snakes": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stand still": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Knock first": [
+"done-side",
+"done-up"
+],
+"Moving 3/10": [
+"new-side",
+"new-up"
+],
+"Fighting 1/8": [
+"new-side",
+"new-up"
+],
+"Climb & swing 0/5": [
+"new-side",
+"new-up"
+],
+"Sneaking 0/4": [
+"new-side",
+"new-up"
+],
+"Dangers 0/5": [
+"new-side",
+"new-up"
+],
+"Finding things 0/8": [
+"new-side",
+"new-up"
+],
+"A page still to come: Learned in World 1": [
+"new-side",
+"new-up"
+],
+"A page still to come: Learned in World 3": [
+"new-side",
+"new-up"
+],
+"A page still to come: Learned in World 7": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 6/10": [
+"w5-side",
+"w5-up"
+],
+"Climb & swing 1/5": [
+"w5-side",
+"w5-up"
+],
+"Sneaking 3/4": [
+"w5-side",
+"w5-up"
+]
+},
+"howto Sneaking page": {
+"Sneaking": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Close": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Moving 9/10": [
+"done-side",
+"done-up"
+],
+"Fighting 3/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Climb & swing 2/5": [
+"done-side",
+"done-up"
+],
+"Sneaking 4/4": [
+"done-side",
+"done-up"
+],
+"Dangers 2/5": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Finding things 4/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stars, lives & saving": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"‹ Back": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Sleeping snakes ›": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Moving 6/10": [
+"w5-side",
+"w5-up"
+],
+"Climb & swing 1/5": [
+"w5-side",
+"w5-up"
+],
+"Sneaking 3/4": [
+"w5-side",
+"w5-up"
+]
+},
+"howto Dangers": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 9/10": [
+"done-side",
+"done-up"
+],
+"Fighting 3/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Climb & swing 2/5": [
+"done-side",
+"done-up"
+],
+"Sneaking 4/4": [
+"done-side",
+"done-up"
+],
+"Dangers 2/5": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Finding things 4/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stars, lives & saving": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"A page still to come: Learned in World 2": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"A page still to come: Learned in World 1": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"The collapsing branch": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Don't sit": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Moving 3/10": [
+"new-side",
+"new-up"
+],
+"Fighting 1/8": [
+"new-side",
+"new-up"
+],
+"Climb & swing 0/5": [
+"new-side",
+"new-up"
+],
+"Sneaking 0/4": [
+"new-side",
+"new-up"
+],
+"Dangers 0/5": [
+"new-side",
+"new-up"
+],
+"Finding things 0/8": [
+"new-side",
+"new-up"
+],
+"A page still to come: Found in World 1": [
+"new-side",
+"new-up"
+],
+"A page still to come: Learned in World 5": [
+"new-side",
+"new-up"
+],
+"Moving 6/10": [
+"w5-side",
+"w5-up"
+],
+"Climb & swing 1/5": [
+"w5-side",
+"w5-up"
+],
+"Sneaking 3/4": [
+"w5-side",
+"w5-up"
+]
+},
+"howto Dangers page": {
+"Dangers": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Close": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Moving 9/10": [
+"done-side",
+"done-up"
+],
+"Fighting 3/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Climb & swing 2/5": [
+"done-side",
+"done-up"
+],
+"Sneaking 4/4": [
+"done-side",
+"done-up"
+],
+"Dangers 2/5": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Finding things 4/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stars, lives & saving": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"‹ ? ? ?": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Don't sit ›": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Moving 6/10": [
+"w5-side",
+"w5-up"
+],
+"Climb & swing 1/5": [
+"w5-side",
+"w5-up"
+],
+"Sneaking 3/4": [
+"w5-side",
+"w5-up"
+]
+},
+"howto Finding things": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 9/10": [
+"done-side",
+"done-up"
+],
+"Fighting 3/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Climb & swing 2/5": [
+"done-side",
+"done-up"
+],
+"Sneaking 4/4": [
+"done-side",
+"done-up"
+],
+"Dangers 2/5": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Finding things 4/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stars, lives & saving": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"The exit shrine": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Petals and goals": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"A page still to come: Found in World 1": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"A page still to come: Found on your travels": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"A page still to come: Learned in World 2": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Dot's finds": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Hidden in the ferns": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Moving 3/10": [
+"new-side",
+"new-up"
+],
+"Fighting 1/8": [
+"new-side",
+"new-up"
+],
+"Climb & swing 0/5": [
+"new-side",
+"new-up"
+],
+"Sneaking 0/4": [
+"new-side",
+"new-up"
+],
+"Dangers 0/5": [
+"new-side",
+"new-up"
+],
+"Finding things 0/8": [
+"new-side",
+"new-up"
+],
+"A page still to come: Learned in World 1": [
+"new-side",
+"new-up"
+],
+"Moving 6/10": [
+"w5-side",
+"w5-up"
+],
+"Climb & swing 1/5": [
+"w5-side",
+"w5-up"
+],
+"Sneaking 3/4": [
+"w5-side",
+"w5-up"
+]
+},
+"howto Finding things page": {
+"Finding things": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Close": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Moving 9/10": [
+"done-side",
+"done-up"
+],
+"Fighting 3/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Climb & swing 2/5": [
+"done-side",
+"done-up"
+],
+"Sneaking 4/4": [
+"done-side",
+"done-up"
+],
+"Dangers 2/5": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Finding things 4/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stars, lives & saving": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"‹ Back": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Petals and goals ›": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Moving 6/10": [
+"w5-side",
+"w5-up"
+],
+"Climb & swing 1/5": [
+"w5-side",
+"w5-up"
+],
+"Sneaking 3/4": [
+"w5-side",
+"w5-up"
+]
+},
+"howto Stars, lives & saving": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 9/10": [
+"done-side",
+"done-up"
+],
+"Fighting 3/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Climb & swing 2/5": [
+"done-side",
+"done-up"
+],
+"Sneaking 4/4": [
+"done-side",
+"done-up"
+],
+"Dangers 2/5": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Finding things 4/8": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stars, lives & saving": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Moving 3/10": [
+"new-side",
+"new-up"
+],
+"Fighting 1/8": [
+"new-side",
+"new-up"
+],
+"Climb & swing 0/5": [
+"new-side",
+"new-up"
+],
+"Sneaking 0/4": [
+"new-side",
+"new-up"
+],
+"Dangers 0/5": [
+"new-side",
+"new-up"
+],
+"Finding things 0/8": [
+"new-side",
+"new-up"
+],
+"Moving 6/10": [
+"w5-side",
+"w5-up"
+],
+"Climb & swing 1/5": [
+"w5-side",
+"w5-up"
+],
+"Sneaking 3/4": [
+"w5-side",
+"w5-up"
+]
+},
+"map here": {
+"Back to Start Screen": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Settings": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Previous world": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World 4, Mist Cascades. Choose a world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Next world": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Stage 4-1: Out of the Gorge, Ascent, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 4-2: First Glide, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 4-3: Not in a Hurry, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 4-4: Both Hands, Vine swing, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 4-5: Together, Ascent, 3 stars": [
+"done-side",
+"done-up"
+],
+"Dot's stage: Dot's Netting Flight, Sprint": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 4-6: Mid-Dive, Ascent, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 4-7: Off the Edge, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 4-8: Her Cliff, Floor by Floor, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 4-9: Nothing Climbs My Cliffs, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 4-10: Sky Sovereign's Lair, Guardian, 3 stars": [
+"done-side",
+"done-up"
+],
+"Play": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Worlds": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Satchel": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"How to Play": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World 1, Emerald Canopy. Choose a world": [
+"new-side",
+"new-up"
+],
+"Stage 1-1: Into the Canopy, Sprint": [
+"new-side",
+"new-up"
+],
+"Stage 1-2: The Petal Trail, Harvest, locked": [
+"new-side",
+"new-up"
+],
+"Stage 1-3: Branch Snakes, Purge, locked": [
+"new-side",
+"new-up"
+],
+"Stage 1-4: Up the Kapok, Ascent, locked": [
+"new-side",
+"new-up"
+],
+"Stage 1-5: Where She Walked, Relic hunt, locked": [
+"new-side",
+"new-up"
+],
+"Stage 1-6: First Lianas, Vine swing, locked": [
+"new-side",
+"new-up"
+],
+"Stage 1-7: A Very Good Bush, Stealth, locked": [
+"new-side",
+"new-up"
+],
+"Stage 1-8: The Long Branch, Sprint, locked": [
+"new-side",
+"new-up"
+],
+"Stage 1-9: The Boa's Branches, Gauntlet, locked": [
+"new-side",
+"new-up"
+],
+"Stage 1-10: Venom Fang's Lair, Guardian, locked": [
+"new-side",
+"new-up"
+],
+"Stage 4-1: Out of the Gorge, Ascent, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-2: First Glide, Sprint, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-3: Not in a Hurry, Sprint, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-4: Both Hands, Vine swing, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-5: Together, Ascent, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-6: Mid-Dive, Ascent, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-7: Off the Edge, Sprint, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-8: Her Cliff, Floor by Floor, Sprint, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-9: Nothing Climbs My Cliffs, Sprint, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-10: Sky Sovereign's Lair, Guardian, 2 stars": [
+"w5-side",
+"w5-up"
+]
+},
+"map worlds": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"WORLD 1 Emerald Canopy All cleared!": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"WORLD 2 Sunlit Riverbank All cleared!": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"WORLD 3 Mossy Grotto All cleared!": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"WORLD 4 Mist Cascades 10 of 11 cleared": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"WORLD 5 Orchid Sanctuary 10 of 11 cleared": [
+"done-side",
+"done-up"
+],
+"WORLD 6 Deep Mangrove All cleared!": [
+"done-side",
+"done-up"
+],
+"WORLD 7 Ancient Ruins All cleared!": [
+"done-side",
+"done-up"
+],
+"WORLD 8 Twilight Treetops All cleared!": [
+"done-side",
+"done-up"
+],
+"WORLD 9 Volcanic Jungle All cleared!": [
+"done-side",
+"done-up"
+],
+"WORLD 10 Stormy Highlands Fortress All cleared!": [
+"done-side",
+"done-up"
+],
+"Thornbark's Hollow": [
+"done-side",
+"done-up"
+],
+"WORLD 1 Emerald Canopy 0 of 10 cleared": [
+"new-side",
+"new-up"
+],
+"WORLD 2 Sunlit Riverbank Finish World 1 first": [
+"new-side",
+"new-up"
+],
+"WORLD 3 Mossy Grotto Finish World 2 first": [
+"new-side",
+"new-up"
+],
+"WORLD 4 Mist Cascades Finish World 3 first": [
+"new-side",
+"new-up"
+],
+"WORLD 5 Orchid Sanctuary Finish World 4 first": [
+"new-side",
+"new-up"
+],
+"WORLD 6 Deep Mangrove Finish World 5 first": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"WORLD 7 Ancient Ruins Finish World 6 first": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"WORLD 8 Twilight Treetops Finish World 7 first": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"WORLD 9 Volcanic Jungle Finish World 8 first": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"WORLD 10 Stormy Highlands Fortress Finish World 9 first": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"WORLD 5 Orchid Sanctuary 4 of 11 cleared": [
+"w5-side",
+"w5-up"
+]
+},
+"map settings": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Sound": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Game": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Saves": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"About": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Mute all": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Start Screen": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Done": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"map world 1": {
+"Back to Start Screen": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Settings": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Previous world": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World 1, Emerald Canopy. Choose a world": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Next world": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Stage 1-1: Into the Canopy, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 1-2: The Petal Trail, Harvest, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 1-3: Branch Snakes, Purge, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 1-4: Up the Kapok, Ascent, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 1-5: Where She Walked, Relic hunt, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 1-6: First Lianas, Vine swing, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 1-7: A Very Good Bush, Stealth, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 1-8: The Long Branch, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 1-9: The Boa's Branches, Gauntlet, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 1-10: Venom Fang's Lair, Guardian, 3 stars": [
+"done-side",
+"done-up"
+],
+"Replay": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Worlds": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Satchel": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"How to Play": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Stage 1-1: Into the Canopy, Sprint": [
+"new-side",
+"new-up"
+],
+"Stage 1-2: The Petal Trail, Harvest, locked": [
+"new-side",
+"new-up"
+],
+"Stage 1-3: Branch Snakes, Purge, locked": [
+"new-side",
+"new-up"
+],
+"Stage 1-4: Up the Kapok, Ascent, locked": [
+"new-side",
+"new-up"
+],
+"Stage 1-5: Where She Walked, Relic hunt, locked": [
+"new-side",
+"new-up"
+],
+"Stage 1-6: First Lianas, Vine swing, locked": [
+"new-side",
+"new-up"
+],
+"Stage 1-7: A Very Good Bush, Stealth, locked": [
+"new-side",
+"new-up"
+],
+"Stage 1-8: The Long Branch, Sprint, locked": [
+"new-side",
+"new-up"
+],
+"Stage 1-9: The Boa's Branches, Gauntlet, locked": [
+"new-side",
+"new-up"
+],
+"Stage 1-10: Venom Fang's Lair, Guardian, locked": [
+"new-side",
+"new-up"
+],
+"Play": [
+"new-side",
+"new-up"
+],
+"Stage 1-1: Into the Canopy, Sprint, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 1-2: The Petal Trail, Harvest, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 1-3: Branch Snakes, Purge, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 1-4: Up the Kapok, Ascent, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 1-5: Where She Walked, Relic hunt, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 1-6: First Lianas, Vine swing, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 1-7: A Very Good Bush, Stealth, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 1-8: The Long Branch, Sprint, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 1-9: The Boa's Branches, Gauntlet, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 1-10: Venom Fang's Lair, Guardian, 2 stars": [
+"w5-side",
+"w5-up"
+]
+},
+"map world 2": {
+"Back to Start Screen": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Settings": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Previous world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"World 2, Sunlit Riverbank. Choose a world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Next world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 2-1: Down to the River, Sprint, 3 stars": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 2-2: Petals for the Crown, Harvest, 3 stars": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 2-3: Stuck in the Reeds, Rescue, 3 stars": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 2-4: Over the Water, Vine swing, 3 stars": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 2-5: River Snappers, Purge, 3 stars": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 2-6: Up the Bank Houses, Ascent, 3 stars": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 2-7: The Mailman's Route, Sprint, 3 stars": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 2-8: Before the Water Rises, Rescue, 3 stars": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 2-9: The River King's Court, Gauntlet, 3 stars": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 2-10: Crocus Rex's Lair, Guardian, 3 stars": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Replay": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Worlds": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Satchel": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"How to Play": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+]
+},
+"map world 3": {
+"Back to Start Screen": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Settings": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Previous world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"World 3, Mossy Grotto. Choose a world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Next world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 3-1: Into the Grotto, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 3-2: Glowworm Path, Stealth, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 3-3: Footprints in a Circle, Stealth, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 3-4: The Humming Glowworms, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 3-5: Sleeping Vines, Stealth, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 3-6: Grandma's Things, Relic hunt, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 3-7: The Hidden Door, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 3-8: Throw the Light, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 3-9: Everyone Who Hurried, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 3-10: Shadow Prowler's Lair, Guardian, 3 stars": [
+"done-side",
+"done-up"
+],
+"Replay": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Worlds": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Satchel": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"How to Play": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 3-1: Into the Grotto, Sprint, 1 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 3-2: Glowworm Path, Stealth, 1 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 3-3: Footprints in a Circle, Stealth, 1 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 3-4: The Humming Glowworms, Sprint, 1 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 3-5: Sleeping Vines, Stealth, 1 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 3-6: Grandma's Things, Relic hunt, 1 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 3-7: The Hidden Door, Sprint, 1 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 3-8: Throw the Light, Sprint, 1 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 3-9: Everyone Who Hurried, Sprint, 1 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 3-10: Shadow Prowler's Lair, Guardian, 1 stars": [
+"w5-side",
+"w5-up"
+]
+},
+"map world 4": {
+"Back to Start Screen": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Settings": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Previous world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"World 4, Mist Cascades. Choose a world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Next world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 4-1: Out of the Gorge, Ascent, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 4-2: First Glide, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 4-3: Not in a Hurry, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 4-4: Both Hands, Vine swing, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 4-5: Together, Ascent, 3 stars": [
+"done-side",
+"done-up"
+],
+"Dot's stage: Dot's Netting Flight, Sprint": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 4-6: Mid-Dive, Ascent, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 4-7: Off the Edge, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 4-8: Her Cliff, Floor by Floor, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 4-9: Nothing Climbs My Cliffs, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 4-10: Sky Sovereign's Lair, Guardian, 3 stars": [
+"done-side",
+"done-up"
+],
+"Play": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Worlds": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Satchel": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"How to Play": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 4-1: Out of the Gorge, Ascent, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-2: First Glide, Sprint, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-3: Not in a Hurry, Sprint, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-4: Both Hands, Vine swing, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-5: Together, Ascent, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-6: Mid-Dive, Ascent, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-7: Off the Edge, Sprint, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-8: Her Cliff, Floor by Floor, Sprint, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-9: Nothing Climbs My Cliffs, Sprint, 2 stars": [
+"w5-side",
+"w5-up"
+],
+"Stage 4-10: Sky Sovereign's Lair, Guardian, 2 stars": [
+"w5-side",
+"w5-up"
+]
+},
+"map world 5": {
+"Back to Start Screen": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Settings": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Previous world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"World 5, Orchid Sanctuary. Choose a world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Next world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Meeca's stage: On the March North, Stealth": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 5-1: Don't Sit, Sprint, 3 stars": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 5-2: Manners, Sprint, 3 stars": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 5-3: Not One Crumb, Sprint, 3 stars": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 5-4: The Leaf Song, Sprint, 3 stars": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 5-5: The Golden Dare, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 5-6: No Tea, Thank You, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 5-7: Just for a Minute, Ascent, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 5-8: Where She Stopped, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 5-9: Table for One, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 5-10: Tarantula Queen's Lair, Guardian, 3 stars": [
+"done-side",
+"done-up"
+],
+"Play": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Worlds": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Satchel": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"How to Play": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stage 5-5: The Golden Dare, Sprint": [
+"w5-side",
+"w5-up"
+],
+"Stage 5-6: No Tea, Thank You, Sprint, locked": [
+"w5-side",
+"w5-up"
+],
+"Stage 5-7: Just for a Minute, Ascent, locked": [
+"w5-side",
+"w5-up"
+],
+"Stage 5-8: Where She Stopped, Sprint, locked": [
+"w5-side",
+"w5-up"
+],
+"Stage 5-9: Table for One, Sprint, locked": [
+"w5-side",
+"w5-up"
+],
+"Stage 5-10: Tarantula Queen's Lair, Guardian, locked": [
+"w5-side",
+"w5-up"
+]
+},
+"map world 6": {
+"Back to Start Screen": [
+"done-side",
+"done-up"
+],
+"Settings": [
+"done-side",
+"done-up"
+],
+"Previous world": [
+"done-side",
+"done-up"
+],
+"World 6, Deep Mangrove. Choose a world": [
+"done-side",
+"done-up"
+],
+"Next world": [
+"done-side",
+"done-up"
+],
+"Stage 6-1: The Root Maze, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 6-2: Flat Water, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 6-3: Root to Root, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 6-4: Low Tide, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 6-5: The Spear, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 6-6: Lights in the Roots, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 6-7: The Old Mill, Vine swing, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 6-8: Stilt Climb, Ascent, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 6-9: Everybody Was There, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 6-10: Marsh Reaver's Lair, Guardian, 3 stars": [
+"done-side",
+"done-up"
+],
+"Replay": [
+"done-side",
+"done-up"
+],
+"Worlds": [
+"done-side",
+"done-up"
+],
+"Satchel": [
+"done-side",
+"done-up"
+],
+"How to Play": [
+"done-side",
+"done-up"
+]
+},
+"map world 7": {
+"Back to Start Screen": [
+"done-side",
+"done-up"
+],
+"Settings": [
+"done-side",
+"done-up"
+],
+"Previous world": [
+"done-side",
+"done-up"
+],
+"World 7, Ancient Ruins. Choose a world": [
+"done-side",
+"done-up"
+],
+"Next world": [
+"done-side",
+"done-up"
+],
+"Stage 7-1: The Open Door, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 7-2: The Same Three Stones, Ascent, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 7-3: The Hollow Crowns, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 7-4: The Way Up, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 7-5: Stone Sentries, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 7-6: Falling Floors, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 7-7: Heavy Sleeper, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 7-8: See You at the Top, Ascent, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 7-9: The Golem's Hall, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 7-10: Stone Idol Golem's Lair, Guardian, 3 stars": [
+"done-side",
+"done-up"
+],
+"Replay": [
+"done-side",
+"done-up"
+],
+"Worlds": [
+"done-side",
+"done-up"
+],
+"Satchel": [
+"done-side",
+"done-up"
+],
+"How to Play": [
+"done-side",
+"done-up"
+]
+},
+"map world 8": {
+"Back to Start Screen": [
+"done-side",
+"done-up"
+],
+"Settings": [
+"done-side",
+"done-up"
+],
+"Previous world": [
+"done-side",
+"done-up"
+],
+"World 8, Twilight Treetops. Choose a world": [
+"done-side",
+"done-up"
+],
+"Next world": [
+"done-side",
+"done-up"
+],
+"Stage 8-1: As the Light Goes, Last light, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 8-2: Night Blooms, Dreaming, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 8-3: Long Swings, Catch me, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 8-4: Lights Out, Small lights, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 8-5: Next Branch, Moth ride, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 8-6: Glide by Moonlight, Long glide, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 8-7: The Tallest Tree, Bedtime, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 8-8: Light Sleepers, Lullaby, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 8-9: Monarch's Wood, Quiet walk, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 8-10: Night-Wing Monarch's Lair, Guardian, 3 stars": [
+"done-side",
+"done-up"
+],
+"Replay": [
+"done-side",
+"done-up"
+],
+"Worlds": [
+"done-side",
+"done-up"
+],
+"Satchel": [
+"done-side",
+"done-up"
+],
+"How to Play": [
+"done-side",
+"done-up"
+]
+},
+"map world 9": {
+"Back to Start Screen": [
+"done-side",
+"done-up"
+],
+"Settings": [
+"done-side",
+"done-up"
+],
+"Previous world": [
+"done-side",
+"done-up"
+],
+"World 9, Volcanic Jungle. Choose a world": [
+"done-side",
+"done-up"
+],
+"Next world": [
+"done-side",
+"done-up"
+],
+"Stage 9-1: Pepper Air, Pepper Air, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 9-2: Rising Heat, Hole by hole, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 9-3: Ember Canopy, Over or under, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 9-4: The Drake's Doorstep, Lamplight, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 9-5: Lava Steps, Red and black, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 9-6: Ash Fields, Muddy coat, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 9-7: Vent Riding, Bent trees, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 9-8: Pell's Thread, Loose thread, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 9-9: The Drake's Hoard, Full hands, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 9-10: Magma Drake's Lair, Guardian, 3 stars": [
+"done-side",
+"done-up"
+],
+"Replay": [
+"done-side",
+"done-up"
+],
+"Worlds": [
+"done-side",
+"done-up"
+],
+"Satchel": [
+"done-side",
+"done-up"
+],
+"How to Play": [
+"done-side",
+"done-up"
+]
+},
+"map world 10": {
+"Back to Start Screen": [
+"done-side",
+"done-up"
+],
+"Settings": [
+"done-side",
+"done-up"
+],
+"Previous world": [
+"done-side",
+"done-up"
+],
+"World 10, Stormy Highlands Fortress. Choose a world": [
+"done-side",
+"done-up"
+],
+"Next world": [
+"done-side",
+"done-up"
+],
+"Stage 10-1: The Door Made for Him, Sprint, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 10-2: The Thousand Steps, Ascent, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 10-3: Thunder, Stealth, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 10-4: Holding On, Ascent, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 10-5: Halfway Up, Ascent, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 10-6: The Iron Netting, Vine swing, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 10-7: The Walls, Purge, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 10-8: The Last Steps, Ascent, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 10-9: The Fortress Gate, Gauntlet, 3 stars": [
+"done-side",
+"done-up"
+],
+"Stage 10-10: General Iron-Claw's Lair, Boss, 3 stars": [
+"done-side",
+"done-up"
+],
+"Replay": [
+"done-side",
+"done-up"
+],
+"Worlds": [
+"done-side",
+"done-up"
+],
+"Satchel": [
+"done-side",
+"done-up"
+],
+"How to Play": [
+"done-side",
+"done-up"
+]
+},
+"satchel Finds": {
+"Back to Start Screen": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Finds": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Journal": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Scenes": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Creatures": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"A small iron key World 1": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"A silver locket World 2": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"A tarnished medal World 3": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Half a ribbon World 4": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"A pressed petal World 5": [
+"done-side",
+"done-up"
+],
+"A wooden rattle World 6": [
+"done-side",
+"done-up"
+],
+"A mended bear World 7": [
+"done-side",
+"done-up"
+],
+"A packet of seeds World 8": [
+"done-side",
+"done-up"
+],
+"A dented stopwatch World 9": [
+"done-side",
+"done-up"
+],
+"A small bronze bell World 10": [
+"done-side",
+"done-up"
+],
+"The first petal World 1": [
+"done-side",
+"done-up"
+],
+"About the river World 2": [
+"done-side",
+"done-up"
+],
+"About the dark World 3": [
+"done-side",
+"done-up"
+],
+"Not a door World 4": [
+"done-side",
+"done-up"
+],
+"A blanket World 5": [
+"done-side",
+"done-up"
+],
+"The soup, and a letter World 6": [
+"done-side",
+"done-up"
+],
+"The plain chair World 7": [
+"done-side",
+"done-up"
+],
+"A pillow World 8": [
+"done-side",
+"done-up"
+],
+"Through the door World 9": [
+"done-side",
+"done-up"
+],
+"Come and get me World 10": [
+"done-side",
+"done-up"
+],
+"The Young Scholar World 1": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"The Hero of the River World 2": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"The Statesman World 3": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Two Travelers World 4": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Where They Went World 5": [
+"done-side",
+"done-up"
+],
+"The Guardian World 6": [
+"done-side",
+"done-up"
+],
+"Our Girl World 7": [
+"done-side",
+"done-up"
+],
+"The Little Walks World 8": [
+"done-side",
+"done-up"
+],
+"The Runner World 9": [
+"done-side",
+"done-up"
+],
+"The Last Pages World 10": [
+"done-side",
+"done-up"
+],
+"A secret token Quest bonus": [
+"done-side",
+"done-up"
+]
+},
+"find Notes from Meeca": {
+"Close": [
+"done-side",
+"done-up"
+]
+},
+"find Photo albums": {
+"Close": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Previous page": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Next page": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+]
+},
+"satchel Trophies": {
+"Back to Start Screen": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Finds": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Journal": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Scenes": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Creatures": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"PLATINUM · 500 POINTS Rainforest Legend Finish on Normal 3 s": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Berry Pokey Tap to wear": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Sparkle Trail Tap to wear": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Golden Pokey Tap to wear": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Moonlight Pokey Tap to wear": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Explorer III": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Predator Patrol III": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stomper III": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Petal Basket III": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Star Collector III": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Perfect Collector III": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Leaf Surfer III": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Rope Master III": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Hot Streak III": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Combo King III": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Long Road III": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Guardian Friend III": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Keepsake Hunter III": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Friends Freed III": [
+"done-side",
+"done-up"
+],
+"Vine Swinger III": [
+"done-side",
+"done-up"
+],
+"Haymaker III": [
+"done-side",
+"done-up"
+],
+"High Kick III": [
+"done-side",
+"done-up"
+],
+"Cake Dodger III": [
+"done-side",
+"done-up"
+],
+"Orchid Catcher III": [
+"done-side",
+"done-up"
+],
+"Silk Shaker III": [
+"done-side",
+"done-up"
+],
+"Untouched Guardian": [
+"done-side",
+"done-up"
+],
+"Heart of Thorns": [
+"done-side",
+"done-up"
+],
+"Not One Crumb": [
+"done-side",
+"done-up"
+],
+"Jungle Hero": [
+"done-side",
+"done-up"
+],
+"Volcanic Jungle Explored": [
+"done-side",
+"done-up"
+],
+"Stormy Highlands Fortress Explored": [
+"done-side",
+"done-up"
+],
+"Explorer II": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Predator Patrol II": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stomper II": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Petal Basket II": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Star Collector II": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Perfect Collector II": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Leaf Surfer II": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Rope Master II": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Hot Streak II": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Combo King II": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Long Road II": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Guardian Friend II": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Keepsake Hunter II": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Friends Freed II": [
+"done-side",
+"done-up"
+],
+"Vine Swinger II": [
+"done-side",
+"done-up"
+],
+"Haymaker II": [
+"done-side",
+"done-up"
+],
+"High Kick II": [
+"done-side",
+"done-up"
+],
+"Cake Dodger II": [
+"done-side",
+"done-up"
+],
+"Orchid Catcher II": [
+"done-side",
+"done-up"
+],
+"Silk Shaker II": [
+"done-side",
+"done-up"
+],
+"Untouchable": [
+"done-side",
+"done-up"
+],
+"Ghost Walk": [
+"done-side",
+"done-up"
+],
+"Sky Stomper": [
+"done-side",
+"done-up"
+],
+"Garden Keeper": [
+"done-side",
+"done-up"
+],
+"Naturalist": [
+"done-side",
+"done-up"
+],
+"Thorn Finder": [
+"done-side",
+"done-up"
+],
+"Not One Scratch": [
+"done-side",
+"done-up"
+],
+"Her Own Way": [
+"done-side",
+"done-up"
+],
+"Quiet Wings": [
+"done-side",
+"done-up"
+],
+"Journey's End": [
+"done-side",
+"done-up"
+],
+"Mist Cascades Explored": [
+"done-side",
+"done-up"
+],
+"Orchid Sanctuary Explored": [
+"done-side",
+"done-up"
+],
+"Deep Mangrove Explored": [
+"done-side",
+"done-up"
+],
+"Ancient Ruins Explored": [
+"done-side",
+"done-up"
+],
+"Twilight Treetops Explored": [
+"done-side",
+"done-up"
+],
+"Explorer I": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Predator Patrol I": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Stomper I": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Petal Basket I": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Star Collector I": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Perfect Collector I": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Leaf Surfer I": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Rope Master I": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Hot Streak I": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Combo King I": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Long Road I": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Guardian Friend I": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Keepsake Hunter I": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Friends Freed I": [
+"done-side",
+"done-up"
+],
+"Vine Swinger I": [
+"done-side",
+"done-up"
+],
+"Haymaker I": [
+"done-side",
+"done-up"
+],
+"High Kick I": [
+"done-side",
+"done-up"
+],
+"Cake Dodger I": [
+"done-side",
+"done-up"
+],
+"Orchid Catcher I": [
+"done-side",
+"done-up"
+],
+"Silk Shaker I": [
+"done-side",
+"done-up"
+],
+"First Steps": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Flawless": [
+"done-side",
+"done-up"
+],
+"Green Thumb": [
+"done-side",
+"done-up"
+],
+"Bouncy": [
+"done-side",
+"done-up"
+],
+"Pest Control": [
+"done-side",
+"done-up"
+],
+"Emerald Canopy Explored": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Sunlit Riverbank Explored": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Mossy Grotto Explored": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Emerald Canopy Keepsakes": [
+"done-side",
+"done-up"
+],
+"Sunlit Riverbank Keepsakes": [
+"done-side",
+"done-up"
+],
+"Mossy Grotto Keepsakes": [
+"done-side",
+"done-up"
+],
+"Mist Cascades Keepsakes": [
+"done-side",
+"done-up"
+],
+"Orchid Sanctuary Keepsakes": [
+"done-side",
+"done-up"
+],
+"Deep Mangrove Keepsakes": [
+"done-side",
+"done-up"
+],
+"Ancient Ruins Keepsakes": [
+"done-side",
+"done-up"
+],
+"Twilight Treetops Keepsakes": [
+"done-side",
+"done-up"
+],
+"Volcanic Jungle Keepsakes": [
+"done-side",
+"done-up"
+],
+"Stormy Highlands Fortress Keepsakes": [
+"done-side",
+"done-up"
+],
+"Berry Pokey 250 points": [
+"new-side",
+"new-up"
+],
+"Sparkle Trail 750 points": [
+"new-side",
+"new-up"
+],
+"Golden Pokey 1,500 points": [
+"new-side",
+"new-up"
+],
+"Moonlight Pokey 2,500 points": [
+"new-side",
+"new-up"
+],
+"Explorer III, not earned yet": [
+"new-side",
+"new-up"
+],
+"Predator Patrol III, not earned yet": [
+"new-side",
+"new-up"
+],
+"Stomper III, not earned yet": [
+"new-side",
+"new-up"
+],
+"Petal Basket III, not earned yet": [
+"new-side",
+"new-up"
+],
+"Star Collector III, not earned yet": [
+"new-side",
+"new-up"
+],
+"Perfect Collector III, not earned yet": [
+"new-side",
+"new-up"
+],
+"Leaf Surfer III, not earned yet": [
+"new-side",
+"new-up"
+],
+"Rope Master III, not earned yet": [
+"new-side",
+"new-up"
+],
+"Hot Streak III, not earned yet": [
+"new-side",
+"new-up"
+],
+"Combo King III, not earned yet": [
+"new-side",
+"new-up"
+],
+"Long Road III, not earned yet": [
+"new-side",
+"new-up"
+],
+"Guardian Friend III, not earned yet": [
+"new-side",
+"new-up"
+],
+"Keepsake Hunter III, not earned yet": [
+"new-side",
+"new-up"
+],
+"Friends Freed III, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Vine Swinger III, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Haymaker III, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"High Kick III, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Cake Dodger III, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Orchid Catcher III, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Silk Shaker III, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Untouched Guardian, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Heart of Thorns, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Not One Crumb, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Jungle Hero, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Volcanic Jungle Explored, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Stormy Highlands Fortress Explored, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Explorer II, not earned yet": [
+"new-side",
+"new-up"
+],
+"Predator Patrol II, not earned yet": [
+"new-side",
+"new-up"
+],
+"Stomper II, not earned yet": [
+"new-side",
+"new-up"
+],
+"Petal Basket II, not earned yet": [
+"new-side",
+"new-up"
+],
+"Star Collector II, not earned yet": [
+"new-side",
+"new-up"
+],
+"Perfect Collector II, not earned yet": [
+"new-side",
+"new-up"
+],
+"Leaf Surfer II, not earned yet": [
+"new-side",
+"new-up"
+],
+"Rope Master II, not earned yet": [
+"new-side",
+"new-up"
+],
+"Hot Streak II, not earned yet": [
+"new-side",
+"new-up"
+],
+"Combo King II, not earned yet": [
+"new-side",
+"new-up"
+],
+"Long Road II, not earned yet": [
+"new-side",
+"new-up"
+],
+"Guardian Friend II, not earned yet": [
+"new-side",
+"new-up"
+],
+"Keepsake Hunter II, not earned yet": [
+"new-side",
+"new-up"
+],
+"Friends Freed II, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Vine Swinger II, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Haymaker II, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"High Kick II, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Cake Dodger II, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Orchid Catcher II, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Silk Shaker II, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Untouchable, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Ghost Walk, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Sky Stomper, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Garden Keeper, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Naturalist, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Thorn Finder, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Not One Scratch, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Her Own Way, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Quiet Wings, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Journey's End, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Mist Cascades Explored, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Orchid Sanctuary Explored, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Deep Mangrove Explored, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Ancient Ruins Explored, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Twilight Treetops Explored, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Explorer I, not earned yet": [
+"new-side",
+"new-up"
+],
+"Predator Patrol I, not earned yet": [
+"new-side",
+"new-up"
+],
+"Stomper I, not earned yet": [
+"new-side",
+"new-up"
+],
+"Petal Basket I, not earned yet": [
+"new-side",
+"new-up"
+],
+"Star Collector I, not earned yet": [
+"new-side",
+"new-up"
+],
+"Perfect Collector I, not earned yet": [
+"new-side",
+"new-up"
+],
+"Leaf Surfer I, not earned yet": [
+"new-side",
+"new-up"
+],
+"Rope Master I, not earned yet": [
+"new-side",
+"new-up"
+],
+"Hot Streak I, not earned yet": [
+"new-side",
+"new-up"
+],
+"Combo King I, not earned yet": [
+"new-side",
+"new-up"
+],
+"Long Road I, not earned yet": [
+"new-side",
+"new-up"
+],
+"Guardian Friend I, not earned yet": [
+"new-side",
+"new-up"
+],
+"Keepsake Hunter I, not earned yet": [
+"new-side",
+"new-up"
+],
+"Friends Freed I, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Vine Swinger I, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Haymaker I, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"High Kick I, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Cake Dodger I, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Orchid Catcher I, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Silk Shaker I, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"First Steps, not earned yet": [
+"new-side",
+"new-up"
+],
+"Flawless, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Green Thumb, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Bouncy, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Pest Control, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Emerald Canopy Explored, not earned yet": [
+"new-side",
+"new-up"
+],
+"Sunlit Riverbank Explored, not earned yet": [
+"new-side",
+"new-up"
+],
+"Mossy Grotto Explored, not earned yet": [
+"new-side",
+"new-up"
+],
+"Emerald Canopy Keepsakes, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Sunlit Riverbank Keepsakes, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Mossy Grotto Keepsakes, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Mist Cascades Keepsakes, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Orchid Sanctuary Keepsakes, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Deep Mangrove Keepsakes, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Ancient Ruins Keepsakes, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Twilight Treetops Keepsakes, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Volcanic Jungle Keepsakes, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Stormy Highlands Fortress Keepsakes, not earned yet": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"medal earned": {
+"Close": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+]
+},
+"satchel Journal": {
+"Back to Start Screen": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Finds": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Journal": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Scenes": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Creatures": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Turn back a page": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Turn the page": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"journal first": {
+"Back to Start Screen": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Finds": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Journal": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Scenes": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Creatures": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Turn back a page": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Turn the page": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"journal second": {
+"Back to Start Screen": [
+"done-side",
+"done-up",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Finds": [
+"done-side",
+"done-up",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Journal": [
+"done-side",
+"done-up",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Scenes": [
+"done-side",
+"done-up",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Creatures": [
+"done-side",
+"done-up",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Turn back a page": [
+"done-side",
+"done-up",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Turn the page": [
+"done-side",
+"done-up",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"satchel Scenes": {
+"Back to Start Screen": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Finds": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Journal": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Scenes": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Creatures": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Play all in order": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"The Prologue Prologue": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"The First Note A new world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Halfway through Emerald Canopy A note from Meeca": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Venom Fang The guardian appears": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"The Knot Afterwards": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Arriving: Sunlit Riverbank A new world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Halfway through Sunlit Riverbank A note from Meeca": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Crocus Rex The guardian appears": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"The Ferry Afterwards": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"The Waiting Flashback": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Arriving: Mossy Grotto A new world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Halfway through Mossy Grotto A note from Meeca": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Shadow Prowler The guardian appears": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Only Resting Afterwards": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"The Horn Story": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"The Map The Tower": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Arriving: Mist Cascades A new world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Halfway through Mist Cascades A note from Meeca": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Sky Sovereign The guardian appears": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Who's Higher? Afterwards": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Grandma's Garden Flashback": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Arriving: Orchid Sanctuary A new world": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Halfway through Orchid Sanctuary A note from Meeca": [
+"done-side",
+"done-up"
+],
+"Tarantula Queen The guardian appears": [
+"done-side",
+"done-up"
+],
+"Table for Two Afterwards": [
+"done-side",
+"done-up"
+],
+"Tea with the Queen Story": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Arriving: Deep Mangrove A new world": [
+"done-side",
+"done-up"
+],
+"Halfway through Deep Mangrove A note from Meeca": [
+"done-side",
+"done-up"
+],
+"Marsh Reaver The guardian appears": [
+"done-side",
+"done-up"
+],
+"Half a Lunch Afterwards": [
+"done-side",
+"done-up"
+],
+"The Sealed Note Story": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"The Singing Storm Flashback": [
+"done-side",
+"done-up"
+],
+"The Tally The Tower": [
+"done-side",
+"done-up"
+],
+"Arriving: Ancient Ruins A new world": [
+"done-side",
+"done-up"
+],
+"Halfway through Ancient Ruins A note from Meeca": [
+"done-side",
+"done-up"
+],
+"The Thousand-Year Itch Afterwards": [
+"done-side",
+"done-up"
+],
+"The Photograph Story": [
+"done-side",
+"done-up"
+],
+"Arriving: Twilight Treetops A new world": [
+"done-side",
+"done-up"
+],
+"Halfway through Twilight Treetops A note from Meeca": [
+"done-side",
+"done-up"
+],
+"Night-Wing Monarch The guardian appears": [
+"done-side",
+"done-up"
+],
+"How the Dream Ends Afterwards": [
+"done-side",
+"done-up"
+],
+"The Lieutenant Story": [
+"done-side",
+"done-up"
+],
+"The Promise Flashback": [
+"done-side",
+"done-up"
+],
+"Arriving: Volcanic Jungle A new world": [
+"done-side",
+"done-up"
+],
+"Halfway through Volcanic Jungle A note from Meeca": [
+"done-side",
+"done-up"
+],
+"For Visitors Afterwards": [
+"done-side",
+"done-up"
+],
+"The Blessing Flashback": [
+"done-side",
+"done-up"
+],
+"The Open Gates Story": [
+"done-side",
+"done-up"
+],
+"The Door The Tower": [
+"done-side",
+"done-up"
+],
+"Arriving: Stormy Highlands A new world": [
+"done-side",
+"done-up"
+],
+"Halfway through Stormy Highlands A note from Meeca": [
+"done-side",
+"done-up"
+],
+"The Fortress Gate Before the guardian": [
+"done-side",
+"done-up"
+],
+"General Iron-Claw The guardian appears": [
+"done-side",
+"done-up"
+],
+"General Iron-Claw Falls Afterwards": [
+"done-side",
+"done-up"
+],
+"Tea at Four Ending": [
+"done-side",
+"done-up"
+],
+"After the End Ending": [
+"done-side",
+"done-up"
+],
+"The Thorn Gate Secret": [
+"done-side",
+"done-up"
+],
+"Thornbark Freed Secret": [
+"done-side",
+"done-up"
+],
+"??? Clear stage 5-5.": [
+"w5-side",
+"w5-up"
+],
+"??? Reach the guardian of World 5.": [
+"w5-side",
+"w5-up"
+],
+"??? Meet the guardian of World 5.": [
+"w5-side",
+"w5-up"
+],
+"??? Reach World 6.": [
+"w5-side",
+"w5-up"
+],
+"??? Clear stage 6-5.": [
+"w5-side",
+"w5-up"
+],
+"??? Reach the guardian of World 6.": [
+"w5-side",
+"w5-up"
+],
+"??? Meet the guardian of World 6.": [
+"w5-side",
+"w5-up"
+],
+"??? Beat the guardian of World 6.": [
+"w5-side",
+"w5-up"
+]
+},
+"satchel Creatures": {
+"Back to Start Screen": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Finds": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Journal": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Scenes": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Creatures": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World 1, Emerald Canopy": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World 2, Sunlit Riverbank": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World 3, Mossy Grotto": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World 4, Mist Cascades": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World 5, Orchid Sanctuary": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World 6, Deep Mangrove": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World 7, Ancient Ruins": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World 8, Twilight Treetops": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World 9, Volcanic Jungle": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World 10, Stormy Highlands Fortress": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Golden Eyelash Viper Rears up, sways, then strikes. Tap to p": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Boa Constrictor Senses warmth through its lips. A cool, stil": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Harpy Eagle Circles, then dives. Slide down to duck, or hide": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Venom Fang He is only so long. Go round him. Guardian": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Snapping Turtle Can't hide in its shell, so it snaps. Kick r": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"River King's Guard Head-on he blocks. Flick sideways to kick": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Crocus Rex Get on his back. Mind his mouth. Guardian": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Ocelot Hunts the ground, never looks up. Stand still and it ": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Jaguar Flick up when it crouches to leap. Three hits beat it": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Glowworms Baby gnats that glow to catch supper. Stand still ": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"The Giant Sloth Slide along while it walks. Lift your thumb ": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"The Pangolin Mom Flick up over her roll. Then bring her baby": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Shadow Prowler He guards the dark. He cannot leave a light a": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Capuchin Monkey Never hurts. Catch the thief, hide from look": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Sky Sovereign Her own wind can lift you, Pokey. Guardian": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Jumping Spider Crouches, then rushes. Tap to punch it first.": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"The Butler Offers sleepy cake. Tap to punch the tray, or fli": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"The Seamstress Don't watch her knit. Slide on past before sh": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Iron-Claw's Soldiers They march Meeca north. In camp they sl": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Lieutenant Pell Iron-Claw's lieutenant. He found Meeca when ": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"The Polite Chairs Slide back to face them, and they freeze. ": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"The Cake Beetles Fast asleep, and hard as a plate. Flick up ": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"The Just-a-Minute Crowd They only sat down for a minute. Cli": [
+"done-side",
+"done-up"
+],
+"Tarantula Queen Be where the cup is going. Guardian": [
+"done-side",
+"done-up"
+],
+"The Otter Lookouts Lift your thumb while they look. Move whe": [
+"done-side",
+"done-up"
+],
+"Somebody Hungry Knock fruit in, or roll under a root and lif": [
+"done-side",
+"done-up"
+],
+"The Manatee and Her Calf That gray rock is her back. Flick u": [
+"done-side",
+"done-up"
+],
+"The Fishing Heron Step on while her head is down. She swallo": [
+"done-side",
+"done-up"
+],
+"The Cross Crab Slide into the mud to dig. Somebody may be ho": [
+"done-side",
+"done-up"
+],
+"Marsh Reaver He pokes up at your feet. Keep a fruit in betwe": [
+"done-side",
+"done-up"
+],
+"The Climbing Stones Flick up onto one. Two eyes open where i": [
+"done-side",
+"done-up"
+],
+"The Face That Sneezes Stand on its nose and lift your thumb.": [
+"done-side",
+"done-up"
+],
+"The Ten Stone Friends The first one you sit down is your fir": [
+"done-side",
+"done-up"
+],
+"The Rolling Heads Stay on top. Slide sideways, and it leans ": [
+"done-side",
+"done-up"
+],
+"The Stone Sentry Tap to wake him. He walks where you walked,": [
+"done-side",
+"done-up"
+],
+"The Stone That Laughs Slide into it to push. You can't pull,": [
+"done-side",
+"done-up"
+],
+"Stone Idol Golem He does what you did, only later. Do it, an": [
+"done-side",
+"done-up"
+],
+"Thornbark The guardian nobody told you about.": [
+"done-side",
+"done-up"
+],
+"The Dream Tapir It sleeps wherever you wake. Flick up onto i": [
+"done-side",
+"done-up"
+],
+"The Catching Monkeys Hang on. Flick up when somebody holds o": [
+"done-side",
+"done-up"
+],
+"The Offended Moth Touch her and you hold on. Flick up to pus": [
+"done-side",
+"done-up"
+],
+"The Dozer Land softly beside her. When she turns over, up yo": [
+"done-side",
+"done-up"
+],
+"The Seven Sleepwalkers Lift your thumb in their way, they tu": [
+"done-side",
+"done-up"
+],
+"The One Who Pretends She creeps out behind you. Turn around ": [
+"done-side",
+"done-up"
+],
+"The Three Who Come Tap to call. They run to you, and so do t": [
+"done-side",
+"done-up"
+],
+"Night-Wing Monarch Three nights, three pages. She only wants": [
+"done-side",
+"done-up"
+],
+"The Belly-Up Jaguars Come down on a full belly. That one thr": [
+"done-side",
+"done-up"
+],
+"The Ocelot Who Likes It Warm He's stuck in the hole. Stand o": [
+"done-side",
+"done-up"
+],
+"The Branch with Knees Tap to swing under it before an ember ": [
+"done-side",
+"done-up"
+],
+"The Lamp Thrower Flick up over a low coal. Slide down under ": [
+"done-side",
+"done-up"
+],
+"The Hopping Boulder It hops after you. Flick up and land on ": [
+"done-side",
+"done-up"
+],
+"The Ocelots of the Ash Stand still beside one. He takes the ": [
+"done-side",
+"done-up"
+],
+"The Worn-Out Little One Too tired to grab. Give his mother t": [
+"done-side",
+"done-up"
+],
+"The Long Sleepers Flick up and walk over them. They sigh, an": [
+"done-side",
+"done-up"
+],
+"The One Made of Smoke Missed a few times? Watch how it pulls": [
+"done-side",
+"done-up"
+],
+"The Light Behind Him It goes where you went. Stop at a knot,": [
+"done-side",
+"done-up"
+],
+"The Sock That Hops Take it along for the hot floor. It alway": [
+"done-side",
+"done-up"
+],
+"Magma Drake Send them back. Let the last one come. Guardian": [
+"done-side",
+"done-up"
+],
+"Tayra Stands up to sniff, then dashes low. Flick up over it.": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Spectacled Caiman Lunges and snaps. Step back, then punch. S": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"Night Harpy Slides low, then stomps. Flick up twice, punch i": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+],
+"General Iron-Claw The last giant. Hit whatever glows! Guardi": [
+"done-side",
+"done-up"
+]
+},
+"creature first": {
+"Close": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+]
+},
+"creature last": {
+"Close": [
+"done-side",
+"done-up",
+"w5-side",
+"w5-up"
+]
+},
+"story first": {
+"SKIP INTRO": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Next": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"story later": {
+"SKIP INTRO": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Back": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Next": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"pause Sound": {
+"Resume": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Restart": [
+"done-side",
+"new-side",
+"w5-side"
+],
+"World Map": [
+"done-side",
+"new-side",
+"w5-side"
+],
+"Start Screen": [
+"done-side",
+"new-side",
+"w5-side"
+],
+"Satchel": [
+"done-side",
+"new-side",
+"w5-side"
+],
+"How to Play 20 NEW": [
+"done-side"
+],
+"Sound": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Game": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Mute all": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Restart Start this stage over": [
+"done-up",
+"new-up",
+"w5-up"
+],
+"World Map Leave this stage": [
+"done-up",
+"new-up",
+"w5-up"
+],
+"Start Screen Back to the title": [
+"done-up",
+"new-up",
+"w5-up"
+],
+"Satchel Finds, journal, trophies": [
+"done-up",
+"new-up",
+"w5-up"
+],
+"How to Play Every move and control 20 NEW": [
+"done-up"
+],
+"How to Play": [
+"new-side"
+],
+"How to Play Every move and control": [
+"new-up"
+],
+"How to Play 15 NEW": [
+"w5-side"
+],
+"How to Play Every move and control 15 NEW": [
+"w5-up"
+]
+},
+"pause Game": {
+"Resume": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Restart": [
+"done-side",
+"new-side",
+"w5-side"
+],
+"World Map": [
+"done-side",
+"new-side",
+"w5-side"
+],
+"Start Screen": [
+"done-side",
+"new-side",
+"w5-side"
+],
+"Satchel": [
+"done-side",
+"new-side",
+"w5-side"
+],
+"How to Play 20 NEW": [
+"done-side"
+],
+"Sound": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Game": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"On": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Easy": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Normal": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Screen": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Pad": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Off": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"On + forward": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Left": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Right": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Touch sensitivity": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Auto": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Full": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Gentle": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"None": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"+2": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"+4": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"100%": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"90%": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"80%": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Help": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Tips": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Quiet": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Hear Dot's tips again": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Restart Start this stage over": [
+"done-up",
+"new-up",
+"w5-up"
+],
+"World Map Leave this stage": [
+"done-up",
+"new-up",
+"w5-up"
+],
+"Start Screen Back to the title": [
+"done-up",
+"new-up",
+"w5-up"
+],
+"Satchel Finds, journal, trophies": [
+"done-up",
+"new-up",
+"w5-up"
+],
+"How to Play Every move and control 20 NEW": [
+"done-up"
+],
+"How to Play": [
+"new-side"
+],
+"How to Play Every move and control": [
+"new-up"
+],
+"How to Play 15 NEW": [
+"w5-side"
+],
+"How to Play Every move and control 15 NEW": [
+"w5-up"
+]
+},
+"pause Trophies": {
+"Resume": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Restart": [
+"done-side",
+"new-side",
+"w5-side"
+],
+"World Map": [
+"done-side",
+"new-side",
+"w5-side"
+],
+"Start Screen": [
+"done-side",
+"new-side",
+"w5-side"
+],
+"Satchel": [
+"done-side",
+"new-side",
+"w5-side"
+],
+"How to Play 20 NEW": [
+"done-side"
+],
+"Sound": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Game": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Trophies": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Jungle Cards": [
+"done-side",
+"new-side",
+"w5-side"
+],
+"Restart Start this stage over": [
+"done-up",
+"new-up",
+"w5-up"
+],
+"World Map Leave this stage": [
+"done-up",
+"new-up",
+"w5-up"
+],
+"Start Screen Back to the title": [
+"done-up",
+"new-up",
+"w5-up"
+],
+"Satchel Finds, journal, trophies": [
+"done-up",
+"new-up",
+"w5-up"
+],
+"How to Play Every move and control 20 NEW": [
+"done-up"
+],
+"Trophies 100 of 100 earned": [
+"done-up"
+],
+"Jungle Cards Meet every creature": [
+"done-up",
+"new-up",
+"w5-up"
+],
+"How to Play": [
+"new-side"
+],
+"How to Play Every move and control": [
+"new-up"
+],
+"Trophies 0 of 100 earned": [
+"new-up"
+],
+"How to Play 15 NEW": [
+"w5-side"
+],
+"How to Play Every move and control 15 NEW": [
+"w5-up"
+],
+"Trophies 44 of 100 earned": [
+"w5-up"
+]
+},
+"leave question": {
+"Close": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Keep playing": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Yes, go to the map": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"guardian card": {
+"Let's go!": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"stage cleared": {
+"Next stage 5-5": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Play the one before: Stage 5-3": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Play again": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World map": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"the end": {
+"World map": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Title screen": [
+"done-side",
+"new-side"
+],
+"Next stage 5-5": [
+"done-up",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Play the one before: Stage 5-3": [
+"done-up",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Play again": [
+"done-up",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"game over": {
+"Continue from checkpoint": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"Start over": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+],
+"World map": [
+"done-side",
+"done-up",
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"mode pick": {
+"Close": [
+"new-side",
+"new-up"
+],
+"Little explorer Easy More help": [
+"new-side",
+"new-up"
+],
+"Big explorer Normal The full adventure": [
+"new-side",
+"new-up"
+]
+},
+"medal to earn": {
+"Close": [
+"new-side",
+"new-up",
+"w5-side",
+"w5-up"
+]
+},
+"before you start 1": {
+"Close": [
+"new-side",
+"new-up"
+],
+"1. Run": [
+"new-side",
+"new-up"
+],
+"2. Jump": [
+"new-side",
+"new-up"
+],
+"3. Punch": [
+"new-side",
+"new-up"
+],
+"Next: Jump": [
+"new-side",
+"new-up"
+],
+"Open the journal": [
+"new-side",
+"new-up"
+]
+},
+"before you start 2": {
+"Close": [
+"new-side",
+"new-up"
+],
+"1. Run": [
+"new-side",
+"new-up"
+],
+"2. Jump": [
+"new-side",
+"new-up"
+],
+"3. Punch": [
+"new-side",
+"new-up"
+],
+"Next: Punch": [
+"new-side",
+"new-up"
+],
+"Open the journal": [
+"new-side",
+"new-up"
+]
+},
+"before you start 3": {
+"Close": [
+"new-side",
+"new-up"
+],
+"1. Run": [
+"new-side",
+"new-up"
+],
+"2. Jump": [
+"new-side",
+"new-up"
+],
+"3. Punch": [
+"new-side",
+"new-up"
+],
+"Let's go!": [
+"new-side",
+"new-up"
+],
+"Open the journal": [
+"new-side",
+"new-up"
+]
+},
+"mode pick at start": {
+"Close": [
+"new-side",
+"new-up"
+],
+"Little explorer Easy More help": [
+"new-side",
+"new-up"
+],
+"Big explorer Normal The full adventure": [
+"new-side",
+"new-up"
+]
+}
+}
