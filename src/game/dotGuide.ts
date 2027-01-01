@@ -511,6 +511,8 @@ export type GuideEvent =
  * (tools/inspect: the first-timer and cast bots, dotPace) keep 1: a reader who taps each card once read, so what they measure is unchanged.
  */
 export const FADE_K = 3;
+/** help said again to who stands there is up so long (ms), by its words */
+export const AGAIN_UP = { least: 2500, most: 6000 } as const;
 /** a tap this soon after a card opens does not clear it (a stray touch as it opens); the card still takes the touch */
 export const TAP_MIN_MS = 400;
 /** 1-1 teaches the tap on Dot's first card that waits to be read (the story keeper's final words, 11-13; "I'll wait!" is Dot about
@@ -601,6 +603,8 @@ export class GuideQueue {
    * warning is about this moment: it keeps its reading time.
    */
   holdFor(s: Showing): number {
+    // (help said again to who stands there, saidAgain.ts: he has had it its 3x once. Now as long as it needs to be read, and away by itself till its twenty seconds are round; it stood there 16 s of every 20: the lead, 12-31)
+    if (s.line.sits) return Math.min(AGAIN_UP.most, Math.max(AGAIN_UP.least, 1500 + 500 * wordCount(s.line.text)));
     const k = s.line.kind === 'danger' ? 1 : this.fadeK;
     return Math.max(readMs(s.hint ? `${s.line.text} ${s.hint}` : s.line.text) * k, s.line.ms ?? 0);
   }
@@ -1063,7 +1067,7 @@ export class GuideQueue {
     this.cur = { line, startedAt: now, base, n: ++this.n, ...(rep ? { rep } : {}) };
     // (the tap's lesson: on Dot's first card that waits to be read; a move tip closes when its move is done, and Pokey's own thought
     // is not hers)
-    if (this.tapHint && !line.move && !isUrgent(line) && line.who === 'Dot' && line.capMs === undefined) {
+    if (this.tapHint && !line.sits /* (it goes by itself: "I'll wait!" stood on it and she did not, 9-7, 12-31) */ && !line.move && !isUrgent(line) && line.who === 'Dot' && line.capMs === undefined) {
       this.cur.hint = TAP_HINT;
       this.tapHint = false;
     }
@@ -1072,7 +1076,7 @@ export class GuideQueue {
     this.starts = [...this.starts.filter((t) => now - t < BUSY_WINDOW_MS), now];
     this.goneSince = -1;
     const k = norm(line.text);
-    this.heard.set(k, { n: (this.heard.get(k)?.n ?? 0) + 1, base, at: now, px: [...(this.heard.get(k)?.px ?? []), ...(line.help ? [[this.lastEnv?.px ?? 0, this.lastEnv?.py ?? 0] as [number, number]] : [])] });
+    this.heard.set(k, { n: (this.heard.get(k)?.n ?? 0) + 1, base, at: now, px: [...(this.heard.get(k)?.px ?? []), ...(line.help && !line.sits ? [[this.lastEnv?.px ?? 0, this.lastEnv?.py ?? 0] as [number, number]] : [])] });
     this.saidAt.set(line.key, now);
     if (!this.firstAt.has(line.key) && this.lastEnv?.px !== undefined) this.firstAt.set(line.key, this.lastEnv.px);
     this.history = [line, ...this.history.filter((h) => h.key !== line.key)].slice(0, GUIDE.historyN);

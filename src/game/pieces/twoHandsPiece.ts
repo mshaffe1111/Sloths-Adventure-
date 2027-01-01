@@ -166,7 +166,7 @@ export class TwoHandsPiece implements StagePiece {
       if (!miss.length || p.x > d.x || p.x < Math.min(...d.by.map((n) => R.shapes[n].x).filter((x) => x > d.x - 460), d.x) - 90 || p.y > d.floor + 6 || p.y < d.floor - 200 || p.climbing) return;
       const was = g.t; g.t += dt;
       if (was < H.gate && g.t >= H.gate && !this.shared.holes) { this.shared.holes = true; g.t = H.gate; host.help?.(GATE_SAYS, { key: `${about}:holes`, about, now: true }); }
-      if (g.said < H.times && g.t >= (this.shared.holes && got ? H.name : H.gate + H.name) + g.said * H.repeat) { g.said++; host.help?.(gateNames(miss.map((n) => R.shapes[n].kind), this.it.held.map((i) => this.it.things[i].kind)), { key: `${about}:name:${got}:${g.said}`, about, now: true }); }
+      if (g.said < H.times && g.t >= (this.shared.holes && got ? H.name : H.gate + H.name) + g.said * H.repeat) { g.said++; host.help?.(gateNames(miss.map((n) => R.shapes[n].kind), this.it.held.map((i) => this.it.things[i].kind)), { key: `${about}:name:${got}:${g.said}`, about, now: true, ...(g.said < H.times ? { pace: H.repeat } : {}) }); }
     });
   }
   /** BEFORE THE HOT FLOOR WITHOUT THE SOCK: sent back twice, or some time there and no way on: it is said what gets over */
@@ -179,7 +179,7 @@ export class TwoHandsPiece implements StagePiece {
     // (a gate still shut between him and it: first things first; SCOUT-W7 heard it at the double gate)
     if (this.row.doors.some((d, k) => d.x > p.x && d.x < h.x0 && !this.it.open(k))) return;
     this.hotT += dt;
-    if (this.hotSaid < HANDS2.times && !back && (this.backs >= HANDS2.sentBack || this.hotT >= HANDS2.hotFor)) { this.hotSaid++; this.hotT = this.hotSaid * -10; this.backs = 0; host.help?.(HOT_SAYS, { key: `hot:${h.x0}:${this.hotSaid}`, about: 'hot', now: true }); }
+    if (this.hotSaid < HANDS2.times && !back && (this.backs >= HANDS2.sentBack || this.hotT >= HANDS2.hotFor)) { this.hotSaid++; this.hotT = this.hotSaid * -10; this.backs = 0; host.help?.(HOT_SAYS, { key: `hot:${h.x0}:${this.hotSaid}`, about: 'hot', now: true, ...(this.hotSaid < HANDS2.times ? { pace: HANDS2.hotFor + this.hotSaid * 10 } : {}) }); }
   }
   /** what is said once in the whole level, whichever room (HoardsPiece) */
   shared: { holes: boolean } = { holes: false };

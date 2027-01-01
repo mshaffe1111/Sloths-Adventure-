@@ -106,6 +106,9 @@ export interface FernFinds {
   found: readonly (string | undefined)[];
 }
 
+/** a goal's words where nothing stands before them (the small board of a second try): they begin with a capital, however the level writes them after "This stage:" (the lead, 12-31) */
+export const standsAlone = (words: string): string => words.charAt(0).toUpperCase() + words.slice(1);
+
 export function goalInfo(cfg: Cfg, dotStage = false, creature?: string, fern?: FernFinds | null): GoalInfo {
   // (a stage that gathers petals counts them as a harvest does, whatever its mission: goals.ts countedGoal, 1-6's vine run)
   const type = countedGoal(cfg);

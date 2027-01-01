@@ -183,8 +183,8 @@ export class FlipPiece implements StagePiece {
   private again(dt: number, says: readonly string[], host: PieceHost) {
     const w = this.wall, r = w.row, L = this.lost; this.stands = says.includes('hop') || w.whole ? 0 : this.stands + dt;
     const text = w.whole ? null : r.slant && w.downFor > SLANT.first ? r.slant : r.hung && w.hung > BOULDER.word ? r.hung : this.dot ?? (this.stands >= STUCK.every ? STUCK.hops : null);
-    if (!text) return; if (L.text !== text) { L.text = text; L.t = text === STUCK.hops ? STUCK.every : 0; }
-    if ((L.t += dt) >= STUCK.every) { L.t = 0; host.help?.(text, { key: `flips:again:${L.n++}`, now: true, sits: true }); }
+    if (!text) return; if (L.text !== text) { L.text = text; L.t = 0; if (text === STUCK.hops) { L.t = STUCK.every; L.n += L.n % 2; } }
+    if ((L.t += dt) >= STUCK.every) { L.t = 0; host.help?.(text === STUCK.hops && L.n % 2 ? STUCK.steps : text, { key: `flips:again:${L.n++}`, now: true, sits: true }); }
   }
   /** Easy: a whole wall gives a heart back */
   private heart(host: PieceHost) { const p = host.player; if (p.hp < p.maxHp) { p.hp++; sound.playHeartPickup(); } }

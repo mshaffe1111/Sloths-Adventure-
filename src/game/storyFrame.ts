@@ -34,10 +34,11 @@ export function liftForFeet(gy: number, h: number, feetMax: number, lift: number
  * a little for the frame's own shadow) */
 const BEATEN_DROP = 0.62 * 24 + 6;
 
-export function clearOfBox<A extends { kind: string; beaten?: boolean; seq?: unknown; y?: number; scale?: number }>(
+export function clearOfBox<A extends { kind: string; world?: number; beaten?: boolean; seq?: unknown; y?: number; scale?: number }>(
   a: A, ground: number, h: number, fy: number, z: number, vh: number, lift: number, feetMax: number, sink = 5,
 ): A {
-  if (a.kind !== 'boss' || !a.beaten || a.seq || feetMax >= 1) return a;
+  // (the Marsh Reaver does not lie there: he sits at his lunch, on the water Pokey stands by, reaverSmall.ts)
+  if (a.kind !== 'boss' || !a.beaten || a.world === 6 || a.seq || feetMax >= 1) return a;
   const footY = (a.y ?? ground) * h;
   const bottom = footY + sink + BEATEN_DROP * 3 * (a.scale ?? 1);
   const visible = fy + ((feetMax + lift) * vh - vh / 2) / z;

@@ -21,3 +21,6 @@ tools/testlink/dist-prev/
 tools/testlink/dist-toy-*/
 # (the stills of node tools/testlink/smoke.mjs)
 tools/testlink/smoke-out/
+
+# (the clip check in CI writes here, two builds of the game among it: nothing that searches the tree reads them)
+clipcheck-out/

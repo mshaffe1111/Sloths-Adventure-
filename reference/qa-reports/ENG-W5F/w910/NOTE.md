@@ -140,3 +140,17 @@ The scene before.
 - Seven plays in the real game after it, fresh phone, each to the goal card. On the last code three: lost sideways and upright, shortest line 2.8 and 2.9 s; a child on Easy, no line of hers needed.
 - Left: sideways "Hit it before it lands!" once changed its place after 0.3 s, then stood its whole time.
 - stageFiles.json, 9-10 alone recorded anew: ground/w9side.webp and props/w9-water.webp were on its list for nothing (no rock hangs there with its side seen: rockSides() is false). openRock.test.ts is green again, unchanged.
+
+## Thu 12-31, afternoon: nothing of his is there or gone at once (ENG-W5H's guardianJumps.test.ts), for the release after 0.10.32
+- Round two: his floor was all lava in one picture. Now cracks open between the three stones and at the brink, what stands between them melts, the stones go under to their rim: 0.6 s, while Pokey hops to his stone as before. Nothing can hurt him in it. Round three closes the same way back, in its 0.9 s; before, four pillars of rock stood there at once (`parts`, `shifting`, drakeWallArt.ts: one drawing for both).
+- Round three's coal pops out of the last crack before the wall, 0.54 s, and lies where it lay. Round one given: the coal that is still there drops, goes out and fades before he stands up (`goesOut`, drakeWall.ts).
+- No rule, heart or word moved, and no round is longer. The six lines of 9-10 are off guardianJumps.known.json. floor-opens.webp: round two and three upright, the same sideways, the coal that goes out.
+
+## Thu 12-31, 2:56 PM on: THE TAPS AT THE WHITE COAL (the lead's word)
+- The blow over the COLD coal, on my list as rough, was cured the same morning (e4c4fd355b, ENG-W5H's find). Filmed again: right.
+- The first two white coals: hit, the coal leapt 80 px to where it would have met the pot and flew home from there; his fist was out below, and the pot was off his hands in one picture. Now it comes to his fist, is struck there (spark, seen here for the first time), and flies back into his mouth; the pot comes down onto his back meanwhile. About 0.1 s longer for each.
+- The third is not hit any more: who tapped at it let the pot down and struck the air. THE LEAD, 3:00 PM: that tap lifts the pot, as one half a second later does already. His arms go up with the tap.
+- white-coal.webp: rows 1 and 2 a hit, before and after; 3 and 4 the third, before and after; 5 and 6 the same sideways, after.
+- 24 blind hands and three kinds of others through the ending, both settings: nobody loses a heart, all get there (as always: nobody can fail there); mean of the blind 44.9 s, was 44.7; ordinary 43.2, was 43.0; child 43.6, was 43.4.
+- Left: a tap whose pot is still on his back shows one picture (1/30 s) of the blow beginning before the arms go up. A tap in the coal's first second is too early and strikes the air, as in round two.
+- Checked: ten test files (320 green, all guardians' jump test and guardianFair among them), pace, draw check 9-10 both ways up, the clip check's four steps that open 9-10 (end card, talks, room, goal board; both ways up). By touch: ordinary 132 / 123 s, 4 hearts left; child 152 / 153 s, 4 and 3. Blind on Normal, both ways up: not past round one.

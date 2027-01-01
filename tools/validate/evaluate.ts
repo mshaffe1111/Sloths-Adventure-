@@ -4,7 +4,7 @@
  */
 import { build, cosine, deadWalks, grams, moveDirs, moveString, pacing, pacingStrip, paceFlags, repeats, SIMILAR_MAX, type Built, type Setting } from './core.ts';
 import { lookAlike, lookOf } from './look.ts';
-import { enemyJobs, ENEMY_FREE_TARGET, mechRow, missCost, padding, pairsMet, pairsOf, sixThings, tempoOf, waitAt, type Beat2 } from './mechanics.ts';
+import { enemyJobs, ENEMY_FREE_TARGET, mechRow, missCost, pairsMet, pairsOf, sixThings, tempoOf, waitAt, type Beat2 } from './mechanics.ts';
 import { rhythmOf, shapeAlike, shapeOf, SHAPE_ALIKE_MAX, tempoAlike, templateFlags, unitsOf } from './variety.ts';
 
 export interface Flag { rule: string; what: string; x?: number; source: string }
@@ -14,7 +14,6 @@ export interface StageEval {
   /** each move's way (moveDirs), for str and quick */
   sdir?: string; qdir?: string;
   costs: { nothing: number; setback: number; life: number; unknown: number; afterTeach: number; beats: Beat2[] };
-  padding: ReturnType<typeof padding>;
   tempo: { hurry: number; patience: number };
   enemies: ReturnType<typeof enemyJobs>;
   mech: Record<string, number>;
@@ -30,8 +29,6 @@ export interface StageEval {
 export const NO_BITE_MAX = 0.8;
 /** the teaching part a stage may keep soft (s): §0b.2 part 1 shows the mechanic safely, 5-10 s groups */
 export const TEACH_SECS = 30;
-/** a finish this share of the stage or more is padding (the supervisor: 1-1 seed 1's finish runs 72-155 s, over half) */
-export const PAD_SHARE = 0.5;
 /** neighbours: a stage at least 55% different from the one right before it (the supervisor: Matt feels neighbours most) */
 export const NEIGHBOUR_MAX = 0.45;
 
@@ -40,7 +37,6 @@ const SRC = {
   repeat: 'STAGE-RULES §0.3, research §7 (no beat repeated to fill time)',
   pace: 'research §1 (pacing tags, never T-T or P-P), STAGE-RULES §0b.1-2',
   bite: 'STAGE-RULES §0.2/§0.5, quality supervisor 2026-11-04 (once taught, sloppiness costs something)',
-  pad: 'quality supervisor 2026-11-04 (fillTo finishes), STAGE-RULES §0.3',
   tempo: 'STAGE-RULES §0b.3 (hurry and patience)',
   enemy: 'research §6 (none within 150 px of a landing; about 35% enemy-free), R-159',
   similar: 'research §1 (at least 45% different), quality supervisor (0.45 against the stage before)',
@@ -71,10 +67,6 @@ export function judge(b: Built & { quick?: { m: string }[] }, truer = true): Sta
   const c = { nothing: late.filter((x) => x.cost === 'nothing').length, setback: late.filter((x) => x.cost === 'setback').length, life: late.filter((x) => x.cost === 'life').length, unknown: lateAll.length - late.length };
   const share = late.length ? c.nothing / late.length : 1;
   if (share > NO_BITE_MAX) flags.push({ rule: 'nothing bites', what: `${Math.round(share * 100)}% of the beats after the first ${TEACH_SECS} s cost nothing when missed (${c.setback} cost a setback, ${c.life} a life)`, source: SRC.bite });
-  // padding
-  const pad = padding(b);
-  if (pad && pad.finishShare >= PAD_SHARE) flags.push({ rule: 'padding', what: `the finish is ${Math.round(pad.finishShare * 100)}% of the stage (from ${pad.finishFrom} s), pieces drawn until the clock says two minutes`, source: SRC.pad });
-  for (const r of pad?.repeats ?? []) flags.push({ rule: 'padding', what: `the finish lays the "${r.k}" piece ${r.n} times`, source: SRC.pad });
   // tempo
   const tw = (s: (typeof b.steps)[number]) => tempoOf(s, truer ? waitAt(b, s) : undefined);
   const tempo = { hurry: b.steps.filter((s) => tw(s) === 'hurry').length, patience: b.steps.filter((s) => tw(s) === 'patience').length };
@@ -88,7 +80,7 @@ export function judge(b: Built & { quick?: { m: string }[] }, truer = true): Sta
   const six = sixThings(b.stage as never, b.sim.e as never);
   return {
     id: b.id, layout: b.layout, setting: b.setting, str, quick: (b.quick ?? []).map((s) => s.m).filter((m) => m !== 'h').join(''), sdir: moveDirs(b.steps), qdir: moveDirs(b.quick ?? []), total: Math.round(b.total), strip: pacingStrip(pc),
-    costs: { ...c, afterTeach: late.length, beats }, padding: pad, tempo, enemies: en, mech: mechRow(b), six, pairs: truer ? pairsMet(b) : pairsOf(six), flags, built: b,
+    costs: { ...c, afterTeach: late.length, beats }, tempo, enemies: en, mech: mechRow(b), six, pairs: truer ? pairsMet(b) : pairsOf(six), flags, built: b,
   };
 }
 

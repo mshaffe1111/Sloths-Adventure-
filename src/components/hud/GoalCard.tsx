@@ -7,7 +7,7 @@
  * While it is up, <html> carries `data-hud-card="1"`, so Dot's lines can wait for it (the two share the top-centre lane).
  */
 import React from 'react';
-import type { GoalInfo } from './goalInfo.ts';
+import { standsAlone, type GoalInfo } from './goalInfo.ts';
 import { GoalPic } from './hudArt.tsx';
 import { readMs, type HudMode, type LaneRect } from './hudLayout.ts';
 import { fillStyle, useHudArt } from './painted.tsx';
@@ -18,9 +18,9 @@ import { setIntroCardUp, whenVeilOpens } from '../../game/introCard.ts';
 
 /** stages whose full card has been shown this session (a retry gets the short one) */
 const SEEN = new Set<string>();
-/** for the tests and the screenshot tool: forget which cards were seen */
-export function forgetGoalCards() {
-  SEEN.clear();
+/** for the tests and the screenshot tool: forget which cards were seen, all but these */
+export function forgetGoalCards(but: readonly string[] = []) {
+  SEEN.clear(); for (const id of but) SEEN.add(id);
 }
 /** true while a goal card is on screen (Dot's lines may wait for it) */
 export function goalCardUp(): boolean {
@@ -135,7 +135,7 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
       {quick ? (
         <div className="vh-card-row">
           {count && <GoalPic icon={info.icon} size={icon - 6} />}
-          <span className="vh-card-big">{count ? `0/${target}` : words}</span>
+          <span className="vh-card-big">{count ? `0/${target}` : standsAlone(words)}</span>
         </div>
       ) : (
         <>

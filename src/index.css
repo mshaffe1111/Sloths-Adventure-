@@ -1,4 +1,8 @@
 @import "tailwindcss";
+/* (the proven level lists are data, 2 MB of numbers in single lines: the search for class names took over a minute on them, at every build and every first page of the dev server; REL-52, 12-31) */
+@source not "./game/gen2/proven";
+/* (and our reports: a word in them that is also a style name put a rule no screen uses into every player's style sheet, 20 of them; ENG-W6MUD, 12-31) */
+@source not "../reference";
 
 /*
  * The game's three faces (UI-13), all SIL Open Font License (see src/assets/fonts) and bundled so the game looks the same offline:

@@ -155,12 +155,16 @@ export const SHARD_LISTS = 4;
  * Checked in 4 parts on candidate run 47710567752 (ENG-SPLIT31, 12-06) they took 18.4 + 24.1 + 18.4 + 13.4 = 74.3 min: 73 stands.
  * 1-4: 3.0 and 2-4: 11.1, from that same run's shard 6 (they were 1.8 and 6.8): 1-1 and 1-9 beside them in that job ran at the minutes
  * here (4.0 and 3.2), so the runner was no slower; with the old two the shard held 21.3 min of lists against 15.5 planned.
+ * ANEW 12-31 (REL-52), all of them: the green run 53002542903 (0.10.32) by the same log lines, where 3-1's four parts took 26.3, 27.2, 29.0
+ * and 27.2 min (109.7, not 73) and 1-6 19.3; and on top of it what `--check` asks since 0.10.33, each seed's kept start beside its long one
+ * (keptCheck.ts), timed on four seeds a list on REL-52's machine: 1-6 10.1 min, 2-1 8.9, 3-1 13.1, the others 0.5 to 3.4. In the old
+ * plan 1-6's job would have had 41 min of its 50 on that run's machine, and none left on a slow one.
  * A list not here weighs DEFAULT_LIST_MINUTES; re-measure from a run's seedlists logs when a list is added or rebuilt.
  */
 export const CI_LIST_MINUTES: Readonly<Record<string, number>> = {
-  '1-1': 3.7, '1-2': 1.0, '1-3': 0.7, '1-4': 3.0, '1-5': 2.3, '1-6': 13.9, '1-7': 4.8, '1-8': 0.6, '1-9': 3.2,
-  '2-1': 6.7, '2-2': 0.4, '2-3': 0.3, '2-4': 11.1, '2-5': 0.4, '2-6': 0.7, '2-7': 0.5, '2-9': 1.1,
-  '3-1': 73,
+  '1-1': 6.0, '1-2': 2.2, '1-3': 1.9, '1-4': 6.4, '1-5': 4.7, '1-6': 29.4, '1-7': 8.4, '1-8': 2.0, '1-9': 5.4,
+  '2-1': 16.1, '2-2': 1.2, '2-3': 1.0, '2-4': 11.3, '2-5': 1.4, '2-6': 2.2, '2-7': 1.4, '2-9': 2.0,
+  '3-1': 123,
 };
 /** a list with no measured time: the mean of a list's check measured 11-28 (methods/gates.md, gate 8) */
 export const DEFAULT_LIST_MINUTES = 2.4;

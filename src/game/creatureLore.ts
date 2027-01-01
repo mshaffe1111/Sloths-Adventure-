@@ -65,7 +65,7 @@ export const CREATURE_LORE: Record<string, string> = {
   guardian_3: 'The Shadow Prowler has never chased a light in his life. He says so himself. When the horn sounded and his collar turned red, he told Pokey to run. He was sorry about the ledge.',
   guardian_4: 'The Sky Sovereign rules the mist from above the clouds and guards her eaglets fiercely. She is not cruel. She just has very high standards for who comes near the nest.',
   guardian_5: 'The Tarantula Queen keeps the oldest tea table in the jungle, with one chair always empty and more cups than guests. She knows what the Pact really is. She tells Pokey, over tea.',
-  guardian_6: 'The Marsh Reaver hunts the gray of the mangrove with a spear and a very strict lunch hour. The General pays him well. It is never enough, he says.',
+  guardian_6: 'The Marsh Reaver eats at noon, alone, at a table with one chair. He says he likes the quiet. Pokey served him three courses without meaning to, and half of the last one was waiting for him on a root.',
   guardian_7: 'The Stone Idol Golem woke when the ruins were built and has sat by its ten stone chairs ever since, waiting for the eleventh guest. It is very patient, for a rock.',
   guardian_8: 'The Night-Wing Monarch stays up every night to write down what everybody dreams. Nobody ever asked what she dreams. She has not slept in years, so she could not say.',
   guardian_9: 'The Magma Drake lives at the top of the volcano and is very bad at visitors. He has not had one in a hundred years and has forgotten how. He tries.',
