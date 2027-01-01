@@ -37,6 +37,7 @@ import { drawLivePlate, preloadLivePlates, releaseLivePlates } from './livePlate
 import { CEL_ATLAS_URLS, CEL_HD, CEL_K, CEL_SITS, CELS, celIn, drawCel, releaseCels, warmCels } from './storyCels.ts';
 import { clearOfBox } from './storyFrame.ts';
 import { CARD } from './cardHead.ts'; // (and by these its head is found: storyFaces.ts)
+import { flyersAside } from './storyFlyers.ts';
 import { floorOf, PLATE_BASE, planPicture, plateBare, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
 import { GROUND_LINE, groundImage } from './storyGround.ts';
 import { isPlate, PLATES } from './plateData.ts';
@@ -1364,6 +1365,15 @@ const STORY_BAKE = 0.55;
  * phone shows above the scene (scene units above y = 0, the canvas already moved down by it): the plates are painted tall enough to
  * fill it and the backdrops are laid over the whole height, so the picture fills the screen instead of a band across its middle.
  */
+/** each picture with its flyers clear of the faces, made once for this screen (storyFlyers.ts) */
+const asides = new WeakMap<StoryScene, { key: string; scene: StoryScene }>();
+function asideFor(scene: StoryScene, w: number, h: number, lift: number, top: number, short: boolean): StoryScene {
+  const key = `${w.toFixed(1)}|${h}|${lift}|${top.toFixed(1)}`, had = asides.get(scene);
+  if (had?.key === key) return had.scene;
+  const made = flyersAside(scene, w, h, { lift, top, short });
+  asides.set(scene, { key, scene: made });
+  return made;
+}
 /** each picture's plan on this screen, made once (storyFaces.ts planPicture) */
 const plans = new WeakMap<StoryScene, { key: string; plan: Plan }>();
 function planFor(scene: StoryScene, w: number, h: number, o: ViewOpts): Plan {
@@ -1398,6 +1408,8 @@ function vignetteFor(w: number, h: number): HTMLCanvasElement | null {
 export function drawStoryScene(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number, w = SCENE_W, h = SCENE_H, lift = 0, feetMax = 1, top = 0, boxTop = feetMax, free?: FreeScreen) {
   // (every face whole, over the words and clear of the buttons: storyFaces.ts. The plan may stand the whole picture back a little)
   const short = scene.plate ? shortPlate(scene.plate) : false;
+  // (Dot and Flicker clear of every face: storyFlyers.ts)
+  scene = asideFor(scene, w, h, lift, top, short);
   const plan = planFor(scene, w, h, { lift, feetMax, top, boxTop, free, dev: devScale(ctx), short });
   ctx.save();
   if (plan.back > 1) {
