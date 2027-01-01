@@ -28,6 +28,11 @@ const POSE_CELL: Record<PoseId, number> = { stand: 0, run: 1, jump: 2, duck: 3, 
 
 const MODE_LABEL: Record<InputMode, string> = { screen: 'touch screen', pad: 'thumb pad', keys: 'keyboard' };
 
+/** the move pages' own pictures, by page id (movesRoad.ts, tools/menus/movePics.mjs) */
+const MOVE_PICS: Record<string, string> = Object.fromEntries(
+  Object.entries(import.meta.glob<string>('../assets/moves/*.webp', { eager: true, query: '?url', import: 'default' })).map(([f, u]) => [f.slice(f.lastIndexOf('/') + 1, -5), u]),
+);
+
 /** Pokey's pose for a page's tile, from the pose sheet (3 x 3 cells) */
 const Pose: React.FC<{ pose: PoseId; dark?: boolean }> = ({ pose, dark }) => {
   const i = POSE_CELL[pose];
@@ -73,7 +78,8 @@ const PageView: React.FC<{ p: JournalPage; mode: InputMode; fresh: boolean }> = 
   <div className="jr-page">
     <div className="jr-left">
       <div className="jr-demo-wrap">
-        <JournalDemo demo={p.demo} label={`Pokey: ${p.title}`} className="jr-demo" />
+        {p.demo && <JournalDemo demo={p.demo} label={`Pokey: ${p.title}`} className="jr-demo" />}
+        {p.pic && <img className="jr-demo jr-pic" src={MOVE_PICS[p.id]} alt={`Pokey: ${p.title}`} width={640} height={400} decoding="sync" draggable={false} />}
       </div>
     </div>
     <div className="jr-page-txt">
@@ -303,8 +309,8 @@ export const HowToPlay: React.FC<Props> = ({ onClose, intro = false }) => {
                   onClick={() => show(p.id)}
                   aria-label={has ? p.title : `A page still to come: ${p.where}`}
                 >
-                  <span className="jr-tile-art" style={has ? { backgroundImage: `linear-gradient(rgba(10,30,18,.38), rgba(10,30,18,.38)), url(${FOREST_URL})` } : undefined}>
-                    <Pose pose={p.pose} dark={!has} />
+                  <span className="jr-tile-art" style={has ? { backgroundImage: p.pic ? `url(${MOVE_PICS[p.id]})` : `linear-gradient(rgba(10,30,18,.38), rgba(10,30,18,.38)), url(${FOREST_URL})` } : undefined}>
+                    {!(has && p.pic) && <Pose pose={p.pose} dark={!has} />}
                     {!has && <span className="jr-q"><PaintedIcon name="lock" size="40%" label="Not learned yet" /></span>}
                     {isFresh && <NewBadge />}
                   </span>

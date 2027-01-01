@@ -103,6 +103,8 @@
 .jump button.none { filter: saturate(.45) brightness(.72); color: #cbb997; }
 .jump button.on { background-image: url(../../assets/ui/chip-on.webp); filter: none; color: #fff4d8; }
 .jump button:active { transform: scale(.95); } .jump button:focus-visible { outline: 3px solid #a5520f; outline-offset: -3px; border-radius: 10px; }
+/* (six worlds in a row are 48 px each on the narrowest phone too: the row takes a little of the page's own margin) */
+@media (max-width: 374px) { .jump { margin-inline: -6px; } }
 .jump-words { grid-template-columns: repeat(var(--k), 1fr); } .jump-words button { font-size: 15.5px; letter-spacing: -.01em; }
 @media (max-width: 389px) { .jump-words:has(:nth-child(4)) { grid-template-columns: 1fr 1fr; } }
 @media (orientation: landscape) and (max-height: 560px) { .jump:not(.jump-words) { grid-template-columns: repeat(var(--k), 1fr); } }

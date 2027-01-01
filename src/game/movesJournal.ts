@@ -15,6 +15,7 @@ import { LESSONS, lessonsSeen, type InputMode, type LessonId, type LessonLine } 
 import { learnedSkills, type SkillId } from './skills.ts';
 import { tipHeard } from './tipMemory.ts';
 import { loadFinds } from './finds.ts';
+import { ROAD_PAGES } from './movesRoad.ts';
 
 export type ChapterId = 'moving' | 'fighting' | 'climbing' | 'sneaking' | 'dangers' | 'finding';
 
@@ -59,7 +60,9 @@ export interface JournalPage {
   /** one or two sentences, the same for every kind of controls */
   intro: string;
   lines: Record<InputMode, LessonLine[]>;
-  demo: DemoId;
+  /** its little scene, or (`pic`) one picture from the stage itself: src/assets/moves/<id>.webp */
+  demo?: DemoId;
+  pic?: true;
   pose: PoseId;
   open: Unlock;
   /** on the locked page: where it is learned, and Dot's riddle */
@@ -74,7 +77,7 @@ const fromLesson = (id: LessonId) => ({ intro: LESSONS[id].intro, lines: LESSONS
 /** a Dot tip from a hand-built stage (protoStage.ts hints are kept as `tip:<their text>`) */
 const tip = (stage: string, text: string): [string, string] => [stage, `tip:${text}`];
 
-export const PAGES: JournalPage[] = [
+const OWN_PAGES: JournalPage[] = [
   // ───────────── Moving ─────────────
   {
     id: 'run', chapter: 'moving', title: 'Run', demo: 'run', pose: 'run', open: { always: true }, where: '', riddle: '',
@@ -155,7 +158,7 @@ export const PAGES: JournalPage[] = [
   {
     id: 'warm', chapter: 'moving', title: 'Warm air', demo: 'warm', pose: 'jump', open: { cleared: ['5-5', '5-7', '5-8'] },
     where: 'Learned in World 5', riddle: 'It goes up. So could you.',
-    intro: 'Warm air and steam lift a sloth with a leaf open. Over a teapot, the lid rattles first.',
+    intro: 'Warm air and steam lift a sloth with a leaf open. Over a teapot, the lid rattles first. An eagle\'s dive leaves some behind it, too.',
     lines: {
       screen: [
         { glyph: 'up', how: 'Flick up, and hold your thumb there', what: 'Open the leaf and rise' },
@@ -286,10 +289,10 @@ export const PAGES: JournalPage[] = [
       screen: [
         { glyph: 'up', how: 'Flick up into the rope', what: 'Grab on' },
         { glyph: 'run', how: 'Slide left or right', what: 'Shimmy along' },
-        { glyph: 'down', how: 'Slide down, then flick up', what: 'Let go' },
+        { glyph: 'down', how: 'Slide down, or flick up', what: 'Let go' },
       ],
-      pad: [{ how: 'Jump up into the rope', what: 'Grab on' }, { how: 'Pad ← →', what: 'Shimmy along' }, { how: 'Pad ↓ and Jump', what: 'Let go' }],
-      keys: [{ how: 'Jump up into the rope', what: 'Grab on' }, { how: 'A D or ← →', what: 'Shimmy along' }, { how: 'S or ↓ and Space', what: 'Let go' }],
+      pad: [{ how: 'Jump up into the rope', what: 'Grab on' }, { how: 'Pad ← →', what: 'Shimmy along' }, { how: 'Pad ↓, or Jump', what: 'Let go' }],
+      keys: [{ how: 'Jump up into the rope', what: 'Grab on' }, { how: 'A D or ← →', what: 'Shimmy along' }, { how: 'S or ↓, or Space', what: 'Let go' }],
     },
   },
   {
@@ -347,9 +350,10 @@ export const PAGES: JournalPage[] = [
       screen: [
         { how: 'Lift your thumb in the dark', what: 'Glowworms wake' },
         { how: 'Lift your thumb by a curled fern', what: 'It opens' },
+        { how: 'Lift your thumb by a hanging pod', what: 'Flicker goes and sits in it' },
       ],
-      pad: [{ how: 'Let go of the pad in the dark', what: 'Glowworms wake' }, { how: 'Let go of the pad by a curled fern', what: 'It opens' }],
-      keys: [{ how: 'Let go of the keys in the dark', what: 'Glowworms wake' }, { how: 'Let go of the keys by a curled fern', what: 'It opens' }],
+      pad: [{ how: 'Let go of the pad in the dark', what: 'Glowworms wake' }, { how: 'Let go of the pad by a curled fern', what: 'It opens' }, { how: 'Let go of the pad by a hanging pod', what: 'Flicker goes and sits in it' }],
+      keys: [{ how: 'Let go of the keys in the dark', what: 'Glowworms wake' }, { how: 'Let go of the keys by a curled fern', what: 'It opens' }, { how: 'Let go of the keys by a hanging pod', what: 'Flicker goes and sits in it' }],
     },
   },
   {
@@ -456,6 +460,17 @@ export const PAGES: JournalPage[] = [
     },
   },
 ];
+
+/** a chapter's pages in the order the road teaches them: a page that names no world stays behind the one before it */
+function inRoadOrder(own: JournalPage[], road: JournalPage[]): JournalPage[] {
+  const worldOf = (p: JournalPage): number => Number(/(?:World |clearing )(\d+)/.exec(p.where)?.[1] ?? 0);
+  return CHAPTERS.flatMap(({ id }) => {
+    let far = 0;
+    const keyed = own.filter((p) => p.chapter === id).map((p) => ({ p, w: (far = Math.max(far, worldOf(p))) }));
+    return [...keyed, ...road.filter((p) => p.chapter === id).map((p) => ({ p, w: worldOf(p) }))].sort((a, b) => a.w - b.w).map((x) => x.p);
+  });
+}
+export const PAGES: JournalPage[] = inRoadOrder(OWN_PAGES, ROAD_PAGES);
 
 export const PAGE_BY_ID: Record<string, JournalPage> = Object.fromEntries(PAGES.map((p) => [p.id, p]));
 

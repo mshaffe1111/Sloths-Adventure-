@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { CHAPTERS, PAGES, isOpen, takeNewlyOpened, isNew, markLooked, type Progress } from './movesJournal.ts';
 import { LESSONS } from './lessons.ts';
 import './headlessDom.ts';
@@ -99,4 +99,11 @@ test('a move whose world is behind him is never still locked: a save loaded on a
     const w = Number(/World (\d+)/.exec(p.where)?.[1] ?? /clearing (\d+)-/.exec(p.where)?.[1] ?? 10);
     assert.ok(p.open.always || p.open.found || isOpen(p, upTo(w)), `${p.id} (${p.where}) is still locked with World ${w} finished`);
   }
+});
+
+test('every page has its scene or its picture, and every picture its page (MENUS, 1-1)', () => {
+  const pics = readdirSync(new URL('../assets/moves/', import.meta.url)).map((f) => f.replace(/\.webp$/, '')).sort();
+  for (const p of PAGES) assert.equal(!!p.demo, !p.pic, `${p.id}: one of the two`);
+  assert.deepEqual(PAGES.filter((p) => p.pic).map((p) => p.id).sort(), pics);
+  assert.ok(pics.length >= 24);
 });
