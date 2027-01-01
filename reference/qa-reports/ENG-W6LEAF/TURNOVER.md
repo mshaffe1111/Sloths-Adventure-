@@ -1,9 +1,11 @@
-# ENG-W6LEAF: turnover, Thu 12-31, 1:25 PM ET
+# ENG-W6LEAF: turnover, Thu 12-31, 9:11 PM ET
 
-**In 0.10.32's final hash ff10a71fee:** the dead kits, the title card and its storage keys, the memory cure, the guards' one story sheet.
-**For the release after it, given to ENG-W6MUD:** 80742e1a83dfab45dd661d720de99658677764fa on 98ec656143 (`dead-kits/LIST.md` P): the unused pictures out, the draw check's new hands, the flying grit.
+**Out or frozen (0.10.32 to 0.10.34):** the dead kits, the title card and its storage keys, the memory cure, the guards' one story sheet, the unused pictures out, the draw check's new hands, the flying grit, the spark (89d4e7a246).
+
+**For the release after 0.10.34, given to ENG-W6MUD:** cb7b2643e9dc4671b16476c3db13f04519bbca85, one commit on the frozen 45b8da6b8c: the old builders of Worlds 1, 3 and 4 out of the game's script (`dead-kits/LIST.md` Q). Before it stand 53e6c8f9ac and ENG-W6A's 9e6ae2dfe8; it merges with both without a conflict.
+After any join the proven lists' stamp is written anew: `node tools/joinlists.mjs`.
 
 **Open:**
-1. Done: 6-10's new fight (ENG-W6BASKET, f87c09b478), draw check PASS both ways up, nothing red. At its join OWED in guardianDrawn.test.ts is empty (they know).
-2. The old builders of Worlds 1 to 4 out of the game (LIST.md Q), once ENG-W6MUD says that their tree is whole and frozen.
-3. An idea, not begun: a story fetches and unpacks its whole cast, also where only Pokey and Dot stand in it.
+1. 9-1 comes first whenever READ-1 or REL-52 calls.
+2. An idea, not begun: a story fetches and unpacks its whole cast, also where only Pokey and Dot stand in it.
+3. `tools/engine/library-check.ts` is red for `mixer/nodePieces.ts:57`, before this work too; no workflow runs it.
