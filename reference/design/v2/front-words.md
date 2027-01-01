@@ -254,7 +254,9 @@ I read every line of the menus' own files, the medals, the guardians' tips and t
 All five lines are true. One is missing, the thing that is most our own. **A sixth, after the fourth (the lead's yes, 1-1):**
 > Nine guardians nobody has to beat. Each of them only needed something.
 
-### Our story: PROPOSALS, for Matt alone. Nothing is changed.
+### Our story: both lines go in
+Matt, asked by the lead on 1-1: "I want what best fits." The lead: both, word for word, at these places; nothing else changes. What follows is as I proposed it.
+
 All of it is still true as far as I can tell. Two things have happened since he wrote it, and only he can say whether they belong:
 1. After "Ten worlds grew around it ...": *"Somewhere along the way the guardians stopped being bosses. Now they mostly get company."*
 2. After "The very first stage ...": *"A lot of the levels began with an old game I love. There's a page for those."*
