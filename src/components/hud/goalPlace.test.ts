@@ -75,4 +75,6 @@ test('its place: its own where he is not; small there before it goes elsewhere; 
   const low = put(him(80, 140)); assert.ok(!low.small && low.y > 140 + 95, 'below him, full');
   assert.ok(put(him(20, 200), { w: 900 }).x > 70, 'beside him');
   const b = { x0: 30, y0: 126, x1: 330, y1: 348 }; assert.equal(comesUnder(b, him(80, 400)), false); assert.equal(comesUnder(b, him(80, 400), { x: 0, y: -400 }), true); assert.equal(comesUnder(b, him(80, 400), { x: 0, y: 400 }), false);
+  // (3-9, 360 x 640: he stood 11 px under it, the view came 1 px nearer, and it went down the page THROUGH him)
+  assert.equal(comesUnder(b, him(80, 359)), false); assert.equal(comesUnder(b, him(80, 358), { x: 0, y: -20 }), false); assert.equal(comesUnder(b, him(80, 350)), true); assert.equal(comesUnder(b, him(80, 358), { x: 200, y: 0 }), true);
 });

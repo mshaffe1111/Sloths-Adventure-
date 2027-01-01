@@ -12,7 +12,7 @@ export const GOAL_PLACE = {
   beside: 14, over: 12, under: 34, edge: 8,
   /** as the stage's title opens the view is still coming nearer for a second, and he goes up or down the page by as much as 18 px, and a little across: a board put just clear of him had him under it a moment
    *  later (1-1 at 360 x 640) */ settles: 20, across: 10,
-  /** where he moves, or the view does (he glides in, 5-1; it looks along his way first, 6-4), the board steps aside as he comes this near (css px) */ near: 12, /** and it looks so far ahead on his way (s) */ ahead: 0.2,
+  /** where he moves, or the view does (he glides in, 5-1; it looks along his way first, 6-4), the board steps aside as he comes this near (css px) */ near: 12, /** where he stands, only this near */ stood: 3, /** and it looks so far ahead on his way (s) */ ahead: 0.2,
 /** the title is so long opening (ms) */ opens: 300,
   /** the board is seen once he has stood still on the page for so long, by the level's own clock (s; a level that is drawn but does not run yet has its view where it was set down, not where it will be), no more
    *  than so many px from one look to the next: under the title, as a rule; after a retry there is none. Where he glides in (5-1) or the view looks along his way first (6-4) that is waited for (the engine says so), but no longer than so long (s), and not once the player has begun. And where nobody says where
@@ -52,6 +52,7 @@ export function goalPlace(o: { at: { x: number; y: number; w: number; h: number 
 
 /** the board at `b` has to step aside: he is near it, or, as he goes (`v`: px of the page a second), soon will be */
 export function comesUnder(b: PageBox, him: PageBox, v: { x: number; y: number } = { x: 0, y: 0 }): boolean {
-  const n = GOAL_PLACE.near - 1, dx = v.x * GOAL_PLACE.ahead, dy = v.y * GOAL_PLACE.ahead;
+  // (the faster he goes the sooner; he who stands is let be, or the board went through him for a px of the view's: 3-9)
+  const dx = v.x * GOAL_PLACE.ahead, dy = v.y * GOAL_PLACE.ahead, n = Math.max(GOAL_PLACE.stood, Math.min(GOAL_PLACE.near - 1, Math.hypot(dx, dy)));
   return meets(b, { x0: him.x0 - n, y0: him.y0 - n, x1: him.x1 + n, y1: him.y1 + n }) || meets(b, { x0: him.x0 + dx, y0: him.y0 + dy, x1: him.x1 + dx, y1: him.y1 + dy });
 }
