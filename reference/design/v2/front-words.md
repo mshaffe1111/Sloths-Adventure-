@@ -262,3 +262,45 @@ All of it is still true as far as I can tell. Two things have happened since he 
 2. After "The very first stage ...": *"A lot of the levels began with an old game I love. There's a page for those."*
 
 The last line, "It just got bigger.", should stay the last line.
+
+## 5. How to Play: the moves of Worlds 4 to 9
+
+**24 pages.** To paste: `front-words/moves.json` (id, chapter, title, cleared, where, riddle, intro, lines for the thumb). Thirteen are the spare ones of 12-30, shortened. Sentence 14 words at most, title 18 letters at most; the line of a shut page gives nothing away.
+
+| From | Title | The sentence | The thumb | While it is shut |
+|---|---|---|---|---|
+| 4-5 | **Climb a net** | Hold on anywhere in the mesh. He stops wherever you stop. | Flick up into the net: *Grab on*<br>Slide any way you like: *Climb up, down or across*<br>Lift your thumb: *Hang there* | It has more holes than rope. It works anyway. |
+| 4-7 | **Wet moss** | On wet moss the hill does the running. He can still jump. | Flick up: *Jump, at full speed*<br>Flick up right at the edge: *Take the high road* | For once, he can't go slowly. |
+| 6-2 | **Feed him** | Knock a fruit into the gray water, and he hurries after it. | Tap beside a hanging fruit: *Knock it in*<br>Walk on: *The low road is free until he burps* | He's hungry, and you're not the only thing on the menu. |
+| 6-5 | **In the basket** | As long as he holds still, a basket is only a basket. | Slide left or right: *Shuffle*<br>Lift your thumb: *Sit still, like lunch*<br>Flick up: *Hop out* | Nobody looks twice at lunch. |
+| 6-7 | **Turn a wheel** | A wheel stays turned, and something far off changes for good. | Slide into it and keep pushing: *Turn it*<br>Watch where the water goes: *See what it changed* | Something far away is waiting for this. |
+| 7-1 | **Cracked tiles** | A cracked tile falls a moment after the first step. | Keep going: *Cross it*<br>Step on, then step back: *Drop it* | It holds. For now. |
+| 7-4 | **Ride the head** | It keeps your lean, and uses it on the next floor down. | Slide left or right while you ride: *Say which way it goes next*<br>Slide down at a low bar: *Duck under it* | It thinks one floor ahead. So should you. |
+| 7-7 | **Push a stone** | He can push a round stone, but he can't pull it back. | Slide into it and hold: *Push*<br>Lift your thumb: *It settles* | It goes. It just doesn't come back. |
+| 8-2 | **The sleepy flower** | Some branches are only there while he's dreaming. | Jump to the stem and keep your thumb down: *Hang on*<br>Lift your thumb: *Fall asleep, or wake up* | Close your eyes. Something changes. |
+| 8-3 | **Thrown and caught** | Fly only to one whose eyes are open. Shut eyes don't catch. | Flick up near the top of the swing: *Fly to the next one*<br>Hold your other thumb to one side: *Swing wider* | Somebody up there has her hands out. |
+| 8-4 | **Flower to flower** | On the way home, the flowers he left alone carry him. | Hop into a flower: *Wake the lights in the jar*<br>Flick up as it bows, on the way home: *Fly to the next one* | Don't use them all up. You'll see why. |
+| 8-5 | **Grab on, push off** | Her feet hold him for a moment, and no longer. | Jump up to her: *Hold on to her feet*<br>Flick up: *Push off*<br>Push off over a flower bud: *It throws her back up to you* | She's a step, if you say sorry. |
+| 8-6 | **Swoop** | The longer he falls, the higher he comes up again. | Lift your thumb: *Fold the leaf and dive*<br>Put it down again and hold: *Open it and swoop up* | He has to fall for it. |
+| 8-7 | **Wall and bridge** | Sleepwalkers go straight on. Pokey can be a wall, or a bridge. | Lift your thumb and stand in their way: *They turn around*<br>Step off into the gap: *Hang there, and they cross* | Something is missing here. Something about your size. |
+| 8-8 | **Bump and roll** | Bump a branch from underneath, and everybody on it rolls over. | Flick up right under them: *Over they go*<br>Run into them: *Roll them off to bed* | They aren't tired. Ask them from below. |
+| 8-9 | **Call** | Everybody runs to where he called. So don't stay there. | Tap: *Call* | One word is enough. |
+| 9-1 | **The bouncing stick** | Come down on the stick, and it throws him up again. | Jump, and keep your thumb down: *Bounce*<br>Slide down in the air: *Push it in: higher off hard ground, a tree in soft earth*<br>Lift your thumb: *Stand* | The ground is hot. The stick doesn't mind. |
+| 9-2 | **Break the roof** | A pale floor breaks from below, and the heat comes up after him. | Flick up under a pale floor: *Knock a hole in it*<br>Knock two holes, one over the other: *The heat throws him up through both* | Up is that way. There's a floor in it. |
+| 9-3 | **Over and under** | On a glowing branch, one tap takes him around to the other side. | Tap on top: *Swing under*<br>Tap underneath: *Back on top* | Two sides. One of them is on fire. |
+| 9-4 | **Let it by** | A coal that flies past him lights the lamp behind him. | Flick up: *Hop a low one*<br>Slide down: *Duck a high one* | It isn't for you. |
+| 9-5 | **Flip steps** | Every landing turns the step over. Black holds, and red sinks. | Flick to the side you want: *One flick, one step* | Look down after you land. |
+| 9-6 | **A coat of mud** | Wet mud keeps him cool, and everybody here wants some. | Run into a puddle: *Put the coat on*<br>Lift your thumb beside somebody hot: *Give it away*<br>Flick up over the little ones: *Keep it* | It's yours until you meet somebody hotter. |
+| 9-7 | **Bend the tree** | The further the tree bends, the further he flies the other way. | Slide back and hold: *Bend it*<br>Lift your thumb: *Let go and fly* | It's a tree. Today it's also something else. |
+| 9-9 | **Two hands** | One thing in each hand. With both full, something has to wait. | Tap: *Put down what he picked up last*<br>Tap at a shape in the dust: *Fit the thing into it* | And three things. |
+
+**Goes into pages that exist**
+- **Stand still:** a third line. "Lift your thumb by a hanging pod": *Flicker goes and sits in it* (6-6).
+- **Warm air:** the eagle's dive is the same move. "An eagle's dive leaves some behind it, too." at the end of its sentence (4-6).
+- **Chimes, then wind:** the horn of 4-4 is the same rule, hang still till the rope settles. Nothing new needed.
+
+**Struck, nothing for the hand:** the tide, the jackfruit, the neighbours' backs, the climbing stones, the chair walls, the golem's halls, staying in the light (8-1), the spark of 9-8. One jumps or walks there as anywhere, and the satchel has their page. **`stroke` in 6-8 is no swimming:** it is the brushstroke his climb paints.
+
+**One old line looks wrong:** Shimmy rope says "Slide down, then flick up: Let go". On 4-4's page sliding down alone let go, and so did a flick up alone. Better: **"Slide down, or flick up"**.
+
+**READ** in the levels' own rule files, not played for this.

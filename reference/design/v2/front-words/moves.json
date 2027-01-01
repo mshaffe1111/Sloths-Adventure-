@@ -1,0 +1,560 @@
+[
+ {
+  "id": "net",
+  "chapter": "climbing",
+  "title": "Climb a net",
+  "cleared": [
+   "4-5",
+   "5-7"
+  ],
+  "where": "Learned in World 4",
+  "riddle": "It has more holes than rope. It works anyway.",
+  "intro": "Hold on anywhere in the mesh. He stops wherever you stop.",
+  "lines": [
+   {
+    "glyph": "up",
+    "how": "Flick up into the net",
+    "what": "Grab on"
+   },
+   {
+    "glyph": "run",
+    "how": "Slide any way you like",
+    "what": "Climb up, down or across"
+   },
+   {
+    "how": "Lift your thumb",
+    "what": "Hang there"
+   }
+  ]
+ },
+ {
+  "id": "moss",
+  "chapter": "moving",
+  "title": "Wet moss",
+  "cleared": [
+   "4-7"
+  ],
+  "where": "Learned in World 4",
+  "riddle": "For once, he can't go slowly.",
+  "intro": "On wet moss the hill does the running. He can still jump.",
+  "lines": [
+   {
+    "glyph": "up",
+    "how": "Flick up",
+    "what": "Jump, at full speed"
+   },
+   {
+    "glyph": "up",
+    "how": "Flick up right at the edge",
+    "what": "Take the high road"
+   }
+  ]
+ },
+ {
+  "id": "feed",
+  "chapter": "sneaking",
+  "title": "Feed him",
+  "cleared": [
+   "6-2"
+  ],
+  "where": "Learned in World 6",
+  "riddle": "He's hungry, and you're not the only thing on the menu.",
+  "intro": "Knock a fruit into the gray water, and he hurries after it.",
+  "lines": [
+   {
+    "glyph": "tap",
+    "how": "Tap beside a hanging fruit",
+    "what": "Knock it in"
+   },
+   {
+    "glyph": "run",
+    "how": "Walk on",
+    "what": "The low road is free until he burps"
+   }
+  ]
+ },
+ {
+  "id": "basket",
+  "chapter": "sneaking",
+  "title": "In the basket",
+  "cleared": [
+   "6-5"
+  ],
+  "where": "Learned in World 6",
+  "riddle": "Nobody looks twice at lunch.",
+  "intro": "As long as he holds still, a basket is only a basket.",
+  "lines": [
+   {
+    "glyph": "run",
+    "how": "Slide left or right",
+    "what": "Shuffle"
+   },
+   {
+    "how": "Lift your thumb",
+    "what": "Sit still, like lunch"
+   },
+   {
+    "glyph": "up",
+    "how": "Flick up",
+    "what": "Hop out"
+   }
+  ]
+ },
+ {
+  "id": "wheel",
+  "chapter": "finding",
+  "title": "Turn a wheel",
+  "cleared": [
+   "6-7"
+  ],
+  "where": "Learned in World 6",
+  "riddle": "Something far away is waiting for this.",
+  "intro": "A wheel stays turned, and something far off changes for good.",
+  "lines": [
+   {
+    "glyph": "run",
+    "how": "Slide into it and keep pushing",
+    "what": "Turn it"
+   },
+   {
+    "how": "Watch where the water goes",
+    "what": "See what it changed"
+   }
+  ]
+ },
+ {
+  "id": "cracked",
+  "chapter": "dangers",
+  "title": "Cracked tiles",
+  "cleared": [
+   "7-1"
+  ],
+  "where": "Learned in World 7",
+  "riddle": "It holds. For now.",
+  "intro": "A cracked tile falls a moment after the first step.",
+  "lines": [
+   {
+    "glyph": "run",
+    "how": "Keep going",
+    "what": "Cross it"
+   },
+   {
+    "glyph": "run",
+    "how": "Step on, then step back",
+    "what": "Drop it"
+   }
+  ]
+ },
+ {
+  "id": "head",
+  "chapter": "moving",
+  "title": "Ride the head",
+  "cleared": [
+   "7-4"
+  ],
+  "where": "Learned in World 7",
+  "riddle": "It thinks one floor ahead. So should you.",
+  "intro": "It keeps your lean, and uses it on the next floor down.",
+  "lines": [
+   {
+    "glyph": "run",
+    "how": "Slide left or right while you ride",
+    "what": "Say which way it goes next"
+   },
+   {
+    "glyph": "down",
+    "how": "Slide down at a low bar",
+    "what": "Duck under it"
+   }
+  ]
+ },
+ {
+  "id": "push",
+  "chapter": "finding",
+  "title": "Push a stone",
+  "cleared": [
+   "7-7"
+  ],
+  "where": "Learned in World 7",
+  "riddle": "It goes. It just doesn't come back.",
+  "intro": "He can push a round stone, but he can't pull it back.",
+  "lines": [
+   {
+    "glyph": "run",
+    "how": "Slide into it and hold",
+    "what": "Push"
+   },
+   {
+    "how": "Lift your thumb",
+    "what": "It settles"
+   }
+  ]
+ },
+ {
+  "id": "bloom",
+  "chapter": "climbing",
+  "title": "The sleepy flower",
+  "cleared": [
+   "8-2"
+  ],
+  "where": "Learned in World 8",
+  "riddle": "Close your eyes. Something changes.",
+  "intro": "Some branches are only there while he's dreaming.",
+  "lines": [
+   {
+    "glyph": "hold",
+    "how": "Jump to the stem and keep your thumb down",
+    "what": "Hang on"
+   },
+   {
+    "how": "Lift your thumb",
+    "what": "Fall asleep, or wake up"
+   }
+  ]
+ },
+ {
+  "id": "caught",
+  "chapter": "climbing",
+  "title": "Thrown and caught",
+  "cleared": [
+   "8-3"
+  ],
+  "where": "Learned in World 8",
+  "riddle": "Somebody up there has her hands out.",
+  "intro": "Fly only to one whose eyes are open. Shut eyes don't catch.",
+  "lines": [
+   {
+    "glyph": "up",
+    "how": "Flick up near the top of the swing",
+    "what": "Fly to the next one"
+   },
+   {
+    "glyph": "run",
+    "how": "Hold your other thumb to one side",
+    "what": "Swing wider"
+   }
+  ]
+ },
+ {
+  "id": "flowers",
+  "chapter": "moving",
+  "title": "Flower to flower",
+  "cleared": [
+   "8-4"
+  ],
+  "where": "Learned in World 8",
+  "riddle": "Don't use them all up. You'll see why.",
+  "intro": "On the way home, the flowers he left alone carry him.",
+  "lines": [
+   {
+    "glyph": "up",
+    "how": "Hop into a flower",
+    "what": "Wake the lights in the jar"
+   },
+   {
+    "glyph": "up",
+    "how": "Flick up as it bows, on the way home",
+    "what": "Fly to the next one"
+   }
+  ]
+ },
+ {
+  "id": "moth",
+  "chapter": "climbing",
+  "title": "Grab on, push off",
+  "cleared": [
+   "8-5"
+  ],
+  "where": "Learned in World 8",
+  "riddle": "She's a step, if you say sorry.",
+  "intro": "Her feet hold him for a moment, and no longer.",
+  "lines": [
+   {
+    "glyph": "up",
+    "how": "Jump up to her",
+    "what": "Hold on to her feet"
+   },
+   {
+    "glyph": "up",
+    "how": "Flick up",
+    "what": "Push off"
+   },
+   {
+    "glyph": "up",
+    "how": "Push off over a flower bud",
+    "what": "It throws her back up to you"
+   }
+  ]
+ },
+ {
+  "id": "swoop",
+  "chapter": "moving",
+  "title": "Swoop",
+  "cleared": [
+   "8-6"
+  ],
+  "where": "Learned in World 8",
+  "riddle": "He has to fall for it.",
+  "intro": "The longer he falls, the higher he comes up again.",
+  "lines": [
+   {
+    "how": "Lift your thumb",
+    "what": "Fold the leaf and dive"
+   },
+   {
+    "glyph": "hold",
+    "how": "Put it down again and hold",
+    "what": "Open it and swoop up"
+   }
+  ]
+ },
+ {
+  "id": "bridge",
+  "chapter": "sneaking",
+  "title": "Wall and bridge",
+  "cleared": [
+   "8-7"
+  ],
+  "where": "Learned in World 8",
+  "riddle": "Something is missing here. Something about your size.",
+  "intro": "Sleepwalkers go straight on. Pokey can be a wall, or a bridge.",
+  "lines": [
+   {
+    "how": "Lift your thumb and stand in their way",
+    "what": "They turn around"
+   },
+   {
+    "glyph": "run",
+    "how": "Step off into the gap",
+    "what": "Hang there, and they cross"
+   }
+  ]
+ },
+ {
+  "id": "bump",
+  "chapter": "fighting",
+  "title": "Bump and roll",
+  "cleared": [
+   "8-8"
+  ],
+  "where": "Learned in World 8",
+  "riddle": "They aren't tired. Ask them from below.",
+  "intro": "Bump a branch from underneath, and everybody on it rolls over.",
+  "lines": [
+   {
+    "glyph": "up",
+    "how": "Flick up right under them",
+    "what": "Over they go"
+   },
+   {
+    "glyph": "run",
+    "how": "Run into them",
+    "what": "Roll them off to bed"
+   }
+  ]
+ },
+ {
+  "id": "call",
+  "chapter": "sneaking",
+  "title": "Call",
+  "cleared": [
+   "8-9"
+  ],
+  "where": "Learned in World 8",
+  "riddle": "One word is enough.",
+  "intro": "Everybody runs to where he called. So don't stay there.",
+  "lines": [
+   {
+    "glyph": "tap",
+    "how": "Tap",
+    "what": "Call"
+   }
+  ]
+ },
+ {
+  "id": "stick",
+  "chapter": "moving",
+  "title": "The bouncing stick",
+  "cleared": [
+   "9-1"
+  ],
+  "where": "Learned in World 9",
+  "riddle": "The ground is hot. The stick doesn't mind.",
+  "intro": "Come down on the stick, and it throws him up again.",
+  "lines": [
+   {
+    "glyph": "hold",
+    "how": "Jump, and keep your thumb down",
+    "what": "Bounce"
+   },
+   {
+    "glyph": "down",
+    "how": "Slide down in the air",
+    "what": "Push it in: higher off hard ground, a tree in soft earth"
+   },
+   {
+    "how": "Lift your thumb",
+    "what": "Stand"
+   }
+  ]
+ },
+ {
+  "id": "crust",
+  "chapter": "climbing",
+  "title": "Break the roof",
+  "cleared": [
+   "9-2"
+  ],
+  "where": "Learned in World 9",
+  "riddle": "Up is that way. There's a floor in it.",
+  "intro": "A pale floor breaks from below, and the heat comes up after him.",
+  "lines": [
+   {
+    "glyph": "up",
+    "how": "Flick up under a pale floor",
+    "what": "Knock a hole in it"
+   },
+   {
+    "glyph": "up",
+    "how": "Knock two holes, one over the other",
+    "what": "The heat throws him up through both"
+   }
+  ]
+ },
+ {
+  "id": "over",
+  "chapter": "dangers",
+  "title": "Over and under",
+  "cleared": [
+   "9-3"
+  ],
+  "where": "Learned in World 9",
+  "riddle": "Two sides. One of them is on fire.",
+  "intro": "On a glowing branch, one tap takes him around to the other side.",
+  "lines": [
+   {
+    "glyph": "tap",
+    "how": "Tap on top",
+    "what": "Swing under"
+   },
+   {
+    "glyph": "tap",
+    "how": "Tap underneath",
+    "what": "Back on top"
+   }
+  ]
+ },
+ {
+  "id": "coals",
+  "chapter": "dangers",
+  "title": "Let it by",
+  "cleared": [
+   "9-4"
+  ],
+  "where": "Learned in World 9",
+  "riddle": "It isn't for you.",
+  "intro": "A coal that flies past him lights the lamp behind him.",
+  "lines": [
+   {
+    "glyph": "up",
+    "how": "Flick up",
+    "what": "Hop a low one"
+   },
+   {
+    "glyph": "down",
+    "how": "Slide down",
+    "what": "Duck a high one"
+   }
+  ]
+ },
+ {
+  "id": "flip",
+  "chapter": "dangers",
+  "title": "Flip steps",
+  "cleared": [
+   "9-5"
+  ],
+  "where": "Learned in World 9",
+  "riddle": "Look down after you land.",
+  "intro": "Every landing turns the step over. Black holds, and red sinks.",
+  "lines": [
+   {
+    "glyph": "jump",
+    "how": "Flick to the side you want",
+    "what": "One flick, one step"
+   }
+  ]
+ },
+ {
+  "id": "mud",
+  "chapter": "dangers",
+  "title": "A coat of mud",
+  "cleared": [
+   "9-6"
+  ],
+  "where": "Learned in World 9",
+  "riddle": "It's yours until you meet somebody hotter.",
+  "intro": "Wet mud keeps him cool, and everybody here wants some.",
+  "lines": [
+   {
+    "glyph": "run",
+    "how": "Run into a puddle",
+    "what": "Put the coat on"
+   },
+   {
+    "how": "Lift your thumb beside somebody hot",
+    "what": "Give it away"
+   },
+   {
+    "glyph": "up",
+    "how": "Flick up over the little ones",
+    "what": "Keep it"
+   }
+  ]
+ },
+ {
+  "id": "bend",
+  "chapter": "moving",
+  "title": "Bend the tree",
+  "cleared": [
+   "9-7"
+  ],
+  "where": "Learned in World 9",
+  "riddle": "It's a tree. Today it's also something else.",
+  "intro": "The further the tree bends, the further he flies the other way.",
+  "lines": [
+   {
+    "glyph": "run",
+    "how": "Slide back and hold",
+    "what": "Bend it"
+   },
+   {
+    "how": "Lift your thumb",
+    "what": "Let go and fly"
+   }
+  ]
+ },
+ {
+  "id": "hands",
+  "chapter": "finding",
+  "title": "Two hands",
+  "cleared": [
+   "9-9"
+  ],
+  "where": "Learned in World 9",
+  "riddle": "And three things.",
+  "intro": "One thing in each hand. With both full, something has to wait.",
+  "lines": [
+   {
+    "glyph": "tap",
+    "how": "Tap",
+    "what": "Put down what he picked up last"
+   },
+   {
+    "glyph": "tap",
+    "how": "Tap at a shape in the dust",
+    "what": "Fit the thing into it"
+   }
+  ]
+ }
+]
