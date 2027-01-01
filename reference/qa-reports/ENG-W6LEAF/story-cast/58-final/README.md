@@ -9,3 +9,6 @@ Upright 390x844 and sideways 844x390, at a phone's sharpness (2). HTTP/2, 1.6 Mb
 Three scenes have nobody of the cast. Every scene by name: seconds.jsonl, and under each picture.
 The seconds on the sheets of ../58 are 0.5 to 2 s less in many scenes: they were drawn at sharpness 1, which costs the slowed processor less.
 Looked at by eye, all 116: everybody who belongs there is there, nobody double, nobody under a button, Flicker on no face.
+
+**5:30 PM ET: the story hash is now 7d646ee51fe64fb64092378630baf1a6fb1379a2** (ENG-W6BASKET: Thornbark whole, sideways too). Taken again on it: Thornbark before and after, first pictures with their seconds (on the sheets and in seconds.jsonl). And without the line (`pages.mjs`), `thornbark-sideways.jpg` and `thornbark-upright.jpg`: every page of both his scenes, the ending 12 to 14 and After the end 0, 3 to 6 (pages counted from 0, every find collected). He is whole on all of them. The other 56 first pictures are from d6b41d62ca.
+He was cut at the waist sideways on the sheet before this one too, and I had not said so.

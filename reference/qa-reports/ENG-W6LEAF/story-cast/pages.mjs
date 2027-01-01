@@ -1,0 +1,10 @@
+// some pages of some scenes, upright and sideways, at a phone's sharpness, without the line: node pages.mjs <dist> <out> 35:0,1,2,3 56:13 ...   (scenes as in need3.json)
+import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const { chromium } = createRequire('/home/user/Sloths-Adventure-/')('playwright'); const [dist, out, ...want] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
+const T = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2' };
+const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(f)) { r.statusCode = 404; r.end(); return; } r.setHeader('content-type', T[f.split('.').pop()] ?? 'application/octet-stream'); fs.createReadStream(f).pipe(r); }).listen(0), b = await chromium.launch();
+const at = () => { const e = document.querySelector('[role=progressbar]'), o = [...document.querySelectorAll('.sp-dot')]; return e ? +e.getAttribute('aria-valuenow') - 1 : o.findIndex((x) => x.classList.contains('on')); };
+for (const w of want) for (const s of [0, 1]) { const [i, ps] = w.split(':'), p = await (await b.newContext({ viewport: s ? { width: 844, height: 390 } : { width: 390, height: 844 }, deviceScaleFactor: 2 })).newPage(); p.on('pageerror', (e) => console.log('ERR', w, e.message)); await p.goto(`http://127.0.0.1:${srv.address().port}/story-reader.html`); await p.waitForTimeout(700);
+  await p.evaluate((i) => [...document.querySelectorAll('button')].filter((b) => b.querySelector('span'))[i].click(), +i);
+  for (const n of ps.split(',').map(Number)) { for (let k = 0; k < 400 && (await p.evaluate(at)) < n; k++) { await p.keyboard.press('ArrowRight'); await p.waitForTimeout(60); } const now = await p.evaluate(at); if (now !== n) console.log('!', w, 'wanted', n, 'stands at', now); await p.waitForTimeout(4500); await p.screenshot({ path: path.join(out, `${i}-${String(n).padStart(2, '0')}-${s ? 'sideways' : 'upright'}.png`) }); } await p.close(); }
+await b.close(); srv.close();
