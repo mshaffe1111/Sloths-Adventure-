@@ -42,6 +42,7 @@ export function useMenuTaps(): Pick<React.HTMLAttributes<HTMLElement>, 'onTouchS
     onTouchStart: (e) => { if ((e.currentTarget as Element).contains(e.target as Node)) each(e, (q) => T.start(q.identifier, q.target as Element, q.clientX, q.clientY, e.timeStamp)); },
     onTouchMove: (e) => each(e, (q) => T.move(q.identifier, q.clientX, q.clientY)),
     onTouchCancel: (e) => each(e, (q) => T.lost(q.identifier)),
-    onTouchEnd: (e) => each(e, (q) => { const b = T.end(q.identifier, q.clientX, q.clientY); if (!b) return; if (e.cancelable) e.preventDefault(); b.click(); }),
+    // (a button that has answered this finger itself, tapLift.ts, called the click off: it is not pressed again)
+    onTouchEnd: (e) => { const answered = e.defaultPrevented; each(e, (q) => { const b = T.end(q.identifier, q.clientX, q.clientY); if (!b || answered) return; if (e.cancelable) e.preventDefault(); b.click(); }); },
   };
 }

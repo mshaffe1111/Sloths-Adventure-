@@ -75,7 +75,7 @@ export const CRESTS: Record<string, CrestSpec> = {
   '3': spec(GUARDIANS[2], u.prowler, CAT_SMALL, { face: CAT_SMALL.face }, 'face', 0.62, 0.5, 236),
   '4': spec(GUARDIANS[3], u.sovereign, EAGLE_SMALL, { face: EAGLE_SMALL.face }, 'face', 0.52, 0.52, 216),
   '5': spec(GUARDIANS[4], u.queen, QUEEN_SMALL, { face: QUEEN_SMALL.face }, 'face', 0.5, 0.5, 290),
-  '6': spec(GUARDIANS[5], u.reaver, REAVER_SMALL, { face: REAVER_SMALL.face }, 'face', 0.5, 0.52, 200),
+  '6': spec(GUARDIANS[5], u.reaver, REAVER_SMALL, { stands: REAVER_SMALL.stands }, 'stands', 0.42, 0.3, 178), // (with his ears, his neck and his bib: his face alone, cut close, was read as a cat's; the lead, 1-1)
   '7': spec(GUARDIANS[6], u.golem, { w: 260, h: 296 }, { face: { x: 0, y: 0, w: 260, h: 296 } }, 'face', 0.5, 0.52, 236),
   '8': spec(GUARDIANS[7], u.monarch, MONARCH_SMALL, { sign: MONARCH_SMALL.sign }, 'sign', 0.5, 0.5, 236),
   '9': spec(GUARDIANS[8], u.drake, DRAKE_SMALL.sits, { face: DRAKE_SMALL.face }, 'face', 0.5, 0.36, 236),
