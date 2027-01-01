@@ -27,6 +27,7 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 
 ## 5:11 PM, Fri 1-1: TREE A of 0.10.36 lies (ENG-W6MUD), everything but the home page
 - Accepted by the lead: board b008fc27947b1ea9f4b6772f1492b25b7a79226b (78, 25, 18 levels to 0; sheet LOOKED AT), stories d6b41d62ca2bec2cc90acad60a2e03c5811ed6e1 (58 scenes both ways LOOKED AT), pause leaf and pad 875d27b5c939366960d1f7989788e7f39b8d4613. In A besides: ENG-W6A a69ff6e4dd (MENUS e6b935c183 in it; word about 5:45), 4-4's rope line, MENUS' words.
+- MENUS 0f307b5e901f0ad03ba1676ffb052c41cc266277 accepted 5:20 PM: upright sheets before/after and sideways (finished game) LOOKED AT; 4566 of 4566 things kept (REPORTED). Later: a tap on Gold/Silver/Bronze should scroll to the medals.
 - B = A + FRONT, kept apart until Matt's yes to the home page.
 - Asked of the joiner: the 18 kept lists may differ from the old ones in the stamp only (4-4's words move it); storyCast.test.ts must not get weaker.
 - Open: story reader sideways covers the guardian's lower half (1-10, 5-10, Thornbark, 7-10): ENG-W6BASKET measures reader against game. "Chapters" over a two-line name plate: MENUS.
