@@ -62,6 +62,8 @@ export interface SceneActor {
   angry?: boolean;
   /** boss only: defeated and dizzy */
   beaten?: boolean;
+  /** a guardian after a level in which nobody beat her: as she is, and shown whole as the others are then (storyFaces.ts) */
+  after?: boolean;
   /** bloom only: which painted stage of the Heartbloom (the open bloom when unset) */
   stage?: BloomStage;
   /** milo (Pokey) or daisy (Meeca): what the actor is doing, a timed loop of painted poses (the moods are listed in storyActors.ts) */

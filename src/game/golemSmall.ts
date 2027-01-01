@@ -5,12 +5,15 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { drawSheet } from './sheetBake.ts';
+import { cardHead, type Heads } from './cardHead.ts';
 
 export const GOLEM_SMALL_URL = new URL('../assets/w7/golem-small.webp', import.meta.url).href;
 /** the picture, and in it (px) the middle of his foot, and his two eyes: their middles and how far round each the light goes */
-export const GOLEM_SMALL = { w: 742, h: 734, footX: 371, footY: 730, eyes: [[273, 256], [469, 256]], eyeR: [58, 42] } as const;
+export const GOLEM_SMALL = { w: 742, h: 734, footX: 371, footY: 730, head: [150, 592, 37, 491], eyes: [[273, 256], [469, 256]], eyeR: [58, 42] } as const;
 /** story card units to a picture px (bossArt.ts drawPaintedCardBoss): 330 scene units high at scale 1, over the other nine and over a standing sloth's 270 */
 const K = 330 / 730 / (3 * 0.62 * 1.3);
+/** his head on his card: before, as he threatens, after (storyFaces.ts) */
+export const GOLEM_HEADS: Heads = [cardHead(GOLEM_SMALL, K), cardHead(GOLEM_SMALL, K), cardHead(GOLEM_SMALL, K)];
 
 let img: HTMLImageElement | null = null, ready = false;
 /** asked for, and there */

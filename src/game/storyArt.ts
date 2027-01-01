@@ -1,6 +1,6 @@
 import type { PlayerState } from './types.ts';
 import { stopLoad, whenSheetsReady } from './atlasLoader.ts';
-import { drawPaintedCardBoss, drawPaintedBossFrame, NOT_DIZZY } from './bossArt.ts';
+import { drawPaintedCardBoss, drawPaintedBossFrame, CARD_STANDS, NOT_DIZZY } from './bossArt.ts';
 import { drawGolemEyes } from './golemSmall.ts';
 import { drawMonarchEyes } from './monarchSmall.ts';
 import { drawCatEyes } from './catSmall.ts';
@@ -36,6 +36,8 @@ import { hasPainted, paintedFor, setFailed, shownStem } from './paintedBackdrops
 import { drawLivePlate, preloadLivePlates, releaseLivePlates } from './livePlates.ts';
 import { CEL_ATLAS_URLS, CEL_HD, CEL_K, CEL_SITS, CELS, celIn, drawCel, releaseCels, warmCels } from './storyCels.ts';
 import { clearOfBox } from './storyFrame.ts';
+import { CARD } from './cardHead.ts'; // (and by these its head is found: storyFaces.ts)
+import { flyersAside } from './storyFlyers.ts';
 import { floorOf, PLATE_BASE, planPicture, plateBare, plateSpan, storyView, type FreeScreen, type Plan, type ViewOpts } from './storyFaces.ts';
 import { GROUND_LINE, groundImage } from './storyGround.ts';
 import { isPlate, PLATES } from './plateData.ts';
@@ -1004,7 +1006,7 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
       break;
     }
     case 'boss': {
-      ctx.scale(s * 0.62, s * 0.62);
+      ctx.scale(s * CARD.size, s * CARD.size);
       if (face === -1) ctx.scale(-1, 1);
       if (a.beaten && !NOT_DIZZY.has(a.world ?? 1)) {
         ctx.rotate(-0.1);
@@ -1012,8 +1014,8 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
       }
       // a painted boss shows its painted self on the card (feet on the ground line, drawn at the same size as the vector one)
       const paintedCard = (c: CanvasRenderingContext2D) => {
-        c.translate(0, 24);
-        c.scale(1.3, 1.3);
+        c.translate(0, CARD.drop);
+        c.scale(CARD.big, CARD.big);
         // the General in a story is the grieving grandfather in his greatcoat (the story cels), not the stage's war-look sprite; his cards
         // were painted from that sprite's frames, at its scale (0.72 world units to its pixel)
         if (a.world === 10) return drawCel(c, generalCard(a), 0, 0, 0.72, 1);
@@ -1037,8 +1039,10 @@ function drawActor(ctx: CanvasRenderingContext2D, a: SceneActor, w: number, h: n
         if (a.world === 8) { ctx.save(); ctx.translate(0, 24); ctx.scale(1.3, 1.3); drawMonarchEyes(ctx); ctx.restore(); }
       } else {
         ctx.save();
-        paintedCard(ctx);
+        const there = paintedCard(ctx), wide = CARD_STANDS[a.world ?? 1]?.[a.beaten ? 1 : 0];
         ctx.restore();
+        // (on the picture, under the figures' own layer: so it may come after him, once his painting is there. In card units, as he is)
+        if (there && wide && shadowCtx) drawContactShadow(ctx, 0, CARD.drop - 2, wide / (3 * CARD.size), 100, 0);
       }
       if (a.beaten && !NOT_DIZZY.has(a.world ?? 1)) {
         ctx.globalAlpha = 1;
@@ -1361,6 +1365,15 @@ const STORY_BAKE = 0.55;
  * phone shows above the scene (scene units above y = 0, the canvas already moved down by it): the plates are painted tall enough to
  * fill it and the backdrops are laid over the whole height, so the picture fills the screen instead of a band across its middle.
  */
+/** each picture with its flyers clear of the faces, made once for this screen (storyFlyers.ts) */
+const asides = new WeakMap<StoryScene, { key: string; scene: StoryScene }>();
+function asideFor(scene: StoryScene, w: number, h: number, lift: number, top: number, short: boolean): StoryScene {
+  const key = `${w.toFixed(1)}|${h}|${lift}|${top.toFixed(1)}`, had = asides.get(scene);
+  if (had?.key === key) return had.scene;
+  const made = flyersAside(scene, w, h, { lift, top, short });
+  asides.set(scene, { key, scene: made });
+  return made;
+}
 /** each picture's plan on this screen, made once (storyFaces.ts planPicture) */
 const plans = new WeakMap<StoryScene, { key: string; plan: Plan }>();
 function planFor(scene: StoryScene, w: number, h: number, o: ViewOpts): Plan {
@@ -1395,6 +1408,8 @@ function vignetteFor(w: number, h: number): HTMLCanvasElement | null {
 export function drawStoryScene(ctx: CanvasRenderingContext2D, scene: StoryScene, t: number, w = SCENE_W, h = SCENE_H, lift = 0, feetMax = 1, top = 0, boxTop = feetMax, free?: FreeScreen) {
   // (every face whole, over the words and clear of the buttons: storyFaces.ts. The plan may stand the whole picture back a little)
   const short = scene.plate ? shortPlate(scene.plate) : false;
+  // (Dot and Flicker clear of every face: storyFlyers.ts)
+  scene = asideFor(scene, w, h, lift, top, short);
   const plan = planFor(scene, w, h, { lift, feetMax, top, boxTop, free, dev: devScale(ctx), short });
   ctx.save();
   if (plan.back > 1) {
