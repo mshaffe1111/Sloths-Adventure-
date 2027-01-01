@@ -126,7 +126,7 @@ def folds(c,e,m): # the letter: a flap with its shadow, the folds, a seal
     sx,sy_=pt(.5,.58); glow(c,sx,sy_,3.6,3.6,(.45,.06,.10),1.,.25); glow(c,sx,sy_,3.0,3.0,(.82,.16,.22),1.,.3); glow(c,sx-1,sy_-1,1.1,1.1,(1.,.62,.58),.9,.7)
 def dot(c,dx=0,dy=0,right=False):
     # Dot, late, with the letter
-    d=load(T+'dotfly.png')[:,::(1 if right else -1)]; dw=sunlit(warp(d.copy(),(d.shape[1]/2,d.shape[0]/2),(360+dx,262+dy),.30,8),**{**SUN,'body':.15}); lay_(c,dw); e=(np.array([(348,284),(372,289),(369,305),(345,300)],float)+[dx,dy]); m=np.zeros((H*Z,W*Z),np.uint8); cv2.fillPoly(m,[np.round(e*Z*8).astype(np.int32)],255,cv2.LINE_AA,3); m=m/255.; o=cv2.dilate(m,np.ones((5,5)))[...,None]; c[:]=c*(1-o)+np.array((.20,.12,.08))*o; c[:]=c*(1-m[...,None])+np.array((.99,.94,.82))*m[...,None]
+    d=load(T+'dotfly.png')[:,::(1 if right else -1)]; dw=sunlit(warp(d.copy(),(d.shape[1]/2,d.shape[0]/2),(360+dx,262+dy),.30,8),**{**SUN,'body':.15}); lay_(c,dw); e=(np.array([(348,284),(372,289),(369,305),(345,300)],float)+[dx+(7 if right else -2),dy-5.5]); m=np.zeros((H*Z,W*Z),np.uint8); cv2.fillPoly(m,[np.round(e*Z*8).astype(np.int32)],255,cv2.LINE_AA,3); m=m/255.; o=cv2.dilate(m,np.ones((5,5)))[...,None]; c[:]=c*(1-o)+np.array((.20,.12,.08))*o; c[:]=c*(1-m[...,None])+np.array((.99,.94,.82))*m[...,None]
     folds(c,e,m[...,None])
 LATE=None
 def ss_(a,b): return np.clip((YY-a)/(b-a),0,1)
