@@ -10,7 +10,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { every, readLists, worldOf } from '../../tools/perf/anyLayout.ts';
-import { FIRST, onlyFirst, unlisted, walkLevel, wants } from '../../tools/perf/wholeLevel.ts';
+import { FIRST, onlyFirst, unbeaten, unlisted, walkLevel, wants } from '../../tools/perf/wholeLevel.ts';
 
 test('every level of the game is asked, each in its world\'s file', () => {
   const files = readdirSync(new URL('./', import.meta.url)).filter((f) => /^waitedForW\d+\.test\.ts$/.test(f)), worlds = files.map((f) => +/W(\d+)/.exec(f)![1]);
@@ -28,4 +28,9 @@ test('and of the first view on a poor line: what is not there with only what is 
   const q = await walkLevel('7-8', 'normal'), full = q.seen.filter(([, px]) => !px).map(([f]) => f), hidden = 'w7/ways.webp'; assert.ok(full.includes('w7/ways-room.webp') && !full.includes(hidden), full.join());
   assert.deepEqual(await wants('7-8', 'normal', full), []); assert.ok((await wants('7-8', 'normal', full, await onlyFirst('7-8', 'normal', [], { UNFIRST: hidden }))).includes('w7/ways-room.webp'));
   const frog = (await walkLevel('3-3', 'easy')).seen.find(([f]) => f === 'enemies/frog-atlas.webp'); assert.ok(frog && frog[1] > 0, `3-3's first frog on Easy stands beside the screen, not on it: ${JSON.stringify(frog)}`);
+});
+test('a guardian is fought to his end, and a picture only his end shows is named if no list has it; where the hand did not win nothing is taken as asked; and no other level claims a fight', async () => {
+  const q = await walkLevel('9-10', 'normal'), cup = 'story/drake/drake-cup.webp', L = structuredClone(readLists()), at = L.files.indexOf(cup); assert.ok(q.fight?.won, q.fight?.at); assert.equal(q.late.find((l) => l.file === cup)?.at, 'his hand');
+  assert.deepEqual(unlisted(L, q), []); L.levels['9-10'] = L.levels['9-10'].map((g) => g.filter((i) => i !== at)); assert.deepEqual(unlisted(L, q), [cup]);
+  assert.equal(unbeaten(q), ''); assert.equal(unbeaten({ fight: { won: false, at: 'round 2' } }), 'round 2'); assert.equal((await walkLevel('1-2', 'normal')).fight, null);
 });

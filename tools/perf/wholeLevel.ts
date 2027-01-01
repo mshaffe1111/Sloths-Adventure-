@@ -18,7 +18,7 @@ import { rankOf } from '../../src/game/fileRank.ts';
 const TOOL = fileURLToPath(new URL('../inspect/waitedFor.ts', import.meta.url)), ROOT = fileURLToPath(new URL('../../', import.meta.url)), LIST = new URL('../../src/game/stageFiles.json', import.meta.url);
 /** a smaller picture is written into the code by the build (vite's assetsInlineLimit): it is no file, and on no list */
 const INLINED = 4096;
-export interface Walked { id: string; setting: string; waited: number; open: string[]; late: Array<{ file: string; at: string }>; /** what reached the screen, and how far along (px; 0: the first view) */ seen: Array<[string, number]>; drawn: number; places: number; away: number; frames: number; bad: number; threw: string }
+export interface Walked { id: string; setting: string; waited: number; open: string[]; late: Array<{ file: string; at: string }>; /** what reached the screen, and how far along (px; 0: the first view) */ seen: Array<[string, number]>; drawn: number; places: number; away: number; /** where a guardian stands: whether the hand that fights him got to the end of it, and where it stood */ fight: { won: boolean; at: string } | null; frames: number; bad: number; threw: string }
 /**
  * The walker, put into a few plain files once for all the levels of a run: each level is a process of its own, and each read some 700 source files anew, 2.2 of its 5 processor seconds (the lead, 12-31: GitHub's times count). Every module
  * keeps its own address (what it looks for on the disk it finds where it was), and is run when it was run before: 412 answers held side by side: 405 the same to the letter, seven apart only where two runs from the source are apart too (a petal in the wind, which far strip is drawn first)
@@ -105,12 +105,15 @@ export function behind(L: Lists, q: Pick<Walked, 'id' | 'setting' | 'seen'>): st
   const g = L.levels[q.id] ?? [], first = new Set(g[3] ?? []), on = new Set(g.slice(0, 3).flat()), late = new Set(opensWith(L, q));
   return q.seen.filter(([, px]) => !px).map(([f]) => f).filter((f) => { const i = L.files.indexOf(f); return on.has(i) && (!first.has(i) || late.has(i)) && !scenery(f) && statSync(new URL(`../../src/assets/${f}`, import.meta.url)).size >= FELT; });
 }
+/** a guardian who was not fought to his end: what his last round shows was not seen, and nothing can be said of it */
+export const unbeaten = (q: Pick<Walked, 'fight'>): string => (q.fight && !q.fight.won ? q.fight.at || 'nowhere' : '');
 /** the tests of one world's levels (src/game/waitedForW<n>.test.ts), two at a time */
 export async function askWorld(world: number): Promise<void> {
   const { test } = await import('node:test'), ids = every().filter((id) => worldOf(id) === world), L = readLists();
   for (const id of ids) test(`${id}: what it opens with is in when the title card goes, and what it asks for further along is on its list; both settings`, { timeout: 600_000 }, async () => {
     for (const [q, a] of await Promise.all((['normal', 'easy'] as const).map((s) => Promise.all([walkLevel(id, s), onlyFirst(id, s)])))) {
       assert.deepEqual([q.bad, q.threw], [0, ''], `${id} (${q.setting}): a frame could not be drawn, so nothing was asked of it`);
+      assert.equal(unbeaten(q), '', `${id} (${q.setting}): a guardian stands here, and the hand did not get to his end, so the pictures of his last round were asked of nobody (tools/inspect/waitedFor.ts, his hand)`);
       assert.deepEqual(q.open, [], `${id} (${q.setting}): asked for under the title card, and not waited for`);
       assert.deepEqual(q.late.filter((l) => l.at === FIRST).map((l) => l.file), [], `${id} (${q.setting}): in his first view, and first asked for after the title card had gone`);
       assert.deepEqual(unlisted(L, q), [], `${id} (${q.setting}): asked for further along, and on no list. npx tsx tools/perf/wholeLevel.ts ${id} --write`);

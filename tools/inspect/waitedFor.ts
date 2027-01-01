@@ -4,7 +4,7 @@
  * One level in a process of its own (a sheet the last level asked for would hide this one's miss). The game's own opening, step for step: preloadStage, the engine, readyBuiltStage (its title card waits
  * for every picture asked for by then: pictureHold.ts). There the list is closed. Then he is set down all along the level, on every floor of it, drawn upright and sideways;
  * a minute of thumbs from a seed follows, and the level's own played hand where it has one (wayHands.ts). A picture first ASKED FOR, or drawn without having been asked for, after the list is closed is one
- * that comes in late, before his eyes. It opens upright on Normal, sideways on Easy. Last line, JSON: {id, setting, waited, open: [what it asked for under the card and did not wait for], late: [{file, at}], seen: [[file, px from where he begins; 0 in the first view]], drawn, places, away: [how many of its looks did not have him in the picture], hand, frames, bad, threw}.
+ * that comes in late, before his eyes. It opens upright on Normal, sideways on Easy. Last line, JSON: {id, setting, waited, open: [what it asked for under the card and did not wait for], late: [{file, at}], seen: [[file, px from where he begins; 0 in the first view]], drawn, places, away: [how many of its looks did not have him in the picture], hand, fight: {won, at} where a guardian stands, frames, bad, threw}.
  * `seen` is what reaches the SCREEN, and how soon: a sheet that is only opened, or cut, under the card is not in it; the order in which a level's files are fetched goes by it (wholeLevel.ts, nextFiles.ts inOrder).
  * The bundler's import.meta.glob is answered here from the folder itself, so the painted skies, the keepsakes, the friends and the cubs are asked for as in the game (ENG-STEPFOOT, 12-30).
  */
@@ -113,6 +113,7 @@ const looked = (q: { e: unknown }) => { const o = q.e as Record<string, unknown>
 const cut = (q: { p: { x: number; y: number }; e: unknown }) => { const c = (q.e as { camera: { x: number; y: number; targetX: number; targetY: number; viewportWidth: number; viewportHeight: number } }).camera; c.x = c.targetX = Math.max(0, q.p.x - c.viewportWidth * 0.4); c.y = c.targetY = q.p.y - c.viewportHeight * 0.62; };
 looked(r); let away = 0; glass = () => (r.e as unknown as { canvas: { width: number; height: number } }).canvas;
 const why = new Map<string, number>(); let threw = '', bad = 0, frames = 0;
+type RP = InstanceType<typeof RealPlay>;
 const turn = (q: typeof e, up: boolean) => { const [width, height] = up ? [390, 844] : [844, 390]; Object.assign(g.window, { innerWidth: width, innerHeight: height }); q.canvas.getBoundingClientRect = () => ({ width, height, left: 0, top: 0 }); q.resizeCanvas(); };
 turn(e, setting === 'normal');
 const draw = () => { frames++; try { e.render(); } catch (q) { bad++; const at = String((q as Error).stack).split('\n').slice(0, 2).join(' | '); why.set(at, (why.get(at) ?? 0) + 1); threw ||= String((q as Error).stack).split('\n').slice(0, 3).join(' | '); } };
@@ -141,9 +142,18 @@ where = 'played';
 { let q = new RealPlay(id, 2, cfg), f = q.e as unknown as typeof e, seed = 2; looked(q); turn(f, setting === 'normal'); let pad: Record<string, boolean> = {};
   for (let i = 0; i < 30 * 60; i++) { if (i % 12 === 0) pad = { right: dice() < 0.7, left: dice() < 0.12, jump: dice() < 0.45, down: dice() < 0.15, attack: dice() < 0.2 }; f.lives = 3; f.player.hp = 5; try { q.frame(pad); } catch (x) { if (!/FELL/.test(String(x)) || ++seed > 12) { threw ||= String(x); break; } /* (a life lost: he starts again) */ q = new RealPlay(id, seed, cfg); looked(q); f = q.e as unknown as typeof e; turn(f, setting === 'normal'); continue; } if (i % 3 === 0) { far = away0(q.p); frames++; try { f.render(); } catch (x) { bad++; threw ||= String(x); } } if (i % 90 === 0) await new Promise((ok) => setImmediate(ok)); } }
 const { WAY_HANDS, handRun } = await import('./wayHands.ts');
-where = 'his hand'; let hand = 'none';
-if (WAY_HANDS[id]) { let k = 0; try { const h = handRun(id, setting, 'typical', 1, (sim) => { if (!k) looked(sim); if (k++ % 4 === 0) { far = away0(sim.p); frames++; try { (sim.e as unknown as typeof e).render(); } catch (x) { bad++; threw ||= String(x); } } }); hand = `${h.seconds.toFixed(0)} s`; } catch (x) { hand = String(x); } }
+where = 'his hand'; let hand = 'none', fight: { won: boolean; at: string } | null = null;
+{ let k = 0; const sees = (sim: RP) => { if (!k) looked(sim); if (k++ % 4 === 0) { far = away0(sim.p); frames++; try { (sim.e as unknown as typeof e).render(); } catch (x) { bad++; threw ||= String(x); } } };
+  // (A GUARDIAN IS FOUGHT TO HIS END, by the hand that wins: what only his last round shows was on no list, and nobody was told; the lead, 12-30. His own hand or the guardians' shared one, wayHands.ts; the secret one, who is in no world's list, by the shared
+  //  one too; and a fight that is not on guardian.ts by the draw check's, bossHands.ts. Whoever does not win says where he stood, and his world's test is red)
+  const his = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.some((q) => q.kind === 'guardian'), { knows, play } = await import('../perf/bossHands.ts'), old = !his && knows(r.e as never);
+  try {
+    if (WAY_HANDS[id]) { const h = handRun(id, setting, 'typical', 1, sees); hand = `${h.seconds.toFixed(0)} s`; if (his || old) fight = { won: h.out, at: h.at }; }
+    else if (his) { const { guardianPlay, GUARD_HANDS } = await import('../../src/game/guardianPlay.ts'), sim = new RealPlay(id, 1, cfg), q = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((z) => z.kind === 'guardian'); sim.useRealInput(undefined, true); sim.safe = false; const h = guardianPlay('', null as never, setting, GUARD_HANDS['knows it'], { most: 420, on: { sim, q: q as never, glass: (on) => { (sim.e as unknown as { input: { touchesDown: number } }).input.touchesDown = on ? 1 : 0; } }, watch: (z) => { z.p.hp = 5; sees(z); } }); hand = `${h.t.toFixed(0)} s`; fight = { won: h.won, at: `round ${h.q.g.i + 1}, ${h.q.g.part}` }; }
+    else if (old) { const sim = new RealPlay(id, 1, cfg); let n = 0; const h = play(sim.e as never, () => { n++; sees(sim); }); hand = `${(n / 30).toFixed(0)} s`; fight = { won: h.through, at: h.at }; }
+  } catch (x) { hand = String(x); if (his || old) fight = { won: false, at: hand }; }
+  if (!fight && cfg.objectiveType === 'boss_lair') fight = { won: false, at: 'no hand here knows this fight' }; }
 await new Promise((ok) => setTimeout(ok, 20));
 if (process.env.LIST) console.log([...asked].map(([f, at]) => `${f} (${at})${shown.has(f) ? " DRAWN" : ""}`).join("\n"));
-console.log(JSON.stringify({ id, setting, waited: n0, open, late: [...late].map(([file, at]) => ({ file, at })), seen: [...seen].sort((a, b) => a[1] - b[1]), drawn: shown.size, places: n, away, hand, frames, bad, threw, why: [...why] }));
+console.log(JSON.stringify({ id, setting, waited: n0, open, late: [...late].map(([file, at]) => ({ file, at })), seen: [...seen].sort((a, b) => a[1] - b[1]), drawn: shown.size, places: n, away, hand, fight, frames, bad, threw, why: [...why] }));
 process.exit(0);
