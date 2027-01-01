@@ -40,6 +40,8 @@ He taps, gets How to Play at 24 s, and if he skips the story the card of 1-1 sta
 
 My advice: cut 1 now, cut 2 as the first job of the speed project, cut 3 only if numbers after cut 2 still ask for it.
 
+**CUT 1 IS BUILT (Fri 1-1, afternoon).** A page of How to Play asks for its own pictures when it is opened, and then for those of the page after it (journalScenes.ts askScene, sceneIn; journalAsk.test.ts). Over HTTP/2 with the front page of 5e178dd4e5, two walks each, tap to 1-1's card opening: 1.6 Mbit/s **76.9 -> 69.3 s**, 10 Mbit/s **37.2 -> 33.5 s**. On the poor line, each page filmed for 11 s from the moment it was turned to: the box is never empty. Till a page's pictures are in, his pose from its tile stands there; the running one lies in the game's code (9 KB), because the sheet of poses itself came 3 to 5 s late.
+
 Not looked at: why 1-1's card needs 16 s at 10 Mbit/s even with cut 1 (its files come in turns, and the processor is slow): that belongs to the big page. Pictures of a real phone: none.
 
 Tools: `tools/` here (walkline.mjs: the whole way of a new player over a line; parts, mods, need2, clos: what is in the code; trial.patch: the trial of cut 1).

@@ -1,0 +1,56 @@
+diff --git a/src/game/scenery.ts b/src/game/scenery.ts
+index f0ba39191e..ca49b16326 100644
+--- a/src/game/scenery.ts
++++ b/src/game/scenery.ts
+@@ -1944,6 +1944,7 @@ function drawStrip(ctx: CanvasRenderingContext2D, img: Layer, part: keyof typeof
+   const k = devScale(ctx);
+   const top = snapDev(pl.top, k);
+   if (stripMode === 'plan' && !(img instanceof HTMLImageElement)) return;
++  if (noRaw && stripMode === 'raw' && img instanceof HTMLImageElement) return; // TRIAL B
+   if (stripMode !== 'raw' && img instanceof HTMLImageElement) {
+     drawFitted(ctx, img, part, par, camX, vw, vh, s, Math.max(s, fitS), top, dh, pitch, k, above && (top > 0 || climb || (part === 'far' && skyHour()?.sinks)) ? above : null); // (up a climb its sky comes into view sideways too: one fit for all of it)
+     return;
+@@ -2084,6 +2085,7 @@ export function stampSceneryFits(ctx: CanvasRenderingContext2D): number {
+  */
+ type StripMode = 'plan' | 'fit' | 'old' | 'raw';
+ let stripMode: StripMode = 'raw';
++let noRaw = false; export function setNoRaw(v: boolean): void { noRaw = v; } // TRIAL B
+ /** (ENG-LIGHT) a strip laid from its own first copy (`origin`), only over the view's columns from..to; where it begins its edge is soft
+  *  (SPAN_SOFT px), for the low moss, its trees standing clear of it. Null: the strip as ever, from the world's own origin, the whole view */
+ interface StripSpan { origin: number; from: number; to: number; /** where in the strip `from` is (a share of its width) */ at?: number }
+diff --git a/src/game/stageReady.ts b/src/game/stageReady.ts
+index 2cf106c93e..7f4b85902d 100644
+--- a/src/game/stageReady.ts
++++ b/src/game/stageReady.ts
+@@ -18,7 +18,7 @@ import { cutW3Ferns } from './w3Art.ts';
+ import { warmSnail } from './findArt.ts';
+ import { pendingSheets, unwarmedSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
+ import { drawPaintedCardBoss } from './bossArt.ts';
+-import { stampSceneryFits, warmScenery } from './scenery.ts';
++import { setNoRaw, stampSceneryFits, warmScenery } from './scenery.ts';
+ import { warmStageArt } from './stageArt.ts';
+ import { warmBadWater } from './badWaterArt.ts';
+ import { creatureAnimsReady, settleCreatureBakes } from './creatureAnim.ts';
+@@ -126,6 +126,7 @@ export async function readyBuiltStage(
+   // below holds them too: art/invDress.ts)
+   const inv = (stage.proto as { invDress?: Parameters<typeof readyInvDress>[0] } | null | undefined)?.invDress;
+   if (inv?.length) await Promise.race([readyInvDress(inv, cfg.worldIndex), sleep(left())]);
++  setNoRaw(true);
+   frame();
+   letAnimalsGo(cfg, keys);
+   await waitAll(urls);
+@@ -138,12 +139,13 @@ export async function readyBuiltStage(
+   // size the last stage's draws showed it needs: in play a bake only ever grows (creatureAnim.ts)
+   const foes = keys.filter((k) => k.startsWith('foe:')).map((k) => k.slice(4));
+   while (!creatureAnimsReady(foes) && left() > 0 && !live()) await sleep(Math.min(50, left()));
+-  if (live() || !ctx) return;
++  if (live() || !ctx) { setNoRaw(false); return; }
+   settleCreatureBakes();
+   // each sheet drawn once, a few pixels at its own size: its real decode and upload happen now, not on its first frame of play (up to
+   // the deadline: one left over is drawn by play's first use of it, as before)
+   let drawn = warm(ctx, plains, deadline);
+   if (reveal) drawn += warmReveal(reveal, ctx);
++  setNoRaw(false);
+   fitScenery(cfg.worldIndex, engine);
+   // (each fit stamped once on the game's canvas: its upload now, not on the frame it is first drawn, a quality step's included)
+   const fitMB = ctx ? Math.round(stampSceneryFits(ctx) / 1e5) / 10 : 0;

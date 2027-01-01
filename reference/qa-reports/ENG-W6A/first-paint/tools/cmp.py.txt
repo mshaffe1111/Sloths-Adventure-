@@ -1,0 +1,5 @@
+import sys,glob,re,numpy as np
+from PIL import Image
+a,b=sys.argv[1:3]; med=lambda d,k: np.median(np.stack([np.asarray(Image.open(f).convert('RGB'),dtype=np.int16) for f in sorted(glob.glob(f'{d}/{k}-m?.png'))]),axis=0)
+for k in sorted({re.sub(r'-m\d\.png$','',f.split('/')[-1]) for f in glob.glob(a+'/*-m0.png')}):
+    d=np.abs(med(a,k)-med(b,k)).max(axis=2); print(k,'px over 8:',round(100*(d>8).mean(),2),'%  over 40:',round(100*(d>40).mean(),2),'%  mean',round(d.mean(),2))

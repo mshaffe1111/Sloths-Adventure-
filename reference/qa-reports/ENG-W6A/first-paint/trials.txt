@@ -1,0 +1,29 @@
+== A sheets as bitmaps
+1-1 tap to card gone [4363,4309,5407] mid 4363 | longest block mid 1745 | in blocks mid 3657 | bitmaps MB 418
+1-6 tap to card gone [5791,4928,5715] mid 5715 | longest block mid 2362 | in blocks mid 4537 | bitmaps MB 411
+5-7 tap to card gone [8145,7817,9034] mid 8145 | longest block mid 2561 | in blocks mid 6761 | bitmaps MB 452
+9-3 tap to card gone [5058,4764,4168] mid 4764 | longest block mid 1589 | in blocks mid 3576 | bitmaps MB 411
+1-10 tap to card gone [2775,3841,2735] mid 2775 | longest block mid 1414 | in blocks mid 2104 | bitmaps MB 626
+== B no raw strips under the card
+1-1 tap to card gone [5852,6173,5554] mid 5852 | longest block mid 1702 | in blocks mid 4705
+1-6 tap to card gone [7155,6522,5731] mid 6522 | longest block mid 1588 | in blocks mid 5261
+5-7 tap to card gone [8879,8631,8520] mid 8631 | longest block mid 1994 | in blocks mid 7356
+9-3 tap to card gone [5317,5103,5431] mid 5317 | longest block mid 1099 | in blocks mid 4460
+1-10 tap to card gone [4244,4531,4171] mid 4244 | longest block mid 1185 | in blocks mid 2742
+== C title's cast
+1-6 tap to card gone [7019,6700,7123] mid 7019 | longest block mid 2316 | in blocks mid 5708
+5-7 tap to card gone [10151,9806,10260] mid 10151 | longest block mid 2423 | in blocks mid 8685
+9-3 tap to card gone [5220,5232,5485] mid 5232 | longest block mid 1402 | in blocks mid 4357
+== ABC
+1-1 tap to card gone [3326,3346,3419] mid 3346 | longest block mid 1018 | in blocks mid 2462 | bitmaps MB 418
+1-6 tap to card gone [4042,4234,4063] mid 4063 | longest block mid 1423 | in blocks mid 2879 | bitmaps MB 411
+5-7 tap to card gone [5644,5025,5309] mid 5309 | longest block mid 1273 | in blocks mid 4033 | bitmaps MB 432
+9-3 tap to card gone [3415,3407,3067] mid 3407 | longest block mid 736 | in blocks mid 2148 | bitmaps MB 411
+1-10 tap to card gone [2491,2195,2341] mid 2341 | longest block mid 592 | in blocks mid 1446 | bitmaps MB 626
+== today again
+1-1 tap to card gone [6974,6823,6356] mid 6823 | longest block mid 2515 | in blocks mid 5684
+1-6 tap to card gone [6907,6756,6623] mid 6756 | longest block mid 2344 | in blocks mid 5485
+5-7 tap to card gone [10720,10148,10297] mid 10297 | longest block mid 2460 | in blocks mid 8741
+9-3 tap to card gone [5891,5911,6136] mid 5911 | longest block mid 1636 | in blocks mid 5010
+1-10 tap to card gone [4286,5243,4680] mid 4680 | longest block mid 1498 | in blocks mid 3633
+ALL
