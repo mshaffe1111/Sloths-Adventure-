@@ -4,12 +4,15 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { drawSheet } from './sheetBake.ts';
+import { cardHead, type Heads } from './cardHead.ts';
 
 export const MONARCH_SMALL_URL = new URL('../assets/w8/monarch-small.webp', import.meta.url).href;
 /** the sheet; her in it (px), the middle between her feet, her two eyes; and her sign */
-export const MONARCH_SMALL = { w: 882, h: 400, her: { w: 620, h: 400, footX: 310, footY: 394 }, eyes: [[285.5, 111], [338.5, 111]], eyeR: 19, sign: { x: 622, y: 0, w: 260, h: 260 } } as const;
+export const MONARCH_SMALL = { w: 882, h: 400, her: { w: 620, h: 400, footX: 310, footY: 394, head: [243, 379, 33, 157] }, eyes: [[285.5, 111], [338.5, 111]], eyeR: 19, sign: { x: 622, y: 0, w: 260, h: 260 } } as const;
 /** story card units to a picture px (bossArt.ts drawPaintedCardBoss): 300 scene units high at scale 1 */
 const K = 300 / 394 / (3 * 0.62 * 1.3);
+/** his head on his card: before, as he threatens, after (storyFaces.ts) */
+export const MONARCH_HEADS: Heads = [cardHead(MONARCH_SMALL.her, K), cardHead(MONARCH_SMALL.her, K), cardHead(MONARCH_SMALL.her, K)];
 
 let img: HTMLImageElement | null = null, ready = false;
 /** asked for, and there */
