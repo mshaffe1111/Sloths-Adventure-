@@ -1,0 +1,8 @@
+import '/tmp/claude-0/s/101580516924/scratchpad/wk/src/game/headlessDom.ts'; import { writeFileSync } from 'node:fs';
+const G='/tmp/claude-0/s/101580516924/scratchpad/wk/src/game/';
+const st=await import(G+'story.ts'),{AFTER_BOSS,MEMORIES,endTagPanels,finalePanels}=await import(G+'storyChapters.ts'),{WORLDS_DATA}=await import(G+'worldsData.ts'),{FINDS,BONUS_FIND}=await import(G+'finds.ts'),{noticed}=await import(G+'storyNotice.ts'),{castOf}=await import(G+'storyCast.ts');
+const out:any[]=[['prologue',st.INTRO_PANELS]];
+for(let w=1;w<=10;w++){const i=WORLDS_DATA[w-1];out.push([`w${w} arrival`,st.WORLD_STORIES[w].panels],[`w${w} halfway`,st.WORLD_MID[w]]);if(w===7)out.push(['thornbark before',st.thornbarkPanels('intro')],['thornbark after',st.thornbarkPanels('defeat')]);if(st.WORLD_GATE[w])out.push([`w${w} gate`,st.WORLD_GATE[w]]);if(st.bossPanels(w,'intro',i.bossName).length)out.push([`${w}-10 before`,st.bossPanels(w,'intro',i.bossName)]);out.push([`${w}-10 after`,st.bossPanels(w,'defeat',i.bossName)]);for(const id of AFTER_BOSS[w]??[])out.push([`memory ${id}`,MEMORIES[id].panels]);}
+const ev=[...FINDS.map((f:any)=>f.id),BONUS_FIND.id]; out.push(['ending, no finds',st.ENDING_PANELS],['ending, every find',finalePanels(ev)],['after the end',endTagPanels(ev,true)]);
+writeFileSync('/tmp/claude-0/s/101580516924/scratchpad/k/need.json',JSON.stringify(out.map(([n,p])=>{const q=noticed(p,[],0),first:any={};q.forEach((x:any,i:number)=>{for(const c of castOf([{...x,hold:undefined}]))first[typeof c==='number'?`cels-${c}`:c]??=i;});return{n,count:q.length,words:q.map((x:any)=>x.text.split(/\s+/).length),first};})));
+console.log(out.length);
