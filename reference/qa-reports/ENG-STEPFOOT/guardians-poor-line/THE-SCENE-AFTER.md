@@ -26,5 +26,5 @@
 Every level with such a scene is walked, and the scene is asked as its own screen asks. Red before the lists were mended (looked at 1-1, 6-5, 9-10, 10-9). It also says: none of the story's pages is in an opening, and nothing of the level's own stands behind the scene's files. That found one old thing: a small page (crier-under, 6 KB) stood before seven of Pokey's clips on the guardians' lists. It goes with the crowd now.
 
 CHECKED: 112 files round the lists, the stories and the worlds, 900 tests, none red. tsc, build, chunkcheck, artcheck, filelist (twelve pictures off the "no level" list), knowncheck, generality. clipcheck PASS (30 known).
-NOT RUN: the full list, drawcheck, a phone. Nine of the ten halfway scenes were not filmed.
+NOT RUN: the full list, drawcheck, a phone. The other nine halfway scenes were filmed later on 1-1: see THE-SCENES-BEHIND.md, with the next level's seconds and the three runs for the stutter.
 ALL MY EARLIER FILMS of this week ran over HTTP/1.1, and the live site speaks HTTP/2: their "before" seconds are too kind. Where things are fetched one after another while he plays it makes no difference.
