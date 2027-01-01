@@ -1,0 +1,14 @@
+import { chromium } from '/opt/node-tools/node_modules/playwright/index.mjs';
+import http from 'http';import fs from 'fs';import path from 'path';
+const [,,D,O,w,h,port]=process.argv;fs.mkdirSync(O,{recursive:true});
+const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2'};
+const s=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]).replace('/Sloths-Adventure-/','/');if(u==='/')u='/index.html';const f=path.join(D,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);}).listen(+port);
+const b=await chromium.launch();
+const open=async(seed)=>{const c=await b.newContext({viewport:{width:+w,height:+h},deviceScaleFactor:1,hasTouch:true,isMobile:true,reducedMotion:'reduce'});const p=await c.newPage();p.setDefaultTimeout(4000);
+ if(seed)await p.addInitScript(()=>{for(let W=1;W<=6;W++)for(let n=1;n<=(W<6?10:4);n++)localStorage.setItem('sloth_lvl_'+W+'-'+n,JSON.stringify({completed:true,stars:1+((W*n)%3),bestScore:900,bestTime:90}));});
+ await p.goto(`http://127.0.0.1:${port}/Sloths-Adventure-/?lessons=off`);await p.waitForTimeout(4500);return p;};
+const shot=(p,n)=>p.screenshot({path:`${O}/${n}.png`});
+const go=async(n,seed,steps)=>{let p;try{p=await open(seed);for(const x of steps){if(typeof x==='number')await p.waitForTimeout(x);else if(x.startsWith('!'))await shot(p,x.slice(1));else await p.getByRole('button',{name:new RegExp(x,'i')}).first().click();}await p.waitForTimeout(900);await shot(p,n);console.log(n,'ok',JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('button')].filter(x=>x.offsetParent).map(x=>(x.getAttribute('aria-label')||x.innerText).slice(0,22).replace(/\n/g,' ')).slice(0,18))));}catch(e){console.log(n,'FAIL',String(e).slice(0,140));if(p)await shot(p,n+'-fail');}if(p)await p.context().close();};
+const jobs=[['01-title',1,[]],['02-settings',1,['^Settings']],['03-map',1,['World Map',1500]],['04-satchel',1,['^Satchel',900]],['05-howto',1,['How to Play',900]],['06-story',1,['^Story',1800]],['07-new',0,['START ADVENTURE',1200]],['08-play',1,['CONTINUE',7000,'!08-stage','Settings|Menu|Pause']]];
+await Promise.all([0,1].map(async k=>{for(let i=k;i<jobs.length;i+=2)await go(...jobs[i]);}));
+await b.close();s.close();
