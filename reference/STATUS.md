@@ -25,6 +25,10 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 3:33 PM, Fri 1-1: THE PAINTING STANDS ON THE REAL PAGE (FRONT, scratch copy, t-front fb664e4ccb19b20b31134309ee71a78fb49a9d93; nine sizes LOOKED AT by the lead: good)
+- To cure (told FRONT): crocodile cut on tall phones, hands cut at the bottom sideways, giant's eye covered at 667x375, mirrored leaves. Wanted: the swing as film frames. One hash only after Matt's yes.
+- Menus sideways looked at too: good; three small ones sent (journal's height, Dot cut on the satchel, pause scrolls). ENG-W9HEAT: the board covers Pokey in 1-1 as well at 360x640; engine cure for all levels, hash about 4:05.
+
 ## 3:27 PM, Fri 1-1: MENUS: the whole family is built (t-menus 7efa517a543c6f002c630bb52d1656903c484456); the finished save upright LOOKED AT by the lead: good
 - To cure (told them): World 1 and 6 map pictures nearly black, 100/102 with a tick, secret token's narrow text, the "60" on pause. Friends Freed = 10 / 30 / 60 (lead's call; was 300, twenty times through the game).
 - They still owe: clipcheck in both letterings (first), all sizes for the new and finished save, kbdcheck, drawcheck, opening times. 9-5/9-7 words: reference/qa-reports/MENUS/after-f33352b6a.patch, `git apply` after f33352b6a is in.
