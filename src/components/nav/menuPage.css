@@ -264,3 +264,7 @@
 /* Platinum earned: said once; the lines under it say what is full today */
 .mf-page .tr-plat-got { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font: 800 14.5px var(--font-ui); color: #2c6a3a; }
 .tr-dot { flex: none; width: 6px; height: 6px; margin: 0 4px; border-radius: 50%; background: #a98a5c; }
+/* a line that would end on the frame breaks like its neighbours ("Back to the title" stood 1 px from it at 844; the lead, 1-1) */
+@media (min-width: 390px) { .mf-page .pm-two .pm-tile small { padding-right: 7px; } }
+@media (orientation: landscape) and (max-height: 560px) { .mf-page .pm-two .pm-tile { gap: 3px; } }
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 799px) { .mf-page .pm-two .pm-tile { min-height: 66px; } }
