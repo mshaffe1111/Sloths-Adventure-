@@ -4,8 +4,8 @@ import numpy as np, json
 from PIL import Image
 S='/tmp/claude-0/s/955264230877/scratchpad/fp/'; J=json.load(open(S+'group/group.json')); Q=3
 UP=['eagle','golem','drake','hill-up','general','chick','monarch','pell','queen','grandpa','queen-arm','otter','cat','log','pair','dot','bloom','bud','sentry','snake','croc']
-SIDE={'golem':(232,306,.76),'drake':(32,318,.885),'eagle':(256,91.5,.81),'chick':(192,98,.765),'monarch':(352,92,.82),'pell':(24,300,.826),'otter':(66,346,.859),'cat':(428,342,.925),'bloom':(358,315,1.),'bud':(358,315,1.),'sentry':(120,309,.868),'snake':(428,384,.846)}
-ANCH={'golem':(188,506),'drake':(-30,508),'eagle':(222,224),'chick':(152,232),'monarch':(58,262),'pell':(24,436),'otter':(62,540),'cat':(414,541),'bloom':(342,513),'bud':(342,513),'sentry':(40,508),'snake':(380,610)}
+SIDE={'golem':(232,306,.76),'drake':(32,318,.885),'eagle':(243,93,.81),'chick':(186,99,.765),'monarch':(352,92,.82),'pell':(24,300,.826),'otter':(66,346,.859),'cat':(428,342,.925),'bloom':(358,315,1.),'bud':(358,315,1.),'sentry':(120,309,.868),'snake':(428,384,.846)}
+ANCH={'golem':(188,506),'drake':(-30,508),'eagle':(205,226),'chick':(143,233),'monarch':(58,262),'pell':(24,436),'otter':(62,540),'cat':(414,541),'bloom':(342,513),'bud':(342,513),'sentry':(40,508),'snake':(380,610)}
 WHO={'chick':4,'snake':1,'croc':2,'cat':3,'eagle':4,'queen':5,'otter':6,'golem':7,'monarch':8,'drake':9}; GEN={'up':(24,6),'side':(44,10)}; END=('pell','grandpa','queen-arm','bloom'); 
 def side(n): # the same picture, its place sideways: x, y, h
     j=J['g-'+(n+'-side' if n in('drake','croc') else n)]; 

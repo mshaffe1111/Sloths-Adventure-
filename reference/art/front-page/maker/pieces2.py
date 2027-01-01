@@ -25,7 +25,7 @@ elif __name__=='__main__':
     T_=[('golem','golem2',300,188,506,dict(dep=.50,low=(376,417),fly=True),1.5),('drake','drake-sit',262,-30,508,dict(dep=.36,deg=5,low=(388,440),fly=True),1.6),('drake-side','drake-sit',262,-30,508,dict(dep=.38,deg=5,low=(330,384),fly=True),1.5)]
     for nm,n,h,x,y,k,px in T_: G.MET=None; bx=save('g-'+nm,fr(n,h,x,y,**k),px); G.MET=0; save('g-'+nm+'-far',fr(n,h,x,y,**k),px,70,bx)
     G.MET=None
-    for nm,n,h,x,y,k in(('eagle','eagle4',42,222,224,dict(dep=.28,fly=True)),('chick','chick',34,152,232,dict(dep=.24,fly=True)),('monarch','monarch2',68,58,262,dict(dep=.22,fly=True)),('pell','pell2',92,24,436,dict(dep=.16,low=(428,437),fly=True)),('grandpa','gv',162,300,432,dict(dep=.10,low=(404,432),fly=True)),('otter','otter2',142,62,540,dict(dep=.07)),
+    for nm,n,h,x,y,k in(('eagle','eagle4',42,205,226,dict(dep=.28,fly=True)),('chick','chick',34,143,233,dict(dep=.24,fly=True)),('monarch','monarch2',68,58,262,dict(dep=.22,fly=True)),('pell','pell2',92,24,436,dict(dep=.16,low=(428,437),fly=True)),('grandpa','gv',162,300,432,dict(dep=.10,low=(404,432),fly=True)),('otter','otter2',142,62,540,dict(dep=.07)),
         ('cat','cat3',134,414,541,dict(flip=True,dep=.03)),('bloom','heart-bloom2',29,342,513,dict(amt=.5)),('bud','heart-bud2',29,342,513,dict(amt=.5)),('sentry','j-stone_sentry',38,40,508,{}),('snake','venom',78,380,610,dict(amt=.8))): save('g-'+nm,fr(n,h,x,y,**k))
     save('g-croc',shot(lambda c:king2(c,(52.8+OX,603.7),0.1346,0,655))); save('g-croc-side',shot(lambda c:king2(c,(40+OX,394),.118,36,None)),2.2)
     # the spider whole; her arm, pot and tea once more, to lie before the old sloth
