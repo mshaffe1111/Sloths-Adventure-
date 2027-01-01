@@ -121,6 +121,7 @@ test('THE TALK AFTER A FIGHT comes in while he plays, and the painting it stands
   const L = JSON.parse(fs.readFileSync(new URL('./stageFiles.json', import.meta.url), 'utf8')) as { files: string[]; levels: Record<string, number[][]> }, Q = { ...L, rank: L.files.map(rankOf) }; let plates = 0;
   for (const id of [...Array.from({ length: 10 }, (_, i) => `${i + 1}-10`), 'S-1']) for (const set of ['normal', 'easy'] as const) {
     const [open, , rest] = inOrder(Q, id, set), at = (r: RegExp) => rest.map((f, i) => (r.test(f) ? i : -1)).filter((i) => i >= 0), plate = at(/^story\/plates\//), three = at(/^story\/hd\//), crowd = at(/^characters\/cels-/);
+    // (the 10 and the 7 are the WHOLE cast, and not what this talk needs: a story asks for its own people only, storyCast.ts, and the guardians' lists bring everybody, for the flashbacks and the next world's arrival: ENG-W6LEAF, 1-1)
     assert.ok(three.length >= 10 && crowd.length >= 7, `${id} ${set}: ${three.length} of the three, ${crowd.length} of the crowd`); assert.ok(!open.some((f) => /^story\/(hd|plates)\//.test(f)), `${id} ${set}: no card waits for them`);
     plates += plate.length; if (plate.length) assert.ok(Math.max(...plate) < Math.min(...three), `${id} ${set}`); assert.ok(Math.max(...three) < Math.min(...crowd), `${id} ${set}`);
   }
