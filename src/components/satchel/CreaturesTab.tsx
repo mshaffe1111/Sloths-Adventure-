@@ -1,5 +1,5 @@
 import { TextGlyph } from '../icons/TextGlyph.tsx';
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { WORLD_NAMES, type BadgeStore, type LevelRecord } from '../../game/badges.ts';
 import { GUARDIAN_ENTRIES, PREDATOR_ENTRIES, PREDATOR_ORDER, ROAD_ENTRIES, THORNBARK_ENTRY, predatorMet, roadMet } from '../../game/journal.ts';
 import { GONE } from '../../game/journalMet.ts';
@@ -40,12 +40,13 @@ interface Card {
 
 /**
  * The creature cards, world by world (12-30: with the hand-made worlds in it the book holds over fifty, and by kind nobody finds anybody): in each world the predators, then whoever is met on the road in the order of the
- * stages, then its guardian. A world where nobody has been met yet is one locked line. The row of numbers at the top jumps to a world. Tap a met creature and its short backstory pops up (Matt, 2026-10-31), with its
+ * stages, then its guardian. A world where nobody has been met yet is one locked line. One world stands on the page at a time (all ten in one
+ * roll were eleven screens of it upright), and the numbers at the top turn to another. Tap a met creature and its short backstory pops up (Matt, 2026-10-31), with its
  * picture big and Dot's tip for it.
  */
-export const CreaturesTab: React.FC<{ store: BadgeStore; levels: LevelRecord[]; /** Thornbark is free (secret.ts) */ thornHeart: boolean }> = ({ store, levels, thornHeart }) => {
+export const CreaturesTab: React.FC<{ store: BadgeStore; levels: LevelRecord[]; /** Thornbark is free (secret.ts) */ thornHeart: boolean; /** the world he is in: its page opens first */ world?: number }> = ({ store, levels, thornHeart, world = 1 }) => {
+  const [at, setAt] = useState(world);
   const [open, setOpen] = useState<Card | null>(null);
-  const heads = useRef<Record<number, HTMLDivElement | null>>({});
   const bossDone = (w: number) => levels.some((l) => l.worldIndex === w && l.miniIndex === 10 && l.completed);
   const metTick = <TextGlyph name="check" size={16} label="Met" />;
   const notYet = <PaintedIcon name="lock" size={16} label="Not met yet" />;
@@ -69,22 +70,21 @@ export const CreaturesTab: React.FC<{ store: BadgeStore; levels: LevelRecord[]; 
     return { w, name, list, met: list.filter((c) => c.met).length };
   });
   const locked = (c: Card) => (c.guardian ? `Guardian of World ${c.world}. Finish the 10th stage to meet it.` : 'Not met yet. Keep exploring.');
-  const jump = (w: number) => heads.current[w]?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   return (
     <>
       <div className="tr-sub tr-jsub">
         {others.filter((c) => c.met).length} of {others.length} creatures met · {guards.filter((c) => c.met).length} of {guards.length} guardians · tap one for its story
       </div>
-      <nav className="cr-jump" aria-label="Jump to a world">
+      <nav className="cr-jump" aria-label="The worlds">
         {worlds.map(({ w, name, met }) => (
-          <button key={w} type="button" className={met ? '' : 'none'} aria-label={`World ${w}, ${name}`} onClick={() => jump(w)}>
+          <button key={w} type="button" className={`${met ? '' : 'none'}${w === at ? ' on' : ''}`} aria-current={w === at ? 'page' : undefined} aria-label={`World ${w}, ${name}`} onClick={() => setAt(w)}>
             {w}
           </button>
         ))}
       </nav>
-      {worlds.map(({ w, name, list, met }) => (
+      {worlds.filter(({ w }) => w === at).map(({ w, name, list, met }) => (
         <React.Fragment key={w}>
-          <div className="tr-sec cr-world" ref={(e) => { heads.current[w] = e; }}>
+          <div className="tr-sec cr-world">
             <span>World {w} · {name}</span>
             <small>{met} of {list.length}</small>
           </div>

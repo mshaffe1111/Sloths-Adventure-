@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { readStageResult } from '../game/stageBest.ts';
-import { PaintedIcon, paint, type AnyIcon } from './icons/PaintedIcon.tsx';
+import { PaintedIcon, type AnyIcon } from './icons/PaintedIcon.tsx';
 import { FINDS, ALL_FINDS } from '../game/finds.ts';
 import { BADGES, type BadgeStore, type EvalContext } from '../game/badges.ts';
 import type { CosmeticChoice } from '../game/badgeStore.ts';
@@ -13,8 +13,8 @@ import { WORLD_STORIES } from '../game/storyWorlds.ts';
 import type { EntryNames } from '../game/pokeyJournal.ts';
 import { THORNBARK_LEVEL } from '../game/secret.ts';
 import { SceneBackdrop } from './title/TitleScene.tsx';
-import { DotPerched, Plaque } from './KitParts.tsx';
-import { BackButton, CornerToken } from './nav/Nav.tsx';
+import { DotPerched } from './KitParts.tsx';
+import { MenuPage } from './nav/MenuPage.tsx';
 import { FindsTab } from './satchel/FindsTab.tsx';
 import { loadCakes } from '../game/w5Kit.ts';
 import { TrophiesTab } from './satchel/TrophiesTab.tsx';
@@ -108,41 +108,38 @@ export const Satchel: React.FC<Props> = (p) => {
   };
 
   return (
-    <div className="tr-screen sh-screen" role="dialog" aria-label="Pokey's satchel">
+    <div className="tr-screen sh-screen">
       <SceneBackdrop world={world} />
-      <div className="tr-inner sh-inner">
-        <DotPerched size={74} className="tr-dot" />
-        <div className="tr-head sh-head">
-          <BackButton to={p.backTo} onBack={p.onBack} />
-          <div className="tr-titles">
-            <Plaque as="h1" className="tr-h1">
-              Pokey&apos;s Satchel
-            </Plaque>
-          </div>
-          {/* (one row with Back and the Start Screen token sideways; their own row under the title upright: index.css .sh-head) */}
-          <div className="sh-tabs" role="tablist">
-            {TABS.map((t) => (
-              <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={`sh-tab ${tab === t.id ? 'on' : ''}`} onClick={() => setTab(t.id)}>
-                <span className="sh-tab-ic">
-                  <PaintedIcon name={paint(t.icon)} size="104%" />
-                </span>
-                {t.name}
+      <MenuPage
+        title="Pokey&apos;s Satchel"
+        label="Pokey's satchel"
+        onClose={p.onBack}
+        closeLabel={`Back to ${p.backTo}`}
+        tabs={TABS}
+        tab={tab}
+        onTab={setTab}
+        className="sh-card"
+        perch={<DotPerched size={58} className="mf-dotty" />}
+        foot={
+          p.onHome && (
+            <>
+              <button type="button" className="st-btn st-home" onClick={p.onHome}>
+                <PaintedIcon name="about" size={26} />
+                Start Screen
               </button>
-            ))}
-          </div>
-          {p.onHome && (
-            <span className="sh-home">
-              <CornerToken icon="sloth" label="Start Screen" onClick={p.onHome} />
-            </span>
-          )}
-        </div>
-
+              <button type="button" className="pm-go" onClick={p.onBack}>
+                {p.backTo}
+              </button>
+            </>
+          )
+        }
+      >
         {tab === 'finds' && <FindsTab finds={finds} onOpenFind={p.onOpenFind} />}
         {tab === 'trophies' && <TrophiesTab ctx={ctx} choice={p.choice} onChoice={p.onChoice} />}
         {tab === 'journal' && <JournalBook stages={journalStages} records={p.records} names={names} extra={extra} />}
         {tab === 'scenes' && <ScenesTab progress={progress} onPlay={p.onPlayScenes} />}
-        {tab === 'creatures' && <CreaturesTab store={store} levels={levels} thornHeart={thornHeart} />}
-      </div>
+        {tab === 'creatures' && <CreaturesTab store={store} levels={levels} thornHeart={thornHeart} world={Math.max(1, ...levels.filter((l) => l.completed && l.miniIndex <= 10).map((l) => l.worldIndex))} />}
+      </MenuPage>
     </div>
   );
 };

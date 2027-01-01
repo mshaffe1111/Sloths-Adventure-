@@ -300,7 +300,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                 ) : (
                   <>
                     {/* an extra stage between the world's own (extraStages.ts) shows whose it is, not a number: Dot's flier, Meeca's face */}
-                    {!open ? <span className="map-lockbadge map-lockdisc" style={{ width: size, height: size }}><PaintedIcon name="lock" size="60%" label="Locked" /></span> : lvl.id === MEECA_STAGE_ID ? <Crest world="meeca" size={Math.round(size * 0.74)} bare /> : lvl.miniIndex > 10 ? <PaintedIcon name="pouch" size={Math.round(size * 0.62)} /> : <span>{lvl.miniIndex}</span>}
+                    {!open ? <span className="map-lockbadge map-lockdisc" style={{ width: size, height: size }}><PaintedIcon name="lock" size="60%" label="Locked" /></span> : lvl.id === MEECA_STAGE_ID ? <Crest world="meeca" size={Math.round(size * 0.74)} bare /> : lvl.miniIndex > 10 ? <PaintedIcon name="pouch" size={Math.round(size * 0.62)} /> : <span className="map-num">{lvl.miniIndex}</span>}
                   </>
                 )}
               </button>

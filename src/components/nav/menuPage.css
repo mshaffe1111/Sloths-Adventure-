@@ -1,0 +1,117 @@
+/* ───────── THE one page every menu stands on (nav/MenuPage.tsx): one size, one title, one X, one kind of tab. Letters 14 px or more, touch fields 48 px or more ───────── */
+.mf-scrim { --b: 20px; position: fixed; inset: 0; z-index: 60; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: var(--gx-ink); font-family: var(--font-ui);
+  padding: calc(max(6px, env(safe-area-inset-top, 0px)) + 26px) max(8px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+  /* the painted world stays to be seen behind it */
+  background: linear-gradient(180deg, rgba(12, 30, 18, .3), rgba(12, 26, 16, .46)); animation: mf-in .14s ease-out both; }
+@keyframes mf-in { from { opacity: 0; } }
+.mf-card { position: relative; width: 100%; max-width: 600px; height: 100%; max-height: 900px; box-sizing: border-box; display: grid; grid-template: "tabs" auto "body" minmax(0, 1fr) "foot" auto / minmax(0, 1fr); gap: 10px;
+  border: var(--b) solid transparent; border-image: url(../../assets/ui/card.webp) 70 fill / var(--b) stretch; padding: 22px 0 0; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .45)); }
+.mf-card.mf-small { height: auto; max-height: 100%; max-width: 480px; }
+
+/* the top edge: back, the title's log, the X; all three on one line, whatever is under them */
+.mf-title { position: absolute; z-index: 2; left: 50%; top: calc(-26px - var(--b) / 2); transform: translateX(-50%); min-height: 52px; max-width: calc(100% - 96px); font-size: clamp(20px, 6.4vw, 27px); }
+.mf-title > span { white-space: nowrap; overflow: visible; }
+.mf-corner { position: absolute; z-index: 3; top: calc(-26px - var(--b) / 2); width: 54px; height: 54px; padding: 0; border: 0; display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: url(../../assets/ui/token.webp) center / contain no-repeat; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .45)); }
+.mf-corner .pic { filter: drop-shadow(0 0 1.2px rgba(255, 240, 205, .95)) drop-shadow(0 1.5px 1px rgba(40, 20, 5, .55)); }
+.mf-x { right: calc(var(--b) * -1 - 2px); }
+.mf-back { left: calc(var(--b) * -1 - 2px); }
+.mf-corner:active, .mf-tab:active { transform: scale(.95); }
+.mf-corner:focus-visible, .mf-tab:focus-visible { outline: 3px solid #fff6c8; outline-offset: 1px; border-radius: 14px; }
+
+/* the tabs: painted boards, all of them in sight */
+.mf-tabs { grid-area: tabs; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; margin: 0 -4px; }
+.mf-many .mf-tabs { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mf-many .mf-tab:last-child:nth-child(4n + 3) { grid-column: span 2; }
+.mf-tab { position: relative; min-width: 0; min-height: 62px; padding: 5px 0 4px; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; -webkit-tap-highlight-color: transparent;
+  background: url(../../assets/ui/chip-off.webp) center / 100% 100% no-repeat; font: 400 14px/1 var(--font-fun); letter-spacing: -.01em; color: #fff4d8; text-align: center; text-shadow: 0 1.5px 0 #3a200c, 1px 0 0 #3a200c, -1px 0 0 #3a200c; }
+.mf-tab.on { background-image: url(../../assets/ui/chip-on.webp); }
+.mf-tab .pic { filter: drop-shadow(0 1px 1px rgba(40, 20, 5, .6)); }
+.mf-dot { position: absolute; right: 5px; top: 5px; width: 11px; height: 11px; border-radius: 50%; background: #58d08a; box-shadow: 0 0 0 2px #12381f; }
+
+/* the page: it alone scrolls; a leaf at its foot says there is more */
+.mf-body { grid-area: body; position: relative; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.mf-top { flex: none; }
+.mf-page { flex: 1 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 2px 3px 6px; scrollbar-width: thin; scrollbar-color: #a86d38 transparent; }
+.mf-page.down { -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), rgba(0, 0, 0, .1)); mask-image: linear-gradient(#000 calc(100% - 44px), rgba(0, 0, 0, .1)); }
+.mf-page.up { -webkit-mask-image: linear-gradient(rgba(0, 0, 0, .1), #000 22px); mask-image: linear-gradient(rgba(0, 0, 0, .1), #000 22px); }
+.mf-page.up.down { -webkit-mask-image: linear-gradient(rgba(0, 0, 0, .1), #000 22px, #000 calc(100% - 44px), rgba(0, 0, 0, .1)); mask-image: linear-gradient(rgba(0, 0, 0, .1), #000 22px, #000 calc(100% - 44px), rgba(0, 0, 0, .1)); }
+.mf-more { position: absolute; left: 50%; bottom: -7px; width: 34px; height: 32px; margin-left: -17px; display: grid; place-items: center; pointer-events: none; background: url(../../assets/ui/leaf-token.webp) center / contain no-repeat; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
+.mf-more { color: #fff6cf; } .mf-more .tg { filter: drop-shadow(0 1px 0 #12301a); }
+.mf-foot { grid-area: foot; display: flex; gap: 10px; }
+.mf-foot > * { flex: 1 1 0; min-width: 0; min-height: 54px; }
+
+@media (max-width: 379px) and (orientation: portrait) { .mf-tab { letter-spacing: -.035em; } }
+/* Settings has short pages: a card of one middling height, the painted world over and under it */
+@media (orientation: portrait) { .mf-card.st-menu { height: min(100%, 610px); } }
+.mf-dotty { left: 2px; top: -46px; }
+
+/* a phone on its side: the tabs stand in a column at the left, the answers under them, the page has the whole height */
+@media (orientation: landscape) and (max-height: 560px) {
+  .mf-scrim { --b: 17px; padding-top: calc(max(4px, env(safe-area-inset-top, 0px)) + 16px); padding-bottom: max(5px, env(safe-area-inset-bottom, 0px)); }
+  .mf-card { max-width: 940px; padding-top: 18px; }
+  .mf-card.mf-tabbed { grid-template: "tabs body" minmax(0, 1fr) "foot body" auto / 156px minmax(0, 1fr); gap: 8px 14px; }
+  .mf-card.mf-small { max-width: 620px; }
+  .mf-title { top: calc(-18px - var(--b) / 2); min-height: 44px; font-size: 22px; }
+  .mf-corner { top: calc(-16px - var(--b) / 2); width: 50px; height: 50px; }
+  .mf-tabs, .mf-many .mf-tabs { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2px; margin: 0; }
+  .mf-tab { min-height: 48px; flex-direction: row; justify-content: flex-start; gap: 8px; padding: 0 10px 0 16px; font-size: 16px; }
+  .mf-many .mf-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mf-many .mf-tab { flex-direction: column; justify-content: center; gap: 1px; min-height: 64px; padding: 2px; font-size: 14px; }
+  .mf-foot { gap: 6px; flex-wrap: wrap; }
+  .mf-foot > * { min-height: 48px; font-size: 17px; padding: 0 8px; }
+  .mf-tabbed .mf-foot > * { flex: 1 0 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .mf-scrim { animation: none; } }
+
+/* ───────── what stands on the page: one set of sizes for rows, switches and notes ───────── */
+.mf-page .pm-settings { padding: 0 2px; background: none; box-shadow: none; }
+.mf-page .pm-sound { padding: 12px 0; gap: 8px; }
+.mf-page .pm-sound-h { font-size: 18px; min-height: 48px; }
+.mf-page .pm-sound-h > .pm-polish-note { font-size: 15.5px; font-weight: 600; color: #4a2a10; }
+.mf-page .pm-polish-note { font-size: 14px; line-height: 1.38; }
+.mf-page .pm-mute { min-height: 48px; min-width: 72px; font-size: 16px; }
+.mf-page .pm-seg { padding: 0; gap: 0; overflow: hidden; border: 2px solid #6b4421; border-radius: 13px; background: #e4cb98; }
+.mf-page .pm-seg button { min-height: 48px; min-width: 50px; padding: 0 12px; border-radius: 0; font-size: 15.5px; color: #5a3618; }
+.mf-page .pm-seg button + button { box-shadow: inset 1.5px 0 0 rgba(107, 68, 33, .35); }
+.mf-page .pm-seg button.on { color: #fff4d8; box-shadow: none; background: var(--gx-wood-grain), linear-gradient(180deg, #6cc04f, #3a8a2e); }
+.mf-page .pm-row { grid-template-columns: 62px 1fr 34px; font-size: 16px; }
+.mf-page .pm-vol { height: 52px; }
+.mf-page .pm-tile b { font-size: 17px; }
+.mf-page .pm-tile small, .mf-page .st-row-t small { font-size: 14px; }
+
+/* the satchel's own things, on paper instead of on dark wood */
+.mf-page .tr-sub, .mf-top .tr-sub { margin: 0; color: #5f4020; font-size: 14.5px; font-weight: 600; }
+.mf-page .tr-sec { color: #4a2a10; font: 400 20px/1.15 var(--font-fun); margin: 14px 0 8px; }
+.mf-page .tr-sec small { font: 700 14px var(--font-ui); color: #7a5a34; }
+.mf-page .cr-jump { grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 8px 0 2px; }
+.mf-page .cr-jump button { min-height: 50px; min-width: 0; border: 0; box-shadow: none; font-size: 21px; color: #fff4d8; text-shadow: 0 2px 0 #3a200c, 1px 0 0 #3a200c, -1px 0 0 #3a200c; background: url(../../assets/ui/chip-off.webp) center / 100% 100% no-repeat; }
+.mf-page .cr-jump button.none { background: url(../../assets/ui/chip-off.webp) center / 100% 100% no-repeat; filter: saturate(.45) brightness(.72); color: #cbb997; }
+.mf-page .cr-jump button.on { background-image: url(../../assets/ui/chip-on.webp); filter: none; opacity: 1; }
+@media (orientation: landscape) and (max-height: 560px) { .mf-page .cr-jump { grid-template-columns: repeat(10, 1fr); } }
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 759px) { .mf-page .cr-jump { grid-template-columns: repeat(5, 1fr); } }
+
+/* the trophies and the journal's foot, on paper */
+.mf-page .jb-page h2, .mf-page .jb-page h3 { text-wrap: balance; }
+.mf-page .tr-sec b, .mf-page .tr-sub b { color: #a5520f !important; }
+.mf-page .tr-sec::after { background: linear-gradient(90deg, rgba(120, 80, 30, .45), rgba(120, 80, 30, 0)); }
+.mf-page .jb-pn { color: #4a2a10; text-shadow: none; font-size: 17px; }
+.mf-page .jb-arrow { min-width: 56px; min-height: 50px; }
+.mf-page .st-mn { font-size: 14px; }
+.mf-page .st-grid { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); }
+.mf-page .tr-badge { flex-direction: column; text-align: center; padding: 9px 4px; gap: 4px; }
+.mf-page .tr-reward b, .mf-page .tr-reward small, .mf-page .tr-plat-k, .mf-page .tr-plat li { font-size: 14px; }
+.mf-page .ss-t b { font-size: 16px; } .mf-page .ss-t small { font-size: 14px; }
+.mf-page .pm-tile { min-height: 118px; }
+.mf-page .pm-tile small { display: -webkit-box !important; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .mf-page .pm-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 460px; }
+  .mf-page .pm-tile { flex-direction: column; }
+  .mf-dotty { left: 20px; top: -37px; zoom: .8; }
+}
+.mf-page .tr-sec-gold, .mf-page .tr-sec-silver, .mf-page .tr-sec-bronze, .mf-page .tr-points { color: #8a4b12 !important; text-shadow: none; }
+/* the book takes the whole page, and its leaves scroll in it */
+.mf-page:has(> .jb) { overflow: hidden; display: flex; }
+.mf-page > .jb { flex: 1; min-width: 0; margin: 0; }
+.mf-page .jb-book { flex: 1; min-height: 0; max-height: none; grid-template-rows: minmax(0, 1fr); }
+.mf-page .jb-page { min-height: 0; max-height: none; }

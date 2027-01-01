@@ -4,7 +4,8 @@ import { ControlsSetting, ShakeSetting, FullscreenSetting, AssistSetting, Waysid
 import { MenuTile, SoundSetting } from './MenuFrame.tsx';
 import { UpdateLink } from './UpdateControls.tsx';
 import { PaintedIcon, paint, type AnyIcon } from './icons/PaintedIcon.tsx';
-import { ConfirmDialog, useBack } from './nav/Nav.tsx';
+import { ConfirmDialog } from './nav/Nav.tsx';
+import { MenuPage } from './nav/MenuPage.tsx';
 import { WhatsNew } from './WhatsNew.tsx';
 import { AboutPage, WhatsOurs, type AboutPageId } from './about/AboutPages.tsx';
 import { browserStore, buildSave } from '../game/saveFile.ts';
@@ -66,8 +67,6 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
   // (About's own pages, Our story and Inspired by: open inside the About tab, R-165.158)
   const [aboutPage, setAboutPage] = React.useState<AboutPageId | null>(null);
   const { onClose } = p;
-  // Android's Back and Esc close it, like its X and a tap outside (nav/backStack.ts; the confirm over it takes Back first)
-  useBack(onClose);
   const tabs = TABS.filter((t) => (t.id === 'trophies' ? !!p.onOpenTrophies : true));
 
   const page = (() => {
@@ -197,26 +196,19 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
   })();
 
   return (
-    <div className="pm-scrim st-scrim select-none" onClick={onClose}>
-      <div className="st-card" role="dialog" aria-modal="true" aria-label="Settings" onClick={(e) => e.stopPropagation()}>
-        <h2 className="kit-plaque st-plaque">
-          <span>Settings</span>
-        </h2>
-        <button type="button" className="st-x" onClick={onClose} aria-label="Close" title={COARSE ? undefined : 'Esc'}>
-          <PaintedIcon name="close" size={26} />
-        </button>
-        <div className="st-tabs" role="tablist" aria-label="Settings sections">
-          {tabs.map((t) => (
-            <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} aria-label={t.name} className={`st-tab${tab === t.id ? ' on' : ''}`} onClick={() => { setTab(t.id); setAboutPage(null); }}>
-              <PaintedIcon name={paint(t.icon)} size={28} />
-              <span>{t.name}</span>
-            </button>
-          ))}
-        </div>
-        <div className="st-page" role="tabpanel" aria-label={TABS.find((t) => t.id === tab)?.name}>
-          {page}
-        </div>
-        <div className="st-foot">
+    <MenuPage
+      title="Settings"
+      label="Settings"
+      onClose={onClose}
+      back={aboutPage ? { to: 'About', onBack: () => setAboutPage(null) } : undefined}
+      tabs={tabs}
+      tab={tab}
+      onTab={(id) => { setTab(id); setAboutPage(null); }}
+      tabsLabel="Settings sections"
+      pageKey={aboutPage ?? ''}
+      className="st-menu"
+      foot={
+        <>
           {p.onStartScreen && (
             <button type="button" className="st-btn st-home" onClick={p.onStartScreen}>
               <PaintedIcon name="about" size={26} />
@@ -227,22 +219,24 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
             <PaintedIcon name="checkmark" size={24} />
             Done
           </button>
-        </div>
-        {news && <WhatsNew onClose={() => setNews(false)} />}
-        {confirm && (
-          <ConfirmDialog
-            title="Start a new game?"
-            body="This wipes your stages, stars and trophies on this phone. A backup file can bring them back."
-            stay="Keep my game"
-            go="Yes, start over"
-            onStay={() => setConfirm(false)}
-            onGo={() => {
-              setConfirm(false);
-              p.onNewGame?.();
-            }}
-          />
-        )}
-      </div>
-    </div>
+        </>
+      }
+    >
+      {page}
+      {news && <WhatsNew onClose={() => setNews(false)} />}
+      {confirm && (
+        <ConfirmDialog
+          title="Start a new game?"
+          body="This wipes your stages, stars and trophies on this phone. A backup file can bring them back."
+          stay="Keep my game"
+          go="Yes, start over"
+          onStay={() => setConfirm(false)}
+          onGo={() => {
+            setConfirm(false);
+            p.onNewGame?.();
+          }}
+        />
+      )}
+    </MenuPage>
   );
 };

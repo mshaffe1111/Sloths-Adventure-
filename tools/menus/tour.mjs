@@ -13,7 +13,7 @@ const require = createRequire(import.meta.url); const { chromium } = require('pl
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const [, , D, O, saves = 'new,w5,done', ways = 'up,side', only = ''] = process.argv;
 const ONLY = only.split(',').filter(Boolean);
-const SIZE = { up: [412, 785], side: [844, 390] };
+const SIZE = { up: [412, 785], side: [844, 390] }, size = (w) => SIZE[w] ?? w.split('x').map(Number); // (or any size by its numbers: 360x640)
 const src = fs.readFileSync(path.join(root, 'tools/perf/clipcheck.mjs'), 'utf8'), at = src.indexOf('\nfunction audit('), audit = src.slice(at + 1, src.indexOf('\n}\n', at) + 2);
 const IDS = JSON.parse(execFileSync('npx', ['tsx', path.join(root, 'tools/perf/clipseed.ts')], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 }));
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2' };
@@ -41,7 +41,7 @@ function seed({ kind, IDS }) {
 function more() {
   const o = [], W = innerWidth, H = innerHeight, TAP = 'button, a[href], input:not([type=hidden]), select, textarea, [role=button]';
   const on = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.left < W && r.right > 0 && r.top < H && r.bottom > 0 && e.checkVisibility({ opacityProperty: true, visibilityProperty: true }); };
-  const top = [...document.querySelectorAll('.nv-scrim, .pm-scrim, .ui-scrim, .clr-scrim, .tr-screen, [role=dialog]')].filter(on).pop() ?? document.body;
+  const top = [...document.querySelectorAll('.nv-scrim, .mf-scrim, .pm-scrim, .ui-scrim, .clr-scrim, .tr-screen, [role=dialog]')].filter(on).pop() ?? document.body;
   const word = (e) => (e.getAttribute('aria-label') || e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 60);
   const small = new Map();
   for (const e of top.querySelectorAll('*')) { if (e.closest('svg,script,style') || ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || !on(e)) continue; const f = parseFloat(getComputedStyle(e).fontSize); if (f < 13.9) { const k = `${f}px .${[...e.classList].join('.') || e.tagName.toLowerCase()}`; if (!small.has(k)) small.set(k, word(e)); } }
@@ -55,11 +55,11 @@ const b = await chromium.launch();
 const PARTS = ['title', 'settings', 'howto', 'map', 'satchel', 'start', 'story', 'pause', 'cards'], got = {};
 // one part of one walk, in a page of its own: the parts do not lean on each other, so four run side by side
 async function walk(save, way, which) {
-  const [w, h] = SIZE[way], dir = path.join(O, `${save}-${way}`), base0 = PARTS.indexOf(which) * 100; fs.mkdirSync(dir, { recursive: true });
+  const [w, h] = size(way), dir = path.join(O, `${save}-${way}`), base0 = PARTS.indexOf(which) * 100; fs.mkdirSync(dir, { recursive: true });
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, serviceWorkers: 'block' }), p = await c.newPage(); p.setDefaultTimeout(9000);
   const list = []; let n = base0, first = true; const errs = []; p.on('pageerror', (e) => errs.push(String(e).slice(0, 200)));
   await p.addInitScript(() => { window.__sh = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__sh.push({ t: e.startTime, v: e.value, who: e.sources.slice(0, 3).map((s) => (s.node?.className?.baseVal ?? s.node?.className ?? s.node?.nodeName ?? '?').toString().slice(0, 40)) }); }).observe({ type: 'layout-shift', buffered: true }); });
-  const still = async (ms = 120) => { await p.waitForTimeout(ms); await p.waitForFunction(() => [...document.images].every((i) => i.complete || i.loading === 'lazy'), null, { timeout: 6000 }).catch(() => {}); await p.waitForTimeout(60); };
+  const still = async (ms = 120) => { await p.waitForTimeout(ms); await p.waitForFunction(() => [...document.images].every((i) => i.complete || i.loading === 'lazy'), null, { timeout: 6000 }).catch(() => {}); await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 50))))); };
   const load = async () => { await p.goto(`${base}/?lessons=off`); if (first) { await p.evaluate(seed, { kind: save, IDS }); first = false; await p.goto(`${base}/?lessons=off`); } await p.locator('.gx2-named .ttl-play').waitFor({ timeout: 30000 }); await still(500); };
   let opened = null;
   // (press, and what it did: how long till something new stood there, and how far things jumped in the second after it)
@@ -78,14 +78,16 @@ async function walk(save, way, which) {
     let z = null; if (ended) { z = await ask('-end'); await p.evaluate(() => { for (const e of document.querySelectorAll('*')) if (e.scrollTop || e.scrollLeft) { e.scrollTop = 0; e.scrollLeft = 0; } }); }
     list.push({ name, file: a.file, end: z?.file, pages: ended || 1, opened, buttons: a.buttons, faults: [...new Map([...a.faults, ...(z?.faults ?? [])].map((x) => [`${x.kind}|${x.sel}|${x.text}`, x])).values()] }); opened = null;
   };
+  // (the tabs by their names, on the old cards and on the one page; none at all is an error, not an empty tour)
+  const TAB = '.mf-tab, .st-tab, .sh-tab', tabs = async () => { const a = await p.locator(TAB).evaluateAll((l) => l.map((e) => (e.innerText || e.getAttribute('aria-label')).trim())); if (!a.length) throw new Error('no tabs'); return a; }, tabBy = (t) => p.locator(TAB).filter({ hasText: t }).first();
   const esc = async () => { await p.keyboard.press('Escape'); await still(160); };
   const has = (q) => p.locator(q).count();
   const part = async (name, f) => { if (name !== which) return; try { await f(); } catch (e) { console.log(`${save} ${way} ${name}: MISSED ${String(e).split('\n')[0].slice(0, 160)}`); await p.screenshot({ path: path.join(dir, `MISSED-${name}.jpg`), type: 'jpeg', quality: 70 }).catch(() => {}); list.push({ name: `${name} MISSED`, missed: String(e).slice(0, 300), faults: [], buttons: [] }); } };
 
   await part('title', async () => { await load(); await shot('title'); });
   await part('settings', async () => { await load(); await press('.ttl-token[aria-label="Settings"]');
-    for (const t of await p.locator('.st-tab').evaluateAll((a) => a.map((e) => e.getAttribute('aria-label')))) { await press(`.st-tab[aria-label="${t}"]`); await shot(`settings ${t}`);
-      if (t === 'Saves') { await press('.st-row:has-text("Save / Load") .st-btn'); await shot('save load'); const o = p.locator('[role=dialog] [role=tab], .ui-tabs button'); for (let i = 0; i < (await o.count()); i++) { const x = ((await o.nth(i).getAttribute('aria-label')) || (await o.nth(i).innerText())).trim(); if (/^(sound|game|saves|trophies|about)$/i.test(x)) continue; await press(o.nth(i)); await shot(`save load ${x}`); } await esc();
+    for (const t of await tabs()) { await press(tabBy(t)); await shot(`settings ${t}`);
+      if (t === 'Saves') { await press('.st-row:has-text("Save / Load") .st-btn'); await shot('save load'); const o = p.locator('.ui-saveload .ui-tabs button, .mf-save .mf-tab'); for (let i = 0; i < (await o.count()); i++) { const x = ((await o.nth(i).getAttribute('aria-label')) || (await o.nth(i).innerText())).trim(); if (/^(sound|game|saves|trophies|about)$/i.test(x)) continue; await press(o.nth(i)); await shot(`save load ${x}`); } await esc();
         await press('.st-row:has-text("New Game") .st-btn'); await shot('new game question'); if (await has('.nv-confirm-go')) { await press('.nv-confirm-go'); await shot('new game'); } await load(); await press('.ttl-token[aria-label="Settings"]'); }
       if (t === 'About') { await press('.ab-link', 0); await shot('about our story'); await esc(); await press('.ab-link', 1); await shot('about inspired by'); await esc(); await press('.st-btn:has-text("New")'); await shot('whats new'); await esc(); } } });
   await part('howto', async () => { await load(); await press('.ttl-leaf:has-text("How to Play")'); const k = await has('.jr-ch');
@@ -97,14 +99,14 @@ async function walk(save, way, which) {
     for (let i = 0; i < 12 && (await has('.wm-arrow[aria-label="Previous world"]:not([disabled])')); i++) await press('.wm-arrow[aria-label="Previous world"]');
     for (let i = 1; i < 12; i++) { await shot(`map world ${i}`); if (!(await has('.wm-arrow[aria-label="Next world"]:not([disabled])')) || (await has('.wm-arrow[aria-label="Next world"][data-locked]')) ) break; await press('.wm-arrow[aria-label="Next world"]'); } });
   await part('satchel', async () => { await load(); await press('.ttl-leaf-satchel');
-    for (const t of await p.locator('.sh-tab').evaluateAll((a) => a.map((e) => e.innerText.trim()))) { await press(`.sh-tab:has-text("${t}")`); await shot(`satchel ${t}`);
+    for (const t of await tabs()) { await press(tabBy(t)); await shot(`satchel ${t}`);
       if (t === 'Finds') for (const s of ['Notes from Meeca', 'Photo albums']) { const q = `.tr-sec:has-text("${s}") + .tr-grid .tr-find.open`; if (await has(q)) { await press(q); await shot(`find ${s}`); await esc(); } }
       if (t === 'Trophies') { for (const q of ['.st-medal.got', '.st-medal:not(.got)']) if (await has(q)) { await press(q); await shot(q.includes('not') ? 'medal to earn' : 'medal earned'); await esc(); } }
       if (t === 'Creatures' && (await has('.tr-card.sc-tap'))) { const k = await has('.tr-card.sc-tap'); for (const i of [0, k - 1]) { await press('.tr-card.sc-tap', i); await shot(i ? 'creature last' : 'creature first'); await esc(); } }
       if (t === 'Journal') { const nx = '.jb-arrow[aria-label="Turn the page"]:not([disabled])', bk = '.jb-arrow[aria-label="Turn back a page"]:not([disabled])'; for (let i = 0; i < 40 && (await has(bk)); i++) await press(bk); await shot('journal first'); if (await has(nx)) { await press(nx); await shot('journal second'); } } } });
   await part('start', async () => { if (save !== 'new') return; await load(); await p.evaluate(() => ['sloth_howto_seen', 'sloth_difficulty'].forEach((k) => localStorage.removeItem(k))); await press('.ttl-play'); await shot('before you start 1'); for (const i of [1, 2]) { await press('.jr-intro-tabs button', i); await shot(`before you start ${i + 1}`); } await press('.jr-nav .ui-btn-gold'); await shot('mode pick at start'); });
   await part('story', async () => { await load(); await press('.ttl-leaf:has-text("Story")'); await p.waitForTimeout(2500); await shot('story first'); for (let i = 0; i < 3; i++) { await press('.sp-next'); } await p.waitForTimeout(1500); await shot('story later'); });
-  await part('pause', async () => { await load(); await p.evaluate(() => window.__play('1-3')); await p.waitForFunction(() => document.documentElement.dataset.hud === 'vine' && document.documentElement.dataset.hudCard !== '1', null, { timeout: 40000 }); await p.waitForTimeout(600); await esc(); await p.locator('.pm-card').waitFor(); await shot('pause Sound'); for (const t of ['Game', 'Trophies']) { await press(`.pm-tabs .st-tab[aria-label="${t}"]`); await p.evaluate(() => document.querySelector('.pm-tabs')?.scrollIntoView({ block: 'start' })); await shot(`pause ${t}`); } await press('.pm-tile:has-text("Start Screen"), .pm-tile:has-text("World Map")'); await shot('leave question'); });
+  await part('pause', async () => { await load(); await p.evaluate(() => window.__play('1-3')); await p.waitForFunction(() => document.documentElement.dataset.hud === 'vine' && document.documentElement.dataset.hudCard !== '1', null, { timeout: 40000 }); await p.waitForTimeout(600); await esc(); await p.locator('.pm-card').waitFor(); await shot('pause Sound'); for (const t of ['Game', 'Trophies']) { await press(tabBy(t)); await p.evaluate(() => document.querySelector('.pm-tabs')?.scrollIntoView({ block: 'start' })); await shot(`pause ${t}`); } await press('.pm-tile:has-text("Start Screen"), .pm-tile:has-text("World Map")'); await shot('leave question'); });
   await part('cards', async () => { await load(); const ev = (f, a) => p.evaluate(f, a);
     await ev(() => window.__story('5-10', 'boss_card')); await p.locator('.boss-card').waitFor(); await shot('guardian card');
     await ev((m) => window.__win('5-4', 3, m), IDS.badges.slice(0, 2)); await p.locator('.clr-card').first().waitFor(); await p.waitForTimeout(3500); await shot('stage cleared'); 
