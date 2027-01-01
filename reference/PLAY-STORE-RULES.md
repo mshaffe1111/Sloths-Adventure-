@@ -8,6 +8,28 @@ polish-a2 also keeps `PLAY-STORE.md` (the build and signing steps, and Matt's st
 
 Status key: **done** (in the code now), **branch** (built on polish-a2, not merged yet), **todo**, **at submit** (Play Console forms, done when Matt sets up the account).
 
+## 0. CHECKED AGAIN, Fri 2027-01-01 (the lead, on Matt's word: "you're going to need to research Google's requirements")
+How: searches limited to Google's own sites. Google's help pages themselves are blocked from our machines, so each line is what the search
+read there, not the page seen by us. Open each page once from a normal browser before the first upload. Where this differs from below, this wins.
+
+| What | Now | For us | Who |
+|---|---|---|---|
+| **Memory (NEW)** | From **2027-02-15** an app over Google's memory or bitmap limits may be shown to fewer people. Bitmaps: 200 MB in front, in the background too; total memory by the phone's RAM, games get more than apps; the worst tenth of a day counts, over 7 days | Our biggest unknown. Never measured inside the app. First job of the speed-and-store project | measure |
+| **Foldables (NEW)** | Listing: at least 3 screenshots from a foldable plus 1 from a phone, from **April 2027**. Games must reach Google's "Ready" level for foldables and big screens from **August 2027** | Layouts exist; never tested on a real foldable by us (Matt has one) | test, Matt's phone |
+| Target Android version | API 36 now; **API 37 from August 2027** (announced in Google's blog, not yet in the help table) | We are at 36: fine until August | each summer |
+| 16 KB pages | Updates blocked from **2027-02-01** without it; a library with native code inside counts too | No native code of ours; check the finished bundle once | check |
+| **Size** | Bundle: 500 MB for the base by most versions of the page, 200 MB by one; over 200 MB the store warns people on mobile data | The app file is **218 MB** (0.10.34). Aim under 200: it meets both versions and brings no warning | speed-and-store project |
+| Frame rate | At least 75% of frames at 20 a second or more, else Google steers people away | Loop is 30; measure in the app on a slow phone | measure |
+| Crashes, not responding, wake locks | 1.09% and 0.47% of daily users, 8% on one model; wake locks over 2 hours in over 5% of sessions | As below | closed test |
+| 12 testers, 14 days | Unchanged: personal accounts made after 2023-11-13; all 12 opted in, 14 days in a row | The longest wait of all: collect names early | Matt |
+| **Name and address shown (NEW to this page)** | A personal account shows the legal name, country and email. **If it earns money on Play, the FULL ADDRESS is shown** | Matt's decision, if the game is sold, before the account is made: free, or sold under an organisation account with a business address | Matt |
+| Children | As below; an app only for children sends no identifiers at all | We send nothing | form |
+| Age signals (state laws: Texas, California, Alabama, Utah, Louisiana) | Google offers a signal and does not demand its use; each maker judges whether a law applies. No lawyer has looked | No accounts, chat, purchases or data: probably little to do; read again before the upload | lead |
+| **Other games' names** | Forbidden is use likely to confuse about who made it, and unpermitted brand names and logos; a line "not affiliated" is no free pass. Nothing found that speaks of a thank-you page | "Games we love" (90 titles): keep to plain words, no logos, no pictures; **none of the names in the listing, title, icon or screenshots**. Small risk; the store build could leave the page out. Matt's decision before the upload | Matt |
+| Developer verification | Needed for every app on certified phones, by country since 2026-09-30, worldwide some time in 2027 (no date) | Also touches the APK on GitHub's Releases page, once the US follows | watch |
+
+Sources: [size limits](https://support.google.com/googleplay/android-developer/answer/9859372?hl=en), [vitals](https://developer.android.com/topic/performance/vitals), [games vitals](https://developer.android.com/games/optimize/vitals), [foldables for games](https://developer.android.com/blog/posts/elevating-game-quality-foldables-large-screens-google-play), [target version](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en), [16 KB](https://developer.android.com/guide/practices/page-sizes), [testers](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en), [what an account shows](https://support.google.com/googleplay/android-developer/answer/13628312?hl=en), [families](https://support.google.com/googleplay/android-developer/answer/9893335?hl=en), [age laws](https://support.google.com/googleplay/android-developer/answer/16569691?hl=en), [others' property](https://support.google.com/googleplay/android-developer/answer/9888072?hl=en), [deadlines](https://support.google.com/googleplay/android-developer/table/12921780?hl=en).
+
 ## 1. Hard gates: the upload is refused without these
 
 | Rule | What it means for us | Status |
