@@ -176,9 +176,8 @@
 .mf-page .pm-two .pm-tile small { -webkit-line-clamp: 3; }
 .mf-page .pm-two .pm-tile { gap: 6px; } .mf-page .pm-two .pm-tile-ic { width: 42px; height: 42px; } .mf-page .pm-two .pm-tile-t { align-items: flex-start; } .mf-page .pm-two .pm-tile b { white-space: normal; line-height: 1.05; }
 .mf-page .pm-two .pm-hint { grid-column: 1 / -1; }
-/* how many pages are new: a bead on the board's corner, clear of the words (MENUS, 1-1: "60 NEW" lay on "How to Play" sideways) */
-.mf-page .pm-two .pm-tile:has(.pm-tile-badge) { z-index: 1; }
-.mf-page .pm-two .pm-tile-badge { top: -20px; right: -24px; min-width: 28px; height: 28px; box-sizing: border-box; padding: 0 5px; display: grid; place-items: center; letter-spacing: 0; border: 2px solid #f8edd2; }
+/* how many pages are new: a bead inside the board, on its picture, clear of the words (MENUS, 1-1: "60 NEW" lay on "How to Play" sideways) */
+.mf-page .pm-two .pm-tile-badge { top: -4px; left: -5px; right: auto; min-width: 26px; height: 26px; box-sizing: border-box; padding: 0 4px; display: grid; place-items: center; letter-spacing: 0; border: 2px solid #f8edd2; }
 .mf-page .pm-skills { animation: none; } .mf-page .pm-skill b { font-size: 15.5px; } .mf-page .pm-skill small { font-size: 14px; }
 .pm-aside { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 @media (orientation: landscape) and (max-height: 560px) {
@@ -249,3 +248,14 @@
 .st-row .title-credit-btn { text-align: left; justify-content: flex-start; }
 /* the guardian's card and The End: the painted place behind them, dimmed */
 .clr-behind { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; filter: brightness(.46) saturate(.85); opacity: 0; transition: opacity .3s; } .clr-behind.here { opacity: 1; }
+/* the journal sideways: the arrows stand at the book's two edges, and the book has their row's height (the lead, 1-1) */
+@media (orientation: landscape) and (max-height: 560px) {
+  .mf-page > .jb { display: grid; grid-template-columns: 50px minmax(0, 1fr) 50px; grid-template-rows: minmax(0, 1fr); gap: 0 6px; align-items: center; height: 100%; }
+  .mf-page > .jb > .jb-book { grid-column: 2; grid-row: 1; height: 100%; box-sizing: border-box; padding: 7px; } .mf-page > .jb > .jb-nav { display: contents; }
+  .mf-page > .jb .jb-arrow { width: 50px; min-width: 50px; grid-row: 1; grid-column: 1; } .mf-page > .jb .jb-arrow:last-child { grid-column: 3; }
+  .mf-page > .jb .jb-page { padding: 9px 12px 8px; } .mf-page > .jb .jb-whead { display: block; margin-bottom: 6px; padding-bottom: 4px; } .mf-page > .jb .jb-whead > * { display: block; margin: 0; line-height: 1.15; }
+  .mf-page .pm-two { gap: 6px 16px; } .mf-page .pm-skills { padding: 2px 10px; } .mf-page .pm-skill > span:last-child { display: flex; gap: 9px; align-items: baseline; } .mf-dotty { zoom: .7; }
+  .mf-page > .jb .jb-pn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* a keepsake in the reader, upright: the thing on top, its words the full width under it (the lead, 1-1) */
+@media (orientation: portrait) { .fr-pop .fr-keep { display: block; } .fr-pop .fr-keep > :first-child { display: block; margin: 0 auto 10px; } }

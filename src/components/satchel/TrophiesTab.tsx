@@ -80,7 +80,8 @@ export const TrophiesTab: React.FC<{ ctx: EvalContext; choice: CosmeticChoice; o
             {plat.parts!(ctx).map((q) => (
               <li key={q.label} className={q.done || platGot ? 'done' : ''}>
                 {q.done || platGot ? <TextGlyph name="check" size={14} /> : <PaintedIcon name="lock" size={14} />}
-                {q.label}
+                {/* (earned stays earned: with a stage come since, a count short of the whole would stand beside a tick) */}
+                {platGot && !q.done ? q.label.replace(/ \(.*\)$/, '') : q.label}
               </li>
             ))}
           </ul>

@@ -371,9 +371,9 @@ export const BADGES: BadgeDef[] = [
   ], (c) => foundCount(c.finds), { all: () => FINDS.length }),
   ...tiered('freed', 'Friends Freed', 'cage', 'cage', [
     ['bronze', 10, 'Free 10 friends from cages'],
-    ['silver', 75, 'Free 75 friends from cages'],
-    ['gold', 300, 'Free 300 friends from cages'],
-  ], (c) => c.store.counters.freed),
+    ['silver', 30, 'Free 30 friends from cages'],
+    ['gold', 60, 'Free 60 friends from cages'], // (one, two and four times through: a playthrough has fifteen; the lead, 1-1)
+  ], (c) => c.store.counters.freed, { ids: [10, 75, 300] }),
   ...tiered('swings', 'Vine Swinger', 'vine', 'vine', [
     ['bronze', 25, 'Swing on 25 vines'],
     ['silver', 300, 'Swing on 300 vines'],

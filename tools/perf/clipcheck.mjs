@@ -64,6 +64,9 @@ const STEPS = (process.env.CLIPCHECK_STEPS || '').split(',').filter(Boolean);
 const CPU = Number(process.env.CLIPCHECK_CPU || 0);
 const SHOTS = !!process.env.CLIPCHECK_SHOTS;
 const MIN_TAP = 44;
+// (LETTERING=wide: every letter a little over a quarter px wider. On the build server's browser letters take whole px, and "How to Play" came out 3 px longer than here (0.10.35); no switch of our own browser does that,
+//  hinting and sub-pixel placing were tried to the pixel, 1-1, so this stands in for it. A rule with a spacing of its own keeps it)
+const WIDE = process.env.LETTERING === 'wide' ? () => { const add = () => { const q = document.createElement('style'); q.textContent = ':where(*) { letter-spacing: .28px; }'; document.documentElement.appendChild(q); }; if (document.documentElement) add(); else document.addEventListener('readystatechange', add, { once: true }); } : null;
 const SIZES = [
   { id: 'up', viewport: { width: 412, height: 915 }, insets: { top: 48, bottom: 24, left: 0, right: 0 } },
   { id: 'side', viewport: { width: 915, height: 412 }, insets: { top: 0, bottom: 21, left: 48, right: 48 } },
@@ -357,7 +360,7 @@ async function walk(browser, base, save, size, devBase, kept) {
   const tag = `${save} ${size.id}`;
   const ctx = await browser.newContext({ viewport: size.viewport, deviceScaleFactor: 1, hasTouch: true, isMobile: true, serviceWorkers: 'block' });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
-  await ctx.addInitScript(instrumentPage, SHORT_TIMER_MS);
+  await ctx.addInitScript(instrumentPage, SHORT_TIMER_MS); if (WIDE) await ctx.addInitScript(WIDE);
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
   await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: size.insets });

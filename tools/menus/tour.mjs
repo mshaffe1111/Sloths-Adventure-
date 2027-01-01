@@ -4,6 +4,7 @@
  *   node tools/menus/tour.mjs <dist> <out> [new,w5,done] [up,side] [only these parts, comma-separated]
  * Saves: new (nothing kept), w5 (Worlds 1 to 4 and 5-1 to 5-4 done), done (every stage, find, scene, creature and medal).
  * Writes <out>/<save>-<way>/<nn>-<screen>.jpg (and -end: every box scrolled to its end) and <out>/<save>-<way>.json: for each screen its buttons, its faults and what moved as it opened.
+ * LETTERING=wide: letters a little wider, as the build server's browser draws them (clipcheck.mjs says why).
  * TOUR_ALONE=1: one page at a time, so that the opening times mean something (four at once share the machine), and the slowest are named. TOUR_NOTCH=1: with a notch.
  * TOUR_STRICT=1: exit 1 on any fault. TOUR_NO_PICTURES=1: judge only.
  * A fault: clipcheck's own judge (cut, overflow, small, here at 48 px), text under 14 px, a button with something lying on its middle, a row that goes on past the edge.
@@ -65,6 +66,7 @@ const PARTS = ['title', 'settings', 'howto', 'map', 'satchel', 'start', 'story',
 async function walk(save, way, which) {
   const [w, h] = size(way), dir = path.join(O, `${save}-${way}`), base0 = PARTS.indexOf(which) * 100; fs.mkdirSync(dir, { recursive: true });
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, serviceWorkers: 'block' }), p = await c.newPage(); p.setDefaultTimeout(9000);
+  if (process.env.LETTERING === 'wide') await p.addInitScript(() => { const add = () => { const q = document.createElement('style'); q.textContent = ':where(*) { letter-spacing: .28px; }'; document.documentElement.appendChild(q); }; if (document.documentElement) add(); else document.addEventListener('readystatechange', add, { once: true }); });
   // (TOUR_NOTCH=1: a phone with a notch and a bar at its foot, clipcheck's own numbers)
   const insets = !process.env.TOUR_NOTCH ? { top: 0, bottom: 0, left: 0, right: 0 } : h > w ? { top: 48, bottom: 34, left: 0, right: 0 } : { top: 0, bottom: 21, left: 48, right: 48 }; if (process.env.TOUR_NOTCH) await (await c.newCDPSession(p)).send('Emulation.setSafeAreaInsetsOverride', { insets });
   const list = []; let n = base0, first = true; const errs = []; p.on('pageerror', (e) => errs.push(String(e).slice(0, 200)));

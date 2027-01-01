@@ -15,7 +15,7 @@ export interface JumpTo<T extends string | number = number> {
  */
 export function Jump<T extends string | number>({ to, at, onPick, label, words }: { to: readonly JumpTo<T>[]; at: T; onPick: (id: T) => void; label: string; /** words, not numbers: wider boards */ words?: boolean }): React.ReactElement {
   return (
-    <nav className={`jump${words ? ' jump-words' : ''}`} aria-label={label} style={{ ['--k' as string]: to.length }}>
+    <nav className={words ? 'jump jump-words' : 'jump'} aria-label={label} style={{ ['--k' as string]: to.length }}>
       {to.map((t) => (
         <button key={t.id} type="button" className={`${t.pale ? 'none' : ''}${t.id === at ? ' on' : ''}`} aria-current={t.id === at ? 'page' : undefined} aria-label={t.label} onClick={() => onPick(t.id)}>
           {t.show}
