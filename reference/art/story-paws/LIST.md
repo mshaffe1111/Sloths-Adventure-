@@ -164,7 +164,7 @@ Other faults seen there (`11-closeups-other-faults.jpg`): pokey.face_shout (the 
 mailman: the hand on the parcel has four. pell: the hand at the sewing machine is a muddle (two claws forward, a third shape under the palm). general: the raised hand three, perhaps a fourth pale one below. All other paws three or fewer.
 
 ## Pell's walking film (`pell-anim.webp`, 122 frames): a sample, counted only
-20 hands and a foot enlarged on 15 frames out of six of the seven movements. catch_12 and catch_16: four (a gray one below). offer: four fingers and no claws on the hand that holds the blanket. lookHold: a muddle. The others three or fewer. The other 107 frames are not counted.
+20 hands and a foot enlarged on 17 frames out of six of the seven movements. catch_12 and catch_16: four (a gray one below). offer: four fingers and no claws on the hand that holds the blanket. lookHold: a muddle. The others three or fewer. The other 105 frames are not counted.
 
 ## Not looked at
 The painted plates, the live pictures (`src/assets/story/live/`), the play sheets, `meeca-blanket`, `meeca-carve`, `meeca-standard`.
