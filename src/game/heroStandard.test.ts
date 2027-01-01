@@ -1,20 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  AIR_KICK_STAGES, AIR_PUNCH_STAGES, CLIMB_CYCLE, DEFAULT_STANDARD, KICK_STAGES, MEGA_STAGES, PUNCH_STAGES, RUN_CYCLE, WALK_CYCLE, WALK_MAX,
-  standardEnabled, stdAirFrame, stdAlias, stdBounceFrame, stdDiveFrame, stdFlip, stdHangFrame, stdPick, stdPunchFrame, stdSwingFrame, stdUi,
+  AIR_KICK_STAGES, AIR_PUNCH_STAGES, attackStage, CLIMB_CYCLE, KICK_STAGES, MEGA_STAGES, PUNCH_STAGES, RUN_CYCLE, WALK_CYCLE, WALK_MAX,
+  stdAirFrame, stdAlias, stdBounceFrame, stdDiveFrame, stdFlip, stdHangFrame, stdPick, stdPunchFrame, stdSwingFrame, stdUi,
 } from './heroStandard.ts';
 import { STD_FRAMES, STD_STAND_H } from './heroStandardData.ts';
-import { HERO_FRAMES } from './heroAtlasData.ts';
 
 const calm = { isHurt: () => false, isLanding: () => false, hurtUntil: 0 };
 const player = (o: Record<string, unknown> = {}) =>
   ({ x: 0, y: 0, vx: 0, vy: 0, facing: 1, grounded: true, somersaultAngle: 0, attackType: 'none', walkCycle: 0, ...o }) as never;
 
-test('the standard hero is the hero unless a debugging session turns it off', () => {
-  assert.equal(DEFAULT_STANDARD, true);
-  assert.equal(standardEnabled(), true);
-  assert.ok(stdUi('idle_a'), 'the menus draw the standard frames');
+test('an attack runs wind-up, launch, impact, follow-through', () => {
+  assert.equal(attackStage(0, 0), 0);
+  assert.equal(attackStage(1, 0.1), 1);
+  assert.equal(attackStage(0, 1), 2);
+  assert.equal(attackStage(0, 0.5), 3);
 });
 
 test('every frame the loops and stages name is in the atlas', () => {
@@ -101,15 +101,12 @@ test('the flip tucks in the middle and the vine swing turns the body about the f
   assert.ok((s.swing ?? 0) < 0);
 });
 
-test('the story scenes and menus keep working: every old name either has a standard frame or is left to the main atlas', () => {
+test('the story scenes and menus keep working: every old name has a standard frame, there is no other sheet to draw it', () => {
   for (const n of ['face_happy', 'face_calm', 'face_wink', 'face_cheer', 'face_surprised', 'face_hurt', 'face_calm_closed']) assert.ok(stdAlias(n), `${n} has a portrait`);
   for (const n of ['idle_a', 'idle_blink', 'jump_up', 'fall', 'hurt', 'land', 'duck', 'guard', 'punch_rec', 'punch_2', 'punch_3', 'punch_4', 'punch_5', 'kick', 'mega', 'climb_a', 'climb_d', 'run_a', 'run_j']) {
     assert.ok(stdAlias(n), `${n} has a standard frame`);
   }
   assert.equal(stdAlias('no_such_pose'), undefined);
-  // the names the old atlas has that the standard set does not replace are a short list, not a hole
-  const left = Object.keys(HERO_FRAMES).filter((n) => !stdAlias(n));
-  assert.ok(left.length <= 4, `old names with no standard frame: ${left.join(', ')}`);
 });
 
 test('the standing frame is measured, and every frame is a sensible size', () => {

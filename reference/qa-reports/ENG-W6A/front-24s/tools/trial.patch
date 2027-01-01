@@ -1,0 +1,68 @@
+diff --git a/src/components/HowToPlay.tsx b/src/components/HowToPlay.tsx
+index cb541fd802..d1ff3cece2 100644
+--- a/src/components/HowToPlay.tsx
++++ b/src/components/HowToPlay.tsx
+@@ -211,8 +211,8 @@ export const HowToPlay: React.FC<Props> = ({ onClose, intro = false }) => {
+   const mode = React.useMemo(() => lessonInputMode(), []);
+   const open = React.useMemo(() => openPages(), []);
+   // (the painted sheets the pages' scenes draw, asked for as the journal opens, so a page never shows its gate or pickups popping in)
+-  React.useEffect(() => warmJournalArt(), []);
+   const [short, setShort] = React.useState(intro);
++  React.useEffect(() => warmJournalArt(short), [short]);
+   const [view, setView] = React.useState<View>({ kind: 'chapter', ch: 'moving' });
+   // which pages were NEW when the journal opened: a page stays marked for this visit even after you look at it
+   const [fresh] = React.useState(() => new Set(PAGES.filter((p) => isNew(p.id, open)).map((p) => p.id)));
+diff --git a/src/game/heroSprite.ts b/src/game/heroSprite.ts
+index eb9b68bb65..fdb76baee6 100644
+--- a/src/game/heroSprite.ts
++++ b/src/game/heroSprite.ts
+@@ -88,7 +88,6 @@ function load() {
+ /** start fetching the painted hero early (title screen), so the first stage never begins in vector art */
+ export function warmHeroAtlas() {
+   if (heroSpriteEnabled()) {
+-    load();
+     warmStandardAtlas();
+   }
+ }
+@@ -118,7 +117,6 @@ const STD_RIM_R = Math.max(4, Math.round(2.4 / STD_K));
+ /** the face portraits, for the HUD and dialogue (null until the atlas has loaded) */
+ export function heroFace(ctx: CanvasRenderingContext2D, name: string, x: number, y: number, size: number): boolean {
+   if (!heroSpriteEnabled()) return false;
+-  load();
+   const st = stdStill(name);
+   if (st) {
+     ctx.imageSmoothingQuality = 'high';
+@@ -137,7 +135,6 @@ export function heroFace(ctx: CanvasRenderingContext2D, name: string, x: number,
+  */
+ export function heroStill(ctx: CanvasRenderingContext2D, name: string, shadow = true): boolean {
+   if (!heroSpriteEnabled()) return false;
+-  load();
+   const st = stdStill(name);
+   const f: HeroFrame | StdFrame | undefined = st ? st.f : HERO_FRAMES[name];
+   if (!f || (!st && (!ready || !atlas))) return false;
+@@ -295,7 +292,6 @@ export function setJarHero(h: JarHero | null): void {
+ 
+ export function drawHeroSprite(ctx: CanvasRenderingContext2D, p: PlayerState, time: number): boolean {
+   if (!heroSpriteEnabled()) return false;
+-  load();
+   events.track(p, time, !!(p.climbing || p.hanging || p.isVineSwinging || p.ducking || p.punching || p.kicking || p.downed));
+   if (events.puffs.length) drawSkidPuffs(ctx, time);
+   // swimming in calm water: Matt's swim sheets (heroSwim.ts)
+diff --git a/src/game/journalScenes.ts b/src/game/journalScenes.ts
+index 6fe84b242b..201fc136fe 100644
+--- a/src/game/journalScenes.ts
++++ b/src/game/journalScenes.ts
+@@ -28,11 +28,11 @@ import { ROAD_LEN, drawRoadScene, isRoadScene, warmRoadScenes } from './journalR
+  * Start loading the painted sheets the scenes draw from (the journal opens: HowToPlay.tsx): the backdrop, World 1's exit gate and the
+  * shared sheet with the heart, the power-ups and the finds (stageArt.ts). Without it they came in a moment after a page opened.
+  */
+-export function warmJournalArt(): void {
++export function warmJournalArt(short = false): void {
+   stageArtReady();
+   gateArtReady(1);
+   loadBackdrop();
+-  warmRoadScenes();
++  if (!short) warmRoadScenes();
+ }
+ 
+ export { SCENE_H, SCENE_W };
