@@ -18,3 +18,5 @@ Base: 0.10.34's frozen hash 45b8da6b8c3b303f46caa4d2a8cfad302490d625. Merged to 
 Rows 1 and 2 together on the base: 53e6c8f9acb68db8d64bf94a0fd71142cdbcf344 (with a line of What's New that belongs to 0.10.34's list: it has to move to the new version's). CHECKED on it: types, art, known, generality, build, chunks, file list, the rows' own tests; the stamp has not moved. The 75 test files round the General: green with row 1 alone (c326c8a7a5). NOT CHECKED: the whole list, the gates.
 
 Mine to do with it: wholeLevel.ts --write leaves a picture's name in stageFiles.json when no level asks for it any more (6-10's four, found by filelist.mjs; row 15 of 0.10.34). The cure is in its save: keep only the names some level lists.
+
+WITHDRAWN, never to be joined: ENG-W6LEAF's e8c74db4d93847c7f0d0ef44bd7af2ebb501a407 (a story asks only for who is in it), a5356b029d and ff5efbc567: on a poor line Pokey could be gone between two pictures (ENG-W6LEAF and the lead, Fri 1-1, 12:24 PM ET). A better one comes, read by ENG-STEPFOOT first. Row 4, the old builders, stays.
