@@ -25,3 +25,15 @@ Pictures: 7-10-talk-before-after.jpg, 9-10-talk-after.jpg. 9-10 was fought throu
 CHECKED: 94 files round the lists, the stories and the worlds (704 tests): one was red, it looked for a line in the file it was moved out of; it asks the new place now, and is green. tsc, build, chunkcheck, artcheck, filelist (five pictures off the "no level" list), knowncheck, generality. clipcheck PASS (30 known).
 NOT RUN: the full list, drawcheck, a phone. 
 NOT IN IT: the flashback that follows some talks, and the halfway and gate scenes after other levels, ask for their own paintings as they open. Nobody has looked at those on a poor line.
+
+## One flashback, one halfway scene, the gate, on the poor line (the lead, 1-1: seconds only, nothing mended)
+
+The game of ad65e07e38, first visit, upright. Seconds after the scene is asked for, its title card included (it lies over the first 2 to 3 s). Picture: three-scenes.jpg.
+
+| scene | its painting | Pokey | Dot | else |
+|---|---|---|---|---|
+| flashback after 9-10, "The Blessing" (fight played, talk tapped through, 4 s a page) | 4 | there | not in it | its second painting is fetched ahead: not seen late |
+| halfway, after 6-5, "The Last Note" (stood 120 s, win given) | 4 | 13 | 26, and the first words are hers | |
+| gate, after 10-9 (the only one there is; stood 120 s, win given) | there | there | there to the eye at 3 | Flicker's body 13, his light is there |
+
+The gate is well off because 10-10 comes next: its list holds the same figures, and the next level's files are fetched while he plays. After 6-5 comes 6-6, whose list does not. One halfway scene was filmed, not ten.
