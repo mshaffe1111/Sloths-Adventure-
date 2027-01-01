@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { StoryPanel } from '../game/story.ts';
+import { useMenuTaps } from './nav/menuTaps.ts';
 import { isEasy } from '../game/difficulty.ts';
 import { holdStep, LETGO, thunderShake, type HoldPhase, keepTouchFromPage } from './storyHold.ts';
 import { noticed } from '../game/storyNotice.ts';
@@ -228,6 +229,8 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
 
   // ── the picture: full screen on landscape, a 16:9 window above the text on tall screens
   const rootRef = useRef<HTMLDivElement | null>(null);
+  // (Skip, Back and Next answer under a thumb that still lies on the glass: he walked into the exit with it down; nav/menuTaps.ts, MENUS 1-1)
+  const taps = useMenuTaps();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [view, setView] = useState({ w: 844, h: 390 });
   useEffect(() => {
@@ -502,7 +505,7 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
   );
 
   return (
-    <div ref={rootRef} className="fixed inset-0 z-50 bg-[#070d09] text-white select-none font-game overflow-hidden flex flex-col">
+    <div ref={rootRef} className="fixed inset-0 z-50 bg-[#070d09] text-white select-none font-game overflow-hidden flex flex-col" {...taps}>
       <canvas ref={canvasRef} onClick={next} className="absolute inset-0 w-full h-full cursor-pointer" />
       {/* (upright the fade is deeper and nearly solid behind the box: the painting's bottom edge, raised clear of the words, melts away) */}
       <div
