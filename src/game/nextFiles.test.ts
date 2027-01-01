@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { fetchNext, fetchWhilePlaying, forget, inOrder, leaveLine, openFirst, shareIn } from './nextFiles.ts';
+import { fetchNext, fetchWhilePlaying, forget, inOrder, leaveLine, noPrologue, openFirst, prologueIn, shareIn } from './nextFiles.ts';
 import { rankOf } from './fileRank.ts';
 import { holdLine, lineFree, lineHeld } from '../audio/line.ts';
 
@@ -50,8 +50,9 @@ test('NOTHING SHARES THE LINE WITH THE FIRST VIEW: what comes after it waits til
 test('ahead of the level a new player\'s prologue: its files one after the other, quietly, before anything of the level; not where the level is tapped meanwhile (the lead, 1-1; ENG-W6LEAF)', async () => {
   const Q = { files: ['floor-2.webp', 'a-3.webp'], kb: [100, 10], rank: [0, 1], levels: { '1-1': [[0, 1], [0, 1], []] } }, log: string[] = []; forget(Q);
   globalThis.fetch = (async (u: string, o?: { priority?: string }) => { const f = String(u).split('/').pop()!; log.push(`+${f} ${o?.priority}`); await sleep(5); log.push(`-${f}`); return { ok: true, blob: async () => null }; }) as unknown as typeof fetch;
-  await fetchNext('1-1', ['w1-day.webp', 'pokey-1.webp']); assert.deepEqual(log.slice(0, 5), ['+w1-day.webp low', '-w1-day.webp', '+pokey-1.webp low', '-pokey-1.webp', '+floor-2.webp auto']); leaveLine();
-  forget(Q); log.length = 0; const on = fetchNext('1-1', ['w1-day.webp', 'pokey-1.webp']); await sleep(2); leaveLine(); assert.equal(await on, false); assert.ok(!log.some((l) => /pokey|floor/.test(l)), log.join());
+  let said = ''; void prologueIn().then(() => { said = log.at(-1)!; });
+  await fetchNext('1-1', ['w1-day.webp', 'pokey-1.webp']); assert.deepEqual(log.slice(0, 5), ['+w1-day.webp low', '-w1-day.webp', '+pokey-1.webp low', '-pokey-1.webp', '+floor-2.webp auto']); assert.equal(said, '-pokey-1.webp', 'whoever waits for the prologue hears of it as its last file is in'); leaveLine();
+  forget(Q); log.length = 0; const on = fetchNext('1-1', ['w1-day.webp', 'pokey-1.webp']); await sleep(2); leaveLine(); assert.equal(await on, false); assert.ok(!log.some((l) => /pokey|floor/.test(l)), log.join()); await prologueIn(); forget(Q); noPrologue(); await prologueIn();
 });
 test('the time is up and the guard before him is still on his way: the card holds for him alone, asks for nothing else meanwhile, and not for good; for what is further along it does not hold', async () => {
   const files = ['guard-1.webp', 'far-2.webp', 'far-3.webp'], Q = { files, kb: [2000, 900, 900], rank: [2, 1, 1], levels: { '7-8': [[1, 0, 2], [1, 0, 2], [], [0], [1, 2]] } }, on = (ms: Record<string, number>) => { const log: string[] = []; forget(Q); globalThis.fetch = (async (u: string) => { const f = String(u).split('/').pop()!; log.push(f); await sleep(ms[f[0]]); return { ok: true, blob: async () => null }; }) as unknown as typeof fetch; return log; };

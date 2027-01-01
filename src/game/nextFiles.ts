@@ -114,14 +114,20 @@ const stored = () => typeof navigator !== 'undefined' && !!navigator.serviceWork
 const saves = () => !!(navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData;
 const sleep = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
 
+let tell: () => void = () => {}, told = new Promise<void>((r) => { tell = r; });
+/** resolves once a new player's prologue is in (fetchNext's `before`), at once where there is nothing to fetch, and as he taps: the front page's big clips come after it (FRONT, 1-1) */
+export const prologueIn = (): Promise<void> => told;
+/** there is none to wait for (any more) */
+export const noPrologue = (): void => tell();
 /**
  * fetch this level's files now, several at a time (what it opens with, its music, what comes later); asked for again it goes on; another level's takes its place (what is on its way comes in). Before the tap only: then openFirst.
  * True once it has all it opens with and is still the one wanted (the rest goes on coming): only now is the level made ready (stagePreload.ts asks for its pictures all at once, and on a slow line that is no order at all)
 . `before`: a few files that come first, one after the other and at low priority: a new player's prologue (storyOpening.ts openingFiles; the lead, 1-1)
  */
 export function fetchNext(id: string, before: readonly string[] = []): Promise<boolean> {
-  if (stored()) return Promise.resolve(true);
+  if (stored()) { tell(); return Promise.resolve(true); }
   if (now?.id === id) return now.on;
+  if (!before.length) tell();
   const mine = ++turn, job = { id, on: Promise.resolve(false) };
   now = job;
   lineAhead(true);
@@ -130,6 +136,7 @@ export function fetchNext(id: string, before: readonly string[] = []): Promise<b
     if (mine !== turn) return false;
     const [open, ...rest] = L?.levels[id] ? inOrder(L, id) : [[]], view = viewOf(L, id), get = (p: string[]) => Promise.all(Array.from({ length: MANY }, async () => { while (p.length && mine === turn) if (holdsBack(p[0], view)) await nextIn(); else await one(p.shift()!); }));
     if (L) for (const f of before) { if (mine !== turn) return false; await one(f, 'low'); }
+    tell();
     await get(open);
     if (mine !== turn) return false;
     void (async () => { for (const p of rest) await get(p); if (mine === turn) { lineAhead(false); store('go'); } })();
@@ -140,6 +147,7 @@ export function fetchNext(id: string, before: readonly string[] = []): Promise<b
 /** nothing more is fetched ahead; what is on its way and not in `want` stops; and the store waits till nobody holds the line (audio/line.ts) */
 export function leaveLine(want: ReadonlySet<string> = new Set()): number {
   const mine = ++turn;
+  tell();
   now = opens = null;
   lineAhead(false);
   for (const [f, q] of going) if (!want.has(f)) q.stop.abort();
@@ -221,4 +229,4 @@ export function shareIn(have: ReadonlySet<string> = came): number | null {
   return all > 0 ? got / all : null;
 }
 /** for a test: as at the start, with this list */
-export function forget(l: Lists | null = null): void { asked.clear(); lists = l && Promise.resolve(l); opens = null; now = null; turn++; }
+export function forget(l: Lists | null = null): void { asked.clear(); lists = l && Promise.resolve(l); opens = null; now = null; turn++; told = new Promise((r) => { tell = r; }); }
