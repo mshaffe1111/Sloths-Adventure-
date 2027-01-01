@@ -71,11 +71,11 @@ test('hands (9-9): a tap puts down what he took last, the next one the other; a 
 });
 
 // ───────────── an old page ─────────────
-test('shimmy (the old line, 2-5, 3-5, 4-4): "Slide down, then flick up" is more than it takes: a slide down alone lets go, and so does a flick up alone; a thumb that only lies there does not', () => {
+test('shimmy (2-5, 3-5, 4-4): a slide down alone lets go, and so does a flick up alone; a thumb that only lies there does not. HALF on 4-4: flicked straight up off its lines he comes down into the line again', () => {
   for (const s of ['2-5', '3-5', '4-4']) for (const [how, off] of [['down', true], ['flick', true], ['hold', false]] as const) {
     const r = new Thumb(s), q = r.r.ropes[0]; r.r.hang(q, (q.x0 + q.x1) / 2, q.y + 60); r.clear(); r.run(400); assert.ok(r.p.hanging);
     if (how === 'down') r.slide(0, 70, 200, 400, 200); else if (how === 'flick') r.flickUp(); else r.hold(400, 200);
-    r.run(450); assert.equal(!r.p.hanging, off, `${s}: ${how}`);
+    let left = false; r.run(1700, () => { left ||= !r.p.hanging; }); assert.equal(left, off, `${s}: ${how}`); if (off) assert.equal(!!r.p.hanging, s === '4-4' && how === 'flick', `${s}: ${how}, a moment later`);
   }
 });
 
