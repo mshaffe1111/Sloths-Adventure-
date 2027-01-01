@@ -1,6 +1,6 @@
 # 0.10.35: the checks, Fri 1-1, from 1:09 PM ET
 
-THE HASH THAT SHIPS: 2ab7f260b890b1ca463bf4784527aa14a9022449 (the lead, 2:15 PM ET): e7d5b5691230684289c48678651edbd061bd6c6f, which is called the frozen hash below, and two lines of What's New. The shares and most gates ran on 72eb865c0eeaad9f7fafcee35c624e021da205ef; from there to e7d5b56912 lie two other lines of What's New, index.css and clipcheck.mjs, nothing else. On the last one: types, What's New's and the player text's tests, build, the card at 360 x 640 and 667 x 375 (whats-new-360-667.webp): whole.
+THE HASH THAT SHIPS: e7d5b5691230684289c48678651edbd061bd6c6f, the frozen hash below (the lead, 2:16 PM ET). On release-0.10.20 as 1bc844bb2f27809ea2d0d48de12a2452c6769eb9 with REL-52's papers; GitHub's run 53186273858. The shares and most gates ran on 72eb865c0eeaad9f7fafcee35c624e021da205ef; from there to it lie two lines of What's New, index.css and clipcheck.mjs, nothing else.
 
 ## The whole list of test files, 1,575 in seven shares
 | Share | Who | Files | Result |
@@ -34,8 +34,8 @@ THE HASH THAT SHIPS: 2ab7f260b890b1ca463bf4784527aa14a9022449 (the lead, 2:15 PM
 9-10 ON A POOR LINE, beside 0.10.34 (ENG-W6BASKET by touch, ENG-STEPFOOT's films, also won early): the talk after the fight has everybody from the first page, 0.10.34 had neither Pokey nor Dot; The Blessing's painting is missing one page, not eight; the two soldiers of The Open Gates never show and The Door begins dark, in both versions: old, ENG-STEPFOOT cures it for 0.10.36.
 "7-10: win given, not fought" (ENG-STEPFOOT's film, the lead's wish for the papers); 9-10 was really fought.
 
-## Why What's New promises no faster start
-ENG-W9HEAT, e7d5b56912 against 0.10.34, CPU x4, seven takes each in turns, Continue on the title to the card opening, the middle: 1-1 6.37 to 5.81 s, 1-6 7.46 to 7.05, 5-7 10.18 to 9.24; 19 of 21 pairs faster. From the map the films showed about 0.1 s and the measure was not in yet: the lead does not promise it on half of the ways in.
+## "Stages open a little faster": how it was asked
+From CONTINUE on the title (ENG-W9HEAT, the frozen hash against 0.10.34, CPU x4, seven takes each in turns, the middle): 1-1 6.37 to 5.81 s, 1-6 7.46 to 7.05, 5-7 10.18 to 9.24; 19 of 21 pairs faster. From the MAP (ENG-W6A, as the lead gives it): 6.1 to 5.1, 9.5 to 8.6, 4.5 to 4.4; a second level 3.3 to 2.7, 4.5 to 4.1, 3.3 to 3.0. So the line stays. A wording without it, 2ab7f260b8, was made for the other answer and is NOT in the release.
 
 ## Not checked
 A real phone, an iPhone's Safari; the sound by ear.

@@ -1,8 +1,7 @@
 # 0.10.35: the rows (joiner: ENG-W6MUD)
 
 The lead's list of Fri 1-1, 1:10 PM ET. Base: main a2c8b5552796431290641facf03cdfe481b24135 (0.10.34 merged).
-**THE HASH THAT SHIPS, Fri 1-1, 2:15 PM ET, the lead's word: 2ab7f260b890b1ca463bf4784527aa14a9022449**, e7d5b56912 and two lines of What's New ("All on time").
-**FROZEN ANEW, Fri 1-1, 1:39 PM ET, the lead's word: e7d5b5691230684289c48678651edbd061bd6c6f.** It is 72eb865c0eeaad9f7fafcee35c624e021da205ef, which the shares and gates ran on, and two commits: two lines of What's New (1d73de82a1, frozen at 1:10 PM) and the title from 361 to 389 px wide (index.css, clipcheck.mjs). Nine commits before them, no clash.
+**THE HASH THAT SHIPS, frozen Fri 1-1, 1:39 PM ET, the lead's word (again at 2:16): e7d5b5691230684289c48678651edbd061bd6c6f.** It is 72eb865c0eeaad9f7fafcee35c624e021da205ef, which the shares and gates ran on, and two commits: two lines of What's New (1d73de82a1, frozen at 1:10 PM) and the title from 361 to 389 px wide (index.css, clipcheck.mjs). Nine commits before them, no clash.
 
 | # | Who | Their hash | In the join | What |
 |---|---|---|---|---|
