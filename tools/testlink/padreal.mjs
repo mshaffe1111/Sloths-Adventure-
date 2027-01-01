@@ -4,11 +4,12 @@
  *   RECORD=1 BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir <dist>; node tools/testlink/padreal.mjs <dist> <out dir> 9-5 9-7 ... [--only upright|sideways] [--most 420] [--keys]
  *     [--switch 20]  he begins with the Screen style and after so many seconds goes to Pause and picks Pad there, whatever he is at
  *     [--keys]       no touch at all: arrows and Jump
+ *     [--taps 44 --after 20]  counts instead: so many taps on the pause leaf on the way, each so many ms after his last finger lifted (and --style screen|pad); --holding: with the thumb that walks him still on the glass; --low: on the leaf's tip, where the X of the page that opens lies; red if one is lost, or opens and shuts, or presses what has opened under it
  * Exit 1: one of them not at its exit, or a page error. A level it only runs (no hand of its own) is red only for errors and for a pad that does not move him.
  */
 import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url'; import { spawnSync } from 'node:child_process';
 const req = createRequire(import.meta.url), { chromium } = req('playwright'), { buildSync } = req('esbuild'), here = path.dirname(fileURLToPath(import.meta.url)), A = process.argv.slice(2), opt = (k, d) => { const i = A.indexOf(`--${k}`); return i >= 0 ? A.splice(i, 2)[1] : d; }, flag = (k) => { const i = A.indexOf(`--${k}`); return i >= 0 && !!A.splice(i, 1); };
-const only = opt('only', ''), most = +opt('most', 420), change = +opt('switch', 0), keys = flag('keys'), [dist, out, ...ids] = A, BASE = '/Sloths-Adventure-/'; fs.mkdirSync(out, { recursive: true });
+const only = opt('only', ''), most = +opt('most', 420), change = +opt('switch', 0), keys = flag('keys'), taps = +opt('taps', 0), after = +opt('after', 20), holding = flag('holding'), low = flag('low'), style = opt('style', change ? 'screen' : 'pad'), [dist, out, ...ids] = A, BASE = '/Sloths-Adventure-/'; fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webm': 'audio/webm', '.json': 'application/json', '.svg': 'image/svg+xml' };
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(BASE, '/').replace(/^\/$/, '/index.html')); if (!f.startsWith(dist) || !fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
@@ -87,7 +88,7 @@ const play = ([keys, id]) => {
     was(dt); m.t += dt; if (m.done) return; const r = e.input.thumbs; m[r ? 'owned' : 'free'] += dt; m.moved += Math.abs(p.x - x0); x0 = p.x;
     // (what is seen of the pad: nothing while the glass is somebody's, all of it again a moment after)
     if (isPad()) { const seen = +getComputedStyle(jump()).opacity > 0.1; m.since = (!!r && !r.four) === m.was ? (m.since ?? 0) + dt : 0; m.was = !!r && !r.four; if (m.since > 0.3) { if (m.was && seen) m.shownWhile++; if (!m.was && !seen) m.missing++; } }
-    if (m.rest) { feet({}); return; } g.next();
+    if (m.drop) { L.on = R.on = false; L.way = ''; m.drop = false; } if (m.rest === 'hold') return; if (m.rest) { feet({}); return; } g.next();
   };
   m.id = id;
 };
@@ -95,16 +96,26 @@ let bad = 0; const browser = await chromium.launch({ args: ['--enable-unsafe-swi
 for (const id of ids) for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 390]].filter((q) => !only || q[0] === only)) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, serviceWorkers: 'block' }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), errors = [], held = new Map(); let queue = Promise.resolve(), touches = 0;
   page.on('pageerror', (q) => errors.push(q.message.slice(0, 200))); await ctx.route(/script\.google\.com/, (r) => r.abort());
-  await page.addInitScript(seed, { IDS, w0: +id.split('-')[0], m0: +id.split('-')[1], style: change ? 'screen' : 'pad' }); await page.addInitScript(() => addEventListener('sloth-stage-live', () => { window.__live ??= performance.now(); }));
+  await page.addInitScript(seed, { IDS, w0: +id.split('-')[0], m0: +id.split('-')[1], style }); await page.addInitScript(() => addEventListener('sloth-stage-live', () => { window.__live ??= performance.now(); }));
   await page.exposeFunction('__finger', (type, x, y, n) => { touches++; const was = held.get(n); if (type === 'touchEnd') held.delete(n); else held.set(n, { x, y, id: n }); const touchPoints = type === 'touchEnd' && held.size ? [was] : [...held.values()]; queue = queue.then(() => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' && !held.size ? [] : touchPoints })).catch((q) => errors.push(`finger: ${q.message.slice(0, 120)}`)); });
   await page.exposeFunction('__key', (c, on) => { touches++; queue = queue.then(() => page.keyboard[on ? 'down' : 'up'](c)); });
   await page.goto(`http://127.0.0.1:${srv.address().port}${BASE}`); await page.waitForSelector('.ttl-play', { timeout: 120000 }); await page.waitForTimeout(800); await page.locator('.ttl-play').tap();
   for (let i = 0; i < 240 && !(await page.evaluate(() => !!window.__live)); i++) { const go = page.locator('[data-start="true"]:visible, button:has-text("Skip"):visible').first(); if (await go.count()) await go.tap({ timeout: 600 }).catch(() => {}); await page.waitForTimeout(250); }
   await page.waitForTimeout(600); await page.addScriptTag({ content: code }); await page.evaluate(play, [keys, id]);
-  const shot = (k) => page.screenshot({ path: path.join(out, `${id}-${name}${keys ? '-keys' : ''}-${k}.jpg`), type: 'jpeg', quality: 80 }), t0 = Date.now(), say = () => page.evaluate(() => ({ ...window.__m, pad: !!document.querySelector('[role="button"][aria-label="Jump"]') })); let m, seen = {}, changed = !change, n = 0;
+  const shot = (k) => page.screenshot({ path: path.join(out, `${id}-${name}${keys ? '-keys' : ''}-${k}.jpg`), type: 'jpeg', quality: 80 }), t0 = Date.now(), say = () => page.evaluate(() => ({ ...window.__m, pad: !!document.querySelector('[role="button"][aria-label="Jump"]') })); let m, seen = {}, changed = !change, n = 0, next = 5, tapped = 0, lost = 0, twice = 0;
   for (;;) {
     m = await say(); const k = `${m.was ? 'owned' : 'free'}`; if (m.pad && m.since > 0.5 && (seen[k] = (seen[k] ?? 0) + 1) <= 2) await shot(`${k}${seen[k]}`);
     if (m.done || m.stuck || m.t > most || Date.now() - t0 > most * 2500) break;
+    if (taps && m.t > next) {
+      // (somebody who plays on and wants a pause: his finger lifts, and the next one is on the leaf)
+      if (holding && !(held.has(1) && held.size === 1)) { await page.waitForTimeout(8); continue; }
+      next = m.t + 0.8; const was = m.at, leaf = page.locator('[aria-label^="Settings (pauses"]:visible').first(), B = await leaf.boundingBox(), dot = { x: Math.round(B.x + B.width / 2), y: Math.round(B.y + B.height * (low ? 0.86 : 0.5)), id: 9 };
+      await page.evaluate((h) => { window.__m.rest = h ? 'hold' : true; }, holding); while (!holding && held.size) await page.waitForTimeout(5); await queue; if (!holding) await page.waitForTimeout(after);
+      const lie = [...held.values()]; await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [...lie, dot] }); await page.waitForTimeout(60); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [dot] } /* (the one that lifts) */);
+      const card = page.locator('button.pm-go:visible'); let open = false; for (let i = 0; i < 24 && !open; i++) { await page.waitForTimeout(50); open = !!(await card.count()); } tapped++;
+      if (!open) { lost++; console.log(`  ${id} ${name}: tap ${tapped} LOST at ${was}`); } else { await page.waitForTimeout(450); if (!(await card.count()) || (await page.locator('[role="dialog"]:visible').count()) > 1) { twice++; console.log(`  ${id} ${name}: tap ${tapped} did more than open it`); } if (holding) { held.clear(); await page.evaluate(() => { window.__m.drop = true; }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(400); } if (await card.count()) await card.first().tap(); await page.waitForTimeout(500); }
+      await page.evaluate(() => { window.__m.rest = false; }); if (tapped >= taps) break;
+    }
     if (!changed && m.t > change) {
       await page.evaluate(() => { window.__m.rest = true; }); for (let i = 0; i < 100 && (i < 3 || held.size); i++) await page.waitForTimeout(50); /* (a tap beside a finger that still lies there is no tap to the browser) */ await queue; await page.waitForTimeout(700); /* (nor is one right after a flick: Chrome makes no click of it now and then) */ if (held.size) console.log(`  a finger still lies there: ${held.size}`); await shot('before-the-change'); 
       await page.locator('[aria-label^="Settings (pauses"]:visible').first().tap(); await page.waitForTimeout(700); await page.locator('[role="tab"]').nth(1).tap(); await page.waitForTimeout(500);
@@ -113,6 +124,7 @@ for (const id of ids) for (const [name, width, height] of [['upright', 390, 844]
     if (++n % 40 === 0) console.log(`  ${id} ${name} ${m.t.toFixed(0)} s: ${m.at}`);
     await page.waitForTimeout(250);
   }
+  if (taps) { if (lost || twice || tapped < taps) bad++; console.log(`${id} ${name}, ${style}: of ${tapped} taps on the pause leaf ${holding ? 'with the thumb that walks him still down' : `${after} ms after a finger lifted`} ${lost} lost, ${twice} did more than open it${errors.length ? `; ERRORS ${errors.join(' | ')}` : ''}`); await ctx.close(); continue; }
   await page.waitForTimeout(1500); await shot('end'); const runs = m.hand === 'run', ok = (m.done || (runs && m.moved > 600)) && !errors.length && !m.shownWhile && !m.missing; if (!ok) bad++;
   console.log(`${id} ${name}, ${keys ? 'keys' : change ? `Screen, then Pad after ${change} s` : 'Pad'}: ${m.done ? `AT THE EXIT in ${m.done.toFixed(0)} s` : runs ? `ran ${Math.round(m.moved)} px, as far as ${m.at}` : `NOT AT THE EXIT: ${m.at} after ${m.t.toFixed(0)} s`}; thumbs somebody's ${m.owned.toFixed(0)} s, his own ${m.free.toFixed(0)} s; ${touches} ${keys ? 'key' : 'finger'} events; pad to be seen while it should not be: ${m.shownWhile} steps, missing: ${m.missing}${m.says.length ? `; ${m.says.join(', ')}` : ''}${errors.length ? `; ERRORS ${errors.join(' | ')}` : ''}${ok ? '' : '  <<< BAD'}`);
   await ctx.close();
