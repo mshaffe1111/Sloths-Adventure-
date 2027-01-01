@@ -1090,6 +1090,25 @@ async function walk(browser, base, save, size, devBase, kept) {
     if (!caught) missed.push("guardians' rooms: the planted small button was NOT caught: this step is broken");
   });
 
+  // THE NAME ON A BOSS'S BAR (ENG-W5G, 12-31): "GENERAL IRON-CLA..." beside "26 hits left" on a 390 px phone. Every guardian's name on it in turn, the count at its widest, at the widths phones are; and one far too long is caught
+  if (save === 'done' && devBase && size.id === 'up') await tryStep("every guardian's name on the bar", async () => {
+    await page.goto(`${devBase}/?lessons=off`); await seed(page, save); await page.goto(`${devBase}/?lessons=off`); await until('the game loaded (window.__play)', () => typeof window.__play === 'function');
+    const NAMES = [...fs.readFileSync(path.join(root, 'src', 'game', 'worldsData.ts'), 'utf8').matchAll(/bossName: '([^']+)'/g)].map((m) => m[1]), boss = IDS.levels.find((l) => l.id === '10-10'); let asked = 0, plantedCut = 0;
+    if (NAMES.length < 10 || !boss) missed.push(`boss names: ${NAMES.length} found`); else {
+      for (const w of [320, 344, 360, 375, 390, 412, 430]) {
+        await page.evaluate(() => document.fullscreenElement && document.exitFullscreen().catch(() => {})); await page.setViewportSize({ width: w, height: 844 }); await page.evaluate((id) => window.__play(id), boss.id); await opens('.boss-hud-title'); await running();
+        for (const name of [...NAMES, 'A Guardian With Far Too Long A Name For Any Phone']) {
+          await page.evaluate((name) => { const g = window.__engine, e = typeof g === 'function' ? g() : g; e.bossDef = { ...e.bossDef, name }; e.bossSig = ''; e.player.invincibleTimer = 99; }, name);
+          await until(`the bar says ${name}`, (name) => document.querySelector('.boss-hud-title')?.textContent === name, name, 3);
+          const q = await page.evaluate(() => { const t = document.querySelector('.boss-hud-title'), r = document.createRange(); r.selectNodeContents(t); const a = r.getBoundingClientRect(), c = document.querySelector('.boss-hud-count').getBoundingClientRect(), l = document.querySelector('.vh-lives .vh-nplate, .vh-lives .vh-hang')?.getBoundingClientRect(); return { cut: a.width > t.getBoundingClientRect().width, meets: a.right > c.left + 1 || (!!l && a.left < l.right - 1 && a.top < l.bottom && a.bottom > l.top) }; });
+          if (!NAMES.includes(name)) plantedCut += q.cut; else { asked++; if (q.cut || q.meets) missed.push(`the boss's bar at ${w} px: "${name}" ${q.cut ? 'is cut short' : 'touches what stands beside it'}`); }
+        }
+      }
+      console.log(`  ${asked} names asked on the boss's bar (${save} ${size.id}); planted long name: ${plantedCut === 7 ? 'caught at every width' : `NOT caught at ${7 - plantedCut}`}`); if (plantedCut !== 7) missed.push("boss names: the planted long name was NOT caught at every width: this step is broken");
+    }
+    await page.evaluate(() => document.fullscreenElement && document.exitFullscreen().catch(() => {})); await until('out of fullscreen', () => !document.fullscreenElement); await page.setViewportSize(size.viewport); await settle();
+  });
+
   // THE GOAL BOARD OF A SECOND TRY (12-31, W8-PITCH-2): from the second start of a level on, a small board stands there for a second. It was made for a number, "0/13", and 89 of 103 goals are words: they ran off its wood, 7-10's off the
   // screen, for months, and no walk ever started a level twice. Two levels are really started twice, a guardian's and another; while the board stands, every level's words of that kind are put on it and measured
   // against the wood in one breath. At the walk's size and on the smallest phone.
