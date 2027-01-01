@@ -22,10 +22,10 @@ export const WHATS_NEW: Release[] = [
   {
     version: '0.10.35',
     date: '2027-01-01',
-    title: 'Quick feet',
+    title: 'All on time',
     items: [
       'The front page fits short screens now.',
-      'Stages open a little faster. My feet hardly cool off.',
+      'A guardian\'s whole name fits on the bar now. Even the General\'s.',
       'After a guardian, everybody is on time for the talk. Even me.',
     ],
   },
