@@ -20,7 +20,7 @@ def him(n='pr-s1',ext=150):
     for A_,B_,C_ in((X(0,ya+36),X(.5,ya+30),X(1,ya+44)),(X(0,ya+70),X(.5,ya+52),X(1,ya+30)),(X(0,yb-34),X(.5,yb-26),X(1,yb-44)),(X(.05,ya+48),X(.5,ya+70),X(.97,yb-16))): ln([A_,B_,C_],4,(.66,.47,.33),.9)
     for A_,B_,C_ in((X(-.02,ya+10),X(.5,ya-4),X(1.02,ya+6)),(X(-.02,yb),X(.5,yb+10),X(1.02,yb-4))): ln([A_,B_,C_],7,(.26,.10,.04))
     d=cv2.distanceTransform((p[...,3]>.5).astype(np.uint8),cv2.DIST_L2,5); e=np.clip((7.5-d)/2,0,1)*band*(p[...,3]>0); p[...,:3]=p[...,:3]*(1-e[...,None])+np.array((.24,.07,.03))*e[...,None]; return p,claws,ext
-def her(n='mf-s1',out=(([(284,90),(300,104),(303,128),(400,110),(560,125),(560,0),(300,0),(292,60)]),([(90,190),(184,140),(180,165),(190,188),(200,205),(190,232),(110,290)])),w0=1024):
+def her(n='her',out=(([(284,90),(300,104),(303,128),(400,110),(560,125),(560,0),(300,0),(292,60)]),([(90,190),(184,140),(180,165),(190,188),(200,205),(190,232),(110,290)])),w0=1024):
     a=np.asarray(Image.open(TR+n+'.webp').convert('RGB')).astype(np.float32)/255; bg=(a.min(2)>.90)&(np.ptp(a,2)<.08); cut=np.zeros(a.shape[:2],bool)
     for q in out: cut|=reg(a.shape,q,.6)>.5
     m=~bg&~cut; l2,_=nd.label(m); m=l2==(np.bincount(l2.ravel())[1:].argmax()+1); m=nd.binary_fill_holes(m); lb,k=nd.label(bg); sz=np.bincount(lb.ravel()); e=np.unique(np.concatenate([lb[0],lb[-1],lb[:,0],lb[:,-1]]))
