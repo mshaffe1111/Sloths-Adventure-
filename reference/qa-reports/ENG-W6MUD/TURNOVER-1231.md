@@ -1,6 +1,6 @@
 # ENG-W6MUD, the turnover of Thu 12-31 (the joiner of 0.10.32, 0.10.33 and 0.10.34)
 
-**0.10.34 is frozen on 45b8da6b8c3b303f46caa4d2a8cfad302490d625** (7:55 PM ET, the lead's word) and lies on release-0.10.20 as 6a7236987c8e30326c0c5069b74b5628c537b7ca, with two papers of REL-52. All seven shares and every gate PASS: `join-0.10.34/WALK.md`. Rows: `join-0.10.34/ROWS.md`. GitHub's run: 53065588998.
+**0.10.34 is frozen on 45b8da6b8c3b303f46caa4d2a8cfad302490d625** (7:55 PM ET, the lead's word) and lies on release-0.10.20 as 6a7236987c8e30326c0c5069b74b5628c537b7ca, with two papers of REL-52. All seven shares and every gate PASS: `join-0.10.34/WALK.md`. Rows: `join-0.10.34/ROWS.md`. GitHub's run 53065588998: green, 45 of 45. It waits for Matt's merge; main stands at f0edb06f0f (0.10.32).
 
 **The next release**: `join-next/ROWS.md`. Base it on main after Matt's merge. Rows 1 and 2 lie tried together on 53e6c8f9ac; its What's New line stands in 0.10.34's list and has to move to the new version's. Row 1 waits for Matt's yes.
 

@@ -32,4 +32,4 @@
 ## Not checked
 A real phone; the sound by ear.
 
-The release's head: 6a7236987c8e30326c0c5069b74b5628c537b7ca (release-0.10.20) = this hash and two papers of REL-52. GitHub's full run on it: 53065588998, end about 8:45 PM.
+The release's head: 6a7236987c8e30326c0c5069b74b5628c537b7ca (release-0.10.20) = this hash and two papers of REL-52. GitHub's full run on it, 53065588998: GREEN, 45 of 45 jobs (read at 8:50 PM ET).
