@@ -20,6 +20,20 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.34',
+    date: '2027-01-01',
+    title: 'Lunch is served',
+    items: [
+      '6-10 is new! The Marsh Reaver wants lunch. He keeps looking at my feet.',
+      'He gets fruit, not fists. He has a spear, and good manners.',
+      'That was the last one. Every stage of my trip is ready now!',
+      'Guardians move smoothly now. No more hopping from one pose to the next.',
+      '5-3: the cookies wear a crack and a bite, so I know before I step.',
+      'The butler and the little eagles had holes in them. All patched.',
+      '9-5: Dot knows two ways to say it now. The second one helped me!',
+    ],
+  },
+  {
     version: '0.10.33',
     date: '2026-12-31',
     title: 'Ready, set, go',
