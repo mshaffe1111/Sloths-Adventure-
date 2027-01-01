@@ -1,7 +1,8 @@
-# ENG-W5H: turnover (Thu 12-31, 5:40 PM ET)
+# ENG-W5H: turnover (Thu 12-31, 7:55 PM ET)
 
 **THE GUARDIANS' HEAD for the release after 0.10.32 (5:40 PM ET): bf5f992778e3cf62528a883a7c604af9fd89b919** on ENG-W6MUD's 89d4e7a246: the jump test, all cures of the jumps, 9-10's newer end, his head that turns in a blink, one draw check red cured (9-10's edge strips). Told to the lead and ENG-W6MUD. TAKEN for 0.10.34. With 6-10 (0e95b1d999) on top, to which Matt said yes (the lead, 6:27 PM): f4e23c18a05d1de95dd8056f7c6b3743014ce49e; its jump test, fair, stubborn, draw check and film are clean; not run on it: clip check, suite.
-**Next step:** the suite's end on 01ffd9d622; then the lead's word.
+**0.10.34 is frozen on 45b8da6b8c (ENG-W6MUD, 7:55 PM ET), all of the above in it.** Paint check on it: three parts PASS. Suite without gen2 on 01ffd9d622: 10,903 of 10,903.
+**Next step:** nothing open of mine; the lead's word.
 
 **The jump test is made:** 20604849e0 on 98ec656143 (`src/game/guardianJumps.test.ts`, `seenThings.ts`, the list `guardianJumps.known.json`, one line in knowncheck.mjs). Red on 6-10's 41986cc68c, green on 3696f9ca7f. What it finds in the seven going out: `reference/qa-reports/ENG-W5H/guardians-film/jumps/README.md`. CURED since, for the release after 0.10.32: 5-10, 2-10, S-1, 1-10 by me (5bfc9d9ade, 382cbf0403, 975414d464, 8bdb307f9b on 371e64e0cf), 4-10 by ENG-W5G, 9-10 by ENG-W5F; all together d739edc3b3; pictures in `jumps/cured/`. Still to do at the next touch of guardianJumps.test.ts: say in its head that it does not know what lies covered (ENG-W5F, 12-31). Who cures one takes its line off the list. My "all seven clean" below was true round his head only.
 
