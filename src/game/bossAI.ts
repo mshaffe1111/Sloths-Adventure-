@@ -276,7 +276,7 @@ export interface BossDef {
    * listed here uses `weak`.
    */
   weakByMove?: Record<string, { dx: number; dy: number; w: number; h: number }>;
-  /** what the clang says when a blow lands anywhere but the weak point (the default sends you up, which is wrong for a low head) */
+  /** what a blow on his hide says while the weak point is covered (the default sends you up, which is wrong for a low head); while it glows, aimWords says it */
   aimText?: string;
   /** the fenced arena is this wide (the usual 1,080 is too small for a giant) */
   arenaW?: number;
@@ -309,6 +309,8 @@ export interface BossDef {
   /** the opening is announced: the weak point warms up in the attack's last moments, a chime and a NOW! when it opens, and it flickers
    *  as it closes (bossArt.ts, engine.ts; the fairness pass: bossFair.test.ts) */
   openCue?: boolean;
+  /** ... on Easy only (the engine turns openCue on for it there): with it an opening lasts EASY_OPEN_MUL times as long. On Normal nothing of him changes */
+  easyCue?: boolean;
   /** seconds he waits after the entrance before his first move (0.8 when unset): time to read Dot's first tip */
   firstIdle?: number;
   /** the guide's lines for this fight: at the start, and at each new phase (said once per device) */
@@ -388,6 +390,11 @@ export const FIRST_TELL_MUL = 2.2;
 
 /** Easy (difficulty.ts): every opening lasts this many times as long */
 export const EASY_OPEN_MUL = 1.25;
+
+/** a shout over a blow that did nothing: the same words not again for so long (s: about one turn of a boss), and how long they stand to be read (s) */
+export const AIM = { every: 4, life: 2, /** this near the ring's end a fist on the ground still reaches it (px over his feet: fight.ts, the hook's top) */ reach: 62 } as const;
+/** what a blow on his hide says while `spot` glows, struck by one whose feet are at `feet` (the floor, when he is in the air): only where it takes a jump is he told to jump */
+export const aimWords = (spot: { y: number; h: number }, feet: number): string => (feet - (spot.y + spot.h) > AIM.reach ? 'JUMP AT THE GLOW!' : 'HIT THE GLOW!');
 
 /** seconds left in the opening (0 when it is not open) */
 export function openLeft(b: BossEntity, def: BossDef, openMul = 1): number {
