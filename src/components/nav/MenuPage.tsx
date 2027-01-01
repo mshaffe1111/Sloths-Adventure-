@@ -127,10 +127,12 @@ export function MenuPage<T extends string = string>(p: MenuPageProps<T>): React.
 }
 
 /** the small painted picture a short page ends in: one of our own objects, big, and whoever sits on it */
+/** the chest at its full size (ART-W6, 1-1-2027; the icon is 96 px) */
+const CHEST_URL = new URL('../../assets/ui/chest.webp', import.meta.url).href;
 export const Vignette: React.FC<{ icon?: AnyIcon; children?: React.ReactNode }> = ({ icon, children }) => (
   <div className="mf-vign" aria-hidden="true">
     <div className="mf-vign-in">
-      {icon && <PaintedIcon name={paint(icon)} size={160} />}
+      {icon === 'save' ? <img className="pic" src={CHEST_URL} width={160} height={160} alt="" draggable={false} /> : icon && <PaintedIcon name={paint(icon)} size={160} />}
       {children}
     </div>
   </div>

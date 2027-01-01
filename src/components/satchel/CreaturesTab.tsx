@@ -6,7 +6,6 @@ import { GONE } from '../../game/journalMet.ts';
 import { guardianTip } from '../../game/bossCardLines.ts';
 import { loreFor } from '../../game/creatureLore.ts';
 import { CreaturePic } from '../CreaturePic.tsx';
-import { CREATURE_ART } from '../../game/creatureArt.ts';
 import { friendMet, friendsShown } from '../../game/people.ts';
 import { Jump } from '../nav/Jump.tsx';
 import { PaintedIcon } from '../icons/PaintedIcon.tsx';
@@ -29,9 +28,6 @@ export const cardWorld = (w: number): React.CSSProperties | undefined => {
  * fight, like the Harpy Eagle) a "Settled ×0" reads like a failure, so it shows the same "met" tick as the others (lead, 2026-11-01).
  */
 export const predatorFoot = (kills: number): React.ReactNode => (kills > 0 ? `Settled ×${kills}` : <TextGlyph name="check" size={16} label="Met" />);
-
-/** the card's painted picture; a paw where there is none yet (creatureArt.ts: none may ship without one, journal.test.ts) */
-const Pic: React.FC<{ id: string; w: number; h: number; locked?: boolean }> = (p) => (CREATURE_ART[p.id] ? <CreaturePic {...p} /> : <PaintedIcon name="paw" size={Math.min(64, p.h * 0.7)} style={p.locked ? { opacity: 0.4 } : undefined} />);
 
 interface Card {
   id: string;
@@ -111,7 +107,7 @@ export const CreaturesTab: React.FC<{ store: BadgeStore; levels: LevelRecord[]; 
                   onKeyDown={c.met ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(c); } } : undefined}
                 >
                   <div className="tr-cpic" style={cardWorld(c.world)}>
-                    <Pic id={c.art} w={120} h={74} locked={!c.met} />
+                    <CreaturePic id={c.art} w={120} h={74} locked={!c.met} />
                   </div>
                   <div className="tr-cn">{c.met ? c.name : '???'}</div>
                   <div className="tr-ct">{c.met ? c.tip : locked(c)}</div>
@@ -136,7 +132,7 @@ export const CreaturesTab: React.FC<{ store: BadgeStore; levels: LevelRecord[]; 
       {open && (
         <SatchelPopup title={open.story ? 'Friend' : 'Creature'} label={open.name} onClose={() => setOpen(null)} className="cr-pop">
           <div className="cr-pic" style={cardWorld(open.world)}>
-            <Pic id={open.art} w={300} h={156} />
+            <CreaturePic id={open.art} w={300} h={156} />
           </div>
           <h2 className="st-name">{open.name}</h2>
           <div className="cr-from">{open.from ?? `World ${open.world}`}</div>

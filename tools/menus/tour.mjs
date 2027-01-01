@@ -45,6 +45,7 @@ function more() {
   // (the card that is really on top is the one a finger in the middle of the screen would touch, not the last one in the page's own order)
   const CARD = '.nv-scrim, .mf-scrim, .pm-scrim, .ui-scrim, .clr-scrim, .tr-screen, [role=dialog]', hit = document.elementFromPoint(W / 2, H / 2);
   const top = hit?.closest('.nv-scrim, .mf-scrim, .pm-scrim, .ui-scrim, .clr-scrim') ?? hit?.closest(CARD) ?? [...document.querySelectorAll(CARD)].filter(on).pop() ?? document.body;
+  document.querySelector('[data-tour-top]')?.removeAttribute('data-tour-top'); top.setAttribute('data-tour-top', '');
   const word = (e) => (e.getAttribute('aria-label') || e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 60);
   const small = new Map();
   for (const e of top.querySelectorAll('*')) { if (e.closest('svg,script,style') || ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || !on(e)) continue; const f = parseFloat(getComputedStyle(e).fontSize); if (f < 13.9) { const k = `${f}px .${[...e.classList].join('.') || e.tagName.toLowerCase()}`; if (!small.has(k)) small.set(k, word(e)); } }
@@ -74,7 +75,7 @@ async function walk(save, way, which) {
   };
   const shot = async (name) => {
     await still(); const ask = async (tag) => {
-      const f = await p.evaluate(`(${audit})({ minTap: 48, insets: { top: 0, bottom: 0, left: 0, right: 0 } })`), m = await p.evaluate(more), file = `${String(n).padStart(3, '0')}-${name.replace(/[^\w]+/g, '-')}${tag}.jpg`;
+      const m = await p.evaluate(more), /* (the card on top alone: what lies dimmed under it has its own turn) */ f = await p.evaluate(`(${audit})({ minTap: 48, insets: { top: 0, bottom: 0, left: 0, right: 0 }, scope: '[data-tour-top]' })`), file = `${String(n).padStart(3, '0')}-${name.replace(/[^\w]+/g, '-')}${tag}.jpg`;
       if (PICS) await p.screenshot({ path: path.join(dir, file), type: 'jpeg', quality: 80 }); return { file, faults: [...f.map(({ kind, sel, text, detail }) => ({ kind, sel, text, detail })), ...m.faults], buttons: m.buttons };
     };
     n++; const a = await ask(''); const ended = await p.evaluate(() => { let k = 0; for (const e of document.querySelectorAll('*')) { const s = getComputedStyle(e); if (/auto|scroll/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 4 && e.clientHeight > 40) { e.scrollTop = 1e6; k = Math.max(k, +(e.scrollHeight / e.clientHeight).toFixed(1)); } if (/auto|scroll/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 4) { e.scrollLeft = 1e6; k = Math.max(k, 1); } } return k; });

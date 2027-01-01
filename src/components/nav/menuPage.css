@@ -66,7 +66,7 @@
   .mf-card.mf-tabbed.mf-footpage { grid-template: "tabs body" minmax(0, 1fr) "tabs foot" auto / 176px minmax(0, 1fr); }
   .mf-scrim:has(.mf-peek) { padding-top: calc(max(4px, env(safe-area-inset-top, 0px)) + 30px); } .mf-peek { zoom: .55; }
   .mf-foot { gap: 6px; flex-wrap: wrap; }
-  .mf-foot > * { min-height: 48px; font-size: 17px; padding: 0 8px; }
+  .mf-card .mf-foot > * { min-height: 48px; font-size: 17px; padding: 0 8px; }
   .mf-tabbed:not(.mf-footpage) .mf-foot > * { flex: 1 0 100%; }
   /* (one answer fits under five tabs: the other one is what the X does) */
   .mf-tabbed .mf-foot > .st-home ~ .pm-go { display: none; }
@@ -86,7 +86,7 @@
 .mf-page .pm-seg button.on { color: #fff4d8; box-shadow: none; background: var(--gx-wood-grain), linear-gradient(180deg, #6cc04f, #3a8a2e); }
 .mf-page .pm-row { grid-template-columns: 62px 1fr 38px; font-size: 16px; }
 .mf-page .pm-row:has(#touch-sens) { grid-template-columns: 84px 1fr 46px; }
-.mf-page .title-credit-btn { min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; justify-content: center; margin: -14px 0; }
+.mf-page .title-credit-btn { min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; justify-content: center; margin: 0; }
 .mf-page .st-row-t, .mf-page .st-row-t small { overflow: visible; }
 .mf-page .st-pg span { font-size: 14px; }
 .mf-page .pm-vol { height: 52px; }
@@ -185,6 +185,7 @@
   .mf-page .pm-two .pm-tile small { font-size: 14px; line-height: 1.08; letter-spacing: -.01em; }
   .mf-page .pm-vol { height: 48px; } .mf-page .pm-skills { padding: 7px 10px; }
 }
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 799px) { .mf-page .pm-two { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } .mf-page .pm-two .pm-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mf-page .pm-two .pm-tile small { -webkit-line-clamp: 3; } .mf-page .pm-two .pm-tile { min-height: 62px; } }
 /* what makes no sense here and now is there, pale, with why */
 .st-why { margin: 8px 2px 0; font: 600 15px/1.4 var(--font-ui); color: #8a3b10; }
 .mf-page .st-btn:disabled, .mf-page .ui-btn:disabled, .mf-foot .ui-btn:disabled { filter: saturate(.25) brightness(1.15); opacity: .55; cursor: default; }
