@@ -2,7 +2,7 @@
 
 From the lead's list of Thu 12-31, 5:18 PM ET. THE LIST CLOSES AT 7:45 PM, the frozen hash at 8:15 PM, all checks by 9:45 PM: ready for Matt's merge around midnight (PLAN.md). **Base: 0.10.33's head 25a3da6bb8ed94fbce658e37c8134857560e30f1** (REL-52, 6:46 PM; row 7 is not in it and stays here). The hashes in the table before it lay on b835634e8c, the same lines.
 
-**The join now: cd6b8560d35a551c746e9f88060832d71909402a** (6-10 on top of a6f7deb83241871dfa84d20cf83ac6d4df116c6a, which is rows 1 to 4, 6 to 10 and 12 on that base; line for line what was tried on 89d4e7a246, and row 7). One more clash on the way: the list of test times, REL-52's numbers with ENG-W5T's two new lines.
+**The join now: 813ba9d531d3aed1fbdbbbb57d3a0704e8ff171a** (6-10 on top of a6f7deb83241871dfa84d20cf83ac6d4df116c6a, which is rows 1 to 4, 6 to 10 and 12 on that base; line for line what was tried on 89d4e7a246, and row 7). One more clash on the way: the list of test times, REL-52's numbers with ENG-W5T's two new lines.
 
 | # | Who | Hash | What | State |
 |---|---|---|---|---|
@@ -22,6 +22,7 @@ From the lead's list of Thu 12-31, 5:18 PM ET. THE LIST CLOSES AT 7:45 PM, the f
 | 13 | ART-W6 | fc30486ddedc5a6e5bb27e1869c44556e248df00 | the satchel cards cut again, the eagle and the butler whole; closes ART-W6 for good | IN, no clash, on 6-10's card picture: if 6-10 ever comes out, this one comes out with it and is cut again |
 | 14 | ENG-W6MUD | afd1d99a6a72de1c11714e6dba653586840e2158 | bossHands.test: 6-10 is no longer fought by the old hand; each of the ten tenth levels is played by exactly one hand | IN on the lead's yes; shown to fail on none and on two |
 | 15 | ENG-W6MUD | cd6b8560d35a551c746e9f88060832d71909402a | 6-10's lists: four pictures no level asks for any more leave stageFiles.json, his noon plate is named as paint in greenknown.json | IN; file list and green check were red on 6-10, PASS with it |
+| 16 | ENG-W6MUD | 813ba9d531d3aed1fbdbbbb57d3a0704e8ff171a | the 18 seed lists under the new stamp 9f4471f1cd99 | IN; 18 of 18 files differ by the one stamp and nothing else. WHO MOVED IT: row 1's second commit (to 7ffe18f7ff39), then 6-10 |
 
 ## Tried before the base was here
 Tried head of 1, 2, 3 on 89d4e7a246: 02702f63359701ec50900cb53173554fc49f7003 (types clean; its 236 touched test files run to the end, none red).
