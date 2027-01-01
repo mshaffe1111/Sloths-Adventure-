@@ -390,7 +390,7 @@ async function open() {
   const kit = Promise.all([...new Set([...ui.querySelectorAll<HTMLElement>('i[data-pic]')].map((i) => i.dataset.pic!))].map(pic));
   stands = true; const two = Promise.resolve(drawPair());
   await soonest(Promise.all([kit, fonts]), 9000); dress(ui); ui.classList.add('in'); await soonest(two, 4000); in_(0.16);
-  asking = performance.now(); people(); await soonest(Promise.all([...figs.keys()].map((k) => cuts.get(pieceOf(k))?.p)), 12000); in_(0.26);
+  asking = performance.now(); people(); /* (the whole picture before the game: its 4 MB would share the line with it, and it stood complete at 6.5 s and not at 4, 1-1) */ await soonest(Promise.all([...[...figs.keys()].map(pieceOf), ...[...airs.values()].map((cv) => cv.dataset.t!.split('|')[3])].map((k) => cuts.get(k)?.p)), 12000); in_(0.26);
   if (!reduced) for (let i = 0; i < 9; i++) el('i', '', flies).style.animationDelay = `${-i * 1.7}s`; place(true);
   game();
 }
