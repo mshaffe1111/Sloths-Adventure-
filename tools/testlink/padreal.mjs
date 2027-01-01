@@ -42,7 +42,9 @@ const play = ([keys, id]) => {
       const hand = window.__hands.hand95(e, f, window.__hands.tower95('normal'), 'sure', rnd); let fell = 0;
       for (;;) {
         for (const q of f.log.splice(0)) if (q.what === 'caught' || q.what === 'burn') { m.says.push(`lost on wall ${f.k + 1}`); hand.lost(m.t); }
-        const r = f.roads[f.walk ? f.k + 1 : f.k]; if (r && r.fell > fell) m.says.push(`fell on road ${f.k + 1}`); fell = r?.fell ?? 0; m.at = `${f.on ? 'wall' : 'road'} ${(f.walk ? f.k + 1 : f.k) + 1}, x ${Math.round(p.x)}`;
+        const r = f.roads[f.walk ? f.k + 1 : f.k]; const down = !!r && r.fell > fell; fell = r?.fell ?? 0;
+        // (set back with the thumb still down he stands till it is lifted: Dot says so)
+        if (down) { m.says.push(`fell on road ${f.k + 1}`); hand.lost(m.t); feet({}); for (const t = m.t; m.t - t < 1.2; ) yield; } m.at = `${f.on ? 'wall' : 'road'} ${(f.walk ? f.k + 1 : f.k) + 1}, x ${Math.round(p.x)}`;
         if (!Number.isNaN(f.over)) { feet({}); yield; continue; }
         const q = f.lift ? {} : hand.next(m.t); if (q.flick) yield* flick(q.flick); else feet(f.on || f.lift ? {} : q.pad ?? {}); yield;
       }
@@ -104,7 +106,7 @@ for (const id of ids) for (const [name, width, height] of [['upright', 390, 844]
     m = await say(); const k = `${m.was ? 'owned' : 'free'}`; if (m.pad && m.since > 0.5 && (seen[k] = (seen[k] ?? 0) + 1) <= 2) await shot(`${k}${seen[k]}`);
     if (m.done || m.stuck || m.t > most || Date.now() - t0 > most * 2500) break;
     if (!changed && m.t > change) {
-      await page.evaluate(() => { window.__m.rest = true; }); await page.waitForTimeout(150); await shot('before-the-change'); 
+      await page.evaluate(() => { window.__m.rest = true; }); for (let i = 0; i < 100 && (i < 3 || held.size); i++) await page.waitForTimeout(50); /* (a tap beside a finger that still lies there is no tap to the browser) */ await queue; await page.waitForTimeout(700); /* (nor is one right after a flick: Chrome makes no click of it now and then) */ if (held.size) console.log(`  a finger still lies there: ${held.size}`); await shot('before-the-change'); 
       await page.locator('[aria-label^="Settings (pauses"]:visible').first().tap(); await page.waitForTimeout(700); await page.locator('[role="tab"]').nth(1).tap(); await page.waitForTimeout(500);
       await page.getByRole('button', { name: 'Pad', exact: true }).first().tap(); await page.waitForTimeout(300); await shot('pad-picked'); await page.locator('button.pm-go:visible').first().tap(); await page.waitForTimeout(900); m = await say(); console.log(`  ${id} ${name}: Pad picked in mid-stage, at ${m.at}; the pad is ${m.pad ? 'there' : 'NOT THERE'}`); if (!m.pad) bad++; changed = true; await shot('after-the-change'); await page.evaluate(() => { window.__m.rest = false; });
     }
