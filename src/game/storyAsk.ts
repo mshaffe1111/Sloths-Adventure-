@@ -1,6 +1,6 @@
 /**
  * WHAT A STORY'S PICTURES ASK FOR, from picture `idx` on, a few ahead (StoryPlayer.tsx). In a place of its own since 1-1 (ENG-STEPFOOT): a level that ends in a talk fetches the talk's pictures while he plays (stageFiles.json), and what those are is
- * asked here, by the very question the talk asks (tools/inspect/waitedFor.ts, the talk after), not written down a second time. The cast that is in every story is storyArt.ts warmStoryCast
+ * asked here, by the very question the talk asks (tools/inspect/waitedFor.ts, the talk after), not written down a second time. Who of the cast is in it: storyArt.ts warmStoryCast (storyCast.ts)
  */
 import type { StoryPanel } from './story.ts';
 import { withWorldPlate } from './plateData.ts';

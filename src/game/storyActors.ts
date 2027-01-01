@@ -379,8 +379,8 @@ export function listGait(frames: string[]): string | undefined {
 
 /** what a painted character gives the story engine (Pokey: heroStory.ts, Meeca: jennifurSprite.ts) */
 export interface StoryCharacter {
-  /** the painted art is loaded and on */
-  ready(): boolean;
+  /** the page of the story paintings a frame is on (storyHd.ts), undefined when it has none */
+  page(frame: string): string | undefined;
   moods: Record<string, MoodSpec>;
   gaits: Record<string, GaitSpec>;
   /** the frame a name stands for (a painted frame of this character, an old name, a standard name), or undefined when there is none */
@@ -423,6 +423,25 @@ export interface ActorInput {
   seq?: PoseKey[];
   facing?: 1 | -1;
   scale?: number;
+}
+
+/** every frame showActor below may show of a character in one picture, whatever the moment: what has to be there before it is drawn (storyCast.ts; ENG-W6LEAF, 1-1) */
+export function framesOf(ch: Pick<StoryCharacter, 'moods' | 'gaits' | 'resolve' | 'rest'>, a: ActorInput, defaultMood?: string): string[] {
+  const own = a.mood ?? a.pose ?? defaultMood ?? ch.rest, moves = asMoves(a.move), seq = a.seq ?? [], out = new Set<string>();
+  const gait = (k: string) => { for (const f of ch.gaits[k]?.frames ?? []) out.add(f.name); };
+  /** standing (a mood that is a gait idles then), and doing it where it stands (that one marches) */
+  const stands = (m: string) => { for (const s of (ch.moods[ch.gaits[m] ? ch.rest : m] ?? ch.moods[ch.rest]).steps) out.add(s[0]); }, does = (m: string) => { if (ch.gaits[m]) gait(m); else stands(m); };
+  for (const k of seq) {
+    if (k.mood) does(k.mood);
+    for (const f of [k.frame ?? []].flat()) out.add(ch.resolve(f) ?? ch.moods[ch.rest].steps[0][0]);
+    if (Array.isArray(k.frame) && k.dx !== undefined) { gait('walk'); gait('run'); stands(own); }
+  }
+  // (the timeline says nothing, or not all the time: what its moves say, and where there are none its own mood)
+  if (seq.length && seq.every((k) => k.frame !== undefined || k.mood !== undefined)) return [...out];
+  if (!moves.length) does(own);
+  if (moves.length && (moves[0].at ?? 0) > 0) stands(own);
+  for (const m of moves) { if (m.gait && m.gait !== 'auto') gait(m.gait); else if (ch.gaits[own]) gait(own); else { gait('walk'); gait('run'); } stands(m.then ?? own); }
+  return [...out];
 }
 
 /**
