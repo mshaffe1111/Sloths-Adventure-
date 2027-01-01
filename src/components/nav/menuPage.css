@@ -210,7 +210,7 @@
 
 /* ───────── how to play ───────── */
 .jr-top { display: flex; align-items: center; gap: 10px; font: 700 14.5px var(--font-ui); color: #5f4020; white-space: nowrap; }
-@media (orientation: landscape) and (max-height: 560px) { .jr-top { padding-right: 24px; } }
+@media (orientation: landscape) and (max-height: 560px) { .jr-top { padding-right: 36px; } }
 .jr-top .jr-bar { flex: 1; width: auto; min-width: 30px; height: 11px; }
 .mf-page .jr-grid { grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); }
 .mf-page .jr-tile.locked .jr-tile-name { font-size: 14px; }
