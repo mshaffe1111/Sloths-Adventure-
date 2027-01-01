@@ -54,6 +54,10 @@ const from = (im: unknown): Iterable<string> => (im instanceof Pic ? (im.src && 
 /** the screen itself; and how far he was from where he begins (px; 0: he only stands there) as each picture came onto it, by way of whatever it was cut into */
 let screen: object | null = null, far = 0;
 const seen = new Map<string, number>();
+/** would it say anything new: a picture not seen yet, or not so near */
+const news = (im: unknown): boolean => { if (closed) for (const f of from(im)) if (far < (seen.get(f) ?? Infinity)) return true; return false; };
+/** how big the screen is now: the game's own canvas, once there is one */
+let glass = (): { width: number; height: number } => screen as { width: number; height: number };
 function paint(on: object, im: unknown): void {
   const fs = from(im); if (on === screen) { for (const f of fs) if (closed && far < (seen.get(f) ?? Infinity)) seen.set(f, far); return; }
   let q = madeOf.get(on); for (const f of fs) { if (!q) madeOf.set(on, (q = new Set())); q.add(f); }
@@ -71,9 +75,11 @@ function surface(canvas: object): unknown {
     save: () => { kept.push(m); }, restore: () => { m = kept.pop() ?? m; }, translate: (x: number, y: number) => by([1, 0, 0, 1, x, y]), scale: (x: number, y: number) => by([x, 0, 0, y, 0, 0]), rotate: (t: number) => by([Math.cos(t), Math.sin(t), -Math.sin(t), Math.cos(t), 0, 0]), transform: (...q: Mat) => by(q),
     createLinearGradient: () => grad, createRadialGradient: () => grad, createConicGradient: () => grad,
     createPattern: (im: unknown) => { note(im); return carry({ setTransform() { /* */ } }, im); }, getImageData: (_x: number, _y: number, w: number, h: number) => carry(pixels(w, h), canvas), putImageData: (d: unknown) => paint(canvas, d), createImageData: (w: number, h: number) => pixels(w, h),
-    drawImage: (im: unknown) => { note(im); const how = String(own.get('globalCompositeOperation')); if (!how.startsWith('destination-in') && how !== 'destination-out') paint(canvas, im); }, // (what only masks shows nothing of itself: World 6's hour is laid through one scratch canvas, and every square of ground seemed to have the kit in it)
+    drawImage: (im: unknown, ...q: number[]) => { note(im); if (canvas === screen && !(news(im) && onIt(im, q))) return; const how = String(own.get('globalCompositeOperation')); if (!how.startsWith('destination-in') && how !== 'destination-out') paint(canvas, im); }, // (what only masks shows nothing of itself: World 6's hour is laid through one scratch canvas, and every square of ground seemed to have the kit in it)
     clearRect: (x: number, y: number, w: number, h: number) => { const c = canvas as { width: number; height: number }; if (x <= 0 && y <= 0 && w >= c.width && h >= c.height) madeOf.delete(canvas); }, isPointInPath: () => false, getLineDash: () => [], getContextAttributes: () => ({}),
   };
+  /** does it touch the screen at all? What is drawn beside it, in the margin a piece leaves for itself, nobody sees: 3-3's frog on Easy, 1306 px across a screen of 844, stood in the first view that way, and a search of minutes went after it in every run */
+  const onIt = (im: unknown, q: number[]): boolean => { const o = im as { width?: number; height?: number }, [x, y, w = o.width ?? 0, h = o.height ?? 0] = q.length >= 8 ? q.slice(4) : q, X = [x, x + w].flatMap((a) => [y, y + h].map((b) => m[0] * a + m[2] * b + m[4])), Y = [x, x + w].flatMap((a) => [y, y + h].map((b) => m[1] * a + m[3] * b + m[5])), S = glass(); return !(Math.max(...X) < 0 || Math.max(...Y) < 0 || Math.min(...X) > S.width || Math.min(...Y) > S.height); };
   const nop = () => undefined;
   return new Proxy({}, { get: (_t, k) => (own.has(k) ? own.get(k) : fns[k as string] ?? nop), set: (_t, k, v) => { if ((k === 'fillStyle' || k === 'strokeStyle') && v && typeof v === 'object') paint(canvas, v); own.set(k, v); return true; }, has: () => true });
 }
@@ -97,7 +103,7 @@ const { setDifficulty } = await import('../../src/game/difficulty.ts'); setDiffi
 const { RealPlay, levelConfig } = await import('../../src/game/realPlay.ts');
 const { preloadStage } = await import('../../src/game/stagePreload.ts'), { readyBuiltStage } = await import('../../src/game/stageReady.ts'), { headlessCanvas } = await import('../../src/game/headlessDom.ts');
 const { THORNBARK_LEVEL } = await import('../../src/game/secret.ts'), cfg = id === THORNBARK_LEVEL.id ? THORNBARK_LEVEL : levelConfig(id), canvas = headlessCanvas(), only = !!process.env.ONLY;
-if (only) { const { readLists } = await import('../perf/anyLayout.ts'), { rankOf } = await import('../../src/game/fileRank.ts'), L = readLists(), q = L.levels[id]; for (const i of q.slice(0, 3).flat()) if (!(q[3] ?? []).includes(i) && rankOf(L.files[i]) > 0) never.add(L.files[i]); for (const f of process.env.ONLY!.split(',')) never.delete(f); }
+if (only) { const { readLists } = await import('../perf/anyLayout.ts'), { rankOf } = await import('../../src/game/fileRank.ts'), L = readLists(), q = L.levels[id]; for (const i of q.slice(0, 3).flat()) if ((!(q[3] ?? []).includes(i) || process.env.UNFIRST === L.files[i] /* (the counter-test: as if it were not fetched first) */) && rankOf(L.files[i]) > 0) never.add(L.files[i]); for (const f of process.env.ONLY!.split(',')) never.delete(f); }
 where = 'preload'; await preloadStage(cfg, canvas, () => false, 400);
 where = 'built'; const r = new RealPlay(id, +roll, cfg), e = r.e as unknown as { canvas: { getBoundingClientRect(): object }; resizeCanvas(): void; render(): void; builtStage(): unknown; platforms: Array<{ x: number; y: number; width: number; type?: string; broken?: boolean }>; lives: number; player: { hp: number } };
 /** a play that is LOOKED at: RealPlay leaves out what only paints, the camera too, for speed. Without it the view stood at the start of the level all the way, and every floor was drawn as seen from there (ENG-STEPFOOT, 12-30) */
@@ -105,14 +111,14 @@ const SEEN = ['updateCamera', 'spawnSparkBurst', 'spawnJumpDust'];
 const looked = (q: { e: unknown }) => { const o = q.e as Record<string, unknown>; for (const m of SEEN) if (Object.hasOwn(o, m) && typeof Object.getPrototypeOf(o)[m] === 'function') delete o[m]; };
 /** the view cut to where he is, as at a flag */
 const cut = (q: { p: { x: number; y: number }; e: unknown }) => { const c = (q.e as { camera: { x: number; y: number; targetX: number; targetY: number; viewportWidth: number; viewportHeight: number } }).camera; c.x = c.targetX = Math.max(0, q.p.x - c.viewportWidth * 0.4); c.y = c.targetY = q.p.y - c.viewportHeight * 0.62; };
-looked(r); let away = 0;
+looked(r); let away = 0; glass = () => (r.e as unknown as { canvas: { width: number; height: number } }).canvas;
 const why = new Map<string, number>(); let threw = '', bad = 0, frames = 0;
 const turn = (q: typeof e, up: boolean) => { const [width, height] = up ? [390, 844] : [844, 390]; Object.assign(g.window, { innerWidth: width, innerHeight: height }); q.canvas.getBoundingClientRect = () => ({ width, height, left: 0, top: 0 }); q.resizeCanvas(); };
 turn(e, setting === 'normal');
 const draw = () => { frames++; try { e.render(); } catch (q) { bad++; const at = String((q as Error).stack).split('\n').slice(0, 2).join(' | '); why.set(at, (why.get(at) ?? 0) + 1); threw ||= String((q as Error).stack).split('\n').slice(0, 3).join(' | '); } };
 /** all that may come is in, and nothing more is asked for */
 const quiet = async () => { for (let still = 0, n = -1; still < 12;) { await new Promise((ok) => setTimeout(ok, 60)); still = coming.size || asked.size !== n ? 0 : still + 1; n = asked.size; } };
-await Promise.race([readyBuiltStage(cfg, e as never, canvas, () => false, performance.now() + 4000), ...(only ? [quiet()] : [])]);
+await Promise.race([readyBuiltStage(cfg, e as never, canvas, () => false, performance.now() + 4000), ...(only ? [quiet().then(draw).then(quiet)] : [])]); /* (the game draws a frame under its card every second while it waits, pictureHold.ts: what stands at the very edge of the view is asked for then, and not only in play, when the view has drawn in and it is out of it again: 9-3's leaves, 3-3's frog) */
 const open = [...coming]; await new Promise((ok) => setTimeout(ok, 50 + TRAVELS));
 for (const f of (process.env.UNASK ?? '').split(',')) asked.delete(f); // (the counter-test: as if nobody had asked for it)
 closed = true; const n0 = asked.size;
