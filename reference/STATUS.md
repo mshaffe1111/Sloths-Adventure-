@@ -25,6 +25,13 @@ Running: ENG-W9FIRE (table leg, then plays, list, page check), ENG-W6LEAF (9-1's
 | ART-W6 | list for 9-6 and 9-7, then paints; no Hugging Face without my word | 10:50 AM |
 | W8-PITCH-1 | 9-10 the Magma Drake on one page | 11:40 AM |
 
+## 4:13 PM, Fri 1-1: 0.10.35 MERGED (PR #111, 4:06 PM), website still building
+- main 85371ac5ba6004e7ba04c5ce083f2701ab587cd0 = the tested tree. APK v0.10.35-79 built, downloaded, sha256 as GitHub's, whole, sent to Matt as sloths-adventure-0.10.35.apk. Test link version 1798837863-ebe7 (9-3 played on it to the exit by the lead's hand, 146 s). Publish run 53199694375 in progress (about 4:55); then check the gh-pages message "Publish 85371ac" and the pages build. No candidate run until then.
+- ART-W6 0a30efab3f: hands, feet, paw, hanging cured, LOOKED AT; sent back: Meeca's grip reads as a fork, king's jaw cut sideways, his neck see-through upright. Then 6 to 11.
+- FRONT f39e46ec2ca59e4d9a36a635e955da03a8b5ae0a: the group on the real page, eight sizes and four players LOOKED AT: good; dragon and giant melt together sideways. Full round of checks only on the hash with the new layers. Painting whole at 3.4 s on the poor line.
+- ENG-W6LEAF: Flicker over the face in seven stories, the Queen under SKIP after 5-10: ENG-STEPFOOT's one rule cures both, on 51b6527326; then ENG-W6BASKET's log at 6-10 = final story hash.
+- At the join of 0.10.36 main 85371ac5ba has to be in (build.py refuses else).
+
 ## 4:04 PM, Fri 1-1: the one story hash; the pause leaf; who joins
 - ONE STORY HASH: 51b652732675ef1d9243be4db959dddcbf0e997d (t-eng-w6basket, not its tip). Both sheets of 18 talks LOOKED AT: whole, standing. Left: Pokey on open water at 6-10 (gets a log or raft), then ENG-STEPFOOT's Flicker commit: a final hash comes.
 - Pause leaf cured (ENG-W6MUD 76d5b64613, local, last counts to come): with the walking thumb down 36 of 36 lost before, 0 of 44 after. MENUS puts tapLift.ts into the open page's buttons too.
