@@ -1,12 +1,16 @@
 import React from 'react';
-import { Sliders, COARSE } from './PauseMenu.tsx';
-import { ControlsSetting, ShakeSetting, FullscreenSetting, AssistSetting, WaysideToggle, HapticsToggle, PerfToggle, DifficultySetting } from './menuParts.tsx';
-import { MenuTile, SoundSetting } from './MenuFrame.tsx';
-import { UpdateLink } from './UpdateControls.tsx';
+import { Sliders } from './Sliders.tsx';
+import { COARSE, DotHelpSetting, ControlsSetting, ShakeSetting, FullscreenSetting, AssistSetting, WaysideToggle, HapticsToggle, PerfToggle, DifficultySetting } from './menuParts.tsx';
+import { MenuTile, SoundSetting } from './MenuTile.tsx';
+import { RefreshRow, UpdateLink } from './UpdateControls.tsx';
 import { PaintedIcon, paint, type AnyIcon } from './icons/PaintedIcon.tsx';
-import { ConfirmDialog, useBack } from './nav/Nav.tsx';
+import { ConfirmDialog } from './nav/Nav.tsx';
+import { DotPerched } from './KitParts.tsx';
+import { HeroPose } from './HeroPose.tsx';
+import { MenuPage, Vignette } from './nav/MenuPage.tsx';
 import { WhatsNew } from './WhatsNew.tsx';
-import { AboutPage, WhatsOurs, type AboutPageId } from './about/AboutPages.tsx';
+import { ABOUT_TITLE, AboutPage, WhatsOurs, type AboutPageId } from './about/AboutPages.tsx';
+import { BUILD_TIME, formatBuildTime } from '../game/version.ts';
 import { browserStore, buildSave } from '../game/saveFile.ts';
 
 type Tab = 'sound' | 'game' | 'saves' | 'trophies' | 'about';
@@ -24,7 +28,10 @@ interface TitleSettingsProps {
   onClose: () => void;
   onOpenTrophies?: () => void;
   onOpenCards?: () => void;
-  onSaveLoad: () => void;
+  /** left out while a stage is being played: a save put in under a running stage would be written over by it */
+  onSaveLoad?: () => void;
+  /** opened from pause: saving and a new game are there, greyed, with why */
+  inStage?: boolean;
   /** go on to choosing how to begin again (NewGameDialog); asked first here when there is a game to lose (the title only) */
   onNewGame?: () => void;
   /** opened away from the title (the World Map): a way to the Start Screen (Matt's rule 4) */
@@ -32,7 +39,7 @@ interface TitleSettingsProps {
   trophyCount?: number;
   trophyTotal?: number;
   /** "Oct 30, 2026, 5:38 PM" */
-  updated: string | null;
+  updated?: string | null;
   onInstallDesktop?: () => void;
   isInstalled?: boolean;
   /** the credit's tester switch (ten taps on the name; the title only) */
@@ -63,17 +70,20 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
   const [tab, setTab] = React.useState<Tab>('sound');
   const [confirm, setConfirm] = React.useState(false);
   const [news, setNews] = React.useState(false);
-  // (About's own pages, Our story and Inspired by: open inside the About tab, R-165.158)
+  // (About's own pages, Our story and Games we love: open inside the About tab, R-165.158)
   const [aboutPage, setAboutPage] = React.useState<AboutPageId | null>(null);
   const { onClose } = p;
-  // Android's Back and Esc close it, like its X and a tap outside (nav/backStack.ts; the confirm over it takes Back first)
-  useBack(onClose);
   const tabs = TABS.filter((t) => (t.id === 'trophies' ? !!p.onOpenTrophies : true));
 
   const page = (() => {
     switch (tab) {
       case 'sound':
-        return <SoundSetting isMuted={p.isMuted} onToggleMute={p.onToggleMute} keyTitle={COARSE ? undefined : 'M'} sliders={<Sliders />} />;
+        return (
+          <>
+            <SoundSetting isMuted={p.isMuted} onToggleMute={p.onToggleMute} keyTitle={COARSE ? undefined : 'M'} sliders={<Sliders />} />
+            <Vignette icon="sound"><DotPerched size={84} /></Vignette>
+          </>
+        );
       case 'game':
         return (
           <div className="pm-settings">
@@ -82,6 +92,7 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
             <ControlsSetting />
             <ShakeSetting />
             <AssistSetting />
+            <DotHelpSetting />
             <WaysideToggle />
             <HapticsToggle />
             <PerfToggle />
@@ -89,6 +100,7 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
         );
       case 'saves':
         return (
+          <>
           <div className="st-rows">
             <div className="st-row">
               <PaintedIcon name="save" size={40} />
@@ -96,33 +108,39 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
                 Save / Load
                 <small>A file or a save code, to keep your game safe</small>
               </span>
-              <button type="button" className="st-btn" onClick={p.onSaveLoad}>
+              <button type="button" className="st-btn" onClick={p.onSaveLoad} disabled={p.inStage}>
                 Open
               </button>
             </div>
-            {p.onNewGame && (
+            {(p.onNewGame || p.inStage) && (
             <div className="st-row">
               <PaintedIcon name="leaf" size={40} />
               <span className="st-row-t">
                 New Game
                 <small>Start again from Stage 1-1</small>
               </span>
-              <button type="button" className="st-btn" onClick={() => (hasProgress() ? setConfirm(true) : p.onNewGame?.())}>
+              <button type="button" className="st-btn" disabled={p.inStage} onClick={() => (hasProgress() ? setConfirm(true) : p.onNewGame?.())}>
                 New
               </button>
             </div>
             )}
+          {p.inStage && <p className="st-why">Not in the middle of a stage. Both are on the World Map and the Start Screen.</p>}
           </div>
+          <Vignette icon="save" />
+          </>
         );
       case 'trophies':
         return (
+          <>
           <div className="pm-tiles">
             {p.onOpenTrophies && <MenuTile icon="trophy" name="Trophies" line={p.trophyTotal ? `${p.trophyCount ?? 0} of ${p.trophyTotal} earned` : 'Every medal and trophy'} onClick={p.onOpenTrophies} />}
-            {p.onOpenCards && <MenuTile icon="cards" name="Jungle Cards" line="Meet every creature" onClick={p.onOpenCards} />}
+            {p.onOpenCards && <MenuTile icon="paw" name="Creatures" line="Everybody he has met" onClick={p.onOpenCards} />}
           </div>
+          <Vignette><HeroPose frame="cheer_b" height={170} maxWidth={170} label="" /></Vignette>
+          </>
         );
       case 'about':
-        if (aboutPage) return <AboutPage page={aboutPage} onBack={() => setAboutPage(null)} />;
+        if (aboutPage) return <AboutPage page={aboutPage} />;
         return (
           <div className="st-rows">
             {p.onFeelTest && (
@@ -167,11 +185,11 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
               </span>
             </div>
             <div className="st-row">
-              <PaintedIcon name="restart" size={40} />
+              <PaintedIcon name="leaf" size={40} />
               <span className="st-row-t">
                 This version
                 <small>
-                  {p.updated && <span className="block">Updated {p.updated}</span>}
+                  <span className="block">Updated {p.updated ?? formatBuildTime(BUILD_TIME)}</span>
                   <UpdateLink />
                 </small>
               </span>
@@ -179,6 +197,7 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
                 What’s New
               </button>
             </div>
+            <RefreshRow inStage={p.inStage} />
             {!p.isInstalled && p.onInstallDesktop && (
               <div className="st-row">
                 <PaintedIcon name="expand" size={40} />
@@ -197,26 +216,18 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
   })();
 
   return (
-    <div className="pm-scrim st-scrim select-none" onClick={onClose}>
-      <div className="st-card" role="dialog" aria-modal="true" aria-label="Settings" onClick={(e) => e.stopPropagation()}>
-        <h2 className="kit-plaque st-plaque">
-          <span>Settings</span>
-        </h2>
-        <button type="button" className="st-x" onClick={onClose} aria-label="Close" title={COARSE ? undefined : 'Esc'}>
-          <PaintedIcon name="close" size={26} />
-        </button>
-        <div className="st-tabs" role="tablist" aria-label="Settings sections">
-          {tabs.map((t) => (
-            <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} aria-label={t.name} className={`st-tab${tab === t.id ? ' on' : ''}`} onClick={() => { setTab(t.id); setAboutPage(null); }}>
-              <PaintedIcon name={paint(t.icon)} size={28} />
-              <span>{t.name}</span>
-            </button>
-          ))}
-        </div>
-        <div className="st-page" role="tabpanel" aria-label={TABS.find((t) => t.id === tab)?.name}>
-          {page}
-        </div>
-        <div className="st-foot">
+    <MenuPage
+      title={aboutPage ? ABOUT_TITLE[aboutPage] : 'Settings'}
+      label="Settings"
+      onClose={onClose}
+      back={aboutPage ? { to: 'About', onBack: () => setAboutPage(null) } : undefined}
+      tabs={aboutPage ? undefined : tabs}
+      tab={tab}
+      onTab={(id) => { setTab(id); setAboutPage(null); }}
+      tabsLabel="Settings sections"
+      pageKey={aboutPage ?? ''}
+      foot={
+        <>
           {p.onStartScreen && (
             <button type="button" className="st-btn st-home" onClick={p.onStartScreen}>
               <PaintedIcon name="about" size={26} />
@@ -227,22 +238,24 @@ export const TitleSettings: React.FC<TitleSettingsProps> = (p) => {
             <PaintedIcon name="checkmark" size={24} />
             Done
           </button>
-        </div>
-        {news && <WhatsNew onClose={() => setNews(false)} />}
-        {confirm && (
-          <ConfirmDialog
-            title="Start a new game?"
-            body="This wipes your stages, stars and trophies on this phone. A backup file can bring them back."
-            stay="Keep my game"
-            go="Yes, start over"
-            onStay={() => setConfirm(false)}
-            onGo={() => {
-              setConfirm(false);
-              p.onNewGame?.();
-            }}
-          />
-        )}
-      </div>
-    </div>
+        </>
+      }
+    >
+      {page}
+      {news && <WhatsNew onClose={() => setNews(false)} />}
+      {confirm && (
+        <ConfirmDialog
+          title="Start a new game?"
+          body="This wipes your stages, stars and trophies on this phone. A backup file can bring them back."
+          stay="Keep my game"
+          go="Yes, start over"
+          onStay={() => setConfirm(false)}
+          onGo={() => {
+            setConfirm(false);
+            p.onNewGame?.();
+          }}
+        />
+      )}
+    </MenuPage>
   );
 };

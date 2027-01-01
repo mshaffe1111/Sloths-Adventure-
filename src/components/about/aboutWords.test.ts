@@ -5,28 +5,38 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { INSPIRED_BY, INSPIRED_INTRO, NOT_AFFILIATED, OUR_STORY, REAL_RAINFOREST, WHATS_OURS } from './aboutWords.ts';
+import { NOT_AFFILIATED, OUR_STORY, REAL_RAINFOREST, WHATS_OURS } from './aboutWords.ts';
+import { GAMES, GAMES_INTRO, NO_ROOM } from './gamesWeLove.ts';
+import { generateAllLevels } from '../../game/worldsData.ts';
 
-test("What's ours: five lines, the music line in line 3 as Matt closed it", () => {
-  assert.equal(WHATS_OURS.length, 5);
+test("What's ours: six lines, the music line in line 3 as Matt closed it, the guardians in line 5 (the lead, 1-1-2027)", () => {
+  assert.equal(WHATS_OURS.length, 6);
+  assert.equal(WHATS_OURS[4], 'Nine guardians nobody has to beat. Each of them only needed something.');
   assert.equal(WHATS_OURS[2], 'Ten rainforest worlds, with art made for this game in its own style, and music written just for it.');
 });
 
-test('Inspired by: titles only, PUBG and Fortnite out, the real rainforest and the not-affiliated line last', () => {
-  const all = INSPIRED_BY.flatMap((e) => e.games).join('|');
-  assert.doesNotMatch(all, /PUBG|Fortnite|Qix|Lemmings/);
-  assert.equal(INSPIRED_BY.length, 30);
-  assert.match(INSPIRED_INTRO, /Some are still on their way\.$/, 'covers the ideas not yet built');
+test('Games we love: titles only, each row with what it gave and a stage that is there, no game twice, nothing promised', () => {
+  const ids = new Set(generateAllLevels().map((l) => l.id));
+  assert.ok(GAMES.length >= 80, `${GAMES.length} rows`);
+  for (const r of GAMES) {
+    assert.ok(r.games.length && r.stages.length, r.gave);
+    for (const s of r.stages) assert.ok(ids.has(s) || (s === 'secret' && r.where), `${r.games[0]}: no stage ${s}`);
+    assert.ok(r.gave.split(/\s+/).length <= 14 && !/based on/i.test(r.gave), `${r.games[0]}: ${r.gave}`);
+  }
+  const names = GAMES.flatMap((r) => r.games);
+  assert.deepEqual(names.filter((g, i) => names.indexOf(g) !== i), []);
+  assert.doesNotMatch(GAMES_INTRO + NO_ROOM, /on their way|coming soon/);
   assert.match(REAL_RAINFOREST.gave, /harpy eagle/);
   assert.doesNotMatch(REAL_RAINFOREST.gave, /glides|orchid/, 'the nature check (gliding snakes and orchid mantises are Asian)');
   assert.match(NOT_AFFILIATED, /not affiliated with or endorsed by/);
-  for (const e of INSPIRED_BY) assert.doesNotMatch(e.gave, /based on/i);
 });
 
 test('Our story: the approved page, bookended by "just for fun", no caption for pictures that are not in, no idea count', () => {
+  // (two lines added 1-1-2027; Matt, through the lead: "I want what best fits.")
+  assert.equal(OUR_STORY.length, 11);
   assert.match(OUR_STORY[0], /just for fun\.$/);
   assert.equal(OUR_STORY[OUR_STORY.length - 1], "It's still a little project, just for fun. It just got bigger.");
-  const all = [...OUR_STORY, ...WHATS_OURS, INSPIRED_INTRO].join(' ');
+  const all = [...OUR_STORY, ...WHATS_OURS, GAMES_INTRO].join(' ');
   assert.doesNotMatch(all, /Then: six buttons|84 ideas|65 made it/);
 });
 
@@ -35,5 +45,7 @@ test('the About tab shows "What\'s ours" and opens its two pages (TitleSettings.
   assert.match(src, /<WhatsOurs onOpen=\{setAboutPage\} \/>/);
   assert.match(src, /if \(aboutPage\) return <AboutPage page=\{aboutPage\}/);
   const page = fs.readFileSync(path.join(import.meta.dirname, 'AboutPages.tsx'), 'utf8');
-  assert.match(page, /useBack\(onBack\)/, "Android's Back and Esc go back to About first");
+  const games = fs.readFileSync(path.join(import.meta.dirname, '..', 'Satchel.tsx'), 'utf8');
+  assert.match(games, /<GamesPage\b/, 'and the games have a way in from the satchel too');
+  assert.match(page, /<GamesPage\b/);
 });

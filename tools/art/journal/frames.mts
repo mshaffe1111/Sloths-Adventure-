@@ -44,6 +44,7 @@ const E = (n: string) => `enemies/${n}`;
 const whole = (sheet: string): Pick => ({ sheet, frames: { all: { x: 0, y: 0, ...imageSize(`src/assets/${sheet}`) } }, pick: 'all' });
 /** drawn by the studio (tools/art/journal/studio.mjs) */
 const DRAWN = ['polite_chairs', 'cake_beetles', 'minute_sitters', 'somebody_hungry', 'fishing_heron', 'climbing_stones', 'sneezing_face', 'stone_sentry', 'laughing_stone', 'rolling_heads', 'dream_tapir', 'night_catchers', 'offended_moth', 'seven_sleepwalkers', 'the_pretender', 'three_cubs', 'belly_jaguars', 'branch_with_knees', 'lamp_thrower', 'light_behind', 'stone_friends', 'warm_ocelot', 'hopping_boulder', 'hot_ocelots', 'worn_out_one', 'long_sleepers', 'smoke_one', 'hopping_sock'] as const;
+const MET = ['pokey', 'meeca', 'dot', 'squirrels', 'gruntlewick', 'mailman', 'grandma', 'flicker', 'snail', 'quiet_statue', 'grandfather', 'reed_little_ones', 'reed_heron', 'frog_line', 'old_thorn', 'lonely_bat', 'cave_salamander', 'collared_cub', 'patient_turtles', 'great_stone_bird', 'seven_lights', 'light_sleepers', 'door_moths'] as const;
 export const PICKS: Record<string, Pick> = {
   // the predators (ids as the engine marks them met: badges.ts PREDATORS)
   snake: { sheet: E('goldsnake-anim.webp'), frames: GOLDSNAKE_ANIM, seqs: GOLDSNAKE_SEQ, pick: ['rear', 0.5] },
@@ -53,9 +54,9 @@ export const PICKS: Record<string, Pick> = {
   boa: { sheet: E('boa-anim.webp'), frames: BOA_ANIM, seqs: BOA_SEQ, pick: ['coil', 0.5] },
   eagle: { sheet: E('eagle-anim.webp'), frames: EAGLE_ANIM, seqs: EAGLE_SEQ, pick: ['fly', 0.5] },
   spider: { sheet: E('spider-anim.webp'), frames: SPIDER_ANIM, seqs: SPIDER_SEQ, pick: ['idle', 0.3] },
-  caiman: { sheet: E('caiman-atlas.webp'), frames: CAIMAN_FRAMES, pick: 'hiss' },
+  caiman: { sheet: E('caiman-atlas.webp'), frames: CAIMAN_FRAMES, pick: 'alert' },
   turtle: { sheet: E('turtle-anim.webp'), frames: TURTLE_ANIM, seqs: TURTLE_SEQ, pick: ['walk', 0.3] },
-  harpy: { sheet: E('harpy-atlas.webp'), frames: HARPY_FRAMES, pick: 'walkB' },
+  harpy: { sheet: E('harpy-atlas.webp'), frames: HARPY_FRAMES, pick: 'tense' },
   // met on the road (the stage pieces that are not the engine's enemies)
   royal_guard: { sheet: E('guard-anim.webp'), frames: GUARD_ANIM, seqs: GUARD_SEQ, pick: ['tell', 0.5] },
   glowworms: { sheet: 'props/w3-props.webp', frames: W3_FRAMES as unknown as Frames, pick: 'glowHang1' },
@@ -75,6 +76,9 @@ export const PICKS: Record<string, Pick> = {
   cake_beetles: { ...whole('../../tools/art/journal/drawn/cake_beetles.png'), own: 119 / 360 }, // (puzzleAtlasData.ts b15)
   somebody_hungry: { ...whole('../../tools/art/journal/drawn/somebody_hungry.png'), own: 2 / 3 }, // (theVArt.ts: made at 2 px a game px, drawn here at 3)
   hopping_sock: { ...whole('../../tools/art/journal/drawn/hopping_sock.png'), own: 0.75 }, // (hoardPaintData.ts: 2.25 dots a game px, drawn here at 3)
+  // THE PEOPLE and 12 creatures more (1-1, W8-PITCH-1's who.json; the studio draws them: studio.ts)
+  ...Object.fromEntries(MET.map((id) => [id, whole(`../../tools/art/journal/drawn/${id}.png`)])),
+  flicker: { ...whole('../../tools/art/journal/drawn/flicker.png'), own: (139 * 1.25) / 417 }, // (flicker-anim.webp: 139 px wide; no larger paint of him)
   // the guardians, by world, as the fights draw them (bossArt.ts PAINTED)
   // (Venom Fang on his coils as the story shows him: venomSmall.ts)
   guardian_1: { sheet: E('venom-small.webp'), frames: VENOM_SMALL, pick: 'calm' },

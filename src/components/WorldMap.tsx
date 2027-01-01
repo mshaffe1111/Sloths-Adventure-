@@ -2,7 +2,6 @@ import { TextGlyph } from './icons/TextGlyph.tsx';
 import { newPlay11, setPick11 } from '../game/testlink1_1.ts';
 import { scheduleAhead } from '../game/buildAhead.ts';
 import { starsPossible } from './mapStars.ts';
-import { newLookSoon } from '../game/newLookSoon.ts';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { testUnlockOn } from '../game/testUnlock.ts';
 import type { LevelConfig } from '../game/types.ts';
@@ -22,9 +21,18 @@ import { trailStamps, type TrailStamp } from './mapTrail.ts';
 import { BackButton, CornerToken, LeafButton, Popup } from './nav/Nav.tsx';
 import { HowToPlay } from './HowToPlay.tsx';
 import { TitleSettings } from './TitleSettings.tsx';
+import { NewGameDialog } from './NewGameDialog.tsx';
 import './nav/worldMap.css';
 
 const TRAILS_URL = new URL('../assets/ui/trails.webp', import.meta.url).href;
+
+/** the worlds' painted strips, as TitleScene.tsx draws them behind the map */
+let STRIPS: Record<string, string> = {};
+try {
+  STRIPS = import.meta.glob('../assets/backdrops/w*-*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+} catch {
+  STRIPS = {};
+}
 
 interface WorldMapProps {
   levels: LevelConfig[];
@@ -40,6 +48,11 @@ interface WorldMapProps {
   resumeId?: string;
   onSaveLoaded: () => void;
   onOpenTrophies?: () => void;
+  onOpenCards?: () => void;
+  trophyCount?: number;
+  trophyTotal?: number;
+  /** progress has just been cleared; begin again (skipStory: straight to play) */
+  onNewGame?: (skipStory: boolean) => void;
   /** Pokey's satchel: the finds, his journal, the story scenes */
   onOpenSatchel?: () => void;
   /** the card has rested on a stage that can be played: its picture sheets can be got ready (stagePreload.ts) */
@@ -62,6 +75,10 @@ export const WorldMap: React.FC<WorldMapProps> = ({
   resumeId,
   onSaveLoaded,
   onOpenTrophies,
+  onOpenCards,
+  trophyCount,
+  trophyTotal,
+  onNewGame,
   onOpenSatchel,
   onPick,
   isMuted,
@@ -69,6 +86,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
 }) => {
   const [activeWorldId, setActiveWorldId] = useState<number>(selectedWorldId);
   const [saveOpen, setSaveOpen] = useState(false);
+  const [newOpen, setNewOpen] = useState(false);
   const [worldsOpen, setWorldsOpen] = useState(false);
   const [howOpen, setHowOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -165,7 +183,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
 
   // the stages are drawn bigger when there is room between them (a portrait phone has two rows of five)
   const gap = nodes.pts.length > 1 ? Math.min(...nodes.pts.slice(1).map((p, i) => Math.hypot(p.x - nodes.pts[i].x, p.y - nodes.pts[i].y))) : 80;
-  const nodeSize = nodes.wide ? Math.max(34, Math.min(46, box.w / 17)) : Math.max(36, Math.min(46, gap * 0.56));
+  const nodeSize = nodes.wide ? Math.max(40, Math.min(48, box.w / 16)) : Math.max(44, Math.min(50, gap * 0.6));
   // (upright on a small phone the rows stand close: the boss's crest, its picked ring too, stays clear of the stage above and its stars)
   const lairAt = nodes.pts[nodes.pts.length - 1];
   const lairRoom = nodes.wide || !lairAt ? Infinity : Math.min(...nodes.pts.slice(0, -2).map((p) => Math.hypot(p.x - lairAt.x, p.y - lairAt.y)));
@@ -185,6 +203,14 @@ export const WorldMap: React.FC<WorldMapProps> = ({
       </g>
     );
   };
+
+  // the worlds on either side, their paintings fetched while this one stands still: a tap on an arrow came to a dark screen for up to a second
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      for (const w of [activeWorldId + 1, activeWorldId - 1]) for (const part of ['far', 'mid', 'near']) { const u = STRIPS[`../assets/backdrops/w${w}-${part}.webp`]; if (u) new Image().src = u; }
+    }, 600);
+    return () => window.clearTimeout(t);
+  }, [activeWorldId]);
 
   const hereIdx = worldLevels.findIndex((l) => l.id === resumeId);
   // the next stage to play in this world: it gets the pulse ring (and the boss a glow)
@@ -233,7 +259,6 @@ export const WorldMap: React.FC<WorldMapProps> = ({
         <button type="button" className="wm-name" style={{ '--n': curWorld.name.length } as React.CSSProperties} onClick={() => setWorldsOpen(true)} aria-label={`World ${curWorld.id}, ${curWorld.name}. Choose a world`}>
           <span className="wm-kick">
             World {curWorld.id} of {WORLDS_DATA.length}
-            {newLookSoon(curWorld.id) && <span className="map-soon">New look coming soon</span>}
           </span>
           <Plaque as="h1" className="wm-plaque">
             {curWorld.name}
@@ -300,7 +325,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                 ) : (
                   <>
                     {/* an extra stage between the world's own (extraStages.ts) shows whose it is, not a number: Dot's flier, Meeca's face */}
-                    {!open ? <span className="map-lockbadge map-lockdisc" style={{ width: size, height: size }}><PaintedIcon name="lock" size="60%" label="Locked" /></span> : lvl.id === MEECA_STAGE_ID ? <Crest world="meeca" size={Math.round(size * 0.74)} bare /> : lvl.miniIndex > 10 ? <PaintedIcon name="pouch" size={Math.round(size * 0.62)} /> : <span>{lvl.miniIndex}</span>}
+                    {!open ? <span className="map-lockbadge map-lockdisc" style={{ width: size, height: size }}><PaintedIcon name="lock" size="60%" label="Locked" /></span> : lvl.id === MEECA_STAGE_ID ? <Crest world="meeca" size={Math.round(size * 0.74)} bare /> : lvl.miniIndex > 10 ? <PaintedIcon name="pouch" size={Math.round(size * 0.62)} /> : <span className="map-num">{lvl.miniIndex}</span>}
                   </>
                 )}
               </button>
@@ -418,7 +443,20 @@ export const WorldMap: React.FC<WorldMapProps> = ({
           onSaveLoad={() => setSaveOpen(true)}
           onStartScreen={onBackToTitle}
           onOpenTrophies={onOpenTrophies}
-          updated={null}
+          onOpenCards={onOpenCards}
+          onNewGame={onNewGame && (() => setNewOpen(true))}
+          trophyCount={trophyCount}
+          trophyTotal={trophyTotal}
+        />
+      )}
+      {newOpen && onNewGame && (
+        <NewGameDialog
+          onClose={() => setNewOpen(false)}
+          onBackup={() => {
+            setNewOpen(false);
+            setSaveOpen(true);
+          }}
+          onStarted={onNewGame}
         />
       )}
       {saveOpen && <SaveLoadDialog onClose={() => setSaveOpen(false)} onLoaded={onSaveLoaded} />}

@@ -29,7 +29,7 @@ test("the eaglets' road card is retired whole: no road stages, no journal card, 
 test("every animal's card can be earned: a stage lays it, a guardian calls it in, or a stage cleared counts for it; and the card names the first world that has it", async () => {
   const { PREDATOR_ENTRIES } = await import('./journal.ts'), { BOSS_MINIONS } = await import('./stageSheets.ts'), { JOURNAL_CARDS } = await import('./journalCardsData.ts'), { PREDATORS } = await import('./badges.ts');
   const first = new Map<string, number>(), met = (kind: string, world: number) => { first.set(kind, Math.min(first.get(kind) ?? 99, world)); };
-  for (const l of generateAllLevels()) for (const e of generateStage(l).enemies) met(e.type, l.worldIndex);
+  for (const l of generateAllLevels()) for (const e of generateStage(l).enemies) if (!e.kitWant) met(e.type, l.worldIndex); // (one who only wants something is no foe of his kind: the cub of 3-9)
   for (const [w, kinds] of Object.entries(BOSS_MINIONS)) for (const k of kinds) met(k, Number(w));
   for (const [k, stages] of Object.entries(PREDATOR_ALSO_IN)) for (const s of stages!) met(k, Number(s.split('-')[0]));
   // (one that is laid nowhere any more belongs on the GONE list: its card stays with whoever met it, and the medal does not ask for it)

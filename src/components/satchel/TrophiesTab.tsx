@@ -7,6 +7,10 @@ import { BadgeMedal } from '../BadgeMedal.tsx';
 import { CoatPreview } from '../CoatPreview.tsx';
 import { PaintedIcon, paint } from '../icons/PaintedIcon.tsx';
 import { SatchelPopup } from './SatchelPopup.tsx';
+import { Jump } from '../nav/Jump.tsx';
+
+/** the medals stand a tier at a time: a hundred in one roll were over six screens */
+const MEDAL_TIERS = ['gold', 'silver', 'bronze'] as const;
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 const unitLabel = (b: BadgeDef, have: number, need: number) =>
@@ -48,7 +52,8 @@ export const MedalCloseup: React.FC<{ b: BadgeDef; got: boolean; ctx: EvalContex
   );
 };
 
-export const TrophiesTab: React.FC<{ ctx: EvalContext; choice: CosmeticChoice; onChoice: (c: CosmeticChoice) => void }> = ({ ctx, choice, onChoice }) => {
+export const TrophiesTab: React.FC<{ ctx: EvalContext; choice: CosmeticChoice; onChoice: (c: CosmeticChoice) => void ; /** the tier that stands there first */ first?: (typeof MEDAL_TIERS)[number] }> = ({ ctx, choice, onChoice, first = 'gold' }) => {
+  const [shown, setShown] = useState<(typeof MEDAL_TIERS)[number]>(first);
   const [open, setOpen] = useState<string | null>(null);
   const earnedIds = useMemo(() => new Set(evaluate(ctx)), [ctx]);
   const points = pointsOf(earnedIds);
@@ -71,10 +76,16 @@ export const TrophiesTab: React.FC<{ ctx: EvalContext; choice: CosmeticChoice; o
         <div className="tr-plat-t">
           <div className="tr-plat-k">Platinum · {TIER_POINTS.platinum} points</div>
           <div className="tr-plat-n">{plat.name}</div>
+          {platGot && (
+            <div className="tr-plat-got">
+              <TextGlyph name="check" size={14} /> Earned
+            </div>
+          )}
           <ul className="tr-plat-parts">
+            {/* (a tick only where the number is full today: who earned it and has new stages before him sees "Earned", and no tick beside 100 of 102) */}
             {plat.parts!(ctx).map((q) => (
-              <li key={q.label} className={q.done || platGot ? 'done' : ''}>
-                {q.done || platGot ? <TextGlyph name="check" size={14} /> : <PaintedIcon name="lock" size={14} />}
+              <li key={q.label} className={q.done ? 'done' : ''}>
+                {q.done ? <TextGlyph name="check" size={14} /> : platGot ? <i className="tr-dot" aria-hidden="true" /> : <PaintedIcon name="lock" size={14} />}
                 {q.label}
               </li>
             ))}
@@ -107,7 +118,8 @@ export const TrophiesTab: React.FC<{ ctx: EvalContext; choice: CosmeticChoice; o
         })}
       </div>
 
-      {(['gold', 'silver', 'bronze'] as const).map((tier) => {
+      <Jump words label="Medals" at={shown} onPick={setShown} to={MEDAL_TIERS.map((t) => ({ id: t, show: TIER_NAME[t], label: `${TIER_NAME[t]} medals` }))} />
+      {[shown].map((tier) => {
         const list = BADGES.filter((b) => b.tier === tier);
         const got = list.filter((b) => earnedIds.has(b.id)).length;
         return (

@@ -9,7 +9,7 @@
 .wn-head:focus-visible { outline: 3px solid #a86d38; outline-offset: -3px; border-radius: 14px; }
 .wn-head-t { flex: 1; min-width: 0; font-family: var(--font-fun); font-size: 19px; line-height: 1.15; }
 .wn-head-t small { display: block; margin-top: 3px; font: 700 14px var(--font-ui); color: var(--gx-ink-soft); white-space: pre-wrap; }
-.wn-new { display: inline-block; margin-left: 8px; vertical-align: 2px; padding: 1px 8px 2px; border-radius: 9px; font: 400 13px var(--font-fun); color: #fff4d8; white-space: nowrap; text-shadow: 0 1px 0 #1d4a1b;
+.wn-new { display: inline-block; margin-left: 8px; vertical-align: 2px; padding: 1px 8px 2px; border-radius: 9px; font: 400 14px var(--font-fun); color: #fff4d8; white-space: nowrap; text-shadow: 0 1px 0 #1d4a1b;
   background: linear-gradient(180deg, #6cc04f, #3a8a2e); box-shadow: 0 2px 0 #1d4a1b; }
 .wn-chev { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: #fff4d8;
   background: url(../assets/ui/token.webp) center / contain no-repeat; }
