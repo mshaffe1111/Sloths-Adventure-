@@ -19,8 +19,9 @@ CURED here
 3. **A spoiler in the live game**: from World 1 on, a keepsake's page printed what Grandfather and the General say about it at the very end. Before 10-10 a keepsake now opens as he found it.
 4. **3-9's cub opened the Jaguar's card** ("three hits beat it"), and the cub must not be hit. The Jaguar belongs to World 10.
 5. **Words that were not true**: the leaf is needed from 4-2, the rope's end is "slide down" alone, medals spoke of nests, cocoons and silk the game no longer has (only cages, and soft seats).
+6. **A tap after a scroll could hit a card hidden under the tabs** (a filter on the frame; my own new frame, cured before anybody saw it).
 NOT MINE, told to the lead
-6. **9-5 and 9-7 cannot be played with the thumb pad or the keys.** With ENG-W6MUD. Two How to Play pages say "Touch screen only" until the cure is in.
+7. **9-5 and 9-7 could not be played with the thumb pad or the keys.** Cured by ENG-W6MUD (f33352b6a). Two How to Play pages say "Touch screen only" until that is joined; then lay on `after-f33352b6a.patch` (words and three tests, 60 of 60 green together).
 
 ## For the lead to know
 - Medal **Naturalist** counts 62 cards now (50 before). Who had it keeps it.
@@ -28,3 +29,20 @@ NOT MINE, told to the lead
 - The satchel's sign "Start Screen" is gone: the X does it, and says so to a screen reader.
 - **Friends Freed III wants 300**, and a whole playthrough has 15 cages (5 in 2-3, 10 in 2-8): twenty times through. Worth a smaller number? Left as it is.
 - An open page inside About has Back in place of the five tabs.
+
+## Checked
+- **Nothing went away** (`tools/menus/reach.mjs`): 4566 buttons asked after on the three saves, both ways up, 4566 held, a planted one missed as it must. Five things have another place or name; each is written down there and looked up.
+- **The strict judge** (`tools/menus/tour.mjs`, TOUR_STRICT=1): nothing cut, covered, under 14 px or under 48 px; no badge and no X on words; no list that hides its end. Green: three saves at 412x785 and 844x390; the World 5 save at all nine sizes. The other sizes for the new and the finished save are running.
+- **With a notch** (48 px, and the bar at the foot): 4 walks (new and finished save, 412x915 and 915x412), 534 screens, green.
+- **Everybody is in**: `satchel/allShown.test.ts` (every creature, friend, scene and medal the stages use stands in its menu), `satchel/noSpoiler.test.ts`.
+- **Every line of the 24 move pages is done on the running stage** by a thumb, the drawn pad and the keys: `tools/menus/*.test.ts`, 52 tests, in CI now.
+- **Opening**: still to be measured, with nothing else running.
+- Looked at by me: all sheets, both ways up, three saves.
+
+## Not checked
+- A real phone, a real finger, a slow line. All of this is a browser on this machine.
+- The join with t-front (one conflict, in clipcheck.mjs) and the leftovers of its old CSS: after the join.
+- The whole test suite of the game: I ran the 52 test files of the menus (198 tests) and the 50 files (528 tests) that touch what I changed.
+
+## Make the pictures again
+`NODE_ENV=development VITE_STORE_BUILD=1 npx vite build --outDir D`, `node tools/menus/tour.mjs D O`, `node tools/menus/reach.mjs O`, `python3 tools/menus/pairs.py BEFORE O OUT`.

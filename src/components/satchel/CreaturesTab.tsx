@@ -51,7 +51,7 @@ interface Card {
  * picture big and Dot's tip for it.
  */
 export const CreaturesTab: React.FC<{ store: BadgeStore; levels: LevelRecord[]; /** Thornbark is free (secret.ts) */ thornHeart: boolean; /** the world he is in: its page opens first */ world?: number }> = ({ store, levels, thornHeart, world = 1 }) => {
-  const [at, setAt] = useState(world);
+  const [picked, setAt] = useState<number | null>(null);
   const [open, setOpen] = useState<Card | null>(null);
   const bossDone = (w: number) => levels.some((l) => l.worldIndex === w && l.miniIndex === 10 && l.completed);
   const metTick = <TextGlyph name="check" size={16} label="Met" />;
@@ -77,6 +77,8 @@ export const CreaturesTab: React.FC<{ store: BadgeStore; levels: LevelRecord[]; 
     const w = i + 1, list = [...others.filter((c) => c.world === w), guards[i], ...hollow.filter((c) => c.world === w)];
     return { w, name, list, met: list.filter((c) => c.met).length };
   });
+  // (his own world's page opens first; while nobody is met there yet, the friends: a new player saw an empty page)
+  const at = picked ?? (worlds[world - 1]?.met ? world : 0);
   const locked = (c: Card) => (c.guardian ? `Guardian of World ${c.world}. Finish the 10th stage to meet it.` : 'Not met yet. Keep exploring.');
   return (
     <>
