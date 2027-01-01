@@ -27,17 +27,20 @@ NOT MINE, told to the lead
 - Medal **Naturalist** counts 62 cards now (50 before). Who had it keeps it.
 - **Old Thornbark** has a card now, once met (12-30 had said none).
 - The satchel's sign "Start Screen" is gone: the X does it, and says so to a screen reader.
-- **Friends Freed III wants 300**, and a whole playthrough has 15 cages (5 in 2-3, 10 in 2-8): twenty times through. Worth a smaller number? Left as it is.
+- **Friends Freed** asks 10, 30 and 60 now (the lead): one, two and four times through; it asked 300, twenty times through. The saved names stay, so nobody loses one.
 - An open page inside About has Back in place of the five tabs.
 
 ## Checked
 - **Nothing went away** (`tools/menus/reach.mjs`): 4566 buttons asked after on the three saves, both ways up, 4566 held, a planted one missed as it must. Five things have another place or name; each is written down there and looked up.
-- **The strict judge** (`tools/menus/tour.mjs`, TOUR_STRICT=1): nothing cut, covered, under 14 px or under 48 px; no badge and no X on words; no list that hides its end. Green: three saves at 412x785 and 844x390; the World 5 save at all nine sizes. The other sizes for the new and the finished save are running.
+- **The strict judge** (`tools/menus/tour.mjs`, TOUR_STRICT=1): nothing cut, covered, under 14 px or under 48 px; no badge and no X on words; no g or y without its tail; no list that hides its end. Green: three saves at 412x785 and 844x390; the World 5 save at all nine sizes. The other sizes for the new and the finished save are running.
 - **With a notch** (48 px, and the bar at the foot): 4 walks (new and finished save, 412x915 and 915x412), 533 screens, green.
 - **Everybody is in**: `satchel/allShown.test.ts` (every creature, friend, scene and medal the stages use stands in its menu), `satchel/noSpoiler.test.ts`.
 - **Every line of the 24 move pages is done on the running stage** by a thumb, the drawn pad and the keys: `tools/menus/*.test.ts`, 52 tests, in CI now.
 - **Opening**: still to be measured, with nothing else running.
 - Looked at by me: all sheets, both ways up, three saves.
+
+- **clipcheck** (`tools/perf/clipcheck.mjs`, its walk rewritten for the new page): no breach. None of the thirteen known menu faults shows any more; `clipknown.json` is empty. **Whoever joins t-front asks it again on the joined page.** CLIPCI_HERE
+- **kbdcheck**: PASS.
 
 ## Not checked
 - A real phone, a real finger, a slow line. All of this is a browser on this machine.
@@ -46,3 +49,5 @@ NOT MINE, told to the lead
 
 ## Make the pictures again
 `NODE_ENV=development VITE_STORE_BUILD=1 npx vite build --outDir D`, `node tools/menus/tour.mjs D O`, `node tools/menus/reach.mjs O`, `python3 tools/menus/pairs.py BEFORE O OUT`.
+
+GitHub's letters are up to 4 % wider than ours: `LETTERING=ci` before clipcheck or the tour switches them on (REL-52).
