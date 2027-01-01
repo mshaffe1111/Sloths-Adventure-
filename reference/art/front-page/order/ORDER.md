@@ -7,9 +7,9 @@ Round 2, out of the picks: spec-front2.json, 5 pictures, 16 tries: his blink, he
 Same sandbox for both rounds, so the model is loaded once. Terminate it, and check that it is terminated.
 
 What a pick must show (READ-1 and the lead, 1/1): the two are one drawn group; one clear hand round one ankle, the other leg free; his fist closed over an edge (the name log's lower edge, no vine);
-shoulder lifted, body stretched; he looks at us, half asleep; a wide jaw, real water; no pale rim; light from the left only.
+shoulder lifted, body stretched; he looks at us, half asleep; a wide jaw, real water; no pale rim; light from the left only; the free leg hangs from the hip; no petal on her face.
 
 Then here, $0: cut from the flat ground (blue for the two, magenta for the rest: no such colour in the figures), colours matched to each other, sizes for FRONT:
 the gap from the name log to the board is 435 to 510 units upright (397 on the smallest old phone), he and she fastened to the name log, the crocodile and the water to the board.
-Sideways he hangs from the LEFT END of the name log and swings out to the left (19-the-moment-sideways.jpg); the same picture, turned.
+Sideways he hangs from the LEFT END of the name log and swings out to the left (19-the-moment-sideways.jpg); the same picture, turned. The stone giant stands wholly beside the board there, or not at all.
 Under 120 KB for the ground.

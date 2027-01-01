@@ -127,7 +127,7 @@ def two_and_him(c):
     arm,body,near_,far_=pokeyhang(); k=.50*SC/2; R=RR; fist=np.array(FIST); FI=np.array((312,-51.)); ps=body.shape
     rot=lambda v,dg:(np.cos(np.radians(dg))*v[0]-np.sin(np.radians(dg))*v[1],np.sin(np.radians(dg))*v[0]+np.cos(np.radians(dg))*v[1]); T_=lambda x,y:tuple(fist+np.array(rot(((x-FI[0])*.50*SC,(y-FI[1])*.50*SC),R)))
     q=lambda x,y:(two.K*(x+20),two.K*(y+20)); body[...,3]*=1-poly(ps,P([(20,-20),(290,-20),(290,120),(232,160),(190,172),(150,176),(110,172),(84,160),(20,140)]),1.)
-    wa=warp(arm,q(140+215,175+59),T_(215,172),k*1.30,R); wb=warp(body,q(146,300),T_(146,300),k,R); wf=warp(far_,q(125,312),T_(182,362),k*1.38,R-34); wn=warp(near_,q(80,305),T_(104,356),k*1.38,R+3)
+    wa=warp(arm,q(140+215,175+59),T_(215,172),k*1.30,R); wb=warp(body,q(146,300),T_(146,300),k,R); wf=warp(far_,q(128,318),T_(178,344),k*1.42,R-26); wn=warp(near_,q(80,305),T_(104,356),k*1.38,R+3)
     hd,U=sleepy(); wh=warp(hd,(338*U,300*U),T_(152,170),.50*SC*.745/U,HT)
     bod,mar,claw=meecaone(); bod,lon,pad=reach(bod,46); km=ME*SC/2; f=ME; grab=np.array(T_(104,356))+np.array(rot(((74-80)*1.38*.5*SC,(376-305)*1.38*.5*SC),R+3)); Rm=RM_; M_=lambda x,y:tuple(grab+np.array(rot(((x-110)*f*SC,(y-34+46)*f*SC),Rm)))
     mb=warp(bod,q(110,200),M_(110,200),km,Rm); ma=warp(mar,q(200,236),M_(188,238),km,Rm+AR); ml=warp(lon,(two.K*130,two.K*220+pad),M_(110,200),km,Rm)

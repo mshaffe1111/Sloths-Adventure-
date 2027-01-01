@@ -18,7 +18,7 @@ def side():
     far=load(A+'backdrops/w1sunrise-far.webp'); far=size(far,1000*Z,1000*Z*far.shape[0]/far.shape[1]); g=far.copy(); yy=np.mgrid[0:g.shape[0]][:,None]/Z; g[...,3]*=np.clip((yy-95)/60,0,1); g[...,:3]=g[...,:3]*.55+np.array((.80,.74,.50))*.45; over(c,pm(g),-60*Z,70*Z)
     general(c,150,222,.9,(.50,.36,.34)); fog(c,262,50,.7,(.97,.88,.62),3)
     dr=load(F+'drake-sit.png'); k=.42; giant(c,dr,(600,60),(92,66),k,17,False,(.56,.52,.42),.34,2.,(150,270)); eye(c,*PO.drake_eye((92,66),k,17),16.8*k,10*k,(.35,.2),.30)
-    gl=load(F+'golem2.png'); k=.32; X,Y=488,262; giant(c,gl,(366,300),(X,Y),k,-3,False,(.47,.50,.40),.40,1.7,(290,372)); [eye(c,X+dx*k/.43,Y+dy*k/.43,15.8,8.3,(-.42,.10),.34) for dx,dy in((-43,-18),(42.5,-22.5))]
+    gl=load(F+'golem2.png'); k=.27; X,Y=436,246; giant(c,gl,(366,300),(X,Y),k,-3,False,(.47,.50,.40),.40,1.7,(272,318)); [eye(c,X+dx*k/.43,Y+dy*k/.43,44*k,23*k,(-.42,.10),.34) for dx,dy in((-43,-18),(42.5,-22.5))]
     fog(c,310,40,.85,(.93,.88,.64),5); near=load(A+'backdrops/w1sunrise-near.webp'); near=size(near,980*Z,980*Z*near.shape[0]/near.shape[1])[:,::-1]; near[...,:3]=near[...,:3]*.60+np.array((.62,.62,.40))*.25; over(c,pm(near),-60*Z,110*Z); fog(c,330,34,.8,(.86,.86,.62),9)
     PO.SC,PO.RR,PO.RM_,PO.FIST=.64,32,36,(433.,120.); PO.HT,PO.AR=6,14; PO.CR=(352,352,.46,22)
     PO.CF=440; two_and_him(c)
