@@ -5,7 +5,7 @@ OUT=sys.argv[1]; os.makedirs(OUT+'/sunrise',exist_ok=True); p=load(A+'title/clip
 q=p[0:453,4*276:5*276]; Image.fromarray((q*255).round().astype(np.uint8),'RGBA').save(F+'pokeyidle.png')
 # name: picture, height on a 412 wide phone, sharpness, light, rim
 T={'drake':('drake-sit',214,3,1,.55),'golem':('golem2',180,3,1,.55),'eagle':('eagle3',40,3,1,.55),'squirrel':('squirrel2',42,3,.8,.55),'otter':('otter2',206,3,1,.55),'pell':('pell2',86,3,1,.5),'monarch':('monarch2',84,3,1,.55),'queen':('queen2',112,3,1,.55),'cat':('cat2',138,3,1,.55),
- 'croc':('crocus2',76,3,1,.55),'snake':('venom',106,3,1,.55),'pokey':('pokeyidle',150,3,.75,.7),'meeca':('meeca',142,3,.75,.7),'dot':('dot',35,3,.75,.7),'general':('cel-gn.ready_a',36,3,0,0),'flicker':('flicker',21,3,.3,.2),'sentry':('j-stone_sentry',48,3,.8,.5),'bud':('heart-bud2',50,3,.5,.3),'bloom':('heart-bloom2',52,3,.5,.3),'grandpa':('gv',144,3,1,.55)}
+ 'croc':('crocus2',76,3,1,.55),'snake':('venom',106,3,1,.55),'pokey':('pokeyidle',150,3,0,0),'meeca':('meeca',142,3,0,0),'dot':('dot',35,3,.75,.7),'general':('cel-gn.ready_a',36,3,0,0),'flicker':('flicker',21,3,.3,.2),'sentry':('j-stone_sentry',48,3,.8,.5),'bud':('heart-bud2',50,3,.5,.3),'bloom':('heart-bloom2',52,3,.5,.3),'grandpa':('gv',144,3,1,.55)}
 TURN=('otter','cat','snake','grandpa','dot')  # baked already turned, for the light to stay on the left: never mirror a piece in code
 cast={}; tot={}
 for n,(f,h,s,k,rim) in T.items():
